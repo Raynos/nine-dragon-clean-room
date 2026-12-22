@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T08:32:20.120816+00:00",
+  "updated": "2026-12-22T08:36:23.579283+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5194,10 +5194,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-paper-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-saffron-swallows-wind-sleeve-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-paper-workshop"
+      ]
     },
     {
       "id": "kite-village.rooftop-launch-deck",
@@ -5753,10 +5756,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-backlot",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-stage-door-wardrobe-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-backlot"
+      ]
     },
     {
       "id": "studio-nine.makeup-mirror",
@@ -6484,10 +6490,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-breeze-wind-sensor-housing",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct"
+      ]
     },
     {
       "id": "the-balance.viewing-telescope",
@@ -18673,10 +18682,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swifts-landing-medallion-wall-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs"
+      ]
     },
     {
       "id": "hanging-stairs.slotted-grate-landing",
@@ -28456,10 +28468,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-ember-trials-glaze-rack-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic"
+      ]
     },
     {
       "id": "ultra-night-heron-mechanic.ribbed-roll-mat",
@@ -30203,6 +30218,96 @@
     }
   ],
   "packs": [
+    {
+      "name": "Swifts’ Landing • Hanging Wall Relief Wall",
+      "desc": "Stacked limestone and glazed jade over two real window apertures, with a carved ceramic medallion bearing two distinct swifts and modeled front/rear reveals. Exact original stair-wall sizing, three verified GLB tiers, editable source and a matched original source replay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swifts-landing-medallion-wall-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-swifts-landing-medallion-wall-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-swifts-landing-medallion-wall-v2-2.webp",
+        "previews/ultra-swifts-landing-medallion-wall-v2-3.webp",
+        "previews/ultra-swifts-landing-medallion-wall-v2-4.webp",
+        "previews/ultra-swifts-landing-medallion-wall-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Ember Trials • Night Heron glaze sample rack",
+      "desc": "Original-fit Furnace Ward makers’ rack with five independently shaped ceramic glaze samples, a truly bored cedar crown, bronze ferrules and depot lettering. Three verified LODs; matched with the original and staged alongside exact archived stock drawers and nested tin trays.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-ember-trials-glaze-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-night-heron-ember-trials-glaze-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-night-heron-ember-trials-glaze-rack-v2-2.webp",
+        "previews/ultra-night-heron-ember-trials-glaze-rack-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Saffron Swallows Wind Sleeve · Kite Village",
+      "desc": "An indigo kite-village windsock in hand-patterned swallow silk on an oiled bamboo mast. Stair-stepped bands, gold piping, the four-point rope bridle, two open mouths and independently shaped silk tail tapes are modeled. Three editable metric LODs retaining the legacy placement, real rooftop and matched old/new WebGL proofs. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-saffron-swallows-wind-sleeve-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-saffron-swallows-wind-sleeve-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-saffron-swallows-wind-sleeve-v2-2.webp",
+        "previews/ultra-saffron-swallows-wind-sleeve-v2-3.webp",
+        "previews/ultra-saffron-swallows-wind-sleeve-v2-4.webp",
+        "previews/ultra-saffron-swallows-wind-sleeve-v2-5.webp",
+        "previews/ultra-saffron-swallows-wind-sleeve-v2-6.webp",
+        "previews/ultra-saffron-swallows-wind-sleeve-v2-7.webp",
+        "previews/ultra-saffron-swallows-wind-sleeve-v2-8.webp",
+        "previews/ultra-saffron-swallows-wind-sleeve-v2-9.webp",
+        "previews/ultra-saffron-swallows-wind-sleeve-v2-10.webp"
+      ]
+    },
+    {
+      "name": "The Balance • Meridian Breeze No. 18 weather housing",
+      "desc": "Original-fit ornamental weather housing, not an operational sensor. Scalloped verdigris canopy, eight bronze stays, turned finial and four verified independent open annular louvers. Includes three LODs, editable source and native proof; no bridge scenery, engineering, or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-breeze-wind-sensor-housing",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-meridian-breeze-wind-sensor-housing-1.webp",
+      "morePreviews": [
+        "previews/ultra-meridian-breeze-wind-sensor-housing-2.webp",
+        "previews/ultra-meridian-breeze-wind-sensor-housing-3.webp",
+        "previews/ultra-meridian-breeze-wind-sensor-housing-4.webp",
+        "previews/ultra-meridian-breeze-wind-sensor-housing-5.webp",
+        "previews/ultra-meridian-breeze-wind-sensor-housing-6.webp"
+      ]
+    },
+    {
+      "name": "Studio Nine • Stage Door Wardrobe 18 costume rack",
+      "desc": "Exact-fit rolling backlot wardrobe art with two distinctly cut standalone hanging costumes, actual returned seams, empty sleeves and applied braid. Sage enamel feet and copper/brass bars on four grounded donor-height casters. Real WebGL matches the direct untouched Studio Nine Backlot near GLB at both angles; three verified rigid tiers, no outfit fitting or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-stage-door-wardrobe-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-studio-nine-stage-door-wardrobe-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-studio-nine-stage-door-wardrobe-rack-v2-2.webp",
+        "previews/ultra-studio-nine-stage-door-wardrobe-rack-v2-3.webp",
+        "previews/ultra-studio-nine-stage-door-wardrobe-rack-v2-4.webp",
+        "previews/ultra-studio-nine-stage-door-wardrobe-rack-v2-5.webp",
+        "previews/ultra-studio-nine-stage-door-wardrobe-rack-v2-6.webp"
+      ]
+    },
     {
       "name": "Ambercurl | Joiner’s Sweep Kit",
       "desc": "A formed, genuinely open green enamel dustpan with a turned grip, independently curled wood shavings, and paired folded finishing linens on a worn alder crate. Exact original kit envelope and pivot, three verified visual LODs.",
