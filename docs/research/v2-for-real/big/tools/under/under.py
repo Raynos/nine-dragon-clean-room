@@ -714,23 +714,23 @@ def block_walls(g):
     H=49.3/18; piece=lambda q,nm,kind,mat,u,v,y0,y1,L,T,r=0:q['raw'].append(dict(id=f"{q['id']}.{nm}",kind=kind,mat=mat,mid=[rd(u,v)[0],(y0+y1)/2,rd(u,v)[1]],size=[L,y1-y0,T],yaw=RY+r))
     join_=lambda q,nm,ty,*to:q.setdefault('rawj',[]).extend(dict(a=f"{q['id']}.{nm}",b=b_,type=ty) for b_ in to)
     for f in range(18):
-        y=-57.3+H*f; old=f<6; t=BT[0] if old else BT[1]; tm=BM if old else 'rc_old'; Q=lambda nm:P[IX[f'{g}.{f}.{nm}']]; pw=BP[0] if old else BP[1]; lintel=.4; vf=6.7 if old else 6.5; tp=t if old else BQ      # the four walls of the stair core are the only sound concrete in the thin part
+        y=-57.3+H*f; old=f<6; t=BT[0] if old else BT[1]; tm=BM if old else 'rc_old'; Q=lambda nm:P[IX[f'{g}.{f}.{nm}']]; pw=BP[0] if old else BP[1]; lintel=.4; vf=6.7 if old else 6.5; tp=t if old else BQ; ein=3.2-tp/2; pw_=CORE[0] if old else tp; ec=CORE[1] if old else .4      # the four walls of the stair core are the only sound concrete in the thin part. ein: the inner face of p and q
         for nm,v in (('n',-vf),('s',vf)):                                                                                 # a front: a pier at the end of each cross wall, lintels hinged between them; the part under a window is infill, only its weight counts
             q=Q(nm); q['raw']=[]; E=[(max(-11.8-t/2,u-pw/2),min(11.8+t/2,u+pw/2)) for u in BU]
             if BS<2: continue
             for a,(e0,e1) in enumerate(E): piece(q,f'pier{a}','wall',tm,(e0+e1)/2,v,y,y+H,e1-e0,t)
             for a in range(5): u0,u1=E[a][1],E[a+1][0]; piece(q,f'band{a}','wall','rc_old',(u0+u1)/2,v,y+H-lintel,y+H,u1-u0,t); q['raw'][-1]['weight']=24.5*(1.+.9*.7/lintel*(f<17)); join_(q,f'band{a}','pin',f"{q['id']}.pier{a}",f"{q['id']}.pier{a+1}")
-        for nm,u,d in (('w',-11.8,None),('e',11.8,None),('p',-3.2,(-4.7,0.)),('q',3.2,(0.,4.7)),('b',7.5,(0.,)))+((('a',-7.5,(0.,) if f>2 else None),) if f>1 else ()):      # the ends are blank: the neighbours stand four metres off. Over the hall the wall is a deep beam without a door
-            q=Q(nm); q['raw']=[]; e=vf-t/2; core=nm in 'pq'; m_='rc' if (nm,f)==('a',2) or core else tm; tw=tp if core else t
+        for nm,u,d in (('w',-11.8,None),('e',11.8,None),('p',-ein-pw_/2,(-4.7,0.)),('q',ein+pw_/2,(0.,4.7)),('b',7.5,(0.,)))+((('a',-7.5,(0.,) if f>2 else None),) if f>1 else ()):      # the ends are blank: the neighbours stand four metres off. Over the hall the wall is a deep beam without a door
+            q=Q(nm); q['raw']=[]; e=vf-t/2; core=nm in 'pq'; m_='rc' if (nm,f)==('a',2) or core else tm; tw=pw_ if core else t
             if d is None or BS<3: piece(q,'one','wall',m_,u,0,y,y+H,2*e,tw,90); continue
             E=[-e,*(v_ for d_ in d for v_ in (d_-.5,d_+.5)),e]                                                             # the stair opens east and west; the rooms north and south of it are reached from the flats beside them
             for a in range(len(d)+1): piece(q,f'part{a}','wall',m_,u,(E[2*a]+E[2*a+1])/2,y,y+H,E[2*a+1]-E[2*a],tw,90)
             for a,d_ in enumerate(d): piece(q,f'lintel{a}','wall','rc' if core else 'rc_old',u,d_,y+2.1,y+H,1.,tw,90); core or join_(q,f'lintel{a}','pin',f"{q['id']}.part{a}",f"{q['id']}.part{a+1}")
-        for nm,v in (('c',-2.8),('d',2.8)):                                                                               # the stair core: two walls between the middle cross walls, cast to them
-            q=Q(nm); q['raw']=[]; e=3.2-tp/2; tc=.4
+        for nm,v in (('c',-2.6-ec/2),('d',2.6+ec/2)):                                                                               # the stair core: two walls between the middle cross walls, cast to them
+            q=Q(nm); q['raw']=[]; e=ein; tc=ec
             if BC: piece(q,'one','wall','rc',0,v,y,y+H,2*e,tc)                                                             # no door in these two
-        w_=.6/2 if f==1 else t/2; c_=2.8+.2+.02 if BC else 2.69
-        for a,(u0,u1,v0,v1) in enumerate(((-11.8+t/2,-7.5-w_,-vf+t/2,vf-t/2),(-7.5+w_,-3.2-tp/2,-vf+t/2,vf-t/2),(7.5+t/2,11.8-t/2,-vf+t/2,vf-t/2),(3.2+tp/2,7.5-t/2,-vf+t/2,vf-t/2),(-3.2+tp/2,3.2-tp/2,-vf+t/2,-c_),(-3.2+tp/2,3.2-tp/2,c_,vf-t/2))):
+        w_=.6/2 if f==1 else t/2; c_=(2.6+ec if old else 3.02) if BC else 2.69; po=ein+pw_      # po: the outer face of p and q. The floors end at the core's faces: left as they were, the walls above would stand on them, and 123 blocks fall at rest
+        for a,(u0,u1,v0,v1) in enumerate(((-11.8+t/2,-7.5-w_,-vf+t/2,vf-t/2),(-7.5+w_,-po,-vf+t/2,vf-t/2),(7.5+t/2,11.8-t/2,-vf+t/2,vf-t/2),(po,7.5-t/2,-vf+t/2,vf-t/2),(-3.2+tp/2,3.2-tp/2,-vf+t/2,-c_),(-3.2+tp/2,3.2-tp/2,c_,vf-t/2))):
             if f==0 and a<2: continue
             A_='a.' if f>1 else 'steela'                                                                                   # each floor field lies on its own two walls
             v0,v1=(v0+.12 if a!=5 else v0),(v1-.12 if a!=4 else v1); thick=.28 if a>3 else BF
@@ -741,11 +741,13 @@ def block_walls(g):
             if (f,nm)==(2,'stS'):                                                                                          # the hatch on floor 4 (M6): the corner at walls q and d is left out of the wide landing. The front strip runs in one piece from wall p to wall q, the rest is cast to it
                 q['raw']=[]; y1=y+H; e_=3.2-tp/2; piece(q,'one','slab','rc',0,(HATCH[1]-.5)/2,y1-.2,y1,2*e_,HATCH[1]+.5); piece(q,'two','slab','rc',(HATCH[0]-e_)/2,(HATCH[1]+2.57)/2,y1-.2,y1,HATCH[0]+e_,2.57-HATCH[1]); join_(q,'one','none',*(f'{g}.2.{n_}.*' for n_ in 'nscd')); join_(q,'one','pin',f'{g}.2.p*',f'{g}.2.q*'); join_(q,'two','none',*(f'{g}.2.{n_}.*' for n_ in 'nscdq')); join_(q,'two','pin',f'{g}.2.p*'); join_(q,'two','fixed',q['id']+'.one'); q['draw']=[(tuple(r_['mid']),tuple(r_['size']),0.) for r_ in q['raw']]
             if (f,nm)==(4,'stS'):                                                                                          # the landing before the shelter: 50 cm thick, cut round the shelter's own floor and cast to it (building check, 22 December)
-                q['raw']=[]; y1=y+H; piece(q,'one','slab','rc',0,.175,y1-.5,y1,2*(3.2-tp/2),1.35); piece(q,'two','slab','rc',(3.2-tp/2-.59)/2,1.71,y1-.5,y1,3.2-tp/2+.59,1.72); join_(q,'two','pin',f'{g}.4.q.*',f'{g}.4.d.*'); join_(q,'two','fixed',q['id']+'.one'); q['draw']=[(tuple(r_['mid']),tuple(r_['size']),0.) for r_ in q['raw']]
+                q['raw']=[]; y1=y+H; piece(q,'one','slab','rc',0,.175,y1-.5,y1,2*(3.2-tp/2),1.35); piece(q,'two','slab','rc',(3.2-tp/2-.59)/2,1.725,y1-.5,y1,3.2-tp/2+.59,1.75); join_(q,'two','pin',f'{g}.4.q.*'); join_(q,'two','fixed',q['id']+'.one',f'{g}.4.d.one'); q['draw']=[(tuple(r_['mid']),tuple(r_['size']),0.) for r_ in q['raw']]
                 q=P[IX[f'{g}.5.pocket']]; q['raw']=[]; tw=-3.2+tp/2; top=y1+2.0389; W5=((-2.34+tw)/2,-2.34-tw)
                 piece(q,'floor','slab','rc',(tw-.59)/2,1.725,y1-.5,y1,-.59-tw,1.75); piece(q,'end','wall','rc',-.715,1.725,y1,top,1.75,.25,90); piece(q,'front0','wall','rc',W5[0],.975,y1,top,W5[1],.25); piece(q,'front1','wall','rc',-1.09,.975,y1,top,.5,.25); piece(q,'roof','slab','rc',(tw-.59)/2,1.725,top,top+.5,-.59-tw,1.75)
                 join_(q,'floor','pin',f'{g}.4.p.*',f'{g}.4.d.*',*(f"{q['id']}.{w_}" for w_ in ('end','front0','front1'))); join_(q,'floor','fixed',f'{g}.4.stS.one',f'{g}.4.stS.two'); join_(q,'roof','pin',f'{g}.5.p.*',f'{g}.5.d.*',*(f"{q['id']}.{w_}" for w_ in ('end','front0','front1'))); join_(q,'roof','none',f'{g}.5.stS.*')
                 q['draw']=[(tuple(r_['mid']),(.25,r_['size'][1],1.75) if r_['id'].endswith('.end') else tuple(r_['size']),0.) for r_ in q['raw']]
+        if INNER and f<17: join_(P[IX[f'{g}.{f}.stS']],'one','fixed',*(f'{g}.{f+1}.stAr{v_}.rail' for v_ in (0,1)))      # the grille of the next storey's lower flight is bolted to this landing
+CORE=[float(v) for v in os.environ.get('CORE','1.0,.8').split(',')]      # how thick the stair core's walls are from the raft to storey 5: p and q, c and d. They grew outward only (22 December), the stairwell between them stays. At 0.62 and 0.40 the shelter fell with the house
 HATCH=(1.45,1.10)      # the opening in floor 4's landing: from here to walls q and d, 1.44 by 1.47 m
 STE=.80      # width of the beam under the Red Door stair's wide landing: at 0.35 m it broke in one of seven cuts, at 0.80 it stands at 74% (tester's session, 22 December)
 INNER=os.environ.get('INNER','1')=='1'      # the Red Door's stair from the ground to the roof. Its landings go to the inner face of the core's walls. INNER=0 leaves it out, only to compare
@@ -754,11 +756,11 @@ SOLID='Red Door block' in IX                                                    
 def block():
     g='d.block'; n0=len(P); add('foundation',g+'.raft',(*rd(0,0)[:1],-58.6,rd(0,0)[1]),(24.6,2.6,14.6),RY,on='rock',col=STONE,g=g,dist=15)
     for f in range(18):
-        y=-57.3+(49.3/18)*f; h=49.3/18; old=f<6; t=.62 if old else .22; tm='rc_old'; c=(.36,.17,.12) if old else random.Random(f'rd{f//2}').choice(((.44,.40,.34),(.38,.36,.33),(.46,.38,.30))); dn=lambda nm:[f'{g}.{f-1}.{nm}'] if f else [g+'.raft']
+        y=-57.3+(49.3/18)*f; h=49.3/18; old=f<6; t=.62 if old else .22; tm='rc_old'; c=(.36,.17,.12) if old else random.Random(f'rd{f//2}').choice(((.44,.40,.34),(.38,.36,.33),(.46,.38,.30))); dn=lambda nm:[f'{g}.{f-1}.{nm}'] if f else [g+'.raft']; pt,ct=CORE if old else (BQ,.4); pu,cv=2.89+pt/2 if old else 3.2,2.6+ct/2
         # the theatre fills the west end, two storeys high; the stair core and the rooms east of it go down to the ground, and one steel girder carries the only cross wall over the hall
-        vf=6.7 if old else 6.5; W=[('n',0,-vf,24,0),('s',0,vf,24,0),('w',-11.8,0,13,90),('e',11.8,0,13,90),('p',-3.2,0,13,90),('q',3.2,0,13,90),('b',7.5,0,13,90),('c',0,-2.8,6.4,0),('d',0,2.8,6.4,0)]+([] if f<2 else [('a',-7.5,0,13,90)])
+        vf=6.7 if old else 6.5; W=[('n',0,-vf,24,0),('s',0,vf,24,0),('w',-11.8,0,13,90),('e',11.8,0,13,90),('p',-pu,0,13,90),('q',pu,0,13,90),('b',7.5,0,13,90),('c',0,-cv,6.4,0),('d',0,cv,6.4,0)]+([] if f<2 else [('a',-7.5,0,13,90)])
         for nm,u,v,L,r in W:
-            x,z=rd(u,v); add('wall',f'{g}.{f}.{nm}',(x,y+(h-.24)/2,z),(L,h-.24,(BQ if nm in 'pq' and not old else .4 if nm in 'cd' else t)),RY+r,on=[f'{g}.1.steela'] if nm=='a' and f==2 else dn(nm),mat=1,col=c,em=.55,p=(0,),g=g,dist=15,tm=tm)
+            x,z=rd(u,v); add('wall',f'{g}.{f}.{nm}',(x,y+(h-.24)/2,z),(L,h-.24,(pt if nm in 'pq' else ct if nm in 'cd' else t)),RY+r,on=[f'{g}.1.steela'] if nm=='a' and f==2 else dn(nm),mat=1,col=c,em=.55,p=(0,),g=g,dist=15,tm=tm)
         if f==1:
             x,z=rd(-7.5,0); add('beam',f'{g}.1.steela',(x,y+h-1.,z),(12.1,2.,.6),RY+90,on=[f'{g}.posta{e_}' for e_ in range(4)],mat=3,col=(.22,.12,.09),g=g,dist=15,tm='steel')
             for e_,v in enumerate((-5.6,-1.9,1.9,5.6)): x,z=rd(-7.5,v); add('column',f'{g}.posta{e_}',(x,(-57.3+y+h-2.)/2,z),(.8,y+h-2.+57.3,.9),RY,on=[g+'.raft'],mat=3,col=(.30,.05,.04),g=g,dist=15,tm='steel')
@@ -773,7 +775,10 @@ def block():
         y=-57.3+H_*f; lo=f'{g}.{f-1}.stW' if f else g+'.raft'; eu=3.2-(BT[0] if f<6 else BQ)/2                            # the inner face of walls p and q
         fr.box('slab',f'{g}.{f}.stS',(-eu,eu),(-.5,2.57),(y+H_-(.5 if f==4 else .2),y+H_),on=[f'{g}.{f}.p',f'{g}.{f}.q'],**k_); fr.box('slab',f'{g}.{f}.stW',(-eu,-1.05),(-2.61,-.5),(y+H_-.26,y+H_),on=[f'{g}.{f}.p',f'{g}.{f}.c',f'{g}.{f}.stS'],**k_); fr.box('slab',f'{g}.{f}.stH',(1.15,eu),(-2.6,-.52),(y+H_/2-.26,y+H_/2),on=[f'{g}.{f}.q',f'{g}.{f}.c'],**k_)
         if f!=4: fr.box('beam',f'{g}.{f}.stE',(-eu,eu),(-.5,HATCH[1] if f==2 else -.5+STE),(y+H_-.64,y+H_-.2),on=[f'{g}.{f}.p',f'{g}.{f}.q',f'{g}.{f}.stS'],**{**k_,'walk':False})      # under the hatch's landing it is as wide as the whole strip that is left, 1.60 m: with 0.80 the strip bent at 90%. HATCH is the opening. Else: under the free edge of the wide landing, 2.10 m over the floor, as high as the doors. Floor 5's landing is 50 cm thick and needs none
-        ST.flight(fr,f'{g}.{f}.stA',(-1.05,-1.03),(1.15,-1.03),y,y+H_/2,1.,8,g,15,[lo,f'{g}.{f}.stH'],sk,rails=(1,),clear=[f'{g}.{f}.stS*',f'{g}.{f}.stE*']); ST.flight(fr,f'{g}.{f}.stB',(1.15,-2.06),(-1.05,-2.06),y+H_/2,y+H_,1.,8,g,15,[f'{g}.{f}.stH',f'{g}.{f}.stW'],sk,clear=[f'{g}.{f}.c*'])
+        ST.flight(fr,f'{g}.{f}.stA',(-1.05,-1.03),(1.15,-1.03),y,y+H_/2,1.,8,g,15,[lo,f'{g}.{f}.stH'],sk,clear=[f'{g}.{f}.stS*',f'{g}.{f}.stE*']); ST.flight(fr,f'{g}.{f}.stB',(1.15,-2.06),(-1.05,-2.06),y+H_/2,y+H_,1.,8,g,15,[f'{g}.{f}.stH',f'{g}.{f}.stW'],sk,clear=[f'{g}.{f}.c*'])
+        for v_,(a_,b_) in enumerate(((-.75,.18),(.22,1.15))):                                                             # the open side of the lower flight: an iron grille on the edge of the landing beside it, in two lengths, 1.90 m high. A rail on the steps left 0.60 m by the walk's own rule on every storey, and 0.90 are needed (join, 22 December)
+            lo_=f'{g}.{f-1}.stS' if f else g+'.raft'; fr.box('flight',f'{g}.{f}.stAr{v_}.rail',(a_,b_),(-.47,-.39),(y,y+1.9),on=[lo_],g=g,dist=15); A_,Z_=fr.at(a_,-.43),fr.at(b_,-.43); P[-1].update(ends3=((A_[0],y+1.9,A_[1]),(Z_[0],y+1.9,Z_[1])),truss=True,strong='steel',rho=1.2,size=(b_-a_,1.9,.08))
+            [pipe((A_[0],y+h_,A_[1]),(Z_[0],y+h_,Z_[1]),.025,sk['hand']) for h_ in (.06,1.,1.88)]; [pipe((x_,y,z_),(x_,y+1.9,z_),.014,sk['hand']) for x_,z_ in (fr.at(a_+(b_-a_)*q_/6,-.43) for q_ in range(7))]
         if f==2: fr.dress((HATCH[0]-.08,HATCH[0]),(HATCH[1],2.57),(y+H_,y+H_+.12),3,(.22,.12,.09),dist=15); fr.dress((HATCH[0],eu),(HATCH[1],2.6),(y+H_-.2,y+H_-.16),3,(.20,.15,.11),dist=15)      # the hatch: a low steel frame on one side, and the trapdoor, shut, at the ceiling of the floor below
         if f==5: fr.box('slab',f'{g}.5.pocket',(-eu,-.59),(.85,2.6),(y-.5,y+2.54),on=[f'{g}.5.p',f'{g}.5.d',f'{g}.4.stS'],**{**k_,'walk':False})      # the shelter on floor 6: 2.0 by 1.5 m inside, in the corner of walls p and d, its door towards the stair. What falls on the stair falls on its lid
         if f%3==1: x,z=rd(2.2,-1.6); glow(x,y+2.3,z,(1.,.62,.28),2.2,7.,15)
@@ -809,7 +814,7 @@ def block():
             for nm,u0,u1,v0,v1 in parts_:
                 l,r_,f_,h_=max(u0,a0)+.01,min(u1,a1)-.01,max(v0,b0)+.01,min(v1,b1)-.01
                 if r_-l>.3 and h_-f_>.3: bx(f'rock:{g}.raft.{nm}:{k_}','ground','rock',l,r_,f_,h_,-262.,-59.9); k_+=1
-        q['rawj']=[dict(a=f'{g}.raft.{a_}',b=f'{g}.raft.{b_}',type='fixed') for a_ in ('front','back') for b_ in ('west','east')]+[dict(a=f'{g}.raft.west',b=f'{g}.cist{i}',type='pin') for i in (0,1)]
+        q['rawj']=[dict(a=f'{g}.raft.{a_}',b=f'{g}.raft.{b_}',type='fixed') for a_ in ('front','back') for b_ in ('west','east')]+[dict(a=f'{g}.raft.west',b=f'{g}.cist{i}',type='pin') for i in (0,1)]+[dict(a=f'{g}.raft.east',b=f'{g}.0.stAr{v_}.rail',type='fixed') for v_ in ((0,1) if INNER else ())]
     for e in (-1,1): grow(lambda u,d,e=e:rd(u*-e,(d-7.)*-e*-1 if e>0 else (d-7.)),23,-50,-9,0,RY,15,random.Random(f'rdg{e}'),1.3,1.9)
     sb=life.Bay(lambda a_,d_:rd(a_,d_),-58.,RY,15,random.Random('kang'))                                                 # Kang's door: five worn steps up from the street, a red frame, two leaves, one of them open
     for q_ in range(5): sb.box(-6,.07+q_*.14,-9.1+q_*.36,(6.4-q_*.5,.14,.5),0,(.30-.015*q_,.28-.015*q_,.25-.012*q_))

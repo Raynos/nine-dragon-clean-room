@@ -212,6 +212,19 @@ cast to two walls each. Under the free edge of the wide one lies a beam, 80 cm
 wide and 44 cm deep, on every floor but the one below the shelter. The first
 drawing held one landing at one wall only, and fell when the tester's session
 cut it finer. Headroom is 2.10 m under the beam and 2.08 m at the lowest place.
+The open side of each lower flight has no rail on its steps. An iron grille, 1.9 m
+high, stands on the edge of the landing beside it, in two lengths. The rail left
+0.60 m of clear way on every storey by the join's own rule, and 0.9 are needed.
+
+**The stair core is thicker from the raft to floor 6** (22 December): the walls
+at its ends are 1.0 m instead of 0.62, its two long ones 0.8 instead of 0.4. They
+grew outward only, so the stair keeps its 5.78 by 5.20 m, and the floors end at
+their faces. Before, the shelter fell when the house came down, because the two
+walls it hangs on gave way. The rooms beside the core lose 38 to 40 cm.
+**Not firm.** With the floors cut in three and 1.5 times the blow, two landings of
+the stair (floors 4 and 5) fall in the first fall; the shelter stands. With them
+cut in five and three flights 10 cm wider, 4 blocks of the terrace
+(`d.terrace.top4`) fall in the second: it was drawn into the block's raft.
 
 **The hatch on floor 4** (M6) is a corner left out of the landing by the well, 1.44
 by 1.47 m, for a platform on a rope. It has a low frame on one side and a shut
