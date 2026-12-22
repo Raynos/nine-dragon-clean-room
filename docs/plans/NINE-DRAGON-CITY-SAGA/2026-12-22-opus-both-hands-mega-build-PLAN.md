@@ -612,7 +612,7 @@ wind on.
 | W2d  | Mission file M16 to M20           | W1                | –    | Done   |
 | W3   | Side stories, and NAMES.md        | W1                | –    | Done   |
 | W4   | Codex Astra reviews it all again  | W2, W3            | –    | Done   |
-| W5   | K and M rows match the missions   | W4                | –    | Open   |
+| W5   | K and M rows match the missions   | W4                | –    | Done   |
 
 **Proof.** The owner's rulings in
 [the brief](../../research/v2-for-real/story-v2/BOTH-HANDS-BRIEF.md) and the list "What may
