@@ -21,7 +21,7 @@ const CALLED: Readonly<Record<string, string>> = { [HOME]: 'Stair street' };
 export const placeName = (id: string): string => CALLED[id] ?? id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 /** the place he stands in when he goes into the city at that mission's end: where it left him, if that is a place of the city already */
 const ENDS: Readonly<Record<string, string>> = { m1: 'night-market' };
-export const outOf = (mission: string): string => (ENDS[mission] in PLACES ? ENDS[mission] : HOME);
+export const outOf = (mission: string): string => [ZONES[mission]?.ends?.place, ENDS[mission]].find((x) => x !== undefined && x in PLACES) ?? HOME;
 /** the one after it; null: there is none yet */
 export const after = (id: string): string | null => HERE.find((x) => nth(x) === nth(id) + 1 && SEEN.includes(x)) ?? null;
 export async function missionOf(id: string): Promise<Mission> {

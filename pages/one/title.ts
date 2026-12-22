@@ -5,7 +5,7 @@ import { Menu } from '../../src/menu/menu';
 import { credits } from '../../src/menu/pages/credits';
 import { settingsPage } from '../../src/menu/pages/settings';
 import type { Shelf } from '../../src/zone/saves';
-import { placeName, TITLES } from './missions';
+import { HOME, outOf, placeName, PLACES, SEEN, TITLES } from './missions';
 
 /** The page opens itself again on the way from one place to the next. Read by index.html before any script is there: no title then, and the last
  *  picture of the place he leaves stands there, going dark, until the next one is drawn */
@@ -20,19 +20,30 @@ export function stands(to: { place?: string; mission?: string }, amid: boolean):
   document.getElementById('first')?.remove(); const at = document.createElement('div'), name = to.place !== undefined ? placeName(to.place) : TITLES[to.mission!] ?? '';
   at.id = 'first'; at.className = 'comes'; if (to.place !== undefined) at.dataset.place = to.place; else at.dataset.m = to.mission!.slice(1); if (amid) at.dataset.amid = ''; at.append(Object.assign(document.createElement('h1'), { textContent: name })); document.title = `Nine Dragon: ${name}`; document.body.append(at); return at;
 }
+/** Where he was last, by his save: what the title says first, and what loads behind it */
+export interface Was { /** he has a save */ been: boolean; /** he stood in the city, or his mission is done: then in this place of it, and else he would go to this one */ inCity: boolean; place: string; /** the mission he has begun and not finished */ midway: boolean; /** that one, or the first he has not done. None: he has done them all */ mission: string | null }
+export function wasAt(o: { /** the shelf's: his last mission, the place he is in, the place he stood in last */ mission: string | null; stay: string | null; stood: string | null; /** begun: it has a beat to go on from */ begun: (id: string) => boolean; done: (id: string) => boolean }): Was {
+  const { mission } = o, midway = !!mission && !o.done(mission) && o.begun(mission), over = !!mission && o.done(mission), open = (x: string | null): string | null => (x !== null && x in PLACES ? x : null);
+  return { been: !!mission || o.stay !== null, inCity: o.stay !== null || !midway, place: open(o.stay) ?? (over ? outOf(mission) : open(o.stood)) ?? HOME, midway, mission: midway ? mission : SEEN.find((id) => !o.done(id)) ?? null };
+}
 /** index.html has decided it: the address asks for nothing, and he does not come from another place */
 export const titled = (): boolean => document.body.classList.contains('titled');
 
-export interface TitleDoes { shelf: Shelf | null; /** the mission he is in the middle of (`midway`), else the first he has not done. None: he has done them all */ mission: string | null; midway: boolean; /** he has a save */ been: boolean; /** and stood in the city last */ inCity: boolean; city: () => void; story: () => void; }
+export interface TitleDoes extends Was { shelf: Shelf | null; city: () => void; story: () => void; }
 export const title = (o: TitleDoes): Page => ({
   id: 'title', title: 'Nine Dragon', han: '九龍', first: true,
-  rows: () => [
-    { act: o.been && o.inCity ? 'Continue in the city' : 'Enter the city', main: true, do: o.city },
-    ...(o.mission ? [{ act: !o.been ? 'Begin the story' : o.midway ? 'Continue the story' : 'Next mission', note: `${o.mission.slice(1)}. ${TITLES[o.mission] ?? ''}`, do: o.story }] : []),
+  rows: () => [...here(o),
     { go: 'Settings', open: settingsPage },
     { go: 'Credits', open: credits },
   ] satisfies Row[],
 });
+
+/** the first row goes on where he was: in the city, or in the mission he has begun and not finished. Only that one is ever called Continue */
+function here(o: TitleDoes): Row[] {
+  const name = o.mission ? `${o.mission.slice(1)}. ${TITLES[o.mission] ?? ''}` : '', city: Row = { act: o.been && o.inCity ? 'Continue in the city' : 'Enter the city', note: o.been && o.inCity ? placeName(o.place) : undefined, main: o.inCity, do: o.city };
+  const story: Row | null = o.mission ? { act: !o.been ? 'Begin the story' : o.midway ? `Continue: ${name}` : 'Next mission', note: o.midway ? undefined : name, main: !o.inCity, do: o.story } : null;
+  return [city, story].filter((x) => x !== null).sort((a, b) => Number(!!('main' in b && b.main)) - Number(!!('main' in a && a.main)));
+}
 
 /** Shows it. Done when he has chosen where to; the menu is gone then */
 export const choose = (o: Omit<TitleDoes, 'city' | 'story'>): Promise<'city' | 'story'> => new Promise((done) => {
