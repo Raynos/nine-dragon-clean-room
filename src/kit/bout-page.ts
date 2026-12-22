@@ -2,6 +2,8 @@
 //   ?room=hurts    which (src/kit/bouts/)      ?bot=well   a bot plays it; bot=<other> is one that must fail
 //   ?still=1       nothing runs by itself: bout.go(seconds) steps it, for films      ?beside=x,y,z  look at him from there
 //   ?tier=phone    as a phone has it           ?seed=2     the same fight again, or another one
+//   ?menu=1        asks for the level first, and pauses: P, Escape, Start or the button
+import { boutMenu } from './bout-menu';
 import { Mesh, MeshStandardNodeMaterial, PlaneGeometry } from 'three/webgpu';
 import { SpringCamera } from '../actors/camera';
 import { AudioEngine, listenToPage, wantsSilence } from '../audio/engine';
@@ -59,6 +61,7 @@ async function boot(): Promise<void> {
   fightCues(fight, audio);
   if (!wantsSilence(q, navigator.webdriver)) listenToPage(audio, document, window); else audio.setMuted(true);
   const touch = touchControls(input, phone || q.get('touch') === '1'), prompt = promptOn(input);
+  const menu = q.has('menu') ? await boutMenu(fight, input) : null;
 
   const was = { ...hero.pos }, feet = { ...hero.pos }, turned = { x: 0, y: 0 }, beside = q.get('beside')?.split(',').map(Number);
   let time = 0, shown = 0, sayT = 0, over = 0, headed = game.heading;
@@ -83,7 +86,7 @@ async function boot(): Promise<void> {
     for (const [f, p] of people) if (!fight.foes.includes(f)) { stage.scene.remove(p.body.group); people.delete(f); }
     const c = stage.camera;
     plain.draw(world, GONE, c.position, !(game as { ears?: { dark: boolean } }).ears?.dark); // (their bars would give them away)
-    if (beside) { c.position.set(feet.x + beside[0], feet.y + beside[1], feet.z + beside[2]); c.fov = 38; c.lookAt(feet.x, feet.y + 1, feet.z); } else { c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); c.fov = cam.fov; }
+    if (beside) { c.position.set(feet.x + beside[0], feet.y + beside[1], feet.z + beside[2]); c.fov = 38; c.lookAt(feet.x, feet.y + 1, feet.z); } else { c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); c.fov = cam.fov; c.near = cam.near; }
     c.updateProjectionMatrix(); c.updateMatrixWorld();
     const edge = body.edge(); blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); contact.update(world); view?.draw(world, feet, c); sounds.update(dt, cam.eye, cam.look);
     $('goal').textContent = game.ended === 'done' ? 'Done.' : game.ended === 'failed' ? 'Failed. Again starts it over.' : game.goal + (game.count ? `   ${game.count}` : '');
@@ -102,6 +105,7 @@ async function boot(): Promise<void> {
   let last = 0;
   stage.renderer.setAnimationLoop((now: number) => {
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now;
+    if (menu?.holds()) { input.consumeLook(turned); show(0, clock.between); return; }
     input.consumeLook(turned); cam.turn(turned.x, turned.y);
     for (let n = clock.advance(fight.pace(dt)); n > 0; n--) tick();
     show(dt, clock.between); touch(hero.hook !== null, kit.now());
