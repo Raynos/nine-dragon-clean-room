@@ -1,0 +1,115 @@
+// Everything that is said in one mission, for the page that plays it: the talks one taps through, what is said while he moves,
+// the shouts, and what people say as he goes by. The page says where he is in the script (`enter`), what has just happened
+// (`cue`) and how things stand (`tick`); who says what, and how long it stays, is known here and in moving.ts.
+//
+//   const words = new Words(quest, { log, voices, known: quests, after: (text) => goal.flash(text) });
+//   words.talk('bucket', () => ...)      the talk box. The fight and the captions wait while `words.talking`
+//   words.enter('roof'); words.cue('first-on-his-line');
+//   words.street('street-before')        people say these as he passes, one by one, each once; street(null): nobody
+//   words.tick(dt, { fight, busy, far, passer })        once a frame
+import { TalkBox, type Over } from './box';
+import { LINES, TALKS } from './book';
+import { Captions } from './caption';
+import type { Log } from './log';
+import { isSaid, type Outside, type Scene } from './lines';
+import { CALM, readFor, type Around } from './moving';
+import { NOTHING } from './talk';
+import type { Known } from '../zone/when';
+import type { Voices } from './voice';
+import './caption.css';
+
+/** m from which a passer-by is heard; s between two of them, and between a question and its answer */
+export const PASSER = 7, GAP = 5, ANSWER = 0.5;
+
+/** What people say as he goes by, in order. No DOM */
+export class Street {
+  now: Outside | null = null;
+  private readonly todo: Outside[];
+  private t = 0; private wait = 1.5; private calm = CALM;
+  constructor(scene: Scene, heard: ReadonlySet<string> = new Set()) { this.todo = scene.lines.filter(isSaid).filter((l) => l.how === 'street' && !heard.has(l.id)); }
+  get left(): number { return this.todo.length; }
+  /** `near`: how far the nearest of them is (m), null for nobody; `still`: nothing else is being said */
+  tick(dt: number, near: number | null, still: boolean, fight = false): void {
+    this.calm = fight ? 0 : this.calm + dt;
+    if (this.now) {
+      // (broken off by a fight or a talk, it is said again from the start)
+      if (!still || fight) { this.todo.unshift(this.now); this.now = null; this.wait = GAP; return; }
+      if ((this.t += dt) < readFor(this.now.text)) return;
+      this.wait = this.now.text.endsWith('?') && !this.now.han ? ANSWER : GAP; this.now = null;
+      return;
+    }
+    this.wait -= dt;
+    if (this.wait > 0 || !still || this.calm < CALM || near === null || near > PASSER) return;
+    this.now = this.todo.shift() ?? null; this.t = 0;
+  }
+}
+
+export interface Now extends Around { /** how far off the nearest passer-by is (m). Null, or left out: nobody */ passer?: number | null }
+export interface WordsOptions {
+  log: Log; voices?: Voices | null; known?: Known; home?: HTMLElement;
+  /** what stands on the screen after a talk that was skipped */
+  after?(text: string): void;
+  /** what he has heard, from `heard`, when he goes on from a save */
+  heard?: Readonly<Record<string, readonly string[]>>;
+}
+
+export class Words {
+  private readonly scenes: ReadonlyMap<string, Scene>;
+  private readonly had = new Map<string, Set<string>>();
+  private on: { id: string; captions: Captions } | null = null;
+  private box: TalkBox | null = null;
+  private people: { id: string; street: Street } | null = null;
+  private readonly passer = document.createElement('div'); private shown: Outside | null = null;
+
+  constructor(readonly quest: string, private readonly o: WordsOptions) {
+    this.scenes = new Map((LINES[quest]?.scenes ?? []).map((s) => [s.id, s]));
+    for (const [id, lines] of Object.entries(o.heard ?? {})) this.had.set(id, new Set(lines));
+    this.passer.className = 'caption passer'; this.passer.setAttribute('role', 'status');
+    (o.home ?? document.body).append(this.passer);
+  }
+  /** a talk box is up: nothing else may move him or hurt him */
+  get talking(): boolean { return !!this.box; }
+  /** what he has heard, by scene, for the save */
+  get heard(): Record<string, string[]> { this.keep(); return Object.fromEntries([...this.had].map(([id, s]) => [id, [...s]])); }
+
+  /** Opens a talk. `over` is told of its end, tapped through or skipped alike */
+  talk(name: string, over: (end: Over) => void): void {
+    const data = TALKS[`${this.quest}/${name}`];
+    if (!data) throw new Error(`no talk ${this.quest}/${name}`);
+    this.box?.remove();
+    this.box = new TalkBox(data, { log: this.o.log, voices: this.o.voices, known: this.o.known ?? NOTHING, over: (end) => { this.box = null; if (end.skipped && end.next) this.o.after?.(end.next); over(end); } }, this.o.home);
+  }
+  /** Where he is in the script. What was left unsaid in the scene before is dropped. The same scene again, after a retry, says nothing twice */
+  enter(id: string | null): void {
+    if (this.on?.id === id) return;
+    this.keep(); this.on?.captions.remove(); this.on = null;
+    if (id === null) return;
+    const { log, voices, known, home } = this.o;
+    this.on = { id, captions: new Captions(this.quest, this.scene(id), { log, voices, known, home, heard: this.had.get(id) }) };
+  }
+  cue(name: string): void { this.on?.captions.cue(name); }
+  street(id: string | null): void {
+    if (this.people?.id === id) return;
+    this.people = id === null ? null : { id, street: new Street(this.scene(id), this.had.get(id)) };
+  }
+  tick(dt: number, now: Now): void {
+    const busy = !!now.busy || this.talking;
+    this.on?.captions.tick(dt, { ...now, busy });
+    const still = !busy && !this.on?.captions.talk.caption;
+    this.people?.street.tick(dt, now.passer ?? null, still, now.fight);
+    const line = this.people?.street.now ?? null;
+    if (line === this.shown) return;
+    this.shown = line;
+    this.passer.classList.toggle('on', !!line);
+    if (!line) return;
+    this.mark(this.people!.id, line.id);
+    const han = document.createElement('span'), p = document.createElement('p');
+    han.lang = 'zh-Hant'; han.className = 'caption-han'; han.textContent = line.han ?? ''; p.textContent = line.text;
+    this.passer.classList.toggle('spoken-han', !!line.han); this.passer.replaceChildren(han, p);
+  }
+  remove(): void { this.enter(null); this.street(null); this.box?.remove(); this.box = null; this.passer.remove(); }
+
+  private scene(id: string): Scene { const s = this.scenes.get(id); if (!s) throw new Error(`no scene ${id} in ${this.quest}`); return s; }
+  private mark(scene: string, line: string): void { let s = this.had.get(scene); if (!s) this.had.set(scene, (s = new Set())); s.add(line); }
+  private keep(): void { if (this.on) for (const l of this.on.captions.talk.said) this.mark(this.on.id, l); }
+}

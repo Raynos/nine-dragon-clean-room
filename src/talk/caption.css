@@ -19,3 +19,7 @@
 /* on its side: between the thumbs */
 @media (max-height: 500px) and (min-aspect-ratio: 1/1) { .caption { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 46vw; font-size: 17px; padding: 5px 12px 7px; } }
 @media (prefers-reduced-motion: reduce) { .caption { transition: none; } }
+/* people in the street, as he goes by: smaller, and without a name */
+.caption.passer { font-size: 17px; font-style: italic; border-bottom-color: transparent; background: #090c1099; padding: 5px 14px 6px; }
+.caption.passer .caption-han { font-size: 20px; font-style: normal; }
+.caption.passer.spoken-han p { font-size: 16px; }
