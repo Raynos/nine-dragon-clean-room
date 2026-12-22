@@ -7,10 +7,12 @@ import { gzipSync } from 'node:zlib';
 import { createServer } from 'vite';
 
 /** what makes them, and the folder that gets towers.bin (zipped) and towers.json */
-const PLACES = [['/src/rides/valley-bake.ts', 'src/rides/valley'], ['/src/one/m2/valley-bake.ts', 'src/one/m2/valley']];
+const PLACES = [['/src/rides/valley-bake.ts', 'src/rides/valley'], ['/src/one/m2/valley-bake.ts', 'src/one/m2/valley'], ['/src/one/m3/city-bake.ts', 'src/one/m3/city']];
+// (one of them alone: ... bake-valley.mjs . m3)
+const only = process.argv[3] ?? '';
 const root = process.argv[2] ?? fileURLToPath(new URL('../..', import.meta.url)), server = await createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } });
 try {
-  for (const [module, folder] of PLACES) {
+  for (const [module, folder] of PLACES.filter(([, f]) => f.includes(only))) {
     const { bake } = await server.ssrLoadModule(module), from = Date.now(), { bytes, list } = bake(), zipped = gzipSync(bytes, { level: 9 }), put = (name, what) => { const f = `${root}/${folder}/${name}`; writeFileSync(f + '.new', what); renameSync(f + '.new', f); };
     mkdirSync(`${root}/${folder}`, { recursive: true }); put('towers.bin', zipped); put('towers.json', JSON.stringify(list));
     console.log(`${folder}: ${Object.entries(list).map(([k, packs]) => `${k} ${packs.map((p) => `${p.n} ${p.round ? 'round' : 'boxes'}`).join(' and ')}`).join(', ')}; ${((Date.now() - from) / 1000).toFixed(1)} s; ${(bytes.length / 1e6).toFixed(2)} MB, zipped ${(zipped.length / 1e6).toFixed(2)}`);

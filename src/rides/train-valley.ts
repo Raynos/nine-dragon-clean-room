@@ -15,6 +15,7 @@ import type { Block } from './cable-gorge';
 import { dress } from './gorge-dress';
 import { behind, gorgeAir, houseColour } from './gorge-paint';
 import { towersOf } from '../look/towers/mesh';
+import { hideUnseen } from '../look/towers/shipped';
 import { CEILING, GAP, LINE } from './line';
 import { plants, stairs, type Face } from './rail-wild';
 import { CAR } from './train';
@@ -26,9 +27,9 @@ type RGB = readonly [number, number, number];
 interface Hour { lit: number; power: number; sky: RGB; ground: RGB; sun: RGB; /** the sun lies on what is higher than this over the rails (m) */ rim: number; haze: RGB; thick: number; high: RGB; low: RGB; strip: RGB; under: RGB; /** the lamps of the low city */ on: number }
 export const HOURS: readonly Hour[] = [
   { lit: 0.12, power: 0.1, sky: [0.03, 0.04, 0.075], ground: [0.01, 0.01, 0.014], sun: [0, 0, 0], rim: 900, haze: [0.012, 0.016, 0.03], thick: 0.8, high: [0.008, 0.012, 0.03], low: [0.03, 0.036, 0.06], strip: [0.02, 0.02, 0.02], under: [0.012, 0.016, 0.03], on: 0.1 },
-  { lit: 0.34, power: 0.6, sky: [0.2, 0.25, 0.37], ground: [0.045, 0.05, 0.065], sun: [0, 0, 0], rim: 900, haze: [0.13, 0.15, 0.215], thick: 0.95, high: [0.05, 0.065, 0.12], low: [0.2, 0.215, 0.28], strip: [0.3, 0.2, 0.16], under: [0.085, 0.098, 0.14], on: 0.75 },
-  { lit: 0.2, power: 0.4, sky: [0.34, 0.4, 0.56], ground: [0.11, 0.095, 0.09], sun: [3.4, 1.75, 0.68], rim: 2, haze: [0.42, 0.33, 0.31], thick: 0.8, high: [0.13, 0.19, 0.36], low: [0.62, 0.42, 0.32], strip: [1.3, 0.62, 0.26], under: [0.26, 0.23, 0.26], on: 0.3 },
-  { lit: 0.03, power: 0.06, sky: [0.4, 0.5, 0.68], ground: [0.22, 0.2, 0.165], sun: [2.3, 1.95, 1.42], rim: -900, haze: [0.42, 0.53, 0.67], thick: 0.66, high: [0.2, 0.36, 0.72], low: [0.72, 0.78, 0.86], strip: [0.5, 0.4, 0.28], under: [0.42, 0.48, 0.56], on: 0 },
+  { lit: 0.34, power: 0.6, sky: [0.2, 0.25, 0.37], ground: [0.045, 0.05, 0.065], sun: [0, 0, 0], rim: 900, haze: [0.11, 0.115, 0.185], thick: 0.85, high: [0.05, 0.065, 0.12], low: [0.2, 0.215, 0.28], strip: [0.3, 0.2, 0.16], under: [0.085, 0.098, 0.14], on: 0.75 },
+  { lit: 0.2, power: 0.4, sky: [0.34, 0.4, 0.56], ground: [0.11, 0.095, 0.09], sun: [3.4, 1.75, 0.68], rim: 2, haze: [0.43, 0.31, 0.32], thick: 0.85, high: [0.13, 0.19, 0.36], low: [0.62, 0.42, 0.32], strip: [1.3, 0.62, 0.26], under: [0.26, 0.23, 0.26], on: 0.3 },
+  { lit: 0.03, power: 0.06, sky: [0.4, 0.5, 0.68], ground: [0.22, 0.2, 0.165], sun: [2.3, 1.95, 1.42], rim: -900, haze: [0.4, 0.47, 0.58], thick: 0.62, high: [0.2, 0.36, 0.72], low: [0.72, 0.78, 0.86], strip: [0.5, 0.4, 0.28], under: [0.42, 0.48, 0.56], on: 0 },
 ];
 /** the rails' own height here, the roofs' over it, and half the mouth of a tunnel */
 const ROOF = CAR.roof + CAR.rails, MOUTH = 3.9;
@@ -86,7 +87,7 @@ export class TrainValley {
   look(eye: Vec): void { this.eye.value.set(eye.x, eye.y, eye.z); this.sky.position.set(eye.x, eye.y, eye.z); }
   private far(c: N, P: N): N { return this.haze(c, length(P.sub(this.eye)), P.y); }
   /** `d` how far off, `y` how high */
-  private haze(c: N, d: N, y: N): N { const low: N = smoothstep(150, 10, y).mul(0.4).mul(this.air.thick), k: N = float(1).sub(exp(d.div(-430).mul(this.air.thick))).add(low).clamp(0, 1); return mix(c, this.air.haze, k.mul(0.93)); }
+  private haze(c: N, d: N, y: N): N { const low: N = float(1).sub(smoothstep(10, 150, y)), t: N = d.sub(30).max(0).div(330).mul(this.air.thick).mul(low.mul(0.85).add(1)); return mix(c, this.air.haze, float(1).sub(exp(t.negate())).mul(0.96)); }
   /** what light does to a plain colour here: `n` its normal, `y` its height */
   private dark!: (c: N, n: N, y: N) => N;
   /** trees, bushes and stairs, once the cliffs are there. Gives the lanterns on the stairs, and the way up them */
@@ -101,7 +102,7 @@ export class TrainValley {
     const packs = await (await import('./valley-ready')).ready(power), y: N = (positionWorld as N).y.sub((cameraPosition as N).y).add((this.eye as N).y);
     this.group.remove(this.plain); this.plain.geometry.dispose(); this.houses(this.blocks.filter((b) => (b as Leaning).slope));
     // (whole houses are awake and whole houses asleep: the same share of lamps as before, but in clumps)
-    for (const [name, k] of [['awake', 2.1], ['asleep', 0.12]] as const) { const mesh = towersOf(packs[name], { air: { ...this.air, lit: (this.air.lit as N).mul(k) }, place: (at, own) => own.add(at.xyz), far: (c) => this.haze(c, length(positionView as N), y) }); mesh.name = `the valley's houses, ${name}`; this.group.add(mesh); }
+    for (const [name, k] of [['awake', 2.1], ['asleep', 0.12]] as const) { const mesh = hideUnseen(towersOf(packs[name], { air: { ...this.air, lit: (this.air.lit as N).mul(k) }, place: (at, own) => own.add(at.xyz), far: (c) => this.haze(c, length(positionView as N), y) })); mesh.name = `the valley's houses, ${name}`; this.group.add(mesh); }
   }
   private plain!: THREE.Mesh;
   private houses(list: readonly Block[]): void {
@@ -126,7 +127,7 @@ export class TrainValley {
     const grain: N = noise(P.mul(0.02)).mul(0.3).add(noise(P.mul(vec3(1.1, 0.35, 1.1))).mul(0.3).mul(smoothstep(140, 40, away))).add(noise(P.mul(2.3)).mul(0.3).mul(close)).add(1).max(0.2), wall: N = float(1).sub(level);
     // Water comes over the lips and down in long dark tongues, narrower below. On what is level people have trodden ways, and there nothing grows
     const run: N = noise(vec3(P.x.mul(0.16), P.y.mul(0.012), P.z.mul(0.16)).add(70)), wet: N = smoothstep(0.12, 0.34, run.add(noise(vec3(P.x.mul(0.7), P.y.mul(0.03), P.z.mul(0.7))).mul(0.16)).sub(fract(bed.div(3)).oneMinus().mul(0.22))).mul(wall).mul(0.85), trod: N = smoothstep(0.045, 0.02, abs(noise(vec3(P.x.mul(0.021), 4, P.z.mul(0.021))))).mul(level);
-    const green: N = level.mul(0.9).mul(trod.oneMinus()).max(smoothstep(0.72, 0.95, f).mul(smoothstep(0.05, 0.35, noise(P.mul(vec3(0.06, 0.02, 0.06)).add(3)))).mul(0.8));
+    const green: N = level.mul(0.9).mul(trod.oneMinus()).max(smoothstep(0.72, 0.95, f).mul(smoothstep(-0.12, 0.2, noise(P.mul(vec3(0.06, 0.02, 0.06)).add(3)))).mul(0.8));
     const stone: N = mix(mix(vec3(0.115, 0.1, 0.082), vec3(0.19, 0.165, 0.132), tone), mix(vec3(0.05, 0.075, 0.03), vec3(0.12, 0.115, 0.085), smoothstep(-0.1, 0.25, noise(P.mul(0.05).add(7)))), green).mul(grain)
       .mul(mix(float(1), lip.mul(0.65).add(0.35).mul(cleft.mul(0.6).add(0.4)), wall)).mul(mix(float(1), float(0.42), wet)), late: N = (sun as N).mul(max(dot(nn, normalize(way as N)), 0)).mul(smoothstep((rim as N).sub(6), (rim as N).add(10), P.y.sub(LINE.high)));
     m.colorNode = this.far(stone.mul(mix(ground as N, sky as N, abs(nn.y).mul(0.6).add(0.35)).mul(mix(float(0.4), float(1), smoothstep(0, 190, P.y))).add(late)), P);

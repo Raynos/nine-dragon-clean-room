@@ -4,6 +4,7 @@ import { vnoise } from '../../core/rng';
 import { dice } from '../../look/stand/street';
 import { clothe, FLOOR, FRONTS, GLOW, HOMES, type P3, type Piece, PLAIN } from '../../look/towers/clothe';
 import { pack } from '../../look/towers/mesh';
+import { shaded } from '../../look/towers/shade';
 import { joined } from '../../look/towers/shipped';
 import far from './far.json';
 import houses from './houses.json';
@@ -34,7 +35,9 @@ function newTower(): Piece[] {
 }
 export function bake() {
   const box = ([x, y, z, a, u, c, yaw]: readonly number[], hue: P3, kind: Piece['kind']): Piece => ({ x, y: y + UP, z, hx: a / 2, hy: u / 2, hz: c / 2, yaw: yaw * Math.PI / 180, kind, hue }), k = 1.5;
-  const own = [...far.boxes.filter((q) => !q[7]).map((q) => box(q, [q[8] * k, q[9] * k, q[10] * k], PLAIN)), ...houses.houses.map((q) => box(q, [q[14] * k, q[15] * k, q[16] * k], HOMES)), ...more()];
-  const all = [...own, ...clothe(own, EYES, { near: 60, reach: 170, clear: 6, down: 230, up: 60, seed: 'from the wall' })], dark = (b: Piece): boolean => Math.hypot(b.x - PATCH.x, b.z - PATCH.z) < PATCH.r + 3;
+  // (the great round block before him is bare concrete in the model: people live in it. Nobody has a light there, it lies in the dark streets)
+  const lived = (b: Piece): Piece => b.hy < 3.5 || Math.max(b.hx, b.hz) < 1.3 ? b : { ...b, kind: HOMES, hx: Math.max(b.hx, 1.65), hz: Math.max(b.hz, 1.65) };
+  const own = [...far.boxes.filter((q) => !q[7]).map((q) => lived(box(q, [q[8] * k, q[9] * k, q[10] * k], PLAIN))), ...houses.houses.map((q) => box(q, [q[14] * k, q[15] * k, q[16] * k], HOMES)), ...more()];
+  const all = shaded([...own, ...clothe(own, EYES, { near: 60, reach: 170, clear: 6, down: 230, up: 60, seed: 'from the wall' })], own, { sun: [0.3, 1, -0.4], dull: 0.3 }), dark = (b: Piece): boolean => Math.hypot(b.x - PATCH.x, b.z - PATCH.z) < PATCH.r + 3;
   return { ...joined({ town: pack(all.filter((b) => !dark(b)), EYES), dark: pack(all.filter(dark), EYES), tower: pack(newTower(), EYES) }), blocks: all };
 }

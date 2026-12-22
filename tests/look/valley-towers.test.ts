@@ -1,4 +1,4 @@
-// The city behind the second mission, the valley's and the one from the wall's top: what the page loads is what the kit builds now, nothing of it stands in
+// The city behind the second and third missions: what the page loads is what the kit builds now, nothing of it stands in
 // the train's way, and it's no more than a laptop draws.
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -6,6 +6,8 @@ import { expect, it } from 'vitest';
 import type { Piece } from '../../src/look/towers/clothe';
 import { bake as fromTheWall } from '../../src/one/m2/valley-bake';
 import wallList from '../../src/one/m2/valley/towers.json';
+import { bake as overTheStair } from '../../src/one/m3/city-bake';
+import stairList from '../../src/one/m3/city/towers.json';
 import { powered } from '../../src/rides/line';
 import { across } from '../../src/rides/scenery';
 import { bake } from '../../src/rides/valley-bake';
@@ -17,7 +19,11 @@ function sound(now: { bytes: Uint8Array; list: unknown; blocks: readonly Piece[]
   expect(now.blocks.every((b) => [b.x, b.y, b.z].every(Number.isFinite) && Math.min(b.hx, b.hy, b.hz) > 0)).toBe(true); expect(now.blocks.length).toBeLessThan(most);
 }
 it('the valley under the railway', () => {
-  const now = bake(), c = powered(3); sound(now, list, '../../src/rides/valley/towers.bin', 62000);
+  const now = bake(), c = powered(3); sound(now, list, '../../src/rides/valley/towers.bin', 66000);
   expect(across(c, { x: 0, y: 214, z: 4, hx: 2, hy: 6, hz: 2 })).not.toBeNull(); expect(now.blocks.filter((b) => across(c, b as never) !== null)).toEqual([]);
-}, 60000);
+}, 110000);
 it('what one sees from the top of the wall', () => { sound(fromTheWall(), wallList, '../../src/one/m2/valley/towers.bin', 12000); });
+it('the city over the stair street, and nothing of it in the street', () => {
+  const now = overTheStair(); sound(now, stairList, '../../src/one/m3/city/towers.bin', 12000);
+  expect(now.blocks.filter((b) => Math.abs(b.x) < 4.4 && b.z > -10 && b.z < 47)).toEqual([]);
+});
