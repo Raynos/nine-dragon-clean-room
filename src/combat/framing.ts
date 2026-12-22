@@ -132,7 +132,7 @@ export class Framing {
     // (up there with the arm still short, as when the bow is put away, it would look straight down on a hat)
     shot.haste = this.over > 0.3 ? FRAME.haste : 1;
     // (and where the arm is short it comes in over his head: a step beside him and that near, he is out of the picture at its side)
-    this.near = damp(this.near, foe && !this.duel && aspect >= 1 ? clamp((2 - cam.arm) / 1.2, 0, 1) : 0, 8, dt);
+    this.near = damp(this.near, foe && !this.duel && aspect >= 1 ? clamp((2 - cam.arm) / 1.2, 0, 1) * clamp(shot.rise / 0.8, 0, 1) : 0, 5, dt);
     shot.side = this.duel ? -(aspect < 1 ? M.shoulderTall : M.shoulderWide) * this.on : aspect < 1 ? FRAME.sideTall * this.on : -M.shoulderWide * this.near; // (a duel has two people in it: neither shoulder)
     // (an upright phone is close in while they are, and steps back for whoever runs at them from further off)
     const h = fight.hero.pos, off = Math.max(0, ...[foe, this.also, ...(foe ? fight.director.tells.filter((t) => !t.done && t.foe.alive).map((t) => t.foe) : [])].map((f) => (f ? Math.hypot(f.pos.x - h.x, f.pos.z - h.z) : 0)));
@@ -147,7 +147,7 @@ export class Framing {
     // (the look down comes with the climb, or it looks at the sky on the way)
     // (and with a wall at his back, where the arm is short and the lens is over his hat, it looks down as far as it must to have him in the picture)
     const him = foe && !this.duel ? this.down(feet) - cam.pitch : Infinity, least = foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : this.restTilt;
-    shot.tilt = this.tilt.from(shot.tilt).to(Math.min(least, him), him < least || this.over > 0.3 ? FRAME.up : FRAME.ease, dt, him < least ? 3 * FRAME.turnPush : FRAME.turnPush);
+    shot.tilt = this.tilt.from(shot.tilt).to(Math.min(least, him), him < least || this.over > 0.3 ? FRAME.up : FRAME.ease, dt, FRAME.turnPush);
     if (dt <= 0) return;
     const on = foe && free && this.turning, d = on ? angDiff(cam.yaw, this.wantYaw) : 0, far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = FRAME.turnRate + (FRAME.turnFar * (aspect < 1 ? FRAME.tallFar : 1) - FRAME.turnRate) * far;
     this.rate = spin(this.rate, d, max, dt, !free ? FRAME.turnDrop : this.duel ? this.own.push : FRAME.turnPush);
