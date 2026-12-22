@@ -83,6 +83,8 @@ describe('the animator', () => {
     // processor says nothing of what an update costs)
     return { slid, knee, elbow, ms: took.sort((a, b) => a - b)[took.length >> 1], finite };
   }
+  // (once unmeasured: whatever comes first is timed while its code is still warming up, a tenth slower than all after it)
+  measure('idle', 5);
   const all = Object.fromEntries(SCENARIOS.map((sc) => [sc, measure(sc, 5)])) as Record<Scenario, ReturnType<typeof measure>>;
 
   it('keeps a planted foot where it was planted', () => {
