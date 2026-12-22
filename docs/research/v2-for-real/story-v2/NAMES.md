@@ -16,37 +16,17 @@ Chinese, and every sign and shout in the missions.
 
 Nothing the player needs is only in Chinese.
 
-**Still to do**
+**Settled**
 
-For this file, `missions/side-stories.md` and `bosses-and-zone.md`.
-
-*To decide*
-
-- **Uncle Shing's show: English or Mandarin?** The plan says announcements are
-  Mandarin, but his show carries plot and most of his character. I have taken it
-  as English, and only the city's 晚安 as Mandarin.
-- **Captions.** The plan only says that tapped talk is English. I took captions
-  between named people the same way, and Zhen's one-word calls too.
-
-*For the mission writers*
-
-- M20: the card that says KWAN becomes 關美蘭 KWAN MEI-LAN.
-- Put in the new Chinese from the tables of signs and shouts. The mission files
-  still have the old.
-- Plant what the side stories need. The table is near the end of
-  `side-stories.md`.
-- Add any new sign, shout or name here. The new signs in `FOUNDATIONS.md` are
-  in, but for the tally in M11 (ALL TOLD 812, and IN 3).
-
-*For whoever takes over the side stories*
-
-- When the missions are rewritten, check every "opens" and "choose by" again.
-  They fit the old text.
-- Three are weaker than the rest: nos. 28, 2 and 21.
-
-*For a native speaker*
-
-- Everything marked **(?)**. The questions are in the last list.
+- **Uncle Shing's shows are in English.** They carry plot, and most of him. Only
+  the city's 晚安 and the station announcements are Mandarin.
+- **Zhen's four calls in M6 are shouted in Chinese,** with the English big in
+  the middle of the picture, because the player has to act on it: 鑽！ UNDER,
+  定！ STILL, 聽！ LISTEN, 探！ REACH. In M18 she only shapes the words.
+- **The Chinese in the mission files is the same as in the lists here.** A new
+  sign, shout or name goes into the lists too.
+- **The last part of this page, *For the Chinese speaker,*** is the only list of
+  signs and shouts. It is written to be handed over by itself.
 
 # Saying the names in English
 
@@ -415,114 +395,7 @@ meet. Hui 許 Xǔ and 徐 Xú would be close, so Tsui is 崔 Cuī.
 The Red Door keeps its English name. In Chinese always write the block or the
 theatre in full, never 紅門 alone.
 
-# Signs and writing
-
-*In the file now* is what the mission says today. *Zone* is
-`bosses-and-zone.md`. *New* is a sign from the change list in `FOUNDATIONS.md`,
-with its mission. Where both columns are the same, the Chinese is right as it
-stands.
-
-| In   | In the file now   | Use                       | Means                 |
-|------|-------------------|---------------------------|-----------------------|
-| M1   | 禁止帶刀 NO       | 請勿攜帶刀具              | Please carry no       |
-|      | BLADES, PLEASE    |                           | blades                |
-| M1   | 雙手 BOTH HANDS   | 雙手                      | Both hands            |
-| M1   | 夜市, and 市      | 夜市 / 市                 | Night market / market |
-|      | after the fall    |                           |                       |
-| M1   | A straw hat, and  | 懸賞                      | Reward offered        |
-|      | a reward          |                           |                       |
-| M2,  | YOU'RE NEXT!      | 很快就輪到您！ (?)        | Your turn is coming   |
-| M11  |                   |                           | soon!                 |
-| M3   | 四十樓，第六扇    | 四十樓，第六扇窗。        | Floor 40, sixth       |
-|      | 窗。              |                           | window.               |
-| M7   | 工作人員 staff    | 非工作人員禁止入內        | No entry except staff |
-|      | only              |                           |                       |
-| M12  | 後門 BACK DOOR    | 後門                      | Back door             |
-| M12, | 勿碰 and          | 勿碰 / 這個也別碰         | Do not touch / don't  |
-| M20  | 這個也勿碰        |                           | touch this one either |
-| M13, | 第一發電站        | 第一發電站                | First Power Station   |
-| M20  |                   |                           |                       |
-| M13, | 辦妥 done         | 辦妥                      | Settled               |
-| M19  |                   |                           |                       |
-| M13, | Card: an evening  | 敬邀參加舞會 (?)          | You are invited to a  |
-| M15  | of dancing        |                           | ball                  |
-| M13, | LOVE FROM UNCLE   | 成叔的一點心意 (?)        | A small token from    |
-| M19  | SHING             |                           | Uncle Shing           |
-| M13, | OPENING SOON      | 即將開幕                  | Opening soon          |
-| M19  |                   |                           |                       |
-| M13  | Under-the-River   | 河底湯 (?)                | Riverbed soup         |
-|      | Soup              |                           |                       |
-| M16  | 空氣廠 AIR WORKS  | 中央通風站 (?)            | Central ventilation   |
-|      |                   |                           | station               |
-| M16  | 嚴禁煙火 NO FLAME | 嚴禁煙火                  | No smoking or open    |
-|      |                   |                           | flame                 |
-| M16  | 第四風機 ENGINE 4 | 四號風力發電機 (?)        | Wind generator no. 4  |
-| M16  | Then 2, and 7,    | 二號 七號 九號風力發電機  | The same, nos. 2, 7,  |
-|      | and 9             | (?)                       | 9                     |
-| M16  | THIS ROOM ONLY    | 本室專用                  | For the use of this   |
-|      |                   |                           | room only             |
-| M17  | 四萬人的新家      | 四萬人的新家              | New homes for forty   |
-|      |                   |                           | thousand              |
-| M19  | Card: "Zhen. Move | 阿真：先把人全部接上去。  | Zhen: bring everyone  |
-|      | them all first."  | 辦妥 (?)                  | up first. Settled     |
-|      | done              |                           |                       |
-| M20  | 風機 ENGINES      | 風力發電                  | Wind power            |
-| M20  | Card: KWAN        | 關美蘭 KWAN MEI-LAN (?)   | Her full name. Change |
-|      |                   |                           | both                  |
-| M20  | A girl named      | 十二樓的小女孩，取名小十  | The little girl on    |
-|      | Eleven            | 一。 (?)                  | floor 12 is named     |
-|      |                   |                           | Little Eleven.        |
-| New  | M2, the poster:   | 早上：整條街走貨運道。晚  | Mornings: whole       |
-|      | MORNINGS, YOUR    | 上：四十位幸運兒搭玻璃電  | streets, by the goods |
-|      | WHOLE STREET...   | 梯！ (?)                  | road. Evenings: forty |
-|      |                   |                           | lucky ones ride the   |
-|      |                   |                           | glass lift!           |
-| New  | M4, WARD 9 OF 23  | 第九坊 (共二十三坊) (?)   | Ward 9 (23 wards in   |
-|      |                   |                           | all)                  |
-| New  | M4, No telephones | 樓上尚未接通電話，請寫    | Telephones not        |
-|      | up there yet      | 信。                      | connected upstairs    |
-|      |                   |                           | yet. Please write.    |
-| New  | M5, stamp: NOT AT | 收件人尚未遷入            | Addressee has not     |
-|      | THIS ADDRESS YET  |                           | moved in yet          |
-| New  | M7, the log:      | 玻璃電梯 / 貨梯 一至四號  | Glass lift / goods    |
-|      | GLASS LIFT, and   |                           | lifts, nos. 1 to 4    |
-|      | GOODS LIFTS 1 TO  |                           |                       |
-|      | 4                 |                           |                       |
-| New  | M11, TO THE LIFT  | 往電梯                    | To the lift           |
-| New  | M16, DUST. ONE    | 內有粉塵，遇火即爆 (?)    | Dust inside. Explodes |
-|      | SPARK AND IT IS   |                           | if it meets a flame   |
-|      | GONE              |                           |                       |
-| New  | M16, the switch:  | 本室 / 全城               | This room / the whole |
-|      | THIS ROOM / CITY  |                           | city                  |
-| New  | M18, 10,116       | 門 10,116                 | 10,116 doors, fully   |
-|      | DOORS, FURNISHED. | 扇，傢俱齊全，已簽收。    | furnished, signed     |
-|      | SIGNED FOR        |                           | for.                  |
-| New  | M19, LAMPS and    | 燈 / 閘門                 | Lamps / gates         |
-|      | GATES             |                           |                       |
-| New  | M20, the lever:   | 公司 / 電站               | Company / power       |
-|      | COMPANY / STATION |                           | station               |
-| New  | M20, the two      | 全城供電：風力發電 /      | City supply: wind     |
-|      | pens: POWER TO    | 全城供電：第一發電站      | power / city supply:  |
-|      | THE CITY, FROM... |                           | First Power Station   |
-| Side | The closing       | 本樓住戶不足九戶，即行封  | Under nine homes,     |
-| 5    | notice            | 閉。晚間查驗。 (?)        | this block closes.    |
-|      |                   |                           | Evening inspections.  |
-| Side | K., doorman. One  | 康，看門的。押一個月工    | Kang, doorman. Bets a |
-| 7    | month's wages.    | 錢。不論哪一天。 (?)      | month's wages. No     |
-|      | Whenever it       |                           | matter which day.     |
-|      | comes.            |                           |                       |
-| Side | For the company's | 給戲班蓋屋頂 (?)          | To build the troupe a |
-| 7    | roof              |                           | roof                  |
-| Side | The letter room's | 已安頓好，勿念。 (?)      | Settled in. Don't     |
-| 11   | printed answer    |                           | worry about us.       |
-| Side | The dead people's | 已故                      | Deceased              |
-| 12   | cards             |                           |                       |
-| Side | received          | 已收件                    | Item received         |
-| 30   |                   |                           |                       |
-| Side | 市, and 夜 hung   | 夜市                      | Night market          |
-| 30   | back              |                           |                       |
-| Zone | 全勝 undefeated   | 全勝                      | Won them all          |
-| Zone | 四十一勝一負      | 四十一勝一負              | 41 wins, 1 loss       |
+# Why these words
 
 **Where I differ from `reviews/lines.md`.** For M1 it gives 禁止攜帶刀具,
 "carrying blades is prohibited". That is right too. I chose 請勿, "please
@@ -530,177 +403,7 @@ don't", because the English says please and the sign has Shing's smile on it.
 For the engines in M16 and M20, see question 12. For M13 it calls 上面！ natural
 and 頭頂！ more urgent, and I took the urgent one.
 
-# Shouts and chatter
-
-Mandarin in the air, with small English under it. Use full-width marks after
-Chinese: ！ and not !.
-
-Zhen's one-word calls in M6 and M18 (Under, Still, Listen, Reach) are not here.
-The player has to act on them at once, so I take them as English.
-
-| In   | In the file now   | Use                       | Means                 |
-|------|-------------------|---------------------------|-----------------------|
-| M1   | 先扣好！ Clip on  | 先扣好！                  | Clip on first!        |
-|      | first!            |                           |                       |
-| M1   | He's clipped!     | 他扣好了！別管他！        | He's clipped on!      |
-|      | Leave him!        |                           | Never mind him!       |
-| M1   | Come on, then!    | 來啊！                    | Come on!              |
-| M1   | 吃了嗎？ Have you | 吃了嗎？坐一會兒吧。      | Have you eaten? Sit   |
-|      | eaten? Sit down a |                           | for a while.          |
-|      | minute.           |                           |                       |
-| M2   | Uncle Shing said. | 成叔說的。                | Uncle Shing said so.  |
-| M2   | They've moved up! | 人都搬上去了！用不著了！  | They've moved up!     |
-|      | They won't miss   |                           | They won't need it!   |
-|      | it!               |                           |                       |
-| M2   | 喝湯！ Soup!      | 來，喝點湯！成叔說的！    | Here, have some soup! |
-|      | Uncle Shing said! |                           | Uncle Shing said so!  |
-| M3   | Company says      | 彭太太，公司說就今天！    | Mrs Peng, the company |
-|      | today, Mrs Peng!  |                           | says today!           |
-| M3   | I'm next week.    | 我排的是下星期，不是今    | I'm down for next     |
-|      | Next week isn't   | 天！                      | week, not today!      |
-|      | today.            |                           |                       |
-| M3   | 門倒了！          | 門倒了！                  | The door's down!      |
-| M4   | There's a queue,  | 要排隊的！                | You have to queue!    |
-|      | you know.         |                           |                       |
-| M4   | Please. We're     | 拜託，下一個就是我們。別  | Please, we're next.   |
-|      | next. Don't start | 在這裡鬧事。              | Don't make trouble    |
-|      | anything here.    |                           | here.                 |
-| M4   | Ren Tao! Step out | 任濤！出來！              | Ren Tao! Come out!    |
-|      | of there!         |                           |                       |
-| M4   | I'm working.      | 我在上班。                | I'm at work.          |
-| M5,  | 晚安！            | 晚安！                    | Goodnight!            |
-| M9,  |                   |                           |                       |
-| M13, |                   |                           |                       |
-| M20  |                   |                           |                       |
-| M6   | Whoever cuffs him | 誰銬住他，誰就先上去！全  | Whoever cuffs him     |
-|      | goes up first!    | 家一起！                  | goes up first! The    |
-|      | Family and all!   |                           | whole family!         |
-| M6   | Nobody goes down  | 沒銬住他，誰都不准下樓！  | Till he's cuffed,     |
-|      | till he's in      |                           | nobody goes down!     |
-|      | cuffs!            |                           |                       |
-| M6   | Again, then.      | 那就再來。快。            | Then again. Quick.    |
-|      | Quickly.          |                           |                       |
-| M8   | No more than      | 同一個地方不准超過五十    | No more than fifty    |
-|      | fifty in one      | 人！                      | people in one place!  |
-|      | place!            |                           |                       |
-| M8   | Cut hats are an   | 戴缺角帽犯法！脫帽！ (?)  | Wearing a cut hat is  |
-|      | offence! Hats     |                           | against the law! Hats |
-|      | off!              |                           | off!                  |
-| M8   | Stay down. I've   | 別起來了。我埋的人夠多    | Don't get up. I've    |
-|      | buried enough     | 了。                      | buried enough people. |
-|      | people.           |                           |                       |
-| M9   | Goodnight,        | 河邊的朋友，晚安。 (?)    | Friends by the river, |
-|      | riverside.        |                           | goodnight.            |
-| M9   | Hurry up, he's    | 快點，他出來了！在報天氣  | Hurry, he's on! He's  |
-|      | on! He's doing    | 了！                      | doing the weather!    |
-|      | the weather!      |                           |                       |
-| M9   | Three floors! Did | 三層！看見沒有？那是我    | Three floors! See?    |
-|      | you see? That's   | 們！上面那是我們！        | That's us! Up there,  |
-|      | us! That's us up  |                           | that's us!            |
-|      | there!            |                           |                       |
-| M9   | Again. It's your  | 再來。耗掉的是你的時間。  | Again. It's your time |
-|      | hour you're       |                           | that's going.         |
-|      | losing.           |                           |                       |
-| M10  | Get up, Tao. The  | 起來，阿濤。時間快沒了。  | Get up, Tao. Time's   |
-|      | hour's going.     |                           | nearly gone.          |
-| M12  | Get back from     | 離那裡遠一點！            | Keep away from there! |
-|      | there!            |                           |                       |
-| M13  | 左邊！            | 左邊！                    | Left!                 |
-| M13  | 上面！            | 頭頂！                    | Above your head!      |
-| M13  | 後面！            | 後面！                    | Behind you!           |
-| M13  | Is this in the    | 這是節目嗎？              | Is this the show?     |
-|      | show?             |                           |                       |
-| M13  | That's my sister! | 那是我妹妹！你們看，那是  | That's my little      |
-|      | Look, that's my   | 我妹妹！ (?)              | sister! Look, that's  |
-|      | sister!           |                           | my little sister!     |
-| M13  | Isn't it good?    | 做得真像！簡直是她本人！  | It's so like her! It  |
-|      | That's her to the |                           | could be her!         |
-|      | life.             |                           |                       |
-| M13  | It's one of       | 是小飛做的！那條鯨魚也是  | Fei made it! She made |
-|      | Fei's! She did    | 她做的！                  | that whale too!       |
-|      | the whale!        |                           |                       |
-| M15  | Those two go up.  | 那兩個帶上去。戴帽子的歸  | Take those two up.    |
-|      | The hat's yours.  | 你們。                    | The one in the hat is |
-|      |                   |                           | yours.                |
-| M19  | Two o'clocks!     | 兩點的！時間到了！兩點    | Two o'clocks! Time's  |
-|      | Time's up! Two    | 的，出來！                | up! Two o'clocks,     |
-|      | o'clocks, out!    |                           | out!                  |
-| M19  | This stop's       | 這一站已經關了！          | This station is       |
-|      | closed!           |                           | closed!               |
-| M20  | You did! You      | 就是你！你還賴給貓！      | It was you! And you   |
-|      | blamed the cat!   |                           | blamed the cat!       |
-| M20  | Number nine! We   | 九號！大家都看見了！      | Number nine! Everyone |
-|      | can all see you!  |                           | can see!              |
-| M20  | 亮了！亮了！      | 亮了！亮了！              | It's lit! It's lit!   |
-| Side | 上去。            | 上去。                    | Up.                   |
-| 6    |                   |                           |                       |
-| Side | 左邊那個角！他在  | 左邊那個角！他在割！      | That left corner!     |
-| 6    | 割！              |                           | He's cutting it!      |
-| Side | 娘娘咳嗽好了。    | 娘娘不咳了。              | The goddess has       |
-| 6    |                   |                           | stopped coughing.     |
-| Side | The three bows    | 一拜天地！ 二拜高堂！     | First bow, to heaven  |
-| 13   |                   | 夫妻對拜！                | and earth! Second, to |
-|      |                   |                           | the parents! Now to   |
-|      |                   |                           | each other!           |
-| Side | 阿梅！            | 梅姨！                    | Auntie Mui!           |
-| 24   |                   |                           |                       |
-| Zone | 大火！ Fire!      | 大火！ (?)                | High flame!           |
-| Zone | 熱湯！ Hot soup!  | 熱湯！ (?)                | Hot soup!             |
-| Zone | 上菜！ Plates!    | 上菜！ (?)                | Food's going out!     |
-
-# For a native speaker
-
-Each of these is a draft. I would not record or paint any of them yet.
-
-**Names**
-
-1. **鐵路王, the Rail King.** Does it sound like a nickname for a man who runs
-   trains, or like a railway tycoon?
-2. **雨夫人, Madam Rain.** Is it a stage name anyone would take?
-3. **洪稽查, Inspector Hong.** Is 稽查 right for a company man who checks homes?
-4. **葛太太, Mrs Ko.** The usual character for Ko is 高, but then she and Mr Gao
-   in the lift would look like husband and wife.
-5. **嚴夫人, Madam Yim.** Is 夫人 too grand for somebody who smuggles families
-   out?
-6. **阿年, Nin, and 阿嵐, Lam.** Are they natural names for girls of nine? 寧
-   would be spelt Ning.
-7. **雪姨, Suet, and 堅叔, Kin.** Are they natural? Is the sound of 奸 a
-   problem?
-8. **紅門大廈, the Red Door block, and 紅門戲院, its theatre.** Said aloud, 紅門
-   is the same as 洪門, a secret society. Is the full name enough to stop that?
-9. **缺角帽, the cut hat.** Is there a better short word for a straw hat with a
-   slice cut out of the brim?
-
-**Signs**
-
-10. **YOU'RE NEXT!** The plain 下一個就是你 sounds like a threat. Is
-    很快就輪到您！ warm enough for a poster?
-11. **成叔的一點心意.** One ribbon goes on a wreath, a hoarding and a box.
-    Chinese has a set phrase for a gift, 敬贈, and another for a wreath, 敬輓.
-    This one tries to serve all three.
-12. **中央通風站 and 四號風力發電機.** The reviewer offers 中央供氣站 or
-    中央通風站. The door now warns of dust, not gas, so I chose 通風,
-    "ventilation". The reviewer suggests 四號風機 for the engine. On a wall
-    marked as a ventilation station, 風機 can also be read as a ventilation fan,
-    and the player has to understand that a whole wind engine feeds this room.
-    Are both heard that way?
-13. **關美蘭, Miss Kwan's full name on the card in M20.** Is it natural for a
-    woman of forty? Does the card now read as a name at first sight? 關 alone
-    also means "off", on the night everyone is asked to switch off.
-14. **敬邀參加舞會, 河底湯, the note to Zhen, the notice about Eleven,** the two
-    pieces of writing in side stories 5 and 7, the printed answer in no. 11, and
-    the new signs marked (?). Are they natural? Is 坊 a good word for a ward of
-    two hundred people?
-
-**Shouts**
-
-15. **河邊的朋友，晚安。** Only if Uncle Shing's show is in Mandarin. Would a
-    television host say it like this?
-16. **那是我妹妹！** Chinese has to choose older or younger. I chose younger.
-    The writer of M13 may know better.
-17. **大火！ 熱湯！ 上菜！** The three kitchen calls in `bosses-and-zone.md`.
-    The old ones were Cantonese kitchen words. Would a big Mandarin-speaking
-    kitchen shout these?
+Use full-width marks after Chinese: ！ and not !.
 
 # What I checked, and what I didn't
 
@@ -724,3 +427,348 @@ Each of these is a draft. I would not record or paint any of them yet.
   has said them aloud. The Cantonese behind the English spellings. The insults
   and brand names under *Avoid*, which are from memory. Nothing here has been
   seen by a native speaker.
+
+---
+
+# For the Chinese speaker
+
+This part can be handed over as it is. The game is set in a made-up city. Its
+people talk to the player in English, but they shout, chatter and write signs in
+Chinese: Mandarin in the air, traditional characters on the walls. A small
+English line sits under each.
+
+Everything here is a draft by somebody who doesn't speak the language. Please
+say what is wrong, what is stiff, and what nobody would ever say. **(?)** marks
+the ones we doubt most. Nothing is recorded or painted until you have seen it.
+
+*Where* is the mission, M1 to M20, or the side story by number. *Zone* means a
+fight out in the city.
+
+## Seventeen questions
+
+**About the names**
+
+1. **鐵路王, the Rail King.** Does it sound like a nickname for a man who runs
+   trains, or like a railway tycoon?
+2. **雨夫人, Madam Rain.** Is it a stage name anyone would take?
+3. **洪稽查, Inspector Hong.** Is 稽查 right for a company man who checks homes?
+4. **葛太太, Mrs Ko.** The usual character for Ko is 高, but then she and Mr Gao
+   in the lift would look like husband and wife.
+5. **嚴夫人, Madam Yim.** Is 夫人 too grand for somebody who smuggles families
+   out?
+6. **阿年, Nin, and 阿嵐, Lam.** Are they natural names for girls of nine? 寧
+   would be spelt Ning.
+7. **雪姨, Suet, and 堅叔, Kin.** Are they natural? Is the sound of 奸 a
+   problem?
+8. **紅門大廈, the Red Door block, and 紅門戲院, its theatre.** Said aloud, 紅門
+   is the same as 洪門, a secret society. Is the full name enough to stop that?
+9. **缺角帽, the cut hat.** Is there a better short word for a straw hat with a
+   slice cut out of the brim?
+
+**About the signs**
+
+10. **YOU'RE NEXT!** The plain 下一個就是你 sounds like a threat. Is
+    很快就輪到您！ warm enough for a poster?
+11. **成叔的一點心意.** One ribbon goes on a wreath, a hoarding and a box.
+    Chinese has a set phrase for a gift, 敬贈, and another for a wreath, 敬輓.
+    This one tries to serve all three.
+12. **中央通風站 and 四號風力發電機.** The first is a false sign on a steel
+    door: the city's air is made here. The second is on a brass plate inside,
+    and it has to be plain that a whole wind engine feeds this one room.
+    四號風機 is shorter, but could it be read as a ventilation fan?
+13. **關美蘭, Miss Kwan's full name on the card in M20.** Is it natural for a
+    woman of forty? Does the card now read as a name at first sight? 關 alone
+    also means "off", on the night everyone is asked to switch off.
+14. **敬邀參加舞會, 河底湯, the note to Zhen, the notice about Eleven,** the two
+    pieces of writing in side stories 5 and 7, the printed answer in no. 11, and
+    the signs marked (?). Are they natural? Is 坊 a good word for a ward of
+    two hundred people?
+
+**About the shouts**
+
+15. **那是我妹妹！** Chinese has to choose older or younger. I chose younger.
+    A stranger shouts it at a screen. Is it natural?
+16. **鑽！ 定！ 聽！ 探！** A woman shouts these at her brother in a falling
+    building, and he has to do each at once: slide under, stand still, listen,
+    reach. Is each one clear in a single breath?
+17. **大火！ 熱湯！ 上菜！** A head chef calls these to twenty-six cooks: high
+    flame, hot soup coming through, food's going out. Would a big
+    Mandarin-speaking kitchen shout them?
+
+## Every name
+
+Would a real person have it? Does it fit the age, and does it mean anything
+unlucky or silly?
+
+*The main missions.*
+Ren Tao 任濤, Ren Zhen 任真, Master Ren 任師傅, Uncle Shing 成叔,
+Mrs Fong 方太太, Yun 雲, Fei 飛, Kang 康, Bo 博, Wen 文, Ping 平, Mr Tse 謝先生,
+Miss Kwan 關美蘭 (?), Lam, her girl 阿嵐 (?), Ho 何, Mrs Au 歐太太, Kit 阿潔,
+Lok 阿樂, Mrs Peng 彭太太, Mr Gao 高先生, Su Wan 蘇婉, Mr Pang 龐先生,
+Mrs Lam 藍太太, Eleven 小十一.
+
+*The key bosses.*
+Rail King 鐵路王 (?), Madam Rain 雨夫人 (?), Foreman Wu 吳師傅,
+Brother Shek 石大哥, Lady Sung 宋老闆, Master Lo 羅師傅, Captain Yip 葉隊長,
+Doctor Lin 林醫生, Old Sze 施婆婆, Siu 蕭, General Mok 莫將軍.
+
+*The side stories, by number.*
+1 Tung 董, 1 Old Mr Fu 傅老先生, 2 Old Chu 朱師傅, 3 Kam 金, 4 Cheung 張,
+4 Nam 阿南, 5 Auntie Kiu 喬姨, 5 Wah 華叔, 5 Mr Lau 劉先生, 5 Miss Lei 李小姐,
+5 The Ngs 伍家, 6 Choi 蔡, 6 Keeper Yee 余廟祝, 7 Miss Chau 鄒小姐,
+8 Mrs Kwong 鄺婆婆, 8 Inspector Hong 洪稽查 (?), 9 Leung 梁, 9 Old Ming 明伯,
+10 Cheuk 卓, 11 Mrs Ko 葛太太 (?), 11 Postman Hui 許, 14 Mr Chor 楚先生,
+15 Sau 秀姨, 16 Shum 沈, 16 Kau 裘, 17 The Tongs 唐先生 唐太太, 18 Wing 阿榮,
+19 Guide Ting 丁導遊, 20 Jun 阿俊, 21 Mr Suen 孫先生, 22 Director Hau 侯董事,
+22 Bik-ha 碧霞, 22 Bik-ying 碧英, 23 Madam Yim 嚴夫人 (?), 24 Mui 梅,
+24 Yat 小逸, 24 Nin 阿年 (?), 25 Ngai 魏, 26 Mrs Tam 譚太太, 26 Hin 阿軒,
+27 Tak 阿德, 28 Mr Tai 戴先生, 29 Mr Chiu 趙先生, 30 Miss Ngan 顏小姐.
+
+*District bosses.*
+Luk 陸, Tsang 曾, Mrs Yiu 姚太太, Chow 周, Fok 霍, Szeto 司徒, Kwok 郭師傅,
+Yeung 楊管家, Mak 麥師傅, Tsui 崔, Captain Pui 裴隊長, Wai 韋, Chung 鍾,
+Hoi 阿海, Fung 馮.
+
+*Hidden masters.*
+Kei 祁師傅, Suet 雪姨 (?), Tang 鄧伯, Yuk 玉嬸, Kin 堅叔 (?), Loong 龍叔,
+Ching 清姨.
+
+*Rares, who go by what they do.*
+The Conductor 車掌, Next Week 下星期, The Eel 鰻魚, The Rim Walker 走欄杆的,
+The Twenty-First 第二十一個, The Mourner 哭喪的, The Stoker 燒爐的,
+The Caller 喊路的, The Magnet 磁鐵, The Feeder 餵鴿子的, Six O'Clock 六點鐘,
+The Guest 客人, The Collector 收帳的, The Reflection 倒影.
+
+*Places and things.*
+Red Door, a block 紅門大廈 (?), Red Door Theatre 紅門戲院 (?),
+Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
+
+## Every sign
+
+| Where     | Chinese                        | It should say                   |
+|-----------|--------------------------------|---------------------------------|
+| M1        | 請勿攜帶刀具                   | No blades, please               |
+| M1        | 雙手                           | Both hands                      |
+| M1, M20   | 夜市, and 市 alone             | Night market. After the fall    |
+|           |                                | only "market"                   |
+| M1        | 懸賞                           | Reward, over a drawing of a     |
+|           |                                | straw hat                       |
+| M2, M11   | 很快就輪到您！ (?)             | You're next! A happy poster     |
+| M2        | 早上：整條街走貨運道。晚上：四 | Mornings, your whole street, by |
+|           | 十位幸運兒搭玻璃電梯！ (?)     | the goods road. Evenings, forty |
+|           |                                | lucky ones in the glass lift!   |
+| M3        | 四十樓，第六扇窗。             | Floor 40, window 6              |
+| M4        | 第九坊 (共二十三坊) (?)        | Ward 9 of 23. A ward is about   |
+|           |                                | 200 people                      |
+| M4        | 樓上尚未接通電話，請寫信。     | No telephones up there yet.     |
+|           |                                | Please write                    |
+| M4        | 已安頓好，勿念。 (?)           | Settled in. Don't worry about   |
+|           |                                | us. Printed, the same for       |
+|           |                                | everyone                        |
+| M5        | 收件人尚未遷入                 | Not at this address yet. A      |
+|           |                                | stamp on returned post          |
+| M7        | 非工作人員禁止入內             | Staff only                      |
+| M7        | 玻璃電梯 / 貨梯 一至四號       | Glass lift / goods lifts 1 to 4 |
+| M11       | 往電梯                         | To the lift                     |
+| M11       | 總數 812 / 在內 3 (?)          | All told 812 / in 3. Two lines  |
+|           |                                | on a hand counter's screen      |
+| M12       | 後門                           | Back door                       |
+| M12, M20  | 勿碰 / 這個也別碰              | Don't touch / or that           |
+| M13, M20  | 第一發電站                     | First Power Station             |
+| M13, M19  | 辦妥                           | Done. Uncle Shing's stamp       |
+| M13, M15  | 敬邀參加舞會 (?)               | An evening of dancing. A        |
+|           |                                | printed card                    |
+| M13, M19  | 成叔的一點心意 (?)             | Love from Uncle Shing. One      |
+|           |                                | ribbon for a wreath, a hoarding |
+|           |                                | and a box                       |
+| M13, M19  | 即將開幕                       | Opening soon                    |
+| M13       | 河底湯 (?)                     | Under-the-River Soup. A joke    |
+|           |                                | product                         |
+| M16       | 中央通風站 (?)                 | Air works. A false sign: people |
+|           |                                | must believe the city's air is  |
+|           |                                | behind it                       |
+| M16       | 嚴禁煙火                       | No flame                        |
+| M16       | 內有粉塵，遇火即爆 (?)         | Dust. One spark and it is gone  |
+| M16       | 四號風力發電機 (?). Then 二號, | Engine 4. Then 2, 7 and 9       |
+|           | 七號, 九號                     |                                 |
+| M16       | 本室專用                       | This room only                  |
+| M16       | 本室 / 全城                    | This room / city. On a switch   |
+| M17       | 四萬人的新家                   | A new home for forty thousand   |
+| M18       | 門 10,116 扇，傢俱齊全，已簽   | 10,116 doors, furnished. Signed |
+|           | 收。                           | for                             |
+| M19       | 阿真：先把人全部接上去。辦妥   | Zhen. Move them all first.      |
+|           | (?)                            | Done. A card in his hand        |
+| M19       | 燈 / 閘門                      | Lamps / gates. On two sets of   |
+|           |                                | wheels                          |
+| M20       | 風力發電                       | Engines. On one side of the     |
+|           |                                | great switch                    |
+| M20       | 公司 / 電站                    | Company / station. The two ends |
+|           |                                | of a lever                      |
+| M20       | 全城供電：風力發電 / 全城供    | Power to the city, from the     |
+|           | 電：第一發電站                 | engines / from the First        |
+|           |                                | Station                         |
+| M20       | 關美蘭 (?)                     | Kwan Mei-lan. A name card       |
+| M20       | 十二樓的小女孩，取名小十一。   | A girl, floor 12, named Eleven. |
+|           | (?)                            | A notice                        |
+| Side 5    | 本樓住戶不足九戶，即行封閉。晚 | This block closes under nine    |
+|           | 間查驗。 (?)                   | homes. Inspections in the       |
+|           |                                | evening                         |
+| Side 7    | 康，看門的。押一個月工錢。不論 | K., doorman. One month's wages. |
+|           | 哪一天。 (?)                   | Whenever it comes               |
+| Side 7    | 給戲班蓋屋頂 (?)               | For the company's roof. A       |
+|           |                                | theatre company                 |
+| Side 12   | 已故                           | Deceased                        |
+| Side 30   | 已收件                         | Received                        |
+| Zone      | 全勝 / 四十一勝一負            | Undefeated / forty-one won, one |
+|           |                                | lost. A boxer's poster          |
+
+## Every shout
+
+| Where     | Chinese                        | It should say                   |
+|-----------|--------------------------------|---------------------------------|
+| M1        | 先扣好！                       | Clip on first!                  |
+| M1        | 他扣好了！別管他！             | He's clipped! Leave him!        |
+| M1        | 來啊！                         | Come on, then!                  |
+| M1, M12   | 吃了嗎？坐一會兒吧。           | Have you eaten? Sit down a      |
+|           |                                | minute                          |
+| M2        | 成叔說的。                     | Uncle Shing said                |
+| M2        | 人都搬上去了！用不著了！       | They've moved up! They won't    |
+|           |                                | miss it!                        |
+| M2        | 來，喝點湯！成叔說的！         | Soup! Uncle Shing said!         |
+| M3        | 彭太太，公司說就今天！         | Company says today, Mrs Peng!   |
+| M3        | 我排的是下星期，不是今天！     | I'm next week. Next week isn't  |
+|           |                                | today!                          |
+| M3        | 門倒了！                       | The door's down!                |
+| M4        | 要排隊的！                     | There's a queue, you know!      |
+| M4        | 拜託，下一個就是我們。         | Please. We're next              |
+| M4        | 任濤！出來！                   | Ren Tao! Step out of there!     |
+| M4        | 我在上班。                     | I'm working                     |
+| M5        | 只准用橡膠彈！她的命令！       | Stoppers only! Her orders!      |
+|           |                                | Rubber bullets                  |
+| M5 to M20 | 晚安！                         | Goodnight! The whole city says  |
+|           |                                | it back to the screen           |
+| M6        | 鑽！ 定！ 聽！ 探！ (?)        | Under! Still! Listen! Reach!    |
+|           |                                | One breath each                 |
+| M6        | 那就再來。快。                 | Again, then. Quickly            |
+| M6        | 誰銬住他，誰就先上去！全家一   | Whoever cuffs him goes up       |
+|           | 起！                           | first! Family and all!          |
+| M6        | 沒銬住他，誰都不准下樓！       | Nobody goes down till he's in   |
+|           |                                | cuffs!                          |
+| M8        | 同一個地方不准超過五十人！     | No more than fifty in one       |
+|           |                                | place!                          |
+| M8        | 戴缺角帽犯法！脫帽！ (?)       | Cut hats are an offence! Hats   |
+|           |                                | off!                            |
+| M8        | 別起來了。我埋的人夠多了。     | Stay down. I've buried enough   |
+|           |                                | people                          |
+| M9        | 再來。耗掉的是你的時間。       | Again. It's your hour you're    |
+|           |                                | losing                          |
+| M9        | 它有電池。                     | It's got a battery              |
+| M9        | 快點，他出來了！在報天氣了！   | Hurry up, he's on! He's doing   |
+|           |                                | the weather!                    |
+| M9        | 三層！看見沒有？那是我們！     | Three floors! Did you see?      |
+|           |                                | That's us!                      |
+| M10       | 起來，阿濤。時間快沒了。       | Get up, Tao. The hour's going   |
+| M10       | 停不了，是鐘控的！             | It won't stop! It's on the      |
+|           |                                | clock!                          |
+| M12       | 離那裡遠一點！                 | Get back from there!            |
+| M13       | 左邊！ 頭頂！ 後面！           | Left! Above you! Behind you!    |
+| M13       | 這是節目嗎？                   | Is this in the show?            |
+| M13       | 那是我妹妹！你們看，那是我妹   | That's my sister! Look, that's  |
+|           | 妹！ (?)                       | my sister!                      |
+| M13       | 是小飛做的！那條鯨魚也是她做   | It's one of Fei's! She did the  |
+|           | 的！                           | whale!                          |
+| M13       | 你昨天不是才收到她的信嗎？     | Didn't you have a letter from   |
+|           |                                | her yesterday?                  |
+| M15       | 平的，缺角的！缺角的貴一點！   | Plain ones, cut ones! Cut's     |
+|           |                                | extra! A hat seller             |
+| M15       | 那兩個帶上去。戴帽子的歸你們。 | Those two go up. The hat's      |
+|           |                                | yours                           |
+| M16       | 又一個！滾下去！ (?)           | Another one! Get off! A kite    |
+|           |                                | fighter, on his roof            |
+| M16       | 再來！                         | Again!                          |
+| M19       | 兩點的！時間到了！兩點的，出   | Two o'clocks! Time's up! Out!   |
+|           | 來！                           | To people who paid to breathe   |
+|           |                                | till two                        |
+| M19       | 這一站已經關了！               | This stop's closed!             |
+| M20       | 家裡的茶壺是誰打破的？         | Who broke the teapot at home?   |
+| M20       | 就是你！你還賴給貓！           | You did! You blamed the cat!    |
+| M20       | 九號！大家都看見了！           | Number nine! We can all see     |
+|           |                                | you!                            |
+| M20       | 亮了！亮了！                   | It's lit! It's lit!             |
+| Side 6    | 上去。                         | Up. An order                    |
+| Side 6    | 左邊那個角！他在割！           | Left corner! He's cutting it!   |
+| Side 6    | 娘娘不咳了。                   | The goddess has stopped         |
+|           |                                | coughing                        |
+| Side 13   | 一拜天地！二拜高堂！夫妻對拜！ | The three wedding bows          |
+| Side 24   | 梅姨！                         | Auntie Mui! A boy of six, to    |
+|           |                                | his nanny                       |
+| Zone      | 大火！ 熱湯！ 上菜！ (?)       | Fire! Hot soup! Plates! A head  |
+|           |                                | chef's calls                    |
+
+## What people say in the street
+
+Ordinary talk between neighbours, heard in passing.
+
+| Where     | Chinese                        | It should say                   |
+|-----------|--------------------------------|---------------------------------|
+| M11       | 別擠，大家都上得去。           | Don't push. We're all going up  |
+| M11       | 他們叫我們帶件暖的。           | They said bring something warm  |
+| M11       | 鑰匙我交給隔壁了。隔壁也走了。 | I left the key with next door.  |
+|           |                                | They've gone too                |
+| M11       | 噓，該來的時候就來了。         | Shh. It'll come when it comes   |
+| M11       | 她放他鑽過去的。她攔得住。     | She let him go under it. She    |
+|           |                                | could have stopped him          |
+| M11       | 河邊的人都搬走了，命真好。     | Riverside's all moved, then.    |
+|           |                                | Lucky things                    |
+| M11       | 那聲音？鑄造廠嘛，一直都是。   | That hum? Foundry. It's always  |
+|           |                                | been the foundry                |
+| M11       | 今晚鬼燈又多了。               | More of those ghost lamps       |
+|           |                                | tonight                         |
+| M12       | 靠著像靠爐子一樣。             | It's like leaning on a stove    |
+| M12       | 我奶奶說它早就淹了。           | My gran said it drowned         |
+| M12       | 牆會嗡嗡叫嗎？                 | Do walls hum?                   |
+| M12       | 噓，讓它叫。                   | Shh. Let it                     |
+| M12       | 我姐姐跟你們一起來的嗎？個子小 | Is my sister with you? Small.   |
+|           | 小的，愛哼歌。                 | She hums                        |
+| M12       | 你氣色不錯啊，九樓的。         | You look well, for floor nine   |
+| M12       | 這裡有圖書館，還有牙醫。       | There's a library. And a        |
+|           |                                | dentist                         |
+| M12       | 再一個鐘頭就乾了，先把襪子烤一 | It'll be dry in an hour. See to |
+|           | 烤。                           | your socks                      |
+| M13       | 來，坐這邊，快開始了。         | Come and sit. It's nearly on    |
+| M13       | 小飛做過一條鯨魚，就在河裡。   | Fei did a whale once. In the    |
+|           |                                | river                           |
+| M13       | 我們排下星期。肯定是下星期。   | We're next week. Definitely     |
+|           |                                | next week                       |
+| M13       | 我的狗是他親自找回來的。       | He found my dog, you know.      |
+|           |                                | Himself                         |
+| M13       | 她圍著我那條圍巾。             | She had my scarf on             |
+| M13       | 湯喝完，他就在碗底。           | You finish your soup, and there |
+|           |                                | he is                           |
+| M13       | 後面那個人呢？剛才還在。       | Where's the man at the back? He |
+|           |                                | was there just now              |
+| M13       | 給死人才擺空碗。               | We set out an empty bowl for    |
+|           |                                | the dead. (Brother Shek. He     |
+|           |                                | doesn't take one.)              |
+| M14       | 他們看我們的手幹什麼？         | What do they want with our      |
+|           |                                | hands?                          |
+| M14       | 空氣是任小姐親自守的，上面一道 | Zhen guards our air herself.    |
+|           | 鐵門。                         | One steel door, way up          |
+| M14       | 四個衛兵進去找她。進去了。     | Four guards went in to see her. |
+|           |                                | They went in                    |
+| M14       | 知道什麼就裝睡。               | If you know anything, be asleep |
+| M14       | 捏，二，三。你看，我會了。     | Squeeze, two, three. See? I've  |
+|           |                                | got it                          |
+| M14       | 我大拇指已經痛了。             | My thumbs hurt already          |
+| M14       | 是阿平。那雙手我認得。         | It was Ping. I know those hands |
+| M14       | 不是電視上看的，我人就在那裡。 | It wasn't on a screen. I was    |
+|           |                                | there                           |
+| M15       | 我兒子睡覺都戴著那頂帽子。     | My boy sleeps in that hat       |
+| M15       | 診所答應了。下一個是誰？       | Clinics said yes. Who's next?   |
+| M15       | 方太太請客？什麼時候的事？     | Mrs Fong's buying? Since when?  |
+| M15       | 就是他，別盯著看。             | That's him. Don't stare         |
+| M15       | 那頂帽子現在有人出價了。       | There's a price on that hat now |
+| M15       | 六條街，永遠亮著。樓梯街也在裡 | Six streets, for ever. Ladder   |
+|           | 面。                           | Street's one                    |
+| M15       | 換了我，起碼要八條。           | I'd have held out for eight     |
+| M15       | 噓，那是她的人。               | Shh. That's one of hers         |
