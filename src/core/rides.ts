@@ -60,10 +60,12 @@ export interface RideSpec {
   skin?: 'train';
   /** a lift's turn about y */
   yaw?: number;
-  /** m/s, when it is slower than its kind: a cable car */
-  speed?: number;
+  /** m/s, when it is slower than its kind: a cable car. Asked every tick when it is a way of finding out: a train that brakes for its bends, by no more than its kind can */
+  speed?: number | (() => number);
   /** a rail's car that hangs: it rolls `deg` to each side, once in so many metres of its way, about a point `over` metres above its floor; not at its stops */
   sway?: { deg: number; every: number; over: number };
+  /** how far a rail's car leans about its rails (rad), so many metres along: its left side up, or down when it is under 0 */
+  bank?: (s: number) => number;
 }
 /** a rider's camera: this far round from straight ahead (rad), this much higher than on foot (m: over the car's waist, down on the streets); and this far before their stop it turns to the door (m) */
 const OUTWARD = 0.8, LIFT = 1.5, ARRIVES = 22;
@@ -150,7 +152,6 @@ export class Ride {
   private readonly boxes: { b: BoxCol; shape: RAPIER.Cuboid; door: number; r: number }[][];
   private readonly lidAt: number;
   private readonly gateBodies: RAPIER.RigidBody[];
-  private readonly vmax: number;
   private readonly accel: number;
   private dir: 1 | -1 = 1;
   private wait = 0;
@@ -164,7 +165,6 @@ export class Ride {
   constructor(private phys: Physics, readonly spec: RideSpec, start = 0) {
     const rail = spec.kind === 'rail';
     this.track = new Track(spec.corners, spec.loop ?? rail, spec.radius);
-    this.vmax = spec.speed ?? (rail ? M.railSpeed : M.liftSpeed);
     this.accel = rail ? M.railAccel : M.liftAccel;
     this.stopS = spec.stops.map((st) => {
       const n = this.track.nearest(st.at);
@@ -190,6 +190,8 @@ export class Ride {
     for (const st of spec.stops) if (!st.street) this.reached.add(st.id);
     this.put();
   }
+
+  private get vmax(): number { const { speed, kind } = this.spec; return typeof speed === 'function' ? speed() : speed ?? (kind === 'rail' ? M.railSpeed : M.liftSpeed); }
 
   // ---------------------------------------------------------------- what the story and the save say
   isOpen(i: number): boolean { const id = this.spec.stops[i].id; return this.reached.has(id) && !this.shut.has(id); }
@@ -388,7 +390,8 @@ export class Ride {
     const goal = this.stopS[this.to!], L = this.track.length;
     let d = goal - this.s, way: 1 | -1 = d < 0 ? -1 : 1;
     if (this.track.loop) { d = ((d % L) + L) % L; if (d < 1e-6) d = this.v === 0 ? L : 0; way = 1; } else d = Math.abs(d);
-    this.v = Math.min(this.v + this.accel * DT, this.vmax, Math.sqrt(2 * this.accel * d));
+    const most = this.vmax;
+    this.v = Math.min(this.v > most ? Math.max(most, this.v - this.accel * DT) : Math.min(this.v + this.accel * DT, most), Math.sqrt(2 * this.accel * d));
     const go = Math.min(this.v * DT, d), n = Math.max(1, Math.ceil(go / STRIDE)), from = { ...h.pos };
     let turned = 0;
     for (let k = 0; k < n; k++) {
@@ -414,7 +417,7 @@ export class Ride {
     // a car stands on two bogies and not on its middle, so on a bend its ends keep to the line and do not swing out
     const m = s + ((cars - 1) / 2 - i) * pitch, k = this.spec.car.hz * BOGIE, p = this.track.at(m + k), q = this.track.at(m - k);
     const x = p.x - q.x, y = p.y - q.y, z = p.z - q.z, l = Math.hypot(x, y, z);
-    const at = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, z: (p.z + q.z) / 2 }, yaw_ = Math.atan2(x, z), rot = along({ dx: x / l, dy: y / l, dz: z / l }), w = this.spec.sway;
+    const at = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, z: (p.z + q.z) / 2 }, yaw_ = Math.atan2(x, z), lean = this.spec.bank?.(m) ?? 0, level = along({ dx: x / l, dy: y / l, dz: z / l }), rot = lean ? times(level, { x: 0, y: 0, z: Math.sin(lean / 2), w: Math.cos(lean / 2) }) : level, w = this.spec.sway;
     if (!w) return { ...at, yaw: yaw_, rot };
     let far = Infinity;
     for (const stop of this.stopS) far = Math.min(far, Math.abs(stop - s));

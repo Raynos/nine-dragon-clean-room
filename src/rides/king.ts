@@ -1,0 +1,107 @@
+// Who is on the roof with him (row K28). A stand-in for the Rail King (his own row makes the real one): only what the train asks
+// of a fight on it. One slow blade as long as the roof is wide, dragged so that its sparks show the side; a bow one second before
+// every beam; swings that come with the beams; there and back in the last bend. And Mrs Fong's men, in the dark of the ride with no power.
+import { foeHit, heroHp } from '../combat/balance';
+import type { Attack } from '../foes/data';
+import type { Blow, Foe } from '../foes/foe';
+import { flat, way } from '../foes/field';
+import { quits, type Act, type Grip, type Mind, type OwnKind, type Shown } from '../foes/mind';
+import { angDiff, clamp } from '../core/rng';
+import { M } from '../metrics';
+import { fromCar } from '../core/rides';
+import type { Passing } from './passing';
+import { alongAt, CAR, carAt } from './train';
+
+export const KING = {
+  /** the warning of his swing, and of the way back; the rest after it; and between two of them (s) */
+  wind: 1.3, again: 0.85, spent: 1.7, rest: 1.9,
+  /** half of Tao's health, clean */
+  bite: 0.5,
+  /** he bows this long before a beam (s) */
+  bow: 1,
+  /** with the beams: the blow lands this long before one (s) */
+  with: 0.22,
+  /** he cannot be beaten sooner than the ride has him beaten: the least that is left of him in each part of it */
+  least: { first: 0.68, second: 0.36, third: 0.05 },
+  /** what a cut from the front leaves of itself while he is not spent */
+  front: 0.3,
+  /** he goes round to the front of the train again, at this pace (m/s), for so long at most (s): what comes, comes from behind him, and the one before him sees it come */
+  round: 5.6, roundFor: 4,
+} as const;
+
+/** which part of the ride it is, for him */
+export interface Ground { part: 'first' | 'second' | 'third'; /** he swings with the beams, twice, and from which side the roof is high (1 left, -1 right, 0 level) */ withBeams: boolean; twice: boolean; high: number }
+
+export class King implements Mind {
+  readonly look: Shown & { side: number } = { stance: 'drag', k: 0, side: 1 };
+  readonly dogged = true;
+  swivel = 3;
+  /** where his blade will come from: 1 his own left, -1 his right. It is dragged on that side, and the sparks are there */
+  side = 1;
+  swings = 0;
+  spent = 0;
+  /** seconds he has been on his way round */
+  private rounds = 0;
+  constructor(readonly f: Foe, private readonly b: Grip, private readonly passing: Passing, private readonly ground: () => Ground) {}
+  /** seconds until he is under a beam */
+  get due(): number { return this.passing.due(this.f.pos)?.t ?? Infinity; }
+  tick(): void {
+    this.spent -= M.tick;
+    const bows = this.due < KING.bow && !(this.f.act && !this.f.act.tell.struck);
+    this.look.k = clamp((this.look.k ?? 0) + (bows || this.due < 0.3 ? M.tick / 0.22 : -M.tick / 0.3), 0, 1);
+    this.look.stance = this.spent > 0 ? 'spent' : 'drag'; this.look.side = this.side;
+  }
+  fight(): boolean {
+    const { f, b } = this, h = f.fight.hero.pos, g = this.ground(), w = way(f.pos, h), at = Math.atan2(w.x, w.z), due = this.due;
+    b.face(h, this.spent > 0 ? 1.2 : 5);
+    if (this.spent > 0) return true;
+    // (in a bend he swings from the high side, downhill)
+    if (g.high && b.ready('slash')) { const yaw = this.passing.ride.cars[0].pose.yaw, facing = Math.cos(f.facing - yaw) > 0 ? 1 : -1; this.side = g.high * facing; }
+    const front = this.front(), when = (front || this.rounds >= KING.roundFor) && (g.withBeams && due < 8 ? Math.abs(due - KING.wind - KING.with) < 0.06 : due > KING.wind + 0.7 || due < 0.05);
+    if (flat(f.pos, h) < 3.3 && when && Math.abs(angDiff(f.facing, at)) < 0.7) b.ask('slash');
+    if (due < KING.bow) return true;
+    // passed under, he is on the wrong side: he shoulders his way round to the front
+    const { ride } = this.passing, me = carAt(ride, f.pos), he = carAt(ride, h), ahead = alongAt(ride, me.i, me.l.z) - alongAt(ride, he.i, he.l.z);
+    if (ahead < 0.4 && this.rounds < KING.roundFor && !f.act) {
+      this.rounds += M.tick;
+      // (first to the side Tao leaves him, then past)
+      const side = Math.abs(he.l.x) > 0.25 ? -Math.sign(he.l.x) : me.l.x < 0 ? -1 : 1, beside = Math.abs(me.l.x - he.l.x) > 0.8, z = beside || ahead > -0.6 ? he.l.z + 2.6 : he.l.z - 0.7;
+      b.go(fromCar(he.pose, { x: side * 1.15, y: CAR.roof, z }), KING.round); return true;
+    }
+    if (ahead > 1) this.rounds = 0;
+    // after him, slowly: he gives no ground, and there is no way round him
+    const d = w.d; if (d > 2.5) b.go(f.fight.heroGround, d > 5 ? 3.6 : 2.1); else if (d < 1.3) b.step(-w.x, -w.z, 1.4);
+    return true;
+  }
+  /** is he nearer to the front of the train than Tao? */
+  private front(): boolean { const { passing: p, f } = this; return p.along(f.pos) - p.along(f.fight.hero.pos) > 0.4; }
+  strike(act: Act): boolean {
+    if (act.t <= 0) {
+      this.swings++;
+      const last = act.a.id === 'backhand' || !this.ground().twice;
+      if (last) this.spent = KING.spent; else act.a = { ...act.a, then: 'backhand', recover: 0.12 };
+      this.side = -this.side;
+    }
+    return false;
+  }
+  blow(b: Blow) {
+    const { f } = this, hot = this.spent > 0 || Math.abs(angDiff(f.facing, Math.atan2(-b.dx, -b.dz))) > 1.9, least = KING.least[this.ground().part] * f.maxHp;
+    if (!hot) f.fight.emit({ type: 'clang' });
+    const amount = Math.max(0, Math.min(b.amount * (hot ? 1 : KING.front), f.hp - least));
+    return { amount, poise: 0, knock: 0, blocked: !hot };
+  }
+  struck(): void { if (this.ground().part === 'third' && this.f.hp <= KING.least.third * this.f.maxHp + 1) quits(this.f); }
+  last(): boolean { quits(this.f); return true; }
+  /** on one knee, and he still knows where the beams are */
+  out(): void { this.look.stance = 'knee'; this.b.face(this.f.fight.hero.pos, 2); this.b.move(); }
+}
+const blade = (id: string, o: Partial<Attack>): Attack => ({ id, name: 'The rail', strike: 'arc', from: [0, 3.5], wind: KING.wind, recover: 1.1, cd: KING.rest, mul: 1, reach: 3.5, arc: 250, knock: 9, heavy: true, lock: 0.3, ...o });
+export function kingKind(level: number, passing: Passing, ground: () => Ground): OwnKind {
+  const mul = (KING.bite * heroHp(level)) / foeHit(level, level, 1);
+  return {
+    id: 'red_pole', family: 'works', name: 'The Rail King', zh: '', levels: [1, 20], outline: '', asks: 'Under it. Not over, not round.', hp: 6.5, speed: 3.6, keep: 2.4, poise: 99, radius: 0.5, height: 2, elite: true,
+    attacks: [blade('slash', { mul }), blade('backhand', { mul: mul * 0.8, wind: KING.again, chained: true })],
+    mind: (f, b) => new King(f, b, passing, ground),
+  } as OwnKind;
+}
+export const kingOf = (f: Foe | null | undefined): King | null => (f?.mind instanceof King ? f.mind : null);
