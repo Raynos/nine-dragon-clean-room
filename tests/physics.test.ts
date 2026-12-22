@@ -29,6 +29,17 @@ describe('cells', () => {
     expect([...boxesByCell([{ ...big, rot: turn('x', 0.3) }]).values()].flat()).toHaveLength(1);
   });
 
+  it('leaves a shape of its own whole at a border, so that a doorway stays as high as it was cut', async () => {
+    // the piece over a door, from 2.4 m up, across the border between two cells: cut in two, each half hung the whole shape about its own middle
+    const door = box(3, M.cellSize + 0.1, 5, 0.25, 2.3, 1), [x, y, z] = [door.hx, door.hy, door.hz];
+    const over: BoxCol = { ...door, hull: [-x, -y, -z, x, -y, -z, -x, y, -z, x, y, -z, -x, -y, z, x, -y, z, -x, y, z, x, y, z] };
+    const p = await Physics.create();
+    for (const [id, boxes] of boxesByCell([over])) p.addCell(id, { boxes });
+    p.refreshQueries();
+    const hit = (up: number) => p.cast(1, door.y - y + up, 5, 1, 0, 0, 4) !== null;
+    expect([hit(-1), hit(-0.1), hit(0.1), hit(2 * y - 0.1), hit(2 * y + 0.1), hit(2 * y + 1)]).toEqual([false, false, true, true, false, false]);
+  });
+
   it('come and go one by one: ground only where the cell is loaded', async () => {
     const p = await Physics.create();
     const cells = boxesByCell([box(0, 49.5, 0, 60, 0.5, 10)]);

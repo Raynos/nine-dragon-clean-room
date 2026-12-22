@@ -47,7 +47,8 @@ function spans(c: number, h: number, origin: number): [number, number][] {
 
 /**
  * Boxes sorted into their cells. An upright box is cut at the cell borders, so no cell's ground hangs on
- * its neighbour being loaded; a turned box goes whole to the cell its middle is in (keep those small).
+ * its neighbour being loaded; a turned box, or one with a shape of its own (hull), goes whole to the cell its
+ * middle is in (keep those small): half of it would still hang the whole shape about its own middle.
  */
 export function boxesByCell<B extends BoxCol>(boxes: readonly B[]): Map<CellId, B[]> {
   const cells = new Map<CellId, B[]>();
@@ -56,7 +57,7 @@ export function boxesByCell<B extends BoxCol>(boxes: readonly B[]): Map<CellId, 
     if (list) list.push(b); else cells.set(id, [b]);
   };
   for (const b of boxes) {
-    if (b.rot) { put(b); continue; }
+    if (b.rot || b.hull) { put(b); continue; }
     for (const [x, hx] of spans(b.x, b.hx, ORIGIN_XZ)) for (const [y, hy] of spans(b.y, b.hy, 0)) for (const [z, hz] of spans(b.z, b.hz, ORIGIN_XZ)) put({ ...b, x, hx, y, hy, z, hz });
   }
   return cells;
