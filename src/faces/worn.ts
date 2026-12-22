@@ -59,7 +59,7 @@ export class Worn {
         mesh.onBeforeRender = (r, _s, camera): void => this.seen(r as unknown as THREE.WebGPURenderer, camera);
       });
     }
-    this.takeOff(keep); this.cut();
+    this.takeOff(keep); this.hat(true); this.cut();
     const { update } = body; body.update = (dt, state = null): void => { update.call(body, dt, state); this.follow(dt); };
   }
 
@@ -67,11 +67,16 @@ export class Worn {
   static async on(body: Hero, name: string, o: WornOptions = {}): Promise<Worn> {
     const head = await readHead(name, o.close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']), { rig } = body, { eyes, chains } = head.file;
     const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000); mid.x = 0;
-    const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).sub(mid), over = chains.length ? shoulders(body, place) : null;
-    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, gathers: true, over }), place, !!o.keep);
+    const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).sub(mid), cloth = chains.length ? shoulders(body, place) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .01);
+    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, gathers: true, over, back }), place, !!o.keep);
   }
   /** the picture jumps to another place or time: the hair hangs still at once */
   cut(): void { this.follow(0); for (const p of this.people) { this.set(p); p.settle(); } }
+
+  /** Ren Tao's hat: whole, as it is until Zhen cuts it (mission 1, C3), or with the piece gone; in every size, and at once */
+  hat(whole: boolean): void { for (const p of this.people) p.whole(whole); }
+  /** the piece she cuts out, in the world, where it is at this moment; whoever asks adds it to the scene and moves it */
+  slice(): THREE.Group { return this.now_.slice(); }
 
   /** the body's own head and hat are not drawn any more */
   private takeOff(keep: boolean): void {
@@ -121,9 +126,9 @@ export class Worn {
   }
 }
 
-/** the body's shoulders and collar at rest, seen from above, in the head's space: long hair lies on them */
-function shoulders(body: Hero, place: THREE.Vector3): Ground {
-  const meshes = (body.meshes as THREE.Mesh[]).filter((m) => m.name === 'skin' || m.name === 'gear').map((m) => {
+/** the body's shoulders, collar and back at rest, in the head's space: long hair lies on them */
+function shoulders(body: Hero, place: THREE.Vector3): THREE.Mesh[] {
+  return (body.meshes as THREE.Mesh[]).filter((m) => m.name === 'skin' || m.name === 'gear').map((m) => {
     const p = m.geometry.attributes.position, from = m.geometry.index!, index: number[] = [];
     for (let i = 0; i < from.count; i += 3) {
       const of = [0, 1, 2].map((k) => from.getX(i + k)), y = of.map((k) => p.getY(k) - place.y);
@@ -131,6 +136,5 @@ function shoulders(body: Hero, place: THREE.Vector3): Ground {
     }
     const g = new THREE.BufferGeometry().setAttribute('position', p).setIndex(index), one = new THREE.Mesh(g); one.position.copy(place).negate(); return one;
   });
-  return Ground.under(meshes, .01);
 }
 const _a = new THREE.Matrix4(), _v = new THREE.Vector3();

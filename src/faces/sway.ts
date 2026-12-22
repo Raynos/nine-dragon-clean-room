@@ -6,6 +6,12 @@ import * as THREE from 'three/webgpu';
 export class Ground {
   readonly high: Float32Array;
   constructor(readonly x0: number, readonly z0: number, readonly wide: number, readonly deep: number, readonly cell = .005) { this.high = new Float32Array(wide * deep).fill(-9); }
+  /** the same field of a back, seen from behind: a plait hangs down it, and would only pile up on what is seen from above */
+  static behind(meshes: THREE.Mesh[], cell = .005): Ground {
+    return Ground.under(meshes.map((m) => { m.updateMatrix(); const one = new THREE.Mesh(m.geometry.clone().applyMatrix4(m.matrix).applyMatrix4(BEHIND)); return one; }), cell);
+  }
+  /** as `lift`, for a field made by `behind` */
+  push(p: THREE.Vector3, radius: number): boolean { p.applyMatrix4(BEHIND); const hit = this.lift(p, radius); p.applyMatrix4(BEFORE); return hit; }
   /** `meshes` stand in the space of the body; `past`: how many cells further than its edge the cloth is carried */
   static under(meshes: THREE.Mesh[], cell = .005, past = 2): Ground {
     const g = new Ground(-.36, -.34, Math.ceil(.72 / cell), Math.ceil(.64 / cell), cell), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), C = cell;
@@ -66,6 +72,8 @@ export interface Chain {
   swing?: number[];
 }
 
+/** what lies behind becomes up, and up becomes forward, moved so that a back lies on the grid */
+const BEHIND = new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, .30, 0, 0, 0, 1), BEFORE = BEHIND.clone().invert();
 const G = new THREE.Vector3(0, -9.81, 0), STEP = 1 / 120;
 
 export class Sway {
@@ -76,7 +84,10 @@ export class Sway {
   private readonly q = new THREE.Quaternion();
   /** the way things fall, in the space the hair swings in */
   readonly down = G.clone();
-  constructor(readonly chains: Chain[], readonly ground: Ground | null) {
+  /** the chains that hang down the back */
+  private readonly plait: boolean[];
+  constructor(readonly chains: Chain[], readonly ground: Ground | null, readonly back: Ground | null = null) {
+    this.plait = chains.map((c) => { const tip = c.rest[c.rest.length - 1]; return !!back && Math.abs(tip.x) < .04 && tip.z < -.15; });
     this.now = chains.map((c) => c.rest.map((p) => p.clone())); this.was = chains.map((c) => c.rest.map((p) => p.clone()));
   }
   /** let everything hang still where the head now is */
@@ -103,7 +114,7 @@ export class Sway {
       for (let r = 0; r < 5; r++) for (let i = 1; i < n; i++) {
         const long = c.rest[i].distanceTo(c.rest[i - 1]);
         now[i].sub(now[i - 1]).setLength(long).add(now[i - 1]);
-        if (this.ground?.lift(now[i], c.fat[i])) was[i].lerp(now[i], .12); // it drags on the cloth
+        if (this.plait[k] ? this.back!.push(now[i], c.fat[i]) : this.ground?.lift(now[i], c.fat[i])) was[i].lerp(now[i], .12); // it drags on the cloth
       }
     });
   }

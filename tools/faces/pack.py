@@ -140,6 +140,9 @@ root = hair['root']
 spots = {k: np.unique(t) for k, t in got.items()}
 cards = person.get('cards', False)
 swept = person.get('style') == 'swept'
+plait = cards and 'plait' in person.get('knot', {})
+if plait:
+    from tied import PLAIT, spine
 kind = hair['kind'][:, 0]
 if cards:
     from cards import grid, root_coverage, fit_forehead
@@ -197,6 +200,19 @@ def reduced_cards(size):
         if not step:
             continue
         across = 2 if kind[start] == WET else step
+        if plait and group == PLAIT:
+            across = 4 if cols > 9 and step == 4 else 2
+            # With most outer cards gone, the round bundles carry the hair colour.
+            if size == 'far' and kind[start] == FILL:
+                uv[start:end, 2] = (16 * SOLID + 15) / 255
+        elif plait and size == 'far' and kind[start] <= FILL:
+            # Keep the longer chords outside the simplified crown.
+            lift = np.clip((p[:, :, 1] - 10) / 50, 0, 1)
+            p += 2.8 * hair['nrm'][start:end].reshape(p.shape) * lift[:, :, None]
+        elif plait and step == 1:
+            across = 2
+            overlap = .58 * np.sin(np.linspace(0, np.pi, rows))
+            p += (p - p.mean(1, keepdims=True)) * overlap[:, None, None]
         indices = start + cols * samples(rows, step)
         tri = grid(indices, samples(cols, across))
         if swept and kind[start] == BABY and abs(p[0, :, 0].mean()) < 41 and p[0, :, 2].mean() > 0:
@@ -305,11 +321,27 @@ for c, mine in enumerate(groups + sweeps):
         up = mids[i, 1] > anchor
         above = np.clip((anchor + 18 - mids[i, 1]) / 18, 0, 1)
         bone[i[up]], share[i[up]] = [0, o], above[up]
+hang = {'bone': np.repeat(bone, widths, 0), 'share': np.repeat(share, widths)}
+hanging = len(long) + sum(map(len, sweeps))
+if plait:
+    knot = person['knot']
+    drop = np.r_[np.linspace(0, knot['plait'], 8), knot['plait'] + 50]
+    joints = spine(knot, drop)
+    fat = np.r_[np.linspace(knot['width'] / 2, 10, 8), 6]
+    chains.append((joints, fat))
+    hanging += int((layout[:, 3] == PLAIT).sum())
+    # A single weight field keeps the crossing locks together even where
+    # the sides of a card sit higher or lower than its middle.
+    braid = group == PLAIT
+    heights = joints[0, 1] - hair['pos'][braid, 1]
+    f = np.interp(heights, np.r_[-18, drop], np.arange(len(drop) + 1))
+    low = np.minimum(f.astype(int), len(drop) - 1)
+    hang['bone'][braid] = np.stack([low, low + 1], 1)
+    hang['share'][braid] = f - low
 head['chains'] = [{'joints': np.round(j, 1).tolist(), 'fat': np.round(f, 1).tolist()} for j, f in chains]
 for index, limit in limits.items():
     head['chains'][index]['swing'] = limit
-hang = {'bone': np.repeat(bone, widths, 0), 'share': np.repeat(share, widths)}
-print('chains', [len(j) for j, _ in chains], 'locks on them', len(long) + sum(map(len, sweeps)), 'of', len(many))
+print('chains', [len(j) for j, _ in chains], 'locks on them', hanging, 'of', len(many))
 
 for k, (t, at, strands) in {'hair': (hair['tri'], hair['pos'], strip), 'hair play': smaller('play'), 'hair far': smaller('far')}.items():
     into = k.split()[-1]

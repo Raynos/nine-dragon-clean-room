@@ -77,16 +77,21 @@ function normals(place: Float32Array, index: Uint16Array, same: Uint16Array): Fl
 
 /** Below the jaw the neck goes straight on down instead of widening to the shoulders: the game's bodies have collars, and shoulders of their own. */
 function straight(place: Float32Array, chin: number): void {
-  const from = chin - .010, mid = -.088, size = [0, 0, 0]; // half the width, and how far it reaches back and forward
-  for (let i = 0; i < place.length; i += 3) {
-    if (Math.abs(place[i + 1] - from) > .005 || place[i + 2] > -.030) continue;
-    size[0] = Math.max(size[0], Math.abs(place[i])); if (Math.abs(place[i]) < .02) size[1] = Math.max(size[1], mid - place[i + 2]);
+  // where it is narrowest from behind, a little above the chin's height: below that it may only get a touch wider, or a ledge stands over the collar
+  const mid = -.088; let top = chin, wide = Infinity, back = 0;
+  for (let y = chin + .035; y > chin - .012; y -= .004) {
+    let w = 0, b = 0, n = 0;
+    for (let i = 0; i < place.length; i += 3) if (Math.abs(place[i + 1] - y) < .008 && place[i + 2] < -.070) { n++; w = Math.max(w, Math.abs(place[i])); if (Math.abs(place[i]) < .02) b = Math.max(b, mid - place[i + 2]); }
+    if (n > 5 && b && w < wide) { wide = w; top = y; back = b; }
   }
-  size[2] = Math.max(.044, size[1]);
+  if (!back) return;
+  const ease = (x: number): number => { const u = Math.max(0, Math.min(1, x)); return u * u * (3 - 2 * u); }, front = Math.max(.044, back), soft = .05;
   for (let i = 0; i < place.length; i += 3) {
-    if (place[i + 1] > from) continue;
-    const z = place[i + 2] - mid, r = Math.hypot(place[i] / size[0], z / (z < 0 ? size[1] : size[2])); if (r <= 1) continue;
-    const u = Math.min(1, (from - place[i + 1]) / .014), k = 1 + (1 / r - 1) * u * u * (3 - 2 * u); place[i] *= k; place[i + 2] = mid + z * k;
+    const y = place[i + 1]; if (y > top) continue;
+    const z = place[i + 2] - mid, r = Math.hypot(place[i] / wide, z / (z < 0 ? back : front)); if (r <= 1) continue;
+    // (above the chin's height only the back of it: the jaw stays)
+    const u = ease((top - y) / .016) * Math.max(ease((chin - .004 - y) / .012), ease((-.045 - place[i + 2]) / .030)), k = 1 + ((1 + soft * (1 - Math.exp((1 - r) / soft))) / r - 1) * u;
+    place[i] *= k; place[i + 2] = mid + z * k;
   }
 }
 

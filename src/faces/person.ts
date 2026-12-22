@@ -5,7 +5,7 @@ import { t } from './tsl';
 import { skinMaterial, teethMaterial, wear } from './skin';
 import { Eyes, type EyeLook, type Size } from './eyes';
 import { hairMaterial, type HairLook } from './hair';
-import { HAT, drops, hatGeometry, hatMaterial } from './hat';
+import { HAT, WHOLE, drops, hatGeometry, hatMaterial, sliceGeometry } from './hat';
 import { collar, scarf } from './cloth';
 import { comb } from './comb';
 import { Ground, Sway, type Chain } from './sway';
@@ -24,6 +24,9 @@ export const LOOKS: Record<string, Look> = {
   runner: { grain: .8, dirt: .35, wet: .20, sun: .25, round: 'scarf', light: 'lamp' },
   fishmonger: { grain: .8, dirt: .45, wet: .35, sun: .55, round: 'scarf', light: 'lamp', hair: { root: [.016, .014, .014], tip: [.036, .034, .034], bound: [[0, 18, -88], [0, -40, -186]] } },
   cook: { grain: .8, dirt: .20, wet: .45, sun: .15, round: 'scarf', light: 'lamp', hair: { root: [.07, .067, .065], tip: [.15, .145, .14] } },
+  // mission 1: the young guard, who wears a helmet, and the owner of the night market
+  ho: { grain: .8, dirt: .12, wet: .20, sun: .12, round: 'scarf', light: 'lamp', rest: { browInnerUp: .12 } },
+  'mrs-fong': { grain: .8, dirt: .06, wet: .10, sun: .20, round: 'collar', light: 'lamp', hair: { root: [.74, .73, .71], tip: [.92, .915, .90], bound: [[0, 18, -88], [0, -52, -140]] } },
   watchman: { grain: .8, dirt: .35, wet: .20, sun: .45, tired: .5, round: 'scarf', light: 'lamp' },
 };
 
@@ -35,7 +38,7 @@ export function neck(file: HeadFile, left: number, down: number, to: THREE.Matri
   return to.makeRotationFromEuler(turn).setPosition(about.clone().sub(about.applyEuler(turn)));
 }
 
-export interface Options { /** the picture gathers frames (the game's does): strips of hair are cut hard, and the frames soften them */ gathers?: boolean; size?: Size; /** head, hair and hat alone: somebody else's body wears the clothes */ worn?: boolean; /** the shoulders of that body, in the head's space */ over?: Ground | null; bare?: boolean; clay?: boolean }
+export interface Options { /** the picture gathers frames (the game's does): strips of hair are cut hard, and the frames soften them */ gathers?: boolean; size?: Size; /** head, hair and hat alone: somebody else's body wears the clothes */ worn?: boolean; /** the shoulders of that body, in the head's space */ over?: Ground | null; /** its back, seen from behind */ back?: Ground | null; bare?: boolean; clay?: boolean }
 
 export class Person {
   readonly group = new THREE.Group();
@@ -77,11 +80,15 @@ export class Person {
     add('hair', geometry(head, `hair${size}`, false), hairMaterial(head, this.today.wet, { ...look.hair, cards: !!head.file.cards }, lies.length ? Ground.under(lies) : null, !o.gathers, cut === 'play'));
     if (look.comb) { const c = comb(); c.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.skull.add(c); }
     if (look.hat) {
-      const hat = new THREE.Mesh(hatGeometry(HAT, cut), hatMaterial(HAT, this.today.wet)); hat.castShadow = hat.receiveShadow = true;
-      this.hat.add(hat); if (cut !== 'far') this.hat.add(drops(HAT)); this.hat.position.set(0, look.hat.up, look.hat.back); this.hat.rotation.x = look.hat.tilt; this.skull.add(this.hat);
+      // both hats are there from the start, in one material: changing them costs nothing
+      const m = hatMaterial(HAT, this.today.wet), hats = [HAT, WHOLE].map((shape) => {
+        const one = new THREE.Group(), hat = new THREE.Mesh(hatGeometry(shape, cut), m); hat.castShadow = hat.receiveShadow = true;
+        one.add(hat); if (cut !== 'far') one.add(drops(shape)); this.hat.add(one); return one;
+      }), hat = hats[0].children[0] as THREE.Mesh;
+      hats[1].visible = false; this.hat.position.set(0, look.hat.up, look.hat.back); this.hat.rotation.x = look.hat.tilt; this.skull.add(this.hat);
       this.triangles.hat = hat.geometry.index!.count / 3;
     }
-    this.sway = new Sway(chains, cloth.length ? Ground.under(cloth) : o.over ?? null); this.turn(0, 0); this.settle();
+    this.sway = new Sway(chains, cloth.length ? Ground.under(cloth) : o.over ?? null, o.back ?? null); this.turn(0, 0); this.settle();
   }
   /** the same head in several sizes, which share their pictures */
   static async sizes(name: string, sizes: Size[], o: Options = {}): Promise<Person[]> {
@@ -89,6 +96,16 @@ export class Person {
   }
   static of(name: string, head: Head, sizes: Size[], o: Options = {}): Person[] { return sizes.map((size) => new Person(head, LOOKS[name], { ...o, size })); }
   static async load(name: string, o: Options = {}): Promise<Person> { return new Person(await readHead(name, !o.size || o.size === 'close' ? ['close', 'hair'] : [o.size]), LOOKS[name], o); }
+
+  /** his hat as it was before the cut, or with the piece gone */
+  whole(yes: boolean): void { const [cut, whole] = this.hat.children; if (whole) { cut.visible = !yes; whole.visible = yes; } }
+  /** the piece out of his hat, standing in the world where it was cut, about its own middle */
+  slice(): THREE.Group {
+    const g = sliceGeometry(HAT), mesh = new THREE.Mesh(g, hatMaterial(HAT, this.today.wet)), piece = new THREE.Group(), mid = new THREE.Vector3(); g.computeBoundingBox(); g.boundingBox!.getCenter(mid);
+    mesh.castShadow = mesh.receiveShadow = true; mesh.position.copy(mid).negate(); piece.add(mesh); // (its weave is drawn from where it lay in the hat, so the points stay as they are)
+    this.hat.updateWorldMatrix(true, false); this.hat.matrixWorld.decompose(piece.position, piece.quaternion, piece.scale); piece.position.copy(mid).applyMatrix4(this.hat.matrixWorld);
+    return piece;
+  }
 
   /** turn the head on the neck (radians): left, and down */
   turn(left: number, down: number): void {

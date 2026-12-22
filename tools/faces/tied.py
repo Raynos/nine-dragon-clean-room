@@ -318,13 +318,122 @@ def grow(strips, person, skin, used, tree):
         p += n * (sides(p) * lift * np.clip(border.query(p)[0] / 26, 0, 1))[:, None]
         ribbon(p, n, rand(.12, .19), STRAY)
 
-    wind(centre, radius, depth, rng, append, ribbon)
+    if 'plait' in knot:
+        first = len(strips)
+        plait(knot, rng, append, ribbon, strips)
+        anchor = used[tree.query(centre)[1]]
+        for strip in strips[first:]:
+            strip['across'][0][3] = PLAIT
+            strip['root'] = np.full(len(strip['pos']), anchor)
+    else:
+        wind(centre, radius, depth, rng, append, ribbon)
 
     # Add the finer hairs after winding so changes in their number leave the knot intact.
     fringe(True, 172, 2, extra=True)
     fringe(False, 510, 11, extra=True)
     fringe(True, 112, 5, outer=True)
     fringe(False, 228, 14, outer=True)
+
+
+PLAIT = -2
+CORD = 11
+
+
+def spine(knot, drop):
+    """The same centre line guides the weave and the joints down the back."""
+    origin = np.array(knot['centre'], float)
+    back = np.interp(drop, [0, 26, 65, 135, 220, 340, 480], [0, 8, 19, 43, 55, 64, 67])
+    return origin + np.stack([0 * drop, -drop, -back], -1)
+
+
+def plait(knot, rng, append, ribbon, strips):
+    length = knot['plait']
+    radius = knot['width'] / 2
+    depth = knot['depth'] / knot['width']
+    tau = 2 * np.pi
+    rand = rng.uniform
+
+    def tube(line, r, sides, play, far, kind=FILL):
+        angle = np.linspace(0, tau, sides + 1)
+        normal = np.stack([np.cos(angle), 0 * angle, np.sin(angle)], 1)
+        p = line[:, None] + r[:, None, None] * normal
+        along = np.gradient(p, axis=0)
+        n = unit(np.cross(np.cross(along, normal), along))
+        append(p, n, 1., kind, play, far)
+
+    # A narrow continuous core closes the spaces between the three lobes.
+    d = np.r_[np.linspace(-36, 0, 5), np.linspace(0, length, 37)[1:], length + np.array([5, 11, 17, 23])]
+    core = spine(knot, d)
+    core[:, 2] += np.interp(d, [-36, -18, 0, 16], [26, 17, 4, 0])
+    r = np.interp(d, [-36, -18, 0, 18, length, length + 23], [12, radius * .86, .72 * radius, .52 * radius, 6, .2])
+    tube(core, r, 8, 2, 4)
+
+    t = np.linspace(0, 1, 97)
+    d = length * t
+    axis = spine(knot, d)
+    size = radius * (1 - .41 * t)
+    bind = np.clip((length - d) / 16, 0, 1)
+    taper = np.clip(d / 12, 0, 1) * np.clip((length - d) / 5, 0, 1)
+    for j in range(3):
+        # Each lock traces a figure eight. At successive crossings the
+        # approaching outside lock passes behind the other one in head space.
+        a = tau * (4 * t + j / 3)
+        x = .57 * np.sin(a)
+        z = .39 * depth * np.sin(2 * a)
+        line = axis + np.stack([x, 0 * t, z], 1) * (size * (.46 + .54 * bind))[:, None]
+        r = size * (.47 + .025 * np.cos(6 * a)) * (.78 + .22 * bind)
+        tube(line, (.65 + .29 * taper) * r, 8, 2, 3)
+        for k in range(12):
+            angle = tau * k / 12 + .28 * np.sin(a + j) + rand(-.09, .09)
+            n = np.stack([np.cos(angle), 0 * t, np.sin(angle)], 1)
+            loft = r * (1.14 + .055 * np.sin(3 * a + k))
+            p = line + n * (loft * (.64 + .36 * taper))[:, None]
+            ribbon(p, n, r * (1.66 * taper + .28), BODY if k % 3 == 1 else FULL,
+                   2 if k % 3 == 0 else 0, 4 if k == 9 else 0, fade=taper[:, None], bend=.11)
+            # The exposed length of the card has neither a cut root nor a bare tip.
+            strips_uv = strips[-1]['uv']
+            strips_uv[:, 1] = .09 + .79 * strips_uv[:, 1]
+        for k in range(5):
+            angle = tau * k / 5 + .48 * np.sin(a + k)
+            n = np.stack([np.cos(angle), 0 * t, np.sin(angle)], 1)
+            p = line + n * (r + np.sin(np.pi * t) * (1 + 1.7 * np.sin(a * 2 + k)))[:, None]
+            ribbon(p[::2], n[::2], rand(.12, .18), STRAY)
+
+    # Blend the three shoulders into the sweep above the first crossing.
+    for j in range(20):
+        t = np.linspace(0, 1, 11)
+        a = tau * j / 20 + .45 * t
+        n = np.stack([np.cos(a), 0 * t, np.sin(a)], 1)
+        d = -33 + 57 * t + 6 * np.sin(13 * j) * (1 - t)
+        p = spine(knot, d) + n * (radius * (1.6 - .97 * t))[:, None]
+        p[:, 2] += np.interp(t, [0, .28, .52, 1], [33, 13, 2, 0]) + 3 * np.cos(5 * j) * (1 - t)
+        ribbon(p, n, 17 * (1 - .65 * t), BODY, 2 if j % 2 == 0 else 0, 3 if j % 4 == 0 else 0, bend=.24)
+
+    # Fan a few more locks over the back of the gather.
+    for j in range(11):
+        t = np.linspace(0, 1, 12)
+        d = -43 + 68 * t + 7 * np.sin(4 * j)
+        p = spine(knot, d)
+        p[:, 0] += (j - 5) * (6 - 4.5 * t) + 2 * np.sin(t * 6 + j)
+        p[:, 2] += np.interp(t, [0, .26, .54, .8, 1], [8, -9, -16, -12, -5]) + .34 * (j - 5) ** 2
+        n = np.broadcast_to([(j - 5) * .11, 0., -1.], p.shape)
+        ribbon(p, n, 14 - 6 * t, FULL, 3 if j % 3 == 1 else 0, bend=.16)
+
+    for j in range(70):
+        t = np.linspace(0, 1, 10)
+        a = tau * j / 70 + .29 * np.sin(t * 4 + j)
+        n = np.stack([np.cos(a), 0 * t, np.sin(a)], 1)
+        d = length - 2 + t * rand(37, 53)
+        p = spine(knot, d) + n * (rand(1, 6) + t * rand(0, 7) + 2 * np.sin(t * 5))[:, None]
+        if j < 32:
+            ribbon(p, n, rand(5, 10) * (1 - .96 * t), BODY if j % 2 else FULL,
+                   2 if j % 3 == 0 else 0, 3 if j % 5 == 0 else 0)
+        else:
+            ribbon(p, n, rand(.11, .19), STRAY)
+
+    # Two turns of fine cord at the waist.
+    d = length + np.linspace(-2, 2, 9)
+    tube(spine(knot, d), 7.3 + .45 * np.sin(np.linspace(0, 2 * np.pi, 9)) ** 2, 16, 2, 4, CORD)
 
 
 def wind(centre, radius, depth, rng, append, ribbon):

@@ -85,6 +85,11 @@ hat have to lose about a third in F5. Each person is about 4.3 MB of files.
 
 ### People in the street (row L16i)
 
+Ho, the young guard of mission 1 (19), is made the same way: 52,600 triangles close,
+12,000 play, 3,100 far. He wears a helmet; bare, his shorn head is two shades of brown.
+Mrs Fong (72) has 66,300, 13,300 and 3,900. Her plait swings, and on a body it slides
+down her back. It belongs to the head: her body needs none of its own.
+
 A porter (43), a tea seller (66) and a roofer (76), made the same way from
 paintings of people who don't exist. A fourth, a carrier (27), is being mended:
 judges call her a doll, for her hairline and waxy skin.
@@ -135,7 +140,9 @@ What makes a person himself is in that person's file in `tools/faces/people/`.
 head on what `create()` made: two sizes, changed by how large it is in the picture.
 `{ close: true }` loads the size for a full face as well, `{ keep: true }` leaves the
 body its own hat, and `cut()` lets the hair hang still when the picture jumps. Try it
-with `?body&who=zhen&close`.
+with `?body&who=zhen&close`. Ren Tao's hat is whole on a body; `hat(false)` shows it
+with the piece gone, and `slice()` gives that piece, standing where it was cut.
+Below its narrowest place a worn neck goes straight down into the collar.
 
 The page's code is in `src/faces/`: skin, eyes, hair, hat, stand-in cloth, light,
 and `sway.ts`, which swings the hair and keeps it off the shoulders.
