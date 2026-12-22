@@ -473,7 +473,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 | B14  | Delete the last old city, story   | B3                | –    | Open   |
 | B15  | Switch the public game over       | all but parked    | 18   | Waits  |
 | B16  | Room sheets and their checker     | B4b               | –    | Done   |
-| B17  | Fix code that sees only x and z   | B6                | –    | Open   |
+| B17  | Fix code that sees only x and z   | B6                | –    | Done   |
 | B18  | Outside review, levels 1 to 6     | M6, Z17           | –    | Waits  |
 | B19  | Epic's files, credit and terms    | B2                | –    | Open   |
 | B20  | Map, and finding the way          | B7, B8b           | –    | Waits  |
@@ -844,9 +844,9 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | Z5   | The stair street, 15 minutes      | Z2, Z4, B7, B17   | 10   | Waits  |
 | Z6   | A share as data; refuses gaps     | Z2                | –    | Done   |
 | Z7   | Red Door in grey, steps a to d    | Z1, Z5–Z6, B20    | 13   | Waits  |
-| Z8   | Machines that fly, chase, crush   | Z4                | 16   | Open   |
-| Z9a  | Ten other kinds, first five       | Z4                | –    | Open   |
-| Z9b  | Ten other kinds, last five        | Z4                | –    | Open   |
+| Z8   | Machines that fly, chase, crush   | Z4                | 16   | Built  |
+| Z9a  | Ten other kinds, first five       | Z4                | –    | Done   |
+| Z9b  | Ten other kinds, last five        | Z4                | –    | Done   |
 | Z10  | Event engine and the first event  | Z3, B7            | –    | Waits  |
 | Z11  | Food, gambling, races             | Z6                | –    | Done   |
 | Z12  | Arenas and flats                  | Z4, Z6            | –    | Done   |
