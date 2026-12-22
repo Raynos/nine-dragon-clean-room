@@ -1721,17 +1721,56 @@ no figure are missing.
 
 ## What keeps homes from the start
 
-**Newest walk: city 8f597dc4 (22 December, 14:05): 8,797 of 18,813 homes, 47%, and 37 of 44
-mission places.** Everything below is of the city before it.
+**Newest walk: city 54ab8281 (22 December, 17:16, main at b8c36b79): 14,264 of 18,982 homes,
+75%, and 42 of 44 mission places.** The city before it, 8f597dc4 of 14:05, had 8,797, 47%,
+and 37. This is the city the open zone stands on. The tables further down are of a47db13b.
 
-- The Red Door block's front door is open and its ground floor is reached. All floors above
-  and the roof are shut by one spot, repeated on 17 storeys: the inner stair is 0.6 m wide
-  at (171.85, -56.62, 39.65) and every 2.74 m above, 0.9 needed. A rail stands there, and
-  the next flight's first step hangs at 1.73 m. Behind it lie 4,700 m2.
-- Coffin Row: 157 of 219 roads reached. 1,320 m2 hang on one spot 0.5 m wide at
-  (-87.65, -100, -76.95), stair d.stair.cof2 among them.
-- The last lawn: the footbridge still runs into the rock at (233, 171.6, -105.8). The bent
-  bridge round it isn't on main.
+| District | Homes | Reached | In 8f597dc4 |
+|---|---|---|---|
+| The New Tower | 4,300 | 4,300 | 0 |
+| Sparrow Town | 2,023 | 966 | 895 |
+| The Four Towers | 1,945 | 1,195 | 803 |
+| The Foundry | 1,830 | 746 | 722 |
+| Riverside | 1,432 | 1,409 | 1,409 |
+| Station Road | 919 | 693 | 550 |
+| Drowned Market | 898 | 898 | 900 |
+| West Market | 740 | 506 | 411 |
+| The Well | 715 | 715 | 680 |
+| Hanging Village | 694 | 559 | 415 |
+| Engine Row | 616 | 543 | 498 |
+| Hum Street | 600 | 190 | 190 |
+| Coffin Row | 587 | 551 | 393 |
+| Kitchen Line | 414 | 166 | 166 |
+| Red Door | 346 | 149 | 149 |
+| Temple Street | 291 | 144 | 121 |
+| White Wards | 239 | 232 | 232 |
+| Kite Roofs | 174 | 137 | 137 |
+| Goodnight Bridge | 90 | 90 | 83 |
+| Cloud Gardens | 87 | 75 | 44 |
+| Dragon Gate Square | 41 | 0 | 0 |
+
+- **The two mission places not reached** are no faults of the drawing: First Station's
+  walkway lies behind mission 12's story door, and with the door open the walk gets
+  through. The company lift isn't drawn.
+- **Shut since c421baa1: ring 4 inside the main tower**, height -90, 45 floors. The likely
+  cause, not proved yet: footings of the tower's top in front of two stair mouths,
+  top.b3.f0.1 at (-14.2, 34.2) before lantern.st4.11 and top.b3.f3.1 at (0.8, -30.2) before
+  lantern.st3.18. Low Road West can only be reached from this ring (the bridge isn't drawn
+  yet), and from there the Upper Court and the temple row.
+- Shut: stair u.clW33s, 91 floors, at (-139.5, 75.1, -134.5): its street end lies under the
+  shop u.goldlip15.
+- The walk goes over what is drawn. The 61 lattice masts under the main tower's top
+  (top.b*.p*) are not drawn there, though the game's file has them: nobody has walked past
+  them yet.
+- Hanging Village: 112 of 171 floors, before 25. Gold Street is open to its north end.
+- Railway: no floor of the city has less than 2.5 m under any piece of it.
+- On main since, not in this city: seven short bridges into Hum Street, Sparrow Town, the
+  foundry and Coffin Row (ff60ebe9 to 1fbc5b11). In a trial walk they open 24 floors and 30
+  homes. In storms of their groups 0 of 2,385 and 0 of 3,535 blocks fell (core.py 61005ddb,
+  new rule for hollows, big blocks).
+- **From this city on the floors, stairs and walls of six districts are frozen**, because
+  they are being dressed: Dragon Gate Square, West Market, Kitchen Line, Red Door, Night
+  Market, Station Road. Ask the district's builder before you change one.
 
 City a47db13b, both halves, 22 December. The first line is walked. The others are the most it
 can become: gaps and narrow places are opened in the sums, not by drawn pieces.
