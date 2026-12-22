@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:58:40.874673+00:00",
+  "updated": "2026-12-22T10:01:51.165081+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -23280,10 +23280,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors-mist-harbor-lot-21-crate-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors"
+      ]
     },
     {
       "id": "cc0-provisioner-interiors.wooden-lantern-01",
@@ -23323,10 +23326,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/reedstar-basket-provisioner-wicker",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors"
+      ]
     },
     {
       "id": "cc0-provisioner-interiors.pot-enamel-01",
@@ -24333,10 +24339,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-cloud-thread-apron-bench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber"
+      ]
     },
     {
       "id": "ultra-cloud-step-timber.plum-moon-folding-screen",
@@ -25291,10 +25300,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-crown-noodle-boiler-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures"
+      ]
     },
     {
       "id": "ultra-steam-lane-fixtures.split-cane-steamer-shelf",
@@ -28889,10 +28901,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-three-petals-camellia-parcels-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley"
+      ]
     },
     {
       "id": "ultra-plum-thread-alley.coiled-sewing-casket",
@@ -30557,6 +30572,105 @@
     }
   ],
   "packs": [
+    {
+      "name": "Mist Harbor Lot 21 • West Market rice chest",
+      "desc": "P0 West Market store chest with independent fir slats and true seams, indigo wood, original bilingual stencil, visibly sculpted metalwork and two actual open flax handles. Three native-verified tiers preserve the archived original fit and show beside pinned kit context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors-mist-harbor-lot-21-crate-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/cc0-provisioner-interiors-mist-harbor-lot-21-crate-v2-1.webp",
+      "morePreviews": [
+        "previews/cc0-provisioner-interiors-mist-harbor-lot-21-crate-v2-2.webp",
+        "previews/cc0-provisioner-interiors-mist-harbor-lot-21-crate-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Red Crown • Steam Lane Noodle Boiler",
+      "desc": "Closed decorative noodle-shop cookware with a rolled enamel body, an ivory dome, open metal carry loops and original bilingual lithography. Exact historic footprint retained; no functioning appliance components or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-crown-noodle-boiler-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-red-crown-noodle-boiler-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-red-crown-noodle-boiler-v2-2.webp",
+        "previews/ultra-red-crown-noodle-boiler-v2-3.webp",
+        "previews/ultra-red-crown-noodle-boiler-v2-4.webp",
+        "previews/ultra-red-crown-noodle-boiler-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Tea Terraces • Cloud Thread 11 apron bench",
+      "desc": "Exact-envelope remaster of the Cloud Step apron bench: four walnut cabriole legs with bronze collars, three mortised seat planks, and two true pierced cloud aprons with seated stretchers. Three lean runtime detail tiers, editable source and matched native original and far-detail proof. Tea house setting is proof only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-cloud-thread-apron-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tea-terraces-cloud-thread-apron-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tea-terraces-cloud-thread-apron-bench-v2-2.webp",
+        "previews/ultra-tea-terraces-cloud-thread-apron-bench-v2-3.webp",
+        "previews/ultra-tea-terraces-cloud-thread-apron-bench-v2-4.webp",
+        "previews/ultra-tea-terraces-cloud-thread-apron-bench-v2-5.webp",
+        "previews/ultra-tea-terraces-cloud-thread-apron-bench-v2-6.webp",
+        "previews/ultra-tea-terraces-cloud-thread-apron-bench-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Three Petals Camellia Parcels · Taiping Ward",
+      "desc": "Three fitted, independently folded paper parcels with botanical ink in petrol, oxblood and ivory, two continuous woven cotton wraps and a tucked knot. Three metric tiers preserve the exact archived counter envelope. Actual native Taiping paper-goods shop preview and matched archived original. Standalone decor.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-three-petals-camellia-parcels-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-taiping-three-petals-camellia-parcels-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-taiping-three-petals-camellia-parcels-v2-2.webp",
+        "previews/ultra-taiping-three-petals-camellia-parcels-v2-3.webp",
+        "previews/ultra-taiping-three-petals-camellia-parcels-v2-4.webp",
+        "previews/ultra-taiping-three-petals-camellia-parcels-v2-5.webp",
+        "previews/ultra-taiping-three-petals-camellia-parcels-v2-6.webp",
+        "previews/ultra-taiping-three-petals-camellia-parcels-v2-7.webp",
+        "previews/ultra-taiping-three-petals-camellia-parcels-v2-8.webp",
+        "previews/ultra-taiping-three-petals-camellia-parcels-v2-9.webp",
+        "previews/ultra-taiping-three-petals-camellia-parcels-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Reedstar 08 | Provisioner’s Wicker Basket",
+      "desc": "Open-woven willow basket with indigo courses, three bound feet, raised floor and an independently woven lid posed against the basket. Three verified LODs and an exact same-camera original comparison (Kuutti Siitonen, Poly Haven CC0-1.0). Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/reedstar-basket-provisioner-wicker",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/reedstar-basket-provisioner-wicker-1.webp",
+      "morePreviews": [
+        "previews/reedstar-basket-provisioner-wicker-2.webp",
+        "previews/reedstar-basket-provisioner-wicker-3.webp",
+        "previews/reedstar-basket-provisioner-wicker-4.webp",
+        "previews/reedstar-basket-provisioner-wicker-5.webp",
+        "previews/reedstar-basket-provisioner-wicker-6.webp",
+        "previews/reedstar-basket-provisioner-wicker-7.webp",
+        "previews/reedstar-basket-provisioner-wicker-8.webp",
+        "previews/reedstar-basket-provisioner-wicker-9.webp"
+      ]
+    },
     {
       "name": "Cloud Stair Reserve • Tea Terraces seasonal tea list",
       "desc": "P0 tea-house wall list in sculpted walnut, green enamel and brass with original bilingual print, modeled rope void and raised cloud forms. Three standalone tested LODs preserve exact archived bounds and the mounting plane near actual same-pack context.",
