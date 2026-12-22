@@ -41,6 +41,7 @@ counted. Then, with the same `JOIN_DIR`:
 |               | kindly: deeper, bigger, stronger or lighter than drawn     |
 | `walk.py`     | which floors he can reach on foot                          |
 | `grounds.py`  | the largest pieces of ground he can't reach, and the gap   |
+| `homeways.py` | homes with a way on foot from their own floor to the start |
 | `floors.py`   | the same for streets, places of the missions and homes     |
 |               | apart, and the whole way through the city                  |
 | `way.py`      | which way he goes, point by point, for the game's own body |
@@ -266,6 +267,46 @@ The whole way on foot:
 - yes: from the start to the north edge of the city
 - yes: from the start to the south edge of the city
 
+Homes with a way on foot from their own floor to the start: **1,333** of 18,264.
+"Inside": only
+at another storey of the same house, so it needs a stair in it. "Cut off": a floor at
+its wall
+that is not joined to the start. "Nothing": no floor at its wall at all.
+
+| Homes            |    All | Own floor | Inside | Cut off | Nothing |
+|------------------|-------:|----------:|-------:|--------:|--------:|
+| Below the start  |  8,199 |       927 |  1,942 |   3,364 |   1,966 |
+| Above the start  | 10,065 |       406 |  1,321 |   1,891 |   6,447 |
+| Under            |  5,215 |       250 |  1,450 |   2,878 |     637 |
+| Upper            |  9,033 |       180 |  1,078 |   1,800 |   5,975 |
+| Skeleton         |  4,014 |       902 |    734 |     577 |   1,801 |
+
+Of those cut off, 1,547 lie on the largest grounds listed below, 3,708 on small ones.
+The 20 buildings with most homes without a way:
+
+| Building       |    All | Own floor | Inside | Cut off | Nothing |
+|----------------|-------:|----------:|-------:|--------:|--------:|
+| `u.new`        |  4,327 |         0 |      0 |      66 |   4,261 |
+| `drum`         |    900 |         0 |      0 |     418 |     482 |
+| `lantern`      |    680 |       116 |    308 |      15 |     241 |
+| `gauge`        |    644 |        94 |    242 |      21 |     287 |
+| `d.coffin`     |    450 |         0 |      0 |     338 |     112 |
+| `u.richC`      |    418 |         0 |      0 |     225 |     193 |
+| `u.richD`      |    375 |         6 |     11 |       0 |     358 |
+| `u.richB`      |    353 |         5 |     11 |     106 |     231 |
+| `u.laststair`  |    327 |         0 |      0 |     327 |       0 |
+| `well`         |    353 |        61 |    146 |      19 |     127 |
+| `u.richA`      |    282 |         6 |     11 |     108 |     157 |
+| `d.line0`      |    269 |         0 |      0 |       0 |     269 |
+| `d.spam0`      |    140 |         0 |      0 |     140 |       0 |
+| `d.fosm0`      |    128 |         0 |      0 |     128 |       0 |
+| `d.fos0`       |    118 |         0 |      0 |     104 |      14 |
+| `d.fosu0`      |    113 |         0 |      0 |     113 |       0 |
+| `d.spa0`       |    118 |         6 |     17 |      95 |       0 |
+| `d.spau0`      |    111 |         0 |      0 |     111 |       0 |
+| `d.line1`      |    106 |         2 |     46 |       0 |      58 |
+| `d.sprm0`      |     86 |         0 |      0 |      86 |       0 |
+
 The largest pieces of ground he can't reach, city `c0908e8c`. Walker: rock up to 52
 degrees, single steps up to 0.5 m.
 He reaches 203,631 m2. From and to: the nearest pair a street could join.
@@ -288,7 +329,8 @@ He reaches 203,631 m2. From and to: the nearest pair a street could join.
 |   1,338 |  -36,  -36 | 17, -36, 86     | 12, -36, 54     |  32.9 | skeleton |
 |     977 | -186, -186 | 129, -186, 114  | 129, -186, 122  |   7.5 | skeleton |
 
-1439 smaller pieces have floors on them too.
+1439 smaller pieces have floors on them too: 907 with homes, 216 with a place of the
+missions, 397 with neither.
 
 Mission places still owed, by owner:
 
