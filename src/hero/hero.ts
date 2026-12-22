@@ -319,6 +319,8 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   hm.uniforms.hairBody.value = 1 - 0.45 * head.marks.thin;
   if (face) hero.uniforms.push(hm.uniforms);
   hero.head = hero.addSkinned(head.geo, hm.material, 'head', head.morphs, head.morphNormals);
+  // (the painted face leaves the graphics card with the head's shape, when a place goes or a real face is put on; it comes back if it is drawn again)
+  if (face) hero.head.geometry.addEventListener('dispose', () => face.dispose());
   if (head.shade && face) { const sh = hero.addSkinned(head.shade, shadeMaterial(), 'eyeShade'); sh.castShadow = sh.receiveShadow = false; sh.renderOrder = 2; }
   const worn = gear.tris ? hero.addSkinned(gear, mats.material, 'gear') : bodyMesh;
   if (maskIndices) hero.mask = { geometry: worn.geometry, start: maskStart };

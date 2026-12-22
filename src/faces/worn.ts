@@ -95,7 +95,8 @@ export class Worn {
   /** the body's own head and hat are not drawn any more */
   private takeOff(): void {
     this.old = false;
-    for (const m of this.body.meshes) if (m.name === 'head' || m.name === 'eyeShade') this.body.group.remove(m);
+    // (they leave the graphics card as well: in no scene any more, nothing would free them when the place goes. 25 MB a visit in all)
+    for (const m of this.body.meshes) if (m.name === 'head' || m.name === 'eyeShade') { this.body.group.remove(m); (m as THREE.Mesh).geometry.dispose(); }
     for (const piece of this.body.costume) {
       if (this.keep || piece.part !== 'hat') continue;
       const mesh = this.body.meshes.find((m) => m.name === piece.mesh) as THREE.Mesh | undefined, index = mesh?.geometry.index; if (!index) continue;
