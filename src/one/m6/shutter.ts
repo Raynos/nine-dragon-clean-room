@@ -4,10 +4,11 @@ import type { Matrix4 } from 'three/webgpu';
 import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { Shape } from '../../look/parts/shape';
-import { residents, type Residents } from '../residents';
+import type { Residents } from '../residents';
 import { ROLES } from '../m3/folk';
 import { headed, Standing } from '../standing';
 import type { HeroState } from '../../hero/state';
+import { made } from './homes';
 import { COUNT } from './more';
 
 /** the shutter in the theatre's own frame (src/kit/rooms/seats.ts): the floor before it, and where it hangs. `knees`: how far it is open while he runs up to it */
@@ -24,25 +25,24 @@ export function steel(): { shape: Shape; at(t: number, m: Matrix4): void }[] {
 
 const kids = new WeakMap<Game, Promise<Residents | null>>();
 /** Lok and his sister as bodies that stand by themselves. Asked for while he is still running, so that they are there in time */
-export const children = (game: Game): Promise<Residents | null> => { let k = kids.get(game); if (!k) kids.set(game, (k = residents(game, ['boy', 'sister']).catch((e: unknown) => { console.warn('the children do not come:', e); return null; }))); return k; };
+export const children = (game: Game): Promise<Residents | null> => { let k = kids.get(game); if (!k) kids.set(game, (k = made(game, ['boy', 'sister']).then(({ all }) => all).catch((e: unknown) => { console.warn('the children do not come:', e); return null; }))); return k; };
 
 /** a palm that pushes up, its fingers under the steel (they stand on both sides of it) */
 const UP = { fingers: [0, 0.35, -0.94], back: [0, -0.94, -0.35] } as const;
 /** when what is seen or heard (s): his line, he turns round, the bar goes, black, the block, the end */
 const AT = { line: 2.6, turns: 5.4, goes: 7.5, black: 8.3, falls: 8.6, over: 12 } as const;
-const LATE = "You're late, sir. That's everybody.";
 const shot = (eye: Vec, at: Vec, fov: number): Lens => ({ eye, look: { yaw: Math.atan2(eye.x - at.x, eye.z - at.z), pitch: Math.atan2(at.y - eye.y, Math.hypot(at.x - eye.x, at.z - eye.z)) }, fov });
 export const c8: Beat = ({ game }) => {
   const at = (x: number, out: number, up = 0.03): Vec => ({ x, y: STEEL.y + up, z: STEEL.z - out }), him = at(1.4, 2.7), was = game.armed; let t = 0, n = 0, over = false, folk: Residents | null = null, gone = false, kang: Standing | null = null, her: HeroState | null = null;
   const done = new Set<string>(), once = (what: string, from: number, f: () => void): void => { if (t >= from && !done.has(what)) { done.add(what); f(); } };
   game.hero.empty(); game.armed = false; game.put({ at: him, facing: Math.PI }); shutter.open = STEEL.back; void children(game).then((r) => { if (!gone) folk = r; });
-  const words = typeof document === 'undefined' ? null : document.createElement('div'); if (words) { words.className = 'caption'; const b = document.createElement('b'), p = document.createElement('p'); b.textContent = 'Kang'; p.textContent = LATE; words.append(b, p); document.body.append(words); }
+  let hush: (() => void) | null = null;
   return {
     hands: 'none', get count() { return String(COUNT.all - COUNT.short + n); }, get black() { return t > AT.black ? true as const : undefined; }, skip() { over = true; },
     tick(dt) {
       if (over) return 'done'; t += dt; if (n < COUNT.short && t > 0.5 + 0.7 * n) { n++; game.sound('table_tap'); }
-      once('line', AT.line, () => { game.sound('m6/kang.late'); words?.classList.add('on'); }); once('turns', AT.turns, () => { game.hero.facing = -0.35; });
-      once('goes', AT.goes, () => { game.sound('lever', at(0, 0)); words?.classList.remove('on'); }); once('falls', AT.falls, () => game.sound('block_fall'));
+      once('line', AT.line, () => { hush = game.says('m6/kang.late'); }); once('turns', AT.turns, () => { game.hero.facing = -0.35; });
+      once('goes', AT.goes, () => { game.sound('lever', at(0, 0)); }); once('falls', AT.falls, () => game.sound('block_fall'));
       // (it gives an inch at a time before it goes)
       shutter.open = t < AT.goes ? STEEL.back - 0.035 * Math.floor(t / 1.3) + 0.006 * Math.sin(t * 41) : Math.max(0, STEEL.back - 0.18 - 9 * (t - AT.goes) ** 2);
       return t > AT.over ? 'done' : 'on';
@@ -59,6 +59,6 @@ export const c8: Beat = ({ game }) => {
       if (folk) { const back = t > AT.turns ? 0 : Math.PI; folk.put('boy', at(0.75, 3.1), back); folk.put('sister', at(2.15, 3), back); folk.tick(dt); folk.draw(dt); }
     },
     lens: () => (t < AT.turns ? shot(at(-2.5, 5.9, 0.7), at(0.2, 0.6, 1.12), 40) : shot(at(2.9, 5.6, 1.75), at(-0.2, 0, 1.05), 38)),
-    stop() { gone = true; words?.remove(); game.armed = was; shutter.open = STEEL.knees; kang?.stop(); her && game.zhen?.group.removeFromParent(); folk?.away('boy'); folk?.away('sister'); folk?.draw(0); },
+    stop() { gone = true; hush?.(); game.armed = was; shutter.open = STEEL.knees; kang?.stop(); her && game.zhen?.group.removeFromParent(); folk?.away('boy'); folk?.away('sister'); folk?.draw(0); },
   } satisfies Playing;
 };

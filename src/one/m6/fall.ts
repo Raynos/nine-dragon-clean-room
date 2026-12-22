@@ -7,8 +7,6 @@ import { ApartView } from '../../kit/apart-view';
 import type { Scene } from '../../kit/bout';
 import { bouts, House, LEANS, type Part } from '../../kit/bouts/house';
 import { M } from '../../metrics';
-import { type HourLight } from '../../look/light/hour-light';
-import { toSun } from '../../look/light/hours';
 import { swing, worn } from './dress';
 import { Homes } from './homes';
 import { carries, COUNT, sceneOf, stairOf, type StairMark } from './more';
@@ -120,7 +118,7 @@ export class Fall implements Extra {
     const { game, house } = this;
     // (floors, walls, furniture and lamps are dress.ts's: the view gets a house without lamps, without its plain people and without the block of light that shows the way)
     this.view ??= new ApartView(Object.create(house, { lamps: { value: [] }, light: { value: null }, people: { value: [] } }) as House, this.group(), { bare: true, shards: new THREE.Color(0.3, 0.22, 0.15) });
-    this.view.draw(dt, game.hero.pos, game.camera); evening(game.light); this.trickles(dt); swing.tick(house, dt, game.hero.pos); this.homes.draw(house, dt); worn.papers?.(house);
+    this.view.draw(dt, game.hero.pos, game.camera); this.trickles(dt); swing.tick(house, dt, game.hero.pos); this.homes.draw(house, dt); worn.papers?.(house);
     if (!this.lights) { this.lights = { swings: new THREE.PointLight(0xffb060, 16, 9, 1.7), way: new THREE.PointLight(0xff7a22, 13, 7, 1.6) }; this.own?.add(this.lights.swings, this.lights.way); }
     const { swings, way } = this.lights; swings.position.copy(swing.near); swings.intensity = swing.lit ? 16 : 0; way.position.copy(swing.way);
   }
@@ -141,21 +139,15 @@ export class Fall implements Extra {
 }
 const falls = new WeakMap<Game, Fall>();
 
-/** The flat stands open to the east, and he falls in the evening. The city's evening sun comes from the west, behind its back wall: here it comes in at the open side, low, as far as the back wall. From a little south of east, for a neighbour stands before the rest. (The hour itself stays the city's: only the side the sun is on is this house's own, until the light takes that as an option) */
-const FROM = 119;
-function evening(light: unknown): void {
-  const air = (light as { air?: { hours: HourLight; light: { sun: unknown; again(): void }; haze: { sunWay: { value: unknown } } | null } }).air, hour = air?.hours.hour; if (!air || !hour || hour.bearing === FROM || hour.sun[0] < 0.1) return;
-  hour.bearing = FROM; const dir = toSun(hour), inside = air.hours as unknown as { way: { value: THREE.Vector3 }; at: THREE.Vector3 }; inside.way.value.set(...dir); inside.at.setScalar(1e9); if (air.haze) (air.haze.sunWay.value as THREE.Vector3).set(...dir);
-  air.light.sun = { ...(air.light.sun as object), dir }; air.light.again();
-}
 
 export const fall = (beat: FallBeat): Beat => async ({ game, fresh }) => {
   const f = Fall.of(game, beat, fresh), until = UNTIL[beat]; // (nobody sees the table without the four: it is dark until they are there, but not for ever)
   await Promise.race([f.homes.come, new Promise<void>((r) => { setTimeout(r, 9000); })]);
-  if (beat === 'open-room') game.cue('open-room');
+  // (and black, with the house at a standstill, until they can be drawn: at most six seconds)
+  let still = !f.homes.made; const from = Date.now(), dark = (): boolean => (still &&= !f.homes.made && Date.now() - from < 6000); let told = beat !== 'open-room';
   return {
-    hands: 'all', /* (the house has stops of its own, and what he fell off is often gone by then) */ fallLoses: true, get count() { return String(f.tally.now); }, get prompt() { return f.house.offer; },
-    tick() { const is = f.play(), { house } = f; if (is === 'lost') return is; if (house.ended === 'done') { f.tally.settle(COUNT.all - COUNT.short); return 'done'; } return until && later(house.part, until) ? 'done' : 'on'; },
+    get black() { return dark() ? true as const : undefined; }, get hands() { return dark() ? 'none' as const : 'all' as const; }, /* (the house has stops of its own, and what he fell off is often gone by then) */ fallLoses: true, get count() { return String(f.tally.now); }, get prompt() { return f.house.offer; },
+    tick() { if (dark()) return 'on'; if (!told) { told = true; game.cue('open-room'); } const is = f.play(), { house } = f; if (is === 'lost') return is; if (house.ended === 'done') { f.tally.settle(COUNT.all - COUNT.short); return 'done'; } return until && later(house.part, until) ? 'done' : 'on'; },
     // (the house, and who is in it, stay from beat to beat)
     stop() { if (beat === 'old-floors' && f.house.ended === 'done') f.stop(); },
   } as Playing & { count: string; prompt: House['offer'] };

@@ -14,10 +14,21 @@ const STOOL = 0.45;
 /** who comes first when somebody runs by */
 const ORDER: readonly Resident[] = ['girl', 'uncle', 'aunt', 'granny', 'father', 'porter', 'mother', 'boy', 'sister', 'peng'];
 
+/** Residents, and the promise that their shaders are there too. The page lifts its black as soon as nothing more is asked for, and they are first drawn after
+ *  that: in one start of two the table was empty for seconds. So they are made beforehand, as the page makes anything that is wanted later (pages/one/stage.ts,
+ *  `makes`). It needs the place's light for that, which is there only once the page draws: do not wait for `made` before a beat has begun */
+export async function made(game: Game, who?: readonly Resident[]): Promise<{ all: Residents; made: Promise<void> }> {
+  const { scene } = game, had = new Set(scene.children), come = residents(game, who), group = scene.children.find((o) => !had.has(o)), all = await come;
+  const view = (game as unknown as { view?: { ready: boolean; makes(o: unknown): Promise<void> } }).view, waits = async (): Promise<void> => {
+    if (!view || !group) return; for (let i = 0; i < 200 && !view.ready; i++) await new Promise((r) => { setTimeout(r, 40); }); await view.makes(group);
+  };
+  return { all, made: waits() };
+}
+
 export class Homes {
   private all: Residents | null = null; private readonly was = new Map<Resident, Vec>(); private readonly names = new WeakMap<object, Resident>(); private readonly slots = new Map<string, Resident>(); private rises = 0; private gone = false;
-  /** they are there, or never will be */ readonly come: Promise<void>;
-  constructor(game: Game) { this.come = residents(game).then((r) => { if (this.gone) r.stop(); else this.all = r; }, (e: unknown) => { console.warn('the people of the house do not come:', e); }); }
+  /** they are there, or never will be */ readonly come: Promise<void>; /** and can be seen */ made = false;
+  constructor(game: Game) { this.come = made(game).then(({ all, made: m }) => { if (this.gone) all.stop(); else this.all = all; if (!('view' in game)) this.made = true; void m.then(() => { this.made = true; }); }, (e: unknown) => { this.made = true; console.warn('the people of the house do not come:', e); }); }
   draw(h: House, dt: number): void {
     const { all } = this; if (!all) return; const here = new Set<Resident>(), carried = new Set((h as unknown as { s: { hero: { people: { id: string }[] } } }).s.hero.people.map((q) => ({ lok: 'boy', sister: 'sister', peng: 'peng' })[q.id] as Resident));
     const put = (who: Resident, at: Vec, facing: number, reel: number, sits?: number): void => {

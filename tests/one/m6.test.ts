@@ -45,7 +45,7 @@ class Bare {
   put(m: string | { at: Vec; facing: number }): void { const to = typeof m === 'string' ? this.marks[m] : m; if (!to) throw new Error(`no mark ${String(m)}`); if (this.fight.fighter.down) this.fight.fighter.revive(); this.hero.teleport(to.at, to.facing); this.look.yaw = to.facing + Math.PI; }
   clean(): void { for (const f of [...this.fight.foes]) this.fight.remove(f); this.fight.revive({ ...this.hero.pos }); this.fight.fighter.revive(); }
   talk(id: string): Playing { this.log.push(`talk ${id}`); let t = 0; return { hands: 'none', tick: (dt) => ((t += dt) > 0.5 ? 'done' : 'on'), stop() {} }; }
-  cue(n: string): void { this.log.push(`cue ${n}`); } sound(): void {} show(): boolean { return false; } wears(): void {}
+  cue(n: string): void { this.log.push(`cue ${n}`); } sound(): void {} says(): () => void { return () => undefined; } show(): boolean { return false; } wears(): void {}
   mark(name: string, option: string): boolean { this.log.push(`mark ${name} ${option}`); return this.visit.quests.mark('m6', name, option); }
   chose(name: string): string | null { return this.visit.quests.chose('m6', name); }
   stop(): void {}
@@ -63,7 +63,8 @@ function player(id: string, g: Bare, p: Playing, how: Ways2): () => void {
     face(at); look.pitch = Math.atan2(at.y - hero.eye.y, flat(at, h)); if (hero.hook && Math.hypot(hero.hook.x - at.x, hero.hook.y - at.y, hero.hook.z - at.z) < 0.4 && hookT <= 0) { pad.tap('grapple'); hookT = 0.6; }
   };
   return () => {
-    g.use = null; pad.now += M.tick; cutT -= M.tick;
+    // (the eyes of the player who was lent to him last go with his hands)
+    g.use = null; g.look = look; pad.now += M.tick; cutT -= M.tick;
     switch (id) {
       case 'door': rest(); look.yaw = 0; go(0, 8.6); return;
       case 'race': case 'wall': climb(); return;

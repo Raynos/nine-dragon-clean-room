@@ -13,6 +13,7 @@ import { ball, can, turned } from '../../look/things/make';
 import { type Finish, FINISHES } from '../../look/things/room';
 import { type Goes, type Group, painted, type Put } from './furnish';
 import { type Pattern, type Sheet } from './paper';
+import { shaft, shell } from './shell';
 
 interface Mover { shape: Shape; at(seconds: number, into: THREE.Matrix4): void }
 /** a storey of it (m), as the kit's house has them */
@@ -158,6 +159,8 @@ export function dress(real = painted()): { movers: Mover[]; sheets: Sheet[]; gro
     if (spec.id === 'flat') s.tube([[-3.2, 2.93, -2], [-3.5, 3, -2]], 0.02, BRASS, 6, true), s.tube([[3.8, 2.93, 2], [3.5, 3, 2]], 0.02, BRASS, 6, true);
     // the corridor: a door for every home, left and right, on each of its floors
     if (spec.id === 'hall') for (let f = 0; f < 5; f++) for (const side of [-1, 1] as const) for (let i = 0; i < 4; i++) { const x = -5 + i * 3.2 + (side > 0 ? 0.8 : 0); if (side > 0 && f === 0 && jams.some((j) => j.section === 'hall' && Math.abs(j.x - x) < 1.3)) continue; if (Math.abs(x) >= 6.2) continue; if (real) (f < 2 ? hall : below).push(['front-door', [x, -f * H, side * 1.92], side > 0 ? 180 : 0]); else leaf(s, x, -f * H, side * 1.9, side > 0 ? -1 : 1, f * 5 + i * 3 + (side > 0 ? 1 : 0)); }
+    // (what stands round the stair and over the corridors: shell.ts)
+    if (spec.id === 'upper') shell(s, sheets, [GREEN, ROSE, SAGE, GLOSS], leaf); if (spec.id === 'hall') shaft(s);
     // the rooms of the twelve new floors, cut open: a strip of somebody's wallpaper on each
     if (spec.id === 'upper') for (let f = 0; f < 4; f++) for (let i = 0; i < 6; i++) { const w = [SAGE, ROSE, GREEN][(f + i) % 3]; s.box([-8.8 + i * 4.1, 3.2 + 3 * f, 23.72], [-4.8 + i * 4.1, 5.9 + 3 * f, 23.8], w.wall); if ((f * 7 + i) % 4) sheets.push({ section: 'upper', pattern: (['roses', 'stripes', 'gold', 'blue'] as const)[(f * 7 + i) % 4], lo: [-8.8 + i * 4.1, 3.2 + 3 * f, 23.71], hi: [-4.8 + i * 4.1, 5.9 + 3 * f, 23.71], flat: 2, side: -1 }); }
     const goes: Goes = (h) => { const q = h.apart.section(spec.id); return q.lost ? null : { at: q.world(ZERO), rot: q.rot }; }; add(s, goes); if (spec.id === 'flat' && room.length) groups.push({ puts: room, goes }); if (spec.id === 'hall') for (const puts of [hall, below]) if (puts.length) groups.push({ puts, goes });

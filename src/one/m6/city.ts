@@ -30,6 +30,21 @@ export function around(s: Shape, up = 0, rows = drawn as unknown as Row[]): void
   }
 }
 
+/** Those of the drawn pieces that something carries, down to `ground` (m): the cut ends in the middle of the city, and what hung on a house outside it would hang in the air */
+export function carried(ground: number, rows = drawn as unknown as Row[]): Row[] {
+  const spots = rows.map(([x, , z, l, , w, turn]) => { const a = (turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), out: [number, number][] = []; for (let i = 0; i < 25; i++) { const u = ((i % 5) / 4 - 0.5) * l, v = (Math.floor(i / 5) / 4 - 0.5) * w; out.push([x + c * u + s * v, z - s * u + c * v]); } return out; });
+  const over = ([x, , z, l, , w, turn]: Row, at: [number, number][]): boolean => { const a = (turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return at.some(([px, pz]) => Math.abs(c * (px - x) - s * (pz - z)) < l / 2 + 0.6 && Math.abs(s * (px - x) + c * (pz - z)) < w / 2 + 0.6); };
+  const held = rows.map(([, y, , , h]) => y - h / 2 < ground), todo = held.flatMap((b, i) => (b ? [i] : []));
+  while (todo.length) {
+    const i = todo.pop()!, a = rows[i]; for (const [j, b] of rows.entries()) {
+      if (held[j] || Math.abs(a[1] - b[1]) > (a[4] + b[4]) / 2 + 0.7 || Math.hypot(a[0] - b[0], a[2] - b[2]) > 0.75 * (Math.max(a[3], a[5]) + Math.max(b[3], b[5])) + 1.5) continue;
+      if (over(a, spots[j]) || over(b, spots[i])) { held[j] = true; todo.push(j); }
+    }
+  }
+  return rows.filter((_, i) => held[i]);
+}
+/** what closes the last street at its far end: old houses across the way, with a gap for the sky */
+export const ACROSS: readonly Row[] = [[37, 1, -6, 9, 34, 11, 4, 0.36, 0.3, 0.25, 'h', 11], [36, -4, 5.5, 8, 26, 9, -3, 0.4, 0.33, 0.24, 'p', 8], [38, -7, 15, 10, 19, 8, 2, 0.3, 0.29, 0.28, 'h', 6], [36, -9, 24, 8, 16, 8, -5, 0.38, 0.27, 0.22, 'c', 5], [50, 6, 1, 11, 46, 10, 7, 0.33, 0.3, 0.29, 'h', 15], [52, 1, 19, 12, 33, 10, -4, 0.35, 0.29, 0.25, 'p', 11], [33.6, 7.6, 5.5, 3, 2.6, 4, -3, 0.3, 0.26, 0.2, 'm', 1], [33, 1.2, -6, 1.2, 0.3, 9, 4, 0.3, 0.2, 0.15, 'm', 0]];
 /** the neighbours of the falling house, and the cliff they are bolted to; not under `free`, where the place has its own ground */
 export function neighbours(s: Shape, up: number, free: { x0: number; x1: number; z0: number; z1: number }): void {
   around(s, up, fallen.rows as unknown as Row[]); const { x0, z0, step, nx, nz, heights } = fallen.ground, ROCK: Paint = { scan: 'rock-dark', tint: [1.5, 1.3, 1.1], grime: 0.5 }, at = (i: number, j: number): V3 => [x0 + i * step, heights[i * nz + j] + up, z0 + j * step];

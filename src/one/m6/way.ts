@@ -19,7 +19,7 @@ class Stands implements Extra {
   private s: Standing | null = null;
   constructor(private readonly game: Game, private readonly who: Who, private readonly at: { at: Vec; facing: number }) { game.extras.add(this); }
   draw(dt: number): void {
-    const { game, at } = this; if (!this.s) { const s = (this.s = new Standing(game.scene, ROLES[this.who], { ...at.at, facing: at.facing })); s.looks = () => (near(game.hero.pos, s.pos, 9, 4) ? game.hero.pos : null); s.speaks = () => (game.line?.includes(this.who) ?? false); if (this.who === 'kang') void headed(s.body, 'kang'); }
+    const { game, at } = this; if (!this.s) { const s = (this.s = new Standing(game.scene, ROLES[this.who], { ...at.at, facing: at.facing })); s.looks = () => (near(game.hero.pos, s.pos, 9, 4) ? game.hero.pos : null); s.speaks = () => (game.line?.includes(this.who) ?? false); if (this.who === 'kang' || this.who === 'yun') void headed(s.body, this.who); }
     this.s.tick(dt); this.s.draw(dt);
   }
   stop(): void { this.s?.stop(); this.game.extras.delete(this); }

@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import type { House } from '../../kit/bouts/house';
-import { openHomes, type HomesName } from '../../look/catalogue/red-door';
+import { openHomes, openTheatre, type HomesName, type TheatreName } from '../../look/catalogue/red-door';
 import { Green } from '../../look/green/green';
 import type { V3 } from '../../look/parts/shape';
 
@@ -32,3 +32,12 @@ const ROOF: readonly Put[] = [
   ['pigeon-house', [6.8, 2.3, -4.3], 4], ['pigeon', [5.7, 2.3, -3.4], 60], ['pigeon', [8, 2.3, -3.5], -40], ['pigeon', [-1.6, 3.1, -0.5], 15], ['pigeon', [-1.2, 3.1, -0.7], 130], ['pigeon', [2.1, 3.1, -1.4], -70], ['bird-cages', [9.3, 0, -4.7], 0],
 ];
 export const roofThings = async (): Promise<THREE.Object3D[]> => (painted() ? [await mesh(ROOF)] : []);
+/** the stage of the little theatre behind him, and what stands on its side boxes (`up`: how high the floor lies there). Close to the walls: none of it stops him */
+const STAGE: readonly (readonly [name: TheatreName, at: V3, turn: number])[] = [
+  ['costume-rail', [-2.5, 0, 4.0], 180], ['drum', [2.9, 0, 4.1], 200], ['masks', [1.5, 0, 4.45], 180], ['make-up-mirror', [-0.6, 0, 4.4], 180], ['costume-chest', [-3.1, 0, 2.4], 90], ['ropes', [3.0, 0, 2.2], 30], ['spotlight', [3.05, 0, 0.75], 200], ['shadow-screen', [0.4, 3.1, 4.6], 180],
+];
+export async function theatreThings(boxes: readonly { at: V3; side: 1 | -1 }[]): Promise<THREE.Object3D[]> {
+  if (!painted()) return []; const props = await openTheatre(), g = new Green(); for (const [name, at, turn] of STAGE) g.at(at, turn, () => props.put(g, name, { dirt: 0.5 }));
+  for (const [i, { at: [x, y, z], side }] of boxes.entries()) for (const [dz, name] of [[-1, 'red-stool'], [0.1, 'red-stool'], [1.05, (['pipa', 'red-stool', 'erhus', 'umbrella-stand'] as const)[i % 4]]] as const) g.at([x, y, z + dz], side * (80 + 20 * dz), () => props.put(g, name, { dirt: 0.6 }));
+  const m = props.mesh(g); m.frustumCulled = false; return [m];
+}

@@ -11,9 +11,11 @@ import { rooms } from '../../kit/rooms/seats';
 import { block, steps } from '../../kit/grey';
 import { lantern } from '../../look/parts/parts';
 import { type Paint, Shape, type V3 } from '../../look/parts/shape';
-import { around, neighbours } from './city';
+import { dice as rolls } from '../../look/stand/street';
+import { can } from '../../look/things/make';
+import { ACROSS, around, carried, neighbours } from './city';
 import { dress, worn } from './dress';
-import { furnish, roofThings } from './furnish';
+import { furnish, roofThings, theatreThings } from './furnish';
 import { papers } from './paper';
 import { POCKET, yard } from './fall';
 import { FLOORS, type Sign, signs } from './signs';
@@ -99,6 +101,20 @@ export const red: BuildPlace = async () => {
 const FREE = { x0: -40, x1: 40, z0: -15, z1: 40 } as const;
 /** the light of its lamps, where the kit's house hangs them (src/kit/bouts/house.ts, LAMPS): x, y, z and how strong */
 const LIT: readonly (readonly [number, number, number, number])[] = [[-3.5, 52.2, -2, 30], [3.5, 52.2, 2, 30], [-3.5, 48.8, 0, 26], ...[0, 1, 2, 3, 4].flatMap((f) => [-9.4, -3].map((x) => [x, 37.2 - f * 3.2, 0, 20] as const)), [0, 21.6, -4, 20], [6, 19.4, -4, 20], ...[4, 14].map((z) => [10, 15, z, 22] as const), ...[0, 1, 2, 3].map((f) => [4, 14.8 - f * 3.2, 26.9, 20] as const)];
+/** The house next door, that his own leans on: its roof is what he sees over the torn edge, and where the neighbours get across. Tar with patches, a brick rim that the other house has broken, a tank, aerials and somebody's washing. All of it stands clear of the way over (z -2.4 to -0.4) */
+function nextDoor(s: Shape, b: Solid): void {
+  const [x0, y0, z0] = lo(b), [x1, y1, z1] = hi(b), r = rolls(85), TAR: Paint = { scan: 'concrete-stained', tint: [0.62, 0.6, 0.58], grime: 0.9 }, PATCH: Paint = { scan: 'metal-flaking', tint: [1.1, 0.8, 0.6], grime: 0.7 }, IRON: Paint = { scan: 'plain', tint: [0.06, 0.055, 0.05], metal: 1 };
+  s.box([x0, y0, z0], [x1, y1, z1], { ...OLD, tint: [1.05, 0.98, 0.88] }, { top: TAR }); for (let y = y1 - 3; y > y0 + 1; y -= 3) { s.box([x0 - 0.06, y - 0.12, z0 - 0.06], [x1 + 0.06, y + 0.12, z1 + 0.06], BRICK); for (const z of [-4, -0.2]) s.box([x0 - 0.03, y + 0.9, z - 0.45], [x0 + 0.02, y + 2.1, z + 0.45], r() < 0.4 ? { scan: 'plain', tint: [1, 0.62, 0.3], glow: 0.5 } : IRON); }
+  for (const [x, z, w, d] of [[12.6, -3.6, 1.1, 0.8], [14.6, 0, 0.9, 1.1], [14.4, -2.9, 0.7, 0.5]] as const) s.box([x - w / 2, y1, z - d / 2], [x + w / 2, y1 + 0.012, z + d / 2], PATCH);
+  const rim = (ax: number, az: number, bx: number, bz: number, gone: number): void => { const long = Math.hypot(bx - ax, bz - az), n = Math.round(long / 0.22); for (let i = 0; i < n; i++) { if (r() < gone) continue; const t0 = i / n, t1 = (i + 1) / n, h = gone > 0.2 ? 0.07 * (1 + Math.floor(3 * r())) : 0.35 + 0.07 * Math.floor(2 * r()), p = [ax + (bx - ax) * t0, az + (bz - az) * t0], q = [ax + (bx - ax) * t1, az + (bz - az) * t1]; s.box([Math.min(p[0], q[0]) - (az === bz ? 0 : 0.11), y1, Math.min(p[1], q[1]) - (az === bz ? 0.11 : 0)], [Math.max(p[0], q[0]) + (az === bz ? 0 : 0.11), y1 + h, Math.max(p[1], q[1]) + (az === bz ? 0.11 : 0)], BRICK); } };
+  rim(x0 + 0.11, z0, x0 + 0.11, -2.5, 0.35); rim(x0 + 0.11, -0.3, x0 + 0.11, z1, 0.35); rim(x0, z0 + 0.11, x1, z0 + 0.11, 0.06); rim(x0, z1 - 0.11, x1, z1 - 0.11, 0.06); rim(x1 - 0.11, z0, x1 - 0.11, z1, 0.03);
+  // the tank on its feet, the aerials, the vent, and the line with washing between them
+  for (const x of [14.6, 15.5]) for (const z of [-4.5, -3.6]) s.box([x - 0.04, y1, z - 0.04], [x + 0.04, y1 + 0.7, z + 0.04], IRON); can(s, [15.05, y1 + 0.7, -4.05], 0.62, 1.15, { scan: 'metal-flaking', tint: [0.8, 1.2, 1.15], grime: 0.6 }, 18); s.tube([[14.5, y1 + 0.75, -4], [14.2, y1 + 0.3, -4], [14.2, y1, -4]], 0.03, IRON, 6);
+  for (const [x, z, h] of [[12.2, -4.5, 2.3], [15.6, 0.55, 2.7]] as const) { s.tube([[x, y1, z], [x, y1 + h, z]], 0.02, IRON, 6, true); for (let i = 0; i < 4; i++) s.tube([[x - 0.42 + 0.07 * i, y1 + h - 0.12 * i, z], [x + 0.42 - 0.07 * i, y1 + h - 0.12 * i, z]], 0.009, IRON, 4, true); }
+  s.tube([[12.7, y1, 0.4], [12.7, y1 + 0.55, 0.4], [12.55, y1 + 0.68, 0.4]], 0.07, PATCH, 8); s.tube([[12.2, y1 + 1.9, -4.5], [13.4, y1 + 1.74, -4.55], [14.62, y1 + 1.85, -4.6]], 0.006, IRON, 4);
+  for (const [x, w, h, tint] of [[12.6, 0.5, 0.8, [1.3, 1.25, 1.1]], [13.2, 0.42, 0.62, [1.1, 0.28, 0.2]], [13.75, 0.55, 0.9, [0.4, 0.6, 0.95]]] as const) s.box([x - w / 2, y1 + 1.78 - h, -4.56], [x + w / 2, y1 + 1.78, -4.54], { scan: 'plain', tint });
+}
+/** Its sun: the flat stands open to the east, and he falls in the evening. The city's evening sun is behind its back wall; here it comes in low at the open side, from a little south of east (119), for a neighbour stands before the rest */
 export const house: BuildPlace = async () => {
   const { solids } = yard(), s = new Shape(), city = new Shape(), { at, wide, deep, tall, door } = POCKET, wall = 0.24;
   // the pocket: a brick niche off the landing, in one place only (fall.ts, POCKET)
@@ -106,18 +122,18 @@ export const house: BuildPlace = async () => {
     block(at.x, x1 + wall, at.y - 0.28, at.y, z0 - wall, z1 + wall, 'floor'), block(at.x, x1 + wall, at.y + tall, at.y + tall + 0.3, z0 - wall, z1 + wall), block(x1, x1 + wall, at.y, at.y + tall, z0 - wall, z1 + wall), block(at.x, x1, at.y, at.y + tall, z0 - wall, z0), block(at.x, x1, at.y, at.y + tall, z1, z1 + wall),
     block(at.x, at.x + wall, at.y, at.y + tall, z0, at.z - door / 2), block(at.x, at.x + wall, at.y, at.y + tall, at.z + door / 2, z1)];
   for (const b of p) s.box(lo(b), hi(b), BRICK); s.box([FREE.x0, -4, FREE.z0], [FREE.x1, 0, FREE.z1], { scan: 'concrete-dark', grime: 1 });
-  for (const b of solids.slice(1)) s.box(lo(b), hi(b), b.hy < 0.1 ? WOOD : { ...OLD, tint: [0.8, 0.86, 0.84] });
+  for (const b of solids.slice(2)) s.box(lo(b), hi(b), WOOD); nextDoor(s, solids[1]);
   s.lamp({ at: [at.x + 0.7, at.y + 1.9, at.z], colour: WARM, power: 6, reach: 6, kind: 'lamp' });
   // (the roof of the block in the drawing is where this house has its top floor)
   neighbours(city, 50, FREE); const { movers, sheets, groups } = dress(), paper = papers(sheets), stuff = await furnish(groups); worn.papers = (h) => { paper.follow(h); stuff.follow(h); }; const every = [...solids, ...p];
   return {
-    look: { shapes: { ground: s, city }, movers }, things: [...paper.all, ...stuff.all], ground: { solids: every }, solids: lights(every), lamps: [...s.lamps, ...LIT.map(([x, y, z, power]) => ({ at: [x, y, z] as V3, colour: WARM, power, reach: 9, kind: 'lamp' as const }))], lights: { clock: 18.1 },
+    look: { shapes: { ground: s, city }, movers }, things: [...paper.all, ...stuff.all], ground: { solids: every }, solids: lights(every), lamps: [...s.lamps, ...LIT.map(([x, y, z, power]) => ({ at: [x, y, z] as V3, colour: WARM, power, reach: 9, kind: 'lamp' as const }))], lights: { clock: 18.1, bearing: 119 },
     marks: { start: { at: { x: 1, y: 50.03, z: 0 }, facing: -Math.PI / 2 } }, box: { min: { x: -13, y: 45, z: -7 }, max: { x: 15, y: 53, z: 7 } },
   };
 };
 
 // ---------------------------------------------------------------- the theatre
-export const theatre: BuildPlace = () => {
+export const theatre: BuildPlace = async () => {
   const { geo } = rooms[0].built(), s = new Shape(), LACQUER: Paint = { scan: 'plaster-pink', tint: [0.8, 0.2, 0.16], grime: 0.6 }; const [floor, ...walls] = geo.solids;
   // (the floor lies aslant: a box about its own middle)
   const m = floor.rot!; s.at([floor.x, floor.y, floor.z], 0, () => s.box([-floor.hx - 0.2, -floor.hy, -floor.hz], [floor.hx + 0.2, floor.hy, floor.hz], { scan: 'wood-planks', tint: [0.7, 0.5, 0.36], grime: 0.8 }), new Quaternion(m.x, m.y, m.z, m.w));
@@ -130,9 +146,24 @@ export const theatre: BuildPlace = () => {
   // (inside the side walls: the sun's shadow begins a hand's breadth behind a face, and without a second one in there a bright strip lies along the foot of the wall)
   for (const x of [-3.88, 3.76]) s.box([x, -1, STEEL.z - 6.95], [x + 0.12, STEEL.y + 3.35, 5], BEAM);
   for (let z = 3; z > STEEL.z + 1; z -= 3.1) s.box([-3.6, roof - 0.34, z - 0.13], [3.6, roof, z + 0.13], BEAM);
+  // the stage's own frame, gilded, with its curtain tied back on both sides and a fringe over it; the lamps at his feet; the boxes along the walls, between the lanterns; a runner up the aisle, and the iron feet of the rows that have torn loose
+  const GOLD: Paint = { scan: 'plain', tint: [0.55, 0.36, 0.1], metal: 0.8 }, PLUSH: Paint = { scan: 'plain', tint: [0.36, 0.03, 0.03] }, FOLD: Paint = { scan: 'plain', tint: [0.24, 0.02, 0.025] }, rise = (z: number): number => Math.max(0, -z * 0.213), HEAD = 4.6;
+  for (const side of [-1, 1] as const) {
+    const x = (a: number, b: number): [number, number] => [Math.min(side * a, side * b), Math.max(side * a, side * b)], [p0, p1] = x(3.2, 3.6), [q0, q1] = x(3.12, 3.6); s.box([p0, 0, -0.2], [p1, HEAD, 0.16], LACQUER); for (const y of [0, 0.5, HEAD - 0.5]) s.box([q0, y, -0.26], [q1, y + 0.14, 0.22], GOLD); s.box([Math.min(side * 3.2, side * 3.26), 0.6, -0.23], [Math.max(side * 3.2, side * 3.26), HEAD - 0.5, -0.2], GOLD);
+    for (let i = 0; i < 7; i++) { const top = 3.5 - i * 0.2, tied = 3.52 - i * 0.055, foot = 3.52 - i * 0.09, d = 0.3 + 0.06 * (i % 2); for (const [a, b, y0, y1] of [[top, tied, 1.5, HEAD], [tied, foot, 0.03, 1.5]] as const) for (let k = 0; k < 5; k++) { const t = (k + 0.5) / 5, u = b + (a - b) * t ** 1.8, [l, h] = x(u - 0.1, u + 0.1); s.box([l, y0 + ((y1 - y0) * k) / 5, d], [h, y0 + ((y1 - y0) * (k + 1)) / 5 + 0.01, d + 0.09], i % 2 ? FOLD : PLUSH); } }
+    { const [l, h] = x(3.1, 3.58); s.box([l, 1.44, 0.27], [h, 1.56, 0.48], GOLD); }
+  }
+  s.box([-3.6, HEAD, -0.2], [3.6, HEAD + 0.7, 0.16], LACQUER); s.box([-3.6, HEAD - 0.04, -0.27], [3.6, HEAD + 0.1, 0.2], GOLD); s.box([-3.6, HEAD + 0.62, -0.27], [3.6, HEAD + 0.74, 0.2], GOLD); for (let i = 0; i < 24; i++) s.box([-3.6 + i * 0.3, HEAD - 0.55 - 0.16 * Math.abs(Math.sin(i * 0.65)), 0.28 + 0.05 * (i % 2)], [-3.3 + i * 0.3, HEAD, 0.36 + 0.05 * (i % 2)], i % 2 ? FOLD : PLUSH);
+  for (let i = 0; i < 9; i++) { const x = -2.8 + i * 0.7; s.box([x - 0.12, 0, 0.02], [x + 0.12, 0.11, 0.1], GOLD); s.box([x - 0.08, 0.02, 0.1], [x + 0.08, 0.09, 0.14], { scan: 'plain', tint: [1, 0.72, 0.4], glow: i % 4 === 2 ? 0 : 0.8 }); }
+  const boxes: { at: V3; side: 1 | -1 }[] = []; for (const z of [-6.1, -11.5, -16.9, -22.3]) for (const side of [-1, 1] as const) {
+    const y = rise(z) + 2.95, x = (a: number, b: number): [number, number] => [Math.min(side * a, side * b), Math.max(side * a, side * b)], [l, h] = x(2.85, 3.6), [f0, f1] = x(2.82, 2.9), [g0, g1] = x(2.78, 2.94); if (z < STEEL.z + 3 || y + 1.2 > roof) continue;
+    s.box([l, y - 0.16, z - 1.7], [h, y, z + 1.7], BEAM); s.box([f0, y - 0.2, z - 1.7], [f1, y + 0.72, z + 1.7], LACQUER); for (const v of [-0.22, 0.7]) s.box([g0, y + v, z - 1.75], [g1, y + v + 0.08, z + 1.75], GOLD); for (let i = 0; i < 6; i++) { const u = z - 1.4 + i * 0.56, [a, b] = x(2.79, 2.83); s.box([a, y + 0.02, u - 0.17], [b, y + 0.56, u + 0.17], i % 2 ? PLUSH : GOLD, { bevel: 0.01 }); }
+    for (const e of [-1.7, 1.62]) { const [a, b] = x(2.95, 3.6); s.box([a, y, z + e], [b, y + 0.75, z + e + 0.08], LACQUER); } for (const e of [-1.2, 1.2]) s.tube([[side * 2.95, y - 0.16, z + e], [side * 3.3, y - 0.35, z + e], [side * 3.58, y - 0.8, z + e]], 0.045, GOLD, 6); boxes.push({ at: [side * 3.28, y, z], side: side > 0 ? -1 : 1 });
+  }
+  const tip = new Quaternion().setFromEuler(new Euler(Math.atan(0.213), 0, 0)); for (let z = -0.6; z > STEEL.z + 1; z -= 1.05) { s.at([0, rise(z), z], 0, () => s.box([-0.75, 0, -0.53], [0.75, 0.012, 0.53], PLUSH), tip); for (const x of [-0.82, 0.76]) s.at([x, rise(z), z], 0, () => s.box([0, 0, -0.53], [0.06, 0.014, 0.53], GOLD), tip); if (z < -2) for (let k = 0; k < 5; k++) for (const side of [-1, 1]) if (dice(Math.round(z * 20), k + side * 9) < 0.8) s.at([side * (1.15 + 0.52 * k), rise(z), z], 0, () => { s.box([-0.02, 0, -0.14], [0.02, 0.05, 0.14], IRON); s.box([-0.05, 0, -0.16], [0.05, 0.012, 0.16], IRON); }, tip); }
   for (let i = 0; i < 6; i++) for (const x of [-3.4, 3.4]) { const z = 2 - i * 5.4, y = Math.max(0, -z * 0.213) + 2.5; s.at([x, y, z], 0, () => lantern(s, { size: 0.2, colour: [1, 0.42, 0.14] })); s.lamp({ at: [x * 0.9, y, z], colour: WARM, power: 5, reach: 8, kind: 'lamp' }); }
   return {
-    look: { shapes: { theatre: s }, movers: steel() }, ground: { solids: geo.solids }, solids: lights([...walls.filter((b) => b.tone !== 'pass'), block(-3.6, 3.6, STEEL.y + 3.4, STEEL.y + 3.7, STEEL.z, 5.4)]), lamps: s.lamps, lights: { clock: 18.2 },
+    look: { shapes: { theatre: s }, movers: steel() }, things: await theatreThings(boxes), ground: { solids: geo.solids }, solids: lights([...walls.filter((b) => b.tone !== 'pass'), block(-3.6, 3.6, STEEL.y + 3.4, STEEL.y + 3.7, STEEL.z, 5.4)]), lamps: s.lamps, lights: { clock: 18.2 },
     marks: { start: { at: { x: 0, y: 0.03, z: 3 }, facing: Math.PI } }, box: { min: { x: -3, y: -0.5, z: 0 }, max: { x: 3, y: 2, z: 4.6 } },
   };
 };
@@ -162,7 +193,7 @@ export const street: BuildPlace = () => {
   for (let i = 0; i < 46; i++) { const u = dice(i, 21), along = i % 4, x = along === 0 ? x0 : along === 1 ? x1 : x0 + (x1 - x0) * u, z = along === 2 ? z1 : along === 3 ? z0 : z0 + (z1 - z0) * u, w = 0.2 + 0.55 * dice(i, 22), d = 0.18 + 0.4 * dice(i, 23); s.at([x + 0.5 * (dice(i, 24) - 0.5), 0.02, z + 0.5 * (dice(i, 25) - 0.5)], 360 * dice(i, 26), () => s.box([-w, -0.1, -d], [w, 0.12, d], i % 3 ? PAVE : OLD), new Quaternion().setFromEuler(new Euler((dice(i, 27) - 0.5) * 0.8, 0, (dice(i, 28) - 0.5) * 0.8))); if (i % 3 === 0) s.tube([[x, -0.5, z], [x + 0.5 * (dice(i, 29) - 0.5), -0.75 - 0.5 * dice(i, 30), z + (along === 2 ? -0.4 : along === 3 ? 0.4 : 0.2)]], 0.014, IRON, 5, true); }
   for (let i = 0; i <= 5; i++) { const x = x0 - 0.3 + i * 1.78, lean = 0.35 * (dice(i, 31) - 0.35); s.tube([[x, 0, z1 + 0.55], [x + lean, 1.05, z1 + 0.55 - lean]], 0.035, IRON, 7, true); if (i && i !== 3) s.tube([[x - 1.78 + 0.35 * (dice(i - 1, 31) - 0.35), 1.02, z1 + 0.5], [x + lean, 1.05, z1 + 0.55 - lean]], 0.03, IRON, 7, true); }
   for (const x of [-9, 0, 9]) { s.box([x - 0.05, 0, 20.45], [x + 0.05, 3.4, 20.55], IRON); s.box([x - 0.14, 3.3, 20.3], [x + 0.14, 3.55, 20.6], { scan: 'plain', tint: [1, 0.75, 0.45], glow: 0.8 }); s.lamp({ at: [x, 3.2, 20.4], colour: WARM, power: 16, reach: 12, kind: 'lamp' }); }
-  city.at([0, 0, -BLOCK.front], 0, () => around(city, -BLOCK.down)); const solids = [...all.map(([b]) => b), /* nobody gets in: it stands full of air that cannot be walked through */ block(HOLE.x0 - 0.2, HOLE.x1 + 0.2, -2, 6, HOLE.z0, HOLE.z1 + 0.7, 'pass')];
+  city.at([0, 0, -BLOCK.front], 0, () => around(city, -BLOCK.down, carried(BLOCK.down + 1.5))); around(city, 0, ACROSS as Parameters<typeof around>[2]); const solids = [...all.map(([b]) => b), /* nobody gets in: it stands full of air that cannot be walked through */ block(HOLE.x0 - 0.2, HOLE.x1 + 0.2, -2, 6, HOLE.z0, HOLE.z1 + 0.7, 'pass')];
   // he and she, ten metres from one another, out of reach of all of it
   return { look: { shapes: { street: s, city } }, ground: { solids }, solids: lights(all.map(([b]) => b)), lamps: s.lamps, lights: { clock: 18.6 }, marks: { start: mark(-4.6, 0, 14.6, Math.PI / 2), zhen: mark(5.4, 0, 15.6, 2.6) }, box: { min: { x: -14, y: -0.5, z: out }, max: { x: 14, y: 2, z: 21.4 } } };
 };

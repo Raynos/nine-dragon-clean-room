@@ -3,6 +3,7 @@
 // clear when the roof cracks, not whether he fought. Then her cart: he strikes, or takes the other end. The two are kept apart.
 //
 // The doorway's sill is the zero point of the whole place, and he looks +z out of it.
+import { BLOCK } from './ground';
 import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
@@ -79,13 +80,20 @@ export class Roof implements Extra {
   get him(): Vec { return this.game.hero.pos; }
   /** he stands where the stair begins */
   get inDoor(): boolean { return Math.hypot(this.him.x, this.him.z) < ROOF.door || (Math.abs(this.him.x) < 1 && this.him.z < 0.6 && this.him.z > -5); }
-  get up(): Foe[] { return this.squad.filter((f) => f.alive && !f.gone && !f.yielded); }
+  /** Who goes over the edge of the roof. He has a moment for his hook, then he is back on it where he last stood well, and it has cost him something; her clock runs on. A guard is gone */
+  private stood: Vec = V(0, 0, 3);
+  edge(): void {
+    const { hero, fight } = this.game, h = hero.pos; if (hero.grounded && h.y > -0.5 && Math.abs(h.x) < BLOCK.side - 1.5 && h.z < BLOCK.front - 1.2 && h.z > 0) this.stood = { ...h };
+    if (h.y < -12 && hero.st !== 'zip') { const { fighter } = fight; hero.teleport({ ...this.stood, y: this.stood.y + 0.05 }, hero.facing); fighter.hp = Math.max(Math.ceil(fighter.maxHp * 0.15), fighter.hp - Math.ceil(fighter.maxHp * 0.2)); this.game.sound('wall_crack', this.stood); }
+    for (const f of this.squad) if (f.pos.y < -4 && !f.gone && fight.foes.includes(f)) { f.yielded = true; fight.remove(f); }
+  }
+  get up(): Foe[] { return this.squad.filter((f) => f.alive && f.pos.y > -4 && !f.gone && !f.yielded); }
   /** may anybody walk down it now? Nobody walks past two swords, or past the squad */
   get clear(): boolean { return this.mode === 'works' && !this.inDoor && !this.up.length; }
 
   /** one tick of the free part. True: the roof cracks */
   play(): boolean {
-    const { game, one } = this, { fight, hero } = game, h = hero.pos, foe = one.foe, act = fight.fighter.act; this.t += DT; one.tick();
+    const { game, one } = this, { fight, hero } = game, h = hero.pos, foe = one.foe, act = fight.fighter.act; this.t += DT; one.tick(); this.edge();
     const off = Math.abs(angDiff(hero.facing, Math.atan2(foe.pos.x - h.x, foe.pos.z - h.z))), d = flat(h, foe.pos), swings = !!act && act !== this.seen; this.seen = act;
     this.quiet = act || game.hand.isHeld('parry') ? 0 : this.quiet + DT;
     if (this.mode === 'works') {
@@ -197,7 +205,7 @@ export const cart: Beat = ({ game, fresh }) => {
   return {
     get hands() { return is ? 'none' as const : t < CART.deaf ? 'walk' as const : 'all' as const; },
     tick() {
-      t += DT; roof.one.tick(); const h = hero.pos;
+      t += DT; roof.one.tick(); roof.edge(); const h = hero.pos;
       // (she bends to it with her open side to him: her left, a third of the way round)
       roof.homeward({ at: hers, facing: Math.atan2(h.x - her.pos.x, h.z - her.pos.z) - 1.9 }, 4);
       if (is) return (over -= DT) <= 0 ? 'done' : 'on';
