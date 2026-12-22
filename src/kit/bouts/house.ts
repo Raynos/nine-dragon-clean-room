@@ -1,6 +1,7 @@
 // K8 in a grey room: a house he fights his way down through while it comes apart (M6, steps 9 to 13). Fifty metres, in four
 // sections that each lean their own way: the open room, the long corridor in the dust, the one stair, the old floors. Between
 // the first two is the well. src/kit/apart.ts is the house; what a mission places is in here only as an example.
+import RAPIER from '@dimforge/rapier3d-compat';
 import type * as THREE from 'three/webgpu';
 import type { Anchor, Vec } from '../../core/hook';
 import type { BoxCol } from '../../core/physics';
@@ -106,6 +107,8 @@ export function house(): SectionSpec[] {
 
 /** the least time between two touches of the live cable (s) */
 const SHOCK = 1.6;
+/** how much lower the lens hangs on the stair (m), and how much less it looks down (rad) */
+const STOOPS = { rise: -0.3, tilt: 0.15 };
 export type Part = 'fight' | 'table' | 'down' | 'well' | 'doors' | 'dust' | 'peng' | 'cable' | 'stair' | 'seam' | 'quiet' | 'old' | 'out';
 /** a door that has jammed: one heavy blow, or three light ones */
 export interface Jam { section: 'flat' | 'hall'; at: Vec; left: number; people: number; open: boolean; says: string }
@@ -125,6 +128,10 @@ export class House implements Game, Shows {
   readonly goal = 'Down'; readonly said: string[] = []; ended: Game['ended'] = null;
   readonly apart: Apart; readonly ears: Ears; readonly moves: Moves; readonly cable: Row; readonly ways: Ways;
   private shocked = -1;
+  /** For the lens on the stair, on top of whatever else it does. Until the second lurch the leaning corridor hangs three metres over him, and the hole he fell through is right above his hat: a lens
+   *  that goes up goes through it, or is pressed on to him. So it stays low there and looks out over the drop (measured on 22 December, first 25 s: arm 3.7 m instead of 2.4, pressed on to him 15% of the time instead of 45%) */
+  readonly stoops = { rise: 0, tilt: 0 };
+  private lid = false;
   readonly lamps = LAMPS;
   part: Part = 'fight'; t = 0; private partT = 0;
   /** who has been got out */ saved = 0; /** and how long each rescue took, from his first touch (s) */ readonly rescues: number[] = [];
@@ -225,6 +232,7 @@ export class House implements Game, Shows {
     const DT = M.tick, { apart, s } = this, { fight, hero } = s, h = hero.pos;
     if (!this.riders.length) return;
     this.t += DT; this.partT += DT; this.offer = null;
+    const low = this.part === 'stair' && (this.lurches < 2 || this.apart.section('stair').moving) ? 1 : 0, w = this.stoops; w.rise += (STOOPS.rise * low - w.rise) * 0.05; w.tilt += (STOOPS.tilt * low - w.tilt) * 0.05;
     apart.tick(this.riders); this.ears.tick();
     this.dusty = clamp(this.dusty + (this.floor >= 0 && apart.section('hall').tilt > 0.1 ? DT : -DT) / 1.2, 0, 1);
     // nobody strikes while the house moves: everybody holds on to it
@@ -327,6 +335,8 @@ export class House implements Game, Shows {
       }
       case 'stair': {
         const st = apart.section('stair');
+        // (nobody goes up through that hole again, and no lens either. It hangs on the corridor's own frame, so it leans and goes with it)
+        if (!this.lid) { this.lid = true; const f = apart.section('hall').frame; if (f) this.s.place.phys.world.createCollider(RAPIER.ColliderDesc.cuboid(1.4, 0.1, 1.9).setTranslation(-7 + (WAYS[4] + 0.5) * (14 / 6), -4 * H - THICK / 2, 0), f); }
         if (!st.moving && this.partT > 0.6 && (this.lots.stair ?? 0) <= this.lurches) this.comes(-1, (x) => st.world(V(x, -H, 0)));
         const lot = this.lots.stair ?? 0;
         // twice the whole stair drops half a floor, and its open side goes

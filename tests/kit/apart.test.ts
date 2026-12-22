@@ -1,4 +1,5 @@
 // K8: a building that comes apart. The rules a mission leans on, and the three grey rooms, each won and each lost.
+import RAPIER from '@dimforge/rapier3d-compat';
 import { describe, expect, it } from 'vitest';
 import type { Vec } from '../../src/core/hook';
 import { Physics } from '../../src/core/physics';
@@ -119,6 +120,12 @@ describe('a house he fights his way down through (M6)', () => {
       }
       const how = `${x} m along, ${on}`; expect(touched, how).toBeGreaterThan(0); expect(touched, how).toBeLessThan(on ? 3 : 2); expect(f.hp / f.maxHp, how).toBeGreaterThan(0.5);
     }
+  });
+  it('the hole he fell through is shut behind him on the stair, and the lens stays low until the second lurch', { timeout: 60_000 }, async () => {
+    const s = await open(houses[0], 1), k = houses[0].begin(s) as House, bot = houses[0].bot(k, s, 'idle'), up = (): boolean => { const a = k.inHall(-7 + 5.5 * (14 / 6), 4, 0); return s.place.phys.world.castRay(new RAPIER.Ray({ ...a, y: a.y - 1 }, { x: 0, y: 1, z: 0 }), 1.5, true) !== null; };
+    const run = (secs: number): void => { for (let t = 0; t < secs; t += M.tick) { bot.think(); s.fight.tick(bot.hand, bot.look); k.tick(bot.hand); } };
+    run(0.2); expect(up()).toBe(false); expect(k.stoops.rise).toBe(0); k.part = 'stair'; run(1); expect(up()).toBe(true); expect(k.stoops.rise).toBeLessThan(-0.2); expect(k.stoops.tilt).toBeGreaterThan(0.1);
+    (k as unknown as { lurches: number }).lurches = 2; run(6); expect(Math.abs(k.stoops.rise)).toBeLessThan(0.01);
   });
   it('a miss in the run costs health and never the way on', { timeout: 200_000 }, async () => { const r = await go<House>(houses[0], 'stumbles', 300); expect(r.g.falls).toBeGreaterThan(0); expect(r.g.ended).toBe('done'); expect(r.g.saved).toBe(18); });
   it('is lost by whoever stands there, and by whoever sees no dust and stops no blow', { timeout: 200_000 }, async () => {
