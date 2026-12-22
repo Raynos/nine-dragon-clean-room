@@ -9,7 +9,7 @@ import type { Vec } from '../core/hook';
 import { Rng } from '../core/rng';
 import type { Foe } from '../foes/foe';
 import { better, drop, slotOf, stow, wear, wornOf, type Item, type Slot } from '../game/items';
-import { MAX_LEVEL, toNext } from './pay';
+import { foePay, MAX_LEVEL, toNext } from './pay';
 import type { Quest } from './quest';
 import type { Visit } from './visit';
 
@@ -65,6 +65,9 @@ export class Haul {
   /** out of the bag and on. False: it is not in there */
   wear(id: number): boolean { const { gear } = this.visit; if (!wear(gear, id)) return false; const item = Object.values(gear.worn).find((i) => i?.id === id)!; this.dress(); this.soon(); this.tell({ type: 'wore', item }); return true; }
 
+  /** something was put on elsewhere: in the menu */
+  refits(): void { this.dress(); this.soon(); }
+
   /** the game he is in now: asked for in every tick, and it does something only when it is another one */
   joins(fight: Fight): void {
     if (fight === this.fight) return; this.sweeps(); this.fight = fight; this.dress(); if (this.known.has(fight)) return; this.known.add(fight);
@@ -76,27 +79,31 @@ export class Haul {
   }
   /** Each man pays once. One who is out for good without having died, on the end of his line, is beaten as well */
   private pays(f: Foe): void {
-    if (this.paid.has(f) || !this.fight || (f.kind.family as string) === 'zhen') return; this.paid.add(f); this.beaten++; const { earner, gear } = this.visit, at = { ...f.pos }, p = earner.missionFoe(this.quest, f.rank); this.counts();
+    if (this.paid.has(f) || !this.fight || (f.kind.family as string) === 'zhen') return; this.paid.add(f); this.beaten++; const { earner, gear } = this.visit, at = { ...f.pos }, purse = earner.missionFoe(this.quest, f.rank), p = purse.xp ? purse : earner.take(this.little(f)); this.counts();
     if (p.xp || p.coins) this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: f.kind.name, at });
     const got = drop(this.rng, gear, { level: Math.max(this.quest.level, f.level), rank: f.rank }, this.shown, false, NOT_YET, gear.next === 1 && this.beaten >= RULES.first); gear.parts += got.parts;
     if (got.item) { const what: Fallen = { id: ++this.ids, item: got.item, from: { x: at.x, y: at.y + 1, z: at.z }, at: this.lies(at), t: 0 }; this.fallen.push(what); this.tell({ type: 'fell', what }); }
     this.soon();
   }
+  /** the mission's purse is empty, for he had to begin a fight again: each still gives a little */
+  private little(f: Foe): { xp: number; coins: number } { const p = foePay(f.rank, Math.max(this.quest.level, f.level), this.shown); return { xp: Math.ceil(p.xp / 4), coins: 1 }; }
   /** On the floor under the man; and if there is none, for he went over an edge, two steps from the hero on that side */
   private lies(p: Vec): Vec {
-    const { phys, heroGround: h } = this.fight!, floor = (x: number, z: number, y: number): Vec | null => { const hit = phys.cast(x, y + 1, z, 0, -1, 0, 3.2); return hit && Math.abs(y + 1 - hit.t - h.y) < 2.2 ? { x, y: y + 1 - hit.t, z } : null; };
-    const d = Math.hypot(p.x - h.x, p.z - h.z) || 1; for (const far of [d, 1.8, 1.2, 0.7]) if (far <= d) { const is = floor(h.x + (p.x - h.x) / d * far, h.z + (p.z - h.z) / d * far, far === d ? p.y : h.y); if (is) return is; }
+    const { phys, heroGround: h } = this.fight!, high = (x: number, z: number, y: number): number | null => { const hit = phys.cast(x, y + 1, z, 0, -1, 0, 3.2); return hit && Math.abs(y + 1 - hit.t - h.y) < 2.2 ? y + 1 - hit.t : null; };
+    // (and not half over the edge: there is floor round it as well)
+    const floor = (x: number, z: number, y: number): Vec | null => { const is = high(x, z, y); return is !== null && [[0.55, 0], [-0.55, 0], [0, 0.55], [0, -0.55]].every(([a, b]) => Math.abs((high(x + a, z + b, is) ?? 1e9) - is) < 0.4) ? { x, y: is, z } : null; };
+    const d = Math.hypot(p.x - h.x, p.z - h.z) || 1; for (const far of [d, d - 0.6, d - 1.2, 1.8, 1.2, 0.7]) if (far <= d && far > 0) { const is = floor(h.x + (p.x - h.x) / d * far, h.z + (p.z - h.z) / d * far, far > d - 1.3 ? p.y : h.y); if (is) return is; }
     return { ...h };
   }
 
-  /** after the fight's own tick */
-  tick(dt: number): void {
+  /** after the fight's own tick. `still`: he looks on, at a film or a talk, and a new level would be lost on him */
+  tick(dt: number, still = false): void {
     const { fight, visit: { earner: { person } } } = this; if (!fight) return;
     for (const f of fight.foes) if (f.yielded && f.alive && !this.paid.has(f)) this.pays(f);
     this.quiet = fight.fighting ? 0 : this.quiet + dt; const h = fight.hero.pos;
     for (const x of [...this.fallen]) { x.t += dt; if (x.t > 0.6 && (Math.hypot(x.at.x - h.x, x.at.y - h.y, x.at.z - h.z) < RULES.near || (this.quiet > RULES.comes && x.t > RULES.comes))) this.takes(x); }
     // (a level in the middle of a fight would close his wounds there, and nobody would see it)
-    if (this.shown < person.level && this.quiet > RULES.calm && fight.fighter.alive) this.rises();
+    if (this.shown < person.level && this.quiet > RULES.calm && !still && fight.fighter.alive) this.rises();
   }
   /** he has played it to its end, or goes to another place: what is his by then is his now */
   settles(): void { this.sweeps(); while (this.shown < this.visit.earner.person.level) this.rises(); }

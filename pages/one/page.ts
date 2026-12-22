@@ -14,6 +14,7 @@ import { firstHints } from '../../src/play/first-hints';
 import { HintBox } from '../../src/play/hint-box';
 import { Hints, toldOn } from '../../src/play/hints';
 import { OneSound } from '../../src/one/sound';
+import { Mmo } from '../../src/mmo/state';
 import { TickClock } from '../../src/render/frames';
 import { Run, type Starts } from '../../src/one/run';
 import { takesOf } from '../../src/talk/clips';
@@ -23,6 +24,9 @@ import { Voices } from '../../src/talk/voice';
 import { settings } from '../../src/ui/settings';
 import { touchControls } from '../../src/ui/touch';
 import { GoalLine } from '../../src/zone/goal-line';
+import { Haul } from '../../src/zone/haul';
+import { board } from '../../src/zone/haul-board';
+import { HaulView } from '../../src/zone/haul-view';
 import { Keeper } from '../../src/zone/keeper';
 import { City, Visit } from '../../src/zone/visit';
 import { press } from '../../src/core/sheet';
@@ -64,13 +68,17 @@ async function boot(): Promise<void> {
   if (q.has('new') || q.has('at') || ask) for (const k of ['heard', 'shown']) shelf?.removeItem(k);
   const heard: Record<string, string[]> = JSON.parse(shelf?.getItem('heard') ?? '{}'), goal = new GoalLine({ says: () => run.goals }), words = new Words(mission.id, { log: new Log(), voices, known: visit.quests, after: (t) => goal.flash(t), heard });
   const one = new OneSound(audio);
+  // (what the fights bring him, and the board the screen reads it from)
+  const mmo = new Mmo(), haul = new Haul(visit, visit.quests.book.get(mission.id)!, () => keeper.soon()), tells = board(haul, mmo), lit = new WeakSet<PlayedGame>();
+  /** he is in this place now: its fights pay, and what falls lies there */
+  const pays = (g: PlayedGame): void => { haul.joins(g.fight); if (lit.has(g)) return; lit.add(g); const lies = new HaulView(haul, () => (g as Partial<{ feet: PlayedGame['hero']['pos'] }>).feet ?? g.hero.pos, () => game === g, (s) => audio.play(s)); g.scene.add(lies.group); g.extras.add(lies); };
   const said: { cue?: string; sound?: string; beat: string }[] = []; let game: PlayedGame | null = null, playing: Playing | null = null, passer: number | null = null;
   const told = {
     story: {
       mark: (name: string, option: string) => visit.quests.mark(mission.id, name, option), chose: (name: string) => visit.quests.chose(mission.id, name),
       count: (line: string) => visit.counter.of(line), click: (line: string, by = 1) => visit.counter.click(line, by), enter: (scene: string | null) => words.enter(scene), said: (scene: string, line?: string) => words.said(scene, line),
     },
-    level: 1, phone: coarse, audio, get line() { return words.line; }, get saying() { return words.saying; }, says(id: string) { said.push({ sound: id, beat: run.beat.id }); return words.say(id); }, cue(name: string) { said.push({ cue: name, beat: run.beat.id }); /* (a beat's line for beginning again may be wanted in the middle of it too) */ const again = name === 'again' && mission.retry?.[run.beat.id]; if (again) words.again(again); else words.cue(name); },
+    get level() { return haul.fights; }, phone: coarse, audio, get line() { return words.line; }, get saying() { return words.saying; }, says(id: string) { said.push({ sound: id, beat: run.beat.id }); return words.say(id); }, cue(name: string) { said.push({ cue: name, beat: run.beat.id }); /* (a beat's line for beginning again may be wanted in the middle of it too) */ const again = name === 'again' && mission.retry?.[run.beat.id]; if (again) words.again(again); else words.cue(name); },
     sound(id: string, at?: { x: number; y: number; z: number }) { said.push({ sound: id, beat: run.beat.id }); if (id.startsWith(`${mission.id}/`)) void voices?.say(id); else one.sound(id, at); }, // (a film's own words are said by whoever says the talks)
     talk(name: string): Playing { let over = false; words.talk(name, () => { over = true; }); return { hands: 'none', tick: () => (over ? 'done' : 'on'), /* (a beat that ends before its words: they go with it) */ stop() { if (!over) words.close(); } }; },
   };
@@ -85,7 +93,7 @@ async function boot(): Promise<void> {
   const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: Omit<Cue, 'game'>) => {
     const g = c.place as PlayedGame; if (c.fresh) g.clean(); mission.before?.(b.id, c.fresh, drift);
     if (mission.armed) g.armed = mission.armed.includes(b.id);
-    const p = await mission.starts[b.id]({ ...c, game: g as Game }); game = g; playing = p; const tick = p.tick.bind(p), left = alone(!!g.deck);
+    const p = await mission.starts[b.id]({ ...c, game: g as Game }); game = g; playing = p; pays(g); const tick = p.tick.bind(p), left = alone(!!g.deck);
     return Object.assign(p, { tick: (dt: number) => verdict(tick(dt), p, g as PlayedGame & { filmed: boolean }, () => left(dt, g.hero.pos, g.fight.foes)) });
   }])) as unknown as Starts<PlayedGame>;
   const run = new Run<PlayedGame>(mission.id, mission.beats, { visit, keeper, starts, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, () => open(id)])) });
@@ -114,7 +122,7 @@ async function boot(): Promise<void> {
     if (e.type === 'lost') dark(true);
     if (e.type === 'again') { const scene = mission.retry?.[e.id]; if (scene) words.again(scene); }
     if (e.type === 'after') goal.flash(e.text);
-    if (e.type === 'over') { playing = null; if (!game) void open(mission.beats.at(-1)!.place).then((g) => { if (mission.ends) g.put(mission.ends); game = g; dark(false); }); wait.textContent = ''; document.body.classList.remove('loading'); words.street(mission.after ?? null); document.body.classList.add('over'); pause.ends(); (next ? $('next') : $('again')).focus({ preventScroll: true }); }
+    if (e.type === 'over') { playing = null; haul.settles(); tells(); if (!game) void open(mission.beats.at(-1)!.place).then((g) => { if (mission.ends) g.put(mission.ends); game = g; dark(false); }); wait.textContent = ''; document.body.classList.remove('loading'); words.street(mission.after ?? null); document.body.classList.add('over'); pause.ends(); (next ? $('next') : $('again')).focus({ preventScroll: true }); }
     if (e.type === 'broken' && anew(e.error)) return;
     if (e.type === 'broken') { step('waits'); document.getElementById('first')?.remove(); console.error(e.id, e.error); wait.textContent = `This part of the mission does not start (${e.id}): ${e.error.message}`; }
   });
@@ -138,7 +146,7 @@ async function boot(): Promise<void> {
     game?.tick(run.phase === 'on' ? playing : null, words.talking || run.phase !== 'on');
     const u = run.phase === 'on' ? playing?.use?.() : null; if (u && input.consume('interact')) u.press();
     const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && run.phase !== 'on') playing = null;
-    if (game && run.phase === 'on') hintsOf(game).tick(M.tick / game.hero.pace); keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
+    if (game && run.phase === 'on') hintsOf(game).tick(M.tick / game.hero.pace); if (game) { haul.tick(M.tick, words.talking || filmed || run.phase !== 'on'); tells(); } keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
   };
   let opening = 0, filmed = false;
   const frame = (dt: number): void => {
@@ -169,7 +177,7 @@ async function boot(): Promise<void> {
   if (q.has('new') || ask === mission.id) run.forget();
   run.begin(q.get('at') ?? undefined);
   let last = 0; const loop = (now: number): void => { const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now; frame(dt); };
-  Object.assign(window, { one: { run, visit, words, drift, screen, get veiled() { return veiled; }, said, events, mission, plain: mission.plain ?? [], input, THREE, get game() { return game; }, get playing() { return playing; }, get draws() { return draws; }, frame,
+  Object.assign(window, { one: { run, visit, haul, mmo, words, drift, screen, get veiled() { return veiled; }, said, events, mission, plain: mission.plain ?? [], input, THREE, get game() { return game; }, get playing() { return playing; }, get draws() { return draws; }, frame,
     async go(secs: number, fps = 60) { for (let i = 0; i < secs * fps; i++) { frame(1 / fps); if (i % 4 === 3) await new Promise((r) => setTimeout(r)); } } } });
   if (!q.has('still')) await screen.renderer.setAnimationLoop(loop);
 }
