@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T14:35:33.049538+00:00",
+  "updated": "2026-12-22T14:44:37.394213+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -15693,12 +15693,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-veil-connector-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/jade-veil-glazed-connector-lod-v3",
       "preview": null,
       "acceptance": "Metric socket/clearance notes, source, visual LOD proof, no game collision or structural claim.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vertical-courts"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vertical-courts",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-veil-connector-v2"
       ]
     },
     {
@@ -29811,11 +29812,12 @@
       "status": "prototype",
       "type": "static/modular",
       "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v2",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v3",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v2"
       ]
     },
     {
@@ -31734,9 +31736,278 @@
       "preview": "previews/studio-nine-lanternloop-35-film-synchronizer-v1-1.webp",
       "scope": "Original first standalone editing-bench film synchronizer, separate from the canister stack and camera dolly. Static decorative artwork only. Standalone art, native proof and three runtime tiers; no gameplay integration.",
       "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "eighteen-steps.convex-alley-mirror",
+      "name": "Cinnabar Turn 18 convex alley mirror",
+      "pack": "Eighteen Steps Streets",
+      "category": "Street architecture",
+      "districts": [
+        "Eighteen Steps"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-cinnabar-turn-mirror-18-original",
+      "preview": "previews/eighteen-cinnabar-turn-mirror-18-original-1.webp",
+      "scope": "Original first standalone convex street mirror, distinct from existing interior mirrors. The scene proof uses a live environment probe; game reflection requires implementation. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "pear-garden.pear-blossom-printing-block",
+      "name": "Blossom Ledger 17 pearwood printing block",
+      "pack": "Pear Garden Workshop",
+      "category": "Workshop & service",
+      "districts": [
+        "Pear Garden"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pear-garden-blossom-ledger17-woodblock-v1",
+      "preview": "previews/pear-garden-blossom-ledger17-woodblock-v1-1.webp",
+      "scope": "Original first standalone carved relief woodblock, independent from antique letterpress props. Native staged print pull is evidence, not game interaction. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "cable-cross.porcelain-fare-token-return",
+      "name": "Half-Moon No. 012 porcelain fare catch",
+      "pack": "Cable Cross ticket-counter fittings",
+      "category": "Prop",
+      "districts": [
+        "Cable Cross"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-halfmoon-012-fare-catch",
+      "preview": "previews/ultra-cable-cross-halfmoon-012-fare-catch-1.webp",
+      "scope": "Original first standalone half-moon porcelain fare-token catch for a Cable Cross ticket counter; not an archived remaster or a tray from another pack. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "temple-street.festival-barrel-drum",
+      "name": "Four Clouds festival barrel drum",
+      "pack": "Temple Street Festival",
+      "category": "Market and household props",
+      "districts": [
+        "Temple Street"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/temple-street-four-clouds-06-festival-drum-v1",
+      "preview": "previews/temple-street-four-clouds-06-festival-drum-v1-1.webp",
+      "scope": "Original first standalone ceremonial lacquer drum and walnut cradle. Decorative; no drum-playing or audio integration. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "west-market.counter-pencil-sharpener",
+      "name": "Swiftpoint 12 counter pencil sharpener",
+      "pack": "West Market Stationery",
+      "category": "Market and household props",
+      "districts": [
+        "West Market"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market-swiftpoint-sharpener-12-original",
+      "preview": "previews/west-market-swiftpoint-sharpener-12-original-1.webp",
+      "scope": "Original first standalone stationery sharpener casing, crank and shavings tray. Decorative; no moving parts or cutting hardware. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "studio-nine.glass-negative-drying-comb",
+      "name": "Copper Hour No. 03 negative drying comb",
+      "pack": "Studio Nine darkroom fittings",
+      "category": "Prop",
+      "districts": [
+        "Studio Nine"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-copper-hour-03-glass-negative-comb",
+      "preview": "previews/ultra-studio-nine-copper-hour-03-glass-negative-comb-1.webp",
+      "scope": "Original first standalone darkroom glass-negative drying comb for Studio Nine; fictional locally generated negative imagery, with no previous archived donor or alternate target. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Jade Veil glazed connector V3 • true far skybridge geometry",
+      "desc": "Existing P0 modular pedestrian connector. New true far lowers medium geometry 46.8% and separate GLB bytes 52.0%, same 11 material primitives, all 24 transmission glass lites, four ventilation banks, both drain troughs and unchanged end sockets. Exact V2 near and medium carries. Labeled matching native eye-level/outer screenshots with standalone 3D architecture, no gameplay or structural certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/jade-veil-glazed-connector-lod-v3",
+      "status": "Art revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 1,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 2,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/jade-veil-glazed-connector-lod-v3-1.webp",
+      "morePreviews": [
+        "previews/jade-veil-glazed-connector-lod-v3-2.webp",
+        "previews/jade-veil-glazed-connector-lod-v3-3.webp",
+        "previews/jade-veil-glazed-connector-lod-v3-4.webp",
+        "previews/jade-veil-glazed-connector-lod-v3-5.webp",
+        "previews/jade-veil-glazed-connector-lod-v3-6.webp"
+      ]
+    },
+    {
+      "name": "Studio Nine • Copper Hour No. 03 negative drying comb",
+      "desc": "Original first standalone Studio Nine darkroom prop. Four genuinely inclined glass negatives with original fictional lightwell emulsion art, physically seated in copper comb teeth above a folded drip surface and an oiled walnut base. Three real tiers, eight seat contact checks per tier, and six true labeled WebGL proof captures. Not the existing synchronizer or canister tower; no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-copper-hour-03-glass-negative-comb",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-studio-nine-copper-hour-03-glass-negative-comb-1.webp",
+      "morePreviews": [
+        "previews/ultra-studio-nine-copper-hour-03-glass-negative-comb-2.webp",
+        "previews/ultra-studio-nine-copper-hour-03-glass-negative-comb-3.webp",
+        "previews/ultra-studio-nine-copper-hour-03-glass-negative-comb-4.webp",
+        "previews/ultra-studio-nine-copper-hour-03-glass-negative-comb-5.webp",
+        "previews/ultra-studio-nine-copper-hour-03-glass-negative-comb-6.webp"
+      ]
+    },
+    {
+      "name": "West Market • Swiftpoint No. 12",
+      "desc": "First original pencil-sharpener exterior: glazed teal barrel, recessed metal face, turned pearwood crank and partially drawn chip tray with actual cedar curls. Three verified tier GLBs, editable source and West Market proof. Static environment art, no cutting or gameplay function.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market-swiftpoint-sharpener-12-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/west-market-swiftpoint-sharpener-12-original-1.webp",
+      "morePreviews": [
+        "previews/west-market-swiftpoint-sharpener-12-original-2.webp",
+        "previews/west-market-swiftpoint-sharpener-12-original-3.webp",
+        "previews/west-market-swiftpoint-sharpener-12-original-4.webp",
+        "previews/west-market-swiftpoint-sharpener-12-original-5.webp",
+        "previews/west-market-swiftpoint-sharpener-12-original-6.webp"
+      ]
+    },
+    {
+      "name": "The Four Clouds Festival Drum · Temple Street",
+      "desc": "First standalone original static Temple Street festival drum. Weathered red staves, two decorated hide faces, open forged ring hardware, and the fitted walnut cradle. Three checked runtime tiers with corresponding true WebGL captures; no old asset remaster or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/temple-street-four-clouds-06-festival-drum-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/temple-street-four-clouds-06-festival-drum-v1-1.webp",
+      "morePreviews": [
+        "previews/temple-street-four-clouds-06-festival-drum-v1-2.webp",
+        "previews/temple-street-four-clouds-06-festival-drum-v1-3.webp",
+        "previews/temple-street-four-clouds-06-festival-drum-v1-4.webp",
+        "previews/temple-street-four-clouds-06-festival-drum-v1-5.webp",
+        "previews/temple-street-four-clouds-06-festival-drum-v1-6.webp",
+        "previews/temple-street-four-clouds-06-festival-drum-v1-7.webp",
+        "previews/temple-street-four-clouds-06-festival-drum-v1-8.webp"
+      ]
+    },
+    {
+      "name": "Cable Cross • Half-Moon No. 012 porcelain fare catch",
+      "desc": "New independently authored Cable Cross prop, not an archive remaster. A shallow crackled porcelain counter basin with sculpted scooped rim, bronze feet, distinct cast base and raised bilingual CC 012 plaque. Actual closed floor and punched token eyes verified across three true geometry tiers. Six real labeled WebGL views; no gameplay or historic asset claims.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-halfmoon-012-fare-catch",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cable-cross-halfmoon-012-fare-catch-1.webp",
+      "morePreviews": [
+        "previews/ultra-cable-cross-halfmoon-012-fare-catch-2.webp",
+        "previews/ultra-cable-cross-halfmoon-012-fare-catch-3.webp",
+        "previews/ultra-cable-cross-halfmoon-012-fare-catch-4.webp",
+        "previews/ultra-cable-cross-halfmoon-012-fare-catch-5.webp",
+        "previews/ultra-cable-cross-halfmoon-012-fare-catch-6.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Blue Selvedge 08 V3 folded reed mat",
+      "desc": "Existing-target V3; zero new targets. Rounded indigo lacing, tighter repair stitching and more convincing pale split cane. Exact measured predecessor dimensions; 54 physical reeds, 204 clear seams and 231 clear rays beneath fold per tier. Near 29,060→25,296, mid 19,528→10,548, far 18,480→9,264. Ten labeled native WebGL views. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v3",
+      "status": "Art revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v3-2.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v3-3.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v3-4.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v3-5.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v3-6.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v3-7.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v3-8.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v3-9.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v3-10.webp"
+      ]
+    },
+    {
+      "name": "Blossom Ledger 17 • Pear Garden hand-carved woodblock",
+      "desc": "New standalone tabletop artwork with six genuinely raised blossoms, a carved bough, gripped pearwood edges, brass register pins, wooden backing cleats and maker cartouche. Three verified tiers; staged workshop context only, no old donor or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pear-garden-blossom-ledger17-woodblock-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/pear-garden-blossom-ledger17-woodblock-v1-1.webp",
+      "morePreviews": [
+        "previews/pear-garden-blossom-ledger17-woodblock-v1-2.webp",
+        "previews/pear-garden-blossom-ledger17-woodblock-v1-3.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Cinnabar Turn No. 18",
+      "desc": "First original street-corner convex mirror, with pressed vermilion bonnet, sloped silver face, independent wall saddle, and numbered porcelain plate. All three detail tiers validated, with a real environment-probe reflection in an authored proof alley. Static art only; not integrated into gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-cinnabar-turn-mirror-18-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/eighteen-cinnabar-turn-mirror-18-original-1.webp",
+      "morePreviews": [
+        "previews/eighteen-cinnabar-turn-mirror-18-original-2.webp",
+        "previews/eighteen-cinnabar-turn-mirror-18-original-3.webp",
+        "previews/eighteen-cinnabar-turn-mirror-18-original-4.webp",
+        "previews/eighteen-cinnabar-turn-mirror-18-original-5.webp",
+        "previews/eighteen-cinnabar-turn-mirror-18-original-6.webp",
+        "previews/eighteen-cinnabar-turn-mirror-18-original-7.webp",
+        "previews/eighteen-cinnabar-turn-mirror-18-original-8.webp"
+      ]
+    },
     {
       "name": "Moon Plum ceramic eave V3 • seam-safe true far geometry",
       "desc": "Existing modular P0 roof strip. New true far saves 47.3% of V2 medium triangles and 31.3% of batches while keeping all physical courses, five embossed plum terminals and all 48 exact border points. V2 near and medium byte-for-byte unchanged. Actual mixed-tier modular assay and matched world-camera proof, no placement fixup or live integration.",
