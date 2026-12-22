@@ -717,6 +717,36 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 | Streets   | 勿倒垃圾                       | No rubbish here                 |
 | Streets   | 有房出租                       | Room to let                     |
 | Streets   | 內有惡犬                       | Beware of the dog               |
+| Kitchens  | 麵, 粥, 餅                     | Noodles, congee, pancakes. One  |
+|           |                                | each, on cloth over the rails   |
+| Kitchens  | 滷味                           | Braised meats, on a cleaver     |
+| Kitchens  | 辣                             | Hot, on a chilli                |
+| Kitchens  | 煎餅                           | Pancakes, in a frying pan       |
+| Kitchens  | 蒸包                           | Steamed buns, on a steamer lid  |
+| Kitchens  | 豆腐                           | Tofu, on a flag                 |
+| Kitchens  | 湯麵, 炒飯, 白粥, 青菜         | Noodle soup, fried rice, plain  |
+|           |                                | congee, greens. With prices     |
+| Kitchens  | 牛腩麵, 魚片粥, 炒河粉,        | Brisket noodles, fish congee,   |
+|           | 滷蛋, 豆腐湯                   | fried rice noodles, soy egg,    |
+|           |                                | tofu soup. Paper strips         |
+| Kitchens  | 今日例湯: 蓮藕                 | Today's soup: lotus root        |
+| Kitchens  | 宵夜                           | Late meals, in neon             |
+| Kitchens  | 蒸蟹                           | Steamed crab, in neon           |
+| Kitchens  | 恕不賒帳                       | No credit                       |
+| Kitchens  | 吃完還碗 (?)                   | Bring the bowls back            |
+| M5        | 有電                           | Live! Don't touch               |
+| M5        | 手濕勿碰 (?)                   | Not with wet hands              |
+| M5        | 勿在電線晾衣 (?)               | No washing on the wires         |
+| Workshops | 燈泡                           | Light bulbs                     |
+| Workshops | 修理風扇                       | Fans mended, on four blades     |
+|           |                                | from the top, clockwise         |
+| Workshops | 電線                           | Wire                            |
+| Workshops | 收買舊機 (?)                   | Old sets bought                 |
+| Workshops | 修電錶                         | Electricity meters mended       |
+| Workshops | 繞線 (?)                       | Motors rewound                  |
+| Workshops | 充電                           | Batteries charged               |
+| Workshops | 電                             | Electricity, in neon            |
+| Workshops | 燈飾                           | Lamps, in neon                  |
 
 ## Every shout
 
