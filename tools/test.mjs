@@ -51,11 +51,11 @@ process.chdir(here);
 const what = tests.map((file) => (statSync(file).isDirectory() ? `all of ${file}` : basename(file, '.test.ts'))).join(', ').slice(0, 80);
 const run = (limit, why) => watched([here, home].map((top) => join(top, 'node_modules/vitest/vitest.mjs')).find(existsSync), ['run', '--maxWorkers', '2', ...tests, ...more], { cwd: here, minutes: limit, why });
 const short = tests.length <= SHORT.files && tests.every((file) => statSync(file).isFile()) && (given ?? 0) <= SHORT.minutes;
-const soon = !more.length && given === null && tests.length === 1 && short && !/agent-browser|bench\/chrome/.test(readFileSync(tests[0], 'utf8')) && (tookLast(what) ?? 0) < 20;
+const soon = tests.length === 1 && short && !/agent-browser|bench\/chrome/.test(readFileSync(tests[0], 'utf8')) && (tookLast(what) ?? 0) < 20;
 // (its place in this Mac's memory first: a run that waits for that must not keep a slot from others)
 if (soon) {
   process.env.ROOM_PLACE ||= '-1';
-  process.exitCode = await inLine('quick', 4, what, () => quiet(() => run(1, 'It has more than a minute only in the line: run it again.'), console.log, `tests: ${what}`));
+  process.exitCode = await inLine('quick', 4, what, () => quiet(() => run(Math.min(1, minutes), 'It has more than a minute only in the line: run it again.'), console.log, `tests: ${what}`));
 } else process.exitCode = await withRoom(() => inLine(TEST_LINE, TESTS, what, (quick) => quiet(() => (quick && minutes > SHORT.minutes
   ? run(SHORT.minutes, 'It had the slot for short runs. Add --minutes 10 to wait for a long one.')
   : run(minutes, 'Name fewer tests, or give it more --minutes.')), console.log, `tests: ${what}`), { short }), `tests: ${what}`, short ? FEW : CHECK);

@@ -61,9 +61,10 @@ test('a short run goes past long ones that wait, one short run at a time, and no
   await until(() => said().split('+').length === 5);
   const waits = run('w', '--minutes', '9');
   await until(() => waits.out.includes('Waiting'));
-  const first = run('s', '--minutes', '3');
+  mkdirSync(join(work, 'quick')); writeFileSync(join(work, 'quick/ended'), ['s', 'n'].map((what) => `${JSON.stringify({ at: '2026-01-01', ran: 60, what })}\n`).join(''));   // (known to be long: not beside the line)
+  const first = run('s');
   await until(() => said().includes('+s'));
-  const second = run('n', '--minutes', '3');
+  const second = run('n');
   await until(() => second.out.includes('Waiting'));
   expect(second.out).toMatch(/for the short slot, 0 ahead of you, or one of 4 slots, 1 ahead of you/);
   expect(said()).not.toMatch(/\+[wn]/);

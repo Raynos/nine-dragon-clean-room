@@ -39,7 +39,8 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   `npx tsc` through the line. For your files alone on a clean main: `node tools/try.mjs <your files>`.
 - **One short test file does not wait either:** `node tools/test.mjs tests/kit/house.test.ts` runs at
   once, three such at a time, when it took under 20 seconds the last time (or never ran) and needs
-  no browser. After a minute it is ended there, and the next time it takes its place in the line.
+  no browser. `--minutes` and options after `--` do not matter. After a minute it is ended there, and
+  the next time it takes its place in the line.
 - **One run for everybody's stills:** `node tools/stills.mjs page='/one/?at=wreck' go=3 shot=/path/a.png`
   puts your wish down and ends when the picture is there. The first to come starts one run for all, and
   wishes for the same page share one opening of it. `L16='L16 M2'` in front for mission 2 (missions 2 to 6 share one run). Steps
