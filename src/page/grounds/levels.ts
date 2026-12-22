@@ -27,6 +27,8 @@ export function stack(n: number, gap: number, mx = 0, mz = 0, y0 = 60): Stack {
 }
 const built = (n: number, gap: number) => (): Built => {
   const s = stack(n, gap), at = (i: number) => ({ x: 10, y: s.y0 + i * gap + 0.05, z: 10 });
-  return { geo: { solids: s.solids, anchors: [], updrafts: [], labels: [], spawn: at(0) }, stations: [{ id: 'low', name: 'Lowest street', at: at(0), facing: Math.PI }, { id: 'mid', name: 'Half way up', at: at(n >> 1), facing: Math.PI }, { id: 'top', name: 'Highest street', at: at(n - 1), facing: Math.PI }] };
+  return { geo: { solids: s.solids, anchors: [], updrafts: [], labels: [], spawn: at(0) },
+    // (the lowest street is paved on it, and it goes 16 m further out: who falls off a high one lands somewhere)
+    land: { height: () => s.y0 - 0.2, x0: -HALF - 16, z0: -HALF - 16, x1: HALF + 16, z1: HALF + 16 }, stations: [{ id: 'low', name: 'Lowest street', at: at(0), facing: Math.PI }, { id: 'mid', name: 'Half way up', at: at(n >> 1), facing: Math.PI }, { id: 'top', name: 'Highest street', at: at(n - 1), facing: Math.PI }] };
 };
 export const grounds: Ground[] = [{ id: 'levels', name: 'Ten streets, 8 m apart', make: built(10, 8) }, { id: 'close', name: 'Two streets, 3 m apart', make: built(2, 3) }];

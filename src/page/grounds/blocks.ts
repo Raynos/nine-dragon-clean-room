@@ -1,5 +1,6 @@
 // The engine study's other test block (docs/research/v2-for-real/sketch/engine/far.ts): 512 m of plain towers on a 32 m grid with
-// streets at ten heights between them. Not the city, and nothing like it: only as large, to load, to see and to fall through.
+// streets at ten heights between them. Not the city, and nothing like it: only as large, to load, to see and to
+// fall through. A load test and no place: its streets hang between the towers and touch none, and nobody is to mend that.
 import type { Solid } from '../../core/place';
 import type { Built, Ground } from '../ground';
 
@@ -33,4 +34,4 @@ const make = (): Built => {
   for (const s of [5, 9]) solids.push({ x: 0, y: s * GAP - 0.2, z: 0, hx: 4, hy: 0.2, hz: 4, tone: 'floor' });
   return { geo: { solids, anchors: [], updrafts: [], labels: [], spawn: at(0) }, stations: [{ id: 'low', name: 'On the ground', at: at(0), facing: 0 }, { id: 'mid', name: 'Half way up', at: at(5 * GAP), facing: 0 }, { id: 'top', name: 'High up', at: at(9 * GAP), facing: 0 }] };
 };
-export const grounds: Ground[] = [{ id: 'blocks', name: 'Test towers, 512 m', make }];
+export const grounds: Ground[] = [{ id: 'blocks', name: 'Load test: 512 m of towers, not a place', load: true, make }];

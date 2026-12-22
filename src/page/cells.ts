@@ -7,6 +7,7 @@ import { cellOf, type CellId } from '../core/space';
 import type { BoxCol, TriCol } from '../core/physics';
 import { M } from '../metrics';
 import type { Built, Land } from './ground';
+import { landTris, type Tri } from './land';
 
 /** a joined mesh: positions (m, from the cell's own middle, so that they stay exact far from 0), and four bytes a corner: the normal, and the tone */
 export interface Mesh { pos: Float32Array; nrm: Int8Array; idx: Uint32Array; at: [number, number, number] }
@@ -15,10 +16,7 @@ export interface PageCell extends CellData { mesh: Mesh }
 const TONES: readonly Tone[] = ['floor', 'wall', 'pass', 'fail'];
 /** the tone of the land itself */
 export const LAND = 4;
-/** land is sampled this far apart (m); 64 is a whole number of them */
-export const GRID = 2;
 
-type Tri = [number[], number[], number[]];
 /** triangles cut at the level planes between cells, so that a cliff belongs to every cell it passes */
 function cutLevels(t: Tri): Tri[] {
   const s = M.cellSize, lo = Math.min(t[0][1], t[1][1], t[2][1]), hi = Math.max(t[0][1], t[1][1], t[2][1]);
@@ -43,14 +41,12 @@ function cutLevels(t: Tri): Tri[] {
 /** the land's triangles, by cell */
 export function landByCell(l: Land): Map<CellId, { verts: number[]; idx: number[] }> {
   const cells = new Map<CellId, { verts: number[]; idx: number[]; seen: Map<string, number> }>();
-  const nx = Math.round((l.x1 - l.x0) / GRID), nz = Math.round((l.z1 - l.z0) / GRID), at = (i: number, k: number): number[] => { const x = l.x0 + i * GRID, z = l.z0 + k * GRID; return [x, high[i * (nz + 1) + k], z]; };
-  const high = new Float64Array((nx + 1) * (nz + 1)); for (let i = 0; i <= nx; i++) for (let k = 0; k <= nz; k++) high[i * (nz + 1) + k] = l.height(l.x0 + i * GRID, l.z0 + k * GRID);
   const put = (t: Tri): void => {
     const id = cellOf((t[0][0] + t[1][0] + t[2][0]) / 3, (t[0][1] + t[1][1] + t[2][1]) / 3, (t[0][2] + t[1][2] + t[2][2]) / 3);
     let c = cells.get(id); if (!c) cells.set(id, (c = { verts: [], idx: [], seen: new Map() }));
     for (const p of t) { const key = `${p[0]},${p[1].toFixed(3)},${p[2]}`; let n = c.seen.get(key); if (n === undefined) { c.seen.set(key, (n = c.verts.length / 3)); c.verts.push(p[0], p[1], p[2]); } c.idx.push(n); }
   };
-  for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) { const a = at(i, k), b = at(i, k + 1), c = at(i + 1, k), d = at(i + 1, k + 1); for (const t of [[a, b, c], [c, b, d]] as Tri[]) for (const u of cutLevels(t)) put(u); }
+  landTris(l, (t) => { for (const u of cutLevels(t)) put(u); });
   return new Map([...cells].map(([id, c]) => [id, { verts: c.verts, idx: c.idx }]));
 }
 

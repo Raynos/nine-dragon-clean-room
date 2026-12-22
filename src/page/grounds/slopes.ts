@@ -19,6 +19,9 @@ const box = (tone: Tone, x0: number, x1: number, y0: number, y1: number, z0: num
 /** the hill east of the lanes: rises to the north, with a gully across it */
 const hill = (x: number, z: number): number => Y + 24 * Math.max(0, Math.min(1, (-z + 40) / 150)) ** 1.3 + 3 * Math.sin(x / 13) * Math.max(0, Math.min(1, (-z + 40) / 40));
 
+/** and the flat land under the lanes, half a metre over the foot of everything that stands on it: a quay where the hill begins */
+const EDGE = 40, LOW = Y - 1.5, land = (x: number, z: number): number => (x < EDGE ? LOW : hill(x, z));
+
 export function buildSlopes(): Built {
   const solids: Solid[] = [], labels: Label[] = [], stations: Station[] = [{ id: 'start', name: 'Foot of the lanes', at: { x: 0, y: Y + 0.05, z: 16 }, facing: Math.PI }];
   solids.push(box('floor', -86, 40, Y - 2, Y, 0, 60));
@@ -45,6 +48,6 @@ export function buildSlopes(): Built {
     solids.push(box('wall', cx - hx, cx + hx, low, low + tall, cz - hz, cz + hz)); houses.push(solids[solids.length - 1]);
   }
   stations.push({ id: 'steep', name: 'The steepest lane', at: { x: x - WIDE / 2 - 0.8, y: Y + 0.05, z: 5 }, facing: Math.PI }, { id: 'stair', name: 'The stair', at: { x: 7, y: Y + 0.05, z: 5 }, facing: Math.PI }, { id: 'hill', name: 'The hill', at: { x: 46.5, y: hill(46.5, 46) + 0.05, z: 46 }, facing: Math.PI });
-  return { geo: { solids, anchors: [], updrafts: [], labels, spawn: stations[0].at }, land: { height: hill, x0: 40, z0: -128, x1: 128, z1: 60 }, stations };
+  return { geo: { solids, anchors: [], updrafts: [], labels, spawn: stations[0].at }, land: { height: land, x0: -96, z0: -128, x1: 128, z1: 72 }, stations };
 }
 export const grounds: Ground[] = [{ id: 'slopes', name: 'Slopes with walls', make: buildSlopes }];

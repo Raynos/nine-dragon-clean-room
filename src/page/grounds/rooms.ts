@@ -60,6 +60,6 @@ const make = (): Built => {
   return { geo: { solids: out, anchors: [], updrafts: [], labels: [], spawn: lane }, rooms, stations: [
     { id: 'lane', name: 'In the lane', at: lane, facing: -Math.PI / 2 }, { id: 'room', name: 'In a room on the fifth storey', at: { x: -4, y: 200 + 4 * HIGH + .05, z: -8 }, facing: 0 },
     { id: 'end', name: 'Far down the lane', at: { x: -68, y: 200.05, z: 0 }, facing: Math.PI / 2 }, { id: 'roof', name: 'On a roof', at: { x: 0, y: 200 + STOREYS * HIGH + .1, z: -8 }, facing: 0 },
-  ] };
+  ], land: { height: () => 199.5, x0: -80, z0: -64, x1: 80, z1: 64 } };
 };
 export const grounds: Ground[] = [{ id: 'houses', name: 'Houses to walk into', make }];
