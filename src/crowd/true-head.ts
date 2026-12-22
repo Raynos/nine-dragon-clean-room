@@ -5,7 +5,8 @@ import { vec3 } from 'three/tsl';
 import { Person } from '../faces/person';
 import type { Body } from './body';
 
-/** the middle colour of each face's picture (linear). The bodies' skin is paler and less red: the two meet halfway, or neck and chest are two people's */
+/** the middle colour of each face's picture (linear). The bodies' skin is paler and less red: the head comes halfway to it, and in the sun the two then look alike
+ *  (green to red, measured in the picture: cheek .47, chest .45). The body keeps its own: tinted as well, it came out brick red (.32) */
 const TONE: Readonly<Record<string, readonly [number, number, number]>> = { roofer: [0.249, 0.085, 0.052], 'tea-seller': [0.327, 0.142, 0.102], porter: [0.231, 0.086, 0.056] };
 
 export class TrueHead {
@@ -23,7 +24,7 @@ export class TrueHead {
     if (tone) {
       const half = tone.map((c, k) => Math.sqrt(c * own[k])), skin = one.group.children.find((m) => (m as THREE.Mesh).isMesh) as THREE.Mesh, m = skin.material as THREE.MeshPhysicalNodeMaterial;
       m.colorNode = (m.colorNode as unknown as { mul(v: unknown): THREE.Node }).mul(vec3(half[0] / tone[0], half[1] / tone[1], half[2] / tone[2])) as typeof m.colorNode;
-      body.tint(half.map((c, k) => c / own[k]));
+      body.mottle(0.09);
     }
     body.group.add(one.group); this.follow(0); one.settle();
   }

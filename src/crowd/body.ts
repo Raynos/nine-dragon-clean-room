@@ -134,8 +134,15 @@ export class Body {
   }
   /** the colour of their skin (linear), as it is on their hands */
   get tone(): readonly [number, number, number] { const { mat } = this.near.geometry.attributes, c = this.colour.array; let v = 0; while (mat.getX(v) !== MAT.skin) v++; return [c[v * 4], c[v * 4 + 1], c[v * 4 + 2]]; }
-  /** all of their skin so much more of each colour */
-  tint(by: readonly number[]): void { const { mat } = this.near.geometry.attributes, c = this.colour.array as Float32Array; for (let v = 0; v < mat.count; v++) if (mat.getX(v) === MAT.skin) for (let k = 0; k < 3; k++) c[v * 4 + k] *= by[k]; this.colour.needsUpdate = true; }
+  /** old skin is uneven: patches a few centimetres wide, so much lighter or darker, the dark ones a little redder */
+  mottle(by: number): void {
+    const { mat, position: p } = this.near.geometry.attributes, c = this.colour.array as Float32Array;
+    for (let v = 0; v < mat.count; v++) if (mat.getX(v) === MAT.skin) {
+      const x = p.getX(v), y = p.getY(v), z = p.getZ(v), k = by * (Math.sin(x * 71 + y * 43) + Math.sin(y * 97 - z * 61 + 2) + Math.sin(z * 83 + x * 37 + 4)) / 2;
+      c[v * 4] *= 1 + k * 0.7; c[v * 4 + 1] *= 1 + k * 1.2; c[v * 4 + 2] *= 1 + k * 1.2;
+    }
+    this.colour.needsUpdate = true;
+  }
   /** how a bone is turned and moved away from its rest, in their own space */
   turned(bone: 'neck' | 'head', to: THREE.Matrix4): THREE.Matrix4 {
     const { doll, rig } = this, i = rig.id[bone]; _q.copy(doll.wq[i]).multiply(this.inverse[i]);

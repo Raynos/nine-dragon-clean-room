@@ -63,7 +63,7 @@ export async function sunnyPeople(scene: THREE.Scene, camera: THREE.Camera, o: S
   // (from the rail to the houses, and as far as anybody walks)
   const shade = o.sun ? new SunShade({ ...o.sun, area: [-SUNNY_HALF - 0.2, SUNNY_HALF + 0.2, -42, 8.5] }) : undefined;
   things.through.value = 0.5; mirrored.value = -1e6; setWet(0);
-  const view = new CrowdView(scene, camera, { bodies, roster: sunRoster(24), most: 40, dye: sunDye, things, sun: shade });
+  const view = new CrowdView(scene, camera, { bodies, roster: sunRoster(24), heads: { [OLD_MAN]: 'roofer', [GRANNY]: 'tea-seller' }, most: 40, dye: sunDye, things, sun: shade });
   const { people, walkers } = sunnyCrowd(rng, o);
   await view.make();
   const step = stepping(people, walkers, SUNNY_FREE - 0.6);
