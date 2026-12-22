@@ -2,5 +2,9 @@
 export interface Credit { what: string; text: string; /** the licence asks for it: it may not be left out or reworded */ must?: boolean }
 export const CREDITS: readonly Credit[] = [
   { what: 'Voices', text: 'Built with Fish Audio', must: true },
+  { what: 'Music', text: 'MiniMax-Music3', must: true },
+  { what: 'Sound effects', text: 'MOSS-SoundEffect v2 by OpenMOSS (Apache 2.0)' },
+  { what: 'New voices', text: 'VoxCPM2 by OpenBMB (Apache 2.0). No real person is imitated' },
+  { what: 'Music in layers', text: 'Demucs by Meta (MIT)' },
   { what: 'Seven’s table', text: 'Board and pieces by Foundry · Noto Serif CJK HK' },
 ];

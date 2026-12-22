@@ -59,6 +59,8 @@ function changed(): void {
   try { shelf()?.setItem(KEY, JSON.stringify(settings)); } catch { /* then only for this visit */ }
   for (const u of users) u(settings);
 }
+/** sets some of them, from any menu, or all of them back to how they came */
+export function change(what: Partial<Settings> | 'usual'): void { Object.assign(settings, what === 'usual' ? usual() : what); changed(); }
 
 /** what can be set, laid out in `root` (settings.css has its looks): in the sheet before play, in the frame (screen.ts) in play */
 export interface SettingsSheet { /** a key while it is there: true when it was for a deed that waited */ press(e: KeyboardEvent): boolean }

@@ -1,0 +1,14 @@
+[
+  { "id": "slide", "after": "m2", "from": "The Rail King", "name": "Slide", "how": "Dash into a blow.", "why": "You end at the open side." },
+  { "id": "stop", "after": "m3", "from": "Kang", "name": "Stop", "how": "Stand still and hold parry.", "why": "It stops a heavy thrust." },
+  { "id": "listen", "after": "m4", "from": "Madam Rain", "name": "Listen", "how": "Stand still and hold block for a second.", "why": "It stops a blow you cannot see." },
+  { "id": "inch", "after": "m5", "from": "Foreman Wu", "name": "Inch", "how": "Strike from the very end of your reach.", "why": "It lands before they turn." },
+  { "id": "wrap", "after": "m8", "from": "Brother Shek", "name": "Wrap", "how": "Parry, then a heavy blow.", "why": "It locks a sword for a second." },
+  { "id": "false-cut", "after": "m9", "from": "Lady Sung", "name": "False Cut", "how": "Begin a heavy blow and let it go into a light one.", "why": "It draws out a parry." },
+  { "id": "break", "after": "m10", "from": "Master Lo", "name": "Break", "how": "A heavy blow takes one light blow and goes on.", "why": "It goes through a guard." },
+  { "id": "turn", "after": "m12", "from": "Captain Yip", "name": "Turn", "how": "Parry, then lean the stick.", "why": "It turns them half round." },
+  { "id": "change", "after": "m14", "from": "Doctor Lin", "name": "Change", "how": "Give the second cut with the other hand.", "why": "It comes from their left." },
+  { "id": "pull", "after": "m15", "from": "Old Sze", "name": "Pull", "how": "Hook Reversal: hook them as they come.", "why": "It pulls you past them." },
+  { "id": "drop", "after": "m16", "from": "Siu", "name": "Drop", "how": "Strike from a wall-run or a fall.", "why": "It comes from above." },
+  { "id": "draw", "after": "m17", "from": "General Mok", "name": "Draw", "how": "Charge a heavy blow all the way.", "why": "It punishes a pause." }
+]
