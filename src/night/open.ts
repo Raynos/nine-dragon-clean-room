@@ -4,6 +4,7 @@ import type * as THREE from 'three/webgpu';
 import { OneGame } from '../../pages/one/game';
 import type { Screen } from '../../pages/one/stage';
 import type { Free, Host, PlaceParts } from '../../pages/one/types';
+import card from '../../districts/night-market/place.json';
 import type { Finds } from '../zone/finds';
 import { dressed } from './dress';
 import { people } from './people';
@@ -26,8 +27,8 @@ const FINDS: Finds = {
 };
 export const free: Free = {
   place: 'market', mark: SPOTS.in, open, spot: (name) => SPOTS[name] ?? null,
-  sounds: { mission: 'm2', place: 'market' },
+  sounds: card.sounds,
   // (its own gangs are for levels 19 and 20 and come later: until then nobody fights here)
-  ground: { id: 'night-market', name: 'Night Market', levels: [1, 3], camps: [], jobs: [], rares: [], spots: SPOTS, finds: FINDS },
+  ground: { id: 'night-market', name: 'Night Market', levels: [1, 3], camps: [], jobs: [], rares: [], spots: SPOTS, ways: card.ways, finds: FINDS },
   async opens(game) { game.armed = false; game.extras.add(await people(game)); },
 };

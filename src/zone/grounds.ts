@@ -16,6 +16,7 @@ import type { Haul } from './haul';
 import jobsPart from './parts/jobs';
 import { camp, holdCamps } from './street-camps';
 import type { TroubleAt } from './open/trouble';
+import type { WayOut } from './open/ways';
 import type { Visit } from './visit';
 
 export interface Camp extends Omit<Den, 'wounds' | 'once' | 'foes'> {
@@ -29,7 +30,7 @@ export interface Ground {
   /** the places in it that missions and travel call by name: where he stands, and how he faces */ spots?: Readonly<Record<string, { at: Vec; facing: number }>>;
   /** its camps keep the levels that are written here, however weak he is who comes: for a place behind a gate that warns of them */ fixed?: true;
   id: string; name: string; levels: readonly [number, number]; camps: readonly Camp[]; /** none: a place of peace, and what he has taken on elsewhere waits for him there */ jobs: readonly Job[];
-  rares: readonly Rare[]; /** room for somebody in trouble (src/zone/open/trouble.ts) */ trouble?: TroubleAt;
+  rares: readonly Rare[]; /** room for somebody in trouble (src/zone/open/trouble.ts) */ trouble?: TroubleAt; /** its ways out to other places, on foot (src/zone/open/ways.ts) */ ways?: readonly WayOut[];
   /** what there is to be found here (src/zone/open/explore.ts) */ finds?: Finds;
 }
 export interface Rare extends Round { name: string; level: number; foe: Omit<DenFoe, 'at'>; /** by the names in `at` */ spots: Readonly<Record<string, Vec>> }

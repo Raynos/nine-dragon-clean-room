@@ -1,0 +1,4 @@
+{
+  "sounds": { "mission": "m2", "place": "market" },
+  "ways": [{ "id": "to-stair-street", "from": "west", "name": "Stair street", "to": "stair-street", "spot": "red-door" }]
+}
