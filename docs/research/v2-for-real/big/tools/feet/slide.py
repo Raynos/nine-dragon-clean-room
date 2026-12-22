@@ -44,7 +44,9 @@ class Feet(core.Run):
     """The tester's own run, stopped after its first sum. forces: mixtures x joints x 6, with lifted feet let go; over: mixtures in which a building tips."""
     catching = None; forces = None; free = tied = ()
 
-    def __init__(self, c, drawn, rock, **k): super().__init__(c, **k); self.drawn, self.rock = drawn, rock
+    def __init__(self, c, drawn, rock, **k):
+        if hasattr(c, 'loose'): c.loose[:] = False      # from 4da7a57e on the tester lets feet slide by itself. Here each foot is asked how much it would have to hold if it did not, so that the two can be held against each other
+        super().__init__(c, **k); self.drawn, self.rock = drawn, rock
 
     def go(self):
         try: super().go(); raise RuntimeError('nothing stood long enough to be judged')
@@ -209,7 +211,13 @@ def look(c, r, drawn, rock):
     return sorted(free, key=lambda q: -q['share']/q['limit']), sorted(tied, key=lambda q: -math.hypot(q['pull'], q['push']))
 
 
-def solve(c, drawn, rock, log=lambda *a: None, tries=None): r = Feet(c, drawn, rock, log=log); r.tries = tries or getattr(r, 'tries', None); return r.go()
+def solve(c, drawn, rock, log=lambda *a: None, tries=None): 
+    was = getattr(core, 'GUST_TRIES', None); r = Feet(c, drawn, rock, log=log)
+    if tries and was: core.GUST_TRIES = tries
+    elif tries: r.tries = tries
+    try: return r.go()
+    finally:
+        if was: core.GUST_TRIES = was
 
 
 # ------------------------------------------------------------------ the joined city
