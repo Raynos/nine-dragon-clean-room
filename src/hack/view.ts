@@ -7,15 +7,17 @@ import type { SfxId } from '../audio/types';
 import type { Box, BoxEvent } from './box';
 
 const PARTS = 28, HIS = new THREE.Color(0.25, 1.5, 1.35), DIM = new THREE.Color(0.05, 0.2, 0.19);
-const HEARD: Partial<Record<BoxEvent['type'], readonly [SfxId, number, number]>> = { starts: ['crossbow_charge', 0.5, 1.5], obeys: ['ui_confirm', 1, 1.2], broken: ['ui_deny', 1, 0.9], rested: ['ui_tap', 0.6, 1.6] };
+/** what he hears, so that he need not look: it has it, it lost it. While it listens it ticks, faster and higher as it fills */
+const HEARD: Partial<Record<BoxEvent['type'], SfxId>> = { obeys: 'box_has', broken: 'box_lost' };
+const BEAT = { far: 0.16, near: 0.09, up: 0.6 };
 export class BoxView {
   private readonly bits = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicNodeMaterial(), PARTS * 2 + 8);
-  private n = 0; private t = 0; private flash = 0; private flashAt: Vec | null = null;
+  private n = 0; private t = 0; private flash = 0; private flashAt: Vec | null = null; private beat = 0;
   private readonly m = new THREE.Matrix4(); private readonly p = new THREE.Vector3(); private readonly q = new THREE.Quaternion(); private readonly s = new THREE.Vector3(); private readonly d = new THREE.Vector3(); private readonly spin = new THREE.Quaternion();
-  constructor(private readonly box: Box, scene: THREE.Object3D, play: (id: SfxId, o: { volume: number; pitch: number }) => void) {
+  constructor(private readonly box: Box, scene: THREE.Object3D, private readonly play: (id: SfxId, o: { volume: number; pitch: number }) => void) {
     this.bits.frustumCulled = false; this.bits.setColorAt(0, HIS); this.bits.renderOrder = 6; (this.bits.material as THREE.Material).depthTest = false; (this.bits.material as THREE.Material).transparent = true;
     scene.add(this.bits);
-    box.onEvent((e) => { const s = HEARD[e.type]; if (s) play(s[0], { volume: s[1], pitch: s[2] }); if (e.type === 'obeys') { this.flash = 0.35; this.flashAt = { ...e.on!.at }; } });
+    box.onEvent((e) => { const s = HEARD[e.type] ?? (e.type === 'stops' && box.far > 0.1 ? 'box_lost' : undefined); if (s) play(s, { volume: 1, pitch: 1 }); if (e.type === 'starts') this.beat = 0; if (e.type === 'obeys') { this.flash = 0.35; this.flashAt = { ...e.on!.at }; } });
   }
   private put(c: THREE.Color): void { if (this.n < PARTS * 2 + 8) { this.m.compose(this.p, this.q, this.s); this.bits.setMatrixAt(this.n, this.m); this.bits.setColorAt(this.n++, c); } }
   /** a ring that faces the eye, `far` of it lit; as large from far off as from near */
@@ -30,6 +32,7 @@ export class BoxView {
   }
   draw(dt: number, hand: Vec, eye: THREE.Camera): void {
     const { box } = this; this.t += dt; this.n = 0; this.flash -= dt;
+    if (box.asking && (this.beat -= dt) <= 0) { this.play('box_listen', { volume: 1, pitch: 1 + BEAT.up * box.far }); this.beat = box.secs > 2 ? BEAT.far + (BEAT.near - BEAT.far) * box.far : BEAT.near; }
     if (box.on) this.ring(box.on.at, 0.3, box.far, eye);
     else if (this.flash > 0 && this.flashAt) this.ring(this.flashAt, 0.3 + (0.35 - this.flash) * 1.6, 1, eye);
     if (box.on && box.asking) {
