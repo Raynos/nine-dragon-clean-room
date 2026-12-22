@@ -90,13 +90,11 @@ export class Folk implements Extra {
     for (const who of this.shown) { const s = this.all.get(who)!; s.tick(dt); s.pos.y += (this.high(s.pos.z) - s.pos.y) * Math.min(1, dt * 14); }
     if (this.parry >= 0) { this.parry += dt; if (this.parry > 0.6) this.parry = -1; }
   }
-  /** The lens has a meter, and in the dark hall it opened so far that the street outside was burnt white. In there it is set by hand: as far as it stands open out on the shelf */
-  private hand = -1; private left = NaN; private own = 1;
+  /** The lens has a meter, and in the dark hall it opened so far that the street outside was burnt white. In there it goes off (one.ts `indoors`); outside it may do most of what it wants, at the gate less */
   private opens(dt: number): void {
-    const tone = (this.game.light as unknown as { dark?: { tone: Record<string, { value: number }> } }).dark?.tone; if (!tone) return; const { eye, exposure } = tone as { eye: { value: number }; exposure: { value: number } };
-    const to = this.game.id !== 'gate' && this.game.camera.position.z < 1.2 ? 1 : 0; this.hand = this.hand < 0 ? to : this.hand + Math.sign(to - this.hand) * Math.min(Math.abs(to - this.hand), dt * 3);
-    // (the hour may have leaned the exposure since the last picture: then that is the new one to start from)
-    if (exposure.value !== this.left) this.own = exposure.value; const k = this.hand; eye.value = (this.game.id === 'gate' ? 0.6 : 0.86) * (1 - k); this.left = exposure.value = this.own * (1 - 0.5 * k);
+    const light = this.game.light as unknown as { indoors?: number; dark?: { tone: { eye?: { value: number } } } }, eye = light.dark?.tone.eye; if (!eye || light.indoors === undefined) return;
+    const to = this.game.id !== 'gate' && this.game.camera.position.z < 1.2 ? 1 : 0, was = light.indoors; if (was === 0) eye.value = this.game.id === 'gate' ? 0.6 : 0.86;
+    light.indoors = was + Math.sign(to - was) * Math.min(Math.abs(to - was), dt * 3);
   }
   draw(dt: number): void {
     this.opens(dt);
