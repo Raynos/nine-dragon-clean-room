@@ -72,9 +72,8 @@ export function patch(s: Shape, x: number, y: number, z: number, w: number, h: n
 }
 
 /** One far wall. `toEye` is the end of the wall (-1 or 1 along x) that faces those who walk up the street. */
-export function farWall(s: Shape, wide: number, high: number, seed: number, near: boolean, toEye: -1 | 0 | 1, shops = true, o: { skins?: Skin[]; /** in the sun: things hang on every bay, and awnings are hung by whoever asks */ day?: boolean; /** far off in the sun: what the near walls carry, at a tenth of the detail */ dots?: boolean; /** the skin of the house at the end that faces the eye */ end?: Skin } = {}): void {
+export function farWall(s: Shape, wide: number, high: number, seed: number, near: boolean, toEye: -1 | 0 | 1, shops = true, o: { skins?: Skin[]; /** in the sun: things hang on every bay, and awnings are hung by whoever asks */ day?: boolean; /** far off in the sun: what the near walls carry, at a tenth of the detail */ dots?: boolean } = {}): void {
   const r = dice(seed + 400), row = stacks(wide, high, r, shops ? 3.2 : 0, o.skins), paint = row[0].paint, h = wide / 2;
-  if (o.end) row[toEye < 0 ? 0 : row.length - 1].paint = { scan: o.end[0], tint: o.end[1].map((c) => c * 2) as unknown as RGB, wet: .9, grime: .75 };
   if (shops) s.quad([-h, 0, 0], [h, 0, 0], [h, 3.9, 0], [-h, 3.9, 0], paint);
   // a tower in the sun is a house first, and boxes hung on it second: two or three bays in a row share one flat wall
   const calm = new Set<Stack>(); if (o.dots) for (let i = 0; i < row.length;) { const m = 1 + Math.floor(r() * 2.4), of = row.slice(i, i + m); if (m > 1) for (const k of of) { calm.add(k); k.paint = of[0].paint; k.floor = of[0].floor; k.from = of[0].from; k.high = of[0].high; k.steps = of[0].steps.length > 2 ? [{ y0: k.from, y1: of[0].steps[of[0].steps.length >> 1].y0, out: .9 }, { y0: of[0].steps[of[0].steps.length >> 1].y0, y1: k.high, out: .4 }] : [{ y0: k.from, y1: k.high, out: .6 }]; } i += m; }

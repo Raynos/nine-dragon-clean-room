@@ -147,6 +147,8 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
   if (steady) still = (traa(light, depth, scenePass.getTextureNode('velocity'), camera as THREE.PerspectiveCamera) as N).getTextureNode();
   else if (o.haze) still = rtt(light);
   const halo: N = o.glow === false ? null : bloom(still, DARK.glow, .72, DARK.glowFrom);
+  // (in the sun every wall is brighter than `glowFrom`, and the glow of all of them is a veil: such a place starts it higher)
+  if (halo) { tone.glow = halo.strength; tone.glowFrom = halo.threshold; }
   let seen: N = halo ? still.rgb.add(halo.rgb) : still.rgb;
   let eye: Eye | null = null;
   if (o.grade === false) { seen = pow(clamp(seen, 0, 1), vec3(1 / 2.2)); }
