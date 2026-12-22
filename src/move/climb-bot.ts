@@ -115,7 +115,7 @@ export class ClimbBot {
   /** a jump on to it, hand over hand to its end, and off */
   private cornice(l: Leg, look: Look): void {
     const h = this.hero, p = h.pos, pad = this.pad;
-    if (this.phase === 'run') { pad.world(-0.9, 0.3, look); if (p.x < T + 0.2) { pad.press('jump'); this.jumps = 1; this.to('air'); } return; }
+    if (this.phase === 'run') { pad.world(-0.9, 0.3, look); if (p.x < T + 0.5) { pad.press('jump'); this.jumps = 1; this.to('air'); } return; }
     if (h.st === 'hang') {
       pad.release('jump');
       // (on its end, first round the corner)
