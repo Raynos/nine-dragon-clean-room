@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T12:31:13.799195+00:00",
+  "updated": "2026-12-22T12:36:38.732858+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1872,10 +1872,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-bellmouth-lane-24-platform-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works"
+      ]
     },
     {
       "id": "throats-foot.maintenance-ladder",
@@ -3706,10 +3709,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltmark-pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-tidebite-17-support-frame-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltmark-pile-forest"
+      ]
     },
     {
       "id": "pile-forest.maintenance-sign",
@@ -3945,10 +3951,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-lanternfall-four-swallows-shelter-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow"
+      ]
     },
     {
       "id": "fort-ward.security-notice-sign",
@@ -4104,10 +4113,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-life",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-shale-clover-ornamental-plate-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-life"
+      ]
     },
     {
       "id": "hanging-wall.cantilever-awning",
@@ -4570,10 +4582,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/water-tower",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rooftop-town-kingfisher-washday-clothesline-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/water-tower"
+      ]
     },
     {
       "id": "rooftop-town.umbrella-patio",
@@ -5238,10 +5253,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-paper-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-embercrest-kite-village-wind-flag-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-paper-workshop"
+      ]
     },
     {
       "id": "kite-village.wind-sock",
@@ -5758,10 +5776,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-leaf-tea-terraces",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-honey-lattice-mist-leaf-drying-shelf",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-leaf-tea-terraces"
+      ]
     },
     {
       "id": "studio-nine.film-studio-soundstage",
@@ -31094,6 +31115,145 @@
     }
   ],
   "packs": [
+    {
+      "name": "Tea Terraces • Honey Lattice No. 26 drying shelf",
+      "desc": "Exact original Mist Leaf three-tier drying shelf remaster. True bamboo over-under woven lattices, independent shaped rims, split raked frame and real decorative tea foliage. Exact historic footprint and both archive anchors; native sample stage and historical same-camera comparison. Static environment art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-honey-lattice-mist-leaf-drying-shelf",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-honey-lattice-mist-leaf-drying-shelf-1.webp",
+      "morePreviews": [
+        "previews/ultra-honey-lattice-mist-leaf-drying-shelf-2.webp",
+        "previews/ultra-honey-lattice-mist-leaf-drying-shelf-3.webp",
+        "previews/ultra-honey-lattice-mist-leaf-drying-shelf-4.webp",
+        "previews/ultra-honey-lattice-mist-leaf-drying-shelf-5.webp",
+        "previews/ultra-honey-lattice-mist-leaf-drying-shelf-6.webp"
+      ]
+    },
+    {
+      "name": "Throat’s Foot • Bellmouth Lane 24 fixed platform",
+      "desc": "Exact Bellmouth fixed-state scenic grate, fourteen separately shaped zinc bars and real light gaps, lower joists, cool green journals, amber metal cheek marks and documentary matching source photos. Three static LODs, source and seven actual in-stage or studio native WebGL boards. No actuation, collision or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-bellmouth-lane-24-platform-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-throats-foot-bellmouth-lane-24-platform-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-throats-foot-bellmouth-lane-24-platform-v2-2.webp",
+        "previews/ultra-throats-foot-bellmouth-lane-24-platform-v2-3.webp",
+        "previews/ultra-throats-foot-bellmouth-lane-24-platform-v2-4.webp",
+        "previews/ultra-throats-foot-bellmouth-lane-24-platform-v2-5.webp",
+        "previews/ultra-throats-foot-bellmouth-lane-24-platform-v2-6.webp",
+        "previews/ultra-throats-foot-bellmouth-lane-24-platform-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Kite Village • Embercrest swallowtail wind flag",
+      "desc": "Exact legacy Kite Village pennant remaster with hand-dyed indigo and ember fabric, original woven swallow crest, two solid fabric faces, true fork geometry and three fitted cords on a scarred bamboo mast. Three detail tiers and identical-camera WebGL proof against the exact archival GLB. Static art only, not animated or integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-embercrest-kite-village-wind-flag-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-embercrest-kite-village-wind-flag-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-embercrest-kite-village-wind-flag-v2-2.webp",
+        "previews/ultra-embercrest-kite-village-wind-flag-v2-3.webp",
+        "previews/ultra-embercrest-kite-village-wind-flag-v2-4.webp",
+        "previews/ultra-embercrest-kite-village-wind-flag-v2-5.webp",
+        "previews/ultra-embercrest-kite-village-wind-flag-v2-6.webp",
+        "previews/ultra-embercrest-kite-village-wind-flag-v2-7.webp",
+        "previews/ultra-embercrest-kite-village-wind-flag-v2-8.webp",
+        "previews/ultra-embercrest-kite-village-wind-flag-v2-9.webp",
+        "previews/ultra-embercrest-kite-village-wind-flag-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Kingfisher Washday • Rooftop Town clothesline",
+      "desc": "P2 Rooftop Town laundry still life with a cream work tunic, indigo apron and worn terracotta tea towel, sewn seams, six sprung pegs and three distinct double-skin silhouettes. Original rooftop placement and measured old envelope; three verified runtime tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rooftop-town-kingfisher-washday-clothesline-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/rooftop-town-kingfisher-washday-clothesline-v2-1.webp",
+      "morePreviews": [
+        "previews/rooftop-town-kingfisher-washday-clothesline-v2-2.webp",
+        "previews/rooftop-town-kingfisher-washday-clothesline-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Shale Clover • Hanging Wall Ornamental Plate",
+      "desc": "Original-fit cast wall ornament in dark iron and oxidized bronze with genuine stand-off eye, raised clover relief, studs and cast shoulders. Three compact static verified GLBs plus editable procedural source and sharp native WebGL views with exact donor comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-shale-clover-ornamental-plate-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-hanging-wall-shale-clover-ornamental-plate-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-hanging-wall-shale-clover-ornamental-plate-v2-2.webp",
+        "previews/ultra-hanging-wall-shale-clover-ornamental-plate-v2-3.webp",
+        "previews/ultra-hanging-wall-shale-clover-ornamental-plate-v2-4.webp",
+        "previews/ultra-hanging-wall-shale-clover-ornamental-plate-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Lanternfall Four Swallows Shelter · Fort Ward",
+      "desc": "Original-fit Fort Ward civic canopy with weathered standing-seam copper, an actual cedar soffit, curved braces, jade columns and bronze fittings. Three validated GLBs and native matched evidence against the exact archived Rain Swallow shelter. Static geometry; test courtyard and old props excluded.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-lanternfall-four-swallows-shelter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-fort-lanternfall-four-swallows-shelter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-fort-lanternfall-four-swallows-shelter-v2-2.webp",
+        "previews/ultra-fort-lanternfall-four-swallows-shelter-v2-3.webp",
+        "previews/ultra-fort-lanternfall-four-swallows-shelter-v2-4.webp",
+        "previews/ultra-fort-lanternfall-four-swallows-shelter-v2-5.webp",
+        "previews/ultra-fort-lanternfall-four-swallows-shelter-v2-6.webp",
+        "previews/ultra-fort-lanternfall-four-swallows-shelter-v2-7.webp",
+        "previews/ultra-fort-lanternfall-four-swallows-shelter-v2-8.webp",
+        "previews/ultra-fort-lanternfall-four-swallows-shelter-v2-9.webp",
+        "previews/ultra-fort-lanternfall-four-swallows-shelter-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Pile Forest • Tidebite 17 support frame",
+      "desc": "Exact legacy scenic Pile Forest shoring portal, with four timber uprights, four genuine knee braces, and deep green patinated steel skid feet. Continuous open bay documented by native probes. Three standalone static GLBs, deterministic editable source, and seven actual native WebGL boards with exact matched historic frame and staged source floodlight. No game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-tidebite-17-support-frame-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pile-forest-tidebite-17-support-frame-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pile-forest-tidebite-17-support-frame-v2-2.webp",
+        "previews/ultra-pile-forest-tidebite-17-support-frame-v2-3.webp",
+        "previews/ultra-pile-forest-tidebite-17-support-frame-v2-4.webp",
+        "previews/ultra-pile-forest-tidebite-17-support-frame-v2-5.webp",
+        "previews/ultra-pile-forest-tidebite-17-support-frame-v2-6.webp",
+        "previews/ultra-pile-forest-tidebite-17-support-frame-v2-7.webp"
+      ]
+    },
     {
       "name": "Moonwater • Black Lotus Tea Room Partition",
       "desc": "Original-fit jade, indigo and plum silk tea-room divider with a continuous moonlit lotus scroll, solid folded brocade, fitted brass hinges and truly open diamond fretwork. Three verified static GLBs, editable procedural source and sharp contextual WebGL proof including an exact native archived comparison.",
