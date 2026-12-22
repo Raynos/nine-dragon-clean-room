@@ -207,6 +207,17 @@ it('lets a short test that has waited long go before every longer run, but not o
   runs[0].kill('SIGKILL'); expect(await until(() => isIn().length === 2)).toBe(true); expect(isIn()[1]).toBe('tests: quick');
 }, 90_000);
 
+it('lets mission 1 go first, then the join, then levels 1 to 6, then the checker and all others, whatever their kind', async () => {
+  const a = start('a', 'strength', 8); expect(await until(() => isIn().length === 1)).toBe(true);
+  for (const [name, kind, gb, more] of [['strong', 'strength', 6, {}], ['skins (L16i)', 'strength', 6, {}], ['the checker, films', 'types', 3, {}], ['test', 'types', 6, { L16: '1' }], ['L16 stills', 'pages', 6, {}], ['join', 'strength', 6, {}], ['walk', 'pages', 6, { L16: 'L16 M1' }], ['film L16 M1', 'pages', 6, {}]] as const) {
+    start(name, kind, gb, more); expect(await waits(`${name.replace(/[()]/g, '\\$&')}, process`)).toBe(true);
+  }
+  expect(await waits('mission 1 {2}film L16 M1')).toBe(true); expect(await waits('next city {2}join')).toBe(true);
+  expect([...list().matchAll(/^ {2}waits .* {2}(.+), process/gm)].map((m) => m[1])).toEqual(['L16 M1: walk', 'film L16 M1', 'join', 'L16: test', 'L16 stills', 'the checker, films', 'strong', 'skins (L16i)']);
+  spawnSync('python3', ['-I', ROOM, 'first', '--pid', String(runs[5].pid), '--what', 'the lead said so'], { env: env() });
+  a.kill('SIGKILL'); expect(await until(() => isIn().length === 2)).toBe(true); expect(isIn()[1]).toBe('L16 stills');
+}, 90_000);
+
 it('promises a run no more than a third above the most it held, once it has settled', async () => {
   const more = { ROOM_HOLDS: '1.5', ROOM_SETTLED: '9' };                      // 10 to give away; a asks for 8 of them and holds 1.5
   start('a', 'strength', 8, more); expect(await until(() => isIn().includes('a'))).toBe(true);

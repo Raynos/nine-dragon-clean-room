@@ -18,6 +18,10 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   waited 10 minutes goes by arrival, before all but the whole city. After every two other runs a
   test gets a turn, the smallest first, unless somebody has waited 25 minutes. With 30 waiting and
   6 GB really free, three get that turn together.
+- **Order of the day, 22 December,** by the run's name: `L16 M1` (mission 1), then the join, then
+  other `L16` (levels 1 to 6), then the checker and the rest. For `try.mjs` and `test.mjs`, which name
+  their runs themselves: `L16='L16 M1' node tools/try.mjs ...`, or `L16=1`. The rows L16a, L16b and so
+  on are the faces' and do not count. Whole-city storms wait until the evening.
 - **The checker's runs** stand before all but those put first by hand, one at a time, because each
   closes a row. Before them goes the join of the next city, whose name is "join". The checker's are
   known by their name, which begins "the checker" or "tests: checker", and ask

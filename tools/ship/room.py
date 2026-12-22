@@ -17,7 +17,8 @@ the smallest first (three at once
 while 30 wait and 6 GB are really free), unless somebody has waited 25 minutes or the whole city waits. The checker's oldest run (its
 name begins "the checker" or "tests: checker", 3 GB at most) stands before all but those put first by hand, one at a time. A test of under two
 minutes that has waited 20 stands next. Before the checker the join
-of the next city (its name is "join"). Beside a whole city that asked for 15 GB or more none of them goes in,
+of the next city (its name is "join"). Before it whatever has "L16 M1" in its name (mission 1), behind it other runs with "L16"
+(levels 1 to 6); L16='L16 M1' or L16=1 in front of a command writes that there. Beside a whole city that asked for 15 GB or more none of them goes in,
 except by the small door.
 Only the first in line may go in. When it has not fitted for 3 minutes, those behind it that fit may pass, until it has stood
 first for 15; then nobody passes any more and it goes in, at the latest when all others are out. Nobody ever passes the whole city.
@@ -199,6 +200,12 @@ def city_now(at):
     return now
 
 
+def marked(one):
+    """what the lead's day needs, by its name: 'L16 M1' (mission 1) goes before all, 'L16' (levels 1 to 6) behind the join. L16='L16 M1' or L16=1 in
+    front of a command writes it there. The rows L16a, L16b ... are the faces' and mean nothing here."""
+    return ('m1' if re.search(r'\bL16 M1\b', one['what']) else 'l16' if re.search(r'\bL16\b', one['what']) else None) if of(one) != 'whole' else None
+
+
 def joins(one): return one['what'] == 'join' and of(one) == 'strength'                    # the join of the next city (tools/join)
 
 
@@ -216,6 +223,9 @@ def brief(at, one):
         with open(os.path.join(at, 'peaks.log')) as f: took = [o['s'] for o in map(json.loads, f) if o['what'] == one['what']]
     except (OSError, ValueError, KeyError): took = []
     return not took or took[-1] < 120
+
+
+MARKS = dict(m1=(-3, 'mission 1'), l16=(-.9, 'levels 1 to 6'))              # where they stand beside the join (-1) and the checker (0), and what list says
 
 
 def back(at, one):
@@ -237,12 +247,16 @@ def turns(at, some, city):
     line = [o for o in some if o['state'] == 'waits']; all_turns = [o for o in line if o.get('turn')]
     whole = city or any(of(o) == 'whole' and (o['state'] == 'waits' or o['gb'] >= LARGE) for o in some)
     for o in all_turns:
-        if not joins(o) and (city or (whole and not checks(o))): back(at, o)
+        if not joins(o) and o['turn'] not in MARKS and (city or (whole and not checks(o))): back(at, o)
     give = lambda o, came, why: (o.update(was=of(o), began=o['came'], kind='whole', came=came, turn=True, first=why), write(at, o))
     # the lead's words of 22 December: the join of the next city goes first, one at a time
     if not any(joins(o) for o in some if o['state'] == 'in' or o.get('first')):
         oldest = min((o for o in line if joins(o)), key=lambda o: o['came'], default=None)
         if oldest: give(oldest, TURN - 1, 'the join of the next city')
+    for o in line:                                                                         # by arrival, as many as fit
+        if (mark := marked(o)) and not named(o) and o.get('turn') != mark:
+            if o.get('turn'): back(at, o)
+            give(o, TURN + MARKS[mark][0] + o['came'] % 1e6 * 1e-7, MARKS[mark][1]); o['turn'] = mark; write(at, o)
     if city: return
     # the checker closes the rows, so its oldest run stands before all others, one at a time
     if not any(checks(o) for o in some if o['state'] == 'in' or o.get('turn')):
@@ -381,7 +395,7 @@ def watch(pid):
     try: os.remove(os.path.join(at, f'peak-{pid}'))
     except OSError: pass
     if peak:
-        with open(os.path.join(at, 'peaks.log'), 'a') as f: f.write(json.dumps(dict(at=time.strftime('%F %T'), s=round(time.time() - one['since']), peak=round(peak, 2), gb=one['gb'], kind=of(one), what=one['what'])) + '\n')
+        with open(os.path.join(at, 'peaks.log'), 'a') as f: f.write(json.dumps(dict(at=time.strftime('%F %T'), s=round(time.time() - one['since']), waited=round(one['since'] - one.get('began', one['came'])), peak=round(peak, 2), gb=one['gb'], kind=of(one), what=one['what'])) + '\n')
 
 
 def take(pid, *how, **more):
@@ -414,6 +428,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
     at, ps = folder(), programs()
     if pid not in ps: sys.exit(f'no program {pid}')
     starter = ps[pid][0]
+    if (more := os.environ.get('L16')) and not re.search(r'\bL16\b', what): what = ('L16 M1: ' if 'M1' in more else 'L16: ') + what
     one = dict(pid=pid, born=ps[pid][1], by=os.getpid(), gb=gb, kind=kind, what=' '.join(what.split())[:90], came=time.time(), state='waits', low=True, renews=True, small=small and gb <= 1.5 and kind in ('strength', 'types'))
     with locked(at):
         some = entries(at, ps)
@@ -502,7 +517,7 @@ def go_first(pid, why):
     with locked(at):
         some = entries(at, programs()); one = next((o for o in some if o['pid'] == pid), None)
         if not one or one['state'] != 'waits': sys.exit(f'process {pid} does not wait in the line')
-        one.update(was=of(one), began=one.get('began', one['came']), kind='whole', came=1 + max((o['came'] for o in some if named(o) and o['came'] < TURN), default=0), first=' '.join(why.split())); write(at, one)
+        one.update(was=of(one), began=one.get('began', one['came']), kind='whole', came=1 + max((o['came'] for o in some if named(o) and o['came'] < TURN), default=0), first=' '.join(why.split())); one.pop('turn', None); write(at, one)
         git = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../.git/ship')
         with open(os.path.join(git if os.path.isdir(git) and 'ROOM_DIR' not in os.environ else at, 'room-first.txt'), 'a') as f:
             f.write(f"{time.strftime('%F %T')}  process {pid}, {one['what']}: {one['first']}\n")
