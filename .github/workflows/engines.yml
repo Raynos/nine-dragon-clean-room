@@ -1,0 +1,50 @@
+# The public pages in Firefox and in WebKit, the engine of Safari, on a Mac of GitHub's: tools/engines.mjs.
+# Started by hand, because it takes a while and holds nothing back:
+#   gh workflow run engines.yml -f pages="climb yard foes race walk drains"
+# Its last step fails when a page is not good. The pictures lie with the run for a week.
+name: Other browsers
+
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: Pages under next/, with a space between them
+        default: climb yard foes race walk drains
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engines
+  cancel-in-progress: false
+
+jobs:
+  open:
+    runs-on: macos-15
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, firefox]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm install --silent --prefix "$RUNNER_TEMP/pw" playwright-core@1.66.1
+          node "$RUNNER_TEMP/pw/node_modules/playwright-core/cli.js" install ${{ matrix.engine }}
+      - run: node tools/engines.mjs --only ${{ matrix.engine }} --out pictures $PAGES
+        env:
+          PAGES: ${{ inputs.pages }}
+          PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
+          PATIENCE: 120000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.engine }}
+          path: pictures
+          retention-days: 7
+          if-no-files-found: ignore

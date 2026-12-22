@@ -1,0 +1,97 @@
+// Open pages in Firefox and in WebKit, the engine of Safari, and say what a player would see there (row B0b).
+//
+//   node tools/engines.mjs climb yard foes race walk drains      pages online, in both
+//   node tools/engines.mjs --only firefox climb
+//   node tools/engines.mjs --at http://127.0.0.1:47329/ climb    pages of a server here
+//   ... --out <folder>                                           keeps a picture of each, before and after he walks
+//
+// A page is good when it draws within a minute, says no error, and the picture changes while W is held. Browsers that a
+// program drives are silent. These are Playwright's own builds, not the Safari of a Mac: that one needs a setting only
+// its owner can switch on, so a page that is good here can still fail there. Ends with 1 when a page is not good.
+//
+// WebKit needs a Mac somebody is signed in to on screen: in a shell in the background it waits for ever. There
+// .github/workflows/engines.yml runs it on a Mac of GitHub's.
+//
+// It needs playwright-core and its two browsers. PLAYWRIGHT_PATH names another folder that has it. In the line for memory:
+//   python3 tools/ship/room.py run --gb 3 --kind pages -- node tools/engines.mjs climb
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { homedir, tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+const words = process.argv.slice(2), take = (name, or) => { const at = words.indexOf(name); return at < 0 ? or : words.splice(at, 2)[1]; };
+const base = take('--at', 'https://raynos.github.io/nine-dragon-clean-room/next/').replace(/\/?$/, '/'), out = take('--out', ''), only = take('--only', '');
+const PATIENCE = Number(process.env.PATIENCE ?? 60_000), ENOUGH = 300;
+const rest = (ms) => new Promise((done) => setTimeout(done, ms));
+const home = [process.env.PLAYWRIGHT_PATH, join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core')].find((path) => path && existsSync(path));
+if (!home || !words.length) { console.error(home ? 'usage: node tools/engines.mjs [--only firefox|webkit] [--at address] [--out folder] <page ...>' : 'No playwright-core here. Say where it is with PLAYWRIGHT_PATH=...'); process.exit(2); }
+const kinds = createRequire(import.meta.url)(resolve(home));
+if (out) mkdirSync(out, { recursive: true });
+
+/** How many colours a picture has, and how much of it differs from the one before. Runs in a blank page. */
+const compare = async ([now, before]) => {
+  const dots = async (data) => {
+    const image = new Image(); image.src = `data:image/png;base64,${data}`; await image.decode();
+    const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height;
+    const draw = canvas.getContext('2d'); draw.drawImage(image, 0, 0);
+    return draw.getImageData(0, 0, image.width, image.height).data;
+  };
+  const a = await dots(now), b = before ? await dots(before) : null, seen = new Set();
+  let other = 0;
+  for (let i = 0; i < a.length; i += 4) {
+    seen.add((a[i] << 16) | (a[i + 1] << 8) | a[i + 2]);
+    if (b && Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 24) other++;
+  }
+  return { colours: seen.size, other: other / (a.length / 4) };
+};
+
+async function look(browser, name, page) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } }), tab = await context.newPage(), blank = await context.newPage();
+  const wrong = new Set(), told = [], site = new URL(base).origin, started = Date.now();
+  tab.on('pageerror', (error) => wrong.add(String(error.stack || error).slice(0, 500)));
+  tab.on('crash', () => wrong.add('the page crashed'));
+  tab.on('console', (line) => { if (line.type() === 'error') wrong.add(line.text().slice(0, 500)); else if (/webgpu|webgl/i.test(line.text())) told.push(line.text().slice(0, 200)); });
+  tab.on('response', (answer) => { if (answer.status() >= 400 && answer.url().startsWith(site) && !answer.url().endsWith('/favicon.ico')) wrong.add(`${answer.status()} for ${answer.url()}`); });
+  const shoot = async (when) => { const png = await tab.screenshot({ timeout: PATIENCE }); if (out) writeFileSync(join(out, `${name}-${page.replaceAll('/', '-')}-${when}.png`), png); return png.toString('base64'); };
+  let first = { colours: 0, other: 0 }, drawn = 0, walked = 0, has = '', text = '';
+  try {
+    await tab.goto(base + page + (page.includes('?') || page.endsWith('/') ? '' : '/'), { waitUntil: 'load', timeout: PATIENCE });
+    has = await tab.evaluate(async () => `${navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null) ? 'WebGPU' : 'no WebGPU'}, ${document.createElement('canvas').getContext('webgl2') ? 'WebGL2' : 'no WebGL2'}`);
+    let before = '';
+    while (Date.now() - started < PATIENCE) {
+      before = await shoot('starts'); first = await blank.evaluate(compare, [before, '']);
+      if (first.colours >= ENOUGH) { drawn = (Date.now() - started) / 1000; break; }
+      await rest(1000);
+    }
+    if (drawn) {
+      // (what moves by itself, a crowd or rain, is not his walk: it is measured first, over the same time)
+      await rest(3000); const still = await shoot('starts'); await rest(2000); const alone = await shoot('starts');
+      await tab.keyboard.down('KeyW'); await rest(2000); const after = await shoot('walks'); await tab.keyboard.up('KeyW');
+      walked = (await blank.evaluate(compare, [after, alone])).other - (await blank.evaluate(compare, [alone, still])).other;
+    }
+    text = (await tab.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ').trim().slice(0, 200);
+  } catch (error) { wrong.add(String(error.message).slice(0, 500)); }
+  await context.close().catch(() => {});
+  if (!drawn) wrong.add(`nothing drawn after ${PATIENCE / 1000} s: ${first.colours} colours. What it says: "${text}"`);
+  else if (walked < 0.02) wrong.add(`the picture hardly changes while W is held (${(walked * 100).toFixed(1)}% more than by itself)`);
+  console.log(`${wrong.size ? 'NOT GOOD' : 'good'}  ${name}  ${page}: ${has}${drawn ? `, drawn after ${drawn.toFixed(1)} s, ${first.colours} colours, W changes ${(walked * 100).toFixed(0)}%` : ''}`);
+  for (const line of [...wrong].slice(0, 6)) console.log(`    ${line.replaceAll('\n', '\n    ')}`);
+  for (const line of [...new Set(told)].slice(0, 2)) console.log(`    (it said: ${line})`);
+  return wrong.size;
+}
+
+// Firefox makes a folder in the Library of whoever starts it, and where it may not, it ends at once. It gets one of its own.
+const own = mkdtempSync(join(tmpdir(), 'engines-'));
+for (const folder of ['Library/Application Support', 'Library/Caches']) mkdirSync(join(own, folder), { recursive: true });
+process.on('exit', () => rmSync(own, { recursive: true, force: true }));
+let bad = 0;
+for (const name of ['firefox', 'webkit']) {
+  if (only && only !== name) continue;
+  let browser;
+  // (sound off for whoever sleeps beside it, should a page not know that it is driven)
+  try { browser = await kinds[name].launch({ timeout: 60_000, ...(name === 'firefox' ? { env: { ...process.env, HOME: own, CFFIXED_USER_HOME: own }, firefoxUserPrefs: { 'media.volume_scale': '0.0' } } : {}) }); } catch (error) { bad++; console.log(`${name} does not start: ${String(error.message).slice(0, 600)}`); continue; }
+  console.log(`${name} ${browser.version()}`);
+  for (const page of words) if (await look(browser, name, page)) bad++;
+  await browser.close();
+}
+process.exitCode = bad ? 1 : 0;
