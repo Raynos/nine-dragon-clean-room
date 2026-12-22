@@ -9,3 +9,4 @@ dist
 /tmp/
 /tools/hero/shots/
 /tools/look/shots/
+/tools/sound/__pycache__/
