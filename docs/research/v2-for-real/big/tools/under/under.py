@@ -27,12 +27,14 @@ def mx(seed,w):
 # Every wall and pier has a footing cut 1.7 m into the rock, and only where there is rock: where there is none, it stands on the wall of the street below.
 PROP=int(os.environ.get('PROP','1')); SLIT=1.2                                                                                                                  # the slit between a wall of streets and its cliff: drains, pipes, washing, and a way round for the thin and the brave
 PALEW=(.86,.94,1.); WARMW=(1.,.74,.44); GREENW=(.66,1.,.82)
-def footing(id,b,s,d0,d1,y,wd,g,step=2.6):
-    """a strip footing across the ledge, in lengths, each only where its whole underside is on rock"""
+FEET={'d.kit0':2.6,'d.kit1':2.6,'d.temn0':3.2}                                                                           # strips so wide that the rock under them is asked for no more than 0.5 MPa with the whole load, floor and crowd in a full storm (cliff check, 22 December)
+def footing(id,b,s,d0,d1,y,wd,g,step=2.6,own=None):
+    """a strip footing across the ledge, in lengths, each only where its whole underside is on rock. own: the place and the turn of the wall it carries. Without it the strip follows the cliff, and where a street bends it lay up to 27 degrees askew, beside its wall and not under it (found from outside, 22 December)"""
+    pt=own[0] if own else lambda u,d:b.at(s+u,d)
     n=max(1,round((d1-d0)/step)); h=1.7
     for q in range(n):
         a,e=d0+(d1-d0)*q/n,d0+(d1-d0)*(q+1)/n
-        if all(float(ground(*b.at(s+u*wd/2,d)))>=y-1.9 for u in (-1,1) for d in (a+.1,(a+e)/2,e-.1)): x,z=b.at(s,(a+e)/2); add('foundation',f'{id}{q}',(x,y-.8-h/2,z),(e-a-.02,h,wd),b.yaw(s)+90,on='rock',col=OLD,g=g)
+        if all(float(ground(*pt(u*wd/2,d)))>=y-1.9 for u in (-1,1) for d in (a+.1,(a+e)/2,e-.1)): x,z=pt(0,(a+e)/2); add('foundation',f'{id}{q}',(x,y-.8-h/2,z),(e-a-.02,h,wd),own[1]+90 if own else b.yaw(s)+90,on='rock',col=OLD,g=g)
 def tubes(at,yw,w,y,d,dd,rn,h=3.7,i=4.6,r=15.):
     """the street's own light: tubes on the ceiling, white, warm or green, one every four metres"""
     for u in (-w/4,w/4):
@@ -62,7 +64,7 @@ def hits(at,u0,u1,d0,d1,y0,y1,of=None,m=.2):
 def stack(name,b,s0,s1,lv,dout,face,bay=7.,ledge=5.,style=None,dist=None,lit=.32,shopw=1.,pw=1.5,first_on='rock',open=False,grp=None,mid=True,tm_=.55,lip=None):
     """b: a Bank. lv: street heights. dout: where the outer piers stand. face(s,y): where the rock behind is. style(i,j) picks the bay's front.
     It stands free of the cliff behind it, a slit off, so it can settle. lip: how far behind the foot its own rock begins; in front of that the roof of the street below is its ground"""
-    n=max(1,round((s1-s0)/bay)); g=grp or name; df=dout if callable(dout) else (lambda q:dout); STK[name]=dict(lv=lv,n=n,pt={},b=b); rn=random.Random(name); tone=[rn.choice(HOME) for _ in range(40)]; rock=first_on=='rock'
+    n=max(1,round((s1-s0)/bay)); g=grp or name; df=dout if callable(dout) else (lambda q:dout); STK[name]=dict(lv=lv,n=n,pt={},b=b); bk=[j_ for j_ in range(len(lv)-1) if lv[j_+1]-lv[j_]>9] if name in ('d.red0','d.red1','d.redm0') else []; rn=random.Random(name); tone=[rn.choice(HOME) for _ in range(40)]; rock=first_on=='rock'
     def props(N,ends,y,j,foreign=lambda q:not q['id'].startswith('d.')):                                                                                               # steel props across the slit from the end of each cross wall, right under the floor, so that the push runs along the wall. Pinned at both ends: they stop the wall leaning, and let it settle beside the rock
         if int(N.rsplit('.',1)[1])%PROP: return
         for e_,u_,s_ in ends:
@@ -78,12 +80,12 @@ def stack(name,b,s0,s1,lv,dout,face,bay=7.,ledge=5.,style=None,dist=None,lit=.32
             y0,y1=lv[j],lv[j+1]; H=y1-y0; D=min(face(q_,y0)-df(q_) for q_ in (a,m,c))-SLIT; st=style(i,j) if style else 'L'; st=dict(F='L',B='H').get(st,st) if open else st; k=len(lv)-1-j; pt=pw+.13*k; tp=.85+.10*k; tm=tm_+.07*k; N=f'{name}.{i}.{j}'; M=f'{name}.{i}.{j-1}'
             d0_=ledge if lip is None or j else max(ledge,max(lip(q_)-df(q_) for q_ in (a,m,c))+.15); x,z=at(0,(d0_+D)/2); fl=add('slab',N+'.floor',**(dict(links=True) if j and len(lv)-1-j>=3 else {}),c=(x,y0-(.4 if j else .65),z),size=(w+.05,.8 if j else 1.3,D-d0_),yaw=yw,on=[M+'.wall',M+'.mid'] if j and mid else [M+'.wall'] if j else [first_on],mat=2,col=PAVE,g=g,dist=dist) if j or rock else first_on; dd=P[-1]['dist'] if j or rock else dist if dist is not None else where(*at(0,2)[:1],y0+1,at(0,2)[1])
             FM=random.Random(f'{name}{(i+j)//2}.{j}').choice(FLOORS); x,z=at(0,ledge/2); ts=.8+max(0,w-9)*.3 if j else 1.3; sl=add('slab',N+'.street',(x,y0-ts/2,z),(w+.05,ts,ledge),yw,on=([M+'.pier'] if not open else [N+'.bracket2'])+[fl] if j else [first_on],mat=FM[0],col=FM[1],g=g,dist=dd,hinge=None if open else True,clear=[f'{name}.{i+a_}.{j-1}.arch' for a_ in (-1,1)] if j else [],**(dict(links=True) if j and not open and len(lv)-1-j>=3 else {})) if j or (rock and lip is None) else fl; WALK.append((x,y0,z,w/2,ledge/2,yw,dd,sl))
-            f0=max(ledge+.02,d0_); f1=max(f0+3,min(D-.1,B1.get(i,99.)+.15)); B1[i]=f1; F1[i,j]=(f1,tp); f=dict(L=max(ledge,d0_),F=0,H=ledge+3.5,B=ledge+3.2)[st]; hb=min(7.,H*.4) if st=='F' else 0; seed=rn.randrange(9999); hw=H-.8
+            f0=max(ledge+.02,d0_); f1=max(f0+3,min(D-.1,B1.get(i,99.)+.15)); bk0=f1; B1[i]=f1; F1[i,j]=(f1,tp); f=dict(L=max(ledge,d0_),F=0,H=ledge+3.5,B=ledge+3.2)[st]; hb=min(7.,H*.4) if st=='F' else 0; seed=rn.randrange(9999); hw=H-.8
             if j==0 and rock:
-                if mid: footing(N+'.fm',b,m,df(m)+max(ledge,f),df(m)+D-.1,y0-.5,tm+.9,g)
+                if mid: footing(N+'.fm',b,m,max(ledge,f),D-.1,y0-.5,max(tm+.9,FEET.get(name,0)),g,own=(at,yw))
                 for e_,u_,s_ in ends:
-                    footing(N+f'.fw{e_ or ""}.',b,s_,df(s_)+f0,df(s_)+f1,y0-.5,tp+1.,g)
-                    if not open: footing(N+f'.fp{e_ or ""}.',b,s_,df(s_)-.35,df(s_)+pt*.9+.35,y0,pt+.9,g)
+                    footing(N+f'.fw{e_ or ""}.',b,s_,f0,f1,y0-.5,max(tp+1.,FEET.get(name,0)),g,own=(lambda u,d,u_=u_:at(u_+u,d),yw))
+                    if not open: footing(N+f'.fp{e_ or ""}.',b,s_,-.35,pt*.9+.35,y0,pt+.9,g,own=(lambda u,d,u_=u_:at(u_+u,d),yw))
             for e_,u_,s_ in ends:
                 x,z=at(u_,(f0+f1)/2); add('wall',N+f'.wall{e_ or ""}',(x,y0+hw/2,z),(f1-f0,hw,tp),yw+90,on=[M+f'.wall{e_ or ""}' if j else first_on,fl],col=OLD,g=g,dist=dd)
                 if not open: x,z=at(u_,pt*.45); add('column',N+f'.pier{2 if e_ else ""}',(x,y0+hw/2,z),(pt,hw,pt*.9),yw,on=[sl],col=OLD if (i//4)%3 else CONC,g=g,dist=dd)
@@ -95,6 +97,9 @@ def stack(name,b,s0,s1,lv,dout,face,bay=7.,ledge=5.,style=None,dist=None,lit=.32
             ah=min(w*.5,H*.42); arch=lambda y_,h_,ri:add('beam',N+'.arch',(at(0,.55)[0],y_,at(0,.55)[1]),(w,h_,1.1),yw,on=[pr],col=CONC,arch=(w/2-pt/2,0,max(.3,ri-.5)),g=g,dist=dd)
             def rooms(tag,d0,d1,y_,h_,on_,p=()):
                 for e,nm in (((-1,'a'),(1,'b')) if mid else ((0,''),)): ww=(w-tp-tm)/2-.05 if mid else w-tp-.03; x,z=at(e*(tm/2+.025+ww/2),(d0+d1)/2); nh=2 if h_>9 else 1; o_=on_; [o_:=[add('shell',N+f'.{tag}{nm}'+('' if q==0 else '2'),(x,y_+h_*(q+.5)/nh,z),(ww,h_/nh,d1-d0),yw,on=o_,mat=1,col=hc[e>0],em=lit,p=p,g=g,dist=dd,seed=seed+(e>0)*37,lean=[f'{name}.{i+a_}.{j}.{b_}' for a_ in (0,1) for b_ in ('wall','wall1','mid','midf')])] for q in range(nh)]      # over 9 m high they are two houses with a floor of their own between: as one box the push of the walls beside them sheared three of them through      # a home stands on its floor. It leans on the walls beside it and does not hang on them
+            if j in bk:                                                                                                    # in the wall beside the Red Door every storey over 9 m high has a back wall of 50 cm between its cross walls. It takes the push along the street: the homes took it before, up to 92% of what they hold. They end in front of it
+                for nm_,u0_,u1_ in (('backa',-w/2+tp/2,-tm/2),('backb',tm/2,w/2-tp/2)): x,z=at((u0_+u1_)/2,bk0-.25); add('wall',f'{N}.{nm_}',(x,y0+hw/2,z),(u1_-u0_-.01,hw,.5),yw,on=[f'{M}.{nm_}' if j-1 in bk else fl,fl],col=OLD,g=g,dist=dd)
+                D=bk0-.3
             if st=='F': rooms('homes',1.1,D-.25,y0+hb,hw-.25-hb,[N+'.wall']); rooms('shops',ledge,D-.25,y0,hb,[fl]); arch(y0+hb-ah/2+.4,ah+.8,ah-.1)
             elif st=='B':
                 nf=max(4,round(H/3.7)); hu=w/2-pt/2-.9

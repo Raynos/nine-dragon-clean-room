@@ -43,7 +43,7 @@ can fall on it or take its hold away.
 | Coffin Row                          | 0    | 2,183 | 82%     |
 | Hum Street, switch hall             | 0    | 2,161 | 86%     |
 | The Lid, Black Streets, shut gates  | 0    | 1,952 | 88%     |
-| Red Door walls, terrace             | 0    | 1,083 | 88%     |
+| Red Door walls, terrace: not open   | 0    | 1,127 | 93%     |
 | Riverside, flood doors, south edge  | 0    | 899   | < 60%   |
 | Burial wall and stair, with court   | 0    | 663   | 92%     |
 | Five terraces of small homes        | 0    | 2,158 | 61%     |
@@ -68,7 +68,9 @@ walls stand on strips of concrete. Those strips followed the curve of the cliff,
 but the walls stand square to the front of their bay. Where a street bends, 38
 walls stood partly or wholly beside their strips. The tester did not notice: the
 walls found their hold on the floor and the rock. The cliff check found it on 22
-December.
+December. In the drawing every strip now lies under its wall, and those of
+Kitchen Line and Temple Street are 2.6 and 3.2 m wide. So far only the wall
+beside the Red Door has stood a storm like that.
 
 | District                     | Lowest walls | Beside their strip |
 |------------------------------|--------------|--------------------|
@@ -84,7 +86,10 @@ A wall counts as beside it when less than 80% of it lies over the strip.
 that house down: shaken five times, nothing falls, hardest place 85% or less.
 The block meets it with its open doors and its stair: 5 of 5 at 81% (a lintel on
 floor 11 of the low house). The wall of streets beside it does not yet: nothing
-falls, but its hardest place is at 88%. So the wall and its terrace stay shut.
+falls, but its hardest place is at 93%. So the wall and its terrace stay shut.
+Its storeys over 9 m high have a back wall of 50 cm now, for there the homes took
+the push along the street. What is left: a corbel that by chance stands on the
+deck next door (93%), and two steel props (89 and 87%).
 
 What falls, and why:
 
@@ -190,9 +195,9 @@ wide and 44 cm deep, on every floor but the one below the shelter. The first
 drawing held one landing at one wall only, and fell when the tester's session
 cut it finer. Headroom is 2.10 m under the beam and 2.08 m at the lowest place.
 
-**The shelter on floor 6** (M6) is a small room of concrete beside the stair, 2.05
-by 1.5 m and 2.04 m high, with a door 1.0 m wide. The landing before it is 50 cm
-thick. In the storm nothing falls. The two falls of the house on this drawing
+**The shelter on floor 6** (M6) is a small room of concrete beside the stair,
+2.05 by 1.5 m and 2.04 m high, with a door 1.0 m wide. The landing before it is
+50 cm thick. In the storm nothing falls. The two falls of the house on this drawing
 are still to be run.
 The front door is open 1.9 m wide between two piers, the back door 1.5 m.
 
