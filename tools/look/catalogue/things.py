@@ -163,7 +163,36 @@ def pole(m):
     for y in (.9, 2.1, 3.1): m.box('steel', (-.11, y, .06), (.11, y + .04, .125), (.35, .35, .35), size=.4)
 
 
+def pipes(m):
+    """1.2 m of three steel conduits on two saddles, for a wall; put end to end"""
+    for y, r, c in ((.03, .021, (.34, .35, .36)), (.082, .021, (.34, .35, .36)), (.128, .014, (.22, .19, .16))): m.rod('steel', (-.6, y, .035), (.6, y, .035), r, c, 7); m.rod('steel', (.2 - y, y, .035), (.26 - y, y, .035), r + .005, tuple(v * .8 for v in c), 7)
+    for x in (-.4, .4): m.box('steel', (x - .016, 0, 0), (x + .016, .15, .012), (.25, .25, .26), skip='z', size=.4); m.box('steel', (x - .012, .004, .012), (x + .012, .146, .06), (.3, .3, .31), skip='z', size=.4)
+
+
+def cage_lamp(m):
+    """a bulb behind thick glass in a wire cage, on a round plate; it glows"""
+    m.lathe('plain', (0, .1, 0), [(.075, 0), (.075, .018), (.05, .03), (.046, .055)], (.1, .105, .1), 12, axis='z'); m.lathe('lamp_glow', (0, .1, .05), [(.04, 0), (.043, .04), (.034, .085), (0, .105)], (1, .72, .38), 10, axis='z')
+    for a in range(3):
+        c, s = math.cos(a * math.pi / 3) * .056, math.sin(a * math.pi / 3) * .056
+        for k in (-1, 1): m.rod('steel', (c * k, .1 + s * k, .03), (c * k, .1 + s * k, .12), .0035, (.3, .3, .3), 3); m.rod('steel', (c * k, .1 + s * k, .12), (0, .1, .168), .0035, (.3, .3, .3), 3)
+    m.lathe('steel', (0, .1, .085), [(.0595, 0), (.0595, .006), (.0535, .006), (.0535, 0)], (.3, .3, .3), 12, axis='z'); m.rod('steel', (0, .16, .014), (0, .32, .014), .009, (.35, .35, .36), 6)
+
+
 # ---- the Drowned Market ----
+def crate(m):
+    """a fish crate of worn plastic, 56 by 40 cm and 28 high, open above, with slots; they stack"""
+    c, dark = (.05, .085, .14), (.012, .018, .028); w, h, d = .28, .28, .2
+    for a, b in (((-w, 0, d - .018), (w, h, d)), ((-w, 0, -d), (w, h, -d + .018)), ((-w, 0, -d + .018), (-w + .018, h, d - .018)), ((w - .018, 0, -d + .018), (w, h, d - .018))): m.box('plain', a, b, c, skip='y')
+    m.box('plain', (-w + .018, .0, -d + .018), (w - .018, .02, d - .018), (.03, .05, .08), skip='xXzZ')
+    for y in (h - .035, 0): m.box('plain', (-w - .012, y, d), (w + .012, y + .035, d + .012), c); m.box('plain', (-w - .012, y, -d - .012), (w + .012, y + .035, -d), c, skip='Z'); m.box('plain', (-w - .012, y, -d), (-w, y + .035, d), c, skip='X'); m.box('plain', (w, y, -d), (w + .012, y + .035, d), c, skip='x')
+    for s in (-1, 1):
+        for j, y in enumerate((.06, .14)):
+            for i in range(9): x = (-.236 + i * .053) * s; m.quad('plain', *[(x + a * .014 * s, y + b, s * (d + .0015)) for a, b in ((-1, 0), (1, 0), (1, .055), (-1, .055))], tint=dark)
+            for i in range(6): z = (.15 - i * .053) * s; m.quad('plain', *[(s * (w + .0015), y + b, z - a * .014 * s) for a, b in ((-1, 0), (1, 0), (1, .055), (-1, .055))], tint=dark)
+        m.quad('plain', *[(s * (w + .0125), h - .1 + b, -a * .06 * s) for a, b in ((-1, .03), (1, .03), (1, .06), (-1, .06))], tint=dark)
+    for x in (-.2, .1): m.quad('plain', (x, .216, d + .002), (x + .1, .216, d + .002), (x + .1, .242, d + .002), (x, .242, d + .002), tint=(.5, .46, .34))
+
+
 def boat(m):
     """a flat market boat of 5 m, 1.2 m wide, bow at +z; its floor is at .06, its rim at .42; it draws about .12"""
     n = 12; W = lambda t: .6 * (1 - abs(t) ** 3.2 * .62); up = lambda t: .3 * abs(t) ** 3; Z = lambda t: 2.5 * t; t = lambda i: -1 + 2 * i / n; old = (.95, .84, .74)
@@ -298,5 +327,5 @@ def small_table(m):
 
 if __name__ == '__main__':
     os.makedirs(f'{OUT}/things', exist_ok=True)
-    for make in (bowl, lid, die, coins_few, coins_pile, coins_heap, cards, lamp, chest, chest_open, cashbox, breakers, signal, socket, speaker, cables, pole, boat, boat_pole, eel_trap, net, diving, door_frame, door_leaf, bench, wedge, wedges, mallet, chisel, soy, stacked_doors, bunk, small_table):
+    for make in (bowl, lid, die, coins_few, coins_pile, coins_heap, cards, lamp, chest, chest_open, cashbox, breakers, signal, socket, speaker, cables, pole, pipes, cage_lamp, crate, boat, boat_pole, eel_trap, net, diving, door_frame, door_leaf, bench, wedge, wedges, mallet, chisel, soy, stacked_doors, bunk, small_table):
         m = Model(); make(m); m.save(f'{OUT}/things/{make.__name__}.glb'); print(make.__name__, sum(len(q[4]) for q in m.parts.values()) // 3, 'triangles')

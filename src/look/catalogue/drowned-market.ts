@@ -1,5 +1,5 @@
 // The Drowned Market's set: a flat boat with its pole, traps, a net, a diver's gear, tanks and pumps, crates, buckets, and lamps for a flooded, dark hall.
-// The boat, pole, trap, net and diving gear are our own (tools/look/catalogue/things.py), the rest is out of the art catalogue.
+// The boat, pole, trap, net, crate and diving gear are our own (tools/look/catalogue/things.py), the rest is out of the art catalogue.
 //
 //   const props = await openDrownedMarket(), g = new Green();
 //   g.at([0, 0, 0], 0, () => props.put(g, 'market-boat'));

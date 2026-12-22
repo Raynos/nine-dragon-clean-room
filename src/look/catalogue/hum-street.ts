@@ -1,5 +1,5 @@
 // Hum Street's set: what the cable men put up. A switch cabinet, meters, boxes, cables, conduits, a street pole, radios, speakers, fans, lamps, a repair sign.
-// The switch cabinet, signal lamp, socket, speaker, cables and pole are our own (tools/look/catalogue/things.py), the rest is out of the art catalogue.
+// The switch cabinet, signal lamp, cage lamp, socket, speaker, cables, conduits and pole are our own (tools/look/catalogue/things.py), the rest is out of the art catalogue.
 //
 //   const props = await openHumStreet(), g = new Green();
 //   g.at([0, 0, 0], 0, () => props.put(g, 'switch-cabinet'));
