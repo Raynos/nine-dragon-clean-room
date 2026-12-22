@@ -9,6 +9,7 @@ CORE=FOLDER: another core.py. FAST=1: fastcore.py, quicker; the line says so, an
 WHAT. One run as drawn, then five with the weight of every piece changed by about a thousandth, each piece by itself (normal spread: two in three by less, one in twenty by more than two), as the tester's maker does it, from fixed seeds 1 to 5: the same command gives the same five. Wind, crowd and strength stay. A run stands if nothing falls, the tester gives a verdict, calls the run repeatable, and no foot is left below the rock (lifted.py, KEEPS).
     stands 5 of 5    as drawn and in all five
     NOT ALONE        it does not stand as drawn, and pieces it rests on are not in the group: no test of an edge, take them in. It is not kept for the table
+                     A group can also fall for want of what rests ON it and braces it, as two railway legs did without their cross streets: the line names what was left out
     OPEN             anything else, with what went wrong. After the first run that doesn't stand a group of more than 60 s a run is not tried further
 HARDEST is the hardest worked place of the run as drawn, in percent of its limit."""
 import os; os.environ['VECLIB_MAXIMUM_THREADS'] = '1'      # before numpy is loaded, see lifted.py
@@ -50,8 +51,8 @@ def why(q):
 def table(files):
     rows = {}
     for p in files: rows.update(json.load(open(p)))      # the later file wins
-    out = ['| Group                    | Blocks | Hardest | Shaken        | What went wrong|', '|--------------------------|-------:|--------:|---------------|----------------|']
-    for k, q in sorted(rows.items(), key=lambda t: -t[1]['hardest']): out.append(f"| {k[:24]:24s} | {q['of']:6d} | {format(q['hardest'], '6.0f')+'%' if not q['runs'][0]['fell'] else '   fell'} | {q['say']:13s} | {why(q)[:14]:14s} |")
+    out = ['| Group                    | Blocks | Hardest | Shaken        | Went wrong     |', '|--------------------------|-------:|--------:|---------------|----------------|']
+    for k, q in sorted(rows.items(), key=lambda t: -t[1]['hardest']): out.append(f"| {k[:24]:24s} | {q['of']:6d} | {format(q['hardest'], '6.0f')+'%' if not q['runs'][0]['fell'] else '   fell'} | {q['say']:13s} | {why(q).replace('as drawn: ', '')[:14]:14s} |")
     out += ['', 'Hardest places over 85%:']+[f"- {k}: {q['hardest']:.0f}%, {q['runs'][0]['where']}" for k, q in sorted(rows.items(), key=lambda t: -t[1]['hardest']) if q['hardest'] > 85 and not q['runs'][0]['fell']]
     for w in sorted({f"Drawn at {q['drawn']}, city {q['city']}, tester {q['tester']}" for q in rows.values()}): out.append('' if not w else '\n'+w)
     return '\n'.join(out)
@@ -65,10 +66,10 @@ def main(asked):
     for a, f in zip(asked, files):
         name, g = (os.path.basename(f), None) if f else a.split('=', 1) if '=' in a else (a, a); t = time.time()
         if not f and not T.pick(g): print('NOTHING |', name, flush=True); continue
-        q = shake((lambda: lifted.saved(f)) if f else (lambda: lifted.cut(T, g)[2])); sel = [] if f else T.pick(g); have = {x['id'] for x in sel}; q.update(missing=len({o for x in sel for o in x['on'] if o != 'rock' and o not in have}), group=g, tester=tester, drawn=V.get('commit', '?'), city=V.get('id', '?'))
+        q = shake((lambda: lifted.saved(f)) if f else (lambda: lifted.cut(T, g)[2])); sel = [] if f else T.pick(g); have = {x['id'] for x in sel}; braced = sorted({x['g'] for x in T.PC if x['id'] not in have and have & {*x['on'], *(x['fix'] if isinstance(x.get('fix'), list) else [])}}) if sel else []; q.update(leftOut=braced, missing=len({o for x in sel for o in x['on'] if o != 'rock' and o not in have}), group=g, tester=tester, drawn=V.get('commit', '?'), city=V.get('id', '?'))
         if q['missing'] and not q['runs'][0]['stands']: q['say'] = 'NOT ALONE'
         else: rows[name] = q
-        print(f"{q['say']:14s}| {name[:40]} | {q['of']} blocks | hardest {q['hardest']:.0f}% {q['runs'][0]['where']} | {why(q) or 'all stand'}{', '+str(q['missing'])+' supports not in it, taken as firm' if q['missing'] else ''} | {tester} | {time.time()-t:.0f} s", flush=True)
+        print(f"{q['say']:14s}| {name[:40]} | {q['of']} blocks | hardest {q['hardest']:.0f}% {q['runs'][0]['where']} | {why(q) or 'all stand'}{', '+str(q['missing'])+' supports not in it, taken as firm' if q['missing'] else ''}{', left out though they rest on it and may brace it: '+' '.join(q['leftOut'][:6]) if q['leftOut'] and not q['say'].startswith('stands') else ''} | {tester} | {time.time()-t:.0f} s", flush=True)
         if out: json.dump(rows, open(out, 'w'), indent=0)
 
 
