@@ -50,4 +50,8 @@ test("what a helper's shell started itself is never held, only named; what hangs
   // its browser goes on with it, or it would give up waiting for it
   const list = machine(row(50, 10, own), row(51, 50, 'node shot.mjs'), row(52, 51, `${CHROME} --headless=new --user-data-dir=${TEMP}/x`), row(53, 52, `${CHROME} Helper --type=renderer --user-data-dir=${TEMP}/x`));
   expect(pick(list)).toEqual({ hold: [], loose: [], direct: [51] });
+  // and so does whatever that browser starts later, though its own command does not say whose it is; the script's other work is held
+  const more = [...list, row(54, 52, `${CHROME} Helper --type=utility`), row(55, 52, '/x/GoogleUpdater --wake', 0), row(56, 55, '/x/GoogleUpdater --crash-handler', 0), row(57, 51, 'node /repo/node_modules/vitest/vitest.mjs run')];
+  expect(pick(more)).toEqual({ hold: [57], loose: [], direct: [51] });
+  expect(pick(more.map((one) => (one.pid > 51 && one.pid < 57 ? { ...one, what: `${one.what} --word` } : one)), { only: '--word' })).toEqual({ hold: [], loose: [], direct: [51] });
 });

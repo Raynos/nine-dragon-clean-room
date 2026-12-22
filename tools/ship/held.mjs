@@ -32,7 +32,7 @@ export function held(all, { me, uid, own = new Map(), home, temp, keep = [], onl
   let head = byPid.get(me);
   while (head && !CLAUDE.test(head.what)) head = byPid.get(head.up);
   const family = new Set(head ? tree(head).keys() : []), found = new Map(), loose = new Map();
-  const direct = new Map(), byShell = (one) => { const up = byPid.get(one.up); return !!up && (/\/shell-snapshots\//.test(up.what) || CLAUDE.test(up.what)); };
+  const direct = new Map(), goes = new Set(), byShell = (one) => { const up = byPid.get(one.up); return !!up && (/\/shell-snapshots\//.test(up.what) || CLAUDE.test(up.what)); };
   const kept = (one) => keep.includes(own.get(one.pid)) || keep.some((word) => one.what.includes(word));
   const sessions = new Set([...own.keys()].flatMap((pid) => (byPid.has(pid) ? [...tree(byPid.get(pid)).keys()] : [])));
   for (const one of all) {
@@ -50,14 +50,14 @@ export function held(all, { me, uid, own = new Map(), home, temp, keep = [], onl
     const up = byPid.get(one.up), driver = away && up && SCRIPT.test(up.what) && !leave.has(up.pid) ? [up] : [];
     if ([one, ...driver].some(kept)) continue;
     // (a script that cannot stand still would give up on a browser that does: both go on)
-    if (driver.some(byShell)) { direct.set(up.pid, { ...up, cpu: [...tree(up).values()].reduce((sum, part) => sum + part.cpu, 0) }); continue; }
+    if (driver.some(byShell)) { for (const pid of tree(one).keys()) goes.add(pid); direct.set(up.pid, { ...up, cpu: [...tree(up).values()].reduce((sum, part) => sum + part.cpu, 0) }); continue; }
     // The browser of a session stands still, and the small program that talks to it goes on.
     for (const part of [...driver, ...(session ? (under.get(one.pid) ?? []).flatMap((top) => [...tree(top).values()]) : tree(one).values())]) {
       if (leave.has(part.pid) || NEVER.test(part.what)) continue;
       if (byShell(part)) { if (!direct.has(part.pid)) direct.set(part.pid, part); } else found.set(part.pid, { ...part, session });
     }
   }
-  // (a browser's parts are found on their own as well)
-  for (const one of direct.values()) for (const part of tree(one).values()) if (thrownAway(part.what, temp)) found.delete(part.pid);
+  // (such a browser's parts are found on their own as well, and half a browser standing still is worse than either)
+  for (const pid of goes) found.delete(pid);
   return { hold: [...found.values()], loose: [...loose.values()], direct: [...direct.values()] };
 }
