@@ -34,7 +34,7 @@ interface House { what: Stood; body: RAPIER.RigidBody; solid: (RAPIER.Collider |
 export class Collapse {
   readonly loose: Loose[] = []; readonly rubble: Loose[] = []; /** what came to rest on each solid, and what is loose, by its body */ private readonly on = new Map<number, Loose[]>(); private readonly of = new Map<number, Loose>();
   /** this piece can be seen, and has to make way: it goes into the heap, or goes at once. Whoever draws it hides that in dust */ onClear: (l: Loose) => void = () => {};
-  /** a body comes, or goes */ onBody: (l: Loose, here: boolean) => void = () => {};
+  /** a body comes, or goes */ onBody: (l: Loose, here: boolean) => void = () => {}; /** what lay still is carried on: down on to the heap, or to its place in it */ onMove: (l: Loose) => void = () => {};
   /** these blocks no longer stand; `blown`: by the blast itself, so they are dust and no bodies */ onGone: (of: string, ids: readonly number[], blown: boolean) => void = () => {};
   /** something loose has hit something: where, how heavy (kg), and how much speed that took from it (m/s) */ onLand: (at: { x: number; y: number; z: number }, kg: number, speed: number) => void = () => {};
   /** a building now stands block by block, and its plain solids may go */ onOpen: (of: string) => void = () => {};
@@ -79,7 +79,7 @@ export class Collapse {
     for (const l of [...this.loose]) {
       if (this.intrudes(l)) continue; const v = l.body.linvel(), a = l.body.angvel(), lost = Math.hypot(v.x - l.vx, v.y - l.vy, v.z - l.vz); l.age += dt; if (lost > HEARD && l.age > .05) this.onLand(l.body.translation(), l.mass * 1000, lost); if (lost > HARD && l.age > .05) { l.landed = true; if (l.stage === 'lump') l.broken = true; }
       l.vx = v.x; l.vy = v.y; l.vz = v.z; l.quiet = Math.hypot(v.x, v.y, v.z) < STILL.speed && Math.hypot(a.x, a.y, a.z) < STILL.turn ? l.quiet + dt : 0; if (l.quiet > .1) l.landed = true;
-      if (l.landed) this.houses.get(l.of)?.air.delete(l); if (l.body.translation().y < this.floor(l.of)) { this.drop(l); this.bury(l.body); } else if (!l.broken && l.stage === 'lump' && l.quiet > STILL.for && airy(l)) l.broken = true; else if (!l.broken && l.age > OLD && (this.rest(l) || this.lay(l))) continue; else if (l.age > 2 * OLD) { this.drop(l); this.bury(l.body); } else if (!l.broken && l.quiet > STILL.for && !this.touches(l, -1)) { if (l.stage === 'lump' && l.parts.some((p) => dense(p) <= HOLLOW) && this.touches(l, 1)) l.broken = true; else this.rest(l); }
+      if (l.landed) this.houses.get(l.of)?.air.delete(l); if (l.body.translation().y < this.floor(l.of)) { this.drop(l); this.bury(l.body); } else if (!l.broken && l.stage === 'lump' && l.quiet > STILL.for && airy(l)) l.broken = true; else if (!l.broken && l.age > OLD && l.parts.length > 1 && wide(l.parts)) this.flatten(l); else if (!l.broken && l.age > OLD && (this.rest(l) || this.lay(l))) continue; else if (l.age > 2 * OLD) { this.drop(l); this.bury(l.body); } else if (!l.broken && l.quiet > STILL.for && !this.touches(l, -1)) { if (l.stage === 'lump' && l.parts.some((p) => dense(p) <= HOLLOW) && this.touches(l, 1)) l.broken = true; else this.rest(l); }
     }
     let left = limits.breaks; for (const l of this.loose.filter((q) => q.broken).sort((a, b) => b.mass - a.mass)) { if (left-- <= 0) break; this.split(l); }
     while (this.rubble.length > limits.kept) { let n = 0; for (let i = 1; i < Math.min(400, this.rubble.length); i++) if (this.rubble[i].mass < this.rubble[n].mass * .5) n = i; const [l] = this.rubble.splice(n, 1); l.still = false; this.unpile(l); for (let i = 0; i < l.body.numColliders(); i++) this.wake(l.body.collider(i)); this.bury(l.body); this.onBody(l, false); }
@@ -175,12 +175,18 @@ export class Collapse {
     }
     // which way is up, in the lump's own axes, and how low each block reaches
     const r = l.body.rotation(), up = turn({ x: -r.x, y: -r.y, z: -r.z, w: r.w }, 0, 1, 0), foot = parts.map((p) => { const e = reach(p); return p.x * up.x + p.y * up.y + p.z * up.z - e.x * Math.abs(up.x) - e.y * Math.abs(up.y) - e.z * Math.abs(up.z); }), low = Math.min(...foot);
-    const under = parts.map((p, i) => dense(p) <= HOLLOW && foot[i] < low + 1), flat = parts.filter((_, i) => under[i]), rest = parts.filter((_, i) => !under[i]), out: [Stage, Part[], number][] = flat.length ? [['heap', [squash(flat, up)], l.cut]] : [];
+    const under = parts.map((p, i) => dense(p) <= HOLLOW && foot[i] < low + 1), flat = parts.filter((_, i) => under[i]), rest = parts.filter((_, i) => !under[i]), out: [Stage, Part[], number][] = tiles(flat, up).map((q) => ['heap', [squash(q, up)], l.cut]);
     let best = rest.length ? [rest] : [], cut = l.cut;
     for (const c of [l.cut / 2, l.cut]) { const m = new Map<string, Part[]>(); for (const p of rest) { const k = [p.x, p.y, p.z].map((v) => Math.floor(v / c)).join(); (m.get(k) ?? m.set(k, []).get(k)!).push(p); } const q = c < 3 ? rest.map((p) => [p]) : [...m.values()]; if (q.length > 1 && q.length + out.length <= room) { best = q; cut = c; break; } }
     // no room for a body more, or a lump of solids that would not come apart: all of it flat
-    if (best.length + out.length > room || (!flat.length && best.length === 1)) { this.swap(l, [['heap', [squash(parts, up)], l.cut]]); return; }
+    if (best.length + out.length > room || (!flat.length && best.length === 1)) { this.flatten(l); return; }
     this.swap(l, [...out, ...best.map((q): [Stage, Part[], number] => ['lump', q, cut])]);
+  }
+  /** All of it flat, in blocks of about TILE m: a storey in one block was a raft larger than its house. While there is no room for them it falls on as it is,
+   *  PATIENT s long; then the heaviest stay, and the others go in dust. */
+  private flatten(l: Loose): void {
+    const r = l.body.rotation(), up = turn({ x: -r.x, y: -r.y, z: -r.z, w: r.w }, 0, 1, 0), room = Math.max(1, this.most() - this.loose.length + 1), all = tiles(l.parts, up).map((q) => squash(q, up)).sort((a, b) => b.mass - a.mass); if (all.length > room && l.age < PATIENT) return;
+    if (all.length > room) { this.onClear(l); all.length = room; } const from = this.count, { age } = l; this.swap(l, all.map((q) => ['heap', [q], l.cut])); if (age > OLD) for (const q of this.loose) if (q.id >= from) q.age = age;
   }
   /** Is there something loose on it (1), or under it (-1)? Rooms that were torn loose hold nothing up any more, so they do not come to rest
    *  whole with something on them. And nothing comes to rest on what may still slide away: a heap goes still from below */
@@ -266,7 +272,7 @@ export class Collapse {
       for (const ground of [true, false]) { const hit = this.phys.world.castShape(c.translation(), c.rotation(), { x: 0, y: -1, z: 0 }, slim, 0, 60, ground, undefined, groups(0xffff, G_WORLD), undefined, l.body, (o) => { const b = o.parent(); if (b && !b.isFixed()) return false; const lies = !!b && this.lying.has(b.handle); /* (what lies beside it and reaches down less far carries nothing) */ if (lies && foot(o) >= foot(c) && o.translation().y >= c.translation().y) return false; return !ground || !lies && (!(o.shape instanceof RAPIER.Cuboid) || 2 * o.translation().y - foot(o) < c.translation().y); }); if (hit) free = Math.min(free, hit.time_of_impact - SLIM); } }
     if (free === Infinity || free < .1) return false; /* (and what lay on this has to be looked at again) */ this.left = this.rubble.length; for (let i = 0; i < l.body.numColliders(); i++) { const c = l.body.collider(i); this.wake(c); c.setCollisionGroups(0); } const t = l.body.translation(), a = { ...l.body.rotation() }; this.sinking.set(l, { from: { ...t }, to: { x: t.x, y: t.y - free, z: t.z }, a, b: a, t: 0, for: Math.max(.1, Math.sqrt(2 * free / 9.81)) }); return true;
   }
-  private sink(dt: number): void { for (const [l, s] of this.sinking) { s.t += dt; const k = Math.min(1, s.t / s.for), y = k * k; l.body.setTranslation({ x: s.from.x + (s.to.x - s.from.x) * k, y: s.from.y + (s.to.y - s.from.y) * y, z: s.from.z + (s.to.z - s.from.z) * k }, false); l.body.setRotation(blend(s.a, s.b, k), false); if (k === 1) { this.sinking.delete(l); const h = this.houses.get(l.of); if (h?.mound && h.what.mound) { this.fit(l, h.what.mound); if (!l.still || this.sinking.has(l)) continue; } else if (this.settle(l)) continue; for (let i = 0; i < l.body.numColliders(); i++) l.body.collider(i).setCollisionGroups(groups(G_WORLD, 0xffff)); } } }
+  private sink(dt: number): void { for (const [l, s] of this.sinking) { s.t += dt; const k = Math.min(1, s.t / s.for), y = k * k; l.body.setTranslation({ x: s.from.x + (s.to.x - s.from.x) * k, y: s.from.y + (s.to.y - s.from.y) * y, z: s.from.z + (s.to.z - s.from.z) * k }, false); l.body.setRotation(blend(s.a, s.b, k), false); this.onMove(l); if (k === 1) { this.sinking.delete(l); const h = this.houses.get(l.of); if (h?.mound && h.what.mound) { this.fit(l, h.what.mound); if (!l.still || this.sinking.has(l)) continue; } else if (this.settle(l)) continue; for (let i = 0; i < l.body.numColliders(); i++) l.body.collider(i).setCollisionGroups(groups(G_WORLD, 0xffff)); } } }
   private drop(l: Loose): void { this.of.delete(l.body.handle); const n = this.loose.indexOf(l); if (n >= 0) this.loose.splice(n, 1); this.houses.get(l.of)?.air.delete(l); this.onBody(l, false); }
 }
 
@@ -279,16 +285,23 @@ const mul = (a: Quat, b: Quat): Quat => ({ w: a.w * b.w - a.x * b.x - a.y * b.y 
 const level = (u: At): Quat => { const s = u.y < 0 ? -1 : 1, w = 1 + s * u.y, l = Math.hypot(w, u.x, u.z); return { w: w / l, x: -s * u.z / l, y: 0, z: s * u.x / l }; };
 const blend = (a: Quat, b: Quat, k: number): Quat => { const s = a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w < 0 ? -1 : 1, q = { x: a.x + (s * b.x - a.x) * k, y: a.y + (s * b.y - a.y) * k, z: a.z + (s * b.z - a.z) * k, w: a.w + (s * b.w - a.w) * k }, l = Math.hypot(q.x, q.y, q.z, q.w) || 1; return { x: q.x / l, y: q.y / l, z: q.z / l, w: q.w / l }; };
 /** lighter than this (t/m3) and it is rooms, not a solid; and what rubble weighs */
-const HOLLOW = 1.2, RUBBLE = 1.5, /** so far into the walls round a shelter nothing may come (m) */ WALL = .15;
+const HOLLOW = 1.2, RUBBLE = 1.5, /** what goes flat goes flat in blocks of so many metres */ TILE = 7, /** a chunk waits so long for room before some of it goes in dust (s) */ PATIENT = 2, /** so far into the walls round a shelter nothing may come (m) */ WALL = .15;
 /** a lump of walls and floors round rooms: each block is solid, the whole is mostly air */
 const airy = (l: Loose): boolean => { if (l.parts.length < 2) return false; const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const p of l.parts) { const e = reach(p), r = [e.x, e.y, e.z]; [p.x, p.y, p.z].forEach((v, a) => { lo[a] = Math.min(lo[a], v - r[a]); hi[a] = Math.max(hi[a], v + r[a]); }); } return l.mass / ((hi[0] - lo[0]) * (hi[1] - lo[1]) * (hi[2] - lo[2])) < HOLLOW; };
 const dense = (p: Part): number => p.mass / (8 * p.hx * p.hy * p.hz);
+/** blocks that go flat together: by cells of TILE m, seen from above */
+function tiles(parts: readonly Part[], up: { x: number; y: number; z: number }): Part[][] {
+  if (!parts.length) return []; if (!wide(parts)) return [[...parts]]; const size = [up.x, up.y, up.z].map(Math.abs), a = size.indexOf(Math.max(...size)), at = (p: Part): number[] => [p.x, p.y, p.z], lo = [0, 1, 2].map((k) => Math.min(...parts.map((p) => at(p)[k]))), hi = [0, 1, 2].map((k) => Math.max(...parts.map((p) => at(p)[k]))), m = new Map<string, Part[]>();
+  for (const p of parts) { const k = at(p).map((v, i) => { if (i === a) return 0; const n = Math.max(1, Math.round((hi[i] - lo[i]) / TILE)); return Math.min(n - 1, Math.floor((v - lo[i]) / Math.max(.01, hi[i] - lo[i]) * n)); }).join(); (m.get(k) ?? m.set(k, []).get(k)!).push(p); } return [...m.values()];
+}
+/** more than one block may cover */
+function wide(parts: readonly Part[]): boolean { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const p of parts) { const e = reach(p); [[p.x, e.x], [p.y, e.y], [p.z, e.z]].forEach(([v, h], k) => { lo[k] = Math.min(lo[k], v - h); hi[k] = Math.max(hi[k], v + h); }); } return hi.map((v, k) => v - lo[k]).sort((x, y) => y - x)[0] > 1.5 * TILE; }
 /** these, crushed: as wide as they were, lying where their underside was, and as high as their weight makes a heap of rubble */
 function squash(parts: readonly Part[], up: { x: number; y: number; z: number }): Part {
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; let mass = 0;
   for (const p of parts) { const e = reach(p), r = [e.x, e.y, e.z]; mass += p.mass; [p.x, p.y, p.z].forEach((v, a) => { lo[a] = Math.min(lo[a], v - r[a]); hi[a] = Math.max(hi[a], v + r[a]); }); }
   const u = [up.x, up.y, up.z], size = u.map(Math.abs), a = size.indexOf(Math.max(...size)), at = lo.map((v, k) => (v + hi[k]) / 2), h = lo.map((v, k) => (hi[k] - v) / 2);
-  const thin = Math.min(h[a], Math.max(.15, mass / RUBBLE / (4 * h[(a + 1) % 3] * h[(a + 2) % 3]) / 2)); at[a] = u[a] > 0 ? lo[a] + thin : hi[a] - thin; h[a] = thin;
+  /* (never a cube as high as a storey or two) */ const thin = Math.min(h[a], 1.1, Math.max(.15, mass / RUBBLE / (4 * h[(a + 1) % 3] * h[(a + 2) % 3]) / 2)); at[a] = u[a] > 0 ? lo[a] + thin : hi[a] - thin; h[a] = thin;
   return { x: at[0], y: at[1], z: at[2], hx: h[0], hy: h[1], hz: h[2], q: { x: 0, y: 0, z: 0, w: 1 }, mass, of: parts[0].of };
 }
 /** how low a solid reaches */
