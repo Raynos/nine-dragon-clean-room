@@ -107,7 +107,8 @@ export class OneGame implements PlayedGame {
     const { fight, input, hero, was } = this, hands = still ? 'none' : p?.hands ?? 'all'; Object.assign(was, hero.pos);
     input.rangedMode = false; fight.thumb = input.device === 'touch'; fight.shield = hands !== 'all';
     fight.tick(hands === 'none' ? NONE : hands === 'walk' ? this.walk : input, this.cam); fight.fighter.drawn = 'melee';
-    if (!p?.duel) this.falls();
+    // (in a film he falls because he should)
+    if (!p?.duel && hands !== 'none' && !this.filmed) this.falls();
     this.back.tick(M.tick / hero.pace);
     if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos);
     this.parts.tick?.(M.tick); for (const e of [...this.extras]) e.tick?.(M.tick);
@@ -121,7 +122,9 @@ export class OneGame implements PlayedGame {
     if (fight.fighting && !falling && !fall.k) framing.update(dt, feet, c.aspect); else fall.update(dt, c.aspect);
     // (over an open roof it would look down on them from high up, and there the city behind them is what they stand out against)
     if (this.deck && fight.fighting && !duel) cam.shot.tilt = Math.max(cam.shot.tilt, Math.min(0, -0.2 - cam.pitch));
-    cam.update(dt, duel ? framing.hangs(feet, dt) : feet, c.aspect, fight.fighting || this.deck ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, fall.steers(this.input.move)); fall.over();
+    // (a beat's own wish for the lens counts for this one picture: whoever sets the shot goes on from his own)
+    const wish = p?.shot, set = wish && { ...cam.shot }; if (wish) { cam.shot.boom *= wish.boom ?? 1; cam.shot.tilt += wish.tilt ?? 0; cam.shot.rise += wish.rise ?? 0; }
+    cam.update(dt, duel ? framing.hangs(feet, dt) : feet, c.aspect, fight.fighting || this.deck ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, fall.steers(this.input.move)); fall.over(); if (set) Object.assign(cam.shot, set);
     p?.draw?.(dt, k);
     const given = p?.lens?.(dt) ?? null; this.filmed = this.light.film = given !== null; const lens: Lens = given ?? { eye: cam.eye, look: cam.look, roll: cam.roll, fov: cam.fov, near: cam.near, hero: cam.heroShown };
     // (he and the car stand level in the rules; what sways is the picture, round the car's own length and breadth)

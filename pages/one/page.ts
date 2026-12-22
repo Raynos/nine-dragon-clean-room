@@ -58,7 +58,7 @@ async function boot(): Promise<void> {
       mark: (name: string, option: string) => visit.quests.mark(mission.id, name, option), chose: (name: string) => visit.quests.chose(mission.id, name),
       count: (line: string) => visit.counter.of(line), click: (line: string, by = 1) => visit.counter.click(line, by), enter: (scene: string | null) => words.enter(scene),
     },
-    level: 1, phone: coarse, audio, get line() { return words.line; }, cue(name: string) { said.push({ cue: name, beat: run.beat.id }); words.cue(name); },
+    level: 1, phone: coarse, audio, get line() { return words.line; }, cue(name: string) { said.push({ cue: name, beat: run.beat.id }); /* (a beat's line for beginning again may be wanted in the middle of it too) */ const again = name === 'again' && mission.retry?.[run.beat.id]; if (again) words.again(again); else words.cue(name); },
     sound(id: string, at?: { x: number; y: number; z: number }) { said.push({ sound: id, beat: run.beat.id }); if (id.startsWith(`${mission.id}/`)) void voices?.say(id); else one.sound(id, at); }, // (a film's own words are said by whoever says the talks)
     talk(name: string): Playing { let over = false; words.talk(name, () => { over = true; }); return { hands: 'none', tick: () => (over ? 'done' : 'on'), /* (a beat that ends before its words: they go with it) */ stop() { if (!over) words.close(); } }; },
   };
@@ -71,7 +71,7 @@ async function boot(): Promise<void> {
   const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: Omit<Cue, 'game'>) => {
     const g = c.place as PlayedGame; if (c.fresh) g.clean(); mission.before?.(b.id, c.fresh, drift);
     const p = await mission.starts[b.id]({ ...c, game: g as Game }); game = g; playing = p; const tick = p.tick.bind(p), left = alone(!!g.deck);
-    return Object.assign(p, { tick: (dt: number) => { const is = tick(dt); return is === 'on' && (g.lost || left(dt, g.hero.pos, g.fight.foes)) ? 'lost' as const : is; } });
+    return Object.assign(p, { tick: (dt: number) => { const is = tick(dt); /* (a film or a talk cannot be lost, whatever befalls him in it) */ return is === 'on' && p.hands !== 'none' && (g.lost || left(dt, g.hero.pos, g.fight.foes)) ? 'lost' as const : is; } });
   }])) as unknown as Starts<PlayedGame>;
   const run = new Run<PlayedGame>(mission.id, mission.beats, { visit, keeper, starts, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, () => open(id)])) });
 
@@ -80,7 +80,7 @@ async function boot(): Promise<void> {
   const hold = (on: boolean) => (e: Event): void => { if (input.device !== 'touch') return; e.preventDefault(); input.set('interact', on); };
   use.addEventListener('pointerdown', hold(true)); for (const up of ['pointerup', 'pointercancel', 'lostpointercapture']) use.addEventListener(up, hold(false));
   const hintsOf = (g: PlayedGame): Hints => { let h = hints.get(g); if (!h) hints.set(g, (h = new Hints(firstHints(g.fight, { part: () => mission.parts?.[run.beat.id] ?? null, handle: () => !!playing?.use?.(), hooks: () => g.hero.moreHooks(g.hero.eye).length > 0 }), shown))); return h; };
-  const events: { type: string; id?: string; t: number }[] = []; let time = 0, offer = 0, dusk = 0, seen: string | null = null, veiled = false, behind = false;
+  const events: { type: string; id?: string; t: number }[] = []; let time = 0, offer = 0, dusk = 0, seen: string | null = null, veiled = false, behind = false, onBlack = '';
   /** black, and nothing goes on, until a place's first pictures are whole: its shaders are made beside the drawing, and what is not ready is missing from the picture */
   const cover = (): void => {
     veiled = true; dark(true); const whole = async (): Promise<void> => { await screen.shaders.all(() => screen.pictures); (game as OneGame | null)?.view?.anew(); const n = screen.pictures; while (screen.pictures < n + 3) await new Promise((r) => setTimeout(r, 8)); };
@@ -120,7 +120,7 @@ async function boot(): Promise<void> {
     // (whose lens it was: a beat may bring one and use it only at its end, as the wreck does)
     const film = run.phase === 'on' ? now.filmed ?? !!p?.lens : run.phase !== 'over';
     // (a beat may be played behind the black, with a line on it. And it stays black until the beat after it is ready)
-    const line = run.phase === 'on' ? p?.black : run.phase === 'opens' && behind; if (!!line !== behind) { behind = !!line; dark(behind || veiled); document.body.classList.toggle('behind', behind && !!p?.stays); }
+    const line = run.phase === 'on' ? p?.black : run.phase === 'opens' && behind; if (typeof line === 'string' && line !== onBlack) { onBlack = line; (words as { told?(text: string): void }).told?.(line); } if (!!line !== behind) { behind = !!line; dark(behind || veiled); document.body.classList.toggle('behind', behind && !!p?.stays); }
     layer.draw(dt); let near = Infinity; for (const e of now.extras) near = Math.min(near, e.nearest?.() ?? Infinity); passer = near < Infinity ? near : null;
     words.tick(dt, { fight: now.fight.fighting, busy: film, passer }); goal.draw(dt, film || words.talking);
     offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, pr = run.phase === 'on' && !words.talking ? p?.prompt ?? null : null, u = (input.device === 'touch' || mission.id !== 'm1') && run.phase === 'on' ? p?.use?.() ?? null : null, says = pr ?? (u ? { press: 'interact' as const, text: u.word } : o); more.draw(run.phase === 'on' ? p : null, film || words.talking);

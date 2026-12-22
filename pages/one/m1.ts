@@ -51,5 +51,5 @@ export const mission: Mission = {
     if (fresh) drift.to = drift.speed = ['gap', 'five'].includes(beat) ? drift.to : PACE;
     const come = COMES[beat]; if (come === undefined) drift.end = undefined; else if (beat === 'c2' || drift.end === undefined || fresh) { drift.gone = Math.ceil(drift.gone / 60) * 60 + 48; drift.end = drift.gone + REAL - come; }
   },
-  plain: ['c1', ...(films ? [] : ['c2', 'c3']), ...(HERE ? [] : ['wreck', 'dark', 'fong'])],
+  plain: [...(films ? [] : ['c1', 'c2', 'c3']), ...(HERE ? [] : ['wreck', 'dark', 'fong'])],
 };
