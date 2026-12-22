@@ -220,8 +220,19 @@ def marked(one):
     """what the lead's day needs, by its name: 'L16 M1' (mission 1) goes before all, behind the join 'L16 M2' to 'L16 M6' and 'L16 city page', then 'L16' (levels 1 to 6).
     L16='L16 M1' or L16=1 in front of a command writes it there. The rows L16a, L16b ... are the faces' and mean nothing here."""
     if of(one) == 'pages' and re.search(r'\bZONE\b|\b[Oo]pen zone\b|\b[Dd]istrict\b|\([OD]\d+\)', one['what']): return 'zone'     # the open zone in the main game, before the missions (the owner, 22 December 15:38)
-    if of(one) == 'strength' and not joins(one) and re.search(r'\bjoin\b', one['what']): return 'join'     # what the join of 22 December needs, right after the zone's pages (the lead, 16:02)
+    if zonework(one): return 'zonework'
+    if of(one) == 'strength' and not joins(one) and joining() and re.search(r'\bjoin\b', one['what']): return 'join' if '16:30' in one['what'] or 'ROOM_LATER' in os.environ else 'joinlater'     # what the join of 22 December needs, right after the zone's pages (the lead, 16:02)
     return ('m1' if re.search(r'\bL16 M1\b', one['what']) else 'm2-6' if re.search(r'\bL16 (M[2-6]|city page)\b', one['what']) else 'l16' if re.search(r'\bL16\b', one['what']) else None) if of(one) != 'whole' else None
+
+
+def zonework(one):
+    """heavy work for the open zone (heads of its people): goes in at any hour, one at a time (the lead, 16:15)"""
+    return of(one) == 'strength' and re.search(r'\bZONE\b|\b[Oo]pen zone\b', one['what']) is not None
+
+
+def joining():
+    """is the join of 22 December still to come? Until then strength runs go in only for it or for the zone. Afterwards the word join means nothing more"""
+    return (os.environ.get('ROOM_LATER') or ('1' if '2026-12-22 15:00' <= time.strftime('%F %H:%M') < '2026-12-22 17:00' else '0')) == '1'
 
 
 def joins(one): return one['what'] == 'join' and of(one) == 'strength'                    # the join of the next city (tools/join)
@@ -243,7 +254,7 @@ def brief(at, one):
     return not took or took[-1] < 120
 
 
-MARKS = {'zone': (-4.5, 'the open zone'), 'join': (-4.3, 'needed for the join'), 'm1': (-3, 'mission 1'), 'm2-6': (-.9, 'missions 2 to 6, city page'), 'l16': (-.5, 'levels 1 to 6')}      # where they stand beside the join (-1) and the checker (0), and what list says
+MARKS = {'zone': (-4.5, 'the open zone'), 'join': (-4.3, 'needed for the join of 16:30'), 'zonework': (-4.2, 'the open zone, one heavy run at a time'), 'joinlater': (-3.9, 'for the join'), 'm1': (-3, 'mission 1'), 'm2-6': (-.9, 'missions 2 to 6, city page'), 'l16': (-.5, 'levels 1 to 6')}      # where they stand beside the join (-1) and the checker (0), and what list says
 
 
 def ones(one): return of(one) == 'pages' and marked(one) == 'm1'
@@ -259,15 +270,16 @@ def warm(one):
     return of(one) == 'pages' and one['what'] == 'stills for everybody, kept open'
 
 
-def later(one):
-    """on 22 December until 20:00 only strength runs go in that the join of 18:30 needs: 'join' stands in their name, or they are put first by hand"""
-    return of(one) == 'strength' and not re.search(r'\bjoin\b', one['what']) and (os.environ.get('ROOM_LATER') or ('1' if '2026-12-22 15' <= time.strftime('%F %H') < '2026-12-22 20' else '0')) == '1'
+def later(one, some):
+    """does a strength run have to stand by? A second heavy run for the zone, and before the join whatever is not for it"""
+    if zonework(one): return any(zonework(o) and o['state'] == 'in' for o in some)
+    return of(one) == 'strength' and joining() and not re.search(r'\bjoin\b', one['what'])
 
 
 def shut(some):
     """says of a waiter whether it has to stand by, and others go past it: a third page of mission 1, or a page while PAGES of them are in"""
     full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= PAGES
-    return lambda o: not warm(o) and ((packed and of(o) == 'pages') or (not named(o) and (later(o) or (full and ones(o)))))      # (more than PAGES never, put first or not)
+    return lambda o: not warm(o) and ((packed and of(o) == 'pages') or (not named(o) and (later(o, some) or (full and ones(o)))))      # (more than PAGES never, put first or not)
 
 
 def mission(one): return m[1] if of(one) == 'pages' and one['gb'] <= 5 and (m := re.search(r'\bL16 (M[2-6])\b', one['what'])) else None
@@ -625,7 +637,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
             gb = min(gb, one['gb'])                                                        # (less() may have changed it)
             ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); lead = line[0] if line else one
             if left < LEAST: why = f'nobody new gets in: {left:.1f} GB of disk free, under {LEAST}'
-            elif held(one) and later(one): why, mem = "until 20:00 only strength runs for the join of 18:30 go in. If yours is one, put the word join into its name", None
+            elif held(one) and later(one, some): why, mem = 'one heavy run for the open zone is in, and the next follows it' if zonework(one) else 'before the join (until 17:00 at the latest) only strength runs for it (join in the name) or for the open zone (ZONE) go in', None
             elif held(one): why, mem = 'two pages of mission 1 are in, and never more at once' if two(some) and ones(one) else f'{PAGES} page runs are in, and more would only crawl. For a still: node tools/stills.mjs, which does not wait', None
             elif ahead:
                 why, mem = f"{ahead} ahead of you, first {lead['what']}", None

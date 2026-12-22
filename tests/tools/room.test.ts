@@ -236,6 +236,12 @@ it('lets three page runs in at most, others past the fourth, and the stills for 
   runs[0].kill('SIGKILL'); expect(await until(() => isIn().includes('d'))).toBe(true);
 }, 60_000);
 
+it('takes heavy work for the open zone one at a time, before the join as well', async () => {
+  const day = { ROOM_LATER: '1' }; start('ZONE head a', 'strength', 2, day); expect(await until(() => isIn().length === 1)).toBe(true);
+  start('ZONE head b', 'strength', 2, day); start('head c', 'strength', 2, day); expect(await waits('head c')).toBe(true); await wait(5); expect(isIn()).toEqual(['ZONE head a']);
+  runs[0].kill('SIGKILL'); expect(await until(() => isIn().length === 2)).toBe(true); expect(isIn()[1]).toBe('ZONE head b'); expect(await waits('head c')).toBe(true);
+}, 60_000);
+
 it('says who has held the lock too long, and that it stands still', async () => {
   const holder = spawn('python3', ['-I', '-c', `import fcntl,os,time; f=open(${JSON.stringify(join(folder, 'lock'))},'a+'); fcntl.flock(f,fcntl.LOCK_EX); f.truncate(0); f.write(str(os.getpid())); f.flush(); print('has it',flush=True); time.sleep(60)`]);
   await new Promise((done) => holder.stdout.once('data', done)); holder.kill('SIGSTOP');
