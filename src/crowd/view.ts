@@ -42,8 +42,8 @@ const HANDS = new Set<Thing>(['bowl', 'sticks', 'phone', 'crate', 'pan', 'ladle'
 
 /** somebody of the street; and, when somebody has placed them there, what they do, hold and wear */
 export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string }
-/** whether bodies past six metres have the light shader (lite.ts). Set it before anybody is made */
-export const LITE = { on: false };
+/** Bodies past six metres have the light shader (lite.ts): five judges saw no loss (22 December). Off only to measure what it saves; set it before anybody is made */
+export const LITE = { on: true };
 export interface ViewOptions {
   /** a finished head (src/faces) for whoever is cut under that name */ heads?: Readonly<Record<string, string>>; /** how many of the roster */ bodies?: number; /** figures of one look, at most */ most?: number;
   roster?: readonly Wanted[]; dye?: (seed: number, kind: string) => Dye;

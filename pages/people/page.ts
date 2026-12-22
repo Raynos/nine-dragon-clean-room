@@ -1,7 +1,7 @@
 // The crowd (row R1) in the look helper's deep street, framed like the approved picture 02b.
 //   ?place=sunny   the street high up in the sun (src/crowd/sunny.ts)     &near=1   only the three near the lens
 //   ?empty=1   the street alone     &walkers=66   &plain=1 (grey clothes, the street's own light only)   &bodies=24     &ratio=1   &size=1672x941   &without=rain,mirror
-//   &lite=1   bodies past ten metres with the light shader (src/crowd/lite.ts); &thin=1  who is small in the picture has 2,800 triangles instead of 6,000
+//   &lite=0   without the light shader that bodies past six metres have (src/crowd/lite.ts); &thin=1  who is small in the picture has 2,800 triangles instead of 6,000
 //   &off=bodies,things,figures,shade,shapes,sun   these are not drawn, all else stays as it was: what does each cost?
 //   __people.cost() measures the whole view; __people.film(600, address) films it
 //   ?moment=1   nobody moves until __people.moment(240, address): so many frames of a sixtieth from the same start, the last sent there as a png
@@ -21,7 +21,7 @@ const sun = q.get('place') === 'sunny';
 if (!sun) q.set('place', 'gorge');
 interface Lookers { air: CityAir | null; dark: { clear(m: unknown): void }; frame(n: number): Promise<unknown> }
 
-LITE.on = q.get('lite') === '1';
+LITE.on = q.get('lite') !== '0';
 if (q.get('thin') === '1') THIN.from = 6.4;
 async function open(): Promise<void> {
   const stand = await openStand(document.getElementById('gl') as HTMLCanvasElement, q), at = q.get('eye')?.split(',').map(Number);

@@ -46,9 +46,9 @@ const PLACES: readonly Place[] = [
   { at: [-3.25, -4], face: -90, who: 'tiles', pose: 'eat', job: 'sit', seat: 0.47, holds: ['bowl', 'sticks'] },
   { at: [-2.55, -4.55], face: -125, who: 'shop', kind: 'child', pose: 'pockets', look: [-3.3, 1.1, -4] },
   // between the lens and the first corner: each with something in their hands
-  { at: [-1.45, -3.1], face: 24, who: 'porter', body: 'porter 8', pose: 'crate', holds: ['crate'], wears: [0xa39a86, 0x5a5148, 0x33353c] },
+  { at: [-1.45, -3.1], face: 24, who: 'porter', body: 'porter 8', pose: 'crate', holds: ['crate'], wears: [0x4a463c, 0x5a5148, 0x33353c] },
   { at: [-0.75, -5.6], face: 50, who: 'granny', job: 'sit', seat: 0.3, pose: 'wash', holds: ['tub'], look: [-0.2, 0.2, -5.2] },
-  { at: [4.5, -1.3], face: 62, who: 'shop', body: 'shop 7', pose: 'pot', holds: ['stand'], look: [5.1, 0.9, -0.95], wears: [0x6a6d70, 0x3a3532, 0x4a4238] },
+  { at: [4.5, -1.3], face: 62, who: 'shop', body: 'shop 7', pose: 'pot', holds: ['stand'], look: [5.1, 0.9, -0.95], wears: [0x34363a, 0x3a3532, 0x4a4238] },
   { at: [4.7, -2.95], face: 68, who: 'porter', pose: 'bowl', holds: ['bowl', 'sticks', 'pack'], own: 0x3a3630, wears: [0x3f4650, 0x2c2f36, 0x34302c] },
   { at: [0.8, -4.6], face: 8, who: 'shop', pose: 'bowl', holds: ['bowl', 'sticks'], wears: [0x57504a, 0x8d8478, 0x3e3a38] },
   { at: [-1.2, -7.2], face: 172, who: 'shop', pose: 'fold', wears: [0xb8ac95, 0x6a5a48, 0x2f3238], look: [-3, 1.6, -9] },
@@ -68,6 +68,11 @@ const PLACES: readonly Place[] = [
   { at: [5.6, -20.5], face: -80, who: 'skewer', pose: 'fold' }, { at: [-5.8, -24], face: 95, who: 'porter', pose: 'phone', holds: ['phone'] },
   { at: [5.2, -29], face: -140, who: 'shop', pose: 'talk' }, { at: [4.5, -30.2], face: 40, who: 'tiles', pose: 'listen', holds: ['umbrella'] },
   { at: [-5.4, -36], face: 30, who: 'porter', pose: 'talk' }, { at: [-4.8, -34.9], face: -150, who: 'shop', pose: 'listen' }, { at: [6, -44], face: -90, who: 'tiles', pose: 'fold' }, { at: [-6, -52], face: 80, who: 'bun', pose: 'fold' },
+  // in doorways and under awnings, looking out at the rain
+  { at: [-6.05, -14.6], face: 84, who: 'granny', pose: 'fold', look: [0, 2.2, -11] }, { at: [6.05, -16.3], face: -76, who: 'bun', pose: 'strap', holds: ['pack'], look: [0, 1.4, -13] }, { at: [-6.05, -20.8], face: 70, who: 'shop', pose: 'bowl', holds: ['bowl', 'sticks'] }, { at: [6.05, -25.2], face: -95, who: 'tiles', pose: 'pockets', look: [0, 1.8, -22] },
+  // and across the way the others go: between two rows of walkers there is room for a word
+  { at: [-1.7, -12.9], face: 88, who: 'porter', pose: 'talk', holds: ['bag'], look: [-0.9, 1.5, -12.8] }, { at: [-1.05, -12.7], face: -96, who: 'shop', pose: 'listen', holds: ['umbrella'], own: 0x8a3a30, look: [-1.6, 1.5, -12.9] },
+  { at: [-1.3, -18.6], face: 76, who: 'skewer', pose: 'phone', holds: ['phone'] }, { at: [-1.5, -26.4], face: -80, who: 'bun', pose: 'crate', holds: ['crate'], look: [-6, 1.4, -26] },
 ];
 /** Where people walk. x; which way: -1 goes up the street, away from the lens; `out`: how far they keep from the lens as they pass it, so that no
  * back fills the picture; `r`: up at one side and down at the other, turning at `near`, never as near as the lens. Whoever stands has the walls */

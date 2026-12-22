@@ -73,7 +73,12 @@ export function farFigure(rig: Rig, o: Wanted): ReturnType<typeof partsOf> {
   const onFace = (x: number, y: number): Vector3 => { const b = y < 0.155 ? mix(0.09, 0.083, (y - 0.1) / 0.055) : mix(0.083, 0.062, (y - 0.155) / 0.05), a = y < 0.155 ? mix(0.072, 0.068, (y - 0.1) / 0.055) : mix(0.068, 0.052, (y - 0.155) / 0.05), c = y < 0.155 ? mix(0.004, 0.01, (y - 0.1) / 0.055) : mix(0.01, 0.026, (y - 0.155) / 0.05); return new Vector3(x * k, tip - y * k, z + (c + b * Math.sqrt(1 - (x / a) ** 2) + 0.003) * k); };
   const mark = (x: number, y: number, w: number, h: number, c: RGB, slant = 0): void => { const sk = new Skin().one(id.head), v = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([i, j]) => g.vert(onFace(x + i * w, y + j * h + i * slant), sk, 0, 0, MAT.skin, [c[0], c[1], c[2]])); g.tri(v[0], v[1], v[2]); g.tri(v[0], v[2], v[3]); };
   const deep = tone.map((c, i) => c * [0.3, 0.23, 0.22][i]), brow = (out.hair.style === 'bald' ? tone : out.hair.col).map((c) => c * 0.6);
-  for (const e of [-1, 1]) { mark(e * 0.031, 0.116, 0.021, 0.0125, deep); mark(e * 0.032, 0.0975, 0.022, 0.006, brow, -e * 0.002); }
+  // (an eye is dark in the middle and skin at its rim: a shadow from far off, and no pair of dark glasses from near)
+  const eye = (x: number, y: number, w: number, h: number): void => {
+    const sk = new Skin().one(id.head), at = (i: number, j: number, c: readonly number[]): number => g.vert(onFace(x + i * w, y + j * h), sk, 0, 0, MAT.skin, [c[0], c[1], c[2]]), rim = tone.map((c, i) => c * [0.86, 0.8, 0.78][i]);
+    const mid = at(0, 0, deep), v = [[-1, 0.1], [-0.5, 0.9], [0.5, 0.9], [1, 0.1], [0.5, -1], [-0.5, -1]].map(([i, j]) => at(i, j, rim)); for (let i = 0; i < 6; i++) g.tri(mid, v[i], v[(i + 1) % 6]);
+  };
+  for (const e of [-1, 1]) { eye(e * 0.031, 0.115, 0.024, 0.0165); mark(e * 0.032, 0.0975, 0.02, 0.0045, brow, -e * 0.002); }
   mark(0, 0.16, 0.017, 0.006, tone.map((c, i) => c * [0.5, 0.4, 0.38][i]));
   // (in two halves, or its middle lies inside the round of the chin)
   for (const e of [-1, 1]) mark(e * 0.0125, 0.186, 0.0125, 0.006, tone.map((c, i) => c * [0.42, 0.22, 0.2][i]));

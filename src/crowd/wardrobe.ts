@@ -8,8 +8,8 @@ import { wanted, type Wanted } from './cut';
 import type { Plain } from './near';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
-const COAT = [0x55545a, 0x645b50, 0x4d5d57, 0x6e5747, 0x49576d, 0x79644d, 0x66706a, 0x7f6956, 0x5b494d, 0x5d677a].map(hex);
-/** one in three has something pale or faded, one in six something warm: whoever is dark from head to foot is lost against a dark street */
+const COAT = [0x55545a, 0x645b50, 0x4d5d57, 0x6e5747, 0x49576d, 0x79644d, 0x66706a, 0x7f6956, 0x5b494d, 0x5d677a].map(hex).map((c) => c.map((v) => v * 0.45) as unknown as RGB);
+/** one in ten has something pale or faded, one in eight something warm; everybody else is in dark, wet cloth, as in the painted street (02b) */
 const PALE = [0xa99d87, 0x96948b, 0xa58f6e, 0x8c959a, 0x83938d, 0xada593].map(hex), WARM = [0x74301f, 0x7d5526, 0x5e2a26, 0x6b4a1e].map(hex);
 const TRIM = [0x8a3a22, 0x96692b, 0x55564f, 0x6d2b28, 0x3c5a55, 0x7a6a50].map(hex);
 const LEGS = [0x3f444e, 0x514840, 0x555353, 0x404e4a, 0x625b52, 0x465169].map(hex);
@@ -18,7 +18,7 @@ const pick = <T>(l: readonly T[], seed: number, k: number): T => l[Math.floor(ha
 
 export function nightDye(seed: number): Dye {
   const k = hash2(seed, 171);
-  return { coat: k < 0.36 ? pick(PALE, seed, 172) : k < 0.52 ? pick(WARM, seed, 173) : pick(COAT, seed, 174), trim: pick(TRIM, seed, 175), legs: pick(LEGS, seed, 176) };
+  return { coat: k < 0.1 ? pick(PALE, seed, 172) : k < 0.225 ? pick(WARM, seed, 173) : pick(COAT, seed, 174), trim: pick(TRIM, seed, 175), legs: pick(LEGS, seed, 176) };
 }
 
 type Wear = Partial<Omit<Outfit, 'coat'>> & { coat?: Partial<Outfit['coat']> };
