@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:01:51.165081+00:00",
+  "updated": "2026-12-22T10:05:52.160767+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16095,10 +16095,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-paper-lantern-old-book-alley-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.morning-press",
@@ -17324,10 +17327,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stationers-rill-counter-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery"
+      ]
     },
     {
       "id": "print-stationery.tied-paper-parcels",
@@ -28363,10 +28369,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-marble-eaves-hanging-pothos-v2",
       "preview": "previews/ultra-window-garden-nine-hanging-marble-pothos.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine"
+      ]
     },
     {
       "id": "ultra-window-garden-nine.nine-tile-jade-grove",
@@ -28383,10 +28392,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/jade-kiln-nine-tile-grove",
       "preview": "previews/ultra-window-garden-nine-nine-tile-jade-grove.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine"
+      ]
     },
     {
       "id": "ultra-window-garden-nine.alley-wall-pennyvine",
@@ -29499,10 +29511,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-evening-thread-03-cord-deck-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern"
+      ]
     },
     {
       "id": "ultra-quiet-swallow-lantern.swallow-crook",
@@ -29679,10 +29694,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-cane-blue-heron-pin-rack",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry"
+      ]
     },
     {
       "id": "ultra-blue-heron-laundry.double-swallow-enamel-basin",
@@ -30572,6 +30590,125 @@
     }
   ],
   "packs": [
+    {
+      "name": "Paper Lantern • Old Book Alley fascia",
+      "desc": "P1 Old Book Alley fascia in indigo enamel, clipped walnut and satin brass with genuine raised book relief, preserved bilingual name and archived center mount. Three native-tested LODs and byte-proven showroom comparisons in an authored bookshop frontage.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-paper-lantern-old-book-alley-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/shop-signs-v2-paper-lantern-old-book-alley-v2-1.webp",
+      "morePreviews": [
+        "previews/shop-signs-v2-paper-lantern-old-book-alley-v2-2.webp",
+        "previews/shop-signs-v2-paper-lantern-old-book-alley-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Stationer’s Rill • Eighteen Steps Order Counter",
+      "desc": "Warm plank counter, open clerk space, inset storage and a real shaped order book with removable-looking display tools. Exact historic PS07 floor envelope and shop placement; three verified static art tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stationers-rill-counter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-stationers-rill-counter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-stationers-rill-counter-v2-2.webp",
+        "previews/ultra-stationers-rill-counter-v2-3.webp",
+        "previews/ultra-stationers-rill-counter-v2-4.webp",
+        "previews/ultra-stationers-rill-counter-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Town • Marble Eaves 03 hanging pothos",
+      "desc": "Exact-envelope Window Garden pothos remaster. Variegated shaped leaves with six draping stems, physically open willow weave, three slings and an independently cradled fired lining. Editable build, lean 16,310-tri far tier, and matched true WebGL proof of the archived original, far and near; scenery is proof-only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-marble-eaves-hanging-pothos-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-marble-eaves-hanging-pothos-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-marble-eaves-hanging-pothos-v2-2.webp",
+        "previews/ultra-sparrow-town-marble-eaves-hanging-pothos-v2-3.webp",
+        "previews/ultra-sparrow-town-marble-eaves-hanging-pothos-v2-4.webp",
+        "previews/ultra-sparrow-town-marble-eaves-hanging-pothos-v2-5.webp",
+        "previews/ultra-sparrow-town-marble-eaves-hanging-pothos-v2-6.webp",
+        "previews/ultra-sparrow-town-marble-eaves-hanging-pothos-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Jade Kiln 09 | Nine-Tile Window Grove",
+      "desc": "Nine separately fired celadon tiles, waxy jade canopy, open ceramic cavity and real rooted soil and gravel. Three verified LODs with a direct archived Window Garden Nine comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/jade-kiln-nine-tile-grove",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/jade-kiln-nine-tile-grove-1.webp",
+      "morePreviews": [
+        "previews/jade-kiln-nine-tile-grove-2.webp",
+        "previews/jade-kiln-nine-tile-grove-3.webp",
+        "previews/jade-kiln-nine-tile-grove-4.webp",
+        "previews/jade-kiln-nine-tile-grove-5.webp",
+        "previews/jade-kiln-nine-tile-grove-6.webp",
+        "previews/jade-kiln-nine-tile-grove-7.webp",
+        "previews/jade-kiln-nine-tile-grove-8.webp",
+        "previews/jade-kiln-nine-tile-grove-9.webp"
+      ]
+    },
+    {
+      "name": "Evening Thread No. 03 Silk Winding Deck · Temple Street",
+      "desc": "Three bored boxwood bobbins in cinnabar, river jade and lotus silk over a dark lacquered deck with braided laid tassel and a small original guild inlay. Three tiers preserve the archived 0.355×0.240m deck footprint and shelf datum. Actual native lantern-worker mockup and matched historical GLB. Standalone art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-evening-thread-03-cord-deck-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-temple-street-evening-thread-03-cord-deck-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-temple-street-evening-thread-03-cord-deck-v2-2.webp",
+        "previews/ultra-temple-street-evening-thread-03-cord-deck-v2-3.webp",
+        "previews/ultra-temple-street-evening-thread-03-cord-deck-v2-4.webp",
+        "previews/ultra-temple-street-evening-thread-03-cord-deck-v2-5.webp",
+        "previews/ultra-temple-street-evening-thread-03-cord-deck-v2-6.webp",
+        "previews/ultra-temple-street-evening-thread-03-cord-deck-v2-7.webp",
+        "previews/ultra-temple-street-evening-thread-03-cord-deck-v2-8.webp",
+        "previews/ultra-temple-street-evening-thread-03-cord-deck-v2-9.webp",
+        "previews/ultra-temple-street-evening-thread-03-cord-deck-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Rooftop Town • Windward Cane No. 09 drying rack",
+      "desc": "Legacy P0 exact-fit rooftop rack. Four tapered nodal bamboo legs set in grounded keepers, cross bracing, true wound flax fasteners, an actual separate sagging line, eight modeled bifurcated wooden pegs and the original linen mount. Zero static intersections against the exact separate Blue Heron v2 linen at the documented offset. Three verified geometric LODs, standalone editable source and native comparison. Linens and roof staging are not shipped.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-cane-blue-heron-pin-rack",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-windward-cane-blue-heron-pin-rack-1.webp",
+      "morePreviews": [
+        "previews/ultra-windward-cane-blue-heron-pin-rack-2.webp",
+        "previews/ultra-windward-cane-blue-heron-pin-rack-3.webp",
+        "previews/ultra-windward-cane-blue-heron-pin-rack-4.webp",
+        "previews/ultra-windward-cane-blue-heron-pin-rack-5.webp",
+        "previews/ultra-windward-cane-blue-heron-pin-rack-6.webp",
+        "previews/ultra-windward-cane-blue-heron-pin-rack-7.webp"
+      ]
+    },
     {
       "name": "Mist Harbor Lot 21 • West Market rice chest",
       "desc": "P0 West Market store chest with independent fir slats and true seams, indigo wood, original bilingual stencil, visibly sculpted metalwork and two actual open flax handles. Three native-verified tiers preserve the archived original fit and show beside pinned kit context.",
