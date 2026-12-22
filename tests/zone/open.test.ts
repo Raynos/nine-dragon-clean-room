@@ -9,6 +9,7 @@ import { Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/o
 import camps from '../../src/zone/open/camps';
 import missions from '../../src/zone/open/missions';
 import { ROOM, Trouble, TROUBLE } from '../../src/zone/open/trouble';
+import { BRIDGE } from '../../src/zone/city/bridge';
 import { City, Visit } from '../../src/zone/visit';
 import { ring } from '../combat/ring';
 
@@ -34,6 +35,11 @@ describe('the open zone', () => {
     let t!: Trouble; const { open, mmo, r, visit } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, GROUND.trouble!)) }]), xp = () => visit.earner.person.xp; r.fight.seesAt = () => false; const run = (s: number, till: () => boolean): void => { for (let i = 0; i < s * 60 && !till(); i++) open.tick(1 / 60); };
     run(TROUBLE.first - 1, () => !!t.now); expect(t.now).toBe(null); run(3, () => !!t.now); expect(t.now!.what).toBe('two'); expect(mmo.tasks[0].name).toBe('Two against one'); let was = xp(); r.fight.dens.cleared = () => true; open.tick(1 / 60); expect(xp()).toBeGreaterThan(was); expect(mmo.marks).toEqual([]);
     run(TROUBLE.pause + 30, () => t.now?.what === 'thief'); Object.assign(r.hero.pos, { y: groundAt(24), z: 24 }); run(5, () => t.now?.what === 'thief'); expect(t.now?.what).toBe('thief'); was = xp(); run(12, () => !!open.playing.use!()); const u = open.playing.use!()!; expect(u.word).toBe('Stop him'); u.press(); expect(xp()).toBeGreaterThan(was); expect(open.playing.use!()).toBe(null);
+  });
+  it('knows a street that runs another way, as the bridge to the west, and begins nothing for somebody far from it', async () => {
+    let t!: Trouble; const { open, mmo, r } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, BRIDGE)) }]), run = (s: number): void => { for (let i = 0; i < s * 60 && !t.now; i++) open.tick(1 / 60); }; Object.defineProperty(r.fight, 'fighting', { value: false });
+    Object.assign(r.hero.pos, { x: 0, y: 250, z: 100 }); run(40); expect(t.now).toBe(null); Object.assign(r.hero.pos, { x: -44, y: 250, z: 141 }); run(3); expect(t.now!.what).toBe('two');
+    const { x, y, z } = mmo.marks[0].at; expect([x, y, z].map(Math.round)).toEqual([-100, 250, 142]); const { box, foes } = (r.fight.dens as unknown as { live: Map<string, { den: { box: { min: { x: number; z: number }; max: { x: number; z: number } }; foes: { at: { x: number; z: number } }[] } }> }).live.get('stair-street.trouble.0')!.den; for (const f of foes) { expect(f.at.x).toBeGreaterThan(box.min.x); expect(f.at.x).toBeLessThan(box.max.x); expect(Math.abs(f.at.z - 141.6)).toBeLessThan(2); } expect(box.max.x - box.min.x).toBeCloseTo(10, 0);
   });
   it('has room for the two while every camp stands, and none beside a man who fights', () => {
     const men = GROUND.camps.flatMap((c) => c.bands.flat()).map((f) => f.at); for (const z of GROUND.trouble!.spots) expect(Math.min(...men.map((m) => Math.hypot(m.x, m.y - groundAt(z), m.z - z))) > ROOM, `z ${z}`).toBe(z !== 23);
