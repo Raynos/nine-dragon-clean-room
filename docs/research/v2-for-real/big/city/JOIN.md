@@ -1577,14 +1577,17 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | Coffin Row | 82% | under, e41b4b3c |
 | hung streets | hold only if the rock takes 35 kPa round | under, a hand sum |
 | | each beam; nobody has measured that | |
-| walls beside | the strips under the lowest walls followed | under, measured |
-| their strips, | the cliff's curve, the walls don't: 38 | on the pieces |
-| five districts | walls stand less than 80% on theirs, in | |
-| | d.kit0, kit1, temn0, tem0, fos0, fou0, | |
-| | spa1 and redm0. Figures for Kitchen Line, | |
-| | Temple Street, Foundry, Sparrow Town and | |
-| | the wall by the Red Door don't hold until | |
-| | a storm with the mended strips | |
+| Kitchen Line, | 98% at the end: d.temb0.3.0.arch with | under, 5604e013: |
+| Temple Street | d.temb0.4.0.pier, d.kit1.1.4.bracket0. | 0 of 3,841, one |
+| | Four corbels of d.kit1 torn at one edge, | storm, mended |
+| | 104 to 116%, held by their walls at 28% | strips |
+| Foundry, and | strips under the lowest walls of d.fos0, | under, 5604e013 |
+| Sparrow Town | d.fou0 and d.spa1 mended after their | |
+| | storm: not tested since, tonight is the | |
+| | first. Older figures don't hold | |
+| hung streets | their beams go 3.8 m into the rock now, | under, 5604e013 |
+| | the pads hold by bolts alone: only Temple | |
+| | Street's have had a storm like that | |
 | whole city | diagonal wind isn't tested, only wind along | the tester |
 | | x and along z, both ways | |
 | whole city | the tester lets what topples pass through | the tester, seen at |
@@ -1600,8 +1603,6 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 
 | Part | What fails | Found by |
 |---|---|---|
-| d.tem0, Temple | 220 of 3,773 blocks fell with the Kitchen | under, e41b4b3c |
-| Street | Line; a back wall is drawn, not tested yet | |
 | d.tie*, thin | 35 of 1,019 fell; mended, runs tonight | under, e41b4b3c |
 | towers' bridges | | |
 | Foundry, west | 227 of 8,130 fell under the old railway; | under, e41b4b3c |
@@ -1613,7 +1614,7 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | mended strips | props d.red1.1.3 and 1.2.5. In the first | |
 | | round d.redm0.1.7.prop shears at 524%, | |
 | | 1.6.prop at 315%, two brackets punch at | |
-| | 105%, seven props of d.red1 bend at 87 to | |
+| | 105%, eight props of d.red1 bend at 87 to | |
 | | 150%. Three mends are being tested | |
 
 The seven feet belong to the old gate stair, which has been replaced. The next join shows
