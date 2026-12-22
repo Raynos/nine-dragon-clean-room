@@ -223,17 +223,29 @@ MORE={'spa1':('E',(('spam1',0),('spau1',0)),(('rise.Earm2.0.0.st_floor',-58.),))
       'fos0':('S',(('fosm0',2),('fosu0',2)),('rim',)),'fos1':('S',(('fos1',0),('fosm1',0),('fosu1',0)),('rim',)),'spr0':('S',(('sprm0',3),('spru0',3)),('rim',)),'spr1':('S',(('sprm1',2),('spru1',2)),('rim',))}
 if os.environ.get('WAYS','1')=='2': STAIRS.update(MORE)
 if os.environ.get('WAYS','1')=='0': STAIRS={}
-MOUTHS={c:n for n,(_,cs,_) in STAIRS.items() for c in cs}; STOP={}; LOST=[]; SNAP={}                                         # LOST: the homes given up for the ways
+if os.environ.get('COFFIN','1')=='1': STAIRS.update({'cof0':('W',(('coffin',6),),(('land.gauge W-136.top',-136.54),)),'cof1':('W',(('coffin',12),),(('land.gauge W-91.top',-91.46),)),'cof2':('W',(('coffin',23),),(('land.lantern W-150.top',-150.),('land.lantern W-110.top',-110.)))})      # Coffin Row: a stair behind each of its three groups of roads
+MOUTHS={c:n for n,(_,cs,_) in STAIRS.items() for c in cs}; STOP={}; LOST=[]; SNAP={}; PIN=set(); OWED=[0]                                         # LOST: the homes given up for the ways
 for _,cs_,out_ in STAIRS.values():
     for o_ in out_:
         if o_!='rim' and o_[0]!='ledge':
             for c_ in cs_: SNAP.setdefault(c_[0],[]).append((c_[1],o_[-1]))
 def ways(T):
     """the stairs in the rock behind the hung streets"""
+    for nm in [n_ for n_,(_,cs,_) in STAIRS.items() if n_[:3]=='slo' and not any(STOP.get(c) for c in cs)]: del STAIRS[nm]; print(f'  stair {nm}: no road at its mouth, so no stair')
     T.env(globals()); A={nm:(sorted(q for c in cs for q in STOP.get(c,()))[0][3],max(q[2] for c in cs for q in STOP.get(c,()))+PEG+.25) for nm,(_,cs,_) in STAIRS.items()}
     for nm,(k,_,out) in STAIRS.items():                                                                                    # the walls of the big stairs press on slots in the rock behind them: a passage keeps five metres of rock behind the deepest of them, three for the bars at its end and two whole
         s,D=A[nm]; at,yw=frame(k,s); a_=math.radians(yw); far=[max((c['c'][0]-at(0,0)[0])*math.sin(a_)+(c['c'][2]-at(0,0)[1])*math.cos(a_)+max(c['size'][0],c['size'][2])/2 for c in P if c['id'].startswith(o[0].rsplit('.',2)[0]+'.') and '.st_heel' in c['id'] and abs(c['c'][1]-o[-1])<c['size'][1]/2+3.) for o in out if o!='rim' and o[0].startswith('rise.')]
         if far and max(far)+5.+1.85>D: print(f'  stair {nm}: {max(far)+6.85-D:.1f} m further back, clear of the big stair\'s walls'); A[nm]=(s,max(far)+6.85)
+    for nm,(k,_,out) in STAIRS.items():                                                                                    # and the walls that carry the bridges' landings stand 7 m and more in the rock: a passage that would run into one goes round behind it
+        s,D=A[nm]; at,yw=frame(k,s); a_=math.radians(yw); X_,Z_=at(0,0); f_=lambda x,z:((x-X_)*math.cos(a_)-(z-Z_)*math.sin(a_),(x-X_)*math.sin(a_)+(z-Z_)*math.cos(a_))
+        for o in out:
+            if nm[:3]!='slo' or o=='rim' or not str(o[0]).startswith('land.'): continue
+            u1=f_(*B[k].at(float(B[k].near(P[IX[o[0]]]['c'][0],P[IX[o[0]]]['c'][2])),0))[0]; lo_,hi_=min(0,u1),max(0,u1); new=D
+            for c in P:
+                if c['kind']!='wall' or not c['id'].startswith('land.') or not c['c'][1]-c['size'][1]/2<o[-1]+2.4 or c['c'][1]+c['size'][1]/2<o[-1]-.3: continue
+                q_=math.radians(c['yaw']); C_=[f_(c['c'][0]+e*c['size'][0]/2*math.cos(q_)+g_*c['size'][2]/2*math.sin(q_),c['c'][2]-e*c['size'][0]/2*math.sin(q_)+g_*c['size'][2]/2*math.cos(q_)) for e in (-1,1) for g_ in (-1,1)]; us,ds=[t[0] for t in C_],[t[1] for t in C_]
+                if max(us)>lo_-1.5 and min(us)<hi_+1.5 and min(ds)<D+3. and max(ds)>D-2.2: new=max(new,max(ds)+2.4)
+            if new>D: print(f'  stair {nm}: {new-D:.1f} m further back, round behind the walls of a landing'); D=new; A[nm]=(s,D)
     for nm,(k,cs,out) in STAIRS.items():
         L=sorted(q for c in cs for q in STOP.get(c,())); s,D=A[nm]; at,yw=frame(k,s); S=[(y,max(d-.02,float(inv(k,s,y+2.4))-.3)) for y,d,_,_ in L]; g='d.stair.'+nm; dd=12
         for o in out:
@@ -397,12 +409,13 @@ tones()
 BOX=[(.20,.12,.07),(.26,.17,.10),(.15,.10,.08),(.30,.21,.13),(.18,.16,.14)]
 def pegs(tag,k,z0,z1,ys,bay=6.,reach=4.6,din=2.5,ends=None):
     b=B[k]; a,e=ends or sorted((at_z(k,z0),at_z(k,z1))); n=max(1,round((e-a)/bay)); g='d.'+tag; bay=(e-a)/n; DD=8 if tag=='coffin' else None
-    TOPY={}
+    TOPY={}; ROOMS=[]; all_=gone=0                                                                                          # ROOMS: every place for a stack of homes on these roads, with how high it stands now
     for j,y0 in sorted(enumerate(ys),key=lambda q:-q[1]):
         rn=random.Random(f'{tag}{j}'); q=0; NEXT={}; rh=random.Random(f'{tag}{j}h'); o=0.; HY=[]; NR=[any(l['k']==k and abs(l['y']-y0)<1 and abs(l['s']-(a+(i_+.5)*bay))<19 for l in LAND.values()) for i_ in range(n)]
         for i_ in range(n):                                                                                               # the road climbs and falls by one step of 0.45 m at a time, so that one can walk it from end to end. Until 22 December its lengths lay 1.4 to 5.6 m apart, with ladders
             if i_%5==0: o=max(-1.35,min(1.35,o+rh.choice((-.45,0.,.45))))
             o=min(o,min(t_ for t_ in TOPS[k] if t_>=y0-.01)-y0); f_=min((abs(i_-e_) for e_ in range(n) if NR[e_]),default=9); v=max(-.45*f_,min(.45*f_,o)); HY.append(v if not HY else max(HY[-1]-.45,min(HY[-1]+.45,v)) if f_ else 0.)
+        if (tag,j) in PIN: HY=[0.]*n                                                                                      # this road is the one a passage leads to: it lies at the passage's height
         while q<n:
             r=rn.choice((4,5,6,8))
             for i in range(q,min(n,q+r)):
@@ -420,19 +433,33 @@ def pegs(tag,k,z0,z1,ys,bay=6.,reach=4.6,din=2.5,ends=None):
                 x,z=at(0,d-reach/2); rd=add('slab',f'{me}.road',(x,y-.14,z),(wd,.28,reach),yw,on=bm,mat=2,col=(.21,.15,.10),g=me,dist=DD,walk=True,tm='timber'); x,z=at(0,d-reach+.06); dress((x,y+.5,z),(wd,1.,.07),yw,3,(.16,.10,.07),t=3,p=(1.5,0),dist=DD)
                 mo=MOUTHS.get((tag,i))
                 if mo: STOP.setdefault((tag,i),[]).append((y,d,max(bed(at,u_,d,y-.62,.5) for u_ in (-wd*.36,wd*.36)),s-wd*.245)); LOST.append(me+'.a')
-                if rn.random()<.90:
-                    for u,w in ((-wd*.245,wd*.47),(wd*.245,wd*.47))[1 if mo else 0:]:
-                        h=0.; below=rd
+                has=rn.random()<.90
+                for u,w in ((-wd*.245,wd*.47),(wd*.245,wd*.47)):
+                    h=0.; below=rd; n0=len(P); d0=len(DR); way=mo and u<0                                                # way: a stair comes out here. Its homes are drawn like all the others, so that the dice fall the same for the rest, then taken away and given back further down
+                    if has:
                         for v in range(min(rn.choice((1,1,2,2,2,3)),3 if w>1.9 else 2)):                      # a box under 1.8 m wide carries one other, not two: 109%
                             hh=rn.uniform(2.43,2.85); dd=2.5+rn.uniform(-.25,.35)*(v>0); x,z=at(u+rn.uniform(-.12,.12)*v,d-dd/2-.05)
                             if y+h+hh>roomy-.25 or y+h+hh>-1.2: break
                             below=add('shell',f'{me}.box{"a" if u<0 else "b"}{v}',(x,y+h+hh/2,z),(w-.1,hh,dd),yw,on=[below],mat=1,col=rn.choice(BOX),em=.42,g=me,dist=DD,strong='timber'); x,z=at(u,d-dd-.05); dress((x,y+h+hh-.12,z),(w+.15,.16,.7),yw,3,rn.choice((TIN,(.24,.12,.08))),dist=DD); h+=hh
                         if rn.random()<.4: wash(lambda p,q_,at=at:at(p,q_),u,y+h-2.2,d-3.0,yw,DD,rn) if h>4 else None
+                    all_+=len(P)-n0
+                    if way:
+                        gone+=len(P)-n0; [IX.pop(q_['id']) for q_ in P[n0:]]; del P[n0:],DR[d0:]
+                    else: ROOMS.append(dict(n=len(P)-n0,h=h,below=below,u=u,w=w,at=at,d=d,y=y,yw=yw,top=min(roomy-.25,-1.2),me=me))
                 c_=rn.choice(((1.,.80,.50),(1.,.80,.50),(1.,.55,.22),(1.,.14,.40),(.10,.85,.75))); x,z=at(rn.uniform(-2,2),d-3.3); dress((x,y+2.75,z),(.5,.75,.5),yw,13,c_,em=1.8,dist=DD); lamp(x,y+2.75,z,c_,5.,DD,15.)       # a lantern on every plank road, one to a home, high enough to walk under
                 if rn.random()<.18: x,z=at(rn.uniform(-2,2),d-2.9); person(x,y,z,rn)      # close to the homes: 1.3 m stay free to the rail
                 if i and abs(HY[i]-HY[i-1])>.1: e_=1 if HY[i-1]>HY[i] else -1; x,z=at(-bay/2+e_*.24,d-3.7); dress((x,y0+min(HY[i],HY[i-1])+.1125,z),(.36,.225,1.5),yw,11,(.20,.14,.09),dist=DD)      # half a step
             q+=r
         TOPY.update(NEXT)
+    OWED[0]+=gone; rb=random.Random(tag+'back'); rb.shuffle(ROOMS); back=0                                                 # nothing is ever cut below: every home a stair takes comes back on the same roads, on empty places first, then on top of the lowest stacks, never higher than the others
+    for deep_,lv_ in ((1,0),(1,1),(1,2),(0,0),(0,1),(0,2)):                                                                # below -75 m first: higher up the terraces come later and need the room for their props
+        for r_ in ROOMS:
+            if OWED[0]<1 or (r_['y']<=-75.)!=bool(deep_) or r_['n']!=lv_ or lv_>=(3 if r_['w']>1.9 else 2): continue
+            hh=min(rb.uniform(2.43,2.85),r_['top']-r_['y']-r_['h'])
+            if hh<2.43: continue
+            dd=2.5+rb.uniform(-.25,.35)*(lv_>0); u,at,d=r_['u'],r_['at'],r_['d']; x,z=at(u+rb.uniform(-.12,.12)*lv_,d-dd/2-.05)
+            r_['below']=add('shell',f"{r_['me']}.box{'a' if u<0 else 'b'}{lv_}",(x,r_['y']+r_['h']+hh/2,z),(r_['w']-.1,hh,dd),r_['yw'],on=[r_['below']],mat=1,col=rb.choice(BOX),em=.42,g=r_['me'],dist=DD,strong='timber'); x,z=at(u,d-dd-.05); dress((x,r_['y']+r_['h']+hh-.12,z),(r_['w']+.15,.16,.7),r_['yw'],3,rb.choice((TIN,(.24,.12,.08))),dist=DD); r_['h']+=hh; r_['n']+=1; OWED[0]-=1; back+=1
+    if gone or back: print(f'  {tag}: {all_} homes without the stairs, {gone} in their way, {back} given back, {all_-gone+back} now; still owed {OWED[0]}')
 pegs('coffin','W',-196,-41,[-166,-157,-150,-136.54,-126,-118,-110,-100,-91.46,-79,-66,-57,-43.54,-32,-20,-10])
 tones((.34,.30,.27),(.28,.25,.23),(.40,.36,.32)); run('cofq','W',0,-196,-41,[-186,-173],(.3,.7,0,0),0,.4); tones()
 for q in range(9): x,z=B['W'].at(at_z('W',-180+q*16),front('W',at_z('W',-180+q*16),-180)-.3); dress((x,-172.2,z),(2.6,1.6,.4),B['W'].yaw(at_z('W',-180+q*16)),13,PALE,em=.9,dist=10); glow(x+1.5,-173,z,PALE,5)
@@ -940,7 +967,11 @@ for q,(x,b0,h1,w) in enumerate(((-157.,0.,19.,9.),(-168.6,0.,19.,9.),(-191.1,0.,
 
 # the plank homes in the gaps between the houses, now that all the houses stand
 for q,(k,j,s,lv) in enumerate(SLOTS):
-    if not (k=='W' and B['W'].at(s,0)[1]<-40): pegs(f'slot{q}',k,0,0,[y+.02 for y in lv[1:-1]],bay=4.2,ends=(s-BAY/2+.3,s+BAY/2-.3))
+    if not (k=='W' and B['W'].at(s,0)[1]<-40):
+        ys_=[y+.02 for y in lv[1:-1]]; x_,z_=B[k].at(s,0); near=sorted((math.dist((c['c'][0],c['c'][2]),(x_,z_)),abs(c['c'][1]+c['size'][1]/2-y),round(c['c'][1]+c['size'][1]/2,2),c['id'],n_) for c in P if c['id'].startswith('land.') and c['id'].endswith('.top') for n_,y in enumerate(ys_) if abs(c['c'][1]+c['size'][1]/2-y)<.7)
+        if os.environ.get('SLOT','0')=='1' and near and near[0][0]<45.:                                                    # the way in: a stair in the rock behind the slot, and a passage to the nearest landing of the towers at one of its heights
+            _,_,yl,to,n_=near[0]; ys_[n_]=yl; PIN.add((f'slot{q}',n_)); STAIRS[f'slo{q}']=(k,((f'slot{q}',0),),((to,yl),)); MOUTHS[(f'slot{q}',0)]=f'slo{q}'; print(f'  slot{q}: its way out is {to}, {near[0][0]:.0f} m off')
+        pegs(f'slot{q}',k,0,0,ys_,bay=4.2,ends=(s-BAY/2+.3,s+BAY/2-.3))
 
 # ==== 2k. the Night Market, right under the start: striped roofs, lamp post, three signs one above another =================
 rn=random.Random('nightmarket')
