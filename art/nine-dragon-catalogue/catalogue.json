@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:16:13.292447+00:00",
+  "updated": "2026-12-22T07:18:38.046815+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -15798,10 +15798,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-ming-meridian",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.happy-tailor",
@@ -19097,10 +19100,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-last-shift-s08-sealed-service-booth-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station"
+      ]
     },
     {
       "id": "ghost-station.fractured-floor-tile-fragments",
@@ -20281,10 +20287,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stone-signal-route-plates-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross"
+      ]
     },
     {
       "id": "dragon-vein-cable-cross.wall-mesh-cabinet",
@@ -23315,10 +23324,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift-abalone-morning-stepthrough-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift"
+      ]
     },
     {
       "id": "ultra-dawn-shift.market-wheel-stand",
@@ -29936,6 +29948,78 @@
     }
   ],
   "packs": [
+    {
+      "name": "Stone Signal | Dragon Vein Route Plates",
+      "desc": "Three distinct enamel-over-bronze plaques with exact archived destination names, metal route-number relief, worn frame geometry and real wall fasteners. Same-pivot matched old evidence.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stone-signal-route-plates-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-stone-signal-route-plates-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-stone-signal-route-plates-v2-2.webp",
+        "previews/ultra-stone-signal-route-plates-v2-3.webp",
+        "previews/ultra-stone-signal-route-plates-v2-4.webp",
+        "previews/ultra-stone-signal-route-plates-v2-5.webp",
+        "previews/ultra-stone-signal-route-plates-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Last Shift S08 · Sealed Service Booth",
+      "desc": "Ghost Station’s sealed public service frontage rebuilt with fitted concrete, weathered enamel, twelve separate rolled steel louvers above a sealed dark back, new porcelain and modelled fasteners. Exact old module dimensions, original comparison and native contextual station-side art. Not a room, operable door or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-last-shift-s08-sealed-service-booth-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-last-shift-s08-sealed-service-booth-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-last-shift-s08-sealed-service-booth-v2-2.webp",
+        "previews/ultra-last-shift-s08-sealed-service-booth-v2-3.webp",
+        "previews/ultra-last-shift-s08-sealed-service-booth-v2-4.webp",
+        "previews/ultra-last-shift-s08-sealed-service-booth-v2-5.webp",
+        "previews/ultra-last-shift-s08-sealed-service-booth-v2-6.webp",
+        "previews/ultra-last-shift-s08-sealed-service-booth-v2-7.webp",
+        "previews/ultra-last-shift-s08-sealed-service-booth-v2-8.webp",
+        "previews/ultra-last-shift-s08-sealed-service-booth-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Abalone Morning • Jade step-through cycle",
+      "desc": "Static civilian cycle with an open willow basket, original-fit wheels and parking stand, smoothly formed fenders, stamped and painted chaincase, slatted parcel rack and hand-stitched leather. Three authored LODs with matched original native art proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift-abalone-morning-stepthrough-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-dawn-shift-abalone-morning-stepthrough-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-dawn-shift-abalone-morning-stepthrough-v2-2.webp",
+        "previews/ultra-dawn-shift-abalone-morning-stepthrough-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Ming Meridian • MING WATCH CO. / 明記鐘錶",
+      "desc": "Remasters the exact Ming Watch fictional storefront lightbox: patinated blue enamel, 13mm-deep brass framing, twin opal Chinese/English faces, actual raised chapter markers and fixed geometric hands, faithful wall plates. Native day angles, aligned old reference and an Eighteen Steps dusk shopfront proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-ming-meridian",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-ming-meridian-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-ming-meridian-2.webp",
+        "previews/ultra-eighteen-steps-ming-meridian-3.webp",
+        "previews/ultra-eighteen-steps-ming-meridian-4.webp",
+        "previews/ultra-eighteen-steps-ming-meridian-5.webp",
+        "previews/ultra-eighteen-steps-ming-meridian-6.webp"
+      ]
+    },
     {
       "name": "Ginkgo Counter | West Market Herb Cabinet",
       "desc": "Camphor shop cabinet with four stock shelves, twenty-four individually shaped inventory containers, fixed glazed doors, and vintage bronze joinery. Actual jar glass, separate artwork and solid shelves, matched archived comparison.",
@@ -46761,6 +46845,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Throat’s Foot · Waiting Bay",
+      "desc": "Four original standalone remasters together: Daybreak panels, Jade Transfer bench, Jade Drip lamp, and Juniper rail. Three 1440×900 Three.js camera views; props sit on the floor or within 0.5 mm of the host wall, with no overlapping bounds. The artwork is standalone, not gameplay, and adds no model or target counts.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/throats-foot-waiting-bay-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/throats-foot-waiting-bay-waiting-bay.webp",
+          "label": "Four actual near GLBs in the staged transit bay"
+        },
+        {
+          "path": "previews/throats-foot-waiting-bay-approach.webp",
+          "label": "Approach camera: tile, printed advertisements and mounted cage"
+        },
+        {
+          "path": "previews/throats-foot-waiting-bay-crossing.webp",
+          "label": "Reverse approach: bench, rail and open walk space"
+        }
+      ]
+    },
     {
       "name": "Old Street shopfronts · 23-model assembly test",
       "desc": "Actual game-ready asset candidate GLBs reassembled in a separate Cycles scene. 23 unique pinned model variants, 113 placements, real open shop glazing, awnings, grille overlays, residential bays and street props. Matched player-height daylight and blue-hour views. Repetition and sparse street dressing still need work; this is not a playable scene or final renderer test. No increase in pack counts.",
