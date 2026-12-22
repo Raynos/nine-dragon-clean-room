@@ -176,7 +176,7 @@ export class Carrier extends Climber {
     else if (how) {
       if (!LEAVES[how].dodge || this.winded) f.no.add('dodge');
       if (!LEAVES[how].may.includes('hook')) f.no.add('grapple');
-      if (this.kneeT > 0 || (this.winded && !this.climbing) || (!this.grounded && !LEAVES[how].airJump && !this.climbing)) f.no.add('jump');
+      if (this.kneeT > 0 || (this.winded && !this.onHolds) || (!this.grounded && !LEAVES[how].airJump && !this.onHolds)) f.no.add('jump');
     }
     for (const a of f.no) if (!f.held && c.consume(a)) this.onCarry?.({ type: 'cannot', what: a });
     if (this.trade.leap && this.st === 'climb' && this.tryLeap(c, look)) return;
@@ -189,7 +189,7 @@ export class Carrier extends Climber {
     if (!this.winded && this.stamina <= 0.5 && this.grounded) { this.winded = true; this.sprinting = false; this.onCarry?.({ type: 'winded' }); }
     else if (this.winded && this.stamina >= K.windedUntil) { this.winded = false; this.onCarry?.({ type: 'breathBack' }); }
   }
-  private get climbing(): boolean { return this.st === 'climb' || this.st === 'hang'; }
+  private get onHolds(): boolean { return this.st === 'climb' || this.st === 'hang'; }
   override teleport(p: Vec, facing = this.facing): void { this.leap = null; this.kneeT = 0; this.winded = false; this.busyT = 0; super.teleport(p, facing); }
 
   // ---------------------------------------------------------------- Yun: from one set of holds to the next
