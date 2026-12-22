@@ -1,0 +1,36 @@
+// Washing (row L12): every piece hangs from its pole, faces the street, keeps to its cost and does not swing where it is held.
+import { describe, expect, it } from 'vitest';
+import sheet from '../../src/look/green/cloth.json';
+import { Green } from '../../src/look/green/green';
+import { hang, line, poles, type Piece } from '../../src/look/green/washing';
+import { Shape } from '../../src/look/parts/shape';
+
+const PIECES = Object.keys(sheet.pieces) as Piece[];
+const one = (piece: Piece, seed: number, near: 0 | 1): { c: Green; wide: number } => { const c = new Green(); return { c, wide: hang(c, piece, [0, 3, 0], { seed, near }) }; };
+
+describe('a piece of washing', () => {
+  it('hangs from the pole and below it, as wide as it says', () => {
+    for (const piece of PIECES) for (let seed = 1; seed <= 12; seed++) for (const near of [0, 1] as const) {
+      const { c, wide } = one(piece, seed, near), b = c.build().boundingBox!; expect(b.max.y, `${piece} ${seed}`).toBeGreaterThan(2.9); expect(b.max.y, `${piece} ${seed}`).toBeLessThan(3.05); expect(b.min.y, `${piece} ${seed}`).toBeLessThan(2.72); expect(b.min.y, `${piece} ${seed}`).toBeGreaterThan(1.1);
+      expect(Math.abs(b.max.x - b.min.x - wide), `${piece} ${seed}`).toBeLessThan(.2); expect(Math.max(-b.min.z, b.max.z), `${piece} ${seed}`).toBeLessThan(.35);
+    }
+  });
+  it('shows its front to the street, no triangle turned over, mirrored or not', () => {
+    for (const piece of PIECES.filter((q) => !['sheet', 'quilt', 'towel'].includes(q))) for (let seed = 1; seed <= 8; seed++) { const g = one(piece, seed, 1).c.build(), p = g.getAttribute('position'), i = g.index!, n = g.getAttribute('normal'); let turned = 0, faces = 0;
+      for (let t = 0; t < i.count; t += 3) { const [a, b, c] = [i.getX(t), i.getX(t + 1), i.getX(t + 2)], z = (p.getX(b) - p.getX(a)) * (p.getY(c) - p.getY(a)) - (p.getY(b) - p.getY(a)) * (p.getX(c) - p.getX(a)); if (Math.abs(z) > 2e-4) { faces++; if (Math.sign(z) !== Math.sign(n.getZ(a)) || z < 0) turned++; } } expect(turned / faces, `${piece} ${seed}`).toBeLessThan(.03); }
+  });
+  it('costs what it should', () => { for (const piece of PIECES) { expect(one(piece, 1, 1).c.triangles, piece).toBeLessThanOrEqual(300); expect(one(piece, 1, 0).c.triangles, piece).toBeLessThanOrEqual(36); } });
+  it('keeps its size when it is drawn cheaply', () => { for (const piece of PIECES) for (let seed = 1; seed <= 6; seed++) { const a = one(piece, seed, 1).c.build().boundingBox!, b = one(piece, seed, 0).c.build().boundingBox!; expect(Math.abs(a.min.y - b.min.y), piece).toBeLessThan(.14); expect(Math.abs(a.max.x - b.max.x), piece).toBeLessThan(.14); } });
+  it('is held at the pole and swings most at its lowest edge', () => {
+    for (const piece of PIECES) { const g = one(piece, 3, 1).c.build(), p = g.getAttribute('position'), w = g.getAttribute('aWind'); let top = 0, low = 0; const b = g.boundingBox!; for (let i = 0; i < p.count; i++) { if (p.getY(i) > b.max.y - .04) top = Math.max(top, w.getX(i)); if (p.getY(i) < b.min.y + .06) low = Math.max(low, w.getX(i)); } expect(top, piece).toBeLessThan(.12); expect(low, piece).toBeGreaterThan(top + .15); }
+  });
+});
+describe('poles and lines', () => {
+  it('stay between their ends, and within their cost', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const c = new Green(), s = new Shape(); poles(c, s, { seed, wide: 3, out: .9, near: 1 }); const b = c.build().boundingBox!; expect(c.triangles, `${seed}`).toBeGreaterThan(300); expect(c.triangles, `${seed}`).toBeLessThan(3200); expect(b.min.x, `${seed}`).toBeGreaterThan(-1.7); expect(b.max.x, `${seed}`).toBeLessThan(1.8); expect(b.min.z, `${seed}`).toBeGreaterThan(.05); expect(b.min.y, `${seed}`).toBeGreaterThan(-1.9);
+      const d = new Green(); line(d, null, [-3, 5, 0], [3, 5.4, -.5], { seed, near: 0 }); const e = d.build().boundingBox!; expect(d.triangles, `${seed}`).toBeLessThan(400); expect(e.min.x, `${seed}`).toBeGreaterThan(-3); expect(e.max.x, `${seed}`).toBeLessThan(3.1); expect(e.max.y, `${seed}`).toBeLessThan(5.45);
+    }
+  });
+  it('is the same again from the same seed, and another from another', () => { const make = (seed: number): number[] => { const c = new Green(); poles(c, null, { seed, wide: 3, near: 0 }); return Array.from(c.build().getAttribute('position').array); }; expect(make(4)).toEqual(make(4)); expect(make(4)).not.toEqual(make(5)); });
+});

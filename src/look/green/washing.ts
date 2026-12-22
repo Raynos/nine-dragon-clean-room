@@ -26,24 +26,24 @@ const span = (piece: Piece): number => OF[piece].long * CUTS[piece].wide;
 /** One piece, held at height `y` from x to x + its width, facing +z. Gives how wide it hangs. */
 export function hang(c: Green, piece: Piece, at: V3, o: { seed: number; near: 0 | 1 }): number {
   const r = dice(o.seed * 61 + 7), cut = CUTS[piece], of = OF[piece], mesh = o.near ? cut.near : cut.far, long = of.long * between(r, .92, 1.06), how = of.by[Math.floor(r() * of.by.length)]!, gather = between(r, .84, .97), w = long * cut.wide * gather;
-  const waves = Math.max(1.2, w / between(r, .2, .34)), phase = r() * 6.28, deep = between(r, .035, .07) * Math.min(1.5, long), flip = how === 'hem', back = how === 'over' ? long * between(r, .3, .47) : 0, pegs = Math.max(1, Math.round(w / .38)), sag = how === 'sleeves' ? .006 : between(r, .012, .035), tilt = between(r, -.035, .035), twist = between(r, -.06, .06), beat = r();
+  const waves = Math.max(1.2, w / between(r, .2, .34)), phase = r() * 6.28, deep = between(r, .035, .07) * Math.min(1.5, long), flip = how === 'hem', back = how === 'over' ? long * between(r, .3, .47) : 0, pegs = Math.max(1, Math.round(w / .38)), sag = how === 'sleeves' ? .006 : between(r, .012, .035), tilt = between(r, -.035, .035), twist = between(r, -.06, .06), beat = r(), mirror = r() < .5; // (so that the same patch is not always on the same knee)
   const dyed = piece === 'sheet' || piece === 'check' || piece === 'jacket', set = dyed ? DYED : FADED, tone = set[Math.floor(r() * r() * set.length)]!, k = between(r, .86, 1.04), tint: RGB = [tone[0] * k, tone[1] * k, tone[2] * k];
   /** the upper edge of its outline over `u`, so that sleeves can lie along the pole */
   const edge = (u: number): number => { const q = Math.min(11.999, Math.max(0, (u - .02) / .08)), i = Math.floor(q); return cut.top[i]! + (cut.top[i + 1]! - cut.top[i]!) * (q - i); };
   const place = (u: number, v: number): V3 => {
     // `d`: how far below the pole along the cloth
-    let d = flip ? v * long : (1 - v) * long; if (how === 'sleeves') d = Math.max(0, d - (1 - edge(u)) * long * .85);
+    let d = flip ? v * long : (1 - v) * long; if (how === 'sleeves') d = Math.max(0, d - (1 - edge(mirror ? 1 - u : u)) * long * .85);
     const behind = d < back, fall = Math.abs(d - back), t = Math.min(1, fall / long), held = Math.min(1, fall / .16), side = back ? (behind ? -.02 : .02) * held : 0;
     const fold = Math.sin(u * waves * 6.28 + phase + t * 1.1) * deep * (.3 + .9 * t) + Math.sin(u * waves * 11.3 + phase * 2) * deep * .3 * (1 - t * .5), dip = Math.abs(Math.sin(u * pegs * Math.PI)) * sag * (1 - t);
     return [at[0] + u * w + tilt * fall + Math.sin(t * 4 + phase) * .012, at[1] - fall - dip + tilt * (u - .5) * w * .7, at[2] + side + fold * (behind ? .7 : 1) + twist * (u - .5) * fall];
   };
   const e = .012, ids: number[] = [], cell = cut.cell;
   for (let i = 0; i < mesh.p.length; i += 2) {
-    const u = mesh.p[i]!, v = mesh.p[i + 1]!, P = place(u, v), a = place(u - e, v), b = place(u + e, v), f = place(u, v - e), g = place(u, v + e), x = [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as const, y = [g[0] - f[0], g[1] - f[1], g[2] - f[2]] as const;
-    let n: V3 = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]; const l = Math.hypot(...n) || 1; n = [n[0] / l, n[1] / l, n[2] / l];
-    const down = Math.min(1, Math.abs(P[1] - at[1]) / Math.max(.6, long)); ids.push(c.point(P, n, cell[0]! + u * cell[2]!, cell[1]! + v * cell[3]!, tint, .75 + .25 * Math.min(1, down * 3), of.light * down ** 1.2, .1 + beat * .7 + u * .1));
+    const own = mesh.p[i]!, u = mirror ? 1 - own : own, v = mesh.p[i + 1]!, P = place(u, v), a = place(u - e, v), b = place(u + e, v), f = place(u, v - e), g = place(u, v + e), x = [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as const, y = [g[0] - f[0], g[1] - f[1], g[2] - f[2]] as const;
+    let n: V3 = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]; const l = (Math.hypot(...n) || 1) * (flip ? -1 : 1); n = [n[0] / l, n[1] / l, n[2] / l];
+    const down = Math.min(1, Math.abs(P[1] - at[1]) / Math.max(.6, long)); ids.push(c.point(P, n, cell[0]! + own * cell[2]!, cell[1]! + v * cell[3]!, tint, .75 + .25 * Math.min(1, down * 3), of.light * down ** 1.2, .1 + beat * .7 + u * .1));
   }
-  for (let i = 0; i < mesh.t.length; i += 3) c.tri(ids[mesh.t[i]!]!, ids[mesh.t[i + 1]!]!, ids[mesh.t[i + 2]!]!);
+  const turned = mirror !== flip; for (let i = 0; i < mesh.t.length; i += 3) c.tri(ids[mesh.t[i]!]!, ids[mesh.t[i + (turned ? 2 : 1)]!]!, ids[mesh.t[i + (turned ? 1 : 2)]!]!);
   return w;
 }
 
@@ -67,6 +67,6 @@ export function poles(c: Green, s: Shape | null, o: Wash & { wide: number; out?:
 /** Washing on a line from a to b, right across a street, with a dip in it. */
 export function line(c: Green, s: Shape | null, a: V3, b: V3, o: Wash): void {
   const r = dice(o.seed * 31 + 5), dx = b[0] - a[0], dz = b[2] - a[2], long = Math.hypot(dx, dz), sag = long * .05, turn = Math.atan2(-dz, dx) * 180 / Math.PI, high = (x: number): number => (b[1] - a[1]) * x / long - Math.sin(Math.min(1, x / long) * Math.PI) * sag;
-  if (s) wire(s, a, b, sag, o.near ? .005 : .01, undefined, o.near ? 9 : 5); const draw = (): void => { let x = between(r, .3, .9); while (x < long - 1.2) { const to = Math.min(long - .3, x + between(r, 1.4, 3)); load(c, s, r, o.seed + Math.round(x * 10), x, to, 0, high, o.near); x = to + between(r, .1, .8); } };
+  if (s) wire(s, a, b, sag, o.near ? .005 : .01, undefined, o.near ? 9 : 5); const draw = (): void => { let x = between(r, .3, .9), n = 0; while (x < long - 1.2) { const to = Math.min(long - .3, x + between(r, 1.4, 3)); load(c, s, r, o.seed + Math.round(x * 10), x, to, 0, high, o.near, n++); x = to + between(r, .1, .8); } };
   c.at(a, turn, () => { if (s) s.at(a, turn, draw); else draw(); });
 }
