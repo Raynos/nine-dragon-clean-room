@@ -3,6 +3,7 @@ JOIN_DIR says which city: a joined one, or a folder with one plain build in it (
 A walker half a metre wide, who steps 0.5 m up or down and needs 1.9 m of air (the game's own body: src/metrics.ts), goes over everything that is drawn, dressing and all (walk.c). He uses no lift, no ladder, no glide and no climbing.
 A way counts only where it is 0.9 m clear everywhere (wide.py).
 On a stair two or three treads lie in one half-metre column, so there 0.55 m between two columns is several small steps, not one high one.
+A crack of up to 0.2 m between two floors is stepped over, like a joint in a pavement (wide.py had it from the start; here it cut streets in two until 22 December wherever it ran through the middle of a column).
 Bare rock steeper than the hero can walk, 52 degrees over the 2 m of the hill's grid, is no place to stand. SLOPE=0.839 (rise per run) asks the same for 40 degrees.
 Water (water.py) is never ground: what lies more than 0.5 m below it is no place to stand, up to 0.5 m he wades.
 Says which walkable floors he reaches from the start square, how big the separate pieces of ground are, and, for each meeting place, every storey he cannot get to from the one below. "try" makes a street on each side of a river 2.7 m deep, and of a ford: only the ford may be crossed; and two hillsides, of 48 and 54 degrees: only the first may be climbed."""
@@ -37,8 +38,14 @@ if sys.argv[1:]==['try']:
             tread_(np.array(B,float),np.full((251,251),-200.),t); n,nc,c,y,k=read(t); at=lambda x:{int(k[i]) for i in range(n) if abs((c[i]%1000)*.5-250-x)<.3 and abs((c[i]//1000)*.5-250)<.3 and y[i]>-60}; return bool(at(-10.)&at(12.))
     tread_=tread; bar=lambda lo,hi:flight(.25,.26,[bx(0,-8.,(lo+hi)/2,0,.05,(hi-lo)/2,3)]); thin=[bar(1.75,2.25),bar(1.95,2.4),bar(0.,.45),bar(0.,1.1)]; print('a thin beam across the way with 1.75 m under it:',thin[0],'; with 1.95 m:',thin[1],'; a kerb of 0.45 m:',thin[2],'; a rail 1.1 m high:',thin[3])
     small,high,low=flight(.25,.26),flight(1.,.52),flight(1.,.48); print(f'a flight of steps 0.25 m deep and 0.26 m high: {small}; steps 1 m deep and 0.52 m high: {high}; 0.48 m high: {low}')
+    def cracked(gap,wall=False,drop=0.):
+        """two floors with a gap between them that lies right on the middle of a row of columns; a wall in it, or one floor lower"""
+        B=[bx(0,e*(5.+gap/2)+.25,-1-(drop if e>0 else 0),0,5,1,2) for e in (-1,1)]+([bx(0,.25,1.,0,.05,1.,3)] if wall else [])
+        with tempfile.TemporaryDirectory() as t:
+            tread_(np.array(B,float),np.full((251,251),-200.),t); n,nc,c,y,k=read(t); at=lambda x:{int(k[i]) for i in range(n) if abs((c[i]%1000)*.5-250-x)<.3 and abs((c[i]//1000)*.5-250)<.3 and y[i]>-60}; return bool(at(-5.)&at(5.))
+    crack=[cracked(.12),cracked(.2),cracked(.45),cracked(.12,True),cracked(.12,False,.45),cracked(.12,False,.8)]; os.environ['NOCRACK']='1'; crack.append(cracked(.12)); del os.environ['NOCRACK']; print('a crack of 0.12 m between two floors:',crack[0],'; 0.2 m:',crack[1],'; 0.45 m:',crack[2],'; 0.12 m with a wall in it:',crack[3],'; one floor 0.45 m lower:',crack[4],'; 0.8 m lower:',crack[5],'; 0.12 m as it was before 22 December:',crack[6])
     soft,hard=climb(48),climb(54); os.environ['SLOPE']='99'; loose=climb(54); os.environ['SLOPE']='0.839'; mild=climb(48); os.environ['SLOPE']='1.28'; laid=climb(54,True)
-    print(f'hillside of 48 degrees: {soft}; of 54: {hard}; 54 without the limit, as before: {loose}; 48 with a limit of 40: {mild}; 54 with a stair laid flush with the rock: {laid}'); ok_=small and low and not high and soft and loose and laid and not hard and not mild and thin==[False,True,True,False]
+    print(f'hillside of 48 degrees: {soft}; of 54: {hard}; 54 without the limit, as before: {loose}; 48 with a limit of 40: {mild}; 54 with a stair laid flush with the rock: {laid}'); ok_=small and low and not high and soft and loose and laid and not hard and not mild and thin==[False,True,True,False] and crack==[True,True,False,False,True,False,False]
     ok=ok_ and dry and ford and not (deep or edge or chest or a or b); print(f'dry bed 3 m down, with steps: {dry}; ford of 0.4 m: {ford}; 1.2 m deep: {chest}; 2.7 m deep: {deep}; the same, drawn 0.7 m short of its banks: {edge}; stands on the water itself: {a or b}','; as it should' if ok else '; WRONG'); sys.exit(not ok)
 P,F,W=load(); R=np.load(A+'/prims.npy',mmap_mode='r'); t=np.array(R[:,0]); near=np.array(R[:,15])!=22
 wet=water.mask(R); m=np.isin(t,(0,1))&near&~wet; Q=np.array(R[m],np.float32); B=np.zeros((len(Q),12),np.float32); B[:,0]=Q[:,0]; B[:,1:9]=Q[:,1:9]; i=Q[:,0]==1; B[i,9:12]=Q[i,16:19]

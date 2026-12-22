@@ -1508,7 +1508,7 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | the great arch | falls at just over 1.5 times all loads | bridges, d6a7da11 |
 | high bridge W | 97% on its shoe high.W.shoe1.-1, small | bridges, 796301fd |
 | | blocks, the Gauge as one solid block | |
-| arch to gauge, | halls on a span that bends: nothing falls | bridges; the new |
+| arch to gauge, | halls on a bending span: nothing falls | bridges; the new |
 | gauge E-102 | when it is cut every 3 m or finer, 96% and | arch to gauge |
 | | 94% used. In blocks of 5.6 to 6 m they fell | isn't on main |
 | | in 6 of 8 and 1 of 4 cuts, because one foot | yet: 992822e3 |

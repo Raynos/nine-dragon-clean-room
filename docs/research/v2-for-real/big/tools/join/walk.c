@@ -3,6 +3,8 @@
 // Water is never ground. What lies more than 0.5 m under a water surface, with nothing solid between, is no place to stand; up to 0.5 m he wades.
 // What is thinner than half a metre can lie between two columns, where neither sees it: a beam across a gate, a rail, a shop front. So every step
 // is looked at as well: anything between 0.5 m and 1.9 m over the higher of the two floors stops it. The steps it stops stand at the end of out.bin.
+// A crack of up to 0.2 m between two floors is stepped over, as in wide.c. A column's middle can lie right in such a crack and see no floor, and then a whole street is cut in two: so a floor's edge reaches CRACK
+// further, but only as something to stand on, never as something in the way, and only where the column has no floor of its own at that height.
 //   walk in.bin out.bin       see walk.py for both files
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,6 +16,7 @@ typedef struct { float t, x, y, z, hx, hy, hz, c, s, p0, p1, p2; } Box;       //
 typedef struct { float a, b; int n; } Iv;      // n: 1 a tread less than half a metre deep, 2 rock
 typedef struct { float y; int k, inner; } Wa;
 #define DEEP .5f
+#define CRACK .11f
 static int cmp(const void *p, const void *q) { float a = ((const Iv *)p)->a, b = ((const Iv *)q)->a; return a < b ? -1 : a > b; }
 int main(int n, char **v) {
   if (n < 3) return 2;
@@ -21,19 +24,21 @@ int main(int n, char **v) {
   Box *B = malloc(sizeof(Box) * (size_t)(nb + 1)); static float G[251][251]; if (fread(B, sizeof(Box), nb, f) != (size_t)nb || fread(G, 4, 251 * 251, f) != 251 * 251) return 2; fclose(f); (void)start;
   long *at = calloc(N * N + 1, sizeof(long)); Iv *I = 0; long *fill = 0; Iv *R = 0; long *rat = calloc(N * N + 1, sizeof(long)), *rfill = 0;      // I: solid stretches; R: rooms cut in rock
   long *wat = calloc(N * N + 1, sizeof(long)), *wfill = 0; Wa *WA = 0; double *wsum = calloc(nb + 1, 8); long *wn = calloc(nb + 1, 8), *wdeep = calloc(nb + 1, 8), drowned = 0;
+  long *nat = calloc(N * N + 1, sizeof(long)), *nfill = 0, cracks = 0; Iv *NE = 0;      // floors whose edge ends just short of the column's middle
   for (int pass = 0; pass < 2; pass++) {
     for (int k = 0; k < nb; k++) {
-      Box *b = B + k; int room = b->t == 7, water = b->t == 8; float more = water ? b->p0 : 0; b->hx += more, b->hz += more; float ex = fabsf(b->hx * b->c) + fabsf(b->hz * b->s), ez = fabsf(b->hx * b->s) + fabsf(b->hz * b->c); int i0 = (int)ceilf((b->x - ex + 250) / CELL - .5f), i1 = (int)floorf((b->x + ex + 250) / CELL - .5f), j0 = (int)ceilf((b->z - ez + 250) / CELL - .5f), j1 = (int)floorf((b->z + ez + 250) / CELL - .5f);
+      Box *b = B + k; int room = b->t == 7, water = b->t == 8; float more = water ? b->p0 : 0; b->hx += more, b->hz += more; float edge = b->t == 0 && fminf(b->hx, b->hz) >= .25f && !getenv("NOCRACK") ? CRACK : 0, wider = edge * (fabsf(b->c) + fabsf(b->s)), ex = fabsf(b->hx * b->c) + fabsf(b->hz * b->s) + wider, ez = fabsf(b->hx * b->s) + fabsf(b->hz * b->c) + wider; int i0 = (int)ceilf((b->x - ex + 250) / CELL - .5f), i1 = (int)floorf((b->x + ex + 250) / CELL - .5f), j0 = (int)ceilf((b->z - ez + 250) / CELL - .5f), j1 = (int)floorf((b->z + ez + 250) / CELL - .5f);
       if (i0 < 0) i0 = 0; if (j0 < 0) j0 = 0; if (i1 >= N) i1 = N - 1; if (j1 >= N) j1 = N - 1;
       for (int j = j0; j <= j1; j++) for (int i = i0; i <= i1; i++) {
-        float dx = (i + .5f) * CELL - 250 - b->x, dz = (j + .5f) * CELL - 250 - b->z, u = dx * b->c - dz * b->s, w = dx * b->s + dz * b->c; if (fabsf(u) > b->hx || fabsf(w) > b->hz) continue;
+        float dx = (i + .5f) * CELL - 250 - b->x, dz = (j + .5f) * CELL - 250 - b->z, u = dx * b->c - dz * b->s, w = dx * b->s + dz * b->c; if (fabsf(u) > b->hx || fabsf(w) > b->hz) { if (edge > 0 && fabsf(u) <= b->hx + edge && fabsf(w) <= b->hz + edge) { long c = (long)j * N + i; if (!pass) nat[c + 1]++; else NE[nfill[c]++] = (Iv){b->y - b->hy, b->y + b->hy, 0}; } continue; }
         float lo = b->y - b->hy, hi = b->y + b->hy; if (b->t == 1 && fabsf(u) < b->p0) { float q = u / b->p0; lo += b->p1 + b->p2 * sqrtf(fmaxf(0, 1 - q * q)); if (lo >= hi - .02f) continue; }
         long c = (long)j * N + i; if (water) { if (!pass) wat[c + 1]++; else WA[wfill[c]++] = (Wa){hi, k, fabsf(u) <= b->hx - more && fabsf(w) <= b->hz - more}; continue; }
         if (!pass) (room ? rat : at)[c + 1]++; else if (room) R[rfill[c]++] = (Iv){lo, hi}; else I[fill[c]++] = (Iv){lo, hi, fminf(b->hx, b->hz) < .25f};
       }
       b->hx -= more, b->hz -= more;
     }
-    if (!pass) { for (long c = 0; c < N * N; c++) wat[c + 1] += wat[c]; WA = malloc(sizeof(Wa) * (wat[N * N] + 1)); wfill = malloc(sizeof(long) * N * N); memcpy(wfill, wat, sizeof(long) * N * N); for (long c = 0; c < N * N; c++) at[c + 1] += at[c], rat[c + 1] += rat[c]; I = malloc(sizeof(Iv) * (at[N * N] + 1)); fill = malloc(sizeof(long) * N * N); memcpy(fill, at, sizeof(long) * N * N); R = malloc(sizeof(Iv) * (rat[N * N] + 1)); rfill = malloc(sizeof(long) * N * N); memcpy(rfill, rat, sizeof(long) * N * N); }
+    if (!pass) { for (long c = 0; c < N * N; c++) nat[c + 1] += nat[c]; NE = malloc(sizeof(Iv) * (nat[N * N] + 1)); nfill = malloc(sizeof(long) * N * N); memcpy(nfill, nat, sizeof(long) * N * N);
+      for (long c = 0; c < N * N; c++) wat[c + 1] += wat[c]; WA = malloc(sizeof(Wa) * (wat[N * N] + 1)); wfill = malloc(sizeof(long) * N * N); memcpy(wfill, wat, sizeof(long) * N * N); for (long c = 0; c < N * N; c++) at[c + 1] += at[c], rat[c + 1] += rat[c]; I = malloc(sizeof(Iv) * (at[N * N] + 1)); fill = malloc(sizeof(long) * N * N); memcpy(fill, at, sizeof(long) * N * N); R = malloc(sizeof(Iv) * (rat[N * N] + 1)); rfill = malloc(sizeof(long) * N * N); memcpy(rfill, rat, sizeof(long) * N * N); }
   }
   long cap = 1 << 24, nn = 0; float *Y = malloc(4 * cap), *Air = malloc(4 * cap), *Wet = malloc(4 * cap); char *Nar = malloc(cap); int *col = malloc(4 * cap); long *first = malloc(sizeof(long) * (N * N + 1)); Iv *T = malloc(sizeof(Iv) * 400000);
   for (long c = 0; c < N * N; c++) {
@@ -46,6 +51,12 @@ int main(int n, char **v) {
       float under = -1e9f; if (k == m || T[k].a > top) for (long w = wat[c]; w < wat[c + 1]; w++) if (WA[w].y > top && (k == m || WA[w].y <= T[k].a)) { float d = WA[w].y - top; if (WA[w].inner) wn[WA[w].k]++, wsum[WA[w].k] += d, wdeep[WA[w].k] += d > DEEP; if (d > DEEP && WA[w].y > under) under = WA[w].y; }
       if (k == m || T[k].a > top + up) { if (nn < cap && !(steep && fabsf(top - g) < .03f && built < top - .1f)) { Wet[nn] = under; Air[nn] = k == m ? 1e9f : T[k].a; Y[nn] = top; Nar[nn] = narrow == 1; col[nn++] = (int)c; } if (k == m) break; }
       if (T[k].n != 2 && T[k].b > built) built = T[k].b; if (T[k].b > top) top = T[k].b, narrow = T[k].n;
+    }
+    for (long e = nat[c]; e < nat[c + 1]; e++) {
+      float y = NE[e].b, air = 1e9f; int no = 0; for (long k = 0; k < m && !no; k++) { no = T[k].a < y + up && T[k].b > y - .5f; if (T[k].a >= y && T[k].a < air) air = T[k].a; }
+      for (long k = first[c]; k < nn && !no; k++) no = fabsf(Y[k] - y) < .5f;
+      for (long w = wat[c]; w < wat[c + 1] && !no; w++) no = WA[w].y > y + DEEP && WA[w].y <= air;
+      if (!no && nn < cap) { Wet[nn] = -1e9f; Air[nn] = air; Y[nn] = y; Nar[nn] = 0; col[nn++] = (int)c; cracks++; }
     }
   }
   long *et = calloc(2 * N * N + 1, sizeof(long)), *ef = 0; Iv *E = 0;      // thin things between one column and the next, along x (2c) and along z (2c+1)
@@ -80,6 +91,6 @@ int main(int n, char **v) {
     nc++;
   }
   for (int k = 0; k < nb; k++) if (B[k].t == 8) printf("water %d %ld %.2f %ld\n", k, wn[k], wn[k] ? wsum[k] / wn[k] : 0, wdeep[k]);
-  printf("%ld places lie under water, no ground\n", drowned);
+  printf("%ld places lie under water, no ground\n%ld places stand on a crack or an edge of up to 0.1 m\n", drowned, cracks);
   f = fopen(v[2], "wb"); int h[2] = {(int)nn, nc}; fwrite(h, 4, 2, f); fwrite(col, 4, nn, f); fwrite(Y, 4, nn, f); fwrite(comp, 4, nn, f); fwrite(Nar, 1, nn, f); h[0] = (int)bans; fwrite(h, 4, 1, f); fwrite(ban, 8, bans, f); fclose(f); printf("%ld steps are stopped by something thin between two places\n", bans); printf("%ld places to stand, %d separate pieces of ground\n", nn, nc); return 0;
 }
