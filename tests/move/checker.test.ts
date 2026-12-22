@@ -51,10 +51,11 @@ describe('the umbrella on a wall', () => {
   });
 });
 
-it('240 deaths, wherever he runs: he stands again within 10 m of where he left the ground', () => {
-  const rng = new Rng(3), r = (a: number, b: number) => rng.range(a, b), far: string[] = []; let n = 0;
-  for (let k = 0; k < 250; k++) {
-    const d = yard.drops[k % 3], at = [{ x: r(50, 115), y: d.height + 0.05, z: d.edge - r(1, 9) }, { x: 13.6, y: 45.05, z: -6 }, { x: r(-8, 8), y: 100.05, z: r(-8, 8) }, { x: -13.8, y: 74.45, z: 9 }][k % 4];
+it.each([3, 17])('240 deaths, wherever he runs (%i): he stands again within 10 m of where he left the ground, and does not fall from there by himself', (seed) => {
+  const rng = new Rng(seed), r = (a: number, b: number) => rng.range(a, b), far: string[] = [], slipped: string[] = []; let n = 0;
+  const starts = yard.route.slice(1).map((q) => ({ x: q.x, y: q.y + 0.05, z: q.z }));
+  for (let k = 0; k < 330; k++) {
+    const d = yard.drops[k % 3], at = [{ x: r(50, 115), y: d.height + 0.05, z: d.edge - r(1, 9) }, { x: 13.6, y: 45.05, z: -6 }, { x: r(-8, 8), y: 100.05, z: r(-8, 8) }, { x: -13.8, y: 74.45, z: 9 }, starts[k % starts.length]][k % 5];
     const h = new Hands(place, at, catches, 0), back = new Back(h.hero, () => ({ at: yard.geo.spawn, facing: 0 })); h.hero.umbrella = false;
     let a = r(0, 6.3), left = { ...h.hero.pos }, was = ''; const tale: string[] = [];
     for (let i = 0; i < 60 * 40 && !h.hero.dead; i++) {
@@ -63,11 +64,13 @@ it('240 deaths, wherever he runs: he stands again within 10 m of where he left t
       const now = `${h.hero.st}${h.hero.grounded ? '' : ' in the air'}`; if (now !== was) { was = now; tale.push(`${now} ${h.hero.pos.y.toFixed(0)}`); }
       if (h.hero.grounded && (h.hero.st === 'move' || h.hero.st === 'dodge')) left = { ...h.hero.pos };
     }
-    if (h.hero.dead) { n++; for (let i = 0; i < 300 && h.hero.dead; i++) back.tick(M.tick); const p = h.hero.pos, m = Math.hypot(p.x - left.x, p.y - left.y, p.z - left.z); if (m >= N.backWithin) far.push(`${m.toFixed(0)} m, left at ${left.x.toFixed(1)} ${left.y.toFixed(1)} ${left.z.toFixed(1)}: ${tale.slice(-9).join(', ')}`); }
+    if (h.hero.dead) { n++; for (let i = 0; i < 300 && h.hero.dead; i++) back.tick(M.tick); const p = h.hero.pos, m = Math.hypot(p.x - left.x, p.y - left.y, p.z - left.z); if (m >= N.backWithin) far.push(`${m.toFixed(0)} m, left at ${left.x.toFixed(1)} ${left.y.toFixed(1)} ${left.z.toFixed(1)}: ${tale.slice(-9).join(', ')}`);
+      // he lets everything go, and is still there a second later
+      h.pad.push(0, 0); const y = p.y; for (let i = 0; i < 60; i++) { h.tick(); back.tick(M.tick); } if (Math.abs(h.hero.pos.y - y) > 0.5 || !h.hero.grounded) slipped.push(`${y.toFixed(1)} to ${h.hero.pos.y.toFixed(1)}`); }
     h.remove();
   }
-  if (process.env.SAY) console.log('deaths', n, 'too far', JSON.stringify(far));
-  expect(n).toBeGreaterThan(200); expect(far).toEqual([]);
+  if (process.env.SAY) console.log('deaths', n, 'too far', JSON.stringify(far), 'slipped', JSON.stringify(slipped));
+  expect(n).toBeGreaterThan(200); expect(far).toEqual([]); expect(slipped).toEqual([]);
 }, 400000);
 
 it('while a ledge is marked a press takes it, however late; and wherever the fall is long enough a mark stands 0.7 s before its last moment', () => {
@@ -122,8 +125,9 @@ it.each([60, 120, 250])('W held off the %i m roof: the camera looks down and nev
   expect(h.hero.dead).toBe(true); expect(turned).toBeLessThan(0.01); expect(Math.abs(h.hero.pos.x - d.x.bare)).toBeLessThan(0.5); expect(down).toBeLessThan(-0.7); h.remove();
 });
 
-it('off the end of the ground, with nothing under him, he dies and is put back', () => {
-  const h = new Hands(place, { x: 0, y: 40, z: 5000 }, catches), back = new Back(h.hero, () => ({ at: yard.geo.spawn, facing: 0 })); h.hero.umbrella = false;
+it('200 m down over ground that has not come in yet he lives; off the end of the world he dies and is put back', () => {
+  const f = new Hands(place, { x: 0, y: 240, z: 5000 }, catches); f.hero.umbrella = false; f.run(12, () => f.hero.pos.y < 0); expect(f.hero.drop).toBeGreaterThan(200); expect(f.hero.dead).toBe(false); f.remove();
+  const h = new Hands(place, { x: 0, y: -200, z: 5000 }, catches), back = new Back(h.hero, () => ({ at: yard.geo.spawn, facing: 0 })); h.hero.umbrella = false;
   for (let i = 0; i < 60 * 10 && !back.took; i++) { h.tick(); back.tick(M.tick); }
   expect(back.deaths).toBe(1); expect(h.hero.dead).toBe(false); expect(h.hero.pos.y).toBeGreaterThan(-1); h.remove();
 });

@@ -28,3 +28,11 @@ it('and says no, and stays where he is: too far off, in the air, or with no room
   const q = await make([box(0, 19, 2.6, 2, 2, 1)]), shut = new Hands(q, { x: 0, y: 20.02, z: 1.5 }, { holds: [face] }, 0); shut.run(0.2);
   expect(shut.hero.climbDown(face)).toBe(false); shut.remove();
 });
+
+it('a lip too low to hang from, with no room on it, he leaves alone; with room he goes over it. His feet never go through the floor', async () => {
+  for (const [high, wall] of [[0.7, true], [1.2, true], [1.6, true], [1.2, false], [1.6, false]] as const) {
+    const place = await yard([floor(0), box(0, high / 2, 1.5, 3, high / 2, wall ? 0.2 : 2), ...(wall ? [box(0, 2, 2.2, 3, 2, 0.5)] : [])]), h = new Hands(place, { x: 0, y: 0.03, z: wall ? 0.3 : -1.5 });
+    let low = 9, top = 0; h.stick(0, 1); h.pad.tap('jump'); h.run(2, () => { low = Math.min(low, h.hero.pos.y); if (h.hero.grounded) top = Math.max(top, h.hero.pos.y); return false; });
+    expect(low, `${high} m high${wall ? ', a wall behind' : ''}`).toBeGreaterThan(-0.05); if (!wall) expect(top).toBeGreaterThan(high - 0.05); h.remove();
+  }
+});

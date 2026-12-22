@@ -201,8 +201,8 @@ export class Climber extends Mover {
     this.fall.at(p.y);
     if (st === 'vault' || st === 'zip') { this.ending = null; this.last = null; return; }
     this.ending = this.catches.foresee(p, this.vel, this.drop);
-    // (off the end of the world: nothing under him, however far down)
-    if (!this.ending && this.drop > N.fallLost) return this.die(this.drop);
+    // (off the end of the world. By his height, and not by finding nothing under him: a city's ground comes in as he nears it)
+    if (p.y < N.worldEnd) return this.die(this.drop);
     const e = this.ending, deadly = !e || e.what === 'dead', h = e ? p.y - e.at.y : Infinity;
     if (!this.last && !this.lastUsed && deadly && e && h <= N.lastHeight && this.vel.y < 0 && this.drop + h > N.fallDeadly && st !== 'glide') {
       this.lastUsed = true;
@@ -328,7 +328,7 @@ export class Climber extends Mover {
       const s = Math.hypot(v.x, v.z), by = wl > 0.1 ? [wx, wz] : s > 1 ? [v.x / s, v.z / s] : null;
       if (!by) return false;
       const lip = findLip(this.place.phys, this.pos, by[0], by[1], N.handLow, N.handReach, N.handOut);
-      if (!lip || (wl > 0.1 && wx * lip.nx + wz * lip.nz > -0.3)) return false;
+      if (!lip || this.tooLow(lip) || (wl > 0.1 && wx * lip.nx + wz * lip.nz > -0.3)) return false;
       this.catchLip(lip, false);
       return true;
     }
@@ -403,7 +403,7 @@ export class Climber extends Mover {
     let best: Lip | null = null, least = Infinity;
     for (const [x, z] of ROUND) {
       const lip = findLip(this.place.phys, p, x, z, N.handLow, N.handReach + fallen, out);
-      if (!lip) continue;
+      if (!lip || this.tooLow(lip)) continue;
       const d = Math.hypot(lip.x - p.x, lip.z - p.z);
       if (d < least) { least = d; best = lip; }
     }
@@ -422,10 +422,13 @@ export class Climber extends Mover {
     this.setVel(0, 0, 0);
     this.tell({ type: 'catch', wrench });
     this.rested(this.pos.y);
-    if (!wrench && lip.stand && lip.y - this.pos.y < N.hangBelow) return this.goOver(N.clamberTime);
+    if (lip.stand && ((!wrench && lip.y - this.pos.y < N.hangBelow) || this.floorUnder(lip))) return this.goOver(wrench ? N.mantleTime : N.clamberTime);
     this.ease = { ...this.pos };
     this.enter('hang');
   }
+  /** a floor where his legs would hang: he goes over such a lip at once, or, with no room on it, leaves it alone */
+  private floorUnder(lip: Lip): boolean { const at = this.hangAt(lip), f = this.place.phys.cast(at.x, lip.y - 0.3, at.z, 0, -1, 0, N.hangDrop - 0.35); return !!f && f.t > 1e-3 && f.ny > 0.7; }
+  private tooLow(lip: Lip): boolean { return !lip.stand && this.floorUnder(lip); }
   /** where he passes a lip that his hands go to: far enough out that his feet do not touch its rim */
   private passAt(lip: Lip): Vec { const at = this.hangAt(lip); return { x: at.x + lip.nx * N.ledgePass, y: at.y, z: at.z + lip.nz * N.ledgePass }; }
   private hangAt(lip: Lip): Vec { return { x: lip.x + lip.nx * OFF_WALL, y: lip.y - N.hangDrop, z: lip.z + lip.nz * OFF_WALL }; }
@@ -581,7 +584,7 @@ export class Climber extends Mover {
     // hands first: the top of the wall ends a run up it
     if (this.noHands <= 0 && wl > 0.1) {
       const lip = findLip(this.place.phys, this.pos, r.up ? -r.nx : wx, r.up ? -r.nz : wz, N.handLow, r.up ? N.handReach : N.hangBelow, N.handOut);
-      if (lip && (r.up || r.t > 0.15)) return this.catchLip(lip, false);
+      if (lip && !this.tooLow(lip) && (r.up || r.t > 0.15)) return this.catchLip(lip, false);
     }
     if (!at || away > 0.45 || wl < 0.2) return this.endWall(r, !at);
     if (r.up) {

@@ -4,6 +4,7 @@ import type { Vec } from '../core/hook';
 import { findOpenGround, isOpenGround, onPlatform } from '../core/safe-ground';
 import { M } from '../metrics';
 import type { Climber } from './climber';
+import { fits } from './feel-walls';
 import { N } from './numbers';
 
 interface Spot { at: Vec; facing: number; /** metres of floor all round him before a deadly edge */ room: number }
@@ -78,11 +79,28 @@ export class Back {
     const near = this.spots.filter((s) => away(s) < N.backWithin - 0.5);
     for (const room of [...ROOMS, 0]) { const s = near.filter((o) => o.room >= room).at(-1); if (s) return s; }
     // none was good enough there: whatever open ground is nearest to it, before any place further off
-    const at = this.left.at, phys = this.hero.place.phys, open = findOpenGround(phys, at.x, at.y, at.z, N.backWithin - 0.5, 0, at);
-    if (open && Math.hypot(open.x - at.x, open.y - at.y, open.z - at.z) < N.backWithin - 0.5 && !onPlatform(phys, open.x, open.y, open.z)) return { at: open, facing: this.hero.facing };
+    const at = this.left.at, phys = this.hero.place.phys;
+    // (it looks only a step or two down by itself: a rim may have its floor a storey lower)
+    for (const lower of [0, 2.5, 5, 7.5]) {
+      const open = findOpenGround(phys, at.x, at.y - lower, at.z, N.backWithin - 0.5, 0, at);
+      if (open && Math.hypot(open.x - at.x, open.y - at.y, open.z - at.z) < N.backWithin - 0.5 && !onPlatform(phys, open.x, open.y, open.z)) return { at: open, facing: this.hero.facing };
+    }
     const up = this.pulled;
     if (up && Math.hypot(up.x - at.x, up.y - at.y, up.z - at.z) < N.backWithin - 0.5) return { at: up, facing: this.hero.facing };
+    const foot = this.footing(at);
+    if (foot) return { at: foot, facing: this.hero.facing };
     return this.spots.at(-1) ?? this.start();
+  }
+  /** The nearest place round `at`, where he stood a moment before, with floor under both his feet and room for him: a rim or a
+   *  ledge that is too narrow for open ground. Not where only the middle of him has floor, or he would slip and die again */
+  private footing(at: Vec): Vec | null {
+    const phys = this.hero.place.phys, floor = (x: number, z: number): number | null => { const f = phys.cast(x, at.y + 0.4, z, 0, -1, 0, 0.9); return f && f.t > 1e-3 && f.ny > 0.8 ? at.y + 0.4 - f.t : null; };
+    for (let r = 0; r <= 3; r += 0.25) for (const [x, z] of r ? WAYS : WAYS.slice(0, 1)) {
+      const to = { x: at.x + x * r, z: at.z + z * r }, y = floor(to.x, to.z);
+      if (y === null || !fits(phys, to.x, y + 0.03, to.z) || onPlatform(phys, to.x, y, to.z)) continue;
+      if (WAYS.every(([a, b]) => floor(to.x + a * 0.3, to.z + b * 0.3) !== null)) return { x: to.x, y, z: to.z };
+    }
+    return null;
   }
   private back(): void {
     const h = this.hero, to = this.aboard?.() ?? this.choose();

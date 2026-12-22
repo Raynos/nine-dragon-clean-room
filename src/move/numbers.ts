@@ -98,7 +98,7 @@ export const MOVES = {
   // ---- death, and back
   blackTime: start(0.9, 's', 'the picture is black'),
   fadeTime: start(0.5, 's', 'and comes back; he has his legs again as it starts'),
-  fallLost: start(120, 'm', 'fallen so far with nothing at all under him: he is off the end of the world'),
+  worldEnd: start(-300, 'm', 'lower than anything is built: whoever falls past it is off the end of the world'),
   backWithin: start(10, 'm', 'plan: of where he left the ground'),
   backHealth: start(0.5, 'x', 'plan: at least this'),
   backCalm: start(2, 's', 'plan: foes hold off'),

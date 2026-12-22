@@ -5,7 +5,7 @@ import type { SpringCamera } from '../actors/camera';
 import { angDiff, clamp, damp, lerp } from '../core/rng';
 import { M } from '../metrics';
 import type { Climber } from './climber';
-import { freeWay } from './feel-walls';
+import { findLip, freeWay } from './feel-walls';
 import { N } from './numbers';
 
 const RAD = Math.PI / 180;
@@ -15,6 +15,9 @@ const RIM = 0.7;
 const WALL = { idle: 0.8, side: 0.5, up: 0.16, turn: 1.8 } as const;
 /** caught out of a fall with the ledge between him and the lens: it looks straight down past the ledge (degrees), from so much higher (m), till he lets the stick go; then it comes round this fast (1/s) */
 const SAVED = { down: 76, rise: 3, turn: 5, least: 0.3, low: 0.15 } as const;
+/** he hangs where he was caught: the lens goes this much further back, to show what he can do. It looks (rad) down on a lip he can
+ *  stand on; up, if there is one more in reach when his leap and the jump after it have lifted him so far (m); or else aside, along the wall and down it, where he must drop */
+const HANG = { boom: 1.75, over: -0.24, next: 0.42, down: -0.62, aside: 1.1, leap: [2, 3.6, 5.2], turn: 2.6 } as const;
 /** the lens nearer than this (m), for so long (s): it looks round, this far (rad), this fast (rad/s) */
 const ROOM = { least: 2.2, after: 0.12, still: 0.6, turns: [0.5, 1, 1.5, 2, 2.6], speed: 3 } as const;
 /** in the air it never goes round. Near a wall it looks further down (rad), as little as gives it this much room (m) where he will be in so long (s), and asks again this often (s) */
@@ -31,6 +34,9 @@ export class FallCam {
   private hasty = false;
   /** his hands caught him, and the lens is still on the wall's side of him */
   private saved = false;
+  /** and he still hangs where he was caught */
+  private hangs = false;
+  private nextUp = false; private nextT = 0;
   constructor(readonly hero: Climber, readonly cam: SpringCamera) {}
 
   /** The stick, as the camera's own update is to hear of it: in a fall it is told he steers, or, with his hands off, it would go
@@ -84,11 +90,18 @@ export class FallCam {
   private onWall(dt: number): void {
     const { hero: h, cam } = this;
     // (not while the stick is held along a lip: turning the picture would turn his way)
-    if (h.st !== 'hang') this.saved = false; else if (this.k > 0.3 || this.saved) this.saved = Math.cos(angDiff(cam.yaw, h.facing + Math.PI)) < SAVED.least;
-    if ((h.st !== 'climb' && h.st !== 'hang') || (!this.saved && cam.handsOff < WALL.idle) || cam.handsOff < N.camYield || (h.st === 'hang' && Math.hypot(h.push.x, h.push.z) > 0.1)) return;
-    const behind = h.facing + Math.PI, off = angDiff(behind, cam.yaw), to = behind + (off < 0 ? -1 : 1) * WALL.side;
+    if (h.st !== 'hang') this.saved = this.hangs = false; else if (this.k > 0.3 || this.saved) { this.hangs = true; this.saved = Math.cos(angDiff(cam.yaw, h.facing + Math.PI)) < SAVED.least; }
+    if ((h.st !== 'climb' && h.st !== 'hang') || (!this.hangs && cam.handsOff < WALL.idle) || cam.handsOff < N.camYield || (h.st === 'hang' && Math.hypot(h.push.x, h.push.z) > 0.1)) return;
+    const behind = h.facing + Math.PI, off = angDiff(behind, cam.yaw), drop = this.hangs && !h.lip?.stand && !this.leads(dt), to = behind + (off < 0 ? -1 : 1) * (drop ? HANG.aside : WALL.side);
     cam.ease(angDiff(cam.yaw, to) * (1 - Math.exp(-(this.saved ? SAVED.turn : WALL.turn) * dt)));
-    if (!this.saved) cam.pitch = damp(cam.pitch, WALL.up, 1.6, dt);
+    if (!this.saved) cam.pitch = damp(cam.pitch, !this.hangs ? WALL.up : h.lip?.stand ? HANG.over : drop ? HANG.down : HANG.next, this.hangs ? HANG.turn : 1.6, dt);
+  }
+
+  /** is there another lip over the one he hangs from, that a leap could reach? */
+  private leads(dt: number): boolean {
+    const h = this.hero, l = h.lip;
+    if (l && (this.nextT -= dt) <= 0) { this.nextT = 0.3; this.nextUp = HANG.leap.some((up) => findLip(h.place.phys, { x: h.pos.x, y: h.pos.y + up, z: h.pos.z }, -l.nx, -l.nz, N.handLow, N.handReach, N.handOut) !== null); }
+    return this.nextUp;
   }
 
   /** Once a drawn frame, after the camera's own update: the lens stays over the water he is in. Under it the water is not to be
@@ -134,7 +147,7 @@ export class FallCam {
     } else if (!why && this.k > 0) { if (!held) cam.shot.tilt = damp(cam.shot.tilt, h.st === 'hang' ? this.atHim() : 0, 7, dt); } else if (!why) cam.shot.tilt = damp(cam.shot.tilt, 0, 9, dt);
     const out = why === 'edge' || (!why && this.k < 0.4) ? 0 : s;
     // (its own boom is a good quarter longer already when it looks down)
-    cam.shot.boom = damp(cam.shot.boom, lerp(1, N.camBoom / (M.boomWide * 1.25), out), 8, dt);
+    cam.shot.boom = damp(cam.shot.boom, this.hangs && !this.saved ? HANG.boom : lerp(1, N.camBoom / (M.boomWide * 1.25), out), this.hangs ? 4 : 8, dt);
     cam.shot.rise = damp(cam.shot.rise, why === 'edge' ? 0.5 : this.saved ? SAVED.rise : more * STEEP.rise, 6, dt);
     cam.speedFov = damp(cam.speedFov, N.camWider * out, 6, dt);
   }
