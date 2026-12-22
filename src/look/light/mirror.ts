@@ -39,8 +39,9 @@ export class Mirror {
   readonly read = (rough: N, slope: N, near = 0.07): N => {
     // rough stone drags the picture out up and down; standing water keeps it sharp
     // (never past the horizon: there the mirror holds nothing but sky, and a white sheet would lie on the far floor)
-    const { node } = this, v: N = normalize(cameraPosition.sub(positionWorld)), room: N = clamp(v.y, 0.002, 1).mul(0.5), lod: N = clamp(rough.sub(0.05).mul(8.5), 0, 5).min(log2(room.mul(420).max(1))), at: N = node.uvNode.add(clamp(slope.mul(vec2(0.035, 0.09)), room.mul(-0.7), room.mul(0.7))), long: N = rough.mul(0.12).min(room.mul(0.7));
-    const sum: N = node.sample(at).level(lod).rgb.mul(0.4).add(node.sample(at.add(vec2(0, long))).level(lod.add(0.6)).rgb.mul(0.3)).add(node.sample(at.sub(vec2(0, long))).level(lod.add(0.6)).rgb.mul(0.3));
+    const { node } = this, v: N = normalize(cameraPosition.sub(positionWorld)), room: N = clamp(v.y, 0.002, 1).mul(0.5), lod: N = clamp(rough.sub(0.05).mul(8.5), 0, 5).min(log2(room.mul(420).max(1))), at: N = node.uvNode.add(clamp(slope.mul(vec2(0.035, 0.09)), room.mul(-0.7), room.mul(0.7))), long: N = rough.sub(0.05).max(0).mul(0.42).min(room.mul(0.7));
+    // (nine places along the drag: with three, a sign stood there three times, a small picture of itself, where wet stone shows one long streak)
+    let sum: N = vec3(0), all = 0; for (let i = -4; i <= 4; i++) { const w = 1 - Math.abs(i) / 5.5; sum = sum.add(node.sample(at.add(vec2(0, long.mul(i / 4)))).level(lod.add(0.4)).rgb.mul(w)); all += w; } sum = sum.div(all);
     const f: N = float(1).sub(clamp(v.y, 0, 1)), g: N = f.mul(f);
     // how far off the mirrored thing is, nobody knows: a flat look goes far down the street, a steep one ends at a bridge
     const air: N = this.veil ? this.veil(positionWorld, vec3(v.x.negate(), v.y, v.z.negate()), float(9).div(max(v.y, 0.09))) : null, seen: N = air ? sum.clamp(0, 16).mul(air.a).add(air.rgb) : sum.clamp(0, 16);

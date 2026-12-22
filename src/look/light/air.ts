@@ -10,6 +10,7 @@ import * as THREE from 'three/webgpu';
 import { vertexStage as stage } from 'three/tsl';
 import { float, max, mix, positionWorld, smoothstep, uniform } from '../tsl';
 import { DAYLIGHT } from './hours';
+import { Hands, USED, handLamps } from './hands';
 import type { Turned } from './boxes';
 import { Haze } from './haze';
 import { HourLight } from './hour-light';
@@ -27,6 +28,8 @@ type P3 = readonly [number, number, number];
 export type AirPart = 'grid' | 'near' | 'haze' | 'sun' | 'rain' | 'mirror';
 export interface AirOpts {
   solids: readonly Turned[]; lamps: readonly Source[]; districts?: readonly District[]; clock?: number; weather?: keyof typeof WEATHER; phone?: boolean; without?: ReadonlySet<string>;
+  /** where people light a lamp when the street loses its power, at most 16 */
+  hands?: readonly P3[];
   /** the height of the wet floor to mirror for an eye at this height, or null */
   floor?: (eye: number) => number | null;
 }
@@ -38,9 +41,10 @@ export class CityAir {
   private readonly wet = uniform(1); private readonly floor: (eye: number) => number | null;
 
   constructor(renderer: THREE.WebGPURenderer, scene: THREE.Scene, o: AirOpts) {
-    const has = (p: AirPart): boolean => !o.without?.has(p), { phone = false } = o, light = (this.light = new CityLight(renderer, o.solids, o.lamps, { phone, parts: { grid: has('grid'), near: has('near') } }));
+    const has = (p: AirPart): boolean => !o.without?.has(p), { phone = false } = o, light = (this.light = new CityLight(renderer, o.solids, [...o.lamps, ...handLamps(o.hands ?? [])], { phone, parts: { grid: has('grid'), near: has('near') } }));
     scene.add(light); this.floor = o.floor ?? (() => 0);
     this.power = new Power(renderer, o.districts ?? []); light.power = this.power.now;
+    this.hands = o.hands?.length ? new Hands(scene, o.hands) : null;
     this.haze = has('haze') ? new Haze(light.grids, { power: (p) => this.power.at(p) }) : null;
     this.hours = new HourLight(scene, light, this.haze, has('sun') && !phone ? 2048 : 0);
     this.mirror = has('mirror') && !phone ? new Mirror(scene) : null; const { mirror, haze } = this;
@@ -52,7 +56,7 @@ export class CityAir {
   weather(): { wet: N; power: N; cut: N; home: N } { const wet: N = this.wet; return { wet: this.rain ? wet.mul(mix(0.34, 1, this.rain.wets(positionWorld))) : wet, power: this.power.at(positionWorld).mul(this.burns(positionWorld)), cut: this.power.at(positionWorld), home: this.hours.home }; }
   /** TSL: the lamps' own rule (hours.ts `burning`) for what glows: windows and signs go out where the day is bright. Read in the wide grid, once a corner. */
   private burns(p: N): N { const { light } = this, day: N = max(light.grids.coarse.at('bounce', p).a, 0).mul(light.day); return vertexStage(float(1).sub(smoothstep(DAYLIGHT[0], DAYLIGHT[1], day))); }
-  private hold: ((much: number) => void) | null = null; private held = 0; private seen = false;
+  private hold: ((much: number) => void) | null = null; private held = 0; private seen = false; private readonly hands: Hands | null; /** seconds without power where he stands */ private black = 0; private used = 0;
   /** After darkPicture: the hour leans its lens, and rain writes no slopes or speeds. */
   /** `film`: the picture's film leans to the day's where the sky stands open; leave it out if the place has set a film of its own. */
   dress(dark: { tone: Record<string, N>; clear(m: THREE.Material): void; hold?(much: number): void }, film = false): void {
@@ -65,6 +69,11 @@ export class CityAir {
     const { light, haze, hours, power, storm, rain, mirror } = this, eye = camera.position;
     power.tick(dt); if (power.changed && !power.busy) { power.changed = false; light.again(); }
     if (this.ready || this.held > 0) { const now = held(this.held, power.busy, power.here(eye), dt); if (now !== this.held) this.hold?.(this.held = now); }
+    // the eye gets used to a dark street once the last sign has gone: walls and edges come up again, blue-grey, and people light lamps
+    // (not asked: whether the grids are ready. They are made again and again while lamps go on, and each time he would start from black)
+    this.black = power.here(eye) >= 0.5 ? 0 : power.busy ? this.black : this.black + dt; const used = this.black > 0 ? Math.min(1, this.black / USED) : Math.max(0, this.used - dt);
+    if (used !== this.used) { this.used = used; hours.used(used); (light.lift.value as THREE.Vector2).y = used * 1.1; }
+    if (this.hands?.tick(this.black, dt, power.now)) light.again();
     storm.tick(dt); this.wet.value = storm.wet; hours.strike(storm.flash);
     if (rain) { const [x, z] = leanOf(storm.now); rain.hard.value = storm.now.rain; (rain.lean.value as THREE.Vector2).set(x, z); (rain.sky.value as THREE.Color).copy(light.sky.value as THREE.Color); rain.follow(eye, dt); }
     if (mirror) { mirror.time.value += dt; mirror.rain.value = storm.now.rain; const y = this.floor(eye.y); if (y !== mirror.height) mirror.lay(y); }

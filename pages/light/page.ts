@@ -26,7 +26,7 @@ async function open(): Promise<void> {
   await renderer.init();
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .08, 600), t0 = performance.now(), ground = ({ lane: laneGround, gorge: gorgeGround } as Record<string, typeof cutGround>)[ask.get('place') ?? '']?.() ?? cutGround(), { shape, spots } = ground, now = weather();
   const [scans, dirt, rooms, atlas] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id), phone), dirtPictures(), roomPictures(), boardAtlas(shape.boards)]);
-  const air = new CityAir(renderer, scene, { solids: ground.solids, lamps: ground.sources, districts: ground.districts, clock: Number(ask.get('hour') ?? 17.6), weather: (ask.get('weather') ?? 'rain') as 'rain', phone, without, floor: (y) => ground.wetAt(y) });
+  const air = new CityAir(renderer, scene, { solids: ground.solids, lamps: ground.sources, districts: ground.districts, hands: ground.hands, clock: Number(ask.get('hour') ?? 17.6), weather: (ask.get('weather') ?? 'rain') as 'rain', phone, without, floor: (y) => ground.wetAt(y) });
   const { light, haze, hours, power, storm, rain, mirror } = air; light.near.sudden = light.grids.fine.leaps = ask.has('broken');
   Object.assign(now, air.weather());
   const add = (g: THREE.BufferGeometry, m: THREE.Material, shade = false): THREE.Mesh => { const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; mesh.castShadow = mesh.receiveShadow = shade; scene.add(mesh); return mesh; };

@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { Baker, type Block } from '../../../src/look/light/bake';
 import { Boxes, upright } from '../../../src/look/light/boxes';
-import { burning, filmAt, hourAt, lift, sunOf, type Hour } from '../../../src/look/light/hours';
+import { burning, filmAt, shadeAt, hourAt, lift, sunOf, type Hour } from '../../../src/look/light/hours';
 import { WEATHER, under } from '../../../src/look/light/storm';
 
 const COARSE: Block = { cell: 5.4, nx: 40, ny: 24, nz: 40 }, FINE: Block = { cell: 1.5, nx: 40, ny: 24, nz: 40 };
@@ -31,7 +31,9 @@ describe('the film', () => {
   it('is the day\'s in an open street, and stays the deep\'s under a wide roof, at night and in the rain', () => {
     const open = (boxes: typeof street): number => { const b = new Baker(COARSE, new Boxes(upright(boxes)), new Map()); b.bake([-20, -4, -20], new Float32Array(0), new Float32Array(256).fill(1), sunOf(hourAt(12.5))); return b.airy()[(20 * COARSE.ny + 4) * COARSE.nx + 20] / 255; };
     const sunny = open(street), roofed = open([...street, { x: 0, y: 17, z: 0, hx: 90, hy: 1, hz: 90 }]), noon = hourAt(12.5);
-    expect(filmAt(noon, sunny)).toBeGreaterThan(0.75); expect(filmAt(noon, roofed)).toBe(0); expect(filmAt(hourAt(22), sunny)).toBe(0); expect(filmAt(under(noon, WEATHER.rain), sunny)).toBe(0);
+    expect(filmAt(noon, sunny)).toBeGreaterThan(0.75); expect(filmAt(noon, roofed)).toBe(0); expect(filmAt(hourAt(22), sunny)).toBe(0);
+    // the eye opens for the shade in a covered walk by day (0.21 of the sky there), not in a sunny street (0.6), nor in the deep, nor by night
+    expect(shadeAt(noon, 0.21)).toBeGreaterThan(0.75); expect(shadeAt(noon, 0.6)).toBe(0); expect(shadeAt(noon, 0.07)).toBe(0); expect(shadeAt(hourAt(22), 0.21)).toBe(0); expect(filmAt(under(noon, WEATHER.rain), sunny)).toBe(0);
   });
 });
 describe('lamps by day', () => {

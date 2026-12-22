@@ -5,7 +5,7 @@
 // Cost: one shadow pass of what stands within 70 m, and only in a frame where he has gone 4 m or the sun has moved a degree.
 import * as THREE from 'three/webgpu';
 import { Fn, clamp, dot, exp, length, max, mix, normalize, positionWorld, positionWorldDirection, pow, smoothstep, uniform, vec3 } from '../tsl';
-import { filmAt, hourAt, lift, sunOf, another, type Hour } from './hours';
+import { filmAt, shadeAt, hourAt, lift, sunOf, another, type Hour } from './hours';
 import { WEATHER, under, type Weather } from './storm';
 import type { CityLight } from './light';
 import type { Haze } from './haze';
@@ -15,6 +15,8 @@ type N = any;
 const NEAR = 64;
 /** The day's film, against the deep's (dark.ts DARK): times its exposure, saturation, contrast, glow and dark corners, and from where the glow begins. Found by the look rows on the sunny street: open shade, honest colours, no veil. */
 export const DAY = { exposure: 1.044, saturation: 1.22, contrast: 0.638, corners: 0.35, glow: 0.75, glowFrom: 6, shadow: new THREE.Vector3(0.92, 1, 1.19), light: new THREE.Vector3(1.02, 0.995, 1.02) };
+/** and on top of it for an eye that stands in the shade beside the sun (hours.ts `shadeAt`): times the exposure and the contrast, which else presses a tenth of the sun's light down to a sixtieth */
+export const SHADE = { exposure: 1.35, contrast: 0.3 };
 type Own<T> = { node: { value: unknown }; own: T };
 export interface Film { corners: Own<number>; glow?: Own<number>; glowFrom?: Own<number>; shadow: Own<THREE.Vector3>; light: Own<THREE.Vector3> }
 const mixed = (a: number, b: number, k: number): number => a + (b - a) * k;
@@ -57,11 +59,14 @@ export class HourLight {
   }
   /** Once a frame: how much sky stands open round the eye (CityLight.opens). The film follows as an eye does, in about two seconds; at once the first time. */
   sees(open: number, dt: number): void {
-    if (!this.film) return; const to = filmAt(this.hour, open), next = dt > 0 ? this.lean + (to - this.lean) * (1 - Math.exp(-dt * 1.5)) : to;
-    if (Math.abs(next - this.lean) > 1e-4) { this.lean = next; this.lens(); }
+    if (!this.film) return; const k = dt > 0 ? 1 - Math.exp(-dt * 1.5) : 1, next = this.lean + (filmAt(this.hour, open) - this.lean) * k, cover = this.cover + (shadeAt(this.hour, open) - this.cover) * k;
+    if (Math.abs(next - this.lean) + Math.abs(cover - this.cover) > 1e-4) { this.lean = next; this.cover = cover; this.lens(); }
   }
+  /** the eye is used to a street without power, 0 to 1 */
+  used(much: number): void { this.night = much; this.lens(); }
+  private night = 0; private cover = 0;
   private lens(): void {
-    const { hour: h, film: f } = this, k = f ? this.lean : 0, by = [DAY.exposure, DAY.saturation, DAY.contrast]; this.tone?.forEach((t, i) => { t.node.value = t.own * h.lens[i] * mixed(1, by[i], k); });
+    const { hour: h, film: f } = this, k = f ? this.lean : 0, by = [DAY.exposure, DAY.saturation, DAY.contrast], s = f ? this.cover : 0, wide = [(1 + this.night * 0.7) * mixed(1, SHADE.exposure, s), 1, mixed(1, SHADE.contrast, s) * (1 - this.night * 0.5)]; this.tone?.forEach((t, i) => { t.node.value = t.own * h.lens[i] * wide[i] * mixed(1, by[i], k); });
     if (!f) return; f.corners.node.value = f.corners.own * mixed(1, DAY.corners, k); if (f.glow) f.glow.node.value = f.glow.own * mixed(1, DAY.glow, k); if (f.glowFrom) f.glowFrom.node.value = mixed(f.glowFrom.own, DAY.glowFrom, k);
     for (const q of ['shadow', 'light'] as const) (f[q].node.value as THREE.Vector3).copy(f[q].own).lerp(DAY[q], k);
   }

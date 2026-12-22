@@ -39,6 +39,7 @@ export class Power {
   changed = false;
   constructor(private readonly renderer: THREE.WebGPURenderer | null, readonly districts: readonly District[]) {
     const all = districts.flatMap((d) => d.streets); this.now = new Float32Array(Math.max(256, ...all.map((s) => s.circuit + 1))).fill(1);
+    this.now.fill(0, 240); // (hand lamps: hands.ts)
     this.data = new Uint8Array(SIDE ** 3).fill(255); const at = (v: number): number => Math.min(SIDE - 1, Math.max(0, Math.floor((v + HALF) / CELL)));
     for (const s of all) { const list: number[] = []; for (let k = at(s.lo[2]); k <= at(s.hi[2]); k++) for (let j = at(s.lo[1]); j <= at(s.hi[1]); j++) for (let i = at(s.lo[0]); i <= at(s.hi[0]); i++) list.push((k * SIDE + j) * SIDE + i); this.cells.set(s.circuit, Uint32Array.from(list)); }
     const t = this.picture = new THREE.Data3DTexture(this.data as Uint8Array<ArrayBuffer>, SIDE, SIDE, SIDE); t.format = THREE.RedFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.name = 'Light • power'; t.needsUpdate = true;

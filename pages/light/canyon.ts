@@ -31,10 +31,10 @@ export function canyon(street: Shape): Canyon {
   const hard = (a: V3, b: V3): void => { solids.push({ x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, z: (a[2] + b[2]) / 2, hx: (b[0] - a[0]) / 2, hy: (b[1] - a[1]) / 2, hz: (b[2] - a[2]) / 2 }); };
   const walls: Paint[] = [['concrete-cast', [.5, .52, .56]], ['tile-white', [.36, .37, .36]], ['plaster-mossy', [.5, .54, .54]], ['concrete-stained', [.5, .52, .56]], ['tile-mosaic', [.7, .7, .7]], ['concrete-boards', [.55, .57, .6]], ['tile-worn', [1.2, 1.2, 1.2]], ['concrete-dark', [1, 1.05, 1.15]]].map(([scan, tint]) => ({ scan, tint, wet: .75, grime: 1 }) as unknown as Paint);
   const signs: [string, RGB, RGB][] = [['麵', RED, RED], ['海鮮', RED, PINK], ['茶館', RED, RED], ['旅館', TEAL, TEAL], ['藥房', GREEN, GREEN], ['酒家', PINK, TEAL], ['燒臘', GOLD, RED], ['冰室', TEAL, PINK], ['麻雀館', PINK, PINK], ['電器', VIOLET, TEAL]];
-  const rooms = [ROOMS.roast, ROOMS.goods, ROOMS.tea, ROOMS.repairs, ROOMS.tailor, ROOMS.noodleShop], deck: Paint = { scan: 'paving-slabs', tint: [.6, .62, .68], wet: 1, grime: .5 }, soaked: Paint = { scan: 'concrete-stained', tint: [.5, .52, .56], wet: .9, grime: 1 };
+  const rooms = [ROOMS.roast, ROOMS.goods, ROOMS.tea, ROOMS.repairs, ROOMS.tailor, ROOMS.noodleShop], slabs: Paint = { scan: 'paving-slabs', tint: [.6, .62, .68], wet: 1, grime: .5 }, soaked: Paint = { scan: 'concrete-stained', tint: [.5, .52, .56], wet: .9, grime: 1 };
   let sign = 0;
-  // (the deep's walls are soaked and black with soot; with every street higher, up to where the sun comes, the same walls are paler and drier)
-  const airy = (p: Paint, L: number): Paint => { const k = Math.min(1, Math.max(0, (L + 2) / 4)), of = p as unknown as { tint?: RGB; wet?: number; grime?: number }, mix = (a: number, b: number): number => a + (b - a) * k; return k === 0 ? p : ({ ...p, tint: (of.tint ?? [1, 1, 1]).map((v) => Math.min(1.5, v * (1 + k))), wet: mix(of.wet ?? 1, .35), grime: mix(of.grime ?? 1, .45) } as unknown as Paint); };
+  // (the deep's walls are soaked and black with soot; from the street at 0 up, where the sky is seen, the same walls and floors are pale and dry)
+  const airy = (p: Paint, L: number): Paint => { const k = Math.min(1, Math.max(0, (L + 2) / 2)), of = p as unknown as { tint?: RGB; wet?: number; grime?: number }, mix = (a: number, b: number): number => a + (b - a) * k; return k === 0 ? p : ({ ...p, tint: (of.tint ?? [1, 1, 1]).map((v) => Math.min(1.6, v * (1 + k * 1.6))), wet: mix(of.wet ?? 1, .35), grime: mix(of.grime ?? 1, .45) } as unknown as Paint); };
 
   for (const side of [-1, 1] as const) {
     // out(x): so far from the drop's edge, into the rock on this side
@@ -42,7 +42,7 @@ export function canyon(street: Shape): Canyon {
     const turn = side < 0 ? 90 : -90;
     hard([span(walk, 40)[0], base - 2, -long], [span(walk, 40)[1], (high + 1) * step, 8]);
     for (let L = low; L <= high; L++) {
-      const y = L * step, near = NEAR(L), floor = L === low, stone = airy(soaked, L);
+      const y = L * step, near = NEAR(L), floor = L === low, stone = airy(soaked, L), deck = airy(slabs, L);
       // the street: a slab with a lip, on brackets
       const [a, b] = span(0, walk);
       if (!floor) { block([a, y - .35, -long], [b, y, 8], stone, near ? { skip: 'Y' } : { top: deck }); if (near) street.quad([a, y, 8], [b, y, 8], [b, y, -long], [a, y, -long], deck); for (let z = 4; z > -long; z -= bay * 2) s.box([span(0, 1.6)[0], y - 1.1, z - .2], [span(0, 1.6)[1], y - .35, z + .2], stone, { skip: 'Y' }); }
@@ -68,7 +68,7 @@ export function canyon(street: Shape): Canyon {
           }
           // signs: more of them, and stronger, the lower the street
           s.box([-bay / 2, 0, -1.3], [bay / 2, 4.2, -1.2], { scan: 'concrete-dark', wet: 0, grime: 1 }, { skip: 'zxXyY' });
-          const want = L === 0 && i < 3 ? (i === 2 && side < 0 ? 1 : 0) : L <= -5 ? .42 : L < 0 ? .16 : .09;
+          const want = L === 0 && i < 3 ? (i === 2 && side < 0 ? 1 : 0) : L <= -5 ? .42 : L <= -2 ? .3 : L < 0 ? .16 : .04;
           if (r() < want) { const low = L <= -4, [text, colour, rim] = L === 0 && i < 3 ? signs[2] : signs[(sign++ * 7) % signs.length], c = low ? ([PINK, PINK, VIOLET, TEAL, PINK, TEAL, RED] as RGB[])[sign % 7] : colour, size = low ? 1.5 + r() : .8 + r() * .35;
             if (dressed || far < 50) s.at([-h + .3, 2.5, 1.2], 90, () => { neonSign(s, text, { size: Math.min(size, 1.1), colour: c, edge: low ? c : rim, upright: true, both: true, ...(low ? { power: 34 } : {}) }); });
             else { s.box([-h + .2, 2.4, .9], [-h + .4, 2.4 + size * 1.9, .9 + size], { scan: 'plain', tint: c, glow: .22 }); s.lamp({ at: [-h - .1, 2.4 + size, 1.6], colour: c, power: low ? 34 : 18, reach: low ? 13 : 9, kind: 'sign' }); } }
@@ -94,7 +94,7 @@ export function canyon(street: Shape): Canyon {
   const across = (y: number, z: number, kind: 'house' | 'arch' | 'plain', deep = 3): void => {
     s.at([wide / 2, y, z], 0, () => {
       if (kind === 'house') coveredBridge(s, { long: wide + 1, wide: deep, seed: Math.floor(-z) }); else if (kind === 'arch') s.at([0, -6.9, 0], 0, () => arch(s, { span: wide - .6, rise: 6, deep, foot: .8 }));
-      if (kind !== 'house') { if (kind === 'plain') s.box([-wide / 2, -.7, -deep / 2], [wide / 2, 0, deep / 2], airy(soaked, y / step), { top: deck }); for (const q of [-deep / 2 + .1, deep / 2 - .1]) rail(s, [[-wide / 2, 0, q], [wide / 2, 0, q]]);
+      if (kind !== 'house') { if (kind === 'plain') s.box([-wide / 2, -.7, -deep / 2], [wide / 2, 0, deep / 2], airy(soaked, y / step), { top: airy(slabs, y / step) }); for (const q of [-deep / 2 + .1, deep / 2 - .1]) rail(s, [[-wide / 2, 0, q], [wide / 2, 0, q]]);
         for (const x of [-6, 0, 6]) s.lamp({ at: [x, -1, 0], colour: x ? COLD : WARM, power: 9, reach: 9, kind: 'lamp' }); }
       else for (let x = -9; x <= 9; x += 3) s.lamp({ at: [x, 1.9, 0], colour: WARM, power: 10, reach: 8, kind: 'lamp' });
     });

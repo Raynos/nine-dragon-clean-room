@@ -24,9 +24,11 @@ export class Haze {
   readonly thick = uniform(0.0011);
   /** it is thicker below this height (m), by this many times, over this many metres */
   readonly deep = uniform(new THREE.Vector3(-20, 5, 45));
+  /** the thick air of the deep swallows the sky's light on its way down: what is left of its red, green and blue at the bottom. Without it a shaft of light stood there white as milk, where picture 02 has a dark blue one */
+  readonly sunk = uniform(new THREE.Color(0.2, 0.55, 0.6));
   readonly sky = uniform(new THREE.Color(0.1, 0.16, 0.26)); readonly tint = uniform(new THREE.Color(0, 0, 0)); readonly sunLight = uniform(new THREE.Color(0, 0, 0)); readonly sunWay = uniform(new THREE.Vector3(0, 1, 0));
   /** how strongly the lamps' light and the open zenith's show in it */
-  readonly lamps = uniform(1.3); readonly shaft = uniform(3.2);
+  readonly lamps = uniform(1.3); readonly shaft = uniform(1.6);
   /** the glow hugs the lamps: where less light than this stands in the air, it shows ever less of it (else a street of shops
    *  drowns in orange milk) */
   readonly hug = uniform(9);
@@ -63,9 +65,11 @@ export class Haze {
     const e = camera.projectionMatrixInverse.elements, twice = camera.coordinateSystem === THREE.WebGLCoordinateSystem && !camera.reversedDepth; (this.flat.value as THREE.Vector2).set(twice ? e[11] * 2 : e[11], twice ? e[15] - e[11] : e[15]);
     this.time.value += dt; this.turn.value = (this.turn.value + 0.61803399) % 1; }
 
+  /** TSL: how far down in the deep's thick air a place lies, 0 to 1 */
+  private low(p: N): N { const d = this.deep as N; return smoothstep(0, 1, d.x.sub(p.y).div(d.z)); }
   /** TSL: how much light a metre of this air takes */
   thickness(p: N): N {
-    const d = this.deep, low: N = smoothstep(0, 1, d.x.sub(p.y).div(d.z)), t = this.time;
+    const d = this.deep, low: N = this.low(p), t = this.time;
     // banks that drift: slow swells, not noise, so that nothing swims from step to step
     const bank: N = sin(p.x.mul(0.043).add(t.mul(0.05)).add(sin(p.y.mul(0.09).add(p.z.mul(0.021))).mul(1.7))).mul(sin(p.z.mul(0.037).sub(t.mul(0.04)).add(p.y.mul(0.11)))).mul(0.35).add(1);
     const high: N = smoothstep(0, 1, p.y.sub((this.high as N).x).div((this.high as N).y));
@@ -74,7 +78,7 @@ export class Haze {
 
   /** TSL: the light that stands in the air at a place, without the sun's */
   private neon(light: N, power: N): N { const l: N = max(light.r, max(light.g, light.b)); return light.mul(l.div(l.add(this.hug))).div(l.div(this.cap).add(1)).mul(this.lamps).mul(this.seen).mul(power).div(4 * Math.PI); }
-  private pales(a: { sky: N; zenith: N }): N { return this.sky.mul(pow(max(a.sky, 0), this.spread).mul(this.pale).add(a.zenith.mul(a.zenith).mul(0.3).mul(this.shaft))).add(this.tint); }
+  private pales(a: { sky: N; zenith: N }, p: N): N { return this.sky.mul(mix(vec3(1), this.sunk, this.low(p))).mul(pow(max(a.sky, 0), this.spread).mul(this.pale).add(a.zenith.mul(a.zenith).mul(0.3).mul(this.shaft))).add(this.tint); }
 
   /**
    * TSL: the air along a way, roughly, from two places on it: its light, and what it lets through. For the mirror, whose
@@ -82,7 +86,7 @@ export class Haze {
    */
   veil(p: N, way: N, long: N): N {
     return Fn(() => {
-      const one: N = p.add(way.mul(min(long.mul(0.3), 4))).toVar(), two: N = p.add(way.mul(long.mul(0.75))).toVar(), A = this.grids.air(one), B = this.grids.air(two), a: N = this.pales(A).add(this.neon(A.light, float(1))), b: N = this.pales(B).add(this.neon(B.light, float(1)));
+      const one: N = p.add(way.mul(min(long.mul(0.3), 4))).toVar(), two: N = p.add(way.mul(long.mul(0.75))).toVar(), A = this.grids.air(one), B = this.grids.air(two), a: N = this.pales(A, one).add(this.neon(A.light, float(1))), b: N = this.pales(B, two).add(this.neon(B.light, float(1)));
       // (only from open street: beside a wall the way soon ends in a shop, and the far place lies beyond the houses, in the open sky)
       const open: N = smoothstep(0.02, 0.25, A.zenith), pass: N = exp(this.thickness(two).mul(max(long.sub(22), 0)).mul(open).negate()); return vec4(a.mul(0.4).add(b.mul(0.6)).mul(float(1).sub(pass)).mul(this.floor), pass.mul(this.floor).add(float(1).sub(this.floor)));
     })();
@@ -104,7 +108,7 @@ export class Haze {
         const to: N = long.mul(pow(float(int(i)).add(1).div(steps), 1.6)).toVar(), dt: N = to.sub(was).toVar(), t: N = was.add(dt.mul(start)).toVar(), p: N = (this.eye as N).add(way.mul(t)).toVar(); was.assign(to);
         const a = grids.air(p), full: N = this.thickness(p).toVar(), s: N = full.mul(smoothstep((this.clear as N).x, (this.clear as N).y, t).mul(0.95).add(0.05)), power: N = float(1).toVar(); if (this.o.power) If((this.dim as N).greaterThan(0) as never, () => { power.assign(this.o.power!(p)); });
         // (the signs glow into all of the air, near him too: that is what makes it look wet)
-        const lamps: N = this.neon(a.light, power).mul(mix(this.near, 1, smoothstep(0, (this.clear as N).x, t))), lit: N = this.pales(a).add(this.sunLight.mul(a.sun.mul(this.o.sun ? this.o.sun(p) : float(1)).mul(lobe)));
+        const lamps: N = this.neon(a.light, power).mul(mix(this.near, 1, smoothstep(0, (this.clear as N).x, t))), lit: N = this.pales(a, p).add(this.sunLight.mul(a.sun.mul(this.o.sun ? this.o.sun(p) : float(1)).mul(lobe)));
         const pass: N = exp(s.mul(dt).negate()); sum.addAssign(lit.mul(left).mul(float(1).sub(pass))); sum.addAssign(lamps.mul(left).mul(full.mul(dt).min(1))); left.mulAssign(pass);
       });
       return vec4(sum, left);
