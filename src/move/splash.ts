@@ -14,7 +14,7 @@ const DROPS = 620, MIST = 44, BUBBLES = 70;
 
 export class Splash {
   readonly meshes: THREE.Mesh[] = [];
-  /** the page's own water has rings too (src/look/light/mirror.ts, plunge): where, and how hard from 0 to 1 */
+  /** Only where the page's own water makes the rings and the foam (src/look/light/mirror.ts, plunge): where, and how hard from 0 to 1. The sheet here is not drawn then */
   onHit: ((x: number, z: number, hard: number) => void) | null = null;
   /** seconds since he hit, and how hard */
   private readonly t = uniform(1e3); private readonly hard = uniform(1);
@@ -27,9 +27,9 @@ export class Splash {
   /** `lit`: the light at a place in the world, TSL. Left out: the grey of a plain page */
   constructor(private readonly lit: (p: N) => N = () => vec3(0.66, 0.74, 0.78)) {
     this.add(quads(DROPS), this.drops(), 7); this.add(quads(MIST), this.mist(), 8); this.add(quads(BUBBLES), this.bubbles(), 7);
-    this.add(new THREE.CircleGeometry(LONG * RUNS, 40).rotateX(-Math.PI / 2), this.sheet(), 6);
+    this.add(new THREE.CircleGeometry(LONG * RUNS, 40).rotateX(-Math.PI / 2), this.sheet(), 6, 'Splash rings');
   }
-  private add(g: THREE.BufferGeometry, m: THREE.Material, order: number): void { const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = order; mesh.name = 'Splash'; this.meshes.push(mesh); }
+  private add(g: THREE.BufferGeometry, m: THREE.Material, order: number, name = 'Splash'): void { const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = order; mesh.name = name; this.meshes.push(mesh); }
 
   /** once a frame */
   update(dt: number, h: Climber): void {
@@ -40,7 +40,7 @@ export class Splash {
     this.seen = p;
     (this.him.value as THREE.Vector2).set(h.pos.x, h.pos.z);
     this.down.value = within(this.down.value + (p && h.st === 'swim' && h.pos.y < p.at.y - MOVE.swimDeep - 0.3 ? dt * 5 : -dt * 2.5), 0, 1);
-    const on = this.t.value < LONG || this.warm-- > 0; for (const m of this.meshes) m.visible = on;
+    const on = this.t.value < LONG || this.warm-- > 0; for (const m of this.meshes) m.visible = on && !(this.onHit && m.name === 'Splash rings');
   }
 
   /** a quad at `p` that faces the lens */

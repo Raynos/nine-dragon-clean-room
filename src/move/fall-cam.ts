@@ -4,6 +4,7 @@
 import type { SpringCamera } from '../actors/camera';
 import { angDiff, clamp, damp, lerp } from '../core/rng';
 import { M } from '../metrics';
+import { overWater } from './catches';
 import type { Climber } from './climber';
 import { findLip, freeWay } from './feel-walls';
 import { N } from './numbers';
@@ -117,8 +118,9 @@ export class FallCam {
   over(): void {
     const { eye } = this.cam, h = this.hero;
     for (const w of h.catches.waters) {
-      const by = (p: { x: number; z: number }, out: number): boolean => p.x > w.x0 - out && p.x < w.x1 + out && p.z > w.z0 - out && p.z < w.z1 + out;
-      if (by(h.pos, 0) && by(eye, 0.3) && h.pos.y > w.floor - 1 && h.pos.y < w.top + 1) { this.kept = true; eye.y = Math.max(eye.y, w.top + N.camDry + (N.camHigh - N.camDry) * this.high); }
+      if (!overWater(w, h.pos.x, h.pos.z) || h.pos.y < w.floor - 1 || h.pos.y > w.top + 1) continue;
+      // (the lens may be over the next stretch of the same river)
+      for (const o of h.catches.waters) if (Math.abs(o.top - w.top) < 1.5 && overWater(o, eye.x, eye.z, 0.3)) { this.kept = true; eye.y = Math.max(eye.y, o.top + N.camDry + (N.camHigh - N.camDry) * this.high); }
     }
   }
 

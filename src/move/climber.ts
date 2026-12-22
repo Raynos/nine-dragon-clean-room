@@ -8,7 +8,7 @@ import type { Anchor, Vec } from '../core/hook';
 import type { Place } from '../core/place';
 import { clamp, damp, lerp } from '../core/rng';
 import { M } from '../metrics';
-import { Catches, type CatchGeo, type Ending, type HoldFace, type Soft, type Water } from './catches';
+import { BALL, Catches, outOfWater, intoWater, type CatchGeo, type Ending, type HoldFace, type Soft, type Water } from './catches';
 import { Fall, healthAfter, hurtBy, landing } from './falls';
 import { findLip, findWall, fits, freeWay, OFF_WALL, type Lip, type Wall } from './feel-walls';
 import { N } from './numbers';
@@ -60,6 +60,8 @@ export class Climber extends Mover {
   edge: { x: number; z: number; t: number } | null = null;
   /** far down a fall: the lip a pressed jump takes, now or in a moment (N.ledgeSeen). While it is here, the press holds */
   near: Lip | null = null;
+  /** what the water he stands in leaves of his level speed, 1 to 0 (src/kit/flood.ts sets it) */
+  wade = 1;
   /** the umbrella was opened on an empty bar: only good for landing */
   late = false;
 
@@ -85,6 +87,8 @@ export class Climber extends Mover {
   private marked = 0;
   private asked = 0;
   private onFoot = 0;
+  /** he brushes a rim in this tick: the way past it */
+  private past: Vec | null = null;
   private wasDriven = false;
   private path: { a: Vec; b: Vec; c: Vec; d: Vec; time: number } | null = null;
   private ease: Vec | null = null;
@@ -124,6 +128,12 @@ export class Climber extends Mover {
     if (this.path) for (const p of [this.path.a, this.path.b, this.path.c, this.path.d]) move(p);
     if (this.ease) move(this.ease);
   }
+  /** Over the outer edge he falls as from any other (and may steer back in under his umbrella), and under the world he is dead */
+  override fallsOn(kind: 'bounds' | 'fallen'): boolean {
+    if (this.grounded) return false;
+    if (kind === 'fallen') this.die(this.drop);
+    return true;
+  }
   override teleport(p: Vec, facing = this.facing): void {
     super.teleport(p, facing);
     this.wall = null; this.lip = null; this.hold = null; this.water = null; this.path = null; this.down = null; this.ease = null; this.last = null; this.ending = null; this.edge = null; this.near = null; this.taking = null;
@@ -160,7 +170,7 @@ export class Climber extends Mover {
       case 'wallrun': return this.tickWall(c, wx, wz, wl);
       case 'airdash': return this.tickDash(c, wx, wz, wl);
       case 'climb': return this.tickClimb(c, look, wx, wz, wl);
-      case 'swim': return this.tickSwim(c, wx, wz, wl);
+      case 'swim': return this.tickSwim(wx, wz, wl);
       default:
     }
     const st = this.st;
@@ -226,21 +236,50 @@ export class Climber extends Mover {
     const st = this.st;
     if (st === 'hang' || st === 'mantle' || st === 'climb') {
       this.grounded = false;
-      this.place.phys.teleport(this.cap, this.pos.x, this.pos.y + M.bodyRadius + M.bodyHalfHeight, this.pos.z);
+      this.place.phys.teleport(this.cap, this.pos.x, this.pos.y + this.middle, this.pos.z);
       return;
     }
     this.guardEdge();
     // an awning or a sign goes under a long fall; it holds him who only steps on to it
     if (this.vel.y < 0 && !this.grounded && st !== 'glide') this.goThrough();
     // on a moving stair he goes at its speed and his own together
-    const belt = this.grounded ? this.catches.beltAt(this.pos) : null, v = this.vel;
+    const belt = this.grounded ? this.catches.beltAt(this.pos) : null, v = this.vel, own = { x: v.x, z: v.z };
+    // (water slows his own legs and nothing else: his way up out of it is as quick as on dry ground)
+    const wet = this.wade < 1 && (st === 'move' || st === 'dodge' || st === 'stun') ? Math.max(0, this.wade) : 1;
+    if (wet < 1) { v.x *= wet; v.z *= wet; }
     if (belt) { v.x += belt.x; v.z += belt.z; }
-    const s = Math.hypot(v.x, v.z);
+    const s = Math.hypot(v.x, v.z), was = { ...v }, jumps = this.airJumps;
+    this.past = null;
     super.integrate();
-    if (belt) { const k = s > 1e-6 ? Math.hypot(v.x, v.z) / s : 1; v.x -= belt.x * k; v.z -= belt.z * k; }
+    if (belt || wet < 1) { const k = s > 1e-6 ? Math.hypot(v.x, v.z) / s : 1; v.x = own.x * k; v.z = own.z * k; }
+    if (this.past) this.slidePast(this.past, { ...own, y: was.y }, jumps);
     if (st === 'swim') { this.grounded = false; return; }
     this.onFoot = this.grounded && Math.hypot(this.vel.x, this.vel.z) > 0.6 && Math.hypot(this.push.x, this.push.z) > 0.05 ? this.onFoot + DT : 0;
     this.wasDriven = false;
+  }
+  /** a landing that would cost him something, on no more than the rim of a floor: the way out from it, or null. The mark of
+   *  where he lands does not count such a rim, so his death may not either */
+  private brushes(): Vec | null {
+    const p = this.pos, { phys } = this.place;
+    if (phys.sweepBall(BALL, p.x, p.y + BALL + 0.1, p.z, 0, -1, 0, 0.5) < 0.5) return null;
+    let near = Infinity, x = 0, z = 0;
+    for (let i = 0; i < 16; i++) for (const y of [0.03, 0.12, 0.24]) {
+      const a = (i * Math.PI) / 8, c = phys.cast(p.x, p.y + y, p.z, Math.sin(a), 0, Math.cos(a), M.bodyRadius + 0.1);
+      if (c && c.t < near) { near = c.t; x = -Math.sin(a); z = -Math.cos(a); }
+    }
+    if (near === Infinity) return null;
+    const by = M.bodyRadius + 0.04 - near;
+    // (no room on the other side: then it is the floor he has)
+    if (by <= 0 || phys.sweepBall(M.bodyRadius - 0.02, p.x, p.y + M.bodyRadius + 0.3, p.z, x, 0, z, by + 0.02) < by) return null;
+    return { x: x * by, y: 0, z: z * by };
+  }
+  private slidePast(out: Vec, v: Vec, jumps: number): void {
+    const p = this.pos;
+    p.x += out.x; p.z += out.z; this.grounded = false; this.coyote = 0; this.airJumps = jumps;
+    // (the speed that would take him back on to it is gone)
+    const l = Math.hypot(out.x, out.z), into = Math.min(0, (v.x * out.x + v.z * out.z) / l);
+    this.setVel(v.x - (out.x / l) * into, v.y, v.z - (out.z / l) * into);
+    this.place.phys.teleport(this.cap, p.x, p.y + this.middle, p.z);
   }
   private goThrough(): void {
     // (two ticks ahead: what is broken now is out of the way by the next)
@@ -261,6 +300,7 @@ export class Climber extends Mover {
   protected override land(): void {
     const drop = this.drop, st = this.st, under = this.catches.softOf(this.place.phys.cast(this.pos.x, this.pos.y + 0.3, this.pos.z, 0, -1, 0, 0.8)?.collider);
     if (st === 'swim') return;
+    if (!under && landing(drop) !== 'clean' && (this.past = this.brushes())) return;
     // the rope drags him over the floor; it has no time to save him from a fall that ends before it bites
     if (st === 'zip' && landing(drop) !== 'dead') return;
     this.vault = null;
@@ -772,9 +812,11 @@ export class Climber extends Mover {
     this.enter('swim');
     this.tell({ type: 'splash', water: w, drop });
   }
-  private tickSwim(c: Controls, wx: number, wz: number, wl: number): void {
-    const w = this.water!, p = this.pos, v = this.vel;
-    if (this.catches.water(p) !== w) { this.water = null; return this.enter('move'); }
+  private tickSwim(wx: number, wz: number, wl: number): void {
+    const p = this.pos, v = this.vel, on = Catches.wets(this.water!, p) ? this.water! : this.catches.water(p);
+    // (out of one stretch of a river into the next he swims on)
+    if (!on || (on !== this.water && !Catches.deep(on))) { this.water = null; return this.enter('move'); }
+    const w = this.water = on;
     // down as far as the fall takes him, never to the bottom; then up
     // (out of a long fall he stays down a moment, as deep as there is water, but not on the ground: it would hold him)
     const under = this.stT < N.swimUnder * Math.min(1, (this.plunge?.drop ?? 0) / 40), deep = under ? Math.max(N.swimDeep, Math.min(N.swimDeep + 1.6, w.top - w.floor - 0.5)) : N.swimDeep, want = clamp((w.top - deep - p.y) * 2.6, -2, 2.6);
@@ -798,7 +840,10 @@ export class Climber extends Mover {
   private wayOut(w: Water): { x: number; z: number } {
     const p = this.pos;
     if (w.outs?.length) return w.outs.reduce((a, b) => (Math.hypot(b.x - p.x, b.z - p.z) < Math.hypot(a.x - p.x, a.z - p.z) ? b : a));
-    const sides = [{ x: w.x0 - 1, z: p.z, d: p.x - w.x0 }, { x: w.x1 + 1, z: p.z, d: w.x1 - p.x }, { x: p.x, z: w.z0 - 1, d: p.z - w.z0 }, { x: p.x, z: w.z1 + 1, d: w.z1 - p.z }];
-    return sides.reduce((a, b) => (b.d < a.d ? b : a));
+    const q = intoWater(w, p.x, p.z), side = (x: number, z: number, d: number) => ({ ...outOfWater(w, x, z), d });
+    const sides = [side(w.x0 - 1, q.z, q.x - w.x0), side(w.x1 + 1, q.z, w.x1 - q.x), side(q.x, w.z0 - 1, q.z - w.z0), side(q.x, w.z1 + 1, w.z1 - q.z)];
+    // (where the next stretch of the river begins there is no bank)
+    const banks = sides.filter((s) => !this.catches.water({ x: s.x, y: p.y, z: s.z }));
+    return (banks.length ? banks : sides).reduce((a, b) => (b.d < a.d ? b : a));
   }
 }

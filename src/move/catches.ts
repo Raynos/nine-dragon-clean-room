@@ -11,8 +11,21 @@ import { N } from './numbers';
 export interface HoldFace { id: string; x: number; z: number; nx: number; nz: number; half: number; y0: number; y1: number }
 /** awning: also a stall roof. sign: a big one. Both break under a long fall and carry him else. net: takes any fall and holds */
 export interface Soft extends BoxCol { id: string; kind: 'awning' | 'sign' | 'net' }
-/** deep enough (N.waterDeep) it takes any fall; else it is ground with water on it. `outs`: where he climbs out, if not at its nearest side */
-export interface Water { id: string; x0: number; x1: number; z0: number; z1: number; top: number; floor: number; outs?: readonly Vec[] }
+/** Deep enough (N.waterDeep) it takes any fall; else it is ground with water on it. `yaw`: the box is turned so far about its own
+ *  middle (rad, as THREE's rotation.y). Stretches of one river may lie over each other at the bends. `outs`: where he climbs out, if not at its nearest side */
+export interface Water { id: string; x0: number; x1: number; z0: number; z1: number; yaw?: number; top: number; floor: number; outs?: readonly Vec[] }
+/** a place in the world, in the water's own box, before that is turned; and back */
+export function intoWater(w: Water, x: number, z: number): { x: number; z: number } {
+  if (!w.yaw) return { x, z };
+  const mx = (w.x0 + w.x1) / 2, mz = (w.z0 + w.z1) / 2, s = Math.sin(w.yaw), c = Math.cos(w.yaw), dx = x - mx, dz = z - mz;
+  return { x: mx + dx * c - dz * s, z: mz + dx * s + dz * c };
+}
+export function outOfWater(w: Water, x: number, z: number): { x: number; z: number } { return intoWater(w.yaw ? { ...w, yaw: -w.yaw } : w, x, z); }
+/** is this over the water, seen from above, or no more than `out` beside it? */
+export function overWater(w: Water, x: number, z: number, out = 0): boolean {
+  const p = intoWater(w, x, z);
+  return p.x > w.x0 - out && p.x < w.x1 + out && p.z > w.z0 - out && p.z < w.z1 + out;
+}
 /** A moving stair or walkway: whoever stands on it goes from `a` to `b`, the ends of the middle of its top, at `speed` (m/s; N.beltSpeed) */
 export interface Belt { id: string; a: Vec; b: Vec; half: number; speed?: number }
 export interface CatchGeo { holds?: readonly HoldFace[]; softs?: readonly Soft[]; waters?: readonly Water[]; belts?: readonly Belt[] }
@@ -32,7 +45,9 @@ export interface Ending {
 }
 
 const NO_TURN = { x: 0, y: 0, z: 0, w: 1 };
-const BALL = 0.24, ball = new RAPIER.Ball(BALL);
+/** so wide he is when a fall ends: what is further out from his middle he brushes past */
+export const BALL = 0.24;
+const ball = new RAPIER.Ball(BALL);
 /** for a foot put out over an edge: the edge itself must not catch it */
 const TOE = 0.04, toe = new RAPIER.Ball(TOE);
 
@@ -78,9 +93,12 @@ export class Catches {
   }
   /** the water these feet are over or in: under `top` by no more than its depth */
   water(p: Vec): Water | null {
-    for (const w of this.waters) if (p.x > w.x0 && p.x < w.x1 && p.z > w.z0 && p.z < w.z1 && p.y > w.floor - 1 && p.y < w.top + 0.5) return w;
-    return null;
+    // (where two lie over each other, the deep one)
+    let shallow: Water | null = null;
+    for (const w of this.waters) if (Catches.wets(w, p)) { if (Catches.deep(w)) return w; shallow ??= w; }
+    return shallow;
   }
+  static wets(w: Water, p: Vec): boolean { return p.y > w.floor - 1 && p.y < w.top + 0.5 && overWater(w, p.x, p.z); }
   static deep(w: Water): boolean { return w.top - w.floor >= N.waterDeep - 1e-6; }
 
   /** the holds in front of him: near enough to take, at this height */
@@ -111,7 +129,7 @@ export class Catches {
         undefined, undefined, (c) => { const s = this.softOf(c); return !s || !through.includes(s); });
       const k = hit ? Math.max(0, hit.time_of_impact) / l : 1;
       // (water is no solid: he meets its top on the way, or is just under it and does not swim yet)
-      const y = at.y + dy * k, wet = this.waters.find((w) => Catches.deep(w) && at.y > w.floor && y <= w.top && at.x + dx * k > w.x0 && at.x + dx * k < w.x1 && at.z + dz * k > w.z0 && at.z + dz * k < w.z1);
+      const y = at.y + dy * k, wet = this.waters.find((w) => Catches.deep(w) && at.y > w.floor && y <= w.top && overWater(w, at.x + dx * k, at.z + dz * k));
       if (wet) return { at: { x: at.x + dx * k, y: wet.top, z: at.z + dz * k }, on: 'water', drop: 0, what: 'clean', t: t + dt * k, through };
       at.x += dx * k; at.y = y; at.z += dz * k; t += dt * k;
       if (at.y > top) top = at.y;

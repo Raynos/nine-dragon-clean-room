@@ -136,12 +136,62 @@ describe('what saves him, from 60, 120 and 250 m', () => {
       h.run(1.5); expect(h.hero.pos.y, what).toBeGreaterThan(deep - N.swimDeep - 0.2); h.remove();
     }
   });
+  it('a rim he only brushes does not end his fall: he goes past it, as the mark says', async () => {
+    const place = await bare([floor(0), box(-5, 19, 0, 5, 1, 10)]);
+    for (const from of [10, 40]) for (const cm of [1, 3, 5, 7, 11, 15, 30]) for (const push of [0, -0.2]) {
+      const h = new Hands(place, { x: M.bodyRadius - cm / 100, y: 20 + from, z: 0 }, {}, Math.PI / 2), what = `${from} m over it, ${cm} cm on it, stick ${push}`; h.hero.umbrella = false;
+      if (cm < 6) h.stick(push, 0); else if (push) continue;
+      h.run(8, () => h.hero.dead || h.hero.grounded || h.hero.st === 'hang');
+      // (the stick may take him all the way on to it)
+      const onIt = h.hero.pos.y > 19.5; if (!push) expect(onIt, what).toBe(cm > 8); if (onIt) expect(h.hero.pos.x, what).toBeLessThan(M.bodyRadius - 0.07);
+      if (onIt) expect(h.hero.dead, what).toBe(from > 25);
+      h.remove();
+    }
+  });
   it('shallow water is ground', async () => {
     const p = await bare([floor(0), box(0, 20, 0, 3, 20, 3)]);
     const h = new Hands(p, { x: 0, y: 40.03, z: 0 }, { waters: [{ id: 'puddle', x0: -30, x1: 30, z0: 3, z1: 30, top: 1.5, floor: 0 }] }, 0);
     h.hero.umbrella = false; h.stick(0, 1);
     h.run(8, () => h.hero.dead);
     expect(h.hero.dead).toBe(true);
+  });
+});
+
+describe('a river of turned stretches', () => {
+  // two stretches, one along x and one turned an eighth, lying over each other at the bend
+  const A = { id: 'a', x0: -30, x1: 6, z0: -5, z1: 5, top: 4, floor: 0 }, B = { id: 'b', x0: -8, x1: 32, z0: -5, z1: 5, yaw: -Math.PI / 4, top: 4, floor: 0 };
+  // (the middle of B is at 12, 0; its long way goes to +x and +z)
+  const into = (l: number, side: number) => ({ x: 12 + (l - side) * Math.SQRT1_2, z: (l + side) * Math.SQRT1_2 });
+  it('takes a fall where it lies, and not where it would lie unturned', async () => {
+    for (const [l, side, wet] of [[17, 0, true], [17, 4, true], [-17, -4, true], [17, 6, false], [22, 0, false]] as const) {
+      const at = into(l, side), h = new Hands(await bare([floor(0)]), { ...at, y: 60 }, { waters: [B] }, 0); h.hero.umbrella = false;
+      h.run(8, () => h.hero.dead || h.hero.st === 'swim'); expect(h.hero.dead, `${l} along, ${side} beside`).toBe(!wet);
+    }
+    const h = new Hands(await bare([floor(0)]), { x: 28, y: 60, z: 0 }, { waters: [B] }, 0); h.hero.umbrella = false; h.run(8, () => h.hero.dead || h.hero.st === 'swim'); expect(h.hero.dead).toBe(true);
+  });
+  it('he swims from one stretch into the next: one splash, and never out of the water between them', async () => {
+    const h = new Hands(await bare([floor(0)]), { x: -10, y: 9, z: 0 }, { waters: [A, B] }, 0); h.run(3, () => h.hero.st === 'swim'); expect(h.hero.st).toBe('swim');
+    const to = into(14, 0); let out = 0; h.run(40, () => { const p = h.hero.pos, dx = to.x - p.x, dz = to.z - p.z, d = Math.hypot(dx, dz); if (p.x < 9) h.stick(1, 0); else h.stick(dx / d, dz / d); if (h.hero.st !== 'swim') out++; return d < 1; });
+    expect(Math.hypot(h.hero.pos.x - to.x, h.hero.pos.z - to.z)).toBeLessThan(1); expect(out).toBe(0); expect(h.hero.water!.id).toBe('b'); expect(h.seen.filter((e) => e.type === 'splash').length).toBe(1);
+  });
+  it('left alone he makes for a bank, and not for ever to and fro where the stretches meet', async () => {
+    for (const x of [-4, 0, 3, 5]) { const h = new Hands(await bare([floor(0)]), { x, y: 9, z: 0.5 }, { waters: [A, B] }, 0); h.run(2, () => h.hero.st === 'swim'); expect(h.run(20, () => h.hero.st !== 'swim'), `from ${x}`).toBe(true); }
+  });
+});
+
+describe('in water that slows him', () => {
+  /** a run and a jump over a bare floor, with `wade` as given: where he is at every tick */
+  const walk = async (wade: number | null) => {
+    const h = new Hands(await bare([floor(0, 60)]), { x: 0, y: 0.03, z: 0 }), way: number[][] = []; if (wade !== null) h.hero.wade = wade;
+    h.stick(1, 0); for (let i = 0; i < 120; i++) { if (i === 60) h.pad.tap('jump'); h.tick(); const p = h.hero.pos; way.push([p.x, p.y, p.z]); }
+    return { way, speed: Math.hypot(h.hero.vel.x, h.hero.vel.z) };
+  };
+  it('at 1 everything is as it was, to the last digit', async () => { expect((await walk(1)).way).toEqual((await walk(null)).way); });
+  it('at 0.5 he gets half as far, and jumps as high as on dry ground', async () => {
+    const dry = await walk(1), wet = await walk(0.5), high = (w: number[][]) => Math.max(...w.map((p) => p[1]));
+    expect(wet.way.at(-1)![0] / dry.way.at(-1)![0]).toBeCloseTo(0.5, 2); expect(high(wet.way)).toBeCloseTo(high(dry.way), 3); expect(high(dry.way)).toBeGreaterThan(0.7);
+    // (his own speed is kept: he does not start again from nothing at every tick)
+    expect(wet.speed).toBeCloseTo(dry.speed, 1);
   });
 });
 

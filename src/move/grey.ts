@@ -74,7 +74,7 @@ export class Grey {
     }
     for (const w of catches.waters ?? []) {
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w.x1 - w.x0, w.z1 - w.z0).rotateX(-Math.PI / 2), new THREE.MeshStandardNodeMaterial({ color: 0x1d5a78, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.78 }));
-      mesh.position.set((w.x0 + w.x1) / 2, w.top, (w.z0 + w.z1) / 2); this.scene.add(mesh);
+      mesh.position.set((w.x0 + w.x1) / 2, w.top, (w.z0 + w.z1) / 2); mesh.rotation.y = w.yaw ?? 0; this.scene.add(mesh);
     }
   }
 
