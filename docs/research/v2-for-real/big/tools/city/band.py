@@ -1,6 +1,6 @@
 """The band round 0 m: the start square and its night market, the south ridge, the two 0 m streets, the station, the dam's crest and the Lantern's rim."""
 from kit import *
-import skeleton as K
+import skeleton as K, missionrooms
 begin('band'); rq=random.Random(77); top=lambda i,k:f'prow.9.floor{i}.{k}'
 def temple(x,y,z,w,d,yw=0,k=2,on='rock',dist=None,name='temple',posts=()):
     """tiled roofs on a timber house. posts: what the six round posts stand on that carry the lowest eaves"""
@@ -48,20 +48,22 @@ for k,a,c in (('W',K.sw0,K.sw1),('E',K.se0,K.se1)):
 # one red gatehouse on the rock behind the street, right in front of the cliff: a hall in the south, a pier in the north, a bridge room across, and the train runs through between them
 SX0,SX1=190.3,196.8; SXM,SXL=(SX0+SX1)/2,SX1-SX0; TILE=(.07,.20,.15); LACQ=(.50,.035,.03); GOLD=(.95,.62,.18)
 for id_,z0,z1 in ((-1,-10.2,-6.4),(1,5.0,18.8)):
-    zm,w=(z0+z1)/2,z1-z0; add('foundation',f'station.base{id_}',(SXM,-.6,zm),(SXL+.8,4.,w+.8),0,on='rock',col=(.42,.40,.36),g='station',dist=3); add('shell',f'station.house{id_}',(SXM,18.4,zm),(SXL,34,w),0,on=[f'station.base{id_}'],mat=0,col=LACQ,g='station',dist=3)
-add('shell','station.lintel',(SXM,38.4,4.3),(SXL,6,29),0,on=['station.house-1','station.house1'],mat=0,col=LACQ,g='station',dist=3)          # the room over the track
+    zm,w=(z0+z1)/2,z1-z0; add('foundation',f'station.base{id_}',(SXM,-.6,zm),(SXL+.8,4.,w+.8),0,on='rock',col=(.42,.40,.36),g='station',dist=3); 
+    if id_<0: add('shell',f'station.house{id_}',(SXM,18.4,zm),(SXL,34,w),0,on=[f'station.base{id_}'],mat=0,col=LACQ,g='station',dist=3)
+    else: P[-1]['walk']=True; WALK.append((SXM,1.4,zm,SXL/2+.4,w/2+.4,0.,3,f'station.base{id_}')); missionrooms.station(SX0,SX1,z0,z1,K.RAIL)      # the hall at the street and the platform at the track
+add('shell','station.lintel',(SXM,38.4,4.3),(SXL,6,29),0,on=['station.house-1','station.upper'],mat=0,col=LACQ,g='station',dist=3)          # the room over the track
 add('slab','station.roof',(SXM,41.8,4.3),(SXL+5.,.8,34.4),0,on=['station.lintel'],mat=3,col=TILE,g='station',dist=3)
 add('shell','station.tower',(SXM,45.2,11.9),(SXL-1.,6,9.),0,on=['station.roof'],mat=0,col=LACQ,g='station',dist=3); add('slab','station.tower roof',(SXM,48.6,11.9),(SXL+3.,.8,13.4),0,on=['station.tower'],mat=3,col=TILE,g='station',dist=3)
 for y,z0,z1,o in ((9.4,5.,18.8,3.4),(18.6,5.,18.8,2.4),(27.2,5.,18.8,2.4),(35.3,-10.2,18.8,2.0)):          # tiled eaves along the front, their outer edge turned up
     dress((SX0-o/2,y,(z0+z1)/2),(o,.35,z1-z0+1.2),0,3,TILE,dist=3); dress((SX0-o,y+.28,(z0+z1)/2),(.35,.55,z1-z0+1.6),0,3,TILE,dist=3); dress((SX0-o+.3,y-.35,(z0+z1)/2),(.2,.18,z1-z0+1.),0,13,GOLD,em=1.6,dist=3)
     for z in (z0+.2,z1-.2): dress((SX0-o-.2,y+.75,z),(.8,.5,.6),0,3,TILE,dist=3)
-for y0,h in ((10.6,6.6),(19.8,6.2),(28.4,5.6)):                                                      # rows of tall lit windows between red posts
+for y0,h in ((10.6,6.6),(19.8,6.2)):                                                      # rows of tall lit windows between red posts
     for z in (6.7,9.4,12.1,14.8,17.4): dress((SX0-.12,y0+h/2,z),(.3,h,1.7),0,1,(.55,.40,.20),em=1.1,dist=3,p=(.85,))
 for z in (5.4,8.,10.7,13.4,16.1,18.4): dress((SX0-.3,18.2,z),(.7,33.6,.55),0,0,(.36,.02,.02),dist=3)
-for z in (7.8,12.1,16.2): dress((SX0-.15,3.4,z),(.34,4.4,2.6),0,8,WOOD,dist=3,p=(1.3,)); lamp(SX0-2.4,6.6,z,(1.,.5,.2),7,3); DR.append((4,(SX0-2.9,7.4,z+1.6),(.55,.7,.55),0,13,(1.,.22,.06),2.2,(),3,None))
+for z in (7.8,16.2): dress((SX0-.15,3.4,z),(.34,4.4,2.6),0,8,WOOD,dist=3,p=(1.3,)); lamp(SX0-2.4,6.6,z,(1.,.5,.2),7,3); DR.append((4,(SX0-2.9,7.4,z+1.6),(.55,.7,.55),0,13,(1.,.22,.06),2.2,(),3,None))
 for z in (-9.6,-7.,18.2,5.6): dress((SX0-.25,(37.8 if z>5 or z<-6 else 38),z),(.6,5.4,.6),0,0,(.36,.02,.02),dist=3)
 dress((SX0-.45,38.5,6.),(.5,3.6,9.),0,4,(1.,.55,.16),em=2.2,dist=3,seed=1000); dress((SX0+.4,46.,11.9),(.4,3.,6.),0,1,(.55,.40,.20),em=1.4,dist=3,p=(1.,))
-for q in range(3): dress((SX0-1.6-q*.9,1.1-q*.36,11.9),(.95,.4,13.),0,2,PAVE,dist=3)                          # steps up from the forecourt
+missionrooms.terminus()
 [lamp(SX0-3.4,y,z,(1.,.45,.2),11,3,30.) for y,z in ((33.,-8.),(33.,12.),(16.,12.),(24.,-8.4),(24.,8.),(44.,4.))]
 keep('the station and its forecourt',182.,197.2,0,50,-10.6,19.2)
 # ---- the dam's crest: the ferry house, the way out to the north

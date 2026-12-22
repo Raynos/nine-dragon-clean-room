@@ -1,0 +1,65 @@
+"""Places that a mission needs and that belong to the skeleton: the terminus in the rock behind the market (M2, M19), the station's hall and platform (M2, M19), the storm doors at the start square (M9, M19, M20).
+Simple and true to size: floor, walls, a way in at least 1.2 m wide, at least 2.1 m of headroom. Every piece has its weight and is tested. band.py calls build() after the station's own pieces.
+STARTS says where the stairs helper begins: name, x, y, z, what is missing."""
+from kit import *
+STARTS=[]
+IRON=(.13,.14,.15); LACQ=(.50,.035,.03); GOLD=(.95,.62,.18); TILE=(.07,.20,.15); RUST=(.30,.13,.07)
+def bx(kind,id,x,y,z,on='rock',col=CONC,g=None,dist=5,**k):
+    """a box from edge to edge"""
+    return add(kind,id,((x[0]+x[1])/2,(y[0]+y[1])/2,(z[0]+z[1])/2),(x[1]-x[0],y[1]-y[0],z[1]-z[0]),0,on=on,col=col,g=g,dist=dist,**k)
+def db(x,y,z,mat=0,col=CONC,dist=5,**k): dress(((x[0]+x[1])/2,(y[0]+y[1])/2,(z[0]+z[1])/2),(x[1]-x[0],y[1]-y[0],z[1]-z[0]),0,mat,col,dist=dist,**k)
+# ---- the terminus: a hall in the south ridge, its floor level with the market's upper hall at -24. The track comes in from the south, inside the rock, and ends at a gate across the way to the market
+TERM=dict(x=(-15.,7.),z=(148.6,222.6),y=-24.,track=(-6.6,-1.4),way=(-7.6,-.4))
+def terminus():
+    g='terminus'; X0,X1=TERM['x']; Z0,Z1=TERM['z']; y=TERM['y']; a,b=TERM['track']; w0,w1=TERM['way']; bed=y-1.1; n=8; Zs=[151.6+(Z1-151.6)*q/n for q in range(n+1)]
+    VOID.extend([(X0-.9,X1+.9,bed-.5,y+10.2,Z0-.6,Z1,.9,.55,.25),(w0-.6,w1+.6,y-.02,y+5.,126.6,Z0,.9,.5,.2),(a-.8,b+.8,bed-.5,y+5.6,Z1,250.,.4,.25,.12)])
+    # the way's cut begins 7.4 m inside the market: from z 128 on the hill still slopes up through the market's back row
+    for q in range(2): z0,z1=134.+7.3*q,134.+7.3*(q+1); bx('slab',f'{g}.way{q}',(w0-.5,w1+.5),(y-.6,y),(z0+.02,z1),g=g+'.way',mat=2,col=PAVE,walk=True); ws=[bx('wall',f'{g}.way{q}.wall{e}',(w0-.5,w0) if e==0 else (w1,w1+.5),(y,y+4.4),(z0+.02,z1),on=[f'{g}.way{q}'],col=STONE,g=g+'.way') for e in (0,1)]; bx('slab',f'{g}.way{q}.roof',(w0-.5,w1+.5),(y+4.4,y+4.85),(z0+.02,z1),on=ws,g=g+'.way'); lamp((w0+w1)/2,y+3.7,(z0+z1)/2,(1.,.6,.28),6,5)
+    bx('slab',f'{g}.head',(X0,X1),(bed,y),(Z0,151.58),g=g+'.head',mat=2,col=PAVE,walk=True)      # the end of the platforms, round the end of the track
+    for q,(z0,z1) in enumerate(zip(Zs,Zs[1:])):
+        bx('slab',f'{g}.west{q}',(X0,a),(bed,y),(z0,z1-.02),g=g+f'.floor{q}',mat=2,col=PAVE,walk=True); bx('slab',f'{g}.east{q}',(b,X1),(bed,y),(z0,z1-.02),g=g+f'.floor{q}',mat=2,col=PAVE,walk=True); bx('slab',f'{g}.bed{q}',(a+.02,b-.02),(bed-.45,bed-.05),(z0,z1-.02),g=g+f'.floor{q}',col=(.16,.15,.14))
+        for e,x in ((0,(X0-.8,X0-.02)),(1,(X1+.02,X1+.8))): bx('wall',f'{g}.wall{e}.{q}',x,(bed,y+8.4),(z0,z1-.02),g=g,col=STONE)
+        for u in (a+1.88,b-1.88): db((u-.04,u+.04),(bed-.05,bed+.12),(z0,z1),3,(.32,.30,.28))
+        for s in range(int((z1-z0)/.9)): db((a+1.2,b-1.2),(bed-.06,bed+.02),(z0+.2+s*.9,z0+.45+s*.9),11,WOOD)
+        for u,sg in ((a,-1),(b,1)): db(sorted((u+sg*.35,u+sg*.75)),(y,y+.02),(z0,z1),0,(.62,.55,.12))      # the line one stands behind
+    db((X0,X1),(bed-.45,bed),(Z0,Zs[0]),0,CONC)
+    zs=[Z0+.45,*Zs[1:-1],Z1-.45]
+    for q,z in enumerate(zs):                            # iron columns on the platforms and a beam of three lengths over them
+        cs=[]
+        for e,x in enumerate((-10.8,2.8)): f=f'{g}.west{max(0,q-1)}' if e==0 else f'{g}.east{max(0,q-1)}'; cs.append(bx('column',f'{g}.post{e}.{q}',(x-.4,x+.4),(y,y+7.4),(z-.4,z+.4),on=[f'{g}.head'] if q==0 else [f],col=IRON,g=g)); [db((x-.55,x+.55),v,(z-.55,z+.55),3,(.20,.05,.04)) for v in ((y,y+.9),(y+6.6,y+7.4))]
+        wl=[f'{g}.wall{e}.{min(q,n-1)}' for e in (0,1)]
+        for k,x0,x1,h,on in ((1,-11.2,3.2,2.1,cs),(0,X0-.8,-11.2,1.1,[wl[0],f'{g}.beam1.{q}']),(2,3.2,X1+.8,1.1,[wl[1],f'{g}.beam1.{q}'])): bx('beam',f'{g}.beam{k}.{q}',(x0,x1),(y+9.5-h,y+9.5),(z-.45,z+.45),on=on,g=g)      # the middle one, 13.6 m from post to post, is 2.1 m deep
+    for q,(z0,z1) in enumerate(zip(zs,zs[1:])): bx('slab',f'{g}.roof{q}',(X0-.8,X1+.8),(y+9.5,y+10.1),(z0 if q else Z0,z1 if q<n-1 else Z1),on=[f'{g}.beam{k}.{v}' for v in (q,q+1) for k in range(3)],g=g); [lamp(x,y+6.4,(z0+z1)/2,(1.,.62,.30),9,5,26.) for x in (-10.8,2.8)]; [DR.append((4,(x,y+7.,(z0+z1)/2),(.35,.45,.35),0,13,(1.,.62,.30),2.,(),5,None)) for x in (-10.8,2.8)]
+    bx('foundation',f'{g}.buffer',(a+1.4,b-1.4),(bed-.05,bed+1.3),(152.,153.4),on=[f'{g}.bed0'],g=g+'.buffer',col=RUST); [db((u-.25,u+.25),(bed+.7,bed+1.2),(153.4,153.9),3,IRON) for u in (a+1.9,b-1.9)]
+    for e,(x0,x1) in enumerate(((w0,w0+1.7),(w1-1.7,w1))): bx('wall',f'{g}.gate{e}',(x0+.05,x1-.05),(y+.04,y+4.),(147.9,148.25),on=[f'{g}.way1.wall{e}'],col=RUST,strong='steel',rho=14.,g=f'{g}.gate{e}',fix=[f'{g}.way1.wall{e}']); [db((x0+.2+.38*v,x0+.3+.38*v),(y+.1,y+3.9),(147.8,148.35),3,(.42,.10,.05)) for v in range(4)]      # the gate across the end of the line. It stands folded back; 3.8 m are open between its halves
+    DR.append((4,((w0+w1)/2,y+6.7,Z0+.15),(.9,.9,.12),0,13,(.95,.90,.70),1.4,(),5,None)); db(((w0+w1)/2-1.1,(w0+w1)/2+1.1),(y+5.6,y+7.8),(Z0,Z0+.08),3,IRON); lamp((w0+w1)/2,y+6.7,Z0+1.5,(1.,.9,.7),4,5)      # the station clock, over the way out
+    for q,z in enumerate((160.,172.,184.,196.,208.)): [db((x-.25,x+.25),(y+.38,y+.46),(z,z+2.4),11,WOOD) for x in (-13.6,5.6)]; [db((x-.2,x+.2),(y,y+.38),(z+.3+v,z+.4+v),3,IRON) for x in (-13.6,5.6) for v in (0.,1.7)]
+    db((a-.6,b+.6),(bed-.4,y+5.4),(249.2,249.4),3,(.01,.01,.012)); bx('slab',f'{g}.tunnel',(a-.6,b+.6),(bed-.45,bed-.05),(Z1+.02,249.),g=g+'.tunnel',col=(.16,.15,.14)); [lamp((a+b)/2,y+4.,z,(1.,.45,.2),3,5,12.) for z in (228.,238.)]
+    keep('the terminus in the rock',X0-1,X1+1,bed-1,y+10.5,133.,250.); ROOMS.append(dict(name='terminus',owner='skeleton',at=((X0+X1)/2,y,Z0+20),size=(X1-X0,8.4,Z1-Z0),why='M2, M19'))
+    STARTS.append(('terminus, from the market',(w0+w1)/2,y,134.,'none: the way joins the floor of the market at -24')); STARTS.append(('the long stair to the pump shaft (M19)',X1-1.,y,170.,'a stair down from the east platform; its door is not cut yet'))
+# ---- the station: the south house gets a hall at the street and a platform at the track. band.py leaves out its old solid house
+def station(x0,x1,z0,z1,rail):
+    g='station'; t=.5; y0,y1=1.4,8.4; P_=rail+1.1; top=35.4
+    for q in range(4): bx('slab',f'{g}.step{q}',(x0-.4-.42*(4-q),x0-.42*(3-q)-.4),(-.3,.28*(q+1)),(10.3,16.3),g=f'{g}.steps',mat=2,col=PAVE,dist=3,walk=True)      # five real steps of 28 cm: four here, the fifth is the floor
+    W=[bx('wall',f'{g}.hall.w',(x0,x0+t),(y0,y1),(z0,z1),on=[f'{g}.base1'],col=LACQ,g=g,dist=3,arch=(1.7,2.9,.9)),bx('wall',f'{g}.hall.e',(x1-t,x1),(y0,y1),(z0,z1),on=[f'{g}.base1'],col=LACQ,g=g,dist=3,arch=(1.2,2.4,.6)),bx('wall',f'{g}.hall.n',(x0+t,x1-t),(y0,y1),(z0,z0+t),on=[f'{g}.base1'],col=LACQ,g=g,dist=3),bx('wall',f'{g}.hall.s',(x0+t,x1-t),(y0,y1),(z1-t,z1),on=[f'{g}.base1'],col=LACQ,g=g,dist=3)]
+    xm=(x0+x1)/2; L_=z1-z0; ps=[bx('column',f'{g}.hall.post{q}',(xm-.4,xm+.4),(y0,y1-2.4),(z-.45,z+.45),on=[f'{g}.base1'],col=(.36,.02,.02),g=g,dist=3) for q,z in enumerate((z0+L_*.26,z0+L_*.5,z0+L_*.74))]; W.append(bx('beam',f'{g}.hall.beam',(xm-.6,xm+.6),(y1-2.4,y1),(z0+t,z1-t),on=ps+[W[2],W[3]],col=(.36,.02,.02),g=g,dist=3))      # three red posts and a beam in the middle of the hall: the house above is 20 m high
+    bx('slab',f'{g}.ceiling',(x0,x1),(y1,y1+1.),(z0,z1),on=W,g=g,dist=3); bx('shell',f'{g}.house1',(x0,x1),(y1+1.,P_-1.2),(z0,z1),on=[f'{g}.ceiling'],mat=0,col=LACQ,g=g,dist=3)
+    bx('slab',f'{g}.platform',(x0,x1),(P_-1.2,P_),(z0,z1),on=[f'{g}.house1'],mat=2,col=PAVE,g=g,dist=3,walk=True)
+    R_=[bx('wall',f'{g}.upper.e',(x1-t,x1),(P_,top-1.),(z0,z1),on=[f'{g}.platform'],col=LACQ,g=g,dist=3,arch=(1.2,2.4,.6)),bx('wall',f'{g}.upper.s',(x0,x1-t),(P_,top-1.),(z1-t,z1),on=[f'{g}.platform'],col=LACQ,g=g,dist=3)]
+    R_+=[bx('column',f'{g}.upper.post{q}',(x-.45,x+.45),(P_,top-2.6),(z-.45,z+.45),on=[f'{g}.platform'],col=(.36,.02,.02),g=g,dist=3) for q,(x,z) in enumerate(((x0+.45,z0+.45),(x0+3.4,z0+.45),(x0+.45,z0+4.9),(x0+.45,z0+9.3)))]
+    R_+=[bx('beam',f'{g}.upper.beam0',(x0,x0+.9),(top-2.6,top-1.),(z0,z1-t),on=[R_[2],R_[4],R_[5],R_[1]],col=(.36,.02,.02),g=g,dist=3)]; R_+=[bx('beam',f'{g}.upper.beam1',(x0+.9,x1-t),(top-2.6,top-1.),(z0,z0+.9),on=[R_[3],R_[0],R_[-1]],col=(.36,.02,.02),g=g,dist=3)]      # beams from post to post: they carry the room over the track, the roof and the tower
+    bx('slab',f'{g}.upper',(x0,x1),(top-1.,top),(z0,z1),on=R_,g=g,dist=3)
+    bx('slab',f'{g}.edge',(x0+.02,x1),(P_-.6,P_),(3.4,z0-.02),on=[f'{g}.platform'],mat=2,col=PAVE,g=g,dist=3,walk=True); db((x0,x1),(P_,P_+.02),(3.55,3.85),0,(.62,.55,.12),dist=3)      # the platform's edge, cast to it, 10 cm from the track's deck
+    [lamp(x,y,z,(1.,.55,.25),7,3) for x,y,z in ((193.5,6.5,9.),(193.5,6.5,15.),(193.5,33.6,8.),(193.5,33.6,15.))]; [db((x0+.1,x0+.18),(P_+.95,P_+1.05),(z0+.7,z1-.5),3,(.36,.02,.02),dist=3)]; [db((x0+.1,x0+.18),(P_,P_+1.),(z,z+.08),3,(.36,.02,.02),dist=3) for z in np.arange(z0+1.6,z1-.6,1.2)]; [db((192.2,192.7),(y0+.38,y0+.46),(z,z+2.2),11,WOOD,dist=3) for z in (6.6,)]; [db((x1-1.3,x1-.8),(P_+.38,P_+.46),(z,z+2.2),11,WOOD,dist=3) for z in (6.4,14.6)]
+    ROOMS.append(dict(name='station platform',owner='skeleton',at=((x0+x1)/2,P_,(z0+z1)/2),size=(x1-x0,5.8,z1-z0),why='M2: a crowd, porters, the 6:10'))
+    zm=(z0+z1)/2; STARTS.append(('station, foot of the porters\' stair',x1+.4,1.4,zm,f'a stair from the hall\'s back door (2.4 m wide) up to the platform\'s back door at y {P_:.1f}, same x and z')); STARTS.append(('station, head of the porters\' stair',x1+.4,P_,zm,'its upper end'))
+# ---- the storm doors: two steel leaves over the stair that comes up to the start square. They stand open; shut, they lie over the well, level with the square. One small leaf in the south one is wound by hand
+def stormdoors():
+    g='storm'; X=(13.5,19.4); y=0.
+    for e,(z0,z1,f,sg) in enumerate(((84.55,84.8,'prow.stair.front9',-1),(93.2,93.45,'prow.stair.back9',1))):
+        ft=[bx('beam',f'{g}.foot{e}.{q}',(u-.5,u+.5),(y,y+.45),(z0-.35,z1+.35),on=[f],col=IRON,strong='steel',rho=78.,g=f'{g}{e}',fix=[f],dist=1) for q,u in enumerate((X[0]+.9,X[1]-.9))]; [db((u-.7,u+.7),(y,y+.05),(z0-.55,z1+.55),3,(.16,.16,.17),dist=1) for u in (X[0]+.9,X[1]-.9)]      # two hinge blocks of solid steel on plates bolted right through the floor. A storm on the open leaf pushes with 98 kN, 2 m up: lying loose it would tip over. Two, not one long beam: that would bend with the floor
+        lf=f'{g}.leaf{e}'; bx('wall',lf,X,(y+.45,y+3.75),(z0,z1),on=ft,col=RUST,strong='steel',rho=16.,g=f'{g}{e}',dist=1)
+        for v in range(5): u=X[0]+.5+v*(X[1]-X[0]-1.)/4; db((u-.09,u+.09),(y+.5,y+3.7),(z0-.12,z1+.12),3,(.20,.08,.05),dist=1)
+        for v in (.9,2.2,3.5): db(X,(y+v-.07,y+v+.07),(z0-.1,z1+.1),3,(.20,.08,.05),dist=1)
+    db((17.55,18.75),(y+.95,y+3.05),(84.42,84.5),3,(.55,.45,.12),dist=1); DR.append((4,(18.15,y+2.,84.36),(.32,.32,.06),0,3,(.62,.10,.05),0,(),1,None)); lamp(18.1,y+3.4,84.0,(1.,.35,.15),4,1,9.)      # the small leaf, 1.2 by 2.1 m, with its hand wheel
+    ROOMS.append(dict(name='storm doors',owner='skeleton',at=(16.4,y,89.),size=(6.,3.3,6.6),why='M9, M19, M20: one small leaf, wound by hand, in sight of the last street'))
