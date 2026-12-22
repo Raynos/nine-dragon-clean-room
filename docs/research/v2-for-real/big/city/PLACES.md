@@ -14,7 +14,9 @@ From the start square, on foot: no lift, no ladder, no climbing.
   mission 12 shut), the gorge, the seven rings of the main tower, the highest
   roof, and the four edges of the city. The stricter rule for main ways (stairs
   1.5 m, streets 2 m) is not met yet everywhere.
-- **The game's own body has walked none of these ways yet, as far as I know.**
+- **The game's own body** has walked one of these ways: the porters' stair of
+  the station (5), from the hall to the platform and back, 12 times out of 12,
+  with the game's fix c14137d4.
 - "Yes" means at least one floor of the place, or half the ground under its
   roofs. The numbers say how many of its floors he reaches.
 
