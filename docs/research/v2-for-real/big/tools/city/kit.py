@@ -183,6 +183,7 @@ def seat(name,p,q,top,w,on,dep=1.8,out=1.4,into=.6,dist=None):
     else: return [],[]
     L=math.dist(p,q); u=((q[0]-p[0])/L,(q[1]-p[1])/L); m=(out-into)/2; add('beam',name,(p[0]+u[0]*m,top-dep/2,p[1]+u[1]*m),(w,dep,out+into),math.degrees(math.atan2(-u[1],u[0]))+90,on=[on],col=CONC,g=name,dist=dist,fix=holds); return [name],[tw+'.*'] if tw in TOWER else holds
 DECK=.45      # metres of concrete
+LANDINGS={'drum E-54':(5,6,7),'drum E-147':(2,3)}      # where the hall of a bridge is left open, about 5 m long, to land there from the air (mission 4)
 def roofed(name,mx,mz,y,L,w,yw,dist=None,clear=()):
     """the timber hall of a covered bridge, open at both ends so that one walks through: a latticed wall along each side and a roof across, in lengths of under 3 m with a gap between, so that the bridge can bend under them: at 4 m the walls bent with it and sheared off"""
     q=P[IX[name]]
@@ -190,6 +191,11 @@ def roofed(name,mx,mz,y,L,w,yw,dist=None,clear=()):
     # the lengths end where the span is cut into blocks for the test. All the bending of a block sits in the seam between two, and a wall across a seam got 2.2 times what it has in truth (174% for 79%). So the test cannot judge what the bending does to the walls: that is summed by hand in SKELETON.md
     S=q['size'][0]; nb=max(1,math.ceil(S/6-1e-9)) if q['kind']=='truss' else 1; ends=sorted({-L/2,L/2}|{-S/2+S*m/nb for m in range(1,nb) if abs(-S/2+S*m/nb)<L/2-.5}); LEN=[(p+(r-p)*(m+.5)/k,(r-p)/k-.2) for p,r in zip(ends,ends[1:]) for k in (max(1,math.ceil((r-p)/2.8)),) for m in range(k)]; a=math.radians(yw); at=lambda u,v:(mx+math.cos(a)*u+math.sin(a)*v,mz-math.sin(a)*u+math.cos(a)*v)
     for i,(u,l) in enumerate(LEN):
+        if i in LANDINGS.get(name,()):
+            for e in (-1,1):
+                x,z=at(u,e*(w/2-.1)); dress((x,y+1.,z),(l+.2,.08,.1),yw,11,WOOD,dist=dist)
+                for o in (-l/2,0.): x,z=at(u+o,e*(w/2-.1)); dress((x,y+.5,z),(.08,1.,.08),yw,11,WOOD,dist=dist)
+            continue
         for e in (-1,1): x,z=at(u,e*(w/2-.125)); add('wall',f'{name}.hall.{"l" if e<0 else "r"}{i}',(x,y+1.675,z),(l,3.35,.25),yw,on=[name],mat=11,col=WOOD,g=name,dist=dist,strong='timber',fix=[name],clear=list(clear)); dress((x,y+.03,z),(l,.06,.31),yw,3,(.015,.014,.013),dist=dist)      # the dark line at its foot is the slip joint: the hall is only fixed after the deck has been poured and has settled, so the sag of the bridge does not shear its walls
         x,z=at(u,0.); add('slab',f'{name}.hall.roof{i}',(x,y+3.475,z),(l,.25,w),yw,on=[f'{name}.hall.l{i}',f'{name}.hall.r{i}'],mat=11,col=WOOD,g=name,dist=dist,strong='timber',clear=list(clear))
 def arcbridge(name,a,b,y,w=5.,rise=None,t=1.0,on=('rock','rock'),covered=False,dist=None,col=CONC,lit=.4,shops=False):

@@ -128,7 +128,7 @@ def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=(),brace=()):
             for k in range(nz):
                 x,z=x0+(i+.5)*bx,z0+(k+.5)*bz; rr=random.Random(f'{name}{j}{i}{k}'); H=y1-y0
                 if (i,k) in hole or i in (0,nx-1) or k==0 or (j and rr.random()<.2) or max(float(ground(x+u,z+v)) for u in (-4,4) for v in (-4,4))>y0+.5: continue
-                h=rr.choice((3.6,6.6,6.6)); add('shell',f'{name}.{j}.shop{i}.{k}',(x,y0+h/2,z),(bx-3.8,h,bz-3.8),0,on=[f'{name}.{j-1}.floor{i}.{k}'] if j else ['rock'],mat=1,col=rr.choice(SHED+HOME),em=.6,g=f'{name}.{j}.shop{i}.{k}',dist=dist,strong='timber'); lamp(x+bx/2,y0+5,z,i=5,d=dist); shanty(lambda u,d,x=x,z=z:(x+u,z+d),bx-4,y0+h,-(bz-4)/2,bz-4,0,dist,rr,H-h-2.5)
+                h=rr.choice((3.6,6.6,6.6)); add('shell',f'{name}.{j}.shop{i}.{k}',(x,y0+h/2,z),(bx-4.2,h,bz-4.2),0,on=[f'{name}.{j-1}.floor{i}.{k}'] if j else ['rock'],mat=1,col=rr.choice(SHED+HOME),em=.6,g=f'{name}.{j}.shop{i}.{k}',dist=dist,strong='timber'); lamp(x+bx/2,y0+5,z,i=5,d=dist); shanty(lambda u,d,x=x,z=z:(x+u,z+d),bx-4.4,y0+h,-(bz-4.4)/2,bz-4.4,0,dist,rr,H-h-2.5)      # 4.2 m less than the bay: at least 0.9 m stays free between a shop and the walls beside a stair
         for i in range(nx):
             x=x0+(i+.5)*bx; lamp(x,y0+4,z0+2.5,i=4,d=dist); dress((x,y0+1.8,z0+4.4),(bx-1.5,3.6,.3),0,8,WOOD,p=(3.4,),dist=dist,seed=i+j*9)
             if (i+j)%2: c=NEON[(i*3+j)%6]; dress((x+2,y0+7,z0+3.6),(1.4,4.4,.3),90,4,c,dist=dist,seed=i*7+j); lamp(x+2,y0+7,z0+2.6,c,5,dist)
@@ -206,7 +206,7 @@ def zero_street(k,s0,s1,off,w=8.,step=8.):
         if i%2: lamp(m[0],4.2,m[1],i=3.4)
 def holes_in_street():
     """what stands in the street at 0 stands in a hole of its own, 5 cm wider all round: the feet of the railway and of the great arch, the ends of the dam, the landings of the roads. A slab that lay on them was held like a clamp, and sank with them"""
-    big=[q for q in P if q['kind'] in ('foundation','column','wall','slab') and not q['id'].startswith(('zero.','rise.','square','stair')) and q['id'].split('.')[0] in ('line','arch','dam','land','d') and q['c'][1]-q['size'][1]/2<.05 and q['c'][1]+q['size'][1]/2>-.75]
+    big=[q for q in P if q['kind'] in ('foundation','column','wall','slab') and not q['id'].startswith(('zero.','rise.','square','stair')) and q['id'].split('.')[0] in ('line','arch','dam','land','d','high') and q['c'][1]-q['size'][1]/2<.05 and q['c'][1]+q['size'][1]/2>-.75]
     for s in [q for q in P if q['id'].startswith('zero.') and q['kind']=='slab']:
         a=math.radians(s['yaw']); ux,uz,vx,vz=math.cos(a),-math.sin(a),math.sin(a),math.cos(a); L,H,W=s['size']; x0,y0,z0=s['c']; cuts=[]
         for q in big:

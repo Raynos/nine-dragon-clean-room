@@ -61,7 +61,7 @@ def station(x0,x1,z0,z1,rail):
 # ---- the west and the east gate: two road tunnels from the street at 0 to the edge of the city
 def tunnel(k,sg,zc,xs,road):
     """from x = xs (the mouth, sg says on which side) to 250, 10 m wide and 9 m high inside. Lining: a floor, two walls of 1 m, a roof of 2.6 m that carries itself and ten metres of rock. road: from here the street's floor runs to the mouth"""
-    g=f'tunnel.{k}'; X=lambda a,b:tuple(sorted((sg*a,sg*b))); n=max(1,round((250-xs)/9.5)); L=(250-xs)/n; hole(*X(xs,250.),-.65,11.65,zc-6.05,zc+6.05)
+    g=f'tunnel.{k}'; X=lambda a,b:tuple(sorted((sg*a,sg*b))); n=max(1,round((250-xs)/9.5)); L=(250-xs)/n; hole(*X(xs-8.,250.),-.65,11.65,zc-6.05,zc+6.05)      # cut from 8 m before the mouth: the cliff leans out there and stood in the gate
     m=max(1,round((xs-road)/10.)); r=(xs-road)/m
     for q in range(m): bx('slab',f'{g}.road{q}',X(road+r*q+.02,road+r*(q+1)),(-.6,0.),(zc-5.,zc+5.),g=f'{g}.road{q}',mat=2,col=PAVE,dist=2,walk=True); lamp(sg*(road+r*(q+.5)),4.5,zc+(4. if q%2 else -4.),(1.,.68,.36),5,2)
     for q in range(n):
@@ -80,7 +80,8 @@ def supper():
     hole(X0,X1,lo,top,Z0,Z1,(.95,.70,.30)); hole(d0,d1,dy,dy+5.6,Z1,12.,(.9,.6,.3))
     ed=[-47.48]+[(a+b)/2 for a,b in zip(zs,zs[1:])]+[Z1]; load=24.5+(11*26.+180.)/6.
     far=bx('wall',f'{g}.far',(X1+.02,-35.6),(-246.,top),(Z0-w,Z0),g=g,col=ST,dist=d); north=bx('wall',f'{g}.north',(X0+w,-70.),(lo,top),(Z0,Z0+w),g=g,col=ST,dist=d)      # the far wall stands straight ahead of the wooden doors: here the telephone hangs
-    S=[bx('wall',f'{g}.south{k}',x,y,(Z1-w,Z1),g=g,col=ST,dist=d,on=o,clear=[f'{g}.wall{k}.{len(zs)-1}']) for k,x,y,o in ((0,(X0+w,d0),(lo,dy+5.6),'rock'),(1,(d1,X1-w),(lo,dy+5.6),'rock'))]; S.append(bx('wall',f'{g}.south2',(X0+w,X1-w),(dy+5.6,top),(Z1-w,Z1),g=g,col=ST,dist=d,on=S[:2]))
+    S=[bx('wall',f'{g}.south{k}',x,y,(Z1-w,Z1),g=g,col=ST,dist=d,on=o,clear=[f'{g}.wall{k}.{len(zs)-1}']) for k,x,y,o in ((0,(X0+w,d0),(lo,dy+5.6),'rock'),(1,(d1,-59.82),(lo,dy+5.6),'rock'))]; S.append(bx('wall',f'{g}.south1.door',(-59.8,X1-w),(lo,dy+5.6),(Z1-w,Z1),g=g,col=ST,dist=d,on='rock',arch=(1.2,3.4,.05),clear=[f'{g}.wall1.{len(zs)-1}'])); bx('slab',f'{g}.floor.door',(-59.18,-56.82),(lo,fl),(Z1-w,Z1+.02),g=f'{g}.floor.door',mat=2,col=PAVE,dist=d,walk=True); bx('slab',f'{g}.floor.sill',(-69.98,X1-w-.02),(lo,fl),(Z0-w+.02,Z0-.02),g=f'{g}.floor.sill',mat=2,col=PAVE,dist=d,walk=True)      # the warm wall at the end of the way from the Black Streets (M12): 2.4 m wide, 2.6 high, x -59.2 to -56.8
+    S.append(bx('wall',f'{g}.south2',(X0+w,X1-w),(dy+5.6,top),(Z1-w,Z1),g=g,col=ST,dist=d,on=S[:3]))
     for q,(z0,z1) in enumerate(zip(ed,ed[1:])):
         ws=[bx('wall',f'{g}.wall{e}.{q}',x,(lo,top),(max(z0,Z0 if e==0 else Z0-w),z1-.02),g=g,col=ST,dist=d) for e,x in enumerate(((X0,X0+w),(X1-w,X1)))]
         ps=[bx('column',f'{g}.p{q}.{e}',(x-1.8,x+1.8),(lo,top),(zs[q]-1.8,zs[q]+1.8),on=[bx('foundation',f'{g}.pad{q}.{e}',(x-2.4,x+2.4),(lo-1.6,lo),(zs[q]-2.4,zs[q]+2.4),g=g,dist=d)],g=g,col=ST,dist=d) for e,x in enumerate((A,B))]

@@ -1083,6 +1083,13 @@ rooms are not drawn yet, only the floors, the arches and the stair house.
 - **The landings of cross W, cross E, low W and low E** are 4.4 m thick instead of 2.6.
 - **The west and the east gate** are road tunnels now, elsewhere than before: see above.
 - **The supper hall** is new: dig nothing at x -80 to -55, z -45 to 12, y -246 to -197.
+- **The supper hall has a second way out** (M12): the warm wall, x -59.2 to -56.8, from the floor
+  at -242.8 up to -240.2, through the south wall at z 6.8 to 8.0. The stair behind it is the
+  under city's. The trench between the hall and the station's quay (z -46.2 to -45) has a floor.
+- **Two landing places without a roof** on the Drum's covered bridges, for M4: on E -54 round
+  (179.4, 134), 5.7 m long, and on E -147 round (175, 145.4), 4.6 m long, with a low rail.
+- **The gate tunnels** are cut free from 8 m before the mouth: the cliff stood in the west gate.
+- **The shops in the start block** are 0.4 m smaller each way, so 0.9 m stays free beside a stair.
 - **The terminus** reaches up to -10.9 now, not -13.8, and 0.3 m further out on each side. Its
   ribs hang at 6.7 m over the platform.
 - **The main tower's feet** go down to -246 all round, 38 to 52 m from its middle.
