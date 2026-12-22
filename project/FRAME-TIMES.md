@@ -169,6 +169,46 @@ waited for: the middle of the rounds, in milliseconds. "Chip" is that without th
 - Beside it: one Python on one core, an iPhone simulator, load 13 falling to 10. The chip's work and
   the processor's overlap a little, so "chip" is good to a few tenths.
 
+### Mission 1, played pages (22 December, afternoon)
+
+The finished picture of the real game page, drawn again 15 times in a row without the game, 1920 x 1200.
+That time by 15 is the slower of chip and processor, here the chip. Everything is taken by turns; the
+Mac was busy (load 20 to 60), so only what points the same way in every round counts. No window was
+held for the parts.
+
+| Picture (commit 25f29e75)    | Rounds | Milliseconds |
+|------------------------------|-------:|-------------:|
+| Rocking car, `at=five`       |      1 |          5.7 |
+| The same with the new towers |      2 |      6.7-6.8 |
+| Zhen's fight, `at=fight`     |      2 |      5.4-5.5 |
+| The same with the new towers |      2 |      6.8-7.3 |
+
+- **The new towers cost about 1.6 ms in the fight and 1.0 on the rocking car.** The limit was 1.5; the
+  lead let them be switched on. Triangles of all passes in the fight: 0.6-0.8 M before, 1.2-1.4 M with them.
+- The processor needs 3 to 5 ms a picture there, giving orders and playing together.
+
+**Where it goes,** the fight without the new towers, four rounds, load 42. One pass is left out at a
+time and its last picture stays, so nothing else changes. The whole was about 7.1 ms at that load.
+
+| Pass                               | Costs | Lowest-highest | Rounds |
+|------------------------------------|------:|---------------:|-------:|
+| Main pass                          |   4.7 |        3.4-4.8 | 4 of 4 |
+| Corner shade and haze put together |   1.0 |        0.6-1.5 | 4 of 4 |
+| of it corner shade                 |   0.8 |       -0.3-1.7 | 3 of 4 |
+| Steady edges                       |   0.4 |       -0.3-0.6 | 3 of 4 |
+| Haze, both small passes            |   0.8 |       -0.4-1.4 | 3 of 4 |
+| Glow                               |   0.2 |       -0.4-0.4 | 2 of 4 |
+
+The rows overlap, so they don't add up: "put together" contains the two below it that it calls.
+
+**The empty deep street,** two rounds in the quiet window of 15:41, load 25: whole 9.2 to 9.7, without
+the mirror 1.5 less in both rounds, without the 128 lamps 0.9 to 2.1 less. Haze and shadows: no
+difference that could be told from the noise (0.2 and less).
+
+- Void: the first towers' readings of 15:38. They waited for each single picture, and the browser gives
+  that answer only with its next picture, up to 16 ms later.
+- Not measured: the new guards, and the owner's window size.
+
 ### The walk page (B8c, B8d)
 
 In the window, load 6 to 9.
@@ -249,5 +289,5 @@ needs one page with all of them, and there is none yet.
 ```sh
 node tools/bench/quiet.mjs                 # all of the above, in the timing lock
 node tools/bench/quiet.mjs --only draws    # or look, page, fight
-node tools/bench/quiet.mjs --window        # holds the other helpers meanwhile: warn them first
+node tools/bench/quiet.mjs --window        # holds everybody's browsers and tests: only on the lead's word
 ```
