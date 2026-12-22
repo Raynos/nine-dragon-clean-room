@@ -33,7 +33,7 @@ export function furnish(s: Set4): Left {
   // (the sign is teal, and pink where it is broken, as in picture 11: the only colours in here, on the pillars and in the water)
   shape.lamp({ at: [-2.5, 2.9, -Z + 0.7], colour: TEAL, power: 18, reach: 15, kind: 'sign' }); shape.lamp({ at: [-0.3, 3, -Z + 0.6], colour: [1, 0.14, 0.38], power: 13, reach: 13, kind: 'sign' });
   // (and a warm one before the counter: whoever sits there has a face, and the sign only an edge of her)
-  shape.lamp({ at: [-0.5, 1.75, -Z + 3.5], colour: [1, 0.66, 0.42], power: 7, reach: 4.5, kind: 'room' });
+  shape.lamp({ at: [0.7, 1.8, -Z + 3.6], colour: [1, 0.86, 0.88], power: 8, reach: 4.5, kind: 'room' });
   // lamps at the height of a knee, under black shades: the water is lit, and nothing above a belt
   for (const [x, z] of [[-6.6, -7], [6.6, -7], [-7.6, 0], [7.6, 0.4], [-6, 6.8], [6, 6.6], [0, -10.6], [-2.4, 11.6], [2.6, 17]] as const) knee(s, x, z);
   const tables: Table[] = [], loads: Load[] = [];
