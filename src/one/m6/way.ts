@@ -5,31 +5,33 @@ import type { Beat, Extra, Game, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { rooms, Theatre } from '../../kit/rooms/seats';
 import type { View } from '../../kit/room';
-import { bodyOf } from '../../kit/people';
-import type { Hero } from '../../hero/hero';
-import type { HeroState } from '../../hero/state';
+import { ROLES, type Who } from '../m3/folk';
+import { headed, Standing } from '../standing';
 import { black, talk, waits } from '../plain';
 import { BLOCK, HOIST } from './ground';
 import { AtWork } from './her';
 import { COUNT } from './more';
 
 const near = (a: Vec, b: Vec, r: number, up = 1.6): boolean => Math.hypot(a.x - b.x, a.z - b.z) < r && Math.abs(a.y - b.y) < up;
-/** somebody who only stands there: one of the kit's bodies, until the finished ones come */
+/** somebody who only stands there and looks at him: the people of mission 3 (Kang in his red coat, Yun). Made when first drawn */
 class Stands implements Extra {
-  private body: Hero | null = null; private readonly st: HeroState;
-  constructor(private readonly game: Game, private readonly who: string, at: { at: Vec; facing: number }) { this.st = { pos: { ...at.at }, facing: at.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false }; game.extras.add(this); }
-  draw(dt: number): void { if (!this.body) { this.body = bodyOf(this.who, false); this.game.scene.add(this.body.group); } const p = this.game.hero.pos; this.st.lookAt = near(p, this.st.pos, 9, 4) ? { x: p.x, y: p.y + 1.5, z: p.z } : null; this.body.update(dt, this.st); }
-  stop(): void { this.body?.group.removeFromParent(); this.game.extras.delete(this); }
+  private s: Standing | null = null;
+  constructor(private readonly game: Game, private readonly who: Who, private readonly at: { at: Vec; facing: number }) { game.extras.add(this); }
+  draw(dt: number): void {
+    const { game, at } = this; if (!this.s) { const s = (this.s = new Standing(game.scene, ROLES[this.who], { ...at.at, facing: at.facing })); s.looks = () => (near(game.hero.pos, s.pos, 9, 4) ? game.hero.pos : null); s.speaks = () => (game.line?.includes(this.who) ?? false); if (this.who === 'kang') void headed(s.body, 'kang'); }
+    this.s.tick(dt); this.s.draw(dt);
+  }
+  stop(): void { this.s?.stop(); this.game.extras.delete(this); }
 }
 
 /** a talk with whoever has a part in it standing there */
-const told = (id: string, from: string, who: readonly (readonly [who: string, mark: string])[]): Beat => (c) => {
+const told = (id: string, from: string, who: readonly (readonly [who: Who, mark: string])[]): Beat => (c) => {
   const { game } = c; game.put(from); const all = who.map(([w, m]) => new Stands(game, w, game.marks[m])), t = game.talk(id);
   return { ...t, hands: 'none', tick: (dt) => t.tick(dt), stop() { t.stop(); for (const s of all) s.stop(); } };
 };
 /** Step 1. He walks up to the door, and Kang has opened before he can knock */
 export const door: Beat = (c) => {
-  const { game } = c; if (c.fresh) game.put('start'); const at = game.marks.door.at, kang = new Stands(game, 'noodle', game.marks.kang); let t: Playing | null = null;
+  const { game } = c; if (c.fresh) game.put('start'); const at = game.marks.door.at, kang = new Stands(game, 'kang', game.marks.kang); let t: Playing | null = null;
   return { get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { if (!t) { if (near(game.hero.pos, at, 1.7)) t = game.talk('fist-up'); return 'on'; } return t.tick(dt); }, skip() { t ??= game.talk('fist-up'); }, stop() { t?.stop(); kang.stop(); } };
 };
 
@@ -64,7 +66,7 @@ const after = (...all: Beat[]): Beat => (c) => {
   };
 };
 export const lastScene = after(black('Who is it?'), black('Su Wan.'));
-export const hisPlay = told('his-play', 'door', [['noodle', 'kang']]), supper = told('supper', 'table', [['noodle', 'kang'], ['yun', 'supper']]);
+export const hisPlay = told('his-play', 'door', [['kang', 'kang']]), supper = told('supper', 'table', [['kang', 'kang'], ['yun', 'supper']]);
 
 /** C7: the roof drops, and he slides off it into the room below. Black for now, with her two words */
 export const c7: Beat = (c) => { const p = black('Inside. Go.', 3.2)(c) as Playing, { game } = c; game.sound('m6/roof-drops.inside'); game.sound('block_fall', { x: 0, y: 0, z: 0 }); return p; };

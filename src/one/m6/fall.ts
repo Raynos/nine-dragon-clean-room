@@ -7,6 +7,9 @@ import { ApartView } from '../../kit/apart-view';
 import type { Scene } from '../../kit/bout';
 import { bouts, House, LEANS, type Part } from '../../kit/bouts/house';
 import { M } from '../../metrics';
+import { type HourLight } from '../../look/light/hour-light';
+import { toSun } from '../../look/light/hours';
+import { swing, worn } from './dress';
 import { carries, COUNT, sceneOf, stairOf, type StairMark } from './more';
 
 /**
@@ -74,13 +77,19 @@ export class Fall implements Extra {
     // the twelve behind the dresser are the ones who never got down the stair. If it was clear the room has a table and a kettle in it, and nobody
     const [dresser] = this.house.jams; if (stair === 'clear') { dresser.open = true; dresser.people = 0; } else dresser.people = COUNT.twelve;
     settle(this.house, s, beat); this.was = this.house.part; game.cam.yaw = game.hero.facing + Math.PI; game.cam.pitch = -0.2; game.cam.cut();
-    this.tally = new Tally(stair); this.tally.settle(Tally.goal(this.house, stair)); game.extras.add(this); falls.set(game, this);
+    this.tally = new Tally(stair); this.tally.settle(Tally.goal(this.house, stair)); game.extras.add(this); falls.set(game, this); worn.by = this.house;
   }
   /** the house of this place, as it stands; anew if a beat is begun again */
   static of(game: Game, beat: FallBeat, fresh: boolean): Fall { const f = falls.get(game); if (f && !fresh) return f; f?.stop(); return new Fall(game, beat); }
+  /** Whoever jumps far lands on the lid over the old stair instead of under it, and the house waits for him on the landing below. It gives way under him, once he has stood there a moment */
+  private lid = 0;
+  private through(): void {
+    const { game, house: { part } } = this, { hero } = game, p = hero.pos; if (!later(part, 'seam') || part === 'out' || !hero.grounded || p.y < 15.5 || p.z < 23.5) { this.lid = 0; return; }
+    if ((this.lid += M.tick) < 0.4) return; this.lid = 0; const { stop } = this.house as unknown as Inside; game.sound('land_heavy'); game.put({ at: part === 'seam' || part === 'quiet' ? { x: 11.1, y: 13.1, z: 25 } : { ...stop }, facing: 0 });
+  }
   /** once a tick, by the beat that is on, after the fight's own */
   play(): 'on' | 'lost' {
-    const { house: h, game, tally } = this; h.tick(game.hand);
+    const { house: h, game, tally } = this; h.tick(game.hand); this.through();
     if (h.part !== this.was) { this.heard(h.part); this.was = h.part; }
     if (tally.tick(Tally.goal(h, tally.stair), M.tick)) game.sound('table_tap');
     return h.ended === 'failed' ? 'lost' : 'on';
@@ -90,7 +99,15 @@ export class Fall implements Extra {
     if (p === 'doors') game.cue('second-door'); if (p === 'dust') { game.cue('listen'); game.cue('dust'); } if (p === 'peng') game.cue('wardrobe');
     if (p === 'stair') game.cue('one-stair'); if (p === 'quiet') game.hero.soft = 'soft';
   }
-  draw(dt: number): void { const { game } = this; this.view ??= new ApartView(this.house, this.group()); this.view.draw(dt, game.hero.pos, game.camera); }
+  private lights: { swings: THREE.PointLight; way: THREE.PointLight } | null = null;
+  draw(dt: number): void {
+    const { game, house } = this;
+    // (floors, walls, furniture and lamps are dress.ts's: the view gets a house without lamps and without the block of light that shows the way)
+    this.view ??= new ApartView(Object.create(house, { lamps: { value: [] }, light: { value: null } }) as House, this.group(), { bare: true, shards: new THREE.Color(0.3, 0.22, 0.15) });
+    this.view.draw(dt, game.hero.pos, game.camera); evening(game.light); swing.tick(house, dt, game.hero.pos); worn.papers?.(house);
+    if (!this.lights) { this.lights = { swings: new THREE.PointLight(0xffb060, 16, 9, 1.7), way: new THREE.PointLight(0xff7a22, 13, 7, 1.6) }; this.own?.add(this.lights.swings, this.lights.way); }
+    const { swings, way } = this.lights; swings.position.copy(swing.near); swings.intensity = swing.lit ? 16 : 0; way.position.copy(swing.way);
+  }
   /** all that the view draws hangs together, so that it goes together; the fog it turns is the real scene's */
   private own: THREE.Group | null = null; private fog: THREE.Scene['fog'] = null;
   private group(): THREE.Scene {
@@ -99,14 +116,22 @@ export class Fall implements Extra {
     return own as unknown as THREE.Scene;
   }
   stop(): void {
-    if (this.broken) return; this.broken = true; this.free(); const { game, house, scene } = this, { world } = game.fight.phys;
+    if (this.broken) return; this.broken = true; if (worn.by === this.house) worn.by = null; this.free(); const { game, house, scene } = this, { world } = game.fight.phys;
     for (const s of house.apart.sections) { for (const p of [...s.pieces, ...s.loads]) world.removeRigidBody(p.body); if (s.frame) world.removeRigidBody(s.frame); }
     world.removeRigidBody((house as unknown as Inside).bar); for (const r of house.rings) scene.place.anchors.removeBuilding(r.a.id);
-    game.hero.empty(); game.hero.soft = null; game.fight.moves = this.moves as typeof game.fight.moves; game.extras.delete(this); falls.delete(game);
+    game.hero.empty(); game.hero.soft = null; game.fight.moves = this.moves as typeof game.fight.moves; game.extras.delete(this); falls.delete(game); worn.papers?.(null);
     this.own?.removeFromParent(); game.scene.fog = this.fog;
   }
 }
 const falls = new WeakMap<Game, Fall>();
+
+/** The flat stands open to the east, and he falls in the evening. The city's evening sun comes from the west, behind its back wall: here it comes in at the open side, low, as far as the back wall. From a little south of east, for a neighbour stands before the rest. (The hour itself stays the city's: only the side the sun is on is this house's own, until the light takes that as an option) */
+const FROM = 119;
+function evening(light: unknown): void {
+  const air = (light as { air?: { hours: HourLight; light: { sun: unknown; again(): void }; haze: { sunWay: { value: unknown } } | null } }).air, hour = air?.hours.hour; if (!air || !hour || hour.bearing === FROM || hour.sun[0] < 0.1) return;
+  hour.bearing = FROM; const dir = toSun(hour), inside = air.hours as unknown as { way: { value: THREE.Vector3 }; at: THREE.Vector3 }; inside.way.value.set(...dir); inside.at.setScalar(1e9); if (air.haze) (air.haze.sunWay.value as THREE.Vector3).set(...dir);
+  air.light.sun = { ...(air.light.sun as object), dir }; air.light.again();
+}
 
 export const fall = (beat: FallBeat): Beat => ({ game, fresh }) => {
   const f = Fall.of(game, beat, fresh), until = UNTIL[beat];
