@@ -1,6 +1,6 @@
 // Kang on his step (missions/m01-m05.md, M3, "The boss: Kang"). Nothing moves him: whoever cuts at him goes down the stair, and whoever dashes at him goes
 // further. Then he swings, once and honestly, and somebody who stands still and holds his blade up is not moved either. Each blow that is stopped
-// after the first takes his heel back by an inch; the fourth inch takes it over the sill. His heel is his bar: there is no other.
+// after the first takes his heel back by an inch; the fifth inch takes it over the sill. His heel is his bar: there is no other.
 import * as THREE from 'three/webgpu';
 import type { Beat, Cue, Lens, Playing } from '../../../pages/one/types';
 import { clamp } from '../../core/rng';
@@ -15,13 +15,15 @@ import { KANG } from './kang-look';
 
 export const RULES = {
   /** where he stands (m, out from the sill), and where he is once his heel is over it; so many inches between the two */
-  stands: 0.62, over: -0.1, inches: 4,
+  stands: 0.62, over: -0.1, inches: 5,
   /** nobody comes nearer to the sill than this (m) */
   gate: 0.35,
   /** steps down the stair: for a cut, or a blow that was not stopped; for a dash. The first of them, how long one is (m), and how fast he goes (m/s) */
   thrown: { cut: 6, dash: 12, from: 3.2, run: 0.34, pace: 7 },
   /** what it costs him (share of his health) */
-  costs: 0.05,
+  costs: 0.07,
+  /** and what his blow does (against an ordinary one): "it would break a leg". Less for somebody who has been beaten by him once, and twice */
+  weighs: [2.8, 1.6, 0.8],
   /** Nothing works: so many tries, or so long (s), and Kang begins */
   tries: 3, waits: 22,
   /** between two of his blows (s): at first, and at the end */
@@ -43,7 +45,7 @@ const DT = M.tick;
 const IRON = new THREE.MeshStandardNodeMaterial({ color: 0x3b3d41, roughness: 0.5, metalness: 0.7 });
 
 /** what he does at each inch. The two names are the sergeant's (foes/clips), whose arm this is */
-const over = (wind: number, o: Partial<Attack> = {}): Attack => cut({ id: 'over', name: 'The iron bar', wind, recover: 1, cd: 0, from: [0, 3], reach: 3.3, arc: 200, heavy: true, knock: 0, mul: 0.7, ...o });
+const over = (wind: number, o: Partial<Attack> = {}): Attack => cut({ id: 'over', name: 'The iron bar', wind, recover: 1, cd: 0, from: [0, 3], reach: 3.3, arc: 200, heavy: true, knock: 0, mul: 1, ...o });
 /** `empty`: so many breaths before it with no blow in them. The first one moves nobody: it is where he finds out that he can stand there. Then an inch each */
 export const BLOWS: readonly { empty: number; a: Attack }[] = [
   // a big, plain, honest one, with a full second of warning
@@ -52,6 +54,8 @@ export const BLOWS: readonly { empty: number; a: Attack }[] = [
   { empty: 1, a: over(0.85) },
   // he breathes in, and waits
   { empty: 0, a: over(1.9) },
+  // both: one for nothing, and then he waits
+  { empty: 1, a: over(1.5) },
   { empty: 2, a: over(0.8) },
 ];
 const BREATH = over(0.8, { feint: true, recover: 0.02 });
@@ -68,7 +72,7 @@ export class Kang implements Mind {
   t = 0; private rest = 1.2; private z: number = RULES.stands; private openT = 0; private missed = 0; private empty = 0; private was: Foe['act'] = null; private eased = -1;
   /** how far down the stair he has to go (z, m), how long he has been on his way, and how long this stretch of it takes (s) */
   private sends: { to: number; t: number; next: number } | null = null;
-  constructor(readonly f: Foe, private readonly b: Grip, private readonly at: { x: number; y: number }, private readonly tells: (e: KangEvent) => void) {}
+  constructor(readonly f: Foe, private readonly b: Grip, private readonly at: { x: number; y: number }, private readonly tells: (e: KangEvent) => void, private readonly weight: number = RULES.weighs[0]) {}
   /** inches he has given */
   get heel(): number { return Math.max(0, this.stood - 1); }
   get over(): boolean { return this.heel >= RULES.inches; }
@@ -118,7 +122,7 @@ export class Kang implements Mind {
     if (this.over || !this.strikes || (this.rest -= DT) > 0) return true;
     // (missed twice on the same inch: he gives him more time for it)
     const { empty, a } = BLOWS[this.stood], k = this.missed >= RULES.eases ? 1 : 0, dry = this.empty < empty ? 1 : 0, id = this.stood * 4 + k * 2 + dry;
-    if (this.eased !== id) { this.eased = id; f.change([dry ? BREATH : { ...a, wind: a.wind * (k ? RULES.by : 1) }], f.kind.speed, 1, true); }
+    if (this.eased !== id) { this.eased = id; f.change([dry ? BREATH : { ...a, mul: a.mul * this.weight, wind: a.wind * (k ? RULES.by : 1) }], f.kind.speed, 1, true); }
     b.ask('over');
     return true;
   }
@@ -150,14 +154,14 @@ export class Kang implements Mind {
   }
 }
 
-/** low beside the sill: his shoes, the brass, and what is left between the two */
+/** low beside the sill: his heel, the brass, and what is left between the two. The gap is the picture, so it stands in the middle of it */
 export const shoes = (z: number, side = 1): Lens => {
-  const eye = { x: 1.55 * side, y: 0.3, z: z + 0.75 }, at = { x: 0, y: 0.13, z: z - 0.12 }, dx = at.x - eye.x, dz = at.z - eye.z;
+  const mid = z / 2, eye = { x: 1.12 * side, y: 0.21, z: mid + 0.5 }, at = { x: 0, y: 0.1, z: mid }, dx = at.x - eye.x, dz = at.z - eye.z;
   return { eye, look: { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(at.y - eye.y, Math.hypot(dx, dz)) }, fov: 40, near: 0.05 };
 };
-const kind = (made: (m: Kang) => void, at: { x: number; y: number }, tells: (e: KangEvent) => void): OwnKind => ({
+const kind = (made: (m: Kang) => void, at: { x: number; y: number }, tells: (e: KangEvent) => void, weight: number): OwnKind => ({
   id: 'sergeant', family: 'gang', name: 'Kang', zh: '', levels: [1, 20], outline: '', asks: 'Stand still, and hold your blade up.', hp: 600, speed: 0, keep: 2, poise: 1e4, radius: 0.36, height: 1.76, elite: true,
-  attacks: [BLOWS[0].a], mind: (f: Foe, b: Grip) => { const m = new Kang(f, b, at, tells); made(m); return m; },
+  attacks: [BLOWS[0].a], mind: (f: Foe, b: Grip) => { const m = new Kang(f, b, at, tells, weight); made(m); return m; },
 } as OwnKind);
 
 /** the fight as the page plays it, and `kang` for a test that wants to look at him */
@@ -172,7 +176,7 @@ export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tri
     if (e === 'throws') game.sound('land_heavy', f.pos);
     if (e === 'inch' || e === 'over') { look = RULES.shoes * (e === 'over' ? 1.5 : 1); side = fight.hero.pos.x > 0 ? -1 : 1; game.sound('step_stone', f.pos); }
     if (e === 'over') { fight.slow(0.35, 0.6); game.show('door', 'down'); }
-  }), facing: 0, committed: true });
+  }, RULES.weighs[Math.min(tries, RULES.weighs.length - 1)]), facing: 0, committed: true });
   f.wake();
   // (the sergeant's stick has a live tip: this is a plain bar)
   for (const o of dressed(game, f, KANG).body.sockets.gripR.children) if (o instanceof THREE.Mesh) o.material = IRON;

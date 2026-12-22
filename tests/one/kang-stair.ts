@@ -34,8 +34,9 @@ export async function fights(way: Way, o: { cap?: number; tries?: number; knows?
   return end('on', o.cap ?? 180);
 }
 /** Somebody who has never seen him: he tries it three times with a look in between, gets out of the way of the first two, then stands there, and falls for it now and then */
-export const learns = (misses: number): Way => {
-  let blows = 0, was = false, up = 0, next = 1.5, tries = 0;
+/** (`again`: he has been beaten once, and does not have to find it out anew) */
+export const learns = (misses: number, again = false): Way => {
+  let blows = again ? 2 : 0, was = false, up = 0, next = 1.5, tries = again ? 3 : 0;
   return (s) => {
     const { hand } = s, comes = s.left < 9; if (comes && !was) blows++; was = comes;
     if (!comes && tries < 3) { near(s, 2); if (s.d < 2.6 && s.t > next) { hand.tap('attack'); next = s.t + 4.5; tries++; } return; }
