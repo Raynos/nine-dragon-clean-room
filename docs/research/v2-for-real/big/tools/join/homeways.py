@@ -6,7 +6,7 @@ Each home falls into one of four, by what lies within 1.3 m of its house's walls
   cut off      there is a walkable floor at the wall, but it isn't joined to the start: a gap, not a missing stair
   nothing      no walkable floor beside any storey, at most a ledge, a roof or bare rock
 For the lock only HOUSES count: a house is a stack of blocks, shops at its foot included, with at least one home in it, and it's reached as soon as one storey touches ground joined to the start. The stairs inside are drawn later, with its District. The big towers (TOWERS) are houses with streets of their own: for those it says how many of their street storeys he reaches.
-A lift counts only where its shaft and its emergency stair are drawn. CORE names the towers that nobody could live in without one, and the pieces of their core: until such pieces are in the city, all homes in them count as not reached. In every other house the homes more than CLIMB metres above the highest ground he reaches at its walls don't count either; they are listed as "need a lift".
+A lift counts only where its shaft and its emergency stair are drawn. CORE names the towers that nobody could live in without one, and the pieces of their core: until such pieces are in the city, all homes in them count as not reached. In every other house the homes more than CLIMB metres above the highest ground he reaches at its walls don't count either; they are listed as "need a lift" (need_lift in homeways.json: house, homes too high, the highest ground he reaches at its walls, how high that lets him climb, the highest home, and the blocks they are in; heights with the start at 0).
 So "cut off" asks for links between grounds (grounds.py), "inside" for stairs in houses, "nothing" for a street or a landing. A house that stands on another one's roof counts for itself.
 Below and above are split at height 0, by the home's own floor. Writes homeways.json. "try" makes one house of each kind."""
 import collections, json, math, re, struct, sys
@@ -125,7 +125,7 @@ if __name__=='__main__':
         ok=any((beside(q,*f)[1]==home).any() for q in l); t=TOWERS.match(l[0]['id']); c_=CORE.get(t[1]) if t else None
         if c_ and not any(c_.match(q['id']) for q in P): ok=False; bare_.append(t[1])
         at_top=tops(l,f).get(home) if ok else None; up_=sum(n_ for _,n_ in v)-climbed([t_ for q in l for t_ in storeys(q)],at_top) if ok else 0; walk_+=sum(n_ for _,n_ in v)*ok
-        if up_>=1: need.append((round(up_),l[0]['id'],l[0]['own']))
+        if up_>=1: lo_=min(l,key=lambda q:q['c'][1]); need.append(dict(homes=round(up_),house=lo_['id'],own=lo_['own'],at=[round(t_,1) for t_ in lo_['c']],reached=round(at_top,1),climbs_to=round(at_top+CLIMB,1),highest_home=round(max(f_ for q in l for _,f_ in storeys(q)),1),blocks=sorted({q['id'] for q in l if any(f_>at_top+CLIMB for _,f_ in storeys(q))})))
         big_.update({t[1]:[round(sum(n_ for _,n_ in v)),bool(ok)]} if t else {})
         for q in l: DS[q['dist']][0]+=sum(count(q)); DS[q['dist']][1]+=climbed(storeys(q),at_top)
     for k,l in TW.items():      # a big tower without a door: where the nearest reached ground is
@@ -133,7 +133,7 @@ if __name__=='__main__':
         w=np.array([p for q in l for p in walls(q)]); d,i=tree.query(w*[1,2,1]); j=int(d.argmin()); big_[k]+=[w[j].round(1).tolist(),X[i[j]].round(1).tolist()]; print(f"   {k}: its wall at {big_[k][2]}, nearest ground he reaches {big_[k][3]}")
     al_=sum(v[0] for v in DS.values()); re_=sum(v[1] for v in DS.values()); print(f"FOR THE LOCK: {re_:.0f} of {al_:.0f} homes, {100*re_/al_:.0f}%, can be reached on foot; {walk_:.0f} ({100*walk_/al_:.0f}%) are in houses he can walk up to. 90% are needed, and 80% in every District. The big towers, each as one house: "+', '.join(f"{k} {v[0]} homes {'yes' if v[1] else 'NO'}" for k,v in big_.items()))
     if bare_: print('   no core with a lift and a stair is drawn, all homes count as not reached:',', '.join(bare_))
-    need.sort(reverse=True); print(f'   need a lift that is not drawn, not counted as reached: {sum(q[0] for q in need)} homes in {len(need)} houses, more than {CLIMB:.0f} m above the highest ground he reaches there:',', '.join(f'{i} {n_}' for n_,i,_ in need[:12]))
+    need.sort(key=lambda q:-q['homes']); print(f'   need a lift that is not drawn, not counted as reached: {sum(q['homes'] for q in need)} homes in {len(need)} houses, more than {CLIMB:.0f} m above the highest ground he reaches there:',', '.join(f"{q['house']} {q['homes']}" for q in need[:12]))
     from districts import DIST
     for d_,(n_,g_) in sorted(DS.items(),key=lambda t:t[1][1]/max(t[1][0],1e-9)): print(f'   {DIST[d_]:20s} {g_:6.0f} of {n_:6.0f}  {int(100*g_/max(n_,1e-9)):3d}%{"" if g_>=.8*n_ else "  under 80%"}')
     tell=lambda l:dict(houses=len(l),reached=sum(r['reached'] for r in l),homes=sum(r['homes'] for r in l),homes_reached=sum(r['homes'] for r in l if r['reached'])); HS=dict(below=tell([r for r in HO if r['low']<0]),above=tell([r for r in HO if r['low']>=0])); shut=sorted((r for r in HO if not r['reached']),key=lambda r:-r['homes'])

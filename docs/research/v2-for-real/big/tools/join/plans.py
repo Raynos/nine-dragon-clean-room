@@ -82,26 +82,28 @@ def fit(P,l):
                 d,v,i=onway(w,free,x0+(x1-x0)*t/L,z0+(z1-z0)*t/L)
                 if d<v/2: free[i]=min(free[i],2*d-.02); free[i+1]=min(free[i+1],2*d-.02)
     return [dict(p,free=round(max(0.,v),2)) for p,v in zip(P,free)],keep
-def plans(floors,shells,at,free=None,ceil=None,name='',doors=None):
-    """[plan], {why: how many fronts were left out}"""
-    G=grid(floors); R=[]; WW=[]
+def plans(floors,shells,at,free=None,ceil=None,name='',doors=None,rest=None,mine=None):
+    """[plan], {why: how many fronts were left out}. rest: a list that takes the fronts without a street; mine(floor): rows of these floors are streets even without a house"""
+    G=grid(floors); R=[]; WW=[]; indoor={q['id'] for q in shells if q['kind']=='wall'}
     for l in rows(floors):      # where a floor has no strip to walk on, the street ends and goes on behind it
         run=[]
         for q in l+[None]:
             if q is not None and way([q],at): run.append(q); continue
             if run: R.append(run); WW.append(way(run,at))
             run=[]
-    good=[i for i,t in enumerate(WW) if t]; R=[R[i] for i in good]; WW=[WW[i] for i in good]; W=[t[0] for t in WW]; of={q['id']:i for i,r in enumerate(R) for q in r}; F=stack(fronts(shells,at,None,None),shells); by=collections.defaultdict(list); no=collections.Counter()
+    good=[i for i,t in enumerate(WW) if t]; R=[R[i] for i in good]; WW=[WW[i] for i in good]; W=[t[0] for t in WW]; of={q['id']:i for i,r in enumerate(R) for q in r}; F=stack(fronts(shells,at,None,None,5,(.4,.9,1.3,1.8)) if rest is not None else fronts(shells,at,None,None),shells); by=collections.defaultdict(list); no=collections.Counter()
     for f in F:
         (x0,z0),(x1,z1)=f['left'],f['right']; l=math.hypot(x1-x0,z1-z0); n=(-(z1-z0)/l,(x1-x0)/l) if l else (0,0); m=((x0+x1)/2,(z0+z1)/2); y=float(np.mean(f['foot'])); q=next((p for o in (.5,1.,1.6) if (p:=under(G,m[0]+n[0]*o,y,m[1]+n[1]*o))),None)      # to the front of a wall seen from the street, left to right, lies the side of +z turned with it
         if l<1: no['shorter than 1 m']+=1; continue
-        if not q: no['no floor piece before it: rock, or a floor that is only painted']+=1; continue
-        if q['id'] not in of: no['nowhere to walk on the floor before it']+=1; continue
-        i=of[q['id']]; here=near(W[i],*m)[0]
-        if near(W[i],m[0]+n[0]*.5,m[1]+n[1]*.5)[0]>here: no['its street runs behind it']+=1; continue
+        if rest is not None and f['id'].rsplit('/',1)[0] in indoor and ceil and (ceil(m[0]+n[0]*.9,y,m[1]+n[1]*.9) or 9)<3.2: no['inside a house']+=1; continue
         if f['top']<max(f['foot'])+3: no['less than 3 m high']+=1; continue
+        if not q: no['no floor piece before it: rock, or a floor that is only painted']+=1; rest is not None and rest.append(f); continue
+        if q['id'] not in of: no['nowhere to walk on the floor before it']+=1; rest is not None and rest.append(f); continue
+        i=of[q['id']]; here=near(W[i],*m)[0]
+        if near(W[i],m[0]+n[0]*.5,m[1]+n[1]*.5)[0]>here: no['its street runs behind it']+=1; rest is not None and rest.append(f); continue
         by[i].append((f,here))
     out=[]
+    if mine: [by[i] for i,r_ in enumerate(R) if mine(r_[0])]
     for i,l in sorted(by.items()):
         w,r=W[i],R[i]; P=[]; width=[v+.7 for v in WW[i][1]]      # one stands with one's middle: the strip is a body narrower than the way
         close=collections.defaultdict(lambda:99.)
@@ -110,23 +112,69 @@ def plans(floors,shells,at,free=None,ceil=None,name='',doors=None):
         for k,p in enumerate(w):
             a=min([width[min(k,len(width)-1)],2*close[k]-.06]+([free(*p)] if free else [])); g=dict(at=[round(float(v),2) for v in p],free=round(max(0.,a),2)); c=ceil(*p) if ceil else None; P.append(dict(g,over=c) if c else g)
         P,l_=fit(P,[f for f,_ in l]); no['its street runs behind it']+=len(l)-len(l_); l=[(f,0) for f in l_]
-        if not l: continue
+        if not l and not mine: continue
         bad=[k for k,p in enumerate(P) if p['free']<1]
         if bad: no['its street is less than 1 m wide']+=len(l); continue
-        fr=[dict(id=f['id'],left=f['left'],right=f['right'],foot=f['foot'],top=f['top'],deep=f['deep'],doors=(doors or {}).get(f['id'],[]),**({'ground':'shops'} if f.get('open') else {})) for f,_ in l]
+        fr=[dict(id=f['id'],kind='house',left=f['left'],right=f['right'],foot=f['foot'],top=f['top'],deep=f['deep'],doors=(doors or {}).get(f['id'],[]),**({'ground':'shops'} if f.get('open') else {})) for f,_ in l]
         out.append(dict(id=stem(r[0]['id'])[0]+(f":{stem(r[0]['id'])[1]}" if len(r)>1 else ''),seed=1+sum(map(ord,r[0]['id']))%997,way=P,fronts=fr,bridges=[],floors=[q['id'] for q in r]))
     return out,dict(no)
+def close_in(P,F):
+    """a finished way with all its fronts: narrower where one stands in it; fronts that would leave less than 1 m are let go, rails and rock first"""
+    Q,keep=fit(P,F)
+    while keep and any(p['free']<1 for p in Q):
+        w=[p['at'] for p in P]; free=[p['free'] for p in P]; d=lambda f:min(onway(w,free,f['left'][0]+(f['right'][0]-f['left'][0])*t,f['left'][1]+(f['right'][1]-f['left'][1])*t)[0] for t in np.linspace(0,1,9)); worst=min(keep,key=lambda f:(d(f)>.6,f['kind']=='house',d(f))); keep=[f for f in keep if f is not worst]; Q,keep=fit(P,keep)
+    return Q,keep
+def more(rest,stairs,at,free,ceil,doors,have=()):
+    """streets that are no row of floors: stairs, with the walls along them, and the ground along the walls that are left. Returns [plan], fronts that found no street"""
+    from sides import strip
+    out=[]; over=lambda p:(lambda c:dict(p,over=c) if c and c>=2.7 else p)(ceil(*p['at'])); fr=lambda f:dict(id=f['id'],kind='house',left=f['left'],right=f['right'],foot=f['foot'],top=f['top'],deep=f['deep'],doors=(doors or {}).get(f['id'],[]),**({'ground':'shops'} if f.get('open') else {}))
+    for f in list(rest):      # a wall a few metres behind the street's edge, over a step or a painted floor, still belongs to it
+        m=middle(f); L=math.dist(f['left'],f['right']); n=(-(f['right'][1]-f['left'][1])/L,(f['right'][0]-f['left'][0])/L); best=None
+        for q in have:
+            w=[p['at'] for p in q['way']]; fr_=[p['free'] for p in q['way']]; d,v,i=onway(w,fr_,m[0],m[2])
+            if d<v/2+3.5 and abs(w[i][1]-m[1])<.85 and abs(w[i+1][1]-m[1])<.85 and onway(w,fr_,m[0]+n[0]*.5,m[2]+n[1]*.5)[0]<d-.3 and (best is None or d<best[0]): best=(d,q)
+        if best: best[1]['fronts'].append(fr(f)); rest.remove(f)
+    for w,wide,ids in stairs:
+        if wide<1: continue
+        p=[over(dict(at=[round(float(v),2) for v in q['at']],free=round(wide,2),**({'steps':q['steps']} if q.get('steps') else {}))) for q in w]; pts=[q['at'] for q in p]; near_=[]
+        for f in rest:
+            m=middle(f); d,_=near(pts,m[0],m[2])
+            if d<wide/2+2.2 and min(q[1] for q in pts)-1<m[1]<max(q[1] for q in pts)+1: near_.append(f)
+        out.append(dict(id='stair '+ids[0],way=p,fronts=[fr(f) for f in near_],bridges=[],floors=ids,stair=True)); t={id(f) for f in near_}; rest=[f for f in rest if id(f) not in t]
+    lines=[]
+    for f in rest:      # walls in one line, end to end, share their way
+        L=math.hypot(f['right'][0]-f['left'][0],f['right'][1]-f['left'][1]); r=np.array([(f['right'][0]-f['left'][0])/L,(f['right'][1]-f['left'][1])/L]); a=np.array(f['left']); hit=None
+        for l in lines:
+            r2,a2,fs=l; o=(a-a2)@np.array([-r2[1],r2[0]])
+            if r@r2>.995 and abs(o)<.5 and any(min(np.hypot(*np.subtract(f['left'],g['right'])),np.hypot(*np.subtract(f['right'],g['left'])))<2.5 and min(abs(f['foot'][0]-g['foot'][1]),abs(f['foot'][1]-g['foot'][0]))<.5 for g in fs): hit=l; break
+        if hit: hit[2].append(f)
+        else: lines.append((r,a,[f]))
+    lost=[]
+    for r,a,fs in lines:
+        fs.sort(key=lambda f:np.array(f['left'])@r); got=[(f,strip(f,at)) for f in fs]; run=[]
+        for f,g in got+[(None,None)]:
+            if g and (not run or abs(run[-1][1][1]-g[1])<1.5): run.append((f,g)); continue
+            if run:
+                p=[]; wide=min(w for _,(_,w) in run)
+                for f_,(q,_) in run:
+                    if p and math.dist(p[-1]['at'],q[0]['at'])<.8: p.pop()
+                    p+=[dict(z,at=[round(float(v),2) for v in z['at']],free=round(min(wide,free(*z['at'])),2)) for z in q]
+                if min(z['free'] for z in p)>=1: out.append(dict(id='along '+run[0][0]['id'],way=[over(z) for z in p],fronts=[fr(f_) for f_,_ in run],bridges=[],floors=[]))
+                else: lost+=[f_ for f_,_ in run]
+            run=[(f,g)] if g else []
+            if f is not None and not g: lost.append(f)
+    return out,lost
 def middle(f): return np.array([(f['left'][0]+f['right'][0])/2,(f['foot'][0]+f['foot'][1])/2,(f['left'][1]+f['right'][1])/2])
 def names(new,old,short):
     """ids and seeds from the last join's plans, as far as they are the same walls. old: that file's content, or None. Returns the next free number"""
     n=old['next'] if old else 1; was=[(f,q) for q in (old['plans'] if old else ()) for f in q['fronts']]; M=np.array([middle(f) for f,_ in was]) if was else np.zeros((0,3)); free=set(range(len(was))); L=lambda f:np.subtract(f['right'],f['left']); pairs=[]; every=[(f,q) for q in new for f in q['fronts']]
     for k,(f,_) in enumerate(every):
         d=np.linalg.norm(M-middle(f),axis=1) if was else []; a=L(f)
-        for j in np.flatnonzero(np.asarray(d)<1.5): b=L(was[j][0]); la,lb=np.hypot(*a),np.hypot(*b); pairs+=[(float(d[j]),k,int(j))] if a@b>.96*la*lb and abs(la-lb)<1.5 else []
+        for j in np.flatnonzero(np.asarray(d)<1.5): b=L(was[j][0]); la,lb=np.hypot(*a),np.hypot(*b); pairs+=[(float(d[j]),k,int(j))] if a@b>.96*la*lb and abs(la-lb)<1.5 and f.get('kind','house')==was[j][0].get('kind','house') else []
     got={}
     for d,k,j in sorted(pairs):
         if k not in got and j in free: got[k]=j; free.discard(j)
-    near_=lambda a,b:np.shape(a)==np.shape(b) and bool(np.all(np.abs(np.subtract(a,b))<.15)); k=0; taken=set()
+    near_=lambda a,b:np.shape(a)==np.shape(b) and bool(np.all(np.abs(np.subtract(a,b))<.15)); k=0; taken=set(); mid=lambda q:np.mean([p['at'] for p in q['way']],axis=0); olds=[(mid(o),o) for o in (old['plans'] if old else ())]
     for q in new:
         votes=collections.Counter(); ok=True
         for f in q['fronts']:
@@ -134,7 +182,7 @@ def names(new,old,short):
             if j is None: f['id']=f'{short}.{n}'; n+=1; ok=False
             else: g,o=was[j]; f['id']=g['id']; votes[o['id']]+=1; ok=ok and all(near_(f[t],g[t]) for t in ('left','right','foot','top')) and near_([[d[t] for t in ('at','y','wide','high')] for d in f['doors']],[[d[t] for t in ('at','y','wide','high')] for d in g['doors']])
             for i,d in enumerate(f['doors']): d['id']=f"{f['id']}.door{i}"
-        best=next((i for i,_ in votes.most_common() if i not in taken),None); o=next((t for t in old['plans'] if t['id']==best),None) if best else None; q['street']=q['id']
+        best=next((i for i,_ in votes.most_common() if i not in taken),None) or next((o['id'] for m,o in olds if o['id'] not in taken and not votes and len(o['way'])==len(q['way']) and np.linalg.norm(m-mid(q))<1.5),None); o=next((t for t in old['plans'] if t['id']==best),None) if best else None; q['street']=q['id']
         if o: taken.add(best); q.update(id=o['id'],seed=o['seed']); ok=ok and len(o['fronts'])==len(q['fronts']) and near_([p['at'] for p in q['way']],[p['at'] for p in o['way']]) and near_([p['free'] for p in q['way']],[p['free'] for p in o['way']])
         else: q['id']=f'{short}.s{n}'; q['seed']=n*7919%99991+1; n+=1; ok=False
         q['same']=ok
@@ -156,14 +204,37 @@ if __name__=='__main__':
     raw,n,nc,c,Y,K=wide.places(D); X=np.stack([(c%1000)*.5-249.75,Y+UP,(c//1000)*.5-249.75],1).astype(float); home=K==K[wide.begin(c,Y,K)]; every=stand(c,Y); at=lambda x,z:[float(y)+UP for y in every(x,z)]; T=cKDTree(X); own=np.load(D+'/own.npy')
     free=lambda x,y,z:(lambda l:float(own[l].max()) if len(l) and own[l].max()>0 else 9.)([i for i in T.query_ball_point((x,y,z),1.2) if home[i]])
     doors=json.load(open(D+'/doors.json')) if os.path.exists(D+'/doors.json') else None; doors=doors['fronts'] if doors and doors['version']==V else None
+    from sides import edges, flights
+    from shapes import height
+    LG=np.array(C['land']['heights']); RO=[(r_['c'],r_['half'],math.radians(r_['yaw'])) for r_ in C['land']['rooms']]; WG=grid([q for q in P if q['shape']!='bar' and q['kind'] in('shell','wall','column','arch') and q['size'][1]>1]); fine={}
+    def solid(x,y,z):
+        for q in WG.get((math.floor(x),math.floor(z)),()):
+            if abs(y-q['c'][1])<=q['size'][1]/2 and on(q,x,z,.05): return 'built'
+        for c_,h_,a_ in RO:
+            dx,dz=x-c_[0],z-c_[2]
+            if abs(y-c_[1])<=h_[1] and abs(dx*math.cos(a_)-dz*math.sin(a_))<=h_[0] and abs(dx*math.sin(a_)+dz*math.cos(a_))<=h_[2]: return None
+        i,j=int((x+250)//2),int((z+250)//2)
+        if not(0<=i<250 and 0<=j<250): return None
+        l=LG[max(0,j-1):j+3,max(0,i-1):i+3]
+        if l.max()<y: return None
+        if l.min()>y: return 'rock'
+        t=(round(x*4),round(z*4))
+        if t not in fine: fine[t]=float(height([t[0]/4],[t[1]/4])[0][0])+UP
+        return 'rock' if fine[t]>y else None
+    WL=[q for q in P if q['kind']=='wall' and q['shape']=='box' and q['size'][1]>=2 and max(q['size'][0],q['size'][2])>=1 and not re.search(r'\.hall\.|\.jamb',q['id'])]; total=collections.Counter()
     for name in (DIST if ASK==['all'] else ASK):
         if name in('none','spare','outside'): continue
-        k=DIST.index(name); mine=[q for q in P if q['dist']==k]; shells=[q for q in mine if q['kind']=='shell']
-        if not shells: print(f'{name}: no houses'); continue
-        M=np.array([[q['c'][0],q['c'][2]] for q in shells]); FL=[q for q in P if q['kind'] in FLOORS and q['shape']!='bar' and min(q['size'][0],q['size'][2])>=1. and np.hypot(*(M-[q['c'][0],q['c'][2]]).T).min()<40]; G=[q for q in P if q['shape']!='bar' and (q['kind'] in FLOORS or q['kind']=='shell') and np.hypot(*(M-[q['c'][0],q['c'][2]]).T).min()<40]; B=grid(G)
+        k=DIST.index(name); mine=[q for q in P if q['dist']==k]; shells=[q for q in mine if q['kind']=='shell']; HS=shells+[q for q in WL if q['dist']==k]
+        if not mine: continue
+        M=np.array([[q['c'][0],q['c'][2]] for q in (shells or mine)]); FL=[q for q in P if q['kind'] in FLOORS and q['shape']!='bar' and min(q['size'][0],q['size'][2])>=1. and np.hypot(*(M-[q['c'][0],q['c'][2]]).T).min()<40]; G=[q for q in P if q['shape']!='bar' and (q['kind'] in FLOORS or q['kind']=='shell') and np.hypot(*(M-[q['c'][0],q['c'][2]]).T).min()<40]; B=grid(G)
         ceil=lambda x,y,z:(lambda l:round(min(l)-y,2) if l else None)([q['c'][1]-q['size'][1]/2 for q in B.get((math.floor(x),math.floor(z)),()) if q['c'][1]-q['size'][1]/2>y+1.8 and on(q,x,z,0)])
-        p,no=plans(FL,shells,at,free,ceil,name,doors); near_=lambda w:any(home[i] for q in w for i in T.query_ball_point(q['at'],1.5))
+        rest=[]; p,no=plans(FL,HS,at,free,ceil,name,doors,rest,lambda q:q['dist']==k); q_,lost=more(rest,flights([q for q in P if q['dist']==k]),at,free,ceil,doors,p); p+=q_; no={'less than 3 m high':no.get('less than 3 m high',0),'shorter than 1 m':no.get('shorter than 1 m',0),'inside a house':no.get('inside a house',0),'less than 1.3 m of ground before it':len(lost)}
+        E=[(f['left'][0]+(f['right'][0]-f['left'][0])*t,(f['foot'][0]+f['top'])/2,f['left'][1]+(f['right'][1]-f['left'][1])*t,(f['top']-min(f['foot']))/2) for q in p for f in q['fronts'] for t in np.linspace(0,1,max(2,int(math.dist(f['left'],f['right'])/.5)))]; HT=cKDTree([(e[0],e[2]) for e in E]) if E else None; house=lambda x,y,z:HT is not None and any(abs(E[i][1]-y)<E[i][3]+.5 for i in HT.query_ball_point((x,z),.9))
+        for q in p:
+            q.setdefault('seed',1); F_=edges(q['way'],at,solid,house); [f.update(id=f"{q['id']}/{f['kind']}{i}") for i,f in enumerate(F_)]; q['way'],q['fronts']=close_in(q['way'],q['fronts']+F_)
+        p=[q for q in p if q['fronts'] and min(z['free'] for z in q['way'])>=1]; near_=lambda w:any(home[i] for q in w for i in T.query_ball_point(q['at'],1.5))
         for q in p: q['reached']=near_(q['way'])
         fn=f"street-{re.sub('[^a-z]+','-',name.lower())}.json"; f=f"{OUT}/{fn}"; o=os.environ.get('OLD'); o=json.load(open(f'{o}/{fn}')) if o and os.path.exists(f'{o}/{fn}') else None; nxt=names(p,o,f'{k:02d}')
+        long=lambda t,only=False:sum(math.dist(f_['left'],f_['right']) for q in p for f_ in q['fronts'] if f_['kind']==t and (q['reached'] or not only))
         with open(f,'w') as h: json.dump(dict(city=V,up=UP,district=name,plans=p,left_out=no,next=nxt),h,separators=(',',':'))
-        print(f"{name:20s} {len(p):4d} streets, {sum(len(q['fronts']) for q in p):5d} fronts, {sum(q['reached'] for q in p):4d} streets on foot, {sum(q['same'] for q in p):4d} as they were, {sum(math.dist(a['at'],b['at']) for q in p for a,b in zip(q['way'],q['way'][1:]))/1000:6.2f} km; {os.path.getsize(f)/1e6:.2f} MB; left out {no}")
+        print(f"{name:20s} {len(p):4d} streets, {sum(bool(q.get('stair')) for q in p):3d} of them stairs; metres of front: {long('house'):6.0f} house {long('rock'):6.0f} rock {long('rail'):6.0f} rail; on foot: {sum(q['reached'] for q in p):4d} streets, {long('house',1):5.0f} {long('rock',1):5.0f} {long('rail',1):5.0f} m; {sum(q['same'] for q in p):4d} as they were, {sum(math.dist(a['at'],b['at']) for q in p for a,b in zip(q['way'],q['way'][1:]))/1000:6.2f} km; {os.path.getsize(f)/1e6:.2f} MB; left out {no}")

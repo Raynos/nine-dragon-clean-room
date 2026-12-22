@@ -22,19 +22,19 @@ UP=250.
 LEVELS={1:dict(name='One Hand',box=(-48,48,62,158),y=[(-41.5,-36,'lower hall'),(-26,-21,'upper hall'),(-3,3,'start square')],stairs=(-41.5,3),near=60.)}
 ROOF,FLOOR=2.6,-.2      # the drawn car hangs under the rope: its roof and its floor over the line's own height
 def turn(q): a=math.radians(q['yaw']); return (math.cos(a),-math.sin(a)),(math.sin(a),math.cos(a))      # along, across
-def fronts(shells,at,free=None,ceil=None):
-    """at(x, z): heights of joined ground there"""
+def fronts(shells,at,free=None,ceil=None,skip=0,out_to=(.4,.9,1.3)):
+    """at(x, z): heights of joined ground there. skip: so many half metres of the wall may have something else before them, a stall or a post; out_to: where before the wall ground is looked for"""
     out=[]
     for q in shells:
         L,H,W=q['size']; u,v=turn(q); lo,hi=q['c'][1]-H/2,q['c'][1]+H/2; m_=lambda w:(-w[0],-w[1])
         for k,(half,d,run,s) in enumerate(((L/2,W/2,u,v),(L/2,W/2,u,m_(v)),(W/2,L/2,v,u),(W/2,L/2,v,m_(u)))):      # half the wall's length, how far it is from the middle, along it, outward
             t=np.arange(-half+.25,half,.5); g=[]; pt=lambda a,o:(q['c'][0]+a*run[0]+(d+o)*s[0],q['c'][2]+a*run[1]+(d+o)*s[1])
-            for a in t: h=[y for o in (.4,.9,1.3) for y in at(*pt(a,o)) if lo-.6<=y<=hi-1.9]; g.append(min(h,key=lambda y:abs(y-lo)) if h else None)
+            for a in t: h=[y for o in out_to for y in at(*pt(a,o)) if lo-.6<=y<=hi-1.9]; g.append(min(h,key=lambda y:abs(y-lo)) if h else None)
             i=0
             while i<len(t):
                 if g[i] is None: i+=1; continue
                 j=i
-                while j+1<len(t) and g[j+1] is not None and abs(g[j+1]-g[j])<=.6: j+=1
+                while (n:=next((m for m in range(j+1,min(len(t),j+2+skip)) if g[m] is not None),None)) is not None and abs(g[n]-g[j])<=.6: j=n
                 if (j-i+1)*.5>=1.:
                     a,b=(-half if i==0 else t[i]-.25),(half if j==len(t)-1 else t[j]+.25); e=[pt(a,0),pt(b,0)]; f=[g[i],g[j]]
                     if (e[1][0]-e[0][0])*s[1]-(e[1][1]-e[0][1])*s[0]<0: e.reverse(); f.reverse()      # left to right for somebody outside who looks at the wall
