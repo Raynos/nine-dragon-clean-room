@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:17:03.676116+00:00",
+  "updated": "2026-12-22T10:21:01.437324+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -17586,10 +17586,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/silver-arc-window-half-open-facade",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes"
+      ]
     },
     {
       "id": "window-panes.timber-sash-and-opaque-curtain",
@@ -19979,10 +19982,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns-emberbloom-pedestal-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns"
+      ]
     },
     {
       "id": "black-lotus-lanterns.silk-cylinder-lamps",
@@ -20247,10 +20253,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-plum-mask-cabinet-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop"
+      ]
     },
     {
       "id": "opera-shop.title-board-and-decorative-signs",
@@ -20990,10 +20999,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-windline-workroom-spool-table-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village"
+      ]
     },
     {
       "id": "kite-village.craft-bench",
@@ -30638,6 +30650,82 @@
     }
   ],
   "packs": [
+    {
+      "name": "Emberbloom • Black Lotus shrine pedestal",
+      "desc": "P1 curved-petal shrine pedestal in carved dark basalt, green fluted glaze and real independent warm paper shells. Three native-verified tiers keep the exact archived BL03 fit. Same-view shipped LOD1 comparison beside exact lantern and offering bowl props.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns-emberbloom-pedestal-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/black-lotus-lanterns-emberbloom-pedestal-v2-1.webp",
+      "morePreviews": [
+        "previews/black-lotus-lanterns-emberbloom-pedestal-v2-2.webp",
+        "previews/black-lotus-lanterns-emberbloom-pedestal-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Kite Village • Windline No. 28 workroom spool display",
+      "desc": "Exact-envelope remaster of legacy KV07 spool display: six bored maple spools with custom winding textures, three seated thread leads, warm alder table and a brass-pulled drawer fascia. Independently retessellated tier budgets to 3,270 far triangles, editable source and matched actual WebGL original and near/far captures. Workshop background is staging only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-windline-workroom-spool-table-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kite-village-windline-workroom-spool-table-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kite-village-windline-workroom-spool-table-v2-2.webp",
+        "previews/ultra-kite-village-windline-workroom-spool-table-v2-3.webp",
+        "previews/ultra-kite-village-windline-workroom-spool-table-v2-4.webp",
+        "previews/ultra-kite-village-windline-workroom-spool-table-v2-5.webp",
+        "previews/ultra-kite-village-windline-workroom-spool-table-v2-6.webp",
+        "previews/ultra-kite-village-windline-workroom-spool-table-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Silver Arc 214 | Half-open Aluminium Window",
+      "desc": "Rainwashed wall bay, two track-separated left sashes, separate sage curtain and a genuinely clear right aperture. Three verified LODs and exact same-camera archived half-open window comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/silver-arc-window-half-open-facade",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/silver-arc-window-half-open-facade-1.webp",
+      "morePreviews": [
+        "previews/silver-arc-window-half-open-facade-2.webp",
+        "previews/silver-arc-window-half-open-facade-3.webp",
+        "previews/silver-arc-window-half-open-facade-4.webp",
+        "previews/silver-arc-window-half-open-facade-5.webp",
+        "previews/silver-arc-window-half-open-facade-6.webp",
+        "previews/silver-arc-window-half-open-facade-7.webp",
+        "previews/silver-arc-window-half-open-facade-8.webp",
+        "previews/silver-arc-window-half-open-facade-9.webp"
+      ]
+    },
+    {
+      "name": "Silver Plum • Black Lotus Mask Cabinet",
+      "desc": "Lacquer case with carved gilt plum crown, brocade-backed ledges and real ring pulls. Original masks remain distinct and unedited at their old cradle heights. Three efficient verified static tiers and native archive comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-plum-mask-cabinet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-silver-plum-mask-cabinet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-silver-plum-mask-cabinet-v2-2.webp",
+        "previews/ultra-silver-plum-mask-cabinet-v2-3.webp",
+        "previews/ultra-silver-plum-mask-cabinet-v2-4.webp",
+        "previews/ultra-silver-plum-mask-cabinet-v2-5.webp"
+      ]
+    },
     {
       "name": "Stillwater • Taiping Clinic entry marker",
       "desc": "P1 Taiping Clinic portrait marker in celadon, ivory porcelain, zinc and brass, with original bilingual identity and an actual raised pair of leaf sculptures. Three native-tested tiers preserve the old mount and original placard envelope. Same-view shipped LOD2 archive comparisons.",
@@ -51757,6 +51845,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Eighteen Steps · Book Alley",
+      "desc": "Five actual near-detail GLBs in a street-front proof: three bilingual shop fascia, the Swallow Leaf notebook display and the Stationer’s Rill counter. A three-bay modeled facade sets sign, floor and doorway shelf heights. Static staged art, not gameplay or a new pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/eighteen-steps-book-alley-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/eighteen-steps-book-alley-sign-row.webp",
+          "label": "Upper sight line: three actual baked shop signs"
+        },
+        {
+          "path": "previews/eighteen-steps-book-alley-book-window.webp",
+          "label": "Doorway framing: real counter and notebook display"
+        },
+        {
+          "path": "previews/eighteen-steps-book-alley-shop-fittings.webp",
+          "label": "Close view: authored books, papers and shop fittings"
+        }
+      ]
+    },
     {
       "name": "West Market · Salt and Ice",
       "desc": "Five actual nearby-detail imports on a fictional fishmonger frontage: Copper Carp sign, Jade Bell shutter, Morrow Ice chest, Lau washstand and Golden Ear counter scale. Three native viewpoints check visually grounded placement and original storefront dressing. Static art test; not gameplay or a new pack count.",
