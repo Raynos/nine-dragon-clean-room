@@ -83,6 +83,15 @@ def wide_gap(c, f):
 def end_load(c, f):
     """A wall 30 m long with everything on the last metre of it: the concrete under that metre is crushed."""
     b = ground('load on one end'); base(b, 34); b.add('wall', 'wall', foot=(0, 2, 0), size=(30, 6, .4), group='w', cell=c); b.add('foundation', 'load', foot=(14.5, 8, 0), size=(1, 1, .4), group='w', cell=BIG, weight=f*FC); return b, 0, None
+def three_piers(c, f):
+    """A stiff pier 6 m wide between two of 1.5 m that all carry one wall. Shear does not stretch: the stiff one goes when its own share is too much, and the others can't save it. Its share by stiffness, 12 EI/h^3 and shear together, is 93% of the push."""
+    b = ground('one stiff pier and two weak ones'); base(b, 24); h, G = 3, .4
+    for x, w in ((-7.75, 1.5), (0, 6), (7.75, 1.5)): b.add('wall', f'pier{x:g}', foot=(x, 2, 0), size=(w, h, .4), group='w', cell=c)
+    b.add('wall', 'over', foot=(0, 5, 0), size=(17, 3, .4), group='w', cell=c); k = [1/(h**3/(12*.4*w**3/12)+1.2*h/(G*.4*w)) for w in (1.5, 6)]; share = k[1]/(k[1]+2*k[0]); return b, [f*V*2.4/share], ['over']
+def long_beam(c, f):
+    """A beam 30 m long cast into a block of concrete at one end and lying on a post at the other. Its end in the block bends at w L^2 / 8, of which core.py's supports, that give a little, bring 76% there (read from the whole line). That the middle could still take more must not save it."""
+    b = ground('long beam'); L = 30; w = f*bend(0, 2, 2)*8/L**2/.76; b.add('foundation', 'foot', foot=(-L/2-10, 0, 0), size=(20, 2, 20), group='w', anchor=True, cell=BIG); b.add('foundation', 'core', foot=(-L/2-10, 2, 0), size=(20, 12, 16), group='w', cell=BIG); b.add('foundation', 'pad1', foot=(L/2, 0, 0), size=(4, 1, 4), group='p', anchor=True, cell=BIG); b.add('column', 'post', foot=(L/2, 1, 0), size=(1, 7, 1), group='p', cell=BIG)
+    b.add('beam', 'beam', **{'from': (-L/2, 10, 0), 'to': (L/2+.5, 10, 0)}, size=(1, 2), group='w', cell=c, weight=w/2); b.join('beam', 'post', 'pin'); return b, [0], ['beam']
 def hanging(c, f):
     """A wall 8 m long and 3 m high that hangs from one upright edge: it bends off the core it is cast to, w L^2 / 2."""
     b = ground('hanging wall'); base(b, 14, 14); b.add('wall', 'core', foot=(-2, 2, 0), size=(4, 9, 3), group='w', cell=BIG); w = f*bend(0, 1.2, 3)*2/64; b.add('wall', 'wall', foot=(4, 6, 0), size=(8, 3, .4), group='w', cell=c, weight=w/1.2); return b, [0], ['wall']
@@ -93,7 +102,7 @@ def hall_wall(c, f):
     b.add('wall', 'over', foot=(0, 6.6, 0), size=(21.94, 15.38, t), group='w', cell=c, weight=RHO+f*145000/(21.94*15.38*t)); return b, [f*10500], ['over']
 
 
-CASES = [tall_wall, low_wall, door_wall, column, beam, floor]; TRAPS = [cut_foot, notch, wide_gap, end_load, hanging, hall_wall]
+CASES = [tall_wall, low_wall, door_wall, column, beam, floor]; TRAPS = [cut_foot, notch, wide_gap, end_load, hanging, three_piers, long_beam, hall_wall]
 
 
 def run(case, size, f, Run=core.Run, City=core.City, rounds=500):

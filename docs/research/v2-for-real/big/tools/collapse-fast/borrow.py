@@ -6,6 +6,9 @@ that balances every block and overloads no joint and no block? If one is found, 
 stands if one such spread exists. It is found by trial, but it counts only after a check: balance to a ten thousandth, every joint and every cut within its limit. If none is found, core.py's own verdict stays.
 So an opening, a notch or a load at one end need no rule of their own: forces can't run through air, and what is too far away to help makes the balance fail.
 
+ONLY PEAKS       no whole line through a wall, column or beam (lines.py), nor where two of them meet, may be over 100% in the forces core.py found. Load is evened out along one line. It never leaves a line that is
+                 too weak for another pier or a far end: concrete does not stretch in shear, and a far end can't be counted on. A piece that has lost a block or a joint inside borrows no more, as its lines are broken.
+EACH ROUND       starts again from core.py's own forces. Everything outside the blocks that are cut free keeps the force core.py gave it, so nothing found here is carried on, and nothing outside is relieved.
 WHO MAY BORROW   rc, rc_old, mega, steel (core.DUCTILE), in walls, columns, beams, slabs, foundations and retaining walls, through joints cast together ("fixed", not on rock) that still hold.
 WHO MAY NOT      brick, stone, timber, rock, fill, box and lattice decks, cables, arches; pins, rests, bearings, pockets, bolts to rock, leaning. Shells keep core.py's own rule.
 BENDING, PULL    a joint takes what core.both() gives it, no more. The bars stretch, so the forces may move, but no further than REACH.
@@ -17,10 +20,13 @@ PUNCHING, BUCKLING, tipping, sliding, sagging, leaning: untouched.
 
     python borrow.py [case ...]       the sums by hand of blocksizes.py, with this rule
     python borrow.py leave            what the rule must not touch: brick, stone, timber, walls that only touch. Not one block or figure may change
-    python borrow.py sets [set ...]   all cities of both.py, with and without it: every one where the rule changes what falls"""
+    python borrow.py sets [set ...]   all cities of both.py, with and without it: every one where the rule changes what falls
+    python borrow.py suite     the repaired tester's own test_collapse.py, with the rule switched on in this run only
+    python borrow.py city ALL_FOLDER PARTS [fine=1]     a second opinion on part of a city: core.py finds what fails, the rule is asked about that alone. FOLDER as for causes.py"""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE)+'/collapse', HERE]; sys.dont_write_bytecode = True
-import ctypes as C, numpy as np, core
+if sys.argv[1:2] == ['city']: import fastcore; fastcore.use()      # a city is too big for the repaired tester's own solver
+import ctypes as C, numpy as np, core, lines
 from scipy.sparse import bmat, csr_matrix, diags
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import splu
@@ -62,6 +68,10 @@ class Run(core.Run):
         out = super().limits(dyn); use, why, gov, cu, cw, tip, tl = out; c = self.c; may = self._who() & self.on; bad = may & (use >= 1) & np.isin(why, (1, 2, 3, 4)); inner = np.zeros(c.nb, bool); inner[c.ja[may]] = inner[c.jb[may]] = True; hot = inner & self.alive & (cu >= 1) & np.isin(cw, (1, 2, 3, 4)); self.notes = self.notes or []
         if not (bad.any() or hot.any()): return out
         use, why, cu, cw = use.copy(), why.copy(), cu.copy(), cw.copy(); q0 = F(self.Q0) if dyn and self.Q0 is not None else None; j = np.flatnonzero(may); seed = hot.copy(); seed[c.ja[bad]] = seed[c.jb[bad]] = True
+        # whole lines first: what is really too weak, or broken already, is not asked about
+        Qd = self.Q.copy()
+        if q0 is not None: Qd[0] += (self.jdaf-1)[:, None]*(self.Q[0]-q0[0])
+        hard, _, _, pairs = lines.read(core, self, Qd, self.f); n = len(c.pieces); weak = hard > 1; hurt = np.zeros(n, bool); hurt[c.pc[~self.alive & ~c.held]] = True; hurt[c.pc[c.jb[~self.on & ~c.outer]]] = True; over = {k for k, v in pairs.items() if v[0] > 1}; no = (weak | hurt)[c.pc]
         # the blocks within reach of an overload, along joints that may borrow; what doesn't hang together is asked apart
         near = seed.copy()
         for k in np.flatnonzero(seed): near |= inner & (np.abs(c.pos-c.pos[k]) <= REACH+c.half[k].max()).all(1)
@@ -69,6 +79,8 @@ class Run(core.Run):
         for l in np.unique(lab[seed]):
             b = np.flatnonzero(near & (lab == l)); q = jj[lab[c.ja[jj]] == l]; self.asked += 1
             if not len(q) or len(b) > MOST: self.notes.append('too many blocks'); continue
+            own = b[seed[b]]; near_ = np.unique(c.pc[own])      # the pieces with the overload, and where they meet others
+            if no[own].any() or any(k[0] in near_ or k[1] in near_ for k in over): self.notes.append('whole line'); continue
             got = self._ask(b, q, q0)
             if got is None: continue
             self.saved += 1; u, k = got; z = np.isin(why[q], (1, 2, 3, 4)) & (use[q] >= 1); use[q[z]] = np.maximum(u[z], .9); z = np.isin(cw[b], (1, 2, 3, 4)) & (cu[b] >= 1); cu[b[z]] = np.maximum(k[z], .9)
@@ -175,15 +187,39 @@ def leave():
 
 def sets(names):
     """Every city the testers are proved on. The rule may only ever keep something up; where it does, it is named here, with what the case is known to do."""
-    import both, time; n = kinder = harder = 0; truth = {}
+    import both, time; n = kinder = harder = asked = found = refused = 0; truth = {}
     import fooled; [truth.update({q['name']: q['truth']}) for q in fooled.CASES]; t0 = time.time(); worst = (0, '')
     for k in names or ('fooled', 'sweep', 'cases', 'own'):
         for q in getattr(both, k+'_')():
             name, d, kw = q[0], q[1], dict(q[2]) if len(q) > 2 else {}; a, b = (R(both.TRUE(d_, log=both.quiet), log=both.quiet, **kw) for R, d_ in ((core.Run, both.copy.deepcopy(d)), (Run, both.copy.deepcopy(d)))); t = time.time(); a.go(); ta = time.time()-t; t = time.time(); b.go(); tb = time.time()-t; n += 1; x, y = a.fell >= 0, b.fell >= 0; worst = max(worst, (tb-ta, name))
+            asked += b.asked; found += b.saved; refused += sum(q_ == 'whole line' for q_ in b.notes or ())
             if not np.array_equal(x, y): up, down = int((x & ~y).sum()), int((y & ~x).sum()); kinder += up > 0; harder += down > 0; print(f"  {k}: {name}: {int(x.sum())} fell, now {int(y.sum())}; {up} kept up, {down} fall only now. Known: {truth.get(name.replace(' (twin)', ''), '-')}{' for the case, this is its twin' if '(twin)' in name else ''}; borrowed {b.saved} of {b.asked}", flush=True)
-    print(f'{n} cities, {kinder} where the rule keeps something up, {harder} where something falls that did not; {time.time()-t0:.0f} s, slowest {worst[1]}: {worst[0]:.0f} s more')
+    print(f'{n} cities, {kinder} where the rule keeps something up, {harder} where something falls that did not; {time.time()-t0:.0f} s, slowest {worst[1]}: {worst[0]:.0f} s more. {asked} overloads in sound concrete: {refused} not asked about because a whole line is too weak or broken, {asked-refused} asked, {found} found to hold')
+
+
+def city(where, parts, *more):
+    """What falls in these parts by core.py's rules, and what still falls when sound concrete may share."""
+    import contextlib, io, time; where = os.path.abspath(where); os.environ.setdefault('COLLAPSE', os.path.dirname(HERE)+'/collapse'); os.environ.update({k.upper(): v for k, v in (a.split('=', 1) for a in more)}); os.chdir(where); sys.path.insert(0, where); sys.argv = ['teststand.py']; plain = core.Run; last = {}
+    import teststand as T
+    for name, base in (('core.py', plain), ('with the rule', Run)):
+        class Kept(base):
+            def go(self): last['r'] = self; return super().go()
+        core.Run = Kept; t = time.time(); text = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(text): res = T.run(parts, name='parts')
+        except SystemExit as e: print(name, 'stopped:', str(e)[:300]); res = None
+        r = last.get('r')
+        if r is None: continue
+        c = r.c; ids = np.array([p['id'] for p in c.pieces])[c.pc]; n = int(((r.fell >= 0) & ~c.held).sum()); print(f"{name}: {n} of {int((~c.held).sum())} blocks fall in {r.rounds} rounds{'' if not r.stopped else ', NOT FINISHED'}, {time.time()-t:.0f} s"+(f'; asked {r.asked}, found {r.saved}' if base is Run else ''), flush=True); z = np.flatnonzero(r.fell >= 0); z = z[np.argsort(r.fell[z], kind='stable')]
+        seen = {}; [seen.setdefault(ids[i], (int(r.fell[i]), str(r.why[i]), c.pos[i].round(0).astype(int).tolist())) for i in z]; [print('   round', v[0], k, v[1], v[2]) for k, v in list(seen.items())[:25]]
+        if base is Run and r.notes: print('   questions with no answer:', [x[1:] for x in r.notes if x[0] == 'none' or isinstance(x, str)][:12])
+
+
+def suite():
+    import runpy, tempfile; core.Run = Run; at = os.path.dirname(os.path.abspath(core.__file__)); sys.path.insert(0, at); sys.argv = ['test_collapse.py']
+    with tempfile.TemporaryDirectory() as t: os.mkdir(t+'/out'); os.chdir(t); runpy.run_path(at+'/test_collapse.py', run_name='__main__')      # verify.py writes to out/ where it runs: never into the maker's own
 
 
 if __name__ == '__main__':
     import blocksizes; a = sys.argv[1:]
-    sys.exit(leave() > 0 if a[:1] == ['leave'] else sets(a[1:]) if a[:1] == ['sets'] else blocksizes.table(a, Run=Run) > 0)
+    sys.exit(city(*a[1:]) if a[:1] == ['city'] else suite() if a[:1] == ['suite'] else leave() > 0 if a[:1] == ['leave'] else sets(a[1:]) if a[:1] == ['sets'] else blocksizes.table(a, Run=Run) > 0)
