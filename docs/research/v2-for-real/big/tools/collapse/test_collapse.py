@@ -1,5 +1,5 @@
 """python test_collapse.py : everything the tool claims, checked. Exit 1 if anything is wrong."""
-import sys, numpy as np, core, cases, fooled, runall, verify, contact_test, sizes, scale
+import sys, core, numpy as np, cases, fooled, runall, verify, contact_test, sizes, scale
 from build import Build
 quiet = lambda *a: None; bad = n_ = 0
 def ok(name, good, note=''):
@@ -90,4 +90,7 @@ b = fooled.flat('a box with a weight on a ledge')
 for x in (-5, 0): b.add('foundation', f'pad{x}', foot=(x, 0, 0), size=(2, 2, 10), group='g', cell=99)
 b.add('foundation', 'deck', foot=(-3.5, 2, 0), size=(21, 5, 10), group='g', cell=99); b.add('shell', 'box', foot=(1, 7, 0), size=(12, 30, 10), group='g', cell=99, mat='steel'); b.add('foundation', 'load', foot=(-11, 7, 0), size=(4, 4, 10), group='g', cell=99, weight=125, gust=(0, 0))
 c, r, s = run(b); ok('feet that weight has lifted come down again in a storm', s['verdict'] and s['fell'] == 0 and r.raised.any(), f"{int(r.raised.sum())} lifted, {s['sunk']} sunk, {s['fell']} fall")
+# what falls pulls at the raft for a moment. When it is gone the raft lies on the rock again: nothing can bring it down
+b, k = sizes.legs(2, 3.2); c, r, s = run(b, blast=((-12+1.6, 9, -12+1.6), 6)); z = c.pc == c.index['raft']; ok('a raft lies still on rock when its tower has gone', s['verdict'] and s['fell'] > 100 and (r.fell[z] < 0).sum() >= z.sum()-4, f"{int((r.fell[z] < 0).sum())} of {int(z.sum())} blocks of the raft left, {s['fell']} of {s['of']} fall")
+ok('the same drawing gives the same answer every time', s['repeatable'])
 print(f'{n_-bad} of {n_} checks right'); sys.exit(bool(bad))

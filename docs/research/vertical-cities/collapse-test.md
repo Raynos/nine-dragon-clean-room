@@ -222,8 +222,8 @@ true. It is false when one of these is not zero:
 - `norest`: buildings whose feet never settled in a gust. Nothing is dropped for
   them. The log names them and the wind that did it.
 - `sunk`: feet that had lifted and end more than 5 mm inside what they stood on.
-  A seam that opens under weight alone may close again in a gust, and then it
-  carries. So this should stay at zero.
+  A seam that opens on the way may close again, under weight alone and in a
+  gust, and then it carries. So this should stay at zero.
 
 A verdict also needs every gust sum of the last look to have come to rest.
 `gusts_open` counts those that found no end on the way, out of `gusts`. Nothing
@@ -231,6 +231,12 @@ falls because of them. But when it isn't zero, the number of fallen isn't exact.
 
 `skids` is not a fault. It counts feet that touch and slide in a gust, with no
 more grip than the weight on them gives. Look at a building that leans on many.
+
+`repeatable` says whether the same drawing gives the same answer every time.
+With several threads Apple's solver rounds its last digit differently from run
+to run, and a building on a knife's edge then has two answers. The tool asks
+for one thread, but that only counts before numpy is loaded. So import `core`
+first, or set `VECLIB_MAXIMUM_THREADS=1` in the shell.
 
 ### Feet that push sideways
 
@@ -246,12 +252,18 @@ What holds a foot, tried on one frame whose feet push too hard:
 - Not `firm`: that only keeps the ground itself from moving.
 - On soil or fill nothing holds, whatever the joint is called.
 
+A dry seam between two pieces does the same: it slides and goes on pressing. It
+used to count as sheared and was taken away for good.
+
 ### Walls side by side
 
 Blocks are stiff, so two walls cast side by side with level joints at different
 heights seem to slide past each other as they shorten: a shear that isn't there.
-Draw them in level rings, as they would be poured. Until this is mended, neither
-a break nor a zero that rests on such a seam is proven.
+The pair is also far too stiff, so its leaning and sway come out too low. Two
+thin walls 184 m high, one of them loaded: the top moves 791 mm with level
+joints, and 420 mm with joints 5 m apart. Draw such walls in level rings, as
+they would be poured. Until this is mended, neither a break nor a zero that
+rests on such a seam is proven, and no leaning in that building.
 
 ## How it decides
 

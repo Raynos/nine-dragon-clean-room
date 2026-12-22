@@ -5,6 +5,8 @@ sparse system, and each joint and each block is compared with a stated limit. Wh
 Metres, kilonewtons, y up (x east, z south, as in the game). The input format is described in FORMAT below and in the document.
 """
 import ctypes as C, json, math, os, subprocess, sys, time
+EARLY = 'numpy' not in sys.modules or os.environ.get('VECLIB_MAXIMUM_THREADS') == '1'
+os.environ.setdefault('VECLIB_MAXIMUM_THREADS', '1')      # with more threads Apple's solver rounds its last digit differently from run to run, and a building on a knife's edge then has two answers. Too late once numpy is loaded: import core first, or set it outside
 import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import breadth_first_order, connected_components
@@ -501,8 +503,8 @@ class City:
         self.slides = self.outer & (self.jt == 1) & ~cb & (laid_ | laid[self.bkind[ja]])
         # structures: whatever is joined up
         self.ns, self.st = self.structures(np.ones(self.nj, bool)); self.basal = (self.foot | (r2 & up & ~e & (self.st[ja] != self.st[jb]) & ~laid_)) & ~self.anchor & ~self.lean
-        self.loose = self.basal & (self.lim[:, 2] <= 0) & (self.lim[:, 3] < 10)      # feet held sideways by nothing but the weight on them
-        self.fl = B((self.jt == 1)*1 | r2*2 | (self.basal | self.lean)*4)
+        dry = (self.jt == 2) & self.outer & ~self.lean & ~self.anchor & ~cb & ~self.bearing; self.loose = (self.basal | dry) & (self.lim[:, 2] <= 0) & (self.lim[:, 3] < 10)      # feet and dry seams: held sideways by nothing but what presses on them
+        self.fl = B((self.jt == 1)*1 | r2*2 | (self.basal | self.lean | self.loose)*4)
         # wind on every face nothing covers. What covers it: another block, for as long as it is there
         q = self.near; A = 4*np.stack([self.half[:, 1]*self.half[:, 2], self.half[:, 0]*self.half[:, 2], self.half[:, 0]*self.half[:, 1]], 1)*2; W = []
         for i, o in ((q['a'], q['b']), (q['b'], q['a'])): W.append((i, np.abs(np.einsum('nxk,nx->nk', self.rot[i], q['f'][:, :3])).argmax(1), q['area'], o))
@@ -640,7 +642,7 @@ class Run:
 
     def _crowds(self):
         """The crowd on one half minus the crowd on the other: about the middle of each piece, both ways, and about the middle of each building."""
-        self.pat = None; self.gusts_asked_ = self.gusts_settled_ = 0; self.gusts_last_ = (0, 0); self.gusts_open_ = self.gusts_all_ = 0; self.restless = np.zeros((0, self.c.nb), bool); self.norest = {}; self.skids = np.zeros((0, self.c.nj), bool); self.raised = np.zeros(self.c.nj, bool); self.sunk = {}; self.grip = np.ones(self.c.nj)
+        self.pat = None; self.gusts_asked_ = self.gusts_settled_ = 0; self.gusts_last_ = (0, 0); self.gusts_open_ = self.gusts_all_ = 0; self.gusts_who_ = set(); self.restless = np.zeros((0, self.c.nb), bool); self.norest = {}; self.skids = np.zeros((0, self.c.nj), bool); self.raised = np.zeros(self.c.nj, bool); self.sunk = {}; self.grip = np.ones(self.c.nj)
         if not self.crowd: return
         c = self.c; L = c.livew; h = np.stack([(np.abs(c.rot[:, a, :])*c.half).sum(1) for a in (0, 2)], 1); w = np.bincount(c.st, L, c.ns); mid = np.stack([np.bincount(c.st, L*c.pos[:, a], c.ns)/np.maximum(w, 1e-9) for a in (0, 2)], 1)[c.st]; out = np.zeros((self.nc-4, c.nb, 6)); d = c.pos-c.pcen[c.pc]; R = c.prot[c.pc]
         for k in range(4):
@@ -742,11 +744,11 @@ class Run:
     def solve(self, rnd):
         c = self.c; L = lib(); t = time.time(); n = c.nb; live = self.alive; nc = self.nc
         if self.solver is None:
-            self.idx = np.flatnonzero(live); self.loc = np.full(n, -1, 'i4'); self.loc[self.idx] = np.arange(len(self.idx)); self.jn = np.flatnonzero(self.on); ja, jb = np.where(c.earth[self.jn], -1, self.loc[c.ja[self.jn]]).astype('i4'), self.loc[c.jb[self.jn]].astype('i4'); self._ja, self._jb = I(ja), I(jb); self.solver = L.solver_new(len(self.idx), C.c_long(len(self.jn)), P(self._ja), P(self._jb)); self.jfl = F(c.jf[self.jn].reshape(-1, 9)); self.ra, self.rb = F(c.arm_a[self.jn]), F(c.arm_b[self.jn])
+            self.idx = np.flatnonzero(live); self.loc = np.full(n, -1, 'i4'); self.loc[self.idx] = np.arange(len(self.idx)); self.jn = np.flatnonzero(self.on | self._open()); ja, jb = np.where(c.earth[self.jn], -1, self.loc[c.ja[self.jn]]).astype('i4'), self.loc[c.jb[self.jn]].astype('i4'); self._ja, self._jb = I(ja), I(jb); self.solver = L.solver_new(len(self.idx), C.c_long(len(self.jn)), P(self._ja), P(self._jb)); self.jfl = F(c.jf[self.jn].reshape(-1, 9)); self.ra, self.rb = F(c.arm_a[self.jn]), F(c.arm_b[self.jn])
         self.tick('build', t); f = self.loads(); m, jn = self.idx, self.jn; W = np.maximum(self.W[m], .5); D = 2*c.half[m].max(1); dg = np.stack([W/2000]*3+[W*D*D/8000]*3, 1); cbl = c.bkind[m] == c.kid['cable']; dg[cbl, 3:] *= 1000; dg[~live[m]] = 1; dg = F(dg); rhs = F(np.where(live[m][None, :, None], f[:, m], 0)); ja, jb = self._ja, self._jb
         def forces(u, k): Q = np.zeros((len(u), len(jn), 6)); [L.joint_forces(C.c_long(len(jn)), P(ja), P(jb), P(k), P(self.jfl), P(self.ra), P(self.rb), P(u[q]), P(Q[q])) for q in range(len(u))]; return Q
-        lay = np.isin(c.bkind[c.jb[jn]], [c.kid[k_] for k_ in LAID]); iscab = c.cab[jn]; self.grip[:] = 1; sk = 0; was = None; moved = sl = np.zeros(len(jn), bool); loose = c.loose[jn] & (c.half[c.jb[jn]].max(1) > 0)
-        for it in range(68):
+        lay = np.isin(c.bkind[c.jb[jn]], [c.kid[k_] for k_ in LAID]); iscab = c.cab[jn]; self.grip[:] = 1; sk = 0; was = None; moved = sl = np.zeros(len(jn), bool); came, bk = np.zeros(len(jn), int), 0; loose = c.loose[jn] & (c.half[c.jb[jn]].max(1) > 0)
+        for it in range(108):
             t = time.time(); k = self._stiff(jn, self.on[jn], self.hinge[jn]); r = L.solver_factor(C.c_void_p(self.solver), P(k), P(self.jfl), P(self.ra), P(self.rb), P(dg)); self.tick('factor', t)
             if r: raise RuntimeError(f'solve failed ({r})')
             t = time.time(); u = rhs.copy(); L.solver_solve(C.c_void_p(self.solver), P(u), nc); Q = forces(u, k); self.tick('solve', t); on = self.on[jn]
@@ -758,7 +760,13 @@ class Run:
             # and turn on their edge when pushed off centre: a bearing passes on its load but no bend
             x2 = self._rocking(jn, N, Q[0, :, 4:], self.hinge[jn], on & ~lift); x = x2.max(1); x = np.where(lay, x, 0) if (x[lay] > 1).any() else x       # bearings of decks and stairs turn first
             top = np.zeros(c.nb+1); np.maximum.at(top, c.jb[jn], x); a_ = np.where(c.earth[jn], c.nb, c.ja[jn]); np.maximum.at(top, a_, np.where(c.earth[jn], 0, x)); turnj = (x > 1) & (x >= top[c.jb[jn]]*.999) & (x >= top[a_]*.999)     # the worst of its neighbours first
-            if not (lift.any() or turnj.any()) or it-sk >= 7:
+            if not (lift.any() or turnj.any()) or it-sk-bk >= 7:
+                gap = self._open()[jn]      # what lifted on the way here and is pressed shut again comes back, the hardest pressed of its neighbours first
+                if gap.any() and bk < 40:
+                    P0 = forces(u[:1], self._stiff(jn, np.ones(len(jn), bool), self.hinge[jn]))[0, :, 0]; shut = gap & (P0 > w)
+                    if shut.any():
+                        if bk >= 8: z = np.zeros(self.ns); np.maximum.at(z, self.st[c.jb[jn[shut]]], P0[shut]); shut &= P0 >= z[self.st[c.jb[jn]]]
+                        self.on[jn[shut]] = True; came[shut] += 1; bk += 1; z = shut & (came >= 2); self.hinge[jn[z]] = True; self.grip[jn[z]] = 1e-7; loose |= z; was = None; continue
                 # nothing lifts or turns any more: now the feet that would slide under weight alone. A building that slides as a whole is judged as a whole
                 sl = loose & on & (N > w*.02); H = np.hypot(Q[0, :, 1], Q[0, :, 2]); mu = c.lim[jn, 3]
                 if not (sl & (H > 1.02*mu*np.maximum(N, 0))).any() and (self.grip[jn] == 1).all() or sk >= 60: break
@@ -809,14 +817,14 @@ class Run:
 
     def gusts(self):
         """Feet that would lift or turn on their edge in a gust, or under a one-sided crowd: the building is worked out again with those feet off the ground, one gust at a time."""
-        c = self.c; t0 = time.time(); self.restless = np.zeros((len(self.mix), c.nb), bool); self.skids = np.zeros((len(self.mix), c.nj), bool); j = np.flatnonzero(self.on & (c.basal | c.lean | c.bearing)); windy = (self.mix[:, 1:3] != 0).any(1)
+        c = self.c; t0 = time.time(); self.restless = np.zeros((len(self.mix), c.nb), bool); self.skids = np.zeros((len(self.mix), c.nj), bool); j = np.flatnonzero(self.on & (c.basal | c.lean | c.bearing | c.loose)); windy = (self.mix[:, 1:3] != 0).any(1)
         gap = self._open(); g = np.flatnonzero(gap); shut = self._deep(g, np.einsum('mc,cbk->mbk', self.mix, self.u))*c.k[g, 0] > .02*self.W[c.jb[g]]+.1; shut[0] = False
         if not (len(j) or len(g)) or len(self.mix) < 2: return None
         q = np.einsum('mc,cjk->mjk', self.mix, self.Q[:, j]); up = q[:, :, 0] < -(.02*self.W[c.jb[j]]+.1); ov = np.stack([self._rocking(j, x[:, 0], x[:, 4:], self.hinge[j], np.ones(len(j), bool)).max(1) > 1 for x in q]); sk_ = c.loose[j] & (q[:, :, 0] > .02*self.W[c.jb[j]]+.1) & (np.hypot(q[:, :, 1], q[:, :, 2]) > 1.02*c.lim[j, 3]*np.maximum(q[:, :, 0], 0)); bad = (up | ov | sk_) & ~(windy[:, None] & c.bearing[j]); bad[0] = False      # in wind the pins of a bearing hold it down
         j = np.concatenate([j, g]); bad = np.concatenate([bad, shut], 1)
         if not bad.any(): return None
         e = np.flatnonzero((self.on | gap) & ~c.earth); lab = connected_components(csr_matrix((np.ones(len(e)), (c.ja[e], c.jb[e])), (c.nb, c.nb)), False)[1]; use, why, gov = np.zeros(c.nj), np.zeros(c.nj, 'u1'), np.zeros((c.nj, 6)); cu, cw = np.zeros(c.nb), np.zeros(c.nb, 'u1'); tip = np.zeros(c.nb, bool); tl = np.zeros((c.nb, 3)); L = lib(); allb = np.isin(lab, np.unique(lab[c.jb[j[bad.any(0)]]])) & self.alive
-        idx = np.flatnonzero(allb); loc = np.full(c.nb, -1, 'i4'); loc[idx] = np.arange(len(idx)); jn = np.flatnonzero((self.on | gap) & allb[c.jb]); ja, jb = I(np.where(c.earth[jn], -1, loc[c.ja[jn]])), I(loc[c.jb[jn]]); S = C.c_void_p(L.solver_new(len(idx), C.c_long(len(jn)), P(ja), P(jb))); fr, ra, rb = F(c.jf[jn].reshape(-1, 9)), F(c.arm_a[jn]), F(c.arm_b[jn]); W = np.maximum(self.W[idx], .5); D = 2*c.half[idx].max(1); dg = np.stack([W/2000]*3+[W*D*D/8000]*3, 1); cbl = c.bkind[idx] == c.kid['cable']; dg[cbl, 3:] *= 1000; dg = F(dg); rad = np.where(cbl, 0, c.half[idx].max(1)); foot = (c.basal | c.lean)[jn]
+        idx = np.flatnonzero(allb); loc = np.full(c.nb, -1, 'i4'); loc[idx] = np.arange(len(idx)); jn = np.flatnonzero((self.on | gap) & allb[c.jb]); ja, jb = I(np.where(c.earth[jn], -1, loc[c.ja[jn]])), I(loc[c.jb[jn]]); S = C.c_void_p(L.solver_new(len(idx), C.c_long(len(jn)), P(ja), P(jb))); fr, ra, rb = F(c.jf[jn].reshape(-1, 9)), F(c.arm_a[jn]), F(c.arm_b[jn]); W = np.maximum(self.W[idx], .5); D = 2*c.half[idx].max(1); dg = np.stack([W/2000]*3+[W*D*D/8000]*3, 1); cbl = c.bkind[idx] == c.kid['cable']; dg[cbl, 3:] *= 1000; dg = F(dg); rad = np.where(cbl, 0, c.half[idx].max(1)); foot = (c.basal | c.lean | c.loose)[jn]
         for m in np.flatnonzero(bad.any(1)):
             mine = np.isin(lab[idx], np.unique(lab[c.jb[j[bad[m]]]])); f = np.einsum('c,cbk->bk', self.mix[m], self.f)[idx]*mine[:, None]; on = self.on[jn].copy(); hinge = self.hinge[jn].copy(); of = lab[c.jb[jn]]; few = np.full(c.nb, 1 << 30); spare = np.full(c.nb, 5); lost = np.zeros(c.nb, bool); came, skid, grip, was = np.zeros(len(jn), int), c.loose[jn] & mine[jb], self.grip[jn].copy(), None
             self.gusts_asked_ += 1
@@ -923,7 +931,7 @@ class Run:
 
     def _slides_off(self):
         """An end that has slipped its pin holds only while it is still in its pocket or on its shelf."""
-        c = self.c; j = np.flatnonzero(self.on & (self.slip | self.slid)); out = np.zeros(c.nj, bool)
+        c = self.c; j = np.flatnonzero(self.on & (self.slip | self.slid | c.loose & ~c.earth & (self.grip < .999))); out = np.zeros(c.nj, bool)
         if not len(j): return out
         mv = lambda b, arm: (lambda u: u[:, :, :3]+np.cross(u[:, :, 3:], arm[None]))(np.einsum('mc,cbk->mbk', self.mix, self.u[:, b])); d = mv(c.jb[j], c.arm_b[j]); e = ~c.earth[j]; d[:, e] -= mv(c.ja[j][e], c.arm_a[j][e]); f = c.jf[j]; away = np.einsum('mjk,jk->mj', d, f[:, 0]).max(0); s1, s2 = (np.abs(np.einsum('mjk,jk->mj', d, f[:, k])).max(0) for k in (1, 2))
         out[j] = np.where(self.slip[j], away > c.sink[j]-.02, (s1 > c.w1[j]/2) | (s2 > c.w2[j]/2)); return out
@@ -1032,6 +1040,7 @@ class Run:
                 self.gusts_asked_ = self.gusts_settled_ = 0; g = self.gusts() if self.look_at_gusts else None; self.gusts_last_ = (self.gusts_asked_, self.gusts_settled_); self.gusts_all_ += self.gusts_asked_; self.gusts_open_ += self.gusts_asked_-self.gusts_settled_      # the last look counts
                 self.norest = {self.sname(q): [self._load(m) for m in np.flatnonzero((self.restless & (self.st == q)).any(1))] for q in np.unique(self.st[self.restless.any(0)])}      # of the last look only: what stood then is what stands now
                 for q in self.stuck: self.norest.setdefault(self.sname(q), []).insert(0, 'weight alone')
+                self.gusts_who_ |= set(self.norest)
                 if g is None: self._note(rnd, before, note); break
                 gu, gy, gq, gc, gw, gt, gl = g; z = gu > seen['use']; seen['use'][z], seen['why'][z] = gu[z], gy[z]; z = gc > seen['cut']; seen['cut'][z], seen['cutwhy'][z] = gc[z], gw[z]; seen['tip'][gt] = np.maximum(seen['tip'][gt], 1.01)
                 if gt.any() and self._lean_on(gt): self._note(rnd, before, ['something leans on its neighbour in the wind'], 0); rnd += 1; continue
@@ -1043,7 +1052,7 @@ class Run:
         else: self.stopped = True; self.log('  stopped: still moving after the last round')
         for name, loads in self.norest.items(): self.log(f'  NO REST FOUND for {name}: its feet still change after {GUST_TRIES} tries ({"; ".join(loads[:3])}). Nothing was dropped for it, so this run is no verdict on it')
         self.sunk = {j: x for j, x in self.sunk.items() if self.alive[c.jb[j]]}      # what fell in the same round doesn't count
-        if self.gusts_open_: self.log(f'  {self.gusts_open_} of {self.gusts_all_} gust sums on the way had no end. Nothing fell because of those, but how many fell in all is not certain')
+        if self.gusts_open_: self.log(f'  {self.gusts_open_} of {self.gusts_all_} gust sums on the way had no end ({", ".join(sorted(self.gusts_who_))}). Nothing fell because of those, but how many fell in all is not certain')
         if self.sunk: b, (deep, load) = max(self.sunk.items(), key=lambda x: x[1][0]); self.log(f'  SUNK: {len(self.sunk)} feet that had lifted end up inside what they stood on, worst {c.pieces[c.pc[c.jb[b]]]["id"]} by {1000*deep:.0f} mm ({load}). This run is no verdict')
         self.rounds = rnd; self.soak(); self._drop_solver(); return self
 
@@ -1141,7 +1150,7 @@ class Run:
 
     def summary(self):
         c = self.c; body = ~c.held; n = int(body.sum()); down = int((self.fell[body] >= 0).sum()); vol = c.vol[body]; share = float(vol[self.fell[body] >= 0].sum()/max(vol.sum(), 1e-9)); f = self.view; hard = np.concatenate([f['use'], f['cut'], f['tip'], f['sway'], [0]])
-        return dict(name=c.name, pieces=len(c.pieces), blocks=c.nb, joints=c.nj, fell=down, ground_lost=int(self.lost_ground.sum()), blown=int(self.blown.sum()), of=n, share=share, rounds=self.rounds, broke=int(self.broke.sum()), hardest=float(hard.max()), cracked=int((self.hinge.any(1) & self.on & (c.jt == 0)).sum()), slipped=int((self.slip | self.slid).sum()), stopped=self.stopped, norest=len(self.norest), skids=int(self.skids.any(0).sum()), sunk=len(self.sunk), gusts=self.gusts_all_, gusts_open=self.gusts_open_, verdict=self.verdict)
+        return dict(name=c.name, pieces=len(c.pieces), blocks=c.nb, joints=c.nj, fell=down, ground_lost=int(self.lost_ground.sum()), blown=int(self.blown.sum()), of=n, share=share, rounds=self.rounds, broke=int(self.broke.sum()), hardest=float(hard.max()), cracked=int((self.hinge.any(1) & self.on & (c.jt == 0)).sum()), slipped=int((self.slip | self.slid).sum()), stopped=self.stopped, norest=len(self.norest), skids=int(self.skids.any(0).sum()), sunk=len(self.sunk), gusts=self.gusts_all_, gusts_open=self.gusts_open_, repeatable=EARLY, verdict=self.verdict)
 
 
 def load(path):
