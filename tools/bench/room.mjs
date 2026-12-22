@@ -42,9 +42,9 @@ function watch() {
 export const holds = (r) => r.rate >= 59.5 && r.worst <= LIMIT;
 
 /** Goes up from step `from`. Gives the last step that held (0: not even the first) and every reading. */
-export async function climb(at, without, say, { from = STEPS.indexOf(1), secs = 3 } = {}) {
-  const name = without ? `without ${without}` : 'whole street', readings = []; let best = null;
-  await withPage(`${at}/look/?still&ratio=1&size=1920x1200&place=gorge${without ? `&without=${without}` : ''}`, "document.body.dataset.ready === 'yes'", async ({ ask }) => {
+export async function climb(at, without, say, { from = STEPS.indexOf(1), secs = 3, place = 'gorge' } = {}) {
+  const name = without ? `without ${without}` : place === 'gorge' ? 'whole street' : `the ${place} one`, readings = []; let best = null;
+  await withPage(`${at}/look/?still&ratio=1&size=1920x1200&place=${place}${without ? `&without=${without}` : ''}`, "document.body.dataset.ready === 'yes'", async ({ ask }) => {
     await ask(`(${watch})()`);
     // (first another size, so that every picture drawn into is made anew and seen)
     await ask('window.__room.step(.8, .5)'); await wait(300);

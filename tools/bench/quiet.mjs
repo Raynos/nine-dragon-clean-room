@@ -69,6 +69,7 @@ async function street(at) {
   const again = await climb(at, '', say, { from });
   console.log(`  The last step that holds 60, times the pixels of 1920 x 1200 (steps: ${STEPS.join(', ')}). Whole street: ${whole.best}, and ${again.best} at the end${whole.best === again.best ? '' : ': NOT the same, so do not compare the parts'}`);
   for (const r of done.slice(1).sort((a, b) => b.best - a.best)) console.log(`    ${r.name.padEnd(18)} ${r.best}${r.best === STEPS.at(-1) ? ' or more' : ''}`);
+  try { const sun = await climb(at, '', say, { place: 'sunny' }); console.log(`  The sunny street (L14g): ${sun.best}`); } catch (e) { say(`NOT MEASURED, the sunny street: ${e.message.split('\n')[0]}`); }
   await withPage(`${at}/look/?still&ratio=1&size=1920x1200&place=gorge`, "document.body.dataset.ready === 'yes'", async ({ ask, slow }) => {
     // (a check of the look helper's own reading: at the last step that holds 60 it should come near 16.7 ms, if it waits for the chip)
     for (const times of new Set([1, whole.best || 1])) {
