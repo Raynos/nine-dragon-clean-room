@@ -4,6 +4,7 @@
 //
 // Cost: a storey of 120 solids takes about 0.5 ms to put in; one a tick, unless he could be in it within a moment. Its walking
 // routes are in the tiles already (src/ways): they were felt with every room in its place.
+import { BODY_C } from '../metrics';
 import type { Vec } from './hook';
 import type { BoxCol, Physics } from './physics';
 
@@ -45,4 +46,4 @@ export class RoomStream {
   restoreBuilding(of: string): void { this.gone.delete(of); }
 }
 const SQUARE = 32;
-const away = (r: RoomStorey, p: Vec): number => Math.hypot(Math.max(0, r.min.x - p.x, p.x - r.max.x), UP * Math.max(0, r.min.y - p.y - 1.8, p.y - r.max.y), Math.max(0, r.min.z - p.z, p.z - r.max.z));
+const away = (r: RoomStorey, p: Vec): number => Math.hypot(Math.max(0, r.min.x - p.x, p.x - r.max.x), UP * Math.max(0, r.min.y - p.y - 2 * BODY_C, p.y - r.max.y), Math.max(0, r.min.z - p.z, p.z - r.max.z));
