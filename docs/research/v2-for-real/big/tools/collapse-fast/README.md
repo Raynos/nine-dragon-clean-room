@@ -9,6 +9,10 @@ python ../collapse-fast/fastcore.py parts.py run       # from city/: any program
                                                        # that says "import core"
 python both.py --city FOLDER       # both testers on every test city, and yours
 python own.py                      # both against five sums worked out by hand
+python test_keep.py breaks         # random attacks on the solver, and nine
+                                   # planted faults that it must notice
+python causes.py ALL OUT layers=4  # what falls first in the city in folder ALL,
+                                   # and what is only pulled down with it
 ```
 
 Compared on 22 December, block by block and round by round:

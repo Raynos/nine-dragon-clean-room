@@ -95,6 +95,7 @@ class Lib:
             if u is not None and u.shape == (m, len(idx), 6) and u.ctypes.data == x.value: run.later = (s, u, u[1:].copy()); u[1:] = 0; m = 1; place = 0
         elif whole: q.step = 1 if self.put_off else q.step+1; place = q.step if q.step < 8 else -1      # each question of a round has its own place in the memory
         if K.keep_solve(q.p, len(idx), P(idx), x, m, place): raise RuntimeError('solve failed')
+        if len(idx) and m and not np.isfinite(np.ctypeslib.as_array(C.cast(x, C.POINTER(C.c_double)), (m*len(idx)*6,)).sum()): raise RuntimeError('the solver gave something that is not a number')      # it would count as not over any limit
 
     def solver_size(self, s): return self.open[s.value][0].kept.facts()['bytes']/8
 
@@ -128,6 +129,10 @@ class Run(core.Run):
         r = super().go()
         if self.stopped: self.c.err.append(f'NOT FINISHED: things still gave way after {self.max_rounds} rounds, so this is no verdict'); print('fastcore.py:', self.c.err[-1], file=sys.stderr)
         return r
+
+    def solve(self, rnd):
+        super().solve(rnd)
+        if self.later is not None: raise RuntimeError('fastcore.py put off the wind and the crowd, and core.py never came by the place where they are worked out')
 
     def _push_over(self, *a):
         if self.later is not None and sys._getframe(1).f_code.co_name == 'solve':
