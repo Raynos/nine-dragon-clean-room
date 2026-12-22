@@ -10,11 +10,11 @@ def hole(b,L,h0,h1,d0,d1):
     """take the skin of the rock away inside this box"""
     x,_,z=b.p(0,0,(d0+d1)/2); a=math.radians(b.yw); HOLES.append((x,b.y+(h0+h1)/2,z,L/2,(h1-h0)/2,(d1-d0)/2,math.cos(a),math.sin(a)))
 def cave(b,L,H,D,col=WETROCK,skip='',mat=0,floor=(2,(.15,.145,.135))):
-    """the inside of a room in the rock: u -L/2..L/2, height 0..H, d 0..D. skip: sides left open (f front, b back, l left, r right, t top)"""
+    """the inside of a room in the rock: u -L/2..L/2, height 0..H, d 0..D. skip: sides left open (f front, b back, l left, r right, t top; B: back, drawn by the caller, because every wall runs 0.4 m past the room and this one stood 0.4 m into a doorway)"""
     b.box(0,-.15,D/2,(L+.6,.3,D+.6),*floor); hole(b,L+.7,-.3,H+.35,-.35-(2.6 if 'f' in skip else 0),D+.35+(2.6 if 'b' in skip else 0))
     if 't' not in skip: b.box(0,H+.2,D/2,(L+.8,.4,D+.8),mat,col)
     for k,u,d,s in (('f',0,-.2,(L+.8,H,.4)),('b',0,D+.2,(L+.8,H,.4)),('l',-L/2-.2,D/2,(.4,H,D+.8)),('r',L/2+.2,D/2,(.4,H,D+.8))):
-        if k not in skip: b.box(u,H/2,d,s,mat,col)
+        if k not in skip and not (k=='b' and 'B' in skip): b.box(u,H/2,d,s,mat,col)
     x,_,z=b.p(0,0,D/2); r=max(L,D)/2+.4; rock(x-r,x+r,b.y,b.y+H,z-r,z+r)
 def doorway(b,u,d,w=1.6,h=2.4,col=STEEL,t=.3,turn=0):
     for e in (-1,1): b.box(u+(e*(w/2+.15) if not turn else 0),h/2,d+(e*(w/2+.15) if turn else 0),(.3,h,t),3,col,turn=turn)
