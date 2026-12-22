@@ -36,7 +36,7 @@ class Two extends Stand {
   override shut(side: number): boolean { return side < 0.05 || super.shut(side); }
 }
 /** what the men know of the two in the gap */
-interface Gap { mine: Foe | null; kangs: Foe | null; ready(f: Foe): boolean; /** may he strike now? */ goes(): boolean; raises(): void; meets(f: Foe): void }
+interface Gap { mine: Foe | null; kangs: Foe | null; ready(f: Foe): boolean; /** may he strike now? */ goes(): boolean; /** the last one on the stair: Kang has nobody of his own */ last(): boolean; raises(): void; meets(f: Foe): void }
 /** One who has his place: in front of Tao he strikes, in front of Kang he strikes when the fight says so */
 class InFront implements Mind {
   readonly look: Shown = { stance: 'low' }; private up = false;
@@ -51,8 +51,8 @@ class InFront implements Mind {
     return true;
   }
   aim(act: Act): boolean { if (!this.kangs) return false; this.b.face(this.to, 12); act.tell.yaw = this.f.facing; act.tell.at = { ...this.f.pos }; return true; }
-  // (his bar is up a moment before it lands)
-  during(_: Act, left: number): void { if (this.kangs && !this.up && left < 0.14) { this.up = true; this.gap.raises(); } }
+  // (Kang's bar is up a moment before it lands: for his own man, and for the last one, whom they stop together)
+  during(_: Act, left: number): void { if (!this.up && left < 0.25 && (this.kangs || this.gap.last())) { this.up = true; this.gap.raises(); } }
   strike(act: Act): boolean { if (!this.kangs) return false; act.over = true; this.gap.meets(this.f); return true; }
 }
 
@@ -72,6 +72,7 @@ export const mat: Beat = ({ game, fresh }) => {
     mine: null, kangs: null,
     ready: (f) => f.alive && f.st === 'fight' && !f.act && Math.hypot(f.pos.x - MAT.kangs, f.pos.z - 1.77) < 0.6,
     goes: () => went < MAT.learns || (gap.kangs !== null && gap.ready(gap.kangs)) || waited > MAT.waits,
+    last: () => gap.kangs === null && here().length === 1,
     raises: () => folk.stops('kang'),
     meets: (f) => {
       bar = fight.time; game.sound('table_tap', kang.pos); game.sound('parry', kang.pos);
@@ -81,7 +82,7 @@ export const mat: Beat = ({ game, fresh }) => {
   };
   stand.onEvent((e) => {
     if (e.type === 'in') inside++;
-    if (e.type === 'stopped') { his = fight.time; game.sound('table_tap', hero.pos); if (his - bar < MAT.same) push(); }
+    if (e.type === 'stopped') { his = fight.time; game.sound('table_tap', hero.pos); if (his - bar < MAT.same || gap.last()) push(); }
   });
   // his man lifts his arm, and Kang's man does the same: that one's blow is Kang's to stop, and takes nobody's turn from him
   fight.on((e) => {
@@ -96,9 +97,9 @@ export const mat: Beat = ({ game, fresh }) => {
     fight.spawn('cleaver_boy', Math.max(1, fight.fighter.level), { x, y: groundAt(z) + 0.1, z }, { facing: Math.PI, committed: true, own: stand.wants({ ...kind, mind: (f, b) => new InFront(f, b, gap, kind.attacks[0].id) }) }).wake();
     sent++;
   };
-  /** whoever is on his feet and nearest to an empty place has it */
+  /** whoever is on his feet and nearest to an empty place has it. (Two others nearer than he: they send him to the ranks, so his place is theirs. Kang's man back there is never ready, and no push would ever come) */
   const places = (): void => {
-    const free = (f: Foe | null): boolean => !f || !f.alive || !f.open || f.st === 'air' || f.st === 'down' || stand.rel(f.pos).out > 3.6;
+    const free = (f: Foe | null): boolean => !f || !f.alive || !f.open || f.st === 'air' || f.st === 'down' || stand.rel(f.pos).out > 3.6 || (!f.act && stand.place(f) > 1);
     if (free(gap.mine)) gap.mine = null; if (free(gap.kangs)) gap.kangs = null;
     if (gap.mine && gap.kangs) return;
     for (const f of here().filter((o) => o !== gap.mine && o !== gap.kangs && o.st === 'fight' && stand.rel(o.pos).out < 3.6 && stand.place(o) < 2).sort((a, b) => a.pos.z - b.pos.z)) { if (!gap.mine) gap.mine = f; else if (!gap.kangs) gap.kangs = f; }
