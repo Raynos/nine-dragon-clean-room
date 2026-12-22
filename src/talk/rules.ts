@@ -1,7 +1,8 @@
 // What a talk must keep to before it goes in: its length, a caption for every voice, and a skip that changes nothing.
 // The numbers are from docs/research/v2-for-real/story-v2/study-text-talk.md. tools/talks.mjs runs this on every commit
 // and tests/talk/rules.test.ts on every build. No DOM: it plays each talk through talk.ts itself.
-import { isChoice, isLine, type Choice, type Kind, type Line, type People, type Step, type TalkData } from './data.ts';
+import { isChoice, isLine, isPress, type Choice, type Kind, type Line, type People, type Spoken as Manner, type Step, type TalkData } from './data.ts';
+import { HOW, isSaid, isSign, type LinesData } from './lines.ts';
 import { NOTHING, SKIP, Talk, type Said } from './talk.ts';
 import { parts, type Known } from '../zone/when.ts';
 
@@ -10,13 +11,18 @@ export const REPLY = { words: 7, least: 2, most: 3 } as const;
 /** the line shown after a skip */
 export const AFTER_SKIP = 15;
 export const IN_A_ROW = 3;
+/** the longest staged silence (s) */
+export const HUSH = 3;
+const HEARS = ['ear', 'near', 'around', 'city'];
+/** lines that come by themselves while he plays, in one scene, before it is a burden: a long ride holds eight */
+export const ON_THE_MOVE = 8;
 /** the most lines and words on any one way through, and how many choices */
 export const CAPS: Readonly<Record<Kind, { lines: number; words: number; choices: number }>> = {
   main: { lines: 10, words: 100, choices: 1 }, turn: { lines: 14, words: 140, choices: 1 }, side: { lines: 8, words: 80, choices: 1 },
   crew: { lines: 8, words: 80, choices: 1 }, boss: { lines: 4, words: 40, choices: 0 }, shop: { lines: 2, words: 20, choices: 1 },
 };
-/** a word is what is said in one go: "well-made" is one, and so is "8:40" */
-export const words = (text: string): number => text.match(/[\p{L}\p{N}][\p{L}\p{N}'’:.,-]*/gu)?.length ?? 0;
+/** what is spoken: "well-made" is two words, "it's" and "8:40" are one each. No dash, slash or point joins words into one */
+export const words = (text: string): number => text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+|(?<=\p{N})[:.,]\p{N}+)*/gu)?.length ?? 0;
 
 export interface Found { /** the build fails */ wrong: string[]; /** for a writer to look at */ notes: string[] }
 interface End { said: Said[]; chosen: string; over: boolean }
@@ -24,7 +30,7 @@ interface End { said: Said[]; chosen: string; over: boolean }
 /** what a clip says, as it was spoken: story/voices/said.json */
 export type Spoken = Readonly<Record<string, string>>;
 
-export function check(talks: readonly TalkData[], people: People, clips: readonly string[] = [], spoken: Spoken = {}): Found {
+export function check(talks: readonly TalkData[], people: People, clips: readonly string[] = [], spoken: Spoken = {}, lines: readonly LinesData[] = []): Found {
   const wrong: string[] = [], notes: string[] = [], captions = new Map<string, string>(), ids = new Set<string>();
   for (const talk of talks) {
     const bad = (why: string): void => { wrong.push(`${talk.id}: ${why}`); };
@@ -38,8 +44,9 @@ export function check(talks: readonly TalkData[], people: People, clips: readonl
     // (a talk with a broken shape cannot be played)
     if (wrong.length === before) play(talk, bad, (why) => notes.push(`${talk.id}: ${why}`));
   }
+  for (const l of lines) untapped(l, people, ids, captions, wrong, notes);
   for (const clip of clips) {
-    if (!captions.has(clip)) wrong.push(`${clip}: this voice has no caption. No line or reply in story/talks has that name.`);
+    if (!captions.has(clip)) wrong.push(`${clip}: this voice has no caption. No line or reply in story/talks or story/lines has that name.`);
     else if (spoken[clip] === undefined) wrong.push(`${clip}: story/voices/said.json does not say what this voice says.`);
     else if (spoken[clip] !== captions.get(clip)) notes.push(`${clip}: the line has changed since it was spoken, so the game leaves this voice out.`);
   }
@@ -54,6 +61,7 @@ function shape(talk: TalkData, people: People, bad: (why: string) => void, capti
     if (!n) bad(`${l.id}: says nothing.`);
     if (n > LINE.words) bad(`${l.id}: ${n} words. The limit is ${LINE.words}.`);
     if (l.text.length > LINE.letters) bad(`${l.id}: ${l.text.length} letters. The limit is ${LINE.letters}.`);
+    manner(l.id, l, bad);
     named(l.id, l.text);
   };
   const named = (id: string, text: string): void => {
@@ -69,7 +77,9 @@ function shape(talk: TalkData, people: People, bad: (why: string) => void, capti
     for (const r of c.replies) {
       const n = words(r.text);
       if (!n || n > REPLY.words) bad(`${c.choice}.${r.id}: ${n} words. A reply has 1 to ${REPLY.words}.`);
-      if (r.deed) { if (!c.changes) bad(`${c.choice}.${r.id}: a deed is not only said, so the choice has to be held.`); }
+      manner(`${c.choice}.${r.id}`, r, bad);
+      if (r.silent) { if (r.deed) bad(`${c.choice}.${r.id}: is silent and a deed at once.`); }
+      else if (r.deed) { if (!c.changes) bad(`${c.choice}.${r.id}: a deed is not only said, so the choice has to be held.`); }
       else named(`${c.choice}.${r.id}`, r.text);
       walk(r.then ?? []);
     }
@@ -77,10 +87,48 @@ function shape(talk: TalkData, people: People, bad: (why: string) => void, capti
   const walk = (steps: readonly Step[]): void => {
     for (const s of steps) {
       if (s.if) parts(s.if, bad);
-      if (isLine(s)) line(s); else if (isChoice(s)) choice(s); else if (!('note' in s)) bad(`this step is no line, choice or note: ${JSON.stringify(s).slice(0, 80)}`);
+      if (isLine(s)) line(s); else if (isChoice(s)) choice(s);
+      else if (isPress(s)) { if (!/^[a-z0-9-]+$/.test(s.press) || !words(s.text) || words(s.text) > REPLY.words) bad(`the press "${s.press}" needs a name in small letters, and 1 to ${REPLY.words} words.`); }
+      else if (!('note' in s)) bad(`this step is no line, choice or note: ${JSON.stringify(s).slice(0, 80)}`);
     }
   };
   walk(talk.steps);
+}
+
+/** how it is said */
+function manner(id: string, s: Manner, bad: (why: string) => void): void {
+  if (s.quiet !== undefined && !(s.quiet > 0 && s.quiet <= HUSH)) bad(`${id}: a silence of ${s.quiet} s. The limit is ${HUSH}.`);
+  if (s.hears && !HEARS.includes(s.hears)) bad(`${id}: "${s.hears}" is nobody who can hear it. There are ${HEARS.join(', ')}.`);
+  if (s.han !== undefined && !/[\u3400-\u9fff]/.test(s.han)) bad(`${id}: "han" holds the Chinese, and this is "${s.han}".`);
+}
+
+/** what is said outside the box. It is never needed, so it may not be long either */
+function untapped(data: LinesData, people: People, talks: ReadonlySet<string>, captions: Map<string, string>, wrong: string[], notes: string[]): void {
+  const scenes = new Set<string>();
+  for (const scene of data.scenes) {
+    const name = `${data.quest}/${scene.id}`, bad = (why: string): void => { wrong.push(`${name}: ${why}`); };
+    if (!/^[a-z0-9-]+$/.test(scene.id)) bad('its name is in small letters.');
+    if (scenes.has(scene.id) || talks.has(name)) bad(`there is ${talks.has(name) ? 'a talk' : 'another scene'} with this name.`);
+    scenes.add(scene.id);
+    let moving = 0;
+    for (const l of scene.lines) {
+      if (l.if) parts(l.if, bad);
+      if (!isSaid(l) && !isSign(l)) { if (!('note' in l)) bad(`this is no line, sign or note: ${JSON.stringify(l).slice(0, 80)}`); continue; }
+      if (!/^[a-z0-9-]+$/.test(l.id ?? '')) bad(`"${l.text}" needs an id in small letters.`);
+      const voice = `${name}.${l.id}`;
+      if (captions.has(voice)) bad(`${l.id}: two lines have this name.`);
+      if (!words(l.text)) bad(`${l.id}: says nothing.`);
+      if (isSign(l)) { captions.set(voice, l.text); continue; }
+      if (!people[l.who]) bad(`${l.id}: nobody in story/people.json is called "${l.who}".`);
+      if (!HOW.includes(l.how)) bad(`${l.id}: "${l.how}" is no way to be heard. There are ${HOW.join(', ')}.`);
+      if (words(l.text) > LINE.words) bad(`${l.id}: ${words(l.text)} words. The limit is ${LINE.words}.`);
+      if (l.text.length > LINE.letters) bad(`${l.id}: ${l.text.length} letters. The limit is ${LINE.letters}.`);
+      manner(l.id, l, bad);
+      captions.set(voice, l.text);
+      if (l.how === 'moving' && !l.cue) moving++;
+    }
+    if (moving > ON_THE_MOVE) notes.push(`${name}: ${moving} lines while he plays. Eight is a long ride.`);
+  }
 }
 
 /** every story this talk can happen in: each thing its lines ask about, one way and the other */
@@ -137,12 +185,14 @@ function play(talk: TalkData, bad: (why: string) => void, note: (why: string) =>
     const ways: string[][] = [[]];
     for (let w = 0; w < ways.length && w < 256; w++) {
       const picks = ways[w], full = once(talk, known, picks, -1), next = full.met.find((c) => !picks.some((p) => p.startsWith(`${c.choice}=`)));
+      // (one button to press is no choice)
+      const asked = full.met.filter((c) => c.replies.length > 1);
       if (next) { ways.push(...next.replies.map((r) => [...picks, `${next.choice}=${r.id}`])); continue; }
       if (!full.over) { once_('it never ends.', bad); continue; }
       const lines = full.said.filter((s) => !s.reply), n = full.said.reduce((sum, s) => sum + words(s.text), 0);
       if (lines.length > cap.lines) once_(`${lines.length} lines on one way through. The limit for "${talk.kind}" is ${cap.lines}.`, bad);
       if (n > cap.words) once_(`${n} words on one way through. The limit for "${talk.kind}" is ${cap.words}.`, bad);
-      if (full.met.length > cap.choices) once_(`${full.met.length} choices on one way through. The limit for "${talk.kind}" is ${cap.choices}.`, bad);
+      if (asked.length > cap.choices) once_(`${asked.length} choices on one way through. The limit for "${talk.kind}" is ${cap.choices}.`, bad);
       if (!lines.length) once_('in some stories nobody says anything.', note);
       let row = 0, who = '';
       for (const s of full.said) { row = s.who === who ? row + 1 : 1; who = s.who; if (row > IN_A_ROW) once_(`${who} says more than ${IN_A_ROW} lines in a row, at "${s.text}"`, note); }

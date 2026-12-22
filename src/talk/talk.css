@@ -21,11 +21,15 @@
 .talk-name { font-size: 16px; line-height: 1.3; font-weight: 600; letter-spacing: .04em; color: var(--gold); }
 .talk-han { margin-left: .6em; font: 600 1em/1 var(--han); letter-spacing: .12em; color: #f0c87899; }
 .talk-words { margin: 3px 0 0; min-height: calc(var(--px) * var(--k) * 1.36 * var(--rows)); font-size: calc(var(--px) * var(--k)); text-wrap: pretty; }
+.talk-spoken { display: block; font: 500 .82em/1.3 var(--han); letter-spacing: .06em; color: var(--dim); }
 .talk-answered { position: absolute; right: 16px; top: 14px; max-width: 60%; font-size: 15px; line-height: 1.3; font-style: italic; color: var(--dim); }
 .talk-answered:not(:empty)::before { content: "You: "; font-style: normal; opacity: .75; }
 .talk-go { position: absolute; right: 18px; bottom: 20px; width: 9px; height: 9px; border: solid var(--gold); border-width: 0 2px 2px 0; transform: rotate(45deg); animation: talk-go 1.5s ease-in-out infinite; }
 @keyframes talk-go { 50% { opacity: .3; translate: 0 3px; } }
 .talk.asks .talk-go { display: none; }
+/* a staged silence: the place, and nothing over it but Skip */
+.talk-low, .talk::before { transition: opacity .25s; }
+.talk.hush .talk-low, .talk.hush::before { opacity: 0; }
 
 /* the two faces: whoever speaks is in the light */
 .talk-face { position: absolute; bottom: 0; width: var(--fw); height: var(--fh); background: #10151b center top / cover no-repeat; border-radius: 3px; opacity: 0; filter: brightness(.42) saturate(.6); transition: filter .18s, opacity .18s, translate .18s; box-shadow: 0 12px 36px #000a, inset 0 0 0 1px #ffffff26; pointer-events: none; }

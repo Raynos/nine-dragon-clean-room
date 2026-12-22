@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import people from '../../story/people.json';
 import type { Kind, People, Step, TalkData } from '../../src/talk/data';
-import { check } from '../../src/talk/rules';
+import type { LinesData } from '../../src/talk/lines';
+import { check, words } from '../../src/talk/rules';
 // @ts-expect-error a plain tool, without types
 import { look } from '../../tools/talks.mjs';
 
@@ -23,6 +24,10 @@ describe('refuses each of these', () => {
   it('a line over its limit', () => {
     expect(wrong(talk([say('long', 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen')]))).toContain('17 words');
     expect(wrong(talk([say('wide', `${'extraordinarily '.repeat(6)}long`)]))).toContain('letters. The limit is 90');
+  });
+  it('a line that hides its words behind dashes', () => {
+    for (const dash of ['-', '‐', '‑', '–', '—', '―', '/']) expect(wrong(talk([say('l', Array(17).fill('ox').join(dash))])), dash).toContain('17 words');
+    expect(words('A well-made 8:40, Tao.')).toBe(5);
   });
   it('a talk over its limit, on its longest way through', () => {
     expect(wrong(talk(run(11)))).toContain('11 lines on one way through');
@@ -51,6 +56,20 @@ describe('refuses each of these', () => {
     const kept = { choice: 'door', changes: 1, replies: [reply('open'), reply('shut')] };
     expect(wrong({ ...talk([say('l'), { choice: 'mood', replies: [reply('a', [kept]), reply('b')] }]), kind: 'main' })).toContain('A choice that is kept cannot hang on a reply that a skip passes over');
   });
+  it('a silence that is too long, and Chinese that is none', () => {
+    expect(wrong(talk([say('l', 'Yes?', 'tao', { quiet: 9 })]))).toContain('a silence of 9 s');
+    expect(wrong(talk([say('l', 'Yes?', 'tao', { han: 'yes' })]))).toContain('holds the Chinese');
+  });
+  it('outside the box: a line too long, with a name that a talk has, or that nobody could hear', () => {
+    const out = (id: string, line: object): LinesData => ({ quest: 'm1', from: '', scenes: [{ id, from: '', lines: [{ id: 'l', who: 'tao', how: 'moving', text: 'Go back inside.', ...line } as never] }] });
+    const found = (l: LinesData): string => check([talk([say('l')])], people as People, [], {}, [l]).wrong.join('\n');
+    expect(found(out('roof', {}))).toBe('');
+    expect(found(out('broken', {}))).toContain('there is a talk with this name');
+    expect(found(out('roof', { how: 'thought' }))).toContain('no way to be heard');
+    expect(found(out('roof', { text: 'word '.repeat(17) }))).toContain('17 words');
+    // and its voice has a caption
+    expect(check([], people as People, ['m1/roof.l'], { 'm1/roof.l': 'Go back inside.' }, [out('roof', {})]).wrong).toEqual([]);
+  });
   it('a stranger to the cast, two lines of one name, and a condition nobody can read', () => {
     expect(wrong(talk([say('l', 'Yes?', 'nobody')]))).toContain('nobody in story/people.json');
     expect(wrong(talk([say('l'), say('l')]))).toContain('two lines have this name');
@@ -71,6 +90,25 @@ describe('the tool', () => {
       expect(done.status).toBe(1);
       for (const why of ['11 lines', 'm1/broken.ghost: this voice has no caption', 'The two must be the same']) expect(done.stderr).toContain(why);
     } finally { rmSync(folder, { recursive: true }); }
+  });
+});
+
+describe('a voice the game would never find', () => {
+  const inFolder = (file: string): string => {
+    const folder = mkdtempSync(join(tmpdir(), 'voices-'));
+    try {
+      for (const d of ['talks/m1', 'voices/m1']) mkdirSync(join(folder, 'story', d), { recursive: true });
+      writeFileSync(join(folder, 'story/people.json'), JSON.stringify(people));
+      writeFileSync(join(folder, 'story/talks/m1/roof.json'), JSON.stringify({ ...talk([say('fit')]), id: 'm1/roof' }));
+      writeFileSync(join(folder, 'story/voices/said.json'), JSON.stringify({ 'm1/roof.fit': 'It won’t fit.' }));
+      writeFileSync(join(folder, 'story/voices', file), '');
+      const done = spawnSync(process.execPath, [join(import.meta.dirname, '../../tools/talks.mjs'), '--in', folder], { encoding: 'utf8' });
+      return done.status ? done.stderr : '';
+    } finally { rmSync(folder, { recursive: true }); }
+  };
+  it('is refused, whatever kind of file it is', () => {
+    expect(inFolder('m1/roof.fit.1.m4a')).toBe('');
+    for (const file of ['ghost.1.mp3', 'm1/roof.fit.1.WAV', 'm1/roof.fit.m4a', 'm1/roof.fit.1.ogg']) expect(inFolder(file), file).toContain(`story/voices/${file}`);
   });
 });
 

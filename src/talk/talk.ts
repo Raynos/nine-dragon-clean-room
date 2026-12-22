@@ -3,9 +3,10 @@
 //
 //   a tap       the next line, on the press
 //   a hold      skips to the end, or to the next choice that changes the story
+//   a silence   that the scene asks for (`quiet`) passes by itself, after a tap: presses are deaf until it is over
 //   mashing     never picks a reply: see `may`
 import { holds, type Known } from '../zone/when.ts';
-import { isChoice, isLine, questOf, type Choice, type Chosen, type Line, type Reply, type Step, type TalkData } from './data.ts';
+import { isChoice, isLine, isPress, questOf, type Choice, type Chosen, type Line, type Reply, type Step, type TalkData } from './data.ts';
 
 /** a story in which nothing has happened yet */
 export const NOTHING: Known = { done: () => false, on: () => false, past: () => false, chose: () => null, late: () => false, level: () => 1, flag: () => false };
@@ -24,11 +25,13 @@ export const SKIP = 0.5;
 const STEP = 0.1;
 
 export interface Spot { x: number; y: number }
-export interface Said { talk: string; who: string; text: string; /** its voice */ voice: string; /** he chose to say it */ reply?: boolean }
+export interface Said { talk: string; who: string; text: string; /** its voice */ voice: string; /** the Chinese that is spoken */ han?: string; face?: string; /** he chose to say it */ reply?: boolean }
 export interface Tell {
   /** a line comes up; `after`: his reply, to be heard first */
   line?(line: Said, after?: Said): void;
   replies?(choice: Choice): void;
+  /** the box goes away for a staged silence. A line, the replies or the end brings it back */
+  hush?(): void;
   /** `chosen` holds only what changes the story, and is the same whether he skipped or not */
   over?(end: { skipped: boolean; chosen: Chosen; next: string }): void;
 }
@@ -50,6 +53,7 @@ export class Talk {
   private skipping = false;
   private skipped = false;
   private opened: number;
+  private hushed: number | null = null;
   private pressedAt = -Infinity;
   private pressedSpot: Spot | null = null;
   private heldAt: number | null = null;
@@ -78,9 +82,15 @@ export class Talk {
     this.pressedSpot = spot;
     if (deaf) return false;
     this.heldAt = now;
-    if (this.choice) return false;
-    this.next();
+    if (this.choice || this.hushed !== null) return false;
+    this.after(this.line, now);
     return true;
+  }
+  /** what follows a line or a reply: its silence first, unless nothing more is coming */
+  private after(said: { quiet?: number } | null, now: number): void {
+    if (!said?.quiet || !this.todo.length) { this.next(); return; }
+    this.hushed = now + said.quiet;
+    this.tell.hush?.();
   }
   release(): void { this.heldAt = null; this.holding = null; }
 
@@ -98,7 +108,7 @@ export class Talk {
     this.pressedSpot = spot;
     if (!may) return false;
     if (this.choice!.changes) { this.holding = { reply: i, at: now }; return true; }
-    this.answer(reply);
+    this.answer(reply, now);
     return true;
   }
   private may(now: number, spot: Spot | null): boolean {
@@ -112,8 +122,9 @@ export class Talk {
     // (what began during the stutter began no earlier than it could have)
     if (holding) holding.at = Math.min(now, holding.at + lost);
     if (this.heldAt !== null) this.heldAt = Math.min(now, this.heldAt + lost);
-    if (holding && choice?.changes && now - holding.at >= choice.changes) { this.holding = null; this.answer(choice.replies[holding.reply]); }
+    if (holding && choice?.changes && now - holding.at >= choice.changes) { this.holding = null; this.answer(choice.replies[holding.reply], now); }
     else if (this.heldAt !== null && !choice && now - this.heldAt >= SKIP) { this.heldAt = null; this.skip(); }
+    if (this.hushed !== null && now >= this.hushed) { this.hushed = null; this.next(); }
   }
 
   /** 0 to 1: how far the held reply has filled, and the skip */
@@ -125,41 +136,44 @@ export class Talk {
   skip(): void {
     if (!this.canSkip) return;
     this.skipping = this.skipped = true;
+    this.hushed = null;
     this.choice = null;
     this.next();
   }
 
-  private answer(reply: Reply): void {
+  private answer(reply: Reply, now: number): void {
     const choice = this.choice!;
     this.choice = null;
     this.lit = -1;
     this.just = reply;
     if (choice.changes) this.chosen[choice.choice] = reply.id;
-    if (!reply.deed) this.said.push({ talk: this.data.id, who: 'tao', text: reply.text, voice: `${this.data.id}.${choice.choice}.${reply.id}`, reply: true });
+    if (!reply.deed && !reply.silent) this.said.push({ talk: this.data.id, who: 'tao', text: reply.text, voice: `${this.data.id}.${choice.choice}.${reply.id}`, reply: true });
     this.todo.unshift(...(reply.then ?? []));
     // (the finger is still down: letting go and pressing again is the next tap)
     this.heldAt = null;
-    this.next();
+    this.after(reply, now);
   }
 
   private next(): void {
     for (let step = this.todo.shift(); step; step = this.todo.shift()) {
       if (!holds(step.if, this.known)) continue;
       if (isLine(step)) {
-        const said: Said = { talk: this.data.id, who: step.who, text: step.text, voice: `${this.data.id}.${step.id}` };
+        const said: Said = { talk: this.data.id, who: step.who, text: step.text, voice: `${this.data.id}.${step.id}`, ...(step.han && { han: step.han }), ...(step.face && { face: step.face }) };
         this.said.push(said);
         if (this.skipping) continue;
         this.line = step;
         this.answered = this.just;
         this.just = null;
-        this.tell.line?.(said, this.answered && !this.answered.deed ? this.said.at(-2) : undefined);
+        this.tell.line?.(said, this.answered && !this.answered.deed && !this.answered.silent ? this.said.at(-2) : undefined);
         return;
       }
-      if (isChoice(step)) {
-        if (this.skipping && !step.changes) continue;
-        this.choice = step;
+      if (isChoice(step) || isPress(step)) {
+        // (one button is asked for as a reply is, so mashing does not press it either)
+        const choice: Choice = isPress(step) ? { choice: step.press, replies: [{ id: step.press, text: step.text, deed: true }] } : step;
+        if (this.skipping && !choice.changes) continue;
+        this.choice = choice;
         this.lit = -1;
-        this.tell.replies?.(step);
+        this.tell.replies?.(choice);
         return;
       }
     }

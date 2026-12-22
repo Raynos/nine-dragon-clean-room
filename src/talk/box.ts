@@ -56,6 +56,7 @@ export class TalkBox {
     this.talk = new Talk(data, o.known ?? NOTHING, seconds(), {
       line: (said, after) => this.show(said, after),
       replies: () => this.offer(),
+      hush: () => { this.o.voices?.stop(); this.root.classList.add('hush'); },
       over: (end) => this.close(end),
     });
     o.voices?.warm(voicesOf(data));
@@ -65,15 +66,16 @@ export class TalkBox {
   }
 
   private show(said: Said, after?: Said): void {
-    const who = PEOPLE[said.who], hero = !!who?.hero, line = this.talk?.line;
+    const who = PEOPLE[said.who], hero = !!who?.hero;
     this.name.textContent = who?.name ?? said.who;
     if (who?.han) { const han = el('span', 'talk-han', who.han); han.lang = 'zh-Hant'; this.name.append(han); }
     this.words.textContent = said.text;
+    if (said.han) { const han = el('span', 'talk-spoken', said.han); han.lang = 'zh-Hant'; this.words.prepend(han); }
     this.answered.textContent = after?.text ?? '';
     this.replies.replaceChildren();
-    this.root.classList.remove('asks', 'red');
+    this.root.classList.remove('asks', 'red', 'hush');
     this.root.classList.toggle('his', hero);
-    const side = hero ? this.faces.hero : this.faces.them, url = portrait(said.who, line?.face);
+    const side = hero ? this.faces.hero : this.faces.them, url = portrait(said.who, said.face);
     if (url) side.style.backgroundImage = `url("${url}")`;
     // (a stranger has no face, so nobody else's stays up in their place)
     side.classList.toggle('here', !!url);
@@ -84,6 +86,7 @@ export class TalkBox {
 
   private offer(): void {
     const choice = this.talk.choice!;
+    this.root.classList.remove('hush');
     this.root.classList.add('asks');
     this.root.classList.toggle('red', !!choice.changes);
     this.replies.replaceChildren(...choice.replies.map((r, i) => {
@@ -195,7 +198,7 @@ export function voicesOf(data: TalkData): string[] {
   const walk = (steps: TalkData['steps']): void => {
     for (const s of steps) {
       if ('who' in s) out.push(`${data.id}.${s.id}`);
-      else if ('choice' in s) for (const r of s.replies) { if (!r.deed) out.push(`${data.id}.${s.choice}.${r.id}`); walk(r.then ?? []); }
+      else if ('choice' in s) for (const r of s.replies) { if (!r.deed && !r.silent) out.push(`${data.id}.${s.choice}.${r.id}`); walk(r.then ?? []); }
     }
   };
   walk(data.steps);

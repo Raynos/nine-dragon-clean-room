@@ -43,6 +43,60 @@ describe('a talk, tapped through', () => {
   });
 });
 
+const line = (id: string, more = {}): object => ({ id, who: 'zhen', text: `${id}.`, ...more });
+describe('a staged silence', () => {
+  const data = { id: 'x/y', kind: 'main', skip: 'On.', steps: [line('wave', { quiet: 2 }), line('bo')] };
+  it('comes after his tap, lasts as long as the scene says, and no tap cuts it short', () => {
+    const h = had(data);
+    h.wait(30);
+    expect(h.talk.line?.id).toBe('wave');
+    h.tap(); h.wait(0.5); h.tap(); h.wait(0.5); h.tap();
+    expect(h.talk.said.map((s) => s.text)).toEqual(['wave.']);
+    h.wait(1);
+    expect(h.talk.line?.id).toBe('bo');
+  });
+  it('ends at once when he skips', () => {
+    const h = had(data);
+    h.wait(1); h.tap(); h.wait(0.2); h.tap(undefined, SKIP + 0.1);
+    expect(h.ends).toEqual([{ skipped: true, chosen: {}, next: 'On.' }]);
+  });
+  it('is left out when nothing more is coming', () => {
+    const h = had({ ...data, steps: [line('last', { quiet: 2 })] });
+    h.wait(1); h.tap();
+    expect(h.talk.over).toBe(true);
+  });
+});
+
+describe('an answer that is no words', () => {
+  const data = { id: 'x/y', kind: 'main', skip: 'On.', steps: [line('who'), { choice: 'name', replies: [{ id: 'tao', text: 'Ren Tao.' }, { id: 'silent', text: '(say nothing)', silent: true, then: [line('time')] }] }] };
+  it('is picked like any other, and stands in no log', () => {
+    const h = had(data);
+    toReplies(h); h.talk.pick(1, h.now());
+    expect(h.talk.line?.id).toBe('time');
+    expect(h.talk.said.map((s) => s.text)).toEqual(['who.', 'time.']);
+  });
+});
+
+describe('one button in the middle of a talk', () => {
+  const data = { id: 'x/y', kind: 'main', skip: 'On.', steps: [line('returns'), { press: 'show', text: 'Show her.' }, line('looks')] };
+  it('waits for him, leaves nothing behind, and a skip passes it', () => {
+    const h = had(data);
+    toReplies(h); h.wait(60);
+    expect(h.talk.choice?.replies.map((r) => r.text)).toEqual(['Show her.']);
+    h.talk.pick(0, h.now());
+    expect(h.talk.line?.id).toBe('looks');
+    expect([h.talk.chosen, h.talk.said.length]).toEqual([{}, 2]);
+    const s = had(data);
+    s.wait(1); s.talk.skip();
+    expect(s.ends[0].skipped).toBe(true);
+  });
+  it('is not pressed by mashing', () => {
+    const h = had(data), under: Spot = { x: 700, y: 600 };
+    for (let i = 0; i < 100; i++) { if (h.talk.choice) h.talk.pick(0, h.now(), under); else h.talk.press(h.now(), under); h.wait(0.08); h.talk.release(); h.wait(0.12); }
+    expect(h.talk.choice?.choice).toBe('show');
+  });
+});
+
 describe('mashing never picks a reply', () => {
   const under: Spot = { x: 700, y: 600 };
   // The replies come up under the finger, so every tap from then on lands on the middle one.
