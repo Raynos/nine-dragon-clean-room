@@ -11,7 +11,7 @@ import type { GroundProbe, HeroState } from '../hero/state';
 import { givesWay } from '../town/clearing';
 import { armRoom, mannerOf, type Dye } from '../town/clothes';
 import { Doll, LOOP, modeOf, work, type Job } from '../town/jobs';
-import { bend, type Pose } from './poses';
+import { bend, type Bend, type Pose } from './poses';
 import type { LookId } from '../town/looks';
 import { tailorLight, threads } from '../town/stitching';
 import type { Cast, Cut, Wanted } from './cut';
@@ -85,7 +85,7 @@ export class Body {
   /** the name it was cut under */
   readonly key: string;
   /** over the job, what their hands and head do */
-  pose: Pose | null = null;
+  pose: Pose | Bend | null = null;
   private readonly near: THREE.Mesh; private readonly far: THREE.Mesh;
   readonly doll: Doll;
   private readonly rig: Rig; private readonly anim: Animator; private readonly inverse: THREE.Quaternion[];
@@ -146,7 +146,7 @@ export class Body {
       if (k < 1) doll.hips.copy(_v.copy(S.hipsPos).lerp(doll.hips, k));
     }
     doll.solve();
-    if (this.pose) { bend(doll, this.pose, this.t); doll.solve(); }
+    if (this.pose) { if (typeof this.pose === 'function') this.pose(doll, this.t); else bend(doll, this.pose, this.t); doll.solve(); }
     for (let i = 0; i < doll.wq.length; i++) {
       _q.copy(doll.wq[i]).multiply(this.inverse[i]);
       _v.copy(rig.restPos[i]).applyQuaternion(_q).negate().add(doll.wp[i]);

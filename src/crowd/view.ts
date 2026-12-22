@@ -14,7 +14,7 @@ import { Body, Bones, skinOf } from './body';
 import { ROSTER, wanted, type Wanted } from './cut';
 import { cast } from './making';
 import type { FloorShade } from './floor-shade';
-import type { Pose } from './poses';
+import type { Bend, Pose } from './poses';
 import { Shapes, type Shape } from './shapes';
 import { skyLight } from './sky';
 import type { Thing, Things } from './things';
@@ -29,7 +29,7 @@ const HALF = 9, THIRD = 17;
 const FINEST = 6;
 
 /** somebody of the street; and, when somebody has placed them there, what they do, hold and wear */
-export interface Live extends Lives { pose?: Pose | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string }
+export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string }
 export interface ViewOptions {
   /** how many of the roster */ bodies?: number; /** figures of one look, at most */ most?: number;
   roster?: readonly Wanted[]; dye?: (seed: number, kind: string) => Dye;

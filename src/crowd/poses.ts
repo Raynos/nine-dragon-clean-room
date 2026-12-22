@@ -4,7 +4,7 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import type { Doll } from '../town/jobs';
 
 /** eat: at a table, sitting. bowl: the same, standing. umbrella: over the head, in the right hand. listen and talk: two who have stopped */
-export type Pose = 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold';
+export type Pose = 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain';
 
 const _r = new Quaternion(), _w = new Quaternion(), _p = new Vector3(), _b = new Vector3(), X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0);
 /** turns one bone, and all that hangs on it: over 0 is down and forward, and to their left */
@@ -14,6 +14,8 @@ function tip(d: Doll, bone: string, down: number, left = 0): void {
   _w.copy(d.wq[i]).premultiply(_r);
   d.q[i].copy(p < 0 ? _w : _r.copy(d.wq[p]).invert().multiply(_w));
 }
+/** a pose of somebody else's making, in place of one of these: it bends a solved doll (solve() after every bone that others hang on) */
+export type Bend = (doll: Doll, t: number) => void;
 /** a hand to that point of the person's own space (x is their left, y up, z ahead), the elbow out and down */
 function hand(d: Doll, side: 'L' | 'R', x: number, y: number, z: number, out = 0.5): void {
   const s = side === 'L' ? 1 : -1;
@@ -56,6 +58,10 @@ export function bend(d: Doll, pose: Pose, t: number): void {
       d.arm('L', [0.14, -1, -0.02], [0.03, -1, 0.1]); d.arm('R', [0.14, -1, -0.02], [0.03, -1, 0.1]);
       return;
     case 'bag': d.arm('L', [0.13, -1, 0.02 + 0.03 * s(t * 2)], [0.02, -1, 0.07]); return;
+    // both hands deep in the coat, the shoulders up
+    case 'pockets': tip(d, 'chest', 0.07); d.solve(); tip(d, 'head', 0.06, 0.12 * s(t * 0.41)); d.solve(); hand(d, 'L', 0.17, 0.93 * tall, 0.1, 1.1); hand(d, 'R', -0.17, 0.93 * tall, 0.1, 1.1); return;
+    // into the rain: bent, the chin in, one hand at the collar
+    case 'rain': tip(d, 'spine', 0.1); d.solve(); tip(d, 'chest', 0.1); d.solve(); tip(d, 'neck', 0.12); d.solve(); tip(d, 'head', 0.1 + 0.03 * s(t * 0.8), 0.08 * s(t * 0.5)); d.solve(); hand(d, 'R', -0.02, 1.27 * tall, 0.2, 0.6); return;
     case 'fold': tip(d, 'head', 0.05, 0.35 * s(t * 0.37)); d.solve(); hand(d, 'L', -0.13, 1.13 * tall, 0.18, 0.9); hand(d, 'R', 0.12, 1.08 * tall, 0.21, 0.9); return;
   }
 }
