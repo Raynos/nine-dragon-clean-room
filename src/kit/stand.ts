@@ -192,6 +192,8 @@ export class Stand {
     return { ...kind, mind: (f, b) => {
       const own = kind.mind(f, b), mine = Object.create(own) as Mind, by = new Presses(this, f, b);
       mine.fight = () => by.fight(() => own.fight?.() ?? false);
+      // (whoever is at him does not stand about, src/foes/idle.ts; whoever waits in the ranks, or has come for something, does)
+      Object.defineProperty(mine, 'restless', { get: () => by.presses });
       return mine;
     } };
   }
@@ -222,6 +224,8 @@ class Presses {
   private good = -1; private takeT = 0;
   constructor(private readonly on: Stand, private readonly f: Foe, private readonly b: Grip) {}
   private get now(): number { return this.f.fight.time; }
+  /** he is one of those in front, and has nothing on his mind but the man in the way */
+  get presses(): boolean { return !(this.f as Marked).past && this.side === null && this.on.place(this.f) < this.on.front; }
   fight(own: () => boolean): boolean {
     const { on, f, b } = this, r = on.rel(f.pos), h = f.fight.hero.pos;
     if ((f as Marked).past) return this.inside(own);
@@ -235,11 +239,6 @@ class Presses {
     if (!hot && on.tryT <= 0 && i < Math.max(on.front, 3)) {
       const to = on.gap(r.side);
       if (to !== null) { on.tryT = on.tries; this.side = to; this.until = this.now + 4; return true; }
-    }
-    // Before a doorway: not into the corner beside its frame. There he cannot see his man, nor be reached, and it would never end.
-    // And not between the two of them and the lens, which looks from that side (STAND.beside)
-    if (on.plan.wide < 2 && i < on.front && r.out < 2.1 && r.out > on.line - 0.6 && (r.side < -0.5 || r.side > on.plan.wide)) {
-      b.face(h, 7); b.go(on.spot(Math.max(1.55, r.out), r.side < 0 ? 0 : on.plan.wide * 0.5), f.kind.speed * 0.8); return true;
     }
     // (those in the ranks are no part of what the front does together: a wall of shields follows its first man, wherever he is)
     if (i < on.front) return on.alone(f, own);

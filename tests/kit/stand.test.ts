@@ -21,13 +21,13 @@ describe('a doorway, alone (M3, M4)', () => {
   it('is lost by one who stands there, and by one who walks off', { timeout: 60_000 }, async () => {
     for (const how of ['idle', 'leaves']) { const { game } = await play(room('door'), { how, secs: 60 }); expect(game.ended, how).toBe('failed'); }
   });
-  it('nobody is ever pressed through him, whoever pushes from behind', { timeout: 60_000 }, async () => {
-    let through = 0;
-    await play(room('door'), { secs: 40, each: ({ fight }, g) => {
+  it('nobody is ever pressed through him, whoever pushes from behind', { timeout: 180_000 }, async () => {
+    const through: Record<number, number> = {};
+    for (const seed of [1, 2, 3, 4, 5, 6]) { through[seed] = 0; await play(room('door'), { seed, secs: 40, each: ({ fight }, g) => {
       const st = (g as Holds).stand, h = st.rel(fight.hero.pos);
-      if (st.held && !fight.fighter.act) for (const f of fight.foes) { const r = st.rel(f.pos); if (f.open && !(f as { past?: boolean }).past && f.grounded && r.out < h.out - 0.4 && Math.abs(r.side - h.side) < 0.5) through++; }
-    } });
-    expect(through).toBe(0);
+      if (st.held && !fight.fighter.act) for (const f of fight.foes) { const r = st.rel(f.pos); if (f.open && !(f as { past?: boolean }).past && f.grounded && r.out < h.out - 0.4 && Math.abs(r.side - h.side) < 0.5) through[seed]++; }
+    } }); }
+    expect(through).toEqual({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 });
   });
 });
 
