@@ -6,7 +6,7 @@ import { APART, Apart, type Happened, type Rider, type SectionSpec } from '../..
 import { play, type Bout } from '../../src/kit/bout';
 import { bouts as cliffs, CLIFF, type Cliff } from '../../src/kit/bouts/cliff';
 import { bouts as heaps, type Heap } from '../../src/kit/bouts/heap';
-import { bouts as houses, house, QUIET, type House } from '../../src/kit/bouts/house';
+import { bouts as houses, COMES, house, QUIET, type House } from '../../src/kit/bouts/house';
 import type { Dress } from '../../src/foes/plain/body';
 import { DRESS } from '../../src/foes/plain/dress';
 import { RESIDENTS } from '../../src/kit/apart-view';
@@ -86,7 +86,7 @@ describe('a house he fights his way down through (M6)', () => {
     for (const seed of [1, 2, 3]) {
       let foesAt = 0, most = 0, jolts = 0, told = false, now = 0; const parts: [string, number][] = [];
       const r = await play(houses[0], { how: 'well', seed, secs: 260, each: (_s, g, t) => { const k = g as House; now = t; if (!told) { told = true; k.apart.onHappened((e) => { if ((e.type === 'rumbles' || e.type === 'groans') && k.part === 'quiet' && now - parts.at(-1)![1] < 11) jolts++; }); } if (!parts.at(-1) || parts.at(-1)![0] !== k.part) parts.push([k.part, t]); if (k.up.length) { most = Math.max(most, t - foesAt); } else foesAt = t; } }), g = r.game as House;
-      expect(g.ended, `seed ${seed}, in ${g.part}`).toBe('done'); expect(g.saved).toBe(18); expect(r.fight.hero.pos.y).toBeLessThan(1);
+      expect(g.ended, `seed ${seed}, in ${g.part}`).toBe('done'); expect(g.saved).toBe(18); expect(r.fight.hero.pos.y).toBeLessThan(1); expect((g as unknown as { sent: number }).sent).toBe(8 + 6 + 5);
       expect(g.apart.sections.filter((s) => Math.abs(s.tilt) > 0.03).length).toBe(4);
       expect(g.rescues).toHaveLength(6); expect(Math.max(...g.rescues)).toBeLessThan(5);
       // the order of the story: the block above is gone when he is in the old stair, then the quiet, then the run
@@ -94,6 +94,17 @@ describe('a house he fights his way down through (M6)', () => {
       expect(parts.slice(-5).map(([q]) => q)).toEqual(['stair', 'seam', 'quiet', 'old', 'out']); expect(g.apart.section('upper').lost).toBe(true);
       expect(jolts, 'nothing shakes in the quiet').toBe(0); expect(at('old') - at('quiet')).toBeCloseTo(QUIET.secs, 1); expect(g.children).toBe(true);
       expect(most, 'one fight').toBeLessThan(60); // (nobody is left standing where no foot can go)
+    }
+  });
+  it('eight come in the open room, six in the dust, five on the stair', () => { for (const [part, n] of [['fight', 8], ['dust', 6], ['stair', 5]] as const) expect(COMES[part].reduce((k, q) => k + q.who.length, 0), part).toBe(n); });
+  it('whoever jumps too high over the gap comes down in the old stair, and not on its lid', { timeout: 100_000 }, async () => {
+    for (const y of [14.6, 16.3, 19]) {
+      let from = 0;
+      const r = await play(houses[0], { how: 'idle', secs: 9, each: (s, g, t) => {
+        const h = s.fight.hero, { apart } = g as House; if (t < 0.1) apart.shears('upper', 1, 0); if (!apart.section('upper').lost) return;
+        if (!from) { from = t; h.teleport({ x: 11, y, z: 22.4 }, 0); (g as unknown as { stop: Vec }).stop = { x: 11, y: 13, z: 20 }; } if (t - from < 1.5) h.vel.z = 5;
+      } });
+      expect(from).toBeGreaterThan(0); expect(r.fight.hero.pos.y, `from ${y} m`).toBeCloseTo(13, 0); expect(r.fight.hero.pos.z).toBeGreaterThan(23.9);
     }
   });
   it('a miss in the run costs health and never the way on', { timeout: 200_000 }, async () => { const r = await go<House>(houses[0], 'stumbles', 300); expect(r.g.falls).toBeGreaterThan(0); expect(r.g.ended).toBe('done'); expect(r.g.saved).toBe(18); });

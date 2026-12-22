@@ -1,7 +1,7 @@
 // What a building that comes apart looks and sounds like, in grey (src/kit/apart.ts). In a mission the art is the mission's; what has
 // to stay is what each thing means:
 //
-//   dust pouring   it goes in two seconds, and a white crack runs round its edge until it does
+//   dust pouring   it goes in two seconds, and a pale crack tears round its edge until it does
 //   lamps          hang straight down, whatever the room does: they show which way is really down
 //   orange light   the way on
 //   three rings    somebody knocks, there
@@ -12,7 +12,7 @@ import * as THREE from 'three/webgpu';
 import { smoothstep, uv } from 'three/tsl';
 import type { Vec } from '../core/hook';
 import { clamp, Rng } from '../core/rng';
-import { APART, type Apart, type Piece } from './apart';
+import { APART, type Apart, type Piece, type Section } from './apart';
 import type { Dress } from '../foes/plain/body';
 import { DRESS } from '../foes/plain/dress';
 import { Crowd, type One } from './crowd';
@@ -36,7 +36,7 @@ export interface ApartLook { readonly bare?: boolean; readonly shards?: THREE.Co
 interface Shard { p: THREE.Vector3; v: THREE.Vector3; q: THREE.Quaternion; w: THREE.Vector3; s: THREE.Vector3; t: number; span: number }
 interface Puff { x: number; y: number; z: number; vx: number; vy: number; vz: number; t: number; span: number; size: number }
 
-const FLOOR = new THREE.Color(0.34, 0.32, 0.29), LAST = new THREE.Color(0.27, 0.26, 0.25), WALL = new THREE.Color(0.2, 0.21, 0.23), WOOD = new THREE.Color(0.2, 0.11, 0.05), CRACK = new THREE.Color(1.5, 1.45, 1.35);
+const FLOOR = new THREE.Color(0.34, 0.32, 0.29), LAST = new THREE.Color(0.27, 0.26, 0.25), WALL = new THREE.Color(0.2, 0.21, 0.23), WOOD = new THREE.Color(0.2, 0.11, 0.05), CRACK = new THREE.Color(0.95, 0.86, 0.7);
 const ORANGE = new THREE.Color(2.4, 0.85, 0.12), BULB = new THREE.Color(2.2, 1.7, 0.95), CORD = new THREE.Color(0.03, 0.03, 0.03), DOOR = new THREE.Color(0.12, 0.05, 0.03), KNOCK = new THREE.Color(1.5, 1.2, 0.6), DUST = new THREE.Color(0.62, 0.58, 0.5);
 const CORD_LONG = 0.7, NO = new THREE.Quaternion();
 
@@ -51,7 +51,7 @@ export class ApartView {
   private readonly crowd = new Crowd(RESIDENTS);
   private readonly shards: Shard[] = []; private readonly dust: Puff[] = [];
   private readonly m = new THREE.Matrix4(); private readonly p = new THREE.Vector3(); private readonly q = new THREE.Quaternion(); private readonly s = new THREE.Vector3(); private readonly e = new THREE.Euler(); private readonly c = new THREE.Color();
-  private readonly q2 = new THREE.Quaternion(); private readonly rng = new Rng('apart-view'); private readonly sway: { x: number; z: number; vx: number; vz: number; at: Vec | null }[];
+  private readonly q2 = new THREE.Quaternion(); private readonly q3 = new THREE.Quaternion(); private readonly rng = new Rng('apart-view'); private readonly sway: { x: number; z: number; vx: number; vz: number; at: Vec | null }[];
   private readonly fog: THREE.Fog; private readonly clear: [number, number]; private readonly glow: THREE.PointLight;
   private dirty = true; private jolt = 0; private spill = 0; private t = 0; private readonly tapped = new Set<object>();
 
@@ -59,7 +59,7 @@ export class ApartView {
     const grey = new THREE.MeshStandardNodeMaterial({ roughness: 0.9 }), cube = new THREE.BoxGeometry(1, 1, 1), soft = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false });
     soft.opacityNode = smoothstep(0.5, 0.0, uv().sub(0.5).length()).mul(0.2);
     const n = g.apart.sections.reduce((k, x) => k + x.pieces.length + (x.spec.frame?.length ?? 0), 0);
-    this.solid = new Many(cube, grey, n, true); this.loose = new Many(cube, grey, 420, true); this.bright = new Many(cube, new THREE.MeshBasicNodeMaterial(), 460);
+    this.solid = new Many(cube, grey, n, true); this.loose = new Many(cube, grey, 420, true); this.bright = new Many(cube, new THREE.MeshBasicNodeMaterial(), 700);
     this.rings = new Many(new THREE.RingGeometry(0.9, 1, 36), new THREE.MeshBasicNodeMaterial({ transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false }), 16);
     this.puffs = new Many(new THREE.PlaneGeometry(1, 1), soft, 420);
     this.glow = new THREE.PointLight(0xff8a2a, 14, 7, 1.6);
@@ -97,6 +97,17 @@ export class ApartView {
         s: new THREE.Vector3((hx / 2) * rng.range(0.8, 0.98), hy * 2, hz * rng.range(0.8, 0.98)), t: 0, span: p.far === null ? APART.seen : Math.min(APART.seen, Math.sqrt((2 * p.far) / APART.falls)) });
     }
   }
+  /** a crack in the section's own frame, about a piece's middle, from one place to another: `far` of it is there (0 to 1) */
+  private tears(s: Section, at: Vec, y: number, x0: number, z0: number, x1: number, z1: number, far: number, seed: number, wide: number): void {
+    if (far <= 0) return;
+    const long = Math.hypot(x1 - x0, z1 - z0), n = Math.max(2, Math.min(9, Math.round(long / 0.38))), nx = -(z1 - z0) / long, nz = (x1 - x0) / long, q = this.q3.set(s.rot.x, s.rot.y, s.rot.z, s.rot.w);
+    const odd = (k: number): number => { const v = Math.sin(seed * 12.99 + k * 78.23) * 43758.55; return v - Math.floor(v); }, off = (k: number): number => (k === 0 || k === n ? 0 : odd(k) * Math.min(0.24, long * 0.12));
+    let ax = x0, az = z0;
+    for (let k = 1; k <= Math.min(n, Math.ceil(far * n)); k++) {
+      const u = k / n, bx = x0 + (x1 - x0) * u + nx * off(k), bz = z0 + (z1 - z0) * u + nz * off(k), a = s.world({ x: at.x + (ax + bx) / 2, y, z: at.z + (az + bz) / 2 });
+      this.put(this.bright, a.x, a.y, a.z, Math.hypot(bx - ax, bz - az) + wide * 0.5, 0.012, wide * (0.35 + 0.65 * odd(k + 20)), this.q2.setFromAxisAngle(UP, -Math.atan2(bz - az, bx - ax)).premultiply(q), this.c); ax = bx; az = bz;
+    }
+  }
   private put(to: Many, x: number, y: number, z: number, sx: number, sy: number, sz: number, q: THREE.Quaternion, c: THREE.Color): void { to.add(this.m.compose(this.p.set(x, y, z), q, this.s.set(sx, sy, sz)), c); }
 
   draw(dt: number, _feet: Vec, eye: THREE.Camera): void {
@@ -109,14 +120,11 @@ export class ApartView {
     for (const s of apart.sections) {
       q.set(s.rot.x, s.rot.y, s.rot.z, s.rot.w);
       for (const p of s.pieces) if (p.state === 'dust') {
-        const { hx, hy, hz } = p.spec.box, u = clamp(p.t / APART.dust, 0, 1), y = p.at.y + hy + 0.012, w = 0.05 + 0.09 * u; c.copy(CRACK).multiplyScalar(0.35 + 0.65 * u);
-        // (it runs round: one side after another)
-        ([[0, -hz, hx, 0], [hx, 0, 0, hz], [0, hz, hx, 0], [-hx, 0, 0, hz]] as const).forEach(([x, z, lx, lz], i) => {
-          const far = clamp(u * 6 - i, 0, 1); if (far <= 0) return;
-          const a = s.world({ x: p.at.x + x, y, z: p.at.z + z }); this.put(this.bright, a.x, a.y, a.z, lx ? 2 * lx * far : w, 0.015, lz ? 2 * lz * far : w, q, c);
-        });
-        // (and across it, corner to corner, once it is half gone)
-        if (u > 0.35) for (const s2 of [-1, 1]) { const long = 2 * Math.hypot(hx, hz) * clamp((u - 0.35) / 0.5, 0, 1), a = s.world({ x: p.at.x, y, z: p.at.z }); this.put(this.bright, a.x, a.y, a.z, long, 0.015, w * 0.6, this.q2.setFromAxisAngle(UP, s2 * Math.atan2(hz, hx)).premultiply(q), c); }
+        const { hx, hy, hz } = p.spec.box, u = clamp(p.t / APART.dust, 0, 1), y = p.at.y + hy + 0.012, w = 0.035 + 0.055 * u; c.copy(CRACK).multiplyScalar(0.35 + 0.65 * u);
+        // (it runs round, one side after another, as plaster tears: never straight. Then across it, from two corners, once it is half gone)
+        const id = p.at.x * 7.3 + p.at.z * 3.1 + p.at.y;
+        this.tears(s, p.at, y, -hx, -hz, hx, -hz, u * 5, id + 1, w); this.tears(s, p.at, y, hx, -hz, hx, hz, u * 5 - 1, id + 2, w); this.tears(s, p.at, y, hx, hz, -hx, hz, u * 5 - 2, id + 3, w); this.tears(s, p.at, y, -hx, hz, -hx, -hz, u * 5 - 3, id + 4, w);
+        if (Math.min(hx, hz) > 0.6) { const over = (u - 0.35) / 0.5; this.tears(s, p.at, y, -hx, -hz, hx * 0.55, hz * 0.7, over, id + 5, w * 0.7); this.tears(s, p.at, y, hx, -hz * 0.6, -hx * 0.2, hz, over - 0.2, id + 6, w * 0.6); }
         // (dust stands up all round it, as high as his knee, so that he sees it over the shoulders of the others)
         if (pours) for (let i = 0; i < 2; i++) { const side = this.rng.chance(0.5), a = s.world({ x: p.at.x + (side ? this.rng.range(-hx, hx) : this.rng.chance(0.5) ? hx : -hx), y, z: p.at.z + (side ? (this.rng.chance(0.5) ? hz : -hz) : this.rng.range(-hz, hz)) }); this.cloud(a, 0.1, 0.1); this.dust[this.dust.length - 1].vy = 0.7 + 0.5 * u; }
         if (pours) for (let i = 0; i < 3; i++) { const a = s.world({ x: p.at.x + this.rng.range(-hx, hx), y: p.at.y - hy, z: p.at.z + this.rng.range(-hz, hz) }); this.cloud(a, 0.1, 0.1); this.dust[this.dust.length - 1].vy = -1.6 - u; }

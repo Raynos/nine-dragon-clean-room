@@ -17,6 +17,7 @@ import { Ears } from '../ears';
 import { block } from '../grey';
 import { heroOf, Row } from '../hazards';
 import { KitPad, type Buttons } from '../pad';
+import { ram } from '../ram';
 import { foeRides, heroRides } from '../riders';
 import type { Game, Offer } from '../room';
 import { Ways } from '../ways';
@@ -95,9 +96,11 @@ export function house(): SectionSpec[] {
     // the twelve new floors, as far as he can see them: a ceiling on joists, what stands on it, and a wall that hangs before the old stair
     { id: 'upper', at: V(0, SEAM.y, 0), axis: 'x', tilt: 0, over: true, pieces: [],
       frame: [box(-9, 16, 2.85, 3.1, 1.2, 24), ...Array.from({ length: 21 }, (_, i) => box(-8.8 + i * 1.2, -8.6 + i * 1.2, 2.55, 2.85, 1.2, 24)), ...[0, 1, 2, 3].flatMap((f) => [box(-9, 16, 6 + 3 * f, 6.2 + 3 * f, 1.2, 24), box(-9, 16, 3.1 + 3 * f, 6 + 3 * f, 23.8, 24), box(-9, -8.8, 3.1 + 3 * f, 6 + 3 * f, 1.2, 24), box(15.8, 16, 3.1 + 3 * f, 6 + 3 * f, 1.2, 24)]), box(9.2, 13, 0.05, 2.55, SEAM.z1 + 0.3, SEAM.z1 + 0.5)] },
-    { id: 'old', at: AT_OLD, axis: 'x', tilt: 0, pieces: OLD.pieces, frame: [box(-4.6, 12.8, -4 * H + 3, 2.6, 4.7, 5), box(-4.9, -4.6, -4 * H + 3, 2.6, -1.8, 5),
+    { id: 'old', at: AT_OLD, axis: 'x', tilt: 0, pieces: OLD.pieces, frame: [box(-4.9, 12.8, -4 * H + 3, 2.75, 4.7, 5), box(-4.9, -4.6, -4 * H + 3, 2.75, -1.8, 4.7),
       // (the concrete lid over it, open to the side he comes from: what still falls outside lands on this)
-      box(-4.9, 12.8, 2.75, 3.05, -1.2, 5)] },
+      box(-4.9, 12.8, 2.75, 3.05, -1.2, 5),
+      // (and the old house's own face goes on above that opening, a metre of brick: whoever jumps too high comes down inside, and not on the lid)
+      box(-4.9, 12.8, 3.05, 9, -1.2, -0.2)] },
   ];
 }
 
@@ -105,6 +108,14 @@ export type Part = 'fight' | 'table' | 'down' | 'well' | 'doors' | 'dust' | 'pen
 /** a door that has jammed: one heavy blow, or three light ones */
 export interface Jam { section: 'flat' | 'hall'; at: Vec; left: number; people: number; open: boolean; says: string }
 interface Walker extends One { t: number; way: number; /** where he is out of it */ until: number; /** what the floor falls on his way, and how far at most */ slope: number; low: number; /** across to this z as he goes */ to?: number }
+/** Who comes, part by part: eight in the open room, six in the dust, and on the stair two shields, two more when it has lurched, and when it has again the sergeant behind his ram (ram.ts).
+ *  Each lot comes when no more than `left` of those before it still stand */
+export const COMES = {
+  fight: [{ left: 0, who: [['baton', -3.8], ['baton', 0], ['baton', 3.8]] }, { left: 0, who: [['baton', -2], ['shield', 2]] }, { left: 0, who: [['baton', -3], ['shield', 0], ['baton', 3]] }],
+  dust: [{ floor: 1, left: 0, who: [['baton', -3]] }, { floor: 1, left: 0, who: [['baton', -4]] }, { floor: 2, left: 0, who: [['baton', 2], ['baton', 3.6]] }, { floor: 2, left: 0, who: [['baton', 2]] }, { floor: 2, left: 0, who: [['baton', 3]] }],
+  stair: [{ left: 0, who: [['shield', 8.4], ['shield', 9.6]] }, { left: 0, who: [['shield', 8.6], ['shield', 9.6]] }, { left: 0, who: [['sergeant', 9.2]] }],
+} as const satisfies Partial<Record<Part, readonly { left: number; floor?: number; who: readonly (readonly [string, number])[] }[]>>;
+const COME = COMES as Partial<Record<Part, readonly { left: number; floor?: number; who: readonly (readonly [string, number])[] }[]>>;
 /** next door, and the plank across to it from the open side of the top floor */
 const NEXT = { x: 11.5, y: TOP - 0.85 } as const;
 
@@ -121,7 +132,7 @@ export class House implements Game, Shows {
   /** 0 to 1: how thick the dust stands. In the corridor he sees three metres */ dusty = 0;
   /** the old ladies' table, in the flat's own frame: it slides out towards the edge until he stands below it */ tableX = 3.6;
   /** somebody behind a door: where from can be heard, and seen as a ring */ readonly taps: { at: Vec; t: number }[] = [];
-  private sent = 0; private crumbleT = 5; private felt = 1e9; private swung: object | null = null; private walkers: Walker[] = [];
+  private sent = 0; /** which lots have come, part by part */ private readonly lots: Partial<Record<Part, number>> = {}; private crumbleT = 5; private felt = 1e9; private swung: object | null = null; private walkers: Walker[] = [];
   private riders: Rider[] = []; private stop: Vec; private lurches = 0; private taken = 0; private knockT = 1; private trailed = false; private family = false; private rumbled = 0; private thudded = 0; private ahead: number[] = [];
   /** the beam that has come down across the two children, on the last turn but one; and they are on his arms */ beam: { at: Vec; hx: number; hy: number; hz: number; lean: number } | null = null; children = false;
   private readonly bar: ReturnType<Scene['fight']['phys']['platform']>; private beamT = 0; private sheared = false; private runs = false; private readonly folds = new Set<number>();
@@ -129,7 +140,7 @@ export class House implements Game, Shows {
   constructor(readonly s: Scene, seed = 1) {
     const { fight, place } = s;
     this.apart = new Apart(fight.phys, house(), seed); this.ways = fight.nav as Ways; this.stop = { ...s.hero.pos };
-    fight.moves = this.moves = new Moves(fight, { does: (id) => id === 'stop' || id === 'listen' });
+    fight.moves = this.moves = new Moves(fight, { does: (id) => id === 'stop' || id === 'listen' || id === 'slide' });
     this.ears = new Ears(fight); Object.assign(this.ears.field, { dark: () => this.dusty > 0.5 });
     s.moves = () => { this.riders = [heroRides(fight), ...fight.foes.filter((f) => f.alive && !f.gone).map(foeRides)]; this.apart.moves(this.riders); };
     s.aboard = () => this.apart.moving;
@@ -182,7 +193,14 @@ export class House implements Game, Shows {
   private send(kind: string, at: Vec, dark = false): void {
     // (before he comes: whoever is put where no way is known is lost at once, src/foes/foe.ts)
     this.looks();
-    this.s.fight.spawn('cleaver_boy', 8, { ...at, y: at.y + 0.06 }, { facing: Math.PI / 2, committed: true, own: dark ? this.ears.wants(OWN[kind]) : OWN[kind] }).wake(); this.sent++;
+    this.s.fight.spawn('cleaver_boy', 8, { ...at, y: at.y + 0.06 }, { facing: Math.PI / 2, committed: true, own: dark ? this.ears.wants(OWN[kind]) : kind === 'sergeant' ? ram(1.8) : OWN[kind] }).wake(); this.sent++;
+  }
+  /** the next lot, when it is time for it; true: all of them have come, and none is left */
+  private comes(floor = -1, at: (x: number) => Vec, dark = false): boolean {
+    const all = COME[this.part] ?? [], n = this.lots[this.part] ?? 0, next = all[n];
+    if (!next || (next.floor !== undefined && next.floor !== floor)) return !this.up.length && (floor < 0 || all.some((q, i) => q.floor === floor && i < n));
+    if (this.up.length <= next.left && this.s.hero.grounded) { this.lots[this.part] = n + 1; for (const [kind, x] of next.who) this.send(kind, at(x), dark); }
+    return false;
   }
   /** a jammed door before him: one heavy blow, or three light ones */
   private blows(): void {
@@ -213,6 +231,8 @@ export class House implements Game, Shows {
     if (this.up.length && !apart.moving && (apart.changed || this.felt !== Math.round(h.y / H))) {
       this.looks();
     }
+    // whoever lies two floors below him is out of it: nobody waits for a man he can't see any more
+    for (const f of this.up) if (f.grounded && f.pos.y < h.y - 6 && !apart.moving) f.overboard();
     this.plays(c); this.walks();
     // who falls out of the house altogether is back where this part began. It costs him something, and nobody else
     // (a stop he has missed is built up again first, or it would have no floor for him)
@@ -229,8 +249,7 @@ export class House implements Game, Shows {
     switch (this.part) {
       case 'fight': {
         const fl = apart.section('flat'); if (fl.moving) return;
-        if (this.sent === 0) for (const z of [-3.8, 0, 3.8]) this.send('baton', fl.world(V(-5.4, 0, z)));
-        else if (this.sent === 3 && this.up.length < 2) { this.send('baton', fl.world(V(-5.4, 0, -2))); this.send('shield', fl.world(V(-5.4, 0, 2))); }
+        const through = this.comes(-1, (z) => fl.world(V(-5.4, 0, z)));
         // whoever went down with a floor is out of it: he can't come up again, and nobody has to look for him
         for (const f of this.up) if (f.grounded && fl.local(f.pos).y < -1.6) f.overboard();
         // the room comes apart while he fights in it
@@ -238,7 +257,7 @@ export class House implements Game, Shows {
           this.crumbleT = 6; const free = fl.pieces.filter((p) => p.id.startsWith('a-') && p.state === 'stands' && !p.spec.keeps && !p.spec.sinks);
           if (free.length > 2) apart.warn(apart.rng.pick(free).id);
         }
-        if (this.sent === 5 && !this.up.length) { this.to('table'); this.say('Stand below it. Hold!'); }
+        if (through) { this.to('table'); this.say('Stand below it. Hold!'); }
         return;
       }
       case 'table': {
@@ -273,9 +292,9 @@ export class House implements Game, Shows {
       }
       case 'dust': {
         const f = this.floor;
-        if (f === 1 && this.sent === 5 && hero.grounded) this.send('baton', this.inHall(-3, 1, 0.4), true);
-        if (f === 2 && this.sent === 6 && hero.grounded) for (const x of [1, 3]) this.send('baton', this.inHall(x, 2, 0), true);
-        if ((f === 1 || f === 2) && this.sent > 4 + f && !this.up.length) this.opens(f);
+        // (they come when he has gone in a little: with the end wall at his back the lens would have to stand above him)
+        const inside = Math.abs(apart.section('hall').local(h).x) < 3.4 || this.up.length > 0 || f > 2;
+        if ((f === 1 || f === 2) && inside && this.comes(f, (x) => this.inHall(x, f, 0.2), true)) this.opens(f);
         if (f === 3) this.to('peng');
         return;
       }
@@ -302,13 +321,14 @@ export class House implements Game, Shows {
       }
       case 'stair': {
         const st = apart.section('stair');
-        if (this.sent === 8 && this.partT > 0.6) for (const [x, k] of [[8.4, 'shield'], [9.3, 'baton'], [9.6, 'shield']] as const) this.send(k, st.world(V(x, -H, 0)));
+        if (!st.moving && this.partT > 0.6 && (this.lots.stair ?? 0) <= this.lurches) this.comes(-1, (x) => st.world(V(x, -H, 0)));
+        const lot = this.lots.stair ?? 0;
         // twice the whole stair drops half a floor, and its open side goes
-        if (this.sent === 11 && !st.moving && (this.lurches === 0 ? this.up.length <= 2 : this.lurches === 1 && !this.up.length)) {
+        if (!st.moving && (this.lurches === 0 ? lot === 1 && this.up.length <= 1 : this.lurches === 1 && lot === 2 && !this.up.length)) {
           this.lurches++; apart.lean('stair', { drop: 1.6 * this.lurches, tilt: (LEANS.stair * this.lurches) / 2, secs: 3 }); this.say('The wall!');
           for (const id of OUTER.filter((_, i) => i % 2 === this.lurches - 1)) apart.warn(id);
         }
-        if (this.lurches < 2 || st.moving) return;
+        if (this.lurches < 2 || st.moving || lot < COMES.stair.length || this.up.length) return;
         if (!this.trailed) { this.trailed = true; apart.trail(['d-top', ...Array.from({ length: STEPS }, (_, i) => `d-i-${i}`)], 3); }
         if (apart.on(h)?.id === 'd-low') this.to('seam');
         return;
@@ -394,7 +414,8 @@ function yard(): Yard {
 export class Faller implements Player {
   readonly hand = new KitPad(); look = { yaw: Math.PI / 2, pitch: -0.12 };
   private cutT = 0; private hookT = 0; private readonly seen = new WeakMap<object, number>();
-  constructor(readonly g: House, readonly s: Scene, readonly how: string) {}
+  private answers = 0;
+  constructor(readonly g: House, readonly s: Scene, readonly how: string) { g.moves.on((e) => { if (e.type === 'did' && (e.id === 'listen' || e.id === 'stop')) this.answers = 1.5; }); }
   private go(p: Vec, hard = 1): number { return this.hand.to(this.s.hero.pos, p.x, p.z, this.look, hard); }
   private faces(p: Vec): void { const h = this.s.hero.pos; this.look.yaw = Math.atan2(p.x - h.x, p.z - h.z) + Math.PI; }
   private rests(): void { this.hand.move.x = this.hand.move.y = 0; }
@@ -457,6 +478,11 @@ export class Faller implements Player {
   }
   private fights(): void {
     const { hand, how, g } = this, { fight, hero } = this.s, h = hero.pos;
+    // in the dust nobody sees a blow come: he holds the block for a second, hears it, and answers. One hold for one blow
+    if (how !== 'blind' && g.ears.dark && (this.answers -= M.tick) <= 0) {
+      if (hand.isHeld('parry') && hand.heldFor('parry') > 0.2 && g.moves.arts.some((a) => a.id === 'stop' && (a as unknown as { held: number }).held <= 0)) hand.release('parry'); else hand.press('parry');
+      return;
+    }
     const near = fight.director.tells.filter((t) => !t.struck && !t.cancelled && !t.attack.feint && t.attack.mul > 0 && t.foe.open && flat(t.foe.pos, h) < 5.4)
       .filter((t) => { const at = this.seen.get(t) ?? fight.time; this.seen.set(t, at); return fight.time - at > 0.2; });
     const left = Math.min(9, ...near.map((t) => t.strikeAt - fight.time));
