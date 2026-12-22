@@ -28,7 +28,7 @@ function post(s: Shape, at: V3): void {
 /** metres along the bridge where its lamps stand, in pairs */
 export const LAMPS = [3, 9.2, 15.4, 21.6] as const;
 
-export function bridge(s: Shape, wet: Shape): void {
+export function bridge(s: Shape, wet: Shape, shut: boolean): void {
   const { x: [x0, x1], z: [z0, z1] } = BRIDGE, long = x1 - x0, y = Y + .025, mid = (z0 + z1) / 2;
   const flat = (a: number, b: number, c: number, d: number, by: Paint, up = 0): void => wet.quad([a, y + up, d], [b, y + up, d], [b, y + up, c], [a, y + up, c], by, { u0: a, v0: -d });
   flat(x0 - .1, x1 + 1.1, z0, mid - 1.6, STONE); flat(x0 - .1, x1 + 1.1, mid + 1.6, z1, STONE); flat(x0 - .1, x1 + 1.1, mid - 1.6, mid + 1.6, STRIP);
@@ -41,6 +41,8 @@ export function bridge(s: Shape, wet: Shape): void {
   for (const [z, e] of [[z0, -1], [z1, 1]] as const) { const at = (a: number, b: number, lo: number, hi: number, out: number, by: Paint): void => s.box([a, Y + lo, Math.min(z, z + e * out)], [b, Y + hi, Math.max(z, z + e * out)], by, { skip: e > 0 ? 'z' : 'Z' }); at(x0, x1, -.95, .02, .14, PALE); at(x0, x1, -1.02, -.95, .18, BRONZE); at(x0, x1, -5, -4.6, .14, PALE); for (let i = 0; i <= 6; i++) at(x0 + long * i / 6 - .14, x0 + long * i / 6 + .14, -4.6, -.95, .12, PALE); }
   // the turned slab he comes from
   wet.at(LANDING.at, LANDING.turn, () => { const l = LANDING.long / 2, w = LANDING.wide / 2; for (const [c, d, by] of [[-w, -1.6, STONE], [1.6, w, STONE], [-1.6, 1.6, STRIP]] as const) wet.quad([-l, .015, d], [l, .015, d], [l, .015, c], [-l, .015, c], by, { u0: 0, v0: -d }); });
+  // the board everybody passes on the way to the shut gate, on the railing where the evening sun falls on it
+  if (shut) s.at(LANDING.at, LANDING.turn, () => { const z = -LANDING.wide / 2 + .26; s.box([-5.35, .26, z], [-1.95, 1.2, z + .06], BRONZE, { bevel: .012 }); s.board({ id: 'no-way', at: [-5.25, .33, z + .07], wide: 3.2, tall: .8, glow: 0 }); });
   // the seam to the square's strip, which ends at x 34: a step of granite across the slab's end
   s.at(LANDING.at, LANDING.turn, () => s.box([-LANDING.long / 2 - .02, -.02, -LANDING.wide / 2], [-LANDING.long / 2 + .34, .04, LANDING.wide / 2], FOOT, { skip: 'y', bevel: .012 }));
 }

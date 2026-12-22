@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 import { card } from '../../src/districts/new-tower/card';
 import { solids } from '../../src/districts/new-tower/foot';
 import { load } from '../../src/districts/new-tower/look';
+import { people } from '../../src/districts/new-tower/people';
 import { BRIDGE, GATE, RAILS, TOWER } from '../../src/districts/new-tower/plan';
 
 test('the bridge stays free from its middle to 3 m on both sides, and no spot stands in a solid thing', () => {
@@ -29,4 +30,9 @@ test('the railing has no gap from the ground to the tower, on both sides, and no
   for (const line of RAILS) { const [x, z] = line.at(-1)!; expect(Math.hypot(x - TOWER.x, z - TOWER.z)).toBeLessThan(TOWER.outer); for (const [a, b] of line.slice(1).map((q, i) => [line[i]!, q] as const)) expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeGreaterThan(.5); }
   // the middle of his way: along the slab, over the plate's edge, along the bridge to the lock
   for (const [x, z] of [[35.5, 151.8], [38, 150.4], [42, 148], [46, 145.6], [49, 143.9], [52, 143.6], [62, 143.6], [73, 143.6], [75.5, 140]] as const) for (const q of solids(true)) if (q.y > 250) { const t = 2 * Math.atan2(q.rot?.y ?? 0, q.rot?.w ?? 1), dx = x - q.x, dz = z - q.z; expect(Math.abs(dx * Math.cos(t) - dz * Math.sin(t)) < q.hx + .4 && Math.abs(dx * Math.sin(t) + dz * Math.cos(t)) < q.hz + .4, `${x} ${z}`).toBe(false); }
+});
+test('the people on the bridge stand clear of railings and lamps and out of the middle, and the round is free all the way', () => {
+  const free = (x: number, z: number, r: number): boolean => solids(true).every((q) => { if (q.y < 250) return true; const t = 2 * Math.atan2(q.rot?.y ?? 0, q.rot?.w ?? 1), dx = x - q.x, dz = z - q.z, u = Math.max(0, Math.abs(dx * Math.cos(t) - dz * Math.sin(t)) - q.hx), v = Math.max(0, Math.abs(dx * Math.sin(t) + dz * Math.cos(t)) - q.hz); return Math.hypot(u, v) > r; });
+  for (const { id, at } of people.stands) { expect(free(at.x, at.z, .22), id).toBe(true); expect(Math.abs(at.z - 143.59) < .9, id).toBe(false); }
+  for (const { id, along } of people.rounds) along.slice(1).forEach((b, i) => { const a = along[i]!; for (let k = 0; k <= 20; k++) expect(free(a.x + (b.x - a.x) * k / 20, a.z + (b.z - a.z) * k / 20, .22), `${id} ${i} ${k}`).toBe(true); });
 });
