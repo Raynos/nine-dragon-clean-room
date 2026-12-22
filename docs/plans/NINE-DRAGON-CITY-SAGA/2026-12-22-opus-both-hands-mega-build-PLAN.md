@@ -424,7 +424,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
   is missing, write **Built** in the State cell, and start the next rows: a Built row counts
   as passed for the rows that need it. Count the Built rows in every report.
 - **Built now, and what they wait for:** T1 the owner's look 5. L15 the owner's look 8. B12
-  closing and coming back in M1a and M6a, which need B12 first.
+  closing and coming back in M1a and M6a, which need B12 first. S8 a person's ears.
 - **Look** is the number of the look that asks the owner. A dash means none. D rows
   ask looks 13 and 14.
 - **State** is Open, Built, Waits, Parked or Done. "Waits" means stage two or three. When the
@@ -915,7 +915,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | S5   | Weapon sounds, six families       | P9–P13            | –    | Open   |
 | S6   | The full score                    | S3, W5            | –    | Open   |
 | S7   | Story voices                      | S2, T5            | –    | Open   |
-| S8   | World and body sounds             | S1                | –    | Open   |
+| S8   | World and body sounds             | S1                | –    | Built  |
 | S9   | Every other voice                 | S2, W3, T5, W6    | –    | Open   |
 
 | Row  | Work                              | Needs             | Look | State  |
@@ -1092,9 +1092,9 @@ room, then used wherever a mission names it.
 | K22b | Small faces: Mrs Au, Kit, Wen, Bo | L17               | –    | Open   |
 | K22c | Small faces: the other named ones | L17               | –    | Open   |
 | K23  | What each mission leaves behind   | B12, K13          | –    | Done   |
-| K24a | Side-story games, levels 1 to 6   | Z2, K7, W3        | –    | Open   |
-| K24b | Side-story games, levels 7 to 13  | Z2, K7, W3        | –    | Open   |
-| K24c | Side-story games, levels 14 to 20 | Z2, K7, W3        | –    | Open   |
+| K24a | Side-story games, levels 1 to 6   | Z2, K7, W3        | –    | Done   |
+| K24b | Side-story games, levels 7 to 13  | Z2, K7, W3        | –    | Done   |
+| K24c | Side-story games, levels 14 to 20 | Z2, K7, W3        | –    | Done   |
 | K25  | The private beach, a sealed hall  | G8, B8c, L9, L23  | –    | Waits  |
 | K26  | Its sun, let down by a hand wheel | K25, L7           | –    | Waits  |
 | K27a | A duel on the beat, in grey       | S3, P4            | 17   | Open   |
@@ -1166,7 +1166,8 @@ room, then used wherever a mission names it.
   the cart, in M7 the forty, in M8 the door and the flowers, and the later ones. Each
   changes the line or the picture its mission names. All of it survives a reload.
 - **K24a–K24c** ([side stories][missions]) Listening, cooking, sneaking, racing, helping
-  unseen, matching faces, pumping air, one long catch. Each is learned in 30 s.
+  unseen, matching faces, pumping air, one long catch. Each is learned in 30 s. Checked:
+  each says or shows in time what to do. People say later if it is fun and learned in 30 s.
 - **K25** (M16) Sand, a small wave, forty beds, painted hills in the water, and one
   steel door that falls in with both of them on it. The hall is 38 by 48 m, and 24 m high.
   Its water and roof are visibly held up, and it passes B4a. No fight.
