@@ -82,7 +82,7 @@ describe('what is said', () => {
 });
 
 describe('his deeds', () => {
-  const kept = (): Kept & { quests: { id: string; kind: string }[] } => { const quests: { id: string; kind: string }[] = []; return { quests, over: () => quests, won: { camps: [], heads: [], rares: [], finds: [], fallen: {} }, homes: { own: [], put: {} }, races: { best: {}, paid: {} }, arena: { best: {}, paid: {}, purse: null }, night: { day: 1, came: 0, net: 0, dealt: 0, dice: 1, hand: null }, person: { level: 1, xp: 0, extra: 0, coins: 0, purse: { xp: {}, coins: {} }, told: 1, played: 0 }, name: (id) => (id === 'teeth' ? 'Grandmother Teeth' : undefined) }; };
+  const kept = (): Kept & { quests: { id: string; kind: string }[] } => { const quests: { id: string; kind: string }[] = []; return { quests, over: () => quests, won: { camps: [], heads: [], rares: [], finds: [], fallen: {} }, homes: { own: [], put: {} }, races: { best: {}, paid: {}, splits: {} }, arena: { best: {}, paid: {}, purse: null }, night: { day: 1, came: 0, net: 0, dealt: 0, dice: 1, hand: null }, person: { level: 1, xp: 0, extra: 0, coins: 0, purse: { xp: {}, coins: {} }, told: 1, played: 0 }, name: (id) => (id === 'teeth' ? 'Grandmother Teeth' : undefined) }; };
   it('are noticed out of what is kept anyway, each once', () => {
     const { news, save, clock } = open(), k = kept(), w = new Watch(k, news, save, clock, 'square'), tick = (): string[] => { const n = save.deeds.length; for (let i = 0; i < 4; i++) w.tick(0.5, 'river'); return save.deeds.slice(n).map((d) => [d.id, d.what].filter(Boolean).join(':')); };
     expect(tick()).toEqual([]);
