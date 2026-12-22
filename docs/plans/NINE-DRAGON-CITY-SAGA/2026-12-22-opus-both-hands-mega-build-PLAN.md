@@ -772,7 +772,7 @@ every argument.
 | L6   | Haze and light shafts             | L5                | –    | Open   |
 | L7   | Power number for each district    | L5                | 11   | Open   |
 | L8   | Four hours, and depth             | L5, Z3            | 11   | Open   |
-| L9   | Wet ground, water, rain, storm    | L5                | –    | Open   |
+| L9   | Wet ground, water, rain, storm    | L5                | –    | Done   |
 | L10  | Near-to-far hand-over             | L2, B8d           | –    | Open   |
 | L11  | Far city, pictures 05 and 06      | L7, B7            | 15   | Waits  |
 | L12  | Leaves, rock, cloth in wind       | L2                | –    | Done   |
