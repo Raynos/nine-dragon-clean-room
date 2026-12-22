@@ -76,10 +76,10 @@ const FINDS: Finds = {
   ],
   hidden: [
     { id: 'cartons', look: 'satchel', holds: { pockets: 4 } }, { id: 'laundry', look: 'bundle', paint: 'red', holds: { pockets: 6 } }, { id: 'balcony', look: 'suitcase', paint: 'brown', holds: { base: 'step-boots', grade: 1 } },
-    { id: 'canopy', look: 'cane-case', holds: { pockets: 6 } }, { id: 'raft', look: 'chest', holds: { base: 'reed-hat', grade: 1 } }, { id: 'end', look: 'chest', paint: 'red', holds: { base: 'post-coat', grade: 1 } },
+    { id: 'canopy', look: 'cane-case', holds: { pockets: 6 } }, { id: 'raft', look: 'iron-chest', holds: { base: 'reed-hat', grade: 1 } }, { id: 'end', look: 'red-chest', holds: { base: 'post-coat', grade: 1 } },
     { id: 'pigeons', look: 'parcels', holds: { pockets: 7 } }, { id: 'shed', look: 'kitbag', paint: 'olive', holds: { pockets: 7 } }, { id: 'ledge', look: 'valise', paint: 'green', holds: { base: 'plate-coat', grade: 2 } },
-    { id: 'wing', look: 'pipa-case', holds: { base: 'opera-hat', grade: 2 } }, { id: 'mast', look: 'chest', holds: { base: 'roof-boots', grade: 2 } }, { id: 'arm', look: 'shoulder-bag', paint: 'oxblood', holds: { pockets: 12 } },
-    { id: 'crown', look: 'long-case', holds: { base: 'rail-jian', grade: 3 } },
+    { id: 'wing', look: 'pipa-case', holds: { base: 'opera-hat', grade: 2 } }, { id: 'mast', look: 'iron-chest', holds: { base: 'roof-boots', grade: 2 } }, { id: 'arm', look: 'shoulder-bag', paint: 'oxblood', holds: { pockets: 12 } },
+    { id: 'crown', look: 'iron-chest', holds: { base: 'rail-jian', grade: 3 } },
   ],
 };
 /** the street as the mission left it, and the bodies for its camps */
