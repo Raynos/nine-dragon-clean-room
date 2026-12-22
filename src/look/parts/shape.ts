@@ -192,6 +192,8 @@ export class Shape {
       if (q.wet !== undefined) this.c[i * 4 + 3] = q.wet; if (q.grime !== undefined) this.s[i * 4 + 1] = q.grime * 255;
     }
   }
+  /** every triangle there is, by its corners */
+  each(f: (a: V3, b: V3, c: V3) => void): void { const { p, index } = this, at = (i: number): V3 => [p[i * 3]!, p[i * 3 + 1]!, p[i * 3 + 2]!]; for (let i = 0; i < index.length; i += 3) f(at(index[i]!), at(index[i + 1]!), at(index[i + 2]!)); }
   get points(): number { return this.p.length / 3; }
 
   build(): THREE.BufferGeometry {

@@ -1,0 +1,41 @@
+// What the lens keeps out of in a street, read from what is drawn: roofs over doors, canopies, balconies, cages, boards, whatever a part may be called.
+// A list of parts by name (dress.ts, inTheLens) misses the next part, and what hangs over a stair, where the lens is up beside it.
+import type { Shape } from '../parts/shape';
+import type { Yawed } from './look';
+import { onWay, type WayPoint } from './plan';
+
+/** the size of a cell (m); from how high over the way to how high (m): under that he walks, over that no lens comes on level ground (tests/look/street-edges.test.ts holds it under 5.6. Beside a stair it does, from whoever stands higher up); how far from a house's wall it begins: pipes and sills stay out of it */
+const CELL = [0.35, 0.3, 0.35] as const, FROM = 2.15, TO = 5.55, OFF = 0.2;
+/** so much surface makes a cell full (m²): a wire or a cable has far less. One sample for so much of it */
+const FULL = 0.07, EACH = 0.03, ASIDE = 1.6;
+
+export function overWay(walls: Shape, solids: readonly Yawed[], way: readonly WayPoint[]): Yawed[] {
+  const cells = new Map<string, { at: readonly [number, number, number]; full: number; lo: number[]; hi: number[] }>();
+  const near = solids.map((s) => ({ s, n: Math.sin(-s.yaw), m: Math.cos(s.yaw), r: Math.hypot(s.hx, s.hz) + OFF }));
+  type Near = (typeof near)[number];
+  const inWall = (by: readonly Near[], x: number, y: number, z: number): boolean => by.some(({ s, n, m, r }) => {
+    const dx = x - s.x, dz = z - s.z; if (Math.abs(y - s.y) > s.hy + OFF || Math.abs(dx) > r || Math.abs(dz) > r) return false;
+    return Math.abs(dx * m + dz * n) < s.hx + OFF && Math.abs(dz * m - dx * n) < s.hz + OFF;
+  });
+  walls.each((a, b, c) => {
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2], area = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2; if (area < 1e-5) return;
+    const mid = onWay(way, (a[0] + b[0] + c[0]) / 3, (a[2] + b[2] + c[2]) / 3), size = Math.max(Math.hypot(ux, uz), Math.hypot(vx, vz)); if (mid.off - size > mid.free / 2 + ASIDE || Math.max(a[1], b[1], c[1]) < mid.y + FROM - size || Math.min(a[1], b[1], c[1]) > mid.y + TO + size) return;
+    const n = Math.max(1, Math.ceil(Math.sqrt(area / EACH))), by = near.filter(({ s, r }) => Math.abs(s.x - a[0]) < r + size && Math.abs(s.z - a[2]) < r + size);
+    for (let i = 0; i < n; i++) for (let j = 0; j < 2 * i + 1; j++) {
+      // (the triangle in n rows of small ones, and the middle of each)
+      const odd = j % 2, k = (j - odd) / 2, s = (i + (odd ? 1 / 3 : 2 / 3)) / n, t = (k + (odd ? 2 / 3 : 1 / 3)) / n, p = [a[0] + ux * (s - t) + vx * t, a[1] + uy * (s - t) + vy * t, a[2] + uz * (s - t) + vz * t], on = onWay(way, p[0], p[2]);
+      if (on.off > on.free / 2 + ASIDE || p[1] < on.y + FROM || p[1] > on.y + TO || inWall(by, p[0], p[1], p[2])) continue;
+      const at = [Math.floor(p[0] / CELL[0]), Math.floor(p[1] / CELL[1]), Math.floor(p[2] / CELL[2])] as const, key = at.join(), q = cells.get(key) ?? { at, full: 0, lo: [...p], hi: [...p] };
+      q.full += area / (n * n); for (const d of [0, 1, 2]) { q.lo[d] = Math.min(q.lo[d], p[d]); q.hi[d] = Math.max(q.hi[d], p[d]); } cells.set(key, q);
+    }
+  });
+  // full cells beside each other are one box: along the street first, then across, then up
+  const full = new Set([...cells].filter(([, q]) => q.full >= FULL).map(([k]) => k)), out: Yawed[] = [];
+  for (const [key, { at }] of cells) {
+    if (!full.has(key)) continue; const to = [...at], span = (d: number): string[] => { const r: string[] = [], lo = [...at], hi = [...to]; lo[d] = hi[d] = to[d] + 1; for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++) r.push([x, y, z].join()); return r; }, mine = [key]; full.delete(key);
+    for (const d of [2, 0, 1]) for (let more = span(d); more.every((k) => full.has(k)); more = span(d)) { for (const k of more) { full.delete(k); mine.push(k); } to[d]++; }
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; for (const k of mine) for (const d of [0, 1, 2]) { lo[d] = Math.min(lo[d], cells.get(k)!.lo[d]); hi[d] = Math.max(hi[d], cells.get(k)!.hi[d]); }
+    const half = (d: number): number => Math.max(0.03, (hi[d] - lo[d]) / 2); out.push({ x: (lo[0] + hi[0]) / 2, y: (lo[1] + hi[1]) / 2, z: (lo[2] + hi[2]) / 2, hx: half(0), hy: half(1), hz: half(2), yaw: 0 });
+  }
+  return out;
+}
