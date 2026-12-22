@@ -1,4 +1,10 @@
 # ================================================================================================ 1. Goodnight Bridge
+ARCADE=False      # True: the houses on the great arch stand on posts, with an open market under them. Takes about a tenth off the side wind on the bridge, if its feet need that
+def stilts(id,g,w,d,Y,on):
+    """an open ground floor: four steel posts cast to the deck, a floor on them, stalls and a lamp under it"""
+    ps=[bx('column',f'{id}.post{i}',g,e*(w/2-.3),v,Y,Y+2.85,.45,.45,on=on,fix=on,col=(.30,.10,.07),g=id,dist=17,strong='steel') for i,(e,v) in enumerate(((-1,.35),(1,.35),(-1,d-.35),(1,d-.35)))]
+    fl=bx('slab',f'{id}.over',g,0,d/2,Y+2.85,Y+3.2,w,d,on=ps,fix=ps,mat=2,col=PAVE,g=id,dist=17,strong='steel')
+    db(g,0,d*.62,Y,Y+.95,w*.6,.9,11,WOOD,dist=17); lamp(*[g(0,d*.4)[0],Y+2.5,g(0,d*.4)[1]],(1.,.62,.28),3.,17); return fl
 def crossing(x0,x1): return [q for q in sorted({f'arch.deck{int((x+172.5)//23)+1}' for x in (x0,x1)}) if q in IX]
 STUDIO=(-34.2,34.2,95.,107.)                             # Shing's studio: x edges, floor, roof of the great stage
 IRON_=(.24,.20,.17)
@@ -23,7 +29,10 @@ def bridge():
             if rn.random()<.09 and not inn: x+=rn.uniform(3.5,6); lamp(*[g(0,2)[0],Y+4,g(0,2)[1]],i=4,d=17); q+=1; continue
             nf=1 if inn else rn.choice((2,2,3,3,4,4,5)); d_=dep if not inn else 3.2
             hh=nf*3+.5
-            if not (north and q==26) and crossing(x,x+w) and not hit(g,-w/2,w/2,.1,d_,Y,Y+hh): house(f'u.bridge{"N" if north else "S"}{q}',g,w-.25,d_,Y,nf,on=crossing(x,x+w),fix=crossing(x,x+w),dist=17,strong='steel' if nf>4 else 'timber',rn=random.Random(f'gb{sg}{q}'),back=True,kind='shop' if rn.random()<.3 else 'old',lit=.6,dens=1.25,style='both',top='bare' if north and 37<xm<47 else 'pitch' if (rn.random()<.45 and not inn) else ('none' if inn else 'roof')); north and 37<xm<47 and zhen_roof(g,w-.25,d_,Y+hh,17)
+            if not (north and q==26) and crossing(x,x+w) and not hit(g,-w/2,w/2,.1,d_,Y,Y+hh):
+                Yh,nh,on_=(Y+3.2,nf-1,[stilts(f'u.bridge{"N" if north else "S"}{q}',g,w-.25,d_,Y,crossing(x,x+w))]) if ARCADE and nf>1 else (Y,nf,crossing(x,x+w)); hh=Yh-Y+nh*3+.5
+                house(f'u.bridge{"N" if north else "S"}{q}',g,w-.25,d_,Yh,nh,on=on_,fix=on_,shop=Yh==Y,dist=17,strong='steel' if nf>4 else 'timber',rn=random.Random(f'gb{sg}{q}'),back=True,kind='shop' if rn.random()<.3 else 'old',lit=.6,dens=1.25,style='both',top='bare' if north and 37<xm<47 else 'pitch' if (rn.random()<.45 and not inn) else ('none' if inn else 'roof'))
+                north and 37<xm<47 and zhen_roof(g,w-.25,d_,Y+hh,17)
             q+=1; x+=w+(0. if rn.random()<.6 else rn.uniform(.8,1.8))
     # four gate houses: two houses, a slab across both, and rooms on it, all cast together: the street goes through underneath
     for q,(x,nf) in enumerate(((-104,5),(-62,6),(66,6),(112,5))):
@@ -46,8 +55,9 @@ def bridge():
             for f,sg in ((N,1),(S,-1)):
                 if sg>0 and -9.6<xm<1.8: continue        # the covered way to the White Wards
                 g=f.by(xm*sg,fr_+.6); house(f'u.stall{i}.{"N" if sg>0 else "S"}',g,dx-1.1,4.6,Y,1,on=crossing(xm,xm),fix=crossing(xm,xm),dist=17,rn=random.Random(f'stall{i}{sg}'),lit=.7,top='none',strong='timber')
-    bx('shell',f'{G}.stage',N,0,0,y0+.28,y1,x1-x0-2.4,17.,on=[f'{G}.floor{i}' for i in range(n)],mat=9,col=(.33,.24,.14),em=.85,g=G,dist=17,strong='steel',rho=1.2)          # one great empty hall: walls, a roof and a balcony, no floors between. By sum: walls 1.5 kPa, roof 2, balcony 4 over a third of it, together about .5 kN for each cubic metre; tested with 1.2
+    bx('shell',f'{G}.stage',N,1.2,0,y0+.28,y1,x1-x0-4.8,17.,on=[f'{G}.floor{i}' for i in range(n)],mat=9,col=(.33,.24,.14),em=.85,g=G,dist=17,strong='steel',rho=1.2)          # one great empty hall: walls, a roof and a balcony, no floors between. By sum: walls 1.5 kPa, roof 2, balcony 4 over a third of it, together about .5 kN for each cubic metre; tested with 1.2
 
+    db(N,-30.72,0,y0+.28,y0+2.75,.22,2.3,0,(.05,.04,.035),dist=17); db(N,-30.8,0,y0+2.75,y0+3.05,.4,3.,13,(1.,.55,.16),em=1.6,dist=17); lamp(-31.9,y0+4.6,zc,(1.,.6,.25),5.,17)      # the way in, on the porch
     bx('slab',f'{G}.roof',N,0,0,y1,y1+.3,x1-x0-.6,18.6,on=[f'{G}.stage'],mat=2,col=PAVE,g=G,dist=17,walk=True,strong='steel')
     for y in (y0+.2,y1-.5): [db(N,0,e*8.75,y-.3,y+.5,x1-x0-1.4,.5,13,(1.,.55,.16),em=1.7,dist=17) for e in (-1,1)]
     for i in range(0,n+1,2):

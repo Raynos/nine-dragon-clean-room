@@ -48,23 +48,42 @@ def gaps():
             o=A[j]
             if j<=i or top(q['id'])==top(o['id']) or q.get('g')==o.get('g') or said(q,o['id']) or said(o,q['id']) or _shared(q,o,.12) is None: continue
             q['clear']=list(q.get('clear') or ())+[o['id']]; n+=1
+    B_=[q for q in P if q.get('own')=='upper' and not q.get('ends3')]; Cb=np.array([q['c'] for q in B_]); Hb=np.array([q['size'] for q in B_])/2; Rb=np.hypot(Hb[:,0],Hb[:,2])
+    for q in P:                                              # a walk or a link lies on the two things it names and on nothing else: beside a storey's floor it must not lean on the wall over it as well
+        if not q['id'].startswith(('u.roofwalk','u.way.')) or q['kind']!='truss': continue
+        near=np.flatnonzero((np.hypot(Cb[:,0]-q['c'][0],Cb[:,2]-q['c'][2])<Rb+math.hypot(q['size'][0],q['size'][2])/2+.2)&(abs(Cb[:,1]-q['c'][1])<Hb[:,1]+q['size'][1]/2+.12))
+        q['clear']=list(q.get('clear') or ())+[B_[j]['id'] for j in near if B_[j]['id']!=q['id'] and B_[j]['id'] not in q['on'] and _shared(q,B_[j],.12) is not None]
     for q in P:
-        if q.get('own')=='upper' and q['kind']=='raker': q['clear']=list(q.get('clear') or ())+['bolt.*']
+        if q.get('own')=='upper' and q['kind']=='raker':        # a prop holds its own house and touches no other
+            near=np.flatnonzero((np.hypot(Cb[:,0]-q['c'][0],Cb[:,2]-q['c'][2])<Rb+q['size'][0]/2+.4)&(abs(Cb[:,1]-q['c'][1])<Hb[:,1]+q['size'][0]/2+.4)); q['clear']=list(q.get('clear') or ())+['bolt.*']+([B_[j]['id'] for j in near if B_[j]['g']!=q['g']] if q['id'].startswith(('u.cl','u.v')) else [])
+    for q in P:                                              # nothing of mine leans on a wall stair or on the great arch, unless it says so
+        for w in ('rise.','arch.'):
+            if q.get('own')=='upper' and not any(b.startswith(w) for k in ('on','pin','fix','lean') for b in q.get(k) or ()): q['clear']=list(q.get('clear') or ())+[w+'*']
+    for i,w in (('u.cloudbridge','cloudbridge'),('u.footbridge.a','footbridge'),('u.footbridge.b','footbridge'),('u.richC.deck','richdeck')):      # streets that hang or span, one short name for each
+        if i in IX: P[IX[i]]['street']=w
+        else: print('STREET: no',i)
+    for q in P:
+        if not q['id'].startswith(('u.bridgeS','u.bridgeN','u.gate','u.stall','u.studio')): continue
+        if -120.5<q['c'][0]<106.: q['street']='arch'         # the great arch's own word, only where the deck spans: the decks over land carry none, as in the bridges helper's own pieces
+        if q['kind']=='shell' and not q['id'].endswith(('.stage','.office')): q['live']=round(2*q['size'][1]/3,2)      # everyone in the house, all floors together, in kPa over its plan. rho still holds the whole weight, people too: the runner takes them off it
     print('gaps between neighbours',n)
 def rock_bolts():
-    """a piece marked cliff=(wall, s) is bolted to the rock behind it: the block of rock, from where the real cliff is there over the piece's whole width, 4 m deep and no higher than the piece. No rock in reach: no bolt"""
+    """a piece marked cliff=(wall, s) is bolted to the rock behind it: the block of rock, from where the real cliff is there over the piece's whole width, 4 m deep, no higher than the piece and 6 m further down than it (not down to the base of the city: posts that long touch each other by the thousand). No rock in reach: no bolt"""
     n=0; bare=[]
     for q in P:
         if not q.get('cliff') or q.get('own')!='upper': continue
-        x,y,z=q['c']; L,H,D=q['size']; top=y+H/2; yw=q['yaw']; t=(yw-B[q['cliff'][0]].yaw(q['cliff'][1])+180)%360-180
+        x,y,z=q['c']; L,H,D=q['size']; top=y+H/2; bot=y-H/2-6.; yw=q['yaw']; t=(yw-B[q['cliff'][0]].yaw(q['cliff'][1])+180)%360-180
         if 45<abs(t)<135: yw-=math.copysign(90,t); L,D=D,L      # a wall that runs into the hill end on
         a=math.radians(yw); v=None
         for u0,u1 in ((-1,1),(-1,0),(0,1)):                  # the whole width, or at a corner of the cliff the half that has rock behind it
             vs=[rock_from(x+u*L*.45*math.cos(a),z-u*L*.45*math.sin(a),yw,top) for u in (u0,(u0+u1)/2,u1)]; v=None if None in vs else max(vs)
             if v is not None and v<=D/2+.05: break
             v=None
+        if '.pad' in q['id'] and rock_from(x,z,yw,top) is not None and (v is None or v>D/2-.12):      # the foot of a prop reaches back until it has half a metre in the rock
+            vs=[rock_from(x+u*L*.45*math.cos(a),z-u*L*.45*math.sin(a),yw,top) for u in (-1,0,1)]; vs=[t_ for t_ in vs if t_ is not None]; w=max(vs)
+            if D/2-.12<w<D/2+2.: e=w+.5-D/2; q['size']=(L,H,D+e); x+=math.sin(a)*e/2; z+=math.cos(a)*e/2; q['c']=(x,y,z); v=w-e/2; D+=e; u0,u1=-1,1
         if v is None: bare.append(q['id']); continue
-        um=(u0+u1)/2*L*.45; w_=max(L,1.)*(.98 if u1-u0==2 else .45); v=max(v,-D/2+.02); q['bolts']=[[[round(x+um*math.cos(a)+math.sin(a)*(v+2.),3),round((top-262)/2,3),round(z-um*math.sin(a)+math.cos(a)*(v+2.),3)],[round(w_,3),round(top+262,3),4.],round(yw,3)]]; n+=1
+        um=(u0+u1)/2*L*.45; w_=max(L,1.)*(.98 if u1-u0==2 else .45); v=max(v,-D/2+.02); q['bolts']=[[[round(x+um*math.cos(a)+math.sin(a)*(v+2.),3),round((top+bot)/2,3),round(z-um*math.sin(a)+math.cos(a)*(v+2.),3)],[round(w_,3),round(top-bot,3),4.],round(yw,3)]]; n+=1
     print('bolted to the rock',n,'no rock in reach',len(bare),bare[:6])
 def beach_roof():
     """the hall under the hill. Each rib is solid from the round ceiling to a flat top and 2.3 m thick at the crown; the tester gets an arch of that thickness and the solid concrete over its haunches.

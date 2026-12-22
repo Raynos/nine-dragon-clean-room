@@ -4,6 +4,16 @@ Every name starts with u. and every building is a group of its own. UP=bridge,ca
 from kit import *
 import skeleton as K
 import kit, os
+def _watch(most=1500000):
+    """an endless loop draws until the memory is full. This looks once a second how much is drawn; past any sensible city it says where the program stands, and stops it"""
+    import threading,time,traceback
+    me=threading.main_thread().ident
+    def look():
+        while True:
+            time.sleep(1.)
+            if len(kit.DR)>most or len(kit.P)>200000: print('ENDLESS LOOP?',len(kit.P),'pieces,',len(kit.DR),'drawn things, standing at:'); traceback.print_stack(sys._current_frames()[me]); sys.stdout.flush(); sys.stderr.flush(); os._exit(1)
+    threading.Thread(target=look,daemon=True).start()
+_watch()
 begin('upper')
 DR0=len(DR)                                               # everything seen from here on is mine
 ONLY=[q for q in os.environ.get('UP','').split(',') if q]

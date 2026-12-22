@@ -208,9 +208,9 @@ def gardens():
     g2=on_wall('E',s,206.6-B['E'].at(s,0)[0]+19.); garden_block('u.gardenA2',F(*f(0,21.8),f.yw),4,1,6.6,6.8,[162.,172.],dd) if 0 else None
     tea=f.by(-5,20.); bx('shell','u.teahouse',tea,0,3.2,162.,166.,9.,6.,on=['u.gardenA.f1.body'],mat=11,col=(.34,.12,.07),em=.9,g='u.teahouse',dist=dd,strong='rc'); pitch(tea,0,3.2,166.,11,8.4,3.,dd,(.12,.17,.15)); rail(f,-13,13,-.5,162,dd,(.7,.68,.62)); rail2(f,0,28,-13.2,162,dd,(.7,.68,.62)); rail2(f,0,28,13.2,162,dd,(.7,.68,.62)); people(f,-10,10,2,20,162.,6,rn)
     # the cells: three iron doors in the lowest tier, at the foot of the garden stair
-    for u in (-9.9,-3.3,9.9): db(f,u,-.2,145,152.4,5.2,.6,0,(.36,.35,.34),dist=dd); db(f,u,-.6,145,148.2,1.5,.2,3,(.16,.17,.18),dist=dd); lamp(*[f(u,-1.6)[0],149,f(u,-1.6)[1]],(.7,.85,1.),3,dd)
+    for u in (-9.9,-3.3,9.9): (db(f,u,-.2,145,152.4,5.2,.6,0,(.36,.35,.34),dist=dd),db(f,u,-.6,145,148.2,1.5,.2,3,(.16,.17,.18),dist=dd)) if u!=-3.3 else [db(f,u+e_*1.8,-.2,145,152.4,1.6,.6,0,(.36,.35,.34),dist=dd) for e_ in (-1,1)]+[db(f,u,-.2,148.,152.4,2.,.6,0,(.36,.35,.34),dist=dd)]; lamp(*[f(u,-1.6)[0],149,f(u,-1.6)[1]],(.7,.85,1.),3,dd)
     # the bridge from the ballroom
-    fa=rich_frame('A'); x0,z0=fa(0,0); a=(x0+17.4,z0); c=f(z0*-1-(-f.z),0); c=(f(0,0)[0]+9.,z0); truss('u.cloudbridge',a,c,162.,4.4,4.4,['u.richA.fl3.0','u.gardenA.f1.body'],dist=dd); (lambda q:q.update(fix=q.pop('pin',[])))(P[IX['u.cloudbridge']]); fb=F((a[0]+c[0])/2,(a[1]+c[1])/2,math.degrees(math.atan2(-(c[1]-a[1]),c[0]-a[0]))); Lb=math.dist(a,c)
+    fa=rich_frame('A'); x0,z0=fa(0,0); a=(x0+17.4,z0); c=f(z0*-1-(-f.z),0); c=(f(0,0)[0]+9.,z0); truss('u.cloudbridge',a,c,162.,4.4,4.4,['u.richA.fl3.0','u.gardenA.f1.body'],dist=dd); (lambda q:q.update(fix=q.pop('pin',[]),clear=['u.gardenA.body1']+[f'u.gardenA.f1.{i}.0' for i in range(4)]))(P[IX['u.cloudbridge']]); fb=F((a[0]+c[0])/2,(a[1]+c[1])/2,math.degrees(math.atan2(-(c[1]-a[1]),c[0]-a[0]))); Lb=math.dist(a,c)
     for q in range(10):
         u=-Lb/2+3+q*(Lb-6)/9; [db(fb,u,e*2.,162.,165.1,.2,.2,0,(.50,.07,.05),dist=dd) for e in (-1,1)]; db(fb,u,0,165.1,165.35,.24,4.6,0,(.50,.07,.05),dist=dd); lantern(*[fb(u,0)[0],164.5,fb(u,0)[1]],.3,i=1.8,d=dd)
         if q<9 and q%3!=1: db(fb,u+1.9,1.75,162.,162.55,2.6,.7,0,(.60,.58,.53),dist=dd); [ball(*[fb(u+1.9+k,1.75)[0],162.95,fb(u+1.9+k,1.75)[1]],(.6,.55,.45),rn.choice(((.06,.14,.05),(.40,.08,.10),(.09,.16,.05))),0,6,dd) for k in (-.8,.1,.9)]
@@ -224,9 +224,9 @@ def gardens():
     db(f,2,18.4,Y,Y+3.4,31,.5,0,white,dist=dd); db(f,2,18.4,Y+3.4,Y+3.7,31.6,1.1,3,(.10,.14,.13),dist=dd); rail(f,-8.6,17,-.5,Y,dd,(.7,.68,.62)); [lamp(*[f(u,17)[0],Y+2.6,f(u,17)[1]],(1.,.8,.55),3.6,dd) for u in (-6,4,14)]
     # the footbridge: two metres wide, from the first garden's upper stair to the last lawn, over the cable car's roof
     c=f(U[-1]+.2,V[-1]-3.); g=on_wall('E',sE(-129.4),206.6-B['E'].at(sE(-129.4),0)[0]); a=g(-13.6,25.); st=g.by(-10.,21.); id='u.gardenstair'
-    bx('wall',id+'.pier',st,0,4.2,162.,171.,5.4,7.,on=['u.gardenA.f1.body'],mat=0,col=white,g=id,dist=dd); bx('slab',id,st,0,4.2,171.,171.6,6.6,8.2,on=[id+'.pier'],mat=2,col=PAVE,g=id,dist=dd,walk=True); [db(st,3.6+q*.42,4.2,162+(24-q)*.39-.6,162+(24-q)*.39,.44,3.,2,(.6,.58,.53),dist=dd) for q in range(24)]
+    bx('shell',id+'.pier',st,0,4.2,162.,171.,5.4,7.,on=['u.gardenA.f1.body'],mat=0,col=white,g=id,dist=dd,strong='rc'); bx('slab',id,st,0,4.2,171.,171.6,6.6,8.2,on=[id+'.pier'],mat=2,col=PAVE,g=id,dist=dd,walk=True); [db(st,3.45+q*.31,4.2,162+(33-q)*.2909-.6,162+(33-q)*.2909,.33,3.,2,(.6,.58,.53),dist=dd) for q in range(33)]
     m=((a[0]+c[0])/2,(a[1]+c[1])/2); gy=float(ground(*m)); bx('foundation','u.footbridge.foot',F(m[0],m[1],0),0,0,gy-4,gy+1,9.,9.,on='rock',col=CONC,g='u.footbridge.pier',dist=dd); bx('wall','u.footbridge.pier',F(m[0],m[1],0),0,0,gy+1,169.4,4.2,3.6,on=['u.footbridge.foot'],col=white,g='u.footbridge.pier',dist=dd)
-    truss('u.footbridge.a',a,m,171.6,2.2,2.2,[id,'u.footbridge.pier'],dist=dd); truss('u.footbridge.b',m,c,171.6,2.2,2.2,['u.footbridge.pier','u.lastlawn.f2.body'],dist=dd); print('footbridge',round(math.dist(a,m),1),'+',round(math.dist(m,c),1),'m')
+    truss('u.footbridge.a',a,m,171.6,2.2,2.2,[id,'u.footbridge.pier'],dist=dd); truss('u.footbridge.b',m,c,171.6,2.2,2.2,['u.footbridge.pier','u.lastlawn.f2.body'],dist=dd); (lambda q:q.update(clear=list(q.get('clear') or ())+['u.lastlawn.body2']))(P[IX['u.footbridge.b']]); print('footbridge',round(math.dist(a,m),1),'+',round(math.dist(m,c),1),'m')
     # villas and walled lawns behind the kite roofs, up to the edge of the cube
     for q,(x,z,w,d,h,t) in enumerate(((219,-232,15,12,13,1),(238,-222,13,15,18,0),(221,-205,14,13,9,1),(240,-192,14,12,14,1),(222,-178,15,12,17,0),(240,-166,13,14,10,1),(221,-152,14,9,8,1),(241,-146,12,10,19,0))):
         g=F(x,z,-90+(q%3-1)*4); id=f'u.villa{q}'; bx('foundation',id+'.foot',g,0,0,142,145.8,w+1.5,d+1.5,on='rock',col=white,g=id,dist=dd); bx('shell',id,g,0,0,145.8,145.8+h,w,d,on=[id+'.foot'],mat=9 if q%2 else 1,col=white if q%2==0 else (.5,.52,.5),em=.5,g=id,dist=dd,strong='rc'); pitch(g,0,0,145.8+h,w+2.4,d+2.4,3.6,dd,(.10,.15,.14)) if t else [ball(*[g(a*w*.3,b_*d*.3)[0],145.8+h+1.2,g(a*w*.3,b_*d*.3)[1]],(1.8,1.7,1.8),(.05,.11,.04),0,6,dd) for a in (-1,1) for b_ in (-1,1)]
@@ -242,7 +242,7 @@ def movers():
         s=s0+(i+.5)*w; d0=df(s); f=on_wall(k,s,d0); L=math.dist(b.at(s-w/2,d0),b.at(s+w/2,d0))-.02; dep=lambda y:max(9.,inv(k,s,max(y,.5))-d0); below=bx('foundation',f'{name}.foot{i}',f,0,dep(0)/2,-3.,.2,L,dep(0),on='rock',col=CONC,g=name,dist=dd); last=[below]
         for q in range(4):
             y=lv[q]+(.2 if not q else 0); y7,y13,y20=lv[q]+7.,lv[q]+13.6,lv[q]+20.; col=rn.choice(HOME)
-            a=bx('shell',f'{name}.{q}.{i}.a',f,0,dep(y)/2,y,y7,L,dep(y),on=last,mat=1,col=col,em=.5,g=name,dist=dd,strong=('mega','rc','steel','steel')[q]); c=bx('shell',f'{name}.{q}.{i}.b',f,0,dep(y7)/2,y7,y13,L,dep(y7),on=[a],mat=1,col=rn.choice(HOME),em=.5,g=name,dist=dd,strong=('mega','rc','steel','steel')[q])
+            a=bx('shell',f'{name}.{q}.{i}.a',f,0,dep(y)/2,y,y7,L,dep(y),on=last,mat=1,col=col,em=.5,g=name,dist=dd,strong=('mega','mega','steel','steel')[q]); c=bx('shell',f'{name}.{q}.{i}.b',f,0,dep(y7)/2,y7,y13,L,dep(y7),on=[a],mat=1,col=rn.choice(HOME),em=.5,g=name,dist=dd,strong=('mega','mega','steel','steel')[q])
             fl=bx('slab',f'{name}.{q}.{i}.street',f,0,dep(y7)/2,y13,y13+.4,L,dep(y7),on=[c],mat=2,col=PAVE,g=name,dist=dd,walk=True,strong='steel'); D=dep(y13); r=5.
             h=bx('shell',f'{name}.{q}.{i}.shops',f,0,(r+D)/2,y13+.4,y20-.5,L,D-r,on=[fl],mat=1,col=col,em=.6,g=name,dist=dd,strong=('mega','rc','steel','steel')[q]); p=bx('shell',f'{name}.{q}.{i}.pier',f,0,.95,y13+.4,y20-.5,3.4,1.9,on=[fl],mat=0,col=CONC,g=name,dist=dd,strong='mega')
             t=bx('slab',f'{name}.{q}.{i}.over',f,0,D/2,y20-.5,y20,L,D,on=[h,p],mat=2,col=PAVE,g=name,dist=dd,walk=True,strong='steel'); last=[t]
@@ -258,7 +258,7 @@ def movers():
     g='u.bridgehead'; Y=K.ADECK
     if 'arch.deck15' in IX:
         f=F(176.55,-73.5,math.degrees(math.atan2(5.,12.4))); n=46; run=13.36; w=3.; a,c=f(.05,0),f(run,0); bx('wall',g+'.pier',f,.75,0,78.6,Y-.72,1.2,w,on='rock',col=CONC,g=g,dist=17); bx('foundation',g+'.foot',f,run-.5,0,78.2,80.05,1.8,w+.6,on='rock',col=CONC,g=g,dist=17)
-        ea,eb=(a[0],Y-.12,a[1]),(c[0],80.05,c[1]); add('flight',g+'.flight0',tuple((p+q)/2 for p,q in zip(ea,eb)),(run,.6,w),f.yw,on=[g+'.pier',g+'.foot'],col=STONE,g=g,dist=17,ends3=(ea,eb),strong='steel',rho=13.4,pin=[g+'.pier',g+'.foot'])
+        ea,eb=(a[0],Y-.12,a[1]),(c[0],80.05,c[1]); add('flight',g+'.flight0',tuple((p+q)/2 for p,q in zip(ea,eb)),(run,.6,w),f.yw,on=[g+'.pier',g+'.foot'],col=STONE,g=g,dist=17,ends3=(ea,eb),strong='steel',rho=13.4,pin=[g+'.pier',g+'.foot']); P[-1]['clear']=['arch.*']      # nothing of it touches the bridge
         db(f,-.35,0,Y+.005,Y+.035,1.4,w-.1,3,(.30,.30,.29),dist=17)
         for q in range(n): db(f,.05+run*(q+.5)/n,0,Y-(Y-80)*(q+1)/n-.16,Y-(Y-80)*(q+1)/n,run/n+.02,w,2,STONE,dist=17)
         for e in (-1,1): p,q=f(.05,e*w/2),f(run,e*w/2); pipe((p[0],Y+1.05,p[1]),(q[0],81.05,q[1]),.05,(.36,.09,.06)); [pipe((*f(u,e*w/2)[:1],Y-(Y-80)*u/run,f(u,e*w/2)[1]),(*f(u,e*w/2)[:1],Y-(Y-80)*u/run+1.05,f(u,e*w/2)[1]),.035,(.36,.09,.06)) for u in np.arange(.1,run,1.65)]

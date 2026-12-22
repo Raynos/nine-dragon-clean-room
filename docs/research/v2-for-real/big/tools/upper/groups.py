@@ -10,6 +10,7 @@ class Both:
 with contextlib.redirect_stdout(Both()):
     try: r=T.run(C.widen(os.environ['G']),v=1,name=name)
     except SystemExit as e: print('VERDICT',name,'none:',e); sys.exit(1)
-import re
+import re,subprocess
+h=os.environ['COLLAPSE']; core=subprocess.run(['git','-C',h,'log','-1','--format=%h','--','core.py'],capture_output=True,text=True).stdout.strip()+('+' if subprocess.run(['git','-C',h,'diff','--quiet','HEAD','--','core.py']).returncode else '')      # which tester said it; + means its file differs from what is committed
 m=re.search(r'NOT PINS: (\d+)',out.getvalue()); bad=int(m[1]) if m else 0
-print('VERDICT',name,'fell',r['fell'],'of',r['of'],'| bad pins',bad,'| over 100%',sum(h[1]>=100 for h in r['hot']),'| lean',r['lean'],'| on air',len(r['onair']),'| no verdict, clamps' if bad else '| big blocks' if os.environ.get('FINE','0') in('','0') else '| small blocks')
+print('VERDICT',name,'fell',r['fell'],'of',r['of'],'| bad pins',bad,'| over 100%',sum(h[1]>=100 for h in r['hot']),'| lean',r['lean'],'| on air',len(r['onair']),'| no verdict, clamps' if bad else '| big blocks' if os.environ.get('FINE','0') in('','0') else '| small blocks','| core.py',core)

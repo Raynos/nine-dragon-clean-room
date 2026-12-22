@@ -1,3 +1,4 @@
+GOLDPASS=[]
 # ================================================================================================ 3. the west: Gold Street, the Carp, the warm duct, the beach, Hanging Village
 GOLD=[(.46,.13,.07),(.40,.10,.06),(.33,.17,.08),(.50,.38,.24),(.42,.33,.22),(.30,.24,.20)]
 def gold_street():
@@ -5,10 +6,15 @@ def gold_street():
     k='W'; s=sW(-240); s1=sW(-74); rn=random.Random('gold'); q=0
     while s<s1:                                          # the row on the lip: light, two storeys, a walk on top
         w=rn.choice((6.,7.5,9.)); m=s+w/2; f=on_wall(k,m,edge(k,m,3)+1.); gap=q%5==4
+        if q>200 or q and s==was: sys.exit(f'the row on the Gold Street does not move on, at u.goldlip{q}, s {s:.0f}')
+        was=s
         if gap:                                          # a gap for the view, with a tree in it and steps up to the roof walk
             rail(f,-w/2,w/2,-.4,75); x,z=f(0,3); tree(x,75,z,rn,1.3); lantern(x,79,z,d=18); [db(f,-w/2+.6+i*.3,5.6,75+i*.36,75.4+i*.36,.34,1.8,2,STONE) for i in range(int((w-1.)/.3))]; people(f,-w/2,w/2,.3,5,75,2,rn)
         elif not hit(f,-w/2,w/2,.2,7.2,75,85) and not hit(f,-w/2,w/2,.2,7.2,75.2,82.6):
-            id=f'u.goldlip{q}'; b=f.by(0,7.2,180); bx('foundation',id+'.foot',f,0,3.7,57.,75.1,w-.6,5.,on='rock',col=CONC,g=id); bx('shell',id,f,0,3.6,75,81.6,w-.1,7.2,yaw=180,on=[id+'.foot'],mat=1,col=rn.choice(HOME+GOLD),em=.6,g=id,strong='rc',seed=q*7); bx('slab',id+'.walk',f,0,3.6,81.6,82.1,w,8.4,on=[id],mat=2,col=PAVE,g=id,walk=True)
+            id=f'u.goldlip{q}'; b=f.by(0,7.2,180); bx('foundation',id+'.foot',f,0,3.7,57.,75.1,w-.6,5.,on='rock',col=CONC,g=id)
+            if 'rise.Wgorge3' in K.STK and math.dist(f(0,3.6),(-142.9,-188.5))<3.4:      # no shop here: the wall stair's top floor lies right behind it at the same height, and this is the way through
+                bx('slab',id+'.pass',f,0,3.7,75.1,75.3,w-.6,7.6,on=[id+'.foot'],mat=2,col=PAVE,g=id,walk=True,strong='steel'); GOLDPASS.append(id); [lantern(*[f(e*(w/2-.6),3.6)[0],78.,f(e*(w/2-.6),3.6)[1]],.3,i=1.8) for e in (-1,1)]; s+=w; q+=1; continue
+            bx('shell',id,f,0,3.6,75,81.6,w-.1,7.2,yaw=180,on=[id+'.foot'],mat=1,col=rn.choice(HOME+GOLD),em=.6,g=id,strong='rc',seed=q*7); bx('slab',id+'.walk',f,0,3.6,81.6,82.1,w,8.4,on=[id],mat=2,col=PAVE,g=id,walk=True)
             rail(f,-w/2,w/2,-.5,82.1); rail(f,-w/2,w/2,7.7,82.1); shopfront(b,id,w-.3,75,9.,18,rn,3.,'gold'); mess(b,w,78.6,81.4,0,18,rn,'shop'); grow(f,w,75.4,81.4,0,f.yw,18,rn,1.2); mess(f,w,75.4,81.4,0,18,rn,'old',False)
             if rn.random()<.7: u=rn.uniform(-w*.2,w*.2); db(f,u,1.6,82.1,84.6,2.8,2.,8,WOOD,p=(1.4,),seed=q+50); db(f,u,1.8,84.7,84.85,3.8,3.4,14,rn.choice(((.5,.05,.04),(.1,.2,.26),(.45,.25,.06)))); lamp(*[f(u,3)[0],84.3,f(u,3)[1]],i=3.,d=18)
             people(f,-w/2,w/2,3.,6.6,82.1,1,rn); lamp(*[f(0,6)[0],85.6,f(0,6)[1]],i=2.4,d=18)
@@ -37,12 +43,12 @@ def arcade(name,k,j,s0,s1,lv,bay,ledge=4.5,dist=None,infill=None,col=(.40,.33,.2
         for q in range(nl+1):
             y=lv[q]; D=inv(k,m,max(y,lo+.5))-df(m)+.8; un=[f'{name}.{i}.{q-1}.wall',f'{name}.{i}.{q-1}.pier'] if q else ['rock']
             if q==nl: bx('slab',f'{name}.{i}.top',f,0,D/2,y-.8,y,w+.05,D,on=un,mat=2,col=PAVE,g=name,dist=dist,walk=True,strong='steel'); break
-            H=lv[q+1]-y; Dw=max(D-.45,inv(k,m,min(y+H-.8,TOPS[k][j]-.4))-df(m)+.5); pt=2.1+.18*(nl-1-q); bx('slab',f'{name}.{i}.{q}.floor',f,0,(ledge+D)/2,y-.8,y,w+.05,D-ledge,on=un,mat=2,col=PAVE,g=name,dist=dist,walk=True,strong='steel'); bx('slab',f'{name}.{i}.{q}.street',f,0,ledge/2,y-.8,y,w+.05,ledge,on=un,mat=2,col=PAVE,g=name,dist=dist,walk=True,strong='steel')
+            H=lv[q+1]-y; Dw=max(D-.45,inv(k,m,min(y+H-.8,TOPS[k][j]-.4))-df(m)+.5); pt=2.1+.18*(nl-1-q); bx('slab',f'{name}.{i}.{q}.floor',f,0,(ledge+D)/2,y-.8,y,w+.05,D-ledge,on=un,mat=2,col=PAVE,g=name,dist=dist,walk=True,strong='steel',**(dict(fix=['cliff.u_carp.0.4*']) if f'{name}.{i}.{q}'=='u.carp.0.4' else {})); bx('slab',f'{name}.{i}.{q}.street',f,0,ledge/2,y-.8,y,w+.05,ledge,on=un,mat=2,col=PAVE,g=name,dist=dist,walk=True,strong='steel')
             for e,u in (((0,-w/2),(1,w/2)) if i==n-1 else ((0,-w/2),)):
                 bx('column',f'{name}.{i}.{q}.pier{e or ""}',f,u,pt*.5,y,y+H-.8,pt,pt,on=[f'{name}.{i}.{q}.street'],col=col,g=name,dist=dist); bx('wall',f'{name}.{i}.{q}.wall{e or ""}',f,u,(ledge+2.5+Dw)/2,y,y+H-.8,Dw-ledge-2.5,1.1,yaw=90,on=[f'{name}.{i}.{q}.floor'],col=col,g=name,dist=dist); bx('beam',f'{name}.{i}.{q}.lintel{e or ""}',f,u,(pt+ledge+2.6)/2,y+H-2.2,y+H-.8,ledge+2.6-pt+.2,1.1,strong='steel',yaw=90,on=[f'{name}.{i}.{q}.pier{e or ""}',f'{name}.{i}.{q}.wall{e or ""}'],col=col,g=name,dist=dist)      # over the passage, from pier to wall
                 db(f,u,-.25,y,y+H-.4,pt*.7,.7,0,tuple(v*.92 for v in col),dist=dist)
             if back: bx('wall',f'{name}.{i}.{q}.back',f,0,back,y,y+H-.8,w-1.,.6,on=[f'{name}.{i}.{q}.floor'],col=col,g=name,dist=dist)      # lengthwise, one above the other: the cross walls only hold towards the hill, and the arches push along the row
-            ah=min(w*.5,H*.5); bx('beam',f'{name}.{i}.{q}.arch',f,0,.7,y+H-.8-ah,y+H-.8,w,1.3,on=[f'{name}.{i}.{q}.pier'],col=col,arch=(w/2-pt/2,0,ah-.7),g=name,dist=dist); hs_=max(0.,w/2-pt/2); ov=math.pi/2*hs_*(ah-.7); c_=P[-1]['c']; P[-1]['raw'],P[-1]['rawj']=[dict(id=P[-1]['id'],group=name,kind='beam',mat='rc',mid=[c_[0],y+H-1.2,c_[2]],size=[w,.8,1.3],yaw=f.yw,weight=24.5*(w*ah-ov)/(w*.8))],[]      # only the 80 cm over the opening carry, but the whole drawn stone weighs; rail(f,-w/2+pt/2,w/2-pt/2,.35,y,dist) if q else None
+            ah=min(w*.5,H*.5); cr=1.1 if w>5.5 else .7; bx('beam',f'{name}.{i}.{q}.arch',f,0,.7,y+H-.8-ah,y+H-.8,w,1.3,on=[f'{name}.{i}.{q}.pier'],col=col,arch=(w/2-pt/2,0,ah-cr),g=name,dist=dist); hs_=max(0.,w/2-pt/2); ov=math.pi/2*hs_*(ah-cr); c_=P[-1]['c']; P[-1]['raw'],P[-1]['rawj']=[dict(id=P[-1]['id'],group=name,kind='beam',mat='rc',mid=[c_[0],y+H-.8-(cr+.1)/2,c_[2]],size=[w,cr+.1,1.3],yaw=f.yw,weight=24.5*(w*ah-ov)/(w*(cr+.1)))],[]      # only the ring over the opening carries, but the whole drawn stone weighs; rail(f,-w/2+pt/2,w/2-pt/2,.35,y,dist) if q else None
             x,z=f(0,ledge*.6); lamp(x,y+min(H-2,6.),z,(1.,.52,.2),6 if q else 4,dist,20.)
             if infill: infill(f,i,q,y,H,w,D)
 def carp():
@@ -86,7 +92,7 @@ def ledge_and_duct():
         for i in range(n):
             m=s0+(s1-s0)*(i+.5)/n; f=on_wall(k,m,inv(k,m,y)-w)
             if stairhit(f,(s1-s0)/n,w+1.8,y-.45,y,0,(w+1.8)/2): continue                 # here the ledge comes out on a street of the stair
-            bx('slab',f'{name}{i}',f,0,(w+1.8)/2,y-.45,y,(s1-s0)/n+.05,w+1.8,on='rock',mat=5,col=STONE,g=f'{name}{i}',walk=True,cliff=(k,m),clear=['u.carp*']); db(f,-1,w*.5,y-1.5,y-.4,.35,w*.9,0,(.2,.2,.2))
+            bx('slab',f'{name}{i}',f,0,(w+1.8)/2,y-.8,y,(s1-s0)/n+.05,w+1.8,on='rock',mat=5,col=STONE,g=f'{name}{i}',walk=True,cliff=(k,m),clear=['u.carp*']); db(f,-1,w*.5,y-1.5,y-.4,.35,w*.9,0,(.2,.2,.2))
             rope((*f(-1.5,w-.25)[:1],y+1.1,f(-1.5,w-.25)[1]),(*f(1.5,w-.25)[:1],y+1.1,f(1.5,w-.25)[1]),.12,.03,(.35,.25,.1),3)
     ledge(sb+7.6,CARP[0]-.15,LEDGE,'u.ledge'); ledge(sb-44,sb-7.6,LEDGE,'u.ledgeN')
     P_=lambda s,y,out=1.1: (lambda q:(q[0],y,q[1]))(b.at(s,inv(k,s,y)-out)); r=.95; rust=(.36,.17,.09)
@@ -143,7 +149,8 @@ def beach():
         a=2*math.pi*q/8; P_=[(x+4.42*math.cos(t)*math.cos(a),yl+3.42*math.sin(t),z+4.42*math.cos(t)*math.sin(a)) for t in np.linspace(-1.45,1.45,9)]; [pipe(p,q_,.09,blk) for p,q_ in zip(P_,P_[1:])]
     bx('beam',g+'.lamp',fl,0,0,yl+3.3,yl+3.9,5.4,5.4,on=[f'{g}.rib5'],mat=0,col=blk,g=g,dist=dd); hw=f(R0-.75,d0+29.4)
     for n_,a in enumerate((45,135,225,315)):
-        u,v=2.5*math.copysign(1,math.cos(math.radians(a))),2.5*math.copysign(1,math.sin(math.radians(a))); xb,zb=f(u,d0+22.+v); yc=h0+(cr-h0-1.)*math.sqrt(1-(u/R0)**2); add('raker',f'{g}.chain{a}',(xb,(yl+3.6+yc+1.3)/2,zb),(yc+1.3-yl-3.6,.36,.36),0,on=[f'{g}.rib5',f'{g}.lamp'],col=blk,g=g,dist=dd,ends3=((xb,yl+3.6,zb),(xb+.02,yc+1.3,zb)))
+        u,v=2.5*math.copysign(1,math.cos(math.radians(a))),2.5*math.copysign(1,math.sin(math.radians(a))); xb,zb=f(u,d0+22.+v); yc=h0+(cr-h0-1.)*math.sqrt(1-(u/R0)**2); add('raker',f'{g}.chain{a}',(xb,(yl+3.6+yc+1.3)/2,zb),(yc+1.3-yl-3.6,.36,.36),0,on=[f'{g}.rib5',f'{g}.lamp'],col=blk,g=g,dist=dd,ends3=((xb,yl+3.6,zb),(xb+.02,yc+1.3,zb))); P[-1]['on']=[f'{g}.rib5']; P[IX[g+'.lamp']]['on']=[f'{g}.chain{a_}' for a_ in (45,135,225,315)]      # it hangs, on purpose
+       
         [ball(xb,yl+4.1+(yc-yl-4.3)*t,zb,(.26,.34,.26),blk,0,3,dd) for t in np.linspace(.0,1.,8)]; dress((xb,yc-.35,zb),(.35,1.1,1.1),f.yw,3,(.16,.14,.12),dist=dd)
         w0=(u,d0+22.+v); w1=(u,d0+28.6+n_*.5); P_=[(*w0,yc-1.2),(*w1,yc-1.2)]+[(u_,w1[1],h0+(cr-h0-3.8)*math.sqrt(max(0,1-(u_/(R0-.9))**2))) for u_ in np.linspace(u+1.6,R0-1.3,12)]+[(R0-1.2,w1[1],y+2.4)]
         for p,q_ in zip(P_,P_[1:]): a_,c_=f(p[0],p[1]),f(q_[0],q_[1]); pipe((a_[0],p[2],a_[1]),(c_[0],q_[2],c_[1]),.13,blk)

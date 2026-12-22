@@ -55,7 +55,7 @@ def roof_bridges(T,rn,most=130):
             if b['g']==q['g'] or used[b['id']]>1 or not b0+2.6<y<=b1+.05: continue
             t0,l,(dx,dz)=rim(f,L,W,g.x,g.z); t1,_,_=rim(g,2*hw,2*hd,f.x,f.z); gap=l-t0-t1
             if not 2.<gap<13.: continue
-            a=(f.x+dx*(t0-.7),f.z+dz*(t0-.7)); flat=abs(y-b1)<.05; c=(g.x-dx*(t1-(.7 if flat else .3)),g.z-dz*(t1-(.7 if flat else .3))); yw=math.degrees(math.atan2(-(c[1]-a[1]),c[0]-a[0])); m=F((a[0]+c[0])/2,(a[1]+c[1])/2,yw); w=rn.choice((1.5,1.8,2.2)); dep=max(.6,gap/11)
+            a=(f.x+dx*(t0-.9),f.z+dz*(t0-.9)); flat=abs(y-b1)<.05; c=(g.x-dx*(t1-(.9 if flat else 1.2)),g.z-dz*(t1-(.9 if flat else 1.2))); yw=math.degrees(math.atan2(-(c[1]-a[1]),c[0]-a[0])); m=F((a[0]+c[0])/2,(a[1]+c[1])/2,yw); w=rn.choice((1.5,1.8,2.2)); dep=max(.8,gap/9)
             if hit(m,-gap/2+.5,gap/2-.5,-w/2,w/2,y-1.4,y+2.8): continue
             id=f'u.roofwalk{n}'; Lb=math.dist(a,c); x,z=m(0,0); add('truss',id,(x,y+.02+dep-dep/2,z),(Lb,dep,w),yw,on=[q['id'],b['id']],fix=[q['id'] if flat else b['id']],mat=22,g=id,walk=True); P[-1]['truss']=True; dd=P[-1]['dist']; yd=y+.02+dep
             db(m,0,0,yd-.14,yd+.02,Lb,w,rn.choice((2,3,11)),rn.choice((PAVE,(.24,.15,.09),(.20,.22,.23))),dist=dd)
@@ -76,7 +76,7 @@ def cliffhouse(id,k,m,y,w,nf,rn,dd=None,wood=None,dy=4.4):
     if any(not -4.5<rock_at(f,u,y+.05)<1.2 for u in (-w/2,0,w/2)) or min(rock_at(f,u,y+.05) for u in (-w/2,0,w/2))<-4.5 or any(rock_at(f,u,y-dy+.05)>3. for u in (-w/2+.7,w/2-.7)): return no('rock too far back')      # no real rock there to sit in
     bx('foundation',id+'.cut',f,0,1.5,y-1.4,y-.35,w,2.6,on='rock',mat=5,col=STONE,g=id,dist=dd,cliff=(k,m)); dd=P[-1]['dist']; bx('slab',id+'.floor',f,0,dep/2-out,y-.35,y+.05,w,dep,on=[id+'.cut'],mat=2,col=PAVE,g=id,dist=dd,walk=True,cliff=(k,m),strong='steel')
     for e in (-1,1):
-        yb=y-.45-dy; u=e*(w/2-.7); vr=rock_at(f,u,yb+.5); a=f(u,vr-.22); c=f(u,-out+.4); bx('foundation',f'{id}.pad{e}',f,u,vr+.45,yb-.5,yb+.5,.8,1.4,on='rock',mat=0,col=CONC,g=id,dist=dd,cliff=(k,m+u)); add('raker',f'{id}.prop{e}',tuple((p+q_)/2 for p,q_ in zip((a[0],yb,a[1]),(c[0],y-.4,c[1]))),(math.dist((a[0],yb,a[1]),(c[0],y-.4,c[1])),.4,.4),0,on=[f'{id}.pad{e}'],mat=0,col=rn.choice(((.16,.10,.07),(.30,.12,.08),(.25,.25,.25))),g=id,dist=dd,ends3=((a[0],yb,a[1]),(c[0],y-.4,c[1])),pin=[f'{id}.pad{e}',id+'.floor'])
+        yb=y-.45-dy; u=e*(w/2-.7); vr=max(rock_at(f,u+i,yb+.5) for i in (-.4,0,.4)); steep=vr+out<2.; ya=yb+.45 if steep else yb; a=f(u,vr+.2 if steep else vr-.22); c=f(u,-out+.4); bx('foundation',f'{id}.pad{e}',f,u,vr+.45,yb-.5,yb+.5,.8,1.4,on='rock',mat=0,col=CONC,g=id,dist=dd,cliff=(k,m+u)); add('raker',f'{id}.prop{e}',tuple((p+q_)/2 for p,q_ in zip((a[0],ya,a[1]),(c[0],y-.4,c[1]))),(math.dist((a[0],ya,a[1]),(c[0],y-.4,c[1])),.4,.4),0,on=[f'{id}.pad{e}'],mat=0,col=rn.choice(((.16,.10,.07),(.30,.12,.08),(.25,.25,.25))),g=id,dist=dd,ends3=((a[0],ya,a[1]),(c[0],y-.4,c[1])),pin=[f'{id}.pad{e}',id+'.floor'])
     bx('shell',id,f,0,dep/2-out+.2,y+.05,y+h,w-.2,dep-.5,on=[id+'.floor'],mat=1,col=wood or rn.choice(SHED+HOME),em=.65,g=id,dist=dd,strong='timber',seed=rn.randrange(9999)); g=f.by(0,-out+.45); db(g,0,dep/2-.4,y+h,y+h+.16,w+.7,dep+.5,3,rn.choice((TIN,(.24,.12,.08),(.13,.22,.26),(.30,.17,.12))),dist=dd)
     grow(g,w-.4,y+.4,y+h,0,g.yw,dd,rn,1.,1.); mess(g,w,y+.3,y+h,0,dd,rn,'old',False); lamp(*[g(0,-1.4)[0],y+1.6,g(0,-1.4)[1]],(1.,.62,.25),2.2,dd); return True
 def cliffstair(id,k,m,y0,y1,rn,run=5.2,rise=3.2,ys=None):
@@ -84,11 +84,11 @@ def cliffstair(id,k,m,y0,y1,rn,run=5.2,rise=3.2,ys=None):
     y=y0; q=0; dd=None
     while y<y1-.5:
         y2=ys[q] if ys else min(y+rise,y1); sg=1 if q%2 else -1; m2=m+sg*run/2; d=inv(k,m2,y2); f=on_wall(k,m2,d)
-        if shut_in(f,y2) or hit(f,-1.3,1.3,-1.8,-.4,y2-.6,y2+2.4,keeps=False) or any(rock_at(f,u,y2)>.7 for u in (-1.2,0,1.2)) or max(rock_from(*f(u,0),f.yw,y2) or 9. if rock_from(*f(u,0),f.yw,y2) is not None else 9. for u in (-1.12,0,1.12))>.7: return q
-        bx('slab',f'{id}.{q}',f,0,0.,y2-.35,y2,2.5,3.6,on='rock',mat=2,col=STONE,g=f'{id}.{q}',walk=True,cliff=(k,m2),strong='steel'); dd=P[-1]['dist']; rail(f,-1.25,1.25,-1.75,y2,dd,(.36,.09,.06)); n=max(16,round((y2-y)/.19)); g=on_wall(k,m,inv(k,m,(y+y2)/2)-1.)
-        if not q: h=on_wall(k,m-sg*run/2,inv(k,m-sg*run/2,y+.1)-1.); db(h,0,-1.1,y-.3,y+.02,2.8,4.4,2,PAVE,dist=dd)      # the first step begins on the street
-        for s in range(n): t=(s+.5)/n; db(g,-sg*run/2+sg*(run*t),0,y+(y2-y)*t-.12,y+(y2-y)*t+.02,run/n+.05,1.5,3,(.23,.22,.21),dist=dd)
-        for v in (-.8,.8): a,c=g(-sg*run/2,v),g(sg*run/2,v); pipe((a[0],y-.1,a[1]),(c[0],y2-.1,c[1]),.13,(.36,.09,.06)); pipe((a[0],y+1.,a[1]),(c[0],y2+1.,c[1]),.05,(.36,.09,.06))
+        if shut_in(f,y2) or hit(f,-1.3,1.3,-2.6,-.4,y2-.6,y2+2.4,keeps=False) or any(rock_at(f,u,y2)>.7 for u in (-1.2,0,1.2)) or max(rock_from(*f(u,0),f.yw,y2) or 9. if rock_from(*f(u,0),f.yw,y2) is not None else 9. for u in (-1.12,0,1.12))>.7: return q
+        bx('slab',f'{id}.{q}',f,0,-.42,y2-.35,y2,2.5,4.45,on='rock',mat=2,col=STONE,g=f'{id}.{q}',walk=True,cliff=(k,m2),strong='steel'); dd=P[-1]['dist']; rail(f,-1.25,1.25,-2.6,y2,dd,(.36,.09,.06)); n=max(16,round((y2-y)/.19)); lane_=.3 if q%2 else -1.; g=on_wall(k,m,inv(k,m,(y+y2)/2)-1.).by(0,lane_)      # up on the outer lane, on on the inner one, so nobody hits his head at the turn
+        if not q: h=on_wall(k,m-sg*run/2,inv(k,m-sg*run/2,y+.1)-1.); db(h,0,-1.1,y-.3,y+.02,2.8,5.6,2,PAVE,dist=dd)      # the first step begins on the street
+        for s in range(n): t=(s+.5)/n; db(g,-sg*run/2+sg*(run*t),0,y+(y2-y)*t-.12,y+(y2-y)*t+.02,run/n+.05,1.2,3,(.23,.22,.21),dist=dd)
+        for v in (-.6,.6): a,c=g(-sg*run/2,v),g(sg*run/2,v); pipe((a[0],y-.1,a[1]),(c[0],y2-.1,c[1]),.13,(.36,.09,.06)); pipe((a[0],y+1.,a[1]),(c[0],y2+1.,c[1]),.05,(.36,.09,.06))
         if q%3==0: db(f,0,-.3,y2+2.5,y2+2.6,3.,3.4,3,(.42,.10,.07),dist=dd); lamp(*[f(0,-.8)[0],y2+2.2,f(0,-.8)[1]],i=2.6,d=dd); lantern(*[f(1.1,-1.6)[0],y2+2.2,f(1.1,-1.6)[1]],.22,i=1.2,d=dd)
         y=y2; q+=1
     return q
@@ -221,7 +221,7 @@ def weigh(start):
     print(f'weight of what is hung on or stood on my buildings: {W.sum()/1000:.0f} MN on {(W>0).sum()} pieces')
 import collections, bisect
 from ground import height
-if part('places'): _A.clear(); seven_doors(); _A.clear(); water_main(); _A.clear(); ways(); _A.clear()      # upper_l.py draws them; they come before the bare cliff is filled
+if part('places'): _A.clear(); seven_doors(); _A.clear(); water_main(); _A.clear(); ways(); _A.clear(); cells(); floor40()      # upper_l.py draws them; they come before the bare cliff is filled
 if part('dense'):
     _A.clear(); _r=random.Random('dense'); cliffs(_r); shelves(_r); _A.clear(); _T=bare_tops(); print('bare roofs',len(_T))
     for f_,L_,W_,y_,q_ in _T: roofscape(f_,L_,W_,y_,q_['dist'],random.Random(q_['id']),rich=q_['id'].startswith(('u.rich','u.villa','u.new')))

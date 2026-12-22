@@ -2,11 +2,12 @@
 _A.clear()
 def lean(name,k,j,s0,s1,rn,hmax,dep=11.5,off=4.6):
     """a run of tall narrow houses that stand on the shelf and lean their backs on the cliff: each its own height and its own colour, some with a door on the roof to the street above"""
+    # 3.2 m beside each wall stair stay free, here and in terrace(): its own small rooms hang out there, and are built after these houses
     lo=TOPS[k][j-1]; hi=TOPS[k][j]; s=s0; q=0
     while s<s1-6:
         w=min(rn.choice((8.,9.5,11.,13.,15.)),s1-s); m=s+w/2; d0=max(front(k,m,lo+1),edge(k,m,j-1)+off); f=on_wall(k,m,d0); dp=min(dep,back(k,m,j-1)-d0-.4); fh=rn.choice((2.9,3.,3.2)); nf=int(min(hmax,rn.choice((.35,.5,.62,.75,.9,1.04))*(hi-lo),dp*4.6 if w<12 else dp*5.,w*4.4)/fh); top=lo+nf*fh+.5
         blocked=any(k_==k and abs(s_-m)<w/2+w_ and y0<top and y1>lo for k_,s_,w_,y0,y1 in STRIP)
-        while nf>1 and not blocked and (taken(*f(0,dp/2),w/2-1.6,lo+1,top) or stairhit(f,w,dp,lo+.4,top+1.5,0,dp/2,.1) or hit(f,-w/2,w/2,.1,dp,lo+.4,top+1.5)): nf-=2; top=lo+nf*fh+.5
+        while nf>1 and not blocked and (taken(*f(0,dp/2),w/2-1.6,lo+1,top) or stairhit(f,w+6.4,dp,lo+.4,top+1.5,0,dp/2,.1) or hit(f,-w/2,w/2,.1,dp,lo+.4,top+1.5)): nf-=2; top=lo+nf*fh+.5
         if nf>1 and dp>5 and not blocked:
             id=f'{name}l{q}'; house(id,f,w-.2,dp,lo,nf,fh=fh,rn=random.Random(id),kind=rn.choice(('old','old','new')),strong='mega' if nf*fh>45 else 'rc',lit=rn.uniform(.35,.55),top='pitch' if nf<7 and rn.random()<.4 else 'roof'); MINE.append((*f(0,dp/2),w/2,lo,top))
             if hi-9<top<hi-.5: db(f,0,dp+1.5,hi-.6,hi,2.6,5.,2,PAVE)                            # the plank from its roof to the next street
@@ -20,7 +21,7 @@ def terrace(name,k,j,s0,s1,lv,rn):
         if rn.random()<.45: stop=rn.choice([q for q in range(max(1,n-3),n+1)])
         m=stop
         while m>0 and L<6.3 and lv[m]-lo>L*4.4: m-=1      # a bay four metres wide does not stand fifty metres tall by itself
-        while m>0 and (taken(*f(0,5.),L/2-1.6,lo+1,lv[m]) or hit(f,-L/2,L/2,.1,dep(lo)-.6,lo+.4,lv[m]+1.)): m-=1
+        while m>0 and (stairhit(f,L+6.4,dep(lo),lo+.4,lv[m]+1.,0,dep(lo)/2,.1) or taken(*f(0,5.),L/2-1.6,lo+1,lv[m]) or hit(f,-L/2,L/2,.1,dep(lo)-.6,lo+.4,lv[m]+1.)): m-=1
         if m<1 or back(k,s,j-1)-d0<6. or shut_in(f,lv[1],L) or any(deep_in(f(0,4.6)[0],y_,f(0,4.6)[1],2.) for y_ in lv[1:m+1]): continue
         last=[bx('foundation',f'{name}.foot{i}',f,0,dep(lo)/2,lo-4.,lo+.1,L,dep(lo),on='rock',col=CONC,g=name)]; dd=P[-1]['dist']
         for q in range(m):
@@ -40,7 +41,7 @@ def wall_tree(f,y,rn,s=1.):
     """a banyan in the cliff: crown out over the street, roots down the stone"""
     x,z=f(0,-1.8*s); pipe((*f(0,.4)[:1],y-1,f(0,.4)[1]),(x,y+1.2,z),.3*s,(.16,.13,.10)); [ball(x+rn.uniform(-1.6,1.6)*s,y+1.8+rn.uniform(-.6,1.2)*s,z+rn.uniform(-1.6,1.6)*s,(rn.uniform(1.3,2.4)*s,rn.uniform(.9,1.6)*s,rn.uniform(1.3,2.4)*s),(.045,.095,.032),0,6) for _ in range(4)]
     for _ in range(5): u=rn.uniform(-1.6,1.6)*s; a,c=f(u*.3,-.1),f(u,-.12); pipe((a[0],y-.4,a[1]),(c[0],y-rn.uniform(4,10)*s,c[1]),.07*s,(.20,.17,.13))
-# arcades that fell in the collapse test. Houses that stand on the shelf take their place
+# The hanging arcades are gone, all of them: their walls hung on the rock and tore off it wherever they were tried (23 places; the last were u.W3d4 and u.E4f4). Terraces and houses that stand on the shelf take their place
 FELL_ONCE=set('u.W5i0 u.W5i1 u.W3a0 u.W4h1 u.W3b2 u.W3b0 u.W5j1 u.W3d0 u.W5k0 u.W3d1 u.W5j3 u.E3c2 u.E3c0 u.E3a0 u.E4g4 u.E3b0 u.E3c1 u.E3c4 u.E4f1 u.E4f2 u.E4g3 u.W5j0 u.E3a2'.split())
 def wallrun(k,j,z0,z1,seed,weights=(.40,.18,.32,.10),frac=(1.,1.,.8,.62),skip=()):
     rn=random.Random(seed); s0,s1=sorted((at_z(k,z0),at_z(k,z1))); s=s0; q=0; lo,hi=TOPS[k][j-1],TOPS[k][j]
@@ -51,8 +52,7 @@ def wallrun(k,j,z0,z1,seed,weights=(.40,.18,.32,.10),frac=(1.,1.,.8,.62),skip=()
         elif r<weights[0]+weights[1]:
             f_=rn.choice(frac); lv=[lo]; [lv.append(lv[-1]+g) for g in gaps(rn,hi-lo)]; n=len(lv)-1; keepn=max(2,round(n*f_)); lv=lv[:keepn+1]
             by,kd=rn.choice((5.9,6.5,7.1)),rn.choice(('old','old','new'))
-            if nm in FELL_ONCE: (terrace if sum(map(ord,nm))%3 else lean)(nm,k,j,a,c,*((lv,random.Random(nm)) if sum(map(ord,nm))%3 else (random.Random(nm),64.))); q+=1; s+=L+rn.uniform(.4,3.); continue
-            climb(nm,k,j,a,c,lv,open=r>weights[0] and not narrow,seed=nm,top=lv[-1] if keepn<n else None,ledge=5. if not narrow else 3.6,bay=by,kind=kd)
+            if True: (terrace if sum(map(ord,nm))%3 else lean)(nm,k,j,a,c,*((lv,random.Random(nm)) if sum(map(ord,nm))%3 else (random.Random(nm),64.))); q+=1; s+=L+rn.uniform(.4,3.); continue
         elif r<weights[0]+weights[1]+weights[2]: lean(nm,k,j,a,c,rn,64.)
         else: bare(k,j,a,c,rn)
         s+=L+rn.uniform(.4,3.); q+=1
@@ -66,7 +66,7 @@ if part('west'):
     wallrun('W',5,-246,-160,'i',(.3,.1,.45,.15),(1.,.7,.5)); wallrun('W',5,-120,40,'j',(.35,.15,.35,.15),(1.,.7,.5)); wallrun('W',5,40,246,'k')
 if part('east'):
     wallrun('E',3,-246,-116,'a'); wallrun('E',3,-46,70,'b'); wallrun('E',3,70,246,'c')
-    wallrun('E',4,-246,-216,'d'); wallrun('E',4,-206,-116,'e'); wallrun('E',4,-90,60,'f',frac=(1.,.85,.7)); wallrun('E',4,60,246,'g')
+    wallrun('E',4,-246,-216,'d'); wallrun('E',4,-206,-116,'e'); wallrun('E',4,-94,60,'f',frac=(1.,.85,.7),skip=[(1101.,1122.)]); wallrun('E',4,60,246,'g')
     wallrun('E',5,-90,40,'h',(.35,.15,.35,.15),(1.,.7,.5)); wallrun('E',5,40,246,'i')
 def shelfrow(k,j,z0,z1,seed,off,rows,h,street=1.,dens=.86,d=(8,12),w=(7.5,14),gapb=13.,kind='old'):
     """free-standing houses on a shelf, in rows, clear of the homes that lean on the next cliff"""

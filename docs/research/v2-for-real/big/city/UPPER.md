@@ -25,13 +25,9 @@ everywhere.
 
 ### What the repaired tester says
 
-**This state has not been run yet.** All earlier numbers are taken back: their
-runner did not ask for pins that hold like clamps. The join of the state before
-this one (d479c9e3, no wind) had 642 of my blocks falling, from 23 causes; most
-in two houses that hung on the cliff, `u.W3d4` and `u.E4f4`. The second is still
-here and still wrong.
-
-Normal load, a crowd on every floor, full wind on every building
+City state 182a633e. Tester `core.py` 53f87c9b, the last two rows 3168421b.
+Storm at 1, streets full only. Normal load, a crowd on every floor, full wind on
+every building
 (`tools/city/wind.py`), blocks as drawn, on the skeleton of that hour. Each
 group is a run of its own with what it stands on, without the under city. "-" is
 not run, or no result. **Bad pins** hold like clamps, so the run is too kind: a
@@ -39,34 +35,47 @@ row with any is no verdict, whatever it says under Fell.
 
 | Group                         | Blocks | Fell | Bad pins |
 |-------------------------------|-------:|-----:|---------:|
-| Hanging Village, 68 houses    |      - |    - |        - |
-| The great arch alone          |      - |    - |        - |
-| Gold Street                   |      - |    - |        - |
-| The Carp and its ledges       |      - |    - |        - |
-| Beach roof                    |      - |    - |        - |
-| Last Stair, engines, sheds    |      - |    - |        - |
-| Four Towers, gaps, gallery    |      - |    - |        - |
-| Kite Roofs                    |      - |    - |        - |
-| Cloud Gardens                 |      - |    - |        - |
-| Moving streets                |      - |    - |        - |
-| New Tower on the Drum         |      - |    - |        - |
-| White Wards on the Gauge      |      - |    - |        - |
-| Goodnight Bridge on the arch  |      - |    - |        - |
-| Cliff homes                   |      - |    - |        - |
-| Upper walls                   |      - |    - |        - |
-| Seven doors, tank, halls      |      - |    - |        - |
-| Street slabs                  |      - |    - |        - |
-| Walks from roof to roof       |      - |    - |        - |
-| New ways for walkers          |      - |    - |        - |
+| Hanging Village, 67 houses    |   1132 |    1 |        0 |
+| The great arch alone          |   2784 |    0 |        0 |
+| Gold Street                   |    444 |    0 |        0 |
+| The Carp and its ledges       |    515 |    0 |        0 |
+| Beach roof                    |    543 |    0 |        0 |
+| Last Stair, engines, sheds    |   1702 |    0 |        0 |
+| Four Towers, gaps, gallery    |   2300 |    0 |        0 |
+| Kite Roofs                    |    464 |    0 |        0 |
+| Cloud Gardens                 |   1008 |    8 |        0 |
+| Moving streets                |    353 |    5 |        0 |
+| New Tower on the Drum         |  14314 |    0 |        0 |
+| White Wards on the Gauge      |   4264 |    4 |        0 |
+| Goodnight Bridge on the arch  |   3191 | 3174 |        0 |
+| Cliff homes, west             |   3328 |    7 |        0 |
+| Cliff homes, east             |   3190 |    0 |        0 |
+| Upper walls                   |   3124 |  117 |        0 |
+| Seven doors, tank, halls      |    265 |    0 |        0 |
+| Street slabs                  |    204 |    0 |        0 |
+| Walks from roof to roof       |   5852 |    8 |        0 |
+| New ways for walkers          |   2910 |    7 |        1 |
+
+What falls, and why:
+
+- **The bridge:** the arch's feet reach 101% with the homes on it. The bridges
+  helper's stronger feet are not in this state yet.
+- **The walls:** `u.W3d0`, one bay 62 m tall beside a low neighbour.
+- **Cliff homes, village:** landings and planks near a cliff's top had only
+  0.4 m of true rock to hold on to.
+- **Gardens and moving streets:** the cloud bridge hung on a thin floor edge,
+  and the pier of the bridge's steps is too slim.
+- **White Wards:** pieces of the Gauge itself.
+- **Not counted yet:** New Tower, White Wards, moving streets and the first rich
+  tower are round or bent. Until 3168421b the tester read such corners too
+  strong.
+- **Homes on the arch** count as always full in this table.
 
 - **Houses count with 1/1.8 (concrete, brick) or 1/1.6 (timber) of their
   strength** until their open fronts have drawn frames.
 - **A zero is a zero for this load only.** The table does not cover fire, blast,
   or loads one by one. Small blocks are used to find mistakes in the drawing,
   not as a verdict.
-- **The Carp's ties to the cliff tear at the first loads,** up to 5 times their
-  strength, because its walls settle and hang on the rock. They are extra: with
-  every tie cut it still stands, 0 of 503 at 1.3 times the wind.
 - **Light roofs** are a sum apart; see the top of this page.
 
 ### Homes
@@ -74,14 +83,14 @@ row with any is no verdict, whatever it says under Fell.
 | District               |houses | homes |
 |------------------------|------:|-------:|
 | Hanging Village        |    67 |     67 |
-| Cliff homes            |   556 |    556 |
+| Cliff homes            |   596 |    596 |
 | Seven doors            |     7 |      7 |
 | Goodnight Bridge       |    46 |     83 |
-| Gold Street            |    36 |    168 |
+| Gold Street            |    35 |    186 |
 | Four Towers and gaps   |    30 |   1554 |
 | Kite Roofs             |    28 |    174 |
-| Upper walls, west      |    81 |   1017 |
-| Upper walls, east      |   100 |    710 |
+| Upper walls, west      |    76 |    870 |
+| Upper walls, east      |    86 |    709 |
 | Last Stair             |     9 |    327 |
 | White Wards            |     7 |      7 |
 | Cloud Gardens, villas  |     8 |      8 |
@@ -89,14 +98,14 @@ row with any is no verdict, whatever it says under Fell.
 | Moving streets         |    48 |     62 |
 | The Carp               |    12 |     12 |
 
-Together about 9078. A free-standing house of up to two floors is one home; in
+Together about 8988. A free-standing house of up to two floors is one home; in
 bigger buildings one home for every 45 m2 of floor (`tools/upper/homes.py`).
 Homes past the edge of the cube, beyond 243 m, are only drawn. Nobody can get
 there, and they are in no count and no test.
 
 ### What to do next
 
-1. The village has 68 houses; the story says 88. No free rock of the right kind
+1. The village has 67 houses; the story says 88. No free rock of the right kind
    is left there.
 2. The shelf at +205 in the east lies outside the cube nearly everywhere, so no
    way leads there. The stairs helper draws the ways into the Cloud Gardens.

@@ -21,11 +21,9 @@ if not filecmp.cmp(_ROOT+'/city/look', B+'look', False): shutil.copy(_ROOT+'/cit
 
 # signs say real words and puddles have ragged edges: look.c and shot.py from the city folder, then the under city's own change to both, never one without the other
 shutil.copy(A+'look.c',B+'look.c'); shutil.copy(A+'shot.py',B+'shot.py')
-_t=open(H+'/under/patch_ts.py').read(); _m='# signs say real words'; assert _t.count(_m)==1
-_t=_t.replace("['市','燈','夜市','晚安','樓梯街','河底湯','即將開幕'","['茶','麵','夜市','酒家','涼茶鋪','河底湯','即將開幕'"); assert '涼茶鋪' in _t      # up here 晚安 and Stair Street do not hang on every shop: tea, noodles, night market, restaurant, herb tea. Plain shop words, for the names writer to check
 _c=os.getcwd(); os.chdir(B)
 if "WORDS='" in open(B+'shot.py').read(): print('look.c and shot.py bring their own words')      # the city's own list of shop words, since 22 December
-else: exec(_t[_t.index(_m):],{}); print('look.c and shot.py know the real words')
+else: raise SystemExit('shot.py has no words of its own any more: signs would be blank')
 os.chdir(_c)
 t=open(B+'look.c').read(); a="b=mul(b,1-.35f*wet);}"; assert t.count(a)==1      # up in the sun and the wind a floor dries: above +70 the paving is dull, and wet only where somebody spilled something
 open(B+'look.c','w').write(t.replace(a,"if(p.y>70)wet*=.05f; "+a).replace("m!=6)wet=.15f;","m!=6)wet=p.y>70?0.f:.15f;"))

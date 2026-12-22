@@ -58,7 +58,50 @@ def water_main():
     for a in range(4): db(f,0,0,top+12.3+a*.5,top+12.8+a*.5,8.8-a*2.1,8.8-a*2.1,3,rust,dist=19)
     c0=f(0,-4.4); m1=min(np.arange(*sorted((sE(60),sE(-230))),1.),key=lambda t:math.dist(B[k].at(t,edge(k,t,4)),(f.x,f.z))); q0=pts[-1]
     for t in np.linspace(m,m1,max(2,int(abs(m1-m)/6.)))[1:]: q1=(lambda p:(p[0],ys[-1],p[1]))(B[k].at(t,inv(k,t,ys[-1])-1.15)); pipe(q0,q1,.8,rust,3); q0=q1      # along under the lip of the shelf to the tank
-    pipe(q0,(q0[0],top+1.4,q0[2]),.8,rust,3); pipe((q0[0],top+1.4,q0[2]),(c0[0],top+1.4,c0[1]),.8,rust,3); pipe((c0[0],top+1.4,c0[1]),(c0[0],top+7.4,c0[1]),.8,rust,3); print('water tank at',f.x,f.z,'on',top); MINE.append((f.x,f.z,7,top,top+15)); note('water tank',f,top); WALK.append((*[f(0,-5.9)[0],top,f(0,-5.9)[1]],3.,.6,f.yw,19,g+'.foot')); note('water main, lowest grille',f0[0],f0[1]) if f0 else None; print('water main: grilles',n,'clear on',c,'of 11 heights')
+    pipe(q0,(q0[0],top+1.4,q0[2]),.8,rust,3); pipe((q0[0],top+1.4,q0[2]),(c0[0],top+1.4,c0[1]),.8,rust,3); pipe((c0[0],top+1.4,c0[1]),(c0[0],top+7.4,c0[1]),.8,rust,3); print('water tank at',f.x,f.z,'on',top)
+    up=[(lambda p:(p[0],yy,p[1]))(B[k].at(m1,inv(k,m1,yy)-1.15)) for yy in np.arange(top+15.,TOPS[k][5]+.1,3.)]+[(lambda p:(p[0],TOPS[k][5]+.6,p[1]))(B[k].at(m1,edge(k,m1,5)+9.))]      # the feed: down the last cliff from the lake above the rim, which nobody sees
+    for a,b in zip(up,up[1:]): pipe(a,b,.8,rust,3)
+    pipe(up[0],(f.x,up[0][1],f.z),.8,rust,3); pipe((f.x,up[0][1],f.z),(f.x,top+12.2,f.z),.8,rust,3); MINE.append((f.x,f.z,7,top,top+15)); note('water tank',f,top); WALK.append((*[f(0,-5.9)[0],top,f(0,-5.9)[1]],3.,.6,f.yw,19,g+'.foot')); note('water main, lowest grille',f0[0],f0[1]) if f0 else None; print('water main: grilles',n,'clear on',c,'of 11 heights')
+# ---- rooms one can stand in, cut out of a solid block. Only the drawing is cut: the tester still sees the whole block
+def cave(id,cuts):
+    """cuts: (u0,u1,v0,v1,y0,y1) in the block's own directions, u along its first side, v along its third, from its middle; y is the real height"""
+    if id not in IX: print('CAVE: no',id); return False
+    q=P[IX[id]]; (x,y,z),(L,H,D)=q['c'],q['size']; B_=[(-L/2,L/2,-D/2,D/2,y-H/2,y+H/2)]
+    for c in cuts:
+        out=[]
+        for b in B_:
+            k=[max(b[0],c[0]),min(b[1],c[1]),max(b[2],c[2]),min(b[3],c[3]),max(b[4],c[4]),min(b[5],c[5])]
+            if k[1]-k[0]<.01 or k[3]-k[2]<.01 or k[5]-k[4]<.01: out.append(b); continue
+            out+=[t for t in ((*b[:4],b[4],k[4]),(*b[:4],k[5],b[5]),(b[0],k[0],b[2],b[3],k[4],k[5]),(k[1],b[1],b[2],b[3],k[4],k[5]),(k[0],k[1],b[2],k[2],k[4],k[5]),(k[0],k[1],k[3],b[3],k[4],k[5])) if t[1]-t[0]>.01 and t[3]-t[2]>.01 and t[5]-t[4]>.01]
+        B_=out
+    f=F(x,z,q['yaw']); q['draw']=[((*f((b[0]+b[1])/2,(b[2]+b[3])/2)[:1],(b[4]+b[5])/2,f((b[0]+b[1])/2,(b[2]+b[3])/2)[1]),(b[1]-b[0],b[5]-b[4],b[3]-b[2]),0.) for b in B_]; return True
+def cells():
+    """M17: in the lowest tier of the first garden, through the second arch: a guard room, 13 x 3.4 m, and three cells behind it, each 3.4 x 3.6 m with a barred door of 1.2 m. All 3 m high"""
+    id='u.gardenA.body0'
+    if id not in IX: return
+    q=P[IX[id]]; f=F(q['c'][0],q['c'][2],q['yaw']); dd=q['dist']; y=q['c'][1]-q['size'][1]/2; v0=-q['size'][2]/2; h=3.; us=(-7.4,-3.3,.8)
+    ok=cave(id,[(-4.1,-2.5,v0,v0+.6,y,y+2.3),(-9.8,3.2,v0+.6,v0+4.,y,y+h)]+[c for u in us for c in ((u-.6,u+.6,v0+4.,v0+4.4,y,y+2.2),(u-1.7,u+1.7,v0+4.4,v0+8.,y,y+h))])
+    if not ok: return
+    WALK.append((*[f(-3.3,v0+2.3)[0],y,f(-3.3,v0+2.3)[1]],6.2,1.4,f.yw,dd,'u.cells.guard')); lamp(*[f(-3.3,v0+2.2)[0],y+2.6,f(-3.3,v0+2.2)[1]],(.75,.88,1.),3.4,dd); lamp(*[f(-3.3,v0-1.2)[0],y+2.9,f(-3.3,v0-1.2)[1]],(.75,.88,1.),2.4,dd)
+    for i,u in enumerate(us):
+        WALK.append((*[f(u,v0+6.2)[0],y,f(u,v0+6.2)[1]],1.4,1.5,f.yw,dd,f'u.cells.cell{i}')); lamp(*[f(u,v0+6.6)[0],y+2.7,f(u,v0+6.6)[1]],(.70,.85,1.),1.6,dd)
+        db(f,u+1.25,v0+6.6,y+.35,y+.5,.8,2.,11,WOOD,dist=dd); db(f,u-1.25,v0+7.6,y,y+.45,.5,.5,0,(.6,.6,.58),dist=dd)      # a plank bed and a bucket
+        o=1.2 if i==1 else .6                              # the middle door stands open
+        for t in np.arange(-.55,.6,.157): (db(f,u+t,v0+4.2,y,y+2.2,.05,.05,3,(.10,.10,.11),dist=dd) if i!=1 else db(f,u-.62,v0+4.4+t+.6,y,y+2.2,.05,.05,3,(.10,.10,.11),dist=dd))
+    note('cells, way in',f.by(-3.3,v0-1.),y)
+def floor40():
+    """M18: floor 40 of the New Tower behind the one lit window: a room 5 x 8.4 m, 3.4 m high, and a corridor 1.3 m wide from the gallery round the open middle"""
+    g='u.new'; i=21; N=32; q_=P[IX['u.new.9.21']] if 'u.new.9.21' in IX else None
+    if q_ is None: return
+    tx,tz=TOWER['drum'][:2]; f=F(q_['c'][0],q_['c'][2],q_['yaw']); dd=q_['dist']; R=34.5; y=q_['c'][1]-q_['size'][1]/2+7.6; h=3.4; sg=1. if math.hypot(f(0,1)[0]-tx,f(0,1)[1]-tz)>R else -1.
+    V_=lambda a,b:tuple(sorted((sg*(a-R),sg*(b-R))))
+    cave('u.new.9.21',[(-2.5,2.5,*V_(36.,44.5),y,y+h),(-.65,.65,*V_(23.9,36.),y,y+2.5)])
+    for n_ in ('u.new.9.20','u.new.9.22'):                  # the slices run into each other towards the middle: a strip off each neighbour's corner, where the corridor begins
+        n=P[IX[n_]]; w=F(n['c'][0],n['c'][2],n['yaw']); p=f(0,sg*(25.-R)); e=1. if math.dist(p,w(1,sg*(25.-R)))<math.dist(p,w(-1,sg*(25.-R))) else -1.; cave(n_,[(*sorted((e*3.85,e*4.6)),*V_(23.9,26.4),y,y+2.5)])
+    for k in range(-1,2):                                   # the gallery at this floor, with a rail towards the open middle
+        a=2*math.pi*(i+k+.5)/N; c=(tx+23.*math.cos(a),y-.175,tz+23.*math.sin(a)); yw=90-math.degrees(a); w_=2*24.*math.tan(math.pi/N); dress(c,(w_,.35,2.),yw,2,PAVE,dist=dd); WALK.append((c[0],y,c[2],w_/2,.9,yw,dd,f'u.floor40.gallery{k+1}')); r=F(tx+22.1*math.cos(a),tz+22.1*math.sin(a),yw); rail(r,-w_/2,w_/2,0,y,dd,(.45,.33,.08))
+    WALK.append((*[f(0,sg*5.7)[0],y,f(0,sg*5.7)[1]],2.2,3.9,f.yw,dd,'u.floor40.room')); lamp(*[f(0,sg*6.)[0],y+2.8,f(0,sg*6.)[1]],(1.,.76,.42),4.,dd); lamp(*[f(0,-sg*4.)[0],y+2.2,f(0,-sg*4.)[1]],(1.,.76,.42),1.2,dd)
+    note('floor 40, where the corridor begins',f.by(0,sg*(23.4-R)),y)
 # ---- on foot from anywhere to anywhere: the short links that were missing
 def _edge(q,n=.4):
     L,_,D=q['size']; f=F(q['c'][0],q['c'][2],q['yaw']); us=np.linspace(-L/2,L/2,max(2,int(L/n)+1)); vs=np.linspace(-D/2,D/2,max(2,int(D/n)+1)); return [f(u,v) for u in us for v in (-D/2,D/2)]+[f(u,v) for v in vs for u in (-L/2,L/2)]
@@ -110,9 +153,10 @@ def ways():
 def ways_late():
     """the same, on to the landings of the wall stairs: those are only built in the skeleton's last step"""
     sl=lambda pre,y0,y1:[q for q in P if q['kind']=='slab' and not q.get('ends3') and any(q['id'].startswith(p) for p in pre) and y0<=_top(q)<=y1]
-    link('gold',sl(('u.gold',),74.,76.),sl(('rise.Wgorge3.0.3.st_l5',),75.5,77.5),2.4)
+    print('way gold: a passage through',GOLDPASS) if GOLDPASS else print('WAY gold: no passage')
     link('carp2',sl(('u.carp.0.4.street',),64.5,67.5),sl(('rise.Wbowl3.0.3.st_l3',),64.5,67.5),2.2)
     link('w5',sl(('u.W5j0.1.0.street',),167.5,169.5),sl(('u.laststair.f1.0',),168.,170.),2.4)
+    link('engine',sl(('u.engine row12','u.engine row13'),199.,201.),sl(('u.laststair.f4.land',),202.,204.),2.4)      # from the highest street up to the last house's fourth storey, and by its own stair to the roof
     link('beach',sl(('u.beach.ledge',),111.5,113.5),sl(('rise.Wgorge4.0.2.st_l1',),114.5,117.),1.8)
 if part('places'):
     _fin_l=K.finish

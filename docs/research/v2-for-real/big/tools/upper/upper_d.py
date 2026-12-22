@@ -13,8 +13,8 @@ def vplanks(k,y,a,c):
     """a steel plate with planks on it along the cliff from a to c, bolted to the rock, as far out as the verandas"""
     n=max(1,round((c-a)/2.5))
     for i in range(n):
-        m=a+(c-a)*(i+.5)/n; L_=(c-a)/n+.1; f=on_wall(k,m,inv(k,m,y)); r_=max(rock_at(f,u_,y) for u_ in (-L_/2,0,L_/2)); r_=min(max(r_,0.),2.2); id=f'u.vplank{int(y)}.{int(a)}.{i}'
-        bx('slab',id,f,0,(r_+1.4-2.75)/2,y-.24,y,L_,r_+1.4+2.75,on='rock',strong='steel',mat=11,col=(.20,.13,.08),g=id,dist=18,walk=True,cliff=(k,m)); db(f,0,-1.6,y-1.1,y-.2,.16,1.8,0,(.12,.08,.05),dist=18); pipe((*f(-L_/2,-2.6)[:1],y+1.05,f(-L_/2,-2.6)[1]),(*f(L_/2,-2.6)[:1],y+1.05,f(L_/2,-2.6)[1]),.03,(.4,.3,.12))
+        m=a+(c-a)*(i+.5)/n; L_=(c-a)/n+.1; f=on_wall(k,m,inv(k,m,y)); r_=max(rock_at(f,u_,y) for u_ in (-L_/2,0,L_/2)); r_=min(max(r_,0.),4.); th=.24 if L_>1.2 else .4; id=f'u.vplank{int(y)}.{int(a)}.{i}'
+        bx('slab',id,f,0,(r_+1.4-2.75)/2,y-th,y,L_,r_+1.4+2.75,on='rock',strong='steel',mat=11,col=(.20,.13,.08),g=id,dist=18,walk=True,cliff=(k,m)); db(f,0,-1.6,y-1.1,y-.2,.16,1.8,0,(.12,.08,.05),dist=18); pipe((*f(-L_/2,-2.6)[:1],y+1.05,f(-L_/2,-2.6)[1]),(*f(L_/2,-2.6)[:1],y+1.05,f(L_/2,-2.6)[1]),.03,(.4,.3,.12))
 def village(count=88):
     global VROWS
     k='W'; b=B[k]; rn=random.Random('village'); s0,s1=sW(-122)+3,sW(-42)-10; rows=tuple(round(83.4+6.25*q,2) for q in range(11)); made=0; spots=[]
@@ -102,7 +102,7 @@ def last_stair():
         bx('shell',body,f,bu,0,y0,y+H-.4,bw_,33.2,on=under,mat=11,col=wood,em=.95,g=g,dist=dd,strong='mega' if l<4 else 'steel'); bx('slab',f'{g}.f{l}.body',f,bu,0,y+H-.4,y+H,bw_,33.2,on=[body],mat=2,col=PAVE,g=g,dist=dd,walk=True)
         # the open bay in front of the hall holds the great stair: two lanes side by side, up one and back the other, with a landing over the whole bay at each turn
         up=1 if l%2==0 else -1; Y1=y+H; mid=11.8; (a0,a1),(b0,b1)=((8.,mid),(mid,16.+t/2)) if up>0 else ((mid,16.+t/2),(8.,mid)); lane=lambda l:10.05 if l%2==0 else 13.55; TL=12.5
-        for j,v in enumerate(U): bx('column',C(j),f,16.,v,y0,Y1-.4,t,t,on=[f'{g}.c{l-1}.{j}' if l else f'{g}.leg4.{j}'],col=post,g=g,dist=dd,strong='steel')
+        for j,v in enumerate(U): bx('column',C(j),f,16.,v,y0,Y1 if up<0 and j==1 else Y1-.4,t,t,on=[f'{g}.c{l-1}.{j}' if l else f'{g}.leg4.{j}'],col=post,g=g,dist=dd,strong='steel')
         for j,v in enumerate(U):                         # beams across the bay. The one over the arriving flight's last steps would hit your head, so it stops at the edge beam
             if v*up==8.: u0,u1=(b0,16.-t/2) if up>0 else (8.,mid); bx('beam',f'{g}.bu{l}.{j}',f,(u0+u1)/2,v,Y1-1.3,Y1-.4,u1-u0+.04,.8,on=[f'{g}.be{l}',C(j) if up>0 else body],col=post,g=g,dist=dd,strong='steel')
             else: bx('beam',f'{g}.bu{l}.{j}',f,(8.+16.-t/2)/2,v,Y1-1.3,Y1-.4,8.-t/2+.04,.8,on=[body,C(j)],col=post,g=g,dist=dd,strong='steel')
