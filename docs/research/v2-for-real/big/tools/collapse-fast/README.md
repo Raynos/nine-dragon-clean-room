@@ -356,5 +356,6 @@ takes the rest as firm. It does not know that a rock edge can break away.
 `python cliffs.py ALL_FOLDER [OUT.json] [storm=RUN]` lists every foot on rock
 with a part over air, and every foot too near an edge for its load. It needs no
 tester: 360 MB, one to three minutes for a whole city. It finds the west feet of
-the high bridges as they were in 37b419c1, a third over air. How near is too
-near rests on a guess of 35 kPa for the rock; the head of the file says how.
+the high bridges as they were in 37b419c1, a third over air. Too near is a foot
+whose slice of rock would need to hold together with more than 0.5 MPa. That
+figure is taken for sound granite, not measured; the head of the file says how.
