@@ -6,6 +6,7 @@
 import '../../src/talk/caption.css';
 import * as THREE from 'three/webgpu';
 import { listenToPage, wantsSilence, AudioEngine } from '../../src/audio/engine';
+import { EASE } from '../../src/combat/ease';
 import { Input } from '../../src/core/input';
 import { apart } from '../../src/life/shelf';
 import { M } from '../../src/metrics';
@@ -41,9 +42,11 @@ import type { Cue, Drift, Game, PlayedGame, Playing } from './types';
 const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!, canvas = $('gl') as HTMLCanvasElement, wait = $('wait'), black = $('black');
 const coarse = matchMedia('(pointer: coarse)').matches, dark = (on: boolean): void => { black.classList.toggle('on', on); };
 /** On a phone the picture is burnt out for now (22 December): it says so before anything is loaded, and whoever wants to goes on. Take it out when the light is right there */
-const warned = (): Promise<void> => new Promise((go) => {
+const ANYWAY = 'nine-dragon anyway', warned = (): Promise<void> => new Promise((go) => {
+  // (asked once a visit, and not again at every mission)
+  try { if (sessionStorage.getItem(ANYWAY)) { go(); return; } } catch { /* then he is asked */ }
   const at = document.createElement('div'), on = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Play anyway' }); at.id = 'phone';
-  at.append(Object.assign(document.createElement('p'), { textContent: 'Not ready for phones yet. Please play on a computer.' }), on); on.addEventListener('click', () => { at.remove(); go(); }); document.body.append(at);
+  at.append(Object.assign(document.createElement('p'), { textContent: 'Not ready for phones yet. Please play on a computer.' }), on); on.addEventListener('click', () => { try { sessionStorage.setItem(ANYWAY, 'yes'); } catch { /* then he is asked again */ } at.remove(); go(); }); document.body.append(at);
 });
 /** how far it has come: index.html watches it, and opens the page once more when nothing moves for 20 s */
 const step = (name: string): void => { document.documentElement.dataset.step = name; };
@@ -71,10 +74,12 @@ async function boot(): Promise<void> {
     sound(id: string, at?: { x: number; y: number; z: number }) { said.push({ sound: id, beat: run.beat.id }); if (id.startsWith(`${mission.id}/`)) void voices?.say(id); else one.sound(id, at); }, // (a film's own words are said by whoever says the talks)
     talk(name: string): Playing { let over = false; words.talk(name, () => { over = true; }); return { hands: 'none', tick: () => (over ? 'done' : 'on'), /* (a beat that ends before its words: they go with it) */ stop() { if (!over) words.close(); } }; },
   };
+  /** every fight of this page, as hard as he has it: also the next place's, made while he plays this one */
+  const fights: PlayedGame['fight'][] = []; visit.onEase((id) => { for (const f of fights) f.ease = EASE[id]; });
   const open = async (id: string): Promise<PlayedGame> => {
     const is = mission.places[id], g: PlayedGame = 'open' in is ? await is.open({ screen, input, told, drift }) : await OneGame.open(id, screen, await is.build(drift), drift, input, told, is.mark ?? 'start');
     for (const [k, v] of Object.entries({ ...told.story, says: told.says, moves: null, aboard: null, ways: null })) if (!(k in g)) Object.assign(g, { [k]: v });
-    step(`place ${id}`); await mission.opened?.(g as Game); step(`people ${id}`); return g;
+    g.fight.ease = EASE[visit.ease]; fights.push(g.fight); step(`place ${id}`); await mission.opened?.(g as Game); step(`people ${id}`); return g;
   };
   // (what a beat brings for the picture and the hands, the page reads from it: the runner knows only its tick)
   const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: Omit<Cue, 'game'>) => {
@@ -115,7 +120,7 @@ async function boot(): Promise<void> {
   });
   /** opens the page again without its address's questions: at that mission, from its first beat when `anew` says so */
   const to = (id: string, anew: string | null): void => { keeper.now(); shelf?.setItem('mission', id); if (anew) shelf?.setItem(ANEW, anew); const at = new URL(location.href); at.search = ''; if (location.search) location.replace(at); else location.reload(); };
-  const pause: Pause = new Pause(input, () => paused({ shelf, here: mission.id, resume: pause.resume, done: (id) => visit.quests.done(id), go: (id, fresh) => to(id, fresh ? id : null), whole: () => to('m1', 'all') }),
+  const pause: Pause = new Pause(input, () => paused({ shelf, here: mission.id, resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, done: (id) => visit.quests.done(id), go: (id, fresh) => to(id, fresh ? id : null), whole: () => to('m1', 'all') }),
     (on) => { if (on) { audio.suspend(); void ctx?.suspend(); } else { audio.resume(); void ctx?.resume(); } });
   // (the end's button has the focus. Enter may still be down from leaving a film: that is not pressing it)
   addEventListener('keydown', (e) => { if (e.repeat && document.body.classList.contains('over') && !pause.on) e.preventDefault(); }, true);
@@ -124,7 +129,7 @@ async function boot(): Promise<void> {
   // (a film that is no scene of the player's, as the first one: the same button and the same hold, and no thumb controls over it)
   let down = 0; const plain: Scenes = { ...NO_SCENES, main: {} as Scenes['main'], framed: true, skips: true, hold: (on, dt) => { down = on ? down + dt : 0; if (down < SKIP_HOLD) return down / SKIP_HOLD; down = 0; run.skip(); return 0; } };
   const playingFilm = (): Scenes => { const p = run.phase === 'on' ? playing as (Playing & { scenes?: Scenes; film?: boolean }) | null : null; return p?.scenes ?? (p?.film && p.skip && !p.black && !veiled ? plain : NO_SCENES); }, films = {} as Scenes;
-  for (const k of Object.keys(NO_SCENES) as (keyof Scenes)[]) Object.defineProperty(films, k, { get: () => { const s = playingFilm(), v = s[k]; return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(s) : v; }, set: (v) => { const s = playingFilm(); if (s !== NO_SCENES && s !== plain) (s as unknown as Record<string, unknown>)[k] = v; } });
+  for (const k of Object.keys(NO_SCENES) as (keyof Scenes)[]) Object.defineProperty(films, k, { get: () => { const s = playingFilm(), v = s[k]; /* (a film with a talk in it: the talk has its own Skip and its own Enter, in the same corner) */ if (words.talking && k === 'skips') return false; if (words.talking && k === 'hold') return (_on: boolean, dt: number) => s.hold(false, dt); return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(s) : v; }, set: (v) => { const s = playingFilm(); if (s !== NO_SCENES && s !== plain) (s as unknown as Record<string, unknown>)[k] = v; } });
   const layer = scenePage(films, undefined, { name: (b, glass) => press(b as Action, glass ? 'touch' : input.device === 'gamepad' ? 'gamepad' : 'desktop', settings.keys).caps.join(' '), down: (b) => input.set(b as Action, true), up: (b) => input.set(b as Action, false) });
   const touch = touchControls(input, coarse), clock = new TickClock(), keep = (): void => { shelf?.setItem('heard', JSON.stringify(words.heard)); }; visit.before.push(keep);
 
@@ -154,7 +159,7 @@ async function boot(): Promise<void> {
     offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, pr = run.phase === 'on' && !words.talking ? (film || run.beat.id === 'hatch' ? null : belowOf(now)?.prompt as NonNullable<Playing['prompt']> | null | undefined) ?? p?.prompt ?? null : null, u = (input.device === 'touch' || mission.id !== 'm1') && run.phase === 'on' ? p?.use?.() ?? null : null, says = pr ?? (u ? { press: 'interact' as const, text: u.word } : o); more.draw(run.phase === 'on' ? p : null, film || words.talking);
     use.hidden = !says || (film && !pr); use.style.setProperty('--far', String(pr?.hold ? pr.far ?? 0 : 0)); use.classList.toggle('pressed-here', input.device === 'touch' && says?.press === 'interact'); if (says) { const caps = press(says.press as Parameters<typeof press>[0], input.device, settings.keys).caps, is = `${caps.join()} ${says.text} ${!!pr?.hold}`; if (use.dataset.is !== is) { use.dataset.is = is; use.replaceChildren(...(pr?.hold ? ['Hold '] : []), ...caps.map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: says.text })); } if (o && offer > 12) shown.shown(`offer ${o.text}`); }
     const lit = box.draw(film || says || words.talking ? null : hintsOf(now).now, input.device, settings.keys), kit = now.kit.now(); touch(now.hero.hook !== null, lit ? { ...kit, lit: [...kit.lit ?? [], lit] } : kit);
-    document.body.classList.toggle('hurt', f.hp < f.maxHp * 0.99 && !film); ($('hp').firstElementChild as HTMLElement).style.width = `${100 * f.hp / f.maxHp}%`;
+    document.body.classList.toggle('watches', words.talking || film && (p?.hands ?? 'none') === 'none'); if (words.talking || words.saying) document.getElementById('first')?.classList.add('speaks'); document.body.classList.toggle('hurt', f.hp < f.maxHp * 0.99 && !film); ($('hp').firstElementChild as HTMLElement).style.width = `${100 * f.hp / f.maxHp}%`;
   };
   let draws = { calls: 0, triangles: 0 }; const renderInfo = (): void => { const { render } = screen.renderer.info; draws = { calls: render.drawCalls, triangles: render.triangles }; screen.renderer.info.reset(); };
   screen.renderer.info.autoReset = false;

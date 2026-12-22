@@ -1,8 +1,10 @@
-// What stands over the missions while they stand still: go on, another mission he has reached, the settings, the whole game anew.
+// What stands over the missions while they stand still: go on, another mission he has reached, how hard it is, the settings, the whole game anew.
 // Escape, P or Start. The first press of Escape only gives the mouse back (the browser keeps it to itself), so that pauses too.
 import type { Input } from '../../src/core/input';
 import type { Page, Row } from '../../src/menu/data';
 import { Menu } from '../../src/menu/menu';
+import type { EaseId } from '../../src/combat/ease';
+import { easePage, NAMES } from '../../src/menu/pages/ease';
 import { settingsPage } from '../../src/menu/pages/settings';
 import { forget } from '../../src/menu/slots';
 import { CityFile, type Shelf } from '../../src/zone/saves';
@@ -18,12 +20,13 @@ export function wipe(shelf: Shelf | null): void { forget(shelf, '1'); for (const
 /** what the menu has asked for is done when the page opens again: the page that goes away writes its save once more */
 export const ANEW = 'anew';
 
-export interface Does { shelf: Shelf | null; here: string; resume: (held?: boolean) => void; /** to that mission; `fresh`: from its first beat */ go: (id: string, fresh: boolean) => void; whole: () => void; /** he has played it to its end */ done: (id: string) => boolean }
+export interface Does { shelf: Shelf | null; here: string; resume: (held?: boolean) => void; /** to that mission; `fresh`: from its first beat */ go: (id: string, fresh: boolean) => void; whole: () => void; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void; /** he has played it to its end */ done: (id: string) => boolean }
 export const paused = (o: Does): Page => ({
   id: 'pause', title: 'Paused', han: '暫停', back: () => o.resume(false),
   rows: () => [
     { act: 'Go on', main: true, do: () => o.resume() },
     { go: 'Missions', note: TITLES[o.here], open: () => missions(o) },
+    { go: 'Difficulty', note: NAMES[o.ease()], open: () => easePage(o.ease, o.setEase) },
     { go: 'Settings', open: settingsPage },
   ] satisfies Row[],
 });

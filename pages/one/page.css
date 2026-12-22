@@ -8,6 +8,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 #first[data-m='3'] { background-image: url(./first/m3.webp); } #first[data-m='4'] { background-image: url(./first/m4.webp); }
 #first[data-m='5'] { background-image: url(./first/m5.webp); } #first[data-m='6'] { background-image: url(./first/m6.webp); }
 #first h1 { margin: 0; padding: 0 24px; font-weight: 600; font-size: clamp(34px, 6vw, 76px); letter-spacing: .02em; text-wrap: balance; text-shadow: 0 2px 18px #000c, 0 0 3px #000; }
+/* (the title goes before the first word is said) */ #first h1 { transition: opacity .25s; } #first.speaks h1, #first.gone h1 { opacity: 0; }
 #first.gone { opacity: 0; } .loading #wait, .loading #credits { text-shadow: 0 1px 4px #000, 0 0 10px #000; color: #f3eee3; }
 #wait { position: fixed; z-index: 31; left: 0; right: 0; bottom: calc(12vh + var(--safe-bottom)); margin: 0; text-align: center; color: #cfc8b8; white-space: pre-line; padding: 0 24px; }
 #wait:empty { display: none; }
@@ -37,3 +38,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 .over #credits { text-align: left; right: 320px; } @media (max-width: 700px) { .over #credits { right: 0; bottom: calc(76px + var(--safe-bottom)); } }
 /* (over a mission that has not been played through yet: missions.ts) */
 #rough { position: fixed; z-index: 33; top: calc(6px + var(--safe-top)); left: 50%; translate: -50% 0; margin: 0; padding: 2px 12px 3px; font-size: 13px; white-space: nowrap; color: #f3eee3; background: #000a; border-radius: 3px; pointer-events: none; }
+/* (a small screen has no room for it beside the goal and the talk's buttons: there it stands while the mission loads) */
+@media (max-width: 700px), (max-height: 500px) { body:not(.loading) #rough, .watches #rough { display: none; } }
+/* (nothing to steer: no stick and no buttons. The layer stays, so that a finger that is still down is let go as usual) */
+.over #touch, .watches #touch { opacity: 0; pointer-events: none; } #touch { transition: opacity .2s; }
