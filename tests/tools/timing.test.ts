@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from 'node:child_process';
-import { appendFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { expect, test } from 'vitest';
@@ -11,20 +11,22 @@ test('busy jobs run side by side, and never beside a timing', async () => {
   execFileSync('git', ['init', '-q'], { cwd: work });
   const log = join(work, 'log'), job = join(work, 'job.mjs');
   writeFileSync(log, '');
-  writeFileSync(job, `import { appendFileSync } from 'node:fs'; const say = (x) => appendFileSync(${JSON.stringify(log)}, x + process.argv[2] + '\\n');
-    say('+'); await new Promise((done) => setTimeout(done, 500)); say('-');`);
+  // The first two busy jobs wait until both have begun, so on a slow machine too they must overlap.
+  writeFileSync(job, `import { appendFileSync, readFileSync } from 'node:fs';
+    const [log, name] = process.argv.slice(2), say = (sign) => appendFileSync(log, sign + name + '\\n'), rest = (ms) => new Promise((done) => setTimeout(done, ms));
+    say('+');
+    if ('ab'.includes(name)) while (!/\\+a[^]*\\+b|\\+b[^]*\\+a/.test(readFileSync(log, 'utf8'))) await rest(50);
+    await rest(500); say('-');`);
   const run = (name: string, ...busy: string[]) => new Promise((done) =>
-    spawn(process.execPath, [TOOL, ...busy, '--', process.execPath, job, name], { cwd: work }).on('close', done));
-  appendFileSync(log, '');
-  expect(await Promise.all([run('a', '--busy'), run('b', '--busy'), run('T'), run('U'), run('c', '--busy')])).toEqual([0, 0, 0, 0, 0]);
+    spawn(process.execPath, [TOOL, ...busy, '--', process.execPath, job, log, name], { cwd: work }).on('close', done));
+  const first = [run('a', '--busy'), run('b', '--busy')];
+  while (!/\+a[^]*\+b|\+b[^]*\+a/.test(readFileSync(log, 'utf8'))) await new Promise((done) => setTimeout(done, 50));
+  expect(await Promise.all([...first, run('T'), run('U'), run('c', '--busy')])).toEqual([0, 0, 0, 0, 0]);
   const running = new Set<string>();
-  let sideBySide = 0;
   for (const line of readFileSync(log, 'utf8').trim().split('\n')) {
     if (line[0] === '-') { running.delete(line[1]); continue; }
     running.add(line[1]);
     if (running.has('T') || running.has('U')) expect(running.size).toBe(1);
-    sideBySide = Math.max(sideBySide, running.size);
   }
   rmSync(work, { recursive: true });
-  expect(sideBySide).toBeGreaterThan(1);
 });
