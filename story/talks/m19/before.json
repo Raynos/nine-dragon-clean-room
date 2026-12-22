@@ -6,7 +6,7 @@
   "steps": [
     { "note": "She finishes her tea first." },
     { "id": "tank", "who": "fong", "text": "Mind the tank, dear. It's paid for this time.", "tone": "gracious" },
-    { "id": "open", "who": "tao", "text": "Turn it all off. Open the gates.", "tone": "hard" },
+    { "id": "open", "who": "tao", "text": "You're selling air by the hour. Lamps off. Gates open.", "tone": "hard" },
     { "id": "offering", "who": "fong", "text": "Shing offered me for ever. What are you offering?", "tone": "reasonable" },
     { "id": "free", "who": "tao", "text": "It'll be free.", "tone": "plain" },
     { "id": "wrong", "who": "fong", "text": "That's what's wrong with it.", "tone": "sure of it" }

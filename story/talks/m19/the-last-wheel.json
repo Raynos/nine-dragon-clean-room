@@ -6,11 +6,12 @@
   "steps": [
     { "id": "supper", "who": "fong", "text": "I gave you work. I gave you supper.", "tone": "hurt, and dignified" },
     { "id": "fish", "who": "tao", "text": "I finished the fish.", "tone": "quiet, final" },
-    { "id": "dead", "who": "tao", "text": "There's a man dead at your gate.", "tone": "level" },
+    { "id": "dead", "who": "tao", "text": "An old man died at your gate this morning. He couldn't breathe.", "tone": "level" },
     { "id": "hour", "who": "fong", "text": "His hour was up, dear.", "tone": "as pleasant as ever" },
+    { "id": "ticket", "who": "tao", "text": "You let him die over a ticket.", "tone": "low, and for once he is shaking" },
     { "choice": "mrs-fong", "changes": 1.5, "replies": [
         { "id": "kill", "text": "Cut her down.", "deed": true, "then": [ { "note": "One cut. The camera stays on the paper tag. Nobody says a word." } ] },
-        { "id": "can", "text": "Hand her a water can.", "deed": true, "then": [
+        { "id": "can", "text": "Hand her a can. Make her queue.", "deed": true, "then": [
           { "id": "much", "who": "fong", "text": "How much?", "tone": "from habit" },
           { "id": "ask", "who": "tao", "text": "Ask them.", "tone": "plain" },
           { "note": "She takes it, and passes him on her way to the end of the queue." },

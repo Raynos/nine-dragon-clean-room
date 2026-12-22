@@ -952,6 +952,8 @@ sharpened.
 - **The city** says: she beat him.
 - **Zhen** says, in M19: *"Shing said it would light at once. Nothing did."*
   Both halves are true. **Nobody had ever told her about the five seconds.**
+  Tao does, there and then. *"Don't tell me that now."* So in M20 she counts two
+  on the paper, and knows what it needed.
 
 ## The paper in the switch house
 
@@ -1266,8 +1268,8 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
 
 ### M10
 
-- **Talk 10.1** (9.20). Lo: "I promised her: no swords in the street. She
-  made me a promise back." One line, and it's the deal every boss made after the
+- **Talk 10.1** (9.20). Lo: "I promised her: no swords in the street. And she
+  got our light back." One line, and it's the deal every boss made after the
   fires.
 - **4. The yard** (5.31). There are two doors. This one lets out machines.
   Behind it the pump tunnel has its own steel door to the streets, bolted on

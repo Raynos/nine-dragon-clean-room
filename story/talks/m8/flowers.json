@@ -14,7 +14,7 @@
         { "id": "kept", "text": "Put them back.", "tone": "quiet", "then": [
           { "id": "end", "who": "yun", "text": "At the end. Not next to him.", "tone": "giving way, not forgiving" }
         ] },
-        { "id": "thrown", "text": "Go on, then.", "tone": "quiet", "then": [
+        { "id": "thrown", "text": "Throw them over, then.", "tone": "quiet", "then": [
           { "id": "back", "who": "yun", "text": "She can have them back.", "tone": "hard" }
         ] }
     ] },

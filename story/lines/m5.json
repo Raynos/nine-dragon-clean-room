@@ -20,8 +20,8 @@
       { "id": "again", "who": "foreman-wu", "how": "retry", "text": "Again. Mind the yellow.", "tone": "patient" }
     ] },
     { "id": "house", "from": "8. Up through the house", "hears": "near", "lines": [
-      { "id": "fits", "who": "peng", "how": "moving", "text": "It fits. It nearly fits.", "tone": "triumphant, nearly" },
-      { "id": "tears", "who": "man", "how": "moving", "text": "If it tears, the wall's moved. It always tears.", "tone": "calm, used to it" }
+      { "id": "fits", "who": "peng", "how": "moving", "text": "The wardrobe fits. It nearly fits.", "tone": "triumphant, nearly" },
+      { "id": "tears", "who": "man", "how": "moving", "text": "Paper on the crack. If it tears, the wall's moved. It always tears.", "tone": "calm, used to it" }
     ] },
     { "id": "nine", "from": "9. Nine o'clock", "hears": "city", "lines": [
       { "id": "ring", "who": "shing", "how": "screen", "text": "That's all from me. Check the stove. Ring your mother.", "tone": "warm, winding down" },

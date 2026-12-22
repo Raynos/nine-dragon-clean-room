@@ -189,7 +189,7 @@ hides. Mr Tse, who owns a rich tower, Shing's oldest friend.
 | The lamp was Fei             | M5     | M12    | M12 | M18    |
 | Four rooms burn four engines | M16    | M16    | M17 | M16    |
 | How Master Ren died          | M18    | always | M18 | always |
-| Light takes five seconds     | M12    | M12    | -   | M20    |
+| Light takes five seconds     | M12    | M12    | -   | M19    |
 | She was told "at once"       | M12    | M12    | -   | always |
 | He was two seconds into it   | M20    | M20    | -   | M20    |
 | Shing means to take the      | M19    | M19    | -   | -      |
@@ -217,7 +217,8 @@ mission ends, and didn't when it began.
 |     |            | as far as the turned back, and then ran           |
 |     | Yun, Fei   | The same, over the drone                          |
 |     | Shing      | Not that she has been inside                      |
-| M19 | Zhen       | Why he never answered Yip's letter                |
+| M19 | Zhen       | Why he never answered Yip's letter. That it takes |
+|     |            | five seconds: Tao says so, and she can't bear it  |
 |     | Tao        | She says aloud what she was told: at once. On the |
 |     |            | desk, what Shing meant to do, and that he can't   |
 |     | the city   | He was asked where they are, and had no answer    |

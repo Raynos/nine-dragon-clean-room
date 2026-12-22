@@ -10,7 +10,7 @@
     { "id": "off", "who": "tao", "text": "Switch it off. Everything. For one night.", "tone": "asking" },
     { "id": "minute", "who": "mr-tse", "text": "We used to. One minute a year, for the test.", "tone": "remembering, faintly pleased" },
     { "note": "On the sky, Shing stands up at the head of the table with his glass raised. For four seconds nothing comes. Then he says something else, and the whole table falls about." },
-    { "id": "winter", "who": "mr-tse", "text": "The winter before last. He'd come to ask us to switch one room off.", "tone": "watching it" },
+    { "id": "winter", "who": "mr-tse", "text": "Shing came, the winter before last. He wanted one room switched off.", "tone": "watching it" },
     { "id": "standing", "who": "mr-tse", "text": "He got as far as standing up.", "tone": "simply" }
   ],
   "skip": "Be on the ridge by nine. Shing said no."

@@ -5,9 +5,9 @@
   "hears": "near",
   "steps": [
     { "id": "evening", "who": "ho", "text": "Evening. Knives, scissors, anything sharp. In the bucket, please.", "tone": "polite, learnt by heart" },
-    { "id": "fit", "who": "tao", "text": "It won't fit.", "tone": "flat" },
+    { "id": "fit", "who": "tao", "text": "It won't fit. Tell Zhen I'll be on the roof.", "tone": "flat" },
     { "id": "other", "who": "sergeant", "text": "Ho. That's Ren Tao. Master Ren's other one.", "tone": "low, a warning" },
     { "note": "The whole car goes quiet." }
   ],
-  "skip": "Get up to the roof."
+  "skip": "Get up to the roof. Zhen will come."
 }

@@ -50,7 +50,7 @@
     ] },
     { "id": "towers", "from": "E. The roof", "hears": "ear", "lines": [
       { "id": "beach", "who": "fei", "how": "moving", "text": "That's Mr Tse's beach. He's had us on his sky all evening.", "tone": "hardly believing it", "cue": "small-sun-goes" },
-      { "id": "cold", "who": "mr-tse", "how": "moving", "text": "My daughter felt the cold. So do they. I've put her sun out.", "tone": "an old man, quite steady", "cue": "small-sun-goes" },
+      { "id": "cold", "who": "mr-tse", "how": "moving", "text": "Tse here. I've put my daughter's sun out.", "tone": "an old man, quite steady", "cue": "small-sun-goes" },
       { "id": "others", "who": "fei", "how": "moving", "text": "The other three can see they're the only ones still lit.", "tone": "holding her breath", "cue": "first-tower-dark" }
     ] },
     { "id": "last-lamp", "from": "E. The roof", "hears": "near", "lines": [
@@ -86,6 +86,7 @@
     ] },
     { "id": "after", "from": "The same in all three", "lines": [
       { "id": "lamps", "who": "fong", "how": "moving", "text": "Light's free. Lamps aren't.", "tone": "patient, selling", "hears": "near", "cue": "her-stall", "if": { "chose": [ "m19", "mrs-fong", "can" ] } },
+      { "id": "gap", "who": "noodle-man", "how": "moving", "text": "Leave the gap. That was Mrs Fong's.", "tone": "not unkind, not explaining", "hears": "near", "cue": "her-stall", "if": { "chose": ["m19", "mrs-fong", "kill"]}},
       { "id": "goodnight", "who": "street", "how": "shout", "han": "晚安！", "text": "Goodnight!", "tone": "all over the city, across the gap", "hears": "city", "cue": "nine-o-clock" }
     ] },
     { "id": "home-cut", "from": "If he cut", "hears": "near", "lines": [

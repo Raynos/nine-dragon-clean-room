@@ -51,8 +51,8 @@
       { "id": "who", "who": "kang", "how": "moving", "text": "Who is it?", "tone": "formal, out of habit" },
       { "id": "su-wan", "who": "su-wan", "how": "moving", "text": "Su Wan.", "tone": "an actress, through a door" },
       { "note": "He reaches for the handle, to let her out. The clapping starts. It goes on for a long time." },
-      { "id": "end", "who": "woman", "how": "moving", "text": "Oh, Kang. The end!", "tone": "in tears", "cue": "doors-open" },
-      { "id": "seat", "who": "kang", "how": "moving", "text": "Don't tell me, madam. I've a seat for it one day.", "tone": "quick, courteous" },
+      { "id": "end", "who": "woman", "how": "moving", "text": "Oh, Kang. When Su Wan knocks, at the end!", "tone": "in tears", "cue": "doors-open" },
+      { "id": "seat", "who": "kang", "how": "moving", "text": "Don't tell me the play, madam. I've a seat for it one day.", "tone": "quick, courteous" },
       { "id": "more", "who": "kang", "how": "moving", "text": "One more, sir.", "tone": "in earnest", "cue": "eighty-seven" }
     ] },
     { "id": "street-before", "from": "In the street", "hears": "near", "lines": [

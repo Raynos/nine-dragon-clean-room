@@ -13,7 +13,7 @@
     { "note": "Tao says nothing. Lo looks at him, and lets it go." },
     { "id": "blankets", "who": "lo", "text": "Forty thousand bed frames. That's the whole order. No blankets.", "tone": "troubled by the number" },
     { "note": "He looks at the sword on the wall." },
-    { "id": "word", "who": "lo", "text": "I promised her: no swords in the street. She made me a promise back.", "tone": "stiff" },
+    { "id": "word", "who": "lo", "text": "I promised her: no swords in the street. And she got our light back.", "tone": "stiff" },
     { "id": "take", "who": "lo", "text": "So I can't give it you. You'd have to take it.", "tone": "almost asking" }
   ],
   "skip": "Take the sword on the wall from Master Lo."

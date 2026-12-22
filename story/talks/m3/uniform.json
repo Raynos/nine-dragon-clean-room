@@ -13,7 +13,7 @@
     { "id": "door", "who": "tao", "text": "I broke your door.", "tone": "owning up" },
     { "id": "rooms", "who": "kang", "text": "There are rooms upstairs. You can mend it from there.", "tone": "kind, practical" },
     { "id": "sword", "who": "kang", "text": "Your ticket, sir. One sword. For when you change your mind.", "tone": "handing it over" },
-    { "id": "lost", "who": "kang", "text": "And this. Lost property. Nobody's come back for it.", "tone": "offhand, and not" },
+    { "id": "lost", "who": "kang", "text": "And an umbrella. Lost property. Nobody's come back for it.", "tone": "offhand, and not" },
     { "note": "It is a doorman's umbrella, black, steel-ribbed, big enough for a family." },
     { "id": "still", "who": "kang", "text": "She never steps back. So stand still, and let her come.", "tone": "low, a lesson" }
   ],

@@ -13,7 +13,7 @@
       { "id": "open", "who": "mrs-au", "how": "moving", "text": "Leave it open. The other four thousand can breathe off that.", "tone": "over her shoulder, practical" }
     ] },
     { "id": "iron-door", "from": "5. The iron door / 6. The button is already there", "hears": "near", "lines": [
-      { "id": "start", "who": "mrs-au", "how": "moving", "text": "What does that thing of yours start on?", "tone": "curious, not looking up" },
+      { "id": "start", "who": "mrs-au", "how": "moving", "text": "What does that clicker of yours start on?", "tone": "curious, not looking up" },
       { "id": "six", "who": "tao", "how": "moving", "text": "Six hundred and twelve.", "tone": "plain" },
       { "id": "eight", "who": "mrs-au", "how": "moving", "text": "Then you want eight hundred and twelve.", "tone": "correcting him" },
       { "id": "short", "who": "mrs-au", "how": "shout", "text": "One short!", "tone": "sharp, alarmed", "hears": "around", "cue": "eight-hundred-and-eleven" },

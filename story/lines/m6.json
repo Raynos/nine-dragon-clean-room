@@ -3,9 +3,9 @@
   "from": "missions/m06-m10.md, M6",
   "scenes": [
     { "id": "way-up", "from": "6.2. On the way up", "hears": "near", "lines": [
-      { "id": "fits", "who": "peng", "how": "moving", "text": "It fits! I told you it would fit!", "tone": "delighted", "cue": "floor-9" },
+      { "id": "fits", "who": "peng", "how": "moving", "text": "My wardrobe fits! I told you it would!", "tone": "delighted", "cue": "floor-9" },
       { "id": "stuck", "who": "m6-father", "how": "moving", "text": "It's never stuck before. They're both in there!", "tone": "frightened", "cue": "floor-12" },
-      { "id": "twelve", "who": "man", "how": "moving", "text": "We built twelve floors on top of six. The old walls can't hold us.", "tone": "calm, he has run out of paper", "cue": "floor-7" },
+      { "id": "twelve", "who": "man", "how": "moving", "text": "We built twelve floors on six. Today the old cistern gave way underneath.", "tone": "calm, he has run out of paper", "cue": "floor-7" },
       { "id": "back", "who": "lok", "how": "moving", "text": "Get back! See that dust? It's coming down!", "tone": "sharp, saving him", "cue": "roof-edge" },
       { "id": "thirty", "who": "leading-lady", "how": "moving", "text": "Thirty years in this house. Nobody asked who I was.", "tone": "on the stage, tired and grand", "hears": "around", "cue": "platform" }
     ] },

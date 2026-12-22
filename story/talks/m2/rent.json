@@ -4,7 +4,7 @@
   "from": "missions/m01-m05.md, M2, 2. The station",
   "hears": "near",
   "steps": [
-    { "id": "paid", "who": "tao", "text": "He says the stalls are paid for.", "tone": "wary" },
+    { "id": "paid", "who": "tao", "text": "Shing says the stalls are paid for.", "tone": "wary" },
     { "id": "everybody", "who": "fong", "text": "He says yes to everybody. I'm still owed.", "tone": "dry" },
     { "id": "engine", "who": "fong", "text": "One wind engine stops, and nine thousand people stop paying me.", "tone": "plain, a sum" },
     { "id": "moved", "who": "tao", "text": "They moved to the tower.", "tone": "flat" },

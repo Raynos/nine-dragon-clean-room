@@ -4,7 +4,9 @@
   "from": "missions/m16-m20.md, M19, G. Three",
   "hears": "near",
   "steps": [
-    { "note": "She puts the receiver down on the desk, still turning. She pulls the oldest card off the bottom of the spike." },
+    { "note": "She puts the receiver down on the desk, still turning." },
+    { "id": "killed", "who": "zhen", "text": "I killed Shing. They were still laughing.", "tone": "hardly any voice" },
+    { "note": "Nobody says anything. The wheels go on turning in the receiver. After a while she pulls the oldest card off the bottom of the spike." },
     { "id": "card", "who": "zhen", "text": "This is what I asked for: bring everyone up first. He stamped it done.", "tone": "reading it, very quiet" },
     { "id": "wrote", "who": "zhen", "text": "Yip wrote to me. A light under her street. Come and look, she said.", "tone": "emptied out" },
     { "id": "letter", "who": "zhen", "text": "I gave Shing the letter.", "tone": "ashamed" },
@@ -13,9 +15,12 @@
     { "id": "noon", "who": "zhen", "text": "Behind the storm doors they've air till noon. I can bring up ten thousand.", "tone": "the same" },
     { "id": "everything", "who": "tao", "text": "Everything off first. Then the old station takes over.", "tone": "firm" },
     { "id": "once", "who": "zhen", "text": "Shing said it would light at once, that night. Nothing did.", "tone": "stubborn, afraid" },
+    { "id": "five", "who": "tao", "text": "It takes five seconds. Shing knew.", "tone": "as gently as he can" },
+    { "note": "Her tied arm moves, under the sash." },
+    { "id": "now", "who": "zhen", "text": "Don't tell me that now.", "tone": "she has heard it, and can't bear it" },
     { "id": "dont", "who": "zhen", "text": "I'll be at the switch. Don't come up.", "tone": "a warning, and a plea" },
     { "note": "She goes. Drone nine lands on the desk." },
-    { "id": "in", "who": "fei", "text": "I'm in. Shing's dead, and I've got every screen. What do I say?", "tone": "breathless, suddenly shy" },
+    { "id": "in", "who": "fei", "text": "I've got every screen. They're all still on his chair. What do I say?", "tone": "breathless, suddenly shy" },
     { "id": "name", "who": "tao", "text": "Start with your name.", "tone": "kind" }
   ],
   "skip": "Get to the highest roof. Every lamp in the city off by midnight."

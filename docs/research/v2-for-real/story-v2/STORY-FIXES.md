@@ -160,14 +160,13 @@ seconds of nothing feels long enough.
 - **A newcomer heard all twenty in order, 22 December.** Three things that only a
   picture told are now said aloud as well. No fact, scene or ending is different.
   - *Why Red Door falls (M6).* The man with the glue pot, on the way up: "We built
-    twelve floors on top of six. The old walls can't hold us." Nobody did it on
-    purpose. The second shot of C7 shows it break at that seam.
-  - *What becomes of Shing (M19).* Zhen kills him, in the fifth shot of C5. Fei says
-    it at the desk: "Shing's dead, and I've got every screen." General Mok says it
-    again in M20.
+    twelve floors on six. Today the old cistern gave way underneath." Nobody did it
+    on purpose. The second shot of C7 shows it break at that seam.
+  - *What becomes of Shing (M19).* Zhen kills him, in the fifth shot of C5. She says
+    it herself at the desk, and nobody answers. General Mok says it again in M20.
   - *Why the rich towers go dark (M20).* Mr Tse has had Fei's film on his painted
-    sky all evening. He says why he puts the sun out: "My daughter felt the cold. So
-    do they." The other three see that they are the only ones still lit.
+    sky all evening. He puts it out himself: "Tse here. I've put my daughter's sun
+    out." The other three see that they are the only ones still lit.
 - **M10, the pump talk.** It names the First Station, says who ran the test on the
   ward and what happened to it, and whose father wanted it for the whole city. Tao
   says what the page is: the lifts' log.
@@ -181,11 +180,30 @@ seconds of nothing feels long enough.
   Ren's plan, and now it has to be asked for.
 - **M14, M16, M17.** The guards pulled the breaker. Shing came to ask for one room
   to be switched off. The two bloody hands were on the switch, not on a sword.
-- **M19, the last wheel.** The choice reads "Cut her down", not "Kill her". Before
-  it, Tao says what the player saw at the gate: "There's a man dead at your gate."
-  "His hour was up, dear."
+- **M19, the last wheel.** The choices read "Cut her down" and "Hand her a can. Make
+  her queue." Before them Tao says what she sells, air by the hour, and what it did:
+  "An old man died at your gate this morning. He couldn't breathe." "His hour was up,
+  dear." "You let him die over a ticket." If she is killed, the noodle man keeps her
+  place empty in M20: "Leave the gap. That was Mrs Fong's."
 - **M19, Shing's desk.** Zhen reads her own card aloud, stamped done, so it is clear
   who asked and what "done" was worth. The other card says "To myself".
 - **Nothing on the main path needs an optional talk now.** Mended: Yip's twelve
   climbers (M13, M14), the six engineers (M19), Yip's letter (M20), and Fei's whale
   (M13).
+- **A second newcomer heard only the main path, 22 December.** The duel, the endings
+  and what anybody does are as they were.
+  - *Tao tells Zhen about the five seconds (M19).* "It takes five seconds. Shing knew."
+    "Don't tell me that now." It is Miss Kwan's answer from M17, and for the same
+    reason: if it is true, she killed her father for nothing. So she goes up to the
+    switch knowing it. In M20 her finger stops at two on the paper, and she can do the
+    sum. Nobody says the two aloud.
+  - *Shing's death (M19)* is in Zhen's own mouth: "I killed Shing. They were still
+    laughing." Then nobody speaks. Fei's line after it is about his empty chair.
+  - *M1, why he goes up on the roof.* "Tell Zhen I'll be on the roof." Nobody says who
+    she is to him. That is still M3's.
+  - *M13, what Shing thinks at tea.* "The people she painted."
+  - *M10, Lo's promise.* What Zhen gave in return was the light. It has nothing to do
+    with the tied arm.
+  - *Small ones.* M2 "Shing says"; M3 the umbrella; M4 Su Wan is in the play; M5 and M6
+    the wardrobe, and the paper on the crack; M8 "Throw them over, then."; M11 the
+    clicker; M15 the ticket; M16 "Shing came".

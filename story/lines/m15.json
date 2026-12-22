@@ -13,7 +13,7 @@
       { "id": "empty", "who": "saw-man", "how": "moving", "text": "They said it was empty.", "tone": "sick", "cue": "looks-over" }
     ] },
     { "id": "door", "from": "5. The best part", "hears": "near", "lines": [
-      { "id": "one", "who": "tao", "how": "moving", "text": "I've already got one.", "tone": "dry", "cue": "ticket" },
+      { "id": "one", "who": "tao", "how": "moving", "text": "I've already got a ticket.", "tone": "dry", "cue": "ticket" },
       { "note": "She looks across the room at somebody." }
     ] },
     { "id": "bites", "from": "6. Finish your fish", "hears": "near", "lines": [
