@@ -80,22 +80,6 @@ export function gripPipes(s: Shape, h: Hold): void {
   });
 }
 
-/** Somebody at a window or a rail, to the hips; the origin is the middle of the sill. `deep` 1: leaning out; less: standing behind it */
-function neighbour(s: Shape, seed: number, deep = 1, legs = false, /** seen from behind */ away = false): void {
-  const r = dice(seed * 17 + 5), coat = dyed(pick(r, CLOTHS).map((v) => v * 1.25) as unknown as RGB, { grime: .1 }), k = between(r, .75, 1.15), skin = plain([.46 * k, .27 * k, .17 * k], { wet: .25 }), hair = r() < .3 ? plain([.3, .29, .27]) : BLACK, turn = between(r, -.05, .05), lean = deep * .16, look = between(r, -.045, .045), woman = r() < .5;
-  soft(s, [0, -.12, -.06 * deep], [.36, .5, .24 * deep], coat, seed, 10); soft(s, [turn * .5, .2, lean * .45 - .02], [.45, .27, .25 * deep], coat, seed + 1, 10, 2.3);
-  const hx = turn + look * .3, hz = lean * .9, hy = .57; s.tube([[turn * .6, .42, lean * .6], [hx, .53, hz - .01 * deep]], .05, skin, 8); soft(s, [hx, hy - .075, hz - .095 * deep], [.165, .235, .2 * deep], skin, 0, 10, 2.1);
-  soft(s, [hx - look * .4, hy - (woman ? .06 : -.01), hz - .13 * deep], [.19, woman ? .245 : .175, .19 * deep], hair, 1, 10, 2.1); if (woman && r() < .6) ball(s, [hx, hy + .17, hz - .09 * deep], .05, hair, 7); 
-  if (away) { soft(s, [hx, hy - .055, hz - .02], [.185, .23, .2 * deep + .03], hair, 1, 10, 2.1); return; }
-  // a face: brows, eyes, a nose, a mouth, ears
-  const F = hz + .1 * deep, tone = (v: number): Paint => plain([.46 * k * v, .27 * k * v, .17 * k * v], { wet: .2 }); for (const a of [-1, 1]) { const ex = hx + look + a * .033; s.box([ex - .019, hy + .052, F - .02], [ex + .019, hy + .06, F - .002], BLACK, { skip: 'z' }); s.box([ex - .015, hy + .033, F - .02], [ex + .015, hy + .043, F - .004], plain([.05, .035, .03], { wet: .8 }), { skip: 'z' }); ball(s, [hx + a * .083, hy + .03, hz - .02 * deep], .02, tone(.85), 5); }
-  s.box([hx + look - .01, hy + .002, F - .02], [hx + look + .01, hy + .035, F + .012], tone(1.12), { skip: 'z' }); s.box([hx + look - .024, hy - .026, F - .03], [hx + look + .024, hy - .018, F - .006], tone(.45), { skip: 'z' }); s.tube([[hx, .45, hz * .6 - .03], [hx, .47, hz * .6 - .02]], .068, dye(coat, .75), 8);
-  // one arm along the sill, the other up at a cup, a cigarette or a cheek
-  for (const a of [-1, 1]) ball(s, [turn * .5 + a * .195, .415, lean * .4], .062, coat, 8);
-  const up = r() < .55 ? 1 : 0, side = r() < .5 ? -1 : 1, Z = .13 * deep; for (const a of [-1, 1]) { const high = up && a === side, hand: V3 = high ? [turn + a * .09, .43, hz + .14 * deep] : [-a * .07, .05, Z + .05 * deep]; s.tube([[turn * .5 + a * .2, .42, lean * .4], ...(high ? [[a * .25, .2, lean * .5 + .06 * deep]] as V3[] : [[a * .27, .16, lean * .5 + .02], [a * .22, .07, Z]] as V3[])], .05, coat, 7, true); s.tube([high ? [a * .25, .2, lean * .5 + .06 * deep] : [a * .22, .07, Z], hand], .037, coat, 7); ball(s, hand, .042, skin, 7); if (high) { const cup = r() < .5; if (cup) s.tube([[hand[0] - a * .03, .43, hand[2] + .02], [hand[0] - a * .03, .505, hand[2] + .02]], .032, plain([.6, .62, .58], { wet: .8 }), 8, true); else { s.tube([[hand[0], .45, hand[2] + .02], [hand[0] + a * .02, .465, hand[2] + .09]], .005, plain([.7, .68, .62]), 4, true); ball(s, [hand[0] + a * .02, .465, hand[2] + .092], .007, plain([1, .3, .06], { glow: .5 }), 5); } } }
-  if (legs) for (const a of [-1, 1]) s.tube([[a * .1, -.08, -.05], [a * .12, -.5, -.04], [a * .12, -.98, -.06]], .075, dyed([.05, .055, .07]), 7);
-}
-
 /** A cat that sits, its tail round its feet. It looks along +z, turned by `turn` */
 export function cat(s: Shape, seed: number): void {
   const r = dice(seed * 9 + 1), fur = pick(r, [plain([.42, .2, .06]), plain([.03, .03, .032], { wet: .2 }), plain([.5, .47, .42]), plain([.17, .15, .13])]), pale = plain([.6, .56, .5]);
@@ -135,10 +119,11 @@ function bulb(s: Shape, [x, y, z]: V3, wall: number, power: number, cool = false
 }
 
 /** Somebody at a window or on a balcony, for src/crowd/stills.ts: `at` is the middle of the sill's top edge at the wall's face, or the ground under the feet; `facing` in radians, 0 to +z */
-export interface Neighbour { kind: number; does: 'sill' | 'cup' | 'rail'; at: V3; facing: number; seed: number }
-export interface ClimbWall { block: Block; /** who is at home; drawn by the wall itself unless `bodies` was asked for */ people: Neighbour[]; look: { shapes: Record<string, Shape>; green: Block['leaves']; cloth: Block['washing']; awnings: Block['awnings']; goods: Block['goods'] }; lamps: Shape['lamps']; /** what stands on the ledges and in the yard and should stop him */ solids: { x: number; y: number; z: number; hx: number; hy: number; hz: number }[]; /** all that was hung, for the test */ hung: { what: string; z: number; box: readonly [number, number, number, number]; out: number }[] }
-/** `bodies`: real people come from elsewhere, by `people`; the wall leaves out its own at those places */
-export function climbWall(seed = 5, o: { bodies?: boolean } = {}): ClimbWall {
+/** who lives here, by the names of src/one/stills.ts */
+const WHO = ['aunt', 'granny', 'uncle', 'girl', 'mother', 'porter'] as const;
+export interface Neighbour { kind: (typeof WHO)[number]; does: 'sill' | 'cup' | 'rail'; at: V3; facing: number; seed: number }
+export interface ClimbWall { block: Block; /** who is at home: for stillPeople() of src/one/stills.ts */ people: Neighbour[]; look: { shapes: Record<string, Shape>; green: Block['leaves']; cloth: Block['washing']; awnings: Block['awnings']; goods: Block['goods'] }; lamps: Shape['lamps']; /** what stands on the ledges and in the yard and should stop him */ solids: { x: number; y: number; z: number; hx: number; hy: number; hz: number }[]; /** all that was hung, for the test */ hung: { what: string; z: number; box: readonly [number, number, number, number]; out: number }[] }
+export function climbWall(seed = 5): ClimbWall {
   const people: Neighbour[] = [];
   const b = new Block(), s = b.walls, hung: ClimbWall['hung'] = [], solids: ClimbWall['solids'] = []; let one = seed * 100;
   /** hangs it if it may be there */
@@ -167,7 +152,7 @@ export function climbWall(seed = 5, o: { bodies?: boolean } = {}): ClimbWall {
           // the rules' balconies have their own door behind them
           if (f.z === 0 && ALL_BALCONIES.some(([bx, by, bw]) => Math.abs(bx - x) < bw / 2 + w / 2 && y + sill < by + 2.75 && y + sill + h > by - .55)) continue;
           if (ground && (Math.abs(x + 8.6) < 3 || Math.abs(x - 8.2) < 2.4)) continue;
-          const beside = HOLDS.some((q) => q.z === f.z && Math.abs(q.x - x) < q.half + 2.6 && y + sill > q.y0 - 1.5 && y + sill < q.y1), first = beside && f.z === 0 && y < 6, lit = r() < (beside ? .82 : ground || (f.z < 0 && k < 2) ? .74 : f.lit) || first, colour = first ? LIT[k ? 1 : 0]! : pick(r, LIT), room = first ? k ? 1 : 0 : Math.floor(r() * 4), at = [x - w / 2, y + sill] as const, seedOf = Math.round(x * 13 + y * 37);
+          const beside = HOLDS.some((q) => q.z === f.z && Math.abs(q.x - x) < q.half + 2.6 && y + sill > q.y0 - 1.5 && y + sill < q.y1), first = beside && f.z === 0 && y < 6, lit = r() < (beside ? .82 : f.lit) || first || ground || (f.z < 0 && k < 2 && (c + k) % 4 !== 1), colour = first ? LIT[k ? 1 : 0]! : pick(r, LIT), room = first ? k ? 1 : 0 : Math.floor(r() * 4), at = [x - w / 2, y + sill] as const, seedOf = Math.round(x * 13 + y * 37);
           holes.push([at[0], at[1], at[0] + w, at[1] + h]);
           after.push(() => {
             s.at([0, 0, f.z], 0, () => window(s, { at, wide: w, tall: h, lit: 0, room, tint: skin.frame, panes: 2 })); const pane = s.panes[s.panes.length - 1]!; pane.lit = lit ? awake(r, first ? 1.3 : .7, 1.8, first || key[4] < .5) : 0; pane.colour = colour;
@@ -175,7 +160,7 @@ export function climbWall(seed = 5, o: { bodies?: boolean } = {}): ClimbWall {
             const say = (what: string, out: number, up = 0, down = 0, more = 0): void => { hung.push({ what, z: f.z, box: [flat[0] - more, flat[1] + more, flat[2] - down, flat[3] + up], out }); };
             let busy = false;
             // somebody is at home
-            if (lit && (key[4] < .5 || (first && !k))) { if (key[4] < .3 && !beside && free(.35)) { say('neighbour', .35); const X = x + (key[5] - .5) * (w - .6), turn = between(r, -18, 18); people.push({ kind: people.length * 5 % 6, does: 'sill', at: [X, at[1], f.z], facing: turn * Math.PI / 180, seed: seedOf }); if (!o.bodies && (f.z === 0 || k > 0)) s.at([X, at[1], f.z + .02], turn, () => neighbour(s, seedOf)); busy = true; } else if (!beside && key[6] <= .5) s.at([x + (key[5] - .5) * (w - .6), at[1] - .1, f.z - .085], 0, () => neighbour(s, seedOf, .28)); if (key[6] > .5) { const side = key[5] < .5 ? 0 : 1, wide = w * .46; s.at([at[0] + (side ? w - wide : 0), at[1], f.z - .03], 0, () => hungCloth(s, [0, wide], h - .02, h - .1, 0, dyed(pick(r, CLOTHS), { grime: .2 }), { folds: 5, deep: .02, seed: key[0] * 9, fine: .6 })); } }
+            if (lit && (key[4] < .5 || (first && !k))) { if (key[4] < .3 && !beside && free(.35)) { say('neighbour', .35); const X = x + (key[5] - .5) * (w - .6), turn = between(r, -18, 18); people.push({ kind: WHO[people.length * 5 % 6]!, does: 'sill', at: [X, at[1], f.z], facing: turn * Math.PI / 180, seed: seedOf }); busy = true; } if (key[6] > .5) { const side = key[5] < .5 ? 0 : 1, wide = w * .46; s.at([at[0] + (side ? w - wide : 0), at[1], f.z - .03], 0, () => hungCloth(s, [0, wide], h - .02, h - .1, 0, dyed(pick(r, CLOTHS), { grime: .2 }), { folds: 5, deep: .02, seed: key[0] * 9, fine: .6 })); } }
             // before or over the window
             if (!busy && key[5] < .16 && free(.6, .1, .2, .1)) { say('cage', .6, .1, .2, .1); put('cage', x, at[1], f.z, { wide: w, high: h }); }
             else if (key[5] < .36 && free(1.2, .4, 0, .3)) { say('awning', 1.2, .4, 0, .3); const q = awningOf({ seed: seedOf, wide: w + .7, reach: 1.05 }), top = at[1] + h + .42; b.awnings.at([x, top, f.z], 0, () => awning(b.awnings, q)); for (const e of [-1, 1]) s.tube([[x + e * (w / 2 + .3), top - .85, f.z], [x + e * (w / 2 + .3), top - .42, f.z + 1]], .012, IRON, 5); }
@@ -211,7 +196,7 @@ export function climbWall(seed = 5, o: { bodies?: boolean } = {}): ClimbWall {
   }
 
   // people on the balconies he comes past
-  for (const [x, y, z, turn, q] of [[-7.5, 12.18, .95, 125, 71], [7.2, 7.18, .95, -130, 84], [-8.6, 17.18, .95, 110, 93], [5.9, 3.68, .8, -115, 57], [-5.2, 8.73, .8, 140, 62]] as const) { const out = z + (y === 3.68 || y === 8.73 ? .02 : .06); people.push({ kind: people.length * 5 % 6, does: q % 2 ? 'rail' : 'cup', at: [x, y, out - .12], facing: turn * .35 * Math.PI / 180, seed: q }); if (!o.bodies) s.at([x, y + 1.02, z], turn, () => neighbour(s, q, 1, true)); }
+  for (const [x, y, z, turn, q] of [[-7.5, 12.18, .95, 125, 71], [7.2, 7.18, .95, -130, 84], [-8.6, 17.18, .95, 110, 93], [5.9, 3.68, .8, -115, 57], [-5.2, 8.73, .8, 140, 62]] as const) { const out = z + (y === 3.68 || y === 8.73 ? .02 : .06); people.push({ kind: WHO[people.length * 5 % 6]!, does: q % 2 ? 'rail' : 'cup', at: [x, y, out - .12], facing: turn * .35 * Math.PI / 180, seed: q }); }
   // the yard: a kitchen still open, a shutter down, and what stands about
   put('shop', -8.6, .04, 0, { wide: 3.6, high: 2.6, open: true, trade: 'noodles' as Ask['trade'] }); s.lamp({ at: [-8.6, 2.4, 1.3], colour: WARM, power: 30, reach: 8, kind: 'room' }); put('awning', -8.6, 3.15, 0, { wide: 3.8, high: 3.15, reach: 2.2, cloth: 'teal' }); put('shutter', 8.2, .04, 0, { wide: 2.4, high: 2.6 }); s.quad([6.9, 0, -.17], [9.5, 0, -.17], [9.5, 2.7, -.17], [6.9, 2.7, -.17], BLACK);
   stands('crates', -5.6, 0, .5, [.3, .6, .25]); stands('gas', 5.4, 0, .3, [.16, .55, .16]); stands('gas', 5.8, 0, .32, [.16, .55, .16]); stands('cart', 11.6, 0, 1.6, [.5, .6, 1], {}, 14); stands('basket', -11.4, 0, .6, [.28, .2, .28]); stands('pot', 10.2, 0, .4, [.25, .3, .25], { high: .7 });

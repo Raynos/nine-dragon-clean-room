@@ -7,6 +7,8 @@ import { Block, type Ask, type PartName } from '../../src/look/kit/block';
 import { Shape, type V3 } from '../../src/look/parts/shape';
 import { INOX, p, plain } from '../../src/look/things/make';
 import { climbWall } from '../../src/look/kit/climb-wall';
+import { beam, washing } from '../../src/one/m2/wall-look';
+import { stillPeople } from '../../src/one/stills';
 import type { Shown } from './places';
 
 const tip = (deg: number): THREE.Quaternion => new THREE.Quaternion().setFromEuler(new THREE.Euler(deg * Math.PI / 180, 0, 0));
@@ -37,6 +39,11 @@ export function car(ask: URLSearchParams): Shown {
 /** Mission 2's climb: the whole house front, before sunrise (row L23). `&hour=`; spots follow him up */
 export function climb(ask: URLSearchParams): Shown {
   const w = climbWall(Number(ask.get('seed') ?? 5)), b = w.block, solids: [V3, V3][] = [[[-14, -1, -10], [14, 0, 10]], [[-14, 0, -10], [14, 20, 0]], [[-14, 20, -10], [14, 31, -3]], [[-14, 31, -10], [14, 40, -6]], [[-14, 40, -14], [14, 46, -9]]], on = (x: number, y: number, z: number, side = .5): { eye: V3; at: V3; fov: number } => ({ eye: [x + side, y + .2, z + 4.6], at: [x, y + 1, z], fov: 62 });
-  return { title: 'The climb', words: `${b.triangles.toLocaleString('en')} triangles, ${w.lamps.length} lamps, ${b.walls.panes.length} windows`, next: {}, place: { shapes: w.look.shapes, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, solids, haze: true, hour: 5.7, without: 'rain,mirror', exposure: 1.2,
+  return { title: 'The climb', words: `${b.triangles.toLocaleString('en')} triangles, ${w.lamps.length} lamps, ${b.walls.panes.length} windows`, next: {}, place: { begin: async (stage) => {
+    // the washing he cuts and the torches, as in the mission: `&cut=1` the lines are cut
+    const V = (x: number, y: number, z: number) => ({ x, y, z }), lines = [{ id: 'one', a: V(-3.2, 13.6, 2.2), b: V(3.4, 13.6, 2.2), drop: 4.2 }, { id: 'two', a: V(-4, 39.4, -4.2), b: V(4, 39.4, -4.2), drop: 4.6 }].map((l) => washing(l)), open = ask.has('cut') ? 1 : .28; let t = 0; stage.scene.add((await stillPeople(w.people)).group);
+    for (const [from, to] of [[V(3, 9.6, 16), V(1.6, 12, 0)], [V(-3, 35.6, 14), V(1, 34.6, -6)]] as const) { const q = beam(Number(ask.get('half') ?? .125)); q.draw(from, to); stage.scene.add(q.group); }
+    const torches = [{ from: V(3, 9.6, 16), to: V(1.6, 12, 0), half: .125 }, { from: V(-3, 35.6, 14), to: V(1, 34.6, -6), half: .12 }]; lines.forEach((l, i) => { stage.scene.add(l.group); l.draw(9, open, 0, torches[i]); }); stage.each.push((dt) => { t += dt; lines.forEach((l, i) => l.draw(dt, open, t, torches[i])); });
+  }, shapes: w.look.shapes, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, solids, haze: true, hour: 5.7, without: 'rain,mirror', exposure: 1.2,
     spots: { foot: { eye: [.6, 1.9, 9.4], at: [0, 5, 0], fov: 66 }, all: { eye: [3, 12, 46], at: [0, 22, -4], fov: 60 }, a: on(0, 3, 0), b: on(1, 11, 0), c: on(6.6, 15, 0), ledge: { eye: [6, 21.8, 0], at: [1, 23.5, -3], fov: 66 }, hook: { eye: [1.5, 21.6, 1], at: [2, 28, -3], fov: 66 }, d: on(0, 34, -6), e: on(0, 42, -9), left: { eye: [-3, 12, 8], at: [-9, 13, 0], fov: 60 } } } };
 }
