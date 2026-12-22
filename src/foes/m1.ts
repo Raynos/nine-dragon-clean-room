@@ -119,6 +119,7 @@ export class Crew {
     game.fight.on((e) => { if (e.type === 'parry' && e.precise && this.flies.has(e.tell.foe)) this.blocked = e.tell.foe; });
     this.rail.onEvent((e) => {
       if (e.type === 'taut') { game.sound('line-tight', e.at); if (!this.told) { this.told = true; game.cue('first-on-his-line'); } }
+      if (e.type === 'over' && e.foe) this.beside(e.foe, e.at);
       // he is up again, as often as he has it in him: after that he stays there
       if (e.type === 'up' && e.foe?.line) { const left = (this.again.get(e.foe) ?? 1) - 1; this.again.set(e.foe, left); e.foe.line.climbs = left > 0; e.foe.hp = Math.round(e.foe.maxHp * ROOF.back); }
     });
@@ -137,13 +138,24 @@ export class Crew {
   private readonly flies = new Set<Foe>(); private blocked: Foe | null = null;
   tick(): void {
     this.rail.tick(); const f = this.blocked; this.blocked = null;
+    // (and who has come to lie beyond the edge after all, on the plank, goes off that too)
+    for (const m of this.men) if (m.alive && m.line && !m.line.held && m.st !== 'air' && Math.abs(toCar(this.deck.pose, m.pos).x) > this.deck.hx + 0.3) m.hurl(0, 0, LINES.lift);
     // (who hangs there for good is out of it: else the fight would go on for him, and the view would turn to him)
     for (const m of this.men) if (m.awake && m.line?.held && !m.line.climbs) { m.yielded = true; m.awake = false; }
     if (f?.alive && f.line && !f.line.held && f.st !== 'air') f.hurl(0, 0, LINES.lift);
   }
+  /** while the plank lies there: where along the roof (z, m). Nobody comes down on it, he would lie there out of reach instead of hanging */
+  wood: () => number | null = () => null;
+  private beside(f: Foe, at: Vec): void {
+    const z = this.wood(); if (z === null) return;
+    const l = toCar(this.deck.pose, at); if (l.x < 0 || Math.abs(l.z - z) > CLEAR) return;
+    const to = this.deck.point(l.x, z + CLEAR * (Math.sign(l.z - z) || 1)); f.hurl(to.x - f.pos.x, to.z - f.pos.z, LINES.lift);
+  }
   /** whoever is still here goes; `all`: those who lie or hang as well */
   clear(all: boolean): void { for (const f of this.men) if (!f.gone && (all || !out(f))) this.game.fight.remove(f); for (let i = this.men.length; i--;) if (this.men[i].gone) this.men.splice(i, 1); }
 }
+/** m from the middle of the plank, to come down beside it */
+const CLEAR = 1.3;
 const crews = new WeakMap<Game, Crew>();
 const crewOf = (g: Game): Crew => { let c = crews.get(g); if (!c) { if (!g.deck) throw new Error('there is no roof here'); crews.set(g, c = new Crew(g, g.deck)); } return c; };
 
@@ -216,7 +228,7 @@ export const five: Beat = (c) => {
   if (c.fresh) c.game.put('roof');
   // the line stops; out of the haze beside it comes the other car, with five on its roof and one at its brake; and a plank goes over
   const two = twoCars(c.game), crew = crewOf(c.game); two.sends = (at, facing) => brakeGuard(c.game, two.far, at, facing);
-  two.five(c.fresh, () => started && crew.left === 0); let started = false;
+  crew.wood = () => (two.plank ? PLANK.z : null); two.five(c.fresh, () => started && crew.left === 0); let started = false;
   return wave(c, () => {
     const { deck } = crew; started = true;
     for (let i = 0; i < 5; i++) {

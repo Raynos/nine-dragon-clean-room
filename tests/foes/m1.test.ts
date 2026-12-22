@@ -81,6 +81,13 @@ it('the line stops, the other car comes, and five walk over the plank and never 
   expect(his.length).toBeGreaterThan(0);
   for (const e of his) { expect(e.tell.attack.id).toBe('high'); expect(e.tell.strikeAt - e.tell.t0).toBeGreaterThan(0.95); }
 }, 90_000);
+it.each([2.6, 3, 3.4])('who is thrown off where the plank lies hangs beside it, and does not lie on it (z %d)', async (z) => {
+  const r = await roof(9), p = await five({ place: r.game, game: r.game, fresh: true } as unknown as Cue), two = twoCars(r.game); let him: (typeof r.fight.foes)[number] | undefined;
+  const on = (secs: number, until = () => false): void => { for (let t = 0; t < secs && !until(); t += M.tick) { r.whole(); r.ring.tick(); p.tick(M.tick); } };
+  on(20, () => !!(him = r.fight.foes.find((f) => f !== two.guard && f.line && f.grounded && !f.act)));
+  Object.assign(him!.pos, r.deck.point(1.4, z)); him!.hurl(1, 0, 5); on(3);
+  expect(two.plank).not.toBeNull(); expect(him!.alive).toBe(true); expect(him!.line!.held).toBe(true); expect(r.local(him!).x).toBeGreaterThan(r.deck.hx); p.stop();
+}, 60_000);
 it.each([[0.06, true], [0.16, false]])('a block %d s before the blow: over the edge goes one of the five, %s', async (before, over) => {
   const r = await roof(7), p = await five({ place: r.game, game: r.game, fresh: true } as unknown as Cue), two = twoCars(r.game), got: boolean[] = []; let down = false, held = false;
   r.fight.on((e) => { if (e.type === 'parry') got.push(e.precise); });
