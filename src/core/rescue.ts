@@ -64,6 +64,8 @@ export class Rescue {
     const jumped = h.jumps !== this.jumps;
     this.jumps = h.jumps;
     if (!kind && sane) kind = this.trap.step(phys, M.tick, p, free, pushX, pushZ, jumped, !h.grounded && h.vel.y <= 0, probe);
+    // (over the edge of the world: a hero who can fall to his death goes on falling. To be somewhere else in the middle of a fall is no help)
+    if ((kind === 'bounds' || kind === 'fallen') && h.fallsOn(kind)) return null;
     if (kind) { this.cure(kind); return kind; }
 
     this.safeT -= M.tick;

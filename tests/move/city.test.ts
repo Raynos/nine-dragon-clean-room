@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { SpringCamera } from '../../src/actors/camera';
 import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
+import { KILL_Y } from '../../src/core/safe-ground';
 import { Rescue } from '../../src/core/rescue';
 import { Rng } from '../../src/core/rng';
 import { CellStream } from '../../src/core/stream';
@@ -44,7 +45,9 @@ describe('over ground that comes in as he nears it', () => {
       }
       if (!hero.dead) continue;
       drops.push(Math.round(low)); const p = hero.pos; // (under his whole width: on a rim his middle has nothing below it)
-      if (hero.place.phys.sweepBall(M.bodyRadius, p.x, p.y + M.bodyRadius + 0.1, p.z, 0, -1, 0, 1) > 0.9) inAir.push(`${low.toFixed(0)} m down, at ${p.x.toFixed(1)} ${p.y.toFixed(1)} ${p.z.toFixed(1)}`);
+      // (this piece of the city stands alone: past the end of its land he falls out of the world, and dies under it)
+      const { land } = c.built, off = !!land && (p.x < land.x0 || p.x > land.x1 || p.z < land.z0 || p.z > land.z1); if (p.y < KILL_Y) { if (!off) inAir.push(`through the ground at ${p.x.toFixed(1)} ${p.z.toFixed(1)}`); }
+      else if (hero.place.phys.sweepBall(M.bodyRadius, p.x, p.y + M.bodyRadius + 0.1, p.z, 0, -1, 0, 1) > 0.9) inAir.push(`${low.toFixed(0)} m down, at ${p.x.toFixed(1)} ${p.y.toFixed(1)} ${p.z.toFixed(1)}`);
       hands.pad.push(0, 0); for (let i = 0; i < 400 && hero.dead; i++) await c.tick();
       const m = Math.hypot(p.x - left.x, p.y - left.y, p.z - left.z), y = p.y; if (hero.dead || m >= N.backWithin) far.push(`${m.toFixed(0)} m, left at ${left.x.toFixed(1)} ${left.y.toFixed(1)} ${left.z.toFixed(1)}`);
       for (let i = 0; i < 60; i++) await c.tick(); if (Math.abs(hero.pos.y - y) > 0.5) slipped.push(`${y.toFixed(1)} to ${hero.pos.y.toFixed(1)}`);
