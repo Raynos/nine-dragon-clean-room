@@ -3,6 +3,8 @@ import { create } from '../../src/hero/hero';
 import type { LoadPose } from '../../src/hero/anim/loads';
 import { idleState } from '../../src/hero/state';
 
+/** how much higher he comes over one leg than over the other (m) */
+const uneven = (y: number[]) => { const top = y.filter((v, i) => i > 2 && i < y.length - 3 && y.slice(i - 3, i + 4).every((o) => o <= v)); return top.length ? Math.max(...top) - Math.min(...top) : 0; };
 /** where the bones are after two seconds at this speed, under this load, and how far the hips and the chest travel */
 function carry(load: LoadPose | null, speed = 0) {
   const h = create({}, 1, 'npc', { bare: true }), st = { ...idleState(), load, vel: { x: 0, y: 0, z: speed } };
@@ -13,7 +15,7 @@ function carry(load: LoadPose | null, speed = 0) {
     if (i > 90) { hips.push(h.anim.S.wp[id.hips].y); chest.push(h.anim.S.wp[id.chest].z - h.anim.S.wp[id.hips].z); }
   }
   const S = h.anim.S, mid = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length;
-  return { hips: mid(hips), dip: Math.max(...hips) - Math.min(...hips), lean: mid(chest), L: S.wp[id.handL].clone(), R: S.wp[id.handR].clone(), chestZ: S.wp[id.chest].z, neck: S.wp[id.neck].clone(), all: S.localQ.flatMap((q) => [q.x, q.y, q.z, q.w]) };
+  return { hips: mid(hips), dip: Math.max(...hips) - Math.min(...hips), uneven: uneven(hips), lean: mid(chest), L: S.wp[id.handL].clone(), R: S.wp[id.handR].clone(), chestZ: S.wp[id.chest].z, neck: S.wp[id.neck].clone(), all: S.localQ.flatMap((q) => [q.x, q.y, q.z, q.w]) };
 }
 
 describe('a body under a load', () => {
@@ -34,8 +36,12 @@ describe('a body under a load', () => {
     expect(one.L.y).toBeGreaterThan(none.L.y + 0.12);
     expect(Math.abs(one.R.y - none.R.y)).toBeLessThan(0.1);
   });
+  it('limps: he drops on to one leg only, and holds his side', () => {
+    const none = carry(null, 1.7), limp = carry({ how: 'limp', heavy: 1, tired: 0 }, 1.7);
+    expect(none.uneven).toBeLessThan(0.012); expect(limp.uneven).toBeGreaterThan(0.025); expect(limp.L.y).toBeGreaterThan(none.L.y + 0.05); expect(Math.abs(limp.R.y - none.R.y)).toBeLessThan(0.12);
+  });
   it('never makes a bone that is not a number', () => {
-    for (const how of ['back', 'arm', 'arms', 'front', 'corner'] as const) for (const speed of [0, 2, 6]) expect(carry({ how, heavy: 1, tired: 1, brace: 1, low: 1 }, speed).all.every(Number.isFinite), how).toBe(true);
+    for (const how of ['back', 'arm', 'arms', 'front', 'corner', 'limp'] as const) for (const speed of [0, 2, 6]) expect(carry({ how, heavy: 1, tired: 1, brace: 1, low: 1 }, speed).all.every(Number.isFinite), how).toBe(true);
   });
   it('is as it was once he has put them down', () => {
     const h = create({}, 1, 'npc', { bare: true }), st = idleState(), id = h.rig.id;

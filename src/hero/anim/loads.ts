@@ -13,7 +13,8 @@ export type LoadHow = 'back' | 'arm' | 'arms' | 'front' | 'corner';
 /** and somebody who is carried: astride a back, sitting on an arm (theirs left or right), lying across two. Place them by `seatOf` */
 export type RideHow = 'onBack' | 'onArmL' | 'onArmR' | 'across';
 export interface LoadPose {
-  how: LoadHow | RideHow;
+  /** 'limp' is no load: his right leg hurts, and one hand is on his side */
+  how: LoadHow | RideHow | 'limp';
   /** 0 nothing, 1 as much as he can walk under */
   heavy: number;
   /** 0 fresh, 1 no breath left */
@@ -42,7 +43,7 @@ const ON_FOOT: ReadonlySet<string> = new Set(['move', 'stun', 'dodge', 'vault'])
 
 export class Loads {
   private w = 0; private arms = 0;
-  private how: LoadHow = 'back';
+  private how: LoadHow | 'limp' = 'back';
   private heavy = 0; private tired = 0; private brace = 0; private low = 0; private left = false;
   private breath = 0;
 
@@ -54,7 +55,7 @@ export class Loads {
     const l = st.load ?? null, foot = ON_FOOT.has(st.mode);
     this.w = damp(this.w, l ? 1 : 0, l ? 7 : 5, dt);
     if (!l && this.w < 0.004) { this.w = 0; this.arms = 0; return; }
-    if (l) { this.how = l.how as LoadHow; this.left = !!l.left; }
+    if (l) { this.how = l.how as LoadHow | 'limp'; this.left = !!l.left; }
     this.arms = damp(this.arms, l && foot ? 1 : 0, 10, dt);
     this.heavy = damp(this.heavy, l?.heavy ?? 0, 8, dt); this.tired = damp(this.tired, l?.tired ?? 0, 2.5, dt);
     this.brace = damp(this.brace, l?.brace ?? 0, l?.brace ? 16 : 5, dt); this.low = damp(this.low, l?.low ?? 0, 9, dt);
@@ -64,7 +65,14 @@ export class Loads {
     const air = Math.sin(this.breath * TAU), step = Math.sin(th - 0.2), fall = Math.max(0, Math.cos(2 * th));
 
     // ---- the legs and the trunk: he sinks under it, goes from foot to foot, and drops a little on to each
-    if (foot) {
+    if (foot && this.how === 'limp') {
+      // a sound leg lifts him as he goes over it; the bad one does not: he stays down on it and is off it again, his trunk goes with it and comes back; when he stands his weight is on the other
+      const bad = Math.max(0, -Math.sin(th + 0.15)) ** 1.5, good = Math.max(0, step), rest = 1 - amp;
+      p.hips.y -= (0.012 * rest + (0.115 * bad - 0.012 * good) * amp) * k * s;
+      p.hips.x += (0.045 * rest + (0.03 * good - 0.012 * bad) * amp) * k * s;
+      p.hipsRot.z += (0.05 * rest + 0.06 * bad * amp) * k; p.spine.z += (0.09 * bad * amp - 0.05 * rest) * k; p.chest.z += (0.08 * bad * amp - 0.03 * rest) * k; p.head.z -= 0.09 * bad * amp * k;
+      p.spine.x += (0.07 + 0.07 * bad * amp) * k; p.chest.x += 0.06 * k; p.neck.x -= 0.05 * k; p.head.x -= 0.04 * k;
+    } else if (foot) {
       p.hips.y -= (0.035 * k + 0.045 * k * amp * fall + 0.13 * set + 0.07 * this.low * w) * s;
       p.hips.x += 0.034 * k * amp * step * s;
       p.hipsRot.z += 0.07 * k * amp * step;
@@ -72,7 +80,7 @@ export class Loads {
       // a spread stance when he plants
       for (const sd of SIDES) p.foot(sd).pole.x += (sd === 'L' ? 1 : -1) * 0.5 * set;
     }
-    const lean = this.how === 'back' ? 0.13 + 0.25 * this.heavy : this.how === 'corner' ? 0.05 + 0.06 * this.heavy : -0.05 - 0.09 * this.heavy;
+    const lean = this.how === 'limp' ? 0 : this.how === 'back' ? 0.13 + 0.25 * this.heavy : this.how === 'corner' ? 0.05 + 0.06 * this.heavy : -0.05 - 0.09 * this.heavy;
     if (foot) {
       const down = lean * w + 0.16 * set;
       p.hipsRot.x += down * 0.42; p.spine.x += down * 0.36; p.chest.x += down * 0.22; p.neck.x -= down * 0.5; p.head.x -= down * 0.32;
@@ -103,6 +111,8 @@ export class Loads {
       // a seat of the forearm, the hand round the far knee
       case 'arm': put('L', 0.1, -0.24, 0.25, 0.85, -0.6, -0.1, 0.55); break;
       case 'arms': for (const sd of SIDES) put(sd, 0.13, -0.25, 0.24, 0.9, -0.5, -0.1, 0.55); break;
+      // the free hand on his side
+      case 'limp': put('L', 0.13, -0.27, 0.13, 0.95, -0.2, -0.35, 0.35); break;
       case 'front': for (const sd of SIDES) put(sd, 0.24, -0.25, 0.34, 0.7, -0.7, -0.2, 0.4); break;
       case 'corner': {
         const l0 = clamp(this.low, 0, 1);
