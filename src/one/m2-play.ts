@@ -110,7 +110,8 @@ const BEATS: Record<M2Beat, Beat> = {
 export const mission: Mission = {
   id: 'm2', beats: M2, starts: BEATS,
   places: { wall: { build: wall, mark: 'foot' }, station: { build: station }, nine: { build: nine }, roof: { open: (host) => TrainGame.open(host) }, market: { build: market, mark: 'stair' } },
-  scenes: { carried: 'wall', burnt: 'burnt-stair', fair: 'fair', alone: 'ledge', view: null, platform: 'station', rent: null, bridge: null, thieves: 'car-nine', 'one-minute': null, home: null },
+  // (the wall says for itself whose words come next: m2/climb-words.ts)
+  scenes: { view: null, platform: 'station', rent: null, bridge: null, thieves: 'car-nine', 'one-minute': null, home: null },
   retry: { king: 'again' }, streets: { bridge: 'street-before', drop: 'street-before' }, after: 'street-after', ends: 'pillar',
   async opened(game) {
     if (game.id === 'wall') await head(climbOf(game).yun, 'yun');
