@@ -93,10 +93,7 @@ def cut(T, names):
     d, _ = T.export(sel, names)
     if os.environ.get('FOUR') == '1':      # beams and floors with a post over a gap in four blocks, see fourcut.py
         global sawn
-        import fourcut; d, sawn = fourcut.cut(d, T.City, T.pins)
-        if os.environ.get('MOVED'):      # and their cuts moved by this part of a block, see movedcore.py
-            if 'PRIVATE, movedcore.py' not in open(core.__file__).read(): sys.exit('MOVED asks for a core.py made by movedcore.py: set CORE')
-            sawn['moved'], sawn['refused'] = (lambda far: fourcut.move(d, T.City, T.pins, far, float(os.environ['MOVED']), set(far if os.environ.get('SETTLE') else ())))(fourcut.spans(d, T.City, sawn['spots']))
+        import fourcut; fourcut.able(core); by = float(os.environ.get('MOVED') or 0); d, sawn = fourcut.cut(d, T.City, T.pins, by, not by or bool(os.environ.get('SETTLE')))
     c0 = T.City(json.loads(json.dumps(d)), log=lambda *a: None); T.touching(d, c0); T.feet_lost(d, c0, T.export.uncut); T.set_wind(d, c0)
     if WIND:
         global blew
