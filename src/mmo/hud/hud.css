@@ -84,6 +84,11 @@
 .mmo-plate.asleep .bar { display: none; } .mmo-plate.asleep span { color: #f0cfa0; } .mmo-plate.elite span, .mmo-plate.rare span { color: #ffcf6e; } .mmo-plate.named .bar { display: none; }
 .mmo-number { position: absolute; left: 0; top: 0; font: 800 22px/1 system-ui, sans-serif; color: #fff; -webkit-text-stroke: 3.5px #140c0c; paint-order: stroke fill; white-space: nowrap; } .mmo-number.heavy { font-size: 27px; color: #ffe3b0; } .mmo-number.crit { font-size: 32px; color: #ffc93d; } .mmo-number.weak { font-size: 18px; color: #c9c2b6; } .mmo-number.mine { color: #ff6a52; font-size: 24px; } .mmo-number.word { font-size: 17px; color: #ddd2bd; } .mmo-number.word.good { color: var(--neon); } .mmo-number.word.big { font-size: 23px; color: var(--neon); } .mmo-number.xp { font-size: 18px; color: #dcb6ff; }
 
+/* at the edge of the picture: red, who is not in it; gold, where to go */
+.mmo-pointer { position: absolute; left: 0; top: 0; width: 40px; text-align: center; } .mmo-pointer i { display: block; width: 32px; height: 32px; margin: 0 auto; } .mmo-pointer i::before { content: ""; display: block; width: 100%; height: 100%; background: linear-gradient(#ffb09f, #e23c26); clip-path: polygon(50% 0, 96% 72%, 50% 50%, 4% 72%); } .mmo-pointer { filter: drop-shadow(0 0 2px #000) drop-shadow(0 1px 3px #000); } .mmo-pointer span { font-size: 13px; font-weight: 700; }
+.mmo-pointer.goal i::before { background: linear-gradient(#ffeebc, #dca23c); } .mmo-pointer.goal.in i { transform: none !important; } .mmo-pointer.in i::before { clip-path: polygon(50% 12%, 82% 50%, 50% 88%, 18% 50%); } .mmo-pointer.hot i::before { animation: mmo-hot .3s ease-in-out infinite alternate; } @keyframes mmo-hot { to { background: #fff1d0; scale: 1.25; } }
+.mmo-fight { margin: 4px 0 0; font-size: 15px; font-weight: 600; color: #ffc2b2; }
+
 /* ---- what the page has already: the goal moved in above, the old health line is gone, captions stand over the bar */
 .has-mmo #hp { display: none; } .mmo-on { --caption-low: 126px; } .has-mmo #rough { top: auto; left: auto; right: calc(20px + var(--safe-right, 0px)); bottom: calc(16px + var(--safe-bottom, 0px)); translate: none; } .has-mmo #count { right: auto; left: calc(20px + var(--safe-left, 0px)); top: calc(158px + var(--safe-top, 0px)); border-right: 0; border-left: 3px solid #f0c878; }
 @media (min-width: 701px) and (min-height: 501px) { .mmo-on .hint-box { top: calc(env(safe-area-inset-top, 0px) + max(136px, 19%)); } }
@@ -103,7 +108,7 @@
   .mmo-menu { position: absolute; right: calc(var(--r) + 112px); top: var(--t); display: grid; place-items: center; width: 44px; height: 44px; padding: 11px; box-sizing: border-box; pointer-events: auto; touch-action: manipulation; color: var(--brass-lit); background: var(--lacquer); border: 1px solid var(--brass-dark); border-radius: 50%; } .mmo-menu .icon { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 }
 /* upright: whom he fights under both, over his head */
-@media (max-aspect-ratio: 1/1) and (max-width: 700px) { .mmo-target, .mmo-target.boss { top: calc(var(--t) + 196px); width: min(270px, 70vw); } .mmo-menu { right: var(--r); top: auto; right: calc(var(--r) + 110px); top: var(--t); } }
+@media (max-aspect-ratio: 1/1) and (max-width: 700px) { .mmo-target, .mmo-target.boss { top: calc(var(--t) + 200px); width: min(270px, 70vw); } .mmo-track .goals .stands:not(:only-child) { display: none; } .mmo-me-bars { width: 134px; } }
 /* on its side: goal beside the round map is too low for the thumbs, so it stands under him */
-@media (max-height: 500px) and (min-aspect-ratio: 1/1) { .mmo-side { flex-direction: row-reverse; align-items: flex-start; width: auto; gap: 10px; } .mmo-track { display: none; } .mmo-zone { display: none; } .mmo-target { top: var(--t); } }
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) { .mmo-side { flex-direction: row-reverse; align-items: flex-start; width: auto; gap: 10px; } .mmo-track { position: absolute; right: 112px; top: 50px; width: max-content; max-width: 210px; margin: 0; padding: 3px 8px 5px; } .mmo-track .stands { display: none; } .mmo-zone { display: none; } .mmo-target { top: var(--t); } }
 @media (prefers-reduced-motion: reduce) { .mmo-me.low .mmo-medal, .mmo-log p { animation: none; } }

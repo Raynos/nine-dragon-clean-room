@@ -13,12 +13,12 @@ const COLOUR: Record<Mark['kind'], string> = { goal: '#f7cf6b', giver: '#f7cf6b'
 
 export class Compass {
   readonly root = h('aside', 'mmo-side'); readonly plan = new Plan(REACH + MORE, SCALE); readonly canvas = h('canvas', 'mmo-round');
-  private readonly g = this.canvas.getContext('2d')!; private readonly zone = h('div', 'mmo-zone'); private readonly quest = h('strong', 'mmo-quest'); private readonly far = h('span', 'mmo-far'); private readonly tasks = h('div', 'mmo-tasks'); private tasksAre = ''; private size = 0; private beat = 0;
+  private readonly g = this.canvas.getContext('2d')!; private readonly zone = h('div', 'mmo-zone'); private readonly quest = h('strong', 'mmo-quest'); private readonly far = h('span', 'mmo-far'); private readonly fight = h('p', 'mmo-fight'); private readonly tasks = h('div', 'mmo-tasks'); private tasksAre = ''; private size = 0; private beat = 0;
   constructor(private readonly mmo: Mmo, o: { quest: string; goal: HTMLElement }) {
     this.canvas.setAttribute('role', 'img'); this.canvas.setAttribute('aria-label', 'Map of what is round you'); this.quest.textContent = o.quest;
-    this.root.append(h('div', 'mmo-disc', this.canvas), this.zone, h('div', 'mmo-track', h('div', 'mmo-main', this.quest, this.far), o.goal, this.tasks));
+    this.root.append(h('div', 'mmo-disc', this.canvas), this.zone, h('div', 'mmo-track', h('div', 'mmo-main', this.quest, this.far), o.goal, this.fight, this.tasks));
   }
-  draw(dt: number, now: Seen, to: Vec | null): void {
+  draw(dt: number, now: Seen, to: Vec | null, comes: Vec | null = null): void {
     const { hero, cam, fight } = now, p = hero.pos, { mmo, g } = this; this.beat += dt; this.plan.follow(fight.phys, p, dt, MORE - 4, !!now.deck);
     const box = this.canvas.clientWidth || 150, dpr = Math.min(2, devicePixelRatio || 1), size = Math.round(box * dpr); if (size !== this.size) { this.size = size; this.canvas.width = this.canvas.height = size; }
     const r = size / 2, k = (r - 5 * dpr) / REACH, yaw = cam.look.yaw, c = Math.cos(yaw), s = Math.sin(yaw), rim = r - 9 * dpr, on = (at: Vec): [number, number, number] => { const x = (at.x - p.x) * k, z = (at.z - p.z) * k; return [r + x * c - z * s, r + x * s + z * c, Math.hypot(x, z)]; };
@@ -34,7 +34,12 @@ export class Compass {
     // him: an arrow the way his body stands
     const face = hero.facing, fx = Math.sin(face), fz = Math.cos(face), hx = fx * c - fz * s, hz = fx * s + fz * c, a = 7.5 * dpr; g.beginPath(); g.moveTo(r + hx * a, r + hz * a); g.lineTo(r - hx * a * 0.7 - hz * a * 0.62, r - hz * a * 0.7 + hx * a * 0.62); g.lineTo(r - hx * a * 0.28, r - hz * a * 0.28); g.lineTo(r - hx * a * 0.7 + hz * a * 0.62, r - hz * a * 0.7 - hx * a * 0.62); g.closePath(); g.strokeStyle = '#0b0809'; g.lineWidth = 2.4 * dpr; g.stroke(); g.fillStyle = '#fff6e2'; g.fill();
     const nx = r + s * (r - 9 * dpr), nz = r - c * (r - 9 * dpr); g.beginPath(); g.arc(nx, nz, 7.5 * dpr, 0, 7); g.fillStyle = '#120d0e'; g.fill(); g.strokeStyle = '#d3a650'; g.lineWidth = 1.2 * dpr; g.stroke(); g.fillStyle = '#ffe2a0'; g.font = `700 ${9.5 * dpr}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', nx, nz + 0.5 * dpr);
-    say(this.zone, mmo.zone ?? ''); const d = to ? Math.hypot(to.x - p.x, to.y - p.y, to.z - p.z) : 0; say(this.far, to ? `${Math.round(d)} m${to.y - p.y > 2.6 ? ' up' : to.y - p.y < -2.6 ? ' down' : ''}` : ''); this.drawTasks(p);
+    say(this.zone, mmo.zone ?? ''); const d = to ? Math.hypot(to.x - p.x, to.y - p.y, to.z - p.z) : 0; say(this.far, to ? `${Math.round(d)} m${to.y - p.y > 2.6 ? ' up' : to.y - p.y < -2.6 ? ' down' : ''}` : ''); this.drawFight(now, comes); this.drawTasks(p);
+  }
+  /** what a fight asks of him, counted: how many are left here, or how many are on their way and how far off */
+  private drawFight(now: Seen, comes: Vec | null): void {
+    const p = now.hero.pos, men = now.fight.foes.filter((f) => f.alive && f.awake && !f.staged), far = (q: Vec): number => Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z), here = men.filter((f) => far(f.pos) < 14), names = new Set(men.map((f) => f.name)), who = names.size === 1 ? [...names][0] : 'Enemies';
+    say(this.fight, men.length === 1 && named(men[0]) ? `Beat ${men[0].name}` : here.length ? `${who}: ${men.length} left` : men.length ? `${who}: ${men.length} on the way, ${Math.round(Math.min(...men.map((f) => far(f.pos))))} m` : comes ? `More are coming, ${Math.round(far(comes))} m` : ''); this.fight.hidden = !this.fight.textContent;
   }
   private drawTasks(p: Vec): void {
     const far = (at?: Vec | null): string => (at ? `${Math.round(Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z))} m` : ''), is = JSON.stringify(this.mmo.tasks.map((t) => [t, far(t.at)])); if (is === this.tasksAre) return; this.tasksAre = is;

@@ -28,6 +28,7 @@ export interface Now {
   /** the screen is his: no film, no talk, no black */ show: boolean;
   /** what his hands may do here */ hands: 'all' | 'walk' | 'none';
   /** where he has to go now, if the beat says so */ to: Vec | null;
+  /** where the next enemies come from, as long as they are not there yet */ comes?: Vec | null;
 }
 interface Slot { id: WayId; root: HTMLElement; art: HTMLElement; key: HTMLElement; count: HTMLElement; was: string }
 const SKILL: Record<SkillId, DeedId> = { rise: 'swallow', reversal: 'gale', sweep: 'thunder', ultimate: 'dragon' };
@@ -68,7 +69,7 @@ export class Hud {
     if (!now.show) return;
     const { fight, hero } = g, f = fight.fighter, low = f.hp > 0 && f.hp < f.maxHp * 0.3;
     this.hp.set(f.hp, f.maxHp, dt); this.breath.set(hero.stamina, M.staminaMax, dt); say(this.level, String(this.mmo.level)); this.frame.classList.toggle('low', low); this.root.classList.toggle('low', low); this.root.classList.toggle('fighting', fight.fighting);
-    this.drawBuffs(g); this.drawBar(g, now); this.drawXp(); this.target.draw(dt, fight, hero.pos); this.compass.draw(dt, g, now.to); this.over.draw(dt, g); this.drawLog(dt);
+    this.drawBuffs(g); this.drawBar(g, now); this.drawXp(); this.target.draw(dt, fight, hero.pos); this.compass.draw(dt, g, now.to, now.comes); this.over.draw(dt, g); this.over.points(g, now.to, now.comes ?? null); this.drawLog(dt);
   }
 
   private drawBuffs(g: Seen): void {

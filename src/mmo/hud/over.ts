@@ -12,11 +12,14 @@ const NAMES = 8, FAR = 32, ASLEEP = 16;
 /** s a number flies */
 const FLIES = 0.95;
 interface Plate { el: HTMLElement; level: HTMLElement; name: HTMLElement; hp: HTMLElement; stagger: HTMLElement; foe: Foe | null; seen: boolean; look: number }
+/** at the edge of the picture: where somebody is who is not in it, and where he has to go */
+interface Pointer { el: HTMLElement; way: HTMLElement; far: HTMLElement }
+const POINTERS = 4;
 interface Number { el: HTMLElement; at: Vec; t: number; dx: number; up: number }
 
 export class Over {
-  readonly root = h('div', 'mmo-over'); private readonly plates: Plate[] = []; private readonly free: HTMLElement[] = []; private readonly numbers: Number[] = []; private readonly v = new Vector3(); private side = 1;
-  clear(): void { for (const p of this.plates) { p.foe = null; p.el.hidden = true; } for (const n of this.numbers.splice(0)) this.gone(n); }
+  readonly root = h('div', 'mmo-over'); private readonly plates: Plate[] = []; private readonly free: HTMLElement[] = []; private readonly numbers: Number[] = []; private readonly v = new Vector3(); private side = 1; private readonly pointers: Pointer[] = [];
+  clear(): void { for (const p of this.plates) { p.foe = null; p.el.hidden = true; } for (const p of this.pointers) p.el.hidden = true; for (const n of this.numbers.splice(0)) this.gone(n); }
   private gone(n: Number): void { n.el.remove(); this.free.push(n.el); }
 
   number(at: Vec, text: string, cls: string): void {
@@ -28,6 +31,23 @@ export class Over {
     if (e.type === 'hit') { const { hit } = e; if (hit.blocked && hit.amount <= 0) this.number(over(hit.foe), 'Blocked', 'word'); else if (hit.amount > 0) this.number({ x: hit.at.x, y: Math.max(hit.at.y, hit.foe.pos.y + 1), z: hit.at.z }, String(Math.round(hit.amount)), hit.crit || hit.behind ? 'crit' : hit.heavy ? 'heavy' : hit.blocked ? 'weak' : ''); }
     else if (e.type === 'hurt' || e.type === 'scathed') { if (e.amount > 0) this.number({ x: g.hero.pos.x, y: g.hero.pos.y + 1.5, z: g.hero.pos.z }, `-${Math.round(e.amount)}`, 'mine'); }
     else if (e.type === 'parry') this.number(e.at, e.precise ? 'Perfect parry' : 'Parried', 'word good'); else if (e.type === 'evade' && e.slip) this.number({ x: g.hero.pos.x, y: g.hero.pos.y + 1.7, z: g.hero.pos.z }, 'Dodged', 'word good'); else if (e.type === 'broken') this.number(over(e.foe), 'Staggered', 'word big');
+  }
+
+  /** where on the screen it is; `out`: not in the picture, and then it is the place at the edge on the way to it, and `turn` the way there (rad) */
+  private find(g: Seen, at: Vec): { x: number; y: number; out: boolean; turn: number } {
+    const { camera } = g, v = this.v.set(at.x, at.y, at.z).applyMatrix4(camera.matrixWorldInverse), tan = Math.tan(camera.fov * Math.PI / 360), w = innerWidth, h = innerHeight, behind = v.z > -0.1, d = Math.max(0.1, Math.abs(v.z)), nx = v.x / (d * tan * camera.aspect), ny = -v.y / (d * tan);
+    const edge = Math.min(w, h) < 500 ? [26, 26, 118, 92] : [54, 54, 140, 150], x = (nx * 0.5 + 0.5) * w, y = (ny * 0.5 + 0.5) * h; if (!behind && x > edge[0] && x < w - edge[1] && y > edge[2] * 0.7 && y < h - edge[3] * 0.6) return { x, y, out: false, turn: 0 };
+    // (behind him is down, and to the side he would turn to)
+    let dx = behind ? v.x : nx * camera.aspect, dy = behind ? d : ny; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; const cx = w / 2, cy = (edge[2] + h - edge[3]) / 2, k = Math.min((dx > 0 ? w - edge[1] - cx : cx - edge[0]) / Math.max(1e-3, Math.abs(dx)), (h - edge[3] - cy) / Math.max(1e-3, Math.abs(dy)));
+    return { x: cx + dx * k, y: cy + dy * k, out: true, turn: Math.atan2(dx, -dy) };
+  }
+  /** `to`: where he has to go; `comes`: where the next ones come from, before they are there */
+  points(g: Seen, to: Vec | null, comes: Vec | null): void {
+    const { hero, fight } = g, far = (p: Vec): number => Math.hypot(p.x - hero.pos.x, p.y - hero.pos.y, p.z - hero.pos.z), men = fight.foes.filter((f) => f.alive && f.awake && !f.staged).sort((a, b) => Number(!!b.act) - Number(!!a.act) || far(a.pos) - far(b.pos)), all: { x: number; y: number; turn: number; out: boolean; cls: string; text: string }[] = [];
+    const add = (at: Vec, cls: string, always: boolean): void => { const s = this.find(g, at); if ((!s.out && !always) || all.length >= POINTERS || all.some((o) => Math.hypot(o.x - s.x, o.y - s.y) < 46)) return; all.push({ ...s, cls: `${cls}${s.out ? '' : ' in'}`, text: `${Math.round(far(at))} m` }); };
+    if (to && far(to) > 2.5) add({ x: to.x, y: to.y + 0.6, z: to.z }, 'goal', true); for (const f of men) add({ x: f.pos.x, y: f.pos.y + 1.2, z: f.pos.z }, f.act && !f.act.tell.done ? 'foe hot' : 'foe', false); if (comes && !men.length) add(comes, 'foe', true);
+    while (this.pointers.length < all.length) { const way = h('i'), far = h('span'), el = h('div', 'mmo-pointer', way, far); this.root.append(el); this.pointers.push({ el, way, far }); }
+    this.pointers.forEach((p, i) => { const s = all[i]; p.el.hidden = !s; if (!s) return; const cls = `mmo-pointer ${s.cls}`; if (p.el.className !== cls) p.el.className = cls; p.el.style.transform = `translate(-50%, -50%) translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`; put(p.way, 'transform', `rotate(${s.turn.toFixed(2)}rad)`); say(p.far, s.text); });
   }
 
   draw(dt: number, g: Seen): void {
