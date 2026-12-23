@@ -3,6 +3,7 @@ few surfaces of the bridge's, the keepers' and the Black Streets' sheets.
 
   python3 -I tools/look/catalogue/ferry.py <painted> <out>    then make.mjs with ferry.json"""
 import math, os, random, sys
+from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import add, both, by, cross, flat, heap, kit, sub, unit, write, TAU, W
 from bunks import FOLD
@@ -10,7 +11,7 @@ from ward import smooth
 PAINTED, OUT = sys.argv[1:3]
 CELLS = ['brick', 'warm', 'cold', 'roof', 'fish', 'ice', 'crate', 'dried', 'red_paper', 'cream_paper', 'coil', 'bamboo', 'jar', 'stove', 'oranges', 'shrine']
 PARTS = {'plaster': (195, 72, 240, 112), 'frame': (262, 2, 505, 10), 'dark': (524, 10, 530, 240), 'clay': (290, 880, 330, 940), 'soot': (330, 840, 430, 860), 'wood': (822, 864, 968, 964), 'neon_red': (90, 540, 190, 720), 'neon_cream': (420, 580, 500, 660), 'pole': (842, 520, 872, 760), 'glaze': (20, 800, 230, 960), 'blue': (560, 30, 620, 80), 'grey_cloth': (560, 470, 700, 500)}
-Ferry = kit(f'{PAINTED}/ferry/mockup.png', CELLS, PARTS, ('hemp', 'timber', 'wood', 'frame'), {'hemp': (f'{PAINTED}/keeper/mockup.png', (772, 283, 1020, 311)), 'timber': (f'{PAINTED}/black/mockup.png', (775, 578, 985, 638)), 'cloth': (f'{PAINTED}/bridge/mockup.png', (264, 400, 500, 505)), 'gold': (f'{PAINTED}/bridge/mockup.png', (540, 30, 740, 230))})
+Ferry = kit(f'{PAINTED}/ferry/mockup.png', CELLS, PARTS, ('hemp', 'timber', 'wood', 'frame'), {'hemp': (f'{PAINTED}/keeper/mockup.png', (772, 283, 1020, 311)), 'timber': (f'{PAINTED}/black/mockup.png', (775, 578, 985, 638)), 'cloth': (f'{PAINTED}/bridge/mockup.png', (264, 400, 500, 505)), 'gold': (f'{PAINTED}/bridge/mockup.png', (540, 30, 740, 230)), 'neon_pink': Image.new('RGB', (64, 64), (255, 104, 158))})
 
 
 def face(m, mat, P, u, v, w, h, per, tint=W, n=(0, 0, 1)):
@@ -48,10 +49,10 @@ def corners(m, mat): [m.tube(mat, [(x, y, .001), (x, y + .002, .001)], .001, 3, 
 def fish_bracket(m):
     """the iron that carries the fish: hang it on a wall; .9 wide, 2.5 high; the glass is a thing of its own"""
     m.stick('soot', (-.02, -1.22, .1), (-.02, 1.25, .1), .06, .05, tint=(1.8, 1.8, 1.9)); [m.stick('soot', (-.38, y, .1), (.38, y, .1), .045, .04, (0, 1, 0), (1.8, 1.8, 1.9)) for y in (-.72, .08, .62)]; [m.stick('soot', (0, y, 0), (0, y, .1), .05, .05, tint=(1.6, 1.6, 1.7)) for y in (-1.05, 1.1)]; [m.outside('soot', (-.09, y - .11, 0), (.09, y + .11, .02), 'xXzZY', (1.6, 1.6, 1.7)) for y in (-1.05, 1.1)]; m.outside('soot', (-.15, -1.25, .04), (.13, -1.05, .17), 'xXzZY', (1.4, 1.4, 1.5)); m.tube('soot', smooth([(.05, -1.24, .1), (.2, -1.3, .06), (.3, -1.2, .02), (.32, -.9, .02)], 2), .012, 5, .3, (1.2, 1.2, 1.2)); [m.turned('clay', (x, y, .12), [(.02, 0), (.014, .02), (.014, .05)], 6, 'z', (1.3, 1.3, 1.3)) for x, y in ((-.3, .62), (.3, .62), (-.3, .08), (.3, .08), (-.25, -.72), (.25, -.72), (0, -1.0), (0, 1.0))]; corners(m, 'soot')
-def tubes(m, lines, mat): [m.tube(mat, [add(p, (0, 0, .175)) for p in l], .0125, 5, .6, (1.3, .75, .7) if mat == 'neon_red' else (1.1, 1, .9)) for l in lines]
+def tubes(m, lines, mat): [m.tube(mat, [add(p, (0, 0, .175)) for p in l], .024 if mat == 'neon_pink' else .018, 6, .6, W if mat == 'neon_pink' else (1.1, 1, .9)) for l in lines]
 def fish_glass(m):
-    """the fish's outline in glass tube: the same origin as fish-bracket; it glows red"""
-    L, eye, scale = neon_curve(); tubes(m, L, 'neon_red'); corners(m, 'neon_red')
+    """the fish's outline in glass tube: the same origin as fish-bracket; it glows pink"""
+    L, eye, scale = neon_curve(); tubes(m, L, 'neon_pink'); corners(m, 'neon_pink')
 def fish_scales(m):
     """its eyes and scales, the same origin: they glow cream"""
     L, eye, scale = neon_curve(); tubes(m, eye + scale, 'neon_cream'); corners(m, 'neon_cream')
