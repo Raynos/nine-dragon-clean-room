@@ -27,8 +27,8 @@ const hung = (s: Shape, x: number, z: number, top: number, y: number, power: num
 /** the rooms themselves. Pumps, boards, bottles and what the crew has piled up are out of the art set (props.ts) */
 export const WITHIN: Readonly<Record<number, (k: Kit) => void>> = {
   // two pumps, and one of them has not drawn breath since the crew came
-  [-10]: (k) => { bare(k.s, k.glow.cold, { deep: 5.9, high: 4.5, lit: 0.8 }); hung(k.s, 0.35, -2.1, 4.5, 2.75, 9); mains(k, false); },
-  [-9]: (k) => { bare(k.s, k.glow.cold, { deep: 5.9, high: 4.5, lit: 1.1 }); hung(k.s, 0.35, -2.1, 4.5, 2.75, 12); mains(k, true); },
+  [-10]: (k) => { bare(k.s, k.glow.cold, { deep: 5.9, high: 4.5, lit: 1.5 }); hung(k.s, 0.35, -2.1, 4.5, 2.75, 9); mains(k, false); },
+  [-9]: (k) => { bare(k.s, k.glow.cold, { deep: 5.9, high: 4.5, lit: 2 }); hung(k.s, 0.35, -2.1, 4.5, 2.75, 12); mains(k, true); },
   // whoever makes arms and legs: a counter, behind it what waits for its owner
   [-7]: ({ s, glow }) => {
     bare(s, glow.cold, { deep: 4.6, warm: true }); s.box([-2.05, 0.03, -1.55], [1.2, 0.88, -1.0], W.wood, { bevel: 0.02 }); s.box([-2.12, 0.88, -1.62], [1.27, 0.95, -0.93], TIMBER, { bevel: 0.015 });

@@ -16,6 +16,7 @@ type Row = readonly [x: number, y: number, z: number, long: number, high: number
 export function bayOf(x: number, y: number, z: number): number { const b = Math.floor((((Math.atan2(z, x) / RAD) % 360) + 360) % 360 / 15); return b + 24 * Math.round((y - floorOf(b)) / 23); }
 
 /** white where the clinics are, and every home in a paint of its own */
+const WORN: Paint = { scan: 'plain', tint: [0.42, 0.43, 0.3], wet: 0.15, grime: 0.45 };
 const HOMES: readonly Paint[] = [{ ...P.pink, tint: [2, 1.5, 1.35], grime: 0.3 }, { ...P.teal, tint: [1.7, 2, 1.8], grime: 0.3 }, { ...P.plaster, tint: [2, 1.75, 1.2], grime: 0.3 }, { ...P.plaster, tint: [1.9, 2, 1.9], grime: 0.25 }, { ...P.pink, tint: [2, 1.9, 1.1], grime: 0.3 }, { ...P.plaster, tint: [1.2, 1.7, 2], grime: 0.3 }];
 function homes(s: Shape, light: Turned[]): void {
   const rooms = [ROOMS.living, ROOMS.bedroom, ROOMS.kitchen, ROOMS.workshop];
@@ -53,7 +54,7 @@ export function walls(s: Shape, light: Turned[]): void {
     });
     if (slab || fin || ring) light.push({ x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, yaw: turn * RAD });
   }
-  for (const [x, y, z, l, h, w, turn] of tower.steps as unknown as Row[]) s.at([x, y, z], turn, () => { s.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], W.step, { bevel: 0.015 }); if (l < 0.5) s.box([-l / 2 - 0.004, h / 2 - 0.05, -w / 2 + 0.02], [-l / 2 + 0.06, h / 2 + 0.004, w / 2 - 0.02], W.jade); });
+  for (const [x, y, z, l, h, w, turn] of tower.steps as unknown as Row[]) s.at([x, y, z], turn, () => { s.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], W.step, { bevel: 0.015 }); /* (its edge was painted once: worn through where they tread) */ if (l < 0.5) for (let i = 0, z = -w / 2 + 0.02; z < w / 2 - 0.05; i++) { const n = hash2(Math.round(x * 90 + y * 700), i), end = Math.min(w / 2 - 0.02, z + 0.35 + n * 1.1); s.box([-l / 2 - 0.004, h / 2 - 0.045, z], [-l / 2 + 0.05 + n * 0.035, h / 2 + 0.004, end], WORN); z = end + (n > 0.45 ? 0.12 : 0.02); } });
 }
 /** The rail along the hollow, bay by bay: chrome over a pane of wire, a wooden rail for the hand of whoever walks badly. Solid: `rails` */
 export const RAIL = { x0: -3.55, x1: 0.8, z: 4.33, high: 1.12 } as const;

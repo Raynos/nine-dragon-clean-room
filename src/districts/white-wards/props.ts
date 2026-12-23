@@ -6,6 +6,7 @@ import { Green } from '../../look/green/green';
 import { BEDS, machineOf } from './beds';
 import { FAN_AXIS, FAN_BLADES, PUMP_BELLOWS, openPump, type PumpName } from '../../look/catalogue/pump';
 import { PUMPS } from './below';
+import { CABINET } from './room';
 import { RAD, aside, on, turnOf } from './where';
 
 /** in a bay's own metres; `turn` 0 has its front out to the hollow */
@@ -39,10 +40,10 @@ export async function props({ first = false }: { first?: boolean } = {}): Promis
   const inBay = (to: Green, bay: number, draw: () => void, y?: number): void => { const [x, h, z] = on(bay, 0, 0, 0); to.at([x, y ?? h, z], turnOf(bay), draw); };
   for (const [bay, all] of Object.entries(first ? PUTS : { ...UNDER, ...PUTS })) inBay(g, Number(bay), () => { for (const [name, x, y, z, turn] of all) g.at([x, y, z], turn, () => { set.put(g, name); }); });
   for (const bay of new Set(BEDS.map((b) => b.bay))) {
-    const mine = BEDS.filter((b) => b.bay === bay), up = new Green(), foot = on(bay, 0, FLOOR + BELLOWS[1], 0)[1];
-    inBay(g, bay, () => { for (const b of mine) g.at([b.x, FLOOR, b.z], b.turn, () => { set.put(g, 'ward-bed'); g.at(machineOf(b).at, machineOf(b).turn, () => { set.put(g, 'breath-machine'); if (b.still) g.at([0.42, 0.72, 0.1], 0, () => { set.put(g, 'hand-bag'); }); }); }); });
-    inBay(up, bay, () => { for (const b of mine) up.at([b.x, 0, b.z], b.turn, () => up.at(machineOf(b).at, machineOf(b).turn, () => up.at([BELLOWS[0], 0, BELLOWS[2]], 0, () => { set.put(up, 'breath-bellows'); }))); }, 0);
-    const m = set.mesh(up); m.position.y = foot; m.scale.y = 0.35; m.castShadow = false; things.push(m); if (!mine.every((b) => b.still)) bellows.push(m);
+    const mine = BEDS.filter((b) => b.bay === bay), up = new Green(), still = mine.every((b) => b.still), foot = on(bay, 0, FLOOR + (still ? BELLOWS[1] : CABINET), 0)[1];
+    inBay(g, bay, () => { for (const b of mine) g.at([b.x, FLOOR, b.z], b.turn, () => { set.put(g, 'ward-bed'); g.at(machineOf(b).at, machineOf(b).turn, () => { if (!b.still) return; /* (the others' are cabinets: room.ts) */ set.put(g, 'breath-machine'); g.at([0.42, 0.72, 0.1], 0, () => { set.put(g, 'hand-bag'); }); }); }); });
+    inBay(up, bay, () => { for (const b of mine) up.at([b.x, 0, b.z], b.turn, () => up.at(machineOf(b).at, machineOf(b).turn, () => up.at(b.still ? [BELLOWS[0], 0, BELLOWS[2]] : [0, 0, 0], 0, () => { set.put(up, 'breath-bellows'); }))); }, 0);
+    const m = set.mesh(up); m.position.y = foot; m.scale.y = 0.35; m.castShadow = false; things.push(m); if (!still) bellows.push(m);
   }
   // the great pumps breathe with the small ones
   if (!first) {
