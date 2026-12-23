@@ -7,12 +7,12 @@ import { fruit, greens } from './produce';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
-export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet', 'sack', 'rod'] as const;
+export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet', 'sack', 'rod', 'ice', 'block', 'half', 'chips'] as const;
 export type Thing = (typeof THINGS)[number];
 export const onHead = (t: Thing): boolean => t === 'cut hat' || t === 'helmet';
 
 const hex = (h: number): RGB => new THREE.Color(h).toArray() as RGB;
-const CANE = hex(0xc4ab78), BAR = hex(0x55341f);
+const ICE = hex(0xb4d4de), CANE = hex(0xc4ab78), BAR = hex(0x55341f);
 interface Bit { g: THREE.BufferGeometry; c: RGB; /** 1: it takes the colour of its owner's own thing */ own?: number; /** it shines so much */ glow?: number; rough?: number }
 const rod = (r: number, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, n = 5): THREE.BufferGeometry => {
   const a = new THREE.Vector3(x0, y0, z0), b = new THREE.Vector3(x1, y1, z1), d = b.clone().sub(a), l = d.length();
@@ -56,6 +56,13 @@ function cutHat(): Bit[] {
   out.push({ g: sheet([[0.955, -0.003], [1.012, -0.002], [1.012, 0.011]], true), c: straw.map((c) => c * 0.55) as unknown as RGB, rough: 0.9 });
   return out;
 }
+/** a block of ice, its edges melted uneven, white in the middle and clear at the rim: x wide, y high, z deep, standing at `y0`, so far ahead */
+function jagged(x: number, y: number, z: number, y0: number, ahead = 0): Bit[] {
+  const g = new THREE.BoxGeometry(x, y, z, 4, 3, 3), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getY(i), c = p.getZ(i), melt = 1 - 0.09 * (Math.abs(a / x) + Math.abs(b / y) + Math.abs(c / z)) + 0.035 * Math.sin(a * 31 + b * 23 + c * 37); p.setXYZ(i, a * melt, b * melt, c * melt); } g.computeVertexNormals();
+  return [{ g: g.translate(0, y0 + y / 2, ahead), c: ICE, rough: 0.12, glow: 0.05 }, { g: new THREE.BoxGeometry(x * 0.5, y * 0.03, z * 0.5).translate(0.01, y0 + y * 0.962, ahead), c: hex(0xe8f4f8), rough: 0.35, glow: 0.06 }];
+}
+/** loose pieces of it: so many, in a ring so wide, heaped to `high` */
+const bits = (n: number, ahead: number, wide: number, high = 0): Bit[] => Array.from({ length: n }, (_, i) => { const a = i * 2.4, r = wide * Math.sqrt((i + 0.5) / n), s = 0.022 + 0.02 * ((i * 7) % 5) / 4; return { g: new THREE.OctahedronGeometry(s).rotateX(i).rotateY(a).translate(Math.sin(a) * r, s * 0.6 + high * (1 - 0.45 * (r / wide) ** 2), ahead + Math.cos(a) * r), c: ICE, rough: 0.15, glow: 0.05 }; });
 const slats = (): Bit[] => { const out: Bit[] = [], c = [hex(0x8a6238), hex(0x76522e), hex(0x94703f)]; for (let i = 0; i < 3; i++) { const y = 0.03 + i * 0.085; for (const z of [-0.15, 0.15]) out.push({ g: new THREE.BoxGeometry(0.5, 0.068, 0.014).translate(0, y, z), c: c[i] }); for (const x of [-0.245, 0.245]) out.push({ g: new THREE.BoxGeometry(0.014, 0.068, 0.3).translate(x, y, 0), c: c[(i + 1) % 3] }); } out.push({ g: new THREE.BoxGeometry(0.48, 0.012, 0.29), c: c[1] }); return out; };
 /** what has its own colours: at `x`, `y`, `z` */
 const laid = (all: THREE.BufferGeometry[], x: number, y: number, z: number, rough = 0.6): Bit[] => all.map((g) => ({ g: g.translate(x, y, z), c: [1, 1, 1], rough }));
@@ -104,6 +111,11 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   sack: () => [{ g: sack(0.145, 0.105, 0.31), c: hex(0xa08a62), rough: 0.95 }, { g: sack(0.148, 0.107, 0.055), c: hex(0x8c3b2a), rough: 0.95 }, { g: sack(0.05, 0.035, 0.05).translate(0.02, 0.01, 0.33), c: hex(0x8d7850), rough: 0.95 }],
   // a founder's iron, 2.2 m of it, held through both palms: the hind hand is at 0, a flat blade across its end
   rod: () => [{ g: rod(0.0125, 0, 0, -0.42, 0, 0, 1.76, 6), c: IRON, rough: 0.55 }, { g: new THREE.BoxGeometry(0.13, 0.05, 0.014).translate(0, -0.012, 1.765), c: IRON, rough: 0.7 }, { g: new THREE.TorusGeometry(0.03, 0.009, 4, 10).rotateY(Math.PI / 2).translate(0, 0, -0.448), c: IRON, rough: 0.55 }],
+  // ice: a block on a board before the belly, wrapped in jute below; the same on the floor before whoever breaks it, whole and half; and a small tub full of pieces
+  ice: () => [{ g: new THREE.BoxGeometry(0.5, 0.022, 0.3), c: hex(0x76522e) }, ...jagged(0.44, 0.22, 0.25, 0.012), { g: sack(0.235, 0.05, 0.14).translate(0, 0.045, 0), c: hex(0x8f7c58), rough: 0.95 }],
+  block: () => [...jagged(0.46, 0.3, 0.3, 0, 1.35), ...bits(9, 1.35, 0.42)],
+  half: () => [...jagged(0.24, 0.2, 0.26, 0, 1.35), ...bits(22, 1.35, 0.5)],
+  chips: () => [{ g: new THREE.CylinderGeometry(0.2, 0.165, 0.17, 16, 1, true).translate(0, 0.085, 0), c: hex(0x7c5836) }, { g: new THREE.TorusGeometry(0.196, 0.009, 5, 18).rotateX(Math.PI / 2).translate(0, 0.13, 0), c: IRON, rough: 0.5 }, { g: new THREE.CircleGeometry(0.17, 16).rotateX(-Math.PI / 2).translate(0, 0.03, 0), c: hex(0x3a2a1a) }, ...bits(26, 0, 0.15, 0.15)],
   pack: () => [{ g: sack(0.145, 0.19, 0.085).translate(0, -0.05, -0.05), c: [1, 1, 1], own: 1 }, { g: sack(0.1, 0.075, 0.035).translate(0, -0.12, -0.13), c: HIDE }, { g: sack(0.13, 0.05, 0.07).translate(0, 0.11, -0.06), c: HIDE }],
 };
 
@@ -192,9 +204,9 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
     case 'fan': p.copy(w('handR', -0.1, 1.2, 0.27)); if (d) p.addScaledVector(along('R'), 0.07); q.setFromEuler(_e.set(-0.35, 0.3, 0.5)); return;
     case 'phone': p.copy(w('handR', -0.06, 1.16, 0.3)); p.y += 0.07; p.z += 0.03; q.setFromEuler(_e.set(0.45, 0, 0)); return;
     case 'sword': p.copy(w('hips', 0, 0.98, 0)); p.x += 0.19 * k; p.y += 0.03; p.z += 0.02; q.setFromEuler(_e.set(-0.98, 0.1, 0)); return;
-    case 'crate': p.copy(w('handL', 0.2, 0.93, 0.3)); if (d) p.add(d.wp[d.rig.id.handR]).multiplyScalar(0.5); else p.x = 0; p.y += 0.01; p.z += 0.07; return;
+    case 'crate': case 'ice': case 'chips': p.copy(w('handL', 0.2, 0.93, 0.3)); if (d) p.add(d.wp[d.rig.id.handR]).multiplyScalar(0.5); else p.x = 0; p.y += 0.01; p.z += 0.07; return;
     case 'rod': { const to = _far.copy(w('handL', 0.03, 0.86, 0.52)); if (d) to.addScaledVector(along('L'), 0.07); p.copy(w('handR', -0.17, 1.05, 0.1)); if (d) p.addScaledVector(along('R'), 0.07); q.setFromUnitVectors(Z, to.sub(p).normalize()); return; }
-    case 'tub': case 'stand': p.set(0, 0, 0); return;
+    case 'tub': case 'stand': case 'block': case 'half': p.set(0, 0, 0); return;
     // (as high over the head's joint as the street's own hats: hero/garments.ts, hat)
     case 'cut hat': case 'helmet': {
       if (!d) { p.set(0, tall + 0.09, 0.01); return; }

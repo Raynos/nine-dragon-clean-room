@@ -40,11 +40,33 @@ export default [
   ['beads', 30, async (w) => {
     await w.put([-7.05, DOWN, 101], w.SOUTH, 1200); const v = await w.until((q) => q.use, 5); if (!w.check('there is a table to bet at', v.use === 'Sit down and bet on the beads', w.text(v))) return; await w.key('KeyE'); await w.wait(1800); w.say('   it says:', await w.words()); await w.key('Escape'); await w.wait(800); const n = await w.is(); w.check('he gets up again', n.hp > 0 && Math.abs(n.y - DOWN) < .4, w.text(n));
   }],
+  ['ice man', 300, async (w) => {
+    // (nobody calls him: he comes by himself within four minutes, breaks his ice in the lane between the shops, somebody carries some of it off, and he goes)
+    const now = () => w.p.evaluate(() => { const r = [...window.one.game.extras].find((e) => e.round)?.round; if (!r) return null; const m = r.walkers()[3]; return { leg: r.leg, off: r.off, tubs: r.tubs.size, helps: r.place.size, x: +m.x.toFixed(1), z: +m.z.toFixed(1) }; });
+    await w.put([-5.25, DOWN, 90.8], w.SOUTH, 900); const seen = []; let tubs = 0, helps = 0, r = await now(); if (!w.check('there is an ice man', !!r)) return; const from = Date.now(); let last = 'none';
+    while (Date.now() - from < 280e3) { r = await now(); tubs = Math.max(tubs, r.tubs); helps = Math.max(helps, r.helps); if (r.leg !== last) { last = r.leg; seen.push(`${last} after ${Math.round((Date.now() - from) / 1000)} s at ${r.x}, ${r.z}`); if (last === 'none') break; } await w.wait(250); }
+    w.say('   ', seen.join('; '), `; ${helps} came to help, ${tubs} carried some off`); w.check('the ice man comes by himself, breaks it, laughs and goes', ['comes', 'sets', 'breaks', 'laughs', 'goes', 'none'].every((leg, i) => seen[i]?.startsWith(leg)), seen.join('; ')); w.check('somebody carries some of it off', tubs > 0);
+  }],
+  ['travels', 170, async (w) => {
+    // (out of the market by its own stop, and back into it: M, the district's card, its button)
+    const by = async (id, name) => {
+      await w.key('KeyM'); await w.wait(900); await w.p.evaluate((d) => { const m = window.one.hud.map; m.wide(true); m.city.at = d; }, id); await w.wait(900);
+      const words = await w.p.evaluate(() => [...document.querySelectorAll('.mmo-city button')].filter((b) => b.getBoundingClientRect().width).map((b) => b.textContent.trim())), to = words.find((t) => /^(Travel|By train)/.test(t) && t.includes(name)); return w.check(`the card of ${name} has a button to go there`, !!to, words.join(' | ')) && w.press(to);
+    };
+    await w.put([7.6 - 3.5, DOWN, -.6 + 89], w.WEST, 1500); if (!(await by('dragon-gate', 'Dragon Gate'))) return; let v = await w.until((q) => q.ready && q.y > 249, 60); if (!w.check('from the market up to the square', v.ready && v.y > 249, w.text(v))) return;
+    await w.wait(2500); if (!(await by('night-market', 'Night Market'))) return; v = await w.until((q) => q.ready && Math.abs(q.y - DOWN) < .4, 60); w.check('and back to the stop in the market', v.ready && Math.hypot(v.x - 4.1, v.z - 88.4) < 2 && Math.abs(v.y - DOWN) < .4, w.text(v)); await w.wait(1500); await goes(w, 'and down the aisle from there', [[1, 88.4], [-6, 88.4]], DOWN);
+  }],
   // (beyond the closed ends of the passages the city has solid things that nobody sees: how far out he comes is asked. Whoever is stuck leaps, and may stand on a crate)
   ['ends', 60, async (w) => {
     for (const [what, x, z, to] of [['west', -16.5, 89, -27], ['south-west', -15, 99.4, -27], ['south-east', 16, 99, 28], ['behind the stair', 18.6, 89, 28]]) {
       await w.put([x, DOWN, z], to < 0 ? w.WEST : w.EAST, 600); await w.e.walk(to, z, .5, 5); const v = await w.is(); w.check(`the end of the passage ${what} holds him`, v.x > -19.6 && v.x < 21 && v.y > DOWN - .4 && v.y < DOWN + 2, w.text(v));
     }
+  }],
+  ['stair rail', 120, async (w) => {
+    // (over the rail between the flights, half way up: wherever he comes down, he walks on from there by himself. And out from behind the stair at its foot)
+    const out = async (what) => { const v = await w.is(); w.say(`   ${what}: he is at`, w.text(v)); if (v.y > DOWN + 1.5) return w.check(`${what}: he stands on the stair`, v.hp > 0, w.text(v)); for (const [x, z] of [[18.6, 87.4], [12.6, 87.4], [12.6, 90.6], [18.6, 90.6]]) { await w.e.walk(x, z, .6, 7); const n = await w.is(); if (n.x < 13.4 || n.y < DOWN - 1.5) return w.check(`${what}: he walks out`, true, w.text(n)); } return w.check(`${what}: he walks out`, false, w.text(await w.is())); };
+    for (const x of [15.5, 17.5, 18.5]) { await w.put([x, 226.03 + 12 + (x + 3.5 - 17.1) / 4.33 * 3, 87.6], w.SOUTH, 900); await w.p.keyboard.down('KeyW'); await w.wait(150); await w.key('Space'); await w.wait(1200); await w.key('Space'); await w.wait(1800); await w.p.keyboard.up('KeyW'); await w.wait(1200); await out(`over the rail at ${x}`); }
+    await w.put([18.6, DOWN, 89], w.WEST, 900); await out('from behind the stair');
   }],
   ['up', 90, async (w) => { await w.put([8, DOWN, 88.6], w.EAST); await goes(w, 'from the hall up to the square', [[12.8, 87.4], ...[...FLIGHTS.slice(0, 3)].reverse(), ...[...FLIGHTS].reverse(), ...[...FLIGHTS].reverse(), ...[...FLIGHTS].reverse(), [9.5, 90.7], [3, 90.7]], UP); }],
 ];
