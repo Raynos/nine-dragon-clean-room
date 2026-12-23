@@ -13,6 +13,8 @@ export const card: Card = {
   // (with the long stair from the gate down to the quay, and the lane from its foot)
   box: { min: { x: -101.4, y: 63, z: -48 }, max: { x: -70, y: 121, z: -10 } },
   walk: [{ min: { x: -101.4, y: 109, z: -38 }, max: { x: -80.5, y: 121, z: -10 } }, { min: { x: -94, y: 63, z: -38 }, max: { x: -82.5, y: 112, z: -30 } }, { min: { x: -88, y: 63, z: -48 }, max: { x: -70, y: 70, z: -32 } }],
+  // over the slab to Temple Street's shelf (../temple-street/ledge.ts)
+  ways: [{ at: { x: -100.5, y: ROAD, z: -20.6 }, facing: -121 * Math.PI / 180, wide: 2.6, high: 3.2, over: 3, to: 'temple-street' }],
   // (no leap is meant here: a railing over a hut's roof right under the terrace, 1.7 m of room and no way in from anywhere)
   leaps: [{ min: { x: -86.6, y: 107.4, z: -27 }, max: { x: -84.6, y: 109.4, z: -24.8 } }],
   // the green house on the stair's roof, and the low walls beside it: hers stands before them

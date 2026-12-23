@@ -27,7 +27,7 @@ test('nobody lives in the robbers\' bay', () => { const { min, max } = zone.camp
 
 test('it is open: every spot is inside, and both ends are shut', () => {
   const mine = CARDS.find((c) => c.id === card.id)!, e = new Edge([mine]); expect(mine.open).toBe(true);
-  for (const [k, { at }] of Object.entries(mine.spots)) expect(e.inside(at), k).toBe(true); expect(closed([mine], () => true).length).toBe(3);
+  for (const [k, { at }] of Object.entries(mine.spots)) expect(e.inside(at), k).toBe(true); expect(closed([mine], () => true).map((w) => w.to).sort()).toEqual(['riverside-street', 'temple-stair-low', 'temple-stair-low', 'temple-yard']);
   expect(e.inside(toCity(0, -20, 20))).toBe(false); expect(e.inside(toCity(-3, 0, 70))).toBe(false);
 });
 
@@ -41,6 +41,10 @@ async function feetOn(q: number, s: number) {
 }
 test('he walks from the hollow through the court to the end of the shelf, into the arcade, and to every find on the ledge', async () => {
   const { to, here } = await feetOn(3.5, 6); for (const [q, s] of [[3.2, -1], [2.6, -9], [2, -14], [2.2, -28.2], [2.4, -17], [-3.4, -17], [-3.4, -14.3], [-2.4, -12.4]] as const) expect(to(q, s), `to ${q}, ${s}: he is at ${JSON.stringify(here())}`).toBe(true);
+}, 30000);
+test('over the slab he comes to Lady Sung\'s terrace and back, and beside it the rail holds him', async () => {
+  const { to, here } = await feetOn(3, -27.3); expect(to(6.4, -27.3), JSON.stringify(here())).toBe(true); expect(to(2.4, -27.3)).toBe(true);
+  for (const s of [-29.3, -18]) { const it = await feetOn(edge(s) - 1, s); it.to(edge(s) + 2, s, 2); expect(it.here().q, `${s}`).toBeLessThan(edge(s) - 0.2); }
 }, 30000);
 test('a leap at the wall takes him up to the loft, and he comes down again by himself', async () => {
   const up = async (from: number) => { const { r, here, to } = await feetOn(from, -12); let t = 0; if (from > -2) to(-1, -12, 1); r.hand.press('jump'); to(-7, -12, 2.6, () => { if (++t === 24) r.hand.release('jump'); }); r.run(1); return { ...here(), to }; };

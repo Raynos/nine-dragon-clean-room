@@ -1,11 +1,11 @@
 // What the street kit doesn't know: gaming houses. Lacquered posts, paper windows with a light behind them, a curtain in the door, a tiled eave with lanterns; hers with
 // the red door; the winding gate; strings of lanterns over the street; and its floor.
 import type { Block } from '../../look/kit/block';
-import { lantern } from '../../look/parts/parts';
+import { lantern, rail } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { ball } from '../../look/things/make';
-import { GATE, LANDINGS, LANE, HER, HERS, HOUSES, LONG, MASTS, NORTHWARD, QUAY, RED, ROAD, ROW, SOUTHWARD, lies, on } from './where';
+import { DECKS, GATE, LANDINGS, LANE, HER, HERS, HOUSES, LONG, MASTS, NORTHWARD, OPEN_END, QUAY, RED, ROAD, ROW, SOUTHWARD, lies, on } from './where';
 
 const plain = (r: number, g: number, b: number, more: Partial<Paint> = {}): Paint => ({ scan: 'plain', tint: [r, g, b], wet: 0.2, grime: 0.4, ...more });
 const LACQUER = plain(0.2, 0.026, 0.018, { wet: 0.6 }), DARK: Paint = { scan: 'wood-dark', tint: [0.8, 0.62, 0.46], grime: 0.4, wet: 0.3 }, PAPER = plain(1, 0.56, 0.2, { glow: 0.16, grime: 0 }), WARMER = plain(1, 0.44, 0.13, { glow: 0.2, grime: 0 }), TILE: Paint = { scan: 'tile-brown', tint: [0.5, 0.44, 0.4], grime: 0.7, wet: 0.5 }, GOLD = plain(0.62, 0.38, 0.1, { metal: 1, wet: 0.6, grime: 0.1 }), IRON: Paint = { scan: 'metal-flaking', tint: [0.42, 0.4, 0.38], grime: 0.8, wet: 0.5 }, STONE: Paint = { scan: 'paving-blocks', tint: [0.8, 0.7, 0.58], grime: 0.6, wet: 0.3 }, CORD = plain(0.03, 0.025, 0.02);
@@ -83,6 +83,7 @@ export function byHand(b: Block): void {
   const s = b.walls; HOUSES.forEach(([a, z], i) => { const [x, q] = on(a, ROW); s.at([x, ROAD, q], NORTHWARD, () => games(s, a - z, 5 + i * 2)); });
   { const [x, z] = on(HER[0], HERS); s.at([x, ROAD, z], SOUTHWARD, () => hers(s)); } s.at([GATE.at[0], ROAD, GATE.at[1]], GATE.turn, () => winding(s));
   stair(s); masts(s);
+  for (const y of DECKS) rail(s, OPEN_END.map(([x, z]): V3 => [x, y, z]), { high: 1.1, paint: { scan: 'metal-flaking', tint: [0.16, 0.24, 0.2], grime: 0.6, wet: 0.4 }, every: 1.55 });
   for (const [i, [l, k]] of ([[-4.3, -3.6], [-1.6, -0.6], [1.5, 2.1], [4.9, 2.3]] as const).entries()) { const p = on(l, ROW - 1.2), q = on(k, HERS + 1.3); string(s, [p[0], ROAD + 3.35, p[1]], [q[0], ROAD + 3.5, q[1]], 8, i); }
 }
 /** worn flags of stone, warm, over dark joints: all of the terrace, the strip before her house, and the way to the stair */

@@ -95,11 +95,22 @@ function awnings(s: Shape): void {
     fringe(s, Array.from({ length: n + 1 }, (_, k) => at(k, 3)), 0.23, hue); for (const k of [0, 6, 12]) { const [x, y, z] = at(k, 3); s.tube([[x, 0, z], [x, y + 0.03, z]], 0.032, BAMBOO, 6, true); s.tube([[x, y, z], [-0.18, 4.05, z]], 0.02, BAMBOO, 5); }
   }
 }
-/** the rail goes on from the hollow's (s 0.4) to where the wall stair's landing begins */
-const RAIL = [0.4, -2.8, -6, -9.2, -12.4, -15.6, -18.8, -22, -25.2, -28.4, LEDGE[0]].map((z): V3 => [edge(z) - 0.42, 0.16, z]);
-export function ledge(s: Shape): void { floor(s); rock(s); corner(s); fans(s); lines(s); awnings(s); for (const [k, [q, z]] of BARRELS.entries()) barrel(s, q, z, k); rail(s, RAIL, { high: 0.95, paint: P.iron, every: 1.6 }); s.sweep([[0.2, -0.5], [-0.22, -0.5], [-0.22, 0], [0.2, 0]], RAIL, STONE); }
+/** Over to Lady Sung's street (../riverside-street): its terrace lies a metre off the shelf, as high as this. The rail opens there, and a slab lies across */
+export const OVER = { south: -25.95, north: -28.65, /** the terrace's edge at both */ far: [6.5, 5.85] } as const;
+const post = (z: number): V3 => [edge(z) - 0.42, 0.16, z];
+/** the rail goes on from the hollow's (s 0.4) to where the wall stair's landing begins; at the slab it turns out along its two sides */
+export const RAILS: readonly (readonly V3[])[] = [[...[0.4, -2.8, -6, -9.2, -12.4, -15.6, -18.8, -22, -25.2, OVER.south].map(post), [OVER.far[0], 0.16, OVER.south]], [[OVER.far[1], 0.16, OVER.north], ...[OVER.north, LEDGE[0]].map(post)]];
+/** the slab's stones, a worn sill in the terrace's side, and over it a beam on two posts with their lanterns: one sees from both streets that it goes on here */
+function over(s: Shape): void {
+  const { south, north, far } = OVER, n = 4, wide = (south - north) / n; for (let i = 0; i < n; i++) { const z = north + i * wide, t = (i + 0.5) / n, v = 0.56 + hash2(i, 2270) * 0.16, a = edge(z + wide / 2) - 0.36, b = far[1] + (far[0] - far[1]) * t + 0.12; s.box([a, -0.3, z + 0.008], [b, 0.026 + hash2(i, 2271) * 0.008, z + wide - 0.008], { scan: 'paving-granite', tint: [v * 1.1, v, v * 0.86], grime: 0.5, wet: 0.12 }, { bevel: 0.012 }); }
+  const q = (edge(south) + edge(north)) / 2 - 0.42, high = 3.3; for (const z of [south + 0.12, north - 0.12]) { const p = edge(z) - 0.42; s.box([p - 0.09, 0, z - 0.09], [p + 0.09, high, z + 0.09], P.wood, { bevel: 0.015 }); }
+  s.tube([[edge(south) - 0.42, high - 0.12, south + 0.5], [edge(north) - 0.42, high - 0.12, north - 0.5]], 0.075, P.wood, 8, true); s.tube([[edge(south) - 0.42, high - 0.5, south + 0.12], [edge(north) - 0.42, high - 0.5, north - 0.12]], 0.045, P.wood, 6, true);
+  for (const z of [south - 0.35, north + 0.35]) s.at([edge(z) - 0.42, high - 0.52, z], 0, () => lantern(s, 0.9)); s.lamp({ at: [q + 0.1, high - 1.05, (south + north) / 2], colour: WARM, power: 15, reach: 6.5, kind: 'lamp' });
+}
+export function ledge(s: Shape): void { floor(s); rock(s); corner(s); fans(s); lines(s); awnings(s); for (const [k, [q, z]] of BARRELS.entries()) barrel(s, q, z, k); over(s); for (const line of RAILS) { rail(s, line, { high: 0.95, paint: P.iron, every: 1.6 }); s.sweep([[0.2, -0.5], [-0.22, -0.5], [-0.22, 0], [0.2, 0]], line, STONE); } }
 export const LEDGE_SOLID: readonly Solid[] = [
-  ...RAIL.slice(1).map(([x, y, z], i): Solid => { const [a, , c] = RAIL[i]!, h = Math.atan2(x - a, z - c) / 2; return { x: (x + a) / 2, y: y + 0.45, z: (z + c) / 2, hx: 0.1, hy: 0.6, hz: Math.hypot(x - a, z - c) / 2, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' }; }),
+  ...RAILS.flatMap((line) => line.slice(1).map(([x, y, z], i): Solid => { const [a, , c] = line[i]!, h = Math.atan2(x - a, z - c) / 2; return { x: (x + a) / 2, y: y + 0.45, z: (z + c) / 2, hx: 0.1, hy: 0.6, hz: Math.hypot(x - a, z - c) / 2, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' }; })),
+  { x: 5.55, y: -0.15, z: (OVER.south + OVER.north) / 2, hx: 1.3, hy: 0.15, hz: (OVER.south - OVER.north) / 2, tone: 'floor' }, ...[OVER.south + 0.12, OVER.north - 0.12].map((z): Solid => ({ x: edge(z) - 0.42, y: 1.6, z, hx: 0.1, hy: 1.6, hz: 0.1, tone: 'wall' })),
   ...BARRELS.map(([q, z]): Solid => ({ x: q, y: 0.47, z, hx: 0.27, hy: 0.47, hz: 0.27, tone: 'wall' })),
   // the fans are knee-high: he goes round them and sees over them
   ...BEDS.map(([q, z, hq, hz]): Solid => ({ x: q, y: 0.22, z, hx: hq, hy: 0.22, hz, tone: 'wall' })), /* (no step: the bamboo is as high as what lies on it) */ { x: -4.5, y: (LOFT.y - 0.05) / 2, z: -12, hx: 0.6, hy: (LOFT.y - 0.05) / 2, hz: 1.42, tone: 'wall' }, { x: (LOFT.front + LOFT.back) / 2, y: LOFT.y - 0.15, z: -12, hx: (LOFT.front - LOFT.back) / 2, hy: 0.15, hz: 1.42, tone: 'floor' }, { x: LOFT.back - 0.05, y: LOFT.y + 1.35, z: -12, hx: 0.1, hy: 1.35, hz: 1.42, tone: 'wall' }, { x: ROCK.q + 0.32, y: 0.4, z: (ROCK.north + ROCK.south) / 2, hx: 0.2, hy: 0.4, hz: 2.05, tone: 'wall' },

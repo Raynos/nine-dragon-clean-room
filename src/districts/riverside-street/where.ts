@@ -21,6 +21,8 @@ export const gate = (x: number, z: number): V2 => { const a = GATE.turn * Math.P
 export const WAY: readonly V2[] = [on(-6.8, -1.2), on(-2, -1.3), on(3, -1.5), on(5, -3.6), [-86.2, -24.4], [-84.6, -30.6]];
 /** the edge over the river */
 export const RAIL: readonly [V2, V2] = [on(LONG - 0.08, 3.2), on(LONG - 0.08, -4.6)];
+/** The decks at the head of the stair and on two storeys under it end in the north over the yard, 15 to 46 m up, and the city has no rail there: from its eastern rail's end round to the wall by the stair */
+export const DECKS = [ROAD, 94.66, 79.33] as const, OPEN_END: readonly V2[] = [[-80.55, -35.65], [-85.2, -36.88], [-86.1, -36.1]];
 /** The public stair from the gate down to the quay, flight over flight: the middle of each landing, from the highest down (measured in city 878defec), and the lane from its foot */
 export const LANDINGS: readonly (readonly [number, number, number])[] = Array.from({ length: 17 }, (_, i) => (i % 2 ? [-85.9, 107.4 - 2.55 * i, -33.6] : [-91.6, 107.4 - 2.55 * i, -34.8]));
 export const QUAY = 64;

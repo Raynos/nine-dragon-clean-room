@@ -25,6 +25,8 @@ const PART = (52 - LEDGE[0]) / 10, walk = Array.from({ length: 10 }, (_, i) => {
 });
 export const card: Card = {
   id: 'temple-street', number: 9, name: 'Temple Street', box: { min: { x: -156, y: 104, z: -30 }, max: { x: -97, y: 140.2, z: 48 } },
+  // (the ledge and the arcade north of the hollow: the stair's box and Lady Sung's street lie over them)
+  floor: ([[-12, -29.4], [5.3, -29.4], [6, -26], [6.8, -17.6], [7.3, 0], [7.3, 8], [-12, 8]] as const).map(([q, s]) => { const { x, z } = toCity(q, 0, s); return [x, z] as const; }),
   covers: [
     ...[...FRONT, ...BACK].map(([q, s]) => about(q, s, 2.35, 2.35, -1.2, 21.7)), ...HOUSES.map((h) => about(-6.9, h.s, 5.2, 4.9, -1.45, 9.7)), about(BURIAL.q, BURIAL.s, 2.6, 2.6, -0.1, 5.5),
     // the rooms behind the arcade, whose fronts are new
@@ -37,7 +39,7 @@ export const card: Card = {
   // both ends: the wall stair to the north, in the arcade and out on the shelf, and the great roof to the south. Neither is dressed yet
   ways: [
     { ...mark(-3.85, -29.4, 180), wide: 2.9, high: 4.4, over: 3.7, to: 'temple-stair-low' }, { ...mark(2.25, -29.4, 180), wide: 5, high: 4.4, over: 6, to: 'temple-stair-low' },
-    { ...mark(-5.05, 51.6, 12), wide: 6.4, high: 4.4, over: 6, to: 'temple-yard' },
+    { ...mark(-5.05, 51.6, 12), wide: 6.4, high: 4.4, over: 6, to: 'temple-yard' }, /* (over the slab: ledge.ts) */ { ...mark(5.2, -27.3, 90), wide: 2.6, high: 3.2, over: 3, to: 'riverside-street' },
   ],
   spots: {
     // where one arrives, the counter at the gold beater's, who gives work, something hidden
