@@ -45,6 +45,12 @@ export const CAPS = {
     at: (y: number): [number, number, number] => [spl(HEAD.half, y), spl(HEAD.front, y), spl(HEAD.back, y)],
     rim: (f: number): number => lerp(lerp(0.1, 0.064, ss(0.75, 1.3, f)), -0.026, ss(1.78, 2.3, f)),
   },
+  /** a finished head that is higher and rounder in front (Chow's, measured; below y 0.05 as above) */
+  high: {
+    top: 0.158, nape: -0.022,
+    at: (y: number): [number, number, number] => { const low = ss(0.05, 0.02, y), h = Math.max(0.05, y); return [lerp(spl([[0.05, 0.078], [0.07, 0.07], [0.09, 0.066], [0.11, 0.063], [0.13, 0.055], [0.15, 0.036], [0.158, 0.0002]], h), spl(HEAD.half, y), low), lerp(spl([[0.05, 0.101], [0.07, 0.101], [0.09, 0.098], [0.11, 0.09], [0.13, 0.079], [0.15, 0.052], [0.158, 0.018]], h), spl(HEAD.front, y), low), lerp(spl([[0.05, -0.069], [0.07, -0.072], [0.09, -0.07], [0.11, -0.063], [0.13, -0.048], [0.15, -0.013], [0.158, 0.0178]], h), spl(HEAD.back, y), low)]; },
+    rim: (f: number): number => lerp(lerp(0.1, 0.064, ss(0.75, 1.3, f)), -0.026, ss(1.78, 2.3, f)),
+  },
 } as const;
 /** where the cloth lies at a height and an angle from the front, `off` outside the cap's own shape: x and z */
 export function capAt(fit: keyof typeof CAPS, y: number, a: number, off = 0): [number, number] {

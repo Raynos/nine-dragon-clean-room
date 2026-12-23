@@ -56,7 +56,7 @@ export const CHOW_BODY: Boss = {
   fittings: dressed('built'),
 };
 /** the same for whoever puts her finished head on: the cloth lies close on it */
-export const CHOW_HEAD_BODY: Boss = { ...CHOW_BODY, fittings: dressed('head') };
+export const CHOW_HEAD_BODY: Boss = { ...CHOW_BODY, fittings: dressed('high') };
 
 export interface ChowThings { /** a bed-iron in each hand, along y, its hooked end up. One can be dropped, and handed back to her from a bunk */ left: THREE.Group; right: THREE.Group }
 /** Once, after `create` */
