@@ -18,6 +18,7 @@ import type { Tier } from '../../render/tier';
 import { M } from '../../metrics';
 import type { Ways } from '../../ways/bundle';
 import { TileNav } from '../../ways/nav';
+import { Wide } from '../../ways/wide';
 import { inside, spread, type Box, type Card } from './district';
 import type { Land } from './land';
 
@@ -25,7 +26,7 @@ const meets = (id: CellId, { min, max }: Box): boolean => { const c = cellMid(id
 interface Him { pos: Vec; vel: Vec; grounded: boolean; dead: boolean }
 
 export class CityGround {
-  readonly place: Place; readonly nav = new TileNav(); readonly stream: CellStream; readonly far: FarView<Mesh>;
+  readonly place: Place; readonly nav = new TileNav(); private readonly wide: Wide | null; readonly stream: CellStream; readonly far: FarView<Mesh>;
   /** boxes whose plain pieces are not drawn: a district has its own look there (dress.ts) */
   private readonly hidden = new Map<string, readonly Box[]>();
   private readonly bare = (b: BoxCol): boolean => { if (!this.hidden.size) return false; const s = spread(b); for (const all of this.hidden.values()) for (const box of all) if (inside(s, box)) return true; return false; };
@@ -40,7 +41,7 @@ export class CityGround {
   }
   /** s the game has stood still for ground that was late */ get late(): number { return this.stream.heldFor; }
   private constructor(readonly phys: Physics, readonly cells: Cells, readonly drawing: Drawing, seen: Seen | null, ways: Ways | null) {
-    this.place = new Place(phys);
+    this.place = new Place(phys); this.wide = ways ? new Wide(this.nav.far = new TileNav(), ways) : null;
     this.stream = new CellStream(this.place, { has: (id) => cells.has(id), load: async (id) => this.fresh(id) }, {
       add: (id, data) => { drawing.add(id, this.madeAt.get(id) === this.turns ? data as PageCell : this.fresh(id)); this.far.isNear(id, true); const t = ways?.tile(id); if (t) this.nav.put(id, t); },
       remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.nav.drop(id); },
@@ -54,7 +55,7 @@ export class CityGround {
   }
 
   /** once a tick, before anybody moves. False: ground he could touch is missing, and time stands still */
-  tick(h: Him): boolean { this.stream.tick(h.pos, h.vel, h); this.nav.work(); return !this.stream.holds(h.pos, h.vel); }
+  tick(h: Him): boolean { this.stream.tick(h.pos, h.vel, h); this.nav.work(); this.wide?.tick(h.pos); return !this.stream.holds(h.pos, h.vel); }
   /** he has left the city: its ground and all that is drawn of it go. It can't be opened again after that */
   end(): void { this.drawing.dispose(); this.phys.world.free(); }
   /** is the ground there in? */

@@ -21,14 +21,16 @@ const until = async (w, goal, name, seen) => {
     high = v.st === 'move' ? v.y : Math.max(high, v.y); fell = Math.max(fell, high - v.y); if (v.dead) break;
     if (v.area === name || Math.hypot(v.x - goal.x, v.z - goal.z) < 1.5 && Math.abs(v.y - goal.y) < 1.5) break;
     if (Math.hypot(v.x - at.x, v.y - at.y, v.z - at.z) > 1) { at = v; still = 0; } else still += STEP / 1000;
-    if (still > 3 && Math.round(still * 20) % 60 === 0) { hops++; w.say('   he hangs, and leaps:', said(v)); await w.key('Space', 80); } if (still > STUCK) break;
+    if (still > 3 && Math.round(still * 20) % 60 === 0) { hops++; w.say('   he hangs, and leaps:', said(v)); await w.key('Space', 80); } if (still > STUCK || hops > 12) break;
   }
-  await w.p.keyboard.up('KeyW'); return w.check(`by the arrow to ${name}`, !v.dead && still <= STUCK && fell < 6, `${t.toFixed(0)} s, ${hops} leaps where he hung, deepest fall ${fell.toFixed(1)} m; ${said(v)}`);
+  await w.p.keyboard.up('KeyW'); if (hops > 12 || still > STUCK) lost = true; return w.check(`by the arrow to ${name}`, !v.dead && still <= STUCK && hops <= 12 && fell < 6, `${t.toFixed(0)} s, ${hops} leaps where he hung, deepest fall ${fell.toFixed(1)} m; ${said(v)}`);
 };
-const seen = [];
+/** he hung for good: there is no use in going on that way */ let lost = false; const seen = [];
 export default [
   ['square', 90, async (w) => { if (!(await w.arrives('dragon-gate/stop'))) return; await w.wait(1500); await look(w, GOALS.down); await w.wait(1500); const v = await look(w, GOALS.down); w.check('the arrow knows a way on foot', v.left > 300, said(v)); }],
-  ...DOWN.map((name) => [name, 290, (w) => until(w, GOALS.down, name, seen)]),
+  ...DOWN.map((name) => [name, 290, (w) => (lost ? w.say('   (he hung before)') : until(w, GOALS.down, name, seen))]),
   ['street', 120, async (w) => { const v = await look(w, GOALS.down); w.check('he stands in the Black Streets', v.area === 'Black Streets', said(v)); }],
-  ...UP.map((name) => [`back ${name}`, 290, (w) => until(w, GOALS.up, name, seen)]),
+  // (up again he begins at the bottom, wherever the way down has ended)
+  ['bottom', 60, async (w) => { lost = false; const { x, y, z } = GOALS.down; await w.put([x, y, z], 0, 2000); }],
+  ...UP.map((name) => [`back ${name}`, 290, (w) => (lost ? w.say('   (he hung before)') : until(w, GOALS.up, name, seen))]),
 ];

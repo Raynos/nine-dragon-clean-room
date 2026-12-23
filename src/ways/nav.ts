@@ -32,6 +32,7 @@ export class TileNav implements Nav {
   /** counts whatever changes the ground: a search that goes on over frames begins again */
   changes = 0;
   readonly trips = new Trips();
+  /** the same floors further round him (wide.ts): what shuts here shuts there as well */ far: TileNav | null = null;
 
   private static slot(id: CellId): number { const [i, j, k] = id.split(',').map(Number); return (i * CELLS + j) * CELLS + k; }
   put(id: CellId, t: Tile): void {
@@ -145,8 +146,9 @@ export class TileNav implements Nav {
   /** Something has fallen: nobody walks on these floors any more, from this moment, also when a tile has been away and comes back. The
    *  box is of what was lost, a hand's width over its top. `by`: whose it was, to open it again
    *  (and before a tile felt anew is put in: that one knows what is gone) */
-  close(min: Vec, max: Vec, by = '', /** only these floors within the box: for what stands askew or leans */ on?: On): number { this.closed.push({ min: { ...min }, max: { ...max }, by, on }); return this.shutIn(min, max, on); }
+  close(min: Vec, max: Vec, by = '', /** only these floors within the box: for what stands askew or leans */ on?: On): number { this.far?.close(min, max, by, on); this.closed.push({ min: { ...min }, max: { ...max }, by, on }); return this.shutIn(min, max, on); }
   open(by: string): void {
+    this.far?.open(by);
     this.closed = this.closed.filter((c) => c.by !== by); this.changes++;
     for (const t of this.tiles) if (t?.shut) t.shut = null; for (const c of this.closed) this.shutIn(c.min, c.max, c.on);
   }

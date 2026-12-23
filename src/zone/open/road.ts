@@ -15,7 +15,7 @@ export default {
   async begin(o) {
     if (o.inside) return; const { CARDS, whose } = await import('../city/district'), { doors, long, road } = await import('../city/road'), { game: { hero }, mmo, fight, visit: { quests } } = o, gates = doors(CARDS, (id) => quests.done(id));
     /** the corners to a gate or a goal, by where that is */ const ways = new Map<string, { way: Way | null; from: Vec; asked: number; /** where he last got on, and when */ at: Vec; since: number }>(); let t = EVERY, clock = 0;
-    const nav = fight.nav as { ask?(a: Vec, b: Vec, done: (way: Vec[] | null) => void, walks?: boolean): void; nearest(p: Vec, r?: number): Vec | null; lineClear(a: Vec, b: Vec): boolean };
+    /* (the floors further round him: those of the enemies end 64 m off) */ const floors = fight.nav as unknown as { far?: object | null }, nav = (floors.far ?? floors) as { ask?(a: Vec, b: Vec, done: (way: Vec[] | null) => void, walks?: boolean): void; nearest(p: Vec, r?: number): Vec | null; lineClear(a: Vec, b: Vec): boolean };
     /** the next corner on the way to `at`; that itself while nobody knows of one */
     const corner = (at: Vec): Vec => {
       const p = hero.pos, key = `${at.x.toFixed(1)} ${at.y.toFixed(1)} ${at.z.toFixed(1)}`, has = ways.get(key), w = has?.way; if (has && gap(p, has.at) > 1) { has.at = { ...p }; has.since = clock; }
