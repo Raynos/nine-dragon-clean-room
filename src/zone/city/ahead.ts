@@ -1,14 +1,14 @@
 // The way up to the city is long when he stands before the door. So its files are fetched while he is still somewhere else: they lie in the
 // browser's own store then, and the city finds them there. The open districts' shapes are drawn in a worker (shapes.ts). On the page itself nothing is unpacked or built, so nothing he plays is held up.
 import now from '../../../pages/city/now.json';
-import { folder, landFile, waysFiles } from './files';
+import { folder, landFile, waysFile } from './files';
 
 let on: Promise<void> | null = null;
 const fetches = async (url: string): Promise<void> => { const a = await fetch(url, { priority: 'low' }); if (!a.ok) throw new Error(`${a.status} for ${url}`); await a.arrayBuffer(); };
 /** Asked twice it does it once; when something didn't come, the next one who asks tries again */
 export function ahead(): Promise<void> {
   return (on ??= (async () => {
-    for (const url of [`${folder()}/${now.file.split('/').pop()!}`, ...waysFiles(now.city), landFile(now.city)]) if (url) await fetches(url);
+    for (const url of [`${folder()}/${now.file.split('/').pop()!}`, waysFile(now.city), landFile(now.city)]) if (url) await fetches(url);
     await import('./open'); const { CARDS, codeOf } = await import('./district'); const { hasShapes, shapesOf } = await import('./shapes'); for (const c of CARDS) if (c.open) await codeOf(c.id);
     // (the page asks for this on a desktop only)
     await Promise.all(CARDS.filter((c) => c.open && hasShapes(c.id)).map((c) => shapesOf(c.id, { phone: false })));

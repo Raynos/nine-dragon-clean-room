@@ -81,6 +81,8 @@ export const seen = ({ unseen = [] }: Pick<Card, 'unseen'>, { x, y, z }: Vec, wa
 const cards = import.meta.glob<Card>('../../districts/*/card.ts', { eager: true, import: 'card' }), looks = import.meta.glob<(o: Asked) => Promise<Looks>>('../../districts/*/look.ts', { import: 'load' });
 /** `?fence=0`, on a development server only: no district counts as open, nor after a mission (`after`). Then there is no border (edge.ts) and every spot is known, for whoever builds */
 export const FENCE = !(import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).get('fence') === '0');
+/** every card, those that wait too: the floors of the enemies and the hook points are felt for all of them, before their district is let in */
+export const EVERY: readonly Card[] = Object.values(cards);
 export const CARDS: readonly Card[] = Object.values(cards).filter((c) => !c.waits).map((c) => (FENCE ? c : { ...c, open: undefined, ...(c.after && { after: { ...c.after, card: { ...c.after.card, open: undefined } } }) }));
 /** only its code is fetched, nothing made of it */
 export const codeOf = async (id: string): Promise<void> => { await looks[`../../districts/${id}/look.ts`]?.(); };

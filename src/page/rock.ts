@@ -141,6 +141,12 @@ export class RockLand implements Land {
     const x = (p: number[]): number => (p[0] - r.c[0]) * ux + (p[2] - r.c[2]) * uz, z = (p: number[]): number => (p[0] - r.c[0]) * wx + (p[2] - r.c[2]) * wz, y = (p: number[]): number => p[1] - r.c[1];
     return [(p) => x(p) - hx, (p) => -x(p) - hx, (p) => y(p) - hy, (p) => -y(p) - hy, (p) => z(p) - hz, (p) => -z(p) - hz];
   }
+  /** The planes of a room, for the wall of another one that looks `out` this way: a room that begins right behind that wall takes it away, or a skin of rock
+   *  would stand between two rooms that only touch. Floors and ceilings (null) stay: there may be a storey under them */
+  private joined(r: Room, out: readonly number[] | null): ((p: number[]) => number)[] {
+    const planes = this.planes(r, 0.004), a = (r.yaw * Math.PI) / 180; if (!out) return planes; const x = out[0] * Math.cos(a) - out[2] * Math.sin(a), z = out[0] * Math.sin(a) + out[2] * Math.cos(a), at = x < -0.999 ? 0 : x > 0.999 ? 1 : z < -0.999 ? 4 : z > 0.999 ? 5 : -1;
+    return planes.map((f, i) => (i === at ? (p) => f(p) - 0.012 : f));
+  }
   /** what of a polygon is outside a room */
   private outside(poly: number[][], planes: ((p: number[]) => number)[]): number[][][] {
     if (planes.some((f) => poly.every((p) => f(p) >= 0))) return [poly];
@@ -163,16 +169,16 @@ export class RockLand implements Land {
   /** The walls, floor and ceiling of each room, where they are in the rock and not in the next room: in one piece where all of it is rock, in pieces of a metre where it comes out */
   private roomFaces(put: (t: Tri) => void): void {
     for (const r of this.rooms) {
-      const a = (r.yaw * Math.PI) / 180, axes = [[Math.cos(a), 0, -Math.sin(a)], [0, 1, 0], [Math.sin(a), 0, Math.cos(a)]], others = this.rooms.filter((o) => o !== r).map((o) => this.planes(o, 0.004)), airs = this.airs(this.bankOf(this.row(r.c[0], r.c[2])));
+      const a = (r.yaw * Math.PI) / 180, axes = [[Math.cos(a), 0, -Math.sin(a)], [0, 1, 0], [Math.sin(a), 0, Math.cos(a)]], others = this.rooms.filter((o) => o !== r), airs = this.airs(this.bankOf(this.row(r.c[0], r.c[2])));
       type At = { p: number[]; q: Row }; const mix = (m: At, n: At, t: number): At => ({ p: mix3(m.p, n.p, t), q: between(m.q, n.q, t) });
       for (let ax = 0; ax < 3; ax++) for (const sign of [-1, 1]) {
-        const u = (ax + 1) % 3, v = (ax + 2) % 3, point = (s: number, t: number): At => { const p = [0, 1, 2].map((i) => r.c[i] + axes[ax][i] * sign * r.half[ax] + axes[u][i] * s + axes[v][i] * t); return { p, q: this.row(p[0], p[2]) }; };
+        const u = (ax + 1) % 3, v = (ax + 2) % 3, open = others.map((o) => this.joined(o, ax === 1 ? null : axes[ax].map((n) => n * sign))), point = (s: number, t: number): At => { const p = [0, 1, 2].map((i) => r.c[i] + axes[ax][i] * sign * r.half[ax] + axes[u][i] * s + axes[v][i] * t); return { p, q: this.row(p[0], p[2]) }; };
         const lay = (s0: number, s1: number, t0: number, t1: number): void => {
           const quad = [point(s0, t0), point(s1, t0), point(s1, t1), point(s0, t1)], reach = Math.hypot(s1 - s0, t1 - t0) * 0.6, near = airs.filter((fs) => !fs.some((f) => quad.every((c) => f(c.p, c.q) >= reach)));
           if (near.length && Math.max(s1 - s0, t1 - t0) > 1) { if (s1 - s0 > t1 - t0) { const m = (s0 + s1) / 2; lay(s0, m, t0, t1); lay(m, s1, t0, t1); } else { const m = (t0 + t1) / 2; lay(s0, s1, t0, m); lay(s0, s1, m, t1); } return; }
           if (sign > 0) quad.reverse(); // (seen from inside)
           let polys = [quad]; for (const fs of near) polys = polys.flatMap((poly) => { const keep: At[][] = []; let left = poly; for (const f of fs) { const [under, over] = split(left, (c) => f(c.p, c.q), mix); if (over.length > 2) keep.push(over); left = under; if (left.length < 3) break; } return left.length < 3 && keep.length < 2 ? [poly] : keep; });
-          let bare = polys.map((poly) => poly.map((c) => c.p)); for (const o of others) bare = bare.flatMap((p) => this.outside(p, o));
+          let bare = polys.map((poly) => poly.map((c) => c.p)); for (const o of open) bare = bare.flatMap((p) => this.outside(p, o));
           for (const p of bare) for (let i = 2; i < p.length; i++) put([p[0], p[i - 1], p[i]]);
         };
         lay(-r.half[u], r.half[u], -r.half[v], r.half[v]);

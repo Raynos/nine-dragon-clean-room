@@ -60,9 +60,9 @@ export function bodiless({ rows, bars }: { rows: readonly Row[]; bars: readonly 
   return out;
 }
 
-export function undress({ city, drawn }: Packed): void {
-  const land = city.land as { water?: CityWater[] }, gone = CARDS.flatMap((k) => k.gone ?? []), plain = [...gone, ...CARDS.flatMap((k) => k.unpainted ?? [])], bare = bodiless(drawn);
-  land.water = land.water?.filter(({ c }) => !CARDS.some((k) => k.covers?.some((b) => inside(point(...c), b))));
+export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS): void {
+  const land = city.land as { water?: CityWater[] }, gone = cards.flatMap((k) => k.gone ?? []), plain = [...gone, ...cards.flatMap((k) => k.unpainted ?? [])], bare = bodiless(drawn, cards);
+  land.water = land.water?.filter(({ c }) => !cards.some((k) => k.covers?.some((b) => inside(point(...c), b))));
   if (gone.length) city.pieces = city.pieces.filter(({ c, size }) => { const r = Math.hypot(size[0], size[2]) / 2; return !gone.some((b) => inside({ x: c[0], y: c[1], z: c[2], hx: r, hy: size[1] / 2, hz: r }, b)); });
   const off = (x: number, y: number, z: number): boolean => plain.some((b) => inside(point(x, y, z), b));
   drawn.rows = drawn.rows.filter(([x, y, z], i) => !bare.rows.has(i) && !off(x!, y!, z!)); drawn.bars = drawn.bars.filter(([x, y, z, u, v, w], i) => !bare.bars.has(i) && !off((x! + u!) / 2, (y! + v!) / 2, (z! + w!) / 2));

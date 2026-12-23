@@ -22,7 +22,7 @@ import { Edge, closed, shuts } from './edge';
 import { came, marksFor, nearest } from './marks';
 import { cityIs } from './now';
 import { CityGround } from './stream';
-import { folder, waysFiles } from './files';
+import { folder, waysFile } from './files';
 import { landOf } from './land';
 import { undress } from './undress';
 
@@ -31,9 +31,8 @@ const rest = (): Promise<void> => new Promise((r) => setTimeout(r));
 
 /** the walking floors of the open parts, felt beforehand for this very city. Without them nobody finds a way */
 async function waysOf(city: string): Promise<Ways | null> {
-  const urls = waysFiles(city);
-  const answers = await Promise.all(urls.map((url) => fetch(url))); if (!urls.length || !answers.every((a) => a.ok)) { console.warn(`no walking floors for the city ${city}`); return null; }
-  return new Ways(await new Blob(await Promise.all(answers.map((a) => a.arrayBuffer()))).arrayBuffer());
+  const url = waysFile(city), answer = url ? await fetch(url) : null; if (!answer?.ok || !answer.body) { console.warn(`no walking floors for the city ${city}`); return null; }
+  return new Ways(await new Response(answer.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 }
 
 /** what each step of the opening took (ms), for whoever measures */
@@ -63,6 +62,6 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks, states: { show: (name, how) => dress.show(name, how) }, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
   await ground.round(from); took('round');
   dress.settled(); void dress.ahead(from); game = await OneGame.over('city', screen, view, parts, { place: ground.place, nav: ground.nav, ready: (p) => ground.ready(p), tick: (h) => { const back = edge.tick(h, M.tick); if (back) game?.put(back); return ground.tick(h); } }, host.drift, host.input, host.told, mark); took('hero');
-  cityIs(ground, (p) => dress.zoneAt(p), (p) => dress.round(p), (id) => dress.stands(id)); Object.assign(window, { __city: { ground, day, built, dress, took: TOOK } });
+  cityIs(ground, (p) => dress.zoneAt(p), (p) => dress.round(p)); Object.assign(window, { __city: { ground, day, built, dress, took: TOOK } });
   return game;
 }

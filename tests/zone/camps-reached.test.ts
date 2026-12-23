@@ -1,15 +1,15 @@
 // Each camp of an open district can be reached on foot from where he gets up in it: over the floors that were felt for the city that is out now
 // (src/zone/city/ways, tools/zone/ways.mjs), with the same finder that shows enemies their way. A wall set before a gang shows here once they are felt anew.
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { expect, test } from 'vitest';
-import { CARDS } from '../../src/zone/city/district';
+import { CARDS, EVERY } from '../../src/zone/city/district';
 import type { Ground } from '../../src/zone/grounds';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
 
-const { city } = JSON.parse(readFileSync('pages/city/now.json', 'utf8')) as { city: string }, DIR = 'src/zone/city/ways', part = (f: string): number => Number(/\.(\d+)\.ways$/.exec(f)?.[1] ?? 0);
-const file = Buffer.concat(readdirSync(DIR).filter((f) => f.startsWith(`${city}.`)).sort((a, b) => part(a) - part(b)).map((f) => readFileSync(join(DIR, f)))), ways = new Ways(new Uint8Array(file).buffer), nav = new TileNav();
+const { city } = JSON.parse(readFileSync('pages/city/now.json', 'utf8')) as { city: string };
+const ways = new Ways(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/ways/${city}.ways`))).buffer), nav = new TileNav();
 for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
 /** (not through look.ts: that fetches pictures) */
 /** Districts that lay a floor of their own on the way: the felt floors are the city's alone and end there, so he starts behind it. That the floor holds is for the district's own test.
@@ -24,3 +24,14 @@ for (const card of open) test(`${card.id}: he gets to each of its camps on foot`
     expect(p ? Math.hypot(p.x - to.x, p.z - to.z) < 2 && Math.abs(p.y - to.y) < 1.2 : null, `${id}, ${name}`).toBe(true);
   }
 }, 60_000);
+/** the floor under a foot, felt or not: at most this far off, up or down as well */
+const NEAR = 1.2;
+/** A gang without floors is missing on the day its district opens (it happened to Porters' Row) */
+// (each test run looks at the open ones only, so that nobody's new camp behind a closed door stops everybody else; `POSTS=all`, which tools/zone/new-city.mjs says, at all)
+for (const card of EVERY.filter((c) => (process.env.POSTS === 'all' || (c.open && !c.waits)) && `../../src/districts/${c.id}/zone.ts` in zones)) test(`${card.id}: there is a floor felt under every post of its gangs`, async () => {
+  const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), bare: string[] = [];
+  for (const { id, mark, bands } of zone?.camps ?? []) for (const [name, p] of [['its mark', mark], ...bands.flatMap((b, n) => b.map((f, i) => [`band ${n + 1}, foe ${i + 1}`, f.at] as const))] as const) {
+    const f = nav.nearest(p, NEAR); if (!f) bare.push(`${id}, ${name}: ${p.x}, ${p.y}, ${p.z}`);
+  }
+  expect(bare).toEqual([]);
+});

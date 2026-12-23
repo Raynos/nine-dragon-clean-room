@@ -12,7 +12,7 @@ import { Ways, packWays } from '../../ways/bundle';
 import { gatesOf, type Gates } from '../../ways/gates';
 import { TileNav } from '../../ways/nav';
 import type { Tile } from '../../ways/tiles';
-import { CARDS, type Box, type Card } from './district';
+import { EVERY, type Box, type Card } from './district';
 import { undress } from './undress';
 
 type Column = { i: number; k: number; lo: number; hi: number };
@@ -29,12 +29,12 @@ export function columns(boxes: readonly Box[]): Column[] {
   } }
   return [...all.values()];
 }
-/** what is baked: the first part, and every district that has a card */
-export const OPEN: readonly Column[] = columns([...FIRST, ...CARDS.flatMap(wide)]);
+/** what is baked: the first part, and every district that has a card, whether open, closed or still waiting */
+export const OPEN: readonly Column[] = columns([...FIRST, ...EVERY.flatMap(wide)]);
 
 /** The floors of these columns, without the gates between them: several processes can each feel some */
 export async function feel(file: Packed, open: readonly Column[]): Promise<Uint8Array<ArrayBuffer>> {
-  undress(file); const cells = new Cells(builtCity(file, places)), phys = await Physics.create(), place = new Place(phys), tiles = new Map<CellId, Tile>();
+  undress(file, EVERY); const cells = new Cells(builtCity(file, places)), phys = await Physics.create(), place = new Place(phys), tiles = new Map<CellId, Tile>();
   // (what stands within 3 m of a column counts, so the cells round it are in as well)
   const round = new Set<CellId>(); for (const { i, k, lo, hi } of open) for (let a = i - 1; a <= i + 1; a++) for (let c = k - 1; c <= k + 1; c++) for (let j = lo - 1; j <= hi + 1; j++) round.add(`${a},${j},${c}`);
   for (const id of round) if (cells.has(id)) place.addCell(id, cells.solid(id));

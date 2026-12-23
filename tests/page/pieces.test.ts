@@ -90,6 +90,8 @@ describe('the ground from its formula', () => {
       b.run(0.3); b.stick(-Math.cos(a), Math.sin(a)); b.run(6); const on = (b.hero.pos.x + 21) * Math.cos(a) - (b.hero.pos.z - 20) * Math.sin(a); p.world.free(); return on;
     };
     expect(await go([room])).toBeCloseTo(-8.7, 0); expect(await go([])).toBeGreaterThan(0);
+    // (the same room made of two that only touch: no skin of rock is left between them, and the back wall stands where it stood)
+    const half = (by: number): Room => ({ ...room, c: [-21 + by * Math.cos(a), 41.9, 20 - by * Math.sin(a)], half: [4.5, 2.2, 3] }); expect(await go([half(4.5), half(-4.5)])).toBeCloseTo(-8.7, 0); expect(await go([half(4.5)])).toBeCloseTo(0.3, 0);
   });
 });
 
