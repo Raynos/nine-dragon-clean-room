@@ -3,6 +3,7 @@
 // On the roof every aerial has its wire, and every wire goes down to a window. One goes over the end of the house, where there is none (side story The Wall).
 //
 //   u   along the gable, from the wall's middle towards the river        v   out from it, over the yard        both in metres, y in the city's height
+import { turned } from '../../look/things/make';
 import type { Vec } from '../../core/hook';
 import type { BoxCol } from '../../core/physics';
 import { hash2 } from '../../core/rng';
@@ -103,7 +104,7 @@ function balcony(s: Shape): void {
 const BULB = { u: 2.05, v: 0.98, y: LEDGE + 2.12 };
 function bulb(s: Shape): void {
   s.tube([[BULB.u, BULB.y + 0.34, FACE], [BULB.u, BULB.y + 0.4, FACE + 0.3], [BULB.u, BULB.y + 0.32, BULB.v]], 0.012, IRON, 6); s.tube([[BULB.u, BULB.y + 0.32, BULB.v], [BULB.u, BULB.y + 0.07, BULB.v]], 0.005, plain(0.02, 0.02, 0.02), 4); s.tube([[BULB.u, BULB.y + 0.1, BULB.v], [BULB.u, BULB.y + 0.04, BULB.v]], 0.02, plain(0.03, 0.03, 0.03), 7, true);
-  s.tube([[BULB.u, BULB.y + 0.045, BULB.v], [BULB.u, BULB.y + 0.01, BULB.v], [BULB.u, BULB.y - 0.045, BULB.v]], 0.031, plain(1, 0.66, 0.34, { glow: 5 }), 9, true);
+  turned(s, [BULB.u, BULB.y - 0.055, BULB.v], [[0, 0], [0.018, 0.004], [0.031, 0.02], [0.034, 0.038], [0.028, 0.062], [0.016, 0.085], [0.015, 0.1]], plain(1, 0.66, 0.34, { glow: 5 }), 14);
 }
 /** all of it, in the city's metres */
 export function endWall(s: Shape): void { wires(s); s.at([MID.x, 0, MID.z], TURN, () => { drain(s); bricks(s); balcony(s); bulb(s); }); s.lamp({ at: v3(gable(BULB.u, BULB.v, BULB.y - 0.12)), colour: [1, 0.62, 0.3], power: 11, reach: 6.5, kind: 'room' }); }

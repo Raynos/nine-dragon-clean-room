@@ -3,7 +3,7 @@
 // (Whom he says he killed, and what his wife knows, comes after mission 8: until then the story rests.) The house itself is the district's: end-wall.ts.
 import type { Lens, Playing } from '../../../../pages/one/types';
 import type { Vec } from '../../../core/hook';
-import { AERIALS, FACE, GAP, INTO, LEDGE, ROOF, TURN, gable } from '../../../districts/riverside/end-wall';
+import { AERIALS, FACE, GAP, INTO, LEDGE, ROOF, TURN, UP, gable } from '../../../districts/riverside/end-wall';
 import type { Outfit, RGB } from '../../../hero/garments';
 import type { Offer } from '../../../zone/open';
 import { Side } from '../../../zone/stories/side';
@@ -52,6 +52,11 @@ const things = new WeakMap<Tools, Things>();
 /** from the yard up to the roof by his line */
 const HOOK: Offer = { id: `${ID} hook`, at: YARD, reach: 4, by: 'grapple', word: 'Hook', press() {} };
 const below = (t: Tools): boolean => t.o.game.hero.pos.y < LEDGE - 1.5, hooks = (t: Tools): Offer[] => (below(t) && t.o.near(YARD, 3.5) ? [HOOK] : []);
+/** The iron hangs steeply over him: his line takes only what lies before him, so he turns to that wall when he stops under it */
+function faces(t: Tools, dt: number): void {
+  const { hero } = t.o.game; if (!below(t) || !t.o.calm || !hero.grounded || Math.hypot(hero.vel.x, hero.vel.z) > 0.3 || !t.o.near(YARD, 3.5)) return;
+  const by = Math.atan2(UP.at[0] - hero.pos.x, UP.at[2] - hero.pos.z) - hero.facing, turn = Math.atan2(Math.sin(by), Math.cos(by)); if (Math.abs(turn) > 0.5) hero.facing += Math.sign(turn) * Math.min(Math.abs(turn), dt * 7);
+}
 const onLedge = (p: Vec): boolean => { const [u, v] = own(p); return p.y > LEDGE - 0.3 && p.y < LEDGE + 2 && u > -3.2 && u < 6.8 && v > -0.6 && v < 1.7; }, atBricks = (p: Vec): boolean => onLedge(p) && Math.abs(own(p)[0] - GAP.u) < 1.7;
 /** from wherever he is, once he knows which wire: up, over the edge, into the cage, along the wall */
 const after = (p: Vec): Vec => (p.y < LEDGE - 1.5 ? YARD : onLedge(p) ? (own(p)[0] > 3 ? SHELF : HOLE) : EDGE);
@@ -61,7 +66,7 @@ function before(t: Tools): Act { return { tick() { if (t.o.calm && (t.o.near(YAR
 function wire(t: Tools): Act {
   const it = things.get(t)!, act = it.side?.act(); it.found = false;
   return {
-    /* (whoever comes down there by himself has followed it as well) */ tick(dt) { if (!it.found) act?.tick?.(dt); /* (a goal to go to counts from 6 m off, and so from the roof already: the place is named only once he is there) */ if (t.o.calm && atBricks(t.o.game.hero.pos)) t.o.knows({ 'wire-end-wall': HERE }); },
+    /* (whoever comes down there by himself has followed it as well) */ tick(dt) { faces(t, dt); if (!it.found) act?.tick?.(dt); /* (a goal to go to counts from 6 m off, and so from the roof already: the place is named only once he is there) */ if (t.o.calm && atBricks(t.o.game.hero.pos)) t.o.knows({ 'wire-end-wall': HERE }); },
     draw: (dt) => { if (!it.found) act?.draw?.(dt); }, offers: () => [...hooks(t), ...(it.found || below(t) ? [] : act?.offers?.() ?? [])],
     /* (up on the roof nothing says which it is: he has to look) */ to() { const p = t.o.game.hero.pos; return below(t) || onLedge(p) || it.found ? after(p) : null; }, end: () => act?.end?.(),
   };
@@ -85,7 +90,7 @@ function bricks(t: Tools): Act {
     if (!t.o.plays(p, (how) => { on = false; game.armed = was; if (how === 'done') { over = true; t.done(); } })) { said.stop(); return; } on = true;
   };
   const ear: Offer = { id: `${ID} bricks`, at: HERE, reach: 1.9, word: 'Listen', press: talk };
-  return { tick() { if (!asked && atBricks(game.hero.pos)) { asked = true; talk(); } }, offers: () => (on || over ? [] : [...hooks(t), ear]), to: () => after(game.hero.pos) };
+  return { tick(dt) { faces(t, dt); if (!asked && atBricks(game.hero.pos)) { asked = true; talk(); } }, offers: () => (on || over ? [] : [...hooks(t), ear]), to: () => after(game.hero.pos) };
 }
 
 export const story: Story = {

@@ -23,7 +23,7 @@ async function open(s: Shelf, over: readonly string[] = ['m7']) {
   const base = { place: 'x', game, visit, fight: r.fight, input: { move: { x: 0, y: 0 } }, clock: visit.city.clock, mmo: new Mmo(), haul, ground: { name: 'Somewhere' }, soon: () => visit.keep() } as unknown as Base; let run!: Run;
   const zone = await Open.begin(base, [{ id: 'one', async begin(o) { run = new Run(o, story); await run.begin(); return { tick(dt) { run.tick(dt); o.offers(run.offers()); }, end: () => run.end() }; } }]);
   let at: Vec = { ...r.hero.pos }; const go = (secs: number): void => { for (let i = 0; i < secs * 60; i++) { Object.assign(r.hero.pos, at); zone.tick(1 / 60); const seen = zone.playing.lens?.(1 / 60); if (seen) eyes.push(seen.eye); } }, stands = (p: Vec): void => { at = { ...p }; go(0.3); };
-  return { quests, heard, eyes, run, go, stands, coins: () => visit.earner.person.coins, says: () => zone.playing.prompt?.text ?? null, hold: () => { held = true; go(1.3); held = false; go(0.2); }, step: () => quests.step(ID)?.id ?? null, end() { visit.keep(); zone.end(); } };
+  return { hero: r.hero, quests, heard, eyes, run, go, stands, coins: () => visit.earner.person.coins, says: () => zone.playing.prompt?.text ?? null, hold: () => { held = true; go(1.3); held = false; go(0.2); }, step: () => quests.step(ID)?.id ?? null, end() { visit.keep(); zone.end(); } };
 }
 const YARD = gable(7.35, 5, 64), HERE = gable(GAP.u + 0.4, 0.9, LEDGE), wireAt = (i: number): Vec => { const { over, at } = AERIALS[i]!, d = Math.hypot(over.x - at.x, over.z - at.z); return { x: over.x - ((over.x - at.x) / d) * 0.7, y: ROOF, z: over.z - ((over.z - at.z) / d) * 0.7 }; };
 
@@ -41,6 +41,10 @@ it('goes from the yard over the roof to the voice, is paid there, and then rests
   const two = await open(s); two.stands(HERE); two.go(1); expect(two.heard).toEqual([]); expect(two.step()).toBe('ming'); expect(two.run.log).toBe(null); two.end();
 }, 60000);
 it('whoever climbs down to the bricks by himself has followed the wire as well', async () => { const one = await open(shelf()); one.stands(gable(3, -2, ROOF)); expect(one.step()).toBe('wire'); one.stands(HERE); one.go(1); expect(one.heard).toEqual([`${ID}/bricks`]); expect(one.step()).toBe('ming'); one.end(); }, 60000);
+it('under the iron he turns to it by himself, so that his line takes it whichever way he came', async () => {
+  const one = await open(shelf()), { hero } = one, off = (): number => Math.abs(Math.atan2(Math.sin(Math.atan2(UP.at[0] - hero.pos.x, UP.at[2] - hero.pos.z) - hero.facing), Math.cos(Math.atan2(UP.at[0] - hero.pos.x, UP.at[2] - hero.pos.z) - hero.facing)));
+  for (const from of [0, 1.6, -1.6]) { hero.facing = from; hero.vel.x = hero.vel.z = 0; one.stands(YARD); one.go(0.6); expect(off(), `from ${from}`).toBeLessThan(0.6); } one.end();
+}, 60000);
 it('the iron lands him on the roof, his line reaches it from the yard, and from the edge he comes down into the cage and not past it', () => {
   const { x, y, z, land } = anchorOf(UP, 'riverside'), far = Math.hypot(x - YARD.x, y - YARD.y - 1.5, z - YARD.z); expect(far).toBeGreaterThan(5); expect(far).toBeLessThan(14.2); expect(land.y).toBe(ROOF); expect(land.z).toBeLessThan(gable(7.35, -0.3, 0).z);
   // solid under him all the way from the cage to the bricks, and no gap he could step into
