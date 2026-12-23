@@ -77,4 +77,7 @@ it('gives a room a sky of its own, and the city its own back as the hour has it 
   i.settles({ children: [] } as never); i.room = [{ at: [1, 2, 3], colour: [1, 1, 1], power: 5, shade: new Float32Array(1) }]; i.own = { sky: [0.5, 0.6, 0.7], ground: [0.1, 0.2, 0.3] }; for (let n = 0; n < 3; n++) { draw(); expect(is()).toEqual([0.5, 0.6, 0.7, 0.1, 0.2, 0.3, 0, 1]); }
   light.sky.value.setRGB(4, 5, 6); light.lift.value.set(1, 0.4); draw(); expect(is()).toEqual([0.5, 0.6, 0.7, 0.1, 0.2, 0.3, 0, 1]); i.own = { sky: [0, 0, 0.1], ground: [0, 0, 0] }; draw(); expect(is()).toEqual([0, 0, 0.1, 0, 0, 0, 0, 1]);
   i.room = i.own = null; draw(); expect(is()).toEqual([4, 5, 6, 1, 1, 1, 1, 0.4]);
+  // (and a sun of its own: the city's is back in its colour, and from where the hour has it)
+  const sun = { value: new Color(3, 2, 1) }, from: unknown[] = [], shines = (): void => i.draw({ x: 1, y: 2, z: 6 }, light as never, 7, [], { needsUpdate: false }, sun, { own: (way) => { from.push(way); } }); i.room = [{ at: [1, 2, 3], colour: [1, 1, 1], power: 5, shade: new Float32Array(1) }]; i.own = { sky: [0.5, 0.6, 0.7], ground: [0, 0, 0], sun: { colour: [0.5, 0.25, 0.125], way: [0, 1, -1] } };
+  shines(); shines(); expect(sun.value.toArray()).toEqual([0.5, 0.25, 0.125]); sun.value.setRGB(6, 5, 4); shines(); expect(sun.value.toArray()).toEqual([0.5, 0.25, 0.125]); expect(from).toEqual([[0, 1, -1], [0, 1, -1], [0, 1, -1]]); i.room = i.own = null; shines(); expect(sun.value.toArray()).toEqual([6, 5, 4]); expect(from.at(-1)).toBeNull();
 });

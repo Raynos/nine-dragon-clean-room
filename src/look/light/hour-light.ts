@@ -40,12 +40,13 @@ export class HourLight {
   /** the picture step's other numbers, if the day may lean them (`DAY`) */
   film?: Film; private lean = 0;
   /** the sun, on every face: a room that no sunbeam reaches holds it at 0 (src/zone/city/indoors.ts) */ readonly colour = common(new THREE.Color()); private readonly eye = common(new THREE.Vector3()); private readonly at = new THREE.Vector3(1e9, 0, 0); private readonly drawn = new THREE.Vector3();
+  /** 1; 0 in a room with a sun of its own, whose shadow map reaches to all its walls */ private readonly wide = common(1);
   private readonly zenith = common(new THREE.Color()); private readonly skyline = common(new THREE.Color()); private readonly glow = common(new THREE.Color()); private readonly way = common(new THREE.Vector3(0, 1, 0));
   constructor(scene: THREE.Scene, private readonly light: CityLight, private readonly haze: Haze | null, shadow = 2048) {
     const s = this.sun, c = s.shadow.camera; s.castShadow = shadow > 0; s.shadow.mapSize.setScalar(shadow || 1); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 420 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; s.shadow.autoUpdate = false; (s.shadow as N).filterNode = softShade(shadow > 1024);
     const far: N = shadow ? smoothstep(NEAR * 0.72, NEAR * 0.92, length(positionWorld.sub(this.eye))) : 1;
     // (the colour is asked once a face, so the grid's answer rides in it)
-    (s as N).colorNode = Fn(() => this.colour.mul(mix(1, light.grids.air(positionWorld).sun, far)))();
+    (s as N).colorNode = Fn(() => this.colour.mul(mix(1, light.grids.air(positionWorld).sun, far.mul ? far.mul(this.wide) : far)))();
     scene.add(s, s.target);
     (scene as N).backgroundNode = this.sky(); this.set(20);
   }
@@ -92,13 +93,22 @@ export class HourLight {
     if (flash === this.flash.value) return; this.flash.value = flash; const h = this.hour, f = (c: readonly number[], k: number): number[] => [c[0] + 2.6 * k * flash, c[1] + 3.1 * k * flash, c[2] + 4.2 * k * flash];
     for (const [u, c, k] of [[this.light.sky, h.sky, 1], [this.haze?.sky, h.sky.map((v, i) => v * h.air[i]), 0.6]] as const) if (u) { const v = f(c, k); (u.value as THREE.Color).setRGB(v[0], v[1], v[2]); }
   }
+  /** The sun of a room, painted or hung on chains (src/zone/city/indoors.ts): it shines from that side, and the shadow map is the room's alone. null: the hour's sun again. Once a picture, after `follow` */
+  own(way: readonly [number, number, number] | null): void {
+    if (!way) { if (this.wide.value === 0) { this.wide.value = 1; this.at.setScalar(1e9); } return; }
+    this.wide.value = 0; this.aims(this.eye.value as THREE.Vector3, new THREE.Vector3(...way).normalize()); this.sun.shadow.needsUpdate = true;
+  }
   /** Once a frame, before it is drawn. */
   follow(eye: THREE.Vector3): void {
     (this.eye.value as THREE.Vector3).copy(eye); const s = this.sun;
     if (this.at.distanceTo(eye) < 4) return;
+    this.at.copy(eye); this.aims(eye, this.way.value as THREE.Vector3); s.shadow.needsUpdate = this.hour.sun[0] > 0.02;
+  }
+  private aims(eye: THREE.Vector3, w: THREE.Vector3): void {
+    const s = this.sun;
     // whole steps of the map's own grid, seen from the sun, so that edges do not crawl
-    this.at.copy(eye); const w = this.way.value as THREE.Vector3, step = (NEAR * 2) / s.shadow.mapSize.x, right = new THREE.Vector3(0, 1, 0).cross(w).normalize(), up = w.clone().cross(right), a = eye.dot(right), b = eye.dot(up);
+    const step = (NEAR * 2) / s.shadow.mapSize.x, right = new THREE.Vector3(0, 1, 0).cross(w).normalize(), up = w.clone().cross(right), a = eye.dot(right), b = eye.dot(up);
     this.drawn.copy(eye).addScaledVector(right, Math.round(a / step) * step - a).addScaledVector(up, Math.round(b / step) * step - b);
-    s.target.position.copy(this.drawn); s.position.copy(this.drawn).addScaledVector(w, 300); s.target.updateMatrixWorld(); s.updateMatrixWorld(); s.shadow.needsUpdate = this.hour.sun[0] > 0.02;
+    s.target.position.copy(this.drawn); s.position.copy(this.drawn).addScaledVector(w, 300); s.target.updateMatrixWorld(); s.updateMatrixWorld();
   }
 }
