@@ -7,6 +7,7 @@ import { zone } from '../../src/districts/west-market/zone';
 import { eliteOf } from '../../src/zone/grounds';
 import { zone as hum } from '../../src/districts/hum-street/zone';
 import { EDGE, FROM, FRONT, LINK } from '../../src/districts/hum-street/where';
+import { zone as drowned } from '../../src/districts/drowned-market/zone';
 import { ring } from '../combat/ring';
 
 it('West Market: two gangs and a patrol on the open road, inside the district, away from the bridge\'s end where he comes in', () => {
@@ -42,4 +43,10 @@ it('Hum Street: three on the narrow gallery, none on the grating or where he com
   for (const c of hum.camps) for (const b of c.bands) { expect(b.length).toBe(3); for (const { at } of b) { const { s, out } = on(at); expect(s).toBeGreaterThan(LINK.to + 2); expect(s).toBeLessThan(42); expect(out).toBeGreaterThan(0.6); expect(out).toBeLessThan(EDGE - 0.6); expect(at.x > c.box.min.x && at.x < c.box.max.x && at.z > c.box.min.z && at.z < c.box.max.z).toBe(true); for (const o of b) if (o.at !== at) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z)).toBeGreaterThan(1.1); } }
   for (const r of hum.rares) for (const p of Object.values(r.spots)) { const { s } = on(p); expect(s).toBeGreaterThan(10); expect(s).toBeLessThan(23); }
   for (const j of hum.jobs) expect(hum.camps.some((c) => j.counts({ den: c.id } as never)), j.name).toBe(true);
+});
+it('Drowned Market: the thieves stand apart in the hall\'s middle, his work and the trader up on the ring', () => {
+  const mid = drowned.camps[0]!, { min, max } = mid.box; expect(drowned.id).toBe('drowned-market'); expect(drowned.camps.length).toBe(1);
+  for (const b of mid.bands) { expect(b.length).toBeGreaterThanOrEqual(3); expect(b.some(eliteOf)).toBe(false); for (const f of b) { expect(f.own, 'a kind that exists').toBeTruthy(); const { at } = f; expect(Math.hypot(at.x - mid.mark.x, at.z - mid.mark.z)).toBeLessThan(4); expect(at.x > min.x && at.x < max.x && at.y > min.y && at.y < max.y && at.z > min.z && at.z < max.z).toBe(true); for (const o of b) if (o.at !== at) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z)).toBeGreaterThan(1.1); } }
+  for (const k of ['stop', 'trader', 'trader-keeper', 'noodles', 'hall']) { const { at } = drowned.spots![k]!; expect(at.x > min.x && at.x < max.x && at.z > min.z && at.z < max.z && at.y < max.y, `${k} is not among them`).toBe(false); }
+  expect(drowned.board!.y - mid.mark.y).toBeGreaterThan(30); for (const j of drowned.jobs) expect(j.counts({ den: mid.id } as never), j.name).toBe(true);
 });
