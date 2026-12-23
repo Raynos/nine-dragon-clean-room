@@ -9,6 +9,7 @@
 //
 // It is over when the city is made and its parts have begun. Nothing is drawn (NO_PICTURE): without a graphics chip one picture of the city takes
 // minutes. So how it looks, whether he can walk, and phones are not seen here. A save: `what` it is, the `row` he presses, and all that the browser `kept`.
+// SHADERS=1 has every shader really made, and `missing` ones are a fault. With it he also makes the save's `journey`, a travel stop. REFUSE=once or always tries that check itself.
 // PROFILE=1 says where each opening's time goes: the page's steps, and the functions that took longest.
 // It needs Chrome, and nothing else (CHROME=/path/to/chrome). ANGLE=metal uses a Mac's graphics chip.
 import { spawn } from 'node:child_process';
@@ -96,7 +97,7 @@ function longest({ nodes, samples, timeDeltas }) {
   for (const [name, secs] of [...took].sort((a, b) => b[1] - a[1]).slice(0, 25)) console.log(`      ${secs.toFixed(1)} s  ${name}`);
 }
 
-async function open({ send, listeners }, address, { name: save, row, kept }) {
+async function open({ send, listeners }, address, { name: save, row, kept, journey }) {
   // (its shaders are read before the city's parts are begun by hand: a refused one is made again when it would be drawn next)
   // (a context of its own: a browser where nobody else has been)
   const { browserContextId } = await send('Target.createBrowserContext'), { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId }), { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
@@ -105,7 +106,7 @@ async function open({ send, listeners }, address, { name: save, row, kept }) {
   const wrong = [], started = Date.now(), listen = ({ method, params, sessionId: from }) => {
     if (from !== sessionId) return;
     if (method === 'Runtime.exceptionThrown') wrong.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
-    if (method === 'Runtime.consoleAPICalled') { const words = params.args.map((arg) => arg.value ?? arg.description).join(' '); if (params.type === 'error' || /^the city goes on without/.test(words)) wrong.push(words); }
+    if (method === 'Runtime.consoleAPICalled') { const words = params.args.map((arg) => arg.value ?? arg.description).join(' '); /* (what the chip refuses is asked for once more: only what is missing in the end is wrong, and that is counted) */ if (SHADERS && /pipeline creation failed/.test(words)) return; if (params.type === 'error' || /^the city goes on without/.test(words)) wrong.push(words); }
   };
   listeners.add(listen); let now = {}, step = '', pressed = false, zone = '', opened = 0;
   try {
@@ -124,7 +125,7 @@ async function open({ send, listeners }, address, { name: save, row, kept }) {
     }
     if (!wrong.length && !(now.town && pressed)) wrong.push(`${pressed ? 'the city is not there' : `no row "${row}" to press`} after ${PATIENCE / 1000} s. Its last step: ${now.step}. It says: ${now.says} ${now.title ?? ''}`);
     if (!wrong.length) {
-      opened = Date.now(); if (SHADERS) await shaded(run, save, wrong); const stood = kept['test-one.stood'];
+      opened = Date.now(); if (SHADERS) await shaded(run, `${save}, opened`, wrong); if (SHADERS && journey && !wrong.length) await goesTo(run, journey, wrong); const stood = kept['test-one.stood'];
       if (stood?.place === 'city' && kept['test-one.stay'] === 'city' && !near(now.pos, stood.at)) wrong.push(`he stood at ${said(stood.at)}, and comes back at ${said(now.pos)}`);
       const parts = await run(begins); ({ zone } = parts); wrong.push(...parts.wrong);
     }
@@ -140,6 +141,15 @@ async function shaded(run, where, wrong) {
   const t0 = Date.now(), from = await run(shades); if (process.env.PROFILE) console.log(`    ${where}: first answer after ${Date.now() - t0} ms`); let now = from; do { await rest(500); now = await run(shades); } while ((Date.now() - t0 < 5000 || now.draws < from.draws + 10 || now.missing) && Date.now() - t0 < 60_000);
   console.log(`    ${where}: ${now.gpu ? 'WebGPU' : 'NOT WebGPU'}, ${now.here} of ${now.asked} shaders made, ${now.draws - from.draws} pictures in ${((Date.now() - t0) / 1000).toFixed(0)} s, ${now.missing} missing, ${now.failed.length} refused${now.failed.length ? `: ${[...new Set(now.failed)].join(', ')}` : ''}`);
   if (!now.gpu) wrong.push('this Chrome has no WebGPU, so no shader was tried'); if (now.missing) wrong.push(`${where}: ${now.missing} shaders are missing. Refused: ${[...new Set(now.failed)].join(', ')}`);
+}
+
+/** Runs in the page: he travels to that stop by the map, as the map itself has it done. Says what is wrong */
+const travels = (to) => { const { city } = window.one.mmo, stop = city?.stops.find((x) => x.id.endsWith(to)); if (!stop) return `there is no stop ${to}, only ${city?.stops.map((x) => x.id).join(', ')}`; city.go(stop.id); return ''; };
+/** Runs in the page: is he there, and is it seen? */
+const arrived = (to) => { const { game, town, veiled } = window.one ?? {}, at = game?.marks?.[to]?.at, p = game?.hero?.pos; return !!town && !veiled && !!at && !!p && Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z) < 25; };
+async function goesTo(run, to, wrong) {
+  const no = await run(travels, to); if (no) { wrong.push(no); return; } const t0 = Date.now(); let there = false; while (!there && Date.now() - t0 < PATIENCE) { await rest(300); there = await run(arrived, to).catch((e) => (/context|navigat/i.test(e.message) ? false : Promise.reject(e))); }
+  if (!there) wrong.push(`he does not come to ${to} in ${PATIENCE / 1000} s`); else { console.log(`    he is at ${to} after ${((Date.now() - t0) / 1000).toFixed(0)} s`); await shaded(run, `on the way to ${to}`, wrong); }
 }
 
 const online = /^https?:/.test(where), server = online ? null : await serve(where), base = online ? where.replace(/\/?$/, '/') : `http://127.0.0.1:${server.address().port}/`;
