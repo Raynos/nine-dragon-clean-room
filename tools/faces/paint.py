@@ -17,6 +17,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter, label
 from scipy.spatial import cKDTree
 
 from mesh import behind, ears, swept, wavy, Rbf, layout, load, normals, raster, sample, save, spread, srgb, turn, weld
+from smear import smear as without_smear
 from points import points
 from shape import LINES, Cams, Head, at
 
@@ -240,6 +241,8 @@ if person.get('style') in ('cropped', 'sides'):  # so short that the painting's 
     scalp = (scalp if person['style'] == 'cropped' else scalp * step(78, 22, y) * step(-92, -104, pos[..., 2])) * (1 - gaussian_filter(known.astype(np.float32), 26))
 if person.get('style') == 'bald':  # nothing grows there, and nothing darkens it
     scalp = np.zeros_like(scalp)
+# hair's shadow on the neck, behind the jaw and under the ear, is not skin either
+colour = without_smear(colour, pos, inside)[1][near[0], near[1]]
 scalp = gaussian_filter(scalp.astype(np.float32), 3)
 root = np.array(person.get('root', [.0085, .0068, .0062]), np.float32)
 if person.get('style') in ('cropped', 'sides'):  # the same stubble goes on where no painting reaches: its tone and its grain

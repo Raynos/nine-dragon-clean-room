@@ -308,7 +308,7 @@ def turned_over(first, P, twin):
 def nearer(person, lip):
     """the last small step from the sheet to the approved picture, which outranks it: how much narrower the mouth is, and
     how many millimetres higher the under side of the nose, the lips and the chin stand. Measured, not guessed"""
-    to = {'mouth': 1, 'nose': 0, 'lips': 0, 'chin': 0, 'temple': 0, 'cheek': 0, 'inner': 0, 'thin': 0, 'upper': 0, 'full': 0, 'broad': 0, 'ears': 1, 'lug': 74, 'top': 0, 'dome': 0, 'back': 0, 'fold': 0, 'wings': 0} | person.get('nearer', {})
+    to = {'mouth': 1, 'nose': 0, 'lips': 0, 'chin': 0, 'temple': 0, 'cheek': 0, 'inner': 0, 'thin': 0, 'upper': 0, 'full': 0, 'broad': 0, 'jowl': 0, 'ears': 1, 'lug': 74, 'large': 1, 'out': 0, 'top': 0, 'dome': 0, 'back': 0, 'fold': 0, 'wings': 0} | person.get('nearer', {})
     ys = [-230, -165, lip[152][1], lip[13][1], lip[2][1], lip[168][1], 200]
     up = [0, to['chin'], to['chin'], to['lips'], to['nose'], 0, 0]
 
@@ -335,6 +335,10 @@ def nearer(person, lip):
         # the whole face so much broader, but not what lies inside the eyes' outer corners and the mouth's
         inside = np.interp(q[:, 1], [lip[13][1] - 16, lip[13][1], lip[2][1], lip[168][1]], [6, 27, 34, 45])
         q[:, 0] += q[:, 0] * to['broad'] * np.clip((np.abs(q[:, 0]) - inside) / 14, 0, 1) * np.interp(q[:, 1], [-165, lip[152][1] - 12, 60, 90], [0, 1, 1, 0]) * np.clip((q[:, 2] + 125) / 45, 0, 1)
+        # the underside of the jaw beside the chin hangs so many millimetres lower: a broad chin or an old one, where the plain head comes to a point
+        beside = np.exp(-((np.abs(q[:, 0]) - 31) / 20) ** 2) * np.clip((q[:, 2] + 75) / 45, 0, 1) * np.clip((lip[13][1] - 14 - q[:, 1]) / 22, 0, 1) * np.clip((q[:, 1] - lip[152][1] + 45) / 25, 0, 1)
+        q[:, 1] -= to['jowl'] * beside
+        q[:, 0] += np.sign(q[:, 0]) * to['jowl'] * .35 * beside
         # the wings of the nose so much narrower
         q[:, 0] -= q[:, 0] * to['wings'] * np.exp(-((q[:, 1] - lip[2][1] - 6) / 12) ** 2) * np.clip((30 - np.abs(q[:, 0])) / 12, 0, 1) * front
         # the fold from the wing of the nose to the corner of the mouth, so many millimetres deep
@@ -350,6 +354,18 @@ def nearer(person, lip):
         # ears that stand out less, from `lug` mm beside the middle on
         x = np.abs(q[:, 0])
         q[:, 0] = np.sign(q[:, 0]) * np.where((x > to['lug']) & (q[:, 2] < -45) & (q[:, 1] > -75) & (q[:, 1] < 35), to['lug'] + (x - to['lug']) * to['ears'], x)
+        if to['large'] != 1:  # ears so many times as high and deep, and the skin round them gives way
+            x = np.abs(q[:, 0])
+            ear = (x > to['lug'] + 4) & (q[:, 2] < -45) & (q[:, 1] > -75) & (q[:, 1] < 35)
+            if ear.sum() > 20:
+                low, high = q[ear, 1:].min(0), q[ear, 1:].max(0)
+                far = np.linalg.norm((q[:, 1:] - (low + high) / 2) / ((high - low) / 2 * 1.15), axis=1)
+                much = np.clip((2.3 - far) / 1.3, 0, 1) * np.clip((x - 45) / 15, 0, 1)
+                q[:, 1:] += (much * (to['large'] - 1))[:, None] * (q[:, 1:] - (low + high) / 2)
+        if to['out']:  # and as broad all along: no tip stands out further than so many mm
+            x = np.abs(q[:, 0])
+            on = (x > to['lug']) & (q[:, 2] < -45) & (q[:, 1] > -95) & (q[:, 1] < 50)
+            q[on, 0] = np.sign(q[on, 0]) * (to['lug'] + to['out'] * np.tanh((x[on] - to['lug']) / to['out']))
         return q
     return go
 
@@ -457,6 +473,8 @@ def warp(person, sheet, body, out):
     print(f'the warp moved the face {moved.mean():.2f} mm on average, {moved.max():.1f} at most; eyes {np.round(eyes - H.eyes, 1).tolist()}')
     if 'forehead' in person:
         before, P = P, brow(P, H.T, *person['forehead'], person['profile'][1])
+    if 'burnt' in person:
+        P = burnt(P, H.T, *person['burnt'])
     keep = {'pos': P, 'pos_before': before if 'forehead' in person else P, 'tri': H.T, 'uv': H.U, 'eyes': eyes, 'radius': H.radius, 'origin': H.O, 'cams': C.v, 'scale': C.v[0],
             'pin_tri': t.pins[0], 'pin_bary': t.pins[1], 'sheet_front': t.got['front'], 'sheet_quarter': t.got['quarter'],
             'raw_front': t.raw['front'], 'raw_quarter': t.raw['quarter'],
@@ -480,6 +498,34 @@ def warp(person, sheet, body, out):
             keep['teeth_pos'] = q + go
             print('teeth moved', np.round(go, 1), 'eyes', np.round(shift, 1))
     np.savez(out, **keep)
+
+
+def burnt(P, T, side, deep, top=0):
+    """An ear that was burnt long ago: its rim thick, lumpy and drawn in, `deep` mm at most, so that it reads as a shape. `side`: -1 her right.
+    With `top` its whole upper part has shrunk by that much more, which is what shows from some steps away: this ear is shorter than the other"""
+    w = weld(P)
+    first = np.unique(w, return_index=True)[1]
+    q = P[first].astype(float)
+    n = normals(P, T, w)[first]
+    out = side * q[:, 0]
+    ear = (q[:, 2] < -45) & (q[:, 2] > -125) & (q[:, 1] > -60) & (q[:, 1] < 42)
+    head = np.percentile(out[(q[:, 2] < -60) & (q[:, 2] > -100) & (q[:, 1] > 45) & (q[:, 1] < 60) & (out > 0)], 90)  # the skull just over it
+    ear &= out > head + 3
+    c = np.median(q[ear], 0)
+    d = q[:, 1:] - c[1:]
+    angle, far = np.arctan2(d[:, 0], d[:, 1]), np.linalg.norm(d, axis=1)  # 0 to the front, up is a quarter turn
+    bins = np.linspace(-np.pi, np.pi, 49)
+    edge = np.array([far[ear & (np.abs(np.angle(np.exp(1j * (angle - b)))) < .16)].max(initial=1) for b in bins])
+    k = far / np.interp(angle, bins, edge)
+    around = lambda at, wide: np.exp(-(np.angle(np.exp(1j * (angle - at))) / wide) ** 2)
+    loose = np.clip((out - head - 5) / 7, 0, 1) * ear  # what stands off the skull
+    dent = (around(2.05, .55) + .55 * around(3.35, .5) if top >= 0 else around(2.05, 1.05)) * np.clip((k - .3) / .7, 0, 1) * loose  # the top corner and a part of the back have shrunk
+    step = np.zeros_like(q)
+    step[:, 1:] -= d / far.clip(1)[:, None] * (deep * dent)[:, None]
+    step[:, 0] += side * deep * .3 * np.clip((k - .6) / .25, 0, 1) * loose * around(2.7, .8)  # and the rim there is swollen
+    print(f'burnt ear: {(dent > .2).sum()} points, {np.linalg.norm(step, axis=1).max():.1f} mm at most')
+    P = P + step[w]
+    return burnt(P, T, side, top, -1) if top > 0 else P
 
 
 def brow(P, T, low, high, profile):

@@ -45,7 +45,7 @@
  },
  "profile": [
   -112,
-  45
+  68
  ],
  "marks": {
   "cornea": [
@@ -91,5 +91,10 @@
  },
  "mirror": "whole",
  "cards": true,
- "hair_seed": 69
+ "hair_seed": 69,
+ "forehead": [
+  15,
+  88
+ ],
+ "root": [0.1, 0.098, 0.094]
 }
