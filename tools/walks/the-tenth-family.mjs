@@ -15,14 +15,14 @@ const holds = async (w, key, secs) => { await w.p.keyboard.down(key); for (let i
 const goes = async (w, what, way, near = .4) => { for (const [i, [x, z]] of way.entries()) { await w.e.walk(x, z, near, 16, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .5) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x.toFixed(1)}, ${z.toFixed(1)}; ${w.text(v)}`); } return w.check(what, true, w.text(await w.is())); };
 /** crates, the crane, the stair, the gate house, posts: middle and half sizes */
 const FIRM = [[-200.8, 229, 1.1, 1.1], [-192.5, 236.7, .7, 1.1], [-183.9, 234.5, .7, 1.1], [-183.9, 243.5, .7, 1.1], [-175, 227.9, 1.1, 1.1], [-184.2, 230, .3, .3], [-202.6, 238.2, .7, 3.8], [-173.8, 242.4, 3.1, 2.9], [-193.2, 226.1, .2, .2], [-184.4, 245.2, .2, .2], [-177.2, 227.4, .2, .2], [-198.75, 242.05, .2, .2], [-171, 226.9, 1.6, 1.6]];
-/** which way now: behind the nearest lamp's back, by steps that lie in nobody's light. Turns the lens that way; false: he stays */
-const steers = (w) => w.p.evaluate((firm) => {
+/** which way now: behind the nearest lamp's back, by steps that lie in nobody's light. Bold: straight into its light, to hook a whistle. Turns the lens that way; false: he stays */
+const steers = (w, bold) => w.p.evaluate(([firm, bold]) => {
   const g = window.one.game, him = g.hero.pos, men = []; g.scene.traverse((o) => { if (o.material?.name === 'Lamp on the floor' && o.visible && o.parent?.visible) men.push({ x: o.position.x, z: o.position.z, f: o.rotation.y }); }); if (!men.length) return null;
-  const off = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), near = men.sort((a, b) => off(a, him) - off(b, him))[0], goal = { x: near.x - Math.sin(near.f) * 1.1, z: near.z - Math.cos(near.f) * 1.1 };
-  const danger = (p) => Math.max(0, ...men.map((m) => { const d = off(m, p); return d < 10.5 ? Math.max(0, Math.cos(Math.atan2(p.x - m.x, p.z - m.z) - m.f) - .35) * (11 - d) : 0; }));
+  const off = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), near = men.sort((a, b) => off(a, him) - off(b, him))[0], ahead = bold ? 3.2 : -1.1, goal = { x: near.x + Math.sin(near.f) * ahead, z: near.z + Math.cos(near.f) * ahead };
+  const danger = (p) => bold ? 0 : Math.max(0, ...men.map((m) => { const d = off(m, p); return d < 10.5 ? Math.max(0, Math.cos(Math.atan2(p.x - m.x, p.z - m.z) - m.f) - .35) * (11 - d) : 0; }));
   let best = null, cost = off(him, goal) + danger(him) * 6; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, p = { x: him.x + Math.sin(a) * 1.4, z: him.z + Math.cos(a) * 1.4 }; if (p.x < -203 || p.x > -169.6 || p.z < 225.8 || p.z > 245.4 || firm.some(([x, z, hx, hz]) => Math.abs(p.x - x) < hx + .45 && Math.abs(p.z - z) < hz + .45)) continue; const c = off(p, goal) + danger(p) * 6; if (c < cost) { cost = c; best = a; } }
   if (best !== null) { g.cam.yaw = best + Math.PI; g.cam.pitch = -.1; } return { left: men.length, goes: best !== null };
-}, FIRM);
+}, [FIRM, bold]);
 
 let there = false;
 const back = async (w, over) => {
@@ -41,10 +41,10 @@ const plays = (key, what) => async (w) => {
   for (let i = 0; i < 1800; i++) {
     v = await now(w); if (v.step !== 'yard') break; const word = v.holds ?? v.use; if (Math.hypot(v.at[0] - at[0], v.at[2] - at[2]) > 4) tries++; at = v.at;
     if (word === 'Take him down' || word === 'Hook his whistle') { did[word] = (did[word] ?? 0) + 1; await w.key('KeyE', 40); await w.wait(60); continue; }
-    const s = await steers(w); left = s?.left ?? 0; await w8(!!s?.goes); await w.wait(80);
+    const s = await steers(w, what === 'stop' && !did['Hook his whistle'] && tries < 4); left = s?.left ?? 0; await w8(!!s?.goes); await w.wait(80);
   }
-  await w8(false); w.say?.(`in the yard: ${said(did)}, caught ${tries} times, ${left} lamps left`); if (!w.check('the yard is clear, and nobody shouted at the end', v.step === 'back', `${said(did)}, caught ${tries} times, ${left} lamps left, ${said(v)}`)) return;
-  await w.wait(6000); const h = (await now(w)).at; await goes(w, 'up to her again', [...(h[0] > -199 ? [[Math.min(h[0], -198), 232.2]] : []), ...UPSTAIRS], .6); v = await hears(w, (q) => q.asks, 60); if (!w.check('they talk at the book', v.asks, said(v))) return;
+  await w8(false); w.say?.(`in the yard: ${said(did)}, caught ${tries} times, ${left} lamps left`); if (what === 'stop') w.check('he hooked a whistle off a man who was sure of him', did['Hook his whistle'] > 0, said(did)); if (!w.check('the yard is clear, and nobody shouted at the end', v.step === 'back', `${said(did)}, caught ${tries} times, ${left} lamps left, ${said(v)}`)) return;
+  await w.wait(6000); const h = (await now(w)).at; await goes(w, 'up to her again', [...(h[0] > -199 ? [[Math.min(h[0], -198), 232.2]] : []), ...UPSTAIRS.slice(0, 2)], .6); /* (at the head of the stair they begin to talk by themselves) */ if (!(await now(w)).talk) await w.e.walk(-202.6, 242.7, .5, 16, { flat: true }); v = await hears(w, (q) => q.asks, 60); if (!w.check('they talk at the book', v.asks, said(v))) return;
   for (let i = 0; i < 3 && !v.chose; i++) { await w.wait(700); await holds(w, key, 1.8); v = await until(w, (q) => !!q.chose, 3); } if (!w.check(`his answer is kept: ${what}`, v.chose === what, said(v))) return;
   if (what === 'stop') { v = await until(w, (q) => q.shown.includes('car-four-man'), 20); w.check('they climb out of the cars', v.done && v.shown.includes('car-four-man') && v.shown.includes('car-seven-boy'), said(v)); let t = ''; for (let i = 0; i < 24 && !/Is this it/.test(t); i++) { await w.wait(500); t = await w.words(900); } w.check('and one asks whether this is it', /Is this it/.test(t), t.slice(0, 200)); await w.wait(9000); if (!(await goes(w, 'he can walk again', [[-201, 243.4]], .6))) return; }
   else {
@@ -52,7 +52,7 @@ const plays = (key, what) => async (w) => {
     await holds(w, 'KeyE', 2); w.check('two seconds are not enough', !(await now(w)).done, ''); await w.wait(600); await holds(w, 'KeyE', 4.8); v = await until(w, (q) => q.done, 4); if (!w.check('it is written', v.done, said(v))) return; await w.wait(4500);
   }
   v = await now(w); w.check('it is paid', v.xp > was.xp && v.coins > was.coins, `${v.xp - was.xp} xp, ${v.coins - was.coins} coins`);
-  await w.again(`in the signal box (${what})`); let t = ''; const later = what === 'stop' ? /Car seven brought it/ : /Car two has got a cat/; for (let i = 0; i < 60 && !later.test(t); i++) { await w.wait(500); t = await w.words(900); } w.check('a week later she says how it is', later.test(t), t.slice(0, 300));
+  await w.p.evaluate(() => window.one.visit.keep()); await w.again(`in the signal box (${what})`); let t = ''; const later = what === 'stop' ? /Car seven brought it/ : /Car two has got a cat/; for (let i = 0; i < 60 && !later.test(t); i++) { await w.wait(500); t = await w.words(900); } w.check('a week later she says how it is', later.test(t), t.slice(0, 300));
   // after the last mission
   await w.p.evaluate(() => { const s = window.one.visit.quests.save; for (let i = 16; i <= 20; i++) { delete s.on[`m${i}`]; s.over.push({ id: `m${i}`, how: 'done' }); } }); await w.put([-197.6, Y, 232.4], w.WEST, 2500); await w.p.evaluate(() => window.one.visit.keep()); await w.again('after the end, in the yard');
   v = await until(w, (q) => q.shown.includes('car-four-man'), 40); w.check('they are back', v.shown.includes('car-four-man') && v.shown.includes('car-seven-boy'), said(v)); const last = what === 'stop' ? /goes round a hill/ : /We kept you a place|He was there/; t = ''; for (let i = 0; i < 30 && !last.test(t); i++) { await w.wait(500); t = await w.words(900); } w.check('and one of them says so', last.test(t), t.slice(0, 300));
