@@ -6,6 +6,7 @@ import { HOUSES, PLAN, RAILS, Y } from '../../src/districts/station-road/plan';
 import { HALL, hall, inHall, RING } from '../../src/districts/station-road/hall';
 import { Shape } from '../../src/look/parts/shape';
 import { people } from '../../src/districts/station-road/people';
+import { gather } from '../../src/zone/gather';
 import { bays } from '../../src/districts/station-road/station';
 import { LAMPS, LONG, LORRIES, on, stands } from '../../src/districts/station-road/things';
 import { WALLS } from '../../src/districts/station-road/walls';
@@ -32,6 +33,10 @@ test('one can walk up the steps into the station: only its doorway is open', () 
   expect(shut).toHaveLength(4); for (const { name, at, half } of stands()) if (at[0] > 180 && at[0] < 190.3) expect(Math.abs(at[2] - door) - half, name).toBeGreaterThan(.9);
 });
 test('nothing stands inside the foot of a railway pier', () => { for (const { name, at } of stands()) for (const z of [6.9, -8.3]) expect(Math.max(Math.abs(at[0] - 186), Math.abs(at[2] - z)), name).toBeGreaterThan(3.3); });
+test('the people in the middle distance stand in nothing, and walk through nothing', () => {
+  const { stands: more, rounds } = gather(people as unknown as Parameters<typeof gather>[0], people.crowd), at = [...more.filter((q) => !q.seat).map((q) => ({ id: q.id, p: q.at })), ...rounds.flatMap((r) => r.along.flatMap((p, i) => { const b = r.along[i + 1] ?? p; return [0, .25, .5, .75].map((k) => ({ id: r.id, p: { x: p.x + (b.x - p.x) * k, y: p.y, z: p.z + (b.z - p.z) * k } })); }))];
+  expect(more.length + rounds.length).toBeGreaterThan(10); for (const { id, p } of at) { for (const q of stands()) expect(Math.hypot(p.x - q.at[0], p.z - q.at[2]) - q.half, `${id} and ${q.name}`).toBeGreaterThan(.2); for (const a of LAMPS) { const [x, , z] = on(a, -3.62).at; expect(Math.hypot(p.x - x, p.z - z), `${id} and a lamp`).toBeGreaterThan(.5); } }
+});
 test('people have room: 0.7 m from one another, and nobody walks through what stands on the road', () => {
   const all = people.stands; all.forEach((a, i) => all.slice(i + 1).forEach((b) => expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id}`).toBeGreaterThan(.7)));
   for (const r of people.rounds) { for (const s of r.stops) expect(r.along[s.at], `${r.id} stops`).toBeDefined(); for (const p of r.along) for (const q of stands()) expect(Math.hypot(p.x - q.at[0], p.z - q.at[2]), `${r.id} and ${q.name}`).toBeGreaterThan(.95); }
