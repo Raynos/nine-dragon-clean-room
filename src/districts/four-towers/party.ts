@@ -85,6 +85,22 @@ function curtain(s: Shape, deg: number): void {
 }
 /** the mullions a curtain hangs at: not beside the door, and not behind the bar */
 export const CURTAINS = [281.25, 303.75, 326.25, 348.75, 11.25, 33.75, 56.25, 123.75, 146.25, 168.75, 191.25, 258.75] as const;
+/** After the Cut: the chair by the glass, where the dance ended (src/one/m17/ballroom.ts, HALL.chair). Nobody sits on it, and round its back there is a black ribbon */
+export const RIBBON = { deg: 76, r: 14.9 } as const;
+export function mourned(s: Shape): void {
+  const { x, z } = round(RIBBON.deg, RIBBON.r), SILKEN: Paint = { scan: 'plain', tint: [.012, .011, .013], wet: .7, grime: .02 }; chair(s, x, z, RIBBON.deg + 180);
+  s.at([x, A.ball + .014, z], RIBBON.deg + 180, () => {
+    // (round the back's gold and velvet; its bow is on the hall's side, with two tails down over the seat)
+    const y = .76, front = -.198, back = -.262, h = .035;
+    for (const [a, b, c, d] of [[-.215, front, .215, front], [.215, front, .215, back], [.215, back, -.215, back], [-.215, back, -.215, front]] as const) { const p = (u: number, w: number, up: number): V3 => [u, y + up, w]; s.quad(p(a, b, -h), p(c, d, -h), p(c, d, h), p(a, b, h), SILKEN); }
+    s.box([-.026, y - .03, front], [.026, y + .03, front + .028], SILKEN, { bevel: .01 });
+    for (const e of [-1, 1]) {
+      const at = (t: number, up: number, out: number): V3 => [e * t, y + up, front + out], two = (a: V3, b: V3, c: V3, d: V3): void => { s.quad(a, b, c, d, SILKEN); s.quad(d, c, b, a, SILKEN); };
+      two(at(.02, -.015, .02), at(.12, -.045, .05), at(.12, .055, .05), at(.02, .015, .02)); two(at(.12, -.045, .05), at(.165, -.02, .03), at(.165, .035, .03), at(.12, .055, .05));
+      two(at(.005, -.02, .02), at(.045, -.02, .02), at(.085, -.15, .034), at(.035, -.15, .034)); two(at(.035, -.15, .034), at(.085, -.15, .034), at(.1, -.3, .06), at(.055, -.265, .06));
+    }
+  });
+}
 export function party(s: Shape): void {
   floor(s); stage(s); bar(s); TABLES.forEach((d, i) => { table(s, d, i); }); for (const d of CURTAINS) curtain(s, d);
   for (const d of [319.75, 3.25, 46.75, 133.75]) s.lamp({ at: arc(d, R, A.ball + 1.75), colour: WARM, power: 30, reach: 7, kind: 'lamp' });

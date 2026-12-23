@@ -3,11 +3,13 @@ import type { Solid } from '../../core/place';
 import { Block } from '../../look/kit/block';
 import { Shape } from '../../look/parts/shape';
 import { overWay } from '../../look/street/over-way';
+import { settledBy } from '../../zone/city/district';
 import type { Shapes } from '../../zone/city/shapes';
 import { GATES, POSTS, WALLS, court, courtFloor } from './court';
 import { lane, laneFloor } from './lane';
 import { A, B, BASIN, BENCHES, C, COLUMN, COLUMNS, COLUMNS_B, COURT, D, DICE, DOOR, HALL, HATCH, HEDGED, HOUSES, LANE, LIFT, LOBBY, OUT, RAFT, ROAD, ROCK, SHOP, TERRACE, TREE, TREES, Y, east, edge, moved, onTerrace } from './plan';
-import { BAND, BAR, R, TABLES, party, round, seats } from './party';
+import { BAND, BAR, R, RIBBON, TABLES, mourned, party, round, seats } from './party';
+import states from './states.json';
 import { furniture, paving, railRuns, rails, treeAt, water } from './road';
 import { north } from './north';
 import { LIGHTS, TERRACE_RUNS, house, terrace, terraceFloor } from './terrace';
@@ -78,8 +80,11 @@ const BODY: readonly Flat[] = [span(LOBBY.back, RAFT, -132.8, 158.2, A.sill, -11
   ...D.bodies.map(([q, y0, y1]) => there(D, span(A.x - q, y0, A.z - q, A.x + q, y1, A.z + q)))];
 export const drawn = (): { b: Block; wet: Shape } => { const b = new Block({ ground: Y }), wet = new Shape(); paving(wet); courtFloor(wet); water(wet); laneFloor(wet); terraceFloor(wet); terrace(b.walls); house(b); rails(b.walls); furniture(b); tower(b.walls); gardenTower(b.walls, b.leaves); north(b); party(b.walls); lane(b); court(b); return { b, wet }; };
 export const shapes: Shapes = () => {
-  const { b, wet } = drawn(), own = solidsOf(), shade = [...own.filter((q) => q.hx * q.hz > .2 && q.y < A.ball), ...BODY];
+  const { b, wet } = drawn(), own = solidsOf(), after = settledBy().includes(states.ribbon), seat = round(RIBBON.deg, RIBBON.r); if (after) mourned(b.walls);
+  const shade = [...own.filter((q) => q.hx * q.hz > .2 && q.y < A.ball), ...BODY];
   const way = [ROAD.from + .5, -222, -213, -204, -195, -186, -177, -168, -157, -145, -137, -129, -121, -113, -105, ROAD.to - .5].map((z) => ({ at: [(edge(z) + east(z)) / 2 + .7, Y, z] as const, free: 4 })), open = [139, 143, 147.2, 151, 154].map((x) => ({ at: [x, Y, -106.6] as const, free: 4 })), back = [LANE.x0 + .6, 145, 154, LIFT.x - .4].map((x) => ({ at: [x, ROCK, (LANE.z0 + LANE.z1) / 2] as const, free: 2.2 }));
-  const lens = [way, open, back].flatMap((w) => overWay([b.walls, b.awnings], shade, w));
-  return { look: { shapes: { 'four-towers': b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, rock: b.rock, wet, lens }, lamps: b.walls.lamps, prints: [], solids: shade, ground: { solids: [...[...own, ...UNSEEN].map(stops), ...edges()] } };
+  // (and out of the pine's crown, whose lowest branches hang over the ring's rim: a leaf half a metre before the lens is as large as a man)
+  const [px, pz] = COURT.pine, crown = [22, 67, 112, 157].map((deg) => ({ x: px - .9, y: Y + 4.2, z: pz - .25, hx: 2.95, hy: 2.05, hz: 1.25, yaw: deg * Math.PI / 180 }));
+  const lens = [...[way, open, back].flatMap((w) => overWay([b.walls, b.awnings], shade, w)), ...crown];
+  return { look: { shapes: { 'four-towers': b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, rock: b.rock, wet, lens }, lamps: b.walls.lamps, prints: [], solids: shade, ground: { solids: [...[...own, ...UNSEEN, ...(after ? [{ x: seat.x, y: A.ball + .5, z: seat.z, hx: .22, hy: .5, hz: .22, yaw: 0 }] : [])].map(stops), ...edges()] } };
 };

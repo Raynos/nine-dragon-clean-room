@@ -11,6 +11,7 @@
 //   Sound      water that hardly moves, a broom, a cup put down. Behind the door steam, trays, a radio turned low.
 //   Next to    Kite Roofs over the cliff, Cloud Gardens beyond the red bridge.
 import type { Card } from '../../zone/city/district';
+import states from './states.json';
 import { A, B, COURT, DOOR, EDGE, HALL, HATCH, LANE, OUT, RAFT, ROAD, ROCK, SHOP, Y, spot } from './plan';
 
 /** Tower Road and its forecourt from above, with the terrace in the west where the stair from Station Road comes up: their boxes lie over one another there. Corner by
@@ -28,6 +29,8 @@ export const card: Card = {
   // gates of their own (court.ts): Goodnight Bridge lies behind the one, Kite Roofs up the other
   ways: [{ at: { x: 120.5, y: ROCK, z: -104.5 }, facing: -Math.PI / 2, wide: 2.6, high: 2.7, over: 3, to: 'station-road-north' }, { at: { x: OUT.x, y: A.ball + .03, z: (OUT.z0 + OUT.z1) / 2 }, facing: Math.PI / 2, wide: OUT.z1 - OUT.z0, high: OUT.high, over: 4, to: 'cloud-gardens' }],
   open: true, stops: { stop: 'The Four Towers' },
+  // from then on a chair by the ballroom's glass has a black ribbon on it (shapes.ts)
+  after: { mission: states.ribbon, card: {} },
   // The towers with all the city hangs on them, the road before them, and the lane behind the wall. Of the fourth only the foot and the top: a stair climbs its side to the cliff
   // huts and crates that the plain city puts where the forecourt is empty
   unpainted: [{ min: { x: 133.5, y: Y - .6, z: -110.4 }, max: { x: 156, y: Y + 9, z: -94.6 } }],
