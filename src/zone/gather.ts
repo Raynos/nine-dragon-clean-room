@@ -14,7 +14,8 @@ import type { StreetVoiceId } from '../town/lines';
 import type { Does, Goes, People, Stands } from './people';
 
 export interface Gathers { does: 'stands' | 'sits' | 'walks'; /** on the floor (the city's metres) */ along: readonly Vec[]; many: number; /** what they look at: the counter, the street (rad, as everywhere) */ facing?: number; /** how high they sit (m) */ seat?: number }
-export interface Gathering { places: readonly Gathers[]; /** how many at most in the whole district, 14 unless said */ most?: number; /** and on a phone, 6 unless said */ phone?: number }
+export interface Gathering { places: readonly Gathers[]; /** how many at most in the whole district, 14 unless said */ most?: number; /** and on a phone, 6 unless said */ phone?: number;
+  /** While that goes on in the street (street.event), or is about to (street.soon), no more than so many of them are about, on a phone the second number: a big event brings people and things of its own. They go and come back unseen, as at the change of an hour, so it takes a while */ during?: Readonly<Record<string, number | readonly [number, number]>> }
 export const MOST = 14, PHONE = 6;
 /** m: nearer than this nobody carries the same, or wears the same colour */
 export const GOODS = 8, ALIKE = 7, ROOM = 0.85;

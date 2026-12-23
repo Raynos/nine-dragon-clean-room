@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { Crowd } from '../../src/town/crowd';
-import { brings, LampsHeld, lampsOf, planOf, shares, type People } from '../../src/zone/people';
+import { brings, LampsHeld, lampsOf, planOf, shares, street, type People } from '../../src/zone/people';
 import { workDye } from '../../src/crowd/wardrobe';
 import { SPOTS } from '../../src/zone/city/district';
 import { cityIs } from '../../src/zone/city/now';
@@ -89,4 +89,10 @@ test('who has a name looks the same at each of their places, and is never at two
     const p = await get(), all = [...(p?.stands ?? []), ...(p?.rounds ?? [])].filter((x) => x.name);
     for (const name of new Set(all.map((x) => x.name))) { const his = all.filter((x) => x.name === name); expect(new Set(his.map((x) => x.voice)).size, `${path}: ${name} has one voice`).toBe(1); for (let t = 0; t < 24; t += 0.25) expect(his.filter((x) => at(x.hours, t)).length, `${path}: ${name} at ${t}`).toBeLessThanOrEqual(1); }
   }
+});
+test('while a big event goes on, and shortly before, fewer of the gathering are about: they go and come back unseen, and whoever has a place stays', async () => {
+  const scene = {}, all: People = { stands: [{ id: 'cook', at: at(3, 0), facing: 0, does: 'calls' }], rounds: [], crowd: { most: 6, during: { fair: [3, 1] }, places: [{ does: 'stands', along: [at(-14, 8), at(14, 8)], many: 6 }] } }; let more: () => readonly Live[] = () => [], sees = true; shares(scene, { joins(m) { more = m; } });
+  const zone = { place: 'x', ground: { id: 'x', people: all }, game: { scene, marks: {}, hero: { pos: hero, vel: hero } }, mmo: {}, clock: { between: () => true }, fight: { foes: [], seesAt: () => sees, place: { phys: { cast: () => null, below: () => null } } } } as unknown as Zone, run = (await part.begin(zone))!, are = (): number => { for (let i = 0; i < 40; i++) run.tick!(1 / 30); return more().length; };
+  const full = are(); expect(full).toBe(7); street.soon = 'fair'; expect(are(), 'before his eyes').toBe(full); sees = false; expect(are()).toBe(4); street.soon = null; street.event = 'fair'; expect(are()).toBe(4); expect(more().some((a) => a.who.id === 'x/cook')).toBe(true);
+  street.event = 'thief'; expect(are(), 'nothing to do with it').toBe(full); street.event = null; run.end!(); expect([...planOf(all, 'x', { phone: true }).own.values()].filter((o) => o.off).length, 'on a phone').toBe(planOf(all, 'x', { phone: true }).own.size - 2);
 });

@@ -47,7 +47,7 @@ const handsOf = (d: Does | undefined): Hands => { if (!d || JOBS.has(d)) return 
 const STOOL = 0.42, VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', 'bun', 'skewer'];
 
 /** what the crowd does not know of somebody: their hands at each stop and on the way, and their hours */
-export interface Own { at: readonly Hands[]; way: Hands; hours: Somebody['hours']; beaten?: Somebody['beaten']; lamp?: true; wears?: Dye; crowd?: true; name?: string }
+export interface Own { at: readonly Hands[]; way: Hands; hours: Somebody['hours']; beaten?: Somebody['beaten']; lamp?: true; wears?: Dye; crowd?: true; name?: string; /** one of the gathering: what goes on in the street while they stay away (Gathering.during) */ off?: readonly string[] }
 /** `rain`: whoever has a hand free and is not in the dry has an umbrella up, two of three */
 export function planOf(people: People, place: string, o: { rain?: boolean; /** fewer in the crowd */ phone?: boolean } = {}): { plan: TownPlan; own: Map<string, Own> } {
   const residents: Resident[] = [], own = new Map<string, Own>();
@@ -74,7 +74,9 @@ export function planOf(people: People, place: string, o: { rain?: boolean; /** f
   };
   people.stands.forEach(standing); people.rounds.forEach((p, n) => { going(p, n + people.stands.length); });
   // (numbers of their own, so that nobody of the list changes when a place is added)
-  if (people.crowd) { const { stands, rounds } = gather(people, people.crowd, o.phone); stands.forEach((s, i) => { standing(s, 500 + i); }); rounds.forEach((p, i) => { going(p, 700 + i); }); }
+  if (people.crowd) { const { stands, rounds } = gather(people, people.crowd, o.phone); stands.forEach((s, i) => { standing(s, 500 + i); }); rounds.forEach((p, i) => { going(p, 700 + i); });
+    // (who stands and who walks, by turns: so that some of both are left)
+    const all = [...stands.map((p, i) => [i, p.id] as const), ...rounds.map((p, i) => [i + 0.5, p.id] as const)].sort((a, b) => a[0] - b[0]), during = Object.entries(people.crowd.during ?? {}).map(([id, n]) => [id, typeof n === 'number' ? n : n[o.phone ? 1 : 0]] as const); for (const [i, [, id]] of all.entries()) { const off = during.flatMap(([e, n]) => (i >= n ? [e] : [])), of = own.get(`${place}/${id}`); if (off.length && of) of.off = off; } }
   return { plan: { lion: null, sounds: [], district: place, stalls: [], residents, heart: null } as unknown as TownPlan, own };
 }
 function walk(pts: readonly Vec[]): Walk { const out = new Float32Array(pts.length * 4); let s = 0; pts.forEach((p, i) => { const q = pts[i - 1]; if (q) s += Math.hypot(p.x - q.x, p.z - q.z); out.set([p.x, p.y, p.z, s], i * 4); }); return { pts: out, length: s }; }
@@ -83,7 +85,7 @@ function walk(pts: readonly Vec[]): Walk { const out = new Float32Array(pts.leng
  *  (few bodies near him, figures further off). `on`: the district whose look has to stand first; `box`: where they are, all of them: as long as he is further from
  *  it than `wakes` (m; 20 without it) nobody asks `now`, so they cost nothing. `now`: once a tick, who is there; the same objects each time, moved */
 /** What everybody in the street sees: who runs through it, for whom they make way; and `turns`, set while people are there: all near turn their heads to that place, and follow it if it moves */
-export const street: { runs: { pos: Vec; vel: Vec } | null; turns: ((at: Vec, secs: number) => void) | null; /** who has a place of their own for a while, by their id (town/crowd.ts, Post) */ readonly posts: Map<string, Called>; /** who is about, and who of them could be called away; set while people are there */ folk: (() => Folk[]) | null; /** who may say something as he goes by: grown up, and not running from anything; set while people are there */ mouths: (() => readonly Live[]) | null; /** who says something to him now, and where his eyes are (zone/open/news.ts) */ speaks: { id: string; to: Vec } | null; /** what goes on here now, of all that happens in a street by itself: only one at a time, whoever's it is */ event: string | null } = { runs: null, turns: null, posts: new Map(), folk: null, mouths: null, speaks: null, event: null };
+export const street: { runs: { pos: Vec; vel: Vec } | null; turns: ((at: Vec, secs: number) => void) | null; /** who has a place of their own for a while, by their id (town/crowd.ts, Post) */ readonly posts: Map<string, Called>; /** who is about, and who of them could be called away; set while people are there */ folk: (() => Folk[]) | null; /** who may say something as he goes by: grown up, and not running from anything; set while people are there */ mouths: (() => readonly Live[]) | null; /** who says something to him now, and where his eyes are (zone/open/news.ts) */ speaks: { id: string; to: Vec } | null; /** what goes on here now, of all that happens in a street by itself: only one at a time, whoever's it is */ event: string | null; /** what is about to go on, some 30 s ahead: whoever begins it writes it, and takes it back if it falls through */ soon: string | null } = { runs: null, turns: null, posts: new Map(), folk: null, mouths: null, speaks: null, event: null, soon: null };
 export interface Called extends Post { pose?: Pose | null }
 /** what they do at their post, with that in their hands */
 export const poseAt = (p: Called, hands: Hands | null): Pose | null => (!hands?.holds.length ? p.pose ?? null : hands.pose === 'umbrella' && (p.pose === 'scolds' || p.pose === 'flings') ? 'scolds under' : hands.pose);
