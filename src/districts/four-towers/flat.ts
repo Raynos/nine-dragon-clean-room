@@ -101,7 +101,7 @@ const frame = (s: Shape, x: number, z: number): void => { for (const e of [-1, 1
 function hers(s: Shape): void {
   const { x0, x1, z0 } = HERS; s.box([x1 - .75, .2, z0], [x1, .34, z0 + 1.9], WOOD, { bevel: .01 }); s.box([x1 - .73, .34, z0 + .02], [x1 - .02, .47, z0 + 1.88], plain([.5, .49, .45]), { bevel: .04 }); s.box([x1 - .74, .44, z0 + .5], [x1 - .01, .5, z0 + 1.88], dyed([.16, .2, .26]), { bevel: .025 }); soft(s, [x1 - .38, .5, z0 + .24], [.5, .11, .3], plain([.52, .51, .47]), 4); for (const z of [.08, 1.8]) for (const x of [-.7, -.06]) s.box([x1 + x - .02, 0, z0 + z - .02], [x1 + x + .02, .2, z0 + z + .02], WOOD);
   // on the long wall over the bed four rows, and one round the mirror
-  s.at([x1 - .012, 0, z0 + 2.75], -90, () => { for (let i = 0; i < 40; i++) { const k = i % 10, row = Math.floor(i / 10); drawing(s, .06 + k * .262 + hash2(i, 7) * .03 - .04, .98 + row * .29 + hash2(i, 8) * .03, i); } });
+  s.at([x1 - .012, 0, z0 + .4], -90, () => { for (let i = 0; i < 40; i++) { const k = i % 10, row = Math.floor(i / 10); drawing(s, .06 + k * .262 + hash2(i, 7) * .03 - .04, .98 + row * .29 + hash2(i, 8) * .03, i); } });
   s.at([x0 + 1.05, 1.42, z0 + .012], 0, () => { s.box([-.2, -.28, 0], [.2, .28, .02], WOOD, { bevel: .006 }); s.box([-.17, -.25, .02], [.17, .25, .022], plain([.2, .23, .25], { metal: 1, wet: 1 })); s.box([.09, -.24, .023], [.19, -.1, .026], plain([.6, .58, .52])); s.box([.1, -.225, .026], [.18, -.115, .027], plain([.12, .16, .15])); soft(s, [.14, -.155, .0265], [.034, .042, .006], plain([.42, .27, .18]), 2); s.box([.118, -.16, .0275], [.162, -.136, .031], plain([.02, .017, .016])); });
   s.box([x0 + .02, 0, z0 + .02], [x0 + .55, .7, z0 + .42], WOOD, { bevel: .01 }); s.tube([[(x0 + x1) / 2, 2.5, -18.2], [(x0 + x1) / 2, 2.24, -18.2]], .006, BLACK, 5); ball(s, [(x0 + x1) / 2, 2.2, -18.2], .05, plain([1, .84, .6], { glow: 1 }), 10);
 }
@@ -130,11 +130,23 @@ export function rooms(s: Shape): void { for (const [x0, x1, y0, y1, z0, z1, pain
 // ---------------------------------------------------------------- what moves, each round its own zero
 /** a sheet on its line: 1.9 m wide, down to the knee */
 export const sheet = (s: Shape): void => cloth(s, (u, v) => [-.95 + u * 1.9, -v * 2.05, Math.sin(u * 13 + 1) * .035 * (.3 + v)], 16, 4, plain([.72, .76, .78], { glow: .05 }), { wide: 1.9, tall: 2.05 });
-/** the lift's grille: bars that cross; and, behind it on the way down, the dark shaft */
+/** the lift's grille: bars that cross */
 export const grille = (s: Shape): void => { const w = CAR.half * 2, n = 9; for (let i = 0; i < n; i++) { const a = -CAR.half + i * w / n, b = a + w / n; for (let k = 0; k < 4; k++) { const y = .1 + k * .6; s.tube([[a, y, 0], [b, y + .6, 0]], .009, INOX, 4); s.tube([[b, y, .012], [a, y + .6, .012]], .009, INOX, 4); } s.box([a - .01, .05, -.012], [a + .01, CAR.high - .02, .012], INOX, { skip: 'yY' }); } };
-export const shaft = (s: Shape): void => s.quad([-CAR.half - .1, 0, 0], [-CAR.half - .1, CAR.high, 0], [CAR.half + .1, CAR.high, 0], [CAR.half + .1, 0, 0], plain([.012, .013, .016]));
-/** one floor going by: the edge of its slab, and a slit of light over it */
-export const storey = (s: Shape): void => { s.box([-CAR.half, 0, -.03], [CAR.half, .26, 0], plain([.09, .09, .085], { grime: .6 })); s.box([-.5, .3, -.02], [.5, .42, 0], plain([1, .74, .4], { glow: .75 })); };
+/** The goods lift as it goes down past everybody he has woken (the laundry isn't drawn then): the car with a hole in its roof, and the well round it, as high as twelve floors */
+export const FLOOR_HIGH = 2.6, WELL = { x: 1.42, z0: -20.75, z1: -17.62, up: 31 } as const;
+export const well = (s: Shape): void => {
+  const y = DOWN, { half: h, high, z0, z1 } = CAR, SIDE = plain([.2, .21, .2], { metal: .5, grime: .5, wet: .4 }), ROOF = plain([.16, .16, .155], { metal: .4, grime: .5 }), ROCK: Paint = { scan: 'concrete-plain', tint: [.5, .5, .48], grime: .6, wet: .3 };
+  s.box([-h, y - .2, z0], [h, y, z1], plain([.12, .12, .115], { metal: .6, grime: .6 })); s.box([-h, y, z0 - .06], [h, y + high, z0], SIDE); for (const e of [-1, 1]) { s.box([e > 0 ? h : -h - .06, y, z0 - .06], [e > 0 ? h + .06 : -h, y + high, z1], SIDE); for (const z of [-19.8, -19.1, -18.4]) s.box([e > 0 ? h - .03 : -h, y, z - .025], [e > 0 ? h : -h + .03, y + high, z + .025], ROOF); }
+  // the roof: a rim round the hole, and the beam the ropes hang from
+  s.box([-h, y + high, z0], [h, y + high + .07, -19.75], ROOF); for (const e of [-1, 1]) s.box([e > 0 ? .86 : -h, y + high, -19.75], [e > 0 ? h : -.86, y + high + .07, z1], ROOF); s.box([-h - .06, y + high + .3, -19.95], [h + .06, y + high + .46, -19.8], SIDE); for (const x of [-.12, .12]) s.tube([[x, y + high + .4, -19.88], [x, y + WELL.up, -19.88]], .014, INOX, 5);
+  const { x, z0: a, z1: b, up } = WELL; s.box([-x - .1, y - 3, b], [x + .1, y + up, b + .1], ROCK, { skip: 'yY' }); s.box([-x - .1, y - 3, a - .1], [x + .1, y + up, a], ROCK, { skip: 'yY' }); for (const e of [-1, 1]) { s.box([e > 0 ? x : -x - .1, y - 3, a], [e > 0 ? x + .1 : -x, y + up, b], ROCK, { skip: 'yY' }); s.box([e * (x - .05) - .05, y - 3, -19.2], [e * (x - .05) + .05, y + up, -19.08], INOX, { skip: 'yY' }); }
+};
+/** one landing of it, going by: the slab's edge, two doors with a pane each; `lit`: somebody up there has put the light on */
+export const landing = (lit: boolean) => (s: Shape): void => {
+  const E = plain([.1, .1, .095], { grime: .6 }), D = plain([.13, .15, .14], { metal: .5, grime: .4, wet: .3 }), P = lit ? plain([1, .72, .4], { glow: .85 }) : plain([.012, .014, .018], { wet: 1 }), w = CAR.half; s.box([-w, 0, -.09], [w, .24, .02], E); s.box([-w, 2.34, -.05], [w, 2.44, .02], E); for (const e of [-1, 1]) s.box([e > 0 ? w - .1 : -w, .24, -.05], [e > 0 ? w : -w + .1, 2.34, .02], E);
+  for (const e of [-1, 1]) { const a = e > 0 ? .02 : -w + .1, b = e > 0 ? w - .1 : -.02; s.box([a, .24, -.02], [b, 2.34, .01], D); s.box([a + .13, .52, -.03], [b - .13, 2.12, -.018], P); for (let k = 1; k < 4; k++) s.box([a + .13, .52 + k * .4 - .012, -.036], [b - .13, .52 + k * .4 + .012, -.03], D); }
+  if (lit) s.box([-.95, 2.35, -.07], [.95, 2.41, -.05], plain([1, .84, .6], { glow: 1 }));
+};
 const SKIN: Paint = plain([.44, .29, .2], { wet: .2 }), HAIRB: Paint = plain([.02, .017, .016]), BLANKET: Paint = dyed([.1, .2, .3]);
 /** Yat asleep, sideways; `out`: one foot out from under the blanket */
 export const asleep = (out: boolean) => (s: Shape): void => {

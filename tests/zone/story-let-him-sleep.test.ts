@@ -55,6 +55,12 @@ it('sends him back to the balcony if he runs behind them', async () => {
   for (const [x, z] of WAY.slice(0, 5)) await walk(x, z); await walk(2.1, -9.4, 1.2); expect(local(p).z).toBeGreaterThan(-2); expect(p.quests.step(ID)?.id).toBe('flat');
 }, 60000);
 
+it('has a guard before her door: seen in his lamp one stands at the balcony again, and from behind one lays him down', async () => {
+  const p = await place(at('flat', ['window'])), { hero, use, go, till, run, zone } = p; hero.teleport({ x: CRADLE.x, y: TOP.y + .05, z: -160.4 }, 0); await go(.2); await use('Climb in'); await go(.3); const guard = run.cast.get('corridor-guard'), puts = (dz: number): void => hero.teleport({ x: guard.pos.x, y: F.O.y + .03, z: guard.pos.z + dz }, 0);
+  await till(() => guard.walking && guard.pos.z > F.O.z - 13, 8); puts(3); await go(.9); expect(local(p).z).toBeGreaterThan(-1); expect(p.quests.step(ID)?.id).toBe('flat');
+  await till(() => guard.walking && guard.pos.z > F.O.z - 12, 10); puts(-1.1); await go(.1); expect(zone.playing.use?.()?.word).toBe('Take him down'); await use('Take him down'); expect(guard.st.mode).toBe('down'); puts(3); await go(1); expect(local(p).z).toBeLessThan(-5); expect(guard.st.mode).toBe('down');
+}, 60000);
+
 it('shows him the bag, and asks her question on the floor beside it', async () => {
   const p = await place(at('bag', ['window', 'flat', 'room'])), { hero, use, walk, go, till, quests, cues, talks } = p; hero.teleport({ x: CRADLE.x, y: TOP.y + .05, z: -160.4 }, 0); await go(.2); await use('Climb in'); expect(local(p).z).toBeLessThan(-14); await go(.4);
   await walk(4.4, -17.4); await walk(4.2, -18.1); await walk(1.5, -18.2); await go(1); await walk(-.2, -19.2); await till(() => p.zone.playing.use?.()?.word === 'Look under the bed', 8); await use('Look under the bed'); await till(() => quests.step(ID)?.id === 'yat', 12); expect(cues).toContain('has-seen-the-bag'); await go(1); expect(talks).toContain(`${ID}/nursery`);
@@ -65,7 +71,10 @@ it('wakes him: the whole tower hears it, four come through the sheets, and they 
   const p = await place(at('yat', ['window', 'flat', 'room', 'bag'])), { quests, run, till, go, cues, game, walk, use, hero } = p; await inside(p, .8, -18.8); quests.choose(ID, 'yat', 'wake'); await go(.3); expect(quests.step(ID)?.id).toBe('laundry');
   await till(() => cues.includes('he-wakes'), 6); expect(run.cast.has('yat')).toBe(true); await till(() => F.below(hero.pos), 30); expect(cues).toContain('she-is-at-the-door'); await go(1.5);
   const { fight } = game; let most = 0; for (let i = 0; i < 300 && quests.step(ID)?.id === 'laundry'; i++) { fight.fighter.hp = fight.fighter.maxHp; const on = fight.foes.filter((f) => f.alive && !f.yielded); most = Math.max(most, on.length); for (const f of on) { expect(F.holds(f.pos)).toBe(true); if (i % 6 === 5) { f.hp = 0; (f as unknown as { die(by: string): void }).die('hero'); } } await go(.25); }
-  expect(most).toBe(2); expect(quests.step(ID)?.id).toBe('lift'); await walk(0, -12); await walk(0, -18.9); await use('Pull the lever'); await till(() => hero.pos.y < Y + 1, 40); await go(2.5); expect(quests.step(ID)?.id).toBe('step'); await go(.5); expect(run.cast.has('cliff-porter')).toBe(true); expect(run.cast.has('mui')).toBe(true); expect(p.visit.earner.total).toBeGreaterThan(0);
+  expect(most).toBe(2); expect(quests.step(ID)?.id).toBe('lift'); await walk(0, -12); await walk(0, -18.9); await use('Pull the lever');
+  // nine landings pass, each lit from when it is over their heads, and none before; under them it stays dark
+  const lit = new Set<number>(), stands = (): { y: number; on: boolean }[] => run.props.group.children.filter((g) => g.visible && Math.abs(g.position.z - (F.O.z + F.WELL.z1 - .04)) < .001).map((g) => ({ y: g.position.y - F.O.y - F.DOWN, on: g.userData.lit === true })); await till(() => stands().length > 0, 6); await till(() => { for (const { y, on } of stands()) if (on) { expect(y).toBeGreaterThan(1.7); lit.add(Math.round((y - run.props.group.children.find((g) => g.userData.first)!.position.y + F.O.y + F.DOWN) / F.FLOOR_HIGH)); } else if (y > 1.8) expect(lit.size).toBe(9); return hero.pos.y < Y + 1; }, 40); expect(lit.size).toBe(9);
+  await go(2.5); expect(quests.step(ID)?.id).toBe('step'); await go(.5); expect(run.cast.has('cliff-porter')).toBe(true); expect(run.cast.has('mui')).toBe(true); expect(p.visit.earner.total).toBeGreaterThan(0);
 }, 120000);
 
 it('lets him sleep: nobody stops them, and she counts up what they will not know', async () => {

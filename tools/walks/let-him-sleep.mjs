@@ -34,7 +34,18 @@ const plays = (key, what) => async (w) => {
   }
   if (!(await goes(w, 'along the cradle to the small window', [[135.35, -163.3]], .35))) return; if (!(await uses(w, 'Talk'))) return; let v = await hears(w, (q) => q.step === 'flat'); if (!w.check('she asks him in', v.step === 'flat', said(v))) return;
   if (!(await goes(w, 'to the kitchen\'s door', [[135.35, -160.4]], .35)) || !(await uses(w, 'Climb in'))) return; v = await until(w, (q) => q.at[1] > O.y - 1, 10); await w.wait(1500); if (!w.check('he stands in the flat', v.at[1] > O.y - 1, said(v))) return;
-  if (!(await goes(w, 'behind the two of them, past the loud boards, to her door', flat([[3, .8], [3, -2.6], [0, -3.4], [-.05, -5.4], [1.7, -6.6], [2.1, -9.4], [4.3, -14.6], [4.4, -15.2]])))) return; if (!(await uses(w, 'Turn the key'))) return;
+  // the guard before her door: once he is laid down from behind, once he is let go by
+  const guard = () => w.p.evaluate(() => { const c = [...window.one.game.extras].find((e) => e.shown?.has?.('corridor-guard')), g = c?.get('corridor-guard'), o = window.one.game.hero.pos; return g ? { x: g.pos.x, z: g.pos.z, north: Math.abs(g.facing) > 1.6, walks: g.walking, far: Math.hypot(g.pos.x - o.x, g.pos.z - o.z), down: g.st.mode === 'down' } : null; });
+  if (!(await goes(w, 'behind the two of them, past the loud boards', flat([[3, .8], [3, -2.6], [0, -3.4], [-.05, -5.4], [.6, -6.2]])))) return; let g = await guard(); if (!w.check('a guard walks the corridor', !!g, said(g))) return;
+  for (let i = 0; i < 160 && !(g.north && g.walks && g.z < O.z - 7.6); i++) { await w.wait(150); g = await guard(); }
+  if (key === 'Digit1') {
+    for (let i = 0; i < 30 && !g.down; i++) { if ((await now(w)).use === 'Take him down') { await w.key('KeyE'); await w.wait(400); } else await w.e.walk(g.x - .3, Math.min(O.z - 6.2, g.z + 1), .3, .6, { flat: true }); g = await guard(); } w.check('from behind he lays him down on the carpet', g.down, said(g));
+    if (!(await goes(w, 'to her door', flat([[2.1, -9.4], [4.3, -14.6], [4.4, -15.2]])))) return;
+  } else {
+    // (he waits beside the way until the guard comes back past him, and goes behind his back)
+    if (!(await goes(w, 'beside the way', flat([[.4, -7.2]]), .35))) return; for (let i = 0; i < 260 && !(!g.north && g.walks && g.z > O.z - 9.4); i++) { await w.wait(150); g = await guard(); } if (!(await goes(w, 'behind the guard\'s back to her door', flat([[1.7, -9.6], [4.3, -14.6], [4.4, -15.2]])))) return; w.check('he saw nothing', (await now(w)).step === 'flat' && !(await guard()).down);
+  }
+  if (!(await uses(w, 'Turn the key'))) return;
   v = await hears(w, (q) => q.step === 'bag' && !q.talk); if (!w.check('she shows him in, and tells him', v.step === 'bag', said(v))) return;
   if (!(await goes(w, 'through her room into his', flat([[4.4, -17.4], [4.2, -18.1], [1.5, -18.2], [-.2, -19.2]]), .35)) || !(await uses(w, 'Look under the bed'))) return; v = await hears(w, (q) => q.step === 'yat' && q.asks, 60); if (!w.check('she asks him', v.asks, said(v))) return;
   for (let i = 0; i < 3 && !v.chose; i++) { /* (the answers take no key in their first moment) */ await w.wait(700); await holds(w, key, 1.8); v = await until(w, (q) => !!q.chose, 3); if (!v.chose) w.say('   the answer did not take:', await w.p.evaluate(() => document.querySelector('.talk-reply')?.parentElement?.innerText ?? 'no answers there')); } if (!w.check(`his answer is kept: ${what}`, v.chose === what, said(v))) return;
