@@ -33,6 +33,12 @@ for (const card of open) test(`${card.id}: he gets to every place of its other c
     const end = nav.path(from, to, 400_000)?.at(-1) as { x: number; y: number; z: number } | undefined; expect(end ? Math.hypot(end.x - to.x, end.z - to.z) < 1.4 && Math.abs(end.y - to.y) < 1.2 : null, `${id}, place ${i + 1}`).toBe(true);
   }
 }, 60_000);
+for (const card of open) test(`${card.id}: he gets to every place of its rare ones`, async () => {
+  const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), { spots } = card, starts = [spots.rise, spots[BEHIND[card.id] ?? 'rise'], spots.start ?? spots.stop ?? Object.values(spots)[0]].flatMap((q) => (q ? [q.at] : []));
+  for (const r of zone?.rares ?? []) for (const [name, to] of Object.entries(r.spots)) {
+    const there = starts.some((from) => { const end = nav.path(from, to, 400_000)?.at(-1) as { x: number; y: number; z: number } | undefined; return !!end && Math.hypot(end.x - to.x, end.z - to.z) < 1.4 && Math.abs(end.y - to.y) < 1.2; }); expect(there, `${r.id}, ${name}`).toBe(true);
+  }
+}, 60_000);
 /** the floor under a foot, felt or not: at most this far off, up or down as well */
 const NEAR = 1.2;
 /** A gang without floors is missing on the day its district opens (it happened to Porters' Row) */

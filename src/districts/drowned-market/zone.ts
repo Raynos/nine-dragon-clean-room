@@ -17,7 +17,9 @@ const HEAD = { ...OWN.docker!, elite: true, name: 'Head thief', hp: OWN.docker!.
 const HALL = 9, a = toCity(HALL, -1, -HALL), b = toCity(-HALL, 3, HALL), from = (f: Foe): boolean => f.den === THIEVES;
 
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [4, 6], rares: [], finds, tables: [CARDS], board: spots.contract!.at,
+  id: card.id, name: card.name, levels: [4, 6], finds,
+  // once the stalls are shut she comes in with the water, at the hall's far wall
+  rares: [{ id: 'glass-eel', name: 'Glass Eel', from: 19, to: 4, days: 6, at: ['wall'], level: 5, foe: { kind: 'rope_dart', variant: 'glass_eel', facing: facing(0) }, spots: { wall: spots.rare!.at } }], tables: [CARDS], board: spots.contract!.at,
   spots: { ...spots, trader: spots.shop!, 'trader-keeper': spots['shop-keeper']! },
   // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
   camps: [{ id: THIEVES, name: 'Tank thieves', level: 6, respawn: 60, mark: toCity(0, 0.05, 0), box: { min: { x: Math.min(a.x, b.x), y: a.y, z: Math.min(a.z, b.z) }, max: { x: Math.max(a.x, b.x), y: b.y, z: Math.max(a.z, b.z) } }, bands: [
