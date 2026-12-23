@@ -5,7 +5,7 @@ import type { Solid } from '../../core/place';
 import { lanterns } from '../../look/doors/fronts';
 import type { Block } from '../../look/kit/block';
 import type { Paint } from '../../look/parts/shape';
-import { CARDS } from '../../zone/city/district';
+import { CARDS, settledBy } from '../../zone/city/district';
 import { FLOOR } from './plan';
 
 /** the flight: its head in the west and its foot in the east (x), its sides (z), and the landing's floor */
@@ -16,7 +16,19 @@ const WARM = [1, .62, .3] as const, ROSE = [1, .36, .2] as const;
 /** Does the market's hall stand in the city? Then its own open stair comes up here, and of this one only the name, the lanterns and their lamps stay */
 export const hallStands = (): boolean => CARDS.some((c) => c.id === 'night-market');
 
-export function stairway(b: Block): void { if (!hallStands()) flight(b); over(b); }
+/** The way to Red Door's terrace leads down here too: a post beside the stair's head says so as long as he may go there, and after the mission in which the
+ *  theatre falls that it is shut. Null: the terrace has not been opened yet */
+export function redDoor(): 'red-door' | 'closed-collapse' | null { const c = CARDS.find((q) => q.id === 'red-door'); return !c ? null : c.open ? 'red-door' : c.after && settledBy().includes(c.after.mission) ? 'closed-collapse' : null; }
+const POST = [13.2, 88.25] as const;
+function signpost(b: Block): void {
+  const sign = redDoor(), s = b.walls, [x, z] = POST; if (!sign) return;
+  s.box([x - .16, FLOOR, z - .16], [x + .16, FLOOR + .16, z + .16], STEP, { skip: 'y', bevel: .02 }); s.tube([[x, FLOOR + .16, z], [x, FLOOR + 2.72, z]], .045, RED, 8, true); s.tube([[x, FLOOR + 2.72, z], [x, FLOOR + 2.84, z]], .07, GOLD, 8, true);
+  b.draw('board', [x - .06, FLOOR + 1.92, z], 270, { seed: 87, wide: 1.7, high: .62, sign, open: true }); s.lamp({ at: [x - .8, FLOOR + 2.6, z], colour: WARM, power: 16, reach: 4, kind: 'sign' });
+  // an arrow of gold down the steps, on a plate of its own
+  if (sign === 'red-door') s.at([x - .06, FLOOR + 1.6, z], 270, () => { s.box([-.46, -.24, 0], [.46, .24, .04], RED, { bevel: .015 }); const bar = (ax: number, ay: number, bx: number, by: number): void => s.tube([[ax, ay, .055], [bx, by, .055]], .028, GOLD, 6, true); bar(-.24, .14, .22, -.13); bar(.22, -.13, .02, -.15); bar(.22, -.13, .13, .07); });
+}
+
+export function stairway(b: Block): void { if (!hallStands()) flight(b); over(b); signpost(b); }
 function flight(b: Block): void {
   const s = b.walls, y = FLOOR, n = 16, go = (FOOT - HEAD) / n, rise = (y - LOW) / n, [z0, z1] = SIDE;
   // (each step's middle lies on the slope he walks on)
@@ -45,8 +57,8 @@ function over(b: Block): void {
 }
 /** solid: what closes the pit to all sides but the flight's head. The slope and the landing are the city's */
 export function stairwayStops(): Solid[] {
-  if (hallStands()) return [];
   const box = (x0: number, x1: number, y0: number, y1: number, za: number, zb: number): Solid => ({ tone: 'wall', x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (za + zb) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (zb - za) / 2 }), low = LOW - 1;
+  const post = redDoor() ? [box(POST[0] - .12, POST[0] + .12, FLOOR, FLOOR + 2.8, POST[1] - .12, POST[1] + .12)] : []; if (hallStands()) return post;
   // the planks with the wall under them, the landing's other half, the far side and the door
-  return [box(HEAD - .05, END + .2, low, FLOOR, 85.6, SIDE[0]), box(HEAD, END + .2, low, FLOOR, SIDE[1], 92.6), box(END, END + .4, low, FLOOR, 89, 92.6)];
+  return [...post, box(HEAD - .05, END + .2, low, FLOOR, 85.6, SIDE[0]), box(HEAD, END + .2, low, FLOOR, SIDE[1], 92.6), box(END, END + .4, low, FLOOR, 89, 92.6)];
 }

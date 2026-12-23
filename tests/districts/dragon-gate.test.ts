@@ -1,13 +1,13 @@
 // Dragon Gate Square: its plan can be dressed, its spots stand on free floor, and it stays within what a district may cost.
 import { expect, test } from 'vitest';
-import { CARDS } from '../../src/zone/city/district';
+import { CARDS, settle } from '../../src/zone/city/district';
 import { GROUND } from '../../src/one/m3/ground';
 import { jobs } from '../../src/districts/dragon-gate/work';
 import { zone as station } from '../../src/districts/station-road/zone';
 import { card } from '../../src/districts/dragon-gate/card';
 import { load } from '../../src/districts/dragon-gate/look';
 import { DECK, FLOOR, HOUSES, KIOSKS, PLAN, TEMPLE, isHole } from '../../src/districts/dragon-gate/plan';
-import { stairwayStops } from '../../src/districts/dragon-gate/stairway';
+import { redDoor, stairwayStops } from '../../src/districts/dragon-gate/stairway';
 import { TERRACE } from '../../src/districts/dragon-gate/south';
 import { faults, onWay } from '../../src/look/street/plan';
 
@@ -40,4 +40,8 @@ test('the work on the stand that is done elsewhere is that place\'s own, by id, 
   for (const j of jobs.filter((x) => x.in)) { const own = there[j.in!]!.find((x) => x.id === j.id); expect(own?.name, j.id).toBe(j.name); expect(own?.of, j.id).toBe(j.of); expect(j.way, j.id).toBeTruthy(); }
   const road = CARDS.find((c) => c.id === 'station-road')!, was = road.open, job = jobs.find((j) => j.in === 'station-road')!;
   try { road.open = undefined; expect(job.when!(3)).toBe(false); road.open = true; expect([job.when!(1), job.when!(2)]).toEqual([false, true]); } finally { road.open = was; }
+});
+test('the post at the stair names Red Door as long as he may go there, and says so once its theatre has fallen', () => {
+  const c = CARDS.find((q) => q.id === 'red-door')!, last = c.after!.mission;
+  try { settle(() => false); expect(redDoor()).toBe(c.open ? 'red-door' : null); settle((m) => m === last); expect(redDoor()).toBe(c.open ? 'red-door' : 'closed-collapse'); } finally { settle(() => false); }
 });
