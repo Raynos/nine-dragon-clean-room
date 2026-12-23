@@ -25,7 +25,7 @@ async function run(o: Zone, c: ChaseAt, shows: () => void): Promise<{ offer(): O
     const playing: Playing = {
       hands: 'all', stop() { now = null; irons(null); clock.hide(); shows(); },
       tick(dt) {
-        if (stops) return 'lost'; if (q.left) return off('You went another way. The race is off.'); if (blows && !q.ended) return off('You are in a fight. The race is off.'); if (q.ended) return (rest += dt) > REST ? 'done' : 'on';
+        if (stops) return 'lost'; if (blows && !q.ended) return off('You are in a fight. The race is off.'); if (q.ended) return (rest += dt) > REST ? 'done' : 'on';
         irons(q.next); const at = game.hero.pos; still = Math.hypot(at.x - before.x, at.y - before.y, at.z - before.z) < 0.4 ? still + dt : 0; if (!still) before = { ...at };
         const came = q.tick(dt, at); if (came) { game.sound(q.over ? 'gong' : 'bell'); if (q.over) o.soon(); shows(); } else if (q.lost) game.sound('ui_deny'); return 'on';
       },

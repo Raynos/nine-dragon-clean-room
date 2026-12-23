@@ -7,7 +7,7 @@ import type { BaseId } from '../game/items';
 import type { Clock } from '../zone/clock';
 import type { Earner } from '../zone/earn';
 import type { Races } from '../zone/parts/races';
-import { IDLE, MEDALS, medalOf, type DashEnd, type Medal } from './dash';
+import { MEDALS, medalOf, type DashEnd, type Medal } from './dash';
 import { settles } from './lamps';
 
 /** the rival in the picture: where it is now, which way it goes (rad) and how fast (m/s); `runs`: false before the start and after the end */
@@ -30,12 +30,12 @@ export const along = (way: readonly Vec[]): number[] => { let m = 0; return way.
 export const asks = (c: ChaseAt, best: number | undefined): Medal | null => { const has = medalOf(c, best); return MEDALS[has ? MEDALS.indexOf(has) + 1 : 0] ?? null; };
 
 export class Chase {
-  t = 0; next = 0; going = false; left = false; over: DashEnd | null = null; /** the goal at which the rival was first */ lost: Goal | null = null; readonly splits: number[] = [];
+  t = 0; next = 0; going = false; over: DashEnd | null = null; /** the goal at which the rival was first */ lost: Goal | null = null; readonly splits: number[] = [];
   /** s in which the rival is at the end */ readonly secs: number; private readonly far: readonly number[];
   constructor(readonly at: ChaseAt, private readonly saved: Races, private readonly earner: Earner, private readonly clock: Clock) {
     const best = saved.best[at.id], medal = asks(at, best); this.secs = medal ? at.medals[medal] : best!; this.far = along(at.way);
   }
-  get ended(): boolean { return !!this.over || !!this.lost || this.left; }
+  get ended(): boolean { return !!this.over || !!this.lost; }
   get goal(): Goal | null { return this.at.goals[this.next] ?? null; }
   /** s until the rival is at that goal, from the start */
   due(g: Goal): number { return this.secs * this.far[g.on]! / this.far.at(-1)!; }
@@ -51,6 +51,7 @@ export class Chase {
     if (this.ended) return null; const { at } = this; if (!this.going) { if (apart(feet, at.start) < OFF) return null; this.going = true; }
     this.t += dt; const g = this.goal!, last = this.next === at.goals.length - 1;
     if (Math.abs(feet.y - g.at.y) < 1.5 && Math.hypot(feet.x - g.at.x, feet.z - g.at.z) <= g.r) { this.splits.push(this.t); this.next++; if (last) this.over = settles(at, this.t, this.splits, this.saved, this.earner, this.clock.day()); return 'goal'; }
-    if ((at.each || last) && this.t > this.due(g)) this.lost = g; else if (this.t > this.secs + IDLE) this.left = true; return null;
+    // (only the end counts: then he has lost once the rival is there, wherever he is himself)
+    if (at.each || last ? this.t > this.due(g) : this.t > this.secs) this.lost = at.each ? g : at.goals.at(-1)!; return null;
   }
 }
