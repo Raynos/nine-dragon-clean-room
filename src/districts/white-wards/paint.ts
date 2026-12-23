@@ -6,7 +6,7 @@ export type RGB = readonly [number, number, number];
 export const W = {
   tile: { scan: 'tile-white', tint: [1.62, 1.68, 1.6], wet: 0.45, grime: 0.18 }, jade: { scan: 'tile-white', tint: [0.74, 1.32, 1.1], wet: 0.5, grime: 0.2 }, line: { scan: 'plain', tint: [0.05, 0.2, 0.16], wet: 0.6 },
   wall: { scan: 'concrete-plain', tint: [2, 2, 1.96], wet: 0.1, grime: 0.22 }, high: { scan: 'concrete-cast', tint: [1.9, 2, 2], wet: 0.1, grime: 0.35 }, under: { scan: 'concrete-plain', tint: [1.7, 2, 1.94], grime: 0.25 },
-  walk: { scan: 'tile-mosaic', tint: [1.95, 2, 1.9], wet: 0.4, grime: 0.22 }, floor: { scan: 'tile-mosaic', tint: [1.3, 1.72, 1.52], wet: 0.45, grime: 0.08 }, step: { scan: 'tile-mosaic', tint: [2, 2, 1.95], wet: 0.4, grime: 0.1 },
+  /* (no paler: a third of the walk was plain white in the noon sun) */ walk: { scan: 'tile-mosaic', tint: [1.4, 1.45, 1.36], wet: 0.4, grime: 0.22 }, floor: { scan: 'tile-mosaic', tint: [1.3, 1.72, 1.52], wet: 0.45, grime: 0.08 }, step: { scan: 'tile-mosaic', tint: [1.5, 1.52, 1.46], wet: 0.4, grime: 0.1 },
   frame: { scan: 'plain', tint: [0.55, 0.64, 0.6], wet: 0.45, grime: 0.3 }, enamel: { scan: 'plain', tint: [0.74, 0.78, 0.75], wet: 0.6 }, cream: { scan: 'plain', tint: [0.66, 0.6, 0.45], wet: 0.45 }, chrome: { scan: 'plain', tint: [0.66, 0.68, 0.7], metal: 1, wet: 0.8 },
   rubber: { scan: 'plain', tint: [0.025, 0.03, 0.03], wet: 0.3 }, sheet: { scan: 'plain', tint: [0.72, 0.76, 0.76] }, blanket: { scan: 'plain', tint: [0.2, 0.44, 0.38] }, leather: { scan: 'plain', tint: [0.09, 0.26, 0.22], wet: 0.4 },
   wood: { ...P.wood, tint: [1.15, 0.8, 0.55], wet: 0.25 }, iron: P.iron, black: P.black, red: { scan: 'metal-green', tint: [2, 0.4, 0.3], wet: 0.4, grime: 0.4 },

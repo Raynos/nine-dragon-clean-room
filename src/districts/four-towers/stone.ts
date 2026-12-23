@@ -5,7 +5,7 @@ import { dice } from '../../look/stand/street';
 import { between } from '../../look/things/make';
 import { hedge } from '../cloud-gardens/plants';
 
-export const PALE: Paint = { scan: 'paving-granite', tint: [1.35, 1.3, 1.2], wet: .85, grime: .04 }, BAND: Paint = { scan: 'plain', tint: [.011, .019, .016], wet: .9, grime: .04 }, WALL: Paint = { scan: 'plain', tint: [.46, .42, .35], wet: .5, grime: .06 };
+export const /** (no paler: a quarter of the road was plain white in the noon sun) */ PALE: Paint = { scan: 'paving-granite', tint: [1, .96, .88], wet: .85, grime: .04 }, BAND: Paint = { scan: 'plain', tint: [.011, .019, .016], wet: .9, grime: .04 }, WALL: Paint = { scan: 'plain', tint: [.46, .42, .35], wet: .5, grime: .06 };
 export const JADE: Paint = { scan: 'paving-granite', tint: [.075, .17, .135], wet: 1, grime: .05 }, BRONZE: Paint = { scan: 'plain', tint: [.42, .29, .14], metal: .9, wet: .65, grime: .12 }, GOLD: Paint = { scan: 'plain', tint: [.72, .5, .2], metal: .95, wet: .7, grime: .06 };
 export const COVE: Paint = { scan: 'plain', tint: [1, .72, .42], glow: .2 }, ALABASTER: Paint = { scan: 'plain', tint: [1, .7, .42], glow: .05 }, CRYSTAL: Paint = { scan: 'plain', tint: [1, .84, .6], glow: .3 };
 export const GLASS: Paint = { scan: 'plain', tint: [.035, .05, .06], wet: 1, metal: .35, grime: .03 };

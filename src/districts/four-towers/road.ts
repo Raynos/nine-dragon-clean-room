@@ -18,7 +18,7 @@ export function paving(wet: Shape): void {
     const z0 = cuts[i]!, z1 = cuts[i + 1]!, a = kerb(z0), b = kerb(z1), e = east(z0), E = east(z1);
     // (x0 and x1 at the southern end of the slab, X0 and X1 at its northern one)
     flat(b - .2, b + 1.86, z0, z1, a - .2, a + 1.86, PALE); flat(b + 1.86, b + 2.16, z0, z1, a + 1.86, a + 2.16, BAND); flat(b + 2.16, b + 2.2, z0, z1, a + 2.16, a + 2.2, BRONZE);
-    for (let k = 0; k < 2; k++) { const m = between(r, .93, 1.06), u = (q: number, e: number, t: number): number => q + 2.2 + (e - .34 - q - 2.2) * t; flat(u(b, E, k / 2), u(b, E, (k + 1) / 2), z0, z1, u(a, e, k / 2), u(a, e, (k + 1) / 2), { ...PALE, tint: [1.35 * m, 1.3 * m, 1.2 * m] }); }
+    for (let k = 0; k < 2; k++) { const m = between(r, .93, 1.06), u = (q: number, e: number, t: number): number => q + 2.2 + (e - .34 - q - 2.2) * t; flat(u(b, E, k / 2), u(b, E, (k + 1) / 2), z0, z1, u(a, e, k / 2), u(a, e, (k + 1) / 2), { ...PALE, tint: [m, .96 * m, .88 * m] }); }
     flat(E - .34, E - .3, z0, z1, e - .34, e - .3, BRONZE); flat(E - .3, E, z0, z1, e - .3, e, BAND);
   }
   // (between the last band and the first step, and in the gaps up to the walls between the towers)
