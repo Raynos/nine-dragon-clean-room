@@ -14,7 +14,7 @@ const goes = (id: string, along: Vec[], pace: number, more: Partial<Goes> = {}):
 export const people: People = {
   stands: [
     // before the chemist's; the queue for the ward stands as far apart as the steps let it, each a stair higher than the last
-    stand('buys', 2, -1.5, -0.55, 180, 'haggles', 'customer'), stand('queue-1', 4, -1.9, 0.75, 90, 'behind', 'watcher'), stand('queue-2', 3, -1.1, 0.75, 90, 'phone', 'watcher'), stand('queue-3', 3, -0.35, 0.8, 90, 'old', 'watcher', { voice: 'granny' }),
+    stand('buys', 2, -1.5, -0.55, 180, 'haggles', 'customer'), stand('queue-1', 4, -1.9, 0.75, 90, 'behind', 'watcher'), stand('queue-4', 4, -1.2, 0.72, 90, 'hip', 'watcher'), stand('queue-5', 4, -0.55, 0.78, 90, 'old', 'watcher'), stand('queue-2', 3, -1.1, 0.75, 90, 'phone', 'watcher'), stand('queue-3', 3, -0.35, 0.8, 90, 'old', 'watcher', { voice: 'granny' }),
     stand('sits-1', 5, -2.2, 0.72, 0, 'chats', 'sitter', { seat: 0.46 }), stand('sits-2', 5, -1.0, 0.72, 0, 'hears', 'sitter', { seat: 0.46, voice: 'granny' }), stand('sister', 5, 1.15, -4.1, 0, 'fold', 'vendor'), stand('looks-in', 4, 0.1, 0.75, 180, 'listen', 'watcher'),
     // over the hollow; a child who counts the clicks aloud
     stand('rail-1', 2, -2.4, 4.0, 0, 'rail', 'watcher'), stand('counts', 5, -2.7, 3.7, 180, 'points', 'watcher', { child: true }), stand('rail-2', 8, -1.9, 4.0, 0, 'rail', 'watcher'),
