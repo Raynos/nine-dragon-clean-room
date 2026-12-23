@@ -70,9 +70,11 @@ export const unopened: Beat = ({ game }) => {
 };
 
 // ---------------------------------------------------------------- 2. One gate
+/** he walks, and the screen marks where to (src/mmo/page.ts) */
+type Marked = Playing & { readonly to: { x: number; y: number; z: number } | null };
 export const gallery: Beat = ({ game, fresh }) => {
   if (fresh) game.put('start'); let done = false; doors(game); waitsBelow(game, 'yun', YUN, 'bridge'); waitsBelow(game, 'wu', WU_ROLE, 'wu');
-  return { tick() { if (game.hero.pos.z < 9.4) done = true; return done ? 'done' : 'on'; }, stop() {} };
+  return { /** the bridge at the hall's end */ to: game.marks.bridge.at, tick() { if (game.hero.pos.z < 9.4) done = true; return done ? 'done' : 'on'; }, stop() {} };
 };
 /** the gate, once for the place: shut till he has had it open */
 const doors = once((game: Game) => {
@@ -156,7 +158,7 @@ export const lights: Beat = ({ game, fresh }) => {
   if (fresh) game.put('strip'); const wu = put(game, 'wu', WU_ROLE, 'sits'); wu.looks = () => game.hero.pos; lamps(game); guards(game, 6); let t = 0, dark = false;
   const at = game.marks.tunnel.at;
   return {
-    hands: 'walk',
+    hands: 'walk', to: at,
     tick(dt) { t += dt; if (!dark && t > 1.2) { dark = true; game.light.blackout(); game.sound('blackout_down'); wu.goes(-1.2, -52.2, 0); } return flat(game.hero.pos, at) < 1.15 ? 'done' : 'on'; },
     // (for a moment one looks back: she has her hand on the lever, and down the hall nobody moves)
     lens: () => (t < 2.6 ? shot(V(1.2, 1.7, -51.9), V(-0.6, 1.4, -30), 50) : null), stop() { Cast.in(game).clear('guard'); },
@@ -165,8 +167,8 @@ export const lights: Beat = ({ game, fresh }) => {
 /** Out of the hole with a run, and down over the roofs. Whoever comes down short of the terrace is up on the ledge again */
 export const glide: Beat = ({ game }) => {
   const { hero } = game; hero.umbrella = true; game.put('start'); waitsBelow(game, 'kang', KANG, 'kang'); let air = 0, flown = false;
-  const at = V(0, 0, DOOR.z + 4.4), playing: Playing = {
-    hands: 'walk', get prompt() { return air > 0.25 && !flown ? { press: 'jump' as const, text: 'Hold: the umbrella' } : null; },
+  const at = V(0, 0, DOOR.z + 4.4), playing: Marked = {
+    hands: 'walk', to: at, get prompt() { return air > 0.25 && !flown ? { press: 'jump' as const, text: 'Hold: the umbrella' } : null; },
     tick(dt) {
       const { pos } = hero; air = hero.grounded || hero.st === 'glide' ? 0 : air + dt; if (hero.st === 'glide') flown = true; const there = pos.z < TERRACE + 0.5;
       if ((!there && (hero.grounded ? pos.y < LEDGE - 4 : pos.y < -6)) || pos.y < -8 || hero.dead) { game.put('ledge'); air = 0; flown = false; }
@@ -189,14 +191,14 @@ const housemates = once((game: Game) => { const peng = put(game, 'peng', PENG, '
 export const house: Beat = ({ game, fresh }) => {
   if (fresh || game.hero.pos.z < 20) game.put('start'); const { peng, glue } = housemates(game), { cast } = nineOf(game);
   // (whoever runs up hears the house out: the next beat's words would cut it off. For so long at the most)
-  let up = false, t = 0; const p: Playing = { hands: 'walk', tick: (dt) => { up ||= game.hero.pos.z < ROOF.mouth - 0.8 && game.hero.pos.y > -0.5; if (up) t += dt; return up && (t > 12 || (game.said?.('house') ?? true)) ? 'done' : 'on'; }, stop() {} };
+  let up = false, t = 0; const p: Marked = { hands: 'walk', /** out on to the roof */ get to() { return up ? null : V(0, 0.9, ROOF.mouth - 1.4); }, tick: (dt) => { up ||= game.hero.pos.z < ROOF.mouth - 0.8 && game.hero.pos.y > -0.5; if (up) t += dt; return up && (t > 12 || (game.said?.('house') ?? true)) ? 'done' : 'on'; }, stop() {} };
   return drawnFirst(game, p, cast.has('yun')!, cast.has('fei')!, peng, glue);
 };
 /** Shing's last words come from every window. She sits there already; he goes to her. She can be spoken to when the block has said goodnight */
 export const goodnight: Beat = ({ game, fresh }) => {
   if (fresh) game.put('roof'); const { cast } = nineOf(game), yun = cast.has('yun')!, stands = game.marks.talk.at, GOES = 13; let t = 0, done = false;
-  const p: Playing = {
-    hands: 'walk', use: () => (t > GOES && flat(game.hero.pos, stands) < 3 ? { at: { ...yun.pos, y: yun.pos.y + 1.3 }, word: 'Talk', press() { done = true; } } : null),
+  const p: Marked = {
+    hands: 'walk', to: stands, use: () => (t > GOES && flat(game.hero.pos, stands) < 3 ? { at: { ...yun.pos, y: yun.pos.y + 1.3 }, word: 'Talk', press() { done = true; } } : null),
     tick(dt) { t += dt; return done || (t > GOES + 1 && flat(game.hero.pos, stands) < 1.1) ? 'done' : 'on'; }, stop() {},
   };
   return fresh ? drawnFirst(game, p, yun, cast.has('fei')!) : p;

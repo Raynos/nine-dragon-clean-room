@@ -7,7 +7,7 @@ import { Brought, Cart } from '../../kit/brought';
 import { LinesView } from '../../kit/lines-view';
 import { Moves } from '../../moves/moves';
 import { beside, Folk, street } from './folk';
-import { GATE } from './gate';
+import { GATE, downTo } from './gate';
 import { sign } from './signs';
 import { CHEST, groundAt, STAIR } from './stair';
 
@@ -99,7 +99,7 @@ export const climb: Beat = async ({ game, fresh }) => {
   if (fresh) { game.put('landing'); folk.only('yun', 'peng'); folk.put('peng', STAIR.wardrobe.x + 0.75, STAIR.wardrobe.z, PI / 2); folk.put('yun', -1.2, 17.4, PI); folk.put('kang', 0, 0.62, 0); }
   const yun = folk.get('yun'), peng = folk.get('peng'), w = STAIR.wardrobe; folk.after(null); peng.looks = () => yun.pos; yun.looks = null; yun.goes(w.x + 0.55, w.z, -PI / 2, 2.6); let t = 0; const three = brings(game);
   return {
-    hands: 'walk',
+    hands: 'walk', /** the shelf before the red door */ to: at(0, 1.8, 0.9),
     tick(dt) {
       // to it; under it; and along the wall with it to the house she says
       if (!yun.walking || t > 0) t += dt; const lift = ease((t - 0.5) / 1.1), go = ease((t - 2) / 3.2), down = ease((t - 5.6) / 0.9), x = w.x + (CARRY.to.x - w.x) * go, z = w.z + (CARRY.to.z - w.z) * go, up = 0.42 * lift * (1 - down);
@@ -126,14 +126,14 @@ export const oneStep: Beat = told('one-step', {
 /** past him, over the old door, and through the hall to where it is dark */
 export const down: Beat = async ({ game, fresh }) => {
   if (fresh) game.put('sill'); stops(game); door(game, 'lies'); await street(game); const folk = Folk.of(game), { hero } = game; folk.only('kang'); if (!folk.has('kang')) folk.put('kang', 0, -0.12, 0, 0); folk.get('kang').goes(-1.75, 0.75, 0.5, 1.1); folk.get('kang').looks = () => hero.pos;
-  return { hands: 'walk', tick: () => (hero.dead ? 'lost' : hero.pos.z < STAIR.lobby.z + 1.5 && Math.abs(hero.pos.x) < 1.8 ? 'done' : 'on'), stop() {} };
+  return { hands: 'walk', /** the hall's dark end */ to: at(0, STAIR.lobby.z + 1, 0.9), tick: () => (hero.dead ? 'lost' : hero.pos.z < STAIR.lobby.z + 1.5 && Math.abs(hero.pos.x) < 1.8 ? 'done' : 'on'), stop() {} };
 };
 
 // ---------------------------------------------------------------- 5. the gate
 const WAITS = { x: -0.95, z: 1.5 };
 const atGate = (game: Game): Folk => { const folk = Folk.of(game); if (!folk.has('yun')) folk.put('yun', WAITS.x, WAITS.z, 0.4); return folk; };
 const family = (folk: Folk): void => { folk.put('father', 0.7, 0.85, -0.75); folk.put('mother', -0.3, 0.75, -0.35); folk.put('boy', 0.12, 0.5, PI); };
-export const oldStair: Beat = ({ game, fresh }) => { if (fresh) game.put('start'); const folk = atGate(game), { hero } = game; family(folk); return { hands: 'walk', tick: () => (hero.dead ? 'lost' : hero.pos.z < GATE.foot + 0.8 ? 'done' : 'on'), stop() {} }; };
+export const oldStair: Beat = ({ game, fresh }) => { if (fresh) game.put('start'); const folk = atGate(game), { hero } = game; family(folk); return { hands: 'walk', /** the stair's foot */ to: at(0, GATE.foot, 0.9), tick: () => (hero.dead ? 'lost' : hero.pos.z < GATE.foot + 0.8 ? 'done' : 'on'), stop() {} }; };
 /** they touch it for luck, and go up. She waits until they are gone */
 export const familyGoes: Beat = ({ game, fresh }) => {
   if (fresh) game.put('foot'); const folk = atGate(game); family(folk); let t = 0, left = false, went = 0; const all = ['boy', 'mother', 'father'] as const; for (const w of all) folk.get(w).looks = () => folk.get('yun').pos;
@@ -152,7 +152,7 @@ export const slit: Beat = ({ game, fresh }) => {
   if (fresh) game.put('foot'); const folk = atGate(game), { slit: s, lamp } = GATE; let t = -1, left = false, ghost: (() => void) | null = null; const { hero } = game; game.show('lamp', 'off'); folk.get('yun').looks = () => hero.pos;
   const eye = at(s.x, 0, s.y), use = (): void => { if (t < 0) { t = 0; game.put('slit'); } }, IN = 1.1, LAMP = 4.4, SAID = 8.8, OUT = 14;
   return {
-    get hands() { return t < 0 ? 'walk' as const : 'none' as const; },
+    get hands() { return t < 0 ? 'walk' as const : 'none' as const; }, /** the slit in the gate */ get to() { return t < 0 ? at(s.x, 0, s.y - 0.6) : null; },
     tick(dt) {
       if (t < 0) return 'on'; t += dt; if (t > LAMP) game.show('lamp', 'on'); if (t > SAID && !ghost) { /* (said over the lens: a line that only waits for its cue would wait for the lens to end, and be lost) */ ghost = game.says?.('m3/lamps.ghost') ?? (() => undefined); folk.put('yun', -0.55, 0.75, PI); folk.get('yun').looks = null; }
       return left || t > OUT + 3.6 ? 'done' : 'on';
@@ -169,13 +169,13 @@ export const slit: Beat = ({ game, fresh }) => {
   };
 };
 /** "The door's down!", and back up */
-export const roar: Beat = ({ game, fresh }) => { if (fresh) game.put('foot'); const folk = atGate(game), { hero } = game; folk.only('yun'); folk.after('yun', 1.8, -0.5); game.sound('groan', { x: 0, y: 6, z: 14 }); return { hands: 'walk', tick: () => (hero.dead ? 'lost' : hero.pos.z > GATE.foot + 4.4 ? 'done' : 'on'), stop() { folk.after(null); } }; };
+export const roar: Beat = ({ game, fresh }) => { if (fresh) game.put('foot'); const folk = atGate(game), { hero } = game; folk.only('yun'); folk.after('yun', 1.8, -0.5); game.sound('groan', { x: 0, y: 6, z: 14 }); return { hands: 'walk', /** back up the stair */ to: at(0, GATE.foot + 5.6, downTo(GATE.foot + 5.6) + 0.9), tick: () => (hero.dead ? 'lost' : hero.pos.z > GATE.foot + 4.4 ? 'done' : 'on'), stop() { folk.after(null); } }; };
 
 // ---------------------------------------------------------------- 6. and 7. no door, and a new one
 /** in at the hall's dark end, over the old door to the gap, before the first of them is there */
 export const toKang: Beat = async ({ game, fresh }) => {
   if (fresh || game.hero.pos.z > -2) game.put('hall'); stops(game); door(game, 'lies'); (await street(game)).gone(true); const folk = Folk.of(game), { hero } = game; folk.only('kang'); folk.put('kang', -0.62, 0.12, 0, 0).looks = null;
-  return { hands: 'walk', tick: () => { if (hero.pos.z > 0.6) hero.carry({ x: hero.pos.x, y: hero.pos.y, z: 0.6 }, 0); return hero.pos.z > -0.7 ? 'done' : 'on'; }, stop() {} };
+  return { hands: 'walk', /** the gap where the door was */ to: at(0, -0.2, 0.9), tick: () => { if (hero.pos.z > 0.6) hero.carry({ x: hero.pos.x, y: hero.pos.y, z: 0.6 }, 0); return hero.pos.z > -0.7 ? 'done' : 'on'; }, stop() {} };
 };
 /** In a crowd his lens climbs over his head, and in a doorway that is over its beam, with two backs below. Here it stays under the beam: no higher, no steeper and no further off than so. (A getter: it is asked once for each picture, after the fight has set the lens) */
 const LOW = { rise: 0.25, tilt: -0.1, boom: 1.05 } as const;
@@ -199,7 +199,7 @@ export const hang: Beat = async ({ game, fresh }) => {
   if (fresh) game.put('sill'); stops(game); door(game, 'lies'); game.show('door', 'gone'); game.show('new door', '0'); await street(game); const folk = Folk.of(game), { hero } = game; folk.only('kang'); folk.put('kang', -1.5, 0.75, PI * 0.7, 0); let k = 0, pins = 0;
   const near = (): boolean => dist(hero.pos, at(0, 0)) < 2.4;
   return {
-    hands: 'walk',
+    hands: 'walk', /** the empty doorway */ get to() { return k < 1 ? at(0, 0, 0.9) : null; },
     tick(dt) {
       const now = near() && game.hand.isHeld('interact'); k = Math.min(1, Math.max(0, k + (now ? dt / LIFT : k < 1 ? -dt * 0.5 : 0))); game.show('new door', k.toFixed(4));
       // two pins, with the flat of his hand
@@ -214,7 +214,7 @@ export const knock: Beat = async ({ game, fresh }) => {
   if (fresh || game.hero.pos.z < 0.5) game.put('outside'); stops(game); door(game, 'new'); await street(game); const folk = Folk.of(game), { hero } = game; folk.only(); let talk: Playing | null = null, wait = -1;
   const press = (): void => { if (wait >= 0) return; wait = 0; game.sound('step_wood', at(0, 0, 1.4)); };
   return {
-    get hands() { return wait < 0 ? 'walk' as const : 'none' as const; },
+    get hands() { return wait < 0 ? 'walk' as const : 'none' as const; }, /** the new door */ get to() { return wait < 0 ? at(0, 0, 0.9) : null; },
     tick(dt) { if (wait < 0) return 'on'; const was = wait; wait += dt; for (const k of [0.28, 0.56]) if (was < k && wait >= k) game.sound('step_wood', at(0, 0, 1.4)); if (wait > 1.3 && !talk) talk = game.talk('knock'); return talk?.tick(dt) ?? 'on'; },
     use: () => (wait < 0 && dist(hero.pos, at(0, 0)) < 2.1 ? { at: at(0, 0, 1.4), word: 'Knock', press } : null),
     skip() { if (wait < 0) press(); else talk?.skip?.(); },
