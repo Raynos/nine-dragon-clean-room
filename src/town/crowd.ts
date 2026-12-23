@@ -46,6 +46,7 @@ export interface World {
   /** 0 to 1 */
   rain: number;
   /** people run from these, and stop nowhere inside those; one of 4 m or more empties (STAGE) */
+  /** how near the hero's way may come to somebody before they give way (m), when it is not the usual: he carries something wide */ berth?: number;
   danger: readonly Ball[]; keep: readonly Ball[];
   /** is this part of the city there? */
   ready(p: Vec): boolean;
@@ -442,23 +443,23 @@ export class Crowd {
 
   /** Where to stand instead, off the round: out of the hero's way, out of what is kept free, past who comes the other way. */
   private aside(a: Person, on: Vec, way: { x: number; z: number }, pace: number, w: World): void {
-    let x = 0, z = 0, most = 1.5, round: [number, number] | null = null;
+    const berth = w.berth ?? ASIDE; let x = 0, z = 0, most = 1.5, round: [number, number] | null = null;
     const dy = Math.abs(w.hero.y - on.y);
     if (a.far < 9 && dy < 2) {
       const speed = Math.hypot(w.vel.x, w.vel.z);
       // the nearest they come in the next second, each going on as they are; who is quick looks farther ahead
       const rx = on.x - w.hero.x, rz = on.z - w.hero.z, vx = way.x * pace - w.vel.x, vz = way.z * pace - w.vel.z, v2 = vx * vx + vz * vz;
       const t = v2 > 0.01 ? clamp(-(rx * vx + rz * vz) / v2, 0, pace > 2.5 ? 2 : 1) : 0, cx = rx + vx * t, cz = rz + vz * t, d = Math.hypot(cx, cz);
-      if (d < ASIDE) {
+      if (d < berth) {
         // to the side they have begun on, or are already on; dead ahead, to the side they always take
-        let nx = cx / (d || 1), nz = cz / (d || 1), go = ASIDE - d + 0.15;
+        let nx = cx / (d || 1), nz = cz / (d || 1), go = berth - d + 0.15;
         // (across the way the hero goes; round one who stands, across their own)
         if (speed > 0.8 || pace) {
           const hx = speed > 0.8 ? -w.vel.z / speed : -way.z, hz = speed > 0.8 ? w.vel.x / speed : way.x, side = cx * hx + cz * hz, gone = a.off.x * hx + a.off.z * hz, s = Math.abs(gone) > 0.2 ? Math.sign(gone) : Math.abs(side) > 0.15 ? Math.sign(side) : a.who.seed % 2 ? 1 : -1;
           // (from the side they would pass on to the side they are to pass on: past him, and not onto him)
-          nx = hx * s; nz = hz * s; go = ASIDE + 0.15 - side * s; most = Math.max(most, Math.min(1.9, go));
+          nx = hx * s; nz = hz * s; go = berth + 0.15 - side * s; most = Math.max(most, Math.min(1.9, go));
           // (and if there is no room on that side: past him on the other)
-          const far = Math.min(1.9, ASIDE + 0.15 + side * s); round = [-nx * far, -nz * far];
+          const far = Math.min(1.9, berth + 0.15 + side * s); round = [-nx * far, -nz * far];
         }
         x += nx * go; z += nz * go;
       }

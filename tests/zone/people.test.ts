@@ -39,3 +39,9 @@ test('nobody steps up on a table that he could look over, but anybody climbs a s
   expect(footing(phys, at(0.9, 0), 1.2, 0)).toBeNull(); expect(footing(phys, at(0.5, 0), 0.8, 0)).toBeCloseTo(0); expect(footing(phys, at(4.9, 0), 5.1, 0)).toBeCloseTo(0.18);
   expect(footing(phys, { x: 5.1, y: 0.18, z: 0 }, 4.9, 0)).toBeCloseTo(0);
 });
+
+test('with a wide load on his back they give him more room', () => {
+  const gap = (berth?: number): number => { const c = new Crowd(); c.add(planOf({ stands: [{ id: 'cook', at: at(0, 0), facing: 0, does: 'calls' }], rounds: [] }, 'x', { rain: false }).plan); let to = { x: 0, y: 0, z: 0 };
+    for (let i = 0; i < 240; i++) c.tick(1 / 30, { hero: at(0.5, 0), vel: at(0, 0), rain: 0, danger: [], keep: [], ready: () => true, feel: () => 0, ...(berth && { berth }) }); for (const a of c.awake) to = a.pos; return Math.hypot(to.x - 0.5, to.z); };
+  const usual = gap(); expect(usual).toBeGreaterThan(1.1); expect(gap(1.7)).toBeGreaterThan(usual + 0.3);
+});

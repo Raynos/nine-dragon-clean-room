@@ -17,6 +17,8 @@ type Somebody = Live & { i: number; walk: unknown; scared: number };
 
 /** the highest that anybody steps up at once (m): a stair and a kerb, but no stool, bench or table. The feeler looks ahead over those, and took a table's top for the floor */
 const RISE = 0.4;
+/** how wide a way they give him while he has a door or the like across his back (m, from his middle): it stands out 0.4 m on either side */
+const LOADED = 1.7;
 /** the floor at x, z for whoever comes from there; null: a wall lies between, there is nothing to stand on, or it is too high to step up to */
 export function footing(phys: Pick<Physics, 'cast' | 'below'>, from: Vec, x: number, z: number): number | null {
   const y = from.y + 0.9, dx = x - from.x, dz = z - from.z, d = Math.hypot(dx, dz); if (d > 0.02 && phys.cast(from.x, y, from.z, dx / d, 0, dz / d, d + 0.25)) return null;
@@ -50,7 +52,7 @@ export default {
     return {
       tick(dt) {
         comes(); const { hero } = game; danger.length = 0; for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
-        crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: 0, danger, keep: none, ready: () => true, feel }); const next: Live[] = [];
+        crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: 0, danger, keep: none, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
         for (const a of crowd.awake as Iterable<Somebody>) {
           const h = own.get(a.who.id)!; if (!isHere(a, h)) continue; const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', hands = flees ? null : a.walk ? h.way : h.at[a.i] ?? h.way;
           a.pose = hands?.pose ?? null; a.holds = hands?.holds ?? []; a.own ??= LIGHT.map((v) => v * (0.7 + hash2(a.who.seed, 3))) as unknown as Live['own'];
