@@ -28,7 +28,7 @@ export default [
   }],
   ['radio', 50, async (w) => {
     const v = await goes(w, -210.83, 58.5); if (!w.check('the set can be tuned', /Tune/.test(v.use ?? ''), w.text(v))) return; await w.key('KeyE'); await w.wait(1300); const a = await w.words(600); w.say('   the set:', a);
-    await w.p.keyboard.down('KeyD'); await w.wait(1500); await w.p.keyboard.up('KeyD'); await w.wait(700); const b = await w.words(600); w.say('   tuned:', b); w.check('tuning does something', a !== b); await w.key('Escape'); await w.wait(900); const e = await w.is(); w.check('he gets up from it', e.st === 'move', w.text(e));
+    await w.p.keyboard.down('KeyD'); await w.wait(1500); await w.p.keyboard.up('KeyD'); await w.wait(700); const b = await w.words(600); w.say('   tuned:', b); w.check('tuning does something', a !== b); await w.key('KeyE'); await w.wait(900); const e = await w.is(); w.check('he gets up from it', e.st === 'move', w.text(e));
   }],
   ['window', 40, async (w) => { await goes(w, -211.96, 62.3); const v = await goes(w, -212.6, 65, { jump: 0.5, secs: 5, near: 0.6 }); w.check('he is out by the window', v.z > 64.2 && v.hp > 0, w.text(v)); }],
   ['again', 100, (w) => w.again('beside the room')],

@@ -50,8 +50,8 @@ export default [
     w.check('he gets away, and nothing is lost', !s.pin && v.hp === was.hp && v.coins === was.coins, w.text(v)); const e = await waits(w, (q) => q.id === null, 40); w.check('and is gone', e.id === null, await thinks(w));
   }],
   ['power', 150, async (w) => {
-    const share = () => w.p.evaluate(() => window.__city.dress.air.power.of('west-market')), id = async () => (await now(w)).id; await w.put(MARKET, 2.89, 800); await next(w, 'power'); let dark = 1, t = 0; for (; t < 20 && dark > 0.01; t += 0.25) { await w.wait(250); dark = await share(); }
-    if (!w.check('the power fails, street after street', dark < 0.01, `${dark.toFixed(2)} after ${t.toFixed(1)} s, now ${await id()}`)) return; let back = 0; for (t = 0; t < 100 && back < 0.99; t += 0.5) { await w.wait(500); back = await share(); } w.check('it is back within a minute and a half', back > 0.99 && t > 30, `after ${t.toFixed(0)} s`);
+    const share = () => w.p.evaluate(() => window.__city.dress.air.power.of('west-market')), id = async () => (await now(w)).id; await w.put(MARKET, 2.89, 800); if (!await quiet(w)) return; await next(w, 'power'); let dark = 1, t = 0; for (; t < 20 && dark > 0.01; t += 0.25) { await w.wait(250); dark = await share(); }
+    if (!w.check('the power fails, street after street', dark < 0.01, `${dark.toFixed(2)} after ${t.toFixed(1)} s, now ${await id()}, going on ${(await now(w)).event}`)) return; let back = 0; for (t = 0; t < 100 && back < 0.99; t += 0.5) { await w.wait(500); back = await share(); } w.check('it is back within a minute and a half', back > 0.99 && t > 30, `after ${t.toFixed(0)} s`);
   }],
   ['quarrel', 170, async (w) => {
     await w.arrives('dragon-gate/stop'); await w.put(SQUARE, 0.07, 2500); if (!await quiet(w)) return; const was = await w.is(), s = await comes(w, 'quarrel', 45); if (!s) return; const at = s.pin, more = await waits(w, (q) => q.posts >= 6, 14); w.check('people come and look on', more.posts >= 5, `${more.posts} with the two`);
