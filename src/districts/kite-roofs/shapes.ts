@@ -103,11 +103,18 @@ function net(s: Shape): void {
     if (x1 - x0 > 3) for (let z = z0 + 1; z < z1; z += 5) s.tube([[x1 + 1, NET - 2.6, z], [x0 + .1, NET - .1, z]], .08, CANE, 6, true); for (const x of [x0 + .05, x1 - .05]) s.tube([[x, NET, z0], [x, NET, z1]], .06, CANE, 6);
   }
 }
+/** lanterns on cane arms under the street's edge, closer together towards the stair up the cliff: they show whoever lies in the net the way out */
+function lanterns(s: Shape): void {
+  for (const z of [-165.2, -149.6, -142, -136.2, -124, -119.6]) {
+    const x = middle(z) - HALF, y = 393.9; s.tube([[x + .5, y + .5, z], [x - .75, y + .3, z]], .035, CANE, 5); s.tube([[x - .7, y + .3, z], [x - .7, y + .1, z]], .01, ROPE, 3);
+    s.box([x - .83, y - .28, z - .13], [x - .57, y + .1, z + .13], { scan: 'plain', tint: [1, .62, .3], glow: .5 }, { bevel: .06 }); s.lamp({ at: [x - .7, y - .4, z], colour: [1, .66, .36], power: 24, reach: 9, kind: 'lamp' });
+  }
+}
 export const shapes: Shapes = () => {
   const b = new Block({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
   HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); hall(roofs.walls);
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
-  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out);
+  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); lanterns(out);
   // the fence to the gardens: cane, as high as two men
   for (let z = -170; z <= -98; z += .34) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) out.tube([[204.98, GROUND + y, -170], [204.98, GROUND + y, -98]], .05, DARK, 5);
   const all = [b.walls, roofs.walls, ground, out];
