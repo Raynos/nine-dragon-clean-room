@@ -29,7 +29,7 @@ import { CART, Roof, ROOF } from '../../src/one/m6/roof';
 import { Run } from '../../src/one/run';
 import { City, Visit } from '../../src/zone/visit';
 
-type Ways2 = { stair?: 'leaves' | 'stays' | 'draws'; cart?: 'strikes' | 'lifts' | 'nothing'; exchange?: string };
+type Ways2 = { stair?: 'leaves' | 'stays' | 'draws'; cart?: 'strikes' | 'lifts' | 'nothing'; exchange?: string; table?: 'leaves' };
 /** a place's game as the page has it, without a picture (pages/one/game.ts) */
 class Bare {
   readonly scene = new THREE.Scene(); readonly camera = new THREE.PerspectiveCamera(); readonly extras = new Set<never>(); readonly him = undefined; readonly pad = new KitPad(); look = { yaw: 0, pitch: -0.1 }; armed = true; line = null; zhen = undefined;
@@ -81,7 +81,7 @@ function player(id: string, g: Bare, p: Playing, how: Ways2): () => void {
         rest(); const { foe } = Roof.of(g as unknown as Game, false).one; if (how.cart === 'strikes') { face(foe.pos); if (flat(foe.pos, hero.pos) > 1.45) go(foe.pos.x, foe.pos.z); else if (cutT <= 0) { pad.tap('attack'); cutT = 0.5; } return; }
         if (how.cart === 'lifts') { const to = { x: CART.at.x + CART.long + 0.9, y: 0, z: CART.at.z }; if (flat(to, hero.pos) > 0.5) go(to.x, to.z); p.use?.()?.press(); } return;
       }
-      case 'open-room': case 'well': case 'corridor': case 'one-stair': case 'old-floors': { const { house } = Fall.of(g as unknown as Game, id, false); bot ??= new Faller(house as House, { fight, hero, place: fight.place }, 'well') as never; lend(bot!); return; }
+      case 'open-room': case 'well': case 'corridor': case 'one-stair': case 'old-floors': { const { house } = Fall.of(g as unknown as Game, id, false); bot ??= new Faller(house as House, { fight, hero, place: fight.place }, 'well') as never; if (how.table && (house as House).part === 'table') { rest(); return; } lend(bot!); return; }
       case 'theatre': { const { theatre } = p as Playing & { theatre: Theatre }; const b = (theBots.get(theatre) ?? theBots.set(theatre, rooms[0].bot(theatre, hero, 'well')).get(theatre))!; b.pad.now += M.tick; b.think(look); g.use = b.pad; return; }
       case 'another-hand': rest(); go(5.4, 15.6); return;
       default: rest();
@@ -122,6 +122,17 @@ describe('One More Cut', () => {
   it('begins on the terrace of the city, goes up the wall, and comes back to the terrace for supper', { timeout: 100_000 }, async () => {
     const at: string[] = [], r = await plays({}, { until: 'wall', secs: 120, each: (g, id) => { const s = `${id} ${g.id}`; if (!at.includes(s)) at.push(s); if (g.id === 'terrace') expect(g.hero.pos.y).toBeGreaterThan(191.9); } }); expect(r.run.beat.id).toBe('wall'); expect(r.lost).toEqual([]);
     expect(at).toEqual(['door terrace', 'race block', 'platform block', 'last-scene block', 'his-play terrace', 'supper terrace']); expect(r.times.door, 'a short walk to the door').toBeLessThan(8);
+  });
+  it('whoever leaves the table alone is told how long it has, gets a second chance at the edge, and hears why he lost it', { timeout: 100_000 }, async () => {
+    const said: string[] = []; let secs = 0, black: unknown = null;
+    await plays({ table: 'leaves' }, { at: 'open-room', until: 'one-stair', secs: 150, each: (g, _id, p, t) => { const q = p as Playing & { todo?: { text: string } | null; black?: string | true }; if (typeof q.black === 'string') black = q.black; if (black) return; if (q.todo?.text.includes('table')) { secs += M.tick; said.push(q.todo.text); } } });
+    expect(said[0]).toBe('Hold the table: 0:33'); expect(said).toContain('Last chance, hold the table: 0:20'); expect(black).toBe('The table slid over the edge'); expect(secs).toBeGreaterThan(50);
+  });
+  it('in the falling house the goal is what holds him up, at its own place, and the way down only when it is open', { timeout: 200_000 }, async () => {
+    const goals = async (at: string, until: string): Promise<string[]> => { const said: string[] = []; await plays({}, { at, until, secs: 150, each: (_g, _id, p) => { const { todo, to } = p as Playing & { todo?: { text: string; at?: Vec } | null; to?: Vec | null }, text = todo?.text.replace(/: \d:\d\d$/, '') ?? 'down'; if (said.at(-1) !== text) said.push(text); if (todo?.at) expect(to).toEqual(todo.at); } }); return said; };
+    // (the stair was clear: nobody is behind the room's own door)
+    expect((await goals('open-room', 'well')).slice(0, 3)).toEqual(['Beat the guards', 'Hold the table', 'down']);
+    const hall = await goals('corridor', 'one-stair'); for (const t of ['Cut the boards off the door', 'Beat the guards', 'Let them out first', 'Pick up Mrs Peng', 'Hit the switch past the cable']) expect(hall).toContain(t);
   });
   it('the sign over her long thrust says to hold the blade up, for no tap of parry stops it', { timeout: 100_000 }, async () => {
     const said = new Set<string>(); await plays({ exchange: 'well' }, { at: 'exchange', until: 'free', secs: 60, each: ({ fight }) => { for (const { attack: a, foe } of fight.director.tells) if (a.id === 'cut' || a.id === 'long') said.add(`${a.id}: ${answer(fight, a, foe)?.[1]}`); } });

@@ -28,7 +28,7 @@ const PARTS: readonly Part[] = ['fight', 'table', 'down', 'well', 'doors', 'dust
 /** the part of the house with which each beat is over; the last one is over when he is out */
 const UNTIL: Readonly<Record<FallBeat, Part | null>> = { 'open-room': 'well', well: 'doors', corridor: 'stair', 'one-stair': 'seam', 'old-floors': null };
 /** what the house keeps to itself. The kit's owner brings a start at each part; until then it is set from here */
-interface Inside { part: Part; partT: number; stop: Vec; sent: number; lurches: number; trailed: boolean; family: boolean; peng: boolean; tabled: boolean; held: number; saved: number; bar: Parameters<Scene['fight']['phys']['world']['removeRigidBody']>[0] }
+interface Inside { part: Part; partT: number; stop: Vec; sent: number; lurches: number; trailed: boolean; family: boolean; peng: boolean; tabled: boolean; held: number; saved: number; inHall(x: number, floor: number, z: number): Vec; walkers: readonly unknown[]; cable: { state: string }; beam: { at: Vec } | null; beamT: number; bar: Parameters<Scene['fight']['phys']['world']['removeRigidBody']>[0] }
 const later = (a: Part, b: Part): boolean => PARTS.indexOf(a) >= PARTS.indexOf(b);
 
 export const yard = bouts[0].yard;
@@ -92,9 +92,19 @@ export class Fall implements Extra {
     const { game, house: { part } } = this, { hero } = game, p = hero.pos; if (!later(part, 'seam') || part === 'out' || !hero.grounded || p.y < 15.5 || p.z < 23.5) { this.lid = 0; return; }
     if ((this.lid += M.tick) < 0.4) return; this.lid = 0; const { stop } = this.house as unknown as Inside; game.sound('land_heavy'); game.put({ at: part === 'seam' || part === 'quiet' ? { x: 11.1, y: 13.1, z: 25 } : { ...stop }, facing: 0 });
   }
+  /** The table does not go over the first time it gets to the edge: it catches there for a while, and only after that is it lost. s left of that */
+  private edge = 0; private caught = false;
+  private catches(): void {
+    const { house: h, game } = this; if (h.part !== 'table' || h.tabled) { this.edge = 0; return; }
+    if (!this.caught && h.tableX >= EDGE.at) { this.caught = true; this.edge = EDGE.lasts; game.sound('land_heavy'); }
+    // (the house lets it slide on in its own step, so much is taken back beforehand)
+    if (this.edge > 0 && !h.held) { this.edge -= M.tick; h.tableX -= EDGE.slides * M.tick; }
+  }
+  /** why he has lost it: said on the black before it begins again */
+  get why(): string | null { const { house: h } = this; return h.ended === 'failed' && h.part === 'table' && !h.tabled ? 'The table slid over the edge' : null; }
   /** once a tick, by the beat that is on, after the fight's own */
   play(): 'on' | 'lost' {
-    const { house: h, game, tally } = this; this.shocks(() => h.tick(game.hand)); this.through(); this.rid(); this.shouts();
+    const { house: h, game, tally } = this; this.catches(); this.shocks(() => h.tick(game.hand)); this.through(); this.rid(); this.shouts();
     if (h.part !== this.was) { this.heard(h.part); this.was = h.part; }
     if (tally.tick(Tally.goal(h, tally.stair), M.tick)) game.sound('table_tap');
     return h.ended === 'failed' ? 'lost' : 'on';
@@ -126,6 +136,21 @@ export class Fall implements Extra {
     // (one word at a time: the blow that lands first, of those near him)
     const next = game.fight.foes.filter((f) => f.alive && f.act && !f.act.tell.done && !f.act.tell.struck && Math.hypot(f.pos.x - p.x, f.pos.z - p.z) < 8 && Math.abs(f.pos.y - p.y) < 4).sort((a, b) => a.act!.tell.strikeAt - b.act!.tell.strikeAt)[0]; if (!next?.act) return;
     if (part === 'stair' && next.act.a.id === 'ram') this.calls('slide', next.act); else if (part === 'fight' && next.kind.name === 'Shield' && !next.act.a.heavy) this.calls('stop', next.act);
+  }
+  /** What holds him up here, and where. Without it the screen sent him to a floor that was not open yet, while the table slid away from him (or a door stood jammed) somewhere else */
+  get first(): { text: string; at?: Vec } | null {
+    const { house: h } = this, { part, floor } = h, own = h as unknown as Inside; if (part === 'fight') return { text: 'Beat the guards' };
+    if (part === 'table' && !h.tabled) { const last = this.edge > 0, secs = Math.max(0, Math.ceil(last ? this.edge : (EDGE.at - h.tableX) / EDGE.slides)); return { text: `${last ? 'Last chance, hold the table' : 'Hold the table'}: ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, at: h.below }; }
+    if (part === 'table' || part === 'doors') {
+      const p = this.game.hero.pos, far = (q: Vec): number => Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z), doors = h.jams.filter((j) => !j.open && j.section === (part === 'table' ? 'flat' : 'hall')).map((j) => h.apart.section(j.section).world(j.at)).sort((a, b) => far(a) - far(b));
+      return doors[0] ? { text: 'Cut the boards off the door', at: doors[0] } : null;
+    }
+    if ((part === 'dust' || part === 'stair') && h.up.length) return { text: 'Beat the guards' };
+    // (the three before her crawl out past him first)
+    if (part === 'peng' && !h.peng) return { text: own.walkers.length ? 'Let them out first' : 'Pick up Mrs Peng', at: own.inHall(1.2, 3, 1.1) };
+    if (part === 'cable' && floor === 4 && own.cable.state !== 'off') return { text: 'Hit the switch past the cable', at: own.inHall(3, 4, 0) };
+    if (part === 'old' && own.beam && own.beamT < 1) return { text: 'Stop the beam', at: own.beam.at };
+    return null;
   }
   get prompt(): House['offer'] { return this.house.offer ?? (this.call && { press: this.call.press, text: this.call.text }); }
   /**
@@ -189,17 +214,19 @@ const lamps = new WeakMap<Game, { swings: THREE.PointLight; way: THREE.PointLigh
 export function houseLamps(game: Game): void { const l = { swings: new THREE.PointLight(0xffb060, 0, 9, 1.7), way: new THREE.PointLight(0xff7a22, 0, 7, 1.6) }; lamps.set(game, l); game.scene.add(l.swings, l.way); }
 
 
+/** the old ladies' table: where in the flat it catches (m), how fast the house lets it slide (m/s, src/kit/bouts/house.ts), and how long it stays there (s) */
+const EDGE = { at: 6.5, slides: 0.09, lasts: 20 } as const, /** the reason stands on the black so long (s) */ SAID = 2.4;
 export const fall = (beat: FallBeat): Beat => async ({ game, fresh }) => {
   const f = Fall.of(game, beat, fresh), until = UNTIL[beat]; // (nobody sees the table without the four: it is dark until they are there, but not for ever)
   await Promise.race([f.homes.come, new Promise<void>((r) => { setTimeout(r, 9000); })]);
   // (and black, with the house at a standstill, until they can be drawn: at most six seconds)
   // (the squad's bodies are made in that dark too: made as they came in, they stopped the picture for 0.7 s. Whoever has fallen lends his to the next, so these last down to the street)
   let squad = !game.readies; void game.readies?.({ baton: 3, shield: 3 }).catch((e: unknown) => { console.warn('not made beforehand:', e); }).then(() => { squad = true; });
-  const made = (): boolean => f.homes.made && squad; let still = !made(); const from = Date.now(), dark = (): boolean => (still &&= !made() && Date.now() - from < 6000); let told = beat !== 'open-room';
+  const made = (): boolean => f.homes.made && squad; let still = !made(); const from = Date.now(), dark = (): boolean => (still &&= !made() && Date.now() - from < 6000); let told = beat !== 'open-room', gone = 0;
   return {
-    get black() { return dark() ? true as const : undefined; }, get hands() { return dark() ? 'none' as const : 'all' as const; }, /* (the house has stops of its own, and what he fell off is often gone by then) */ fallLoses: true, get count() { return String(f.tally.now); }, get prompt() { return f.prompt; }, get shot() { return f.shot; }, /** the round map shows which way, and the goal how far */ get to() { return dark() ? null : f.house.light; }, /** while the house falls nothing else stands there to be done */ only: true, body: () => Laden.of(game)?.body() ?? null,
-    tick() { if (dark()) return 'on'; if (!told) { told = true; game.cue('open-room'); } const is = f.play(), { house } = f; if (is === 'lost') return is; if (house.ended === 'done') { f.tally.settle(COUNT.all - COUNT.short); return 'done'; } return until && later(house.part, until) ? 'done' : 'on'; },
+    get black() { return gone ? f.why ?? true : dark() ? true as const : undefined; }, get hands() { return gone || dark() ? 'none' as const : 'all' as const; }, /* (the house has stops of its own, and what he fell off is often gone by then) */ fallLoses: true, get count() { return String(f.tally.now); }, get prompt() { return f.prompt; }, get shot() { return f.shot; }, /** the round map shows which way, and the goal how far */ get to() { return dark() ? null : (f.first ? f.first.at ?? null : f.house.light); }, /** what has to be done before a floor opens there: until then the way down is no goal */ get todo() { return dark() ? null : f.first; }, /** while the house falls nothing else stands there to be done */ only: true, body: () => Laden.of(game)?.body() ?? null,
+    tick() { if (dark()) return 'on'; if (gone) return (gone += M.tick) > SAID ? 'lost' : 'on'; if (!told) { told = true; game.cue('open-room'); } const is = f.play(), { house } = f; if (is === 'lost') { if (!f.why) return is; gone = M.tick; return 'on'; } if (house.ended === 'done') { f.tally.settle(COUNT.all - COUNT.short); return 'done'; } return until && later(house.part, until) ? 'done' : 'on'; },
     // (the house, and who is in it, stay from beat to beat)
     stop() { if (beat === 'old-floors' && f.house.ended === 'done') f.stop(); },
-  } as Playing & { count: string; prompt: House['offer']; to: Vec | null; only: true };
+  } as Playing & { count: string; prompt: House['offer']; to: Vec | null; todo: Fall['first']; only: true };
 };
