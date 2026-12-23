@@ -12,10 +12,10 @@ export default [
   ['arrive', 150, async (w) => { await w.arrives('west-market/stop'); }],
   ['before', 100, async (w) => { const all = await hears(w, 60); w.check('people say something as he stands there', all.length > 0, `${all.length} lines`); w.check('and nobody speaks of the toll', !toll(all)); w.check('the words stand on the screen', all.every((s) => s.on && s.shown.endsWith(s.text)), JSON.stringify(all[0] ?? null)); w.check('whoever speaks is near', all.every((s) => s.far < 9)); }],
   ['deed', 170, async (w) => {
-    const at = await w.p.evaluate(() => { const m = window.one.game.marks['west-market/toll'].at; return [m.x, m.y, m.z]; }); await w.put(at, 2.89, 500); w.say('   he stands at the toll', JSON.stringify(at)); await w.gang(TOLL, at, 2.89, { pays: false });
+    const at = await w.p.evaluate(() => { const m = window.one.game.marks['west-market/toll'].at; return [m.x, m.y, m.z]; }); await w.put(at, 2.89, 500); w.say('   he stands at the toll', JSON.stringify(at));  await w.gang(TOLL, at, 2.89, { pays: false });
   }],
   ['heard', 230, async (w) => {
-    const from = await w.is(), stop = await w.p.evaluate(() => { const m = window.one.game.marks['west-market/stop'].at; return [m.x, m.z]; }); await w.e.walk(stop[0], stop[1], 2, 45); const v = await w.is(), far = Math.hypot(v.x - from.x, v.z - from.z); w.check('he walks some way by keys', far > 35, `${far.toFixed(0)} m, ${w.text(v)}`);
+    const from = await w.is(), stop = await w.p.evaluate(() => { const m = window.one.game.marks['west-market/stop'].at; const s = window.one.game.marks['west-market/story'].at; return [m.x, m.z, m.x + (s.x - m.x) * 0.55, m.z + (s.z - m.z) * 0.55]; }); await w.e.walk(stop[0], stop[1], 2, 45); await w.e.walk(stop[2], stop[3], 2, 20); const v = await w.is(), far = Math.hypot(v.x - from.x, v.z - from.z); w.check('he walks some way by keys', far > 45, `${far.toFixed(0)} m, ${w.text(v)}`);
     const all = await hears(w, 170, OF), one = toll(all); w.check('somebody speaks of the toll', !!one, one ? JSON.stringify(one) : `${all.length} others`); w.check('not in a fight', all.every((s) => !s.fights));
   }],
 ];

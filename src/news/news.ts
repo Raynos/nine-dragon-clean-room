@@ -7,7 +7,7 @@
 //   news.pick('ladder-street');                 something to say there, or null. It counts as said
 import data from '../../story/news.json';
 import { hash2 } from '../core/rng';
-import type { LinesData, Outside } from '../talk/lines';
+import { isSaid, type LinesData, type Outside } from '../talk/lines';
 import type { Clock } from '../zone/clock';
 import { MOST, type Deed, type NewsSave } from '../zone/parts/news';
 import type { When } from '../zone/when';
@@ -40,10 +40,22 @@ export const FACTS: ReadonlyMap<string, Fact> = new Map([
 /** what is said before a mission, of whose beginning no street hears (before.ts), by the mission */
 export const BEFORE: ReadonlyMap<string, Fact> = new Map(Object.entries(data.before as Record<string, Told['away']>).map(([id, away]) => [id, { ...mission(id, { away, here: [] }, 'street-before'), about: `is on his way to ${names[`../../story/quests/${id}.json`]}` }]));
 
+/** What the street says of a side story, by its scene ('<story>/street-before'): its own words in their order, one by one, a question together with its answer. Only what anybody in the
+ *  street may say: a line of somebody with a name is left out */
+export function tale(scene: string, lines: Readonly<Record<string, LinesData>>): Fact | null {
+  const [quest, of] = scene.split('/') as [string, string], all = lines[quest]?.scenes.find((s) => s.id === of)?.lines.filter(isSaid).filter((l) => l.how === 'street' && l.who === 'street') ?? []; if (!all.length) return null;
+  const talks: (Talk & { lines: Said[] })[] = []; let asks = false;
+  for (const { id, text, han, if: when } of all) {
+    const line: Said = { text, voice: `${scene}.${id}`, ...(han && { han }) }, was = talks.at(-1);
+    if (asks && was && JSON.stringify(was.if) === JSON.stringify(when)) was.lines.push(line); else talks.push({ key: `${scene}.${id}`, lines: [line], here: false, ...(when && { if: when }) }); asks = text.endsWith('?') && !han;
+  }
+  return { id: scene, about: `had to do with ${quest}`, talks };
+}
+
 export interface Heard { deed: Deed; fact: Fact; /** when they heard of it there */ since: number }
 export class News {
   /** `near`: the districts next to each. `holds`: is a condition of the story met? */
-  constructor(private readonly save: NewsSave, private readonly near: Readonly<Record<string, readonly string[]>>, private readonly clock: Pick<Clock, 'now'>, private readonly holds: (w: When) => boolean = () => true, /** the mission before which they have something to say now */ private readonly soon: () => string | null = () => null) {}
+  constructor(private readonly save: NewsSave, private readonly near: Readonly<Record<string, readonly string[]>>, private readonly clock: Pick<Clock, 'now'>, private readonly holds: (w: When) => boolean = () => true, /** the mission before which they have something to say now */ private readonly soon: () => string | null = () => null, /** the side story whose places he is near: that comes before all else */ private readonly story: () => Fact | null = () => null) {}
   /** how many districts on: 0 the same, 1 next door, 2 any other */
   steps(from: string, to: string): 0 | 1 | 2 { return from === to ? 0 : this.near[from]?.includes(to) || this.near[to]?.includes(from) ? 1 : 2; }
   /** when they hear of it there */
@@ -67,12 +79,15 @@ export class News {
   /** Something to say there: about the newest things most of the time. `dice`: 0 to 1 */
   pick(place: string, dice = hash2(Math.floor(this.clock.now * 10), 4409)): { fact: Fact; key: string; lines: Said[] } | null {
     const { said } = this.save, now = this.clock.now, open = this.known(place).map((h) => ({ h, talks: h.fact.talks.filter((t) => this.free(h, t, place)) })).filter((x) => x.talks.length).slice(0, 3);
+    const about = this.story(), of = about?.talks.find((t) => this.free({ deed: { id: about.id, at: now, from: place }, fact: about, since: now }, t, place)); if (of) { said[of.key] = now; return { fact: about!, key: of.key, lines: [...of.lines] }; }
     // (what is about to happen comes in between, in the order it is written, and by itself where nobody has heard of him)
-    const next = BEFORE.get(this.soon() ?? ''), about = next && { deed: { id: next.id, at: now, from: place }, fact: next, since: now }, first = about && next.talks.find((t) => this.free(about, t, place));
-    if (first && (!open.length || (dice * 13) % 1 < 0.4)) { said[first.key] = now; return { fact: next!, key: first.key, lines: [...first.lines] }; }
+    const next = BEFORE.get(this.soon() ?? ''), then = next && { deed: { id: next.id, at: now, from: place }, fact: next, since: now }, first = then && next.talks.find((t) => this.free(then, t, place));
+    // (but what they have only just heard, and nobody has spoken of yet, comes before that)
+    const hot = open[0] && now - open[0].h.since < N.next && open[0].talks.length === open[0].h.fact.talks.filter((t) => !t.here || open[0]!.h.deed.from === place).length;
+    if (first && !hot && (!open.length || (dice * 13) % 1 < 0.4)) { said[first.key] = now; return { fact: next!, key: first.key, lines: [...first.lines] }; }
     if (!open.length) return null;
     // (the newest half of the time, then the one before it)
-    const { h, talks } = open[Math.min(open.length - 1, dice < 0.5 ? 0 : dice < 0.8 ? 1 : 2)], t = talks[Math.floor(dice * 997) % talks.length];
+    const { h, talks } = open[Math.min(open.length - 1, hot || dice < 0.5 ? 0 : dice < 0.8 ? 1 : 2)], t = talks[Math.floor(dice * 997) % talks.length]!;
     for (const [k, at] of Object.entries(said)) if (now - at >= N.again) delete said[k];
     said[t.key] = now;
     const what = h.deed.what ?? '', put = (text: string): string => { const s = text.replaceAll('{what}', what); return s[0].toUpperCase() + s.slice(1); };

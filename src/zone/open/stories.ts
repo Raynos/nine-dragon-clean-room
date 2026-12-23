@@ -20,10 +20,12 @@ export default {
       if (makes) return; makes = true; for (const run of [...later]) if (run.wanted && !over) { later.splice(later.indexOf(run), 1); try { await run.begin(); if (over) run.end(); else runs.push(run); } catch (e) { run.end(); /* (he has gone while its people were made: there is nobody to miss it) */ if (!over) without(run.quest.id, e); } } makes = false;
     };
     void (async () => { for (const [path, get] of mine) try { const { story } = await get(); /* (he may have left while it was loading: whoever is made now, nobody ends) */ if (over) return; if ((story.untried && !ALL) || (story.inside !== undefined && story.inside !== !!o.inside)) continue; later.push(new Run(o, story)); } catch (e) { without(path, e); } await next(); })();
-    // (whoever is nearest says it, if they are near enough to be heard: src/talk/mission.ts, Street)
+    // (in the big city it stands over the head of whoever says it: open/news.ts. Elsewhere whoever is nearest says it, if they are near enough to be heard: src/talk/mission.ts, Street)
     let near = Infinity, asks = 0; const passes = { draw() {}, stop() {}, nearest: () => near }, { game } = o; game.extras.add(passes);
+    // (a district's own part runs beside the city's: each takes back only what it has written itself)
+    const city = o.place === 'city' || !!o.inside; let wrote: string | null = null; const tells = (says: string | null): void => { if (street.story === null || street.story === wrote) { street.story = says; wrote = says; } else wrote = null; };
     const speaks = (): void => {
-      const h = game.hero.pos, about = runs.filter((r) => r.street).map((r) => ({ r, d: r.away })).sort((a, b) => a.d - b.d)[0]; game.street?.(about && about.d < TALKED ? about.r.street : null);
+      const h = game.hero.pos, about = runs.filter((r) => r.street).map((r) => ({ r, d: r.away })).sort((a, b) => a.d - b.d)[0], says = about && about.d < TALKED ? about.r.street : null; if (city) { tells(says); return; } game.street?.(says);
       near = Infinity; for (const f of street.folk?.() ?? []) near = Math.min(near, Math.hypot(f.pos.x - h.x, (f.pos.y - h.y) * 2, f.pos.z - h.z));
     };
     o.mmo.follows = (id) => { quests.track(id); said = ''; o.soon(); };
@@ -39,7 +41,7 @@ export default {
         const is = JSON.stringify([marks, logs, followed]); if (is === said) return; said = is;
         o.marks(marks); o.mmo.log('stories', logs); o.mmo.followed = followed;
       },
-      end() { over = true; game.extras.delete(passes); game.street?.(null); for (const r of [...runs, ...later]) r.end(); o.mmo.log('stories', []); o.mmo.followed = null; o.mmo.follows = null; },
+      end() { over = true; game.extras.delete(passes); if (city) tells(null); else game.street?.(null); for (const r of [...runs, ...later]) r.end(); o.mmo.log('stories', []); o.mmo.followed = null; o.mmo.follows = null; },
     };
   },
 } satisfies Part;

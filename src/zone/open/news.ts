@@ -4,8 +4,9 @@
 // fight or a talk, and never while something else goes on in the street.
 import { turnOf } from '../../news/before';
 import { Watch } from '../../news/deeds';
-import { News } from '../../news/news';
+import { News, tale, type Fact } from '../../news/news';
 import { StreetTalk } from '../../news/street';
+import { LINES } from '../../talk/book';
 import { names } from '../../../story/news.json';
 import { EVERY, whose } from '../city/district';
 import type { Part } from '../open';
@@ -27,7 +28,7 @@ export default {
   begin(o) {
     if (o.inside) return; const { game, visit, clock, fight, mmo } = o, { file, quests, won, earner } = visit, save = file.mine.get(newsPart), known: Readonly<Record<string, string>> = names;
     let place = whose(game.hero.pos, null)?.id ?? o.place, on: string | null = null; const eyes = { x: 0, y: 0, z: 0 };
-    const news = new News(save, near(), clock, (w) => holds(w, quests), () => turnOf((id) => quests.done(id), o.missions)?.split('/')[0] ?? null);
+    const tales = new Map<string, Fact | null>(), news = new News(save, near(), clock, (w) => holds(w, quests), () => turnOf((id) => quests.done(id), o.missions)?.split('/')[0] ?? null, () => { const { story } = street; if (story === null) return null; if (!tales.has(story)) tales.set(story, tale(story, LINES)); return tales.get(story)!; });
     const watch = new Watch({ won, homes: file.mine.get(homesPart), races: file.hero.get(racesPart), arena: file.hero.get(arenaPart), night: file.hero.get(nightPart), person: earner.person, over: () => quests.book.quests.filter((q) => quests.done(q.id)), name: (id) => known[id] }, news, save, clock, place);
     const talk: StreetTalk = new StreetTalk(news, (s) => { if (s.voice) void o.voice?.say(s.voice).then((secs) => { if (secs && talk.now === s) talk.lasts(secs); }); o.soon(); }, (p) => fight.seesAt(p.pos));
     /** nobody fights, talks or plays, no caption is up and no big word over the picture, and nothing goes on in the street but rain */
