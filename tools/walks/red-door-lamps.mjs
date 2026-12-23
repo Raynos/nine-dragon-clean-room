@@ -19,7 +19,7 @@ export default [
   ['show', 200, async (w) => {
     await w.open(); if (!(await begins(w, 16.3, 5.6, IN))) return;
     await hooks(w, 18.2, 5.2, IN, 196); await lights(w, 'the canopy', [[18.6, 1.4]], 1); await lights(w, 'the rail', [[20.5, 5.5], [29.6, 9.9]], 2); await lights(w, 'the south steps', [[31.4, 8.2], [38, 7.3]], 3);
-    await lights(w, 'the middle', [/* round the tailor's stall */ [35.5, 7.6], [31.4, 8.2], [22, 6], [11, 4.6], [1.2, 5]], 4); await lights(w, 'the north end', [[-3, 3.6], [-9, 3]], 5); await lights(w, 'the passage', [[-5.6, 1], [-5, -5], [-4.4, -11.4]], 6);
+    await lights(w, 'the middle', [/* round the tailor's stall */ [35.1, 7.8], [32.8, 7.4], [31.2, 6.4], [22, 6], [11, 4.6], [1.2, 5]], 4); await lights(w, 'the north end', [[-3, 3.6], [-9, 3]], 5); await lights(w, 'the passage', [[-5.6, 1], [-5, -5], [-4.4, -11.4]], 6);
   }],
   ['kept', 120, async (w) => { const best = await ends(w, 'red-door-show'); await w.again('after the round'); const c = await clock(w); w.check('the best time is still there', c.best['red-door-show'] === best, String(c.best['red-door-show'])); }],
   ['fight', 60, async (w) => { if (!(await begins(w, 16.3, 5.6, IN))) return; await goes(w, 12, 5.6); await w.wait(32_000); const c = await clock(w); w.check('half a minute without a lamp ends it', !c.on, JSON.stringify(c)); }],
