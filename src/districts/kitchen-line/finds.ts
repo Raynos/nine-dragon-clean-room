@@ -8,8 +8,8 @@ const roof = (x: number, z: number, facing: number) => ({ on: { at: { x, y: TOPS
 export const finds: Finds = {
   views: [
     { id: 'yard', name: 'The cooks\' yard', on: spots.view!, from: spots.view!.facing + .7, to: spots.view!.facing - .7, shows: 40, down: .1 },
-    // across by the swing: from the southern row's roof over the valley
-    { id: 'roofs', name: 'Roof kitchens', on: { at: { x: -153.6, y: TOPS.low + .05, z: 15.2 }, facing: EAST }, from: EAST + 1, to: EAST - 1, shows: 90, down: .3 },
+    // across by the swing: from the southern row's roof over the valley. (On this side of the gap in the row: an unseen edge holds him there, and the gap is open to the street)
+    { id: 'roofs', name: 'Roof kitchens', on: { at: { x: -165, y: TOPS.low + .05, z: 16 }, facing: 0 }, from: 1, to: -1, shows: 90, down: .3 },
   ],
   hidden: [
     // up on the roofs, one on each side of the railway, behind the sheds (on the card's own two places stand the city's)

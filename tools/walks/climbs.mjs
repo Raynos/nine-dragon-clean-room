@@ -3,7 +3,7 @@ export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['
 /** West Market's: where he begins, each iron with the floor it brings him to and the way he looks at it, the view and the chest (card.ts and finds.ts there) */
 const FROM = [-200.9, 250.2, 64.3], LODGING = { at: [-206.86, 62.67], floor: 259.6 }, SCALE = { at: [-205.28, 54.22], floor: 266.6 }, VIEW = [-206.63, 52.16], CHEST = [-208.88, 47], KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
 /** Kitchen Line's: up to the ledge by the gate, on to the roof kitchens, under the railway to the southern row */
-const LINE = { from: [-181, 250.2, -11.9], ledge: { at: [-175.8, -13.5], floor: 257 }, roofs: { at: [-174.6, -11.5], floor: 269.45 }, edge: [-171.5, -6.2], swing: { at: [-171.5, 2.6], floor: 269.45 }, gap: [-167.5, 15.2], pit: [-162, 264.6, 15], view: [-153.6, 15.2], chest: [-171.5, 15.5] };
+const LINE = { from: [-181, 250.2, -11.9], ledge: { at: [-175.8, -13.5], floor: 257 }, roofs: { at: [-174.6, -11.5], floor: 269.45 }, edge: [-171.5, -6.2], swing: { at: [-171.5, 2.6], floor: 269.45 }, view: [-165, 16], chest: [-171.5, 15.5] };
 const looks = (w, x, z) => w.p.evaluate(([x, z]) => { const { hero, cam } = window.one.game; cam.yaw = Math.atan2(x - hero.pos.x, z - hero.pos.z) + Math.PI; }, [x, z]);
 /** by keys to a place on the floor he stands on */
 async function goes(w, [x, z], near = 0.5, secs = 8) {
@@ -31,11 +31,6 @@ export default [
     await w.arrives('kitchen-line/stop'); await w.put(LINE.from, w.EAST, 2500); const was = await w.is(); if (!(await line(w, 'on to the ledge by the gate', LINE.ledge)) || !(await line(w, 'on to the roof kitchens', LINE.roofs))) return;
     let v = await goes(w, LINE.edge, 0.6); await line(w, 'under the railway to the southern row', LINE.swing); v = await w.is(); w.check('he is over there, and it cost him nothing', v.z > 3 && v.hp === was.hp, `${w.text(v)}, ${was.hp} before`);
     v = await goes(w, LINE.chest, 0.9); w.check('there is something to open', /Open/.test(v.use ?? ''), w.text(v)); await w.key('KeyE'); await w.wait(1500); v = await w.is(); w.check('and it is open now', !/Open/.test(v.use ?? ''), w.text(v));
-    // (between the two halves of the row lies a gap with a low wall before it, three to five metres deep)
-    await goes(w, LINE.gap, 0.7, 12); if (!(await w.leaps('the gap in the row', [LINE.gap[0], 269.5, LINE.gap[1]], w.EAST, 268))) return;
     v = await goes(w, LINE.view, 0.7, 12); w.check('something is to be seen from here', !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(7000); v = await w.is(); w.check('and he stands there again after it', v.st === 'move' && Math.abs(v.y - 269.45) < 0.8, w.text(v)); }
-    // whoever falls into it gets out again
-    await w.put(LINE.pit, w.NORTH, 1500); v = await w.is(); w.say('   down in the gap', w.text(v)); let top = v.y; for (let i = 0; i < 6 && top < 269; i++) { await w.p.keyboard.down('KeyW'); await w.key('Space', 60); await w.wait(350); await w.key('Space', 60); await w.wait(900); await w.p.keyboard.up('KeyW'); v = await w.is(); top = v.y; if (i === 2) await w.put([v.x, v.y, v.z], w.EAST, 400); }
-    w.check('out of the gap one gets by leaping', top > 269 && v.hp > 0, w.text(v));
   }],
 ];
