@@ -31,7 +31,7 @@ const back = async (w, over) => {
 };
 const UPSTAIRS = [[-202.6, 233.4], [-202.6, 238], [-202.6, 242.7], [-201.7, 243.8]];
 const plays = (key, what) => async (w) => {
-  if (!(await back(w, 15))) return; await w.put([-172.3, Y, 232.6], w.WEST, 2500); await w.p.evaluate(() => window.one.visit.keep()); await w.again('at the travel stop'); const was = await now(w);
+  if (!(await back(w, 15))) return; await w.put([-174.2, Y, 232.4], w.WEST, 2500); await w.p.evaluate(() => window.one.visit.keep()); await w.again('at the travel stop'); const was = await now(w);
   if (!(await goes(w, 'over the tracks and up to the signal box', [[-178, 232.2], [-191, 232.2], [-198, 231.7], ...UPSTAIRS], .5))) return;
   let v = await until(w, (q) => q.use === 'Talk', 40); if (!w.check('Madam Yim is there', v.use === 'Talk' && v.shown.includes('madam-yim'), said(v))) return; await w.key('KeyE'); v = await hears(w, (q) => q.step === 'yard' && !q.talk, 60); if (!w.check('she says what she needs', v.step === 'yard', said(v))) return;
   if (!(await goes(w, 'down into the yard', [[-202.6, 242.6], [-202.6, 238], [-202.6, 233.4]], .5))) return;
@@ -62,4 +62,15 @@ const late = async (w) => {
   if (!(await back(w, 19))) return; await w.put([-200.6, UP + .05, 243.6], w.SOUTH, 2500); await w.p.evaluate(() => window.one.visit.keep()); await w.again('too late'); await goes(w, 'to the desk', [[-201.9, 244.8]], .5); let v = await until(w, (q) => q.use === 'Open the book', 40); if (!w.check('the book lies there', v.use === 'Open the book' && !v.shown.includes('madam-yim'), said(v))) return; await w.key('KeyE'); await w.wait(900);
   let n = 0; for (let i = 0; i < 45 && (v = await now(w)).holds === 'Turn the page'; i++) { await w.key('KeyE'); n++; await w.wait(750); } w.check('thirty-one pages can be turned', n >= 31 && n <= 33, `${n}`); await w.wait(2500); await goes(w, 'and he goes', [[-200.6, 243.4]], .5);
 };
-export default [['stop', 460, plays('Digit1', 'stop')], ['go', 460, plays('Digit2', 'go')], ['late', 160, late]];
+/** as a player: from the square by the big map, the Foundry chosen on it by a click, for the yard lies in its outline; and by its own post back again */
+const map = async (w) => {
+  if (!(await w.arrives('dragon-gate/stop'))) return; there = true; const card = () => w.p.evaluate(() => { const c = document.querySelector('.mmo-city'); return { name: c?.querySelector('strong')?.textContent ?? '', says: c?.innerText.replace(/\s+/g, ' ') ?? '' }; });
+  const travels = async (name, sign) => {
+    await w.wait(1500); await w.key('KeyM'); await w.wait(900); await w.press('City'); await w.wait(900); const r = await w.p.evaluate(() => { const q = document.querySelector('.mmo-map canvas')?.getBoundingClientRect(); return q ? [q.x, q.y, q.width, q.height] : null; }); if (!w.check('the map opens', !!r)) return false; let c = await card();
+    for (let y = .05; y < .98 && c.name !== name; y += .045) for (let x = .1; x < .95 && c.name !== name && w.left() > 40; x += .06) { await w.tap(r[0] + r[2] * x, r[1] + r[3] * y, 30); await w.wait(60); c = await card(); } return w.check(`${name} can be chosen on it, and has the button`, c.name === name && await w.press(`Travel: ${sign}`), c.says);
+  };
+  if (!(await travels('The Foundry', 'The Freight Yard'))) return; let v = await w.until((q) => q.ready && Math.hypot(q.x + 174.2, q.z - 232.4) < 4, 60); w.check('one click takes him to the yard', Math.abs(v.y - Y) < 1, w.text(v)); await w.p.keyboard.down('KeyW'); await w.wait(900); await w.p.keyboard.up('KeyW'); const b = await w.is(); w.check('and he walks there by himself', Math.hypot(v.x - b.x, v.z - b.z) > 1, w.text(b));
+  await w.p.keyboard.down('KeyS'); await w.wait(900); await w.p.keyboard.up('KeyS'); if (!(await travels('Dragon Gate Square', ''))) return; v = await w.until((q) => q.ready && q.y > 200, 60); w.check('and by its post away again', v.y > 200, w.text(v));
+};
+
+export default [['map', 200, map], ['stop', 460, plays('Digit1', 'stop')], ['go', 460, plays('Digit2', 'go')], ['late', 160, late]];

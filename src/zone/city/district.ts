@@ -30,6 +30,7 @@ export interface Card {
    *  and name, and its box lies beside the whole's: on a map both are one place */ partOf?: string;
   /** The ground of a side story, and no district of the plan: its `number` is 0, no list of districts counts it and the map
    *  doesn't name it. Else it is a card as any other: closed until it has `open`, with its own look, floors and edges */ story?: true;
+  /** and if it has a travel stop: the district (its folder) whose outline it lies in, on whose card of the big map that stop is chosen */ onMap?: string;
   /** all that it dresses. It is fetched when he is within `NEAR` of this */ box: Box;
   /** Its own floor seen from above, corner by corner ([x, z]), where a neighbour's box lies over it: two streets side by side that part along a slanting
    *  railing have boxes that overlap. Whoever stands on it is here, however small the other box is, and where his own box ends too early (`whose`) */ floor?: readonly (readonly [x: number, z: number])[];

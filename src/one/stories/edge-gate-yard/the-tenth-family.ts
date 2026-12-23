@@ -200,7 +200,7 @@ function reads(t: Tools): Offer[] {
 }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: YIM, roles: ROLES,
+  quest: ID, giver: YIM, roles: ROLES,
   places: {}, stands: { [`${ID}/box`]: { at: HIS, facing: HIS_WAY }, [`${ID}/brake`]: { at: HIS, facing: HIS_WAY } },
   ways: { giver: [FOOT, HEAD], back: [FOOT, HEAD], train: [FOOT, HEAD], lamp: [FOOT, HEAD] },
   acts: { yard, back, train, lamp },

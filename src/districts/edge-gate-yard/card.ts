@@ -5,13 +5,13 @@ import { BOX, DESK, HOUSE, LIFT, LINE, RIM, START, STAIR, YARD, ZERO } from './w
 
 const mark = (x: number, y: number, z: number, degrees: number) => ({ at: { x, y: y + .05, z }, facing: degrees * Math.PI / 180 });
 export const card: Card = {
-  id: 'edge-gate-yard', number: 0, story: true, name: 'The Freight Yard',
+  id: 'edge-gate-yard', number: 0, story: true, onMap: 'foundry', name: 'The Freight Yard',
   box: { min: { x: LINE.x - 5, y: YARD - 2, z: RIM.north - 1 }, max: { x: RIM.east + .8, y: YARD + 12, z: RIM.south + 1 } },
-  walk: [{ min: { x: RIM.west - .5, y: YARD - .5, z: RIM.north - .3 }, max: { x: RIM.east + .5, y: YARD + 9, z: RIM.south + .3 } }], ways: [],
+  walk: [{ min: { x: RIM.west - .5, y: YARD - .5, z: RIM.north - .3 }, max: { x: RIM.east + .5, y: YARD + 9, z: RIM.south + .3 } }], ways: [], open: true,
   // what the city had put on its own deck: tracks, cars, a hut and a gate. The deck itself stays
   gone: [{ min: { x: -209, y: YARD - .1, z: RIM.north - 2 }, max: { x: RIM.east + 2.5, y: YARD + 9, z: RIM.south + 2 } }],
   spots: {
-    stop: mark(LIFT.x - 1.3, YARD, LIFT.z + 5.5, 270), lift: mark(LIFT.x, YARD, LIFT.z + LIFT.half + .8, 0), start: mark(ZERO.x + START[0], YARD, ZERO.z + START[1], 90), foot: mark((STAIR.west + STAIR.east) / 2, YARD, STAIR.foot - .9, 0),
+    stop: mark(LIFT.x - 3.2, YARD, LIFT.z + 5.5, 270), lift: mark(LIFT.x, YARD, LIFT.z + LIFT.half + .8, 0), start: mark(ZERO.x + START[0], YARD, ZERO.z + START[1], 90), foot: mark((STAIR.west + STAIR.east) / 2, YARD, STAIR.foot - .9, 0),
     box: mark(DESK.x + 1.5, BOX.floor, DESK.z - .3, 270), window: mark(HOUSE.west - 1.1, YARD, (HOUSE.from + HOUSE.to) / 2, 90),
   },
   stops: { stop: 'The Freight Yard' },

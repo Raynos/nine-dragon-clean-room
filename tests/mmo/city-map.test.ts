@@ -18,6 +18,9 @@ it('calls each district as its card does, and has it near the box on that card',
   for (const c of CARDS.filter((q) => q.story)) expect(SHEETS[c.id], `${c.id} is the ground of a story: the map doesn't name it`).toBeUndefined();
   for (const c of CARDS.filter((q) => !q.story)) { const s = SHEETS[c.partOf ?? c.id]!; expect(s, c.id).toBeDefined(); expect([s.number, s.name]).toEqual([c.number, c.name]); }
 });
+it('has every open travel stop on a district\'s card, those of a story\'s own ground too: no other list leads there', () => {
+  for (const c of CARDS.filter((q) => q.open && Object.keys(q.stops ?? {}).length)) expect(SHEETS[c.onMap ?? c.partOf ?? c.id], c.id).toBeDefined();
+});
 /** a bit wider than the real letters */
 const letters = (dpr: number) => (t: string, size: number): number => t.length * size * dpr * 0.54;
 const PAPERS = { desktop: { w: 1200, h: 620, dpr: 1 }, laptop: { w: 920, h: 540, dpr: 1 }, sharp: { w: 1840, h: 1080, dpr: 2 }, phone: { w: 1050, h: 1350, dpr: 3 }, sideways: { w: 1560, h: 840, dpr: 3 } };
