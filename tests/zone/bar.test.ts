@@ -20,7 +20,7 @@ it('asks one way of First Station and no story of three districts, and says why'
   const one = { ...full, number: 13, ways: ['a'] }, none = { ...full, number: 14, stories: [] };
   for (const d of [one, none]) { expect(lacks(d)[0]).toEqual([]); expect(lacks({ ...d, number: 6 })[0]).toHaveLength(1); }
   for (const number of [5, 12]) expect(lacks({ ...none, number })[0]).toEqual([]);
-  expect(lacks({ ...one, ways: [] })[0]).toEqual(['way in on foot']); expect(sheet(one)).toMatch(/agreed .*one way/); expect(sheet(none)).toMatch(/agreed .*no side story/);
+  expect(lacks({ ...one, ways: [] })[0]).toEqual(['way in on foot']); expect(sheet(one)).toMatch(/agreed .*one way.*\n  finished   \S/); expect(sheet(none)).toMatch(/agreed .*no side story/);
 });
 it('names a way that a later mission opens, and does not count it', () => {
   const d = { ...full, ways: ['a'], later: ['b (after mission 17)'] }; expect(lacks(d)[0]).toEqual(['1 way in on foot']); expect(sheet(d)).toMatch(/not counted yet: b \(after mission 17\)/);

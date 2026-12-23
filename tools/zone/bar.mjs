@@ -71,7 +71,7 @@ export function sheet(d) {
     `  there      ${[n(d.camps, 'camp'), n(d.patrols, 'patrol'), n(d.elites, 'gang with an elite', 'gangs with an elite'), n(d.jobs, 'contract'), n(d.views, 'viewpoint'), n(d.finds, 'find')].join(', ')}`,
     `             rares: ${list(d.rares)}; stories: ${list(d.stories)}`, `             shops: ${list(d.shops)}; food: ${list(d.food)}; to do: ${list(d.plays)}`,
     `             on foot to: ${list(d.ways)}${d.later.length ? `; not counted yet: ${d.later.join(', ')}` : ''}`, `             people: ${d.hours === null ? 'its own crowd, not counted' : `${d.people}, ${d.hours} of them by the hour`}; missions begin or end: ${list(d.missions)}`,
-    `  for open   ${open.length ? open.join('; ') : 'nothing that can be counted'}`, ...(AGREED[d.number] ? [`  agreed     ${AGREED[d.number].why}`] : []), `  finished${end.length ? end.join('; ') : 'nothing that can be counted'}`, ...d.wrong.map((w) => `  !          could not be read, so the lists above say too much: ${w}`)].join('\n');
+    `  for open   ${open.length ? open.join('; ') : 'nothing that can be counted'}`, ...(AGREED[d.number] ? [`  agreed     ${AGREED[d.number].why}`] : []), `  finished   ${end.length ? end.join('; ') : 'nothing that can be counted'}`, ...d.wrong.map((w) => `  !          could not be read, so the lists above say too much: ${w}`)].join('\n');
 }
 
 /** The game's files, read by Vite: this runs in its hands, not in Node's, and all of it while it is being loaded. `n`: the last mission he has done, `last`: the last one that players are led to */
