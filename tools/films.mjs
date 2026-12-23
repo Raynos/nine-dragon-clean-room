@@ -1,6 +1,7 @@
 // Copy the films that the looks page shows, and the city that pages/city walks through, from the release into the site.
 //
 //   node tools/films.mjs dist-site/next/films          the publish job runs this
+//   node tools/films.mjs .vite/films --city            the city alone, 7 MB: the tests that walk it (tests.yml) look for it there
 //
 // Safari will not play a film straight from a GitHub release, because GitHub sends it as a plain
 // download. Films still never enter the repository: they are fetched each time the site is published.
@@ -26,7 +27,7 @@ const folder = resolve(import.meta.dirname, '../project/looks');
 const looks = readdirSync(folder).filter((name) => name.endsWith('.json')).map((name) => JSON.parse(readFileSync(join(folder, name), 'utf8')));
 const city = JSON.parse(readFileSync(resolve(import.meta.dirname, '../pages/city/now.json'), 'utf8')).file;
 mkdirSync(out, { recursive: true });
-for (const film of new Set([...looks.flatMap((look) => look.film ?? []), city])) {
+for (const film of new Set([...(process.argv.includes('--city') ? [] : looks.flatMap((look) => look.film ?? [])), city])) {
   const bytes = await fetched(film);
   writeFileSync(join(out, basename(film)), bytes);
   console.log(`${basename(film)}: ${(bytes.length / 1e6).toFixed(1)} MB`);

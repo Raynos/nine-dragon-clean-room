@@ -36,6 +36,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # (it is not in the repository; without it every test that walks the city is skipped, and the run is green all the same)
+      - run: node tools/films.mjs .vite/films --city
       - run: node tools/green.mjs --here --part ${{ matrix.part }}/5
 
   # Does anything hang in the air? Only the grounds whose code changed since they last passed: the
