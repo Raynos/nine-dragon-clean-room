@@ -32,11 +32,11 @@ export const people: People = {
     stand('talk-1', -58.3, -7.9, 200, 'tells', 'watcher'), stand('talk-2', -58.7, -9, 20, 'hears', 'watcher'),
     ...table(1, L[1], 1), ...table(0, L[1], 0), keeper('west', 1), keeper('west', 0), ...table(0, L[0], 3), ...table(1, L[0], 2),
   ],
-  // (nobody has a stop within 1.5 m of where he arrives, nor on the line from the doors)
+  // (nobody has a stop within 1.5 m of where he arrives, nor on the line from the doors; and nobody walks past the switchboard, or a hat hides him while he reads what work there is)
   rounds: [
-    goes('rice-1', [on(-59.2, 5.4), on(-58.4, 1.5), on(-58.4, -7), on(-58.4, -20), on(-58.4, -29.5)], 0.9, { carries: 'sack', stops: [{ at: 0, secs: 9 }, { at: 4, secs: 12 }] }),
+    goes('rice-1', [on(-59.2, 5.4), on(-58.4, 1.5), on(-58.4, -7), on(-58.4, -14), on(-58.4, -20.4)], 0.9, { carries: 'sack', stops: [{ at: 0, secs: 9 }, { at: 4, secs: 12 }] }),
     goes('bowls', [on(-70, -5.4), on(-67.5, -9.6), on(-67.5, -17.5), on(-67.5, -26), on(-67.5, -34), on(-67.5, -43.4)], 1, { carries: 'crate', stops: [{ at: 0, secs: 10 }, { at: 5, secs: 9 }] }),
-    goes('round', [on(-71, -5.6), on(-63.8, -5.6), on(-58.7, -6), on(-58.7, -29), on(-61.6, -29)], 0.95, { stops: [{ at: 0, secs: 8 }, { at: 4, secs: 14, does: 'behind' }] }),
+    goes('round', [on(-71, -5.6), on(-63.8, -5.6), on(-58.7, -6), on(-58.7, -21), on(-61.6, -21)], 0.95, { stops: [{ at: 0, secs: 8 }, { at: 4, secs: 14, does: 'behind' }] }),
     goes('child', [on(-58.4, -3.6), on(-58.8, -9), on(-59, -13), on(-62.4, -13.2)], 1.3, { child: true, stops: [{ at: 0, secs: 6 }, { at: 3, secs: 8 }] }),
   ],
 };
