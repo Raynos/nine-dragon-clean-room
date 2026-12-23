@@ -1,0 +1,24 @@
+// D10, Riverside, levels 7 to 9: Lady Sung's, at the bottom of the gorge, where the river runs. Its first street is the west quay.
+//
+//   Shape      a quay on one bank: houses on an arcade, 12 m of open ground, the river. Over it the cliff with Coffin Row.
+//   Moving     along the arcade, down the steps to the gravel and from boat to boat. Half of it is gone when the water is up.
+//   Light      fog, lamps on the boats, pink and gold on the water. The sky is a strip, 180 m up.
+//   Landmark   the dam at the northern end, and two old bridges, one of them with a roof.
+//   Trade      fish, ferries, and what the river leaves.
+//   Runs it    Lady Sung, from her street of gaming houses 46 m further up. Her collectors come down with spears.
+//   People     boat people, fishmongers, whoever waits: by every door stands a packed bag.
+//   Trouble    collectors, and hook men who are after the boats.
+//   Only here  the ground itself comes and goes: twice a day the dam lets water through.
+//   Sound      the siren at the dam, water, wood that knocks on stone.
+import type { Card } from '../../zone/city/district';
+import { STEPS } from './bar';
+import { NORTH, SOUTH, STREET, by, over } from './where';
+
+/** `turn`: 0 looks from the houses over the river, 90 downstream, -90 to the dam, 180 to the houses */
+const mark = (z: number, out: number, turn: number, y = STREET) => ({ at: { ...by(z, out), y: y + 0.05 }, facing: over(z) + turn * Math.PI / 180 });
+export const card: Card = {
+  id: 'riverside', number: 10, name: 'Riverside',
+  // (up to Coffin Row's lowest road: what hangs on the cliff above is that district's)
+  box: { min: { x: -82, y: 59, z: NORTH - 2 }, max: { x: -38, y: 82, z: SOUTH + 2 } },
+  spots: { quay: mark(-97, 13, 0), north: mark(-122, 14, 90), south: mark(-75, 14, -90), steps: mark(STEPS[1].z, 10, 0), bar: mark(-99, 4, -90, 63.1), stop: mark(-92, 14.5, 0) },
+};
