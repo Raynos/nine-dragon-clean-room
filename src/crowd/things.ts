@@ -83,6 +83,7 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
     ...[-0.74, 0.74].flatMap((z): Bit[] => [
       ...[0, 1, 2].map((i): Bit => { const a = (i / 3) * Math.PI * 2 + 0.4; return { g: rod(0.004, 0, -0.03, z, Math.sin(a) * 0.2, -0.72, z + Math.cos(a) * 0.2, 3), c: hex(0x5c4a30) }; }),
       { g: new THREE.CylinderGeometry(0.215, 0.15, 0.2, 14, 1).translate(0, -0.8, z), c: hex(0xa07a44) }, { g: new THREE.TorusGeometry(0.213, 0.014, 5, 16).rotateX(Math.PI / 2).translate(0, -0.7, z), c: hex(0x8a6436) },
+      { g: new THREE.CircleGeometry(0.205, 14).rotateX(-Math.PI / 2).translate(0, -0.696, z), c: hex(z > 0 ? 0x1c2a12 : 0x3a1c08) },
       ...(z > 0 ? [[0, 0], [0.12, 0.03], [-0.05, 0.12], [-0.12, -0.03], [0.04, -0.12]].flatMap(([x, d], i) => laid(greens(i + 1, 0.115), x!, i ? -0.725 : -0.69, z + d!, 0.8)) : laid(fruit('orange', 2, 0.205, 0.042), 0, -0.71, z)),
     ]),
   ],
