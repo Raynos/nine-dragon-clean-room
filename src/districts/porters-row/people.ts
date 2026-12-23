@@ -1,0 +1,27 @@
+// Who lives in Porters' Row by the hour: those who sell at the railing, porters at the tables and on the benches, and those still on the way with a load.
+// The most important first: on a phone the end of each list is left out. Data only; an id never changes once it is out.
+import { NORTH, OUT, PORTER, ROCK, SOUTH, stand, way, type Round, type Stands } from '../west-market/people';
+import { HALF } from '../west-market/where';
+import { STALLS } from './dressing';
+
+/** a stool at a table (hands.ts `table`): the table's place, and the seat's angle */
+const sits = (id: string, s: number, q: number, a: number, does: string, wears?: readonly string[]): Stands => stand(id, s + Math.cos(a) * .78, q + Math.sin(a) * .78, Math.sin(a) > 0 ? ROCK : OUT, does, 'sitter', wears);
+const WORK = ['pot', 'sell', 'haggles', 'calls', 'sell'] as const;
+export const people: { stands: readonly Stands[]; rounds: readonly Round[] } = {
+  stands: [
+    // supper before the first house
+    sits('eats-1', -54.5, -6.2, .2, 'bowl', PORTER), sits('eats-2', -54.5, -6.2, 1.8, 'eat', PORTER), sits('eats-3', -54.5, -6.2, 3.4, 'eat'), stand('cook', -56.9, -7.7, OUT, 'pot', 'vendor'),
+    ...STALLS.map(([s], i) => stand(`rail-${i}`, s + .2, HALF - .72, ROCK, WORK[i]!, 'vendor')),
+    // before the hall one counts what comes in, the other waits for his money
+    stand('counts', -43.6, -10.4, OUT, 'tells', 'vendor'), stand('counted', -42.4, -9.2, ROCK, 'hears', 'customer', PORTER), stand('hall-1', -42, -20.4, SOUTH, 'up', 'vendor', PORTER), stand('hall-2', -41.3, -23, ROCK, 'crate', 'vendor', PORTER),
+    stand('tea-house', -90, -7.8, OUT, 'pot', 'vendor'), sits('tea-1', -86.4, -6, .1, 'cup', PORTER), sits('tea-2', -86.4, -6, 1.7, 'tells'), sits('tea-3', -86.4, -6, 3.3, 'hears', PORTER),
+    ...STALLS.flatMap(([s], i) => (i % 2 ? [] : [stand(`rail-${i}-buys`, s - .35, 1.25, OUT, i ? 'haggles' : 'over', 'customer', PORTER)])),
+    sits('eats-4', -58.2, -5.9, .9, 'bowl', PORTER), sits('eats-5', -58.2, -5.9, 2.9, 'eat', PORTER),
+    stand('talk-1', -79.2, 2.9, ROCK, 'tells', 'watcher', PORTER), stand('talk-2', -80, 1.9, OUT, 'hears', 'watcher', PORTER), stand('looks-out', -92.6, 3.35, OUT, 'rail', 'watcher'), stand('shoes', -70.2, -7.2, OUT, 'calls', 'vendor'),
+  ],
+  rounds: [
+    { id: 'porter-in', along: way(-41, -104, -.6), carries: 'pole', pace: 1.2, stops: [{ at: 0, secs: 7 }, { at: 11, secs: 6 }], wears: PORTER },
+    { id: 'porter-out', along: way(-102, -42, -2.2), carries: 'sack', pace: 1.05, stops: [{ at: 0, secs: 6 }, { at: 10, secs: 8 }], wears: PORTER },
+    { id: 'shopper-1', along: way(-50, -96, .5), carries: 'bag', pace: .95, stops: [{ at: 0, secs: 9 }, { at: 3, secs: 11 }, { at: 8, secs: 9 }] },
+  ],
+};

@@ -16,7 +16,7 @@ import { GATE, HOIST, ROAD, SHELF, east, spot } from './where';
 const RAD = Math.PI / 180, mark = (s: number, q: number, turn: number) => { const [x, , z] = spot(s, q); return { at: { x, y: (q < -4 ? SHELF : ROAD) + .05, z }, facing: turn * RAD }; };
 export const card: Card = {
   open: true, id: 'west-market', number: 2, name: 'West Market',
-  box: { min: { x: -246, y: 240, z: 34 }, max: { x: -192, y: 310, z: 250.4 } },
+  box: { min: { x: -246, y: 240, z: 34 }, max: { x: -192, y: 310, z: 174.4 } },
   // the road with its shelf and roofs, and the whole bridge to the square
   walk: [{ min: { x: -250, y: 247, z: 36 }, max: { x: -190, y: 296, z: 173.6 } }, { min: { x: -214, y: 247, z: 128 }, max: { x: -35, y: 296, z: 154 } }],
   // north along the walk, over the bridge, and south through the freight portal (end.ts)

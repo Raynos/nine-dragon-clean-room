@@ -10,15 +10,17 @@ export const FROM = -35.5, TO = 103;
 export const FIRST = 41;
 /** how high the kit builds a tower's front; the homes above it are one drawing (above.ts) */
 export const KIT_TOP = 266.4;
+/** a tower of the city: its middle, half its length along the street, half its depth, its turn in degrees, its roof */
+export interface Tower { id: string; x: number; z: number; hx: number; hz: number; yaw: number; top: number }
 /** the city's two towers here (its pieces 2185 and 2186): middle, half length along the street, half depth, turn in degrees, roof */
 export const TOWERS = [{ id: 'north tower', x: -224.93, z: 115.5, hx: 7.42, hz: 5.77, yaw: -107.07, top: 304.9 }, { id: 'south tower', x: -234.7, z: 158.7, hx: 4.35, hz: 5.77, yaw: -97.69, top: 288.2 },
   // the two at the way to Kitchen Line (2184)
   { id: 'arcade 1', x: -206.9, z: 38.8, hx: 4, hz: 6.25, yaw: -129.5, top: 276.2 }, { id: 'arcade 2', x: -205, z: 29.6, hx: 4, hz: 6.25, yaw: -130.6, top: 276.2 }] as const;
 type V2 = readonly [number, number];
-const at = (s: number, q: number): V2 => { const p = spot(s, q); return [p[0], p[2]]; };
+export const at = (s: number, q: number): V2 => { const p = spot(s, q); return [p[0], p[2]]; };
 
 /** the walls of the towers that look into the yard, or north along the road: left and right as seen from there */
-function sideOf(t: (typeof TOWERS)[number], north: boolean, out = .1): { left: V2; right: V2 } {
+export function sideOf(t: Tower, north: boolean, out = .1): { left: V2; right: V2 } {
   const { left, right } = wallOf(t, 0), end = north ? right : left, f = [Math.sin(t.yaw * Math.PI / 180), Math.cos(t.yaw * Math.PI / 180)] as const, k = f[0] < 0 ? 1 : -1, back: V2 = [end[0] + f[0] * k * t.hz * 1.9, end[1] + f[1] * k * t.hz * 1.9], l = Math.hypot(right[0] - left[0], right[1] - left[1]), o = (north ? out : -out) / l, push = (p: V2): V2 => [p[0] + (right[0] - left[0]) * o, p[1] + (right[1] - left[1]) * o];
   return north ? { left: push(end), right: push(back) } : { left: push(back), right: push(end) };
 }
@@ -27,7 +29,7 @@ export const SIDES = [sideOf(TOWERS[1], true), sideOf(TOWERS[0], false), sideOf(
 export const HOUSE_SIDES = [{ left: at(HOUSES[0].from - .1, HOUSES[0].q - 7.4), right: at(HOUSES[0].from - .1, HOUSES[0].q - .1), from: 3.4, top: HOUSES[0].top }, { left: at(HOUSES[2].to + .1, HOUSES[2].q + .2), right: at(HOUSES[2].to + .1, HOUSES[2].q - 6.4), from: HOUSES[3].top + .6, top: HOUSES[2].top }, { left: at(HOUSES[2].from - .1, HOUSES[2].q - 6.4), right: at(HOUSES[2].from - .1, HOUSES[2].q - .1), from: HOUSES[1].top + .6, top: HOUSES[2].top }, { left: at(HOUSES[3].to + .1, HOUSES[3].q + .2), right: at(HOUSES[3].to + .1, HOUSES[3].q - 6.4), from: 3.4, top: HOUSES[3].top }] as const;
 
 /** the two ends of a tower's street front, `out` before its wall: left is south, as somebody sees it who stands on the road */
-function wallOf(t: (typeof TOWERS)[number], out = .1): { left: V2; right: V2 } {
+export function wallOf(t: Tower, out = .1): { left: V2; right: V2 } {
   const a = t.yaw * Math.PI / 180, u = [Math.cos(a), -Math.sin(a)] as const, v = [Math.sin(a), Math.cos(a)] as const, side = Math.sign(v[0]) || 1, put = (k: number): V2 => [t.x + u[0] * k * t.hx + v[0] * side * (t.hz + out), t.z + u[1] * k * t.hx + v[1] * side * (t.hz + out)], ends = [put(-1), put(1)].sort((p, q) => q[1] - p[1]);
   return { left: ends[0]!, right: ends[1]! };
 }
@@ -37,8 +39,8 @@ const low = (id: string, from: V2, to: V2, top: number, sells: Front['sells'], d
 const north = wallOf(TOWERS[0]), south = wallOf(TOWERS[1]);
 /** the yard between the towers: how far its shops stand back from the road's middle */
 export const YARD = { from: -14.5, to: 10.4, back: -14.2 } as const;
-const line = (s: number): WayPoint => { const r = road(s); return { at: [r.x, ROAD, r.z], free: 4.6 }; };
-const rails = (from: number, to: number): Front[] => { const out: Front[] = [], n = Math.ceil((to - from) / 6); for (let i = 0; i < n; i++) { const a = from + (to - from) * i / n, b = from + (to - from) * (i + 1) / n; out.push({ id: `rail ${from} ${i}`, kind: 'rail', left: at(b, HALF - .12), right: at(a, HALF - .12), foot: [ROAD, ROAD], top: ROAD, deep: 0, doors: [] }); } return out; };
+export const line = (s: number): WayPoint => { const r = road(s); return { at: [r.x, ROAD, r.z], free: 4.6 }; };
+export const rails = (from: number, to: number): Front[] => { const out: Front[] = [], n = Math.ceil((to - from) / 6); for (let i = 0; i < n; i++) { const a = from + (to - from) * i / n, b = from + (to - from) * (i + 1) / n; out.push({ id: `rail ${from} ${i}`, kind: 'rail', left: at(b, HALF - .12), right: at(a, HALF - .12), foot: [ROAD, ROAD], top: ROAD, deep: 0, doors: [] }); } return out; };
 
 export const PLAN: StreetPlan = {
   id: 'west-market-1', seed: 2207, bare: true,

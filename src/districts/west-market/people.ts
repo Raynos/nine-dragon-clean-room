@@ -6,12 +6,12 @@ import { HALF, HOIST, ROAD, SHELF, east, spot } from './where';
 interface At { x: number; y: number; z: number }
 export interface Stands { id: string; at: At; /** 0 looks along +z, a quarter turn along +x */ facing: number; does: string; role: 'vendor' | 'customer' | 'sitter' | 'watcher'; wears?: readonly string[] }
 export interface Round { id: string; along: readonly At[]; carries?: string; /** m a second */ pace: number; /** `at`: number of the point he stops at */ stops: readonly { at: number; secs: number }[]; wears?: readonly string[] }
-const PORTER = ['rubber shoes', 'towel'] as const, OUT = 0, ROCK = 180, NORTH = 90, SOUTH = -90;
+export const PORTER = ['rubber shoes', 'towel'] as const, OUT = 0, ROCK = 180, NORTH = 90, SOUTH = -90;
 const at = (s: number, q: number): At => { const [x, , z] = spot(s, q); return { x, y: q < -HALF ? SHELF + .03 : ROAD + .015, z }; };
 /** `turn`: degrees off the view over the gorge (OUT, ROCK, NORTH, SOUTH) */
-const stand = (id: string, s: number, q: number, turn: number, does: string, role: Stands['role'], wears?: readonly string[]): Stands => ({ id, at: at(s, q), facing: (east(s) + turn) * Math.PI / 180, does, role, ...(wears ? { wears } : {}) });
+export const stand = (id: string, s: number, q: number, turn: number, does: string, role: Stands['role'], wears?: readonly string[]): Stands => ({ id, at: at(s, q), facing: (east(s) + turn) * Math.PI / 180, does, role, ...(wears ? { wears } : {}) });
 /** a way along the road: from s to s, q metres out, a point every 6 m or so */
-const way = (from: number, to: number, q: number): At[] => { const n = Math.max(1, Math.round(Math.abs(to - from) / 6)); return Array.from({ length: n + 1 }, (_, i) => at(from + (to - from) * i / n, q)); };
+export const way = (from: number, to: number, q: number): At[] => { const n = Math.max(1, Math.round(Math.abs(to - from) / 6)); return Array.from({ length: n + 1 }, (_, i) => at(from + (to - from) * i / n, q)); };
 /** over the bridge, from the gate towards the square, along its middle and `by` m beside it */
 const bridge = (by: number): At[] => ([[-213.4, 138.4], [-204, 140.4], [-196, 142.1], [-180, 141.9], [-160, 141.6], [-138, 141.3]] as const).map(([x, z]) => ({ x, y: SHELF + .06, z: z + by }));
 

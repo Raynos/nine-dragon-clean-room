@@ -1,0 +1,20 @@
+// Porters' Row as a place of its own in his save: the third camp that has something of Luk's (story/crews.json). They hold the porters' water back, and
+// who has beaten them once finds his cans half full (src/zone/open/luk.ts). The story and the finds are put in by those who make them.
+import type { DenFoe } from '../../foes/dens';
+import { OWN } from '../../foes/kinds';
+import type { Ground } from '../../zone/grounds';
+import { ROAD, spot } from '../west-market/where';
+import { card } from './card';
+
+const CANS = 'west-market.cans', [X, , Z] = spot(-80, -1), ROUND = 5.5;
+const at = (x: number, z: number) => ({ x: X + x, y: ROAD + 0.05, z: Z + z });
+/** he comes down the road from the north */
+const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(x, z), facing: Math.PI });
+export const zone: Ground = {
+  id: 'porters-row', name: 'West Market', levels: [1, 4], spots: card.spots, rares: [],
+  camps: [{ id: CANS, name: 'Water thieves', level: 4, respawn: 60, mark: at(0, 0), box: { min: { x: X - ROUND, y: ROAD - 1.5, z: Z - ROUND }, max: { x: X + ROUND, y: ROAD + 2.5, z: Z + ROUND } }, bands: [
+    [man('docker', -1.7, -0.6), man('cleaver', 1.2, -1), man('runner', 0.2, 1.7)],
+    [man('cleaver', 0.3, -1.5), man('docker', -2, 0.4), man('tollgun', 1.6, 0.9), man('runner', -0.3, 2.3)],
+  ] }],
+  jobs: [{ id: 'west-market.water', name: 'Full cans again', text: 'Beat those who hold the water', of: 3, counts: (f) => f.den === CANS, at: at(0, 0) }],
+};

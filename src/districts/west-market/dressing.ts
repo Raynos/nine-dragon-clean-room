@@ -8,7 +8,7 @@ import { beamScale, coils, gate, hoistTower, lamp, load, openSack, poleRack, roo
 import { WEST, drawBridge } from './bridge';
 import { southEnd } from './end';
 import { lodge } from './lodge';
-import { FIRST, FROM, HOUSE_SIDES, KIT_TOP, SIDES, TO, YARD } from './plan';
+import { FIRST, FROM as START, HOUSE_SIDES, KIT_TOP, SIDES, TO as END, YARD } from './plan';
 import { BEHIND, HOUSES, NORTH_GATE, NORTH_STALLS, RAIL_STALLS, YARD_STALLS } from './stalls';
 import { GATE, HALF, HOIST, ROAD, SHELF, east, spot } from './where';
 
@@ -16,10 +16,10 @@ const STONE: Paint = { scan: 'paving-slabs', tint: [.74, .7, .66], wet: .5, grim
 /** the road's stones are this much smaller than the scan has them */
 const FINE = 1.7;
 /** the paving: the road, its kerb, and the shelf behind it up to the walls. Into the street's wet floor */
-export function paving(wet: Shape): void {
+export function paving(wet: Shape, FROM = START, TO = END, deep = (a: number): number => (a > YARD.from - 1 && a < YARD.to + 1 ? 15.5 : a > FIRST - 1 ? 17.5 : 9.8)): void {
   const r = dice(41), step = 2.4, n = Math.round((TO - FROM) / step), at = (s: number, q: number, up: number): V3 => { const v = spot(s, q); return [v[0], up, v[2]]; };
   for (let i = 0; i < n; i++) {
-    const a = FROM + (TO - FROM) * i / n, b = FROM + (TO - FROM) * (i + 1) / n, u = (a - FROM), back = a > YARD.from - 1 && a < YARD.to + 1 ? 15.5 : a > FIRST - 1 ? 17.5 : 9.8;
+    const a = FROM + (TO - FROM) * i / n, b = FROM + (TO - FROM) * (i + 1) / n, u = (a - FROM), back = deep(a);
     for (let q = -HALF; q < HALF - .01; q += 2) { const worn = Math.abs(q + .6) < 1.7, k = .82 + r() * .34; wet.quad(at(a, q + 2, ROAD + .012), at(b, q + 2, ROAD + .012), at(b, q, ROAD + .012), at(a, q, ROAD + .012), { ...STONE, tint: [.92 * k, .84 * k, .75 * k], wet: worn ? .75 + r() * .25 : .35 + r() * .3, grime: worn ? .35 : .6 }, { uv: [[u, q + 2], [u + step, q + 2], [u + step, q], [u, q]].map(([x, y]) => [x! * FINE, y! * FINE] as const) }); }
     wet.quad(at(a, -HALF - .26, ROAD + .03), at(a, -HALF, ROAD + .03), at(b, -HALF, ROAD + .03), at(b, -HALF - .26, ROAD + .03), KERB, { u0: 0, v0: u }); wet.quad(at(b, -HALF - .26, SHELF), at(a, -HALF - .26, SHELF), at(a, -HALF - .26, ROAD + .03), at(b, -HALF - .26, ROAD + .03), KERB, { u0: u });
     for (let q = -HALF - .26; q > -back; q -= 2.4) wet.quad(at(a, q, SHELF + .03), at(b, q, SHELF + .03), at(b, q - 2.4, SHELF + .03), at(a, q - 2.4, SHELF + .03), YARDS, { u0: u + 7, v0: q });
@@ -62,16 +62,18 @@ export function byHand(b: Block): void {
   for (const [a, q, wide, seed] of [[-12, -14.45, 3.9, 3], [-8, -14.35, 3.6, 8], [-3.9, -14.9, 4, 14], [.4, -14.85, 3.6, 21], [4.6, -14.2, 3.6, 30], [8.3, -13.8, 3.6, 37], [13.7, -7.3, 3.6, 41], [22.8, -6.8, 3.7, 44], [-25, -8.65, 3.9, 52], [30, -8.75, 3.9, 57], [34.4, -9.2, 3.6, 62], [38.6, -9.8, 3.4, 66], [-33, -9.5, 3.8, 71]] as const) b.at([0, -kerb, 0], 0, () => { const v = spot(a, q, 3.05); b.draw('awning', [v[0], v[1] + kerb, v[2]], east(a), { seed, wide, reach: 1.7 + seed % 3 * .25 }); });
   strings(b);
 }
+/** hangs a cord from a to z with n lanterns on it; every `lit`th gives light */
+export const cords = (s: Shape) => (a: V3, z: V3, n: number, sag: number, lit: number): void => { const at = (t: number): V3 => [a[0] + (z[0] - a[0]) * t, a[1] + (z[1] - a[1]) * t - Math.sin(t * Math.PI) * sag, a[2] + (z[2] - a[2]) * t]; s.tube(Array.from({ length: 13 }, (_, i) => at(i / 12)), .011, { scan: 'plain', tint: [.03, .03, .03] }, 4); for (let i = 1; i <= n; i++) { const p = at(i / (n + 1)), q = .17 + (i * 7 % 3) * .025; lamp(s, [p[0], p[1] - q * 2 - .05, p[2]], q, i % 4 === 2 ? [1, .5, .1] : [1, .17, .05]); if (i % lit === 1) s.lamp({ at: [p[0], p[1] - .7, p[2]], colour: [1, .45, .2], power: 30, reach: 9, kind: 'lamp' }); } };
 /** lanterns on cords from the towers to the hoist and the gate, and lamps on posts along the railing */
 function strings(b: Block): void {
-  const s = b.walls, cord = (a: V3, z: V3, n: number, sag: number, lit: number): void => { const at = (t: number): V3 => [a[0] + (z[0] - a[0]) * t, a[1] + (z[1] - a[1]) * t - Math.sin(t * Math.PI) * sag, a[2] + (z[2] - a[2]) * t]; s.tube(Array.from({ length: 13 }, (_, i) => at(i / 12)), .011, { scan: 'plain', tint: [.03, .03, .03] }, 4); for (let i = 1; i <= n; i++) { const p = at(i / (n + 1)), q = .17 + (i * 7 % 3) * .025; lamp(s, [p[0], p[1] - q * 2 - .05, p[2]], q, i % 4 === 2 ? [1, .5, .1] : [1, .17, .05]); if (i % lit === 1) s.lamp({ at: [p[0], p[1] - .7, p[2]], colour: [1, .45, .2], power: 30, reach: 9, kind: 'lamp' }); } };
+  const s = b.walls, cord = cords(s);
   for (const [a, from, z, up] of [[47, -14, 48.4, 6.5], [55.8, -9.5, 53.8, 9], [63, -9.4, 61.4, 8.2], [70.2, -8.7, 72.6, 8.4], [79, -8.5, 80, 7.8], [87, -9, 88.4, 9.5], [90.8, -9, 97, 6.6]] as const) cord(spot(a, from, up), spot(z, 3.7, 4.6), 6, .8, 3);
   const top = spot(HOIST.s, HOIST.q + 1.6, 13), mid = spot(HOIST.s, HOIST.q + 1.6, 9.5), g = GATE.at, up = (v: V3, y: number): V3 => [v[0], v[1] + y, v[2]];
   cord(top, spot(-18.8, -8.2, 9.4), 9, 1.7, 4); cord(top, spot(12.6, -7.1, 9), 5, .7, 3); cord(mid, up([g[0] - 1.1, g[1], g[2] - 3.6], 5.5), 6, .9, 3); cord(mid, up([g[0] + .9, g[1], g[2] + 3.6], 5.5), 6, 1, 3); cord(spot(-18.9, -8.2, 6.4), spot(-13.4, 3.7, 4.6), 5, .7, 3); cord(spot(26.4, -6.5, 6), spot(29, 3.7, 4.6), 4, .5, 2); cord(spot(15.2, -7.1, 6.6), spot(17.6, 3.7, 4.6), 4, .6, 2);
   for (const a of [-31.1, -13.4, 17.6, 29, 40, 48.4, 53.8, 61.4, 72.6, 80, 88.4, 97]) { const at = spot(a, 3.72); s.tube([at, [at[0], at[1] + 4.7, at[2]]], .05, IRON, 8, true); if (a === -31.1 || a === 40 || a === 61.4 || a === 88.4) b.at(at, east(a) + 180, () => { s.tube([[0, 4.5, 0], [0, 4.62, .5], [0, 4.5, 1]], .025, IRON, 6); s.tube([[0, 4.32, 1], [0, 4.5, 1]], .17, { scan: 'metal-green', tint: [.9, 1, .9], grime: .5 }, 12, true); s.lamp({ at: [0, 4.15, 1], colour: [1, .72, .42], power: 70, reach: 12, kind: 'lamp' }); }); }
 }
 /** What stops feet: [s, q, up, half along the road, half its height, half across it, degrees more than the road's own turn] */
-type Stop = readonly [s: number, q: number, up: number, along: number, high: number, out: number, more?: number];
+export type Stop = readonly [s: number, q: number, up: number, along: number, high: number, out: number, more?: number];
 export const STOPS: readonly Stop[] = [
   ...RAIL_STALLS.map(([a, w]): Stop => [a, HALF - .85 - BEHIND, 0, w / 2, .5, .5]), ...YARD_STALLS.map(([a, q, w, , out]): Stop => [a, q + (out ? .55 : -.55), 0, w / 2, .5, .5]),
   ...NORTH_STALLS.map(([a, w]): Stop => [a, HALF - .85 - BEHIND, 0, w / 2, .5, .5]), ...[-1, 1].map((k): Stop => [NORTH_GATE.s, k * NORTH_GATE.half, 0, .7, 2.2, .14]), [44, -15.9, 0, 1.2, .55, .5], [54.2, -15.9, 0, 1.2, .65, .5], [91.3, -7.8, 0, .8, .55, .5, 4], [-30.2, -8, 0, .8, .25, .5],

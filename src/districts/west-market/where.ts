@@ -8,10 +8,10 @@ export const ROAD = 250.15, SHELF = 250;
 /** half the road's width */
 export const HALF = 4;
 /** the middle of the road, from south to north: the middles of the city's own floor pieces */
-const LINE: readonly (readonly [x: number, z: number])[] = [[-225.1, 220.9], [-224.7, 212.6], [-224.3, 204.4], [-223.9, 196.1], [-223.3, 187.8], [-222.6, 179.5], [-221.7, 171.2], [-220.7, 162.8], [-219.6, 154.3], [-218.4, 146.7], [-216.9, 137.9], [-214.9, 128.6], [-212.9, 120], [-210.6, 111.1], [-208.2, 101.9], [-205.8, 92.4], [-203.4, 82.8], [-200.9, 72.8], [-198.3, 62.7], [-195.9, 52.9], [-193.2, 43.5], [-190.1, 34.4], [-186.7, 25.6]];
+const LINE: readonly (readonly [x: number, z: number])[] = [[-226.6, 250.4], [-226.3, 245.7], [-225.8, 237.5], [-225.4, 229.2], [-225.1, 220.9], [-224.7, 212.6], [-224.3, 204.4], [-223.9, 196.1], [-223.3, 187.8], [-222.6, 179.5], [-221.7, 171.2], [-220.7, 162.8], [-219.6, 154.3], [-218.4, 146.7], [-216.9, 137.9], [-214.9, 128.6], [-212.9, 120], [-210.6, 111.1], [-208.2, 101.9], [-205.8, 92.4], [-203.4, 82.8], [-200.9, 72.8], [-198.3, 62.7], [-195.9, 52.9], [-193.2, 43.5], [-190.1, 34.4], [-186.7, 25.6]];
 const RUN = LINE.reduce<number[]>((all, p, i) => [...all, i ? all[i - 1]! + Math.hypot(p[0] - LINE[i - 1]![0], p[1] - LINE[i - 1]![1]) : 0], []);
 /** where the bridge from the square meets it: s is 0 here */
-const LANDS = RUN[10]!;
+const LANDS = RUN[LINE.findIndex(([, z]) => z === 137.9)]!;
 
 /** the road at `s`: its middle, and the way north along it */
 export function road(s: number): { x: number; z: number; ax: number; az: number } {
@@ -26,7 +26,7 @@ export function spot(s: number, q: number, up = 0): V3 { const r = road(s); retu
 /** degrees by which a thing is turned that looks east, over the gorge; those at the railing look west: + 180 */
 export const east = (s: number): number => { const r = road(s); return Math.atan2(-r.az, r.ax) * 180 / Math.PI; };
 /** s of a place with this z on the road's middle, for what the city gives in x and z */
-export function sOf(z: number): number { let a = -90, b = 118; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (road(m).z > z) a = m; else b = m; } return (a + b) / 2; }
+export function sOf(z: number): number { let a = -112, b = 118; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (road(m).z > z) a = m; else b = m; } return (a + b) / 2; }
 /** how far out a point of the city lies */
 export function outOf(x: number, z: number): { s: number; q: number } { let s = sOf(z); for (let i = 0; i < 4; i++) { const r = road(s); s += (x - r.x) * r.ax + (z - r.z) * r.az; } const r = road(s); return { s, q: -(x - r.x) * r.az + (z - r.z) * r.ax }; }
 /** the hoist tower stands where the bridge points */
