@@ -106,7 +106,7 @@ export class Run implements Tools {
   // ---------------------------------------------------------------- what the screen says of it
   /** where he has to go now */
   get to(): Vec | null {
-    const to = this.goal, way = to && this.way; if (!way) return to; const h = this.o.game.hero.pos; return way.over(h) ? to : way.next(h);
+    const to = this.goal, way = to && !(to as { sees?: true }).sees && this.way; if (!way) return to; const h = this.o.game.hero.pos; return way.over(h) ? to : way.next(h);
   }
   /** the corners on the way to it */ private get way(): Way | null { const by = this.story.ways?.[this.step ?? 'giver']; if (!by) return null; let way = this.ways.get(by); if (!way) this.ways.set(by, (way = new Way(by))); return way; }
   private readonly ways = new Map<readonly Corner[], Way>();

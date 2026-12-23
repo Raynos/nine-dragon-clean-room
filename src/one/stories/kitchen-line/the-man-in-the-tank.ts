@@ -1,7 +1,8 @@
 // The Man in the Tank, its first part. A stair's water tastes of boots. In the round iron tank on the roof over the gate floats a clerk of the company,
 // a page of sums in his shoe, and three guards drop into the water for the same page. In it nobody is quick, and its waves tell who moves. Then the stair
-// stands on the roof with a blanket. (Who had washing line to spare, in Kam's room, is not built yet: until it is, the quest's step waits for mission 8. When the room is there, give it back to mission 7.)
+// stands on the roof with a blanket. Then, up a stair in the cooks' row, who had washing line to spare (tank/flat.ts); and it rests until mission 13. (The room is there, but nobody has seen it yet: until then the quest's step waits for mission 8 and not for 7.)
 import * as THREE from 'three/webgpu';
+import type { Extra } from '../../../../pages/one/types';
 import type { Vec } from '../../../core/hook';
 import { type BoxCol, turn } from '../../../core/physics';
 import { card } from '../../../districts/kitchen-line/card';
@@ -18,6 +19,7 @@ import { Band } from '../../../zone/stories/band';
 import { stool } from '../../../zone/stories/things';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
 import type { Corner } from '../../../zone/stories/way';
+import { BEFORE, Flat } from './tank/flat';
 
 const PI = Math.PI, ID = 'the-man-in-the-tank';
 /** the tank: its middle on the roof, how far out its wall stands and how high, and how deep the water is in it */
@@ -86,7 +88,7 @@ class Pond {
   stop(): void { this.mesh.removeFromParent(); this.mesh.geometry.dispose(); this.by.dispose(); }
 }
 
-interface Things { drum: THREE.Group; lids: THREE.Group[]; shoe: THREE.Group; kettle: THREE.Group; stool: THREE.Group; buckets: THREE.Group[]; blanket: THREE.Group; line: THREE.Group; pond: Pond; solid: ReturnType<Tools['o']['fight']['phys']['addStatic']> | null; veil: ReturnType<Tools['o']['fight']['phys']['addStatic']> | null; nav: GridNav | null; /** the lid: 0 shut, 1 off */ off: number; clock: number }
+interface Things { flat: Flat; rooms: Extra; drum: THREE.Group; lids: THREE.Group[]; shoe: THREE.Group; kettle: THREE.Group; stool: THREE.Group; buckets: THREE.Group[]; blanket: THREE.Group; line: THREE.Group; pond: Pond; solid: ReturnType<Tools['o']['fight']['phys']['addStatic']> | null; veil: ReturnType<Tools['o']['fight']['phys']['addStatic']> | null; nav: GridNav | null; /** the lid: 0 shut, 1 off */ off: number; clock: number }
 const things = new WeakMap<Tools, Things>();
 /** its wall, sixteen boxes round; the roof is its floor */
 const solids = (): BoxCol[] => Array.from({ length: 16 }, (_, i): BoxCol => { const a = (i / 16) * PI * 2; return { x: C.x + Math.sin(a) * R, y: C.y + HIGH / 2, z: C.z + Math.cos(a) * R, hx: 0.56, hy: HIGH / 2, hz: 0.06, rot: turn('y', a) }; });
@@ -115,6 +117,7 @@ function wet(t: Tools, dt: number): void {
 }
 /** from the kettle west round the bridge's pier to the foot of the iron, up to the ledge and up to the roof: a stranger who walked straight at the ledge ended before the pier */
 const UP: readonly Corner[] = [KETTLE, { x: -184.4, y: KETTLE.y, z: -2 }, { x: -184.4, y: KETTLE.y, z: -13 }, { x: -181, y: KETTLE.y, z: -14, hook: 'Hook' }, { ...LEDGE, hook: 'Hook' }, IRON, /* on the roof itself */ { x: IRON.x + (C.x - IRON.x) * 0.3, y: C.y, z: IRON.z + (C.z - IRON.z) * 0.3 }];
+/** and to Kam's door in the cooks' row, round the same pier */ const IN: readonly Corner[] = [KETTLE, { x: -184.4, y: KETTLE.y, z: -2 }, { x: -184.4, y: KETTLE.y, z: -13 }, { x: -181, y: KETTLE.y, z: -14.2 }, BEFORE];
 
 // ---------------------------------------------------------------- up there
 function tank(t: Tools): Act {
@@ -146,21 +149,24 @@ function ups({ cast }: Tools): void { for (const [i, who] of (['kettle-woman', '
 
 export const story: Story = {
   quest: ID, giver: 'kettle-woman', roles: ROLES,
-  places: { 'roof-tank-stair': KETTLE, 'roof-tank': on(0, R + 0.5) },
+  places: { 'roof-tank-stair': KETTLE, 'roof-tank': on(0, R + 0.5), 'washing-line': BEFORE },
   stands: { [`${ID}/kettle`]: { at: side(0.55, 1.6), facing: STREET.facing + PI - 0.3 } },
-  follows: ['page'], acts: { tank, page }, ways: { tank: UP, page: UP },
+  follows: ['page'], acts: { tank, page, line: (t) => things.get(t)!.flat.search(), kam: (t) => things.get(t)!.flat.comes() }, ways: { tank: UP, page: UP, line: IN, kam: IN },
+  beside: (t) => things.get(t)?.flat.beside(t.o.visit.quests.step(ID)?.id ?? null) ?? [],
   begin(t) {
     const { props } = t, pond = new Pond(), rack = new THREE.Group(); rack.position.set(C.x, C.y, C.z); rack.rotation.y = -PI / 2; props.group.add(pond.mesh, rack);
-    things.set(t, { drum: props.add(drum, C), lids: [0, 1].map(() => { const g = props.add(lid); rack.add(g); return g; }), shoe: props.add(shoe), kettle: props.add(kettle), stool: props.add((s) => stool(s)), buckets: [0, 1].map(() => props.add(bucket)), blanket: props.add(blanket, BLANKET, 0.25), line: props.add(line, on(0.35, 3.3, 0.02)), pond, solid: null, veil: null, nav: null, off: 0, clock: 0 });
+    const { extras } = t.o.game, buckets = [0, 1].map(() => props.add(bucket)), flat = new Flat(t, buckets, () => { if (things.has(t)) story.sets(t, t.o.visit.quests.on(ID) ? t.o.visit.quests.step(ID)?.id ?? null : null); }), rooms = { draw() {}, stop() {}, tick: (dt: number) => flat.tick(dt) }; extras.add(rooms);
+    things.set(t, { flat, rooms, drum: props.add(drum, C), lids: [0, 1].map(() => { const g = props.add(lid); rack.add(g); return g; }), shoe: props.add(shoe), kettle: props.add(kettle), stool: props.add((s) => stool(s)), buckets, blanket: props.add(blanket, BLANKET, 0.25), line: props.add(line, on(0.35, 3.3, 0.02)), pond, solid: null, veil: null, nav: null, off: 0, clock: 0 });
   },
   sets(t, step) {
-    const it = things.get(t)!, { cast, o } = t, { quests } = o.visit, there = quests.open(t.quest) || quests.on(ID), found = quests.past(ID, 'page'), up = !!step && found && o.near(C, 14); if (!it.solid) it.solid = o.fight.phys.addStatic(solids());
+    const it = things.get(t)!, { cast, o } = t, { quests } = o.visit; /* (in his room he is whom one meets, and nobody is in the street) */ if (it.flat.on) { if (step === 'line' || step === 'kam' || step === null) cast.hide('kam'); return; }
+    const there = quests.open(t.quest) || quests.on(ID), found = quests.past(ID, 'page'), up = !!step && found && o.near(C, 14); if (!it.solid) it.solid = o.fight.phys.addStatic(solids());
     it.drum.visible = it.pond.mesh.visible = true; it.off = step === 'page' || found || quests.done(ID) ? 1 : 0; for (const g of it.lids) g.visible = true; lids(it); veils(t); it.shoe.visible = step === 'page'; it.blanket.visible = it.line.visible = up;
     if (there && !found) cast.put('clerk', { x: C.x, y: C.y, z: C.z, facing: 0 }).looks = () => null; else cast.hide('clerk');
     // (a moment after it they still stand up there; whoever comes back later meets her in the street, and Kam with his buckets)
-    if (up) return; const mine = there && !(step && quests.on(ID) && found); it.kettle.visible = it.stool.visible = there; for (const b of it.buckets) b.visible = there; if (!there) return cast.hide('kettle-woman', 'kam');
-    const { facing } = STREET; cast.put('kettle-woman', { ...KETTLE, facing }).bears = 'folded'; cast.put('kam', { ...KAM, facing: facing - (mine ? 0.35 : 0) }).bears = 'before'; const s = side(-0.62, 0.05), k = side(-0.62, 0.05, 0.42); it.stool.position.set(s.x, s.y, s.z); it.kettle.position.set(k.x, k.y, k.z); it.kettle.rotation.y = 0.6;
+    if (up) return; const mine = there && !(step && quests.on(ID) && found), away = step === 'line' || step === 'kam'; it.kettle.visible = it.stool.visible = there; for (const b of it.buckets) b.visible = there && !away; if (!there) return cast.hide('kettle-woman', 'kam');
+    const { facing } = STREET; cast.put('kettle-woman', { ...KETTLE, facing }).bears = 'folded'; if (away) cast.hide('kam'); else { const k = cast.put('kam', { ...KAM, facing: facing - (mine ? 0.35 : 0) }); k.bears = 'before'; k.looks = () => (t.cast.far('kam') < 7 ? t.o.game.hero.pos : null); } const s = side(-0.62, 0.05), k = side(-0.62, 0.05, 0.42); it.stool.position.set(s.x, s.y, s.z); it.kettle.position.set(k.x, k.y, k.z); it.kettle.rotation.y = 0.6;
     for (const [i, b] of it.buckets.entries()) { const p = side(1.95 + i * 0.36, 0.3); b.position.set(p.x, p.y, p.z); }
   },
-  end(t) { const it = things.get(t); if (!it) return; it.pond.stop(); (t.o.game.hero as { wade?: number }).wade = 1; if (it.solid) { t.o.fight.phys.world.removeRigidBody(it.solid); it.solid = null; } if (it.veil) { t.o.fight.phys.world.removeRigidBody(it.veil); it.veil = null; } },
+  end(t) { const it = things.get(t); if (!it) return; it.pond.stop(); it.flat.stop(); t.o.game.extras.delete(it.rooms); (t.o.game.hero as { wade?: number }).wade = 1; if (it.solid) { t.o.fight.phys.world.removeRigidBody(it.solid); it.solid = null; } if (it.veil) { t.o.fight.phys.world.removeRigidBody(it.veil); it.veil = null; } },
 };

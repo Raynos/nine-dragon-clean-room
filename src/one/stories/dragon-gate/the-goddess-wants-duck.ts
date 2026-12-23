@@ -135,7 +135,7 @@ function climb(t: Tools): Act {
       const p = hero.pos, up = p.y > C.y - 0.3 && Math.abs(p.x - C.x) < HX && Math.abs(p.z - C.z) < HZ; rest -= dt; if (!up && Math.hypot(p.x - KEEPER.x, p.z - KEEPER.z) < 7) t.cue('walking-past-the-queue');
       const loud = up && hero.grounded && TALKS.some((f) => over(p, f)) && Math.hypot(hero.vel.x, hero.vel.z) > 0.6; if (loud && !was && rest <= 0) { rest = 1.6; heard++; o.game.sound('plank', p); o.game.sound('hit_metal', p); t.scene('noise'); if (heard === 1) t.cue('first-noise'); if (heard === 2) for (const who of SEVEN) if (t.cast.has(who)) t.cast.get(who).looks = () => hero.pos; if (heard === 3) over_('heard'); } was = loud;
     },
-    offers: () => (hero.pos.y > C.y - 0.3 ? [look] : []), to: () => (hero.pos.y > C.y - 0.3 ? CHOI : hero.pos.y > CAGES[1].y - 0.3 ? IN : hero.pos.y > CAGES[0].y - 0.3 ? CAGES[1] : CAGES[0]),
+    offers: () => (hero.pos.y > C.y - 0.3 ? [look] : []), to: () => (hero.pos.y > CAGES[0].y - 0.3 ? { ...(hero.pos.y > C.y - 0.3 ? CHOI : hero.pos.y > CAGES[1].y - 0.3 ? IN : CAGES[1]), sees: true } : CAGES[0]),
   };
 }
 /** One of the last two leaves the fight to his friend and goes from corner to corner with a knife, until somebody has hit him twice */
@@ -209,7 +209,7 @@ export const story: Story = {
   quest: ID, giver: 'keeper-yee', roles: ROLES,
   places: { 'net-temple': KEEPER, 'temple-net': SEEN },
   stands: { [`${ID}/queue`]: { at: ASKS, facing: 0 }, [`${ID}/keeper`]: { at: ASKS, facing: 0 }, [`${ID}/choi`]: { at: on(4, 1.45), facing: PI }, [`${ID}/quiet`]: { at: on(4, 1.45), facing: PI }, [`${ID}/down`]: { at: { x: -2.6, y: G + 0.05, z: 127 }, facing: 0.35 } },
-  follows: ['choi', 'choi-after', 'thief'], acts: { climb, fight, down },
+  follows: ['choi', 'choi-after', 'thief'], acts: { climb, fight, down }, /* (round the temple by its west side, to the lane behind it) */ ways: { climb: [ASKS, { x: -9, y: ASKS.y, z: 132 }, { x: -8.6, y: ASKS.y, z: 147.8 }] },
   begin(t) {
     const { props } = t; things.set(t, {
       quarters: ([[1, -1], [-1, -1], [-1, 1], [1, 1]] as const).map(([a, b]) => props.add((s) => quarter(s, a, b), C)), litter: props.add(litter, C), lair: props.add(lair, C), box: props.add(box), funnel: props.add(funnel), cages: props.add((s) => { for (const [i, c] of CAGES.entries()) s.at([c.x, c.y, c.z], 0, () => cage(s, i)); }),

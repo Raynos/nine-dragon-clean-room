@@ -17,7 +17,7 @@ export default {
     const next = async (): Promise<void> => {
       if (makes) return; makes = true; for (const run of [...later]) if (run.wanted && !over) { later.splice(later.indexOf(run), 1); try { await run.begin(); if (over) run.end(); else runs.push(run); } catch (e) { run.end(); /* (he has gone while its people were made: there is nobody to miss it) */ if (!over) without(run.quest.id, e); } } makes = false;
     };
-    void (async () => { for (const [path, get] of mine) try { const { story } = await get(); /* (he may have left while it was loading: whoever is made now, nobody ends) */ if (over) return; if (story.untried && !ALL) continue; later.push(new Run(o, story)); } catch (e) { without(path, e); } await next(); })();
+    void (async () => { for (const [path, get] of mine) try { const { story } = await get(); /* (he may have left while it was loading: whoever is made now, nobody ends) */ if (over) return; if ((story.untried && !ALL) || (story.inside !== undefined && story.inside !== !!o.inside)) continue; later.push(new Run(o, story)); } catch (e) { without(path, e); } await next(); })();
     o.mmo.follows = (id) => { quests.track(id); said = ''; o.soon(); };
     return {
       tick(dt) {

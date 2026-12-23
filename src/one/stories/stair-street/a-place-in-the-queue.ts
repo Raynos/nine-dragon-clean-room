@@ -118,9 +118,9 @@ const hides = (t: Tools): void => { const it = things.get(t)!; t.props.group.add
 const shoulders = (t: Tools): void => { const g = things.get(t)!.four; t.cast.get('nam').body.sockets.back.add(g); g.visible = true; g.scale.setScalar(0.9); g.position.set(0, -0.3, 0); g.rotation.set(0, PI, 0); };
 
 export const story: Story = {
-  quest: ID, giver: 'eldest-girl', apart: ['seven-doors'], kept: 'She’ll be back when the stairs are clear',
+  inside: false, quest: ID, giver: 'eldest-girl', apart: ['seven-doors'], kept: 'She’ll be back when the stairs are clear',
   roles: {
-    'eldest-girl': { face: 'eldest-girl', ...girl(4011, 9, 1.29, [0.2, 0.05, 0.045], 'long') }, 'second-girl': { face: 'second-girl', ...girl(4037, 7, 1.2, [0.05, 0.1, 0.15], 'long', { hair: { col: HAIR, style: 'long', cut: 'parted' }, scarf: { col: [0.16, 0.05, 0.04], tail: 0.12 } }) }, 'smallest-girl': girl(4053, 5, 1.06, [0.2, 0.14, 0.04], 'long', { hood: [0.17, 0.05, 0.025] }),
+    'eldest-girl': { face: 'eldest-girl', ...girl(4011, 9, 1.29, [0.2, 0.05, 0.045], 'long') }, 'second-girl': { face: 'second-girl', ...girl(4037, 7, 1.2, [0.05, 0.1, 0.15], 'long', { hair: { col: HAIR, style: 'long', cut: 'parted' }, scarf: { col: [0.16, 0.05, 0.04], tail: 0.12 } }) }, 'smallest-girl': { face: 'smallest-girl', ...girl(4053, 5, 1.06, [0.2, 0.14, 0.04], 'long', { hood: [0.17, 0.05, 0.025] }) },
     // (he carries rice: broad, a short belted jacket, cloth round his arms)
     cheung: { face: 'cheung', seed: 4074, params: { height: 1.71, build: 0.45, muscle: 0.6, sex: 0, age: 44, skin: 0.55, headScale: 1.03, face: { cheek: 0.2, jawWidth: 0.6, fat: 0.4, brow: 0.5, chin: 0.2, noseWidth: 0.6, eyeSize: -0.3 } }, outfit: wears([0.13, 0.085, 0.045], 0.3, INK, { col: [0.03, 0.028, 0.027], style: 'short', cut: 'brushed' }, { coat: { col: [0.13, 0.085, 0.045], trim: [0.07, 0.045, 0.025], hem: 0.3, flare: 0.05, sleeve: 0.95, sash: null, belt: [0.1, 0.05, 0.028] }, wraps: [0.26, 0.23, 0.17] }) },
     // (thin, in somebody else's cap)

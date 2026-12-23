@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { story as duck } from '../../src/one/stories/dragon-gate/the-goddess-wants-duck';
 import { story as tank } from '../../src/one/stories/kitchen-line/the-man-in-the-tank';
 import { Way, type Corner } from '../../src/zone/stories/way';
 
@@ -18,4 +19,9 @@ it('from the kettle it goes round the pier to the foot of the iron, and not thro
   // (from the yard behind he sees the foot itself: the ledge over it is nearer, and no use to him)
   expect(way.next(at(-160, way.corners[0].y, -30))).toBe(way.corners[3]);
   expect(way.over(at(-160, way.corners[0].y, -30))).toBe(false); const roof = tank.places['roof-tank']; expect(way.over(roof)).toBe(true); expect(way.over({ ...roof, z: roof.z - 6 })).toBe(true);
+});
+it('from the keeper it goes round the temple to the lane behind it, and Kam is found round the same pier', () => {
+  // (the temple's walls; the felt floors have the same two legs as clear)
+  const temple = (x: number, z: number): boolean => x > -6 && x < 9 && z > 130 && z < 143, pier = (x: number, z: number): boolean => x > -182.4 && x < -175.6 && z > -11.7 && z < -4.9;
+  for (const [way, inside] of [[new Way(duck.ways!.climb), temple], [new Way(tank.ways!.line), pier]] as const) for (let i = 1; i < way.corners.length; i++) { const a = way.corners[i - 1], b = way.corners[i]; for (let k = 0; k <= 1; k += 0.02) expect(inside(a.x + (b.x - a.x) * k, a.z + (b.z - a.z) * k), `leg ${i} at ${k}`).toBe(false); }
 });

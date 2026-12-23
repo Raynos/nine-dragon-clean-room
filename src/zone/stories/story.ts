@@ -11,7 +11,7 @@ import type { Corner } from './way';
 /** somebody of the story, by his name in story/people.json */
 export interface Role extends GangRole { /** his finished head (src/faces/heads), once there is one of his own */ face?: string }
 /** one step that is more than a talk. Whatever it leaves out does not happen */
-export interface Act { tick?(dt: number): void; /** once a picture, when all bodies stand */ draw?(dt: number): void; offers?(): readonly Offer[]; /** where he has to go now, for the map and the tracker */ to?(): Vec | null; /** counted in the tracker */ count?(): { have: number; of: number } | null; end?(): void }
+export interface Act { tick?(dt: number): void; /** once a picture, when all bodies stand */ draw?(dt: number): void; offers?(): readonly Offer[]; /** where he has to go now, for the map and the tracker. `sees`: it is before his eyes, and the way there (`ways`) is behind him */ to?(): (Vec & { readonly sees?: true }) | null; /** counted in the tracker */ count?(): { have: number; of: number } | null; end?(): void }
 export interface Tools {
   readonly o: Zone; readonly quest: Quest; readonly cast: Cast; readonly props: Props;
   /** he takes it on, where no talk does it */ begins(): void;
@@ -35,6 +35,7 @@ export interface Story {
   /** What there is to see and to press while it waits for him, if it does not begin with a talk: `begins` of the tools is what starts it */ before?(t: Tools): Act;
   /** by step */ acts?: Readonly<Record<string, (t: Tools) => Act>>;
   /** Camps of the district (Ground.camps) that stay away as long as it runs, for they stand on its ground. Whoever is there already goes once he looks away */ rests?: readonly string[];
+  /** Two places may have the same name: a district of the big city, and a place of its own with numbers round zero. True: this story is at home in the city only; false: in the other one only */ inside?: boolean;
   /** not to be begun while one of these is running: both need the same ground */ apart?: readonly string[]; /** what the quest log says of it meanwhile */ kept?: string;
   /** it is over, and he is there: what they say and do now */ after?(t: Tools, /** it ended a moment ago */ fresh: boolean): Act;
   /** what one may press there whatever the step is: a paper to read. Not while somebody speaks */ beside?(t: Tools): readonly Offer[];
