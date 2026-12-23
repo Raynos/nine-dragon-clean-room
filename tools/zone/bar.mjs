@@ -136,7 +136,7 @@ async function read(n, last, text, bare) {
       const z = grounds[x.id], names = new Set([...Object.keys(x.spots), ...Object.keys(z?.spots ?? {})]), has = (i, always) => names.has(i) && (always || names.has(i + '-keeper') || (z.keepers ?? []).includes(i));
       d.stops += stopsOf(x).length; d.marks.push(...names); if (windows[x.id]) d.plays.push('windows'); if (errands[x.id]?.length) d.plays.push('errand');
       if (z) {
-        d.camps += z.camps.filter((q) => !q.walks).length; d.patrols += z.camps.filter((q) => q.walks).length; d.elites += z.camps.filter((q) => q.bands.flat().some(eliteOf)).length;
+        /* (one whose walk goes nowhere is a gang that stands, and only notices him late) */ const goes = (q) => !!q.walks && Math.hypot(q.walks.by.x, q.walks.by.y, q.walks.by.z) > 1; d.camps += z.camps.filter((q) => !goes(q)).length; d.patrols += z.camps.filter(goes).length; d.elites += z.camps.filter((q) => q.bands.flat().some(eliteOf)).length;
         d.rares.push(...z.rares.map((r) => r.name)); if (names.has('conductor')) d.rares.push('The Conductor'); d.jobs += z.jobs.length; d.quiet += z.jobs.filter((j) => j.work || j.deed).length;
         d.views += z.finds?.views?.length ?? 0; d.finds += z.finds?.hidden?.length ?? 0;
         d.shops.push(...['smith', 'trader', 'bench', 'tailor'].filter((i) => has(i, i === 'smith'))); d.food.push(...['cook', 'noodles', 'tea'].filter((i) => has(i, i === 'cook')));
