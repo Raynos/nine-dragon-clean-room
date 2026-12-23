@@ -15,9 +15,9 @@ export const HANDS: readonly Hand[] = [
   // the gap: what has to be tied down stands at the kerbs in the lee, seats look at the drop
   ['market-bench', -48.6, 8.6, 0], ['market-bench', -37.2, -8.6, N], ['spotlight', -35.2, -7.6, 60], ['rope-coils', -36.4, 7.9, 10], ['poster-stand', -49.4, -3.6, 60],
   // under the first frames: the show's bill, clothes on the way to the actors, a drum
-  ['costume-rail', -31, 5.1, 4], ['poster-stand', -28, 3.2, W], ['drum', -26.6, -3.1, 0], ['masks', -23.9, -3.55, 0, .7], ['costume-chest', -20.2, 3.2, N], ['costume-chest', -19.2, 3.15, 172], ['crowns', -17.4, -3.3, 0], ['red-stool', -15, 2.9, 0], ['red-stool', -14.2, 3, 30], ['make-up-mirror', -12.7, -3.2, 0],
+  ['costume-rail', -31, 3.05, 2], ['poster-stand', -28, 3.2, W], ['drum', -26.6, -3.1, 0], ['masks', -23.9, -3.55, 0, .7], ['costume-chest', -20.2, 3.2, N], ['costume-chest', -19.2, 3.15, 172], ['crowns', -17.4, -3.3, 0], ['red-stool', -15, 2.9, 0], ['red-stool', -14.2, 3, 30], ['make-up-mirror', -12.7, -3.2, 0],
   // the window: seats for those who look down at the square
-  ['market-bench', -9.4, 7.7, 0], ['market-bench', -3.2, 7.7, 0], ['red-stool', -6.2, 7.6, 0], ['spotlight', -10.6, 5, 30],
+  ['market-bench', -9.4, 7.7, 0], ['market-bench', -3.2, 7.7, 0], ['red-stool', -6.2, 7.6, 0], ['tea-cart', -9.6, 5.1, N],
   ['shadow-screen', 3.6, -3.2, 0], ['folding-screen', 8.2, 3.2, N], ['folding-screen', 9.6, 3.1, 176], ['pipa', 13.6, -3.1, 0], ['erhus', 14.6, -3.1, 10], ['red-robe', 19.4, -3.7, 0, 1], ['blue-robe', 20.4, -3.7, 0, 1], ['costume-rail', 24.6, 3.1, N], ['round-table', 28.4, 2.7, 0], ['stool', 27.6, 2.7, 0], ['stool', 29.2, 2.7, 0], ['spotlight', 32.2, -3.3, E],
 ];
 const SOFT = new Set(['poster-stand', 'rope-coils', 'red-robe', 'blue-robe', 'pipa', 'erhus', 'masks', 'stool', 'red-stool']);

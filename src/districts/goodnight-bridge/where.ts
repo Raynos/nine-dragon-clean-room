@@ -19,7 +19,7 @@ export const STALL = { half: 2.25, from: 3.85, to: 8.45, top: 341.25 } as const;
 export const WINDOW: readonly number[] = [-8.4, -2.8];
 export const BAYS = FRAMES.slice(1).map((x) => Math.round((x - 2.8) * 10) / 10).flatMap((x) => ([1, -1] as const).filter((side) => side < 0 || !WINDOW.includes(x)).map((side) => ({ x, side })));
 /** the covered way to the White Wards leaves the walk behind the stalls */
-export const WARDS = { x: -3.9, half: 1.15, q: -10.6 } as const;
+export const WARDS = { x: -3.9, half: 2.12, q: -10.6 } as const;
 /** the studio over the hall, and the round office on it */
 export const STUDIO = { x0: -30.6, x1: 33, half: 8.5, from: 345.28, to: 357, roof: 357.3, office: { x: 0, r: 9.8, top: 378 } } as const;
 /** Shing's giant screen on the side of the square, below the deck: the middle of its picture, and its size */

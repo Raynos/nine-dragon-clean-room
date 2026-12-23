@@ -22,7 +22,7 @@ export const card: Card = {
   ways: [
     // the homes in the west and in the east are not dressed yet: no folder has these names
     { ...mark(FROM + .3, 0, WEST), wide: 6.7, high: 6.4, to: 'goodnight-bridge-west' }, { ...mark(TO + .1, 0, EAST), wide: 20, high: 5.2, over: 8, to: 'goodnight-bridge-east' },
-    { ...mark(WARDS.x, WARDS.q + .5, WARD), wide: 2.3, high: 3, over: 6, to: 'white-wards' },
+    { ...mark(WARDS.x, WARDS.q + .5, WARD), wide: 4.3, high: 3.2, over: 6, to: 'white-wards' },
   ],
   // the plain gate house, the homes beside it, stalls, frames and studio. The deck stays the city's
   covers: [{ min: { x: -67, y: DECK + .02, z: -71.7 }, max: { x: -50.4, y: 368, z: -50 } }, { min: { x: -34.6, y: DECK + .02, z: -70.6 }, max: { x: 34.5, y: 392, z: -50.6 } }],

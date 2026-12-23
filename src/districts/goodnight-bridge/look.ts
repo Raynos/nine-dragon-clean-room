@@ -10,6 +10,7 @@ import { card } from './card';
 import { hands } from './hands';
 import { PLAN } from './plan';
 import { SCREEN } from './where';
+import { zone } from './zone';
 
 /** Shing at his desk, 38 by 23 m, on the side of the square. One picture for now: the show itself runs on it later */
 async function giant(): Promise<THREE.Object3D[]> {
@@ -19,5 +20,5 @@ async function giant(): Promise<THREE.Object3D[]> {
 }
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const { prints, ...drawn } = await shapesOf(card.id, { phone }), [screen, put] = await Promise.all([giant(), hands()]);
-  return { ...drawn, look: { ...drawn.look, movers: blown() }, things: [...streetThings(PLAN, prints), ...screen, ...put] };
+  return { ...drawn, look: { ...drawn.look, movers: blown() }, things: [...streetThings(PLAN, prints), ...screen, ...put], zone };
 }
