@@ -3,7 +3,7 @@ export const touch = true, save = 'after-mission-6';
 
 const there = (w, id) => w.p.evaluate((n) => { const k = Object.keys(window.one.game.marks).find((q) => q === n || q.endsWith(`/${n}`)), m = k && window.one.game.marks[k]; return m && { x: m.at.x, y: m.at.y, z: m.at.z, facing: m.facing }; }, id);
 const skip = (w) => w.p.evaluate(() => { const b = document.querySelector('.talk-skip'), c = b?.getBoundingClientRect(); if (!c?.width || b.disabled) return null; const x = c.x + c.width / 2, y = c.y + c.height / 2, on = document.elementFromPoint(x, y); return { x, y, w: c.width, h: c.height, mine: on === b || b.contains(on) }; });
-const use = (w) => w.p.evaluate(() => { const c = document.getElementById('use')?.getBoundingClientRect(); return c?.width ? { x: c.x + c.width / 2, y: c.y + c.height / 2 } : null; });
+const use = (w) => w.p.evaluate(() => { const c = [...document.querySelectorAll('.hint-box')].find((b) => /Talk to/.test(b.textContent) && b.getBoundingClientRect().width)?.getBoundingClientRect(); return c?.width ? { x: c.x + c.width / 2, y: c.y + c.height / 2 } : null; });
 const talks = (w) => w.p.evaluate(() => document.body.classList.contains('watches'));
 /** `waits`: ms of the talk that he hears before he has had enough */
 const one = (id, stop, far) => [id, 170, async (w) => {
