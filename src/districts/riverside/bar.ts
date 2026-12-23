@@ -40,6 +40,11 @@ export function edge(s: Shape): void {
     s.box([w + 0.37, HIGH - STREET - 0.015, 0.4], [w + 0.61, HIGH - STREET + 0.015, 0.408], { scan: 'plain', tint: [0.6, 0.04, 0.03] });
   }); }
 }
+/** Its edge in the stream, half a metre and more under water at high tide: he goes down into the river over it, and it held nobody. (For him alone: the enemies' floors end above it) */
+export function foot(): Solid[] {
+  const out: Solid[] = []; for (let z = BAR.from + EVERY / 4; z < BAR.to + EVERY / 4; z += EVERY / 2) for (const [a, b] of [[-0.35, 0.5], [0.5, 1], [1, EDGE.out]] as const) { const o = (a + b) / 2, p = by(z, o, lies(z, Math.max(o, FOOT.out)) - 0.5), t = over(z) / 2; out.push({ tone: 'floor', x: p.x, y: p.y, z: p.z, hx: EVERY / 4 + 0.05, hy: 0.5, hz: (b - a) / 2 + 0.02, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) } }); }
+  return out;
+}
 /** what of it one stands on */
 export function solids(): Solid[] {
   const out: Solid[] = [], put = (z: number, o: number, y: number, hx: number, hy: number, hz: number): void => { const p = by(z, o, y - hy), a = over(z) / 2; out.push({ tone: 'floor', x: p.x, y: p.y, z: p.z, hx, hy, hz, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }); };
