@@ -35,6 +35,10 @@ test('they dance for ten minutes, and no couple touches another, a column or a t
   expect(least, 'couple to couple').toBeGreaterThan(1.1); expect(wall, 'to a table or a chair').toBeGreaterThan(.6); expect(to, 'to him').toBeGreaterThan(.75); expect(moved).toBeGreaterThan(100);
   for (let i = 0; i < 8; i++) { const a = (i + .5) / 8 * Math.PI * 2; for (let k = 0; k < 12; k++) expect(Math.hypot(mid(k).x - A.x - Math.cos(a) * 11.2, mid(k).z - A.z - Math.sin(a) * 11.2)).toBeGreaterThan(1.3); }
 }, 60_000);
+test('all one finds or sits on along the road lies where he may walk', () => {
+  const free = (p: { x: number; y: number; z: number }): boolean => card.walk!.some(({ min, max }) => p.x > min.x && p.x < max.x && p.y > min.y && p.y < max.y && p.z > min.z && p.z < max.z), { views, hidden } = zone.finds!;
+  for (const f of [...views, ...hidden]) expect(f.on && free(f.on.at), f.id).toBe(true); for (const q of people.stands) expect(free(q.at), q.id).toBe(true); for (const [name, q] of Object.entries(card.spots)) if (!name.endsWith('-keeper')) expect(free(q.at), name).toBe(true);
+});
 test('nobody is put into something solid at a named place', () => { for (const [name, { at }] of Object.entries(card.spots)) if (!name.endsWith('-keeper')) expect(clear(at.x, at.y, at.z), name).toBeGreaterThan(.45); });
 test('nobody who lives or waits here stands in something', () => {
   for (const { id, at, role } of people.stands) if (role !== 'sitter') expect(clear(at.x, at.y, at.z), id).toBeGreaterThan(.2);
