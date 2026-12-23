@@ -11,6 +11,8 @@ import { endless, fights, known, named } from './target';
 
 /** metres from the middle to the rim, and how much further the ground is cut out */
 const REACH = 26, MORE = 14, SCALE = 5;
+/** whom the goal is about that stands over the whole story: it shows only where she is against him */
+const HER = 'Zhen';
 export class Compass {
   readonly root = h('aside', 'mmo-side'); readonly plan = new Plan(REACH + MORE, SCALE); readonly canvas = h('canvas', 'mmo-round');
   private readonly g = this.canvas.getContext('2d')!; private readonly zone = h('div', 'mmo-zone'); private readonly quest = h('strong', 'mmo-quest'); private readonly far = h('span', 'mmo-far'); private readonly fight = h('p', 'mmo-fight'); private readonly tasks = h('div', 'mmo-tasks'); private readonly track: HTMLElement; private readonly goal: HTMLElement; private readonly todo = h('p', 'mmo-todo'); private tasksAre = ''; private beat = 0; ground: Ground | null = null;
@@ -18,17 +20,17 @@ export class Compass {
     this.canvas.setAttribute('role', 'img'); this.canvas.setAttribute('aria-label', 'Map of what is round you'); this.quest.textContent = o.quest;
     const disc = h('div', 'mmo-disc', this.canvas); disc.addEventListener('click', o.opens); this.root.addEventListener('click', (e) => { if (!disc.contains(e.target as Node)) o.log(); }); this.root.append(disc, this.zone, (this.track = h('div', 'mmo-track', h('div', 'mmo-main', this.quest, this.far), this.todo, o.goal, this.fight, this.tasks))); this.goal = o.goal;
   }
-  draw(dt: number, now: Seen, to: Vec | null, comes: Vec | null = null, todo: string | null = null): void {
+  draw(dt: number, now: Seen, to: Vec | null, comes: Vec | null = null, todo: string | null = null, only = false): void {
     const p = now.hero.pos, { mmo } = this; this.beat += dt; this.plan.follow(now.fight.phys, p, dt, MORE - 4, !!now.deck);
     chart(this.g, sized(this.canvas), { ground: now.deck ? this.ground : null, reach: now.deck && this.ground ? this.ground.reach : REACH, yaw: now.cam.look.yaw, round: true, plan: this.plan, now, mmo, to, beat: this.beat });
-    say(this.zone, mmo.area?.name ?? mmo.zone ?? ''); const d = to ? Math.hypot(to.x - p.x, to.y - p.y, to.z - p.z) : 0; say(this.far, to ? `${Math.round(d)} m${to.y - p.y > 2.6 ? ' up' : to.y - p.y < -2.6 ? ' down' : ''}` : ''); say(this.todo, todo ?? ''); this.todo.hidden = !todo; this.drawFight(now, comes); this.drawTasks(p); this.track.hidden = !this.quest.textContent && !todo && (this.goal.hidden || !this.goal.textContent) && this.fight.hidden && !this.tasks.childElementCount;
+    say(this.zone, mmo.area?.name ?? mmo.zone ?? ''); const d = to ? Math.hypot(to.x - p.x, to.y - p.y, to.z - p.z) : 0; say(this.far, to ? `${Math.round(d)} m${to.y - p.y > 2.6 ? ' up' : to.y - p.y < -2.6 ? ' down' : ''}` : ''); say(this.todo, todo ?? ''); this.todo.hidden = !todo; this.track.classList.toggle('only', only); this.drawFight(now, comes, todo); this.drawTasks(p); this.track.hidden = !this.quest.textContent && !todo && (this.goal.hidden || !this.goal.textContent) && this.fight.hidden && !this.tasks.childElementCount;
   }
   /** what a fight asks of him, counted: how many are left here, or how many are on their way and how far off */
-  private drawFight(now: Seen, comes: Vec | null): void {
+  private drawFight(now: Seen, comes: Vec | null, todo: string | null): void {
     const p = now.hero.pos, men = now.fight.foes.filter((f) => f.awake && fights(f)), far = (q: Vec): number => Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z), here = men.filter((f) => !known(f) || far(f.pos) < 14), names = new Set(men.map((f) => f.name)), who = names.size === 1 ? [...names][0] : 'Enemies';
     // (alone with one who is more than a common man: him, and nothing of what else there is to do)
-    const duel = men.length === 1 && (named(men[0]!) || men[0]!.rank !== 'common'); this.track.classList.toggle('duel', duel);
-    say(this.fight, men.length === 1 && endless(men[0]) ? '' : duel ? `Beat ${men[0]!.name}` : here.length ? `${who}: ${men.length} left` : men.length ? `${who}: ${men.length} coming, ${Math.round(Math.min(...men.map((f) => far(f.pos))))} m` : comes ? `More are coming, ${Math.round(far(comes))} m` : ''); this.fight.hidden = !this.fight.textContent;
+    const duel = men.length === 1 && (named(men[0]!) || men[0]!.rank !== 'common'); this.track.classList.toggle('duel', duel); this.track.classList.toggle('hers', men.some((f) => f.name === HER));
+    const asks = men.length === 1 && endless(men[0]) ? '' : duel ? `Beat ${men[0]!.name}` : here.length ? `${who}: ${men.length} left` : men.length ? `${who}: ${men.length} coming, ${Math.round(Math.min(...men.map((f) => far(f.pos))))} m` : comes ? `More are coming, ${Math.round(far(comes))} m` : ''; /* (never what the goal says already) */ say(this.fight, [todo ?? '', ...[...this.goal.children].map((q) => q.textContent ?? '')].some((q) => q.replace(/\.$/, '') === asks) ? '' : asks); this.fight.hidden = !this.fight.textContent;
   }
   private drawTasks(p: Vec): void {
     const q = followed(this.mmo), tasks = [...(q ? [asTask(q)] : []), ...this.mmo.tasks].slice(0, 3);
