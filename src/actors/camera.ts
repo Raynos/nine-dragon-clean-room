@@ -24,6 +24,11 @@ const GAP = 0.01;
  *  the body (m; `enough` to be done with it) it looks for another place: from higher up, and, while the player leaves it alone
  *  for so long (s), from farther round. [how much lower it looks], [how far round] (rad), and how fast it goes there and back (1/s) */
 const CRAMPED = { least: 1.5, enough: 1.85, down: [0, 0.35, 0.7, 1.05], round: [0, 0.45, 0.9, 1.4, 2, 2.7], idle: 0.3, post: 0.6, every: 0.1, go: 7, back: 2, floor: -0.9 } as const;
+/** so far round him (rad) it looks for a place that is not in his coat */
+const ASIDE = [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.7, -1.7, 2.3, -2.3, Math.PI] as const;
+/** If he would be out of the picture: the fastest it is asked to turn to him (rad/s), how briskly it lets go again (1/s), and how far from its middle he may be, as a share of the half picture.
+ *  With nobody to fight that holds only while he stands: after so long without him (s), until there is so much boom again (m), and not while the player looks up past `up` (rad). */
+const KEEP = { rate: 8, back: 5, room: 0.5, after: 0.05, near: 1.5, up: 0.3 } as const;
 /** the look point stays this far under a roof or a cloth: hard against a sloping one, every way back from there is shut at once */
 const UNDER = 0.35;
 /** Give the player time to start walking after a deliberate camera turn. */
@@ -65,6 +70,9 @@ export class SpringCamera {
   relief = 0;
   /** down the sights it looks where the player points it and nowhere else (combat/lens.ts) */
   aims = false;
+  /** In a fight he is never out of the picture (combat/framing.ts sets it): if from where the lens is he would be, it looks at him all the same, until it has come to a better place */
+  keeps = false;
+  private readonly held = { yaw: 0, pitch: 0 };
   /** somebody else has found the place for it: it looks for no other (game/talk-cam.ts) */
   placed = false;
   /** whoever places it is turning it, to there, no faster than so (rad/s): what is in the way is known before it begins */
@@ -305,6 +313,43 @@ export class SpringCamera {
     return falls ? least : Math.max(least, Math.min(len, 1.1));
   }
 
+  /** No room where the arm would put it, only the inside of his coat: the nearest free place round him, at the height of his hat, from where one sees him. It stays with the side it has taken.
+   *  (Goods and awnings may lie on the way there, as when he stands on a stall among them. A wall may not) */
+  private aside(e: Vec, feet: Vec, least: number): boolean {
+    const a = Math.atan2(e.x - feet.x, e.z - feet.z), y = Math.max(e.y, feet.y + 1.75), { hub } = this;
+    for (const more of [0, 0.5, 1.1]) for (const turn of [this.step, ...ASIDE]) {
+      const far = least + more, p = { x: feet.x + Math.sin(a + turn) * far, y, z: feet.z + Math.cos(a + turn) * far }, dx = p.x - hub.x, dy = p.y - hub.y, dz = p.z - hub.z, d = Math.hypot(dx, dy, dz);
+      if (this.phys.sweepBall(M.lensRadius, hub.x, hub.y, hub.z, dx / d, dy / d, dz / d, d, G_WORLD | G_SHELL | G_PLATFORM) < d || this.phys.holds(M.lensRadius, p, G_WORLD | G_SHELL | G_PLATFORM | G_VEIL) || !this.free(p, feet)) continue;
+      this.step = turn; Object.assign(e, p); return true;
+    }
+    return false;
+  }
+  /** With nobody to fight: he stands somewhere and has been out of the picture for some time, as among the goods on a stall, and there still is no room behind him */
+  private stands(dt: number, feet: Vec, aspect: number): boolean {
+    const still = dt > 0 && Math.hypot(feet.x - this.stood.x, feet.y - this.stood.y, feet.z - this.stood.z) < 0.4 * dt; Object.assign(this.stood, feet);
+    if (!still || this.riding || this.pitch > KEEP.up) { this.unseen = 0; return false; }
+    if (this.unseen < KEEP.after) this.unseen = this.sees(feet, aspect) ? 0 : this.unseen + dt; else if (this.arm > KEEP.near) this.unseen = 0;
+    return this.unseen >= KEEP.after;
+  }
+  private readonly stood: Vec = { x: 0, y: 0, z: 0 }; private unseen = 0;
+  /** is nothing between there and his chest and head? */
+  private free(p: Vec, feet: Vec): boolean { return [1.2, 1.6].every((up) => { const x = feet.x - p.x, y = feet.y + up - p.y, z = feet.z - p.z, d = Math.hypot(x, y, z); return d <= M.bodyRadius || !this.phys.cast(p.x, p.y, p.z, x / d, y / d, z / d, d - M.bodyRadius, G_WORLD | G_PLATFORM | G_SHELL | G_VEIL); }); }
+  private step = 0; /** it stands in such a place */ private beside = false;
+  /** What the lens is asked to look at is turned to him, no more than it has to be for his chest and head to be in the picture; and let go again more slowly. How it gets there is steady.ts's: it starts and stops softly */
+  private holds(dt: number, e: Vec, feet: Vec, aspect: number, up: number, keeps: boolean): void {
+    const { held: h } = this, x = feet.x - e.x, z = feet.z - e.z, flat = Math.hypot(x, z), tv = ((aspect < 1 ? FOV_TALL : FOV_WIDE) * Math.PI) / 360;
+    // from how far to how far it may be turned for him to be in the picture: outside of that it goes there, inside it lets go. In his coat it stays as it is
+    const to = (v: 'yaw' | 'pitch', off: number, room: number): void => { const at = clamp(h[v], off - room, off + room); h[v] = at !== h[v] ? h[v] + clamp(at - h[v], -KEEP.rate * dt, KEEP.rate * dt) : clamp(h[v] * Math.exp(-KEEP.back * dt), off - room, off + room); };
+    if (dt <= 0 || (keeps && this.off(e, feet) <= CLEAR)) return;
+    // (his chest in the lower part of the picture)
+    to('pitch', keeps ? Math.atan2(feet.y + 1.35 - e.y, Math.max(flat, 0.05)) - up : 0, keeps ? KEEP.room * tv : 9);
+    // (the shorter way from where it looks now, which is not always the shorter one from where the arm looks. And right over him there is no left and right)
+    if (Math.abs(h.yaw) > Math.PI + 0.5) h.yaw -= 2 * Math.PI * Math.sign(h.yaw);
+    to('yaw', keeps ? h.yaw + angDiff(this.yaw + h.yaw, Math.atan2(-x, -z)) : 0, keeps && flat > 0.25 ? KEEP.room * Math.atan(Math.tan(tv) * aspect) : 9);
+  }
+  /** is he in the picture there is now? */
+  sees(feet: Vec, aspect: number): boolean { return this.off(this.eye, feet) > CLEAR && this.shows(this.eye, this.look.yaw, this.look.pitch, feet, aspect); }
+
   /** are the hero's chest and head in the picture from there, with nothing before them? */
   private shows(e: Vec, yaw: number, pitch: number, feet: Vec, aspect: number): boolean {
     const sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), tv = Math.tan(((aspect < 1 ? FOV_TALL : FOV_WIDE) * Math.PI) / 360), x = feet.x - e.x, z = feet.z - e.z;
@@ -380,6 +425,7 @@ export class SpringCamera {
 
     if ((this.outT -= dt) <= 0) { this.outT = CRAMPED.every; this.out = this.wayOut(feet, aspect); }
     this.relief = damp(this.relief, this.out.down, this.out.down ? CRAMPED.go : CRAMPED.back, dt);
+    /* (but not off a place beside him that it has found: from there he is seen) */ if (this.beside) this.out.round = 0;
     if (this.out.round && this.orbitWait === 0) { const turn = this.out.round * (1 - Math.exp(-4 * dt)); this.yaw += turn; this.out.round -= turn; }
     const own = clamp(this.pitch + this.shot.tilt, -1.35, 1.3), pitch = Math.min(own, Math.max(CRAMPED.floor, own + this.relief)), pivot = this.pivot(tall);
     const rx = Math.cos(this.yaw), rz = -Math.sin(this.yaw), cp = Math.cos(pitch);
@@ -420,8 +466,11 @@ export class SpringCamera {
     e.x += (bx / len) * this.arm; e.y += (by / len) * this.arm; e.z += (bz / len) * this.arm;
     const lens = this.steady;
     // (where it should be he is seen: on its way there it does not slip into his coat, which would take him out of the picture)
-    const least = CLEAR + 0.01, shown = this.clear && this.off(e, feet) > least;
-    lens.step(dt, e, this.yaw, pitch, feet, this.shoulder, this.hub, this.thumb, (p) => this.open(this.shoulder, p), this.behind || free < len - 0.05, (at) => {
+    const least = CLEAR + 0.01, keeps = !this.aims && !this.placed && (this.keeps || this.stands(dt, feet, aspect)); this.keeps = false;
+    this.beside = keeps && this.off(e, feet) < least + 0.02 && this.aside(e, feet, least + 0.15); if (!this.beside) this.step = 0;
+    const shown = this.clear && this.off(e, feet) > least;
+    this.holds(dt, lens.eye, feet, aspect, pitch, keeps); const { held } = this;
+    lens.step(dt, e, this.yaw + held.yaw, Math.max(-1.4, pitch + held.pitch), feet, this.shoulder, this.hub, this.thumb, (p) => this.open(this.shoulder, p), this.behind || free < len - 0.05, (at) => {
       const d = this.off(at, feet);
       if (!shown || d >= least || d < 1e-3) return null;
       const y = clamp(at.y, feet.y + M.bodyRadius, feet.y + NECK), k = least / d, p = { x: feet.x + (at.x - feet.x) * k, y: y + (at.y - y) * k, z: feet.z + (at.z - feet.z) * k };

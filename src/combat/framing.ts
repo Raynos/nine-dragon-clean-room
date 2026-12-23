@@ -82,6 +82,9 @@ export class Framing {
   /** how far the lens has come in over his head, for want of room behind him (0 to 1) */
   private near = 0;
   private readonly eye: Vec = { x: 0, y: 0, z: 0 };
+  /** a wall at his back, and no picture of him from here: the lens goes round beside him, whatever the player's hand does. And how long he has been out of the picture (s) */
+  private stuck = false;
+  private gone = 0;
 
   constructor(private cam: SpringCamera, private fight: Fight) {}
 
@@ -121,6 +124,9 @@ export class Framing {
     const foe = fight.fighter.drawn === 'melee' && fight.hero.st !== 'glide' && fight.hero.st !== 'dive' ? this.foe : null;
     this.on = damp(this.on, foe ? 1 : 0, FRAME.blend, dt);
     const late = fight.director.tells.some((t) => !t.struck && t.foe.open && !fight.inView(t.foe)), free = cam.handsOff > (late ? FRAME.handsOffLate : FRAME.handsOff);
+    // (he comes first, before calm and before the player's hand: out of the picture, or the lens right over his hat, and it looks for another place at once)
+    cam.keeps = !!foe && !this.duel && !this.busy; this.gone = cam.keeps && dt > 0 && !cam.sees(feet, aspect) ? this.gone + dt : 0;
+    if (!foe || this.duel || this.busy) this.stuck = false; else if (this.lose && this.close(feet) && !this.stuck) this.wait = Math.min(this.wait, 0);
     if ((this.wait -= dt) <= 0) { this.wait = this.duel ? this.own.every : FRAME.every; if (foe) this.plan(foe, feet, aspect, free); else this.room(feet, aspect); }
     this.upFor -= dt;
     const over = this.wantOver, going = over > this.over;
@@ -149,8 +155,8 @@ export class Framing {
     const him = foe && !this.duel ? this.down(feet) - cam.pitch : Infinity, least = foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : this.restTilt;
     shot.tilt = this.tilt.from(shot.tilt).to(Math.min(least, him), him < least || this.over > 0.3 ? FRAME.up : FRAME.ease, dt, FRAME.turnPush);
     if (dt <= 0) return;
-    const on = foe && free && this.turning, d = on ? angDiff(cam.yaw, this.wantYaw) : 0, far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = FRAME.turnRate + (FRAME.turnFar * (aspect < 1 ? FRAME.tallFar : 1) - FRAME.turnRate) * far;
-    this.rate = spin(this.rate, d, max, dt, !free ? FRAME.turnDrop : this.duel ? this.own.push : FRAME.turnPush);
+    const { stuck } = this, on = foe && (free || stuck) && this.turning, d = on ? angDiff(cam.yaw, this.wantYaw) : 0, far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = stuck ? (this.lose ? FRAME.turnLost : FRAME.turnStuck) * Math.min(1, FRAME.stuck / Math.max(cam.arm, 0.1)) : FRAME.turnRate + (FRAME.turnFar * (aspect < 1 ? FRAME.tallFar : 1) - FRAME.turnRate) * far;
+    this.rate = spin(this.rate, d, this.duel || late ? max : Math.min(max, FRAME.sweep / Math.max(cam.arm, 0.1)), dt, stuck ? 2 * FRAME.turnDrop : !free ? FRAME.turnDrop : this.duel ? this.own.push : FRAME.turnPush);
     if (this.rate) cam.leads(this.rate * dt);
     if (on && Math.abs(d) < 0.02) this.turning = false;
   }
@@ -218,18 +224,21 @@ export class Framing {
       for (const t of up ? FRAME.overTilt : FRAME.tilt) {
         const pitch = clamp(Math.max(cam.pitch + t, this.floor(up)), -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, this.rise + up + this.lift), whole = cam.boom(aspect);
         if (!up) longest = Math.max(longest, arm * whole);
-        const score = this.shows(foe, feet, aspect, y, pitch) - reverse - behind - back - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - (this.duel ? this.own.turn : FRAME.turnCost) * Math.abs(angDiff(cam.yaw, y)) - (this.duel ? this.own.level * Math.abs(pitch - this.own.pitch) : FRAME.tiltCost * Math.abs(t - FRAME.level)) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up
+        const score = this.shows(foe, feet, aspect, y, pitch) - reverse - behind - back - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - (this.duel ? this.own.turn : FRAME.turnCost) * Math.abs(angDiff(cam.yaw, y)) - (this.duel ? this.own.level * Math.abs(pitch - this.own.pitch) : FRAME.tiltCost * Math.abs(t - FRAME.level)) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up - (this.duel ? 0 : FRAME.aboveCost * this.above(feet))
           + (s !== 0 && s === this.side ? (this.duel ? this.own.hold : FRAME.hold) : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0) + (up && up === this.wantOver ? FRAME.hold : 0);
         if (score > best) { best = score; yaw = y; tilt = t; side = s; over = up; }
       }
     };
-    look(cam.yaw, 0);
+    look(cam.yaw, 0); const here = this.duel ? Infinity : longest;
     // a wall at their back: up and over
     if (longest < (this.wantOver ? FRAME.roomy : FRAME.cramped) || this.upFor > 0) {
       if (this.upFor > 0) best = -Infinity;
       for (const up of FRAME.over) { look(cam.yaw, 0, up); if (free && near > 0.6) look(to, 0, up); }
       if (free) for (const o of FRAME.round) for (const s of [1, -1]) look(to + o * s, s);
     }
+    // No room behind him, and the player's hand is on the picture or his feet are going: it may go round all the same, to the nearest side with room. (Not while it still stands far off and sees him: that is only something going by)
+    if (!this.duel && !free && this.close(feet) && here < (this.lose || this.stuck ? FRAME.enough : FRAME.stuck)) { const from = best; for (const o of FRAME.aside) for (const s of [1, -1]) look(cam.yaw + o * s, 0); this.stuck = best > from && Math.abs(angDiff(cam.yaw, yaw)) > 0.02; }
+    else this.stuck = !this.duel && free && this.lose && this.close(feet) && here < FRAME.enough;
     // (nose to nose there is no line to step off)
     if (free && near > 0.6) for (const o of this.duel ? this.own.off : FRAME.off) for (const s of o ? [1, -1] : [0]) look(to + o * s, s);
     if (free && also) { const b = Math.atan2(feet.x - also.pos.x, feet.z - also.pos.z); look(to + angDiff(to, b) / 2, 0); look(b, 0); }
@@ -239,9 +248,15 @@ export class Framing {
     this.wantOver = over;
     this.side = side || this.side;
     // staying put is a choice too: it only turns for a shot that is worth it
-    if (free && Math.abs(angDiff(cam.yaw, yaw)) > 0.02) { this.wantYaw = yaw; this.turning = true; } else if (free) this.turning = false;
+    if ((free || this.stuck) && Math.abs(angDiff(cam.yaw, yaw)) > 0.02) { this.wantYaw = yaw; this.turning = true; } else if (free) this.turning = false;
   }
 
+  /** he has been out of the picture for longer than a picture or two */
+  private get lose(): boolean { return this.gone > FRAME.lost; }
+  /** the lens itself has been pushed in on him */
+  private close(feet: Vec): boolean { return Math.hypot(this.cam.eye.x - feet.x, this.cam.eye.z - feet.z) < FRAME.enough; }
+  /** 0 to 1: the lens would hang right over his head, and there is only ground in the picture */
+  private above(feet: Vec): number { const e = this.eye; return e.y < feet.y + TOP ? 0 : clamp((FRAME.beside - Math.hypot(e.x - feet.x, e.z - feet.z)) / (FRAME.beside - 0.4), 0, 1); }
   /** what it costs that the hero stands this large in the picture from this.eye, or that it is in their coat */
   private crowds(feet: Vec, aspect: number, pitch: number): number {
     const e = this.eye, up = e.y - (feet.y + TOP / 2), flat = Math.hypot(e.x - feet.x, e.z - feet.z), d = Math.hypot(up, flat);
