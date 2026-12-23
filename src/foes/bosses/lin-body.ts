@@ -80,7 +80,7 @@ function mask(W: Wardrobe): void {
   const rows = [[-0.024, 0.001, 0.4], [-0.026, 0.006, 0.9], [-0.013, 0.013, 1], [-0.007, 0.0085, 0.72], [0.004, 0.0145, 1], [0.01, 0.009, 0.72], [0.022, 0.0095, 1], [0.021, 0.003, 0.4]] as const;
   g.grid(n, rows.length - 1, (i, j) => { const u = j / n * 2 - 1, [h, off, c] = rows[i], pinch = 1 - 0.55 * Math.abs(u) ** 3; at(u * 1.08, h * pinch, off * (0.4 + 0.6 * pinch), p); return g.vert(p, skn, u * 0.08, h, MAT.cloth, [MASK[0] * c, MASK[1] * c, MASK[2] * c, c]); });
   g.smooth(m);
-  for (const h of [0.008, -0.008]) cord(g, Array.from({ length: 13 }, (_, i) => at(lerp(1.0, Math.PI * 2 - 1.0, i / 12), h + 0.022 * Math.sin((i / 12) * Math.PI), 0.0065, V(0, 0, 0))), 0.0018 * s, MAT.cloth, MASK, (_p, o) => { o.add(id.neck, 0.6).add(id.chest, 0.4); }, 5);
+  for (const h of [0.008, -0.008]) cord(g, Array.from({ length: 13 }, (_, i) => { const u = Math.sin((i / 12) * Math.PI), q = at(lerp(1.0, Math.PI * 2 - 1.0, i / 12), h + 0.022 * u, 0.0065, V(0, 0, 0)); /* (close round the neck, where the collar stands) */ q.x *= 1 - 0.14 * Math.min(1, 2 * u); q.z = lerp(q.z, (q.z + 0.012 * s) * 0.8 - 0.012 * s, u); return q; }), 0.0018 * s, MAT.cloth, MASK, (_p, o) => { o.add(id.neck, 0.6).add(id.chest, 0.4); }, 5);
 }
 
 export const LIN_BODY: Boss = {

@@ -338,13 +338,17 @@ export function neckLine(W: Wardrobe): number {
 /** how far a collar leans forward (radians), and how close it stands to the neck */
 const TILT = 0.24, SNUG = 0.93, X = new Vector3(1, 0, 0);
 
+/** the collar's inside at the seam (m): half its width, and how far behind the body's middle it stands. The neck in it is head.ts's own; a finished head's is as wide, a few millimetres more or less */
+const throat = ({ p, rig, s }: Body): { half: number; back: number } => { const k = rig.m.hk, neck = (0.053 - 0.006 * p.sex + 0.004 * p.build + 0.003 * p.muscle) * k; return { half: neck + 0.008 * s, back: neck + 0.022 * k + 0.005 * s }; };
+
 export function dressRing(W: Wardrobe, y: number, extra = 0): Ring {
   const { B } = W, s = B.s, sh = B.rig.m.shY + 0.03 * s;
   if (y <= sh || W.out.scarf || W.courier) return coatRing(B, y, extra, W.courier ? 0 : 1);
   const top = B.rig.m.neckY + 0.03 * s;
   const ring = coatRing(B, lerp(sh, top, Math.min(1, (y - sh) / (neckLine(W) - sh))), extra, 1);
   const up = ss(sh, neckLine(W), y), snug = lerp(1, SNUG, up);
-  ring.c.y = y; ring.rx *= snug; ring.rz *= snug; ring.rzb! *= snug;
+  // (up at the seam it goes round the neck that stands in it, and not round a man's of 1.75 m: closest at the sides and behind, with a little room in front for the chin)
+  const near = throat(B), at = lerp(0, 1, up); ring.c.y = y; ring.rx = lerp(ring.rx * snug, near.half + extra, at); ring.rz *= snug; ring.rzb = lerp(ring.rzb! * snug, near.back + ring.c.z + extra, at);
   ring.q = new Quaternion().setFromAxisAngle(X, TILT * up);
   ring.s = ring.v = y;
   return ring;
@@ -480,10 +484,11 @@ export function sleeves(W: Wardrobe) {
     const m0 = g.mark(), seed = sd === 'L' ? 21 : 23;
     // (sleeves torn off at the shoulder: what is left lies close, and ends in a rolled edge)
     const grow = (t: number) => spl(end < 0.6 ? [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.08, 0.011], [end - 0.05, 0.009], [end, 0.013]] : [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], ...(W.courier ? [[0.1, 0.013], [0.4, 0.022], [0.85, 0.027], [1.05, 0.03], [end - 0.22, 0.04], [end - 0.08, 0.034]] as const : [[0.1, 0.013], [0.4, 0.011], [0.8, 0.013], [1.05, 0.014], [1.25, 0.009], [end - 0.12, 0.01]] as const), [end, 0.012]], t) * s * (t > 0 ? lerp(1, c.wide ?? 1, Math.min(1, t / 0.2)) : 1);
+    // (a short sleeve has fewer rings: closer than 25 mm in a metre `stations` drops them, all but the ends, and the turned-in cuff showed through the cloth)
     // the sleeve starts above the joint as a rounded cap: that is the shoulder
     // (a dome, whose outline goes on where the coat's shoulder ends)
     const dome = W.courier ? [] : sleeveHead(B, sd, 0.013 * s), work = !!W.out.guard && end > 1.9;
-    const sts: readonly number[] = work ? ARM : [...(W.courier ? [-0.1, -0.07] : []), ...stations(W.courier ? -0.03 : FULL, end, Math.round(14 * B.q))];
+    const sts: readonly number[] = work ? ARM : [...(W.courier ? [-0.1, -0.07] : []), ...stations(W.courier ? -0.03 : FULL, end, Math.min(Math.round(14 * B.q), Math.max(2, Math.floor((end - FULL) / 0.032))))];
     const rolls = (t: number, a: number): number => breaks(t, a, seed, [[0.98, 0.14, 0.4 + 0.6 * ss(-0.4, 0.6, Math.cos(a)), 1.4], [1.76, 0.09, 0.9, 1.2], [0.3, 0.14, 0.35, 2.6]]);
     // (the ring before the last lies right above the hem: from further up the wrist's twist pulled the cloth in through it)
     const along = W.courier || work || end < 1.25 ? sts : sts.map((t, i) => (i === sts.length - 2 ? end - 0.07 : t));
@@ -663,7 +668,7 @@ export function besideJacket(B: Body, c: Outfit['coat']): number {
 export function skirt(W: Wardrobe) {
   const { B, sim, cloth } = W, M = B.rig.m, s = B.s, c = W.out.coat, yb = beltY(B);
   const hero = B.q > 0.8;
-  const cols = hero || c.silk ? 24 : 14, rows = hero ? 8 : 6;
+  const cols = hero || c.silk ? 24 : 14, rows = c.silk ? 10 : hero ? 8 : 6;
   const yTop = yb - 0.035 * s, yHem = c.hem * s, hipMax = M.hipY - 0.02 * s;
   const a0 = -0.34, a1 = Math.PI * 2 + (c.silk ? 0.75 : 0.2), jacket = !W.courier && c.hem >= 0.55;
   const rest = new Float32Array(cols * rows * 3), p = new Vector3(), g = new Geo();
@@ -700,6 +705,11 @@ export function skirt(W: Wardrobe) {
       return { bone: id['thigh' + sd], w, at: at.clone(), end: B.rig.restPos[id['shin' + sd]].y };
     }),
   };
+  if (c.silk && yHem < B.rig.restPos[B.rig.id.shinL].y - 0.15 * s) {
+    const { id } = B.rig, t = (cI: number): number => cI / (cols - 1), thigh = Math.max(0.092 * s, B.limbRadius('leg', 0.5) + 0.02 * s) + 0.012 * s;
+    spec.lap = { legs: (['L', 'R'] as const).map((sd) => [id[`thigh${sd}`], id[`shin${sd}`], id[`foot${sd}`]] as const), thick: [thigh - 0.004 * s, 0.08 * s, 0.066 * s], a: Float32Array.from({ length: cols }, (_, i) => lerp(a0, a1, t(i))), down: depth,
+      in: Float32Array.from({ length: cols }, (_, i) => 0.012 * s * ss(0.86, 0.97, t(i)) - 0.006 * s * ss(0.14, 0.02, t(i))), wide: 0.07 * s, s };
+  }
   const patch = sim.add(spec, B.rig.restPos[spec.bone], B.rig.restQ[spec.bone]);
   const slot = cloth.reserve(cols, rows);
   const pleat = (cu: number, rv: number) => {

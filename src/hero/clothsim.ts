@@ -35,7 +35,12 @@ export interface PatchSpec {
    * per particle; `at` is the limb's joint and `end` the height of its far end (the knee), at rest in person space.
    */
   ride?: { bone: number; w: Float32Array; at: Vector3; end: number }[];
+  /** A skirt closed all round and longer than the knee: seated, it goes round both legs (Patch.lap). */
+  lap?: Lap;
 }
+/** `legs`: hip, knee and ankle of each side; `thick`: their half thickness there, cloth and all; `a`: a column's way round, 0 in front; `down`: how far below the belt a row is;
+ * `in`: how far a column lies under the one over it; `wide`: how much wider than the legs the hem falls. All in metres */
+export interface Lap { legs: readonly (readonly [number, number, number])[]; thick: readonly [number, number, number]; a: Float32Array; down: number[]; in: Float32Array; wide: number; s: number }
 
 /**
  * What somebody sits on: a flat top at height y, from `front` ahead of (x, z) along (fx, fz) back as far as the cloth goes.
@@ -85,6 +90,29 @@ export class Patch {
     }
   }
 
+  /** 0 on their feet, 1 seated: how far a closed skirt has gone over to its lap */ private laps = 0;
+  /**
+   * Seated in a long closed skirt: it goes round both legs, over the lap, round the knees and down to the floor. The way is along the legs, so many metres
+   * of cloth to so many of leg, and each row is a ring across it. Hung from the belt instead, it catches on the thighs and tears open between them.
+   */
+  private lap(lap: Lap, f: Frame, frameOf: (bone: number) => Frame): void {
+    const { cols, rows } = this.spec, G = this.goal, L = this.local, { s, thick } = lap, mid: Vector3[] = [], half: number[] = [], k0 = this.laps * this.laps * (3 - 2 * this.laps), side = _u.set(1, 0, 0).applyQuaternion(_qy).clone();
+    for (let j = 0; j < 3; j++) { const l = frameOf(lap.legs[0][j]).pos.clone(), r = frameOf(lap.legs[1][j]).pos; half[j] = Math.abs(_v.subVectors(l, r).dot(side)) / 2 + thick[j]; mid[j] = l.add(r).multiplyScalar(0.5); }
+    const way = [mid[1].clone().sub(mid[0]), mid[2].clone().sub(mid[1])], long = way.map((w) => w.length()), ahead = way.map((w, j) => { w.divideScalar(long[j] || 1); return new Vector3().crossVectors(w, side).normalize(); });
+    for (let r = 0; r < rows; r++) {
+      const d = lap.down[r] - 0.1 * s, bend = 0.09 * s, u = Math.min(1, Math.max(0, d / long[0])), v = Math.max(0, d - long[0] - bend) / long[1], turn = Math.min(1, Math.max(0, (d - long[0] + bend) / (2.4 * bend))), k = turn * turn * (3 - 2 * turn);
+      _n.copy(ahead[0]).lerp(ahead[1], k).normalize(); _d.copy(mid[0]).addScaledVector(way[0], u * long[0]).addScaledVector(way[1], v * long[1]);
+      const thin = v > 0 ? thick[1] + (thick[2] - thick[1]) * Math.min(1, v) : thick[0] + (thick[1] - thick[0]) * u, flares = lap.wide * Math.min(1, v) ** 1.3;
+      const wide = (v > 0 ? half[1] + (half[2] - half[1]) * Math.min(1, v) : half[0] + (half[1] - half[0]) * u) + 0.01 * s + flares, deep = thin - 0.006 * s + flares * 0.6, on = Math.min(1, Math.max(0, (lap.down[r] - 0.07 * s) / (0.17 * s))), w = k0 * on * on * (3 - 2 * on);
+      for (let c = 0; c < cols; c++) {
+        const i = (r * cols + c) * 3, sn = Math.sin(lap.a[c]), cs = Math.cos(lap.a[c]), x = Math.sign(sn) * Math.abs(sn) ** 0.75 * (wide - lap.in[c]), z = Math.sign(cs) * Math.abs(cs) ** 0.75 * (deep - lap.in[c] + (1 - u) * (cs < 0 ? 0.035 : 0.012) * s); /* (fuller by the hip, and most behind) */
+        // (near the belt it keeps to the pelvis, which leans back as they sit)
+        _l.set(L[i], L[i + 1], L[i + 2]).applyQuaternion(f.q).add(f.pos); const near = k0 * (1 - on);
+        for (const [q, a] of ['x', 'y', 'z'].entries() as IterableIterator<[number, 'x' | 'y' | 'z']>) { const to = _d[a] + side[a] * x + _n[a] * z; G[i + q] += (to - G[i + q]) * w; G[i + q] += (_l[a] - G[i + q]) * near * 0.5; }
+      }
+    }
+  }
+
   /** Where the rest shape is now. Lower rows lean on the yaw alone, so they hang. */
   setGoals(f: Frame, frameOf?: (bone: number) => Frame) {
     const { cols, rows, hang } = this.spec, L = this.local, G = this.goal;
@@ -123,6 +151,7 @@ export class Patch {
         }
       }
     }
+    if (this.spec.lap && frameOf) { this.laps = Math.min(1, Math.max(0, this.laps + (this.seat ? 0.05 : -0.05))); if (this.laps > 0) this.lap(this.spec.lap, f, frameOf); }
   }
 
   reset() { this.pos.set(this.goal); this.prev.set(this.goal); this.taken(); }
@@ -157,7 +186,8 @@ export class Patch {
     const g = -9.8 * dt * dt, k = Math.min(1, drag * dt);
     const ahead = this.spec.ahead, fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
     for (let r = 0; r < rows; r++) {
-      const h = 1 - Math.pow(1 - hold[r], part);
+      // (over a lap there is nowhere to swing)
+      const lies = this.laps, h = 1 - Math.pow(1 - Math.max(hold[r], 0.3 * lies), part), far0 = reach[r] + (Math.min(reach[r], 0.04) - reach[r]) * lies;
       for (let c = 0; c < cols; c++) {
         const i = (r * cols + c) * 3;
         if (r < pin) { O[i] = P[i]; O[i + 1] = P[i + 1]; O[i + 2] = P[i + 2]; P[i] = G[i]; P[i + 1] = G[i + 1]; P[i + 2] = G[i + 2]; continue; }
@@ -170,7 +200,7 @@ export class Patch {
         P[i] += vx * keep + (G[i] - P[i]) * h; P[i + 1] += vy * keep + g + (G[i + 1] - P[i + 1]) * h; P[i + 2] += vz * keep + (G[i + 2] - P[i + 2]) * h;
         // never further from its cut than the row allows. Done first, so the body and the cloth's own length have the last word.
         const dx = P[i] - G[i], dy = P[i + 1] - G[i + 1], dz = P[i + 2] - G[i + 2], d = Math.hypot(dx, dy, dz);
-        if (d > reach[r]) { const s = reach[r] / d; P[i] = G[i] + dx * s; P[i + 1] = G[i + 1] + dy * s; P[i + 2] = G[i + 2] + dz * s; }
+        if (d > far0) { const s = far0 / d; P[i] = G[i] + dx * s; P[i + 1] = G[i + 1] + dy * s; P[i + 2] = G[i + 2] + dz * s; }
         if (ahead) { const f = (P[i] - G[i]) * fx + (P[i + 2] - G[i + 2]) * fz - ahead[r]; if (f > 0) { P[i] -= fx * f; P[i + 2] -= fz * f; } }
       }
     }
@@ -185,7 +215,7 @@ export class Patch {
 
   /** Length, then the body, a few times over: a knee under the cloth lifts it, and the cloth gives by sliding, not by stretching. */
   relax(caps: Capsule[], floorY: number, times: number) {
-    const { cols, rows, skin } = this.spec, pin = this.spec.pinRows ?? 1, P = this.pos, seat = this.seat;
+    const { cols, rows } = this.spec, pin = this.spec.pinRows ?? 1, P = this.pos, seat = this.seat, skin = this.spec.skin - 0.008 * this.laps; /* (a lap lies on the leg itself, or the hands on it sink in) */
     // The body has the last word, but only half of it: where a knee comes up to the belt there is no room for
     // both, and a little of each (a few millimetres in, a little long) shows less than all of either.
     for (let it = 0; it <= times; it++) {
@@ -281,7 +311,7 @@ export class ClothSim {
    * Returns the number of steps taken.
    */
   update(dt: number, frameOf: (bone: number) => Frame, wind: Vector3, floorY: number, reset = false): number {
-    for (const p of this.patches) { p.setGoals(frameOf(p.spec.bone), frameOf); p.seat = this.seat; }
+    for (const p of this.patches) { p.seat = this.seat; p.setGoals(frameOf(p.spec.bone), frameOf); }
     const C = this.caps;
     if (this.capNow.length !== C.length * 6) { this.capNow = new Float32Array(C.length * 6); this.cap0 = new Float32Array(C.length * 6); reset = true; }
     const now = this.capNow, was = this.cap0;
