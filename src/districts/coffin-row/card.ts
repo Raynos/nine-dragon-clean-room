@@ -9,17 +9,19 @@
 //   People     whoever works nights sleeps by day; so somebody is always asleep, and somebody always minds
 //   Only here  everybody he climbs over has something to say about it
 //
-// Shut (no `open`) until its first street is dressed.
-import type { Card } from '../../zone/city/district';
+// The two stairs in the rock join both roads, one at either end. So far he comes only by the travel stop (chart.json, `known`): on foot it is shut all round (`ways`).
+import type { Card, Way } from '../../zone/city/district';
 import { HIGH, LOW } from './roads';
 import { LOWER, on, out, TURN, UPPER, type Road } from './where';
 
 const spot = (x: number, y: number, z: number, facing = 0): { at: { x: number; y: number; z: number }; facing: number } => ({ at: out(x, y + .05, z), facing: TURN + facing });
 /** on a road: at what z, how far out, and which way he looks (degrees: 0 south, 90 over the gorge, -90 at the homes) */
 const road = (which: Road, z: number, away: number, degrees: number): ReturnType<typeof spot> => ({ at: on(which, z, away, .05), facing: degrees * Math.PI / 180 });
+/** what is not built yet: the roads go on north and south, the stairs up and down. Nobody's folder has these names */
+const end = (which: Road, z: number, facing: number, to: string): Way => ({ at: on(which, z, 1.2), facing, wide: 5.2, high: 3.2, over: 3, to }), flight = (x: number, y: number, z: number, to: string, facing = 0): Way => ({ at: { x, y, z }, facing, wide: 1.7, high: 2.3, to });
 export const card: Card = {
   id: 'coffin-row', number: 8, name: 'Coffin Row',
-  box: { min: { x: -108, y: LOWER - 3, z: -126 }, max: { x: -78, y: UPPER + 8, z: -48 } },
+  box: { min: { x: -112, y: LOWER - 3, z: -126 }, max: { x: -78, y: UPPER + 8, z: -48 } },
   // both roads with all that stands on them, a plate each: drawn anew, and as firm as they were
   covers: [...LOW.map((p) => [p, -5.6, 7] as const), ...HIGH.map((p) => [p, -5.6, 9.5] as const)].map(([[x, z, top], down, up]) => ({ min: { x: x - 8, y: top + down, z: z - 3.9 }, max: { x: x + 5, y: top + up, z: z + 3.9 } })),
   // the two plain homes of the lower road in the bay of the climb: his own way goes through there
@@ -27,6 +29,10 @@ export const card: Card = {
   // the upper road's railing before the climb, and the lantern of the lower one: drawn anew, with a gap where he comes up
   unpainted: [{ min: { x: -85.2, y: UPPER - .1, z: -94 }, max: { x: -83.6, y: UPPER + 1.3, z: -89.4 } }],
   spots: { foot: spot(4.2, 0, 4.2, -Math.PI / 2), climb: spot(.5, 0, 4.2, Math.PI), top: spot(-1, UPPER - LOWER, 3.7, 0), 
-    stop: road('high', -107, 1.2, 0), /** where he stands before a counter, and who serves behind it */ noodles: road('low', -78.62, 1.25, -90), 'noodles-keeper': road('low', -78.62, -.75, 90), tea: road('high', -79, 1.2, -90), 'tea-keeper': road('high', -79, -.75, 90), bench: road('high', -67.63, 1.2, -90), 'bench-keeper': road('high', -67.63, -.75, 90) },
+    stop: road('high', -107, 1.2, 0), /** where he gets up after he was beaten */ rise: road('high', -104.6, 1.2, 0), /** where he stands before a counter, and who serves behind it */ noodles: road('low', -78.62, 1.25, -90), 'noodles-keeper': road('low', -78.62, -.75, 90), tea: road('high', -79, 1.2, -90), 'tea-keeper': road('high', -79, -.75, 90), bench: road('high', -67.63, 1.2, -90), 'bench-keeper': road('high', -67.63, -.75, 90) },
   stops: { stop: 'Coffin Row' },
+  ways: [
+    end('low', -123.9, Math.PI, 'coffin-north'), end('high', -123.9, Math.PI, 'coffin-north'), end('low', -50.5, -.17, 'coffin-south'), end('high', -50.5, -.17, 'coffin-south'),
+    flight(-100.9, LOWER, -121.9, 'coffin-river'), flight(-99.5, UPPER, -121.9, 'coffin-wall'), flight(-97.75, UPPER, -124, 'coffin-north', Math.PI), flight(-109.1, LOWER, -60.3, 'coffin-river'), flight(-107.8, 158.09, -60.1, 'coffin-wall'),
+  ],
 };

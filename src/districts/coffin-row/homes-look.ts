@@ -86,6 +86,8 @@ export function doorLamps(s: Shape): void {
     s.tube([[x, y + .16, z - .06], [x, y + .2, z + .2], [x, y + .12, z + .24]], .012, IRON, 5); s.tube([[x, y + .12, z + .24], [x, y, z + .24]], .1, IRON, 10); s.box([x - .04, y - .06, z + .2], [x + .04, y + .02, z + .28], plain(WARM, { glow: .9 }), { bevel: .03 });
     s.lamp({ at: [x, y - .25, z + .55], colour: WARM, power, reach: 6, kind: 'lamp' });
   }
+  // and on a peg in the rock on either side, so that whoever comes sees what the homes stand against
+  for (const x of [-2.45, 2.45]) { s.tube([[x, 2.95, .5], [x, 2.98, 1.35]], .014, IRON, 5); s.tube([[x, 2.98, 1.32], [x, 2.78, 1.32]], .006, IRON, 4); s.box([x - .07, 2.55, 1.25], [x + .07, 2.76, 1.39], plain(WARM, { glow: .6 }), { bevel: .03 }); s.lamp({ at: [x, 2.5, 1.75], colour: WARM, power: 17, reach: 6, kind: 'lamp' }); }
 }
 /** the balcony of the second home and the ladder on it */
 export function balcony(s: Shape): void {
