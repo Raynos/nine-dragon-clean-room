@@ -2,6 +2,7 @@
 // is the button itself. It draws an Asking (ask.ts) and decides nothing.
 import type { Asking, Heard } from './ask';
 import './play.css';
+import { noClick } from '../ui/no-click';
 
 const R = 46, ROUND = 2 * Math.PI * R;
 /** what is told under the disc, when the press is more than one tap */
@@ -19,7 +20,7 @@ export function pressPicture(fingers: Fingers): PressPicture {
   const discs = [...el.querySelectorAll<HTMLButtonElement>('.ask-disc')], tell = el.querySelector('p')!, names = ['', ''];
   discs.forEach((d, n) => {
     // (a finger that slides off, or is taken away by the phone, has let go)
-    d.addEventListener('pointerdown', (e) => { e.preventDefault(); d.setPointerCapture(e.pointerId); fingers.down(names[n]); });
+    d.addEventListener('pointerdown', (e) => { e.preventDefault(); d.setPointerCapture(e.pointerId); fingers.down(names[n]); }); noClick(d);
     for (const end of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) d.addEventListener(end, () => fingers.up(names[n]));
   });
   let was: Asking | null = null;

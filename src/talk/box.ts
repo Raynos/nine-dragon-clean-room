@@ -8,6 +8,7 @@ import type { Known } from '../zone/when';
 import { talkBox } from '../game/above-box';
 import type { Voices } from './voice';
 import './talk.css';
+import { noClick } from '../ui/no-click';
 
 export interface Over { skipped: boolean; chosen: Chosen; next: string }
 export interface BoxOptions {
@@ -97,6 +98,7 @@ export class TalkBox {
       b.type = 'button';
       b.append(n, t);
       if (choice.changes) b.append(el('small', '', 'Hold'));
+      noClick(b);
       return b;
     }));
   }
@@ -112,6 +114,7 @@ export class TalkBox {
       const i = replyAt(t);
       if (i >= 0) this.talk.pick(i, seconds(), spot); else this.talk.press(seconds(), spot);
     }, { signal });
+    /* (a tap for the next line, which may be the last. The buttons at the top and the sheet of what was said want their click) */ noClick(this.root, (e) => !this.sheet && !(e.target as HTMLElement).closest('.talk-top'));
     for (const up of ['pointerup', 'pointercancel', 'blur'] as const) addEventListener(up, () => this.talk.release(), { signal });
     this.root.addEventListener('contextmenu', (e) => e.preventDefault(), { signal });
     this.root.addEventListener('wheel', (e) => { if (e.deltaY < -20 && !this.sheet) this.openLog(); }, { signal, passive: true });
