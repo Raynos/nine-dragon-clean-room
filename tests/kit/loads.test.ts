@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { create } from '../../src/hero/hero';
+import { HIM } from '../../src/hero/him';
 import type { LoadPose } from '../../src/hero/anim/loads';
 import { idleState } from '../../src/hero/state';
 
@@ -7,7 +8,7 @@ import { idleState } from '../../src/hero/state';
 const uneven = (y: number[]) => { const top = y.filter((v, i) => i > 2 && i < y.length - 3 && y.slice(i - 3, i + 4).every((o) => o <= v)); return top.length ? Math.max(...top) - Math.min(...top) : 0; };
 /** where the bones are after two seconds at this speed, under this load, and how far the hips and the chest travel */
 function carry(load: LoadPose | null, speed = 0) {
-  const h = create({}, 1, 'npc', { bare: true }), st = { ...idleState(), load, vel: { x: 0, y: 0, z: speed } };
+  const h = create(HIM.params, HIM.seed, 'npc', { bare: true }), st = { ...idleState(), load, vel: { x: 0, y: 0, z: speed } };
   const id = h.rig.id, hips: number[] = [], chest: number[] = [];
   for (let i = 0; i < 180; i++) {
     st.pos = { x: 0, y: 0, z: (i * speed) / 60 };
@@ -44,7 +45,7 @@ describe('a body under a load', () => {
     for (const how of ['back', 'arm', 'arms', 'front', 'corner', 'limp'] as const) for (const speed of [0, 2, 6]) expect(carry({ how, heavy: 1, tired: 1, brace: 1, low: 1 }, speed).all.every(Number.isFinite), how).toBe(true);
   });
   it('is as it was once he has put them down', () => {
-    const h = create({}, 1, 'npc', { bare: true }), st = idleState(), id = h.rig.id;
+    const h = create(HIM.params, HIM.seed, 'npc', { bare: true }), st = idleState(), id = h.rig.id;
     const go = (n: number, load: LoadPose | null) => { for (let i = 0; i < n; i++) h.update(1 / 60, { ...st, load }); return h.anim.S.wp[id.hips].y; };
     const was = go(120, null); go(120, { how: 'front', heavy: 1, tired: 1 });
     expect(Math.abs(go(180, null) - was)).toBeLessThan(0.02);

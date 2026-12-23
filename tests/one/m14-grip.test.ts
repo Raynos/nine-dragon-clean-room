@@ -10,6 +10,7 @@ import { open, type Bout } from '../../src/kit/bout';
 import { block } from '../../src/kit/grey';
 import { M } from '../../src/metrics';
 import { create } from '../../src/hero/hero';
+import { HIM } from '../../src/hero/him';
 import { idleState } from '../../src/hero/state';
 import { bound, GRIP, PALM } from '../../src/one/m14/grip';
 
@@ -23,7 +24,7 @@ it('slips the first time and then every fourth, moves nobody by it, and holds ag
   bare(); await throws(); expect(pulled.at(-1)).toBe(9);
 });
 it('lies over his glove everywhere: no leather comes through between the first turn and the last', () => {
-  const h = create({}, 1, 'hero'), st = idleState(), v = new THREE.Vector3(); for (let i = 0; i < 60; i++) h.update(1 / 60, st); h.group.updateMatrixWorld(true); const inv = h.sockets.gripL.matrixWorld.clone().invert(); let seen = 0, most = -1;
+  const h = create(HIM.params, HIM.seed, 'hero'), st = idleState(), v = new THREE.Vector3(); for (let i = 0; i < 60; i++) h.update(1 / 60, st); h.group.updateMatrixWorld(true); const inv = h.sockets.gripL.matrixWorld.clone().invert(); let seen = 0, most = -1;
   h.group.traverse((o) => { const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh || !['skin', 'gear'].includes(m.name)) return; const { position, skinIndex } = m.geometry.attributes, left = m.skeleton.bones.map((b) => /L\d*$/.test(b.name) && !/leg|foot|toe|thigh|shin/i.test(b.name));
     for (let i = 0; i < position.count; i++) { if (!left[skinIndex.getX(i)]) continue; m.getVertexPosition(i, v); v.applyMatrix4(m.matrixWorld).applyMatrix4(inv); if (v.z < -0.045 || v.z > 0.01 || v.x < PALM.x || v.length() > 0.09) continue; const x = v.x - PALM.x, y = v.y - PALM.y, r = Math.hypot(x, y); let a = Math.atan2(y, x); for (let k = 0; k < 6; k++) { const e = PALM.out(a, v.z); a += Math.atan2(y, x) - Math.atan2(e.y - PALM.y, e.x - PALM.x); } const e = PALM.out(a, v.z); seen++; most = Math.max(most, r - Math.hypot(e.x - PALM.x, e.y - PALM.y)); } });
   expect(seen).toBeGreaterThan(40); expect(most, `m the hand stands out of the cloth, of ${seen} points`).toBeLessThan(0.0005);

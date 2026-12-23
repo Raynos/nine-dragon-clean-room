@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { Texture, Vector3 } from 'three/webgpu';
 import { CUT, cutBrim, isCut, left, mendBrim } from '../../src/hero/brim';
 import { create } from '../../src/hero/hero';
+import { HIM } from '../../src/hero/him';
 
 describe('the slice out of his straw hat', () => {
-  const hero = create({}, 1, 'heroPhone', { face: new Texture() }), part = hero.costume.find((c) => c.part === 'hat')!, mesh = hero.meshes.find((m) => m.name === part.mesh) as unknown as { geometry: { attributes: Record<string, { array: Float32Array; getX(i: number): number; getY(i: number): number; getZ(i: number): number }> } };
+  const hero = create(HIM.params, HIM.seed, 'heroPhone', { face: new Texture() }), part = hero.costume.find((c) => c.part === 'hat')!, mesh = hero.meshes.find((m) => m.name === part.mesh) as unknown as { geometry: { attributes: Record<string, { array: Float32Array; getX(i: number): number; getY(i: number): number; getZ(i: number): number }> } };
   const pos = mesh.geometry.attributes.position, before = pos.array.slice(); hero.group.updateMatrixWorld(true);
   const slice = cutBrim(hero)!, R = hero.brim!.radius * hero.rig.m.hk;
   it('leaves nothing of the brim in the wedge, and all of it elsewhere', () => {

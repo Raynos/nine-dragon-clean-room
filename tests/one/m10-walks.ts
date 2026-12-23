@@ -6,7 +6,7 @@ import type { Vec } from '../../src/core/hook';
 import type { Action } from '../../src/core/input';
 import type { Physics } from '../../src/core/physics';
 import { create } from '../../src/hero/hero';
-import { COURIER_OUTFIT } from '../../src/hero/garments';
+import { HIM } from '../../src/hero/him';
 import { M } from '../../src/metrics';
 import { Catches, type CatchGeo } from '../../src/move/catches';
 import { Run } from '../../src/one/run';
@@ -21,7 +21,7 @@ export interface Now { id: string; g: Bare; p: Playing; t: number; tries: number
 /** the place as the page makes it: with its rungs and water too */
 function whole(m: Mission, id: string, level: number): Promise<Bare> {
   const is = m.places[id]; if (!is || !('build' in is)) throw new Error(id); let catches: CatchGeo | undefined, things: readonly unknown[] = [];
-  return open({ ...m, places: { ...m.places, [id]: { ...is, build: async (d) => { const p = await is.build(d); catches = (p.ground as { catches?: CatchGeo }).catches; things = p.things ?? []; return p; } } }, async opened(g) { g.scene.add(...(things as never[])); /* his own body, for what is worn on it and held in its hand */ (g as { him: unknown }).him = create({}, 1, 'npc', { outfit: COURIER_OUTFIT }); if (catches) Object.assign(g.hero, { catches: new Catches((g as unknown as { fight: { place: { phys: Physics } } }).fight.place.phys, catches) }); await m.opened?.(g); } }, id, level);
+  return open({ ...m, places: { ...m.places, [id]: { ...is, build: async (d) => { const p = await is.build(d); catches = (p.ground as { catches?: CatchGeo }).catches; things = p.things ?? []; return p; } } }, async opened(g) { g.scene.add(...(things as never[])); /* his own body, for what is worn on it and held in its hand */ (g as { him: unknown }).him = create(HIM.params, HIM.seed, 'npc', { outfit: HIM.outfit }); if (catches) Object.assign(g.hero, { catches: new Catches((g as unknown as { fight: { place: { phys: Physics } } }).fight.place.phys, catches) }); await m.opened?.(g); } }, id, level);
 }
 /** he goes there by the ways feet can go */
 export function walks(n: Now, to: Vec, near = 0.15): void {

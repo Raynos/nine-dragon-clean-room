@@ -1,6 +1,7 @@
 // Ren Tao as he is drawn: what the mover did, told to the animated body (src/hero). Cost: about 1.1 ms a frame (measured in the page while others worked).
 import { Vector3 } from 'three/webgpu';
 import { create, type Hero } from '../hero/hero';
+import { HIM } from '../hero/him';
 import type { HeroState } from '../hero/state';
 import type { Climber } from '../move/climber';
 import type { Vec } from '../core/hook';
@@ -8,7 +9,7 @@ import type { Vec } from '../core/hook';
 export class Body {
   readonly hero: Hero;
   private zipT = 0;
-  constructor(phone: boolean) { this.hero = create({}, 1, phone ? 'heroPhone' : 'hero'); }
+  constructor(phone: boolean) { this.hero = create(HIM.params, HIM.seed, phone ? 'heroPhone' : 'hero'); }
   get group(): Hero['group'] { return this.hero.group; }
   private readonly at = new Vector3();
   /** where his rope starts */

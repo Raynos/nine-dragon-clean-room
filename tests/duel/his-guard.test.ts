@@ -3,10 +3,11 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { HIS_GUARD, learn } from '../../src/duel/clips';
 import { create } from '../../src/hero/hero';
+import { HIM } from '../../src/hero/him';
 import type { HeroState } from '../../src/hero/state';
 
 it.each([['standing', 0, 0], ['stepping back', 0, -1.6], ['stepping round', 1.6, 0]] as const)('his point is on her (%s)', (_how, side, on) => {
-  learn(); const him = create({}, 1), pos = { x: 0, y: 0, z: 0 }, st: HeroState = { pos, facing: 0, vel: { x: side, y: 0, z: on }, grounded: true, mode: 'move', armed: true };
+  learn(); const him = create(HIM.params, HIM.seed), pos = { x: 0, y: 0, z: 0 }, st: HeroState = { pos, facing: 0, vel: { x: side, y: 0, z: on }, grounded: true, mode: 'move', armed: true };
   const go = () => { for (let i = 0; i < 90; i++) { pos.x += side / 60; pos.z += on / 60; him.update(1 / 60, st); } }, point = () => {
     const g = him.sockets.gripR; g.updateWorldMatrix(true, false); const a = new Vector3().setFromMatrixPosition(g.matrixWorld), d = new Vector3(0, 1, 0).applyQuaternion(g.getWorldQuaternion(new Quaternion()));
     return { aside: Math.abs(Math.atan2(d.x, d.z) * 57.3), high: a.y + d.y * 0.825, ahead: a.z + d.z * 0.825 - pos.z };

@@ -16,6 +16,7 @@ import { Place } from '../core/place';
 import { clamp, damp, lerp } from '../core/rng';
 import { press } from '../core/sheet';
 import { create, type Hero } from '../hero/hero';
+import { HIM } from '../hero/him';
 import { M } from '../metrics';
 import { TickClock } from '../render/frames';
 import { apart } from '../life/shelf';
@@ -92,7 +93,7 @@ class ClimbPage {
   }
   async start(): Promise<void> {
     await this.renderer.init();
-    this.body = create({}, 1, phone ? 'heroPhone' : 'hero');
+    this.body = create(HIM.params, HIM.seed, phone ? 'heroPhone' : 'hero');
     this.grey.scene.add(this.body.group);
     this.frame(M.tick);
     await this.renderer.compileAsync(this.grey.scene, this.camera);

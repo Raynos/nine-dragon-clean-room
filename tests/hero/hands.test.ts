@@ -3,13 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { buildHand, buildLimb, makeBody } from '../../src/hero/body';
 import { Geo } from '../../src/hero/geo';
 import { create } from '../../src/hero/hero';
+import { HIM } from '../../src/hero/him';
 import { idleState } from '../../src/hero/state';
 import { resolveParams, TIERS } from '../../src/hero/params';
 import { buildRig, fingerRest, HAND } from '../../src/hero/skeleton';
 
 describe('hand anatomy', () => {
   for (const tier of ['heroPhone', 'npc'] as const) it(`${tier} pinches the edge of the ticket between thumb and index`, () => {
-    const actor = create({}, 1, tier), st = idleState(), rig = actor.rig;
+    const actor = create(HIM.params, HIM.seed, tier), st = idleState(), rig = actor.rig;
     const edge = new Vector3(-.13, .88, .42);
     st.mode = 'sit';
     st.contact = { weight: 1, right: { x: edge.x, y: edge.y, z: edge.z, pinch: true,

@@ -72,7 +72,7 @@ export class Loads {
     if (foot && this.how === 'limp') {
       // a sound leg lifts him as he goes over it; the bad one does not: he stays down on it and is off it again, his trunk goes with it and comes back; when he stands his weight is on the other
       const bad = Math.max(0, -Math.sin(th + 0.15)) ** 1.5, good = Math.max(0, step), rest = 1 - amp;
-      p.hips.y -= (0.012 * rest + (0.115 * bad - 0.012 * good) * amp) * k * s;
+      p.hips.y -= (0.012 * rest + (0.122 * bad - 0.012 * good) * amp) * k * s;
       p.hips.x += (0.045 * rest + (0.03 * good - 0.012 * bad) * amp) * k * s;
       p.hipsRot.z += (0.05 * rest + 0.06 * bad * amp) * k; p.spine.z += (0.09 * bad * amp - 0.05 * rest) * k; p.chest.z += (0.08 * bad * amp - 0.03 * rest) * k; p.head.z -= 0.09 * bad * amp * k;
       p.spine.x += (0.07 + 0.07 * bad * amp) * k; p.chest.x += 0.06 * k; p.neck.x -= 0.05 * k; p.head.x -= 0.04 * k;

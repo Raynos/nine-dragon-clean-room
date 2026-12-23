@@ -14,7 +14,7 @@ const slips = new Slips(), RED = [0.36, 0.03, 0.018] as const, BLOOD = [0.085, 0
 
 /** How far his gloved left hand reaches from the middle of the wraps, at that angle and so far along it: measured on his body. In the frame of the held handle: +y out of the fist at the
  *  thumb, +z the knuckles, +x the back of the hand. It is thicker on the little finger's side, and narrower there at the knuckles */
-export const PALM = { x: 0.029, y: -0.012, out: (a: number, z: number): THREE.Vector3 => { const c = Math.cos(a), s = Math.sin(a), k = 1 - 0.16 * Math.max(0, -s) * Math.min(1, Math.max(0, (z + 0.024) / 0.036)); return new THREE.Vector3(PALM.x + k * c * (c < 0 ? 0.027 : 0.034 - 0.003 * s), PALM.y + k * s * (s > 0 ? 0.05 : 0.052), z); } } as const;
+export const PALM = { x: 0.029, y: -0.012, out: (a: number, z: number): THREE.Vector3 => { const c = Math.cos(a), s = Math.sin(a), k = 1 - 0.16 * Math.max(0, -s) * Math.min(1, Math.max(0, (z + 0.024) / 0.036)); return new THREE.Vector3(PALM.x + k * c * (c < 0 ? 0.029 : 0.036 - 0.003 * s), PALM.y + k * s * (s > 0 ? 0.052 : 0.054), z); } } as const;
 const TURNS = 3, LONG = 0.085;
 /** a band of cloth: `to` tells for each step along it where its middle is, how wide and which way it lies, and how bloody it is */
 function band(many: number, to: (t: number) => { p: THREE.Vector3; side: THREE.Vector3; out: THREE.Vector3; blood: number }): THREE.BufferGeometry {
