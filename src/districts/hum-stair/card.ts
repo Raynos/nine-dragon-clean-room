@@ -13,5 +13,5 @@ export const card: Card = {
   covers: [{ min: { x: 79, y: 249.1, z: -118 }, max: { x: 106, y: 250.15, z: -76 } }, ...stair],
   ways: [{ at: { x: 103.35, y: Y, z: -82.2 }, facing: Math.PI - 1.7325, wide: 8.4, high: 4, over: 4, to: 'station-road-north' }, { at: { x: HUM.out - .1, y: HUM.y, z: (HUM.z0 + HUM.z1) / 2 }, facing: Math.PI / 2, wide: 1.4, high: 2.6, over: 4, to: 'hum-street' }, { at: { x: DOWN[0], y: DOWN[1], z: DOWN[2] }, facing: Math.PI / 2, wide: 2.8, high: 3, to: 'hum-stair-below' }],
   spots: { /** where he gets up after he was beaten */ rise: spot(88.6, Y, -100, 0), view: spot(vx, Y, vz, -130), head: spot(82, 250.05, -105.4, -90), middle: spot(69.3, 230.65, -101, -90), foot: spot(69, LOW, -106, 180) },
-  stops: {},
+  open: true, stops: {},
 };
