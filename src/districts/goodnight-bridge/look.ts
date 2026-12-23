@@ -7,6 +7,7 @@ import type { Asked, Looks } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
 import { blown } from './blown';
 import { card } from './card';
+import { curtains } from './covered';
 import { furniture } from './furniture';
 import { hands } from './hands';
 import { PLAN } from './plan';
@@ -22,5 +23,5 @@ async function giant(): Promise<THREE.Object3D[]> {
 }
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const { prints, ...drawn } = await shapesOf(card.id, { phone }), [screen, put] = await Promise.all([giant(), hands()]), set = furniture();
-  return { ...drawn, look: { ...drawn.look, movers: [...blown(), ...set.movers] }, ground: { ...drawn.ground, solids: drawn.ground?.solids ?? [], softs: softsOf() }, things: [...streetThings(PLAN, prints), ...screen, ...put], zone, draw: (dt) => set.draw(dt), begin: (game) => set.begin(game) };
+  return { ...drawn, look: { ...drawn.look, movers: [...blown(), ...curtains(), ...set.movers] }, ground: { ...drawn.ground, solids: drawn.ground?.solids ?? [], softs: softsOf() }, things: [...streetThings(PLAN, prints), ...screen, ...put], zone, draw: (dt) => set.draw(dt), begin: (game) => set.begin(game) };
 }

@@ -7,7 +7,7 @@ import { hooks } from '../../src/districts/goodnight-bridge/hooks';
 import { people } from '../../src/districts/goodnight-bridge/people';
 import { PLAN } from '../../src/districts/goodnight-bridge/plan';
 import { byHand, softsOf, solidsOf } from '../../src/districts/goodnight-bridge/shapes';
-import { BAYS, DECK, GATE, HATCHES, HOMES, MID, NET, NETS, STAIR, STALL, STUDIO, TO, WARDS } from '../../src/districts/goodnight-bridge/where';
+import { BAYS, COVERED, DECK, GATE, HATCHES, HOMES, MID, NET, NETS, STAIR, STALL, STUDIO, TO, WARDS } from '../../src/districts/goodnight-bridge/where';
 import { zone } from '../../src/districts/goodnight-bridge/zone';
 import { streetLook } from '../../src/look/street/look';
 import { faults } from '../../src/look/street/plan';
@@ -36,6 +36,9 @@ test('the way through is free, 1.4 m to each side: down the middle, and past the
   for (const side of [-1, 1]) for (let x = -33; x <= 33; x += .2) expect(clear(x, DECK, MID + side * 9.05), `walk ${side}, ${x.toFixed(1)}`).toBeGreaterThan(.38);
 });
 test('the studio is shut: the foot of its stair is boarded, and whoever jumps up to the porch meets a wall over its whole width', () => { for (let x = -40.4; x < -35.1; x += .3) for (let z = -64.4; z < -61.2; z += .3) expect(clear(x, DECK, z), `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(0); for (let q = -8.4; q < 8.4; q += .4) for (const y of [345.3, 349, 355]) expect(clear(STUDIO.x0 + .1, y, MID + q)).toBe(0); });
+test('the covered way is free from the walk to the White Wards, and nothing hangs lower than a head in it', () => {
+  for (let z = -108.5; z < -71; z += .3) expect(clear(WARDS.x, DECK, z), z.toFixed(1)).toBeGreaterThan(1.2); const [way] = card.ways!.filter((w) => w.to === 'white-wards'); expect(way!.at.z).toBeCloseTo(-109); expect(COVERED.high).toBeGreaterThan(3);
+});
 test('nobody is put into something solid at a named place', () => { for (const [name, { at }] of Object.entries(card.spots)) expect(clear(at.x, at.y, at.z), name).toBeGreaterThan(.4); });
 test('no art piece stands inside a house or a stall', () => { for (const [name, x, q, , up = 0] of HANDS) expect(Math.min(...CITY.map((b) => gap(b, x, DECK + up + .05, MID + q))), `${name} at ${x}, ${q}`).toBeGreaterThan(.1); });
 test('the people have room where they stand and on their way', () => {

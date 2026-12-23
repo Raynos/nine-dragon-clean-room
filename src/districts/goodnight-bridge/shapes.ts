@@ -5,6 +5,7 @@ import type { Block } from '../../look/kit/block';
 import { streetShapes } from '../../look/street/look';
 import type { Shapes } from '../../zone/city/shapes';
 import type { Soft } from '../../move/catches';
+import { coveredWay } from './covered';
 import { bars, deckStops, netFloors, nets, plates, railings } from './deck';
 import { balsa, oak } from './furniture';
 import { poles } from './blown';
@@ -15,7 +16,7 @@ import { stairFoot, stairStops } from './stair';
 import { studio, studioStops } from './studio';
 
 interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw?: number }
-export function byHand(b: Block): void { bars(b.walls); railings(b); nets(b.walls); poles(b.walls); gateHouse(b); homesAround(b); stairFoot(b); studio(b); }
+export function byHand(b: Block): void { bars(b.walls); railings(b); nets(b.walls); poles(b.walls); gateHouse(b); homesAround(b); stairFoot(b); studio(b); coveredWay(b); }
 /** what gives way: the nets, and furniture of balsa */
 export const softsOf = (): Soft[] => [...netFloors().map((b, i): Soft => ({ ...b, id: `goodnight-bridge net ${i}`, kind: 'net' })), ...balsa()];
 /** what of ours one bumps into, stands on or hides behind */

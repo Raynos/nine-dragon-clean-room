@@ -20,10 +20,12 @@ export const WINDOW: readonly number[] = [-8.4, -2.8];
 export const BAYS = FRAMES.slice(1).map((x) => Math.round((x - 2.8) * 10) / 10).flatMap((x) => ([1, -1] as const).filter((side) => side < 0 || !WINDOW.includes(x)).map((side) => ({ x, side })));
 /** the covered way to the White Wards leaves the walk behind the stalls */
 export const WARDS = { x: -3.9, half: 2.12, q: -10.6 } as const;
+/** inside its walls, from the White Wards' first metre to the deck, and how high it is */
+export const COVERED = { x0: -6.05, x1: -1.76, z0: -108, z1: -71.05, high: 3.34 } as const;
 /** the studio over the hall, and the round office on it */
 export const STUDIO = { x0: -30.6, x1: 33, half: 8.5, from: 345.28, to: 357, roof: 357.3, office: { x: 0, r: 9.8, top: 378 } } as const;
 /** Shing's giant screen on the side of the square, below the deck: the middle of its picture, and its size */
-export const SCREEN = { x: 36, y: 321.7, z: -50.35, wide: 38, tall: 23.4 } as const;
+export const SCREEN = { x: 36, y: 321.7, z: -49.55, wide: 38, tall: 23.4 } as const;
 /** where a railing stands: on which side, from x to x. Everywhere on this piece where no house reaches the edge */
 export interface Rail { side: 1 | -1; x0: number; x1: number }
 const EDGE = 9.82;
