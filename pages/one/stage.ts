@@ -18,6 +18,7 @@ import { dirtPictures, scanMaterial } from '../../src/look/scans/material';
 import { SCANS, Scans } from '../../src/look/scans/scans';
 import { Workshop } from '../../src/look/workshop';
 import type { OneLight, PlaceParts } from './types';
+import { thinShadows } from '../../src/render/thin-shadows';
 
 export interface Scenery { /** he is back in it (kept.ts) */ wakes?(): void; /** before its first picture, again and again: the light of its lamps is worked out for somebody who stands there */ lights?(at: { x: number; y: number; z: number }): void; /** the flash of steel on steel (src/yard/contact.ts), there from the start: a lamp that comes in with him would have every shader of the place written again */ flash?: THREE.PointLight; /** whoever is in it now belongs to it. And he leaves, and it stays for his next visit (kept.ts): everything stands as it did when that was said, and nobody who came later is in it */ settles?(/** and these don't: he himself, and what goes with him */ but?: readonly THREE.Object3D[]): void; rests?(): void; /** bodies that wait here for the next visit */ bodies?: unknown[]; /** the shaders of something that is not in the picture yet, made between the pictures and not in one: it stands there at once when it is wanted. Give it its cold edge first */ makes(o: THREE.Object3D): Promise<void>; /** the shaders of the whole place, while another one is being played: what is there by the time he comes, he does not wait for (ahead.ts) */ prepares?(): Promise<void>; anew(): void; scene: THREE.Scene; light: OneLight; readonly ready: boolean; draw(dt: number): void; stop(): void }
 
@@ -30,7 +31,7 @@ export class Screen {
   }
   static async open(canvas: HTMLCanvasElement, ask: URLSearchParams): Promise<Screen> {
     const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
-    renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; await renderer.init(); const shaders = inBackground(renderer);
+    renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; thinShadows(); await renderer.init(); const shaders = inBackground(renderer);
     const [scans, dirt, rooms] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id)), dirtPictures(), roomPictures()]);
     return new Screen(renderer, ask, shaders, { scans, dirt, rooms });
   }
