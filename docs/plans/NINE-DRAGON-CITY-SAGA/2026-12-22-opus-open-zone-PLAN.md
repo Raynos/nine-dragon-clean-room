@@ -211,7 +211,7 @@ Boss names are the locked story's. Art names in the
 | D21  | The New Tower (Mak)                 | 16–18  | D1, D4    | Open   |
 | D22  | Goodnight Bridge (Tsui)             | 19–20  | D8–D10    | Open   |
 | D23  | Engine Row (Fung)                   | 19–20  | D8–D10    | Open   |
-| D24  | Station Road (Tsang)                | 1–3    | O4        | Built  |
+| D24  | Station Road (Tsang)                | 1–3    | O4        | Done   |
 
 The needs keep the waves apart. A helper with free hands may prepare the next wave: its
 card, its art and its places on the city's own floors.
