@@ -15,8 +15,9 @@ export const STORE = { west: -121.6, east: -116.55, north: -66.6, south: -57.4, 
 
 /** the zero of the guard's round (src/side/games/guard.ts): its x runs to the east, its z to the south */
 export const ZERO: V2 = [-130, -61.5];
-/** What stands about, in the round's own metres: x, z, half its width, half its depth, how high. The two at the wall are a stair, for whoever knows it */
-export const BLOCKS = [[0, -.4, 1.7, 1.1, 1.9], [2.6, -7, .75, .7, 1], [4.1, -7, .75, .7, 2], [6, 1.7, .5, .9, 1.15], [2.5, 7.7, 1, .7, 1.25], [-6.85, .6, .55, 1.15, 1.3]] as const;
+/** What stands about, in the round's own metres: x, z, half its width, half its depth, how high. The two at the wall are a stair, for whoever knows it.
+ *  The big stack stands west of the middle: between the gate and the wall nothing may stand higher than his hip, or it hides him from the lens while he does up the lace */
+export const BLOCKS = [[-2.35, .3, 1.7, 1.1, 1.9], [2.6, -7, .75, .7, 1], [4.1, -7, .75, .7, 2], [6, 1.7, .5, .9, 1.15], [2.5, 7.7, 1, .7, 1.25], [-6.85, .6, .55, 1.15, 1.3]] as const;
 /** the round, left to right, beginning before the gate */
 export const ROUND = [[.2, 5.2], [4.6, 4.6], [4.6, -4.4], [-.4, -4.9], [-4.8, -4.4], [-4.9, 4.2], [.2, 5.2]] as const;
 /** the gap in the spikes of the north wall, over the lower crate */ export const SPIKELESS = [-129.7, -125.1] as const;
