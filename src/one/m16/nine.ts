@@ -36,8 +36,8 @@ class Windows {
 export const windows = once((game: Game) => new Windows(game));
 
 /** Her way over the roofs: from her tile down to the deck, out on the footbridge, and as far as its middle */
-const MID = V((BRIDGE.from.x + BRIDGE.to.x) / 2, (BRIDGE.from.y + BRIDGE.to.y) / 2, (BRIDGE.from.z + BRIDGE.to.z) / 2);
-export const KNOCKS: readonly Vec[] = [HERS, V(180.6, WALK, -179.3), V(180.6, DECK, -175.5), V(184.2, DECK, -170.4), BRIDGE.from, MID];
+const MID = Math.floor(BRIDGE.length / 2);
+export const KNOCKS: readonly Vec[] = [HERS, V(180.6, WALK, -179.3), V(180.6, DECK, -175.5), V(184.6, DECK, -170.6), ...BRIDGE.slice(0, MID + 1)];
 /** where she is, so many metres along it */
 export function onWay(m: number, way: readonly Vec[] = KNOCKS): Vec & { facing: number; over: boolean } { let left = Math.max(0, m); for (let i = 0; i + 1 < way.length; i++) { const a = way[i]!, b = way[i + 1]!, l = flat(a, b); if (left <= l || i + 2 === way.length) { const k = Math.min(1, left / l); return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k, facing: Math.atan2(b.x - a.x, b.z - a.z), over: i + 2 === way.length && left >= l }; } left -= l; } return { ...way[0]!, facing: 0, over: true }; }
 const LONG = KNOCKS.slice(1).reduce((n, p, i) => n + flat(p, KNOCKS[i]!), 0);
@@ -78,8 +78,8 @@ export const goes: Beat = ({ game, fresh }) => {
   return {
     get hands() { return t >= 0 && t < 1 ? 'none' as const : 'walk' as const; }, get to() { return t < 0 ? down : null; }, get black() { return t >= 0 && t < 0.7 ? true as const : undefined; }, skip() { t = 99; },
     use: () => (t < 0 && flat(hero.pos, down) < 1.8 && hero.pos.y < WALK - 1 ? { at: V(down.x - 0.8, down.y + 1.1, down.z), word: 'Climb down', press() { t = 0; } } : null),
-    tick(dt) { if (t < 0) return 'on'; const was = t; t += dt; if (was < 0.35 && t >= 0.35) { game.put('back'); Object.assign(her.pos, BRIDGE.from); her.facing = Math.atan2(BRIDGE.to.x - BRIDGE.from.x, BRIDGE.to.z - BRIDGE.from.z); her.looks = null; } return t > 7.5 ? 'done' : 'on'; },
-    lens() { if (t < 0.35) return null; const e = ease((t - 0.7) / 6); return shot(V(BACK.x + 1.5 + 2 * e, BACK.y + 1.7, BACK.z - 1), V(BRIDGE.from.x, BRIDGE.from.y + 1.1, BRIDGE.from.z), 30 - 12 * e, game.camera.aspect); },
+    tick(dt) { if (t < 0) return 'on'; const was = t; t += dt; if (was < 0.35 && t >= 0.35) { game.put('back'); Object.assign(her.pos, BRIDGE[0]!); her.facing = Math.atan2(BRIDGE[1]!.x - BRIDGE[0]!.x, BRIDGE[1]!.z - BRIDGE[0]!.z); her.looks = null; } return t > 7.5 ? 'done' : 'on'; },
+    lens() { if (t < 0.35) return null; const e = ease((t - 0.7) / 6); return shot(V(BACK.x + 1.5 + 2 * e, BACK.y + 1.7, BACK.z - 1), V(BRIDGE[0]!.x, BRIDGE[0]!.y + 1.1, BRIDGE[0]!.z), 30 - 12 * e, game.camera.aspect); },
     stop() { her.stop(); },
   } as Playing;
 };

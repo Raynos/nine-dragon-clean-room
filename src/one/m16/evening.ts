@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import type { Beat, Game, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { ridge as middle, WALK } from '../../districts/kite-roofs/ridge';
+import { ridgeLamps } from '../../districts/kite-roofs/ridge-lights';
 import { SIU_BODY, siuThings } from '../../foes/bosses/siu-body';
 import type { Foe } from '../../foes/foe';
 import { send } from '../../foes/kinds';
@@ -41,7 +42,7 @@ export const boy = once((game: Game) => { const s = new Standing(game.scene, SIU
 const hired = once((game: Game) => { const s = new Standing(game.scene, CREW[2]!, { ...KEEPS[0]!, facing: 0 }); s.hide(true); game.extras.add(s); return s; });
 
 /** One stage, and it runs. At the last post both his hooks are crossed, and only what comes from above gets through */
-export const siu: Beat = ({ game, fresh, tries }) => {
+export const siu: Beat = ({ game, fresh, tries }) => { ridgeLamps(true);
   const { fight, scene, hero } = game, he = boy(game), other = hired(game); if (fresh || tries || hero.pos.z > -224) game.put('ridge'); he.hide(true); other.hide(true);
   const was = fight.moves, kite = new KiteLine(); fight.moves = new Moves(fight, { does: (id) => KNOWS.includes(id) }); scene.add(kite.group); let said = 0, t = 0, over = -1, shows = -1, after = 9, hint = 0; const says: (() => void)[] = [];
   const { foe, siu: him } = siuIn(fight, fight.fighter.level, V(middle(-224), WALK, -217.6), Math.PI, { posts: KEEPS, high: PERCH.y - WALK, across, tries, on(e) {
@@ -69,16 +70,17 @@ export const siu: Beat = ({ game, fresh, tries }) => {
 
 /** Flat on his back. He whistles, and all along the ridge the lamps go out, and stay out */
 export const lamps: Beat = ({ game, fresh }) => {
+  ridgeLamps(true);
   const he = boy(game), at = KEEPS[0]!; if (fresh || flat(game.hero.pos, at) > 5) game.put({ at: V(at.x + 0.2, at.y + 0.05, at.z - 1.9), facing: 0 }); he.hide(false); Object.assign(he.pos, at); he.put(at.x, at.z, 0); he.st.mode = 'down'; he.st.down = { t: 5 } as never; let out = -1;
   const p = talk16(game, 'siu', he, 'siu', { eyes: 0.35, line(now) { if (now === 'hers' && out < 0) dark(); }, lens: (l) => (l === 'hers' || (out >= 0 && out < 2.4) ? shot(V(at.x + 1.4, at.y + 1.5, at.z - 2.4), V(180, WALK, -181), 52) : null) });
-  const dark = (): void => { out = 0; game.sound('clapping', he.pos); game.light.blackout(); };
+  const dark = (): void => { out = 0; game.sound('clapping', he.pos); ridgeLamps(false); game.light.blackout(); };
   return { ...p, tick(dt) { if (out >= 0) out += dt; const r = p.tick(dt); if (r === 'done' && out < 0) dark(); return r; }, stop() { p.stop(); } };
 };
 
 /** s that the ride takes, and how far under the line he hangs (m) */ export const RIDE = { secs: 30, hangs: 2.05 } as const;
 /** The lift is there and empty, its wire drawn in, and they are coming up the tiles behind him. One cable leaves here, and stops at one bare cliff */
 export const cable: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('end'); const { fight, hero } = game, he = boy(game), men: Foe[] = []; he.hide(false); Object.assign(he.pos, KEEPS[0]!); he.put(KEEPS[0]!.x, KEEPS[0]!.z, 0); he.st.mode = 'down'; he.st.down = { t: 5 } as never; if (!fresh) game.light.blackout(); let seen = false, on = -1, sent = 0;
+  if (fresh) game.put('end'); const { fight, hero } = game, he = boy(game), men: Foe[] = []; he.hide(false); Object.assign(he.pos, KEEPS[0]!); he.put(KEEPS[0]!.x, KEEPS[0]!.z, 0); he.st.mode = 'down'; he.st.down = { t: 5 } as never; ridgeLamps(false); if (fresh) game.light.blackout(); let seen = false, on = -1, sent = 0;
   const at = (k: number): Vec => onCable(Math.min(1, Math.max(0, k))), far = (): number => { const k = Math.max(0, on) / RIDE.secs; return Math.min(1, k * k * (1.6 - 0.6 * k)); };
   return {
     get hands() { return on < 0 ? 'all' as const : 'none' as const; }, get to() { return on >= 0 ? null : seen ? HOOKS : V(LIFT.x + 0.2, LIFT.y, LIFT.z - 1.8); }, skip() { on = RIDE.secs; },
