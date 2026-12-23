@@ -76,7 +76,7 @@ export function buildRig(p: BodyParams, sole = 0, fullFingers = true): Rig {
   const young = ss(19, 11, p.age), aged = ss(60, 82, p.age);
   const sw = (p.shoulders ?? 1) * H * (0.106 + 0.008 * Math.min(0.6, p.muscle) + 0.003 * Math.max(0, p.muscle - 0.6) - 0.009 * p.sex + 0.007 * p.build - 0.008 * young - 0.005 * aged);
   const hw = H * (0.05 + 0.004 * p.sex);
-  const upper = 0.186 * H, fore = 0.146 * H, hand = 0.108 * H;
+  const upper = 0.186 * H, fore = 0.146 * H, hand = 0.108 * H * (p.hands ?? 1);
   const m: Measures = { H, sole, hk, hand, ankleY, kneeY, hipY, hipsY, shY, neckY, headY, sw, hw, upper, fore,
     thigh: hipY - kneeY, shin: kneeY - ankleY, foot: 0.152 * H };
 
