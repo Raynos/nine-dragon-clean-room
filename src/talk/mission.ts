@@ -13,6 +13,7 @@
 //   words.told(text)                   it has stood on black already: it is not said again
 //   words.close()                       the part he is in is broken off: nothing stays on the screen
 //   words.tick(dt, { fight, busy, far, passer })        once a frame
+import { fits } from './fit';
 import { TalkBox, type Over } from './box';
 import { LINES, portrait, TALKS } from './book';
 import { Captions } from './caption';
@@ -186,7 +187,7 @@ export class Words {
     this.mark(this.people!.id, line.id);
     const han = document.createElement('span'), p = document.createElement('p');
     han.lang = 'zh-Hant'; han.className = 'caption-han'; han.textContent = line.han ?? ''; p.textContent = line.text;
-    this.passer.classList.toggle('spoken-han', !!line.han); this.passer.replaceChildren(han, p);
+    this.passer.classList.toggle('spoken-han', !!line.han); this.passer.replaceChildren(han, p); fits(this.passer, line.text, !!line.han);
   }
   /** Broken off, by a new try or by going to another part: every word and voice is gone at once, and `over` is not told. What he had not heard to its end is said again when its scene is entered anew */
   close(): void {

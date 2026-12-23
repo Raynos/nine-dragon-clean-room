@@ -6,6 +6,7 @@ import type { Scene } from './lines';
 import type { Log } from './log';
 import { Moving, type Around } from './moving';
 import type { Voices } from './voice';
+import { fits } from './fit';
 import './caption.css';
 
 export interface CaptionOptions { log: Log; voices?: Voices | null; known?: Known; /** what he has heard of it before */ heard?: Iterable<string>; home?: HTMLElement }
@@ -32,6 +33,7 @@ export class Captions {
         this.root.classList.toggle('his', !!who?.hero);
         this.root.classList.toggle('shout', how === 'shout');
         this.root.classList.toggle('spoken-han', !!said.han);
+        fits(this.root, this.words.textContent, !!said.han);
         this.root.classList.add('on');
         // (a line that is begun again is in the log already)
         if (logged !== said.voice && o.log.lines.at(-1)?.voice !== said.voice) o.log.add(said);

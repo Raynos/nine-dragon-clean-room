@@ -6,7 +6,7 @@ import type { Foe } from '../../foes/foe';
 import { h, put, say } from './dom';
 import type { Seen } from './hud';
 import { teaches, type Learned } from './answers';
-import { answer, comesIn, endless, fights, known, named, pressNow, threat } from './target';
+import { answer, breathless, comesIn, endless, fights, holdsOnce, known, named, pressNow, threat } from './target';
 
 /** so many names at most, no further than this (m), and one who has not seen him only from near by */
 const NAMES = 10, FULL = 3, FAR = 32, ASLEEP = 16;
@@ -23,8 +23,11 @@ const SIGNS = 5;
 interface Number { el: HTMLElement; at: Vec; t: number; dx: number; up: number }
 
 export class Over {
+  /** the signs that say what to press: nothing of the screen lies over them */ readonly front = h('div', 'mmo-front');
+  /** `holds`: is the key for the blade down? */
+  constructor(private readonly holds: () => boolean = () => false) {}
   readonly root = h('div', 'mmo-over'); private readonly plates: Plate[] = []; private readonly free: HTMLElement[] = []; private readonly numbers: Number[] = []; private readonly v = new Vector3(); private side = 1; private readonly pointers: Pointer[] = []; private readonly signs: Sign[] = [];
-  clear(): void { for (const p of this.plates) { p.foe = null; p.el.hidden = true; } for (const p of [...this.pointers, ...this.signs]) p.el.hidden = true; this.lights(''); for (const n of this.numbers.splice(0)) this.gone(n); }
+  clear(): void { for (const p of this.plates) { p.foe = null; p.el.hidden = true; } for (const p of [...this.pointers, ...this.signs]) p.el.hidden = true; this.lights(''); this.winded = false; this.used = false; for (const n of this.numbers.splice(0)) this.gone(n); }
   private gone(n: Number): void { n.el.remove(); this.free.push(n.el); }
 
   number(at: Vec, text: string, cls: string): void {
@@ -32,6 +35,7 @@ export class Over {
     this.root.append(el); this.numbers.push({ el, at: { ...at }, t: 0, dx: this.side * (10 + Math.random() * 22), up: 46 + Math.random() * 16 });
   }
   hears(e: FightEvent, g: Seen): void {
+    if (e.type === 'parry' && holdsOnce(g.fight) && this.holds()) this.used = true;
     const over = (f: Foe): Vec => ({ x: f.pos.x, y: f.pos.y + f.kind.height * 0.85, z: f.pos.z });
     if (e.type === 'hit') { const { hit } = e; if (hit.blocked && hit.amount <= 0) this.number(over(hit.foe), 'Blocked', 'word'); else if (hit.amount > 0) this.number({ x: hit.at.x, y: Math.max(hit.at.y, hit.foe.pos.y + 1), z: hit.at.z }, String(Math.round(hit.amount)), hit.crit || hit.behind ? 'crit' : hit.heavy ? 'heavy' : hit.blocked ? 'weak' : ''); }
     else if (e.type === 'hurt' || e.type === 'scathed') { if (e.amount > 0) this.number({ x: g.hero.pos.x, y: g.hero.pos.y + 1.5, z: g.hero.pos.z }, `-${Math.round(e.amount)}`, 'mine'); }
@@ -60,27 +64,28 @@ export class Over {
     this.pointers.forEach((p, i) => { const s = all[i]; p.el.hidden = !s; if (!s) return; const cls = `mmo-pointer ${s.cls}`; if (p.el.className !== cls) p.el.className = cls; p.el.style.transform = `translate(-50%, -50%) translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`; put(p.way, 'transform', `rotate(${s.turn.toFixed(2)}rad)`); say(p.far, s.text); });
   }
 
+  /** he is asked to hold his blade up, and has no breath for it: the frame's breath flashes (hud.ts) */ winded = false; /** this hold has stopped its one blow, and he still has the key down */ private used = false;
   private lit = '';
   private lights(thumb: string): void { if (thumb === this.lit) return; this.lit = thumb; if (thumb) document.body.dataset.asks = thumb; else delete document.body.dataset.asks; }
   private warns(g: Seen, men: readonly Foe[], learned: Learned | null, key: (does: 'parry' | 'dodge' | 'jump') => string): void {
-    const taken: { x: number; y: number; wide: number; tall: number }[] = [], w = innerWidth; let i = 0, thumb = '';
+    const taken: { x: number; y: number; wide: number; tall: number }[] = [], w = innerWidth; let i = 0, thumb = '', winded = false; if (!this.holds()) this.used = false;
     for (const f of men) {
       const a = f.act!.a, says = answer(g.fight, a, f); if (!says || i >= SIGNS) continue;
       // (a boss's: key and word, large, and what he calls the blow small under it. Once he has learned it, only that name, in the same colour)
-      const boss = says[0] !== 'watch' && teaches(f, a), knows = boss && !!learned?.knows(g.fight, f, a), full = boss && !knows, does = says[0] === 'parry' || says[0] === 'hold' ? 'parry' : says[0] === 'dodge' || says[0] === 'jump' ? says[0] : null, cap = full && does ? key(does) : '', word = knows ? a.name : says[1], under = full ? a.name : ''; if (full && does && !thumb) thumb = `${does}${pressNow(g.fight, f) ? ' now' : ''}`;
+      const boss = says[0] !== 'watch' && teaches(f, a), knows = boss && !!learned?.knows(g.fight, f, a), full = boss && !knows, does = says[0] === 'parry' || says[0] === 'hold' ? 'parry' : says[0] === 'dodge' || says[0] === 'jump' ? says[0] : null, cap = full && does ? key(does) : '', word = knows ? a.name : says[1], under = full ? a.name : ''; const short = breathless(g.fight, says[0], a), again = says[0] === 'hold' && this.used && !short; if (short) winded = true; if (full && does && !thumb && !short) thumb = `${does}${again ? ' again' : pressNow(g.fight, f) ? ' now' : ''}`;
       const wide = full ? Math.max(130, (cap.length + word.length) * 12 + 70, under.length * 7.5 + 50) : Math.max(104, word.length * 8.5 + 40), tall = full ? 60 : 30; const s = this.find(g, { x: f.pos.x, y: f.pos.y + 1.2, z: f.pos.z }), top = this.plates.find((p) => p.foe === f)?.top ?? NaN;
       // (over his name, or his head; out of the picture, beside the arrow to him. Never under what stands on top of the picture)
       let { x, y } = s; if (s.out) y -= 24; else y = (top === top ? top : this.find(g, { x: f.pos.x, y: f.pos.y + f.kind.height + 0.2, z: f.pos.z }).y) - 4;
       x = Math.max(wide / 2 + 6, Math.min(w - wide / 2 - 6, x)); y = Math.max(tall + 8, y);
       let down = s.out || y < 160; for (const r of this.frames) if (y - tall - 40 < r.bottom && y > r.top && x + wide / 2 > r.left && x - wide / 2 < r.right) down = true;
-      for (const r of this.frames) if (y - tall < r.bottom && y > r.top && x + wide / 2 > r.left && x - wide / 2 < r.right) { y = r.bottom + tall + 6; /* (nor on his own name, which stands there already) */ if (!s.out && y > top) y = Math.max(y, top + 38 + tall); }
+      for (const r of this.frames) if (y - tall < r.bottom && y > r.top && x + wide / 2 > r.left && x - wide / 2 < r.right) { if (r.top > innerHeight * 0.5) { y = r.top - 6; continue; } y = r.bottom + tall + 6; /* (nor on his own name, which stands there already) */ if (!s.out && y > top) y = Math.max(y, top + 38 + tall); }
       for (let n = 0; n < 6 && taken.some((o) => Math.abs(o.x - x) < (wide + o.wide) / 2 && y > o.y - o.tall && y - tall < o.y); n++) y += down ? tall : -tall; taken.push({ x, y, wide, tall });
-      let sign = this.signs[i++]; if (!sign) { const fill = h('i'), key = h('kbd'), word = h('span'), under = h('small'), el = h('div', '', h('b', '', fill), h('div', '', key, word), under); this.root.append(el); this.signs.push((sign = { el, fill, key, word, under })); }
-      const k = comesIn(g.fight, f), soon = pressNow(g.fight, f), cls = `mmo-warn ${says[0]}${full ? ' boss' : ''}${soon ? ' now' : ''}`; sign.el.hidden = false; if (sign.el.className !== cls) sign.el.className = cls; say(sign.word, word); say(sign.key, cap); say(sign.under, under); put(sign.fill, 'transform', `scaleY(${k.toFixed(3)})`); sign.el.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      let sign = this.signs[i++]; if (!sign) { const fill = h('i'), key = h('kbd'), word = h('span'), under = h('small'), el = h('div', '', h('b', '', fill), h('div', '', key, word), under); this.front.append(el); this.signs.push((sign = { el, fill, key, word, under })); }
+      const k = comesIn(g.fight, f), soon = pressNow(g.fight, f), cls = `mmo-warn ${says[0]}${full ? ' boss' : ''}${short ? ' short' : again ? ' again' : soon ? ' now' : ''}`; sign.el.hidden = false; if (sign.el.className !== cls) sign.el.className = cls; say(sign.word, word); say(sign.key, cap); say(sign.under, under); put(sign.fill, 'transform', `scaleY(${k.toFixed(3)})`); sign.el.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     }
     for (; i < this.signs.length; i++) this.signs[i]!.el.hidden = true;
     // (on glass it is the button itself: a ring round it, and it lights up when he is to touch it)
-    this.lights(thumb);
+    this.lights(thumb); this.winded = winded;
   }
 
   /** who has his name written out: whoever strikes just now, then the nearest; and one who has it keeps it a while */
@@ -92,8 +97,8 @@ export class Over {
   covered(x: number, low: number, half: number, tall: number): boolean { return this.frames.some((r) => low - tall < r.bottom && low > r.top && x + half > r.left && x - half < r.right); }
   /** `under`: what lies on top of the picture and has to be read, such as the frame of whom he fights. No name stands on it or behind it, nor on a prompt */
   draw(dt: number, g: Seen, under: readonly HTMLElement[] = []): void {
-    // (at once when a frame or a prompt comes, or says something else: it is often there for a moment only. The strip under the big bar, with a boss's blow on it, is one of them)
-    const asks = [...document.querySelectorAll('.hint-box:not([hidden]), .mmo-cast.on')], is = `${under.filter((e) => !e.hidden).length}|${asks.map((e) => e.textContent).join('|')}`; if ((this.framed -= dt) <= 0 || is !== this.asked) { this.framed = 0.15; this.asked = is; this.frames = [...under, ...asks].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); }
+    // (at once when a frame or a prompt comes, or says something else: it is often there for a moment only. The strip under the big bar, with a boss's blow on it, is one of them, and so is what is said)
+    const asks = [...document.querySelectorAll('.hint-box:not([hidden]), .mmo-cast.on, .caption.on, #count:not([hidden])')], is = `${under.filter((e) => !e.hidden).length}|${asks.map((e) => e.textContent).join('|')}`; if ((this.framed -= dt) <= 0 || is !== this.asked) { this.framed = 0.15; this.asked = is; this.frames = [...under, ...asks].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); }
     // (as the camera stands now, not as it stood in the last picture)
     g.camera.updateMatrixWorld();
     const { camera, fight, hero } = g, w = innerWidth, height = innerHeight, v = this.v, at = (x: number, y: number, z: number): boolean => { v.set(x, y, z).project(camera); v.x = (v.x * 0.5 + 0.5) * w; v.y = (0.5 - v.y * 0.5) * height; return v.z < 1 && v.z > -1; };

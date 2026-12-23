@@ -5,6 +5,7 @@ import type { Fight } from '../../combat/fight';
 import type { Vec } from '../../core/hook';
 import type { Attack } from '../../foes/data';
 import type { MoveLayer } from '../../moves/layer';
+import { STOP } from '../../moves/arts/stop';
 import { Moves } from '../../moves/moves';
 import type { Foe } from '../../foes/foe';
 import people from '../../../story/people.json';
@@ -46,6 +47,10 @@ const kept = (by: MoveLayer | null, f: Foe, a: Attack): readonly [Answer, string
 };
 /** for the sign over his head: the one surest thing to do, in a word. What is written on the blow (`does`) goes before all else. Under a scene's own rules (as below) only the stroke's name. Null: it is no blow */
 export const answer = (fight: Fight, a: Attack, f: Foe): readonly [Answer, string] | null => { if (a.does) { const it = WORDS.find(([, is]) => is === a.does)!; return [it[1], it[2]]; } const by = fenced(fight); if (by !== undefined && advice(a)[1]) return kept(by, f, a); if (OWN[a.id]) return OWN[a.id]!; const does = advice(a)[1]; if (!does) return null; if (fight.moves && !(fight.moves instanceof Moves)) return ['watch', a.name]; const it = WORDS.find(([w]) => does.startsWith(w)); return it ? [it[1], it[2]] : null; };
+/** He is to hold his blade up, and has not the breath for it: the blow would go through (moves/arts/stop.ts) */
+export const breathless = (fight: Fight, is: Answer, a: Attack): boolean => is === 'hold' && fight.hero.stamina < (a.strike === 'shot' ? STOP.shot : a.heavy ? STOP.heavy : STOP.plain);
+/** one hold stops one blow, until he has learned to keep it up: he has to let go and press again */
+export const holdsOnce = (fight: Fight): boolean => { const by = fenced(fight) ?? fight.moves; return !(by instanceof Moves && by.knows.does('draw')); };
 /** Press now: so long (s) before the blow, however long the warning was. Whoever presses 0.2 to 0.4 s after he sees it parries, and jumps in time */
 const NOW = 0.42;
 export const pressNow = ({ time }: Fight, { act }: Foe): boolean => !!act && !act.tell.done && act.tell.strikeAt - time <= NOW;
