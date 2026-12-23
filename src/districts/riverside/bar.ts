@@ -12,7 +12,7 @@ export const BAR = { from: NORTH + 5, to: SOUTH - 5, back: BACK, edge: EDGE } as
 /** the flights of steps: where along the quay, and how wide */
 export const STEPS = [{ z: -116.5, wide: 4.4 }, { z: -87.5, wide: 5.6 }] as const;
 const EVERY = 3, TREADS = 5, OUT = 0.42;
-const GRAVEL: Paint = { scan: 'rock-dark', tint: [0.62, 0.58, 0.5], grime: 0.4, wet: 0.7 }, STONE: Paint = { ...P.stone, tint: [0.6, 0.6, 0.56], wet: 0.5 }, SLIME: Paint = { scan: 'concrete-stained', tint: [0.3, 0.38, 0.27], grime: 1, wet: 0.9 };
+const GRAVEL: Paint = { scan: 'rock-dark', tint: [1.5, 1.4, 1.2], grime: 0.3, wet: 0.6 }, STONE: Paint = { ...P.stone, tint: [0.6, 0.6, 0.56], wet: 0.5 }, SLIME: Paint = { scan: 'concrete-stained', tint: [0.3, 0.38, 0.27], grime: 1, wet: 0.9 };
 
 /** how high the bar lies at `z`, `out` metres from the river's middle: lumpy, and tapering out at both ends */
 export function lies(z: number, out: number): number {
@@ -23,7 +23,7 @@ export function bar(s: Shape): void {
   const outs = [FOOT.out, EDGE.out, 2.6, 4, 5.4, 6.7, BACK.out], n = Math.round((BAR.to - BAR.from) / 1.5), at = (i: number, j: number): V3 => { const z = BAR.from + ((BAR.to - BAR.from) * i) / n, o = outs[j]! + (j && j < outs.length - 1 ? 0 : j ? 0.8 : 0.5 * Math.sin(z * 0.6)), p = by(z, o, lies(z, outs[j]!)); return [p.x, p.y, p.z]; };
   for (let i = 0; i < n; i++) for (let j = 0; j < outs.length - 1; j++) s.quad(at(i, j), at(i, j + 1), at(i + 1, j + 1), at(i + 1, j), GRAVEL);
   // stones on it, thicker where the stream sorts them
-  for (let i = 0; i < 150; i++) { const z = BAR.from + 2 + hash2(41, i) * (BAR.to - BAR.from - 4), o = 1.2 + hash2(42, i) ** 1.6 * 6, r = 0.07 + hash2(43, i) ** 3 * 0.3, p = by(z, o, lies(z, o) - r * 0.35); s.at([p.x, p.y, p.z], hash2(44, i) * 360, () => s.box([-r, 0, -r * 0.7], [r, r * 0.9, r * 0.7], { scan: 'rock-dark', tint: [0.7, 0.68, 0.62], grime: 0.4, wet: 0.7 }, { bevel: r * 0.4, skip: 'y' })); }
+  for (let i = 0; i < 150; i++) { const z = BAR.from + 2 + hash2(41, i) * (BAR.to - BAR.from - 4), o = 1.2 + hash2(42, i) ** 1.6 * 6, r = 0.07 + hash2(43, i) ** 3 * 0.3, p = by(z, o, lies(z, o) - r * 0.35); s.at([p.x, p.y, p.z], hash2(44, i) * 360, () => s.box([-r, 0, -r * 0.7], [r, r * 0.9, r * 0.7], { scan: 'rock-dark', tint: [1.6, 1.55, 1.4], grime: 0.3, wet: 0.6 }, { bevel: r * 0.4, skip: 'y' })); }
 }
 /** the quay's edge in blocks, green up to where the river comes; the steps; and at each a post with the marks */
 export function edge(s: Shape): void {

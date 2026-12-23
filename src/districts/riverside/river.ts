@@ -1,7 +1,7 @@
 // The river's surface, which rises and falls: one strip over the city's own still sheets, from the dam's foot to where it falls. It runs south.
 // One draw, no picture of its own: four swells carried along by the stream, foam where it is thin over the bar and along the bank.
 import * as THREE from 'three/webgpu';
-import { attribute, cameraPosition, dot, float, mix, normalize, positionWorld, pow, sin, smoothstep, time, transformNormalToView, uniform, vec2, vec3 } from 'three/tsl';
+import { attribute, cameraPosition, clamp, dot, exp, float, max, mix, normalize, positionWorld, pow, reflect, sin, smoothstep, sqrt, time, transformNormalToView, uniform, vec2, vec3 } from 'three/tsl';
 import { LOW } from './tide';
 import { BANK, by, river } from './where';
 
@@ -11,7 +11,7 @@ const SWELLS = [[0.94, 0.34, 3.4, 0.9, 1], [0.8, -0.6, 1.7, 1.2, 0.7], [0.99, 0.
 const FROM = -200, TO = 5, EVERY = 3, WIDE = BANK + 2;
 
 export interface River { mesh: THREE.Mesh; /** its surface now, in the city's height */ set(y: number): void; end(): void }
-export function riverSheet(): River {
+export function riverSheet(shines: readonly { at: readonly [number, number, number]; hue: readonly [number, number, number] }[]): River {
   const pos: number[] = [], along: number[] = [], idx: number[] = [], n = Math.ceil((TO - FROM) / EVERY); let run = 0, was = by(FROM, 0);
   for (let i = 0; i <= n; i++) {
     const z = FROM + ((TO - FROM) * i) / n, mid = by(z, 0); run += Math.hypot(mid.x - was.x, mid.z - was.z); was = mid;
@@ -26,6 +26,10 @@ export function riverSheet(): River {
   const streak: N = sin(s.y.mul(4.1).add(sin(s.x.mul(0.35).sub(t.mul(0.5))).mul(1.4))).mul(sin(s.x.mul(1.3).sub(t.mul(2.1)).add(s.y.mul(2.2)))).mul(0.5).add(0.5), edge: N = smoothstep(BANK - 1.6, BANK - 0.2, s.y.abs()), shoal: N = smoothstep(1.6, 0, s.y.sub(1.4).abs()).mul(float(1).sub(high.clamp(0, 1))), foam: N = pow(streak, 5).mul(edge.max(shoal).mul(0.6).add(0.05));
   const flat: N = pow(float(1).sub(normalize(off).y.clamp(0, 1)), 3); m.normalNode = normalize(transformNormalToView(up));
   m.colorNode = mix(mix(vec3(0.018, 0.03, 0.028), vec3(0.05, 0.062, 0.055), flat), vec3(0.5, 0.52, 0.5), foam); m.roughnessNode = mix(float(0.14), float(0.7), foam);
+  // (the lamps on the bank lie in it as long broken streaks: reckoned, since the city has no mirror. As the Drowned Market's pool has it, for few lamps and running water)
+  const ray: N = normalize(reflect(normalize(off).negate(), up)).toVar(); let sum: N = vec3(0.05, 0.03, 0.045).mul(flat);
+  for (const { at, hue } of shines) { const to: N = vec3(...at).sub(positionWorld), long: N = max(to.length(), 0.5), side: N = sqrt(max(float(1).sub(pow(clamp(dot(to.div(long), ray), 0, 1), 2)), 0)).div(float(0.03).add(float(0.2).div(long))); sum = sum.add(vec3(...hue).mul(exp(side.mul(side).negate()).add(exp(side.mul(-0.5)).mul(0.06))).mul(smoothstep(60, 12, long)).mul(flat.mul(1.6).add(0.25))); }
+  m.emissiveNode = sum.mul(float(1).sub(foam)).mul(0.8);
   const mesh = new THREE.Mesh(g, m); mesh.name = 'river'; mesh.receiveShadow = true; mesh.position.y = LOW; mesh.frustumCulled = false;
   return { mesh, set(y) { mesh.position.y = y; high.value = y - LOW; }, end() { g.dispose(); m.dispose(); } };
 }

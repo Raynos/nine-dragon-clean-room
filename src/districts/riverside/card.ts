@@ -12,6 +12,7 @@
 //   Sound      the siren at the dam, water, wood that knocks on stone.
 import type { Card } from '../../zone/city/district';
 import { STEPS } from './bar';
+import { PLAIN } from './bridges';
 import { NORTH, SOUTH, STREET, by, over } from './where';
 
 /** `turn`: 0 looks from the houses over the river, 90 downstream, -90 to the dam, 180 to the houses */
@@ -20,5 +21,9 @@ export const card: Card = {
   id: 'riverside', number: 10, name: 'Riverside',
   // (up to Coffin Row's lowest road: what hangs on the cliff above is that district's)
   box: { min: { x: -82, y: 59, z: NORTH - 2 }, max: { x: -38, y: 82, z: SOUTH + 2 } },
+  // the arcade's plain pillars, arches and party walls, and the two bridges: ours stand in their place (quay.ts, bridges.ts)
+  covers: [{ min: { x: -74.2, y: 63.9, z: NORTH - 4 }, max: { x: -67, y: 76.4, z: SOUTH + 1.5 } }, ...PLAIN],
+  // the crates, stalls and signs painted on the city, from the shops to the river
+  unpainted: [{ min: { x: -80, y: 62, z: NORTH - 3 }, max: { x: -53, y: 76, z: SOUTH + 1.5 } }],
   spots: { quay: mark(-97, 13, 0), north: mark(-122, 14, 90), south: mark(-75, 14, -90), steps: mark(STEPS[1].z, 10, 0), bar: mark(-99, 4, -90, 63.1), stop: mark(-92, 14.5, 0) },
 };
