@@ -140,3 +140,9 @@ it('holds him on the roof he comes out on: each side of it that lies over the go
     expect((drop.x - p.x) * ox + (drop.z - p.z) * oz, `${ox}, ${oz}`).toBeGreaterThan(.99); expect(g.y - g.hy).toBeLessThan(157.7); expect(g.y + g.hy).toBeGreaterThan(165); expect(Math.abs(x) < 1.6 && z < 6.2).toBe(true);
   }
 });
+it('nobody stands in the way of the race: on the straight line from its start to the first curtain, and along the tea road', () => {
+  // (the woman with the fan did: he ran against her for half a minute, 23 December)
+  const [a, b, c] = [COURSE.start, COURSE.gates[0]!.at, COURSE.gates[4]!.at], d = COURSE.gates[5]!.at;
+  for (const [p, q] of [[a, b], [c, d]] as const) for (const w of people.stands) { if (Math.abs(w.at.y - (p === a ? 150 : 158.5)) > 1) continue;
+    const l = Math.hypot(q.x - p.x, q.z - p.z), t = Math.max(0, Math.min(1, ((w.at.x - p.x) * (q.x - p.x) + (w.at.z - p.z) * (q.z - p.z)) / l ** 2)), off = Math.hypot(p.x + (q.x - p.x) * t - w.at.x, p.z + (q.z - p.z) * t - w.at.z); expect(off, w.id).toBeGreaterThan(.8); }
+});

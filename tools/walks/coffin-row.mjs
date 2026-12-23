@@ -48,6 +48,7 @@ export default [
   ['finds', 60, async (w) => { await well(w); await w.find([-84.9, 158.6, -122.6], w.NORTH, 'chest at the north end'); await w.find([-101.2, LOW, -52.2], w.SOUTH, 'bag behind the cable crew'); }],
   ['again', 90, async (w) => { await w.put([-85.6, HIGH, -96], w.NORTH, 2200); await w.again('on the upper road'); }],
   ['leaps', 60, async (w) => {
-    for (const [what, at, low] of [['the lower railing at the climb', [-85.4, LOW, -88.2], 149.5], ['the lower railing at the south end', [-100.8, LOW, -52], 149.5], ['the upper railing at the stop', [-84.9, HIGH, -107], 149.5], ['the upper railing at the south end', [-101.3, 158.15, -52], 149.5]]) await w.leaps(what, at, w.EAST, low);
+    for (const [what, at, low] of [['the lower railing at the climb', [-85.4, LOW, -88.2], 149.5], ['the lower railing at the south end', [-100.8, LOW, -52], 149.5], ['the upper railing at the stop', [-84.9, HIGH, -107], 149.5], ['the upper railing at the south end', [-101.3, 158.15, -52], 149.5], ['the upper road on to the roof of the climb', [-87.2, HIGH, -91], 156]]) await w.leaps(what, at, w.EAST, low);
+    await w.leaps('the shut north end of the lower road', [-85, LOW, -121.4], w.NORTH, 149.5);
   }],
 ];

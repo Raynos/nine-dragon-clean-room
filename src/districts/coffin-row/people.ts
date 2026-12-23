@@ -14,7 +14,7 @@ const DUSK = [16, 23] as const, DAWN = [4, 11] as const;
 export const people: People = {
   stands: [
     // round the way up through the homes: she says who goes through and who takes his boots off
-    one('minds-the-climb', 'low', -88.6, 1.5, HOME, 'fan', { voice: 'granny' }), one('leans-low', 'low', -98.2, 1.95, OUT, 'rail', { voice: 'porter' }),
+    one('minds-the-climb', 'low', -87.6, 1.95, HOME, 'fan', { voice: 'granny' }), one('leans-low', 'low', -98.2, 1.95, OUT, 'rail', { voice: 'porter' }),
     // the mender behind his counter: the shops bring a keeper for noodles and tea, but none for a bench
     one('bench-keeper', 'high', -67.63, -.75, OUT, 'sell', { role: 'vendor', voice: 'shop' }),
     // supper on the upper road, bowls in hand, before their own curtains
