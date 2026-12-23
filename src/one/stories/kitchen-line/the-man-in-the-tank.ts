@@ -23,7 +23,7 @@ const C: Vec = { ...card.spots['gate-roof']!.at, y: TOPS.low + 0.02 }, R = 2.7, 
 const inside = (p: Vec): boolean => Math.hypot(p.x - C.x, p.z - C.z) < R && p.y > C.y - 0.5 && p.y < C.y + DEEP;
 /** in the street: the woman with the kettle, and Kam on her left; `side`: so far to her left and before her */ const STREET = card.spots['noodle-wall']!, KETTLE = STREET.at, side = (left: number, out: number, up = 0): Vec => { const s = Math.sin(STREET.facing), c = Math.cos(STREET.facing); return { x: KETTLE.x + c * left + s * out, y: KETTLE.y + up, z: KETTLE.z - s * left + c * out }; }, KAM = side(1.4, 0.15);
 /** up on the roof afterwards: from behind the kitchen to the tank */ const FROM: readonly Vec[] = [on(2.7, 7), on(3.4, 7.6)], TO: readonly Vec[] = [on(1.1, 3.9), on(2.5, 4.7)], BLANKET = on(-0.9, 3.6);
-/** the way up: the city's iron on the gate's west side, from the ledge there the district's own, and the roof */ const LEDGE: Vec = { x: -175.8, y: TOPS.homes + 1.35, z: -13.5 }, IRON: Vec = { x: -173.3, y: TOPS.low + 1.35, z: -7 };
+/** the way up: the city's iron on the gate's west side, from the ledge there the district's own, and the roof */ const LEDGE: Vec = { x: -175.8, y: TOPS.homes + 1.35, z: -13.5 }, IRON: Vec = { x: -174.6, y: TOPS.low + 1.35, z: -11.5 };
 
 // ---------------------------------------------------------------- who
 const HAIR: RGB = [0.014, 0.012, 0.012], INK: RGB = [0.028, 0.03, 0.036], SHOE: RGB = [0.02, 0.017, 0.015];
@@ -89,10 +89,10 @@ const things = new WeakMap<Tools, Things>();
 /** its wall, sixteen boxes round; the roof is its floor */
 const solids = (): BoxCol[] => Array.from({ length: 16 }, (_, i): BoxCol => { const a = (i / 16) * PI * 2; return { x: C.x + Math.sin(a) * R, y: C.y + HIGH / 2, z: C.z + Math.cos(a) * R, hx: 0.56, hy: HIGH / 2, hz: 0.06, rot: turn('y', a) }; });
 const ease = (k: number): number => { const x = Math.min(1, Math.max(0, k)); return x * x * (3 - 2 * x); };
-/** First the near half folds over the far one, then both slide off behind and lean against the wall there */
+/** First the western half folds over the other, then both slide off to the east and lean against the wall there (`rack` turns them: in it, that is -z) */
 function lids(it: Things): void {
   const fold = ease(it.off * 2), slide = ease(it.off * 2 - 1); for (const [i, g] of it.lids.entries()) {
-    const flat = i === 0 ? PI * (1 - fold) : PI; g.position.set(C.x, C.y + HIGH + 0.06 + (i ? 0 : fold * 0.1) + slide * -HIGH + Math.sin(slide * PI) * 0.4, C.z - slide * (R + 1.15)); g.rotation.set(0, flat === PI ? PI : 0, 0, 'YXZ');
+    const flat = i === 0 ? PI * (1 - fold) : PI; g.position.set(0, HIGH + 0.06 + (i ? 0 : fold * 0.1) + slide * -HIGH + Math.sin(slide * PI) * 0.4, -slide * (R + 1.05)); g.rotation.set(0, flat === PI ? PI : 0, 0, 'YXZ');
     // (folding: about the straight edge; leaning: that edge stands on the roof, the round one against the rim)
     if (i === 0 && fold > 0 && fold < 1) g.rotation.set(-PI * fold, 0, 0, 'YXZ'); else if (i === 0 && fold >= 1) g.rotation.set(0, PI, 0, 'YXZ'); if (slide > 0) g.rotation.set(-slide * (PI - 0.98), PI, 0, 'YXZ');
   }
@@ -119,7 +119,7 @@ function tank(t: Tools): Act {
 function page(t: Tools): Act {
   const it = things.get(t)!, { o, cast } = t, { game, fight } = o, { hero } = game; let after = -1, told = false; const kind = { ...OWN.baton, name: 'Guard' };
   const band = new Band(t, {
-    foes: 'tank-guards', den: ID, groups: [3], near: 9, out: (h) => Math.hypot(h.x - C.x, h.z - C.z) > R + 0.4 || h.y < C.y - 1.5,
+    foes: 'tank-guards', den: ID, groups: [2, 1], near: 9, out: (h) => Math.hypot(h.x - C.x, h.z - C.z) > R + 0.4 || h.y < C.y - 1.5,
     sends(i, as) { const a = [2.2, -2.2, PI][i], p = on(Math.sin(a) * 1.75, Math.cos(a) * 1.75, 1.7); it.pond.splash(p, 0.16); return fight.spawn('cleaver_boy', fight.fighter.level, p, { own: i === 2 ? { ...OWN.shield, name: 'Guard' } : kind, facing: Math.atan2(hero.pos.x - p.x, hero.pos.z - p.z), ...as, nav: it.nav ?? undefined }); },
   });
   let taken = band.fallen.length > 0; if (taken) it.shoe.visible = false;
@@ -144,8 +144,8 @@ export const story: Story = {
   stands: { [`${ID}/kettle`]: { at: side(0.55, 1.6), facing: STREET.facing + PI - 0.3 } },
   follows: ['page'], acts: { tank, page },
   begin(t) {
-    const { props } = t, pond = new Pond(); props.group.add(pond.mesh);
-    things.set(t, { drum: props.add(drum, C), lids: [0, 1].map(() => props.add(lid)), shoe: props.add(shoe), kettle: props.add(kettle), stool: props.add((s) => stool(s)), buckets: [0, 1].map(() => props.add(bucket)), blanket: props.add(blanket, BLANKET, 0.25), line: props.add(line, on(0.35, 3.3, 0.02)), pond, solid: null, nav: null, off: 0, clock: 0 });
+    const { props } = t, pond = new Pond(), rack = new THREE.Group(); rack.position.set(C.x, C.y, C.z); rack.rotation.y = -PI / 2; props.group.add(pond.mesh, rack);
+    things.set(t, { drum: props.add(drum, C), lids: [0, 1].map(() => { const g = props.add(lid); rack.add(g); return g; }), shoe: props.add(shoe), kettle: props.add(kettle), stool: props.add((s) => stool(s)), buckets: [0, 1].map(() => props.add(bucket)), blanket: props.add(blanket, BLANKET, 0.25), line: props.add(line, on(0.35, 3.3, 0.02)), pond, solid: null, nav: null, off: 0, clock: 0 });
   },
   sets(t, step) {
     const it = things.get(t)!, { cast, o } = t, { quests } = o.visit, there = quests.open(t.quest) || quests.on(ID), found = quests.past(ID, 'page'), up = !!step && found && o.near(C, 14); if (!it.solid) it.solid = o.fight.phys.addStatic(solids());

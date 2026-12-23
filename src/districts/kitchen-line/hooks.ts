@@ -8,6 +8,6 @@ import { TOPS } from './plan';
 const RAILS = 272, CHAIN = .4, IN = 2.6;
 const swing = (id: string, x: number, z: number, turn: number): Hook => ({ id, at: [x, RAILS - CHAIN, z], turn, floor: TOPS.low, in: IN, hangs: CHAIN });
 export const hooks: readonly Hook[] = [
-  { id: 'to-the-roofs', at: [-173.3, TOPS.low + 1.35, -7], turn: 90, floor: TOPS.low, in: 1.9 },
+  /* (0.4 m outside the roof's edge, as the city hangs its own: further in, the overhang stood between it and whoever looked up from the ledge) */ { id: 'to-the-roofs', at: [-174.6, TOPS.low + 1.35, -11.5], turn: 90, floor: TOPS.low, in: 2.4 },
   /* (at the open western end: further east a kitchen's awning hangs before the line) */ swing('across-south', -171.5, 2.6, 0), swing('across-north', -154, -4.2, 180),
 ];
