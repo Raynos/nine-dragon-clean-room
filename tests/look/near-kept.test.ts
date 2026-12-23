@@ -1,0 +1,15 @@
+// A district of the city comes or goes, and the list of lamps is another one: whoever hangs in both burns on.
+import { expect, it } from 'vitest';
+import * as THREE from 'three/webgpu';
+import { LAMP } from '../../src/look/light/bake';
+import { Near } from '../../src/look/light/near';
+
+const list = (...xs: readonly number[]): Float32Array => { const l = new Float32Array(xs.length * LAMP); xs.forEach((x, n) => { l.set([x, 3, 0, 8, 1, 1, 1], n * LAMP); }); return l; }, eye = new THREE.Vector3(0, 2, 0), power = new Float32Array(8).fill(1);
+/** how bright each burns, by where it hangs */
+const burning = (near: Near): Record<number, number> => { const d = (near as unknown as { data: THREE.Vector4[] }).data, out: Record<number, number> = {}; for (let i = 0; i < d.length / 2; i++) if (d[i]!.w) { const v = d[i + d.length / 2]!.x; if (v || !(d[i]!.x in out)) out[d[i]!.x] = v; } return out; };
+it('keeps the lamps of the old list alight in the new one, wherever they stand in it, and asks for their shade again', () => {
+  const asked: number[][] = [], near = new Near(list(1, 2, 3), (l) => asked.push(l)); near.follow(eye, 0.1, power); for (const n of [0, 1, 2]) near.saw(n, new Float32Array(4096).fill(9)); for (let i = 0; i < 20; i++) near.follow(eye, 0.1, power);
+  const before = burning(near); expect(before[2]).toBeGreaterThan(0.5); asked.length = 0;
+  near.set(list(5, 3, 2)); near.follow(eye, 0.016, power); const after = burning(near);
+  expect(after[2]).toBeCloseTo(before[2]!, 5); expect(after[3]).toBeCloseTo(before[3]!, 5); expect(after[5]).toBe(0); expect(after[1] ?? 0).toBe(0); expect([...asked.flat()].sort()).toEqual([0, 1, 2]);
+});

@@ -45,7 +45,14 @@ export class Near {
     for (const t of [this.list]) { t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; }
     this.round.minFilter = this.round.magFilter = THREE.LinearFilter; this.round.needsUpdate = true; this.list.name = 'Light • who is where'; this.round.name = 'Light • what they see';
   }
-  set(lamps: Float32Array): void { this.lamps = lamps; this.live.clear(); this.carried.clear(); this.slots.fill(null); this.place.clear(); this.from.setScalar(1e9); }
+  /** The list is another one: a district of the city came or went. A lamp that hangs in both, in the same spot, burns on in its place, with the shade it had until the new one is worked out. (All of them went
+   *  out here once and came back one by one: for a second everything he saw by lamplight was dark, 22 December 2026) */
+  set(lamps: Float32Array): void {
+    const old = this.lamps, spot = (l: Float32Array, n: number): string => `${l[n * LAMP]} ${l[n * LAMP + 1]} ${l[n * LAMP + 2]} ${l[n * LAMP + 3]}`, now = new Map<string, number>(); for (let n = 0; n < lamps.length / LAMP; n++) { const k = spot(lamps, n); if (!now.has(k)) now.set(k, n); }
+    this.place.clear(); this.slots.forEach((s, i) => { const n = s && !this.carried.has(s.lamp) ? now.get(spot(old, s.lamp)) : undefined; if (!s || n === undefined || this.place.has(n)) { this.slots[i] = null; return; } s.lamp = n; this.place.set(n, i); this.kept.push(n); });
+    this.lamps = lamps; this.live.clear(); this.carried.clear(); this.from.setScalar(1e9);
+  }
+  /** those that burn on: what stands round them may be new, so they are asked for again */ private readonly kept: number[] = [];
   /** The colour a lamp burns with from now on. Its place in the list still goes by the colour it was listed with, and so do the grids: list it with its usual one. */
   tint(lamp: number, r: number, g: number, b: number): void { const c = this.live.get(lamp); if (c) { c[0] = r; c[1] = g; c[2] = b; } else this.live.set(lamp, [r, g, b]); }
   /** where a lamp is now */
@@ -77,7 +84,7 @@ export class Near {
       for (let n = 0; n < l.length / LAMP; n++) { const o = n * LAMP, d = Math.hypot(l[o] - eye.x, l[o + 1] - eye.y, l[o + 2] - eye.z); if (d < 72) this.order.push({ n, d }); }
       this.order.sort((a, b) => a.d - b.d);
       this.radius = Math.min(56, this.order[this.most]?.d ?? 56); this.order.length = Math.min(this.order.length, this.most);
-      const now = new Set(this.order.map((q) => q.n)), want: number[] = [];
+      const now = new Set(this.order.map((q) => q.n)), want = this.kept.splice(0).filter((n) => now.has(n));
       slots.forEach((s, i) => { if (s && !now.has(s.lamp)) { place.delete(s.lamp); slots[i] = null; } });
       let free = 0; for (const { n } of this.order) if (!place.has(n)) { while (slots[free]) free++; slots[free] = { lamp: n, map: false, on: 0 }; place.set(n, free); want.push(n); }
       for (const n of want) { const c = this.carried.get(n); if (c) { c.asked = true; c.told.fromArray(l, n * LAMP); } }
