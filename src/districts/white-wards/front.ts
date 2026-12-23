@@ -133,7 +133,7 @@ function queue(s: Shape): void {
 /** The sign on the pier between the wards: a dark board, one open eye in a thin tube. It watches over whoever sleeps there, and goes dark with the lamps */
 function watches({ s, glow }: Kit): void {
   s.box([-0.31, 0, 0], [0.31, 1.4, 0.1], EDGE, { bevel: 0.02 }); s.box([-0.285, 0.025, 0.09], [0.285, 1.375, 0.115], BOARD); const z = 0.14, y = 0.76, white: Paint = { scan: 'plain', tint: [1, 1, 1] }, lid = (q: number): V3[] => Array.from({ length: 13 }, (_, i) => { const u = i / 6 - 1; return [u * 0.25, y + q * 0.135 * (1 - Math.abs(u) ** 1.8), z] as const; });
-  for (const q of [-1, 1]) glow.cold.tube(lid(q), 0.0145, white, 6, true); glow.cold.tube(Array.from({ length: 17 }, (_, i) => [Math.cos((i * Math.PI) / 8) * 0.078, y + Math.sin((i * Math.PI) / 8) * 0.078, z] as const), 0.0145, white, 6); glow.cold.tube([[0, y, z - 0.01], [0, y, z + 0.006]], 0.032, white, 12, true);
+  for (const q of [-1, 1]) glow.cold.tube(lid(q), 0.019, white, 6, true); glow.cold.tube(Array.from({ length: 17 }, (_, i) => [Math.cos((i * Math.PI) / 8) * 0.078, y + Math.sin((i * Math.PI) / 8) * 0.078, z] as const), 0.019, white, 6); glow.cold.tube([[0, y, z - 0.01], [0, y, z + 0.006]], 0.032, white, 12, true);
 }
 function ward({ s, glow }: Kit, seed: number): void {
   queue(s); const lift = liftOf(seed + 2); bare(s, glow.cold, { deep: 5.9, lift });
@@ -149,7 +149,7 @@ export function front(k: Kit, f: Front, far = false, within = INSIDE[f.bay]): vo
       if (f.kind === 'glass') frame(s, h, 5); if (f.kind === 'open' || f.kind === 'gate' || f.kind === 'yard') frame(s, h, 1, false);
       if (f.kind === 'shut') s.at([mid, 0, 0], 0, () => shutFront(s, { wide, high: h[3], tint: [0.95, 1.12, 1.1] })); if (f.kind === 'door') s.at([mid, 0, 0], 0, () => door(s, { open: false, tint: [1.6, 2, 1.8], lamp: L.home }));
       if (f.kind === 'pane') { s.pane({ at: [h[0], 0.95, -0.2], wide, tall: h[3] - 0.95, room: f.room ?? ROOMS.goods, lit: 0.95 }); s.box([h[0], 0, -0.3], [h[2], 0.9, -0.02], W.jade); s.box([h[0] - 0.04, 0.9, -0.22], [h[2] + 0.04, 0.96, 0.12], W.chrome, { bevel: 0.012 }); frame(s, [h[0], 0.95, h[2], h[3]], 3); s.lamp({ at: [mid, 2.1, 0.5], colour: L.home, power: 14, reach: 5.5, kind: 'room' }); }
-      if (f.cloth) s.at([mid, h[3] + 0.36, 0.02], 0, () => blind(s, { wide: wide + 0.35, out: far ? 1.1 : 1.4, drop: 0.46, tint: f.cloth!, far }));
+      if (f.cloth) s.at([mid, h[3] + 0.36, 0.02], 0, () => blind(s, { wide: wide + 0.35, /* (no further: the next bay lies a metre higher, and whoever goes up there has his lens where this hangs) */ out: far ? 1.1 : 0.85, drop: far ? 0.46 : 0.36, tint: f.cloth!, far }));
       if (!far) strip(k, f.kind === 'glass' ? 0 : 1.55, f.kind === 'gate' || f.kind === 'yard' ? 4.72 : 3.18, f.kind === 'glass' ? 2.6 : 1.1, f.kind === 'glass' ? 8 : 9); else if (f.bay % 2) s.lamp({ at: [0, 3, 1.2], colour: f.bay % 4 ? L.home : L.cold, power: 13, reach: 8, kind: 'lamp' });
     }
     if (!far) within?.(k);
