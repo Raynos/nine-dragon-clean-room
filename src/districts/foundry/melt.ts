@@ -18,7 +18,7 @@ function pools(): THREE.BufferGeometry {
   const long = (BED.to - BED.from) / ROWS, wide = (BED.q1 - BED.q0) / ACROSS;
   // one runner down the middle of the bed, and the moulds it feeds
   strip(BED.from, BED.to - .3, q - .07, q + .07, .25, (s) => s - from);
-  for (let i = 0; i < ROWS; i++) for (let j = 0; j < ACROSS; j++) { const s = BED.from + (i + .5) * long, c = BED.q0 + (j + .5) * wide, u = s - from + Math.abs(c - q) * 1.2; strip(s - long * .28, s + long * .28, c - wide * .38, c + wide * .38, .252, () => u); if (j !== 1) strip(s - .04, s + .04, Math.min(c, q), Math.max(c, q), .249, () => u - .5); }
+  for (let i = 0; i < ROWS; i++) for (let j = 0; j < ACROSS; j++) { const s = BED.from + (i + .5) * long, c = BED.q0 + (j + .5) * wide, u = s - from + Math.abs(c - q) * 1.2; strip(s - long * .27, s + long * .27, c - wide * .3, c + wide * .3, .252, () => u); if (j !== 1) strip(s - .04, s + .04, Math.min(c, q), Math.max(c, q), .249, () => u - .5); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('far', new THREE.Float32BufferAttribute(far, 1)); g.setAttribute('edge', new THREE.Float32BufferAttribute(edge, 1)); g.setIndex(index); g.computeVertexNormals(); return g;
 }
 export class Melt {
@@ -30,7 +30,7 @@ export class Melt {
     const n = mx_noise_float(vec3(p.x.mul(3.2), run, p.z.mul(2.1).sub(run))).mul(.6).add(mx_noise_float(vec3(p.x.mul(9), run.mul(1.7), p.z.mul(6).sub(run.mul(1.6)))).mul(.4)), crack = smoothstep(.16, 0, n.abs()), skin = clamp(float(1.3).sub(heat), 0, 1);
     const h = clamp(heat.mul(float(1).sub(skin.mul(.6))).add(crack.mul(heat).mul(skin).mul(.7)), 0, 1.1), hot = h.pow(1.9),
       // white in the middle, where it runs fastest, orange along the kerbs; and dark islands of crust that drift on it, their rims bright
-      side = attribute('edge', 'float').abs().add(n.mul(.5)), white = smoothstep(.75, .1, side).mul(smoothstep(.72, 1, h)), isle = mx_noise_float(vec3(p.x.mul(1.9), run.mul(.25), p.z.mul(1.5).sub(run.mul(.9)))).add(n.mul(.35)), crust = smoothstep(.3, .38, isle), by = new THREE.MeshStandardNodeMaterial({ roughness: .72, metalness: .3 });
+      side = attribute('edge', 'float').abs().add(n.mul(.5)), white = smoothstep(.75, .1, side).mul(smoothstep(.72, 1, h)), isle = mx_noise_float(vec3(p.x.mul(1.9), run.mul(.25), p.z.mul(1.5).sub(run.mul(.9)))).add(n.mul(.35)), /* (in the bed it lies still and skins over sooner) */ crust = smoothstep(.3, .38, isle.add(smoothstep(BED.from - CHANNEL.from - .3, BED.from - CHANNEL.from + .4, u).mul(.2))), by = new THREE.MeshStandardNodeMaterial({ roughness: .72, metalness: .3 });
     by.colorNode = vec3(.035, .03, .03); by.emissiveNode = mix(mix(vec3(1, .035, .004), vec3(1, .2, .025), smoothstep(.3, 1.1, h)), vec3(1, .62, .2), white).mul(hot).mul(white.mul(1.5).add(2.2)).mul(crust.mul(-.93).add(1));
     const g = pools(), pool = new THREE.Mesh(g, by); pool.name = 'melt'; pool.receiveShadow = true; this.group.add(pool);
     const bead = new THREE.BoxGeometry(.012, .012, .06), glow = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(7, 2.9, .6) }); this.sparks = new THREE.InstancedMesh(bead, glow, count); this.sparks.name = 'sparks of the melt'; this.sparks.frustumCulled = false; this.sparks.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.group.add(this.sparks); this.gone.push(g, by, bead, glow);
