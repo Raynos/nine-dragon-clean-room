@@ -7,7 +7,7 @@ import { BACK, DECK, DOWNWARD, END, FIRST, GATE, GORGE, HALF, LANE, OUTLINE, RID
 
 const mark = (s: number, t: number, up: number, facing: number): Mark => { const [x, y, z] = spot(s, t, up + .05); return { at: { x, y, z }, facing }; };
 export const card: Card = {
-  id: 'hatless-street', number: 0, story: true, name: 'Hatless Street',
+  id: 'hatless-street', number: 0, story: true, open: true, name: 'Hatless Street',
   box: { min: { x: -161, y: DECK - 1, z: -34 }, max: { x: -118, y: DECK + 14, z: 48 } }, floor: OUTLINE,
   walk: [{ min: { x: -145, y: DECK - 1, z: -33 }, max: { x: -128, y: DECK + 6, z: -2 } }, { min: { x: -160, y: DECK - 1, z: -8 }, max: { x: -119, y: DECK + 13.5, z: 47 } }],
   ways: [{ at: { x: GATE.x, y: DECK, z: GATE.z }, facing: GATE.facing, wide: GATE.wide, high: 3, over: 3, to: 'coffin-stair' }],

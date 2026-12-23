@@ -2,7 +2,6 @@
 // in the dark, over the roofs after him, the ridge; the street with its hats, or her empty chest; what there is when the storm has broken and a week later, and that it is over in time.
 // By script: the save, where he begins, and the story taken back for the second answer. All else is by the keys. Where the thief runs is read from the page, for a player sees him.
 export const save = 'after-mission-6', url = '?city=city&stories=all', as = { level: 19, coins: 100 };
-export const reads = [['src/districts/hatless-street/card.ts', "story: true, name:", "story: true, open: true, name:"]];
 const ID = 'what-a-hat-is-for', O = [-127.9, -.8], D = [-.524, .852], R = [-.852, -.524];
 /** the street's own measure: s up it, t to the rock, and how high the street lies there */
 const on = (s, t, up = null) => { const k = Math.min(4, Math.max(0, Math.floor((s - 5) / 8))), into = s - 5 - k * 8, y = up ?? (s < 5 ? 0 : into >= 2.4 ? (k + 1) * .95 : k * .95 + (into / 2.4) * .95); return [O[0] + D[0] * s + R[0] * t, 180 + y, O[1] + D[1] * s + R[1] * t]; };
@@ -39,7 +38,7 @@ const plays = (key, what) => async (w) => {
   if (what === 'take') { v = await until(w, (q) => q.talk && q.at[2] < 4, 15); if (!w.check('down in the street, and they have all got up', v.talk && v.at[2] < 4 && v.shown.includes('step-1'), said(v))) return; v = await hears(w, (q) => q.done); if (!w.check('it was good soup', v.done, said(v))) return; await heard(w, 'the one with the children knocks', /Say your name first/, 30); }
   else {
     v = await until(w, (q) => q.done, 20); if (!w.check('he keeps it', v.done, said(v))) return; await w.wait(9000); v = await now(w); w.check('he is gone with the sack', !v.shown.includes('tak'), said(v));
-    await goes(w, 'down into the street', [on(24.5, -1.2, 2.85)], .8); await goes(w, 'and up to her', [on(29.5, .4), on(37.5, .4), ASKS]); await heard(w, 'he had my blankets', /he had my blankets/, 20);
+    await goes(w, 'down into the street', [on(24.5, 1.2, 2.85)], .8); await goes(w, 'and up to her', [on(29.5, .4), on(37.5, .4), ASKS]); await heard(w, 'he had my blankets', /he had my blankets/, 20);
   }
   v = await now(w); w.check('it is paid', v.xp > was.xp && v.coins > was.coins, `${v.xp - was.xp} xp, ${v.coins - was.coins} coins`);
   if (what === 'keep') { await back(w, 19, { chose: 'keep' }); await opens(w, 'when the storm has broken', on(12, 0)); await goes(w, 'up to number four', [on(13.5, 0), on(18, .4)]); await heard(w, 'dry in the middle', /dry in the middle/, 20); await heard(w, 'goodnight', /Goodnight, Tak/, 20); }
