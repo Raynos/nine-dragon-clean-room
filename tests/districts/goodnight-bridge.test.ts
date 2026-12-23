@@ -1,6 +1,7 @@
 // Goodnight Bridge: no edge without a railing or a net, the way through is free, a fall through an opening ends in the net, and it costs what it may.
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/goodnight-bridge/card';
+import { ROBE } from '../../src/districts/goodnight-bridge/cart';
 import { FURNITURE, ROW, SIZE, furniture, struck, under } from '../../src/districts/goodnight-bridge/furniture';
 import { HANDS } from '../../src/districts/goodnight-bridge/hands';
 import { bare, edges } from '../../src/districts/goodnight-bridge/edges';
@@ -76,16 +77,32 @@ test('the house of the Tongs is hollow: in by its door, room at the line and whe
   for (const [step, way] of Object.entries(tongs.ways!)) for (let i = 0; i + 1 < way.length; i++) { const a = way[i]!, b = way[i + 1]!; if (Math.abs(a.y - b.y) > .5) { expect(HATCHES.some((h) => h.x === a.x && h.x === b.x && h.side > 0)).toBe(true); continue; } for (let t = 0; t <= 1; t += .02) { const x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t; expect(clear(x, a.y + .15, z), `${step}, ${x.toFixed(1)} ${(z - MID).toFixed(1)}`).toBeGreaterThan(.3); } }
   for (const [id, { at }] of Object.entries(tongs.stands!)) expect(clear(at.x, DECK, at.z), id).toBeGreaterThan(.35); expect(LINE.now).toBeLessThan(INSIDE.z1 - 1); expect(clear(inRoom(0, 0).x, HOMES[0]!.top + .05, inRoom(0, 0).z)).toBeGreaterThan(.02);
 });
+test('the gangs, the guards on their whole walk, the counters and the finds have room, and no two gangs are nearer than 7 m', () => {
+  const men = zone.camps.map((c) => ({ c, at: c.bands.flatMap((b) => b.flatMap(({ at }) => (c.walks ? Array.from({ length: 31 }, (_, i) => ({ x: at.x + c.walks!.by.x * i / 30, z: at.z })) : [{ x: at.x, z: at.z }]))) }));
+  for (const { c, at } of men) for (const { x, z } of at) { expect(clear(x, DECK, z), `${c.id}, ${x.toFixed(1)} ${(z - MID).toFixed(1)}`).toBeGreaterThan(.45); expect(x > c.box.min.x + .5 && x < c.box.max.x - .5 && z > c.box.min.z + .5 && z < c.box.max.z - .5, `${c.id} in its box`).toBe(true); for (const o of men) if (o.c !== c) for (const b of o.at) expect(Math.hypot(b.x - x, b.z - z), `${c.id} and ${o.c.id}`).toBeGreaterThan(7); for (const id of ['stop', 'rise', 'trader', 'tea']) { const s = zone.spots![id]!.at; expect(Math.hypot(s.x - x, s.z - z), `${c.id} and ${id}`).toBeGreaterThan(12); } }
+  for (const id of ['trader', 'trader-keeper', 'tea', 'tea-keeper']) { const { at } = zone.spots![id]!; expect(clear(at.x, DECK, at.z), id).toBeGreaterThan(.35); } expect(zone.jobs.length).toBeGreaterThan(4);
+  const { hidden = [], views = [] } = zone.finds!; expect(hidden.length).toBeGreaterThan(5); expect(views.length).toBe(1); for (const f of hidden) expect(clear(f.on!.at.x, f.on!.at.y + .1, f.on!.at.z), f.id).toBeGreaterThan(.25);
+  // the robe: from the street to the steps in the railing, and along the net to it; and from the street into the yard, for whom the felt floors end
+  const free = (a: readonly [number, number], b: readonly [number, number], y: number, room: number): void => { for (let t = 0; t <= 1; t += .02) { const x = a[0] + (b[0] - a[0]) * t, q = a[1] + (b[1] - a[1]) * t; expect(clear(x, y, MID + q), `${x.toFixed(1)}, ${q.toFixed(1)}`).toBeGreaterThan(room); } };
+  const hatch = HATCHES.find((h) => h.side > 0 && h.x > 0)!; free([hatch.x, 8.9], [hatch.x, 9.9], DECK + .05, .25); free([hatch.x - 1.4, 11.4], [ROBE.x, ROBE.q], DECK - NET.down + .1, .25); free([-70, .6], [-86, .6], DECK, .6); free([-86, .6], [-86, -8], DECK, .6);
+  // (nobody of the street stands or walks in a gang's ground)
+  const all = [...people.stands.map((s) => s.at), ...[...people.crowd!.places, ...people.rounds].flatMap(({ along }) => along.flatMap((a, i) => (along[i + 1] ? Array.from({ length: 11 }, (_, k) => ({ x: a.x + (along[i + 1]!.x - a.x) * k / 10, z: a.z + (along[i + 1]!.z - a.z) * k / 10 })) : [a])))]; for (const { box, id } of zone.camps) for (const { x, z } of all) expect(x > box.min.x && x < box.max.x && z > box.min.z && z < box.max.z, `${id}: ${x.toFixed(1)}, ${(z - MID).toFixed(1)}`).toBe(false);
+});
 test('no art piece stands inside a house or a stall', () => { for (const [name, x, q, , up = 0] of HANDS) expect(Math.min(...CITY.map((b) => gap(b, x, DECK + up + .05, MID + q))), `${name} at ${x}, ${q}`).toBeGreaterThan(.1); });
 test('the people have room where they stand and on their way', () => {
-  for (const { id, at } of people.stands) { expect(clear(at.x, at.y, at.z), id).toBeGreaterThan(.2); for (const o of people.stands) if (o.id !== id) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z), `${id} and ${o.id}`).toBeGreaterThan(.9); }
+  // (somebody who is at the same place twice a day is not in his own way)
+  for (const { id, at, is } of people.stands) { expect(clear(at.x, at.y, at.z), id).toBeGreaterThan(.2); for (const o of people.stands) if (o.id !== id && !(is && o.is === is)) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z), `${id} and ${o.id}`).toBeGreaterThan(.9); }
   for (const { id, along } of people.rounds) for (let i = 0; i + 1 < along.length; i++) for (let t = 0; t <= 1; t += .1) { const a = along[i]!, b = along[i + 1]!, x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t; expect(clear(x, DECK, z), `${id}, ${x.toFixed(1)} ${(z - MID).toFixed(1)}`).toBeGreaterThan(.45); }
+});
+test('three of them have a day: at every hour each is in one place, and in three or more over the day', () => {
+  const days = new Map<string, (typeof people.stands)[number][]>(); for (const s of people.stands) if (s.is) days.set(s.is, [...(days.get(s.is) ?? []), s]); expect(days.size).toBeGreaterThan(2);
+  for (const [who, all] of days) { for (let h = .5; h < 24; h++) expect(all.filter(({ hours: [a, b] = [0, 24] }) => (a < b ? h >= a && h < b : h >= a || h < b)).length, `${who} at ${h}`).toBe(1); expect(new Set(all.map(({ at }) => `${at.x} ${at.z}`)).size, who).toBeGreaterThan(2); }
 });
 test('the gang stands free, apart, in its own box, and far from where he arrives, eats and leaves', () => {
   for (const { box, bands, mark } of zone.camps) {
     for (const b of bands) for (const { at, own } of b) { expect(own).toBeTruthy(); expect(clear(at.x, at.y, at.z)).toBeGreaterThan(.45); expect(at.x > box.min.x && at.x < box.max.x && at.z > box.min.z && at.z < box.max.z).toBe(true); for (const o of b) if (o.at !== at) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z)).toBeGreaterThan(1.4); }
     for (const k of ['stop', 'tea', 'window', 'wards']) expect(Math.abs(zone.spots![k]!.at.x - mark.x), k).toBeGreaterThan(18);
-    for (const { id, at } of people.stands) expect(at.x < box.min.x - 2, id).toBe(true);
+    for (const { id, at } of people.stands) expect(at.x < box.min.x - 2 || at.x > box.max.x + 2 || at.z < box.min.z - 2 || at.z > box.max.z + 2, id).toBe(true);
   }
 });
 test('half of the furniture is balsa and half oak, one of either looks like the other, and none stands in something else', () => {

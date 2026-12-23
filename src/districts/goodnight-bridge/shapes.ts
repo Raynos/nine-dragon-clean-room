@@ -5,6 +5,7 @@ import type { Block } from '../../look/kit/block';
 import { streetShapes } from '../../look/street/look';
 import type { Shapes } from '../../zone/city/shapes';
 import type { Soft } from '../../move/catches';
+import { cart, cartStops, robe } from './cart';
 import { coveredWay } from './covered';
 import { edges, flatStops, flatsAway } from './edges';
 import { home, homeStops } from './home';
@@ -18,15 +19,16 @@ import { handStops } from './hands';
 import { PLAN } from './plan';
 import { stairFoot, stairStops } from './stair';
 import { studio, studioStops } from './studio';
+import { title } from './title';
 import { west, westStops } from './west';
 import { WEST_GATE } from './where';
 import { p } from '../../look/things/make';
 
 interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw?: number; edge?: 1 | -1 }
-export function byHand(b: Block): void { bars(b.walls); railings(b); nets(b.walls); poles(b.walls); gateHouse(b); gateHouse(b, WEST_GATE, 401, p('wood-planks', [.3, .62, .5], { grime: .6, wet: .35 })); homesAround(b); west(b); stairFoot(b); studio(b); coveredWay(b); flatsAway(b); lampStall(b); planBoard(b); cloth(b); home(b); }
+export function byHand(b: Block): void { bars(b.walls); railings(b); nets(b.walls); poles(b.walls); gateHouse(b); gateHouse(b, WEST_GATE, 401, p('wood-planks', [.3, .62, .5], { grime: .6, wet: .35 })); homesAround(b); west(b); stairFoot(b); studio(b); coveredWay(b); flatsAway(b); lampStall(b); planBoard(b); cloth(b); home(b); cart(b); robe(b); title(b); }
 /** what gives way: the nets, and furniture of balsa */
 export const softsOf = (): Soft[] => [...netFloors().map((b, i): Soft => ({ ...b, id: `goodnight-bridge net ${i}`, kind: 'net' })), ...balsa()];
 /** what of ours one bumps into, stands on or hides behind */
-export const solidsOf = (): Flat[] => [...deckStops(), ...studioStops(), ...gateStops(), ...stairStops(), ...westStops(), ...flatStops(), ...lampStops(), ...planStop(), ...homeStops(), ...handStops().map(({ at: [x, y, z], half: [hx, hy, hz], turn }) => ({ x, y: y + hy, z, hx, hy, hz, yaw: turn * Math.PI / 180 }))];
+export const solidsOf = (): Flat[] => [...deckStops(), ...studioStops(), ...gateStops(), ...stairStops(), ...westStops(), ...flatStops(), ...lampStops(), ...cartStops(), ...planStop(), ...homeStops(), ...handStops().map(({ at: [x, y, z], half: [hx, hy, hz], turn }) => ({ x, y: y + hy, z, hx, hy, hz, yaw: turn * Math.PI / 180 }))];
 export const stops = ({ yaw = 0, ...q }: Flat): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
 export const shapes: Shapes = () => { const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); plates(look.wet); return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hx * q.hz > .2 && q.hy > .2).map((q) => ({ ...q, yaw: q.yaw ?? 0 }))], ground: { solids: [...own.map(stops), ...edges().map(stops), ...oak()] } }; };

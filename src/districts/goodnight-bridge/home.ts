@@ -23,6 +23,8 @@ const PARTY = -1.95, /** the back wall's second skin */ SKIN = .2;
 export const INSIDE = { x0: PARTY + .05, x1: (X1 - X0) / 2 - .16, z0: -(H.to - H.from) / 2 + .16, z1: (H.to - H.from) / 2 - .16 } as const;
 /** where the line was in the first year, a hand's width, and where it is now, after eleven */
 export const LINE = { first: 0, hand: .15, now: 11 * .15 } as const;
+/** the lamp over his half: their story puts it out, and the house keeps to that (look.ts) */
+export const HIS = { lit: true, at: [1.5, 2.05, 2.25] as const };
 /** a place in the room, as the city has it */
 export const inRoom = (x: number, z: number, up = 0): { x: number; y: number; z: number } => ({ x: ROOM.at[0] + x, y: DECK + .03 + up, z: ROOM.at[2] + z });
 
@@ -54,7 +56,7 @@ export function home(b: Block): void {
     // his bed on its end, its legs into the room, the blanket tied round it
     { const { x, z, hx, hz, high } = ON_END; s.box([x - hx, .03, z - hz], [x - hx + .06, high, z + hz], LEG); s.box([x - hx + .06, .08, z - hz + .02], [x + .06, high - .05, z + hz - .02], SHEET, { bevel: .05 }); for (const y of [.5, 1.35]) s.box([x - hx + .05, y, z - hz + .01], [x + .075, y + .04, z + hz - .01], dyed([.3, .2, .1])); for (const y of [.14, high - .1]) for (const c of [-1, 1]) s.box([x - .06, y - .025, z + c * (hz - .04) - .025], [x + hx, y + .025, z + c * (hz - .04) + .025], LEG); }
     // the lamp over his half: a tin shade on a wire. (His one coat hangs on a nail beside it: hands.ts)
-    s.tube([[1.5, 3, 2.3], [1.5, 2.36, 2.3]], .007, plain([.03, .03, .03]), 4); s.tube([[1.5, 2.28, 2.3], [1.5, 2.36, 2.3]], .15, IRON, 12, true); s.tube([[1.5, 2.2, 2.3], [1.5, 2.29, 2.3]], .04, plain([1, .76, .42], { glow: .9 }), 8, true); s.lamp({ at: [1.5, 2.05, 2.25], colour: [1, .74, .42], power: 17, reach: 5, kind: 'lamp' });
+    s.tube([[1.5, 3, 2.3], [1.5, 2.36, 2.3]], .007, plain([.03, .03, .03]), 4); s.tube([[1.5, 2.28, 2.3], [1.5, 2.36, 2.3]], .15, IRON, 12, true); s.tube([[1.5, 2.2, 2.3], [1.5, 2.29, 2.3]], .04, plain([1, .76, .42], { glow: .9 }), 8, true); s.lamp({ at: [...HIS.at], colour: [1, .74, .42], power: 17, reach: 5, kind: 'lamp' });
     // her lamp, which is out, over the table; and her mirror on the party wall
     s.tube([[1.76, 3, -.55], [1.76, 2.2, -.55]], .007, plain([.03, .03, .03]), 4); s.tube([[1.76, 2.1, -.55], [1.76, 2.2, -.55]], .16, IRON, 12, true); s.tube([[1.76, 2.03, -.55], [1.76, 2.11, -.55]], .04, plain([.3, .3, .28], { wet: .9 }), 8, true);
     s.box([PARTY + .05, 1.12, -.66], [PARTY + .075, 1.82, -.2], LEG, { bevel: .01 }); s.box([PARTY + .072, 1.16, -.62], [PARTY + .08, 1.78, -.24], plain([.3, .36, .38], { wet: 1 }));

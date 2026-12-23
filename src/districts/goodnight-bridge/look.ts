@@ -11,7 +11,7 @@ import { cloths } from './cloths';
 import { curtains } from './covered';
 import { furniture } from './furniture';
 import { hands } from './hands';
-import { homeThings } from './home';
+import { HIS, homeThings, inRoom } from './home';
 import { PLAN } from './plan';
 import { softsOf } from './shapes';
 import { SCREEN } from './where';
@@ -25,5 +25,6 @@ async function giant(): Promise<THREE.Object3D[]> {
 }
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const { prints, ...drawn } = await shapesOf(card.id, { phone }), set = furniture(), [screen, put, show, red, rooms] = await Promise.all([giant(), hands(), cloths(), set.things(), homeThings()]);
-  return { ...drawn, look: { ...drawn.look, movers: [...blown(), ...curtains()] }, ground: { ...drawn.ground, solids: drawn.ground?.solids ?? [], softs: softsOf() }, things: [...streetThings(PLAN, prints), ...screen, ...put, ...show, ...red, ...rooms], zone, draw: (dt) => set.draw(dt), begin: (game) => set.begin(game) };
+  const over = inRoom(HIS.at[0], HIS.at[2], HIS.at[1]), his = drawn.lamps?.findIndex(({ at: [x, y, z] }) => Math.hypot(x - over.x, y - over.y, z - over.z) < .2) ?? -1;
+  return { ...drawn, carries(h) { if (his >= 0) h.level(his, HIS.lit ? 1 : 0, true); }, look: { ...drawn.look, movers: [...blown(), ...curtains()] }, ground: { ...drawn.ground, solids: drawn.ground?.solids ?? [], softs: softsOf() }, things: [...streetThings(PLAN, prints), ...screen, ...put, ...show, ...red, ...rooms], zone, draw: (dt) => set.draw(dt), begin: (game) => set.begin(game) };
 }
