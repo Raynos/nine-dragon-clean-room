@@ -28,7 +28,8 @@ export function stone(s: Set4, alone = false): void {
   w(x0, -77.5, F - 0.3, 15.6, z1, z1 + 1.2); w(-72.5, -59.2, F - 0.3, 15.6, z1, z1 + 1.2); w(-56.8, x1, F - 0.3, 15.6, z1, z1 + 1.2); w(-59.2, -56.8, F + 2.6, 15.6, z1, z1 + 1.2); w(x0, x1, 15.6, ROOF, z1, z1 + 1.2);
   w(x0 - 1.2, FORE.x1 + 0.4, ROOF, ROOF + 0.6, FORE.z0 - 1, z1 + 1.2, ROCK);
   // rock at both sides of the nave's end, where the city has none: solid too
-  s.box(FORE.x0 - 1.2, FORE.x0 - 0.02, F - 2, ROOF, FORE.z0 - 3.6, z0 - 1.2, ROCK); s.box(FORE.x1 + 0.02, FORE.x1 + 1.2, F - 2, ROOF, FORE.z0 - 3.6, FORE.z1 + 1.2, ROCK);
+  // (6 cm before the city's own rock, which has lit windows painted on it)
+  s.box(FORE.x0 - 1.2, FORE.x0 + 0.06, F - 2, ROOF, FORE.z0 - 3.6, z0 - 1.2, ROCK); s.box(FORE.x1 - 0.06, FORE.x1 + 1.2, F - 2, ROOF, FORE.z0 - 3.6, FORE.z1 + 1.2, ROCK);
   for (const x of ROWS) for (const z of PIERS) pier(s, x, z, alone); for (const x of [-68.6, -59.5, -46.5, -37.4]) pier(s, x, -51.75, alone);
   ground([x0, F - 0.4, z0], [x1, F, 0], PAVING); ground([FORE.x0, F - 0.4, FORE.z0 - 1], [FORE.x1, F, z0], PAVING); ground([-63.4, F - 0.4, 0], [x1, F, z1 + 1.2], PAVING);
   for (let i = 0; i < 17; i++) { const y = F + (2.8 / 17) * (i + 1); ground([x0, y - 0.3, 0.02 + 0.3 * i], [-63.4, y, i < 16 ? 0.34 + 0.3 * i : z1], TREAD); s.shape.box([-63.42, F, 0.02 + 0.3 * i], [-63.4, y, i < 16 ? 0.32 + 0.3 * i : z1], STONE); }
@@ -37,7 +38,7 @@ export function stone(s: Set4, alone = false): void {
   const PLANK: Paint = { ...P.planks, tint: [0.62, 0.44, 0.28] }, wood = (a: number, b: number, y0: number, y1: number, from = -59.4, to = -58.6): void => { for (let x = a; x < b - 0.01; x += 0.62) s.box(x, Math.min(b, x + 0.6), y0, y1, from, to + 0.06 * hash2(Math.round(x * 9), 4), PLANK, SEEN); };
   // (four piers of the nave stand in it and a finger out of it. They end outside this hall, so the city draws them, bare: the planks go on before them, right behind the rails)
   for (const x of [-68.6, -59.5, -46.5, -37.4]) { const a = Math.max(x - 1.83, FORE.x0), b = Math.min(x + 1.83, FORE.x1); w(a, b, F - 0.3, 24, -58.52, -58.42, { ...PLANK, tint: [0.2, 0.14, 0.09] }); wood(a, b, F - 0.3, 24, -58.42, -58.37); w(a, b, 24, ROOF, -58.52, -58.37); }
-  const { x: d, half: o } = DOORS; wood(-69, d - o, F - 0.3, 24); wood(d + o, -37, F - 0.3, 24); wood(d - o, d + o, 10.6, 24); for (const [a, b, y] of [[-69, d - o, F - 0.3], [d + o, -37, F - 0.3], [d - o, d + o, 10.6]] as const) s.box(a, b, y, 24, -59.5, -58.5, P.planks, { unseen: true });
+  const { x: d, half: o } = DOORS, DARK: Paint = { ...PLANK, tint: [0.2, 0.14, 0.09] }; for (const [a, b, y] of [[-69, d - o, F - 0.3], [d + o, -37, F - 0.3], [d - o, d + o, 10.6]] as const) w(a, b, y, 24, -59.5, -59.42, DARK); /* (or the day shows between two boards) */ wood(-69, d - o, F - 0.3, 24); wood(d + o, -37, F - 0.3, 24); wood(d - o, d + o, 10.6, 24); for (const [a, b, y] of [[-69, d - o, F - 0.3], [d + o, -37, F - 0.3], [d - o, d + o, 10.6]] as const) s.box(a, b, y, 24, -59.5, -58.5, P.planks, { unseen: true });
   for (const y of [9.2, 14, 19]) for (const [a, b] of [[FORE.x0, d - o - 0.05], [d + o + 0.05, FORE.x1]] as const) s.shape.box([a, y, -58.55], [b, y + 0.3, -58.3], P.wood, { bevel: 0.02 });
   for (const e of [-1, 1]) { const x = d + e * (o + 0.03); s.box(x - 0.06, x + 0.06, F, 10.5, -58.4, -56.7, P.red, { bevel: 0.02 }); s.shape.box([x - 0.09, F + 1, -57], [x + 0.09, F + 1.3, -56.9], P.brass); }
 }
@@ -46,6 +47,9 @@ function screen(s: Set4): void {
   const { x: d, half: o } = DOORS, z = -58.95; s.box(d - o, d + o, F, 10.6, z - 0.15, z + 0.15, P.planks, { unseen: true });
   for (const e of [-1, 1]) { const a = Math.min(d, d + e * o) + 0.015, b = Math.max(d, d + e * o) - 0.015; s.shape.box([a, F + 0.02, z - 0.07], [b, 10.55, z + 0.07], P.red, { bevel: 0.02 }); for (const y of [F + 0.5, F + 2.6]) s.shape.box([a + 0.08, y, z + 0.07], [b - 0.08, y + 0.2, z + 0.12], P.wood, { bevel: 0.015 }); s.shape.box([d + e * 0.2 - 0.05, F + 1, z + 0.07], [d + e * 0.2 + 0.05, F + 1.35, z + 0.15], P.brass, { bevel: 0.02 }); }
   s.shape.box([d - 1.5, F + 1.65, z + 0.12], [d + 1.5, F + 1.82, z + 0.26], P.wood, { bevel: 0.02 }); s.lamp([d, F + 3.9, z + 1.2], WARM, 16, 9);
+  // a shade on an arm out of the planks, over whoever sits against them (One Bed, Two Men): before their faces, not over their hats
+  const sx = -52.95, sy = F + 2.4, sz = -57.1; s.shape.tube([[sx, sy + 0.12, -58.4], [sx, sy + 0.34, -57.9], [sx, sy + 0.34, sz - 0.1], [sx, sy + 0.2, sz]], 0.016, P.iron, 6); s.shape.tube([[sx, sy + 0.2, sz], [sx, sy + 0.12, sz]], 0.06, P.iron, 10, true); s.shape.tube([[sx, sy + 0.12, sz], [sx, sy + 0.09, sz]], 0.19, P.iron, 16, true);
+  s.shape.tube([[sx, sy + 0.08, sz], [sx, sy, sz]], 0.045, { scan: 'plain', tint: [1, 0.6, 0.31], glow: 0.8 }, 10, true); s.lamp([sx, sy - 0.05, sz], WARM, 8, 7);
   // (over the wooden wall one would see the empty nave)
   s.box(FORE.x0 - 0.1, FORE.x1 + 0.1, 24, ROOF, z - 0.5, z - 0.1, ROCK, { ghost: true });
   const at = 12.02, low = 12.7; s.box(-77.6, -72.4, low, 15.7, at, at + 0.2, P.planks, { unseen: true });

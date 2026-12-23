@@ -9,11 +9,11 @@
 //   Only here  the light belongs to nobody. The river turns it, and a whole town eats under it.
 //   Sound      the river going over, a low note from the wheels, chopsticks.
 import type { Card } from '../../zone/city/district';
-import { BOX, DOORS, FLOOR, HALL, WOOD } from './where';
+import { BOX, DOORS, FLOOR, HALL, SLAB, WOOD } from './where';
 
 const mark = (x: number, z: number, deg: number, y = FLOOR) => ({ at: { x, y: y + 0.05, z }, facing: (deg * Math.PI) / 180 });
 export const card: Card = {
-  id: 'first-station', number: 13, name: 'First Station', box: BOX, covers: [BOX], unpainted: [BOX], gone: [WOOD], open: true, stops: { stop: 'First Station' },
+  id: 'first-station', number: 13, name: 'First Station', box: BOX, covers: [BOX, SLAB], unpainted: [BOX], gone: [WOOD], open: true, stops: { stop: 'First Station' },
   // (facing: 0 looks along +z, to the front door; 180 to the far wall)
   spots: {
     stop: mark(-67.5, -7.6, 180), trader: mark(-57.6, -16.6, 90), 'trader-keeper': mark(HALL.x1 + 0.95, -16.6, -90), noodles: mark(-65.6, -4, 0), 'noodles-keeper': mark(-65.6, -2.15, 180),

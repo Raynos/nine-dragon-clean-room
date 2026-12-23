@@ -23,6 +23,8 @@ export const SHOPS = { west: [[-35.5, 4.4], [-30, 4.4], [-24.6, 4.4]], east: [[-
 export const PHONE: Vec = { x: -50.4, y: FLOOR, z: -46.2 };
 /** the double doors in the wooden wall. The city has them at x -50.4, where one looks at a bare wall; ours open on the tables */
 export const DOORS = { x: -64, half: 1.75 } as const;
+/** the city's floor in the gap between two piers of the wheels' nave: it reaches into this hall and flickers through its paving */
+export const SLAB = { min: { x: -51.95, y: 6.3, z: -62.8 }, max: { x: -48.65, y: 7.3, z: -54.4 } } as const;
 /** the city's own wooden wall: it goes */
 export const WOOD = { min: { x: -69.1, y: 3.9, z: -59.6 }, max: { x: -36.9, y: 24.1, z: -58.4 } } as const;
 /** the two stores in the east wall, by the far end, that somebody has shut and sits on: which of SHOPS.east, and the floor before them */
