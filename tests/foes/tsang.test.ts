@@ -4,7 +4,7 @@ import { CARELESS, ORDINARY, type Skill } from '../../src/combat/bot';
 import { Ropes, TSANG, tsangIn, type TsangEvent } from '../../src/foes/bosses/tsang';
 import { HANDS } from '../../src/kit/less';
 import { M } from '../../src/metrics';
-import { SLOW, byKeys, type Keys } from './by-keys';
+import { PAGED, byKeys, type Keys } from './by-keys';
 import { yard } from './yard';
 
 const Y = 50;
@@ -48,9 +48,9 @@ describe('Tsang', () => {
   // (his street is open from the first hour on. Tries follow each other, and he goes easier on whoever has lost to him)
   it('is beaten within three tries by a slow hand that misses one sign in three', { timeout: 110_000 }, async () => {
     const goes: Awaited<ReturnType<typeof fights>>[][] = [];
-    for (let go = 1; go <= 9; go++) { const all: Awaited<ReturnType<typeof fights>>[] = []; for (let tries = 0; tries < 3 && !all.at(-1)?.won; tries++) all.push(await fights(SLOW, 100 * go + tries, tries)); goes.push(all); }
+    for (let go = 1; go <= 9; go++) { const all: Awaited<ReturnType<typeof fights>>[] = []; for (let tries = 0; tries < 3 && !all.at(-1)?.won; tries++) all.push(await fights(PAGED, 100 * go + tries, tries)); goes.push(all); }
     if (process.env.SAY) for (const all of goes) console.log('TSANG misses one in three', all.map((x) => `${x.won ? 'won' : `lost in ${x.round}`} ${x.t.toFixed(0)}s hp ${(x.hp * 100).toFixed(0)} by ${JSON.stringify(x.by)}`).join(' | '));
-    // (about every second single go, by keys on the page too: tools/walks/by-a-slow-hand.mjs)
-    expect(goes.filter((all) => all.at(-1)!.won).length).toBeGreaterThanOrEqual(8); expect(goes.filter((all) => all[0]!.won).length).toBeGreaterThanOrEqual(3);
+    // (by keys on the page, tools/walks/by-a-slow-hand.mjs: 6 of 15 single goes, 6 of 7 times within three)
+    expect(goes.filter((all) => all.at(-1)!.won).length).toBeGreaterThanOrEqual(8); expect(goes.filter((all) => all[0]!.won).length).toBeGreaterThanOrEqual(2);
   });
 });
