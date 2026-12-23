@@ -7,7 +7,7 @@ const go = async (w, what, way) => {
   for (const [i, [x, q, y, near = .5]] of way.entries()) { await heals(w); await w.e.walk(x, MID + q, near, 14, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - MID - q) > near + .6 || Math.abs(v.y - y) > 1.2) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${y}, ${MID + q}; is ${w.text(v)}`); }
   return w.check(what, true, w.text(await w.is()));
 };
-const STREET = [[-52, -1, DECK], [-62, 0, DECK], [-80, 0, DECK], [-96, 0, DECK], [-100.65, 1.6, DECK]], STAIR = [[-100.4, 5, DECK], [-100.4, 8.25, DECK], [-107.6, 8.25, HALF], [-107.6, 6.4, HALF], [-100.3, 6.4, LOFT], [-100.3, 4.3, LOFT], [X, 4.3, LOFT]], IN = [[X, 1, LOFT], [X, -6.4, LOFT]];
+const STREET = [[-52, -1, DECK], [-62, 0, DECK], [-80, 0, DECK], [-96, 0, DECK], [-100.65, 1.6, DECK]], STAIR = [[-100.4, 5, DECK], [-100.4, 8.25, DECK], [-107.6, 8.25, HALF], [-107.6, 6.4, HALF, .25], [-100.3, 6.4, LOFT, .22], [-100.3, 4.3, LOFT], [X, 4.3, LOFT]], IN = [[X, 1, LOFT], [X, -6.4, LOFT]];
 const ROUND = [[-107.05, -5.4, LOFT], [-107.05, -.8, LOFT], [-100.95, -.8, LOFT], [-100.95, -5.4, LOFT], [X, -6.4, LOFT]];
 const back = (way) => [...way].reverse();
 export default [
