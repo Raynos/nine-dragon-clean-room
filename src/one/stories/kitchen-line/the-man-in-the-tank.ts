@@ -85,10 +85,12 @@ class Pond {
   stop(): void { this.mesh.removeFromParent(); this.mesh.geometry.dispose(); this.by.dispose(); }
 }
 
-interface Things { drum: THREE.Group; lids: THREE.Group[]; shoe: THREE.Group; kettle: THREE.Group; stool: THREE.Group; buckets: THREE.Group[]; blanket: THREE.Group; line: THREE.Group; pond: Pond; solid: ReturnType<Tools['o']['fight']['phys']['addStatic']> | null; nav: GridNav | null; /** the lid: 0 shut, 1 off */ off: number; clock: number }
+interface Things { drum: THREE.Group; lids: THREE.Group[]; shoe: THREE.Group; kettle: THREE.Group; stool: THREE.Group; buckets: THREE.Group[]; blanket: THREE.Group; line: THREE.Group; pond: Pond; solid: ReturnType<Tools['o']['fight']['phys']['addStatic']> | null; veil: ReturnType<Tools['o']['fight']['phys']['addStatic']> | null; nav: GridNav | null; /** the lid: 0 shut, 1 off */ off: number; clock: number }
 const things = new WeakMap<Tools, Things>();
 /** its wall, sixteen boxes round; the roof is its floor */
 const solids = (): BoxCol[] => Array.from({ length: 16 }, (_, i): BoxCol => { const a = (i / 16) * PI * 2; return { x: C.x + Math.sin(a) * R, y: C.y + HIGH / 2, z: C.z + Math.cos(a) * R, hx: 0.56, hy: HIGH / 2, hz: 0.06, rot: turn('y', a) }; });
+/** the two lids as they lean against its rim in the end: the lens keeps out of them, or it stood behind boards in the fight */
+const LEANS = { x: C.x + 3, y: C.y + 1.12, z: C.z, hx: 1.35, hy: 0.09, hz: 2.3, rot: turn('z', -0.98), fixed: true };
 const ease = (k: number): number => { const x = Math.min(1, Math.max(0, k)); return x * x * (3 - 2 * x); };
 /** First the western half folds over the other, then both slide off to the east and lean against the wall there (`rack` turns them: in it, that is -z) */
 function lids(it: Things): void {
@@ -98,6 +100,7 @@ function lids(it: Things): void {
     if (i === 0 && fold > 0 && fold < 1) g.rotation.set(-PI * fold, 0, 0, 'YXZ'); else if (i === 0 && fold >= 1) g.rotation.set(0, PI, 0, 'YXZ'); if (slide > 0) g.rotation.set(-slide * (PI - 0.98), PI, 0, 'YXZ');
   }
 }
+function veils(t: Tools): void { const it = things.get(t)!, { phys } = t.o.fight; if (it.off >= 1 && !it.veil) it.veil = phys.addVeils([LEANS]); else if (it.off < 1 && it.veil) { phys.world.removeRigidBody(it.veil); it.veil = null; } }
 /** once a picture, when all bodies stand: he floats on his face, his hands before him; the shoe turns over */
 function floats(t: Tools, dt: number): void {
   const it = things.get(t)!, { cast } = t; it.clock += dt; if (t.o.near(C, 26)) it.pond.draw();
@@ -114,7 +117,7 @@ const way = (h: Vec): Vec => (h.y > TOPS.low - 1.5 ? on(0, R + 0.5) : h.y > TOPS
 // ---------------------------------------------------------------- up there
 function tank(t: Tools): Act {
   const it = things.get(t)!, { hero } = t.o.game; let lifts = false; const lift = { id: `${ID} lid`, at: on(0.9, R + 0.2, 0.9), reach: 2.1, word: 'Lift', press: () => { if (lifts) return; lifts = true; t.o.game.sound('plank', C); } };
-  return { offers: () => (!lifts && hero.pos.y > TOPS.low - 1 ? [lift] : []), to: () => way(hero.pos), draw: (dt) => floats(t, dt), tick(dt) { wet(t, dt); if (!lifts) return; const was = it.off; it.off = Math.min(1, it.off + dt / 2.4); lids(it); if (was < 0.97 && it.off >= 0.97) t.o.game.sound('hit_metal', on(0, -R)); if (it.off >= 1) t.done(); } };
+  return { offers: () => (!lifts && hero.pos.y > TOPS.low - 1 ? [lift] : []), to: () => way(hero.pos), draw: (dt) => floats(t, dt), tick(dt) { wet(t, dt); if (!lifts) return; const was = it.off; it.off = Math.min(1, it.off + dt / 2.4); lids(it); veils(t); if (was < 0.97 && it.off >= 0.97) t.o.game.sound('hit_metal', on(0, -R)); if (it.off >= 1) t.done(); } };
 }
 /** The shoe, then the three who want it, then the stair with its blanket */
 function page(t: Tools): Act {
@@ -140,22 +143,22 @@ function page(t: Tools): Act {
 function ups({ cast }: Tools): void { for (const [i, who] of (['kettle-woman', 'kam'] as const).entries()) { const s = cast.put(who, { x: FROM[i].x, z: FROM[i].z, y: C.y, facing: PI }); s.bears = i ? 'before' : 'folded'; s.goes(TO[i].x, TO[i].z, Math.atan2(BLANKET.x - TO[i].x, BLANKET.z - TO[i].z), 1.4); } }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'kettle-woman', roles: ROLES,
+  quest: ID, giver: 'kettle-woman', roles: ROLES,
   places: { 'roof-tank-stair': KETTLE, 'roof-tank': on(0, R + 0.5) },
   stands: { [`${ID}/kettle`]: { at: side(0.55, 1.6), facing: STREET.facing + PI - 0.3 } },
   follows: ['page'], acts: { tank, page },
   begin(t) {
     const { props } = t, pond = new Pond(), rack = new THREE.Group(); rack.position.set(C.x, C.y, C.z); rack.rotation.y = -PI / 2; props.group.add(pond.mesh, rack);
-    things.set(t, { drum: props.add(drum, C), lids: [0, 1].map(() => { const g = props.add(lid); rack.add(g); return g; }), shoe: props.add(shoe), kettle: props.add(kettle), stool: props.add((s) => stool(s)), buckets: [0, 1].map(() => props.add(bucket)), blanket: props.add(blanket, BLANKET, 0.25), line: props.add(line, on(0.35, 3.3, 0.02)), pond, solid: null, nav: null, off: 0, clock: 0 });
+    things.set(t, { drum: props.add(drum, C), lids: [0, 1].map(() => { const g = props.add(lid); rack.add(g); return g; }), shoe: props.add(shoe), kettle: props.add(kettle), stool: props.add((s) => stool(s)), buckets: [0, 1].map(() => props.add(bucket)), blanket: props.add(blanket, BLANKET, 0.25), line: props.add(line, on(0.35, 3.3, 0.02)), pond, solid: null, veil: null, nav: null, off: 0, clock: 0 });
   },
   sets(t, step) {
     const it = things.get(t)!, { cast, o } = t, { quests } = o.visit, there = quests.open(t.quest) || quests.on(ID), found = quests.past(ID, 'page'), up = !!step && found && o.near(C, 14); if (!it.solid) it.solid = o.fight.phys.addStatic(solids());
-    it.drum.visible = it.pond.mesh.visible = true; it.off = step === 'page' || found || quests.done(ID) ? 1 : 0; for (const g of it.lids) g.visible = true; lids(it); it.shoe.visible = step === 'page'; it.blanket.visible = it.line.visible = up;
+    it.drum.visible = it.pond.mesh.visible = true; it.off = step === 'page' || found || quests.done(ID) ? 1 : 0; for (const g of it.lids) g.visible = true; lids(it); veils(t); it.shoe.visible = step === 'page'; it.blanket.visible = it.line.visible = up;
     if (there && !found) cast.put('clerk', { x: C.x, y: C.y, z: C.z, facing: 0 }).looks = () => null; else cast.hide('clerk');
     // (a moment after it they still stand up there; whoever comes back later meets her in the street, and Kam with his buckets)
     if (up) return; const mine = there && !(step && quests.on(ID) && found); it.kettle.visible = it.stool.visible = there; for (const b of it.buckets) b.visible = there; if (!there) return cast.hide('kettle-woman', 'kam');
     const { facing } = STREET; cast.put('kettle-woman', { ...KETTLE, facing }).bears = 'folded'; cast.put('kam', { ...KAM, facing: facing - (mine ? 0.35 : 0) }).bears = 'before'; const s = side(-0.62, 0.05), k = side(-0.62, 0.05, 0.42); it.stool.position.set(s.x, s.y, s.z); it.kettle.position.set(k.x, k.y, k.z); it.kettle.rotation.y = 0.6;
     for (const [i, b] of it.buckets.entries()) { const p = side(1.95 + i * 0.36, 0.3); b.position.set(p.x, p.y, p.z); }
   },
-  end(t) { const it = things.get(t); if (!it) return; it.pond.stop(); (t.o.game.hero as { wade?: number }).wade = 1; if (it.solid) { t.o.fight.phys.world.removeRigidBody(it.solid); it.solid = null; } },
+  end(t) { const it = things.get(t); if (!it) return; it.pond.stop(); (t.o.game.hero as { wade?: number }).wade = 1; if (it.solid) { t.o.fight.phys.world.removeRigidBody(it.solid); it.solid = null; } if (it.veil) { t.o.fight.phys.world.removeRigidBody(it.veil); it.veil = null; } },
 };
