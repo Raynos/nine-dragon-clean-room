@@ -24,12 +24,16 @@ const beat = deep(2.6, 1.7), turn = deep(12.6, 1.7), guard = (s: number, q: numb
 const sides = [[-.6, .2], [-.6, 3.2], [15, .2], [15, 3.2]].map(([s, q]) => deep(s!, q!)), px = sides.map((p) => p.x), pz = sides.map((p) => p.z);
 /** with the spots as the card has them now: after mission 6 they are others */
 export const zoneNow = ({ spots } = card): Ground => ({
-  id: 'stair-street', name: 'Red Door', levels: [1, 3], keeps: 'red-door', rares: [],
+  id: 'stair-street', name: 'Red Door', levels: [1, 3], keeps: 'red-door',
+  // before the first carts she is up here, at the south end of the rail; until two she is down on the stair.
+  // (Not once the theatre lies there: then he himself gets up at that place)
+  rares: spots.south && !('heap-top' in spots) ? [{ id: 'red-thread', name: 'Red Thread', from: 2, to: 6, days: 6, at: ['rail'], level: 3, foe: { kind: 'rope_dart', variant: 'red_thread', facing: BACK }, spots: { rail: spots.south.at } }] : [],
   jobs: [
     { id: 'red-door.no-toll', name: 'Nobody pays to climb', text: 'Beat the gang on the stair tower', of: 4, counts: (f) => f.den === TOWER, at: up(-23, 11) },
     // (once the theatre lies there the two who give and take the parcel are gone, and the heap covers the ground he would hold)
     ...('heap-top' in spots ? [] : [workOf('red-door.parcel', 'Up to the rail', 'Fetch the parcel from the old one', { kind: 'bring', take: { at: by('old-one'), word: 'Take the parcel' }, give: { at: by('looks-out'), word: 'Hand it over' }, to: 'Bring it to the one at the rail' })]),
     { id: 'red-door.kitchen', name: 'What the kitchens need', text: 'Beat the thieves in the lane', of: 3, counts: (f) => f.den === LANE, at: deep(25, 2.2) },
+    { id: 'red-door.badge', name: 'Send them down again', text: 'Beat whoever leads the patrol', of: 1, counts: (f) => f.den === PATROL && f.rank === 'elite', at: beat },
     ...('heap-top' in spots ? [] : [workOf('red-door.terrace', 'The terrace stays open', 'Hold the terrace', { kind: 'hold', at: up(1.5, 4.4), word: 'Stand here', reach: 5, secs: 45, level: 3, from: [up(-6.6, 3), up(13.4, 4.6)], men: [OWN.cleaver!, OWN.runner!, OWN.docker!, OWN.cleaver!] })]),
   ],
   camps: [{ id: TOWER, name: 'Tower toll', level: 2, respawn: 45, mark: up(-23, 11), box: { min: { x: Math.min(...x), y: 191, z: Math.min(...z) }, max: { x: Math.max(...x), y: 194, z: Math.max(...z) } },
