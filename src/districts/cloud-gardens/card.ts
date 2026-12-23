@@ -8,7 +8,7 @@
 //   only here  the ground is grass; it is so quiet that one hears shears and water, and the pool shows a step before it is taken
 //   sounds     the city's hum, which dies away as one steps on to the grass; shears; the water in its channel
 //   next to    The Four Towers (over the red bridge), Kite Roofs (below)
-//   opens with mission 17. Until then the round gate is shut
+//   comes in by its travel stop, known after mission 6 (chart.json). The round gate is shut until mission 17 is done
 import type { Card } from '../../zone/city/district';
 import states from './states.json';
 import { BRIDGE, GARDEN, Y } from './where';

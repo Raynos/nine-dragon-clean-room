@@ -12,6 +12,7 @@ import { AT } from '../../src/districts/cloud-gardens/spout';
 import { heard, LINES } from '../../src/districts/cloud-gardens/heard';
 import { hum, water } from '../../src/districts/cloud-gardens/sound';
 import { UPPER } from '../../src/districts/cloud-gardens/stone';
+import chart from '../../src/districts/cloud-gardens/chart.json';
 import { things } from '../../src/districts/cloud-gardens/things';
 import { layLuggage, LUGGAGE, type LuggageName } from '../../src/look/catalogue/luggage';
 import { openFinds, type FindsName } from '../../src/look/catalogue/finds';
@@ -74,4 +75,7 @@ test('every railing up on the landings is solid, and the stair and the footbridg
 });
 test('the water of the channel lies over the city\'s own slab, between its stone lips', () => {
   expect(RILL.y).toBeGreaterThan(Y + .015); expect(RILL.y).toBeLessThan(Y + .05);
+});
+test('he can come in at all: the gate is shut, so the map knows the stop from a mission on', () => {
+  expect(Object.keys(chart.known)).toEqual(Object.keys(card.stops ?? {})); for (const name of Object.keys(card.stops ?? {})) expect(card.spots[name], name).toBeDefined();
 });
