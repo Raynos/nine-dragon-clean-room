@@ -14,6 +14,7 @@ import beatPart from '../../../zone/parts/beat';
 import type { Quests } from '../../../zone/quests';
 import { Beats, type BeatPart } from '../../../zone/stories/beats';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
+import { bleeds } from '../../../kit/bled';
 import { readies as crew, wreck } from '../../../kit/one-wreck';
 import { bucket, Cabin, cabinOf, leaves } from '../../cabin';
 import { dark, fong, marketOf } from '../../fong';
@@ -94,6 +95,9 @@ export const story: Story = {
   places: { 'the-lookout': LANDING },
   acts: { roof: act, three: act, car: act, ten: act, zhen: act, stand: act },
   begin(t) {
+    // (his blood after the fall is written into his own shaders, and until they are made anew he is not drawn: it stood with the hall's people, who are made while he talks to
+    // Zhen on the roof, and there he was gone for a moment, but for his head and hat)
+    if (!t.o.visit.quests.done(ID)) bleeds(t.o.game.him);
     const says = (id: string): void => { void t.o.voice?.say(id); }, line = new Line(t.o.game, says), it: Here = { line, hall: hallOf(t.o.game, says), folk: null, beats: null, cabin: null, made: null, again: !!t.o.visit.file.mine.get(beatPart).at[AMID] && t.o.visit.quests.on(ID) }; all.set(t, it);
     { const { visit: { quests, file }, game } = t.o; if (was(quests, file.mine.get(beatPart).at[ID], (s, l) => game.said(s, l))) { finishes(quests); t.o.soon(); } }
     t.o.game.extras.add({ draw: (dt) => line.draw(dt), stop: () => undefined });
