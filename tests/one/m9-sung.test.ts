@@ -33,7 +33,7 @@ function round(b: Fight, near = 2.2): boolean {
 /** `reads`: so many strokes he tells right by her eyes; `late`: s until he acts on it; `lies`: so often he thinks of the False Cut when a heavy blow would do; `only`: this button, all the time */
 interface Who { reads: number; late: number; lies: number; only?: Action }
 function player(b: Fight, o: Who): () => void {
-  const { rng, w, hand, hero } = b; let next = 0, saw: object | null = null, press = 0, does: 'parry' | 'dodge' | null = null, goes = 0;
+  const { rng, w, hand, hero } = b; let next = 0, saw: object | null = null, bait = false, falls = false, eyes = false, trusts = true, press = 0, does: 'parry' | 'dodge' | null = null, goes = 0;
   return () => {
     const p = hero.pos, f = w.foe.pos, d = Math.hypot(p.x - f.x, p.z - f.z), s = w.mind.stroke; b.look.yaw = Math.atan2(p.x - f.x, p.z - f.z); hand.move.x = hand.move.y = 0;
     if (o.only) { to(b, f.x, f.z, 1.4); if (b.t > next) { hand.tap(o.only); next = b.t + 0.26; } return; }
@@ -44,9 +44,13 @@ function player(b: Fight, o: Who): () => void {
     }
     if (does && b.t > press) { if (does === 'dodge') hand.move.x = 1; hand.tap(does); does = null; return; }
     if (s) { round(b, 2.4); return; }
-    if (w.o.bet === 1) { if (w.mind.open > 0) { round(b, 1.7); if (d < 2.8 && b.t > next) { hand.tap('attack'); next = b.t + 0.35; } } else round(b, 2.4); return; }
+    // (she stands there open and is not: whoever does not see where her eyes are strikes)
+    if (w.mind.bluff > 0 !== bait) { bait = !bait; falls = bait && rng.next() >= o.reads; }
+    if (w.o.bet === 1) { if (w.mind.open > 0 || falls) { round(b, 1.7); if (d < 2.8 && b.t > next) { hand.tap('attack'); next = b.t + 0.35; } } else round(b, 2.4); return; }
     if (!round(b, 2.4)) return;
-    if (b.t > next && !w.foe.act) { hand.tap('heavy'); if (rng.next() < o.lies) goes = b.t + rng.range(0.08, 0.2); next = b.t + 1.6; }
+    // (and in the second bet, whether she would see his lie)
+    if (w.mind.watches !== eyes) { eyes = !eyes; trusts = rng.next() < o.reads; if (!eyes) next = Math.max(next, b.t + o.late); }
+    if (b.t > next && !w.foe.act && !(eyes && trusts)) { hand.tap('heavy'); if (rng.next() < o.lies) goes = b.t + rng.range(0.08, 0.2); next = b.t + 1.6; }
   };
 }
 const played = async (seed: number, o: Who, setup: Partial<SungSetup>, secs = 200) => { const b = await bout(seed, setup), think = player(b, o); while (b.w.state === 'on' && b.t < secs) { think(); b.step(); } return b; };
@@ -59,9 +63,9 @@ async function tries(who: keyof typeof WHO, bet: 1 | 2, many: number) {
 const part = (a: { won: boolean; n: number }[], by: number): number => a.filter((x) => x.won && x.n <= by).length / a.length;
 
 describe('Lady Sung', () => {
-  it.each([1, 2] as const)('bet %i goes to whoever reads her, and to somebody new and somebody clumsy within three tries', async (bet) => {
+  it.each([1, 2] as const)('bet %i goes to whoever reads her, and to somebody new and somebody clumsy by the second try', async (bet) => {
     for (const a of await tries('knows', bet, 4)) expect(a.won && a.n === 1).toBe(true);
-    expect(part(await tries('new', bet, 6), 3)).toBeGreaterThanOrEqual(0.8); expect(part(await tries('clumsy', bet, 6), 3)).toBeGreaterThanOrEqual(0.6);
+    expect(part(await tries('new', bet, 6), 2)).toBeGreaterThanOrEqual(0.8); expect(part(await tries('clumsy', bet, 6), 2)).toBeGreaterThanOrEqual(0.8);
   }, 240_000);
   it('does not go to one button', async () => {
     // (in the second bet she falls for a plain blow after six she has caught, so that nobody stands before her for good: that way is open to one button, and it is a long one)
@@ -80,6 +84,23 @@ describe('Lady Sung', () => {
   it('takes the third touch of the second bet away as it is on its way', async () => {
     const b = await played(4, WHO.knows, { bet: 2 }); expect(b.w.state).toBe('won'); expect(b.w.touches).toBe(2); expect(b.told.at(-1)!.e.type).toBe('dark'); expect(b.count('lamp')).toBe(1); expect(b.count('hop')).toBeGreaterThan(0);
     const at = b.told.find((x) => x.e.type === 'touch' && x.e.n === 2)!.t; expect(b.t - at).toBeGreaterThan(5);
+  }, 60_000);
+  it('lies with her guard too, once he has a touch: open, with her eyes on his sword. Struck at she answers; waited for she comes; and that one, turned aside, opens her', async () => {
+    const after = async (strikes: boolean) => {
+      const b = await bout(6), { mind } = b.w; b.w.touched(); let hit = 0, done: object | null = null, bluffs = 0, was = false; const seen = { eyes: new Set<string>(), answer: -1, from: -1 };
+      while (b.t < 60 && mind.open <= 0) {
+        const p = b.hero.pos, f = b.w.foe.pos, s = mind.stroke; b.fight.fighter.hp = b.fight.fighter.maxHp; b.look.yaw = Math.atan2(p.x - f.x, p.z - f.z); round(b, 1.9); const bluff = mind.bluff > 0 && mind.look.stance === 'open'; /* (her pose comes when the short stop after the parry is over) */ if (bluff && !was) { bluffs++; seen.from = b.t; } was = bluff;
+        if (bluff) { seen.eyes.add(mind.look.eyes); if (strikes && !hit && b.t > seen.from + 0.3) { hit = b.t; b.hand.tap('attack'); } }
+        if (s?.true && bluffs && seen.answer < 0) seen.answer = b.t - seen.from; if (s?.true && s !== done && mind.row!.left < 0.12) { done = s; b.hand.tap('parry'); } b.step();
+      } return { b, seen, bluffs };
+    };
+    for (const strikes of [true, false]) { const { b, seen, bluffs } = await after(strikes); expect(bluffs).toBe(1); expect([...seen.eyes]).toEqual(['sword']); expect(b.w.touches).toBe(1); expect(b.w.mind.open).toBeGreaterThan(0); expect(seen.answer).toBeGreaterThan(0); if (strikes) expect(seen.answer).toBeLessThan(1.4); else expect(seen.answer).toBeGreaterThan(1.4); }
+  }, 60_000);
+  it('looks out for his lie after the first touch of the second bet: sees it with her eyes on his sword, and goes for it when they are back on him', async () => {
+    for (const sword of [true, false]) {
+      let from = -1; const b = await stands(60, (x, near) => { const { mind } = x.w; if (!x.w.touches) { x.w.touched(); return true; } if (from >= 0) { if (x.t - from > 0.15 && x.t - from < 0.17) x.hand.tap('attack'); return x.t < from + 0.9; } if (near && mind.watches === sword) { expect(mind.look.eyes).toBe(sword ? 'sword' : 'him'); if (sword) expect(x.w.how).toBe('no'); x.hand.tap('heavy'); from = x.t; } return true; });
+      expect(from).toBeGreaterThan(0); expect(b.count('fooled')).toBe(sword ? 0 : 1); expect(b.w.touches).toBe(sword ? 1 : 2);
+    }
   }, 60_000);
   it('gives him the first blow if he counted right, and takes it if he did not', async () => {
     const his = await bout(2, { first: 'his' }); while (his.t < 5 && !his.count('touch')) { const p = his.hero.pos, f = his.w.foe.pos; his.look.yaw = Math.atan2(p.x - f.x, p.z - f.z); to(his, f.x, f.z, 1.7); if (Math.hypot(p.x - f.x, p.z - f.z) < 2.4) his.hand.tap('attack'); his.step(); } expect(his.w.touches).toBe(1);

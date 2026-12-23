@@ -12,7 +12,7 @@ const SEES = () => {
   return { beat: o.run.beat?.id, phase: o.run.phase, veiled: !!o.veiled, hands: p.hands ?? 'all', talking: !!o.words.talking, replies: !!reply && reply.getBoundingClientRect().width > 0, x: h.pos.x, y: h.pos.y, z: h.pos.z, yaw: g.cam.yaw, t: g.fight.time, hp: Math.round(g.fight.fighter.hp), lost: !!g.lost,
     word: p.prompt?.text ?? null, hold: !!p.prompt?.hold, use: p.use?.()?.word ?? null, to: at(p.to), foes: g.fight.foes.filter((m) => m.alive && !m.yielded && !m.gone).length,
     sledge: sl && { t: sl.t, next: sl.next && { what: sl.next.what, t: sl.next.t }, ducks: sl.ducks, air: sl.air },
-    sung: u && { state: u.state, touches: u.touches, n: k.n, stroke: !!st, true: !!st?.true, left: u.mind.row?.left ?? 9, open: u.mind.open, act: !!u.foe.act, x: f.x, z: f.z, how: u.how, clear: g.fight.clear({ x: h.pos.x, y: 1.2, z: h.pos.z }, { x: f.x, y: 1.2, z: f.z }) },
+    sung: u && { state: u.state, touches: u.touches, n: k.n, stroke: !!st, true: !!st?.true, left: u.mind.row?.left ?? 9, open: u.mind.open, watches: u.mind.watches, act: !!u.foe.act, x: f.x, z: f.z, how: u.how, clear: g.fight.clear({ x: h.pos.x, y: 1.2, z: h.pos.z }, { x: f.x, y: 1.2, z: f.z }) },
     gate: r && { bag: r.bag, boy: r.boy, out: r.out, back: r.back, lets: r.lets, clear: r.clear, steel: r.steel, can: r.can(h.pos) } };
 };
 
@@ -75,7 +75,7 @@ export default [
   }],
   ['second-bet', 260, async (w) => {
     let next = 0, lies = 0; const plays = bet(async (s, hand, u) => {
-      if (u.clear) { if ((await hand.go(u.x, u.z, 2.3)) && Date.now() > next && !u.act) { next = Date.now() + 1600; lies++; await hand.turn(u.x, u.z); await w.p.keyboard.down('KeyV'); await w.wait(50); await w.p.keyboard.up('KeyV'); await w.wait(90); await w.key('KeyC', 45); } return; }
+      if (u.clear) { if ((await hand.go(u.x, u.z, 2.3)) && Date.now() > next && !u.act && !u.watches) { next = Date.now() + 1600; lies++; await hand.turn(u.x, u.z); await w.p.keyboard.down('KeyV'); await w.wait(50); await w.p.keyboard.up('KeyV'); await w.wait(90); await w.key('KeyC', 45); } return; }
       const side = Math.sign(s.x + u.x) || 1, z = (s.z + u.z < 0 ? -1 : 1) * 1.45; if (Math.abs(s.z) < 1.2) await hand.go(side * (Math.abs(s.x) < 4.6 ? 3.25 : 6), z, 0.1); else await hand.go(u.x, z, 0.2);
     });
     await beat(w, 'himself', 250, (s, hand, secs) => plays(s, { ...hand, key: w.key }, secs)); w.say(`   he began ${lies} heavy blows and let them go`);

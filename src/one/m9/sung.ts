@@ -2,9 +2,11 @@
 //   First bet    every true cut has one or two false ones in front of it, and now and then there is nothing behind a false one: she cannot be counted. In a
 //                false one she looks at his sword; in a true one at the place she is going to hit, and only then her bracelets ring and flash. A blade put
 //                up against a false one is down again when the true one comes. What is turned aside or slipped leaves her open: that is a touch, and three
-//                of them win. How hard he strikes counts for nothing.
+//                of them win. How hard he strikes counts for nothing. Once he has a touch she lies with her guard as well: turned aside she stands there open, with her
+//                eyes on his sword. Whoever strikes at that is answered; whoever waits makes her come, and that one is meant.
 //   Second bet   the bracelets are off, and she parries everything honest. A heavy blow that is let go into a light one (moves/arts/false-cut.ts)
-//                she goes for, and is open to the other side. She goes over tables he has to go round, and after the first touch a lamp swings.
+//                she goes for, and is open to the other side. After the first touch she looks out for it: with her eyes on his sword she sees the lie, and only when
+//                they are back on him does she go for it. She goes over tables he has to go round, and after the first touch a lamp swings.
 //                The third touch is on its way when it gets dark: it never lands.
 //
 //   const sung = new SungFight(fight, { bet: 1, at, tables, lamp, tries, first });     sung.tick() once a tick, after the fight's own;  sung.state: 'on', 'won', 'lost'
@@ -30,13 +32,17 @@ export const SUNG = {
   /** she is open for so long (s): turned aside; slipped */ open: { parry: 1.15, slip: 0.75 },
   /** she has gone for a blow that never came (s) */ fooled: 0.6,
   /** a stroke that is so near (s) she does not let go of for anything he pretends */ meant: 0.3,
+  /** the first bet: so often she stands there open and is not, by his touches, before a turned blow opens her in earnest; for so long at least and at most (s): drawn, so that nobody counts it; and struck at, or waited for, she comes after so long (s) */
+  bluff: { times: [0, 1, 2], secs: [1.4, 2.8], comes: 0.12 },
+  /** the second bet, after his first touch: she stands for so long (s), and has her eyes on his sword for the first of it, for so long at least and at most (s) */
+  watch: { breath: 3, from: 0.7, to: 1.7 },
   /** her breath between two rows of strokes (s), and after a touch, when the money goes round */ breath: [1.1, 0.75], paid: 1.9,
   /** m/s; where she likes to stand (m) */ pace: 2.5, keep: 2.5,
   /** over a table: so long (s) and so high (m); before the next one so long (s), at least */ hop: { secs: 0.62, high: 1.25, rest: 9 },
   /** she keeps out of his way, and tables between them, for so long (s): as the second bet begins, after its first touch, after its second. Shing has the word then */ keeps: [8, 5, 8],
   /** the lamp: how far it goes out (m), one swing there and back (s), how much of that is left after a second, what it does to who stands in its way (share of his health), and how near that is (m) */
   lamp: { far: 3.1, period: 2.9, dies: 0.965, hurts: 0.05, near: 0.5 },
-  /** lost to her never, once, twice: so much of her blows is left */ eases: [1, 0.8, 0.62],
+  /** lost to her never, once, twice: so much of her blows is left */ eases: [1, 0.5, 0.4],
   /** a heavy blow that he begins while he is being shown how: the game goes at this pace for so long (s) */ lesson: { k: 0.33, secs: 0.34 },
   /** so long (s, by the game's clock) a heavy blow of his can be let go in the second bet, whatever sword he has: hers is the bet to learn it in. The sword's own time is 0.1 to 0.3 */ lie: 0.42,
   /** he is shown how as the second bet begins, for so long at most (s); again when she has caught so many blows since her last mistake; and after so many she takes a plain one for a lie, the first time and every further time (one button alone is to get there, but later than the lie). Blows closer together than this (s) count as one */ shows: { first: 12, again: 3, falls: [6, 12], apart: 0.9 },
@@ -51,11 +57,11 @@ const ONE: Row = [1, true], TWO: Row = [2, true], BARE: Row = [1, false];
 const ROWS: readonly (readonly Row[])[] = [[ONE, ONE, TWO, BARE], [ONE, TWO, TWO, BARE], [ONE, TWO, TWO, [2, false]]], SECOND: readonly Row[] = [ONE, ONE, TWO, BARE];
 
 const kindOf = (o: Partial<OwnKind>): OwnKind => ({ family: 'hired', zh: '', levels: [1, 20], outline: '', asks: '', speed: SUNG.pace, keep: SUNG.keep, poise: 999, radius: 0.36, height: 1.7, elite: true, attacks: [], hp: 6, ...o }) as OwnKind;
-const cut = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [0, 3.3], wind: 1, recover: 0.75, cd: 0.1, mul: 1.15, reach: 2.7, arc: 110, lunge: 0.5, knock: 2, lock: 0.1, ...o });
+const cut = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [0, 3.3], wind: 1, recover: 0.75, cd: 0.1, mul: 0.85, reach: 2.7, arc: 110, lunge: 0.5, knock: 2, lock: 0.1, ...o });
 export const CUTS = {
   /** the row: false ones, and mostly one that is meant */ row: cut('row', 'Her sleeve', {}),
   /** the one of a row that is meant, once her eyes have come round to him: only now does the sign over her say what helps. In a false one it says nothing (mmo/hud/target.ts) */ meant: { id: 'meant', does: 'parry' } as const,
-  /** without a lie before it: when the first blow is hers, and in the second bet when he has struck honestly and hard */ answer: cut('answer', 'Her answer', { does: 'parry', wind: 0.62, recover: 0.7, mul: 0.95 }),
+  /** without a lie before it: when the first blow is hers, and in the second bet when he has struck honestly and hard */ answer: cut('answer', 'Her answer', { does: 'parry', wind: 0.62, recover: 0.7, mul: 0.75 }),
 } as const;
 
 export type SungEvent =
@@ -80,6 +86,8 @@ export class SungMind implements Mind {
   readonly dogged = true; readonly stays = true; readonly looms = 3;
   /** while she is led and does not fight */ acts: { stance: string; at?: Vec; pace?: number; face?: Vec } | null = null;
   /** s she is open for, and s she still goes for a blow that never came */ open = 0; fooledT = 0;
+  /** s that she stands there open and is not: her eyes are on his sword */ bluff = 0; private bluffed = 0;
+  /** s she has stood there since her last stroke, and until when her eyes are on his sword */ private stood = 0; private until = 0; /** her eyes were on his sword as he began the heavy blow he is in */ private sees = false;
   /** the row she is in: which stroke is on its way, and for how long yet of how long (s) */ row: { strokes: Stroke[]; i: number; left: number; of: number } | null = null;
   /** over a table */ hop: { from: Vec; to: Vec; t: number } | null = null;
   private wait: number; private hopT = 2; /** the side of a table she makes for, to go over it */ private makes: { near: Vec; far: Vec } | null = null; /** s that she keeps out of his way */ private shy = 0; private n = 0; private saw: Act | null = null; private meant: Stroke['at'] = 'leg'; private owes = false; /** how many blows of his she has caught since her last mistake, in the second bet */ caught = 0; private caughtAt = -9; private fell = 0;
@@ -94,10 +102,16 @@ export class SungMind implements Mind {
     if (this.acts) { look.stance = this.acts.stance; look.eyes = 'him'; return; }
     if (f.st === 'broken' || f.st === 'stagger' || f.st === 'down') b.enter('fight');
     this.open = Math.max(0, this.open - DT); this.fooledT = Math.max(0, this.fooledT - DT); this.shy = Math.max(0, this.shy - DT); this.hopT = Math.max(0, this.hopT - DT);
+    if (this.bluff > 0 && (this.bluff -= DT) <= 0) this.comes();
+    if (!this.looksOut || !this.stands || act) this.stood = 0; else { if (!this.stood) this.until = f.fight.rng.range(SUNG.watch.from, SUNG.watch.to); if (!this.w.lying) this.stood += DT; }
     if (act !== this.saw) { this.saw = act; this.row = null; if (act) this.begins(act); }
-    const s = this.stroke; look.eyes = s ? (s.true ? s.at : 'sword') : 'him';
-    look.stance = this.hop ? 'hops' : this.fooledT > 0 ? 'fooled' : this.open > 0 ? 'open' : this.w.paid > 0 ? 'pays' : 'waits';
+    const s = this.stroke; look.eyes = s ? (s.true ? s.at : 'sword') : this.bluff > 0 || this.watches ? 'sword' : 'him';
+    look.stance = this.hop ? 'hops' : this.fooledT > 0 ? 'fooled' : this.open > 0 || this.bluff > 0 ? 'open' : this.w.paid > 0 ? 'pays' : 'waits';
   }
+  /** the second bet, once he has a touch: she knows now what he does */ private get looksOut(): boolean { return this.second && this.w.touches > 0 && this.w.state === 'on' && !this.acts; }
+  /** she stands there and has her eyes on his sword: she would see a lie */ get watches(): boolean { return this.looksOut && this.stands && !this.f.act && this.stood < this.until; }
+  /** he begins a heavy blow: what she sees of it is settled now */ begun(): void { this.sees = this.watches; }
+  /** the guard was a lie as well: now one that is meant */ private comes(): void { this.bluff = 0; this.owes = true; this.wait = SUNG.bluff.comes; }
   /** what this row is made of, as she lifts her arm */
   private begins(act: Act): void {
     const { rng } = this.f.fight, rows = this.second ? SECOND : pick(ROWS, this.w.touches), [lies, meant] = act.a.id === 'answer' ? ([0, true] as Row) : this.n++ ? rows[Math.floor(rng.next() * rows.length)] : ONE;
@@ -116,14 +130,16 @@ export class SungMind implements Mind {
     if (!s.true && row.i < row.strokes.length - 1) { row.i++; row.of = row.left = w.gap; act.dashed = act.t + w.gap; this.starts(); this.signs(act, w.gap); return true; }
     // (a step in with the one that is meant: whoever only stood back from the false one is still in her reach)
     if (s.true) { act.tell.at = { ...f.pos }; act.tell.yaw = f.facing; act.hit = b.sweep(act.a, act.tell, f.pos, act.a.reach); }
-    act.dashed = act.t; act.over = true; this.row = null; this.wait = Math.max(this.wait, pick(SUNG.breath, w.o.bet - 1) * (s.true ? 1 : 0.5)); return true;
+    act.dashed = act.t; act.over = true; this.row = null; this.wait = Math.max(this.wait, this.looksOut ? SUNG.watch.breath : pick(SUNG.breath, w.o.bet - 1) * (s.true ? 1 : 0.5)); return true;
   }
   /** between two strokes she turns after him, a little */
   aims(): void { const { f, b, row } = this; if (row && row.i > 0) { b.face(f.fight.hero.pos, 4); const d = this.far, v = Math.min(4, (d - 1.9) * 4); if (d > 1.9) b.shove(Math.sin(f.facing) * v, Math.cos(f.facing) * v); } }
   /** the one that was meant met his blade, or air */
   parried(near: boolean): void { if (near) this.opens(SUNG.open.parry); }
   slipped(): void { this.opens(SUNG.open.slip); }
-  private opens(secs: number): void { if (!this.second) this.open = secs; this.wait = Math.max(this.wait, secs + 0.2); }
+  private opens(secs: number): void {
+    if (!this.second && this.bluffed < pick(SUNG.bluff.times, this.w.touches)) { this.bluffed++; this.bluff = this.f.fight.rng.range(SUNG.bluff.secs[0], SUNG.bluff.secs[1]); this.wait = this.bluff + 1; return; }
+    if (!this.second) this.open = secs; this.wait = Math.max(this.wait, secs + 0.2); }
   /** she stands there with her point down, and the first blow is his */
   offers(): void { this.open = 6; this.wait = 6; }
   /** and hers: at once, with nothing before it */
@@ -133,6 +149,8 @@ export class SungMind implements Mind {
     const { row, b, w } = this; if (!this.second || w.state !== 'on' || this.hop) return;
     // (while she keeps out of his way she is going already, and no heavy blow holds her)
     if (this.shy > 0) return;
+    // (her eyes were on his sword: she has seen that it is none)
+    if (this.sees) { this.sees = false; this.caught++; this.caughtAt = this.f.fight.time; w.tell({ type: 'caught' }); if (!this.f.act) { this.owes = true; this.wait = Math.min(this.wait, 0.25); } return; }
     // (one that is meant and nearly there: she does not see what he pretends)
     if (row && row.strokes[row.i].true && row.left < SUNG.meant) return;
     if (this.f.act) { b.drop(); b.enter('fight'); } this.row = null; this.fooledT = SUNG.fooled; w.tell({ type: 'fooled' }); if (w.touches >= SUNG.touches - 1) w.darkens();
@@ -143,14 +161,14 @@ export class SungMind implements Mind {
     // (nobody is to stand before her for good: she has caught so many that she looks for the lie in an honest one)
     if (this.falls && !b.bolt) { this.caught = 0; this.fell++; if (w.touches >= SUNG.touches - 1) w.darkens(); else w.touched(); return { amount: 0, poise: 0, knock: 0 }; }
     // (everything else she has on her sword. In the second bet an honest heavy blow is answered)
-    if (w.state === 'on' && !this.acts) { w.tell({ type: 'caught' }); if (this.second && !b.bolt && this.f.fight.time - this.caughtAt >= SUNG.shows.apart) { this.caught++; this.caughtAt = this.f.fight.time; } if (this.second && b.heavy && !this.f.act) { this.owes = true; this.wait = Math.min(this.wait, 0.1); } }
+    if (w.state === 'on' && !this.acts) { w.tell({ type: 'caught' }); if (this.bluff > 0) this.comes(); if (this.second && !b.bolt && this.f.fight.time - this.caughtAt >= SUNG.shows.apart) { this.caught++; this.caughtAt = this.f.fight.time; } if (this.second && b.heavy && !this.f.act) { this.owes = true; this.wait = Math.min(this.wait, 0.1); } }
     return { amount: 0, poise: 0, knock: 0, blocked: true };
   }
   /** she would take a plain blow for a lie now */ get falls(): boolean { return this.second && this.w.state === 'on' && !this.acts && !this.hop && this.caught >= pick(SUNG.shows.falls, this.fell); }
   /** she stands and lets him come: no table, no money, no stroke of hers on its way */ get stands(): boolean { return this.shy <= 0 && !this.hop && !this.row && this.fooledT <= 0 && this.w.paid <= 0; }
   /** a touch: she gives ground, and the room pays */
   gives(): void {
-    const { f, b } = this, h = f.fight.hero.pos, d = this.far || 1; this.wait = SUNG.paid; this.owes = false; if (f.act) { b.drop(); b.enter('fight'); } this.row = null;
+    const { f, b } = this, h = f.fight.hero.pos, d = this.far || 1; this.wait = SUNG.paid; this.owes = false; this.bluff = this.bluffed = 0; if (f.act) { b.drop(); b.enter('fight'); } this.row = null;
     b.shove(((f.pos.x - h.x) / d) * 4.5, ((f.pos.z - h.z) / d) * 4.5); if (this.second) { this.hopT = 0; this.shy = pick(SUNG.keeps, this.w.touches); }
   }
   slips(): boolean { return false; }
@@ -167,7 +185,7 @@ export class SungMind implements Mind {
     if (this.acts) { const { at, pace = 1.3, face } = this.acts, d = at ? flat(at, f.pos) : 0; if (at && d > 0.04) { b.face(at, 6); b.step((at.x - f.pos.x) / d, (at.z - f.pos.z) / d, Math.min(pace, d * 30)); } else if (face) b.face(face, 5); return true; }
     if (w.state !== 'on') { b.face(h, 4); return true; }
     b.face(h, 7); const d = this.far;
-    if (this.fooledT > 0 || (this.open > 0 && !this.second)) return true;
+    if (this.fooledT > 0 || ((this.open > 0 || this.bluff > 0) && !this.second)) return true;
     // the tables: after a touch, and now and then when he has come close
     if (this.second && (w.touches > 0 || this.shy > 0) && (this.makes || (this.hopT <= 0 && (this.shy > 0 ? d < 4.5 : d < 2.2)))) {
       this.makes ??= this.table();
@@ -200,7 +218,7 @@ class Lies implements MoveLayer {
   private lingers(): void { const { act: a } = this.w.fight.fighter; if (!a || a.t < 0 || !this.lie || this.w.o.bet !== 2 || this.w.state !== 'on') return; const own = a.move.commit?.[0] ?? a.move.wind; if (own < SUNG.lie) a.t -= DT * (1 - own / SUNG.lie); }
   hands(c: FightControls, look: Look): FightControls {
     // (a thumb has one button for both: held down it is the heavy blow, and letting go of it lets go of the blow)
-    const down = c.isHeld('attack'), goes = this.w.fight.thumb && this.lie && this.held && !down; this.held = down; if (this.lie) this.w.lesson();
+    const down = c.isHeld('attack'), goes = this.w.fight.thumb && this.lie && this.held && !down; this.held = down; if (!this.lie) this.w.lying = false; else { if (!this.w.lying) { this.w.lying = true; this.w.mind.begun(); } this.w.lesson(); }
     if (goes) this.own.hands({ move: c.move, isHeld: () => false, heldFor: () => 0, consume: (a) => a === 'attack' }, look); else this.own.hands(c, look); this.lingers();
     return this.inner?.hands(c, look) ?? c;
   }
@@ -211,6 +229,7 @@ class Lies implements MoveLayer {
 
 export class SungFight {
   state: 'on' | 'won' | 'lost' = 'on'; /** his */ touches = 0; readonly foe: Foe; mind!: SungMind; readonly gap: number;
+  /** he is in the part of a heavy blow that can still be let go */ lying = false;
   /** s that money still goes round after a touch */ paid = 0;
   /** the lamp, while it swings: how far out it is now (m, along its way), and how far it still goes */ swing: { t: number; far: number; out: number } | null = null; private struck = 0;
   /** how it is done, shown on the screen: not now; that he is to begin a heavy blow; that he is to let it go */ how: 'no' | 'begin' | 'let go' = 'no'; private first: number = SUNG.shows.first;
@@ -235,7 +254,7 @@ export class SungFight {
   private shows(): void {
     if (this.o.bet !== 2) return; if (this.how === 'let go') { if (this.lies.lie) return; this.how = 'no'; this.first = 0; }
     // (with a thumb the heavy blow comes after a light one, and by then her arm may be up: the second half is shown all the same)
-    const wants = this.learns && this.mind.stands; this.how = wants ? 'begin' : 'no'; if (wants) this.first = Math.max(0, this.first - DT);
+    const wants = this.learns && this.mind.stands && !this.mind.watches; this.how = wants ? 'begin' : 'no'; if (wants) this.first = Math.max(0, this.first - DT);
   }
   touched(): void {
     this.touches++; this.paid = SUNG.paid; this.fight.freeze(7, this.foe); this.mind.gives(); this.tell({ type: 'touch', n: this.touches });

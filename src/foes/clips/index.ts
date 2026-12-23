@@ -46,7 +46,7 @@ export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   // (her rules: src/one/m10/lo.ts)
   lo: { rest: 'lo_holds', blows: { one: 'lo_one', two: 'lo_two', three: 'lo_three', edge: 'lo_edge', black: 'lo_black', flick: 'lo_flick', push: 'lo_push' }, again: { flick: 'lo_flick_back' }, stances: { lo_holds: 'lo_holds', lo_open: 'lo_open', lo_walks: 'lo_walks', lo_picks: 'lo_picks', lo_dips: 'lo_dips', lo_looks: 'lo_looks', lo_listens: 'lo_listens' } },
   // (her rules: src/one/m9/sung.ts; which stroke it is, a lie or one of the three, she says herself)
-  sung: { rest: 'sung_rest', blows: { head: 'sung_head', arm: 'sung_arm', leg: 'sung_leg' }, stances: { sung_lie: 'sung_lie', sung_rest: 'sung_rest', sung_open: 'sung_open', sung_fooled: 'sung_fooled', sung_offers: 'sung_offers', sung_pays: 'sung_pays', sung_hop: 'sung_hop', sung_catch: 'sung_catch' } },
+  sung: { rest: 'sung_rest', blows: { head: 'sung_head', arm: 'sung_arm', leg: 'sung_leg' }, stances: { sung_lie: 'sung_lie', sung_rest: 'sung_rest', sung_open: 'sung_open', sung_baits: 'sung_baits', sung_watches: 'sung_watches', sung_fooled: 'sung_fooled', sung_offers: 'sung_offers', sung_pays: 'sung_pays', sung_hop: 'sung_hop', sung_catch: 'sung_catch' } },
   // (her rules: src/one/m15/sze.ts)
   sze: { rest: 'sze_stands', blows: { ankles: 'sze_ankles', head: 'sze_head', knife: 'sze_knife' }, stances: { stands: 'sze_stands', open: 'sze_open', braced: 'sze_braced', winds: 'sze_winds', hauled: 'sze_hauled' } },
   // (her rules: foes/bosses/chow.ts. They name the sides as he sees them: his left is her right arm. Which elbow it is her mind says)

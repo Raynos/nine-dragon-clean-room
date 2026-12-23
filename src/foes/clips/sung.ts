@@ -45,8 +45,12 @@ export const SUNG_CLIPS: Readonly<Record<string, Blow & { loop?: number }>> = {
   /** she sinks for it, her back as straight as before, and the blade goes flat past his knees */
   sung_leg: lands({ hand: [-0.1, -0.34, 0.56], to: [0.04, -0.28, 0.96], bend: 25, low: 0.33, roll: 10 }, { hand: [0.3, -0.36, 0.42], to: [0.95, -0.2, 0.3], turn: 26 }),
 
-  /** turned aside: her arm is out wide, she stands on her heels, and all of her front is his */
-  sung_open: holds({ t: 0, hand: [-0.56, 0.12, -0.02], to: [-0.85, 0.35, -0.35], trunk: [-12, -8, -13, 7], hips: [-0.12, 0.09, -0.05], off: [0.42, -0.06, 0.12] }, { hand: [-0.54, 0.05, 0.02], trunk: [-11, -7, -9, 5], hips: [-0.1, 0.1, -0.05], off: [0.41, -0.12, 0.13] }, 1.4, [{ foot: 'R', from: 0, to: 0.02, at: [-0.16, -0.26, -0.5], lift: 0 }]),
+  /** turned aside: her sword arm is flung down and out behind her, her left hand has come out from behind her back to catch her, she stands on her heels, and all of her front is his */
+  sung_open: holds({ t: 0, hand: [-0.52, -0.3, -0.2], to: [-0.72, -0.62, -0.32], trunk: [-16, -12, -24, 12], hips: [-0.12, 0.15, -0.12], off: [0.52, 0.14, 0.16] }, { hand: [-0.5, -0.33, -0.16], trunk: [-14, -10, -19, 9], hips: [-0.1, 0.16, -0.11], off: [0.5, 0.06, 0.18] }, 1.4, [{ foot: 'R', from: 0, to: 0.02, at: [-0.16, -0.26, -0.5], lift: 0 }]),
+  /** the same, and a lie: the sword is held out wide for him to see, but her back is straight, and her left hand is where it always is. Nothing has hurried her */
+  sung_baits: holds({ t: 0, hand: [-0.58, 0.02, 0.06], to: [-0.95, 0.2, 0.1], trunk: [-6, -4, 0, 0], hips: [0, 0.03, 0], off: BEHIND }, { hand: [-0.58, 0, 0.07], trunk: [-6, -4, 1, 0], hips: [0, 0.035, 0] }, 2.6),
+  /** she looks out for his lie: the blade on end before her, and it does not move */
+  sung_watches: holds({ t: 0, hand: [-0.1, 0.02, 0.36], to: [-0.02, 0.99, 0.1], trunk: [-20, -12, 2, 0], hips: [-0.02, 0.09, 0], off: BEHIND }, { hand: [-0.1, 0.012, 0.36], trunk: [-20, -12, 3, 0], hips: [-0.02, 0.095, 0] }, 2.4),
   /** she has gone for a blow that is not there: across to her left with all of it, her right side bare */
   sung_fooled: holds({ t: 0, hand: [0.24, 0.24, 0.3], to: [0.45, 0.85, 0.15], trunk: [36, 28, 6, -5], hips: [0.02, 0.13, 0.1], off: [0.32, -0.12, 0.08] }, { hand: [0.26, 0.23, 0.3], trunk: [40, 30, 8, -6] }, 1.2),
   /** the point of her sword at the floor and her chest to him: the first blow is his */

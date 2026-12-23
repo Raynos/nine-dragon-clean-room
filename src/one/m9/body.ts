@@ -22,10 +22,10 @@ function flash(): THREE.Mesh {
 }
 
 /** where she is looking, as a point in the world */
-export function sees(eyes: SungMind['look']['eyes'], h: Vec, facing: number): Vec {
+export function sees(eyes: SungMind['look']['eyes'], h: Vec, facing: number, aside = 1.5): Vec {
   // (his right hand is at -cos, +sin of his facing. Further out than the sword really is: the head has to be seen to turn)
   const s = Math.sin(facing), c = Math.cos(facing), at = (right: number, y: number): Vec => ({ x: h.x - c * right, y: h.y + y, z: h.z + s * right });
-  return eyes === 'sword' ? at(1.5, 0.75) : eyes === 'arm' ? at(-0.3, 1.2) : eyes === 'leg' ? at(0, 0.2) : at(0, 1.62);
+  return eyes === 'sword' ? at(aside, 0.75) : eyes === 'arm' ? at(-0.3, 1.2) : eyes === 'leg' ? at(0, 0.2) : at(0, 1.62);
 }
 export class SungBody {
   readonly body: FoeBody; readonly group = new THREE.Group(); readonly things: SungThings; /** out of the picture: somebody else is drawn for her */ away = false;
@@ -41,11 +41,12 @@ export class SungBody {
     if (row) { const s = row.strokes[row.i], k = 1 - Math.max(0, row.left) / row.of; this.name = s.true ? `sung_${s.at}` : 'sung_lie'; st.clip = { name: this.name as never, u: Math.min(0.999, row.i ? 0.3 + 0.7 * k : k) }; this.since = 0; }
     else if (look.stance !== 'open' && look.stance !== 'fooled' && this.since < 0.7) st.clip = { name: this.name as never, u: 1 + (2 * this.since) / 0.7 };
     if (mind.acts) { if (look.stance === 'sits') { st.mode = 'sit'; st.seat = 0.45; st.stance = null; } else st.stance = (look.stance === 'walks' ? 'sung_offers' : 'sung_rest') as never; st.lookAt = look.stance === 'sits' ? { x: h.pos.x * 0.2, y: 0.8, z: st.pos.z + 0.6 } : { x: h.pos.x, y: h.pos.y + 1.6, z: h.pos.z }; st.face = null; return; }
-    st.stance = (look.stance === 'open' ? (o.first === 'his' && !touches && mind.open > 1.2 ? 'sung_offers' : 'sung_open') : look.stance === 'fooled' ? 'sung_fooled' : 'sung_rest') as never;
+    // (how she lies with her guard and how she looks out for a lie is told by all of her, and not by her head alone: that is too small on a phone)
+    st.stance = (mind.bluff > 0 && look.stance === 'open' ? 'sung_baits' : mind.watches && look.stance === 'waits' ? 'sung_watches' : look.stance === 'open' ? (o.first === 'his' && !touches && mind.open > 1.2 ? 'sung_offers' : 'sung_open') : look.stance === 'fooled' ? 'sung_fooled' : 'sung_rest') as never;
     // (after a touch: her glasses put straight, and a nod. Over a table: her left hand on it, her legs drawn up as over a railing)
     this.pays = look.stance === 'pays' ? this.pays + dt : 0; if (this.pays > 0 && !row) st.clip = { name: 'sung_pays' as never, u: Math.min(3, (3 * this.pays) / 1.7) };
     if (hop) { st.grounded = false; st.mode = 'vault'; st.clip = { name: 'sung_hop' as never, u: Math.min(3, (3 * hop.t) / SUNG.hop.secs) }; }
-    st.lookAt = sees(look.eyes, h.pos, h.facing); st.face = look.eyes === 'sword' ? { squint: 0.25 } : row ? { browDown: 0.35, squint: 0.35 } : null;
+    st.lookAt = sees(look.eyes, h.pos, h.facing, mind.bluff > 0 ? 3.2 : 1.5); st.face = look.eyes === 'sword' ? { squint: 0.25 } : row ? { browDown: 0.35, squint: 0.35 } : null;
   }
   draw(dt: number, him: Vec): void {
     this.body.draw(dt, him, ''); this.body.body.group.visible = !this.away; const k = this.away ? 0 : this.w.mind.look.flash, cam = this.game.camera; this.body.body.group.updateMatrixWorld(true);
