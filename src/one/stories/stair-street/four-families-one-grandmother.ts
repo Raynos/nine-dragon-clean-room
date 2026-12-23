@@ -25,7 +25,7 @@ const wears = (coat: RGB, hem: number, sleeve: number, hair: Outfit['hair'], leg
 
 // ---------------------------------------------------------------- the race: she by the roofs, he by the doors
 /** the rules put him back where he fell from below 3 m, so their floor lies under the yard's: half a man's height over it he is down */
-const DROP = 1.5, FLATS = [1, 3, 5, 7] as const, CUES = ['first-flat', 'second-flat', 'third-flat'] as const, RIVAL = [12, 24, 36, 47] as const;
+const DROP = 1.5, FLATS = [1, 3, 5, 7] as const, CUES = ['first-flat', 'second-flat', 'third-flat'] as const, RIVAL = [9, 19, 29, 38] as const;
 /** the inspector's way to each door, in the yard */
 const LEGS: readonly (readonly (readonly [number, number])[])[] = [
   [[9.6, 1.6], [5.4, 1.35]], [[-1, .6], [-4.4, 1.2]], [[-2.6, .2], [-.1, -1.2], [-.1, -2.78], [-3.5, -2.78]], [[-.1, -2.78], [.2, -1.5], [5.2, -1.7]],
@@ -44,26 +44,30 @@ function strolls(t: Tools, show: Show): void {
   const n = FLATS.findIndex((i) => Math.hypot(RUN[i]![0] - mark.x, RUN[i]![1] - mark.z) < .1); if (n < 0 || game.over) return;
   if (n < it.leg) { it.leg = -1; it.way = []; t.cast.put(HE, COMES); }
   const a = n ? RUN[FLATS[n - 1]!]! : [RUN[0]![0], RUN[0]![1] + 4], b = RUN[FLATS[n]!]!, all = Math.hypot(b[0]! - a[0]!, b[1] - a[1]!), gone = Math.hypot(p.x - 3 - a[0]!, p.z - a[1]!) / all;
-  if (n > it.leg && (n === 0 || gone > .01)) { it.way.push(...LEGS[n]!); it.leg = n; }
-  const pace = n > it.leg ? 3.4 : Math.min(3.4, long(n) / ((RIVAL[n]! - (n ? RIVAL[n - 1]! : 0)) * .94)); if (s.walking && pace === it.pace) return;
+  // (while she is at a door he comes to that one, in haste, and stays: he goes on when she does)
+  if (it.leg < n && (it.in === null ? n === 0 || gone > .01 : it.leg < it.in)) { it.leg += 1; it.way.push(...LEGS[it.leg]!); }
+  const pace = n > it.leg || it.in !== null ? 3.4 : Math.min(3.4, long(n) / ((RIVAL[n]! - (n ? RIVAL[n - 1]! : 0)) * .94)); if (s.walking && pace === it.pace) return;
   if (!s.walking && !it.way.length) return; if (!s.walking || pace !== it.pace) { it.pace = pace; if (!s.walking) it.next = it.way.shift()!; const to = on(...it.next!), her = it.in === null ? to : t.cast.get(SHE).pos; s.goes(to.x, to.z, it.in === null ? s.facing : Math.atan2(her.x - to.x, her.z - to.z), pace); }
 }
 
+/** at the second door he looks down at her slippers and then away, at the window: from there on he knows. (Her door is 1.5 m up; and a look goes to somebody's eyes, 1.5 m over what is given) */
+const SLIPPERS = on(-4.4, 2.95, .1), WINDOW = on(-2.4, 3.6, 1.6), SEES = 1.5;
 function race(t: Tools): Act {
-  const it = things.get(t)!, { o, cast } = t, act = it.side.act(); let begun = false; it.in = null; it.leg = -1; it.way = []; it.pace = 0;
+  const it = things.get(t)!, { o, cast } = t, act = it.side.act(), hong = cast.get(HE), eyes = hong.looks; let begun = false, there = 0;
+  hong.looks = () => (it.in === 1 && !hong.walking ? there < SEES ? SLIPPERS : WINDOW : eyes?.() ?? null); it.in = null; it.leg = -1; it.way = []; it.pace = 0;
   const waits = (): void => { it.back.off(); cast.put(SHE, WAITS); begun = false; };
   return {
     ...act,
     tick(dt) {
       if (o.game.hero.dead && it.back.who) { waits(); return; }
       if (!it.back.who && it.in === null) { if (o.calm && o.near(cast.get(SHE).pos, 3) && o.game.hero.grounded) it.back.up(SHE, KILOS); return; }
-      act.tick?.(dt); const { game } = it.side; begun = !!o.game.hero.grounded && begun || o.near(it.side.start, 2);
+      there = it.in === 1 && !hong.walking ? there + dt : 0; act.tick?.(dt); const { game } = it.side; begun ||= o.near(it.side.start, 2);
       // (while he gets his breath she is down at the door; then she is on his back again, and nobody asks how)
       if (it.in !== null && !game.pinned && it.back.up(SHE, KILOS, true)) it.in = null;
     },
     draw(dt) { act.draw?.(dt); it.back.draw(dt); },
     to: () => { if (!it.back.who && it.in === null) return cast.get(SHE).pos; const m = act.to?.() ?? null; return m && begun && o.near(m, 30) && !it.side.game.over ? { ...m, sees: true } : m; },
-    end() { act.end?.(); it.back.off(); it.in = null; },
+    end() { act.end?.(); it.back.off(); it.in = null; hong.looks = eyes; },
   };
 }
 
@@ -75,7 +79,7 @@ const LONG = { x: .9, z: .1, hx: 1.6, hz: .42, high: .74 } as const, SEATS: read
 const TABLE = { x: 5.5, z: -4.6, top: .86 } as const, CHAIR = .47;
 function sets(t: Tools, step: string | null): void {
   const it = things.get(t)!, { cast, o } = t, { quests } = o.visit, over = quests.done(ID), gone = quests.late(ID) || quests.done('m18') || (!over && step === null && !quests.open(t.quest)), put = (who: string, at: Spot): void => { cast.put(who, at); };
-  if (step === null && over && it.was === 'forms') return; it.was = step;
+  if (step === null && over && it.was === 'forms') return; it.was = step; cast.get(BOY).bears = null;
   const later = step === null && over && !gone, one = later && chosen(t) === 'one', four = later && chosen(t) === 'four';
   it.forms.visible = step === 'forms'; it.coat.visible = it.seat.visible = it.shut.visible = one; it.feast.visible = it.brushes.visible = four;
   const { phys } = o.fight; if (four && !it.solid) it.solid = phys.addStatic([{ ...on(LONG.x, LONG.z, LONG.high / 2), hx: LONG.hx, hy: LONG.high / 2, hz: LONG.hz, rot: { x: 0, y: Math.sin(YAW / 2), z: 0, w: Math.cos(YAW / 2) } }]); else if (!four && it.solid) { phys.world.removeRigidBody(it.solid); it.solid = null; }
@@ -85,7 +89,7 @@ function sets(t: Tools, step: string | null): void {
   }
   if (one) { cast.hide(HE, MOTHER); put(SHE, spot(5.15, -6.1, 5.2, -3, .03, .42)); put(BOY, spot(4.35, -5.75, 5.1, -5.9)); put(WIDOWER, spot(6.75, -5.35, 6.9, -6.4)); return; }
   if (step === 'fourth' || step === 'forms') {
-    put(SHE, spot(4.55, -4.45, 5.6, -3.9, .03, CHAIR)); put(BOY, spot(4.45, -3.75, 4.55, -4.5)); put(HE, spot(5.75, -3.55, 4.75, -4.5)); put(WIDOWER, spot(6.85, -5.2, 5, -4.2)); put(MOTHER, spot(4.4, -2.2, 5.2, -4.2)); return;
+    put(SHE, spot(4.55, -4.45, 5.6, -3.9, .03, CHAIR)); put(BOY, spot(4.45, -3.75, 4.55, -4.5)); /* (his cuffs, held out to her) */ cast.get(BOY).bears = 'load'; put(HE, spot(5.75, -3.55, 4.75, -4.5)); put(WIDOWER, spot(6.85, -5.2, 5, -4.2)); put(MOTHER, spot(4.4, -2.2, 5.2, -4.2)); return;
   }
   put(MOTHER, spot(5.7, 2.45, 5.2, .6)); put(SHE, WAITS); put(WIDOWER, spot(6.75, -5.35, 6.9, -6.4)); put(BOY, spot(4.6, -3.5, 5, -1.5)); if (step === 'race') put(HE, COMES); else cast.hide(HE);
 }
@@ -139,7 +143,7 @@ export const story: Story = {
     return {
       tick() {
         if (first) { first = false; said = true; t.scene(sign[0]); t.cue(sign[1]); return; }
-        if (said || !t.cast.has(SHE) || !t.o.near(t.cast.get(SHE).pos, 4.5)) return; said = true; t.scene('week-later'); t.cue('passing-by');
+        if (said || !t.cast.has(SHE) || !t.o.near(t.cast.get(SHE).pos, 6.5)) return; said = true; t.scene('week-later'); t.cue('passing-by');
       }, to: () => null,
     };
   },

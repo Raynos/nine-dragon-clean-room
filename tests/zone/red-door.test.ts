@@ -59,6 +59,11 @@ test('after its mission the theatre is gone from it, and every spot stands clear
   expect(down.ground!.solids!.length).not.toBe(stands.length); expect(then.spots!['heap-foot']!.at.x).toBeCloseTo(spots['heap-foot'].at.x, 1); expect(then.spots!['heap-top']!.at.y).toBeCloseTo(spots['heap-top'].at.y, 0);
   for (const [name, { at }] of Object.entries(then.spots!)) { expect([name, then.walk!.some(({ min, max }) => at.x >= min.x - .5 && at.x <= max.x + .5 && at.y >= min.y && at.y <= max.y && at.z >= min.z - .5 && at.z <= max.z + .5)]).toEqual([name, true]); if (!name.startsWith('heap')) for (const b of hill) expect(off(at.x, at.z, b), name).toBeGreaterThan(0.3); }
 });
+test('every find and every man of its gangs lies in its box, or he is somewhere else there and nothing is offered', () => {
+  const { min, max } = card.box, holds = ({ x, y, z }: { x: number; y: number; z: number }): boolean => x > min.x && x < max.x && y > min.y && y < max.y && z > min.z && z < max.z;
+  for (const h of looks.zone!.finds!.hidden) expect([h.id, typeof h.on === 'string' || holds(h.on!.at)]).toEqual([h.id, true]);
+  for (const c of looks.zone!.camps) for (const f of c.bands.flat()) expect([c.id, holds(f.at)]).toEqual([c.id, true]);
+});
 test('nobody stands behind a shut gate, and its gates face away from him', () => {
   for (const w of card.ways!) for (const { at } of Object.values(card.spots)) expect((at.x - w.at.x) * Math.sin(w.facing) + (at.z - w.at.z) * Math.cos(w.facing) < -1 || Math.hypot(at.x - w.at.x, at.z - w.at.z) > 6, JSON.stringify([w.at, at])).toBe(true);
 });

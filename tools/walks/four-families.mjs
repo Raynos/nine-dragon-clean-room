@@ -22,9 +22,9 @@ const talks = async (w, what, yes, answer = null) => {
 const goes = async (w, what, [x, , z], near = 0.7) => { const r = await w.e.walk(x, z, near, 14, { flat: true }); return w.check(what, r.d < near + 0.5, `${r.d.toFixed(1)} m off; ${w.text(await w.is())}`); };
 const looks = (w, [x, , z]) => w.p.evaluate(([a, b]) => { const { hero, cam } = window.one.game; cam.yaw = Math.atan2(a - hero.pos.x, b - hero.pos.z) + Math.PI; }, [x, z]);
 /** forward to a place on something else: he leaps when he is so near the edge of what he stands on (m along the way), and lets go over the place */
-const leaps = async (w, to, high, after) => {
+const leaps = async (w, to, high, after, near = 0.75) => {
   const at = R(to[0], to[1]), from = local(await now(w)), long = Math.hypot(to[0] - from.x, to[1] - from.z); await looks(w, at); await w.wait(250); await w.p.keyboard.down('KeyW'); let leapt = false, v = from; const end = Date.now() + 6000;
-  while (Date.now() < end) { v = local(await now(w)); const left = Math.hypot(to[0] - v.x, to[1] - v.z); if (!leapt && long - left >= after) { leapt = true; await w.key('Space', 220); } if (left < 0.75) break; await looks(w, at); await w.wait(25); }
+  while (Date.now() < end) { v = local(await now(w)); const left = Math.hypot(to[0] - v.x, to[1] - v.z); if (!leapt && long - left >= after) { leapt = true; await w.key('Space', 220); } if (left < near && Math.abs(v.y - high) < 0.5) break; await looks(w, at); await w.wait(25); }
   await w.p.keyboard.up('KeyW'); await w.wait(500); v = local(await now(w)); return { ok: Math.abs(v.y - high) < 0.35, says: `${v.x.toFixed(1)}, ${v.z.toFixed(1)}, ${v.y.toFixed(1)} up; it is ${high} up` };
 };
 /** how far from where he stands to the edge of that roof, on the straight way to the next */
@@ -45,7 +45,7 @@ const race = async (w) => {
     let p = local(await now(w)); if (p.y < 2) { if (!(await goes(w, 'before the crates', R(15.75, 4.5), 0.5))) return; const a = await leaps(w, [15.76, 6.1], 0.95, 0.35); if (!w.check('up on the crates', a.ok, a.says)) return; p = local(await now(w)); const b = await leaps(w, [13.4, 5.35], 2.5, 0.05); if (!w.check('and on to the shed, with her', b.ok, b.says)) return; await w.wait(700); }
     const from = Date.now(); let k = 0, lost = false; p = local(await now(w)); k = Math.max(0, RUN.findIndex(([x, z, hx, hz, y]) => Math.abs(p.x - x) < hx + 0.3 && Math.abs(p.z - z) < hz + 0.3 && Math.abs(p.y - y) < 0.4));
     while (k < 7 && !lost) {
-      p = local(await now(w)); const r = await leaps(w, RUN[k + 1], RUN[k + 1][4], Math.max(0, edge(p, RUN[k], RUN[k + 1]) - 0.45)); w.say(`   roof ${k + 1} to ${k + 2}: ${r.ok ? 'over' : 'NOT over'}, ${((Date.now() - from) / 1000).toFixed(1)} s, ${r.says}`); if (!r.ok) { lost = true; break; } k++;
+      p = local(await now(w)); const r = await leaps(w, RUN[k + 1], RUN[k + 1][4], Math.max(0, edge(p, RUN[k], RUN[k + 1]) - 0.45), /* (at a home the race holds him from 1.8 m on) */ k % 2 ? 0.75 : 1.9); if (k === 6 && (await now(w)).step !== 'race') { k = 7; break; } w.say(`   roof ${k + 1} to ${k + 2}: ${r.ok ? 'over' : 'NOT over'}, ${((Date.now() - from) / 1000).toFixed(1)} s, ${r.says}`); if (!r.ok) { lost = true; break; } k++;
       if (k % 2 && k < 7) { const q = await now(w); w.say(`   at a home: ${q.back} on his back; ${q.text}`); await w.wait(3400); const b = await till(w, (s) => s.back === 1, 3); if (!w.check(`she is on his back again after home ${(k + 1) / 2}`, b.back === 1, JSON.stringify(b))) return; }
     }
     if (!lost) { const q = await till(w, (s) => s.step !== 'race' || s.done, 12); w.check('she has been to all four before the inspector', q.step === 'fourth' || q.step === 'forms' || q.done, `try ${t + 1}, ${((Date.now() - from) / 1000).toFixed(1)} s; ${JSON.stringify(q)}`); return; }
@@ -58,7 +58,7 @@ const ends = (option, n) => async (w) => {
   w.check('and what follows is said', option === 'one' ? heard.includes('do a cuff') : heard.includes('full life'), heard.slice(0, 200)); await w.wait(4000); const v = await w.is(); w.check('it is paid', v.coins > was.coins || v.xp > was.xp || v.level > was.level, `${was.coins} to ${v.coins} coins`); w.check('he stands on the floor with his hands free', v.st === 'move' && Math.abs(v.y - 223) < 0.5, w.text(v));
 };
 const week = (line) => async (w) => {
-  await w.put(R(12, 2.25), DEEP, 800); await w.again('a week later'); await goes(w, 'into the yard', R(4.6, -1.1)); let heard = ''; await till(w, () => heard.includes(line), 25, (q) => { heard += ` ${q.text}`; }); w.check(`it is said: ${line}`, heard.includes(line), heard.slice(0, 300));
+  await w.put(R(12, 2.25), DEEP, 800); await w.again('a week later'); await goes(w, 'into the yard', R(4.6, -1.1)); await w.wait(500); let heard = ''; await till(w, () => heard.includes(line), 25, (q) => { heard += ` ${q.text}`; }); w.check(`it is said: ${line}`, heard.includes(line), heard.slice(0, 300));
 };
 const anew = async (w) => {
   await w.p.evaluate((id) => { const s = window.one.visit.quests.save; s.over = s.over.filter((q) => q.id !== id); delete s.chose[`${id}.forms`]; delete s.past[id]; }, ID); await w.put(R(12, 2.25), DEEP, 2000); await asks(w);
