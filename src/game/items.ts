@@ -134,8 +134,8 @@ export function better(i: Item, gear: Gear, hero: number): number { const now = 
 
 /** what a counter gives for it */
 export const price = (i: Item): number => Math.round([4, 10, 26, 70][i.grade] * (1 + 0.25 * (i.level - 1)));
-/** ... and asks */
-export const asks = (i: Item): number => i.asking ?? price(i) * 4;
+/** ... and asks. A master piece is saved for: about six minutes of fighting at its wearer's level, where a fine one takes under one */
+export const asks = (i: Item): number => i.asking ?? price(i) * (i.grade < 2 ? 4 : 14);
 export const PART = 3;
 /** the smith brings a thing up to the hero's level */
 export const rework = (i: Item, hero: number): { parts: number; coins: number } | null => (i.level >= hero ? null : { parts: 3 + 2 * i.grade, coins: 8 * (hero - i.level) * (i.grade + 1) });
