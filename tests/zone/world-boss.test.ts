@@ -11,21 +11,27 @@ import { ring } from '../combat/ring';
 
 vi.mock('../../src/yard/parts', () => ({ partsOf: () => Promise.resolve(undefined) }));
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
-async function place(o: { visit?: Visit; greets?: true; open?: boolean; closed?: true } = {}) {
-  const s = shelf(), visit = o.visit ?? new Visit(new City(s), s), r = await ring({ at: { x: 0, y: 50, z: 6 } }), asked: Asked[] = [], talks: string[] = []; let offers: readonly Offer[] = [], marks = 0, prizes = 0, given = 0, now: { p: Playing; then?: (h: 'done' | 'lost') => void } | null = null; const again = new Set<Foe>(), put: unknown[] = [], ends: string[] = [], notes: string[] = [];
+async function place(o: { visit?: Visit; greets?: true; open?: boolean; closed?: true; ring?: number; z?: number } = {}) {
+  const s = shelf(), visit = o.visit ?? new Visit(new City(s), s), r = await ring({ at: { x: 0, y: 50, z: o.z ?? 6 } }), asked: Asked[] = [], talks: string[] = []; let offers: readonly Offer[] = [], marks = 0, prizes = 0, given = 0, now: { p: Playing; then?: (h: 'done' | 'lost') => void } | null = null; const again = new Set<Foe>(), put: unknown[] = [], ends: string[] = [], notes: string[] = [];
   const zone = {
     mmo: { note: (n: { text: string }) => { notes.push(n.text); } },
     fight: r.fight, visit, haul: { level: 5, again, prize: () => { prizes++; }, gives: () => { given++; } }, offers: (all: readonly Offer[]) => { offers = all; }, marks: (all: readonly unknown[]) => { marks = all.length; },
     near: (at: { x: number; z: number }, d: number) => Math.hypot(at.x - r.hero.pos.x, at.z - r.hero.pos.z) <= d, plays: (p: Playing, then?: (h: 'done' | 'lost') => void) => { if (now) return false; now = { p, then }; return true; },
     game: { hero: r.hero, light: {}, wears() {}, talk: (id: string) => { talks.push(id); return { hands: 'none', tick: () => 'done', stop() {} }; }, put: (m: unknown) => { put.push(m); }, marks: { him: { at: { x: 0, y: 50, z: 0 }, facing: 0 }, 'him-in': { at: { x: 0, y: 50, z: 6 }, facing: 0 } } },
   } as unknown as Zone;
-  const part = worldBoss({ id: 'him', name: 'Him', learns: { slash: 'Turn it aside.', shove: 'Step back.' }, body: {} as never, level: () => 5, ...(o.greets ? { greets: o.greets } : {}), ...(o.closed ? { closed: o.closed } : {}), ...(o.open === undefined ? {} : { open: () => o.open! }), stands: (a) => { asked.push(a); return { foe: r.fight.spawn('cleaver_boy', a.level, { ...a.mark.at }, { committed: true, nav: a.nav }), wears: { group: new Group(), draw() {} }, end: () => { ends.push('end'); } }; } });
+  const part = worldBoss({ id: 'him', name: 'Him', learns: { slash: 'Turn it aside.', shove: 'Step back.' }, body: {} as never, level: () => 5, ...(o.greets ? { greets: o.greets } : {}), ...(o.closed ? { closed: o.closed } : {}), ...(o.ring ? { ring: o.ring } : {}), ...(o.open === undefined ? {} : { open: () => o.open! }), stands: (a) => { asked.push(a); return { foe: r.fight.spawn('cleaver_boy', a.level, { ...a.mark.at }, { committed: true, nav: a.nav }), wears: { group: new Group(), draw() {} }, end: () => { ends.push('end'); } }; } });
   const run = part.begin(zone) as Running | undefined; await Promise.resolve(); await Promise.resolve();
   const ticks = async (secs: number): Promise<void> => { for (let t = 0; t < secs; t += 1 / 20) { run?.tick?.(1 / 20); const n = now; if (n && n.p.tick(1 / 20) !== 'on') { now = null; n.p.stop(); n.then?.('done'); } if (t < 0.2) await Promise.resolve(); } };
   return { r, visit, asked, talks, run, ticks, put, again, ends, notes, get word() { return offers[0]?.word; }, press: () => { offers[0]!.press(); }, get marks() { return marks; }, get prizes() { return prizes; }, get given() { return given; }, get plays() { return !!now; }, get lens() { return !!now?.p.lens; } };
 }
 type There = Awaited<ReturnType<typeof place>>;
 const wins = (t: There): void => { t.visit.beatHead('him'); t.asked[t.asked.length - 1]!.beaten(); };
+describe('a page opened again in the middle of his fight', () => {
+  it('puts him outside at once, before he is there; whoever stands outside stays', async () => {
+    const inside = await place({ ring: 5, z: 4 }); expect([inside.put.length, inside.asked.length]).toEqual([1, 0]);
+    const outside = await place({ ring: 5, z: 6 }); expect(outside.put.length).toBe(0);
+  });
+});
 describe('a head of a district', () => {
   let t: There; beforeEach(async () => { t = await place(); await t.ticks(1); });
   it('waits until he is spoken to, and then it is about it', async () => {

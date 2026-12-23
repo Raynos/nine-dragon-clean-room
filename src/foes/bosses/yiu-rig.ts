@@ -6,11 +6,13 @@ import { HANDLE_AXIS, openLift, STAND_AXIS, WEIGHT_EYES, type LiftName } from '.
 import { Green } from '../../look/green/green';
 
 const LINK = 0.17, HALF = 3.9, HEAD = 13.4, POST = 1.08, REST = 7.6, LOW = -5.6, /** its middle over its foot */ FOOT = 1.05;
+/** how far the lever leans (rad) while nobody holds it: as in the middle of her two ways of holding it (yiu_lever, yiu_heavy) */
+const LEANS = { light: 0.28, heavy: 0.45 } as const;
 interface Line { a: THREE.Vector3; b: THREE.Vector3; /** which way it hangs or swings when it is slack, and how far (m): slack, tight */ to: THREE.Vector3; slack: number; tight: number; n: number; at: number; beat: number }
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
 export interface RigState { /** -1 slack to 1 tight */ chains: number; /** the counterweight comes past: 0 to 1; -1: it does not */ passing: number }
 export class YiuRig {
-  readonly group = new THREE.Group(); private readonly links: THREE.InstancedMesh; private readonly lines: Line[] = []; private readonly handle = new THREE.Group(); private readonly weight = new THREE.Group();
+  readonly group = new THREE.Group(); private readonly links: THREE.InstancedMesh; private readonly lines: Line[] = []; private readonly handle = new THREE.Group(); private readonly stand = new THREE.Group(); private hand: readonly [number, number] | null = null; private readonly weight = new THREE.Group();
   private readonly gone: { dispose(): void }[] = []; private t = 0; private now = 0.3; private shiver = 0; private last = 9; private y = REST; private fell = false; private over = false;
   private readonly p = V(0, 0, 0); private readonly q = V(0, 0, 0); private readonly r = new THREE.Quaternion(); private readonly half = new THREE.Quaternion().setFromAxisAngle(UP, Math.PI / 2); private readonly m = new THREE.Matrix4(); private readonly one = V(1, 1, 1);
   constructor(lever: { x: number; z: number }, /** the way in is on this part of the -z side: no chain there */ gate: readonly [from: number, to: number]) {
@@ -21,7 +23,7 @@ export class YiuRig {
     const down = V(0, -1, 0); for (const y of [POST - 0.06, 0.62]) { line(V(-HALF, y, -HALF), V(-HALF, y, HALF), down, 0.42, 0.05); line(V(-HALF, y, HALF), V(HALF, y, HALF), down, 0.42, 0.05); if (gate[0] > -HALF + 0.5) line(V(-HALF, y, -HALF), V(gate[0], y, -HALF), down, 0.2, 0.03); if (gate[1] < HALF - 0.5) line(V(gate[1], y, -HALF), V(HALF, y, -HALF), down, 0.2, 0.03); }
     const ring = new THREE.TorusGeometry(0.052, 0.014, 5, 10).scale(0.78, 1.75, 1); this.gone.push(ring); const last = this.lines[this.lines.length - 1]!; this.links = new THREE.InstancedMesh(ring, iron, last.at + last.n); this.links.castShadow = true; this.links.frustumCulled = false; this.group.add(this.links);
     // the lever on its stand, and the counterweight on its two cables: the art helper's, each a mesh of its own. They come when they are loaded
-    const stand = new THREE.Group(); stand.position.set(lever.x, 0, lever.z); this.handle.position.set(...STAND_AXIS); stand.add(this.handle); this.group.add(stand);
+    const { stand } = this; stand.position.set(lever.x, 0, lever.z); this.handle.position.set(...STAND_AXIS); stand.add(this.handle); this.group.add(stand);
     if (typeof document !== 'undefined') void openLift().then((props) => {
       if (this.over) return; const one = (name: LiftName, ...at: [number, number, number][]): THREE.Object3D => { const g = new Green(); for (const p of at) g.at(p, 0, () => props.put(g, name, { dirt: 0.1 })); const m = props.mesh(g); m.castShadow = m.receiveShadow = true; this.gone.push(m.geometry); return m; };
       stand.add(one('lever-stand', [0, 0, 0])); this.handle.add(one('lever-handle', [-HANDLE_AXIS[0], -HANDLE_AXIS[1], -HANDLE_AXIS[2]]));
@@ -31,6 +33,11 @@ export class YiuRig {
   }
   /** a jolt goes through all of them: the brake, or a floor that gets heavy */
   jolt(): void { this.shiver = 1; }
+  /** She hauls at it: it goes where her hand goes. `at`: her hand in the world, or null. A hand that is nowhere near the grip moves nothing */
+  held(at: THREE.Vector3 | null): void {
+    this.hand = null; if (!at) return; const { x, y, z } = this.stand.worldToLocal(at).sub(this.handle.position), long = Math.hypot(x, y, z), side = -Math.atan2(x, Math.hypot(y, z)), fore = Math.atan2(z, y);
+    if (long > 0.35 && long < 0.85 && Math.abs(side) < 0.75 && Math.abs(fore) < 0.35) this.hand = [fore, side];
+  }
   private lay(): void {
     const { p, q, r, m, half, one, links, t } = this, slack = clamp((1 - this.now) / 2, 0, 1.1);
     for (const l of this.lines) for (let k = 0; k < l.n; k++) {
@@ -40,7 +47,7 @@ export class YiuRig {
     links.instanceMatrix.needsUpdate = true;
   }
   draw(dt: number, s: RigState): void {
-    this.t += dt; this.shiver = Math.max(0, this.shiver - dt * 2.2); this.now += (s.chains - this.now) * Math.min(1, dt * 14); this.handle.rotation.z = -this.now * 0.5;
+    this.t += dt; this.shiver = Math.max(0, this.shiver - dt * 2.2); this.now += (s.chains - this.now) * Math.min(1, dt * 14); const [fore, side] = this.hand ?? [0, -this.now * (this.now > 0 ? LEANS.heavy : LEANS.light)], turn = this.handle.rotation, k = Math.min(1, dt * (this.hand ? 30 : 14)); turn.x += (fore - turn.x) * k; turn.z += (side - turn.z) * k;
     // it creeps down until one sees it, drops past in no time, and is wound up again
     if (s.passing >= 0) { this.fell = true; const k = s.passing; this.y = k < 0.8 ? REST - 2.2 * (k / 0.8) ** 2 : REST - 2.2 - (REST - 3.2) * ((k - 0.8) / 0.2) ** 1.6; } else if (this.fell) { this.y -= dt * 24; if (this.y <= LOW) { this.y = LOW; this.fell = false; } } else this.y = Math.min(REST, this.y + dt * 3.4); this.weight.position.y = this.y;
     // (chains that hang still need not be laid again in every picture)

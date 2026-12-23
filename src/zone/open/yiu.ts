@@ -1,5 +1,6 @@
 // Mrs Yiu on her platform in the lift's column (story-v2/bosses-and-zone.md; her rules: src/foes/bosses/yiu.ts). The chains, her lever and the counterweight
 // are there with or without her. A place without her mark has no Mrs Yiu: she stands at the lever, and before her lies the platform.
+import { Vector3 } from 'three/webgpu';
 import { YIU_BODY, yiuThings } from '../../foes/bosses/yiu-body';
 import { YiuRig, type RigState } from '../../foes/bosses/yiu-rig';
 import { yiuIn, type Yiu } from '../../foes/bosses/yiu';
@@ -11,15 +12,17 @@ import { worldBoss } from '../world-boss';
 const ID = 'yiu', LEVELS = [5, 7] as const;
 /** from her lever to the middle of the platform; half of it, inside the chains; where on her side of it one comes in (m; the lever itself stands at her left hand) */
 const PLACE = { ahead: 2.7, half: 3.75, gate: [0, 2.4] } as const, GONE = 70;
+/** m before her: there she has the grip (yiu_lever) */
+const REACH = 0.11;
 /** the rig as it stands when nobody moves it */
 const STILL: RigState = { chains: 0.3, passing: -1 };
 const rigs = new WeakMap<object, { rig: YiuRig; of: Yiu | null }>();
 export default worldBoss({
-  id: ID, name: 'Mrs Yiu', closed: true, body: YIU_BODY, reach: 3, greets: true, floor: [7, 1.1], level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  id: ID, name: 'Mrs Yiu', closed: true, body: YIU_BODY, reach: 3, greets: true, floor: [7, 1.1], ring: 7.6, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   learns: { hook: 'Turn her hook aside with the blade, then cut while the floor is heavy.', butt: 'She drives the butt of the hook at whoever stands too close: dodge it.', weight: 'When the cable squeals, get away from the open side.', brake: 'While the platform falls, hold the parry until the brake bites.' },
   ground(o, { at, facing }) {
     // (the platform's own +x is the open side, to her right as she looks along it; its -z is the side one comes from)
-    const rig = new YiuRig({ x: -0.52, z: PLACE.ahead }, PLACE.gate), has = { rig, of: null as Yiu | null }; rigs.set(o, has); rig.group.position.set(at.x + Math.sin(facing) * PLACE.ahead, at.y, at.z + Math.cos(facing) * PLACE.ahead); rig.group.rotation.y = facing + Math.PI; o.game.scene.add(rig.group); o.game.light.edge?.on(rig.group);
+    const rig = new YiuRig({ x: -0.52, z: PLACE.ahead - REACH }, PLACE.gate), has = { rig, of: null as Yiu | null }; rigs.set(o, has); rig.group.position.set(at.x + Math.sin(facing) * PLACE.ahead, at.y, at.z + Math.cos(facing) * PLACE.ahead); rig.group.rotation.y = facing + Math.PI; o.game.scene.add(rig.group); o.game.light.edge?.on(rig.group);
     return { draw: (dt) => { if ((rig.group.visible = o.near(at, GONE))) rig.draw(dt, has.of ?? STILL); }, end: () => { rigs.delete(o); rig.end(); } };
   },
   stands({ o, mark: { at, facing }, tries, level, parts, nav, beaten }) {
@@ -30,9 +33,9 @@ export default worldBoss({
       else if (e.type === 'heavy') { has.rig.jolt(); game.sound('clang', middle); game.cam.shake(0.3); } else if (e.type === 'comes') game.sound('squeal', side()); else if (e.type === 'passes') { game.sound('wind_rush', side()); game.cam.shake(0.35); }
       else if (e.type === 'brake') { has.rig.jolt(); game.sound('car-stop', middle); game.cam.shake(0.6); } else if (e.type === 'beaten') { ropes.end(); beaten(); }
     } }, { nav });
-    has.of = yiu; const body = new FoeBody(foe, 'npc', { ...YIU_BODY, holds: true }, parts), { hook } = yiuThings(body.body); void hook; void headed(body.body, ID);
+    has.of = yiu; const body = new FoeBody(foe, 'npc', { ...YIU_BODY, holds: true }, parts), palm = new Vector3(); yiuThings(body.body); void headed(body.body, ID);
     return {
-      foe, wears: { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); } },
+      foe, wears: { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); const { stance } = yiu.look; has.rig.held(stance === 'lever' || stance === 'falls' || stance === 'done' ? body.body.sockets.gripL.getWorldPosition(palm) : null); } },
       // (the gate shuts behind him: from now on nobody goes over the side)
       begins() { ropes.end(); ropes = new Ropes(fight.phys, middle, yaw, PLACE.half); (yiu.o as { ropes: Ropes }).ropes = ropes; const { hero } = fight, back = ropes.keeps(hero.pos); if (back) hero.teleport(back); },
       end() { ropes.end(); if (has.of === yiu) has.of = null; },

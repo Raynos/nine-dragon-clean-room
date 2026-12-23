@@ -34,6 +34,7 @@ export interface Head {
   /** What answers each of his blows, by its id, in one short sentence. Who has lost three times reads the one for the blow that cost him most */ learns?: Readonly<Record<string, string>>;
   /** what belongs to his place and is there with or without him */ ground?(o: Zone, mark: Mark): Running;
   stands(a: Asked): Stood;
+  /** so far round his mark lies the ground of his fight (m): a page that opens in it puts him outside, at the way in. Not for one whose ring reaches a district's edge: he who walks in there would be put back too */ ring?: number;
 }
 /** after so many defeats he is told what he missed */
 const TOLD = 3;
@@ -45,6 +46,8 @@ class There implements Running {
   private asked = false; private came = false; private over = false; private late = 0; private tries = 0; private lvl = 1; private spoke = false; private fights = false; private done = false; private won = false; private away = 0; private says = 0; private own: readonly Offer[] = [];
   /** what each of his blows has cost him so far, since the last win */ private readonly cost = new Map<string, number>();
   constructor(private readonly h: Head, private readonly o: Zone, private readonly mark: Mark) {
+    // (a save closed in the fight can open where he stands: out of there at once, and not only when his body is loaded)
+    makesRoom(o.game, mark.at, o.game.marks[`${h.id}-in`], h.ring);
     this.ground = h.ground?.(o, mark); o.fight.on((e) => { if (e.type === 'hurt' && this.fights && e.tell.foe === this.is?.foe) this.cost.set(e.tell.attack.id, (this.cost.get(e.tell.attack.id) ?? 0) + e.amount); });
   }
   private missed(): void { const [id] = [...this.cost].sort((a, b) => b[1] - a[1])[0] ?? [], text = id && this.h.learns?.[id]; if (text && this.tries >= TOLD) this.o.mmo.note({ type: 'say', text }); }
