@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-23, 07:40. This is the plan being built. It replaces the
+> **State:** open, 2026-12-23, 10:40. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -58,17 +58,18 @@ public game's own address. Nothing else counts as delivered.
 | Missions begun in a street | 3, 4, 5 and 6 begin in the stair street. After  |
 |                            | 6 the way out of the fallen street works by     |
 |                            | real keys                                       |
-| Side stories               | 9 of 30 open: Seven Doors, A Place in the       |
+| Side stories               | 11 of 30 open: Seven Doors, A Place in the      |
 |                            | Queue, The Windows Still Dark, The Goddess      |
 |                            | Wants Duck, Who's on the Stairs, The Man in the |
 |                            | Tank (its second part after mission 7), He      |
-|                            | Never Used to Write, The Odds, and Three Bows,  |
-|                            | which nobody meets before mission 9. On main    |
-|                            | but shut, next: The Wall, One Bed Two Men, The  |
-|                            | Long Hour, Half a House, Four Families, The     |
-|                            | Other Pot, Put Out That Light. The script has   |
-|                            | none for Night Market, Drowned Market and Black |
-|                            | Streets                                         |
+|                            | Never Used to Write, The Odds, The Long Hour,   |
+|                            | The Wall (first part), and Three Bows, which    |
+|                            | nobody meets before mission 9. 6 can be         |
+|                            | finished today. On main but shut, next: One Bed |
+|                            | Two Men, Half a House, Four Families, The       |
+|                            | Eleventh Guard, The Other Pot, Put Out That     |
+|                            | Light. The script has none for Night Market,    |
+|                            | Drowned Market and Black Streets                |
 | Shops and food             | Live: two smiths, tailor, noodles, tea, trader  |
 | Activities                 | Live: the roof race (finished by keys and by    |
 |                            | touch) and the bead table. Cards, dice and a    |
@@ -225,7 +226,7 @@ Boss names are the locked story's. Art names in the
 | Row  | District and boss                   | Levels | Needs     | State  |
 |------|-------------------------------------|--------|-----------|--------|
 | D1   | Dragon Gate Square, home, no boss   | 1–3    | O4        | Done   |
-| D2   | West Market (Luk)                   | 1–3    | O4        | Live   |
+| D2   | West Market (Luk)                   | 1–3    | O4        | Done   |
 | D3   | Kitchen Line (Rail King)            | 1–3    | O4        | Live   |
 | D4   | Red Door (Kang)                     | 1–3    | O1        | Live   |
 | D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Live   |
