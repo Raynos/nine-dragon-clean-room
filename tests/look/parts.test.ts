@@ -99,3 +99,14 @@ describe('a part with a broken size', () => {
     expect(drawn((s) => s.box([0, 0, 0], [1, 1, 1], paint)).points).toBeGreaterThan(7);
   });
 });
+
+describe('a shape that has been built', () => {
+  const some = (s: Shape): void => { door(s, { open: true }); s.box([0, 0, 0], [1, 2, .3], { scan: 'plain', tint: [.3, .7, 1.4], wet: .4, glow: .5 }, { bevel: .03 }); s.repaint(4, () => ({ tint: [.9, .5, .2], grime: .3 })); };
+  const all = (s: Shape): string[] => { const g = s.build(); return [...Object.entries(g.attributes).map(([k, a]) => `${k} ${a.array.constructor.name} ${[...a.array].join()}`), `index ${g.index!.array.constructor.name} ${[...g.index!.array].join()}`]; };
+  it('gives the same mesh a second time, in arrays of its own', () => { const s = drawn(some), g = s.build(), h = s.build(); expect(all(s)).toEqual(all(drawn(some))); for (const k of Object.keys(g.attributes)) expect(h.attributes[k]!.array, k).not.toBe(g.attributes[k]!.array); });
+  it('can be drawn on, painted over and read, as if it never had been', () => {
+    const more = (s: Shape): void => { s.tube([[0, 0, 0], [0, 1, 0], [1, 2, 0]], .05, { scan: 'plain' }); s.tri(0, 1, 2); s.repaint(2, (_, t) => ({ tint: [t[0], t[1] / 2, t[2]] })); }, s = drawn(some), t = drawn(some), corners = (q: Shape): number[] => { const out: number[] = []; q.each((a, b, c) => out.push(...[...a, ...b, ...c].map(Math.fround))); return out; };
+    s.build(); expect([s.points, s.triangles]).toEqual([t.points, t.triangles]); expect(corners(s)).toEqual(corners(t)); more(s); more(t); expect([s.points, s.triangles]).toEqual([t.points, t.triangles]); expect(all(s)).toEqual(all(t));
+  });
+  it('no longer keeps the lists it was drawn in', () => { const s = drawn(some); s.build(); const lists = Object.entries(s).filter(([k, v]) => Array.isArray(v) && v.length && !['lamps', 'panes', 'boards', 'bills'].includes(k)).map(([k]) => k); expect(lists).toEqual([]); });
+});

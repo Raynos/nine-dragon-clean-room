@@ -34,12 +34,14 @@ const unit = (a: V3): V3 => { const l = Math.hypot(...a) || 1; return [a[0] / l,
 /** A painted or lit board that wears a word from src/look/signs.ts. `at` is its lower left corner. */
 export interface Board { id: string; at: V3; right: V3; up: V3; wide: number; tall: number; glow: number }
 
-/** numbers as bytes, `by` times as large. (A loop: `Uint8Array.from` with a function takes many times as long) */
-const whole = (a: readonly number[], by: number): Uint8Array => { const out = new Uint8Array(a.length); for (let i = 0; i < a.length; i++) out[i] = Math.min(255, Math.max(0, Math.round(a[i]! * by))); return out; };
+interface Done { p: Float32Array; n: Int8Array; t: Float32Array; c: Uint8Array; s: Uint8Array; r: Float32Array; index: Uint16Array | Uint32Array }
+const bytes = (from: readonly number[], times: number): Uint8Array => { const to = new Uint8Array(from.length); for (let i = 0; i < to.length; i++) to[i] = Math.min(255, Math.max(0, Math.round(from[i]! * times))); return to; };
 
 export class Shape {
   private p: number[] = []; private n: number[] = []; private t: number[] = []; private c: number[] = []; private s: number[] = []; private r: number[] = [];
   private index: number[] = [];
+  /** The finished mesh, instead of the lists above: they take four times its memory, and a place keeps its shapes for as long as it stands. Whoever draws on after `build()` gets the lists back */
+  private done: Done | null = null;
   readonly lamps: Lamp[] = [];
   readonly panes: Pane[] = [];
   readonly boards: Board[] = [];
@@ -50,7 +52,7 @@ export class Shape {
   private readonly v = new THREE.Vector3();
   /** while this is true nothing that is drawn gives light: tubes, lamps, windows and boards are there, and dark */
   dead = false;
-  get triangles(): number { return this.index.length / 3; }
+  get triangles(): number { return (this.done ? this.done.index : this.index).length / 3; }
 
   /** Draw a part somewhere else: moved, turned about the upright by `turn` degrees (0 faces +z), and scaled along x by `flip`. */
   at(where: V3, turn: number, draw: () => void, lean?: THREE.Quaternion): void {
@@ -74,6 +76,7 @@ export class Shape {
   board(b: Omit<Board, 'right' | 'up'>): void { this.boards.push({ ...b, glow: this.dead ? 0 : b.glow, at: this.move(b.at), right: this.turn([1, 0, 0]), up: this.turn([0, 1, 0]) }); }
 
   point(at: V3, normal: V3, u: number, v: number, paint: Paint, top = FAR, base = FAR): number {
+    if (this.done) this.opens();
     const plain = paint.scan === 'plain', layer = plain ? 255 : layerOf(paint.scan), size = plain ? 1 : SCANS[layer].metres;
     const [x, y, z] = this.move(at), [a, b, c] = this.turn(normal), [r, g, bl] = paint.tint ?? [1, 1, 1];
     if (Number.isFinite(x + y + z)) this.p.push(x, y, z); else this.broken(at, paint); this.n.push(a, b, c);
@@ -91,7 +94,7 @@ export class Shape {
     const n = this.p.length; this.p.push(this.p[n - 3] ?? 0, this.p[n - 2] ?? 0, this.p[n - 1] ?? 0);
   }
   private told = false;
-  tri(a: number, b: number, c: number): void { this.index.push(a, b, c); }
+  tri(a: number, b: number, c: number): void { if (this.done) this.opens(); this.index.push(a, b, c); }
 
   /** Four corners, anticlockwise from outside, from the lower left. `u0, v0` in metres say where the picture starts. */
   quad(a: V3, b: V3, c: V3, d: V3, paint: Paint, o: { u0?: number; v0?: number; top?: number; base?: number; normal?: V3; /** where each corner lies on the picture (metres), instead of u0 and v0 */ uv?: readonly (readonly [number, number])[] } = {}): void {
@@ -195,6 +198,7 @@ export class Shape {
   /** The mesh. Points take 40 bytes each. */
   /** Paints over what was drawn since `from` (`points` at that time): `how` gets a point's scan, tint and place, and gives back what changes. */
   repaint(from: number, how: (scan: string, tint: readonly [number, number, number], at: V3) => { scan?: string; tint?: readonly [number, number, number]; grime?: number; wet?: number } | null): void {
+    if (this.done) this.opens();
     for (let i = from; i < this.points; i++) {
       const layer = this.s[i * 4]!, old = layer === 255 ? 'plain' : SCANS[layer]!.id, q = how(old, [this.c[i * 4]! * 2, this.c[i * 4 + 1]! * 2, this.c[i * 4 + 2]! * 2], [this.p[i * 3]!, this.p[i * 3 + 1]!, this.p[i * 3 + 2]!]); if (!q) continue;
       if (q.scan && q.scan !== old && layer !== 255) { const to = layerOf(q.scan), k = SCANS[layer]!.metres / SCANS[to]!.metres; this.s[i * 4] = to; this.t[i * 2]! *= k; this.t[i * 2 + 1]! *= k; }
@@ -203,20 +207,31 @@ export class Shape {
     }
   }
   /** every triangle there is, by its corners */
-  each(f: (a: V3, b: V3, c: V3) => void): void { const { p, index } = this, at = (i: number): V3 => [p[i * 3]!, p[i * 3 + 1]!, p[i * 3 + 2]!]; for (let i = 0; i < index.length; i += 3) f(at(index[i]!), at(index[i + 1]!), at(index[i + 2]!)); }
-  get points(): number { return this.p.length / 3; }
+  each(f: (a: V3, b: V3, c: V3) => void): void { const p: ArrayLike<number> = this.done ? this.done.p : this.p, index: ArrayLike<number> = this.done ? this.done.index : this.index, at = (i: number): V3 => [p[i * 3]!, p[i * 3 + 1]!, p[i * 3 + 2]!]; for (let i = 0; i < index.length; i += 3) f(at(index[i]!), at(index[i + 1]!), at(index[i + 2]!)); }
+  get points(): number { return (this.done ? this.done.p : this.p).length / 3; }
 
+  /** The first geometry shares its arrays with the shape, a later one gets copies: so whoever changes a geometry builds its shape only once */
   build(): THREE.BufferGeometry {
-    const g = new THREE.BufferGeometry(), count = this.p.length / 3;
-    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
-    const n = new Int8Array(count * 4); for (let i = 0; i < count; i++) for (let k = 0; k < 3; k++) n[i * 4 + k] = Math.round(this.n[i * 3 + k] * 127);
-    g.setAttribute('normal', new THREE.BufferAttribute(n, 4, true));
-    g.setAttribute('uv', new THREE.Float32BufferAttribute(this.t, 2));
-    g.setAttribute('aTint', new THREE.BufferAttribute(whole(this.c, 255), 4, true));
-    g.setAttribute('aSurf', new THREE.BufferAttribute(whole(this.s, 1), 4, true));
-    g.setAttribute('aRun', new THREE.Float32BufferAttribute(this.r, 2));
-    g.setIndex(count > 65535 ? new THREE.Uint32BufferAttribute(this.index, 1) : new THREE.Uint16BufferAttribute(this.index, 1));
+    const first = !this.done, d = (this.done ??= this.closes()), of = <T extends Done[keyof Done]>(a: T): T => (first ? a : a.slice() as T);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(of(d.p), 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(of(d.n), 4, true));
+    g.setAttribute('uv', new THREE.BufferAttribute(of(d.t), 2));
+    g.setAttribute('aTint', new THREE.BufferAttribute(of(d.c), 4, true));
+    g.setAttribute('aSurf', new THREE.BufferAttribute(of(d.s), 4, true));
+    g.setAttribute('aRun', new THREE.BufferAttribute(of(d.r), 2));
+    g.setIndex(new THREE.BufferAttribute(of(d.index), 1));
     g.computeBoundingSphere(); g.computeBoundingBox();
     return g;
+  }
+  private closes(): Done {
+    const { p, t, c, s, r, index } = this, count = p.length / 3, n = new Int8Array(count * 4); for (let i = 0; i < count; i++) for (let k = 0; k < 3; k++) n[i * 4 + k] = Math.round(this.n[i * 3 + k]! * 127);
+    const d: Done = { p: Float32Array.from(p), n, t: Float32Array.from(t), c: bytes(c, 255), s: bytes(s, 1), r: Float32Array.from(r), index: count > 65535 ? Uint32Array.from(index) : Uint16Array.from(index) };
+    this.p = []; this.n = []; this.t = []; this.c = []; this.s = []; this.r = []; this.index = []; return d;
+  }
+  private opens(): void {
+    const d = this.done!, count = d.p.length / 3; this.done = null;
+    this.p = Array.from(d.p); this.t = Array.from(d.t); this.r = Array.from(d.r); this.s = Array.from(d.s); this.c = Array.from(d.c, (v) => v / 255); this.index = Array.from(d.index);
+    this.n = []; for (let i = 0; i < count; i++) this.n.push(d.n[i * 4]! / 127, d.n[i * 4 + 1]! / 127, d.n[i * 4 + 2]! / 127);
   }
 }
