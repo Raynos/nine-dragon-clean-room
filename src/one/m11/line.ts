@@ -29,7 +29,7 @@ import { V } from './river';
 
 const EAST = Math.PI / 2;
 /** from where the lamp breakers come, and when; and how near he is when a dropper on her pipe or a slinger on his sees him (m) */
-export const THIEVES = { dark: [V(28, TOP, 51), V(30, TOP, 50.2), V(31.5, TOP, 51.8)], wakes: 14.6, near: 3.4, sees: 6.4, slings: 15 } as const;
+export const THIEVES = { dark: [V(28, TOP, 51), V(30, TOP, 50.2), V(31.5, TOP, 51.8)], wakes: 14.6, near: 3.4, sees: 11, slings: 15 } as const;
 
 /** the drains' game in this place, and all that is drawn of it; made as the place opens */
 export const drained = once((game: Game) => {
@@ -64,13 +64,13 @@ export const forks: Beat = ({ game, fresh, tries }) => {
   const perches: Perch[] = SHELVES.map((p) => ({ at: { ...p.at }, foot: { ...p.foot } })); field.perches.push(...perches); const men: Foe[] = perches.map((p) => send(fight, 'dropper', level, { ...p.at }, { facing: Math.PI })), dark: Foe[] = [];
   const his: Lit = { at: V(0, -99, 0), r: 5, lit: true }; let ears: Ears | null = null, hears: EarsView | null = null, over = false, still = 0, looks = tries ? 99 : -1; const sky = above(game), queue = behind(game); field.lamps.push(his); const up = (all: Foe[]): number => all.filter((f) => f.alive && !f.gone && !f.yielded).length;
   return {
-    get hands() { return looks >= 0 && looks < LOOKS ? 'none' as const : 'all' as const; }, /** four hundred metres, and very small, going up, a lift full of people who wave */ lens: () => { if (looks < 0 || looks >= LOOKS) return null; const h = hero.pos, e = Math.min(1, looks / LOOKS); return shot(V(GRATING.x + 1.5 - 0.25 * e, TOP + 0.55, GRATING.z + 1.6 - 0.2 * e), V(GRATING.x - 0.95, TOP + 6.5, GRATING.z - 0.4), game.camera.aspect < 1 ? 74 : 62); },
+    get hands() { return looks >= 0 && looks < LOOKS ? 'none' as const : 'all' as const; }, /** four hundred metres, and very small, going up, a lift full of people who wave */ lens: () => { if (looks < 0 || looks >= LOOKS) return null; const e = Math.min(1, looks / LOOKS); return shot(V(GRATING.x + 1.05 - 0.2 * e, TOP + 0.45, GRATING.z + 1.75 - 0.25 * e), V(GRATING.x - 0.45, TOP + 6, GRATING.z - 0.75), game.camera.aspect < 1 ? 70 : 66); },
     get prompt() { return looks >= 0 && looks < LOOKS ? null : d.prompt; }, get count() { return dark.length && up(dark) ? `${up(dark)} left` : null; }, /** at the shaft already, and one of them is still behind him in the dark; or nobody has struck for a while: each waits for the other round a corner */ get to() { const f = hero.pos.x > 33 || still > 6 ? dark.find((m) => m.alive && !m.gone && !m.yielded) : null; return f ? { ...f.pos } : null; }, skip() { if (looks >= 0 && looks < LOOKS) looks = LOOKS; else over = true; },
     tick(dt) {
       d.tick(dt); const h = hero.pos; Object.assign(his.at, V(h.x, h.y + 1.2, h.z)); if (over) { game.put('head'); return 'done'; }
       for (const f of men) if (f.open && !f.awake && flat(f.pos, h) < THIEVES.sees) f.wake();
       // (he stands under the grating, and nobody is after him)
-      if (looks < 0 && rules.quiet && h.z > 48.6 && Math.abs(h.x - GRATING.x) < 2.6) { looks = 0; sky.looks(); game.put({ at: V(GRATING.x - 0.2, TOP, GRATING.z - 0.5), facing: 0.9 }); queue.stand(V(9.5, TOP, 44.6), 0, 12, V(GRATING.x, TOP + 60, GRATING.z)); } else if (looks >= 0) looks += dt;
+      if (looks < 0 && rules.quiet && h.z > 48.6 && Math.abs(h.x - GRATING.x) < 2.6) { looks = 0; sky.looks(); game.put({ at: V(GRATING.x + 0.15, TOP, GRATING.z + 0.75), facing: -2.6 }); queue.stand(V(9.5, TOP, 44.6), 0, 12, V(GRATING.x, TOP + 60, GRATING.z)); } else if (looks >= 0) looks += dt;
       if (!dark.length && h.x > THIEVES.wakes && h.z > 48) { ears = new Ears(fight); hears = new EarsView(ears, game.scene); for (const at of THIEVES.dark) { const f = fight.spawn('cleaver_boy', level, { ...at }, { own: ears.wants(OWN.lampbreaker), facing: -Math.PI / 2, committed: true }); f.wake(); dark.push(f); } }
       // (his pole reaches the glass, or he only comes near enough: either way it is out)
       if (rules.lamp.lit && his.lit && dark.some((f) => f.alive && flat(f.pos, h) < THIEVES.near)) { his.lit = false; rules.lamp.out(); game.sound('lantern_pop', h); } if (!his.lit && rules.lamp.lit && !up(dark)) his.lit = true; ears?.tick(); still = dark.some((f) => f.act) || fight.fighter.act ? 0 : still + dt;

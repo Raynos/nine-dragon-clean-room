@@ -2,17 +2,18 @@
 // small, going up, a lift full of people who wave. It is a picture and no place: nobody ever stands there, so it has no solids, no lamps and no shadows.
 import * as THREE from 'three/webgpu';
 import type { Extra } from '../../../pages/one/types';
-import { TOP } from '../../drains/ground';
+import { ROOMS, TOP } from '../../drains/ground';
 import { dice } from '../../look/stand/street';
 
 /** the grating: its middle and half its width; how thick the rock is over it, how wide the big shaft and how high (m) */
-export const GRATING = { x: 8, z: 51, half: 1.8, y: TOP + 5, rock: 9, wide: 34, high: 400 } as const;
+export const GRATING = { x: 8, z: 51, half: 1.8, y: TOP + 5, rock: 1.2, wide: 34, high: 400 } as const;
 export const ABOVE = 'the big shaft over the grating';
 /** the lift: how high over the rock it is when he looks up, m/s, and how many are in it */
-const LIFT = { from: 46, pace: 5.5, wave: 9 } as const;
+const LIFT = { from: 30, pace: 4.2, at: [-7, -9], wave: 9 } as const;
 type Box = readonly [min: readonly [number, number, number], max: readonly [number, number, number]];
-/** a block with the grating's hole cut out of it, as the blocks that are left */
-export function round([a, b]: Box): Box[] {
+/** a block with the grating's hole cut out of it, as the blocks that are left. The rock over the second fork is thin: right over it the big shaft begins */
+export function round([a, top]: Box): Box[] {
+  const { hub } = ROOMS, thin = Math.abs(a[1] - GRATING.y) < 0.01 && a[0] >= hub.x0 - 0.01 && top[0] <= hub.x1 + 0.01 && a[2] >= hub.z0 - 0.01 && top[2] <= hub.z1 + 0.01, b = thin ? ([top[0], GRATING.y + GRATING.rock, top[2]] as const) : top;
   const { x, z, half } = GRATING, x0 = x - half, x1 = x + half, z0 = z - half, z1 = z + half; if (a[1] < GRATING.y - 0.01 || b[0] <= x0 || a[0] >= x1 || b[2] <= z0 || a[2] >= z1) return [[a, b]];
   const left = Math.max(a[0], x0), right = Math.min(b[0], x1), out: Box[] = [];
   if (a[0] < x0) out.push([a, [x0, b[1], b[2]]]); if (b[0] > x1) out.push([[x1, a[1], a[2]], b]); if (a[2] < z0) out.push([[left, a[1], a[2]], [right, b[1], z0]]); if (b[2] > z1) out.push([[left, a[1], z1], [right, b[1], b[2]]]); return out;
@@ -44,7 +45,7 @@ export class Above implements Extra {
     for (let i = 0; i < 11; i++) { const side = i % 4, u = (Math.floor(i / 4) - 1) * 0.95 + (r() - 0.5) * 0.3; this.who.push({ x: side < 2 ? (side ? 1.75 : -1.75) : u, z: side < 2 ? u : side === 2 ? 1.75 : -1.75, s: r() * 6 }); }
     const folk = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.2, 0.75, 3, 8), plain(), this.who.length), heads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.15, 8, 6), plain({ color: new THREE.Color(0.75, 0.47, 0.32) }), this.who.length); this.arms = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.8, 0.1).translate(0, 0.4, 0), plain({ color: new THREE.Color(0.8, 0.5, 0.34) }), this.who.length);
     this.who.forEach((w, i) => { folk.setMatrixAt(i, m.makeTranslation(w.x * 0.86, 0.75, w.z * 0.86)); folk.setColorAt(i, tint.setHSL(r(), 0.45, 0.3)); heads.setMatrixAt(i, m.makeTranslation(w.x, 1.5, w.z)); }); for (const o of [folk, heads, this.arms]) { o.frustumCulled = false; this.lift.add(o); }
-    this.lift.position.set(-3.2, LIFT.from, 2.4); g.add(this.lift);
+    this.lift.position.set(LIFT.at[0], LIFT.from, LIFT.at[1]); g.add(this.lift);
   }
   /** he looks up now: the lift is where he sees it best */ looks(): void { this.t = 0; }
   /** `near`: he is under it or in sight of it; else it costs nothing */
