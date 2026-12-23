@@ -34,6 +34,7 @@ export const BEDS: Readonly<Record<string, Readonly<Record<string, Bed>>>> = {
   // (inside a house that comes down: its own sounds are fall.ts's; under them its groaning air, and afterwards dust)
   // (the terrace on a dry afternoon: the town over the gorge, the noodle stall; and the house behind the open door while the play is on)
   m6: { terrace: at(EVENING), 'his-play': at({ ...EVENING, house: 0.22 }), block: at(HIGH), c7: at(NONE, 0.3), fall: at({ dust: 0.45, below: 0.2, wind: 0.15 }), theatre: at({ dust: 0.4, below: 0.3 }), c8: at(NONE, 1), street: at({ dust: 0.6, wind: 0.15, below: 0.1 }, 4) },
-  // (places that belong to no mission, by their own name: the dungeon under the hatch, dripping, and the city's hum far over it)
-  drains: { drains: at({ drips: 0.6, below: 0.26 }) },
+  // (places that belong to no mission, by their own name. The dungeon under the hatch: dripping, far pumps, and now and then a train of the city over it. Nobody talks there for long,
+  // so it may lie at -27; while somebody does, or is after him, it steps back as the city's does: sound.ts)
+  drains: { drains: at({ drips: 0.95, pumps: 0.5, below: 0.26, train: 1 }) },
 };

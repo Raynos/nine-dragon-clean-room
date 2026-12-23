@@ -22,3 +22,8 @@ test('it steps back while somebody speaks, and comes again', () => {
 test('to and fro at a border it stays what it was', () => {
   const bed = new CityBed(); bed.hear(at(250)); for (const y of [241, 239, 241, 236]) expect(bed.hear(at(y))).toBeNull(); expect(bed.hear(at(230))![0].market).toBe(CITY[1]![0].market); expect(bed.hear(at(243))).toBeNull(); expect(bed.hear(at(247))).not.toBeNull();
 });
+test('a place apart keeps its own bed, which steps back in a fight, and none of the city\'s', () => {
+  const one = new OneSound({ play: vi.fn(), into: () => null }); one.at('drains', 'x', 'drains'); const full = one.want.drips; expect(full).toBeGreaterThan(0.3); expect(one.want.pumps).toBeGreaterThan(0.1);
+  one.update(1 / 60, ear, at(0, { apart: true })); expect(one.want.drips).toBe(full); expect(one.want.market).toBe(0);
+  const man = { alive: true, awake: true, pos: { x: 6, y: 0, z: 0 } }; one.update(1 / 60, ear, at(0, { apart: true, foes: [man] })); expect(one.want.drips).toBeCloseTo(full * SPEAKS); one.update(1 / 60, ear, at(0, { apart: true })); expect(one.want.drips).toBeCloseTo(full);
+});

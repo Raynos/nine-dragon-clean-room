@@ -16,14 +16,17 @@ export const CITY: readonly Bed[] = [
 ];
 /** of all of it, while somebody speaks or is after him */ export const SPEAKS = 0.4;
 
+/** must what goes on by itself step back? */
+export const stepsBack = (s: Pick<Street, 'at' | 'foes' | 'said' | 'quiet'>): boolean => !!s.said || s.quiet || onHim(s).length > 0;
+
 export class CityBed {
   private band = -1; private low = false; private told = false;
   /** something else plays now: tell it anew when he is back */
   out(): void { this.told = false; }
   /** once a picture: what is to be heard, when it changes. (Somebody on a stair at the border does not make it jump to and fro) */
   hear(s: Pick<Street, 'at' | 'foes' | 'said' | 'quiet'>): Bed | null {
-    const { at, said, quiet } = s;
-    const is = HEIGHTS.filter((h) => at.y >= h.from).length - 1, low = !!said || quiet || onHim(s).length > 0;
+    const { at } = s;
+    const is = HEIGHTS.filter((h) => at.y >= h.from).length - 1, low = stepsBack(s);
     const past = this.band < 0 || !this.told || (is > this.band ? at.y >= HEIGHTS[this.band + 1]!.from + SLACK : is < this.band && at.y < HEIGHTS[this.band]!.from - SLACK), to = past ? is : this.band;
     if (this.told && to === this.band && low === this.low) return null;
     const secs = to === this.band && this.told ? (low ? 0.3 : 1.8) : CITY[to]![1]; this.band = to; this.low = low; this.told = true;

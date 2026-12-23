@@ -47,3 +47,7 @@ test('a talk that begins while a piece goes out has silence as soon as any other
   deck.want(calm, 0); deck.want({ play: FIGHT.play, up: FIGHT.up, now: true }, 20); deck.want(null, 20.1, 5); deck.want(null, 20.3, 0.6);
   for (const v of deck.voices) expect(v.ends).toBeLessThanOrEqual(20.91);
 });
+test('a place apart has no calm music, only a fight\'s', () => {
+  expect(hears(new CityEar(), FIRST + PLAYS, at({ apart: true })).filter(([p]) => p)).toEqual([]);
+  expect(hears(new CityEar(), 2, at({ apart: true, foes: [man(3), man(5)] })).at(-1)![0]).toBe(FIGHT.play);
+});

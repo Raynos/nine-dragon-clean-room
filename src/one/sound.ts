@@ -14,7 +14,7 @@ import { Sounds } from '../sound/play';
 import { onSettings } from '../ui/settings';
 import type { M1Beat } from './m1';
 import { BEDS, LIFT } from './beds';
-import { CityBed } from './city-bed';
+import { CityBed, SPEAKS, stepsBack } from './city-bed';
 import { MADE, RATE, type MadeId } from './made';
 import { MadeAhead } from './made-ahead';
 
@@ -28,9 +28,10 @@ const FULL = { master: 0.9, music: 0.55, sfx: 0.9, ambience: 0.6 } as const;
 export const LAYERS = {
   wind: { bus: 'ambience' }, wet: { bus: 'ambience' }, inside: { bus: 'ambience' }, market: { bus: 'ambience' }, hush: { bus: 'ambience' }, after: { bus: 'ambience' }, hum: { bus: 'ambience' }, below: { bus: 'ambience' },
   // (missions 2 to 6: beds.ts)
-  town: { bus: 'ambience', file: 'street-night' }, rain: { bus: 'ambience' }, roof: { bus: 'ambience' }, drips: { bus: 'ambience' }, house: { bus: 'ambience' }, behind: { bus: 'ambience' }, switches: { bus: 'ambience' }, dust: { bus: 'ambience' },
+  town: { bus: 'ambience', file: 'street-night' }, rain: { bus: 'ambience' }, roof: { bus: 'ambience' }, drips: { bus: 'ambience' }, house: { bus: 'ambience' }, behind: { bus: 'ambience' }, switches: { bus: 'ambience' }, dust: { bus: 'ambience' }, pumps: { bus: 'ambience' }, /** no loop: one goes by now and then, heard through the ground */ train: { bus: 'ambience' },
   drums: { bus: 'music' }, violin: { bus: 'music' }, note: { bus: 'music' },
 } as const satisfies Record<string, { bus: 'ambience' | 'music'; file?: string }>;
+/** from one train to the next (s), the first one sooner; and what of it comes through the ground (Hz) */ const TRAINS = { every: [45, 80], first: 14, through: 240 } as const;
 export type Layer = keyof typeof LAYERS;
 export type Mix = Partial<Record<Layer, number>>;
 const INSIDE: Mix = { wind: 0.08, inside: 0.29, below: 0.05 }, ROOF: Mix = { wind: 0.15, wet: 0.14, hum: 0.04, below: 0.04 }, /** nobody says a word at first; `TALK` seconds later they do again (startle.ts) */ TALK = 18, MARKET: Mix = { hum: 0.4, market: 0.03, hush: 0.9, after: 0.8, below: 0.14 };
@@ -67,6 +68,7 @@ export class OneSound {
   /** begun once, and then only louder or softer: a silent loop costs next to nothing */ private readonly level = new Map<Layer, GainNode>(); private secs = 0.6; private once: Sounds | null = null; private eye: Ear | null = null; /** what is cut to a film and still sounds */ private film: { fade: GainNode; source: AudioBufferSourceNode }[] = []; private scene = 0;
   /** until they talk again (s) */ private quiet = Infinity;
   /** computed while he is still on the first page: the drums take half a second */ private readonly ahead = new MadeAhead((Object.keys(MADE) as MadeId[]).filter((l) => !loopNames().includes(`one-${l}`)));
+  private place: Mix = {}; private low = false; private next: number = TRAINS.first; private trains: Sounds | null = null;
   private city: CityMusic | null = null; private readonly bed = new CityBed();
   constructor(private readonly engine: Engine) { onSettings((s) => engine.setVolumes?.({ master: FULL.master * s.master, music: FULL.music * s.music, sfx: FULL.sfx * s.sfx, ambience: FULL.ambience * s.ambience })); this.want = Object.fromEntries(Object.keys(LAYERS).map((l) => [l, 0])) as Record<Layer, number>; }
 
@@ -74,7 +76,7 @@ export class OneSound {
   /** when a beat of any mission begins: what that beat sounds like, or else its place */
   at(mission: string, beat: string, place: string): void {
     if (mission === 'm1') { this.beat(beat as M1Beat); return; }
-    this.cut(); this.bed.out(); const [mix, secs] = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place] ?? [{}, 1]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
+    this.cut(); this.bed.out(); const [mix, secs] = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place] ?? [{}, 1]; this.place = mix; this.low = false; this.next = TRAINS.first; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
   }
   sound(id: string, at?: V): void {
     const o = ONCE[id], moment = MOMENTS[o?.with ?? id];
@@ -86,10 +88,13 @@ export class OneSound {
   /** once a picture: the first one after his first tap opens it all */
   update(dt: number, cam: Ear, /** where he goes about freely in the city; null: a mission, a room */ street: Street | null = null): void {
     if (street) this.city ??= new CityMusic(this.engine); this.city?.update(street, dt);
-    const bed = street && this.bed.hear(street); if (bed) { for (const l of Object.keys(this.want) as Layer[]) this.want[l] = bed[0][l] ?? 0; this.quiet = Infinity; this.secs = bed[1]; this.apply(); }
+    this.passes(dt); if (street?.apart && stepsBack(street) !== this.low) { this.low = !this.low; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (this.place[l] ?? 0) / LIFT * (this.low ? SPEAKS : 1); this.secs = this.low ? 0.3 : 1.8; this.apply(); }
+    const bed = street && !street.apart && this.bed.hear(street); if (bed) { for (const l of Object.keys(this.want) as Layer[]) this.want[l] = bed[0][l] ?? 0; this.quiet = Infinity; this.secs = bed[1]; this.apply(); }
     this.eye = cam; this.quiet -= dt; if (this.quiet <= 0) { this.quiet = Infinity; this.want.market = TALKS; this.secs = 14; this.apply(); }
     if (!this.once) { const e = this.engine.into('sfx'); if (!e) return; this.once = new Sounds(e.ctx, e.to); void this.once.ready(...Object.keys(ONCE).map((n) => `one-${n}`)).catch(() => {}); this.apply(); }
   }
+  /** a train of the city goes by over him, not in a fight or a talk */
+  private passes(dt: number): void { if (!this.want.train || this.low || (this.next -= dt) > 0) return; const [a, b] = TRAINS.every; this.next = a + Math.random() * (b - a); void this.trains?.play('train-pass', { pan: Math.random() - 0.5, pitch: 0.9 }); }
   /** all of it off, for a page that goes away */
   stop(): void { this.cut(); for (const l of Object.keys(this.want) as Layer[]) this.want[l] = 0; this.secs = 0.3; this.apply(); this.city?.update(null, 0); }
 
@@ -108,6 +113,7 @@ export class OneSound {
     }
   }
   private async begin(ctx: AudioContext, l: Layer, out: GainNode): Promise<void> {
+    if (l === 'train') { let to: AudioNode = out; for (let i = 0; i < 2; i++) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = TRAINS.through; f.connect(to); to = f; } this.trains = new Sounds(ctx, to); await this.trains.ready('train-pass'); return; }
     const { file: other } = LAYERS[l] as { file?: string }, name = loopNames().includes(`one-${l}`) ? `one-${l}` : other;
     if (name) { const file = await openLoop(ctx, name, out); file.start(Object.fromEntries(file.loop.layers.map((n) => [n, 1]))); return; }
     if (!(l in MADE)) return;

@@ -11,7 +11,8 @@ import { streetTune } from './tunes';
 type V = { readonly x: number; readonly y: number; readonly z: number };
 /** as much of a foe as the music asks for */
 export interface Man { readonly alive: boolean; readonly awake: boolean; readonly yielded?: boolean; readonly boss?: unknown; readonly pos: V }
-export interface Street { readonly at: V; readonly foes: readonly Man[]; /** a talk, a film or a cover */ readonly quiet: boolean; /** somebody in the street says something */ readonly said?: boolean; /** something else plays a tune close by */ readonly tune?: boolean }
+export interface Street { readonly at: V; readonly foes: readonly Man[]; /** a talk, a film or a cover */ readonly quiet: boolean; /** somebody in the street says something */ readonly said?: boolean; /** something else plays a tune close by */ readonly tune?: boolean;
+  /** a free place that isn't the city: no calm music and none of the city's bed, only a fight's piece */ readonly apart?: boolean }
 
 /** s: so long a piece, so long none, and none so long when he comes in */
 export const PLAYS = 160, RESTS = 200, FIRST = 12;
@@ -38,7 +39,7 @@ export class CityEar {
     const want = this.ear.hear({ height: s.at.y, fight: !this.fights ? 0 : near.some((f) => f.far < BLOWS) ? 2 : 1, quiet: this.back > 0 }, dt);
     if (!want || want.play === FIGHT.play) return want;
     this.t += dt; if (this.t >= (this.plays ? PLAYS : RESTS)) { this.t = 0; this.plays = !this.plays; }
-    return this.plays && !s.tune ? want : null;
+    return this.plays && !s.tune && !s.apart ? want : null;
   }
 }
 

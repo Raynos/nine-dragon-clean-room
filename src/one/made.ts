@@ -51,5 +51,17 @@ function below(): Mono {
   for (let i = 0; i < x.length; i++) { const t = i / RATE; let s = 0; for (const [f, g] of tones) s += g * Math.sin(TAU * f * t); x[i] = 0.42 * s * (0.75 + 0.25 * Math.sin(TAU * 0.125 * t)); }
   return x;
 }
-export const MADE = { wind, drums, hum, below } as const;
+/** two old pumps far off behind the walls, one a little faster than the other: a soft blow, and the water that goes after it. In 16 s they make 13 and 11, so there is no seam */
+function pumps(): Mono {
+  const n = 16 * RATE, x = new Float32Array(n), grain = noise(23), long = Math.round(1.1 * RATE);
+  for (const [strokes, f, gain, from] of [[13, 58, 0.5, 0], [11, 46, 0.42, 0.37]] as const) for (let k = 0; k < strokes; k++) {
+    const at = Math.round((from + (k * 16) / strokes) * RATE); let a = 0, b = 0;
+    for (let i = 0; i < long; i++) {
+      const t = i / RATE, soft = Math.min(1, t / 0.03) * Math.min(1, (long - i) / 2400); a += (grain() - a) * 0.05; b += (a - b) * 0.05;
+      x[(at + i) % n] += gain * soft * (Math.exp(-t * 7) * (Math.sin(TAU * f * t) + 0.4 * Math.sin(TAU * f * 2.02 * t) + 0.16 * Math.sin(TAU * f * 4.1 * t)) + 1.5 * b * Math.exp(-(((t - 0.42) / 0.24) ** 2)));
+    }
+  }
+  return x;
+}
+export const MADE = { wind, drums, hum, below, pumps } as const;
 export type MadeId = keyof typeof MADE;
