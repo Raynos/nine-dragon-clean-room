@@ -44,7 +44,7 @@ export interface Zone extends Base {
   /** all its lines in the tracker */ tasks(all: readonly Task[]): void;
   /** all he can press here */ offers(all: readonly Offer[]): void;
   /** This is played now, as a beat of a mission is: a talk, a small game, a film. It has his hands and the lens as it says, until its tick says 'done' or
-   *  'lost'; then `then`. False: something else has them */ plays(p: Playing, then?: (how: 'done' | 'lost') => void): boolean;
+   *  'lost'; then `then`. False: something else has them. `offers`: what this part itself offers with `always` can be pressed all the while, and nothing else */ plays(p: Playing, then?: (how: 'done' | 'lost') => void, offers?: 'offers'): boolean;
   /** here is what he has to do next in something he has begun (a step of a side story). Null: nothing */ middle(at: Vec | null): void;
   /** nobody fights him and nothing is played */ readonly calm: boolean;
   /** he is in the middle of a side story: something is to be done next */ readonly busy: boolean;
@@ -68,7 +68,7 @@ interface One { part: Part; run: Running; marks: readonly Mark[]; tasks: readonl
 const within = (game: Game, id: string): Game => { const marks = { ...game.marks, ...Object.fromEntries(Object.entries(game.marks).filter(([n]) => n.startsWith(`${id}/`)).map(([n, m]) => [n.slice(id.length + 1), m])) }; return new Proxy(game, { get: (g, k) => { if (k === 'marks') return marks; const x: unknown = Reflect.get(g, k, g); return typeof x === 'function' ? x.bind(g) as unknown : x; }, set: (g, k, x) => Reflect.set(g, k, x, g) }); };
 
 export class Open {
-  private readonly all: One[] = []; private now: { p: Playing; then?: (how: 'done' | 'lost') => void } | null = null; private changed = true; private readonly known = new Map<string, Vec>(); private held = 0; private holds: Offer | null = null;
+  private readonly all: One[] = []; private now: { p: Playing; then?: (how: 'done' | 'lost') => void; /** whose offers can be pressed in it */ of: One | null } | null = null; private changed = true; private readonly known = new Map<string, Vec>(); private held = 0; private holds: Offer | null = null;
   private constructor(private readonly base: Base) {}
   static async begin(base: Base, parts?: readonly Part[]): Promise<Open> { /* (the city's cards as his save has them, before any part reads one) */ const { quests } = base.visit ?? {}; if (quests) (await import('./city/district')).settle((id) => quests.done(id)); const open = new Open(base); open.parts = parts ?? await partsOf(); await open.adds(base, null); return open; }
   private parts: readonly Part[] = []; /** ms until each part had begun: the cover waits for all of them */ readonly took: Record<string, number> = {};
@@ -95,7 +95,7 @@ export class Open {
   private zone(one: One, base: Base): Zone {
     const own = {
       marks: (all: readonly Mark[]) => { one.marks = all; this.changed = true; }, tasks: (all: readonly Task[]) => { one.tasks = all; this.changed = true; }, offers: (all: readonly Offer[]) => { one.offers = all; }, middle: (at: Vec | null) => { one.middle = at; },
-      plays: (p: Playing, then?: (how: 'done' | 'lost') => void) => { if (this.now || one.out) return false; this.now = { p, then }; return true; }, near: (at: Vec, r: number) => this.far(at) <= r,
+      plays: (p: Playing, then?: (how: 'done' | 'lost') => void, offers?: 'offers') => { if (this.now || one.out) return false; if (offers) for (const k of ['use', 'prompt'] as const) Object.defineProperty(p, k, { ...Object.getOwnPropertyDescriptor(this.walk, k), configurable: true }); this.now = { p, then, of: offers ? one : null }; return true; }, near: (at: Vec, r: number) => this.far(at) <= r,
       knows: (places: Readonly<Record<string, Vec>>) => { for (const [n, p] of Object.entries(places)) this.known.set(n, p); },
     };
     return Object.defineProperties(Object.assign(Object.create(base) as Base, own), { calm: { get: () => this.calm }, busy: { get: () => this.all.some((x) => x.middle) }, step: { get: () => Math.min(Infinity, ...this.all.flatMap((x) => (x.middle ? [this.far(x.middle)] : []))) } }) as Zone;
@@ -106,8 +106,8 @@ export class Open {
   private far(at: Vec): number { const h = this.base.game.hero.pos; return Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z); }
   get calm(): boolean { return !this.now && !this.base.fight.fighting; }
   private offer(): Offer | null {
-    let best: Offer | null = null, d = Infinity; if (this.now) return null; const fights = this.base.fight.fighting, middle = Math.min(Infinity, ...this.all.flatMap((x) => (x.middle ? [this.far(x.middle)] : [])));
-    for (const one of this.all) for (const o of one.offers) { const f = this.far(o.at), before = !best?.first === !o.first ? f < d : !!o.first; if (f <= (o.reach ?? 2) && before && (!fights || o.always) && middle > (o.waits ?? -1)) { d = f; best = o; } }
+    let best: Offer | null = null, d = Infinity; const { now } = this; if (now && !now.of) return null; const fights = !!now || this.base.fight.fighting, middle = Math.min(Infinity, ...this.all.flatMap((x) => (x.middle ? [this.far(x.middle)] : [])));
+    for (const one of now?.of ? [now.of] : this.all) for (const o of one.offers) { const f = this.far(o.at), before = !best?.first === !o.first ? f < d : !!o.first; if (f <= (o.reach ?? 2) && before && (!fights || o.always) && middle > (o.waits ?? -1)) { d = f; best = o; } }
     return best;
   }
   /** the door he stands at says why it is shut */

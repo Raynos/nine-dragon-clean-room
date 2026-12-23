@@ -37,6 +37,12 @@ describe('the open zone', () => {
     const u = open.playing.use!()!; expect(u.word).toBe('Near'); u.press(); expect(open.playing).toBe(p); expect(o.calm).toBe(false); expect(o.plays(p)).toBe(false); for (let i = 0; i < 3; i++) open.tick(1 / 60); expect(done).toEqual(['stop', 'done']); expect(o.calm).toBe(true);
     o.offers([{ id: 'lift', at, word: 'Lift', hold: 0.5, press: () => done.push('lift') }]); expect(open.playing.use!()).toBe(null); expect(open.playing.prompt).toMatchObject({ text: 'Lift', far: 0 }); hold(true); for (let i = 0; i < 60; i++) open.tick(1 / 60); expect(done.filter((x) => x === 'lift').length).toBe(1);
   });
+  it('lets a fight that is played have its own buttons, and nobody else\'s', async () => {
+    const all: Record<string, Zone> = {}, did: string[] = []; const { open, r, hold } = await zone(['a', 'b'].map((id) => ({ id, begin(z) { all[id] = z; } }))), at = r.hero.pos, p = (): Playing => ({ hands: 'all', duel: true, tick: () => 'on', stop() {} });
+    all.b!.offers([{ id: 'other', at, word: 'Other', always: true, press() {} }]); all.a!.plays(p(), undefined, 'offers'); all.a!.offers([{ id: 'plain', at, word: 'Plain', press() {} }]); expect(open.playing.use!()).toBeNull();
+    all.a!.offers([{ id: 'lamp', at, reach: 99, word: 'Lamp', always: true, press: () => did.push('lamp') }]); open.playing.use!()!.press(); all.a!.offers([{ id: 'window', at, word: 'Window', hold: 0.5, always: true, press: () => did.push('window') }]); expect(open.playing.prompt).toMatchObject({ text: 'Window' }); hold(true); for (let i = 0; i < 60; i++) open.tick(1 / 60); expect(did).toEqual(['lamp', 'window']); open.falls();
+    all.a!.plays(p()); expect(open.playing.use).toBeUndefined();
+  });
   it('puts what he is in the middle of before all else, and lets no mission offer to begin beside it', async () => {
     let o!: Zone; const { open, r } = await zone([{ id: 'a', begin(z) { o = z; } }]), p = { ...r.hero.pos }, word = () => open.playing.use!()?.word, begin = { id: 'm', at: p, word: 'Begin', waits: 6, press() {} }, step = { id: 's', at: { ...p, x: p.x + 1.5 }, word: 'Step', first: true, press() {} };
     o.offers([begin, step]); expect(word()).toBe('Step'); o.offers([step, begin]); expect(word()).toBe('Step'); o.offers([begin]); expect(word()).toBe('Begin');

@@ -15,6 +15,7 @@ import { headTalk } from '../head-talk';
 import { headFight } from '../heads';
 import type { Part, Zone } from '../open';
 import { foePay } from '../pay';
+import { deedOf, onMaps } from '../wardens';
 
 const ID = 'luk', NEAR = 40, GONE = 55;
 /** a level above whoever comes, as long as that is one of these */
@@ -49,7 +50,7 @@ class Yard {
   }
   private offers(): void {
     const { o, mark } = this;
-    o.marks(this.done ? [] : [{ id: ID, kind: 'elite', at: mark.at, name: 'Luk', level: this.level }]);
+    o.marks(this.done || onMaps(ID) ? [] : [{ id: ID, kind: 'elite', at: mark.at, name: 'Luk', level: this.level }]);
     o.offers(this.done || this.fights || !this.foe ? [] : [{ id: ID, at: mark.at, reach: 3.4, word: this.spoke || this.won ? 'Fight Luk' : 'Talk to Luk', press: () => { if (this.won && !this.tries) this.begins(); else o.plays(this.talk(this.spoke ? 'again' : 'before'), () => { this.begins(); }); } }]);
   }
   private talk(which: 'before' | 'again' | 'after'): Playing { return headTalk(this.o.game, `luk/${which}`, this.foe!, this.view!.group, which !== 'after'); }
@@ -63,7 +64,7 @@ class Yard {
     // (a strong one's pay comes by itself; what a district's head gives on top of it)
     const all = foePay('boss', this.level, o.visit.earner.person.level), had = foePay('elite', this.level, o.visit.earner.person.level); const more = { xp: all.xp - had.xp, coins: all.coins - had.coins };
     // (into his purse, and then told: `gives` only tells it)
-    o.visit.earner.take(more); o.haul.gives(more, 'Luk');
+    o.visit.earner.take(more); o.haul.gives(more, 'Luk', deedOf(ID));
     if (!this.won) { o.haul.prize(); this.says = 1.6; }
   }
   /** he can be drawn; and s until his ground is asked for again */ private came = false; private late = 0;

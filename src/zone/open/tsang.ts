@@ -18,6 +18,7 @@ import { headTalk } from '../head-talk';
 import { headFight } from '../heads';
 import type { Part, Zone } from '../open';
 import { foePay } from '../pay';
+import { deedOf, onMaps } from '../wardens';
 
 const ID = 'tsang', LEVEL = 3, NEAR = 30;
 /** his marks, by their own names: he belongs to the district he stands in, and the city round it begins no second one */
@@ -48,7 +49,7 @@ class Hall {
   }
   private offers(): void {
     const { o, mark } = this;
-    o.marks(this.done ? [] : [{ id: ID, kind: 'elite', at: mark.at, name: 'Tsang', level: LEVEL }]);
+    o.marks(this.done || onMaps(ID) ? [] : [{ id: ID, kind: 'elite', at: mark.at, name: 'Tsang', level: LEVEL }]);
     o.offers(this.done || this.fights || !this.foe ? [] : [{ id: ID, at: mark.at, reach: 4.4, word: this.spoke ? 'Fight Tsang' : 'Talk to Tsang', press: () => { o.plays(this.talk(this.spoke ? 'again' : 'before'), () => { this.begins(); }); } }]);
   }
   private body: FoeBody | null = null;
@@ -80,7 +81,7 @@ class Hall {
     const { o } = this; this.done = true; this.fights = false; this.offers();
     const all = foePay('boss', LEVEL, o.visit.earner.person.level), had = foePay('elite', LEVEL, o.visit.earner.person.level); const more = { xp: all.xp - had.xp, coins: all.coins - had.coins };
     // (into his purse, and then told: `gives` only tells it)
-    o.visit.earner.take(more); o.haul.gives(more, 'Tsang'); if (!this.won) o.haul.prize(); this.says = 1.8;
+    o.visit.earner.take(more); o.haul.gives(more, 'Tsang', deedOf(ID)); if (!this.won) o.haul.prize(); this.says = 1.8;
   }
   tick(dt: number): void {
     const { o, mark: { at }, foe } = this;

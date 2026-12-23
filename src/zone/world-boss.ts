@@ -13,6 +13,7 @@ import { headTalk } from './head-talk';
 import { headFight } from './heads';
 import type { Offer, Part, Running, Zone } from './open';
 import { foePay } from './pay';
+import { deedOf, onMaps } from './wardens';
 
 /** what his own file gets when he is to stand there */
 export interface Asked { o: Zone; mark: Mark; /** how often he has lost to him since the last win */ tries: number; level: number; parts: Parts | undefined; nav: GridNav; /** for his rules to say: it is over, and he has won */ beaten(): void; /** what can be pressed while it is about it, and nothing else then: said anew whenever it changes */ presses(all: readonly Omit<Offer, 'always'>[]): void }
@@ -61,19 +62,19 @@ class There implements Running {
   private clears(): void { const { is } = this; this.is = null; if (!is) return; is.end?.(); this.o.fight.remove(is.foe); }
   private offers(): void {
     const { h: { id, name, reach = 3.4 }, o, mark: { at }, won, tries, spoke } = this;
-    o.marks(this.done ? [] : [{ id, kind: 'elite', at, name, level: this.lvl }]);
+    o.marks(this.done || onMaps(id) ? [] : [{ id, kind: 'elite', at, name, level: this.lvl }]);
     // (who has beaten him before is not greeted as a stranger; and his word for a loser is only for one who has just lost)
     o.offers(this.fights ? this.own : this.done || !this.is ? [] : [{ id, at, reach, word: `${spoke || won ? 'Fight' : 'Talk to'} ${name}`, press: () => { if (won && !tries && !this.h.greets) this.begins(); else o.plays(this.talk(spoke || won ? 'again' : 'before'), () => { this.begins(); }); } }]);
   }
   private talk(which: 'before' | 'again' | 'after'): Playing { const { is, o: { game }, h: { id } } = this, name = `${id}/${which}`; return is ? headTalk(game, name, is.foe, is.wears.group, which !== 'after') : game.talk(name); }
   private begins(): void {
     const { is, o } = this; if (!is || is.foe.gone || this.fights) return; this.spoke = this.fights = true; is.begins?.(); this.offers(); is.foe.hold(0); is.foe.wake();
-    o.plays({ hands: 'all', duel: true, ...(this.h.shot ? { shot: this.h.shot } : {}), tick: () => (this.fights && this.is === is ? 'on' : 'done'), stop() {}, get count() { return is.count?.() ?? null; } });
+    o.plays({ hands: 'all', duel: true, ...(this.h.shot ? { shot: this.h.shot } : {}), tick: () => (this.fights && this.is === is ? 'on' : 'done'), stop() {}, get count() { return is.count?.() ?? null; } }, undefined, 'offers');
   }
   private beaten(): void {
     const { o, h: { name }, lvl } = this, { earner } = o.visit; this.done = true; this.fights = false; this.offers();
     // (a strong one's pay comes by itself; what a district's head gives on top of it)
-    const all = foePay('boss', lvl, earner.person.level), had = foePay('elite', lvl, earner.person.level), more = { xp: all.xp - had.xp, coins: all.coins - had.coins }; earner.take(more); o.haul.gives(more, name);
+    const all = foePay('boss', lvl, earner.person.level), had = foePay('elite', lvl, earner.person.level), more = { xp: all.xp - had.xp, coins: all.coins - had.coins }; earner.take(more); o.haul.gives(more, name, deedOf(this.h.id));
     if (!this.won) { o.haul.prize(); this.says = 1.8; }
   }
   tick(dt: number): void {
