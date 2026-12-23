@@ -124,7 +124,7 @@ export const stair: Beat = ({ game, fresh, tries }) => {
 
 /** By candlelight: the handle in its socket, and nine people behind the bars */
 export const gate: Beat = ({ game }) => {
-  game.put('house'); dark(game, true); const people = state(game).people, { hero, scene } = game, steel = scene.getObjectByName(STEEL), crank = scene.getObjectByName(HANDLE), left: One[] = []; people?.shows('gate'); if (crank) crank.visible = true; let hush: (() => void) | null = null;
+  game.put('house'); dark(game, true); const people = state(game).people, { hero, scene } = game, steel = scene.getObjectByName(STEEL), crank = scene.getObjectByName(HANDLE), left: One[] = []; people?.shows('gate'); if (crank) crank.visible = true;
   const nine = people?.nine ?? [], boy = nine[RULES.people - 1], bag = bundle(0.52, 0x5b4630); bag.position.set(AT.bag.x, -40, STREET.gate); scene.add(bag);
   const away = (p: One): void => { p.walks([V(p.pos.x * 0.6, 0, 1.2), V(hash2(left.length, 2) * 3 - 0.5, 0, 3.4 + left.length * 0.5)], 2); left.push(p); };
   const rules = new WindingGate((e) => {
@@ -135,24 +135,25 @@ export const gate: Beat = ({ game }) => {
     else if (e === 'link') game.sound('step_metal', V(0, STREET.foot.y + 1, STREET.steel)); else if (e === 'shut') game.sound('land_heavy', V(0, STREET.foot.y, STREET.steel));
   });
   const tables = scene.getObjectByName(TABLES); if (tables) tables.position.y = 0; let side = hero.pos.z;
-  let winds = 0; const words = { wind: 'Wind', cut: 'Cut the bag free', boy: 'Take him along', hand: 'Lay your hand on it' } as const; let laid = -1;
+  let winds = 0; const words = { wind: 'Wind', cut: 'Cut the bag free', boy: 'Take him along' } as const; let laid = -1;
   const playing: Playing & { readonly to: Vec | null } = {
     get hands() { return laid >= 0 ? 'none' as const : 'walk' as const; }, get count() { return `Out ${rules.out} of ${RULES.people}`; },
     get to() { const m = laid < 0 ? rules.mark : null; return m && V(m.x, m.y + 1.3, m.z); },
     get prompt() { return laid < 0 && hero.pos.z > STREET.tables.z && hero.pos.z < STREET.tables.z + 1.9 && hero.pos.x < STREET.tables.to ? { press: 'jump' as const, text: 'Jump' } : laid < 0 && rules.can(hero.pos) === 'wind' ? { press: 'interact' as const, text: 'Wind', hold: RULES.turn, far: rules.turns % 1 } : null; },
-    use() { const what = rules.can(hero.pos); if (!what || what === 'wind' || laid >= 0) return null; const p = what === 'hand' ? V(hero.pos.x, STREET.foot.y + 1.3, STREET.steel) : what === 'cut' ? V(AT.bag.x, 1, AT.bag.z) : V(AT.boy.x, AT.boy.y + 1.3, AT.boy.z); return { at: p, word: words[what], press() { rules.press(hero.pos); if (what === 'hand') { laid = 0; hero.facing = Math.PI; hush = null; } } }; },
+    use() { const what = rules.can(hero.pos); if (!what || what === 'wind' || what === 'hand' || laid >= 0) return null; const p = what === 'cut' ? V(AT.bag.x, 1, AT.bag.z) : V(AT.boy.x, AT.boy.y + 1.3, AT.boy.z); return { at: p, word: words[what], press() { rules.press(hero.pos); } }; },
     tick(dt) {
       const holds = laid < 0 && game.hand.isHeld('interact') && rules.can(hero.pos) === 'wind'; winds = holds ? 0.25 : Math.max(0, winds - dt); rules.tick(dt, hero.pos, holds);
       // (to the handle, and his face to it; whoever walks lets go of it)
       side = holdsHim(hero, rules, holds, side, dt); gateAt(game, rules.high); if (crank) crank.rotation.z = -rules.turns * Math.PI * 2; if (steel) steel.position.y = STREET.foot.y + rules.steel; burns(game.scene, 'gate', rules.steel);
-      // (up to the steel, and his face to it)
+      // (he lays his hand on it by himself, when it is down and he is there: up to the steel, and his face to it)
+      if (laid < 0 && rules.can(hero.pos) === 'hand') { rules.press(hero.pos); laid = 0; }
       if (laid >= 0) { const k = Math.min(1, dt * 5); hero.carry(V(hero.pos.x, hero.pos.y, hero.pos.z + (STREET.steel + LAYS - hero.pos.z) * k), 0); hero.facing = Math.PI; }
       if (rules.boy === 'follows' && boy) { const d = flat(boy.pos, hero.pos); if (d > 0.9) boy.walks([V(hero.pos.x, 0, hero.pos.z)], Math.min(4.6, 1 + d * 2.4)); }
       if (laid >= 0 && (laid += dt) > 4.5) return 'done'; return 'on';
     },
     body: () => (laid > 0.15 ? { pos: { x: hero.pos.x, y: hero.pos.y - M.bodySkin, z: hero.pos.z }, facing: Math.PI, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: false, action: null, blow: null, clip: null, stance: 'm9_lays' as never } : winds > 0 && laid < 0 && Math.hypot(hero.vel.x, hero.vel.z) < 0.6 ? { pos: { x: hero.pos.x, y: hero.pos.y - M.bodySkin, z: hero.pos.z }, facing: Math.PI, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: false, action: null, blow: null, clip: null, /** (a stance and no clip: a clip would put his sword in his hand) */ stance: 'm9_winds' as never } : null),
     lens(): Lens | null { if (laid < 0) return null; const p = hero.pos, k = Math.min(1, laid / 4); return framed(V(p.x + 1.7 - 0.3 * k, p.y + 1.5, p.z + 1.3), V(p.x, p.y + 1.35, STREET.steel + 0.2), 40, game.camera.aspect); },
-    stop() { hush?.(); if (tables) tables.position.y = -60; scene.remove(bag); if (crank) crank.visible = false; if (steel) steel.position.y = STREET.foot.y; },
+    stop() { if (tables) tables.position.y = -60; scene.remove(bag); if (crank) crank.visible = false; if (steel) steel.position.y = STREET.foot.y; },
   };
   return Object.assign(playing, { gate: rules });
 };

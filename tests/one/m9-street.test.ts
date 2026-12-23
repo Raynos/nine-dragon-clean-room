@@ -91,6 +91,6 @@ describe('he himself at the gate', () => {
     go(null, 40); expect(rules.steel).toBe(0); expect(rules.can(at)).toBe('hand'); go({ x: 0, z: -20 }, 2); expect(at.z).toBeGreaterThan(STREET.steel + 0.5); go({ x: 0, z: 1.4 }, 5); expect(at.y).toBeGreaterThan(-0.1); expect(at.z).toBeGreaterThan(1);
   }, 60_000);
   it('has a mark for whatever he is wanted at next', () => {
-    const g = new WindingGate(); expect(g.mark).toBe(STREET.post); g.bag = 'jammed'; expect(g.mark).toBe(AT.bag); g.bag = 'cut'; g.boy = 'missed'; expect(g.mark).toBe(STREET.post); g.high = GATE.top; expect(g.mark).toBe(AT.boy); g.boy = 'follows'; expect(g.mark!.y).toBe(0); g.boy = 'out'; expect(g.mark).toBeNull(); g.steel = 0; expect(g.mark!.z).toBe(STREET.steel);
+    const g = new WindingGate(); expect(g.mark).toBe(STREET.post); g.bag = 'jammed'; expect(g.mark).toBe(AT.bag); g.bag = 'cut'; g.boy = 'missed'; expect(g.mark).toBe(STREET.post); g.high = GATE.top; expect(g.mark).toBe(AT.boy); g.boy = 'follows'; expect(g.mark!.y).toBe(0); g.boy = 'out'; expect(g.mark).toBeNull(); g.out = GATE.people; g.steel = 0; expect(g.mark).toBeNull(); g.down = GATE.told + 1; expect(g.mark!.z).toBe(STREET.steel);
   });
 });
