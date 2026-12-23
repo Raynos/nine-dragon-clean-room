@@ -1,0 +1,41 @@
+# Whose commit turned the tests red: tools/whose-red.mjs, on a machine that has nothing else to do. Started by hand, and it says its answer here:
+#   node tools/whose-red.mjs --there
+name: Whose red
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Only the test files with that in their name
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: whose-red
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      # (every commit, and of the old files only those that are asked for)
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node tools/whose-red.mjs --only "$ONLY"
+        env:
+          ONLY: ${{ inputs.only }}
+          GH_TOKEN: ${{ github.token }}
