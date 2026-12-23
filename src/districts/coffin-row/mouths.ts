@@ -3,6 +3,7 @@
 import { hash2 } from '../../core/rng';
 import type { Paint, Shape } from '../../look/parts/shape';
 import { rockAt } from './face';
+import { DOORWAY } from './racks';
 
 export interface Mouth { id: string; /** the middle of its sill, on the rock's face */ x: number; y: number; z: number; /** degrees: +z of its own frame looks out to the road */ turn: number }
 export const WIDE = 1.3, HIGH = 2.3;
@@ -12,10 +13,12 @@ export const MOUTHS: readonly Mouth[] = PASSAGES.map(({ id, x, y, z, turn }) => 
   const a = turn * Math.PI / 180; let t = 0; for (let k = 0; k < 400 && x + t * Math.sin(a) < rockAt(y + 1, z + t * Math.cos(a)); k++) t += .025;
   return { id, x: x + t * Math.sin(a), y, z: z + t * Math.cos(a), turn };
 });
+/** the four of the stairs, and the one behind Chow's doorway (hall.ts) */
+const OPENINGS: readonly { y: number; z: number }[] = [...MOUTHS, DOORWAY];
 /** whether a place on the face lies in one of the openings */
-export const open = (y: number, z: number): boolean => MOUTHS.some((m) => Math.abs(z - m.z) < WIDE / 2 + .06 && y > m.y - .06 && y < m.y + HIGH + .06);
+export const open = (y: number, z: number): boolean => OPENINGS.some((m) => Math.abs(z - m.z) < WIDE / 2 + .06 && y > m.y - .06 && y < m.y + HIGH + .06);
 /** whether an opening comes within a metre or so of it: there the face is drawn in small pieces */
-export const beside = (y: number, z: number): boolean => MOUTHS.some((m) => Math.abs(z - m.z) < WIDE / 2 + .8 && y > m.y - .8 && y < m.y + HIGH + .8);
+export const beside = (y: number, z: number): boolean => OPENINGS.some((m) => Math.abs(z - m.z) < WIDE / 2 + .8 && y > m.y - .8 && y < m.y + HIGH + .8);
 
 const LOG: Paint = { scan: 'wood-dark', tint: [1.7, 1.3, .98], wet: .15, grime: .5 }, BOARD: Paint = { scan: 'wood-planks', tint: [1.35, 1.05, .8], wet: .1, grime: .55 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .55, .5], wet: .5, grime: .6 };
 export function mouths(s: Shape): void {

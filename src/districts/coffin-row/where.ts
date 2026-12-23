@@ -1,6 +1,7 @@
 // Coffin Row in the city's own metres: two plank roads on pegs before the bare west cliff, one 8.54 m over the other, and the bay in which one climbs from
 // the lower to the upper through three homes. In the bay's own frame x runs along the road to the north, y up from the lower road, z out of the rock over the gorge.
 import * as THREE from 'three/webgpu';
+import type { Room } from '../../page/rock';
 import type { Solid } from '../../core/place';
 import type { V3 } from '../../look/parts/shape';
 import type { Box } from './climb';
@@ -25,3 +26,7 @@ export type Road = 'low' | 'high';
 export function on(road: Road, z: number, away: number, up = 0): { x: number; y: number; z: number } {
   const all = road === 'low' ? LOW : HIGH, p = all.reduce((a, b) => (Math.abs(b[1] - z) < Math.abs(a[1] - z) ? b : a)), [x, y, at] = onPlate(p, z - p[1], away, up); return { x, y, z: at };
 }
+
+/** Chow's hall in the rock behind the upper road (hall.ts), as the card needs it: what is cut out of the rock, her desk, the middle of the doorway on the road (a rack stood there) */
+export const ROOMS: readonly Room[] = [{ c: [-99.3, UPPER + 3, -103.72], half: [6.8, 3, 6.7], yaw: 0 }, { c: [-109, UPPER + 2, -102.12], half: [3.4, 2, 3.4], yaw: 0 }, { c: [-90.2, UPPER + 1.23, -102.12], half: [2.8, 1.23, 0.74], yaw: 0 }];
+export const DESK = { x: -93.7, z: -102.12 } as const, DOOR = { x: -86.97, z: -102.12 } as const;

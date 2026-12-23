@@ -8,7 +8,7 @@ import { cloth, type Tint } from './cloth';
 export interface Rack { x: number; y: number; z: number; wide: number; high: number; turn: number; /** 0 stands on a road, 1 on another rack, 2 on top of that */ up: number; id: number }
 const rack = (up: number, first: number) => ([x, y, z, wide, high, yaw]: readonly [number, number, number, number, number, number], i: number): Rack => ({ x, y, z, wide, high, turn: yaw + 180, up, id: first + i });
 /** (the two of the lower road at z -93 and -90 are the way up through the homes: climb.ts) */
-export const RACKS: readonly Rack[] = [
+const ALL: readonly Rack[] = [
   ...([[-85.92, 150, -119.94, 2.64, 2.54, -90.2], [-86, 150, -116.84, 2.63, 2.66, -90.4], [-86.02, 150, -113.99, 2.63, 2.64, -90.4], [-86.16, 150, -110.9, 2.63, 2.73, -90.7], [-86.19, 150, -108.05, 2.63, 2.7, -90.7], [-86.41, 150, -104.96, 2.63, 2.85, -91],
     [-86.46, 150, -102.11, 2.63, 2.54, -91], [-86.76, 150, -99.03, 2.63, 2.72, -91.3], [-86.83, 150, -96.18, 2.63, 2.63, -91.3], [-87.89, 150, -87.23, 2.57, 2.71, -92.8], [-89.05, 150, -81.46, 2.56, 2.44, -94.2], [-90.79, 150, -75.79, 2.54, 2.44, -95.7],
     [-93.07, 150, -70.25, 2.52, 2.44, -97.2], [-95.92, 150, -64.89, 2.5, 2.44, -98.7], [-102.63, 150, -54.23, 2.61, 2.44, -99.8]] as const).map(rack(0, 0)),
@@ -20,6 +20,10 @@ export const RACKS: readonly Rack[] = [
     [-91.23, 160.86, -75.93, 2.53, 2.81, -95.7], [-93.44, 160.76, -70.24, 2.51, 2.79, -97.2], [-96.28, 160.77, -64.82, 2.49, 2.66, -98.7]] as const).map(rack(1, 80)),
   ...([[-91.33, 163.67, -75.83, 2.53, 2.7, -95.7]] as const).map(rack(2, 120)),
 ];
+
+/** Where one goes in to Chow (hall.ts): on the upper road a doorway stands in the place of one rack and carries the one above it. The six who lived there have kept their letterboxes */
+export const DOORWAY: Rack = ALL.find((r) => r.id === 46)!, MOVED = 6;
+export const RACKS: readonly Rack[] = ALL.filter((r) => r !== DOORWAY);
 
 export type Kind = 'open' | 'open-b' | 'half' | 'drawn' | 'indigo' | 'mesh' | 'shut';
 export interface Cell { rack: Rack; /** 0 left, 1 right as one looks at it */ side: 0 | 1; /** 0 at the foot */ row: number; /** the middle of its foot in the rack's own frame */ at: V3; kind: Kind; paint: 'own' | 'ochre' | 'blue' | 'grey'; lit: boolean; seed: number; /** a curtain of their own, which they brought: its colour, and from where to where it is drawn (m, from the middle) */ cloth: { tint: readonly [number, number, number]; from: number; to: number } | null }

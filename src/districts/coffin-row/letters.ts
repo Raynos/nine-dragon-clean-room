@@ -3,10 +3,10 @@
 import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { cells, RACKS } from './racks';
+import { cells, MOVED, RACKS } from './racks';
 import { on, type Road } from './where';
 
-export const BEDS = RACKS.reduce((n, r) => n + cells(r).length, 0), ACROSS = 18, UP = 17, BOXES = ACROSS * UP;
+export const BEDS = RACKS.reduce((n, r) => n + cells(r).length, MOVED), ACROSS = 18, UP = 17, BOXES = ACROSS * UP;
 /** whose homes are gone */
 const gone = (i: number): boolean => i < BOXES - BEDS;
 const W = .15, H = .128, FOOT = .32, WARM = [1, .78, .5] as const;

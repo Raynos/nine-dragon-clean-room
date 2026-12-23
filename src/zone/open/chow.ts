@@ -1,5 +1,5 @@
-// Chow in her hall behind Coffin Row's upper road (story-v2/bosses-and-zone.md; her rules: src/foes/bosses/chow.ts). She is there from the mission on
-// that the story names (story/crews.json); until then the district has a door in the way in, and nothing speaks of her. A place without her mark has no Chow.
+// Chow in her hall behind Coffin Row's upper road (story-v2/bosses-and-zone.md; her rules: src/foes/bosses/chow.ts). Once the mission that the
+// story names (story/crews.json) is in the city she is there from its end on; until it is, from the first minute. A place without her mark has no Chow.
 import * as THREE from 'three/webgpu';
 import story from '../../../story/crews.json';
 import { Hall, chowIn } from '../../foes/bosses/chow';
@@ -31,7 +31,7 @@ export default worldBoss({
   id: ID, name: 'Chow', closed: true, body: CHOW_HEAD_BODY, reach: 3, greets: true, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   // (over the bunks and down into the aisle: they end at 2.55 m and the hall at 6)
   shot: { boom: 0.95, tilt: -0.34, rise: 0.9 },
-  open: (o) => o.visit.quests.done(story.chow.after),
+  open: (o) => o.visit.quests.behind(story.chow.after),
   walks(o, mark) {
     const { phys } = o.fight, hall = hallAt(mark), all = hall.boxes(), under = (p: { x: number; z: number }): boolean => !!phys.cast(p.x, mark.at.y + 1, p.z, 0, -1, 0, 1.6); if (!under(hall.desk) || !under(hall.tiles)) return null;
     const x = all.flatMap((b) => [b.x - 1, b.x + 1]), z = all.flatMap((b) => [b.z - 1, b.z + 1]), nav = new GridNav(phys, { min: { x: Math.min(...x) - 1, y: mark.at.y - 0.6, z: Math.min(...z) - 1 }, max: { x: Math.max(...x) + 1, y: mark.at.y + 2.2, z: Math.max(...z) + 1 } }); return nav.pos.length ? nav : null;

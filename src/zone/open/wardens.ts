@@ -15,7 +15,7 @@ export default {
       tick(dt) {
         if ((t += dt) < EVERY) return; t = 0; here = whose(game.hero.pos, here)?.id ?? null;
         const w = here && WARDENS.find((x) => x.district === here); if (w && !save.seen.includes(w.district)) { save.seen.push(w.district); soon(); }
-        const pins = WARDENS.filter((x) => save.seen.includes(x.district) && comes(x, (m) => visit.quests.done(m)) && CARDS.some((c) => c.id === x.district && c.open)).map((x) => pinOf(x, haul.level, visit.won.heads.includes(x.id)));
+        const pins = WARDENS.filter((x) => save.seen.includes(x.district) && comes(x, (m) => visit.quests.behind(m)) && CARDS.some((c) => c.id === x.district && c.open)).map((x) => pinOf(x, haul.level, visit.won.heads.includes(x.id)));
         const now = JSON.stringify(pins); if (now !== was) mmo.pin('wardens', pins); was = now;
       },
       end() { mmo.pin('wardens', []); },

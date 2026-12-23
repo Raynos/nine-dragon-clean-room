@@ -70,6 +70,8 @@ export class Quests implements Known {
     done: (id) => this.done(id) || this.grown(id), on: (id) => this.on(id) || this.grown(id), past: (id, step) => this.past(id, step) || this.grown(id),
     chose: (id, choice) => this.chose(id, choice), late: (id) => this.late(id), level: () => this.hero, flag: (name) => this.flag(name),
   };
+  /** What waits for a mission waits only once that one is in the city (a head: story/crews.json, `after`) */
+  behind(id: string): boolean { return this.done(id) || this.elsewhere(id); }
   private grown(id: string): boolean { return this.elsewhere(id) && this.hero >= (this.book.get(id)?.level ?? 1); }
 
   /** May he go on with that step now? What it waits for counts as when a story begins: a mission that is not in the city yet, by its level */

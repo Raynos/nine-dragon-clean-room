@@ -7,8 +7,8 @@ import type { V3 } from '../../look/parts/shape';
 import { Shape } from '../../look/parts/shape';
 import { P, type Paint } from '../../look/hall/paints';
 import { AISLES, HALL, Hall } from '../../foes/bosses/chow';
-import type { Room } from '../../page/rock';
 import { curtain } from './homes-look';
+import { DOORWAY } from './racks';
 import { UPPER } from './where';
 
 export const CHOWS = new Hall({ x: -99.3, y: UPPER, z: -103.72 }, -Math.PI / 2);
@@ -19,12 +19,35 @@ const PASSAGE = { long: 4.2, high: 2.35 } as const;
 const BAY = 2, BAYS = HALL.long / BAY, FLOORS = [0.1, 0.92, 1.75] as const, DEEP = 0.9;
 /** every face of bunks on an aisle: where it stands, and which way it looks (degrees) */
 export const FACES: readonly { x: number; turn: 90 | -90 }[] = AISLES.flatMap((x) => [{ x: x - HALL.aisle / 2, turn: 90 }, { x: x + HALL.aisle / 2, turn: -90 }] as const);
-/** what has to be cut out of the rock for it, in city metres. For the district's card */
-export const ROOMS: readonly Room[] = [{ c: [-99.3, UPPER + 3, -103.72], half: [6.8, 3, 6.7], yaw: 0 }, { c: [-109, UPPER + 2, -102.12], half: [3.4, 2, 3.4], yaw: 0 }, { c: [-90.2, UPPER + 1.2, -102.12], half: [2.8, 1.2, 0.7], yaw: 0 }];
+export { ROOMS } from './where';
 
 const WALL: Paint = { ...P.plaster, tint: [0.62, 0.66, 0.6], wet: 0 }, DADO: Paint = { ...P.teal, tint: [0.4, 0.56, 0.5], wet: 0 }, BOARDS: Paint = { ...P.planks, tint: [0.52, 0.42, 0.34] }, FRAME: Paint = { ...P.iron, tint: [0.34, 0.42, 0.38], wet: 0 }, PLY: Paint = { ...P.planks, tint: [0.7, 0.56, 0.42] };
 const TILE: Paint = { ...P.tile, tint: [0.92, 0.96, 0.94], wet: 0.5, grime: 0.5 }, plain = (tint: readonly [number, number, number], glow = 0): Paint => ({ scan: 'plain', tint, ...(glow ? { glow } : {}) });
 const CLOTHS = [[0.34, 0.12, 0.1], [0.14, 0.26, 0.3], [0.36, 0.28, 0.13], [0.22, 0.26, 0.16], [0.3, 0.27, 0.24]] as const, WARM = [1, 0.7, 0.4] as const, COLD = [0.8, 0.95, 1] as const;
+
+/** The doorway on the road, in its rack's own frame: +z out to the road, as wide as the passage behind it. Its front, and how far back it meets the rock */
+const FRONT = 1.25, BACK = -1.5, SIDE = HALL.entry / 2, POST: Paint = { scan: 'wood-dark', tint: [1.55, 1.14, 0.8], wet: 0.15, grime: 0.4 }, OLD: Paint = { scan: 'wood-planks', tint: [0.95, 0.74, 0.56], wet: 0.1, grime: 0.7 };
+export function doorway(s: Shape): void {
+  const { x, y, z, turn, wide, high } = DOORWAY, w = wide / 2; s.at([x, y, z], turn, () => {
+    for (const q of [-1, 1]) {
+      // boards beside the way in, to the road and to the passage, between two posts that carry the homes above
+      for (let i = 0; i < 9; i++) { const a = PASSAGE.high * i / 9; s.box([Math.min(q * (SIDE + 0.02), q * (w - 0.05)), a + 0.004, FRONT - 0.09], [Math.max(q * (SIDE + 0.02), q * (w - 0.05)), a + PASSAGE.high / 9 - 0.004, FRONT - 0.05 + 0.015 * hash2(i, q + 5)], OLD, { shift: i * 0.7 + q, bevel: 0.005 }); }
+      for (let i = 0; i < 12; i++) { const a = BACK + (FRONT - 0.1 - BACK) * i / 12; s.box([q * (SIDE + 0.015) - 0.015, 0, a + 0.004], [q * (SIDE + 0.015) + 0.015, PASSAGE.high, a + (FRONT - 0.1 - BACK) / 12 - 0.004], OLD, { shift: i * 0.4 + q }); }
+      for (const at of [q * (SIDE + 0.06), q * (w - 0.05)]) s.box([at - 0.06, 0, FRONT - 0.12], [at + 0.06, PASSAGE.high, FRONT + 0.02], POST, { bevel: 0.012 });
+    }
+    s.box([-w, PASSAGE.high, FRONT - 0.14], [w, high - 0.01, FRONT + 0.05], POST, { bevel: 0.015 }); s.quad([-SIDE, PASSAGE.high, BACK], [SIDE, PASSAGE.high, BACK], [SIDE, PASSAGE.high, FRONT - 0.1], [-SIDE, PASSAGE.high, FRONT - 0.1], OLD);
+    for (let i = 0; i < 11; i++) { const a = BACK + (FRONT - BACK) * i / 11; s.box([-SIDE, -0.02, a + 0.004], [SIDE, 0.014 + 0.005 * hash2(i, 61), a + (FRONT - BACK) / 11 - 0.004], BOARDS, { shift: i * 0.9 }); }
+    // boots stand in a row outside: nobody wears them in there. And a lamp under a tin hood
+    for (let i = 0; i < 4; i++) { const b = SIDE + 0.12 + i * 0.13; if (i === 2) continue; for (const f of [0, 0.055]) { s.box([b + f - 0.022, 0.012, FRONT + 0.05], [b + f + 0.022, 0.07, FRONT + 0.27], plain([0.09, 0.075, 0.06]), { bevel: 0.018 }); s.box([b + f - 0.022, 0.05, FRONT + 0.05], [b + f + 0.022, 0.2 + 0.05 * hash2(i, 3), FRONT + 0.12], plain([0.09, 0.075, 0.06]), { bevel: 0.014 }); } }
+    s.tube([[0, high - 0.1, FRONT + 0.03], [0, high - 0.04, FRONT + 0.2], [0, high - 0.12, FRONT + 0.24]], 0.012, P.iron, 5); s.tube([[0, high - 0.1, FRONT + 0.24], [0, high - 0.17, FRONT + 0.24]], 0.09, P.iron, 10); s.box([-0.03, high - 0.23, FRONT + 0.21], [0.03, high - 0.15, FRONT + 0.27], plain([1, 0.7, 0.42], 0.8), { bevel: 0.025 });
+    s.lamp({ at: [0, high - 0.42, FRONT + 0.34], colour: WARM, power: 8, reach: 5, kind: 'lamp' });
+  });
+}
+/** its curtain, hung by its left end, and where that is: in the rack's own frame */
+export const CURTAIN = { at: [-SIDE + 0.03, PASSAGE.high - 0.05, FRONT - 0.2] as const, wide: 2 * SIDE - 0.06, long: 2.15 } as const;
+/** he stands so near the doorway that somebody holds the curtain aside; he is in the hall, or so near that he could look in */
+export const atDoor = ({ x, y, z }: { x: number; y: number; z: number }): boolean => Math.abs(y - UPPER) < 1 && Math.abs(z - DOORWAY.z) < 1 && x > DOORWAY.x - 2.6 && x < DOORWAY.x + 2.7;
+export const inSight = ({ x, y, z }: { x: number; y: number; z: number }): boolean => Math.abs(y - UPPER) < 4 && (x < DOORWAY.x + 0.5 ? z > -112 && z < -95 : Math.hypot(x - DOORWAY.x, z - DOORWAY.z) < 9);
 
 /** a wall between two points, seen from the side it is turned to (its right, looking from a to b) */
 function wall(s: Shape, a: readonly [number, number], b: readonly [number, number], y0: number, y1: number, paint: Paint): void { s.quad([a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], paint); }
@@ -82,6 +105,11 @@ export function hall(s: Shape, /** the story has come so far: one can go in */ o
     washroom(s); if (!open) leaf(s);
   });
 }
+/** the doorway's two sides and what lies over it */
+export const doorwaySolids = (): Solid[] => {
+  const { x, y, z, turn, wide, high } = DOORWAY, a = (turn * Math.PI) / 180, w = wide / 2, box = (x0: number, x1: number, y0: number, y1: number): Solid => { const u = (x0 + x1) / 2, v = (BACK + FRONT) / 2; return { x: x + u * Math.cos(a) + v * Math.sin(a), y: y + (y0 + y1) / 2, z: z - u * Math.sin(a) + v * Math.cos(a), hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (FRONT - BACK) / 2, rot: { x: 0, y: Math.sin(a / 2), z: 0, w: Math.cos(a / 2) }, tone: 'wall' }; };
+  return [box(-w, -SIDE, 0, high), box(SIDE, w, 0, high), box(-SIDE, SIDE, PASSAGE.high, high)];
+};
 /** bunks, walls and floors. The rock behind them is the city's */
 export const hallSolids = (open = true): Solid[] => {
   const floor = (x0: number, x1: number, z0: number, z1: number, on: 'wood' | 'tile'): Solid => { const p = CHOWS.world((x0 + x1) / 2, (z0 + z1) / 2); return { x: p.x, y: UPPER - 0.09, z: p.z, hx: (x1 - x0) / 2, hy: 0.1, hz: (z1 - z0) / 2, rot: { x: 0, y: Math.sin(CHOWS.yaw / 2), z: 0, w: Math.cos(CHOWS.yaw / 2) }, tone: 'floor', floor: on }; };

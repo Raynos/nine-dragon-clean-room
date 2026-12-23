@@ -12,7 +12,7 @@
 // The two stairs in the rock join both roads, one at either end. So far he comes only by the travel stop (chart.json, `known`): on foot it is shut all round (`ways`).
 import type { Card, Way } from '../../zone/city/district';
 import { HIGH, LOW } from './roads';
-import { LOWER, on, out, TURN, UPPER, type Road } from './where';
+import { DESK, DOOR, LOWER, on, out, ROOMS, TURN, UPPER, type Road } from './where';
 
 const spot = (x: number, y: number, z: number, facing = 0): { at: { x: number; y: number; z: number }; facing: number } => ({ at: out(x, y + .05, z), facing: TURN + facing });
 /** on a road: at what z, how far out, and which way he looks (degrees: 0 south, 90 over the gorge, -90 at the homes) */
@@ -28,11 +28,15 @@ export const card: Card = {
   // both roads with all that stands on them, a plate each: drawn anew, and as firm as they were
   covers: [...LOW.map((p) => [p, -5.6, 7] as const), ...HIGH.map((p) => [p, -5.6, 9.5] as const)].map(([[x, z, top], down, up]) => ({ min: { x: x - 8, y: top + down, z: z - 3.9 }, max: { x: x + 5, y: top + up, z: z + 3.9 } })),
   // the two plain homes of the lower road in the bay of the climb: his own way goes through there
-  gone: [{ min: { x: -91.5, y: LOWER - .2, z: -95.6 }, max: { x: -83, y: LOWER + 3.4, z: -87.9 } }],
+  gone: [{ min: { x: -91.5, y: LOWER - .2, z: -95.6 }, max: { x: -83, y: LOWER + 3.4, z: -87.9 } },
+    // and one of the upper road, where Chow's doorway stands (hall.ts)
+    { min: { x: DOOR.x - 1.9, y: UPPER - .2, z: DOOR.z - 1.95 }, max: { x: DOOR.x + 1.9, y: UPPER + 2.8, z: DOOR.z + 1.95 } }],
+  rooms: ROOMS,
   // the upper road's railing before the climb, and the lantern of the lower one: drawn anew, with a gap where he comes up
   unpainted: [{ min: { x: -85.2, y: UPPER - .1, z: -94 }, max: { x: -83.6, y: UPPER + 1.3, z: -89.4 } }],
   spots: { foot: spot(4.2, 0, 4.2, -Math.PI / 2), climb: spot(.5, 0, 4.2, Math.PI), top: spot(-1, UPPER - LOWER, 3.7, 0), 
     stop: road('high', -107, .75, 0), /** where he gets up after he was beaten */ rise: road('high', -104.6, .75, 0), /** where he stands before a counter, and who serves behind it */ noodles: road('low', -78.62, 1.25, -90), 'noodles-keeper': road('low', -78.62, -.75, 90), tea: road('high', -79, 1.2, -90), 'tea-keeper': road('high', -79, -.75, 90), bench: road('high', -67.63, 1.2, -90), 'bench-keeper': road('high', -67.63, -.75, 90),
+    /** Chow at the foot of her third aisle, looking to the way in; and where one comes in, in the passage */ chow: { at: { ...DESK, y: UPPER + .05 }, facing: Math.PI / 2 }, 'chow-in': { at: { x: -90.4, y: UPPER + .05, z: DOOR.z }, facing: -Math.PI / 2 },
     /** the landing with the 306 letterboxes, and the postman's round from there: north on the upper road, down the stair in the rock, south on the lower one, to a quiet corner right under the landing */
     'letter-landing': road('high', -84.4, .3, -90), 'landing-curtain': road('high', -83.1, -.6, 90), 'letterbox-1': road('high', -97.6, 1.3, 90), 'letterbox-2': road('high', -114, 1.3, 90), 'letterbox-3': road('low', -112.4, 1.3, 90), 'letterbox-4': road('low', -84.4, 1.3, 90) },
   stops: { stop: 'Coffin Row' },
