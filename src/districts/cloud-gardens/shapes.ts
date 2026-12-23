@@ -9,8 +9,9 @@ import { redBridge } from './bridge';
 import { shut } from './gate';
 import { bamboo, blades, cloudPine, hedge } from './plants';
 import { STOPS } from './puts';
+import { guards } from './rails';
 import { RAILS, UPPER, WALLS, edges, floor, gate, stairs, stoneLantern, teaHouse } from './stone';
-import { BRIDGE, CLOUDS, FLOORS, GATE, HEDGES, LAWNS, PIER, Y } from './where';
+import { BRIDGE, CLOUDS, END, FLOORS, GATE, HEDGES, LAWNS, PIER, Y } from './where';
 
 export const LANTERNS: readonly (readonly [number, number])[] = [[208.9, -121.5], [217.6, -121.6], [225.2, -121.6], [208.7, -141.3], [224.9, -141.6]];
 interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number }
@@ -19,6 +20,7 @@ const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: num
 export function solidsOf(shut = true): Flat[] {
   const { x, thick, z0, z1, high, r } = GATE, h = thick / 2, out = [box(x - h, x + h, Y, Y + high + 4, z0, BRIDGE.z - r + .3), box(x - h, x + h, Y, Y + high + 4, BRIDGE.z + r - .3, z1), box(x - h, x + h, Y + 3.5, Y + high + 4, z0, z1)]; if (shut) out.push(box(x - .1, x + .1, Y, Y + 4, BRIDGE.z - r, BRIDGE.z + r));
   for (const [a, b] of RAILS) out.push(box(Math.min(a[0], b[0]) - .13, Math.max(a[0], b[0]) + .13, Y, Y + 1.05, Math.min(a[1], b[1]) - .13, Math.max(a[1], b[1]) + .13)); for (const w of WALLS) out.push(box(w.from[0], w.to[0], Y, Y + w.high + 3, w.from[1] - .2, w.to[1] + .2));
+  out.push(box(END.x0, END.x1, Y, Y + END.high + 3, END.z0, END.z1));
   for (const { from: a, to: b, y } of UPPER) out.push(box(Math.min(a[0], b[0]) - .13, Math.max(a[0], b[0]) + .13, y, y + 1.05, Math.min(a[1], b[1]) - .13, Math.max(a[1], b[1]) + .13));
   for (const q of HEDGES) out.push(box(Math.min(q.from[0], q.to[0]) - (q.from[0] === q.to[0] ? q.half : 0), Math.max(q.from[0], q.to[0]) + (q.from[0] === q.to[0] ? q.half : 0), Y, Y + q.high, Math.min(q.from[1], q.to[1]) - (q.from[1] === q.to[1] ? q.half : 0), Math.max(q.from[1], q.to[1]) + (q.from[1] === q.to[1] ? q.half : 0)));
   for (const { at, high: tall } of CLOUDS) out.push(box(at[0] - .2, at[0] + .2, Y, Y + tall * .6, at[1] - .2, at[1] + .2)); for (const [lx, lz] of LANTERNS) out.push(box(lx - .2, lx + .2, Y, Y + .9, lz - .2, lz + .2)); return [...out, ...STOPS];
@@ -33,5 +35,5 @@ export function grown(s: Shape): Green {
 }
 export const shapes: Shapes = () => {
   const s = new Shape(), wet = new Shape(), far = new Shape(); floor(wet, s); gate(s, shut()); edges(s); teaHouse(s); stairs(s); redBridge(far); for (const [x, z] of LANTERNS) stoneLantern(s, x, z); const green = grown(s), solids = solidsOf(shut());
-  return { look: { shapes: { 'cloud-gardens': s, 'red-bridge': far }, wet, green }, lamps: [...s.lamps, ...far.lamps], prints: [], solids: solids.filter((q) => q.hy > .8 && q.hx * q.hz > .1), ground: { solids: [...solids.map((q): Solid => ({ ...q, tone: 'wall' })), ...FLOORS.map((q): Solid => ({ ...box(q.x0, q.x1, Y - .58, Y, q.z0, q.z1), tone: 'floor' }))] } };
+  return { look: { shapes: { 'cloud-gardens': s, 'red-bridge': far }, wet, green }, lamps: [...s.lamps, ...far.lamps], prints: [], solids: solids.filter((q) => q.hy > .8 && q.hx * q.hz > .1), ground: { solids: [...solids.map((q): Solid => ({ ...q, tone: 'wall' })), ...FLOORS.map((q): Solid => ({ ...box(q.x0, q.x1, Y - .58, Y, q.z0, q.z1), tone: 'floor' })), ...guards()] } };
 };

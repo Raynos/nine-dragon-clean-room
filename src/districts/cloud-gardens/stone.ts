@@ -2,7 +2,7 @@
 // the upper landing, the water in its channel, and lanterns at knee height. Only drawn here; what is solid is in shapes.ts.
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { painted, plain, turned } from '../../look/things/make';
-import { DOOR, BRIDGE, GARDEN, GATE, LAWNS, PIER, RILL, STAIR, TEA, TOP, Y, type Rect } from './where';
+import { DOOR, BRIDGE, END, GARDEN, GATE, LAWNS, PIER, RILL, STAIR, TEA, TOP, Y, type Rect } from './where';
 
 const WHITE: Paint = { scan: 'concrete-cast', tint: [2, 1.98, 1.9], wet: .2, grime: .35 }, /** lime wash, done again every spring */ WALL = plain([.8, .79, .73], { wet: .12, grime: .3 }), SLAB: Paint = { scan: 'paving-slabs', tint: [1.5, 1.48, 1.42], wet: .3, grime: .5 }, GRAVEL: Paint = { scan: 'concrete-stained', tint: [1.45, 1.38, 1.22], wet: .2, grime: .5 },
   TILE: Paint = { scan: 'roof-tiles', tint: [.62, .8, .74], wet: .4, grime: .5 }, RED = painted([.34, .035, .02], { wet: .55 }), WOOD: Paint = { scan: 'wood-dark', tint: [1.25, .82, .6], wet: .35, grime: .3 }, BRASS = plain([.62, .43, .16], { metal: 1, wet: .7 }), PAPER = plain([1, .84, .6], { glow: .22 }), WATER = plain([.02, .035, .035], { wet: 1, grime: 0 });
@@ -133,4 +133,4 @@ function gardenersDoor(s: Shape): void {
   });
 }
 const CORNERS: readonly (readonly [Corner, Corner])[] = [['mine', undefined], [undefined, undefined], ['theirs', 'mine'], ['theirs', undefined]];
-export function edges(s: Shape): void { RAILS.forEach(([a, b], i) => { balustrade(s, a, b, Y, CORNERS[i]); }); for (const w of WALLS) wall(s, w.from, w.to, w.high); gardenersDoor(s); }
+export function edges(s: Shape): void { RAILS.forEach(([a, b], i) => { balustrade(s, a, b, Y, CORNERS[i]); }); for (const w of WALLS) wall(s, w.from, w.to, w.high); s.box([END.x0, Y, END.z0], [END.x1, Y + END.high, END.z1], WALL, { skip: 'yY' }); s.box([END.x0 - .06, Y + END.high, END.z0], [END.x1 + .06, Y + END.high + .12, END.z1 + .06], WHITE, { bevel: .03 }); gardenersDoor(s); }

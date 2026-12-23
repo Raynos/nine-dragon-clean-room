@@ -18,6 +18,7 @@ export const STAIR = { x: 234.2, wide: 2, rail: [233.25, 235.15], flights: [{ z:
 /** the lawns; between them goes the path from the gate to the tea house, and one along the south */
 export const LAWNS: readonly Rect[] = [{ x0: 209.4, x1: 224.4, z0: -140.6, z1: -126.4 }, { x0: 209.4, x1: 226.2, z0: -121.2, z1: -117.4 }];
 /** the water: a stone channel a hand wide along the path, from a spout at the tea house to the west edge */
+/** the north wall's end, built up against the pier: behind it a strip of floor ends over the drop */ export const END = { x0: 227.95, x1: 228.35, z0: -116.86, z1: -115.62, high: 2.9 } as const;
 export const RILL = { z: -125.75, x0: 207.6, x1: 224.9, wide: .3, /** its water, above the city's slab */ y: Y + .025 } as const;
 /** the pines cut into clouds: where they stand, how high, and which way they lean (degrees) */
 export const CLOUDS: readonly { at: XZ; high: number; lean: number }[] = [{ at: [212.2, -137.6], high: 4.4, lean: 20 }, { at: [221.6, -129.4], high: 3.3, lean: 200 }, { at: [218.4, -139], high: 2.6, lean: 110 }, { at: [213.4, -119.1], high: 3.6, lean: 300 }, { at: [223.2, -119.2], high: 2.7, lean: 60 }];
