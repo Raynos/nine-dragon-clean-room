@@ -35,6 +35,9 @@ jobs:
         working-directory: game
       - run: npx vite build --config vite.pages.config.ts --outDir "$GITHUB_WORKSPACE/site/next" --logLevel warn
         working-directory: game
+      - run: node tools/films.mjs "$GITHUB_WORKSPACE/site/next/films"
+        working-directory: game
       - name: The front page is the game
         run: node --input-type=module -e "import { readFileSync, writeFileSync } from 'node:fs'; import { atTheRoot } from './game/tools/front-door.ts'; writeFileSync('site/index.html', atTheRoot(readFileSync('site/next/one/index.html', 'utf8')).html)"
-      - run: node tool/tools/open-saves.mjs site
+      - name: The saves
+        run: node tool/tools/open-saves.mjs site

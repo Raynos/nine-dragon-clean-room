@@ -6,8 +6,8 @@
 //   node tools/open-saves.mjs site night-market       only that one
 //   node tools/open-saves.mjs https://raynos.github.io/nine-dragon-clean-room/       the public game
 //
-// It is over when the city is made and its parts have begun. It does not wait for the shaders, which take minutes without a graphics chip: how it
-// looks, whether he can walk, and phones are not seen here. A save: `what` it is, the `row` he presses, and all that the browser `kept`.
+// It is over when the city is made and its parts have begun. Nothing is drawn (NO_PICTURE): without a graphics chip one picture of the city takes
+// minutes. So how it looks, whether he can walk, and phones are not seen here. A save: `what` it is, the `row` he presses, and all that the browser `kept`.
 // It needs Chrome, and nothing else (CHROME=/path/to/chrome). ANGLE=metal uses a Mac's graphics chip.
 import { spawn } from 'node:child_process';
 import { createReadStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
@@ -50,11 +50,15 @@ async function launch() {
     close: async () => { const gone = new Promise((done) => child.on('close', done)); guard.kill(); child.kill(); await gone; rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); } };
 }
 
+/** Runs in the page before its own scripts: the graphics card gets everything but the order to draw */
+const NO_PICTURE = () => { for (const C of [globalThis.WebGL2RenderingContext]) for (const k of Object.getOwnPropertyNames(C?.prototype ?? {})) if (/^(draw(Arrays|Elements|RangeElements)|clearBuffer|clear$|blitFramebuffer|generateMipmap)/.test(k)) C.prototype[k] = () => {};
+  const { getExtension } = globalThis.WebGL2RenderingContext?.prototype ?? {}; if (getExtension) WebGL2RenderingContext.prototype.getExtension = function (name) { const e = getExtension.call(this, name); if (e && /multi_draw/i.test(name)) for (const k in e) if (typeof e[k] === 'function') e[k] = () => {}; return e; }; };
 /** Runs in the page, again and again: presses his row as soon as it stands there, and says how far the city is */
 const look = (row) => {
-  const one = window.one, pos = one?.game?.hero?.pos, rows = [...document.querySelectorAll('button')], mine = document.body?.classList.contains('titled') && rows.find((b) => b.textContent.trim().startsWith(row));
+  if (!document.body) return {};
+  const one = window.one, pos = one?.game?.hero?.pos, rows = [...document.querySelectorAll('button')], mine = document.body.classList.contains('titled') && rows.find((b) => b.textContent.trim().startsWith(row));
   if (mine) mine.click();
-  return { pressed: !!mine, title: document.body?.classList.contains('titled') ? rows.map((b) => b.textContent.trim()).join(' | ') : '', says: document.getElementById('wait')?.textContent ?? '', step: document.documentElement.dataset.step ?? '',
+  return { pressed: !!mine, title: document.body.classList.contains('titled') ? rows.map((b) => b.textContent.trim()).join(' | ') : '', says: document.getElementById('wait')?.textContent ?? '', step: document.documentElement.dataset.step ?? '',
     town: !!one?.town, pos: pos && { x: pos.x, y: pos.y, z: pos.z } };
 };
 /** Runs in the page: the first ticks of the city, in which the parts of the district he is in begin. The page itself waits for its shaders with them */
@@ -81,7 +85,7 @@ async function open({ send, listeners }, address, { row, kept }) {
     await tab('Emulation.setFocusEmulationEnabled', { enabled: true });
     // (once: what the page itself writes stays)
     const store = Object.fromEntries(Object.entries(kept).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]));
-    await tab('Page.addScriptToEvaluateOnNewDocument', { source: `if (location.protocol !== 'about:' && !sessionStorage.getItem('open-saves')) { sessionStorage.setItem('open-saves', '1'); for (const [k, v] of Object.entries(${JSON.stringify(store)})) localStorage.setItem(k, v); }` });
+    await tab('Page.addScriptToEvaluateOnNewDocument', { source: `(${NO_PICTURE})(); if (location.protocol !== 'about:' && !sessionStorage.getItem('open-saves')) { sessionStorage.setItem('open-saves', '1'); for (const [k, v] of Object.entries(${JSON.stringify(store)})) localStorage.setItem(k, v); }` });
     await tab('Page.navigate', { url: address });
     while (!wrong.length && Date.now() - started < PATIENCE) {
       await rest(300); now = await run(look, row).catch((error) => (/context|navigat/i.test(error.message) ? {} : Promise.reject(error)));
