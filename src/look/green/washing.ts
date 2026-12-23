@@ -6,7 +6,7 @@
 import { Vector3 } from 'three/webgpu';
 import type { Shape, V3 } from '../parts/shape';
 import { dice } from '../stand/street';
-import { STEEL, WOOD, between, p, pick, wire, type Dice } from '../things/make';
+import { PALE, STEEL, WOOD, between, p, pick, wire, type Dice } from '../things/make';
 import sheet from './cloth.json';
 import type { Green, RGB } from './green';
 
@@ -59,11 +59,11 @@ export function hang(c: Green, piece: Piece, at: V3, o: { seed: number; near: 0 
     let n: V3 = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]; const l = (Math.hypot(...n) || 1) * (flip ? -1 : 1); n = [n[0] / l, n[1] / l, n[2] / l];
     const down = Math.min(1, Math.abs(P[1] - at[1]) / Math.max(.6, long)); ids.push(c.point(P, n, cell[0]! + side * cell[2]!, cell[1]! + v * cell[3]!, tint, .75 + .25 * Math.min(1, down * 3), of.light * down ** 1.2, .1 + beat * .7 + u * .1));
   }
-  if (o.patch && o.near) { // three by three, on the folds of the cloth under it
-    const q = dice(o.seed * 83 + 11), u0 = between(q, .34, .52), v0 = between(q, .2, .48), wide = .15, high = wide * w / long, [cx, cy, cw, ch] = CUT[piece === 'check' ? 'trousers' : 'check'].cell as [number, number, number, number], own = pick(q, HOME), P: number[] = [];
+  if (o.patch && o.near) { // three by three, on the folds of the cloth under it: crooked, off the middle and close to the cloth's own colour, or it reads as a hole from 8 m
+    const q = dice(o.seed * 83 + 11), left = q() < .5, u0 = left ? between(q, .27, .33) : between(q, .56, .62), v0 = between(q, .4, .6), wide = between(q, .1, .15), high = wide * w / long * between(q, .8, 1.25), skew = between(q, .25, .6) * (q() < .5 ? -1 : 1), [cx, cy, cw, ch] = cut.cell as [number, number, number, number], cloth = o.dye ?? [.8, .8, .8], other = pick(q, HOME), lighter = Math.max(...cloth) < .85, own = [0, 1, 2].map((k) => (cloth[k]! * .75 + other[k]! * .25) * (lighter ? 1.3 : .8)), P: number[] = [];
     for (let j = 0; j <= 3; j++) for (let i = 0; i <= 3; i++) {
-      const u = u0 + wide * i / 3, v = v0 + high * j / 3, a = new Vector3(...place(u, v)), n = new Vector3(...place(u + e, v)).sub(a).cross(new Vector3(...place(u, v + e)).sub(a)).normalize().multiplyScalar(flip ? -1 : 1), rim = i % 3 && j % 3 ? 1 : .72, down = Math.min(1, Math.abs(a.y - at[1]) / Math.max(.6, long)); a.addScaledVector(n, .007);
-      P.push(c.point([a.x, a.y, a.z], [n.x, n.y, n.z], cx + cw * (.36 + .22 * i / 3), cy + ch * (.25 + .16 * j / 3), [own[0] * rim, own[1] * rim, own[2] * rim], 1, of.light * down ** 1.2, .1 + beat * .7 + u * .1));
+      const u = u0 + wide * (i / 3 + skew * (j / 3 - .5) * .5 + (i % 3 ? 0 : between(q, -.13, .13))), v = v0 + high * (j / 3 + skew * (i / 3 - .5) * .6 + (j % 3 ? 0 : between(q, -.14, .14))), a = new Vector3(...place(u, v)), n = new Vector3(...place(u + e, v)).sub(a).cross(new Vector3(...place(u, v + e)).sub(a)).normalize().multiplyScalar(flip ? -1 : 1), rim = i % 3 && j % 3 ? 1 : .6, down = Math.min(1, Math.abs(a.y - at[1]) / Math.max(.6, long)); a.addScaledVector(n, .007);
+      P.push(c.point([a.x, a.y, a.z], [n.x, n.y, n.z], cx + cw * (u + (left ? .12 : -.12)), cy + ch * (v - .14), [own[0]! * rim, own[1]! * rim, own[2]! * rim], 1, of.light * down ** 1.2, .1 + beat * .7 + u * .1));
     }
     for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { const k0 = j * 4 + i, [a, b, d, g] = [P[k0]!, P[k0 + 1]!, P[k0 + 5]!, P[k0 + 4]!]; if (flip) { c.tri(a, d, b); c.tri(a, g, d); } else { c.tri(a, b, d); c.tri(a, d, g); } }
   }
@@ -72,7 +72,7 @@ export function hang(c: Green, piece: Piece, at: V3, o: { seed: number; near: 0 
   return w;
 }
 
-const peg = (s: Shape, r: Dice, x: number, y: number, z: number, k = 1): void => s.at([x, y, z], between(r, -12, 12), () => s.box([-.006 * k, -.045 * k, -.012 * k], [.006 * k, .02 * k, .012 * k], WOOD));
+const peg = (s: Shape, r: Dice, x: number, y: number, z: number, k = 1): void => s.at([x, y, z], between(r, -12, 12), () => s.box([-.006 * k, -.045 * k, -.012 * k], [.006 * k, .02 * k, .012 * k], k < 1.5 ? WOOD : PALE)); // (the large ones are there to be seen: pale)
 /** a load of washing from x0 to x1, one piece close to the next; `at` gives the height of what holds it */
 function load(c: Green, s: Shape | null, r: Dice, seed: number, x0: number, x1: number, z: number, at: (x: number) => number, o: Wash, row = 0): void {
   const { near, size = 1, smooth } = o, home = o.only === 'faded', sets = home ? HOMELY : o.only === 'whites' ? WHITES : LOADS, drawn = sets[(Math.floor(r() * sets.length) + row * 3) % sets.length]!, pieces = o.only && typeof o.only !== 'string' && o.only.length ? o.only : drawn, many = pieces.length, first = Math.floor(r() * 5); let x = x0;
@@ -80,7 +80,7 @@ function load(c: Green, s: Shape | null, r: Dice, seed: number, x0: number, x1: 
     const piece = pieces[(first + i) % many]!, w = span(piece) * size * .92; if (x + w > x1) { if (x1 - x < .5 || i > 8) break; continue; }
     if (home) {
       const q = dice(seed * 19 + i * 7 + 1), shoulders = SHIRTS.includes(piece) && q() < .8, dye = WHITE.includes(piece) ? HOME[(seed + i * 2) % HOME.length] : undefined;
-      x += hang(c, piece, [x, at(x + w / 2), z], { seed: seed * 13 + i, near, size, smooth, shoulders, dye, hem: between(q, .015, .035), patch: q() < .4, pegs: near && s ? { to: s, size: o.pegs ?? 2 } : undefined }) + between(q, .03, .16); continue;
+      x += hang(c, piece, [x, at(x + w / 2), z], { seed: seed * 13 + i, near, size, smooth, shoulders, dye, hem: between(q, .015, .035), patch: q() < .3, pegs: near && s ? { to: s, size: o.pegs ?? 2 } : undefined }) + between(q, .03, .16); continue;
     }
     const wide = hang(c, piece, [x, at(x + w / 2), z], { seed: seed * 13 + i, near, size, smooth }); if (near && s) for (const q of [.06, .94]) peg(s, r, x + wide * q, at(x + wide * q), z, o.pegs);
     x += wide + (r() < .2 ? between(r, .15, .4) : between(r, -.05, .06));
