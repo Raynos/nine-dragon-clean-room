@@ -22,7 +22,7 @@ export function moving(): Moving {
   // the deck's gate: it stands in the gap while the lift is away, and sinks under the boards when the lift is there
   const gate = new Shape(), gap = LIFT.half + .15, gateAt = by(FIVE, DECK.u0, LIFT.v, LIFT.top); let sunk = 0; for (const y of [.55, 1.1]) gate.tube([[0, y, -gap], [0, y, gap]], .035, RED, 6, true); for (const z of [-gap + .05, 0, gap - .05]) gate.tube([[0, .1, z], [0, 1.1, z]], .025, RED, 6);
   // a blade's shadow: three strips in one another, soft at the edges
-  const dark = new THREE.MeshBasicNodeMaterial({ color: 0x05070c, transparent: true, opacity: .2, depthWrite: false }), shade = new THREE.Group(), strips = [1.7, 1.25, .8].map((w) => new THREE.PlaneGeometry(w, 15).rotateX(-Math.PI / 2)); strips.forEach((g, i) => { const m = new THREE.Mesh(g, dark); m.position.y = i * .004; m.renderOrder = 2 + i; shade.add(m); }); shade.name = 'the shadow of a blade';
+  const dark = new THREE.MeshBasicNodeMaterial({ color: 0x05070c, transparent: true, opacity: .34, depthWrite: false }), shade = new THREE.Group(), strips = [1.7, 1.25, .8].map((w) => new THREE.PlaneGeometry(w, 15).rotateX(-Math.PI / 2)); strips.forEach((g, i) => { const m = new THREE.Mesh(g, dark); m.position.y = i * .004; m.renderOrder = 2 + i; shade.add(m); }); shade.name = 'the shadow of a blade';
   // chaff and paper that only the gust shows
   const N = 26, bit = new THREE.PlaneGeometry(.075, .05), pale = new THREE.MeshBasicNodeMaterial({ color: 0xcdb98c, side: THREE.DoubleSide }), chaff = new THREE.InstancedMesh(bit, pale, N), at = new THREE.Matrix4(), flown = Array.from({ length: N }, (_, i) => (i * .618) % 1); chaff.frustumCulled = false; chaff.name = 'chaff';
   return {
@@ -40,11 +40,11 @@ export function moving(): Moving {
     },
     brakes(on) { five.braked = on; return true; },
     begin(game) {
-      const { phys } = game.fight, belts = game.hero.catches.belts as Belt[], belt: Belt = { id: 'gust', a: { x: GUST.from[0], y: ROAD + .03, z: GUST.from[1] }, b: { x: GUST.to[0], y: ROAD + .03, z: GUST.to[1] }, half: GUST.half, speed: 0 }; belts.push(belt);
+      const { phys } = game.fight, belts = game.hero.catches.belts as Belt[], belt: Belt = { id: 'gust', a: { x: GUST.from[0], y: ROAD + .03, z: GUST.from[1] }, b: { x: GUST.to[0], y: ROAD + .03, z: GUST.to[1] }, half: GUST.half, speed: 0 }; belts.push(belt); const middle = { x: GUST.from[0], y: ROAD + 1.5, z: (GUST.from[1] + GUST.to[1]) / 2 }; let blows = false;
       const top = by(FIVE, LIFT.u, LIFT.v, LIFT.top), low = { x: foot[0], y: foot[1], z: foot[2] }, high = { x: top[0], y: top[1], z: top[2] }, own = ride = new Ride(phys, { id: 'engine lift', kind: 'lift', corners: [low, high], stops: [{ id: 'foot', at: low }, { id: 'deck', at: high }], yaw: FIVE.turn * RAD, speed: () => CLIMBS * five.pace, car: { boxes: [{ x: 0, y: -.1, z: 0, hx: h, hy: .1, hz: h }, { x: 0, y: .55, z: -h + .04, hx: h, hy: .55, hz: .04 }], doors: [], hx: h, hz: h } }); game.rides.rides.push(own);
       // (a stop's own gates are never taken out of the world again, so the deck has one of its own)
       const shut = phys.addStatic([{ x: gateAt[0], y: gateAt[1] + .55, z: gateAt[2], hx: .05, hy: .55, hz: gap, rot: { x: 0, y: Math.sin(FIVE.turn * RAD / 2), z: 0, w: Math.cos(FIVE.turn * RAD / 2) } }]);
-      return { tick() { belt.speed = five.gust; shut.collider(0).setEnabled(own.at !== 1); }, stop() { belts.splice(belts.indexOf(belt), 1); game.rides.rides.splice(game.rides.rides.indexOf(own), 1); phys.world.removeRigidBody(shut); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; } };
+      return { tick() { belt.speed = five.gust; const now = five.gust > .2; if (now && !blows) game.sound('wind_rush', middle); blows = now; shut.collider(0).setEnabled(own.at !== 1); }, stop() { belts.splice(belts.indexOf(belt), 1); game.rides.rides.splice(game.rides.rides.indexOf(own), 1); phys.world.removeRigidBody(shut); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; } };
     },
     end() { dark.dispose(); pale.dispose(); bit.dispose(); for (const g of strips) g.dispose(); chaff.dispose(); },
   };
