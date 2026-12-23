@@ -12,12 +12,13 @@ export type Quality = 0 | 1 | 2 | 3;
 
 /** a pin on the round map and the big one. Foes are not marks: the map finds them in the fight */
 export interface Mark {
-  id: string; kind: 'goal' | 'giver' | 'board' | 'shop' | 'food' | 'activity' | 'view' | 'mission' | 'camp' | 'elite' | 'rare' | 'door' | 'friend' | 'loot' | 'stop';
+  id: string; kind: 'goal' | 'giver' | 'board' | 'shop' | 'food' | 'activity' | 'view' | 'mission' | 'camp' | 'elite' | 'boss' | 'rare' | 'door' | 'friend' | 'loot' | 'stop';
   at: Vec; name?: string; level?: number;
   /** a camp that is empty now: s until they are back */ back?: number;
   /** somebody with a quest: he has one to give, it is running, or he waits for its end */ quest?: QuestState;
   /** his sign hangs in the picture as well, so far over `at` (m). Left out: over 2.15 for people, camps have none. Null: only on the maps */ over?: number | null;
-  /** he has been there or has found it already: drawn pale */ done?: boolean;
+  /** he has been there or has found it already: drawn pale. A boss: beaten, drawn with a tick */ done?: boolean;
+  /** a boss who is still too strong for him: grey */ pale?: boolean; /** the district he keeps: the whole city's map shows him there */ district?: string;
   /** shown on the round map's rim when it is further away than the map reaches */ rim?: boolean;
 }
 /** 'new': to be had here; 'running'; 'ready': all done, back to whoever gave it; 'done': over */

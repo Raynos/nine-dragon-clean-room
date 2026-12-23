@@ -15,7 +15,7 @@ const LEAST = 11, MOST = 38, HALF = 72, EDGE = 3;
 interface Box { x0: number; x1: number; z0: number; z1: number }
 /** `want`: metres from the middle to the nearer edge; `from`: where he stood when it was laid out */
 interface Look { on: Box; turned: boolean; want: number; from: { x: number; z: number } }
-const WORDS: Partial<Record<Mark['kind'], string>> = { stop: 'Travel stop', goal: 'Goal', giver: 'Work', board: 'Contracts', shop: 'Shop', food: 'Food', activity: 'Activity', view: 'Viewpoint', mission: 'Mission', camp: 'Camp', elite: 'Elite', rare: 'Rare', door: 'Way out', friend: 'Friend', loot: 'Loot' };
+const WORDS: Partial<Record<Mark['kind'], string>> = { stop: 'Travel stop', goal: 'Goal', giver: 'Work', board: 'Contracts', shop: 'Shop', food: 'Food', activity: 'Activity', view: 'Viewpoint', mission: 'Mission', camp: 'Camp', elite: 'Elite', boss: 'Boss', rare: 'Rare', door: 'Way out', friend: 'Friend', loot: 'Loot' };
 
 const CITY = [['You', '#ffffff', false], ['Main quest', '#ffcf5a', true], ['Travel stop', '#63e6d2', false], ['Open', '#e9b95c', true], ['Still closed', '#5d4c42', true]] as const;
 const button = (word: string, does: () => void): HTMLButtonElement => { const b = h('button', '', word); b.type = 'button'; b.addEventListener('click', (e) => { e.stopPropagation(); does(); }); return b; };

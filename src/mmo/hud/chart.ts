@@ -2,12 +2,15 @@
 // foes, pins, the goal, him and north.
 import type { Vec } from '../../core/hook';
 import type { Mark, Mmo } from '../state';
+import { BOSS, bossColour, crown } from './crown';
 import type { Seen } from './hud';
 import type { Plan } from './plan';
 import { glyph, imageOf } from './signs';
 import { fights, known, named } from './target';
 
-export const COLOUR: Record<Mark['kind'], string> = { stop: '#63e6d2', goal: '#f7cf6b', giver: '#f7cf6b', board: '#f7cf6b', shop: '#8fd8c4', food: '#f2a65a', activity: '#7fb8ff', view: '#e6e0ff', mission: '#ffd76a', camp: '#e5623f', elite: '#ff8a3c', rare: '#c08cff', door: '#d9cbb0', friend: '#7fd08a', loot: '#fff1c9' };
+export const COLOUR: Record<Mark['kind'], string> = { stop: '#63e6d2', goal: '#f7cf6b', giver: '#f7cf6b', board: '#f7cf6b', shop: '#8fd8c4', food: '#f2a65a', activity: '#7fb8ff', view: '#e6e0ff', mission: '#ffd76a', camp: '#e5623f', elite: '#ff8a3c', boss: BOSS, rare: '#c08cff', door: '#d9cbb0', friend: '#7fd08a', loot: '#fff1c9' };
+/** a mark's colour on both maps */
+export const colourOf = (q: Mark): string => (q.kind === 'boss' ? bossColour(q) : q.back || q.done ? '#8a8178' : COLOUR[q.kind]);
 export const FOE = '#ff4a35', ASLEEP = '#c9674f';
 export interface Paper { w: number; h: number; dpr: number }
 const sizes = new WeakMap<HTMLCanvasElement, string>();
@@ -41,9 +44,9 @@ export function chart(g: CanvasRenderingContext2D, { w, h, dpr }: Paper, o: Char
   const names: { text: string; x: number; y: number; told: boolean }[] = [], camps = o.mmo.pins.filter((q) => q.kind === 'camp' && q.name), pointed = (x: number, y: number): boolean => !!o.point && Math.hypot(o.point.x - x, o.point.y - y) < 13 * u;
   const calls = (text: string, x: number, y: number, up: number, lone: boolean): void => { names.push({ text, x, y: y - up * u, told: pointed(x, y) || (lone && !names.some((n) => n.text === text)) }); };
   const alone = (at: Vec, name: string): boolean => !camps.some((q) => q.name !== name && Math.hypot(q.at.x - at.x, q.at.y - at.y, q.at.z - at.z) < 9);
-  const pin = (q: Mark): void => { const { x, y, out } = on(q.at); if (out && !(q.rim ?? q.kind === 'goal')) return; const fill = q.back || q.done ? '#8a8178' : COLOUR[q.kind]; if (!shield(q, x, y, fill)) dot(x, y, (q.kind === 'goal' ? 5.4 + 0.7 * Math.sin(o.beat * 4) : 4.4) * u, fill, q.kind !== 'friend' && q.kind !== 'loot'); if (!out) storey(x, y, q.at.y - p.y, fill); if (!round && !out && q.name) calls(q.level ? `${q.name}, level ${q.level}` : q.name, x, y, 10, (q.kind !== 'elite' && q.kind !== 'rare') || alone(q.at, q.name)); };
+  const pin = (q: Mark): void => { const { x, y, out } = on(q.at); if (out && !(q.rim ?? q.kind === 'goal')) return; const fill = colourOf(q); if (q.kind === 'boss') { spots.push([x, y]); crown(g, q, x, y, u); } else if (!shield(q, x, y, fill)) dot(x, y, (q.kind === 'goal' ? 5.4 + 0.7 * Math.sin(o.beat * 4) : 4.4) * u, fill, q.kind !== 'friend' && q.kind !== 'loot'); if (!out) storey(x, y, q.at.y - p.y, fill); if (!round && !out && q.name) calls(q.level ? `${q.name}, level ${q.level}` : q.name, x, y, q.kind === 'boss' ? 13 : 10, (q.kind !== 'elite' && q.kind !== 'rare') || alone(q.at, q.name)); };
   { const far = (q: Mark): number => Math.hypot(q.at.x - p.x, q.at.z - p.z) + (q.quest || q.kind === 'mission' ? 0 : 40); for (const q of round ? o.mmo.pins : [...o.mmo.pins].sort((a, b) => far(a) - far(b))) pin(q); }
-  for (const f of fight.foes) if (fights(f) && known(f)) { const { x, y, out } = on(f.pos); if (out) continue; const fill = f.awake ? FOE : ASLEEP, big = named(f) || f.rank !== 'common'; g.globalAlpha = f.awake ? 1 : 0.75; dot(x, y, (big ? 5 : 3.5) * u, fill, big); storey(x, y, f.pos.y - p.y, fill); g.globalAlpha = 1; if (!round && (big || pointed(x, y)) && !o.mmo.pins.some((q) => q.name === f.name)) calls(f.name, x, y, 9, alone(f.pos, f.name)); }
+  for (const f of fight.foes) if (fights(f) && known(f)) { const { x, y, out } = on(f.pos); if (out || o.mmo.pins.some((q) => q.kind === 'boss' && q.name === f.name && Math.hypot(q.at.x - f.pos.x, q.at.z - f.pos.z) < 5)) continue; /* (his crown stands there) */ const fill = f.awake ? FOE : ASLEEP, big = named(f) || f.rank !== 'common'; g.globalAlpha = f.awake ? 1 : 0.75; dot(x, y, (big ? 5 : 3.5) * u, fill, big); storey(x, y, f.pos.y - p.y, fill); g.globalAlpha = 1; if (!round && (big || pointed(x, y)) && !o.mmo.pins.some((q) => q.name === f.name)) calls(f.name, x, y, 9, alone(f.pos, f.name)); }
   if (o.to) pin({ id: 'to', kind: 'goal', at: o.to });
   for (const n of [...names.filter((q) => pointed(q.x, q.y + 10 * u)), ...names.filter((q) => !pointed(q.x, q.y + 10 * u))]) if (n.told) write(n.text, n.x, n.y);
   // him: an arrow the way his body stands

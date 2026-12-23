@@ -29,3 +29,10 @@ it('shuts before he sets off, so that the game goes on and the dark over his jou
     await vi.waitFor(() => expect(dark).toBe(false), 2000); await over;
   } finally { clearInterval(beat); }
 }, 10000);
+
+it('names the boss of a district on its card, from the moment he knows of him', () => {
+  const mmo = new Mmo(); mmo.city = { open: ['dragon-gate'], done: () => false, him: { x: 0, z: 0, floor: 1, facing: 0, district: 'dragon-gate' }, goal: null, not: null, stops: [] } satisfies City;
+  const map = new BigMap(mmo, 'm1', () => {}), says = (): string[] => (map.root as unknown as El).all('p').map((p) => p.textContent).filter((t) => t.startsWith('Boss')); map.turn(); map.wide(true); expect(says()).toEqual([]);
+  const told = (more: object): string[] => { mmo.pin('bosses', [{ id: 'b', kind: 'boss', at: { x: 0, y: 250, z: 0 }, name: 'Someone', level: 5, over: null, district: 'dragon-gate', ...more }]); map.wide(false); map.wide(true); return says(); };
+  expect(told({})).toEqual(['Boss: Someone, level 5']); expect(told({ pale: true })).toEqual(['Boss: Someone, level 5, still too strong for you']); expect(told({ done: true })).toEqual(['Boss: Someone, beaten']); expect(told({ district: 'red-door' })).toEqual([]);
+});
