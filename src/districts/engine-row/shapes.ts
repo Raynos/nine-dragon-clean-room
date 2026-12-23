@@ -1,0 +1,30 @@
+// Engine Row's shapes: all that is drawn and reckoned and stands still, so that a worker can do it (src/zone/city/shapes.ts). What turns is in moving.ts.
+import type { Solid } from '../../core/place';
+import { streetShapes } from '../../look/street/look';
+import type { Shapes } from '../../zone/city/shapes';
+import { ALLEYS, BARRELS, SAILS, byHand, paving } from './dressing';
+import { RAILS } from './engine';
+import { PLAN } from './plan';
+import { BACK, BRAKE, DECK, FIVE, GATE, LIP, ROAD, SHELF, by, type V2 } from './where';
+
+export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
+const RAD = Math.PI / 180;
+/** a wall from a to b, `high` m from `y` up */
+const wall = (a: V2, b: V2, y: number, high: number, thick: number): Flat => ({ x: (a[0] + b[0]) / 2, y: y + high / 2, z: (a[1] + b[1]) / 2, hx: Math.hypot(b[0] - a[0], b[1] - a[1]) / 2, hy: high / 2, hz: thick / 2, yaw: Math.atan2(-(b[1] - a[1]), b[0] - a[0]) });
+/** what of ours one bumps into or stands on. The houses, the shed and the engines' feet are the city's own */
+export function solidsOf(): Flat[] {
+  const out: Flat[] = [], at = (u: number, v: number): V2 => { const p = by(FIVE, u, v); return [p[0], p[2]]; };
+  for (const line of LIP) line.slice(1).forEach((b, i) => out.push(wall(line[i]!, b, ROAD, 1.1, .1)));
+  for (const line of BACK) line.slice(1).forEach((b, i) => out.push(wall(line[i]!, b, SHELF, 1.3, .36)));
+  for (const a of ALLEYS) out.push(wall([a.x, a.z - a.half], [a.x, a.z + a.half], SHELF, 3.5, .3));
+  out.push(wall([GATE.x, GATE.z - GATE.wide / 2], [GATE.x, GATE.z + GATE.wide / 2], SHELF, 2.6, .2), { x: BRAKE.x, y: ROAD + .4, z: BRAKE.z, hx: .3, hy: .4, hz: .25, yaw: 0 });
+  for (const [x, z] of BARRELS) out.push({ x, y: ROAD + .45, z, hx: .28, hy: .45, hz: .28, yaw: 0 }); for (const [x, z] of SAILS) out.push({ x, y: ROAD + 1, z, hx: .2, hy: 1, hz: 1, yaw: 0 });
+  for (const z of [-156, -150.4, -136.4]) out.push({ x: -224, y: ROAD + .5, z, hx: .4, hy: .5, hz: 1.15, yaw: 0 });
+  const m = at((DECK.u0 + DECK.u1) / 2, (DECK.v0 + DECK.v1) / 2); out.push({ x: m[0], y: DECK.y - .1, z: m[1], hx: (DECK.u1 - DECK.u0) / 2, hy: .1, hz: (DECK.v1 - DECK.v0) / 2, yaw: FIVE.turn * RAD });
+  for (const [a, b] of RAILS) out.push(wall(at(...a), at(...b), DECK.y, 1.1, .08)); return out;
+}
+const solid = ({ yaw, ...b }: Flat): Solid => ({ tone: 'wall', ...b, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
+export const shapes: Shapes = () => {
+  const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); paving(look.wet);
+  return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hy > .5 && q.hx * q.hz > .2)], ground: { solids: own.map(solid) } };
+};
