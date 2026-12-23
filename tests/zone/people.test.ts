@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { Crowd } from '../../src/town/crowd';
 import { planOf, shares, type People } from '../../src/zone/people';
 import { SPOTS } from '../../src/zone/city/district';
-import part from '../../src/zone/open/people';
+import part, { footing } from '../../src/zone/open/people';
 import type { Zone } from '../../src/zone/open';
 import type { Live } from '../../src/crowd/view';
 import { PEOPLE } from '../../src/one/m3/people';
@@ -31,4 +31,11 @@ test('the districts\' people come once, with the city, and not again for the dis
   const run = await part.begin(zone({})); await new Promise((r) => setTimeout(r)); for (let i = 0; i < 90; i++) { run!.tick!(1 / 30); if (i < 9) await new Promise((r) => setTimeout(r, 40)); }
   const ids = more().map((a) => a.who.id); expect(ids.length).toBeGreaterThan(15); expect(new Set(ids).size).toBe(ids.length);
   expect(await part.begin(zone({ inside: true, place: 'called-otherwise', ground: { id: 'called-otherwise' } }))).toBeUndefined();
+});
+
+test('nobody steps up on a table that he could look over, but anybody climbs a stair', () => {
+  // the paving at 0, a stair of 0.18 from x = 5 on, a table 0.82 high from x = 1 to 2
+  const phys = { cast: () => null, below: (x: number, y: number) => ({ t: y - (x >= 5 ? 0.18 : x > 1 && x < 2 ? 0.82 : 0) }) } as unknown as Parameters<typeof footing>[0];
+  expect(footing(phys, at(0.9, 0), 1.2, 0)).toBeNull(); expect(footing(phys, at(0.5, 0), 0.8, 0)).toBeCloseTo(0); expect(footing(phys, at(4.9, 0), 5.1, 0)).toBeCloseTo(0.18);
+  expect(footing(phys, { x: 5.1, y: 0.18, z: 0 }, 4.9, 0)).toBeCloseTo(0);
 });

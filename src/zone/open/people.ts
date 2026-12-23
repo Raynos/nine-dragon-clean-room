@@ -2,6 +2,7 @@
 // src/zone/people.ts, and `people` of src/districts/<id>/people.ts, fetched when he comes near).
 // They step aside for him, run from a fight and come back when it is over. Near ones are bodies, far ones figures, from the one crowd the place has.
 import type { Vec } from '../../core/hook';
+import type { Physics } from '../../core/physics';
 import { hash2 } from '../../core/rng';
 import type { Live } from '../../crowd/view';
 import { Crowd, type Ball } from '../../town/crowd';
@@ -13,6 +14,14 @@ import { planOf, sharedOf, type Own, type People } from '../people';
 const WIDE = 1.2, FAR = 32, STEPS = 28, LIGHT = [0.02, 0.022, 0.026] as const, /** the evening sky over a square on whoever turns their back on the lamps: a street at night has 0.4 of it (one/m3/folk.ts) */ OPEN_SKY = 1;
 const files = import.meta.glob<People>('../../districts/*/people.ts', { import: 'people' }) as Readonly<Record<string, (() => Promise<People>) | undefined>>;
 type Somebody = Live & { i: number; walk: unknown; scared: number };
+
+/** the highest that anybody steps up at once (m): a stair and a kerb, but no stool, bench or table. The feeler looks ahead over those, and took a table's top for the floor */
+const RISE = 0.4;
+/** the floor at x, z for whoever comes from there; null: a wall lies between, there is nothing to stand on, or it is too high to step up to */
+export function footing(phys: Pick<Physics, 'cast' | 'below'>, from: Vec, x: number, z: number): number | null {
+  const y = from.y + 0.9, dx = x - from.x, dz = z - from.z, d = Math.hypot(dx, dz); if (d > 0.02 && phys.cast(from.x, y, from.z, dx / d, 0, dz / d, d + 0.25)) return null;
+  const hit = phys.below(x, y, z, 1.7); return hit && y - hit.t - from.y <= RISE ? y - hit.t : null;
+}
 
 async function crowdOf(o: Zone, more: () => readonly Live[]): Promise<{ draw(dt: number): void; end(): void }> {
   const { game } = o, there = sharedOf(game.scene); if (there) { there.joins(more); return { draw() {}, end() { there.joins(() => []); } }; }
@@ -36,10 +45,7 @@ export default {
       const { id } = p.who, now = here.get(id), due = (!h.hours || clock.between(h.hours[0], h.hours[1])) && (!h.beaten || o.visit.city.campBack(...h.beaten) > 0); if (now === undefined) { here.set(id, due); return due; }
       if (now !== due && (p.far > FAR || !o.fight.seesAt(p.pos))) { here.set(id, due); return due; } return now;
     };
-    const feel = (from: Vec, x: number, z: number): number | null => {
-      const { phys } = o.fight.place, y = from.y + 0.9, dx = x - from.x, dz = z - from.z, d = Math.hypot(dx, dz); if (d > 0.02 && phys.cast(from.x, y, from.z, dx / d, 0, dz / d, d + 0.25)) return null;
-      const hit = phys.below(x, y, z, 1.7); return hit ? y - hit.t : null;
-    };
+    const feel = (from: Vec, x: number, z: number): number | null => footing(o.fight.place.phys, from, x, z);
     const view = await crowdOf(o, () => list);
     return {
       tick(dt) {
@@ -48,7 +54,7 @@ export default {
         for (const a of crowd.awake as Iterable<Somebody>) {
           const h = own.get(a.who.id)!; if (!isHere(a, h)) continue; const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', hands = flees ? null : a.walk ? h.way : h.at[a.i] ?? h.way;
           a.pose = hands?.pose ?? null; a.holds = hands?.holds ?? []; a.own ??= LIGHT.map((v) => v * (0.7 + hash2(a.who.seed, 3))) as unknown as Live['own'];
-          if (a.walk && a.far < STEPS) { const hit = o.fight.place.phys.below(a.pos.x, a.pos.y + 0.8, a.pos.z, 1.5); if (hit) a.pos.y += 0.8 - hit.t; }
+          if (a.walk && a.far < STEPS) { const hit = o.fight.place.phys.below(a.pos.x, a.pos.y + 0.8, a.pos.z, 1.5); if (hit && 0.8 - hit.t <= RISE) a.pos.y += 0.8 - hit.t; }
           next.push(a);
         }
         list = next;
