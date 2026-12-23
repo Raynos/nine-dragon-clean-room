@@ -31,6 +31,7 @@ export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
     { id: 'block', over: falls, way: 'parry', say: 'Block as it lands', brief: true, can: () => is('plank') && coming(), did: () => him.parrying > 0 },
     { id: 'block-her', over: falls, way: 'parry', say: 'Block as it lands', brief: true, can: () => is('duel') && lost > 0 && coming(), did: () => is('duel') && him.parrying > 0, fails: () => lost },
     { id: 'hook', way: 'grapple', say: 'Hook', can: () => is('gap', 'wreck') && !!at.hooks?.(), /* (`hero.hook` is only what the hook would take: it flies when he hangs on it) */ did: () => h.st === 'zip', again: { here: () => is('gap'), after: 6 } },
-    { id: 'handle', way: 'interact', say: 'Pull the handle', can: () => is('gap') && !!at.handle?.(), did: pulled, again: { here: () => is('gap') && !!at.handle?.(), after: 0 } },
+    // (they go with the pull. Whoever stops just out of its reach loses them, too, and has them again as soon as he is back)
+    { id: 'handle', over: () => !at.handle?.() && Math.hypot(h.vel.x, h.vel.z) < 1, way: 'interact', say: 'Pull the handle', can: () => is('gap') && !!at.handle?.(), did: pulled, again: { here: () => is('gap') && !!at.handle?.(), after: 0 } },
   ];
 }

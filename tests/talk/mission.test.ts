@@ -102,7 +102,7 @@ it('the handle has its button until he pulls it, and it goes with the pull; who 
   const stays = (hints: Hint[]): number => { at.handle = true; const h = new Hints(hints, toldOn(null)); for (let t = 0; t < FIND + 1; t += DT) h.tick(DT); expect(h.now?.id).toBe('handle'); at.handle = false; for (let t = 0; t < 5; t += DT) { h.tick(DT); if (!h.now) return t; } return 5; };
   expect(stays(all())).toBeLessThan(0.05);
   // (the broken one: nobody noticed the pull)
-  expect(stays(all().map((h) => (h.id === 'handle' ? { ...h, did: () => false } : h)))).toBeGreaterThan(0.8);
+  expect(stays(all().map((h) => (h.id === 'handle' ? { ...h, over: () => false } : h)))).toBeGreaterThan(0.8);
   hero.vel.x = 4; expect(stays(all())).toBeGreaterThan(0.8);
 });
 it('a button against a blow goes as soon as he falls off the roof, and is not used up in the air', () => {
