@@ -56,7 +56,7 @@ export const siu: Beat = ({ game, fresh, tries }) => { ridgeLamps(true);
   const own = fighter(game).takes(foe), frame = new THREE.Group(); own.body.group.scale.setScalar(1); frame.add(own.body.group); const wears = { group: frame, draw(dt: number, eye: Vec) { own.draw(dt, eye, ''); } };
   game.wears(foe, wears);
   const playing: Playing = {
-    hands: 'all', duel: true, /** at the last one: the board on top of the post */ get to() { return him.last_ && him.mood === 'crossed' ? { ...PERCH } : null; }, skip() { over = 9; },
+    hands: 'all', duel: true, /** up on a post he is over the picture's edge: the lens goes back, and looks up to him */ get shot() { return him.mood === 'up' ? { boom: 1.35, tilt: 0.24 } : undefined; }, /** at the last one: the board on top of the post */ get to() { return him.last_ && him.mood === 'crossed' ? { ...PERCH } : null; }, skip() { over = 9; },
     use: () => (hint && him.mood === 'crossed' && over < 0 ? { at: { ...PERCH, y: PERCH.y + 0.8 }, word: 'Up the post, and cut on the way down', mute: true as const, press() { /* it only says so */ } } : null),
     draw(dt) {
       after += dt; const k = him.swings, n = across(hero.pos), side = him.side, at = k >= 0 ? side * 7 * (1 - Math.max(0, (k - 0.72) / 0.28)) : after < 0.3 ? -side * 7 * (after / 0.3) : side * 7; kite.draw(dt, V(hero.pos.x + n.x * at, WALK, hero.pos.z + n.z * at), side * (k >= 0 ? Math.min(1, k * 2.2) : after < 0.8 ? 1 - after / 0.8 : 0.15), k > 0.72 || after < 0.3 ? 1 : 0.1);
