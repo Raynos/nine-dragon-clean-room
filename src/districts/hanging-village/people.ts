@@ -10,7 +10,7 @@ export const people: People = {
     // at the rope makers': she combs the hemp on the rack, and the strands wait on the wheel
     one('combs', 0, -174.88, -120.3, W, 'wash', { voice: 'tiles' }),
     // at the rails
-    one('leans', 0, -174.15, -110, E, 'rail', { voice: 'granny' }), one('looks-out', 0, -175.35, -98.6, E, 'rail', { voice: 'shop' }),
+    one('leans', 0, -173.84, -112.6, E, 'rail', { voice: 'granny' }), one('looks-out', 0, -176.62, -90.9, E, 'rail', { voice: 'shop' }),
     one('calls-down', 1, -174.5, -111.3, E, 'calls', { voice: 'granny' }), one('birds', 1, -174.2, -119.8, E, 'cage', { voice: 'tiles' }), one('child', 2, -174.55, -119.4, E, 'rail', { child: true }),
     // the second street cooks: fish hang from the eaves, and there is always somebody at the stove
     ...([['stirs', 'b1h0', 'stove', 'pot', 'granny'], ['tastes', 'b1h0', 'beside', 'bowl', 'shop'], ['gutters', 'b2h1', 'wall', 'wash', 'tiles'], ['watches-the-path', 'b2h1', 'rail', 'rail', 'granny'], ['hangs-over', 'b0h2', 'rail', 'rail', 'shop'], ['tells', 'b1h2', 'talks', 'tells', 'granny'], ['hears', 'b1h2', 'hears', 'hears', 'tiles']] as const).map(([id, house, where, does, voice]): Stands => {

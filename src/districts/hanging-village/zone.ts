@@ -1,0 +1,49 @@
+// What there is to do in the Hanging Village's first street. Rope thieves sit at the south end of the second row; the Company's men hang tags on the great
+// ropes on the third, and once a rope has a tag it may be cut. A lad runs the first row with a coil that isn't his. A kitchen, three things to find.
+import type { DenFoe } from '../../foes/dens';
+import type { Foe } from '../../foes/foe';
+import { OWN } from '../../foes/kinds';
+import { sergeant } from '../../kit/sergeant';
+import type { Finds } from '../../zone/finds';
+import type { Ground } from '../../zone/grounds';
+import { passer, type TroubleAt } from '../../zone/open/trouble';
+import { BELOW } from './below';
+import { card } from './card';
+import { ROW, floorOf } from './where';
+
+const THIEVES = 'hanging-village.thieves', TAGS = 'hanging-village.tags', NORTH = Math.PI, EAST = Math.PI / 2;
+const man = (row: number, own: DenFoe['own']) => (x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own, at: { x, y: floorOf(row) + .05, z }, facing: NORTH });
+const two = (id: string) => man(1, OWN[id]), three = (id: string) => man(2, OWN[id]), chief = man(2, Object.assign(sergeant(), { elite: true, name: 'Rope inspector' }));
+const of = (den: string) => (f: Foe): boolean => f.den === den, box = (row: number, from: number, to: number) => ({ min: { x: -180.6, y: floorOf(row) - 1.2, z: from }, max: { x: -173.6, y: floorOf(row) + 2.6, z: to } });
+/** the first row from the rope makers' post to the last house, between the wall and the drop: the galleries hang a little further back from house to house */
+const LINE = { x: -174.33, z: -117.23, yaw: Math.atan2(-1.57, 21.4) } as const;
+/** no room for two against one: here somebody only runs */
+export const trouble: TroubleAt = { from: LINE, spots: [], ends: [0, 21.5], floor: () => ROW + .03, half: 1, man: passer(1631, [.12, .1, .07], 52), thief: passer(1637, [.07, .1, .12], 18) };
+
+const at = (x: number, y: number, z: number, facing: number) => ({ on: { at: { x, y: y + .05, z }, facing } });
+export const finds: Finds = {
+  // from the third row's landing out over the gap and down on Gold Street
+  views: [{ id: 'landing', name: 'Over the gap', on: card.spots.view!, from: EAST + 1, to: EAST - 1, shows: 60, down: .3 }],
+  hidden: [
+    // under the floors, at both ends of the boards that hang there; and behind the last house of the third row
+    { id: 'boards-north', look: 'kitbag', paint: 'olive', ...at(-173.95, BELOW, -116.3, NORTH), holds: { pockets: 7 } }, { id: 'boards-south', look: 'red-chest', ...at(-175.42, BELOW, -96.1, 0), holds: { base: 'step-boots', grade: 2 } },
+    { id: 'third-row', look: 'satchel', ...at(-177.9, floorOf(2), -120.4, -EAST), holds: { pockets: 6 } },
+  ],
+};
+export const zone: Ground = {
+  id: card.id, name: card.name, levels: [13, 15], spots: card.spots, finds, keepers: ['noodles'], quiet: [card.spots.noodles!.at], trouble, rares: [],
+  camps: [
+    { id: THIEVES, name: 'Rope thieves', level: 14, respawn: 90, mark: { x: -177.6, y: floorOf(1) + .05, z: -96.2 }, box: box(1, -104, -89.4), bands: [
+      [two('docker')(-178.7, -96.2), two('cleaver')(-177, -97.1), two('runner')(-176.9, -95.5)],
+      [two('cleaver')(-178.8, -97), two('docker')(-178.6, -95.5), two('cleaver')(-176.8, -96.4)],
+    ] },
+    { id: TAGS, name: 'Rope inspectors', level: 15, hard: true, respawn: 120, mark: { x: -177.8, y: floorOf(2) + .05, z: -98.8 }, box: box(2, -106.4, -91.2), bands: [
+      [chief(-178.4, -98.6), three('shield')(-177.1, -100.2), three('baton')(-176.8, -97.7)],
+    ] },
+  ],
+  jobs: [
+    { id: 'hanging-village.thieves', name: 'What holds the houses', text: 'Beat the rope thieves on the second row', of: 3, counts: of(THIEVES), at: { x: -177.6, y: floorOf(1) + .05, z: -96.2 } },
+    { id: 'hanging-village.inspector', name: 'Not that rope', text: 'Beat the inspector on the third row', of: 1, counts: (f) => f.den === TAGS && f.rank === 'elite', at: { x: -177.8, y: floorOf(2) + .05, z: -98.8 } },
+    { id: 'hanging-village.runner', name: 'The rope runner', text: 'Catch him on the first row', of: 1, deed: 'thief', counts: () => false, at: card.spots.doors!.at },
+  ],
+};

@@ -2,6 +2,7 @@
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { HEMP, IRON, lashing, luck, slack } from './houses';
 import { rockAt } from './rock';
+import { PATH_OPEN, TAKEN } from './stall';
 import { FLIGHTS, HOUSES, LANDINGS, LOW, PATH, PLATES, ROPES, ROW, TURNS, floorOf, ropeAt } from './where';
 
 const RAD = Math.PI / 180, wood = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.35 * k, 1.08 * k, .82 * k], wet: .35, grime: .45 }), OLD: Paint = { scan: 'wood-dark', tint: [1.15, .9, .7], wet: .3, grime: .45 }, STEEL: Paint = { scan: 'plain', tint: [.45, .46, .48], metal: 1, wet: .6 };
@@ -27,7 +28,7 @@ function plate(s: Shape, { from, to, front, deep, row }: (typeof PLATES)[number]
 /** the path from the end of Gold Street: a board for each step, on two long poles, and the line along the rock with its iron eyes */
 export function path(s: Shape): void {
   const { x: [x0, x1], z: [z0, z1], n, wide, rise, first } = PATH, h = wide / 2, at = (t: number, off: number, up: number): V3 => [x0 + (x1 - x0) * t + off, first + rise * (n - 1) * t + up, z0 + (z1 - z0) * t], tread = (z1 - z0) / (n - 1);
-  for (let i = 0; i < n; i++) { const c = luck('step', i), [x, y, z] = at(i / (n - 1), 0, 0); s.box([x - h, y - .06, z - tread / 2 - .02], [x + h + (c - .4) * .1, y + .02, z + tread / 2 + .012], wood(.8 + c * .5), { bevel: .008, skip: 'x' }); }
+  for (let i = 0; i < n - (PATH_OPEN ? 0 : TAKEN); i++) { const c = luck('step', i), [x, y, z] = at(i / (n - 1), 0, 0); s.box([x - h, y - .06, z - tread / 2 - .02], [x + h + (c - .4) * .1, y + .02, z + tread / 2 + .012], wood(.8 + c * .5), { bevel: .008, skip: 'x' }); }
   for (const o of [-h + .5, h - .16]) s.tube([at(-.01, o, -.2), at(1.01, o, -.2)], .1, OLD, 8, true);
   poles(s, [at(0, h - .1, 0), at(1, h - .1, 0)], 'path');
   const eyes = Array.from({ length: 12 }, (_, i): V3 => { const p = at(i / 11, 0, 1.25); return [rockAt(p[1], p[2]) + .52, p[1], p[2]]; }); s.tube(eyes, .012, STEEL, 5);

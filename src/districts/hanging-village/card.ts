@@ -1,14 +1,20 @@
 // D16, the Hanging Village: wooden houses on a bare cliff, held by four ropes as thick as a man. There is no street here, only a path of planks before the
 // doors, and under the floors a second village for whoever dares to hang there. Bright, windy and quiet; the trade is rope, and Old Sze makes it.
 import type { Card } from '../../zone/city/district';
-import { HIDDEN } from './tops';
+import { BELOW } from './below';
 import { SECOND, before } from './second';
+import { KITCHEN } from './stall';
+import { HIDDEN } from './tops';
 import { GOLD, LANDINGS, ROW, floorOf } from './where';
 
 const spot = (x: number, y: number, z: number, degrees: number): { at: { x: number; y: number; z: number }; facing: number } => ({ at: { x, y: y + .05, z }, facing: degrees * Math.PI / 180 });
 const at = (id: string, along: number, degrees: number): ReturnType<typeof spot> => { const [x, y, z] = before(SECOND.find((h) => h.id === id)!, along, 2.2); return spot(x, y, z, degrees); };
 export const card: Card = {
   id: 'hanging-village', number: 16, name: 'Hanging Village',
+  // still shut: it opens after mission 6, once it has been played through by keys
+  stops: { stop: 'Hanging Village' },
+  // the three rows, their stair and the boards under them. The path down to Gold Street and the second street wait (stall.ts, PATH_OPEN)
+  walk: [{ min: { x: -181.5, y: BELOW - .6, z: -133.2 }, max: { x: -172.6, y: 367, z: -88.6 } }],
   box: { min: { x: -182, y: GOLD - 2, z: -172 }, max: { x: -168, y: 367, z: -86 } },
   // the city's plain steps, planks, houses, props and washing under what is drawn here. They stay solid: he walks on the city's own floors
   covers: [
@@ -22,6 +28,8 @@ export const card: Card = {
     ...HIDDEN,
   ],
   spots: {
+    /** where the train's stop is, and where he gets up when he was beaten: on the wide planks under the stair, with the row before him */ stop: spot(-175.7, ROW, -127.4, 0), rise: spot(-175.9, ROW, -125.6, 0),
+    /** before the kitchen, and the cook behind it */ noodles: spot(KITCHEN.front + .72, KITCHEN.y - .03, -121.2, 270), 'noodles-keeper': spot(KITCHEN.back - .42, KITCHEN.y - .03, -121.2, 90),
     foot: spot(-173.6, GOLD, -153.4, -22), path: spot(-175.9, ROW, -132.4, 0), work: spot(-174.9, ROW, -121, 0), doors: spot(-174, ROW, -110, 0), end: spot(-176.9, ROW, -91.5, 180),
     second: spot(-175.7, floorOf(1), -121.4, 0), third: spot(-176, floorOf(2), -121.6, 0), view: spot(-175, LANDINGS[7]!.y, -123.8, 90),
     kitchens: at('b0h0', 0, 0), 'kitchens-second': at('b0h1', 0, 0), 'kitchens-high': at('b1h3', 0, 90),

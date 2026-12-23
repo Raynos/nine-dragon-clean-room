@@ -12,7 +12,9 @@ import { growth, rock } from './rock';
 import { things } from './things';
 import { greatRope, path, planks, ropeWork, stair, ties } from './way';
 import { SECOND, STAIR, secondRow } from './second';
+import { PATH_OPEN, bar, kitchen, stallSolids } from './stall';
 import { HOUSES, LOW, ROPES, ropeAt } from './where';
+import { zone } from './zone';
 
 /** the ropes hang a step before the rail, and nobody jumps through them */
 export const solids = (): Solid[] => ROPES.flatMap((_, i) => [0, 1, 2, 3].map((k): Solid => { const y = LOW + 3 + k * 6, [x, , z] = ropeAt(i, y); return { x, y, z, hx: .26, hy: 3, hz: .26, tone: 'wall' }; }));
@@ -23,7 +25,7 @@ export function shapes(): { low: Shape; high: Shape; second: Shape; way: Shape; 
   const near = Object.assign(new Block({ ground: YARD }), { leaves: b.leaves, washing: b.washing, awnings: b.awnings, goods: b.goods }), yard = near.walls; across(b); yards(near, yard);
   for (const h of HOUSES) house(h.row ? high : low, h, h.row === 0, hung);
   for (const h of SECOND) house(second, h, h.row < 3, hung); secondRow(second); stair(second, STAIR);
-  path(way); planks(way); stair(way); ropeWork(low); hangingWalk(low); ties(high); ROPES.forEach((_, i) => greatRope(low, i, 354));
+  path(way); if (!PATH_OPEN) bar(way); kitchen(high); planks(way); stair(way); ropeWork(low); hangingWalk(low); ties(high); ROPES.forEach((_, i) => greatRope(low, i, 354));
   return { low, high, second, way, far: b.walls, yard, awnings: b.awnings, goods: b.goods, stone: rock(324, 366, -172, -88), cloth: washing(high, b.washing), green: growth(b.leaves), hung };
 }
 /** The wind on what hangs: gusts that run along the row, a slow swing, the long lines slowest of all */
@@ -32,5 +34,5 @@ const turn = new THREE.Euler(), swing = ({ at: [x, y, z], turn: t, long }: Hung)
 };
 export const load = async (): Promise<Looks> => {
   const { low, high, second, way, far, yard, awnings, goods, stone, cloth, green, hung } = shapes(), art = typeof document === 'undefined' ? null : await things();
-  return { look: { shapes: { 'village-low': low, 'village-high': high, 'village-second': second, 'village-way': way, 'village-across': far, 'village-yards': yard }, rock: stone, cloth, green, awnings, goods, movers: hung.map((h) => ({ shape: h.shape, at: swing(h) })) }, lamps: [...low.lamps, ...high.lamps, ...second.lamps, ...way.lamps, ...yard.lamps, ...far.lamps], solids: [], ...(art ? { things: art.things, draw: (_: number, eye: THREE.Vector3): void => art.see(eye) } : {}), ground: { solids: [...solids(), ...boards()] } };
+  return { look: { shapes: { 'village-low': low, 'village-high': high, 'village-second': second, 'village-way': way, 'village-across': far, 'village-yards': yard }, rock: stone, cloth, green, awnings, goods, movers: hung.map((h) => ({ shape: h.shape, at: swing(h) })) }, lamps: [...low.lamps, ...high.lamps, ...second.lamps, ...way.lamps, ...yard.lamps, ...far.lamps], solids: [], ...(art ? { things: art.things, draw: (_: number, eye: THREE.Vector3): void => art.see(eye) } : {}), ground: { solids: [...solids(), ...boards(), ...stallSolids()] }, zone };
 };

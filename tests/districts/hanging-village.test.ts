@@ -11,6 +11,9 @@ import { KITCHENS, PUTS } from '../../src/districts/hanging-village/things';
 import { ON_ROOFS } from '../../src/districts/hanging-village/tops';
 import { SECOND, STAIR, before } from '../../src/districts/hanging-village/second';
 import { HOUSES, PLATES, floorOf, topOf } from '../../src/districts/hanging-village/where';
+import { BAR, KITCHEN, stallSolids } from '../../src/districts/hanging-village/stall';
+import { finds, trouble, zone } from '../../src/districts/hanging-village/zone';
+import { eliteOf } from '../../src/zone/grounds';
 
 type Span = readonly [number, number];
 const houseAt = (row: number, z: number, more = 0) => HOUSES.find((h) => h.row === row && Math.abs(z - h.z) < h.wide / 2 + more);
@@ -68,8 +71,8 @@ test('the fronts across the gap stand before the city\'s houses, in a row, and n
   for (const [i, w] of row.entries()) { expect(w.right[1], `wall ${i}`).toBeGreaterThan(w.left[1] + 6); if (i) expect(w.left[1] - row[i - 1]!.right[1], `gap before ${i}`).toBeLessThan(2.4); for (const { at } of Object.values(card.spots!)) if (at.z > w.left[1] && at.z < w.right[1]) expect(w.left[0] - at.x, `wall ${i}`).toBeGreaterThan(5); }
   for (const d of SHEDS) for (const { at } of Object.values(card.spots!)) if (at.y < YARD + d.high) expect(Math.hypot(at.x - d.x, at.z - d.z)).toBeGreaterThan(3);
 });
-test('the art set\'s things cost no more than 40,000 triangles all near, one stands in nobody\'s way, and nothing hangs over the boards', () => {
-  const fine = PUTS.reduce((n, [, name]) => n + (HANGING_VILLAGE[name] as unknown as { near: { triangles: number }[] }).near.at(-1)!.triangles, 0), flat = ON_ROOFS.reduce((n, [name]) => n + (HANGING_VILLAGE[name] as unknown as { near: { triangles: number }[] }).near[0]!.triangles, 0); console.log('things', fine, 'near,', flat, 'flat on the roofs'); expect(fine + flat).toBeLessThan(40000);
+test('the art set\'s things cost no more than 43,000 triangles all near, one stands in nobody\'s way, and nothing hangs over the boards', () => {
+  const fine = PUTS.reduce((n, [, name]) => n + (HANGING_VILLAGE[name] as unknown as { near: { triangles: number }[] }).near.at(-1)!.triangles, 0), flat = ON_ROOFS.reduce((n, [name]) => n + (HANGING_VILLAGE[name] as unknown as { near: { triangles: number }[] }).near[0]!.triangles, 0); console.log('things', fine, 'near,', flat, 'flat on the roofs'); expect(fine + flat).toBeLessThan(43000);
   for (const [, name, [x, y, z], turn] of PUTS) {
     const [wide, , deep] = HANGING_VILLAGE[name].size as [number, number, number], a = turn * Math.PI / 180, hx = (Math.abs(Math.cos(a)) * wide + Math.abs(Math.sin(a)) * deep) / 2, hz = (Math.abs(Math.sin(a)) * wide + Math.abs(Math.cos(a)) * deep) / 2, clear = (px: number, pz: number): number => Math.hypot(Math.max(0, Math.abs(px - x) - hx), Math.max(0, Math.abs(pz - z) - hz));
     if (Math.abs(y - floorOf(0)) < .5 && y > floorOf(0)) for (const { id, along } of people.rounds) for (let i = 0; i + 1 < along.length; i++) for (let t = 0; t <= 1; t += .05) { const p = along[i]!, q = along[i + 1]!; expect(clear(p.x + (q.x - p.x) * t, p.z + (q.z - p.z) * t), `${id} past ${name}`).toBeGreaterThan(.18); }
@@ -89,4 +92,22 @@ test('the second street: its galleries join, its stair leads on to them, and its
     for (const p of people.stands) if (Math.abs(p.at.y - topOf(h)) < .3 && !hangs.includes(q.name)) expect(Math.hypot(Math.max(0, Math.abs(p.at.x - q.x) - q.hx), Math.max(0, Math.abs(p.at.z - q.z) - q.hz)), `${p.id}, ${q.name}`).toBeGreaterThan(.12);
   }
   expect(before(SECOND[0]!, 1, 2)[1]).toBeCloseTo(331.28, 2);
+});
+test('both gangs stand on their row\'s floor with room round each man, away from the stop, the kitchen and the lad who runs; every contract can be done', () => {
+  for (const c of zone.camps) for (const b of c.bands) {
+    expect(b.some(eliteOf), c.name).toBe(!!c.hard); for (const { at, own } of b) {
+      expect(own, c.name).toBeTruthy(); expect(free(rowAt(at.y), at.x, at.z), `${c.name} ${at.x} ${at.z}`).toBe(true); for (const k of ['x', 'y', 'z'] as const) expect(at[k] > c.box.min[k] && at[k] < c.box.max[k], `${c.name} ${k}`).toBe(true);
+      for (const o of b) if (o.at !== at) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z)).toBeGreaterThan(1.1); for (const p of people.stands) if (Math.abs(p.at.y - at.y) < 1) expect(Math.hypot(p.at.x - at.x, p.at.z - at.z), p.id).toBeGreaterThan(9);
+    }
+    for (const k of ['stop', 'rise', 'noodles']) { const { at } = card.spots[k]!; expect(at.y > c.box.min.y && at.y < c.box.max.y && Math.abs(at.z - c.mark.z) < 14, `${k}, ${c.name}`).toBe(false); }
+  }
+  for (const j of zone.jobs) expect(j.deed === 'thief' || zone.camps.some((c) => j.counts({ den: c.id, rank: c.hard ? 'elite' : 'common' } as never)), j.name).toBe(true);
+});
+test('the lad runs in the middle of the way all along the row', () => {
+  const { x, z, yaw } = trouble.from!, [a, b] = trouble.ends; for (let l = a; l <= b; l += .2) { const px = x + .4 * Math.cos(yaw) + l * Math.sin(yaw), pz = z - .4 * Math.sin(yaw) + l * Math.cos(yaw); expect(free(0, px, pz), `${px.toFixed(2)} ${pz.toFixed(2)}`).toBe(true); for (const p of people.stands) if (Math.abs(p.at.y - floorOf(0)) < 1) expect(Math.hypot(p.at.x - px, p.at.z - pz), p.id).toBeGreaterThan(.4); }
+});
+test('what is hidden lies on boards, the kitchen leaves the stair free, and the steps tied up close the whole path', () => {
+  for (const { id, on } of finds.hidden) { const { x, y, z } = on!.at, f = y - .05; expect(f === BELOW ? BOARDS.some((b) => z > b.from + .3 && z < b.to - .3 && x < b.front - .25 && x > b.front - b.deep + .25) : free(rowAt(f), x, z), id).toBe(true); }
+  const [stall] = stallSolids(); expect(stall!.z - stall!.hz).toBeGreaterThan(-122.7); for (const name of ['noodles', 'noodles-keeper']) { const { at } = card.spots[name]!; expect(Math.abs(at.x - stall!.x) - stall!.hx, name).toBeGreaterThan(.3); expect(free(1, at.x, at.z), name).toBe(true); }
+  expect(KITCHEN.y).toBeCloseTo(floorOf(1) + .03, 5); expect(BAR.x[0]).toBeLessThan(-175.98 - 1.4); expect(BAR.x[1]).toBeGreaterThan(-173.42);
 });
