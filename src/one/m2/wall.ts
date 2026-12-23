@@ -12,6 +12,7 @@ import { bodyOf, lendHat, seat, setDown } from '../../kit/people';
 import { Pair } from '../../kit/rooms/climb';
 import type { Line } from '../../kit/torches';
 import { bodyState } from '../../move/body';
+import type { Doorway } from '../m3/where';
 import { Standing } from '../standing';
 import { ClimbWords } from './climb-words';
 import { once } from './talks';
@@ -24,11 +25,15 @@ const FROM = { carried: 'foot', burnt: 'first', fair: 'second', alone: 'ledge' }
 /** She talks as she climbs: at the kit's 3.5 m/s they would be up before she has said a third of it. Still faster than he is (2.2) */
 const PACE = { up: 2.5, side: 2.2 };
 
+/** The wall hangs in the city (cliff.ts): the rules and the beats think in its metres, but the two bodies stand in the city's own scene. Said before the climb is made */
+export const HANGS = new WeakMap<Game, { door: Doorway; city: Game; /** what she waves at, and the streets with no light: where they are in the city */ tower?: Vec; dark?: Vec; /** where the two stand for the view, and where the lens is, first and then: on the road, with nothing before the tower */ view?: Readonly<Record<'tao' | 'yun' | 'first' | 'then', Vec>> }>();
+
 class Climb implements Extra {
   /** she waves at somebody across the gap: for so long already (s), or not */ waves = -1; /** the guards' torches are drawn: not while one looks at the city */ torch = true; pair!: Pair; readonly yun: Hero = bodyOf('yun'); private reach = 0; private state: HeroState | null = null; private readonly rider: Hero;
   private readonly beams: ReturnType<typeof beam>[] = []; private readonly sheets: { l: Line; w: ReturnType<typeof washing>; /** which torch shines on them */ by: number; /** 1, or less while they hang between the lens and him */ thick: number }[] = []; private readonly guards: Standing[] = []; private readonly group = new THREE.Group();
+  /** the game whose scene the bodies stand in, and a point and a turn of the wall there */ private readonly out: Game; private readonly door: Doorway | null; private readonly tower: Vec;
   constructor(private readonly game: Game) {
-    const { him } = game, { group } = this; this.words = new ClimbWords(game); game.scene.add(this.yun.group, group); this.begins();
+    const { him } = game, { group } = this, hangs = HANGS.get(game); this.out = hangs?.city ?? game; this.door = hangs?.door ?? null; this.tower = hangs?.tower ?? { x: TOWER.x, y: 40, z: TOWER.z }; this.words = new ClimbWords(game); game.scene.add(group); this.out.scene.add(this.yun.group); this.begins();
     // (the page draws him; so what the seat says about him is kept, and handed to it)
     this.rider = { rig: him.rig, carried: him.carried.bind(him), update: (_dt: number, st: HeroState) => { this.state = st; } } as unknown as Hero;
     const { torches } = this.pair;
@@ -49,6 +54,9 @@ class Climb implements Extra {
   anew(): void { this.top = 0; this.parted = false; this.words.anew(); this.begins(); }
   /** on her back again, wherever he stands */
   begins(): void { const { hero } = this.game; hero.empty(); hero.onCarry = null; hero.limp = 0; hero.rooted = false; this.pair = new Pair((this.game as Game & { place: Place }).place, hero); hero.trade = { ...hero.trade, ...PACE }; }
+  private to(p: Vec): Vec { return this.door ? this.door.to(p.x, p.y, p.z) : p; }
+  private get turn(): number { return this.door?.out ?? 0; }
+  /** he stands on his own feet, where he is */ down(): void { const { hero } = this.out; setDown(this.rider, hero.pos, hero.facing); }
   /** she has let him down already, on the ledge */
   apart(): void { const { hero, marks } = this.game; this.begins(); hero.empty(); hero.trade = TAO; hero.limp = 1; this.pair.yun = { at: { ...marks.ledge.at, x: marks.ledge.at.x + 1.3 }, facing: Math.PI + 0.6 }; }
   draw(dt: number): void {
@@ -56,21 +64,21 @@ class Climb implements Extra {
     for (const b of this.beams) b.group.visible = this.torch;
     T.torches.forEach((t, i) => { const a = T.aim[i]; this.beams[i].draw(t.from, a); const g = this.guards[i]; g.facing = Math.atan2(a.x - t.from.x, a.z - t.from.z); if (Math.abs(g.pos.y - hero.pos.y) < 16) g.draw(dt); });
     for (const s of this.sheets) { const { l, by } = s, left = T.down.get(l.id), open = left === undefined ? 0.28 : left > 0 ? 1 : 0, { from, half } = T.torches[by]; s.thick += ((this.hides(l, l.drop * open) ? 0.2 : 1) - s.thick) * (1 - Math.exp(-8 * dt)); s.w.draw(dt, open, T.t, { from, to: T.aim[by], half }, s.thick); }
-    if (yun) { lendHat(this.game.him, null); setDown(this.yun, yun.at, yun.facing); const p = hero.pos; this.yun.update(dt, { pos: yun.at, facing: yun.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', load: null, action: this.waves >= 0 && this.waves < 1.6 ? { name: 'beckon', t: this.waves } : null, lookAt: this.waves > -1 ? { x: TOWER.x, y: 40, z: TOWER.z } : { x: p.x, y: p.y + 1.5, z: p.z } } as HeroState); }
+    if (yun) { lendHat(this.game.him, null); const at = this.to(yun.at), facing = yun.facing + this.turn, p = this.out.hero.pos; setDown(this.yun, at, facing); this.yun.update(dt, { pos: at, facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', load: null, action: this.waves >= 0 && this.waves < 1.6 ? { name: 'beckon', t: this.waves } : null, lookAt: this.waves > -1 ? this.tower : { x: p.x, y: p.y + 1.5, z: p.z } } as HeroState); }
   }
   /** Does this line's washing hang between the lens and him? It hides him from the torches, not from the player */
   private hides(l: Line, long: number): boolean {
-    const { cam: { eye: e }, hero: { pos: p } } = this.game, z = l.a.z, k = (z - e.z) / (p.z - e.z); if (!(k > 0 && k < 1)) return false;
+    const { cam: { eye }, hero: { pos: p } } = this.game, e = this.door ? this.door.from(eye) : eye, z = l.a.z, k = (z - e.z) / (p.z - e.z); if (!(k > 0 && k < 1)) return false;
     return [0.2, 1, 1.8].some((up) => { const x = e.x + (p.x - e.x) * k, y = e.y + (p.y + up - e.y) * k; return x > Math.min(l.a.x, l.b.x) - 0.5 && x < Math.max(l.a.x, l.b.x) + 0.5 && y < l.a.y + 0.2 && y > l.a.y - long - 0.3; });
   }
   /** her body under him, and how he sits on it */
   carried(dt: number): HeroState | null {
-    const { game: { hero, him }, yun, pair } = this; if (pair.yun) return null; const feet = (this.game as Game & { feet: Vec }).feet, wind = { x: 0.6, y: hero.grounded ? 0 : -hero.vel.y * 0.4, z: 0.3 };
+    const { out: { hero, him }, yun, pair } = this; if (pair.yun) return null; const feet = (this.out as Game & { feet: Vec }).feet, wind = { x: 0.6, y: hero.grounded ? 0 : -hero.vel.y * 0.4, z: 0.3 };
     yun.update(dt, { ...bodyState(hero, feet, { wind }), load: hero.pose }); lendHat(him, yun); this.reach += ((hero.zip || (hero.hook && hero.st === 'climb') ? 1 : 0) - this.reach) * (1 - Math.exp(-10 * dt));
     this.state = null; seat(this.rider, yun, 'onBack', hero.facing, dt, this.reach, wind); return this.state && Object.assign(this.state as HeroState, { action: null, clip: null, blow: null });
   }
   /** he gets up from her back where he stands */
-  stop(): void { lendHat(this.game.him, null); this.game.scene.remove(this.yun.group, this.group); }
+  stop(): void { lendHat(this.game.him, null); this.out.scene.remove(this.yun.group); this.game.scene.remove(this.group); }
 }
 export const climbOf = once((game: Game) => new Climb(game));
 
@@ -87,7 +95,7 @@ export const climbs = (id: keyof typeof FROM): Beat => ({ game, fresh }) => {
       const { pair } = climb; pair.tick(game.hand, game.cam); if (pair.yun) climb.parted = true; if (pair.ended === 'failed') return 'lost';
       climb.stands(); hangs = !pair.yun && hero.st === 'climb' && hero.hold?.id === 'b' && hero.pos.y > hero.hold.y1 - 2.2 ? hangs + dt : 0;
       climb.words.tick(dt, id);
-      if (id === 'fair') { if (pair.yun) { if (!far) setDown((climb as unknown as { rider: Hero }).rider, hero.pos, hero.facing); far = climb.parted = true; } return far ? 'done' : 'on'; }
+      if (id === 'fair') { if (pair.yun) { if (!far) climb.down(); far = climb.parted = true; } return far ? 'done' : 'on'; }
       if (id === 'alone') return pair.ended === 'done' && climb.words.ready(dt) ? 'done' : 'on';
       return pair.yun || (hero.grounded && hero.pos.y > UP[id]) ? 'done' : 'on';
     }, stop() {},
