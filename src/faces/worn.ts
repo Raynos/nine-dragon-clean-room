@@ -2,7 +2,7 @@
 // head, the eyes and the moves of the mouth from them and gives them to the head, which has its own names for them.
 import * as THREE from 'three/webgpu';
 import { readHead } from './file';
-import { LOOKS, Person } from './person';
+import { lookOf, Person } from './person';
 import { Ground } from './sway';
 import { t, type N } from './tsl';
 import { BODY_TINT } from '../hero/body';
@@ -84,7 +84,7 @@ export class Worn {
     const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000), size = sizeOn(body, name); mid.x = 0;
     const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).addScaledVector(mid, -size); place.y -= o.keep || LEADS.has(name) ? 0 : sits(body, place.y + size * head.file.lips.chin[1] / 1000);
     const cloth = chains.length ? shoulders(body, place, size) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .006), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
-    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, over, back, chest, top: LOOKS[name]?.cap ? (rig.m.headY + .102 * rig.m.hk - place.y) / size : undefined }), place, !!o.keep, size, neckTone(head.file.skin, LOOKS[name]?.sun ?? 0));
+    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, over, back, chest, top: lookOf(name, head.file)?.cap ? (rig.m.headY + .102 * rig.m.hk - place.y) / size : undefined }), place, !!o.keep, size, neckTone(head.file.skin, lookOf(name, head.file)?.sun ?? 0));
   }
   /** the picture jumps to another place or time: the hair hangs still at once */
   cut(): void { this.follow(0); for (const p of this.people) { this.set(p); p.settle(); } }

@@ -3,6 +3,7 @@
 import { atOnce, between } from '../core/breath';
 import * as THREE from 'three/webgpu';
 import { compressed } from '../look/pictures';
+import type { Look } from './person';
 
 type Run = [offset: number, count: number];
 type Places = [offset: number, count: number, reach: number];
@@ -24,6 +25,8 @@ export interface HeadFile {
   lids: [number, number, number][][];
   /** a strip of cloth tied round the head: rows of points, the upper edge first (mm) */
   band?: [number, number, number][][];
+  /** how he looks (person.ts), if the shared table does not say it */
+  look?: Look;
   lips: Record<'seam' | 'under nose' | 'chin', [number, number, number]>; crown: number;
   /** the painted colour of the neck (linear, before sun): bare skin of the body under it takes this tone */
   skin?: [number, number, number];

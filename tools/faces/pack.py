@@ -486,6 +486,8 @@ for k, blob in blobs.items():
 lidded = [(P[t] * b[..., None]).sum(1) for t, b in zip(z['slit_tri'], z['slit_bary'])]
 head['lids'] = [np.round(q, 2).tolist() for q in lidded]
 head['lips'] = {k: np.round(lip[i], 1).tolist() for k, i in {'seam': 13, 'under nose': 2, 'chin': 152}.items()}
+if 'look' in person:  # what the shared table in src/faces/person.ts would else have to say about him
+    head['look'] = person['look']
 head['crown'] = round(float(P[:, 1].max()), 1)
 plain = work / 'webp' / name  # (what is sent lies compressed beside the shape; these stay here)
 plain.mkdir(parents=True, exist_ok=True)

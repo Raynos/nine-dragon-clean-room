@@ -13,6 +13,7 @@ import type { RIGS } from './light';
 
 export interface Look { /** the colour of the strip of cloth tied round the head */ band?: [number, number, number]; /** how grained clean skin is, 0 to 1 (skin.ts) */ grain?: number; eyes?: EyeLook; lips?: [number, number, number]; /** single drops of rain on the skin, 0 to 1 */ drops?: number;
   /** how the face rests: moves under every other, and how far the eyes look up from under the lids (radians) */ rest?: Record<string, number>; up?: number; /** short of sleep, 0 to 1 */ tired?: number; /** wears his body's cap always: no hair is drawn inside it, or it would come out through the cloth */ cap?: boolean; hair?: HairLook; dirt: number; wet: number; sun: number; round: 'scarf' | 'collar'; light: keyof typeof RIGS; comb?: boolean; hat?: { up: number; back: number; tilt: number } }
+/** the looks of those who have been here longest; whoever comes now brings his own, in his head's file (`look` in tools/faces/people/) */
 export const LOOKS: Record<string, Look> = {
   'ren-tao': { rest: { browDownLeft: .4, browDownRight: .4 }, drops: 1, dirt: .75, wet: .62, sun: .8, round: 'scarf', light: 'picture', eyes: { iris: [.040, .018, .008], ring: [.009, .005, .003] }, hat: { up: .050, back: -.078, tilt: .05 } },
   zhen: { grain: 1, eyes: { iris: [.030, .0135, .0065], ring: [.007, .0038, .0024] }, lips: [.80, .66, .84], tired: .7, rest: { browDownLeft: .12, browDownRight: .12, eyeSquintLeft: .10, eyeSquintRight: .10, mouthPressLeft: .06, mouthPressRight: .06 }, up: .045, drops: 1, dirt: .10, wet: .22, sun: 0, round: 'collar', light: 'lantern', comb: true, hair: { root: [.0095, .0070, .0074], tip: [.0155, .0108, .0110], bound: [[0, 18, -88], [80, -20, -95]] } },
@@ -39,10 +40,9 @@ export const LOOKS: Record<string, Look> = {
   lin: { cap: true, grain: .8, dirt: .02, wet: .14, sun: .02, tired: .4, round: 'scarf', light: 'lamp', rest: { browInnerUp: .12 } },
   'second-girl': { grain: .6, dirt: .06, wet: .10, sun: .05, tired: .2, round: 'scarf', light: 'lamp', hair: { bound: [[0, 18, -88], [0, -66, -134]] } },
   'smallest-girl': { grain: .5, dirt: .05, wet: .10, sun: .03, tired: .3, round: 'scarf', light: 'lamp', hair: { bound: [[0, 18, -88], [0, -66, -134]] } },
-  'old-chu': { grain: .9, dirt: .05, wet: .10, sun: .20, tired: .3, round: 'collar', light: 'lamp', hair: { root: [.20, .195, .19], tip: [.50, .49, .47] } },
   latecomer: { grain: .9, dirt: .05, wet: .12, sun: .15, tired: .4, round: 'collar', light: 'lamp', hair: { root: [.26, .257, .25], tip: [.56, .55, .53], even: .6 } },
   cheung: { grain: .9, dirt: .15, wet: .20, sun: .25, tired: .5, round: 'collar', light: 'lamp' },
-  nam: { cap: true, grain: .7, dirt: .12, wet: .15, sun: .10, round: 'scarf', light: 'lamp' },
+  nam: { grain: .7, dirt: .12, wet: .15, sun: .10, round: 'scarf', light: 'lamp' },
   fei: { grain: .75, dirt: .08, wet: .15, sun: .05, round: 'scarf', light: 'lamp', tired: .3, hair: { bound: [[0, 18, -88], [0, 42, -172]] } },
   'madam-rain': { grain: .9, dirt: .05, wet: .45, sun: .10, tired: .6, round: 'collar', light: 'lamp', hair: { root: [.16, .158, .155], tip: [.36, .356, .35], even: .85, bound: [[0, 18, -88], [0, -48, -150]] } },
   'foreman-wu': { grain: .85, dirt: .15, wet: .10, sun: .35, round: 'collar', light: 'lamp', hair: { root: [.075, .073, .071], tip: [.36, .35, .34], grey: [.62, .61, .60], even: .8 } },
@@ -66,6 +66,8 @@ export const LOOKS: Record<string, Look> = {
 
 /** the chains her hair hangs on, in metres */
 export const chainsOf = (file: HeadFile): Chain[] => file.chains.map((c) => ({ rest: c.joints.map((p) => new THREE.Vector3(...p).divideScalar(1000)), fat: c.fat.map((r) => .004 + r / 1000), swing: c.swing?.map((r) => r / 1000), front: c.front }));
+/** how that head looks: as its own file says, or as the table does */
+export const lookOf = (name: string, file: HeadFile): Look => file.look ?? LOOKS[name];
 /** the head turned on the neck (radians: left, and down), as a matrix from its own space to the body's */
 export function neck(file: HeadFile, left: number, down: number, to: THREE.Matrix4): THREE.Matrix4 {
   const about = new THREE.Vector3(0, file.lips.chin[1] / 1000 + .012, -.075), turn = new THREE.Euler(down, left, 0, 'YXZ');
@@ -134,8 +136,8 @@ export class Person {
   }
   /** what `of` puts together, made beforehand between the pictures: call it first where one can wait */
   static async ahead(head: Head, sizes: Size[], o: Options = {}): Promise<void> { for (const s of sizes) { await geometryAhead(head, s, true, !!o.worn); if (!o.bare) await geometryAhead(head, `hair${s === 'close' ? '' : ` ${s}`}`, false); } }
-  static of(name: string, head: Head, sizes: Size[], o: Options = {}): Person[] { return sizes.map((size) => new Person(head, LOOKS[name], { ...o, size })); }
-  static async load(name: string, o: Options = {}): Promise<Person> { return new Person(await readHead(name, !o.size || o.size === 'close' ? ['close', 'hair'] : [o.size]), LOOKS[name], o); }
+  static of(name: string, head: Head, sizes: Size[], o: Options = {}): Person[] { return sizes.map((size) => new Person(head, lookOf(name, head.file), { ...o, size })); }
+  static async load(name: string, o: Options = {}): Promise<Person> { const head = await readHead(name, !o.size || o.size === 'close' ? ['close', 'hair'] : [o.size]); return new Person(head, lookOf(name, head.file), o); }
 
   /** his hat as it was before the cut, or with the piece gone */
   whole(yes: boolean): void { const [cut, whole] = this.hat.children; if (whole) { cut.visible = !yes; whole.visible = yes; } }
