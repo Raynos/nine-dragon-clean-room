@@ -1,5 +1,5 @@
 // Station Road's race against the luggage boy, by the keys: through the hall to the tea counter, down to the lorry and back to left luggage, first; the time
-// stays when the page is opened again. Then the same round outside the hall, as the boy goes, to see what the short cut is worth. Then he stands still and loses.
+// stays when the page is opened again. Then the same round outside the hall, as the boy goes, to see which way is quicker. Then he stands still and loses.
 export const save = 'after-mission-6', as = { level: 5, coins: 300 };
 // (the race is in the district's list for this walk, also before it is there for everybody)
 export const reads = [['src/districts/station-road/zone.ts', "import { finds } from './finds';", "import { finds } from './finds';\nimport { boy } from './luggage-boy';"], ['src/districts/station-road/zone.ts', "levels: [1, 3], finds,", "levels: [1, 3], finds, chases: [boy],"]];
