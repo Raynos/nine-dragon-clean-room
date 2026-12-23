@@ -2,6 +2,7 @@
 import { expect, test } from 'vitest';
 import { card as road } from '../../src/districts/station-road/card';
 import { card } from '../../src/districts/station-road-north/card';
+import { solids as climbSolids } from '../../src/districts/station-road-north/climb';
 import { people } from '../../src/districts/station-road-north/people';
 import { EDGES, on, PLAN, TERRACE, WALLS, Y, YARD } from '../../src/districts/station-road-north/plan';
 import { shedSolids } from '../../src/districts/station-road-north/shed';
@@ -23,4 +24,7 @@ test('the raised ground lies beside the paving and not on it, and reaches the st
 });
 test('whoever walks from the arch to the stair meets no wall', () => {
   const line = people.rounds![0]!.along; for (let i = 0; i + 1 < line.length; i++) for (let t = 0; t <= 1; t += .1) { const x = line[i]!.x + (line[i + 1]!.x - line[i]!.x) * t, z = line[i]!.z + (line[i + 1]!.z - line[i]!.z) * t; expect(walls.filter((b) => over(b, x, z, .35)).length, `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(0); }
+});
+test('beside the topmost flight an unseen edge runs on over the low wall, with no gap after the rail', () => {
+  const edges = climbSolids().filter((q) => q.edge && q.y - q.hy < 332 && q.y + q.hy > 335); for (let x = 110; x <= 120; x += .1) { const z = -112 - (x - 114.2) * .14; expect(edges.some((q) => over(q, x, z, .1)), `x ${x.toFixed(1)}`).toBe(true); }
 });
