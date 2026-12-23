@@ -17,14 +17,15 @@ import { BRACES, CLIMB, RAD, SOUTH, THROAT, TOP, on, toCity } from './where';
 /** `turn`: 0 looks out to the houses, 180 in over the edge, 90 back to the south bridge, -90 on to the west */
 const mark = (deg: number, r: number, turn: number, by = 0, y = 0.05) => ({ at: toCity(...on(deg, r, y, by)), facing: (deg + turn) * RAD });
 export const card: Card = {
-  id: 'the-well', number: 7, name: 'The Well', box: { min: { x: -50, y: 176.5, z: -48 }, max: { x: 54, y: 228, z: 95.4 } }, covers: [TOP, SOUTH, THROAT, CLIMB], gone: BRACES, unpainted: [TOP, SOUTH, { min: { x: -1, y: 210, z: 82 }, max: { x: 33, y: 225.9, z: 104 } }],
+  // The enemies' floors are felt with this card (src/zone/city/bake.ts): whoever changes `box`, `covers`, `gone` or `unpainted` has them felt again
+  open: true, stops: { stop: 'The Well' }, id: 'the-well', number: 7, name: 'The Well', box: { min: { x: -50, y: 176.5, z: -48 }, max: { x: 54, y: 228, z: 95.4 } }, covers: [TOP, SOUTH, THROAT, CLIMB], gone: BRACES, unpainted: [TOP, SOUTH, { min: { x: -1, y: 210, z: 82 }, max: { x: 33, y: 225.9, z: 104 } }],
   // (CLIMB is the stair's topmost flight: it ends in the Night Market's floor, and there the market's own `covers` begin)
   walk: [{ min: { x: -50, y: 209, z: -10 }, max: { x: 40, y: 226, z: 54 } }, { min: { x: 2, y: 209, z: 50 }, max: { x: 12, y: 218, z: 84 } }, { min: { x: 1, y: 209, z: 82 }, max: { x: 20.4, y: 226, z: 94.5 } }],
   // the head of the stair on the Night Market's floor, and the deck in the west, which nobody has dressed yet: no district has that name, so it stays shut
   ways: [{ at: { x: 13.6, y: 226, z: 90.6 }, facing: -90 * RAD, wide: 2.4, high: 3, to: 'night-market' }, { at: { x: -49.4, y: 211, z: -0.7 }, facing: -90 * RAD, wide: 8, high: 3.4, to: 'west-slope' }],
   spots: {
     /** where he gets up after he was beaten: on the deck, well away from the toll men, and he looks to the ring */ rise: { at: { x: 6.4, y: 211.05, z: 67.6 }, facing: Math.PI },
-    street: mark(3, 37, -90), 'stair-head': { at: { x: 13, y: 226.05, z: 90.6 }, facing: 90 * RAD }, hall: { at: { x: 6, y: 211.05, z: 88 }, facing: 0 }, bridge: { at: { x: 6.9, y: 211.05, z: 74 }, facing: Math.PI }, 'west-end': mark(-97, 37, 90), crooked: { at: toCity(-2, 0.05, 16), facing: Math.PI }, terrace: mark(-31, 33.2, 180, 2.2, 5.45),
+    /** where he comes in by the map, the post beside him towards the edge */ stop: mark(-1, 37, -90), street: mark(3, 37, -90), 'stair-head': { at: { x: 13, y: 226.05, z: 90.6 }, facing: 90 * RAD }, hall: { at: { x: 6, y: 211.05, z: 88 }, facing: 0 }, bridge: { at: { x: 6.9, y: 211.05, z: 74 }, facing: Math.PI }, 'west-end': mark(-97, 37, 90), crooked: { at: toCity(-2, 0.05, 16), facing: Math.PI }, terrace: mark(-31, 33.2, 180, 2.2, 5.45),
     // the noodle shop's counter; its edge is .13 m before the front
     noodles: mark(-5.8, 37.65, 0, 0.45), 'noodles-keeper': mark(-5.8, 39.45, 180, 0.45),
     // for the winch house's story, and for a contract under the shrine; 2 m free round each
