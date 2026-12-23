@@ -68,6 +68,12 @@ describe('the edges of the Drowned Market', () => {
     for (const v of [-7, -5, 5, 7]) for (const side of [90, -90]) for (const how of HOWS) { const t = tries({ x: cx + v * Math.sin(a), y: BRIDGE.y + 0.1, z: cz + v * Math.cos(a) }, BRIDGE.deg + side, how, 2); if (t.fell > 6) fell.push(`${v} m, ${side}, ${how}: ${t.at}`); }
     expect(fell).toEqual([]);
   }, 240_000);
+  // (from r 27.4 on the blocks under the walls carry him, which drum.json leaves out)
+  it('lie over a floor without a hole, a finger under the rock he walks on', () => {
+    const none: string[] = [];
+    for (let a = 0; a < 360; a += 3) for (let r = 1; r < 28; r += 0.75) { const [x, z] = round(a, r), f = place.phys.cast(x, 0.5, z, 0, -1, 0, 3); if (!f || 0.5 - f.t < -0.25) none.push(`${a} deg, r ${r}`); }
+    expect(none).toEqual([]);
+  });
   it('let him walk down both stairs without a stop', () => {
     for (const h of HEADS.down) {
       const [x, z] = round(h, 26), hero = new Climber(place, { x, y: RING.y + 0.1, z }, 0), pad = new CodePad(), look = { yaw: 0, pitch: 0 }; let k = 0, still = 0; const way = [round(h, 23), ...Array.from({ length: 21 }, (_, i) => round(h + 3 + (i * 187) / 20, 22.6))];
