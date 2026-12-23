@@ -20,10 +20,12 @@ const LEVELS = [2, 4] as const, NEAR = 35, ASKS = 3.6, WAITS = 10, LETS = 5.5;
 /** m he walks away once he goes, if his place has no way out for him (the mark `conductor-out`); s until he is taken off the street even if somebody still watches him; nobody comes to his post nearer than this (m) before the hero's eyes */
 /** the train is heard when it is still so many seconds off, from so far away (m) */
 const HEARD = [[24, 90], [13, 48], [5, 16]] as const;
+/** a post by the edge of a yard will do for him: so much floor round it (m) */
+const FLOOR = 2;
 const OFF = 9, GOES = 14, AWAY = 14, ROUND = { id: ID, from: 0, to: 24, at: [ID] } as const;
 
 class Post {
-  private foe: Foe | null = null; private mind: Conductor | null = null; private parts: Parts | undefined; private asked = false; private over = false; private late = 0; private came = false; private level = 0;
+  private foe: Foe | null = null; private mind: Conductor | null = null; private parts: Parts | undefined; private asked = false; private over = false; private late = 0; /** so many times there was no floor for him */ private none = 0; private came = false; private level = 0;
   /** `stands`: at his post. `asks`: so long is still left to pay (s). `fights`; `goes`: he is on his way out, and so long until nobody draws him */
   private how: 'none' | 'stands' | 'asks' | 'fights' | 'goes' = 'none'; private left = 0; private shown = ''; /** he has let him go without a ticket */ private off = false; /** so many times the train has been heard */ private heard = 0;
   constructor(private readonly o: Zone, private readonly mark: Mark) {
@@ -36,7 +38,7 @@ class Post {
   private is(how: typeof this.how, left = 0): void { this.how = how; this.left = left; this.shown = ''; }
   private stands(): void {
     const { o, mark: { at, facing } } = this, { fight, game } = o; this.late = 0.5; if (o.visit.city.rare(ROUND) === null || (o.near(at, AWAY) && fight.seesAt(at))) return;
-    const nav = floorRound(fight.phys, at); if (!nav) return; this.level = Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level));
+    const nav = floorRound(fight.phys, at, 8, FLOOR); if (!nav) { if (++this.none === 20) console.warn('the Conductor does not come: no floor round his mark', at); return; } this.level = Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level));
     const foe = this.foe = fight.spawn('cleaver_boy', this.level, { ...at }, { variant: ID, facing, nav }); this.mind = foe.mind as Conductor; foe.hold(1e9);
     const body = new FoeBody(foe, 'npc', { ...BODY, holds: true }, this.parts); game.wears(foe, { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); } }); game.light.edge?.on(body.body.group); this.is('stands');
   }

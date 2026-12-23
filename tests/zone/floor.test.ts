@@ -15,3 +15,7 @@ it('whoever gets up on the very spot somebody is about to stand on goes to the w
   expect(puts(10)).toEqual([true, 1]); expect(puts(11.5)).toEqual([true, 1]); expect(puts(13)).toEqual([false, 0]); expect(puts(10, 258)).toEqual([false, 0]);
   const went: unknown[] = []; expect(makesRoom({ hero: { pos: at }, put: (m) => went.push(m) }, at, undefined)).toBe(false); expect(went).toEqual([]);
 });
+it('lets somebody stand by an edge if he says how little floor will do for him', async () => {
+  const phys = await Physics.create(), at = { x: 100, y: 250, z: -40 }; phys.addStatic([{ x: 100, y: 249.5, z: -42.5, hx: 6, hy: 0.5, hz: 5 }]); phys.refreshQueries();
+  expect(floorRound(phys, at)).toBeNull(); expect(floorRound(phys, at, 8, 2)).not.toBeNull(); expect(floorRound(phys, { ...at, z: -38 }, 8, 2)).toBeNull();
+});
