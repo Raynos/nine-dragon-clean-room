@@ -10,6 +10,7 @@ import type { Foe } from '../../../foes/foe';
 import { OWN, send } from '../../../foes/kinds';
 import type { OwnKind } from '../../../foes/mind';
 import { GridNav } from '../../../foes/nav';
+import { hairOf } from '../../../hero/cuts';
 import type { Outfit, RGB } from '../../../hero/garments';
 import { plate } from '../../../look/doors/doors';
 import type { Paint, Shape } from '../../../look/parts/shape';
@@ -28,6 +29,8 @@ const DOOR: Vec = { x: -18.4, y: 250.05, z: 125.7 }, BEFORE: Vec = { x: -17.5, y
 /** the landing: half its width, its two ends and its height; the door; the stair down; the room behind the door */
 const W = 3.8, N = -3.1, S = 6.2, H = 2.9, GAP = 0.75, HEAD = 2.2, FLIGHT = 1.3, STEPS = 8, RISE = 0.175, TREAD = 0.28, FOOT = S + STEPS * TREAD, LOW = -STEPS * RISE, END = FOOT + 1.5, ROOM = { x: 3, z: -7.4, h: 2.7 };
 /** where he comes up, and where he turns to go down */ const TOP = at(0, 5), DOWN = at(0, S + 0.2);
+/** where the landing's lamps hang (z) */ const LAMPS = [0.6, 4.6] as const;
+const spot = (x: number, z: number, y: number): readonly [number, number, number] => [O.x + x, O.y + y, O.z + z];
 const holds = (q: Vec): boolean => Math.abs(q.x - O.x) < W + 0.6 && q.z > O.z + ROOM.z - 0.5 && q.z < O.z + END + 0.5 && q.y > O.y + LOW - 0.8 && q.y < O.y + H + 1;
 
 // ---------------------------------------------------------------- who
@@ -43,7 +46,7 @@ const GUESTS: Readonly<Record<string, Role>> = {
 const SQUAD: Readonly<Record<string, Role>> = { 'squad-1': { ...CREW[1], seed: 8937 }, 'squad-2': { ...CREW[4], seed: 8958 }, 'squad-3': { ...CREW[3], seed: 8979 } };
 const GROOM: Role['params'] = { sex: 0, age: 23, height: 1.74, build: -0.15, muscle: 0.4, skin: 0.36, face: { jawWidth: 0.1, chin: 0.2, brow: 0, eyeSize: 0.2, fat: -0.1 } };
 const ROLES: Readonly<Record<string, Role>> = {
-  'brides-mother': { seed: 8701, params: { sex: 1, age: 56, height: 1.57, build: 0.35, muscle: 0, skin: 0.4, headScale: 1.04, face: { fat: 0.5, jawWidth: -0.2, brow: -0.5, eyeSize: 0.2, lips: 0.3, cheek: 0.2 } }, outfit: wears([0.16, 0.03, 0.045], 0.62, 1.7, { col: [0.05, 0.047, 0.045], style: 'bun' }, { coat: { ...red(0.62, 1.7), col: [0.16, 0.03, 0.045] } }) },
+  'brides-mother': { seed: 8701, params: { sex: 1, age: 56, height: 1.57, build: 0.35, muscle: 0, skin: 0.4, headScale: 1.04, face: { fat: 0.5, jawWidth: -0.2, brow: -0.5, eyeSize: 0.2, lips: 0.3, cheek: 0.2 } }, outfit: wears([0.16, 0.03, 0.045], 0.62, 1.7, hairOf('perm', 0.62), { coat: { ...red(0.62, 1.7), col: [0.16, 0.03, 0.045] } }) },
   // (his guard's trousers, and his sergeant's shirt)
   groom: { seed: 8722, params: GROOM, outfit: wears([0.42, 0.4, 0.36], 0.25, 1.9, { col: HAIR, style: 'short', cut: 'parted' }, { trousers: CREW[0].outfit.trousers, scarf: { col: RED, tail: 0.25 } }) },
   // (a week later, where he was kept out of it: a cook's apron over the same shirt)
@@ -81,8 +84,8 @@ function house(s: Shape): void {
   // the frame of the last door; and four homes that are empty already, their doors shut and a number on each
   for (const e of [-1, 1]) s.box([e * GAP - 0.09, 0, N - 0.02], [e * GAP + 0.09, HEAD + 0.09, N + 0.03], WOOD, { bevel: 0.008 }); s.box([-GAP - 0.09, HEAD, N - 0.02], [GAP + 0.09, HEAD + 0.12, N + 0.03], WOOD, { bevel: 0.008 });
   for (const [i, [x, z]] of ([[-W, -0.6], [-W, 3.4], [W, -0.6], [W, 3.4]] as const).entries()) s.at([x, 0, z], x < 0 ? 90 : -90, () => { s.box([-0.52, 0, 0], [0.52, 2.12, 0.05], WOOD, { bevel: 0.01 }); s.box([-0.44, 0.02, 0.04], [0.44, 2.04, 0.075], p('metal-green', [0.7, 0.85, 0.72], { grime: 0.8 }), { bevel: 0.006 }); for (let k = 0; k < 5; k++) s.box([-0.4 + k * 0.19, 0.1, 0.075], [-0.375 + k * 0.19, 1.96, 0.095], p('metal-flaking', [0.5, 0.45, 0.4], { grime: 0.8 })); plate(s, 701 + i, 0, 1.72, 0.1, GILT, plain([0.03, 0.02, 0.02])); ball(s, [0.36, 1.02, 0.1], 0.03, BRASS); });
-  // the lamp on its wire, and the pipes in the corner
-  s.tube([[0, H, 1.4], [0, 2.52, 1.4]], 0.007, LINE, 5); turned(s, [0, 2.36, 1.4], [[0.21, 0], [0.09, 0.12], [0.03, 0.17]], p('metal-green', [0.8, 0.95, 0.85]), 18); turned(s, [0, 2.31, 1.4], [[0, 0], [0.035, 0.015], [0.045, 0.05], [0.025, 0.09]], plain([1, 0.82, 0.5], { glow: 1 }), 12);
+  // the two lamps on their wires, and the pipes in the corner
+  for (const z of LAMPS) { s.tube([[0, H, z], [0, 2.52, z]], 0.007, LINE, 5); turned(s, [0, 2.36, z], [[0.21, 0], [0.09, 0.12], [0.03, 0.17]], p('metal-green', [0.8, 0.95, 0.85]), 18); turned(s, [0, 2.31, z], [[0, 0], [0.035, 0.015], [0.045, 0.05], [0.025, 0.09]], plain([1, 0.82, 0.5], { glow: 1 }), 12); }
   for (const x of [-W + 0.08, -W + 0.19]) s.tube([[x, 0, S - 0.1], [x, H, S - 0.1]], 0.035, p('metal-flaking', [0.45, 0.4, 0.36], { grime: 0.8 }), 8);
   // the room: a red cloth with the word on it, the table under it with candles and oranges
   cloth(s, (u, v) => [-1.5 + u * 3, 2.45 - v * 1.6, ROOM.z + 0.05 + Math.sin(u * 40) * 0.012 * v], 40, 6, dyed(RED), { wide: 3, tall: 1.6 }); s.at([0, 1.72, ROOM.z + 0.085], 0, () => joy(s, 0.82, GILT));
@@ -244,7 +247,9 @@ export const story: Story = {
   async begin(t) {
     const { props } = t, { extras } = t.o.game, shell = props.add(house, O), it = { leaf: props.add(leaf, at(-GAP + 0.01, N)), shoes: props.add(shoes, O), ribbon: props.add(ribbon, O), blood: props.add(blood, O), seat: props.add((s) => chair(s), O), chair: props.add((s) => chair(s), WEEK), dish: props.add(dish, WEEK), plates: props.add(plates, WEEK), week: false, helmet: props.add(helmet, O), bare: null, throws: null, ajar: 0, wants: 0, now: 'before', bows: 0, nav: null, leads: [], led: null, told: false } as unknown as Things; things.set(t, it);
     // (while the door is open its candles count for more than the lamp)
-    it.room = new Inside(t, { solids, shows: [shell], holds, turned: () => dress(t), lamp: () => ({ at: at(0, 1.4 - 5.2 * it.ajar, 2.2 + 0.1 * it.ajar), power: 38 + 6 * it.ajar, reach: 11 }) });
+    it.room = new Inside(t, { solids, shows: [shell], holds, turned: () => dress(t), lamp: () => ({ at: at(0, 1.4 - 5.2 * it.ajar, 2.2 + 0.1 * it.ajar), power: 7, reach: 11 }),
+      // (nothing stops a lamp in here: the candles behind the door count as far as it stands open)
+      burns: () => [...LAMPS.map((z) => ({ at: spot(0, z, 2.25), colour: [1, 0.8, 0.52] as const, power: 34 })), { at: spot(0, ROOM.z + 1.5, 1.9), colour: [1, 0.62, 0.36] as const, power: 26 * it.ajar }] });
     it.side = await Side.make(t, { game: `${ID}/door`, at: O, near: 6, keeps: true, sends: (f, as) => sends(t, f, as), answers: (option, foes) => answers(t, option, foes) });
     if (!t.o.visit.quests.done(ID)) for (const role of [{ ...SERGEANT, seed: 8806 }, ROLES.sergeant]) { const b = new FoeBody({ kind: LEADS, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); await props.makes(b.body.group); it.leads.push(b); }
     if (!t.o.visit.quests.done(ID)) { const b = new FoeBody({ kind: OWN.baton, id: 1, struck: null } as unknown as Foe, 'npc', BARE, await partsOf(BARE)); await props.makes(b.body.group); it.bare = b; }
