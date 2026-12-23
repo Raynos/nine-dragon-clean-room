@@ -38,10 +38,14 @@ export const FENCE: readonly Rim[] = [...fence(NORTH, 1), ...fence(SOUTH, -1)];
 export const BOARDS = { x0: -189.75, x1: -181.6, z: -166.05, high: 3.8 } as const;
 
 /** the public stair's storey */ const STOREY = 50 / 9;
-/** railings at the open southern end of its three upper streets, and round the uppermost one's northern end */
-export const ENDS: readonly Rim[] = [...[3, 6, 9].map((i): Rim => [-213.4, -176.75, -208.2, -176.6, SHELF + i * STOREY, SHELF + i * STOREY, 0]), [-213.6, -188.5, -208.95, -188.75, SHELF + 50, SHELF + 50, 180], [-224.1, -187.3, -213.6, -187.05, SHELF + 50, SHELF + 50, 180]];
+/** railings at both open ends of its three upper streets, and round the uppermost one's northern end */
+export const ENDS: readonly Rim[] = [...[3, 6, 9].map((i): Rim => [-213.4, -176.75, -208.2, -176.6, SHELF + i * STOREY, SHELF + i * STOREY, 0]), ...[3, 6, 9].map((i): Rim => [-213.6, -188.5, -208.95, -188.75, SHELF + i * STOREY, SHELF + i * STOREY, 180]), [-224.1, -187.3, -213.6, -187.05, SHELF + 50, SHELF + 50, 180]];
 /** where its own rail is too low for a leap: along the landings over the gorge between the streets, at two streets' northern end, beside the last flight, over which no other one lies, and at the street's end, whose rail is ../engine-row-last's */
-const OVER: readonly Solid[] = [edge([-182.2, SHELF + .1, -161.45, 2.6, 6, 90]), edge([-185.3, SHELF + .1, -158.95, 3.2, 6, 0]), edge([-180.7, SHELF + .1, -158, 2.4, 6, 90]), /* (and on the ledge outside the row's rail, north of the stair) */ edge([-221.4, SHELF + 50.2, -166, 7, 6, 90]), ...[1, 2, 4, 5, 7, 8].map((i) => edge([-211.42, SHELF + i * STOREY + 1.1, -180.2, 3.7, 3.6, 90])), ...[3, 6].map((i) => edge([-214.3, SHELF + i * STOREY + 1.1, -187.35, 1.4, 4, 180])), ...[0, 1, 2].map((i) => edge([-217.9 + i * 1.75, 448 + i * .9, -177.4, .95, 4, 0]))];
+const OVER: readonly Solid[] = [edge([-182.2, SHELF + .1, -161.45, 2.6, 6, 90]), edge([-185.3, SHELF + .1, -158.95, 3.2, 6, 0]), edge([-180.7, SHELF + .1, -158, 2.4, 6, 90]), /* (and on the ledge outside the row's rail, north of the stair) */ edge([-221.4, SHELF + 50.2, -166, 7, 6, 90]), ...[1, 2, 4, 5, 7, 8].map((i) => edge([-211.42, SHELF + i * STOREY + 1.1, -180.2, 3.7, 3.6, 90])), ...[3, 6].map((i) => edge([-214.3, SHELF + i * STOREY + 1.1, -187.35, 1.4, 4, 180])), ...[0, 1, 2].map((i) => edge([-217.9 + i * 1.75, 448 + i * .9, -177.4, .95, 4, 0])),
+  // (over the topmost street no storey stands, and he runs up its walls and leaps from there: along the wall in the south, at the corner in the north, and beside the row's rail)
+  edge([-217.4, SHELF + 48.5, -176.85, 4.2, 14, 0]), edge([-218.9, SHELF + 51, -187.3, 5.4, 11, 180]), edge([-213.65, SHELF + 50.2, -187.85, .8, 12, 270]), edge([-211.2, SHELF + 51, -188.7, 2.7, 11, 180]), edge([-224.4, SHELF + 50.2, -193.1, 6, 12, 90]),
+  // (and at the northern end of the landings between the streets)
+  ...[1, 2, 4, 5, 7, 8].map((i) => edge([-212.5, SHELF + i * STOREY + 1.1, -183.85, 1.2, 3.6, 180]))];
 
 const HIGH = 1.05, HOLDS = 4.4;
 /** a rail as it stops him, and over it the unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`). A sloping one goes in six pieces */
