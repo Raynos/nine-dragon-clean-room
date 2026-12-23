@@ -5,6 +5,7 @@ import { grown, shapes, solidsOf } from '../../src/districts/cloud-gardens/shape
 import { GARDEN, TEA, Y, within } from '../../src/districts/cloud-gardens/where';
 import { people } from '../../src/districts/cloud-gardens/people';
 import { zone } from '../../src/districts/cloud-gardens/zone';
+import { hum, water } from '../../src/districts/cloud-gardens/sound';
 import { Shape } from '../../src/look/parts/shape';
 
 const hits = (x: number, z: number, r: number): number => solidsOf().findIndex((b) => b.y + b.hy > Y + .2 && b.y - b.hy < Y + 1.8 && Math.abs(x - b.x) < b.hx + r && Math.abs(z - b.z) < b.hz + r);
@@ -23,4 +24,9 @@ test('people and fighters stand clear of stone, hedges and trees, and those who 
   for (const { id, at } of people.stands) { expect(hits(at.x, at.z, .22), id).toBe(-1); expect(within(TEA, at.x, at.z, .3), id).toBe(false); }
   for (const c of zone.camps) for (const b of c.bands) for (const f of b) expect(hits(f.at.x, f.at.z, .4), `${c.id} ${f.at.x.toFixed(1)}, ${f.at.z.toFixed(1)}`).toBe(-1);
   for (const { id, along } of people.rounds) for (let i = 0; i + 1 < along.length; i++) for (let t = 0; t <= 1; t += .05) { const x = along[i]!.x + (along[i + 1]!.x - along[i]!.x) * t, z = along[i]!.z + (along[i + 1]!.z - along[i]!.z) * t; expect(hits(x, z, .3), `${id} at ${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(-1); }
+});
+test('the hum of the city is gone on the grass and there on the bridge, and the water is loudest at its spout', () => {
+  const at = (x: number, z: number) => ({ x, y: 412.03, z });
+  expect(hum(at(217, -133))).toBe(0); expect(hum(at(218, -119))).toBe(0); expect(hum(at(200, -123.77))).toBe(1); expect(hum(at(217, -123.77))).toBeGreaterThan(.2); expect(hum(at(217, -123.77))).toBeLessThan(.8);
+  expect(water(at(224.6, -125.2))).toBeGreaterThan(water(at(210, -125.2))); expect(water(at(210, -125.2))).toBeGreaterThan(water(at(210, -140)));
 });
