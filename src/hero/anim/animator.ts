@@ -1025,8 +1025,8 @@ export class Animator {
   /** the left hand at the small of the back: it goes with the hips, and nothing else moves it */
   private bind(p: Pose): void {
     const h = p.handL, s = this.s; _turn.setFromEuler(_eul.set(p.hipsRot.x, p.hipsRot.y, p.hipsRot.z, 'YXZ'));
-    h.pos.set(0.02 * s, 0.1 * s, -0.17 * s).applyQuaternion(_turn).add(p.hips).add(this.rig.restPos[this.rig.id.hips]);
-    h.pole.set(0.75, -0.1, -0.65).applyQuaternion(_turn); h.rotW = 0; h.curl = 0.6; h.thumb = 0.6; h.spread = 0; h.pinch = 0;
+    h.pos.set(0.03 * s, 0.09 * s, -0.145 * s).applyQuaternion(_turn).add(p.hips).add(this.rig.restPos[this.rig.id.hips]);
+    h.pole.set(0.8, -0.35, -0.5).applyQuaternion(_turn); h.rotW = 0; h.curl = 0.95; h.thumb = 0.85; h.spread = 0; h.pinch = 0;
   }
   /** he has gone on past what this leg reaches: the foot comes off the floor and after him */
   private letGo(f: Foot, sd: Side): void { f.flew = false; f.planted = false; f.drawn = true; f.catch = this.drawn(f, sd) ? 0 : BLEND.catch; f.u = 0; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.fslope = f.slope; }
@@ -1768,9 +1768,10 @@ export class Animator {
   private look(dt: number, st: HeroState, sinF: number, cosF: number, vf: number, vs: number, moving: boolean) {
     let yaw = 0, pitch = 0;
     if (st.lookAt) {
-      const headY = this.street ? this.S.wp[this.rig.id.head].y + this.rig.localPos[this.rig.id.eyeL].y : 1.62 * this.s;
+      const faces = this.blow ? !!this.blow.clip.faces : this.wRests > 0.5 && !!this.restsAs?.faces, own = this.S.wp[this.rig.id.head];
+      const headY = this.street || faces ? this.S.wp[this.rig.id.head].y + this.rig.localPos[this.rig.id.eyeL].y : 1.62 * this.s;
       const dx = st.lookAt.x - st.pos.x, dz = st.lookAt.z - st.pos.z, dy = st.lookAt.y - (st.pos.y + headY);
-      const px = dx * cosF - dz * sinF, pz = dx * sinF + dz * cosF;
+      const px = dx * cosF - dz * sinF - (faces ? own.x : 0), pz = dx * sinF + dz * cosF - (faces ? own.z : 0);
       yaw = Math.atan2(px, pz); pitch = -Math.atan2(dy, Math.hypot(px, pz));
       if (Math.abs(yaw) > 2.2) yaw = 0;
     } else if (moving) {
