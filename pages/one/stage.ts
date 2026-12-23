@@ -70,8 +70,9 @@ export class Screen {
     // three.js makes them a slice at a time if it is asked beforehand, and all in one picture if not (Zhen's first in C2: 1.4 s). It works for the
     // target that is set when it is called, and between two slices it sets that one again: the page's pictures would then go into the pass and not on
     // to the screen, and all is black. So after every slice the page's own target is put back
+    /* (the place is gone, and its picture with it: nothing is made for that any more) */ let ended = false;
     const made = (o: THREE.Object3D, whole: boolean): Promise<void> => (screen.making = screen.making.then(async () => {
-        const r = screen.renderer as unknown as THREE.WebGPURenderer & { _finishPreCompile?(): void }, slice = r._finishPreCompile, pass = light.dark.scenePass as unknown as { renderTarget: THREE.RenderTarget; options: { samples?: number }; setSize(w: number, h: number): void; getMRT(): unknown }; /* (what it needs is that this place has been drawn once: then the pass has its target. Not that the light is `ready`: its grids are written again and again, and for the first seconds of every place nothing was made beforehand at all) */ if (!slice || (!drawn && !whole)) return;
+        const r = screen.renderer as unknown as THREE.WebGPURenderer & { _finishPreCompile?(): void }, slice = r._finishPreCompile, pass = light.dark.scenePass as unknown as { renderTarget: THREE.RenderTarget; options: { samples?: number }; setSize(w: number, h: number): void; getMRT(): unknown }; /* (what it needs is that this place has been drawn once: then the pass has its target. Not that the light is `ready`: its grids are written again and again, and for the first seconds of every place nothing was made beforehand at all) */ if (!slice || ended || (!drawn && !whole)) return;
         /* (never drawn: the pass gets the target its first drawing would give it, as three's own PassNode.setup and updateBefore do) */ if (!drawn) { const rt = pass.renderTarget, size = r.getDrawingBufferSize(new THREE.Vector2()); rt.samples = pass.options.samples ?? r.samples; rt.texture.type = r.getOutputBufferType(); pass.setSize(size.x, size.y); }
         const target = r.getRenderTarget(), mrt = r.getMRT(), was = new Map<THREE.Object3D, [boolean, boolean]>(), back = (): void => { r.setRenderTarget(target); r.setMRT(mrt as never); };
         o.traverse((x) => { was.set(x, [x.visible, x.frustumCulled]); if (!whole) x.visible = true; x.frustumCulled = false; const g = (x as THREE.Mesh).geometry; if (g && !g.boundingSphere) g.computeBoundingSphere(); });
@@ -98,7 +99,7 @@ export class Screen {
         shed(last); last = [...stood].map((r) => r.deref()).filter((x): x is THREE.Object3D => !!x && !base.has(x) && !stay.has(x)); stood.clear(); for (const x of stay) stood.add(new WeakRef(x));
         for (const [o, s] of stands) { o.visible = s.seen; o.position.copy(s.at); o.quaternion.copy(s.turn); o.scale.copy(s.size); } flash.intensity = 0; light.film = false; light.indoors = 0; /* (not light.reset(): that paints the hour again, by the weather of that moment) */ light.air.power.turn('all', true, 0); light.dark.rests();
       },
-      stop() { shed(last); last = []; letsGo(renderer, scene); light.dispose(); for (const x of [scene, ...[...stood].map((r) => r.deref())]) x?.traverse((o) => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; g?.dispose(); }); stood.clear(); for (const x of own) x.dispose(); scene.clear(); },
+      stop() { ended = true; shed(last); last = []; letsGo(renderer, scene); light.dispose(); for (const x of [scene, ...[...stood].map((r) => r.deref())]) x?.traverse((o) => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; g?.dispose(); }); stood.clear(); for (const x of own) x.dispose(); scene.clear(); },
     };
     return view;
   }

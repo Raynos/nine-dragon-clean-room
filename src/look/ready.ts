@@ -16,16 +16,18 @@
 import type * as THREE from 'three/webgpu';
 import { works } from '../core/works';
 import { Later, type Drawing, type Item } from './later';
+import { OnceMore, type Wants } from './once-more';
 
 type Promises = Promise<unknown>[];
 /** three counts who needs it, and throws a finished shader away with the last one. One more is counted here: what the graphics chip has made once stays for as long as the page, and the next place finds it */
 interface Used { usedTimes: number }
 /** what three asks before it draws a thing */
 interface Pipelines { isReady(item: Item): boolean }
-interface Backend { isWebGPUBackend?: boolean; createRenderPipeline(item: unknown, promises: Promises | null): void }
+interface Backend { isWebGPUBackend?: boolean; get(pipeline: object): { pipeline?: unknown; error?: boolean }; createRenderPipeline(item: unknown, promises: Promises | null): void }
 export interface Ready {
   /** shaders asked for, and those of them that are there */ readonly asked: number; readonly here: number;
   /** whose shaders they are, in the order they were asked for. What comes in here during play was missing from a picture: show it once before */ readonly names: readonly string[];
+  /** whose shaders the chip has refused, each time it did (once-more.ts); and how many of them are missing now. Both are for whoever checks a page */ readonly failed: readonly string[]; readonly missing: number;
   /** ends when nothing is on its way and two pictures in a row have asked for nothing. `pictures`: how many were drawn so far */
   all(pictures: () => number): Promise<void>;
   /** what comes only after the cover has lifted (later.ts); null: WebGL2, there all is written at once */ readonly later: Later | null;
@@ -62,18 +64,20 @@ export function inBackground(renderer: THREE.WebGPURenderer): Ready {
     if (!whole.has(person)) { /* (his other parts are asked for in the same picture, after this one: a picture is drawn in one go, so what is put off comes after the last of them) */ if (!met.has(person)) { const t = performance.now(); void Promise.resolve().then(() => met.set(person, t)); return true; } if (misses(person)) { if (performance.now() - Math.max(met.get(person)!, moved) < STUCK) return true; console.warn(`drawn as he is, for part of him never came: ${person.name || 'somebody'} (${[...coming.keys()].filter((x) => { for (let at: THREE.Object3D | null = x; at; at = at.parent) if (at === person) return true; return false; }).map((x) => x.name || x.type).join(', ')})`); } whole.add(person); }
     whose.set(o, null); return false;
   };
+  const more = new OnceMore((p) => backend.get(p), (item) => backend.createRenderPipeline(item, null));
   const { _pipelines: lines } = renderer as unknown as { _pipelines?: Pipelines }; const late = (o: THREE.Object3D, yes: boolean): void => { const n = (coming.get(o) ?? 0) + (yes ? 1 : -1); if (n > 0) coming.set(o, n); else coming.delete(o); };
   const later = LATER && backend.isWebGPUBackend && lines && '_nodes' in renderer ? new Later(renderer as unknown as Drawing, late, undefined, (o) => !!personOf(o)) : null;
-  if (backend.isWebGPUBackend && lines) { const is = lines.isReady; lines.isReady = function (item) { return !later?.leaves(item) && !waits(item.object) && is.call(this, item); }; }
+  if (backend.isWebGPUBackend && lines) { const is = lines.isReady; lines.isReady = function (item) { more.drawn(item as unknown as Wants); return !later?.leaves(item) && !waits(item.object) && is.call(this, item); }; }
   if (backend.isWebGPUBackend) backend.createRenderPipeline = function (item, promises) {
     const mine: Promises = promises ?? []; const from = mine.length;
     was.call(this, item, mine); asked++; works(); const { pipeline: p } = item as { pipeline?: Used & { vertexProgram?: Used; fragmentProgram?: Used } }; for (const x of [p, p?.vertexProgram, p?.fragmentProgram]) if (x) x.usedTimes++;
-    const { material, object } = item as { material?: { name?: string; type?: string }; object?: { name?: string } }; names.push(`${material?.name || material?.type || '?'} on ${object?.name || '?'}`);
+    const { material, object } = item as { material?: { name?: string; type?: string }; object?: { name?: string } }; const name = `${material?.name || material?.type || '?'} on ${object?.name || '?'}`; names.push(name);
     const thing = (item as { object?: THREE.Object3D }).object; if (thing) coming.set(thing, (coming.get(thing) ?? 0) + 1);
-    void Promise.allSettled(mine.slice(from)).then(() => { here++; moved = performance.now(); if (thing) { const n = coming.get(thing)! - 1; if (n) coming.set(thing, n); else coming.delete(thing); } works(); });
+    void Promise.allSettled(mine.slice(from))
+      .then(() => { more.answered(p, name); here++; moved = performance.now(); if (thing) { const n = coming.get(thing)! - 1; if (n) coming.set(thing, n); else coming.delete(thing); } works(); });
   };
   return {
-    get asked() { return asked; }, get here() { return here; }, names, later,
+    get asked() { return asked; }, get here() { return here; }, names, failed: more.failed, get missing() { return more.missing; }, later,
     async stands(person, pictures) { for (let from = pictures(); pictures() < from + 2 || misses(person);) { if (misses(person)) from = pictures(); await new Promise((done) => setTimeout(done, 8)); } },
     async all(pictures) {
       for (let seen = -1, since = 0; ;) {
