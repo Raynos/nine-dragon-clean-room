@@ -15,6 +15,8 @@ const PANES = [-1.27, 1.27] as const, WIDE = 2.3, LOW = .3, HIGH = 1.24, OUT = .
 /** the ten counters that stand in this district: x, z and turn in the hall's metres (the two on its axis went: where.ts, BOARDS) */
 const COUNTERS = (drum.boxes as unknown as (readonly number[])[]).filter((b) => b[3] === 5.4 && b[4] === 1.5 && Math.abs(b[0]!) >= 1).map((b) => ({ x: b[0]!, z: b[2]!, deg: b[6]! }));
 
+/** The long low tanks of eels on top of six counters (furnish.ts, `goods`), by the counter's turn in twelfths: the picture stands before their glass, over the tubes that were eels there */
+const EELS: Readonly<Record<number, { mid: number; wide: number }>> = { 8: { mid: 1.25, wide: 1.68 }, 9: { mid: -1.35, wide: 1.68 }, 11: { mid: -1.35, wide: 1.68 }, 2: { mid: 1.25, wide: 1.68 }, 3: { mid: -1.35, wide: 1.68 }, 5: { mid: -1.35, wide: 1.68 } };
 /** the frames, and the light that comes out of the glass */
 export function tankFrames({ shape }: Set4): void {
   const steel: Paint = { ...P.iron, tint: [.34, .4, .4], wet: .9, grime: .5 };
@@ -30,8 +32,9 @@ export async function tankGlass(): Promise<THREE.Mesh> {
   const picture = await new THREE.TextureLoader().loadAsync(tanksUrl); picture.colorSpace = THREE.SRGBColorSpace; picture.anisotropy = 4;
   const p: number[] = [], t: number[] = [], index: number[] = [];
   COUNTERS.forEach(({ x, z, deg }, i) => {
-    const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), at = (u: number, y: number): readonly [number, number, number] => [x + u * c + (DEEP + OUT) * s, y, z - u * s + (DEEP + OUT) * c];
-    PANES.forEach((mid, k) => { const cell = (i * 3 + k) % 4, u0 = (cell % 2) * .5 + .004, u1 = u0 + .492, v1 = 1 - Math.floor(cell / 2) * .5 - .03, v0 = v1 - .462, n = p.length / 3; for (const [u, y, tu, tv] of [[mid - WIDE / 2, LOW, u0, v0], [mid + WIDE / 2, LOW, u1, v0], [mid + WIDE / 2, HIGH, u1, v1], [mid - WIDE / 2, HIGH, u0, v1]] as const) { p.push(...at(u, y)); t.push(tu, tv); } index.push(n, n + 1, n + 2, n, n + 2, n + 3); });
+    const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), at = (u: number, y: number, d: number): readonly [number, number, number] => [x + u * c + d * s, y, z - u * s + d * c], eels = EELS[Math.round(deg / 30) % 12];
+    const panes = [...PANES.map((mid, k) => ({ mid, wide: WIDE, low: LOW, high: HIGH, d: DEEP + OUT, cell: (i * 3 + k) % 4 })), ...(eels ? [{ ...eels, low: 1.47, high: 1.95, d: 1.29 - DEEP, cell: 3 }] : [])];
+    for (const { mid, wide, low, high, d, cell } of panes) { const u0 = (cell % 2) * .5 + .004, u1 = u0 + .492, v1 = 1 - Math.floor(cell / 2) * .5 - .03, v0 = v1 - .462, n = p.length / 3; for (const [u, y, tu, tv] of [[mid - wide / 2, low, u0, v0], [mid + wide / 2, low, u1, v0], [mid + wide / 2, high, u1, v1], [mid - wide / 2, high, u0, v1]] as const) { p.push(...at(u, y, d)); t.push(tu, tv); } index.push(n, n + 1, n + 2, n, n + 2, n + 3); }
   });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(t, 2)); g.setIndex(index);
   const m = new THREE.MeshBasicNodeMaterial({ fog: false }), at: N = uv(), sway: N = sin(at.y.mul(46).add((time as N).mul(1.1))).add(sin(at.x.mul(31).sub((time as N).mul(.7)))).mul(.0011), seen: N = texture(picture, at.add(vec2(sway, sway.mul(.6)))).rgb;
