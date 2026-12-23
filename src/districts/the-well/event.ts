@@ -215,5 +215,5 @@ export class OneTap implements Staged {
   end(): void { if (this.over) return; this.over = true; for (const f of this.away) f(); for (const id of this.dens) this.o.fight.dens.remove(id); for (const id of ['up-down', 'looks-2']) street.posts.delete(`the-well/${id}`); this.o.marks([]); this.o.tasks([]); this.o.offers([]); this.sound?.stop(); this.ahead.stop(); this.warm.stop(); this.cast.stop(); this.props.stop(); }
 }
 
-export const event: BigEvent = { id: 'one-tap', name: 'One Tap', level: 4, first: 45, again: { won: 2400, lost: Infinity, left: 600 }, /* (until it has been seen and walked) */ shut: true, makes: (o, mends) => OneTap.of(o, mends) };
+export const event: BigEvent = { id: 'one-tap', name: 'One Tap', level: 4, first: 45, again: { won: 2400, lost: Infinity, left: 600 }, makes: (o, mends) => OneTap.of(o, mends) };
 export { CHALK };
