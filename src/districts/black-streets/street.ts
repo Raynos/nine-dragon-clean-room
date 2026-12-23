@@ -64,6 +64,7 @@ export function washing(c: Green, s: Shape): void {
   const g = pole(5, 4.5, 3), h = pole(6, 1, 3), j = pole(6, 5.6, 3), k = pole(7, 3.4, 3); line(c, s, g, h, { seed: 7, near: 1, smooth: 0.8 }); line(c, s, h, j, { seed: 8, near: 1, only: 'whites', smooth: 0.9 }); line(c, s, j, k, { seed: 9, near: 1, smooth: 0.8 });
 }
 
+/** m */ const HOLDS = 12;
 interface Yawed { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
 const yawed = (at: V3, turn: number, [hx, hy, hz]: V3): Yawed => ({ x: at[0], y: at[1], z: at[2], hx, hy, hz, yaw: turn * Math.PI / 180 });
 /** the fronts stand out from the city's piers, the decks and rails are ours: all of it as boxes, for his feet and for the light */
@@ -71,8 +72,8 @@ export function solidsOf(): { ground: Solid[]; light: Yawed[] } {
   const high = CEILING - FLOOR, fronts = FRONTS.map((f) => yawed([f.at[0] - Math.sin(f.turn * Math.PI / 180) * PROUD / 2, FLOOR + high / 2, f.at[2] - Math.cos(f.turn * Math.PI / 180) * PROUD / 2], f.turn, [f.wide / 2, high / 2, PROUD / 2]));
   const boards = DECKS.flatMap((d) => sections(d).map(({ a, b, c, d: e }) => { const o = between(e, c), i = between(a, b), mid = mix(i.mid, o.mid, 0.5), deep = Math.hypot(o.mid[0] - i.mid[0], o.mid[2] - i.mid[2]); return yawed(up(mid, -0.15), between(mix(a, e, 0.5), mix(b, c, 0.5)).turn, [Math.max(i.long, o.long) / 2 + 0.03, 0.15, deep / 2 + 0.05]); }));
   const lines: V3[][] = []; { const none = { tube() {}, box() {} } as unknown as Shape; lines.push(...railings(none)); }
-  // (as high as the street: over the railing it is unseen, and holds whoever jumps at it running. The gates as well)
-  const wall = (a: V3, b: V3): Yawed => { const { mid, long, turn } = between(a, b); return yawed(up(mid, high / 2), turn, [long / 2 + 0.03, high / 2, 0.05]); };
+  // (12 m high, over the railing unseen: it holds whoever jumps at it running, and its top is out of his reach, or he would hang there by nothing. The gates as well)
+  const wall = (a: V3, b: V3): Yawed => { const { mid, long, turn } = between(a, b); return yawed(up(mid, HOLDS / 2), turn, [long / 2 + 0.03, HOLDS / 2, 0.05]); };
   const rails = [...lines.flatMap((l) => l.slice(1).map((b, i) => wall(l[i]!, b))), ...GATES.map(([[n, x, z], [m, u, w]]) => wall(city(n, x, z), city(m, u, w)))];
   const solid = (tone: 'wall' | 'floor') => ({ yaw, ...q }: Yawed): Solid => ({ ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) }, tone });
   return { ground: [...fronts.map(solid('wall')), ...rails.map(solid('wall')), ...boards.map(solid('floor'))], light: [...fronts, ...boards] };
