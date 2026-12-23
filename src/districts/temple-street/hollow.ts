@@ -3,12 +3,12 @@
 import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
-import { BACK, BURIAL, CEILING, COLUMN, FRONT, HOUSES, PIECE, RIB, edge } from './where';
+import { BACK, BURIAL, CEILING, COLUMN, FRONT, HOUSES, PIECE, RIB, URN, edge } from './where';
 import { pipes, rail } from '../../look/parts/parts';
 import { EMBER_LIGHT } from './coils';
 
-const STONE: Paint = { scan: 'concrete-cast', tint: [0.62, 0.58, 0.52], grime: 0.8, wet: 0 }, SOOT: Paint = { scan: 'concrete-dark', tint: [0.62, 0.58, 0.54], grime: 1, wet: 0 }, HIGH: Paint = { scan: 'concrete-boards', tint: [0.3, 0.28, 0.26], grime: 1, wet: 0 }, ROCK: Paint = { scan: 'rock-dark', tint: [0.6, 0.55, 0.5], grime: 0.9, wet: 0 };
-const ASH: Paint = { scan: 'plain', tint: [0.17, 0.175, 0.185], wet: 0 }, BRONZE: Paint = { scan: 'metal-flaking', tint: [0.75, 0.56, 0.3], grime: 0.6, wet: 0.2 }, STICK: Paint = { scan: 'plain', tint: [0.35, 0.03, 0.02], wet: 0 }, TIP: Paint = { scan: 'plain', tint: [1, 0.3, 0.06], glow: 1, wet: 0 };
+const STONE: Paint = { scan: 'concrete-cast', tint: [0.6, 0.62, 0.65], grime: 0.8, wet: 0 }, SOOT: Paint = { scan: 'concrete-dark', tint: [0.52, 0.55, 0.6], grime: 1, wet: 0 }, HIGH: Paint = { scan: 'concrete-boards', tint: [0.25, 0.27, 0.32], grime: 1, wet: 0 }, ROCK: Paint = { scan: 'rock-dark', tint: [0.6, 0.55, 0.5], grime: 0.9, wet: 0 };
+const ASH: Paint = { scan: 'plain', tint: [0.36, 0.38, 0.41], wet: 0 }, BRONZE: Paint = { scan: 'metal-flaking', tint: [0.75, 0.56, 0.3], grime: 0.6, wet: 0.2 }, STICK: Paint = { scan: 'plain', tint: [0.35, 0.03, 0.02], wet: 0 }, TIP: Paint = { scan: 'plain', tint: [1, 0.3, 0.06], glow: 1, wet: 0 };
 
 /** ash that has gathered: a low heap, flat at its rim */
 function heap(s: Shape, x: number, z: number, wide: number, deep: number, high: number, seed: number): void {
@@ -21,24 +21,39 @@ export function sticks(s: Shape, x: number, y: number, z: number, n: number, see
   for (let i = 0; i < n; i++) { const a = hash2(seed, i) * 6.28, k = 0.02 + hash2(seed, i + 30) * 0.06, h = 0.26 + hash2(seed, i + 60) * 0.12, p: V3 = [x + Math.cos(a) * k, y + h, z + Math.sin(a) * k]; s.tube([[x + Math.cos(a) * k * 0.4, y + 0.05, z + Math.sin(a) * k * 0.4], p], 0.0035, STICK, 3); s.tube([p, [p[0], p[1] + 0.018, p[2]]], 0.005, TIP, 4, true); }
 }
 const PAPERS: readonly Paint[] = [[0.22, 0.02, 0.012], [0.3, 0.17, 0.035], [0.26, 0.23, 0.17], [0.2, 0.03, 0.02]].map(([r, g, b]) => ({ scan: 'plain', tint: [r!, g!, b!], wet: 0 }));
-/** One side of a column, 3.2 m wide, front at z = 0: a frame sunk into it, long strips of red paper, old bills, a pipe */
-function panel(s: Shape, seed: number): void {
-  const r = (k: number): number => hash2(seed + 700, k), l = COLUMN.half - 0.3; for (const k of [-1, 1]) s.box([k * l - 0.07, 0.7, 0], [k * l + 0.07, 2.62, 0.05], STONE, { bevel: 0.015, skip: 'z' }); s.box([-l, 2.5, 0], [l, 2.64, 0.05], STONE, { bevel: 0.015, skip: 'z' });
-  for (const k of [-1, 1]) if (r(k + 2) < 0.75) { const x = k * (0.92 + r(k + 4) * 0.1), y = 3.4 + r(k + 6) * 0.3, h = 2.3 + r(k + 8) * 0.8; for (let i = 0; i < 4; i++) { const a = y + (h * i) / 4, b = y + (h * (i + 1)) / 4, d = (i: number): number => 0.012 + (i === 0 ? 0.07 : 0) + 0.012 * (i % 2); s.quad([x - 0.19, a, d(i)], [x + 0.19, a, d(i)], [x + 0.19, b, d(i + 1)], [x - 0.19, b, d(i + 1)], PAPERS[0]!); } }
-  for (let i = 0; i < 8; i++) { const x = (r(i + 20) - 0.5) * 1.9, y = 1.25 + r(i + 30) * 0.9, w = 0.05 + r(i + 40) * 0.045, h = w * 1.7; if (i < 3) s.bill(Math.floor(r(i + 50) * 12), [x, y, 0.012 + i * 0.002], 0.34 + r(i + 60) * 0.2); else s.quad([x - w, y - h, 0.006 + i * 0.002], [x + w, y - h + 0.02, 0.006 + i * 0.002], [x + w, y + h, 0.006 + i * 0.002], [x - w, y + h - 0.02, 0.03], PAPERS[i % 4]!); }
-  if (r(70) < 0.6) s.at([l + 0.12, 0, 0], 0, () => pipes(s, { from: 0.5, to: 21, count: 2, radius: 0.045, paint: P.iron }));
+const DARK: Paint = { scan: 'plain', tint: [0.012, 0.012, 0.014], wet: 0 }, LACQUER: Paint = { ...P.red, tint: [1.2, 0.22, 0.16], wet: 0.3 }, GILT: Paint = { scan: 'plain', tint: [0.8, 0.5, 0.14], metal: 1, wet: 0.5 }, FRUIT: Paint = { scan: 'plain', tint: [0.62, 0.22, 0.02], wet: 0.3 };
+/** fruit */
+function ball(s: Shape, [x, y, z]: V3, r: number, paint: Paint): void { const at = (j: number, k: number): V3 => { const b = (j / 5) * Math.PI, a = (k / 8) * Math.PI * 2; return [x + Math.sin(b) * Math.cos(a) * r, y - Math.cos(b) * r, z + Math.sin(b) * Math.sin(a) * r]; }; for (let j = 0; j < 5; j++) for (let k = 0; k < 8; k++) s.quad(at(j + 1, k), at(j + 1, k + 1), at(j, k + 1), at(j, k), paint); }
+/** A niche on a wall at z = 0, 1.7 m wide: an altar frame with small tablets in two rows, all of them blank, fruit, sticks and a flame. `x`, `y`: its lower middle */
+export function niche(s: Shape, x: number, y: number, seed: number): void {
+  const r = (k: number): number => hash2(seed + 400, k), w = 0.85, h = 1.25; s.at([x, y, 0], 0, () => {
+    s.quad([-w, 0, 0.012], [w, 0, 0.012], [w, h, 0.012], [-w, h, 0.012], DARK); for (const k of [-1, 1]) s.box([k * w - 0.07, -0.06, 0], [k * w + 0.07, h + 0.1, 0.27], LACQUER, { bevel: 0.015, skip: 'z' });
+    s.box([-w - 0.2, h, 0], [w + 0.2, h + 0.13, 0.36], LACQUER, { bevel: 0.02, skip: 'z' }); s.box([-w - 0.21, h + 0.13, 0], [w + 0.21, h + 0.15, 0.37], ASH, { skip: 'yz' }); s.box([-w - 0.12, -0.12, 0], [w + 0.12, 0, 0.42], LACQUER, { bevel: 0.015, skip: 'z' }); s.box([-w + 0.07, 0.42, 0], [w - 0.07, 0.46, 0.17], LACQUER, { skip: 'z' });
+    for (const [row, n, z] of [[0.46, 6, 0.09], [0, 5, 0.14]] as const) for (let i = 0; i < n; i++) if (r(i + row * 90) < 0.88) { const u = ((i + 0.5) / n - 0.5) * (w * 1.8), tall = 0.3 + r(i + 20) * 0.08, body = r(i + 30) < 0.4 ? WOODEN : LACQUER; s.box([u - 0.075, row, z - 0.035], [u + 0.075, row + 0.045, z + 0.035], WOODEN, { bevel: 0.01, skip: 'yz' }); s.box([u - 0.058, row + 0.045, z - 0.014], [u + 0.058, row + tall, z + 0.01], GILT, { bevel: 0.006, skip: 'yz' }); s.box([u - 0.046, row + 0.06, z], [u + 0.046, row + tall - 0.02, z + 0.016], body, { skip: 'yz' }); s.box([u - 0.066, row + tall, z - 0.02], [u + 0.066, row + tall + 0.028, z + 0.02], body, { bevel: 0.01, skip: 'z' }); }
+    s.tube([[0.5, 0, 0.3], [0.5, 0.03, 0.3]], 0.13, STONE, 10, true); for (const [u, v, k] of [[-0.05, 0.03, 0], [0.05, 0.03, 0], [0, -0.055, 0], [0, 0.002, 1]] as const) ball(s, [0.5 + u, 0.068 + k * 0.066, 0.3 + v], 0.044, FRUIT);
+    sticks(s, -0.45, 0, 0.32, 5, seed + 60); for (const u of [-0.05, 0.18]) { s.tube([[u, 0, 0.33], [u, 0.16 + r(u > 0 ? 50 : 51) * 0.1, 0.33]], 0.018, LACQUER, 6, true); const y = 0.17 + r(u > 0 ? 50 : 51) * 0.1; s.tube([[u, y, 0.33], [u, y + 0.05, 0.33]], 0.012, TIP, 5, true); }
+  });
+}
+const WOODEN: Paint = { ...P.wood, tint: [0.42, 0.33, 0.26] };
+/** One side of a column, 3.2 m wide, front at z = 0: a niche, long strips of red paper beside and over it, a pipe */
+function panel(s: Shape, seed: number, holds: boolean): void {
+  const r = (k: number): number => hash2(seed + 700, k), l = COLUMN.half - 0.3; if (holds) niche(s, (r(90) - 0.5) * 0.5, 0.98, seed);
+  for (const k of [-1, 1]) if (r(k + 2) < 0.85) { const x = k * (1.12 + r(k + 4) * 0.08), y = holds ? 1.2 : 1.5, h = 1.35 + r(k + 8) * 0.3; for (let i = 0; i < 4; i++) { const a = y + (h * i) / 4, b = y + (h * (i + 1)) / 4, d = (i: number): number => 0.012 + (i === 0 ? 0.05 : 0) + 0.01 * (i % 2); s.quad([x - 0.12, a, d(i)], [x + 0.12, a, d(i)], [x + 0.12, b, d(i + 1)], [x - 0.12, b, d(i + 1)], PAPERS[0]!); } }
+  if (!holds) for (let i = 0; i < 9; i++) { const x = (r(i + 20) - 0.5) * 1.7, y = 1.3 + r(i + 30) * 0.95, w = 0.05 + r(i + 40) * 0.045, h = w * 1.7; if (i < 4) s.bill(Math.floor(r(i + 50) * 12), [x, y, 0.012 + i * 0.002], 0.34 + r(i + 60) * 0.2); else s.quad([x - w, y - h, 0.006 + i * 0.002], [x + w, y - h + 0.02, 0.006 + i * 0.002], [x + w, y + h, 0.006 + i * 0.002], [x - w, y + h - 0.02, 0.03], PAPERS[i % 4]!); }
+  if (r(70) < 0.4) s.at([l + 0.14, 0, 0], 0, () => pipes(s, { from: 0.5, to: 21, count: 2, radius: 0.045, paint: P.iron }));
 }
 function columns(s: Shape): void {
   for (const [i, [q, z, turn]] of [...FRONT, ...BACK].entries()) s.at([q, 0, z], turn, () => {
     const h = COLUMN.half, front = i < FRONT.length;
-    s.box([-h - 0.02, 0, -h - 0.02], [h + 0.02, 0.5, h + 0.02], STONE, { bevel: 0.05, skip: 'yY' }); s.box([-h, 0.45, -h], [h, 7.2, h], SOOT, { bevel: 0.07, skip: 'yY' }); s.box([-h, 7.2, -h], [h, COLUMN.high, h], HIGH, { bevel: 0.07, skip: 'yY' });
+    s.box([-h - 0.02, 0, -h - 0.02], [h + 0.02, 0.5, h + 0.02], STONE, { bevel: 0.05, skip: 'yY' }); s.box([-h, 0.45, -h], [h, 7.2, h], SOOT, { bevel: 0.025, skip: 'yY' }); s.box([-h, 7.2, -h], [h, COLUMN.high, h], HIGH, { bevel: 0.025, skip: 'yY' });
     for (const y of [2.9, 7.2, 13.4]) s.box([-h - 0.04, y - 0.09, -h - 0.04], [h + 0.04, y + 0.09, h + 0.04], P.iron, { bevel: 0.02 });
     // rungs for whoever hangs the coils
     const side = front ? -1 : 1; for (let y = 3.3; y < 19; y += 0.42) s.tube([[side * h, y, 0.7], [side * (h + 0.16), y, 0.7], [side * (h + 0.16), y, 1.15], [side * h, y, 1.15]], 0.014, P.iron, 5);
-    for (const [k, turn] of [0, 180, front ? 90 : -90].entries()) s.at(k === 2 ? [front ? h : -h, 0, 0] : [0, 0, k ? -h : h], turn, () => panel(s, i * 3 + k));
-    // a small iron shelf with sticks, black above it from the smoke of years
-    const f = side * h; s.box([Math.min(f, f + side * 0.2), 1.02, -0.45], [Math.max(f, f + side * 0.2), 1.05, 0.25], P.iron); for (const k of [-0.3, 0.05]) sticks(s, f + side * 0.1, 1.05, k, 4, i * 3 + (k > 0 ? 1 : 0));
-    s.quad(...((side > 0 ? [[f + 0.008, 1.06, 0.3], [f + 0.008, 1.06, -0.5], [f + 0.008, 2.7, -0.28], [f + 0.008, 2.7, 0.12]] : [[f - 0.008, 1.06, -0.5], [f - 0.008, 1.06, 0.3], [f - 0.008, 2.7, 0.12], [f - 0.008, 2.7, -0.28]]) as [V3, V3, V3, V3]), { scan: 'concrete-dark', tint: [0.13, 0.12, 0.11], grime: 1, wet: 0 });
+    for (const [k, turn] of [0, 180, front ? 90 : -90].entries()) s.at(k === 2 ? [front ? h : -h, 0, 0] : [0, 0, k ? -h : h], turn, () => panel(s, i * 3 + k, k === 2 ? !front : hash2(i, k + 640) < 0.72));
+    // a small iron shelf with sticks, on the way's side
+    const f = side * h; if (front) { s.box([Math.min(f, f + side * 0.2), 1.02, -0.45], [Math.max(f, f + side * 0.2), 1.05, 0.25], P.iron); for (const k of [-0.3, 0.05]) sticks(s, f + side * 0.1, 1.05, k, 4, i * 3 + (k > 0 ? 1 : 0)); }
+    // ash lies on every ledge
+    for (const [y, o] of [[0.5, 0.02], [2.99, 0.04], [7.29, 0.04]] as const) s.box([-h - o, y, -h - o], [h + o, y + 0.018, h + o], ASH, { skip: 'y' });
   });
 }
 function roof(s: Shape): void {
@@ -52,10 +67,11 @@ function roof(s: Shape): void {
 function floor(s: Shape): void {
   for (let z = PIECE[0] - 1.6; z < PIECE[1] + 0.6; z += 0.92) s.quad([-11.4, 0.009, z + 0.92], [edge(z + 0.92), 0.009, z + 0.92], [edge(z), 0.009, z], [-11.4, 0.009, z], { scan: 'plain', tint: [0.035, 0.032, 0.03], wet: 0 });
   for (let i = 0, z = PIECE[0] - 1.6; z < PIECE[1] + 0.6; i++, z += 0.92) for (let q = -11.4 + (i % 2) * 0.62, k = 0; q < Math.min(edge(z), edge(z + 0.92)) - 0.5; k++, q += 1.24) {
-    const v = 0.5 + hash2(i, k + 200) * 0.18, trod = Math.max(0, 1 - Math.abs(q + 2) / 2.4), y = 0.022 + hash2(i, k + 300) * 0.01; s.box([q + 0.012, 0.004, z + 0.012], [Math.min(edge(z) - 0.3, edge(z + 0.92) - 0.3, q + 1.228), y, z + 0.908], { scan: 'paving-granite', tint: [v * 1.02, v * 0.97, v * 0.92], grime: 0.85 - trod * 0.5, wet: trod * 0.18 }, { skip: 'yxXzZ' });
+    const v = 0.5 + hash2(i, k + 200) * 0.18, trod = Math.max(0, 1 - Math.abs(q + 2) / 2.4), y = 0.022 + hash2(i, k + 300) * 0.01; s.box([q + 0.012, 0.004, z + 0.012], [Math.min(edge(z) - 0.3, edge(z + 0.92) - 0.3, q + 1.228), y, z + 0.908], { scan: 'paving-granite', tint: [v * (1.25 - trod * 0.35), v * (1.3 - trod * 0.4), v * (1.36 - trod * 0.42)], grime: 0.5 - trod * 0.3, wet: trod * 0.18 }, { skip: 'yxXzZ' });
   }
   for (const [i, [q, z]] of [...FRONT, ...BACK].entries()) for (let k = 0; k < 3; k++) heap(s, q + (hash2(i, k + 9) - 0.5) * 3.4, z + (k % 2 ? 1.75 : -1.75), 0.75 + hash2(i, k) * 0.5, 0.35, 0.05 + hash2(i, k + 5) * 0.06, i * 5 + k);
-  for (let k = 0; k < 9; k++) heap(s, -10.6 + hash2(k, 3) * 0.5, 10 + k * 1.25, 0.5, 0.7, 0.08, 80 + k);
+  for (let k = 0; k < 40; k++) { const z = PIECE[0] + k * 1.3; if (Math.abs(z - BURIAL.s) > 1.8) heap(s, -10.6 + hash2(k, 3) * 0.5, z, 0.5, 0.8, 0.09, 80 + k); }
+  for (let k = 0; k < 34; k++) { const z = PIECE[0] + k * 1.45; heap(s, edge(z) - 0.95, z, 0.4 + hash2(k, 5) * 0.4, 0.95, 0.06, 180 + k); }
 }
 /** The wall of names, without a single one: stone doors an arm wide, fourteen rows high. Behind the houses it is only rock */
 const DOOR = { wide: 0.78, high: 0.82 } as const;
@@ -69,6 +85,7 @@ function doors(s: Shape): void {
   }
   // the ledge under each fourth row, where the sticks stand and the ladders lean
   for (const row of [0, 4, 8, 12]) s.box([q, 0.27 + row * DOOR.high, PIECE[0] - 0.4], [q + 0.24, 0.35 + row * DOOR.high, PIECE[1]], STONE, { bevel: 0.015 });
+  for (const row of [0, 4, 8, 12]) s.box([q, 0.35 + row * DOOR.high, PIECE[0] - 0.4], [q + 0.23, 0.367 + row * DOOR.high, PIECE[1]], ASH, { skip: 'yx' });
 }
 /** Two leaves of stone under a lintel, as blank as the rest */
 function burial(s: Shape): void {
@@ -78,8 +95,6 @@ function burial(s: Shape): void {
     for (const k of [-1, 1]) sticks(s, k * (w + 0.35), 0.1, 0.62, 7, 700 + k); s.lamp({ at: [0, 1.1, 1.5], colour: EMBER_LIGHT, power: 7, reach: 5, kind: 'lamp' });
   });
 }
-/** The urn for whoever has no wall to put a stick at: bronze, full of ash, between two columns with the gorge behind it */
-export const URN = { q: -0.2, s: 15.5, r: 0.78 } as const;
 function urn(s: Shape): void {
   const rows = [[0, 0.5], [0.08, 0.56], [0.14, 0.4], [0.3, 0.36], [0.42, 0.58], [0.66, 0.76], [0.86, 0.74], [0.96, 0.7], [1.02, 0.78], [1.07, 0.78], [1.07, 0.68], [0.98, 0.64]] as const, n = 24, at = (i: number, k: number): V3 => { const a = (k / n) * Math.PI * 2; return [URN.q + Math.cos(a) * rows[i]![1], rows[i]![0], URN.s + Math.sin(a) * rows[i]![1]]; };
   for (let i = 0; i + 1 < rows.length; i++) for (let k = 0; k < n; k++) s.quad(at(i + 1, k), at(i + 1, k + 1), at(i, k + 1), at(i, k), BRONZE);
@@ -88,11 +103,15 @@ function urn(s: Shape): void {
   s.lamp({ at: [URN.q, 1.6, URN.s], colour: EMBER_LIGHT, power: 4, reach: 5, kind: 'lamp' });
 }
 /** a rail where the floor ends, the gorge under it */
-const RAIL = Array.from({ length: 9 }, (_, i): V3 => { const z = PIECE[0] - 1.4 + (i * (PIECE[1] - PIECE[0] + 1.6)) / 8; return [edge(z) - 0.42, 0.16, z]; });
+const RAIL = Array.from({ length: 16 }, (_, i): V3 => { const z = PIECE[0] - 1.4 + i * 3.2; return [edge(z) - 0.42, 0.16, z]; });
+/** the evening comes in between the columns, blue */
+function evening(s: Shape): void { for (let i = 0; i + 1 < FRONT.length; i++) { const z = (FRONT[i]![1] + FRONT[i + 1]![1]) / 2; s.lamp({ at: [edge(z) - 0.2, 5.2, z], colour: [0.3, 0.5, 1], power: 13, reach: 9, kind: 'lamp' }); } }
 export function hollow(s: Shape): void {
+  evening(s);
   rail(s, RAIL, { high: 0.95, paint: P.iron, every: 1.6 }); s.sweep([[-0.2, -0.5], [0.22, -0.5], [0.22, 0], [-0.2, 0]], RAIL, STONE);
   floor(s); columns(s); roof(s); doors(s); burial(s); urn(s); }
 /** in the hollow's metres, x across and z along it. The burial door stays shut: its stair is a mission's */
 export const SOLID: readonly Solid[] = [
+  ...RAIL.slice(1).map(([x, y, z], i): Solid => { const [a, , c] = RAIL[i]!, h = Math.atan2(x - a, z - c) / 2; return { x: (x + a) / 2, y: y + 0.45, z: (z + c) / 2, hx: 0.1, hy: 0.6, hz: Math.hypot(x - a, z - c) / 2, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' }; }),
   { x: URN.q, y: 0.55, z: URN.s, hx: 0.62, hy: 0.55, hz: 0.62, tone: 'wall' }, { x: BURIAL.q, y: BURIAL.high / 2, z: BURIAL.s, hx: 0.3, hy: BURIAL.high / 2, hz: BURIAL.wide / 2, tone: 'wall' },
 ];

@@ -3,7 +3,7 @@
 //   HANG             where each one hangs, worked out once: the ash and the lamps ask it too
 //   coils(s)         all of them, with their lines, embers, red tags and the light they give
 //
-// Free: nothing lower than 4.6 m. The lowest hang at the sides; over the way itself they climb, so that the lens has air under them.
+// Free: nothing lower than 3.6 m, a hand over a jump. High under the roof hang the plain ones: a glowing ring on its lines and nothing more.
 import { hash2 } from '../../core/rng';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { BACK, FRONT, HOUSES, PIECE, RIB } from './where';
@@ -17,18 +17,26 @@ export const EMBER_LIGHT = [1, 0.34, 0.11] as const;
 const near = (q: number, s: number): boolean => [...FRONT, ...BACK].some(([x, z]) => Math.max(Math.abs(x - q), Math.abs(z - s)) < 2.55), house = (q: number, s: number, r: number) => HOUSES.find((h) => q < h.front + r + 0.3 && Math.abs(h.s - s) < h.half + r + 0.2);
 export const HANG: readonly Coil[] = (() => {
   const all: Coil[] = []; let n = 0;
-  for (let i = 0, s = PIECE[0] + 0.9; s < PIECE[1]; i++, s += 1.1) for (const [k, q0] of [-8.7, -7.2, -5.6, -4.1, -2.6, -1.1, 0.7, 2.4].entries()) {
-    const f = (m: number): number => hash2(i * 9 + k + 900, m), q = q0 + (f(0) - 0.5) * 0.9, z = s + (f(1) - 0.5) * 0.8, r = f(2) < 0.3 ? 0.42 + f(3) * 0.14 : 0.66 + f(3) * 0.24; if (near(q, z) || f(4) < 0.12) continue;
-    const vault = 1 - Math.min(1, Math.abs(q + 2.6) / 5), low = house(q, z, r) ? 10.4 : 4.6 + vault * 1.5, y = low + f(5) ** 1.7 * (15.5 - low);
+  for (let i = 0, s = PIECE[0] + 0.9; s < PIECE[1]; i++, s += 0.95) for (const [k, q0] of [-8.7, -7.2, -5.6, -4.1, -2.6, -1.1, 0.7, 2.4].entries()) {
+    const f = (m: number): number => hash2(i * 9 + k + 900, m), q = q0 + (f(0) - 0.5) * 0.9, z = s + (f(1) - 0.5) * 0.8, r = f(2) < 0.3 ? 0.42 + f(3) * 0.14 : 0.66 + f(3) * 0.24; if (near(q, z) || f(4) < 0.06) continue;
+    const vault = 1 - Math.min(1, Math.abs(q + 2.6) / 5), low = house(q, z, r) ? 10.2 : 3.6 + vault * 0.5, y = low + f(5) ** 2 * (11.5 - low);
     // (none through another: they may hang one over the other, 1.4 m apart)
     if (all.some((o) => Math.hypot(o.q - q, o.s - z) < o.r + r + 0.12 && Math.abs(o.y - y) < 1.4)) continue;
     all.push({ q, s: z, y, r, turns: r > 0.6 ? 11 : 8, left: 0.55 + f(6) * 0.45, from: f(7) * 6.28, lamp: false });
   }
   // of the low ones every third gives real light; the others only glow
-  for (const c of [...all].sort((a, b) => a.y - b.y)) if (c.y < 9.5 && all.every((o) => !o.lamp || Math.hypot(o.q - c.q, o.s - c.s) > 4.2) && n < 14) { c.lamp = true; n++; }
+  for (const c of [...all].sort((a, b) => a.y - b.y)) if (c.y < 8 && all.every((o) => !o.lamp || Math.hypot(o.q - c.q, o.s - c.s) > 3.7) && n < 30) { c.lamp = true; n++; }
   return all;
 })();
 
+/** the plain ones: where, how high, how wide */
+const RINGS = Array.from({ length: 300 }, (_, i) => { const r = (k: number): number => hash2(i + 3000, k); return { q: -9 + r(0) * 13, s: PIECE[0] + r(1) * (PIECE[1] - PIECE[0]), y: 9.5 + r(2) * 9, r: 0.4 + r(3) * 0.4, turn: r(4) * 6.28 }; }).filter(({ q, s, y, r }) => !near(q, s) && (y > 10.6 || !house(q, s, r)));
+function rings(shape: Shape): void {
+  for (const { q, s, y, r, turn } of RINGS) shape.at([q, y, s], 0, () => {
+    const at = (a: number, k = 1): V3 => [Math.cos(a + turn) * r * k, 0, Math.sin(a + turn) * r * k]; for (const [from, to, p] of [[0, 2, EMBER[1]!], [2, 5, EMBER[2]!], [5, 11, EMBER[3]!]] as const) shape.tube(Array.from({ length: to - from + 1 }, (_, i) => at(((from + i) / 11) * 6.28)), 0.02, p, 3);
+    for (const a of [0, 2.1, 4.2]) shape.tube([at(a), [0, r * 1.2, 0]], 0.009, INCENSE, 3); shape.tube([[0, r * 1.2, 0], [0, RIB - 1.62 - y, 0]], 0.006, LINE, 3);
+  });
+}
 export function coil(shape: Shape, { r, turns, left, from }: Pick<Coil, 'r' | 'turns' | 'left' | 'from'>): void {
   // The cone stands on its rim at 0; its top is where the line holds it. `t` runs from the top (0) to the rim (1), evenly along the thread
   const high = r * 1.25, thick = r > 0.6 ? 0.0135 : 0.01, at = (t: number): V3 => { const u = Math.sqrt(t), a = from + u * turns * Math.PI * 2; return [Math.cos(a) * r * u, high * (1 - u ** 1.15), Math.sin(a) * r * u]; };
@@ -44,6 +52,7 @@ export function coils(shape: Shape): void {
     const top = c.y + c.r * 1.25; shape.at([c.q, c.y, c.s], 0, () => coil(shape, c)); shape.tube([[c.q, top, c.s], [c.q, RIB - 1.62, c.s]], 0.007, LINE, 3);
     if (c.lamp) shape.lamp({ at: [c.q, c.y - 0.35, c.s], colour: EMBER_LIGHT, power: 23, reach: 11, kind: 'lamp' });
   }
+  rings(shape);
   // the bamboo they hang from, tied under the ribs
-  for (const q of [-8.3, -6.2, -4.1, -2.1, 0.4, 2.3]) for (const d of [-0.32, 0.3]) shape.tube([[q + d, RIB - 1.6, PIECE[0]], [q + d + 0.05, RIB - 1.72, 14], [q + d, RIB - 1.6, PIECE[1]]], 0.05, { scan: 'wood-planks', tint: [0.4, 0.31, 0.18], grime: 0.8, wet: 0 }, 6);
+  for (const q of [-8.3, -6.2, -4.1, -2.1, 0.4, 2.3]) for (const d of [-0.32, 0.3]) shape.tube([[q + d, RIB - 1.6, PIECE[0]], [q + d + 0.05, RIB - 1.72, 27], [q + d, RIB - 1.6, PIECE[1]]], 0.05, { scan: 'wood-planks', tint: [0.4, 0.31, 0.18], grime: 0.8, wet: 0 }, 6);
 }

@@ -19,10 +19,10 @@ const about = (q: number, s: number, hx: number, hz: number, low: number, high: 
 export const card: Card = {
   id: 'temple-street', number: 9, name: 'Temple Street', box: { min: { x: -156, y: 104, z: -12 }, max: { x: -108, y: 140.2, z: 48 } },
   covers: [
-    ...[...FRONT, ...BACK].map(([q, s]) => about(q, s, 2.35, 2.35, -0.2, 21.7)), ...HOUSES.map((h) => about(-6.8, h.s, 4.7, 4.2, -1.45, 9.7)), about(BURIAL.q, BURIAL.s, 2.6, 2.6, -0.1, 5.5),
-    // ribs, beams and ceiling over the first piece
-    { min: { x: -144.2, y: 131.5, z: -8 }, max: { x: -112, y: 140.1, z: 25.2 } },
+    ...[...FRONT, ...BACK].map(([q, s]) => about(q, s, 2.35, 2.35, -1.2, 21.7)), ...HOUSES.map((h) => about(-6.9, h.s, 5.2, 4.9, -1.45, 9.7)), about(BURIAL.q, BURIAL.s, 2.6, 2.6, -0.1, 5.5),
+    // ribs, beams and ceiling 
+    { min: { x: -162, y: 131.5, z: -8 }, max: { x: -112, y: 140.1, z: 50 } },
   ],
-  unpainted: [{ min: { x: -146, y: 108, z: -8 }, max: { x: -113, y: 131, z: 27 } }],
-  spots: { north: mark(-2.6, 1, 0), hollow: mark(-2.6, 15, 0), burial: mark(-6.4, BURIAL.s, -90), south: mark(-2.6, 26, 180), view: mark(2.6, 15.4, 90) },
+  unpainted: [{ min: { x: -161, y: 108, z: -8 }, max: { x: -113, y: 131, z: 47 } }],
+  spots: { north: mark(-2.6, 1, 0), hollow: mark(-2.6, 15, 0), burial: mark(-6.4, BURIAL.s, -90), south: mark(-2.6, 51, 180), paper: mark(-1.9, 36.6, -90), view: mark(2.6, 15.4, 90) },
 };

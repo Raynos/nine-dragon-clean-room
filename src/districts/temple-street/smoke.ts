@@ -4,7 +4,7 @@ import { float, instanceIndex, sin, smoothstep, uniform, uv, vec3 } from 'three/
 import { HANG } from './coils';
 import { TURN, toHollow } from './where';
 
-const HIGH = 3.6, WIDE = 0.7, LOW = HANG.filter((c) => c.y < 9.5);
+const HIGH = 3.6, WIDE = 0.7, LOW = HANG.filter((c) => c.lamp || c.y < 5.2);
 export class Smoke {
   readonly mesh: THREE.InstancedMesh; private readonly t = uniform(0); private readonly m = new THREE.Matrix4(); private readonly q = new THREE.Quaternion(); private readonly up = new THREE.Vector3(0, 1, 0); private readonly at = new THREE.Vector3(); private readonly one = new THREE.Vector3(1, 1, 1);
   constructor() {
