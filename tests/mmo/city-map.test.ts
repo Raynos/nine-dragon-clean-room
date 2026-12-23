@@ -1,6 +1,6 @@
 // The map of the whole city is data: one chart for each district. A mission whose place no chart names would have no mark on it.
 import { expect, it } from 'vitest';
-import { districtOf, floorAt, middle, names, SHEETS, touch, type Name } from '../../src/mmo/hud/city-map';
+import { districtOf, farAbove, floorAt, levelsOf, middle, names, SHEETS, touch, type Name } from '../../src/mmo/hud/city-map';
 import { CARDS } from '../../src/zone/city/district';
 import { SPOTS } from '../../src/night/spots';
 import { free } from '../../src/one/m3/ground';
@@ -37,4 +37,10 @@ it.each(Object.entries(PAPERS))('sets no two names on each other, and leaves non
 });
 it('puts a height on the right one of its four floors', () => {
   expect([80, 0, -58, -200].map(floorAt)).toEqual([0, 1, 2, 3]); expect(middle(SHEETS['dragon-gate']!).z).toBeGreaterThan(70);
+});
+it('warns of a district whose weakest foes are more than 3 levels above him, and of no other', () => {
+  const none = (): boolean => false; expect(farAbove(levelsOf('engine-row', none), 7)).toBe(true);
+  for (const [id, { levels: [low] }] of all) { expect(farAbove(levelsOf(id, none), low - 4), id).toBe(true); expect(farAbove(levelsOf(id, none), low - 3), id).toBe(false); expect(farAbove(levelsOf(id, none), low + 5), id).toBe(false); }
+  // (the Night Market is another place after the quest that changes it; and outside the districts there is nothing to warn of)
+  expect(levelsOf('night-market', () => true)).not.toEqual(levelsOf('night-market', none)); expect(farAbove(levelsOf('no such place', none), 1)).toBe(false);
 });
