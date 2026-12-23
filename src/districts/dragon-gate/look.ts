@@ -23,6 +23,7 @@ const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], 
     { spot: CARD_TABLE, game: 'cards', name: 'Three cards', word: 'Sit down and play cards', hat: 'opera-hat' }] };
 
 export const load = async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): Promise<Looks> => {
-  const { prints, ...drawn } = await shapesOf(card.id, { phone }), { things: pieces, draw } = await props();
-  return { ...drawn, things: [...streetThings(PLAN, prints), ...await roofThings(), ...await roomThings(), ...pieces, ...await artThings()], zone: ZONE, draw: (_, eye) => { draw(eye); } };
+  // (all five at once: none needs another, and whoever comes for the first time waits for the slowest only)
+  const [{ prints, ...drawn }, { things: pieces, draw }, roofs, rooms, art] = await Promise.all([shapesOf(card.id, { phone }), props(), roofThings(), roomThings(), artThings()]);
+  return { ...drawn, things: [...streetThings(PLAN, prints), ...roofs, ...rooms, ...pieces, ...art], zone: ZONE, draw: (_, eye) => { draw(eye); } };
 };
