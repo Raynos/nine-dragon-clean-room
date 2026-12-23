@@ -29,7 +29,7 @@ export const AGREED = {
   12: { stories: 0, why: 'no side story is asked. The script gives it none. (If one is found for it after all, this line goes)' },
   13: { ways: 1, why: 'one way on foot is enough. The station is a secret, behind the warm wall; its second way, mission 11\'s path, comes with the next join of the city' },
   14: { stories: 0, why: 'no side story is asked. The script gives it none; it gets a small evening happening of its own instead, which is not counted here' },
-  23: { ways: 1, why: 'one way on foot is enough. Only one neighbour, the Hanging Village, can be reached on foot in this city' },
+  23: { ways: 1, stories: 0, why: 'one way on foot is enough. Only one neighbour, the Hanging Village, can be reached on foot in this city. And no side story is asked: the script gives it none. The Tenth Family plays in a freight yard 350 m below it' },
 };
 /** what is missing, from the numbers alone: [for "open", for "finished"] */
 export function lacks(d) {
