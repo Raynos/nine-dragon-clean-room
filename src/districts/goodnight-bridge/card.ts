@@ -13,19 +13,19 @@
 //   Sound      wind over an open edge, the deck's hum, the show from below, a saw.
 import type { Card } from '../../zone/city/district';
 import type { Mark } from '../../../pages/one/types';
-import { DECK, EAST, FROM, MID, NET, SQUARE, TO, WARD, WARDS, WEST, spot } from './where';
+import { COVERED, DECK, EAST, FROM, MID, NET, SQUARE, TO, WARD, WARDS, WEST, spot } from './where';
 const RAD = Math.PI / 180, mark = (x: number, q: number, turn: number): Mark => { const [a, y, z] = spot(x, q, .05); return { at: { x: a, y, z }, facing: turn * RAD }; };
 export const card: Card = {
   id: 'goodnight-bridge', number: 22, name: 'Goodnight Bridge',
-  box: { min: { x: FROM - .4, y: 300, z: -76 }, max: { x: 56, y: 392, z: -46 } },
-  walk: [{ min: { x: FROM, y: DECK - 2, z: MID - NET.out - .3 }, max: { x: TO + .4, y: 362, z: MID + NET.out + .3 } }],
+  box: { min: { x: FROM - .4, y: 300, z: COVERED.z0 }, max: { x: 56, y: 392, z: -46 } },
+  walk: [{ min: { x: FROM, y: DECK - 2, z: MID - NET.out - .3 }, max: { x: TO + .4, y: 362, z: MID + NET.out + .3 } }, { min: { x: COVERED.x0, y: DECK - 1, z: -109.2 }, max: { x: COVERED.x1, y: DECK + 3.4, z: -70 } }],
   ways: [
     // the homes in the west and in the east are not dressed yet: no folder has these names
     { ...mark(FROM + .3, 0, WEST), wide: 6.7, high: 6.4, to: 'goodnight-bridge-west' }, { ...mark(TO + .1, 0, EAST), wide: 20, high: 5.2, over: 8, to: 'goodnight-bridge-east' },
-    { ...mark(WARDS.x, WARDS.q + .5, WARD), wide: 4.3, high: 3.2, over: 6, to: 'white-wards' },
+    { ...mark(-3.7, -109 - MID, WARD), wide: 6, high: 3.6, to: 'white-wards' },
   ],
-  // the plain gate house, the homes beside it, stalls, frames and studio. The deck stays the city's
-  covers: [{ min: { x: -67, y: DECK + .02, z: -71.7 }, max: { x: -50.4, y: 368, z: -50 } }, { min: { x: -34.6, y: DECK + .02, z: -70.6 }, max: { x: 34.5, y: 392, z: -50.6 } }],
+  // the plain gate house, the homes beside it, stalls, frames and studio, and the covered way's walls and roof. The decks stay the city's
+  covers: [{ min: { x: -67, y: DECK - .1, z: -71.7 }, max: { x: -50.4, y: 368, z: -50 } }, { min: { x: -34.6, y: DECK - .1, z: -70.6 }, max: { x: 34.5, y: 392, z: -50.6 } }, { min: { x: -6.7, y: DECK - .1, z: -107.6 }, max: { x: -1.1, y: DECK + 4, z: -70.9 } }],
   // the bare city's stalls, beams and signs would stand among ours, some of them in the way
   unpainted: [{ min: { x: FROM, y: DECK - .3, z: -72 }, max: { x: TO + .5, y: 392, z: -50 } }],
   stops: { stop: 'Goodnight Bridge' },
