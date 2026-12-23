@@ -94,7 +94,7 @@ function bricks(t: Tools): Act {
 }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'leung', roles: ROLES, places: {}, before, acts: { wire, bricks },
+  quest: ID, giver: 'leung', roles: ROLES, places: {}, before, acts: { wire, bricks },
   async begin(t) {
     const { o } = t, { quests } = o.visit, { extras } = o.game, radio = new Radio(t), extra = { tick: () => radio.tick(!quests.chose(ID, 'leung')), stop() {} }, it: Things = { side: null, found: false, stop() { extras.delete(extra); radio.stop(); it.side?.stop(); } }; things.set(t, it); extras.add(extra);
     if (quests.done(ID) || quests.past(ID, 'wire') || quests.late(ID)) return;

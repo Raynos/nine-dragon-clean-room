@@ -1,6 +1,6 @@
 // The Wall, its first part, by keys: from the quay's stop into the yard, up by the iron, along the wires on the roof, over the edge into the caged balcony, along
 // the ledge to the bricks, and whom he hears there. Then he is paid, the log says nothing more of it, and the page opened again finds him the same.
-export const save = 'after-mission-6', as = { level: 8, coins: 600 }, opens = ['riverside'], url = '?city=city&stories=all';
+export const save = 'after-mission-6', as = { level: 8, coins: 600 }, opens = ['riverside'], url = '?city=city';
 const ID = 'the-wall', KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
 /** (src/districts/riverside/end-wall.ts, in the city's metres) */
 const YARD = [-73.23, -67.02], IRON = [-72.66, -70.93], ROOF = 77, LEDGE = 73.8, WINDOWS = [[-71.88, -74.62], [-71.17, -79.89]], DRAIN = [-76.34, -73.03], CAGE = [-75.36, -71.48], SHELF = [-77.25, -71.67], HERE = [-79.36, -72.04];
@@ -25,6 +25,9 @@ export default [
   ['yard', 150, async (w) => {
     if (!(await w.open())) return; await w.p.evaluate(() => { const { quests: q } = window.one.visit; if (!q.done('m7')) q.save.over.push({ id: 'm7', how: 'done' }); }); if (!(await w.arrives('riverside/stop'))) return; w.check('at the stop nothing begins by itself', (await now(w)).step === null, said(await now(w)));
     await goes(w, [-70, -68.5], 0.8, 10); await goes(w, YARD, 0.6, 10); const v = await until(w, (x) => x.step === 'wire', 6); w.check('under the iron the wire is his to follow', v.step === 'wire', said(v)); w.check('and the screen says how he gets up', /Hook/.test(v.prompt ?? ''), said(v)); w.say('   it says:', await w.words(500));
+    // (the iron hangs steeply over him: from whichever side he comes, his line has to have it when he stands)
+    const holds = async (from) => { await w.wait(900); const id = await w.p.evaluate(() => window.one.game.hero.hook?.id ?? null); w.check(`his line has the iron when he comes from the ${from}`, /end-of-the-row/.test(id ?? ''), String(id)); };
+    await holds('east'); await goes(w, [-78.4, -66.6], 0.6, 8); await goes(w, YARD, 0.5, 8); await holds('west'); await goes(w, [-72.4, -60.5], 0.6, 8); await goes(w, YARD, 0.5, 8); await holds('south');
   }],
   ['roof', 100, async (w) => {
     let v = {}; for (let i = 0; i < 3; i++) { await looks(w, IRON); await w.wait(300); await w.key('KeyQ'); await w.wait(3200); v = await w.is(); if (Math.abs(v.y - ROOF) < 0.6) break; w.say('   not yet:', w.text(v)); await goes(w, YARD, 0.4, 5); }
