@@ -56,16 +56,16 @@ export function warmDoor(s: Set4): void {
   for (let i = 0; i < 8; i++) { const r = hash2(i, 91); s.shape.box([-59.2 + i * 0.3 + 0.006, F + 0.02, 7.14 + 0.015 * r], [-58.9 + i * 0.3 - 0.006, F + 2.6, 7.3], { ...P.planks, tint: [0.42 - 0.1 * r, 0.3 - 0.07 * r, 0.2] }, { bevel: 0.01 }); }
   s.shape.box([-59.2, F, 7.28], [-56.8, F + 2.6, 7.36], P.planks); for (const y of [0.4, 1.25, 2.1]) s.shape.box([-59.16, F + y, 7.09], [-56.84, F + y + 0.09, 7.14], P.iron, { bevel: 0.01 });
 }
-const BANNERS: readonly V3[] = [[0.2, 0.035, 0.022], [0.27, 0.13, 0.025], [0.025, 0.05, 0.1], [0.17, 0.03, 0.03]];
+const BANNERS: readonly V3[] = [[0.095, 0.016, 0.011], [0.13, 0.06, 0.012], [0.012, 0.024, 0.05], [0.08, 0.014, 0.015]];
 /** A frayed cloth with one picture sewn on, the same from both sides: what is to be had below. 0 bowl, 1 scissors, 2 needle, 3 fish. [0, 0, 0] is the middle of its upper edge */
 function banner(s: Set4, what: number, seed: number): void {
-  const cloth: Paint = { ...P.cloth, tint: BANNERS[what]! }, sewn: Paint = { ...P.cloth, tint: what === 1 ? [0.07, 0.06, 0.05] : [0.5, 0.42, 0.3] }, w = 0.56;
+  const cloth: Paint = { ...P.cloth, tint: BANNERS[what]! }, sewn: Paint = { ...P.cloth, tint: what === 1 ? [0.07, 0.06, 0.05] : [0.32, 0.26, 0.18] }, w = 0.56;
   const line = (r: number, ...p: readonly (readonly [number, number])[]): void => s.shape.tube(p.map(([x, y]): V3 => [x, y, 0]), r, sewn, 5), round = (x: number, y: number, a: number, b: number, from = 0, to = 2): (readonly [number, number])[] => Array.from({ length: 13 }, (_, i) => { const t = Math.PI * (from + ((to - from) * i) / 12); return [x + a * Math.cos(t), y + b * Math.sin(t)] as const; });
   s.shape.box([-w, -1.3, -0.012], [w, 0, 0.012], cloth); s.shape.box([-w, -0.06, -0.02], [w, 0.02, 0.02], cloth);
   for (let i = 0; i < 9; i++) { const x = -w + (i * 2 * w) / 9, r = hash2(i, seed); s.shape.box([x + 0.008, -1.36 - 0.26 * r, -0.01], [x + (2 * w) / 9 - 0.012 * r, -1.3, 0.01], cloth); }
   if (what === 0) { line(0.03, ...round(0, -0.72, 0.36, 0.34, 1, 2)); line(0.035, [-0.4, -0.72], [0.4, -0.72]); line(0.03, [-0.14, -1.09], [0.14, -1.09]); for (const x of [-0.16, 0, 0.16]) line(0.018, [x, -0.6], [x + 0.05, -0.5], [x - 0.03, -0.4], [x + 0.03, -0.28]); }
   if (what === 1) for (const e of [-1, 1]) { line(0.03, [-0.17 * e, -0.2], [0, -0.66], [0.13 * e, -0.88]); line(0.026, ...round(0.18 * e, -1.02, 0.12, 0.15)); }
-  if (what === 2) { line(0.036, [-0.16, -1.12], [0.14, -0.36]); line(0.024, ...round(0.175, -0.26, 0.055, 0.1)); line(0.022, [0.17, -0.25], [0.36, -0.45], [0.3, -0.72], [-0.02, -0.66], [-0.3, -0.5], [-0.34, -0.8], [0.06, -1.02], [0.3, -1.14]); }
+  if (what === 2) { line(0.036, [-0.16, -1.12], [0.14, -0.36]); line(0.024, ...round(0.175, -0.26, 0.055, 0.1)); line(0.022, [0.19, -0.27], [0.36, -0.36], [0.4, -0.55], [0.27, -0.72], [0.26, -0.9], [0.4, -1.1]); }
   if (what === 3) { line(0.028, ...round(-0.06, -0.68, 0.32, 0.2)); line(0.028, [0.25, -0.68], [0.45, -0.5], [0.41, -0.68], [0.45, -0.86], [0.25, -0.68]); line(0.03, [-0.25, -0.63], [-0.23, -0.63]); for (const x of [-0.12, 0.02, 0.14]) line(0.014, ...round(x - 0.06, -0.68, 0.06, 0.13, -0.5, 0.5)); }
 }
 /** washing from pier to pier, high over the tables, and the board with a tag for every table, red for who has eaten */
