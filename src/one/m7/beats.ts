@@ -1,0 +1,24 @@
+// The beats of the seventh mission, Six Hundred and Eleven, in the order they are played (missions/m06-m10.md, M7). What each of them is, index.ts brings.
+import book from '../../../story/talks/m7/book.json';
+import forty from '../../../story/talks/m7/forty.json';
+import frame from '../../../story/talks/m7/frame.json';
+import goodNews from '../../../story/talks/m7/good-news.json';
+import type { Beat } from '../run';
+
+export const M7 = [
+  /** dawn, on the hill that was the house: he walks up to Mrs Fong and Yun */
+  { id: 'book', place: 'gap', after: book.skip },
+  { id: 'slabs', place: 'gap', step: 'lift', goal: true, loads: 'heap' },
+  /** in under them, as far as there is light */
+  { id: 'way-in', place: 'gap', goal: true },
+  { id: 'way-down', place: 'heap', goal: true },
+  /** the red door in its frame, the counter, the drain, the drone */
+  { id: 'sill', place: 'heap', step: 'knocking', goal: true, loads: 'gap' },
+  { id: 'roll-call', place: 'gap', step: 'missing', goal: true },
+  { id: 'good-news', place: 'gap', step: 'fei', goal: true, after: goodNews.skip },
+  { id: 'faces', place: 'gap', step: 'faces', goal: true },
+  { id: 'forty', place: 'gap', step: 'forty', goal: true, after: forty.skip },
+  { id: 'glide', place: 'gap', step: 'glide', goal: true },
+  { id: 'frame', place: 'gap', step: 'knock', goal: true, after: frame.skip },
+] as const satisfies readonly Beat[];
+export type M7Beat = (typeof M7)[number]['id'];

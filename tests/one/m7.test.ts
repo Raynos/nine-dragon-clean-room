@@ -1,0 +1,54 @@
+// Mission 7 with nobody looking, as far as it is built: from Mrs Fong's book over the two slabs and down to drone seven, on the page's own runner.
+import * as THREE from 'three/webgpu';
+import { expect, it } from 'vitest';
+import type { Beat, Cue, Game, Playing } from '../../pages/one/types';
+import { Fight } from '../../src/combat/fight';
+import type { Vec } from '../../src/core/hook';
+import { Physics } from '../../src/core/physics';
+import { Place } from '../../src/core/place';
+import type { Nav } from '../../src/foes/nav';
+import { Digger } from '../../src/kit/bouts/heap';
+import { Carrier } from '../../src/kit/carry';
+import { KitPad } from '../../src/kit/pad';
+import { Ways } from '../../src/kit/ways';
+import { M } from '../../src/metrics';
+import { mission } from '../../src/one/m7';
+import { M7 } from '../../src/one/m7/beats';
+import { heapIn } from '../../src/one/m7/inside';
+import { NOD, slabs } from '../../src/one/m7/slabs';
+import { Run } from '../../src/one/run';
+import { City, Visit } from '../../src/zone/visit';
+
+/** a place's game as the page has it, without a picture (pages/one/game.ts) */
+async function open(id: string) {
+  const is = mission.places[id]; if (!('build' in is)) throw new Error(id); const p = await is.build({ gone: 0, speed: 0, to: 0 }), phys = await Physics.create(), { start } = p.marks, spawn = { ...start.at };
+  const place = new Place(phys, { solids: p.ground.solids, anchors: [], updrafts: [], labels: [], spawn }), hero = new Carrier(place, spawn, start.facing), ways = new Ways(phys); hero.umbrella = false;
+  const g = { id, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), extras: new Set(), marks: p.marks, hero, moves: null as (() => void) | null, aboard: null as (() => boolean) | null, hand: new KitPad(), look: { yaw: 0, pitch: -0.1 }, line: null, cam: { yaw: 0, pitch: 0, cut() {}, shake() {}, shot: {} },
+    put(m: string | { at: Vec; facing: number }) { const to = typeof m === 'string' ? p.marks[m] : m; hero.teleport(to.at, to.facing); }, talk: (): Playing => { let t = 0; return { hands: 'none', tick: (dt) => ((t += dt) > 0.5 ? 'done' : 'on'), stop() {} }; }, stop() {}, cue() {}, sound() {}, chose: () => null, mark: () => true, light: {} };
+  const fight = new Fight({ place, hero, level: 7, seed: `m7 ${id}`, nav: ways as Nav, moved: () => g.moves?.(), aboard: () => !!g.aboard?.() }); hero.vital = { get hp() { return fight.fighter.hp; }, set hp(v: number) { fight.fighter.hp = v; }, get max() { return fight.fighter.maxHp; } } as Carrier['vital']; fight.fighter.drawn = 'melee';
+  const game = Object.assign(g, { fight }); await mission.opened?.(game as unknown as Game); return game;
+}
+type Bare = Awaited<ReturnType<typeof open>>;
+
+it('has the steps of the story in their order', () => { expect(M7.flatMap((b) => ('step' in b ? [b.step] : []))).toEqual(['lift', 'knocking', 'missing', 'fei', 'faces', 'forty', 'glide', 'knock']); });
+
+it('goes from the book over the slabs down to the drone', { timeout: 60_000 }, async () => {
+  const visit = new Visit(new City(null), null), games: Bare[] = [], NONE = new KitPad(); let on: { id: string; g: Bare; p: Playing; dig: Digger | null; t: number } | null = null, least = Infinity;
+  const starts = Object.fromEntries(M7.map((b) => [b.id, async (c: { place: Bare }) => { const p = await (mission.starts[b.id] as Beat)({ ...c, game: c.place } as unknown as Cue); on = { id: b.id, g: c.place, p, dig: null, t: 0 }; return p; }]));
+  const run = new Run('m7', M7, { visit, starts: starts as never, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, async () => { const g = await open(id); games.push(g); return g as never; }])) }); run.on((e) => { if (e.type === 'broken') throw e.error; }); run.begin();
+  const times: Record<string, number> = {};
+  for (let t = 0; t < 400 && run.beat.id !== 'roll-call'; t += M.tick) {
+    if (run.phase !== 'on') { await new Promise((r) => setTimeout(r)); run.tick(M.tick); continue; }
+    const now = on!, { g, p } = now, { hero } = g; let hand = g.hand; let { look } = g; hand.now += M.tick; hand.move.x = hand.move.y = 0; now.t += M.tick; times[now.id] = now.t;
+    const h = heapIn(g as unknown as Game), to = (p as { to?: Vec }).to;
+    if (h) { now.dig ??= new Digger(h, { fight: g.fight, hero, place: g.fight.place }, 'well'); now.dig.think(); g.hand = hand = now.dig.hand; look = now.dig.look; }
+    // (round by the steps, as the marks on the map lead him)
+    else if (now.id === 'book') { const low = hero.pos.z > 16.8 && Math.abs(hero.pos.x - 5) > 0.4, up = !low && hero.pos.z > 11; hand.to(hero.pos, low || up ? 5 : to!.x, low ? 18 : up ? 10.6 : to!.z, look, 1); }
+    else if (now.id === 'slabs') { const use = p.use?.(); if (use?.word === 'Take hold') use.press(); else if (use) { if (Math.abs(now.t % 0.05) < M.tick) use.press(); } else if (slabs.next === 0 && p.hands === 'walk') hand.to(hero.pos, to!.x, to!.z, look, 1); }
+    else if (to) hand.to(hero.pos, to.x, to.z, look, 1);
+    g.fight.tick((p.hands ?? 'all') === 'none' ? NONE : hand, look); for (const e of [...g.extras] as { tick?(dt: number): void }[]) e.tick?.(M.tick); if (g.id === 'gap') least = Math.min(least, hero.pos.y); run.tick(M.tick);
+    if (now.t > 200) { const { x, y, z } = hero.pos; throw new Error(`${now.id}: still at ${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)}`); }
+  }
+
+  expect(run.beat.id).toBe('roll-call'); expect(least, 'nobody falls through the hill').toBeGreaterThan(-0.3); expect(slabs.next).toBe(2); expect(NOD.every).toBeGreaterThan(NOD.at + NOD.give);
+});

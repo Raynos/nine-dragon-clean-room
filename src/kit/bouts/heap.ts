@@ -28,12 +28,13 @@ const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: num
 export const MOUTH = { wide: 2, high: 2.2, down: 35, long: 4, deep: 13.7, along: 24 } as const;
 const A = (MOUTH.down * Math.PI) / 180, RUN = MOUTH.long * Math.cos(A), SINK = MOUTH.long * Math.sin(A);
 /** the floor at the end of the passage, and where the first run begins */
-const IN = MOUTH.deep - SINK, X0 = RUN, X1 = X0 + MOUTH.along, W = 2, T = 0.3;
+export const IN = MOUTH.deep - SINK, X0 = RUN, X1 = X0 + MOUTH.along, W = 2;
+const T = 0.3;
 
 /** A fork: from `x` on, two lanes for six metres. `good`: the side (-1 or 1) the knocking comes from; the other one's floor goes */
 export interface Fork { x: number; way: 1 | -1; y: number; z: number; good: 1 | -1 }
 /** `z`: the middle of the run it is on. The way out is the first run, the way back the second, beside it and lower */
-const BACK = 4.6, LOW = 5.2;
+export const BACK = 4.6, LOW = 5.2;
 export const FORKS: readonly Fork[] = [{ x: X0 + 9, way: 1, y: IN - 1.4, z: 0, good: 1 }, { x: X1 - 4, way: -1, y: LOW - 0.8, z: BACK, good: -1 }, { x: X1 - 14, way: -1, y: LOW - 3, z: BACK, good: 1 }];
 const LANE = 6;
 
@@ -77,7 +78,7 @@ function walls(): BoxCol[] {
   ];
 }
 /** the red door: where it stands, and the drain behind it */
-const DOOR = V(X1 - 27, 0, BACK), DRAIN = { x: X1 - 29.6, y: -3, flow: 5 };
+export const DOOR = V(X1 - 27, 0, BACK), DRAIN = { x: X1 - 29.6, y: -3, flow: 5 };
 
 export function heap(): SectionSpec[] { return [{ id: 'heap', at: V(0, 0, 0), axis: 'x', tilt: 0, pieces: floors(), frame: walls() }]; }
 
@@ -185,7 +186,7 @@ const NOD = 1.05, SLAB = { x: 0, y: 0, z: 0, hx: 1.05, hy: 0.14, hz: 1.35 };
 const slabAt = (i: number, u: number): Vec & { lean: number } => { const x = 0.9 + 2.15 * i, k = u * u * (3 - 2 * u); return { x: x - k * (3.6 + 2.6 * i), y: MOUTH.deep + 0.16 + Math.sin(k * Math.PI) * 1.1 + 0.3 * i * k, z: 0, lean: Math.sin(k * Math.PI) * 0.5 }; };
 const LAMPS = [{ section: 'heap', at: V(X0 + 5, IN + 2.5, 1.2) }, { section: 'heap', at: V(X0 + 18, IN + 2.5, 0) }, { section: 'heap', at: V(X1 - 11, LOW + 2.1, BACK) }];
 
-function yard(): Yard {
+export function yard(): Yard {
   const d = MOUTH.deep, w = MOUTH.wide / 2, slope: Solid = { x: RUN / 2 - T * 0.5 * Math.sin(A), y: d - SINK / 2 - (T / 2) * Math.cos(A), z: 0, hx: MOUTH.long / 2, hy: T / 2, hz: w, tone: 'floor', rot: turn('z', -A) };
   return {
     solids: [
