@@ -45,7 +45,7 @@ export const grips = (z: number, k: number): Contact => {
 const HOLDS_AT = 0.86, holds = (game: Game, k: number): HeroState => { const p = game.hero.pos; return { pos: { x: p.x, y: p.y - M.bodySkin, z: p.z }, facing: -Math.PI / 2, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false, action: null, clip: null, blow: null, lookAt: { x: GANTRY.x + 0.3, y: GANTRY.y + 1.05, z: GANTRY.mine }, contact: grips(GANTRY.mine, k) } as HeroState; };
 /** his sword on the grating, at his feet. What it gives back puts it away */
 function lays(game: Game): () => void {
-  const { sword } = game.him; if (!sword) return () => undefined; const lies = sword.clone(true); lies.position.set(GANTRY.x + 1.15, GANTRY.y + 0.03, GANTRY.mine + 0.7); lies.rotation.set(0, 0.5, Math.PI / 2); lies.visible = true; game.scene.add(lies); sword.visible = false; return () => { lies.removeFromParent(); sword.visible = true; };
+  const { sword } = game.him; if (!sword) return () => undefined; const lies = sword.clone(true); /* (a clone's userData is dead JSON, and the blade reads its numbers there: without this it lies there black) */ const own: THREE.Object3D[] = []; sword.traverse((o) => own.push(o)); let n = 0; lies.traverse((o) => { o.userData = { ...own[n++]!.userData }; }); lies.position.set(GANTRY.x + 1.15, GANTRY.y + 0.03, GANTRY.mine + 0.7); lies.rotation.set(0, 0.5, Math.PI / 2); lies.visible = true; game.scene.add(lies); sword.visible = false; return () => { lies.removeFromParent(); sword.visible = true; };
 }
 /** They have to turn together, and the iron won't move for one hand: he lays his sword down first */
 export const gate: Beat = ({ game, fresh }) => {

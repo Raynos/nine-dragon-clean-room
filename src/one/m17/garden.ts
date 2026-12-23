@@ -6,7 +6,7 @@ import type { Beat, BuildPlace, Game, Lens, Mark, Playing } from '../../../pages
 import type { Vec } from '../../core/hook';
 import type { Solid } from '../../core/place';
 import { redBridge, SPAN } from '../../districts/cloud-gardens/bridge';
-import { footbridge, footSolids } from '../../districts/cloud-gardens/foot';
+import { footbridge, footSolids, LEGS } from '../../districts/cloud-gardens/foot';
 import { BACK, FRONT, lastLawn, lastSolids, MIDDLE } from '../../districts/cloud-gardens/last';
 import { guards } from '../../districts/cloud-gardens/rails';
 import { grown, LANTERNS, solidsOf } from '../../districts/cloud-gardens/shapes';
@@ -53,6 +53,9 @@ function ground(): Solid[] {
   return out;
 }
 const pools = new WeakMap<Game, Pool>();
+/** who is to be seen in the water from here on, besides himself; the lawn's edge stands in it too */
+const inPool = new WeakMap<Game, readonly THREE.Object3D[]>();
+const mirrored = (game: Game, ...who: THREE.Object3D[]): void => { if (typeof document === 'undefined') return; const edge = game.scene.getObjectByName('last-lawn'); inPool.set(game, [game.him.group, ...who, ...(edge ? [edge] : [])]); };
 export const garden: BuildPlace = () => {
   const s = new Shape(), wet = new Shape(), far = new Shape(), foot = new Shape(), last = new Shape(), mine = new Shape(); GARDEN17.hat = true; GARDEN17.door = 0; floor(wet, s); gate(s, false); edges(s); teaHouse(s); stairs(s); redBridge(far); for (const [x, z] of LANTERNS) stoneLantern(s, x, z); const green = grown(s); footbridge(foot, green); lastLawn(last, wet, green);
   const LINEN = plain([0.86, 0.84, 0.78]), WOOD: Paint = { scan: 'wood-dark', tint: [0.9, 0.6, 0.42], wet: 0.3 }, STRAW = plain([0.62, 0.44, 0.2]), IRON: Paint = { scan: 'metal-flaking', tint: [0.3, 0.29, 0.28], wet: 0.5, grime: 0.6 }, { table: t, door: d } = ON;
@@ -62,17 +65,17 @@ export const garden: BuildPlace = () => {
   // the iron door in the blind arch, with the dark behind it
   const leaf = new Shape(); leaf.box([-0.04, 0, -0.62], [0.04, 2.15, 0.62], IRON, { bevel: 0.015 }); for (const y of [0.3, 1.75]) leaf.box([-0.07, y, -0.6], [-0.03, y + 0.1, 0.6], IRON); mine.box([d.x - 0.03, Y, d.z - 0.64], [d.x + 0.01, Y + 2.2, d.z + 0.64], plain([0.004, 0.004, 0.005]));
   const bucket = new Shape(); bucket.at([ON.ho.x - 0.55, Y, ON.ho.z + 0.35], 0, () => { bucket.tube([[0, 0, 0], [0, 0.3, 0]], 0.15, IRON, 18, true); });
-  const phone = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches, lamps = [...s.lamps, ...far.lamps, ...foot.lamps, ...last.lamps], water = ringWater({ x: WATER.at.x, z: WATER.at.z, y: WATER.at.y + 0.012, wide: WATER.wide, deep: WATER.wide, turn: WATER.turn, phone }); water.sky([0.95, 0.55, 0.3], [0.2, 0.34, 0.52], [0.34, 0.3, 0.44], 90, [2.2, 1, 0.4]);
+  const phone = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches, lamps = [...s.lamps, ...far.lamps, ...foot.lamps, ...last.lamps], water = ringWater({ x: WATER.at.x, z: WATER.at.z, y: WATER.at.y + 0.012, wide: WATER.wide, deep: WATER.wide, turn: WATER.turn, phone, mirror: true }); water.sky([0.95, 0.55, 0.3], [0.2, 0.34, 0.52], [0.36, 0.42, 0.55], 90, [2.2, 1, 0.4]);
   const eyes = [[190, Y + 1.6, BRIDGE.z], [215, Y + 1.6, -128], [230, TOP + 1.6, -119], [228, TOP + 1.6, -90], [WATER.at.x, 423.6, WATER.at.z]] as const, town = ROUND.map((h) => [h[0] + 220, h[1] + 385, h[2] - 95, ...h.slice(3)] as unknown as (typeof ROUND)[number]).filter((h) => h[1]! + h[4]! / 2 < 408);
-  let was = V(0, 0, 0), step = 0;
+  let was = V(0, 0, 0), step = 0, lying: readonly THREE.Object3D[] | null = null;
   return {
     look: { shapes: { 'cloud-gardens': s, 'red-bridge': far, footbridge: foot, 'last-lawn': last, mission: mine, bucket }, wet, green, movers: [{ shape: hat, at: (_t, m) => { m.makeTranslation(t.x, GARDEN17.hat ? Y : -400, t.z); } }, { shape: leaf, at: (_t, m) => { m.makeTranslation(0, 0, 0.62).premultiply(new THREE.Matrix4().makeRotationY(-1.5 * GARDEN17.door)).premultiply(new THREE.Matrix4().makeTranslation(d.x - 0.06, Y, d.z - 0.62)); } }] },
-    ground: { solids: [...ground(), ...solidsOf(false).map((q): Solid => ({ ...q, tone: 'wall' })), ...FLOORS.map((q): Solid => block(q.x0, q.x1, Y - 0.58, Y, q.z0, q.z1, 'floor')), ...guards(), ...footSolids(), ...lastSolids(), block(t.x - 0.62, t.x + 0.62, Y, Y + 0.72, t.z - 0.4, t.z + 0.4)] },
-    solids: solidsOf(false).filter((q) => q.hy > 0.8 && q.hx * q.hz > 0.1), lamps, things: [water.mesh, ...(painted() ? [dressed(eyes as never, airAt(6.2, 0.25, 1), 0, town as never)] : [])], lights: { clock: 6.1, open: 1, faces: 1.1 }, gone: Y - 6,
-    marks: { start: { at: ON.bridge, facing: PI / 2 }, table: { at: V(t.x - 1.4, Y + 0.05, t.z), facing: PI / 2 }, ho: { at: V(ON.ho.x - 2, Y + 0.05, ON.ho.z), facing: PI / 2 }, landing: { at: V(ON.landing.x, TOP + 0.05, ON.landing.z), facing: 0 }, bridge: { at: along(MID.he).at, facing: along(MID.he).yaw + PI }, over: { at: along(LONG - 1.2).at, facing: along(LONG).yaw }, pool: { at: lawn(0, -4.4), facing: facing(lawn(0, -4.4), lawn(0, -8)) }, lawn: { at: lawn(0.4, 0.4), facing: facing(lawn(0, 0.4), lawn(0, -8)) } } satisfies Record<string, Mark>,
+    ground: { solids: [...ground(), ...solidsOf(false).map((q): Solid => ({ ...q, tone: 'wall' })), ...FLOORS.map((q): Solid => block(q.x0, q.x1, Y - 0.58, Y, q.z0, q.z1, 'floor')), ...guards(), ...footSolids(), /* the tiles over the bridge's bend: only so that the lens doesn't look through them from above */ (([x, z]) => block(x - 1.9, x + 1.9, TOP + 2.75, TOP + 3.9, z - 1.9, z + 1.9))(LEGS[1]!.from), ...lastSolids(), block(t.x - 0.62, t.x + 0.62, Y, Y + 0.72, t.z - 0.4, t.z + 0.4)] },
+    solids: solidsOf(false).filter((q) => q.hy > 0.8 && q.hx * q.hz > 0.1), lamps, things: [water.mesh, ...(water.target ? [water.target] : []), ...(painted() ? [dressed(eyes as never, airAt(6.2, 0.25, 1), 0, town as never)] : [])], lights: { clock: 6.1, open: 1, faces: 1.1 }, gone: Y - 6,
+    marks: { start: { at: ON.bridge, facing: PI / 2 }, table: { at: V(t.x - 1.4, Y + 0.05, t.z), facing: PI / 2 }, ho: { at: V(ON.ho.x - 2, Y + 0.05, ON.ho.z), facing: PI / 2 }, landing: { at: V(ON.landing.x, TOP + 0.05, ON.landing.z), facing: 0 }, bridge: { at: along(MID.he).at, facing: along(MID.he).yaw + PI }, over: { at: along(LONG - 1.2).at, facing: along(LONG).yaw }, pool: { at: lawn(0, -4.4), /* (not straight at him: he would stand behind the hero in the picture) */ facing: facing(lawn(0, -4.4), lawn(0, -8)) + 0.3 }, lawn: { at: lawn(0.4, 0.4), facing: facing(lawn(0, 0.4), lawn(0, -8)) } } satisfies Record<string, Mark>,
     box: { min: V(186, Y - 0.6, -146), max: V(258, MIDDLE.y + 2, -26) },
     draw(dt, _k, game) {
-      if (!pools.has(game)) pools.set(game, water); water.draw(dt); const h = game.hero.pos, a = Math.hypot(h.x - was.x, h.z - was.z); if (a > 0.45 || (step -= dt) < 0) { if (a > 0.08 && Math.hypot(h.x - WATER.at.x, h.z - WATER.at.z) < 7.5 && h.y > MIDDLE.y - 1) water.ring(h.x, h.z, 0.35); was = { ...h }; step = 0.6; }
+      if (!pools.has(game)) pools.set(game, water); const who = inPool.get(game) ?? null; if (who !== lying) { lying = who; water.mirrors(who && game.scene, who ?? []); } water.draw(dt); const h = game.hero.pos, a = Math.hypot(h.x - was.x, h.z - was.z); if (a > 0.45 || (step -= dt) < 0) { if (a > 0.08 && Math.hypot(h.x - WATER.at.x, h.z - WATER.at.z) < 7.5 && h.y > MIDDLE.y - 1) water.ring(h.x, h.z, 0.35); was = { ...h }; step = 0.6; }
     },
   };
 };
@@ -155,7 +158,7 @@ class Shielded { private readonly body: FoeBody; private readonly follow: () => 
 
 /** Go to the pool: he looks at Tao's feet, and seems to approve */
 export const before: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('over'); const c = cast(game), { hero } = game, at = lawn(0, -8.4), near = lawn(0, -4.4); only(c, c.mok, c.yun, c.fei, c.eleven); c.mok.pos.y = at.y; c.mok.put(at.x, at.z, facing(at, near)); onLawn(c); c.mok.looks = () => hero.pos; let talk: Playing | null = null; const begins = (): void => { game.put('pool'); talk = among(game, 'm17/before-mok', { mok: c.mok }, 'mok'); };
+  if (fresh) game.put('over'); const c = cast(game), { hero } = game, at = lawn(0, -8.4), near = lawn(0, -4.4); only(c, c.mok, c.yun, c.fei, c.eleven); c.mok.pos.y = at.y; c.mok.put(at.x, at.z, facing(at, near)); onLawn(c); mirrored(game, c.mok.body.group, c.yun.body.group, c.fei.body.group); c.mok.looks = () => hero.pos; let talk: Playing | null = null; const begins = (): void => { game.put('pool'); talk = among(game, 'm17/before-mok', { mok: c.mok }, 'mok'); };
   return { get hands() { return talk ? 'none' as const : 'walk' as const; }, get to() { return talk ? null : near; }, skip() { if (talk) talk.skip?.(); else begins(); }, draw: (dt: number, k: number) => talk?.draw?.(dt, k), tick(dt: number) { if (!talk) { if (flat(hero.pos, near) < 1.6) begins(); return 'on'; } return talk.tick(dt); }, lens: (dt: number) => talk?.lens?.(dt) ?? null, stop() { talk?.stop(); c.mok.looks = null; } } as unknown as Playing;
 };
 
@@ -167,12 +170,12 @@ class Mok { private readonly body: FoeBody; private readonly things: ReturnType<
 /** One part of his fight, from `from` until the next one begins */
 function fights(from: Stage, next: Stage | 'won'): Beat {
   return ({ game, tries }) => {
-    const c = cast(game), words = new Words(game, 'm17/pool'); only(c, c.yun, c.fei, c.eleven); onLawn(c); game.put('pool'); if (tries) words.say('water'); let over = 0, ended = false; const pool = pools.get(game), shown = { hide: null as (() => void) | null };
+    const c = cast(game), words = new Words(game, 'm17/pool'); only(c, c.yun, c.fei, c.eleven); onLawn(c); game.put('pool'); if (tries) words.say('water'); let over = 0, ended = false; const pool = { ring: (x: number, z: number, k: number): void => pools.get(game)?.ring(x, z, k) }, shown = { hide: null as (() => void) | null };
     const on = (e: MokEvent): void => {
-      if (e.type === 'ring') { pool?.ring(e.at.x, e.at.z, 1.25); game.sound('duel_point', e.at); } if (e.type === 'first' || e.type === 'drew') game.sound('jian_swing', e.type === 'first' ? game.hero.pos : mok.foe.pos); if (e.type === 'home') game.sound('dry_fire', mok.foe.pos); if (e.type === 'rushing') words.only('rushing');
-      if (e.type === 'hide') { shown.hide = game.says('m17/second-cut.hide'); } if (e.type === 'stage' && e.stage === next) ended = true; if (e.type === 'second' && e.how === 'fell') pool?.ring(game.hero.pos.x, game.hero.pos.z, 1.6); if (e.type === 'won') { ended = true; game.sound('dry_fire', mok.foe.pos); }
+      if (e.type === 'ring') { pool.ring(e.at.x, e.at.z, 1.25); game.sound('duel_point', e.at); } if (e.type === 'first' || e.type === 'drew') game.sound('jian_swing', e.type === 'first' ? game.hero.pos : mok.foe.pos); if (e.type === 'home') game.sound('dry_fire', mok.foe.pos); if (e.type === 'rushing') words.only('rushing');
+      if (e.type === 'hide') { shown.hide = game.says('m17/second-cut.hide'); } if (e.type === 'stage' && e.stage === next) ended = true; if (e.type === 'second' && e.how === 'fell') pool.ring(game.hero.pos.x, game.hero.pos.z, 1.6); if (e.type === 'won') { ended = true; game.sound('dry_fire', mok.foe.pos); }
     };
-    const mok: MokFight = new MokFight(game.fight, { at: lawn(0, -8.4), tries, from, level: LEVEL, on }); game.wears(mok.foe, new Mok(mok.foe, game, from === 'hers')); if (from === 'hers') mok.goes();
+    const mok: MokFight = new MokFight(game.fight, { at: lawn(0, -8.4), tries, from, level: LEVEL, on }); const he = new Mok(mok.foe, game, from === 'hers'); game.wears(mok.foe, he); mirrored(game, he.group, c.yun.body.group, c.fei.body.group); if (from === 'hers') mok.goes(); if (from === 'cut') mok.mind.rests(tries ? 2 : 3.4);
     return {
       mok, duel: true, armed: true, skip() { ended = true; }, get prompt() { return mok.offer ? { ...mok.offer, hold: 1 } : null; }, get shot() { return { boom: 1.05, tilt: 0.1 }; }, /** no health bar in the last part */ get bare() { return !mok.bar; },
       tick(dt: number) { words.tick(dt); if (!ended) { mok.tick(); if (mok.state === 'lost') return 'lost'; } return ended && (over += dt) > 1.1 ? 'done' : 'on'; }, stop() { words.stop(); shown.hide?.(); mok.stop(); },
@@ -182,7 +185,7 @@ function fights(from: Stage, next: Stage | 'won'): Beat {
 export const cut = fights('cut', 'draw'), draw = fights('draw', 'hers'), hers = fights('hers', 'won');
 /** a talk with the general by the pool, with whoever else is there */
 const talks = (id: string, first: string, more: (c: Cast) => Record<string, Standing>, second?: string, did?: (game: Game, c: Cast, line: string | null) => void): Beat => ({ game, fresh }) => {
-  const c = cast(game); only(c, c.mok, c.yun, c.fei, c.eleven); if (fresh) onLawn(c); c.things.wears(id === 'break' ? 'left' : 'right'); const at = lawn(0, id === 'stamp' || id === 'leave-it-off' ? -1.6 : -8.4); c.mok.pos.y = at.y; game.put(id === 'break' ? 'pool' : 'lawn'); c.mok.put(at.x, at.z, facing(at, game.hero.pos)); const talk = among(game, `m17/${id}`, more(c), first, second); let line: string | null = null;
+  const c = cast(game); only(c, c.mok, c.yun, c.fei, c.eleven); if (fresh) onLawn(c); c.things.wears(id === 'break' ? 'left' : 'right'); const at = lawn(0, id === 'stamp' || id === 'leave-it-off' ? -1.6 : -8.4); c.mok.pos.y = at.y; game.put(id === 'break' ? 'pool' : 'lawn'); c.mok.put(at.x, at.z, facing(at, game.hero.pos)); mirrored(game, c.mok.body.group, c.yun.body.group, c.fei.body.group); const talk = among(game, `m17/${id}`, more(c), first, second); let line: string | null = null;
   return { hands: 'none', skip: () => talk.skip?.(), draw: (dt: number, k: number) => talk.draw?.(dt, k), lens: (dt: number) => talk.lens?.(dt) ?? null, tick(dt: number) { if (game.line !== line) { line = game.line; did?.(game, c, line); } return talk.tick(dt); }, stop() { talk.stop(); game.light.back?.(); } } as unknown as Playing;
 };
 /** The pool goes still. He turns the sheath round to the other hip */
