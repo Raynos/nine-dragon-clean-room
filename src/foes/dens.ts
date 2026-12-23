@@ -197,7 +197,9 @@ export class Dens {
     all.sort((a, b) => b.worth - a.worth); const n = d.tries; d.tries += 2;
     for (const { p } of all.slice(n % all.length, (n % all.length) + 2)) {
       const at = nav.nearest(p, 2.5); if (!at || off(at) < NEAREST || !f.ready(at)) continue; const way = nav.lineClear(at, to) ? [to] : nav.path(at, to, 4000); if (!way || pathLength(at, way) > 45) continue;
-      const in_ = [at]; for (const x of foes.slice(1)) in_.push(this.beside(nav, at, in_) ?? x.at); return in_;
+      const in_ = [at]; for (const x of foes.slice(1)) in_.push(this.beside(nav, at, in_) ?? x.at);
+      // (in a narrow passage there is no room beside the first: the next one stands at his post then, and if he himself is there, they come in by another way)
+      if (in_.some((q) => off(q) < 3)) continue; return in_;
     }
     return null;
   }

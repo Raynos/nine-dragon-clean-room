@@ -20,7 +20,7 @@ const road = (which: Road, z: number, away: number, degrees: number): ReturnType
 /** what is not built yet: the roads go on north and south, the stairs up and down. Nobody's folder has these names */
 const end = (which: Road, z: number, facing: number, to: string): Way => ({ at: on(which, z, -1), facing, wide: 7.6, high: 3.2, /* (he runs up a wall and pulls himself over it: under the upper road there is no more room, on it there is) */ over: which === 'low' ? 5 : 8, to }), flight = (x: number, y: number, z: number, to: string, facing = 0, over = 0): Way => ({ at: { x, y, z }, facing, wide: 1.7, high: 2.3, over, to });
 export const card: Card = {
-  id: 'coffin-row', number: 8, name: 'Coffin Row',
+  open: true, id: 'coffin-row', number: 8, name: 'Coffin Row',
   box: { min: { x: -112, y: LOWER - 3, z: -126 }, max: { x: -78, y: UPPER + 8, z: -48 } },
   // both roads with all that stands on them, a plate each: drawn anew, and as firm as they were
   covers: [...LOW.map((p) => [p, -5.6, 7] as const), ...HIGH.map((p) => [p, -5.6, 9.5] as const)].map(([[x, z, top], down, up]) => ({ min: { x: x - 8, y: top + down, z: z - 3.9 }, max: { x: x + 5, y: top + up, z: z + 3.9 } })),
