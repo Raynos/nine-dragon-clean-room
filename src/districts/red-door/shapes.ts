@@ -10,7 +10,7 @@ import { build, dress, facade } from '../../look/street/dress';
 import { streetShapes } from '../../look/street/look';
 import { joinRails, type StreetPlan } from '../../look/street/plan';
 import { theatreOf } from '../../look/street/terrace';
-import { ALONG, spot, withLane } from '../../look/street/where';
+import { inLane, ALONG, spot, withLane } from '../../look/street/where';
 import { PLAN } from '../../one/m6/terrace';
 import { settledBy } from '../../zone/city/district';
 import type { Shapes } from '../../zone/city/shapes';
@@ -35,9 +35,9 @@ const BARE = new Set(['15.299', 'the front goes on', 'the gap beside it']), FALL
 /** The walls that look into the two gaps beside the theatre and that no street runs along: from left to right as whoever stands before them sees them, metres
  *  along the theatre's wall and out from it; from which height to which over the terrace. As deep as one looks in, and along the passage to the lane as far as it goes */
 /** (the first two are the theatre's own; the tall house's stands behind it, and is short where fallen.ts shows its torn rooms) */
-const GABLES = [[-1.16, -14.4, -1.16, -0.5, 0.7, 50], [23.16, -0.5, 23.16, -6.5, 0.7, 50], [-8.05, -2.44, -5, -16.4, 0, 31], [26.95, -6.5, 26.95, 4.5, 0.6, 56.5], /* the small house on the stair tower: its two bare sides */ [-14.73, .69, -18.03, .11, 0, 5.9], [-16.06, 8.1, -15.36, 4.16, 0, 5.9], /* before the plain city's walls: left of the slit's shutter, across the drop behind the lane's rail, and the lane's last house */ [-6.4, -21.23, 1.78, -18.2, 0, 31], [-33.2, -29.64, -17.6, -24.28, -4, 31], [-22.78, -20.32, -34.2, -22.72, 0, 30], /* the stair tower's side under the paving, which one sees over the rail from the travel stop */ [-15.16, 9.7, -13.96, 2.95, -16.8, -.5]] as const;
+const GABLES = [[-1.16, -14.4, -1.16, -0.5, 0.7, 50], [23.16, -0.5, 23.16, -6.5, 0.7, 50], [-8.05, -2.44, -5, -16.4, 0, 31], [26.95, -6.5, 26.95, 4.5, 0.6, 56.5], /* the small house on the stair tower: its two bare sides */ [-14.73, .69, -18.03, .11, 0, 5.9], [-16.06, 8.1, -15.36, 4.16, 0, 5.9], /* before the plain city's walls: left of the slit's shutter, across the drop behind the lane's rail, and the lane's last house */ /* (its north end stands forward: the city's own land came through it, black) */ [-6.4, -20.87, 1.78, -18.2, 0, 31], [-33.2, -29.64, -17.6, -24.28, -4, 31], [-22.78, -20.32, -34.2, -22.72, 0, 30], /* the stair tower's side under the paving, which one sees over the rail from the travel stop */ [-15.16, 9.7, -13.96, 2.95, -16.8, -.5]] as const;
 /** where no street of the kit runs and one walks all the same: the passage to the lane, the foot of the theatre's wall and the gap at its other side. From, to, near, far */
-const FLOORS = [[-14.6, -9, -4.6, 5.6], [-9, 0, -19, 1.6], [0, 3.6, -19.5, -14.2], [0, 23, 0, 1.6], [23, 29.5, -7, 5.2]] as const, SLABS: Paint = { scan: 'paving-slabs', tint: [.62, .6, .6], wet: .8, grime: .55 };
+const FLOORS = [[-14.6, -9, -4.6, 5.6], [-9, 0, -19, 1.6], [0, 3.6, -19.5, -14.2], [0, 23, 0, 1.6], [23, 29.5, -7, 5.2]] as const, /** a strip under the lane's paving, up to the wall opposite the passage */ STRIP = [-6.4, 1.8, -21, -18] as const, SLABS: Paint = { scan: 'paving-slabs', tint: [.62, .6, .6], wet: .8, grime: .55 };
 /** the two houses' foundations stand out from under their walls, plain: a skirt of stained concrete round each. From, to, near, far, how high */
 const SKIRTS = [[-1.35, 14.4, -14.3, .335, .71], [18.3, 23.36, -14.3, .335, .71], [26.62, 43.4, -7.9, 4.88, .62]] as const, SKIRT: Paint = { scan: 'concrete-stained', tint: [.5, .47, .43], wet: .5, grime: .95 };
 /** bulbs under an enamel shade on the walls beside the passage and the way north, which had not one lamp: metres along, out, and which way the wall looks */
@@ -56,7 +56,7 @@ const SHEETS: readonly Paint[] = [{ scan: 'roof-tin', tint: [.75, .4, .3], grime
 const GLOWS = [[1, .5, .18], [1, .62, .3], [.55, .8, 1], [1, .38, .14]] as const, DIM: Paint = { scan: 'plain', tint: [.03, .034, .04], wet: .6 };
 const own = (b: Block, down: boolean): void => {
   const w = b.walls, on = (s: number, q: number, up: number): V3 => { const [x, y, z] = spot(s, q, up); return [x, y, z]; };
-  for (const [s0, s1, q0, q1] of FLOORS) w.quad(on(s0, q1, .02), on(s1, q1, .02), on(s1, q0, .02), on(s0, q0, .02), SLABS, { uv: [[s0, -q1], [s1, -q1], [s1, -q0], [s0, -q0]] });
+  for (const [k, [s0, s1, q0, q1]] of [...FLOORS, STRIP].entries()) { const up = k < FLOORS.length ? .02 : .008; w.quad(on(s0, q1, up), on(s1, q1, up), on(s1, q0, up), on(s0, q0, up), SLABS, { uv: [[s0, -q1], [s1, -q1], [s1, -q0], [s0, -q0]] }); }
   w.at(on(0, 0, 0), ALONG.turn, () => {
     for (const [s0, s1, q0, q1, high] of down ? SKIRTS.slice(2) : SKIRTS) w.box([s0, -.1, q0], [s1, high, q1], SKIRT, { bevel: .02 });
     if (!down) for (const [s0, s1, q0, q1, high] of STOOP) w.box([s0, -.1, q0], [s1, high, q1], STONE, { bevel: .02 });
@@ -117,6 +117,13 @@ const HILL: Face = {
   foot: 192.5, lean: [-ALONG.out[0] * .059, -ALONG.out[1] * .059], low: 192, high: 250, seed: 61, open: ([x, , z], top) => top < 205 && spot(1, 0)[0] * ALONG.u[0] + spot(1, 0)[2] * ALONG.u[1] > x * ALONG.u[0] + z * ALONG.u[1],
 };
 
+/** The rock beside the kitchens' lane, from the wall opposite the passage to the first house across the drop. The kit puts its rock behind its line, and there the city's own
+ *  land stands before it, which no lamp lights: a black hole 12 m long. Measured like the hill; both ends run in behind their walls */
+const LANE_ROCK: Face = {
+  line: ([[1.4, 5.2], [2.6, 4.85], [4, 4.75], [6, 4.95], [8, 5], [10, 5.15], [12, 5.3], [13.2, 5.45], [14.2, 5.9], [15.2, 6.4]] as const).map(([s, q]) => { const [x, , z] = inLane(s, q); return [x, z] as const; }),
+  foot: 192, lean: [.8588 * .057, -.5123 * .057], low: 192, high: 218, seed: 23,
+};
+
 /** The kit's two strong lamps over the middle of the way washed the theatre's wall in one flat orange. Here they are weaker and paler, and the small ones on the
  *  wall itself brighter and shorter: a warm pool under each, and dark plaster between them */
 const pools = (lamps: readonly Lamp[]): Lamp[] => lamps.map((l): Lamp => {
@@ -130,7 +137,8 @@ export const planNow = (): StreetPlan => (lies() ? FALLEN_PLAN : TERRACE_PLAN);
 export const shapes: Shapes = () => {
   const down = lies() ? fallen() : null, plan = planNow(); let b!: Block;
   const theatre = down ? null : theatreOf(plan, { leaves: 'new' }), { look, lamps, prints, solids } = streetShapes(plan, (block) => { b = block; theatre?.(block); own(block, !!down); lowRoof(block); if (!down) beams(block); if (down) down.draw(block); else stairhead(block); });
-  if (down) { rockface(look.rock, HILL); look.lens = [...(look.lens ?? []), ...rockLens(HILL, 7).map((q) => ({ ...q, yaw: 2 * Math.atan2(q.rot.y, q.rot.w) }))]; } else prints.push(...headSigns());
+  for (const [f, rows] of down ? [[HILL, 7], [LANE_ROCK, 3]] as const : [[LANE_ROCK, 3]] as const) { rockface(look.rock, f); look.lens = [...(look.lens ?? []), ...rockLens(f, rows).map((q) => ({ ...q, yaw: 2 * Math.atan2(q.rot.y, q.rot.w) }))]; }
+  if (!down) prints.push(...headSigns());
   for (const more of MORE) {
     const { pieces, solids: walls } = dress(more); for (const p of pieces) build(p, b, look.wet, prints);
     hangByHand(more.id, b); solids.push(...walls.map((q) => ({ ...q, yaw: q.rot ? 2 * Math.atan2(q.rot.y, q.rot.w) : 0 })), ...handSolids(more.id));
