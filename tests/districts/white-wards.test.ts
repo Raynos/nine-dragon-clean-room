@@ -27,6 +27,9 @@ describe('White Wards', () => {
     for (let bay = -1; bay < 13; bay++) for (const x of [-2, -1, 0, 1, 2]) { const p = on(bay, x, 0, 2.6); expect(hit(p[0], p[1], p[2]), `bay ${bay} at ${x}`).toBe(false); }
     for (let bay = -1; bay <= 13; bay++) for (const x of [-3, -1.5, 0]) { const p = on(bay, x, 0, 4.35); expect(hit(p[0], p[1], p[2], 0.05), `rail ${bay} at ${x}`).toBe(true); }
   });
+  it('gives its gang a floor of its own, for the city\'s ways end before the yard', () => {
+    for (const c of zone.camps) { expect(c.roof, c.id).toBeDefined(); const { min, max } = c.roof!; for (const f of c.bands.flat()) for (const k of ['x', 'y', 'z'] as const) { expect(f.at[k]).toBeGreaterThan(min[k]); expect(f.at[k]).toBeLessThan(max[k]); } }
+  });
   it('has what glows on its own front, and nothing in the middle of the hollow', () => {
     for (const name of ['wards-air', 'wards-cold', 'wards-tooth', 'wards-eye', 'wards-foot']) { const all = cut(made.look.shapes[name]!, 200); expect(all.length, name).toBeGreaterThan(0); for (const g of all) { const p = g.getAttribute('position')!; for (let i = 0; i < p.count; i += 7) expect(Math.hypot(p.getX(i), p.getZ(i)), name).toBeGreaterThan(16); } }
   });

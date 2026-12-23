@@ -110,12 +110,12 @@ const INSIDE: Readonly<Record<number, (k: Kit) => void>> = {
   },
   10: (k) => { over(k, 1.5, 3.9, 2.0, 1.72, () => foot(k.s, k.glow.foot), L.foot); },
   // a yard between two walls: laundry bins, stretchers on end, and whoever holds it
-  12: ({ s, glow }) => { bare(s, glow.cold, { deep: 6.2, high: 4.5, lit: 0.7 }); },
+  12: ({ s, glow }) => { bare(s, glow.cold, { deep: 5.9, high: 4.5, lit: 0.7 }); },
   // the last room, and the white door in it
-  13: ({ s, glow }) => { bare(s, glow.cold, { deep: 3.2, lit: 1.3 }); s.at([-0.9, 0.03, -3.18], 0, () => { s.box([-0.62, 0, 0], [0.62, 2.3, 0.07], W.frame, { bevel: 0.012 }); s.box([-0.54, 0.02, 0.04], [0.54, 2.22, 0.1], W.enamel, { bevel: 0.02 }); s.box([-0.34, 1.2, 0.1], [0.34, 1.95, 0.108], { scan: 'plain', tint: [0.8, 0.94, 1], glow: 0.4 }); s.box([0.36, 0.95, 0.1], [0.42, 1.2, 0.15], W.chrome, { bevel: 0.012 }); s.lamp({ at: [0, 1.6, 0.7], colour: L.cold, power: 12, reach: 4, kind: 'room' }); }); },
+  13: ({ s, glow }) => { bare(s, glow.cold, { deep: 3.2, lit: 0.55 }); s.at([-0.9, 0.03, -3.18], 0, () => { s.box([-0.62, 0, 0], [0.62, 2.3, 0.07], W.frame, { bevel: 0.012 }); s.box([-0.54, 0.02, 0.04], [0.54, 2.22, 0.1], W.enamel, { bevel: 0.02 }); s.box([-0.34, 1.2, 0.1], [0.34, 1.95, 0.108], { scan: 'plain', tint: [0.8, 0.94, 1], glow: 0.4 }); s.box([0.36, 0.95, 0.1], [0.42, 1.2, 0.15], W.chrome, { bevel: 0.012 }); s.lamp({ at: [0, 1.6, 0.7], colour: L.cold, power: 12, reach: 4, kind: 'room' }); }); },
 };
 function ward({ s, glow }: Kit, seed: number): void {
-  bare(s, glow.cold, { deep: 6.2, lit: 1.2 }); for (const [i, b] of BEDS.filter((q) => q.bay === seed + 2).entries()) if (hash2(seed, i) < 0.75) s.at([b.x, 0.03, b.z], b.turn, () => sleeper(s, seed * 3 + i)); s.box([-2.4, 0.0, -0.3], [2.4, 0.64, -0.24], W.jade);
+  bare(s, glow.cold, { deep: 5.9, lit: 1.2 }); for (const [i, b] of BEDS.filter((q) => q.bay === seed + 2).entries()) if (hash2(seed, i) < 0.75) s.at([b.x, 0.03, b.z], b.turn, () => sleeper(s, seed * 3 + i)); s.box([-2.4, 0.0, -0.3], [2.4, 0.64, -0.24], W.jade);
 }
 
 export function front(k: Kit, f: Front, far = false): void {
