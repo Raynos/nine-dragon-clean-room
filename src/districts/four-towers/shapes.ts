@@ -34,6 +34,7 @@ export function furnishings(): Flat[] {
 const there = (t: { x: number; z: number; turn: number }, q: Flat): Flat => ({ ...q, ...moved(t, q.x, q.z), yaw: q.yaw + t.turn * Math.PI / 180 });
 /** the lobby's glass and the columns before it */
 const FOOT: readonly Flat[] = [span(LOBBY.x - .05, RAFT, -136.8, LOBBY.x + .15, RAFT + 9.4, -110.8), ...COLUMNS.map((q) => span(COLUMN.x - COLUMN.half, RAFT, q - COLUMN.half, COLUMN.x + COLUMN.half, A.sill, q + COLUMN.half))];
+export const stops = ({ yaw, ...q }: Flat): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
 /** what of ours one bumps into or stands on */
 export function solidsOf(): Flat[] {
   const { x, z, wide, high } = DOOR, top = ROCK + LANE.high + .12, e = wide / 2;
@@ -60,7 +61,6 @@ const BODY: readonly Flat[] = [span(LOBBY.back, RAFT, -132.8, 158.2, A.sill, -11
 export const drawn = (): { b: Block; wet: Shape } => { const b = new Block({ ground: Y }), wet = new Shape(); paving(wet); courtFloor(wet); water(wet); laneFloor(wet); rails(b.walls); furniture(b); tower(b.walls); gardenTower(b.walls, b.leaves); north(b); party(b.walls); lane(b); court(b); return { b, wet }; };
 export const shapes: Shapes = () => {
   const { b, wet } = drawn(), own = solidsOf(), shade = [...own.filter((q) => q.hx * q.hz > .2 && q.y < A.ball), ...BODY];
-  const stops = ({ yaw, ...q }: Flat): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
   const way = [ROAD.from + .5, -222, -213, -204, -195, -186, -177, -168, -157, -145, -137, -129, -121, -113, -105, ROAD.to - .5].map((z) => ({ at: [(edge(z) + east(z)) / 2 + .7, Y, z] as const, free: 4 })), open = [139, 143, 147.2, 151, 154].map((x) => ({ at: [x, Y, -106.6] as const, free: 4 })), back = [LANE.x0 + .6, 145, 154, LIFT.x - .4].map((x) => ({ at: [x, ROCK, (LANE.z0 + LANE.z1) / 2] as const, free: 2.2 }));
   const lens = [way, open, back].flatMap((w) => overWay([b.walls, b.awnings], shade, w));
   return { look: { shapes: { 'four-towers': b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, rock: b.rock, wet, lens }, lamps: b.walls.lamps, prints: [], solids: shade, ground: { solids: own.map(stops) } };

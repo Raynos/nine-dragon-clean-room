@@ -33,8 +33,10 @@ export const zone: Ground = {
     { id: 'four-towers.the-names', name: 'Not on the list', text: 'Beat the guards before the garden tower', of: 3, counts: from(NAMES), at: at(names, 0, 0) },
     { id: 'four-towers.the-lane', name: 'Out of the lane', text: "Beat the hired blades in the servants' lane", of: 3, counts: from(BLADES), at: at(blades, 0, 0) },
   ],
-  finds: { views: [], hidden: [
+  finds: { views: [{ id: 'road-end', name: 'The end of Tower Road', on: spot(133.2, -229.2, -120), from: 175 * RAD, to: 275 * RAD, shows: 90, down: .12 }], hidden: [
     { id: 'lane-end', look: 'satchel', on: spot(160.8, LANE.z0 + .55, -60, ROCK), holds: { pockets: 14 } },
     { id: 'behind-tree', look: 'bundle', paint: 'red', on: spot(128.95, -165.6, 30), holds: { pockets: 10 } },
+    { id: 'by-the-bench', look: 'satchel', on: spot(129.75, -212.6, 80), holds: { pockets: 12 } },
+    { id: 'court-hedge', look: 'bundle', on: spot(153.9, -97.1, -45), holds: { pockets: 12 } },
   ] },
 };
