@@ -22,5 +22,5 @@ export const card: Card = {
   // what the city has painted on the backs of the low houses, which nobody sees from here
   unpainted: [{ min: { x: -171, y: 63.9, z: 190 }, max: { x: -126, y: 100, z: 218.9 } }, { min: { x: -168.2, y: 63.9, z: 242 }, max: { x: -140, y: 100, z: 249 } }, { min: { x: -153.4, y: 63.9, z: 218 }, max: { x: -143, y: 100, z: 223.2 } }],
   spots: { /** where he gets up after he was beaten */ rise: mark(PIECE.from + 3, -3), end: mark(PIECE.to - 3, -2), gallery: { at: { x: beyond(10, .9, 0)[0], y: 65.08, z: beyond(10, .9, 0)[2] }, facing: -113 * Math.PI / 180 }, lane: at(-142, GROUND, 233.5, -90), yard: at(-158, GROUND, 230, -90), foot: at(-166.5, GROUND, 234, 180), half: at(-165.7, LANDINGS[5]!.y, 233.4, 90), head: at(-168.1, HEAD.y, 232, 180) },
-  stops: {},
+  open: true, stops: {},
 };

@@ -4,7 +4,6 @@ import { Shape, type V3 } from '../../look/parts/shape';
 import type { Shapes } from '../../zone/city/shapes';
 import { PAVING, SLAB, cooling, flat, ribbon, steps, stops, type Flat } from '../foundry/shapes';
 import { DEEP, FLOOR, south, spot } from '../foundry/where';
-import { yardStair } from '../yard-stair/open';
 import { BRICK, IRON, RUST, STEEL, TIN, works } from '../foundry/works';
 import { AT, COOLING, FRAME, GLOWS, PIECE, ROLLS, SHOPS, STACKS, TABLE, TURN, WHEEL, byTable } from './where';
 
@@ -75,7 +74,7 @@ function walls(s: Shape): void { for (const g of WALLS) s.at([g.x, FLOOR, g.z], 
 const END = { s: 143.9, half: 8.7, high: 6.1 } as const;
 function gate(s: Shape): void {
   s.at(spot(END.s, 0), south(END.s) + 180, () => {
-    const { half, high } = END, back = yardStair() ? .34 - half : 0; for (const x of [-half, half]) { s.box([x - .45, 0, -.35], [x + .45, high + .5, .35], BRICK, { bevel: .03, skip: 'y' }); s.box([x - .55, high + .5, -.45], [x + .55, high + .66, .45], IRON, { bevel: .02 }); }
+    const { half, high } = END, back = .34 - half; for (const x of [-half, half]) { s.box([x - .45, 0, -.35], [x + .45, high + .5, .35], BRICK, { bevel: .03, skip: 'y' }); s.box([x - .55, high + .5, -.45], [x + .55, high + .66, .45], IRON, { bevel: .02 }); }
     for (const [k, paint] of [[-1, TIN], [1, { ...TIN, tint: [.42, .3, .24] as [number, number, number] }]] as const) {
       const a = k < 0 ? -half + .4 : .06 + back, b = k < 0 ? .1 : half - .4 + back, z = k < 0 ? 0 : .12; s.box([a, .08, z - .04], [b, high, z], paint, { skip: 'y' });
       for (let x = a + .2; x < b; x += .42) s.box([x, .1, z], [x + .09, high - .05, z + .035], paint, { skip: 'yYz' }); for (const y of [.12, 1.5, 3.2, 4.9, high - .16]) s.box([a, y, z + .02], [b, y + .13, z + .08], RUST, { bevel: .01, skip: 'z' });

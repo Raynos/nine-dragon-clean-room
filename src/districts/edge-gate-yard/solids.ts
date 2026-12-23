@@ -6,14 +6,13 @@ import { BOX, DESK, GAP, HOUSE, LEVERS, LIFT, PILES, RIM, SHED, STAIR, STOVE, YA
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, tone: Solid['tone'] = 'wall'): Solid => ({ tone, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
 /** the steps up to the signal box: how many, how high and how deep each is (box.ts draws them) */
 export const STEPS = { n: 22, rise: (BOX.floor - YARD) / 22, run: (STAIR.head - STAIR.foot) / 22 } as const;
-/** `way`: the gap in the east fence is open */
-export function solids(way = false): Solid[] {
+export function solids(): Solid[] {
   const y = YARD, { west: w, east: e, north: n, south: o, floor: f, sill, eaves } = BOX, t = .1, fence = 2.4, posts = [w + .15, e - .15].flatMap((x) => [n + .15, o - .15].map((z) => [x, z] as const));
   return [
     // the sheds' fronts, holes and all: whoever went in would only stand before the next wall
     box(SHED.west - .1, SHED.east + .1, y, y + SHED.high + .7, RIM.north - .3, RIM.north), box(SHED.west - .1, SHED.east + .1, y, y + SHED.high + .7, RIM.south, RIM.south + .3),
     box(RIM.west, SHED.west, y, y + fence, RIM.north - .1, RIM.north + .1), box(SHED.east, RIM.east, y, y + fence, RIM.north - .1, RIM.north + .1), box(SHED.east, RIM.east, y, y + fence, RIM.south - .1, RIM.south + .1),
-    box(RIM.east - .1, RIM.east + .1, y, y + fence, RIM.north, GAP.z - GAP.half), box(RIM.east - .1, RIM.east + .1, y, y + fence, GAP.z + GAP.half, RIM.south), ...(way ? [] : [box(RIM.east - .06, RIM.east + .06, y, y + fence, GAP.z - GAP.half, GAP.z + GAP.half)]),
+    box(RIM.east - .1, RIM.east + .1, y, y + fence, RIM.north, GAP.z - GAP.half), box(RIM.east - .1, RIM.east + .1, y, y + fence, GAP.z + GAP.half, RIM.south),
     box(RIM.west - .12, RIM.west + .04, y, y + 1.12, RIM.north, STAIR.foot),
     ...PILES.map(([x, z, hx, hz, high]) => box(ZERO.x + x - hx, ZERO.x + x + hx, y, y + high, ZERO.z + z - hz, ZERO.z + z + hz)),
     box(HOUSE.west, HOUSE.east, y, y + HOUSE.high + .14, HOUSE.north, HOUSE.south), box(LIFT.x - LIFT.half - .07, LIFT.x + LIFT.half + .07, y, y + 3.4, LIFT.z - LIFT.half - .07, LIFT.z + LIFT.half + .07),

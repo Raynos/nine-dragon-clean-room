@@ -1,21 +1,18 @@
 // Which open districts a new player can walk to from the square, by the ways in their cards: between two that are open a way named by either side is free (only a shut one gets a
 // shutter), unless a mission still locks it. The cards say it, not a body: that a way can really be walked is for tools/walks.
-// OWED lists those he can't walk to yet. It only shrinks: whoever opens a way takes its lines out.
 import { expect, it } from 'vitest';
 import type { Vec } from '../../src/core/hook';
 import { CARDS, type Box } from '../../src/zone/city/district';
 import { doors, long, otherEnd, road } from '../../src/zone/city/road';
 import { all as floors } from './follows';
 
-/** the Hanging Village and what lies behind it: its way is the public stair at Kitchen Line's northern end, 250 to 325 (../../src/districts/cliff-stair, being built); and the freight yard, whose stair comes after it: until then only its travel stop leads there */
-const OWED: readonly string[] = ['edge-gate-yard'];
 /** a hall behind one door of an open district, and the mission that opens this door: it waits by design, and is reached on foot after it */
 const WAITS: Readonly<Record<string, string>> = { 'first-station-wheels': 'm12' };
 const open = CARDS.filter((c) => c.open), gates = doors(CARDS, () => false), spot = (id: string, name: string) => CARDS.find((c) => c.id === id)!.spots[name]!.at;
 const reached = (to: typeof gates): Set<string> => { const seen = new Set(['dragon-gate']), todo = [...seen]; while (todo.length) for (const w of to.get(todo.pop()!) ?? []) if (!seen.has(w.to)) { seen.add(w.to); todo.push(w.to); } return seen; };
-it('from the square he can walk to every open district that isn\'t owed', () => {
+it('from the square he can walk to every open district but the one that waits for a mission', () => {
   const seen = reached(gates), not = open.map((c) => c.id).filter((id) => !seen.has(id)).sort(), locked = open.flatMap((c) => (c.ways ?? []).filter((w) => w.until).map((w) => `${c.id} to ${w.to} after ${w.until}`));
-  console.log(`ON FOOT ${seen.size} of ${open.length} open cards; not: ${not.join(', ')}\nlocked: ${locked.join('; ')}`); expect(not).toEqual([...OWED, ...Object.keys(WAITS)].sort());
+  console.log(`ON FOOT ${seen.size} of ${open.length} open cards; not: ${not.join(', ')}\nlocked: ${locked.join('; ')}`); expect(not).toEqual(Object.keys(WAITS).sort());
   for (const [id, mission] of Object.entries(WAITS)) expect(reached(doors(CARDS, (m) => m === mission)).has(id), `${id} after ${mission}`).toBe(true);
 });
 // (Kitchen Line named the Hanging Village, 83 m over its gate, and Porters' Row the market halls, 200 m away: with both sides open neither had a shutter, 23 December 2026)

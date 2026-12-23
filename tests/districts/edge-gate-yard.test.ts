@@ -17,9 +17,8 @@ describe('the freight yard', () => {
   it('leaves the way of the rolling cars free', () => {
     for (let t = 0; t < 40; t += .5) for (const { x, z } of rolling(t)) if (z > RIM.north + ROLLS.long && z < RIM.south - ROLLS.long) for (const dx of [-ROLLS.half, 0, ROLLS.half]) for (const dz of [-ROLLS.long, 0, ROLLS.long]) expect(inTheWay(x + dx, z + dz, YARD, .02), `${t} s, ${x} ${z}`).toEqual([]);
   });
-  it('opens its east fence only for whoever may come on foot', () => {
-    expect(inTheWay(RIM.east, GAP.z, YARD, .3).length).toBeGreaterThan(0);
-    const open = solids(true).filter((s) => !s.edge && !s.rot); expect(inTheWay(RIM.east, GAP.z, YARD, .4, open)).toEqual([]);
+  it('lets him through the gap in its east fence, where the iron stair comes up', () => {
+    const open = solids().filter((s) => !s.edge && !s.rot); expect(inTheWay(RIM.east, GAP.z, YARD, .4, open)).toEqual([]);
   });
   it('sets him on a free floor at each of its spots', () => { for (const [name, { at }] of Object.entries(card.spots)) { expect([YARD, BOX.floor], name).toContain(+(at.y - .05).toFixed(3)); expect(inTheWay(at.x, at.z, at.y - .05, .3), name).toEqual([]); } });
   it('lets the train go or stand, and opens the hatches only when it is stopped', () => {
