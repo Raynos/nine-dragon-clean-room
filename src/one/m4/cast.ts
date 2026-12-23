@@ -4,10 +4,10 @@ import type { GangRole } from '../../hero/gang';
 import { Standing, headed, shot, type Stands } from '../standing';
 import { under } from '../m2/talks';
 import { GLUE, PENG } from '../m5-folk';
-import { FEI, FONG, GUEST, HO, KANG, RAIN_TALKS, YUN } from './folk';
+import { FEI, FONG, GUEST, HO, KANG, LATE, RAIN_TALKS, YUN } from './folk';
 
 /** whose finished head is there */
-const HEADS = new Map<GangRole, string>([[FONG, 'mrs-fong'], [KANG, 'kang'], [GUEST, 'kang'], [HO, 'ho'], [YUN, 'yun'], [FEI, 'fei'], [RAIN_TALKS, 'madam-rain'], [PENG, 'tea-seller'], [GLUE, 'roofer']]);
+const HEADS = new Map<GangRole, string>([[FONG, 'mrs-fong'], [KANG, 'kang'], [GUEST, 'kang'], [HO, 'ho'], [YUN, 'yun'], [FEI, 'fei'], [RAIN_TALKS, 'madam-rain'], [PENG, 'tea-seller'], [GLUE, 'roofer'], [LATE, 'latecomer']]);
 
 export class Cast implements Extra {
   private readonly all = new Map<string, Standing>(); private readonly heads = new Set<Promise<void>>();
