@@ -30,6 +30,7 @@ import { Edge, closed, gateSolid, shuts } from '../../src/zone/city/edge';
 import { unpackLand, type Land } from '../../src/zone/city/land';
 import { undress } from '../../src/zone/city/undress';
 import { dropsIn, type Drop } from '../../tools/zone/find-drops';
+import { RIM as YARD_RIM } from '../../src/districts/edge-gate-yard/where';
 import { CORNER, D, HALF } from '../../src/districts/wire-bridge/where';
 import { drawnFloors, floorsIn, spotsOf, type Hole } from '../../tools/zone/find-floors';
 import { areasOf, bareIn, railsIn, type Bare, type Rail } from '../../tools/zone/find-rails';
@@ -46,6 +47,7 @@ const HOLLOW: Readonly<Record<string, readonly [places: number, whose: string]>>
  *  still red. That he does not get over that railing, the leaps in the same test say */
 const OUTSIDE: Readonly<Record<string, readonly [is: (at: Hole['at']) => boolean, what: string]>> = {
   'wire-bridge': [({ x, z }) => { const [dx, dz] = [x - CORNER[0], z - CORNER[1]]; return D[0] * dx + D[1] * dz > 0 && D[0] * dz - D[1] * dx < -(HALF + .12); }, 'the cables on their brackets, on the cliff side'],
+  'edge-gate-yard': [({ x, z }) => z > YARD_RIM.south + .3 || x < YARD_RIM.west - .12, 'the ground inside the south shed, behind its firm front, and the two landing planks of the line beyond the west railing'],
 };
 /** Known: over how many edges of an open district a leap ends in his death, or where the floor map knows no way on, whose it is, and what about it. A number may only go down. It is
  *  tried on the server (drops-hold.test.ts), and here by: node tools/zone/rails.mjs --drops <id> */
