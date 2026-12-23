@@ -59,7 +59,7 @@ export function skinMaterial(head: Head, today: Wear, shut: N, clay = false, gra
     const low = vec2(p.x.sub(c[0]).div(17), p.y.sub(c[1] - 14).add(p.x.sub(c[0]).mul(p.x.sub(c[0])).mul(-.012)).div(6.5));
     colour = colour.mul(mix(vec3(1), vec3(.80, .70, .74), smoothstep(1, .2, length(low)).mul(today.tired)));
     const off = p.sub(vec3(...c)).div(vec3(17, 10, 30)), on = smoothstep(1, .55, length(vec3(off.x, off.y.sub(.1), off.z.sub(.5).mul(.6)))).mul(i ? shut.y : shut.x);
-    colour = mix(colour, texture(head.color).level(6).rgb.mul(vec3(.80, .70, .66)).mul(blotch.mul(.12).add(1)), on.mul(.82));
+    colour = mix(colour, texture(head.color).level(/* (as soft in a picture of half the size) */ Math.log2(((head.color.image as { width?: number } | undefined)?.width ?? 2048) / 32)).rgb.mul(vec3(.80, .70, .66)).mul(blotch.mul(.12).add(1)), on.mul(.82));
   }
   m.colorNode = clay ? vec3(.42, .39, .37) : colour;
   // rain and sweat lie on the brow and the ridge of the nose

@@ -36,18 +36,23 @@ const url = (path: string): string => { const u = urls[`./heads/${path}`]; if (!
 
 const pictures = new Map<string, Promise<THREE.Texture>>();
 /** each file once: the hair's sheet is the same for many heads */
-function picture(path: string, colour: boolean): Promise<THREE.Texture> {
-  let is = pictures.get(path); if (!is) { is = fetched(path, colour); pictures.set(path, is); is.catch(() => pictures.delete(path)); } return is;
+function picture(path: string, colour: boolean, half = false): Promise<THREE.Texture> {
+  const key = half ? `${path} half` : path; let is = pictures.get(key); if (!is) { is = fetched(path, colour, half); pictures.set(key, is); is.catch(() => pictures.delete(key)); } return is;
 }
-/** Nobody is on the screen (he goes to another place): the heads' pictures leave the graphics card, some 67 MB for each person. They stay in memory, and go up again by themselves with the next body that wears them */
+/** Nobody is on the screen (he goes to another place): the heads' pictures leave the graphics card, some 67 MB for each person with a close head and 17 MB for everybody else. They stay in memory, and go up again by themselves with the next body that wears them */
 export function headsRest(): void { for (const p of pictures.values()) void p.then((t) => t.dispose()).catch(() => { /* (it never came) */ }); }
-async function fetched(path: string, colour: boolean): Promise<THREE.Texture> {
-  const p = await new THREE.TextureLoader().loadAsync(url(path));
+/** the side of a picture in points, for whoever is not seen from close by: half of what the files have, so a quarter of the memory */ const HALF = 1024;
+async function halved(path: string): Promise<THREE.Texture> {
+  const r = await fetch(url(path)); if (!r.ok) throw new Error(`${path}: ${r.status}`);
+  const p = new THREE.Texture(await createImageBitmap(await r.blob(), { resizeWidth: HALF, resizeHeight: HALF, resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); p.needsUpdate = true; return p;
+}
+async function fetched(path: string, colour: boolean, half: boolean): Promise<THREE.Texture> {
+  const p = await (half ? halved(path) : new THREE.TextureLoader().loadAsync(url(path)));
   p.flipY = false; p.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; p.anisotropy = 8;
   return p;
 }
 
-/** `sizes`: only the files needed, 'play' for the game's size, 'far' for a figure seen whole, 'close' and 'hair' for the full one */
+/** `sizes`: only the files needed, 'play' for the game's size, 'far' for a figure seen whole, 'close' and 'hair' for the full one. Without 'close' the pictures of the skin come at half their size */
 export function readHead(name: string, sizes: string[]): Promise<Head> {
   const key = [name, ...sizes].join(); let one = read.get(key);
   if (!one) { one = load(name, sizes); read.set(key, one); one.catch(() => read.delete(key)); } // (a second body with the same head shares its files and pictures)
@@ -55,11 +60,12 @@ export function readHead(name: string, sizes: string[]): Promise<Head> {
 }
 const read = new Map<string, Promise<Head>>();
 async function load(name: string, sizes: string[]): Promise<Head> {
+  const half = !sizes.includes('close');
   const get = async (f: string): Promise<Response> => { const r = await fetch(url(`${name}/${f}`)); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
   const info = get('head.json').then((r) => r.json() as Promise<HeadFile>);
   const [file, bins, color, detail, mask, teeth, locks] = await Promise.all([
     info, Promise.all(sizes.map((f) => get(`${f}.bin`).then((r) => r.arrayBuffer()))),
-    picture(`${name}/color.webp`, true), picture(`${name}/detail.webp`, false), picture(`${name}/mask.webp`, false), picture(`${name}/teeth.webp`, true), info.then((f) => picture(f.cards ? 'cards.webp' : 'locks.webp', false)),
+    picture(`${name}/color.webp`, true, half), picture(`${name}/detail.webp`, false, half), picture(`${name}/mask.webp`, false, half), picture(`${name}/teeth.webp`, true), info.then((f) => picture(f.cards ? 'cards.webp' : 'locks.webp', false)),
   ]);
   return { file, data: Object.fromEntries(sizes.map((f, i) => [f, bins[i]])), color, detail, mask, teeth, locks };
 }
