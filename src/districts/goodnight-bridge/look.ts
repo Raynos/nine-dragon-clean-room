@@ -7,8 +7,10 @@ import type { Asked, Looks } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
 import { blown } from './blown';
 import { card } from './card';
+import { furniture } from './furniture';
 import { hands } from './hands';
 import { PLAN } from './plan';
+import { softsOf } from './shapes';
 import { SCREEN } from './where';
 import { zone } from './zone';
 
@@ -19,6 +21,6 @@ async function giant(): Promise<THREE.Object3D[]> {
   const { mesh } = new Screens(picture, [{ id: 'giant', kind: 'lamps', at: [SCREEN.x, SCREEN.y, SCREEN.z], turn: 0, wide: SCREEN.wide, tall: SCREEN.tall, whole: true, bright: .5, dirt: .2 }], await glassPictures()); mesh.updateMatrixWorld(); return [mesh];
 }
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
-  const { prints, ...drawn } = await shapesOf(card.id, { phone }), [screen, put] = await Promise.all([giant(), hands()]);
-  return { ...drawn, look: { ...drawn.look, movers: blown() }, things: [...streetThings(PLAN, prints), ...screen, ...put], zone };
+  const { prints, ...drawn } = await shapesOf(card.id, { phone }), [screen, put] = await Promise.all([giant(), hands()]), set = furniture();
+  return { ...drawn, look: { ...drawn.look, movers: [...blown(), ...set.movers] }, ground: { ...drawn.ground, solids: drawn.ground?.solids ?? [], softs: softsOf() }, things: [...streetThings(PLAN, prints), ...screen, ...put], zone, draw: (dt) => set.draw(dt), begin: (game) => set.begin(game) };
 }

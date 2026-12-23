@@ -26,6 +26,8 @@ export const card: Card = {
   ],
   // the plain gate house, the homes beside it, stalls, frames and studio. The deck stays the city's
   covers: [{ min: { x: -67, y: DECK + .02, z: -71.7 }, max: { x: -50.4, y: 368, z: -50 } }, { min: { x: -34.6, y: DECK + .02, z: -70.6 }, max: { x: 34.5, y: 392, z: -50.6 } }],
+  // the bare city's stalls, beams and signs would stand among ours, some of them in the way
+  unpainted: [{ min: { x: FROM, y: DECK - .3, z: -72 }, max: { x: TO + .5, y: 392, z: -50 } }],
   stops: { stop: 'Goodnight Bridge' },
   spots: { stop: mark(-47.6, -2.6, EAST), rise: mark(-46, 0, EAST), gap: mark(-42, 0, SQUARE), edge: mark(-42, 9, SQUARE), hall: mark(-31, 0, EAST), window: mark(-5.6, 8.7, SQUARE), wards: mark(WARDS.x, -8.9, WARD), east: mark(31, 0, WEST), gate: mark(-62, 0, EAST) },
 };

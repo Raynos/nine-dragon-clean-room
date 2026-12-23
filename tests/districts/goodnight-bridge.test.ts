@@ -1,11 +1,12 @@
 // Goodnight Bridge: no edge without a railing or a net, the way through is free, a fall through an opening ends in the net, and it costs what it may.
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/goodnight-bridge/card';
+import { FURNITURE, SIZE, furniture, struck, under } from '../../src/districts/goodnight-bridge/furniture';
 import { HANDS } from '../../src/districts/goodnight-bridge/hands';
 import { people } from '../../src/districts/goodnight-bridge/people';
 import { PLAN } from '../../src/districts/goodnight-bridge/plan';
-import { byHand, solidsOf } from '../../src/districts/goodnight-bridge/shapes';
-import { BAYS, DECK, GATE, HATCHES, HOMES, MID, NET, NETS, STAIR, STALL, TO, WARDS } from '../../src/districts/goodnight-bridge/where';
+import { byHand, softsOf, solidsOf } from '../../src/districts/goodnight-bridge/shapes';
+import { BAYS, DECK, GATE, HATCHES, HOMES, MID, NET, NETS, STAIR, STALL, STUDIO, TO, WARDS } from '../../src/districts/goodnight-bridge/where';
 import { zone } from '../../src/districts/goodnight-bridge/zone';
 import { streetLook } from '../../src/look/street/look';
 import { faults } from '../../src/look/street/plan';
@@ -14,7 +15,9 @@ type Flat = ReturnType<typeof solidsOf>[number];
 /** the city's own houses, which stay solid under ours */
 const CITY: Flat[] = [...HOMES.map((h) => ({ x: (h.x0 + h.x1) / 2, y: 341, z: MID + h.side * 6.4, hx: (h.x1 - h.x0) / 2, hy: 3.25, hz: 3.15 })), ...[-1, 1].map((k) => ({ x: GATE.x, y: 341, z: MID + k * 6.4, hx: 4.8, hy: 3.25, hz: 3.05 })), ...BAYS.map(({ x, side }) => ({ x, y: 339.5, z: MID + side * 6.15, hx: STALL.half, hy: 1.75, hz: 2.3 }))];
 const gap = (b: Flat, x: number, y: number, z: number): number => { if (y + 1.8 < b.y - b.hy || y > b.y + b.hy) return 99; const dx = x - b.x, dz = z - b.z, c = Math.cos(b.yaw ?? 0), s = Math.sin(b.yaw ?? 0); return Math.hypot(Math.max(0, Math.abs(dx * c - dz * s) - b.hx), Math.max(0, Math.abs(dx * s + dz * c) - b.hz)); };
-const all = [...solidsOf(), ...CITY], clear = (x: number, y: number, z: number): number => Math.min(...all.map((b) => gap(b, x, y, z)));
+const yawOf = (r?: { y: number; w: number }): number => (r ? 2 * Math.atan2(r.y, r.w) : 0), SOFT = softsOf().map((b) => ({ ...b, yaw: yawOf(b.rot) }));
+const OAK: Flat[] = FURNITURE.filter((f) => f.wood === 'oak').map(({ kind, x, q, turn }) => ({ x, y: DECK + SIZE[kind][1] / 2, z: MID + q, hx: SIZE[kind][0] / 2, hy: SIZE[kind][1] / 2, hz: SIZE[kind][2] / 2, yaw: turn * Math.PI / 180 }));
+const all: Flat[] = [...solidsOf(), ...CITY, ...SOFT, ...OAK], clear = (x: number, y: number, z: number): number => Math.min(...all.map((b) => gap(b, x, y, z)));
 
 test('the plan has no faults', () => { expect(faults(PLAN)).toEqual([]); });
 test('nobody walks off the deck: at every edge a house, a railing, the way to the White Wards, or an opening with the net under it', () => {
@@ -31,7 +34,7 @@ test('the way through is free, 1.4 m to each side: down the middle, and past the
   const by = (x: number): number => (x > STAIR.x0 - 2.6 && x < STAIR.x1 + 1.5 ? 1.8 : 0); for (let x = -66; x <= TO; x += .2) expect(clear(x, DECK, MID + by(x)), `middle, ${x.toFixed(1)}`).toBeGreaterThan(1.4);
   for (const side of [-1, 1]) for (let x = -33; x <= 33; x += .2) expect(clear(x, DECK, MID + side * 9.05), `walk ${side}, ${x.toFixed(1)}`).toBeGreaterThan(.38);
 });
-test('the studio is shut: whoever looks for the foot of its stair finds it boarded, too high to climb', () => { for (let x = -40.4; x < -35.1; x += .3) for (let z = -64.4; z < -61.2; z += .3) expect(clear(x, DECK, z), `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(0); expect(STAIR.top - DECK).toBeGreaterThan(3.2); });
+test('the studio is shut: the foot of its stair is boarded, and whoever jumps up to the porch meets a wall over its whole width', () => { for (let x = -40.4; x < -35.1; x += .3) for (let z = -64.4; z < -61.2; z += .3) expect(clear(x, DECK, z), `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(0); for (let q = -8.4; q < 8.4; q += .4) for (const y of [345.3, 349, 355]) expect(clear(STUDIO.x0 + .1, y, MID + q)).toBe(0); });
 test('nobody is put into something solid at a named place', () => { for (const [name, { at }] of Object.entries(card.spots)) expect(clear(at.x, at.y, at.z), name).toBeGreaterThan(.4); });
 test('no art piece stands inside a house or a stall', () => { for (const [name, x, q, , up = 0] of HANDS) expect(Math.min(...CITY.map((b) => gap(b, x, DECK + up + .05, MID + q))), `${name} at ${x}, ${q}`).toBeGreaterThan(.1); });
 test('the people have room where they stand and on their way', () => {
@@ -44,6 +47,14 @@ test('the gang stands free, apart, in its own box, and far from where he arrives
     for (const k of ['stop', 'tea', 'window', 'wards']) expect(Math.abs(zone.spots![k]!.at.x - mark.x), k).toBeGreaterThan(18);
     for (const { id, at } of people.stands) expect(at.x < box.min.x - 2, id).toBe(true);
   }
+});
+test('half of the furniture is balsa and half oak, one of either looks like the other, and none stands in something else', () => {
+  const n = (wood: string): number => FURNITURE.filter((f) => f.wood === wood).length; expect(Math.abs(n('balsa') - n('oak'))).toBeLessThan(2); for (const k of ['chair', 'table', 'crate', 'chest']) expect(new Set(FURNITURE.filter((f) => f.kind === k).map((f) => f.wood)).size, k).toBe(2);
+  const own = [...SOFT.filter((s) => s.kind === 'awning'), ...OAK]; for (const f of FURNITURE) { const at = own.find((b) => Math.hypot(b.x - f.x, b.z - MID - f.q) < .01)!; expect(at, f.id).toBeTruthy(); for (const b of all) if (Math.hypot(b.x - at.x, b.z - at.z) > .01 && b.y + b.hy > DECK + .1 && b.y - b.hy < DECK + .8) for (const [i, k] of [[-1, -1], [-1, 1], [1, -1], [1, 1], [0, 0]] as const) { const c = Math.cos(at.yaw ?? 0), s = Math.sin(at.yaw ?? 0), lx = i * at.hx, lz = k * at.hz; expect(gap(b, at.x + lx * c + lz * s, DECK + .05, at.z - lx * s + lz * c), `${f.id} at ${b.x.toFixed(1)}, ${(b.z - MID).toFixed(1)}`).toBeGreaterThan(0); } }
+});
+test('a blow meets what stands before him and nothing behind him, and he knows what he stands on', () => {
+  const g1 = FURNITURE.find((f) => f.id === 'g1')!, before = { x: g1.x - 1.2, y: DECK, z: MID + g1.q }; expect(struck(before, 1, 0).map((f) => f.id)).toContain('g1'); expect(struck(before, -1, 0)).toEqual([]);
+  expect(under({ x: g1.x, y: DECK + SIZE.crate[1], z: MID + g1.q })?.id).toBe('g1'); expect(under({ x: g1.x, y: DECK, z: MID + g1.q })).toBeNull(); expect(furniture().movers).toHaveLength(FURNITURE.length);
 });
 test('what is hidden lies where he can stand, and there is room at the tea', () => {
   for (const { id, on } of zone.finds!.hidden) expect(clear(on!.at.x, on!.at.y, on!.at.z), id).toBeGreaterThan(.35);

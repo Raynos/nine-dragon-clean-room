@@ -4,7 +4,9 @@ import type { Solid } from '../../core/place';
 import type { Block } from '../../look/kit/block';
 import { streetShapes } from '../../look/street/look';
 import type { Shapes } from '../../zone/city/shapes';
-import { bars, deckStops, nets, plates, railings } from './deck';
+import type { Soft } from '../../move/catches';
+import { bars, deckStops, netFloors, nets, plates, railings } from './deck';
+import { balsa, oak } from './furniture';
 import { poles } from './blown';
 import { gateHouse, gateStops, homesAround } from './gate';
 import { handStops } from './hands';
@@ -14,7 +16,9 @@ import { studio, studioStops } from './studio';
 
 interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw?: number }
 export function byHand(b: Block): void { bars(b.walls); railings(b); nets(b.walls); poles(b.walls); gateHouse(b); homesAround(b); stairFoot(b); studio(b); }
+/** what gives way: the nets, and furniture of balsa */
+export const softsOf = (): Soft[] => [...netFloors().map((b, i): Soft => ({ ...b, id: `goodnight-bridge net ${i}`, kind: 'net' })), ...balsa()];
 /** what of ours one bumps into, stands on or hides behind */
 export const solidsOf = (): Flat[] => [...deckStops(), ...studioStops(), ...gateStops(), ...stairStops(), ...handStops().map(({ at: [x, y, z], half: [hx, hy, hz], turn }) => ({ x, y: y + hy, z, hx, hy, hz, yaw: turn * Math.PI / 180 }))];
 const stops = ({ yaw = 0, ...q }: Flat): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
-export const shapes: Shapes = () => { const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); plates(look.wet); return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hx * q.hz > .2 && q.hy > .2).map((q) => ({ ...q, yaw: q.yaw ?? 0 }))], ground: { solids: own.map(stops) } }; };
+export const shapes: Shapes = () => { const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); plates(look.wet); return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hx * q.hz > .2 && q.hy > .2).map((q) => ({ ...q, yaw: q.yaw ?? 0 }))], ground: { solids: [...own.map(stops), ...oak()] } }; };

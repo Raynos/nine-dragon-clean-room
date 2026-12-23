@@ -66,13 +66,15 @@ export function nets(s: Shape): void {
   }
 }
 interface Stop { x: number; y: number; z: number; hx: number; hy: number; hz: number }
-/** railings, the steps, the net and its rim. A railing is a full body's thickness of iron from the deck up; the net's floor is thin and firm */
+/** what lies in the net's arms: it takes any fall, also one from the studio's roof (src/move/catches.ts) */
+export const netFloors = (): Stop[] => NETS.map(({ side, x0, x1 }) => ({ x: (x0 + x1) / 2, y: DECK - NET.down - .2, z: MID + side * (NET.from + NET.out) / 2, hx: (x1 - x0) / 2, hy: .1, hz: (NET.out - NET.from) / 2 + .1 }));
+/** railings, the steps, the net's rim and ends. A railing is a full body's thickness of iron from the deck up */
 export function deckStops(): Stop[] {
   const out: Stop[] = [];
   for (const q of RAIL_PIECES) { const { x, z, long } = railAt(q); out.push({ x, y: DECK + RAIL_HIGH / 2, z: z + q.side * .09, hx: long / 2, hy: RAIL_HIGH / 2, hz: .1 }); }
   for (const { side, x } of HATCHES) for (let k = 0; k < 3; k++) { const top = DECK - .33 * (k + 1); out.push({ x, y: top - .06, z: MID + side * (10.16 + k * .32 + .16), hx: HATCH, hy: .06, hz: .17 }); }
   for (const { side, x0, x1 } of NETS) { const x = (x0 + x1) / 2, hx = (x1 - x0) / 2, y = DECK - NET.down;
-    out.push({ x, y: y - .2, z: MID + side * (NET.from + NET.out) / 2, hx, hy: .1, hz: (NET.out - NET.from) / 2 + .1 }, { x, y: y + NET.rim / 2, z: MID + side * (NET.out + .16), hx, hy: NET.rim / 2, hz: .12 });
+    out.push({ x, y: y + NET.rim / 2, z: MID + side * (NET.out + .16), hx, hy: NET.rim / 2, hz: .12 });
     for (const e of [x0, x1]) out.push({ x: e, y: y + .55, z: MID + side * (NET.from + NET.out) / 2, hx: .08, hy: .65, hz: (NET.out - NET.from) / 2 + .2 }); }
   return out;
 }
