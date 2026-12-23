@@ -6,7 +6,7 @@ import { heightOfV, thetaOfU, type HeadMarks } from './head';
 import type { BodyParams } from './params';
 import { rng, ss } from './rng';
 
-export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, number, number]; style: string }, size: number, seed: number, courier = false, /** how far the shade at the corners of the mouth runs up (m); below nought it droops */ corners = -0.0042): THREE.Texture | null {
+export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, number, number]; style: string }, size: number, seed: number, courier = false, /** how far the shade at the corners of the mouth runs up (m); below nought it droops. Level, and a hair up or down from one to the next: a whole row of people looked sad with it at -0.0042, which is the courier's */ corners = courier ? -0.0042 : 0.0007 + 0.0015 * Math.sin(seed * 1.7)): THREE.Texture | null {
   const cv: any = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(size, size) : typeof document !== 'undefined' ? Object.assign(document.createElement('canvas'), { width: size, height: size }) : null;
   if (!cv) return null;
   const c = cv.getContext('2d') as CanvasRenderingContext2D, r = rng(seed * 977 + 5), S = size, F = p.face;
