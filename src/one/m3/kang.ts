@@ -3,6 +3,7 @@
 // after the first takes his heel back by an inch; the fifth inch takes it over the sill. His heel is his bar: there is no other.
 import * as THREE from 'three/webgpu';
 import type { Beat, Cue, Lens, Playing } from '../../../pages/one/types';
+import quest from '../../../story/quests/m3.json';
 import { clamp } from '../../core/rng';
 import type { Attack } from '../../foes/data';
 import type { Blow, Foe } from '../../foes/foe';
@@ -160,10 +161,12 @@ export const shoes = (z: number, side = 1): Lens => {
   return { eye, look: { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(at.y - eye.y, Math.hypot(dx, dz)) }, fov: 40, near: 0.05 };
 };
 const kind = (made: (m: Kang) => void, at: { x: number; y: number }, tells: (e: KangEvent) => void, weight: number): OwnKind => ({
-  id: 'sergeant', family: 'gang', name: 'Kang', zh: '', levels: [1, 20], outline: '', asks: 'Stand still, and hold your blade up.', hp: 600, speed: 0, keep: 2, poise: 1e4, radius: 0.36, height: 1.76, elite: true,
+  id: 'sergeant', family: 'gang', name: 'Kang', zh: '', levels: [1, 20], outline: '', asks: 'Stand still, and hold your blade up.', /* (so many that the screen shows neither a bar nor a number: `endless`, src/mmo/hud/target.ts) */ hp: 1e5, speed: 0, keep: 2, poise: 1e4, radius: 0.36, height: 1.76, elite: true,
   attacks: [BLOWS[0].a], mind: (f: Foe, b: Grip) => { const m = new Kang(f, b, at, tells, weight); made(m); return m; },
 } as OwnKind);
 
+/** the quest's own words for it */
+const TASK = quest.steps.find((s) => s.id === 'one-step')!.text;
 /** the fight as the page plays it, and `kang` for a test that wants to look at him */
 export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tries'>): { kang: Kang; playing: Playing } {
   const { fight, marks } = game; if (fresh) game.put('before-kang');
@@ -184,11 +187,12 @@ export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tri
   if (tries > 0) { mind.strikes = true; mind.thrown = RULES.shows; }
   fight.on((e) => { if (on && e.type === 'hurt' && e.tell.foe === f) mind.hit(); });
   return { kang: mind, playing: {
-    hands: 'all', duel: true,
+    // (the task alone, and under it as his bar what is left of the way to the sill)
+    hands: 'all', duel: true, only: true, get todo() { return { text: TASK, share: 1 - mind.heel / RULES.inches }; },
     tick(dt: number) { if (fight.fighter.down || game.hero.dead) return 'lost' as const; if (!mind.over) return 'on' as const; return (left -= dt) <= 0 ? 'done' as const : 'on' as const; },
     lens(dt: number) { return (look -= dt) > 0 ? shoes(mind.spot, side) : null; },
     get prompt() { return mind.hints ? { press: 'parry' as const, text: 'Stand still. Block.' } : null; },
     stop() { on = false; if (!f.gone) fight.remove(f); },
-  } };
+  } as Playing & { only: true; todo: { text: string; share: number } } };
 }
 export const kang: Beat = (c) => kangOn(c).playing;

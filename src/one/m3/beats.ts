@@ -65,7 +65,8 @@ export const wardrobeFight: Beat = async ({ game, fresh }) => {
   // the cart on the edge of the landing, its brake on: down it goes over whoever stands on the steps under it
   const cart = new Cart({ id: 'cart', way: [at(1.7, 19.3, middle.y), at(1.7, middle.to + 0.1, middle.y), at(1.5, foot.z, foot.y), at(1.3, foot.z + 5, foot.y)], brake: at(1.7, 18.7, middle.y + 1.35) }), brought = cartOf(game, cart), was = new Set(game.scene.children), view = new LinesView({ brought: hookOnly(brought) }, { fight, hero, place: fight.place }, game.scene); carts.get(game)!.drawn = game.scene.children.filter((o) => !was.has(o));
   return {
-    hands: 'all',
+    hands: 'all', /** the foot of the lower flight, then whoever of them stands nearest */
+    get to() { const h = hero.pos, far = (f: Foe): number => Math.hypot(f.pos.x - h.x, f.pos.y - h.y, f.pos.z - h.z), next = men.filter((f) => f.alive && !f.yielded && !f.gone).sort((a, b) => far(a) - far(b))[0]; return h.z > foot.z + 1 ? at(0, foot.z, foot.y + 0.9) : next ? { x: next.pos.x, y: next.pos.y + 0.9, z: next.pos.z } : null; },
     tick(dt) {
       t += dt; brought.tick(game.cam.look); const near = hero.pos.z < middle.to + 3.2 || cart.state !== 'up' || men.some((f) => f.hp < f.maxHp);
       if (near) awake += dt; men.forEach((f, i) => { if (!f.awake && awake > i * 0.9) f.wake(); });
