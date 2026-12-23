@@ -21,8 +21,10 @@ const RAD = Math.PI / 180;
 export const face = (n: number, off = 0): { at: V3; turn: number } => { const a = (n + .5) * 360 / TOWER.slices * RAD, r = TOWER.outer + off; return { at: [TOWER.x + Math.cos(a) * r, Y, TOWER.z + Math.sin(a) * r], turn: 90 - a / RAD }; };
 /** how wide a slice's outer face is */
 export const WIDE = 2 * TOWER.outer * Math.tan(Math.PI / TOWER.slices);
-/** the slices that are seen from the square and its bridge */
-export const SEEN = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22] as const;
+/** every slice, and those that nobody comes near: he sees them from Station Road, 90 m off, and walks under all the others (tower-walk, the two bridges) */
+export const ALL = Array.from({ length: TOWER.slices }, (_, n) => n), AFAR = [23, 24, 25, 26, 27, 28] as const;
+/** The tower is the same after half a turn round its middle: slice n becomes n + 16. So the east gate is the west one, turned */
+export const HALF = TOWER.slices / 2;
 /** how many floors slice n has: the tower's top steps down round the ring like a stair, highest in the north-west. Three floors to a length, 18 lengths at most */
 export const floorsOf = (n: number): number => FLOORS - 3 * Math.round(4 * (.5 - .5 * Math.cos(2 * Math.PI * (n - 21) / TOWER.slices)) ** 1.5);
 
@@ -32,5 +34,7 @@ export const RAILS: readonly (readonly (readonly [number, number])[])[] = [
   [slab(-8.4, -3.83), slab(8.5, -3.83), [49.26, 139.76], [74.15, 139.76], [74.7, 133], [75.95, 132.7]],
   [slab(-8.4, 3.83), slab(7.5, 3.83), [73.9, 147.42], [75.95, 147.42]],
 ];
+/** The way out on to the ledge round the foot: x from, to, in the south railing's last run. Closed by a rail until the walk there is open */
+export const OUT = { x: [73.95, 75.75], z: 147.42 } as const;
 /** The city leaves a hole where the slanted slab meets the bridge: a triangle, up to 2 m wide. This plate closes it: x and z from, to */
 export const PLATE = { x: [47.1, 49.4], z: [139.59, 143.8] } as const;

@@ -5,23 +5,27 @@ import { solids } from '../../src/districts/new-tower/foot';
 import { makSolids } from '../../src/districts/new-tower/mak';
 import { load } from '../../src/districts/new-tower/look';
 import { people } from '../../src/districts/new-tower/people';
-import { BRIDGE, GATE, RAILS, TOWER } from '../../src/districts/new-tower/plan';
+import { BRIDGE, OUT, RAILS, TOWER } from '../../src/districts/new-tower/plan';
 
 test('the bridge stays free from its middle to 3 m on both sides, and no spot stands in a solid thing', () => {
   const mid = (BRIDGE.z[0] + BRIDGE.z[1]) / 2; for (const q of solids(false)) if (q.x > 51 && q.x < 73 && q.y > 250) expect(Math.abs(q.z - mid) - q.hz).toBeGreaterThan(3);
   for (const [name, { at }] of Object.entries(card.spots)) expect(solids(true).some((q) => !q.rot && q.y > 250 && Math.abs(at.x - q.x) < q.hx + .4 && Math.abs(at.z - q.z) < q.hz + .4), name).toBe(false);
 });
-test('what it hides is hung on the tower: none of its boxes could hold a wall of the tower, or reaches down into the gate', () => { for (const { min, max } of card.covers!) { expect(max.x - min.x).toBeLessThan(21); expect(min.y).toBeGreaterThan(BRIDGE.x.length + 250); expect(max.x).toBeLessThan(GATE.post[0] + 26); } });
-test('it costs no more than 60,000 triangles and 24 lamps', async () => { const { look, lamps } = await load(), n = look!.shapes['new-tower']!.triangles + look!.wet!.triangles; console.log(n, 'triangles,', lamps!.length, 'lamps'); expect(n).toBeLessThan(60_000); expect(lamps!.length).toBeLessThanOrEqual(24); });
-test('shut, nobody gets past the gate or through the bays beside it; open, the passage is free', () => {
-  // along a circle just inside the outer wall, over the side towards the square: every place is a foot, a window or the gate
+test('what it hides is hung on the tower: none of its boxes could hold a wall of the tower, or reaches down into the gate', () => { for (const { min, max } of card.covers!) { expect(max.x - min.x).toBeLessThan(21); expect(min.y).toBeGreaterThan(BRIDGE.x.length + 250); expect(max.x).toBeLessThan(TOWER.x + TOWER.outer + 8.1); } });
+test('it costs no more than 70,000 triangles and 24 lamps', async () => { const { look, lamps } = await load(), n = look!.shapes['new-tower']!.triangles + look!.wet!.triangles; console.log(n, 'triangles,', lamps!.length, 'lamps'); expect(n).toBeLessThan(70_000); expect(lamps!.length).toBeLessThanOrEqual(24); });
+test('shut, nobody gets past a gate or in under the tower anywhere round its foot; open, both passages are free', () => {
+  // along a circle just inside the outer wall: every place is a foot, a window or a gate. The east gate is the west one after half a turn, .7 m further out: Mak's room is behind it
   const holds = (shut: boolean, x: number, z: number): boolean => solids(shut).some((q) => { const t = 2 * Math.atan2(q.rot?.y ?? 0, q.rot?.w ?? 1), dx = x - q.x, dz = z - q.z; return Math.abs(dx * Math.cos(t) - dz * Math.sin(t)) < q.hx + .3 && Math.abs(dx * Math.sin(t) + dz * Math.cos(t)) < q.hz + .3; });
-  for (let z = 133.7; z < 146.4; z += .1) { expect(holds(true, 76.6, z), `z ${z}`).toBe(true); expect(holds(false, 76.6, z), `z ${z}`).toBe(false); }
-  for (const n of [9, 12, 14, 17, 20, 22]) for (let u = -2.4; u <= 2.4; u += .2) { const a = (n + .5) * 11.25 * Math.PI / 180, x = 120 + Math.cos(a) * 44.5 - Math.sin(a) * u, z = 140 + Math.sin(a) * 44.5 + Math.cos(a) * u; expect(holds(true, x, z), `bay ${n} at ${u}`).toBe(true); }
+  for (let z = 133.7; z < 146.4; z += .1) { expect(holds(true, 76.6, z), `z ${z}`).toBe(true); expect(holds(false, 76.6, z), `z ${z}`).toBe(false); expect(holds(true, 164.25, z), `east, z ${z}`).toBe(true); expect(holds(false, 164.25, z), `east, z ${z}`).toBe(false); }
+  for (let n = 0; n < 32; n++) if (![0, 15, 16, 31].includes(n)) for (let u = -2.4; u <= 2.4; u += .2) { const a = (n + .5) * 11.25 * Math.PI / 180, x = 120 + Math.cos(a) * 44.5 - Math.sin(a) * u, z = 140 + Math.sin(a) * 44.5 + Math.cos(a) * u; expect(holds(true, x, z), `bay ${n} at ${u}`).toBe(true); }
 });
 test('the gate is shut until mission 18 is done, and what he bumps into says the same', async () => {
   const at = async (done: boolean) => { const l = await load({ done: () => done }); return { n: l.look!.shapes['new-tower']!.triangles, stops: l.ground!.solids.some((q) => q.x > 76 && q.x < 77 && q.hx > 6) }; }, shut = await at(false), open = await at(true);
   expect([shut.stops, open.stops]).toEqual([true, false]); expect(shut.n).not.toBe(open.n); expect((await load()).ground!.solids.length).toBe(solids(true).length + makSolids().length + 1); expect(card.ways!.find((w) => w.until === 'm18')!.to).toBe(card.id);
+});
+test('the way out on to the ledge is closed by a rail until the walk round the foot is open, and then he fits through', () => {
+  const free = (walk: boolean): boolean => [OUT.x[0] + .4, (OUT.x[0] + OUT.x[1]) / 2, OUT.x[1] - .4].every((x) => solids(true, walk).every((q) => q.y < 250 || q.rot && Math.abs(Math.abs(2 * Math.atan2(q.rot.y ?? 0, q.rot.w ?? 1)) % Math.PI) > .01 || Math.abs(x - q.x) > q.hx + .3 || Math.abs(OUT.z - q.z) > q.hz + .3));
+  expect([free(false), free(true)]).toEqual([false, true]);
 });
 test('he may walk the whole bridge and the slab, up to the gate', () => {
   const inWalk = (x: number, z: number): boolean => card.walk!.some(({ min, max }) => x >= min.x && x <= max.x && z >= min.z && z <= max.z);
