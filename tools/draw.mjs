@@ -1,0 +1,40 @@
+// Takes pictures of the built game on a machine without a graphics chip: Chrome's own software works WebGPU out. For GitHub's machines (.github/workflows/draw.yml).
+//   node tools/draw.mjs site '{"page":"/one/?city=city","view":"1280x720","steps":[["at","west-market/stop"],["go",2],["shot","a"]]}' out
+// A picture in full size takes long there. So everything is drawn small until one is wanted: nothing is left out, light and shadows are made as ever, only the picture is small.
+// The repo and the log are public: no names, no paths of your own machine.
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { WEBGPU, serve } from './built-page.mjs';
+
+const [where, text, out = 'out'] = process.argv.slice(2); if (!where || !text) { console.error("usage: node tools/draw.mjs <folder of the built game> '<wish>' <folder for the pictures>"); process.exit(2); }
+const wish = JSON.parse(text), [width, height] = (wish.view ?? '1280x720').split('x').map(Number), SMALL = { width: Math.round(width / 8), height: Math.round(height / 8) }, T0 = Date.now(), rest = (ms) => new Promise((done) => { setTimeout(done, ms); });
+const say = (...all) => console.log(`${((Date.now() - T0) / 1000).toFixed(1).padStart(6)} ${all.join(' ')}`);
+mkdirSync(out, { recursive: true });
+const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core')), server = await serve(where), ORIGIN = `http://127.0.0.1:${server.address().port}`;
+const executablePath = [process.env.CHROME, '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((path) => path && existsSync(path));
+const browser = await pw.chromium.launch({ executablePath, args: ['--use-mock-keychain', '--password-store=basic', '--mute-audio', '--enable-unsafe-swiftshader', '--hide-scrollbars', ...WEBGPU] });
+const page = await (await browser.newContext({ viewport: SMALL, deviceScaleFactor: 1 })).newPage(); page.setDefaultTimeout(600_000);
+let bad = 0; const wrong = new Set(), hears = (t) => { const one = String(t).split('\n').slice(0, 3).join(' | ').replaceAll(`${ORIGIN}/`, '').slice(0, 400); if (!wrong.has(one)) { wrong.add(one); say('   the page:', one); } };
+page.on('pageerror', (e) => hears(e.stack ?? e)); page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') hears(m.text()); }); page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) hears(`${r.status()} for ${r.url()}`); });
+/** so many pictures, one after the other, and how long each took */
+const frames = (n, dt = 1 / 60) => page.evaluate(async ([k, d]) => { const o = window.one, t = performance.now(), dev = o.screen?.renderer?.backend?.device; for (let i = 0; i < k; i++) { o.frame(d); await dev?.queue.onSubmittedWorkDone(); await new Promise((r) => { setTimeout(r, 0); }); } return Math.round((performance.now() - t) / k); }, [n, dt]);
+try {
+  const url = new URL(wish.page, ORIGIN); for (const [k, v] of [['new', '1'], ['mute', '1'], ['still', '1'], ['ratio', '1']]) if (!url.searchParams.has(k)) url.searchParams.set(k, v); if (url.pathname.startsWith('/one')) url.pathname = '/';
+  await page.goto(String(url)); say('the page is asked for'); let was = '';
+  for (let i = 0; ; i++) {
+    const is = await page.evaluate(() => { const o = window.one; if (o?.game && !o.veiled && !document.body.classList.contains('loading')) return ''; o?.frame?.(1 / 60); return document.getElementById('wait')?.textContent || document.body.innerText.slice(0, 120) || 'nothing yet'; });
+    if (!is) break; if (is !== was) say('  ', was = is); if (Date.now() - T0 > 600_000) throw new Error(`the page did not open in 600 s: ${is}`); await rest(200);
+  }
+  say('the page stands'); say('the chip:', JSON.stringify(await page.evaluate(async () => { const a = window.one.screen?.renderer?.backend?.device?.adapterInfo; return a ? { vendor: a.vendor, architecture: a.architecture, description: a.description } : 'no WebGPU device'; }))); say('a small picture takes', await frames(3), 'ms');
+  for (const [what, how] of wish.steps) {
+    if (what === 'at') { say(`at ${typeof how === 'string' ? how : JSON.stringify(how)}:`, await page.evaluate(async (to) => { const g = window.one.game, m = typeof to === 'string' ? g.marks[to] : to, c = window.__city; if (!m) throw new Error(`there is no mark ${to}`); if (c) { await c.ground.round(m.at); await c.dress.round(m.at); } g.put(m);
+      const t = performance.now(), waits = () => (c ? [...c.dress.all].filter(([, q]) => q === 'comes' || q.entering).map(([id]) => id) : []); let n = 0; do { window.one.frame(1 / 60); n++; await new Promise((r) => { setTimeout(r, 30); }); } while ((n < 30 || waits().length) && performance.now() - t < 120_000); return `${n} pictures, ${Math.round((performance.now() - t) / 1000)} s; dressed ${c ? [...c.dress.all.keys()].join(', ') : '-'}; still coming: ${waits().join(', ') || 'none'}`; }, how)); }
+    else if (what === 'go') { say(`${how} s of the game, a picture`, await frames(Math.max(1, Math.round(how * 10)), 0.1), 'ms'); }
+    else if (what === 'wait') await rest(Math.min(how, 60) * 1000); else if (what === 'js') say('  ', JSON.stringify(await page.evaluate(how)));
+    else if (what === 'shot') { const from = Date.now(); await page.setViewportSize({ width, height }); await rest(300); const ms = await frames(wish.full ?? 8); const file = join(out, `${how}.png`); writeFileSync(file, await page.screenshot({ timeout: 300_000 })); say(`${how}.png: a picture in full size takes ${ms} ms, all of it ${((Date.now() - from) / 1000).toFixed(0)} s`); await page.setViewportSize(SMALL); }
+    else throw new Error(`unknown step ${what}`);
+  }
+} catch (e) { bad = 1; say('NOT RIGHT:', String(e.stack ?? e).split('\n').slice(0, 4).join(' | ').slice(0, 600)); try { writeFileSync(join(out, 'as-it-was.png'), await page.screenshot({ timeout: 60_000 })); } catch { /* no picture then */ } }
+say(bad ? 'NOT RIGHT' : 'ALL RIGHT'); await browser.close().catch(() => {}); server.close(); process.exit(bad);
