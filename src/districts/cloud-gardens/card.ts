@@ -27,7 +27,9 @@ export const card: Card = {
     // the footbridge to the last lawn begins on the upper landing
     { at: { x: 229.7, y: 421.6, z: -117.8 }, facing: 0, wide: 2.2, high: 3, over: 3, to: 'cloud-gardens-lawn' },
   ],
+  stops: { stop: 'Cloud Gardens' },
   spots: {
+    /** beside the way in from the round gate */ stop: spot(211.4, -125.4, 0),
     rise: spot(212.5, BRIDGE.z, 90), gate: spot(209.6, BRIDGE.z, -90), lawn: spot(217, -133, 90), view: spot(207.9, -135, -90), tea: spot(225.4, -127.1, 90),
     /** mission 17: the young guard at the foot of the garden stair */ stair: spot(232.2, -141.6, -90), landing: spot(230.6, -119.6, 0, 421.6), sweeps: spot(219, -142.3, 90),
   },
