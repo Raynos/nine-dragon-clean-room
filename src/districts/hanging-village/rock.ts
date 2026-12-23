@@ -2,17 +2,25 @@
 import { Green } from '../../look/green/green';
 import { Rock } from '../../look/green/cliff';
 import { climber } from '../../look/green/plants';
+import type { Solid } from '../../core/place';
 import type { V3 } from '../../look/parts/shape';
 import cliff from './cliff.json';
 import { luck } from './houses';
 import { SECOND } from './second';
-import { HOUSES, topOf } from './where';
+import { HOUSES, floorOf, topOf } from './where';
 
 /** where the rock's face stands (x) at that height and place along it */
 export function rockAt(y: number, z: number): number {
   const { y: [y0, dy], z: [z0, dz], x } = cliff as unknown as { y: [number, number]; z: [number, number]; x: number[][] }, a = Math.min(x.length - 1.001, Math.max(0, (y - y0) / dy)), b = Math.min(x[0]!.length - 1.001, Math.max(0, (z - z0) / dz)), i = Math.floor(a), j = Math.floor(b), t = a - i, u = b - j;
   return (x[i]![j]! * (1 - u) + x[i]![j + 1]! * u) * (1 - t) + (x[i + 1]![j]! * (1 - u) + x[i + 1]![j + 1]! * u) * t;
 }
+/** The city's floors go on into the cliff, and nothing of the city stops anybody there: so the painted face does, from floor to eaves, in steps of a metre and a half.
+ *  How far out it stands at most, the bulges counted in: `NEAR` before the city's face */
+export const NEAR = .42;
+export const rockSolids = (): Solid[] => {
+  const along = (y: number, z0: number, z1: number, high: number, out: number): Solid[] => Array.from({ length: Math.round((z1 - z0) / 1.5) }, (_, k): Solid => { const n = Math.round((z1 - z0) / 1.5), a = z0 + (z1 - z0) * k / n, b = z0 + (z1 - z0) * (k + 1) / n, x = Math.min(rockAt(y + .9, a), rockAt(y + .9, b)) * .5 + Math.max(rockAt(y + .9, a), rockAt(y + .9, b)) * .5 + out; return { x: x - .8, y: y + high / 2, z: (a + b) / 2, hx: .8, hy: high / 2, hz: (b - a) / 2 + .02, tone: 'wall' }; });
+  return [...[0, 1, 2].flatMap((row) => along(floorOf(row) - .1, row ? -124.5 : -131.4, -89.4, 2.7, .3)), ...[0, 1, 2, 3].flatMap((k) => along(331.15 + 6.25 * k, -139.8, -134.6, 2.7, .12)), ...along(333.9, -134.6, -131.4, 2.4, .1)];
+};
 const SHEET = { wide: 14, high: 18.56 }, noise = (i: number, j: number): number => luck('rock', i * 131 + j * 17);
 /** The face from y0 to y1 and z0 to z1, a corner every metre. Beside the plank path it keeps back: there is no room to give away */
 export function rock(y0: number, y1: number, z0: number, z1: number): Rock {

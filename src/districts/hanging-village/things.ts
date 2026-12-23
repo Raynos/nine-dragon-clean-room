@@ -25,7 +25,7 @@ export const PUTS: readonly Put[] = [
   // under the eaves of two houses
   ['path', 'dried-fish-bar', [-174.35, P + EAVES, -103.2], 90], ['upper', 'dried-fish-bar', [-174, floorOf(1) + .03 + EAVES, -115.2], 90],
   // the kitchen at the head of the stair: two flames, a kettle, fish under the roof, water behind
-  ['stall', 'gas-stove', [-176.48, STALL.y + STALL.top, -121.75], 90], ['stall', 'gas-stove', [-176.48, STALL.y + STALL.top, -120.62], 90], ['stall', 'kettle', [-176.48, STALL.y + STALL.top + .24, -120.75], 60], ['stall', 'buckets', [-177.55, STALL.y, -119.9], 0],
+  ['stall', 'gas-stove', [-175.12, STALL.y + STALL.top, -121.75], 90], ['stall', 'gas-stove', [-175.12, STALL.y + STALL.top, -120.62], 90], ['stall', 'kettle', [-175.12, STALL.y + STALL.top + .24, -120.75], 60], ['stall', 'buckets', [-175.72, STALL.y, -119.7], 90],
   // the yards: at the lit shed somebody has cooked; pump, hens and wood behind the next one; the shrine looks at whoever comes from Gold Street
   ['yard', 'cane-chair', [-172.3, G, -134.4], -25], ['yard', 'gas-stove', [-171.6, G, -134.8], 0], ['yard', 'kettle', [-171.55, G + .24, -134.8], 40],
   ['yard', 'hand-pump', [-169.9, G, -127.9], 200], ['yard', 'buckets', [-169.1, G, -127.5], 0], ['yard', 'hen-coop', [-166.9, G, -125.4], 270], ['yard', 'firewood', [-169.2, G, -134.55], 180], ['yard', 'bamboo-bundle', [-172.75, G, -124], 90],

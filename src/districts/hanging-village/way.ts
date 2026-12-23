@@ -2,7 +2,6 @@
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { HEMP, IRON, lashing, luck, slack } from './houses';
 import { rockAt } from './rock';
-import { PATH_OPEN, TAKEN } from './stall';
 import { FLIGHTS, HOUSES, LANDINGS, LOW, PATH, PLATES, ROPES, ROW, TURNS, floorOf, ropeAt } from './where';
 
 const RAD = Math.PI / 180, wood = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.35 * k, 1.08 * k, .82 * k], wet: .35, grime: .45 }), OLD: Paint = { scan: 'wood-dark', tint: [1.15, .9, .7], wet: .3, grime: .45 }, STEEL: Paint = { scan: 'plain', tint: [.45, .46, .48], metal: 1, wet: .6 };
@@ -25,13 +24,15 @@ function plate(s: Shape, { from, to, front, deep, row }: (typeof PLATES)[number]
   for (const x of [front - .22, front - 1.7]) s.box([x - .09, y - .27, from - .06], [x + .09, y - .05, to + .06], OLD, { bevel: .012 });
   for (let z = from + .5; z < to; z += 1.9) s.tube([[front - .25, y - .2, z], [rockAt(y - 1.6, z) + .1, y - 1.6, z]], .06, OLD, 6);
 }
-/** the path from the end of Gold Street: a board for each step, on two long poles, and the line along the rock with its iron eyes */
+/** The path from Gold Street, a board for each step on two long poles, and the line along the rock with its iron eyes. The houses of the second street were
+ *  built on it: from the first street it comes down to their terrace, and its foot in the yards ends at boards under their floor */
 export function path(s: Shape): void {
   const { x: [x0, x1], z: [z0, z1], n, wide, rise, first } = PATH, h = wide / 2, at = (t: number, off: number, up: number): V3 => [x0 + (x1 - x0) * t + off, first + rise * (n - 1) * t + up, z0 + (z1 - z0) * t], tread = (z1 - z0) / (n - 1);
-  for (let i = 0; i < n - (PATH_OPEN ? 0 : TAKEN); i++) { const c = luck('step', i), [x, y, z] = at(i / (n - 1), 0, 0); s.box([x - h, y - .06, z - tread / 2 - .02], [x + h + (c - .4) * .1, y + .02, z + tread / 2 + .012], wood(.8 + c * .5), { bevel: .008, skip: 'x' }); }
-  for (const o of [-h + .5, h - .16]) s.tube([at(-.01, o, -.2), at(1.01, o, -.2)], .1, OLD, 8, true);
-  poles(s, [at(0, h - .1, 0), at(1, h - .1, 0)], 'path');
-  const eyes = Array.from({ length: 12 }, (_, i): V3 => { const p = at(i / 11, 0, 1.25); return [rockAt(p[1], p[2]) + .52, p[1], p[2]]; }); s.tube(eyes, .012, STEEL, 5);
+  const BUILT = [9, 30] as const; for (let i = 0; i < n; i++) { if (i > BUILT[0] && i < BUILT[1]) continue; const c = luck('step', i), [x, y, z] = at(i / (n - 1), 0, 0); s.box([x - h, y - .06, z - tread / 2 - .02], [x + h + (c - .4) * .1, y + .02, z + tread / 2 + .012], wood(.8 + c * .5), { bevel: .008, skip: 'x' }); }
+  const foot = (BUILT[0] + .3) / (n - 1), head = BUILT[1] / (n - 1); for (const o of [-h + .5, h - .16]) for (const [a, b] of [[-.01, foot], [head, 1.01]] as const) s.tube([at(a, o, -.2), at(b, o, -.2)], .1, OLD, 8, true);
+  poles(s, [at(0, h - .1, 0), at(foot, h - .1, 0)], 'foot'); poles(s, [at(head + .05, h - .1, 0), at(1, h - .1, 0)], 'path');
+  for (let i = 0; i < 11; i++) { const c = luck('shut', i), [x, y, z] = at(foot, -h + .13 + i * (wide - .26) / 10, 0); s.box([x - .12, y - .3, z + .2 + c * .02], [x + .115, y + 2.1 + c * .15, z + .24 + c * .02], wood(.7 + c * .5), { skip: 'y' }); }
+  const eyes = Array.from({ length: 5 }, (_, i): V3 => { const p = at(head + (1 - head) * i / 4, 0, 1.25); return [rockAt(p[1], p[2]) + .52, p[1], p[2]]; }); s.tube(eyes, .012, STEEL, 5);
   for (const [x, y, z] of eyes) { s.tube([[x - .5, y + .05, z], [x, y, z]], .018, IRON, 5); s.tube(Array.from({ length: 8 }, (_, i): V3 => [x, y + Math.sin(i * .9) * .04, z + Math.cos(i * .9) * .04]), .011, IRON, 4); }
 }
 export function planks(s: Shape): void {
@@ -60,18 +61,23 @@ export function stair(s: Shape, { flights, landings, turns, id }: Stair = { flig
     s.tube([[out - .2, y - .25, z], [rockAt(y - 2, z) + .1, y - 2, z]], .08, OLD, 7);
   });
 }
-/** A great rope: three strands as thick as an arm laid round each other, tarred where they rub, tied off below the first row round a log with stones on it */
+/** A great rope: three strands as thick as a thigh laid round each other, each of them ridged with yarns, bound in red every few metres, tied off below the first row round a log with stones on it */
 export function greatRope(s: Shape, i: number, top: number): void {
-  const step = .32, n = Math.round((top - LOW) / step), laid = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.75 * k, 1.36 * k, .8 * k], wet: .05, grime: .5 }), tarred: Paint = { scan: 'wood-dark', tint: [.62, .48, .36], wet: .4 };
+  const step = .15, n = Math.round((top - LOW) / step), LAY = 2.7, STRAND = .165, OFF = .16, SIDES = 14, laid = (k: number): Paint => ({ scan: 'plain', tint: [.42 * k, .3 * k, .155 * k], wet: 0, grime: .6 }), red: Paint = { scan: 'plain', tint: [.33, .05, .034], wet: .05, grime: .3 };
+  // (a strand's cut is no circle: seven yarns stand out of it, and the grooves between them are what makes it hemp)
+  const cut = Array.from({ length: SIDES }, (_, k) => { const a = k / SIDES * Math.PI * 2, r = STRAND * (k % 2 ? .89 : 1); return [Math.cos(a) * r, Math.sin(a) * r] as const; });
   for (let q = 0; q < 3; q++) {
-    const line = Array.from({ length: n + 1 }, (_, k): V3 => { const y = LOW + (top - LOW) * k / n, [x, , z] = ropeAt(i, y), a = y * 1.55 + q * 2.0944; return [x + Math.cos(a) * .15, y, z + Math.sin(a) * .15]; });
-    // (loose yarns, so that it is hemp from near by as well)
-    for (let k = q; k + 2 < n; k += 5) { const [px, py, pz] = line[k]!, a = py * 1.55 + q * 2.0944, o = luck('yarn', i * 300 + k * 3 + q) - .5; s.tube([[px + Math.cos(a) * .15, py, pz + Math.sin(a) * .15], [px + Math.cos(a + .5 + o) * .185, py + .24, pz + Math.sin(a + .5 + o) * .185], [px + Math.cos(a + o) * .24, py + .33 + o * .2, pz + Math.sin(a + o) * .24]], .008, HEMP, 3); }
-    for (let k = 0; k < n; k += 12) { const y = line[k]![1], rubs = HOUSES.some((h) => Math.abs(y - floorOf(h.row) + .7) < 1.6) && luck('tar', i * 90 + k) < .5; s.tube(line.slice(k, k + 13), .158, rubs ? tarred : laid(.82 + luck('laid', i * 90 + k + q * 7) * .3), 8, k === 0); }
+    const angle = (y: number): number => y * LAY + q * 2.0944, line = Array.from({ length: n + 1 }, (_, k): V3 => { const y = LOW + (top - LOW) * k / n, [x, , z] = ropeAt(i, y), a = angle(y); return [x + Math.cos(a) * OFF, y, z + Math.sin(a) * OFF]; });
+    s.sweep(cut, line, laid(.94 + q * .07), { soft: true, ends: true, carry: true });
+    // the groove between two strands is dark with tar and dust
+    s.tube(line.map(([, y], k): V3 => { const [x, , z] = ropeAt(i, y), a = angle(y) + 1.0472; return [x + Math.cos(a) * .162, y, z + Math.sin(a) * .162]; }), .034, { scan: 'plain', tint: [.085, .052, .024], wet: 0, grime: .5 }, 5);
+    // loose fibres stand off it all the way up
+    for (let k = q; k + 2 < n; k += 2) { const [px, py, pz] = line[k]!, c = luck('yarn', i * 900 + k * 3 + q), a = angle(py) + (c - .5) * 2.4, r = STRAND * .93, out = r + .035 + luck('fray', i * 900 + k * 3 + q) * .05; s.tube([[px + Math.cos(a) * r, py, pz + Math.sin(a) * r], [px + Math.cos(a + .2) * (r + .012), py + .06, pz + Math.sin(a + .2) * (r + .012)], [px + Math.cos(a + .35) * out, py + .1 + c * .09, pz + Math.sin(a + .35) * out]], .0045, laid(1.25), 3); }
   }
+  for (let y = LOW + 2.2 + i * .37, k = 0; y < top - 1; y += 2.3 + luck('bound', i * 30 + k++) * .7) { const [x, , z] = ropeAt(i, y); lashing(s, [x, y, z], .325, 4, red); }
   const [x, , z] = ropeAt(i, LOW); s.tube([[x, LOW + .55, z - 1.3], [x, LOW + .55, z + 1.3]], .2, OLD, 10, true);
   for (const e of [-1, 1]) { s.at([x, LOW - .35, z + e * .95], e * 20, () => s.box([-.3, -.45, -.27], [.3, .4, .27], { scan: 'rock-dark', tint: [1.4, 1.35, 1.25], wet: .4 }, { bevel: .11 })); lashing(s, [x, LOW + .1, z + e * .95], .3, 2); }
-  for (let k = 0; k < 5; k++) lashing(s, [x, LOW + .75 + k * .12, z], .33, 1);
+  for (let k = 0; k < 5; k++) lashing(s, [x, LOW + .75 + k * .12, z], .34, 1);
 }
 /** from every leg's head a line to the nearest great rope, and round it */
 export function ties(s: Shape): void {

@@ -27,23 +27,25 @@ export const finds: Finds = {
   hidden: [
     // under the floors, at both ends of the boards that hang there; and behind the last house of the third row
     { id: 'boards-north', look: 'kitbag', paint: 'olive', ...at(-173.95, BELOW, -116.3, NORTH), holds: { pockets: 7 } }, { id: 'boards-south', look: 'red-chest', ...at(-175.42, BELOW, -96.1, 0), holds: { base: 'step-boots', grade: 2 } },
-    { id: 'third-row', look: 'satchel', ...at(-177.9, floorOf(2), -120.4, -EAST), holds: { pockets: 6 } },
+    { id: 'third-row', look: 'satchel', ...at(-176.05, floorOf(2), -120.4, EAST), holds: { pockets: 6 } },
   ],
 };
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [13, 15], spots: card.spots, finds, keepers: ['noodles'], quiet: [card.spots.noodles!.at], trouble, rares: [],
   camps: [
-    { id: THIEVES, name: 'Rope thieves', level: 14, respawn: 90, mark: { x: -177.6, y: floorOf(1) + .05, z: -96.2 }, box: box(1, -104, -89.4), bands: [
-      [two('docker')(-178.7, -96.2), two('cleaver')(-177, -97.1), two('runner')(-176.9, -95.5)],
-      [two('cleaver')(-178.8, -97), two('docker')(-178.6, -95.5), two('cleaver')(-176.8, -96.4)],
+    { id: THIEVES, name: 'Rope thieves', level: 14, respawn: 90, mark: { x: -176.9, y: floorOf(1) + .05, z: -96.2 }, box: box(1, -104, -89.4), bands: [
+      // (no dockers: they need a run-up of four metres, and up here one would back into the rock and wait there for good)
+      [two('cleaver')(-177.3, -95.9), two('cleaver')(-176.2, -97.2), two('runner')(-176.3, -94.9)],
+      [two('cleaver')(-177.2, -96.6), two('knives')(-177.4, -95.1), two('runner')(-176.05, -96)],
     ] },
-    { id: TAGS, name: 'Rope inspectors', level: 15, hard: true, respawn: 120, mark: { x: -177.8, y: floorOf(2) + .05, z: -98.8 }, box: box(2, -106.4, -91.2), bands: [
-      [chief(-178.4, -98.6), three('shield')(-177.1, -100.2), three('baton')(-176.8, -97.7)],
+    { id: TAGS, name: 'Rope inspectors', level: 15, hard: true, respawn: 120, mark: { x: -176.9, y: floorOf(2) + .05, z: -99.9 }, box: box(2, -106.4, -91.2), bands: [
+      // (over seven metres from the thieves' post a floor below, or they would take turns with them)
+      [chief(-177.3, -99.9), three('shield')(-176.1, -100.75), three('baton')(-176.4, -98.6)],
     ] },
   ],
   jobs: [
-    { id: 'hanging-village.thieves', name: 'What holds the houses', text: 'Beat the rope thieves on the second row', of: 3, counts: of(THIEVES), at: { x: -177.6, y: floorOf(1) + .05, z: -96.2 } },
-    { id: 'hanging-village.inspector', name: 'Not that rope', text: 'Beat the inspector on the third row', of: 1, counts: (f) => f.den === TAGS && f.rank === 'elite', at: { x: -177.8, y: floorOf(2) + .05, z: -98.8 } },
+    { id: 'hanging-village.thieves', name: 'What holds the houses', text: 'Beat the rope thieves on the second row', of: 3, counts: of(THIEVES), at: { x: -176.9, y: floorOf(1) + .05, z: -96.2 } },
+    { id: 'hanging-village.inspector', name: 'Not that rope', text: 'Beat the inspector on the third row', of: 1, counts: (f) => f.den === TAGS && f.rank === 'elite', at: { x: -176.9, y: floorOf(2) + .05, z: -99.9 } },
     { id: 'hanging-village.runner', name: 'The rope runner', text: 'Catch him on the first row', of: 1, deed: 'thief', counts: () => false, at: card.spots.doors!.at },
   ],
 };

@@ -1,36 +1,34 @@
-// Two things on the first street that people have put up: a kitchen on the planks at the head of the stair to the second row, where he eats, and, as long
-// as the way to the second street is closed, the path's own top steps, taken up and tied across it with a notice.
+// Two things people have put up here: a kitchen on the planks at the head of the stair to the second row, where he eats, and, on the second street, old
+// steps of the path tied across the flight that goes down to the yards, with a notice: nobody has been let down there since the houses stand on the path.
 import type { Solid } from '../../core/place';
 import type { Paint, Shape } from '../../look/parts/shape';
 import { HEMP, lashing, luck, slack } from './houses';
-import { PATH, ROW, floorOf } from './where';
+import { PATH, floorOf } from './where';
 
-/** Does the path lead on to the second street? Not in the city 54ab8281: its houses stand across the steps there, and the galleries lie elsewhere */
-export const PATH_OPEN = false;
-/** so many of its steps are taken up, from the top */
-export const TAKEN = 7;
+/** so many old steps are tied up there */
+const TAKEN = 7, Y = 331.25;
 const wood = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.35 * k, 1.08 * k, .82 * k], wet: .3, grime: .45 }), OLD: Paint = { scan: 'wood-dark', tint: [1.15, .9, .7], wet: .3, grime: .45 }, TIN: Paint = { scan: 'metal-flaking', tint: [.8, .84, .82], wet: .5, grime: .5 };
 
-/** where the steps are tied up: from x, to x, along which z, how high. It goes on past the path to the rail's end, so that nobody swings round it over the drop */
-export const BAR = { x: [-177.5, -173.15], z: -133.42, high: 2.35 } as const;
+/** where the steps are tied up: from x, to x, along which z, how high: from the rock to the flight that goes on up, on the landing before the first house */
+export const BAR = { x: [-177.9, -174.66], y: Y, z: -156.62, high: 2.35 } as const;
 export function bar(s: Shape): void {
-  const { x: [a, b], z, high } = BAR, posts = [a + .22, -175.2, b - .06];
-  for (const x of posts) { s.tube([[x, ROW - .3, z], [x + .02, ROW + high, z]], .062, wood(1.05), 8, true); s.tube([[x, ROW + 1.5, z - .02], [x, ROW - .1, z - 1]], .04, OLD, 6); }
+  const { x: [a, b], z, high } = BAR, posts = [a + .22, -175.95, b - .06];
+  for (const x of posts) { s.tube([[x, Y - .3, z], [x + .02, Y + high, z]], .062, wood(1.05), 8, true); s.tube([[x, Y + 1.5, z - .02], [x, Y - .1, z - 1]], .04, OLD, 6); }
   // each step as long as the path is wide; two of them reach across it, one after the other, and hardly one lies level
   for (let k = 0; k < TAKEN; k++) {
-    const y = ROW + .2 + k * .29, c = luck('taken', k), lean = (luck('lean', k) - .5) * .16, from = k % 2 ? a + .05 : b - PATH.wide - .02, x0 = from + (c - .5) * .12, w = .115;
+    const y = Y + .2 + k * .29, c = luck('taken', k), lean = (luck('lean', k) - .5) * .16, from = k % 2 ? a + .05 : b - PATH.wide - .02, x0 = from + (c - .5) * .12, w = .115;
     s.quad([x0, y - w, z + .1], [x0 + PATH.wide, y + lean - w, z + .1], [x0 + PATH.wide, y + lean + w, z + .1], [x0, y + w, z + .1], wood(.75 + c * .5)); s.quad([x0, y + w, z + .1], [x0 + PATH.wide, y + lean + w, z + .1], [x0 + PATH.wide, y + lean + w, z + .06], [x0, y + w, z + .06], wood(.9 + c * .4));
     s.quad([x0 + PATH.wide, y + lean - w, z + .06], [x0, y - w, z + .06], [x0, y + w, z + .06], [x0 + PATH.wide, y + lean + w, z + .06], wood(.7 + c * .4));
     for (const x of posts) if (x > x0 && x < x0 + PATH.wide) lashing(s, [x, y + lean * (x - x0) / PATH.wide, z + .02], .1, 2);
   }
-  for (const y of [2.2, 1.95]) for (let i = 0; i < 2; i++) slack(s, [posts[i]!, ROW + y, z], [posts[i + 1]!, ROW + y, z], .13, .028, HEMP, 9);
-  s.box([-177.4, ROW + 1.18, z + .12], [-175.42, ROW + 1.7, z + .16], OLD, { bevel: .01 }); s.board({ id: 'no-way', at: [-177.35, ROW + 1.21, z + .165], wide: 1.88, tall: .47, glow: 0 });
+  for (const y of [2.2, 1.95]) for (let i = 0; i < 2; i++) slack(s, [posts[i]!, Y + y, z], [posts[i + 1]!, Y + y, z], .13, .028, HEMP, 9);
+  s.box([-177.8, Y + 1.18, z + .12], [-175.82, Y + 1.7, z + .16], OLD, { bevel: .01 }); s.board({ id: 'no-way', at: [-177.75, Y + 1.21, z + .165], wide: 1.88, tall: .47, glow: 0 });
   // a storm lamp on the post beside it, or nobody can read it under the stair
-  s.box([-175.32, ROW + 1.72, z + .14], [-175.1, ROW + 1.74, z + .3], OLD); s.box([-175.29, ROW + 1.46, z + .15], [-175.13, ROW + 1.7, z + .29], { scan: 'plain', tint: [1, .66, .32], glow: .3 }, { bevel: .03 }); s.lamp({ at: [-175.4, ROW + 1.62, z + .7], colour: [1, .68, .36], power: 9, reach: 4.5, kind: 'lamp' });
+  s.box([-175.6, Y + 1.72, z + .14], [-175.38, Y + 1.74, z + .3], OLD); s.box([-175.57, Y + 1.46, z + .15], [-175.41, Y + 1.7, z + .29], { scan: 'plain', tint: [1, .66, .32], glow: .3 }, { bevel: .03 }); s.lamp({ at: [-175.7, Y + 1.62, z + .7], colour: [1, .68, .36], power: 9, reach: 4.5, kind: 'lamp' });
 }
 
 /** the kitchen: its counter's front looks out over the drop, he stands before it, and she cooks behind it */
-export const KITCHEN = { y: floorOf(1) + .03, front: -176.2, back: -176.78, z: [-122.3, -120.1], top: .94 } as const;
+export const KITCHEN = { y: floorOf(1) + .03, front: -174.84, back: -175.42, z: [-122.3, -120.1], top: .94 } as const;
 export function kitchen(s: Shape): void {
   const { y, front, back, z: [a, b], top } = KITCHEN, mid = (a + b) / 2, n = 8;
   for (let i = 0; i < n; i++) { const c = luck('counter', i), z0 = a + (b - a) * i / n; s.box([front - .04, y, z0 + .006], [front, y + top - .05, z0 + (b - a) / n - .006], wood(.8 + c * .45), { skip: 'xy' }); }
@@ -47,5 +45,5 @@ export function kitchen(s: Shape): void {
 }
 export const stallSolids = (): Solid[] => [
   { x: (KITCHEN.front + KITCHEN.back) / 2, y: KITCHEN.y + KITCHEN.top / 2, z: (KITCHEN.z[0] + KITCHEN.z[1]) / 2, hx: (KITCHEN.front - KITCHEN.back) / 2 + .06, hy: KITCHEN.top / 2, hz: (KITCHEN.z[1] - KITCHEN.z[0]) / 2 + .06, tone: 'wall' },
-  ...(PATH_OPEN ? [] : [{ x: (BAR.x[0] + BAR.x[1]) / 2, y: ROW + BAR.high / 2, z: BAR.z, hx: (BAR.x[1] - BAR.x[0]) / 2, hy: BAR.high / 2, hz: .12, tone: 'wall' } as const]),
+  { x: (BAR.x[0] + BAR.x[1]) / 2, y: BAR.y + BAR.high / 2, z: BAR.z, hx: (BAR.x[1] - BAR.x[0]) / 2, hy: BAR.high / 2, hz: .12, tone: 'wall' },
 ];

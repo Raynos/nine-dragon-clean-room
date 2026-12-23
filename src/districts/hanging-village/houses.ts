@@ -16,8 +16,19 @@ export const luck = (id: string, n: number): number => { let h = 2166136261 ^ n 
 const pick = <T>(of: readonly T[], v: number): T => of[Math.min(of.length - 1, Math.floor(v * of.length))]!;
 
 /** three turns of rope round a post at `at`, `r` thick */
-export function lashing(s: Shape, [x, y, z]: V3, r: number, turns = 3): void {
-  for (let k = 0; k < turns; k++) { const line: V3[] = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI * 2; line.push([x + Math.cos(a) * r, y + k * .062 + Math.sin(a) * .012, z + Math.sin(a) * r]); } s.tube(line, .03, HEMP, 5); }
+export function lashing(s: Shape, [x, y, z]: V3, r: number, turns = 3, by: Paint = HEMP): void {
+  for (let k = 0; k < turns; k++) { const line: V3[] = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI * 2; line.push([x + Math.cos(a) * r, y + k * .062 + Math.sin(a) * .012, z + Math.sin(a) * r]); } s.tube(line, .03, by, 5); }
+}
+const INDIGO: Paint = { scan: 'plain', tint: [.03, .078, .13], wet: 0, grime: .5 }, IVORY: Paint = { scan: 'plain', tint: [.62, .5, .33], wet: 0, grime: .3 }, TORN: Paint = { scan: 'plain', tint: [.46, .06, .034], wet: 0, grime: .4 };
+/** A woven blind before a door that stands ajar: faded indigo with the village's knot on it, and a red hem the wind has torn. It hangs from a cane at its own origin, `wide` across, and looks to +z */
+export function blind(s: Shape, wide: number, long: number, id: string): void {
+  const n = 10, w = wide / 2, fold = (i: number, y: number): number => Math.sin(i * 1.25 + luck(id, 3) * 6) * .022 * (.35 + y / long); s.tube([[-w - .09, 0, 0], [w + .09, 0, 0]], .02, { scan: 'wood-planks', tint: [1.2, .9, .6], wet: .1 }, 7, true);
+  for (const k of [0, 1, 2, 3]) lashing(s, [-w + .06 + k * (wide - .12) / 3, -.03, 0], .026, 1);
+  const piece = (i: number, y0: number, y1: number, by: Paint): void => { const a = -w + wide * i / n, b = a + wide / n; s.quad([a, -y1, fold(i, y1)], [b, -y1, fold(i + 1, y1)], [b, -y0, fold(i + 1, y0)], [a, -y0, fold(i, y0)], by); s.quad([b, -y1, fold(i + 1, y1) - .004], [a, -y1, fold(i, y1) - .004], [a, -y0, fold(i, y0) - .004], [b, -y0, fold(i + 1, y0) - .004], by); };
+  for (let i = 0; i < n; i++) { const c = luck(id, 10 + i); for (let k = 0; k < 4; k++) piece(i, .03 + (long - .03) * k / 4, .03 + (long - .03) * (k + 1) / 4, { ...INDIGO, tint: [.03 + c * .012, .078 + c * .02, .13 + c * .025] }); piece(i, long, long + .1 + (i % 3 === 2 ? .02 : .09) + c * .06, TORN); }
+  // the knot: one cord that goes round in four loops and through itself in the middle
+  const r = Math.min(wide * .36, .33), mid = -long * .47; s.tube(Array.from({ length: 49 }, (_, i): V3 => { const a = i / 48 * Math.PI * 2, d = r * (.3 + .7 * Math.abs(Math.cos(2 * a))) , t = a + Math.sin(4 * a) * .16; return [Math.cos(t) * d, mid + Math.sin(t) * d, .034 + Math.sin(8 * a) * .008]; }), .026, IVORY, 6);
+  for (const e of [-1, 1]) s.tube([[-r * .3, mid - e * r * .3, .046], [r * .3, mid + e * r * .3, .052]], .024, IVORY, 6, true);
 }
 /** a rope that hangs a little between two places */
 export function slack(s: Shape, a: V3, b: V3, down: number, r = .022, by: Paint = HEMP, n = 7): void {
@@ -61,7 +72,7 @@ export function house(s: Shape, h: House, near: boolean, hung: Hung[] = []): voi
       const [a, b, c, d] = holes[0]!, ajar = near && L(5) < .4 ? .42 : 0;
       s.at([ajar * (doorAt < 0 ? 1 : -1), 0, -.03], 0, () => { s.box([a, b, -.05], [c, d, 0], wood([1.05, .78, .55]), { bevel: .01 }); for (const x of [a + .05, c - .13]) s.box([x, b + .02, 0], [x + .08, d - .02, .02], frame, { skip: 'z' }); for (const y of [b + .05, 1.02, d - .13]) s.box([a + .05, y, 0], [c - .05, y + .08, .02], frame, { skip: 'z' });
         s.quad([a + .15, 1.14, .012], [c - .15, 1.14, .012], [c - .15, d - .16, .012], [a + .15, d - .16, .012], { scan: 'plain', tint: [1, .67, .36], glow: L(6) < .75 ? .11 : .01 }); s.box([(a + c) / 2 - .012, 1.12, .012], [(a + c) / 2 + .012, d - .14, .028], frame, { skip: 'z' }); s.box([a + .13, 1.52, .012], [c - .13, 1.545, .028], frame, { skip: 'z' }); });
-      if (ajar) s.pane({ at: [a, b, -.11], wide: c - a, tall: d - b, room: Math.floor(L(7) * 12), lit: .8 });
+      if (ajar) { s.pane({ at: [a, b, -.11], wide: c - a, tall: d - b, room: Math.floor(L(7) * 12), lit: .8 }); s.at([(a + c) / 2, d - .03, .13], 0, () => blind(s, c - a + .06, 1.42, `${h.id}blind`)); }
       s.box([a - .1, d, 0], [c + .1, d + .09, .12], frame, { bevel: .01 }); s.box([a - .12, 0, 0], [c + .12, .06, .3], wood([1.5, 1.2, .9]), { bevel: .015 });
       for (const x of [-W, W - .13]) s.box([x, 0, 0], [x + .13, H, .05], frame, { skip: 'yYz' }); s.box([-W, H - .16, 0], [W, H, .06], frame, { skip: 'z' });
       // the line everybody clips on to: iron eyes in the wall over the doors

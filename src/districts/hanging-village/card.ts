@@ -2,6 +2,7 @@
 // doors, and under the floors a second village for whoever dares to hang there. Bright, windy and quiet; the trade is rope, and Old Sze makes it.
 import type { Card } from '../../zone/city/district';
 import { BELOW } from './below';
+import { after } from './m6';
 import { SECOND, before } from './second';
 import { KITCHEN } from './stall';
 import { HIDDEN } from './tops';
@@ -11,26 +12,26 @@ const spot = (x: number, y: number, z: number, degrees: number): { at: { x: numb
 const at = (id: string, along: number, degrees: number): ReturnType<typeof spot> => { const [x, y, z] = before(SECOND.find((h) => h.id === id)!, along, 2.2); return spot(x, y, z, degrees); };
 export const card: Card = {
   id: 'hanging-village', number: 16, name: 'Hanging Village',
-  // still shut: it opens after mission 6, once it has been played through by keys
-  stops: { stop: 'Hanging Village' },
-  // the three rows, their stair and the boards under them. The path down to Gold Street and the second street wait (stall.ts, PATH_OPEN)
-  walk: [{ min: { x: -181.5, y: BELOW - .6, z: -133.2 }, max: { x: -172.6, y: 367, z: -88.6 } }],
+  // after mission 6 the station knows it, and the map says how hard it is there
+  after, stops: { stop: 'Hanging Village' },
+  // the three rows, their stair and the boards under them; and the second street, from its terrace to its stair. The yards below it wait (stall.ts)
+  walk: [{ min: { x: -181.5, y: BELOW - .6, z: -133.2 }, max: { x: -172.6, y: 367, z: -88.6 } }, { min: { x: -181.5, y: 330.6, z: -163 }, max: { x: -172, y: 367, z: -133 } }],
   box: { min: { x: -182, y: GOLD - 2, z: -172 }, max: { x: -168, y: 367, z: -86 } },
   // the city's plain steps, planks, houses, props and washing under what is drawn here. They stay solid: he walks on the city's own floors
   covers: [
-    { min: { x: -181, y: GOLD - 1.2, z: -149.4 }, max: { x: -171.5, y: 336.2, z: -131 } }, { min: { x: -181, y: 331.5, z: -134.5 }, max: { x: -171.5, y: 362.2, z: -121 } },
+    { min: { x: -181, y: GOLD - 1.2, z: -149.4 }, max: { x: -171.5, y: 336.2, z: -131 } }, { min: { x: -181, y: 331.5, z: -134.5 }, max: { x: -171.5, y: 362.9, z: -121 } },
     { min: { x: -184.5, y: 326.5, z: -124.6 }, max: { x: -171.2, y: 352, z: -88.3 } },
     // the back yards at the cliff's foot
     { min: { x: -177.6, y: GOLD - 1, z: -162 }, max: { x: -164.2, y: 331, z: -85.2 } }, { min: { x: -187, y: GOLD - 1, z: -92.8 }, max: { x: -174.3, y: GOLD + .3, z: -62 } },
     // the second street and its stair
-    { min: { x: -184.5, y: 326.6, z: -164.6 }, max: { x: -172, y: 367.5, z: -143.2 } }, { min: { x: -181, y: GOLD - 1.6, z: -171.6 }, max: { x: -172.4, y: 358, z: -160.5 } },
+    { min: { x: -184.5, y: 326.6, z: -155.3 }, max: { x: -172, y: 367.5, z: -134.6 } }, { min: { x: -181, y: GOLD - 1.6, z: -163.2 }, max: { x: -172.4, y: 358, z: -154.9 } },
     // the plain huts on the roofs across the gap
     ...HIDDEN,
   ],
   spots: {
-    /** where the train's stop is, and where he gets up when he was beaten: on the wide planks under the stair, with the row before him */ stop: spot(-175.7, ROW, -127.4, 0), rise: spot(-175.9, ROW, -125.6, 0),
-    /** before the kitchen, and the cook behind it */ noodles: spot(KITCHEN.front + .72, KITCHEN.y - .03, -121.2, 270), 'noodles-keeper': spot(KITCHEN.back - .42, KITCHEN.y - .03, -121.2, 90),
-    foot: spot(-173.6, GOLD, -153.4, -22), path: spot(-175.9, ROW, -132.4, 0), work: spot(-174.9, ROW, -121, 0), doors: spot(-174, ROW, -110, 0), end: spot(-176.9, ROW, -91.5, 180),
+    /** where the train's stop is, and where he gets up when he was beaten: on the wide planks under the stair, with the row before him */ stop: spot(-174.95, ROW, -127.4, 0), rise: spot(-174.95, ROW, -125.4, 0),
+    /** before the kitchen, and the cook behind it */ noodles: spot(KITCHEN.front + .72, KITCHEN.y - .03, -121.2, 270), 'noodles-keeper': spot(KITCHEN.back - .36, KITCHEN.y - .03, -121.2, 90),
+    foot: spot(-173.6, GOLD, -153.4, -22), path: spot(-175.3, ROW, -132.4, 0), work: spot(-174.9, ROW, -121, 0), doors: spot(-174, ROW, -110, 0), end: spot(-176.9, ROW, -91.5, 180),
     second: spot(-175.7, floorOf(1), -121.4, 0), third: spot(-176, floorOf(2), -121.6, 0), view: spot(-175, LANDINGS[7]!.y, -123.8, 90),
     kitchens: at('b0h0', 0, 0), 'kitchens-second': at('b0h1', 0, 0), 'kitchens-high': at('b1h3', 0, 90),
   },
