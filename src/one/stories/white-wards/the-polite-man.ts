@@ -59,7 +59,7 @@ const ROLES: Readonly<Record<string, Role>> = {
 const SITS: readonly (readonly [who: string, x: number, z: number, facing: number])[] = [['waits-1', -4.75, -3.9, EAST], ['waits-2', -4.75, 1.6, EAST], ['waits-3', -4.75, 2.7, EAST], ['waits-4', 2.4, -7.55, 0]];
 
 // ---------------------------------------------------------------- the room
-const CEIL: Paint = { scan: 'plain', tint: [0.56, 0.66, 0.62], glow: 0.09, grime: 0.25 }, TUBE = plain([0.86, 1, 0.97], { glow: 0.95 }), SEATS: Paint = { scan: 'plain', tint: [0.12, 0.3, 0.25], wet: 0.45 }, SHEET: Paint = { scan: 'plain', tint: [0.6, 0.68, 0.66], glow: 0.05 }, WOOL: Paint = { scan: 'plain', tint: [0.2, 0.44, 0.38], glow: 0.03 };
+const CEIL: Paint = { scan: 'plain', tint: [0.56, 0.66, 0.62], glow: 0.05, grime: 0.25 }, TUBE = plain([0.86, 1, 0.97], { glow: 0.95 }), SEATS: Paint = { scan: 'plain', tint: [0.12, 0.3, 0.25], wet: 0.45 }, SHEET: Paint = { scan: 'plain', tint: [0.6, 0.68, 0.66], glow: 0.05 }, WOOL: Paint = { scan: 'plain', tint: [0.2, 0.44, 0.38], glow: 0.03 };
 type Box = readonly [x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, paint?: Paint];
 const boxes = (): Box[] => [
   [-X, X, -0.2, 0, -Z, Z, W.floor], [-X, X, H, H + 0.15, -Z, Z, CEIL], [-X - 0.15, -X, -0.2, H, -Z - 0.15, Z + 0.15, W.tile], [-X, X, 0, H, Z, Z + 0.15, W.tile],
@@ -280,8 +280,8 @@ export const story: Story = {
       her: add((s) => s.at(bed, 180, () => { sleeps(s, 2, HAIRS[1], true); slippers(s, 2, true); })), other: add((s) => s.at(bed, 180, () => { sleeps(s, 3, HAIRS[0]); slippers(s, 8); })), nav: null, body: null, foe: null, now: 'waits', rolled: 0, beaten: false, last: null, gone: false, bows: 0, heard: false,
     } as unknown as Things; things.set(t, it);
     it.room = new Inside(t, { solids, shows: [shell], holds, turned: () => dress(t), lamp: () => ({ at: at(0.4, 0, 2.95), power: 6, reach: 12 }),
-      // the tubes over the chairs, over the pay window, and in the ward behind the glass: colder there
-      burns: () => [[0.3, 2.6, 34, HALL], [0.3, -4.4, 34, HALL], [9.1, -3.6, 26, WARD], [9.1, 3.8, 20, WARD]].map(([x, z, power, colour]) => ({ at: [O.x + (x as number), O.y + 2.85, O.z + (z as number)] as const, colour: colour as RGB, power: power as number })) });
+      // the tubes before his chair, by the door, before the pay window, and in the ward behind the glass: colder there
+      burns: () => [[-1.9, -1.5, 64, HALL], [0.6, 4.5, 50, HALL], [1.6, -5.6, 44, HALL], [9.1, -1.2, 50, WARD]].map(([x, z, power, colour]) => ({ at: [O.x + (x as number), O.y + 2.85, O.z + (z as number)] as const, colour: colour as RGB, power: power as number })) });
     // (its first word and its last are said by this file, for more comes before and after them than the fight)
     it.side = await Side.make(t, { game: `${ID}/duel`, at: O, near: 30, keeps: true, data: { room: [X - 0.4, Z - 0.5], chairs: [], cues: { opens: `${ID} begins`, end: `${ID} ends` } }, sends: (_, as) => sends(t, as), cue: (name) => { if (name === `${ID} ends`) it.beaten = true; }, shows: (show, side, dt) => moves(t, show, side, dt) });
     cast.changes('mr-suen', 'suen-shirt'); if (!t.o.visit.quests.done(ID)) { const role = ROLES['suen-shirt']!, b = new FoeBody({ kind: POLITE, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); await props.makes(b.body.group); it.body = b; }

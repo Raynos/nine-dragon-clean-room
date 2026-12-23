@@ -14,7 +14,7 @@ const inside = (v) => v.at[1] < 322 && Math.abs(v.at[0] - O.x) < 6 && Math.abs(v
 
 const plays = (what) => async (w) => {
   if ((await w.is()).x === undefined && !(await w.open())) return;
-  await w.p.evaluate((id) => { const { quests: q } = window.one.visit; for (let i = 1; i <= 15; i++) if (!q.done(`m${i}`)) q.save.over.push({ id: `m${i}`, how: 'done' }); q.save.over = q.save.over.filter((x) => x.id !== id); for (const k of Object.keys(q.save.chose)) if (k.startsWith(`${id}.`)) delete q.save.chose[k]; delete q.save.on[id]; delete q.save.past[id]; }, ID);
+  await w.p.evaluate((id) => { const { quests: q } = window.one.visit; for (let i = 1; i <= 15; i++) if (!q.done(`m${i}`)) q.save.over.push({ id: `m${i}`, how: 'done' }); q.save.over = q.save.over.filter((x) => x.id !== id); for (const k of Object.keys(q.save.chose)) if (k.startsWith(`${id}.`)) delete q.save.chose[k]; delete q.save.on[id]; delete q.save.past[id]; /* (and he was never beaten: else the fight counts as won before it begins) */ const { won } = window.one.visit; won.camps = won.camps.filter((x) => x !== 'polite-man'); }, ID);
   await w.put(on(3, 0.05, 1.95), w.NORTH, 1500); let v = await until(w, (x) => x.use === 'Talk', 45); if (!w.check('he waits in the queue and can be spoken to', v.use === 'Talk', said(v))) return; const was = v;
   await w.key('KeyE'); await w.wait(1500); w.check('he speaks', (await now(w)).talk); await listens(w); v = await until(w, (x) => x.step === 'room', 8); if (!w.check('they go up', v.step === 'room', said(v))) return;
   await w.put(on(5, -1, -4.4), w.NORTH, 800); v = await until(w, (x) => x.use === 'Go in', 6); if (!w.check('the double door can be gone in at', v.use === 'Go in', said(v))) return;
