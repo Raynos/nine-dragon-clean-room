@@ -33,7 +33,8 @@ type On = (x: number, z: number, up?: number) => [number, number];
 export class CityMap {
   /** the card beside it, or under it on a phone */ readonly card = h('aside', 'mmo-city');
   private at = ''; private over = ''; private parts = [1, 1, 1, 1]; private readonly paths: { id: string; path: Path2D }[] = []; private strips: { floor: number; from: number; to: number }[] = []; private cardIs = ''; private hatch: CanvasPattern | null = null; private beat = 0;
-  constructor(private readonly mmo: Mmo) {}
+  /** `leaving`: he sets off, and the map has to shut first: it holds the game, and the dark over a journey lifts only once the game goes on */
+  constructor(private readonly mmo: Mmo, private readonly leaving: () => void = () => {}) {}
   private get city(): City { return this.mmo.city!; }
   private get floor(): number { return SHEETS[this.over || this.at]?.floor ?? 1; }
   /** it opens at the district he is in */
@@ -63,7 +64,7 @@ export class CityMap {
     this.card.replaceChildren(h('strong', '', s.name), h('span', '', `${FLOORS[s.floor]![0]}, level ${this.levels(id)}`),
       ...(him?.district === id ? [h('p', 'him', 'You are here')] : []), ...(goal?.district === id ? [h('p', 'goal', `Main quest: ${goal.name}`)] : []), ...(free ? [] : [h('p', 'dim', 'Still closed')]), ...(lost ? [h('p', 'dim', lost > 1 ? `${lost} travel stops not found yet` : 'Travel stop not found yet')] : []), ...(not && mine.some((t) => t.train && !t.here) ? [h('p', 'dim', 'By train from any stop you have found')] : []),
       ...(area?.id === id ? area.found.map((f) => h('p', 'dim', `${f.word} ${f.have}/${f.of}`)) : []),
-      ...(go ? mine.filter((t) => !t.here).map((t) => { const b = h('button', '', not ?? `${t.train ? 'By train' : 'Travel'}: ${t.name}`); b.type = 'button'; b.disabled = !!not; b.addEventListener('click', (e) => { e.stopPropagation(); go(t.id); }); return b; }) : []));
+      ...(go ? mine.filter((t) => !t.here).map((t) => { const b = h('button', '', not ?? `${t.train ? 'By train' : 'Travel'}: ${t.name}`); b.type = 'button'; b.disabled = !!not; b.addEventListener('click', (e) => { e.stopPropagation(); this.leaving(); go(t.id); }); return b; }) : []));
   }
 
   private small = false;

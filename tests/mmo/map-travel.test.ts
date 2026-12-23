@@ -1,0 +1,31 @@
+// He sets off from the map of the city. The open map holds the game, and the dark over a journey lifts only after the game's next step
+// (covered, in pages/one/page.ts): with the map still open he stood in the dark until he shut it himself.
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { BigMap } from '../../src/mmo/hud/bigmap';
+import { Mmo, type City } from '../../src/mmo/state';
+
+class El extends EventTarget {
+  children: El[] = []; className = ''; textContent = ''; disabled = false; type = ''; style = {}; private readonly on = new Set<string>();
+  constructor(readonly tag: string) { super(); }
+  classList = { add: (c: string) => void this.on.add(c), toggle: (c: string, is: boolean) => void (is ? this.on.add(c) : this.on.delete(c)) };
+  append(...kids: (El | string)[]): void { for (const k of kids) if (typeof k === 'string') this.textContent += k; else this.children.push(k); }
+  replaceChildren(...kids: El[]): void { this.children = []; this.append(...kids); }
+  setAttribute(): void {} removeAttribute(): void {} getContext(): null { return null; }
+  all(tag: string): El[] { return this.children.flatMap((c) => [...(c.tag === tag ? [c] : []), ...c.all(tag)]); }
+}
+beforeEach(() => { vi.stubGlobal('document', { createElement: (tag: string) => new El(tag) }); vi.stubGlobal('requestAnimationFrame', () => 0); vi.stubGlobal('addEventListener', () => {}); });
+afterEach(() => vi.unstubAllGlobals());
+
+it('shuts before he sets off, so that the game goes on and the dark over his journey lifts by itself', async () => {
+  let held = false, steps = 0, dark = false, over: Promise<void> | null = null; const seen: string[] = [], mmo = new Mmo(), beat = setInterval(() => { if (!held) steps++; }, 1);
+  // (as the page's own cover: dark, the way, one step of the game, light)
+  const covered = async (): Promise<void> => { dark = true; const was = steps; while (steps === was) await new Promise((r) => setTimeout(r, 1)); dark = false; };
+  mmo.city = { open: ['dragon-gate'], done: () => false, him: { x: 0, z: 0, floor: 1, facing: 0, district: 'dragon-gate' }, goal: null, not: null,
+    stops: [{ id: 'there', name: 'There', district: 'dragon-gate', at: { x: 0, z: 0 }, found: true }], go: (id) => { seen.push(`${id}, ${held ? 'the map still open' : 'the map shut'}`); over = covered(); } } satisfies City;
+  try {
+    const map = new BigMap(mmo, 'm1', (on) => { held = on; }), root = map.root as unknown as El; map.turn(); map.wide(true); expect(held).toBe(true);
+    const button = root.all('button').find((b) => b.textContent.endsWith(': There'))!; expect(button).toBeDefined(); button.dispatchEvent(new Event('click'));
+    expect(seen).toEqual(['there, the map shut']); expect(map.on).toBe(false);
+    await vi.waitFor(() => expect(dark).toBe(false), 2000); await over;
+  } finally { clearInterval(beat); }
+}, 10000);
