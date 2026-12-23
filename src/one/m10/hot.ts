@@ -55,7 +55,7 @@ export const floor: Beat = ({ game, fresh, tries }) => {
   return {
     hands: 'all', to: HOT.door, use: () => (near() && !left() ? { at: HOT.door, word: 'Go in', press() { done = true; } } : null), skip() { done = true; },
     tick() {
-      const h = hero.pos; if (hero.grounded && h.y > -0.4) stood = { ...h }; if (h.y < -1.6) { const { fighter } = fight, safe = stood.z > HOT.trench[1] ? stood : stood.z < HOT.trench[0] ? stood : V(0, 0, HOT.trench[1] + 1.2); hero.teleport({ ...safe, y: safe.y + 0.05 }, hero.facing); fighter.hp = Math.max(1, fighter.hp - Math.ceil(fighter.maxHp * 0.15)); game.sound('flame_burst', safe); }
+      const h = hero.pos; /* (they belong to no camp that would wake them: each of them sees him when he comes near) */ for (const f of men) if (f.open && !f.awake && flat(f.pos, h) < 7) f.wake(); if (hero.grounded && h.y > -0.4) stood = { ...h }; if (h.y < -1.6) { const { fighter } = fight, safe = stood.z > HOT.trench[1] ? stood : stood.z < HOT.trench[0] ? stood : V(0, 0, HOT.trench[1] + 1.2); hero.teleport({ ...safe, y: safe.y + 0.05 }, hero.facing); fighter.hp = Math.max(1, fighter.hp - Math.ceil(fighter.maxHp * 0.15)); game.sound('flame_burst', safe); }
       if (fight.fighter.down || !fight.fighter.alive) return 'lost'; return done ? 'done' : 'on';
     },
     stop() { on = false; for (const f of men) if (!f.gone) fight.remove(f); },
