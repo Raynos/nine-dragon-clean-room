@@ -5,9 +5,10 @@ import { at, IN, NORTH, OUT, SOUTH, strip } from './frame';
 import { OPEN, OPEN_FALLEN } from './open';
 
 /** The theatre's block of the plain city, whose raft reaches under the terrace: its floors in one box over the kerbs, and what lies lower piece by piece. (A box
- *  takes a piece that lies wholly in it, however it is turned: so the decks and the arches under them stay) */
+ *  takes a piece that lies wholly in it, measured by half its diagonal however it is turned, so the first is 2 m wider than the outer walls; and the decks and the arches under them stay) */
 const THEATRE: readonly Box[] = [
-  { min: { x: 158, y: 192.65, z: 24.2 }, max: { x: 187.4, y: 242.3, z: 53.5 } }, { min: { x: 158.34, y: 190.05, z: 24.54 }, max: { x: 187, y: 192.72, z: 53.2 } }, { min: { x: 168.7, y: 191.7, z: 46.95 }, max: { x: 172.6, y: 192.6, z: 50.85 } },
+  { min: { x: 155.7, y: 192.65, z: 22.2 }, max: { x: 189.7, y: 245.6, z: 55.5 } }, { min: { x: 158.34, y: 190.05, z: 24.54 }, max: { x: 187, y: 192.72, z: 53.2 } }, { min: { x: 168.7, y: 191.7, z: 46.95 }, max: { x: 172.6, y: 192.6, z: 50.85 } },
+  /* a fruit stall beside the treads */ { min: { x: 169.6, y: 192.6, z: 57.6 }, max: { x: 173.6, y: 194.6, z: 61.2 } },
 ];
 const high = (m: { at: { x: number; y: number; z: number }; facing: number }, y: number) => ({ at: { ...m.at, y: m.at.y + y }, facing: m.facing });
 /** Once the theatre lies there: along the rail and at both ends the ground is free. The way down to the stair street is a door of the tall house then. `line`,
