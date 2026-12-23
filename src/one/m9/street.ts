@@ -91,7 +91,7 @@ export const street: BuildPlace = async () => {
   for (const [a, b] of [[[-3.5, -2.65], [3.5, -2.65]], [[-3.5, -2.65], [-3.5, 3]], [[3.5, -2.65], [3.5, 3]]] as const) for (const y of [0.12, 1.02]) shape.tube([[a[0], rail.y + y, rail.z + a[1]], [b[0], rail.y + y, rail.z + b[1]]], y > 1 ? 0.045 : 0.03, P.red, 8); for (let i = 0; i <= 28; i++) shape.tube([[-3.5 + i * 0.25, rail.y + 0.12, rail.z - 2.65], [-3.5 + i * 0.25, rail.y + 1.02, rail.z - 2.65]], 0.016, P.red, 6);
   const water = mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2).translate(120, -41, 0), new THREE.MeshStandardNodeMaterial({ color: 0x05080b, roughness: 0.25 })); water.castShadow = false;
   return {
-    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, wet: 0.012, lights: { clock: 22.6, open: 0.3, faces: 1 },
+    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, wet: 0.012, lights: { clock: 22.6, open: 0.3, faces: 1.7 },
     things: [gate(), handle(), steelDoor(), companyLift(), night(), tower(), far(), water, light(CANDLES[0], V(-1.2, 1.3, 2)), light(CANDLES[1], V(-2.2, rail.y + 0.9, rail.z + 0.6))],
     marks: { start: mark(0, 0, 21), gate: mark(0.6, 0, 6), house: mark(-3, 0, 11, Math.PI / 2), balcony: mark(0, rail.y, rail.z + 0.9), rail: mark(0, rail.y, rail.z - 1.9) }, box: { min: V(-X, foot.y - 0.5, steel), max: V(X, 2, Z) },
   };

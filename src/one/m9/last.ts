@@ -10,6 +10,7 @@ import { SHOPS, SKY } from '../../crowd/sky';
 import { Things, type Thing } from '../../crowd/things';
 import { CrowdView, type Live } from '../../crowd/view';
 import { HER, nightDye, nightRoster } from '../../crowd/wardrobe';
+import { clearWay } from '../../town/clearing';
 import { mirrored } from '../../town/figures';
 import type { StreetVoiceId } from '../../town/lines';
 import { says } from '../cabin';
@@ -69,7 +70,8 @@ export class People implements Extra {
   private rides(dt: number): void { const { lift } = this; for (const p of this.forty) p.seen = !!lift && !lift.over; if (!lift || lift.over) return; lift.tick(dt); this.forty.forEach((p, i) => { const at = rider(i); Object.assign(p.pos, { x: COMPANY.x + at.x, y: lift.y, z: COMPANY.z + at.z }); }); }
   get all(): One[] { return [...this.family, this.man, ...this.nine, ...this.forty].filter((p) => p.seen); }
   tick(dt: number): void { this.clock += dt; this.rides(dt); const h = this.game.hero.pos; for (const p of this.all) { if (this.forty.includes(p)) continue; const near = flat(p.pos, h) < 7; p.look = near && p.pos.y < 3 ? { x: h.x, y: h.y + 1.45, z: h.z } : null; p.tick(dt, near && !p.seat && p.pos.y < 3 ? h : null); } }
-  draw(dt: number): void { mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.3; this.view.draw(dt, this.clock, this.game.camera.position, this.all, null); }
+  /** (nobody here gives way to the lens. Left at the origin, the way it clears lay right under the gate, and whoever went through it was gone) */
+  draw(dt: number): void { clearWay({ x: 0, y: -990, z: 0 }, { x: 0, y: -991, z: 0 }); mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.3; this.view.draw(dt, this.clock, this.game.camera.position, this.all, null); }
   nearest(): number | null { const h = this.game.hero.pos; return Math.min(Infinity, ...this.all.map((p) => flat(p.pos, h))); }
   stop(): void { this.view.stop(); }
 }

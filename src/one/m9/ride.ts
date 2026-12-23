@@ -64,7 +64,8 @@ const place = (o: THREE.Object3D, s: number, up: number): void => { const p = al
 export const rock: BuildPlace = async () => {
   const s4 = new Set4(), { shape } = s4, r = dice(431), N = 14, STEP = 1.1, ROCK: Paint = { ...P.stone, tint: [0.42, 0.4, 0.38], wet: 0.55 }, OLD: Paint = { ...P.planks, tint: [0.5, 0.36, 0.24] }, CUT: Paint = { scan: 'plain', tint: [0.03, 0.026, 0.022], wet: 0 }, SLAB: Paint = { ...P.cast, tint: [0.5, 0.48, 0.44], wet: 0.2 }, ROOT: Paint = { ...P.wood, tint: [0.42, 0.29, 0.19] };
   // the rock, hewn round the line; and the stair the sledge goes down over
-  const row = (s: number): V3[] => Array.from({ length: N + 1 }, (_, i) => { const a = -0.62 + (i / N) * (Math.PI + 1.24), l = vnoise(s * 0.6, i * 0.7) * 0.42 + vnoise(s * 1.9 + 30, i * 1.6) * 0.16, big = 1 + 0.12 * vnoise(s * 0.2, 7), p = along(s, Math.cos(a) * (2.25 - l) * big, Math.max(-0.65, 0.85 + Math.sin(a) * (2.6 - l) * big)); return [p.x, p.y, p.z]; });
+  const wide = (s: number, i: number): number => (2.25 - vnoise(s * 0.6, i * 0.7) * 0.42 - vnoise(s * 1.9 + 30, i * 1.6) * 0.16) * (1 + 0.12 * vnoise(s * 0.2, 7));
+  const row = (s: number): V3[] => Array.from({ length: N + 1 }, (_, i) => { const a = -0.62 + (i / N) * (Math.PI + 1.24), l = vnoise(s * 0.6, i * 0.7) * 0.42 + vnoise(s * 1.9 + 30, i * 1.6) * 0.16, big = 1 + 0.12 * vnoise(s * 0.2, 7), p = along(s, Math.cos(a) * wide(s, i), Math.max(-0.65, 0.85 + Math.sin(a) * (2.6 - l) * big)); return [p.x, p.y, p.z]; });
   let last = row(0); for (let s = STEP; s < track.length; s += STEP) { const now = row(s); for (let i = 0; i < N; i++) shape.quad(last[i]!, now[i]!, now[i + 1]!, last[i + 1]!, ROCK, { u0: s, v0: i * 0.5 }); last = now; }
   const here = (s: number, draw: () => void): void => { const p = along(s); shape.at([p.x, p.y, p.z], (p.yaw * 180) / Math.PI, draw, new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), p.pitch)); }, gap = (s: number): boolean => things.some((t) => t.what === 'gap' && Math.abs(t.s - s) < 1.3);
   for (let s = 0.4; s < track.length; s += 0.8) here(s, () => { shape.box([-1.9, -0.75, -0.36], [1.9, -0.48 + r() * 0.03, 0.36], SLAB); for (const x of [-0.42, 0.42]) if (!gap(s) || x < 0) shape.box([x - 0.06, -0.3, -0.42], [x + 0.06, -0.19, 0.42], OLD); });
@@ -75,7 +76,7 @@ export const rock: BuildPlace = async () => {
   });
   // the names of the dead, cut into slabs that are let into the rock on both sides: too fast to read
   for (let s = 3, n = 0; s < track.length - 3; s += 2.6, n++) if (!things.some((t) => Math.abs(t.s - s) < 1.2)) here(s, () => {
-    const side = n % 2 ? 1 : -1, x = side * 1.86, inside = x - side * 0.02; shape.box([Math.min(x, x + side * 0.4), 0.15, -0.42], [Math.max(x, x + side * 0.4), 1.75, 0.42], SLAB, { bevel: 0.02 });
+    const side = n % 2 ? 1 : -1, x = side * (wide(s, side > 0 ? 2 : N - 2) - 0.1), inside = x - side * 0.02; shape.box([Math.min(x, x + side * 0.4), 0.15, -0.42], [Math.max(x, x + side * 0.4), 1.75, 0.42], SLAB, { bevel: 0.02 });
     for (let c = 0; c < 2; c++) for (let k = 0; k < 5; k++) for (let i = 0; i < 4; i++) { const z = -0.2 + c * 0.4 + (r() - 0.5) * 0.18, y = 1.5 - k * 0.27 + (r() - 0.5) * 0.18, flat = r() < 0.55, w = flat ? 0.05 + r() * 0.05 : 0.011, h = flat ? 0.011 : 0.05 + r() * 0.05; shape.box([Math.min(inside, inside + side * 0.03), y - h, z - w], [Math.max(inside, inside + side * 0.03), y + h, z + w], CUT, { skip: side > 0 ? 'XyYzZ' : 'xyYzZ' }); }
   });
   for (let s = 8; s < track.length; s += 19) { const p = along(s, (s % 38 < 19 ? 1 : -1) * 1.6, 1.9); s4.lamp([p.x, p.y, p.z], [1, 0.6, 0.28], 7, 7); }
