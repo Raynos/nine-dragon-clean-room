@@ -48,7 +48,7 @@ export const siu: Beat = ({ game, fresh, tries }) => { ridgeLamps(true);
   const { foe, siu: him } = siuIn(fight, fight.fighter.level, V(middle(-224), WALK, -217.6), Math.PI, { posts: KEEPS, high: PERCH.y - WALK, across, tries, on(e) {
     if (e.type === 'driven') game.sound('boots', foe.pos); else if (e.type === 'caught') game.sound('duel_touch', foe.pos); else if (e.type === 'bounces') game.sound('hit_metal', foe.chest); else if (e.type === 'fooled') game.sound('clack', foe.chest);
     else if (e.type === 'leans') game.sound('rustle', V(hero.pos.x + 5 * e.side, hero.pos.y + 6, hero.pos.z)); else if (e.type === 'string') { after = 0; game.sound('sleeve_cut', hero.pos); } else if (e.type === 'shows') { shows = 0; hint++; } else if (e.type === 'crossed') game.sound('duel_point', foe.chest); else if (e.type === 'beaten') { over = 0; game.sound('land_heavy', foe.pos); }
-  } }); foe.wake();
+  } }); foe.wake(); /* (six hired men are behind him: with what they have left him of his health nobody begins this) */ { const { fighter } = fight; fighter.hp = Math.max(fighter.hp, Math.round(fighter.maxHp * 0.8)); }
   // his finished body on the rules' foe: how he stands comes from what he shows
   const st: HeroState = { ...he.st, pos: { ...foe.pos } }; let grown = false, last = { ...foe.pos }; const wears = { group: new THREE.Group(), draw(dt: number) { if (!grown) { grown = true; he.hide(false); he.body.group.visible = true; } const { pos } = foe, v = dt > 0 ? V((pos.x - last.x) / dt, (pos.y - last.y) / dt, (pos.z - last.z) / dt) : V(0, 0, 0); last = { ...pos }; Object.assign(st, { pos: { ...pos }, facing: foe.facing, vel: v, grounded: him.mood !== 'leaps' && him.mood !== 'up', stance: `siu_${him.look.stance}`, armed: true, mode: over >= 0 ? 'down' : 'move', down: over >= 0 ? { t: over } : null, lookAt: V(hero.pos.x, hero.pos.y + 1.4, hero.pos.z) }); const a = foe.act; st.action = a && !a.tell.struck && a.a.id !== 'string' ? { name: 'halt', t: Math.max(0, 0.5 - (a.tell.strikeAt - fight.time)) } : null; he.body.update(dt, st); } };
   he.draw = () => { /* the foe draws him now */ }; game.wears(foe, wears);
@@ -69,10 +69,10 @@ export const siu: Beat = ({ game, fresh, tries }) => { ridgeLamps(true);
 };
 
 /** Flat on his back. He whistles, and all along the ridge the lamps go out, and stay out */
-export const lamps: Beat = ({ game, fresh }) => {
+export const lamps: Beat = ({ game }) => {
   ridgeLamps(true);
-  const he = boy(game), at = KEEPS[0]!; if (fresh || flat(game.hero.pos, at) > 5) game.put({ at: V(at.x + 0.2, at.y + 0.05, at.z - 1.9), facing: 0 }); he.hide(false); Object.assign(he.pos, at); he.put(at.x, at.z, 0); he.st.mode = 'down'; he.st.down = { t: 5 } as never; let out = -1;
-  const p = talk16(game, 'siu', he, 'siu', { eyes: 0.35, line(now) { if (now === 'hers' && out < 0) dark(); }, lens: (l) => (l === 'hers' || (out >= 0 && out < 2.4) ? shot(V(at.x + 1.4, at.y + 1.5, at.z - 2.4), V(180, WALK, -181), 52) : null) });
+  const he = boy(game), at = KEEPS[0]!; game.put({ at: V(at.x + 1.15, at.y + 0.05, at.z - 0.3), facing: -Math.PI / 2 }); he.hide(false); Object.assign(he.pos, at); he.put(at.x, at.z, 0); he.st.mode = 'down'; he.st.down = { t: 5 } as never; let out = -1;
+  const p = talk16(game, 'siu', he, 'siu', { eyes: 0.35, line(now) { if (now === 'hers' && out < 0) dark(); }, lens: (l) => (l === 'hers' || (out >= 0 && out < 2.4) ? shot(V(at.x + 1.4, at.y + 1.5, at.z - 2.4), V(180, WALK, -181), 52) : l === 'off' ? null : shot(V(at.x + 0.95, at.y + 0.95, at.z - 1.75), V(at.x, at.y + 0.16, at.z - 0.95), 44)) });
   const dark = (): void => { out = 0; game.sound('clapping', he.pos); ridgeLamps(false); game.light.blackout(); };
   return { ...p, tick(dt) { if (out >= 0) out += dt; const r = p.tick(dt); if (r === 'done' && out < 0) dark(); return r; }, stop() { p.stop(); } };
 };

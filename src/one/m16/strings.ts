@@ -25,7 +25,7 @@ export class KiteLine {
   readonly group = new THREE.Group(); private readonly kite: THREE.Mesh; private readonly line: THREE.Mesh; private readonly a = new THREE.Vector3(); private readonly b = new THREE.Vector3(); private t = 0;
   constructor() {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 1.25, 0, 0.85, 0.25, 0.1, 0, -1.25, 0, -0.85, 0.25, 0.1, 0, 0.25, 0.22], 3)); g.setIndex([0, 4, 1, 1, 4, 2, 2, 4, 3, 3, 4, 0]); g.computeVertexNormals();
-    this.kite = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xb8231a, roughness: 0.7, side: THREE.DoubleSide, emissive: 0x3a0804 })); this.kite.castShadow = true; this.kite.scale.setScalar(1.5);
+    this.kite = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xb8231a, roughness: 0.7, side: THREE.DoubleSide, emissive: 0xa81c0c, emissiveIntensity: 0.9 })); this.kite.castShadow = true; this.kite.scale.setScalar(1.5);
     this.line = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 5).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.7, 1.1), transparent: true, opacity: 0.1, depthWrite: false })); this.line.frustumCulled = this.kite.frustumCulled = false; this.group.add(this.kite, this.line); this.group.name = 'the red kite';
   }
   /** its foot on the boards, how far it leans and to which side, how much of the sun is on the string (0 to 1) */
