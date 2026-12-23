@@ -8,20 +8,26 @@ import type { HabitsSave } from './parts/habits';
 
 /** a parry held for longer than this (s) is one he holds */
 export const HOLDS = 0.3;
+/** so many of the last things he did are remembered in their order */
+const ROW = 12;
 /** what a blow of his is called here, by the move's own id. One that isn't in it is a lesson's, and says so itself */
 const NAMES = new Map<string, string>([[COUNTER.id, 'counter'], ...TECHNIQUES.map((id): [string, string] => [SKILLS[id].move.id, `skill-${id}`])]);
 for (const w of Object.values(WEAPONS)) if (w.kind === 'melee') { for (const m of w.lights) NAMES.set(m.id, m.id.endsWith('thrust') ? 'thrust' : 'cut'); NAMES.set(w.heavy.id, 'heavy'); }
 
 export class Habits {
+  /** what the blow that is on its way, or landed last, is called: whoever is hit by it may ask */ blow = 'cut';
+  /** the last things he did in a fight, in their order */ readonly row: string[] = []; private ears: ((what: string) => void)[] = [];
   private jumps: number; private dodged = -1; private held = 0; private hung = false; private layer: unknown = null;
   constructor(private readonly save: HabitsSave, private readonly fight: Fight) {
     this.jumps = fight.hero.jumps;
     fight.on((e) => {
-      if (e.type === 'swing') { const name = NAMES.get(e.move); if (name) this.does(name); } else if (e.type === 'guard') this.does('parry');
+      if (e.type === 'swing') { const name = NAMES.get(e.move); this.blow = name ?? `lesson-${e.move}`; if (name) this.does(name); } else if (e.type === 'guard') this.does('parry');
       else if (e.type === 'yank') this.does('hook'); else if (e.type === 'fire') this.does('shot'); else if (e.type === 'drop_strike') this.does('drop');
     });
   }
-  private does(what: string): void { if (this.fight.fighting) this.save.did[what] = (this.save.did[what] ?? 0) + 1; }
+  /** hears of each as he does it; what it gives back ends that */
+  on(f: (what: string) => void): () => void { this.ears = [...this.ears, f]; return () => { this.ears = this.ears.filter((x) => x !== f); }; }
+  private does(what: string): void { if (!this.fight.fighting) return; this.save.did[what] = (this.save.did[what] ?? 0) + 1; this.row.push(what); if (this.row.length > ROW) this.row.shift(); for (const f of this.ears) f(what); }
   /** after the fight's own tick. `parry`: s that button has been down */
   tick(parry = 0): void {
     const { hero, moves } = this.fight;

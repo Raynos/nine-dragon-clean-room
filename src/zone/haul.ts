@@ -89,7 +89,7 @@ export class Haul {
   /** something was put on elsewhere: in the menu */
   refits(): void { this.dress(); this.soon(); this.tell({ type: 'fits' }); }
 
-  /** what he does in it, counted (habits.ts) */ private readonly habits = new WeakMap<Fight, Habits>();
+  /** what he does in it, counted (habits.ts) */ readonly habits = new WeakMap<Fight, Habits>();
   /** the game he is in now: asked for in every tick, and it does something only when it is another one */
   joins(fight: Fight): void {
     if (fight === this.fight) return; this.sweeps(); this.fight = fight; this.dress(); if (this.known.has(fight)) return; this.known.add(fight); this.habits.set(fight, new Habits(this.visit.file.hero.get(habitsPart), fight));
