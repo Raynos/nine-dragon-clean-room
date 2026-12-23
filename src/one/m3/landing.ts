@@ -7,7 +7,7 @@ import { send } from '../../foes/kinds';
 import { Brought, Cart } from '../../kit/brought';
 import { LinesView } from '../../kit/lines-view';
 import { CHEST } from '../../look/terrace/stair';
-import { told } from './beats';
+import { told, under } from './beats';
 import { beside, Folk } from './folk';
 import { Doorway } from './where';
 
@@ -24,7 +24,7 @@ const PENG = [WARDROBE.x + 1.15, -5.9, 0] as const;
 const mark = (x: number, z: number, facing: number): Mark => ({ at: { x, y: onFlight(z, x) + 0.05, z }, facing });
 export const MARKS = { start: mark(0.5, 5.7, PI), wardrobe: mark(1.3, 5.1, PI), landing: mark(0.4, -2.2, PI) } as const;
 /** three who want the wardrobe, two with a torn-off door before them, and one on the flight above who takes the toll. They look at her until he is there */
-const GANG = [['cleaver', -0.9, -3.7], ['cleaver', 0.5, -4.3], ['docker', 0.6, -3.1], ['tollgun', FLIGHT.up, 2.3], ['cleaver', 2, -4.7], ['docker', -1.9, -2.3]] as const;
+const GANG = [['cleaver', -0.9, -3.7], ['cleaver', 0.5, -4.3], ['docker', 0.6, -3.1], ['tollgun', FLIGHT.up, 3.9], ['cleaver', 2, -4.7], ['docker', -1.9, -2.3]] as const;
 
 /** The cart stands by the wall beside the flight down, and a good metre of its head stays free: past it he comes up */ const CART = 1.95;
 
@@ -69,7 +69,8 @@ export const wardrobeFight = (city: Game): Beat => ({ game, fresh }) => {
   /* (the kit draws a cart of plain boxes, and ours is there already: only the ring for his hook) */ const ring = Object.create(brought, { all: { get: () => brought.all.map((c) => ({ ring: c.ring, state: c.state })) } }) as Brought;
   const view = new LinesView({ brought: ring }, { fight, hero: city.hero, place: fight.place }, city.scene); carts.set(game, { cart, drawn: city.scene.children.filter((o) => !was.has(o)) });
   const shows = (): void => { const c = LANDING.from(cart.pos); game.show('cart', [c.x, c.y, c.z, cart.yaw - LANDING.out, cart.dips].join()); }, left = (): Foe[] => men.filter((f) => f.alive && !f.yielded && !f.gone); shows();
-  return {
+  // (the landing lies between two walls, and a lens that climbs out over them sees their tops and not him)
+  return under(city, {
     hands: 'all', /** the foot of the flight, then whoever of them stands nearest */
     get to() { const h = hero.pos, all = left().map((f) => LANDING.from(f.pos)), far = (p: Vec): number => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z), next = all.sort((a, b) => far(a) - far(b))[0]; return h.z > run + 0.6 && h.y < -2 ? { x: 0.7, y: 0.9 - rise, z: run } : next ? { ...next, y: next.y + 0.9 } : null; },
     tick(dt) {
@@ -79,7 +80,7 @@ export const wardrobeFight = (city: Game): Beat => ({ game, fresh }) => {
     },
     draw(dt) { view.draw(dt, city.hero.pos, city.camera); shows(); if (cart.state === 'falling' && (rolls -= dt) <= 0) { rolls = 0.35; city.sound('cart', cart.pos); } },
     stop() { for (const f of men) if (f.alive && !f.gone) fight.remove(f); },
-  };
+  });
 };
 
 /** Two dockers bring a third down past him, a very big man, a hand on his ribs. On the landing he makes them stop, turns round, and bows to the top of the stair */

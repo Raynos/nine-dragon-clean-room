@@ -181,7 +181,7 @@ export const toKang: Beat = async ({ game, fresh }) => {
 };
 /** In a crowd his lens climbs over his head, and in a doorway that is over its beam, with two backs below. Here it stays under the beam: no higher, no steeper and no further off than so. (A getter: it is asked once for each picture, after the fight has set the lens) */
 const LOW = { rise: 0.25, tilt: -0.1, boom: 1.05 } as const;
-const under = (game: Game, p: Playing): Playing => Object.defineProperty(p, 'shot', { configurable: true, get: () => { const { shot } = game.cam; return { rise: Math.min(0, LOW.rise - shot.rise), tilt: Math.max(0, LOW.tilt - shot.tilt), boom: Math.min(1, LOW.boom / shot.boom) }; } });
+export const under = <P extends Playing>(game: Game, p: P): P => Object.defineProperty(p, 'shot', { configurable: true, get: () => { const { shot } = game.cam; return { rise: Math.min(0, LOW.rise - shot.rise), tilt: Math.max(0, LOW.tilt - shot.tilt), boom: Math.min(1, LOW.boom / shot.boom) }; } });
 export const mats = (fight: Beat): Beat => async (c) => { door(c.game, 'lies'); stops(c.game); (await street(c.game)).gone(true); Folk.of(c.game).only('kang'); return under(c.game, await fight(c)); };
 /** the queue is back on the stair, and somebody says it */
 export const queue: Beat = async ({ game, fresh }) => {

@@ -30,9 +30,10 @@ const ID = 'm3', PI = Math.PI, /** kept while it is played */ AMID = 'm3 amid', 
 const mark = (x: number, z: number, facing: number, y = onTerrace(z)): Mark => ({ at: { x, y: y + 0.05, z }, facing });
 /** in the doorway's metres, as the beats call them */
 const MARKS: Readonly<Record<string, Mark>> = { 'before-kang': mark(0, 2.15, PI), sill: mark(0.3, 1, PI), hall: mark(0.4, -8.6, 0), mat: mark(0.55, 0.1, 0), outside: mark(0, 1.9, PI) };
-/** The old stair lies in the rock under the theatre. Here it is a place by itself, high in the open air over the gorge, where nothing of the city is; it looks the way the hall does */
-export const DEEP = new Doorway({ x: 96, y: 330, z: 118 }, RED_DOOR.out);
-const FAR = GATE.foot + GATE.n * GATE.run;
+/** The old stair lies in the rock under the theatre. Here it is a place by itself, high in the open air over the gorge, where nothing of the city is (tests/one/the-door-street.test.ts asks the city's own plan: homes
+ *  are solid from near by only, and he stood in the middle of a block of them); it looks the way the hall does */
+export const DEEP = new Doorway({ x: 116, y: 240, z: 44 }, RED_DOOR.out);
+export const FAR = GATE.foot + GATE.n * GATE.run;
 /** what is solid there: the old place's own floors and walls, in the city */
 const deep = (all: readonly BoxCol[]): BoxCol[] => all.map((b) => ({ ...b, ...DEEP.to(b.x, b.y, b.z), rot: { x: 0, y: Math.sin(DEEP.out / 2), z: 0, w: Math.cos(DEEP.out / 2) } }));
 const LAMPS: readonly { at: readonly [number, number, number]; colour: Lamp['colour']; power: number }[] = [{ at: [-1.04, GATE.high - 0.4, 1.56], colour: [1, 0.62, 0.33], power: 11 }, { at: [1, GATE.high - 0.42, 2.76], colour: [1, 0.68, 0.4], power: 13 }, { at: [0, 5.2, GATE.foot + 5], colour: [1, 0.66, 0.38], power: 9 }];
