@@ -1,4 +1,5 @@
 // What hangs over the heads in the picture: a foe's level, name, health and stagger, and the numbers that fly up where a blow lands.
+import { settings } from '../../ui/settings';
 import { Vector3 } from 'three/webgpu';
 import type { FightEvent } from '../../combat/events';
 import type { Vec } from '../../core/hook';
@@ -20,6 +21,8 @@ interface Pointer { el: HTMLElement; way: HTMLElement; far: HTMLElement }
 const POINTERS = 4;
 /** how far from the picture's edges a mark is held (left, right, top, bottom; px): on a phone, and on a desk */
 const SMALL = [26, 26, 118, 92] as const, LARGE = [54, 54, 140, 150] as const;
+/** An arrow at the edge of a phone's picture, off both thumbs: it lay on the blade's button, and he tapped blind there. Upright it stays over them all; on its side it stands between the round map and the bow at the right, and over the stick at the left */
+export const offThumbs = (x: number, y: number, w: number, h: number, /** the buttons are at his left */ left = false): number => { const off = left ? x : w - x; return Math.min(w, h) >= 500 ? y : h > w ? Math.min(y, h - 256) : off < 205 ? Math.min(y, 128) : w - off < 170 ? Math.min(y, h - 194) : y; };
 /** over the head of whoever strikes: what to do against it, in a shape and a colour of its own, and it fills up until the blow lands */
 interface Sign { el: HTMLElement; fill: HTMLElement; key: HTMLElement; word: HTMLElement; under: HTMLElement }
 const SIGNS = 5;
@@ -56,7 +59,7 @@ export class Over {
     const edge = Math.min(w, h) < 500 ? SMALL : LARGE, x = (nx * 0.5 + 0.5) * w, y = (ny * 0.5 + 0.5) * h; if (!behind && x > edge[0] && x < w - edge[1] && y > edge[2] * 0.7 && y < h - edge[3] * 0.6) return { x, y, out: false, turn: 0 };
     // (behind him is down, and to the side he would turn to)
     let dx = behind ? v.x : nx * camera.aspect, dy = behind ? d : ny; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; const cx = w / 2, cy = (edge[2] + h - edge[3]) / 2, k = Math.min((dx > 0 ? w - edge[1] - cx : cx - edge[0]) / Math.max(1e-3, Math.abs(dx)), (h - edge[3] - cy) / Math.max(1e-3, Math.abs(dy)));
-    return { x: cx + dx * k, y: cy + dy * k, out: true, turn: Math.atan2(dx, -dy) };
+    return { x: cx + dx * k, y: offThumbs(cx + dx * k, cy + dy * k, w, h, settings.left), out: true, turn: Math.atan2(dx, -dy) };
   }
   /** `to`: where he has to go; `comes`: where the next ones come from, before they are there; `learned`: what he knows of the bosses' blows; `key`: what he presses for it, '' on glass */
   points(g: Seen, to: Vec | null, comes: Vec | null, side: Vec | null = null, learned: Learned | null = null, key: (does: 'parry' | 'dodge' | 'jump') => string = () => ''): void {
