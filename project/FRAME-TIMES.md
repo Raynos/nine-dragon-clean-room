@@ -308,11 +308,28 @@ and "graphics" are the two processes that count; an empty browser has 13 and 19:
 | Phone size, square only | 2,616 |    2,112 |    1,199 |     265 |
 
 - Phone size is 390 x 844 with touch, on this Mac, not a phone. Its journeys are not measured.
-- Three.js keeps every thing it has drawn, and with it the scene, until that is let go by hand. The
-  city does not do so yet when he leaves it.
 - A second run, by the browser's own report: from the first to the second visit the graphics process
-  grows by 1,315. Ordinary memory in pieces of about 80 KB makes up 684 of that, the chip's own
-  memory 428. What the pieces are is not known yet.
+  grew by 1,315. Ordinary memory in pieces of about 80 KB made up 684 of that, the chip's own
+  memory 428.
+- The pieces are the browser's own reading of each shader's text. They stay for as long as the page
+  holds the shader module, and nothing drawn needs that any more once its pipeline is made. The
+  page held about 300 modules. It now lets each go 4 seconds after use (959eb9cd) and makes it
+  again from the text when it is asked for.
+- Three.js keeps every thing it has drawn, and with it the scene, until that is let go by hand. The
+  city does so now when he leaves it.
+
+**The one number to go by** is the square on a fresh page, all processes of the browser together.
+The same way again on main 4f8e9ed1 (23 December, 02:38), with all of that in it:
+
+| Where he is            |  Page | Graphics | All processes |
+|------------------------|------:|---------:|--------------:|
+| Square, page just open | 2,110 |    1,787 |     **3,998** |
+| 1, Stair Street        | 1,745 |    1,808 |         3,657 |
+| 2, on the square again | 2,856 |    2,372 |         5,325 |
+
+Before that night it was about 5,700 on the fresh page and 8,300 on the square again. 0 page
+errors, 0 shaders refused or missing. One run, on a loaded Mac: memory hardly minds that, the
+seconds of the two ways (8.0 and 4.0) do.
 
 ### Hanging Village (22 December, 19:46)
 

@@ -5,6 +5,8 @@
 // It ends by itself when nobody has asked it for anything for half an hour, so nobody has to close it. A server of your own is
 // needed only for another commit or for files outside the repository: start that one in your run, and end it there.
 import { spawn } from 'node:child_process';
+import { statSync } from 'node:fs';
+import { readdir, stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..'), PORT = Number(process.env.PAGES_PORT ?? 47353), IDLE = Number(process.env.PAGES_IDLE ?? 1800) * 1000;
@@ -21,19 +23,35 @@ export async function shared(port = PORT) {
   return `http://localhost:${port}`;
 }
 
+/** Every file is given out as it lies on the disk now. Each time one is asked for, it is looked whether it changed since Vite read it, and then Vite reads it again.
+ *  Vite's own watch did that before and missed files that were put in place of the old one, as tools/ship.mjs and most editors do: after two hours 23 of 2,082 were old ones,
+ *  and the city stood without people (23 December 2026, 04:02). It also kept the server from answering, for each file had a listener. There is no watch any more. */
+export function asOnDisk(root) {
+  const read = new Map(), lists = new Set(), fileOf = (id) => id.split('?')[0], mine = (file) => file.startsWith(`${root}/`) && !file.includes('/node_modules/'), sign = (s) => `${s.mtimeMs} ${s.size} ${s.ino}`;
+  // (what a list by a pattern, import.meta.glob, may hold: only the names count)
+  const names = async () => (await Promise.all(['src', 'story', 'districts', 'pages'].map((d) => readdir(join(root, d), { recursive: true }).catch(() => [])))).flat().sort().join('\n'); let had = null;
+  return { name: 'as-on-disk', enforce: 'pre',
+    load(id) { const file = fileOf(id); if (mine(file)) try { read.set(file, sign(statSync(file))); } catch { read.delete(file); } return null; },
+    transform(code, id) { if (code.includes('import.meta.glob')) lists.add(fileOf(id)); },
+    configureServer(server) {
+      const again = (file) => { const { moduleGraph } = server.environments.client; for (const m of moduleGraph.getModulesByFile(file) ?? []) moduleGraph.invalidateModule(m); };
+      server.middlewares.use(async (ask, say, next) => {
+        try {
+          const path = decodeURIComponent(fileOf(ask.url)), file = path.startsWith('/@fs/') ? path.slice(4) : join(root, 'pages', path);
+          if (/\/$|\.html$/.test(path)) { const now = await names(); if (had !== null && had !== now) for (const list of lists) again(list); had = now; }
+          else if (read.has(file)) { const now = await stat(file).then(sign, () => ''); if (read.get(file) !== now) { read.delete(file); again(file); } }
+        } catch { /* (an address nobody can read: Vite says so) */ }
+        next();
+      });
+    } };
+}
+
 async function serve() {
   const { createServer, loadConfigFromFile, mergeConfig } = await import('vite'), env = { command: 'serve', mode: 'development' };
-  // (without hmr Vite overlooks files that come or go: whatever collects a folder with import.meta.glob kept its first list, and on 22 December the
-  //  zone's streets stood without gangs. So those that collect are read again; nothing else is, and no open page notices)
-  const collect = new Set(), again = (server) => () => { const { moduleGraph } = server.environments.client; for (const id of collect) for (const m of moduleGraph.getModulesByFile(id) ?? []) moduleGraph.invalidateModule(m); };
-  let last = Date.now(); const own = { name: 'shared', enforce: 'pre', transform(code, id) { if (code.includes('import.meta.glob')) collect.add(id.split('?')[0]); }, configureServer(server) { server.watcher.add(['src', 'story'].map((d) => join(ROOT, d))) /* (its own folder is pages/: of these it would only know the files it has read) */;
-    // (Vite also asks for each file it reads by itself, and for each of those one more listener hears of every file that changes anywhere in the repository. After five hours the server answered
-    //  nobody for minutes, and all stills with it: 23 December 00:33. What lies in the folders above is watched already)
-    const add = server.watcher.add.bind(server.watcher), known = ['src/', 'story/', 'pages/', 'node_modules/'].map((d) => join(ROOT, d)); server.watcher.add = (files) => { const more = [files].flat().filter((f) => !known.some((d) => String(f).startsWith(d))); if (more.length) add(more); return server.watcher; };
-    server.watcher.on('add', again(server)).on('unlink', again(server)); server.middlewares.use((ask, say, next) => { if (ask.url === '/__shared') return say.end(ROOT); last = Date.now(); next(); }); } };
+  let last = Date.now(); const own = { name: 'shared', configureServer(server) { server.middlewares.use((ask, say, next) => { if (ask.url === '/__shared') return say.end(ROOT); last = Date.now(); next(); }); } };
   const server = await createServer(mergeConfig((await loadConfigFromFile(env, join(ROOT, 'vite.pages.config.ts'))).config, {
-    configFile: false, plugins: [own], cacheDir: join(ROOT, '.vite/shared'),
-    server: { port: PORT, strictPort: true, host: 'localhost', hmr: false, watch: { ignored: ['**/docs/**', '**/tests/**', '**/dist/**', '**/dist-site/**', '**/dist-next/**', '**/.vite/**', '**/project/**'] } },
+    configFile: false, plugins: [own, asOnDisk(ROOT)], cacheDir: join(ROOT, '.vite/shared'),
+    server: { port: PORT, strictPort: true, host: 'localhost', hmr: false, watch: null },
   }));
   await server.listen(); setInterval(() => { if (Date.now() - last > IDLE) void server.close().then(() => process.exit(0)); }, 5000);
 }
