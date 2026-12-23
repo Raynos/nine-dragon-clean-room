@@ -26,7 +26,7 @@ it('leads from mission 1 to the Night Market once that is a place, and from the 
 
 it('goes on where he was last: only a mission he has begun and not finished is continued', () => {
   const market = outOf('m1'), at = (mission: string | null, over: string[], o: { stay?: string; stood?: string; begun?: boolean } = {}) => { const w = wasAt({ mission, stay: o.stay ?? null, stood: o.stood ?? null, begun: () => o.begun ?? false, done: (id) => over.includes(id) }); return [names(title({ ...w, shelf: null, city: () => {}, story: () => {} }).rows()).slice(0, 2), w.inCity ? w.place : w.mission]; };
-  expect(at(null, [])).toEqual([['Enter the city', 'Begin the story'], HOME]);
+  expect(at(null, [])).toEqual([['Enter the city', 'Begin the story'], ARRIVES]);
   expect(at('m1', [], { begun: true })).toEqual([[`Continue: 1. ${TITLES.m1}`, 'Enter the city'], 'm1']);
   expect(at('m1', ['m1'])).toEqual([['Continue in the city', 'Next mission'], market]);
   expect(at('m1', ['m1'], { stay: market, stood: market })).toEqual([['Continue in the city', 'Next mission'], market]);
@@ -36,9 +36,10 @@ it('goes on where he was last: only a mission he has begun and not finished is c
   // (in the city with a mission half way: he stands in the city, and the mission is offered below by its name)
   expect(at('m2', ['m1'], { stay: HOME, begun: true })).toEqual([['Continue in the city', `Continue: 2. ${TITLES.m2}`], HOME]);
 });
-it('sets a new player down on the square once the switch is turned, and nobody else', () => {
+it('sets a new player down on the square, a phone in the street, and nobody else', async () => {
   const was = (o: Partial<Parameters<typeof wasAt>[0]>, to: string) => wasAt({ mission: null, stay: null, stood: null, done: () => false, begun: () => false, ...o }, to).place;
-  expect(was({}, 'city')).toBe('city'); expect(was({}, ARRIVES)).toBe(ARRIVES); expect(was({ stay: HOME }, 'city')).toBe(HOME); expect(was({ mission: 'm2' }, 'city')).toBe(HOME);
+  const { readFileSync } = await import('node:fs'), rule = "matchMedia('(pointer: coarse)').matches ?"; for (const f of ['missions.ts', 'index.html']) expect(readFileSync(new URL(`../../pages/one/${f}`, import.meta.url), 'utf8'), f).toContain(rule);
+  expect(ARRIVES).toBe('city'); expect(was({}, 'city')).toBe('city'); expect(was({}, ARRIVES)).toBe(ARRIVES); expect(was({ stay: HOME }, 'city')).toBe(HOME); expect(was({ mission: 'm2' }, 'city')).toBe(HOME);
 });
 
 it('names every way by the district it leads to, as the cards and the first page do', async () => {
