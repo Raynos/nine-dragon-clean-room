@@ -222,6 +222,40 @@ In the window, load 6 to 9.
 "Frame" is all of the page's own work: ticks, body, camera, drawing. On the busy Mac the same frames
 took 4.5, 4.4 and 5.3 at half speed.
 
+### The city: from place to place (22 December, evening)
+
+Seconds from choosing a place until he can really walk: the loading picture is gone and a key moves
+him. The public page in a new browser, driven by keys. Everybody's test runs were held back both
+times, but other programs went on.
+
+| Change of place               | 19:22, load 35 | 19:44, load 60 |
+|-------------------------------|---------------:|---------------:|
+| The page opens, Stair Street  |            8.9 |           10.3 |
+| Stair Street to Night Market  |            9.1 |            9.5 |
+| Night Market to the square    |           11.1 |           11.9 |
+| The square to Night Market    |              - |            6.4 |
+| Night Market to Stair Street  |              - |              - |
+| Title to square, first visit  |              - |           15.5 |
+| Title to square, files cached |              - |            9.0 |
+
+- One walk each, so a second more or less says nothing.
+- The way back to Stair Street is missing both times: the script lost its way, not the page.
+- Load is the Mac's own number of programs that want to run.
+
+### Hanging Village (22 December, 19:46)
+
+A picture at 1920 x 1200, graphics chip included: the middle of five rounds of 15 pictures drawn in a
+row. "Page" is the processor's share of it. Load 51 to 53.
+
+| Point                        | Picture | Page | Draws | Triangles |
+|------------------------------|--------:|-----:|------:|----------:|
+| Down the gorge               |     3.8 |  2.9 |    86 |   527,000 |
+| Along the first row          |     4.8 |  3.8 |   164 |   898,000 |
+| Up from the yards            |     4.1 |  2.6 |   119 |   714,000 |
+| From the bridge at New Tower |     3.9 |  2.9 |   107 |   451,000 |
+
+Not timed there: a fight, many people, a phone.
+
 ### The hero, the camera, sound and words
 
 This is what cost 7.4 in the old game at half speed, on a busy Mac. The limit for it is 2. Means, at
