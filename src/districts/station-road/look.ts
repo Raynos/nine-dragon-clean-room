@@ -4,7 +4,8 @@ import { streetLook } from '../../look/street/look';
 import { behind } from '../../look/towers/behind';
 import { CARDS, type Looks } from '../../zone/city/district';
 import { Rock } from '../../look/green/cliff';
-import { rockface, rockLens } from './cliff';
+import { rockface, rockLens } from '../../look/green/face';
+import { ROCK } from './cliff';
 import { kerb, railing, solids as edges } from './edge';
 import { bigLamp, hall } from './hall';
 import { CUT, PLAN } from './plan';
@@ -29,6 +30,6 @@ export const load = async (): Promise<Looks> => {
   // (the kit gives each shop two or three lamps close to its wall: too much for this pale plaster)
   for (const l of lamps) if (l.kind !== 'lamp' && !(l.at[0] < 197 && l.at[2] > 4 && l.at[2] < 19)) l.power *= .38;
   paving(look.wet); verge(look.wet, look.shapes[PLAN.id]!); lines(look.wet, look.shapes[PLAN.id]!);
-  const rock = new Rock(); rockface(rock);
-  return { look: { ...look, rock, lens: [...(look.lens ?? []), ...rockLens()] }, things: [...things, ...rails.things, ...props.things, ...painted, pools(), ...train(), ...houses, ...(lamp ? [lamp.thing] : [])], solids, lamps, zone, ground: { solids: [...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...edges(), ...props.solids, ...bays(), ...wallSolids(), ...coaches(), ...cars] }, draw: (dt, eye) => { rails.draw(eye); lamp?.tick(dt); } };
+  const rock = new Rock(); rockface(rock, ROCK);
+  return { look: { ...look, rock, lens: [...(look.lens ?? []), ...rockLens(ROCK)] }, things: [...things, ...rails.things, ...props.things, ...painted, pools(), ...train(), ...houses, ...(lamp ? [lamp.thing] : [])], solids, lamps, zone, ground: { solids: [...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...edges(), ...props.solids, ...bays(), ...wallSolids(), ...coaches(), ...cars] }, draw: (dt, eye) => { rails.draw(eye); lamp?.tick(dt); } };
 };

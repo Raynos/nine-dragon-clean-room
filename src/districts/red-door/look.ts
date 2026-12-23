@@ -10,7 +10,7 @@ import { zoneNow } from './zone';
 
 export const load = async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): Promise<Looks> => {
   const down = lies(), plan = planNow(), { prints, ...drawn } = await shapesOf(card.id, { phone });
-  const things = [...streetThings(plan, prints), ...(typeof document === 'undefined' ? [] : MORE.map((more) => byHand(more.id)))];
+  const things = [...streetThings(plan, prints), ...(typeof document === 'undefined' ? [] : [...MORE.map((more) => more.id), ...(down ? [] : ['red-door-side'])].map((id) => byHand(id)))];
   // (`end`, so that it is made anew for whoever comes back from mission 6)
   return { ...drawn, things, zone: zoneNow(), ...(down && { begin: fallen().begin }), end() {} };
 };

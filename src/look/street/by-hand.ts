@@ -71,6 +71,8 @@ export const BY_HAND: Readonly<Record<string, readonly Placed[]>> = {
     { name: 'folding-chair', at: spot(19.6, 9.1), turn: OUT + 20, small: true, deck: 'top2' },
   ],
 };
+/** The theatre's side door, on the wall's stone base: the stair up to the rooms over it. Only the city's terrace has its steps (src/districts/red-door/shapes.ts, STOOP) */
+(BY_HAND as Record<string, readonly Placed[]>)['red-door-side'] = [{ name: 'house-door', at: spot(21.2, .02, .71), turn: IN, small: true }, { name: 'door-lamp', at: spot(22.02, .02, 2.55), turn: IN, small: true }];
 /** The same street after the Red Door has fallen (src/one/m3/fallen.ts): what stood on the landing at the top lies under the hill, one of the two guardians still looks out of it, and what
  *  people carried out of the theatre stands along the walls of the lower landing */
 const DOWN = -5.1; (BY_HAND as Record<string, readonly Placed[]>)['stair-fallen'] = [...BY_HAND['stair-street']!.filter((q) => q.at[2] > 15), ...([
