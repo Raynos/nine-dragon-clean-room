@@ -31,7 +31,7 @@ export const zone: Ground = {
     [thief('cleaver', -1.2, -1.4), thief('runner', -0.4, 1.5), thief('docker', 1.7, 0.1)],
     [thief('cleaver', -1.4, 1.2), thief('tollgun', 2.4, -0.2), thief('cleaver', -0.8, -1.7), thief('runner', 0.6, 2.2)],
   ] }), [PATROL]: (id) => ({ id, name: 'Company patrol', level: 3, hard: true, respawn: 90, mark: { x: beat.x, y: FOOT + 0.05, z: beat.z }, walks: { by: TO, pace: 1.2, notices: 5 }, box: { min: { x: -168, y: FOOT - 1.5, z: -36 }, max: { x: -151, y: FOOT + 2.5, z: -17 } }, bands: [
-    [{ ...guard('baton', 0, 0), own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant', /* (2.6 is mission 1's: here he comes with two guards) */ hp: 2 }) }, guard('baton', 1.7, -1.1), guard('baton', 0.2, -2)],
+    [{ ...guard('baton', 0, 0), own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant', /* (2.6 is mission 1's: here he comes with two guards) */ hp: 1.5, dmg: 0.75 }) }, guard('baton', 1.7, -1.1), guard('baton', 0.2, -2)],
   ] }) }),
   jobs: each<Job>('kitchen-line', 'contract', {
     'kitchen-line.water': (id) => ({ id, name: 'Water for the kitchens', text: 'Beat the gang at the locked tap', of: 3, counts: (f) => f.den === TAP, at: { x: post.at.x, y: FOOT + 0.05, z: post.at.z } }),

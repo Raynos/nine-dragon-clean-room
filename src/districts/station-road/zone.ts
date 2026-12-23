@@ -41,7 +41,7 @@ export const zone: Ground = {
     ] }),
     // between the south end and the tally, on the cliff's side: whoever keeps to the rail gets by
     { id: PATROL, name: 'Company patrol', level: 3, hard: true, respawn: 90, mark: at(6, 2.4), walks: { by: { x: WALK.x - at(6, 2.4).x, y: 0, z: WALK.z - at(6, 2.4).z }, pace: 1.2, notices: 4 }, box: { min: { x: 191.5, y: WALK.y - 1.5, z: 44 }, max: { x: 201, y: WALK.y + 2.5, z: 55 } },
-      bands: [[{ ...man('baton', 6, 2.4), own: Object.assign(sergeant(), { elite: true, /* (2.6 is mission 1's: here he comes with guards) */ hp: 2, name: 'Patrol sergeant' }) }, man('baton', 4.6, 1.4), man('baton', 4.4, 3.2)]] },
+      bands: [[{ ...man('baton', 6, 2.4), own: Object.assign(sergeant(), { elite: true, /* (2.6 is mission 1's: here he comes with guards) */ hp: 1.6, dmg: 0.8, name: 'Patrol sergeant' }) }, man('baton', 4.6, 1.4), man('baton', 4.4, 3.2)]] },
   ],
   jobs: each<Job>('station-road', 'contract', {
     'station-road.free-stair': (id) => ({ id, name: 'The stair is free', text: 'Beat the gang at the cliff stair', of: 3, counts: from(TOLL), at: at(74, 13) }),

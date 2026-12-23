@@ -32,7 +32,7 @@ export const zone: Ground = {
     [man('shield', 31, 1.8), man('baton', 32.1, 0.9), man('baton', 32.15, 2.5)],
     [man('baton', 30.9, 1.1), man('baton', 31.5, 2.4), man('rifle', 32.3, 1.5)],
     // (he fills the gallery, so there are two)
-    [{ ...man('baton', 31.2, 1.8), own: Object.assign(sergeant(), { elite: true, /* (2.6 is mission 1's: here he comes with guards) */ hp: 2, name: 'Contractors\' sergeant' }) }, man('baton', 32.3, 1.1)],
+    [{ ...man('baton', 31.2, 1.8), own: Object.assign(sergeant(), { elite: true, /* (2.6 is mission 1's: here he comes with guards) */ hp: 1.4, dmg: 0.7, name: 'Contractors\' sergeant' }) }, man('baton', 32.3, 1.1)],
   ] }, { id: CREW, name: 'Gate crew', level: 5, respawn: 75, mark: on(GATE + 1.2, .4), box: part(GATE - 7, GATE + 8), roof: part(-19, 26.5), bands: [
     [fits('docker', GATE + 1, .9), fits('baton', GATE - 2.9, .5), fits('docker', GATE + 2.4, -.2)],
     [fits('docker', GATE + 2, .2), hand('shield', GATE - .8, 1.1), fits('baton', GATE + 3.8, .9)],

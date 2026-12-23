@@ -45,7 +45,7 @@ export const zone: Ground = {
     [rent('tollgun', 1, 28.9, 180), rent('runner', -4, 27.2, -90), rent('cleaver', 4.5, 26.8, 90), rent('docker', 0, 26.6, 180)],
   ] },
   { id: PATROL, name: 'Company patrol', level: 6, hard: true, respawn: 90, mark: FROM, walks: { by: BEAT, pace: 1.1, notices: 6.5 }, box: box([FROM, TO], 3.2), bands: [
-    [{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant' }), at: FROM, facing: along }, guard(-0.9, 1.7), guard(0.9, 1.9)],
+    [{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, /* (2.6 is mission 1's: here he comes with two guards) */ hp: 1.4, dmg: 0.7, name: 'Patrol sergeant' }), at: FROM, facing: along }, guard(-0.9, 1.7), guard(0.9, 1.9)],
   ] }],
   jobs: [
     { id: 'drowned-market.tanks', name: 'Nobody empties the tanks', text: 'Beat the thieves in the hall', of: 3, counts: from, at: toCity(0, 0.05, 0) },
