@@ -2,13 +2,14 @@
 // red door begin here too, and the save knows only one. So its contracts are the street's as well: a list of its own here would take away the one he has on.
 // (Its people are in people.ts: the street life finds them there by itself.)
 import { OWN } from '../../foes/kinds';
+import { sergeant } from '../../kit/sergeant';
 import { ALONG, inLane, spot } from '../../look/street/where';
 import { workOf, type Ground } from '../../zone/grounds';
 import { card } from './card';
 import { findsNow } from './finds';
 import { people } from './people';
 
-const TOWER = 'red-door.tower', LANE = 'red-door.lane';
+const TOWER = 'red-door.tower', LANE = 'red-door.lane', PATROL = 'red-door.patrol';
 /** the roof of the stair tower, 8 m past the terrace's north end: whoever climbs up to the theatre comes by here, and pays */
 const up = (s: number, q: number) => { const [x, y, z] = spot(s, q, 0.05); return { x, y, z }; }, own = (id: string, s: number, q: number, facing: number) => ({ kind: 'cleaver_boy' as const, own: OWN[id], at: up(s, q), facing });
 /** one of them keeps a lookout where the way over the slab turns behind the small house: whoever comes from the terrace sees him, and so finds the others */
@@ -18,14 +19,18 @@ const deep = (s: number, q: number) => { const [x, y, z] = inLane(s, q, 0.05); r
 const ends = [[21.4, .3], [21.4, 3.2], [29.6, .3], [29.6, 3.2]].map(([s, q]) => deep(s!, q!)), ex = ends.map((p) => p.x), ez = ends.map((p) => p.z);
 /** who stands there, by his name in people.ts */
 const by = (id: string) => people.stands.find((p) => p.id === id)!.at;
+/** the company's patrol, from the passage 10 m into the same lane and back: three in step, their sergeant first */
+const beat = deep(2.6, 1.7), turn = deep(12.6, 1.7), guard = (s: number, q: number) => ({ kind: 'cleaver_boy' as const, own: OWN['baton'], at: deep(s, q), facing: Math.atan2(turn.x - beat.x, turn.z - beat.z) });
+const sides = [[-.6, .2], [-.6, 3.2], [15, .2], [15, 3.2]].map(([s, q]) => deep(s!, q!)), px = sides.map((p) => p.x), pz = sides.map((p) => p.z);
 /** with the spots as the card has them now: after mission 6 they are others */
 export const zoneNow = ({ spots } = card): Ground => ({
   id: 'stair-street', name: 'Red Door', levels: [1, 3], keeps: 'red-door', rares: [],
   jobs: [
     { id: 'red-door.no-toll', name: 'Nobody pays to climb', text: 'Beat the gang on the stair tower', of: 4, counts: (f) => f.den === TOWER, at: up(-23, 11) },
-    workOf('red-door.parcel', 'Up to the rail', 'Fetch the parcel from the old one', { kind: 'bring', take: { at: by('old-one'), word: 'Take the parcel' }, give: { at: by('looks-out'), word: 'Hand it over' }, to: 'Bring it to the one at the rail' }),
+    // (once the theatre lies there the two who give and take the parcel are gone, and the heap covers the ground he would hold)
+    ...('heap-top' in spots ? [] : [workOf('red-door.parcel', 'Up to the rail', 'Fetch the parcel from the old one', { kind: 'bring', take: { at: by('old-one'), word: 'Take the parcel' }, give: { at: by('looks-out'), word: 'Hand it over' }, to: 'Bring it to the one at the rail' })]),
     { id: 'red-door.kitchen', name: 'What the kitchens need', text: 'Beat the thieves in the lane', of: 3, counts: (f) => f.den === LANE, at: deep(25, 2.2) },
-    workOf('red-door.terrace', 'The terrace stays open', 'Hold the terrace', { kind: 'hold', at: up(1.5, 4.4), word: 'Stand here', reach: 5, secs: 45, level: 3, from: [up(-6.6, 3), up(13.4, 4.6)], men: [OWN.cleaver!, OWN.runner!, OWN.docker!, OWN.cleaver!] }),
+    ...('heap-top' in spots ? [] : [workOf('red-door.terrace', 'The terrace stays open', 'Hold the terrace', { kind: 'hold', at: up(1.5, 4.4), word: 'Stand here', reach: 5, secs: 45, level: 3, from: [up(-6.6, 3), up(13.4, 4.6)], men: [OWN.cleaver!, OWN.runner!, OWN.docker!, OWN.cleaver!] })]),
   ],
   camps: [{ id: TOWER, name: 'Tower toll', level: 2, respawn: 45, mark: up(-23, 11), box: { min: { x: Math.min(...x), y: 191, z: Math.min(...z) }, max: { x: Math.max(...x), y: 194, z: Math.max(...z) } },
     bands: [
@@ -37,7 +42,9 @@ export const zoneNow = ({ spots } = card): Ground => ({
     bands: [
       [thief('cleaver', 23.4, 2.5), thief('runner', 25, 1.9), thief('cleaver', 26.8, 2.5)],
       [thief('runner', 23.4, 2.2), thief('docker', 25.2, 2.5), thief('cleaver', 27, 2)],
-    ] }],
+    ] },
+  { id: PATROL, name: 'Company patrol', level: 3, hard: true, respawn: 90, mark: beat, walks: { by: { x: turn.x - beat.x, y: 0, z: turn.z - beat.z }, pace: 1.15, notices: 5 }, box: { min: { x: Math.min(...px), y: 191, z: Math.min(...pz) }, max: { x: Math.max(...px), y: 194, z: Math.max(...pz) } },
+    bands: [[{ ...guard(2.6, 1.7), own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant', /* (2.6 is mission 1's: here he comes with two guards) */ hp: 2 }) }, guard(1.2, 1), guard(1.2, 2.4)]] }],
   finds: findsNow('heap-top' in spots),
   missions: spots.door!.at, /* (all of them: the noodle cart's among them, or nobody could eat there) */ spots: { ...spots, 'red-door': spots.door! },
   ways: [{ id: 'to-stair-street', from: spots.stair!.at, name: 'Stair street', to: 'stair-street', spot: 'red-door' }],
