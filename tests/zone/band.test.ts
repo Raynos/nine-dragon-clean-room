@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { send } from '../../src/foes/kinds';
+import { quits } from '../../src/foes/mind';
 import type { Shelf } from '../../src/zone/saves';
 import { Band } from '../../src/zone/stories/band';
 import type { Tools } from '../../src/zone/stories/story';
@@ -29,5 +30,9 @@ describe('the men of a side story', () => {
     const { band, visit, fight, hero, floor, awake } = await open(); band.tick(); hero.teleport({ ...floor, x: floor.x + 1.5 }); band.tick(); const [first, second] = band.men; (first as unknown as { st: string }).st = 'dead'; band.tick(); expect(band.left).toEqual([1, 2]); expect(visit.won.fallen['some-men']).toEqual([0]); hero.teleport({ ...floor, x: floor.x + 2.5 }); band.tick(); expect(awake().slice(1)).toEqual([true, true]);
     (fight.fighter as unknown as { hp: number }).hp = 0; Object.defineProperty(fight.fighter, 'down', { value: true, configurable: true }); band.tick(); Object.defineProperty(fight.fighter, 'down', { value: false, configurable: true }); hero.teleport(floor); band.tick(); band.tick();
     expect(band.men[1]).not.toBe(second); expect(awake().slice(1)).toEqual([false, false]);
+  });
+  it('count who gives up as beaten, and nobody comes in his place once he has walked off', async () => {
+    const { band, visit, fight, hero, floor } = await open(); band.tick(); hero.teleport({ ...floor, x: floor.x + 1.5 }); band.tick(); const first = band.men[0]!; quits(first); band.tick();
+    expect(band.left).toEqual([1, 2]); expect(visit.won.fallen['some-men']).toEqual([0]); fight.remove(first); band.tick(); expect(band.men[0]).toBe(first); expect(band.count.have).toBe(1);
   });
 });

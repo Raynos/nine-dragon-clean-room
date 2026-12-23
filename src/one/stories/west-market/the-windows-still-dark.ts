@@ -86,7 +86,7 @@ function rail(t: Tools): Act {
 }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'mr-chiu', before,
+  quest: ID, giver: 'mr-chiu', before,
   roles: { 'mr-chiu': { seed: 5264, params: { sex: 0, age: 64, height: 1.6, build: -0.5, muscle: -0.4, skin: 0.42, headScale: 1.04, face: { cheek: -0.2, jawWidth: -0.3, fat: -0.2, brow: 0.2, noseLen: 0.3, eyeSize: -0.1 } }, outfit: wears([0.07, 0.075, 0.08], 0.75, 1.85, { col: [0.36, 0.35, 0.33], style: 'short', cut: 'parted' }, { scarf: { col: [0.12, 0.05, 0.035], tail: 0.1 } }) } },
   places: { 'meter-stair': RAIL },
   stands: { [`${ID}/columns`]: { at: at(-0.95, -0.35), facing: OUT + 0.2 } },

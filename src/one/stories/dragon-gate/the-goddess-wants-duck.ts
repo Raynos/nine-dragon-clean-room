@@ -112,11 +112,13 @@ function hangs(t: Tools, there: boolean): void {
 }
 
 // ---------------------------------------------------------------- up there
+/** Where the quest looks whether he is up there. Out of reach until he has been heard or has looked behind the door: passing through the air below, he has seen nobody yet */
+const SEEN: Vec = on(0, -1e4);
 /** Steps on small things are heard: at the first the whole queue looks up, after the third the seven know */
 function climb(t: Tools): Act {
   const { o } = t, { hero } = o.game; let heard = 0, rest = 0, was = false;
-  const look = { id: `${ID} door`, at: CHOI, reach: 1.7, word: 'Look behind the door', press: () => over_('quiet') }, over_ = (how: 'quiet' | 'heard'): void => { o.visit.quests.mark(ID, 'noise', how); t.done(); };
-  t.scene('prayers');
+  const look = { id: `${ID} door`, at: CHOI, reach: 1.7, word: 'Look behind the door', press: () => over_('quiet') }, over_ = (how: 'quiet' | 'heard'): void => { o.visit.quests.mark(ID, 'noise', how); Object.assign(SEEN, { x: hero.pos.x, y: hero.pos.y, z: hero.pos.z }); };
+  Object.assign(SEEN, on(0, -1e4)); t.scene('prayers');
   return {
     tick(dt) {
       const p = hero.pos, up = p.y > C.y - 0.3 && Math.abs(p.x - C.x) < HX && Math.abs(p.z - C.z) < HZ; rest -= dt; if (!up && Math.hypot(p.x - KEEPER.x, p.z - KEEPER.z) < 7) t.cue('walking-past-the-queue');
@@ -171,7 +173,7 @@ function each(t: Tools, dt: number): void {
 }
 export const story: Story = {
   untried: true, quest: ID, giver: 'keeper-yee', roles: ROLES,
-  places: { 'net-temple': KEEPER, 'temple-net': on(0, 0) },
+  places: { 'net-temple': KEEPER, 'temple-net': SEEN },
   stands: { [`${ID}/queue`]: { at: ASKS, facing: 0 }, [`${ID}/keeper`]: { at: ASKS, facing: 0 }, [`${ID}/choi`]: { at: on(4, 1.45), facing: PI }, [`${ID}/quiet`]: { at: on(4, 1.45), facing: PI }, [`${ID}/down`]: { at: { x: -2.6, y: G + 0.05, z: 127 }, facing: 0.35 } },
   follows: ['choi', 'choi-after', 'thief'], acts: { climb, fight, down },
   begin(t) {
@@ -199,5 +201,5 @@ export const story: Story = {
     it.rain = step === 'thief' || step === 'choi-after' ? Math.max(0, it.rain) : -1; if (step === 'keeper') t.scene('net-stays');
   },
   after: () => ({ offers: () => [] }),
-  end(t) { const it = things.get(t)!; t.o.game.extras.delete(it.extra); if (it.solid) { t.o.fight.phys.world.removeRigidBody(it.solid); it.solid = null; } },
+  end(t) { /* (he may leave before it is all there) */ const it = things.get(t); if (!it) return; t.o.game.extras.delete(it.extra); if (it.solid) { t.o.fight.phys.world.removeRigidBody(it.solid); it.solid = null; } },
 };

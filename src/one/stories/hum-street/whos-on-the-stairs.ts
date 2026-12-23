@@ -272,5 +272,5 @@ export const story: Story = {
     // nine families come home, after dark
     return { offers: () => [], tick(dt) { if (told || !o.near(DOOR, 9)) return; clock += dt; if (clock > 0) { hear(t, ['slipper', 'boot', 'small-shoe'][Math.floor(n / 7) % 3], { x: DOOR.x + 2, y: G + (n % 7) * 0.4, z: DOOR.z }, 0.6); clock = ++n % 7 ? -0.42 : -14; } } };
   },
-  end(t) { const it = things.get(t)!; it.stop(); dims(t, 1); (t.o.game.light as unknown as Lit).indoors = 0; if (it.solid) { t.o.fight.phys.world.removeRigidBody(it.solid); it.solid = null; } },
+  end(t) { /* (he may leave before it is all there) */ const it = things.get(t); if (!it) return; it.stop(); dims(t, 1); (t.o.game.light as unknown as Lit).indoors = 0; if (it.solid) { t.o.fight.phys.world.removeRigidBody(it.solid); it.solid = null; } },
 };
