@@ -49,5 +49,20 @@ describe('Showtime', () => {
     const row = async (hears: number) => { const sum = { fights: 0, won: 0, unseen: 0, landed: 0, lost: 0 }; for (let s = 1; s <= 10; s++) { const b = await played(s * 10, { hears, heeds: 0.6, late: 0.4 }); sum.fights++; if (b.w.state === 'won') sum.won++; sum.unseen += b.count.unseen; sum.landed += b.count.landed; sum.lost += b.count.lost; } console.log(`BEAM hears ${hears}: ${JSON.stringify(sum)}`); return sum; };
     const hears = await row(0.8), deaf = await row(0); expect(hears.won).toBeGreaterThanOrEqual(8); expect(hears.unseen).toBeGreaterThan(30); expect(hears.landed / hears.unseen).toBeLessThan((0.75 * deaf.landed) / deaf.unseen);
   }, 150_000);
+  it('says of every blow what answers it, and a press 0.25 s after the sign is in time', async () => {
+    const met: Record<string, Record<string, string[]>> = {};
+    for (const does of ['parry', 'dodge'] as const) for (const who of ['baton', 'flank', 'shield'] as const) {
+      const b = await show(7); b.w.tick = () => {}; b.w.comes(who, 0, false); const { fighter } = b.fight; fighter.maxHp = fighter.hp = 1e6; const pressed = new Set<object>(), names = new Map<object, string>(), hit = new Set<object>(), parried = new Set<object>(); let free = 0;
+      b.fight.on((e) => { if (e.type === 'hurt' && e.tell) hit.add(e.tell); if (e.type === 'parry') parried.add(e.tell); });
+      while (b.t < 45) {
+        b.hand.move.x = b.hand.move.y = 0; const next = b.w.men.map((f) => f.act).filter((a) => a && !a.tell.struck && !a.tell.done).sort((p, q) => p!.tell.strikeAt - q!.tell.strikeAt)[0];
+        if (next && !pressed.has(next.tell) && b.t > free) { b.look.yaw = Math.atan2(b.hero.pos.x - next.tell.foe.pos.x, b.hero.pos.z - next.tell.foe.pos.z); if (next.tell.strikeAt - b.fight.time <= 0.17) { pressed.add(next.tell); expect(next.a.does).toBe('parry'); names.set(next.tell, `${who} ${next.a.id}`); b.hand.tap(does); if (does === 'dodge') b.hand.move.x = 1; free = b.t + 0.9; } }
+        b.step();
+      }
+      for (const [tell, name] of names) ((met[name] ??= {})[does] ??= []).push(parried.has(tell) ? 'parried' : hit.has(tell) ? 'HIT' : 'missed');
+    }
+    expect(Object.keys(met).sort()).toEqual(['baton high', 'baton swing', 'flank high', 'flank swing', 'shield poke', 'shield shove']);
+    for (const [name, by] of Object.entries(met)) { expect(by.parry.length, name).toBeGreaterThan(2); expect(by.parry.every((x) => x === 'parried'), name).toBe(true); expect(by.dodge?.includes('HIT') ?? false, name).toBe(false); }
+  }, 60_000);
   it('leaves nobody behind', async () => { const b = await show(1); while (b.t < 20) b.step(); expect(b.fight.foes.length).toBeGreaterThan(0); b.w.stop(); expect(b.fight.foes).toHaveLength(0); expect(SHOW.secs).toBe(120); });
 });

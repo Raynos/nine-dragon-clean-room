@@ -45,11 +45,12 @@ export class Showtime {
   get far(): number { return Math.min(1, this.t / SHOW.secs); }
   private tell(e: ShowEvent): void { this.o.on?.(e); }
   private get up(): Foe[] { return this.men.filter((f) => f.alive && !f.gone && !f.yielded); }
-  private comes(kind: Guard, end: 0 | 1, drops: boolean): void {
+  /** (the tests bring one man alone with it) */
+  comes(kind: Guard, end: 0 | 1, drops: boolean): void {
     const { hero } = this.fight, e = this.o.ends[end], mid = this.o.ends[1 - end], l = Math.hypot(mid.x - e.x, mid.z - e.z) || 1, k = this.men.length % 2 ? 0.7 : -0.7, side = { x: (-(mid.z - e.z) / l) * k, z: ((mid.x - e.x) / l) * k };
     // (whoever drops lands two metres beside him, on the side of his own end)
     const at = drops ? { x: hero.pos.x + ((e.x - hero.pos.x) / (Math.hypot(e.x - hero.pos.x, e.z - hero.pos.z) || 1)) * 2.2, y: e.y + (this.o.high ?? 4.5), z: hero.pos.z + ((e.z - hero.pos.z) / (Math.hypot(e.x - hero.pos.x, e.z - hero.pos.z) || 1)) * 2.2 } : { x: e.x + side.x, y: e.y, z: e.z + side.z };
-    const own = kind === 'flank' ? flanker : OWN[kind], ease = SHOW.eases[Math.min(this.o.tries ?? 0, 2)], f = this.fight.spawn('cleaver_boy', this.o.level ?? 13, at, { own: { ...own, attacks: own.attacks.map((a) => ({ ...a, mul: a.mul * ease })) }, committed: true }); f.wake(); this.men.push(f); this.tell({ type: 'comes', foe: f }); if (drops) this.above.add(f);
+    const own = kind === 'flank' ? flanker : OWN[kind], ease = SHOW.eases[Math.min(this.o.tries ?? 0, 2)], f = this.fight.spawn('cleaver_boy', this.o.level ?? 13, at, { own: { ...own, attacks: own.attacks.map((a) => ({ ...a, mul: a.mul * ease, /* (true of all six: the test presses it 0.25 s after the sign) */ does: 'parry' as const })) }, committed: true }); f.wake(); this.men.push(f); this.tell({ type: 'comes', foe: f }); if (drops) this.above.add(f);
   }
   private shout(side: Side, foe: Foe): void { this.quiet = SHOW.apart; this.tell({ type: 'shout', side, foe }); }
 

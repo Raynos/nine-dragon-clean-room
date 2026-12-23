@@ -31,8 +31,11 @@ export const rim: Beat = ({ game }) => {
     get prompt() { return a !== null && a > RIM.off[0] && a < RIM.off[1] ? { press: 'jump' as const, text: 'Step off' } : null; },
     tick(dt) { if (a !== null) { a += speed * dt; hero.teleport(onRim(a), -Math.PI / 2); if (a > RIM.off[0] && a < RIM.off[1] && game.hand.isHeld('jump')) off(); else if (a > RIM.over) back(); } return done ? 'done' : 'on'; },
     draw() { if (a !== null) { const p = hero.pos; clearWay(game.camera.position, { x: p.x, y: p.y + 1, z: p.z }); } },
-    // (from the middle of the nave, beside the wheel's own plane: its arms go by between him and the lens)
-    lens() { if (a === null) return null; const p = onRim(a); return shot(V(0.3 * p.x - 0.9, p.y + 1.5, HUB.z + 1.9), V(p.x, p.y + 1.1, p.z), 58); },
+    // (on the way up from outside the wheel, over the walkway: from inside, its rim lies across him. Near the top from the middle of the nave, where the gantry is seen)
+    lens() {
+      if (a === null) return null; const p = onRim(a), q = Math.min(1, Math.max(0, (a - 0.75) / 0.45)), k = q * q * (3 - 2 * q), mix = (x: number, y: number): number => x + (y - x) * k, /* (as he steps on, closer to the wheel's own plane: its front pipe goes up between them) */ early = 1 - Math.min(1, Math.max(0, (a - RIM.on) / 0.45));
+      return shot(V(mix(p.x + Math.cos(a) * (2.4 + 1.3 * early), 0.3 * p.x - 0.9), p.y + mix(1.7 + Math.sin(a) * 1.6, 1.5), HUB.z + mix(3.1 - 1.6 * early, 1.9)), V(p.x, p.y + 1.1, p.z), 58);
+    },
     stop() { hero.rooted = false; clearWay({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }); },
   } as Playing;
 };
@@ -52,10 +55,10 @@ export const gate: Beat = ({ game, fresh }) => {
 };
 /** He opens a gate, and a drowned machine runs. The wheels go from their slow walk to a blur */
 export const c9: Beat = ({ game }) => {
-  empty(game); game.light.reset(); game.put('after'); let t = 0, left = false, low = false; const turns = WALK.gaps.map((g) => ({ turn: g.from * (TAU / g.arms) })), slow = TAU / LAST.arms / LAST.every; RUNS.turns = turns; RUNS.hands = 1;
+  empty(game); game.light.reset(); game.put('gantry'); game.hero.teleport(V(GANTRY.x + 0.95, GANTRY.y, GANTRY.mine), -Math.PI / 2); let t = 0, left = false, low = false; const turns = WALK.gaps.map((g) => ({ turn: g.from * (TAU / g.arms) })), slow = TAU / LAST.arms / LAST.every; RUNS.turns = turns; RUNS.hands = 1;
   return {
-    hands: 'none', skip() { left = true; }, stop() { RUNS.turns = null; RUNS.water = 1; },
-    tick(dt) { t += dt; if (!low && t > 3) { low = true; game.sound('block_fall', V(GANTRY.x, 10, GANTRY.falls)); game.sound('groan', HUB); } RUNS.water = Math.min(1, Math.max(0, (t - 3) / 0.9)); const k = Math.max(0, t - 3.6) / 7; turns.forEach((w, i) => { w.turn = (w.turn + dt * slow * (1 + 26 * Math.max(0, k - i * 0.12) ** 2)) % TAU; }); return left || t > 15 ? 'done' : 'on'; },
+    hands: 'none', skip() { left = true; }, stop() { if (!low) game.put('after'); RUNS.turns = null; RUNS.water = 1; },
+    tick(dt) { t += dt; if (!low && t > 3) { low = true; game.put('after'); game.sound('block_fall', V(GANTRY.x, 10, GANTRY.falls)); game.sound('groan', HUB); } RUNS.water = Math.min(1, Math.max(0, (t - 3) / 0.9)); const k = Math.max(0, t - 3.6) / 7; turns.forEach((w, i) => { w.turn = (w.turn + dt * slow * (1 + 26 * Math.max(0, k - i * 0.12) ** 2)) % TAU; }); return left || t > 15 ? 'done' : 'on'; },
     lens() { const { x, y, mine, falls } = GANTRY; if (t < 3) return shot(V(x + 0.9, y + 1.7, mine + 3.4), V(x - 0.2, y + 0.95, mine), 40); if (t < 9) { const k = (t - 3) / 6; return shot(V(-1.2, 6.5 - 2.5 * k, 13 - 2 * k), V(x + 1, 12 - 5 * k, falls - 6 * k), 62); } const k = (t - 9) / 6; return shot(V(1.4, 21 + 5 * k, 11.5), V(-1.6 * (1 - k), 1, WALK.far + 2.6), 54 + 6 * k); },
   };
 };
