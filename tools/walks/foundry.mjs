@@ -1,7 +1,7 @@
 // The Foundry, for somebody of level 11: he comes by the travel stop, sees the smith, eats, opens the three hidden things, beats the cutting crew and is paid,
 // carries two bars, and the page is closed and opened again. Then the crew's second band and the third with the head cutter, whether they come after him, and
 // leaps over the slag's railing, at the gate and at the shutter in the south. No picture is drawn.
-export const save = 'after-mission-6', as = { level: 11, coins: 600 }, opens = ['foundry'];
+export const save = 'after-mission-6', as = { level: 11, coins: 600 };
 /** the street */ const Y = 65.08, CREW = 'foundry.cutters', BEFORE = [-68, Y, 138.8], DOWN = -.2;
 
 const well = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });

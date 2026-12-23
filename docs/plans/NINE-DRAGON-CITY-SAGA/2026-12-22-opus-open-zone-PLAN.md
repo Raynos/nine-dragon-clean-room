@@ -217,7 +217,7 @@ Boss names are the locked story's. Art names in the
 | D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Built  |
 | D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Live   |
 | D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Built  |
-| D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Open   |
+| D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Built  |
 | D12  | Black Streets (Fok)                 | 10–12  | D8–D10    | Live   |
 | D13  | First Station (Captain Yip)         | 10–12  | D8–D10    | Built  |
 | D14  | Night Market (Pui's fire watch)     | 19–20  | O4        | Live   |

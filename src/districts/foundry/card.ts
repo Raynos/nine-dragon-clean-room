@@ -19,7 +19,7 @@ const hallMark = (x: number, z: number, turn: number) => { const [a, b, c] = inH
 /** The gate is whole until he has finished that mission; after it, bars lie across it (after.ts). It opens in neither case, so it is no way out */
 export const WHOLE = { until: 'm10' } as const;
 export const card: Card = {
-  id: 'foundry', number: 11, name: 'The Foundry', stops: { stop: 'The Foundry' },
+  id: 'foundry', number: 11, name: 'The Foundry', open: true, stops: { stop: 'The Foundry' },
   box: { min: { x: -92, y: DECK - 2, z: 74 }, max: { x: -46, y: DECK + 20, z: 172 } },
   walk: [{ min: { x: -81, y: DECK - .5, z: 76 }, max: { x: -53, y: DECK + 17, z: 106 } }, { min: { x: -78.6, y: DECK - .5, z: 104 }, max: { x: -46, y: DECK + 9, z: 137 } }, { min: { x: -92, y: DECK - .5, z: 135 }, max: { x: -46, y: DECK + 9, z: 163 } }],
   // on down the street to the low houses: the one way in while the gate is shut
