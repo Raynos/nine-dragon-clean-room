@@ -5,9 +5,11 @@ import * as THREE from 'three/webgpu';
 import { abs, color, float, floor, fract, hash, mix, normalWorld, positionWorld, step, uniform, vec3 } from 'three/tsl';
 import type { Beat, BuildPlace, Game, Mark, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
+import { hash2 } from '../../core/rng';
 import { dice } from '../../look/stand/street';
 import { flat, once } from '../m2/talks';
 import { Set4 } from '../m4/build';
+import { Crowd4, type Sits } from '../m4/crowd';
 import { FEI, YUN } from '../m4/folk';
 import { P, type Paint } from '../m4/paints';
 import { among } from '../among';
@@ -72,10 +74,12 @@ export const valley: BuildPlace = () => {
   };
 };
 
+/** the people on the bridge he lands on, on both sides of the way he runs across it. Their screen has just told them about him */
+export const watching = once((game: Game) => { const b = LANDS[3]!, all: Sits[] = []; for (let i = 0; i < 34; i++) { const e = i % 2 ? 1 : -1, x = b.x + e * (4.6 + 9.6 * hash2(i, 1)), z = b.z - b.hz + 0.8 + (2 * b.hz - 1.6) * hash2(i, 2); all.push({ at: V(x, b.y, z), facing: -e * (1.1 + 0.9 * hash2(i, 3)), child: hash2(i, 4) < 0.14 }); } const c = new Crowd4(game, all, false); game.extras.add(c); return c; });
 const NAMES = ['start', 'arch', 'street', 'bridge'] as const;
 /** Four goes. Whoever falls, or is shot down, begins again at the last landing he stood on */
 export const glide: Beat = ({ game, fresh }) => {
-  const { hero, fight } = game, { fighter } = fight; hero.umbrella = true; if (fresh) { game.put('start'); game.cam.pitch = -0.3; } Object.assign(SKY, { reds: HUNT.reds, spot: null, hot: 0, line: null, fires: 0, dark: 0, bo: 0 });
+  const { hero, fight } = game, { fighter } = fight; hero.umbrella = true; watching(game); if (fresh) { game.put('start'); game.cam.pitch = -0.3; } Object.assign(SKY, { reds: HUNT.reds, spot: null, hot: 0, line: null, fires: 0, dark: 0, bo: 0 });
   let on = 1, air = 0, open = 0, flown = false, shut = false, again = 0, word: (() => void) | null = null, asked = false, night = 0; const hunt = new Hunt((what) => { if (what === 'found') game.sound('click', hero.pos); if (what === 'hit' || what === 'missed') { SKY.fires = 0.5; game.sound('hit_metal', hero.pos); if (what === 'hit') game.cam.shake?.(0.25); } });
   const says = (id: string): void => { word?.(); word = game.says(`m13/glide.${id}`); }, back = (): void => { again++; hero.fold(); game.put(NAMES[on - 1]!); air = open = 0; shut = false; hunt.loses(HUNT.calm); };
   const playing = {
