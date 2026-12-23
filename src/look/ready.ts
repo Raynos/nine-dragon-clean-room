@@ -8,6 +8,7 @@
 // So cover the picture until all() has ended, or show only what may come piece by piece. Whatever is drawn only once in a
 // while (a sun's shadow, a meter's first reading) has to be drawn again after it. WebGL2 is left as it is.
 import type * as THREE from 'three/webgpu';
+import { works } from '../core/works';
 
 type Promises = Promise<unknown>[];
 /** three counts who needs it, and throws a finished shader away with the last one. One more is counted here: what the graphics chip has made once stays for as long as the page, and the next place finds it */
@@ -24,9 +25,9 @@ export function inBackground(renderer: THREE.WebGPURenderer): Ready {
   const backend = renderer.backend as unknown as Backend, was = backend.createRenderPipeline; let asked = 0, here = 0; const names: string[] = [];
   if (backend.isWebGPUBackend) backend.createRenderPipeline = function (item, promises) {
     const mine: Promises = promises ?? []; const from = mine.length;
-    was.call(this, item, mine); asked++; const { pipeline: p } = item as { pipeline?: Used & { vertexProgram?: Used; fragmentProgram?: Used } }; for (const x of [p, p?.vertexProgram, p?.fragmentProgram]) if (x) x.usedTimes++;
+    was.call(this, item, mine); asked++; works(); const { pipeline: p } = item as { pipeline?: Used & { vertexProgram?: Used; fragmentProgram?: Used } }; for (const x of [p, p?.vertexProgram, p?.fragmentProgram]) if (x) x.usedTimes++;
     const { material, object } = item as { material?: { name?: string; type?: string }; object?: { name?: string } }; names.push(`${material?.name || material?.type || '?'} on ${object?.name || '?'}`);
-    void Promise.allSettled(mine.slice(from)).then(() => { here++; });
+    void Promise.allSettled(mine.slice(from)).then(() => { here++; works(); });
   };
   return {
     get asked() { return asked; }, get here() { return here; }, names,

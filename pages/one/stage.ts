@@ -9,6 +9,7 @@ import { awningMaterial, awningSheets, clothMaterial, clothSheet, leafMaterial, 
 import { oneLight } from '../../src/look/light/one';
 import { SameLamps } from '../../src/look/light/same-lamps';
 import { Contact } from '../../src/yard/contact';
+import { works } from '../../src/core/works';
 import { inBackground, type Ready } from '../../src/look/ready';
 import { toSun } from '../../src/look/light/hours';
 import { billMaterial, billMesh, boardAtlas, boardMaterial, boardMesh } from '../../src/look/parts/boards';
@@ -43,7 +44,7 @@ export class Screen {
     const skin = scanMaterial(scans, dirt, now), pieces = new SharedMeshes(skin, { shadow: true, vertices: 400_000, indices: 900_000 }), m = new THREE.Matrix4(); scene.add(pieces.group);
     // (the market is made while Ho talks: four milliseconds of it in a picture and no more. The first place of all has nobody to wait for)
     let since = performance.now();
-    const breath = async (): Promise<void> => { if (!seen() || performance.now() - since < 4) return; await new Promise<void>((r) => { const go = (): void => { clearTimeout(bell); r(); }, bell = setTimeout(go, 100); requestAnimationFrame(go); }); since = performance.now(); };
+    const breath = async (): Promise<void> => { works(); if (!seen() || performance.now() - since < 4) return; await new Promise<void>((r) => { const go = (): void => { clearTimeout(bell); r(); }, bell = setTimeout(go, 100); requestAnimationFrame(go); }); since = performance.now(); };
     for (const [name, s] of Object.entries(look.shapes)) if (s.triangles) { pieces.add(name, s.build(), new THREE.Matrix4()); await breath(); }
     /** what only this place has, and goes with it */ const own: { dispose(): void }[] = [pieces, skin];
     const movers = (look.movers ?? []).map((v, i) => { const name = `mover ${i}`; v.at(0, m); pieces.add(name, v.shape.build(), m); return { v, name }; });
@@ -67,7 +68,7 @@ export class Screen {
       flash, scene, light, get ready() { return light.ready; },
       draw(dt) {
         seconds += dt; for (const b of blown) b.wind(light.air.storm); for (const { v, name } of movers) { v.at(seconds, m); pieces.move(name, m); }
-        light.frame(dt, drift.gone); light.render(); screen.pictures++; drawn++; lamps.look((renderer.lighting as unknown as { getNode(s: THREE.Scene): { getLights(): THREE.Light[] } }).getNode(scene).getLights());
+        light.frame(dt, drift.gone); light.render(); screen.pictures++; drawn++; works(); lamps.look((renderer.lighting as unknown as { getNode(s: THREE.Scene): { getLights(): THREE.Light[] } }).getNode(scene).getLights());
       },
       // three.js makes them a slice at a time if it is asked beforehand, and all in one picture if not (Zhen's first in C2: 1.4 s). It works for the
       // target that is set when it is called, and between two slices it sets that one again: the page's pictures would then go into the pass and not on

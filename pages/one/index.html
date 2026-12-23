@@ -30,10 +30,17 @@
       document.getElementById('first')?.remove(); document.getElementById('black')?.classList.add('on'); say(`The game does not load. Check your connection and try again. Your save is safe.${why ? `\n${why}` : ''}`); document.getElementById('wait')?.append(Object.assign(document.createElement('button'), { textContent: 'Try again', onclick: () => location.reload() })); try { sessionStorage.removeItem(KEY); } catch { /* none */ } return true;
     };
     addEventListener('error', (e) => { const t = e.target, at = t?.src || t?.href; if (root.dataset.shown !== 'yes' && at && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) window.openAgain(`This file did not come: ${at}`); }, true);
+    /* Does it go on? A new file, a step page.ts names, a piece of work it counts (src/core/works.ts: shaders, pictures, bodies), or a thread so busy that this clock came late. The browser's own
+       list of files is no use for it: it ends at 250, and a page that was loading well was opened anew after 20 s, twice (22 December 2026) */
+    let files = 0; try { new PerformanceObserver((l) => { files += l.getEntries().length; }).observe({ type: 'resource', buffered: true }); } catch { /* then without them */ }
+    let rang = false, last = performance.now(); try { rang = !!sessionStorage.getItem(`${KEY}.bell`); } catch { rang = true; }
     const bell = setInterval(() => {
-      if (root.dataset.shown === 'yes') { clearInterval(bell); /* (not at once: a part that never comes would open the page for ever) */ setTimeout(() => { if (!on) try { sessionStorage.removeItem(KEY); } catch { /* none */ } }, 60000); return; }
-      if (document.hidden || on || root.dataset.step === 'waits') return;
-      const is = `${performance.getEntriesByType('resource').length} ${root.dataset.step ?? ''}`; if (is !== was) { was = is; idle = 0; } else if (++idle >= 20) { clearInterval(bell); window.openAgain(''); }
+      const now = performance.now(), late = now - last > 1500; last = now;
+      if (root.dataset.shown === 'yes') { clearInterval(bell); /* (not at once: a part that never comes would open the page for ever) */ setTimeout(() => { if (!on) try { sessionStorage.removeItem(KEY); sessionStorage.removeItem(`${KEY}.bell`); } catch { /* none */ } }, 60000); return; }
+      if (document.hidden || on || root.dataset.step === 'waits' || !navigator.onLine) { idle = 0; return; }
+      const is = `${files} ${root.dataset.step ?? ''} ${window.works ?? 0}`; if (is !== was || late) { was = is; idle = 0; return; } if (++idle < 40) return;
+      /* (once. The second time it goes on loading, and he may choose) */ idle = 0; if (!rang) { rang = true; try { sessionStorage.setItem(`${KEY}.bell`, '1'); } catch { /* then it does not remember */ } clearInterval(bell); window.openAgain(''); return; }
+      const w = document.getElementById('wait'); if (w && !w.querySelector('button')) { w.textContent = 'This takes longer than usual.'; w.append(Object.assign(document.createElement('button'), { textContent: 'Try again', onclick: () => location.reload() })); }
     }, 1000);
   })();
 </script>
