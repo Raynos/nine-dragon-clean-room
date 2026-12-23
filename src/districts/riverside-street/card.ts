@@ -9,7 +9,7 @@ import { QUAY, ROAD, WAY, gate, on, type V2 } from './where';
 
 const mark = ([x, z]: V2, degrees: number): Mark => ({ at: { x, y: ROAD + 0.05, z }, facing: degrees * Math.PI / 180 });
 export const card: Card = {
-  id: 'riverside-street', partOf: 'riverside', number: 10, name: 'Riverside',
+  id: 'riverside-street', partOf: 'riverside', number: 10, name: 'Riverside', stops: {},
   // (with the long stair from the gate down to the quay, and the lane from its foot)
   box: { min: { x: -101.4, y: 63, z: -48 }, max: { x: -70, y: 121, z: -10 } },
   walk: [{ min: { x: -101.4, y: 109, z: -38 }, max: { x: -80.5, y: 121, z: -10 } }, { min: { x: -94, y: 63, z: -38 }, max: { x: -82.5, y: 112, z: -30 } }, { min: { x: -88, y: 63, z: -48 }, max: { x: -70, y: 70, z: -32 } }],
