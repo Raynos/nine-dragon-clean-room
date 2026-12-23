@@ -9,7 +9,9 @@ import { type BoxCol, G_WORLD, groups } from '../../core/physics';
 import { openJars, type JarsName } from '../../look/catalogue/jars';
 import { openKitchenStreet, type KitchenStreetName } from '../../look/catalogue/kitchen-street';
 import { Green } from '../../look/green/green';
+import { bakeNoise } from '../../look/noise';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { type Steam, steamMesh } from '../../look/parts/steam';
 import { ball, BLACK, BRASS, can, CHINA, DARK, dyed, ENAMEL, INOX, p, PAPER, plain, RED_WOOD, soft, turned, WOOD, worn } from '../../look/things/make';
 import { indoors } from '../../zone/city/now';
 import type { Zone } from '../../zone/open';
@@ -24,7 +26,7 @@ const W = 3.7, D = 2.8, H = 2.9;
 /** a warm lamp over the middle, the fire under the hood, the evening in the window, and what the ceiling throws back */
 export const ROOM: RoomCard = {
   id: 'kitchen', name: 'The third kitchen', only: 'Twenty jars without a label, and a bell for every room of the flat.', door: { at: [DOOR.x, Y, DOOR.z], out: Math.PI }, up: 0, behind: 1.4, size: [W * 2, D * 2, H], taste: 'neat', finish: 0,
-  lamps: [{ at: [-.2, 2.05, -.3], colour: [1, .74, .46], power: 9, bare: true }, { at: [1.75, 1.6, -1.9], colour: [1, .6, .3], power: 4.5, bare: true }, { at: [3, 1.75, .3], colour: [1, .62, .5], power: 4, bare: true }, { at: [-1.7, 2.6, 1.1], colour: [1, .84, .66], power: 4.5, bare: true }], pieces: [], does: [],
+  lamps: [{ at: [-.2, 2.4, -.3], colour: [1, .74, .46], power: 9, bare: true }, { at: [1.75, 1.6, -1.9], colour: [1, .6, .3], power: 4.5, bare: true }, { at: [3, 1.75, .3], colour: [1, .62, .5], power: 4, bare: true }, { at: [-1.7, 2.6, 1.1], colour: [1, .84, .66], power: 4.5, bare: true }], pieces: [], does: [],
 };
 export const spot = (x: number, z: number, up = 0): Vec => placeIn(ROOM, x, z, up);
 /** which way in the city that is, for a way in here (0 looks to the door) */
@@ -89,7 +91,7 @@ function left(s: Shape): void {
 }
 /** the lamp over the middle, a shade of green enamel */
 function middle(s: Shape): void {
-  const [x, , z] = ROOM.lamps[0]!.at; s.tube([[x, H, z], [x, 2.36, z]], .007, BLACK, 5); turned(s, [x, 2.16, z], [[.27, 0], [.1, .13], [.035, .2], [0, .2]], p('metal-green', [.55, .95, .7], { wet: .6, grime: .25 }), 26); turned(s, [x, 2.165, z], [[.26, 0], [.095, .125], [0, .125]], ENAMEL, 26); ball(s, [x, 2.2, z], .045, GLOW, 12);
+  const [x, , z] = ROOM.lamps[0]!.at; s.tube([[x, H, z], [x, 2.68, z]], .007, BLACK, 5); turned(s, [x, 2.5, z], [[.21, 0], [.09, .11], [.035, .18], [0, .18]], p('metal-green', [.55, .95, .7], { wet: .6, grime: .25 }), 26); turned(s, [x, 2.505, z], [[.2, 0], [.085, .105], [0, .105]], ENAMEL, 26); ball(s, [x, 2.54, z], .04, GLOW, 12);
 }
 /** beyond the double door: a dark room with a table laid for one */
 export const TABLE = { x: -5.6, z: .6 } as const;
@@ -101,13 +103,15 @@ function dining(s: Shape): void {
   // (the one chair, on its back)
   s.at([-4.75, .19, 1.35], 65, () => { chair(s); }, lying(-Math.PI / 2));
 }
+/** what steams, in the room's metres: the big pot under its lid, and a little the hot water in the sink */
+const STEAMS: readonly Steam[] = [{ at: [BLACK_POT[0] + .1, BLACK_POT[1] + .34, BLACK_POT[2] + .1], high: .85, wide: .15, thick: .5 }, { at: [W - .35, .95, SINK.z], high: .5, wide: .13, thick: .25 }];
 const leafOf = (dir: 1 | -1) => (s: Shape): void => { const w = SWING.half - .01, slab = (lo: number, hi: number, a: number, b: number, t: number, paint: Paint): void => { const [q0, q1] = dir > 0 ? [a, b] : [-b, -a]; s.box([-t, lo, q0], [t, hi, q1], paint, { bevel: .006 }); }; slab(.02, SWING.high - .01, 0, w, .022, RED_WOOD); slab(.12, .5, .08, w - .08, .028, BRASS); slab(1.35, 1.85, .2, w - .2, .027, plain([.95, .66, .36], { glow: .25 })); };
 
 /** all that moves in it, by name; each stands in the room's metres in a group of its own */
 export interface Moves { jars: ReadonlyMap<string, THREE.Object3D>; lid: THREE.Object3D; blue: THREE.Object3D; oven: THREE.Object3D; leaves: readonly [THREE.Object3D, THREE.Object3D]; dining: THREE.Object3D; hatch: THREE.Object3D; hands: readonly [THREE.Object3D, THREE.Object3D]; oil: THREE.Object3D }
 export class Kitchen {
   readonly moves: Moves; /** he is on his way in or out */ busy = false;
-  private readonly sides = new Map<Side | 'middle', THREE.Object3D>(); private readonly all = new THREE.Group(); private readonly black: THREE.Mesh; private readonly lens: RoomLens;
+  private readonly sides = new Map<Side | 'middle', THREE.Object3D>(); private readonly all = new THREE.Group(); private readonly black: THREE.Mesh; private readonly lens: RoomLens; private steam: ReturnType<typeof steamMesh> | null = null;
   private body: RAPIER.RigidBody | null = null; private readonly off = new Set<number>(); private wait = 0; private was: ((at: Vec) => boolean) | null = null; private readonly quiet = (): boolean => true;
   private constructor(private readonly o: Zone, props: Props, private readonly dressed: (on: boolean) => void) {
     const at = spot(0, 0), { all } = this; this.lens = new RoomLens(o.game.cam); all.position.set(at.x, at.y, at.z); all.rotation.y = ROOM.door.out; all.visible = false; props.group.add(all);
@@ -133,12 +137,15 @@ export class Kitchen {
     const [jars, street] = await Promise.all([openJars(), openKitchenStreet()]), { moves } = this;
     const one = (to: THREE.Object3D, name: JarsName, [x, y, z]: V3 = [0, 0, 0], turn = 0): void => { const g = new Green(); g.at([x, y, z], turn, () => { jars.put(g, name, { dirt: 0 }); }); to.add(jars.mesh(g)); };
     for (const [id, g] of moves.jars) one(g, `jar-${id}` as JarsName); one(moves.lid, 'black-pot-lid'); one(moves.blue, 'poison-pot'); one(moves.blue, 'poison-lid', [0, .138, 0]); one(this.sides.get('left')!, 'bell-board', [-W + .01, 2.26, SWING.z], 90);
+    // (it turns to the lens by itself, in the city's metres: so it isn't in the room's group)
+    const inCity = ([x, y, z]: V3): V3 => { const q = spot(x, z, y); return [q.x, q.y, q.z]; };
+    this.steam = steamMesh(STEAMS.map((q) => ({ ...q, at: inCity(q.at) })), ROOM.lamps.map((l) => ({ at: inCity(l.at), colour: l.colour, power: l.power, reach: 6, kind: 'sign' as const })), bakeNoise()); this.steam.mesh.visible = this.on; this.all.parent!.add(this.steam.mesh);
     const g = new Green(), [x, y] = jarAt(6, 2), still: readonly (readonly [JarsName, V3, number])[] = [['black-pot', BLACK_POT, 0], ['flour-paper', [x, y, -2.63], 0], ['flour-tin', [x, y + .004, -2.68], 0], ['soup-ladle', [-.75, .87, -2.3], 12]]; for (const [name, at, turn] of still) g.at(at, turn, () => { jars.put(g, name, { dirt: 0 }); }); this.sides.get('back')!.add(jars.mesh(g));
     const stands: readonly (readonly [Side | 'middle', KitchenStreetName, V3, number])[] = [['back', 'hood', [1.7, 1.75, -D + .01], 0], ['right', 'steel-sink', [W - .01, 0, SINK.z], -90], ['left', 'warm-cabinet', [-W + .01, 0, -1.92], 90], ['door', 'grocer-rack', [-2.2, 0, D - .01], 180], ['door', 'steamer-shelf', [1.68, 0, D - .01], 180], ['middle', 'low-stool', [3.1, 0, 1.95], 0]];
     for (const [side, wall] of this.sides) { const mine = stands.filter((q) => q[0] === side); if (!mine.length) continue; const f = new Green(); for (const [, name, at, turn] of mine) f.at(at, turn, () => { street.put(f, name, { dirt: .15 }); }); wall.add(street.mesh(f)); }
   }
   get on(): boolean { return this.body !== null; }
-  enters(then?: () => void): void { this.under(() => { this.sets(true); this.o.game.put(comesIn(ROOM)); }, then); }
+  enters(then?: () => void): void { this.under(() => { this.sets(true); this.o.game.put(comesIn(ROOM)); /* (at once: under the dark the lens would look for a freer way round, and he came in looking at the side wall) */ this.lens.update(0, { card: ROOM, him: this.o.game.hero.pos }); }, then); }
   leaves(then?: () => void): void { this.under(() => { this.sets(false); this.o.game.put(goesOut(ROOM)); }, then); }
   private under(work: () => void, then?: () => void): void { if (this.busy) return; this.busy = true; void (this.o.covered?.(work) ?? Promise.resolve(work())).finally(() => { this.busy = false; then?.(); }); }
   /** What of the city is solid in here is off. Asked again and again, for a cell may come in anew: a handle is good for this moment only */
@@ -156,13 +163,13 @@ export class Kitchen {
       for (const h of this.off) { const c = world.getCollider(h); if (c?.isValid()) c.setEnabled(true); } this.off.clear(); world.removeRigidBody(this.body!); phys.platforms.delete(this.body!); this.body = null;
       indoors(null); if (dens.quiet === this.quiet) dens.quiet = this.was; this.o.game.hero.wade = 1; this.lens.update(0, null);
     }
-    this.all.visible = on; this.dressed(on);
+    this.all.visible = on; if (this.steam) this.steam.mesh.visible = on; this.dressed(on);
   }
   /** (he fell and stood up elsewhere, or a journey has taken him) */
-  tick(dt: number): void { if (!this.on) return; const there = holds(ROOM, this.o.game.hero.pos, .6); if (!this.busy && !there) { this.sets(false); return; } if ((this.wait -= dt) <= 0) { this.wait = .5; this.clears(); } this.lens.update(dt, there ? { card: ROOM, him: this.o.game.hero.pos } : null); }
+  tick(dt: number): void { if (!this.on) return; if (this.steam) this.steam.time.value += dt; const there = holds(ROOM, this.o.game.hero.pos, .6); if (!this.busy && !there) { this.sets(false); return; } if ((this.wait -= dt) <= 0) { this.wait = .5; this.clears(); } this.lens.update(dt, there ? { card: ROOM, him: this.o.game.hero.pos } : null); }
   /** how near the lens stands to him in here */
   get shot(): { readonly boom: number; readonly rise: number } | undefined { return this.on ? this.lens.shot(this.o.game.camera.aspect) : undefined; }
   /** a wall the lens stands behind isn't drawn */
   draw(): void { if (!this.on) return; const hide = behind(ROOM, this.o.game.camera.position); for (const [side, g] of this.sides) g.visible = side === 'middle' || !hide.has(side); }
-  stop(): void { this.sets(false); this.black.geometry.dispose(); (this.black.material as THREE.Material).dispose(); }
+  stop(): void { this.sets(false); if (this.steam) { const { mesh } = this.steam; mesh.removeFromParent(); mesh.geometry.dispose(); (mesh.material as THREE.Material).dispose(); this.steam = null; } this.black.geometry.dispose(); (this.black.material as THREE.Material).dispose(); }
 }

@@ -73,10 +73,13 @@ it('three jars out of twenty: wrong, and the boy shakes his head; right, and the
 it('let it go up: the boy is sent home, she rings, and at the end the table is laid for one', async () => {
   const p = await place(at('pot', ['bins', 'blue', 'kitchen'])), { quests, use, walk, inside, go, game, run, sounds, talks } = p; quests.choose(ID, 'pot', 'serve'); await go(.3); expect(quests.step(ID)?.id).toBe('bell');
   await walk(door.x, door.z); await use('Go in'); await go(1.5); expect(talks).toContain(`${ID}/bell`); await go(5.5); expect(sounds).toContain('bell'); expect(run.cast.has('kitchen-boy')).toBe(false); expect(quests.step(ID)?.id).toBe('bodyguard'); expect(STOVE.x).toBeGreaterThan(0);
-  await beats(p); const f = game.fight.foes.find((q) => q.alive)!; (f as { yielded: boolean }).yielded = true; await go(.5); expect(quests.done(ID)).toBe(true); expect(run.cast.has('deputy')).toBe(true); expect(run.cast.has('bik-ha')).toBe(false); await go(6); expect(sounds).toContain('gasp'); await inside(0, 2.4); await use('Go out'); expect(run.cast.has('deputy')).toBe(false);
+  await beats(p); const f = game.fight.foes.find((q) => q.alive)!; (f as { yielded: boolean }).yielded = true; await go(.5); expect(quests.done(ID)).toBe(true); expect(run.cast.has('deputy')).toBe(true); expect(run.cast.has('bik-ha'), 'she goes, with her bag').toBe(true); await go(6); expect(run.cast.has('bik-ha')).toBe(false); expect(sounds).toContain('gasp'); await inside(0, 2.4); await use('Go out'); expect(run.cast.has('deputy')).toBe(false);
+  // one bowl is left on the range, once
+  await walk(door.x, door.z); await use('Go in'); expect(run.cast.has('deputy')).toBe(false); expect(run.cast.has('bik-ha')).toBe(false); await inside(1.6, -.6); await use('Eat'); expect(p.mmo.shop?.buy('bik-has-broth')).toBe(true); await go(.2); expect(p.zone.playing.use?.()?.word ?? null).not.toBe('Eat');
+  await inside(0, 2.4); await use('Go out'); await walk(door.x, door.z); expect(p.zone.playing.use?.()?.word ?? null).toBe(null);
 }, 90000);
 
-for (const how of ['cook', 'serve'] as const) it(`a week later the boy says one thing, and the door opens only where she is still there: ${how}`, async () => {
+for (const how of ['cook', 'serve'] as const) it(`a week later the boy says one thing, and there is broth behind the door: ${how}`, async () => {
   const { quests, go, cues, run, zone, walk } = await place({ ...structuredClone(M15), on: { [ID]: 'pot' }, past: { [ID]: ['bins', 'blue', 'kitchen'] } }); quests.choose(ID, 'pot', how); quests.save.over.push({ id: ID, how: 'done' } as never); delete (quests.save.on as Record<string, unknown>)[ID];
-  await go(1); expect(quests.done(ID)).toBe(true); expect(run.cast.has('kitchen-boy')).toBe(true); await go(1); expect(cues).toContain('passing-by'); await walk(door.x, door.z); expect(zone.playing.use?.()?.word ?? null).toBe(how === 'cook' ? 'Go in' : null);
+  await go(1); expect(quests.done(ID)).toBe(true); expect(run.cast.has('kitchen-boy')).toBe(true); await go(1); expect(cues).toContain('passing-by'); await walk(door.x, door.z); expect(zone.playing.use?.()?.word ?? null).toBe('Go in');
 }, 30000);

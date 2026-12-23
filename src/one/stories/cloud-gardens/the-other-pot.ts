@@ -10,10 +10,11 @@ import type { Foe } from '../../../foes/foe';
 import { OWN } from '../../../foes/kinds';
 import type { OwnKind } from '../../../foes/mind';
 import { GridNav } from '../../../foes/nav';
+import { DISHES } from '../../../life/meal';
 import type { Outfit, RGB } from '../../../hero/garments';
 import type { HeroState } from '../../../hero/state';
 import type { Shape } from '../../../look/parts/shape';
-import { cloth, dyed, INOX, plain, turned } from '../../../look/things/make';
+import { CHINA, cloth, dyed, INOX, plain, turned } from '../../../look/things/make';
 import { FoeBody } from '../../../yard/bodies';
 import { partsOf } from '../../../yard/parts';
 import type { Offer } from '../../../zone/open';
@@ -21,7 +22,7 @@ import { stall } from '../../../zone/shops/food';
 import { Side } from '../../../zone/stories/side';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
 
-const PI = Math.PI, ID = 'the-other-pot', BOY = 'kitchen-boy', COOK = 'bik-ha', DEPUTY = 'deputy', BROTH = 'bik-has-broth';
+const PI = Math.PI, ID = 'the-other-pot', BOY = 'kitchen-boy', COOK = 'bik-ha', DEPUTY = 'deputy', BROTH = 'bik-has-broth', /** where she has gone, one bowl of it is left: he has had it */ HAD = 'the-other-pot bowl';
 /** the bins beside the gardeners' door, where the boy sits; and where one stands before him */
 const BINS: Vec = { x: DOOR.x - 1.3, y: Y, z: DOOR.z - .42 }, HIGH = .62, BEFORE: Vec = { x: BINS.x + .25, y: Y + .03, z: BINS.z - 1.5 }, AT_DOOR: Vec = { x: DOOR.x, y: Y + .05, z: DOOR.z - .5 };
 
@@ -29,12 +30,12 @@ const BINS: Vec = { x: DOOR.x - 1.3, y: Y, z: DOOR.z - .42 }, HIGH = .62, BEFORE
 const INK: RGB = [.02, .021, .025], WHITE: RGB = [.46, .45, .42], SHOE: RGB = [.02, .017, .015], GREY: RGB = [.24, .23, .22];
 const wears = (coat: RGB, hem: number, sleeve: number, hair: Outfit['hair'], more: Partial<Outfit> = {}): Outfit => ({ coat: { col: coat, trim: coat.map((v) => v * .6) as unknown as RGB, hem, flare: .05, sleeve, sash: null, belt: null }, trousers: INK, boots: { col: SHOE, top: 1.1, sole: .012 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair, held: null, ...more });
 const ROLES: Readonly<Record<string, Role>> = {
-  [BOY]: { seed: 9611, params: { sex: 0, age: 12, height: 1.45, build: -.4, muscle: -.4, skin: .37, headScale: 1.12, face: { eyeSize: .3, jawWidth: -.3, brow: -.4 } }, outfit: wears([.34, .33, .3], .3, 1.5, { col: [.015, .013, .013], style: 'short' }, { apron: { col: WHITE, edge: [.3, .29, .27] } }) },
+  [BOY]: { seed: 9611, params: { sex: 0, age: 12, height: 1.45, build: -.4, muscle: -.4, skin: .37, headScale: 1.12, face: { eyeSize: .3, jawWidth: -.3, brow: -.4 } }, outfit: wears([.34, .33, .3], .45, 1.5, { col: [.015, .013, .013], style: 'short' }, { apron: { col: WHITE, edge: [.3, .29, .27] } }) },
   [COOK]: { seed: 9632, params: { sex: 1, age: 58, height: 1.57, build: .45, muscle: .1, skin: .41, headScale: 1.04, face: { fat: .4, jawWidth: .1, brow: .2, cheek: .1, lips: -.2 } }, outfit: wears([.42, .41, .38], .45, 1.35, { col: GREY, style: 'bun' }, { apron: { col: [.05, .075, .13], edge: [.03, .05, .09] } }) },
-  [DEPUTY]: { seed: 9653, params: { sex: 0, age: 31, height: 1.77, build: -.1, muscle: 0, skin: .34, face: { jawWidth: -.1, brow: 0 } }, outfit: wears([.13, .14, .17], .32, 1.9, { col: [.015, .013, .013], style: 'short', cut: 'parted' }, { trousers: [.1, .11, .13] }) },
+  [DEPUTY]: { seed: 9653, params: { sex: 0, age: 31, height: 1.77, build: -.1, muscle: 0, skin: .34, face: { jawWidth: -.1, brow: 0 } }, outfit: wears([.13, .14, .17], .64, 1.9, { col: [.015, .013, .013], style: 'short', cut: 'parted' }, { trousers: [.1, .11, .13] }) },
 };
 /** as wide as the door, in a dinner jacket */
-const GUARD: Role = { seed: 9674, params: { sex: 0, age: 44, height: 1.94, build: .85, muscle: .8, skin: .36, face: { jawWidth: .5, fat: .4, brow: .5 } }, outfit: wears([.012, .012, .014], .3, 1.92, { col: [.02, .018, .018], style: 'short', cut: 'brushed' }, { boots: { col: SHOE, top: 1.1, sole: .012, polished: true } }) };
+const GUARD: Role = { seed: 9674, params: { sex: 0, age: 44, height: 1.94, build: .85, muscle: .8, skin: .36, face: { jawWidth: .5, fat: .4, brow: .5 } }, outfit: wears([.012, .012, .014], .62, 1.92, { col: [.02, .018, .018], style: 'short', cut: 'brushed' }, { coat: { col: [.012, .012, .014], trim: WHITE, hem: .62, flare: .04, sleeve: 1.92, sash: null, belt: null, pressed: true }, boots: { col: SHOE, top: 1.1, sole: .012, polished: true } }) };
 /** he walks straight at whoever stands between him and the cook, and takes no turns */
 const HARD: OwnKind = { ...OWN.cleaver!, name: 'Bodyguard', elite: true, hp: OWN.cleaver!.hp * 4 };
 
@@ -42,11 +43,14 @@ const HARD: OwnKind = { ...OWN.cleaver!, name: 'Bodyguard', elite: true, hp: OWN
 /** two bins of zinc with their lids on */
 const bins = (s: Shape): void => { const zinc = plain([.2, .21, .215], { metal: .6, wet: .35, grime: .5 }); for (const [x, z] of [[-.26, 0], [.27, -.03]] as const) { turned(s, [x, 0, z], [[.2, 0], [.235, .56], [.25, .57], [.25, .6], [.06, HIGH], [0, HIGH]], zinc, 20); for (const y of [.2, .4]) turned(s, [x, y, z], [[.222, -.008], [.232, 0], [.226, .012]], zinc, 20); } };
 const spoon = (s: Shape): void => { s.tube([[0, -.02, 0], [0, .2, 0]], .006, INOX, 6); turned(s, [0, .2, 0], [[.012, 0], [.026, .02], [.02, .045], [0, .05]], INOX, 12); };
+const broth = (s: Shape): void => { turned(s, [0, 0, 0], [[.035, 0], [.04, .008], [.075, .05], [.08, .066], [.074, .066], [0, .05]], CHINA, 26); turned(s, [0, 0, 0], [[.07, .054], [0, .056]], plain([.42, .2, .05], { wet: .9 }), 22); };
+/** all she takes with her */
+const bag = (s: Shape): void => { const c = dyed([.09, .07, .1], { grime: .3 }); s.box([-.19, -.42, -.09], [.19, -.12, .09], c, { bevel: .06 }); s.tube([[-.1, -.14, 0], [-.05, -.02, 0], [.05, -.02, 0], [.1, -.14, 0]], .011, c, 6); };
 /** black cloth tied to the ring of the door, its two ends hanging */
 const ribbon = (s: Shape): void => { const black = dyed([.012, .012, .013]); for (const e of [-1, 1]) { cloth(s, (u, v) => [e * (.02 + v * .1) + (u - .5) * .09, -v * .62, .02 + Math.sin(v * 5 + e) * .015], 3, 8, black, { wide: .09, tall: .62 }); cloth(s, (u, v) => [e * (.02 + Math.sin(u * PI) * .17), (v - .5) * .09 * (1 + u * .6), .03 + Math.sin(u * PI) * .03], 8, 2, black, { wide: .3, tall: .09 }); } };
 
 interface Things {
-  room: Kitchen; side: Side; bins: THREE.Group; spoon: THREE.Group; ribbon: THREE.Group; body: FoeBody | null; nav: GridNav | null;
+  room: Kitchen; side: Side; bins: THREE.Group; spoon: THREE.Group; ribbon: THREE.Group; bowl: THREE.Group; bag: THREE.Group; body: FoeBody | null; nav: GridNav | null;
   /** 0 to 1: how far each stands open now, and how far it shall */ ajar: number; wants: number; oven: number; heats: number; hatch: number; lifts: number;
   /** where the blue pot is: on the range, on its way to the sink (s since then), in the lift */ pot: 'range' | 'sink' | 'lift' | 'gone'; since: number; /** he was there when it ended, and has not gone out yet */ fresh: boolean; /** it is over and he comes by: the boy says one thing */ week: boolean; said: boolean;
 }
@@ -61,14 +65,14 @@ const stands = (): HeroState => ({ pos: spot(SHELF.x, -.45), facing: way(PI), ve
 /** who and what is there now */
 function dress(t: Tools): void {
   const it = things.get(t)!, { cast } = t, { quests } = t.o.visit, { room } = it, step = quests.on(ID) ? quests.step(ID)?.id ?? null : null, over = quests.done(ID), late = quests.late(ID), cook = chosen(t) === 'cook', put = (who: string, x: number, z: number, f: number): ReturnType<typeof cast.put> => cast.put(who, { ...spot(x, z), facing: way(f) });
-  cast.hide(BOY, COOK, DEPUTY); it.ribbon.visible = late || (over && !cook); it.spoon.visible = !late; it.bins.visible = true;
+  cast.hide(BOY, COOK, DEPUTY); it.ribbon.visible = late || (over && !cook); it.spoon.visible = !late; it.bins.visible = true; it.bag.visible = false; it.bowl.visible = room.on && over && !cook && !quests.flag(HAD);
   // outside he sits on the bins: before it begins, and whenever it is over
   if (!room.on) { if (step === null || step === 'bins' || step === 'blue') { const s = cast.put(BOY, { x: BINS.x, y: BINS.y, z: BINS.z, facing: PI, sits: HIGH }); s.bears = null; } return; }
-  const { moves } = room; moves.dining.visible = over && !cook;
+  const { moves } = room; moves.dining.visible = over && !cook && it.fresh;
   // (once it is over he sits outside again, and she is at her range with a bowl for whoever comes)
   if (over && cook && !it.fresh) { put(COOK, STOVE.x, STOVE.z, -.5); return; }
   if (step === 'jars' || (over && cook)) { put(COOK, 2.75, -1.3, -PI / 2 - .5); put(BOY, -1.95, -1.55, PI / 2 + .6); return; }
-  if (over) { const s = put(DEPUTY, TABLE.x + .72, TABLE.z - .25, -PI / 2); s.looks = null; return; }
+  if (over) { if (!it.fresh) return; const s = put(DEPUTY, TABLE.x + .72, TABLE.z - .25, -PI / 2); s.looks = null; return; }
   if (step === 'bell') { put(COOK, 2.2, -1.5, PI - .3); put(BOY, .9, -1.1, PI / 2); return; }
   if (step === 'bodyguard') { put(COOK, STOVE.x, STOVE.z, PI - .15); if (cook) put(BOY, 2.95, -1.75, -1.2); return; }
   if (step !== null && step !== 'bins') { const s = put(COOK, STOVE.x, STOVE.z, PI); s.looks = null; }
@@ -148,7 +152,7 @@ export const story: Story = {
   stands: { [`${ID}/bins`]: { at: BEFORE, facing: 0 }, [`${ID}/kitchen`]: { at: spot(.75, -.75, .02), facing: way(PI - .7) }, [`${ID}/shelf`]: { at: spot(.75, -.75, .02), facing: way(PI - .7) }, [`${ID}/bell`]: { at: spot(-.3, -.2, .02), facing: way(PI - .9) } },
   acts: { blue, kitchen: (t) => speaks(t, 'kitchen', 'kitchen', COOK), pot: (t) => speaks(t, 'pot', 'shelf', COOK), jars, bell, bodyguard },
   async begin(t) {
-    const { props } = t, { extras } = t.o.game, it = { bins: props.add(bins, BINS, PI), spoon: props.add(spoon), ribbon: props.add(ribbon, { x: DOOR.x, y: Y + 1.5, z: DOOR.z - .09 }, PI), body: null, nav: null, ajar: 0, wants: 0, oven: 0, heats: 0, hatch: 0, lifts: 0, pot: 'range', since: 0, fresh: false, week: true, said: false } as unknown as Things; things.set(t, it);
+    const { props } = t, { extras } = t.o.game, it = { bins: props.add(bins, BINS, PI), spoon: props.add(spoon), ribbon: props.add(ribbon, { x: DOOR.x, y: Y + 1.5, z: DOOR.z - .09 }, PI), bowl: props.add(broth, spot(BLUE_POT[0] - .3, BLUE_POT[2] + .1, BLUE_POT[1])), bag: props.add(bag), body: null, nav: null, ajar: 0, wants: 0, oven: 0, heats: 0, hatch: 0, lifts: 0, pot: 'range', since: 0, fresh: false, week: true, said: false } as unknown as Things; things.set(t, it);
     it.room = await Kitchen.make(t.o, props, () => { dress(t); }); const hand = t.cast.get(BOY).body.sockets.gripR; if (hand) { hand.add(it.spoon); it.spoon.position.set(0, 0, 0); }
     it.side = await Side.make(t, {
       game: 'three-jars-of-twenty', at: spot(SHELF.x, -1.9), turn: ROOM.door.out, press: 'Take a pan', without: [BOY, COOK],
@@ -160,7 +164,7 @@ export const story: Story = {
     const keep = { tick(dt: number) {
       it.room.tick(dt); const { quests } = t.o.visit; if (it.said || it.room.on || !t.o.near(BINS, 4)) return;
       if (quests.late(ID)) { it.said = true; t.scene('late'); t.cue('boy-on-the-bins'); } else if (quests.done(ID) && it.week) { it.said = true; t.scene('week-later'); t.cue('passing-by'); }
-    }, draw(dt: number) { moves(t, dt); leans(t); }, stop() {} };
+    }, draw(dt: number) { moves(t, dt); leans(t); if (it.bag.visible && t.cast.has(COOK)) { const { body, facing } = t.cast.get(COOK); body.sockets.gripL.getWorldPosition(it.bag.position); it.bag.rotation.y = facing + PI / 2; } }, stop() {} };
     extras.add(keep); stops.set(t, () => { extras.delete(keep); it.side.stop(); it.room.stop(); });
   },
   sets(t, step) {
@@ -170,10 +174,12 @@ export const story: Story = {
   after(t, fresh) {
     const it = things.get(t)!, { room } = it, served = chosen(t) === 'serve'; let time = 0;
     const out = goesOut(t, () => { it.fresh = false; it.wants = 0; dress(t); }), in_ = goesIn(t), { visit, mmo, soon } = t.o;
-    // her broth, for nothing: only from her, so only where she is still there
-    const eat: Offer = { id: `${ID} broth`, at: spot(STOVE.x, STOVE.z), reach: 2, word: 'Eat', press: () => { mmo.shop = stall({ id: BROTH, name: 'Bik-ha', word: 'Helps for 30 minutes, and fills your health' }, [BROTH], visit, () => { const { fighter } = t.o.fight; mmo.shop = null; if (fighter.alive) fighter.hp = fighter.maxHp; t.o.game.sound('lid'); soon(); }); } };
-    if (!fresh || !room.on) { it.fresh = false; return { offers: () => (served ? [] : room.on ? [eat, out] : [in_]), to: () => null }; } it.week = false; it.fresh = true; it.wants = served ? 1 : 0; it.pot = 'gone'; dress(t);
-    return { tick(dt) { if (!room.on) return; const was = time; time += dt; if (served && was < .4 && time >= .4) t.o.game.sound('thud', spot(TABLE.x, TABLE.z)); if (served && was < 5.5 && time >= 5.5) t.o.game.sound('gasp', spot(TABLE.x, TABLE.z)); }, offers: () => (served ? (room.on ? [out] : []) : room.on ? [eat, out] : [in_]), to: () => null };
+    // her broth, for nothing: from her as often as he likes, or the one bowl that she has left behind
+    const eat: Offer = { id: `${ID} broth`, at: spot(STOVE.x, STOVE.z), reach: 2, word: 'Eat', press: () => { mmo.shop = stall({ id: BROTH, name: served ? DISHES[BROTH]!.name : 'Bik-ha', word: 'Helps for 30 minutes, and fills your health' }, [BROTH], visit, () => { const { fighter } = t.o.fight; mmo.shop = null; if (fighter.alive) fighter.hp = fighter.maxHp; t.o.game.sound('lid'); if (served) { visit.quests.raise(HAD); it.bowl.visible = false; } soon(); }); } }, eats = (): Offer[] => (served && visit.quests.flag(HAD) ? [] : [eat]), offers = (): Offer[] => (room.on ? [...eats(), out] : eats().length ? [in_] : []);
+    if (!fresh || !room.on) { it.fresh = false; return { offers, to: () => null }; } it.week = false; it.fresh = true; it.wants = served ? 1 : 0; it.pot = 'gone'; dress(t);
+    // (she has her bag already, and is gone before he has looked round)
+    if (served) { const q = spot(0, ROOM.size[1] / 2 - .35), c = t.cast.put(COOK, { ...spot(1.15, .9), facing: way(-.7) }); c.looks = null; it.bag.visible = true; c.goes(q.x, q.z, way(0), 1.3); }
+    return { tick(dt) { if (!room.on) return; const was = time; time += dt; if (served && was < 2.1 && time >= 2.1) { t.cast.hide(COOK); it.bag.visible = false; t.o.game.sound('door', spot(0, ROOM.size[1] / 2, 1)); } if (served && was < .4 && time >= .4) t.o.game.sound('thud', spot(TABLE.x, TABLE.z)); if (served && was < 5.5 && time >= 5.5) t.o.game.sound('gasp', spot(TABLE.x, TABLE.z)); }, offers, to: () => null };
   },
   shot: (t) => things.get(t)?.room?.shot,
   end(t) { stops.get(t)?.(); },
