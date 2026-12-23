@@ -1,5 +1,5 @@
 // What there is to do in the Hanging Village's first street. Rope thieves sit at the south end of the second row; the Company's men hang tags on the great
-// ropes on the third, and once a rope has a tag it may be cut. A lad runs the first row with a coil that isn't his. A patrol walks the second street's fourth floor. A kitchen, a mender, six things to find.
+// ropes on the third, and once a rope has a tag it may be cut. A lad runs the first row with a coil that isn't his. A patrol walks the second street's fourth floor. A kitchen, a mender, six things to find, and a race up the rows (line.ts).
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
@@ -8,6 +8,7 @@ import { workOf, type Ground } from '../../zone/grounds';
 import { passer, type TroubleAt } from '../../zone/open/trouble';
 import { BELOW } from './below';
 import { card } from './card';
+import { LINE_RACE, TRIED } from './line';
 import { SECOND, STAIR, TERRACES } from './second';
 import { ROW, floorOf } from './where';
 
@@ -39,7 +40,7 @@ export const finds: Finds = {
   ],
 };
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [13, 15], spots: card.spots, finds, keepers: ['noodles'], quiet: [card.spots.noodles!.at], trouble, rares: [],
+  id: card.id, name: card.name, levels: [13, 15], spots: card.spots, finds, keepers: ['noodles'], quiet: [card.spots.noodles!.at], trouble, races: TRIED ? [LINE_RACE] : [], rares: [],
   camps: [
     { id: THIEVES, name: 'Rope thieves', level: 14, respawn: 90, mark: { x: -176.9, y: floorOf(1) + .05, z: -96.2 }, box: box(1, -104, -89.4), bands: [
       // (no dockers: they need a run-up of four metres, and up here one would back into the rock and wait there for good)

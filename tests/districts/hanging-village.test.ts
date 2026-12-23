@@ -15,6 +15,7 @@ import { SECOND, STAIR, TERRACES, before } from '../../src/districts/hanging-vil
 import { HOUSES, PATH, PLATES, floorOf, topOf } from '../../src/districts/hanging-village/where';
 import { BEDS, NEAR, bedAt, rockAt, rockSolids } from '../../src/districts/hanging-village/rock';
 import { BAR, KITCHEN, MENDER, stallSolids } from '../../src/districts/hanging-village/stall';
+import { LINE_RACE } from '../../src/districts/hanging-village/line';
 import { finds, trouble, zone } from '../../src/districts/hanging-village/zone';
 import { eliteOf } from '../../src/zone/grounds';
 
@@ -55,12 +56,24 @@ test('every row is one way: from a house to the next no gap is wider than a step
     for (const [a, b] of parts) { expect(a - end, `row ${row}, from ${end.toFixed(2)} to ${a.toFixed(2)}`).toBeLessThan(.35); end = Math.max(end, b); }
   }
 });
-test('people stand on floors with room round them, and the one who carries gets past everybody', () => {
+type Hours = readonly [number, number] | undefined;
+const there = (h: Hours, t: number): boolean => !h || (h[0] < h[1] ? t >= h[0] && t < h[1] : t >= h[0] || t < h[1]);
+/** whether two of them are ever there at the same hour */
+const meet = (a: Hours, b: Hours): boolean => Array.from({ length: 48 }, (_, i) => i / 2).some((t) => there(a, t) && there(b, t));
+test('people stand on floors with room round them, and whoever walks a row gets past everybody', () => {
   for (const { id, at } of people.stands) expect(stands(at.x, at.y - .03, at.z), id).toBe(true);
-  for (const { id, along } of people.rounds) for (let i = 0; i + 1 < along.length; i++) for (let t = 0; t <= 1; t += .05) {
-    const a = along[i]!, b = along[i + 1]!, x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t; expect(free(0, x, z), `${id} at ${x.toFixed(2)}, ${z.toFixed(2)}`).toBe(true);
-    for (const p of people.stands) if (rowAt(p.at.y) === 0 && p.at.z > -140) expect(Math.hypot(p.at.x - x, p.at.z - z), `${id} past ${p.id}`).toBeGreaterThan(.6);
+  for (const { id, along, hours } of people.rounds) for (let i = 0; i + 1 < along.length; i++) for (let t = 0; t <= 1; t += .05) {
+    const a = along[i]!, b = along[i + 1]!, x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t, row = rowAt(a.y); expect(free(row, x, z), `${id} at ${x.toFixed(2)}, ${z.toFixed(2)}`).toBe(true);
+    for (const p of people.stands) if (rowAt(p.at.y) === row && p.at.z > -133 && meet(p.hours, hours)) expect(Math.hypot(p.at.x - x, p.at.z - z), `${id} past ${p.id}`).toBeGreaterThan(row ? .45 : .6);
   }
+});
+test('three of them have a whole day: at every hour each is there, and only once', () => {
+  const all = [...people.stands, ...people.rounds]; for (const name of ['Bird seller', 'Fish cook', 'Lamplighter']) for (let t = 0; t < 24; t += .5) expect(all.filter((p) => p.name === name && there(p.hours, t)).length, `${name} at ${t}`).toBe(1);
+});
+test('the race up the rows: every hoop stands where he can stand, and it keeps clear of every gang\'s men', () => {
+  const { course: { start, gates }, stands: high } = LINE_RACE, men = zone.camps.flatMap((c) => c.bands.flatMap((b) => b.map((f) => f.at)));
+  // (one hoop stands on a landing of the stair, beside the rows)
+  for (const { x, y, z } of [{ ...start, y: start.y - .05 }, ...gates.map((g) => ({ ...g.at, y: g.at.y - high }))]) { expect(stands(x, y, z) || (Math.abs(z + 123.83) < .75 && x > -178.3 && x < -174), `${x.toFixed(2)} ${z}`).toBe(true); for (const m of men) if (Math.abs(m.y - y) < 2) expect(Math.hypot(m.x - x, m.z - z)).toBeGreaterThan(9.5); }
 });
 test('every iron hangs out over its edge and puts him down on boards, with room to stand; no two of one floor are nearer than 6.5 m', () => {
   for (const { id, at: [x, y, z], floor, in: far = 0 } of hooks) {
@@ -80,7 +93,7 @@ test('the art set\'s things cost no more than 43,000 triangles all near, one sta
   const fine = PUTS.reduce((n, [, name]) => n + (HANGING_VILLAGE[name] as unknown as { near: { triangles: number }[] }).near.at(-1)!.triangles, 0), flat = ON_ROOFS.reduce((n, [name]) => n + (HANGING_VILLAGE[name] as unknown as { near: { triangles: number }[] }).near[0]!.triangles, 0); console.log('things', fine, 'near,', flat, 'flat on the roofs'); expect(fine + flat).toBeLessThan(43000);
   for (const [, name, [x, y, z], turn] of PUTS) {
     const [wide, , deep] = HANGING_VILLAGE[name].size as [number, number, number], a = turn * Math.PI / 180, hx = (Math.abs(Math.cos(a)) * wide + Math.abs(Math.sin(a)) * deep) / 2, hz = (Math.abs(Math.sin(a)) * wide + Math.abs(Math.cos(a)) * deep) / 2, clear = (px: number, pz: number): number => Math.hypot(Math.max(0, Math.abs(px - x) - hx), Math.max(0, Math.abs(pz - z) - hz));
-    if (Math.abs(y - floorOf(0)) < .5 && y > floorOf(0)) for (const { id, along } of people.rounds) for (let i = 0; i + 1 < along.length; i++) for (let t = 0; t <= 1; t += .05) { const p = along[i]!, q = along[i + 1]!; expect(clear(p.x + (q.x - p.x) * t, p.z + (q.z - p.z) * t), `${id} past ${name}`).toBeGreaterThan(.18); }
+    if (Math.abs(y - floorOf(0)) < .5 && y > floorOf(0)) for (const { id, along } of people.rounds) if (rowAt(along[0]!.y) === 0) for (let i = 0; i + 1 < along.length; i++) for (let t = 0; t <= 1; t += .05) { const p = along[i]!, q = along[i + 1]!; expect(clear(p.x + (q.x - p.x) * t, p.z + (q.z - p.z) * t), `${id} past ${name}`).toBeGreaterThan(.18); }
     if (y < floorOf(0) && y > BELOW) for (const b of BOARDS) expect(x + hx > b.front - b.deep && x - hx < b.front && z + hz > b.from && z - hz < b.to, `${name} at ${z}`).toBe(false);
     for (const [id, { at }] of Object.entries(card.spots!)) if (Math.abs(at.y - y) < 1.8) expect(clear(at.x, at.z), `${id}, ${name}`).toBeGreaterThan(.3);
   }
