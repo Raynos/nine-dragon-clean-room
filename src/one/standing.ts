@@ -21,8 +21,8 @@ export function shot(eye: Vec, at: Vec, fov: number, aspect = 16 / 9): Lens {
   return { eye, look: { yaw: Math.atan2(eye.x - at.x, eye.z - at.z), pitch: Math.atan2(at.y - eye.y, Math.hypot(at.x - eye.x, at.z - eye.z)) }, fov: (Math.atan(half) * 360) / Math.PI };
 }
 
-/** A finished head for somebody who is seen from near. If it does not come, he keeps the one he has */
-export const headed = (body: Hero, name: string, keep = false): Promise<void> => Worn.on(body, name, { close: true, keep }).then(() => {}, (e: unknown) => { console.warn(`the head of ${name} does not come:`, e); });
+/** A finished head for somebody who is seen from near. If it does not come, he keeps the one he has. `close`: false for a keeper or anybody one only stands before: a quarter of the memory on the graphics card */
+export const headed = (body: Hero, name: string, keep = false, close = true): Promise<void> => Worn.on(body, name, { close, keep }).then(() => {}, (e: unknown) => { console.warn(`the head of ${name} does not come:`, e); });
 
 export class Standing implements Extra {
   readonly body: Hero; readonly st: HeroState;
