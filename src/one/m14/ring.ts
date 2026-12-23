@@ -9,6 +9,9 @@ import type { Vec } from '../../core/hook';
 import type { Solid } from '../../core/place';
 import { angDiff } from '../../core/rng';
 import { card } from '../../districts/white-wards/card';
+import { L } from '../../districts/white-wards/paint';
+import { props } from '../../districts/white-wards/props';
+import { shapes } from '../../districts/white-wards/shapes';
 import tower from '../../districts/white-wards/tower.json';
 import { AT, on, RAD, turnOf } from '../../districts/white-wards/where';
 import { ZHEN } from '../../duel/body';
@@ -17,7 +20,9 @@ import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { GangRole } from '../../hero/gang';
 import type { RGB } from '../../hero/garments';
+import { STREET } from '../../kit/breath';
 import { Less } from '../../kit/less';
+import type { Shape } from '../../look/parts/shape';
 import { once } from '../m2/talks';
 import { Standing, shot } from '../standing';
 import { arms } from './arms';
@@ -47,13 +52,18 @@ export function ground(): Solid[] {
   // (nobody goes on past the two ends of the street: there is nothing yet)
   for (const bay of [-2, 15]) { const p = at(bay, 0, 2.2, 3); box(p.x, p.y, p.z, 0.4, 9, 9, turnOf(bay), 'wall'); } return out;
 }
-/** the district as it was loaded, for whoever turns its signs */
-let looks: Awaited<ReturnType<typeof import('../../districts/white-wards/look').load>> | null = null;
-export const sign = (name: 'tooth' | 'eye' | 'foot', on: boolean): void => { looks?.shows?.(name, on ? 'on' : 'off'); };
+/** what gives light of its own there: how bright, how much of it a breath takes, and which sign it is (the district's own numbers, look.ts) */
+const LIT = { 'wards-cold': [L.cold, 2.3, 0.3], 'wards-tooth': [L.tooth, 2.6, 0.16], 'wards-eye': [L.eye, 2.8, 0.16], 'wards-foot': [L.foot, 2.2, 0.16] } as const;
+type Lit = keyof typeof LIT; const off = new Set<Lit>();
+export const sign = (name: 'tooth' | 'eye' | 'foot', on: boolean): void => { if (on) off.delete(`wards-${name}`); else off.add(`wards-${name}`); };
+/** (the district's shapes at their source: what its worker hands to the city is cut already, and no other place can draw on it) */
 export const ring: BuildPlace = async (): Promise<PlaceParts> => {
-  const { load } = await import('../../districts/white-wards/look'), phone = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches, l = (looks = await load({ phone }));
+  const phone = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches, made = shapes({ phone }), drawn: Record<string, Shape> = { ...made.look.shapes }, things: THREE.Object3D[] = [breaker()], lit: { name: Lit; material: THREE.MeshBasicNodeMaterial; now: number }[] = []; off.clear();
+  for (const name of Object.keys(LIT) as Lit[]) { const s = drawn[name]; delete drawn[name]; if (!s?.triangles) continue; const material = new THREE.MeshBasicNodeMaterial(), m = new THREE.Mesh(s.build(), material); m.name = name; m.frustumCulled = false; things.push(m); lit.push({ name, material, now: 1 }); }
+  let art: Awaited<ReturnType<typeof props>> | null = null; if (typeof document !== 'undefined') try { art = await props(); things.push(...art.things); } catch (e) { console.warn('the ring has no beds:', e); }
+  const shine = (dt: number): void => { for (const q of lit) { const [c, power, deep] = LIT[q.name]; q.now += ((off.has(q.name) ? 0.04 : 1) - q.now) * Math.min(1, dt * 7); q.material.color.setRGB(c[0], c[1], c[2]).multiplyScalar(power * q.now * (1 - deep * (1 - STREET.swell))); } }; shine(0);
   return {
-    look: l.look, things: [...(l.things ?? []), breaker()], ground: { solids: [...ground(), ...(l.ground?.solids ?? [])] }, solids: l.solids, lamps: l.lamps, lights: { clock: 21, faces: 0.6 }, gone: -8, draw: (dt) => l.draw?.(dt, new THREE.Vector3()),
+    look: { ...made.look, shapes: drawn }, things, ground: { solids: [...ground(), ...made.ground.solids] }, solids: made.solids, lamps: made.lamps, lights: { clock: 21, faces: 0.6 }, gone: -8, draw(dt) { STREET.tick(Math.min(dt, 1)); shine(dt); art?.breathes(STREET.swell); },
     marks: { start: mark(3, -1.6, 2.6, 90), dark: mark(13, -1.4, 2.4, -90), breaker: mark(0, -1.7, 1.6, 180), bench: mark(4, 0.2, 2.6, 90), out: mark(6, -1.4, 3.6, 0) }, box: { min: V(-28, -1.5, -28), max: V(28, 17, 28) },
   };
 };
