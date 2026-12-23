@@ -1,8 +1,9 @@
 // Mission 2 in the running city, by real key events: for the walk tools/walks/the-rent.mjs, which brings this module into the page. He climbs the wall under Station Road
-// on Yun's back, cuts the washing that hides them from the torches, throws the hook where she cannot reach, and does the last wall alone. No test is in here.
+// on Yun's back, cuts the washing that hides them from the torches, throws the hook where she cannot reach, and does the last wall alone. On the 6:10 a bot swings the sword, and
+// goes down when the screen says so. No test is in here.
 import { FRONT } from '../../src/one/m2/cliff';
 import { byKeys, type Now, type Plays, type Where } from './by-keys';
-import { plain } from './m12-hands';
+import { fights, plain } from './m12-hands';
 
 const DT = 1 / 60;
 interface City { visit: { quests: { done(id: string): boolean }; file: { mine: { live: Map<string, { at: Record<string, string> }> } } } }
@@ -21,9 +22,12 @@ function climbs(n: Now): void {
   go(0, 1);
 }
 export const hands2: Plays = {
-  begins() {},
+  begins(n) {
+    if (n.id !== 'thieves' && n.id !== 'king') return; const blows = fights(n, `m2 ${n.id}`); let ducked = -9;
+    n.think = () => { blows(); if (n.p.prompt?.press === 'dodge' && n.t - ducked > .8) { ducked = n.t; n.hand.tap('dodge'); } };
+  },
   acts(n) {
-    const { p, id, hand } = n; if (p.hands === 'none') return;
+    const { p, id, hand } = n; if (p.hands === 'none') return; if (n.think) { n.think(); return; }
     if (WALL.has(id)) { hand.now += DT; hand.move.x = hand.move.y = 0; climbs(n); return; }
     plain(n);
   },

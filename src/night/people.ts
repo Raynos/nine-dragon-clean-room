@@ -66,6 +66,9 @@ const NOTICED = 2.4, /** m before him, the way the lens looks */ AHEAD = [1.6, 3
 const dyed = (coat: number, trim: number, legs: number): NonNullable<Live['wears']> => { const c = (h: number): [number, number, number] => new Color(h).toArray() as [number, number, number]; return { coat: c(coat), trim: c(trim), legs: c(legs) }; };
 const SAND = dyed(0xb6a080, 0x7a5a3c, 0x3c3630), SEA = dyed(0x648a83, 0xb6a080, 0x2e3638), LIGHT: readonly (readonly [number, number, NonNullable<Live['wears']>])[] = [[3.2, -2.4, SAND], [6.75, -2.4, SEA], [12.5, -2.35, SAND], [2.5, 1.4, SEA], [7.55, 1.4, SAND]], LIGHT_WALKS: Readonly<Record<number, NonNullable<Live['wears']>>> = { 1: SEA, 8: SAND };
 
+/** a story has Mrs Fong for itself just now, on the same spot: then this one is not to be seen */
+export const AWAY = { fong: false };
+
 /** `at`: where the hall's zero lies, if not at 0. Who goes where is reckoned in the hall's own metres, and only what is drawn stands in the city's */
 export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promise<Extra & { readonly round: IceRound }> {
   const view = new CrowdView(game.scene, game.camera, { bodies: 16, roster: nightRoster(24).filter((o) => o.key !== HER), most: 40, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(64), layer: 1 });
@@ -100,7 +103,7 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
   return {
     /** for whoever plays it by keys or takes a picture of it */ round,
     tick: step, nearest: () => { const { pos } = game.hero; let d = Infinity; for (const p of all) d = Math.min(d, Math.hypot(p.pos.x - pos.x, p.pos.y - pos.y, p.pos.z - pos.z)); return d; },
-    draw(dt) { mirrored.value = 0; SHOPS.much.value = 0; SKY.much.value = 0.35; view.draw(dt, clock, game.camera.position, all, null); fong.draw(dt); },
+    draw(dt) { mirrored.value = 0; SHOPS.much.value = 0; SKY.much.value = 0.35; view.draw(dt, clock, game.camera.position, all, null); fong.draw(dt); fong.body.group.visible = !AWAY.fong; },
     sleeps(yes) { view.group.visible = fong.body.group.visible = !yes; if (yes) frees(); },
     stop() { frees(); game.scene.remove(view.group); fong.stop(); },
   };
