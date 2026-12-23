@@ -40,21 +40,22 @@ export function planks(s: Shape): void {
   for (const p of PLATES) if (p.row || (p.from > -117 && p.from < -93)) { const x = p.front - .12, y = floorOf(p.row); s.tube([[x, y + 1, p.from - .1], [x, y + .98, p.to + .1]], .04, wood(1.1), 6); slack(s, [x, y + .55, p.from - .1], [x, y + .55, p.to + .1], .06, .02); }
 }
 /** the stair from row to row: treads on two stringers, a rope for the hand, landings of planks */
-export function stair(s: Shape): void {
-  const { south, north, wide, rise, steps } = TURNS, h = wide / 2, run = (south - north) / steps;
-  FLIGHTS.forEach(({ x, y }, k) => {
+export interface Stair { flights: typeof FLIGHTS; landings: typeof LANDINGS; turns: { south: number; north: number; wide: number; rise: number; steps: number }; id: string }
+export function stair(s: Shape, { flights, landings, turns, id }: Stair = { flights: FLIGHTS, landings: LANDINGS, turns: TURNS, id: '' }): void {
+  const { south, north, wide, rise, steps } = turns, h = wide / 2, run = (south - north) / steps;
+  flights.forEach(({ x, y }, k) => {
     const up = k % 2 === 0, at = (i: number, off: number, lift: number): V3 => [x + off, y + rise * i / steps + lift, up ? south - run * i : north + run * i];
-    for (let i = 1; i <= steps; i++) { const [, py, pz] = at(i, 0, 0), back = pz + (up ? run : -run), c = luck('tread', k * 20 + i); s.box([x - h, py - .05, Math.min(pz, back) - .02], [x + h, py + .01, Math.max(pz, back) + .02], wood(.8 + c * .5), { bevel: .008 }); }
+    for (let i = 1; i <= steps; i++) { const [, py, pz] = at(i, 0, 0), back = pz + (up ? run : -run), c = luck(`${id}tread`, k * 20 + i); s.box([x - h, py - .05, Math.min(pz, back) - .02], [x + h, py + .01, Math.max(pz, back) + .02], wood(.8 + c * .5), { bevel: .008 }); }
     for (const e of [-1, 1]) s.tube([at(0, e * (h - .08), -.12), at(steps, e * (h - .08), -.12)], .07, OLD, 6, true);
     for (const i of [1, steps / 2, steps - 1]) { const [px, py, pz] = at(i, h - .04, 0); s.tube([[px, py - .1, pz], [px, py + 1.05, pz]], .035, wood(1), 6); lashing(s, [px, py + .92, pz], .05, 2); }
     slack(s, at(1, h - .04, .98), at(steps / 2, h - .04, .98), .06, .026); slack(s, at(steps / 2, h - .04, .98), at(steps - 1, h - .04, .98), .06, .026);
   });
-  LANDINGS.forEach(({ x, z, y, deep }, k) => {
+  landings.forEach(({ x, z, y, deep }, k) => {
     const n = 18, w = deep / n, e = k % 2 ? 1 : -1, out = x + deep / 2 - .1;
-    for (let i = 0; i < n; i++) { const c = luck('land', k * 30 + i); s.box([x - deep / 2 + i * w + .005, y - .05, z - .75], [x - deep / 2 + (i + 1) * w - .005, y + .025, z + .75 + (c - .5) * .06], { ...wood(.8 + c * .5), turn: true }); }
+    for (let i = 0; i < n; i++) { const c = luck(`${id}land`, k * 30 + i); s.box([x - deep / 2 + i * w + .005, y - .05, z - .75], [x - deep / 2 + (i + 1) * w - .005, y + .025, z + .75 + (c - .5) * .06], { ...wood(.8 + c * .5), turn: true }); }
     for (const q of [-.55, .55]) s.box([x - deep / 2, y - .3, z + q - .08], [x + deep / 2 + .1, y - .05, z + q + .08], OLD);
     // (the side away from the flights is open where a row of houses begins: every second landing)
-    poles(s, k % 2 ? [[out, y, z - .68], [out, y, z + .68]] : [[out, y, z + .68], [out, y, z - .68], [x - deep / 2 + 1.1, y, z + e * .68]], `land${k}`);
+    poles(s, k % 2 ? [[out, y, z - .68], [out, y, z + .68]] : [[out, y, z + .68], [out, y, z - .68], [x - deep / 2 + 1.1, y, z + e * .68]], `${id}land${k}`);
     s.tube([[out - .2, y - .25, z], [rockAt(y - 2, z) + .1, y - 2, z]], .08, OLD, 7);
   });
 }
@@ -84,14 +85,6 @@ export function ropeWork(s: Shape): void {
   const y = ROW + .03, x = -175.6, gold: Paint = { scan: 'plain', tint: [.62, .46, .22], wet: .02, grime: .3 }, r = .46;
   for (const z of [-121.9, -118.6]) { s.tube([[x, y, z], [x, y + 2.15, z]], .05, wood(1.1), 7); s.tube([[x - .3, y, z], [x, y + 1.1, z]], .03, OLD, 5); }
   s.tube([[x, y + 2.08, -122.2], [x, y + 2.08, -118.3]], .045, wood(1.2), 7, true);
-  for (let i = 0; i < 9; i++) { const z = -121.6 + i * .34, long = .95 + luck('hank', i) * .35; for (let k = 0; k < 9; k++) { const o = (k - 4) * .017 + (luck('yarn', i * 11 + k) - .5) * .02, d = luck('yarn', i * 11 + k + 200) * .07; s.tube([[x + .05, y + 2.1, z + o * .3], [x + .07 + d * .5, y + 1.8, z + o * .55], [x + .06 + d, y + 1.45, z + o * 1.5], [x + .07 + d, y + 2.1 - long * (.82 + luck('yarn', i * 11 + k + 400) * .3), z + o * 2]], .012, k % 3 ? gold : HEMP, 4, true); } lashing(s, [x + .08, y + 1.86, z], .075, 1); }
-  // the wheel, and the strands from it to a post at the first house
-  s.at([-173.78, y, -122.6], 180, () => {
-    for (const e of [-1, 1]) s.tube([[e * .3, 0, -.3], [e * .06, 1.15, 0], [e * .3, 0, .3]], .035, OLD, 6);
-    s.tube(Array.from({ length: 19 }, (_, i): V3 => [0, 1.05 + Math.sin(i / 9 * Math.PI) * r, Math.cos(i / 9 * Math.PI) * r]), .032, wood(1.1), 6); for (let i = 0; i < 6; i++) s.tube([[0, 1.05, 0], [0, 1.05 + Math.sin(i * 1.047) * r, Math.cos(i * 1.047) * r]], .017, OLD, 5);
-    s.tube([[0, 1.05, 0], [.3, 1.05, 0], [.3, 1.3, 0], [.45, 1.3, 0]], .016, IRON, 5);
-  });
-  s.tube([[-173.75, y, -117.75], [-173.75, y + 1.2, -117.75]], .055, wood(1.1), 7, true); for (const o of [-.1, 0, .1]) slack(s, [-173.78 + o, y + 1.05, -122.55], [-173.75, y + 1.05 + o * .3, -117.8], .08, .02, gold, 9);
-  // coils against the rock
-  for (const [cz, n, w] of [[-122.75, 6, .34], [-117.95, 4, .3], [-131.6, 7, .36]] as const) { const cx = rockAt(y + .3, cz) + .8; for (let k = 0; k < n; k++) s.tube(Array.from({ length: 15 }, (_, i): V3 => [cx + Math.cos(i / 7 * Math.PI) * (w - k % 2 * .04), y + .05 + k * .078, cz + Math.sin(i / 7 * Math.PI) * (w - k % 2 * .04)]), .042, HEMP, 6); }
+  // the strands from the wheel (things.ts) to a post at the first house
+  s.tube([[-173.75, y, -117.75], [-173.75, y + 1.2, -117.75]], .055, wood(1.1), 7, true); for (const o of [-.1, 0, .1]) slack(s, [-173.92 + o, y + 1.05, -122.3], [-173.75, y + 1.05 + o * .3, -117.8], .08, .02, gold, 9);
 }

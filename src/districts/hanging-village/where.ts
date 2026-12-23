@@ -5,7 +5,7 @@ export type V2 = readonly [number, number];
 export const GOLD = 325.6, ROW = 333.45, RISE = 6.25;
 /** A house: the middle of its floor, how wide along the cliff, which way it looks (degrees, 90 is east), which row, and `foot`: how far below its floor its legs stand on the rock.
  *  All are 5.5 m deep. The front wall stands 1.21 m before the middle, the floor goes on to 2.75 m: that strip is the way along the row */
-export interface House { id: string; x: number; z: number; wide: number; turn: number; row: number; foot: number; /** two storeys */ tall?: true }
+export interface House { id: string; x: number; z: number; wide: number; turn: number; row: number; foot: number; /** two storeys */ tall?: true; /** the top of its floor, if it is in none of the three rows */ y?: number; /** how far its floor goes out before its middle, if not 2.75 m */ edge?: number }
 export const HOUSES: readonly House[] = [
   { id: 'v63', x: -176.07, z: -115.13, wide: 4.6, turn: 89.55, row: 0, foot: 5.4 }, { id: 'v59', x: -176.39, z: -109.36, wide: 6.2, turn: 89.25, row: 0, foot: 5.4 },
   { id: 'v64', x: -176.86, z: -103.83, wide: 4.6, turn: 88.95, row: 0, foot: 5.4 }, { id: 'v32', x: -177.6, z: -97.52, wide: 6.2, turn: 88.54, row: 0, foot: 5.4 },
@@ -15,6 +15,7 @@ export const HOUSES: readonly House[] = [
   { id: 'v33', x: -177.61, z: -103.83, wide: 5.4, turn: 88.95, row: 2, foot: 1.55, tall: true }, { id: 'v15', x: -179.14, z: -93.75, wide: 5.4, turn: 88.24, row: 2, foot: 1.55 },
 ];
 /** the floor of a row */ export const floorOf = (row: number): number => ROW + RISE * row;
+/** the floor of a house */ export const topOf = (h: House): number => h.y ?? floorOf(h.row);
 /** the plate of planks from house to house: from z, to z, the front edge, how deep, which row */
 export const PLATES: readonly { from: number; to: number; front: number; deep: number; row: number }[] = [
   { from: -133.1, to: -124.5, front: -173.3, deep: 4.2, row: 0 }, { from: -124.5, to: -117.3, front: -173.35, deep: 4.25, row: 0 }, { from: -113.5, to: -111.7, front: -173.5, deep: 4.3, row: 0 }, { from: -107.1, to: -105.3, front: -174.05, deep: 4.2, row: 0 },

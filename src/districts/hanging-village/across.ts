@@ -5,6 +5,7 @@ import { leafPot } from '../../look/green/plants';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import { luck, slack } from './houses';
+import { tops } from './tops';
 
 type V2 = readonly [number, number];
 /** the ground of the yards */
@@ -15,39 +16,40 @@ const west = (x0: number, z0: number, x1: number, z1: number, top: number): Wall
 export const WALLS: readonly Wall[] = [
   west(-163.86, -188.08, -163.63, -178.78, 352.7), west(-163.9, -178.7, -163.79, -171.69, 352.7), west(-164.64, -170.77, -164.64, -157.97, 349.3), west(-164, -157.77, -164, -144.97, 342.5),
   west(-164.56, -144.77, -164.56, -131.97, 349.3), west(-165.63, -131.81, -165.64, -119.01, 345.9), west(-164.75, -117.62, -164.82, -109.82, 349.3), west(-166.7, -108.74, -166.96, -95.94, 352.7),
-  west(-167.36, -95.9, -167.61, -89.01, 352.7), west(-170.2, -88.9, -170.88, -81.58, 349.3),
+  west(-167.36, -95.9, -167.61, -89.01, 352.7), west(-170.2, -90.85, -170.88, -81.58, 349.3),
   // the sides that look over a lower neighbour's roof
   { left: [-164.6, -157.75], right: [-153.6, -157.75], from: 342.6, top: 349.3 }, { left: [-154, -144.99], right: [-164.5, -144.99], from: 342.6, top: 349.3 },
 ];
 /** which house each wall is: light plaster, pink, teal and white, no two alike side by side */
 const SEEDS = [1714, 1620, 1753, 1642, 1766, 1659, 1702, 1780, 1626, 1615, 1628, 1764] as const;
 /** The sides of the houses that stand out farther than their neighbour: too narrow for a front. From x to x, at z, and to which side they look (1 is south) */
-interface Flank { x0: number; x1: number; z: number; top: number; looks: 1 | -1 }
+interface Flank { x0: number; x1: number; z: number; top: number; looks: 1 | -1; /** where it begins, if not on the ground: over a lower neighbour's roof */ from?: number }
 export const FLANKS: readonly Flank[] = [{ x0: -167.1, x1: -164.4, z: -108.78, top: 352.7, looks: -1 }, { x0: -165.9, x1: -164.2, z: -131.85, top: 345.9, looks: -1 }, { x0: -165.9, x1: -164.4, z: -118.97, top: 345.9, looks: 1 },
-  { x0: -170.45, x1: -167.2, z: -90.9, top: 349.3, looks: -1 }, { x0: -164.9, x1: -163.7, z: -170.81, top: 349.3, looks: -1 }, { x0: -175.35, x1: -170.4, z: -85.2, top: 349.3, looks: -1 }];
+  { x0: -170.45, x1: -166.7, z: -91, top: 349.3, looks: -1 }, { x0: -164.9, x1: -163.7, z: -170.81, top: 349.3, looks: -1 }, { x0: -175.35, x1: -170.4, z: -85.2, top: 349.3, looks: -1 },
+  // sides over a lower neighbour's roof
+  { x0: -163.9, x1: -153.4, z: -171.7, top: 352.7, looks: 1, from: 349.3 }, { x0: -164.6, x1: -153.9, z: -131.97, top: 349.3, looks: 1, from: 345.9 }, { x0: -164.8, x1: -155.2, z: -117.62, top: 349.3, looks: -1, from: 345.9 },
+  { x0: -167, x1: -156.3, z: -108.74, top: 352.7, looks: -1, from: 349.3 }, { x0: -167.6, x1: -157.7, z: -88.72, top: 352.7, looks: 1, from: 349.3 }];
+/** the narrow ways between two houses, boarded up: x, from z, to z, the top */
+const GAPS = [[-164, -119.05, -117.5, 345.2], [-164.3, -109.85, -108.65, 348.6], [-164, -171.75, -170.75, 348.6]] as const;
 const LAMPS: readonly V3[] = [[-164.8, 330.6, -139], [-165.9, 336.4, -125.2], [-165.1, 330.2, -114], [-167.1, 337, -103.4], [-167.7, 331.2, -93.4], [-164.3, 334, -151.6]];
 const PLASTER: readonly Paint[] = [{ scan: 'plaster-pink', tint: [1, .95, .9], wet: .7, grime: .7 }, { scan: 'plaster-mossy', tint: [1.2, 1.2, 1.1], wet: .7, grime: .7 }, { scan: 'plaster-teal', tint: [1, 1.05, 1], wet: .7, grime: .7 }], RUSTY: Paint = { scan: 'metal-flaking', tint: [.55, .5, .48], wet: .5, grime: .5 };
-function flank(s: Shape, { x0, x1, z, top, looks }: Flank, i: number): void {
-  const w = x1 - x0; s.at([(x0 + x1) / 2, YARD, z + looks * .02], looks > 0 ? 0 : 180, () => {
-    s.box([-w / 2, 0, -.15], [w / 2, top - YARD + .3, .06], PLASTER[i % 3]!, { skip: 'y' }); s.tube([[w / 2 - .25, .1, .14], [w / 2 - .25, top - YARD, .14]], .06, RUSTY, 6);
-    for (let y = 1.2; y < top - YARD - 2; y += 2.95) { s.box([-w / 2, y + 1.62, .06], [w / 2, y + 1.74, .14], PLASTER[(i + 1) % 3]!, { skip: 'z' }); if (w < 1.6 || luck('flank', i * 20 + y) < .25) continue;
+function flank(s: Shape, { x0, x1, z, top, looks, from = YARD }: Flank, i: number): void {
+  const w = x1 - x0; s.at([(x0 + x1) / 2, from, z + looks * .02], looks > 0 ? 0 : 180, () => {
+    s.box([-w / 2, 0, -.15], [w / 2, top - from + .3, .06], PLASTER[i % 3]!, { skip: 'y' }); s.tube([[w / 2 - .25, .1, .14], [w / 2 - .25, top - from, .14]], .06, RUSTY, 6);
+    for (let y = 1.2; y < top - from - 2; y += 2.95) { s.box([-w / 2, y + 1.62, .06], [w / 2, y + 1.74, .14], PLASTER[(i + 1) % 3]!, { skip: 'z' }); if (w < 1.6 || luck('flank', i * 20 + y) < .25) continue;
       const at = -Math.min(.45, w / 2 - .3); s.pane({ at: [at - .3, y, .075], wide: .85, tall: 1, room: Math.floor(luck('flank', i * 20 + y + 1) * 8), lit: luck('flank', i * 20 + y + 2) < .55 ? 1 : 0, colour: [1, .74, .46] }); for (const [a, c, e, f] of [[-.36, -.06, .61, 0], [-.36, 1, .61, 1.06], [-.36, 0, -.3, 1], [.55, 0, .61, 1], [.1, 0, .15, 1]] as const) s.box([at + a, y + c, .06], [at + e, y + f, .13], DARK, { skip: 'z' }); }
   });
 }
-/** the roofs he looks down on from the upper rows: x and z of their middle, and how high */
-const ROOFS: readonly V3[] = [[-159, 349.3, -164.4], [-158.8, 342.5, -151.4], [-159.2, 349.3, -138.4], [-160, 345.9, -125.4], [-160, 349.3, -113.7]];
 const TIN = (k: number): Paint => ({ scan: 'roof-tin', tint: ([[.92, .5, .38], [.7, .82, .82], [1.05, .98, .9]] as const)[k % 3]!, wet: .6, grime: .7 });
 export function across(b: Block): void {
   b.distant = true;
   WALLS.forEach((w, i) => facade(b, { ...w, seed: SEEDS[i]!, reach: .9 })); FLANKS.forEach((f, i) => flank(b.walls, f, i));
+  for (const [i, [x, z0, z1, top]] of GAPS.entries()) b.walls.at([x, YARD, (z0 + z1) / 2], -90, () => { const w = (z1 - z0) / 2, s = b.walls; s.box([-w, 0, -.12], [w, top - YARD, 0], { scan: 'metal-sheet', tint: i % 2 ? [.5, .42, .36] : [.42, .5, .48], wet: .6, grime: .9 }, { skip: 'yxX' }); for (let y = 2.9; y < top - YARD; y += 2.95) s.box([-w, y, 0], [w, y + .14, .08], { scan: 'wood-dark', tint: [1, .82, .68], wet: .3, grime: .5 }, { skip: 'z' }); s.tube([[w - .25, .1, .14], [w - .25, top - YARD, .14]], .05, RUSTY, 6); });
+  // (a long front is two houses to the kit, and the second ends up to 1.4 m lower: plaster behind each, or the city's plain wall looks over it and past its ends)
+  for (const [i, { left: [x0, z0], right: [x1, z1], from, top }] of WALLS.entries()) { const wide = Math.hypot(x1 - x0, z1 - z0); b.walls.at([x0, from, z0], Math.atan2(z0 - z1, x1 - x0) * 180 / Math.PI, () => b.walls.box([0, 0, -.2], [wide, top - from + .04, -.05], PLASTER[(i + 1) % 3]!, { skip: 'zy' })); }
   // lamps on irons out from the walls, one floor up and three, or the far side is one dark mass at night
   for (const [i, [x, y, z]] of LAMPS.entries()) b.walls.at([x, y, z], -90, () => { const s = b.walls; s.tube([[0, .3, 0], [0, .42, .5], [0, .3, .95]], .03, DARK, 5); s.box([-.1, 0, .85], [.1, .24, 1.05], { scan: 'plain', tint: [1, .7, .4], glow: .3 }, { bevel: .05 }); s.lamp({ at: [0, .1, 1.35], colour: i % 3 ? [1, .68, .38] : [1, .8, .58], power: 60, reach: 11, kind: 'lamp' }); });
-  ROOFS.forEach(([x, y, z], i) => {
-    b.draw('cistern', [x - 3 + i % 2, y, z + (i % 2 ? 2.8 : -2.6)], i * 40, { seed: 620 + i }); b.draw('aerial', [x - 3.6, y, z + (i % 3 - 1) * 3.4], i * 70, { seed: 650 + i }); b.draw('line', [x - 4, y + 2, z - 3.4], -90, { seed: 670 + i, to: [6.4, .1, .4] });
-    // a room on the roof, of sheets, with a light in it
-    const a = z + (i % 2 ? -3.4 : 2.6), s = b.walls; s.box([x - 3.4, y, a - 1.7], [x + .4, y + 2.3, a + 1.7], { scan: 'metal-sheet', tint: [.72, .84, .8], wet: .5, grime: .8 }, { skip: 'y' }); s.box([x - 3.9, y + 2.3, a - 2], [x + .7, y + 2.38, a + 2], TIN(i));
-    s.at([x - 3.42, y, a], -90, () => s.pane({ at: [-.6, .95, 0], wide: 1.2, tall: .95, room: i % 8, lit: i % 3 ? 1 : 0, colour: [1, .74, .44] }));
-  });
+  tops(b);
   b.distant = false;
 }
 
@@ -64,7 +66,8 @@ export function yards(b: Block, s: Shape): void {
   // trodden ground from the rock to the walls, and one row of slabs down the middle, from the path's foot to the last shed
   const flat = (x0: number, x1: number, z0: number, z1: number, h: number, by: Paint): void => s.quad([x0, h, z1], [x1, h, z1], [x1, h, z0], [x0, h, z0], by, { uv: [[x0, -z1], [x1, -z1], [x1, -z0], [x0, -z0]] });
   for (let z = -170; z < -86; z += 6) flat(-178.5, z > -100 ? -167 : -163.4, z, Math.min(-84, z + 6), y, GROUND);
-  for (let z = -86; z < -62; z += 6) flat(-186.5, -174.6, z, z + 6, y - .005, GROUND);
+  // (the far end lies 1 cm higher in the city: 4 cm up, and over the whole of its slab)
+  for (let z = -86; z < -62; z += 6) flat(-186.5, z < -78 ? -174.6 : -166.6, z, z + 6, y + .04, GROUND);
   for (let z = -160.5; z < -118; z += 1.05) s.box([-171.9 + luck('slab', z * 10) * .12, y, z], [-171 + luck('slab', z * 10 + 1) * .12, y + .04, z + .98], SLAB, { skip: 'y' });
   SHEDS.forEach((d, i) => shed(b, s, d, i));
   for (const [i, [x, z]] of BEDS.entries()) for (const k of [-1.5, 0, 1.5]) {
