@@ -58,7 +58,7 @@ export function ground(): Solid[] {
 /** what gives light of its own there: how bright, how much of it a breath takes, and which sign it is (the district's own numbers, look.ts) */
 const LIT = { 'wards-air': [[0.5, 1, 0.82], 0.85, 0.7], 'wards-cold': [L.cold, 2.3, 0.3], 'wards-tooth': [L.tooth, 2.6, 0.16], 'wards-eye': [L.eye, 2.8, 0.16], 'wards-foot': [L.foot, 2.2, 0.16] } as const;
 type Lit = keyof typeof LIT; const off = new Set<Lit>();
-/** 'cold': the tubes in every room and over every door, and the lungs on the pier with them */
+/** 'cold': the tubes in every room and over every door, and the small sign with one eye on the pier at bay 4 with them */
 export const sign = (name: 'cold' | 'tooth' | 'eye' | 'foot', on: boolean): void => { for (const n of name === 'cold' ? ['wards-cold', 'wards-air'] as const : [`wards-${name}`] as const) if (on) off.delete(n); else off.add(n); };
 /** (the district's shapes at their source: what its worker hands to the city is cut already, and no other place can draw on it) */
 export const ring: BuildPlace = async (): Promise<PlaceParts> => {
