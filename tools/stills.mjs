@@ -142,11 +142,20 @@ async function browser(n = 0) {
 export const whose = (w) => { const path = w.steps.find(([what]) => what === 'shot')?.[1] ?? ''; return /scratchpad\/([^/]+)\//.exec(path)?.[1] ?? dirname(path); };
 /** does it go before all others? Its folder or a piece of its page's address stands in `first.json` beside the wishes: only on the lead's word */
 export const ahead = (w, names) => (names ?? []).some((name) => whose(w) === name || w.page.includes(name));
-/** whoever has waited longest comes first; at every second opening of the first browser those the lead named stand before them */
-export const queue = (wishes, names, turn) => [...wishes].sort((a, b) => (turn ? ahead(b, names) - ahead(a, names) : 0) || a.at - b.at);
-/** May this wish go on in the page the last one left open? Opening is 15 s of a wish's 25. Only for the same helper, address and window, only on the city's page, and only
- *  if it says itself where he stands (put) before its first picture: a mission's page has played on, and another helper's changes are not to be seen in it. `alone=1` forbids it. */
-export const follows = (last, w) => { const first = w.steps.findIndex(([what]) => what === 'shot'); return !w.alone && last.ok && last.who === whose(w) && last.view === w.view && last.url === addressOf(w.page) && /[?&]city\b/.test(last.url) && !/[?&]m=/.test(last.url)
+/** Whoever has waited longest comes first, but nobody with more than two at a time: a caller's third and later wishes stand behind everybody's first two (the lead, 22 December 23:50).
+ *  At every second opening of the first browser those the lead named stand before all */
+export const queue = (wishes, names, turn) => { const old = [...wishes].sort((a, b) => a.at - b.at), his = new Map(), late = new Map(old.map((w) => { const n = his.get(whose(w)) ?? 0; his.set(whose(w), n + 1); return [w, n >= 2 ? 1 : 0]; }));
+  return old.sort((a, b) => (turn ? ahead(b, names) - ahead(a, names) : 0) || late.get(a) - late.get(b) || a.at - b.at); };
+/** the address with its words in one order, and one name for this Mac: two may write the same page differently */
+export const same = (url) => { const u = new URL(url); u.searchParams.sort(); if (u.hostname === 'localhost') u.hostname = '127.0.0.1'; return String(u); };
+/** Does a wish leave the page as it was, but for where he stands and where the lens looks? Only what is known to change nothing else counts; a key, any other call or an assignment does not */
+const HARMLESS = new Set(['put', 'round', 'setTimeout', 'Promise', 'stringify', 'toFixed', 'map', 'filter', 'slice', 'join', 'abs', 'hypot', 'PI', 'Number', 'String', 'values', 'keys', 'entries', 'then', 'now', 'getObjectByName', 'querySelector', 'y', 'r', 'ok', 'done', 'yes']);
+export const clean = (steps) => steps.every(([what, how]) => what !== 'press' && (what !== 'js' || ((code) => [...code.matchAll(/([\w$]+)\s*\(/g)].every(([, name]) => HARMLESS.has(name) || ['async', 'await', 'if', 'for', 'return'].includes(name))
+  && !/(\+\+|--|\b(delete|eval|function)\b)/.test(code) && !/[^=!<>]=(?![=>])/.test(code.replace(/\b(const|let|var)\s+[\w$]+\s*=/g, ' ').replace(/\bcam\.(yaw|pitch)\s*=(?!=)/g, ' ')))(how.replace(/'[^']*'|"[^"]*"/g, "''"))));
+/** May this wish go on in the page the last one left open? Opening is 15 s of a wish's 25. Only for the same address and window, only on the city's page, and only
+ *  if it says itself where he stands (put) before its first picture: a mission's page has played on, and another helper's changes are not to be seen in it: another helper's wish goes on
+ *  only after wishes that changed nothing (clean), and only if it was asked before the page was opened, so that the page holds what he had written by then. `alone=1` forbids it. */
+export const follows = (last, w) => { const first = w.steps.findIndex(([what]) => what === 'shot'); return !w.alone && last.ok && (last.who === whose(w) || (!!last.clean && w.at <= last.opened)) && last.view === w.view && same(last.url) === same(addressOf(w.page)) && /[?&]city\b/.test(last.url) && !/[?&]m=/.test(last.url)
   && w.steps.slice(0, first).some(([what, how]) => what === 'js' && /\bput\(/.test(how)); };
 /** how many wishes must wait before browser n helps: the second from four; the third from eight and the fourth from fifteen, both only while the Mac has memory to spare (the line lets a page run in from 50 % and its 3 GB). A
  *  page of the city holds 5 GB: so both begin while the others hold under 12, and what is `up` goes on until all hold 16; at 20 the line would stop the run. The third begins at 60 % free and goes on to 56 (the lead,
@@ -159,14 +168,14 @@ const free = () => Number(spawnSync('/usr/sbin/sysctl', ['-n', 'kern.memorystatu
 /** GB this run and its browser hold, as the line measured them in the last seconds (tools/ship/room.py); 0 when it did not */
 const holds = () => { const is = read(join(temp, 'nine-dragon-room/holds.txt')); return is && Date.now() / 1000 - is[0] < 30 ? is[1][process.env.STILLS_SEAT ?? String(process.pid)]?.[0] ?? 0 : 0; };
 
-/** Is it time for a new browser? Over 5 GB, all browsers together, or after fifteen pictures (the lead, 22 December 23:35: the stills held 8 to 12, the room of two page runs, while twelve walks waited).
- *  Only while no page run waits may each of several hold as much: that is what several need */
-export const heavy = (held, open, waits = true) => held > 5 * (waits ? 1 : Math.max(1, open));
-/** Does a page run or a heavy run wait in the line? Then one browser serves all, and the others are closed after their picture. Looked up every three seconds in the line's folder (tools/ship/room.py) */
-const LINE = process.env.STILLS_LINE ?? join(temp, 'nine-dragon-room'); let looked = [0, false];
-export const wanted = (at = LINE, now = Date.now()) => {
+/** Is it time for a new browser? Over 5 GB for each that is open (the line measures them only together), or after fifteen pictures (the lead, 22 December 23:35) */
+export const heavy = (held, open) => held > 5 * Math.max(1, open);
+/** How many browsers may there be? One while a heavy run the lead put first waits for memory (its waiter writes wants.txt every few seconds), two while a page run waits (the lead, 23:50), else four.
+ *  Looked up every three seconds in the line's folder (tools/ship/room.py) */
+const LINE = process.env.STILLS_LINE ?? join(temp, 'nine-dragon-room'); let looked = [0, 4];
+export const most = (at = LINE, now = Date.now()) => {
   if (at === LINE && now - looked[0] < 3000) return looked[1];
-  let is = false; try { is = readdirSync(at).some((name) => { if (!/^\d+\.json$/.test(name)) return false; const o = read(join(at, name)); return o?.state === 'waits' && ['pages', 'strength'].includes(o.was ?? o.kind) && !o.what.startsWith('stills for everybody'); }); } catch { /* no line */ }
+  let is = 4; try { if (now / 1000 - (read(join(at, 'wants.txt'))?.[0] ?? 0) < 20) is = 1; else if (readdirSync(at).some((name) => { if (!/^\d+\.json$/.test(name)) return false; const o = read(join(at, name)); return o?.state === 'waits' && (o.was ?? o.kind) === 'pages' && !o.what.startsWith('stills for everybody'); })) is = 2; } catch { /* no line */ }
   if (at === LINE) looked = [now, is]; return is;
 };
 
@@ -174,7 +183,7 @@ export const wanted = (at = LINE, now = Date.now()) => {
 async function take() {
   const other = read(taker); if (other?.in && other.pid !== process.pid && alive(other.pid)) return;   // (two at once would share one browser)
   write(taker, { pid: process.pid, in: true });
-  let last = Date.now(), renewed = 0; const busy = new Set(), going = new Set(), open = new Set(), full = () => Date.now() - renewed > 12_000 /* (the line measures every eight) */ && heavy(holds(), open.size + others().length, wanted()); let newest = 0;   /* (when a browser was last begun: its memory shows only after a while) */ const ends = Date.now() + 3 * 3600_000, own = statSync(import.meta.filename).mtimeMs, changed = () => { try { return statSync(import.meta.filename).mtimeMs !== own; } catch { return false; } }; for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
+  let last = Date.now(), renewed = 0; const busy = new Set(), going = new Set(), open = new Set(), full = () => Date.now() - renewed > 12_000 /* (the line measures every eight) */ && heavy(holds(), open.size + others().length); let newest = 0;   /* (when a browser was last begun: its memory shows only after a while) */ const ends = Date.now() + 3 * 3600_000, own = statSync(import.meta.filename).mtimeMs, changed = () => { try { return statSync(import.meta.filename).mtimeMs !== own; } catch { return false; } }; for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
   // (a changed tool begins at once in the same place of the line, beside this run, and gets each browser when that is through with its wish: once all waited for one that slept)
   let next = null; const renew = () => { if (next || !changed() || Date.now() > ends) return; next = new Promise((yes) => { write(taker, { pid: process.pid }); const run = spawn(process.execPath, [import.meta.filename, '--take'], { stdio: 'inherit', env: { ...process.env, STILLS_SEAT: process.env.STILLS_SEAT ?? String(process.pid) } }); process.on('exit', () => run.kill()); run.on('exit', yes); }); };
   const look = setInterval(renew, 1000);
@@ -184,9 +193,9 @@ async function take() {
       if (Date.now() > ends || changed()) break;
       if (readdirSync(temp).some((name) => /^nine-dragon-held-\d+\.json$/.test(name))) { last = Date.now(); await pause(1); continue; }   // (a quiet window is open: tools/quiet-window.mjs)
       const theirs = new Set(others().flatMap((l) => l.wishes)), some = queue(waiting().filter((w) => !busy.has(w.id) && !theirs.has(w.id)), read(join(folder, 'first.json')), !n && turn % 2);
-      if (n && opened && wanted()) { opened = 0; bare = true; kept = null; await ab('close').catch(() => ''); continue; }
-      const next = kept && kept.times < 4 && opened < 15 && !full() ? some.find((w) => follows(kept, w)) : null; if (kept && !next) { kept = null; await ab('fresh'); continue; }
-      if (!next && (!some.length || (n && wanted()) || !helps(n - others().filter((l) => l.n < n).length /* (one that the run before still has does not count) */, some.length, n > 1 ? free() : 100, n > 1 ? holds() : 0, opened > 0) || (n > 1 && !opened && Date.now() - newest < 15_000))) {
+      if (opened && n >= most()) { opened = 0; bare = true; kept = null; await ab('close').catch(() => ''); continue; }
+      const next = kept && kept.times < 8 && opened < 15 && !full() ? some.find((w) => follows(kept, w)) : null; if (kept && !next) { kept = null; await ab('fresh'); continue; }
+      if (!next && (!some.length || n >= most() || !helps(n - others().filter((l) => l.n < n).length /* (one that the run before still has does not count) */, some.length, n > 1 ? free() : 100, n > 1 ? holds() : 0, opened > 0) || (n > 1 && !opened && Date.now() - newest < 15_000))) {
         // (nobody asks: the page goes, so that it draws nothing, and after every fifteen the browser too, which gives its memory back)
         if (!bare && Date.now() - last > 3000) { bare = true; if (opened >= 15 || n > 1) { opened = 0; await ab('close').catch(() => ''); } }
         await pause(.4); continue;
@@ -199,7 +208,7 @@ async function take() {
         const [w, h] = round.view.split('x'); await ab('set', 'viewport', w, h); await ab('errors', '--clear').catch(() => ''); if (!next) { await answered(round.url, 30); await ab('open', round.url); }
         const mission = /\/one\/?\?/.test(round.url), from = Date.now();
         if (mission) { const is = await uncovered(ab, 60); if (is === 'no game' || is === 'covered') throw new Late(`the page had not uncovered itself after 60 s: ${await ab('eval', 'document.getElementById("wait")?.textContent||""').catch(() => '')}`); }
-        shown = Date.now(); all(next ? `in the page your last wish left open (alone=1 opens it anew): ${round.url}` : `open after ${((Date.now() - from) / 1000).toFixed(0)} s: ${round.url}`);
+        shown = Date.now(); all(next ? `in a page that is open already, ${kept.who === whose(round.wishes[0]) ? 'yours' : `${kept.who}'s, who only stood and looked there`} (alone=1 opens it anew): ${round.url}` : `open after ${((Date.now() - from) / 1000).toFixed(0)} s: ${round.url}`);
         // (a page that loaded itself anew stands at its start again: pictures of the wrong place were once called good. The hour it was opened tells)
         const born = await ab('eval', 'performance.timeOrigin'), meant = round.steps.some((s) => s.what === 'js' && /reload|location/.test(s.how)), same = async () => { if (!meant && await ab('eval', 'performance.timeOrigin') !== born) throw new Error('the page loaded itself anew between two steps, so what you set up in it is gone: no picture of that. Ask again; if it happens every time, look why the page does it'); };
         for (const s of round.steps) {
@@ -225,8 +234,8 @@ async function take() {
       const faults = late ? '' : await ab('errors').catch(() => ''); if (faults) all(`faults of the page:\n${faults.slice(0, 1500)}`);
       for (const w of round.wishes) { rmSync(join(folder, `wish-${w.id}.json`), { force: true }); write(join(folder, `done-${w.id}.json`), { ok, said: said[w.id], shared: round.wishes.length }); busy.delete(w.id); }
       at([]); last = Date.now(); going.delete(n);
-      try { appendFileSync(join(folder, 'costs.txt'), `${JSON.stringify({ at: new Date().toTimeString().slice(0, 8), n, who: whose(round.wishes[0]), url: round.url.slice(0, 120), view: round.view, open: ((shown || last) - began) / 1000, steps: shown ? (last - shown) / 1000 : 0, asked: round.steps.reduce((t, x) => t + (x.what === 'go' || x.what === 'wait' ? x.how : 0), 0), kept: !!next, shots: round.steps.filter((x) => x.what === 'shot').length, ok, waited: (began - round.wishes[0].at) / 1000, wait: some.length })}\n`); } catch { /* only a note */ }
-      kept = { url: round.url, view: round.view, who: whose(round.wishes[0]), ok: ok && !faults && round.wishes.length === 1, times: next ? kept.times + 1 : 1 };
+      try { appendFileSync(join(folder, 'costs.txt'), `${JSON.stringify({ at: new Date().toTimeString().slice(0, 8), n, who: whose(round.wishes[0]), url: round.url.slice(0, 120), view: round.view, open: ((shown || last) - began) / 1000, steps: shown ? (last - shown) / 1000 : 0, asked: round.steps.reduce((t, x) => t + (x.what === 'go' || x.what === 'wait' ? x.how : 0), 0), kept: !!next, other: !!next && kept.who !== whose(round.wishes[0]), shots: round.steps.filter((x) => x.what === 'shot').length, ok, waited: (began - round.wishes[0].at) / 1000, wait: some.length })}\n`); } catch { /* only a note */ }
+      kept = { url: round.url, view: round.view, who: whose(round.wishes[0]), ok: ok && !faults && (round.wishes.length === 1 || round.plain), times: next ? kept.times + 1 : 1, opened: next ? kept.opened : began, clean: (!next || kept.clean) && round.wishes.every((w) => clean(w.steps)) };
     }
   } finally { await ab('close').catch(() => ''); rmSync(laneOf(n), { force: true }); } };
   try { await Promise.all([0, 1, 2, 3].map(lane)); renew(); } finally { clearInterval(look); if (!next && read(taker)?.pid === process.pid) rmSync(taker, { force: true }); }

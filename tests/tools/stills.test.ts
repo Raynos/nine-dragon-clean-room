@@ -6,15 +6,28 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, ahead, answered, follows, heavy, helps, home, portOf, queue, rounds, wanted, whose, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, ahead, answered, clean, follows, heavy, helps, home, most, portOf, queue, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
-test('begins a browser anew over 5 GB, and goes on with one while anybody waits for its memory', () => {
-  expect([heavy(4.9, 1), heavy(5.1, 1), heavy(9.9, 2), heavy(9.9, 2, false), heavy(10.1, 2, false), heavy(5.1, 0, false)]).toEqual([false, true, true, false, true, true]);
-  const at = mkdtempSync(join(tmpdir(), 'stills-line-')), says = (pid: number, o: object) => writeFileSync(join(at, `${pid}.json`), JSON.stringify(o)); expect(wanted(at)).toBe(false);
-  says(1, { state: 'in', kind: 'pages', what: 'a walk' }); says(2, { state: 'waits', kind: 'types', what: 'types' }); says(3, { state: 'waits', kind: 'whole', was: 'pages', what: 'stills for everybody, kept open' }); expect(wanted(at)).toBe(false);
-  says(4, { state: 'waits', kind: 'whole', was: 'pages', what: 'the walk' }); expect(wanted(at)).toBe(true);
+test('begins a browser anew over 5 GB each, and keeps to two while a page run waits, to one while a heavy one of the lead\'s does', () => {
+  expect([heavy(4.9, 1), heavy(5.1, 1), heavy(9.9, 2), heavy(10.1, 2), heavy(5.1, 0)]).toEqual([false, true, false, true, true]);
+  const at = mkdtempSync(join(tmpdir(), 'stills-line-')), says = (pid: number, o: object) => writeFileSync(join(at, `${pid}.json`), JSON.stringify(o)); expect(most(at)).toBe(4);
+  says(1, { state: 'in', kind: 'pages', what: 'a walk' }); says(2, { state: 'waits', kind: 'types', what: 'types' }); says(3, { state: 'waits', kind: 'whole', was: 'pages', what: 'stills for everybody, kept open' }); expect(most(at)).toBe(4);
+  says(4, { state: 'waits', kind: 'whole', was: 'pages', what: 'the walk' }); expect(most(at)).toBe(2); writeFileSync(join(at, 'wants.txt'), '[1000, 7]'); expect([most(at, 1_010_000), most(at, 1_030_000)]).toEqual([1, 2]);
+});
+
+test('puts a caller\'s third wish behind everybody\'s first two', () => {
+  const by = (who: string, at: number) => ({ ...wish(`${who}${at}`, 'page=/x', `shot=/scratchpad/${who}/${at}.png`), at });
+  expect(queue([by('a', 1), by('a', 2), by('a', 3), by('b', 4), by('a', 5), by('c', 6)], null, false).map((w: { id: string }) => w.id)).toEqual(['a1', 'a2', 'b4', 'c6', 'a3', 'a5']);
+});
+
+test('lets another helper go on in an open page only if nothing was changed in it, and if he asked before it was opened', () => {
+  const city = 'page=http://127.0.0.1:47390/one/?city=city&fence=0', put = 'js=one.game.put({at:{x:1,y:2,z:3},facing:1})', w = { ...wish('w', 'page=http://localhost:47390/one/?fence=0&city=city', put, 'shot=/scratchpad/b/1.png'), at: 5 };
+  const last = { ok: true, who: 'a', view: '1280x720', url: addressOf(city.slice(5)), clean: true, opened: 6 };
+  expect([follows(last, w), follows({ ...last, clean: false }, w), follows({ ...last, opened: 4 }, w), follows({ ...last, clean: false, opened: 4, who: 'b' }, w), follows(last, { ...w, alone: true })]).toEqual([true, false, false, true, false]);
+  expect(['one.game.put({at:{x:1,y:2,z:3},facing:1});one.game.cam.yaw=2;one.game.cam.pitch=-.1;1', 'new Promise(r=>setTimeout(r,500))', '(async()=>{const m=one.game.marks[\'a/b\'];await __city.dress.round(m.at);one.game.put(m);return JSON.stringify(m)})()'].map((how) => clean([['js', how]]))).toEqual([true, true, true]);
+  expect(['one.game.light.sun.visible=false', 'one.game.fight.hit(3)', 'window.x??=1', 'one.game.n++', 'document.body.remove()', 'const a=1,b=one.x.y=2'].map((how) => clean([['js', how]]))).toEqual([false, false, false, false, false, false]); expect(clean([['press', 'KeyE']])).toBe(false);
 });
 
 test('puts the moments of all who want the same page into one order, and opens it once', () => {
