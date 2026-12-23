@@ -1,6 +1,6 @@
 // The white room (missions/m11-m15.md, M14, part 3), where Doctor Lin works: tiles, one great lamp, a table with a man asleep on it, and the machine that
 // breathes for him. A place of the mission's own: nothing this wide fits into the clinics' tower, so it lies behind a door of the White Wards (D15).
-// The machine hangs from the ceiling over his head, higher than anybody's shoulder: its bellows are what one reads her steps by, with or without sound.
+// The machine hangs from the ceiling at his head, its bellows at the height of one's eyes: they are what one reads her steps by, with or without sound.
 //
 // Metres, y up. He comes in from +z.
 import * as THREE from 'three/webgpu';
@@ -18,7 +18,8 @@ import type { Table } from './lin';
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, z: number, facing = Math.PI): Mark => ({ at: V(x, 0, z), facing });
 /** half the room's width and length, its height; the table, how high he lies; where she stands and where the nurse does */
 export const WHITE = { hx: 5.5, hz: 5, high: 3.5, table: { x: 0, z: 0, hx: 1.05, hz: 0.42 } satisfies Table, lies: 0.93, lin: V(0, 0, -1.35), nurse: V(1.75, 0, -0.9), corner: V(4.5, 0, -3.9) } as const;
-const HEAD = 0.72, TILE: Paint = { scan: 'tile-white', tint: [0.95, 1, 0.97], wet: 0.5, grime: 0.35 }, JADE: Paint = { scan: 'tile-white', tint: [0.42, 0.72, 0.6], wet: 0.5, grime: 0.4 }, STEEL: Paint = { scan: 'plain', tint: [0.5, 0.54, 0.56], metal: 1, wet: 0.55 }, CREAM: Paint = { scan: 'plain', tint: [0.72, 0.74, 0.68], wet: 0.4, grime: 0.4 };
+/** where his head lies, and how much lower than under the ceiling the machine hangs */
+const HEAD = 0.72, LOW = 0.62, TILE: Paint = { scan: 'tile-white', tint: [0.95, 1, 0.97], wet: 0.5, grime: 0.35 }, JADE: Paint = { scan: 'tile-white', tint: [0.42, 0.72, 0.6], wet: 0.5, grime: 0.4 }, STEEL: Paint = { scan: 'plain', tint: [0.5, 0.54, 0.56], metal: 1, wet: 0.55 }, CREAM: Paint = { scan: 'plain', tint: [0.72, 0.74, 0.68], wet: 0.4, grime: 0.4 };
 const LINEN: Paint = { scan: 'plain', tint: [0.3, 0.46, 0.42], wet: 0 }, COLD = [0.86, 0.95, 1] as const;
 
 export const white: BuildPlace = async () => {
@@ -61,22 +62,23 @@ const SLEEPS: GangRole = { seed: 1431, params: { sex: 0, age: 51, height: 1.7, b
 /** Him, the sheet over him, and the machine: all three go by one breath, the wards' own, or the fight's while there is one. Large things only swell; what comes on at the click is one lamp the size of a thumb */
 class Machine implements Extra {
   /** whose breath it is; null: the plain beat of the wards */ breath: Breath | null = null; /** the power is gone: it stands still in the middle of a breath */ dead = false;
-  private readonly own = new Breath(); private readonly group = new THREE.Group(); private readonly bellows = new THREE.Group(); private readonly weight: THREE.Mesh; private readonly sheet: THREE.Mesh; private readonly flat: Float32Array; private readonly lamp: THREE.MeshStandardNodeMaterial; private readonly man: Standing; private full = 0.5;
+  private readonly own = new Breath(); private readonly group = new THREE.Group(); private readonly bellows = new THREE.Group(); private readonly weight: THREE.Mesh; private readonly sheet: THREE.Mesh; private readonly flat: Float32Array; private readonly lamp: THREE.MeshStandardNodeMaterial; private readonly man: Standing; private readonly bed = new THREE.Group(); private full = 0.5;
   constructor(private readonly game: Game) {
     const steel = new THREE.MeshStandardNodeMaterial({ color: 0x9aa4a6, roughness: 0.35, metalness: 0.9 }), cream = new THREE.MeshStandardNodeMaterial({ color: 0xc9cbbd, roughness: 0.5 }), rubber = new THREE.MeshStandardNodeMaterial({ color: 0x1c7a62, roughness: 0.7, emissive: 0x0b5a44, emissiveIntensity: 0.9 }), glass = new THREE.MeshStandardNodeMaterial({ color: 0xcfe8e6, roughness: 0.05, transparent: true, opacity: 0.16, depthWrite: false }), hose = new THREE.MeshStandardNodeMaterial({ color: 0x23282a, roughness: 0.6 });
     const add = (g: THREE.BufferGeometry, m: THREE.Material, y: number, to: THREE.Object3D = this.group): THREE.Mesh => { const o = new THREE.Mesh(g, m); o.position.y = y; o.castShadow = m !== glass; to.add(o); return o; };
-    this.group.position.set(HEAD + 0.35, 0, 0); add(new THREE.CylinderGeometry(0.04, 0.04, 0.62, 14), cream, 3.2); add(new THREE.BoxGeometry(0.46, 0.2, 0.4), cream, 2.8); add(new THREE.CylinderGeometry(0.19, 0.19, 0.035, 32), steel, 2.685); add(new THREE.CylinderGeometry(0.19, 0.19, 0.035, 32), steel, 2.085); add(new THREE.CylinderGeometry(0.175, 0.175, 0.58, 32, 1, true), glass, 2.385);
+    this.group.position.set(HEAD + 0.42, -LOW, 0); add(new THREE.CylinderGeometry(0.04, 0.04, 0.62 + LOW, 14), cream, 3.2 + LOW / 2); add(new THREE.BoxGeometry(0.46, 0.2, 0.4), cream, 2.8); add(new THREE.CylinderGeometry(0.19, 0.19, 0.035, 32), steel, 2.685); add(new THREE.CylinderGeometry(0.19, 0.19, 0.035, 32), steel, 2.085); add(new THREE.CylinderGeometry(0.175, 0.175, 0.58, 32, 1, true), glass, 2.385);
     for (const a of [0.8, 2.4, 4, 5.6]) { const r = add(new THREE.CylinderGeometry(0.007, 0.007, 0.58, 6), steel, 2.385); r.position.x = Math.cos(a) * 0.182; r.position.z = Math.sin(a) * 0.182; }
     // (the bellows: eight folds, standing on the lower plate; they rise as he breathes in)
     for (let i = 0; i < 8; i++) { const f = add(new THREE.CylinderGeometry(0.105, 0.148, 0.03, 28), rubber, i * 0.06 + 0.015, this.bellows); f.castShadow = false; const g = add(new THREE.CylinderGeometry(0.148, 0.105, 0.03, 28), rubber, i * 0.06 + 0.045, this.bellows); g.castShadow = false; } this.bellows.position.y = 2.105; this.group.add(this.bellows); this.weight = add(new THREE.CylinderGeometry(0.125, 0.125, 0.03, 28), steel, 2.5);
     this.lamp = new THREE.MeshStandardNodeMaterial({ color: 0x0a2a14, emissive: 0x4dff88, emissiveIntensity: 0.05 }); for (const z of [-0.205, 0.205]) { const o = add(new THREE.SphereGeometry(0.02, 12, 8), this.lamp, 2.8); o.position.z = z; }
     // (from it to the mask on his face)
-    for (const z of [-0.06, 0.06]) { const o = add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, 2.07, z), new THREE.Vector3(0.12, 1.75, z * 1.4), new THREE.Vector3(0.1, 1.35, z), new THREE.Vector3(-0.25, 1.24, z * 0.4), new THREE.Vector3(-0.33, 1.17, 0)]), 40, 0.013, 8), hose, 0); o.castShadow = true; }
-    const mask = add(new THREE.SphereGeometry(0.052, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), hose, 1.105); mask.position.x = -0.335; mask.scale.set(1.15, 1, 0.9);
+    for (const z of [-0.06, 0.06]) { const o = add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, 2.07, z), new THREE.Vector3(0.05, 1.93, z * 1.6), new THREE.Vector3(-0.12, 1.86, z * 1.3), new THREE.Vector3(-0.33, 1.88, z * 0.5), new THREE.Vector3(-0.42, 1.8, 0)]), 40, 0.013, 8), hose, 0); o.castShadow = true; }
+    const mask = add(new THREE.SphereGeometry(0.052, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), hose, 1.735); mask.position.x = -0.42; mask.scale.set(1.15, 1, 0.9);
     // the sheet: over his chest and down to his feet, and hanging at both sides
-    const nx = 34, nz = 18, geo = new THREE.PlaneGeometry(1.62, 1.12, nx, nz).rotateX(-Math.PI / 2), p = geo.getAttribute('position'); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), side = Math.max(0, Math.abs(z) - 0.31), body = Math.max(0, 1 - (z / 0.25) ** 2), long = 0.115 + 0.055 * Math.exp(-(((x - 0.5) / 0.3) ** 2)) - 0.05 * Math.exp(-(((x + 0.35) / 0.3) ** 2)); p.setXYZ(i, x, (side ? -side * 1.5 : 0) + long * Math.sqrt(body) + 0.006 * Math.sin(x * 23 + z * 9) * Math.sin(z * 31), side ? Math.sign(z) * (0.315 + side * 0.12 + 0.012 * Math.sin(x * 19)) : z); }
-    geo.computeVertexNormals(); this.sheet = new THREE.Mesh(geo, new THREE.MeshStandardNodeMaterial({ color: 0x5f8f83, roughness: 0.95, side: THREE.DoubleSide })); this.sheet.position.set(-0.28, 0.885, 0); this.sheet.castShadow = this.sheet.receiveShadow = true; this.flat = new Float32Array(p.array);
-    this.man = new Standing(game.scene, SLEEPS, { x: 0, y: 0.875, z: 0, facing: Math.PI / 2 }); this.man.st.mode = 'down'; this.man.st.down = { t: 9, lies: 0, way: 'back' };
+    const nx = 34, nz = 18, geo = new THREE.PlaneGeometry(1.5, 1.3, nx, nz).rotateX(-Math.PI / 2), p = geo.getAttribute('position'); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), side = Math.max(0, Math.abs(z) - 0.35), body = Math.max(0, 1 - (z / 0.36) ** 4), long = 0.245 + 0.03 * Math.exp(-(((x - 0.5) / 0.3) ** 2)) - 0.05 * Math.exp(-(((x + 0.3) / 0.22) ** 2)); p.setXYZ(i, x, (side ? -side * 1.5 : 0) + long * Math.sqrt(body) + 0.006 * Math.sin(x * 23 + z * 9) * Math.sin(z * 31), side ? Math.sign(z) * (0.355 + side * 0.12 + 0.012 * Math.sin(x * 19)) : z); }
+    geo.computeVertexNormals(); this.sheet = new THREE.Mesh(geo, new THREE.MeshStandardNodeMaterial({ color: 0x5f8f83, roughness: 0.95, side: THREE.DoubleSide })); this.sheet.position.set(-0.31, 0.93, 0); this.sheet.castShadow = this.sheet.receiveShadow = true; this.flat = new Float32Array(p.array);
+    // (a man who stands, laid down whole: the ways of lying there are for fights are those of somebody who fell)
+    this.bed.matrixAutoUpdate = false; this.bed.matrix.makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0)).setPosition(HEAD - 1.56, 0.955, 0); game.scene.add(this.bed); this.man = new Standing(this.bed, SLEEPS, { x: 0, z: 0, facing: 0 });
     game.scene.add(this.group, this.sheet); game.extras.add(this);
   }
   draw(dt: number): void {
@@ -87,6 +89,6 @@ class Machine implements Extra {
     this.man.draw(dt); void this.game;
   }
   tick(): void { /* he sleeps */ }
-  stop(): void { this.group.removeFromParent(); this.sheet.removeFromParent(); this.man.stop(); }
+  stop(): void { this.group.removeFromParent(); this.sheet.removeFromParent(); this.man.stop(); this.bed.removeFromParent(); }
 }
 export const machine = once((game: Game) => new Machine(game));

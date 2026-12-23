@@ -24,8 +24,8 @@ const HEARD: Partial<Record<LinEvent['type'], readonly [string, 'hers' | 'mine' 
 /** s after which she says it anyway, if he has given her no reason to */
 const SAYS = { over: 14, 'like-her': 16 };
 
-const lin: Beat = ({ game, tries }) => {
-  if (tries) game.put('after'); game.light.reset(); const c = cast(game), m = machine(game), { him, scene } = game; c.lin.hide(true); c.ping.hide(false); c.ping.put(WHITE.corner.x, WHITE.corner.z, 0.86); c.ping.looks = () => fight.foe.pos; m.dead = false;
+const lin: Beat = ({ game, fresh, tries }) => {
+  if (fresh || tries) game.put('after'); game.light.reset(); const c = cast(game), m = machine(game), { him, scene } = game; c.lin.hide(true); c.ping.hide(false); c.ping.put(WHITE.corner.x, WHITE.corner.z, 0.86); c.ping.looks = () => fight.foe.pos; m.dead = false;
   let since = 0, end = -1; const said = new Set<string>(), cue = (n: 1 | 2 | 3): void => { const name = `stage-${n}`; if (!said.has(name)) { said.add(name); game.cue(name); } };
   const fight: LinFight = new LinFight(game.fight, { at: WHITE.lin, table: WHITE.table, tries, level: LEVEL, on: (e) => {
     const s = HEARD[e.type]; if (s) game.sound(s[0], s[1] === 'hers' ? fight.foe.pos : s[1] === 'mine' ? game.hero.pos : { x: 1, y: 2.4, z: 0 });
