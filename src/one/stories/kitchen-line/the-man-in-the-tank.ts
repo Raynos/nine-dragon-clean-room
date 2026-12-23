@@ -17,6 +17,7 @@ import { floorRound } from '../../../zone/floor';
 import { Band } from '../../../zone/stories/band';
 import { stool } from '../../../zone/stories/things';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
+import type { Corner } from '../../../zone/stories/way';
 
 const PI = Math.PI, ID = 'the-man-in-the-tank';
 /** the tank: its middle on the roof, how far out its wall stands and how high, and how deep the water is in it */
@@ -112,12 +113,13 @@ const SHOE_AT = on(0.75, 0.85, DEEP);
 function wet(t: Tools, dt: number): void {
   const { fight, hero } = t.o.game, it = things.get(t)!, all = [hero, ...fight.foes.filter((f) => f.den === ID)] as unknown as { pos: Vec; vel: Vec; wade?: number }[]; for (const m of all) m.wade = inside(m.pos) ? wade(C.y + DEEP - m.pos.y) : 1; it.pond.tick(dt, all);
 }
-const way = (h: Vec): Vec => (h.y > TOPS.low - 1.5 ? on(0, R + 0.5) : h.y > TOPS.homes - 1.5 ? IRON : LEDGE);
+/** from the kettle west round the bridge's pier to the foot of the iron, up to the ledge and up to the roof: a stranger who walked straight at the ledge ended before the pier */
+const UP: readonly Corner[] = [KETTLE, { x: -184.4, y: KETTLE.y, z: -2 }, { x: -184.4, y: KETTLE.y, z: -13 }, { x: -181, y: KETTLE.y, z: -14, hook: 'Hook' }, { ...LEDGE, hook: 'Hook' }, IRON, /* on the roof itself */ { x: IRON.x + (C.x - IRON.x) * 0.3, y: C.y, z: IRON.z + (C.z - IRON.z) * 0.3 }];
 
 // ---------------------------------------------------------------- up there
 function tank(t: Tools): Act {
   const it = things.get(t)!, { hero } = t.o.game; let lifts = false; const lift = { id: `${ID} lid`, at: on(0.9, R + 0.2, 0.9), reach: 2.1, word: 'Lift', press: () => { if (lifts) return; lifts = true; t.o.game.sound('plank', C); } };
-  return { offers: () => (!lifts && hero.pos.y > TOPS.low - 1 ? [lift] : []), to: () => way(hero.pos), draw: (dt) => floats(t, dt), tick(dt) { wet(t, dt); if (!lifts) return; const was = it.off; it.off = Math.min(1, it.off + dt / 2.4); lids(it); veils(t); if (was < 0.97 && it.off >= 0.97) t.o.game.sound('hit_metal', on(0, -R)); if (it.off >= 1) t.done(); } };
+  return { offers: () => (!lifts && hero.pos.y > TOPS.low - 1 ? [lift] : []), to: () => on(0, R + 0.5), draw: (dt) => floats(t, dt), tick(dt) { wet(t, dt); if (!lifts) return; const was = it.off; it.off = Math.min(1, it.off + dt / 2.4); lids(it); veils(t); if (was < 0.97 && it.off >= 0.97) t.o.game.sound('hit_metal', on(0, -R)); if (it.off >= 1) t.done(); } };
 }
 /** The shoe, then the three who want it, then the stair with its blanket */
 function page(t: Tools): Act {
@@ -129,7 +131,7 @@ function page(t: Tools): Act {
   let taken = band.fallen.length > 0; if (taken) it.shoe.visible = false;
   const take = { id: `${ID} shoe`, at: SHOE_AT, reach: 1.9, word: 'Take the shoe', press: () => { taken = true; it.shoe.visible = false; it.pond.splash(SHOE_AT, 0.05); t.scene('tank'); } };
   return {
-    offers: () => (taken ? [] : [take]), to: () => (after >= 0 ? null : taken ? band.to ?? C : hero.pos.y > TOPS.low - 1.5 ? SHOE_AT : way(hero.pos)), count: () => (taken && after < 0 ? band.count : null), draw: (dt) => floats(t, dt),
+    offers: () => (taken ? [] : [take]), to: () => (after >= 0 ? null : taken ? band.to ?? C : SHOE_AT), count: () => (taken && after < 0 ? band.count : null), draw: (dt) => floats(t, dt),
     tick(dt) {
       wet(t, dt); it.nav ??= floorRound(fight.phys, C, R, 2); if (!taken || !it.nav) return;
       if (after < 0) { band.tick(); if (!told) { told = true; t.cue('drops-into-the-water'); game.sound('land_heavy', C); } if (!band.left.length) { after = 0; ups(t); } return; }
@@ -146,7 +148,7 @@ export const story: Story = {
   quest: ID, giver: 'kettle-woman', roles: ROLES,
   places: { 'roof-tank-stair': KETTLE, 'roof-tank': on(0, R + 0.5) },
   stands: { [`${ID}/kettle`]: { at: side(0.55, 1.6), facing: STREET.facing + PI - 0.3 } },
-  follows: ['page'], acts: { tank, page },
+  follows: ['page'], acts: { tank, page }, ways: { tank: UP, page: UP },
   begin(t) {
     const { props } = t, pond = new Pond(), rack = new THREE.Group(); rack.position.set(C.x, C.y, C.z); rack.rotation.y = -PI / 2; props.group.add(pond.mesh, rack);
     things.set(t, { drum: props.add(drum, C), lids: [0, 1].map(() => { const g = props.add(lid); rack.add(g); return g; }), shoe: props.add(shoe), kettle: props.add(kettle), stool: props.add((s) => stool(s)), buckets: [0, 1].map(() => props.add(bucket)), blanket: props.add(blanket, BLANKET, 0.25), line: props.add(line, on(0.35, 3.3, 0.02)), pond, solid: null, veil: null, nav: null, off: 0, clock: 0 });

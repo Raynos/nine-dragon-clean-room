@@ -13,6 +13,7 @@ import type { Quest, Step } from '../quest';
 import { Cast } from './cast';
 import { Props } from './props';
 import type { Act, Story, Tools } from './story';
+import { type Corner, Way } from './way';
 
 /** the first in a talk who is not him: that is whom he goes to */
 const whom = (talk: string): string | null => { const s = TALKS[talk]?.steps.find((x) => isLine(x) && x.who !== 'tao'); return s && isLine(s) ? s.who : null; };
@@ -61,7 +62,7 @@ export class Run implements Tools {
   done(): void {
     const s = this.quests.step(this.quest.id); if (!s || s.id !== this.step) return;
     // (a goal that holds by itself is not told that it is done: what it looks at is made true)
-    if (s.goal.do === 'beat' && typeof s.goal.foes === 'string') this.o.visit.beatCamp(s.goal.foes); else this.quests.did(this.quest.id, s.id); this.o.soon();
+    if (s.goal.do === 'beat' && typeof s.goal.foes === 'string') this.o.visit.beatCamp(s.goal.foes); else if (s.goal.do === 'look' && typeof s.goal.at === 'string') this.o.visit.looked.add(s.goal.at); else this.quests.did(this.quest.id, s.id); this.o.soon();
   }
   talks(id: string, then?: () => void): boolean {
     const { o, cast, story } = this, who = whom(id); if (this.talking || !o.calm || !who || !cast.has(who)) return false;
@@ -85,7 +86,9 @@ export class Run implements Tools {
   private follows(s: Step): boolean { return s.shown === false || !!this.story.follows?.includes(s.id); }
   private says(s: Step, talk: string): void { this.talks(talk, () => { if (this.quests.step(this.quest.id)?.id === s.id) this.done(); }); }
   private readonly offered = new Map<string, Offer>();
-  offers(): readonly Offer[] { const more = this.talking || !this.on ? [] : this.story.beside?.(this) ?? []; return more.length ? [...this.main(), ...more] : this.main(); }
+  offers(): readonly Offer[] { const more = this.talking || !this.on ? [] : [...(this.story.beside?.(this) ?? []), ...this.hooks()]; return more.length ? [...this.main(), ...more] : this.main(); }
+  /** the mark goes up here, and only the hook does */
+  private hooks(): Offer[] { const { hero } = this.o.game, c = this.step !== null && !this.later && hero.grounded && this.goal ? this.way?.hooks(hero.pos) : null; if (!c) return []; let of = this.offered.get(`hook ${c.x} ${c.z}`); if (!of) this.offered.set(`hook ${c.x} ${c.z}`, (of = { id: `${this.quest.id} hook`, at: c, reach: 4, by: 'grapple', word: c.hook!, press() {} })); return [of]; }
   private main(): readonly Offer[] {
     const { quests, quest, story, cast, act } = this, s = quests.on(quest.id) ? quests.step(quest.id) : null;
     if (this.later) return []; if (act?.offers) return (s ? before(act.offers()) : act.offers()); if (this.talking) return [];
@@ -101,6 +104,11 @@ export class Run implements Tools {
   // ---------------------------------------------------------------- what the screen says of it
   /** where he has to go now */
   get to(): Vec | null {
+    const to = this.goal, way = to && this.way; if (!way) return to; const h = this.o.game.hero.pos; return way.over(h) ? to : way.next(h);
+  }
+  /** the corners on the way to it */ private get way(): Way | null { const by = this.story.ways?.[this.step ?? 'giver']; if (!by) return null; let way = this.ways.get(by); if (!way) this.ways.set(by, (way = new Way(by))); return way; }
+  private readonly ways = new Map<readonly Corner[], Way>();
+  private get goal(): Vec | null {
     if (this.later) return null; const s = this.step === null ? null : this.quests.step(this.quest.id); /* (whoever has it to give may be out of sight until he comes in: then the act says where to go) */ if (!s) return !this.open ? null : this.cast.has(this.story.giver) ? this.cast.get(this.story.giver).pos : this.act?.to?.() ?? null;
     const act = this.act?.to?.(); if (act) return act; const talk = talkOf(s), who = talk && whom(talk); return who && this.cast.has(who) ? this.cast.get(who).pos : this.story.places[String(s.goal.at ?? '')] ?? null;
   }

@@ -29,6 +29,7 @@ export interface SideOf {
   /** numbers of this place's own, in place of those there */ data?: Readonly<Record<string, unknown>>;
   /** the rules' zero on this ground, and how far their way ahead (-z) is turned from the city's (rad, to the left) */ at: Vec; turn?: number;
   /** how somebody is dressed whom the rules bring along. Whoever is one of the story's own people keeps the body he has */ wears?(m: { id: string; dress: string }): Role;
+  /** people in it whom the story draws itself (in `shows`): they are left alone here */ without?: readonly string[];
   /** where the ground isn't level: how much higher than `at` it is there (x and z of the rules). For the rules it stays flat, and beams rise with it */ rises?(x: number, z: number): number;
   /** it begins when he is so near its beginning (m; 3), or by a button there */ near?: number; press?: string;
   /** so far from its beginning, and from everybody in it, he has left it, and it begins anew (m; 45) */ leaves?: number;
@@ -73,7 +74,7 @@ export class Side {
   private constructor(private readonly t: Tools, readonly of: SideOf) { const e = GAMES[of.game], p = e?.parts[of.part ?? 0]; if (!p) throw new Error(`story/games.json has no game ${of.game} ${of.part ?? 0}`); this.part = { ...p, ...of.data }; this.sin = Math.sin(of.turn ?? 0); this.cos = Math.cos(of.turn ?? 0); this.anew(); }
   /** once, as the place opens: the bodies of all it brings along are made here */
   static async make(t: Tools, of: SideOf): Promise<Side> {
-    const side = new Side(t, of); for (const m of side.game.show().men) if (!t.cast.made(m.id)) await side.body(m); return side;
+    const side = new Side(t, of); for (const m of side.game.show().men) if (!t.cast.made(m.id) && !of.without?.includes(m.id)) await side.body(m); return side;
   }
   private async body(m: Man): Promise<void> {
     const { wears } = this.of; if (!wears) throw new Error(`nobody says what ${m.id} wears in ${this.of.game}`); const role = wears(m), s = new Standing(this.t.props.group, role, { x: 0, z: 0, facing: 0 }, { parts: await partsOf(role), holds: true });
@@ -127,7 +128,7 @@ export class Side {
   private draws(dt: number): void {
     const show = this.game.show(), { cast, props } = this.t, seen = new Set<Body>();
     for (const m of show.men) {
-      const b = this.takes(m, show.men); if (!b) continue; seen.add(b); const { s } = b, p = this.world(m.at), y = m.at.y > 0.3 || this.of.rises ? p.y : cast.floor(p.x, p.z, s.body.group.visible ? s.pos.y : p.y), f = this.facing(m.facing), go = m.ahead ?? 0;
+      if (this.of.without?.includes(m.id)) continue; const b = this.takes(m, show.men); if (!b) continue; seen.add(b); const { s } = b, p = this.world(m.at), y = m.at.y > 0.3 || this.of.rises ? p.y : cast.floor(p.x, p.z, s.body.group.visible ? s.pos.y : p.y), f = this.facing(m.facing), go = m.ahead ?? 0;
       s.put(p.x, p.z, s.facing + angDiff(s.facing, f) * Math.min(1, dt * 9)); s.pos.y = Math.abs(s.pos.y - y) > 1.2 ? y : s.pos.y + (y - s.pos.y) * Math.min(1, dt * 14); s.st.vel = { x: Math.sin(f) * go, y: 0, z: Math.cos(f) * go };
       const lies = (m.lie ?? 0) > 0.5; b.lain = lies ? b.lain + dt : 0; s.st.mode = lies ? 'down' : m.stance === 'sit' ? 'sit' : 'move'; s.st.down = lies ? { t: b.lain, up: Infinity, crumples: true } : null; s.body.group.visible = true; s.draw(dt);
       if (m.lamp?.far) { if (!b.lamp) props.group.add((b.lamp = new Lamp(m.lamp.far, m.lamp.wide)).group); b.lamp.group.visible = true; b.lamp.draw(s.pos, f, m.lamp.sure, s.body.sockets.gripR); } else if (b.lamp) b.lamp.group.visible = false;

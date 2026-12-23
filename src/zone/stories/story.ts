@@ -6,6 +6,7 @@ import type { Offer, Zone } from '../open';
 import type { Quest } from '../quest';
 import type { Cast } from './cast';
 import type { Props } from './props';
+import type { Corner } from './way';
 
 /** somebody of the story, by his name in story/people.json */
 export interface Role extends GangRole { /** his finished head (src/faces/heads), once there is one of his own */ face?: string }
@@ -27,6 +28,7 @@ export interface Story {
   /** the places the goals speak of */ places: Readonly<Record<string, Vec>>;
   /** by talk or step: where he stands while they speak, and the way he faces */ stands?: Readonly<Record<string, { at: Vec; facing: number }>>;
   /** these talks begin by themselves when the step before them has just been done, with him there */ follows?: readonly string[];
+  /** by step (or `giver`): the corners on the way there, each in sight of the last, where the mark itself would lead through a wall. It stands at the next one, and the last is in sight of the thing itself. `hook: 'Hook'` on a corner: from there it goes up by the hook */ ways?: Readonly<Record<string, readonly Corner[]>>;
   /** things made as the place opens */ begin?(t: Tools): void | Promise<void>;
   /** Who and what is there now: called when a step begins and when the place opens. `step`: null before it is taken and when it is over */
   sets(t: Tools, step: string | null): void;

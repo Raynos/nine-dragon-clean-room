@@ -20,7 +20,7 @@ import type { Haul } from './haul';
 import type { Visit } from './visit';
 
 /** something he can press the use button for, when he is near it and nobody fights him */
-export interface Offer { id: string; at: Vec; /** m; 2 without it */ reach?: number; word: string; press(): void; /** s the button is to be held; without it one press does */ hold?: number; /** in a fight too */ always?: boolean; /** what stands there instead while somebody is after him; without it nothing does */ shut?: string; /** it belongs to something he is in the middle of: it goes before every other, nearer or not */ first?: boolean; /** silent while he is in the middle of something so near to him (m; `middle`) */ waits?: number }
+export interface Offer { id: string; at: Vec; /** not the use button's: it only says that the hook is meant here, and `press` is never called */ by?: 'grapple'; /** m; 2 without it */ reach?: number; word: string; press(): void; /** s the button is to be held; without it one press does */ hold?: number; /** in a fight too */ always?: boolean; /** what stands there instead while somebody is after him; without it nothing does */ shut?: string; /** it belongs to something he is in the middle of: it goes before every other, nearer or not */ first?: boolean; /** silent while he is in the middle of something so near to him (m; `middle`) */ waits?: number }
 /** what the page gives; `Zone` adds what is a part's own */
 export interface Base {
   /** the place he is in: a part that moves to another one asks for this and for nothing else */ readonly place: string;
@@ -109,8 +109,8 @@ export class Open {
   }
   private press(o: Offer): void { try { o.press(); } catch (e) { const one = this.all.find((x) => x.offers.includes(o)); if (one) this.puts(one, e); } }
   private readonly walk: Playing = ((open: Open): Playing => ({
-    hands: 'all', tick: () => 'on', stop() {}, use: () => { const o = open.offer(); return o ? (o.hold ? null : { at: o.at, word: o.word, press: () => open.press(o) }) : open.shut(); },
-    get prompt() { const o = open.offer(); return o?.hold ? { press: 'interact' as const, text: o.word, hold: o.hold, far: Math.min(1, open.held / o.hold) } : null; },
+    hands: 'all', tick: () => 'on', stop() {}, use: () => { const o = open.offer(); return o ? (o.hold || o.by ? null : { at: o.at, word: o.word, press: () => open.press(o) }) : open.shut(); },
+    get prompt() { const o = open.offer(); return o?.by ? { press: o.by, text: o.word } : o?.hold ? { press: 'interact' as const, text: o.word, hold: o.hold, far: Math.min(1, open.held / o.hold) } : null; },
   }))(this);
   /** what is to be held, and is */
   private hand(dt: number): void {

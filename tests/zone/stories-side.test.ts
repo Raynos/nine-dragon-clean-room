@@ -50,6 +50,10 @@ describe('a small game on real ground', () => {
   it('a choice he made by what he did is kept when it is over, and the men are there when he is told', async () => {
     const told: [string, number][] = [], r = await plays('three-bows/door', { answers: (o, foes) => told.push([o, foes.length]), keeps: true }); expect(r.heard).toEqual([{ 'one.step': told[0][0] }]); expect(told).toHaveLength(1);
   }, 60_000);
+  it('whom the story draws itself gets no body here', async () => {
+    const all = (await plays('four-flats-race', {}, 0)).side, who = all.game.show().men.map((m) => m.id), few = (await plays('four-flats-race', { without: [who[0]] }, 0)).side; const has = (s: Side): number => (s as unknown as { bodies: unknown[] }).bodies.length;
+    expect([who.length > 0, has(all) - has(few)]).toEqual([true, 1]);
+  }, 60_000);
   // (a page's buttons, as far as the way out needs them)
   const page = (): void => { const el = (): object => ({ append() {}, setAttribute() {}, remove() {}, style: {} }); vi.stubGlobal('document', { createElement: el, body: el() }); };
   for (const name of ['half-a-house/wire', 'one-long-catch']) it(`${name} is played with his hands only, by the button a finger can press`, async () => {
