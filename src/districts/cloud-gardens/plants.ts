@@ -8,7 +8,7 @@ import { dice } from '../../look/stand/street';
 import { between, plain, turned, type Dice } from '../../look/things/make';
 import type { Rect, XZ } from './where';
 
-const DARK = plain([.012, .03, .012], { wet: 0, grime: .2 }), /** what one sees between a cloud's leaves */ HEART = plain([.03, .06, .024], { wet: 0, grime: .2 }), BARK: RGB = [.2, .13, .08], PINE: readonly RGB[] = [[.62, .82, .5], [.5, .74, .46], [.72, .88, .5]];
+const DARK = plain([.012, .03, .012], { wet: 0, grime: .2 }), /** what one sees between a cloud's leaves */ HEART = plain([.045, .085, .034], { wet: 0, grime: .2 }), BARK: RGB = [.2, .13, .08], PINE: readonly RGB[] = [[.62, .82, .5], [.5, .74, .46], [.72, .88, .5]];
 const unit = (x: number, y: number, z: number): V3 => { const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
 /** one small leaf that lies on a clipped face: `N` is the way that face looks */
 function clipped(g: Green, r: Dice, at: V3, N: V3, long: number, tint: RGB, open: number, sway: number): void {
@@ -17,10 +17,10 @@ function clipped(g: Green, r: Dice, at: V3, N: V3, long: number, tint: RGB, open
 }
 /** one cloud: a flat cushion, round above and nearly level below */
 function cushion(g: Green, s: Shape, r: Dice, at: V3, wide: number, high: number, tint: RGB): void {
-  turned(s, [at[0], at[1] - high * .3, at[2]], [[.02, high * .16], [wide * .5, high * .2], [wide * .72, high * .42], [wide * .55, high * .8], [wide * .2, high * 1.05], [0, high * 1.08]], HEART, 9);
-  const n = Math.round(wide * wide * 470);
+  turned(s, [at[0], at[1] - high * .3, at[2]], [[.02, high * .3], [wide * .34, high * .36], [wide * .52, high * .55], [wide * .42, high * .82], [wide * .16, high * .98], [0, high]], HEART, 8);
+  const n = Math.round(wide * wide * 640);
   for (let i = 0; i < n; i++) {
-    const a = r() * 6.2832, below = i % 4 === 0, q = below ? Math.sqrt(between(r, .02, 1)) : Math.sqrt(r()), lump = 1 + .1 * Math.sin(a * 3 + at[0]) + .07 * Math.sin(a * 7 + at[2]), h = below ? -.3 + .12 * q * q : Math.sqrt(Math.max(0, 1 - q * q)) - .16, N = unit(Math.cos(a) * q, below ? -.8 : .35 + h * 1.4, Math.sin(a) * q);
+    const a = r() * 6.2832, below = i % 5 < 2, q = below ? Math.sqrt(between(r, .02, 1)) : Math.sqrt(r()), lump = 1 + .1 * Math.sin(a * 3 + at[0]) + .07 * Math.sin(a * 7 + at[2]), h = below ? -.3 + .12 * q * q : Math.sqrt(Math.max(0, 1 - q * q)) - .16, N = unit(Math.cos(a) * q, below ? -.8 : .35 + h * 1.4, Math.sin(a) * q);
     clipped(g, r, [at[0] + Math.cos(a) * q * wide * lump, at[1] + h * high, at[2] + Math.sin(a) * q * wide * lump], N, .15, tint, below ? .6 : .55 + .45 * Math.max(0, N[1]), .25);
   }
 }

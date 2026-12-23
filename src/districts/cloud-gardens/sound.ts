@@ -13,7 +13,7 @@ export function water(p: V): number { const d = Math.hypot(Math.max(RILL.x0 - p.
 export const SHEARS: readonly V[] = [{ x: 225.4, y: Y + 1, z: -136.6 }, { x: 219.2, y: Y + 1.6, z: -138.3 }];
 const LOUD = { hum: .05, water: .03, shears: .05 } as const, FADES = .45;
 
-export interface Bed { tick(dt: number, at: V, eye: V, yaw: number): void; stop(): void }
+export interface Bed { tick(dt: number, at: V, eye: V, yaw: number, /** the spout runs */ runs?: boolean): void; stop(): void }
 export function bed(ctx: BaseAudioContext, to: AudioNode): Bed {
   const r = dice(20_412), all = ctx.createGain(), secs = 4, n = Math.round(ctx.sampleRate * secs), noise = ctx.createBuffer(1, n, ctx.sampleRate), d = noise.getChannelData(0), ends: AudioScheduledSourceNode[] = []; all.connect(to);
   for (let i = 0; i < n; i++) d[i] = r() * 2 - 1;
@@ -33,8 +33,8 @@ export function bed(ctx: BaseAudioContext, to: AudioNode): Bed {
   };
   const cuts = SHEARS.map((at, i) => ({ at, left: 4 + i * 2, wait: 1 + i * 1.7 }));
   return {
-    tick(dt, at, eye, yaw) {
-      const t = ctx.currentTime; city.gain.setTargetAtTime(LOUD.hum * hum(at), t, FADES); rill.gain.setTargetAtTime(LOUD.water * water(at), t, .3); pan.pan.setTargetAtTime(side({ x: Math.max(RILL.x0, Math.min(RILL.x1, eye.x)), y: Y, z: RILL.z }, eye, yaw), t, .2);
+    tick(dt, at, eye, yaw, runs = true) {
+      const t = ctx.currentTime; city.gain.setTargetAtTime(LOUD.hum * hum(at), t, FADES); rill.gain.setTargetAtTime(runs ? LOUD.water * water(at) : 0, t, .3); pan.pan.setTargetAtTime(side({ x: Math.max(RILL.x0, Math.min(RILL.x1, eye.x)), y: Y, z: RILL.z }, eye, yaw), t, .2);
       for (const c of cuts) { c.wait -= dt; if (c.wait > 0) continue; snip(c.at, eye, yaw); c.left--; if (c.left > 0) c.wait = .42 + r() * .3; else { c.left = 3 + Math.floor(r() * 5); c.wait = 3 + r() * 5; } }
     },
     stop() { all.gain.setTargetAtTime(0, ctx.currentTime, .15); for (const s of ends) s.stop(ctx.currentTime + 1); setTimeout(() => { all.disconnect(); }, 1200); },

@@ -4,7 +4,9 @@ import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { Camp, Ground } from '../../zone/grounds';
+import { finds } from './finds';
 import { people } from './people';
+import { AT, SPOUT } from './spout';
 import { Y } from './where';
 
 const YARD = 'cloud-gardens.yard', LIST = 'cloud-gardens.list', RAD = Math.PI / 180;
@@ -14,7 +16,7 @@ const at = (m: Mid, x: number, z: number) => ({ x: m.x + x, y: Y + .05, z: m.z +
 const camp = (id: string, name: string, m: Mid, hx: number, hz: number, more: Pick<Camp, 'level' | 'respawn' | 'bands'>): Camp => ({ id, name, mark: at(m, 0, 0), box: { min: { x: m.x - hx, y: Y - 1, z: m.z - hz }, max: { x: m.x + hx, y: Y + 2.5, z: m.z + hz } }, ...more });
 const from = (den: string) => (f: Foe): boolean => f.den === den;
 export const zone: Ground = {
-  id: 'cloud-gardens', name: 'Cloud Gardens', levels: [16, 18], people, rares: [], quiet: [{ x: 225.4, y: Y, z: -125.5 }],
+  id: 'cloud-gardens', name: 'Cloud Gardens', levels: [16, 18], people, rares: [], finds, levers: [{ id: 'spout', at: AT, on: 'Stop the water', off: 'Let the water run', show: SPOUT }], quiet: [{ x: 225.4, y: Y, z: -125.5 }],
   camps: [
     // in pairs, face to face, one arm tied; the one who watches stands by himself
     camp(YARD, 'Practice yard', yard, 5.6, 5, { level: 17, respawn: 120, bands: [
