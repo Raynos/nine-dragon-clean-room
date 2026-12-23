@@ -8,6 +8,11 @@ const RAD = Math.PI / 180;
 /** where everybody comes into the city the first time, once its square is there */ const HOME = SPOTS['dragon-gate/start'] ?? STARTS.start!;
 export const MARKS: Readonly<Record<string, Mark>> = {};
 settles(() => { const all = MARKS as Record<string, Mark>; for (const k of Object.keys(all)) delete all[k]; Object.assign(all, STARTS, SPOTS, { start: HOME }); });
+/** The city's marks as its game gets them, and the one he begins at: that name, or the spot where he stood when he was last here. It has to be this one list:
+ *  the districts' parts read all of it (names and all) for whoever stands and fights there */
+export function marksFor(at: string, stood: { x: number; y: number; z: number } | null): { marks: Readonly<Record<string, Mark>>; mark: string } {
+  if (!stood) return { marks: MARKS, mark: at }; (MARKS as Record<string, Mark>).stood = { at: { ...stood }, facing: 0 }; return { marks: MARKS, mark: 'stood' };
+}
 /** he has come here by the name of a place, and not back to where he was */
 export const came = { byName: false };
 /** where he may come in and get up: the spots of the open districts, and as long as there are none, every place with a name */
