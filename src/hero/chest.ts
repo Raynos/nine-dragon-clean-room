@@ -155,3 +155,14 @@ export function armholes(W: Wardrobe, coat: RGB, sleeve: RGB, edge: RGB = coat, 
     g.tube([r(at - 0.05, 0.007), r(at - 0.04, 0.0118), r(at + 0.005, 0.013), r(at + 0.02, 0.0122), r(at + 0.022, 0.006)], 16, { mat: MAT.cloth, skin: (q, _i, _a, _p, o) => { B.limbSkin('arm', sd, Math.max(0, q.s!), o); }, col: (_r, i, _a, o) => { const k = i === 4 ? 0.5 : 0.97; for (let j = 0; j < 3; j++) o[j] = edge[j] * k; } }); g.smooth(m);
   }
 }
+
+/** The coat made into a jumper, which has no front edge and does not open below the belt: it hangs down in one piece to a ribbed hem (the coat's `hem`). For an
+ *  outfit's `fittings`, before anything that lies on it; nothing of it is reckoned as loose cloth */
+export function jumper(W: Wardrobe, knit: RGB, rib: RGB, mat: number = MAT.wool): void {
+  const { B, gear: g, cloth } = W, s = B.s, coat = W.coat!, w = coat.nu + 1, band = B.q >= 0.6 ? 9 : 0, first = coat.base + coat.rows * w + band * (Math.round(B.q * 36) + 1), gone = new Set<number>([first]), kept: number[] = [];
+  for (let more = true; more;) { more = false; for (let i = 0; i < g.idx.length; i += 3) { const t = [g.idx[i], g.idx[i + 1], g.idx[i + 2]]; if (t.some((v) => gone.has(v)) && !t.every((v) => gone.has(v))) { t.forEach((v) => gone.add(v)); more = true; } } }
+  for (let i = 0; i < g.idx.length; i += 3) if (!gone.has(g.idx[i])) kept.push(g.idx[i], g.idx[i + 1], g.idx[i + 2]); g.idx.length = 0; for (const v of kept) g.idx.push(v);
+  cloth.idx.length = 0; W.sheets.length = 0; W.sim.patches.length = 0;
+  const top = g.pos[coat.base * 3 + 1] + 0.012 * s, hem = W.out.coat.hem * s, hip = B.rig.m.hipY - 0.02 * s, m = g.mark(), /* (from the hem up: a tube looks outwards that way) */ rows = [1.01, 1, 0.86, 0.84, 0.7, 0.45, 0.2, 0];
+  g.tube(rows.map((t) => { const y = lerp(top, hem, t); return { ...coatRing(B, Math.max(y, hip), (t > 1 ? 0.002 : t > 0.85 ? 0.004 : 0.004 + 0.012 * Math.sin(Math.min(1, t / 0.84) * 2.6)) * s), c: new Vector3(0, y, coatRing(B, Math.max(y, hip)).c.z), s: t }; }), 28, { mat, skin: (_r, _i, _a, p, o) => { B.torsoSkin(p, o); }, disp: (r, _i, a) => (r.s! > 0.85 ? 0.0012 * s * Math.sin(a * 28) : 0.004 * s * Math.sin(a * 3 + r.s! * 5) * ss(0, 0.3, r.s!)), col: (r, _i, a, o) => { const k = r.s! > 1 ? 0.5 : 0.95 + 0.05 * Math.sin(a * 3 + 1); for (let j = 0; j < 3; j++) o[j] = (r.s! > 0.85 ? rib : knit)[j] * k; } }); g.smooth(m);
+}

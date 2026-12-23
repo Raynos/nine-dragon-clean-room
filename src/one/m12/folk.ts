@@ -2,7 +2,7 @@
 // the eldest of the engineers, who wipes his hands before he answers a telephone; the old woman who puts a bowl into a stranger's hand; and Bo, ten,
 // thirty-two kilos, up in the top bunk. The script says nothing of their clothes, so: work clothes and hand-me-downs, washed thin, mended.
 import { Vector3 } from 'three/webgpu';
-import { armholes, madeOf } from '../../hero/chest';
+import { armholes, jumper, madeOf } from '../../hero/chest';
 import type { GangRole } from '../../hero/gang';
 import { beltY, coatRing, neckLine, type RGB, type Wardrobe } from '../../hero/garments';
 import { MAT, Skin } from '../../hero/geo';
@@ -71,15 +71,6 @@ export const OLD_WOMAN_BODY: Dressed = {
 
 // ---------------------------------------------------------------- Bo
 const KNIT = hex(0x6d5138), RIB = hex(0x57402c), DARN = hex(0x56605a), SHIRT = hex(0xb4b0a0), CORD = hex(0x3f3a35), SOCK = hex(0x5d5a52);
-/** a jumper has no front edge and does not open below the belt: the coat's go, and it hangs down in one piece to a ribbed hem */
-function jumper(W: Wardrobe): void {
-  const { B, gear: g, cloth } = W, s = B.s, coat = W.coat!, w = coat.nu + 1, band = B.q >= 0.6 ? 9 : 0, first = coat.base + coat.rows * w + band * (Math.round(B.q * 36) + 1), gone = new Set<number>([first]), kept: number[] = [];
-  for (let more = true; more;) { more = false; for (let i = 0; i < g.idx.length; i += 3) { const t = [g.idx[i], g.idx[i + 1], g.idx[i + 2]]; if (t.some((v) => gone.has(v)) && !t.every((v) => gone.has(v))) { t.forEach((v) => gone.add(v)); more = true; } } }
-  for (let i = 0; i < g.idx.length; i += 3) if (!gone.has(g.idx[i])) kept.push(g.idx[i], g.idx[i + 1], g.idx[i + 2]); g.idx.length = 0; for (const v of kept) g.idx.push(v);
-  cloth.idx.length = 0; W.sheets.length = 0; W.sim.patches.length = 0;
-  const top = g.pos[coat.base * 3 + 1] + 0.012 * s, hem = W.out.coat.hem * s, hip = B.rig.m.hipY - 0.02 * s, m = g.mark(), /* (from the hem up: a tube looks outwards that way) */ rows = [1.01, 1, 0.86, 0.84, 0.7, 0.45, 0.2, 0];
-  g.tube(rows.map((t) => { const y = lerp(top, hem, t); return { ...coatRing(B, Math.max(y, hip), (t > 1 ? 0.002 : t > 0.85 ? 0.004 : 0.004 + 0.012 * Math.sin(Math.min(1, t / 0.84) * 2.6)) * s), c: V(0, y, coatRing(B, Math.max(y, hip)).c.z), s: t }; }), 28, { mat: MAT.wool, skin: (_r, _i, _a, p, o) => { B.torsoSkin(p, o); }, disp: (r, _i, a) => (r.s! > 0.85 ? 0.0012 * s * Math.sin(a * 28) : 0.004 * s * Math.sin(a * 3 + r.s! * 5) * ss(0, 0.3, r.s!)), col: (r, _i, a, o) => { const k = r.s! > 1 ? 0.5 : 0.95 + 0.05 * Math.sin(a * 3 + 1); for (let j = 0; j < 3; j++) o[j] = (r.s! > 0.85 ? RIB : KNIT)[j] * k; } }); g.smooth(m);
-}
 /** his socks are a man's, and have slipped */
 function socks(W: Wardrobe): void {
   const { B, gear: g } = W, s = B.s;
@@ -92,5 +83,5 @@ export const BO_BODY: Dressed = {
     ...base, coat: { col: KNIT, trim: RIB, hem: 0.8, flare: 0.012, sleeve: 1.6, wide: 1.25, sash: null, belt: null }, trousers: CORD, legs: { end: 1.5, wide: 0.012, roll: true }, boots: { col: SOCK, top: 1.96, sole: 0.005, soleCol: SOCK },
     hair: { col: hex(0x1c1917), style: 'short' },
   },
-  fittings: (W) => { jumper(W); madeOf(W, MAT.wool, KNIT, RIB); collarOf(W, KNIT, SHIRT); elbow(W, 'L', DARN, 0.02, MAT.wool); socks(W); },
+  fittings: (W) => { jumper(W, KNIT, RIB); madeOf(W, MAT.wool, KNIT, RIB); collarOf(W, KNIT, SHIRT); elbow(W, 'L', DARN, 0.02, MAT.wool); socks(W); },
 };
