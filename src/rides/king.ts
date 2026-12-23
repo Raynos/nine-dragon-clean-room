@@ -66,7 +66,7 @@ export class King implements Mind {
     const { f, b } = this, h = f.fight.hero.pos, g = this.ground(), w = way(f.pos, h), at = Math.atan2(w.x, w.z), due = this.due;
     b.face(h, this.spent > 0 ? 1.2 : 5);
     // (right behind Tao he would be all that one sees of either: he drags himself out to the side, spent or not, as long as he need not bow)
-    const { ride } = this.passing, me = carAt(ride, f.pos), he = carAt(ride, h), ahead = alongAt(ride, me.i, me.l.z) - alongAt(ride, he.i, he.l.z);
+    const { ride } = this.passing, me = carAt(ride, f.pos), he = carAt(ride, h), { way: goes } = this.passing, ahead = goes * (alongAt(ride, me.i, me.l.z) - alongAt(ride, he.i, he.l.z));
     if (ahead < 0.4 && ahead > -3 && Math.abs(me.l.x - he.l.x) < KING.clear && !f.act && due > KING.bow) { const side = Math.abs(he.l.x) > 0.25 ? -Math.sign(he.l.x) : me.l.x < 0 ? -1 : 1; b.go(fromCar(me.pose, { x: side * 1.15, y: CAR.roof, z: me.l.z }), KING.drags); return true; }
     if (this.spent > 0) return true;
     // (in a bend he swings from the high side, downhill)
@@ -78,7 +78,7 @@ export class King implements Mind {
     if (ahead < 0.4 && this.rounds < KING.roundFor && !f.act) {
       this.rounds += M.tick;
       // (first to the side Tao leaves him, then past)
-      const side = Math.abs(he.l.x) > 0.25 ? -Math.sign(he.l.x) : me.l.x < 0 ? -1 : 1, beside = Math.abs(me.l.x - he.l.x) > 0.8, z = beside || ahead > -0.6 ? he.l.z + 2.6 : he.l.z - 0.7;
+      const side = Math.abs(he.l.x) > 0.25 ? -Math.sign(he.l.x) : me.l.x < 0 ? -1 : 1, beside = Math.abs(me.l.x - he.l.x) > 0.8, z = beside || ahead > -0.6 ? he.l.z + goes * 2.6 : he.l.z - goes * 0.7;
       b.go(fromCar(he.pose, { x: side * 1.15, y: CAR.roof, z }), KING.round); return true;
     }
     if (ahead > 1) this.rounds = 0;
@@ -114,10 +114,10 @@ export function blows(level: number, easy = 0): Attack[] {
   const mul = (KING.bite * KING.eases.bite[easy]! * heroHp(level)) / foeHit(level, level, 1), cd = KING.rest * KING.eases.waits[easy]!;
   return [blade('slash', { mul, cd }), blade('backhand', { mul: mul * 0.8, cd, wind: KING.again, chained: true })];
 }
-/** `falls`: how often he has thrown him off, or down */
-export function kingKind(level: number, passing: Passing, ground: () => Ground, falls?: () => number): OwnKind {
+/** `falls`: how often he has thrown him off, or down. `hp`: his health, in that of a common man of his level */
+export function kingKind(level: number, passing: Passing, ground: () => Ground, falls?: () => number, hp = 6.5): OwnKind {
   return {
-    id: 'red_pole', family: 'works', name: 'The Rail King', zh: '', levels: [1, 20], outline: '', asks: 'Under it. Not over, not round.', hp: 6.5, speed: 3.6, keep: 2.4, poise: 99, radius: 0.5, height: 2, elite: true,
+    id: 'red_pole', family: 'works', name: 'The Rail King', zh: '', levels: [1, 20], outline: '', asks: 'Under it. Not over, not round.', hp, speed: 3.6, keep: 2.4, poise: 99, radius: 0.5, height: 2, elite: true,
     attacks: blows(level),
     mind: (f, b) => new King(f, b, passing, ground, falls),
   } as OwnKind;

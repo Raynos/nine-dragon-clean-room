@@ -1,5 +1,5 @@
 // The train of mission 2 in the city, before any story uses it (src/one/m2/line.ts): he fights on its roofs by real keys while it goes, with the hand that misses one sign in
-// three; he drops through the hatch into car nine, fights in it and climbs out by its ladder; he runs off the edge and has to be on it again; it stops before the rock with him on it; and at the end the one at the platform stands there as before.
+// three; he drops through the hatch into car nine, fights in it and climbs out by its ladder; he runs off the edge and has to be on it again; he meets the Rail King there; it stops before the rock with him on it; and at the end the one at the platform stands there as before.
 import { HANDS, eyes } from '../zone/by-keys.mjs';
 export const save = 'after-mission-6', as = { level: 3, coins: 300 }, brings = ['src/one/m2/line.ts'];
 const its = (w) => w.p.evaluate(() => { const { six, men = [], one: { game: { hero, fight } } } = window; return { x: Math.round(six.train.x * 10) / 10, v: Math.round(six.train.v * 10) / 10, aboard: six.aboard, st: hero.st, at: [hero.pos.x, hero.pos.y, hero.pos.z].map((n) => Math.round(n * 10) / 10), hp: Math.round(fight.fighter.hp), men: men.filter((f) => f.alive).length, low: Math.min(99, ...men.filter((f) => f.alive).map((f) => Math.round((f.pos.y - six.point(4, 0, 0).y) * 10) / 10)) }; });
@@ -32,6 +32,17 @@ export default [
     w.check('he wins one of two at least', won > 0, `${won} of 2`);
     await w.p.evaluate(() => { const { six, one: { game: g } } = window; for (const f of window.men ?? []) if (f.alive) g.fight.remove(f); six.puts('foot'); g.cam.yaw = -Math.PI / 2; }); await w.wait(800);
     await w.p.keyboard.down('KeyW'); let up = false; for (let i = 0; i < 30; i++) { await w.wait(200); t = await at(); up ||= t.st === 'climb'; if (t.up > 2.8 && t.st === 'move') break; } await w.p.keyboard.up('KeyW'); await w.wait(500); t = await at(); w.check('he climbs out by the ladder while it rolls', up && t.up > 2.8 && !t.within, text(t)); await w.p.evaluate(() => window.six.nine.hatch(false));
+  }],
+  // (the Rail King: whoever loses stands before him again, up to four times. The arms of the signals are seen by the prompt a story would show, as late and as often as any sign)
+  ['the king', 420, async (w) => {
+    const e = eyes(w.p, (...x) => w.say('  ', ...x), HANDS.slow), is = () => w.p.evaluate(() => { const { king, six, one: { game: { hero, fight } } } = window, r = (n) => Math.round(n * 10) / 10; return { yielded: king.yielded, share: r(king.share * 100), falls: king.falls, ducked: king.ducked, down: fight.fighter.down, way: king.way, x: r(hero.pos.x), up: r(hero.pos.y - king.mine.at.y), on: six.train.ride.aboard, v: r(six.train.v), heard: window.heard.join(' ') }; });
+    await w.p.evaluate(() => { const { six, one: { game: g } } = window; for (const f of window.men ?? []) if (f.alive) g.fight.remove(f); six.train.stands(113.7); six.put(8, 0, 0); window.heard = []; g.fight.fighter.hp = g.fight.fighter.maxHp; window.king = six.king(3, (x) => { if (x.type !== 'arm') window.heard.push(x.type); }); }); await w.wait(1500); await w.p.evaluate(() => window.king.begins());
+    let going = true; const arms = (async () => { for (let seen = 0; going;) { const due = await w.p.evaluate(() => window.king.due).catch(() => null); if (due === null) seen = 0; else if (!seen) { seen = 1; if (Math.random() > HANDS.slow.miss) { await w.p.waitForTimeout(HANDS.slow.react); await w.p.keyboard.press('ShiftLeft', { delay: 60 }); } } await w.p.waitForTimeout(40); } })();
+    let t = null; for (let i = 1; i <= 4; i++) {
+      const r = await e.fight(120, () => false); t = await is(); w.say(`   try ${i}: ${t.yielded ? 'he yields' : `he has ${t.share} of 100 left`} after ${r.secs} s, ${r.blows} blows, ${r.answers} answers, ${r.missed} missed, lowest ${r.low} of ${r.max}`, text(t)); if (t.yielded) break;
+      await w.wait(6000); await w.p.evaluate(() => { const { six, one: { game: g } } = window; if (g.fight.fighter.down) g.fight.revive(g.hero.pos); g.fight.fighter.hp = g.fight.fighter.maxHp; six.again(); }); await w.wait(500);
+    }
+    going = false; await arms; w.check('the Rail King yields within four tries', t.yielded, text(t)); w.check('he is still on the roof with him', t.on !== null && Math.abs(t.up) < 1, text(t)); await w.wait(1500); await w.p.evaluate(() => { window.six.kingless(); });
   }],
   ['falls', 60, async (w) => {
     await w.p.evaluate(() => { const { six, one: { game: g } } = window; for (const f of window.men ?? []) if (f.alive) g.fight.remove(f); six.train.stands(0); six.put(4, 0, 0, 0); six.goes('west', 4); }); await w.wait(1500);

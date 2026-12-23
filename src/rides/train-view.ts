@@ -100,15 +100,16 @@ export class BrakeSparks {
   readonly group = new THREE.Group();
   readonly lights: THREE.PointLight[] = [];
   private readonly mesh: THREE.InstancedMesh; private readonly all: Spark[] = []; private readonly rng = new Rng('brake'); private owed = 0; private t = 0;
-  constructor() {
+  /** `lights`: none in the city, where a new lamp makes every shader anew */
+  constructor(lights = 2) {
     const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }); mat.colorNode = vec3(3.4, 1.25, 0.26);
     this.mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat, MANY); this.mesh.count = 0; this.mesh.frustumCulled = false; this.group.add(this.mesh);
-    for (let i = 0; i < 2; i++) { const l = new THREE.PointLight(0xff8a38, 0, 17, 1.6); this.lights.push(l); this.group.add(l); }
+    for (let i = 0; i < lights; i++) { const l = new THREE.PointLight(0xff8a38, 0, 17, 1.6); this.lights.push(l); this.group.add(l); }
   }
-  /** steel dragged over a roof: a tail of them, low, and away to that side. It says where the blade will come from */
-  scrape(x: number, y: number, z: number, side: number): void {
+  /** steel dragged over a roof: a tail of them, low, away to that side (`out`) and back with the wind (`back`). It says where the blade will come from */
+  scrape(x: number, y: number, z: number, side: number, out = { x: 1, z: 0 }, back = { x: 0, z: -1 }): void {
     const r = (a: number, b: number): number => a + (b - a) * this.rng.next();
-    for (let i = 0; i < 3 && this.all.length < MANY; i++) this.all.push({ p: new THREE.Vector3(x, y, z), v: new THREE.Vector3(side * r(0.2, 2.4), r(0.6, 3.2), -r(2.5, 8)), t: 0, span: r(0.16, 0.42) });
+    for (let i = 0; i < 3 && this.all.length < MANY; i++) { const a = side * r(0.2, 2.4), up = r(0.6, 3.2), b = r(2.5, 8); this.all.push({ p: new THREE.Vector3(x, y, z), v: new THREE.Vector3(out.x * a + back.x * b, up, out.z * a + back.z * b), t: 0, span: r(0.16, 0.42) }); }
   }
   /** `glow` 0 to 1, `car` the frame of the car he is on, `speed` of the train */
   update(dt: number, glow: number, car: THREE.Matrix4, speed: number): void {

@@ -120,6 +120,9 @@ export class Passing {
   private carV = { x: 0, y: 0, z: 0 };
   private hurtT = 0;
   private readonly shell: Shell;
+  /** the way it goes along its line: 1 with the first car ahead, -1 with the last. All that comes is told from there */ way: 1 | -1 = 1; private over = false;
+  /** it goes the other way now */
+  turns(way: 1 | -1): void { this.way = way; this.was.clear(); }
   /** how close the rock will be, where he hangs, in a moment */
   closing = false;
 
@@ -129,7 +132,7 @@ export class Passing {
     (m.arts as Art[]).push(this.duck, new Brace(m), new Climbs(m, this));
     this.shell = new Shell(fight);
     fight.on((e) => {
-      if (e.type !== 'hurt' || !e.tell.attack.heavy || (e.how !== 'down' && fight.fighter.hp > 0)) return;
+      if (this.over || e.type !== 'hurt' || !e.tell.attack.heavy || (e.how !== 'down' && fight.fighter.hp > 0)) return;
       this.throws(e.dx, e.dz);
     });
   }
@@ -137,9 +140,12 @@ export class Passing {
   private tell(e: PassEvent): void { for (const f of this.ears) f(e); }
   private get hero(): Climber { return this.fight.hero as Climber; }
 
+  /** nothing goes by any more */
+  end(): void { this.over = true; this.shell.end(); }
+
   // ---------------------------------------------------------------- where things are
   /** so far along the line somebody there is (m) */
-  along(p: Vec): number { const { i, l } = carAt(this.ride, p); return alongAt(this.ride, i, l.z); }
+  along(p: Vec): number { const { i, l } = carAt(this.ride, p); return this.way * alongAt(this.ride, i, l.z); }
   /** the next beam for somebody there, and in how many seconds */
   due(p: Vec): { beam: Beam; t: number } | null {
     const s = this.along(p), beam = this.course.beams.find((b) => b.s > s);
@@ -158,32 +164,32 @@ export class Passing {
     if (this.hurtT > 0) this.hurtT -= DT;
     this.slips();
     this.keeps();
-    const at = carAt(ride, h.pos), s = alongAt(ride, at.i, at.l.z), up = at.l.y - CAR.roof, here = about(course, s);
+    const at = carAt(ride, h.pos), s = this.way * alongAt(ride, at.i, at.l.z), up = at.l.y - CAR.roof, here = about(course, s);
     this.shell.goes(ride, at.i, here, !this.slip && !h.dead);
     if (h.dead) { this.was.delete(this); return; }
     // the beams that have gone over him since the last tick
     const was = this.was.get(this) ?? s;
     this.was.set(this, s);
     if (s - was > 0 && s - was < 5) for (const b of course.beams) if (b.s > was && b.s <= s) this.beam(b, up, at.l.x);
-    for (const f of this.fight.foes) this.over(f);
+    for (const f of this.fight.foes) this.passes(f);
     this.rock(at, s, up, here);
   }
   private beam(b: Beam, up: number, x: number): void {
     this.tell({ type: 'beam', beam: b });
     const tall = this.low ? 0.8 : 1.72;
     if (up + tall < BEAM.low || up > BEAM.high || Math.abs(x) > BEAM.half + M.bodyRadius) { if (this.low && up > -0.5 && up < 0.5) this.tell({ type: 'ducked', beam: b }); return; }
-    const c = this.ride.cars[0].pose, back = { x: -Math.sin(c.yaw), y: 0, z: -Math.cos(c.yaw) };
+    const c = this.ride.cars[0].pose, back = { x: -this.way * Math.sin(c.yaw), y: 0, z: -this.way * Math.cos(c.yaw) };
     if (!this.fight.fighter.scathe('beam', HITS.beam, back, 9, 'down')) return;
     this.tell({ type: 'struck', what: 'beam' });
     if (!this.hero.grounded) { this.hero.vel.x += back.x * 5; this.hero.vel.z += back.z * 5; }
   }
   /** they know the line and bow to every beam. One who reels does not */
-  private over(f: Foe): void {
+  private passes(f: Foe): void {
     const s = this.along(f.pos), was = this.was.get(f) ?? s;
     this.was.set(f, s);
     if (!f.alive || f.kind.elite || f.yielded || (f.st !== 'stagger' && f.st !== 'broken') || s - was <= 0 || s - was > 5 || !this.course.beams.some((b) => b.s > was && b.s <= s)) return;
     const yaw = this.ride.cars[0].pose.yaw;
-    f.hit({ amount: Math.round(f.maxHp * 0.6), poise: 9, knock: 9, heavy: true, dx: -Math.sin(yaw), dz: -Math.cos(yaw) });
+    f.hit({ amount: Math.round(f.maxHp * 0.6), poise: 9, knock: 9, heavy: true, dx: -this.way * Math.sin(yaw), dz: -this.way * Math.cos(yaw) });
   }
   /** the rock beside him, or the wall of a kitchen, and what is over his head */
   private rock(at: ReturnType<typeof carAt>, s: number, up: number, here: ReturnType<typeof about>): void {
@@ -256,15 +262,16 @@ export class Passing {
 
 /** Rock for the lens alone: two sides and a ceiling that go along with his car, as near as the real ones are there. */
 class Shell {
-  private readonly walls: RAPIER.RigidBody[];
+  private readonly walls: RAPIER.RigidBody[]; private readonly world: RAPIER.World;
   constructor(fight: Fight) {
-    const { world } = fight.phys;
+    const { world } = fight.phys; this.world = world;
     this.walls = [[0.5, 5, 16], [0.5, 5, 16], [6, 0.5, 16]].map(([x, y, z]) => {
       const body = world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(0, -900, 0));
       world.createCollider(RAPIER.ColliderDesc.cuboid(x, y, z).setCollisionGroups(groups(G_SHELL, 0xffff)), body);
       return body;
     });
   }
+  end(): void { for (const w of this.walls) this.world.removeRigidBody(w); }
   /** over the valley there are two as well while he is `on` it: the lens keeps inside the masts, or they would go by between it and him */
   goes(ride: Ride, car: number, here: ReturnType<typeof about>, on: boolean): void {
     const { pose } = ride.cars[car], put = (b: RAPIER.RigidBody, l: Vec | null): void => { const p = l ? fromCar(pose, l) : { x: 0, y: -900, z: 0 }; b.setTranslation(p, false); b.setRotation(pose.rot, false); };
