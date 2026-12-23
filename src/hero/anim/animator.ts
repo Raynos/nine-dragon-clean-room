@@ -155,6 +155,8 @@ const SINKS = 0.04;
 const FOLD = 0.175;
 /** and in a blow no leg is quite straight: of its length. (From straight, a foot that comes 3 cm nearer throws the knee out by 12) */
 const BENT = 0.985;
+/** How straight a leg is under somebody who only stands there: of all its length, hip to ankle. Residents, Ren, Ren with a blade out; and how much less the leg without his weight on it */
+const TALL = { rest: 0.99, ren: 0.972, armed: 0.958, loose: 0.009, /** and no more than this, whatever he does */ end: 0.992 };
 /** a step in brakes: at this speed he still goes so many seconds' worth of it (combat/fighter.ts, stepPace) */
 const COMES = 0.05;
 /** a foot that only comes after the body in a blow: half a stance behind */
@@ -493,10 +495,11 @@ export class Animator {
     if (this.wZip > 0.002) { this.poseZip(this.tmp); p.lerp(this.tmp, this.wZip); }
     if (this.wClimb > 0.002) { this.poseClimb(this.tmp, st, dt, false); p.lerp(this.tmp, this.wClimb); }
     if (this.wLadder > 0.002) { this.poseClimb(this.tmp, st, dt, true); p.lerp(this.tmp, this.wLadder); }
+    let stood = p.hips.y;
     this.city.pose(dt, st, p);
     this.loads.pose(dt, st, p, th, amp);
 
-    this.converse(dt, st, p, (m === 'move' && st.grounded && !moving) || m === 'sit');
+    stood -= p.hips.y; this.converse(dt, st, p, (m === 'move' && st.grounded && !moving) || m === 'sit'); stood += p.hips.y;
 
     // ---- the sword in hand, then any one-shot move
     let act = st.action && st.action.t < ACTIONS[st.action.name].dur ? st.action : null;
@@ -636,6 +639,8 @@ export class Animator {
       this.did = did; this.hit = this.hits;
     }
 
+    // (what a load, a bow, a stance or a landing has him go down by, he goes down by, however straight he stands without it)
+    const bends = Math.max(0, stood - p.hips.y) + Math.max(0, -this.land);
     // ---- the pelvis may not sit higher than planted legs can reach
     if (onGround && this.wDown < 0.5) {
       S.trunk(p);
@@ -661,6 +666,7 @@ export class Animator {
       // the hands were placed from the chest before it sank: they sink with it
       p.handL.pos.y -= this.drop; p.handR.pos.y -= this.drop;
     } else this.drop = damp(this.drop, 0, 12, dt);
+    this.tall(st, p, dt, onGround && m === 'move' && !inBlow && !stiff ? idle * (1 - steady) : 0, bends);
 
     // ---- head and eyes: look where it is going, or at what it is told to
     this.look(dt, st, sinF, cosF, vf, vs, moving);
@@ -967,6 +973,26 @@ export class Animator {
     p.hips.y -= this.sunk; p.handL.pos.y -= this.sunk; p.handR.pos.y -= this.sunk;
   }
   private sunk = 0; private leans = 0;
+  /** Who only stands there stands on his bones: the hips go up until the leg with his weight on it is all but straight (never quite: at the very end of its reach a knee
+   * snaps), and the other one keeps a little more bend. A guard keeps the bend it has. On a slope or a stair the leg whose foot is lower is the one that says how high. */
+  private tall(st: HeroState, p: Pose, dt: number, idle: number, bends: number): void {
+    const { S, s, feet } = this, ready = !!st.armed && !st.travelling, want = ready ? 0 : idle; let up = 0, room = 0, stands = false;
+    if (want > 0.01 || this.rises > 1e-4) {
+      S.trunk(p); const L = S.thigh + S.shin, most = st.travelling ? (st.armed ? TALL.armed : TALL.ren) : TALL.rest; up = room = 0.09 * s;
+      for (const sd of SIDES) {
+        const a = p.foot(sd).pos, h = S.wp[this.rig.id['thigh' + sd]], flat = (a.x - h.x) ** 2 + (a.z - h.z) ** 2, bears = 0.5 + (sd === 'L' ? 0.5 : -0.5) * this.shift, reach = L * (most - TALL.loose * (1 - bears));
+        if (!feet[sd].planted) continue; // (a foot on its way says nothing: the hips come down as the step begins, not all at once)
+        stands = true; up = Math.min(up, a.y + Math.sqrt(Math.max(0, reach * reach - flat)) - h.y); room = Math.min(room, a.y + Math.sqrt(Math.max(0, L * L * TALL.end * TALL.end - flat)) - h.y);
+      }
+      up = stands ? Math.max(0, up - bends) * want : 0;
+    }
+    this.rises = dt > 0 ? damp(this.rises, up, up > this.rises ? 4 : 7, dt) : up;
+    // (what a leg on the ground has not got it does not get, however slowly he settles)
+    this.rises = Math.min(this.rises, Math.max(0, room));
+    if (this.rises < 1e-4) return;
+    p.hips.y += this.rises; p.handL.pos.y += this.rises; p.handR.pos.y += this.rises;
+  }
+  private rises = 0;
   /** how far he went over the floor since the last picture (m) */
   private goneX = 0; private goneZ = 0;
   /** a rear foot whose toe is on the floor and drawn after him, for the spring */
