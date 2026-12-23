@@ -21,8 +21,10 @@ export class TrainView {
   readonly power = uniform(1);
   private readonly parts: THREE.InstancedMesh[] = [];
   private readonly nine: THREE.Mesh;
-  private readonly m = new THREE.Matrix4();
-  constructor() {
+  private readonly m = new THREE.Matrix4(); private readonly back: THREE.Matrix4;
+  /** `turn`: how its cars stand in the world for good, about the upright (rad). The scanned surfaces are read along each car's own axes, and those have to be the world's */
+  constructor(turn = 0) {
+    this.back = new THREE.Matrix4().makeRotationY(-turn);
     const { hx, hz, roof, rails } = CAR, id = new THREE.Matrix4(), body = new Shape(), top = new Shape(), glow = new Bake(), r = new Rng('nine coaches'), pick = (a: number, z: number): number => a + (z - a) * r.next();
     const P = (scan: string, x: number, y: number, z: number, more: Partial<Paint> = {}): Paint => ({ scan, tint: [x, y, z], grime: 0.8, wet: 0.25, ...more }), b = { box: (_: THREE.Matrix4, x: number, y: number, z: number, hx: number, hy: number, hz: number, c: Paint): void => body.box([x - hx, y - hy, z - hz], [x + hx, y + hy, z + hz], c, { bevel: Math.min(hx, hy, hz) > 0.02 ? 0.012 : 0 }) };
     const green = P('metal-green', 1.7, 2, 1.7), cream = P('plain', 0.42, 0.35, 0.22, { wet: 0.2 }), dark = P('metal-flaking', 0.7, 0.7, 0.75), steel = P('metal-flaking', 1.5, 1.5, 1.5), brass = P('plain', 0.32, 0.2, 0.06, { metal: 0.7, wet: 0.6 });
@@ -65,7 +67,7 @@ export class TrainView {
     b.box(id, 0, roof - 0.06, hz + CAR.gap / 2, hx - 0.25, 0.04, CAR.gap / 2 + 0.1, steel);
     const tint = attribute('color', 'vec3') as unknown as ReturnType<typeof vec3>, plain = new THREE.MeshStandardNodeMaterial({ metalness: 0.15, roughness: 0.6 }); plain.colorNode = (attribute('aTint', 'vec4') as unknown as { rgb: ReturnType<typeof vec3> }).rgb.mul(mx_noise_float(positionGeometry.mul(3)).mul(0.05).add(0.12));
     const lamp = new THREE.MeshBasicNodeMaterial(); lamp.colorNode = tint.mul(this.power.mul(0.985).add(0.015));
-    for (const [g, mat] of [[body.build(), plain], [top.build(), plain], [glow.geometry(), lamp]] as const) { const mesh = new THREE.InstancedMesh(g, mat, CARS); mesh.frustumCulled = false; mesh.receiveShadow = mat !== lamp; mesh.castShadow = mat !== lamp && this.parts.length === 0; this.parts.push(mesh); this.group.add(mesh); }
+    for (const [g, mat] of [[body.build(), plain], [top.build(), plain], [glow.geometry(), lamp]] as const) { if (turn) g.rotateY(turn); const mesh = new THREE.InstancedMesh(g, mat, CARS); mesh.frustumCulled = false; mesh.receiveShadow = mat !== lamp; mesh.castShadow = mat !== lamp && this.parts.length === 0; this.parts.push(mesh); this.group.add(mesh); }
     const c = document.createElement('canvas'); c.width = 256; c.height = 384; const x = c.getContext('2d')!; x.fillStyle = '#e9e4d4'; x.font = '700 400px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('9', 128, 200);
     x.globalCompositeOperation = 'destination-out'; const rng = new Rng('nine'); for (let i = 0; i < 420; i++) { x.globalAlpha = rng.next() * 0.7; x.fillRect(rng.next() * 256, rng.next() * 384, rng.next() * 9, 1 + rng.next() * 3); }
     const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
@@ -82,7 +84,7 @@ export class TrainView {
   }
   /** every coach where it is, in the frame everything is drawn in */
   draw(cars: readonly THREE.Matrix4[]): void {
-    for (const p of this.parts) { cars.forEach((m, i) => { p.setMatrixAt(i, m); this.stand[i].set(m.elements[12], m.elements[13], m.elements[14], 0); }); p.instanceMatrix.needsUpdate = true; }
+    for (const p of this.parts) { cars.forEach((m, i) => { p.setMatrixAt(i, this.m.multiplyMatrices(m, this.back)); this.stand[i].set(m.elements[12], m.elements[13], m.elements[14], 0); }); p.instanceMatrix.needsUpdate = true; }
     // (to be read by somebody who looks towards the front)
     this.nine.matrix.copy(cars[NINE]).multiply(this.m.makeRotationFromEuler(new THREE.Euler(-Math.PI / 2, 0, Math.PI)).setPosition(0, CAR.roof + 0.014, -4.6)); this.nine.matrixWorldNeedsUpdate = true;
   }

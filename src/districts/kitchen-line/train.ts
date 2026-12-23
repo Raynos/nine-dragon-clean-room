@@ -2,6 +2,7 @@
 // it is light: two draws for all nine, the bodies and the lit windows.
 import * as THREE from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { line } from '../../rides/city-train';
 
 /** the track in the city's metres: its middle, the top of its rails, and the two cliffs it comes out of */
 const TRACK = { z: -0.7, y: 278.05, from: -205, to: 204 } as const, CARS = 9, PITCH = 18.9, SPEED = 17, /** seconds between the last car of one and the first of the next */ PAUSE = 26;
@@ -28,7 +29,7 @@ export class Passing {
   step(dt: number): void {
     this.t += dt; const long = TRACK.to - TRACK.from, whole = long + CARS * PITCH, turn = PAUSE + whole / SPEED, n = Math.floor(this.t / turn), back = n % 2 === 1, gone = (this.t - n * turn - PAUSE) * SPEED; let on = 0;
     for (let i = 0; i < CARS; i++) { const s = gone - i * PITCH - PITCH / 2; if (s < 0 || s > long) continue; this.m.makeTranslation(back ? TRACK.to - s : TRACK.from + s, TRACK.y, TRACK.z); for (const p of this.parts) p.setMatrixAt(on, this.m); on++; }
-    this.group.visible = on > 0; for (const p of this.parts) { p.count = on; p.instanceMatrix.needsUpdate = true; }
+    /* (there is one train on the line) */ this.group.visible = on > 0 && !line.taken; for (const p of this.parts) { p.count = on; p.instanceMatrix.needsUpdate = true; }
   }
   /** It is wanted now: out of the rock at once, unless one is on its way already */
   comes(): void { if (this.group.visible) return; const turn = PAUSE + (TRACK.to - TRACK.from + CARS * PITCH) / SPEED; this.t = Math.floor(this.t / turn) * turn + PAUSE; this.step(0); }

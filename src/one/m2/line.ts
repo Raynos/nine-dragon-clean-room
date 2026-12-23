@@ -1,0 +1,81 @@
+// The 6:10 in the city, for whoever has a story on it: the train that stands at the platform of Station Road, and goes from there over the whole city to
+// the western cliff, with him and a fight on its roofs. Its rules are src/rides/city-train.ts, its picture src/rides/train-view.ts; here they come
+// together in the one game, as mission 1's cable cars do (src/one/m1/line.ts).
+//
+//   const six = new SixTen(game);              it takes the place of the one at the platform, and of the one that passes far off
+//   await six.readies();                       its surfaces and shaders, while nobody looks
+//   six.on(true);                              he is at it: it moves, carries him and catches him
+//   six.put(4, 0, -3);                         on the roof of car 4 (0 is the first, by the eastern tunnel; 8 wears the white 9), 3 m from its middle
+//   fight.spawn(kind, level, six.point(4, 0, 4), { nav: six.roofs })
+//   six.goes('west', 4);  six.halts();  six.runs([{ x: 40, secs: 12 }]);    `runs`: west, with halts at signals, and in the end it stands before the rock
+//   in the part's own draw: six.draw(dt, k);   in its end: six.stop();
+import * as THREE from 'three/webgpu';
+import type { Wear } from '../../../pages/one/stage';
+import type { Game } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
+import { Rides } from '../../core/rides';
+import { M } from '../../metrics';
+import type { Back } from '../../move/back';
+import { CarHooks, WayBack } from '../../move/cars';
+import { CityTrain, line, TRACK, type End } from '../../rides/city-train';
+import { RAIL_SCANS } from '../../rides/rail-skin';
+import { CAR, IRONS, type Roofs } from '../../rides/train';
+import { TrainView } from '../../rides/train-view';
+
+/** what the page's own game has, and a test's has not */
+interface Dressed { screen?: { wear?: Wear }; view?: { makes?(o: THREE.Object3D): Promise<void> } }
+/** m under its roofs: from there on he has fallen; s he may stand beside it or under it; and s between two looks whether the platform is clear */
+const UNDER = 12, LOW = 3, LOOKS = 1;
+/** m/s: slow enough that the city stays round a whole fight, 300 m of it */ export const PACE = 4;
+export interface Signal { /** where the middle of the train stands (x) */ x: number; /** so long (s) */ secs: number }
+
+export class SixTen {
+  readonly train: CityTrain; private readonly rides: Rides; private readonly view = new TrainView(Math.PI / 2); private readonly hooks = new CarHooks(); private readonly way: WayBack;
+  private readonly cars: THREE.Matrix4[]; private was: { hooks: Game['hero']['moreHooks']; aboard: Back['aboard'] } | null = null;
+  private low = 0; private looked = 0; private plan: Signal[] = []; private waits = 0; private pace = PACE;
+  constructor(readonly city: Game) {
+    this.rides = new Rides(city.fight.phys, []); this.train = new CityTrain(city.fight.phys, this.rides, city.fight); this.way = new WayBack(city.hero, this.rides.rides); this.way.fight = city.fight;
+    this.hooks.add(this.train.ride, IRONS); this.cars = this.train.ride.cars.map(() => new THREE.Matrix4()); line.taken = true; this.train.clears(); this.view.group.name = 'the 6:10 on its way'; city.scene.add(this.view.group); this.draw(0, 1);
+  }
+  /** Its scanned surfaces and its shaders, before the first picture of it: until then it is painted plainly. Call it while nobody looks */
+  async readies(): Promise<void> {
+    const { screen, view } = this.city as unknown as Dressed, wear = screen?.wear; if (wear) { await wear.scans.add(RAIL_SCANS); this.view.dress(wear, 0.1); } await view?.makes?.(this.view.group);
+  }
+  /** the ground for whoever fights on it */
+  get roofs(): Roofs { return this.train.roofs; }
+  get aboard(): boolean { return this.train.aboard; }
+  /** a place on the roof of car `i`: `z` towards the east of its middle, `x` towards the north */
+  point(i: number, x: number, z: number): Vec { return this.roofs.point(i, x, z); }
+  /** him, there, looking west (or whichever way) */
+  put(i: number, x: number, z: number, facing = -Math.PI / 2): void { const at = this.point(i, x, z); this.city.put({ at: { ...at, y: at.y + 0.04 }, facing }); this.train.ride.aboard = i; this.low = 0; }
+
+  goes(way: End, pace = PACE, x: number | null = null): boolean { this.plan = []; return this.train.goes(way, pace, x); }
+  halts(): void { this.plan = []; this.train.halts(); }
+  /** west, slowly, with a halt at every signal */
+  runs(signals: readonly Signal[] = [], pace = PACE): void { this.plan = [...signals]; this.pace = pace; this.waits = this.plan[0]?.secs ?? 0; this.train.goes('west', pace, this.plan[0]?.x ?? null); }
+  private signals(): void {
+    const { train, plan } = this; if (!plan.length || train.v > 0 || train.left > 0.05 || (this.waits -= M.tick) > 0) return;
+    plan.shift(); this.waits = plan[0]?.secs ?? 0; train.goes('west', this.pace, plan[0]?.x ?? null);
+  }
+
+  /** while he is at it: it moves and carries him, his line takes its irons, and a fall ends on it again */
+  on(yes: boolean): void {
+    const { city } = this, back = (city as unknown as { back?: Back }).back; if (yes === !!this.was) return;
+    if (yes) { this.was = { hooks: city.hero.moreHooks, aboard: back?.aboard ?? null }; this.hooks.give(city.hero); if (back) back.aboard = () => this.way.find(); city.moves = () => this.moves(); city.aboard = () => this.train.aboard; return; }
+    city.hero.moreHooks = this.was!.hooks; if (back) back.aboard = this.was!.aboard; this.was = null; city.moves = city.aboard = null;
+  }
+  private moves(): void {
+    const { city, train } = this, { hero, fight } = city; if ((this.looked += M.tick) > LOOKS) { this.looked = 0; train.clears(); } this.signals();
+    city.cam.ease(this.rides.tick(hero)); train.moved(); this.hooks.moved(); this.way.tick();
+    if ((city as { filmed?: boolean }).filmed || hero.dead) return; const y = this.point(0, 0, 0).y;
+    if (!hero.grounded) { if (!hero.hook && hero.pos.y < y - UNDER) hero.die(hero.drop); return; }
+    // (beside it lies a ledge from which nobody gets up again: after a while there he is on the roof he fell from, as far from the men as it goes)
+    this.low = !train.aboard && hero.pos.y < y - 1 ? this.low + M.tick : 0; if (this.low < LOW) return; this.low = 0;
+    const to = this.way.find(); if (to) { city.put({ at: { ...to.at, y: to.at.y + 0.04 }, facing: to.facing }); return; }
+    const at = this.roofs.nearest(hero.pos), men = fight.foes.filter((f) => f.alive); if (at && !men.some((f) => Math.hypot(f.pos.x - at.x, f.pos.z - at.z) < CAR.hx)) city.put({ at: { ...at, y: at.y + 0.04 }, facing: hero.facing });
+  }
+  private readonly q = new THREE.Quaternion(); private readonly at = new THREE.Vector3(); private readonly one = new THREE.Vector3(1, 1, 1);
+  /** Once a picture, `k` of the way from the last tick to the next. A car that is whole in the rock is not drawn: behind the cliff lies the open sea */
+  draw(_dt: number, k = 1): void { this.train.ride.cars.forEach(({ pose, prev }, i) => { if (pose.x < TRACK.from - CAR.hz || pose.x > TRACK.to + CAR.hz) { this.cars[i]!.makeScale(0, 0, 0); return; } this.cars[i]!.compose(this.at.set(prev.x + (pose.x - prev.x) * k, pose.y, pose.z), this.q.set(pose.rot.x, pose.rot.y, pose.rot.z, pose.rot.w), this.one); }); this.view.draw(this.cars); }
+  stop(): void { this.on(false); line.taken = false; this.train.end(); this.view.group.removeFromParent(); this.view.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); }
+}
