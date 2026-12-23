@@ -4,7 +4,9 @@ import { beforeAll, expect, it } from 'vitest';
 import { Physics } from '../../src/core/physics';
 import { fallen, ground, searchers, spots } from '../../src/districts/red-door/fallen';
 import { Block } from '../../src/look/kit/block';
-import { spot } from '../../src/look/street/where';
+import { ALONG, spot } from '../../src/look/street/where';
+import { Bot } from '../bot';
+import { Place } from '../../src/core/place';
 
 let phys: Physics; const f = fallen(), { solids } = f;
 /** the first thing under a place, from `up` metres over the paving */
@@ -16,6 +18,13 @@ it('leaves two metres free along the rail, from the south to the north', () => {
 });
 it('goes up by the treads, never higher than a step at once, to the boards on the top', () => {
   let was = 0; for (let z = 16.6; z > -0.2; z -= 0.1) { const y = under(13.5, z); expect(y - was, `at ${z.toFixed(1)}`).toBeLessThan(0.5); was = Math.max(y, was - 0.5); } expect(was).toBeGreaterThan(8);
+});
+it('lets the hero himself walk up them, by the forward key alone, wherever he starts across their width', () => {
+  const place = new Place(phys, { solids: [], anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 300, z: 0 } }), m = spots['heap-foot'];
+  for (const off of [-0.4, 0, 0.4]) {
+    const b = new Bot(place, { x: m.at.x + ALONG.u[0] * off, y: m.at.y, z: m.at.z + ALONG.u[1] * off }, m.facing); b.stick(-ALONG.out[0], -ALONG.out[1]);
+    expect(b.run(8, () => b.hero.pos.y > spot(0, 0)[1] + 8), `${off} m beside the middle: ${(b.hero.pos.y - spot(0, 0)[1]).toFixed(1)} m high`).toBe(true); b.remove();
+  }
 });
 it('holds up everybody who searches, and the two spots', () => {
   const all = [...searchers.stands.map((p) => [p.id, p.at] as const), ...searchers.rounds.flatMap((p) => p.along.map((a) => [p.id, a] as const)), ...Object.entries(spots).map(([k, m]) => [k, m.at] as const)];

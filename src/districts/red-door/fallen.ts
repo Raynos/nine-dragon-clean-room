@@ -19,7 +19,7 @@ import { ALONG, spot } from '../../look/street/where';
 import type { People } from '../../zone/people';
 
 const WET = 0.6, DARK: Paint = { scan: 'concrete-dark', tint: [1.1, 1.05, 1], grime: 0.9, wet: WET }, OLD: Paint = { scan: 'concrete-stained', tint: [0.95, 0.84, 0.72], grime: 0.8, wet: WET }, BRICK: Paint = { scan: 'tile-brown', tint: [1.1, 0.72, 0.58], grime: 0.8, wet: WET }, IRON: Paint = { scan: 'metal-flaking', tint: [0.6, 0.42, 0.34], grime: 0.8, wet: WET };
-const WOOD: Paint = { scan: 'wood-planks', tint: [0.8, 0.62, 0.46], grime: 0.7, wet: 0.4 }, TIN: Paint = { scan: 'metal-sheet', tint: [0.42, 0.12, 0.09], wet: 0.8, grime: 0.8 }, RED: Paint = { scan: 'wood-planks', tint: [1.5, 0.09, 0.06], wet: 0.4, grime: 0.4 }, LIT: Paint = { scan: 'plain', tint: [1, 0.86, 0.62], glow: 1 }, SHEET: Paint = { scan: 'plain', tint: [0.4, 0.39, 0.36], wet: 0.35 };
+const WOOD: Paint = { scan: 'wood-planks', tint: [0.8, 0.62, 0.46], grime: 0.7, wet: 0.4 }, TIN: Paint = { scan: 'metal-sheet', tint: [0.42, 0.12, 0.09], wet: 0.8, grime: 0.8 }, RED: Paint = { scan: 'wood-planks', tint: [1.5, 0.09, 0.06], wet: 0.4, grime: 0.4 }, LIT: Paint = { scan: 'plain', tint: [1, 0.86, 0.62], glow: 1 }, SHEET: Paint = { scan: 'plaster-mossy', tint: [0.36, 0.42, 0.34], wet: 0.35, grime: 0.8 };
 const PAPERS: readonly Paint[] = ([['plaster-pink', 1.15, 0.86, 0.76], ['plaster-teal', 0.8, 1.05, 0.95], ['plaster-mossy', 1.1, 1.05, 0.8], ['concrete-plain', 1.25, 1.1, 0.82], ['tile-white', 0.85, 0.95, 0.95], ['plaster-pink', 1, 0.62, 0.5], ['plaster-teal', 0.62, 0.8, 1.05]] as const).map(([scan, a, b, c]) => ({ scan, tint: [a, b, c], grime: 0.6 }));
 
 /** Where they cleared it away: from this x to that one everything beyond z. The rail steps inwards towards the north, and so does the cut: about 2 m stay free before it */
@@ -44,18 +44,19 @@ export const spots: Readonly<Record<'heap-foot' | 'heap-top', Mark>> = { 'heap-f
 const top = BOARDS[1].y, low = BOARDS[0].y;
 /** who searches, and who waits. They stand where it is level: on the boards, the cleared way and the paving */
 export const searchers: People = {
+  // (kept free for mission 7: x 16.5, z 14.2; a line of people from x 14 to 19.5 at z 18; a screen at x 19.6, z 15.5)
   stands: [
     { id: 'digs-top', at: vec(2.2, top, -2.9), facing: IN, does: 'sack', voice: 'porter', dry: true },
     { id: 'calls-top', at: vec(3.9, top, -2), facing: OUT + 0.5, does: 'point', voice: 'shop', dry: true },
     { id: 'digs-low', at: vec(8.4, low, 9.5), facing: IN, does: 'crate', voice: 'tiles', dry: true },
     { id: 'listens', at: vec(9.7, low, 10), facing: NORTH + 0.4, does: 'listen', voice: 'bun', dry: true },
     { id: 'foreman', at: vec(15.4, 0, 16.2), facing: IN - 0.5, does: 'point', voice: 'porter', dry: true },
-    { id: 'waits', at: vec(17.4, 0, 16), facing: IN - 0.7, does: 'fold', voice: 'granny' },
-    { id: 'waits-too', at: vec(18.4, 0, 15.6), facing: IN - 0.8, does: 'behind', voice: 'bun' },
+    { id: 'waits', at: vec(18.1, 0, 13.9), facing: IN, does: 'fold', voice: 'granny' },
+    { id: 'waits-too', at: vec(18.8, 0, 14.1), facing: IN + 0.2, does: 'behind', voice: 'bun' },
   ],
   rounds: [
     { id: 'carries', along: [vec(12.6, 0, 16.2), vec(6, 0, 15.8), vec(1, 0, 14.1), vec(-6, 0, 12.6), vec(-13, 0, 11)], carries: 'sack', voice: 'porter', pace: 1, stops: [{ at: 0, secs: 8 }, { at: 4, secs: 7 }], dry: true },
-    { id: 'brings', along: [vec(19.5, 0, 15.2), vec(14.6, 0, 16.5), vec(8, 0, 15.9)], carries: 'crate', voice: 'skewer', pace: 0.9, stops: [{ at: 0, secs: 10 }, { at: 2, secs: 6, does: 'hip' }], dry: true },
+    { id: 'brings', along: [vec(18.9, 0, 16.9), vec(14.6, 0, 16.7), vec(8, 0, 15.9)], carries: 'crate', voice: 'skewer', pace: 0.9, stops: [{ at: 0, secs: 10 }, { at: 2, secs: 6, does: 'hip' }], dry: true },
   ],
 };
 
@@ -80,7 +81,8 @@ function workLamp(s: Shape, x: number, y: number, z: number, turn: number, aim: 
 /** a sheet over what they found, with bricks on its corners */
 function sheet(s: Shape, x: number, z: number, w: number, d: number, yaw: number, high: number): void {
   s.at([x, Math.max(0, heapTop(x, z) ?? 0), z], yaw, () => {
-    const n = 8, at = (i: number, k: number): V3 => { const u = (i / n) * 2 - 1, v = (k / n) * 2 - 1, r = Math.max(Math.abs(u), Math.abs(v)); return [(u * w) / 2, 0.012 + high * Math.min(1, (1 - r) * 2.6) * (0.72 + 0.28 * hash2(i * 3 + 1, k * 5 + Math.round(z))), (v * d) / 2]; };
+    // (rounded over what lies under it, with long folds down to its edge: small faces and even heights, or it looks like folded paper)
+    const n = 18, at = (i: number, k: number): V3 => { const u = (i / n) * 2 - 1, v = (k / n) * 2 - 1, r = Math.min(1, Math.hypot(u, v * 0.92)), lump = Math.cos((r * Math.PI) / 2) ** 0.8, fold = Math.sin(Math.atan2(v, u) * 7 + x) * 0.05 * r * (1 - r * 0.6); return [(u * w) / 2, 0.014 + Math.max(0, high * (lump * (0.86 + 0.14 * Math.sin(u * 4.1 + z)) + fold)), (v * d) / 2]; };
     for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) s.quad(at(i, k + 1), at(i + 1, k + 1), at(i + 1, k), at(i, k), SHEET);
     for (const [a, b] of [[-1, 1], [1, 1], [1, -1]] as const) s.box([(a * w) / 2 - 0.1, 0.01, (b * d) / 2 - 0.06], [(a * w) / 2 + 0.1, 0.08, (b * d) / 2 + 0.06], BRICK, { bevel: 0.01 });
   });
@@ -115,7 +117,7 @@ function heap(s: Shape): void {
     for (let i = 0; i < 14; i++) if (i % 5 !== 3) s.box([-1.8 + i * 0.27 - 0.026, -0.14, 1.28], [-1.8 + i * 0.27 + 0.026, -0.09, 1.33], { scan: 'plain', tint: [0.3, 0.27, 0.22], wet: 0.8 }, { bevel: 0.01 });
   }, new Quaternion().setFromEuler(new Euler(0.72, 0, 0.2)));
   s.at([-7.6, (heapTop(-7.6, 9.6) ?? 0) + 0.3, 9.6], 35, () => s.box([-1.5, -0.47, -0.05], [1.5, 0.47, 0.05], RED, { bevel: 0.02 }), new Quaternion().setFromEuler(new Euler(-0.75, 0, 0.3)));
-  sheet(s, 16.4, 13.6, 1.7, 1.1, 8, 0.42); sheet(s, 18.2, 13.2, 1.5, 1.2, -12, 0.5);
+  sheet(s, 18.2, 12.5, 1.7, 1.1, 8, 0.42); sheet(s, 20, 13, 1.5, 1.2, -12, 0.5);
   rooms(s, 15.98, -0.4, 6.6, 18);
   // the light they dig by, and lanterns along the cleared way and on the treads
   workLamp(s, 11.9, 0, 16.2, 150, [9.4, 6.9, 12.4]); workLamp(s, BOARDS[1].x + 1.2, top, BOARDS[1].z + 0.6, 200, [2, top + 2.6, -4]); s.lamp({ at: [-9, 7.6, 9], colour: [1, 0.72, 0.46], power: 34, reach: 13, kind: 'lamp' });
