@@ -1,0 +1,43 @@
+// Whoever plays a mission in a test, in the running page: he thinks as there, and what his hands do goes out as real key events. For the walks in tools/walks,
+// which bring him into the page (tools/walk.mjs, `brings`). No test is in here.
+import type { Playing } from '../../pages/one/types';
+import { Hand } from '../../src/combat/bot';
+import type { Action } from '../../src/core/input';
+import type { Bare } from './m12-bare';
+
+/** One beat while it is played. `hand` and `look` are his; what he does with them goes to the fight (tests) or to the keys (the page) */
+export interface Now { id: string; g: Bare; p: Playing; t: number; tries: number; hand: Hand; look: { yaw: number; pitch: number }; pressed: number; /** his own way of playing this beat, tick by tick; null: he goes where `acts` sends him */ think: (() => void) | null }
+export interface Plays { /** a beat has begun */ begins(n: Now): void; /** one tick of it: `hand` and `look` are set afterwards */ acts(n: Now): void }
+export const now = (id: string, g: Bare, p: Playing, tries: number, look: Now['look']): Now => ({ id, g, p, t: 0, tries, hand: new Hand(), look, pressed: -9, think: null });
+
+const CODE: Partial<Record<Action, string>> = { attack: 'KeyC', heavy: 'KeyV', parry: 'KeyX', dodge: 'ShiftLeft', sprint: 'ShiftLeft', jump: 'Space', interact: 'KeyE', grapple: 'KeyQ' }, DT = 1 / 60;
+interface Page { game: Bare & { line: string | null }; playing: Playing | null; veiled: boolean; words: { talking: boolean }; run: { phase: string; over: boolean; beat: { id: string } | null } }
+export interface Told { beat: string; phase: string; over: boolean; at: string; hp: number; foes: number; tries: Record<string, number>; took: Record<string, number>; keys: number; broke: string | null }
+
+/** From now on he plays, picture by picture. Gives back how to ask him, and how to make him stop */
+export function byKeys(who: Plays): { told(): Told; stop(): void } {
+  const one = (): Page => (window as unknown as { one: Page }).one, down = new Set<string>(), had = new Map<string, number>(), since = new Map<string, number>(), tries: Record<string, number> = {}, took: Record<string, number> = {}; let n: Now | null = null, was: unknown = null, talk = 0, keys = 0, t = 0, broke: string | null = null, going = true;
+  const key = (c: string, on: boolean): void => { if (on === down.has(c)) return; if (on) down.add(c); else down.delete(c); window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c, bubbles: true })); keys++; };
+  const free = (): void => { for (const c of [...down]) key(c, false); had.clear(); since.clear(); };
+  /** his stick is said for where he looks; the keys go by where the lens looks, and that comes round after him */
+  const flush = (h: Hand, look: Now['look']): void => {
+    const c = one().game.cam, off = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a)); c.yaw += off(look.yaw - c.yaw) * 0.2; c.pitch += (look.pitch - c.pitch) * 0.2;
+    const a = look.yaw - c.yaw, x = h.move.x * Math.cos(a) - h.move.y * Math.sin(a), y = h.move.x * Math.sin(a) + h.move.y * Math.cos(a); key('KeyW', y > 0.38); key('KeyS', y < -0.38); key('KeyD', x > 0.38); key('KeyA', x < -0.38);
+    for (const [act, code] of Object.entries(CODE)) {
+      const at = (h as unknown as { pressed: Map<string, number> }).pressed.get(act), held = h.isHeld(act as Action);
+      if (at !== undefined && at !== had.get(act)) { had.set(act, at); key(code, false); key(code, true); since.set(act, t); } else if (since.has(act) && !held && t - since.get(act)! > 0.05) { key(code, false); since.delete(act); }
+    }
+  };
+  function step(): void {
+    t += DT; const o = one(), g = o?.game, p = o?.playing; if (!g || !p || o.veiled || o.run.phase !== 'on') { free(); return; }
+    if (p !== was) { was = p; free(); const id = o.run.beat!.id; tries[id] = (tries[id] ?? 0) + 1; n = now(id, g, p, tries[id]! - 1, { yaw: g.cam.yaw, pitch: g.cam.pitch }); who.begins(n); }
+    const m = n!; m.t += DT; took[m.id] = (took[m.id] ?? 0) + DT;
+    if (o.words.talking) { free(); if ((talk += DT) > 0.8) { talk = 0; key('KeyE', true); } return; }
+    who.acts(m); flush(m.hand, m.look);
+  }
+  const loop = (): void => { if (!going) return; try { step(); } catch (e) { broke = String((e as Error).stack ?? e).slice(0, 500); going = false; free(); return; } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  return {
+    told() { const { run, game } = one(), p = game?.hero?.pos, f = game?.fight; return { beat: run.beat?.id ?? '', phase: run.phase, over: run.over || run.phase === 'over', at: p ? [p.x, p.y, p.z].map((v) => v.toFixed(1)).join(' ') : '', hp: f ? Math.round((100 * f.fighter.hp) / f.fighter.maxHp) : 0, foes: f?.foes.filter((q) => q.alive).length ?? 0, tries, took: Object.fromEntries(Object.entries(took).map(([k, v]) => [k, +v.toFixed(1)])), keys, broke }; },
+    stop() { going = false; free(); },
+  };
+}
