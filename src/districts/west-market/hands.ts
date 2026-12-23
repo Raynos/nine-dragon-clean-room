@@ -22,7 +22,7 @@ export const HANDS: readonly Hand[] = [
   // what is weighed and carried
   ['platform-scale', 1.2, -8.7, 20], ['loading-basket', 0, -9.7, 15], ['hamper', 2, -9.4, 0], ['hamper', 1.4, -9.9, 40], ['back-basket', -5.1, -7.4, 30], ['jute-sack', -1.4, -7.6, 60], ['jute-sack', -.9, -7.9, 10], ['rope-coils', 8.6, -10.6, 10], ['market-bench', -16.4, -8.4, 90], ['greens-basket', 21.6, -5.1, 0], ['greens-basket', 22.2, -5.2, 40], ['citrus-crate', 23.4, -5.7, 5], ['rice-jar', -5.4, -13.4, 0], ['rice-jar', -4.8, -13.5, 50], ['rice-tub', -4.2, -13.3, 0], ['fish-basket', 29.4, -7.1, 0], ['fish-basket', 30.2, -7.2, 20], ['mushroom-tray', 37.6, -7.8, 0], ['hanging-balance', -9.9, -13.3, 0],
   // the noodle counter, with the pot and the steamer beside it, and the trader's
-  ['tea-counter', 19.1, -5.5, 0], ['steamer', 18.45, -5.6, 10, 1.1], ['soup-boiler', 20.9, -6.2, 0], ['tea-counter', 38, -6, 0], ['rope-coils', 37.4, -6.1, 20, 1.1],
+  ['tea-counter', 17.3, -5.6, 0], ['steamer', 16.65, -5.7, 10, 1.1], ['soup-boiler', 19.1, -6.3, 0], ['tea-counter', 38, -6, 0], ['rope-coils', 37.4, -6.1, 20, 1.1],
   // the toll at the bridge's end: two crates with a carrying pole on them (dressing.ts), beside the way
   ['freight-crate', -6.1, 2.75, 0], ['freight-crate', -7.9, 2.7, 8],
   // the painted gate, and the yard behind it where loads wait
