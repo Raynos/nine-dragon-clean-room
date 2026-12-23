@@ -20,7 +20,7 @@ import { faceTexture } from './facetex';
 import { gangPieces } from './gang';
 import { mask } from './opera';
 import { tradePieces } from './trades';
-import { COURIER_OUTFIT, SWORD, besideJacket, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
+import { COURIER_OUTFIT, SWORD, besideJacket, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, tucks, type Outfit, type Wardrobe } from './garments';
 
 const _s = new THREE.Vector3(), _q = new THREE.Quaternion();
 type Deck = { x: number; y: number; z: number; yaw: number };
@@ -252,17 +252,18 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   const p = resolveParams(params, seed), T = TIERS[tier];
   const out = opts.outfit ?? COURIER_OUTFIT;
   const rig = buildRig(p, opts.bare ? 0 : out.boots.sole, T.fingers);
-  const body = makeBody(rig, p, T.q);
   const courier = !opts.bare && out === COURIER_OUTFIT && (tier === 'hero' || tier === 'heroPhone');
+  const body = makeBody(rig, p, T.q, !courier);
   const head = opts.head ?? buildHead(body, { normals: tier === 'hero' || tier === 'heroPhone', hair: opts.bare ? undefined : hairUnder(out), courier });
   if (!opts.face && typeof head.marks.uvOf !== 'function') throw new Error('a head built elsewhere has lost the functions the face is painted with: give `face` too');
   const hero = new Hero(rig, body, tier, seed, head.marks);
-  hero.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26));
+  hero.anim.stoop = p.stoop ?? Math.min(1, Math.max(0, (p.age - 58) / 26));
   // a long coat on a woman's frame: the skirt hangs from hips that are wider than the shoulders the arms hang from
   { const c = (opts.outfit ?? COURIER_OUTFIT).coat; hero.anim.armOut = !c ? 0 : c.hem < 0.48 ? 0.11 * p.sex : c.hem < 0.85 ? besideJacket(body, c) : 0; }
   const skin = new Geo(), gear = new Geo(), cloth = new ClothGeo();
   const W: Wardrobe = { B: body, gear, cloth, sim: hero.sim, sheets: hero.sheets, out,
     courier };
+  let dressed = 0;
   // (a machine's arm is the same arm in metal: gang.ts)
   const chrome = opts.bare ? null : out.chrome ?? null, metal = (sd: 'L' | 'R'): boolean => !!chrome && sd === 'R';
   for (const sd of ['L', 'R'] as const) {
@@ -293,7 +294,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     };
     trousers(W);
     piece('boots', () => boots(W));
-    if (!out.stripped) piece('coat', () => { coatUpper(W); sleeves(W); });
+    if (!out.stripped) piece('coat', () => { coatUpper(W); sleeves(W); dressed = gear.verts; });
     if (out.bracers) piece('bracers', () => bracers(W));
     sashBelt(W);
     if (W.courier) roadKit(W);
@@ -322,6 +323,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   const wornGeo = gear.tris ? gear : skin;
   const maskStart = wornGeo.idx.length - maskIndices;
   if (opts.fittings) opts.fittings({ ...W, gear: wornGeo });
+  if (dressed && !courier && !opts.oneBody && T.q >= 0.45 && out.coat.sleeve >= 0.6) tucks(W, dressed);
   // (a man with his arms bare to the shoulder has the skin of them painted: veins, hair, sun)
   const armsBare = !opts.bare && !opts.oneBody && (!!out.stripped || (!courier && !out.gloves && out.coat.sleeve < 0.6)), bareMat = armsBare ? heroMaterial({ arm: true }) : mats;
   if (armsBare) { hero.uniforms.push(bareMat.uniforms); for (const g of [skin, gear]) for (let v = 0; v < g.verts; v++) if (g.mat[v] === MAT.skin) for (let i = 0; i < 3; i++) g.col[v * 4 + i] *= BARE_TONE[i]; }

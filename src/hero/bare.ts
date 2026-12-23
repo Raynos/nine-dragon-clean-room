@@ -5,6 +5,7 @@
 // quarter turn its front, a half its inner side, three quarters its back, on both arms alike.
 import { Vector3 } from 'three/webgpu';
 import type { Body } from './body';
+import { swell } from './body';
 import type { RGB } from './garments';
 import { MAT, Skin, type Geo, type Ring } from './geo';
 import { clamp, gauss, lerp, ss } from './rng';
@@ -45,7 +46,9 @@ export function bareArm(g: Geo, B: Body, sd: Side, tone: RGB, rim: Rim | null, f
     d.copy(up).lerp(low, ss(0.8, 1.2, t)).normalize(); f.copy(FRONT).addScaledVector(d, -FRONT.dot(d)).normalize(); o.crossVectors(f, d).multiplyScalar(sx).normalize(); if (o.x * sx < 0) o.negate();
     // (towards the wrist it is flat: wider from front to back than from side to side)
     const flat = ss(1.5, 1.95, t), r = B.limbRadius('arm', Math.max(0, t));
-    return out.copy(c).addScaledVector(o, Math.cos(a) * (r * (1 - 0.2 * flat) + muscle(B, t, a))).addScaledVector(f, Math.sin(a) * (r * (1 + 0.12 * flat) + muscle(B, t, a)));
+    // (out of a sleeve or an arm hole the shoulder is round; where the trunk is bare too, its own shape goes on into the arm)
+    const wide = rim || Math.cos(a) < 0 ? 1 : swell(t);
+    return out.copy(c).addScaledVector(o, Math.cos(a) * wide * (r * (1 - 0.2 * flat) + muscle(B, t, a))).addScaledVector(f, Math.sin(a) * (r * (1 + 0.12 * flat) + muscle(B, t, a)));
   };
   // the last ring lies on the hand's first, corner for corner of that one
   const nh = Math.max(8, Math.round(14 * B.q)), hand = B.limbRing('arm', sd, 2), ox = new Vector3(1, 0, 0).applyQuaternion(hand.q), oz = new Vector3(0, 0, 1).applyQuaternion(hand.q), u = new Vector3();

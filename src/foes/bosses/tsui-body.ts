@@ -33,7 +33,7 @@ function worked(W: Wardrobe): void {
 }
 
 export const TSUI_BODY: Boss = {
-  seed: 1221, params: { sex: 1, age: 49, neck: 0.012, height: 1.66, build: -0.15, muscle: 0.6, shoulders: 1, skin: 0.42, legRatio: 0.03 },
+  seed: 1221, params: { sex: 1, age: 49, neck: 0.012, height: 1.66, build: -0.35, muscle: 0.55, shoulders: 0.88, skin: 0.42, legRatio: 0.03 },
   outfit: {
     coat: { col: MUSTARD, trim: RIB, hem: 0.88, flare: 0.006, sleeve: 1.16, wide: 1.2, worn: WORN, sash: null, belt: null }, trousers: LEGS, boots: { col: WHITE, top: 1.8, sole: 0.016, soleCol: GUM },
     bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: HAIR, style: 'long', cut: 'tail', grey: 0.2 }, held: null,

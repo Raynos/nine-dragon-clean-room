@@ -27,7 +27,7 @@ function muddy(W: Wardrobe): void {
 }
 
 export const FOK_BODY: Boss = {
-  seed: 1218, params: { sex: 0, age: 66, neck: 0.01, height: 1.72, build: 0.1, muscle: 0.45, shoulders: 1, skin: 0.4, legRatio: 0, hands: 1.05 },
+  seed: 1218, params: { sex: 0, age: 66, neck: 0.01, height: 1.72, build: 0.25, muscle: 0.35, shoulders: 0.95, belly: 0.055, skin: 0.4, legRatio: 0, hands: 1.05 },
   outfit: {
     coat: { col: WOOL, trim: EDGE, hem: 0.56, flare: 0.045, sleeve: 1.88, wide: 1.12, collar: 0.012, cuffs: EDGE, sash: null, belt: HIDE }, trousers: LEGS, boots: { col: RUBBER, top: 1.22, sole: 0.026, soleCol: dim(RUBBER, 0.8) },
     bracers: null, scarf: null, hat: null, sword: false, hook: false, cap: { col: INK, band: EDGE, peak: dim(INK, 0.6) }, hair: { col: HAIR, style: 'short', under: true, grey: 0.9 }, buttons: BRASS, held: null,

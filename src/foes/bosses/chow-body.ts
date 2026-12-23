@@ -48,7 +48,7 @@ function socks(W: Wardrobe): void {
 
 const dressed = (fit: Fit) => (W: Wardrobe): void => { rolled(W); carried(W); socks(W); kerchief(W, fit, CLOTH, STRIPE); };
 export const CHOW_BODY: Boss = {
-  seed: 1217, params: { sex: 1, age: 55, neck: 0.012, height: 1.51, build: 0.05, muscle: 0.6, shoulders: 1.04, skin: 0.46, legRatio: -0.04, hands: 1.06 },
+  seed: 1217, params: { sex: 1, age: 55, neck: 0.012, height: 1.51, build: -0.2, muscle: 0.5, shoulders: 0.92, stoop: 0.6, skin: 0.46, legRatio: -0.04, hands: 1.06 },
   outfit: {
     coat: { col: BRICK, trim: dim(BRICK, 0.72), hem: 0.76, flare: 0.018, sleeve: 0.84, wide: 1.1, worn: FADED, sash: null, belt: WEB }, trousers: LEGS, legs: { end: 1.62, wide: 0.012 }, boots: { col: SHOE, top: 1.96, sole: 0.01, soleCol: TAG },
     bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: HAIR, style: 'bald' }, buttons: HORN, held: null,

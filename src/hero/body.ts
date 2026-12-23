@@ -24,7 +24,10 @@ export interface Body {
 }
 
 const SX = { L: 1, R: -1 } as const;
-const _q = new Quaternion();
+const _q = new Quaternion(), _v = new Vector3();
+/** The outside of an arm is not at its full width at the joint: it swells over the first two fifths of the upper arm, as the muscle does. Share of its width at a station */
+const SWELLS = 0.4;
+export const swell = (t: number): number => (t >= SWELLS ? 1 : Math.sqrt(1 - ((SWELLS - Math.max(-0.1, t)) / (SWELLS + 0.12)) ** 2));
 
 /** Skin albedo from the tone number, linear RGB. */
 /** what the skin of the dead comes to (params.ts, `pallor`) */
@@ -36,13 +39,14 @@ export function skinColor(tone: number): [number, number, number] {
   return [m(0), m(1), m(2)];
 }
 
-export function makeBody(rig: Rig, p: BodyParams, q: number): Body {
+/** `falls`: his shoulders fall and are round, and the arm swells below them. Not for the courier, whose coat is cut for the old ones */
+export function makeBody(rig: Rig, p: BodyParams, q: number, falls = true): Body {
   const M = rig.m, s = M.H / 1.75, id = rig.id;
   const T = M.shY - M.hipsY;
   // a child is slight and an old body has lost its chest: build alone does not say that
   const young = ss(19, 11, p.age), aged = ss(60, 82, p.age);
   const gb = (1 + 0.2 * p.build) * (1 - 0.1 * young - 0.05 * aged), gm = (0.96 + 0.08 * p.muscle) * (1 - 0.06 * young - 0.07 * aged);
-  const belly = Math.max(0, p.build) * 0.05 * s + Math.max(0, p.age - 45) * 0.0004 * s;
+  const belly = Math.max(0, p.build) * 0.05 * s + Math.max(0, p.age - 45) * 0.0004 * s + (p.belly ?? 0) * s;
   const crotchY = M.hipY - 0.105 * s, waistY = M.hipsY + 0.27 * T + (p.waist ?? 0), chestY = M.hipsY + 0.72 * T;
   const fem = p.sex;
   // [y, halfWidth, front, back, centreZ, power]
@@ -50,7 +54,7 @@ export function makeBody(rig: Rig, p: BodyParams, q: number): Body {
     [crotchY, 0.05, 0.05, 0.06, 0, 2],
     [M.hipY - 0.02 * s, (0.17 + 0.012 * fem) * gb, 0.095 * gb, 0.122 * gb, -0.004, 2.3],
     [M.hipY + 0.11 * s, (0.156 + 0.008 * fem) * gb, 0.104 * gb + belly * 0.6, 0.1 * gb, 0, 2.3],
-    [waistY, (0.138 - 0.012 * fem) * (1 + 0.3 * p.build), 0.1 * gb + belly, 0.086 * gb, 0.006, 2.2],
+    [waistY, (0.138 - 0.012 * fem) * (1 + 0.3 * p.build) + 0.4 * (p.belly ?? 0), 0.1 * gb + belly, 0.086 * gb, 0.006, 2.2],
     [M.hipsY + 0.5 * T, 0.152 * gb * gm, 0.108 * gb + belly * 0.5, 0.098 * gb, 0.002, 2.3],
     [chestY, 0.168 * gb * gm, (0.116 + 0.016 * fem) * gb * gm, 0.108 * gb, -0.004, 2.5],
     [M.hipsY + 0.9 * T, 0.168 * gb * gm, 0.11 * gb * gm, 0.112 * gb, -0.008, 2.5],
@@ -96,6 +100,8 @@ export function makeBody(rig: Rig, p: BodyParams, q: number): Body {
       const f = ss(1.5, 1.95, t);
       q2.slerp(_q.copy(Q[e]), f);
       rx = r * (1 + 0.12 * f); rz = r * (1 - 0.2 * f);
+      // (the inside, in the armpit, stays where it is)
+      if (falls && t < SWELLS) { const less = 0.5 * (rx + grow) * (1 - swell(t)), out = _v.set(1, 0, 0).applyQuaternion(q2); c.addScaledVector(out, out.y > 0 ? -less : less); rx -= less; }
     } else {
       const calf = Math.exp(-((t - 1.33) * (t - 1.33)) / 0.05);
       c.addScaledVector(new Vector3(0, 0, -1), 0.012 * s * calf);
@@ -109,7 +115,8 @@ export function makeBody(rig: Rig, p: BodyParams, q: number): Body {
     if (kind === 'arm') {
       const e = ss(0.84, 1.16, t), h = ss(1.92, 2.05, t), tw = ss(1.2, 1.85, t) * (1 - h);
       o.add(id['arm' + side], 1 - e).add(id['fore' + side], e * (1 - tw) * (1 - h)).add(id['twist' + side], e * tw).add(id['hand' + side], h);
-      o.mix(id['clav' + side], 0.6 * (1 - ss(-0.02, 0.3, t)));
+      // (what stays behind with the collarbone stands out as a corner as soon as the arm hangs)
+      o.mix(id['clav' + side], (falls ? 0.15 : 0.6) * (1 - ss(-0.02, 0.3, t)));
     } else {
       const k = ss(0.86, 1.14, t), f = ss(1.9, 2.03, t);
       o.add(id['thigh' + side], 1 - k).add(id['shin' + side], k * (1 - f)).add(id['foot' + side], f);

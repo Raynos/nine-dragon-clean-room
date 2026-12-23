@@ -28,7 +28,7 @@ function served(W: Wardrobe, J: Jacket, from: number): void {
 }
 
 export const YEUNG_BODY: Boss = {
-  seed: 1220, params: { sex: 0, age: 63, neck: 0.011, height: 1.76, build: -0.2, muscle: 0.3, shoulders: 0.94, skin: 0.36, legRatio: 0.02 },
+  seed: 1220, params: { sex: 0, age: 63, neck: 0.011, height: 1.76, build: -0.45, muscle: 0.2, shoulders: 0.89, skin: 0.36, legRatio: 0.02 },
   outfit: {
     coat: { col: BLACK, trim: SILK, hem: 0.89, flare: 0.003, sleeve: 1.78, pressed: true, wide: 0.96, sash: null, belt: null }, trousers: LEGS, boots: { col: SHOE, top: 1.8, sole: 0.012, polished: true },
     bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: HAIR, style: 'short', cut: 'crop', grey: 1 }, held: null,

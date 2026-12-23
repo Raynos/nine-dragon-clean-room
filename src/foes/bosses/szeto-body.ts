@@ -48,7 +48,7 @@ function sparks(W: Wardrobe): void {
 
 const dressed = (fit: Fit) => (W: Wardrobe): void => { armholes(W, CANVAS, RUST, EDGE); sparks(W); gauntlets(W); rigged(W); rag(W, fit, RAG, 0.012); };
 export const SZETO_BODY: Boss = {
-  seed: 1219, params: { sex: 1, age: 34, neck: 0.012, height: 1.68, build: 0, muscle: 0.75, shoulders: 1.08, skin: 0.52, legRatio: 0, hands: 1.05 },
+  seed: 1219, params: { sex: 1, age: 34, neck: 0.012, height: 1.68, build: 0.15, muscle: 0.95, shoulders: 1.17, skin: 0.52, legRatio: 0, hands: 1.05 },
   outfit: {
     coat: { col: CANVAS, trim: EDGE, sleeves: RUST, cuffs: dim(RUST, 0.8), hem: 0.86, flare: 0.012, sleeve: 0.74, wide: 1.06, sash: null, belt: null }, trousers: LEGS, boots: { col: BOOT, top: 1.6, sole: 0.026, soleCol: BURNT }, gloves: BURNT,
     bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: HAIR, style: 'short', cut: 'crop' }, held: null,
