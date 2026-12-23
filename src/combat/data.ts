@@ -257,6 +257,8 @@ export const RULES = {
   parryMiss: 0.42,
   parryStamina: 22,
   counter: 0.9,
+  /** from this level on the counter has its full force only on whoever struck, and this part of it on those beside him */
+  counterFrom: 14, counterBeside: 0.5,
   parryStop: 7,
   /** bullets of one burst follow each other: the blade stays up */
   parryShots: 0.35,
