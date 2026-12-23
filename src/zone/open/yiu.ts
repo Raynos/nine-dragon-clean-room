@@ -19,6 +19,8 @@ const REACH = 0.11;
 const STILL: RigState = { chains: 0.3, passing: -1 };
 const rigs = new WeakMap<object, { rig: YiuRig; of: Yiu | null }>();
 export default worldBoss({
+  // (she is slight, and there is nobody else to look out for)
+  shot: { boom: 0.8, rise: -0.12 },
   id: ID, name: 'Mrs Yiu', body: YIU_BODY, reach: 3, greets: true, floor: [7, 1.1], ring: 7.6, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   learns: { hook: 'Turn her hook aside with the blade, then cut while the floor is heavy.', butt: 'She drives the butt of the hook at whoever stands too close: dodge it.', weight: 'When the cable squeals, get away from the open side.', brake: 'While the platform falls, hold the parry until the brake bites.' },
   ground(o, { at, facing }) {

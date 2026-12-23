@@ -950,6 +950,7 @@ export class Foe {
     return weak && !r.killed ? { ...r, weak } : r;
   }
   private weak: Weak | null = null;
+  /** the head of a district: his plate says so (src/zone/heads.ts) */ warden = false;
   private takes(b: Blow): { amount: number; blocked: boolean; killed: boolean } {
     if (this.yielded) return { amount: 0, blocked: true, killed: false };
     const own = b.finish ? null : this.mind?.blow?.(b);

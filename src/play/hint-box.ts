@@ -14,7 +14,7 @@ export class HintBox {
   draw(h: Pick<Hint, 'id' | 'say'> & { /** none: it is no button, only a word of advice */ way?: Hint['way'] } | null, on: Device, keys: Keys): ThumbAction | null {
     const p = h?.way ? press(h.way, on, keys) : null, is = h ? [h.id, h.say, p?.hold, ...p?.caps ?? []].join('|') : '';
     if (is !== this.was) {
-      this.was = is; this.el.hidden = !h;
+      this.was = is; this.el.hidden = !h; this.el.classList.toggle('advice', !!h && !h.way);
       if (h) this.el.replaceChildren(...(p?.hold ? ['Hold'] : []), ...(p?.caps ?? []).map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: h.say }));
     }
     return h?.way && on === 'touch' ? discOf(h.way) : null;
