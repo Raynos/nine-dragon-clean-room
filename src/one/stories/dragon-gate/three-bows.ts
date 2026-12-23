@@ -130,6 +130,7 @@ function blood(s: Shape): void {
 // ---------------------------------------------------------------- what is there now
 interface Things { room: Inside; leaf: THREE.Group; shoes: THREE.Group; ribbon: THREE.Group; blood: THREE.Group; seat: THREE.Group; /** how far the door stands open, 0 to 1, and how far it shall */ ajar: number; wants: number; /** which of its pictures is shown while he is in it */ now: 'before' | 'shown' | 'kept' | 'after'; /** how low the two bow, 0 to 1 */ bows: number;
   /** a week later, by the street door: he comes back, and did not see it end just now */ week: boolean; chair: THREE.Group; dish: THREE.Group; plates: THREE.Group;
+  /** his own helmet, and the one of them who throws it */ helmet: THREE.Group; bare: FoeBody | null; throws: Throws | null;
   /** the fight for the door, and him who leads it: as he comes first, and without his cap */ side: Side; /** the ground his men know, made when he is in it: the city's own ends in the street */ nav: GridNav | null; leads: FoeBody[]; led: Foe | null; /** he has answered, and what came of it stands there already */ told: boolean }
 const things = new WeakMap<Tools, Things>(), /** (he may leave before it is all there) */ stops = new WeakMap<Tools, () => void>();
 const chosen = (t: Tools): string | null => t.o.visit.quests.chose(ID, 'door') ?? null;
@@ -144,16 +145,16 @@ function week(t: Tools, on: boolean): void {
 /** who and what stands there: only while he is in it, for otherwise they would stand in the sky */
 function dress(t: Tools): void {
   const it = things.get(t)!, { cast } = t, on = it.room.on, put = (who: string, x: number, z: number, facing: number, sits?: number) => cast.put(who, { ...at(x, z), facing, ...(sits === undefined ? {} : { sits }) });
-  cast.hide(...HOME, ...MEN, 'sergeant'); /* (whoever has given up sits on the stair, and has no floor without it) */ if (!on) for (const f of it.side?.foes ?? []) if (t.o.fight.foes.includes(f)) t.o.fight.remove(f); week(t, !on && it.week); it.shoes.visible = on && it.now !== 'after'; it.leaf.visible = on; it.blood.visible = on && it.now !== 'before' && chosen(t) === 'shut'; it.ribbon.visible = it.seat.visible = false; if (!on || it.now === 'after') return;
+  cast.hide(...HOME, ...MEN, 'sergeant'); /* (whoever has given up sits on the stair, and has no floor without it) */ if (!on) { it.throws?.stop(); it.throws = null; } if (!on) for (const f of it.side?.foes ?? []) if (t.o.fight.foes.includes(f)) t.o.fight.remove(f); week(t, !on && it.week); it.shoes.visible = on && it.now !== 'after'; it.leaf.visible = on; it.blood.visible = on && it.now !== 'before' && chosen(t) === 'shut'; it.ribbon.visible = it.seat.visible = false; if (!on || it.now === 'after') return;
   const step = t.o.visit.quests.step(ID)?.id; if (it.now === 'before') { if (step !== 'door' || !t.o.visit.quests.on(ID)) put('brides-mother', 1.35, N + 0.95, 0.25).bears = 'before'; return; }
   // behind the door: the old man by the table, and everybody else along the walls
   put('bows-old-man', 1.35, ROOM.z + 1.15, -0.7).bears = 'before'; put('child', -1.3, -5.6, 1.1).looks = () => t.o.game.hero.pos;
   for (const [i, who] of Object.keys(GUESTS).entries()) { const left = i % 2 === 0, g = put(who, left ? -2.3 : 2.3, -6.1 + (i >> 1) * 0.95, left ? PI / 2 : -PI / 2); g.bears = i % 3 ? 'before' : 'folded'; g.looks = () => cast.get('bride').pos; }
   if (it.now === 'shown') {
     // the two hold the ribbon; he who leads them has hold of a chair, and those who can stand are behind him
-    for (const [who, x] of [['groom', -0.5], ['bride', 0.5]] as const) put(who, x, -5.1, x < 0 ? PI / 2 : -PI / 2).looks = null; const r = at(0, -5.1), c = at(0.62, -1.85); it.ribbon.position.set(r.x, r.y, r.z); it.seat.position.set(c.x, c.y, c.z); it.seat.rotation.y = PI; it.ribbon.visible = it.seat.visible = true;
-    put('brides-mother', 1.2, -4.1, -0.5).looks = () => cast.get('sergeant').pos; put('sergeant', 0.55, -1.25, PI).looks = () => cast.get('groom').pos;
-    for (const [i, who] of MEN.entries()) { const s = put(who, [-1.1, 1.5, 0.35][i], [0.5, 0.35, 1.3][i], PI + [-0.2, 0.25, 0][i]); s.st.mode = 'move'; s.looks = () => cast.get('groom').pos; s.bears = i === 1 ? 'before' : null; }
+    for (const [who, x] of [['groom', -0.5], ['bride', 0.5]] as const) put(who, x, -5.1, x < 0 ? PI / 2 : -PI / 2).looks = null; const r = at(0, -5.1), c = at(1.32, -1.95); it.ribbon.position.set(r.x, r.y, r.z); it.seat.position.set(c.x, c.y, c.z); it.seat.rotation.y = PI; it.ribbon.visible = it.seat.visible = true;
+    put('brides-mother', 1.2, -4.1, -0.5).looks = () => cast.get('sergeant').pos; put('sergeant', 1.25, -1.35, PI - 0.35).looks = () => cast.get('groom').pos;
+    for (const [i, who] of MEN.entries()) { const s = put(who, [-1.75, 2.5, -2.4][i], [-0.4, 0.15, 1.1][i], PI + [0.45, -0.6, 0.5][i]); s.st.mode = 'move'; s.looks = () => cast.get('groom').pos; s.bears = i === 1 ? 'before' : null; }
     return;
   }
   // he was kept out of it until it was done: the two in the doorway, his men along the walls, and one flat on his back
@@ -175,11 +176,44 @@ function landing(t: Tools): Act {
   const word = { id: `${ID} talk`, at: at(1.35, N + 0.95), reach: 2.3, word: 'Talk', press: says };
   return { /* (he has just taken it on by speaking to her) */ tick() { if (!on && room.on && !room.busy && quests.on(ID)) says(); }, offers: () => (on ? [] : room.on ? [word, out] : [in_]), to: () => (room.on ? word.at : DOOR) };
 }
+/** One of the second wave takes off his own helmet and throws it at him. It hurts nobody: it is a man at his wits' end, and not a blow */
+const BARE: Role = { ...CREW[1], seed: 8971, outfit: { ...CREW[1].outfit, guard: { ...CREW[1].outfit.guard!, bare: true } } }, THROWN = 4;
+function helmet(s: Shape): void {
+  const shell = p('metal-green', [0.34, 0.38, 0.44], { grime: 0.35 }), web = plain([0.02, 0.023, 0.026]); turned(s, [0, 0, 0], [[0.112, 0], [0.128, -0.004], [0.129, 0.012], [0.124, 0.055], [0.103, 0.1], [0.066, 0.13], [0.026, 0.141], [0, 0.142]], shell, 24); turned(s, [0, 0.012, 0], [[0.131, 0], [0.131, 0.018]], plain([0.72, 0.74, 0.74]), 24);
+  turned(s, [0, 0.006, 0], [[0.11, 0], [0.108, 0.05], [0.07, 0.11], [0, 0.125]], web, 18); s.tube([[-0.112, 0, 0.02], [-0.07, -0.1, 0.06], [0, -0.125, 0.075], [0.07, -0.1, 0.06], [0.112, 0, 0.02]], 0.006, web, 5);
+}
+const ACROSS = new THREE.Vector3(1, 0, 0), Q = new THREE.Quaternion();
+/** when his hand is at it, when it leaves the hand, and when his arm is down again (s) */ const GRIPS = 0.34, LETS = 0.62, DOWN_AGAIN = 1;
+class Throws {
+  private life = 0; private t = -1; private flies = false; private rest = false; private readonly v = new THREE.Vector3(); private spin = 9;
+  constructor(private readonly t_: Tools, readonly f: Foe, private readonly body: FoeBody, private readonly it: THREE.Group, private readonly home: THREE.Object3D) { it.name = 'helmet'; this.wears(); }
+  private wears(): void { const { bones, rig: { id, m, restPos, restQ } } = this.body.body, k = m.hk, back = restQ[id.head].clone().invert(); bones[id.head].add(this.it); this.it.position.set(0, m.headY + 0.085 * k, -0.008 * k).sub(restPos[id.head]).applyQuaternion(back); this.it.quaternion.copy(back); this.it.scale.setScalar(k); this.it.visible = true; }
+  tick(dt: number): void {
+    const { f } = this, { hero, scene } = this.t_.o.game, far = Math.hypot(hero.pos.x - f.pos.x, hero.pos.z - f.pos.z); this.life += dt;
+    if (this.t < 0) { if (f.alive && !f.yielded && this.t_.o.fight.foes.includes(f) && f.st === 'fight' && !f.act && this.life > 1.4 && far > 2.3 && far < 7 && f.pos.y > O.y - 0.2) { this.t = 0; f.hold(LETS + 0.25); } return; }
+    if (this.t < 9) this.t += dt;
+    if (!this.flies) { if (!f.alive || f.yielded || this.t < LETS) return; this.flies = true; scene.attach(this.it); this.t_.o.game.sound('swing', f.pos); const q = this.it.position, near = Math.max(0.25, Math.hypot(hero.pos.x - q.x, hero.pos.z - q.z) / 8.5); this.v.set((hero.pos.x - q.x) / near, (hero.pos.y + 1.25 - q.y) / near + 4.9 * near, (hero.pos.z - q.z) / near); return; }
+    if (this.rest) return; const q = this.it.position, h = hero.pos; this.v.y -= 9.8 * dt; q.addScaledVector(this.v, dt); this.it.rotateX(this.spin * dt); this.it.rotateZ(this.spin * 0.4 * dt);
+    // off his shoulder, off the walls, and over the floor until it lies
+    if (Math.hypot(q.x - h.x, q.z - h.z) < 0.42 && q.y > h.y && q.y < h.y + 1.8 && this.v.x * (h.x - q.x) + this.v.z * (h.z - q.z) > 0) { this.v.set(-this.v.x * 0.25, 1.2, -this.v.z * 0.25); this.clanks('clack'); }
+    if (Math.abs(q.x - O.x) > W - 0.15) { q.x = O.x + Math.sign(q.x - O.x) * (W - 0.15); this.v.x *= -0.4; this.clanks('clang'); } if (q.z < O.z + N + 0.15) { q.z = O.z + N + 0.15; this.v.z *= -0.4; this.clanks('clang'); }
+    const floor = (q.z > DOWN.z ? this.t_.cast.floor(q.x, q.z, Math.min(O.y, q.y)) : O.y) + 0.1; if (q.y < floor) { q.y = floor; if (this.v.y < -1) this.clanks('clang'); this.v.set(this.v.x * 0.55, -this.v.y * 0.35, this.v.z * 0.55); this.spin *= 0.55; if (this.v.length() < 0.35) { this.rest = true; } }
+  }
+  private clanks(what: string): void { if (this.v.length() > 0.8) this.t_.o.game.sound(what, this.it.position); }
+  /** after his body is drawn: the left arm goes up to it and comes over */
+  draws(): void {
+    const { t } = this; if (t < 0 || t > DOWN_AGAIN || !this.f.alive) return; const { bones, rig: { id } } = this.body.body, ease = (k: number): number => { const c = Math.max(0, Math.min(1, k)); return c * c * (3 - 2 * c); };
+    const up = ease(t / GRIPS) - ease((t - LETS + 0.16) / 0.3) * 0.62 - ease((t - LETS - 0.14) / (DOWN_AGAIN - LETS - 0.14)) * 0.38; for (const [bone, by] of [[id.armL, -2.35 * up], [id.foreL, -0.95 * up]] as const) { bones[bone].quaternion.premultiply(Q.setFromAxisAngle(ACROSS, by)); bones[bone].updateMatrixWorld(true); }
+  }
+  /** it goes back to the other things of the story */
+  stop(): void { this.home.add(this.it); this.it.visible = false; this.it.scale.setScalar(1); }
+}
 /** He leads them up and is a little harder than they are. Beaten, he gets up and comes again, without his cap */
 const LEADS: OwnKind = { ...OWN.baton, name: 'Sergeant', hp: OWN.baton.hp * 1.25 };
 /** they come up the flight, one behind the other: never out of the air */
 function sends(t: Tools, { n }: { n: number }, as: { den: string; committed: true }): Foe {
   const it = things.get(t)!, { fight, game } = t.o, third = n % 3, leads = third === 2 && !(it.led?.alive && fight.foes.includes(it.led)), { level } = fight.fighter, from = at([-0.7, 0.7, 0][third], FOOT + [0.3, 0.3, 1][third], LOW + 0.03), o = { facing: PI, ...as, nav: it.nav ?? undefined }, f = leads ? fight.spawn('cleaver_boy', level, from, { own: LEADS, ...o }) : send(fight, 'baton', level, from, o);
+  if (n === THROWN && it.bare) { const b = it.bare.takes(f); it.throws?.stop(); const he = (it.throws = new Throws(t, f, b, it.helmet, t.props.group)); game.wears(f, { group: b.body.group, draw: (dt, him) => { b.draw(dt, him, ''); he.draws(); } }); }
   if (leads) { const b = it.leads[n > 2 ? 1 : 0]?.takes(f); if (b) game.wears(f, { group: b.body.group, draw: (dt, him) => b.draw(dt, him, '') }); it.led = f; } return f;
 }
 /** The moment it is decided nobody strikes any more: those who still stand go to where they can see him, or it is over for all of them */
@@ -208,13 +242,14 @@ export const story: Story = {
   untried: true, quest: ID, giver: 'brides-mother', roles: ROLES, places: { 'seventh-landing': DOOR, 'red-paper-door': at(0, N) },
   stands: { [`${ID}/landing`]: { at: at(0.3, -1), facing: PI - 0.75 } }, before: landing, acts: { landing, door },
   async begin(t) {
-    const { props } = t, { extras } = t.o.game, shell = props.add(house, O), it = { leaf: props.add(leaf, at(-GAP + 0.01, N)), shoes: props.add(shoes, O), ribbon: props.add(ribbon, O), blood: props.add(blood, O), seat: props.add((s) => chair(s), O), chair: props.add((s) => chair(s), WEEK), dish: props.add(dish, WEEK), plates: props.add(plates, WEEK), week: false, ajar: 0, wants: 0, now: 'before', bows: 0, nav: null, leads: [], led: null, told: false } as unknown as Things; things.set(t, it);
+    const { props } = t, { extras } = t.o.game, shell = props.add(house, O), it = { leaf: props.add(leaf, at(-GAP + 0.01, N)), shoes: props.add(shoes, O), ribbon: props.add(ribbon, O), blood: props.add(blood, O), seat: props.add((s) => chair(s), O), chair: props.add((s) => chair(s), WEEK), dish: props.add(dish, WEEK), plates: props.add(plates, WEEK), week: false, helmet: props.add(helmet, O), bare: null, throws: null, ajar: 0, wants: 0, now: 'before', bows: 0, nav: null, leads: [], led: null, told: false } as unknown as Things; things.set(t, it);
     // (while the door is open its candles count for more than the lamp)
-    it.room = new Inside(t, { solids, shows: [shell], holds, turned: () => dress(t), lamp: () => ({ at: at(0, 1.4 - 5.2 * it.ajar, 2.2 + 0.1 * it.ajar), power: 24 + 6 * it.ajar, reach: 11 }) });
+    it.room = new Inside(t, { solids, shows: [shell], holds, turned: () => dress(t), lamp: () => ({ at: at(0, 1.4 - 5.2 * it.ajar, 2.2 + 0.1 * it.ajar), power: 38 + 6 * it.ajar, reach: 11 }) });
     it.side = await Side.make(t, { game: `${ID}/door`, at: O, near: 6, keeps: true, sends: (f, as) => sends(t, f, as), answers: (option, foes) => answers(t, option, foes) });
     if (!t.o.visit.quests.done(ID)) for (const role of [{ ...SERGEANT, seed: 8806 }, ROLES.sergeant]) { const b = new FoeBody({ kind: LEADS, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); await props.makes(b.body.group); it.leads.push(b); }
-    const keep = { tick(dt: number) { it.room.tick(); it.ajar += Math.max(-dt * 1.4, Math.min(dt * 1.4, it.wants - it.ajar)); }, draw() { it.leaf.rotation.y = it.ajar * 1.75; if (it.now === 'shown') for (const who of ['groom', 'bride']) bow(t, who, it.bows); }, stop() {} };
-    extras.add(keep); stops.set(t, () => { extras.delete(keep); it.side.stop(); it.room.stop(); });
+    if (!t.o.visit.quests.done(ID)) { const b = new FoeBody({ kind: OWN.baton, id: 1, struck: null } as unknown as Foe, 'npc', BARE, await partsOf(BARE)); await props.makes(b.body.group); it.bare = b; }
+    const keep = { tick(dt: number) { it.room.tick(); it.throws?.tick(dt); it.ajar += Math.max(-dt * 1.4, Math.min(dt * 1.4, it.wants - it.ajar)); }, draw() { it.leaf.rotation.y = it.ajar * 1.75; if (it.now === 'shown') for (const who of ['groom', 'bride']) bow(t, who, it.bows); }, stop() {} };
+    extras.add(keep); stops.set(t, () => { extras.delete(keep); it.throws?.stop(); it.side.stop(); it.room.stop(); });
   },
   sets(t, step) { const it = things.get(t)!; /* (what came of it stands there since he answered) */ if (it.told && step === null) return; it.told = false; it.led = null; it.week = false; it.now = step === null && t.o.visit.quests.done(ID) ? 'after' : 'before'; it.wants = it.ajar = it.bows = 0; dress(t); },
   after(t, fresh) {
