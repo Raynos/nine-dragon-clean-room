@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-23, 07:05. This is the plan being built. It replaces the
+> **State:** open, 2026-12-23, 07:40. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -31,7 +31,7 @@ public game's own address. Nothing else counts as delivered.
 |                            | time. It held far too much memory: 5.7 GB in    |
 |                            | the square, more after each journey. After the  |
 |                            | mends 4.0 GB, and 5.3 the second time; goal 2.5 |
-| Districts open             | 22 of 24: Dragon Gate Square, West Market with  |
+| Districts open             | 23 of 24: Dragon Gate Square, West Market with  |
 |                            | Porters' Row, Red Door (as it was, and as ruins |
 |                            | after mission 6), Kitchen Line, Station Road,   |
 |                            | Drowned Market, Hum Street, Night Market,       |
@@ -39,14 +39,14 @@ public game's own address. Nothing else counts as delivered.
 |                            | Hanging Village, The Well, Kite Roofs, Sparrow  |
 |                            | Town, Black Streets, The Four Towers, Goodnight |
 |                            | Bridge, Coffin Row, Riverside, The Foundry,     |
-|                            | White Wards. 7 can be entered from the start, 2 |
-|                            | after 4 and 5, 13 after 6. The New Tower has    |
-|                            | only its foot. First                            |
-|                            | Station waits for mission 12, whose secret it   |
-|                            | holds. Only the square has the whole "open"     |
-|                            | list; the others opened early and lack ways on  |
-|                            | foot, gangs, shops or finds. The count:         |
-|                            | `node tools/zone/bar.mjs`                       |
+|                            | White Wards, and The New Tower with its letter  |
+|                            | walk. 7 can be entered from the start, 2 after  |
+|                            | 4 and 5, 14 after 6. First Station waits for    |
+|                            | mission 12, whose secret it holds. The square   |
+|                            | and West Market have the whole "open" list; the |
+|                            | others opened early and lack ways on foot,      |
+|                            | gangs, stories or a game. The count: `node      |
+|                            | tools/zone/bar.mjs`                             |
 | Main quest                 | Missions 1 to 7 live, and the checker has       |
 |                            | played or won every scene of each on the public |
 |                            | game. 8 waits for the owner and holds up all    |
@@ -58,16 +58,17 @@ public game's own address. Nothing else counts as delivered.
 | Missions begun in a street | 3, 4, 5 and 6 begin in the stair street. After  |
 |                            | 6 the way out of the fallen street works by     |
 |                            | real keys                                       |
-| Side stories               | 8 of 30 open: Seven Doors, A Place in the       |
+| Side stories               | 9 of 30 open: Seven Doors, A Place in the       |
 |                            | Queue, The Windows Still Dark, The Goddess      |
 |                            | Wants Duck, Who's on the Stairs, The Man in the |
-|                            | Tank (first part), He Never Used to Write, and  |
-|                            | Three Bows, which nobody meets before mission   |
-|                            | 9. 5 can be finished today. On main but shut,   |
-|                            | next: One Bed Two Men, The Odds, The Long Hour, |
-|                            | Half a House, Four Families, The Other Pot, Put |
-|                            | Out That Light. The script has none for Night   |
-|                            | Market, Drowned Market and Black Streets        |
+|                            | Tank (its second part after mission 7), He      |
+|                            | Never Used to Write, The Odds, and Three Bows,  |
+|                            | which nobody meets before mission 9. On main    |
+|                            | but shut, next: The Wall, One Bed Two Men, The  |
+|                            | Long Hour, Half a House, Four Families, The     |
+|                            | Other Pot, Put Out That Light. The script has   |
+|                            | none for Night Market, Drowned Market and Black |
+|                            | Streets                                         |
 | Shops and food             | Live: two smiths, tailor, noodles, tea, trader  |
 | Activities                 | Live: the roof race (finished by keys and by    |
 |                            | touch) and the bead table. Cards, dice and a    |
@@ -224,7 +225,7 @@ Boss names are the locked story's. Art names in the
 | Row  | District and boss                   | Levels | Needs     | State  |
 |------|-------------------------------------|--------|-----------|--------|
 | D1   | Dragon Gate Square, home, no boss   | 1–3    | O4        | Done   |
-| D2   | West Market (Luk)                   | 1–3    | O4        | Live   |
+| D2   | West Market (Luk)                   | 1–3    | O4        | Done   |
 | D3   | Kitchen Line (Rail King)            | 1–3    | O4        | Live   |
 | D4   | Red Door (Kang)                     | 1–3    | O1        | Live   |
 | D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Live   |
@@ -243,7 +244,7 @@ Boss names are the locked story's. Art names in the
 | D18  | Kite Roofs (Siu)                    | 16–18  | D5–D7     | Live   |
 | D19  | The Four Towers (Yeung)             | 16–18  | D5–D7     | Live   |
 | D20  | Cloud Gardens (General Mok)         | 16–18  | D5–D7     | Live   |
-| D21  | The New Tower (Mak)                 | 16–18  | D1, D4    | Open   |
+| D21  | The New Tower (Mak)                 | 16–18  | D1, D4    | Live   |
 | D22  | Goodnight Bridge (Tsui)             | 19–20  | D8–D10    | Live   |
 | D23  | Engine Row (Fung)                   | 19–20  | D8–D10    | Live   |
 | D24  | Station Road (Tsang)                | 1–3    | O4        | Live   |
