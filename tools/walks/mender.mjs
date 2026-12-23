@@ -33,8 +33,8 @@ export default [
   ['window', 40, async (w) => { await goes(w, -211.96, 62.3); const v = await goes(w, -212.6, 65, { jump: 0.5, secs: 5, near: 0.6 }); w.check('he is out by the window', v.z > 64.2 && v.hp > 0, w.text(v)); }],
   ['hatch', 40, async (w) => {
     await w.put([-212.1, 262.9, 61.52], w.NORTH, 900); const up = await w.is(); if (!w.check('he stands on its roof', up.y > 262, w.text(up))) return;
-    const v = await goes(w, -211.58, 59.48, { near: 0.3 }); await w.wait(900); const e = await w.is(); w.check('he drops in by the hatch, unhurt', Math.abs(e.y - 259.63) < 0.4 && e.hp === up.hp, `${w.text(v)}; then ${w.text(e)}`);
+    /* (step by step: at a run he is over the hole before he falls) */ let v = up; for (let i = 0; i < 14 && v.y > 262; i++) v = await goes(w, -211.58, 59.48, { near: 0.1, secs: 0.1 }); await w.wait(900); const e = await w.is(); w.check('he drops in by the hatch, unhurt', Math.abs(e.y - 259.63) < 0.4 && e.hp === up.hp, `${w.text(v)}; then ${w.text(e)}`);
   }],
   // (the game notes once a second where he stands: he has to stand there for longer before the page closes)
-  ['again', 100, async (w) => { await goes(w, -211.11, 61.77); const v = await goes(w, -208.4, 62.4); w.check('he goes out by the door', v.x > -209.2, w.text(v)); await w.wait(2500); await w.again('before the room'); }],
+  ['again', 100, async (w) => { const was = await goes(w, -211.11, 61.77), v = await goes(w, -208.4, 62.4); w.check('he goes out by the door', by(was, -211.11, 61.77, 259.7) && v.x > -209.2, `${w.text(was)}; then ${w.text(v)}`); await w.wait(2500); await w.again('before the room'); }],
 ];
