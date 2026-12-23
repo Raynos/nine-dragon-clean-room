@@ -4,7 +4,7 @@
 // The city leaves this room: the upper road is z 0 to 4.6 with its top at 8.54, its two beams lie at x -2.1 and 2.1 from 7.57 up, and a strut goes from the rock (y 4.1) to each beam (z 3.3).
 //
 // First home: in by the curtain, on to the bunk, up through the hatch. Second: across the room, out by another curtain on to a balcony, and up a ladder.
-// Third: up out of somebody's floor, on to the chest, out through the roof, and over the edge on to the road.
+// Third: up out of somebody's floor, on to the chest, and through the roof with both hands to the edge of the road.
 import type { HoldFace } from '../../move/catches';
 
 export const RISE = 8.54;
@@ -14,19 +14,24 @@ export interface Box { x: Span; y: Span; z: Span }
 export interface Face { x: Span; y: Span; z: Span; out: readonly [number, number, number]; home: number; inner: boolean }
 export interface Home { box: Box; /** openings, as boxes cut right through the wall, floor or roof they lie in */ cuts: readonly Box[] }
 
+/** how much of his pace he keeps in here (Climber.wade) */
+export const INDOORS = 0.45;
 const THICK = 0.08;
 export const HOMES: readonly Home[] = [
   { box: { x: [-1.5, 1.25], y: [0, 2.62], z: [0.55, 3.05] }, cuts: [{ x: [0, 0.95], y: [0.08, 2.05], z: [2.9, 3.2] }, { x: [-1.4, -0.35], y: [2.5, 2.7], z: [1.5, 2.65] }] },
   { box: { x: [-1.5, 1.6], y: [2.62, 5.2], z: [0.55, 3.05] }, cuts: [{ x: [-1.4, -0.35], y: [2.5, 2.72], z: [1.5, 2.65] }, { x: [0.2, 1.15], y: [2.7, 4.7], z: [2.9, 3.2] }] },
-  { box: { x: [-1.6, 1.6], y: [5.24, 7.5], z: [3.1, 6.2] }, cuts: [{ x: [0.35, 1.45], y: [5.1, 5.4], z: [4.1, 5.3] }, { x: [-1.5, 0.28], y: [7.35, 7.6], z: [4.72, 6.05] }] },
+  { box: { x: [-1.6, 1.6], y: [5.24, 7.5], z: [3.1, 6.2] }, cuts: [{ x: [0.35, 1.45], y: [5.1, 5.4], z: [4.1, 5.3] }, { x: [-1.5, 0.28], y: [7.35, 7.6], z: [4.55, 6.05] }] },
 ];
-/** what stands in them and carries him: bunks, a chest, and the balcony between the second and the third */
+/** What stands in them and carries him: bunks, a chest, and the balcony between the second and the third. The two cupboards stop whoever walks on under a hatch: so he stands
+ *  right below it, and forward and jump goes up everywhere */
 export const STANDS: readonly (Box & { home: number; what: string })[] = [
-  { home: 0, what: 'bunk', x: [-1.42, -0.5], y: [0.6, 0.72], z: [0.65, 2.9] },
+  { home: 0, what: 'bunk', x: [-1.42, -0.5], y: [0.6, 0.72], z: [1.4, 2.9] },
+  { home: 0, what: 'cupboard', x: [-1.42, -0.3], y: [0.08, 2.54], z: [0.63, 1.42] },
   { home: 0, what: 'table', x: [0.2, 1.0], y: [0.08, 0.45], z: [0.7, 1.4] },
   { home: 1, what: 'bunk', x: [0.1, 1.52], y: [3.0, 3.12], z: [0.63, 1.3] },
   { home: 1, what: 'balcony', x: [-1.0, 1.75], y: [2.54, 2.7], z: [3.05, 5.5] },
-  { home: 2, what: 'chest', x: [-1.52, -0.6], y: [5.32, 5.98], z: [4.75, 6.1] },
+  { home: 2, what: 'chest', x: [-1.52, -0.55], y: [5.32, 6.42], z: [4.6, 6.1] },
+  { home: 2, what: 'cupboard', x: [-1.52, -0.3], y: [5.32, 7.42], z: [4.0, 4.62] },
 ];
 export const LADDER: HoldFace = { id: 'homes', x: 0.9, z: 4.1, nx: 0, nz: 1, half: 0.42, y0: 2.7, y1: 5.7 };
 

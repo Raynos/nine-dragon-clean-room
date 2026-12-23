@@ -2,7 +2,7 @@
 import * as THREE from 'three/webgpu';
 import type { Solid } from '../../core/place';
 import type { Place } from '../../core/place';
-import { type Box, HOMES, LADDER, onTheWay, RISE, shells, STANDS, underBalcony } from '../../districts/coffin-row/climb';
+import { type Box, HOMES, INDOORS, LADDER, onTheWay, RISE, shells, STANDS, underBalcony } from '../../districts/coffin-row/climb';
 import { DollLens } from '../../districts/coffin-row/lens';
 import type { Built } from '../../page/ground';
 import type { Page } from '../../page/engine';
@@ -29,16 +29,16 @@ export class Climb implements Game {
   constructor(place: Place, readonly hero: Carrier) { const body = place.phys.platform([...shells().boxes, ...STANDS].map(solid)); place.phys.movePlatform(body, 0, 0, 0); place.phys.refreshQueries(); }
   get goal(): string { return this.hero.pos.y > RISE - 0.1 ? 'The upper road' : 'Up to the next road, through the homes'; }
   tick(): void {
-    const p = this.hero.pos; this.t += 1 / 60; this.inside = onTheWay(p.x, p.y, p.z, this.inside ? 0.35 : 0);
+    const p = this.hero.pos; this.t += 1 / 60; this.inside = onTheWay(p.x, p.y, p.z, this.inside ? 0.35 : 0); /* (at a run he would be through a room of 2.6 m in less than half a second) */ this.hero.wade = this.inside ? INDOORS : 1;
     HOMES.forEach(({ box: b }, i) => { if (this.came[i] === undefined && this.came.length === i && p.x > b.x[0] && p.x < b.x[1] && p.y > b.y[0] - 0.1 && p.y < b.y[1] && p.z > b.z[0] && p.z < b.z[1]) this.came[i] = this.t; });
     if (p.y > RISE - 0.1 && this.hero.grounded && p.z < 4.5) this.ended ??= 'done';
   }
 }
 /** where a hand would steer him: a point, and a jump when he is near it and higher ground is meant */
-const WAY: readonly { x: number; z: number; y: number; jump?: true }[] = [
+export const WAY: readonly { x: number; z: number; y: number; jump?: true }[] = [
   { x: 0.5, z: 4, y: 0 }, { x: 0.45, z: 2.2, y: 0 }, { x: -0.1, z: 2.1, y: 0 }, { x: -0.9, z: 2.1, y: 0.7, jump: true }, { x: -0.9, z: 2.1, y: 0.7 }, { x: -0.9, z: 1.0, y: 2.65, jump: true },
   { x: 0.65, z: 1.7, y: 2.65 }, { x: 0.65, z: 3.5, y: 2.65 }, { x: -0.1, z: 3.7, y: 2.65 }, { x: -0.1, z: 4.9, y: 2.65 }, { x: 0.9, z: 4.9, y: 2.65 }, { x: 0.9, z: 3.6, y: 5.25, jump: true },
-  { x: -0.1, z: 3.6, y: 5.25 }, { x: -0.1, z: 5.3, y: 5.25 }, { x: -0.75, z: 5.4, y: 5.9, jump: true }, { x: 0.8, z: 5.4, y: 7.45, jump: true }, { x: 0.8, z: 3.9, y: RISE - 0.1, jump: true },
+  { x: -0.1, z: 3.6, y: 5.25 }, { x: -0.1, z: 5.3, y: 5.25 }, { x: -0.95, z: 5.2, y: 6.35, jump: true }, { x: -0.95, z: 5.0, y: 6.35 }, { x: -0.95, z: 3.9, y: RISE - 0.1, jump: true },
 ];
 export const rooms: Room[] = [{
   id: 'homes', row: 'D8', name: 'Up through three homes', keys: 'Climb with {jump}.', built,
@@ -53,15 +53,15 @@ export const rooms: Room[] = [{
     } };
   },
   view: (g, _hero, page: Page) => {
-    const c = g as Climb, scene = page.drawing.scene, inner = new THREE.Group(), outer = new THREE.Group(), lens = new DollLens(page.cam, 0), TINT = [0xc9a27a, 0x8fb0a4, 0xb79ab8], m = new THREE.Matrix4(), v = (a: readonly number[]) => new THREE.Vector3(...(a as [number, number, number]));
+    const before = new THREE.Group(), c = g as Climb, scene = page.drawing.scene, inner = new THREE.Group(), outer = new THREE.Group(), lens = new DollLens(page.cam, 0), TINT = [0xc9a27a, 0x8fb0a4, 0xb79ab8], m = new THREE.Matrix4(), v = (a: readonly number[]) => new THREE.Vector3(...(a as [number, number, number]));
     for (const f of shells().faces) {
       const [w, h] = f.out[0] ? [f.z[1] - f.z[0], f.y[1] - f.y[0]] : f.out[1] ? [f.x[1] - f.x[0], f.z[1] - f.z[0]] : [f.x[1] - f.x[0], f.y[1] - f.y[0]], n = v(f.out), up = f.out[1] ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0);
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardNodeMaterial({ color: TINT[f.home], roughness: 0.9, /* (as if a lamp burned in there: a real one would be one more in every shader) */ emissive: TINT[f.home], emissiveIntensity: f.inner ? 0.28 : 0 })); mesh.position.set((f.x[0] + f.x[1]) / 2, (f.y[0] + f.y[1]) / 2, (f.z[0] + f.z[1]) / 2);
       mesh.quaternion.setFromRotationMatrix(m.lookAt(n, new THREE.Vector3(), up)); mesh.receiveShadow = true; (f.inner ? inner : outer).add(mesh);
     }
-    for (const b of STANDS) { const mesh = new THREE.Mesh(new THREE.BoxGeometry(b.x[1] - b.x[0], b.y[1] - b.y[0], b.z[1] - b.z[0]), new THREE.MeshStandardNodeMaterial({ color: 0x6d5a48, roughness: 0.9 })); mesh.position.set((b.x[0] + b.x[1]) / 2, (b.y[0] + b.y[1]) / 2, (b.z[0] + b.z[1]) / 2); inner.add(mesh); }
-    for (let y = LADDER.y0; y < LADDER.y1; y += 0.3) { const r = new THREE.Mesh(new THREE.BoxGeometry(LADDER.half * 2, 0.04, 0.05), new THREE.MeshStandardNodeMaterial({ color: 0x3f3a36 })); r.position.set(LADDER.x, y, LADDER.z); inner.add(r); }
-    scene.add(inner, outer);
-    return { draw(dt) { lens.update(dt, c.inside && !c.ended, underBalcony(c.hero.pos.y)); page.cam.shot.boom = lens.boom(innerWidth / innerHeight); outer.visible = !c.inside; } };
+    for (const b of STANDS) { const mesh = new THREE.Mesh(new THREE.BoxGeometry(b.x[1] - b.x[0], b.y[1] - b.y[0], b.z[1] - b.z[0]), new THREE.MeshStandardNodeMaterial({ color: 0x6d5a48, roughness: 0.9 })); mesh.position.set((b.x[0] + b.x[1]) / 2, (b.y[0] + b.y[1]) / 2, (b.z[0] + b.z[1]) / 2); (b.what === 'balcony' ? before : inner).add(mesh); }
+    for (let y = LADDER.y0; y < LADDER.y1; y += 0.3) { const r = new THREE.Mesh(new THREE.BoxGeometry(LADDER.half * 2, 0.04, 0.05), new THREE.MeshStandardNodeMaterial({ color: 0x3f3a36 })); r.position.set(LADDER.x, y, LADDER.z); before.add(r); }
+    scene.add(inner, outer, before);
+    return { draw(dt) { lens.update(dt, c.inside && !c.ended, underBalcony(c.hero.pos.y)); page.cam.shot.boom = lens.boom(innerWidth / innerHeight); outer.visible = !c.inside; /* (the lens comes up through the balcony with him: it is not there until he is over its floor) */ before.visible = !c.inside || !underBalcony(c.hero.pos.y - 0.6); } };
   },
 }];
