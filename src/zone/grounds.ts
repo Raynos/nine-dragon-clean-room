@@ -39,7 +39,8 @@ export interface Job { /** once for all grounds */ id: string; name: string; tex
   /** it is something else than beating somebody: how it is done (src/zone/works.ts) */ work?: Work;
   /** One link of a chain through several districts: each is done once in a life, and offered first. `after`: the link before it, without which nobody offers it. `next`: the
    *  one after it, and `says` where that one waits: it stands on the right until he has taken it. `reward`: the last one pays a thing with a name (src/game/items.ts). `through`:
-   *  the districts it leads through: nobody begins it before all of them are open */ chain?: { after?: string; through?: readonly string[]; next?: string; says?: string; reward?: string } }
+   *  the districts it leads through: nobody begins it before all of them are open. Several in `next`: they all want the same
+   *  thing, and he decides who gets it: each names the others in `or`, and once one is done nobody offers those */ chain?: { after?: string; through?: readonly string[]; next?: string | readonly string[]; or?: readonly string[]; says?: string; reward?: string } }
 /** a contract of another kind than fighting: `of`, `counts` and `at` follow from what is to be done */
 export const workOf = (id: string, name: string, text: string, work: Work, chain?: Job['chain']): Job => ({ id, name, text, work, ...(chain ? { chain } : {}), of: stepsOf(work), counts: () => false, at: work.kind === 'bring' ? work.take.at : work.kind === 'find' ? work.at[0]! : work.kind === 'run' ? work.through[0]! : work.at });
 /** A district's list of contracts, camps or rares, by their ids, each made by itself: one that fails is left out and named in the console, and its district
@@ -60,7 +61,7 @@ export interface Ground {
   /** what he pulls and lets go again, by a hold (src/zone/open/levers.ts); `show`: the name its own look knows it by, `on` and `off` */ levers?: readonly { id: string; at: Vec; /** m */ reach?: number; /** s */ hold?: number; /** the word that pulls it */ on: string; /** the word that lets it go */ off: string; show: string }[];
   /** who lives there (src/zone/open/people.ts) */ people?: People; /** a room of his own, with a shelf for what he has found (src/zone/open/home.ts) */ home?: HomeAt;
 }
-export interface Rare extends Round { name: string; level: number; foe: Omit<DenFoe, 'at'>; /** by the names in `at` */ spots: Readonly<Record<string, Vec>> }
+export interface Rare extends Round { name: string; level: number; /** where the city's own ways don't reach, as for a camp */ roof?: Box3; foe: Omit<DenFoe, 'at'>; /** by the names in `at` */ spots: Readonly<Record<string, Vec>> }
 export const eliteOf = (f: Pick<DenFoe, 'kind' | 'own' | 'variant'>): boolean => !!(f.own ? f.own.elite : f.variant ? variantKind(f.variant).elite : KINDS[f.kind].elite);
 /** Nobody meets a kind before its level (foes.json, each kind's `levels`): until then a plain one of his own people stands in his place */
 const grown = (f: DenFoe, level: number): DenFoe => (!f.own || f.own.elite || f.own.levels[0] <= level ? f : { ...f, own: OWN[f.own.family === 'gang' ? 'cleaver' : 'baton'] });
@@ -72,6 +73,8 @@ const HURRY = { left: 8, far: 12 } as const;
 const LOST = 4;
 /** m: nearer than this a gang that he looks at doesn't come back (dens.ts, SEEN, from each of its posts) */
 const STAYS = 45;
+/** s without a fight, and the next whole gang comes to a beginner who stays in their camp */
+const IDLE = 45;
 /** m: higher or lower than that is another floor */
 const STOREY = 3;
 /** Up to this level health begins to come back as soon as nobody fights him, so much of it a second, until his own rest does it (RULES.restAfter): ten to
@@ -141,7 +144,10 @@ export class Grounds {
   /** which of the two comes next, one man smaller if they have felled him, and how many are still to come after them */
   private half(c: Camp): { men: DenFoe[]; after: number } { const n = this.save.bands[c.id] ?? 0, [two, rest] = this.halves(c, n), late = n % 2 > 0 && rest.length > 0, all = late ? rest : two; return { men: all.slice(0, Math.max(1, all.length - (this.save.less[c.id] ?? 0))), after: late ? 0 : rest.length }; }
   /** the second half of a beginner's gang is due: it comes to him where he stands, and doesn't wait until he moves on */
-  private late(c: Camp): boolean { return this.fresh && !c.hard && (this.save.bands[c.id] ?? 0) % 2 > 0 && this.half(c).after === 0 && this.halves(c, this.save.bands[c.id] ?? 0)[1].length > 0; }
+  private late(c: Camp): boolean { return this.called(c) || (this.fresh && !c.hard && (this.save.bands[c.id] ?? 0) % 2 > 0 && this.half(c).after === 0 && this.halves(c, this.save.bands[c.id] ?? 0)[1].length > 0); }
+  /** His contract still needs men of this gang: the next ones come to him too, or he would stand there with three of four. One he has not begun yet brings them only to
+   *  whoever stands in their camp, and to a beginner only after a rest */
+  private called(c: Camp): boolean { const job = this.ground.jobs.find((j) => this.on(j)), { min, max } = c.box, { x, y, z } = this.fight.hero.pos, within = x > min.x && x < max.x && y > min.y && y < max.y && z > min.z && z < max.z; return !!job && (this.on(job)!.have > 0 || (within && (!this.fresh || this.calm > IDLE))) && !job.work && !job.in && !job.deed && !(c.hard && this.fresh) && c.bands.some((b) => b.some((f) => job.counts({ den: c.id, rank: eliteOf(f) ? 'elite' : 'common' } as unknown as Foe))); }
   private band(c: Camp, level: number): DenFoe[] {
     const { bands, hard } = c, n = this.save.bands[c.id] ?? 0; if (this.fresh && !hard) return this.half(c).men.map((f) => grown(f, level));
     const hero = this.haul.level, ease = !hard && !this.ground.fixed, turn = bands.map((_, i) => bands[(n + i) % bands.length]), hers = ease && hero <= EASY.none ? turn.find((b) => !b.some(eliteOf)) ?? turn[0] : turn[0], strong = hers.find(eliteOf);
@@ -150,7 +156,7 @@ export class Grounds {
   private breath = 0;
   private beats(f: Foe): void { const { less } = this.save; if (less[f.den] && !this.fight.foes.some((x) => x !== f && x.den === f.den && x.alive && !x.yielded)) delete less[f.den]; if (this.haul.level <= REST.level && f.den && !this.fight.foes.some((x) => x !== f && x.den === f.den && x.alive && !x.yielded)) { this.breath = BREATH.share; if (this.ground.smith && !this.save.sells && this.visit.gear.bag.length) this.sells = true; } }
   /** where a chain goes on, for as long as he hasn't taken the next link */
-  private get leads(): Task[] { const { paid, on } = this.save; return this.ground.jobs.flatMap(({ id, name, chain }): Task[] => (chain?.next && chain.says && id in paid && !(chain.next in paid) && !Object.values(on).some((x) => x.id === chain.next) ? [{ id: `${id}.lead`, kind: 'side', name, lines: [{ text: chain.says }] }] : [])); }
+  private get leads(): Task[] { const { paid, on } = this.save; return this.ground.jobs.flatMap(({ id, name, chain }): Task[] => (chain?.next && chain.says && id in paid && ![chain.next].flat().some((n) => n in paid || Object.values(on).some((x) => x.id === n)) ? [{ id: `${id}.lead`, kind: 'side', name, lines: [{ text: chain.says }] }] : [])); }
   /** after his first gang one line about the smith, once, until he has been there */
   private sells = false;
   private get trade(): Task[] { const { smith } = this.ground; if (!this.sells || !smith) return []; if (far(this.fight.hero.pos, smith) < 3 || !this.visit.gear.bag.length) { this.sells = false; this.save.sells = true; this.soon(); return []; } return [{ id: 'sell', kind: 'side', name: 'Sell what you found', lines: [{ text: 'The smith buys it' }], at: smith }]; }
@@ -173,7 +179,7 @@ export class Grounds {
   /** the one he has here. In a place of peace nothing comes by itself. Where a place has any, there is always one: the next is his as soon as the last is done. Null: this place has none */
   get job(): Job | null { const { jobs, camps } = this.ground, { done } = this.save, had = jobs.find((j) => this.on(j)); if (had || !jobs.length || !camps.length) return had ?? null; /* (not the one he has just been paid for) */ if (!jobs.some((j) => !this.rests(j))) return null;
     // (the next in turn, or the first after it that somebody stands there for)
-    const turn = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !this.rests(j)); return turn.find((j) => j.work || this.camp(j)?.back === 0) ?? turn[0]; }
+    const turn = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !this.rests(j)); return turn.find((j) => j.work || this.camp(j)?.back === 0) ?? turn.find((j) => !this.fresh || !this.camp(j)?.c.hard) ?? turn[0]; }
   /** s until they are there again; Infinity: they wait for their turn, or until he is no beginner any more */
   private back(c: Camp): number { return this.visit.city.campBack(c.id, c.respawn) || (this.held.has(c.id) || this.later(c.id, c.mark, !!c.hard) || this.stays(c) ? Infinity : 0); }
   /** their time is up, but he stands there, or looks at the place from near by, and nobody comes out of the air: they are not there yet, and nothing says that they are */
@@ -185,7 +191,7 @@ export class Grounds {
   }
   /** s until this contract hangs there again (one that would take longer than any can is from another city's clock) */
   /** a link of a chain that is behind him, or that nobody offers yet */
-  private shut({ id, chain }: Job): boolean { const { paid } = this.save; return !!chain && (id in paid || !!chain.through?.some((d) => !CARDS.find((c) => c.id === d)?.open) || (!!chain.after && !(chain.after in paid))); }
+  private shut({ id, chain }: Job): boolean { const { paid } = this.save; return !!chain && (id in paid || !!chain.or?.some((x) => x in paid) || !!chain.through?.some((d) => !CARDS.find((c) => c.id === d)?.open) || (!!chain.after && !(chain.after in paid))); }
   private rests(j: Job): number { if (this.shut(j)) return Infinity; const left = (this.save.paid[j.id] ?? 0) - this.visit.city.clock.now; return left > 0 && left <= AGAIN ? left : 0; }
   /** what is said where nothing is left to take. Null: there is work */
   get none(): string | null { const { ground: { jobs } } = this; if (!jobs.length || jobs.some((j) => this.on(j)) || (this.idle ? this.choices().length : jobs.some((j) => !this.rests(j)))) return null; const next = Math.min(...jobs.map((j) => this.rests(j)).filter((s) => s > 0 && s < Infinity)); return next < Infinity ? `New work in ${Math.ceil(next / 60)} min` : 'No work just now'; }
@@ -194,7 +200,7 @@ export class Grounds {
   get idle(): boolean { const { save: { done }, ground: { jobs, board, camps } } = this; return !!board && (done > 0 || !camps.length) && !!jobs.length && !jobs.some((j) => this.on(j)); }
   /** what hangs there now: three at most, those first whose people are there. Up to a roof nobody is sent who has just begun */
   choices(): { job: Job; says: string }[] {
-    const { ground: { jobs }, save: { on, done } } = this, all = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !this.rests(j) && (!j.in || !on[j.in]) && (j.when?.(this.haul.level) ?? true)).map((job) => ({ job, to: this.camp(job) })).filter(({ to }) => !(this.fresh && to?.c.roof)); return all.sort((a, b) => Number(!!b.job.chain) - Number(!!a.job.chain) || (a.to?.back ?? 0) - (b.to?.back ?? 0)).slice(0, 3).map(({ job, to }) => ({ job, says: to ? this.about(to) : job.way ?? '' }));
+    const { ground: { jobs }, save: { on, done } } = this, all = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !this.rests(j) && (!j.in || !on[j.in]) && (j.when?.(this.haul.level) ?? true)).map((job) => ({ job, to: this.camp(job) })).filter(({ to }) => !(this.fresh && (to?.c.roof || to?.c.hard))); return all.sort((a, b) => Number(!!b.job.chain) - Number(!!a.job.chain) || (a.to?.back ?? 0) - (b.to?.back ?? 0)).slice(0, 3).map(({ job, to }) => ({ job, says: to ? this.about(to) : job.way ?? '' }));
   }
   /** the level of a contract that is still too much for him, or 0. (Without a camp it is as hard as the way there: a place that keeps its levels has them all round) */
   private above(j: Job): number { const to = this.camp(j), { ground, haul } = this, level = to ? this.level(to.c.level, to.c.hard) : ground.fixed ? ground.levels[0] : 0; return level > haul.level + ABOVE ? level : 0; }
@@ -227,7 +233,7 @@ export class Grounds {
     // (one he has beaten leaves its empty den behind: the next one needs the name)
     if (!at || out.has(rare.id)) return; fight.dens.remove(den); out.set(rare.id, { den, at });
     const box = { min: { x: at.x - NOTICES, y: at.y - 1.5, z: at.z - NOTICES }, max: { x: at.x + NOTICES, y: at.y + 2.5, z: at.z + NOTICES } };
-    fight.dens.add({ id: den, name: rare.name, level: this.level(rare.level, true), box, foes: [{ ...rare.foe, at }], once: true, waits: () => this.waits(den, at, false) });
+    fight.dens.add({ id: den, name: rare.name, level: this.level(rare.level, true), box, foes: [{ ...rare.foe, at, ...(rare.foe.own ? { rare: true } : {}) }], once: true, waits: () => this.waits(den, at, false), ...(rare.roof ? { nav: new GridNav(fight.phys, rare.roof) } : {}) });
   }
   /** once he has emptied it, the next band makes ready; and while nobody stands there it grows with him */
   private camps(d: Den, c: Camp): void {
