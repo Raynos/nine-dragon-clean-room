@@ -64,6 +64,6 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks, states: { show: (name, how) => dress.show(name, how) }, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
   await ground.round(from); took('round');
   dress.settled(); void dress.ahead(from); game = await OneGame.over('city', screen, view, parts, { place: ground.place, nav: ground.nav, ready: (p) => ground.ready(p), tick: (h) => { const back = edge.tick(h, M.tick); if (back) game?.put(back); return ground.tick(h); } }, host.drift, host.input, host.told, mark); took('hero');
-  cityIs(ground, (p) => dress.zoneAt(p), (p) => dress.round(p)); Object.assign(window, { __city: { ground, day, built, dress, took: TOOK } });
+  cityIs(ground, { where: (p) => dress.zoneAt(p), round: (p) => dress.round(p), stands: (id) => dress.stands(id), phone: host.told.phone }); Object.assign(window, { __city: { ground, day, built, dress, took: TOOK } });
   return game;
 }

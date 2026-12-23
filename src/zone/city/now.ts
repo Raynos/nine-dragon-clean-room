@@ -6,13 +6,16 @@ import type { CityGround } from './stream';
 type Where = (at: Vec) => Ground | null;
 type Comes = (at: Vec) => Promise<void>;
 type Stands = (id: string) => boolean;
-let city: CityGround | null = null, asks: Where | null = null, dresses: Comes | null = null, stood: Stands | null = null;
+/** all of it has to be said: what was left out here once made people sit in the air again, and nothing showed it */
+interface Dressed { /** the ground of the district at a place */ where: Where; /** the districts by a place are in, look and all */ round: Comes; /** does all of that district's look stand there, drawn and solid? */ stands: Stands; phone: boolean }
+let city: CityGround | null = null, by: Dressed | null = null;
 export const cityNow = (): CityGround | null => city;
-/** `dressed`: the districts by a place are in, look and all; `stands`: does all of that district's look stand there, drawn and solid? */
-export const cityIs = (c: CityGround | null, where: Where | null = null, dressed: Comes | null = null, stands: Stands | null = null): void => { city = c; asks = where; dresses = dressed; stood = stands; };
+export const cityIs = (...[c, dressed]: [c: CityGround, dressed: Dressed] | [c: null]): void => { city = c; by = dressed ?? null; };
+/** he plays on a phone: fewer of whatever there are many of */
+export const onPhone = (): boolean => by?.phone ?? false;
 /** Its floors and halls are in the picture: before that, whoever lives there would sit in the air. Where there is no city, nothing is waited for */
-export const stands: Stands = (id) => stood?.(id) ?? true;
+export const stands: Stands = (id) => by?.stands(id) ?? true;
 /** Before he is put there under the cover: its floors and what stands on them. Else he sees bare ground for a second */
-export const comesTo: Comes = async (at) => { await city?.round(at); await dresses?.(at); };
+export const comesTo: Comes = async (at) => { await city?.round(at); await by?.round(at); };
 /** the ground of the district he is in, for Free.where; null between them, and where a district brings none */
-export const where: Where = (at) => asks?.(at) ?? null;
+export const where: Where = (at) => by?.where(at) ?? null;
