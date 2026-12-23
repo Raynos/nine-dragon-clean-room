@@ -1,5 +1,5 @@
 // The routes of a ground (later: of a district) as one file: a list of what is in it, every gate, and the tiles one after the other.
-// Written by tools/ways.mjs. A tile is unpacked when its cell comes in and let go when the cell goes.
+// Written by tools/zone/ways.mjs. A tile is unpacked when its cell comes in and let go when the cell goes.
 import type { CellId } from '../core/space';
 import type { Baked } from './bake';
 import type { Gate, Gates } from './gates';

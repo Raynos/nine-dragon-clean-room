@@ -45,7 +45,7 @@ export interface Options {
   look?: MakeLook;
   /** false for a look whose last step smooths the edges itself (src/look/dark.ts): it cannot read a picture that has four samples a dot. Else true */
   antialias?: boolean;
-  /** this ground's routes, made beforehand (tools/ways.mjs): a tile is in `page.nav` while its cell is in */
+  /** this ground's routes, made beforehand: a tile is in `page.nav` while its cell is in */
   ways?: Ways;
   /** which cells show from where, made beforehand (tools/seen.mjs). Without it every far cell in view is drawn */
   seen?: Seen;

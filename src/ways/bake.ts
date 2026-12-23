@@ -1,4 +1,4 @@
-// Feels the routes of a ground out of its colliders, tile by tile. When the game is built (tools/ways.mjs), in tests, and in a
+// Feels the routes of a ground out of its colliders, tile by tile. Beforehand for the city (tools/zone/ways.mjs), in tests, and in a
 // worker when something has fallen (worker.ts): never on the page's own thread.
 import type { Physics } from '../core/physics';
 import { CELLS, type CellId } from '../core/space';

@@ -236,10 +236,8 @@ async function isOnline(page) {
   return Boolean(answer?.ok) && await answer.text() === readFileSync(join(where, page, 'index.html'), 'utf8');
 }
 
-/** Seconds the slow pages take to open on GitHub's machines, which draw without a graphics chip. The others take about 5.
- *  (Measured on 22 December, except `cable`: beside three others it gave no picture in 180 s, and that held back all of publishing. 300 gives it a machine to itself.) */
-const SLOW = { cable: 300, film: 200, crowd: 170, city: 55, one: 110, kit: 107, cloth: 105, people: 91, car: 86, bout: 79, drains: 78, parts: 78, faces: 75, rides: 72, home: 70, climb: 64, fall: 62, moves: 61, train: 61, heavy: 58,
-  light: 53, 'film/first-frame': 52, water: 46, duel: 45, moving: 45, shows: 45, walk: 39, props: 37, guards: 36, yard: 34, draws: 30, screens: 29, news: 27, side: 26 };
+/** Seconds the slow pages take to open on GitHub's machines, which draw without a graphics chip. The others take about 5. */
+const SLOW = { one: 110 };
 /** The pages shared out over so many machines, the slowest first and each to the machine with the least to do: the last one done holds back all of publishing. */
 function shareOut(list, machines) {
   const all = Array.from({ length: Math.min(machines, list.length) }, () => ({ secs: 0, pages: [] })), secs = (page) => SLOW[called(page)] ?? 5;
