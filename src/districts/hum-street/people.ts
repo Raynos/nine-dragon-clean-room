@@ -1,6 +1,7 @@
 // Who works, waits and walks on Hum Street's first street, the most important first: on a phone, or where the picture gets slow, the end of
 // each list is left out. Data only; an id never changes once it is out. What reads it is the street life's (row O12).
 import type { Gathering } from '../../zone/gather';
+import type { Stands as Somebody } from '../../zone/people';
 import type { Round, Stands } from '../west-market/people';
 import { LANDING, spot } from './where';
 
@@ -13,12 +14,12 @@ const waits = (id: string, s: number, out: number, turn: number, does: string, r
 /** a way along the street, a point every 5 m or so. Between 25 and 28.7 it keeps to the grating */
 const way = (from: number, to: number, out: number) => { const n = Math.max(1, Math.round(Math.abs(to - from) / 5)); return Array.from({ length: n + 1 }, (_, i) => at(from + (to - from) * i / n, out)); };
 
-export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crowd: Gathering } = {
+export const people: { stands: readonly (Stands & Pick<Somebody, 'is' | 'voice' | 'dye'>)[]; rounds: readonly Round[]; crowd: Gathering } = {
   stands: [
     // the repair counter: she has a radio open, he waits for it
     stand('radio-mender', 3.6, -.95, DROP, 'sell', 'vendor', MENDER), stand('radio-waits', 3.1, .5, SHOP, 'haggles', 'customer'),
     // where one waits for the way over: he sits on the bench under the tin roof, she has had enough of sitting
-    waits('bench-sits', -4.44, 6.95, BRIDGE, 'chats', 'sitter', .48), waits('bench-stands', -5.95, 7.35, SHOP, 'fold', 'watcher'),
+    waits('bench-sits', -4.44, 6.95, BRIDGE, 'chats', 'sitter', .48), { ...waits('bench-waits', -5.95, 7.35, SHOP, 'fold', 'watcher'), /* (a straw hat drew the eye to her) */ is: 'waits-for-the-carts', voice: 'shop', dye: { coat: [.035, .1, .08], trim: [.2, .16, .09], legs: [.03, .032, .04] } },
     // before the first counters, which one sees from the landing: one argues about the price, one waits his turn, one points at what she wants
     stand('battery-buys', .7, .5, SHOP, 'haggles', 'customer', MENDER), stand('battery-waits', 1.55, .78, SHOP, 'pockets', 'customer'), stand('radio-asks', 2.4, .55, SHOP, 'points', 'customer'),
     // the four stools of the food counter, and who cooks there
