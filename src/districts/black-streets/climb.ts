@@ -39,6 +39,8 @@ export function edges(): V3[][] {
   line(a.y, [a.x[1], a.z[0]], [a.x[1], a.z[1]], [a.x[0], a.z[1]], [a.x[0], a.z[0]]); line(b.y, [b.x[1], b.z[1]], [b.x[1], b.z[0]], [b.x[0], b.z[0]], [b.x[0], 111.45]); line(b.y, [b.x[0], 112.65], [-56.7, 112.65]);
   // (the city's top landing has no wall to the north any more: it ends at its floor)
   line(51, [-56.93, 107.8], [-53.5, 107.8]);
+  // (the walls of the well end level with that landing: one walked out along the top of them, or came up on to it out of the flight below, and off into the river)
+  line(51, [-56.93, 109.22], [-56.93, 116.48], [-53.75, 116.48]);
   line(c.y, [c.x[1], c.z[0]], [c.x[0], c.z[0]], [c.x[0], c.z[1]], [c.x[1], c.z[1]]); line(c.y, [c.x[1], 112.65], [c.x[1], 113.9]); line(d.y, [d.x[0], d.z[1]], [d.x[1], d.z[1]], [d.x[1], d.z[0]]);
   return out;
 }

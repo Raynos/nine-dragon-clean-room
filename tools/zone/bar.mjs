@@ -26,6 +26,7 @@ const HOMELY = 1, PEACE = new Set([HOMELY, 14]);
 export const AGREED = {
   5: { stories: 0, why: 'no side story is asked. The script gives it none, and none of the others fits' },
   7: { stories: 0, why: 'no side story is asked. The script gives it none; One Tap and Mrs Yiu are there instead' },
+  11: { stories: 0, why: 'no side story is asked. The script gives it none, and nobody makes one up' },
   12: { stories: 0, why: 'no side story is asked. The script gives it none. (If one is found for it after all, this line goes)' },
   13: { ways: 1, why: 'one way on foot is enough. The station is a secret, behind the warm wall; its second way, mission 11\'s path, comes with the next join of the city' },
   14: { stories: 0, why: 'no side story is asked. The script gives it none; it gets a small evening happening of its own instead, which is not counted here' },

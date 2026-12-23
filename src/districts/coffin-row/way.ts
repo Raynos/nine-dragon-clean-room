@@ -39,7 +39,7 @@ export function railLines(): (readonly [V3, V3])[] {
     });
   }
   // round the upper road's south edge, up to the bridge on either side
-  const last = HIGH.at(-1)!, edge = last[3] / 2 - .06, end = (out: number): V3 => onPlate(last, edge, out); all.push([end(OUT), end(BRIDGE[1])], [end(BRIDGE[0]), end(-HALF)]);
+  const last = HIGH.at(-1)!, edge = last[3] / 2 - .06, end = (out: number): V3 => onPlate(last, edge, out); all.push([end(OUT), end(BRIDGE[1])], [end(BRIDGE[0]), end(-HALF - 1.3)]); /* (on past the plate into the rock: between the two one got round it) */
   return all.filter(([a, b]) => Math.hypot(b[0] - a[0], b[2] - a[2]) > .04);
 }
 /** posts, two bars, and boards at the foot so that no shoe goes over */

@@ -13,8 +13,8 @@ export const solidsOf = (): Flat[] => [
 ];
 const ends = OPEN_END.slice(1).map((b, i) => [OPEN_END[i]!, b] as const);
 /** over the rails at the decks' open ends and over the one at the river, unseen: it holds him on foot, and him alone (src/core/physics.ts, `edge`) */
-const over = (y: number, [a, b]: readonly [V2, V2], inside: V2): Solid => { const s = solid({ ...along(a, b, 0.1), y: y + 3.6, hy: 2.5 }, 'wall'), yaw = Math.atan2(-(b[1] - a[1]), b[0] - a[0]); return { ...s, edge: (s.x - inside[0]) * Math.sin(yaw) + (s.z - inside[1]) * Math.cos(yaw) > 0 ? 1 : -1 }; };
-const guards = (): Solid[] => [...DECKS.flatMap((y) => ends.map((e) => over(y, e, [-83.7, -33.3]))), over(ROAD, [on(LONG - 0.08, 4.7), on(LONG - 0.08, -6.6)], on(0, 0))];
+const over = (y: number, [a, b]: readonly [V2, V2], inside: V2, high = 5): Solid => { const s = solid({ ...along(a, b, 0.1), y: y + 1.1 + high / 2, hy: high / 2 }, 'wall'), yaw = Math.atan2(-(b[1] - a[1]), b[0] - a[0]); return { ...s, edge: (s.x - inside[0]) * Math.sin(yaw) + (s.z - inside[1]) * Math.cos(yaw) > 0 ? 1 : -1 }; };
+const guards = (): Solid[] => [...DECKS.flatMap((y) => ends.map((e) => over(y, e, [-83.7, -33.3], /* (it ends below the landing over it, or one leaps from there on to its top and walks off its end) */ y === ROAD ? 5 : 3.4))), over(ROAD, [on(LONG - 0.08, 4.7), on(LONG - 0.08, -6.6)], on(0, 0)), /* the stair's landings between two decks, towards the water: past the deck's corner lies the lane, 36 m down */ ...[84.44, 99.78].map((y) => over(y, [[-83.66, -36.42], [-85.44, -29.54]], [-88, -34], 3.4)), /* the parapet between the public stair and the river: one leaps on to it */ over(ROAD + 0.4, [[-90.8, -37.92], [-85.4, -36.52]], [-87.5, -33])];
 const floor = (): Flat => box(on((HER[0] + LONG) / 2, (HERS - 4.6) / 2 - 0.5), -0.3, 0, LONG - HER[0], 2.3, -20.5);
 const solid = ({ yaw, ...b }: Flat, tone: Solid['tone']): Solid => ({ tone, ...b, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
 export const floors = (): Solid[] => [...solidsOf().map((q) => solid(q, 'wall')), solid(floor(), 'floor'), ...guards()];
