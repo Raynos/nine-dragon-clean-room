@@ -2,12 +2,11 @@
 import type { Block } from '../../look/kit/block';
 import type { RGB } from '../../look/green/green';
 import type { Shape, V3 } from '../../look/parts/shape';
-import { hedge } from '../cloud-gardens/plants';
 import { dice } from '../../look/stand/street';
 import { between, plain } from '../../look/things/make';
 import { A, BASIN, BENCHES, BRIDGE, C, COURT, D, DOOR, EDGE, HEDGED, RAFT, ROAD, STAIR, STAIR_B, STEPS, TERRACE, TREE, TREES, Y, east, edge, kerb } from './plan';
 import { TERRACE_RUNS } from './terrace';
-import { ALABASTER, BAND, BRONZE, COVE, JADE, PALE, WALL, WARM, shaded } from './stone';
+import { ALABASTER, BAND, BRONZE, COVE, JADE, PALE, WALL, WARM, dense } from './stone';
 
 /** Slabs 1.6 m long from the railing to the steps, a dark band along either side, and a fine line of bronze beside each */
 export function paving(wet: Shape): void {
@@ -92,7 +91,7 @@ function basin(s: Shape): void {
 export function water(wet: Shape): void { const { x0, x1, z0, z1, high } = BASIN, y = Y + high - .008, t = .15; wet.quad([x0 + t, y, z1 - t], [x1 - t, y, z1 - t], [x1 - t, y, z0 + t], [x0 + t, y, z0 + t], { scan: 'plain', tint: [.5, .56, .6], metal: 1, wet: 1, grime: 0 }); }
 export const treeAt = (z: number): number => edge(z) + TREE.out;
 export function furniture(b: Block): void {
-  const s = b.walls; shaded(b.leaves, () => { hedge(b.leaves, s, 17, [HEDGED.x, HEDGED.from], [HEDGED.x, BRIDGE.z0 - .28], Y + 1, .27, .75); hedge(b.leaves, s, 18, [HEDGED.x, BRIDGE.z1 + .28], [HEDGED.x, HEDGED.to], Y + 1, .27, .75); });
+  const s = b.walls; dense(b.leaves, s, 17, [HEDGED.x, HEDGED.from], [HEDGED.x, BRIDGE.z0 - .28], Y + 1, .27, .75); dense(b.leaves, s, 18, [HEDGED.x, BRIDGE.z1 + .28], [HEDGED.x, HEDGED.to], Y + 1, .27, .75);
   // where the bridge comes in the hedge ends at two posts with light in them
   for (const z of [BRIDGE.z0 - .02, BRIDGE.z1 + .02]) { s.box([HEDGED.x - .33, Y, z - .27], [HEDGED.x + .33, Y + 1.9, z + .27], WALL, { skip: 'y', bevel: .02 }); s.box([HEDGED.x - .22, Y + 1.9, z - .17], [HEDGED.x + .22, Y + 2.35, z + .17], { ...ALABASTER, glow: .12 }, { skip: 'yY' }); s.box([HEDGED.x - .34, Y + 2.35, z - .28], [HEDGED.x + .34, Y + 2.42, z + .28], BRONZE, { bevel: .015 }); } TREES.forEach((z, i) => tree(b, treeAt(z), z, i + 5)); for (const z of BENCHES) bench(s, treeAt(z) - .1, z); basin(s);
   for (const z of [-224.2, -197.6, -171.4, -143.2, -130.4, -117.2]) s.lamp({ at: [treeAt(z) + .3, Y + .8, z], colour: WARM, power: 16, reach: 5, kind: 'lamp' });

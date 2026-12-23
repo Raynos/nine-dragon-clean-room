@@ -46,18 +46,18 @@ const keys: Bend = (d, t) => { const k = Math.sin(t * 4.5), m = Math.sin(t * .9)
 const bass: Bend = (d, t) => { const k = Math.sin(t * Math.PI * 2 / BARS * 3); tip(d, 'neck', .08, .2); hand(d, 'L', .16, 1.42 + .1 * Math.sin(t * .8), .3, .9); hand(d, 'R', -.1 + .03 * k, .98, .34, .8); };
 const blows: Bend = (d, t) => { const m = Math.sin(t * Math.PI * 2 / BARS); tip(d, 'spine', .04 + .04 * m); tip(d, 'neck', .06); hand(d, 'L', .05, 1.12, .24, .6); hand(d, 'R', -.06, .9, .22, .7); };
 
-interface Pair { he: Mine; she: Mine; r: number; at: number; /** m/s round the hall */ goes: number; turn: number; out: number; phase: number }
+interface Pair { he: Mine; she: Mine; r: number; at: number; /** m/s round the hall, its bearing falling */ goes: number; turn: number; out: number; phase: number }
 interface Waiter { is: Mine; from: number; to: number; at: number; way: 1 | -1; rests: number; tray: Matrix4 }
 /** a waiter's way, between the tables and the columns; and m/s of theirs */
 const LANE = 12.75, WALKS = .85;
 export class Ball {
   private t = 0; private readonly pairs: Pair[] = []; private readonly waiters: Waiter[] = []; readonly all: Mine[] = []; readonly trays: { shape: Shape; at(s: number, m: Matrix4): void }[];
-  /** `free`: the inner ring stays empty, for somebody who dances there himself; `without`: guests who are not there tonight, by their names here (`stands-4`) */
+  /** `free`: the inner ring stays empty, for somebody who dances there himself with his bearing growing: then the others go round the same way, and a little nearer to him; `without`: guests who are not there tonight, by their names here (`stands-4`) */
   constructor(phone = false, { free = false, without = [] }: { free?: boolean; without?: readonly string[] } = {}) {
     made = 0;
     // on the outer ring two in three, the others inside it; on a phone every second couple
     const rings = phone ? [[8.7, 5], [6.2, 2]] as const : [[8.75, 8], [6.15, 4]] as const;
-    for (const [ring, n] of rings) if (!free || ring > 7) for (let i = 0; i < n; i++) { const k = this.pairs.length, phase = hash2(k, 4) * .12, bar = (): number => this.t / BARS + phase; this.pairs.push({ he: guest(`he-${k}`, false, { pose: leads(bar) }), she: guest(`she-${k}`, true, { pose: follows(bar) }), r: ring, at: i / n * 360 + ring * 40, goes: ring > 7 ? .4 : .33, turn: hash2(k, 9) * 6.28, out: 0, phase }); }
+    for (const [ring, n] of rings) if (!free || ring > 7) for (let i = 0; i < n; i++) { const k = this.pairs.length, phase = hash2(k, 4) * .12, bar = (): number => this.t / BARS + phase; this.pairs.push({ he: guest(`he-${k}`, false, { pose: leads(bar) }), she: guest(`she-${k}`, true, { pose: follows(bar) }), r: free ? 8.35 : ring, at: i / n * 360 + ring * 40, goes: free ? -.4 : ring > 7 ? .4 : .33, turn: hash2(k, 9) * 6.28, out: 0, phase }); }
     const sits = (id: string, she: boolean, x: number, z: number, look: number, pose: Pose | Bend, seat: number = SEAT.high, y = FLOOR, holds: readonly Thing[] = []): void => { this.all.push(guest(id, she, { pos: { x, y, z }, facing: look * RAD, doing: 'sit', job: 'sit', seat, pose, holds })); };
     const stands = (id: string, she: boolean, deg: number, q0: number, look: number, pose: Pose | Bend, staff = false, y = FLOOR): void => { this.all.push(guest(id, she, { pos: { ...round(deg, q0), y }, facing: look * RAD, pose, staff })); };
     // the band first, on its stage; its own directions: +x to its left as it looks at the floor

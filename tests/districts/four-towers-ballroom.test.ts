@@ -17,3 +17,9 @@ test('with the inner ring free nobody dances there, and whoever is left out is n
   for (let i = 0; i < 1200; i++) ball.now(.05, null);
   const near = ball.all.filter((g) => /ball-(he|she)-/.test(g.who.id)).map((g) => Math.hypot(g.pos.x - A.x, g.pos.z - A.z)); expect(near.length).toBe(16); expect(Math.min(...near)).toBeGreaterThan(7.6);
 });
+// (nearer than 1.05 m counts against the two in mission 17: RING.brush in src/one/m17/ballroom.ts)
+test('the couples go round as he does, and swing out of the way of whoever dances in the free ring', () => {
+  const ball = new Ball(false, { free: true }), who = ball.all.filter((g) => /ball-(he|she)-/.test(g.who.id)), turned = (g: { pos: { x: number; z: number } }): number => Math.atan2(g.pos.x - A.x, g.pos.z - A.z), was = who.map(turned); for (let i = 0; i < 100; i++) ball.now(.05, null);
+  expect(who.every((g, i) => Math.sin(turned(g) - was[i]!) > 0)).toBe(true);
+  for (const [r, goes] of [[6.5, .55], [6.5, 1.7], [5.7, .55]] as const) { let deg = 236, nearest = 9; for (let i = 0; i < 2400; i++) { deg += goes * .05 / r * 180 / Math.PI; const t = deg * Math.PI / 180, him = { x: A.x + Math.sin(t) * r, y: A.ball, z: A.z + Math.cos(t) * r }; ball.now(.05, him); nearest = Math.min(nearest, ...who.map((g) => Math.hypot(g.pos.x - him.x, g.pos.z - him.z))); } expect(nearest, `at ${r} m, ${goes} m/s`).toBeGreaterThan(1.15); }
+});

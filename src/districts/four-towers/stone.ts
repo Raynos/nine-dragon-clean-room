@@ -1,6 +1,9 @@
 // What the rich side is made of: pale stone rubbed smooth, dark green stone, bronze, and lamps nobody sees. And what the other side is made of.
 import type { Green } from '../../look/green/green';
-import type { Paint } from '../../look/parts/shape';
+import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { dice } from '../../look/stand/street';
+import { between } from '../../look/things/make';
+import { hedge } from '../cloud-gardens/plants';
 
 export const PALE: Paint = { scan: 'paving-granite', tint: [1.35, 1.3, 1.2], wet: .85, grime: .04 }, BAND: Paint = { scan: 'plain', tint: [.011, .019, .016], wet: .9, grime: .04 }, WALL: Paint = { scan: 'plain', tint: [.46, .42, .35], wet: .5, grime: .06 };
 export const JADE: Paint = { scan: 'paving-granite', tint: [.075, .17, .135], wet: 1, grime: .05 }, BRONZE: Paint = { scan: 'plain', tint: [.42, .29, .14], metal: .9, wet: .65, grime: .12 }, GOLD: Paint = { scan: 'plain', tint: [.72, .5, .2], metal: .95, wet: .7, grime: .06 };
@@ -13,4 +16,18 @@ export const WARM = [1, .7, .4] as const, BULB = [1, .62, .3] as const;
 export function shaded(g: Green, draw: () => void): void {
   const whole = g.point; g.point = (at, n, u, v, [r, k, b], ...rest) => whole.call(g, at, n, u, v, [r * .42, k * .5, b * .62], ...rest);
   try { draw(); } finally { g.point = whole; }
+}
+/** A clipped hedge in the same dark leaves, and dark between them too: the garden's own heart is a light green, and in the low sun one would see a painted box with leaves on it */
+export function dense(g: Green, s: Shape, seed: number, from: readonly [number, number], to: readonly [number, number], y: number, half: number, high: number): void {
+  const [ax, az] = from, [bx, bz] = to, along = Math.hypot(bx - ax, bz - az), turn = Math.atan2(az - bz, bx - ax) * 180 / Math.PI; shaded(g, () => {
+    hedge(g, s, seed, from, to, y, half, high);
+    // the shears never get all of it: along both upper edges and down the corners young leaves stand out by a finger's or a hand's breadth, so that no edge of it is a line
+    const r = dice(seed * 41 + 9), ux = (bx - ax) / along, uz = (bz - az) / along, edge = 2 * along + 4 * high;
+    for (let i = 0, n = Math.round(edge * 46); i < n; i++) {
+      const q = r() * edge, over = q < 2 * along, side = (over ? q < along : r() < .5) ? 1 : -1, u = over ? q % along : r() < .5 ? 0 : along, up = over ? high - between(r, 0, .07) : r() * high, e = over ? 0 : u ? 1 : -1, wide = half - between(r, 0, .05), tone = between(r, .7, 1.5);
+      const out: V3 = [-uz * side + ux * e, over ? between(r, .2, 1.5) : between(r, -.4, .5), ux * side + uz * e], l = Math.hypot(...out);
+      g.leaf({ at: [ax + ux * u - uz * side * wide, y + up, az + uz * u + ux * side * wide], long: between(r, .11, .21), kind: 'small', near: 0, yaw: Math.atan2(out[2], out[0]) + between(r, -.9, .9), rise: out[1] * .8 + between(r, -.3, .3), droop: between(r, .1, .6), roll: between(r, -.7, .7), fold: .25, tint: [.7 * tone, .95 * tone, .5 * tone], open: 1, sway: .2, beat: r(), out: [out[0] / l, out[1] / l, out[2] / l], round: .6 });
+    }
+  });
+  s.at([ax, y, az], turn, () => s.box([.035, 0, -half + .054], [along - .035, high - .054, half - .054], { scan: 'plain', tint: [.01, .021, .008], wet: 0, grime: .3 }, { skip: 'y' }));
 }

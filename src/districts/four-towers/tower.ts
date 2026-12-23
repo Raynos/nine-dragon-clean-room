@@ -113,7 +113,8 @@ export function gardenTower(s: Shape, g: Green): void {
     const m = { x, z: B.z }, floors = Math.round((y1 - y0) / 4.7);
     for (const side of [0, 1, 2, 3] as const) face(s, side, side % 2 ? wide : deep, y0, () => { const w = side % 2 ? deep : wide; windows(s, w, floors, (y1 - y0) / floors, Math.round(w / 1.7), side + 20 + n * 5); s.box([-w - .3, -.3, -.3], [w + .3, .3, .3], BRONZE, { bevel: .03 }); s.box([-w - .35, y1 - y0 - .3, -.4], [w + .35, y1 - y0 + .6, .35], WALL, { bevel: .04 }); }, m);
     s.quad([x - deep, y1 + .05, B.z + wide], [x + deep, y1 + .05, B.z + wide], [x + deep, y1 + .05, B.z - wide], [x - deep, y1 + .05, B.z - wide], PALE);
-    if (n < 2) hedge(g, s, 40 + n, [x - deep + .7, B.z - wide + .6], [x - deep + .7, B.z + wide - .6], y1 + .4, .2, .62); /* (40 m over the road: a hedge as thick as those below would cost ten thousand triangles that nobody sees) */
+    // (52 and 86 m over the road: leaves as many as those below would cost ten thousand triangles that nobody sees. The upper one is its shape alone)
+    if (!n) hedge(g, s, 40, [x - deep + .7, B.z - wide + .6], [x - deep + .7, B.z + wide - .6], y1 + .4, .2, .62); else if (n < 2) s.box([x - deep + .45, y1 + .3, B.z - wide + .6], [x - deep + .95, y1 + 1, B.z + wide - .6], { scan: 'plain', tint: [.03, .055, .02], wet: 0, grime: .4 }, { skip: 'y' });
   }
   for (const side of [0, 1, 2, 3] as const) face(s, side, side % 2 ? 7 : 8.4, 416, () => { const w = side % 2 ? 8.4 : 7; s.quad([-w, 0, 0], [w, 0, 0], [w, 5.6, 0], [-w, 5.6, 0], { ...ALABASTER, glow: .025 }); }, { x: 153.2, z: B.z });
 }

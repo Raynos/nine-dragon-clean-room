@@ -54,7 +54,7 @@ function bar(s: Shape): void {
       if (i % 3 === 1) for (const x of [-.12, .05, .2]) glass(s, [x, BAR.high, .06 + x * .3]);
     });
     s.at([back.x, y, back.z], mid + 180, () => {
-      const l = wide(BAR.back); s.box([-l, 0, -.2], [l, .86, .2], JADE, { skip: 'yxX' }); s.quad([-l, .86, -.14], [l, .86, -.14], [l, 1.92, -.14], [-l, 1.92, -.14], { ...ALABASTER, glow: .07 }); s.box([-l, 1.92, -.2], [l, 1.98, .16], GOLD, { skip: 'xX' }); s.box([-l, .86, -.2], [l, .9, .22], BLACK, { skip: 'xX' }); s.box([-l, 1.4, -.14], [l, 1.42, .1], GOLD, { skip: 'xXz' });
+      const l = wide(BAR.back); s.box([-l, 0, -.2], [l, .86, .2], JADE, { skip: 'yxX' }); s.quad([-l, .86, -.14], [l, .86, -.14], [l, 1.92, -.14], [-l, 1.92, -.14], { ...ALABASTER, glow: .035 }); s.box([-l, 1.92, -.2], [l, 1.98, .16], GOLD, { skip: 'xX' }); s.box([-l, .86, -.2], [l, .9, .22], BLACK, { skip: 'xX' }); s.box([-l, 1.4, -.14], [l, 1.42, .1], GOLD, { skip: 'xXz' });
       for (const h of [.9, 1.42]) for (let x = -l + .09; x < l - .05; x += between(r, .12, .2)) { const q = between(r, .032, .044), k = between(r, .2, .3), c = r(); turned(s, [x, h, .0], [[q, 0], [q, k], [.013, k + .06], [.013, k + .13]], { scan: 'plain', tint: c < .35 ? [.02, .06, .025] : c < .7 ? [.2, .075, .015] : [.4, .34, .22], wet: 1 }, 7); }
     });
   }

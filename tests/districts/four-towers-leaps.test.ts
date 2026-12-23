@@ -3,10 +3,10 @@
 import { beforeAll, expect, test } from 'vitest';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
+import { SILL } from '../../src/districts/four-towers/court';
 import { ROAD, ROCK, TERRACE, Y, edge, onTerrace } from '../../src/districts/four-towers/plan';
 import { railRuns } from '../../src/districts/four-towers/road';
 import { edges, solidsOf, stops } from '../../src/districts/four-towers/shapes';
-import { TERRACE_RUNS } from '../../src/districts/four-towers/terrace';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
@@ -15,7 +15,7 @@ let held: Place, bare: Place;
 const flat = (x: number, y: number, z: number, hx: number, hz: number, yaw = 0): Solid => stops({ x, y: y - .5, z, hx, hy: .5, hz, yaw });
 beforeAll(async () => {
   const floor: Solid[] = []; for (let z: number = ROAD.from; z < ROAD.to; z += 2) { const west = edge(z + 1) - .65; floor.push(flat((west + 142) / 2, Y, z + 1, (142 - west) / 2, 1)); }
-  const [x, z] = onTerrace(1.2, 0); floor.push(flat(x, ROCK, z, 6.2, 3.34, TERRACE.turn * Math.PI / 180));
+  floor.push(flat((142 + SILL.x1) / 2, Y, -105, (SILL.x1 - 142) / 2, 2)); const [x, z] = onTerrace(1.2, 0); floor.push(flat(x, ROCK, z, 6.2, 3.34, TERRACE.turn * Math.PI / 180));
   const made = async (all: Solid[]): Promise<Place> => { const p = new Place(await Physics.create(), { solids: all, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } }); p.phys.step(); p.phys.refreshQueries(); return p; };
   const own = solidsOf().filter((b) => b.y < 340).map(stops); held = await made([...floor, ...own, ...edges()]); bare = await made([...floor, ...own]);
 });
@@ -27,8 +27,8 @@ function leap(place: Place, x: number, z: number, foot: number, ox: number, oz: 
   return { over, ran };
 }
 /** every 2.5 m of every railing: where, and the way over it */
-// (after them come the two sides of the sill to the cliff's stair, which has no floor here: tests/zone/rails-hold.test.ts leaps there, in the city)
-const runs = [...railRuns(), ...TERRACE_RUNS], places = edges().slice(0, runs.length).flatMap((e, i) => { const yaw = 2 * Math.atan2(e.rot!.y, e.rot!.w), r = runs[i]!, n = Math.max(1, Math.round(r.long / 2.5)); return Array.from({ length: n }, (_, k) => { const q = ((k + .5) / n - .5) * r.long; return { x: e.x + Math.cos(yaw) * q, z: e.z - Math.sin(yaw) * q, foot: r.at[1], ox: Math.sin(yaw) * e.edge!, oz: Math.cos(yaw) * e.edge!, run: r.long < 3.5 && i >= railRuns().length ? 1 : 1.9 }; }); });
+// (the two sides of the sill to the cliff's stair as well, which has its floor above. tests/zone/rails-hold.test.ts leaps there too, in the city)
+const places = edges().flatMap((e, i) => { const yaw = 2 * Math.atan2(e.rot!.y, e.rot!.w), long = e.hx * 2 - .2, n = Math.max(1, Math.round(long / 2.5)); return Array.from({ length: n }, (_, k) => { const q = ((k + .5) / n - .5) * long; return { x: e.x + Math.cos(yaw) * q, z: e.z - Math.sin(yaw) * q, foot: e.y - e.hy - 1.12, ox: Math.sin(yaw) * e.edge!, oz: Math.cos(yaw) * e.edge!, run: long < 3.5 && i >= railRuns().length ? 1 : 1.9 }; }); });
 test('he runs, and no leap takes him over a railing', () => {
   expect(places.length).toBeGreaterThan(55); const over: string[] = []; let still = 0;
   for (const p of places) for (const twice of [false, true]) { const r = leap(held, p.x, p.z, p.foot, p.ox, p.oz, p.run, twice); if (r.ran < .3) still++; if (r.over > .35) over.push(`${p.x.toFixed(1)}, ${p.z.toFixed(1)}${twice ? ', two leaps' : ''}: ${r.over.toFixed(1)} m`); }
