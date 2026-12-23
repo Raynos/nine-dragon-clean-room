@@ -98,7 +98,7 @@ export const ride: Beat = ({ game }) => {
     tick(dt) {
       const go = pressed('interact'), duck = pressed('dodge'), jump = pressed('jump'); if (!run.off && go) { run.go(); game.sound('lever', hero.pos); }
       run.tick(dt, { brake: run.off && run.t > 0.4 && game.hand.isHeld('interact'), duck, jump }); shake = Math.max(0, shake - dt * 2.4); if (run.braking && (scrape -= dt) <= 0) { scrape = 0.5; game.sound('scrape', hero.pos); }
-      const p = along(run.s, 0, run.up); Object.assign(hero.pos, { x: p.x, y: p.y, z: p.z }); Object.assign(hero.vel, { x: 0, y: 0, z: 0 }); hero.facing = p.yaw; return run.over ? 'done' : 'on';
+      const p = along(run.s, 0, run.up); /* (put there, and told that he stands: carried down with nothing under his feet he was taken for falling, and 33 s down the line the game went into the slow last moment before his death, for 70 s) */ hero.teleport(p, p.yaw); return run.over ? 'done' : 'on';
     },
     draw(_dt, between) { k = between; if (it) place(it, at(), run.up); },
     body() { const s = at(), p = along(s, 0, run.up), to = along(s + 9, 0, 0.4), low = run.ducks > 0; return { pos: { x: p.x, y: p.y, z: p.z }, facing: p.yaw, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: low ? 'cower' : 'sit', seat: 0.24, armed: false, action: null, clip: null, blow: null, lookAt: { x: to.x, y: to.y + 1, z: to.z } }; },
