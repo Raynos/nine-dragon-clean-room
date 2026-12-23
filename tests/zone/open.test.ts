@@ -5,7 +5,7 @@ import { Mmo } from '../../src/mmo/state';
 import { GROUND } from './a-street';
 import { groundAt } from '../../src/look/terrace/stair';
 import { Haul } from '../../src/zone/haul';
-import { CHASED, Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
+import { CHASED, SAID, Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
 import camps from '../../src/zone/open/camps';
 import { ALONE, inStreet, ROOM, Trouble, TROUBLE } from '../../src/zone/open/trouble';
 import { trouble as lane } from '../../src/districts/dragon-gate/trouble';
@@ -86,6 +86,8 @@ describe('the open zone', () => {
   it('says the same at everything he could use, and nothing at what is there in a fight or wants to be silent', async () => {
     let press = 0; const at = { x: 0, y: 0, z: 0, ...GROUND.missions }, all = (more: object) => zone([{ id: 'one', begin: (o) => { o.offers([{ id: 'x', at, word: 'Open', press: () => { press++; }, ...more }]); } }]), use = async (more: object) => { const { open, r } = await all(more); Object.defineProperty(r.fight, 'fighting', { value: true }); Object.assign(r.hero.pos, at); return open.playing.use!(); };
     for (const more of [{}, { hold: 1.2 }, { shut: 'Something else' }]) { const u = (await use(more))!; expect([u.word, u.mute]).toEqual([CHASED, true]); u.press(); } expect(press).toBe(0);
+    const { open, r } = await all({}); Object.defineProperty(r.fight, 'fighting', { value: true, configurable: true }); Object.assign(r.hero.pos, at); const from = r.fight.time; let t = from; Object.defineProperty(r.fight, 'time', { get: () => t }); expect(open.playing.use!()!.word).toBe(CHASED); t = from + SAID + .1; expect(open.playing.use!(), 'once, not for the whole fight').toBe(null);
+    Object.defineProperty(r.fight, 'fighting', { value: false, configurable: true }); expect(open.playing.use!()!.word).toBe('Open'); Object.defineProperty(r.fight, 'fighting', { value: true, configurable: true }); expect(open.playing.use!()!.word, 'and in the next one again').toBe(CHASED);
     expect(await use({ shut: false })).toBe(null); expect(await use({ by: 'grapple' })).toBe(null); expect((await use({ always: true }))!.word).toBe('Open');
   });
   it('runs a district of the city for as long as he is in it, and not before a fight is over', async () => {
