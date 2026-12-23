@@ -33,7 +33,7 @@ export const TSANG = {
   count: 9, again: 0.24,
   eases: [1, 0.8, 0.6],
 } as const;
-const punch = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [0, 2.1], wind: 0.45, recover: 0.2, cd: 0.05, mul: 0.3, reach: 1.25, arc: 70, lunge: 0.6, knock: 0.6, lock: 0.12, ...o });
+const punch = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', does: 'dodge', from: [0, 2.1], wind: 0.45, recover: 0.2, cd: 0.05, mul: 0.3, reach: 1.25, arc: 70, lunge: 0.6, knock: 0.6, lock: 0.12, ...o });
 export const PUNCHES: Readonly<Record<'jab' | 'cross' | 'body' | 'spring' | 'rise', Attack>> = {
   jab: punch('jab', 'Straight left', {}),
   cross: punch('cross', 'Straight right', { wind: 0.6, recover: 0.35, mul: 0.45, reach: 1.35, lunge: 0.7, knock: 1.5 }),

@@ -38,11 +38,11 @@ export const LUK = {
 
 const pole = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [0, 2.9], wind: 1.5, recover: 0.5, cd: 0.5, mul: 1, reach: 2.5, arc: 250, lock: 0.3, ...o });
 export const BLOWS: Readonly<Record<'cans' | 'hammer' | 'hook' | 'bare' | 'yoke', Attack>> = {
-  cans: pole('cans', 'Both cans', { knock: 7 }),
-  hammer: pole('hammer', 'The full can', { from: [0, 3.2], wind: 1.4, mul: 1.2, reach: 2.6, arc: 80, lunge: 0.5, knock: 5, heavy: true }),
-  hook: pole('hook', 'Behind the knee', { from: [0, 2.7], wind: 1.1, mul: 0.65, reach: 2.3, arc: 170, low: true, knock: 2 }),
-  bare: pole('bare', 'The bare pole', { wind: 0.8, recover: 0.3, cd: 0.25, mul: 0.5, reach: 2.6, lunge: 0.4, inside: 1.25, arc: 170, knock: 2 }),
-  yoke: pole('yoke', 'The yoke', { from: [0, 2.3], wind: 0.9, recover: 0.6, cd: 3, mul: 1, reach: 2.2, arc: 360, knock: 9, heavy: true }),
+  cans: pole('cans', 'Both cans', { does: 'parry', knock: 7 }),
+  hammer: pole('hammer', 'The full can', { does: 'dodge', from: [0, 3.2], wind: 1.4, mul: 1.2, reach: 2.6, arc: 80, lunge: 0.5, knock: 5, heavy: true }),
+  hook: pole('hook', 'Behind the knee', { does: 'parry', from: [0, 2.7], wind: 1.1, mul: 0.65, reach: 2.3, arc: 170, low: true, knock: 2 }),
+  bare: pole('bare', 'The bare pole', { does: 'dodge', wind: 0.8, recover: 0.3, cd: 0.25, mul: 0.5, reach: 2.6, lunge: 0.4, inside: 1.25, arc: 170, knock: 2 }),
+  yoke: pole('yoke', 'The yoke', { does: 'dodge', from: [0, 2.3], wind: 0.9, recover: 0.6, cd: 3, mul: 1, reach: 2.2, arc: 360, knock: 9, heavy: true }),
 };
 
 /** how deep he is in his knees, so far (0 to 1) into the warning */

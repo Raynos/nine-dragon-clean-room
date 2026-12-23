@@ -68,7 +68,7 @@ type N = any;
 interface Lit { air?: { mirror?: { time: N; water(grids: N, falls: (p: N) => N, swell: N, own: N): N; wears(m: N): N } | null; light: { grids: N } }; wet?(m: N): void }
 
 type Unseen = Attack & { unseen?: boolean };
-const cut = (o: Partial<Unseen>): Unseen => ({ id: 'slash', name: 'A short cut', strike: 'arc', from: [0, 2.5], wind: 0.75, recover: 0.8, cd: 0.6, mul: 0.75, reach: 2.6, arc: 120, knock: 2, ...o });
+const cut = (o: Partial<Unseen>): Unseen => ({ id: 'slash', name: 'A short cut', does: 'hold', strike: 'arc', from: [0, 2.5], wind: 0.75, recover: 0.8, cd: 0.6, mul: 0.75, reach: 2.6, arc: 120, knock: 2, ...o });
 
 export class Rain implements Mind {
   readonly look = { stance: 'guard' }; readonly dogged = true;

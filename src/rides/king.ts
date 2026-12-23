@@ -108,7 +108,7 @@ export class King implements Mind {
   /** on one knee, and he still knows where the beams are */
   out(): void { this.look.stance = 'knee'; this.b.face(this.f.fight.hero.pos, 2); this.b.move(); }
 }
-const blade = (id: string, o: Partial<Attack>): Attack => ({ id, name: 'The rail', strike: 'arc', from: [0, 3.5], wind: KING.wind, recover: 1.1, cd: KING.rest, mul: 1, reach: 3.5, arc: 250, knock: 9, heavy: true, lock: 0.3, ...o });
+const blade = (id: string, o: Partial<Attack>): Attack => ({ id, name: 'The rail', does: 'dodge', strike: 'arc', from: [0, 3.5], wind: KING.wind, recover: 1.1, cd: KING.rest, mul: 1, reach: 3.5, arc: 250, knock: 9, heavy: true, lock: 0.3, ...o });
 /** his two swings, for somebody who has fallen so often */
 export function blows(level: number, easy = 0): Attack[] {
   const mul = (KING.bite * KING.eases.bite[easy]! * heroHp(level)) / foeHit(level, level, 1), cd = KING.rest * KING.eases.waits[easy]!;

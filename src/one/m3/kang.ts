@@ -45,7 +45,7 @@ const DT = M.tick;
 const IRON = new THREE.MeshStandardNodeMaterial({ color: 0x3b3d41, roughness: 0.5, metalness: 0.7 });
 
 /** what he does at each inch. The two names are the sergeant's (foes/clips), whose arm this is */
-const over = (wind: number, o: Partial<Attack> = {}): Attack => cut({ id: 'over', name: 'The iron bar', wind, recover: 1, cd: 0, from: [0, 3], reach: 3.3, arc: 200, heavy: true, knock: 0, mul: 1, ...o });
+const over = (wind: number, o: Partial<Attack> = {}): Attack => cut({ id: 'over', name: 'The iron bar', does: 'hold', wind, recover: 1, cd: 0, from: [0, 3], reach: 3.3, arc: 200, heavy: true, knock: 0, mul: 1, ...o });
 /** `empty`: so many breaths before it with no blow in them. The first one moves nobody: it is where he finds out that he can stand there. Then an inch each */
 export const BLOWS: readonly { empty: number; a: Attack }[] = [
   // a big, plain, honest one, with a full second of warning
