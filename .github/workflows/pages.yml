@@ -103,6 +103,34 @@ jobs:
         env:
           PAGES: ${{ matrix.pages }}
 
+  # And as players who come back: the title's first row with a save. Twice such a player got a black screen, or no bosses, while a new one saw nothing (22 December).
+  # On trial: `deploy` does not wait for it yet.
+  returning:
+    needs: build
+    if: needs.build.outputs.pages != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      matrix:
+        saves: [night-market new-player, square after-mission-6, red-door old-market]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/open-saves.mjs
+            tools/saves
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+      - run: mkdir site && tar -xf artifact.tar -C site ./index.html ./next
+      - run: node tools/open-saves.mjs site $SAVES
+        env:
+          SAVES: ${{ matrix.saves }}
+
   deploy:
     needs: [build, open]
     # `open` is left out when no page changed. Whatever fails, nothing is published.

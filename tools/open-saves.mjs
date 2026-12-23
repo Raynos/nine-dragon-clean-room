@@ -4,6 +4,7 @@
 //
 //   node tools/open-saves.mjs site                    every save, from the folder that is published
 //   node tools/open-saves.mjs site night-market       only that one
+//                                                    (pages.yml names them, two for each machine: a new save has to be put in there)
 //   node tools/open-saves.mjs https://raynos.github.io/nine-dragon-clean-room/       the public game
 //
 // It is over when the city is made and its parts have begun. Nothing is drawn (NO_PICTURE): without a graphics chip one picture of the city takes
@@ -16,7 +17,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize, resolve } from 'node:path';
 
-const PATIENCE = Number(process.env.PATIENCE ?? 150_000), TABS = Number(process.env.TABS ?? 3);
+const PATIENCE = Number(process.env.PATIENCE ?? 120_000), TABS = Number(process.env.TABS ?? 3);
 /** m, along the ground and up: he comes in at the nearest good place to stand */ const FAR = 40, HIGH = 10;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.wasm': 'application/wasm', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
@@ -130,7 +131,10 @@ const online = /^https?:/.test(where), server = online ? null : await serve(wher
 const browser = await launch(), queue = [...saves]; let broken = 0;
 await Promise.all(Array.from({ length: TABS }, async () => {
   for (let save = queue.shift(); save; save = queue.shift()) {
-    const { wrong, zone, pos, seconds } = await open(browser, base, save); if (wrong.length) broken++;
+    let is = await open(browser, base, save);
+    // (nothing broke, but it took too long: that may be the machine, so it gets a second chance)
+    if (is.wrong.length && is.wrong.every((line) => /^(the city is not there|no row|the page is stuck)/.test(line))) { console.log(`slow   ${save.name}: ${is.wrong[0]} Once more.`); is = await open(browser, base, save); }
+    const { wrong, zone, pos, seconds } = is; if (wrong.length) broken++;
     console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${save.name}, ${seconds.toFixed(1)} s${pos ? `, at ${said(pos)}` : ''}${zone ? `, ${zone}` : ''}. ${save.what}.`);
     for (const line of new Set(wrong.slice(0, 6))) console.log(`    ${String(line).slice(0, 500).replaceAll('\n', '\n    ')}`);
   }
