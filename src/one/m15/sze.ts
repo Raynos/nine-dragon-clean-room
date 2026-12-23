@@ -141,17 +141,19 @@ export class SzeFight {
       else {
         this.hauled = clamp(this.hauled + (holds ? DT / SZE.haul : -DT * 0.5), 0, 1); const { along, out } = rope.path, way = Math.sign(s - h) || 1, pull = holds ? 0 : 1.6; hero.drive(along.x * way * pull + out.x * pull * 0.45, along.z * way * pull + out.z * pull * 0.45);
         if (this.hauled >= 1) { this.winds = -1; this.hauls++; foe.change(this.all, SZE.backs, this.floor()); this.open = this.heels = SZE.off_heels; this.tell({ type: 'hauled' }); }
-        else if (this.winds > SZE.wound) { this.winds = -1; this.drags++; foe.change(this.all, SZE.backs, this.floor()); hero.drive(out.x * 7, out.z * 7); this.tell({ type: 'dragged' }); this.over = 0.35; }
+        else if (this.winds > SZE.wound) { this.winds = -1; this.drags++; foe.change(this.all, SZE.backs, this.floor()); this.heaves(); this.tell({ type: 'dragged' }); this.over = 0.35; }
       }
     }
     // (and over the edge he goes, on the rope they share)
-    if (this.over > 0) { this.over -= DT; if (!rope.has) hero.drive(rope.path.out.x * 7, rope.path.out.z * 7); }
+    if (this.over > 0) { this.over -= DT; if (!rope.has) this.heaves(); }
     // ---- at the end the plank he stands on is the last one
     if (rope.comes && rope.has && !rope.over && rope.t > 0.3) rope.sends();
     if (rope.comes && !rope.has && hero.grounded && rope.rel(hero.pos).o < rope.path.wide && (this.lastT += DT) > 1.2) { this.lastT = 0; this.over = 0.35; }
     this.beside = rope.has && rope.over && !rope.up ? this.beside + DT : 0; if (this.beside > SZE.hangs) { this.state = 'won'; this.tell({ type: 'won' }); }
   }
   /** s that they hang there side by side, and he does not climb */ beside = 0; private was = false; private over = 0; private lastT = 0;
+  /** off his feet and out: whoever is only shoved stops at a deadly edge (src/move/climber.ts, guardEdge) */
+  private heaves(): void { const { hero, rope: { path } } = this; hero.drive(path.out.x * 7, path.out.z * 7, hero.grounded ? 3.2 : undefined); }
   /** that plank goes down */
   private drops(n: number): void { this.planks[n] = 'gone'; this.fight.phys.removeBuilding(this.name(n)); this.tell({ type: 'falls', plank: n, at: this.rope.spot(this.middle(n), this.rope.path.wide / 2) }); }
   /** (the planks that went are the place's to lay again: it knows their solids) */

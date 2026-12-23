@@ -3,16 +3,14 @@
 import { describe, expect, it } from 'vitest';
 import { Hand } from '../../src/combat/bot';
 import { Rng } from '../../src/core/rng';
-import type { Solid } from '../../src/core/place';
 import { open, type Bout } from '../../src/kit/bout';
-import { block } from '../../src/kit/grey';
-import type { Ledge } from '../../src/kit/lines';
 import { M } from '../../src/metrics';
-import { planksOf, plankName, SzeFight, type SzeEvent } from '../../src/one/m15/sze';
+import { path, PATH } from '../../src/one/m15/path';
+import { SzeFight, type SzeEvent } from '../../src/one/m15/sze';
 
-const PATH: Ledge = { at: { x: 0, y: 0, z: 0 }, along: { x: 0, y: 0, z: 1 }, out: { x: 1, y: 0, z: 0 }, half: 8, wide: 1.5 };
-const planks: Solid[] = Array.from({ length: planksOf(PATH) }, (_, n) => ({ ...block(0, PATH.wide, -0.12, 0, n - PATH.half, n + 1 - PATH.half, 'floor'), of: plankName(n) }));
-const room = { id: 'sze', level: 15, yard: () => ({ solids: [...planks, ...[-1, 1].flatMap((k) => { const e = (d: number): number => k * (PATH.half + d), q = (a: number, b: number, y0: number, y1: number, tone: 'floor' | 'wall'): Solid => block(0, PATH.wide, y0, y1, Math.min(e(a), e(b)), Math.max(e(a), e(b)), tone); return [q(0, 1.6, -0.4, 0, 'floor'), q(1.6, 2, 0, 4, 'wall')]; }), block(-0.5, 0, -14, 8, -14, 14), block(0, 40, -15, -14, -14, 14, 'floor')], spawn: { x: 0.7, y: 0, z: -5 }, facing: 0 }) } as unknown as Bout;
+/** the real path of the mission: with nothing under it a man on his feet stops at the edge, in a room with a floor he does not */
+const real = await path({ gone: 0, speed: 0, to: 0 });
+const room = { id: 'sze', level: 15, yard: () => ({ solids: real.ground.solids, spawn: { x: 0.75, y: 0, z: 5.4 }, facing: Math.PI }) } as unknown as Bout;
 type Fight = Awaited<ReturnType<typeof bout>>;
 async function bout(seed: number, tries = 0) {
   const s = await open(room, seed), told: { e: SzeEvent['type']; t: number }[] = [], hand = new Hand(), look = { yaw: Math.PI, pitch: 0 }; let t = 0;
