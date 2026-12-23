@@ -42,6 +42,9 @@ export const card: Card = {
     /** ways in: along the cliff from the north, and from the long tables */ 'from the north': spot(-142.6, -47.5, -0.56), 'from the tables': spot(-187.4, 21.6, 2.8),
     food: spot(-174.6, 6, 1.57), shop: spot(-175, 12, 1.57), giver: spot(-183.6, 2, 1.2), /** where the lane bends to the long tables: 6 x 5 m of free floor */ camp: spot(-183, 16.8, 2.7), /** at the northern end, under the high trestle: 7 x 6 m */ elite: spot(-145, -38.7, -0.86), /** the same place by his name, and where he walks off to: behind the low houses */ conductor: spot(-145, -38.7, -0.86), 'conductor-out': spot(-153, -48, -1.3), /** two or three who walk from the yard to the square and back */ patrol: spot(-161, -26, -0.44), rare: spot(-190.5, 2.4, 1.57),
     view: spot(-158.5, -26, 2.1), /** the kitchens on the roofs, under the rails, and the lift for bowls */ roof: roof(-165.4, -9, 0), lift: roof(-165.6, -7, 0),
+    /** For the side story "The Man in the Tank" (story/quests/the-man-in-the-tank.json): the woman with the kettle, by the deck; the cistern on the roof one comes to first by the
+     *  iron, its guards round it, and room to hide behind it; the washing line there; and the foot of the station's steps, where one is told at the end */
+    kettle: spot(-162.4, 2.6, -1.57), 'roof-tank': roof(-169.6, -10, -1.57), 'tank-guards': roof(-167.4, -13.6, 0), 'tank-hide': roof(-172, -10.4, 1.57), 'washing-line': roof(-166, -15.6, 0), 'kam-stair': spot(-194.4, 3.4, 1.57),
     /** six places for something hidden: behind the roof's cistern, on the row's roof, under the high trestle, behind the last cook, in the lane by the station, at the gate's foot */
     'find 1': roof(-172, -8, 1.2), 'find 2': roof(-165.6, 14.6, 3.1), 'find 3': spot(-153, -51.6, 0.5), 'find 4': spot(-175.1, -36.2, 0.9), 'find 5': spot(-188.2, -4.8, 0), 'find 6': spot(-161.9, -6.9, -1.2),
   },
