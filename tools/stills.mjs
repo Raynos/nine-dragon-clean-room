@@ -197,6 +197,9 @@ export const most = (at = LINE, now = Date.now()) => {
   if (at === LINE) looked = [now, is]; return is;
 };
 
+/** does the line ask for a browser's memory at once, in the middle of its wish? Then all but the first are ended, and their wishes come again in their old places */
+export const now_ = (at = LINE, now = Date.now()) => { const is = read(join(at, 'browsers.txt')); return !!is?.[2] && now / 1000 - is[0] < 20; };
+
 /** the run that has its place in the line: serves all wishes, also those that come while it is at it */
 async function take() {
   const other = read(taker); if (other?.in && other.pid !== process.pid && alive(other.pid)) return;   // (two at once would share one browser)
@@ -206,7 +209,7 @@ async function take() {
   let next = null; const renew = () => { if (next || !changed() || Date.now() > ends) return; next = new Promise((yes) => { write(taker, { pid: process.pid }); const run = spawn(process.execPath, [import.meta.filename, '--take'], { stdio: 'inherit', env: { ...process.env, STILLS_SEAT: process.env.STILLS_SEAT ?? String(process.pid) } }); process.on('exit', () => run.kill()); run.on('exit', yes); }); };
   const look = setInterval(renew, 1000);
   const lane = async (n) => { while (others().some((l) => l.n === n)) await pause(.3); const at = (wishes) => write(laneOf(n), { n, pid: process.pid, wishes }); at([]);
-    const own_ = await browser(n), ab = async (...what) => { if (what[0] === 'close') { open.delete(n); renewed = Date.now(); } else if (what[0] === 'open') open.add(n); return own_(...what); }; let opened = 0, bare = true, turn = 0, kept = null; try {
+    const own_ = await browser(n), ab = async (...what) => { if (what[0] === 'close') { open.delete(n); renewed = Date.now(); } else if (what[0] === 'open') open.add(n); return own_(...what); }; let opened = 0, bare = true, turn = 0, kept = null, cut = false; const gives = setInterval(() => { if (n && open.has(n) && going.has(n) && !cut && now_()) { cut = true; void ab('close').catch(() => ''); } }, 1000); try {
     while (busy.size || others().length || Date.now() - last < IDLE * 1000) {
       if (Date.now() > ends || changed()) break;
       if (readdirSync(temp).some((name) => /^nine-dragon-held-\d+\.json$/.test(name))) { last = Date.now(); await pause(1); continue; }   // (a quiet window is open: tools/quiet-window.mjs)
@@ -221,7 +224,7 @@ async function take() {
       if (some.some((w) => !/^https?:/.test(w.page)) && !(await home())) await shared(PORT);
       const round = rounds(next ? [next] : some)[0], began = Date.now(); if (round.wishes.some((w) => busy.has(w.id) || !existsSync(join(folder, `wish-${w.id}.json`)))) continue;   /* (taken, or no longer asked for, while this browser was closing) */ let shown = 0; going.add(n); turn++; for (const w of round.wishes) busy.add(w.id); pages.set(n, { url: round.url, view: round.view, who: whose(round.wishes[0]), times: next ? kept.times + 1 : 1, save: !!round.wishes[0].save }); at(round.wishes.map((w) => w.id)); const said = Object.fromEntries(round.wishes.map((w) => [w.id, []])), all = (line) => { for (const w of round.wishes) said[w.id].push(line); }; let ok = true;
       // (what goes on after the limit has no browser any more: `hers` refuses, and the one that slept is closed)
-      let late = false, bell; const limit = new Promise((_, no) => { bell = setTimeout(() => { late = true; no(new Error(`given up after ${MOST} s, so that others get their turn (${shown ? 'the page was open' : 'the page had not opened'}). Ask for one place and one look at a time; go and wait are in seconds`)); }, MOST * 1000); });
+      cut = false; let late = false, bell; const limit = new Promise((_, no) => { bell = setTimeout(() => { late = true; no(new Error(`given up after ${MOST} s, so that others get their turn (${shown ? 'the page was open' : 'the page had not opened'}). Ask for one place and one look at a time; go and wait are in seconds`)); }, MOST * 1000); });
       const work = async (ab) => {
         const [w, h] = round.view.split('x'); await ab('set', 'viewport', w, h); await ab('errors', '--clear').catch(() => ''); if (!next) { await answered(round.url, 30); await ab('empty', round.url, round.wishes[0].save); await ab('open', round.url); }
         const mission = /\/one\/?\?/.test(round.url), from = Date.now();
@@ -246,7 +249,7 @@ async function take() {
         const hers = (...what) => { if (late) throw new Error('given up'); return ab(...what); }, does = work(hers); does.catch(() => 0); await Promise.race([does, limit]);
       } catch (e) {
         // (on a full machine a page may need longer than that: such wishes come once more, behind the others)
-        if (e instanceof Late && round.wishes.every((w) => !w.again)) { for (const w of round.wishes) write(join(folder, `wish-${w.id}.json`), { ...w, at: Date.now(), again: true }); for (const w of round.wishes) busy.delete(w.id); at([]); going.delete(n); pages.delete(n); await ab('fresh'); continue; }
+        if (cut || (e instanceof Late && round.wishes.every((w) => !w.again))) { for (const w of round.wishes) if (alive(w.pid)) write(join(folder, `wish-${w.id}.json`), cut ? w : { ...w, at: Date.now(), again: true }); if (cut) { late = true; opened = 0; bare = true; kept = null; } for (const w of round.wishes) busy.delete(w.id); at([]); going.delete(n); pages.delete(n); if (!cut) await ab('fresh'); continue; }
         ok = false; all(`failed: ${String(e.stderr || e.message).trim().slice(0, 800)}`); if (late) { opened = 0; await ab('close').catch(() => ''); }
       } finally { clearTimeout(bell); }
       const faults = late ? '' : await ab('errors').catch(() => ''); if (faults) all(`faults of the page:\n${faults.slice(0, 1500)}`);
@@ -255,7 +258,7 @@ async function take() {
       try { appendFileSync(join(folder, 'costs.txt'), `${JSON.stringify({ at: new Date().toTimeString().slice(0, 8), n, who: whose(round.wishes[0]), url: round.url.slice(0, 120), view: round.view, open: ((shown || last) - began) / 1000, steps: shown ? (last - shown) / 1000 : 0, asked: round.steps.reduce((t, x) => t + (x.what === 'go' || x.what === 'wait' ? x.how : 0), 0), kept: !!next, other: !!next && kept.who !== whose(round.wishes[0]), shots: round.steps.filter((x) => x.what === 'shot').length, ok, waited: (began - round.wishes[0].at) / 1000, wait: some.length })}\n`); } catch { /* only a note */ }
       kept = { url: round.url, view: round.view, who: whose(round.wishes[0]), ok: ok && !faults && (round.wishes.length === 1 || round.plain), times: next ? kept.times + 1 : 1, opened: next ? kept.opened : began, save: !!round.wishes[0].save, clean: (!next || kept.clean) && round.wishes.every((w) => clean(w.steps)) };
     }
-  } finally { pages.delete(n); await ab('close').catch(() => ''); rmSync(laneOf(n), { force: true }); } };
+  } finally { clearInterval(gives); pages.delete(n); await ab('close').catch(() => ''); rmSync(laneOf(n), { force: true }); } };
   try { await Promise.all([0, 1, 2, 3].map(lane)); renew(); } finally { clearInterval(look); if (!next && read(taker)?.pid === process.pid) rmSync(taker, { force: true }); }
   await next;
 }
