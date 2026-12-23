@@ -13,7 +13,7 @@ const holds = async (w, key, secs) => { await w.p.keyboard.down(key); for (let i
 const goes = async (w, what, way, near = .5) => { for (const [i, [x, y, z]] of way.entries()) { await w.e.walk(x, z, near, 16, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .6 || Math.abs(v.y - y) > 1.6) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, w.text(v)); } return w.check(what, true, w.text(await w.is())); };
 const heard = async (w, what, is, secs = 30) => { let t = ''; for (let i = 0; i < secs * 2 && !is.test(t); i++) { await w.wait(300); t = await w.words(900); } return w.check(what, is.test(t), t.slice(0, 300)); };
 /** from cover to cover, over the two planks */
-const LEGS = [[[180.6, -155.4], [182.2, -152.6], [185.6, -152.6], [186.1, -156.1]], [[186.1, -154.2], [190.9, -154.2], [191, -153.5]], [[191, -155.6], [192.9, -156.4], [196.1, -156.4], [195.9, -153.6], [197.3, -153.75]], [[199.1, -153.9], [199.3, -156.6], [198.4, -158.6], [198.6, -160.5]]];
+const LEGS = [[[180.6, -155.4], [182.2, -152.6], [185.6, -152.6], [186.1, -156.1]], [[186.1, -154.2], [190.9, -154.2], [191, -153.5]], [[191, -155.6], [192.9, -156.4], [196.1, -156.4], [195.9, -153.6], [197.3, -153.75]], [[199.1, -153.9], [199.3, -156.6], [198.4, -158.6], [198.6, -160.5], [198.95, -161.9]]];
 const ENDS = [[180.5, -157.1], ...LEGS.map((l) => l.at(-1))];
 const up = async (w) => {
   if (!(await goes(w, 'under the iron of the first house', [[172.6, STREET, -155.5]], .4))) return false; let v = {};
@@ -33,7 +33,7 @@ const plays = (key, what) => async (w) => {
   v = await hears(w, (q) => q.step === 'blanket' && !q.talk, 60); if (!w.check('she tells him from beside the tank', v.step === 'blanket' && v.shown.includes('ngai'), said(v))) return;
   // by the clock of her shots; whoever is hit is put back behind the last chimney, and tries again
   let tries = 0, low = v.hp; for (; tries < 12 && (v = await now(w)).step === 'blanket'; tries++) {
-    const at = ENDS.map(([x, z], i) => [Math.hypot(v.at[0] - x, v.at[2] - z), i]).sort((a, b) => a[0] - b[0])[0], leg = LEGS[at[1]]; if (!leg) break; if (at[0] > .8) await w.e.walk(...ENDS[at[1]], .4, 5, { flat: true });
+    const at = ENDS.map(([x, z], i) => [Math.hypot(v.at[0] - x, v.at[2] - z), i]).sort((a, b) => a[0] - b[0])[0], leg = LEGS[at[1]] ?? LEGS.at(-1).slice(-1); if (at[0] > .8) await w.e.walk(...ENDS[at[1]], .4, 5, { flat: true });
     await until(w, (q) => !q.wipes, 6); const c = await until(w, (q) => q.wipes, 20); if (!c.wipes) break; for (const [x, z] of leg) { await w.e.walk(x, z, .4, 4, { flat: true }); const u = await now(w); low = Math.min(low, u.hp); if (u.step !== 'blanket' || Math.hypot(u.at[0] - x, u.at[2] - z) > 1.6) break; }
   }
   if (!w.check(`three roofs between two rifles, in ${tries} runs`, v.step === 'teacher', `${said(v)}, lowest hp ${low}`)) return;
