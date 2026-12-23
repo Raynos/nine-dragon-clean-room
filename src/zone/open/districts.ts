@@ -17,10 +17,11 @@ export default {
       const now = districtAt(game.hero.pos, is) ?? is; if (now === is) return;
       const whole = now?.partOf ?? now?.id, was = is?.partOf ?? is?.id; is = now; if (whole === was) return;
       // (his finds are counted there already when that district had something near him before he crossed over: explore.ts says it once, and an empty list over it stayed for good. A part that has finds of its own, as the Letter Walk, comes before the whole)
-      mmo.area = now ? mmo.areas.find((a) => a.id === now.id) ?? mmo.areas.find((a) => a.id === whole) ?? { id: whole!, name: now.name, found: [] } : null;
+      mmo.area = now ? mmo.areas.find((a) => a.id === now.id) ?? mmo.areas.find((a) => a.id === whole) ?? { id: whole!, name: now.name, found: [] } : null; last = mmo.area;
     };
     looks(); // (at once: the first name he reads is that of the district he comes up in, not the city's)
-    const stays = (): void => { if (mmo.area && mmo.area.id !== 'city') last = mmo.area; else if (last && is) mmo.area = last; };
+    /** (a neighbour that counts its finds in the moment when nothing stands there puts its own name on the map, and it stayed) */ const own = (id: string): boolean => { const whole = is?.partOf ?? is?.id; return id === whole || (CARDS.find((c) => c.id === id)?.partOf ?? id) === whole; };
+    const stays = (): void => { if (mmo.area && own(mmo.area.id)) last = mmo.area; else if (last && is) mmo.area = last; };
     return {
       // (the district's own parts end with it and take the name along: on the way between two it stays)
       tick(dt) { stays(); if ((wait -= dt) > 0) return; wait = EVERY; looks(); },

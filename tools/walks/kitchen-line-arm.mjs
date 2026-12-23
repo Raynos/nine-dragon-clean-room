@@ -18,7 +18,7 @@ async function goes(w, what, points) {
   const maps = []; let v = null, stood = 0, longest = 0, where = ''; await w.p.keyboard.down('KeyW');
   for (const [x, z] of points) for (let near = Infinity, t = 0; near > 0.8 && t < 12; t += 0.1) {
     await w.p.evaluate(([a, b]) => { const g = window.one.game, h = g.hero.pos; g.cam.yaw = Math.atan2(h.x - a, h.z - b); }, [x, z]); await w.wait(100); const n = await w.p.evaluate(NOW); near = Math.hypot(n.x - x, n.z - z);
-    stood = v && Math.hypot(n.x - v.x, n.z - v.z) < 0.1 ? stood + 0.1 : 0; if (stood > longest) { longest = stood; where = `${n.x.toFixed(1)}, ${n.z.toFixed(1)}`; } v = n; if (maps.at(-1) !== n.map) maps.push(n.map);
+    stood = v && Math.hypot(n.x - v.x, n.z - v.z) < 0.1 ? stood + 0.1 : 0; if (stood > longest) { longest = stood; where = `${n.x.toFixed(1)}, ${n.z.toFixed(1)}`; } v = n; if (maps.at(-1) !== n.map) { maps.push(n.map); w.say(`   the map says ${n.map} at ${n.x.toFixed(1)}, ${n.z.toFixed(1)}`); }
   }
   await w.p.keyboard.up('KeyW'); const [x, z] = points.at(-1), off = Math.hypot(v.x - x, v.z - z);
   w.check(`${what}: he comes to the end`, off < 1.6 && v.y > 249.5, `${off.toFixed(1)} m from it, at ${v.x.toFixed(1)}, ${v.z.toFixed(1)}, y ${v.y.toFixed(2)}`); w.check(`${what}: nothing holds him for long`, longest < 1.5, `he stood ${longest.toFixed(1)} s${where ? ` at ${where}` : ''}`); return maps;
@@ -38,7 +38,7 @@ export default [
     }
   }],
   ['closed here', 150, async (w) => {
-    await w.put([-181.2, Y, 54.4], w.SOUTH, 6000); const a = await w.is(); await w.open(); await w.wait(1500); const v = await w.is();
+    await w.put([-181.2, Y, 54.4], w.SOUTH, 200); for (let i = 0, hp = 0; i < 24; i++) { const v = await w.is(); if (v.hp !== hp) w.say('   his health:', w.text(v), JSON.stringify(await w.p.evaluate(() => { const { hero: { pos: p }, fight: { foes } } = window.one.game; return foes.map((f) => [f.name ?? f.kind.id, f.den ?? '', f.alive, +Math.hypot(f.pos.x - p.x, f.pos.y - p.y, f.pos.z - p.z).toFixed(1)]).filter((f) => f[3] < 30); }))); hp = v.hp; await w.wait(250); } const a = await w.is(); await w.open(); await w.wait(1500); const v = await w.is();
     w.check('whoever closed the page at the tables stands there again', Math.hypot(v.x - a.x, v.z - a.z) < 6 && v.y > 249.5, `${w.text(a)} and then ${w.text(v)}`);
   }],
 ];

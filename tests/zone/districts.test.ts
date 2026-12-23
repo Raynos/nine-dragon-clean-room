@@ -47,6 +47,8 @@ it('the name stays when the parts of a district end with it and take it along', 
   mmo.area = { id: 'city', name: 'the whole city' }; part.tick(0.02); expect(mmo.area.name).toBe(was);
   // (and in the picture between: whatever ends after this part's tick clears the name once more)
   mmo.area = null as { id: string; name: string } | null; (part as unknown as { draw(): void }).draw(); expect(mmo.area!.name).toBe(was);
+  // (a neighbour that counts its finds just then doesn't get its name on his map)
+  const other = CARDS.find((c) => c.open && !c.partOf && c.id !== card.id)!; mmo.area = { id: other.id, name: other.name }; part.tick(0.02); expect(mmo.area.name).toBe(was);
 });
 // (23 December 2026: whoever walked or travelled from one district into the next read no "Hidden things 2/7" on his map there)
 it('what he found in a district is on his map also when its things were near him before he crossed over', () => {
