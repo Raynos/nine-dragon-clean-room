@@ -3,7 +3,7 @@ import type { Playing } from '../../pages/one/types';
 import type { Hand } from '../../src/combat/bot';
 import type { Vec } from '../../src/core/hook';
 import { M } from '../../src/metrics';
-import { BOLT, IRON, LEDGES, WATER } from '../../src/one/m13/falls';
+import { BOLT, HANGS, IRON, LEDGES, WATER } from '../../src/one/m13/falls';
 import type { Hunt } from '../../src/one/m13/hunt';
 import { LANDS, LAST } from '../../src/one/m13/valley';
 import type { Bare } from './m12-bare';
@@ -15,7 +15,7 @@ export function climber(g: Bare, p: Playing): (t: number) => void {
   let last = -9; return (t) => {
     const { hero, hand, cam } = g, { pos } = hero, use = p.use?.(); if (use) { use.press(); return; } if (hero.st === 'zip') return;
     if (pos.y > WATER.top - 1.1) { walk(g, BOLT.x, BOLT.z + 1); return; }
-    const i = LEDGES.findIndex((l) => l.y > pos.y + 1), l = LEDGES[i]!, end = i === LEDGES.length - 1, at = { x: l.x, y: l.y + (end ? 1.1 : 1.5), z: end ? 0.1 : IRON };
+    const i = LEDGES.findIndex((l) => l.y > pos.y + 1), l = LEDGES[i]!, end = i === LEDGES.length - 1, at = { x: l.x, y: l.y + (end ? 1.1 : HANGS), z: end ? 0.1 : IRON };
     if (pos.y < 1 && Math.hypot(at.x - pos.x, at.z - pos.z) > 5.5) { walk(g, l.x, 6); return; }
     cam.yaw = Math.atan2(pos.x - at.x, pos.z - at.z); cam.pitch = Math.atan2(at.y - hero.eye.y, Math.hypot(at.x - pos.x, at.z - pos.z)); if (hero.hook && Math.abs(hero.hook.y - at.y) < 0.4 && t - last > 0.6) { last = t; hand.tap('grapple'); }
   };
