@@ -3,6 +3,8 @@ import { expect, test } from 'vitest';
 import { card } from '../../src/districts/cloud-gardens/card';
 import { grown, shapes, solidsOf } from '../../src/districts/cloud-gardens/shapes';
 import { GARDEN, TEA, Y, within } from '../../src/districts/cloud-gardens/where';
+import { people } from '../../src/districts/cloud-gardens/people';
+import { zone } from '../../src/districts/cloud-gardens/zone';
 import { Shape } from '../../src/look/parts/shape';
 
 const hits = (x: number, z: number, r: number): number => solidsOf().findIndex((b) => b.y + b.hy > Y + .2 && b.y - b.hy < Y + 1.8 && Math.abs(x - b.x) < b.hx + r && Math.abs(z - b.z) < b.hz + r);
@@ -16,4 +18,9 @@ test('every spot in the garden is free, and faces open ground', () => {
 test('the ways from the gate to the tea house and to the foot of the stair are free', () => {
   const ways: readonly (readonly [number, number])[][] = [[[208, -123.8], [225.4, -123.8], [225.4, -127.1]], [[208.4, -123.8], [207.5, -127], [207.5, -129.9]], [[209.6, -142.3], [221.5, -142.1]], [[226.2, -132.6], [228, -140], [234.2, -140.4]]];
   for (const w of ways) for (let i = 0; i + 1 < w.length; i++) for (let t = 0; t <= 1; t += .02) { const x = w[i]![0] + (w[i + 1]![0] - w[i]![0]) * t, z = w[i]![1] + (w[i + 1]![1] - w[i]![1]) * t; expect(hits(x, z, .35), `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(-1); }
+});
+test('people and fighters stand clear of stone, hedges and trees, and those who walk get past', () => {
+  for (const { id, at } of people.stands) { expect(hits(at.x, at.z, .22), id).toBe(-1); expect(within(TEA, at.x, at.z, .3), id).toBe(false); }
+  for (const c of zone.camps) for (const b of c.bands) for (const f of b) expect(hits(f.at.x, f.at.z, .4), `${c.id} ${f.at.x.toFixed(1)}, ${f.at.z.toFixed(1)}`).toBe(-1);
+  for (const { id, along } of people.rounds) for (let i = 0; i + 1 < along.length; i++) for (let t = 0; t <= 1; t += .05) { const x = along[i]!.x + (along[i + 1]!.x - along[i]!.x) * t, z = along[i]!.z + (along[i + 1]!.z - along[i]!.z) * t; expect(hits(x, z, .3), `${id} at ${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(-1); }
 });
