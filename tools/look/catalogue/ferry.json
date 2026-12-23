@@ -1,0 +1,13 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "ferry-house", "pack": "things", "file": "ferry_house.glb", "triangles": [1050], "most": 128, "sharp": "^q_", "mosts": {"q_": 256}, "glow": "warm|cold|neon", "points": 128, "flat": 200},
+  {"name": "fish-bracket", "pack": "things", "file": "fish_bracket.glb", "triangles": [366], "most": 128, "sharp": "^q_", "mosts": {"q_(brick|warm|cold|roof|fish|crate|dried|coil|bamboo|jar|shrine)": 256, "q_": 128}, "glow": "warm|cold|neon", "wall": true},
+  {"name": "fish-glass", "pack": "things", "file": "fish_glass.glb", "triangles": [712], "most": 128, "sharp": "^q_", "mosts": {"q_(brick|warm|cold|roof|fish|crate|dried|coil|bamboo|jar|shrine)": 256, "q_": 128}, "glow": "warm|cold|neon", "wall": true},
+  {"name": "fish-scales", "pack": "things", "file": "fish_scales.glb", "triangles": [452], "most": 128, "sharp": "^q_", "mosts": {"q_(brick|warm|cold|roof|fish|crate|dried|coil|bamboo|jar|shrine)": 256, "q_": 128}, "glow": "warm|cold|neon", "wall": true},
+  {"name": "rope-coil", "pack": "things", "file": "rope_coil.glb", "triangles": [1004], "most": 128, "sharp": "^q_", "mosts": {"q_(brick|warm|cold|roof|fish|crate|dried|coil|bamboo|jar|shrine)": 256, "q_": 128}, "glow": "warm|cold|neon"},
+  {"name": "rope-thrown", "pack": "things", "file": "rope_thrown.glb", "triangles": [492], "most": 128, "sharp": "^q_", "mosts": {"q_(brick|warm|cold|roof|fish|crate|dried|coil|bamboo|jar|shrine)": 256, "q_": 128}, "glow": "warm|cold|neon"},
+  {"name": "fish-cart", "pack": "things", "file": "fish_cart.glb", "triangles": [1040], "most": 128, "sharp": "^q_", "mosts": {"q_(brick|warm|cold|roof|fish|crate|dried|coil|bamboo|jar|shrine)": 256, "q_": 128}, "glow": "warm|cold|neon"},
+  {"name": "fish-rack", "pack": "things", "file": "fish_rack.glb", "triangles": [580], "most": 128, "sharp": "^q_", "mosts": {"q_(brick|warm|cold|roof|fish|crate|dried|coil|bamboo|jar|shrine)": 256, "q_": 128}, "glow": "warm|cold|neon"},
+  {"name": "tea-corner", "pack": "things", "file": "tea_corner.glb", "triangles": [1318], "most": 128, "sharp": "^q_", "mosts": {"q_(brick|warm|cold|roof|fish|crate|dried|coil|bamboo|jar|shrine)": 256, "q_": 128}, "glow": "warm|cold|neon"},
+  {"name": "water-jars", "pack": "things", "file": "water_jars.glb", "triangles": [1120], "most": 128, "sharp": "^q_", "mosts": {"q_(brick|warm|cold|roof|fish|crate|dried|coil|bamboo|jar|shrine)": 256, "q_": 128}, "glow": "warm|cold|neon"},
+  {"name": "river-shrine", "pack": "things", "file": "river_shrine.glb", "triangles": [634], "most": 128, "sharp": "^q_", "mosts": {"q_(brick|warm|cold|roof|fish|crate|dried|coil|bamboo|jar|shrine)": 256, "q_": 128}, "glow": "warm|cold|neon"}
+] }
