@@ -44,7 +44,7 @@ test('the work on the stand that is done elsewhere is that place\'s own, by id, 
   const road = CARDS.find((c) => c.id === 'station-road')!, was = road.open, job = jobs.find((j) => j.in === 'station-road')!;
   try { road.open = undefined; expect(job.when!(3)).toBe(false); road.open = true; expect([job.when!(1), job.when!(2)]).toEqual([false, true]); } finally { road.open = was; }
 });
-test('the post at the stair names Red Door as long as he may go there, and says so once its theatre has fallen', () => {
+test('the post at the eastern gap names Red Door as long as he may go there, and says so once its theatre has fallen', () => {
   const c = CARDS.find((q) => q.id === 'red-door')!, last = c.after!.mission;
   try { settle(() => false); expect(redDoor()).toBe(c.open ? 'red-door' : null); settle((m) => m === last); expect(redDoor()).toBe(c.open ? 'red-door' : 'closed-collapse'); } finally { settle(() => false); }
 });
