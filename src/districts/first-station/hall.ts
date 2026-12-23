@@ -1,12 +1,13 @@
 // The supper hall of the First Station, for the city and for missions 12 and 13 alike, in the city's metres. The walls, piers, floors and steps are the
 // city's own and solid already; here they get their surfaces, and what a town that hides has put between them.
 import { hash2 } from '../../core/rng';
-import { WARM, balcony, door, shop, window } from '../../look/parts/parts';
+import { WARM, balcony, door, shop, shutFront, window } from '../../look/parts/parts';
 import { ROOMS } from '../../look/parts/panes';
 import type { Lamp } from '../../look/parts/shape';
 import type { Set4 } from '../../one/m4/build';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
-import { BOARD, BUNKS, CABLE, DOORS, FLOOR as F, FORE, HALL, HALF, PHONE, PIERS, ROOF, ROWS, SHOPS, TABLE } from './where';
+import { BOARD, BUNKS, CABLE, DOORS, FLOOR as F, FORE, HALL, HALF, PHONE, PIERS, ROOF, ROWS, SHOPS, STORES, TABLE, TRUNK } from './where';
+import { dress } from './dressing';
 
 const STONE: Paint = { scan: 'concrete-cast', tint: [0.86, 0.74, 0.58], wet: 0.12, grime: 0.75 }, FOOT: Paint = { ...STONE, tint: [0.46, 0.4, 0.33], wet: 0.35, grime: 1 }, ROCK: Paint = { scan: 'concrete-dark', tint: [0.5, 0.45, 0.38], wet: 0.4, grime: 0.9 };
 const PAVING: Paint = { ...P.paving, tint: [0.72, 0.66, 0.56], wet: 0.25 }, TREAD: Paint = { ...P.paving, tint: [0.86, 0.79, 0.66], wet: 0.1 }, BRONZE: Paint = { scan: 'plain', tint: [0.36, 0.2, 0.08], metal: 1, wet: 0.5 }, RUBBER: Paint = { scan: 'plain', tint: [0.035, 0.033, 0.03], wet: 0.35 };
@@ -56,9 +57,10 @@ function screen(s: Set4): void {
 export function life(s: Set4): void {
   const x0 = -71.6, x1 = -63.4;
   PIERS.forEach((z, i) => {
-    for (const [k, y] of [6.6, 9.4, 12.6, 16].entries()) {
+    for (const [k, y] of [4.7, 6.8, 9.4, 12.6, 16].entries()) {
       if (hash2(i, k + 5) < 0.3) continue; const m = z + (k % 2 ? 0.9 : -0.9), at = (t: number): number => F + y - 1.2 * t * (1 - t); s.shape.tube(Array.from({ length: 7 }, (_, q): V3 => [x0 + ((x1 - x0) * q) / 6, at(q / 6), m]), 0.012, P.iron, 4);
-      for (let q = 0; q < 9; q++) { const t = (q + 0.7) / 9.6, r = hash2(q + i * 11, k), x = x0 + (x1 - x0) * t; if (r > 0.2) s.shape.box([x - 0.3, at(t) - 0.7 - r * 0.6, m - 0.008], [x + 0.3, at(t), m + 0.008], { ...P.cloth, tint: r > 0.6 ? [0.52, 0.48, 0.4] : CLOTHS[(q + k + i) % CLOTHS.length]! }); }
+      for (let q = 0; q < 9; q++) { const t = (q + 0.7) / 9.6, r = hash2(q + i * 11, k), x = x0 + (x1 - x0) * t; if (r < 0.3) continue; const c = CLOTHS[(q * 3 + k + i) % CLOTHS.length]!, w = 0.13 + 0.26 * hash2(q, i + k * 5), long = 0.45 + 1.1 * hash2(k + q * 3, i), old = (v: number): number => 0.12 + v * 0.42, tint: readonly [number, number, number] = r > 0.55 ? [0.42, 0.39, 0.33] : [old(c[0]), old(c[1]), old(c[2])];
+        for (const [e, f] of r > 0.8 ? [[-1, -0.12], [0.12, 1]] as const : [[-1, 1]] as const) s.shape.box([x + e * w, at(t) - long, m - 0.012], [x + f * w, at(t) - 0.22, m + 0.012], { ...P.cloth, tint }); s.shape.box([x - w, at(t) - 0.24, m - 0.014], [x + w, at(t), m + 0.014], { ...P.cloth, tint }); }
     }
   });
   s.shape.at([-63.44, F + 1.1, -9.5], -90, () => {
@@ -101,10 +103,16 @@ export function bulbs(s: Set4): void {
   for (const z of [PIERS[1], PIERS[3], PIERS[5]]) for (const x of [-71.4, -63.6]) { s.shape.box([x - 0.12, F + 22.6, z - 0.12], [x + 0.12, F + 22.9, z + 0.12], BULB, { bevel: 0.04 }); s.shape.lamp({ at: [x, F + 22.4, z], colour: [1, 0.5, 0.2], power: 34, reach: 24, kind: 'lamp' }); }
 }
 /** shopfronts at the foot of both long walls, and over them the homes: window over window, the higher the darker */
+/** a store with its shutter down, and what is kept from the tables stacked before it */
+function store(s: Set4, x: number, z: number, wide: number): void {
+  s.shape.at([x, F, z], -90, () => shutFront(s.shape, { wide, high: 3.05, tint: [0.4, 0.36, 0.3] })); s.box(x + 0.1, x + 0.3, F, F + 3.4, z - wide / 2, z + wide / 2, ROCK, { unseen: true });
+  for (let i = 0; i < 12; i++) { const row = i < 6 ? 0 : i < 10 ? 1 : 2, k = i - [0, 6, 10][row]!, u = z - wide / 2 + 0.4 + row * 0.33 + k * 0.62; s.shape.at([x - 0.32, F + row * 0.27, u], 90 + (hash2(i, z) - 0.5) * 14, () => s.shape.box([-0.3, 0, -0.24], [0.3, 0.28, 0.24], SACK, { bevel: 0.1 })); }
+  s.solids.push({ x: x - 0.3, y: F + 0.4, z, hx: 0.28, hy: 0.4, hz: wide / 2 - 0.1, tone: 'wall' }); s.shape.lamp({ at: [x - 1, F + 2.9, z], colour: WARM, power: 9, reach: 6, kind: 'lamp' }); s.shape.box([x - 0.12, F + 2.95, z - 0.05], [x - 0.02, F + 3.1, z + 0.05], BULB, { bevel: 0.03 });
+}
 export function homes(s: Set4): void {
   const kinds = [ROOMS.noodles, ROOMS.tailor, ROOMS.herbs, ROOMS.repairs, ROOMS.tea, ROOMS.kitchen, ROOMS.goods, ROOMS.workshop];
   for (const [x, turn, list, k0] of [[HALL.x0, 90, SHOPS.west, 0], [HALL.x1, -90, SHOPS.east, 3]] as const) {
-    list.forEach(([z, wide], i) => { s.shape.at([x, F, z], turn, () => shop(s.shape, { wide, high: 3.2, room: kinds[(i + k0) % kinds.length]!, lit: 0.9, stand: 0.9 })); s.solids.push({ x: x - Math.sign(turn) * -0.06, y: F + 0.48, z, hx: 0.1, hy: 0.48, hz: wide / 2, tone: 'wall' }); });
+    list.forEach(([z, wide], i) => { if (list === SHOPS.east && (STORES.shut as readonly number[]).includes(i)) { store(s, x, z, wide); return; } s.shape.at([x, F, z], turn, () => shop(s.shape, { wide, high: 3.2, room: kinds[(i + k0) % kinds.length]!, lit: 0.9, stand: 0.9 })); s.solids.push({ x: x - Math.sign(turn) * -0.06, y: F + 0.48, z, hx: 0.1, hy: 0.48, hz: wide / 2, tone: 'wall' }); });
     for (let floor = 0; floor < 7; floor++) for (let k = 0; k < 14; k++) {
       const z = HALL.z0 + 1.9 + k * 3.55, r = hash2(k * 7 + floor, turn), y = F + 4.3 + floor * 3; if (r < 0.16) continue; const lit = hash2(k, floor * 3 + turn) < 0.62 - floor * 0.07 ? 0.55 : 0;
       s.shape.at([x, y, z], turn, () => { window(s.shape, { at: [-0.75, 0.3], wide: 1.5, tall: 1.35, lit, room: r < 0.6 ? ROOMS.living : ROOMS.bedroom, cage: r > 0.8, tint: [0.9, 0.8, 0.6] }); if (r > 0.55 && r < 0.8) s.shape.at([0, -0.2, 0], 0, () => balcony(s.shape, { wide: 2.4, out: 0.8, kind: r > 0.7 ? 'cage' : 'rail', plants: 1, seed: k + floor * 20 })); });
@@ -123,7 +131,7 @@ export function bunks(s: Set4): void {
   for (let l = 0; l < levels; l++) for (let z = z0, i = 0; z < z1 - 0.1; z += wide, i++) {
     const y = F + 0.3 + l * high, r = hash2(l * 7 + 1, i), q = hash2(i * 5 + 2, l), c = CLOTHS[(l * 3 + i) % CLOTHS.length]!, cloth: Paint = { ...P.cloth, tint: c };
     if (r < 0.55) { s.shape.tube([[x0 + deep * 0.5, y + 0.2, z + 0.42], [x0 + deep * 0.52, y + 0.25, z + wide * 0.5], [x0 + deep * 0.46, y + 0.18, z + wide - 0.25]], 0.2, cloth, 9); s.shape.tube([[x0 + deep * 0.5, y + 0.34, z + 0.2], [x0 + deep * 0.5, y + 0.34, z + 0.36]], 0.09, RUBBER, 9); }
-    if (q < 0.4) for (let k = 0, n = q < 0.2 ? 9 : 4; k < n; k++) s.shape.box([x1 - 0.02 + 0.03 * (k % 2), y + 0.08, z + 0.08 + k * 0.13], [x1 + 0.0 + 0.03 * (k % 2), y + high - 0.12, z + 0.22 + k * 0.13], { ...P.cloth, tint: [c[0] * 0.9, c[1] * 0.9, c[2] * 0.9] });
+    if (q < 0.4) for (let k = 0, n = q < 0.2 ? 9 : 4; k < n; k++) { const f = (k % 2 ? 0.62 : 0.4) + 0.08 * hash2(k, l + i); s.shape.box([x1 - 0.03 + 0.05 * (k % 2), y + 0.06 + 0.05 * hash2(k + i, l), z + 0.08 + k * 0.13], [x1 + 0.0 + 0.05 * (k % 2), y + high - 0.12, z + 0.22 + k * 0.13], { ...P.cloth, tint: [c[0] * f, c[1] * f, c[2] * f] }, { bevel: 0.012 }); }
     else if (q > 0.7) s.shape.box([x1, y + high - 0.62, z + wide - 0.5], [x1 + 0.14, y + high - 0.2, z + wide - 0.2], SACK, { bevel: 0.05 });
   }
   for (const [l, k] of [[1, 1], [1, 5], [3, 3], [5, 6], [6, 1]] as const) { const y = F + 0.3 + l * high + high - 0.2, z = z0 + (k + 0.5) * wide; s.shape.box([x1 + 0.1, y - 0.14, z - 0.045], [x1 + 0.19, y, z + 0.045], BULB, { bevel: 0.03 }); s.shape.lamp({ at: [x1 + 0.7, y, z], colour: WARM, power: 9, reach: 6, kind: 'lamp' }); }
@@ -132,12 +140,13 @@ export function bunks(s: Set4): void {
 }
 /** Wen's wall: a brass handle for each of the 24 districts, a row of small ones under it for its streets, and the frame of forty lamps on a wire of its own */
 export function switchboard(s: Set4): void {
+  const t = TRUNK; s.box(t.x0, t.x1, F, F + t.top, t.z0, t.z1, { ...P.iron, tint: [0.4, 0.3, 0.22] }, { clear: true, bevel: 0.03 }); for (let z = t.z0 + 0.9; z < t.z1; z += 1.55) s.shape.box([t.x0 - 0.03, F, z - 0.05], [t.x0, F + t.top - 0.04, z + 0.05], P.iron, { bevel: 0.01 });
   const x = HALL.x1 - 0.16, m = (BOARD.z0 + BOARD.z1) / 2; s.box(x, HALL.x1, F + 0.25, F + 3.1, BOARD.z0, BOARD.z1, { ...P.black, tint: [0.1, 0.1, 0.1] }, { bevel: 0.03 }); s.shape.box([x - 0.05, F + 3.1, BOARD.z0 - 0.1], [HALL.x1, F + 3.3, BOARD.z1 + 0.1], P.wood, { bevel: 0.02 });
   for (let i = 0; i < 24; i++) {
     const z = BOARD.z0 + 0.45 + (i % 12) * 0.46, y = F + (i < 12 ? 2.35 : 1.2), down = i === 23; s.shape.box([x - 0.03, y - 0.28, z - 0.1], [x, y + 0.28, z + 0.1], BRONZE, { bevel: 0.01 }); s.shape.tube([[x - 0.03, y, z], [x - 0.24, y + (down ? -0.2 : 0.2), z]], 0.018, P.brass, 6); s.shape.box([x - 0.28, y + (down ? -0.24 : 0.16), z - 0.07], [x - 0.22, y + (down ? -0.16 : 0.24), z + 0.07], P.wood, { bevel: 0.02 });
     for (let k = 0; k < 5; k++) s.shape.box([x - 0.05, y - 0.46, z - 0.13 + k * 0.06], [x, y - 0.38, z - 0.1 + k * 0.06], P.brass);
   }
-  const z0 = BOARD.z1 - 2.4; s.shape.box([x - 0.08, F + 0.95, z0], [x, F + 2.75, BOARD.z1 - 0.2], P.wood, { bevel: 0.02 }); for (let i = 0; i < 40; i++) { const z = z0 + 0.2 + (i % 8) * 0.255, y = F + 1.15 + Math.floor(i / 8) * 0.34; s.shape.tube([[x - 0.12, y, z], [x - 0.08, y, z]], 0.045, P.brass, 10); s.shape.tube([[x - 0.145, y, z], [x - 0.12, y, z]], 0.04, { scan: 'plain', tint: [0.9, 0.36, 0.08], glow: i % 11 === 4 ? 0 : 0.24 }, 10); }
+  const z0 = BOARD.z1 - 2.4; s.shape.box([x - 0.08, F + 0.95, z0], [x, F + 2.75, BOARD.z1 - 0.2], P.wood, { bevel: 0.02 }); for (let i = 0; i < 40; i++) { const z = z0 + 0.2 + (i % 8) * 0.255, y = F + 1.15 + Math.floor(i / 8) * 0.34; s.shape.tube([[x - 0.12, y, z], [x - 0.08, y, z]], 0.045, P.brass, 10); s.shape.box([x - 0.15, y - 0.028, z - 0.028], [x - 0.118, y + 0.028, z + 0.028], { scan: 'plain', tint: [0.9, 0.36, 0.08], glow: i % 11 === 4 ? 0 : 0.2 }, { bevel: 0.012 }); }
   s.shape.lamp({ at: [x - 1.1, F + 2.5, m], colour: WARM, power: 12, reach: 6, kind: 'lamp' });
 }
 /** the cable, as thick as a bus, that goes up until the light stops; the chair at its foot, and the dial that was read there */
@@ -152,7 +161,7 @@ export function ends(s: Set4): void {
   s.shape.tube([[-61.5, F + 1, 6.86], [-61.5, F + 1, 6.7]], 0.85, P.iron, 20); s.shape.tube([[-61.5, F + 1, 6.7], [-61.5, F + 1, 6.69]], 0.72, RUBBER, 20);
   for (let i = 0; i < 11; i++) { const row = i < 5 ? 0 : i < 9 ? 1 : 2, k = i - [0, 5, 9][row]!, u = -63 + row * 0.35 + k * 0.7; s.shape.at([u + 0.3, F + row * 0.27, 4.2], (hash2(i, 3) - 0.5) * 16, () => s.shape.box([-0.33, 0, -0.24], [0.33, 0.28, 0.24], SACK, { bevel: 0.1 })); } s.solids.push({ x: -61.4, y: F + 0.4, z: 4.2, hx: 1.75, hy: 0.4, hz: 0.28, tone: 'wall' });
   for (const [a, b] of [[-77.45, -77.3], [-72.7, -72.55]] as const) { s.shape.box([a, 10.1, 8.1], [b, 15.5, 10.5], BRONZE, { bevel: 0.03 }); for (const y of [11.4, 13, 14.6]) s.shape.box([a - 0.05, y, 8.2], [b + 0.05, y + 0.14, 10.4], P.brass); } s.shape.box([-77.5, 12.9, 11.45], [-72.5, 15.6, 11.85], { ...P.iron, tint: [0.4, 0.24, 0.16] }, { bevel: 0.03 }); s.shape.box([-77.7, 15.6, 6.8], [-72.3, 16, 12], STONE);
-  // (the tablet for the station's name, 第一發電站: its letters are not cut yet)
+  // (the tablet for the station's name: its plate is in dressing.ts)
   s.shape.box([-77.7, 16.5, 6.6], [-72.3, 17.9, 6.8], { ...STONE, tint: [1, 0.88, 0.7] }, { bevel: 0.05 }); s.shape.lamp({ at: [-75, 14.4, 5.4], colour: WARM, power: 20, reach: 10, kind: 'lamp' });
   s.shape.at([-58, F, 7.1], 180, () => door(s.shape, { open: false, tint: [0.7, 0.5, 0.4], lamp: WARM }));
 }
@@ -161,4 +170,4 @@ export function ends(s: Set4): void {
 export const WHITE: readonly Lamp[] = [-51.75, ...PIERS].flatMap((z) => (z < HALL.z0 - 4 ? [-64, -53] : [-71.2, -63.8]).map((x): Lamp => ({ at: [x, F + 9.5, z + (z < HALL.z0 - 4 ? 0 : HALF + 0.6)], colour: [1, 0.95, 0.86], power: 90, reach: 22, kind: 'lamp' })));
 export const whiteness = (k: number, { at: [, , z] }: Lamp): number => { const [a, b] = [-51.75, PIERS[PIERS.length - 1]! + HALF + 0.6], t = (z - a) / (b - a), q = Math.min(1, Math.max(0, k * 1.25 - t) / 0.25); return q * q * (3 - 2 * q); };
 /** all of the hall, in the order of building. `shut`: the way to the wheels is boarded up */
-export const parts = (alone = false, shut = false): readonly ((s: Set4) => void)[] => [(s) => stone(s, alone), tables, bulbs, homes, bunks, switchboard, cable, ends, life, ...(shut ? [screen] : [])];
+export const parts = (alone = false, shut = false): readonly ((s: Set4) => void)[] => [(s) => stone(s, alone), dress, tables, bulbs, homes, bunks, switchboard, cable, ends, life, ...(shut ? [screen] : [])];

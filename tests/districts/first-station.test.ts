@@ -4,6 +4,7 @@ import { Set4 } from '../../src/one/m4/build';
 import { card } from '../../src/districts/first-station/card';
 import { WHITE, parts, whiteness } from '../../src/districts/first-station/hall';
 import { load } from '../../src/districts/first-station/look';
+import { zone } from '../../src/districts/first-station/zone';
 import { people } from '../../src/districts/first-station/people';
 import { FLOOR, HALF, PIERS, ROWS, TABLE } from '../../src/districts/first-station/where';
 
@@ -25,4 +26,7 @@ test('everybody has room where they stand and walk', () => {
   expect(stands.filter((p) => p.role !== 'sitter' && !p.id.startsWith('shop-') && p.id !== 'trader-keeper' && !free(p.at, 0.2)).map((p) => p.id)).toEqual([]);
   for (const [i, a] of stands.entries()) for (const b of stands.slice(i + 1)) expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id}`).toBeGreaterThan(0.7);
   for (const { id, along, round } of rounds) (round ? [...along, along[0]!] : along).forEach((b, i, all) => { if (i) for (let k = 0; k <= 20; k++) { const a = all[i - 1]!, t = k / 20; expect(free({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t }, 0.25), `${id} before point ${i}, ${k}`).toBe(true); } });
+});
+test('the hoarders stand free, in their box and away from who eats', () => {
+  const [camp] = zone.camps; for (const f of camp!.bands.flat()) { expect(f.own, 'its kind').toBeDefined(); expect(solids.some((b) => Math.abs(f.at.x - b.x) < b.hx + 0.35 && Math.abs(f.at.z - b.z) < b.hz + 0.35 && Math.abs(f.at.y + 0.95 - b.y) < b.hy + 0.85)).toBe(false); expect(f.at.x > camp!.box!.min.x && f.at.x < camp!.box!.max.x && f.at.z > camp!.box!.min.z && f.at.z < camp!.box!.max.z).toBe(true); for (const p of people.stands) expect(Math.hypot(p.at.x - f.at.x, p.at.z - f.at.z), p.id).toBeGreaterThan(5); }
 });

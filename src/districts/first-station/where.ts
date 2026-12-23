@@ -23,3 +23,7 @@ export const PHONE: Vec = { x: -50.4, y: FLOOR, z: -46.2 };
 export const DOORS = { x: -64, half: 1.75 } as const;
 /** the city's own wooden wall: it goes */
 export const WOOD = { min: { x: -69.1, y: 3.9, z: -59.6 }, max: { x: -36.9, y: 24.1, z: -58.4 } } as const;
+/** the two stores in the east wall, by the far end, that somebody has shut and sits on: which of SHOPS.east, and the floor before them */
+export const STORES = { shut: [0, 1], z0: -43.2, z1: -31.4, x0: -59.4, x1: -56.6 } as const;
+/** the iron trunk along the switchboard's foot, where the wires go in: its top is a row of rivets */
+export const TRUNK = { x0: -56.82, x1: -56.36, top: 0.72, z0: -29.3, z1: -21.3 } as const;

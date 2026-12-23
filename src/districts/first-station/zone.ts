@@ -1,8 +1,12 @@
 // What there is to do in the First Station: soup at the head of the tables, a counter in the east wall, three things to find and a place to look from.
-// Its camp stands beyond the wheels and comes with the nave: until then this is a place of peace.
+// Two stores in the far end of the east wall are shut: whoever sits before them has rice behind them and won't share it. They move to the nave with it.
+import type { DenFoe } from '../../foes/dens';
+import type { Foe } from '../../foes/foe';
+import { OWN } from '../../foes/kinds';
 import type { Finds } from '../../zone/finds';
 import type { Ground } from '../../zone/grounds';
 import { card } from './card';
+import { FLOOR, STORES, TRUNK } from './where';
 
 const { spots } = card, PI = Math.PI;
 export const finds: Finds = {
@@ -15,4 +19,20 @@ export const finds: Finds = {
     { id: 'threshold', look: 'keepsake-box', on: spots['find 3']!, holds: { pockets: 9 } },
   ],
 };
-export const zone: Ground = { id: card.id, name: card.name, levels: [10, 12], camps: [], jobs: [], rares: [], spots, finds };
+const STORE = 'first-station.stores', { x0, x1, z0, z1 } = STORES, from = (f: Foe): boolean => f.den === STORE, at = (x: number, z: number) => ({ x, y: FLOOR + 0.05, z }), middle = at(-58, -37);
+/** he comes up the aisle from the shops, at +z */
+const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(x, z), facing: 0 });
+export const zone: Ground = {
+  id: card.id, name: card.name, levels: [10, 12], rares: [], spots, finds, board: spots.contract!.at,
+  // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
+  camps: [{ id: STORE, name: 'Rice hoarders', level: 12, respawn: 60, mark: middle, box: { min: { x: x0, y: FLOOR - 1.5, z: z0 }, max: { x: x1, y: FLOOR + 2.5, z: z1 } }, bands: [
+    [man('docker', -58.2, -34.6), man('runner', -58.8, -37.4), man('slinger', -58, -41.4)],
+    [man('docker', -58.7, -35.2), man('docker', -57.9, -38), man('slinger', -58.3, -41.6)],
+  ] }],
+  // (at the switchboard: a bad rivet in the trunk is heard before it is seen)
+  rounds: [{ id: 'first-station.trunk', name: 'The bad rivet', word: 'Find the bad rivet', start: at(-57.6, TRUNK.z0 + 1), facing: PI / 2, from: { x: -56.6, y: FLOOR + TRUNK.top, z: TRUNK.z0 + 0.4 }, to: { x: -56.6, y: FLOOR + TRUNK.top, z: TRUNK.z1 - 0.4 }, heads: 12, finds: 3, medals: { bronze: 70, silver: 46, gold: 30 } }],
+  jobs: [
+    { id: 'first-station.table', name: 'One table', text: 'Beat the hoarders at the stores', of: 3, counts: from, at: middle },
+    { id: 'first-station.six', name: 'Open the stores', text: 'Beat them and those who come after', of: 6, counts: from, at: middle },
+  ],
+};
