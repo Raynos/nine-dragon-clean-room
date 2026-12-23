@@ -37,6 +37,6 @@ export const card: Card = {
     // Mrs Yiu on her platform, and where he gets up after he lost to her: on the gangway, looking to it (lift.ts; the gate before it is in guards.ts)
     yiu: { at: toCity(0, 0.05, -2.7), facing: 0 }, 'yiu-in': { at: toCity(-4.6, 0.05, 9.7), facing: Math.atan2(4.8, -8) },
     'find 1': mark(-16.6, 45.5, -90), 'find 2': mark(-31, 36.9, 0, 5.4, 5.45),
-    'find 3': { at: toCity(31, 0.05, 5.96), facing: Math.atan2(0.762, -0.647) }, 'find 4': { at: toCity(18, 3.8, 85), facing: 90 * RAD }, 'find 5': mark(-88, 45, 0), 'find 6': { at: toCity(7.9, 0.05, 68.4), facing: 90 * RAD }, view: mark(-28, 34, 180),
+    'find 3': { at: toCity(31, 0.05, 5.96), facing: Math.atan2(0.762, -0.647) }, 'find 4': { at: toCity(18, 3.8, 85), facing: 90 * RAD }, 'find 5': mark(-88, 44.5, 0), 'find 6': { at: toCity(7.9, 0.05, 68.4), facing: 90 * RAD }, view: mark(-28, 34, 180),
   },
 };
