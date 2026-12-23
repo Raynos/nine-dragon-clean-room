@@ -47,6 +47,8 @@ export class CurtainView {
     const size: N = age.mul(0.9).add(0.35), off: N = P.sub(cameraPosition), right: N = normalize(vec3(off.z.negate(), 0, off.x)); m.positionNode = P.add(right.mul(positionGeometry.x.mul(size))).add(vec3(0, 1, 0).mul(positionGeometry.y.mul(size)));
     const d: N = length(positionGeometry.xy).mul(2); m.colorNode = this.lit(P.add(vec3(0, 0.5, 0))).toVertexStage(); m.opacityNode = smoothstep(1, 0.1, d).mul(age.mul(float(1).sub(age)).mul(4)).mul(0.2).mul(smoothstep(0.1, 0.5, this.share)).mul(smoothstep(0.6, 1.8, length(off)).toVertexStage()); return m;
   }
+  /** whoever made it for a place he leaves again takes it away with him */
+  end(): void { for (const m of this.meshes) { m.removeFromParent(); m.geometry.dispose(); (m.material as THREE.Material).dispose(); } this.glass?.remove(); }
   draw(dt: number, eye: THREE.Camera | null): void {
     const { c } = this; this.time.value += dt; this.share.value = c.share; (this.him.value as THREE.Vector3).set(this.hero.pos.x, this.hero.pos.y, this.hero.pos.z); for (const m of this.meshes) m.visible = c.share > 0.005;
     // (the mesh lies in the world, not in its own frame: the mist works in world places)

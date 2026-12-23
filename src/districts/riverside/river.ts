@@ -10,7 +10,7 @@ import { BANK, by, river } from './where';
 type N = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 /** along the stream and across it: how the swell lies, its length (m), its pace (m/s) and its height */
 const SWELLS = [[0.94, 0.34, 3.4, 0.9, 1], [0.8, -0.6, 1.7, 1.2, 0.7], [0.99, 0.12, 0.83, 1.5, 0.5], [0.5, 0.86, 0.47, 1.1, 0.4], [0.7, -0.71, 0.29, 0.8, 0.3]] as const;
-const FROM = -200, TO = 5, EVERY = 3, WIDE = BANK + 2;
+const FROM = -200, /** (the lip over which it falls into the gorge: ../river-bank/fall.ts) */ TO = 12.2, EVERY = 3, WIDE = BANK + 2;
 
 export interface River { mesh: THREE.Mesh; /** its surface now, in the city's height */ set(y: number): void; end(): void }
 export function riverSheet(lamps: readonly Lamp[], phone: boolean): River {

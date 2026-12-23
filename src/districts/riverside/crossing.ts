@@ -16,12 +16,16 @@ const LAND = { north: -86.2, south: OUT.at.z, east: -38.3 } as const, HOUSE = { 
 
 const STONE: Paint = { scan: 'concrete-stained', tint: [0.7, 0.66, 0.58], grime: 0.9, wet: 0.6 }, WET: Paint = { scan: 'concrete-stained', tint: [0.34, 0.38, 0.28], grime: 1, wet: 0.9 }, IRON: Paint = { scan: 'metal-flaking', tint: [0.42, 0.4, 0.38], grime: 0.8, wet: 0.5 }, WOOD: Paint = { scan: 'wood-dark', tint: [1, 0.74, 0.5], grime: 0.6, wet: 0.3 };
 /** the fences: along the north, and along the east as far as the first house */
-const FENCES: readonly (readonly [a: readonly [number, number], b: readonly [number, number]])[] = [[[-42.1, LAND.north], [LAND.east, LAND.north]], [[LAND.east, LAND.north], [LAND.east, HOUSE.z]], [[LAND.east, HOUSE.z], [HOUSE.x, HOUSE.z]]], TALL = 2.7;
+const FENCES: readonly Run[] = [[[-42.1, LAND.north], [LAND.east, LAND.north]], [[LAND.east, LAND.north], [LAND.east, HOUSE.z]], [[LAND.east, HOUSE.z], [HOUSE.x, HOUSE.z]]];
+/** a fence's height */ export const TALL = 2.7;
 
 export function crossingPaving(wet: Shape): void {
   const r = dice(83), deep = 0.92, n = Math.ceil((LAND.south - LAND.north) / deep), y = STREET + 0.03; const under: Paint = { scan: 'plain', tint: [0.012, 0.01, 0.009], wet: 0.5 }; /* (row by row: the bank bends, and one quad reached out over the water) */ for (let i = 0; i < n; i++) { const z0 = LAND.north + i * deep, z1 = Math.min(LAND.south, z0 + deep); wet.quad([shore(z1), y - 0.02, z1], [LAND.east, y - 0.02, z1], [LAND.east, y - 0.02, z0], [shore(z0), y - 0.02, z0], under); }
   for (let i = 0; i < n; i++) { const z0 = LAND.north + i * deep, z1 = Math.min(LAND.south, z0 + deep - 0.012), w0 = shore(z0), w1 = shore(z1); for (let k = 0; k < 5; k++) { const at = (w: number, j: number): number => w + ((LAND.east - w) * Math.min(5, Math.max(0, j + (i % 2 && j > 0 && j < 5 ? 0.5 : 0)))) / 5, t = 0.7 + r() * 0.45; wet.quad([at(w1, k) + 0.012, y, z1], [at(w1, k + 1), y, z1], [at(w0, k + 1), y, z0], [at(w0, k) + 0.012, y, z0], { scan: 'paving-granite', tint: [2.1 * t, 1.62 * t, 1.2 * t], wet: r() < 0.12 ? 0.8 : 0.12 + r() * 0.2, grime: 0.5 + r() * 0.35 }, { u0: r() * 4, v0: r() * 4 }); } }
 }
+type Run = readonly [a: readonly [number, number], b: readonly [number, number]];
+/** one run of board fence on the valley's floor, from `a` to `b` */
+export function boards(s: Shape, [[ax, az], [bx, bz]]: Run, r: () => number): void { const l = Math.hypot(bx - ax, bz - az), n = Math.round(l / 0.21); s.at([ax, STREET, az], Math.atan2(bx - ax, bz - az) * RAD - 90, () => { for (let i = 0; i < n; i++) { const a = (i * l) / n, k = 0.6 + r() * 0.6, h = TALL - 0.25 + r() * 0.4; s.box([a + 0.006, 0.03, -0.012], [a + l / n - 0.006, h, 0.014], { scan: 'wood-planks', tint: [1.05 * k, 0.76 * k, 0.52 * k], grime: 0.6, wet: 0.3 }, { bevel: 0.005 }); } for (const y of [0.55, 2]) for (const z of [-0.06, 0.05]) s.box([0, y, z - 0.03], [l, y + 0.1, z + 0.03], WOOD); for (let a = 0; a <= l + 0.1; a += l / Math.max(1, Math.round(l / 2.2))) s.box([a - 0.06, 0, -0.1], [a + 0.06, TALL + 0.2, 0.06], WOOD, { bevel: 0.01 }); }); }
 export function crossing(s: Shape): void {
   for (const { x, z, down } of FLIGHTS) s.at([x, 0, z], down * RAD, () => {
     for (let i = 0; i < N; i++) s.box([-HALF, STREET - 0.05, i * RUN], [HALF, DECK - (i + 1) * RISE + (i === N - 1 ? 0.03 : 0), (i + 1) * RUN + 0.03], STONE, { bevel: 0.02, skip: 'yz' });
@@ -35,7 +39,7 @@ export function crossing(s: Shape): void {
     s.at([x, DECK + 1, -83.82], k < 0 ? 90 : -90, () => { s.tube([[0, 0, 0], [0, 1.7, 0], [0, 1.9, 0.2], [0, 1.9, 0.75]], 0.035, IRON, 8); s.at([0, 1.78, 0.72], 0, () => lantern(s, { size: 0.19, colour: WARM })); s.lamp({ at: [0, 1.35, 0.72], colour: WARM, power: 26, reach: 11, kind: 'lamp' }); });
   }
   // the fences: boards of all lengths on two rails, some of them doors once, and what somebody has leant against them
-  const r = dice(47); for (const [[ax, az], [bx, bz]] of FENCES) { const l = Math.hypot(bx - ax, bz - az), n = Math.round(l / 0.21); s.at([ax, STREET, az], Math.atan2(bx - ax, bz - az) * RAD - 90, () => { for (let i = 0; i < n; i++) { const a = (i * l) / n, k = 0.6 + r() * 0.6, h = TALL - 0.25 + r() * 0.4; s.box([a + 0.006, 0.03, -0.012], [a + l / n - 0.006, h, 0.014], { scan: 'wood-planks', tint: [1.05 * k, 0.76 * k, 0.52 * k], grime: 0.6, wet: 0.3 }, { bevel: 0.005 }); } for (const y of [0.55, 2]) for (const z of [-0.06, 0.05]) s.box([0, y, z - 0.03], [l, y + 0.1, z + 0.03], WOOD); for (let a = 0; a <= l + 0.1; a += l / Math.max(1, Math.round(l / 2.2))) s.box([a - 0.06, 0, -0.1], [a + 0.06, TALL + 0.2, 0.06], WOOD, { bevel: 0.01 }); }); }
+  const r = dice(47); for (const f of FENCES) boards(s, f, r);
   // the bank's kerb
   for (let z = LAND.north; z < LAND.south; z += 1.42) { const a = shore(z), b = shore(z + 1.42), t = Math.atan2(b - a, 1.42); s.at([(a + b) / 2, STREET, z + 0.71], t * RAD, () => s.box([-0.28, -0.5, -0.72], [0.28, 0.14, 0.72], STONE, { bevel: 0.03, skip: 'y' })); }
 }

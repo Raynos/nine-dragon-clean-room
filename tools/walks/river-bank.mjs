@@ -1,0 +1,27 @@
+// From Riverside to the Foundry on foot, by keys: down from the southern bridge, along the river's eastern bank, past the fall and under the edge of the deck, up the steps and through
+// the workshop into the Foundry's street; and all the way back. Then leaps at the fences, the rails over the gorge and the boards.
+export const save = 'after-mission-6', as = { level: 10, coins: 100 }, opens = ['river-bank'];
+const Y = 64.1;
+/** the middle of the way (WAY in src/districts/river-bank/plan.ts), every other corner */
+const WAY = [[-43.8, -64], [-47.8, -56], [-51.8, -46], [-51.6, -36], [-54.6, -28.4], [-54.2, -21], [-50.4, -15], [-49.9, -4], [-50.4, 8], [-49.8, 19], [-49.2, 28], [-51, 35], [-55.2, 40.4], [-55, 47], [-53.4, 54], [-52.6, 63], [-51.7, 71], [-51.4, 78.5], [-48.6, 88], [-45.7, 98], [-43.6, 104.4]];
+const go = async (w, what, way, y) => { for (const [i, [x, z, near = .7]] of way.entries()) { await w.e.walk(x, z, near, 14, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .6 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; ${w.text(v)}`); } const v = await w.is(); return w.check(what, y === undefined || Math.abs(v.y - y) < .4, w.text(v)); };
+/** through the workshop: from the foot of its steps up to its deck, and out into the street */
+const PASSAGE = [[-43.2, 107.3], [-46.4, 107.6], [-51, 108.2], [-56.5, 108.8]];
+export default [
+  ['there', 170, async (w) => {
+    if (!(await w.arrives('riverside/stop'))) return; await w.put([-61.4, Y, -70.6], w.NORTH, 1200);
+    if (!(await go(w, 'over the southern bridge', [[-61, -73], [-59.2, -80.6], [-50, -82], [-41.2, -82], [-41.15, -80], [-41.6, -73]], 64))) return;
+    if (!(await go(w, 'along the bank as far as the last fence', WAY, 64))) return; await go(w, 'up the steps and through the workshop into the street', PASSAGE, 65);
+  }],
+  ['back', 170, async (w) => {
+    const v = await w.is(); if (v.z < 100) await w.put([-56.5, 65.1, 108.8], w.EAST, 2500); if (!(await go(w, 'out at the back again', [...PASSAGE].reverse(), 64))) return;
+    if (!(await go(w, 'back along the bank', [...WAY].reverse(), 64))) return; await go(w, 'and up to the bridge', [[-41.6, -72.6], [-41.15, -73.2], [-41.15, -80.6], [-50, -82]], 67.8);
+  }],
+  // the river's side of the three houses, and the corner over the gorge
+  ['water', 100, async (w) => { await w.put([-55, Y, -21], w.WEST, 1500); await go(w, 'round the houses on the river\'s side to the fall', [[-60.8, -20], [-65.6, -14], [-69, -4, .5], [-69, 4], [-69.4, 8.4], [-65, 14.6]], 64); await go(w, 'and along the rail to the way', [[-63.6, 26], [-63.6, 38], [-56, 41]], 64); }],
+  ['leaps', 170, async (w) => {
+    const S = w.SOUTH, N = w.NORTH, E = w.EAST, W = w.WEST;
+    for (const [what, x, z, turn, low] of [['the rail at the fall', -69.4, 9, S, 63], ['the corner over the gorge', -66.8, 10, S, 63], ['the rail over the gorge', -64.6, 24, W, 63], ['the same by its end', -64.4, 40, W, 63], ['the rail on the deck', -59.6, 48, W, 63], ['the deck farther on', -57, 66, W, 63], ['the boards behind the workshops', -50.6, 90, W, 63],
+      ['the first fence', -43.4, -61.4, E, 63], ['the fence by the baskets', -48.6, -47, E, 63], ['the fence at the drum', -46.4, -23, E, 63], ['the long fence', -45, 92, E, 63], ['the last fence', -43.4, 108.6, S, 63], ['the wall\'s fence', -50.6, 70, E, 63], ['the northern gap', -43, -70, E, 63]]) if (w.left() > 9) await w.leaps(what, [x, Y, z], turn, low);
+  }],
+];
