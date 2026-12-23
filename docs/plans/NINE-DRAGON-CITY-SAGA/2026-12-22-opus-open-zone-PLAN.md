@@ -43,14 +43,11 @@ public game's own address. Nothing else counts as delivered.
 |                            | the square, more after each journey. After the  |
 |                            | mends 4.0 GB, and 5.3 the second time; goal 2.5 |
 | Districts open             | 24 of 24 open from the first minute; levels say |
-|                            | how hard each is. On foot one reaches 11 from   |
-|                            | the start square: The New Tower, Night Market,  |
-|                            | West Market, Station Road, The Well, Kitchen    |
-|                            | Line, Hum Street, The Four Towers, Hanging      |
-|                            | Village, White Wards and Goodnight Bridge. The  |
-|                            | other 12 only by travel stop; Red Door's way    |
-|                            | comes first, missions 3 to 7 need it. The       |
-|                            | count: `node tools/zone/bar.mjs`                |
+|                            | how hard each is. On foot one reaches 20 from   |
+|                            | the start square, by the ways on their cards.   |
+|                            | Only by travel stop: Drowned Market, Sparrow    |
+|                            | Town and Engine Row. The count:                 |
+|                            | tests/zone/on-foot.test.ts                      |
 | Main quest                 | Not in the city yet, so not offered. All 20     |
 |                            | were built as levels of their own, and what is  |
 |                            | good in them moves into the streets, one commit |
@@ -61,17 +58,16 @@ public game's own address. Nothing else counts as delivered.
 |                            | owner                                           |
 | Missions begun in a street | None. Mission 1 in the city is written and      |
 |                            | being played through, not on main yet           |
-| Side stories               | 16 of 30 can be met, 12 of them finished. Each  |
+| Side stories               | 21 of 30 can be met, 16 of them finished. Each  |
 |                            | begins at its level while its mission is not in |
-|                            | the city. Seven Doors and A Place in the Queue  |
-|                            | stood in the stair street and are out until     |
-|                            | they stand at Red Door. Four stop on the way    |
-|                            | until missions 9, 13, 18 and 20: The Wall, The  |
-|                            | Man in the Tank, The Odds, The Windows Still    |
-|                            | Dark. Shut: Put Out That Light, The Dark Tour,  |
-|                            | The Eleventh Guard, The Red Scarf. The rest are |
-|                            | not built. The script has none for Night        |
-|                            | Market, Drowned Market and Black Streets        |
+|                            | the city. Five stop on the way until their last |
+|                            | part is built: The Wall, The Man in the Tank,   |
+|                            | The Odds, The Windows Still Dark, He Never Used |
+|                            | to Write. Shut: Put Out That Light, The Dark    |
+|                            | Tour. Being built: Let Him Sleep, Dead on Paper |
+|                            | (level 8). Not begun: six. The script has none  |
+|                            | for The Well, The Foundry, Night Market,        |
+|                            | Drowned Market and Black Streets                |
 | Shops and food             | Live: two smiths, tailor, noodles, tea, trader  |
 | Activities                 | Live: the roof race (finished by keys and by    |
 |                            | touch) and the bead table. Cards, dice and a    |
@@ -265,7 +261,7 @@ that were Done as a level. Their words, talks, fights and films are there to be 
 
 | Row  | Mission                   | Begins at          | Needs     | State  |
 |------|---------------------------|--------------------|-----------|--------|
-| M1   | One Hand                  | The start square   | O2        | Open   |
+| M1   | One Hand                  | The start square   | O2        | Done   |
 | M2   | The Rent                  | The east wall      | O4, D3    | Open   |
 | M3   | The Door                  | Red Door's terrace | O2, D4    | Open   |
 | M4   | The Show                  | The theatre table  | O4, D4    | Open   |
