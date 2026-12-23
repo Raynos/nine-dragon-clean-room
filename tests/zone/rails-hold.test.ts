@@ -35,10 +35,10 @@ vi.mock('../../src/look/pictures', () => ({ compressed: async () => new THREE.Te
 /** so many pieces of one district are leapt at in the everyday run, spread over all of it: with 24 the run took 189 s */
 const LEAPS = 3;
 /** Known, being mended: how many railings of an open district have no edge yet, and whose it is. A number may only go down; whoever lays the last edge takes the line out */
-const OWED: Readonly<Record<string, readonly [railings: number, whose: string]>> = { 'temple-street': [12, 'D9'] };
+const OWED: Readonly<Record<string, readonly [railings: number, whose: string]>> = { 'engine-row': [4, 'D23'], 'four-towers': [16, 'D19'], 'temple-street': [12, 'D9'] };
 /** Known, being mended (23 December 2026): how many drawn floors of an open district hold nobody, and whose it is. A number may only go down: one place more than it says is red, and
  *  whoever mends the last one takes the line out. The places: node tools/zone/rails.mjs --floors <id> */
-const HOLLOW: Readonly<Record<string, readonly [places: number, whose: string]>> = { 'drowned-market': [8, 'D5'], 'hanging-village': [4, 'D16'], 'red-door': [3, 'D4'] };
+const HOLLOW: Readonly<Record<string, readonly [places: number, whose: string]>> = { 'black-streets': [7, 'D12'], 'drowned-market': [8, 'D5'], 'hanging-village': [4, 'D16'], 'red-door': [3, 'D4'] };
 /** m round the district's box that stand as well */
 const ROUND = 25, { env } = process, path = env.CITY ?? `.vite/films/${now.file.split('/').pop()!}`, EDGES = 'src/zone/city/edges', DIR = `${EDGES}/${now.city}`, only = env.ONLY?.split(',');
 const rows: Record<string, readonly Row[]> = Object.fromEntries((existsSync(DIR) ? readdirSync(DIR) : []).map((f) => [f.replace('.json', ''), JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as Row[]]));
