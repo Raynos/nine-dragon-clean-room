@@ -20,19 +20,19 @@ import { along, landing } from './landings';
 import { at, degOf, facing, RING, rOf } from './where';
 
 export const LOUD = {
-  all: 6, level: 18, /** where he comes in, and where they stand (degrees) */ he: 221, men: [233, 236, 247, 243, 252, 255] as const, /** at most so many at once are his */ his: 2,
+  all: 6, level: 18, /** where he comes in, and where they stand (degrees) */ he: 221, men: [233, 236, 247, 243, 252, 255] as const, /** at most so many at once are his */ his: 2, /** who they are, one after the other: two with cleavers, then the long one, then whoever is quick */ kinds: ['cleaver', 'cleaver', 'spear', 'knives', 'cleaver', 'spear'] as const,
   /** she comes: s after the first two have seen him */ comes: 2.2, /** she holds one of them so long, and then he is down (s); and she rests between two (s) */ hers: 7, rests: 2.5, /** so many are hers */ takes: 2,
-  /** the word: every so many s, and it stands so long before the spear comes (s); it takes so much of his health (a share) */ every: 13, word: 1.1, costs: 0.16,
+  /** the word: every so many s, and it stands so long before the spear comes (s); it takes so much of his health (a share) */ every: 9, word: 1.1, costs: 0.16,
   /** how near the rail a heavy blow booms (m) */ rail: 1.15, /** the spear rings so long (s) */ rings: 4.2, /** two who fall by themselves wake the floor */ falls: 2,
 } as const;
 /** low enough that a spear goes over him */
 const low = (s: { dodging: number }): boolean => s.dodging >= 0;
-const hired = (soft: Soft) => soft.wants(OWN.cleaver!);
+const hired = (soft: Soft, i: number) => soft.wants(OWN[LOUD.kinds[i]!]!);
 
 export const loud: Beat = ({ game }) => {
   game.put({ at: along(LOUD.he), facing: facing(LOUD.he, 'on') }); game.light.reset(); landing(game); const { fight, hero } = game, soft = new Soft(fight, hero, null), men: Foe[] = []; let t = 0, sent = 0, gone = false, ring = -1, freed = 0;
   const her = new Hers(game, along(262), facing(262, 'back')); her.pos.y = -60; let hers: { foe: Foe; t: number } | null = null, took = 0, rest: number = LOUD.comes, word = -1, next: number = LOUD.every, spear: { t: number; from: Vec; to: Vec } | null = null, wokeAt = 0;
-  const sends = (): Foe => { const deg = LOUD.men[sent]!, f = fight.spawn('cleaver_boy', LOUD.level, along(deg, RING.rail + 0.9 + (sent % 2) * 0.8), { facing: facing(deg, 'back'), committed: true, own: hired(soft) }); f.wake(); sent++; men.push(f); return f; };
+  const sends = (): Foe => { const deg = LOUD.men[sent]!, f = fight.spawn('cleaver_boy', LOUD.level, along(deg, RING.rail + 0.9 + (sent % 2) * 0.8), { facing: facing(deg, 'back'), committed: true, own: hired(soft, sent) }); f.wake(); sent++; men.push(f); return f; };
   const boom = (): void => { soft.booms++; soft.listen = SOFT.listens; game.sound('boss_slam', at(degOf(hero.pos), RING.rail, 1)); for (const f of fight.foes) if (f.open && f.alive && !soft.sway.has(f)) f.reel(SOFT.listens, false); };
   fight.on((e) => { if (gone || e.type !== 'swing' || !e.heavy || soft.listen > 0 || rOf(hero.pos) - RING.rail > LOUD.rail) return; boom(); });
   soft.onEvent((e) => { if (e.type === 'falls') { game.sound('land_heavy', e.foe.pos); wokeAt = t; } else if (e.type === 'caught') game.sound('rustle', e.foe.pos); });

@@ -69,8 +69,8 @@ const duel = (part: QuietPart): Beat => ({ game, fresh, tries }) => {
     const k = clamp(b.t / QUIET.rolls, 0, 1); thing.position.set(lerp(b.from.x, b.to.x, k), 0.035, lerp(b.from.z, b.to.z, k)); thing.rotation.set(0, facing(degOf(b.from), 'on'), Math.PI / 2); thing.rotateY(b.t * 9);
     if (hero.grounded && Math.hypot(hero.pos.x - thing.position.x, hero.pos.z - thing.position.z) < QUIET.near && game.hand.consume('interact')) { b.got = 'he'; game.sound('pickup', hero.pos); her.guard.opened(QUIET.thanks); her.gives(p, QUIET.thanks); } else if (k >= 1) { b.got = 'she'; game.sound('duel_touch', b.to); her.guard.opened(QUIET.else); her.gives(p, QUIET.else); }
   };
-  const playing: Playing & { readonly todo: Todo | null } = {
-    duel: true, get hands() { return bottle?.n === 0 || slips >= 0 && slips < QUIET.slips ? 'none' as const : 'all' as const; }, skip() { /* there is nothing to skip in it */ },
+  const playing: Playing & { readonly todo: Todo | null; one: OneOnOne; readonly booms: number; readonly bottle: { n: 0 | 1; got: 'he' | 'she' | null } | null } = {
+    one, get booms() { return booms; }, get bottle() { return bottle; }, duel: true, get hands() { return bottle?.n === 0 || slips >= 0 && slips < QUIET.slips ? 'none' as const : 'all' as const; }, skip() { /* there is nothing to skip in it */ },
     // (the oldest goal in the game, for as long as four fingers are out: it blinks, and stops)
     get todo() { return slips >= 0 && slips < QUIET.slips && Math.floor(slips * 4) % 2 === 0 ? { text: 'Make her use both hands' } : null; },
     get prompt() { return bottle?.n === 1 && !bottle.got ? { text: 'Catch it', press: 'interact' as const } : null; },
@@ -88,7 +88,7 @@ const duel = (part: QuietPart): Beat => ({ game, fresh, tries }) => {
     },
     stop() { hero.rooted = false; stood.set(game, { her: { ...one.foe.pos }, facing: one.foe.facing }); gone = true; one.end(); if (one.foe && !one.foe.gone) fight.remove(one.foe); scene.remove(floor); fight.moves = was; for (const b of [one1!, one2!]) if (part !== 'bottles') b.visible = false; rests(game); },
   };
-  return Object.assign(playing, { one, moves, get booms() { return booms; }, get bottle() { return bottle; } });
+  return playing;
 };
 export const softly = duel('softly'), bottles = duel('bottles'), edge = duel('edge');
 
@@ -96,8 +96,8 @@ export const softly = duel('softly'), bottles = duel('bottles'), edge = duel('ed
 export const tassel: Beat = ({ game, fresh, tries }) => {
   const from = fresh || tries ? null : stood.get(game) ?? null; if (!from) game.put({ at: along(QUIET.she - 2.6), facing: facing(QUIET.she - 2.6, 'on') }); const { hero } = game, she = from?.her ?? along(QUIET.she), her = new Hers(game, she, Math.atan2(hero.pos.x - she.x, hero.pos.z - she.z)); her.looks = () => hero.pos; her.bare = true;
   const sword = swordOf(game), mid = { x: (she.x + hero.pos.x) / 2, z: (she.z + hero.pos.z) / 2 }, d = Math.hypot(hero.pos.x - she.x, hero.pos.z - she.z) || 1, fx = (hero.pos.x - she.x) / d, fz = (hero.pos.z - she.z) / d; let t = 0, by: 'he' | 'she' | null = null, down = 0, left = false; sword.visible = true; hero.rooted = true; game.sound('duel_roll', she);
-  const playing: Playing = {
-    hands: 'walk', get prompt() { return by ? null : { text: 'Catch it', press: 'interact' as const }; }, skip() { by ??= 'she'; left = true; },
+  const playing: Playing & { readonly by: 'he' | 'she' | null } = {
+    get by() { return by; }, hands: 'walk', get prompt() { return by ? null : { text: 'Catch it', press: 'interact' as const }; }, skip() { by ??= 'she'; left = true; },
     lens(): Lens { const k = clamp(t / 2.4, 0, 1); return shot({ x: mid.x - fz * 1.9 * inwards(mid, fx, fz), y: 0.95 - 0.3 * k, z: mid.z + fx * 1.9 * inwards(mid, fx, fz) }, { x: mid.x, y: 0.75 - 0.35 * k, z: mid.z }, 48, game.camera.aspect); },
     body(): HeroState | null { if (!by) return null; const k = Math.min(1, down / 0.4); return { pos: { ...hero.pos, y: hero.pos.y - M.bodySkin }, facing: hero.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true, action: null, clip: null, blow: null, ...(by === 'he' ? { contact: { weight: k, right: { x: sword.position.x, y: sword.position.y + 0.1, z: sword.position.z, curl: 1 }, lean: 0.6 * k } } : {}) } as HeroState; },
     tick(dt) {
@@ -105,7 +105,7 @@ export const tassel: Beat = ({ game, fresh, tries }) => {
       else { down += dt; const u = clamp((down - 0.5) / 0.8, 0, 1); sword.position.y = lerp(0.42, 0.03, u * u * (3 - 2 * u)); sword.rotation.set(0, Math.atan2(fx, fz) + Math.PI / 2, 0); sword.rotateX(u * Math.PI / 2); } return left || down > QUIET.lies ? 'done' : 'on';
     }, stop() { hero.rooted = false; her.stop(); lays(game); },
   };
-  return Object.assign(playing, { get by() { return by; } });
+  return playing;
 };
 /** the side from which the well is seen behind them, and not the wall in front of the lens */
 const inwards = (m: { x: number; z: number }, fx: number, fz: number): number => (Math.hypot(m.x - fz, m.z + fx) > Math.hypot(m.x + fz, m.z - fx) ? -1 : 1);
