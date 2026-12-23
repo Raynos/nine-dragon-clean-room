@@ -266,7 +266,7 @@ the player standing in the street. "Live" in the state means playable today, sti
 | M4   | The Show                  | The theatre table  | O4, D4    | Live   |
 | M5   | Nine O'Clock              | The theatre table  | M4        | Live   |
 | M6   | One More Cut              | Red Door's steps   | M5        | Done   |
-| M7   | Six Hundred and Eleven    | The heap           | M6        | Live   |
+| M7   | Six Hundred and Eleven    | The heap           | M6        | Done   |
 | M8   | The Burying               | Temple Street      | M7, D9    | Waits  |
 | M9   | Goodnight                 | The burial stair   | M8, D10   | Built  |
 | M10  | The Gate                  | The foundry gate   | M9, D11   | Built  |
