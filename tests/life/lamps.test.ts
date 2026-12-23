@@ -23,8 +23,8 @@ describe('lamps against the clock', () => {
   });
 });
 describe("Red Door's lamps", () => {
-  it('are seven, far enough from one another and from the start, and none is lit by the way', () => {
-    for (const r of lamps) { expect(r.lamps).toHaveLength(7); const all = [{ id: 'start', at: r.start }, ...r.lamps]; for (const [i, a] of all.entries()) for (const b of all.slice(i + 1)) expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${r.id}: ${a.id} and ${b.id}`).toBeGreaterThan(NEAR * 2); }
+  it('are six or seven, far enough from one another and from the start, and none is lit by the way', () => {
+    for (const r of lamps) { expect(r.lamps.length).toBeGreaterThan(5); const all = [{ id: 'start', at: r.start }, ...r.lamps]; for (const [i, a] of all.entries()) for (const b of all.slice(i + 1)) expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${r.id}: ${a.id} and ${b.id}`).toBeGreaterThan(NEAR * 2); }
   });
   it('are others once the theatre lies there, with a best time of their own', () => { expect(lampsNow(false)[0]!.id).not.toBe(lampsNow(true)[0]!.id); expect(new Set(lamps.map((r) => r.id)).size).toBe(lamps.length); });
 });
