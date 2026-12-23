@@ -4,11 +4,12 @@
 import { ALONG, spot } from '../../look/street/where';
 import type { Hook } from '../../zone/hooks';
 import { card } from './card';
+import { CANOPY } from './frame';
 import { BEAMS, CHAIN } from './roofs';
 
 const DEG = 180 / Math.PI, OUT = Math.atan2(ALONG.out[0], ALONG.out[1]) * DEG, NORTH = Math.atan2(-ALONG.u[0], -ALONG.u[1]) * DEG, OVER = 1.35, until = card.after!.mission;
-/** heights over the paving: the canopy over the door, the flat roof of the small house before the stair tower */
-const CANOPY = 5.07, SMALL = 5.9, MIDDLE = (BEAMS.from + BEAMS.to) / 2;
+/** m over the paving: the flat roof of the small house before the stair tower */
+const SMALL = 5.9, MIDDLE = (BEAMS.from + BEAMS.to) / 2;
 const edge = (id: string, s: number, q: number, up: number, turn: number, into: number): Hook => ({ id, at: spot(s, q, up + OVER), turn, floor: ALONG.foot + up, in: into });
 const swing = (id: string, q: number, turn: number): Hook => ({ id, at: spot(MIDDLE, q, BEAMS.low - CHAIN), turn, floor: ALONG.foot, in: 3.2, hangs: CHAIN, until });
 export const hooks: readonly Hook[] = [

@@ -11,3 +11,4 @@ export const strip = (of: typeof spot, from: number, to: number, near: number, f
   const a = from + i * step, b = Math.min(to, a + step), c = [of(a, near), of(a, far), of(b, near), of(b, far)], x = c.map((p) => p[0]), z = c.map((p) => p[2]);
   return { min: { x: Math.min(...x), y: 191.2, z: Math.min(...z) }, max: { x: Math.max(...x), y: top, z: Math.max(...z) } };
 });
+/** m over the paving: the canopy over the theatre's door, as it is drawn and as one stands on it (doorway.ts; the plain city's own, put out of the way there, lay at 5.07) */ export const CANOPY = 4.6;

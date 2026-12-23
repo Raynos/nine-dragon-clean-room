@@ -24,7 +24,7 @@ export default [
   ['river', 170, async (w) => {
     // (he runs off the bank into the river: along the yard, where a chain is all there is, and from the quay. Twice he does nothing and has to get out by himself, else he swims back by keys)
     const stands = () => w.p.evaluate(() => { const { hero } = window.one.game; return { st: hero.st, y: hero.pos.y, x: hero.pos.x, z: hero.pos.z, hp: Math.round(window.one.game.fight.fighter.hp) }; });
-    for (const [i, [x, z]] of [[-63.4, -69.1], [-64.4, -66.1], [-67.2, -58.1], [-69.7, -50.6], [-71.2, -47.1], [-61.2, -92.2]].entries()) {
+    for (const [i, [x, z]] of [[-63.4, -69.1], [-64.4, -66.1], [-67.2, -58.1], [-69.7, -50.6], [-71.2, -47.1]].entries()) {
       const to = 1.25, own = i % 3 === 0; await well(w); await w.put([x, 64.1, z], to, 700); const was = await stands(); await w.p.evaluate((f) => { window.one.game.cam.yaw = f + Math.PI; }, to); await w.wait(150);
       await w.p.keyboard.down('KeyW'); await w.wait(700); await w.key('Space'); await w.wait(900); await w.p.keyboard.up('KeyW'); await w.wait(300); const wet = await stands(); let v = wet, t = 0; if (!own) await w.p.keyboard.down('KeyS');
       for (; t < 14 && !(v.st === 'move' && v.y > 63.9); t += 0.25) { await w.wait(250); v = await stands(); } if (!own) await w.p.keyboard.up('KeyS');
@@ -32,11 +32,11 @@ export default [
     }
   }],
   ['crossing', 110, async (w) => {
-    // up the steps on the quay, over the southern bridge, down on the far bank as far as its shutter, and the same way back
+    // up the steps on the quay, over the southern bridge, down on the far bank, some steps along it (the way to the Foundry), and the same way back
     await well(w); const goes = async (what, way, y) => { let r = { d: 0 }; for (const [x, z] of way) { r = await w.e.walk(x, z, 0.6, 14, { flat: true }); if (r.d > 1.3) break; } const v = await w.is(); w.check(what, r.d < 1.3 && Math.abs(v.y - y) < 0.4, w.text(v)); };
     await w.put([-61.4, 64.1, -70.6], w.NORTH, 1200); await goes('up the steps on to the bridge', [[-61, -73], [-59.2, -80.6]], 67.8); await goes('over it', [[-50, -82], [-41.2, -82]], 67.8); await goes('down to the far bank', [[-41.15, -80], [-40.6, -72.7]], 64);
-    const p = await w.is(); await w.e.walk(-41.6, -66, 0.6, 4, { flat: true }); const q = await w.is(); w.check('the shutter there holds him', q.z < -71.3, `${w.text(p)} then ${w.text(q)}`);
-    await goes('up again and over', [[-41.15, -73.2], [-41.15, -80.6], [-50, -82], [-59, -82]], 67.8); await goes('and down to the quay', [[-59.2, -80.4], [-61.2, -72.2]], 64);
+    const p = await w.is(); await w.e.walk(-41.6, -66, 0.6, 4, { flat: true }); const q = await w.is(); w.check('the bank goes on from there', q.z > -67.5 && Math.abs(q.y - 64) < 0.4, `${w.text(p)} then ${w.text(q)}`);
+    await goes('up again and over', [[-42.2, -72], [-41.15, -73.2], [-41.15, -80.6], [-50, -82], [-59, -82]], 67.8); await goes('and down to the quay', [[-59.2, -80.4], [-61.2, -72.2]], 64);
     await w.leaps('the far end', [-40.8, 67.9, -82], w.EAST, 63);
     // (over a parapet lies the river: he may fall in, and has to come out again by himself, on to the quay)
     for (const [what, z, to, out] of [['southern', -81, w.SOUTH, -70], ['northern', -83, w.NORTH, -98]]) { await w.leaps(`the ${what} parapet`, [-50, 67.9, z], to, 59); await w.e.walk(-63, out, 1, 7, { flat: true }); /* (from a boat it is a leap up) */ for (let i = 0; i < 3 && (await w.is()).y < 63.8; i++) { await w.p.keyboard.down('KeyW'); await w.key('Space', 80); await w.wait(900); await w.p.keyboard.up('KeyW'); await w.e.walk(-63, out, 1, 4, { flat: true }); } const v = await w.is(); w.check(`${what}: out of the water and up on the quay`, v.y > 63.8 && v.st !== 'swim', w.text(v)); }

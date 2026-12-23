@@ -23,7 +23,7 @@ export default [
   }],
   ['tea', 60, async (w) => {
     await w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp * 0.4; }); await put(w, -12, -.4, w.EAST, 800); await walk(w, -16.3, .4, 8); let v = await w.until((q) => q.use, 5); if (!w.check('at the cart he can eat', v.use === 'Eat', `${w.text(v)}; ${JSON.stringify(await his(w))}`)) return; const was = v;
-    await w.key('KeyE'); await w.wait(1500); w.say('   it says:', await w.words()); w.check('she sells tea', await w.press('Herbal tea')); await w.wait(400); await w.press('Buy'); v = await w.until((q) => q.coins < was.coins && q.hp > was.hp * 1.5, 14); w.check('he pays, drinks, and is whole again', v.coins < was.coins && v.hp > was.hp * 1.5, `${was.coins} to ${v.coins} coins, ${was.hp} to ${v.hp}`); await w.key('Escape'); await w.wait(600);
+    await w.key('KeyE'); await w.wait(1500); const says = await w.words(); w.check('she sells tea', /herbal tea/i.test(says) && /Egg tart/i.test(says), says.slice(-200)); await w.press('Buy'); v = await w.until((q) => q.coins < was.coins && q.hp > was.hp * 1.5, 14); w.check('he pays, drinks, and is whole again', v.coins < was.coins && v.hp > was.hp * 1.5, `${was.coins} to ${v.coins} coins, ${was.hp} to ${v.hp}`); await w.wait(600);
   }],
   ['back', 60, async (w) => { await put(w, -10.2, -1.2, w.EAST, 800); await walk(w, -14, -1.8, 6); await walk(w, -19, 0, 8); await walk(w, -24, -0.5, 8); const h = await his(w); w.check('and he comes back to the landing', h.t < -20.6 && h.y > 214.9, JSON.stringify(h)); }],
 ];

@@ -2,7 +2,9 @@
 import { expect, it } from 'vitest';
 import type { Game } from '../../pages/one/types';
 import { Physics } from '../../src/core/physics';
-import { inCity, RED_DOOR, RedDoor } from '../../src/districts/red-door/doorway';
+import { inCity, RED_DOOR, RedDoor, STOOP } from '../../src/districts/red-door/doorway';
+import { hooks } from '../../src/districts/red-door/hooks';
+import { lampsNow } from '../../src/districts/red-door/lamps';
 import { onTerrace } from '../../src/one/m3/where';
 import { RED } from '../one/kang-stair';
 
@@ -24,4 +26,10 @@ it('shuts and opens, and its stoop is as it is drawn', () => {
   { const p = RED_DOOR.to(0, 2, -5), h = phys.cast(p.x, p.y, p.z, 0, -1, 0, 4)!; expect(2 - h.t, 'the floor of the hall').toBeCloseTo(0, 1); }
   door.shows('door', 'gone'); door.shows('new door', '1'); steps(lives); expect(far(0), 'the new one').toBeCloseTo(2.965, 1);
   door.shows('door', 'rests'); steps(lives); expect(far(0)).toBeCloseTo(2.965, 1); lives.stop(); phys.world.step(); expect(far(-.7), 'the city as it was').toBeLessThan(1.7); expect(city.numColliders()).toBe(4);
+});
+// (the plain city's canopy lay 47 cm higher: when that went, the iron over the door held no more and the lamp hung in the air, and nobody could end the round. 23 December 2026)
+it('bears the iron over the door and the lamp up there on its canopy', () => {
+  const lid = inCity(STOOP.at(-1)!), top = lid.y + lid.hy, on = ({ x, z }: { x: number; z: number }): boolean => { const a = RED_DOOR.out, dx = x - lid.x, dz = z - lid.z; return Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) < lid.hx - .3 && Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) < lid.hz - .3; };
+  const iron = hooks.find((h) => h.id === 'canopy')!, t = iron.turn * Math.PI / 180, lamp = lampsNow(false)[0]!.lamps.find((l) => l.id === 'canopy')!; expect(Math.abs(iron.floor - top)).toBeLessThan(.08); expect(Math.abs(lamp.at.y - top)).toBeLessThan(.08);
+  expect(on({ x: iron.at[0] + Math.sin(t) * iron.in!, z: iron.at[2] + Math.cos(t) * iron.in! })).toBe(true); expect(on(lamp.at)).toBe(true);
 });
