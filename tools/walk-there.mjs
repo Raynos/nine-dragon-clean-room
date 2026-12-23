@@ -19,8 +19,8 @@ const no = (why) => { console.error(why); process.exit(2); };
 let sha = ''; try { sha = gh('api', `repos/{owner}/{repo}/commits/${commit}`, '--jq', '.sha'); } catch { no(`GitHub does not know the commit ${commit}: is it pushed?`); }
 try { gh('api', `repos/{owner}/{repo}/contents/tools/walks/${walk}.mjs`, '--jq', '.sha'); } catch { no(`There is no tools/walks/${walk}.mjs on main at GitHub: push it first.`); }
 const others = async () => JSON.parse(await asks('api', 'repos/{owner}/{repo}/actions/workflows/walk.yml/runs?per_page=30', '--jq', '[.workflow_runs[] | select(.status != "completed")] | length'));
-/** the side stories that have to be done first: until 9 in the morning (New York) on 23 December 2026 they get five places, and all others three */
-const FIRST = ['one-bed-two-men', 'the-odds', 'the-odds-away', 'the-long-hour', 'half-a-house', 'four-families'], most = () => (Date.now() > Date.parse('2026-12-23T14:00:00Z') ? MOST : FIRST.includes(walk) ? 5 : 3);
+/** the side stories that have to be done first: until 13:00 (New York) on 23 December 2026 they get five places, and all others three */
+const FIRST = ['one-bed-two-men', 'the-odds', 'the-odds-away', 'the-long-hour', 'half-a-house', 'four-families'], most = () => (Date.now() > Date.parse('2026-12-23T18:00:00Z') ? MOST : FIRST.includes(walk) ? 5 : 3);
 for (let said = false; await others() >= most(); said = true) { if (!said) console.log(`${most()} walks are out already: this one waits for its turn.`); await rest(30 + 15 * Math.random()); }
 
 const url = gh('workflow', 'run', 'walk.yml', '-f', `walk=${walk}`, '-f', `commit=${sha}`, '-f', `parts=${parts}`, '-f', `real=${flags.includes('--real') ? 1 : ''}`, '-f', `webgpu=${flags.includes('--webgpu') ? 1 : ''}`), id = url.split('/').at(-1); if (!/^\d+$/.test(id)) no('gh does not say which run it has started: gh 2.87 or newer does');
