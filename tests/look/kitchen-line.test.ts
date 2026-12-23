@@ -8,6 +8,7 @@ import { faults } from '../../src/look/street/plan';
 import { Physics } from '../../src/core/physics';
 import { zone } from '../../src/districts/kitchen-line/zone';
 import { eliteOf } from '../../src/zone/grounds';
+import { GridNav } from '../../src/foes/nav';
 import { Passing } from '../../src/districts/kitchen-line/train';
 
 describe('Kitchen Line', () => {
@@ -28,6 +29,8 @@ describe('Kitchen Line', () => {
       expect(m.own, c.name).toBeTruthy(); const x = m.at.x + by.x, z = m.at.z + by.z, { min, max } = c.box, hit = ph.cast(x, 252, z, 0, -1, 0, 4); expect(hit, `${c.name} ${x}, ${z}`).not.toBeNull(); expect(ph.cast(x, 250.6, z, 1, 0, 0, 0.3), `${c.name} ${x}, ${z} stands in something`).toBeNull();
       expect(x > min.x && x < max.x && z > min.z && z < max.z, `${c.name} ${x}, ${z}`).toBe(true); for (const o of band) if (o !== m) expect(Math.hypot(o.at.x - m.at.x, o.at.z - m.at.z)).toBeGreaterThan(1.1);
     } }
+    // (east of the cliff the city has no ways: whoever stands out there needs a camp with its own, or he is gone at once)
+    for (const c of zone.camps) if (c.mark.x > -165 && Math.abs(c.mark.z) < 6) { const nav = new GridNav(ph, c.roof!); for (const m of c.bands.flat()) expect(nav.nearest(m.at, 0.9), c.name).not.toBeNull(); }
     for (const j of zone.jobs) expect(zone.camps.some((c) => j.counts({ den: c.id, rank: c.hard ? 'elite' : 'common' } as never)), j.name).toBe(true);
   });
   it('sends the train out at once when it is wanted, and leaves one alone that is on its way', () => {
