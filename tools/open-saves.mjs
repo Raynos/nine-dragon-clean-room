@@ -106,7 +106,7 @@ async function open({ send, listeners }, address, { name: save, row, kept, journ
   const wrong = [], started = Date.now(), listen = ({ method, params, sessionId: from }) => {
     if (from !== sessionId) return;
     if (method === 'Runtime.exceptionThrown') wrong.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
-    if (method === 'Runtime.consoleAPICalled') { const words = params.args.map((arg) => arg.value ?? arg.description).join(' '); /* (what the chip refuses is asked for once more: only what is missing in the end is wrong, and that is counted) */ if (SHADERS && /pipeline creation failed/.test(words)) return; if (params.type === 'error' || /^the city goes on without/.test(words)) wrong.push(words); }
+    if (method === 'Runtime.consoleAPICalled') { const words = params.args.map((arg) => arg.value ?? arg.description).join(' '); /* (what the chip refuses is asked for once more: only what is missing in the end is wrong, and that is counted) */ if (SHADERS && /pipeline creation failed/.test(words)) { console.log(`    ${save}, refused: ${words.split('\n')[0].slice(0, 400)}`); return; } if (params.type === 'error' || /^the city goes on without/.test(words)) wrong.push(words); }
   };
   listeners.add(listen); let now = {}, step = '', pressed = false, zone = '', opened = 0;
   try {
