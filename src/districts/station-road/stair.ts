@@ -12,8 +12,9 @@ function beam(s: Shape, a: V3, b: V3, high: number, wide: number, paint: Paint):
   const dx = b[0] - a[0], dz = b[2] - a[2], flat = Math.hypot(dx, dz) || 1, x = -dz / flat * wide / 2, z = dx / flat * wide / 2, h = high / 2 * Math.hypot(flat, b[1] - a[1]) / flat, p = (e: V3, u: number, v: number): V3 => [e[0] + x * u, e[1] + h * v, e[2] + z * u];
   s.quad(p(a, 1, 1), p(b, 1, 1), p(b, -1, 1), p(a, -1, 1), paint); s.quad(p(a, -1, -1), p(b, -1, -1), p(b, 1, -1), p(a, 1, -1), paint); s.quad(p(a, 1, -1), p(b, 1, -1), p(b, 1, 1), p(a, 1, 1), paint); s.quad(p(b, -1, -1), p(a, -1, -1), p(a, -1, 1), p(b, -1, 1), paint);
 }
-export function stair(s: Shape): void {
-  const { boxes, beams, rods } = told as unknown as { boxes: number[][]; beams: number[][]; rods: number[][] };
+export interface Flights { boxes: number[][]; beams: number[][]; rods: number[][] }
+/** `what`: the pieces of another stair, baked as these are (../station-road-north) */
+export function stair(s: Shape, { boxes, beams, rods }: Flights = told as unknown as Flights): void {
   for (const [x, y, z, l, h, w, yaw, kind] of boxes as [number, number, number, number, number, number, number, number][]) s.at([x, y, z], yaw, () => s.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], kind === 3 ? FRAME : kind === 2 ? STEP : kind === 1 ? LANDING : WALL, { ...(kind === 1 ? { bevel: .02 } : {}), ...(h > 6 ? { skip: 'yY' } : {}) }));
   for (const [ax, ay, az, bx, by, bz, high, wide] of beams as [number, number, number, number, number, number, number, number][]) {
     const a: V3 = [ax, ay, az], b: V3 = [bx, by, bz]; if (wide > .5) { beam(s, a, b, high, wide, UNDER); continue; }

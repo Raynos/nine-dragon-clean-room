@@ -10,7 +10,7 @@ import type { Shape } from '../../src/look/parts/shape';
 import { looksOf } from '../../src/zone/city/district';
 
 /** These have none yet (23 December 2026). The list only gets shorter: whoever has split his look takes his district out of it, and no new one comes in */
-const WITHOUT = ['coffin-row', 'drowned-market', 'first-station', 'hanging-village', 'new-tower', 'night-market', 'riverside', 'station-road', 'station-road-bridge', 'station-road-south', 'temple-street', 'tower-walk'];
+const WITHOUT = ['coffin-row', 'drowned-market', 'first-station', 'hanging-village', 'new-tower', 'night-market', 'riverside', 'temple-street'];
 const AT = new URL('../../src/districts/', import.meta.url), has = (id: string, file: string): boolean => existsSync(new URL(`${id}/${file}`, AT));
 
 it('every district has its shapes in a file for the worker', () => {

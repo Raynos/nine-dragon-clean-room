@@ -20,23 +20,27 @@ const HALLS: Box = { min: { x: 186.6, y: 251.1, z: 4.1 }, max: { x: 197.3, y: 28
 const TRAIN: Box = { min: { x: 138, y: 278.1, z: -2.3 }, max: { x: 184.6, y: 281.7, z: .9 } };
 /** the open stair up the cliff, drawn by stair.ts, and the surfaces of its steps and its iron */
 const CLIMBS: readonly Box[] = [{ min: { x: 176, y: 249.3, z: -29 }, max: { x: 198, y: 292, z: -8.5 } }, { min: { x: 195.3, y: 247.3, z: 8.6 }, max: { x: 206, y: 283, z: 21.1 } }, { min: { x: 191.5, y: 247.6, z: 38.6 }, max: { x: 199.6, y: 259.6, z: 46.6 } }], STEPS = 0, IRON = 3;
+/** What one bake dresses. The street north of the road has its own (../station-road-north): the open stair up to Tower Road, with the homes on it */
+export interface Spec { station?: readonly [number, number, number]; climb: readonly (readonly [number, number, number])[]; stairs: readonly (readonly [number, number, number])[]; /** drawn by hand, not as a house; and whatever else is hidden */ halls?: Box; hidden: readonly Box[]; /** the open stairs' boxes */ climbs: readonly Box[]; /** only the houses of these groups, or all but these */ only?: readonly (readonly [number, number, number])[]; not?: readonly (readonly [number, number, number])[]; eyes: readonly P3[]; reach: number; fronts: readonly { left: readonly [number, number]; right: readonly [number, number] }[]; seed: string; dice: number }
 /** surfaces of what hangs on a house: a room, a sign, a lit tube, cloth */
 const ROOM = 1, TRINKETS = new Set([4, 13, 14]);
 /** how far things hang out from a wall (m) */ const OUT = 1.9;
-const EYES: readonly P3[] = PLAN.way.flatMap(({ at: [x, y, z] }): P3[] => [[x, y + 1.7, z]]);
-const away = (x: number, y: number, z: number): number => Math.min(...EYES.map((e) => Math.hypot(e[0] - x, Math.max(0, y - e[1]), e[2] - z)));
+export const NORTH = [119.355, 259.75, -100.108] as const;
+const ROAD: Spec = { station: AT.station, climb: [AT.climb, AT.porters, AT.iron], stairs: AT.stairs, halls: HALLS, hidden: [...PORTAL, TRAIN], climbs: CLIMBS, not: [NORTH], eyes: PLAN.way.map(({ at: [x, y, z] }): P3 => [x, y + 1.7, z]), reach: REACH, fronts: HOUSES, seed: 'station road', dice: 2401 };
+const awayFrom = (EYES: readonly P3[]) => (x: number, y: number, z: number): number => Math.min(...EYES.map((e) => Math.hypot(e[0] - x, Math.max(0, y - e[1]), e[2] - z)));
 /** metres from a point to the nearest front that the street kit draws */
-const toFront = (x: number, z: number): number => Math.min(...HOUSES.map(({ left: [a, b], right: [c, d] }) => { const dx = c - a, dz = d - b, t = Math.min(1, Math.max(0, ((x - a) * dx + (z - b) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - a - dx * t, z - b - dz * t); }));
+const toFrontOf = (fronts: Spec['fronts']) => (x: number, z: number): number => Math.min(...fronts.map(({ left: [a, b], right: [c, d] }) => { const dx = c - a, dz = d - b, t = Math.min(1, Math.max(0, ((x - a) * dx + (z - b) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - a - dx * t, z - b - dz * t); }));
 const corners = (b: Piece): [number, number][] => [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1], [0, 1], [1, 0], [-1, 0]].map(([u, v]) => { const c = Math.cos(b.yaw ?? 0), s = Math.sin(b.yaw ?? 0); return [b.x + u! * b.hx * c - v! * b.hz * s, b.z + u! * b.hx * s + v! * b.hz * c]; });
 const e2 = (v: number): number => Math.round(v * 100) / 100;
 /** the upright box round a turned one, `more` metres larger along the ground (and never less than its own half sizes: the city compares those as they are) */
 const round = (b: Piece, more: number): Box => { const c = Math.abs(Math.cos(b.yaw ?? 0)), s = Math.abs(Math.sin(b.yaw ?? 0)), ex = Math.max(b.hx, c * b.hx + s * b.hz) + more, ez = Math.max(b.hz, s * b.hx + c * b.hz) + more; return { min: { x: e2(b.x - ex), y: e2(b.y - b.hy - .05), z: e2(b.z - ez) }, max: { x: e2(b.x + ex), y: e2(b.y + b.hy + .05), z: e2(b.z + ez) } }; };
 const within = (a: Box, b: Box): boolean => (['x', 'y', 'z'] as const).every((k) => a.min[k] >= b.min[k] && a.max[k] <= b.max[k]);
 
-export function bake({ pieces, rows, bars, palette }: CityFile) {
+export function bake({ pieces, rows, bars, palette }: CityFile, S: Spec = ROAD) {
+  const { eyes: EYES, climbs: CLIMBS, reach: REACH } = S, away = awayFrom(EYES), toFront = toFrontOf(S.fronts), inHall = (b: Box): boolean => !!S.halls && within(b, S.halls);
   const groupAt = ([x, y, z]: readonly [number, number, number]): string => { const p = pieces.find((q) => Math.hypot(q.c[0] - x, q.c[1] - y, q.c[2] - z) < .15); if (!p) throw new Error(`the city has nothing at ${x}, ${y}, ${z} any more`); return p.g; };
-  const STATION = groupAt(AT.station), CLIMB = new Set([groupAt(AT.climb), groupAt(AT.porters), groupAt(AT.iron)]), STAIRS = new Set(AT.stairs.map(groupAt));
-  const own: Piece[] = [], low: Piece[] = [], hues = new Map<string, P3>(), r = dice(2401); let covers: Box[] = [HALLS, ...PORTAL, ...CLIMBS, TRAIN]; const stair: { boxes: number[][]; beams: number[][]; rods: number[][] } = { boxes: [], beams: [], rods: [] }, climbs = (b: Piece): boolean => CLIMBS.some((q) => within(round(b, 0), q));
+  const STATION = S.station && groupAt(S.station), CLIMB = new Set(S.climb.map(groupAt)), STAIRS = new Set(S.stairs.map(groupAt)), ONLY = S.only && new Set(S.only.map(groupAt)), NOT = new Set((S.not ?? []).map(groupAt)), mine = (g: string): boolean => !NOT.has(g) && (!ONLY || ONLY.has(g));
+  const own: Piece[] = [], low: Piece[] = [], hues = new Map<string, P3>(), r = dice(S.dice); let covers: Box[] = [...(S.halls ? [S.halls] : []), ...S.hidden, ...CLIMBS]; const stair: { boxes: number[][]; beams: number[][]; rods: number[][] } = { boxes: [], beams: [], rods: [] }, climbs = (b: Piece): boolean => CLIMBS.some((q) => within(round(b, 0), q));
   const box = ([x, y, z]: readonly number[], [l, h, w]: readonly number[], yaw: number): Piece => ({ x: x!, y: y!, z: z!, hx: l! / 2, hy: h! / 2, hz: w! / 2, yaw: -yaw * Math.PI / 180, kind: HOMES });
   const reached = (b: Piece): boolean => b.y + b.hy > Y && away(b.x, b.y - b.hy, b.z) - Math.hypot(b.hx, b.hz) < REACH;
   /** behind the street kit's fronts a house begins over their eaves, and what lies below stands back from them */
@@ -46,7 +50,7 @@ export function bake({ pieces, rows, bars, palette }: CityFile) {
   };
   const walls: Piece[] = [];
   for (const p of pieces) {
-    if (p.kind !== 'shell') continue; const b = box(p.c, p.size, p.yaw); if (within(round(b, 0), HALLS)) continue; if (p.g === STATION) { b.hue = GLAZED; own.push(b); walls.push(b); covers.push(round(b, .05)); continue; } if (!reached(b)) continue;
+    if (p.kind !== 'shell' || !mine(p.g)) continue; const b = box(p.c, p.size, p.yaw); if (inHall(round(b, 0))) continue; if (p.g === STATION) { b.hue = GLAZED; own.push(b); walls.push(b); covers.push(round(b, .05)); continue; } if (!reached(b)) continue;
     // (a house and what is hung on it wear one colour, most of the time)
     if (!hues.has(p.g) || r() < .25) hues.set(p.g, FRONTS[Math.floor(r() * FRONTS.length)]!); b.hue = hues.get(p.g)!; walls.push(b); take(b); covers.push(round(b, STAIRS.has(p.g) ? .05 : OUT));
   }
@@ -58,14 +62,14 @@ export function bake({ pieces, rows, bars, palette }: CityFile) {
   const near = (b: Piece): Piece | undefined => walls.find((w) => { const c = Math.cos(w.yaw!), s = Math.sin(w.yaw!), dx = b.x - w.x, dz = b.z - w.z; return Math.abs(b.y - w.y) < w.hy + 1 && Math.abs(dx * c + dz * s) < w.hx + OUT && Math.abs(dz * c - dx * s) < w.hz + OUT; });
   const rest: { b: Piece; tint: number }[] = [];
   for (const q of rows) {
-    const b = box(q, q.slice(3), q[6]!); if (!reached(b) || within(round(b, 0), HALLS) || ((q[8] === STEPS || q[8] === IRON) && climbs(b))) continue; const w = near(b); if (!w) continue;
+    const b = box(q, q.slice(3), q[6]!); if (!reached(b) || inHall(round(b, 0)) || ((q[8] === STEPS || q[8] === IRON) && climbs(b))) continue; const w = near(b); if (!w) continue;
     if (q[8] === ROOM) { b.hue = r() < .5 ? w.hue! : FRONTS[Math.floor(r() * FRONTS.length)]!; take(b); covers.push(round(b, .05)); } else if (TRINKETS.has(q[8]!)) covers.push(round(b, .05)); else rest.push({ b, tint: q[7]! });
   }
   covers = covers.filter((a, i) => !covers.some((b, k) => k !== i && within(a, b) && (k < i || !within(b, a))));
   // whatever else a cover takes in is drawn here, in its own colour, unless it is thin: it is still solid
-  for (const p of pieces) if (p.kind !== 'shell' && p.shape === 'box' && p.g !== STATION && !CLIMB.has(p.g)) { const b = box(p.c, p.size, p.yaw); if (reached(b) && !PORTAL.some((q) => within(round(b, 0), q))) rest.push({ b, tint: p.look?.tint ?? 0 }); }
+  for (const p of pieces) if (p.kind !== 'shell' && p.shape === 'box' && p.g !== STATION && !CLIMB.has(p.g) && !NOT.has(p.g)) { const b = box(p.c, p.size, p.yaw); if (reached(b) && !S.hidden.some((q) => within(round(b, 0), q))) rest.push({ b, tint: p.look?.tint ?? 0 }); }
   // (but not the tin roof of a room that hung before one of the street kit's fronts)
   for (const { b, tint } of rest) if (!(toFront(b.x, b.z) < 3 && b.y < EAVES + 2 && Math.max(b.hx, b.hz) < 3) && Math.min(b.hx, b.hy, b.hz) > .06 && covers.some((c) => within({ min: { x: b.x - b.hx, y: b.y - b.hy, z: b.z - b.hz }, max: { x: b.x + b.hx, y: b.y + b.hy, z: b.z + b.hz } }, c))) { const n = palette[tint] ?? 0x777777; low.push({ ...b, kind: PLAIN, hue: [16, 8, 0].map((k) => (((n >> k) & 255) / 255) ** 2.2 * 1.2) as unknown as P3 }); }
-  const houses = [...own, ...low], more = clothe(own, EYES, { near: 45, reach: 60, clear: 5, under: 3, over: 6, down: 12, up: 70, seed: 'station road', among: houses }), all = [...houses, ...more], off = new Set(loose(all)), left = shaded(all.filter((b) => !off.has(b)), houses, { sun: [-.6, .5, .3], dull: .2, least: .4 });
+  const houses = [...own, ...low], more = clothe(own, EYES, { near: 45, reach: 60, clear: 5, under: 3, over: 6, down: 12, up: 70, seed: S.seed, among: houses }), all = [...houses, ...more], off = new Set(loose(all)), left = shaded(all.filter((b) => !off.has(b)), houses, { sun: [-.6, .5, .3], dull: .2, least: .4 });
   return { ...joined({ awake: pack(left.filter(awake), EYES, [], 3500), asleep: pack(left.filter((b) => !awake(b)), EYES, [], 3500) }), covers, stair, blocks: left.length, houses: own.length };
 }

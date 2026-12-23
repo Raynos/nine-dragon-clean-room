@@ -6,14 +6,14 @@ import { painted, turned } from '../../look/things/make';
 import { turned as boxTurn } from './plan';
 
 const G = 250.1, HIGH = 3.5, THICK = .32, /** m */ TOP = 8;
-interface Wall { from: readonly [number, number]; to: readonly [number, number]; /** m from its start: the middle of a pair of iron gates in it */ gates?: number }
+export interface Wall { from: readonly [number, number]; to: readonly [number, number]; /** m from its start: the middle of a pair of iron gates in it */ gates?: number }
 export const WALLS: readonly Wall[] = [{ from: [143.95, -51], to: [174.7, -36.15], gates: 15.5 }, { from: [204.5, 55.35], to: [205.35, 52.2] }];
 const BRICK: Paint = { scan: 'paving-blocks', tint: [.72, .56, .48], wet: .8, grime: 1 }, CAP: Paint = { scan: 'concrete-cast', tint: [.66, .64, .6], wet: .9, grime: 1 }, FOOT: Paint = { scan: 'concrete-stained', tint: [.55, .53, .5], wet: .9, grime: 1 }, LEAF: Paint = { scan: 'metal-green', tint: [.7, .85, .75], wet: .6, grime: 1 }, RUST: Paint = { scan: 'metal-flaking', tint: [.95, .5, .32], wet: .7, grime: 1 }, IRON = painted([.03, .07, .055], { wet: .6 });
 const GATE = 2.3;
 const run = ({ from: [a, b], to: [c, d] }: Wall): { long: number; turn: number; at: V3 } => ({ long: Math.hypot(c - a, d - b), turn: Math.atan2(-(d - b), c - a) * 180 / Math.PI, at: [a, G, b] });
 
-export function walls(s: Shape): void {
-  for (const w of WALLS) {
+export function walls(s: Shape, all: readonly Wall[] = WALLS): void {
+  for (const w of all) {
     const { long, turn, at } = run(w), h = THICK / 2, mid = w.gates, parts = mid === undefined ? [[0, long]] : [[0, mid - GATE], [mid + GATE, long]];
     s.at(at, turn, () => {
       for (const [x0, x1] of parts as [number, number][]) {
@@ -35,4 +35,4 @@ export function walls(s: Shape): void {
   }
 }
 /** they are walls also where the gates are: these stay shut. Unseen they go on above, as the shutters beside them do: nobody climbs over from a lorry */
-export const wallSolids = (): Solid[] => WALLS.map((w) => { const { long, turn, at: [x, y, z] } = run(w), t = turn * Math.PI / 180; return { x: x + Math.cos(t) * long / 2, y: y + TOP / 2 - .2, z: z - Math.sin(t) * long / 2, hx: long / 2, hy: TOP / 2, hz: THICK / 2 + .1, rot: boxTurn(turn), tone: 'wall' }; });
+export const wallSolids = (all: readonly Wall[] = WALLS): Solid[] => all.map((w) => { const { long, turn, at: [x, y, z] } = run(w), t = turn * Math.PI / 180; return { x: x + Math.cos(t) * long / 2, y: y + TOP / 2 - .2, z: z - Math.sin(t) * long / 2, hx: long / 2, hy: TOP / 2, hz: THICK / 2 + .1, rot: boxTurn(turn), tone: 'wall' }; });

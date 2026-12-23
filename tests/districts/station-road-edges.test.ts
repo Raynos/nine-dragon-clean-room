@@ -1,20 +1,22 @@
-// Nobody leaves Station Road, its street south, the bridge or the walk round the tower's foot over a railing by a jump: tried with the real
+// Nobody leaves Station Road, its street south, the bridge, the street north, the stair up to Tower Road or the walk round the tower's foot over a railing by a jump: tried with the real
 // body at the railings, running, with one leap and with two. The gaps in the road's railing are meant, and stay open.
 import { beforeAll, expect, it } from 'vitest';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { GAPS, solids as road } from '../../src/districts/station-road/edge';
 import { EDGES as BRIDGE } from '../../src/districts/station-road-bridge/plan';
+import { solids as stair } from '../../src/districts/station-road-north/climb';
+import { EDGES as NORTH } from '../../src/districts/station-road-north/plan';
 import { east, west } from '../../src/districts/station-road-south/shapes';
 import { solids as walk } from '../../src/districts/tower-walk/plan';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
 
-const DEEP = 3.2, parts: Record<string, Solid[]> = { road: road(), south: [...west.solids(), ...east.solids()], bridge: Object.values(BRIDGE).flatMap((e) => e.solids()), 'the walk': walk() };
+const DEEP = 3.2, parts: Record<string, Solid[]> = { road: road(), south: [...west.solids(), ...east.solids()], bridge: Object.values(BRIDGE).flatMap((e) => e.solids()), north: NORTH.solids(), 'the stair': stair(), 'the walk': walk() };
 const yawOf = (g: Solid): number => 2 * Math.atan2(g.rot!.y, g.rot!.w);
 /** every third place where he runs at a railing: its middle, and which way the drop lies */
-const RAILS = Object.entries(parts).flatMap(([part, all]) => all.filter((g) => g.edge && g.hx > .7).filter((_, i) => i % 3 === 0).map((g) => { const yaw = yawOf(g); return { ...g, part, out: [Math.sin(yaw) * g.edge!, Math.cos(yaw) * g.edge!] as const, foot: g.y - g.hy - 1.1 }; }));
+const RAILS = Object.entries(parts).flatMap(([part, all]) => all.filter((g) => g.edge && g.hx > .55).filter((_, i) => i % 3 === 0).map((g) => { const yaw = yawOf(g); return { ...g, part, out: [Math.sin(yaw) * g.edge!, Math.cos(yaw) * g.edge!] as const, foot: g.y - g.hy - 1.1 }; }));
 /** each railing alone, 40 m from the next, with paving on its near side that ends there, and with or without what stands over it */
 const spot = (i: number): readonly [number, number] => [(i % 12) * 40, Math.floor(i / 12) * 40], FOOT = 100;
 const street = (own: boolean): Solid[] => RAILS.flatMap(({ hx, hy, rot, out, edge }, i): Solid[] => { const [x, z] = spot(i); return [

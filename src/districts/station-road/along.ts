@@ -22,15 +22,26 @@ export function pave(wet: Shape, { on, LONG }: Measure, from: number, to: number
   const N = Math.ceil(LONG / 3); for (let i = 0; i < N; i++) { const [p, q] = [LONG * i / N, LONG * (i + 1) / N], a = on(p, from).at, b = on(q, from).at, c = on(q, to).at, d = on(p, to).at; wet.quad(a, d, c, b, STONE, { normal: [0, 1, 0], uv: [[p, -from], [p, -to], [q, -to], [q, -from]] }); }
 }
 
-const YARD: Paint = { scan: 'concrete-stained', tint: [.62, .6, .57], wet: .9, grime: 1 }, RIM: Paint = { scan: 'paving-granite', tint: [.85, .85, .85], wet: .8, grime: .9 };
+export const YARD: Paint = { scan: 'concrete-stained', tint: [.62, .6, .57], wet: .9, grime: 1 }, RIM: Paint = { scan: 'paving-granite', tint: [.85, .85, .85], wet: .8, grime: .9 };
+/** a granite kerb's outline */ export const CURB = [[-.11, -.2], [.11, -.2], [.11, .11], [-.09, .11], [-.11, .09]] as const;
 /** the ground beside the street, a hand (HAND, m) higher than the paving: from its granite kerb (metres across) to where it ends. With a floor of its own, for the city's lies lower */
-const HAND = .1;
+export const HAND = .1;
 export function terrace(wet: Shape, s: Shape, { on, LONG }: Measure, from: number, to: number): Solid[] {
   const N = Math.ceil(LONG / 4), out: Solid[] = [], wide = Math.max(1, Math.round((to - from) / 7)); for (let i = 0; i < N; i++) {
     const a = LONG * i / N, b = LONG * (i + 1) / N; for (let k = 0; k < wide; k++) { const m = from + .02 + (to - from) * k / wide, n = from + .02 + (to - from) * (k + 1) / wide, [p, q, r, t] = [on(a, m, HAND).at, on(b, m, HAND).at, on(b, n, HAND).at, on(a, n, HAND).at]; wet.quad(p, t, r, q, YARD, { normal: [0, 1, 0], uv: [[p[0], p[2]], [t[0], t[2]], [r[0], r[2]], [q[0], q[2]]] }); }
     const { at: [x, y, z], turn } = on((a + b) / 2, (from + to) / 2), t = turn * RAD / 2, far = on(b, to).at, there = on(a, to).at; out.push({ tone: 'floor', x, y: y + HAND - .2, z, hx: Math.max((b - a) / 2, Math.hypot(far[0] - there[0], far[2] - there[2]) / 2) + .4, hy: .2, hz: (to - from) / 2, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) } });
   }
-  s.sweep([[-.11, -.2], [.11, -.2], [.11, .11], [-.09, .11], [-.11, .09]], Array.from({ length: N + 1 }, (_, i) => on(LONG * i / N, from).at), RIM); return out;
+  s.sweep(CURB, Array.from({ length: N + 1 }, (_, i) => on(LONG * i / N, from).at), RIM); return out;
+}
+
+/** The same raised ground where it is no strip along the street: between two lines that run from the south to the north (their x at a z), from z0 up to z1 (north of it) */
+export function field(wet: Shape, west: (z: number) => number, east: (z: number) => number, z0: number, z1: number, up: number): Solid[] {
+  const out: Solid[] = [], N = Math.ceil((z0 - z1) / 3), fine = 3; for (let i = 0; i < N; i++) {
+    const a = z0 + (z1 - z0) * i / N, b = z0 + (z1 - z0) * (i + 1) / N, wide = Math.max(1, Math.round((east((a + b) / 2) - west((a + b) / 2)) / 5));
+    for (let k = 0; k < wide; k++) { const x = (z: number, n: number): number => west(z) + (east(z) - west(z)) * n / wide, p: V3 = [x(a, k), up, a], q: V3 = [x(a, k + 1), up, a], r: V3 = [x(b, k + 1), up, b], t: V3 = [x(b, k), up, b]; wet.quad(p, q, r, t, YARD, { normal: [0, 1, 0], uv: [p, q, r, t].map((c) => [c[0], c[2]] as const) }); }
+    for (let k = 0; k < fine; k++) { const z = a + (b - a) * (k + .5) / fine, half = Math.abs(b - a) / fine / 2, x0 = west(z), x1 = east(z); if (x1 - x0 > .1) out.push({ tone: 'floor', x: (x0 + x1) / 2, y: up - .2, z, hx: (x1 - x0) / 2, hy: .2, hz: half + .01 }); }
+  }
+  return out;
 }
 
 const IRON = painted([.03, .07, .055], { wet: .6 }), SHADE = plain([.03, .1, .07], { wet: .9, grime: .8 }), INNER = plain([.95, .74, .48], { glow: .02 }), BULB = plain([1, .74, .42], { glow: .7 });
