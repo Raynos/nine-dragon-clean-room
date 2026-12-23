@@ -8,7 +8,8 @@ import { openNightMarket } from '../../look/catalogue/night-market';
 import { openWell } from '../../look/catalogue/well';
 import { openWestMarket } from '../../look/catalogue/west-market';
 import { Green } from '../../look/green/green';
-import type { V3 } from '../../look/parts/shape';
+import { lines } from '../../look/light/lines';
+import type { Lamp, V3 } from '../../look/parts/shape';
 import type { Asked, Looks } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
 import { card } from './card';
@@ -17,10 +18,15 @@ import { hoist } from './hoist';
 import { PEEL, SIGN, onSide } from './marks';
 import { moving, type Load } from './ropes';
 import { BAGS, KITCHEN, LOADS, NIGHT, WEST, type Put } from './stands';
-import { AT, on } from './where';
+import { AT, RAD, on } from './where';
 import { zone } from './zone';
 
 function lay<K extends string>(g: Green, props: { put(g: Green, name: K, o?: { dirt?: number }): number }, all: readonly Put<K>[]): void { for (const [name, deg, r, turn, y = 0, by = 0] of all) g.at([...on(deg, r, y, by)] as [number, number, number], deg + turn, () => props.put(g, name, { dirt: 0.65 })); }
+/** What draws its line in the damp slabs of the first street: the neon, red and green, and the lamps in the open shops. (From the bridge round to the crooked house, up to the first floor) */
+const shining = (lamps: readonly Lamp[], most: number): Lamp[] => {
+  const turn = (l: Lamp): number => Math.atan2(l.at[0], l.at[2]) / RAD, near = lamps.filter((l) => l.at[1] > 1 && l.at[1] < 6.5 && turn(l) < 6 && turn(l) > -62 && Math.hypot(l.at[0], l.at[2]) < 41.5), neon = near.filter((l) => l.kind === 'sign');
+  return [...neon, ...near.filter((l) => l.kind !== 'sign').sort((a, b) => b.power - a.power)].slice(0, most).map((l) => ({ ...l, at: [l.at[0] + AT.x, l.at[1] + AT.y, l.at[2] + AT.z], power: l.kind === 'sign' ? Math.max(8, l.power * 0.65) : l.power * 0.24, wide: l.kind === 'sign' ? 0.3 : 0.14 }));
+};
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const { prints: _, ...s } = await shapesOf(card.id, { phone });
   const things: THREE.Object3D[] = []; let draw: ((dt: number) => void) | undefined, end: (() => void) | undefined, ride: ReturnType<typeof hoist> | undefined;
@@ -38,5 +44,5 @@ export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
       yield; const m = moving(loads), g = new Green(); g.at([0, 0, 0], 0, () => own.put(g, 'hoist-cradle', { dirt: 0.3 })); const cradle = own.mesh(g), up = (ride = hoist(cradle)); draw = (dt) => { m.draw(dt); up.draw(dt); }; end = m.end; things.push(m.group, cradle); for (const made of [() => west.mesh(a), () => kitchen.mesh(b), () => night.mesh(c), () => own.mesh(w), () => bags.mesh]) { yield; const q = made(); q.castShadow = false; things.push(q); }
     })());
   } catch (e) { console.warn('the ropes of The Well hang empty:', e); }
-  return { ...s, look: { ...s.look, movers: ride?.movers ?? [] }, at: AT, things, zone, draw, end, ...(ride && { begin: ride.begin }) };
+  return { ...s, look: { ...s.look, damp: lines(shining(s.lamps ?? [], phone ? 7 : 14)), movers: ride?.movers ?? [] }, at: AT, things, zone, draw, end, ...(ride && { begin: ride.begin }) };
 }

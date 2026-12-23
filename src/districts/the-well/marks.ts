@@ -35,7 +35,7 @@ export function marks(s: Set4): void {
   onSide(shape, () => {
     // (here -x runs away from the street, along the wall)
     // (the sign itself is art, which look.ts puts there, and has no light of its own)
-    shape.lamp({ at: [SIGN.u, SIGN.y + 0.9, 0.75], colour: RED, power: 7, reach: 5, kind: 'sign' });
+    shape.lamp({ at: [SIGN.u, SIGN.y + 0.9, 0.75], colour: RED, power: 16, reach: 5.5, kind: 'sign' });
     for (const [u, lit] of [[-5, 0], [-6.4, 0.75]] as const) shape.at([0, 0, 0.17], 0, () => { window(shape, { at: [u, 2.95], wide: 0.75, tall: 0.75, lit, room: ROOMS.living, cage: false }); for (const q of [0.15, 0.3, 0.45, 0.6]) shape.tube([[u + q, 2.95, 0.02], [u + q, 3.7, 0.02]], 0.012, P.iron, 5); });
   });
 }
