@@ -1,21 +1,29 @@
 // Three Bows. Behind the last door of a house that is being cleared two people are getting married, and the groom's own squad comes up the stair to free
-// him. He holds the landing while the bows are called, or opens the door and lets them see. The landing is closed all round and stands over the house's
-// roof: solid and drawn only while he is in it (zone/stories/inside.ts), so nobody sees it from the square. Its floor is y 0 here, the door in the north.
+// him. He holds the landing while the bows are called, or opens the door and lets them see. The landing is closed all round and hangs high over the
+// square's middle (the houses are solid, and over their roofs the district ends): solid and drawn only while he is in it (zone/stories/inside.ts), so nobody
+// sees it from below. Its floor is y 0 here, the door in the north.
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../../core/hook';
 import { type BoxCol, turn } from '../../../core/physics';
 import { CREW, SERGEANT } from '../../../foes/clips/crew';
+import type { Foe } from '../../../foes/foe';
+import { OWN, send } from '../../../foes/kinds';
+import type { OwnKind } from '../../../foes/mind';
+import { GridNav } from '../../../foes/nav';
 import type { Outfit, RGB } from '../../../hero/garments';
 import { plate } from '../../../look/doors/doors';
 import type { Paint, Shape } from '../../../look/parts/shape';
 import { ball, BRASS, can, CHINA, cloth, dyed, p, plain, RED_WOOD, soft, turned, WOOD } from '../../../look/things/make';
+import { FoeBody } from '../../../yard/bodies';
+import { partsOf } from '../../../yard/parts';
 import { Inside } from '../../../zone/stories/inside';
+import { Side } from '../../../zone/stories/side';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
 import { chair } from '../../../zone/stories/things';
 
 const PI = Math.PI, ID = 'three-bows';
-/** the landing's middle, over the roof of the square's house w5; and that house's street door, with the spot before it */
-const O: Vec = { x: -23.6, y: 276, z: 126 }, at = (x: number, z: number, y = 0): Vec => ({ x: O.x + x, y: O.y + y, z: O.z + z });
+/** the landing's middle; and the street door of the square's house w5, with the spot before it */
+const O: Vec = { x: 1, y: 268.5, z: 110 }, at = (x: number, z: number, y = 0): Vec => ({ x: O.x + x, y: O.y + y, z: O.z + z });
 const DOOR: Vec = { x: -18.4, y: 250.05, z: 125.7 }, BEFORE: Vec = { x: -17.5, y: 250.05, z: 125.7 }, OUT = PI / 2;
 /** the landing: half its width, its two ends and its height; the door; the stair down; the room behind the door */
 const W = 3.8, N = -3.1, S = 6.2, H = 2.9, GAP = 0.75, HEAD = 2.2, FLIGHT = 1.3, STEPS = 8, RISE = 0.175, TREAD = 0.28, FOOT = S + STEPS * TREAD, LOW = -STEPS * RISE, END = FOOT + 1.5, ROOM = { x: 3, z: -7.4, h: 2.7 };
@@ -111,14 +119,15 @@ function blood(s: Shape): void {
 }
 
 // ---------------------------------------------------------------- what is there now
-interface Things { room: Inside; leaf: THREE.Group; shoes: THREE.Group; ribbon: THREE.Group; blood: THREE.Group; seat: THREE.Group; /** how far the door stands open, 0 to 1, and how far it shall */ ajar: number; wants: number; /** which of its pictures is shown while he is in it */ now: 'before' | 'shown' | 'kept' | 'after'; /** how low the two bow, 0 to 1 */ bows: number }
+interface Things { room: Inside; leaf: THREE.Group; shoes: THREE.Group; ribbon: THREE.Group; blood: THREE.Group; seat: THREE.Group; /** how far the door stands open, 0 to 1, and how far it shall */ ajar: number; wants: number; /** which of its pictures is shown while he is in it */ now: 'before' | 'shown' | 'kept' | 'after'; /** how low the two bow, 0 to 1 */ bows: number;
+  /** the fight for the door, and him who leads it: as he comes first, and without his cap */ side: Side; /** the ground his men know, made when he is in it: the city's own ends in the street */ nav: GridNav | null; leads: FoeBody[]; led: Foe | null; /** he has answered, and what came of it stands there already */ told: boolean }
 const things = new WeakMap<Tools, Things>(), /** (he may leave before it is all there) */ stops = new WeakMap<Tools, () => void>();
 const chosen = (t: Tools): string | null => t.o.visit.quests.chose(ID, 'door') ?? null;
 /** who and what stands there: only while he is in it, for otherwise they would stand in the sky */
 function dress(t: Tools): void {
   const it = things.get(t)!, { cast } = t, on = it.room.on, put = (who: string, x: number, z: number, facing: number, sits?: number) => cast.put(who, { ...at(x, z), facing, ...(sits === undefined ? {} : { sits }) });
   cast.hide(...HOME, ...MEN, 'sergeant'); it.shoes.visible = on && it.now !== 'after'; it.leaf.visible = on; it.blood.visible = on && it.now !== 'before' && chosen(t) === 'shut'; it.ribbon.visible = it.seat.visible = false; if (!on || it.now === 'after') return;
-  if (it.now === 'before') { put('brides-mother', 1.35, N + 0.95, 0.25).bears = 'before'; return; }
+  const step = t.o.visit.quests.step(ID)?.id; if (it.now === 'before') { if (step !== 'door' || !t.o.visit.quests.on(ID)) put('brides-mother', 1.35, N + 0.95, 0.25).bears = 'before'; return; }
   // behind the door: the old man by the table, and everybody else along the walls
   put('bows-old-man', 1.35, ROOM.z + 1.15, -0.7).bears = 'before'; put('child', -1.3, -5.6, 1.1).looks = () => t.o.game.hero.pos;
   for (const [i, who] of Object.keys(GUESTS).entries()) { const left = i % 2 === 0, g = put(who, left ? -2.3 : 2.3, -6.1 + (i >> 1) * 0.95, left ? PI / 2 : -PI / 2); g.bears = i % 3 ? 'before' : 'folded'; g.looks = () => cast.get('bride').pos; }
@@ -148,24 +157,52 @@ function landing(t: Tools): Act {
   const word = { id: `${ID} talk`, at: at(1.35, N + 0.95), reach: 2.3, word: 'Talk', press: says };
   return { /* (he has just taken it on by speaking to her) */ tick() { if (!on && room.on && !room.busy && quests.on(ID)) says(); }, offers: () => (on ? [] : room.on ? [word, out] : [in_]), to: () => (room.on ? word.at : DOOR) };
 }
+/** He leads them up and is a little harder than they are. Beaten, he gets up and comes again, without his cap */
+const LEADS: OwnKind = { ...OWN.baton, name: 'Sergeant', hp: OWN.baton.hp * 1.25 };
+/** they come up the flight, one behind the other: never out of the air */
+function sends(t: Tools, { n }: { n: number }, as: { den: string; committed: true }): Foe {
+  const it = things.get(t)!, { fight, game } = t.o, third = n % 3, leads = third === 2 && !(it.led?.alive && fight.foes.includes(it.led)), { level } = fight.fighter, from = at([-0.7, 0.7, 0][third], FOOT + [0.3, 0.3, 1][third], LOW + 0.03), o = { facing: PI, ...as, nav: it.nav ?? undefined }, f = leads ? fight.spawn('cleaver_boy', level, from, { own: LEADS, ...o }) : send(fight, 'baton', level, from, o);
+  if (leads) { const b = it.leads[n > 2 ? 1 : 0]?.takes(f); if (b) game.wears(f, { group: b.body.group, draw: (dt, him) => b.draw(dt, him, '') }); it.led = f; } return f;
+}
+/** The moment it is decided nobody strikes any more: those who still stand go to where they can see him, or it is over for all of them */
+function answers(t: Tools, option: string, foes: readonly Foe[]): void {
+  const it = things.get(t)!, open = option === 'open', were = foes.map((f) => ({ x: f.pos.x, z: f.pos.z, facing: f.facing })), first = it.led && foes.indexOf(it.led); for (const f of foes) t.o.fight.remove(f);
+  it.told = true; it.now = open ? 'shown' : 'kept'; it.wants = 1; dress(t); if (!open) return;
+  // (from where each of them stood to where he stops)
+  const goes = (who: string, from: { x: number; z: number; facing: number } | undefined): void => { if (!from || !t.cast.has(who)) return; const s = t.cast.get(who), to = { ...s.pos }, f = s.facing; s.put(from.x, from.z, from.facing); s.goes(to.x, to.z, f, 1.7); };
+  goes('sergeant', were[first ?? -1] ?? { ...TOP, facing: PI }); const rest = were.filter((_, i) => i !== first); for (const [i, who] of MEN.entries()) { if (rest[i]) goes(who, rest[i]); else if (it.side.foes.length > i + 1) goes(who, { x: DOWN.x + [-0.6, 0.6, 0][i], z: DOWN.z, facing: PI }); else t.cast.hide(who); }
+}
 /** the bows are called behind it, and his squad is on the stair */
-function door(t: Tools): Act { const { room } = things.get(t)!, in_ = up(t); return { offers: () => (room.on ? [] : [in_]), to: () => (room.on ? at(0, N) : DOOR) }; }
+function door(t: Tools): Act {
+  const it = things.get(t)!, { room, side } = it, in_ = up(t), act = side.act(), hers = t.cast; let goes = -1;
+  return {
+    tick(dt) {
+      if (!room.on) { goes = -1; it.nav = null; return; } if (room.busy) return; it.nav ??= new GridNav(t.o.fight.phys, { min: at(-W, N, LOW - 0.4), max: at(W, END, 1.8) });
+      // (she goes in to them, and shuts the door behind her)
+      if (goes < 0) { goes = 0; it.wants = 0.55; const s = hers.put('brides-mother', { ...at(1.1, N + 0.7), facing: PI }); s.looks = null; const q = at(0.15, N - 0.9); s.goes(q.x, q.z, PI, 1.5); } else if (goes < 1.6) { goes += dt; if (goes >= 1.2 && !it.told) it.wants = 0; if (goes >= 1.6 && !it.told) hers.hide('brides-mother'); }
+      act.tick?.(dt);
+    },
+    draw: (dt) => { if (room.on) act.draw?.(dt); }, offers: () => (room.on ? act.offers?.() ?? [] : [in_]), to: () => (room.on ? at(0, N) : DOOR), count: () => null, end: () => act.end?.(),
+  };
+}
 
 export const story: Story = {
   untried: true, quest: ID, giver: 'brides-mother', roles: ROLES, places: { 'seventh-landing': DOOR, 'red-paper-door': at(0, N) },
   stands: { [`${ID}/landing`]: { at: at(0.3, -1), facing: PI - 0.75 } }, before: landing, acts: { landing, door },
-  begin(t) {
-    const { props } = t, { extras } = t.o.game, shell = props.add(house, O), it = { leaf: props.add(leaf, at(-GAP + 0.01, N)), shoes: props.add(shoes, O), ribbon: props.add(ribbon, O), blood: props.add(blood, O), seat: props.add((s) => chair(s), O), ajar: 0, wants: 0, now: 'before', bows: 0 } as unknown as Things; things.set(t, it);
+  async begin(t) {
+    const { props } = t, { extras } = t.o.game, shell = props.add(house, O), it = { leaf: props.add(leaf, at(-GAP + 0.01, N)), shoes: props.add(shoes, O), ribbon: props.add(ribbon, O), blood: props.add(blood, O), seat: props.add((s) => chair(s), O), ajar: 0, wants: 0, now: 'before', bows: 0, nav: null, leads: [], led: null, told: false } as unknown as Things; things.set(t, it);
     // (while the door is open its candles count for more than the lamp)
     it.room = new Inside(t, { solids, shows: [shell], holds, turned: () => dress(t), lamp: () => ({ at: at(0, 1.4 - 5.2 * it.ajar, 2.2 + 0.1 * it.ajar), power: 24 + 6 * it.ajar, reach: 11 }) });
+    it.side = await Side.make(t, { game: `${ID}/door`, at: O, near: 6, keeps: true, sends: (f, as) => sends(t, f, as), answers: (option, foes) => answers(t, option, foes) });
+    if (!t.o.visit.quests.done(ID)) for (const role of [{ ...SERGEANT, seed: 8806 }, ROLES.sergeant]) { const b = new FoeBody({ kind: LEADS, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); await props.makes(b.body.group); it.leads.push(b); }
     const keep = { tick(dt: number) { it.room.tick(); it.ajar += Math.max(-dt * 1.4, Math.min(dt * 1.4, it.wants - it.ajar)); }, draw() { it.leaf.rotation.y = it.ajar * 1.75; if (it.now === 'shown') for (const who of ['groom', 'bride']) bow(t, who, it.bows); }, stop() {} };
-    extras.add(keep); stops.set(t, () => { extras.delete(keep); it.room.stop(); });
+    extras.add(keep); stops.set(t, () => { extras.delete(keep); it.side.stop(); it.room.stop(); });
   },
-  sets(t, step) { const it = things.get(t)!; it.now = step === null && t.o.visit.quests.done(ID) ? 'after' : 'before'; it.wants = it.ajar = it.bows = 0; dress(t); },
+  sets(t, step) { const it = things.get(t)!; /* (what came of it stands there since he answered) */ if (it.told && step === null) return; it.told = false; it.led = null; it.now = step === null && t.o.visit.quests.done(ID) ? 'after' : 'before'; it.wants = it.ajar = it.bows = 0; dress(t); },
   after(t, fresh) {
     const it = things.get(t)!, { room } = it, { cast } = t, open = chosen(t) === 'open', in_ = up(t); let time = 0, leg = 0;
     // (only he who was there sees the end of it; whoever comes up later finds the red paper, and nobody behind it)
-    if (fresh && room.on) { it.now = open ? 'shown' : 'kept'; it.wants = 1; dress(t); t.scene(open ? 'open-door' : 'shut-door'); } else leg = 9;
+    if (fresh && room.on) { if (!it.told) { it.now = open ? 'shown' : 'kept'; it.wants = 1; dress(t); } it.told = false; t.scene(open ? 'open-door' : 'shut-door'); } else leg = 9;
     const out = down(t, () => { leg = 9; t.scene(null); it.now = 'after'; it.wants = it.ajar = 0; dress(t); });
     return {
       tick(dt) {
