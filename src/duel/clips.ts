@@ -1,6 +1,7 @@
 // How she fights, in the one clip format (hero/anim/blows.ts). Everything is done with one straight arm and very little of
 // anything else: she stands tall, half turned, and barely moves; only the long thrust has all of her in it. The left arm is
 // tied behind the small of her back, so `off` is the same in every key.
+import { inChest, pair, type At, type P3 } from '../foes/clips/key';
 import { MORE, type Blow, type BlowKey } from '../hero/anim/blows';
 
 const TIED: BlowKey['off'] = [0.03, -0.36, -0.19];
@@ -114,5 +115,20 @@ export const ZHEN_CLIPS = {
   },
 } as const satisfies Record<string, Blow>;
 export type ZhenClip = keyof typeof ZHEN_CLIPS;
+/** Blade against blade, and neither gives: 1 to 2 goes round and round (over 1.6 s), the two of them pushing and shivering. They stand LOCK.apart from middle to middle, and
+ * the blades cross half way between them, a hand above the guards */
+export const LOCK = { apart: 1, round: 1.6 } as const;
+/** the push goes to and fro between them once a round, and the arms shiver on top of it, about five times a second and never twice alike */
+const PARTS = 16, gives = (i: number): number => 0.8 * Math.sin((i / PARTS) * 2 * Math.PI) + 0.3 * Math.sin((i / PARTS) * 4 * Math.PI), shivers = (i: number): number => (i % PARTS ? (i % 2 ? 1 : -1) * (0.55 + 0.45 * Math.sin(i * 2.4)) : 0);
+function locked(right: P3, to: P3, left: P3, trunk: At['trunk'], hips: P3, way: 1 | -1, more: Partial<Blow>, tied = false, roll = 90): Blow {
+  const at = (t: number, k: number, shakes: number): At => pair(t, [right[0] + shakes * 0.004, right[1] + shakes * 0.006, right[2] + 0.02 * k * way], [left[0] + shakes * 0.004, left[1] + shakes * 0.006, left[2] + 0.02 * k * way], [trunk[0], trunk[1], trunk[2] + 1.5 * k * way, trunk[3]], [hips[0] + 0.015 * k * way, hips[1], hips[2]], to, roll);
+  const keys = inChest([at(0, 0, 0), ...Array.from({ length: PARTS + 1 }, (_, i) => at(1 + i / PARTS, gives(i), shivers(i))), at(3, 0, 0)]);
+  return { keys: tied ? keys.map((k) => ({ ...k, off: TIED })) : keys, steps: [{ foot: 'R', from: 0, to: 0.4, at: [-0.1, 0.2, -0.15], near: 0.08 }, { foot: 'L', from: 0.2, to: 0.7, at: [0.13, -0.3, 0.7], near: 0.08 }], loop: LOCK.round, ...more };
+}
+export const LOCKED = {
+  locked: locked([-0.22, -0.08, 0.33], [0.6, 0.72, 0.35], [-0.19, -0.19, 0.28], [6, 6, 12, 0], [0.08, 0.09, 0], 1, { free: 'sword' }),
+  zhen_locked: locked([-0.22, -0.08, 0.33], [0.6, 0.72, 0.35], [0, 0, 0], [10, 8, 10, 0], [0.08, 0.06, 0], -1, {}, true),
+  zhen_locked_both: locked([-0.22, -0.08, 0.33], [0.6, 0.72, 0.35], [-0.19, -0.19, 0.28], [6, 6, 12, 0], [0.08, 0.08, 0], -1, { free: 'fist', both: -0.1 }),
+} as const satisfies Record<string, Blow>;
 /** her clips, where a body looks for them */
-export function learn(): void { Object.assign(MORE, ZHEN_CLIPS, { [HIS_GUARD]: GUARD }); }
+export function learn(): void { Object.assign(MORE, ZHEN_CLIPS, LOCKED, { [HIS_GUARD]: GUARD }); }
