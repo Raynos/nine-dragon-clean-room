@@ -2,7 +2,7 @@
 // Ported from V1's player.ts without its drawing or fighting; what carries them is core/rides.ts. Every number is in metrics.ts. No
 // renderer: the tests, the reachability bot and the game drive the same class, one fixed tick at a time.
 import { pickAnchor, type Anchor, type Vec } from '../core/hook';
-import { G_PLATFORM, G_PLAYER, G_WORLD, type Capsule } from '../core/physics';
+import { G_PLATFORM, G_PLAYER, G_WORLD, groups, type Capsule } from '../core/physics';
 import type { Place } from '../core/place';
 import { angDiff, clamp, damp } from '../core/rng';
 import type { LoadPose } from '../hero/anim/loads';
@@ -197,8 +197,10 @@ export class Mover {
     // its ticks; tests/physics.test.ts).
     const dx = v.x * DT, dz = v.z * DT, dy = was && v.y <= 0 ? 0 : v.y * DT;
     const want = Math.hypot(dx, dz);
-    const touch = this.place.phys.move(this.cap, dx, dy, dz, o);
-    if (was && dy === 0 && want > 1e-4 && Math.hypot(o.x, o.z) < want * 0.5) this.place.phys.stepUp(this.cap, dx / want, dz / want, o);
+    // (over a rail at a deadly drop he goes with the rope or the umbrella, and never by a jump)
+    const st = this.st, by = st === 'zip' || st === 'vault' || st === 'glide' || st === 'dive' ? G_WORLD | G_PLATFORM : this.place.phys.edgesFor(this.pos);
+    const touch = this.place.phys.move(this.cap, dx, dy, dz, o, groups(G_PLAYER, by));
+    if (was && dy === 0 && want > 1e-4 && Math.hypot(o.x, o.z) < want * 0.5) this.place.phys.stepUp(this.cap, dx / want, dz / want, o, by);
     this.pos.x += o.x; this.pos.y += o.y; this.pos.z += o.z;
     if (v.y > 0 && o.y < dy * 0.5 - 1e-4) v.y = 0; // a ceiling
     this.grounded = touch && v.y <= 0.5;

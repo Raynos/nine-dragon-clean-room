@@ -14,13 +14,15 @@ export const G_PLATFORM = 0x0010;
 export const G_VEIL = 0x0020;
 /** Fixed camera stops such as a station canopy. These also matter from a moving car. */
 export const G_SHELL = 0x0040;
+/** unseen, over the rail of a deadly drop: holds the hero on foot, and only from the side with the floor (`edgesFor`) */
+export const G_EDGE = 0x0080;
 export const groups = (member: number, filter: number) => ((member << 16) | filter) >>> 0;
 
 /** what a step on it sounds like (src/audio/body-sounds.ts). Left out: stone */
 export type Floor = 'stone' | 'wood' | 'metal' | 'tile' | 'wet' | 'dirt';
 export interface Quat { x: number; y: number; z: number; w: number }
 /** a solid box: its middle, its half sizes, and any turn (none: upright) */
-export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; floor?: Floor; /** not a box but this: eight corners in the box's own frame, x, y and z of each, -x before +x, then y, then z, every side flat and the whole of it bulging (a stone of an arch). The box is still what it fits in */ hull?: readonly number[]; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string; /** the storey of a drawn room it stands in for while that is not in (core/rooms.ts) */ room?: string }
+export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; floor?: Floor; /** not a wall but what stands unseen over a rail at a deadly drop: he on foot is held by it, and nobody and nothing else: no rope, no umbrella, no lens, no shot. On which side of its own z the drop is; from there he comes through */ edge?: 1 | -1; /** not a box but this: eight corners in the box's own frame, x, y and z of each, -x before +x, then y, then z, every side flat and the whole of it bulging (a stone of an arch). The box is still what it fits in */ hull?: readonly number[]; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string; /** the storey of a drawn room it stands in for while that is not in (core/rooms.ts) */ room?: string }
 /** solid triangles, wound counter-clockwise seen from outside */
 export interface TriCol { verts: ArrayLike<number>; idx: ArrayLike<number>; floor?: Floor }
 export interface Veil extends BoxCol { fixed?: boolean }
@@ -82,10 +84,23 @@ export class Physics {
   private addBox(body: RAPIER.RigidBody, b: Veil, g: number) {
     // (a hull with no body to it comes back as null: then the box it fits in)
     const d = ((b.hull && RAPIER.ColliderDesc.convexHull(new Float32Array(b.hull))) ?? RAPIER.ColliderDesc.cuboid(Math.max(0.02, b.hx), Math.max(0.02, b.hy), Math.max(0.02, b.hz))).setTranslation(b.x, b.y, b.z)
-      .setCollisionGroups(g === groups(G_VEIL, 0xffff) && b.fixed ? groups(G_SHELL, 0xffff) : g);
+      .setCollisionGroups(b.edge ? groups(G_EDGE, 0xffff) : g === groups(G_VEIL, 0xffff) && b.fixed ? groups(G_SHELL, 0xffff) : g);
     if (b.rot) d.setRotation(b.rot);
-    this.like(this.world.createCollider(d, body), b.floor);
+    const c = this.world.createCollider(d, body); this.like(c, b.floor);
+    if (b.edge) { const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }; this.edges.push({ c, body, x: b.x, z: b.z, nx: 2 * (q.x * q.z + q.w * q.y) * b.edge, nz: (1 - 2 * (q.x * q.x + q.y * q.y)) * b.edge, r: Math.hypot(b.hx, b.hz), on: true }); }
   }
+  private edges: { c: RAPIER.Collider; body: RAPIER.RigidBody; x: number; z: number; nx: number; nz: number; r: number; on: boolean }[] = [];
+  /** what holds a hero on foot at `p`: walls, floors and the unseen edges over rails. An edge that has him on the side of its drop lets him in */
+  edgesFor(p: { x: number; z: number }): number {
+    if (!this.edges.length) return G_WORLD | G_PLATFORM;
+    for (const e of this.edges) {
+      const x = p.x - e.x, z = p.z - e.z; if (Math.hypot(x, z) > e.r + 3) continue;
+      const on = x * e.nx + z * e.nz < 0; if (on !== e.on) { e.on = on; e.c.setCollisionGroups(groups(on ? G_EDGE : 0, 0xffff)); }
+    }
+    return G_WORLD | G_PLATFORM | G_EDGE;
+  }
+  /** takes a body out of the world, and its edges out of the list */
+  removeBody(body: RAPIER.RigidBody): void { this.edges = this.edges.filter((e) => e.body !== body); this.world.removeRigidBody(body); }
 
   private like(c: RAPIER.Collider, floor?: Floor) { if (floor && floor !== 'stone') this.floors.set(c, floor); }
 

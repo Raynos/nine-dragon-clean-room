@@ -7,7 +7,8 @@ import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { COLD, TEAL, WARM, lantern, neonSign } from '../../look/parts/parts';
 import { BRIDGE, round } from './where';
 
-const TIN: Paint = { ...P.iron, tint: [0.62, 0.6, 0.56], grime: 0.8 }, SIDE = BRIDGE.wide - 0.12, EAVES = 3.05, RIDGE = 3.75, /** half of what is open in the middle, m */ OPEN = 2.1;
+const TIN: Paint = { ...P.iron, tint: [0.62, 0.6, 0.56], grime: 0.8 }, /** its rails, m from its middle */ SIDE = BRIDGE.wide - 0.12, EAVES = 3.05, RIDGE = 3.75, /** half of what is open in the middle, m */ OPEN = 2.1;
+export const SIDES = { open: OPEN, wide: SIDE } as const;
 export function bridge(s: Set4): void {
   const { shape } = s, { deg, r, long, y } = BRIDGE, [cx, cz] = round(deg, r), half = (deg * Math.PI) / 360;
   shape.at([cx, y, cz], deg, () => {

@@ -6,6 +6,7 @@ import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, PINK, TEAL, WARM, awning, balcony, cooler, hangSign, lantern, neonSign, pipes, shop, shutFront, wallWith, window, type Hole } from '../../look/parts/parts';
 import { ROOFS, SLAB } from './hooks';
+import { HEADS, RAIL, railed } from './edges';
 import { HOMES, RING, isOpen, round } from './where';
 
 const WIDE = 4.2, FLOOR = 3.6, UP = 3.4;
@@ -68,15 +69,15 @@ export function ring(s: Set4): void {
     if (r(2) < 0.6) { const [x, z] = round(deg + 0.6, front - 0.55); shape.at([x, y, z], deg + r(3) * 20 - 10, () => { shape.box([-0.4, 0, -0.3], [0.4, 0.5, 0.3], P.planks, { bevel: 0.02 }); if (r(4) < 0.5) shape.box([-0.3, 0.5, -0.25], [0.34, 0.88, 0.25], P.planks, { bevel: 0.02 }); }); const a = (deg * Math.PI) / 360; s.solids.push({ x, y: y + 0.4, z, hx: 0.42, hy: 0.4, hz: 0.32, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) }, tone: 'wall' }); }
   }
   // the rail at the edge: the city has none there, and it is 39 m down. Open only where the four stairs begin and end
-  const heads = [-12.2, -44.1, 135.9, 167.8], steps = 96;
+  const steps = RAIL.steps;
   for (let k = 0; k < steps; k++) {
-    const a = (k * 360) / steps, b = ((k + 1) * 360) / steps, mid = (a + b) / 2; if (heads.some((h) => Math.abs(((mid - h + 540) % 360) - 180) < 4.4)) continue;
-    const [ax, az] = round(a, edge + 0.12), [bx, bz] = round(b, edge + 0.12), [x, z] = round(mid, edge + 0.12); for (const [h, q] of [[1.08, 0.028], [0.62, 0.016], [0.2, 0.016]] as const) shape.tube([[ax, y + h, az], [bx, y + h, bz]], q, P.iron);
+    const a = (k * 360) / steps, b = ((k + 1) * 360) / steps, mid = (a + b) / 2; if (!railed(mid)) continue;
+    const [ax, az] = round(a, RAIL.r), [bx, bz] = round(b, RAIL.r), [x, z] = round(mid, RAIL.r); for (const [h, q] of [[1.08, 0.028], [0.62, 0.016], [0.2, 0.016]] as const) shape.tube([[ax, y + h, az], [bx, y + h, bz]], q, P.iron);
     shape.tube([[ax, y, az], [ax, y + 1.08, az]], 0.024, P.iron); const t = (mid * Math.PI) / 360; s.solids.push({ x, y: y + 0.55, z, hx: 0.82, hy: 0.55, hz: 0.05, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, tone: 'wall' });
   }
   // the two stairs up are shut: bars across, boards nailed over them, until ring 2 is dressed
-  for (const deg of [-44.1, 135.9]) {
-    const [x, z] = round(deg, edge + 0.12), t = (deg * Math.PI) / 360; shape.at([x, y, z], deg, () => {
+  for (const deg of HEADS.up) {
+    const [x, z] = round(deg, RAIL.r), t = (deg * Math.PI) / 360; shape.at([x, y, z], deg, () => {
       for (let k = 0; k <= 14; k++) shape.tube([[-1.96 + k * 0.28, 0, 0], [-1.96 + k * 0.28, 2.5, 0]], k % 7 ? 0.014 : 0.04, P.iron, 5); for (const h of [0.1, 1.25, 2.45]) shape.box([-1.98, h, -0.03], [1.98, h + 0.06, 0.03], P.iron);
       for (const [a, b] of [[0.7, 1.05], [1.6, 1.4]] as const) shape.quad([-1.9, a, 0.05], [1.9, b, 0.05], [1.9, b + 0.22, 0.05], [-1.9, a + 0.22, 0.05], P.planks);
     });

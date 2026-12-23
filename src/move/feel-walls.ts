@@ -2,7 +2,7 @@
 // Queries only: nothing here moves anybody.
 import RAPIER from '@dimforge/rapier3d-compat';
 import type { Vec } from '../core/hook';
-import { G_PLATFORM, G_WORLD, groups, type Physics } from '../core/physics';
+import { G_EDGE, G_PLATFORM, G_WORLD, groups, type Physics } from '../core/physics';
 import { BODY_C, M } from '../metrics';
 import { N } from './numbers';
 
@@ -66,6 +66,8 @@ export function findLip(phys: Physics, feet: Vec, dx: number, dz: number, lo: nu
       if (lipY > head && phys.cast(feet.x, head, feet.z, 0, 1, 0, lipY + 0.1 - head, SOLID)) continue;
       x = hit.witness1.x; z = hit.witness1.z;
     }
+    // (a rail at a deadly drop is no hold: his hands would take him over it. From the side of the drop the edge lets him in)
+    if (phys.cast(feet.x, lipY + 0.3, feet.z, dx, 0, dz, d + 0.4, G_EDGE)) continue;
     const lip: Lip = { x, y: lipY, z, nx, nz, stand: null, collider: hit.collider };
     // in the open in front of it?
     if (!fits(phys, x + nx * OFF_WALL, Math.min(feet.y, lipY - 0.3), z + nz * OFF_WALL)) continue;

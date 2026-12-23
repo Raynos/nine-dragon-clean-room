@@ -8,8 +8,9 @@ import { P, type Paint } from '../../one/m4/paints';
 import { tableLamp } from '../../life/table-look';
 import type { Lamp } from '../../look/parts/shape';
 import type { Asked, Looks } from '../../zone/city/district';
-import { bridge } from './bridge';
+import { SIDES, bridge } from './bridge';
 import { climbs } from './climb';
+import { edges } from './edges';
 import { CARDS } from './finds';
 import drum from './drum.json';
 import { furnish, loose, market, pillars, type Left } from './furnish';
@@ -80,7 +81,7 @@ function shell(s: Set4): void {
 const turned = (b: Solid): Solid => { const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }, h = (TURN * RAD) / 2, a = Math.atan2(q.y, q.w) + h; return { ...b, x: b.z, z: -b.x, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; };
 /** what it is made of, in the order of building */
 const PARTS: readonly ((s: Set4) => void)[] = [
-  (s) => { walls(s); shell(s); gates(s); }, (s) => { market(s, true); pillars(s); lights(s); }, trade, (s) => { ring(s); bridge(s); }, ...[0, 1, 2, 3].map((k) => (s: Set4) => homes(s, k)), climbs, hung,
+  (s) => { walls(s); shell(s); gates(s); }, (s) => { market(s, true); pillars(s); lights(s); }, trade, (s) => { ring(s); bridge(s); edges(s, drum.rails as unknown as number[][], SIDES); }, ...[0, 1, 2, 3].map((k) => (s: Set4) => homes(s, k)), climbs, hung,
 ];
 /** Every part has a shape of its own, with a pause after it: all in one go held the game up for seconds as he came near */
 const pause = (): Promise<void> => new Promise((done) => { setTimeout(done, 16); });
