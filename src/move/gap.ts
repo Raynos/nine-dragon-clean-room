@@ -102,6 +102,7 @@ export class TwoCars {
   private flew = false;
 
   private v = 0;
+  /** s that it has been within a hand's breadth of its place */ private rolls = 0;
   readonly hooks = new CarHooks();
 
   constructor(readonly o: { fight: Fight; hero: Climber; own: Ride; far: Ride; drift: Drifts; level: number; /** his kind */ kind?: string; /** m: the other car comes from so far; left out: out of the haze */ lead?: number }) {
@@ -134,7 +135,7 @@ export class TwoCars {
   brake(): void {
     if (this.state !== 'runs') return;
     const { far } = this.o;
-    this.state = 'brakes'; this.v = COMES; far.place(LINE - (this.o.lead ?? LEAD), 1); far.v = COMES; this.own.ride.lidKept = far.lidKept = true; this.man();
+    this.state = 'brakes'; this.rolls = 0; this.v = COMES; far.place(LINE - (this.o.lead ?? LEAD), 1); far.v = COMES; this.own.ride.lidKept = far.lidKept = true; this.man();
   }
   /** For the beat with the five: the line stops now, or, `fresh`, has already stopped and the plank lies. They come as soon as `plank` is not null, and it goes when `down` says so */
   five(fresh: boolean, down: () => boolean): void {
@@ -189,7 +190,8 @@ export class TwoCars {
       const d = z - this.own.pose.z; far.v = this.v = Math.min(COMES, Math.sqrt(2 * BRAKE * Math.max(0, d)));
       // (they share one cable: his own begins to brake with it)
       if (d < (COMES * COMES) / (2 * BRAKE)) drift.to = 0;
-      if (d < 0.03) { this.v = 0; if (far.v < 0.02) { this.state = 'stands'; this.on?.('stopped'); this.lay(true); } }
+      // (and it stands there after so long, however slowly it still creeps: its brake can take away just what this gives it, tick after tick, and then no plank would ever fall)
+      if (d < 0.03) { this.v = 0; this.rolls += M.tick; if (far.v < 0.02 || this.rolls > 0.5) { far.v = 0; this.state = 'stands'; this.on?.('stopped'); this.lay(true); } }
     } else if (this.state === 'apart') {
       // (no further than this as long as he is on the wrong one)
       const gone = this.own.pose.z - z, each = Math.min(CREEP * (this.since += M.tick), Math.max(0, (WAITS - gone) * 0.25)); this.v = 2 * each; drift.to = each;
