@@ -7,8 +7,8 @@ const go = async (w, what, way, y) => { for (const [i, [x, z, near = .7]] of way
 /** the hollow of Temple Street, in the city's metres (src/districts/temple-street/where.ts) */
 const T = -31.34 * Math.PI / 180, on = (q, s, near) => [-119 + q * Math.cos(T) + s * Math.sin(T), -q * Math.sin(T) + s * Math.cos(T), near];
 const SHELF = [on(2.6, -1), on(2.6, -9), on(2, -14), on(2.4, -22), on(2.4, -27.3)], SLAB = [on(5.2, -27.3, .5), [-98.4, -20.2], [-91.6, -17.6], [-88.6, -19.8], [-86.2, -24.4], [-84.8, -29.6], [-84.4, -31.4, .5]];
-/** the stair: each landing's middle, from the gate down (LANDINGS in src/districts/riverside-street/where.ts) */
-const DOWN = [[-86, -31.9, .5], [-87.4, -32.3, .5], ...Array.from({ length: 17 }, (_, i) => (i % 2 ? [-85.9, -33.6, .6] : [-91.6, -34.8, .6]))], LANE = [[-85, -36.4], [-82.6, -41], [-79, -46], [-73.4, -50]];
+/** the stair: both ends of every flight, from the gate down. The flights to the rock and those back lie side by side, one pair over the other: by the landings' middles alone he went up again */
+const DOWN = [[-86, -31.9, .5], ...Array.from({ length: 17 }, (_, i) => (i % 2 ? [[-91.2, -36.1, .5], [-85.9, -34.7, .5]] : [[-86.4, -32, .5], [-91.5, -33.4, .5]])).flat()], LANE = [[-85, -36.4], [-82.6, -41], [-79, -46], [-73.4, -50]];
 export default [
   ['there', 230, async (w) => {
     if (!(await w.arrives('temple-street/stop'))) return; await w.wait(1200); if (!(await go(w, 'along Temple Street to the shelf', [on(1.6, 12), on(2.8, 4), ...SHELF], 110))) return;
