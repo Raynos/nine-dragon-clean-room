@@ -966,6 +966,8 @@ export class Animator {
   private goneX = 0; private goneZ = 0;
   /** a rear foot whose toe is on the floor and drawn after him, for the spring */
   private readonly drops: Record<Side, boolean> = { L: false, R: false };
+  /** one that was drawn after him, until it stands or is within his reach again, whatever has become of the blow */
+  private readonly trails: Record<Side, boolean> = { L: false, R: false };
   /** which foot he gives with, and how far into the hit he was */
   private gave: Side | null = null; private gaveT = 0;
   /** a foot in the air goes no further from its hip than the leg is long, and comes to that softly: a leg that snaps straight throws its knee */
@@ -974,9 +976,11 @@ export class Animator {
     S.trunk(p);
     for (const sd of SIDES) {
       // (one that stands is left where it stands. A step is at full stretch as it leaves the floor and as it comes down: that is given up in between, and never on the floor.)
-      const f = this.feet[sd], drawn = !!f.step?.drag && f.drawn && inBlow, most = stiff || this.stands[sd] ? 0 : drawn ? 1 : walks ? ss(0, 0.3, f.u) * ss(1, 0.75, f.u) : 1;
+      const f = this.feet[sd], drags = !!f.step?.drag && f.drawn && inBlow, drawn = drags || (this.trails[sd] && !this.stands[sd]), most = stiff || this.stands[sd] ? 0 : drawn ? 1 : walks ? ss(0, 0.3, f.u) * ss(1, 0.75, f.u) : 1;
+      // (struck or gone in the middle of a blow he still has it behind him: let go of at once, it sprang back to where the leg does not reach)
       free[sd] = Math.min(most, free[sd] + dt / 0.1);
       const at = p.foot(sd).pos, h = S.wp[this.rig.id['thigh' + sd]], d = at.distanceTo(h), from = (drawn ? 0.95 : 0.92) * L, room = drawn ? (BENT + 0.01 - 0.95) * L : 0.068 * L;
+      this.trails[sd] = drags || (drawn && d > from && !stiff);
       // (nor closer to it than a knee can fold: up a stair it was drawn right under him)
       if (!stiff && !this.stands[sd] && d < FOLD * L) { at.sub(h).multiplyScalar((FOLD * L) / Math.max(d, 1e-3)).add(h); continue; }
       // (a toe that is drawn after him stays on the floor: it comes nearer along it)
