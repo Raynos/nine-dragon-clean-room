@@ -151,7 +151,7 @@ export function solids(): Solid[] {
   return [
     block(l.west, l.east, LANDING - .22, LANDING, l.north, l.south), ...Array.from({ length: BACK.steps - 1 }, (_, i) => { const { x, y } = step(i); return block(x - BACK.run / 2, x + BACK.run / 2, TOP, y, BACK.north, BACK.south); }),
     block(d.west, d.east, YARD, TOP, DOWN.north, DOWN.south), ...Array.from({ length: DOWN.steps - 1 }, (_, i) => { const { x, y } = stair(i); return block(x - DOWN.run / 2, x + DOWN.run / 2, YARD, y, DOWN.north, DOWN.south); }),
-    block(STORE.west, STORE.east, YARD, STORE.top, STORE.north, STORE.south), block(BALCONY.west, STORE.west, STORE.floor - .1, STORE.floor + .02, BALCONY.north, BALCONY.south),
+    block(STORE.west, STORE.east, YARD, STORE.top, STORE.north, STORE.south), /* its tin roof, .75 m higher at the back, where the ledge at 180 passes: in five strips */ ...Array.from({ length: 5 }, (_, i) => { const wide = (STORE.east + .05 - STORE.west) / 5, x = STORE.west + i * wide; return block(x, x + wide, STORE.top - .1, STORE.top + .02 + .73 * (i + .5) / 5, STORE.north - .1, STORE.south + .1); }), block(BALCONY.west, STORE.west, STORE.floor - .1, STORE.floor + .02, BALCONY.north, BALCONY.south),
     ...BLOCKS.map(([x, z, hx, hz, high]) => block(ZERO[0] + x - hx, ZERO[0] + x + hx, YARD, YARD + high, ZERO[1] + z - hz, ZERO[1] + z + hz)),
     // low walls, tin, and the bars of the railings
     block(RIM.west, RIM.west + .26, YARD, YARD + 1.12, RIM.north, DOWN.north), block(RIM.west, RIM.west + .26, TOP, TOP + 1.12, RIM.south, FAR.south), block(RIM.east - .16, RIM.east, YARD, YARD + 2.6, RIM.north, STORE.north), block(RIM.east - .16, RIM.east, YARD, YARD + 2.6, STORE.south, RIM.south),

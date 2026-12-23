@@ -1,9 +1,9 @@
 // From Riverside to the Foundry on foot, by keys: down from the southern bridge, along the river's eastern bank, past the fall and under the edge of the deck, up the steps and through
 // the workshop into the Foundry's street; and all the way back. Then leaps at the fences, the rails over the gorge and the boards.
-export const save = 'after-mission-6', as = { level: 10, coins: 100 }, opens = ['river-bank'];
+export const save = 'after-mission-6', as = { level: 10, coins: 100 };
 const Y = 64.1;
 /** the middle of the way (WAY in src/districts/river-bank/plan.ts), every other corner */
-const WAY = [[-43.8, -64], [-47.8, -56], [-51.8, -46], [-51.6, -36], [-52, -33.3, .5], [-53.6, -32.2, .5], [-55.4, -28], [-54.2, -21], [-50.4, -15], [-49.9, -4], [-50.4, 8], [-49.8, 19], [-49.2, 28], [-51, 35], [-55.2, 40.4], [-55, 47], [-53.4, 54], [-52.6, 63], [-51.7, 71], [-51.4, 78.5], [-48.6, 88], [-45.7, 98], [-43.6, 104.4]];
+const WAY = [[-43.8, -64], [-46.9, -56], [-50.2, -47.6], [-51.6, -43], [-51.6, -36], [-52, -33.3, .5], [-53.6, -32.2, .5], [-55.4, -28], [-54.2, -21], [-50.4, -15], [-49.9, -4], [-50.4, 8], [-49.8, 19], [-49.2, 28], [-51, 35], [-55.2, 40.4], [-55, 47], [-53.4, 54], [-52.6, 63], [-51.7, 71], [-51.4, 78.5], [-48.6, 88], [-45.7, 98], [-43.6, 104.4]];
 const go = async (w, what, way, y) => { for (const [i, [x, z, near = .7]] of way.entries()) { await w.e.walk(x, z, near, 14, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .6 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; ${w.text(v)}`); } const v = await w.is(); return w.check(what, y === undefined || Math.abs(v.y - y) < .4, w.text(v)); };
 /** through the workshop: from the foot of its steps up to its deck, and out into the street */
 const PASSAGE = [[-43.2, 107.3], [-46.4, 107.6], [-51, 108.2], [-56.5, 108.8]];
@@ -19,6 +19,16 @@ export default [
   }],
   // the river's side of the three houses, and the corner over the gorge
   ['water', 100, async (w) => { await w.put([-55, Y, -21], w.WEST, 1500); await go(w, 'round the houses on the river\'s side to the fall', [[-60.8, -20], [-65.6, -14], [-69, -4, .5], [-69, 4], [-69.4, 8.4], [-65, 14.6]], 64); await go(w, 'and along the rail to the way', [[-63.6, 26], [-63.6, 38], [-56, 41]], 64); }],
+  // off the kerb into the river: he gets out again, left alone or by keys. And over the fall: 50 m down, and he is set back unharmed or finds a way
+  ['river', 150, async (w) => {
+    const here = () => w.p.evaluate(() => { const { hero } = window.one.game; return { st: hero.st, x: hero.pos.x, y: hero.pos.y, z: hero.pos.z, hp: Math.round(window.one.game.fight.fighter.hp) }; }), said = (v) => `${v.st} ${v.x.toFixed(1)}, ${v.y.toFixed(1)}, ${v.z.toFixed(1)}, hp ${v.hp}`;
+    for (const [i, [x, z]] of [[-46.4, -60], [-50, -50], [-55, -38.4], [-65, -15], [-68.4, 2]].entries()) {
+      await w.put([x, Y, z], w.WEST, 700); await w.p.keyboard.down('KeyW'); await w.wait(900); await w.key('Space'); await w.wait(900); await w.p.keyboard.up('KeyW'); await w.wait(300); const wet = await here(); let v = wet, t = 0; if (i % 2) await w.p.keyboard.down('KeyS');
+      for (; t < 14 && !(v.st === 'move' && v.y > 63.9); t += .25) { await w.wait(250); v = await here(); } if (i % 2) await w.p.keyboard.up('KeyS');
+      w.check(`from ${x}, ${z} into the river, and ${i % 2 ? 'by keys' : 'left alone'} he is out again`, wet.y < 63.8 && v.st === 'move' && v.y > 63.9 && v.hp > 0, `wet ${said(wet)}; after ${t.toFixed(1)} s ${said(v)}`);
+    }
+    await w.put([-77.5, 62.9, 3], w.SOUTH, 400); await w.p.keyboard.down('KeyW'); let low = Infinity; for (let i = 0; i < 24; i++) { await w.wait(250); low = Math.min(low, (await here()).y); } await w.p.keyboard.up('KeyW'); await w.wait(9000); const v = await here(); w.check('swept over the fall he lives, and stands on ground he can walk', v.hp > 0 && v.st === 'move', `lowest ${low.toFixed(1)}; ${said(v)}`);
+  }],
   ['leaps', 170, async (w) => {
     const S = w.SOUTH, N = w.NORTH, E = w.EAST, W = w.WEST;
     for (const [what, x, z, turn, low] of [['the rail at the fall', -69.4, 9, S, 63], ['the corner over the gorge', -66.8, 10, S, 63], ['the rail over the gorge', -64.6, 24, W, 63], ['the same between two posts', -64.6, 18.6, W, 63], ['the same by its end', -64.4, 40, W, 63], ['the rail on the deck', -59.6, 48, W, 63], ['the deck farther on', -57, 66, W, 63], ['the boards behind the workshops', -50.6, 90, W, 63],

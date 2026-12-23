@@ -4,7 +4,7 @@ import type { Solid } from '../../src/core/place';
 import { card as foundry } from '../../src/districts/foundry/card';
 import { card } from '../../src/districts/river-bank/card';
 import { people } from '../../src/districts/river-bank/people';
-import { BACKS, DOOR, FENCES, LANES, LEDGE, LINE, QUAYS, RAIL, RISE, RIVERS, SEATS, STEPS, Y, down, guards, pairs } from '../../src/districts/river-bank/plan';
+import { BACKS, DOOR, FENCES, KERB, LANES, LEDGE, LINE, QUAYS, RAIL, RISE, RIVERS, SEATS, STEPS, WIDE, Y, down, guards, pairs } from '../../src/districts/river-bank/plan';
 import { bankSolids, shapes } from '../../src/districts/river-bank/shapes';
 import { card as riverside } from '../../src/districts/riverside/card';
 import { LANE_PROPS } from '../../src/look/catalogue/lane';
@@ -29,9 +29,11 @@ test('its two ends lie where the bridge\'s landing and the workshop\'s passage e
   const out = to(foundry, card.id); expect(Math.hypot(out.at.x - south!.at.x, out.at.z - south!.at.z)).toBeLessThan(2.6); expect(Math.abs(out.at.y - south!.at.y)).toBeLessThan(.1);
 });
 test('the steps go down from the deck, none higher than a foot\'s step, to where the way begins', () => {
-  expect(RISE).toBeLessThan(.2); const tops = ALL.filter((b) => b.tone === 'floor').map((b) => b.y + b.hy); expect(tops).toHaveLength(STEPS.n - 1); [DOOR.deck, ...tops, Y].reduce((was, y) => { expect(was - y).toBeCloseTo(RISE); return y; });
+  expect(RISE).toBeLessThan(.2); const tops = ALL.filter((b) => b.tone === 'floor' && Math.abs(b.hx - STEPS.half) < .01).map((b) => b.y + b.hy); expect(tops).toHaveLength(STEPS.n - 1); [DOOR.deck, ...tops, Y].reduce((was, y) => { expect(was - y).toBeCloseTo(RISE); return y; });
   const [x, z] = down(STEPS.n * STEPS.run), [ex, ez] = LINE.at(-1)!; expect(Math.hypot(ex - x, ez - z)).toBeLessThan(1.6);
 });
+test('the ground reaches to the water all along the kerb', () => { for (const [a, b] of pairs(KERB)) for (const [x, z] of line(a, b)) for (const off of [.1, 1, 2]) expect(ALL.some((s) => s.tone === 'floor' && Math.abs(s.y + s.hy - Y) < .01 && within(s, x + off, z)), `${off} m in at ${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(true); });
+test('no slab of the way lies out over the water', () => { for (const [x, z] of LINE.filter(([, z]) => z < 6)) { const i = KERB.findIndex(([, kz]) => kz >= z), [a, b] = [KERB[Math.max(0, i - 1)]!, KERB[Math.max(1, i)]!], l = Math.hypot(b[0] - a[0], b[1] - a[1]); expect(((x - a[0]) * (b[1] - a[1]) - (z - a[1]) * (b[0] - a[0])) / l, `${x.toFixed(1)}, ${z.toFixed(1)}`).toBeGreaterThan(WIDE / 2); } });
 test('every fence and rail holds from end to end', () => {
   for (const [a, b] of FENCES) for (const [x, z] of line(a, b)) expect(wall(x, z, .02), `fence ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeDefined();
   for (const [a, b] of pairs(RAIL)) for (const [x, z] of line(a, b)) expect(wall(x, z, .02), `rail ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeDefined();
