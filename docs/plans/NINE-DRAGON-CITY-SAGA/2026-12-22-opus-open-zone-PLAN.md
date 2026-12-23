@@ -225,7 +225,7 @@ Boss names are the locked story's. Art names in the
 | Row  | District and boss                   | Levels | Needs     | State  |
 |------|-------------------------------------|--------|-----------|--------|
 | D1   | Dragon Gate Square, home, no boss   | 1–3    | O4        | Done   |
-| D2   | West Market (Luk)                   | 1–3    | O4        | Done   |
+| D2   | West Market (Luk)                   | 1–3    | O4        | Live   |
 | D3   | Kitchen Line (Rail King)            | 1–3    | O4        | Live   |
 | D4   | Red Door (Kang)                     | 1–3    | O1        | Live   |
 | D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Live   |
