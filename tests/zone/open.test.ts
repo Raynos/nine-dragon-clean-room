@@ -2,7 +2,7 @@ import { Scene } from 'three/webgpu';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Playing } from '../../pages/one/types';
 import { Mmo } from '../../src/mmo/state';
-import { GROUND } from '../../src/one/m3/ground';
+import { GROUND } from './a-street';
 import { groundAt } from '../../src/one/m3/stair';
 import { Haul } from '../../src/zone/haul';
 import { CHASED, Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
@@ -91,12 +91,6 @@ describe('the open zone', () => {
   it('begins a mission at the door it names, and where the place says so if that door is elsewhere or unknown', async () => {
     for (const [b, own] of [[{ place: 'stair-street', at: 'red-door', word: 'Go in' }, true], [{ place: 'stair-street', at: 'nowhere', word: 'Go in' }, false], [{ place: 'far-away', at: 'red-door', word: 'Go in' }, false]] as const) {
       const { open, mmo } = await zone([missions], { zones: { m1: { begins: b } } }); open.tick(1 / 60); expect(mmo.marks[0].at).toEqual(own ? GROUND.spots!['red-door'].at : GROUND.missions);
-    }
-  });
-  it('sends him to a mission\'s door in another place only once that place is open', async () => {
-    for (const places of [['stair-street'], ['stair-street', 'night-market']]) {
-      const gone: string[] = [], { open, went, r } = await zone([missions], { places, goes: (p, s) => gone.push(`${p}/${s}`), zones: { m1: { begins: { place: 'night-market', at: 'm2-start', word: 'Begin' } } } }); Object.assign(r.hero.pos, GROUND.missions);
-      open.playing.use!()!.press(); expect([went, gone]).toEqual(places.length > 1 ? [[], ['night-market/m2-start']] : [['m1'], []]);
     }
   });
   it('runs a district of the city for as long as he is in it, and not before a fight is over', async () => {

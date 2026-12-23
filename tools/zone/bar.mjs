@@ -106,21 +106,21 @@ async function read(n, last, text, bare) {
         keepers: said(/keepers: \\[([^\\]]*)\\]/g).flatMap((s) => s.split(/[', ]+/).filter(Boolean)), tables: said(/game: '(\\w+)'/g).map((game) => ({ game })), ways: said(/\\bto: '([\\w-]+)'/g).map((to) => ({ to })) };
     }
   } catch (e) { tell(whole(c.id), e); }
-  // on foot: the ways that are open on both sides, the doors to a street that loads by itself, and a part without gates whose ground runs into its neighbour's
+  // on foot: the ways that are open on both sides, and a part without gates whose ground runs into its neighbour's
   const walks = (done) => {
   const joins = {}, join = (a, b, how = '') => { const x = whole(a), y = whole(b); if (x !== y) { (joins[x] ??= {})[y + how] = 1; (joins[y] ??= {})[x + how] = 1; } };
   const boxes = (c) => c.walk ?? [c.box], meet = (a, b) => boxes(a).some((p) => boxes(b).some((q) => ['x', 'y', 'z'].every((k) => Math.min(p.max[k], q.max[k]) - Math.max(p.min[k], q.min[k]) > .3)));
   const ends = EVERY.filter((c) => c.open); // (the ground of a side story too, though it is no district)
   for (const c of ends) {
     for (const w of c.ways ?? []) if (of[w.to]?.open && !locked(w, done) && !(of[w.to].ways ?? []).some((q) => q.to === c.id && locked(q, done))) join(c.id, w.to);
-    for (const w of grounds[c.id]?.ways ?? []) if (w.to === 'stair-street' || (of[w.to]?.open && w.to !== c.id)) join(c.id, w.to, ' (a door)');
+    for (const w of grounds[c.id]?.ways ?? []) if (of[w.to]?.open && w.to !== c.id) join(c.id, w.to, ' (a door)');
     if (c.ways && !c.ways.length) for (const q of ends) if (q !== c && meet(c, q)) join(c.id, q.id);
   }
   return joins; };
-  // Who can be got to in every state: he begins in the stair street, is set down on the square, and travels to each open stop (city-chart.ts)
+  // Who can be got to in every state: he begins on the square, and travels to each open stop (city-chart.ts)
   const stopsOf = (c) => [...Object.keys(c.stops ?? {})], reach = {}; let now;
   for (let k = 0; k <= 20; k++) {
-    settle(by(k)); const joins = walks(by(k)), there = new Set(['stair-street', 'dragon-gate', ...cards.filter((c) => c.open && stopsOf(c).length).map((c) => whole(c.id))]);
+    settle(by(k)); const joins = walks(by(k)), there = new Set(['dragon-gate', ...cards.filter((c) => c.open && stopsOf(c).length).map((c) => whole(c.id))]);
     for (const a of there) for (const b of Object.keys(joins[a] ?? {})) there.add(b.replace(' (a door)', ''));
     for (const a of there) reach[a] ??= k; if (k === n) now = there;
   }

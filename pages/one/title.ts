@@ -4,7 +4,7 @@ import type { Page, Row } from '../../src/menu/data';
 import { Menu } from '../../src/menu/menu';
 import { credits } from '../../src/menu/pages/credits';
 import { settingsPage } from '../../src/menu/pages/settings';
-import { ARRIVES, outOf, partOf, placeName, PLACES, TITLES } from './missions';
+import { ARRIVES, partOf, placeName, TITLES } from './missions';
 
 /** The page opens itself again on the way from one place to the next. Read by index.html before any script is there: no title then, and the last
  *  picture of the place he leaves stands there, going dark, until the next one is drawn */
@@ -21,10 +21,8 @@ export function stands(to: { place?: string; /** where in the big city */ spot?:
 }
 /** Where in the city he comes in, by his save: what loads behind the title */
 export interface Was { /** he has a save */ been: boolean; /** where he stood last. Shut in the middle of a mission: where he stood before it, and at its door he goes on with it */ place: string; /** what it is called there: in the big city that is the district */ called: string }
-export function wasAt(o: { /** the shelf's: his last mission, the place he is in, the place he stood in last */ mission: string | null; stay: string | null; stood: string | null; /** and what that was called */ called?: string; done: (id: string) => boolean }): Was {
-  const { mission } = o, over = !!mission && o.done(mission), open = (x: string | null): string | null => (x !== null && x in PLACES ? x : null);
-  const place = open(o.stay) ?? (over ? outOf(mission) : open(o.stood)) ?? ARRIVES;
-  return { been: !!mission || o.stay !== null, place, called: (place === o.stood && o.called) || placeName(place) };
+export function wasAt(o: { /** the shelf's: his last mission, the place he is in, the place he stood in last */ mission: string | null; stay: string | null; stood: string | null; /** and what that was called */ called?: string }): Was {
+  return { been: !!o.mission || o.stay !== null, place: ARRIVES, called: (o.stood === ARRIVES && o.called) || placeName(ARRIVES) };
 }
 /** index.html has decided it: the address asks for nothing, and he does not come from another place */
 export const titled = (): boolean => document.body.classList.contains('titled');

@@ -7,7 +7,7 @@ import { Open, type Base } from '../../src/zone/open';
 import type { Shelf } from '../../src/zone/saves';
 import { owns } from '../../src/zone/stories/pays';
 import { Run } from '../../src/zone/stories/run';
-import { story as doors } from '../../src/one/stories/stair-street/seven-doors';
+import { story as doors } from '../../src/one/stories/red-door/seven-doors';
 import type { Story } from '../../src/zone/stories/story';
 import { City, Visit } from '../../src/zone/visit';
 import { ring } from '../combat/ring';

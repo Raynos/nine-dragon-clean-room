@@ -41,7 +41,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 .over #credits { text-align: left; right: 450px; } @media (max-width: 700px) { .over #credits { right: 0; bottom: calc(130px + var(--safe-bottom)); } }
 /* (title.ts: the title has the game's name and says what loads; and the last picture of the place he left) */
 body.titled #first, #first[data-place] { background-image: url(./first/city.webp); }
-/* (a district without a picture of its own shows its name on the dark, never another street. The title keeps the city's) */ :where(body:not(.titled)) #first[data-place]:not([data-place="stair-street"]) { background: #0a0c0f center / cover no-repeat; }
+/* (a district without a picture of its own shows its name on the dark, never another street. The title keeps the city's) */ :where(body:not(.titled)) #first[data-place] { background: #0a0c0f center / cover no-repeat; }
 /* (in the middle of a mission: only its name on the dark) */ #first[data-amid] { background: #0a0c0f; }
 body #first[data-place="night-market"]#first { background-image: url(./first/night-market.webp); }
 body #first[data-place="red-door"]#first { background-image: url(./first/red-door.webp); }

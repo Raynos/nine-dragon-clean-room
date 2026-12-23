@@ -1,8 +1,0 @@
-{
-  "sounds": { "mission": "m2", "place": "market" },
-  "up": { "way": "to-square", "zh": "龍門廣場" },
-  "ways": [
-    { "id": "to-stair-street", "from": "west", "name": "Stair street", "to": "stair-street", "spot": "red-door" },
-    { "id": "to-square", "from": { "x": 16, "y": 0, "z": -0.4 }, "name": "Dragon Gate Square", "to": "city", "spot": "dragon-gate/from market" }
-  ]
-}

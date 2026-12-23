@@ -1,11 +1,9 @@
-// What there is to do on the terrace. It is the same place as the stair street (src/one/m3/ground.ts), so it has its id: the missions that begin at the
-// red door begin here too, and the save knows only one. So its contracts are the street's as well: a list of its own here would take away the one he has on.
+// What there is to do on the terrace.
 // (Its people are in people.ts: the street life finds them there by itself.)
 import { OWN } from '../../foes/kinds';
 import { sergeant } from '../../kit/sergeant';
 import { ALONG, inLane, spot } from '../../look/street/where';
 import { each, workOf, type Ground, type Job } from '../../zone/grounds';
-import { TO_ROOMS } from './m3';
 import type { WayOut } from '../../zone/open/ways';
 import { card } from './card';
 import { findsNow } from './finds';
@@ -29,12 +27,14 @@ const beat = deep(2.6, 1.7), turn = deep(7.2, 1.7), guard = (s: number, q: numbe
 const sides = [[-.6, .2], [-.6, 3.2], [9.4, .2], [9.4, 3.2]].map(([s, q]) => deep(s!, q!)), px = sides.map((p) => p.x), pz = sides.map((p) => p.z);
 /** with the spots as the card has them now: after mission 6 they are others */
 export const zoneNow = ({ spots } = card): Ground => ({
-  id: 'stair-street', name: 'Red Door', levels: [1, 3], keeps: 'red-door',
+  id: 'red-door', name: 'Red Door', levels: [1, 3],
   // before the first carts she is up here, at the south end of the rail; until two she is down on the stair.
   // (Not once the theatre lies there: then he himself gets up at that place)
   rares: spots.south && !('heap-top' in spots) ? [{ id: 'red-thread', name: 'Red Thread', from: 2, to: 6, days: 6, at: ['rail'], level: 3, foe: { kind: 'rope_dart', variant: 'red_thread', facing: BACK }, spots: { rail: spots.south.at } }] : [],
   jobs: each<Job>('red-door', 'contract', {
     'red-door.no-toll': (id) => ({ id, name: 'Nobody pays to climb', text: 'Beat the gang on the stair tower', of: 4, counts: (f) => f.den === TOWER, at: up(-17.5, -2) }),
+    'red-door.eight': (id) => ({ id, name: 'Hold the tower', text: 'Beat two gangs on the stair tower', of: 8, counts: (f) => f.den === TOWER, at: up(-17.5, -2) }),
+    'red-door.ten': (id) => ({ id, name: 'Clear the stair', text: 'Beat anyone who fights here', of: 10, counts: (f) => f.den !== '', at: up(-17.5, -2) }),
     // (once the theatre lies there the two who give and take the parcel are gone, and the heap covers the ground he would hold)
     ...('heap-top' in spots ? {} : { 'red-door.parcel': (id) => workOf(id, 'Up to the rail', 'Fetch the parcel from the old one', { kind: 'bring', take: { at: by('old-one'), word: 'Take the parcel' }, give: { at: by('looks-out'), word: 'Hand it over' }, to: 'Bring it to the one at the rail' }) }),
     'red-door.kitchen': (id) => ({ id, name: 'What the kitchens need', text: 'Beat the thieves in the lane', of: 3, counts: (f) => f.den === LANE, at: deep(15.3, 1.6) }),
@@ -57,5 +57,5 @@ export const zoneNow = ({ spots } = card): Ground => ({
   lamps: lampsNow('heap-top' in spots), finds: findsNow('heap-top' in spots),
   missions: spots.door!.at, /* (all of them: the noodle cart's among them, or nobody could eat there) */ spots: { ...spots, 'red-door': spots.door! },
   keepers: ['tailor'],
-  ways: each<WayOut>('red-door', 'way out', { /* up to the homes on the roof beside the theatre, and down again */ 'to-roof': (id) => ({ id, from: spots['roof-door']!.at, name: 'Roof homes', to: 'city', spot: 'red-door/roof', within: true }), 'from-roof': (id) => ({ id, from: ROOF_DOWN, name: 'the terrace', to: 'city', spot: 'red-door/roof-door', within: true }), 'to-stair-street': (id) => ({ id, from: spots.stair!.at, name: 'Stair street', to: 'stair-street', spot: 'red-door' }), /* over the theatre, so only while it stands: later his things are in the room on the stair (src/one/m3/his-room.ts) */ ...('rooms' in spots ? { 'to-rooms': (id) => ({ ...TO_ROOMS, id }) } : {}) }),
+  ways: each<WayOut>('red-door', 'way out', { /* up to the homes on the roof beside the theatre, and down again */ 'to-roof': (id) => ({ id, from: spots['roof-door']!.at, name: 'Roof homes', to: 'city', spot: 'red-door/roof', within: true }), 'from-roof': (id) => ({ id, from: ROOF_DOWN, name: 'the terrace', to: 'city', spot: 'red-door/roof-door', within: true }) }),
 });

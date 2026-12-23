@@ -36,14 +36,14 @@ for (const card of open) (KNOWN.includes(card.id) ? test.fails : test)(`${card.i
       for (const [name, p] of places) {
         const at = c.roof ? p : nav.nearest(p, 2.5); if (!at) continue; const who = `${job.id}, ${c.name}, level ${level}, ${name}`;
         const visit = new Visit(new City(null), null), haul = new Haul(visit, visit.quests.book.get('m1')!); Object.assign(visit.earner.person, { level, told: level }); Object.assign(haul, { shown: level }); fight.fighter.level = level;
-        const save = visit.file.hero.get(jobsPart); save.on[zone.keeps ?? zone.id] = { id: job.id, have: 0 }; Object.assign(r.hero.pos, at); const g = new Grounds({ ...zone, camps: [c], rares: [], jobs: [job] }, fight, visit, haul, new Mmo());
+        const save = visit.file.hero.get(jobsPart); save.on[zone.id] = { id: job.id, have: 0 }; Object.assign(r.hero.pos, at); const g = new Grounds({ ...zone, camps: [c], rares: [], jobs: [job] }, fight, visit, haul, new Mmo());
         let since = 0, slow = 0, close = Infinity; const paid = (): boolean => job.id in save.paid;
         r.run(130, () => {
           Object.assign(r.hero.pos, at); r.fighter.hp = r.fighter.maxHp; const men = fight.foes.filter((f) => f.den === c.id && f.alive), back = visit.city.campBack(c.id, c.respawn);
           for (const f of men) { close = Math.min(close, save.bands[c.id] ? Math.hypot(f.pos.x - at.x, f.pos.z - at.z) : Infinity); f.hit({ amount: 99999, poise: 0, knock: 0, heavy: true, dx: 0, dz: -1 } as never); }
           since = men.length || back > 0 ? 0 : since + 1 / 60; slow = Math.max(slow, since); visit.city.tick(back > 1 ? 1 : 1 / 60); g.tick(1 / 60); return paid() || since > DUE + 3;
         });
-        if (!paid()) faults.push(`${who}: ${save.on[zone.keeps ?? zone.id]?.have} of ${job.of}`); else if (close < 2.5) faults.push(`${who}: one comes out of the air ${close.toFixed(1)} m from him`);
+        if (!paid()) faults.push(`${who}: ${save.on[zone.id]?.have} of ${job.of}`); else if (close < 2.5) faults.push(`${who}: one comes out of the air ${close.toFixed(1)} m from him`);
         seen++; if (process.env.SAYS) appendFileSync(process.env.SAYS, `${who}: ${slow.toFixed(1)} s, ${close.toFixed(1)} m\n`); g.end(); for (const f of [...fight.foes]) fight.remove(f);
       }
     }

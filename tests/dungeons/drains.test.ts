@@ -56,7 +56,7 @@ describe('the main drain', () => {
   }, 120_000);
   it('is entered by a lid as flat as the street, where the way down is and nothing hidden is in reach', () => {
     const s = new Shape(), hatch = card.spots.hatch!.at; lid(s, [hatch.x, hatch.y, hatch.z], 0); expect(s.triangles).toBeGreaterThan(100); expect(OVER).toBeLessThan(0.05);
-    expect(zone.ways).toEqual([expect.objectContaining({ from: 'hatch', to: 'the-drains', after: 'm6' })]); expect(ground.ways![0]!.spot).toBe(`${card.id}/hatch`);
+    expect(ground.ways![0]!.spot).toBe(`${card.id}/hatch`);
     for (const h of zone.finds!.hidden) expect(flat(h.on!.at, hatch), h.id).toBeGreaterThan(1.5);
   });
   it('keeps the same lights from the first picture on, whoever comes and goes: one that is switched away, and nothing lit is drawn for seconds', () => {

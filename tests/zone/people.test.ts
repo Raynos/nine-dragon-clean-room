@@ -7,8 +7,6 @@ import { cityIs } from '../../src/zone/city/now';
 import part, { footing } from '../../src/zone/open/people';
 import type { Zone } from '../../src/zone/open';
 import type { Live } from '../../src/crowd/view';
-import { PEOPLE } from '../../src/one/m3/people';
-import { GROUND } from '../../src/one/m3/ground';
 
 const at = (x: number, z: number) => ({ x, y: 0, z }), hero = at(0, 0);
 const two: People = { stands: [{ id: 'cook', at: at(3, 0), facing: 0, does: 'calls' }, { id: 'eats', at: at(-3, 0), facing: 0, does: 'eat', away: [at(-30, 0)] }], rounds: [{ id: 'porter', along: [at(0, 5), at(0, 15), at(5, 15)], carries: 'pole', stops: [{ at: 0, secs: 1 }, { at: 2, secs: 2, does: 'phone' }] }] };
@@ -22,10 +20,6 @@ test('who walks there and back stops at both ends, with what each stop asks for'
 test('they run from a fight and are back at their places when it is over', () => {
   const crowd = new Crowd(); crowd.add(planOf(two, 'here').plan); run(crowd, 2); const eats = [...crowd.awake].find((a) => a.who.id === 'here/eats')!; expect(eats.pos.x).toBeCloseTo(-3, 1);
   run(crowd, 5, { ...world, danger: [{ x: 0, y: 0, z: 0, r: 1 }] }); expect(eats.pos.x).toBeLessThan(-10); run(crowd, 60); expect(eats.pos.x).toBeCloseTo(-3, 1);
-});
-test('nobody of the stair street lives in the ground of a camp', () => {
-  for (const { residents } of [planOf(PEOPLE, 'stairs').plan]) for (const r of residents) for (const p of [...r.stops.map((s) => s.spot), ...r.walks.flatMap((w) => Array.from({ length: w.pts.length / 4 }, (_, i) => ({ x: w.pts[i * 4]!, z: w.pts[i * 4 + 2]! })))])
-    for (const c of GROUND.camps) expect(p.z > c.box.min.z && p.z < c.box.max.z, `${r.id} in ${c.id}`).toBe(false);
 });
 test('the districts\' people come once, with the city, and not again for the district he is in, whatever its ground is called', async () => {
   const scene = {}, at = SPOTS['west-market/bridge']!.at; let more: () => readonly Live[] = () => []; shares(scene, { joins(m) { more = m; } });

@@ -79,17 +79,10 @@ export const BY_HAND: Readonly<Record<string, readonly Placed[]>> = {
   { name: 'masks', at: spot(5.75, .34), turn: IN + 6 }, { name: 'make-up-mirror', at: spot(7.35, .42), turn: IN }, { name: 'crowns', at: spot(8.6, .36), turn: IN - 8 }, { name: 'red-stool', at: spot(7.75, 1.35), turn: 25, small: true },
   // torn masks on the stair head's two sides, one of them beside him where he comes up, and on the bare end of the theatre's wall
   { name: 'masks-column', at: spot(19.87, 8.62, .06), turn: IN + 90, small: true }, { name: 'masks-scraps', at: spot(17.33, 8.5, .7), turn: IN - 90, small: true }, { name: 'masks-wall', at: spot(3.55, .02, .95), turn: IN, small: true }];
-/** The same street after the Red Door has fallen (src/one/m3/fallen.ts): what stood on the landing at the top lies under the hill, one of the two guardians still looks out of it, and what
- *  people carried out of the theatre stands along the walls of the lower landing */
-const DOWN = -5.1; (BY_HAND as Record<string, readonly Placed[]>)['stair-fallen'] = [...BY_HAND['stair-street']!.filter((q) => q.at[2] > 15), ...([
-  ['drum', -3.85, 14.95, 70], ['costume-chest', -3.9, 17.1, 88], ['crowns', 3.95, 16.35, -90], ['masks', 4.2, 18.75, -90], ['red-stool', 3.2, 16.6, 20], ['pipa', -4.05, 17.95, 90], ['baskets', 3.75, 15.4, 30],
-] as const).map(([name, x, z, turn]): Placed => ({ name, at: [x, DOWN, z], turn, small: name === 'red-stool' || name === 'baskets' || name === 'pipa' })),
-  { name: 'guardian', at: [-.15, -2.75, 9.3], turn: 14, small: true },
-  ...([[-2.3, -5.03, 14.9], [.4, -5.03, 14.9], [-3.5, -2.3, 10.4], [.2, .94, 6.2], [3.6, 4.35, 1.8], [-2.6, 6.6, -1.5], [1.2, 10.42, -8.6]] as const).map(([x, y, z], i): Placed => ({ name: 'paper-lamp', at: [x, y, z], turn: i * 50, small: true }))];
 /** what the kit has itself, hung by hand: paper lanterns along the shops on the right */
 const rows = (b: Block): void => { b.draw('lanterns', [WALL - .34, FOOT + 3.7, 42.2], 0, { seed: 4, open: true, to: [0, .1, -3.6] }); b.draw('lanterns', [WALL - .34, FOOT + 3.75, 38.5], 0, { seed: 7, open: true, to: [0, 0, -3.2] }); };
 const FROM_KIT: Readonly<Record<string, (b: Block) => void>> = {
-  'stair-street': rows, 'stair-fallen': rows,
+  'stair-street': rows,
   [DARK_STREET.id]: darkThings,
   '15.s127': (b) => greens(b, 211, [3.5, -4.7], [[56.6, 1, 6], [62.8, -1, 5], [69.4, 1, 3], [70, -1, 7], [86.8, 1, 5], [84, -1, 6]]),
   '15.s135': (b) => greens(b, 140, [2.6, -4.2], [[54.4, -1, 5], [67, 1, 6], [74.8, -1, 6], [81.4, 1, 3]]),

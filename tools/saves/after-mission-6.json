@@ -14,7 +14,6 @@
     "test-one.mission": "m6",
     "test-one.shown": ["hook","walk","block","cut","dash","offer Slide"],
     "test-one.world": "2",
-    "test-one.stay": "stair-street",
-    "test-one.stood": {"place":"stair-street","at":{"x":0,"y":0.03,"z":2.7},"facing":0}
+    "test-one.stay": "city"
   }
 }

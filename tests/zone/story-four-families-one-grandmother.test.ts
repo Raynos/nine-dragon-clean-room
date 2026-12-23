@@ -11,7 +11,7 @@ import { Carrier } from '../../src/kit/carry';
 import { bodyOf } from '../../src/kit/people';
 import { M } from '../../src/metrics';
 import { Mmo } from '../../src/mmo/state';
-import { story } from '../../src/one/stories/stair-street/four-families-one-grandmother';
+import { story } from '../../src/one/stories/red-door/four-families-one-grandmother';
 import { SideBot } from '../../src/side/bot';
 import type { Playing as Eyes } from '../../src/side/playing';
 import { Haul } from '../../src/zone/haul';

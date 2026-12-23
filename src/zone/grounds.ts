@@ -1,5 +1,5 @@
 // A mission's place once the mission is over: the street is his to walk, its camps fill again, a rare comes by, and there is always a contract.
-// What stands where is the place's own (src/one/m3/ground.ts); this keeps it to the save and tells the screen. It draws nothing.
+// What stands where is the place's own (src/districts/<id>/zone.ts); this keeps it to the save and tells the screen. It draws nothing.
 import { RULES } from '../combat/data';
 import type { Fight } from '../combat/fight';
 import type { Vec } from '../core/hook';
@@ -61,7 +61,6 @@ export interface Ground {
   /** counters where nobody of the place stands: the shops bring a keeper of their own to `<id>-keeper` (src/zone/shops/stand.ts) */ keepers?: readonly string[];
   /** its camps keep the levels that are written here, however weak he is who comes: for a place behind a gate that warns of them (while the story doesn't lead that high: reach.ts) */ fixed?: true;
   /** A dungeon: each gang keeps to its own part and hears nothing of the next one's fight, and whoever is beaten stays away until he comes another time */ closed?: true;
-  /** the name his contract here is kept under, for a place that shares its id with another one that has work of its own */ keeps?: string;
   id: string; name: string; levels: readonly [number, number]; camps: readonly Camp[]; /** none: a place of peace, and what he has taken on elsewhere waits for him there */ jobs: readonly Job[]; /** where work hangs out: after the first contract, which comes by itself, he chooses the next one here. Left out: they all come by themselves */ board?: Vec;
   /** Middles of more quiet ground: within ten metres nobody waits for him, and nobody follows him in. Its stops and counters are quiet by themselves (`quietOf`) */ quiet?: readonly Vec[]; /** where its smith buys and sells */ smith?: Vec;
   rares: readonly Rare[]; /** room for somebody in trouble (src/zone/open/trouble.ts) */ trouble?: TroubleAt; /** its ways out to other places, on foot (src/zone/open/ways.ts) */ ways?: readonly WayOut[];
@@ -120,7 +119,7 @@ const COUNTERS = ['smith', 'trader', 'bench', 'cook', 'noodles', 'tea', 'tailor'
 /** Where nobody follows him: what the place says itself, and by itself every travel stop and every counter. That circle is smaller where a gang, a rare, or work that is a fight has its
  *  place near by, for on quiet ground none of them would come at him */
 export function quietOf(g: Ground): { name: string; at: Vec; r: number }[] {
-  const card = CARDS.find((c) => c.id === (g.keeps ?? g.id)), all = { ...card?.spots, ...g.spots }, t = g.trouble, way = t?.from ?? { x: 0, z: 0, yaw: 0 };
+  const card = CARDS.find((c) => c.id === g.id), all = { ...card?.spots, ...g.spots }, t = g.trouble, way = t?.from ?? { x: 0, z: 0, yaw: 0 };
   const theirs = [...g.camps.flatMap((c) => c.bands.flat().flatMap(({ at }) => [at, ...(c.walks ? [0.25, 0.5, 0.75, 1].map((k) => ({ x: at.x + c.walks!.by.x * k, y: at.y + c.walks!.by.y * k, z: at.z + c.walks!.by.z * k })) : [])])), ...g.rares.flatMap((x) => Object.values(x.spots)),
     ...g.jobs.flatMap(({ work: w }) => (w?.kind === 'hold' ? [w.at, ...w.from] : [])), ...(t?.spots ?? []).map((z) => ({ x: way.x + z * Math.sin(way.yaw), y: t!.floor(z), z: way.z + z * Math.cos(way.yaw) }))];
   return [...(g.quiet ?? []).map((at) => ({ name: 'its own', at, r: QUIET - EDGE })), ...[...Object.keys(card?.stops ?? {}), ...COUNTERS.flatMap((n) => [n, `${n}-keeper`])].flatMap((name) => { const at = all[name]?.at; if (!at) return []; const r = Math.min(QUIET - EDGE, ...theirs.map((p) => far(p, at) - CLEAR)); return r > 1 ? [{ name, at, r }] : []; })];
@@ -207,7 +206,7 @@ export class Grounds {
   }
   private get save() { return this.visit.file.hero.get(jobsPart); }
   /** how far he is with it, if he has it. One for another place is kept there */
-  private key(j?: Job): string { return j?.in ?? this.ground.keeps ?? this.ground.id; }
+  private key(j?: Job): string { return j?.in ?? this.ground.id; }
   /** how he does the one he has, if it is no fight. `Open`'s part for the camps keeps it (src/zone/open/camps.ts) */
   doing: Doing | null = null;
   get begun(): { job: Job; work: Work; have: number; turn: number } | null { const { job } = this, on = job?.work && this.on(job); return job?.work && on ? { job, work: job.work, have: on.have, turn: this.save.done } : null; }

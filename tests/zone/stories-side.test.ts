@@ -16,7 +16,7 @@ import { Rng } from '../../src/core/rng';
 import type { Offer } from '../../src/zone/open';
 import { Side, type SideOf } from '../../src/zone/stories/side';
 import type { Role, Tools } from '../../src/zone/stories/story';
-import { story as doors } from '../../src/one/stories/stair-street/seven-doors';
+import { story as doors } from '../../src/one/stories/red-door/seven-doors';
 
 const PLAIN: Role = doors.roles['gallery-neighbour'], AT = { x: 40, y: 12, z: -60 }, TURN = Math.PI / 2;
 /** the game on ground of its own that is turned a quarter and lies elsewhere, 12 m up; somebody who has understood it presses what the street offers him */

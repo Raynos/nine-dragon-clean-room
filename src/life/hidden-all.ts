@@ -7,7 +7,7 @@ export interface All { /** by its name in the save, `<place>.<id>` */ hidden: Ma
 const secs = (n: number): string => `${n.toFixed(1)} s`;
 const zones = import.meta.glob<Ground | undefined>('../districts/*/zone.ts', { import: 'zone' }), lists = import.meta.glob<Finds | undefined>('../districts/*/finds.ts', { import: 'finds' }), cards = import.meta.glob<{ id: string; name: string } | undefined>('../districts/*/card.ts', { import: 'card' });
 const lamps = import.meta.glob<readonly { id: string; name: string }[] | undefined>('../districts/*/lamps.ts', { import: 'lamps' });
-const others: readonly (() => Promise<Ground>)[] = [async () => (await import('../night/ground')).GROUND, async () => (await import('../one/m3/ground')).free.ground];
+const others: readonly (() => Promise<Ground>)[] = [async () => (await import('../night/ground')).GROUND];
 
 export async function hiddenAll(): Promise<All> {
   const out: All = { hidden: new Map(), places: new Map(), races: new Map() };

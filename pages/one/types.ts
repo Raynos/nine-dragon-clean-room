@@ -100,7 +100,7 @@ type Given = keyof Story | 'says' | 'moves' | 'aboard' | 'ways';
 export interface PlayedGame extends Omit<Game, Given>, Partial<Pick<Game, Given>> { readonly kit: Kit; /** he lies there and does not get up by himself */ readonly lost: boolean; /** the last picture was a film's, and not his own lens's. Left out: it was if the beat has a lens */ readonly filmed?: boolean; tick(p: Playing | null, still: boolean): void; draw(dt: number, between: number, p: Playing | null): void; /** as if nobody had fought here yet */ clean(): void }
 export interface Free {
   /** one of the mission's places; with `open` only its name */ place: string; /** where he comes in, and gets up again after a defeat */ mark: Mark; ground: Ground;
-  /** a place that belongs to no mission: src/zone/places/<id>.ts exports it as `free`, and `?city=<id>` opens it */ open?(host: Host): Promise<PlayedGame>;
+  /** src/zone/places/city.ts exports it as `free` */ open?(host: Host): Promise<PlayedGame>;
   /** once, before he sees it */ opens?(game: Game): Promise<void>; /** what its people say in passing: a scene of the script, `m1/street-after` */ street?: string; /** whose sounds and music it has (src/one/sound.ts), if not those of the mission it comes with. Then that mission's street lines are not said there either */ sounds?: { mission: string; place: string };
   /** beaten there: where he gets up, if not at `mark` */ rise?(at: Vec): Mark; /** where he stands when he has travelled to that spot of it (Base.goes) */ spot?(name: string): Mark | null;
   /** the big city: the ground of the district he is in, which then plays as a place of its own (Open.enters). Null: none. Asked once a tick */ where?(at: Vec): Ground | null;
@@ -120,7 +120,5 @@ export interface Mission {
   /** what is said in the street when all is over, and where he stands if the page is opened after that */ after?: string; ends?: string; /** and what is otherwise there then than when the place was built: a door that he opened */ ended?(game: Game): void;
   /** by beat: the scene whose `retry` line is said each time it begins again */ retry?: Readonly<Record<string, string>>;
   /** the beats in which he has his sword in his hand; in all others it is on his back. Left out: as the beats say */ armed?: readonly string[];
-  /** its place when all is over: his to walk, with camps, a rare and contracts */ free?: Free;
-  /** the same place as a later mission has left it, from when that one is done. To look at it without a save: `?city&after=m6` */ later?: { after: string; free: Free };
   /** beats that are not the real ones yet */ plain?: readonly string[];
 }

@@ -10,12 +10,8 @@ import type { Mission } from '../../../pages/one/types';
 import type { Beat as Listed } from '../run';
 import * as B from './beats';
 import { gate } from './gate';
-import { fallen, free } from './ground';
 import { kang } from './kang';
 import { mat } from './mat';
-import { raceLamps } from '../../life/race-posts';
-import { RACE } from './roof-race';
-import { roofs, roofsFallen } from './roofs';
 import { stair } from './stair';
 
 export const M3 = [
@@ -41,8 +37,8 @@ export const M3 = [
 ] as const satisfies readonly Listed[];
 
 export const mission: Mission = {
-  id: 'm3', beats: M3, places: { stair: { build: stair }, gate: { build: gate }, roofs: { build: async (drift) => { const p = await roofs(drift); return { ...p, lamps: [...p.lamps, ...raceLamps([RACE])] }; } }, 'roofs-fallen': { build: roofsFallen } },
+  id: 'm3', beats: M3, places: { stair: { build: stair }, gate: { build: gate } },
   starts: { 'one-stair': B.oneStair, wardrobe: B.wardrobeFight, climb: B.climb, 'good-evening': B.goodEvening, kang: B.alone(kang), 'one-step': B.oneStep, down: B.down, 'old-stair': B.oldStair, family: B.familyGoes, 'blue-door': B.blueDoor, slip: film('slip', B.slip), slit: B.slit, roar: B.roar, 'to-kang': B.toKang, mat: B.mats(mat), queue: film('queue', B.queue), uniform: B.uniform, hang: B.hang, knock: B.knock },
   scenes: { wardrobe: 'wardrobe', 'good-evening': null, family: 'gate', 'blue-door': null, slip: 'slip', slit: 'lamps', roar: 'no-door', queue: 'queue', uniform: null },
-  retry: { kang: 'again' }, streets: { climb: 'street-before' }, after: 'street-after', ends: 'outside', free, later: { after: 'm6', free: fallen },
+  retry: { kang: 'again' }, streets: { climb: 'street-before' }, after: 'street-after', ends: 'outside',
 };

@@ -1,5 +1,0 @@
-{
-  "ways": [
-    { "id": "drains", "from": "hatch", "name": "the Drains", "level": 12, "to": "the-drains", "after": "m6" }
-  ]
-}

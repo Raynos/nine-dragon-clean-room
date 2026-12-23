@@ -1,9 +1,6 @@
 // What the night market has besides mission 1's hall: a trader's table by the way in, a corner to play in and a quiet walk along the light well, both
 // passages with their shops, and one gap in the northern row from which one looks out over the gorge. Only the stall he fell through is still a heap.
-import { TRADER, box, hall } from './hall';
-import { wayUp } from './way-up';
-import card from '../../districts/night-market/place.json';
-import { leads, type WayOut } from '../zone/open/ways';
+import { TRADER, box } from './hall';
 import * as THREE from 'three/webgpu';
 import { between } from '../core/breath';
 import type { Solid } from '../core/place';
@@ -15,7 +12,6 @@ import { LAID, STANDS, marketProps } from '../look/catalogue/market-props';
 import type { Kept } from '../look/market/states';
 import { Green } from '../look/green/green';
 import { TABLE } from '../look/market/hall';
-import { marketBetween } from '../look/market/market';
 import type { NightMarket } from '../look/market/place';
 import { printed, type Print, type PrintName } from '../look/market/prints';
 import { uniform } from '../look/tsl';
@@ -61,9 +57,6 @@ const BOARDS: readonly { name: PrintName; at: V3; turn: number; big?: number }[]
 /** the noodle cart stands further out than in mission 1, so that somebody can stand behind it, and no stool where he eats; before the fish tank one with nothing on it, for the errand */
 export const HERE = [...STANDS.filter((q) => !(q.name === 'stool' && q.at[0] === 9.75) && !(q.name === 'folding-chair' && q.at[0] === 5.1)), { name: 'stool', at: [3.2, 0, 6.42], turn: 10, paint: 'green' } as (typeof STANDS)[number]].map((q) => (q.name === 'noodle-cart' || q.name === 'soup-boiler' ? { ...q, at: [q.at[0], q.at[1], q.at[2] - 0.65] as const } : q));
 
-/** the way to the square, of those in the place's data */
-const UP = (card.ways as readonly WayOut[]).find((w) => w.id === card.up.way);
-
 /** What is laid and hung in the hall out of the art catalogue, and its painted signs. `hung`: those of the hall itself, which may still be on their way from the worker. `feet` and `shade`: what of it stops feet, and light.
  *  `kept`: what lies on the stalls, in parts called `stall 5: whole` */
 export async function laid(hung: readonly Print[] | Promise<readonly Print[]>): Promise<{ things: THREE.Object3D[]; feet: Solid[]; shade: NightMarket['solids']; kept: Kept; power: { value: number } }> {
@@ -81,11 +74,4 @@ export async function laid(hung: readonly Print[] | Promise<readonly Print[]>): 
   const power = uniform(1), signs = await printed(prints, power);
   feet.push(...props.solids.map(({ yaw, ...q }): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } })));
   return { things: [signs, props.mesh, ...meshes, wares.mesh], feet, shade: props.solids, kept: props.kept, power };
-}
-
-/** the market as a place of its own. In the city its shapes come out of a worker (src/districts/night-market/shapes.ts) */
-export async function dressed(): Promise<NightMarket> {
-  const m = await marketBetween(), signs: THREE.Object3D[] = [], up = UP && leads(UP) ? UP : null; hall(m, { up: up && ((s: Shape) => { signs.push(wayUp(s, up.name, card.up.zh)); }) });
-  const { things, feet, shade, kept, power } = await laid(m.prints); m.states.takes(kept); m.ground.solids.push(...feet); m.solids.push(...shade);
-  return Object.assign(m, { things: [...signs, ...things], draw(_dt: number, light: { readonly lit?: number }) { power.value = light.lit ?? 1; } });
 }

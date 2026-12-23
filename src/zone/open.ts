@@ -2,7 +2,7 @@
 // default export is a Part is one; adding it edits nothing else. A part that breaks is put out and named in the console, and the rest goes on.
 //
 //   import type { Part } from '../open';
-//   export default { id: 'noodles', places: ['stair-street'], begin(o) {
+//   export default { id: 'noodles', places: ['city'], begin(o) {
 //     o.marks([{ id: 'noodles', kind: 'shop', at: STALL, name: 'Noodles' }]);
 //     o.offers([{ id: 'eat', at: STALL, word: 'Eat', press: () => o.menu((shut) => page(shut)) }]);
 //     return { tick(dt) {}, draw(dt) {}, end() {} };
@@ -37,7 +37,6 @@ export interface Base {
   /** a window of the part's own: the game stands still while it is on, and the mouse is free */ window(on: boolean): void;
   /** the missions there are to begin, in order */ readonly missions: readonly string[];
   /** which door of the city a mission begins at, if it says so (pages/one/missions.ts, ZONES); `at`: a spot of that place (Ground.spots) */ readonly zones?: Readonly<Record<string, { begins?: { place: string; at: string; word: string } }>>;
-  /** the places that are open now, by name: only these does `goes` reach */ readonly places?: readonly string[];
   /** into that mission ('m2'). He comes back to the city from its end */ mission(id: string): void;
   /** to another place of the city, by its name, and there to that spot (Free.spot) */ goes(place: string, spot?: string): void;
   /** Does that under the dark, as a way inside a big place: it gets dark, his hands and the fight rest, the work is done, and after one tick it is light again. Also when the work fails: then the promise does too */ covered?(work: () => Promise<void> | void, /** a journey: where to, by its spot, and what its sign says. Then the picture of that part stands there meanwhile and not the plain dark */ to?: { place: string; spot?: string; name: string }): Promise<void>;

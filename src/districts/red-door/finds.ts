@@ -1,5 +1,4 @@
-// What there is to find round Red Door's terrace, and where one looks out from. The place has the stair street's id (zone.ts), and that one has a list of
-// its own (src/one/m3/ground.ts): so every id here begins with "terrace".
+// What there is to find round Red Door's terrace, and where one looks out from.
 import { ALONG } from '../../look/street/where';
 import type { Finds } from '../../zone/finds';
 import { card } from './card';

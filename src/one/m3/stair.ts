@@ -21,7 +21,6 @@ import { dice } from '../../look/stand/street';
 import { behind } from '../../look/towers/behind';
 import bin from './city/towers.bin?url';
 import list from './city/towers.json';
-import { drawHeap, HEAP, heapSolids } from './fallen';
 import { sign } from './signs';
 import { goldBird } from './door-gold';
 
@@ -67,7 +66,6 @@ export const PLAN: StreetPlan = {
 };
 
 /** the same street after mission 6: the theatre is gone, and the houses beside it stand */
-export const FALLEN: StreetPlan = { ...PLAN, id: 'stair-fallen', fronts: PLAN.fronts.filter((f) => !f.id.startsWith('theatre')) };
 
 const RED: Paint = { scan: 'wood-planks', tint: [0.62, 0.05, 0.035], wet: 0.25, grime: 0.35 }, DARK: Paint = { scan: 'wood-dark', tint: [0.6, 0.4, 0.3], grime: 0.4 }, BRASS: Paint = { scan: 'plain', tint: [0.72, 0.47, 0.16], metal: 1, wet: 0.7 }, CARPET: Paint = { scan: 'plain', tint: [0.24, 0.012, 0.014], wet: 0 }, PLASTER: Paint = { scan: 'plaster-pink', tint: [0.62, 0.3, 0.24], grime: 0.5 };
 /** lacquer: the one red in the street that is meant to be seen from its foot */
@@ -172,12 +170,11 @@ function loaded(): Shape {
 }
 /** the wardrobe she carries: how wide, how deep and how high it is */
 export const CHEST = sizeOf(looksOf('wardrobe')[0]);
-/** the street as a plan says, and what its houses are like from above. The mission's own is `stair`; whoever lets him up on the roofs begins from here (roofs.ts) */
+/** the street as a plan says, and what its houses are like from above */
 export async function stairOf(plan: StreetPlan): Promise<PlaceParts & Pick<StreetLook, 'roofs' | 'hung'>> {
-  const down = plan.id === FALLEN.id, ruin = (b: Block): void => { own(b); drawHeap(b.walls, (s) => { door(false, s, [1]); }); };
   // (the city over the roofs: city-bake.ts)
   const beyond = await behind(bin, list, { awake: [1.1, 1], asleep: [0.08, 0.5] }, 18.95, 1.6);
-  const { look, solids, lamps, things: signs, lens, roofs: tops, hung } = streetLook(plan, down ? ruin : theatre), { half, high } = STAIR.door, { z: back, x: side } = STAIR.lobby;
+  const { look, solids, lamps, things: signs, lens, roofs: tops, hung } = streetLook(plan, theatre), { half, high } = STAIR.door, { z: back, x: side } = STAIR.lobby;
   const state = { door: 'up', fell: -1, fresh: true, hung: -1, wardrobe: [STAIR.wardrobe.x, middle.y, STAIR.wardrobe.z, STAIR.wardrobe.yaw] as number[], cart: [1.7, middle.y, 19.3, 0, 0] as number[] | null }, away = (m: THREE.Matrix4): void => { m.makeTranslation(0, -4000, 0); };
   const old = { shape: door(true), at(now: number, m: THREE.Matrix4): void {
     if (state.door === 'gone') { away(m); return; } if (state.door === 'up') { state.fell = -1; m.identity(); return; }
@@ -192,28 +189,28 @@ export async function stairOf(plan: StreetPlan): Promise<PlaceParts & Pick<Stree
   const chest = { shape: piece(looksOf('wardrobe')[0], 7), at(_now: number, m: THREE.Matrix4): void { const [x, y, z, yaw] = state.wardrobe; m.makeRotationY(yaw).setPosition(x, y, z); } };
   const cart = { shape: loaded(), at(_now: number, m: THREE.Matrix4): void { const c = state.cart; if (!c) { away(m); return; } m.makeRotationFromEuler(new Euler(c[4], c[3], 0, 'YXZ')).setPosition(c[0]!, c[1]!, c[2]!); } };
   const north = (x0: number, x1: number, y0: number) => block(x0, x1, y0, 12, -0.3, 0);
-  const things = down ? [...beyond, ...signs, sign('odds', [W - 0.22, groundAt(16.2) + 0.36, 16.2], -Math.PI / 2, 0.22)] : [...beyond, ...signs, sign('theatre', NAME), sign('tonight', [2.35, 1.5, 0.05]), sign('cloakroom', [-STAIR.lobby.x + 0.14, 2.3, -4.2], Math.PI / 2), sign('odds', [W - 0.22, groundAt(6.2) + 0.36, 6.2], -Math.PI / 2, 0.22)];
+  const things = [...beyond, ...signs, sign('theatre', NAME), sign('tonight', [2.35, 1.5, 0.05]), sign('cloakroom', [-STAIR.lobby.x + 0.14, 2.3, -4.2], Math.PI / 2), sign('odds', [W - 0.22, groundAt(6.2) + 0.36, 6.2], -Math.PI / 2, 0.22)];
   return {
-    roofs: tops, hung, things, look: { ...look, movers: down ? [chest, cart] : [old, fresh, chest, cart] }, solids: down ? [...solids, ...heapSolids().filter((b) => b.tone === 'floor')] : [...solids, { x: 0, y: 3.8, z: 1.25, hx: 3.1, hy: 0.1, hz: 1.25 }, { x: 0, y: 4.45, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, { x: 0, y: -0.2, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, ...[-1, 1].map((a) => ({ x: a * (side + 0.1), y: 2.2, z: back / 2, hx: 0.1, hy: 2.3, hz: -back / 2 })), { x: 0, y: 2.2, z: back - 2.6, hx: side, hy: 2.6, hz: 0.1 }], lamps,
+    roofs: tops, hung, things, look: { ...look, movers: [old, fresh, chest, cart] }, solids: [...solids, { x: 0, y: 3.8, z: 1.25, hx: 3.1, hy: 0.1, hz: 1.25 }, { x: 0, y: 4.45, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, { x: 0, y: -0.2, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, ...[-1, 1].map((a) => ({ x: a * (side + 0.1), y: 2.2, z: back / 2, hx: 0.1, hy: 2.3, hz: -back / 2 })), { x: 0, y: 2.2, z: back - 2.6, hx: side, hy: 2.6, hz: 0.1 }], lamps,
     lights: { clock: 18.95, rain: 1.5, faces: 3 },
     lens: lens.map((b) => ({ ...b, tone: 'wall' })), ground: { solids: [
-      block(-W, W, -1, 0, 0, shelf, 'floor'), ...(down ? [] : [block(-side, side, -1, 0, back, 0, 'floor')]), ...steps(0, middle.y, middle.z, '-z', upper.n, upper.rise, upper.run, W), block(-W, W, middle.y - 1, middle.y, middle.z, middle.to, 'floor'), ...steps(0, foot.y, foot.z, '-z', lower.n, lower.rise, lower.run, W), block(-W, W, foot.y - 1, foot.y, foot.z, 47, 'floor'),
+      block(-W, W, -1, 0, 0, shelf, 'floor'), block(-side, side, -1, 0, back, 0, 'floor'), ...steps(0, middle.y, middle.z, '-z', upper.n, upper.rise, upper.run, W), block(-W, W, middle.y - 1, middle.y, middle.z, middle.to, 'floor'), ...steps(0, foot.y, foot.z, '-z', lower.n, lower.rise, lower.run, W), block(-W, W, foot.y - 1, foot.y, foot.z, 47, 'floor'),
       // the table at the lower end and the stand with tonight's plays: whoever walks here must not walk through them
       ...handSolids(plan.id).map((b) => ({ ...b, tone: 'wall' as const })),
       // the houses, and the street's lower end
       block(-W - 1, -W, foot.y - 1, 12, 0, 47), block(W, W + 1, foot.y - 1, 12, 0, 47), block(-W, W, foot.y - 1, 6, 46.9, 47.9),
-      // the theatre's front, and its hall; or the hill
-      ...(down ? heapSolids() : [north(-W - 1, -half, 0), north(half, W + 1, 0), north(-half, half, high), block(-side - 0.5, -side, 0, 5, back, 0), block(side, side + 0.5, 0, 5, back, 0), block(-side, side, 0, 5, back - 0.5, back), block(-side, side, 4.4, 5, back, 0)]),
+      // the theatre's front, and its hall
+      north(-W - 1, -half, 0), north(half, W + 1, 0), north(-half, half, high), block(-side - 0.5, -side, 0, 5, back, 0), block(side, side + 0.5, 0, 5, back, 0), block(-side, side, 0, 5, back - 0.5, back), block(-side, side, 4.4, 5, back, 0),
     ] },
     marks: {
       start: { at: { x: 0.6, y: foot.y + 0.05, z: 41 }, facing: Math.PI }, wardrobe: { at: { x: 0.4, y: foot.y + 0.05, z: 31.5 }, facing: Math.PI }, landing: { at: { x: 0.6, y: middle.y + 0.05, z: 17.5 }, facing: Math.PI },
       kang: { at: { x: 0, y: 0, z: 0.62 }, facing: 0 }, 'before-kang': { at: { x: 0, y: 0.05, z: 2.4 }, facing: Math.PI }, 'kang-start': { at: { x: 0, y: 0.05, z: 3 }, facing: Math.PI }, 'kang-foot': { at: { x: 0, y: -0.8, z: 4.9 }, facing: Math.PI },
       sill: { at: { x: 0.3, y: 0.05, z: 1.5 }, facing: Math.PI }, hall: { at: { x: 0.4, y: 0.05, z: -8.6 }, facing: 0 }, mat: { at: { x: 0.55, y: 0.05, z: 0.1 }, facing: 0 }, outside: { at: { x: 0, y: 0.05, z: 1.9 }, facing: Math.PI },
-      // who stands behind a counter, for the free street (src/zone/open/shops.ts)
+      // who stands behind a counter
       smith: { at: { x: W + 0.86, y: foot.y + 0.07, z: 31.2 }, facing: -Math.PI / 2 },
       cook: { at: { x: -W - 0.92, y: foot.y + 0.36, z: 33.3 }, facing: Math.PI / 2 },
     },
-    box: { min: { x: -W, y: foot.y - 1, z: down ? HEAP.end : back }, max: { x: W, y: 3, z: 46.9 } },
+    box: { min: { x: -W, y: foot.y - 1, z: back }, max: { x: W, y: 3, z: 46.9 } },
     states: { show(name, how) {
       if (name === 'door') { state.fresh = how !== 'lies'; state.door = how === 'lies' ? 'down' : how; } else if (name === 'new door') state.hung = how === 'none' ? -1 : Number(how); else if (name === 'wardrobe') state.wardrobe = how.split(',').map(Number); else if (name === 'cart') state.cart = how === 'none' ? null : how.split(',').map(Number); else return false;
       return true;

@@ -106,7 +106,7 @@ jobs:
     timeout-minutes: 6
     strategy:
       matrix:
-        saves: [night-market, new-player, square after-mission-6, red-door old-market]
+        saves: [night-market, new-player, square after-mission-6, red-door]
     steps:
       - uses: actions/checkout@v4
         with:

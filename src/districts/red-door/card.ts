@@ -11,7 +11,6 @@
 //   Only here  a door that is hung anew, a house that comes down, and a street that goes on living at its foot
 //   Sound      an erhu that practises behind a wall, plates in the lane, rain on tin
 //
-// The stair street of mission 3 (src/one/m3) is this district's first free place, on its own. This is the same hill on the city's own floors.
 import type { Box, Card, Way } from '../../zone/city/district';
 import { inLane, spot } from '../../look/street/where';
 import covers from './covers.json';

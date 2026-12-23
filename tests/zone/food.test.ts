@@ -3,7 +3,7 @@ import { Rng } from '../../src/core/rng';
 import { DISHES, priceOf } from '../../src/life/meal';
 import { foePay } from '../../src/zone/pay';
 import { atEnd, eyeOf } from '../../src/zone/open/food';
-import { GROUND } from '../../src/one/m3/ground';
+import { GROUND } from './a-street';
 import type { Shelf } from '../../src/zone/saves';
 import { buffs, gives, lucky, mealOf, stall } from '../../src/zone/shops/food';
 import { City, Visit } from '../../src/zone/visit';
