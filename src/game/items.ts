@@ -57,6 +57,7 @@ const CHAPTER_BASES = {
   // (what a side story pays, by the name its file gives it: story/quests, `pays`)
   'steel-shoulder-plate': { slot: 'coat', name: 'Steel shoulder plate', what: 'A curved plate of door steel on two straps.', picture: 'plate-coat', look: { colour: '#5f666c', accent: '#c9d2d6' } },
   'soft-shoes': { slot: 'boots', name: 'Soft shoes', what: 'Cloth soles. Somebody climbed a net in them, and nobody heard.', picture: 'step-boots', look: { colour: '#24262b', accent: '#8f8a7c' } },
+  'oiled-umbrella': { slot: 'module', name: 'Oiled umbrella', what: 'Oiled paper on bamboo, mended by somebody who works by touch.', picture: 'parts', look: { colour: '#7a5a2e', accent: '#d9b25e' } },
 } as const satisfies Record<string, ChapterBase>;
 
 export const BASES = { ...STANDARD, ...CHAPTER_BASES };
@@ -75,6 +76,7 @@ export const UNIQUE_REWARDS = {
   'next-week': { base: 'carrying-strap', grade: 2, level: 2 },
   'steel-shoulder-plate': { base: 'steel-shoulder-plate', grade: 2, level: 3 },
   'soft-shoes': { base: 'soft-shoes', grade: 2, level: 5 },
+  'oiled-umbrella': { base: 'oiled-umbrella', grade: 2, level: 4 },
 } as const satisfies Record<string, { base: BaseId; grade: Grade; level: number }>;
 export type RewardId = keyof typeof UNIQUE_REWARDS;
 const REWARD_IDS = Object.keys(UNIQUE_REWARDS) as RewardId[];

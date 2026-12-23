@@ -86,6 +86,9 @@ describe('what a mission brings him', () => {
     const s = shelf(), { visit, haul, run } = await open('m3', s); expect(haul.reward('no-such-thing')).toBe(false); expect(haul.reward('steel-shoulder-plate')).toBe(true); expect(haul.reward('steel-shoulder-plate')).toBe(false); run(1);
     const has = (v: Visit): number => [...Object.values(v.gear.worn), ...v.gear.bag].filter((i) => i?.base === 'steel-shoulder-plate').length; expect(has(visit)).toBe(1); visit.keep(); const again = await open('m3', s); expect(has(again.visit)).toBe(1); expect(again.haul.reward('steel-shoulder-plate')).toBe(false);
   });
+  it('gives the oiled umbrella once, for the slot of small things he carries', () => {
+    const g = newGear(), thing = reward(g, 'oiled-umbrella')!; expect(BASES[thing.base]).toMatchObject({ slot: 'module', name: 'Oiled umbrella' }); expect(thing).toMatchObject({ grade: 2, level: 4 }); expect(reward(g, 'oiled-umbrella')).toBeNull(); stow(g, thing); wear(g, thing.id); expect(wornOf(g, 4).luck).toBeGreaterThan(0);
+  });
   it('gives the soft shoes once: boots of level 5 with the breath of such boots', () => {
     const g = newGear(), shoes = reward(g, 'soft-shoes')!; expect(BASES[shoes.base]).toMatchObject({ slot: 'boots', name: 'Soft shoes' }); expect(shoes).toMatchObject({ grade: 2, level: 5 }); expect(reward(g, 'soft-shoes')).toBeNull(); expect(canDiscard(shoes)).toBe(false);
     stow(g, shoes); wear(g, shoes.id); expect(wornOf(g, 5).breath).toBeGreaterThan(0);
