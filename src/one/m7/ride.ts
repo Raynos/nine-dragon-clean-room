@@ -37,8 +37,8 @@ const TAKEN = new Set<number>(); for (const [x, z] of NAMED) { let best = -1, fa
 /** their costumes are clean and new, but no signal colours: each nearer to its own grey */
 export const calm = (c: number): number => { const v = [c >> 16, (c >> 8) & 255, c & 255] as const, y = 0.3 * v[0] + 0.55 * v[1] + 0.15 * v[2]; return v.reduce<number>((n, q) => (n << 8) | Math.round(Math.min(255, (q + (y - q) * 0.4) * 1.15)), 0); };
 
-/** The last one of this mission has more in him than the same man in a gang: a player who goes by the signs needs 60 to 90 s for him, up here alone with him. (With what he has in a gang it was 30 s, with 3.6 times that 51) */
-const FOREMAN = { ...WINCHMAN, hp: WINCHMAN.hp * 4.8 };
+/** The last one of this mission has more in him than the same man in a gang: a player who goes by the signs needs 60 to 90 s for him, up here alone with him. (With what he has in a gang it was 30 s, with 4.8 times that 55 and 59) */
+const FOREMAN = { ...WINCHMAN, hp: WINCHMAN.hp * 5.6 };
 /** where each side of the roof is: over the edge there he comes */
 const FROM: Record<Side, Vec> = { left: { x: 0, y: 0.05, z: -2.4 }, right: { x: 0, y: 0.05, z: 2.4 }, open: { x: -3.4, y: 0.05, z: 0 }, rails: { x: 3.4, y: 0.05, z: 0 }, 'walk-left': { x: 0, y: 0.05, z: -CAR.z - WALK.off }, 'walk-right': { x: 0, y: 0.05, z: CAR.z + WALK.off } };
 

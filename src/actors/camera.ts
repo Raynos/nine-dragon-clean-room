@@ -32,6 +32,8 @@ const ASIDE = [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.7, -1.7, 2.25, -2.25, Math.
 const KEEP = { rate: 8, back: 5, room: 0.5, after: 0.05, near: 1.5, up: 0.3 } as const;
 /** the look point stays this far under a roof or a cloth: hard against a sloping one, every way back from there is shut at once */
 const UNDER = 0.35;
+/** from here up a cloth over him is felt for (m over his feet) */
+const WAIST = 0.45;
 /** Give the player time to start walking after a deliberate camera turn. */
 const FOLLOW_IDLE = 1.6;
 /** so far ahead (s) it feels for walls that will be at its back, and begins to come in before they are */
@@ -199,6 +201,11 @@ export class SpringCamera {
     const base = NECK - M.bodyRadius * lean;
     const room = lerp(UNDER, 2 * M.bodyRadius, lean);
     p.x = feet.x; p.y = feet.y + Math.min(base, pivot); p.z = feet.z;
+    // His head is up in an awning (a leap, a stall he stands on): the eye stays under it, or it would come out on top with the cloth between them.
+    if (!this.riding) {
+      const own = p.y - feet.y - WAIST, under = own > 0 ? this.phys.sweepBall(M.lensRadius, p.x, p.y - own, p.z, 0, 1, 0, own, G_VEIL) : own;
+      if (under < own) { const neck = p.y; p.y += under - own; if (!this.phys.holds(M.lensRadius * .9, p, G_VEIL)) { p.y -= Math.min(under, GAP); return; } p.y = neck; }
+    }
     const up = Math.max(0, pivot - base);
     p.y += Math.min(up, this.sweep(p, 0, 1, 0, up + room * lean, room));
   }
