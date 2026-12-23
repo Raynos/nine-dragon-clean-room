@@ -12,12 +12,12 @@ const SEES = () => {
   return { beat: o.run.beat?.id, phase: o.run.phase, veiled: !!o.veiled, hands: p.hands ?? 'all', talking: !!o.words.talking, replies: !!reply && reply.getBoundingClientRect().width > 0, x: h.pos.x, y: h.pos.y, z: h.pos.z, yaw: g.cam.yaw, t: g.fight.time, hp: Math.round(g.fight.fighter.hp), lost: !!g.lost,
     word: p.prompt?.text ?? null, hold: !!p.prompt?.hold, use: p.use?.()?.word ?? null, to: at(p.to), foes: g.fight.foes.filter((m) => m.alive && !m.yielded && !m.gone).length,
     sledge: sl && { t: sl.t, next: sl.next && { what: sl.next.what, t: sl.next.t }, ducks: sl.ducks, air: sl.air },
-    sung: u && { state: u.state, touches: u.touches, n: k.n, stroke: !!st, true: !!st?.true, left: u.mind.row?.left ?? 9, open: u.mind.open, watches: u.mind.watches, act: !!u.foe.act, x: f.x, z: f.z, how: u.how, clear: g.fight.clear({ x: h.pos.x, y: 1.2, z: h.pos.z }, { x: f.x, y: 1.2, z: f.z }) },
+    sung: u && { state: u.state, touches: u.touches, n: k.n, stroke: !!st, true: !!st?.true, left: u.mind.row?.left ?? 9, open: u.mind.open, bluff: u.mind.bluff, watches: u.mind.watches, act: !!u.foe.act, x: f.x, z: f.z, how: u.how, clear: g.fight.clear({ x: h.pos.x, y: 1.2, z: h.pos.z }, { x: f.x, y: 1.2, z: f.z }) },
     gate: r && { bag: r.bag, boy: r.boy, out: r.out, back: r.back, lets: r.lets, clear: r.clear, steel: r.steel, can: r.can(h.pos) } };
 };
 
-/** Plays one beat till another one is there. `does(s, go, secs)` is asked at every look; the talk, and a loss, are the same everywhere */
-async function beat(w, id, secs, does) {
+/** Plays one beat till another one is there, or `does` says 'stop'. `does(s, go, secs)` is asked at every look; the talk, and a loss, are the same everywhere */
+export async function beat(w, id, secs, does) {
   const e = () => w.e, sees = () => w.p.evaluate(SEES).catch(() => null); let s = await sees();
   if (!s || s.beat !== id) { w.say(`   the page is at ${s?.beat ?? 'nothing'}: opened at ${id}`); if (!(await w.open(`?m=9&at=${id}`))) return false; }
   const from = Date.now(); let losses = 0, was = false, low = Infinity, talked = 0, walks = false, still = from, place = '', over = false, how = '';
@@ -37,7 +37,7 @@ async function beat(w, id, secs, does) {
       continue;
     }
     if (s.hands === 'none' && !s.sledge) { await walk(false); continue; }
-    await does(s, { go, turn, walk, walks }, (Date.now() - from) / 1000);
+    if ((await does(s, { go, turn, walk, walks, losses }, (Date.now() - from) / 1000)) === 'stop') break;
   }
   await e().free(); const last = await sees();
   return w.check(`${id}: he gets through`, over, `${((Date.now() - from) / 1000).toFixed(0)} s, lost ${losses} times, lowest health ${low}, now at ${last?.beat} ${last?.phase}${over ? '' : `: ${JSON.stringify(s)}`}`);
