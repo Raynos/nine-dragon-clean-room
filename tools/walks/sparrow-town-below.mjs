@@ -1,0 +1,31 @@
+// Sparrow Town's second street, the dark stair, and what there is to find in the first. By keys: the six finds and the view; down the city's stairwell to the
+// stair, up its steps and back to the first street; the three guards on their beat and the night carriers, both contracts; and what lies on the beams.
+export const save = 'after-mission-6', as = { level: 14, coins: 100 }, opens = ['sparrow-town'],
+  /** (neither has a travel stop) */ sets = ['sparrow-town-steps', 'sparrow-town-below'].map((id) => [`src/districts/${id}/card.ts`, `id: '${id}',`, `open: true, id: '${id}',`]);
+/** both streets' own frame: s along it, q out from the homes to the drop */
+const at = (s, q, y) => [190.95 + 0.0337 * s - 0.9994 * q, y, 189 + 0.9994 * s + 0.0337 * q], rise = (s) => Math.min(16, Math.max(0, Math.floor((s - 10) / 2 + 1))) * 0.125;
+const UP = (s, q) => at(s, q, 103.05), LOW = (s, q, more = 0.05) => at(s, q, 87 + rise(s) + more), D = 'sparrow-town', B = 'sparrow-town-below';
+const found = (w) => w.p.evaluate(() => (window.one.mmo.area?.found ?? []).map((f) => `${f.word} ${f.have} of ${f.of}`).join(', '));
+const heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
+const path = (w, to) => w.p.evaluate((b) => { const g = window.one.game, h = g.hero.pos, p = g.fight.nav.path({ ...h }, { x: b[0], y: b[1], z: b[2] }, 400_000); return p && p.map((q) => [q.x, q.y, q.z, !!q.drop]); }, to);
+/** he goes along the way-finder's corners; says where he sticks */
+const follows = async (w, what, to) => {
+  const way = await path(w, to); if (!w.check(`${what}: there is a way`, !!way, way ? `${way.length} corners, ${way.filter((q) => q[3]).length} of them down an edge` : 'none')) return false; const from = await w.is();
+  for (const [i, [x, y, z]] of way.entries()) { await w.e.walk(x, z, 0.6, 9, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 1.3 || Math.abs(v.y - y) > 1.6 || v.hp <= 0) return w.check(`${what}: corner ${i} of ${way.length}`, false, `meant ${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)}; is ${w.text(v)}`); }
+  const v = await w.is(); return w.check(`${what}: he is there`, Math.abs(v.y - to[1]) < 1 && Math.hypot(v.x - to[0], v.z - to[2]) < 1.6, `${w.text(from)} to ${w.text(v)}`);
+};
+
+export default [
+  ['arrive', 150, (w) => w.arrives(`${D}/stop`)],
+  ['finds', 200, async (w) => {
+    await w.wait(2500); w.say('   before:', await found(w));
+    for (const [what, s, q] of [['bag by the bench', 2.7, -2.2], ['satchel behind the kegs', 23.6, -4.4], ['kitbag by the hammocks', 28.5, -5.45], ['valise by the beads', 32.3, -5.45], ['parcels at the door', 38.2, -2.25], ['chest behind the drum', 58, -2.15]]) await w.find(UP(s, q), w.WEST, what);
+    await w.put(UP(2.4, 1.6), w.WEST, 1200); const v = await w.until((x) => /Look out/.test(x.use ?? ''), 5); w.check('there is a view over the supper beam', /Look out/.test(v.use ?? ''), w.text(v)); w.say('   after:', await found(w));
+  }],
+  ['down', 170, async (w) => { await w.put(UP(2, 0), w.NORTH, 1500); await follows(w, 'down to the stair', LOW(2.4, 0.2)); }],
+  ['steps', 150, async (w) => { await heals(w); await follows(w, 'up the steps', LOW(43, 0.4)); await follows(w, 'and down again', LOW(2.4, 0.2)); }],
+  ['up', 170, async (w) => { await w.put(LOW(2.4, 0.2), w.NORTH, 900); await follows(w, 'back up to the first street', UP(2, 0)); }],
+  ['guards', 170, async (w) => { await heals(w); await w.gang(`${B}.patrol`, LOW(26, 0.2), w.NORTH); }],
+  ['carriers', 220, async (w) => { await heals(w); await w.gang(`${B}.night`, LOW(43.5, 0.2), w.SOUTH); }],
+  ['beams', 120, async (w) => { await w.find(LOW(39, -1.2, 3.35), w.WEST, 'valise on the beams'); await w.find(LOW(2.9, -2), w.WEST, 'bundle behind the crates'); w.say('   after:', await found(w)); }],
+];

@@ -6,6 +6,7 @@ import type { Gambling } from '../../life/table-look';
 import type { Ground } from '../../zone/grounds';
 import { card } from './card';
 import { TRIED } from './dressing';
+import { finds } from './finds';
 import { BAYS, FLOOR, LEAN, NORTH, OUT, spot } from './where';
 
 const STRIP = 'sparrow-town.strip', MID = 47, RAD = Math.PI / 180;
@@ -19,7 +20,7 @@ export const BEADS: Gambling = { spot: { id: 'sparrow beads', at: at((BAYS[5]!.f
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [13, 15], spots: card.spots, rares: [], board: card.spots.board!.at, tables: [BEADS],
   rounds: [{ id: 'sparrow-town.rivets', name: 'The bad rivet', word: 'Find the bad rivet', start: at(TRIED.from + 1, 1.05), facing: OUT * RAD, from: at(TRIED.from, TRIED.z, TRIED.y), to: at(TRIED.to, TRIED.z, TRIED.y), heads: TRIED.heads, finds: 3, medals: { bronze: 75, silver: 50, gold: 32 } }],
-  finds: { views: [], hidden: [{ id: 'kegs', look: 'satchel', on: lies(23.6, -4.4), holds: { pockets: 14 } }] },
+  finds,
   camps: [{ id: STRIP, name: 'Strip crew', level: 14, respawn: 60, mark: at(MID, 0), box: { min: { x: Math.min(low.x, high.x), y: FLOOR - 1, z: low.z }, max: { x: Math.max(low.x, high.x), y: FLOOR + 3, z: high.z } }, bands: [
     [man('baton', -1.6, .7), man('shield', .6, -.9), man('rifle', 3.4, .8)],
     [man('shield', -1.4, -.6), man('lampbreaker', .9, 1), man('baton', 1.2, -1.2), man('baton', 3.6, .3)],
@@ -32,4 +33,3 @@ export const zone: Ground = {
     { id: 'sparrow-town.six', name: 'And stay away', text: 'Beat them and those who come after', of: 6, counts: from, at: at(MID, 0) },
   ],
 };
-function lies(x: number, z: number): { at: ReturnType<typeof at>; facing: number } { return { at: at(x, z), facing: (LEAN + 90) * RAD }; }
