@@ -15,8 +15,9 @@ export const M7 = [
   /** the red door in its frame, the counter, the drain, the drone */
   { id: 'sill', place: 'heap', step: 'knocking', goal: true, loads: 'gap' },
   { id: 'roll-call', place: 'gap', step: 'missing', goal: true },
-  { id: 'good-news', place: 'gap', step: 'fei', goal: true, after: goodNews.skip },
-  { id: 'faces', place: 'gap', step: 'faces', goal: true },
+  { id: 'good-news', place: 'gap', step: 'fei', goal: true, after: goodNews.skip, loads: 'lift' },
+  /** over from the plank onto the company's lift, the forty under the glass, and the first two who find him there */
+  { id: 'faces', place: 'lift', step: 'faces', goal: true },
   { id: 'forty', place: 'gap', step: 'forty', goal: true, after: forty.skip },
   { id: 'glide', place: 'gap', step: 'glide', goal: true },
   { id: 'frame', place: 'gap', step: 'knock', goal: true, after: frame.skip },

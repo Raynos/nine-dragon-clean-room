@@ -6,6 +6,8 @@ import { black, type Goes, walks } from '../plain';
 import { M7, type M7Beat } from './beats';
 import { gap, ground, IN } from './gap';
 import { down, inside } from './inside';
+import { lift } from './lift';
+import { faces } from './ride';
 import { lifts, slabs, there } from './slabs';
 import { chat } from './talk';
 
@@ -13,7 +15,8 @@ import { chat } from './talk';
 const book: Beat = ({ game }) => {
   slabs.put(false); slabs.lay(game); const c = there(game), talk = chat(game, 'book', { who: { fong: c.has('fong')!, yun: c.has('yun')! } }), { at } = game.marks.talk; let near = false;
   // (he walks up to them himself: the talk begins when he is there)
-  const playing: Goes = {
+  const playing: Goes & { readonly todo: { text: string } | null } = {
+    get todo() { return near ? null : { text: 'Go up to Yun' }; },
     get hands() { return near ? 'none' as const : 'walk' as const; }, to: at, get lens() { return near ? talk.lens : undefined; }, draw: (dt, k) => talk.draw?.(dt, k), stop: () => talk.stop(),
     skip() { if (near) talk.skip?.(); else { near = true; game.put('talk'); } },
     tick(dt) { const p = game.hero.pos; if (near) return talk.tick(dt); near = Math.hypot(p.x - at.x, p.z - at.z) < 1.1 && Math.abs(p.y - at.y) < 1; return 'on'; },
@@ -29,13 +32,14 @@ const wayIn: Beat = (c) => {
 };
 
 const STARTS: Record<M7Beat, Beat> = {
-  book, slabs: lifts, 'way-in': wayIn, 'way-down': down(false), sill: down(true), 'roll-call': black(), 'good-news': black(), faces: black(), forty: black(), glide: black(), frame: black(),
+  book, slabs: lifts, 'way-in': wayIn, 'way-down': down(false), sill: down(true), 'roll-call': black(), 'good-news': black(), faces, forty: black(), glide: black(), frame: black(),
 };
 /** the story's level for it (story/quests/m7.json) */
 const LEVEL = 7;
 
 export const mission: Mission = {
-  id: 'm7', beats: M7, starts: STARTS, places: { gap: { build: gap }, heap: { build: inside } },
+  id: 'm7', beats: M7, starts: STARTS, places: { gap: { build: gap }, heap: { build: inside }, lift: { build: lift } },
   async opened(game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'gap') ground(game); },
-  plain: ['roll-call', 'good-news', 'faces', 'forty', 'glide', 'frame'] satisfies M7Beat[],
+  scenes: { sill: 'bottom', 'roll-call': null, faces: 'lift', forty: null },
+  plain: ['roll-call', 'good-news', 'forty', 'glide', 'frame'] satisfies M7Beat[],
 };

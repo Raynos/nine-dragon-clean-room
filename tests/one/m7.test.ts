@@ -2,6 +2,7 @@
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import type { Beat, Cue, Game, Playing } from '../../pages/one/types';
+import { Bot, ORDINARY } from '../../src/combat/bot';
 import { Fight } from '../../src/combat/fight';
 import type { Vec } from '../../src/core/hook';
 import { Physics } from '../../src/core/physics';
@@ -15,6 +16,8 @@ import { M } from '../../src/metrics';
 import { mission } from '../../src/one/m7';
 import { M7 } from '../../src/one/m7/beats';
 import { heapIn } from '../../src/one/m7/inside';
+import { car, PLANK, STOPS } from '../../src/one/m7/lift';
+import { rideIn, STAND } from '../../src/one/m7/ride';
 import { NOD, slabs } from '../../src/one/m7/slabs';
 import { Run } from '../../src/one/run';
 import { City, Visit } from '../../src/zone/visit';
@@ -51,4 +54,18 @@ it('goes from the book over the slabs down to the drone', { timeout: 60_000 }, a
   }
 
   expect(run.beat.id).toBe('roll-call'); expect(least, 'nobody falls through the hill').toBeGreaterThan(-0.3); expect(slabs.next).toBe(2); expect(NOD.every).toBeGreaterThan(NOD.at + NOD.give);
+});
+
+it('goes from the plank onto the roof, counts the forty, holds the two with the hooks, and is at the second bridge', { timeout: 60_000 }, async () => {
+  const g = await open('lift'), { hero, fight } = g, p = await (mission.starts.faces as Beat)({ game: g, fresh: true, tries: 0 } as unknown as Cue), ride = rideIn(g as unknown as Game)!, bot = new Bot(fight, ORDINARY, 7, { ranged: false, hook: false, heavy: true }); let t = 0, on = 0, least = 9, state = 'on', got = 0;
+  for (; t < 150 && state === 'on'; t += M.tick) {
+    const { hand } = g; let { look } = g, own = false; hand.now += M.tick; hand.move.x = hand.move.y = 0;
+    if (!ride.aboard) { look = { yaw: Math.PI, pitch: 0 }; hand.to(hero.pos, 0, -1.6, look, 1); if (hero.grounded && hero.pos.z > PLANK.z1 - 0.5) hand.tap('jump'); }
+    else if (!ride.up.length) { on ||= t; const left = STAND.map((s, i) => ({ s, i })).filter(({ i }) => !ride.seen.has(i)).sort((a, b) => Math.hypot(a.s.at[0] - hero.pos.x, a.s.at[1] - hero.pos.z) - Math.hypot(b.s.at[0] - hero.pos.x, b.s.at[1] - hero.pos.z))[0]; if (left) hand.to(hero.pos, left.s.at[0] * 0.8, left.s.at[1] * 0.7, look, 1); got = ride.seen.size; }
+    else { own = true; bot.think(); }
+    fight.tick(own ? bot.hand : hand, own ? bot.look : look); for (const e of [...g.extras] as { tick?(dt: number): void }[]) e.tick?.(M.tick); state = p.tick(M.tick); if (ride.aboard) least = Math.min(least, hero.pos.y);
+    if (hero.pos.y < -8) { hero.teleport({ x: 2.4, y: 0.05, z: 1 }); }
+  }
+  if (process.env.SAY) process.stdout.write(`RIDE aboard ${on.toFixed(1)} s, counted ${got}, ${ride.up.length} came, over at ${t.toFixed(1)} s, car at ${car.up.toFixed(1)}, hp ${(fight.fighter.hp / fight.fighter.maxHp).toFixed(2)}, lowest ${least.toFixed(1)}\n`);
+  expect(state).toBe('done'); expect(on).toBeGreaterThan(0); expect(got).toBeGreaterThan(20); expect(ride.up.length).toBe(2); expect(car.up).toBeCloseTo(STOPS[1], 0);
 });

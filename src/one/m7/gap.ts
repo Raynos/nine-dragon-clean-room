@@ -17,6 +17,7 @@ import { ACROSS, airAt, around, carried, dressed, sloping } from '../m6/city';
 import { laid, painted, type Put } from '../m6/furnish';
 import { BLOCK } from '../m6/ground';
 import { slabs } from './slabs';
+import { broken, things } from './strewn';
 
 /** the hill as the falls keep it, in this place's own frame (the way and the way in as in the recording) */
 export const HILL: Mound = { x: 0, z: 0, turn: 180, base: 0, ...H, way: { u: -5, from: -16.6, to: -8.4, wide: 1.8 }, mouth: { u0: -8.75, u1: -6.75, v0: -8.75, v1: -6.75, deep: 4, fall: 0.7, high: 2.2 } };
@@ -31,6 +32,7 @@ const mark = (x: number, y: number, z: number, facing: number): Mark => ({ at: {
 const lo = (b: Solid): V3 => [b.x - b.hx, b.y - b.hy, b.z - b.hz], hi = (b: Solid): V3 => [b.x + b.hx, b.y + b.hy, b.z + b.hz];
 const lights = (all: readonly Solid[]): PlaceParts['solids'] => all.map(({ x, y, z, hx, hy, hz }) => ({ x, y, z, hx, hy, hz }));
 const DARK: Paint = { scan: 'concrete-dark', tint: [1.1, 1.05, 1], grime: 0.9 }, OLD: Paint = { scan: 'concrete-stained', tint: [0.95, 0.84, 0.72], grime: 0.8 }, BRICK: Paint = { scan: 'tile-brown', tint: [1.1, 0.72, 0.58], grime: 0.8 }, IRON: Paint = { scan: 'metal-flaking', tint: [0.6, 0.42, 0.34], grime: 0.8 }, PAVE: Paint = { scan: 'paving-granite', grime: 0.6 }, TILE: Paint = { scan: 'tile-worn', tint: [0.8, 0.95, 0.9], grime: 0.8 };
+const EARTH: Paint = { scan: 'concrete-dark', tint: [1.35, 1.16, 0.98], grime: 1 };
 const WARM = [1, 0.74, 0.42] as const;
 
 const HILLS = new WeakSet<Game>();
@@ -71,15 +73,19 @@ export const gap: BuildPlace = async () => {
   const s = new Shape(), city = new Shape(), up = steps(HILL), into = passage(HILL), all: [Solid, Paint][] = [];
   all.push([block(-26, 26, -2, 0, -14 + WALL, 22 + WALL, 'floor'), PAVE], [block(-26, 26, 0, 1.1, 21.6 + WALL, 22 + WALL), OLD], [block(-32, -16, 0, 41, -16 + WALL, 2 + WALL), { ...OLD, tint: [0.8, 0.86, 0.84] }], [block(16, 34, 0, 57, -17 + WALL, 1 + WALL), { scan: 'concrete-boards', tint: [1.05, 0.88, 0.76], grime: 0.7 }], [block(-40, 40, 0, 74, -24 + WALL, -17 + WALL), { scan: 'rock-dark', grime: 0.8 }]);
   for (const [b, p] of all) s.box(lo(b), hi(b), p);
-  drawHeap(s, { dark: DARK, old: OLD, brick: BRICK, iron: IRON }, 420, true); rooms(s, 16, -10, 7.6);
+  // (one ground for all of it: with the two paints of the falls it lay there like a chessboard)
+  drawHeap(s, { dark: EARTH, old: EARTH, brick: BRICK, iron: IRON }, 160, true); broken(s); rooms(s, 16, -10, 7.6);
   // the way up: they have laid treads, and the lowest are worn already; the way in, whose end nobody sees
   up.forEach((b, i) => drawSlanted(s, b, i % 4 === 1 ? { scan: 'wood-planks', tint: [0.8, 0.62, 0.46], grime: 0.7 } : OLD, 0.03)); into.forEach((b, i) => drawSlanted(s, b, i === into.length - 1 ? { scan: 'plain', tint: [0.004, 0.004, 0.005] } : i < 2 ? DARK : i % 3 ? OLD : BRICK));
   // the floor of somebody's kitchen, tiles and all, level on the hill
   const { x0, x1, z0, z1, y } = LEDGE, ledge = block(x0, x1, y - 0.24, y, z0, z1, 'floor'); s.box(lo(ledge), hi(ledge), OLD, { top: TILE, bevel: 0.03 }); for (const x of [x0 + 0.3, x1 - 0.3]) s.box([x - 0.14, 2.6, z1 - 0.5], [x + 0.14, y - 0.24, z1 - 0.2], BRICK);
   // the lamps of the night, still on
   for (const x of [-9, 0, 9]) { const z = 20.5 + WALL; s.box([x - 0.05, 0, z - 0.05], [x + 0.05, 3.4, z + 0.05], IRON); s.box([x - 0.14, 3.3, z - 0.2], [x + 0.14, 3.55, z + 0.1], { scan: 'plain', tint: [1, 0.75, 0.45], glow: 0.7 }); s.lamp({ at: [x, 3.2, z - 0.1], colour: WARM, power: 10, reach: 9, kind: 'lamp' }); }
+  // the lights they dug by: two lanterns at the foot, and two lamps on poles up on the hill
+  for (const [x, z] of [[1.6, 18.3], [-3.4, 18.6]] as const) s.lamp({ at: [x, 0.55, z], colour: WARM, power: 9, reach: 6, kind: 'lamp' });
+  for (const [x, z, to] of [[-2.6, 12.6, 1], [10.6, 10.6, -1]] as const) { const y0 = heapTop(x, z) ?? 3; for (const a of [0, 2.1, 4.2]) s.tube([[x + 0.4 * Math.cos(a), y0 - 0.1, z + 0.4 * Math.sin(a)], [x, y0 + 1, z]], 0.02, IRON, 5); s.tube([[x, y0 + 0.9, z], [x, y0 + 2.3, z]], 0.024, IRON, 6); s.box([x - 0.2, y0 + 2.2, z - 0.1], [x + 0.2, y0 + 2.45, z + 0.1], IRON, { bevel: 0.02 }); s.box([x + to * 0.02 - 0.16, y0 + 2.17, z - 0.08], [x + to * 0.02 + 0.16, y0 + 2.2, z + 0.08], { scan: 'plain', tint: [1, 0.78, 0.45], glow: 1 }); s.lamp({ at: [x + to * 0.3, y0 + 1.95, z + 0.2], colour: WARM, power: 26, reach: 9, kind: 'lamp' }); }
   s.lamp({ at: [IN.x, IN.floor(7.4) + 1.7, 7.4], colour: [1, 0.86, 0.66], power: 5, reach: 5, kind: 'lamp' });
-  const held = carried(BLOCK.down + 1.5), round = new Group(), clock = 6.4, seen = [-10, -4, 0, 5, 10]; city.at([0, 0, WALL - BLOCK.front], 0, () => around(city, -BLOCK.down, painted() ? sloping(held) : held));
+  const held = carried(BLOCK.down + 1.5), round = new Group(), clock = 5.3, seen = [-10, -4, 0, 5, 10]; city.at([0, 0, WALL - BLOCK.front], 0, () => around(city, -BLOCK.down, painted() ? sloping(held) : held));
   if (painted()) {
     const a = airAt(clock, 0.16, 0.5, SUN), old = dressed(seen.map((x): P3 => [x, 1.7, 15 + BLOCK.front]), a, -BLOCK.down, held, { y: 0, x: 26, z0: BLOCK.front - 14, z1: BLOCK.front + 22 }), far = dressed(seen.map((x): P3 => [x, 1.7, 15]), a, 0, [...ACROSS]); old.position.z = WALL - BLOCK.front; far.position.z = WALL; round.add(old, far);
   } else around(city, 0, [...ACROSS]);
@@ -87,12 +93,12 @@ export const gap: BuildPlace = async () => {
   const stairs = Array.from({ length: 24 }, (_, i): Solid => { const z = 16 - i; return block(-12, 12, -1, Math.max(0.05, (heapTop(0, z - 0.5) ?? 0) - 0.5), z - 1, z); }).filter((b) => !(b.z < IN.z0 + 0.5 && b.z > IN.end - 0.5)).concat(Array.from({ length: 5 }, (_, i): Solid[] => { const z = 9 - i, h = (heapTop(0, z - 0.5) ?? 0) - 0.5; return [block(-12, 6.6, -1, h, z - 1, z), block(8.9, 12, -1, h, z - 1, z)]; }).flat());
   const mid = (z0 + z1) / 2;
   return {
-    look: { shapes: { gap: s, city }, movers: slabs.movers() }, things: [...await laid(SAVED), round], ground: { solids: [...all.map(([b]) => b), ledge, ...up.map((b) => slanted(b)), ...into.map((b, i) => slanted(b, i < 1 ? 'floor' : 'wall'))] }, solids: lights([...all.map(([b]) => b), ...stairs]), lamps: s.lamps, lights: { clock, open: 0.5, bearing: SUN },
+    look: { shapes: { gap: s, city }, movers: slabs.movers() }, things: [...await laid(SAVED), ...await things(), round], ground: { solids: [...all.map(([b]) => b), ledge, ...up.map((b) => slanted(b)), ...into.map((b, i) => slanted(b, i < 1 ? 'floor' : 'wall'))] }, solids: lights([...all.map(([b]) => b), ...stairs]), lamps: s.lamps, lights: { clock, open: 5, bearing: SUN },
     marks: {
       start: mark(-4.6, 0, 14.6 + WALL, Math.PI - 0.5), fong: mark(2.1, y, mid - 0.1, 0.35), yun: mark(3.3, y, mid - 0.35, 0.1), talk: mark(2.9, y, z1 - 0.35, Math.PI), mouth: mark(IN.x, heapTop(IN.x, 10) ?? 4.7, 10, Math.PI),
       slab: mark(6.05, heapTop(6.05, 8.2) ?? 6.1, 8.2, Math.PI / 2), foot: mark(5, 0, 17.6, Math.PI), top: mark(0, heapTop(0, -2) ?? 9.6, -2, 0), screen: mark(-13, 0, 24, Math.PI / 2), line: mark(-2, 0, 21, 0), out: mark(IN.x - 1.8, heapTop(5.9, 10.2) ?? 4.6, 10.2, 0), 'kang-door': mark(0, 0, 18, Math.PI),
     }, box: { min: { x: -14, y: -0.5, z: 16.5 }, max: { x: 14, y: 2, z: 28 } },
   };
 };
-/** the sun of that morning: low over the lower town, on the hill's face (degrees of the compass) */
-const SUN = 150;
+/** the sun of that morning: low, and from the side (degrees of the compass). The hour is so early that the lamps of the night still burn */
+const SUN = 128;
