@@ -26,8 +26,8 @@ export function sections({ from, to, out }: (typeof DECKS)[number]): { a: V3; b:
   at(from[0], from[1]); if (from[1] < 6) at(from[0], 6); for (let n = from[0] + 1; n <= to[0]; n++) { at(n, -PIER); at(n, n === to[0] ? to[1] : 6); }
   return cuts.slice(1).map(([b, c], i) => ({ a: cuts[i]![0]!, b: b!, c: c!, d: cuts[i]![1]! }));
 }
-/** where the street has its open edge, and a railing: from an arch and x to an arch and x. Elsewhere a stairwell stands against it */
-export const RAILS = [[[7, 5], [8, -2.2]], [[9, -1.2], [9, 0.5]]] as const;
+/** where the street has its open edge, and a railing: from an arch and x to an arch and x. Along a stairwell too: its wall stands 0.7 m off, and he would fall between them. Only the landings (WAYS_IN) are open */
+export const RAILS = [[[4, 3], [5, 3]], [[7, 5], [8, -0.95]], [[8, 0.7], [9, 0.5]], [[11, 3], [12, -0.8]], [[12, 0.75], [13, 2]]] as const, WAYS_IN = [[8, -0.95, 0.7], [12, -0.8, 0.75]] as const;
 /** all that is drawn and stands here */
 /** the whole gorge under the lid: the city's plain pieces that lie wholly in here are not drawn, gorge.ts draws them (the same numbers in tools/zone/gorge.py). It begins just over the water, which stays the city's to swim in; what stands in the water lies in the boxes of covers.json, between the middles of the waters */
 export const GORGE = { min: { x: -128, y: 11.45, z: 41 }, max: { x: -40, y: 63.9, z: 247 } };

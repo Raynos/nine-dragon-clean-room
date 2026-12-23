@@ -7,7 +7,8 @@ import { ACROSS } from '../../src/districts/black-streets/gorge';
 import { DOWN, THEIRS } from '../../src/districts/black-streets/left';
 import { CARRY, people } from '../../src/districts/black-streets/people';
 import { shapes } from '../../src/districts/black-streets/shapes';
-import { BOX, CEILING, FLOOR, FRONTS, GORGE, before, city, windows as panes } from '../../src/districts/black-streets/where';
+import { floors } from '../../src/districts/black-streets/floors';
+import { BOX, CEILING, DECKS, FLOOR, FRONTS, GORGE, RAILS, WAYS_IN, before, city, windows as panes } from '../../src/districts/black-streets/where';
 import { windows } from '../../src/districts/black-streets/windows';
 import { zone } from '../../src/districts/black-streets/zone';
 import { Lit } from '../../src/life/windows';
@@ -40,4 +41,8 @@ test('a window he lit stays lit, is shown again as soon as the street is there, 
   const kept: string[] = ['door-3'], said: string[] = []; let there = false; const show = (name: string, how: string): boolean => { if (there) said.push(`${name} ${how}`); return there; }, lit = new Lit(windows, kept, show);
   lit.tick(1); expect(said).toEqual([]); there = true; lit.tick(1); lit.tick(1); expect(said).toEqual(['window 3 burning']); const [first] = lit.dark; expect(lit.light(first!)).toBe(true); expect(lit.light(first!)).toBe(false); expect(lit.many).toBe(2);
   for (const w of [...lit.dark]) lit.light(w); expect(kept).toHaveLength(DOORS); lit.tick(1); lit.tick(1); expect(said.filter((s) => s === 'other bank on')).toHaveLength(1); expect(save.read({ lit: { here: ['a', 'a', 3] }, whole: null })).toEqual({ lit: { here: ['a'] }, whole: [] });
+});
+test('nowhere along the street is its edge open: a railing, a deck with one, or a landing', () => {
+  const along = (n: number, x: number): number => n * 9.3 + x, runs = [...RAILS.map(([[n, x], [m, y]]) => [along(n, x), along(m, y)]), ...DECKS.map(({ from: [n, x], to: [m, y] }) => [along(n, x), along(m, y)]), ...WAYS_IN.map(([n, a, b]) => [along(n, a), along(n, b)])].sort((a, b) => a[0]! - b[0]!);
+  expect(runs[0]![0]).toBeLessThanOrEqual(along(4, 3)); for (let i = 1; i < runs.length; i++) expect(runs[i]![0]! - runs[i - 1]![1]!, `after ${runs[i - 1]![1]}`).toBeLessThan(0.05); expect(runs.at(-1)![1]).toBeGreaterThanOrEqual(along(13, 2)); expect(floors().filter((q) => q.tone === 'floor').length).toBeGreaterThan(3);
 });
