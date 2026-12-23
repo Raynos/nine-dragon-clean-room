@@ -1,6 +1,6 @@
 // Shaders in the background: nobody waits for one while drawing, and all() ends only when the last is there and no picture asks for more.
 import { expect, it } from 'vitest';
-import type * as THREE from 'three/webgpu';
+import * as THREE from 'three/webgpu';
 import { inBackground } from '../../src/look/ready';
 
 const rest = (ms: number) => new Promise((done) => setTimeout(done, ms));
@@ -28,4 +28,33 @@ it('is ready when the last is there and two pictures more have asked for nothing
   pictures = 10; backend.createRenderPipeline('late', null); await rest(40); pictures = 20; await rest(40); expect(done).toBe(false); // one more was asked for
   ends[2](); await rest(40); pictures = 21; await rest(40); expect(done).toBe(false);
   pictures = 22; await rest(40); expect(done).toBe(true); expect([ready.asked, ready.here]).toEqual([3, 3]);
+});
+
+// ---- a person: skin, clothes and head have shaders of their own
+function street() {
+  const ends = new Map<THREE.Object3D, () => void>(), scene = new THREE.Scene(), him = new THREE.Group(), face = new THREE.Group(), skin = new THREE.SkinnedMesh(), clothes = new THREE.SkinnedMesh(), head = new THREE.SkinnedMesh(), hat = new THREE.Mesh(), wall = new THREE.Mesh();
+  him.add(skin, clothes, face); face.add(head, hat); scene.add(him, wall);
+  const here = new Set<THREE.Object3D>(), backend = { isWebGPUBackend: true, createRenderPipeline({ object }: { object: THREE.Object3D }, promises: Promise<unknown>[] | null) { promises!.push(new Promise<void>((done) => ends.set(object, () => { here.add(object); done(); }))); } };
+  const lines = { isReady: ({ object }: { object: THREE.Object3D }) => here.has(object) }, ready = inBackground({ backend, _pipelines: lines } as unknown as THREE.WebGPURenderer), asked = new Set<THREE.Object3D>();
+  /** one picture: who is in it */
+  let pictures = 0; const picture = async (all: THREE.Object3D[] = [head, hat, skin, clothes, wall]): Promise<THREE.Object3D[]> => { const seen = all.filter((object) => { if (!asked.has(object)) { asked.add(object); backend.createRenderPipeline({ object }, null); } return lines.isReady({ object }); }); pictures++; await rest(1); return seen; };
+  return { ready, picture, pictures: () => pictures, here, comes: async (...all: THREE.Object3D[]) => { for (const o of all) ends.get(o)!(); await rest(1); }, him, skin, clothes, head, hat, wall };
+}
+it('draws a person whole or not at all, and a street piece by piece', async () => {
+  const { picture, comes, skin, clothes, head, hat, wall } = street();
+  expect(await picture()).toEqual([]); await comes(head, hat, wall); expect(await picture()).toEqual([wall]);
+  await comes(skin); expect(await picture()).toEqual([wall]); await comes(clothes); expect(await picture()).toEqual([head, hat, skin, clothes, wall]);
+});
+it('does not show his hat alone in his first picture, when its shader is there already', async () => {
+  const { picture, comes, here, skin, clothes, head, hat, wall } = street(); here.add(hat);
+  expect(await picture()).toEqual([]); expect(await picture()).toEqual([]); await comes(skin, clothes, head, hat); expect(await picture([head, hat, skin, clothes])).toEqual([head, hat, skin, clothes]); expect(await picture([wall])).toEqual([]);
+});
+it('does not make him blink when he gets something new', async () => {
+  const { picture, comes, him, skin, clothes, head, hat } = street(); await picture(); await comes(skin, clothes, head, hat); await picture();
+  const sword = new THREE.Mesh(); him.add(sword); expect(await picture([skin, sword])).toEqual([skin]); await comes(sword); expect(await picture([skin, sword])).toEqual([skin, sword]);
+});
+it('waits for him, and not for the wall', async () => {
+  const { ready, picture, pictures, comes, him, skin, clothes, head, hat } = street(); let stands = false; void ready.stands(him, pictures).then(() => { stands = true; });
+  await picture(); await picture(); await picture(); await rest(30); await comes(head, hat, skin); await picture(); await picture(); await rest(30); expect(stands).toBe(false);
+  await comes(clothes); await rest(30); expect(stands).toBe(false); await picture(); await picture(); await rest(30); expect(stands).toBe(true); expect(ready.here).toBe(4);
 });
