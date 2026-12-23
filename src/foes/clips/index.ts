@@ -21,15 +21,16 @@ import { WAITS } from './waits';
 import { WORKS } from './works';
 import { YIP_CLIPS } from './yip';
 import { YIU_CLIPS } from './yiu';
+import { SIU_CLIPS } from './siu';
 import { FOK_CLIPS } from './fok';
 import { CHOW_CLIPS } from './chow';
 
-const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS, ...SHEK_CLIPS, ...YIP_CLIPS, ...LO_CLIPS, ...SUNG_CLIPS, ...LIN_CLIPS, ...SZE_CLIPS, ...YIU_CLIPS, ...CHOW_CLIPS, ...FOK_CLIPS };
+const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS, ...SHEK_CLIPS, ...YIP_CLIPS, ...LO_CLIPS, ...SUNG_CLIPS, ...LIN_CLIPS, ...SZE_CLIPS, ...YIU_CLIPS, ...CHOW_CLIPS, ...FOK_CLIPS, ...SIU_CLIPS };
 /** Whoever waits holds his blade with a straight wrist. Guns have an upper side, and what is round or nothing needs no easing */
 const GUNS = /^(toll|rifle|marksman|slinger|torch|grenade)_/;
 export const FOE_BLOWS: Readonly<Record<string, Blow>> = Object.fromEntries(Object.entries(ALL).map(([k, b]) => [k, b.loop ? (GUNS.test(k) || b.round || b.empty ? b : { ...b, eases: true }) : b.runs ? b : { ...b, braces: true }]));
 
-export interface FoeClips { /** the first key of this clip is how he carries himself between blows */ rest: string; /** by the blow's own id (foes/kinds) */ blows: Readonly<Record<string, string>>; /** the same for a stance of its own mind's (mind.ts, Shown) */ stances?: Readonly<Record<string, string>>; /** and instead of those while its `k` is over 0 */ heavy?: Readonly<Record<string, string>>; /** the second, the fourth time running that he strikes the same blow: the way back */ again?: Readonly<Record<string, string>>; /** while it is somebody else's turn: each man of a crew one of these */ calm?: readonly string[]; /** (calm: only while he has seen nobody, or it is not his turn; without it, as `waits`) */ waits?: readonly string[] }
+export interface FoeClips { /** the first key of this clip is how he carries himself between blows */ rest: string; /** by the blow's own id (foes/kinds) */ blows: Readonly<Record<string, string>>; /** the same for a stance of its own mind's (mind.ts, Shown) */ stances?: Readonly<Record<string, string>>; /** and instead of those while its `k` is over 0 */ heavy?: Readonly<Record<string, string>>; /** blows that are none of his body's: he stands on as he stood, and looks where they come from */ glances?: readonly string[]; /** stances on something the rules put him on, high over the ground they know */ perched?: readonly string[]; /** the stance in which he lies on his back, and stays there */ lies?: string; /** the second, the fourth time running that he strikes the same blow: the way back */ again?: Readonly<Record<string, string>>; /** while it is somebody else's turn: each man of a crew one of these */ calm?: readonly string[]; /** (calm: only while he has seen nobody, or it is not his turn; without it, as `waits`) */ waits?: readonly string[] }
 export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   cleaver: { rest: 'cleaver_chop', waits: ['cleaver_itch', 'cleaver_dares', 'cleaver_itch'], blows: { chop: 'cleaver_chop', again: 'cleaver_again', bury: 'cleaver_bury' } },
   docker: { rest: 'docker_heave', waits: ['docker_rolls'], blows: { heave: 'docker_heave', charge: 'docker_charge' } },
@@ -48,9 +49,11 @@ export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   // (her rules: src/one/m15/sze.ts)
   sze: { rest: 'sze_stands', blows: { ankles: 'sze_ankles', head: 'sze_head', knife: 'sze_knife' }, stances: { stands: 'sze_stands', open: 'sze_open', braced: 'sze_braced', winds: 'sze_winds', hauled: 'sze_hauled' } },
   // (her rules: foes/bosses/chow.ts. They name the sides as he sees them: his left is her right arm. Which elbow it is her mind says)
-  chow: { rest: 'chow_elbows', calm: ['chow_waits'], blows: { left: 'chow_right', right: 'chow_left', elbow: 'chow_elbow_l', elbow_l: 'chow_elbow_r', elbow_r: 'chow_elbow_l', drop: 'chow_drop' }, stances: { waits: 'chow_waits', climbs: 'chow_climbs', open: 'chow_open', done: 'chow_done' } },
+  chow: { rest: 'chow_elbows', calm: ['chow_waits'], blows: { left: 'chow_right', right: 'chow_left', elbow: 'chow_elbow_l', elbow_l: 'chow_elbow_r', elbow_r: 'chow_elbow_l', drop: 'chow_drop' }, stances: { waits: 'chow_waits', climbs: 'chow_climbs', open: 'chow_open', done: 'chow_done' }, perched: ['climbs', 'hidden'] },
   // (his rules: foes/bosses/fok.ts; `k` over 0 while he bends: it is a window)
   fok: { rest: 'fok_dark', calm: ['fok_comes'], blows: { stave: 'fok_stave', sweep: 'fok_sweep', glare: 'fok_glare' }, stances: { comes: 'fok_comes', looks: 'fok_looks', bends: 'fok_bends', glares: 'fok_glares', done: 'fok_done' }, heavy: { bends: 'fok_window' } },
+  // (his rules: one/m16/siu.ts)
+  siu: { rest: 'siu_closed', blows: { snap: 'siu_snap', back: 'siu_back', fall: 'siu_fall' }, stances: { hooks_closed: 'siu_closed', hooks_open: 'siu_open', opened: 'siu_opened', leaps: 'siu_leaps', on_post: 'siu_perches', crossed: 'siu_crossed' }, glances: ['string'], perched: ['on_post'], lies: 'done' },
   // (her rules: foes/bosses/yiu.ts; she falls and brakes in one blow)
   yiu: { rest: 'yiu_stands', blows: { hook: 'yiu_hook', brake: 'yiu_brake' }, stances: { lever: 'yiu_lever', falls: 'yiu_lever', open: 'yiu_open', sits: 'yiu_open', done: 'yiu_heavy' }, heavy: { lever: 'yiu_heavy' } },
   // (her rules: src/one/m14/lin.ts)
@@ -91,6 +94,7 @@ export const THEIRS: Readonly<Record<string, readonly { id: string; wind: number
   lin: [{ id: 'cut', wind: 0.79, recover: 0.3, reach: 2 }],
   chow: [...['left', 'right'].map((id) => ({ id, wind: 0.55, recover: 0.05, reach: 1.25, lunge: 0.35 })), ...['elbow', 'elbow_l', 'elbow_r'].map((id) => ({ id, wind: 0.29, recover: 0.05, reach: 1.25, lunge: 0.35 })), { id: 'drop', wind: 1, recover: 0.2, reach: 1.45 }],
   fok: [{ id: 'stave', wind: 0.95, recover: 0.6, reach: 4.7 }, { id: 'sweep', wind: 1.1, recover: 0.6, reach: 4.7 }, { id: 'glare', wind: 1.25, recover: 0.3, reach: 8 }],
+  siu: [{ id: 'snap', wind: 0.85, recover: 0.12, reach: 2.6, lunge: 0.7 }, { id: 'back', wind: 0.55, recover: 0.4, reach: 2.6, lunge: 0.7 }, { id: 'fall', wind: 1.25, recover: 0.4, reach: 1.7 }],
   yiu: [{ id: 'hook', wind: 1.05, recover: 0.5, reach: 2.7, lunge: 0.5 }, { id: 'brake', wind: 2.4, recover: 0.2, reach: 12 }],
   shek: [{ id: 'high', wind: 1.15, recover: 0.35, reach: 5 }, { id: 'low', wind: 1.15, recover: 0.35, reach: 5 }, { id: 'shoulder', wind: 0.75, recover: 0.6, reach: 1.9 }],
 };

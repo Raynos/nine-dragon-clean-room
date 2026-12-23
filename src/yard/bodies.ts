@@ -113,7 +113,7 @@ export class FoeBody {
   readonly body: Hero;
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   /** which way he goes down, and how far over he is already as he lands (s) */
-  private way: FallWay = 'back'; private tipped = 0; private flew = false; private fell = false; private wasY = 0; /** cut down and not thrown: his knees go first */ private sinks = false; /** s he has stood where he is */ private stood = 0; /** s since he had his chest over the edge again */ private edge = Infinity;
+  private way: FallWay = 'back'; private tipped = 0; private flew = false; private fell = false; private wasY = 0; /** cut down and not thrown: his knees go first */ private sinks = false; /** s he has lain there, beaten and awake */ private lain = 0; /** s he has stood where he is */ private stood = 0; /** s since he had his chest over the edge again */ private edge = Infinity;
   private last: Foe['struck'] = null; /** when he was last hit at all, taken or caught */ private touched = -Infinity; private readonly blow = { from: 0, t: 9, power: 1, high: 0, caught: false };
   /** `who`: he was somebody before he fought, and keeps that body and those clothes. What he holds and how he stands are his kind's; `holds`: what
    *  he holds is his own as well */
@@ -185,7 +185,10 @@ export class FoeBody {
     if (line && f.pos.y > line.at.y - 0.05) { if (this.edge > 9) this.edge = 0; } else if (line || dead || f.st === 'attack') this.edge = Infinity;
     const crawls = (this.edge += dt) < EDGE && !fin; if (crawls) { st.rope = null; st.mode = 'down'; st.grounded = true; st.vel.x = st.vel.y = st.vel.z = 0; st.down = { t: 1 + this.edge, up: 1 - EDGE * 0.3, gets: EDGE * 1.3, way: 'front' }; }
     const own = FOE_CLIPS[f.kind.id];
-    const as = f.mind?.look?.stance ?? '', away = Math.hypot(hero.x - f.pos.x, hero.z - f.pos.z);
+    const as = f.mind?.look?.stance ?? '', flat = own?.lies !== undefined && as === own.lies; st.carried = !!own?.perched?.includes(as) && !thrown && !lying; if (st.carried) st.grounded = true;
+    // (beaten and awake: on his back, for as long as there is something to be said)
+    this.lain = flat ? this.lain + dt : 0; if (flat) { st.mode = 'down'; st.grounded = true; st.down = { t: this.lain, way: 'back', gets: GETS_UP, lies: 1 }; }
+    const away = Math.hypot(hero.x - f.pos.x, hero.z - f.pos.z);
     // (a kind that takes no turns waits too, when somebody stands in his way)
     this.stood = f.st === 'fight' && !act && Math.hypot(f.vel.x, f.vel.z) < 0.4 ? this.stood + dt : 0; const waits = as === 'wait' ? away > 3 : as !== 'guard' && this.stood > 0.5 && away > 2.6;
     // (who has not seen anybody yet has nothing to be on guard against)
@@ -198,6 +201,7 @@ export class FoeBody {
     else if (lying) st.face = FACES.dead;
     else if (f.st === 'stagger') { st.action = { name: 'stagger', t: Math.min(0.999, f.stT / FOES.stagger), from: b.t < 1 ? b.from : undefined }; st.face = FACES.hurt; }
     else if (f.broken) { st.action = { name: 'broken', t: Math.min(0.88, f.stT / FOES.broken[f.rank]) }; st.face = FACES.hurt; }
+    else if (act && own?.glances?.includes(act.a.id)) { const { at } = act.tell; st.lookAt = { x: at.x, y: at.y + 3, z: at.z }; }
     else if (act) {
       if (act !== this.acted) { this.turns = this.acted?.a.id === act.a.id && f.fight.time - this.actedAt < 0.8 ? this.turns + 1 : 0; this.acted = act; } this.actedAt = f.fight.time;
       const a = act.a, told = !act.tell.struck, meant = f.mind?.look?.as, clip = (this.turns % 2 && own?.again?.[a.id]) || (meant?.startsWith(a.id) && own?.blows[meant]) || own?.blows[a.id], wind = act.tell.strikeAt - act.tell.t0;

@@ -279,6 +279,7 @@ export class Animator {
     else if (warped) for (const sd of SIDES) { const f = this.feet[sd]; f.x += jx; f.y += jy; f.z += jz; f.fx += jx; f.fy += jy; f.fz += jz; }
     if (warped || dt > 0.25) this.flow.reset();
     this.lx = st.pos.x; this.ly = st.pos.y; this.lz = st.pos.z; this.goneX = warped ? 0 : jx; this.goneZ = warped ? 0 : jz;
+    if (st.carried && !warped) for (const f of [this.feet.L, this.feet.R]) { f.x += jx; f.y += jy; f.z += jz; f.fx += jx; f.fy += jy; f.fz += jz; f.tx += jx; f.ty += jy; f.tz += jz; }
     this.t += dt;
     let pushX = 0, pushZ = 0;
     if (dt > 0) {

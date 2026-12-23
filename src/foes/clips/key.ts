@@ -28,3 +28,5 @@ export function facing([x, y, z]: P3, trunk: At['trunk']): P3 {
   const a = (trunk[0] + trunk[1]) / DEG, b = trunk[2] / DEG, z1 = x * Math.sin(a) + z * Math.cos(a);
   return [x * Math.cos(a) - z * Math.sin(a), y * Math.cos(b) + z1 * Math.sin(b), -y * Math.sin(b) + z1 * Math.cos(b)];
 }
+/** a moment told as he faces you himself: both hands (to his left, up, ahead of the middle of his chest), and which way the right one's blade lies, where that counts */
+export const pair = (t: number, right: P3, left: P3, trunk: At['trunk'], hips: P3, to: P3 = [0, 1, 0], roll = 90): At => ({ t, hand: facing(right, trunk), to: facing(to, trunk), roll, trunk, hips, off: facing(left, trunk) });

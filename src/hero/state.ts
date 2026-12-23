@@ -129,6 +129,8 @@ export interface HeroState {
   /** World velocity, metres a second. Drives gait, lean, cloth and the air poses. */
   vel: Vec3Like;
   grounded: boolean;
+  /** what he stands on is moved, and he with it (up on a post, off it): his feet go along and are not left where they stood */
+  carried?: boolean;
   mode: HeroMode;
   /** With mode 'wallrun': straight up it, or along it with the wall on the left (1) or the right (-1). */
   wall?: { up: boolean; side: number } | null;
