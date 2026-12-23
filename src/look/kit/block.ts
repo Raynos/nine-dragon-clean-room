@@ -64,7 +64,7 @@ export const PARTS = {
   // on a roof or a ledge
   cistern: { from: 'middle of its foot', size: [1.4, 1.4, 1.8], draw: (b, o) => tank(b.walls, { seed: o.seed }) },
   aerial: { from: 'its foot', size: [1.2, 1.2, 2.4], draw: (b, o) => aerial(b.walls, { seed: o.seed }) },
-  pot: { from: 'middle of its foot', size: [.5, .5, .6], draw: (b, o) => (o.seed % 4 ? leafPot : bougainvillea)(b.leaves, b.walls, { seed: o.seed, size: o.high ?? .55, near: b.distant ? 0 : 1 }) },
+  pot: { from: 'middle of its foot', size: [.5, .5, .6], draw: (b, o, high) => (o.seed % 4 ? leafPot : bougainvillea)(b.leaves, b.walls, { seed: o.seed, size: o.high ?? .55, near: b.distant || high > 5 ? 0 : 1 }) },
   rail: { from: 'middle of its foot', size: [4, .15, 1.1], wide: [1, 12], draw: (b, o) => cliffRail(b.walls, { seed: o.seed, long: o.wide }) },
   // on the ground
   stall: { from: 'middle of its back, on the ground', size: [2.7, 1, 1.1], wide: [1.6, 4], draw: (b, o) => { const deep = deepOf(o); b.at([0, 0, deep / 2], 0, () => stall(b.walls, { seed: o.seed, wide: o.wide, deep, near: 1, bare: o.bare }, b.goods)); } },
