@@ -12,7 +12,7 @@ const face = (s: number, turn: number): number => (east(s) + turn) * Math.PI / 1
 /** more people, 8 to 30 m from him: on the benches at the railing, before the houses, at the stalls. The middle stays free, and so does the ground before the water, where the thieves stand */
 const crowd: Gathering = { most: 12, phone: 4, places: [
   { does: 'sits', along: [at(-60.6, 3.1)], facing: face(-60.6, ROCK), seat: .454, many: 1 }, { does: 'sits', along: [at(-69.8, 3.1)], facing: face(-69.8, ROCK), seat: .454, many: 1 },
-  { does: 'stands', along: way(-68.5, -64, -6.9), facing: face(-66, ROCK), many: 2 }, { does: 'stands', along: way(-97, -92.5, -6.8), facing: face(-95, ROCK), many: 3 }, { does: 'stands', along: way(-98, -95, 1.4), facing: face(-96, OUT), many: 2 },
+  { does: 'stands', along: way(-72.6, -69.3, -6.9), facing: face(-71, ROCK), many: 2 }, { does: 'stands', along: way(-97, -92.5, -6.8), facing: face(-95, ROCK), many: 3 }, { does: 'stands', along: way(-98, -95, 1.4), facing: face(-96, OUT), many: 2 },
   { does: 'walks', along: way(-49, -72, -4.4), many: 2 },
 ] };
 export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crowd: Gathering } = {

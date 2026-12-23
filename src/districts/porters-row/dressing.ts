@@ -19,7 +19,7 @@ export function byHand(b: Block): void {
   const s = b.walls, kerb = ROAD - SHELF, cord = cords(s); hall(b); doorDown(b);
   SIDES.forEach((w, i) => facade(b, { left: w.left, right: w.right, from: SHELF + 3.4, top: KIT_TOP, seed: 71 + i, reach: 1 }));
   STALLS.forEach(([a, wide, cloth, sells], i) => b.at(spot(a, HALF - .32, .012), east(a) + 180, () => roofedStall(b, { seed: 211 + i * 5, wide, cloth, sells, tin: true, ground: ROAD, reach: 2, behind: BEHIND })));
-  for (const [a, q, wide, seed] of [[-54.2, -8.4, 3.8, 111], [-58.4, -8.5, 3.6, 116], [-66.4, -8.4, 3.7, 122], [-75.2, -8.4, 3.6, 127], [-79.4, -8.4, 3.6, 131], [-87, -8.6, 3.8, 136], [-91.4, -8.6, 3.6, 141], [-95.8, -8.6, 3.7, 147]] as const) b.at([0, -kerb, 0], 0, () => { const v = spot(a, q, 3.05); b.draw('awning', [v[0], v[1] + kerb, v[2]], east(a), { seed, wide, reach: 1.7 + seed % 3 * .25 }); });
+  for (const [a, q, wide, seed] of [[-54.2, -8.4, 3.8, 111], [-58.4, -8.5, 3.6, 116], [-70.9, -8.4, 3.5, 122], [-75.2, -8.4, 3.6, 127], [-79.4, -8.4, 3.6, 131], [-87, -8.6, 3.8, 136], [-91.4, -8.6, 3.6, 141], [-95.8, -8.6, 3.7, 147]] as const) b.at([0, -kerb, 0], 0, () => { const v = spot(a, q, 3.05); b.draw('awning', [v[0], v[1] + kerb, v[2]], east(a), { seed, wide, reach: 1.7 + seed % 3 * .25 }); });
   // the slits between the houses: a brick wall with a coping, a pipe down it, and what one leaves in such a corner
   for (const [i, q] of SLITS.entries()) b.at([q.x, SHELF, q.z], q.turn, () => {
     s.box([-q.half, 0, -.15], [q.half, 5.4, .15], { scan: 'paving-blocks', tint: [1.1, .58, .44], wet: .4, grime: .9 }); s.box([-q.half, 5.4, -.24], [q.half, 5.56, .24], { scan: 'concrete-stained', tint: [.8, .76, .7], grime: .8 }); s.tube([[q.half - .55, 0, .22], [q.half - .55, 5.4, .22]], .055, IRON, 7);
@@ -30,7 +30,7 @@ export function byHand(b: Block): void {
   for (const [a, q, turn, n] of [[-50.2, -12.4, 0, 12], [-70.8, -8.2, 0, 8], [-82, -8.2, 0, 7], [-104.6, -7.6, 90, 14]] as const) b.at(spot(a, q, .03), east(a) + turn, () => poleRack(s, Math.round(a * 7 + 1300), n));
   for (const [a, q, wide, high, turn] of [[-102.4, -9.6, 3, 5, 0], [-107.6, -4.4, 3, 4, 90], [-107.8, 1.2, 2, 3, 90]] as const) b.at(spot(a, q, .03), east(a) + turn, () => sacks(b, { wide, high, seed: Math.round(a * 10 + 2200) }));
   // half way: where two loads are put down for a talk, a rack of poles at the railing, and the porters' water, which others sit on
-  for (const [a, q, turn, cans] of [[-72.2, 2.5, 8, 0], [-79.8, 2.7, 4, 1], [-66.6, -5.3, 12, 1]] as const) b.at(spot(a, q, .03), east(a) + turn, () => yoke(b, { seed: Math.round(a * 5 + 990), cans: !!cans }));
+  for (const [a, q, turn, cans] of [[-72.2, 2.5, 8, 0], [-79.8, 2.7, 4, 1], [-70.4, -5.3, 12, 1]] as const) b.at(spot(a, q, .03), east(a) + turn, () => yoke(b, { seed: Math.round(a * 5 + 990), cans: !!cans }));
   b.at(spot(-74.3, 3.35, .02), east(-74.3) + 180, () => poleRack(s, 1741, 11)); b.at(spot(-70.9, -5.2, .03), east(-70.9), () => sacks(b, { wide: 3, high: 5, seed: 1467 }));
   for (const o of BOARDS) b.at(spot(o.s, -8.35, .03), east(o.s), () => board(s, o));
   // along the fronts hangs what they wore yesterday (the sky over the gorge stays free), and green from the sills

@@ -16,7 +16,7 @@ export const SLITS = TOWERS.slice(1).map((b, i) => { const a = TOWERS[i]!, from 
 /** the free sides of the first and the last */
 export const SIDES = [sideOf(TOWERS[0]!, true), sideOf(TOWERS[3]!, false)];
 /** real doors, for the rooms one can enter (metres from the left end of its front): which house */
-const DOORS: Readonly<Record<string, readonly number[]>> = {};
+const DOORS: Readonly<Record<string, readonly number[]>> = { 'row 2': [6.94] };
 const SELLS: readonly Front['sells'][] = [['noodles', 'cakes'], ['tailor'], ['herbs', 'hardware'], ['tea', 'roast', 'noodles']];
 export const PLAN: StreetPlan = {
   id: 'porters-row-1', seed: 2208, bare: true, way: [FROM + 1, -100, -90, -80, -70, -60, -48, TO].map(line),

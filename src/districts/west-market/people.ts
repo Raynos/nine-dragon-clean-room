@@ -36,7 +36,7 @@ const face = (s: number, turn: number): number => (east(s) + turn) * Math.PI / 1
 const crowd: Gathering = { most: 24, phone: 7, places: [
   // north of the painted gate, where the street was empty: before the houses' shops, at the railing's stalls, on two benches, and on their way along the houses
   { does: 'stands', along: way(57.5, 68, -7.3), facing: face(63, ROCK), many: 3 }, { does: 'stands', along: way(82, 90.5, -6.7), facing: face(86, ROCK), many: 3 },
-  { does: 'stands', along: way(77.5, 90, 1.45), facing: face(84, OUT), many: 3 }, /* (beside the patrol's lane, which goes from q -3.4 to q -1.9) */ { does: 'walks', along: way(57, 70, -5.5), many: 2 }, { does: 'walks', along: way(73, 98, .35), many: 3 },
+  { does: 'stands', along: way(83.9, 91, 1.45), facing: face(87, OUT), many: 3 }, /* (beside the patrol's lane, which goes from q -3.4 to q -1.9) */ { does: 'walks', along: way(57, 70, -5.5), many: 2 }, { does: 'walks', along: way(73, 98, .35), many: 3 },
   { does: 'stands', along: way(73.8, 80, -6.7), facing: face(76, ROCK), many: 3 }, { does: 'stands', along: way(92.5, 98, -6.4), facing: face(95, ROCK), many: 2 }, { does: 'walks', along: way(80, 98, -5), many: 3 },
   // the first street: the row before the gate, the railing's stalls, the yard's north, and along the shelf
   { does: 'stands', along: way(29.5, 38, -7.2), facing: face(34, ROCK), many: 3 }, { does: 'stands', along: way(9.5, 23, 1.45), facing: face(16, OUT), many: 3 },

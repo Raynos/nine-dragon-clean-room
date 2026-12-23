@@ -8,7 +8,8 @@ import { TOWER, roofedStall } from '../../src/districts/west-market/made';
 import { Block } from '../../src/look/kit/block';
 import { people } from '../../src/districts/west-market/people';
 import { heightAt } from '../../src/districts/west-market/moving';
-import { FROM, PLAN, TO } from '../../src/districts/west-market/plan';
+import { FROM, PLAN, TO, gapsTo, northRails } from '../../src/districts/west-market/plan';
+import { card as terrace } from '../../src/districts/kitchen-line-arm/card';
 import { ROAD, outOf, road, spot, SHUT, inRoom } from '../../src/districts/west-market/where';
 import { streetLook } from '../../src/look/street/look';
 import { faults } from '../../src/look/street/plan';
@@ -40,6 +41,11 @@ test('everybody has room where they stand and walk, and a name of their own', ()
   expect(stands.filter((p) => clear(p.at) < (p.role === 'sitter' ? .1 : .22)).map((p) => `${p.id} ${clear(p.at).toFixed(2)}`)).toEqual([]);
   for (const [i, a] of stands.entries()) for (const b of stands.slice(i + 1)) if (together(a, b)) expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id}`).toBeGreaterThan(.7);
   for (const { id, along, stops } of rounds) { for (const q of stops) expect(along[q.at], `${id} stops at ${q.at}`).toBeDefined(); for (let i = 1; i < along.length; i++) for (let k = 0; k <= 10; k++) { const a = along[i - 1]!, b = along[i]!, t = k / 10, d = clear({ x: a.x + (b.x - a.x) * t, y: Math.max(a.y, b.y), z: a.z + (b.z - a.z) * t }); expect(d, `${id} before point ${i}`).toBeGreaterThan(.45); } }
+});
+test('the railing opens to Kitchen Line\'s terrace where its card says, only while that is open, and nothing of ours stands there', () => {
+  expect(gapsTo({ ...terrace, open: undefined })).toEqual([]); const gaps = gapsTo({ ...terrace, open: true }), open = northRails(gaps), ends = open.map((f) => [outOf(...f.right).s, outOf(...f.left).s] as const); expect(gaps.length).toBe(2);
+  const all = solidsOf().filter((b) => !PLAN.fronts.some((f) => f.kind === 'rail' && Math.hypot((f.left[0] + f.right[0]) / 2 - b.x, (f.left[1] + f.right[1]) / 2 - b.z) < .02));
+  for (const [a, b] of gaps) { expect(ends.every(([from, to]) => to < a + .05 || from > b - .05)).toBe(true); for (let s = a + .4; s < b - .4; s += .2) for (let q = 1; q < 5; q += .25) { const [x, , z] = spot(s, q); expect(Math.min(...all.map((k) => gap(k, x, ROAD, z))), `${s.toFixed(1)} ${q}`).toBeGreaterThan(.4); } }
 });
 test('the yard where Luk fights is empty: 12 m along the road, 9.4 m deep', () => {
   const all = solidsOf(); for (let s = 42.7; s <= 54.7; s += .5) for (let q = -14.7; q <= -5.3; q += .5) { const [x, y, z] = spot(s, q); expect(Math.min(...all.map((b) => gap(b, x, y, z))), `${s} ${q}`).toBeGreaterThan(.05); }

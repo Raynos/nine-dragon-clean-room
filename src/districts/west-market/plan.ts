@@ -1,7 +1,9 @@
 // The first street of West Market as the street kit takes it (src/look/street/plan.ts): from the road's gate in the south, past the
 // market yard where the bridge lands, to the bare cliff in the north. The two towers are the city's; the low shops against the rock are ours.
 import type { Front, StreetPlan, WayPoint } from '../../look/street/plan';
+import { card as terrace } from '../kitchen-line-arm/card';
 import { HOUSES, NORTH_STALLS, RAIL_STALLS } from './stalls';
+import type { Card } from '../../zone/city/district';
 import { HALF, ROAD, SHELF, outOf, road, spot } from './where';
 
 /** where this street begins and ends, m from the bridge */
@@ -42,6 +44,10 @@ export const YARD = { from: -14.5, to: 10.4, back: -14.2 } as const;
 export const line = (s: number): WayPoint => { const r = road(s); return { at: [r.x, ROAD, r.z], free: 4.6 }; };
 export const rails = (from: number, to: number): Front[] => { const out: Front[] = [], n = Math.ceil((to - from) / 6); for (let i = 0; i < n; i++) { const a = from + (to - from) * i / n, b = from + (to - from) * (i + 1) / n; out.push({ id: `rail ${from} ${i}`, kind: 'rail', left: at(b, HALF - .12), right: at(a, HALF - .12), foot: [ROAD, ROAD], top: ROAD, deep: 0, doors: [] }); } return out; };
 
+/** Where the railing is open to Kitchen Line's terrace, by that card's own ways: from and to along the road. None while the terrace is shut: he would walk out over it */
+export const gapsTo = (c: Pick<Card, 'open' | 'ways'>): (readonly [number, number])[] => (c.open ? (c.ways ?? []).filter((w) => w.to === 'west-market' && w.wide < 5).map((w) => { const { s } = outOf(w.at.x, w.at.z); return [s - w.wide / 2, s + w.wide / 2] as const; }).sort((a, b) => a[0] - b[0]) : []);
+/** the railing from the bridge's northern side to the street's end, with those gaps */
+export const northRails = (gaps: readonly (readonly [number, number])[]): Front[] => [5.1, ...gaps.map((g) => g[1])].flatMap((from, i) => rails(from, gaps[i]?.[0] ?? TO));
 /** does one of our own stalls stand at this piece of the railing? Then the kit sets none into it */
 const ours = (f: Front): boolean => { const a = outOf(...f.right).s, b = outOf(...f.left).s; return [...RAIL_STALLS, ...NORTH_STALLS].some(([s, wide]) => s + wide / 2 + 1.3 > a && s - wide / 2 - 1.3 < b); };
 
@@ -60,7 +66,7 @@ export const PLAN: StreetPlan = {
     { id: 'porters lodge', left: at(39.4, -16.3), right: at(56.2, -16.3), foot: [SHELF, SHELF], top: SHELF + 10.4, deep: 2.6, doors: [], ground: 'homes', tidy: true },
     // the cliff itself, as real rock before the city's plain one; the homes that hang on it stand out through it
     { id: 'rock yard', kind: 'rock', left: at(YARD.from - 2, -21.6), right: at(YARD.to + 2, -20.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] }, { id: 'rock north', kind: 'rock', left: at(26.9, -17.4), right: at(TO - 9, -17.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [], /* (behind the lodge and our houses, where nobody sees it) */ clear: [12.6, 67.1] },
-    ...[...rails(FROM, -4.9), ...rails(5.1, TO)].map((f): Front => (ours(f) ? { ...f, clear: [0, 9] } : f)),
+    ...[...rails(FROM, -4.9), ...northRails(gapsTo(terrace))].map((f): Front => (ours(f) ? { ...f, clear: [0, 9] } : f)),
     // on the shelf, houses of our own, each of another height, and the two old ones at the end
     ...HOUSES.map((h, i): Front => ({ id: h.id, left: at(h.from, h.q), right: at(h.to, h.q + .3), foot: [SHELF, SHELF], top: SHELF + h.top, deep: h.deep, doors: [], walked: true, sells: ([['hardware', 'tailor'], ['tea', 'cakes'], ['herbs', 'noodles'], ['hardware', 'cakes']] as const)[i]! })),
     ...[2, 3].map((i): Front => ({ id: TOWERS[i]!.id, ...wallOf(TOWERS[i]!), foot: [SHELF, SHELF], top: KIT_TOP, deep: 12.4, doors: [], sells: i === 2 ? ['roast'] : ['electric'] })),
