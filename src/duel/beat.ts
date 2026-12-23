@@ -21,8 +21,9 @@ export const fightOne: Beat = async ({ game, fresh }) => {
     if (e.type === 'lifts') { one.body.point(tip); game.sound(SOUNDS.point, tip); if (e.stroke === 'long') game.sound(SOUNDS.breath, one.foe.chest); }
     if (e.type === 'touch') game.sound(SOUNDS.touch, hero.pos);
     if (e.type === 'clean' && e.n === 1) game.cue('first-clean-block');
-    if (e.type === 'rolls') game.sound(SOUNDS.roll, one.foe.chest);
-    if (e.type === 'means') { if (e.on) game.cue('third-clean-block'); game.cue(e.on ? 'duel-edge' : 'duel-calm'); }
+    // (she says it while the blade turns, not when it is down again: that is what tells him that she means it now)
+    if (e.type === 'rolls') { game.sound(SOUNDS.roll, one.foe.chest); game.cue('third-clean-block'); }
+    if (e.type === 'means') game.cue(e.on ? 'duel-edge' : 'duel-calm');
     if (e.type === 'left') game.cue('left-side');
   };
   const one: OneOnOne = new OneOnOne(fight, 'first', { ...roof, y, water: RIPPLES, ...(marks.zhen && { start: () => marks.zhen }) }, tells, game.him, game.zhen);
