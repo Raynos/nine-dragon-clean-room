@@ -20,7 +20,8 @@ export const parts = (step) => {
     const end = Date.now() + secs * 1000; let l = await lead(w), still = Date.now(), was = await w.is(), lost = 0; if (!w.check('the main quest leads to Red Door', !!l, l ? JSON.stringify(l) : await w.words(300))) return false;
     while (l && l.left > 4 && Date.now() < end) {
       if (!l.road) lost++; if (l.here !== been) { been = l.here; w.say(`   ${l.here || 'nowhere'}: ${l.long} m on foot, by way of ${l.name || 'nothing more'}`, w.text(await w.is())); }
-      const to = l.at; goal = l.goal; await step(w, to, async () => { const n = await lead(w); return !n || Math.hypot(n.at.x - to.x, n.at.y - to.y, n.at.z - to.z) > 0.6; });
+      const to = l.at, begun = Date.now(); goal = l.goal; await step(w, to, async () => { const n = await lead(w); return !n || Math.hypot(n.at.x - to.x, n.at.y - to.y, n.at.z - to.z) > 0.6; });
+      if (Date.now() === begun) await w.wait(100); /* (he stands on it already: the page's time goes on all the same) */
       const v = await w.is(); if (Math.hypot(v.x - was.x, v.y - was.y, v.z - was.z) > 1.5) { was = v; still = Date.now(); } else if (Date.now() - still > 12_000) { stuck = `${w.text(v)}; the arrow points at ${to.x.toFixed(1)}, ${to.y.toFixed(1)}, ${to.z.toFixed(1)}`; break; }
       l = await lead(w);
     }
