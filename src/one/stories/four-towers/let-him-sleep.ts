@@ -202,7 +202,7 @@ function moves(t: Tools, dt: number): void {
 const lands = irons.map((h): Vec => { const a = h.turn * PI / 180; return { x: h.at[0] + Math.sin(a) * (h.in ?? 0), y: h.floor, z: h.at[2] + Math.cos(a) * (h.in ?? 0) }; });
 const UP: readonly Corner[] = [{ x: 133.2, y: Y, z: -157, hook: 'Hook' }, { ...lands[0]!, hook: 'Hook' }, { ...lands[1]!, hook: 'Hook' }, { ...lands[2]!, hook: 'Hook' }, lands[3]!, { x: MID, y: TOP.y, z: -163 }];
 export const story: Story = {
-  untried: true, quest: ID, giver: MUI, roles: ROLES, rests: ['four-towers.names', 'four-towers.blades'],
+  quest: ID, giver: MUI, roles: ROLES, rests: ['four-towers.names', 'four-towers.blades'],
   places: { 'rich-tower-face': WINDOW, 'nanny-door': at(F.KEYED.x, F.KEYED.z), 'packed-bag': HEAP, 'freight-lift': at(0, -19, F.DOWN), 'yat-front-step': PASSES, 'yat-front-door': PASSES, 'yat-bed': at(F.BED.x, F.BED.z) },
   stands: { [`${ID}/window`]: { at: LISTENS, facing: EAST }, [`${ID}/her-room`]: { at: at(4.4, -16.75, .03), facing: PI }, [`${ID}/nursery`]: { at: at(.85, -18.9, .03), facing: WEST }, [`${ID}/step`]: { at: { x: 133.5, y: Y + .03, z: DOOR_Z - .9 }, facing: EAST }, [`${ID}/at-the-door`]: { at: { x: 135.3, y: STEPS[2][1] + .03, z: DOOR_Z - .1 }, facing: EAST } },
   ways: { giver: UP, window: UP, flat: [...UP.slice(0, -1), KITCHEN] },
