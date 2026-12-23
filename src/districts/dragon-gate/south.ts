@@ -5,6 +5,7 @@ import { lanterns, signShape } from '../../look/doors/fronts';
 import type { Block } from '../../look/kit/block';
 import type { Paint, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
+import { tableLamp, type TableAt } from '../../life/table-look';
 import { CARDS } from '../../zone/city/district';
 import { FLOOR, HOUSES } from './plan';
 
@@ -18,6 +19,9 @@ const WARM = [1, .62, .3] as const, RAD = Math.PI / 180;
 /** the wall between the last house of the row and the slanted one: x0, x1, z0, z1 */ const NOOK = [17.1, 18.9, 155.1, 155.4] as const;
 
 /** the slanted house's end that looks at the tower's bridge, as one sees it: left, right */ const END = [[34.62, 155.22], [30.62, 148.29]] as const;
+
+/** where they play at dice, under a cloth on two poles: he sits in the west and looks along the row. The lamp's wire is tied to the pole across */
+export const DICE: TableAt = { id: 'square', at: { x: -22.6, y: FLOOR, z: 147.8 }, turn: Math.PI, hangs: 3.3 }; const TENT = 1.75;
 
 /** The barrier before the bridge to the west, as long as nobody may go over: its middle, half its length and its turn (it looks at the square). The city's shutter stands 0.9 m behind it */
 const BARRIER = { at: [-32.57, 150.32], half: 3.1, turn: 54.3 } as const, shut = (): boolean => !CARDS.some((c) => c.id === 'west-market' && c.open);
@@ -70,6 +74,11 @@ export function south(b: Block): void {
   { const on = (d: number, up: number, out: number): V3 => { const c = Math.cos(way * RAD), n = Math.sin(way * RAD); return [ex + c * d + n * out, y + up, ez - n * d + c * out]; };
     b.draw('board', on(2.1, 1.8, .14), way, { seed: 83, wide: 2, high: 1.1, sign: 'pharmacy', open: true }); b.draw('board', on(5.9, 1.8, .14), way, { seed: 86, wide: 2.2, high: 1.1, sign: 'tea', open: true });
     b.draw('crates', on(3.9, 0, .62), way, { seed: 9 }); b.draw('pot', on(.5, 0, .5), 40, { seed: 37, high: .8 }); b.draw('pot', on(7.5, 0, .5), 10, { seed: 39, high: .7 }); }
+  // the players' roof
+  { const { x, z } = DICE.at, high = 3.35, pole: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
+    for (const e of [-1, 1]) { s.tube([[x, y, z + e * TENT], [x, y + high, z + e * TENT]], .045, pole, 7); s.box([x - .2, y, z + e * TENT - .2], [x + .2, y + .14, z + e * TENT + .2], KERB, { skip: 'y', bevel: .02 }); } s.tube([[x, y + high, z - TENT - .1], [x, y + high, z + TENT + .1]], .035, pole, 6);
+    for (const k of [90, 270]) b.draw('awning', [x, y + high, z], k, { seed: 131, wide: 3.7, reach: 1.9 });
+    lanterns(s, [x, y + high - .1, z - TENT], [x, y + high - .1, z + TENT], { seed: 73, count: 2 }); s.lamp(tableLamp(DICE)); }
   if (shut()) barrier(b);
   // rails where the terrace ends over the drop, beside the two bridges
   b.draw('rail', [-30.75, y, 145.6], 60, { seed: 21, wide: 1.6 }); b.draw('rail', [32.3, y, 147], 84, { seed: 22, wide: 3.7 });
@@ -83,6 +92,6 @@ export function southStops(): Solid[] {
   const [[ax, az], [bx, bz]] = WALL, long = Math.hypot(bx - ax, bz - az), mid: V3 = [(ax + bx) / 2, 0, (az + bz) / 2], turn = Math.atan2(-(bz - az), bx - ax);
   return [
     box(x0, p0, FLOOR, top, z0, z1), box(p1, x1, FLOOR, top, z0, z1), box(p0, p1, FLOOR + high, top, z0, z1), box(hx0, hx1, FLOOR, htop, hz0, hz1), /* (far higher than it is drawn: he would climb over it and fall) */ box(mid[0] - long / 2, mid[0] + long / 2, FLOOR, FLOOR + 12, mid[2] - .2, mid[2] + .2, turn),
-    ...(shut() ? [box(BARRIER.at[0] - BARRIER.half, BARRIER.at[0] + BARRIER.half, FLOOR, FLOOR + 1.2, BARRIER.at[1] - .3, BARRIER.at[1] + .3, BARRIER.turn * RAD)] : []), box(NOOK[0], NOOK[1], FLOOR, FLOOR + 3.5, NOOK[2], NOOK[3]), box(-31.55, -29.95, FLOOR, FLOOR + 1.1, 145.53, 145.67, 60 * RAD), box(30.45, 34.15, FLOOR, FLOOR + 1.1, 146.93, 147.07, 84 * RAD),
+    ...(shut() ? [box(BARRIER.at[0] - BARRIER.half, BARRIER.at[0] + BARRIER.half, FLOOR, FLOOR + 1.2, BARRIER.at[1] - .3, BARRIER.at[1] + .3, BARRIER.turn * RAD)] : []), ...[-1, 1].map((e) => box(DICE.at.x - .12, DICE.at.x + .12, FLOOR, FLOOR + 3.3, DICE.at.z + e * TENT - .12, DICE.at.z + e * TENT + .12)), box(NOOK[0], NOOK[1], FLOOR, FLOOR + 3.5, NOOK[2], NOOK[3]), box(-31.55, -29.95, FLOOR, FLOOR + 1.1, 145.53, 145.67, 60 * RAD), box(30.45, 34.15, FLOOR, FLOOR + 1.1, 146.93, 147.07, 84 * RAD),
   ];
 }

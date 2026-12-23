@@ -7,8 +7,9 @@ import { streetLook } from '../../look/street/look';
 import { DECK, FLOOR, PLAN, TEMPLE } from './plan';
 import { opening } from './opening';
 import { roofs, roofStops, roofThings } from './roofs';
+import { hallStands } from './stairway';
 import { edges, houses, middle, neck, paving, stops } from './square';
-import { south } from './south';
+import { DICE, south } from './south';
 import { trouble } from './trouble';
 import { gate, temple } from './temple';
 import { finds } from './finds';
@@ -24,7 +25,8 @@ export const SQUARE_SOLIDS = [box((DECK[0] - 9) / 2, FLOOR - .5, 114, (-9 - DECK
 /** a place of peace: no camps, no head. Its work leads elsewhere (work.ts). Shops, food and contracts begin where there is a zone (src/zone/open) */
 const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], jobs, board, rares: [], spots: card.spots, finds, keepers: ['smith', 'noodles', 'tea', 'tailor'],
   // (until the market's hall stands in the city under the opening, its door is another place: a word at the head of the stair)
-  ways: [{ id: 'to-night-market', from: 'stair', name: 'Night Market', to: 'night-market', spot: 'stair' }], trouble };
+  ways: hallStands() ? [] : [{ id: 'to-night-market', from: 'stair', name: 'Night Market', to: 'night-market', spot: 'stair' }], trouble,
+  tables: [{ spot: DICE, game: 'dice', name: 'Dice table', word: 'Sit down and play dice', hat: 'opera-hat' }] };
 
 export const load = async (): Promise<Looks> => {
   const { look, solids, lamps, things, roofs: kit } = streetLook(PLAN, (b) => { opening(b); neck(b); edges(b); south(b); houses(b); temple(b); gate(b); middle(b); roofs(b); drawBridge(b, EAST); bridgeRest(b); }); paving(look.wet); const { things: pieces, draw } = await props();

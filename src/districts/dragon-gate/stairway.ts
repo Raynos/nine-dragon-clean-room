@@ -5,6 +5,7 @@ import type { Solid } from '../../core/place';
 import { lanterns } from '../../look/doors/fronts';
 import type { Block } from '../../look/kit/block';
 import type { Paint } from '../../look/parts/shape';
+import { CARDS } from '../../zone/city/district';
 import { FLOOR } from './plan';
 
 /** the flight: its head in the west and its foot in the east (x), its sides (z), and the landing's floor */
@@ -12,7 +13,11 @@ const HEAD = 13.6, FOOT = 17.68, SIDE = [89.1, 92.25] as const, LOW = FLOOR - 3,
 const TILE: Paint = { scan: 'tile-white', tint: [.8, .9, .82], wet: .7, grime: .6 }, STEP: Paint = { scan: 'paving-granite', tint: [.86, .8, .72], wet: .85, grime: .45 }, RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .9, grime: .4 }, GOLD: Paint = { scan: 'plaster-pink', tint: [1.5, .95, .3], wet: .8, grime: .3 }, PLANK: Paint = { scan: 'wood-planks', tint: [.8, .62, .46], wet: .6, grime: .7 };
 const WARM = [1, .62, .3] as const, ROSE = [1, .36, .2] as const;
 
-export function stairway(b: Block): void {
+/** Does the market's hall stand in the city? Then its own open stair comes up here, and of this one only the name, the lanterns and their lamps stay */
+export const hallStands = (): boolean => CARDS.some((c) => c.id === 'night-market');
+
+export function stairway(b: Block): void { if (!hallStands()) flight(b); over(b); }
+function flight(b: Block): void {
   const s = b.walls, y = FLOOR, n = 16, go = (FOOT - HEAD) / n, rise = (y - LOW) / n, [z0, z1] = SIDE;
   // (each step's middle lies on the slope he walks on)
   for (let i = 0; i < n; i++) { const x = HEAD + i * go, top = y - rise * (i + .5); s.box([x, top - .4, z0], [x + go + .03, top, z1], STEP, { skip: 'y', bevel: .012 }); }
@@ -31,12 +36,16 @@ export function stairway(b: Block): void {
     s.lamp({ at: [0, 1.7, .7], colour: ROSE, power: 38, reach: 7, kind: 'room' });
   });
   lanterns(s, [END - .45, y - .28, z0 + .2], [END - .45, y - .28, z1 - .2], { seed: 57, count: 2 }); s.lamp({ at: [15.4, y - .5, MID], colour: WARM, power: 34, reach: 6, kind: 'lamp' });
-  // the market's name over the head of the stair, under a lamp on each side, and lanterns below it
+}
+/** the market's name over the head of the stair, under a lamp on each side, and lanterns below it */
+function over(b: Block): void {
+  const s = b.walls, y = FLOOR, [z0, z1] = SIDE;
   b.draw('board', [HEAD - .22, y + 2.95, MID], 270, { seed: 71, wide: 3, high: .8, sign: 'night-market', open: true });
   lanterns(s, [HEAD - .5, y + 2.6, z0 - .05], [HEAD - .5, y + 2.6, z1 + .1], { seed: 58, count: 4 }); for (const z of [z0 + .4, z1 - .4]) s.lamp({ at: [HEAD - .75, y + 3.1, z], colour: WARM, power: 30, reach: 6, kind: 'lamp' });
 }
 /** solid: what closes the pit to all sides but the flight's head. The slope and the landing are the city's */
 export function stairwayStops(): Solid[] {
+  if (hallStands()) return [];
   const box = (x0: number, x1: number, y0: number, y1: number, za: number, zb: number): Solid => ({ tone: 'wall', x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (za + zb) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (zb - za) / 2 }), low = LOW - 1;
   // the planks with the wall under them, the landing's other half, the far side and the door
   return [box(HEAD - .05, END + .2, low, FLOOR, 85.6, SIDE[0]), box(HEAD, END + .2, low, FLOOR, SIDE[1], 92.6), box(END, END + .4, low, FLOOR, 89, 92.6)];
