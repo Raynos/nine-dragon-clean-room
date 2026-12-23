@@ -3,12 +3,15 @@
 import type { Solid } from '../../core/place';
 import { signShape } from '../../look/doors/fronts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { dice } from '../../look/stand/street';
 import { CARDS } from '../../zone/city/district';
 import { AFAR as LEFT, ALL, BRIDGE, FLOORS, GATE, HALF, LANDING, LETTERS, NORTH, OUT, PLATE, RAILS, SILL, STOREY, TOWER, WIDE, Y, face, floorsOf } from './plan';
 
 export const STONE: Paint = { scan: 'paving-granite', tint: [1.05, 1.02, .96], wet: .8, grime: .2 }, STRIP: Paint = { scan: 'paving-granite', tint: [.2, .25, .36], wet: 1, grime: .05 };
 export const PALE: Paint = { scan: 'concrete-plain', tint: [1.5, 1.5, 1.46], wet: .3, grime: .06 }, FOOT: Paint = { scan: 'paving-granite', tint: [.74, .72, .68], wet: .5, grime: .3 }, TILE: Paint = { scan: 'tile-white', tint: [1.1, 1.06, .96], wet: .3, grime: .1 };
 export const BRONZE: Paint = { scan: 'plain', tint: [.27, .19, .11], metal: .85, wet: .45, grime: .3 }, JADE: Paint = { scan: 'plain', tint: [.03, .066, .056], wet: .35, grime: .3 };
+/** the lamps' glass, and their roofs */
+const HONEY: Paint = { scan: 'plain', tint: [1, .6, .2], glow: .05 }, ROOF: Paint = { scan: 'plain', tint: [.05, .042, .036], metal: .5, wet: .4, grime: .3 };
 export const BRASS: Paint = { scan: 'plain', tint: [.5, .31, .11], metal: .9, wet: .6, grime: .15 }, IVORY: Paint = { scan: 'plain', tint: [1, .72, .4], glow: .1 }, SLIT: Paint = { scan: 'plain', tint: [1, .66, .34], glow: .16 }, DARK: Paint = { scan: 'plain', tint: [.1, .11, .12], wet: .9, grime: .1 };
 const WARM = [1, .64, .32] as const, RAD = Math.PI / 180;
 /** story floors 1 to 40 of 70 are lit, those above stand furnished and dark */
@@ -21,16 +24,19 @@ export function railing(s: Shape, long: number): void {
   s.box([0, .3, -.02], [long, .34, .02], JADE); s.box([-.05, 1.06, -.07], [long + .05, 1.13, .07], BRONZE, { bevel: .015 });
   for (let i = 0; i < bays; i++) for (let k = 1; k < 13; k++) { const x = (i + k / 13) * w; s.box([x - .011, .34, -.011], [x + .011, 1.06, .011], JADE, { skip: 'yY' }); }
 }
-/** a lamp on a slim post: six panes of ivory glass between bronze ribs under a dark cap that curves up at its corners. They all stand alike, and all of them are lit */
+/** a lamp on a slim post: six panes of honey yellow glass between dark ribs, under two dark roofs, the lower one wide. They all stand alike, and all of them are lit */
 export function post(s: Shape, at: V3): void {
-  s.at(at, 0, () => { s.tube([[0, 0, 0], [0, .5, 0]], .1, BRONZE, 10, true); s.tube([[0, .5, 0], [0, 3.1, 0]], .045, JADE, 8); s.tube([[0, 3.06, 0], [0, 3.12, 0]], .15, BRONZE, 6, true);
-    const six = (k: number, r: number, y: number): V3 => [Math.cos(k * Math.PI / 3) * r, y, Math.sin(k * Math.PI / 3) * r], [lo, hi] = [3.12, 3.56];
+  s.at(at, 0, () => { s.tube([[0, 0, 0], [0, .5, 0]], .1, BRONZE, 10, true); s.tube([[0, .5, 0], [0, 3.06, 0]], .045, JADE, 8); s.tube([[0, 3.02, 0], [0, 3.08, 0]], .19, BRONZE, 6, true);
+    const six = (k: number, r: number, y: number): V3 => [Math.cos(k * Math.PI / 3) * r, y, Math.sin(k * Math.PI / 3) * r], [lo, hi] = [3.08, 3.6];
+    const roof = (k: number, y: number, out: number, mid: number, top: number): void => {
+      // (flat at its rim, steep in the middle; from below one sees its underside)
+      s.quad(six(k + 1, out, y), six(k, out, y), six(k, mid, y + .055), six(k + 1, mid, y + .055), ROOF); s.quad(six(k + 1, mid, y + .055), six(k, mid, y + .055), six(k, top, y + .2), six(k + 1, top, y + .2), ROOF); s.quad(six(k, out, y), six(k + 1, out, y), six(k + 1, .1, y - .02), six(k, .1, y - .02), ROOF); s.tube([six(k, out, y), six(k + 1, out, y)], .014, BRONZE, 4);
+    };
     for (let k = 0; k < 6; k++) {
-      s.quad(six(k + 1, .15, lo), six(k, .15, lo), six(k, .2, hi), six(k + 1, .2, hi), IVORY); s.tube([six(k, .152, lo), six(k, .203, hi)], .014, BRONZE, 4); s.tube([six(k, .203, hi), six(k + 1, .203, hi)], .016, BRONZE, 4); s.tube([six(k, .177, 3.34), six(k + 1, .177, 3.34)], .007, BRONZE, 4);
-      // (the cap: flat at its rim, steep in the middle; from below one sees its underside)
-      s.quad(six(k + 1, .33, hi + .035), six(k, .33, hi + .035), six(k, .13, hi + .1), six(k + 1, .13, hi + .1), JADE); s.quad(six(k + 1, .13, hi + .1), six(k, .13, hi + .1), six(k, .02, hi + .27), six(k + 1, .02, hi + .27), JADE); s.quad(six(k, .33, hi + .035), six(k + 1, .33, hi + .035), six(k + 1, .1, hi + .01), six(k, .1, hi + .01), BRONZE);
+      s.quad(six(k + 1, .17, lo), six(k, .17, lo), six(k, .235, hi), six(k + 1, .235, hi), HONEY); s.tube([six(k, .173, lo), six(k, .239, hi)], .02, ROOF, 4); s.tube([six(k, .239, hi), six(k + 1, .239, hi)], .02, ROOF, 4); s.tube([six(k, .218, 3.44), six(k + 1, .218, 3.44)], .009, ROOF, 4);
+      roof(k, hi + .02, .45, .2, .14); roof(k, hi + .23, .27, .11, .02);
     }
-    s.tube([[0, hi + .24, 0], [0, hi + .36, 0]], .022, BRASS, 6, true); s.lamp({ at: [0, 3.36, 0], colour: WARM, power: 52, reach: 9, kind: 'lamp' }); });
+    s.tube([[0, hi + .41, 0], [0, hi + .54, 0]], .022, BRASS, 6, true); s.lamp({ at: [0, 3.34, 0], colour: WARM, power: 52, reach: 9, kind: 'lamp' }); });
 }
 /** the house's own sign, a ring round nine points, flat before the plane z = `z` */
 export function nine(s: Shape, x: number, y: number, z: number, r: number, by: Paint): void {
@@ -47,17 +53,27 @@ function toStation(s: Shape, x: number, y: number, z: number, tall: number): num
   s.quad([a, c - h * .3, f + .002], [b - h, c - h * .3, f + .002], [b - h, c + h * .3, f + .002], [a, c + h * .3, f + .002], gold); s.quad([b - h * 1.1, c - h, f + .002], [b, c, f + .002], [b, c, f + .002], [b - h * 1.1, c + h, f + .002], gold);
   s.board({ id: 'to-station', at: [x, y, f], wide, tall, glow: .05 }); return all;
 }
+/** The dark strip: slabs of 1.6 by .9 m, each row half a slab on from the one before, in two shades, with fine pale veins that end within their slab */
+function slabs(wet: Shape, a: number, b: number, y: number, mid: number): void {
+  const JOINT: Paint = { scan: 'plain', tint: [.012, .013, .018], wet: .5 }, VEIN: Paint = { scan: 'plain', tint: [.16, .15, .14], wet: 1 }, r = dice(2121), up: { normal: V3 } = { normal: [0, 1, 0] };
+  const flat = (x0: number, x1: number, z0: number, z1: number, h: number, by: Paint): void => wet.quad([x0, y + h, z1], [x1, y + h, z1], [x1, y + h, z0], [x0, y + h, z0], by, up); flat(a, b, mid - 1.6, mid + 1.6, 0, JOINT);
+  for (let row = 0, x = a; x < b; row++, x += .9) for (let k = -1; k < 2; k++) {
+    const z0 = Math.max(mid - 1.6, mid - 1.6 + (k + (row % 2 ? .5 : 1)) * 1.6) + .008, z1 = Math.min(mid + 1.6, mid - 1.6 + (k + (row % 2 ? 1.5 : 2)) * 1.6) - .008, x0 = x + .008, x1 = Math.min(b, x + .9) - .008; if (z1 - z0 < .1 || x1 - x0 < .1) continue; const q = .85 + r() * .3;
+    flat(x0, x1, z0, z1, .004, { scan: 'plain', tint: r() < .5 ? [.03 * q, .036 * q, .058 * q] : [.034 * q, .04 * q, .064 * q], wet: .55, grime: .05 });
+    if (r() < .6) { let px = x0 + .05 + r() * .2, pz = z0 + .06 + r() * (z1 - z0) * .5; const turn = (r() - .3) * .9; for (let i = 0; i < 3; i++) { const nx = Math.min(x1 - .03, px + .12 + r() * .14), nz = Math.max(z0 + .03, Math.min(z1 - .03, pz + turn * .2 + (r() - .4) * .16)), w = .003 + r() * .003; wet.quad([px, y + .007, pz + w], [nx, y + .007, nz + w], [nx, y + .007, nz - w], [px, y + .007, pz - w], VEIN, up); px = nx; pz = nz; } }
+  }
+}
 export function bridge(s: Shape, wet: Shape, walk = false): void {
   const { x: [x0, x1], z: [z0, z1] } = BRIDGE, long = x1 - x0, y = Y + .025, mid = (z0 + z1) / 2;
   const flat = (a: number, b: number, c: number, d: number, by: Paint, up = 0): void => wet.quad([a, y + up, d], [b, y + up, d], [b, y + up, c], [a, y + up, c], by, { u0: a, v0: -d });
-  flat(x0 - .1, x1 + 1.1, z0, mid - 1.6, STONE); flat(x0 - .1, x1 + 1.1, mid + 1.6, z1, STONE); flat(x0 - .1, x1 + 1.1, mid - 1.6, mid + 1.6, STRIP);
+  flat(x0 - .1, x1 + 1.1, z0, mid - 1.6, STONE); flat(x0 - .1, x1 + 1.1, mid + 1.6, z1, STONE); slabs(wet, x0 - .1, x1 + 1.1, y, mid);
   for (const e of [-1, 1]) wet.box([x0 - .1, Y, mid + e * 1.6 - .05], [x1 + 1.1, Y + .035, mid + e * 1.6 + .05], BRONZE, { skip: 'y' });
   for (const { at, turn, long: l } of runs(walk)) s.at(at, turn, () => railing(s, l));
   // the plate over the hole between slab and bridge
   wet.box([PLATE.x[0], Y - .3, PLATE.z[0]], [PLATE.x[1], Y + .012, PLATE.z[1]], STONE);
   for (const a of LAMPS) for (const z of [z0 + .55, z1 - .55]) post(s, [x0 + a, Y, z]);
   // three rings of brass let into the dark strip
-  for (const a of [6.1, 12.3, 18.5]) for (let i = 0; i < 40; i++) { const p = (k: number, q: number): V3 => [x0 + a + Math.cos(k * Math.PI / 20) * q, y + .004, mid + Math.sin(k * Math.PI / 20) * q]; wet.quad(p(i + 1, .86), p(i, .86), p(i, .79), p(i + 1, .79), BRASS); }
+  for (const a of [6.1, 12.3, 18.5]) for (let i = 0; i < 40; i++) { const p = (k: number, q: number): V3 => [x0 + a + Math.cos(k * Math.PI / 20) * q, y + .012, mid + Math.sin(k * Math.PI / 20) * q]; wet.quad(p(i + 1, .57), p(i, .57), p(i, .515), p(i + 1, .515), BRASS); }
   // its sides over the drop: a deep pale band with a rib under every second post
   for (const [z, e] of [[z0, -1], [z1, 1]] as const) { const at = (a: number, b: number, lo: number, hi: number, out: number, by: Paint): void => s.box([a, Y + lo, Math.min(z, z + e * out)], [b, Y + hi, Math.max(z, z + e * out)], by, { skip: e > 0 ? 'z' : 'Z' }); at(x0, x1, -.95, .02, .14, PALE); at(x0, x1, -1.02, -.95, .18, BRONZE); at(x0, x1, -5, -4.6, .14, PALE); for (let i = 0; i <= 6; i++) at(x0 + long * i / 6 - .14, x0 + long * i / 6 + .14, -4.6, -.95, .12, PALE); }
   // the turned slab he comes from
@@ -115,11 +131,12 @@ const inPassage = (s: Shape, n: 1 | 15 | 17 | 31, e: number, draw: () => void): 
 
 /** two banners of heavy silk over each gate, on the wall above the street's walls */
 function banners(s: Shape): void {
-  for (const n of [HALF - 1, HALF, 0, TOWER.slices - 1]) { const { at, turn } = face(n, .3); s.at(at, turn, () => {
-    const w = .72, top = 9, low = 5.42, silk = (i: number): Paint => ({ scan: 'plain', tint: [.235 + (i % 3) * .02, .018, .04], wet: .12, grime: .1 }), z = (i: number, y: number): number => .07 + Math.sin(i * 1.05) * .035 * (top + .4 - y) / 3.6;
+  // (each hangs 1.5 m further from the gate's middle than its wall's middle is)
+  for (const [n, out] of [[HALF - 1, 1.5], [HALF, -1.5], [0, -1.5], [TOWER.slices - 1, 1.5]] as const) { const { at: [x, y, z0], turn } = face(n, .3), a = turn * RAD; s.at([x + Math.cos(a) * out, y, z0 - Math.sin(a) * out], turn, () => {
+    const w = .875, top = 9.15, low = 4.95, silk = (i: number): Paint => ({ scan: 'plain', tint: [.17 + Math.cos(i * 1.05) * .05, .011, .022], wet: .05, grime: .1, glow: .012 }), z = (i: number, y: number): number => .1 + Math.sin(i * 1.05) * .06 * (top + .6 - y) / 4.2;
     s.tube([[-w - .16, top + .03, .07], [w + .16, top + .03, .07]], .035, BRASS, 8, true); for (const e of [-1, 1]) { s.tube([[e * (w + .13), top + .03, .07], [e * (w + .22), top + .03, .07]], .065, BRASS, 8, true); s.box([e * w * .8 - .02, top, -.2], [e * w * .8 + .02, top + .05, .07], BRONZE); }
     for (let i = 0; i < 12; i++) for (let k = 0; k < 4; k++) { const x0 = -w + w * i / 6, x1 = x0 + w / 6, y0 = low + (top - low) * k / 4, y1 = low + (top - low) * (k + 1) / 4; s.quad([x0, y0, z(i, y0)], [x1, y0, z(i + 1, y0)], [x1, y1, z(i + 1, y1)], [x0, y1, z(i, y1)], silk(i)); }
-    s.tube([[-w - .03, low, .07], [w + .03, low, .07]], .045, BRASS, 8, true); nine(s, 0, 7.5, .125, .46, BRASS);
+    s.tube([[-w - .03, low, .07], [w + .03, low, .07]], .045, BRASS, 8, true); nine(s, 0, 7.35, .17, .56, BRASS);
   }); }
 }
 export function gate(s: Shape, wet: Shape): void {
