@@ -19,15 +19,17 @@ const ease = (k: number): number => k * k * (3 - 2 * k);
 const free = (): THREE.MeshBasicNodeMaterial => new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
 
 /** seen from the street: how high the light over a viewpoint stands (m), how wide a glint is at hand, and at least of its distance */
-const SEEN = { beam: 13, glint: 1, least: 0.07, far: 60, over: 0.75 } as const;
+const SEEN = { beam: 13, glint: 1, least: 0.025, /** from here on it fades, and there it is gone */ fades: 40, far: 60, over: 0.75 } as const;
+/** how wide the glint over a find is, seen from so far away (m), and how much of its light is left */
+export const glintAt = (d: number): { wide: number; light: number } => ({ wide: d < SEEN.far ? Math.max(SEEN.glint, d * SEEN.least) : 0, light: Math.min(1, Math.max(0, (SEEN.far - d) / (SEEN.far - SEEN.fades))) });
 /** A ring on the floor and a thin shaft over each of them, a tall one over a viewpoint, so that it stands over the roofs, and a glint that twinkles and
- *  does not get smaller with the way there: one looks up and sees it. Three draws for all, and one matrix each a picture for the glints */
+ *  is seen across a street, but never outshines it. Three draws for all, and one matrix each a picture for the glints */
 class Lights {
   readonly group = new THREE.Group(); private readonly ring: THREE.InstancedMesh; private readonly shaft: THREE.InstancedMesh; private readonly glint: THREE.InstancedMesh; private readonly m = new THREE.Matrix4(); private readonly on: boolean[]; private readonly v = new THREE.Vector3(); private readonly k = new THREE.Vector3(); private t = 0;
   constructor(private readonly at: readonly Vec[], private readonly tall: (i: number) => boolean) {
     /* (the haze is laid over the finished picture as thick as it is at the wall behind: light in front of that wall has to be the stronger the further off it is) */ const through = positionWorld.distance(cameraPosition).mul(1 / 9).pow(1.7).add(1).min(16), gold = vec3(1.25, 0.72, 0.26), a = free(), r = uv().sub(0.5).length().mul(2), b = free(), h = uv().y, x = uv().x.sub(0.5).abs().mul(2), beat = time.mul(2.2).sin().mul(0.14).add(0.86);
     a.colorNode = gold.mul(smoothstep(0.06, 0.02, r.sub(0.7).abs()).mul(0.7).add(smoothstep(1, 0, r).pow(2).mul(0.4))).mul(beat); b.colorNode = gold.mul(smoothstep(1, 0, x).pow(3)).mul(smoothstep(1, 0.1, h)).mul(smoothstep(0, 0.06, h)).mul(beat).mul(float(0.55)).mul(through);
-    const c = free(), y = uv().y.sub(0.5).abs().mul(2), ray = (along: typeof x, across: typeof x) => smoothstep(1, 0, along).pow(2).mul(smoothstep(0.09, 0, across)); c.colorNode = vec3(1.9, 1.35, 0.7).mul(smoothstep(0.42, 0, r).pow(2.4).mul(1.3).add(ray(x, y)).add(ray(y, x))).mul(through);
+    const c = free(), y = uv().y.sub(0.5).abs().mul(2), ray = (along: typeof x, across: typeof x) => smoothstep(1, 0, along).pow(2).mul(smoothstep(0.09, 0, across)); c.colorNode = vec3(1.9, 1.35, 0.7).mul(smoothstep(0.42, 0, r).pow(2.4).mul(1.3).add(ray(x, y)).add(ray(y, x))).mul(through).mul(float(SEEN.far).sub(positionWorld.distance(cameraPosition)).div(SEEN.far - SEEN.fades).clamp(0, 1));
     const wide = new THREE.PlaneGeometry(0.26, 1).translate(0, 0.5, 0); this.ring = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.5, 1.5).rotateX(-Math.PI / 2), a, at.length); this.shaft = new THREE.InstancedMesh(wide, b, at.length * 2); this.glint = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), c, at.length); this.on = at.map(() => true);
     for (const m of [this.ring, this.shaft, this.glint]) { m.renderOrder = 4; m.castShadow = m.receiveShadow = false; m.frustumCulled = false; this.group.add(m); } this.group.name = 'finds';
   }
@@ -37,7 +39,7 @@ class Lights {
   }
   draw(dt: number, camera: THREE.Camera): void {
     this.t += dt; this.at.forEach((p, i) => {
-      const y = p.y + (this.tall(i) ? 2.6 : SEEN.over), d = Math.hypot(p.x - camera.position.x, y - camera.position.y, p.z - camera.position.z), beat = 0.55 + 0.45 * Math.max(0, Math.sin(this.t * 2.3 + i * 1.7)) ** 3, near = Math.min(1, Math.max(0, (d - 1.5) / 2.5)), k = this.on[i] && d < SEEN.far ? Math.max(SEEN.glint, d * SEEN.least) * beat * near : 0;
+      const y = p.y + (this.tall(i) ? 2.6 : SEEN.over), d = Math.hypot(p.x - camera.position.x, y - camera.position.y, p.z - camera.position.z), beat = 0.55 + 0.45 * Math.max(0, Math.sin(this.t * 2.3 + i * 1.7)) ** 3, near = Math.min(1, Math.max(0, (d - 1.5) / 2.5)), k = this.on[i] ? glintAt(d).wide * beat * near : 0;
       this.glint.setMatrixAt(i, this.m.compose(this.v.set(p.x, y, p.z), camera.quaternion, this.k.set(k, k, k)));
     }); this.glint.instanceMatrix.needsUpdate = true;
   }
