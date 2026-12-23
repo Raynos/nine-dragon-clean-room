@@ -147,12 +147,12 @@ export const gate: Beat = ({ game }) => {
       side = holdsHim(hero, rules, holds, side, dt); gateAt(game, rules.high); if (crank) crank.rotation.z = -rules.turns * Math.PI * 2; if (steel) steel.position.y = STREET.foot.y + rules.steel; burns(game.scene, 'gate', rules.steel);
       // (he lays his hand on it by himself, when it is down and he is there: up to the steel, and his face to it)
       if (laid < 0 && rules.can(hero.pos) === 'hand') { rules.press(hero.pos); laid = 0; }
-      if (laid >= 0) { const k = Math.min(1, dt * 5); hero.carry(V(hero.pos.x, hero.pos.y, hero.pos.z + (STREET.steel + LAYS - hero.pos.z) * k), 0); hero.facing = Math.PI; }
+      if (laid >= 0) { const k = Math.min(1, dt * 5); hero.carry(V(hero.pos.x + (Math.max(-2.6, Math.min(1.5, hero.pos.x)) - hero.pos.x) * k, hero.pos.y, hero.pos.z + (STREET.steel + LAYS - hero.pos.z) * k), 0); hero.facing = Math.PI; }
       if (rules.boy === 'follows' && boy) { const d = flat(boy.pos, hero.pos); if (d > 0.9) boy.walks([V(hero.pos.x, 0, hero.pos.z)], Math.min(4.6, 1 + d * 2.4)); }
       if (laid >= 0 && (laid += dt) > 4.5) return 'done'; return 'on';
     },
     body: () => (laid > 0.15 ? { pos: { x: hero.pos.x, y: hero.pos.y - M.bodySkin, z: hero.pos.z }, facing: Math.PI, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: false, action: null, blow: null, clip: null, stance: 'm9_lays' as never } : winds > 0 && laid < 0 && Math.hypot(hero.vel.x, hero.vel.z) < 0.6 ? { pos: { x: hero.pos.x, y: hero.pos.y - M.bodySkin, z: hero.pos.z }, facing: Math.PI, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: false, action: null, blow: null, clip: null, /** (a stance and no clip: a clip would put his sword in his hand) */ stance: 'm9_winds' as never } : null),
-    lens(): Lens | null { if (laid < 0) return null; const p = hero.pos, k = Math.min(1, laid / 4); return framed(V(p.x + 1.7 - 0.3 * k, p.y + 1.5, p.z + 1.3), V(p.x, p.y + 1.35, STREET.steel + 0.2), 40, game.camera.aspect); },
+    lens(): Lens | null { if (laid < 0) return null; const p = hero.pos, k = Math.min(1, laid / 4); /* (from the side of the hand that lies on it) */ return framed(V(p.x + 1.95 - 0.35 * k, p.y + 1.52, p.z + 0.5), V(p.x, p.y + 1.32, STREET.steel + 0.42), 40, game.camera.aspect); },
     stop() { if (tables) tables.position.y = -60; scene.remove(bag); if (crank) crank.visible = false; if (steel) steel.position.y = STREET.foot.y; },
   };
   return Object.assign(playing, { gate: rules });

@@ -30,7 +30,7 @@ async function beat(w, id, secs, does) {
     low = Math.min(low, s.hp); if (s.lost && !was) { losses++; w.say(`   he loses, after ${((Date.now() - from) / 1000).toFixed(0)} s`); } was = s.lost;
     const now = `${s.x.toFixed(1)} ${s.z.toFixed(1)} ${s.hands} ${s.word} ${s.sung?.touches} ${s.gate?.out}`; if (now !== place) { place = now; still = Date.now(); } else if (Date.now() - still > 20_000) { w.say(`   he stands for 20 s: ${JSON.stringify(s)}`); still = Date.now(); }
     if (s.talking) {
-      await walk(false); if (s.replies) { await w.wait(500); await w.p.keyboard.down('Digit1'); await w.wait(2700); await w.p.keyboard.up('Digit1'); await w.wait(300); }
+      await walk(false); if (s.replies) { await w.wait(500); await w.p.keyboard.down('Digit1'); /* (in small steps: the talk does not count a time without pictures as held, and one long wait is a burst of them and then none) */ for (let i = 0; i < 82; i++) await w.wait(33); await w.p.keyboard.up('Digit1'); await w.wait(300); }
       else if (Date.now() - talked > 900) { talked = Date.now(); await w.key('KeyE', 60); }
       continue;
     }
