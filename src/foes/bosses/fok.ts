@@ -27,8 +27,8 @@ export const FOK = {
 } as const;
 const blow = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [0, 4.6], wind: 1, recover: 0.6, cd: 0.2, mul: 1, reach: 4.7, arc: 34, lock: 0.22, ...o });
 export const FOK_BLOWS: Readonly<Record<'stave' | 'sweep' | 'glare', Attack>> = {
-  stave: blow('stave', 'The stave', { does: 'parry', wind: 0.95, mul: 0.8, knock: 3 }),
-  sweep: blow('sweep', 'The stave, low', { does: 'jump', wind: 1.1, mul: 0.7, arc: 170, knock: 2, heavy: true }),
+  stave: blow('stave', 'The stave', { does: 'parry', wind: 0.95, mul: 0.8, reach: 3.2, lunge: 1.5, knock: 3 }),
+  sweep: blow('sweep', 'The stave, low', { does: 'jump', wind: 1.1, mul: 0.7, reach: 3.1, lunge: 1.6, arc: 170, knock: 2, heavy: true }),
   glare: blow('glare', 'The shutter', { does: 'hold', strike: 'ring', from: [0, 7], wind: 1.25, recover: 0.3, mul: 0.15, reach: 8, arc: 360, heavy: true, knock: 0, lock: 0 }),
 };
 /** a window that can be lit: where one stands to do it, and which it is */
@@ -68,7 +68,7 @@ export class Fok implements Mind {
     const to = this.goal; if (to) { const d = Math.hypot(this.hero.x - to.x, this.hero.z - to.z); this.apart = d > FOK.alone ? this.apart + DT : 0; }
     if (this.saw && act !== this.saw) { const was = this.saw; this.saw = null; if (was.tell.struck && was.a.id !== 'glare') { this.n++; this.until = this.t + 0.7; } }
     if (act && act !== this.saw) { this.saw = act; if (act.a.id === 'glare') this.tell({ type: 'squeak' }); }
-    this.look.stance = act && !act.over ? (act.a.id === 'glare' ? 'shutter' : 'strikes') : this.state; this.look.k = this.state === 'glares' ? 1 : 0; this.look.spent = this.state === 'bends' || this.state === 'glares';
+    this.look.stance = act && !act.over ? (act.a.id === 'glare' ? 'shutter' : 'strikes') : this.state; /* (over 0 while he bends: it is a window, and not a lamp on the ground) */ this.look.k = this.state === 'glares' || (this.state === 'bends' && this.round === 3) ? 1 : 0; this.look.spent = this.state === 'bends' || this.state === 'glares';
   }
   /** what burns and has nobody by it */
   private get goal(): Vec | null { return this.round === 3 ? this.burning?.at ?? null : this.lamp?.burns ? this.lamp.at : null; }

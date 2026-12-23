@@ -2,7 +2,7 @@
 // own lamp and the windows go by its names (Looks.shows), and Fok's light is told as any walker's (people.ts, LampsHeld).
 import * as THREE from 'three/webgpu';
 import { FOK, fokIn, type Pane } from '../../foes/bosses/fok';
-import { FOK_BODY, fokThings } from '../../foes/bosses/fok-body';
+import { FOK_HEAD_BODY, fokThings } from '../../foes/bosses/fok-body';
 import type { Windows } from '../../life/windows';
 import { headed } from '../../one/standing';
 import { FoeBody } from '../../yard/bodies';
@@ -10,7 +10,7 @@ import savePart from '../parts/windows';
 import { LampsHeld } from '../people';
 import { worldBoss } from '../world-boss';
 
-const ID = 'fok', LEVELS = [12, 14] as const, WORDS = { down: 'Put the lamp down', window: 'Light the lamp' } as const, /** s; m from one window of his to the next */ HOLD = 0.6, APART = 1.8, /** and rather on the side he looks to: from there one comes */ AHEAD = 3;
+const ID = 'fok', LEVELS = [12, 14] as const, WORDS = { down: 'Put the lamp down', window: 'Light the lamp' } as const, /** s; m from one window of his to the next */ HOLD = 0.6, /** s he bends already when his own lantern stands on the ground */ SETS = 0.3, APART = 1.8, /** and rather on the side he looks to: from there one comes */ AHEAD = 3;
 const files = import.meta.glob<Windows>('../../districts/*/windows.ts', { import: 'windows' }) as Readonly<Record<string, (() => Promise<Windows>) | undefined>>;
 /** those of the street that are his, by the place: the nearest to there, not two beside each other */
 export function five(all: Windows['all'], at: { x: number; z: number }): Windows['all'] {
@@ -27,7 +27,8 @@ class Veil {
 }
 let street: Windows['all'] = [];
 export default worldBoss({
-  id: ID, name: 'Fok', closed: true, body: FOK_BODY, reach: 3, greets: true, floor: [11, 1], left: { m: 24, s: 4 }, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  id: ID, name: 'Fok', closed: true, body: FOK_HEAD_BODY, reach: 3, greets: true, floor: [11, 1], left: { m: 24, s: 4 }, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  learns: { stave: 'Parry his stave. Put the lamp down and walk away from it: he comes to it, and there he can be cut.', sweep: 'Jump over the low stave, and be somewhere else than your light.', glare: 'When the shutter squeaks, hold the parry before your eyes or look away.' },
   load: async (o) => { street = (await files[`../../districts/${o.place}/windows.ts`]?.())?.all ?? []; },
   stands({ o, mark, tries, level, parts, nav, beaten, presses }) {
     const { game, fight } = o, windows = five(street, { x: mark.at.x + Math.sin(mark.facing) * AHEAD, z: mark.at.z + Math.cos(mark.facing) * AHEAD }), show = new Map(windows.map((w) => [w.id, w.show])), panes = windows.map((w): Pane => ({ id: w.id, at: w.at })), lamp = new LampsHeld(game.scene), veil = new Veil(), look = new THREE.Vector3();
@@ -44,10 +45,10 @@ export default worldBoss({
       else if (e.type === 'squeak') game.sound('squeal', foe.pos); else if (e.type === 'blind') game.sound('lantern_pop', foe.pos); else if (e.type === 'tick') game.sound('pane_tap', e.at);
       else if (e.type === 'round') { if (e.round === 3) game.show('his lamp', 'out'); can(); } else if (e.type === 'beaten') { presses([]); game.show('his lamp', 'hand'); game.show('bay lamp', 'lit'); beaten(); }
     } }, { nav });
-    const body = new FoeBody(foe, 'npc', { ...FOK_BODY, holds: true }, parts), things = fokThings(body.body); void headed(body.body, ID); let open = 0;
+    const body = new FoeBody(foe, 'npc', { ...FOK_HEAD_BODY, holds: true }, parts), things = fokThings(body.body); void headed(body.body, ID); let open = 0, bends = 0;
     return {
       foe,
-      wears: { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); things.hangs(); open += ((fok.state === 'glares' ? 1 : 0) - open) * Math.min(1, dt * 14); things.opens(open); } },
+      wears: { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); bends = fok.state === 'bends' ? bends + dt : 0; things.hangs(bends > SETS); open += ((fok.state === 'glares' ? 1 : 0) - open) * Math.min(1, dt * 14); things.opens(open); } },
       begins() { fought = true; game.show('bay lamp', 'dark'); for (const w of windows) game.show(w.show, 'dark'); can(); },
       tick() { if (fok.state === 'glares') lamp.holds(`${o.place}/${ID}`, foe.pos, foe.facing); lamp.told(); },
       draw() { veil.draw(fok.blind); },

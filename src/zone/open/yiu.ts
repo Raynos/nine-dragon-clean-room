@@ -35,9 +35,9 @@ export default worldBoss({
       else if (e.type === 'brake') { has.rig.jolt(); game.sound('car-stop', middle); game.cam.shake(0.6); } else if (e.type === 'beaten') { ropes.end(); beaten(); }
     } }, { nav });
     has.of = yiu; const body = new FoeBody(foe, 'npc', { ...YIU_BODY, holds: true }, parts), palm = new Vector3(), along = new Vector3(); yiuThings(body.body); void headed(body.body, ID);
-    // (her hands go to the lever and leave it; while the floor is heavy the other one takes it over the first, where it is nearer to her)
+    // (her hands go to the lever and leave it; while the floor is heavy the other one takes it over the first, where it is nearer to her. Once she is beaten that one has her hook again)
     let on = 0, both = 0; const holds = (dt: number): void => {
-      const k = Math.min(1, dt * 9); on += ((yiu.held ? 1 : 0) - on) * k; both += ((yiu.held && yiu.chains > 0 ? 1 : 0) - both) * k;
+      const k = Math.min(1, dt * 9); on += ((yiu.held ? 1 : 0) - on) * k; both += ((yiu.held && yiu.chains > 0 && yiu.look.stance !== 'done' ? 1 : 0) - both) * k;
       if (on > 0.02) { has.rig.grip(palm, along, -0.05 * both); grips(body.body, 'L', palm, along, on); } if (both > 0.02) { has.rig.grip(palm, along, 0.06); grips(body.body, 'R', palm, along, both); }
     };
     return {

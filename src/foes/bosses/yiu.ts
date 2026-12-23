@@ -32,7 +32,7 @@ export const YIU = {
 const blow = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [0, 3], wind: 1, recover: 0.5, cd: 0.2, mul: 1, reach: 2.7, arc: 130, lock: 0.2, ...o });
 export const YIU_BLOWS: Readonly<Record<'hook' | 'butt' | 'weight' | 'brake', Attack>> = {
   hook: blow('hook', 'The landing hook', { does: 'parry', from: [0, 3.1], wind: 1.05, mul: 0.75, lunge: 0.5, knock: 3 }),
-  butt: blow('butt', 'The butt of the hook', { does: 'dodge', from: [0, 2.2], wind: 0.75, recover: 0.4, mul: 0.3, reach: 2, arc: 100, lunge: 0.3, knock: 7 }),
+  butt: blow('butt', 'The butt of the hook', { does: 'dodge', from: [0, 2.2], wind: 0.75, recover: 0.4, mul: 0.3, reach: 1.8, arc: 100, lunge: 0.5, knock: 7 }),
   weight: blow('weight', 'The counterweight', { does: 'clear', strike: 'dash', from: [0, 60], wind: 1.9, recover: 0.2, mul: 1.1, reach: 1.1, far: 8, speed: 20, heavy: true, knock: 7, lock: 0 }),
   brake: blow('brake', 'The brake', { does: 'hold', strike: 'ring', from: [0, 60], wind: 2.4, recover: 0.2, mul: 1.15, reach: 12, arc: 360, heavy: true, knock: 0, lock: 0 }),
 };

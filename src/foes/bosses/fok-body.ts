@@ -47,7 +47,7 @@ export interface FokThings {
   /** right hand, along y, a third of it below the fist */ stave: THREE.Group;
   /** left hand, hanging from its handle; its glass looks forward (+z). It can be taken off the hand and stood in the street: its foot is at y -0.36 m */ lantern: THREE.Group;
   /** the shutter: 0 shut, only the slits glow, 1 open in his face. The light it throws is the fight's */ opens(k: number): void;
-  /** every frame, after the bones: the lantern hangs straight down, whatever his hand does */ hangs(): void;
+  /** every frame, after the bones: the lantern hangs straight down, whatever his hand does. `stands`: he has put it down at his left, because he needs the hand */ hangs(stands?: boolean): void;
 }
 /** Once, after `create` */
 export function fokThings(body: Hero): FokThings {
@@ -64,5 +64,7 @@ export function fokThings(body: Hero): FokThings {
   const shutter = add(lantern, new THREE.CylinderGeometry(0.0585, 0.0585, high - 0.018, 8, 1, true, -0.68, 1.36).translate(0, mid, 0), tin);
   for (const o of [stave, lantern]) o.scale.setScalar(s); body.sockets.gripR.add(stave); body.sockets.gripL.add(lantern);
   const opens = (k: number): void => { shutter.rotation.y = 1.42 * k; glow.emissiveIntensity = 0.7 + 3.3 * k; }; opens(0);
-  return { stave, lantern, opens, hangs() { plumb(body, lantern); } };
+  return { stave, lantern, opens, hangs(stands = false) {
+    const on = stands ? body.group : body.sockets.gripL; if (lantern.parent !== on) { on.add(lantern); lantern.position.set(stands ? 0.44 * s : 0, stands ? 0.36 * s : 0, stands ? 0.16 * s : 0); } plumb(body, lantern);
+  } };
 }
