@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Playing } from '../../pages/one/types';
 import { Mmo } from '../../src/mmo/state';
 import { GROUND } from './a-street';
-import { groundAt } from '../../src/one/m3/stair';
+import { groundAt } from '../../src/look/terrace/stair';
 import { Haul } from '../../src/zone/haul';
 import { CHASED, Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
 import camps from '../../src/zone/open/camps';

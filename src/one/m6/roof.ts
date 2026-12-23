@@ -19,7 +19,7 @@ import { RESIDENTS, type Resident, type Residents } from '../residents';
 import type { Standing } from '../standing';
 import { Cast } from './cast';
 import { AtWork, Fences } from './her';
-import { cartThings, painted } from './furnish';
+import { cartThings, painted } from '../../look/terrace/furnish';
 import { made } from './homes';
 import { crack } from './drop';
 import { sceneOf, stairOf, type CartMark, type StairMark } from './more';

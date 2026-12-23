@@ -17,7 +17,7 @@ import { kind as WINCHMAN, type Winchman } from '../../foes/kinds/winchman';
 import { PASSENGERS } from '../../hero/lift';
 import { hash2 } from '../../core/rng';
 import type { Goes } from '../plain';
-import { painted } from '../m6/furnish';
+import { painted } from '../../look/terrace/furnish';
 import { at, Jib, JIB, jib } from './jib';
 import { CAR, car, passes, STOPS } from './lift';
 import { Named, NAMED } from './named';

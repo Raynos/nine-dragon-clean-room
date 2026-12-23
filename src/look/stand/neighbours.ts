@@ -1,7 +1,7 @@
 // The city round a street on the test ground, so that a picture shows where one is: ?place=kit&city=terrace#<plan>.
 // round-terrace.bin holds the large blocks of the planned city (join 8b115fed) round the Red Door Theatre, without the terrace and the front that
 // the kit draws: 18 bytes each, x and z from the terrace's middle and y in 2 cm, half sizes in 1 cm, the turn, the kind (../towers/clothe.ts), a colour.
-// Mission 6's first scenes have it too, by its evening sun: `air` (src/one/m6/terrace.ts).
+// Mission 6's first scenes have it too, by its evening sun: `air` (src/look/terrace/terrace.ts).
 import * as THREE from 'three/webgpu';
 import { uniform } from 'three/tsl';
 import { clothe, type Piece } from '../towers/clothe';

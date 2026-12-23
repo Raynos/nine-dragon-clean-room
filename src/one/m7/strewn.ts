@@ -6,7 +6,7 @@ import { heapTop } from '../../fall/red-door/heap';
 import { HOMES, openHomes, type HomesName } from '../../look/catalogue/red-door';
 import { Green } from '../../look/green/green';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { painted } from '../m6/furnish';
+import { painted } from '../../look/terrace/furnish';
 
 /** the ways and places where people stand, x and z from and to: nothing lies in them */
 const KEPT: readonly (readonly [number, number, number, number])[] = [[3.7, 6.3, -4, 19], [0.4, 4.4, 9.4, 12.2], [5.2, 10.6, 3.6, 11.8], [-1, 6, -3.4, -0.6]];

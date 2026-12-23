@@ -1,9 +1,9 @@
 // All that is drawn and solid in the Drowned Market, in a worker (src/zone/city/shapes.ts): the foot of the Drum in mission 4's own surfaces, and what
 // stands in it (furnish.ts). The walls come from the loaded city itself (drum.json, made by tools/zone/drum.py). What is a thing or a picture is in look.ts.
 import type { Solid } from '../../core/place';
-import { stall } from '../../one/m4/drum';
-import { Set4 } from '../../one/m4/build';
-import { P, type Paint } from '../../one/m4/paints';
+import { stall } from '../../look/hall/drum';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 import type { Shapes } from '../../zone/city/shapes';
 import { SIDES, bridge } from './bridge';
 import { climbs } from './climb';

@@ -5,7 +5,7 @@ import { hash2 } from '../../core/rng';
 import type { Solid } from '../../core/place';
 import type { V3 } from '../../look/parts/shape';
 import { Shape } from '../../look/parts/shape';
-import { P, type Paint } from '../../one/m4/paints';
+import { P, type Paint } from '../../look/hall/paints';
 import { AISLES, HALL, Hall } from '../../foes/bosses/chow';
 import type { Room } from '../../page/rock';
 import { curtain } from './homes-look';

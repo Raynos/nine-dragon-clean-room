@@ -10,7 +10,7 @@ import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
 import { GridNav } from '../../src/foes/nav';
 import { Climber } from '../../src/move/climber';
-import { groundAt, stair } from '../../src/one/m3/stair';
+import { groundAt, stair } from '../../src/look/terrace/stair';
 
 const FROM = 1, TO = 45, STEP = 4;
 it.each([['wide', 1.6], ['upright', 0.462]] as const)('sees him wherever he fights in the stair street (%s)', async (_, ASPECT) => {

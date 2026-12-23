@@ -6,7 +6,7 @@ import { Green } from '../../look/green/green';
 import { lantern } from '../../look/parts/parts';
 import { Shape, type Paint } from '../../look/parts/shape';
 import { ball } from '../../look/things/make';
-import { P } from '../../one/m4/paints';
+import { P } from '../../look/hall/paints';
 import { lies } from './bar';
 import { BANK, STREET, by, over } from './where';
 

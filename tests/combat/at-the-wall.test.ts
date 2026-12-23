@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { SpringCamera } from '../../src/actors/camera';
 import { G_PLATFORM, G_SHELL, G_VEIL, G_WORLD, Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
-import { stair } from '../../src/one/m3/stair';
+import { stair } from '../../src/look/terrace/stair';
 
 const DT = 1 / 60;
 let phys: Physics;

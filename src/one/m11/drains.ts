@@ -11,8 +11,8 @@ import { BOTTOM, buildDrains, DOOR, GRATE, RINGS, ROOMS, RUNGS, SHAFT, SUMP, TOP
 import { Rope } from '../../drains/rope';
 import type { Perch } from '../../foes/field';
 import { block } from '../../kit/grey';
-import { Set4 } from '../m4/build';
-import { P, type Paint } from '../m4/paints';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 import { Above, GRATING, round } from './above';
 import { LAMP, V } from './river';
 

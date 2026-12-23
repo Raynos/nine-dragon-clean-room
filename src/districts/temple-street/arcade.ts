@@ -2,7 +2,7 @@
 // In the hollow's own metres (where.ts): s runs on below zero. The city's floors, piers, walls and rooms are solid already; what is new and solid stands in ARCADE_SOLID.
 import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
-import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type Shape, type V3 } from '../../look/hall/paints';
 import { pipes, rail, signBoard, wallWith, window } from '../../look/parts/parts';
 import { lantern, votives } from './paper';
 import { fringe } from './round';

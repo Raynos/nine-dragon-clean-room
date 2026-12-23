@@ -11,8 +11,8 @@ import { Breath } from '../../kit/breath';
 import type { GangRole } from '../../hero/gang';
 import type { RGB } from '../../hero/garments';
 import { once } from '../m2/talks';
-import { Set4 } from '../m4/build';
-import { P, type Paint } from '../m4/paints';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 import { Standing } from '../standing';
 import type { Table } from './lin';
 

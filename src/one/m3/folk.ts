@@ -19,9 +19,9 @@ import { headed, Standing } from '../standing';
 import { KANG } from './kang-look';
 import { YUN } from './yun-look';
 import { shares } from '../../zone/people';
-import { groundAt } from './stair';
+import { groundAt } from '../../look/terrace/stair';
 import { downTo } from './gate';
-import { sign } from './signs';
+import { sign } from '../../look/terrace/signs';
 import { beforeTalk } from '../../game/talk-view';
 import { BAREHEADED } from '../../zone/shops/noodle-man';
 

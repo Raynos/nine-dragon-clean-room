@@ -12,7 +12,7 @@ import * as B from './beats';
 import { gate } from './gate';
 import { kang } from './kang';
 import { mat } from './mat';
-import { stair } from './stair';
+import { stair } from '../../look/terrace/stair';
 
 export const M3 = [
   { id: 'one-stair', place: 'stair', after: oneStairTalk.skip },

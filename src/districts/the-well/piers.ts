@@ -3,7 +3,7 @@
 import { hash2 } from '../../core/rng';
 import { RED, lantern, neonSign } from '../../look/parts/parts';
 import type { Set4 } from './own';
-import { P, type Paint } from '../../one/m4/paints';
+import { P, type Paint } from '../../look/hall/paints';
 import { RING, round } from './where';
 
 /** where the shrine stands: not at -45, where the way past the leg's foot is only 1.1 m wide */

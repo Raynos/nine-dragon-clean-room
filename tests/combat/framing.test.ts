@@ -8,7 +8,7 @@ import { GridNav } from '../../src/foes/nav';
 import { Climber } from '../../src/move/climber';
 import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
-import { groundAt, stair } from '../../src/one/m3/stair';
+import { groundAt, stair } from '../../src/look/terrace/stair';
 import { block } from '../../src/kit/grey';
 import { yard } from '../move/hands';
 import { Hand } from '../../src/combat/bot';

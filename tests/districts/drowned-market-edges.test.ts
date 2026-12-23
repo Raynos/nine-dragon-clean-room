@@ -11,7 +11,7 @@ import { BRIDGE, RING, round } from '../../src/districts/drowned-market/where';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
-import { Set4 } from '../../src/one/m4/build';
+import { Set4 } from '../../src/look/hall/build';
 
 const RAD = Math.PI / 180, turn = (deg: number) => ({ x: 0, y: Math.sin(deg * RAD / 2), z: 0, w: Math.cos(deg * RAD / 2) });
 /** the city's own part, as it stands in the hall */

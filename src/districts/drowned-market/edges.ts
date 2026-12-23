@@ -1,8 +1,8 @@
 // Nobody is killed by a jump at a rail: over every rail with a deadly drop behind it stands an unseen edge (core/physics.ts, `edge`), which holds him on
 // foot and lets rope, umbrella, lens and shots through. And the gaps between the ring's rail and the two open stairs, wide enough for him, are railed off.
 import type { Solid } from '../../core/place';
-import type { Set4 } from '../../one/m4/build';
-import { P } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P } from '../../look/hall/paints';
 import { BRIDGE, RING, round } from './where';
 
 const RAD = Math.PI / 180, /** m: as deep under him the stair is left open; a fall from there hurts and does not kill */ LOW = 20, /** so far over the floor it holds him */ HIGH = 12;

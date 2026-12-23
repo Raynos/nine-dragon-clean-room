@@ -82,7 +82,7 @@ function city(b: Scene, air: Air, far: (c: N) => N): THREE.Mesh { const bytes = 
 function lensOf(eye: Vec, aim: Vec, fov: number): GalleryFall['lens'] { const dx = aim.x - eye.x, dy = aim.y - eye.y, dz = aim.z - eye.z; return { eye, aim, look: { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) }, fov }; }
 function free(group: THREE.Group): void { group.removeFromParent(); group.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.geometry.dispose(); (m.material as THREE.Material).dispose(); }); }
 
-/** the light of the hour on the houses, its sky, and the haze before everything: all in one, so that nothing outside is needed. (one/m6/city.ts airAt, with the last sun lying as low as the seam between the old floors and the new) */
+/** the light of the hour on the houses, its sky, and the haze before everything: all in one, so that nothing outside is needed. (look/terrace/city.ts airAt, with the last sun lying as low as the seam between the old floors and the new) */
 export function evening(clock: number): { air: Air; far: (c: N) => N; sky: THREE.Mesh } {
   const h = hourAt(clock), k = 2 / Math.PI, v3 = (c: readonly number[], m: number): N => uniform(new THREE.Vector3(c[0]! * m, c[1]! * m, c[2]! * m)), V = (c: readonly number[], m: number): N => vec3(c[0]! * m, c[1]! * m, c[2]! * m), way = toSun(h);
   const air: Air = { lit: uniform(0.5), power: uniform(0.8), sky: v3(h.sky, k), ground: v3(h.sun, 0.11 * k), sun: v3(h.sun, k), way: v3(way, 1), rim: uniform(-44) };

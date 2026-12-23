@@ -1,7 +1,7 @@
 // House fronts for the ways of mission 8, its lane and its street: a wall with a door, windows, some of them lit, and a tiled edge. Nothing stands
 // out into the way further than a hand.
-import type { Set4 } from '../m4/build';
-import { P, type Paint } from '../m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 
 export interface Fronts { front(axis: 'z' | 'x', a: number, b: number, f: number, way: 1 | -1, y: number, high: number): void; /** fronts beside each other from one end to the other */ row(axis: 'z' | 'x', from: number, to: number, f: number, way: 1 | -1, y: (u: number) => number): void }
 /** `night`: some windows are lit. By day they are glass with the sky in it */

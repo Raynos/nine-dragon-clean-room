@@ -1,5 +1,5 @@
 // The streets of Red Door round the terrace, as the city has them: way, walls, rails and rock are its own, from the join's list of its streets
-// (docs/research/v2-for-real/big/tools/join/plans.py "Red Door"). The terrace's own plan is mission 6's (src/one/m6/terrace.ts): the same place, the same numbers.
+// (docs/research/v2-for-real/big/tools/join/plans.py "Red Door"). The terrace's own plan is mission 6's (src/look/terrace/terrace.ts): the same place, the same numbers.
 import type { StreetPlan } from '../../look/street/plan';
 
 /** the lane behind the neighbour's low house, 30 m between his kitchens and the rock */

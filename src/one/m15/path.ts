@@ -15,8 +15,8 @@ import { LinesView } from '../../kit/lines-view';
 import { FoeBody } from '../../yard/bodies';
 import { says } from '../cabin';
 import { once } from '../m2/talks';
-import { Set4 } from '../m4/build';
-import { P, type Paint } from '../m4/paints';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 import { Standing, shot } from '../standing';
 import { plankName, planksOf, SZE, SzeFight, type SzeEvent } from './sze';
 

@@ -11,7 +11,7 @@ import { M } from '../../metrics';
 import { rooms, Theatre } from '../../kit/rooms/seats';
 import type { View } from '../../kit/room';
 import { black, talk, waits } from '../plain';
-import { painted } from './furnish';
+import { painted } from '../../look/terrace/furnish';
 import { BLOCK, CLIMB, HOIST, POLE } from './ground';
 import { AtWork } from './her';
 import { COUNT } from './more';

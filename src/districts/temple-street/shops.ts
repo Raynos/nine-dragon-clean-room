@@ -1,7 +1,7 @@
 // The workshops under the ceiling: open to the way in front, one room deep, and somebody's room over it. From the north: gold leaf, incense, paper offerings, coffins. They stand where the city has its small houses, and are as solid as those.
 import { Quaternion, Vector3 } from 'three/webgpu';
 import { hash2 } from '../../core/rng';
-import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type Shape, type V3 } from '../../look/hall/paints';
 import { signBoard, wallWith, window } from '../../look/parts/parts';
 import { niche, sticks } from './hollow';
 import { HOUSES } from './where';

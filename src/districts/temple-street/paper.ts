@@ -2,7 +2,7 @@
 // before the stone doors: houses, boats, shirts, lanterns.
 import { hash2 } from '../../core/rng';
 import { fringe, turned } from './round';
-import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type Shape, type V3 } from '../../look/hall/paints';
 
 const paper = (r: number, g: number, b: number): Paint => ({ scan: 'plain', tint: [r, g, b], wet: 0 }), RED = paper(0.34, 0.026, 0.016), GOLD = paper(0.42, 0.2, 0.035), STRAW = paper(0.36, 0.28, 0.16), OLD = paper(0.22, 0.15, 0.075);
 const LEAF: Paint = { scan: 'plain', tint: [0.95, 0.62, 0.16], metal: 1, wet: 0.45 }, LIT = [[1, 0.13, 0.05], [1, 0.52, 0.13]].map(([r, g, b]): Paint => ({ scan: 'plain', tint: [r!, g!, b!], glow: 0.55, wet: 0 })), KINDS = [RED, STRAW, GOLD, OLD, RED, STRAW] as const;

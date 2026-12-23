@@ -17,9 +17,9 @@ import { says } from '../cabin';
 import { FEI } from '../fei';
 import { FONG } from '../folk';
 import { flat, once } from '../m2/talks';
-import { Set4 } from '../m4/build';
+import { Set4 } from '../../look/hall/build';
 import { HO, PUBLIC, YUN } from '../m4/folk';
-import { P, type Paint } from '../m4/paints';
+import { P, type Paint } from '../../look/hall/paints';
 import { headed, Standing, shot } from '../standing';
 import { laid, RoundTable } from './table';
 

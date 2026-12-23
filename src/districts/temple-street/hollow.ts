@@ -3,7 +3,7 @@
 import type { Solid } from '../../core/place';
 import { turned } from './round';
 import { hash2 } from '../../core/rng';
-import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type Shape, type V3 } from '../../look/hall/paints';
 import { BACK, BURIAL, CEILING, COLUMN, FRONT, HOUSES, PIECE, RIB, URN, edge } from './where';
 import { pipes, rail } from '../../look/parts/parts';
 import { EMBER_LIGHT } from './coils';

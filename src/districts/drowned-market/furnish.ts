@@ -8,11 +8,11 @@ import { DROWNED_MARKET, openDrownedMarket, type DrownedMarketName } from '../..
 import { openWestMarket, type WestMarketName } from '../../look/catalogue/west-market';
 import { Green } from '../../look/green/green';
 import { COLD, GOLD, TEAL, WARM, awning, lantern, neonSign } from '../../look/parts/parts';
-import type { Set4 } from '../../one/m4/build';
-import { stall } from '../../one/m4/drum';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
-import { prints } from '../../one/m4/prints';
-import { stock } from '../../one/m4/stock';
+import type { Set4 } from '../../look/hall/build';
+import { stall } from '../../look/hall/drum';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
+import { prints } from '../../look/hall/prints';
+import { stock } from '../../look/hall/stock';
 import { hanging, hungThings } from './hanging';
 import { round } from './where';
 

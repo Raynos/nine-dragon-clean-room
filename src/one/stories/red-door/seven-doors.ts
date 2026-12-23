@@ -7,7 +7,7 @@ import type { Foe } from '../../../foes/foe';
 import type { Hero } from '../../../hero/hero';
 import type { GangRole } from '../../../hero/gang';
 import type { Outfit, RGB } from '../../../hero/garments';
-import { groundAt } from '../../m3/stair';
+import { groundAt } from '../../../look/terrace/stair';
 import { type Street, street } from '../../m3/folk';
 import { plate } from '../../../look/doors/doors';
 import { ROOMS } from '../../../look/parts/panes';

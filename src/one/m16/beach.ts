@@ -7,8 +7,8 @@ import { positionLocal, uniform, mix, smoothstep } from 'three/tsl';
 import type { BuildPlace, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { hash2 } from '../../core/rng';
-import { Set4 } from '../m4/build';
-import { P, type Paint } from '../m4/paints';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 import { plate } from './signs';
 import { V } from './talk';
 

@@ -1,7 +1,7 @@
 // The wall stair's head, between the bridge and Sparrow Town's stairs: the city laid a platform there, 39 m over the gorge, and no rail round it. Iron rails on all its open
 // sides, over each an unseen edge (edges.ts), and two lamps. The places in the city's metres, read off its slabs; built in the hall's (x = 140 - z, z = x - 120).
-import type { Set4 } from '../../one/m4/build';
-import { P } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P } from '../../look/hall/paints';
 import { COLD, WARM } from '../../look/parts/parts';
 import { post } from './climb';
 import { edge, upright } from './edges';

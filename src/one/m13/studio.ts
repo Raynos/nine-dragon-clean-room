@@ -13,10 +13,10 @@ import { M } from '../../metrics';
 import { among } from '../among';
 import { FONG } from '../folk';
 import { flat, once, shot } from '../m2/talks';
-import { airAt, dressed, ROUND } from '../m6/city';
-import { painted } from '../m6/furnish';
-import { Set4 } from '../m4/build';
-import { P, Shape, type Paint } from '../m4/paints';
+import { airAt, dressed, ROUND } from '../../look/terrace/city';
+import { painted } from '../../look/terrace/furnish';
+import { Set4 } from '../../look/hall/build';
+import { P, Shape, type Paint } from '../../look/hall/paints';
 import { headed, Standing } from '../standing';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), PI = Math.PI, mark = (x: number, z: number, facing = PI): Mark => ({ at: V(x, 0.02, z), facing });

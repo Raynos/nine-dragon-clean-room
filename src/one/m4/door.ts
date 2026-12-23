@@ -12,7 +12,7 @@ import { CREW } from '../../foes/clips/crew';
 import type { GangRole } from '../../hero/gang';
 import { Stand } from '../../kit/stand';
 import { walks, type Goes } from '../plain';
-import { TAKEN } from './stock';
+import { TAKEN } from '../../look/hall/stock';
 import { shot } from '../standing';
 import { Cast, atHim, far, pictured, speaks, type Views } from './cast';
 import { Crowd4, type Sits } from './crowd';

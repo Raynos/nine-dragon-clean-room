@@ -1,9 +1,9 @@
 // What stands about in the theatre and in the flooded hall, from the art catalogue (src/look/catalogue/red-door.ts): the coats of the evening, the store behind
 // the stage, the stools of the noodle bar. Only seen; what one can walk into is a box of the place's own. Without a page there is none of it.
 import * as THREE from 'three/webgpu';
-import type { Props } from '../../look/catalogue/catalogue';
-import { openHomes, openTheatre, type HomesName, type TheatreName } from '../../look/catalogue/red-door';
-import { Green } from '../../look/green/green';
+import type { Props } from '../catalogue/catalogue';
+import { openHomes, openTheatre, type HomesName, type TheatreName } from '../catalogue/red-door';
+import { Green } from '../green/green';
 
 type Put<K extends string> = (name: K, at: readonly [number, number, number], turn?: number, paint?: string, over?: boolean) => void;
 const OVER = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI);

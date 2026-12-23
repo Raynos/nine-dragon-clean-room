@@ -7,8 +7,8 @@ import type { Vec } from '../../core/hook';
 import { clamp, vnoise } from '../../core/rng';
 import { dice } from '../../look/stand/street';
 import { SLEDGE, sledgeLine } from '../../rides/six';
-import { Set4 } from '../m4/build';
-import { P, type Paint, type V3 } from '../m4/paints';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { shot } from '../standing';
 
 const LINE = sledgeLine(), { track, things, bends } = LINE, G = 9.81;

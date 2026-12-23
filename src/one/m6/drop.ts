@@ -7,7 +7,7 @@ import type { Vec } from '../../core/hook';
 import { idleState, type HeroState } from '../../hero/state';
 import { Puffs } from '../../look/fx';
 import { shot } from '../standing';
-import { cartThings, painted } from './furnish';
+import { cartThings, painted } from '../../look/terrace/furnish';
 
 /** where they stand; the crack runs behind them (roof.ts, `line`) */
 const TAO: Vec = { x: -0.5, y: 0, z: 4.3 }, ZHEN: Vec = { x: 2.2, y: 0, z: 3.7 };

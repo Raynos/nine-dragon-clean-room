@@ -1,6 +1,6 @@
 // The street from the theatre's roof down to the flooded hall, as a plan for the city's own street kit (src/look/street): seven metres wide under the
 // three footbridges he glides over, nine in the old ward, where four men with shields come in. The place itself (places.ts) stands on it.
-import type { Front, FrontDoor, StreetPlan, WayPoint } from '../../look/street/plan';
+import type { Front, FrontDoor, StreetPlan, WayPoint } from '../street/plan';
 
 /** the footbridges, each a street lower than the last; half their length along z */
 export const BRIDGES = [{ y: 22.5, z: 34 }, { y: 15, z: 68 }, { y: 7.5, z: 102 }] as const, DEEP = 3.4;

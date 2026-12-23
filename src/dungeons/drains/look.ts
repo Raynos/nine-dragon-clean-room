@@ -1,8 +1,8 @@
 // What the main drain looks like and what of it is solid. (Its water: water.ts. Light in the air, drops, the gangs' lamps: air.ts.)
 import type { PlaceParts } from '../../../pages/one/types';
 import type { Solid } from '../../core/place';
-import { Set4 } from '../../one/m4/build';
-import { P, type Paint } from '../../one/m4/paints';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 import { CHANNEL, DEEP, GAPS, HIGH, mark, MOUTH, STEP, STEPS, v, WALL, Z } from './where';
 
 const BRICK: Paint = { scan: 'paving-blocks', tint: [0.5, 0.34, 0.25], wet: 0.9, grime: 0.9 }, FLOOR: Paint = { scan: 'paving-granite', tint: [0.4, 0.4, 0.38], wet: 0.95, grime: 0.8 }, SLIME: Paint = { scan: 'plaster-mossy', tint: [0.5, 0.95, 0.28], wet: 0.9, grime: 0.25 }, BED: Paint = { ...P.stone, tint: [0.2, 0.22, 0.22], wet: 1 };

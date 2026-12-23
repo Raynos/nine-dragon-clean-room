@@ -3,10 +3,10 @@
 // The falling house has a cut of its own (house-city.json): what he sees on his way down, what that stands on, and the rock under it.
 import { uniform } from 'three/tsl';
 import * as THREE from 'three/webgpu';
-import { hourAt, toSun } from '../../look/light/hours';
-import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { clothe, HOMES, PLAIN, TIN, type P3, type Piece } from '../../look/towers/clothe';
-import { towers, type Towers } from '../../look/towers/mesh';
+import { hourAt, toSun } from '../light/hours';
+import type { Paint, Shape, V3 } from '../parts/shape';
+import { clothe, HOMES, PLAIN, TIN, type P3, type Piece } from '../towers/clothe';
+import { towers, type Towers } from '../towers/mesh';
 import drawn from './city.json';
 import fallen from './house-city.json';
 

@@ -1,7 +1,7 @@
 // Bo's lamp: one window far off over the roofs that comes on when Fei's thumb moves. Nobody says a word about it.
 import * as THREE from 'three/webgpu';
 import type { Game } from '../../../pages/one/types';
-import { painted } from '../m6/furnish';
+import { painted } from '../../look/terrace/furnish';
 
 /** Where it is, and how big (m): over Tao's shoulder in the picture of his line, which is the next one after her phone */
 export const WINDOW = { at: [-36.4, 10.1, 100], wide: 1.5, high: 1.9, bar: 0.12 } as const;

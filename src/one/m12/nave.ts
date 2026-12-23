@@ -10,8 +10,8 @@ import type { Vec } from '../../core/hook';
 import { dice } from '../../look/stand/street';
 import { Shape } from '../../look/parts/shape';
 import { givesWay } from '../../town/clearing';
-import { Set4 } from '../m4/build';
-import { P, type Paint } from '../m4/paints';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 import { WALK } from './walkway';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y, z), facing });

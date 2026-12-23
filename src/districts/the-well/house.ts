@@ -5,7 +5,7 @@ import { ROOMS } from '../../look/parts/panes';
 import { COLD, TEAL, WARM, awning, balcony, cooler, door, hangSign, lantern, pipes, shop, shutFront, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Shape } from '../../look/parts/shape';
 import { chandler } from './chandler';
-import { P, type Paint } from '../../one/m4/paints';
+import { P, type Paint } from '../../look/hall/paints';
 
 const FLOOR = 3.5, UP = 3.1;
 const WALLS: readonly Paint[] = [P.plaster, P.pink, P.cast, P.teal, P.brick, { ...P.plaster, tint: [0.86, 0.74, 0.55] }, { ...P.cast, tint: [0.95, 0.88, 0.76] }];

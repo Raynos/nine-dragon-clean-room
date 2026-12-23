@@ -10,7 +10,7 @@ import { Party } from './fights';
 import { FEI, FONG, YUN } from './folk';
 import { ROOF, STAIR } from './places';
 import { SEATS } from './roof';
-import { BRIDGES, DEEP, WARD } from './ward';
+import { BRIDGES, DEEP, WARD } from '../../look/hall/ward';
 
 const PI = Math.PI;
 /** which lines of a talk are whose */

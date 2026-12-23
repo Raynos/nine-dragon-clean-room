@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { hash2 } from '../../core/rng';
 import type { Shape, V3 } from '../../look/parts/shape';
-import { P, type Paint } from '../../one/m4/paints';
+import { P, type Paint } from '../../look/hall/paints';
 import { DIAL, HOUSES, WINCH } from './street';
 import { RAD, RING, on, round } from './where';
 

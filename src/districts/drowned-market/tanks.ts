@@ -4,8 +4,8 @@
 import * as THREE from 'three/webgpu';
 import { sin, smoothstep, texture, time, uv, vec2, vec3 } from 'three/tsl';
 import type { Paint } from '../../look/parts/shape';
-import type { Set4 } from '../../one/m4/build';
-import { P } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P } from '../../look/hall/paints';
 import drum from './drum.json';
 import tanksUrl from './tanks.webp?url';
 

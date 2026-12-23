@@ -2,8 +2,8 @@
 // In the middle 4 m are open to both sides and to the sky, with a chain only: there he lands and jumps on in mission 4's glide (`FALL` in the
 // city's links.py). The slab and its two portals are the city's (drum.json); the rail, the roof, the boards and the light are ours.
 import { hash2 } from '../../core/rng';
-import type { Set4 } from '../../one/m4/build';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { COLD, TEAL, WARM, lantern, neonSign } from '../../look/parts/parts';
 import { BRIDGE, round } from './where';
 

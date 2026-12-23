@@ -12,7 +12,7 @@ import { Shape } from '../../look/parts/shape';
 import { M } from '../../metrics';
 import { once } from '../m2/talks';
 import { PUBLIC } from '../m4/folk';
-import { Set4 } from '../m4/build';
+import { Set4 } from '../../look/hall/build';
 import type { Goes } from '../plain';
 import { shot, Standing } from '../standing';
 import { abs, atan, exp, float, floor, fract, hash, mix, positionWorld, smoothstep, step } from '../../look/tsl';

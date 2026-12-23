@@ -2,7 +2,7 @@
 import { hash2 } from '../../core/rng';
 import { awning } from '../../look/parts/parts';
 import type { Paint, Shape } from '../../look/parts/shape';
-import { P } from '../../one/m4/paints';
+import { P } from '../../look/hall/paints';
 import { CHALK, TAPS, type Side } from './queue';
 import { on } from './where';
 

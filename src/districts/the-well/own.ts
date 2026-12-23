@@ -2,7 +2,7 @@
 import { Green } from '../../look/green/green';
 import { leafPot } from '../../look/green/plants';
 import type { V3 } from '../../look/parts/shape';
-import { Set4 as Plain } from '../../one/m4/build';
+import { Set4 as Plain } from '../../look/hall/build';
 
 export class Set4 extends Plain {
   readonly leaves = new Green(); readonly wash = new Green();

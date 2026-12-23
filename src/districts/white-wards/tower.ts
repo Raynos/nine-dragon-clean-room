@@ -5,7 +5,7 @@ import type { Turned } from '../../look/light/boxes';
 import { ROOMS } from '../../look/parts/panes';
 import { balcony, cooler, pipes, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { P } from '../../one/m4/paints';
+import { P } from '../../look/hall/paints';
 import { L, W } from './paint';
 import { HALF, RAD, STEP, floorOf, on, turnOf } from './where';
 import tower from './tower.json';

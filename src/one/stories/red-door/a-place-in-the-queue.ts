@@ -10,7 +10,7 @@ import type { Outfit, RGB } from '../../../hero/garments';
 import type { HeroState } from '../../../hero/state';
 import { dyed, INOX, PALE, plain } from '../../../look/things/make';
 import { type Street, street } from '../../m3/folk';
-import { groundAt } from '../../m3/stair';
+import { groundAt } from '../../../look/terrace/stair';
 import type { World } from '../../../side/game';
 import tell, { type Tell } from '../../../side/games/tell';
 import { GAMES } from '../../../side/kinds';

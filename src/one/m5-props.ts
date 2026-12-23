@@ -5,8 +5,8 @@ import { openHomes, type HomesName } from '../look/catalogue/red-door';
 import { openRoofs, ROOFS, type RoofName } from '../look/catalogue/roofs';
 import { Green } from '../look/green/green';
 import type { V3 } from '../look/parts/shape';
-import type { Set4 } from './m4/build';
-import { P } from './m4/paints';
+import type { Set4 } from '../look/hall/build';
+import { P } from '../look/hall/paints';
 
 /** which, where, how it is turned (degrees), and times its own size. `far`: only ever seen from 25 m and more, and not solid */
 export interface Put { name: RoofName; at: V3; turn: number; size?: number; far?: boolean }

@@ -5,7 +5,7 @@ import { openFirstStation } from '../../look/catalogue/first-station';
 import { openKitchenStreet, type KitchenStreetName } from '../../look/catalogue/kitchen-street';
 import { openStore } from '../../look/catalogue/store';
 import { Green } from '../../look/green/green';
-import type { V3 } from '../../one/m4/paints';
+import type { V3 } from '../../look/hall/paints';
 import type { Asked, Looks } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
 import { card } from './card';

@@ -2,7 +2,7 @@
 // to sit down on under the light of the niche. In its own metres: the front to +z, where the guest stands; behind the table there is room for who pours.
 import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
-import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type Shape, type V3 } from '../../look/hall/paints';
 import { lantern } from './paper';
 import { fringe, turned } from './round';
 

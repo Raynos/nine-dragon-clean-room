@@ -1,8 +1,8 @@
 // The First Station's shapes: all that is drawn and reckoned, without a picture, so that a worker does it while he is still somewhere else
 // (src/zone/city/shapes.ts). The art out of the catalogue, the enamel plates and the zone are in look.ts.
-import { Set4 } from '../../one/m4/build';
+import { Set4 } from '../../look/hall/build';
 import type { Shapes } from '../../zone/city/shapes';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { drum, plates } from './floors';
 import { parts } from './hall';
 import { FLOOR as F, REEL } from './where';

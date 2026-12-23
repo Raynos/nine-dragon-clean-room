@@ -1,6 +1,6 @@
 // First Station: what the supper hall costs, and that nobody is put into something solid at a named place.
 import { expect, test } from 'vitest';
-import { Set4 } from '../../src/one/m4/build';
+import { Set4 } from '../../src/look/hall/build';
 import { card } from '../../src/districts/first-station/card';
 import { WHITE, parts, whiteness } from '../../src/districts/first-station/hall';
 import { floorAt, stair } from '../../src/districts/first-station/stair';

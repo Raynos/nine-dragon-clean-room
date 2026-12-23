@@ -3,9 +3,9 @@
 import type * as THREE from 'three/webgpu';
 import { hash2 } from '../../core/rng';
 import { pipes } from '../../look/parts/parts';
-import type { Set4 } from '../../one/m4/build';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
-import { signs, type Hung, type SignId } from '../../one/m5-signs';
+import type { Set4 } from '../../look/hall/build';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
+import { signs, type Hung, type SignId } from '../../look/hall/station-signs';
 import { DIAL_AXLE, HAND_AXLE, type FirstStationName } from '../../look/catalogue/first-station';
 import type { StoreName } from '../../look/catalogue/store';
 import { FLOOR as F, HALF, HALL, PIERS, ROOF, ROWS, SHOPS, STANDING, STORES, TABLE } from './where';

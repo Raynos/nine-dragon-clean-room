@@ -2,7 +2,7 @@
 // runs into them in the dark, a child's chalk fish, and the rope seller's neon, a coil with a hook, over the way in.
 import { RED, WARM, stool, window } from '../../look/parts/parts';
 import { ROOMS } from '../../look/parts/panes';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
 import type { Set4 } from './own';
 import { HOUSES, shade } from './street';
 import { RING, round } from './where';

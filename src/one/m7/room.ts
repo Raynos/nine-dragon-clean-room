@@ -9,8 +9,8 @@ import { block } from '../../kit/grey';
 import { Green } from '../../look/green/green';
 import { openTheatre } from '../../look/catalogue/red-door';
 import { Shape, type Paint, type V3 } from '../../look/parts/shape';
-import { airAt, around, dressed, sloping } from '../m6/city';
-import { painted } from '../m6/furnish';
+import { airAt, around, dressed, sloping } from '../../look/terrace/city';
+import { painted } from '../../look/terrace/furnish';
 import { STOPS } from './lift';
 
 export const ROOM = { x: 5.4, z: 3.6, high: 2.7, /** the goods lifts' doors */ goods: [-3.6, -1.6, 0.4, 2.4], /** the log beside them */ log: { x: 3.75, y: 1.5, z: -3.5 }, hoist: { z: -0.4, half: 1 }, stair: { z: 1.2, half: 0.7 } } as const;

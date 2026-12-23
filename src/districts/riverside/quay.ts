@@ -6,7 +6,7 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { facade } from '../../look/street/dress';
 import type { Front, StreetPlan, WayPoint } from '../../look/street/plan';
-import { P } from '../../one/m4/paints';
+import { P } from '../../look/hall/paints';
 import { stall } from './stall';
 import { BANK, HOMES, NORTH, SHOPS, SOUTH, STREET, arcade, by, over } from './where';
 

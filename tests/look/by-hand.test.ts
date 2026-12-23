@@ -3,7 +3,7 @@ import { BY_HAND, handSolids, sizeOf, type Placed } from '../../src/look/street/
 import { HEAD, faults, onWay, turnOf, type StreetPlan } from '../../src/look/street/plan';
 import { withTheatre } from '../../src/look/street/terrace';
 import { LANE, TERRACE, inLane, onDeck2, spot } from '../../src/look/street/where';
-import { PLAN as STAIR } from '../../src/one/m3/stair';
+import { PLAN as STAIR } from '../../src/look/terrace/stair';
 
 const plan: StreetPlan = withTheatre({ id: TERRACE, seed: 5, way: [{ at: [175.38, 192, 64.3], free: 2.36 }, { at: [170.58, 192, 57.54], free: 6.68 }, { at: [166.35, 192, 50.31], free: 6.48 }, { at: [161.81, 192, 43.3], free: 5.25 }, { at: [157.32, 192, 36.17], free: 4.98 }],
   fronts: [{ id: 'house', left: [160.05, 35.56], right: [173.98, 50.6], foot: [192.56, 192.7], top: 242, deep: .62, doors: [] }] });

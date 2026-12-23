@@ -5,8 +5,8 @@
 import * as THREE from 'three/webgpu';
 import type { BuildPlace } from '../../../pages/one/types';
 import { dice } from '../../look/stand/street';
-import { Set4 } from '../m4/build';
-import { P, type Paint } from '../m4/paints';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 import { fronts } from './fronts';
 import { plain } from './hats';
 

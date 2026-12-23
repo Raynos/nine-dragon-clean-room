@@ -5,7 +5,7 @@ import { hash2 } from '../../core/rng';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, TEAL, WARM, lantern, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Set4 } from './own';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { house } from './house';
 import { block, shade } from './street';
 import { ENDS, LIFT, RAD, RING, on, round, braced } from './where';

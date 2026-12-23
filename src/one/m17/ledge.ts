@@ -5,8 +5,8 @@ import * as THREE from 'three/webgpu';
 import { abs, float, mx_noise_float, normalView, positionWorld, smoothstep, uniform, vec3 } from 'three/tsl';
 import type { Beat, BuildPlace, Game, Mark, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
-import { Set4 } from '../m4/build';
-import { P, type Paint } from '../m4/paints';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 import { playing } from './ballroom';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), PI = Math.PI;

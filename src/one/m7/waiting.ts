@@ -5,7 +5,7 @@ import type { Solid } from '../../core/place';
 import { block } from '../../kit/grey';
 import type { Paint, Shape } from '../../look/parts/shape';
 import { THERE } from '../m6/after';
-import { painted, type Put } from '../m6/furnish';
+import { painted, type Put } from '../../look/terrace/furnish';
 import { made } from '../m6/homes';
 
 const ROWS = [[-12.4, 19.2], [-10, 19.5], [-7.6, 19.1], [-11.6, 21.4], [-9, 21.7], [9.4, 20], [11.7, 19.7], [10.2, 22.2], [12.6, 22]] as const;

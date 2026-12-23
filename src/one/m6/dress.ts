@@ -11,7 +11,7 @@ import { dice as rolls } from '../../look/stand/street';
 import { LOOKS } from '../../look/things/all';
 import { ball, can, turned } from '../../look/things/make';
 import { type Finish, FINISHES } from '../../look/things/room';
-import { type Goes, type Group, painted, type Put } from './furnish';
+import { type Goes, type Group, painted, type Put } from '../../look/terrace/furnish';
 import { type Pattern, type Sheet } from './paper';
 import { outside, shaft, shell } from './shell';
 

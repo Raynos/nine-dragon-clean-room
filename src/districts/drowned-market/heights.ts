@@ -3,8 +3,8 @@
 // So whoever looks up sees a drowned building with a life in it, and no grey shaft. All of it in the hall's metres; nobody gets up there.
 import { hash2 } from '../../core/rng';
 import { WARM } from '../../look/parts/parts';
-import type { Set4 } from '../../one/m4/build';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { round } from './where';
 
 /** the bays between the 32 piers: their fronts stand so far out, half as wide as this, and one storey is so high */

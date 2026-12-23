@@ -1,7 +1,7 @@
 // What of the props (props.ts) is solid, and the light they give. Apart from them, for a worker draws the shapes and needs none of the set's pictures.
 import type { Solid } from '../../core/place';
 import type { Shape, V3 } from '../../look/parts/shape';
-import { P } from '../../one/m4/paints';
+import { P } from '../../look/hall/paints';
 import { card } from './card';
 import { toHollow } from './where';
 

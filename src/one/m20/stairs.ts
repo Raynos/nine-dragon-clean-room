@@ -7,7 +7,7 @@
 import type { BuildPlace, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Paint } from '../../look/parts/shape';
-import { Set4 } from '../m4/build';
+import { Set4 } from '../../look/hall/build';
 import { hillside, type Hill } from './hill';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z });

@@ -1,6 +1,6 @@
 // What is left of the painting on the new door: it comes from the scenery store, and somebody has painted it red. A golden bird on each leaf, the two of them
 // face to face, in tapered strokes of old gold leaf with chips out of it. Drawn as geometry, so every place that hangs this door has it and nothing is loaded.
-import type { Paint, Shape } from '../../look/parts/shape';
+import type { Paint, Shape } from '../parts/shape';
 
 type P = readonly [number, number];
 /** a curve of four points, and how wide it is at its start, in its middle and at its end */

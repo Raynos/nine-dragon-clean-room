@@ -11,7 +11,7 @@ import { streetShapes } from '../../look/street/look';
 import { joinRails, type StreetPlan } from '../../look/street/plan';
 import { theatreOf } from '../../look/street/terrace';
 import { inLane, ALONG, LANE_TURN, spot, withLane } from '../../look/street/where';
-import { PLAN } from '../../one/m6/terrace';
+import { PLAN } from '../../look/terrace/terrace';
 import { settledBy } from '../../zone/city/district';
 import type { Shapes } from '../../zone/city/shapes';
 import { again } from '../kitchen-line/again';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BRIDGES, STREET, glideAt } from '../../src/one/m4/ward';
+import { BRIDGES, STREET, glideAt } from '../../src/look/hall/ward';
 import { Block } from '../../src/look/kit/block';
 import { BY_HAND, sizeOf } from '../../src/look/street/by-hand';
 import { dress } from '../../src/look/street/dress';

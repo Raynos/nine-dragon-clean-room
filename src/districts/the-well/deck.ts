@@ -4,7 +4,7 @@ import { hash2 } from '../../core/rng';
 import { COLD, WARM, lantern, rail } from '../../look/parts/parts';
 import type { Solid } from '../../core/place';
 import type { Set4 } from './own';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { shade } from './street';
 import { line as washing } from '../../look/green/washing';
 

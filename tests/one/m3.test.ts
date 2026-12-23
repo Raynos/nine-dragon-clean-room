@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { faults } from '../../src/look/street/plan';
 import { gate, lit } from '../../src/one/m3/gate';
 import { M3, mission } from '../../src/one/m3/index';
-import { groundAt, PLAN, STAIR } from '../../src/one/m3/stair';
+import { groundAt, PLAN, STAIR } from '../../src/look/terrace/stair';
 import quest from '../../story/quests/m3.json';
 import lines from '../../story/lines/m3.json';
 

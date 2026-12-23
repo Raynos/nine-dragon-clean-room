@@ -1,7 +1,7 @@
 // The painted signs of the fourth mission (src/screens/art), each hung where its place says. Without a page there are no pictures, and nothing hangs.
 import * as THREE from 'three/webgpu';
 import { texture } from 'three/tsl';
-import { sheet } from '../../look/sheet';
+import { sheet } from '../sheet';
 
 const files = import.meta.glob<string>(['../../screens/art/m4-*.webp', '../../screens/art/m3-{tonight,theatre,cloakroom}.webp'], { query: '?url', import: 'default', eager: true });
 /** `at` is its middle, `turn` degrees about the upright, 0 looks along +z, `wide` and `high` in m; `glow`: how brightly it shines by itself, and through which mask */

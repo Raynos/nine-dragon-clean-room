@@ -1,8 +1,8 @@
 // Striped cloth over the ring of counters in the hall, lit from below by what burns on them. Its front ends at 14.1 m from the middle, on the counters' outer
 // half: the fight's lens looks over the inner one. From the hall's floor one sees each from beneath, so they hang steep and wear their stripes on both sides.
 import type { Paint, V3 } from '../../look/parts/shape';
-import type { Set4 } from '../../one/m4/build';
-import { P } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P } from '../../look/hall/paints';
 import { round } from './where';
 
 type RGB = readonly [number, number, number];

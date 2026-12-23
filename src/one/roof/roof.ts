@@ -10,7 +10,7 @@ import type { BuildPlace, Game, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Paint, V3 } from '../../look/parts/shape';
 import { Shape } from '../../look/parts/shape';
-import { Set4 } from '../m4/build';
+import { Set4 } from '../../look/hall/build';
 import { HOMES, PLAIN, type Piece } from '../../look/towers/clothe';
 import { max, mix, step, vec3 } from '../../look/tsl';
 import { Lit } from './lit';

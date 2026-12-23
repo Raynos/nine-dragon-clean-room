@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 import { card as station } from '../../src/districts/first-station/card';
 import { parts } from '../../src/districts/first-station/hall';
 import { UNIQUE_REWARDS } from '../../src/game/items';
-import { Set4 } from '../../src/one/m4/build';
+import { Set4 } from '../../src/look/hall/build';
 import { CARDS } from '../../src/zone/city/district';
 import type { Ground, Job } from '../../src/zone/grounds';
 import { pointsOf } from '../../src/zone/works';

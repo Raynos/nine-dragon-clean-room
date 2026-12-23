@@ -2,7 +2,7 @@
 // for whatever happens there. Metres and angles as in where.ts.
 import { hash2 } from '../../core/rng';
 import { COLD } from '../../look/parts/parts';
-import { P, type Shape } from '../../one/m4/paints';
+import { P, type Shape } from '../../look/hall/paints';
 import type { Set4 } from './own';
 import { block, shade } from './street';
 import { round } from './where';

@@ -11,10 +11,10 @@ import { cliff, Rock } from '../../look/green/cliff';
 import { Green } from '../../look/green/green';
 import { dice } from '../../look/stand/street';
 import { flat, shot } from '../m2/talks';
-import { airAt, dressed, ROUND } from '../m6/city';
-import { painted } from '../m6/furnish';
-import { Set4 } from '../m4/build';
-import { P, type Paint } from '../m4/paints';
+import { airAt, dressed, ROUND } from '../../look/terrace/city';
+import { painted } from '../../look/terrace/furnish';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, y: number, z: number, facing: number): Mark => ({ at: V(x, y + 0.02, z), facing });
 /** the water he walks through: how far from the rock, how wide; and the height of the top */

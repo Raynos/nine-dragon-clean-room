@@ -4,8 +4,8 @@
 import { hash2 } from '../../core/rng';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, WARM, cooler, pipes, shutFront, wallWith, window, type Hole } from '../../look/parts/parts';
-import type { Set4 } from '../../one/m4/build';
-import { P, type Paint } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 import climb from './climb.json';
 
 const RAD = Math.PI / 180, WALL = 0.3, STOREY = 2.9;

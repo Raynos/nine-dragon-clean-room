@@ -11,8 +11,8 @@ import { bakeNoise } from '../../look/noise';
 import { steamMesh, type Steam } from '../../look/parts/steam';
 import { dice } from '../../look/stand/street';
 import { uniform, vec3 } from '../../look/tsl';
-import { Set4 } from '../m4/build';
-import { P, type Paint } from '../m4/paints';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, z: number, facing = Math.PI): Mark => ({ at: V(x, 0, z), facing });
 /** half the room's width, its two ends, and how high; and all that her fight has to know (lo.ts, LoSetup) */

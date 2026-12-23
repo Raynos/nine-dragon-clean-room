@@ -5,7 +5,7 @@ import type * as THREE from 'three/webgpu';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { LEAF, PLAIN, type P3, type Piece } from '../../look/towers/clothe';
 import { float } from '../../look/tsl';
-import type { Set4 } from '../m4/build';
+import type { Set4 } from '../../look/hall/build';
 import { block, crown, dice, hueOf, sign, town } from '../roof/town';
 
 export const YARD = {

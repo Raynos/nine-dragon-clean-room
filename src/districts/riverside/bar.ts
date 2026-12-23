@@ -2,7 +2,7 @@
 // quay, the two flights of steps that go down to it, and the marks that show how high the river comes.
 import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
-import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type Shape, type V3 } from '../../look/hall/paints';
 import { HIGH } from './tide';
 import { BANK, NORTH, SOUTH, STREET, by, over } from './where';
 

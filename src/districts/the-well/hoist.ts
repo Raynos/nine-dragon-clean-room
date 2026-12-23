@@ -6,7 +6,7 @@ import type { Solid } from '../../core/place';
 import { Ride, drawn } from '../../core/rides';
 import { CRADLE_FLOOR } from '../../look/catalogue/well';
 import { Shape, type V3 } from '../../look/parts/shape';
-import { P } from '../../one/m4/paints';
+import { P } from '../../look/hall/paints';
 import type { Set4 } from './own';
 import { AT, RAD, RING, TERRACE, on, round } from './where';
 

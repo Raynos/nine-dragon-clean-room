@@ -12,10 +12,10 @@ import { LEGS } from '../../districts/kite-roofs/where';
 import { dice } from '../../look/stand/street';
 import { tower, type Tower } from '../m5-places';
 import { homes } from './homes';
-import { Set4 } from '../m4/build';
-import { P, Shape, type Paint, type V3 } from '../m4/paints';
-import { airAt, dressed } from '../m6/city';
-import { painted } from '../m6/furnish';
+import { Set4 } from '../../look/hall/build';
+import { P, Shape, type Paint, type V3 } from '../../look/hall/paints';
+import { airAt, dressed } from '../../look/terrace/city';
+import { painted } from '../../look/terrace/furnish';
 
 export const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 const mark = (x: number, y: number, z: number, facing = 0): Mark => ({ at: V(x, y + 0.05, z), facing });

@@ -2,8 +2,8 @@
 // light. Nobody sees it before that street opens: until then the door in the warm wall is shut (warmDoor in hall.ts), and this is not built.
 import { hash2 } from '../../core/rng';
 import { WARM } from '../../look/parts/parts';
-import type { Set4 } from '../../one/m4/build';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { FLOOR as F } from './where';
 
 const WALL: Paint = { scan: 'concrete-cast', tint: [0.6, 0.5, 0.39], wet: 0.35, grime: 1 }, ROCK: Paint = { scan: 'concrete-dark', tint: [0.5, 0.45, 0.38], wet: 0.4, grime: 0.9 }, TREAD: Paint = { ...P.paving, tint: [0.8, 0.72, 0.6], wet: 0.3 }, PIPE: Paint = { scan: 'plain', tint: [0.09, 0.05, 0.03], wet: 0.2 };

@@ -12,11 +12,11 @@ import { soft, turned } from '../look/things/make';
 import { uniform } from '../look/tsl';
 import type { V3 } from '../look/parts/shape';
 import type { Piece } from '../look/towers/clothe';
-import { Set4 } from './m4/build';
-import { P, type Paint } from './m4/paints';
+import { Set4 } from '../look/hall/build';
+import { P, type Paint } from '../look/hall/paints';
 import city from './m5-city.json';
 import { furnished, IN_THE_HALL, ON_THE_ROOF, ON_THE_STAIRS, stand, UNDER_THE_GLIDE } from './m5-props';
-import { SCALE, signs, type Hung } from './m5-signs';
+import { SCALE, signs, type Hung } from '../look/hall/station-signs';
 import { dressed, fronts, fromTheWindow, house } from './m5-towers';
 import { HALL } from './m5-wu';
 

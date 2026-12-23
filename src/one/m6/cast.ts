@@ -7,7 +7,7 @@ import type { Hero } from '../../hero/hero';
 import { ROLES as THEM } from '../m3/folk';
 import { FEI } from '../m4/folk';
 import { headed, Standing, type Stands as Spot } from '../standing';
-import { painted } from './furnish';
+import { painted } from '../../look/terrace/furnish';
 
 export const ROLES = { ...THEM, fei: FEI, ho: HO };
 export type Who = keyof typeof ROLES;

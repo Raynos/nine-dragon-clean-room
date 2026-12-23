@@ -4,7 +4,7 @@ import { hash2 } from '../../core/rng';
 import { ROOMS } from '../../look/parts/panes';
 import { WARM } from '../../look/parts/parts';
 import type { Shape, V3 } from '../../look/parts/shape';
-import { P, type Paint } from '../../one/m4/paints';
+import { P, type Paint } from '../../look/hall/paints';
 
 const HEMP: readonly Paint[] = ([[0.4, 0.27, 0.14], [0.3, 0.2, 0.11], [0.09, 0.15, 0.23], [0.32, 0.08, 0.05], [0.46, 0.36, 0.21]] as const).map((tint) => ({ ...P.cloth, tint }));
 /** one turn of a coil that lies flat */

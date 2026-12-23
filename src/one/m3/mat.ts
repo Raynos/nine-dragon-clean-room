@@ -10,7 +10,7 @@ import { Stand } from '../../kit/stand';
 import type { MoveLayer } from '../../moves/layer';
 import { Moves } from '../../moves/moves';
 import { Folk } from './folk';
-import { groundAt } from './stair';
+import { groundAt } from '../../look/terrace/stair';
 
 export const MAT = {
   all: 14, up: 5, every: 0.9, /** so many inside, and the show is over */ most: 3,

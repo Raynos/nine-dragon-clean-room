@@ -1,7 +1,7 @@
-// The street under the glide of mission 4, by day: what the street kit does not bring by itself. The plan is the mission's (src/one/m4/ward.ts).
+// The street under the glide of mission 4, by day: what the street kit does not bring by itself. The plan is the mission's (src/look/hall/ward.ts).
 //
 //   const { look, solids, lamps, things } = streetLook(PLAN, wardRoofs);
-import { BRIDGES, DEEP, LANE, STREET, WARD, glideAt } from '../../one/m4/ward';
+import { BRIDGES, DEEP, LANE, STREET, WARD, glideAt } from '../hall/ward';
 import { leafPot } from '../green/plants';
 import type { Block } from '../kit/block';
 import type { Paint, V3 } from '../parts/shape';

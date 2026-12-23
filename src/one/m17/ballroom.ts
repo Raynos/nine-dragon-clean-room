@@ -16,7 +16,7 @@ import { CREW } from '../../foes/clips/crew';
 import type { Tier } from '../../hero/params';
 import type { HeroState } from '../../hero/state';
 import { block } from '../../kit/grey';
-import { Shape, type Paint } from '../m4/paints';
+import { Shape, type Paint } from '../../look/hall/paints';
 import { flat, once, shot } from '../m2/talks';
 import type { Standing } from '../standing';
 import { Dance, KWAN as RULES, type From, type Part } from './kwan';

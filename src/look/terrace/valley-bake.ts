@@ -1,11 +1,11 @@
 // Only for tools/look/bake-valley.mjs and its test: the city over the roofs of the stair street, dressed with the tower kit. No page loads this.
 // Down the street it lies low near by and climbs behind; over the theatre it stands high; at the sides one sees it only between the roofs.
 import { vnoise } from '../../core/rng';
-import { dice } from '../../look/stand/street';
-import { clothe, FLOOR, FRONTS, HOMES, type P3, type Piece } from '../../look/towers/clothe';
-import { pack } from '../../look/towers/mesh';
-import { awake, shaded } from '../../look/towers/shade';
-import { joined } from '../../look/towers/shipped';
+import { dice } from '../stand/street';
+import { clothe, FLOOR, FRONTS, HOMES, type P3, type Piece } from '../towers/clothe';
+import { pack } from '../towers/mesh';
+import { awake, shaded } from '../towers/shade';
+import { joined } from '../towers/shipped';
 
 /** where he and the lens go: from the street's foot to the sill */
 const EYES: readonly P3[] = [[0, -5, 43], [0, -5, 34], [0, -3, 24], [0, -2, 16], [0, 1, 8], [0, 3, 3]];

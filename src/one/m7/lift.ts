@@ -10,8 +10,8 @@ import { block } from '../../kit/grey';
 import type { Lamp, Paint, V3 } from '../../look/parts/shape';
 import { Shape } from '../../look/parts/shape';
 import type { P3 } from '../../look/towers/clothe';
-import { airAt, carried, dressed, sloping, around } from '../m6/city';
-import { painted } from '../m6/furnish';
+import { airAt, carried, dressed, sloping, around } from '../../look/terrace/city';
+import { painted } from '../../look/terrace/furnish';
 import { JIB, jib, joint } from './jib';
 import { WALK } from './roof-fight';
 

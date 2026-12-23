@@ -6,15 +6,15 @@
 import * as THREE from 'three/webgpu';
 import type { BuildPlace, Game, Mark } from '../../../pages/one/types';
 import type { Solid } from '../../core/place';
-import { openHomes, openStreet } from '../../look/catalogue/red-door';
-import { Green } from '../../look/green/green';
-import { Shape } from '../../look/parts/shape';
-import { neighbours as cityRound } from '../../look/stand/neighbours';
-import { terraceFolk, type Neighbour } from '../../look/street/folk';
-import { streetLook } from '../../look/street/look';
-import { joinRails, type Front, type StreetPlan } from '../../look/street/plan';
-import { theatreOf, withTheatre } from '../../look/street/terrace';
-import { ALONG, TERRACE, spot } from '../../look/street/where';
+import { openHomes, openStreet } from '../catalogue/red-door';
+import { Green } from '../green/green';
+import { Shape } from '../parts/shape';
+import { neighbours as cityRound } from '../stand/neighbours';
+import { terraceFolk, type Neighbour } from '../street/folk';
+import { streetLook } from '../street/look';
+import { joinRails, type Front, type StreetPlan } from '../street/plan';
+import { theatreOf, withTheatre } from '../street/terrace';
+import { ALONG, TERRACE, spot } from '../street/where';
 import { airAt } from './city';
 import { painted } from './furnish';
 

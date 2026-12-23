@@ -6,11 +6,11 @@ import type { Vec } from '../../core/hook';
 import { hash2 } from '../../core/rng';
 import { parts, WHITE, whiteness } from '../../districts/first-station/hall';
 import { BOARD, BUNKS, CABLE, DOORS, FLOOR as F, FORE, HALL, PHONE, TABLE } from '../../districts/first-station/where';
-import { Set4 } from '../m4/build';
+import { Set4 } from '../../look/hall/build';
 import { Crowd4, type Sits } from '../m4/crowd';
 import { once } from '../m2/talks';
-import type { Paint } from '../m4/paints';
-import { SCALE, signs } from '../m5-signs';
+import type { Paint } from '../../look/hall/paints';
+import { SCALE, signs } from '../../look/hall/station-signs';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, z: number, facing: number, y: number = F): Mark => ({ at: V(x, y + 0.02, z), facing });
 /** the ladder under the one lamp, its foot; the bunk's height over the floor (m); the board's handle; where Wen reads the dial */

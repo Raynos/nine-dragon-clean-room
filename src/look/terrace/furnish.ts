@@ -3,10 +3,10 @@
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import type { House } from '../../kit/bouts/house';
-import { openHomes, openStreet, openTheatre, type HomesName, type TheatreName } from '../../look/catalogue/red-door';
-import { layLuggage, type LaidPiece } from '../../look/catalogue/luggage';
-import { Green } from '../../look/green/green';
-import type { V3 } from '../../look/parts/shape';
+import { openHomes, openStreet, openTheatre, type HomesName, type TheatreName } from '../catalogue/red-door';
+import { layLuggage, type LaidPiece } from '../catalogue/luggage';
+import { Green } from '../green/green';
+import type { V3 } from '../parts/shape';
 
 export interface Stood { at: Vec; rot: { x: number; y: number; z: number; w: number } }
 export type Goes = (h: House) => Stood | null;

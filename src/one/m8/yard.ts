@@ -9,9 +9,9 @@ import { steamMesh, type Steam } from '../../look/parts/steam';
 import { dice } from '../../look/stand/street';
 import { float, mx_noise_float, positionWorld } from 'three/tsl';
 import { uniform, vec3 } from '../../look/tsl';
-import { Set4 } from '../m4/build';
+import { Set4 } from '../../look/hall/build';
 import { signShape } from '../../look/doors/fronts';
-import { P, type Paint } from '../m4/paints';
+import { P, type Paint } from '../../look/hall/paints';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y, z), facing });
 /** half the yard's width and length; where he stands, his trough, its pipe, and where a sword may come down */

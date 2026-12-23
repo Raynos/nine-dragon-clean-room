@@ -2,7 +2,7 @@
 // In the hollow's own metres (where.ts); s runs below zero here. The arcade itself is in arcade.ts.
 import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
-import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type Shape, type V3 } from '../../look/hall/paints';
 import { rail } from '../../look/parts/parts';
 import { LOFT } from './loft';
 import { lantern, votives } from './paper';

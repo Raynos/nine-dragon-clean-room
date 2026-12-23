@@ -4,8 +4,8 @@
 import { hash2 } from '../../core/rng';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, TEAL, WARM, balcony, cooler, lantern, pipes, wallWith, window, type Hole } from '../../look/parts/parts';
-import type { Set4 } from '../../one/m4/build';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
 
 /** `y` over the hall's floor, `deg` the way it runs, `off` how far it passes the middle, `shed` where along it one stands (m from its own middle) */
 interface Beam { y: number; deg: number; off: number; shed?: number }

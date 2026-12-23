@@ -1,8 +1,8 @@
 // Ring 1 of the Drum, 38.8 m over the water: a gallery of 6 m round the inside, homes of 4.2 m between the piers, shops at its floor. In the
 // hall's metres (where.ts). Divers, net menders and those who sell what comes up from below live here; the nearer the stairs, the more is open.
 import { hash2 } from '../../core/rng';
-import type { Set4 } from '../../one/m4/build';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, PINK, TEAL, WARM, awning, balcony, cooler, hangSign, lantern, neonSign, pipes, shop, shutFront, wallWith, window, type Hole } from '../../look/parts/parts';
 import { ROOFS, SLAB } from './hooks';

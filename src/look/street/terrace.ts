@@ -3,8 +3,8 @@
 //
 //   const plan = withTheatre(plans['15.s90']);  streetLook(plan, theatreOf(plan));
 import * as THREE from 'three/webgpu';
-import { sign } from '../../one/m3/signs';
-import { NAME, front } from '../../one/m3/stair';
+import { sign } from '../terrace/signs';
+import { NAME, front } from '../terrace/stair';
 import type { Live } from '../../crowd/view';
 import type { Block } from '../kit/block';
 import type { Steam } from '../parts/steam';

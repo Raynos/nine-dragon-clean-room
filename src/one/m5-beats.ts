@@ -19,7 +19,7 @@ import { FEI, FONG, GLUE, KANG, PENG, PUBLIC, WU_ROLE, YUN } from './m5-folk';
 import { drawnFirst, fighterOf, wuHead } from './m5-hall';
 import { nineOf } from './m5-nine';
 import { DOOR, FACE_LIGHT, GATE, LEDGE, LOCK, POST, ROOF, TERRACE, TUNNEL } from './m5-places';
-import { signs } from './m5-signs';
+import { signs } from '../look/hall/station-signs';
 import type { Standing } from './standing';
 
 const PI = Math.PI, V = (x: number, y: number, z: number): Vec => ({ x, y, z });

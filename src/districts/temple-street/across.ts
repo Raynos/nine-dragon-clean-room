@@ -1,7 +1,7 @@
 // What one sees over the rail: the old chimney of the burial ovens, 10 m away, where people live today, and the roofs of the homes that hang under the street.
 // The city's plain pieces stay under all of it and stay solid; this only lies round them. In the city's own directions, from AT on, and not in the hollow's.
 import { hash2 } from '../../core/rng';
-import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type Shape, type V3 } from '../../look/hall/paints';
 import { window } from '../../look/parts/parts';
 
 /** the chimney (d.stack1): its middle, half its width, its top; and how far down it is dressed */

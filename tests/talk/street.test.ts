@@ -7,7 +7,7 @@ import { Place } from '../../src/core/place';
 import type { Vec } from '../../src/core/hook';
 import { type Other, type Seen, type Talk, TalkLens, spot } from '../../src/game/talk-lens';
 import { M } from '../../src/metrics';
-import { groundAt, stair } from '../../src/one/m3/stair';
+import { groundAt, stair } from '../../src/look/terrace/stair';
 
 const SIZES = [['390x844', 390 / 844], ['844x390', 844 / 390], ['1280x720', 16 / 9]] as const, ALL = G_WORLD | G_PLATFORM | G_VEIL, DT = 1 / 30;
 const at = (x: number, z: number): Vec => ({ x, y: groundAt(z) + 0.02, z });

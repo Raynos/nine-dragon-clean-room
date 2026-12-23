@@ -8,8 +8,8 @@ import type { Vec } from '../../core/hook';
 import { LampView } from '../../drains/flame';
 import type { AirPlan } from '../../drains/air';
 import { dice } from '../../look/stand/street';
-import { Set4 } from '../m4/build';
-import { P, type Paint } from '../m4/paints';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 import { signs } from './signs';
 
 export const V = (x: number, y: number, z: number): Vec => ({ x, y, z });

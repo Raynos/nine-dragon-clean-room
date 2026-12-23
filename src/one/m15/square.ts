@@ -6,9 +6,9 @@ import type { GangRole } from '../../hero/gang';
 import { dice } from '../../look/stand/street';
 import { says } from '../cabin';
 import { flat, once } from '../m2/talks';
-import { Set4 } from '../m4/build';
+import { Set4 } from '../../look/hall/build';
 import { PUBLIC } from '../m4/folk';
-import { P, type Paint } from '../m4/paints';
+import { P, type Paint } from '../../look/hall/paints';
 import { Standing, shot } from '../standing';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z });

@@ -6,7 +6,7 @@ import * as THREE from 'three/webgpu';
 import type { Tone } from '../../core/place';
 import type { Solid } from '../../core/place';
 import { Shape, type Paint, type V3 } from '../../look/parts/shape';
-import { Set4 } from '../m4/build';
+import { Set4 } from '../../look/hall/build';
 import type { Lit } from '../roof/lit';
 import { DOOR, HOME, on, RAD, RING, doorAt } from './where';
 

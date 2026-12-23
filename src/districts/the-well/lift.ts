@@ -2,7 +2,7 @@
 // What moves on it (chains, lever, counterweight) is her fight's (src/foes/bosses/yiu-rig.ts). Metres from the middle of the tower, as all of The Well.
 import type { Solid } from '../../core/place';
 import { WARM, lantern, rail } from '../../look/parts/parts';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
 import type { Set4 } from './own';
 
 type At = readonly [x: number, z: number];

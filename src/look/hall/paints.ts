@@ -1,5 +1,5 @@
 // The surfaces of the fourth mission's places, all of them the city's own scans.
-import { Shape, type Paint, type V3 } from '../../look/parts/shape';
+import { Shape, type Paint, type V3 } from '../parts/shape';
 
 export { Shape, type Paint, type V3 };
 export type RGB = readonly [number, number, number];

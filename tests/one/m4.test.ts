@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { Cue, Playing } from '../../pages/one/types';
 import { M } from '../../src/metrics';
 import { M4, mission, type M4Beat } from '../../src/one/m4';
-import { BRIDGES, DEEP, WARD } from '../../src/one/m4/ward';
+import { BRIDGES, DEEP, WARD } from '../../src/look/hall/ward';
 import { Run } from '../../src/one/run';
 import { Haul, type HaulEvent } from '../../src/zone/haul';
 import storyPart from '../../src/zone/parts/story';

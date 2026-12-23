@@ -18,8 +18,8 @@ import { dice } from '../../look/stand/street';
 import { LOOKS, sizeOf } from '../../look/things/all';
 import { slippers } from '../../look/things/lived';
 import { BARE, CHINA, STEEL, WOOD, between, bowl, can, legs, plain, soft, turned, wire, worn } from '../../look/things/make';
-import type { Set4 } from './build';
-import { P, type Paint, type RGB, type Shape, type V3 } from './paints';
+import type { Set4 } from '../../look/hall/build';
+import { P, type Paint, type RGB, type Shape, type V3 } from '../../look/hall/paints';
 
 /** how high the roof lies (places.ts has it too: this file must not wait for that one) */
 const Y = 30, HALF = 14, BACK = -24;

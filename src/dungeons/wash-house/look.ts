@@ -2,7 +2,7 @@
 // hangs in it: all light is a lantern that somebody has set down (the ones that come with the bets: lanterns.ts).
 import type { PlaceParts } from '../../../pages/one/types';
 import type { Paint, Shape } from '../../look/parts/shape';
-import { Set4 } from '../../one/m4/build';
+import { Set4 } from '../../look/hall/build';
 import { BASIN, DOOR, DRAIN, FIRST, PASSAGE, ROOM, SPOTS, TABLE, v } from './where';
 
 const WHITE: Paint = { scan: 'tile-white', tint: [0.78, 0.76, 0.68], wet: 0.25, grime: 0.9 }, BROWN: Paint = { scan: 'tile-brown', tint: [0.72, 0.5, 0.38], wet: 0.25, grime: 0.8 }, FLOOR: Paint = { scan: 'tile-worn', tint: [0.7, 0.68, 0.62], wet: 0.3, grime: 0.9 };

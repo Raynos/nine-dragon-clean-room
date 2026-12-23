@@ -7,7 +7,7 @@ import { hash2 } from '../../core/rng';
 import { GAO_OPEN, WOMAN_IN_GREEN } from '../../hero/lift';
 import { Cast } from '../m4/cast';
 import { HO } from '../m4/folk';
-import { painted } from '../m6/furnish';
+import { painted } from '../../look/terrace/furnish';
 import { falseBeard } from '../../faces/false-beard';
 import type { Goes } from '../plain';
 import { headed, type Standing } from '../standing';

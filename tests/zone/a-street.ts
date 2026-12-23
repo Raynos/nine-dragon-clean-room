@@ -3,7 +3,7 @@ import type { Foe } from '../../src/foes/foe';
 import { OWN } from '../../src/foes/kinds';
 import { sergeant } from '../../src/kit/sergeant';
 import { ROLES } from '../../src/one/m3/folk';
-import { groundAt, STAIR } from '../../src/one/m3/stair';
+import { groundAt, STAIR } from '../../src/look/terrace/stair';
 import type { Ground } from '../../src/zone/grounds';
 
 const at = (x: number, z: number) => ({ x, y: groundAt(z) + 0.05, z }), { middle, foot } = STAIR, PI = Math.PI;

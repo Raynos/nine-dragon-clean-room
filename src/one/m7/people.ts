@@ -10,7 +10,7 @@ import { CrowdView } from '../../crowd/view';
 import { nightDye, nightRoster } from '../../crowd/wardrobe';
 import { PASSENGERS } from '../../hero/lift';
 import { clearWay } from '../../town/clearing';
-import { painted } from '../m6/furnish';
+import { painted } from '../../look/terrace/furnish';
 import { calm } from './ride';
 
 /** So he stands when all have stopped and look at him: each in his own way, and most of them turn no more than they have to. (All alike and all square to him, they were a row of dolls) */

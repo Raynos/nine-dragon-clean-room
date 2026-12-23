@@ -4,7 +4,7 @@ import type { Game } from '../../../pages/one/types';
 import type { Solid } from '../../core/place';
 import type { Resident, How } from '../residents';
 import type { Lamp } from '../../look/parts/shape';
-import { painted, type Put } from './furnish';
+import { painted, type Put } from '../../look/terrace/furnish';
 import { made } from './homes';
 
 /** what they saved: which, where, how it is turned (degrees) */

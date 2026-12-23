@@ -8,8 +8,8 @@ import { LinesView } from '../../kit/lines-view';
 import { Moves } from '../../moves/moves';
 import { beside, Folk, street } from './folk';
 import { GATE, downTo } from './gate';
-import { sign } from './signs';
-import { CHEST, groundAt, STAIR } from './stair';
+import { sign } from '../../look/terrace/signs';
+import { CHEST, groundAt, STAIR } from '../../look/terrace/stair';
 
 const PI = Math.PI, dist = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z), ease = (k: number): number => { const t = Math.min(1, Math.max(0, k)); return t * t * (3 - 2 * t); };
 const at = (x: number, z: number, y = 0): Vec => ({ x, y, z });

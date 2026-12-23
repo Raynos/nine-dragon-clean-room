@@ -4,7 +4,7 @@ import type { Solid } from '../../core/place';
 import { lanterns } from '../../look/doors/fronts';
 import { arch, coveredBridge, lantern, rail } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { P } from '../../one/m4/paints';
+import { P } from '../../look/hall/paints';
 import { OPEN } from './crossing';
 import { STREET } from './where';
 

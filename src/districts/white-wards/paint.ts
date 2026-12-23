@@ -1,6 +1,6 @@
 // The White Wards' surfaces: long white tiles over a band of pale jade, white paint where the tiles end, chrome, and a little of three trades' colours.
 import type { Paint } from '../../look/parts/shape';
-import { P } from '../../one/m4/paints';
+import { P } from '../../look/hall/paints';
 
 export type RGB = readonly [number, number, number];
 export const W = {

@@ -6,8 +6,8 @@ import * as THREE from 'three/webgpu';
 import type { BuildPlace, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { dice } from '../../look/stand/street';
-import { Set4 } from '../m4/build';
-import { P } from '../m4/paints';
+import { Set4 } from '../../look/hall/build';
+import { P } from '../../look/hall/paints';
 import { fronts } from './fronts';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y, z), facing });

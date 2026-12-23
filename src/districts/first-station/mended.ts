@@ -1,8 +1,8 @@
 // The floor, as those who live on it have left it: slabs that broke and were filled with what there was, slate or brick, and a hopping game in chalk before
 // the tables. All of it lies flat (7 mm), so nobody stumbles over it: drawn, and not solid.
 import { hash2 } from '../../core/rng';
-import type { Set4 } from '../../one/m4/build';
-import type { Paint } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import type { Paint } from '../../look/hall/paints';
 import { FLOOR as F } from './where';
 
 const JOINT: Paint = { scan: 'concrete-dark', tint: [0.16, 0.14, 0.12], wet: 0.2, grime: 1 }, CHALK: Paint = { scan: 'plain', tint: [0.5, 0.47, 0.4] }, CHIP: Paint = { scan: 'roof-tiles', tint: [0.6, 0.3, 0.2] };

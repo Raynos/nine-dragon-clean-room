@@ -4,7 +4,7 @@ import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import { DECK } from './deck';
 import type { Set4 } from './own';
-import { P, type V3 } from '../../one/m4/paints';
+import { P, type V3 } from '../../look/hall/paints';
 import { CROOKED, RAD, RING, TERRACE, round } from './where';
 
 /** m over the floor: as high as a jump off the rail's top can take him */

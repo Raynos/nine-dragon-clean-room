@@ -7,7 +7,7 @@ import { clamp } from '../../core/rng';
 import type { GangRole } from '../../hero/gang';
 import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { once } from '../m2/talks';
-import { Set4 } from '../m4/build';
+import { Set4 } from '../../look/hall/build';
 import { PUBLIC } from '../m4/folk';
 import type { Goes } from '../plain';
 import { Lit } from '../roof/lit';

@@ -10,7 +10,7 @@ import { behind, marks } from './marks';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, RED, TEAL, WARM, awning, lantern, neonSign, pipes, rail, stool, wallWith, window } from '../../look/parts/parts';
 import type { Set4 } from './own';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { line as washing } from '../../look/green/washing';
 import { STAND, house, jib, openOf, type House } from './house';
 import { CROOKED, ENDS, RAD, RING, TERRACE, on, round } from './where';

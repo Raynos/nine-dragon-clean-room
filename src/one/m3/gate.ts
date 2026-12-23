@@ -5,7 +5,7 @@ import * as THREE from 'three/webgpu';
 import type { BuildPlace } from '../../../pages/one/types';
 import { block, steps } from '../../kit/grey';
 import { Shape, type Paint } from '../../look/parts/shape';
-import { sign } from './signs';
+import { sign } from '../../look/terrace/signs';
 
 export const GATE = { wide: 2.1, high: 3.1, /** the stair: its foot, and its steps */ foot: 4.6, n: 22, rise: 0.17, run: 0.34, /** the slit, and the lamp one sees through it */ slit: { x: 0.35, y: 1.5 }, lamp: { x: 2.3, y: -14.4, z: -61.4 } } as const;
 export const downTo = (z: number): number => (z <= GATE.foot ? 0 : Math.ceil((z - GATE.foot) / GATE.run - 1e-6) * GATE.rise);

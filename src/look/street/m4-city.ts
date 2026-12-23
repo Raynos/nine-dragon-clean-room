@@ -3,7 +3,7 @@
 //   things.push(...cityBehind());
 import * as THREE from 'three/webgpu';
 import { uniform } from 'three/tsl';
-import { glideAt } from '../../one/m4/ward';
+import { glideAt } from '../hall/ward';
 import { hourAt, toSun } from '../light/hours';
 import { dice } from '../stand/street';
 import { FRONTS, HOMES, type P3, type Piece } from '../towers/clothe';

@@ -8,8 +8,8 @@
 import { hash2 } from '../../core/rng';
 import type { DrownedMarketName } from '../../look/catalogue/drowned-market';
 import { WARM } from '../../look/parts/parts';
-import type { Set4 } from '../../one/m4/build';
-import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P, type Paint, type Shape, type V3 } from '../../look/hall/paints';
 import { round } from './where';
 
 /** a gap between two pillars: so far out is its wire, and so far from its middle do the pillars stand */

@@ -4,7 +4,7 @@ import { hash2 } from '../../core/rng';
 import { hang } from '../../look/green/washing';
 import { COLD, WARM, lantern, rail } from '../../look/parts/parts';
 import type { V3 } from '../../look/parts/shape';
-import { P, type Paint } from '../../one/m4/paints';
+import { P, type Paint } from '../../look/hall/paints';
 import type { Drawn, Shapes } from '../../zone/city/shapes';
 import { Set4 } from '../the-well/own';
 import { sail } from '../the-well/middle';

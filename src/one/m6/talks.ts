@@ -7,7 +7,7 @@ import { M } from '../../metrics';
 import { says } from '../cabin';
 import { shot, type Standing } from '../standing';
 import { Cast, type Who } from './cast';
-import { painted } from './furnish';
+import { painted } from '../../look/terrace/furnish';
 
 /** a stool's height; where a mouth and eyes are (m over the ground), and how much lower on a stool */
 const SEAT = 0.46, EYES = { tao: 1.52, kang: 1.6, yun: 1.48, fei: 1.42, zhen: 1.5 } as Readonly<Record<string, number>>, LOWER = 0.3;

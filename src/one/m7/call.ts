@@ -9,7 +9,7 @@ import { SLATE_MAN } from '../../hero/lift';
 import { ROLES } from '../m3/folk';
 import { Cast } from '../m4/cast';
 import { FEI, FONG, YUN } from '../m4/folk';
-import { painted } from '../m6/furnish';
+import { painted } from '../../look/terrace/furnish';
 import type { Goes } from '../plain';
 import { BAREHEADED, HEAD } from '../../zone/shops/noodle-man';
 import { headed, shot } from '../standing';

@@ -2,7 +2,7 @@
 // the colour of gravel when it is low, and between them where it turns. A red hand goes round with the city's hour.
 import * as THREE from 'three/webgpu';
 import type { Shape } from '../../look/parts/shape';
-import { P } from '../../one/m4/paints';
+import { P } from '../../look/hall/paints';
 import { stand } from './tide';
 import { BANK, STREET, by, over } from './where';
 

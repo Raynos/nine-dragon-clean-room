@@ -11,8 +11,8 @@ import { block } from '../../kit/grey';
 import { Green } from '../../look/green/green';
 import { openRoofs, type RoofName } from '../../look/catalogue/roofs';
 import { Shape, type Lamp, type Paint, type V3 } from '../../look/parts/shape';
-import { airAt, around, carried, dressed, sloping } from '../m6/city';
-import { painted } from '../m6/furnish';
+import { airAt, around, carried, dressed, sloping } from '../../look/terrace/city';
+import { painted } from '../../look/terrace/furnish';
 
 type Rows = NonNullable<Parameters<typeof around>[2]>;
 /** the last roof's height in the cut; the hoist's deck and the three roofs in this place: middle, half sizes, turn (degrees) */

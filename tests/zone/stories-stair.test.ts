@@ -5,7 +5,7 @@ import type { BoxCol } from '../../src/core/physics';
 import { GridNav } from '../../src/foes/nav';
 import { Mmo } from '../../src/mmo/state';
 import { GROUND } from './a-street';
-import { groundAt } from '../../src/one/m3/stair';
+import { groundAt } from '../../src/look/terrace/stair';
 import { story as queue } from '../../src/one/stories/red-door/a-place-in-the-queue';
 import { story as doors } from '../../src/one/stories/red-door/seven-doors';
 import { QUIET } from '../../src/zone/grounds';

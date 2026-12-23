@@ -1,8 +1,8 @@
 // Three great neon signs on the pillars round the noodle bar: a fish, a prawn and a crab, bent out of tubes on rusty backs, and no word. They are
 // what the water is full of: each has a lamp that counts as a sign, so its colour lies in it down to his feet (pool.ts).
 import type { Paint, V3 } from '../../look/parts/shape';
-import type { Set4 } from '../../one/m4/build';
-import { P } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P } from '../../look/hall/paints';
 import { round } from './where';
 
 type Line = readonly (readonly [number, number])[];

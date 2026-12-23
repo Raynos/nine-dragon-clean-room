@@ -5,8 +5,8 @@
 import { hash2 } from '../../core/rng';
 import { COLD, WARM, pipes } from '../../look/parts/parts';
 import type { Paint, V3 } from '../../look/parts/shape';
-import type { Set4 } from '../../one/m4/build';
-import { P } from '../../one/m4/paints';
+import type { Set4 } from '../../look/hall/build';
+import { P } from '../../look/hall/paints';
 import { bars, blocks, post } from './climb';
 import lane_ from './lane.json';
 import { round } from './where';

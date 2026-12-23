@@ -6,7 +6,7 @@ import type { Solid } from '../../core/place';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, RED, TEAL, WARM, awning, lantern, neonSign, pipes } from '../../look/parts/parts';
 import type { Set4 } from './own';
-import { P, type Paint, type V3 } from '../../one/m4/paints';
+import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { house } from './house';
 import { shade } from './street';
 

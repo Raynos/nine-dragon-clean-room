@@ -14,8 +14,8 @@ import type { Offer } from '../../kit/room';
 import { openWhiteWards } from '../../look/catalogue/white-wards';
 import { Green } from '../../look/green/green';
 import { M } from '../../metrics';
-import { Set4 } from '../m4/build';
-import { P, type Paint } from '../m4/paints';
+import { Set4 } from '../../look/hall/build';
+import { P, type Paint } from '../../look/hall/paints';
 import { bound } from './grip';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), DT = M.tick;

@@ -9,7 +9,7 @@ import type { Residents } from '../residents';
 import type { Standing } from '../standing';
 import { Cast } from './cast';
 import type { HeroState } from '../../hero/state';
-import { painted } from './furnish';
+import { painted } from '../../look/terrace/furnish';
 import { made } from './homes';
 import { COUNT } from './more';
 

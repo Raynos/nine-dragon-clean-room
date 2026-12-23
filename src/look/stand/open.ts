@@ -26,7 +26,7 @@ import { hangByHand, handSolids } from '../street/by-hand';
 import { TERRACE_STEAM, namesOf, theatreOf, withTheatre } from '../street/terrace';
 import { TERRACE, withLane } from '../street/where';
 import { DARK_STREET } from '../street/dark';
-import { STREET as M4, glideAt } from '../../one/m4/ward';
+import { STREET as M4, glideAt } from '../hall/ward';
 import { byDay } from '../street/look';
 import { wardRoofs } from '../street/m4';
 import { cityBehind } from '../street/m4-city';

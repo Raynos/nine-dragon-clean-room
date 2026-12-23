@@ -1,2 +1,2 @@
 towers.bin, towers.json: the city over the roofs of the third mission's stair street, as boxes. Made by tools/look/bake-valley.mjs.
-Made from: our own formulas (src/one/m3/city-bake.ts, src/look/towers/clothe.ts). Nothing from anybody else.
+Made from: our own formulas (src/look/terrace/valley-bake.ts, src/look/towers/clothe.ts). Nothing from anybody else.
