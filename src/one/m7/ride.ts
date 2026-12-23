@@ -7,6 +7,7 @@ import { FloorShade } from '../../crowd/floor-shade';
 import { Standing, type Place } from '../../crowd/gorge';
 import { CrowdView } from '../../crowd/view';
 import type { Foe } from '../../foes/foe';
+import { eyeBody } from '../../foes/eye-body';
 import { send } from '../../foes/kinds';
 import type { HookMan } from '../../foes/kinds/hookman';
 import type { Winchman } from '../../foes/kinds/winchman';
@@ -15,6 +16,7 @@ import { hash2 } from '../../core/rng';
 import type { Goes } from '../plain';
 import { painted } from '../m6/furnish';
 import { CAR, car, passes, STOPS } from './lift';
+import { Named, NAMED } from './named';
 import { LEVEL, Roof, type Side, WALK } from './roof-fight';
 
 const DT = 1 / 60;
@@ -30,19 +32,22 @@ export const STAND: readonly { at: readonly [number, number]; facing: number; ou
     const k = g * 3 + i, a = from + (i * 2 * Math.PI) / n + (hash2(k, 8) - 0.5) * 0.4; return { at: [x + Math.sin(a) * r, Math.max(-2.65, Math.min(2.65, z + Math.cos(a) * r))] as const, facing: a + Math.PI + (hash2(k, 9) - 0.5) * 0.5, out: (z < 0 ? Math.PI : 0) + (hash2(k, 10) - 0.5) * 0.7 };
   });
 }).flat();
+/** the four of the crowd whose places the named four have: the nearest to each */
+const TAKEN = new Set<number>(); for (const [x, z] of NAMED) { let best = -1, far = Infinity; STAND.forEach(({ at }, i) => { const d = Math.hypot(at[0] - x, at[1] - z); if (d < far && !TAKEN.has(i)) { far = d; best = i; } }); TAKEN.add(best); }
 /** their costumes are clean and new, but no signal colours: each nearer to its own grey */
-const calm = (c: number): number => { const v = [c >> 16, (c >> 8) & 255, c & 255] as const, y = 0.3 * v[0] + 0.55 * v[1] + 0.15 * v[2]; return v.reduce<number>((n, q) => (n << 8) | Math.round(Math.min(255, (q + (y - q) * 0.4) * 1.15)), 0); };
+export const calm = (c: number): number => { const v = [c >> 16, (c >> 8) & 255, c & 255] as const, y = 0.3 * v[0] + 0.55 * v[1] + 0.15 * v[2]; return v.reduce<number>((n, q) => (n << 8) | Math.round(Math.min(255, (q + (y - q) * 0.4) * 1.15)), 0); };
 
 /** where each side of the roof is: over the edge there he comes */
 const FROM: Record<Side, Vec> = { left: { x: 0, y: 0.05, z: -2.4 }, right: { x: 0, y: 0.05, z: 2.4 }, open: { x: -3.4, y: 0.05, z: 0 }, rails: { x: 3.4, y: 0.05, z: 0 }, 'walk-left': { x: 0, y: 0.05, z: -CAR.z - WALK.off }, 'walk-right': { x: 0, y: 0.05, z: CAR.z + WALK.off } };
 
 /** the ride as it stands: it goes on from beat to beat, as long as the place is there */
 export class Ride implements Extra {
-  /** up to which of the four bridges he has come; the first is where he gets on */ at = 0; aboard = false; t = 0; readonly seen = new Set<number>(); readonly roof = new Roof(); readonly up: Foe[] = []; private sent = false; private waved = false; private since = 0; private watched = 0; private strays = 0; /** the bell has rung for the bridge they are at (he gets on at one) */ private rang = true; private speed = 0; private boss: Winchman | null = null; private people: { view: CrowdView; all: Standing[] } | null = null; private over = false; private clock = 0; /** whose turn it is: who comes at bridge 1, 2, … */ wave: 1 | 2 | 3 | 4 = 1;
-  constructor(readonly game: Game) { rides.set(game, this); game.extras.add(this); game.moves = () => passes(game); passes(game); if (painted()) void this.fill(); }
+  /** up to which of the four bridges he has come; the first is where he gets on */ at = 0; aboard = false; t = 0; readonly seen = new Set<number>(); readonly roof = new Roof(); readonly up: Foe[] = []; private sent = false; private waved = false; private named: Named | null = null; private since = 0; private watched = 0; private strays = 0; /** the bell has rung for the bridge they are at (he gets on at one) */ private rang = true; private speed = 0; private boss: Winchman | null = null; private people: { view: CrowdView; all: Standing[] } | null = null; private over = false; private clock = 0; /** whose turn it is: who comes at bridge 1, 2, … */ wave: 1 | 2 | 3 | 4 = 1;
+  constructor(readonly game: Game) { rides.set(game, this); game.extras.add(this); game.moves = () => passes(game); passes(game); if (painted()) { void this.fill(); this.named = new Named(game); void this.named.fill(); } }
   static of(game: Game, fresh: boolean): Ride { const r = rides.get(game); if (r && !fresh) return r; r?.stop(); return new Ride(game); }
   /** the forty behind the glass */
   private async fill(): Promise<void> {
+    // (forty with the four who are somebody: whoever of the crowd stands where one of them is, is left out)
     const all = STAND.map(({ at, facing }, i) => { const p = PASSENGERS[i % PASSENGERS.length]!; return new Standing({ ...p, at, face: (facing * 180) / Math.PI, y: -CAR.high } as Place, 7100 + i * 13, 0); });
     const { scene, camera } = this.game, view = new CrowdView(scene, camera, { bodies: 14, roster: nightRoster(14), most: RIDE.all, dye: nightDye, night: true, shade: new FloorShade() }); await view.make(); if (this.over) { view.stop(); return; } this.people = { view, all };
   }
@@ -72,7 +77,7 @@ export class Ride implements Extra {
     const live = this.up.filter((f) => f.alive && !f.yielded); if (!this.sent && (this.wave > 1 || this.seen.size >= RIDE.all || this.t > RIDE.finds)) { this.sent = true; roof.at(this.wave); }
     if (this.sent) {
       if (fight.markedBy) roof.marked = true; const drones = live.filter((f) => (f.kind.id as string) === 'watcher').length;
-      for (const c of roof.tick(DT, { men: live.length - drones, drones, braked: !!this.boss?.braked })) { const f = send(fight, c.kind, LEVEL, { ...FROM[c.from] }); f.wake(); this.up.push(f); if (c.from.startsWith('walk-')) (f.mind as HookMan).across = true; if (c.kind === 'winchman') { this.boss = f.mind as Winchman; this.boss.brake = { x: 3.4, y: 0, z: 0 }; } }
+      for (const c of roof.tick(DT, { men: live.length - drones, drones, braked: !!this.boss?.braked })) { const f = send(fight, c.kind, LEVEL, { ...FROM[c.from] }); f.wake(); this.up.push(f); if (c.kind === 'watcher' && painted()) game.wears(f, eyeBody(f)); if (c.from.startsWith('walk-')) (f.mind as HookMan).across = true; if (c.kind === 'winchman') { this.boss = f.mind as Winchman; this.boss.brake = { x: 3.4, y: 0, z: 0 }; } }
       for (const f of this.up) if (f.alive && f.pos.y < -3) f.overboard();
       // (who can't get the drone down is not held up by it for ever: it has seen enough, and is gone the next time it is well away from him)
       this.watched = drones ? this.watched + DT : 0; if (this.watched > RIDE.eye) { const f = live.find((o) => (o.kind.id as string) === 'watcher')!; if (Math.hypot(f.pos.x - p.x, f.pos.z - p.z) > 7) { roof.marked = true; fight.remove(f); this.up.splice(this.up.indexOf(f), 1); } }
@@ -87,7 +92,7 @@ export class Ride implements Extra {
   /** the stretch is left out: he stands on the roof at the next bridge */
   skip(): void { this.clear(); for (let i = 0; i < RIDE.all; i++) this.seen.add(i); this.aboard = this.sent = true; this.at = this.wave; this.speed = 0; this.waved = false; this.rang = this.wave !== 3; car.put(LEGS[this.wave - 1]![1]); this.game.put('roof'); }
   draw(dt: number): void {
-    const { people, game } = this; if (!people) return; this.clock += dt;
+    this.named?.draw(dt, this.lit); const { people, game } = this; if (!people) return; this.clock += dt;
     // (forty faces light up when the bell rings, and go out again when the bridge has gone by)
     const h = game.hero.pos; for (const [i, s] of people.all.entries()) {
       const { facing, out, at: [x, z] } = STAND[i]!, to = this.lit ? out : facing; s.facing += Math.atan2(Math.sin(to - s.facing), Math.cos(to - s.facing)) * Math.min(1, dt * (2.5 + (i % 5) * 0.5));
@@ -95,9 +100,9 @@ export class Ride implements Extra {
       // (some look up when he lands, and so does whoever has him right over his head)
       s.look = this.aboard && (this.t < 4 + (i % 4) ? i % 3 !== 2 : Math.hypot(h.x - x, h.z - z) < 0.9) ? { x: h.x, y: h.y + 0.5, z: h.z } : null;
     }
-    people.view.draw(dt, this.clock, game.camera.position, people.all, null);
+    people.view.draw(dt, this.clock, game.camera.position, people.all.filter((_, i) => !TAKEN.has(i)), null);
   }
-  stop(): void { if (this.over) return; this.over = true; const { game } = this; game.moves = null; game.extras.delete(this); rides.delete(game); this.people?.view.stop(); this.clear(); }
+  stop(): void { if (this.over) return; this.over = true; const { game } = this; game.moves = null; game.extras.delete(this); rides.delete(game); this.people?.view.stop(); this.named?.stop(); this.clear(); }
 }
 const rides = new WeakMap<Game, Ride>();
 export const rideIn = (game: Game): Ride | undefined => rides.get(game);
