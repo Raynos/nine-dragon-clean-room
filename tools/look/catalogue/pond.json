@@ -1,0 +1,11 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "azalea", "pack": "things", "file": "azalea.glb", "triangles": [1020], "most": 128, "sharp": "^q_", "mosts": {"q_azalea": 512, "q_": 256}, "airy": "green"},
+  {"name": "azalea-small", "pack": "things", "file": "azalea_small.glb", "triangles": [344], "most": 128, "sharp": "^q_", "mosts": {"q_azalea": 512, "q_": 256}, "airy": "green"},
+  {"name": "lily-pads", "pack": "things", "file": "lily_pads.glb", "triangles": [658], "most": 128, "sharp": "^q_", "mosts": {"q_(green|lily|pad|lotus|bud|stone|lichen|wet|granite)": 256, "q_": 128}, "airy": "green", "points": 160},
+  {"name": "lotus", "pack": "things", "file": "lotus.glb", "triangles": [570], "most": 128, "sharp": "^q_", "mosts": {"q_(green|lily|pad|lotus|bud|stone|lichen|wet|granite)": 256, "q_": 128}, "airy": "green", "points": 160, "cross": true},
+  {"name": "step-stone-a", "pack": "things", "file": "step_stone_a.glb", "triangles": [88], "most": 128, "sharp": "^q_", "mosts": {"q_(green|lily|pad|lotus|bud|stone|lichen|wet|granite)": 256, "q_": 128}, "airy": "green"},
+  {"name": "step-stone-b", "pack": "things", "file": "step_stone_b.glb", "triangles": [88], "most": 128, "sharp": "^q_", "mosts": {"q_(green|lily|pad|lotus|bud|stone|lichen|wet|granite)": 256, "q_": 128}, "airy": "green"},
+  {"name": "step-stone-c", "pack": "things", "file": "step_stone_c.glb", "triangles": [88], "most": 128, "sharp": "^q_", "mosts": {"q_(green|lily|pad|lotus|bud|stone|lichen|wet|granite)": 256, "q_": 128}, "airy": "green"},
+  {"name": "stone-basin", "pack": "things", "file": "stone_basin.glb", "triangles": [522], "most": 128, "sharp": "^q_", "mosts": {"q_(green|lily|pad|lotus|bud|stone|lichen|wet|granite)": 256, "q_": 128}, "airy": "green"},
+  {"name": "bamboo-fence", "pack": "things", "file": "bamboo_fence.glb", "triangles": [394], "most": 128, "sharp": "^q_", "mosts": {"q_(green|lily|pad|lotus|bud|stone|lichen|wet|granite)": 256, "q_": 128}, "airy": "green", "points": 128}
+] }

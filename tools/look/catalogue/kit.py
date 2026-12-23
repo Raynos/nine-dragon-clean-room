@@ -50,14 +50,8 @@ def chain(m, mat, a, b, r=.018, tint=(1.15, 1.15, 1.15)):
     """links, each turned a quarter to the one before it"""
     l = math.dist(a, b); n = max(2, round(l / (r * 3.4))); d = by(sub(b, a), 1 / n); u = unit(d); s = unit(cross(u, (.3, .1, 1))); t = cross(u, s)
     for i in range(n): c = add(a, by(d, i + .5)); q = s if i % 2 else t; m.tube(mat, [add(c, by(q, r * x), by(u, r * y)) for x, y in ((1, -1.1), (1, 1.1), (0, 2.1), (-1, 1.1), (-1, -1.1), (0, -2.1))], r * .33, 3, .2, tint, closed=True)
-def right_side_out(m):
-    """turns every triangle that faces against its own normals: the game lights those from the wrong side, and they come out black"""
-    for P, N, _, _, I in m.parts.values():
-        for i in range(0, len(I), 3):
-            a, b, c = I[i:i + 3]; f = cross(sub(P[b], P[a]), sub(P[c], P[a]))
-            if sum(f[k] * (N[a][k] + N[b][k] + N[c][k]) for k in range(3)) < -.3 * math.hypot(*f): I[i + 1], I[i + 2] = c, b
 def report(make, m):
     Q = [p for q in m.parts.values() for p in q[0]]; print(f"{make.__name__:17}{sum(len(q[4]) for q in m.parts.values()) // 3:6}  " + ' x '.join(f'{max(p[k] for p in Q) - min(p[k] for p in Q):.2f}' for k in range(3)), [round((max(p[k] for p in Q) + min(p[k] for p in Q)) / 2 if k != 1 else min(p[1] for p in Q), 3) for k in range(3)])
 def write(out, Kit, things):
     os.makedirs(f'{out}/things', exist_ok=True)
-    for make in things: m = Kit(); make(m); right_side_out(m); m.save(f'{out}/things/{make.__name__}.glb'); report(make, m)
+    for make in things: m = Kit(); make(m); m.save(f'{out}/things/{make.__name__}.glb'); report(make, m)

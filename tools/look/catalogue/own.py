@@ -11,6 +11,14 @@ METAL = {'brass': (1, .38), 'steel': (.9, .5)}
 ROUGH = {'red': .45, 'cream': .3, 'mosaic': .4, 'terrazzo': .5, 'green': .6}
 
 
+def right_side_out(m):
+    """turns every triangle that faces against its own normals: the game lights those from the wrong side, and they come out black"""
+    for P, N, _, _, I in m.parts.values():
+        for i in range(0, len(I), 3):
+            a, b, c = I[i:i + 3]; u, v = [[P[q][k] - P[a][k] for k in range(3)] for q in (b, c)]; f = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+            if sum(f[k] * (N[a][k] + N[b][k] + N[c][k]) for k in range(3)) < -.3 * math.hypot(*f): I[i + 1], I[i + 2] = c, b
+
+
 class Model:
     def __init__(self): self.parts, self.pictures = {}, {}
 
@@ -81,6 +89,7 @@ class Model:
                 if both: self.quad(m, q[1], q[0], q[3], q[2], uv, tuple(v * .6 for v in c))
 
     def save(self, path):
+        right_side_out(self)
         data, views, accessors, prims, mats, images = bytearray(), [], [], [], [], []
 
         def view(b):
