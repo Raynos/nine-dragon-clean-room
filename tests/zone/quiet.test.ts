@@ -1,9 +1,11 @@
 // Nobody is followed to a travel stop or a counter, in any open district; and no gang is kept asleep by that.
 import { afterAll, beforeAll, expect, test, vi } from 'vitest';
 import type { Vec } from '../../src/core/hook';
-import { CARDS } from '../../src/zone/city/district';
+import { CARDS, settle } from '../../src/zone/city/district';
 import { quietOf, type Ground } from '../../src/zone/grounds';
 
+// (those that open only after a mission as well: a gang of Riverside slept through all of this, for only what is open from the start was looked at)
+settle(() => true);
 beforeAll(() => { vi.spyOn(console, 'warn').mockImplementation(() => undefined); }); afterAll(() => { vi.restoreAllMocks(); });
 const zones = import.meta.glob<{ zone?: Ground; zoneNow?: () => Ground }>('../../src/districts/*/zone.ts'), far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 /** m: less than that round a stop, and whoever arrives has them on him at once */

@@ -4,6 +4,8 @@ import { CARDS, settle, whose } from '../../src/zone/city/district';
 import { knows } from '../../src/zone/city/known';
 import { came, firstAt, MARKS, marksFor, nearest, tells } from '../../src/zone/city/marks';
 
+// (those that open only after a mission as well: a gang of Riverside slept through all of this, for only what is open from the start was looked at)
+settle(() => true);
 const open = CARDS.filter((c) => c.open), names = open.flatMap((c) => Object.keys(c.spots).map((k) => `${c.id}/${k}`));
 test('there are districts to come back to', () => { expect(open.length).toBeGreaterThan(2); expect(names.length).toBeGreaterThan(20); });
 for (const c of open) test(`${c.id}: he comes back to a spot of it, and no mark is missing`, () => {

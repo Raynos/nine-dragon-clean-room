@@ -3,12 +3,14 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test } from 'vitest';
-import { CARDS, EVERY } from '../../src/zone/city/district';
+import { CARDS, EVERY, settle } from '../../src/zone/city/district';
 import type { Ground } from '../../src/zone/grounds';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
 import { pointsOf } from '../../src/zone/works';
 
+// (those that open only after a mission as well: a gang of Riverside slept through all of this, for only what is open from the start was looked at)
+settle(() => true);
 const { city } = JSON.parse(readFileSync('pages/city/now.json', 'utf8')) as { city: string };
 const ways = new Ways(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/ways/${city}.ways`))).buffer), nav = new TileNav();
 for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
@@ -28,8 +30,9 @@ for (const card of open) test(`${card.id}: he gets to each of its camps on foot`
 }, 60_000);
 /** Places on a floor that the district lays itself, where the felt ones end. The warm wall: south of the city's hall (tests/zone/chains.test.ts walks there).
  *  Kite Roofs: the wind engine and the ridge, where one comes by the wind or an iron (tests/districts/kite-roofs.test.ts flies there from the street, kite-roofs-edges.test.ts walks on).
- *  Goodnight Bridge: the net under the edge, down four steps in the railing (tests/districts/goodnight-bridge.test.ts) */
-const LAID: readonly string[] = ['first-station.pipe, place 2', /* (tests/districts/letter-walk.test.ts) */ 'letter-walk.letter, place 1', 'letter-walk.letter, place 2', 'kite-roofs.kite, place 2', 'goodnight-bridge.robe, place 1', ...Array.from({ length: 8 }, (_, i) => `kite-roofs.warning, place ${i + 1}`)];
+ *  Goodnight Bridge: the net under the edge, down four steps in the railing (tests/districts/goodnight-bridge.test.ts).
+ *  Engine Row: the deck, by the board lift (tests/districts/engine-row.test.ts, tools/walks/engine-row.mjs) */
+const LAID: readonly string[] = ['first-station.pipe, place 2', /* (tests/districts/letter-walk.test.ts) */ 'letter-walk.letter, place 1', 'letter-walk.letter, place 2', 'kite-roofs.kite, place 2', 'goodnight-bridge.robe, place 1', 'engine-row.pin, place 2', ...Array.from({ length: 8 }, (_, i) => `kite-roofs.warning, place ${i + 1}`)];
 /** the districts he can be in: each place of a contract that is no fight is on the way too, and near enough to use */
 for (const card of open) test(`${card.id}: he gets to every place of its other contracts`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), { spots } = card, from = (spots[BEHIND[card.id] ?? 'rise'] ?? spots.start ?? spots.stop ?? Object.values(spots)[0])!.at;

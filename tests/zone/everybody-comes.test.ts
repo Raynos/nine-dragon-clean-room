@@ -8,7 +8,7 @@ import { DUE } from '../../src/foes/dens';
 import { Mmo } from '../../src/mmo/state';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
-import { CARDS } from '../../src/zone/city/district';
+import { CARDS, settle } from '../../src/zone/city/district';
 import { eliteOf, Grounds, type Ground } from '../../src/zone/grounds';
 import { Haul } from '../../src/zone/haul';
 import jobsPart from '../../src/zone/parts/jobs';
@@ -16,6 +16,8 @@ import { City, Visit } from '../../src/zone/visit';
 import { ring } from '../combat/ring';
 
 beforeAll(() => { vi.spyOn(console, 'warn').mockImplementation(() => undefined); }); afterAll(() => { vi.restoreAllMocks(); });
+// (those that open only after a mission as well: a gang of Riverside slept through all of this, for only what is open from the start was looked at)
+settle(() => true);
 const { city } = JSON.parse(readFileSync('pages/city/now.json', 'utf8')) as { city: string };
 const ways = new Ways(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/ways/${city}.ways`))).buffer), nav = new TileNav();
 for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
