@@ -113,7 +113,7 @@ class Climbers {
     return all;
   }
 }
-const ROPE = 2.6;
+const ROPE = 2.6, /** and s from before her to its rope */ ROLLS = .9;
 /** the pram on its rope; `k` 0: on the wall, 1: on the ground */
 function hangs(t: Tools, k: number, of: 'empty' | 'full' = 'empty'): void { const { all } = things.get(t)!, e = Math.min(1, Math.max(0, k)), y = PRAM.top.y + (PRAM.foot.y - PRAM.top.y) * e, z = PRAM.top.z + (PRAM.foot.z - PRAM.top.z) * Math.min(1, e * 2.5); shows(all[of], { x: PRAM.foot.x, y, z }, .12 * Math.sin(e * 9) * (1 - e)); const r = all.rope, long = TOP + .5 - (y + .85); r.visible = e < 1 && long > .05; r.position.set(PRAM.foot.x, y + .85, z); r.scale.set(1, long, 1); }
 function wall(t: Tools): Act {
@@ -125,19 +125,25 @@ function wall(t: Tools): Act {
 }
 /** "My lace has come undone": he kneels with his back to them, and hears the wheels go to the store and come back */
 function lace(t: Tools): Act {
-  const { cast, o } = t, it = things.get(t)!, nurse = cast.get('pram-nurse'); let time = 0, tied = false, asked = false, leg = 0; const up = new Climbers(t, true); let gone = false; posts(t); jacket(t, true); t.scene('lace');
+  const { cast, o } = t, it = things.get(t)!, nurse = cast.get('pram-nurse'); let time = 0, tied = false, asked = false, leg = 0, /** s since the wheels came back and his lace is done up: the pram goes to its rope, and up */ lift = 0, late = 0; const up = new Climbers(t, true), from = { x: HERS.x, y: YARD, z: HERS.z, f: 0 }; let gone = false; const ready = (): boolean => tied && leg >= PATH.length && !nurse.walking; posts(t); jacket(t, true); t.scene('lace');
   const ties: Offer = { id: `${ID} lace`, at: LACE, reach: 2.4, word: 'Do up the bootlace', hold: 6, press() { tied = true; } }, PATH: readonly Vec[] = [at(-123.9, -65.6), at(-123.9, -61.2), DOOR, at(-123.9, -61.2), at(-123.9, -65.6), HERS];
   const walks = (): void => { const to = PATH[leg]; if (!to || nurse.walking || (leg === 3 && time < 9)) return; nurse.goes(to.x, to.z, EAST, leg < 3 ? 1.3 : .8); leg++; };
   return {
-    tick(dt) { if (!o.near(LACE, 14)) return; time += dt; if (leg < PATH.length) walks(); if (time > 4 && !asked) { asked = true; t.cue('doing-up-the-lace'); } if (tied && leg >= PATH.length && !nurse.walking && !gone) gone = up.tick(dt); if (gone && t.quiet) t.done(); },
-    draw() { const full = leg > 3, g = it.all[full ? 'full' : 'empty'], f = nurse.facing; it.all[full ? 'empty' : 'full'].visible = false; if (gone || (tied && leg >= PATH.length && !nurse.walking)) hangs(t, 0, 'full'); else shows(g, { x: nurse.pos.x + Math.sin(f) * .95, y: YARD + .012, z: nurse.pos.z + Math.cos(f) * .95 }, f + Math.PI); watches(t, time, time > 3); },
+    tick(dt) { if (!o.near(LACE, 14)) return; time += dt; if (leg < PATH.length) walks(); if (time > 4 && !asked) { asked = true; t.cue('doing-up-the-lace'); } if (tied) late += dt; if (ready() || lift) { lift += dt; if (!gone) gone = up.tick(dt); }
+      // (whatever keeps one of them on the way: it ends by itself)
+      if ((gone && lift > ROLLS + ROPE && t.quiet) || late > 70) t.done(); },
+    draw() { const full = leg > 3, g = it.all[full ? 'full' : 'empty'], f = nurse.facing; it.all[full ? 'empty' : 'full'].visible = false; if (lift > ROLLS + ROPE) { g.visible = it.all.rope.visible = false; } else if (lift > ROLLS) hangs(t, 1 - (lift - ROLLS) / ROPE, 'full');
+      else if (lift) { const k = Math.min(1, lift / ROLLS), turn = Math.atan2(Math.sin(from.f), Math.cos(from.f)); shows(g, { x: from.x + (PRAM.foot.x - from.x) * k, y: PRAM.foot.y, z: from.z + (PRAM.foot.z - from.z) * k }, turn * (1 - k)); }
+      else { from.x = nurse.pos.x + Math.sin(f) * .95; from.z = nurse.pos.z + Math.cos(f) * .95; from.f = f + Math.PI; shows(g, { x: from.x, y: YARD + .012, z: from.z }, from.f); } watches(t, time, time > 3); },
     offers: () => (tied ? [] : [ties]), to: () => LACE, end() { jacket(t, false); it.all.rope.visible = false; },
   };
 }
+/** "They came.": his jacket is on him again, where he stands */
+function dresses({ cast }: Tools): void { if (cast.has('cheuk-on-duty')) return; const { pos: { x, y, z }, facing } = cast.get('cheuk'), at = { x, y, z, facing }; cast.hide('cheuk'); cast.put('cheuk-on-duty', at); }
 /** "All right. Up we go." He is on his way to the back stair meanwhile */
 function back(t: Tools): Act {
   const { o } = t, up = new Climbers(t, true); let gone = false, asked = false, time = 0; const near = o.near(HERS, 18); if (near) { posts(t); t.scene('goes-back'); } else gone = true;
-  return { tick(dt) { if (gone) return; time += dt; if (!asked) { asked = true; t.cue('over-the-wall-again'); } if (time > 1.4) gone = up.tick(dt); }, draw() { if (near) { if (gone) things.get(t)!.all.empty.visible = false; else hangs(t, 1 - (time - 2.5) / ROPE); watches(t, time, !gone); } } };
+  return { tick(dt) { if (o.game.line === 'came') dresses(t); if (gone) return; time += dt; if (!asked) { asked = true; t.cue('over-the-wall-again'); } if (time > 1.4) gone = up.tick(dt); }, draw() { if (near) { if (gone) things.get(t)!.all.empty.visible = false; else hangs(t, 1 - (time - 2.5) / ROPE); watches(t, time, !gone); } } };
 }
 
 export const story: Story = {
@@ -152,7 +158,7 @@ export const story: Story = {
       folded: props.add(folded), straw: props.add(straw), lantern: props.add(lantern), empty: props.add((s) => pram(s, false)), full: props.add((s) => pram(s, true)), rope: props.add((s) => s.tube([[0, 0, 0], [0, 1, 0]], .012, dyed([.3, .24, .14]), 6)), cart: props.add(cart), cat: props.add(cat),
       mattress: props.add(mattress), suitcase: props.add(suitcase), soup: props.add(soup), knitting: props.add(knitting), coat: props.add(folded),
     };
-    const bands = ['cheuk', 'cheuk-on-duty'].map((who) => { const g = props.add(band), { body } = cast.get(who); body.bones[body.rig.id.handR]!.add(g); g.position.set(0, 0, 0); g.visible = true; return g; }); things.set(t, { all, bands, side: null, hears: null });
+    const bands = ['cheuk', 'cheuk-on-duty'].map((who) => { const g = props.add(band), { body } = cast.get(who); body.bones[body.rig.id.handR]!.add(g); g.position.set(0, 0, 0); g.visible = true; return g; }); things.set(t, { all, bands, side: null, hears: null }); cast.changes('cheuk', 'cheuk-on-duty');
     if (quests.late(ID)) { const hears = { tick() { if (cast.has('pram-nurse') && o.near(cast.get('pram-nurse').pos, 3.6)) { t.scene('late'); t.cue('at-the-stall'); } }, stop() {} }; things.get(t)!.hears = hears; o.game.extras.add(hears); }
     if (quests.done(ID) || quests.past(ID, 'yard') || quests.late(ID)) return;
     const side = await Side.make(t, {

@@ -17,6 +17,7 @@ import { City, Visit } from '../../src/zone/visit';
 import { ring } from '../combat/ring';
 import { rng, stand } from '../side/stand';
 
+/** the pram's rope */ const PRAM_X = -129.05;
 const ID = 'the-eleventh-guard', shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
 type P = { x: number; y: number; z: number };
 async function open(s: Shelf, option: 'back' | 'through', more: readonly string[] = []) {
@@ -28,7 +29,7 @@ async function open(s: Shelf, option: 'back' | 'through', more: readonly string[
   // (the round is played below: here it is over at once)
   const zone = await Open.begin(base, [{ id: 'one', async begin(o) { run = new Run(o, { ...story, acts: { ...story.acts, yard: (t) => ({ tick: () => t.done(), offers: () => [] }) } }); await run.begin(); return { tick(dt) { run.tick(dt); o.offers(run.offers()); }, end: () => run.end() }; } }]);
   const go = (ticks = 5): void => { for (let i = 0; i < ticks; i++) { if (place) r.hero.teleport({ ...place }); if (!(i % 6)) r.fight.phys.world.step(); zone.tick(1 / 60); for (const e of game.extras) { e.tick?.(1 / 60); e.draw?.(1 / 60); } } }, to = (p: P): void => { place = { ...p }; go(2); };
-  return { quests, visit, heard, cues, run, go, to, step: () => (quests.on(ID) ? quests.step(ID)?.id ?? null : null), press: () => { const o = run.offers()[0]; expect(o, `something to press at ${quests.step(ID)?.id}`).toBeDefined(); o!.press(); go(10); } };
+  return { game: game as Game & { line: string | null }, quests, visit, heard, cues, run, go, to, step: () => (quests.on(ID) ? quests.step(ID)?.id ?? null : null), press: () => { const o = run.offers()[0]; expect(o, `something to press at ${quests.step(ID)?.id}`).toBeDefined(); o!.press(); go(10); } };
 }
 type Played = Awaited<ReturnType<typeof open>>;
 const NEAR_HER = { x: -129.3, y: YARD, z: -64.2 }, NEAR_HIM = { x: -127, y: 176, z: -43 };
@@ -43,6 +44,16 @@ describe('The Eleventh Guard', () => {
     const p = await open(shelf(), option); expect(p.run.cast.has('cheuk')).toBe(true); for (let n = 0; n < 8 && !p.quests.done(ID); n++) { const was = p.step(); plays(p); expect(p.quests.done(ID) || p.step() !== was, `it goes on from ${was}`).toBe(true); }
     expect(p.quests.done(ID)).toBe(true); expect(p.heard).toEqual([`${ID}/back-stair`, `${ID}/wall`, `${ID}/${option === 'back' ? 'they-came' : 'keep-it'}`]); expect(p.quests.chose(ID, 'nurse')).toBe(option); p.go(40); expect(owns(p.quests, 'cheuks-jacket-coat')).toBe(true);
     if (option === 'through') expect(p.cues).toContain('doing-up-the-lace');
+  }, 90_000);
+  it('has his jacket on him at "They came.", and is one man there and at the gate', async () => {
+    const s = shelf(), p = await open(s, 'back'); for (let n = 0; n < 8 && p.step() !== 'they-came'; n++) plays(p); p.go(60); expect(p.run.cast.has('cheuk-on-duty')).toBe(false); const was = { ...p.run.cast.get('cheuk').pos };
+    p.game.line = 'came'; p.go(2); expect(p.run.cast.has('cheuk-on-duty')).toBe(true); const is = p.run.cast.get('cheuk'); expect(is).toBe(p.run.cast.get('cheuk-on-duty')); expect(Math.hypot(is.pos.x - was.x, is.pos.z - was.z)).toBeLessThan(.05); p.game.line = null;
+    plays(p); expect(p.quests.done(ID)).toBe(true); p.visit.keep(); const q = await open(s, 'back'); q.go(3); expect(q.run.cast.get('cheuk').pos.y).toBeLessThan(YARD + .5);
+  }, 90_000);
+  it('ends the bootlace by itself when he waits long before he kneels, and the full pram goes up on its rope', async () => {
+    const p = await open(shelf(), 'through'); for (let n = 0; n < 8 && p.step() !== 'lace'; n++) plays(p); p.to(NEAR_HER); p.go(60 * 35); expect(p.step()).toBe('lace'); p.press(); const hung: number[] = [];
+    for (let i = 0; i < 400 && p.step() === 'lace'; i++) { p.go(6); const full = p.game.scene.children.flatMap((c) => c.children).find((c) => c.visible && c.position.y > YARD + .3 && c.position.y < 177 && Math.abs(c.position.x - PRAM_X) < .01); if (full) hung.push(full.position.y); }
+    expect(p.step()).not.toBe('lace'); expect(hung.length).toBeGreaterThan(8); hung.slice(1).forEach((y, i) => expect(y - hung[i]!, `from ${hung[i]}`).toBeLessThan(.5));
   }, 90_000);
   it('goes on at every step he left it at', async () => {
     for (const option of ['back', 'through'] as const) { const s = shelf(); let p = await open(s, option); for (let n = 0; n < 8 && !p.quests.done(ID); n++) { plays(p); const was = p.step(); p.visit.keep(); p = await open(s, option); p.go(1); if (was !== 'yard') expect(p.quests.done(ID) ? null : p.step()).toBe(was); } expect(p.quests.done(ID)).toBe(true); }
