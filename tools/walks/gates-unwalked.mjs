@@ -3,7 +3,7 @@
 const heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
 /** by the W key along the floors to that place; he is given his life back all along, for it is the way that is asked about and not the fights on it */
 const to = async (w, what, [x, y, z]) => {
-  const way = await w.p.evaluate(([bx, by, bz]) => window.one.game.fight.nav.path(window.one.game.hero.pos, { x: bx, y: by, z: bz })?.map((q) => [q.x, q.y, q.z]) ?? null, [x, y, z]); if (!way?.length) return w.check(`there is a way ${what}`, false, w.text(await w.is()));
+  const way = await w.p.evaluate(([bx, by, bz]) => (window.one.game.fight.nav.far ?? window.one.game.fight.nav).path(window.one.game.hero.pos, { x: bx, y: by, z: bz })?.map((q) => [q.x, q.y, q.z]) ?? null, [x, y, z]); if (!way?.length) return w.check(`there is a way ${what}`, false, w.text(await w.is()));
   for (const [i, [cx, cy, cz]] of [...way, [x, y, z]].entries()) {
     await heals(w); await w.e.walk(cx, cz, .8, 14, { flat: true }); const v = await w.is();
     if (Math.hypot(v.x - cx, v.z - cz) > 1.6 || Math.abs(v.y - cy) > 1.6 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length + 1}`, false, `meant ${cx.toFixed(1)}, ${cy.toFixed(1)}, ${cz.toFixed(1)}; is ${w.text(v)}`);
@@ -17,6 +17,7 @@ export default [
   ['market', 420, async (w) => { if (await w.arrives('dragon-gate/stop')) await along(w, OUT); }],
   ['back', 420, async (w) => { await along(w, BACK); }],
   ['home', 600, async (w) => { if (await w.arrives('red-door/stop')) await along(w, HOME); }],
+  ['round', 400, async (w) => { await w.put([188, 250.2, 137.5], -Math.PI / 2, 2500); await along(w, HOME.slice(8)); }],
   ['door', 120, async (w) => {
     await w.put([-172.2, 353.2, -166], Math.PI, 2500); const by = async (what, x, z) => { await w.e.walk(x, z, .5, 10, { flat: true }); const v = await w.is(); w.check(what, Math.hypot(v.x - x, v.z - z) < 1.2 && Math.abs(v.y - 353.1) < .8, w.text(v)); };
     await by('along the ledge to its gate', -176.4, -164.4); await by('through it to the stair\'s landing', -176.4, -161.2); await by('and back on to the ledge', -176.4, -164.6);
