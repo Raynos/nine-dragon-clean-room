@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest';
+import { card } from '../../src/districts/white-wards/card';
+import { people } from '../../src/districts/white-wards/people';
+import { shapes } from '../../src/districts/white-wards/shapes';
+import { floorOf, on, toCity } from '../../src/districts/white-wards/where';
+import { zone } from '../../src/districts/white-wards/zone';
+
+const made = shapes({ phone: false }), { solids } = made.ground, half = (y: number, w: number): number => 2 * Math.atan2(y, w);
+/** is there something solid of ours within `r` of a man of 1.75 m standing there? */
+const hit = (x: number, y: number, z: number, r = 0.3): boolean => solids.some((b) => { const a = b.rot ? half(b.rot.y, b.rot.w) : 0, dx = x - b.x, dz = z - b.z, u = dx * Math.cos(a) - dz * Math.sin(a), v = dx * Math.sin(a) + dz * Math.cos(a); return Math.abs(u) < b.hx + r && Math.abs(v) < b.hz + r && y + 0.25 < b.y + b.hy && y + 1.75 > b.y - b.hy; });
+
+describe('White Wards', () => {
+  it('costs no more than a district may', () => {
+    const all = Object.entries(made.look.shapes).map(([n, s]) => [n, Math.round(s.triangles)] as const), sum = all.reduce((n, [, t]) => n + t, 0) + (made.look.cloth?.triangles ?? 0); console.log(all.map((q) => q.join(' ')).join(', '), 'cloth', made.look.cloth?.triangles, 'lamps', made.lamps.length, 'light', made.solids.length, 'solids', solids.length);
+    expect(sum).toBeLessThan(900_000); expect(made.lamps.length).toBeLessThan(140);
+  });
+  it('leaves everybody room at its spots, and his feet on the floor', () => {
+    for (const [name, { at }] of Object.entries(card.spots)) expect(hit(at.x, at.y - 331, at.z + 140), name).toBe(false);
+  });
+  it('has nobody standing in a wall, nor one of the gang', () => {
+    for (const s of people.stands) if (s.seat === undefined) expect(hit(s.at.x, s.at.y - 331, s.at.z + 140, 0.2), s.id).toBe(false);
+    for (const b of zone.camps[0]!.bands) for (const f of b) expect(hit(f.at.x, f.at.y - 331, f.at.z + 140, 0.35), String(f.own?.id)).toBe(false);
+    for (const r of people.rounds) for (const [i, p] of r.along.entries()) expect(hit(p.x, p.y - 331, p.z + 140, 0.25), `${r.id} ${i}`).toBe(false);
+  });
+  it('has the walk free from the bridge up to the white door, and a rail along the hollow', () => {
+    for (let bay = -1; bay < 13; bay++) for (const x of [-2, -1, 0, 1, 2]) { const p = on(bay, x, 0, 2.6); expect(hit(p[0], p[1], p[2]), `bay ${bay} at ${x}`).toBe(false); }
+    for (let bay = -1; bay <= 13; bay++) for (const x of [-3, -1.5, 0]) { const p = on(bay, x, 0, 4.35); expect(hit(p[0], p[1], p[2], 0.05), `rail ${bay} at ${x}`).toBe(true); }
+  });
+  it('is measured in the city it stands in', () => { expect(floorOf(-1)).toBeCloseTo(0.04); expect(toCity(on(6, 0, 0, 0)).y).toBeCloseTo(337.75, 1); });
+});

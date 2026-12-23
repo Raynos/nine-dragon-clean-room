@@ -1,0 +1,69 @@
+// The clinic tower itself, out of the loaded city (tower.json, made by tools/zone/wards.py): its slabs, stairs, walls and the homes between them, clothed.
+// They are solid already. The fronts at the street are in front.ts.
+import { hash2 } from '../../core/rng';
+import type { Turned } from '../../look/light/boxes';
+import { ROOMS } from '../../look/parts/panes';
+import { balcony, cooler, pipes, wallWith, window, type Hole } from '../../look/parts/parts';
+import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { P } from '../../one/m4/paints';
+import { W } from './paint';
+import { RAD, STEP, floorOf, on, turnOf } from './where';
+import tower from './tower.json';
+
+type Row = readonly [x: number, y: number, z: number, long: number, high: number, wide: number, turn: number];
+/** what a front reaches up to over its own floor: homes begin their windows there */ export const TOP = 10.2;
+/** which bay a point is in, and which turn: 0 to 23 is the topmost one that is whole, less is below it */
+export function bayOf(x: number, y: number, z: number): number { const b = Math.floor((((Math.atan2(z, x) / RAD) % 360) + 360) % 360 / 15); return b + 24 * Math.round((y - floorOf(b)) / 23); }
+
+/** white where the clinics are, and every home in a paint of its own */
+const HOMES: readonly Paint[] = [{ ...P.pink, tint: [2, 1.5, 1.35], grime: 0.3 }, { ...P.teal, tint: [1.7, 2, 1.8], grime: 0.3 }, { ...P.plaster, tint: [2, 1.75, 1.2], grime: 0.3 }, { ...P.plaster, tint: [1.9, 2, 1.9], grime: 0.25 }, { ...P.pink, tint: [2, 1.9, 1.1], grime: 0.3 }, { ...P.plaster, tint: [1.2, 1.7, 2], grime: 0.3 }];
+function homes(s: Shape, light: Turned[]): void {
+  const rooms = [ROOMS.living, ROOMS.bedroom, ROOMS.kitchen, ROOMS.workshop];
+  for (const [i, row] of (tower.homes as unknown as Row[]).entries()) {
+    const [x, y, z, l, h, w, turn] = row, r = Math.hypot(x, z), low = y - h / 2, paint = HOMES[i % HOMES.length]!, k = (n: number): number => hash2(i + 90, n); light.push({ x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, yaw: turn * RAD });
+    // (its long side lies along the ring; +z looks out of the tower, so its front is on the other side)
+    s.at([x, low, z], turn + 180, () => {
+      s.box([-l / 2, 0, -w / 2], [l / 2, h, w / 2 - 0.02], paint, { skip: 'Z', top: W.high }); s.box([-l / 2 - 0.08, h, -w / 2 - 0.08], [l / 2 + 0.08, h + 0.12, w / 2 + 0.12], W.under);
+      if (r > 24 && r < 27) { s.quad([-l / 2, 0, w / 2 - 0.01], [l / 2, 0, w / 2 - 0.01], [l / 2, h, w / 2 - 0.01], [-l / 2, h, w / 2 - 0.01], paint); return; }
+      const rim = r > 27, bay = bayOf(x, low, z), from = rim ? 0.4 : TOP - (low - floorOf(bay)), holes: { hole: Hole; n: number }[] = [], far = !rim && (bay > 13 || bay < 0), rows = Math.floor((h - Math.max(0, from) - 0.3) / 3);
+      for (let q = 0; q < rows; q++) for (const side of rim ? [-2.3, 0, 2.3] : [-1.1, 1.1]) { const n = q * 3 + side, half = 0.55 + k(n + 5) * 0.25, y0 = Math.max(0, from) + q * 3 + 0.85; if (k(n + 9) < 0.92) holes.push({ hole: [side - half, y0, side + half, y0 + 1.4], n }); }
+      s.at([0, 0, w / 2], 0, () => {
+        wallWith(s, [-l / 2, 0, l / 2, h], holes.map((q) => q.hole), rim ? W.wall : paint, 0.2);
+        for (const { hole: [a, b, c, d], n } of holes) {
+          window(s, { at: [a, b], wide: c - a, tall: d - b, lit: k(n + 20) < 0.55 ? 0.5 + k(n + 21) * 0.4 : 0, room: rooms[Math.floor(k(n + 22) * 4)]!, panes: far ? 2 : undefined, tint: [1.9, 1.85, 1.7] });
+          if (!rim && k(n + 30) < 0.4) s.at([(a + c) / 2, b - 0.75, 0.01], 0, () => balcony(s, { wide: c - a + 0.6, out: 0.7, kind: k(n + 31) < 0.5 ? 'cage' : 'rail', plants: far ? 0 : 1 + Math.floor(k(n + 32) * 2), seed: i * 7 + Math.round(n) })); else if (!rim && k(n + 33) < 0.35) s.at([(a + c) / 2, b - 0.8, 0], 0, () => cooler(s));
+        }
+        if (!rim && h > 6) s.at([l / 2 - 0.35, 0, 0], 0, () => pipes(s, { from: Math.max(0, from), to: h, count: 2, radius: 0.045 }));
+      });
+    });
+  }
+}
+export function walls(s: Shape, light: Turned[]): void {
+  for (const q of tower.boxes as unknown as (readonly number[])[]) {
+    const [x, y, z, l, h, w, turn] = q as unknown as Row, arch = (q as unknown as { 7?: readonly [number, number, number] })[7], r = Math.hypot(x, z), slab = Math.abs(w - 10.85) < 0.05, step = Math.abs(w - 4.15) < 0.01, fin = Math.abs(w - 6.54) < 0.02, ring = r > 28 && Math.abs(l - 7.92) < 0.05;
+    const paint: Paint = slab ? W.under : step ? W.step : fin ? W.wall : ring ? W.high : l < 1.2 && r > 27 ? W.iron : W.under;
+    s.at([x, y, z], turn, () => {
+      if (arch) { const [half, tall] = arch, n = 10, foot = tall - half * 0.55, at = (k: number): V3 => { const a = Math.PI * (k / n); return [-Math.cos(a) * half, -h / 2 + foot + Math.sin(a) * half * 0.55, 0]; };
+        s.box([-l / 2, -h / 2, -w / 2], [-half, h / 2, w / 2], paint); s.box([half, -h / 2, -w / 2], [l / 2, h / 2, w / 2], paint);
+        for (let k = 0; k < n; k++) { const [a, b] = at(k), [c, d] = at(k + 1); for (const [side, e] of [[1, w / 2], [-1, -w / 2]] as const) { const p: V3[] = [[a, b, e], [c, d, e], [c, h / 2, e], [a, h / 2, e]]; if (side > 0) s.quad(p[0]!, p[1]!, p[2]!, p[3]!, paint, { u0: a }); else s.quad(p[1]!, p[0]!, p[3]!, p[2]!, paint, { u0: a }); } s.quad([a, b, -w / 2], [c, d, -w / 2], [c, d, w / 2], [a, b, w / 2], W.jade); }
+        return; }
+      s.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], paint, { top: slab ? W.walk : undefined, bevel: slab || step ? 0.02 : h > 1 ? 0.03 : 0 });
+      // the slab's edge at the hollow: a band of jade tiles, and a gutter pipe under it
+      if (slab) { const e = -w / 2; s.box([-l / 2 + 0.02, -h / 2 + 0.06, e - 0.03], [l / 2 - 0.02, h / 2 - 0.02, e], W.jade, { skip: 'Z' }); s.tube([[-l / 2, -h / 2 - 0.1, e + 0.3], [l / 2, -h / 2 - 0.1, e + 0.3]], 0.06, W.iron, 6); }
+    });
+    if (slab || fin || ring) light.push({ x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, yaw: turn * RAD });
+  }
+  for (const [x, y, z, l, h, w, turn] of tower.steps as unknown as Row[]) s.at([x, y, z], turn, () => { s.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], W.step, { bevel: 0.015 }); if (l < 0.5) s.box([-l / 2 - 0.004, h / 2 - 0.05, -w / 2 + 0.02], [-l / 2 + 0.06, h / 2 + 0.004, w / 2 - 0.02], W.jade); });
+}
+/** The rail along the hollow, bay by bay: chrome over a pane of wire, a wooden rail for the hand of whoever walks badly. Solid: `rails` */
+export const RAIL = { x0: -3.55, x1: 0.8, z: 4.33, high: 1.12 } as const;
+export function rail(s: Shape, bay: number, far = false): void {
+  const { x0, x1, z, high } = RAIL; s.at(on(bay, 0, 0, 0), turnOf(bay), () => {
+    for (const x of [x0, x0 + 1.45, x0 + 2.9, x1]) s.box([x - 0.03, -0.02, z - 0.03], [x + 0.03, high, z + 0.03], W.frame, { bevel: 0.01 });
+    s.tube([[x0, high + 0.03, z], [x1, high + 0.03, z]], 0.034, W.chrome, far ? 5 : 8); s.tube([[x0, 0.12, z], [x1, 0.12, z]], 0.02, W.frame, 5); if (far) { s.tube([[x0, 0.6, z], [x1, 0.6, z]], 0.015, W.frame, 4); return; }
+    s.box([x0, 0.82, z - 0.12], [x1, 0.91, z - 0.075], W.wood, { bevel: 0.015 }); for (let k = 1; k < 29; k++) { const x = x0 + (k * (x1 - x0)) / 29; s.tube([[x, 0.12, z], [x, high, z]], 0.008, W.frame, 4); }
+    // up the steps: a rail on each side, for one hand each
+    for (const [zz, a] of [[3.35, -0.55], [0.45, 0.35]] as const) { const b = a + 1.55; s.tube([[a, 0, zz], [a, 0.92, zz], [b, 0.92 + STEP, zz], [b, STEP, zz]], 0.024, W.chrome, 7); }
+  });
+}
+export const clothe = (s: Shape, light: Turned[]): void => { walls(s, light); homes(s, light); };
