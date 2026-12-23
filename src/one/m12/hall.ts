@@ -43,14 +43,20 @@ export const hall: BuildPlace = async () => {
   };
 };
 
-interface Levels { lamps: readonly unknown[]; level(lamp: number, much: number, grids?: boolean): void }
+/** amber turns to white: how much more than the station's own measure the white lamps give here, and how much the bulbs keep beside them */
+export const AMBER = { white: 2.6, keeps: 0.35 } as const;
+interface Levels { lamps: readonly { readonly at: readonly [number, number, number] }[]; level(lamp: number, much: number, grids?: boolean): void }
 /** The station's white light, 0 (only the bulbs) to 1. In a test there is none */
 export class White implements Extra {
   k = 0; to = 0; private last = -1; private readonly light: Levels | undefined; private readonly first: number;
   constructor(game: Game, /** s from nothing to all of it */ private readonly secs = 4) { this.light = (game.light as unknown as { air?: { light: Levels } }).air?.light; this.first = (this.light?.lamps.length ?? 0) - WHITE.length; this.set(); game.extras.add(this); }
   /** at once: he comes in after it, or before it */
   put(k: number): void { this.k = this.to = k; this.set(); }
-  private set(): void { if (this.k === this.last) return; const end = this.k === this.to; this.last = this.k; if (this.light && this.first >= 0) WHITE.forEach((l, i) => this.light!.level(this.first + i, whiteness(this.k, l), end)); }
+  private set(): void { if (this.k === this.last) return; const end = this.k === this.to; this.last = this.k; if (this.light && this.first >= 0) {
+    WHITE.forEach((l, i) => this.light!.level(this.first + i, AMBER.white * whiteness(this.k, l), end));
+    // (the wall of dials is somewhere else)
+    for (let i = 0; i < this.first; i++) { const { at } = this.light.lamps[i]; if (at[0] < HALL.x1 + 1) this.light.level(i, 1 - (1 - AMBER.keeps) * whiteness(this.k, { at } as never), end); }
+  } }
   draw(dt: number): void { this.k = this.to > this.k ? Math.min(this.to, this.k + dt / this.secs) : Math.max(this.to, this.k - dt / this.secs); this.set(); }
   stop(): void { /* the light goes with the place */ }
 }
