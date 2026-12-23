@@ -141,7 +141,7 @@ function drawHouse(s: Shape, h: House, u: Upper): Roof {
   const roof: Roof = { front: h.front.id, at: [h.at[0], h.top, h.at[2]], turn: h.turn, wide: h.wide, deep: h.deep, y: h.top, edge: .45, shed: null }, r = dice(h.seed + 21), W = h.wide, roofed = (x0: number, x1: number, y: number, z: number): void => s.box([x0 - .1, y, 0], [x1 + .1, y + .06, z + .22], TIN, { skip: 'z' });
   s.at(h.at, h.turn, () => {
     // the body: sides, back and roof. What stands higher than its neighbour shows them
-    s.box([0, h.front.corner ? h.ground : h.low, -h.deep], [W, h.top, 0], u.paint, { skip: (h.front.doors.some((q) => q.through) ? 'yzZ' : 'yZ') + (h.front.lid === false ? 'Y' : '') });
+    s.box([0, h.front.corner ? h.ground : h.low, -h.deep], [W, h.top, 0], u.paint, { skip: (h.front.doors.some((q) => q.through) ? 'yzZ' : 'yZ') + (h.front.lid === false ? 'Y' : '') + (h.front.sides === false ? 'xX' : '') });
     for (const b of h.bays) {
       const mid = (b.x0 + b.x1) / 2, wide = b.x1 - b.x0, hole: Hole | null = b.door ? [b.door.at - b.door.wide / 2, b.door.y, b.door.at + b.door.wide / 2, b.door.y + b.door.high] : b.kind === 'shop' || b.kind === 'shut' ? [mid - wide / 2 + .25, b.base, mid + wide / 2 - .25, b.base + 2.6] : b.kind === 'home' ? [mid - .75, b.base + 1.1, mid + .75, b.base + 2.4] : null;
       wallWith(s, [b.x0, b.low, b.x1, h.ground], hole ? [hole] : [], u.lower, .3);

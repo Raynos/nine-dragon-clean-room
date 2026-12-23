@@ -1,7 +1,8 @@
 // The stair from the market's halls up to Dragon Gate Square, 24 m in eight flights, for the city: it lies on the city's own steps and landings
-// (docs/research/v2-for-real/big/tools/city/startstair.py), which bear him and are not drawn. Open to the gorge in the north. In the hall's metres.
+// (docs/research/v2-for-real/big/tools/city/startstair.py), which bear him and are not drawn. Open to the gorge in the north, homes on the other sides. In the hall's metres.
 import { dice } from '../look/stand/street';
-import type { Lamp, Paint, Shape } from '../look/parts/shape';
+import type { Lamp, Paint, Shape, V3 } from '../look/parts/shape';
+import type { Block } from '../look/kit/block';
 
 const FLIGHTS = 8, RISE = 3, STEPS = 18, FOOT = 17.1, HEAD = 21.43, WEST = 14.62, EAST = 23.95, HALF = 3.24, SIDE = 1.575, WIDE = 2.8;
 const STONE: Paint = { scan: 'paving-slabs', tint: [0.6, 0.57, 0.54], wet: 0.7, grime: 0.6 }, RAW: Paint = { scan: 'concrete-stained', tint: [0.95, 0.93, 0.9], wet: 0.5, grime: 0.8 }, TILE: Paint = { scan: 'tile-white', tint: [0.42, 0.66, 0.56], wet: 0.7, grime: 0.6 }, PALE: Paint = { scan: 'tile-worn', tint: [1.1, 1.06, 0.95], wet: 0.6, grime: 0.7 };
@@ -13,16 +14,25 @@ function railing(s: Shape, a: readonly [number, number, number], b: readonly [nu
   const long = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.max(1, Math.round(long / 0.9)), at = (k: number, up: number): [number, number, number] => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + up, a[2] + (b[2] - a[2]) * k];
   for (const up of [1.04, 0.55]) s.tube([at(0, up), at(1, up)], up > 1 ? 0.032 : 0.018, IRON, 7); for (let i = 0; i <= n; i++) s.tube([at(i / n, 0), at(i / n, 1.04)], 0.02, IRON, 5);
 }
-/** two posts and a lintel with two lanterns, at its foot. (The one at its head is the square's, with all that stands on the deck) */
+/** two posts and a lintel with two lanterns, at its foot, so high that the lens goes under them. (The one at its head is the square's, with all that stands on the deck) */
 function gate(s: Shape): void {
-  for (const z of [-1.95, 1.95]) s.box([WEST + 0.05, 0, z - 0.14], [WEST + 0.33, 3.5, z + 0.14], RED, { bevel: 0.03 });
-  s.box([WEST + 0.02, 3.1, -2.5], [WEST + 0.36, 3.4, 2.5], RED, { bevel: 0.03 }); s.box([WEST - 0.06, 3.5, -2.7], [WEST + 0.46, 3.64, 2.7], { scan: 'plain', tint: [0.05, 0.16, 0.12], wet: 0.8 }, { bevel: 0.03 });
-  for (const z of [-1.25, 1.25]) { s.tube([[WEST + 0.2, 3.1, z], [WEST + 0.2, 2.95, z]], 0.008, IRON, 4); s.box([WEST + 0.06, 2.55, z - 0.14], [WEST + 0.34, 2.95, z + 0.14], { scan: 'plain', tint: [1, 0.2, 0.07], glow: 0.8 }, { bevel: 0.09 }); s.lamp({ at: [WEST + 0.6, 2.5, z], colour: ROSE, power: 24, reach: 6, kind: 'lamp' }); }
+  for (const z of [-1.95, 1.95]) s.box([WEST + 0.05, 0, z - 0.14], [WEST + 0.33, 4.24, z + 0.14], RED, { bevel: 0.03 });
+  s.box([WEST + 0.02, 4.1, -2.5], [WEST + 0.36, 4.4, 2.5], RED, { bevel: 0.03 }); s.box([WEST - 0.06, 4.44, -2.7], [WEST + 0.46, 4.58, 2.7], { scan: 'plain', tint: [0.05, 0.16, 0.12], wet: 0.8 }, { bevel: 0.03 });
+  for (const z of [-1.25, 1.25]) { s.tube([[WEST + 0.2, 4.1, z], [WEST + 0.2, 4, z]], 0.008, IRON, 4); s.box([WEST + 0.06, 3.6, z - 0.14], [WEST + 0.34, 4, z + 0.14], { scan: 'plain', tint: [1, 0.2, 0.07], glow: 0.8 }, { bevel: 0.09 }); s.lamp({ at: [WEST + 0.6, 3.4, z], colour: ROSE, power: 24, reach: 6, kind: 'lamp' }); }
 }
 
-export function stairHouse(s: Shape): void {
+/** The well round it: homes in the south and the east, the river side open. The city's own columns, beams and slabs stand in it and are clad here */
+const WELL = { south: 5.12, east: 28, north: -6.2, wall: 14.64, high: 23 } as const, COLUMN = 24.5;
+/** the lens stays in the well: middle x, z, half x, height, half z */
+export const WELL_WALLS = [[21.5, 5.3, 6.9, 24, 0.1], [28.18, -0.5, 0.1, 24, 5.8]] as const;
+
+/** the hole in this floor for the flights to the district below: x, z, x, z */
+const HOLE = [17.1, 0.1, 21.5, 3.1] as const;
+/** `down`: those flights are there. Else the floor goes over them */
+export function stairHouse(b: Block, down = false): void {
+  const s = b.walls; well(b, down);
   const r = dice(77), run = (HEAD - FOOT) / STEPS, w = WIDE / 2, up = RISE / STEPS;
-  s.box([WEST, -0.12, -HALF], [FOOT + 1.6, 0.02, HALF], STONE, { bevel: 0.01 });
+  s.box([WEST, -0.12, -HALF], [down ? HOLE[0] : FOOT + 1.6, 0.02, HALF], STONE, { bevel: 0.01 });
   for (let k = 0; k < FLIGHTS; k++) {
     const east = k % 2 === 0, y0 = k * RISE, y1 = y0 + RISE, z = east ? -SIDE : SIDE, inner = east ? z + w : z - w, outer = east ? z - w : z + w;
     for (let i = 0; i < STEPS; i++) {
@@ -39,11 +49,53 @@ export function stairHouse(s: Shape): void {
   // the hall's wall beside it, storey by storey: tiles to the shoulder, then plaster gone dark, and bills where people wait for breath. Its doorway stays free
   const top = FLIGHTS * RISE; s.at([WEST, 0, 0], 90, () => {
     for (let k = 0; k < FLIGHTS / 2; k++) {
-      const y0 = k * RISE * 2, y1 = y0 + RISE * 2, parts: [number, number][] = k ? [[-HALF, HALF]] : [[-HALF, -1.7], [1.7, HALF]]; if (!k) s.box([-1.7, 4.6, 0], [1.7, y1, 0.03], PALE);
+      const y0 = k * RISE * 2, y1 = y0 + RISE * 2, parts: [number, number][] = k ? [[-WELL.south, -WELL.north]] : [[-WELL.south, -1.7], [1.7, -WELL.north]]; if (!k) s.box([-1.7, 4.6, 0], [1.7, y1, 0.03], PALE);
       for (const [a, c] of parts) { s.box([a, y0, 0], [c, y0 + 1.5, 0.05], TILE, { bevel: 0.004 }); s.box([a, y0 + 1.5, 0], [c, y1, 0.03], PALE); }
       if (k) for (let i = 0; i < 9; i++) s.bill(Math.floor(r() * 12), [(r() - 0.5) * 4.6, y0 + 1.75 + r() * 0.8, 0.036 + i * 0.0015], 0.34 + r() * 0.24);
+    }
+    // to every landing a lamp in a cage, on the pipe that feeds it
+    for (let k = 1; k < FLIGHTS / 2; k++) {
+      const y = k * RISE * 2 + 2.75; s.tube([[2.75, y + 0.1, 0.1], [0.1, y + 0.1, 0.07]], 0.016, IRON, 5); s.box([-0.13, y - 0.13, 0.03], [0.13, y + 0.16, 0.1], { scan: 'plain', tint: [0.03, 0.1, 0.07], wet: 0.8 }, { bevel: 0.02 });
+      s.box([-0.07, y - 0.09, 0.1], [0.07, y + 0.1, 0.2], { scan: 'plain', tint: [1, 0.74, 0.42], glow: 0.9 }, { bevel: 0.04 }); for (const q of [-0.05, 0.04]) s.box([-0.1, y + q, 0.1], [0.1, y + q + 0.012, 0.225], IRON); for (const x of [-0.1, 0, 0.1]) s.tube([[x, y - 0.12, 0.11], [x, y - 0.1, 0.22], [x, y + 0.11, 0.22], [x, y + 0.13, 0.11]], 0.007, IRON, 4);
+      s.lamp({ at: [0, y, 0.5], colour: WARM, power: 26, reach: 6, kind: 'lamp' });
     }
     for (const x of [-2.9, 2.75, 2.95]) s.tube([[x, 0, 0.1], [x, top - 0.5, 0.1]], 0.045, { scan: 'metal-flaking', tint: [0.8, 0.74, 0.7], wet: 0.6, grime: 0.8 }, 7);
   });
   gate(s);
+}
+
+const FRAME: Paint = { scan: 'plain', tint: [0.09, 0.16, 0.13], wet: 0.6 }, LEDGE: Paint = { scan: 'concrete-stained', tint: [0.6, 0.57, 0.53], wet: 0.6, grime: 0.9 };
+/** a wall of homes, `long` wide, from its middle and foot (`near`: he walks past it; else it is seen over the light well, and has balconies): two rows of windows to each 6 m, tiles to the shoulder, washing, pipes and coolers. Every third window is dark */
+export function homes(b: Block, at: V3, turn: number, long: number, seed: number, high: number = WELL.high, near = true): void {
+  const s = b.walls, r = dice(seed), n = Math.floor(long / 2.7), step = long / n, rows = Math.floor((high - 1.4) / 3);
+  s.at(at, turn, () => {
+    s.box([-long / 2, 0, -0.12], [long / 2, high, 0], PALE);
+    for (let k = 0; k * 6 < high; k++) { const y = k * 6; s.box([-long / 2, y, 0], [long / 2, y + 1.35, 0.03], TILE, { bevel: 0.004 }); s.box([-long / 2, y + 2.9, 0], [long / 2, y + 3.12, 0.14], LEDGE, { bevel: 0.02 }); if (k) s.box([-long / 2, y - 0.14, 0], [long / 2, y + 0.06, 0.2], LEDGE, { bevel: 0.02 }); }
+    for (let row = 0; row < rows; row++) for (let i = 0; i < n; i++) {
+      const u = -long / 2 + step * (i + 0.5) + (r() - 0.5) * 0.4, y = row * 3 + 1.5 + (row % 2 ? 0.15 : 0), wide = 0.95 + r() * 0.45, tall = 1.15, lit = r() < 0.66, a = u - wide / 2, c = u + wide / 2, bill = r();
+      if (near && row === 0 && bill < 0.5) { for (let q = 0; q < 4; q++) s.bill(Math.floor(r() * 12), [u + (r() - 0.5) * 1.1, 1.75 + r() * 0.6, 0.006 + q * 0.002], 0.36 + r() * 0.24); continue; }
+      s.pane({ at: [a, y, 0.02], wide, tall, room: Math.floor(r() * 8), lit: lit ? 1 : 0, colour: r() < 0.25 ? [0.7, 1.2, 1.1] : [1.5, 0.98, 0.55] });
+      for (const [q, t] of [[[a - 0.06, y - 0.06], [c + 0.06, y]], [[a - 0.06, y + tall], [c + 0.06, y + tall + 0.06]], [[a - 0.06, y], [a, y + tall]], [[c, y], [c + 0.06, y + tall]], [[u - 0.02, y], [u + 0.02, y + tall]]] as const) s.box([q[0], q[1], 0], [t[0], t[1], 0.07], FRAME);
+      s.box([a - 0.12, y - 0.12, 0], [c + 0.12, y - 0.06, 0.18], FRAME);
+    }
+  });
+  const rad = (turn * Math.PI) / 180, on = (u: number, y: number): V3 => [at[0] + Math.cos(rad) * u, at[1] + y, at[2] - Math.sin(rad) * u];
+  for (let row = near ? 1 : 0; row < rows; row++) for (let i = 0; i < n; i++) { const u = -long / 2 + step * (i + 0.5), what = r(), q = Math.floor(r() * 900) + 1; if (what < 0.3) b.draw('washing', on(u, row * 3 + 1.2), turn, { seed: q, wide: 2 }); else if (what < 0.5) b.draw('cooler', on(u, row * 3 + 0.45), turn, { seed: q }); else if (!near && what < 0.62) b.draw('balcony', on(u, row * 3 + 0.3), turn, { seed: q, wide: 2.2 }); else if (what < 0.7) b.draw('climber', on(u, row * 3 + 1.3), turn, { seed: q, wide: 1.4, high: 1.6 }); }
+  for (let i = 0; i <= n; i++) if (i % 2 === 0) b.draw('pipes', on(Math.max(-long / 2 + 0.3, Math.min(long / 2 - 0.3, -long / 2 + step * i)), 0), turn, { seed: seed + i, high: high - 0.4 });
+}
+function well(b: Block, down: boolean): void {
+  const s = b.walls, { south, east, north, wall, high } = WELL;
+  homes(b, [(wall + east) / 2, 0, south], 180, east - wall, 311); homes(b, [east, 0, (south + north) / 2], -90, south - north, 523);
+  // the floor, also over the flights that go on down behind the shutter; and the square's deck from below, round the hole he comes up through
+  const hole = HOLE, floor = (x0: number, z0: number, x1: number, z1: number): void => s.box([x0, -0.1, z0], [x1, 0.012, z1], STONE);
+  if (!down) floor(wall, north, east, south); else { floor(wall, north, hole[0], south); floor(hole[2], north, east, south); floor(hole[0], north, hole[2], hole[1]); floor(hole[0], hole[3], hole[2], south); for (const z of [hole[1], hole[3]]) railing(s, [hole[0], 0, z], [hole[2], 0, z]); railing(s, [hole[2], 0, hole[1]], [hole[2], 0, hole[3]]); }
+  for (const [lo, hi] of [[[wall, north], [east, -3.3]], [[wall, 3.3], [east, south]], [[23, -3.3], [east, 3.3]]] as const) s.box([lo[0], high - 0.1, lo[1]], [hi[0], high, hi[1]], RAW);
+  s.box([14.5, high, -3.3], [17.1, high + 0.97, 3.3], RAW); for (const z of [-3.3, 3.27]) s.box([17.1, high - 0.1, z], [23, high + 0.97, z + 0.03], RAW); s.box([22.97, high - 0.1, -3.3], [23, high + 0.97, 3.3], RAW);
+  // (the end of the hall's own wall, 1.2 m thick)
+  s.box([13.9, 0, north - 0.04], [14.66, high, north + 0.02], PALE);
+  // the two columns, and the beams that the eastern landings lie on
+  for (const [z0, z1] of [[-5.66, -4.34], [4.22, south]] as const) { s.box([COLUMN - 0.78, 0, z0], [COLUMN + 0.78, high, z1], RAW, { bevel: 0.03 }); s.box([COLUMN - 0.82, 0, z0 - 0.04], [COLUMN + 0.82, 1.5, Math.min(south, z1 + 0.04)], TILE, { bevel: 0.01 }); }
+  for (let k = 0; k < 4; k++) s.box([EAST - 0.03, 2 + k * 6, -4.4], [COLUMN + 0.6, 3.015 + k * 6, 4.3], RAW, { bevel: 0.02 });
+  // cloth on lines over the open side, and two strings of lanterns up the well
+  for (let k = 0; k < 3; k++) { b.draw('line', [COLUMN + 0.7, 4.9 + k * 6, -5.2], 0, { seed: 61 + k, to: [2.7, 0.1, 9.4] }); b.draw('lanterns', [WEST + 0.6, 5.3 + k * 6, -4.6], 0, { seed: 71 + k, to: [9, -0.3, 0], open: true }); }
 }

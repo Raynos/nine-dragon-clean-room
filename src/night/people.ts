@@ -62,7 +62,7 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
   /** they serve: noodles out of the pot, tea by the bowl */ const serves = new Map(([[9.35, 6.5, 'pot', ['pan', 'ladle']], [5.55, 8.9, 'bowl', ['bowl']]] as const).map(([x, z, pose, holds]) => [STAND.findIndex((q) => q.x === x && q.z === z), { pose, holds }]));
   for (const [i, { holds }] of serves) stand[i].holds = holds;
   const all = [...stand, ...walk, ...eat], lamp = { x: POST.x - 0.75, z: POST.z + 0.35 }, eats = EATS.map((e) => ({ x: e.at[0], z: e.at[1] })); for (const p of [...stand, ...walk]) p.pos.y = at.y; await view.make();
-  const fong = new Standing(game.scene, FONG, { x: at.x + lamp.x, z: at.z + lamp.z, y: at.y, facing: W }, { parts: await partsOf(FONG, 'npc', true) }); await headed(fong.body, 'mrs-fong'); game.light.edge?.on(fong.body.group); fong.looks = () => { const { pos } = game.hero; return Math.hypot(pos.x - at.x - lamp.x, pos.y - at.y, pos.z - at.z - lamp.z) < 6 ? pos : null; };
+  const fong = new Standing(game.scene, FONG, { x: at.x + lamp.x, z: at.z + lamp.z, y: at.y, facing: W }, { parts: await partsOf(FONG, 'npc', true) }); await headed(fong.body, 'mrs-fong', false, false); game.light.edge?.on(fong.body.group); fong.looks = () => { const { pos } = game.hero; return Math.hypot(pos.x - at.x - lamp.x, pos.y - at.y, pos.z - at.z - lamp.z) < 6 ? pos : null; };
   let clock = 0;
   const step = (dt: number): void => {
     clock += dt; const { pos } = game.hero, him = { x: pos.x - at.x, y: pos.y - at.y, z: pos.z - at.z }, eyes = { x: pos.x, y: pos.y + 1.5, z: pos.z }; calm.tick(dt, him); calm.t = -1;

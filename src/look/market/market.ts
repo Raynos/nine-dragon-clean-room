@@ -130,7 +130,7 @@ export const market = (): MarketPlace => atOnce(building());
 /** The same, some of it in every picture: while Ho talks, the market is made. `stair`: false where the city has a stair of its own behind the east wall */
 export const marketBetween = (stair = true): Promise<MarketPlace> => between(building(stair));
 function* building(stair = true): Generator<undefined, MarketPlace> {
-  const goods = new Kept(), awnings = new Kept(), states = new States([goods, awnings]), sharing = (walls?: Shape): Block => Object.assign(new Block(), { goods, awnings }, walls ? { walls } : {}), b = sharing(), s = b.walls, wet = new Shape(), far = new Shape(), { pieces, solids } = dress(PLAN, { piece: 40 });
+  const goods = new Kept(), awnings = new Kept(), states = new States([goods, awnings]), sharing = (walls?: Shape): Block => Object.assign(new Block(), { goods, awnings }, walls ? { walls } : {}), b = sharing(), s = b.walls, wet = new Shape(), far = new Shape(), { pieces, solids } = dress(stair ? PLAN : { ...PLAN, fronts: PLAN.fronts.map((f) => (f.id === 'east' ? { ...f, sides: false as const } : f)) }, { piece: 40 });
   // the walls and shops. (What the kit would put on the ground before them stands where the market has its own things)
   for (const p of pieces) { p.hung = p.hung.filter((q) => q.part !== 'stall'); build(p, b, wet); yield; }
   hall(s, wet, b); if (stair) stairs(s); outside(far); yield;
