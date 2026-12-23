@@ -5,7 +5,7 @@ import { Mmo } from '../../src/mmo/state';
 import { GROUND } from '../../src/one/m3/ground';
 import { groundAt } from '../../src/one/m3/stair';
 import { Haul } from '../../src/zone/haul';
-import { Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
+import { CHASED, Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
 import camps from '../../src/zone/open/camps';
 import missions from '../../src/zone/open/missions';
 import { inStreet, ROOM, Trouble, TROUBLE } from '../../src/zone/open/trouble';
@@ -82,6 +82,11 @@ describe('the open zone', () => {
   it('says at a mission\'s door why it is shut while somebody is after him', async () => {
     const { open, r, went } = await zone([missions]); open.tick(1 / 60); let fights = true; Object.defineProperty(r.fight, 'fighting', { get: () => fights }); Object.assign(r.hero.pos, GROUND.missions); const u = open.playing.use!()!; expect(u.word).toBe('Not while they\'re after you'); expect(u.mute, 'no key before a word that does nothing').toBe(true); u.press(); expect(went).toEqual([]);
     Object.assign(r.hero.pos, { z: 20 }); expect(open.playing.use!()).toBe(null); Object.assign(r.hero.pos, GROUND.missions); fights = false; expect(open.playing.use!()!.word).toContain('Begin');
+  });
+  it('says the same at everything he could use, and nothing at what is there in a fight or wants to be silent', async () => {
+    let press = 0; const at = { x: 0, y: 0, z: 0, ...GROUND.missions }, all = (more: object) => zone([{ id: 'one', begin: (o) => { o.offers([{ id: 'x', at, word: 'Open', press: () => { press++; }, ...more }]); } }]), use = async (more: object) => { const { open, r } = await all(more); Object.defineProperty(r.fight, 'fighting', { value: true }); Object.assign(r.hero.pos, at); return open.playing.use!(); };
+    for (const more of [{}, { hold: 1.2 }, { shut: 'Something else' }]) { const u = (await use(more))!; expect([u.word, u.mute]).toEqual([CHASED, true]); u.press(); } expect(press).toBe(0);
+    expect(await use({ shut: false })).toBe(null); expect(await use({ by: 'grapple' })).toBe(null); expect((await use({ always: true }))!.word).toBe('Open');
   });
   it('begins a mission at the door it names, and where the place says so if that door is elsewhere or unknown', async () => {
     for (const [b, own] of [[{ place: 'stair-street', at: 'red-door', word: 'Go in' }, true], [{ place: 'stair-street', at: 'nowhere', word: 'Go in' }, false], [{ place: 'far-away', at: 'red-door', word: 'Go in' }, false]] as const) {

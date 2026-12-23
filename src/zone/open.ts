@@ -19,8 +19,9 @@ import type { Ground } from './grounds';
 import type { Haul } from './haul';
 import type { Visit } from './visit';
 
+/** why nothing offers itself while somebody is after him */ export const CHASED = 'Not while they\'re after you';
 /** something he can press the use button for, when he is near it and nobody fights him */
-export interface Offer { id: string; at: Vec; /** not the use button's: it only says that the hook is meant here, and `press` is never called */ by?: 'grapple'; /** m; 2 without it */ reach?: number; word: string; press(): void; /** s the button is to be held; without it one press does */ hold?: number; /** in a fight too */ always?: boolean; /** what stands there instead while somebody is after him; without it nothing does */ shut?: string; /** it belongs to something he is in the middle of: it goes before every other, nearer or not */ first?: boolean; /** silent while he is in the middle of something so near to him (m; `middle`) */ waits?: number }
+export interface Offer { id: string; at: Vec; /** not the use button's: it only says that the hook is meant here, and `press` is never called */ by?: 'grapple'; /** m; 2 without it */ reach?: number; word: string; press(): void; /** s the button is to be held; without it one press does */ hold?: number; /** in a fight too */ always?: boolean; /** while somebody is after him its place says why he can do nothing there (CHASED, the same everywhere: this text is not asked any more). False: it says nothing */ shut?: string | false; /** it belongs to something he is in the middle of: it goes before every other, nearer or not */ first?: boolean; /** silent while he is in the middle of something so near to him (m; `middle`) */ waits?: number }
 /** what the page gives; `Zone` adds what is a part's own */
 export interface Base {
   /** the place he is in: a part that moves to another one asks for this and for nothing else */ readonly place: string;
@@ -110,9 +111,10 @@ export class Open {
     for (const one of now?.of ? [now.of] : this.all) for (const o of one.offers) { const f = this.far(o.at), before = !best?.first === !o.first ? f < d : !!o.first; if (f <= (o.reach ?? 2) && before && (!fights || o.always) && middle > (o.waits ?? -1)) { d = f; best = o; } }
     return best;
   }
-  /** the door he stands at says why it is shut */
+  /** what he stands at says why it does nothing now: a find, a board, a shop, a view, a door */
   private shut(): { at: Vec; word: string; press(): void; mute: true } | null {
-    if (this.now || !this.base.fight.fighting) return null; const o = this.all.flatMap((x) => x.offers).find((x) => x.shut && this.far(x.at) <= (x.reach ?? 2)); return o ? { at: o.at, word: o.shut!, press() {}, mute: true } : null;
+    if (this.now || !this.base.fight.fighting) return null; const middle = Math.min(Infinity, ...this.all.flatMap((x) => (x.middle ? [this.far(x.middle)] : [])));
+    const o = this.all.flatMap((x) => x.offers).filter((x) => x.shut !== false && !x.by && !x.always && middle > (x.waits ?? -1) && this.far(x.at) <= (x.reach ?? 2)).sort((a, b) => this.far(a.at) - this.far(b.at))[0]; return o ? { at: o.at, word: CHASED, press() {}, mute: true } : null;
   }
   private press(o: Offer): void { try { o.press(); } catch (e) { const one = this.all.find((x) => x.offers.includes(o)); if (one) this.puts(one, e); } }
   private readonly walk: Playing = ((open: Open): Playing => ({
