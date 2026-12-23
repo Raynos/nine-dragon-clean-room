@@ -1,6 +1,6 @@
 // The way up from Coffin Row by keys: from its upper road over the stepped bridge, up the public stair to the ledge at 180, to the rail over the medicine yard, down the back stair
 // into its court, and all of it back; with leaps at the bridge, the ledge and the yard's landing.
-export const save = 'after-mission-6', as = { level: 8, coins: 100 }, opens = ['coffin-row', 'temple-stair', 'arch-foot'];
+export const save = 'after-mission-6', as = { level: 8, coins: 100 }, opens = ['arch-foot'];
 /** the bridge, s metres along it (src/districts/temple-stair/plan.ts, `on`) */ const on = (s) => [-102.3 + 0.4013 * s, -49.6 + 0.9159 * s];
 const ROW = [-101.4, 158.2, -53.4], FOOT = [on(12.4)[0], 162.55, on(12.4)[1]], TOP = [-101, 180.05, -32.5], YARD = [-117, 180.05, -42.4];
 const his = (w) => w.p.evaluate(() => { const { pos: { x, y, z } } = window.one.game.hero, r = (n) => +n.toFixed(2); return { x: r(x), y: r(y), z: r(z) }; });
@@ -21,7 +21,7 @@ export default [
   }],
   ['again', 100, async (w) => { await w.put(TOP, w.WEST, 1500); await w.again('on the ledge at 180'); }],
   ['leaps', 120, async (w) => {
-    const [x, z] = on(4.6); for (const [what, p, dir, low] of [['the bridge to the east', [x, 160.5, z], w.EAST, 157.5], ['the bridge to the west', [x, 160.5, z], w.WEST, 157.5], ['the ledge to the north', [-121, 180.05, -40], w.NORTH, 179.5], ['the ledge over the well', [-111, 180.05, -40.2], w.SOUTH, 179.5],
+    const [x, z] = on(4.6); for (const [what, p, dir, low] of [['the bridge to the east', [x, 160.5, z], w.EAST, 157.5], ['the bridge to the west', [x, 160.5, z], w.WEST, 157.5], ['the ledge to the north', [-121, 180.05, -40], w.NORTH, 179.5], /* (into the stair's own well: he comes down on one of its flights, and walks up again) */ ['the ledge over the well', [-111, 180.05, -40.2], w.SOUTH, 162],
       ['the ledge\'s end', [-101, 180.05, -38.6], w.NORTH, 179.5], ['the street at the foot, to the north', [-98.6, 162.55, -38.6], w.NORTH, 157.5], ['the court to the west', [-136.4, 176.05, -46], w.WEST, 175]]) await w.leaps(what, p, dir, low);
   }],
 ];

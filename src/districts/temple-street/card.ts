@@ -36,7 +36,7 @@ export const card: Card = {
   open: true, stops: { stop: 'Temple Street' }, walk,
   // both ends: the wall stair to the north, in the arcade and out on the shelf, and the great roof to the south. Neither is dressed yet
   ways: [
-    { ...mark(-3.85, -29.4, 180), wide: 2.9, high: 4.4, over: 3.7, to: 'temple-stair' }, { ...mark(2.25, -29.4, 180), wide: 5, high: 4.4, over: 6, to: 'temple-stair' },
+    { ...mark(-3.85, -29.4, 180), wide: 2.9, high: 4.4, over: 3.7, to: 'temple-stair-low' }, { ...mark(2.25, -29.4, 180), wide: 5, high: 4.4, over: 6, to: 'temple-stair-low' },
     { ...mark(-5.05, 51.6, 12), wide: 6.4, high: 4.4, over: 6, to: 'temple-yard' },
   ],
   spots: {
