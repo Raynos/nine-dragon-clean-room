@@ -6,13 +6,13 @@ import { unbuilt } from '../m8/staged';
 import { street } from '../m8/street';
 import { talk } from '../plain';
 import { M13, type M13Beat } from './beats';
-import { beam, bridge, film, relay, wu } from './bridge';
+import { beam, bridge, film, isItOn, relay, wu } from './bridge';
 
 /** the story's level for it (story/quests/m13.json) */
 export const LEVEL = 13;
 const missing = Object.fromEntries(M13.map((b) => [b.id, unbuilt('Nobody Believes a Screen.')])) as Record<M13Beat, Beat>, build = { build: street };
 export const mission: Mission = {
-  id: 'm13', beats: M13, starts: { ...missing, relay, beam, ten: talk('m13/ten'), tea: talk('m13/tea'), 'one-night': talk('m13/one-night'), 'one-way': talk('m13/one-way'), slowly: talk('m13/slowly') },
+  id: 'm13', beats: M13, starts: { ...missing, relay, beam, 'is-it-on': isItOn, ten: talk('m13/ten'), tea: talk('m13/tea'), 'one-night': talk('m13/one-night'), 'one-way': talk('m13/one-way'), slowly: talk('m13/slowly') },
   armed: ['beam'], places: { falls: build, bridge: { build: bridge }, studio: build, valley: build, valves: build }, plain: M13.map((b) => b.id),
   async opened(game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'bridge') { film(game); wu(game); } },
 };
