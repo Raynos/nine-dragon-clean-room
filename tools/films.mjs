@@ -9,14 +9,25 @@ import { basename, join, resolve } from 'node:path';
 
 const out = process.argv[2];
 if (!out) throw new Error('usage: node tools/films.mjs <folder>');
+/** The server now and then answers 504 for a minute, and one such answer must not cost a whole publishing run: five tries, up to 45 s each. */
+async function fetched(film) {
+  for (let n = 1; ; n++) {
+    try {
+      const answer = await fetch(film, { signal: AbortSignal.timeout(45_000) });
+      if (!answer.ok) throw new Error(`${film} answered ${answer.status}`);
+      return Buffer.from(await answer.arrayBuffer());
+    } catch (e) {
+      if (n === 5) throw e;
+      console.log(`try ${n}: ${e.message}`); await new Promise((then) => setTimeout(then, n * 3000));
+    }
+  }
+}
 const folder = resolve(import.meta.dirname, '../project/looks');
 const looks = readdirSync(folder).filter((name) => name.endsWith('.json')).map((name) => JSON.parse(readFileSync(join(folder, name), 'utf8')));
 const city = JSON.parse(readFileSync(resolve(import.meta.dirname, '../pages/city/now.json'), 'utf8')).file;
 mkdirSync(out, { recursive: true });
 for (const film of new Set([...looks.flatMap((look) => look.film ?? []), city])) {
-  const answer = await fetch(film);
-  if (!answer.ok) throw new Error(`${film} answered ${answer.status}`);
-  const bytes = Buffer.from(await answer.arrayBuffer());
+  const bytes = await fetched(film);
   writeFileSync(join(out, basename(film)), bytes);
   console.log(`${basename(film)}: ${(bytes.length / 1e6).toFixed(1)} MB`);
 }
