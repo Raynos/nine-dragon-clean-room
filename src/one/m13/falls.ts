@@ -11,6 +11,8 @@ import { cliff, Rock } from '../../look/green/cliff';
 import { Green } from '../../look/green/green';
 import { dice } from '../../look/stand/street';
 import { flat, shot } from '../m2/talks';
+import { airAt, dressed, ROUND } from '../m6/city';
+import { painted } from '../m6/furnish';
 import { Set4 } from '../m4/build';
 import { P, type Paint } from '../m4/paints';
 
@@ -22,7 +24,7 @@ export const LEDGES: readonly { x: number; y: number; rest?: true }[] = [{ x: 11
 /** how far out from the rock the iron stands that the hook takes; and the door in the bars */
 export const IRON = 2.5, /** and how high over the ledge: over the lens, or it hangs between it and him */ HANGS = 2.9, BOLT = V(13.4, WATER.top, -6);
 /** the yard at the head of the shaft: its middle and half its side; the shaft's mouth */
-export const YARD = { x: 70, y: 90, z: 0, half: 8.5, mouth: { z: 6.4, half: 1.1 } } as const;
+export const YARD = { x: 70, y: 90, z: 0, half: 8.5, mouth: { x: 5.4, z: 5.6, half: 1.1 } } as const;
 const ROCK: Paint = { scan: 'concrete-cast', tint: [0.3, 0.33, 0.3], wet: 1, grime: 0.9 }, LEDGE: Paint = { ...ROCK, tint: [0.42, 0.44, 0.38] }, RUST: Paint = { scan: 'metal-flaking', tint: [0.5, 0.36, 0.26], wet: 0.8, grime: 0.8 }, PAVE: Paint = { scan: 'paving-slabs', tint: [0.6, 0.6, 0.58], wet: 0.5, grime: 0.6 };
 
 /** a great fall of water, lit gold from behind */
@@ -56,13 +58,13 @@ export const falls: BuildPlace = () => {
   s.lamp([BOLT.x + 2.4, top + 2.6, BOLT.z + 0.4], [1, 0.7, 0.36], 16, 9);
   // the yard at the shaft's head: slabs, a low wall, sheds, and Yun's rope over the mouth
   const { x: yx, y: yy, z: yz, half: q, mouth } = YARD; s.floor(yx - q, yx + q, yy, yz - q, yz + q, PAVE, 3); for (const [a, b, c, d] of [[-q, q, -q - 0.3, -q], [-q, q, q, q + 0.3], [-q - 0.3, -q, -q, q], [q, q + 0.3, -q, q]] as const) { shape.box([yx + a, yy, yz + c], [yx + b, yy + 0.9, yz + d], P.brick, { bevel: 0.03 }); s.box(yx + a, yx + b, yy, yy + 6, yz + c, yz + d, P.brick, { unseen: true, clear: true }); }
-  shape.box([yx - mouth.half, yy, yz + mouth.z - mouth.half], [yx + mouth.half, yy + 0.02, yz + mouth.z + mouth.half], { scan: 'plain', tint: [0.01, 0.01, 0.01] }); for (const k of [-1, 1]) { shape.box([yx + k * mouth.half - 0.1, yy, yz + mouth.z - mouth.half], [yx + k * mouth.half + 0.1, yy + 0.3, yz + mouth.z + mouth.half], RUST); shape.tube([[yx + k * 1.5, yy, yz + mouth.z], [yx, yy + 3.2, yz + mouth.z]], 0.07, RUST, 8); } shape.tube([[yx, yy + 3.15, yz + mouth.z], [yx, yy - 1, yz + mouth.z]], 0.025, { scan: 'plain', tint: [0.6, 0.5, 0.34] }, 6);
+  const mx = yx + mouth.x; shape.box([mx - mouth.half, yy, yz + mouth.z - mouth.half], [mx + mouth.half, yy + 0.02, yz + mouth.z + mouth.half], { scan: 'plain', tint: [0.01, 0.01, 0.01] }); for (const k of [-1, 1]) { shape.box([mx + k * mouth.half - 0.1, yy, yz + mouth.z - mouth.half], [mx + k * mouth.half + 0.1, yy + 0.3, yz + mouth.z + mouth.half], RUST); shape.tube([[mx + k * 1.5, yy, yz + mouth.z], [mx, yy + 3.2, yz + mouth.z]], 0.07, RUST, 8); } shape.tube([[mx, yy + 3.15, yz + mouth.z], [mx, yy - 1, yz + mouth.z]], 0.025, { scan: 'plain', tint: [0.6, 0.5, 0.34] }, 6);
   s.box(yx - q, yx - q + 2.6, yy, yy + 2.6, yz + 3.8, yz + 7.6, { scan: 'metal-sheet', tint: [0.4, 0.5, 0.5], grime: 0.8 });
-  // the valley: houses on both sides, going down into the haze
-  for (let i = 0; i < 26; i++) { const x = yx - 70 + r() * 140, z = -45 - r() * 90, w = 5 + r() * 8, h = 40 + r() * 70; shape.box([x - w, -20, z - w], [x + w, h, z + w], { scan: 'concrete-cast', tint: [0.4 + 0.3 * r(), 0.4 + 0.25 * r(), 0.38 + 0.2 * r()], grime: 0.6 }); }
+  // the valley round the yard: mission 6's rings of houses, without those that would stand in the rock or before it
+  const town = ROUND.map((h) => [h[0] + yx, h[1] + yy, h[2] + yz, ...h.slice(3)] as unknown as (typeof ROUND)[number]).filter((h) => h[0] > 52 || h[2] < -34), eyes = [[0, 1.7, 4.4], [-7, 1.7, -6], [7, 1.7, -6], [7, 1.7, 6]].map(([x, y, z]) => [yx + x!, yy + y!, yz + z!] as const);
   const water = curtain(WATER.half * 2, top + 1.6, WATER.z + 1), more = curtain(6, top + 1.6, 3); water.mesh.position.set(0, (top + 0.4) / 2, WATER.z); more.mesh.position.set(-11, (top + 0.4) / 2, 2);
   return {
-    look: { shapes: { all: shape }, wet: s.wet, rock, green }, ground: { solids: s.solids, anchors }, solids: s.light, lamps: shape.lamps, things: [water.mesh, more.mesh], draw(dt) { water.tick(dt); more.tick(dt); }, lights: { clock: 17.2, open: 0.85, faces: 1.1 }, gone: -4,
+    look: { shapes: { all: shape }, wet: s.wet, rock, green }, ground: { solids: s.solids, anchors }, solids: s.light, lamps: shape.lamps, things: [water.mesh, more.mesh, ...(painted() ? [dressed(eyes as never, airAt(17.2), 0, town as never)] : [])], draw(dt) { water.tick(dt); more.tick(dt); }, lights: { clock: 17.2, open: 0.85, faces: 1.1 }, gone: -4,
     marks: { start: mark(0, 0, 1.7, 0), foot: mark(8, 0, 6.5, Math.PI), lip: mark(last.x, top, -2, Math.PI), yard: mark(yx, yy, yz + 4.4, Math.PI) }, box: { min: V(X0, -0.5, -q), max: V(yx + q, yy + 2, 15) },
   };
 };
@@ -97,7 +99,7 @@ export const climb: Beat = ({ game, fresh }) => {
 };
 
 /** Who waits at the top: nine, and most of them never get a shield up. `calm`: they stand with their backs to him so long (s); `level`: tired men, and by the try; `most`: so many of them come at him at once */
-export const NINE = { who: ['baton', 'baton', 'baton', 'baton', 'baton', 'baton', 'baton', 'baton', 'shield'], level: [9, 8, 7], calm: 1.8, most: 4, sun: 4 } as const;
+export const NINE = { who: ['baton', 'baton', 'baton', 'baton', 'baton', 'baton', 'baton', 'baton', 'shield'], level: [9, 8, 7], calm: 2.8, most: 4, sun: 4 } as const;
 export class Nine {
   state: 'on' | 'won' | 'lost' = 'on'; t = 0; readonly men: Foe[];
   constructor(private readonly game: Pick<Game, 'fight'>, tries = 0) {

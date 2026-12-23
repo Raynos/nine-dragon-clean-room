@@ -40,4 +40,7 @@ describe('the way out of the First Station', () => {
     }
     console.log(`NINE ${won} of 4, most awake ${most}: ${log.join('; ')}`); expect(most).toBeLessThanOrEqual(NINE.most); expect(won).toBeGreaterThan(0);
   }, 110_000);
+  it('whoever stands still is not struck in the first three and a half seconds', async () => {
+    for (let n = 0; n < 3; n++) { const p = await begin('shaft') as Playing & { nine: Nine }; let t = 0, struck = -1; const off = g.fight.on((e) => { if (e.type === 'hurt' && struck < 0) struck = t; }); for (; t < 12 && struck < 0; t += M.tick) { g.fight.tick(NOBODY as never, g.cam as never); p.tick(M.tick); } p.stop(); if (typeof off === 'function') (off as () => void)(); g.fight.fighter.revive(); console.log(`STRUCK after ${struck.toFixed(1)} s`); expect(struck < 0 || struck > 3.5).toBe(true); }
+  });
 });
