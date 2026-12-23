@@ -21,7 +21,8 @@ export function forgetsLoose(renderer: unknown, scene: THREE.Scene, keeps: Itera
 export class Loose {
   private since = new Map<THREE.Object3D, number>();
   tick(renderer: unknown, scene: THREE.Scene, now: number, /** wait outside the scene for their turn */ waits: Iterable<THREE.Object3D> = []): void {
-    const all = keptBy(renderer), stay = new Set(waits), had = this.since, next = new Map<THREE.Object3D, number>(), gone: Kept[] = [];
+    /* (the sky: three draws it by itself, so it hangs nowhere, and thrown out it was black for two pictures while its shader was made again) */ const sky = (renderer as { _background?: { get(scene: THREE.Scene): { backgroundMesh?: THREE.Object3D } } })._background?.get(scene).backgroundMesh;
+    const all = keptBy(renderer), stay = new Set(sky ? [...waits, sky] : waits), had = this.since, next = new Map<THREE.Object3D, number>(), gone: Kept[] = [];
     for (const k of all) { if (k.scene !== scene) continue; let top = k.object; while (top.parent && !stay.has(top)) top = top.parent; if (top === (scene as THREE.Object3D) || stay.has(top)) continue; const t = had.get(top) ?? now; next.set(top, t); if (now - t >= LOOSE) gone.push(k); }
     for (const k of gone) k.dispose(); this.since = next;
   }

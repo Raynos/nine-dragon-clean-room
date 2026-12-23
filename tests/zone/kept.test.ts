@@ -43,6 +43,11 @@ test('whoever is taken out of the city and hangs nowhere is let go after half a 
   at(0); at(LOOSE - 5); expect(left()).toHaveLength(4); scene.add(back); at(LOOSE - 1); scene.remove(back); at(LOOSE); expect(left()).toEqual([wall, arm, back]); at(2 * LOOSE); expect(left()).toEqual([wall, arm]);
 });
 
+test("the sky hangs nowhere, since three draws it by itself, and it's never let go: it was black for two pictures", async () => {
+  const { LOOSE, Loose } = await import('../../src/zone/city/forgets'), scene = new THREE.Scene(), sky = new THREE.Object3D(), loose = new Loose(); let gone = 0; const renderer = { _objects: { _renderObjects: new Set([{ object: sky, scene, dispose: () => { gone++; } }]) }, _background: { get: (of: THREE.Scene) => (of === scene ? { backgroundMesh: sky } : {}) } };
+  for (let s = 0; s <= LOOSE * 3; s += 5) loose.tick(renderer, scene, s); expect(gone).toBe(0); renderer._background.get = () => ({}); for (let s = 0; s <= LOOSE * 3; s += 5) loose.tick(renderer, scene, LOOSE * 4 + s); expect(gone).toBeGreaterThan(0);
+});
+
 test('who has left for good says so himself: his shape is given back and three takes him off its list; a shape whose corners were given up stays', async () => {
   const { ends } = await import('../../src/draw/ends'), body = new THREE.Group(), coat = new THREE.Mesh(new THREE.BoxGeometry()), stone = new THREE.Mesh(new THREE.BufferGeometry()), said: string[] = []; stone.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(0), 3)); body.add(coat); coat.add(stone);
   for (const [name, o] of Object.entries({ coat, stone })) { o.geometry.addEventListener('dispose', () => { said.push(`${name}'s shape`); }); (o as unknown as THREE.EventDispatcher<{ dispose: object }>).addEventListener('dispose', () => { said.push(name); }); }
