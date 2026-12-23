@@ -1,0 +1,14 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "lacquer-chair", "pack": "things", "file": "lacquer_chair.glb", "triangles": [296], "most": 128, "sharp": "^q_", "mosts": {"q_(lacquer|panel|splinter|canvas|pine|shavings|hair|daubs|net|sand)": 256, "q_": 128}},
+  {"name": "lacquer-table", "pack": "things", "file": "lacquer_table.glb", "triangles": [228], "most": 128, "sharp": "^q_", "mosts": {"q_(lacquer|panel|splinter|canvas|pine|shavings|hair|daubs|net|sand)": 256, "q_": 128}},
+  {"name": "lacquer-crate", "pack": "things", "file": "lacquer_crate.glb", "triangles": [276], "most": 128, "sharp": "^q_", "mosts": {"q_(lacquer|panel|splinter|canvas|pine|shavings|hair|daubs|net|sand)": 256, "q_": 128}},
+  {"name": "lacquer-chest", "pack": "things", "file": "lacquer_chest.glb", "triangles": [344], "most": 128, "sharp": "^q_", "mosts": {"q_(lacquer|panel|splinter|canvas|pine|shavings|hair|daubs|net|sand)": 256, "q_": 128}},
+  {"name": "lacquer-heap", "pack": "things", "file": "lacquer_heap.glb", "triangles": [606], "most": 128, "sharp": "^q_", "mosts": {"q_(lacquer|panel|splinter|canvas|pine|shavings|hair|daubs|net|sand)": 256, "q_": 128}},
+  {"name": "hill-flat", "pack": "things", "file": "hill_flat.glb", "triangles": [212], "most": 128, "sharp": "^q_", "mosts": {"q_hills": 1024, "q_": 256}},
+  {"name": "joiner-trestles", "pack": "things", "file": "joiner_trestles.glb", "triangles": [472], "most": 128, "sharp": "^q_", "mosts": {"q_(lacquer|panel|splinter|canvas|pine|shavings|hair|daubs|net|sand)": 256, "q_": 128}},
+  {"name": "wig-heads", "pack": "things", "file": "wig_heads.glb", "triangles": [1966], "most": 128, "sharp": "^q_", "mosts": {"q_(lacquer|panel|splinter|canvas|pine|shavings|hair|daubs|net|sand)": 256, "q_": 128}},
+  {"name": "paint-pots", "pack": "things", "file": "paint_pots.glb", "triangles": [1080], "most": 128, "sharp": "^q_", "mosts": {"q_(lacquer|panel|splinter|canvas|pine|shavings|hair|daubs|net|sand)": 256, "q_": 128}},
+  {"name": "wind-machine", "pack": "things", "file": "wind_machine.glb", "triangles": [618], "most": 128, "sharp": "^q_", "mosts": {"q_(lacquer|panel|splinter|canvas|pine|shavings|hair|daubs|net|sand)": 256, "q_": 128}},
+  {"name": "net-bundle", "pack": "things", "file": "net_bundle.glb", "triangles": [1320], "most": 128, "sharp": "^q_", "mosts": {"q_(lacquer|panel|splinter|canvas|pine|shavings|hair|daubs|net|sand)": 256, "q_": 128}},
+  {"name": "stage-weights", "pack": "things", "file": "stage_weights.glb", "triangles": [940], "most": 128, "sharp": "^q_", "mosts": {"q_(lacquer|panel|splinter|canvas|pine|shavings|hair|daubs|net|sand)": 256, "q_": 128}}
+] }
