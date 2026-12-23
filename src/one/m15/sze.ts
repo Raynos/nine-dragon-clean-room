@@ -154,5 +154,6 @@ export class SzeFight {
   /** s that they hang there side by side, and he does not climb */ beside = 0; private was = false; private over = 0; private lastT = 0;
   /** that plank goes down */
   private drops(n: number): void { this.planks[n] = 'gone'; this.fight.phys.removeBuilding(this.name(n)); this.tell({ type: 'falls', plank: n, at: this.rope.spot(this.middle(n), this.rope.path.wide / 2) }); }
-  stop(): void { this.rope.end(); for (let n = 0; n < this.planks.length; n++) if (this.planks[n] === 'gone') this.fight.phys.restoreBuilding(this.name(n)); if (!this.foe.gone) this.fight.remove(this.foe); }
+  /** (the planks that went are the place's to lay again: it knows their solids) */
+  stop(): void { this.rope.end(); if (!this.foe.gone) this.fight.remove(this.foe); }
 }
