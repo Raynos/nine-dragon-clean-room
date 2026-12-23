@@ -9,6 +9,7 @@ const OUT: Readonly<Record<string, string>> = {
   'src/life/at-table.ts': 'buttons of the table itself: Get up',
   'src/one/stories/hum-street/whos-on-the-stairs.ts': 'ends by itself after the last steps',
   'src/one/stories/kitchen-line/tank/flat.ts': 'a look at one thing: ends by itself',
+  'src/one/stories/riverside/the-wall.ts': 'the words\' own buttons',
   'src/one/stories/stair-street/a-place-in-the-queue.ts': 'the wrist is a prompt one can tap, and Get up is a button of its own',
   'src/zone/head-talk.ts': 'a talk like every other: it goes on by itself, and has its Skip button',
   'src/one/stories/station-road/the-odds.ts': 'dark for two seconds, and ends by itself',
