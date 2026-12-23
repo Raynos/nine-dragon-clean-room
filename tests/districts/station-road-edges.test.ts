@@ -5,7 +5,7 @@ import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { GAPS, solids as road } from '../../src/districts/station-road/edge';
 import { EDGES as BRIDGE } from '../../src/districts/station-road-bridge/plan';
-import { east, west } from '../../src/districts/station-road-south/look';
+import { east, west } from '../../src/districts/station-road-south/shapes';
 import { solids as walk } from '../../src/districts/tower-walk/plan';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';

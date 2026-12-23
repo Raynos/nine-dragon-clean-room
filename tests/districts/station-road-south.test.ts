@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest';
 import { card as road } from '../../src/districts/station-road/card';
 import { card } from '../../src/districts/station-road-south/card';
-import { east, west } from '../../src/districts/station-road-south/look';
+import { east, west } from '../../src/districts/station-road-south/shapes';
 import { BACK, FRONTS, KERB, LONG, on, PLAN } from '../../src/districts/station-road-south/plan';
 import { PLAN as ROAD } from '../../src/districts/station-road/plan';
 import { faults } from '../../src/look/street/plan';

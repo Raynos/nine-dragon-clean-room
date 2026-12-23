@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { people as bridges } from '../../src/districts/station-road-bridge/people';
 import { bridge, LAMPS, STANDS, VIEW } from '../../src/districts/station-road-bridge/plan';
 import { zone } from '../../src/districts/station-road-bridge/zone';
-import { LAMPS as POSTS } from '../../src/districts/station-road-south/look';
+import { LAMPS as POSTS } from '../../src/districts/station-road-south/shapes';
 import { people as streets } from '../../src/districts/station-road-south/people';
 import { on } from '../../src/districts/station-road-south/plan';
 
