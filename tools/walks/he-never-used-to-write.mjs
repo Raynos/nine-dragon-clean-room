@@ -23,7 +23,8 @@ const plays = (key, what) => async (w) => {
   v = await until(w, (x) => x.step === 'hui' && x.talk, 25); if (!w.check('he keeps up to the fourth box, and the postman speaks', v.step === 'hui' && v.talk, said(v))) return;
   for (let i = 0; i < 25 && (await now(w)).line !== null; i++) { await w.key('Enter'); await w.wait(400); }
   /* (held in small steps: one long wait is a burst of pictures, and the talk counts no time in it) */ await w.p.keyboard.down(key); for (let i = 0; i < 95; i++) await w.wait(17); await w.p.keyboard.up(key); await w.wait(1500); const chose = await w.p.evaluate((id) => window.one.visit.quests.chose(id, 'hui'), ID); w.check(`his answer is kept: ${what}`, chose === what, String(chose));
-  await listens(w); await w.wait(4000); v = await now(w); w.say('   after it:', said(v)); await listens(w); v = await until(w, (x) => x.xp > was.xp, 25); await w.wait(5000); v = await now(w);
-  w.check('the first part is paid', v.xp > was.xp && v.coins > was.coins, `${v.xp - was.xp} xp, ${v.coins - was.coins} coins`); w.check('the log shows no step he can\'t do', !v.log, said(v));
+  await listens(w); await w.wait(4000); v = await now(w); w.say('   after it:', said(v)); await listens(w); v = await until(w, (x) => x.xp > was.xp, 25); /* (the card of what he was paid has his story's name on it, and goes) */ for (let i = 0; i < 15 && (v = await now(w)).log; i++) await w.wait(1000);
+  const where = await w.p.evaluate(() => [...document.querySelectorAll('*')].filter((e) => !e.children.length && e.textContent.includes('He Never Used to Write') && e.getBoundingClientRect().width).map((e) => `${e.parentElement?.className}/${e.className}`).join(', '));
+  w.check('the first part is paid', v.xp > was.xp && v.coins > was.coins, `${v.xp - was.xp} xp, ${v.coins - was.coins} coins`); w.check('the log shows no step he can\'t do', !v.log, `${where} ${said(v)}`);
 };
 export default [['tell her', 200, plays('Digit1', 'tell')], ['keep writing', 200, plays('Digit2', 'write')]];
