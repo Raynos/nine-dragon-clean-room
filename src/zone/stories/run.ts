@@ -51,11 +51,13 @@ export class Run implements Tools {
   }
   /** the step he is at now, if it is another one: who was there goes, who is there comes */
   private enters(fresh: boolean): void {
-    this.act?.end?.(); this.act = null; const s = this.quests.on(this.quest.id) ? this.quests.step(this.quest.id) : null; this.step = s?.id ?? null; this.fresh = fresh; this.story.sets(this, this.step); this.waits = this.open; this.later = !!s && !this.quests.holds(s.waits);
+    this.act?.end?.(); this.act = null; const s = this.quests.on(this.quest.id) ? this.quests.step(this.quest.id) : null; this.step = s?.id ?? null; this.fresh = fresh; this.story.sets(this, this.step); this.waits = this.open; this.later = !!s && !this.quests.holds(s.waits); this.alone(!!s && !this.later);
     this.act = (this.later ? null : s ? this.story.acts?.[s.id]?.(this) : this.quests.done(this.quest.id) ? this.story.after?.(this, fresh) : this.waits ? this.story.before?.(this) : null) ?? null;
     // (its next part comes many missions later: what he has done so far is paid now)
     if (this.later && fresh) { const { haul, visit, mmo } = this.o; haul.gives(visit.earner.errand('event'), this.quest.name); mmo.note({ type: 'task', name: this.quest.name, what: 'done' }); this.counts(); this.o.soon(); }
   }
+  /** the gangs whose ground it needs keep off it while it runs */
+  private alone(on: boolean): void { const { rests } = this.o.fight.dens; for (const id of this.story.rests ?? []) if (on) rests.add(id); else rests.delete(id); }
   /** the step he is at waits for a later mission: nobody speaks of it until then */ private later = false;
   // ---------------------------------------------------------------- what an act may ask for
   begins(): void { const { quests, quest, o } = this; if (!quests.start(quest.id)) return; quests.track(quest.id); o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); this.enters(false); o.soon(); }
@@ -122,5 +124,5 @@ export class Run implements Tools {
   /** (kept back by another story: the giver is away, and the log says why) */ private get kept(): Logged | null { const { quest, story, quests } = this; return story.kept && !this.open && quests.open(quest) ? { id: quest.id, name: quest.name, kind: 'side', state: 'new', area: this.o.ground.name, lines: [{ text: story.kept }], at: null, level: quest.level } : null; }
   get log(): Logged | null { return this.step === null ? this.kept : this.later ? null : { id: this.quest.id, name: this.quest.name, kind: 'side', state: 'running', area: this.o.ground.name, lines: this.lines, at: this.to, level: this.quest.level }; }
 
-  end(): void { this.off(); this.act?.end?.(); this.act = null; this.on = false; this.o.game.extras.delete(this.after); this.scene(null); this.story.end?.(this); this.cast.stop(); this.props.stop(); }
+  end(): void { this.off(); this.alone(false); this.act?.end?.(); this.act = null; this.on = false; this.o.game.extras.delete(this.after); this.scene(null); this.story.end?.(this); this.cast.stop(); this.props.stop(); }
 }

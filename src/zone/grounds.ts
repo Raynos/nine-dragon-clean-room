@@ -196,7 +196,7 @@ export class Grounds {
     // (the next in turn, or the first after it that somebody stands there for)
     const turn = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !this.rests(j)); return turn.find((j) => j.work || this.camp(j)?.back === 0) ?? turn.find((j) => !this.fresh || !this.camp(j)?.c.hard) ?? turn[0]; }
   /** s until they are there again; Infinity: they wait for their turn, or until he is no beginner any more */
-  private back(c: Camp): number { return this.visit.city.campBack(c.id, c.respawn) || (this.held.has(c.id) || this.later(c.id, c.mark, !!c.hard) || this.stays(c) ? Infinity : 0); }
+  private back(c: Camp): number { return this.visit.city.campBack(c.id, c.respawn) || (this.held.has(c.id) || this.fight.dens.rests.has(c.id) || this.later(c.id, c.mark, !!c.hard) || this.stays(c) ? Infinity : 0); }
   /** their time is up, but he stands there, or looks at the place from near by, and nobody comes out of the air: they are not there yet, and nothing says that they are */
   private stays(c: Camp): boolean { const { fight } = this; return (this.save.bands[c.id] ?? 0) > 0 && !this.late(c) && !fight.dens.of(c.id).length && far(c.mark, fight.hero.pos) < STAYS; }
   /** where a job sends him: the nearest camp of its people that is there, else the one that is back first. Null: it is not about a camp */

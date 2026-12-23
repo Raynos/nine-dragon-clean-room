@@ -34,6 +34,7 @@ export interface Story {
   sets(t: Tools, step: string | null): void;
   /** What there is to see and to press while it waits for him, if it does not begin with a talk: `begins` of the tools is what starts it */ before?(t: Tools): Act;
   /** by step */ acts?: Readonly<Record<string, (t: Tools) => Act>>;
+  /** Camps of the district (Ground.camps) that stay away as long as it runs, for they stand on its ground. Whoever is there already goes once he looks away */ rests?: readonly string[];
   /** not to be begun while one of these is running: both need the same ground */ apart?: readonly string[]; /** what the quest log says of it meanwhile */ kept?: string;
   /** it is over, and he is there: what they say and do now */ after?(t: Tools, /** it ended a moment ago */ fresh: boolean): Act;
   /** what one may press there whatever the step is: a paper to read. Not while somebody speaks */ beside?(t: Tools): readonly Offer[];

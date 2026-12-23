@@ -71,6 +71,8 @@ export class Dens {
   holds: ((id: string) => boolean) | null = null; most: (() => number) | null = null;
   /** Until his first win a gang does not come at him together: one steps up, and the next when that one is down or after so many seconds. 0: all at once */
   steps: (() => number) | null = null; private readonly next = new Map<string, number>();
+  /** A story has their ground for itself now: these camps don't come and don't wake, and whoever stands there goes once nobody looks */
+  readonly rests = new Set<string>();
   private live = new Map<string, Camp>();
   constructor(private fight: Fight, dens: readonly Den[]) { for (const den of dens) this.add(den); }
   add(den: Den): void { if (!this.live.has(den.id)) this.live.set(den.id, { den, foes: [], clearedAt: -Infinity, in: false, dead: new Set(), deadAt: 0, left: new Map(), first: true, engage: !!den.coming, retryAt: 0, tries: 0 }); }
@@ -152,8 +154,9 @@ export class Dens {
   tick(): void {
     const f = this.fight, h = f.hero.pos;
     for (const d of this.live.values()) {
-      const far = outside(h, d.den.box);
-      if (!d.in && far < FOES.spawnFrom && this.ready(d, far)) this.fill(d);
+      const far = outside(h, d.den.box), rests = this.rests.has(d.den.id);
+      if (rests && d.in && !d.foes.some((x) => x.alive && (x.awake || (Math.hypot(h.x - x.pos.x, h.y - x.pos.y, h.z - x.pos.z) < SEEN && f.seesAt(x.pos))))) this.empty(d);
+      if (!rests && !d.in && far < FOES.spawnFrom && this.ready(d, far)) this.fill(d);
       // (in a street camp who gave up is out of it like the dead: he goes with the others, and they come back without him)
       if (d.in && d.den.wounds) for (const x of d.foes) if (x.yielded && x.place >= 0) this.remember(d, x.place);
       // the hero is well away, or the ground under one of them has gone with its cell: all of them, till next time
@@ -163,7 +166,7 @@ export class Dens {
       if (!d.in) continue;
       d.foes = d.foes.filter((x) => { if (!x.alive && x.place >= 0) this.remember(d, x.place); return x.alive; });
       if (!d.foes.length) { d.in = false; d.clearedAt = f.time; d.dead.clear(); d.left.clear(); continue; }
-      if (!d.den.passive && far === 0 && !f.fighter.down && this.noticed(d, h) && !this.quiet?.(h) && !this.holds?.(d.den.id)) this.comes(d, h);
+      if (!rests && !d.den.passive && far === 0 && !f.fighter.down && this.noticed(d, h) && !this.quiet?.(h) && !this.holds?.(d.den.id)) this.comes(d, h);
     }
   }
   private noticed({ den: { walks }, foes }: Camp, h: Vec): boolean { return !walks || foes.some((x) => x.awake || Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < walks.notices); }
