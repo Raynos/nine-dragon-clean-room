@@ -6,6 +6,7 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import type { Solid } from '../../core/place';
 import { openingStops } from './opening';
+import { ALLEYS } from './rim';
 import { TERRACE, southStops } from './south';
 import { stairway, stairwayStops } from './stairway';
 import { DECK, FLOOR, HOUSES, KIOSKS, NECK, PLAIN_SIDES, PLAN, RING, STAIR, WELL, wallOf } from './plan';
@@ -70,7 +71,7 @@ function stairHouse(b: Block): void {
 }
 export function middle(b: Block): void { stairHouse(b); stairway(b); b.draw('rail', [10.2, FLOOR, 103.9], 0, { seed: 7, wide: 1.8 });
   // plain rails along the back alleys, which end where the bridges begin
-  for (const x of [-30.05, 32.05]) for (let i = 0; i < 5; i++) b.draw('rail', [x, FLOOR, 90 + i * 10.4], 90, { seed: 11 + i, wide: 10.4 });
+  ALLEYS.forEach(({ x, z0, z1 }) => { const wide = (z1 - z0) / 6; for (let i = 0; i < 6; i++) b.draw('rail', [x, FLOOR, z0 + wide * (i + .5)], 90, { seed: 11 + i, wide }); });
   const s = b.walls, up = FLOOR + 5.6; for (const [x, z] of POSTS) post(s, x, z, 5.8, 45);
   // lanterns from house to post and over the opening from post to post
   const [nw, ne, sw, se] = POSTS.map(([x, z]): V3 => [x, up, z]) as [V3, V3, V3, V3]; for (const [a, c, count] of [[nw, ne, 11], [sw, se, 11], [nw, sw, 11], [ne, se, 10], [[-18.6, up + .9, 108], nw, 5], [[-18.6, up + 1.1, 120], sw, 5], [[20.6, up + .9, 109], ne, 5], [[20.6, up + 1.1, 120], se, 5], [[-10.4, up - .4, 95], [12.6, up + .2, 97], 11]] as const) lanterns(s, a as V3, c as V3, { seed: Math.round(a[0] * 7 + c[2]), count });
@@ -92,7 +93,7 @@ export function middle(b: Block): void { stairHouse(b); stairway(b); b.draw('rai
 export function stops(): Solid[] {
   const box = (x: number, z: number, hx: number, hz: number, high: number, yaw = 0): Solid => ({ tone: 'wall', x, y: FLOOR + high / 2, z, hx, hy: high / 2, hz, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
   return [
-    ...openingStops(), ...southStops(), ...stairwayStops(), box(10.2, 103.9, .9, .07, 1.1), box(-30.05, 110.8, .07, 26, 1.1), box(32.05, 110.8, .07, 26, 1.1), ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => box((f.left[0] + f.right[0]) / 2, (f.left[1] + f.right[1]) / 2, Math.max(.07, Math.abs(f.left[0] - f.right[0]) / 2), Math.max(.07, Math.abs(f.left[1] - f.right[1]) / 2), 1.1)),
+    ...openingStops(), ...southStops(), ...stairwayStops(), box(10.2, 103.9, .9, .07, 1.1), ...ALLEYS.map(({ x, z0, z1 }) => box(x, (z0 + z1) / 2, .07, (z1 - z0) / 2, 1.1)), ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => box((f.left[0] + f.right[0]) / 2, (f.left[1] + f.right[1]) / 2, Math.max(.07, Math.abs(f.left[0] - f.right[0]) / 2), Math.max(.07, Math.abs(f.left[1] - f.right[1]) / 2), 1.1)),
     ...NECK.flatMap(([x0, x1, z0, z1, y]) => [x0 + .05, x1 - .05].map((x): Solid => ({ tone: 'wall', x, y: y + .55, z: (z0 + z1) / 2, hx: .05, hy: .55, hz: (z1 - z0) / 2 }))), { tone: 'wall', x: -8.7, y: 249.5, z: 73.3, hx: 1.05, hy: .55, hz: .05 },
     ...POSTS.map(([x, z]) => box(x, z, .16, .16, 5.8)), ...[-1, 1].map((e) => box(-9.05 + e * 3.75, 83.6, .55, .75, 5.3)), box(1, 129, .6, .6, 1.1),
     box(KIOSKS[8][0], KIOSKS[8][1], 1, 1.5, 2.6), ...CARTS.map(([x, z, turn]) => box(x, z, .45, .9, 1.1, turn * Math.PI / 180)),

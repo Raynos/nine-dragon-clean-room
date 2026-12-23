@@ -8,6 +8,7 @@ import { facade } from '../../look/street/dress';
 import { tableLamp, type TableAt } from '../../life/table-look';
 import { CARDS } from '../../zone/city/district';
 import { drop } from './drop';
+import { LEDGE } from './rim';
 import { FLOOR, HOUSES } from './plan';
 
 /** the paved ground: x0, x1, z0, z1. Its floor is the rock, level at 250 */
@@ -76,7 +77,7 @@ export function south(b: Block): void {
   facade(b, { left: [ex, ez], right: [fx, fz], from: y + 3.36, top: 257.3, seed: 1213, reach: .8 });
   { const on = (d: number, up: number, out: number): V3 => { const c = Math.cos(way * RAD), n = Math.sin(way * RAD); return [ex + c * d + n * out, y + up, ez - n * d + c * out]; };
     b.draw('board', on(2.1, 1.8, .14), way, { seed: 83, wide: 2, high: 1.1, sign: 'pharmacy', open: true }); b.draw('board', on(5.9, 1.8, .14), way, { seed: 86, wide: 2.2, high: 1.1, sign: 'tea', open: true });
-    b.draw('crates', on(3.9, 0, .62), way, { seed: 9 }); b.draw('pot', on(.5, 0, .5), 40, { seed: 37, high: .8 }); b.draw('pot', on(7.5, 0, .5), 10, { seed: 39, high: .7 }); }
+    b.draw('crates', on(3.9, 0, .62), way, { seed: 9 }); b.draw('pot', on(.5, 0, .5), 40, { seed: 37, high: .8 }); b.draw('pot', on(6.3, 0, .5), 10, { seed: 39, high: .7 }); }
   // the players' roof
   { const { x, z } = DICE.at, high = 3.35, pole: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
     for (const e of [-1, 1]) { s.tube([[x, y, z + e * TENT], [x, y + high, z + e * TENT]], .045, pole, 7); s.box([x - .2, y, z + e * TENT - .2], [x + .2, y + .14, z + e * TENT + .2], KERB, { skip: 'y', bevel: .02 }); } s.tube([[x, y + high, z - TENT - .1], [x, y + high, z + TENT + .1]], .035, pole, 6);
@@ -91,7 +92,7 @@ export function south(b: Block): void {
     lanterns(s, [x - TIN, y + high - .15, z - TIN], [x + TIN, y + high - .15, z - TIN], { seed: 75, count: 3 }); s.lamp(tableLamp(CARD_TABLE)); }
   if (shut()) barrier(b);
   // rails where the terrace ends over the drop, beside the two bridges
-  b.draw('rail', [-30.75, y, 145.6], 60, { seed: 21, wide: 1.6 }); b.draw('rail', [32.3, y, 147], 84, { seed: 22, wide: 3.7 });
+  b.draw('rail', [-30.75, y, 145.6], 60, { seed: 21, wide: 1.6 }); b.draw('rail', [LEDGE.x, y, (LEDGE.z0 + LEDGE.z1) / 2], 90, { seed: 22, wide: LEDGE.z1 - LEDGE.z0 }); b.draw('rail', [(32.05 + LEDGE.x) / 2, y, LEDGE.z0], 0, { seed: 23, wide: LEDGE.x - 32.05 });
   for (const [x, z, i] of [[-24.6, 150.6, 1], [-17.4, 150.7, 2]] as const) b.draw('crates', [x, y, z], i * 50, { seed: i });
   b.draw('cart', [-9.6, y, 148.6], 80, { seed: 12 });
 }
@@ -101,7 +102,8 @@ export function southStops(): Solid[] {
   const box = (a: number, c: number, lo: number, hi: number, e: number, f: number, yaw = 0): Solid => ({ tone: 'wall', x: (a + c) / 2, y: (lo + hi) / 2, z: (e + f) / 2, hx: (c - a) / 2, hy: (hi - lo) / 2, hz: (f - e) / 2, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
   const [[ax, az], [bx, bz]] = WALL, long = Math.hypot(bx - ax, bz - az), mid: V3 = [(ax + bx) / 2, 0, (az + bz) / 2], turn = Math.atan2(-(bz - az), bx - ax);
   return [
+    /* (the strip outside the terrace in the east: it was drawn, and held nobody) */ { ...box(31.6, TERRACE[1], FLOOR - .4, FLOOR, TERRACE[2], 148.6), tone: 'floor' },
     box(x0, p0, FLOOR, top, z0, z1), box(p1, x1, FLOOR, top, z0, z1), box(p0, p1, FLOOR + high, top, z0, z1), box(hx0, hx1, FLOOR, htop, hz0, hz1), /* (far higher than it is drawn: he would climb over it and fall) */ box(mid[0] - long / 2, mid[0] + long / 2, FLOOR, FLOOR + 12, mid[2] - .2, mid[2] + .2, turn),
-    ...(shut() ? [box(BARRIER.at[0] - BARRIER.half, BARRIER.at[0] + BARRIER.half, FLOOR, FLOOR + 1.2, BARRIER.at[1] - .3, BARRIER.at[1] + .3, BARRIER.turn * RAD)] : []), ...[-1, 1].map((e) => box(DICE.at.x - .12, DICE.at.x + .12, FLOOR, FLOOR + 3.3, DICE.at.z + e * TENT - .12, DICE.at.z + e * TENT + .12)), ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([u, e]) => box(CARD_TABLE.at.x + u! * TIN - .09, CARD_TABLE.at.x + u! * TIN + .09, FLOOR, FLOOR + 3, CARD_TABLE.at.z + e! * TIN - .09, CARD_TABLE.at.z + e! * TIN + .09)), box(NOOK[0], NOOK[1], FLOOR, FLOOR + 3.5, NOOK[2], NOOK[3]), box(-31.55, -29.95, FLOOR, FLOOR + 1.1, 145.53, 145.67, 60 * RAD), box(30.45, 34.15, FLOOR, FLOOR + 1.1, 146.93, 147.07, 84 * RAD),
+    ...(shut() ? [box(BARRIER.at[0] - BARRIER.half, BARRIER.at[0] + BARRIER.half, FLOOR, FLOOR + 1.2, BARRIER.at[1] - .3, BARRIER.at[1] + .3, BARRIER.turn * RAD)] : []), ...[-1, 1].map((e) => box(DICE.at.x - .12, DICE.at.x + .12, FLOOR, FLOOR + 3.3, DICE.at.z + e * TENT - .12, DICE.at.z + e * TENT + .12)), ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([u, e]) => box(CARD_TABLE.at.x + u! * TIN - .09, CARD_TABLE.at.x + u! * TIN + .09, FLOOR, FLOOR + 3, CARD_TABLE.at.z + e! * TIN - .09, CARD_TABLE.at.z + e! * TIN + .09)), box(NOOK[0], NOOK[1], FLOOR, FLOOR + 3.5, NOOK[2], NOOK[3]), box(-31.55, -29.95, FLOOR, FLOOR + 1.1, 145.53, 145.67, 60 * RAD), box(LEDGE.x - .07, LEDGE.x + .07, FLOOR, FLOOR + 1.1, LEDGE.z0, LEDGE.z1), box(32.05, LEDGE.x, FLOOR, FLOOR + 1.1, LEDGE.z0 - .07, LEDGE.z0 + .07),
   ];
 }
