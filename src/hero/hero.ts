@@ -334,7 +334,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   if (face) hero.uniforms.push(hm.uniforms);
   hero.head = hero.addSkinned(head.geo, hm.material, 'head', head.morphs, head.morphNormals);
   // (the painted face leaves the graphics card with the head's shape, when a place goes or a real face is put on; it comes back if it is drawn again)
-  if (face) hero.head.geometry.addEventListener('dispose', () => face.dispose());
+  if (face) leavesWith(hero.head.geometry, face);
   if (head.shade && face) { const sh = hero.addSkinned(head.shade, shadeMaterial(), 'eyeShade'); sh.castShadow = sh.receiveShadow = false; sh.renderOrder = 2; }
   const worn = gear.tris ? hero.addSkinned(gear, mats.material, 'gear') : bodyMesh; if (worn !== bodyMesh) worn.userData.own = mats.uniforms; if (!face) hero.head.userData.own = mats.uniforms;
   // (skin that lies in the clothes' mesh was warmed with the rest: it says so too, or a finished head dyes it yellower than the neck)
@@ -367,6 +367,9 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   hero.update(0);
   return hero;
 }
+
+/** (by itself out here: a listener made in create() would keep all that create() had in its hands, clothes and head as they were built, 3 MB a body for as long as he stands) */
+function leavesWith(g: THREE.BufferGeometry, face: THREE.Texture): void { g.addEventListener('dispose', () => { face.dispose(); }); }
 
 /** all of `b` into `a` */
 function join(a: Geo, b: Geo) {

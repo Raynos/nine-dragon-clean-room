@@ -29,14 +29,17 @@ export interface Leaf {
   /** which way the bush faces here. The leaf is lit partly as the bush is, so that a bush has one light and one dark side */ out?: V3; /** how much so, 0 to 1 */ round?: number;
 }
 
+interface Done { p: Float32Array; n: Int8Array; t: Uint16Array; c: Uint8Array; w: Uint8Array; index: Uint16Array | Uint32Array }
 export class Green {
+  /** The finished mesh instead of the lists, as with Shape: a district keeps what it has drawn for as long as it stands, and the lists take six times as much. Whoever draws on after `build()` gets them back */
+  private done: Done | null = null;
   private p: number[] = []; private n: number[] = []; private t: number[] = []; private c: number[] = []; private w: number[] = []; private index: number[] = [];
   private m = new THREE.Matrix4(); private readonly stack: THREE.Matrix4[] = []; private readonly v = new THREE.Vector3();
   leaves = 0;
-  get triangles(): number { return this.index.length / 3; }
-  get points(): number { return this.p.length / 3; }
+  get triangles(): number { return (this.done ? this.done.index : this.index).length / 3; }
+  get points(): number { return (this.done ? this.done.p : this.p).length / 3; }
   /** as Shape.each */
-  each(f: (a: V3, b: V3, c: V3) => void): void { const { p, index } = this, at = (i: number): V3 => [p[i * 3]!, p[i * 3 + 1]!, p[i * 3 + 2]!]; for (let i = 0; i < index.length; i += 3) f(at(index[i]!), at(index[i + 1]!), at(index[i + 2]!)); }
+  each(f: (a: V3, b: V3, c: V3) => void): void { const p: ArrayLike<number> = this.done ? this.done.p : this.p, index: ArrayLike<number> = this.done ? this.done.index : this.index, at = (i: number): V3 => [p[i * 3]!, p[i * 3 + 1]!, p[i * 3 + 2]!]; for (let i = 0; i < index.length; i += 3) f(at(index[i]!), at(index[i + 1]!), at(index[i + 2]!)); }
 
   /** as Shape.at: `turn` in degrees about the upright, then `lean` */
   at(where: V3, turn: number, draw: () => void, lean?: THREE.Quaternion): void {
@@ -45,13 +48,14 @@ export class Green {
   }
   /** one corner, for what is cut to its own outline too, such as washing (washing.ts) */
   point(at: V3, n: V3, u: number, v: number, tint: RGB, open: number, sway: number, beat: number, round = 0, gloss = 0): number {
+    if (this.done) this.opens();
     this.v.set(...at).applyMatrix4(this.m); this.p.push(this.v.x, this.v.y, this.v.z); this.v.set(...n).transformDirection(this.m); this.n.push(this.v.x, this.v.y, this.v.z);
     this.t.push(u, v); this.c.push(tint[0] / 2, tint[1] / 2, tint[2] / 2, open); this.w.push(sway, beat - Math.floor(beat), round, gloss); return this.p.length / 3 - 1;
   }
 
-  tri(a: number, b: number, c: number): void { this.index.push(a, b, c); }
+  tri(a: number, b: number, c: number): void { if (this.done) this.opens(); this.index.push(a, b, c); }
   /** all of it in a darker or another colour: old cloth in a dim street */
-  dyed(by: RGB): void { const { c } = this; for (let i = 0; i < c.length; i += 4) for (let k = 0; k < 3; k++) c[i + k]! *= by[k]!; }
+  dyed(by: RGB): void { if (this.done) this.opens(); const { c } = this; for (let i = 0; i < c.length; i += 4) for (let k = 0; k < 3; k++) c[i + k]! *= by[k]!; }
 
   leaf(o: Leaf): void {
     const { cell, rows, lobes } = CUTS[o.kind], keep = o.near ? ROWS[o.near] : null, cy = Math.cos(o.yaw), sy = Math.sin(o.yaw), L = o.long, cr = Math.cos(o.roll), sr = Math.sin(o.roll), k = o.out ? o.round ?? .5 : 0, out = o.out ?? [0, 1, 0]; this.leaves++;
@@ -79,11 +83,21 @@ export class Green {
       if (was) for (let j = 0; j < sides; j++) { const k = (j + 1) % sides; this.index.push(was[j]!, now[k]!, was[k]!, was[j]!, now[j]!, now[k]!); } was = now; }
   }
 
+  /** Each geometry has arrays of its own: a stall that comes down is folded away in them (market/states.ts) */
   build(): THREE.BufferGeometry {
-    const g = new THREE.BufferGeometry(), count = this.points, /* (a loop: `from` with a function takes many times as long, and a market has 600,000 of these) */ whole = <T extends Uint8Array | Uint16Array>(out: T, a: readonly number[], most: number): T => { for (let i = 0; i < a.length; i++) out[i] = Math.min(most, Math.max(0, Math.round(a[i]! * most))); return out; }, bytes = (a: readonly number[]): Uint8Array => whole(new Uint8Array(a.length), a, 255);
-    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); const n = new Int8Array(count * 4); for (let i = 0; i < count; i++) for (let k = 0; k < 3; k++) n[i * 4 + k] = Math.round(this.n[i * 3 + k]! * 127);
-    g.setAttribute('normal', new THREE.BufferAttribute(n, 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(whole(new Uint16Array(this.t.length), this.t, 65535), 2, true)); g.setAttribute('aTint', new THREE.BufferAttribute(bytes(this.c), 4, true));
-    g.setAttribute('aWind', new THREE.BufferAttribute(bytes(this.w), 4, true));
-    g.setIndex(count > 65535 ? new THREE.Uint32BufferAttribute(this.index, 1) : new THREE.Uint16BufferAttribute(this.index, 1)); g.computeBoundingSphere(); g.computeBoundingBox(); return g;
+    const d = (this.done ??= this.closes()), of = <T extends Done[keyof Done]>(a: T): T => a.slice() as T, g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(of(d.p), 3)); g.setAttribute('normal', new THREE.BufferAttribute(of(d.n), 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(of(d.t), 2, true)); g.setAttribute('aTint', new THREE.BufferAttribute(of(d.c), 4, true));
+    g.setAttribute('aWind', new THREE.BufferAttribute(of(d.w), 4, true));
+    g.setIndex(new THREE.BufferAttribute(of(d.index), 1)); g.computeBoundingSphere(); g.computeBoundingBox(); return g;
+  }
+  private closes(): Done {
+    const count = this.points, /* (a loop: `from` with a function takes many times as long, and a market has 600,000 of these) */ whole = <T extends Uint8Array | Uint16Array>(out: T, a: readonly number[], most: number): T => { for (let i = 0; i < a.length; i++) out[i] = Math.min(most, Math.max(0, Math.round(a[i]! * most))); return out; }, bytes = (a: readonly number[]): Uint8Array => whole(new Uint8Array(a.length), a, 255);
+    const n = new Int8Array(count * 4); for (let i = 0; i < count; i++) for (let k = 0; k < 3; k++) n[i * 4 + k] = Math.round(this.n[i * 3 + k]! * 127);
+    const d: Done = { p: new Float32Array(this.p), n, t: whole(new Uint16Array(this.t.length), this.t, 65535), c: bytes(this.c), w: bytes(this.w), index: count > 65535 ? new Uint32Array(this.index) : new Uint16Array(this.index) };
+    this.p = []; this.n = []; this.t = []; this.c = []; this.w = []; this.index = []; return d;
+  }
+  private opens(): void {
+    const d = this.done!, list = (a: ArrayLike<number>, by: number): number[] => { const out: number[] = new Array(a.length); for (let i = 0; i < a.length; i++) out[i] = a[i]! / by; return out; }; this.done = null;
+    this.p = list(d.p, 1); this.t = list(d.t, 65535); this.c = list(d.c, 255); this.w = list(d.w, 255); this.index = list(d.index, 1); for (let i = 0; i < d.n.length; i += 4) this.n.push(d.n[i]! / 127, d.n[i + 1]! / 127, d.n[i + 2]! / 127);
   }
 }

@@ -55,3 +55,12 @@ describe('plants', () => {
     for (let t = 0; t < ix.count; t += 3) { const [a, b, d] = [0, 1, 2].map((k) => at(ix.getX(t + k))) as [number[], number[], number[]], u = b.map((v, k) => v - a[k]!), w = d.map((v, k) => v - a[k]!), k = ix.getX(t); if ((u[1]! * w[2]! - u[2]! * w[1]!) * n.getX(k) + (u[2]! * w[0]! - u[0]! * w[2]!) * n.getY(k) + (u[0]! * w[1]! - u[1]! * w[0]!) * n.getZ(k) < 0) bad++; } expect(bad).toBe(0);
   });
 });
+
+describe('what has been built', () => {
+  const plant = (g: Green): void => { for (const [i, kind] of KINDS.entries()) g.at([i, .3 * i, -i], 20 * i, () => { g.leaf({ ...flat, kind, near: 1, tint: [.21 * (i % 5), .9, 1.7], open: .37, sway: .61, beat: .29 }); }); }, all = (g: Green): number[][] => { const b = g.build(); return [...Object.values(b.attributes).map((a) => Array.from(a.array)), Array.from(b.index!.array)]; };
+  it('no longer keeps its lists, and is the same when it is built again or drawn on', () => {
+    const g = new Green(), one = new Green(); plant(g); const first = all(g), { triangles, points } = g; expect((g as unknown as { p: number[] }).p).toHaveLength(0); expect([g.triangles, g.points]).toEqual([triangles, points]); expect(all(g)).toEqual(first);
+    let n = 0; g.each(() => { n++; }); expect(n).toBe(triangles); plant(g); plant(one); plant(one); expect(all(g)).toEqual(all(one)); const dyed = new Green(); plant(dyed); dyed.build(); dyed.dyed([.5, .5, .5]); plant(one); /* (dyed afterwards: from bytes, so one of 255 steps off) */ expect(Math.abs(dyed.build().attributes.aTint!.array[1]! - .9 / 2 * .5 * 255)).toBeLessThanOrEqual(1);
+  });
+  it('gives each geometry arrays of its own', () => { const g = new Green(); plant(g); const a = g.build(), was = a.index!.array[5]!; a.index!.array[5] = was + 1; expect(g.build().index!.array[5]).toBe(was); });
+});
