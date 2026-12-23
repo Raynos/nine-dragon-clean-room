@@ -141,7 +141,7 @@ async function read(n, last, text, bare) {
         d.rares.push(...z.rares.map((r) => r.name)); if (names.has('conductor')) d.rares.push('The Conductor'); d.jobs += z.jobs.length; d.quiet += z.jobs.filter((j) => j.work || j.deed).length;
         d.views += z.finds?.views?.length ?? 0; d.finds += z.finds?.hidden?.length ?? 0;
         d.shops.push(...['smith', 'trader', 'bench', 'tailor'].filter((i) => has(i, i === 'smith'))); d.food.push(...['cook', 'noodles', 'tea'].filter((i) => has(i, i === 'cook')));
-        d.plays.push(...(z.races ?? []).map(() => 'race'), ...(z.rounds ?? []).map(() => 'rivets'), ...(z.breaths ?? []).map(() => 'breathing'), ...(z.tables ?? []).map((t) => t.game), ...(z.levers ?? []).map((l) => l.id), ...(names.has('radio-set') ? ['radio'] : []), ...(names.has('coil-hook') ? ['coil'] : []));
+        d.plays.push(...(z.races ?? []).map(() => 'race'), ...(z.rounds ?? []).map(() => 'rivets'), ...(z.breaths ?? []).map(() => 'breathing'), ...(z.lamps ?? []).map(() => 'lamps'), ...(z.chases ?? []).map(() => 'rival'), ...(z.hoists ?? []).map(() => 'bowls'), ...(z.arena ? ['arena'] : []), ...(z.tables ?? []).map((t) => t.game), ...(z.levers ?? []).map((l) => l.id), ...(names.has('radio-set') ? ['radio'] : []), ...(names.has('coil-hook') ? ['coil'] : []));
       }
       if (!bare) try { const p = (await peoples[x.id]?.())?.people; if (p) { const all = [...p.stands, ...p.rounds]; d.people += all.length; d.hours += all.filter((q) => q.hours).length; } else if (c.id === 'night-market') d.hours = null; } catch (e) { d.wrong.push('people: ' + String(e?.message ?? e).slice(0, 140)); }
     }
