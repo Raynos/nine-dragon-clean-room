@@ -17,9 +17,10 @@ const all = told as unknown as Flights;
 export const FLIGHTS: Flights = { ...all, beams: [...all.beams, ...MORE.map((q) => [...q])] };
 /** its level railings at the drop, all in the west: on the flights themselves a leap ends on the next one */
 const RAILS = (FLIGHTS.beams as unknown as readonly Bar[]).filter(([ax, ay, , bx, by, , high, wide]) => wide < .5 && high === HIGH && Math.abs(ay - by) < .01 && ay > 255 && Math.min(ax, bx) < 115);
-/** the city's low wall beside the topmost flight, in line with the rail before it: one leapt over it, 40 m down */ const PARAPET: Bar = [114.2, 330 + HIGH / 2, -112, 120.2, 330 + HIGH / 2, -112.84, HIGH, .1];
+/** the city's low walls in line with the last rail, beside the topmost flight and (the second, its top at 330) the landing below it: one leapt over both, 40 m down and more */
+const PARAPETS: readonly Bar[] = [[114.2, 330 + HIGH / 2, -112, 120.2, 330 + HIGH / 2, -112.84, HIGH, .1], [120.2, 330 - HIGH / 2, -112.84, 126.7, 330 - HIGH / 2, -113.76, HIGH, .1]];
 const upright = ([ax, ay, az, bx, , bz]: Bar, low: number, high: number, more: number): Solid & { rot: NonNullable<Solid['rot']> } => { const t = Math.atan2(-(bz - az), bx - ax) / 2, foot = ay - HIGH / 2; return { tone: 'wall', x: (ax + bx) / 2, y: foot + (low + high) / 2, z: (az + bz) / 2, hx: Math.hypot(bx - ax, bz - az) / 2 + more, hy: (high - low) / 2, hz: .05, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) } }; };
-export const solids = (): Solid[] => [...MORE.map((q) => upright(q, -.1, HIGH, .04)), ...[...RAILS, PARAPET].map((q): Solid => { const s = upright(q, HIGH, HIGH + HOLDS, .08), yaw = 2 * Math.atan2(s.rot.y, s.rot.w); return { ...s, edge: (s.x - INSIDE[0]) * Math.sin(yaw) + (s.z - INSIDE[1]) * Math.cos(yaw) > 0 ? 1 : -1 }; })];
+export const solids = (): Solid[] => [...MORE.map((q) => upright(q, -.1, HIGH, .04)), ...[...RAILS, ...PARAPETS].map((q): Solid => { const s = upright(q, HIGH, HIGH + HOLDS, .08), yaw = 2 * Math.atan2(s.rot.y, s.rot.w); return { ...s, edge: (s.x - INSIDE[0]) * Math.sin(yaw) + (s.z - INSIDE[1]) * Math.cos(yaw) > 0 ? 1 : -1 }; })];
 
 type Hung = readonly [number, number, number, number, number, number, number, number];
 const HUNG = (told as unknown as { hung: readonly Hung[] }).hung, TREADS = HUNG.filter((q) => !q[7]).sort((a, b) => a[1] - b[1]);
