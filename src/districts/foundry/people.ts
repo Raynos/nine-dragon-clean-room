@@ -1,7 +1,7 @@
 // Who works, waits and walks in the Foundry's first street, the most important first: on a phone the end of each list is left out. Data only; an id
 // never changes once it is out.
 import type { Round, Stands } from '../west-market/people';
-import { south, spot } from './where';
+import { CHANNEL, south, spot } from './where';
 
 /** which way they look: down the street, back to the gate, or across it */
 const SOUTH = 0, GATE = 180, EAST = 90, WEST = -90, FOUNDER = ['rubber shoes', 'apron'] as const, CARRIER = ['rubber shoes', 'towel'] as const;
@@ -14,13 +14,13 @@ export const people: { stands: readonly Stands[]; rounds: readonly Round[]; work
   stands: [
     // two at the channel, who watch the iron come; one at the bed, who counts the moulds
     stand('taps', 32.6, -1.2, WEST, 'hears', 'watcher', FOUNDER), stand('watches', 34, -1.1, WEST, 'tells', 'watcher', FOUNDER), stand('counts', 51.4, -.2, WEST, 'over', 'watcher', FOUNDER),
-    // the shift: along both kerbs, bent over the iron
-    ...([[38.3, -1.35, WEST, 'push'], [42.5, -3.85, EAST, 'over'], [47.2, -1.35, WEST, 'over'], [38.7, -3.85, EAST, 'push'], [42.4, -1.35, WEST, 'push'], [48.6, -3.85, EAST, 'over']] as const).map(([s, q, turn, does], i) => stand(`shift-${i}`, s, q, turn, does, 'watcher', FOUNDER)),
+    // the shift: along both kerbs, each with his rod in the melt (its end lies 1.7 m before him)
+    ...([[38.3, 1], [42.3, -1], [46.6, 1], [38.9, -1], [42.9, 1], [48.4, -1]] as const).map(([s, side], i) => stand(`shift-${i}`, s, CHANNEL.q + side * 1.7, side > 0 ? WEST : EAST, 'rakes', 'watcher', FOUNDER)),
     stand('waits-for-bars', 47.4, 5.2, EAST, 'haggles', 'customer', CARRIER), stand('sells-bars', 47.6, 6.4, WEST, 'tells', 'vendor', FOUNDER), stand('west-smith', 38.4, -5.6, EAST, 'calls', 'vendor', FOUNDER),
     // (the noon meal, on what lies about)
     stand('eats', 41.6, 4.9, GATE, 'eat', 'watcher', FOUNDER), stand('eats-too', 40.6, 4.7, SOUTH, 'bowl', 'watcher', CARRIER),
     // at the slag's railing, and where the castings cool
-    stand('looks-down', 63.6, 12.6, EAST, 'rail', 'watcher', FOUNDER), stand('turns-bars', 82.6, 3.6, EAST, 'over', 'watcher', FOUNDER),
+    stand('looks-down', 63.6, 12.6, EAST, 'rail', 'watcher', FOUNDER), stand('turns-bars', 60.5, -3.2, WEST, 'over', 'watcher', FOUNDER),
   ],
   rounds: [
     { id: 'brings-moulds', along: way(28, 57, 3.4), carries: 'parcel', pace: 1.05, stops: [{ at: 0, secs: 7 }, { at: 4, secs: 8 }], wears: FOUNDER },

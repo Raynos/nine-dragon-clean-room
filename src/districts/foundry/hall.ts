@@ -34,6 +34,9 @@ export function hall(s: Shape, wet: Shape): void {
     // the winch room over it: a row of sooty windows with light behind them, dimmer to the sides
     for (let i = 0; i < 8; i++) { const a = LEAF.x0 + .5 + i * 1.65, k = [.05, .1, .035, .2, .13, .24, .07, .04][i]!; s.box([a, 11.5, .5], [a + 1.35, 13.7, .53], { scan: 'plain', tint: [1, .4, .12], glow: k }, { skip: 'z' }); for (const y of [12.2, 12.95]) s.box([a, y, .53], [a + 1.35, y + .05, .57], IRON, { skip: 'z' }); s.box([a + .65, 11.5, .53], [a + .7, 13.7, .57], IRON, { skip: 'z' }); }
     for (const x of [LEAF.x0 + 1.4, LEAF.x1 - 1.4]) { s.tube([[x, LEAF.over + 1.1, .95], [x, LEAF.high - .1, .95]], .05, STEEL, 6); s.tube([[x - .35, LEAF.over + 1.1, .95], [x + .35, LEAF.over + 1.1, .95]], .42, IRON, 14, true); }
+    // two caged lamps on the frame's posts, and what they throw on the leaf: the gate is what one comes for
+    for (const x of [LEAF.x0 - .25, LEAF.x1 + .25]) { s.box([x - .13, 5.7, .75], [x + .13, 6.15, .98], { scan: 'plain', tint: [1, .5, .16], glow: .5 }, { bevel: .03, skip: 'z' }); for (const k of [-.15, 0, .15]) s.box([x + k - .012, 5.66, .75], [x + k + .012, 6.19, 1.01], IRON, { skip: 'z' }); s.box([x - .2, 6.17, .72], [x + .2, 6.23, 1.12], IRON, { bevel: .01, skip: 'z' }); }
+    s.lamp({ at: [(LEAF.x0 + LEAF.x1) / 2, 5.6, 2.4], colour: [1, .5, .2], power: 34, reach: 9, kind: 'lamp' });
     for (const x of FEET) s.box([x - .6, 0, -1.7], [x + .6, .8, 1.7], cast, { bevel: .06, skip: 'y' });
     // two winch houses beside it, over the low stores of the city
     for (const [a, b] of [[-11, x0 + .05], [x1 - .05, 17.6]] as const) { s.box([a, 0, .5], [b, 7.4, 3.62], SOOT, { skip: 'yz' }); s.box([a, 7.4, .5], [b + (b < 0 ? .3 : 0), 7.55, 3.8], TIN, { bevel: .02 }); }
