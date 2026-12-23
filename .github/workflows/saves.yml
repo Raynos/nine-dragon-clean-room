@@ -15,6 +15,10 @@ on:
         description: 1 says where the time goes
         default: ''
 
+      shaders:
+        description: 1 has every shader made, with WebGPU in software
+        default: ''
+
 permissions:
   contents: read
 
@@ -50,5 +54,6 @@ jobs:
         env:
           SAVES: ${{ inputs.saves }}
           PROFILE: ${{ inputs.profile }}
+          SHADERS: ${{ inputs.shaders }}
           COMMIT: ${{ inputs.commit }}
           GH_TOKEN: ${{ github.token }}

@@ -21,6 +21,8 @@ const PATIENCE = Number(process.env.PATIENCE ?? 120_000), TABS = Number(process.
 /** m, along the ground and up: he comes in at the nearest good place to stand */ const FAR = 40, HIGH = 10;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.wasm': 'application/wasm', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
+/** SHADERS=1: with WebGPU, worked out by the processor. Every shader is really made, and still nothing is drawn. Then the page can count those that were refused */
+const SHADERS = !!process.env.SHADERS, CHIP = SHADERS ? ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-vulkan=swiftshader', '--use-webgpu-adapter=swiftshader'] : [];
 const rest = (ms) => new Promise((done) => setTimeout(done, ms));
 
 const SAVES = join(import.meta.dirname, 'saves'), [where, ...only] = process.argv.slice(2);
@@ -41,7 +43,7 @@ async function launch() {
   const chrome = [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((path) => path && existsSync(path));
   if (!chrome) throw new Error('No Chrome on this machine. Say where it is with CHROME=...');
   const profile = mkdtempSync(join(tmpdir(), 'open-saves-')), child = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--mute-audio', '--use-mock-keychain',
-    '--password-store=basic', '--window-size=480,270', '--disable-gpu-rasterization', '--disable-accelerated-2d-canvas', `--use-angle=${process.env.ANGLE ?? 'swiftshader'}`, '--enable-unsafe-swiftshader', '--disable-dev-shm-usage', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+    '--password-store=basic', '--window-size=480,270', '--disable-gpu-rasterization', '--disable-accelerated-2d-canvas', `--use-angle=${process.env.ANGLE ?? 'swiftshader'}`, '--enable-unsafe-swiftshader', ...CHIP, '--disable-dev-shm-usage', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   // (if this tool is killed, its Chrome goes too)
   const guard = spawn('/bin/sh', ['-c', 'while kill -0 $1 2>/dev/null; do sleep 2; done; kill $2; sleep 2; rm -rf "$3"', 'guard', process.pid, child.pid, profile], { detached: true, stdio: 'ignore' }); guard.unref();
   const address = await new Promise((done, fail) => { let said = ''; child.stderr.on('data', (data) => { said += data; const at = said.match(/listening on (ws:\S+)/); if (at) done(at[1]); }); child.on('close', () => fail(new Error(`Chrome did not start.\n${said.slice(-800)}`))); });
@@ -54,6 +56,7 @@ async function launch() {
 
 /** Runs in the page before its own scripts: the graphics card gets no work. No shader is made, nothing is copied to it and nothing drawn, and it says that all is well */
 const NO_PICTURE = () => {
+  for (const C of [globalThis.GPURenderPassEncoder, globalThis.GPURenderBundleEncoder, globalThis.GPUComputePassEncoder]) for (const k of C ? Object.getOwnPropertyNames(C.prototype) : []) if (/^(draw|dispatchWorkgroups)/.test(k)) C.prototype[k] = () => {};
   const P = globalThis.WebGL2RenderingContext?.prototype; if (!P) return;
   const real = /^(create|getParameter|getExtension|getSupported|getContextAttributes|getShaderPrecisionFormat|getInternalformatParameter|isContextLost|constructor)/;
   const { getExtension } = P, says = { getShaderInfoLog: '', getProgramInfoLog: '', checkFramebufferStatus: P.FRAMEBUFFER_COMPLETE, getError: 0, getUniformBlockIndex: P.INVALID_INDEX, getUniformLocation: null, getAttribLocation: -1,
@@ -92,6 +95,7 @@ function longest({ nodes, samples, timeDeltas }) {
 }
 
 async function open({ send, listeners }, address, { name: save, row, kept }) {
+  // (its shaders are read before the city's parts are begun by hand: a refused one is made again when it would be drawn next)
   // (a context of its own: a browser where nobody else has been)
   const { browserContextId } = await send('Target.createBrowserContext'), { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId }), { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   const tab = (method, params) => { let bell; return Promise.race([send(method, params, sessionId), new Promise((_, fail) => { bell = setTimeout(() => fail(new Error(`the page is stuck: no answer to ${method} in 60 s`)), 60_000); })]).finally(() => clearTimeout(bell)); };
@@ -118,13 +122,22 @@ async function open({ send, listeners }, address, { name: save, row, kept }) {
     }
     if (!wrong.length && !(now.town && pressed)) wrong.push(`${pressed ? 'the city is not there' : `no row "${row}" to press`} after ${PATIENCE / 1000} s. Its last step: ${now.step}. It says: ${now.says} ${now.title ?? ''}`);
     if (!wrong.length) {
-      opened = Date.now(); const stood = kept['test-one.stood'];
+      opened = Date.now(); if (SHADERS) await shaded(run, save, wrong); const stood = kept['test-one.stood'];
       if (stood?.place === 'city' && kept['test-one.stay'] === 'city' && !near(now.pos, stood.at)) wrong.push(`he stood at ${said(stood.at)}, and comes back at ${said(now.pos)}`);
       const parts = await run(begins); ({ zone } = parts); wrong.push(...parts.wrong);
     }
     if (process.env.PROFILE) console.log(`    ${save}, what took longest:`), longest((await tab('Profiler.stop')).profile);
   } catch (error) { wrong.push(error.message); } finally { listeners.delete(listen); await send('Target.closeTarget', { targetId }); await send('Target.disposeBrowserContext', { browserContextId }).catch(() => {}); }
   return { wrong, zone, pos: now.pos, seconds: ((opened || Date.now()) - started) / 1000 };
+}
+
+/** Runs in the page: its shaders */
+const shades = () => { const { screen: { shaders: s, renderer }, draws } = window.one; return { gpu: !!renderer.backend.isWebGPUBackend, asked: s.asked, here: s.here, failed: [...s.failed], missing: s.missing, draws }; };
+/** 5 s after a place has opened, and ten pictures: what is still missing then stays away */
+async function shaded(run, where, wrong) {
+  const from = await run(shades), t0 = Date.now(); let now = from; do { await rest(500); now = await run(shades); } while ((Date.now() - t0 < 5000 || now.draws < from.draws + 10 || now.missing) && Date.now() - t0 < 60_000);
+  console.log(`    ${where}: ${now.gpu ? 'WebGPU' : 'NOT WebGPU'}, ${now.here} of ${now.asked} shaders made, ${now.draws - from.draws} pictures in ${((Date.now() - t0) / 1000).toFixed(0)} s, ${now.missing} missing, ${now.failed.length} refused${now.failed.length ? `: ${[...new Set(now.failed)].join(', ')}` : ''}`);
+  if (!now.gpu) wrong.push('this Chrome has no WebGPU, so no shader was tried'); if (now.missing) wrong.push(`${where}: ${now.missing} shaders are missing. Refused: ${[...new Set(now.failed)].join(', ')}`);
 }
 
 const online = /^https?:/.test(where), server = online ? null : await serve(where), base = online ? where.replace(/\/?$/, '/') : `http://127.0.0.1:${server.address().port}/`;
