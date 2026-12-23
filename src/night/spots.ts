@@ -14,5 +14,8 @@ export const SPOTS: Readonly<Record<string, Mark>> = {
   /** the first gear, near the way in: he stands in the aisle, and the keeper behind his table */ trader: at(-3.5, 1.15, S), 'trader-keeper': at(-3.5, 3.3, N),
   /** the middle of a table to play at, in the corner by the light well: he comes from the north and sits on that side, the dealer has the rail behind him */ table: at(-3.55, 13.3, S),
   /** the gap in the northern row, out over the gorge */ 'view rail': at(12.2, -5.3, N),
-  /** where something lies hidden: 0.35 m behind him */ 'find ice': at(-4.05, -4.65, E), 'find lane': at(3.3, 11.8, E), 'find shops': at(5.75, 12.6, W), 'find passage': at(-12.4, 11.1, N), 'find wreck': at(1.75, -5.2, S),
+  /** where he comes by the travel stop: the whole aisle before him, down to the kitchens at its end */ stop: at(7.6, -0.6, W),
+  /** where the city's contracts are done (src/districts/night-market/zone.ts): the bills on the pillar, the ice under its sign, the goldfish, and the stalls whose scales are looked at */
+  bills: at(3.2, 5, E), ice: at(4.5, -2.4, N), goldfish: at(-8.3, 9.7, N), 'scale-fish': at(0.4, 5.1, S), 'scale-fruit': at(6.9, 1.2, S), 'scale-greens': at(2.3, -2.4, N), 'scale-east': at(8.9, -2.4, N),
+  /** where something lies hidden: 0.35 m behind him */ 'find ice': at(-4.05, -4.65, E), 'find lane': at(3.3, 11.8, E), 'find shops': at(5.75, 12.6, W), 'find passage': at(-12.4, 11.1, N), 'find wreck': at(1.75, -5.2, S), 'find corner': at(13.2, -4.95, W),
 };

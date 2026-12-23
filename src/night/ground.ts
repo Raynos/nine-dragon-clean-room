@@ -10,7 +10,7 @@ const FINDS: Finds = {
   views: [{ id: 'rail', name: 'The gorge', from: Math.PI + 0.75, to: Math.PI - 0.6, shows: 30, down: 0.1 }],
   hidden: [
     { id: 'wreck', look: 'bundle', paint: 'red', holds: { pockets: 2 } }, { id: 'ice', look: 'sack', holds: { pockets: 2 } }, { id: 'lane', look: 'valise', paint: 'green', holds: { pockets: 3 } },
-    { id: 'shops', look: 'parcels', holds: { pockets: 2 } }, { id: 'passage', look: 'chest', paint: 'red', holds: { pockets: 4 } },
+    { id: 'shops', look: 'parcels', holds: { pockets: 2 } }, { id: 'passage', look: 'chest', paint: 'red', holds: { pockets: 4 } }, { id: 'corner', look: 'sack', holds: { pockets: 2 } },
   ],
 };
 /** in the quiet corner by the light well, under the cable */

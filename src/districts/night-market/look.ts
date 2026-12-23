@@ -6,12 +6,12 @@ import { HALL, LIES } from '../../kit/wreck-hall';
 import { streaks } from '../../look/light/lines';
 import type { Print, PrintName } from '../../look/market/prints';
 import { laid } from '../../night/dress';
-import { GROUND } from '../../night/ground';
 import { standsAs } from '../../night/hall';
 import { people } from '../../night/people';
 import { card } from './card';
 import { lying } from './colours';
 import { Steam } from './steam';
+import { zone } from './zone';
 
 /** as the hall hangs them; the one half of the great sign that still burns is lit again here, for the worker sends names and places only */
 const painted = (all: readonly { name: string; at: Print['at'] }[]): Print[] => all.map(({ name, at }) => ({ name: name as PrintName, at, ...(name === 'market' ? { burns: 1 } : {}) }));
@@ -23,6 +23,6 @@ export const load = async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): 
   for (const i of HALL.stalls.keys()) for (const how of ['whole', 'broken']) kept.show(`stall ${i + 1}: ${how}`, how === standsAs(i + 1));
   return {
     look: { ...look, damp: streaks(lying(LIES)) }, things: [...things, steam.mesh], solids: [...solids, ...shade], lamps, at: LIES, ground: { solids: [...ground.solids, ...feet] },
-    draw: (dt) => { steam.draw(dt); }, end: () => { steam.dispose(); }, zone: { ...GROUND, spots: card.spots }, begin: (game) => people(game, LIES),
+    draw: (dt) => { steam.draw(dt); }, end: () => { steam.dispose(); }, zone, begin: (game) => people(game, LIES),
   };
 };

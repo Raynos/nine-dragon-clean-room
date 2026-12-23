@@ -38,5 +38,5 @@ export const card: Card = {
     { at: { x: 13.6, y: 226, z: 90.6 }, facing: Math.PI / 2, wide: 2.4, high: 3, to: 'the-well' },
   ],
   // (`rise`: where he gets up when he was beaten)
-  spots: { ...moved, rise: moved.in },
+  spots: { ...moved, rise: moved.in }, stops: { stop: 'Night Market' },
 };
