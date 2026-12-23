@@ -1,14 +1,14 @@
 // What grows here and nowhere else in the city: pines cut into clouds, clipped hedges, a mown lawn, and a wall of bamboo that is rooted on the shelf far below.
-// All leaves are the leaf kit's (src/look/green/green.ts), two triangles each: they are small and stand close. The dark inside of a bush is a plain body in the walls.
+// All leaves are the leaf kit's (src/look/green/green.ts), two triangles each, a pine's needle one: they are small and stand close. The dark inside of a bush is a plain body in the walls.
 //
-// Triangles: a pine 5,000, a metre of hedge 230, a stalk of bamboo 140, a square metre of lawn 60.
+// Triangles: a pine 4.4 m high 8,600 with leaves, 22,700 with needles, 10,100 with needles for 15 m and more, a metre of hedge 230, a stalk of bamboo 140, a square metre of lawn 60.
 import type { Green, RGB } from '../../look/green/green';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { between, plain, turned, type Dice } from '../../look/things/make';
 import type { Rect, XZ } from './where';
 
-const DARK = plain([.012, .03, .012], { wet: 0, grime: .2 }), /** what one sees between a cloud's leaves */ HEART = plain([.045, .085, .034], { wet: 0, grime: .2 }), BARK: RGB = [.2, .13, .08], PINE: readonly RGB[] = [[.62, .82, .5], [.5, .74, .46], [.72, .88, .5]];
+const DARK = plain([.012, .03, .012], { wet: 0, grime: .2 }), /** what one sees between a cloud's leaves */ HEART = plain([.045, .085, .034], { wet: 0, grime: .2 }), BARK: RGB = [.2, .13, .08], DEEP = plain([.03, .085, .05], { wet: 0, grime: .2 }), /** a pine's needles: beneath, in the middle, and on the upper tips (linear) */ NEEDLE: readonly RGB[] = [[.012, .052, .038], [.05, .16, .078], [.25, .4, .11]], PINE: readonly RGB[] = [[.62, .82, .5], [.5, .74, .46], [.72, .88, .5]];
 const unit = (x: number, y: number, z: number): V3 => { const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
 /** one small leaf that lies on a clipped face: `N` is the way that face looks */
 function clipped(g: Green, r: Dice, at: V3, N: V3, long: number, tint: RGB, open: number, sway: number): void {
@@ -24,17 +24,35 @@ function cushion(g: Green, s: Shape, r: Dice, at: V3, wide: number, high: number
     clipped(g, r, [at[0] + Math.cos(a) * q * wide * lump, at[1] + h * high, at[2] + Math.sin(a) * q * wide * lump], N, .15, tint, below ? .6 : .55 + .45 * Math.max(0, N[1]), .25);
   }
 }
+/** a tuft of needles: thin blades, one triangle each, that open like a brush round `N` */
+function tuft(g: Green, r: Dice, at: V3, N: V3, long: number, light: number, open: number): void {
+  const beat = r(), [pu, pv] = [.00390625, .9947916666666666], flat = Math.hypot(N[0], N[2]) < .05, A = unit(flat ? 1 : -N[2], 0, flat ? 0 : N[0]), B: V3 = [N[1] * A[2] - N[2] * A[1], N[2] * A[0] - N[0] * A[2], N[0] * A[1] - N[1] * A[0]], start = r() * 6.2832;
+  const mix = (t: number): RGB => { const k = Math.min(1, Math.max(0, t)) * 2, a = NEEDLE[k < 1 ? 0 : 1]!, b = NEEDLE[k < 1 ? 1 : 2]!, f = k < 1 ? k : k - 1; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }, foot = mix(light - .35), tip = mix(light + between(r, -.08, .22));
+  for (let i = 0; i < 6; i++) {
+    const b = start + i * 1.0472 + between(r, -.3, .3), wide = between(r, .35, 1.05), l = long * between(r, .75, 1.2), way = unit(N[0] + (A[0] * Math.cos(b) + B[0] * Math.sin(b)) * wide, N[1] + (A[1] * Math.cos(b) + B[1] * Math.sin(b)) * wide, N[2] + (A[2] * Math.cos(b) + B[2] * Math.sin(b)) * wide), w = .0065, s: V3 = [(A[0] * -Math.sin(b) + B[0] * Math.cos(b)) * w, (A[1] * -Math.sin(b) + B[1] * Math.cos(b)) * w, (A[2] * -Math.sin(b) + B[2] * Math.cos(b)) * w], /* (what hangs below is lit from the side: straight down it would be black) */ n = unit(N[0] + way[0] * .4, Math.abs(N[1]) + Math.abs(way[1]) * .4 + .15, N[2] + way[2] * .4);
+    const P = g.point([at[0] - s[0], at[1] - s[1], at[2] - s[2]], n, pu, pv, foot, open * .6, .04, beat, .6), Q = g.point([at[0] + s[0], at[1] + s[1], at[2] + s[2]], n, pu, pv, foot, open * .6, .04, beat, .6), T = g.point([at[0] + way[0] * l, at[1] + way[1] * l, at[2] + way[2] * l], n, pu, pv, tip, open, .22, beat, .6); g.tri(P, Q, T);
+  }
+}
+/** One tier: a flat cloud of needles, dome above and level below, with a soft edge. It is dark within and beneath, and light only on its upper tips */
+function tier(g: Green, s: Shape, r: Dice, at: V3, wide: number, high: number, full: number): void {
+  turned(s, [at[0], at[1], at[2]], [[.02, high * .2], [wide * .2, high * .22], [wide * .46, high * .36], [wide * .44, high * .52], [wide * .28, high * .7], [0, high * .8]], DEEP, 10);
+  const n = Math.round(wide * wide * 600 * full);
+  for (let i = 0; i < n; i++) {
+    const a = r() * 6.2832, rim = i % 4 === 0, /* (a third hang below: he walks under them) */ below = i % 3 === 1, q = rim ? between(r, .84, 1) : Math.sqrt(r()) * .95, lump = 1 + .09 * Math.sin(a * 3 + at[0]) + .06 * Math.sin(a * 5 + at[2]), h = below ? .26 - .22 * q : Math.sqrt(Math.max(0, 1 - q * q)) * .9, N = below ? unit(Math.cos(a) * (.3 + q * .7), -.25 - .4 * (1 - q), Math.sin(a) * (.3 + q * .7)) : unit(Math.cos(a) * q, .3 + h * 1.3, Math.sin(a) * q);
+    tuft(g, r, [at[0] + Math.cos(a) * q * wide * .88 * lump, at[1] + (h - .06) * high, at[2] + Math.sin(a) * q * wide * .88 * lump], N, between(r, .1, .15), below ? .34 + .2 * q : .3 + .55 * h, below ? .45 : .5 + .5 * h);
+  }
+}
 /** a pine that has been cut for a hundred years: a bent trunk, bare arms, and a cloud at the end of each */
-export function cloudPine(g: Green, s: Shape, seed: number, [x, z]: XZ, y: number, high: number, lean: number): void {
+export function cloudPine(g: Green, s: Shape, seed: number, [x, z]: XZ, y: number, high: number, lean: number, /** soft tiers of needles instead of its leaves: 1 as dense as they are seen from close by, .4 from 15 m on; 0 the leaves */ needles = 0): void {
   const r = dice(seed * 53 + 17), a = lean * Math.PI / 180, tint = PINE[seed % 3]!, out = high * .2, trunk = (t: number): V3 => [x + Math.cos(a) * out * Math.sin(t * 2.6) + Math.sin(a) * out * .45 * Math.sin(t * 6), y + high * .9 * t, z + Math.sin(a) * out * Math.sin(t * 2.6) - Math.cos(a) * out * .45 * Math.sin(t * 6)];
   g.stem(Array.from({ length: 9 }, (_, i) => trunk(i / 8)), high * .04, BARK, { sides: 7, sway: .02 });
   for (let k = 0; k < 5; k++) { const b = k * 1.2566 + a; g.stem([[x, y + .16, z], [x + Math.cos(b) * high * .07, y + .06, z + Math.sin(b) * high * .07], [x + Math.cos(b) * high * .13, y - .03, z + Math.sin(b) * high * .13]], high * .018, BARK, { sides: 5 }); }
   const arms = high > 3 ? 7 : 5;
   for (let i = 0; i < arms; i++) {
     const t = .34 + .52 * i / (arms - 1), from = trunk(t), b = a + i * 2.4, reach = high * (.36 - .2 * (t - .34) / .52) * between(r, .85, 1.15), to: V3 = [from[0] + Math.cos(b) * reach, from[1] + high * between(r, .02, .07), from[2] + Math.sin(b) * reach];
-    g.stem([from, [(from[0] + to[0]) / 2, from[1] - high * .012, (from[2] + to[2]) / 2], to], high * .016, BARK, { sides: 5, sway: .1 }); cushion(g, s, r, [to[0], to[1] + .08, to[2]], high * between(r, .17, .22), high * .09, tint);
+    g.stem([from, [(from[0] + to[0]) / 2, from[1] - high * .012, (from[2] + to[2]) / 2], to], high * .016, BARK, { sides: 5, sway: .1 }); const w = high * between(r, .17, .22); if (needles) tier(g, s, r, [to[0], to[1] + .08, to[2]], w, high * .105, needles); else cushion(g, s, r, [to[0], to[1] + .08, to[2]], w, high * .09, tint);
   }
-  const top = trunk(1); cushion(g, s, r, [top[0], top[1] + .05, top[2]], high * .2, high * .12, tint);
+  const top = trunk(1); if (needles) tier(g, s, r, [top[0], top[1] + .05, top[2]], high * .2, high * .13, needles); else cushion(g, s, r, [top[0], top[1] + .05, top[2]], high * .2, high * .12, tint);
 }
 /** a hedge from one place to another, cut square with its edges a little rounded */
 export function hedge(g: Green, s: Shape, seed: number, from: XZ, to: XZ, y: number, half: number, high: number): void {

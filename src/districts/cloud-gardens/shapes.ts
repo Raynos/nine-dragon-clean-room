@@ -26,7 +26,7 @@ export function solidsOf(shut = true): Flat[] {
   for (const { at, high: tall } of CLOUDS) out.push(box(at[0] - .2, at[0] + .2, Y, Y + tall * .6, at[1] - .2, at[1] + .2)); for (const [lx, lz] of LANTERNS) out.push(box(lx - .2, lx + .2, Y, Y + .9, lz - .2, lz + .2)); return [...out, ...STOPS];
 }
 export function grown(s: Shape): Green {
-  const g = new Green(); CLOUDS.forEach((c, i) => { cloudPine(g, s, i + 1, c.at, Y, c.high, c.lean); }); HEDGES.forEach((h, i) => { hedge(g, s, i + 1, h.from, h.to, Y, h.half, h.high); }); LAWNS.forEach((l, i) => { blades(g, i + 1, l, Y + .01); });
+  const g = new Green(); CLOUDS.forEach((c, i) => { cloudPine(g, s, i + 1, c.at, Y, c.high, c.lean, 1); }); HEDGES.forEach((h, i) => { hedge(g, s, i + 1, h.from, h.to, Y, h.half, h.high); }); LAWNS.forEach((l, i) => { blades(g, i + 1, l, Y + .01); });
   // on the shelf behind the garden and beside it, so that the bare rock and the blind backs of the houses there are not seen
   bamboo(g, 1, { x0: 237.2, x1: 241.5, z0: -143, z1: -116 }, 395, 27, 150); bamboo(g, 2, { x0: 207, x1: 227, z0: -114.6, z1: -112.6 }, 395, 24.5, 70); bamboo(g, 3, { x0: 229, x1: 236, z0: -147.6, z1: -145 }, 395, 24, 26);
   // over the landing's block, and over the white wall
