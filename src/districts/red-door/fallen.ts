@@ -58,12 +58,12 @@ export const searchers: People = {
     { id: 'digs-low', at: vec(8.4, low, 9.5), facing: IN, does: 'crate', voice: 'tiles', dry: true },
     { id: 'listens', at: vec(9.7, low, 10), facing: NORTH + 0.4, does: 'listen', voice: 'bun', dry: true },
     { id: 'foreman', at: vec(15.4, 0, 16.2), facing: IN - 0.5, does: 'point', voice: 'porter', dry: true },
-    { id: 'waits', at: vec(17.3, 0, 12.56), facing: NORTH + 0.5, does: 'fold', voice: 'granny' },
-    { id: 'waits-too', at: vec(18.1, 0, 12.7), facing: NORTH + 0.3, does: 'behind', voice: 'bun' },
+    { id: 'waits', at: vec(18.1, 0, 13.4), facing: NORTH + 0.5, does: 'fold', voice: 'granny' },
+    { id: 'waits-too', at: vec(18.85, 0, 12.75), facing: NORTH + 0.3, does: 'behind', voice: 'bun' },
   ],
   rounds: [
     { id: 'carries', along: [vec(12.6, 0, 16.2), vec(6, 0, 15.8), vec(1, 0, 14.1), vec(-6, 0, 12.6), vec(-13, 0, 11)], carries: 'sack', voice: 'porter', pace: 1, stops: [{ at: 0, secs: 8 }, { at: 4, secs: 7 }], dry: true },
-    { id: 'brings', along: [vec(16, 0, 14.6), vec(13.4, 0, 15.6), vec(8, 0, 15.9)], carries: 'crate', voice: 'skewer', pace: 0.9, stops: [{ at: 0, secs: 10 }, { at: 2, secs: 6, does: 'hip' }], dry: true },
+    { id: 'brings', along: [vec(16.3, 0, 15), vec(13.4, 0, 16.6), vec(8, 0, 15.9)], carries: 'crate', voice: 'skewer', pace: 0.9, stops: [{ at: 0, secs: 10 }, { at: 2, secs: 6, does: 'hip' }], dry: true },
   ],
 };
 

@@ -15,8 +15,8 @@ const all: Finds = {
     { id: 'terrace-tower', look: 'red-chest', on: at(-27.4, 10.7, SOUTH), holds: { base: 'reed-hat', grade: 2 } }, { id: 'terrace-roof', look: 'iron-chest', on: ROOF, holds: { base: 'step-boots', grade: 2 } },
     { id: 'terrace-slit', look: 'bundle', paint: 'red', on: at(-2.2, -14.8, NORTH), holds: { pockets: 5 } }, { id: 'terrace-gap', look: 'keepsake-box', on: at(24.95, -4.4, OUT), holds: { pockets: 6 } },
     { id: 'terrace-lane', look: 'kitbag', paint: 'olive', on: lane(29, 1.6, SOUTH), holds: { pockets: 5 } }, { id: 'terrace-steps', look: 'suitcase', paint: 'brown', on: at(40, 6.5, IN), holds: { pockets: 4 } },
-    // up among the homes: on the third one's roof, which one reaches over the others, and behind the coal shed
-    { id: 'terrace-third', look: 'iron-chest', on: markOn(-6.7, -5.7, 0, 0, 5.8), holds: { base: 'reed-hat', grade: 2 } }, { id: 'terrace-shed', look: 'kitbag', paint: 'olive', on: markOn(15.6, 6.4, 15.6, 2), holds: { pockets: 5 } },
+    // up among the homes: on the third one's roof, which one reaches over the others, and on the coal shed
+    { id: 'terrace-third', look: 'iron-chest', on: markOn(-6.7, -5.7, 0, 0, 5.8), holds: { base: 'reed-hat', grade: 2 } }, { id: 'terrace-shed', look: 'kitbag', paint: 'olive', on: markOn(12.15, 6.3, 12.15, 2, 2.55), holds: { pockets: 5 } },
   ],
 };
 /** under the heap, or behind it, once the theatre lies there */

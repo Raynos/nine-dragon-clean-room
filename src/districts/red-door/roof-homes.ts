@@ -19,6 +19,8 @@ export const markOn = (x: number, z: number, tx: number, tz: number, up = .05): 
 /** its edges, in order round it: it is an L, the northern part 6.4 m wide */
 const WEST = -10.1, EDGE = [[WEST, -7], [7.95, -7], [7.95, .6], [19.72, .6], [19.72, 7], [WEST, 7]] as const;
 const FLOOR = .03;
+/** how high the wall is on each: before the gorge it is a low one with a rail on it, for a lens behind him sees over that */
+const wallOf = (i: number): number => (i === EDGE.length - 1 ? .42 : 1);
 
 const WOOD: Paint = { scan: 'wood-planks', tint: [.56, .4, .28], grime: .5 }, IRON: Paint = { scan: 'metal-flaking', tint: [.42, .3, .24], wet: .5, grime: .8 }, TAR: Paint = { scan: 'concrete-stained', tint: [.6, .57, .53], wet: .8, grime: .8 }, COPING: Paint = { scan: 'concrete-cast', tint: [.8, .76, .7], wet: .8, grime: .8 };
 const TIN: Paint = { scan: 'roof-tin', tint: [.6, .5, .42], wet: .9, grime: .8 }, PLANKS: Paint = { scan: 'wood-planks', tint: [.62, .5, .38], wet: .6, grime: .7 }, SHADE: Paint = { scan: 'metal-green', tint: [.9, 1, .9], grime: .6, wet: .5 }, TILES: Paint = { scan: 'paving-slabs', tint: [.62, .56, .5], wet: .6, grime: .6 };
@@ -42,6 +44,8 @@ export const RUN: readonly (readonly [x: number, z: number, hx: number, hz: numb
   [SHED.x, SHED.z, SHED.hx, SHED.hz, SHED.top], topOf(HOMES.five, 6.4, 5), ...FRAMES.slice(0, 1).map((f) => [f.x, f.z, f.hx, f.hz, f.top] as const), topOf(HOMES.steps, -5.6, 4.95),
   ...FRAMES.slice(1, 2).map((f) => [f.x, f.z, f.hx, f.hz, f.top] as const), topOf(HOMES.over, -5.6, -5), ...FRAMES.slice(2).map((f) => [f.x, f.z, f.hx, f.hz, f.top] as const), topOf(HOMES.two, 5.35, -4.7),
 ];
+/** two crates beside the shed, the one step up to its roof */
+const CRATES = { x: 15.76, z: 6.1, hx: .52, hz: .62, top: .95 } as const;
 /** the steps up to the second home: x from, x to, z from, z to, how high */
 const STEPS = [0, 1, 2, 3, 4].map((i) => [-5.05, -3.75, 3.1 - (5 - i) * .3, 3.1, .3 * (i + 1)] as const), PORCH = [-7.75, -3.45, 3.1, 6.8, 1.5] as const;
 
@@ -69,9 +73,10 @@ export function roofHomes(b: Block): void {
     const w = b.walls;
     // the floor, in fields between seams of tar, and a low wall round it all
     w.box([WEST, -.01, -7], [7.95, FLOOR - .01, 7], TILES, { skip: 'y' }); w.box([7.95, -.01, .6], [19.72, FLOOR - .01, 7], TILES, { skip: 'y' }); for (const x of [-7.95, -2.6, 2.7]) w.box([x - .06, 0, -7], [x + .06, FLOOR, 7], TAR); for (const z of [-2.35, 2.35]) w.box([WEST, 0, z - .06], [z > 0 ? 19.72 : 7.95, FLOOR, z + .06], TAR);
-    for (const [i, [x0, z0]] of EDGE.entries()) { const [x1, z1] = EDGE[(i + 1) % EDGE.length]!, long = Math.hypot(x1 - x0, z1 - z0); w.at([x0, 0, z0], Math.atan2(-(z1 - z0), x1 - x0) * 180 / Math.PI, () => { w.box([-.14, -.3, -.14], [long + .14, .92, .14], TAR); w.box([-.18, .92, -.18], [long + .18, 1, .18], COPING, { bevel: .015 }); }); }
+    for (const [i, [x0, z0]] of EDGE.entries()) { const [x1, z1] = EDGE[(i + 1) % EDGE.length]!, long = Math.hypot(x1 - x0, z1 - z0); w.at([x0, 0, z0], Math.atan2(-(z1 - z0), x1 - x0) * 180 / Math.PI, () => { const high = wallOf(i); w.box([-.14, -.3, -.14], [long + .14, high - .08, .14], TAR); w.box([-.18, high - .08, -.18], [long + .18, high, .18], COPING, { bevel: .015 }); if (high < 1) { for (const up of [.7, 1]) w.tube([[0, up, 0], [long, up, 0]], .02, IRON, 6); for (let k = 0; k <= 8; k++) w.tube([[long * k / 8, high, 0], [long * k / 8, 1, 0]], .018, IRON, 6); } }); }
     // the coal shed, and what carries the second home and the third
     const { x, z, hx, hz, top } = SHED; w.box([x - hx + .1, FLOOR, z - hz + .1], [x + hx - .1, top - .08, z + hz - .1], { scan: 'metal-sheet', tint: [.5, .6, .56], grime: .9, wet: .5 }); w.box([x - hx, top - .08, z - hz], [x + hx, top, z + hz], TIN, { bevel: .01 }); b.draw('shutter', [x, FLOOR, z - hz + .1], 180, { seed: 5, wide: 2, high: 2.1 });
+    { const { x, z, hx, hz, top } = CRATES, BOARD: Paint = { ...PLANKS, tint: [.6, .46, .3] }; for (const [z0, z1] of [[z - hz, z - .02], [z + .02, z + hz]] as const) { w.box([x - hx + .02, FLOOR, z0 + .02], [x + hx - .02, top - .02, z1 - .02], { ...WOOD, tint: [.3, .22, .15] }); for (let i = 0; i < 5; i++) w.box([x - hx, FLOOR + .02 + i * .184, z0], [x + hx, FLOOR + .18 + i * .184, z1], BOARD, { bevel: .006, shift: i }); for (const e of [x - hx + .02, x + hx - .1]) w.box([e, FLOOR, z0 - .015], [e + .08, top, z1 + .015], BOARD, { bevel: .006 }); } }
     { const [x0, x1, z0, z1, high] = PORCH; w.box([x0, FLOOR, z0], [x1, high, z1], { scan: 'concrete-dark', tint: [.95, .82, .7], grime: .7, wet: .5 }); for (const [a, c, e, f, up] of STEPS) w.box([a, FLOOR, e], [c, up, f], { scan: 'concrete-stained', tint: [.72, .68, .6], wet: .5, grime: .7 }, { bevel: .015 }); for (const e of [-5.09, -3.71]) w.tube([[e, .9, 1.7], [e, 2.3, 3.1], [e, 1.5, 3.1]], .022, IRON, 6); }
     { const g = HOMES.over.size, X = -5.6, Z = -5; w.box([X - g[0] / 2 + .06, FLOOR, Z - g[1] / 2 + .06], [X + g[0] / 2 - .06, 2.96, Z + g[1] / 2 - .06], { scan: 'concrete-stained', tint: [.66, .6, .52], wet: .5, grime: .85 }); b.draw('shutter', [X - .9, FLOOR, Z + g[1] / 2 - .05], 0, { seed: 11, wide: 2, high: 2.3 }); w.box([X - g[0] / 2, 2.84, Z + g[1] / 2], [X + g[0] / 2, 2.95, Z + g[1] / 2 + .85], PLANKS, { bevel: .01 });
       for (const e of [-1, 1]) w.tube([[X + e * 2, 1.9, Z + g[1] / 2], [X + e * 2, 2.84, Z + g[1] / 2 + .8]], .03, IRON, 6); b.draw('rail', [X, 2.95, Z + g[1] / 2 + .8], 0, { seed: 21, wide: 4.2 });
@@ -107,9 +112,9 @@ export const roofThings = (): Placed[] => ([
 const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number, more: Partial<Solid> = {}, turn = 0): Solid => { const [a, b, c] = onRoof(x, z, y), t = YAW + turn; return { x: a, y: b, z: c, hx, hy, hz, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) }, tone: 'wall', ...more }; };
 export const roofHomeSolids = (): Solid[] => [
   ...[...Object.values(HOMES), STAIRS].flatMap(hutSolids), /* nobody goes into these */ ...[HOMES.five, HOMES.steps, HOMES.over, STAIRS].map(({ at: [x, y, z], size: [w, d, h] }): Solid => ({ x, y: y + h / 2, z, hx: w / 2 - .1, hy: h / 2, hz: d / 2 - .1, rot: { x: 0, y: Math.sin(YAW / 2), z: 0, w: Math.cos(YAW / 2) }, tone: 'wall' })), box(SHED.x, SHED.top / 2, SHED.z, SHED.hx, SHED.top / 2, SHED.hz), ...FRAMES.flatMap((f) => [box(f.x, f.top - .1, f.z, f.hx, .1, f.hz), ...[-1, 1].flatMap((a) => [-1, 1].map((c) => box(f.x + a * (f.hx - .07), f.top / 2, f.z + c * (f.hz - .07), .06, f.top / 2, .06)))]),
-  ...[...STEPS, PORCH].map(([x0, x1, z0, z1, high]) => box((x0 + x1) / 2, high / 2, (z0 + z1) / 2, (x1 - x0) / 2, high / 2, (z1 - z0) / 2)), box(-5.6, 1.48, -5, 2.09, 1.48, 1.74), box(-5.6, 2.9, -2.78, 2.15, .06, .43), ...TREADS.map((t) => box(t.x, t.top / 2, -2.78, .15, t.top / 2, .42)),
+  box(CRATES.x, CRATES.top / 2, CRATES.z, CRATES.hx, CRATES.top / 2, CRATES.hz), ...[...STEPS, PORCH].map(([x0, x1, z0, z1, high]) => box((x0 + x1) / 2, high / 2, (z0 + z1) / 2, (x1 - x0) / 2, high / 2, (z1 - z0) / 2)), box(-5.6, 1.48, -5, 2.09, 1.48, 1.74), box(-5.6, 2.9, -2.78, 2.15, .06, .43), ...TREADS.map((t) => box(t.x, t.top / 2, -2.78, .15, t.top / 2, .42)),
   // the wall round it, and over it an edge that holds him on foot: rope and umbrella pass
-  ...EDGE.flatMap(([x0, z0], i) => { const [x1, z1] = EDGE[(i + 1) % EDGE.length]!, long = Math.hypot(x1 - x0, z1 - z0) / 2, t = Math.atan2(-(z1 - z0), x1 - x0), x = (x0 + x1) / 2, z = (z0 + z1) / 2; return [box(x, .5, z, long + .14, .5, .14, {}, t), box(x, 6.5, z, long + .1, 5.5, .06, { edge: -1 }, t)]; }),
+  ...EDGE.flatMap(([x0, z0], i) => { const [x1, z1] = EDGE[(i + 1) % EDGE.length]!, long = Math.hypot(x1 - x0, z1 - z0) / 2, t = Math.atan2(-(z1 - z0), x1 - x0), x = (x0 + x1) / 2, z = (z0 + z1) / 2; const h = wallOf(i) / 2; return [box(x, h, z, long + .14, h, .14, {}, t), box(x, 6 + h, z, long + .1, 6 - h, .06, { edge: -1 }, t)]; }),
 ];
 
 /** where he may be up here, in short boxes, because the house runs neither north nor east; and round the city's own shed and washing, which give way */

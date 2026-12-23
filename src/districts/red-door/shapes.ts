@@ -38,7 +38,7 @@ export const setsNow = (down: boolean): readonly string[] => [ROOF_PLAN, TAILOR,
 /** the same without the theatre: whoever has finished mission 6 finds the heap there (fallen.ts). An id of its own, so that nothing set by hand before the theatre comes with it */
 const BARE = new Set(['15.299', 'the front goes on', 'the gap beside it']), FALLEN_PLAN: StreetPlan = { ...TERRACE_PLAN, id: '15.s90-fallen', fronts: TERRACE_PLAN.fronts.filter((f) => !BARE.has(f.id!)).map((f) => (f.id === 'kerb 1' ? /* what stands by a rail goes by its name (edges.ts): a heap of fruit by the old one, a pot by this */ { ...f, id: 'kerb 1, now' } : f)) };
 /** the stool of the old woman who waits there (people.ts) */
-(BY_HAND as Record<string, readonly Placed[]>)[FALLEN_PLAN.id] = [{ name: 'red-stool', at: spot(28.3, 5.55), turn: 20, small: true },
+(BY_HAND as Record<string, readonly Placed[]>)[FALLEN_PLAN.id] = [{ name: 'red-stool', at: spot(29.1, 6.39), turn: 20, small: true },
   // and what is left of the theatre, on the heap: x and z in its own frame, how high, turned and leaned
   ...([['fallen-curtain', 11, 3.74, 11.6, 6, 41, -14], ['broken-seats', 15.3, 1.24, 13.4, 14, 34, -12], ['broken-seats', 10.4, 7.74, 4.2, -30, 26, -1], ['crushed-lantern', 11.9, 1.85, 13.6, 25, 41, 2], ['lost-mask', 15.1, 3.9, 9.6, -14, 29, -32], ['split-mask', 11.8, 7.92, 3.4, 20, 26, -21],
     ['costume-chest', 11.2, 6.72, 7.2, 25, 12, 16], ['drum', 15.2, 5.36, 5.4, 40, 34, -20], ['red-stool', 15.4, 1.62, 11.6, -50, -98, 0], ['spotlight', 6.4, 3.8, 11.4, 30, -52, 24], ['pipa', 5.6, 9.36, -1.4, -30, -62, 20]] as const).map(([name, x, up, z, turn, fore, side]): Placed => ({ name, at: spot(x + 11, z - 7.01, up), turn: ALONG.turn + turn, lean: [fore, side], small: true }))];

@@ -11,8 +11,8 @@ const goes = async (w, what, [x, , z], near = 0.9, secs = 12) => { const r = awa
 /** he opens the counter's window, buys one thing, and has fewer coins */
 const buys = async (w, at, facing, what, name) => {
   await w.put(at, facing, 1000); const v = await w.until((q) => q.use, 5); if (!w.check(`there is something to do at the ${what}`, !!v.use, w.text(v))) return;
-  await w.key('KeyE'); await w.wait(1500); w.say('   it says:', await w.words()); if (name && !(await w.press(name))) w.say(`   no row says ${name}`); await w.wait(400);
-  const there = await w.press('Buy for'), is = await w.until((q) => q.coins < v.coins, 5); w.check(`he buys something at the ${what}`, is.coins < v.coins, `${v.coins} to ${is.coins} coins, the button ${there ? 'was' : 'was not'} there`); await w.key('Escape'); await w.wait(600);
+  await w.key('KeyE'); await w.wait(1500); w.say('   it says:', await w.words()); if (name) { let row = false; for (let i = 0; i < 12 && !row; i++) { row = await w.press(name); await w.wait(500); } w.check(`${name} hangs there`, row); }
+  const there = await w.press('Buy for'), is = await w.until((q) => q.coins < v.coins, 5); w.check(`he buys something at the ${what}`, is.coins < v.coins, `${v.coins} to ${is.coins} coins, the button ${there ? 'was' : 'was not'} there`); /* (the tailor's window shuts by itself, for he looks at himself: there Escape would open the menu) */ if (name) await w.wait(5000); else { await w.key('Escape'); await w.wait(600); }
 };
 /** on the roof of the house beside the theatre, 31 m up: x along it to the north, z to the lane */
 const R = (x, z, up = 0.1) => [157.445 - 0.5122 * x + 0.8589 * z, 223 + up, 15.577 - 0.8589 * x - 0.5122 * z];
@@ -36,14 +36,14 @@ export default [
   // the lookout first, then along behind the small house, a good metre wide, to the others
   ['tower', 150, async (w) => {
     await w.put(W(-18.2, -.4), IN, 800); await w.until((q) => q.men > 0, 6); w.say('   the lookout', JSON.stringify((({ won, secs, blows }) => ({ won, secs, blows }))(await w.e.fight(40))));
-    await goes(w, 'behind the small house', W(-19.7, 1), 0.6); await goes(w, 'to its far side', W(-19.6, 7), 0.8); await w.gang('red-door.tower', W(-19.6, 7.6), OUT); await w.find(W(-27.4, 9.7), OUT, 'chest on the tower');
+    await goes(w, 'behind the small house', W(-19.7, 1), 0.6); await goes(w, 'to its far side', W(-19.6, 7), 0.8); await w.gang('red-door.tower', W(-19.6, 7.6), OUT); await w.put(W(-27.4, 9.9), OUT, 1500); w.say('   by the chest:', JSON.stringify(await w.p.evaluate(() => { const o = window.one, f = o.game.fight; return { fighting: f.fighting, men: f.foes.filter((x) => x.alive).map((x) => [x.kind.id, x.st, x.awake, +x.pos.x.toFixed(1), +x.pos.y.toFixed(1), +x.pos.z.toFixed(1)]), finds: o.visit.won.finds.filter((x) => x.includes('terrace')) }; }))); await w.find(W(-27.4, 9.9), OUT, 'chest on the tower');
   }],
   // up the stair beside the theatre to the homes on the roof, across their yard and up the iron stair, two finds, and down again
   ['roof', 130, async (w) => {
     await w.put(R(-11.08, -3, -30.9), DEEP, 1000); let v = await w.until((q) => /Roof homes/.test(q.use ?? ''), 5); if (!w.check('there is a stair to the roof homes', /Roof homes/.test(v.use ?? ''), w.text(v))) return;
     await w.key('KeyE'); v = await w.until((q) => q.y > 222, 8); if (!w.check('he comes out on the roof', v.y > 222, w.text(v))) return; await w.wait(900);
     await goes(w, 'past the coal shed', R(10.5, 2.2)); await goes(w, 'into the yard', R(1.2, 0.4)); await goes(w, 'to the iron stair', R(0.4, -2.78), 0.5); await goes(w, 'up to the gallery', R(-4.4, -2.78), 0.6); v = await w.is(); w.check('he stands before the third home', v.y > 225.6, w.text(v));
-    await w.find(R(-6.7, -5.7, 5.9), DEEP, 'chest on the third home'); await w.find(R(15.6, 6.4), IN, 'bag behind the shed'); await w.put(R(15.9, 3.6), DEEP, 1000); await w.again('up on the roof');
+    await w.find(R(-6.7, -5.7, 5.9), DEEP, 'chest on the third home'); await w.find(R(12.15, 6.2, 2.6), IN, 'bag on the shed'); await w.put(R(15.9, 3.6), DEEP, 1000); await w.again('up on the roof');
     v = await w.until((q) => /terrace/.test(q.use ?? ''), 5); w.check('there is the stair down', /terrace/.test(v.use ?? ''), w.text(v)); await w.key('KeyE'); v = await w.until((q) => q.y < 193, 8); w.check('he is on the terrace again', v.y < 193, w.text(v));
   }],
   // (no Escape here: while he looks out it opens the menu, and the page stands)
