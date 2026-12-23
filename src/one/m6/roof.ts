@@ -63,6 +63,7 @@ export class Leaving {
 
 /** the roof with everybody on it, from the end of the exchange until it goes */
 export class Roof implements Extra {
+  /** he neither fights nor helps, for so long already (s) */ idle = 0;
   mode: 'works' | 'drawn' = 'works'; t = 0; calm = 0; readonly leaving = new Leaving(); readonly squad: Foe[] = []; came = false; threads = 0;
   readonly one: OneOnOne; /** what he has in his arms */ carried = false; cracked = false; private helped = 0; private quiet = 0; private fell = 0; private stayed = 0; private readonly told = new Set<string>(); private readonly was: unknown;
   private seen: unknown = null; private leavers: Residents | null = null; private readonly names = new Map<Goes, Resident>(); private readonly were = new Map<Goes, Vec>(); private ho: Standing | null = null; private things: THREE.Group | null = null; private trunk: THREE.Object3D | null = null; private crack: THREE.Object3D | null = null; private stopped = false;
@@ -97,6 +98,7 @@ export class Roof implements Extra {
     const { game, one } = this, { fight, hero } = game, h = hero.pos, foe = one.foe, act = fight.fighter.act; this.t += DT; one.tick(); this.edge();
     const off = Math.abs(angDiff(hero.facing, Math.atan2(foe.pos.x - h.x, foe.pos.z - h.z))), d = flat(h, foe.pos), swings = !!act && act !== this.seen; this.seen = act;
     this.quiet = act || game.hand.isHeld('parry') ? 0 : this.quiet + DT;
+    this.idle = this.mode === 'works' && !this.carried && this.helped <= 0 && !this.up.length ? this.idle + DT : 0;
     if (this.mode === 'works') {
       this.calm += DT; if (swings && !this.up.length && d < ROOF.draws && off < ROOF.off) this.draws(); else this.homeward();
       // whoever hasn't drawn again after a minute: they come up against everybody who comes down
@@ -158,6 +160,7 @@ export class Roof implements Extra {
   }
 }
 const roofs = new WeakMap<Game, Roof>();
+const ENDLESS = 1e7;
 /** The warm lamp over the doorway, there from the start and dark until she comes: a lamp that is put into a place while he plays has every shader of it made anew, and the picture stood for 1.4 s */
 const warm = new WeakMap<Game, THREE.PointLight>();
 export function doorLamp(game: Game): void { const l = new THREE.PointLight(0xffc68a, 0, 9, 2); l.position.set(0, 2.7, -1.5); warm.set(game, l); game.scene.add(l); }
@@ -170,9 +173,10 @@ export const exchange: Beat = ({ game, fresh, tries }) => {
   /* (the four who come up later: their bodies are made now, while she speaks) */ void game.readies?.({ shield: 1, baton: 3 }).catch((e: unknown) => { console.warn('not made beforehand:', e); });
   return {
     /** the kit's own, for a bot */ get step() { return step; },
+    /** nobody can beat her here, and he may not leave: that is what he can do */ get todo() { return step ? { text: 'Stand against Zhen' } : null; },
     get hands() { return step ? 'all' as const : 'none' as const; }, get duel() { return step ? true as const : undefined; },
     tick() {
-      t += DT; if (!step) { if (t < ROOF.asks) return 'on'; game.put('doorway'); game.cam.pitch = -0.12; step = new Step(sceneOf(game)); const { foe } = step.her; if (game.zhen) game.wears(foe, { group: new THREE.Group(), draw: (dt, him) => { her = her instanceof Fences ? her : new Fences(foe, game.zhen!); her.draw(dt, him); } }); }
+      t += DT; if (!step) { if (t < ROOF.asks) return 'on'; game.put('doorway'); game.cam.pitch = -0.12; step = new Step(sceneOf(game)); const { foe } = step.her; /* (nothing he does to her ends it: her health is no number to show, and "Beat Zhen" no goal. From a million on the page shows neither) */ (foe as { maxHp: number }).maxHp = foe.hp = ENDLESS; if (game.zhen) game.wears(foe, { group: new THREE.Group(), draw: (dt, him) => { her = her instanceof Fences ? her : new Fences(foe, game.zhen!); her.draw(dt, him); } }); }
       step.tick(); if (step.lostTries > lost) { lost = step.lostTries; game.sound('m6/stair-head.again'); }
       if (step.stand.stopped > seen) { seen = step.stand.stopped; game.sound('table_tap'); }
       return step.ended === 'done' ? 'done' : step.ended === 'failed' ? 'lost' : 'on';
@@ -195,6 +199,7 @@ export const free: Beat = ({ game, fresh, tries }) => {
   // (who is beaten up here gets up in the doorway, and the roof has not waited for him: only his last ten seconds are played again)
   const before = tries ? spent.get(game) ?? 0 : 0, roof = Roof.of(game, fresh); if (fresh) { game.put('doorway'); roof.t = Math.max(0, before - 10); }
   return {
+    /** the goal stands there as ever; whoever has done nothing about it for twenty seconds is told what can be done */ get todo() { return roof.idle > 20 ? { text: 'Draw on Zhen, or carry a trunk to the stair' } : null; },
     get hands() { return roof.carried ? 'walk' as const : 'all' as const; }, get duel() { return roof.mode === 'drawn' ? true as const : undefined; }, use: () => roof.use(),
     tick() {
       const over = roof.play(); spent.set(game, roof.t); if (!over) return 'on';
