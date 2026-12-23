@@ -19,7 +19,7 @@ import { carry } from './carry';
 import { hats } from './hats';
 import { lane } from './lane';
 import { roofs, tops } from './roofs';
-import { Ends, Enters, hisHead, keeper, lamp, temple } from './staged';
+import { Ends, Enters, hisHead, keeper, lamp, stairStands, temple } from './staged';
 import { StrapView } from './strap';
 import { street } from './street';
 import { FALLS, FIRE, SMOKE, WATER, YARD, yard } from './yard';
@@ -114,6 +114,6 @@ const M8 = [
   { id: 'temple', place: 'yard', goal: true, step: 'temple' }, { id: 'shek', place: 'yard', goal: true, step: 'shek' }, { id: 'lamp', place: 'yard', goal: true, step: 'lamp' },
 ] as const satisfies readonly Listed[];
 export const mission: Mission = {
-  id: 'm8', beats: M8, starts: { carry: (o) => { gathers(o.game); return carry(o); }, flowers: wall, sit, hats, roofs, temple, shek, lamp }, places: { noon: { build: noon }, tops: { build: tops }, lane: { build: lane }, yard: { build: yard }, street: { build: street } }, scenes: { shek: 'entrance', lamp: null }, retry: { shek: 'again' }, armed: ['roofs', 'shek'], plain: ['carry', 'flowers', 'sit', 'hats', 'roofs', 'temple', 'shek', 'lamp'],
+  id: 'm8', beats: M8, starts: { carry: (o) => { gathers(o.game); return carry(o); }, flowers: wall, sit, hats, roofs, temple, shek, lamp }, places: { noon: { build: noon }, tops: { build: tops }, lane: { build: lane }, yard: { build: yard }, street: { build: street } }, scenes: { shek: 'entrance', lamp: null }, retry: { shek: 'again' }, armed: ['roofs', 'shek'], ends: 'end', ended: stairStands, plain: ['carry', 'flowers', 'sit', 'hats', 'roofs', 'temple', 'shek', 'lamp'],
   async opened(game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); /* (made and drawn before anybody sees the yard: made as he comes to it, he would stop the picture) */ if (game.id === 'yard') { const k = keeper(game); k.away(); await k.head; } },
 };

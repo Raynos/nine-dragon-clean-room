@@ -56,7 +56,7 @@ function between(game: Game, id: string, them: Standing, sits = false): Playing 
 export const temple: Beat = ({ game, fresh }) => {
   if (fresh) game.put('start'); game.light.reset(); const k = keeper(game); k.sweeps(); k.s.looks = () => (flat(game.hero.pos, k.s.pos) < 6 ? game.hero.pos : null); let talk: Playing | null = null, brush = 0;
   return {
-    get hands() { return talk ? 'none' as const : 'walk' as const; }, skip() { talk?.skip?.(); }, draw: (dt, b) => talk?.draw?.(dt, b), lens: (dt) => talk?.lens?.(dt) ?? null,
+    get hands() { return talk ? 'none' as const : 'walk' as const; }, get to() { return talk ? null : k.s.pos; }, skip() { talk?.skip?.(); }, draw: (dt, b) => talk?.draw?.(dt, b), lens: (dt) => talk?.lens?.(dt) ?? null,
     tick(dt) {
       if (talk) return talk.tick(dt); if ((brush -= dt) < 0) { brush = 1.3; game.sound('rustle', k.s.pos); }
       if (flat(game.hero.pos, k.s.pos) < 2.9 && game.hero.grounded) { talk = between(game, 'my-word', k.s); k.s.st.stance = null; } return 'on';
@@ -136,6 +136,11 @@ export const lamp: Beat = ({ game }) => {
     // (at its end the last picture stays: the stair open, and the lamp in his hand)
     stop() { if (through) return; talk?.stop(); light.removeFromParent(); fire.intensity = cold.intensity = 0; slab.position.copy(home); s.pos.y = 0; k.away(); },
   } as Playing;
+};
+/** the page opened again when all is over: he stands at the open stair, the lamp in his hand, as the last beat left him */
+export const stairStands = ({ scene, him }: Game): void => {
+  const slab = scene.getObjectByName(DOOR.slab)!, home = (slab.userData.home ??= slab.position.clone()) as THREE.Vector3, light = bierLamp(), fire = scene.getObjectByName(FIRE) as THREE.PointLight; slab.position.set(home.x - 2.3, home.y, home.z - 0.36); (scene.getObjectByName(DOOR.cold) as THREE.PointLight).intensity = 16;
+  him.sockets.gripL.add(light); light.position.set(0, -0.16, 0.02); fire.position.set(0.35, DOOR.y + 0.8, DOOR.z + 1); fire.intensity = 3.2;
 };
 /** a part that is still being built: it says so, and goes on */
 export const unbuilt = (what: string): Beat => () => { let t = 0; return { hands: 'none', black: `${what} That part is still being built.`, skip() { t = 9; }, tick: (dt) => ((t += dt) > 2.6 ? 'done' : 'on'), stop() { /* nothing to leave */ } }; };

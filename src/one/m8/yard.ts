@@ -138,6 +138,6 @@ export const yard: BuildPlace = async () => {
   { const m = smoke.mesh.material as any; m.opacityNode = m.opacityNode.mul(light); }
   return {
     look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [...coils(), water, wisps.mesh, smoke.mesh, fire(), ...behind()], wet: 0.012, lights: { clock: 18.35, bearing: 292, open: 1, faces: 1.1 },
-    marks: { start: mark(0, 0, 5.6), after: mark(0.7, 0, -4.7), wall: { at: V(1.15, DOOR.y, DOOR.z + 0.75), facing: -Math.PI / 2 }, shek: { at: YARD.at, facing: 0 }, trough: { at: YARD.trough, facing: Math.PI } }, box: { min: V(-hx, -0.5, -hz), max: V(hx, 2, hz) },
+    marks: { start: mark(0, 0, 5.6), after: mark(0.7, 0, -4.7), wall: { at: V(1.15, DOOR.y, DOOR.z + 0.75), facing: -Math.PI / 2 }, end: { at: V(0, DOOR.y, DOOR.z + 0.95), facing: Math.PI }, shek: { at: YARD.at, facing: 0 }, trough: { at: YARD.trough, facing: Math.PI } }, box: { min: V(-hx, -0.5, -hz), max: V(hx, 2, hz) },
   };
 };

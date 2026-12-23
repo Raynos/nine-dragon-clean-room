@@ -1,13 +1,15 @@
-// One corner of a coffin (M8, step 1), as play: he steers, a beam, a foot that slips, the last steps. The rules are kit/coffin.ts. The burying round it, its
-// people and its words, is not staged here: that waits for the owner.
+// One corner of a coffin (M8, step 1), as play: he steers, a beam, a foot that slips, the last steps. The rules are kit/coffin.ts. On the way
+// stands a line of guards (guards.ts). The burying itself waits for the owner (bury.ts).
 import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game } from '../../../pages/one/types';
+import type { Playing } from '../run';
 import { Coffin, COFFIN_SHOT } from '../../kit/coffin';
 import { K } from '../../kit/numbers';
 import type { Controls, MoveAction } from '../../actors/mover';
 import { YUN } from '../m4/folk';
 import { ROLES } from '../m3/folk';
 import { Standing } from '../standing';
+import { Line } from './guards';
 import { LAMPS, LANE, THROWS } from './lane';
 
 type Hand = Controls & { isHeld(a: MoveAction | 'interact'): boolean };
@@ -42,10 +44,12 @@ export const carry: Beat = ({ game, fresh }) => {
   void fresh; game.put('start'); game.light.reset(); const { hero, scene } = game, coffin = new Coffin(game.fight.place, { x: 0, y: 0, z: 11 }, Math.PI), box = boxOf(), lights = new Lights(game, () => coffin); scene.add(box);
   // (who carries with him: Yun, the Rail King, the noodle man. The King and he have stand-ins till the burying is staged)
   const others = [YUN, ROLES.big, ROLES.right].map((role, i) => { const b = coffin.bearers[i + 1], s = new Standing(scene, role, { ...b.at, facing: b.facing }); game.extras.add(s); game.light.edge?.on(s.body.group); return s; });
+  const line = new Line(game, () => coffin); game.extras.add(line);
   hero.corner = { how: 'corner', heavy: 0.35, tired: 0 }; let slipped = false, lifted = false; const was = game.armed; game.armed = false;
   coffin.onEvent = (e) => { if (e.type === 'slip') game.sound('step_wood', coffin.bearers[3].at); else if (e.type === 'planted') game.sound('block', hero.pos); else if (e.type === 'knock') game.sound('hit_wood', hero.pos); else if (e.type === 'down') game.sound('block_fall', hero.pos); };
   const under = (): boolean => Math.abs(coffin.x - (LANE.beam - 1.2)) < 2.6 && coffin.x < LANE.beam + 0.2 && coffin.z < -8;
   return {
+    /** for whoever looks at one place of the way (stills) */ coffin, line,
     hands: 'all', shot: { boom: COFFIN_SHOT.boom, tilt: COFFIN_SHOT.tilt, rise: COFFIN_SHOT.rise },
     get prompt() { return coffin.wait ? { press: 'interact' as const, text: 'Lift together' } : under() ? { press: 'interact' as const, text: 'Let it down', hold: 1, far: coffin.low } : null; },
     tick() {
@@ -57,6 +61,6 @@ export const carry: Beat = ({ game, fresh }) => {
       const b = coffin.box; box.position.set(b.x, b.y, b.z); box.rotation.set(-b.along, b.yaw, -b.across);
       others.forEach((s, i) => { const m = coffin.bearers[i + 1]; s.put(m.at.x, m.at.z, m.facing); s.pos.y = m.at.y; s.st.vel = { x: Math.sin(m.facing) * m.pace, y: 0, z: Math.cos(m.facing) * m.pace }; s.st.load = { how: 'corner', heavy: m.heavy, tired: 0, brace: m.brace, low: m.low, left: i % 2 === 0 }; });
     },
-    stop() { hero.corner = null; hero.rooted = false; game.armed = was; scene.remove(box); for (const s of others) { game.extras.delete(s); s.stop(); } game.extras.delete(lights); lights.stop(); },
-  };
+    stop() { line.stop(); hero.corner = null; hero.rooted = false; game.armed = was; scene.remove(box); for (const s of others) { game.extras.delete(s); s.stop(); } game.extras.delete(lights); lights.stop(); },
+  } as Playing;
 };

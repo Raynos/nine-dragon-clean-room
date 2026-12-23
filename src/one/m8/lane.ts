@@ -14,7 +14,7 @@ const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: nu
 /** how high the lane lies after the steps, and before the wall */
 export const UP = 1.02, TOP = UP + 0.85;
 /** where a foot goes, where they have to lift it together, and where it is over; all along x. And the beam */
-export const LANE = { slip: 14.5, lift: 26.6, end: 33.4, beam: 11.8, guards: 21 } as const;
+export const LANE = { slip: 24, lift: 26.6, end: 33.4, beam: 11.8, guards: 21.4 } as const;
 /** The lamps in the order he comes to them. They are drawn by whoever plays it, for they go out before the coffin and come on behind it */
 export const LAMPS: readonly Vec[] = [V(-1.45, 3, 11.5), V(1.45, 3, 6.5), V(-1.45, 3, 1.5), V(1.45, 4, -4.5), V(-1.2, 4, -12.7), V(6.5, 4, -9.75), V(14, 4, -12.85), V(19.5, 4, -9.75), V(25, 4, -12.85), V(31, 4.9, -9.75)];
 
