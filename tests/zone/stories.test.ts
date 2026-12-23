@@ -51,6 +51,6 @@ describe('a side story in the free street', () => {
   });
   it('has somebody for every talk, and hands for every step that is none', () => {
     const files = import.meta.glob<{ story: Story }>('../../src/one/stories/*/*.ts', { eager: true }), quests = new Visit(new City(shelf()), shelf()).quests.book;
-    for (const [path, { story }] of Object.entries(files)) { const q = quests.get(story.quest)!; expect(q, path).toBeTruthy(); expect(story.roles[story.giver], path).toBeTruthy(); /* (what waits for a later mission is not played yet) */ for (const s of q.steps) { if (s.waits) break; if (!s.goal.talk) expect(story.acts?.[s.id], `${path} ${s.id}`).toBeTruthy(); } }
+    for (const [path, { story }] of Object.entries(files)) { const q = quests.get(story.quest)!; expect(q, path).toBeTruthy(); expect(story.roles[story.giver], path).toBeTruthy(); /* (what waits for a later mission is not played yet) */ for (const s of q.steps) { if (s.waits) break; /* (to go to a place is done by being there: it only has to be named) */ const there = s.goal.do === 'go' && story.places[String(s.goal.at)]; if (!s.goal.talk) expect(there || story.acts?.[s.id], `${path} ${s.id}`).toBeTruthy(); } }
   });
 });
