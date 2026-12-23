@@ -39,7 +39,7 @@ export default [
     await goes('up again and over', [[-41.15, -73.2], [-41.15, -80.6], [-50, -82], [-59, -82]], 67.8); await goes('and down to the quay', [[-59.2, -80.4], [-61.2, -72.2]], 64);
     await w.leaps('the far end', [-40.8, 67.9, -82], w.EAST, 63);
     // (over a parapet lies the river: he may fall in, and has to come out again by himself, on to the quay)
-    for (const [what, z, to, out] of [['southern', -81, w.SOUTH, -70], ['northern', -83, w.NORTH, -98]]) { await w.leaps(`the ${what} parapet`, [-50, 67.9, z], to, 59); await w.e.walk(-63, out, 1, 16, { flat: true }); const v = await w.is(); w.check(`${what}: out of the water and up on the quay`, v.y > 63.8 && v.st !== 'swim', w.text(v)); }
+    for (const [what, z, to, out] of [['southern', -81, w.SOUTH, -70], ['northern', -83, w.NORTH, -98]]) { await w.leaps(`the ${what} parapet`, [-50, 67.9, z], to, 59); await w.e.walk(-63, out, 1, 7, { flat: true }); /* (from a boat it is a leap up) */ for (let i = 0; i < 3 && (await w.is()).y < 63.8; i++) { await w.p.keyboard.down('KeyW'); await w.key('Space', 80); await w.wait(900); await w.p.keyboard.up('KeyW'); await w.e.walk(-63, out, 1, 4, { flat: true }); } const v = await w.is(); w.check(`${what}: out of the water and up on the quay`, v.y > 63.8 && v.st !== 'swim', w.text(v)); }
   }],
   ['dice', 110, async (w) => {
     // (he sits down, plays once and gets up; then he sits down again and opens the pause menu first. Both times he has to walk away by himself)

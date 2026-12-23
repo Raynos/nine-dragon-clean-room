@@ -18,7 +18,7 @@ const plays = (key, what) => async (w) => {
   const second = there; if (!there) { if (!(await w.arrives('temple-street/stop'))) return; there = true; }
   await w.p.evaluate((id) => { const { quests: q } = window.one.visit; for (const m of ['m7', 'm8', 'm9']) if (!q.done(m)) q.save.over.push({ id: m, how: 'done' }); q.save.over = q.save.over.filter((x) => x.id !== id); for (const k of Object.keys(q.save.chose)) if (k.startsWith(`${id}.`)) delete q.save.chose[k]; delete q.save.on[id]; delete q.save.past[id]; }, ID);
   // (a story that was over when the page opened has not made what it is played with: it begins anew with a new visit)
-  if (second) { await w.wait(1500); await w.again('from the beginning'); }
+  if (second) { const [x, z] = on(0.6, 5); await w.put([x, 110.1, z], w.NORTH, 4000); await w.again('from the beginning'); }
   const [x0, z0] = on(-0.5, 6.5); await w.put([x0, 110.1, z0], w.NORTH, 2000); let v = await until(w, (x) => x.shown.includes('chor-daughter'), 30);
   if (!w.check('she is behind the barrels, and he in the road', v.shown.includes('chor-daughter') && v.shown.includes('mr-chor'), said(v))) return; const was = v;
   await w.e.walk(...on(-2.3, 2.6), 0.5, 9, { flat: true }); v = await until(w, (x) => x.use === 'Talk', 5); if (!w.check('she can be spoken to', v.use === 'Talk', said(v))) return;

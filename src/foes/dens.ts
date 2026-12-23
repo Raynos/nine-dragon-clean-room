@@ -68,6 +68,7 @@ const EDGE = 7, NEAREST = 4.5; export const DUE = 12;
 /** s: so long he can keep a gang away by looking at its place. After that it walks in (`entry`) */
 export const PATIENCE = 10;
 /** m: a man who appears farther off than this is a few dots in the picture */
+/** so far (m) from their ground he has to be before a gang comes back that kept off it for a story */ const LEFT = 12;
 const SEEN = 45;
 
 export class Dens {
@@ -78,7 +79,7 @@ export class Dens {
   /** Until his first win a gang does not come at him together: one steps up, and the next when that one is down or after so many seconds. 0: all at once */
   steps: (() => number) | null = null; private readonly next = new Map<string, number>();
   /** A story has their ground for itself now: these camps don't come and don't wake, and whoever stands there goes once nobody looks */
-  readonly rests = new Set<string>();
+  readonly rests = new Set<string>(); /** those who kept off, until he has left their ground: they don't stand there all at once as the story ends */ private readonly away = new Set<string>();
   private live = new Map<string, Camp>();
   constructor(private fight: Fight, dens: readonly Den[]) { for (const den of dens) this.add(den); }
   add(den: Den): void { if (!this.live.has(den.id)) this.live.set(den.id, { den, foes: [], clearedAt: -Infinity, in: false, dead: new Set(), deadAt: 0, left: new Map(), first: true, engage: !!den.coming, retryAt: 0, tries: 0 }); }
@@ -162,7 +163,8 @@ export class Dens {
     for (const d of this.live.values()) {
       const far = outside(h, d.den.box), rests = this.rests.has(d.den.id);
       if (rests && d.in && !d.foes.some((x) => x.alive && (x.awake || (Math.hypot(h.x - x.pos.x, h.y - x.pos.y, h.z - x.pos.z) < SEEN && f.seesAt(x.pos))))) this.empty(d);
-      if (!rests && !d.in && far < FOES.spawnFrom && this.ready(d, far)) this.fill(d);
+      if (rests) this.away.add(d.den.id); else if (far >= LEFT) this.away.delete(d.den.id);
+      if (!rests && !this.away.has(d.den.id) && !d.in && far < FOES.spawnFrom && this.ready(d, far)) this.fill(d);
       // (in a street camp who gave up is out of it like the dead: he goes with the others, and they come back without him)
       if (d.in && d.den.wounds) for (const x of d.foes) if (x.yielded && x.place >= 0) this.remember(d, x.place);
       // the hero is well away, or the ground under one of them has gone with its cell: all of them, till next time
