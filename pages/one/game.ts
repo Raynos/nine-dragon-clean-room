@@ -25,6 +25,7 @@ import { HisSounds } from '../../src/audio/his-sounds';
 import { fightCues } from '../../src/audio/fight-cues';
 import { Worn } from '../../src/faces/worn';
 import * as THREE from 'three/webgpu';
+import { MovesBody, movesOf, register } from '../../src/moves/page/body';
 import { FoeBody, HeroBody, lookIn, roleOf } from '../../src/yard/bodies';
 import { heroParts, partsOf, type Parts } from '../../src/yard/parts';
 import { Contact } from '../../src/yard/contact';
@@ -55,7 +56,7 @@ export class OneGame implements PlayedGame {
   /** where he is drawn */ readonly feet: Vec;
   private readonly was: Vec; private readonly framing: Framing; private readonly fall: FallCam; private readonly sight: Sight; private readonly way: WayBack; private readonly body: HeroBody; private readonly walk: FightControls;
   private readonly foes = new Map<Foe, FoeBody>(); /** bodies of men who are gone, for the next of their kind. New ones at every try filled the page until it stood still: whatever lights a body keeps it */ private readonly spare: FoeBody[] = []; private readonly worn = new WeakMap<Foe, Parameters<Game['wears']>[1]>(); private readonly shown = new Set<Parameters<Game['wears']>[1]>();
-  private readonly blur = new SteelBlur(); private readonly contact: Contact; private readonly looked = { x: 0, y: 0 }; private hooks = new CarHooks();
+  private readonly blur = new SteelBlur(); private readonly contact: Contact; /** what the bosses taught him, on his body */ private readonly taught: MovesBody; private readonly looked = { x: 0, y: 0 }; private hooks = new CarHooks();
 
   private constructor(readonly id: string, readonly screen: Screen, readonly view: Scenery, readonly parts: PlaceParts, phys: Physics, readonly drift: Drift, readonly input: Input, readonly told: Told, readonly start: Mark, made?: Parts, private readonly comes?: Comes) {
     this.phys = phys; this.marks = parts.marks; this.lowest = Math.min(...Object.values(parts.marks).map((m) => m.at.y)); const { ground } = parts, spawn = { ...start.at };
@@ -72,7 +73,7 @@ export class OneGame implements PlayedGame {
     this.hooks.give(this.hero); // (the fight has its own to give, and sets them first)
     const { fight } = this; this.hero.vital = { get hp() { return fight.fighter.hp; }, set hp(v: number) { fight.fighter.hp = v; }, get max() { return fight.fighter.maxHp; } } as Carrier['vital']; fight.fighter.drawn = 'melee';
     this.kit = new Kit(fight, true); this.framing = new Framing(this.cam, fight); this.fall = new FallCam(this.hero, this.cam); this.sight = new Sight(hookPicture()); this.back = new Back(this.hero, () => start); this.back.aboard = () => this.way.find(); this.back.fight = this.fight; feel(fight, this.cam);
-    this.body = new HeroBody(fight, 'hero', made); this.him = this.body.body; this.contact = new Contact(fight, view.flash); this.scene.add(this.him.group, this.sight.group, this.blur.mesh, this.contact.group); /* (what one sees through writes no slopes over the floor behind it, or that is shaded in specks) */ this.contact.clears(view.dark, this.blur.mesh); this.light.edge?.on(this.him.group);
+    this.body = new HeroBody(fight, 'hero', made); this.him = this.body.body; register(); this.taught = new MovesBody(this.body, () => movesOf(this.fight.moves)); this.contact = new Contact(fight, view.flash); this.scene.add(this.him.group, this.sight.group, this.blur.mesh, this.contact.group); /* (what one sees through writes no slopes over the floor behind it, or that is shaded in specks) */ this.contact.clears(view.dark, this.blur.mesh); this.light.edge?.on(this.him.group);
     this.sounds = new HisSounds(this.hero, told.audio); fightCues(fight, told.audio); this.walk = walks(input);
     this.born = new Set(phys.platforms.keys()); this.was = { ...spawn }; this.feet = { ...spawn }; this.cam.yaw = start.facing + Math.PI;
   }
@@ -159,7 +160,7 @@ export class OneGame implements PlayedGame {
     // (he and the car stand level in the rules; what sways is the picture, round the car's own length and breadth)
     const sway = this.parts.sways?.(dt), n = Math.sin(lens.look.yaw), m = Math.cos(lens.look.yaw), tilt = sway ? sway.pitch * m + sway.roll * n : 0, roll = sway ? sway.roll * m - sway.pitch * n : 0;
     c.position.set(lens.eye.x, lens.eye.y + (sway?.lift ?? 0), lens.eye.z); c.rotation.set(lens.look.pitch + tilt, lens.look.yaw, (lens.roll ?? 0) + roll, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
-    this.body.st.armed = this.armed && this.hero.swordFree; const own = p?.body?.(gone); if (own) this.him.update(gone, own); else this.body.draw(gone, feet); this.him.group.visible = lens.hero !== false; this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
+    this.body.st.armed = this.armed && this.hero.swordFree; const own = p?.body?.(gone); this.taught.quiet = !!own; if (own) this.him.update(gone, own); else this.body.draw(gone, feet); this.him.group.visible = lens.hero !== false; this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
     const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world);
     // (a man he could hook has no ring on him, until it is he whom the hook would take)
     const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !given && !own && (p?.hands ?? 'all') === 'all'; this.sight.update(dt, hero, cam, c.aspect, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);

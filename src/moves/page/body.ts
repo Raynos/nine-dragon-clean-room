@@ -7,7 +7,7 @@ import type { HeroActionName, HeroState } from '../../hero/state';
 import { type FoeBody, HeroBody, SWORD } from '../../yard/bodies';
 import { TIMES } from '../../yard/times';
 import { CLIP_OF, CLIPS, HIS, type MoveClip } from '../clips';
-import type { Moves } from '../moves';
+import { Moves } from '../moves';
 import type { HalfStep, Stoop, Swerve } from '../arts/forms';
 import { Slide } from '../arts/slide';
 import { Stop } from '../arts/stop';
@@ -38,16 +38,22 @@ export function dress(foe: Foe, body: FoeBody): FoeBody {
 
 /** the Draw goes on from where the heavy blow was held: raised, this far through its wind-up */
 export const RAISED = phaseOf(HEAVY.commit?.[0] ?? HEAVY.wind, HEAVY.wind, HEAVY.active, HEAVY.end);
+/** The moves of a fight, whatever a boss has laid over them (moves/layer.ts); null: he knows none */
+export function movesOf(layer: unknown): Moves | null { for (let l = layer as { inner?: unknown; own?: unknown } | null | undefined; l; l = (l.inner ?? l.own) as typeof l) if (l instanceof Moves) return l; return null; }
+const artsOf = (m: Moves) => ({ slide: m.arts.find((a) => a.id === 'slide') as Slide, stop: m.arts.find((a) => a.id === 'stop') as Stop, steps: m.arts.filter((a) => a.id === 'half-step' || a.id === 'swerve') as (HalfStep | Swerve)[], stoop: m.arts.find((a) => a.id === 'stoop') as Stoop });
 export class MovesBody {
   /** seconds since a blow met the planted blade, and how far into listening he is */
   private met = 9; private low = 0; private up = 0; private was = { x: 0, z: 0 };
-  constructor(readonly inner: HeroBody, m: Moves) {
-    const slide = m.arts.find((a) => a.id === 'slide') as Slide, stop = m.arts.find((a) => a.id === 'stop') as Stop, steps = m.arts.filter((a) => a.id === 'half-step' || a.id === 'swerve') as (HalfStep | Swerve)[], stoop = m.arts.find((a) => a.id === 'stoop') as Stoop, { body } = inner, update = body.update.bind(body), f = m.fight.fighter;
-    m.on((e) => { if (e.type === 'did' && (e.id === 'stop' || e.id === 'listen')) this.met = 0; });
+  /** somebody else says how he stands (a film, a beat's own body): then nothing is added */ quiet = false;
+  /** `now`: his moves. A function where they change, from one place or boss to the next */
+  constructor(readonly inner: HeroBody, now: Moves | (() => Moves | null)) {
+    const { body } = inner, update = body.update.bind(body), heard = new WeakSet<Moves>(), known = new WeakMap<Moves, ReturnType<typeof artsOf>>();
+    const has = (m: Moves): ReturnType<typeof artsOf> => { let all = known.get(m); if (!all) known.set(m, (all = artsOf(m))); if (!heard.has(m)) { heard.add(m); m.on((e) => { if (e.type === 'did' && (e.id === 'stop' || e.id === 'listen')) this.met = 0; }); } return all; };
     const clip = (st: HeroState, name: MoveClip, u: number) => { st.action = null; st.clip = { name: name as never, u }; };
     body.update = (dt: number, st: HeroState) => {
       this.met += dt;
-      const run = slide.run, held = stop.stance !== null || this.met < 0.4;
+      const m = typeof now === 'function' ? now() : now; if (!m || this.quiet) { this.was = { x: st.pos.x, z: st.pos.z }; update(dt, st); return; }
+      const { slide, stop, steps, stoop } = has(m), f = m.fight.fighter, run = slide.run, held = stop.stance !== null || this.met < 0.4;
       this.up = held ? Math.min(1, this.up + dt / 0.09) : 0;
       this.low = stop.stance === 'listen' && this.met > 0.5 ? Math.min(1, this.low + dt / 0.3) : Math.max(0, this.low - dt / 0.08);
       if (run) {
