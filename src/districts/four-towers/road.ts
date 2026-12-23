@@ -1,0 +1,69 @@
+// Tower Road itself: the floor, the railing over the drop, clipped trees in boxes, benches, and the basin. Everything here is clean, straight and far apart.
+import type { Block } from '../../look/kit/block';
+import type { RGB } from '../../look/green/green';
+import type { Shape, V3 } from '../../look/parts/shape';
+import { dice } from '../../look/stand/street';
+import { between, plain } from '../../look/things/make';
+import { A, BASIN, BENCHES, EDGE, RAFT, ROAD, STAIR, STEPS, TREE, TREES, Y, edge } from './plan';
+import { BAND, BRONZE, COVE, JADE, PALE, WALL, WARM } from './stone';
+
+/** Slabs 1.6 m long from the railing to the steps, a dark band along either side, and a fine line of bronze beside each */
+export function paving(wet: Shape): void {
+  const r = dice(191), n = Math.round((ROAD.to - ROAD.from) / 1.6), y = Y + .018;
+  const flat = (x0: number, x1: number, z0: number, z1: number, X0: number, X1: number, by: typeof PALE, up = 0): void => wet.quad([x0, y + up, z1], [x1, y + up, z1], [X1, y + up, z0], [X0, y + up, z0], by, { uv: [[x0, -z1], [x1, -z1], [X1, -z0], [X0, -z0]] });
+  for (let i = 0; i < n; i++) {
+    const z0 = ROAD.from + (ROAD.to - ROAD.from) * i / n, z1 = ROAD.from + (ROAD.to - ROAD.from) * (i + 1) / n, a = edge(z0), b = edge(z1);
+    // (x0 and x1 at the southern end of the slab, X0 and X1 at its northern one)
+    flat(b - .2, b + 1.86, z0, z1, a - .2, a + 1.86, PALE); flat(b + 1.86, b + 2.16, z0, z1, a + 1.86, a + 2.16, BAND); flat(b + 2.16, b + 2.2, z0, z1, a + 2.16, a + 2.2, BRONZE);
+    for (let k = 0; k < 2; k++) { const m = between(r, .93, 1.06), u = (q: number, t: number): number => q + 2.2 + (ROAD.east - .34 - q - 2.2) * t; flat(u(b, k / 2), u(b, (k + 1) / 2), z0, z1, u(a, k / 2), u(a, (k + 1) / 2), { ...PALE, tint: [1.35 * m, 1.3 * m, 1.2 * m] }); }
+    flat(ROAD.east - .34, ROAD.east - .3, z0, z1, ROAD.east - .34, ROAD.east - .3, BRONZE); flat(ROAD.east - .3, ROAD.east, z0, z1, ROAD.east - .3, ROAD.east, BAND);
+  }
+  // the three steps and the platform before the lobby, with a line of light under each nosing
+  for (const [i, [x, top]] of STEPS.entries()) { if (!i) continue; const next = STEPS[i + 1]?.[0] ?? 140.1, was = STEPS[i - 1]![1];
+    wet.quad([x, top + .012, STAIR.to], [next, top + .012, STAIR.to], [next, top + .012, STAIR.from], [x, top + .012, STAIR.from], PALE, { u0: x, v0: 0 });
+    wet.quad([x - .012, was, STAIR.from], [x - .012, was, STAIR.to], [x - .012, top + .012, STAIR.to], [x - .012, top + .012, STAIR.from], PALE); wet.quad([x - .016, top - .04, STAIR.from], [x - .016, top - .04, STAIR.to], [x - .016, top - .024, STAIR.to], [x - .016, top - .024, STAIR.from], COVE); }
+  for (const z of [STAIR.from, STAIR.to]) for (const e of [z === STAIR.from ? -1 : 1]) wet.box([134.86, Y - .1, Math.min(z, z + e * .16)], [136.1, RAFT + .2, Math.max(z, z + e * .16)], WALL, { skip: 'y', bevel: .02 });
+}
+
+/** one straight run of the railing, along +x: piers of pale stone, and bronze between them, three rings to a bay */
+function railing(s: Shape, long: number, first: boolean): void {
+  const n = Math.max(1, Math.round(long / 3.1)), w = long / n;
+  for (let i = first ? 0 : 1; i <= n; i++) { s.box([i * w - .19, 0, -.19], [i * w + .19, 1.02, .19], WALL, { skip: 'y', bevel: .015 }); s.box([i * w - .24, 1.02, -.24], [i * w + .24, 1.12, .24], WALL, { bevel: .02 }); }
+  for (let i = 0; i < n; i++) { const a = i * w + .19, b = (i + 1) * w - .19, m = (a + b) / 2;
+    s.box([a, 0, -.13], [b, .2, .13], WALL, { skip: 'yxX', bevel: .015 }); s.box([a, .98, -.07], [b, 1.05, .07], BRONZE, { skip: 'xX', bevel: .012 }); s.box([a, .24, -.02], [b, .28, .02], BRONZE, { skip: 'xX' });
+    for (const k of [-1, 0, 1]) s.tube(Array.from({ length: 21 }, (_, j): V3 => { const t = j / 20 * Math.PI * 2; return [m + k * .78 + Math.cos(t) * .345, .63 + Math.sin(t) * .345, 0]; }), .014, BRONZE, 4);
+    for (const k of [-1.17, -.39, .39, 1.17]) s.box([m + k - .012, .28, -.012], [m + k + .012, .98, .012], BRONZE, { skip: 'yY' }); }
+}
+export const railRuns = (): { at: V3; turn: number; long: number }[] => EDGE.slice(1).map(([x, z], i) => { const [a, b] = EDGE[i]!; return { at: [a, Y, b], turn: Math.atan2(-(z - b), x - a) * 180 / Math.PI, long: Math.hypot(x - a, z - b) }; });
+export function rails(s: Shape): void { for (const [i, { at, turn, long }] of railRuns().entries()) s.at(at, turn, () => railing(s, long, !i)); }
+
+const DARK = plain([.012, .03, .012], { wet: 0, grime: .2 }), LEAF: readonly RGB[] = [[.66, .92, .48], [.58, .84, .44], [.74, .96, .5]], BARK: RGB = [.24, .18, .13];
+/** a crown cut to a cube with soft edges, on a straight clean trunk */
+function tree(b: Block, x: number, z: number, seed: number): void {
+  const s = b.walls, g = b.leaves, r = dice(seed * 71 + 3), h = TREE.half, foot = Y + .58, low = Y + 1.95, H = .66, top = low + H * 2, tint = LEAF[seed % 3]!;
+  s.box([x - h, Y, z - h], [x + h, Y + .6, z + h], WALL, { skip: 'y', bevel: .03 }); s.box([x - h - .01, Y + .06, z - h - .01], [x + h + .01, Y + .1, z + h + .01], BRONZE, { skip: 'yY' }); s.box([x - h + .09, Y + .6, z - h + .09], [x + h - .09, Y + .604, z + h - .09], DARK, { skip: 'yxXzZ' });
+  g.stem([[x, foot, z], [x + .01, foot + .7, z], [x, low + .3, z]], .045, BARK, { sides: 7 }); s.box([x - H + .1, low + .08, z - H + .1], [x + H - .1, top - .08, z + H - .1], DARK, { bevel: .1 });
+  const leaf = (at: V3, N: V3, long: number, open: number): void => { const k = between(r, .74, 1.25); g.leaf({ at, long: long * between(r, .75, 1.2), kind: 'small', near: 0, yaw: Math.atan2(N[2], N[0]) + between(r, -1.2, 1.2), rise: N[1] * .8 + between(r, -.3, .6), droop: between(r, .1, .7), roll: between(r, -.6, .6), fold: .25, tint: [tint[0] * k, tint[1] * k, tint[2] * k], open, sway: .1, beat: r(), out: N, round: .7 }); };
+  for (let i = 0; i < 1300; i++) {
+    const f = i % 6, a = between(r, -1, 1), c = between(r, -1, 1), soft = (v: number): number => v * (1 - .06 * Math.max(0, Math.abs(a) + Math.abs(c) - 1.2)), e = f % 2 ? 1 : -1, q = H + between(r, -.05, .025);
+    const [px, py, pz]: V3 = f < 2 ? [e * soft(q), a * H, c * H] : f < 4 ? [a * H, c * H, e * soft(q)] : [a * H, e * soft(q), c * H], N: V3 = f < 2 ? [e, .25, 0] : f < 4 ? [0, .25, e] : [0, e, 0];
+    leaf([x + px, low + H + py, z + pz], N, .1, f === 4 ? .3 : .55 + .4 * (py + H) / (2 * H)); }
+  // moss, and a lamp in it that lights the crown from below
+  for (let i = 0; i < 150; i++) leaf([x + between(r, -h + .1, h - .1), Y + .6, z + between(r, -h + .1, h - .1)], [0, 1, 0], .07, .7);
+}
+/** a bench: one slab of stone on two bronze feet, a warm line under it */
+function bench(s: Shape, x: number, z: number): void { s.box([x - .24, Y + .4, z - .95], [x + .24, Y + .5, z + .95], WALL, { bevel: .02 }); for (const e of [-1, 1]) s.box([x - .17, Y, z + e * .62 - .05], [x + .17, Y + .4, z + e * .62 + .05], BRONZE, { skip: 'yY' }); s.box([x - .03, Y + .385, z - .8], [x + .03, Y + .4, z + .8], COVE, { skip: 'Y' }); }
+/** the basin's stone: its rim is a hand wide, and the water stands level with it (its sheet is drawn in water.ts) */
+function basin(s: Shape): void {
+  const { x0, x1, z0, z1, high } = BASIN, t = .15, y = Y + high;
+  for (const [a, b, c, d] of [[x0, x0 + t, z0, z1], [x1 - t, x1, z0, z1], [x0 + t, x1 - t, z0, z0 + t], [x0 + t, x1 - t, z1 - t, z1]] as const) s.box([a, Y, c], [b, y, d], WALL, { skip: 'y', bevel: .012 });
+  s.box([x0 - .012, Y + .07, z0 - .012], [x1 + .012, Y + .11, z1 + .012], BRONZE, { skip: 'yY' }); s.quad([x0, y - .06, z1], [x1, y - .06, z1], [x1, y - .06, z0], [x0, y - .06, z0], JADE);
+}
+/** the one still water: it stands brim-full, and nothing moves it */
+export function water(wet: Shape): void { const { x0, x1, z0, z1, high } = BASIN, y = Y + high - .008, t = .15; wet.quad([x0 + t, y, z1 - t], [x1 - t, y, z1 - t], [x1 - t, y, z0 + t], [x0 + t, y, z0 + t], { scan: 'plain', tint: [.5, .56, .6], metal: 1, wet: 1, grime: 0 }); }
+export const treeAt = (z: number): number => edge(z) + TREE.out;
+export function furniture(b: Block): void {
+  const s = b.walls; TREES.forEach((z, i) => tree(b, treeAt(z), z, i + 5)); for (const z of BENCHES) bench(s, treeAt(z) - .1, z); basin(s);
+  for (const z of [-143.2, -130.4, -117.2]) s.lamp({ at: [treeAt(z) + .3, Y + .8, z], colour: WARM, power: 16, reach: 5, kind: 'lamp' });
+  s.lamp({ at: [(BASIN.x0 + BASIN.x1) / 2, Y + .9, A.z], colour: [.8, .92, 1], power: 12, reach: 4, kind: 'lamp' });
+}

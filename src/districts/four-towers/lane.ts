@@ -1,0 +1,42 @@
+// The servants' side. A garden wall closes the gap between the first two towers, with a climber over it and one small green door that stands ajar; behind it is the
+// lane where a hundred and forty people work: pipes, sheets on lines, crates, a hatch out of the kitchen. Nothing here can be seen from the road but the door.
+import type { Block } from '../../look/kit/block';
+import type { Shape } from '../../look/parts/shape';
+import { DOOR, LANE, ROCK } from './plan';
+import { BRONZE, BULB, COVE, DOORGREEN, PLASTER, TILES, WALL, YARD } from './stone';
+
+const { x0, x1, z0, z1, high } = LANE;
+/** the kitchen's hatch in the lane's north wall: its middle, half its width */
+export const HATCH = { x: 149.5, half: 1.3, from: .98, to: 2.05 } as const;
+export function laneFloor(wet: Shape): void { for (let x = x0 - .3; x < x1; x += 2.2) wet.quad([x, ROCK + .016, z1], [Math.min(x1, x + 2.2), ROCK + .016, z1], [Math.min(x1, x + 2.2), ROCK + .016, z0], [x, ROCK + .016, z0], { ...YARD, wet: Math.round(x) % 3 ? .45 : .9 }, { u0: x, v0: 0 }); }
+
+/** the wall to the road: smooth on that side, bare brickwork on this one */
+function gardenWall(s: Shape): void {
+  const { x, z, wide, high: h } = DOOR, a = z - wide / 2, b = z + wide / 2, far = x + .3, y = ROCK;
+  for (const [c, d] of [[z0 - .3, a], [b, z1 + .3]] as const) s.box([x, y, c], [far, y + high, d], WALL, { skip: 'y' }); s.box([x, y + h, a], [far, y + high, b], WALL); s.box([x - .06, y + high, z0 - .3], [far + .06, y + high + .12, z1 + .3], WALL, { bevel: .02 });
+  for (const q of [a, b]) s.box([x - .02, y, q - .04], [far + .02, y + h, q + .04], DOORGREEN, { skip: 'y' }); s.box([x - .02, y + h - .06, a], [far + .02, y + h, b], DOORGREEN);
+  // the leaf stands open, against the wall inside; a brass plate for the hand
+  s.at([far + .02, y, a + .02], -8, () => { s.box([0, .03, -.045], [wide - .08, h - .08, 0], DOORGREEN, { bevel: .008 }); s.box([wide - .3, .95, 0], [wide - .18, 1.25, .008], BRONZE); });
+}
+export function lane(b: Block): void {
+  const s = b.walls, y = ROCK; gardenWall(s);
+  // its two long walls, tiled as high as a tray is carried
+  for (const [z, turn] of [[z1, 180], [z0, 0]] as const) s.at([(x0 + x1) / 2, y, z], turn, () => {
+    const l = (x1 - x0) / 2, hole = z === z0 ? HATCH.x - (x0 + x1) / 2 : NaN, part = (a: number, c: number, lo = 0, hi: number = high): void => { if (lo < 1.5) s.box([a, lo, -.14], [c, Math.min(1.5, hi), .02], TILES, { skip: 'zxXy' }); if (hi > 1.5) s.box([a, Math.max(1.5, lo), -.14], [c, hi, 0], PLASTER, { skip: 'zxXy' }); };
+    if (Number.isNaN(hole)) part(-l, l); else { part(-l, hole - HATCH.half); part(hole + HATCH.half, l); part(hole - HATCH.half, hole + HATCH.half, 0, HATCH.from); part(hole - HATCH.half, hole + HATCH.half, HATCH.to); }
+    s.box([-l, high, -.24], [l, high + .08, .06], WALL, { skip: 'xX' });
+  });
+  // the kitchen's hatch: a counter of steel, light and steam behind it, a tin roof over it
+  s.at([HATCH.x, y, z0], 0, () => { const h = HATCH.half; s.box([-h - .05, HATCH.from - .05, -.5], [h + .05, HATCH.from, .34], { scan: 'plain', tint: [.42, .43, .44], metal: 1, wet: .5, grime: .4 }, { bevel: .01 }); s.quad([-h, HATCH.from, -.5], [h, HATCH.from, -.5], [h, HATCH.to, -.5], [-h, HATCH.to, -.5], { scan: 'plain', tint: [1, .66, .36], glow: .05 }); for (let i = 0; i < 6; i++) s.box([-h + .2 + i * .42, HATCH.from + .62, -.46], [-h + .5 + i * .42, HATCH.from + .8, -.3], { scan: 'plain', tint: [.7, .7, .66], wet: .9 }); s.lamp({ at: [0, 1.9, .5], colour: BULB, power: 44, reach: 7, kind: 'room' }); });
+  b.draw('roof', [HATCH.x, y + 2.6, z0 + .02], 0, { seed: 4, wide: 3 });
+  // pipes up the walls, and what is delivered in the morning
+  for (const [x, seed] of [[139.4, 3], [143.8, 8], [155.2, 5], [160.4, 12]] as const) b.draw('pipes', [x, y + .1, z0 + .03], 0, { seed, high: 8.5 });
+  for (const [x, seed] of [[141.6, 6], [147, 9], [157.6, 2]] as const) b.draw('pipes', [x, y + .1, z1 - .03], 180, { seed, high: 8.8 });
+  for (const [x, z, part, seed] of [[138.3, z1 - .35, 'crates', 4], [139.1, z1 - .35, 'crates', 7], [144.9, z1 - .4, 'carton', 3], [145.5, z1 - .42, 'carton', 8], [153.4, z0 + .35, 'gas', 2], [153.8, z0 + .35, 'gas', 5], [158.9, z1 - .4, 'crates', 11], [156.4, z0 + .36, 'basket', 3], [157.1, z0 + .36, 'basket', 9]] as const) b.draw(part, [x, y, z], seed * 7 % 11 - 5, { seed });
+  // the houses' linen, on lines from wall to wall, one behind the other
+  [138.6, 142.2, 146.4, 151.8, 154.6, 158.2].forEach((x, i) => b.draw('line', [x, y + 4.5 + (i % 3) * .9, z0 + .1], -90, { seed: 21 + i * 4, to: [z1 - z0 - .2, .15, 0] }));
+  // bare bulbs on iron arms
+  for (const x of [137.6, 144.2, 155.8, 161.2]) s.at([x, y, z1], 180, () => { s.tube([[0, 2.75, 0], [0, 2.9, .3], [0, 2.8, .45]], .014, DOORGREEN, 6); s.box([-.035, 2.68, .415], [.035, 2.78, .485], { ...COVE, glow: .6 }); s.lamp({ at: [0, 2.65, .5], colour: BULB, power: 26, reach: 7, kind: 'lamp' }); });
+  // what grows over the wall to the road
+  b.draw('climber', [DOOR.x, y + high + .1, z1 - .55], -90, { seed: 7, wide: 1.5, high: 2.4 }); b.draw('climber', [DOOR.x, y + high + .1, z0 + .55], -90, { seed: 10, wide: 1.7, high: 1.1 });
+}
