@@ -67,7 +67,7 @@ export class BigMap {
   }
   /** the window takes the shape of the street: as wide and as high as there is room, and no more black round it than it needs */
   private frames({ on, turned }: Look): void {
-    const x = on.x1 - on.x0 + 2 * EDGE, z = on.z1 - on.z0 + 2 * EDGE, shape = turned ? z / x : x / z, small = innerWidth <= 700, wide = small ? this.root.clientWidth - 24 : Math.min(innerWidth - 80, 1500), high = innerHeight * (innerHeight <= 500 ? 0.62 : 0.68);
+    const x = on.x1 - on.x0 + 2 * EDGE, z = on.z1 - on.z0 + 2 * EDGE, shape = turned ? z / x : x / z, low = innerHeight <= 500, small = innerWidth <= 700 || low, wide = small ? this.root.clientWidth - 24 : Math.min(innerWidth - 80, 1500), high = low ? innerHeight - 104 : innerHeight * 0.68;
     const w = small ? wide : Math.max(Math.min(560, wide), Math.min(wide, high * shape)); this.canvas.style.width = `${Math.round(w)}px`; this.canvas.style.height = `${Math.round(Math.max(Math.min(300, high), Math.min(high, w / shape)))}px`;
   }
   shut(): void { if (this.on) this.turn(); }

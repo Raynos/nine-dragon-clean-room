@@ -38,6 +38,6 @@ export class Compass {
   private drawTasks(p: Vec): void {
     const q = followed(this.mmo), tasks = [...(q ? [asTask(q)] : []), ...this.mmo.tasks].slice(0, 3);
     const far = (at?: Vec | null): string => (at ? `${Math.round(Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z))} m` : ''), is = JSON.stringify(tasks.map((t) => [t, far(t.at)])); if (is === this.tasksAre) return; this.tasksAre = is;
-    this.tasks.replaceChildren(...tasks.map((t) => h('section', t.kind, h('div', 'mmo-main', h('strong', 'mmo-quest', t.name), h('span', 'mmo-far', far(t.at))), ...t.lines.map((l) => h('p', l.done ? 'done' : l.above ? 'above' : '', h('span', '', l.text), ...(l.of !== undefined ? [h('b', '', `${l.have ?? 0}/${l.of}`)] : []))))));
+    this.tasks.replaceChildren(...tasks.map((t) => h('section', `${t.kind}${t.id === 'board' ? ' idle' : ''}`, h('div', 'mmo-main', h('strong', 'mmo-quest', t.name), h('span', 'mmo-far', far(t.at))), ...t.lines.map((l) => h('p', l.done ? 'done' : l.above ? 'above' : '', h('span', '', l.text), ...(l.of !== undefined ? [h('b', '', `${l.have ?? 0}/${l.of}`)] : []))))));
   }
 }
