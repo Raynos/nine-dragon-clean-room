@@ -9,7 +9,8 @@ import { Indoors, SPARE } from '../../src/zone/city/indoors';
 import { TOWERS as ROW } from '../../src/districts/porters-row/plan';
 import { TOWERS as MARKET } from '../../src/districts/west-market/plan';
 import type { Finds } from '../../src/zone/finds';
-import { SHELF } from '../../src/districts/west-market/where';
+import { HOUSES } from '../../src/districts/west-market/stalls';
+import { SHELF, east, spot } from '../../src/districts/west-market/where';
 
 const all = Object.entries(import.meta.glob<readonly RoomCard[]>('../../src/districts/*/indoors.ts', { eager: true, import: 'indoors' })).flatMap(([path, rooms]) => rooms.map((c) => ({ of: path.split('/').at(-2)!, id: c.id, c })));
 
@@ -43,7 +44,8 @@ describe.each(all)('$of/$id', ({ c }) => {
   it('has its floor and ceiling inside its own hull', () => { const h = hull(c); for (const b of solids(c)) expect(Math.abs(b.y - h.y) + b.hy).toBeLessThan(h.hy + 0.01); });
 });
 /** the solids of the city that rooms lie in so far, by district: each tower is one, from the shelf to its roof */
-const TOWERS: Readonly<Record<string, typeof ROW>> = { 'porters-row': ROW, 'west-market': MARKET };
+const houses = HOUSES.map((h) => { const at = (s: number, q: number): [number, number] => { const [x, , z] = spot(s, q); return [x, z]; }, [ax, az] = at(h.from, h.q), [bx, bz] = at(h.to, h.q + 0.3), long = Math.hypot(bx - ax, bz - az), yaw = Math.atan2(-(bz - az), bx - ax), e = east((h.from + h.to) / 2) * Math.PI / 180, back = Math.cos(yaw - e) < 0 ? 1 : -1; return { id: h.id, x: (ax + bx) / 2 + Math.sin(yaw) * h.deep / 2 * back, z: (az + bz) / 2 + Math.cos(yaw) * h.deep / 2 * back, hx: long / 2, hz: h.deep / 2, yaw: yaw * 180 / Math.PI, top: SHELF + h.top }; });
+const TOWERS: Readonly<Record<string, typeof ROW>> = { 'porters-row': ROW, 'west-market': [...MARKET, ...houses] };
 it.each(all)('$of/$id lies wholly inside one solid of the city', ({ of, c }) => {
   const h = hull(c), { out } = c.door, over = TOWERS[of]!.map((t) => { const a = t.yaw * Math.PI / 180; return Math.max(h.y + h.hy - t.top, SHELF - h.y + h.hy, ...[-1, 1].flatMap((i) => [-1, 1].flatMap((k) => { const x = h.x + Math.cos(out) * h.hx * i + Math.sin(out) * h.hz * k - t.x, z = h.z - Math.sin(out) * h.hx * i + Math.cos(out) * h.hz * k - t.z; return [Math.abs(Math.cos(a) * x - Math.sin(a) * z) - t.hx, Math.abs(Math.sin(a) * x + Math.cos(a) * z) - t.hz]; }))); });
   expect(Math.min(...over)).toBeLessThan(-0.2);

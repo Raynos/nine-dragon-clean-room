@@ -2,3 +2,5 @@
 .in-room .mmo-side, .in-room .mmo-signs, .in-room .mmo-pointer { visibility: hidden; }
 /* and the room says its name small, at the foot, and not for long */
 body.in-room .mmo-toast { top: auto; bottom: calc(var(--b) + 108px); margin-top: 0; min-width: 0; } body.in-room .mmo-toast strong { font-size: 22px; } body.in-room .mmo-toast.zone.on { animation: room-name 1.7s forwards; } @keyframes room-name { 0%, 72% { opacity: 1; } 100% { opacity: 0; } }
+/* no contract of the street is announced in here: it stands in the list when he comes out */
+body.in-room .mmo-toast.task { display: none; }

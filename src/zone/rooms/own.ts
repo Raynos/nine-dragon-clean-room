@@ -1,7 +1,7 @@
 // Things rooms have that no list of furniture has: a window with the street's light in it, and what only a tailor has. A card names them like any other thing (`it: windowOf(...)`).
 import { robe } from '../../look/doors/insides';
-import type { Shape } from '../../look/parts/shape';
-import { BRASS, CLOTHS, PAPER, STEEL, WOOD, between, dye, dyed, plain, turned, type RGB } from '../../look/things/make';
+import type { Shape, V3 } from '../../look/parts/shape';
+import { BARE, BLACK, BRASS, CLOTHS, PAPER, RED_WOOD, STEEL, WOOD, between, cloth, dye, dyed, plain, turned, type RGB } from '../../look/things/make';
 import type { Look } from '../../look/things/thing';
 
 const own = (name: string, size: readonly [number, number, number], draw: Look['draw']): Look => ({ kind: 'own', name, taste: [], use: 'none', size, draw });
@@ -42,3 +42,27 @@ export const halfCoat = (which: number): Look => own('half-made coat on a form',
   s.at([0, 1.6, 0], 0, () => { robe(s, which, 1.05, 0.03); turned(s, [0, 0, 0], [[0.05, -0.02], [0.045, 0.04], [0.02, 0.07], [0.028, 0.1], [0, 0.13]], WOOD, 10); const white = plain([0.75, 0.73, 0.66]); for (let i = 0; i < 15; i++) s.box([-0.05, -0.2 - i * 0.05, 0.128 + i * 0.002], [-0.044, -0.175 - i * 0.05, 0.136 + i * 0.002], white); for (let i = 0; i < 9; i++) s.box([-0.12 + i * 0.03, -0.42, 0.13], [-0.105 + i * 0.03, -0.414, 0.137], white); });
   s.tube([[-0.07, 1.3, 0.13], [-0.075, 1.52, 0.1], [-0.05, 1.62, 0.02], [0, 1.64, -0.05], [0.05, 1.62, 0.02], [0.08, 1.52, 0.1], [0.075, 1.2, 0.14]], 0.008, dye(BRASS, 1.4), 4);
 });
+/** wooden moulds for cakes on their nails, each cut with another pattern */
+export const mouldWall = (wide: number): Look => own('wall of cake moulds', [wide, 0.08, 1.05], (s, r: () => number) => {
+  const w = wide / 2, step = 0.2; for (const [row, y] of [0.78, 0.4, 0.02].entries()) { s.box([-w, y + 0.24, -0.04], [w, y + 0.265, -0.015], WOOD, { bevel: 0.004 }); for (let x = -w + 0.1 + row % 2 * 0.06; x < w - 0.06; x += step) { if (r() < 0.1) continue; const paint = dye(r() < 0.35 ? BARE : WOOD, between(r, 0.75, 1.15)), h = between(r, 0.052, 0.07), round = r() < 0.6; s.box([x - 0.013, y + 0.12, -0.012], [x + 0.013, y + 0.27, 0.012], paint, { bevel: 0.005 }); s.box([x - h, y, -0.014], [x + h, y + h * 2, 0.016], paint, { bevel: 0.012 }); const n = round ? 20 : 4, q = h * 0.72, cy = y + h; for (const [k, tint] of [[1, 0.16], [0.6, 0.34], [0.3, 0.14]] as const) { const at = (i: number): V3 => { const a = (i + (round ? 0 : 0.5)) / n * Math.PI * 2; return [x + Math.cos(a) * q * k, cy + Math.sin(a) * q * k, 0.0165 + (1 - k) * 0.001]; }; for (let i = 0; i < n; i++) s.quad([x, cy, at(0)[2]], at(i), at(i + 1), at(i + 1), plain([tint * 1.3, tint * 0.8, tint * 0.4])); } } }
+});
+/** a low cupboard for something to stand on */
+export const foot = (wide: number, deep: number, high: number): Look => own('low cupboard', [wide, deep, high], (s) => {
+  const w = wide / 2, d = deep / 2; s.box([-w + 0.02, 0, -d], [w - 0.02, 0.06, d - 0.03], BLACK); s.box([-w, 0.06, -d], [w, high - 0.03, d - 0.015], RED_WOOD, { bevel: 0.006 }); s.box([-w - 0.015, high - 0.03, -d], [w + 0.015, high, d], RED_WOOD, { bevel: 0.007 }); for (const k of [-1, 1]) { s.box([k < 0 ? -w + 0.03 : 0.01, 0.11, d - 0.016], [k < 0 ? -0.01 : w - 0.03, high - 0.08, d - 0.004], WOOD, { bevel: 0.006 }); turned(s, [k * 0.04, high * 0.55, d + 0.004], [[0, -0.011], [0.009, -0.007], [0.011, 0], [0.009, 0.007], [0, 0.011]], BRASS, 16); }
+});
+/** photographs drying on a string, each held by a peg */
+export const drying = (wide: number, seed = 0): Look => own('photographs on a string', [wide, 0.06, 0.3], (s, r: () => number) => {
+  const w = wide / 2, sag = (x: number): number => 0.27 - 0.05 * (1 - (x / w) ** 2); s.tube(Array.from({ length: 13 }, (_, i) => { const x = -w + wide * i / 12; return [x, sag(x), 0] as V3; }), 0.0016, BLACK, 5);
+  for (let x = -w + 0.12, i = seed; x < w - 0.06; x += 0.19, i++) { const y = sag(x), tilt = between(r, -5, 5); s.at([x, y, 0], tilt * 2, () => { const h = 0.17, a = 0.062; s.box([-a, -h, -0.001], [a, -0.008, 0.001], plain([0.62, 0.6, 0.55])); const z = 0.0016, q = (x0: number, y0: number, x1: number, y1: number, g: number, up = 0): void => { s.quad([x0, y0, z + up], [x1, y0, z + up], [x1, y1, z + up], [x0, y1, z + up], plain([g, g, g * 0.95])); }; q(-a + 0.007, -h + 0.007, a - 0.007, -0.015, 0.3 + i % 3 * 0.06); /* (always a door, and somebody before it) */ q(-0.026, -h + 0.02, 0.026, -0.05, 0.08, 0.0004); const n = 1 + (i * 7) % 3; for (let k = 0; k < n; k++) { const at = (k - (n - 1) / 2) * 0.026; q(at - 0.009, -h + 0.014, at + 0.009, -0.098 + (k + i) % 2 * 0.012, 0.16 + (k + i) % 3 * 0.16, 0.0008); q(at - 0.005, -0.096 + (k + i) % 2 * 0.012, at + 0.005, -0.082 + (k + i) % 2 * 0.012, 0.5, 0.0008); } s.box([-0.005, -0.02, -0.006], [0.005, 0.012, 0.006], BARE, { bevel: 0.002 }); }); }
+});
+/** cages for crickets on hooks under a shelf of wood, some with a cloth over them */
+export const cages = (wide: number): Look => own('cricket cages on hooks', [wide, 0.2, 0.42], (s, r: () => number) => {
+  const w = wide / 2; s.box([-w, 0.38, -0.1], [w, 0.405, 0.1], WOOD, { bevel: 0.005 }); for (let x = -w + 0.12; x < w - 0.08; x += 0.19) { const c = dyed([between(r, 0.24, 0.38), between(r, 0.17, 0.27), 0.1], { wet: 0.2 }), h = between(r, 0.1, 0.15), y = 0.27 - h, R = between(r, 0.045, 0.06); s.tube([[x, 0.38, 0], [x, 0.27, 0]], 0.0015, BRASS, 5); for (const q of [y, y + h]) turned(s, [x, q, 0], [[0, 0], [R + 0.004, 0], [R + 0.004, 0.008], [0, 0.0085]], c, 22); for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; s.tube([[x + Math.cos(a) * R, y, Math.sin(a) * R], [x + Math.cos(a) * R * 1.1, y + h / 2, Math.sin(a) * R * 1.1], [x + Math.cos(a) * R, y + h, Math.sin(a) * R]], 0.0017, c, 5); } if (r() < 0.35) turned(s, [x, y - 0.01, 0], [[R + 0.02, 0], [R + 0.012, h * 0.6], [R * 0.8, h + 0.02], [0, h + 0.03]], dye(dyed(CLOTHS[Math.floor(r() * CLOTHS.length)]!), 1.2), 18); }
+});
+/** a bench with a dark cloth over it down to the floor */
+export const draped = (wide: number, deep: number, high: number): Look => own('bench under a cloth', [wide, deep, high], (s) => {
+  const w = wide / 2, d = deep / 2, c = dyed([0.09, 0.03, 0.05]); s.box([-w + 0.02, 0, -d + 0.02], [w - 0.02, high - 0.01, d - 0.05], WOOD); s.quad([-w, high, d - 0.02], [w, high, d - 0.02], [w, high, -d], [-w, high, -d], c);
+  cloth(s, (u, v) => [-w + u * wide, high - v * (high - 0.02), d - 0.03 + Math.sin(u * wide * 26) * 0.014 * v + v * 0.012], Math.round(wide * 26), 6, c, { wide, tall: high }); for (const k of [-1, 1]) cloth(s, (u, v) => [k * (w + 0.004 + Math.sin(u * deep * 26) * 0.012 * v), high - v * (high - 0.02), k * (d - 0.02 - u * (deep - 0.02))], 10, 5, c, { wide: deep, tall: high });
+});
+/** a long tube on the ceiling, its foot at `up` */
+export const tube = (long: number, colour: RGB): Look => own('tube on the ceiling', [long, 0.12, 0.1], (s) => { const l = long / 2; s.box([-l, 0.05, -0.05], [l, 0.09, 0.05], STEEL, { bevel: 0.008 }); s.tube([[-l + 0.05, 0.025, 0], [l - 0.05, 0.025, 0]], 0.016, plain(colour, { glow: 0.9 }), 16, true); for (const k of [-1, 1]) s.box([k * (l - 0.03) - 0.02, 0, -0.02], [k * (l - 0.03) + 0.02, 0.05, 0.02], BLACK, { bevel: 0.004 }); });

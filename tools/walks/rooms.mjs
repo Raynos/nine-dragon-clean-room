@@ -71,7 +71,7 @@ export default [
   ['chased', 90, async (w) => {
     const gang = GANG;
     await w.put({ x: DOOR.x + 1.5, y: 250.2, z: DOOR.z + 6 }, w.SOUTH, 2500); let v = await now(w); for (let i = 0; i < 12 && !v.fighting; i++) { await w.p.keyboard.down('KeyW'); await w.wait(350); await w.p.keyboard.up('KeyW'); await w.wait(350); v = await now(w); } if (!w.check('somebody is after him', v.fighting, `${text(v)}, ${(await w.is(gang)).men} men`)) return;
-    await w.put(DOOR, w.WEST, 500); const q = await w.is(); w.check('the door says why it stays shut', /behind you/.test(q.use ?? ''), w.text(q)); await w.key('KeyE'); await w.wait(1500); w.check('and stays shut', !(await now(w)).room, text(await now(w)));
+    await w.put(DOOR, w.WEST, 500); const q = await w.is(); w.check('the door says why it stays shut', /^Not while/.test(q.use ?? ''), w.text(q)); await w.key('KeyE'); await w.wait(1500); w.check('and stays shut', !(await now(w)).room, text(await now(w)));
   }],
   ['mission', 150, async (w) => {
     // (they were behind him: he waits far off until they have let him go. The map doesn't travel in a fight)

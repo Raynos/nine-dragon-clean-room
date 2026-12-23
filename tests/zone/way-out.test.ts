@@ -19,6 +19,7 @@ const OUT: Readonly<Record<string, string>> = {
   'src/zone/open/explore.ts': 'ends by itself',
   'src/zone/open/food.ts': 'ends by itself',
   'src/zone/open/radio.ts': 'a finger turns the knob, and Let go can be tapped',
+  'src/zone/rooms/hands.ts': 'a finger drawn down over the picture, or 16 s of nothing; and Let go can be tapped wherever the button has no other use',
   'src/zone/open/rooms.ts': 'sitting has no lens of its own, so the stick stays and gets him up, and Get up can be tapped',
   'src/zone/stories/run.ts': 'the words\' own buttons',
   'src/zone/stories/side.ts': 'its question is a prompt one can tap, things on a shelf are buttons, and Get up is a button of its own',
