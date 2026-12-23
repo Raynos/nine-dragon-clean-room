@@ -37,6 +37,8 @@ export function byHand(b: Block): void {
   // the free sides of the houses: north of the first, over the alley, and to the yard
   for (const [i, h] of HOUSES.entries()) for (const south of [true, false]) { const z = south ? h.south + .06 : h.north - .06; if (i === 1 && south || i === 2 && !south) continue; const near = h.x - .1, far = h.x - h.deep * .92; facade(b, { left: [south ? far : near, z], right: [south ? near : far, z], from: SHELF + .1, top: h.top, seed: 31 + i * 2 + (south ? 1 : 0), reach: .6 }); }
   for (const a of ALLEYS) b.at([a.x, SHELF, a.z], 90, () => { s.box([-a.half, 0, -.15], [a.half, 3.4, .15], BRICK); s.box([-a.half, 3.4, -.24], [a.half, 3.55, .24], STONE); if (a.half > 1) { b.draw('door', [0, .05, .16], 0, { seed: 5, wide: 1.2, high: 2.4 }); s.lamp({ at: [0, 2.9, .8], colour: [1, .68, .38], power: 24, reach: 7, kind: 'lamp' }); } });
+  // the sheds' ground slab is the city's and sticks out a foot all round: a stone kerb over it
+  s.box([-235.55, SHELF - .05, -107.25], [-229.65, SHELF + .135, -99.95], STONE, { bevel: .03 });
   // the bolted gate to the deck behind the sixth engine: bars, and a bolt as thick as an arm
   b.at([GATE.x, SHELF, GATE.z], 90, () => { const w = GATE.wide / 2; for (const e of [-w, w]) s.box([e - .14, 0, -.14], [e + .14, 2.7, .14], RED, { bevel: .03 }); for (let x = -w + .3; x < w - .1; x += .24) s.tube([[x, .1, 0], [x, 2.45, 0]], .028, IRON, 5); for (const h of [.14, 1.2, 2.45]) s.box([-w, h - .05, -.045], [w, h + .05, .045], IRON); s.tube([[-1.1, 1.36, .12], [1.1, 1.36, .12]], .07, OCHRE, 8, true); for (const x of [-.8, .8]) s.box([x - .1, 1.22, .02], [x + .1, 1.5, .22], IRON, { bevel: .02 }); });
   // where the brake's lever stands, and the cable to its engine
