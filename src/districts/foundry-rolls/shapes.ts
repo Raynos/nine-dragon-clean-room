@@ -8,7 +8,7 @@ import { BRICK, IRON, RUST, STEEL, TIN, works } from '../foundry/works';
 import { AT, COOLING, FRAME, GLOWS, PIECE, ROLLS, SHOPS, STACKS, TABLE, TURN, WHEEL, byTable } from './where';
 
 /** m from the middle to each side that the paving is drawn, and bears him */
-const CUT = { ...STEEL, tint: [.52, .5, .48] as [number, number, number], grime: .6 }, BLUE = { ...IRON, tint: [.34, .4, .5] as [number, number, number], grime: .7 }, OCHRE = { scan: 'metal-flaking', tint: [1.1, .55, .09] as [number, number, number], grime: .8, wet: .2 }, TEAL = { scan: 'metal-flaking', tint: [.16, .4, .37] as [number, number, number], grime: .7, wet: .2 }, CHALK = { scan: 'plain', tint: [.5, .48, .44] as [number, number, number] }, WIDE = 8.6, HOT = [1, .3, .06] as const;
+const CUT = { ...STEEL, tint: [.17, .17, .175] as [number, number, number] }, BLUE = { scan: 'plain', tint: [.05, .062, .082] as [number, number, number], metal: .7, wet: .3 }, BROWN = { scan: 'plain', tint: [.13, .06, .035] as [number, number, number], metal: .4 }, OCHRE = { scan: 'metal-flaking', tint: [1.1, .55, .09] as [number, number, number], grime: .8, wet: .2 }, TEAL = { scan: 'metal-flaking', tint: [.16, .4, .37] as [number, number, number], grime: .7, wet: .2 }, CHALK = { scan: 'plain', tint: [.5, .48, .44] as [number, number, number] }, WIDE = 8.6, HOT = [1, .3, .06] as const;
 function floor(wet: Shape): void { const { from, to } = PIECE; ribbon(wet, from, to, -8.4, -6.2, 0, SLAB); ribbon(wet, from, to, 6.2, 8.4, 0, SLAB); ribbon(wet, from, to, -8.4, 8.4, -.015, SLAB); ribbon(wet, from, to, -6.2, 6.2, 0, PAVING); }
 /** the table: two beams on legs, rollers between them; in its middle the stand with two rolls, one over the other, and the wheel's shaft */
 function table(s: Shape): void {
@@ -28,8 +28,8 @@ function table(s: Shape): void {
 /** Bars that are done, in a bundle: square, close together, blue-black, their cut ends bright, two flat straps round them and three strokes of chalk */
 function bundle(s: Shape, many: number, seed: number): void {
   const { long, wide, step } = FRAME, n = 6, w = wide * 2 / n, top = many * step; for (let i = 0; i < many; i++) for (let k = 0; k < n; k++) {
-    const x = -wide + k * w, off = ((i * 7 + k * 5 + seed) % 5 - 2) * .012, outer = i === many - 1 || k === 0 || k === n - 1; if (outer) s.box([x + .006, i * step + .004, -long + off], [x + w - .006, (i + 1) * step - .004, long + off], (i * 3 + k + seed) % 5 ? BLUE : RUST, { bevel: .012, skip: 'zZ' });
-    for (const e of [-1, 1]) s.box([x + .006, i * step + .004, e > 0 ? long + off - .02 : -long + off], [x + w - .006, (i + 1) * step - .004, e > 0 ? long + off : -long + off + .02], CUT, { skip: e > 0 ? 'z' : 'Z' });
+    const x = -wide + k * w, off = ((i * 7 + k * 5 + seed) % 5 - 2) * .012, outer = i === many - 1 || k === 0 || k === n - 1; if (outer) s.box([x + .01, i * step + .008, -long + off], [x + w - .01, (i + 1) * step - .008, long + off], (i * 3 + k + seed) % 5 ? BLUE : BROWN, { bevel: .016, skip: 'zZ' });
+    for (const e of [-1, 1]) s.box([x + .012, i * step + .01, e > 0 ? long + off - .02 : -long + off], [x + w - .012, (i + 1) * step - .01, e > 0 ? long + off : -long + off + .02], CUT, { skip: e > 0 ? 'z' : 'Z' });
   }
   for (const z of [-long * .55, long * .55]) { s.box([-wide - .015, top - .004, z - .045], [wide + .015, top + .014, z + .045], STEEL, { skip: 'y' }); for (const k of [-1, 1]) s.box([Math.min(k * wide, k * (wide + .015)), 0, z - .045], [Math.max(k * wide, k * (wide + .015)), top, z + .045], STEEL, { skip: 'yY' }); }
   if (seed % 2) for (let k = 0; k < 3; k++) { const x = -.16 + k * .12; s.quad([x, top + .006, .13], [x + .028, top + .006, .13], [x + .1, top + .006, -.11], [x + .072, top + .006, -.11], CHALK, { normal: [0, 1, 0] }); }
