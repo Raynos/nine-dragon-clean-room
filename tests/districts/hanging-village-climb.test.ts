@@ -8,7 +8,9 @@ import now from '../../pages/city/now.json';
 import places from '../../pages/city/places.json';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
-import { STAIR } from '../../src/districts/hanging-village/second';
+import { STAIR, TERRACES } from '../../src/districts/hanging-village/second';
+import { DECK, GATE } from '../../src/districts/hanging-village/deck';
+import { RIMS, UPPER } from '../../src/districts/hanging-village/upper';
 import { shapes } from '../../src/districts/hanging-village/shapes';
 import { FLIGHTS, LANDINGS, TURNS, floorOf } from '../../src/districts/hanging-village/where';
 import { M } from '../../src/metrics';
@@ -39,13 +41,26 @@ const flightsUp = (flights: readonly { x: number }[], { south, north }: { south:
 it.skipIf(!here)('the second street: up the stair to the fourth floor and the terrace where the patrol turns, and to the last landing', () => {
   puts(-174, 331.4, -150); goes([[-174, -154.6], ...flightsUp(STAIR.flights, STAIR.turns, 2, 8), [-174.6, -154.4], [-174.6, -136]], 350); goes([[-174.6, -154.4], ...flightsUp(STAIR.flights, STAIR.turns, 8, 9), [-175.9, STAIR.turns.north - .6]], 353.1);
 }, 60_000);
+/** from the city's last landing over the three flights outside the duct, along the topmost gallery, over the terrace and through its rail */
+const [A, B, C] = UPPER.map((f) => f.x) as [number, number, number], { south: S, north: N } = STAIR.turns, GATEWAY = (GATE[0] + GATE[1]) / 2;
+const UP: readonly (readonly [number, number])[] = [[-175.9, N - .65], [A, N - .65], [A, S + .6], [B, S + .6], [B, N - .65], [C, N - .65], [C, S + .6], [-175, -154.6], [-175.2, -140], [-175.2, GATEWAY], [DECK.x, GATEWAY]];
+it.skipIf(!here)('and on from there up to the training deck, and down again', () => {
+  puts(-176.5, 353.3, N - .65); goes(UP, DECK.y); goes([...UP].reverse(), 353.1);
+}, 60_000);
 it.skipIf(!here)('the first street: from the third row up to the head of the stair, and to the bag that lies there', () => {
   puts(-175.3, floorOf(2) + .1, -122.9); goes([...flightsUp(FLIGHTS, TURNS, 4, 8), [-175.3, -122.9], [-175.4, -118.6]], floorOf(4));
 }, 60_000);
 it.skipIf(!here)('no leap towards the drop takes him off either stair or the planks at its head', () => {
   const over: string[] = [], tries: (readonly [string, number, number, number])[] = [];
   for (const [name, flights, { south, north, rise }] of [['first', FLIGHTS, TURNS], ['second', STAIR.flights, STAIR.turns]] as const) flights.forEach(({ x, y }, k) => { if (k && k % 2 === 0) for (const u of [.12, .3, .5, .7, .88]) tries.push([`${name} ${k}`, x - .2, y + rise * u, south + (north - south) * u]); });
+  // the rims of the upper flights, each from its own side: a flight's two sides, and the far ends of its landings
+  const rims = RIMS.flatMap(([[ax, az], [bx, bz], y0, y1, way], i): (readonly [string, number, number, number, number, number])[] => {
+    const ox = Math.round(Math.sin(way * Math.PI / 180)), oz = Math.round(Math.cos(way * Math.PI / 180)); return Math.hypot(bx - ax, bz - az) < .5 ? [] : [.2, .5, .8].map((u) => [`rim ${i}`, ax + (bx - ax) * u - ox * .5, y0 + (y1 - y0) * u, az + (bz - az) * u - oz * .5, ox, oz] as const);
+  });
+  // the deck's three open sides, and the terrace before it
+  const { x: dx, z: dz, y: dy, half } = DECK, top = TERRACES.at(-1)!; for (const u of [-.8, -.4, 0, .4, .8]) rims.push(['deck', dx + half - .7, dy, dz + u * half, 1, 0], ['deck', dx + u * half, dy, dz + half - .7, 0, 1], ['deck', dx + u * half, dy, dz - half + .9, 0, -1]);
+  for (const z of [top.from + .5, GATE[0] - .4, GATE[1] + .4, top.to - .6]) rims.push(['terrace', top.front - .7, top.y, z, 1, 0]); for (const x of [-176.5, -175.5, -174.6]) rims.push(['terrace', x, top.y, top.to - .6, 0, 1]);
   for (let z = -124; z <= -116; z += .5) tries.push(['head', -175.7, floorOf(4), z]); for (const l of [LANDINGS[7]!, LANDINGS[8]!]) tries.push(['landing', l.x + 1, l.y, l.z]);
-  for (const [name, x, y, z] of tries) for (const twice of [false, true]) { puts(x, y + .25, z); const look = { yaw: Math.PI * 1.5, pitch: 0 }; for (let n = 0; n < 150; n++) { pad.now += M.tick; if (n > 6) pad.world(1, 0, look); if (n === 14 || (twice && n === 32)) pad.press('jump'); else if (n % 5 === 0) pad.release('jump'); h.tick(pad, look); place.phys.step(); if (h.pos.y < y - 4) { over.push(`${name} at ${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)}${twice ? ', twice' : ''}`); break; } } }
-  expect(tries.length).toBeGreaterThan(55); expect(over).toEqual([]);
+  for (const [name, x, y, z, ox, oz] of [...tries.map((q) => [...q, 1, 0] as const), ...rims]) for (const twice of [false, true]) { puts(x, y + .25, z); const look = { yaw: Math.atan2(ox, oz) + Math.PI, pitch: 0 }; for (let n = 0; n < 150; n++) { pad.now += M.tick; if (n > 6) pad.world(ox, oz, look); if (n === 14 || (twice && n === 32)) pad.press('jump'); else if (n % 5 === 0) pad.release('jump'); h.tick(pad, look); place.phys.step(); if (h.pos.y < y - 4) { over.push(`${name} at ${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)}${twice ? ', twice' : ''}`); break; } } }
+  expect(tries.length).toBeGreaterThan(55); expect(rims.length).toBeGreaterThan(40); expect(over).toEqual([]);
 }, 90_000);

@@ -49,12 +49,12 @@ const between = (a: V3, b: V3): Solid => ({ x: (a[0] + b[0]) / 2, y: a[1] + .53,
 /** the open side of the stair's first flight, where a rope is drawn: he leapt over it, down to the yards. An unseen edge stands over its lower part; over the rest the tool lays one (tools/zone/rails.mjs) */
 const flightRail = (): Solid[] => { const n = 5, { south, north, rise, wide } = TURNS, { x, y } = FLIGHTS[0]!; return Array.from({ length: n }, (_, i): Solid[] => { const z = south + (north - south) * (i + .5) / n, foot = y + rise * i / n; return [...(i < 3 ? [edge([x + wide / 2 + .06, foot + 1, z, (south - north) / n / 2 + .01, 8, 90])] : []), { x: x + wide / 2 + .06, y: y + rise * (i + .5) / n + .5, z, hx: .04, hy: .5 + rise / n / 2, hz: (south - north) / n / 2 + .01, tone: 'wall' }]; }).flat(); };
 /** Unseen edges over the drop, where he leapt over the rail and fell to his death or down a floor or more (counted with tools/zone/rails.mjs --drops): beside every flight that has the
- *  drop at its side but the first, which has its own above, before the landing it ends on, and along the planks at the stair's head, where nobody lives */
-const beside = ({ x, y }: { x: number; y: number }, { south, north, rise, wide }: Stair['turns']): Solid[] => Array.from({ length: 5 }, (_, i) => edge([x + wide / 2 + .06, y + rise * i / 5 + 1, south + (north - south) * (i + .5) / 5, (south - north) / 10 + .01, 8, 90]));
-export const dropEdges = (second: Pick<Stair, 'flights' | 'landings' | 'turns'>): Solid[] => {
+ *  drop at its side but the first, which has its own above, before the landing it ends on (lower, for the next but one lies over it), and along the planks at the stair's head, where nobody lives */
+const beside = ({ x, y }: { x: number; y: number }, { south, north, rise, wide }: Stair['turns'], high = 8): Solid[] => Array.from({ length: 5 }, (_, i) => edge([x + wide / 2 + .06, y + rise * i / 5 + 1, south + (north - south) * (i + .5) / 5, (south - north) / 10 + .01, high, 90]));
+export const dropEdges = (second: Pick<Stair, 'flights' | 'landings' | 'turns' | 'open'>): Solid[] => {
   const outer = <T>(all: readonly T[]): T[] => all.filter((_, k) => k && k % 2 === 0), plate = PLATES.find((p) => p.row === 4)!, head = LANDINGS[7]!;
-  return [...[{ flights: FLIGHTS, landings: LANDINGS, turns: TURNS }, second].flatMap(({ flights, landings, turns }) => [...outer(flights).flatMap((f) => beside(f, turns)), ...outer(landings).map((l) => edge([l.x + l.deep / 2 + .06, l.y + 1, l.z, .8, 8, 90]))]),
-    edge([FLIGHTS[8]!.x + TURNS.wide / 2 + .06, head.y + 1, head.z, .75, 8, 90]), edge([plate.front - .07, FIFTH + 1, (plate.from - 115.7) / 2, (-115.7 - plate.from) / 2, 8, 90])];
+  return [...[{ flights: FLIGHTS, landings: LANDINGS, turns: TURNS, open: undefined }, second].flatMap(({ flights, landings, turns, open }) => [/* (over the last ones lies the next floor, whose own edges the tool lays) */ ...outer(flights).flatMap((f) => beside(f, turns, f === flights[8] ? 4.8 : 8)), ...outer(landings).filter((l) => l !== landings[open ?? -1]).map((l) => edge([l.x + l.deep / 2 + .06, l.y + 1, l.z, .8, 5, 90]))]),
+    edge([FLIGHTS[8]!.x + TURNS.wide / 2 + .06, head.y + 1, head.z, .75, 4.8, 90]), edge([plate.front - .07, FIFTH + 1, (plate.from - 115.7) / 2, (-115.7 - plate.from) / 2, 4.8, 90])];
 };
 export const plankRails = (): Solid[] => [
   ...flightRail(),
@@ -69,8 +69,8 @@ export function planks(s: Shape): void {
   for (const p of PLATES) if (p.row || (p.from > -117 && p.from < -93)) { const x = p.front - .12, y = floorOf(p.row); s.tube([[x, y + 1, p.from - .1], [x, y + .98, p.to + .1]], .04, wood(1.1), 6); slack(s, [x, y + .55, p.from - .1], [x, y + .55, p.to + .1], .06, .02); }
 }
 /** the stair from row to row: treads on two stringers, a rope for the hand, landings of planks */
-export interface Stair { flights: typeof FLIGHTS; landings: typeof LANDINGS; turns: { south: number; north: number; wide: number; rise: number; steps: number }; id: string }
-export function stair(s: Shape, { flights, landings, turns, id }: Stair = { flights: FLIGHTS, landings: LANDINGS, turns: TURNS, id: '' }): void {
+export interface Stair { flights: typeof FLIGHTS; landings: typeof LANDINGS; turns: { south: number; north: number; wide: number; rise: number; steps: number }; id: string; /** the landing whose far end is open: something goes on from there */ open?: number }
+export function stair(s: Shape, { flights, landings, turns, id, open }: Stair = { flights: FLIGHTS, landings: LANDINGS, turns: TURNS, id: '' }): void {
   const { south, north, wide, rise, steps } = turns, h = wide / 2, run = (south - north) / steps;
   flights.forEach(({ x, y }, k) => {
     const up = k % 2 === 0, at = (i: number, off: number, lift: number): V3 => [x + off, y + rise * i / steps + lift, up ? south - run * i : north + run * i];
@@ -84,16 +84,16 @@ export function stair(s: Shape, { flights, landings, turns, id }: Stair = { flig
     for (let i = 0; i < n; i++) { const c = luck(`${id}land`, k * 30 + i); s.box([x - deep / 2 + i * w + .005, y - .05, z - .75], [x - deep / 2 + (i + 1) * w - .005, y + .025, z + .75 + (c - .5) * .06], { ...wood(.8 + c * .5), turn: true }); }
     for (const q of [-.55, .55]) s.box([x - deep / 2, y - .3, z + q - .08], [x + deep / 2 + .1, y - .05, z + q + .08], OLD);
     // (the side away from the flights is open where a row of houses begins: every second landing)
-    poles(s, k % 2 ? [[out, y, z - .68], [out, y, z + .68]] : [[out, y, z + .68], [out, y, z - .68], [x - deep / 2 + 1.1, y, z + e * .68]], `${id}land${k}`);
+    poles(s, k % 2 ? [[out, y, z - .68], [out, y, z + .68]] : [...(k === open ? [] : [[out, y, z + .68] as V3]), [out, y, z - .68], [x - deep / 2 + 1.1, y, z + e * .68]], `${id}land${k}`);
     // (the lowest of the first street stands on two posts: its brace ran across his head as he arrived)
     if (!id && !k) for (const q of [-.6, .6]) s.tube([[out - .1, ROW, z + q], [out - .1, y - .28, z + q]], .07, OLD, 7);
     else s.tube([[out - .2, y - .25, z], [rockAt(y - 2, z) + .1, y - 2, z]], .08, OLD, 7);
   });
 }
 /** What he bumps into at the stair's landings: their rails, as they are drawn above. The city has none there, and he ran out through the drawn one */
-export const landingRails = ({ landings }: Pick<Stair, 'landings'>): Solid[] => landings.flatMap(({ x, z, y, deep }, k): Solid[] => {
+export const landingRails = ({ landings, open }: Pick<Stair, 'landings' | 'open'>): Solid[] => landings.flatMap(({ x, z, y, deep }, k): Solid[] => {
   const out = x + deep / 2 - .1, inner = x - deep / 2 + 1.1, e = k % 2 ? 1 : -1, high = .54, box = (cx: number, cz: number, hx: number, hz: number): Solid => ({ x: cx, y: y + high, z: cz, hx, hy: high, hz, tone: 'wall' });
-  return [box(out, z, .04, .7), ...(k % 2 ? [] : [box((out + inner) / 2, z + e * .68, (out - inner) / 2, .04)])];
+  return [...(k === open ? [] : [box(out, z, .04, .7)]), ...(k % 2 ? [] : [box((out + inner) / 2, z + e * .68, (out - inner) / 2, .04)])];
 });
 /** A great rope: three strands as thick as a thigh laid round each other, each of them ridged with yarns, bound in red every few metres, tied off below the first row round a log with stones on it */
 export function greatRope(s: Shape, i: number, top: number): void {

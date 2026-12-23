@@ -2,6 +2,7 @@
 // under the open sky, with a rack of wooden swords. Nothing of the city is there between 358 and 370 m; the roofs across the gap end at 356.
 import type { Solid } from '../../core/place';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { edge } from '../../zone/city/edges';
 import { lantern, lashing, luck, slack } from './houses';
 import { rockAt } from './rock';
 import { poles } from './way';
@@ -63,6 +64,8 @@ export function deckSolids(): Solid[] {
   const wall = (x0: number, x1: number, z0: number, z1: number, high = 1.06): Solid => ({ x: (x0 + x1) / 2, y: Y + high / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: high / 2, hz: (z1 - z0) / 2, tone: 'wall' }), t = .045;
   return [
     { x: X, y: Y - .11, z: Z, hx: H, hy: .125, hz: H, tone: 'floor' },
+// (and over the rails unseen edges, that hold him alone: two leaps took him off it, 185 m down. The walk found it)
+    edge([E - .1, Y + 1, Z, H, 7, 90]), edge([X, Y + 1, S + .1, H, 7, 180]), edge([X, Y + 1, N - .1, H, 7, 0]), edge([W + .1, Y + 1, (S + BESIDE[0]) / 2, (BESIDE[0] - S) / 2, 7, 270]), edge([W + .1, Y + 1, (N + BESIDE[1]) / 2, (N - BESIDE[1]) / 2, 7, 270]),
     wall(E - .1 - t, E - .1 + t, S, N), wall(W, E, S + .1 - t, S + .1 + t), wall(W, E, N - .1 - t, N - .1 + t), wall(W + .1 - t, W + .1 + t, S, BESIDE[0]), wall(W + .1 - t, W + .1 + t, BESIDE[1], N),
     wall(RACK[0] - 1.2, RACK[0] + 1.2, RACK[2] - .12, RACK[2] + .06, 1.1), wall(E - .66, E - .44, S + .49, S + .71, 1.6),
   ];

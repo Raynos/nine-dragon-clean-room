@@ -2,6 +2,7 @@
 // of its own up from the yards. The first street makes rope; this one feeds it. Measured on the city's own pieces, which stay solid under it.
 import type { Solid } from '../../core/place';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { edge } from '../../zone/city/edges';
 import { GATE } from './deck';
 import { doorOf, lantern, luck } from './houses';
 import { rockAt } from './rock';
@@ -21,7 +22,7 @@ export const before = (h: House, along: number, out: number): V3 => { const away
 /** its stair: from the yards up to the ninth landing, beside the first house */
 const RUNS = [-174.06, -175.31, -174.06, -175.63, -174.38, -176.01, -174.76, -176.38, -175.13], LANDS = [[-175.59, 4.3], [-175.69, 4.5], [-175.78, 4.7], [-176.01, 4.5], [-176.21, 4.9], [-176.38, 4.5], [-176.58, 4.9], [-176.81, 4.6], [-177.01, 5]] as const;
 export const STAIR = {
-  flights: RUNS.map((x, i) => ({ x, y: 324.92 + 3.125 * i })), turns: { south: -156.65, north: -161.48, wide: 1.15, rise: 3.11, steps: 17 }, id: 'second ',
+  flights: RUNS.map((x, i) => ({ x, y: 324.92 + 3.125 * i })), turns: { south: -156.65, north: -161.48, wide: 1.15, rise: 3.11, steps: 17 }, id: 'second ', /** on from the last one to the topmost gallery (upper.ts) */ open: 8,
   landings: LANDS.map(([x, deep], i) => ({ x, z: i % 2 ? -156.02 : -162.11, y: 328.12 + 3.125 * i, deep })),
 };
 const wood = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.35 * k, 1.08 * k, .82 * k], wet: .35, grime: .45 }), OLD: Paint = { scan: 'wood-dark', tint: [1.15, .9, .7], wet: .3, grime: .45 };
@@ -50,5 +51,7 @@ export function secondRow(s: Shape): void {
 export const terraceRails = (): Solid[] => TERRACES.flatMap(({ front, deep, from, to, y }, k): Solid[] => {
   const x = front - .1, end = to - .08, inner = k ? front - deep + .9 : -174.3, box = (cx: number, cz: number, hx: number, hz: number): Solid => ({ x: cx, y: y + .53, z: cz, hx, hy: .53, hz, tone: 'wall' });
   const along = (a: number, b: number): Solid => box(x, (a + b) / 2, .045, (b - a) / 2);
-  return [...(k === TERRACES.length - 1 ? [along(from, GATE[0]), along(GATE[1], end)] : [along(from, end)]), box((x + inner) / 2, end, (x - inner) / 2, .045)];
+  return [...(k === TERRACES.length - 1 ? [along(from, GATE[0]), along(GATE[1], end)] : [along(from, end)]), box((x + inner) / 2, end, (x - inner) / 2, .045),
+    // (over the topmost one's end the tool lays no edge, for the felt floors don't reach it)
+    ...(k === TERRACES.length - 1 ? [edge([(x + inner) / 2, y + 1, end, (x - inner) / 2, 7, 0])] : [])];
 });
