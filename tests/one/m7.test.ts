@@ -1,4 +1,5 @@
 // Mission 7 with nobody looking, as far as it is built: from Mrs Fong's book over the two slabs and down to drone seven, on the page's own runner.
+import { offTheEdge } from '../../pages/one/edge';
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import type { Beat, Cue, Game, Playing } from '../../pages/one/types';
@@ -119,16 +120,16 @@ it('reads the log in the changing room, talks to the old man, and gets out by th
 });
 
 it('comes down over the three roofs under the umbrella, one after the other, and to the door with the hat', { timeout: 60_000 }, async () => {
-  const g = await open('roofs'), { hero, fight, hand, look } = g, p = (await (mission.starts.glide as Beat)({ game: g, fresh: true, tries: 0 } as unknown as Cue)) as Playing & { to: Vec }, down: string[] = []; let t = 0, state = 'on', back = 0, was = hero.pos.y, hit = 0, still = 0;
+  const g = await open('roofs'), { hero, fight, hand, look } = g, p = (await (mission.starts.glide as Beat)({ game: g, fresh: true, tries: 0 } as unknown as Cue)) as Playing & { to: Vec }, down: string[] = []; let deaths = 0, t = 0, state = 'on', back = 0, was = hero.pos.y, hit = 0, still = 0;
   for (; t < 90 && state === 'on'; t += M.tick) {
     const { to } = p, edge = hero.grounded && ROOFS.findIndex((r) => Math.abs(hero.pos.y - r.y) < 0.5 && Math.hypot(hero.pos.x - r.x, hero.pos.z - r.z) < 9); hand.now += M.tick; hand.move.x = hand.move.y = 0; hand.to(hero.pos, to.x, to.z, look, 1);
     if (typeof edge === 'number' && edge >= 0) { const say = `${edge + 1} at ${t.toFixed(1)}`; if (down.length <= edge) { down.push(say); hit = Math.max(hit, Math.abs(was)); } }
     // (at an edge he stops: from there it takes a jump, and in the air the same key, held)
     still = hero.grounded && Math.hypot(hero.vel.x, hero.vel.z) < 1 ? still + M.tick : 0; if (hero.st === 'move' && (!hero.grounded ? hero.vel.y < 1 : still > 0.3)) hand.press('jump'); else hand.release('jump');
-    was = hero.vel.y; const y = hero.pos.y; fight.tick(hand, look); state = p.tick(M.tick); if (hero.pos.y > y + 5) back++;
+    was = hero.vel.y; const y = hero.pos.y; fight.tick(hand, look); /* (nor does the page take it for a fall to his death) */ if (offTheEdge(hero, 0, -26)) deaths++; state = p.tick(M.tick); if (hero.pos.y > y + 5) back++;
   }
   if (process.env.SAY) process.stdout.write(`RIDE glide: roofs ${down.join(', ')}; done after ${t.toFixed(1)} s, ${back} times back, hardest landing ${hit.toFixed(1)} m/s, health ${(fight.fighter.hp / fight.fighter.maxHp).toFixed(2)}, he is at ${[hero.pos.x, hero.pos.y, hero.pos.z].map((v) => v.toFixed(1)).join(' ')}\n`);
-  expect(state).toBe('done'); expect(down).toHaveLength(3); expect(fight.fighter.hp).toBe(fight.fighter.maxHp);
+  expect(deaths).toBe(0); expect(state).toBe('done'); expect(down).toHaveLength(3); expect(fight.fighter.hp).toBe(fight.fighter.maxHp);
 });
 
 /** plays a beat on foot as a player would: goes where it sends him, presses what it offers */
