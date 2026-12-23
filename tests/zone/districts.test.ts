@@ -31,7 +31,8 @@ it('on the way out of an open district into the next open one no third name is r
     const to = open.find((o) => o.id === w.to); if (!to) continue; let is: Card = c; ways++;
     // (until he is out of the next one again, by another of its gates)
     const others = (to.ways ?? []).filter((x) => x.to !== c.id), past = (p: { x: number; y: number; z: number }): boolean => others.some(({ at, facing: f, wide, high }) => { const x = p.x - at.x, z = p.z - at.z, out = x * Math.sin(f) + z * Math.cos(f); return out > 0 && out < 3 && Math.abs(x * Math.cos(f) - z * Math.sin(f)) < wide / 2 + 1 && p.y > at.y - 4 && p.y < at.y + high; });
-    for (let m = -4; m <= 60; m++) { const p = { x: w.at.x + Math.sin(w.facing) * m, y: w.at.y + 0.1, z: w.at.z + Math.cos(w.facing) * m }; if (past(p)) break; is = districtAt(p, is) ?? is; expect([whole(c), whole(to)], `${c.id} to ${to.id}, ${m} m out`).toContain(whole(is)); }
+    /* (and only as far as one can walk in either: a gate may look straight at a railing) */ const ground = [...(to.walk ?? [to.box]), ...(c.walk ?? [c.box])], walked = (p: { x: number; y: number; z: number }): boolean => ground.some(({ min, max }) => p.x >= min.x && p.x <= max.x && p.y >= min.y - 1 && p.y <= max.y && p.z >= min.z && p.z <= max.z);
+    for (let m = -4; m <= 60; m++) { const p = { x: w.at.x + Math.sin(w.facing) * m, y: w.at.y + 0.1, z: w.at.z + Math.cos(w.facing) * m }; if (past(p) || (m > 4 && !walked(p))) break; is = districtAt(p, is) ?? is; expect([whole(c), whole(to)], `${c.id} to ${to.id}, ${m} m out`).toContain(whole(is)); }
   }
   settle(() => false); expect(ways).toBeGreaterThan(3);
 });
