@@ -6,6 +6,8 @@ import type { Beat, BuildPlace, Game, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { SHEK } from '../../foes/bosses/shek-body';
 import type { GangRole } from '../../hero/gang';
+import { openBacks, type BackName } from '../../look/catalogue/backs';
+import { Green } from '../../look/green/green';
 import { dice } from '../../look/stand/street';
 import { HEAD, NOODLE_MAN } from '../../zone/shops/noodle-man';
 import type { Bearing } from '../bearing';
@@ -22,10 +24,12 @@ import type { Goes } from '../plain';
 import { headed, shot } from '../standing';
 import { boxOf } from './carry';
 import { THROWS, TOP, UP } from './lane';
-import { skyline } from './roofs';
 import { hisHead } from './staged';
+import './still.css';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), PI = Math.PI;
+/** the screen of a film: only the goal's line is left on it (still.css) */
+const quiet = (yes: boolean): void => { if (typeof document !== 'undefined') document.body.classList.toggle('mmo-quiet', yes); };
 /** the coffin before the wall: its middle, along x. Under it two trestles */
 export const BIER = { x: 31.9, y: TOP, z: -11.3, high: 0.52 } as const;
 interface One { name: string; role: GangRole; x: number; z: number; how: Bearing }
@@ -66,36 +70,58 @@ const crowd = once((game: Game) => { const c = new Crowd4(game, mourners(), true
 export const wall: Beat = ({ game }) => {
   const c = Cast.in(game), scene = set(game), { hero } = game, foot = V(BIER.x - 2, TOP, BIER.z), was = game.armed; let stood = 0; game.light.reset(); game.armed = false; crowd(game); scene.lit(true); game.put({ at: V(23.6, UP, BIER.z), facing: PI / 2 });
   for (const { name, role, x, z, how } of [...NEAREST, ...BEHIND]) { const is = c.has(name), s = c.put(name, role, { x, y: TOP, z, facing: Math.atan2(BIER.x - x, BIER.z - z) }); s.bears = how; s.looks = () => V(BIER.x, TOP - 0.75, BIER.z); if (!is && typeof document !== 'undefined') { game.light.edge?.on(s.body.group); if (name === 'shek') void hisHead(s.body); if (name === 'cook') void headed(s.body, HEAD); if (name === 'wu') void wuHead(s.body); } }
-  const playing: Goes = {
-    hands: 'walk', get to() { return stood ? null : foot; },
+  quiet(true); const playing: Goes = {
+    hands: 'walk',
     // (once he stands there: from the wall, over the flowers, at him and all who have come)
     lens: () => { if (stood < 1.6) return null; const k = Math.min(1, (stood - 1.6) / 7.4), e = k * k * (3 - 2 * k); return shot(V(34.55, TOP + 1.75 + 0.12 * e, -11.95 + 0.3 * e), V(BIER.x - 2.4, TOP + 0.75, BIER.z + 0.05), 48, game.camera.aspect); }, skip() { stood = 99; }, shot: { boom: 0.8, tilt: 0.06 },
     tick(dt) { if (flat(hero.pos, foot) < 1.1 && Math.hypot(hero.vel.x, hero.vel.z) < 0.4) stood += dt; return stood > 9 ? 'done' : 'on'; },
-    stop() { game.armed = was; scene.lit(false); c.clear(); },
+    stop() { quiet(false); game.armed = was; scene.lit(false); c.clear(); },
   };
   return playing;
 };
 
 /** Step 3, the show: planks at the edge of the gap, a table, a lamp and an empty chair on them, one empty chair before them, and behind the street Kang's red door, shut */
 export const SEAT = { his: V(0.42, 0, 0), mine: V(-0.42, 0, 0), stage: 0.55, door: V(0, 0, 9.6) } as const;
-export const noon: BuildPlace = () => {
-  const s = new Set4(), { shape } = s, r = dice(1200), y = SEAT.stage, CLOTH: Paint = { scan: 'plain', tint: [0.4, 0.39, 0.36], wet: 0 }, mark = (x: number, z: number, facing: number): Mark => ({ at: V(x, 0, z), facing });
+/** a white cloth over the back of his chair: it hangs in folds, and longer on one side */
+function draped(): THREE.Mesh {
+  const g = new THREE.PlaneGeometry(1, 1, 40, 30), p = g.getAttribute('position'), { x: cx, z: cz } = SEAT.his;
+  for (let i = 0; i < p.count; i++) {
+    const u = p.getX(i) + 0.5, v = 0.5 - p.getY(i), a = (u - 0.5) * 2, front = 0.46 + 0.05 * Math.sin(u * 5), back = 0.62 + 0.07 * u + 0.02 * Math.sin(u * 21), at = v * (front + back) - front; // (m from the chair's top: before it, and behind it)
+    const hangs = Math.min(1, Math.abs(at) / 0.4), fold = Math.sin(u * 19 + 0.8 * Math.sin(u * 7)) * 0.6 + Math.sin(u * 33 + 1.3) * 0.4, side = at < 0 ? -1 : 1;
+    p.setXYZ(i, cx + a * (0.205 + 0.022 * hangs) + 0.006 * fold * hangs, 0.965 - Math.max(0, Math.abs(at) - 0.022) - 0.006 * a * a, cz + 0.18 + side * Math.min(0.028, Math.abs(at)) + side * hangs * (0.012 + 0.021 * fold));
+  }
+  g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshStandardNodeMaterial({ color: 0xaaa596, roughness: 0.95, side: THREE.DoubleSide })); m.castShadow = m.receiveShadow = true; m.name = 'the white cloth'; return m;
+}
+/** The city over the gap: backs of houses as every district has them (look/catalogue/backs.ts), three rows, each higher and further off in the haze */
+async function across(shape: Set4['shape'], r: () => number, body: Paint): Promise<THREE.Object3D[]> {
+  const kinds: readonly BackName[] = ['back-windows', 'back-concrete', 'back-windows', 'back-brick', 'back-sheets'], put: { at: [number, number, number]; what: BackName }[] = [];
+  for (const [z, from, low, more] of [[-27, -19.5, -3, 8], [-43, -16, 7, 11], [-66, -9, 19, 20]] as const) for (let x = -72 - r() * 5; x < 72;) {
+    const n = 2 + Math.floor(r() * 3), high = Math.max(2, Math.round((low + r() * more - from) / 3.5)), f = z - r() * 5, main = kinds[Math.floor(r() * kinds.length)]!, top = from + high * 3.5;
+    shape.box([x + 0.05, -36, f - 9], [x + n * 4 - 0.05, top, f - 0.02], body); for (let i = 0; i < n; i++) { for (let k = 0; k < high; k++) put.push({ at: [x + 2 + i * 4, from + k * 3.5, f], what: r() < 0.72 ? main : kinds[Math.floor(r() * kinds.length)]! }); put.push({ at: [x + 2 + i * 4, top, f - 0.3], what: 'parapet' }); if (r() < 0.55) put.push({ at: [x + 2 + i * 4, top, f - 3 - r() * 3], what: (['tank-tower', 'shack', 'tank-box', 'tin-roof'] as const)[Math.floor(r() * 4)]! }); } x += n * 4 + (r() < 0.25 ? 1.6 : 0.1);
+  }
+  if (typeof document === 'undefined') return []; const backs = await openBacks(), g = new Green(); for (const { at, what } of put) g.at(at, 0, () => { backs.put(g, what, { near: 1 }); }); return [backs.mesh(g)];
+}
+export const noon: BuildPlace = async () => {
+  const s = new Set4(), { shape } = s, r = dice(1200), y = SEAT.stage, mark = (x: number, z: number, facing: number): Mark => ({ at: V(x, 0, z), facing });
   s.floor(-9, 9, 0, -3.2, 12, P.paving, 1.4); s.box(-9, 9, 0, 0.42, -3.2, -3, P.stone); s.box(-9.6, -9, 0, 7, -3.2, 12, P.plaster); s.box(9, 9.6, 0, 6, -3.2, 12, P.pink); s.box(-9.6, 9.6, 0, 2.2, 12, 12.6, P.stone);
   // the stage: planks on trestles, out over the edge
   for (let i = 0; i < 16; i++) { const x = -4 + i * 0.5; shape.box([x + 0.012, y - 0.05, -6.4 - 0.1 * r()], [x + 0.488, y, -2.5 + 0.12 * r()], P.planks, { bevel: 0.008 }); } s.box(-4, 4, 0, y, -6.4, -2.5, P.planks, { unseen: true, clear: true, tone: 'floor' }); for (const x of [-3.6, -1.2, 1.2, 3.6]) for (const z of [-2.7, -5.9]) shape.box([x - 0.06, -1.4, z - 0.06], [x + 0.06, y - 0.05, z + 0.06], P.wood);
+  // (dark under them: no day comes up between the boards)
+  shape.box([-3.98, y - 0.16, -6.3], [3.98, y - 0.07, -2.6], { scan: 'plain', tint: [0.012, 0.01, 0.008], wet: 0 });
   // on it: a table, a lamp and a chair. Nobody is there
   const chair = (x: number, b: number, z: number, way: 1 | -1): void => { shape.box([x - 0.21, b + 0.42, z - 0.21], [x + 0.21, b + 0.46, z + 0.21], P.wood, { bevel: 0.01 }); for (const u of [-0.18, 0.18]) { shape.box([x + u - 0.018, b, z - way * 0.18 - 0.018], [x + u + 0.018, b + 0.95, z - way * 0.18 + 0.018], P.wood); shape.box([x + u - 0.018, b, z + way * 0.18 - 0.018], [x + u + 0.018, b + 0.42, z + way * 0.18 + 0.018], P.wood); } for (const h of [0.66, 0.84]) shape.box([x - 0.17, b + h, z - way * 0.18 - 0.01], [x + 0.17, b + h + 0.07, z - way * 0.18 + 0.01], P.wood); };
   shape.box([-0.5, y + 0.72, -4.9], [0.5, y + 0.76, -4.3], P.wood, { bevel: 0.01 }); for (const x of [-0.44, 0.44]) for (const z of [-4.84, -4.36]) shape.box([x - 0.025, y, z - 0.025], [x + 0.025, y + 0.72, z + 0.025], P.wood); chair(0.95, y, -4.6, 1);
   shape.tube([[-0.12, y + 0.76, -4.6], [-0.12, y + 0.8, -4.6]], 0.06, P.brass, 14, true); shape.tube([[-0.12, y + 0.8, -4.6], [-0.12, y + 0.95, -4.6]], 0.04, { scan: 'plain', tint: [1, 0.62, 0.28], glow: 0.8 }, 14, true); shape.lamp({ at: [-0.12, y + 1.1, -4.6], colour: [1, 0.66, 0.36], power: 9, reach: 5, kind: 'lamp' });
   // the front row: his chair, and one beside it. A white cloth lies over his
-  chair(SEAT.his.x, 0, SEAT.his.z, -1); chair(SEAT.mine.x, 0, SEAT.mine.z, -1); shape.box([SEAT.his.x - 0.17, 0.62, SEAT.his.z + 0.165], [SEAT.his.x + 0.17, 0.965, SEAT.his.z + 0.205], CLOTH); for (const p of rows()) shape.box([p.at.x - 0.17, 0.36, p.at.z - 0.15], [p.at.x + 0.17, 0.4, p.at.z + 0.15], P.planks, { bevel: 0.01 }), [-0.13, 0.13].forEach((u) => shape.box([p.at.x + u - 0.02, 0, p.at.z - 0.12], [p.at.x + u + 0.02, 0.36, p.at.z + 0.12], P.wood));
+  chair(SEAT.his.x, 0, SEAT.his.z, -1); chair(SEAT.mine.x, 0, SEAT.mine.z, -1); for (const p of rows()) shape.box([p.at.x - 0.17, 0.36, p.at.z - 0.15], [p.at.x + 0.17, 0.4, p.at.z + 0.15], P.planks, { bevel: 0.01 }), [-0.13, 0.13].forEach((u) => shape.box([p.at.x + u - 0.02, 0, p.at.z - 0.12], [p.at.x + u + 0.02, 0.36, p.at.z + 0.12], P.wood));
   // his door in its frame: the house behind it is gone
   { const { z } = SEAT.door; for (const k of [-1, 1]) s.box(k > 0 ? 0.52 : -0.64, k > 0 ? 0.64 : -0.52, 0, 2.2, z - 0.09, z + 0.09, P.wood); s.box(-0.7, 0.7, 2.2, 2.34, z - 0.1, z + 0.1, P.wood); s.box(-0.52, 0.52, 0, 2.2, z - 0.03, z + 0.03, P.red); shape.box([-0.5, 0, z - 0.8], [0.5, 0.02, z - 0.12], { scan: 'plain', tint: [0.2, 0.15, 0.1], wet: 0 }); shape.tube([[0.4, 1.02, z - 0.03], [0.4, 1.02, z - 0.08]], 0.025, P.brass, 10, true); }
   const worn = (p: Paint, k: number): Paint => { const [a, b, c] = p.tint ?? [1, 1, 1]; return { ...p, tint: [a * k, b * k, c * k * 0.97], grime: 0.9 }; };
-  skyline(shape, r, V(0, -34, -30), () => false, [worn(P.cast, 0.62), worn(P.plaster, 0.6), worn(P.stone, 0.75), worn(P.pink, 0.5)]); shape.box([-160, -37, -190], [160, -36, 130], worn(P.stone, 0.4));
+  shape.box([-160, -37, -190], [160, -36, 130], worn(P.stone, 0.4));
   // (down in the gap, roofs under roofs)
-  for (let i = 0; i < 60; i++) { const x = -48 + r() * 96, z = -14 - r() * 52, h = -24 + r() * 13 - Math.max(0, 22 + z) * 0.4, w = 2 + r() * 3.5; shape.box([x - w, -36, z - w], [x + w, h, z + w], worn(i % 2 ? P.cast : P.plaster, 0.5)); shape.box([x - w - 0.3, h, z - w - 0.3], [x + w + 0.3, h + 0.25, z + w + 0.3], i % 3 ? P.roof : P.tiles); }
-  return { look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, wet: 0.01, lights: { clock: 12.3, bearing: 215, open: 2.2 }, marks: { start: mark(-3.4, 1.2, PI), seat: mark(SEAT.mine.x, 0.75, PI) }, box: { min: V(-9, -0.5, -7), max: V(9, 3, 12) } };
+  for (let i = 0; i < 44; i++) { const x = -48 + r() * 96, z = -13 - r() * 13, h = -24 + r() * 9, w = 2 + r() * 3; shape.box([x - w, -36, z - w], [x + w, h, z + w], worn(i % 2 ? P.cast : P.plaster, 0.5)); shape.box([x - w - 0.3, h, z - w - 0.3], [x + w + 0.3, h + 0.25, z + w + 0.3], i % 3 ? P.roof : P.tiles); }
+  const far = await across(shape, r, worn(P.cast, 0.45));
+  return { look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [draped(), ...far], wet: 0.01, lights: { clock: 14.3, bearing: 215, open: 3.4 }, marks: { start: mark(-3.4, 1.2, PI), seat: mark(SEAT.mine.x, 0.75, PI) }, box: { min: V(-9, -0.5, -7), max: V(9, 3, 12) } };
 };
 /** the street, on its own stools, behind the two chairs */
 function rows(): Sits[] { const r = dice(77), all: Sits[] = []; for (let row = 0; row < 4; row++) for (let i = 0; i < 9; i++) { const x = (i - 4) * 0.92 + (row % 2) * 0.4; if (row === 0 && Math.abs(x) < 0.5) continue; all.push({ at: V(x + r() * 0.1, 0, 1.7 + row * 1.25 + r() * 0.12), facing: PI, seat: 0.4, holds: [], child: (row * 9 + i) % 13 === 6 }); } return all; }
@@ -104,12 +130,12 @@ const street = once((game: Game) => { const c = new Crowd4(game, rows(), true); 
 export const sit: Beat = ({ game }) => {
   const { hero } = game, was = game.armed; let sat = 0; game.light.reset(); game.armed = false; street(game); game.put('start');
   const c = Cast.in(game); for (const [name, role, x] of [['yun', YUN, -1.7], ['fong', FONG, 1.6], ['fei', FEI, 2.5]] as const) { const s = c.put(name, role, { x, y: 0, z: 0.55, facing: PI }); s.st.mode = 'sit'; s.st.seat = 0.44; s.looks = () => V(0, 0.4, -4.6); }
-  const playing: Goes = {
-    get hands() { return sat ? 'none' as const : 'walk' as const; }, get to() { return sat ? null : SEAT.mine; }, skip() { sat = 99; },
+  quiet(true); const playing: Goes = {
+    get hands() { return sat ? 'none' as const : 'walk' as const; }, skip() { sat = 99; },
     use: () => (!sat && flat(hero.pos, SEAT.mine) < 1.7 ? { at: SEAT.mine, word: 'Sit down', press: () => { sat = 0.01; game.sound('step_wood', SEAT.mine); } } : null),
     body: () => (sat ? { pos: V(SEAT.mine.x, 0, SEAT.mine.z + 0.02), facing: PI, vel: V(0, 0, 0), grounded: true, mode: 'sit', seat: 0.46, armed: false } : null),
     lens: () => { if (!sat) return null; const k = Math.min(1, sat / 11), e = k * k * (3 - 2 * k); return shot(V(0.05, 1.5 + 0.1 * e, 2.5 - 0.5 * e), V(0.05, 1.05, -4.6), 40, game.camera.aspect); },
-    tick(dt) { if (sat) sat += dt; return sat > 11 ? 'done' : 'on'; }, stop() { game.armed = was; c.clear(); },
+    tick(dt) { if (sat) sat += dt; return sat > 11 ? 'done' : 'on'; }, stop() { quiet(false); game.armed = was; c.clear(); },
   };
   return playing;
 };

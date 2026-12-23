@@ -5,6 +5,7 @@
 import type { Beat, BuildPlace, Game, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Foe } from '../../foes/foe';
+import { CREW } from '../../foes/clips/crew';
 import { send } from '../../foes/kinds';
 import { steamMesh, type Steam } from '../../look/parts/steam';
 import { dice } from '../../look/stand/street';
@@ -12,6 +13,7 @@ import { Set4 } from '../m4/build';
 import { P, type Paint, type V3 } from '../m4/paints';
 import { once } from '../m2/talks';
 import type { Goes } from '../plain';
+import { Standing } from '../standing';
 import { clouds } from './yard';
 
 const PI = Math.PI, at = (x: number, y: number, z: number, facing = PI): Mark => ({ at: { x, y, z }, facing });
@@ -97,16 +99,19 @@ export const tops: BuildPlace = () => {
 
 /** how far he had come: a fall costs him the roof he fell from and not the way */
 const far = once((_: Game) => ({ roof: 0, out: new Set<number>() }));
+/** down at the gates: one still has the chain in his hands, the other looks out over the court. Neither looks up */
+const chainers = once((game: Game) => ([[CREW[1], -12.8, -32.45, PI, 'before'], [CREW[2], -10.9, -31.3, 0.7, 'hip']] as const).map(([role, x, z, facing, how]) => { const s = new Standing(game.scene, role, { x, z, facing }); s.bears = how; game.extras.add(s); return s; }));
 export const roofs: Beat = ({ game, fresh, tries }) => {
   const been = far(game), { hero } = game; if (fresh && !tries) { been.roof = 0; been.out.clear(); } if (fresh || tries) game.put(BACK[been.roof]); game.light.reset();
   const men = GUARDS.map((g, i): Foe | null => { if (been.out.has(i)) return null; const f = send(game.fight, g.kind, game.fight.fighter.level, g.at.at, { facing: g.at.facing, committed: true }); f.falls = 'his'; return f; });
-  const gone = (f: Foe): boolean => !f.alive || f.gone || f.yielded, near = (p: Vec, d: number): boolean => Math.hypot(p.x - hero.pos.x, p.z - hero.pos.z) < d; let inside = false, toll = 2;
+  const gone = (f: Foe): boolean => !f.alive || f.gone || f.yielded, near = (p: Vec, d: number): boolean => Math.hypot(p.x - hero.pos.x, p.z - hero.pos.z) < d; let inside = false, toll = 2, chain = 1.5; chainers(game);
   return {
     hands: 'all',
     get to() { const k = roofOf(hero.pos); return k === 3 ? HATCH : k === 0 ? { x: 0, y: 6, z: -21 } : k === 1 ? { x: 1.6, y: 6, z: -38 } : { x: -1.4, y: 6.6, z: -51 }; },
     use: () => (near(HATCH, 2.3) && hero.grounded && hero.pos.y > HATCH.y - 0.7 ? { at: HATCH, word: 'Go in at the top', press: () => { inside = true; game.sound('cloth', HATCH); } } : null),
     tick(dt) {
       if (game.fight.fighter.down || hero.dead) return 'lost'; if ((toll -= dt) < 0) { toll = 17; game.sound('bell', { x: ROOFS.second.x - 4.6, y: 7, z: -21 }); }
+      if ((chain -= dt) < 0) { chain = 2.6 + 2 * Math.random(); game.sound('rattle', { x: -12.8, y: 1.3, z: -32.8 }); }
       if (hero.grounded) been.roof = Math.max(been.roof, roofOf(hero.pos));
       for (const [i, f] of men.entries()) { if (!f) continue; if (gone(f)) { been.out.add(i); continue; } if (f.pos.y < 2.4) { game.fight.remove(f); been.out.add(i); } else if (GUARDS[i].roof === roofOf(hero.pos) && near(f.pos, 9)) f.wake(); }
       return inside ? 'done' : 'on';
