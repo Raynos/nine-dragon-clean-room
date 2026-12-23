@@ -14,6 +14,7 @@
 // `words` changes what stands on a sign (see pictures.py): {"<material>": [...]}.
 //
 // writes src/look/catalogue/<list>.json (what there is), .bin (shapes) and .webp (the page). The models themselves stay outside.
+// Then compress.py turns the page into the .ktx2 that the game loads.
 // A corner is 20 bytes before packing: place 3 x 2, material, roughness, normal 3, openness, picture 2 x 2, metal, edge, colour 2
 // (its own colour over the picture: root of red, green, blue in 5, 6 and 5 bits). Roughness 0 says that it glows: `glow` in the list.
 import { execFileSync } from 'node:child_process';

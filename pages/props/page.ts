@@ -47,7 +47,7 @@ async function open(): Promise<void> {
   /** any prop of any list by the names of both, also of a list that nobody opens yet */
   const of = async (list: string, name: string, hang = 0, o: PutProp = {}): Promise<number> => {
     const at = (end: string): string => laneUrl.replace('lane.bin', `${list}.${end}`); /* (read by address: the running server does not see lists that came after its start in a glob) */
-    const all = (await (await fetch(at('json'))).json() as { props: Record<string, PropFacts> }).props, props = await opener(all, at('bin'), at('webp'))(), g = new Green(), n = props.put(g, name, o), m = new THREE.Group(); m.add(props.mesh(g)); put(m); fit(m, hang); await stage.settle(12); return n;
+    const all = (await (await fetch(at('json'))).json() as { props: Record<string, PropFacts> }).props, small = /html/.test((await fetch(at('ktx2'), { method: 'HEAD' })).headers.get('content-type') ?? 'html') ? 'webp' : 'ktx2', props = await opener(all, at('bin'), at(small))(), g = new Green(), n = props.put(g, name, o), m = new THREE.Group(); m.add(props.mesh(g)); put(m); fit(m, hang); await stage.settle(12); return n;
   };
   Object.assign(window, { __props: { prop, row, laid, luggage, red, of,
     raw: async (url: string, hang = 0) => { const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js'); const g = await new GLTFLoader().loadAsync(url); put(g.scene); const s = fit(g.scene, hang); await stage.settle(12); return s.toArray(); },

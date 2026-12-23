@@ -10,7 +10,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './square.bin?url';
 import list from './square.json';
-import pageUrl from './square.webp';
+import pageUrl from './square.ktx2?url';
 
 export type SquareName = keyof typeof list.props;
 export const SQUARE = list.props as unknown as Readonly<Record<SquareName, PropFacts>>;

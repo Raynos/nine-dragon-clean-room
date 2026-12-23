@@ -11,7 +11,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './west-market.bin?url';
 import list from './west-market.json';
-import pageUrl from './west-market.webp';
+import pageUrl from './west-market.ktx2?url';
 
 export type WestMarketName = keyof typeof list.props;
 export const WEST_MARKET = list.props as unknown as Readonly<Record<WestMarketName, PropFacts>>;

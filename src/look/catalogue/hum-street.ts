@@ -16,7 +16,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './hum-street.bin?url';
 import list from './hum-street.json';
-import pageUrl from './hum-street.webp';
+import pageUrl from './hum-street.ktx2?url';
 
 export type HumStreetName = keyof typeof list.props;
 export const HUM_STREET = list.props as unknown as Readonly<Record<HumStreetName, PropFacts>>;

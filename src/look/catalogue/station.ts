@@ -11,7 +11,7 @@ import * as THREE from 'three/webgpu';
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './station.bin?url';
 import list from './station.json';
-import pageUrl from './station.webp';
+import pageUrl from './station.ktx2?url';
 
 export type StationName = keyof typeof list.props;
 export const STATION = list.props as unknown as Readonly<Record<StationName, PropFacts>>;

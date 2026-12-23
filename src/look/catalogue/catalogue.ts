@@ -14,7 +14,8 @@ import { attribute, float, max, mix, normalView, normalWorldGeometry, positionWo
 import { bakeNoise } from '../noise';
 import binUrl from './market.bin?url';
 import list from './market.json';
-import pageUrl from './market.webp';
+import pageUrl from './market.ktx2?url';
+import { compressed } from '../pictures';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -76,7 +77,7 @@ export class Props<K extends string = PropName> {
 /** How a list is opened: its shapes and its page are fetched once, however often it is asked for */
 export function opener<K extends string>(facts: Readonly<Record<K, PropFacts>>, bin: string, pageAt: string): () => Promise<Props<K>> {
   let opened: Promise<Props<K>> | null = null;
-  return () => opened ??= Promise.all([fetch(bin).then((r) => { if (!r.ok) throw new Error(`props: ${r.status}`); return r.arrayBuffer(); }), new THREE.TextureLoader().loadAsync(pageAt), MeshoptDecoder.ready]).then(([bytes, page]) => {
+  return () => opened ??= Promise.all([fetch(bin).then((r) => { if (!r.ok) throw new Error(`props: ${r.status}`); return r.arrayBuffer(); }), /\.ktx2(\?|$)/.test(pageAt) ? compressed(pageAt) : new THREE.TextureLoader().loadAsync(pageAt), MeshoptDecoder.ready]).then(([bytes, page]) => {
     page.colorSpace = THREE.SRGBColorSpace; page.flipY = false; page.anisotropy = 4; page.name = 'props of the catalogue'; page.needsUpdate = true; return new Props(facts, new Uint8Array(bytes), page);
   }).catch((e: Error) => { opened = null; throw e; });
 }

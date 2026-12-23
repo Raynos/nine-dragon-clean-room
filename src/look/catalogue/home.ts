@@ -11,7 +11,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './home.bin?url';
 import list from './home.json';
-import pageUrl from './home.webp';
+import pageUrl from './home.ktx2?url';
 
 export type HomeName = keyof typeof list.props;
 export const HOME = list.props as unknown as Readonly<Record<HomeName, PropFacts>>;

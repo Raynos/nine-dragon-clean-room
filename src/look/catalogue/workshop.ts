@@ -11,7 +11,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './workshop.bin?url';
 import list from './workshop.json';
-import pageUrl from './workshop.webp';
+import pageUrl from './workshop.ktx2?url';
 
 export type WorkshopName = keyof typeof list.props;
 export const WORKSHOP = list.props as unknown as Readonly<Record<WorkshopName, PropFacts>>;

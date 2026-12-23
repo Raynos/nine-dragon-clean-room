@@ -13,7 +13,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './hanging-village.bin?url';
 import list from './hanging-village.json';
-import pageUrl from './hanging-village.webp';
+import pageUrl from './hanging-village.ktx2?url';
 
 export type HangingVillageName = keyof typeof list.props;
 export const HANGING_VILLAGE = list.props as unknown as Readonly<Record<HangingVillageName, PropFacts>>;

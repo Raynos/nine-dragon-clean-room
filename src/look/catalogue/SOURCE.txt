@@ -46,3 +46,5 @@ the boat, pole, trap, net, crate and diving gear in drowned-market.*,
 out of fish.py the laden boats, the goods for stalls, the mooring post and all that hangs there, and the doors, benches, wedges,
 tools, bottle, bunk and small table in new-tower.*, and the door-lamp in home.*. Their nine surfaces, the
 walls behind the shop fronts the sheet of fish, shells and cloth and the four umbrellas were painted with an image model for this game.
+
+Every <name>.ktx2 is <name>.webp again, packed for the graphics card by tools/look/catalogue/compress.py; the game loads only the .ktx2.

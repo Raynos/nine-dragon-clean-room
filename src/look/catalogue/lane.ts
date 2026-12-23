@@ -11,7 +11,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './lane.bin?url';
 import list from './lane.json';
-import pageUrl from './lane.webp';
+import pageUrl from './lane.ktx2?url';
 
 export type LaneName = keyof typeof list.props;
 export const LANE_PROPS = list.props as unknown as Readonly<Record<LaneName, PropFacts>>;

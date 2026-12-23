@@ -12,7 +12,7 @@ import type * as THREE from 'three/webgpu';
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './balconies.bin?url';
 import list from './balconies.json';
-import pageUrl from './balconies.webp';
+import pageUrl from './balconies.ktx2?url';
 
 export type BalconyName = keyof typeof list.props;
 export const BALCONIES = list.props as unknown as Readonly<Record<BalconyName, PropFacts>>;

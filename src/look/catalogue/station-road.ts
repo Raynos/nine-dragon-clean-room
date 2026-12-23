@@ -11,7 +11,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './station-road.bin?url';
 import list from './station-road.json';
-import pageUrl from './station-road.webp';
+import pageUrl from './station-road.ktx2?url';
 
 export type StationRoadName = keyof typeof list.props;
 export const STATION_ROAD = list.props as unknown as Readonly<Record<StationRoadName, PropFacts>>;

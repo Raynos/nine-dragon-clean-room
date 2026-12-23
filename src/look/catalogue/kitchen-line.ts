@@ -9,7 +9,7 @@ import { Green } from '../green/green';
 import { opener, propsMaterial, type PropFacts, type Props } from './catalogue';
 import binUrl from './kitchen-line.bin?url';
 import list from './kitchen-line.json';
-import pageUrl from './kitchen-line.webp';
+import pageUrl from './kitchen-line.ktx2?url';
 
 export type KitchenName = keyof typeof list.props;
 export const KITCHEN = list.props as unknown as Readonly<Record<KitchenName, PropFacts>>;

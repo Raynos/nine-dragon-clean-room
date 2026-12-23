@@ -11,7 +11,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './new-tower.bin?url';
 import list from './new-tower.json';
-import pageUrl from './new-tower.webp';
+import pageUrl from './new-tower.ktx2?url';
 
 export type NewTowerName = keyof typeof list.props;
 export const NEW_TOWER = list.props as unknown as Readonly<Record<NewTowerName, PropFacts>>;

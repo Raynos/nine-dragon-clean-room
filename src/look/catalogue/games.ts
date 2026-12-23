@@ -11,7 +11,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './games.bin?url';
 import list from './games.json';
-import pageUrl from './games.webp';
+import pageUrl from './games.ktx2?url';
 
 export type GamesName = keyof typeof list.props;
 export const GAMES = list.props as unknown as Readonly<Record<GamesName, PropFacts>>;

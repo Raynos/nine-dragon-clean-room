@@ -16,7 +16,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './drowned-market.bin?url';
 import list from './drowned-market.json';
-import pageUrl from './drowned-market.webp';
+import pageUrl from './drowned-market.ktx2?url';
 
 export type DrownedMarketName = keyof typeof list.props;
 export const DROWNED_MARKET = list.props as unknown as Readonly<Record<DrownedMarketName, PropFacts>>;

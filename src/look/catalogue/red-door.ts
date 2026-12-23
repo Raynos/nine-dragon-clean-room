@@ -10,13 +10,13 @@
 import { opener, type PropFacts } from './catalogue';
 import homesBin from './red-door-homes.bin?url';
 import homes from './red-door-homes.json';
-import homesPage from './red-door-homes.webp';
+import homesPage from './red-door-homes.ktx2?url';
 import streetBin from './red-door-street.bin?url';
 import street from './red-door-street.json';
-import streetPage from './red-door-street.webp';
+import streetPage from './red-door-street.ktx2?url';
 import theatreBin from './red-door-theatre.bin?url';
 import theatre from './red-door-theatre.json';
-import theatrePage from './red-door-theatre.webp';
+import theatrePage from './red-door-theatre.ktx2?url';
 
 export type StreetName = keyof typeof street.props;
 /** the theatre's street and terrace */

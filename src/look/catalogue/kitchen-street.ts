@@ -11,7 +11,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './kitchen-street.bin?url';
 import list from './kitchen-street.json';
-import pageUrl from './kitchen-street.webp';
+import pageUrl from './kitchen-street.ktx2?url';
 
 export type KitchenStreetName = keyof typeof list.props;
 export const KITCHEN_STREET = list.props as unknown as Readonly<Record<KitchenStreetName, PropFacts>>;

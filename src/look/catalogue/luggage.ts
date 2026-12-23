@@ -9,7 +9,7 @@ import { Green } from '../green/green';
 import { opener, type PropFacts, type PutProp } from './catalogue';
 import binUrl from './luggage.bin?url';
 import list from './luggage.json';
-import pageUrl from './luggage.webp';
+import pageUrl from './luggage.ktx2?url';
 
 type V3 = readonly [number, number, number];
 export type LuggageName = keyof typeof list.props;

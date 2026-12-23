@@ -10,7 +10,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './finds.bin?url';
 import list from './finds.json';
-import pageUrl from './finds.webp';
+import pageUrl from './finds.ktx2?url';
 
 export type FindsName = keyof typeof list.props;
 export const FINDS = list.props as unknown as Readonly<Record<FindsName, PropFacts>>;

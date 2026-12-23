@@ -9,7 +9,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './roofs.bin?url';
 import list from './roofs.json';
-import pageUrl from './roofs.webp';
+import pageUrl from './roofs.ktx2?url';
 
 export type RoofName = keyof typeof list.props;
 export const ROOFS = list.props as unknown as Readonly<Record<RoofName, PropFacts>>;

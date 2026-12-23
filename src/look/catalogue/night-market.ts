@@ -11,7 +11,7 @@
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './night-market.bin?url';
 import list from './night-market.json';
-import pageUrl from './night-market.webp';
+import pageUrl from './night-market.ktx2?url';
 
 export type NightMarketName = keyof typeof list.props;
 export const NIGHT_MARKET = list.props as unknown as Readonly<Record<NightMarketName, PropFacts>>;
