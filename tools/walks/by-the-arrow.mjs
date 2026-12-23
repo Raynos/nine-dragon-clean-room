@@ -36,4 +36,4 @@ export const parts = (step) => {
     ['square', 120, async (w) => { if (!(await w.arrives('dragon-gate/stop'))) return; await w.wait(2500); const l = await lead(w); w.say('   on the square:', JSON.stringify(l), JSON.stringify(await sees(w))); w.check('on the square the arrow shows a way on foot, not the straight line through the rock', !!l && (l.road && Math.abs(l.at.y - 250) < 3), JSON.stringify(l)); }],
   ];
 };
-export default parts((w, { x, z }, until) => w.e.walk(x, z, 0.7, 4, { flat: true, until }));
+export default parts((w, { x, z }, until) => w.e.walk(x, z, 0.3, 4, { flat: true, until }));
