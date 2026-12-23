@@ -173,7 +173,9 @@ function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, l
   const deep = mix(float(.52).add(tone.mul(.48)), .32 + .4 * even, fill), depth = pale ? mix(deep, 1, .55 * pale) : deep;
   const black = mix(value.mul(value).mul(.98).add(.17).mul(depth), .4765, solid), bright = pale ? mix(black, mix(value.mul(.55).add(.38).mul(depth), .75, solid), pale) : black;
   const strand = mix(colour.mul(bright), colour.mul(.41), thread);
-  const fine = (pale ? mix(vec3(.039, .020, .014), vec3(r, g, b).mul(.62), pale) : vec3(.039, .020, .014)).mul(tone.mul(.8).add(.6));
+  // (evenly grey hair has grey fine hairs along its edge too, long before it is white)
+  const own = look.even ? Math.max(pale, Math.min(1, (r * .3 + g * .59 + b * .11 - .03) / .1)) : pale;
+  const fine = (own ? mix(vec3(.039, .020, .014), vec3(r, g, b).mul(.62), own) : vec3(.039, .020, .014)).mul(tone.mul(.8).add(.6));
   const tips = play ? float(0) : smoothstep(.38, .98, strip.y).mul(lock.add(is(10)));
   m.colorNode = mix(mix(strand, fine, baby), fine.mul(1.4), tips);
   m.aoNode = mix(depth, 1, solid.add(baby));
