@@ -54,6 +54,11 @@ describe('when a prompt comes', () => {
     runs(9); expect(h.now).toBe(null); near = true; hero.hook = {}; runs(0.3); expect(h.now?.id).toBe('hook'); near = false; hero.hook = null; runs(2); expect(h.now).toBe(null);
     near = true; hero.hook = {}; runs(0.3); expect(h.now?.id).toBe('hook'); hero.st = 'zip'; runs(0.05); expect(h.now).toBe(null); hero.st = 'move'; expect(until(h, 40)).toBe(-1);
   });
+  it('of the brake handle: each time he stands at it, until it has gone over, and not when he only steps away', () => {
+    let part = 'gap', at = false; const hero = { pos: { x: 0, y: 3, z: 0 }, vel: { x: 0, y: 0, z: 0 }, grounded: true, hook: null, st: 'move' }, h = new Hints(firstHints({ hero, fighter: { alive: true, act: null, parrying: 0 }, foes: [], on() {} } as never, { part: () => part as never, hooks: () => false, handle: () => at }), toldOn(null)), runs = (secs: number): void => { for (let t = 0; t < secs; t += 1 / 60) h.tick(1 / 60); };
+    for (let i = 0; i < 4; i++) { at = true; runs(0.3); expect(h.now?.id, `time ${i + 1}`).toBe('handle'); at = false; runs(2); expect(h.now).toBe(null); }
+    at = true; runs(30); expect(h.now?.id).toBe('handle'); part = 'over'; at = false; runs(0.05); expect(h.now).toBe(null); part = 'gap'; at = true; runs(9); expect(h.now).toBe(null);
+  });
   it('one at a time', () => { const h = new Hints([one(), one({ id: 'b' })], toldOn(null)); until(h, 9); expect(h.now?.id).toBe('a'); for (let i = 0; i < 60 * STANDS + 60 && h.now?.id === 'a'; i++) h.tick(1 / 60); until(h, 9); expect(h.now?.id).toBe('b'); });
 });
 

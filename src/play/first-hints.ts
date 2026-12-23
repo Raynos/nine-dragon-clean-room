@@ -1,5 +1,5 @@
 // The buttons of the first mission: each is shown only where it would help, only after six seconds of not finding it, and once
-// (hints.ts); only the way out of the first car and the hook over the gap come at once and come back, for without them nothing goes on. `where` says which part he is in; in a part that is not named here nothing is shown at all.
+// (hints.ts); only the way out of the first car, the hook over the gap and the handle there come at once and come back, for without them nothing goes on. `where` says which part he is in; in a part that is not named here nothing is shown at all.
 import type { Fight } from '../combat/fight';
 import { HATCH } from '../move/cars';
 import type { Hint } from './hints';
@@ -21,8 +21,8 @@ export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
   /** under the hatch of his car (the car's own frame is the place's) */ const under = (): boolean => Math.abs(h.pos.x - HATCH.x) < UNDER && Math.abs(h.pos.z - HATCH.z) < UNDER;
   // (hit with nothing left to lose: in the duel nobody dies of it, and he has not found out yet what would spare him it)
   fight.on((e) => { if (e.type === 'hurt' && is('duel') && him.hp <= him.maxHp * 0.11) lost++; });
-  // (he pulls it standing still. Who walks away from it has not)
-  const pulled = (): boolean => { const on = is('gap') && !!at.handle?.(), gone = stood && !on; stood = on; return gone && Math.hypot(h.vel.x, h.vel.z) < 1; };
+  // (once it goes over, the gap is behind him. Whoever only steps away from it, moving or not, has not pulled it: the words were gone for good then)
+  const pulled = (): boolean => { const gap = is('gap'), gone = stood && !gap && him.alive; if (gap) stood = !!at.handle?.(); else stood = false; return gone; };
   return [
     { id: 'walk', way: 'walk', say: 'Walk', can: () => is('car') && h.grounded, did: () => Math.hypot(h.pos.x - from.x, h.pos.z - from.z) > 1 },
     { id: 'jump', way: 'jump', say: 'Jump, and again in the air', can: () => is('car'), /* (two jumps that miss the edge have not brought him up: then he still needs it) */ did: () => is('car') && h.grounded && h.pos.y - from.y > 2, again: { here: under, after: 15 } },
@@ -31,6 +31,6 @@ export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
     { id: 'block', over: falls, way: 'parry', say: 'Block as it lands', brief: true, can: () => is('plank') && coming(), did: () => him.parrying > 0 },
     { id: 'block-her', over: falls, way: 'parry', say: 'Block as it lands', brief: true, can: () => is('duel') && lost > 0 && coming(), did: () => is('duel') && him.parrying > 0, fails: () => lost },
     { id: 'hook', way: 'grapple', say: 'Hook', can: () => is('gap', 'wreck') && !!at.hooks?.(), /* (`hero.hook` is only what the hook would take: it flies when he hangs on it) */ did: () => h.st === 'zip', again: { here: () => is('gap'), after: 6 } },
-    { id: 'handle', way: 'interact', say: 'Pull the handle', can: () => is('gap') && !!at.handle?.(), did: pulled },
+    { id: 'handle', way: 'interact', say: 'Pull the handle', can: () => is('gap') && !!at.handle?.(), did: pulled, again: { here: () => is('gap') && !!at.handle?.(), after: 0 } },
   ];
 }
