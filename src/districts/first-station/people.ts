@@ -34,7 +34,7 @@ export const people: People = {
   ],
   rounds: [
     goes('rice-1', [on(-59.2, 5.4), on(-58.4, 1.5), on(-58.4, -7), on(-58.4, -20), on(-58.4, -29.5)], 0.9, { carries: 'sack', stops: [{ at: 0, secs: 9 }, { at: 4, secs: 12 }] }),
-    goes('bowls', [on(-67.5, -8.6), on(-67.5, -17.5), on(-67.5, -26), on(-67.5, -34), on(-67.5, -42.4)], 1, { carries: 'crate', stops: [{ at: 0, secs: 10 }, { at: 4, secs: 9 }] }),
+    goes('bowls', [on(-67.5, -8.6), on(-67.5, -17.5), on(-67.5, -26), on(-67.5, -34), on(-67.5, -43.4)], 1, { carries: 'crate', stops: [{ at: 0, secs: 10 }, { at: 4, secs: 9 }] }),
     goes('round', [on(-67.5, -7.6), on(-63.8, -6), on(-58.7, -6), on(-58.7, -29), on(-61.6, -29)], 0.95, { stops: [{ at: 0, secs: 8 }, { at: 4, secs: 14, does: 'behind' }] }),
     goes('child', [on(-70.6, -7.9), on(-67.5, -7.2), on(-61.6, -5.7), on(-58.4, -4)], 1.3, { child: true, stops: [{ at: 0, secs: 6 }, { at: 3, secs: 8 }] }),
   ],

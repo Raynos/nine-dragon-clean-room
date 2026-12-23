@@ -37,21 +37,14 @@ export function stone(s: Set4, alone = false): void {
   for (const y of [9.2, 14, 19]) for (const [a, b] of [[-69, d - o - 0.05], [d + o + 0.05, -37]] as const) s.shape.box([a, y, -58.55], [b, y + 0.3, -58.3], P.wood, { bevel: 0.02 });
   for (const e of [-1, 1]) { const x = d + e * (o + 0.03); s.box(x - 0.06, x + 0.06, F, 10.5, -58.4, -56.7, P.red, { bevel: 0.02 }); s.shape.box([x - 0.09, F + 1, -57], [x + 0.09, F + 1.3, -56.9], P.brass); }
 }
-/** For the city as it is now: its rock has a skin between this hall and the wheels' nave, z -45, and one across the front steps, z 8. Boards with shut doors stand before the one, the bronze leaves are shut before the other, until both are cut */
+/** While there is nothing for him behind them: the doors to the wheels' nave are shut, the front is boarded up outside its threshold, and so is the way down to the Black Streets */
 function screen(s: Set4): void {
-  const a = FORE.x0, b = HALL.x1, z = HALL.z0 - 1, { x: d, half: o } = DOORS, LEVELS = [[0, 7.4], [7.4, 15], [15, 24], [24, ROOF - F]] as const;
-  for (let x = a, i = 0; x < b - 0.01; x += 0.62, i++) for (const [y0, y1] of LEVELS) { const r = hash2(i, y1); s.box(x, Math.min(b, x + 0.605), F + y0, F + y1, z, z + 0.16 + 0.05 * hash2(i, y0), { ...P.planks, tint: [0.66 - 0.16 * r, 0.46 - 0.1 * r, 0.29] }, { ghost: true }); }
-  s.box(a, b, F, ROOF, z, z + 0.2, P.planks, { unseen: true }); for (const y of [3.7, 7.4, 15, 24]) s.shape.box([a, F + y, z + 0.2], [b, F + y + 0.32, z + 0.42], P.wood, { bevel: 0.02 });
-  for (const e of [-1, 1]) {
-    s.shape.box([Math.min(d, d + e * o) + 0.015, F + 0.02, z + 0.2], [Math.max(d, d + e * o) - 0.015, F + 3.3, z + 0.32], P.red, { bevel: 0.02 }); s.shape.box([d + e * 0.2 - 0.05, F + 1, z + 0.32], [d + e * 0.2 + 0.05, F + 1.35, z + 0.4], P.brass, { bevel: 0.02 });
-    s.shape.box([d + e * (o + 0.12) - 0.12, F, z + 0.18], [d + e * (o + 0.12) + 0.12, F + 3.6, z + 0.45], P.wood, { bevel: 0.02 });
-  }
-  s.shape.box([d - 1.7, F + 1.7, z + 0.33], [d + 1.7, F + 1.86, z + 0.46], P.wood, { bevel: 0.02 }); s.lamp([d, F + 3.9, z + 0.8], WARM, 16, 9);
-  const at = 7.7, low = 10.6; s.box(-77.5, -72.5, low - 0.6, 15.6, at, at + 0.2, BRONZE, { unseen: true });
-  for (const [p, q] of [[-77.5, -75.02], [-74.98, -72.5]] as const) {
-    s.shape.box([p, low - 0.6, at], [q, 15.6, at + 0.2], { scan: 'plain', tint: [0.1, 0.055, 0.026], metal: 0.6, wet: 0.2 }, { bevel: 0.03 }); for (const y of [low + 0.5, low + 2.1, low + 3.7]) s.shape.box([p + 0.12, y, at - 0.06], [q - 0.12, y + 0.14, at], P.brass, { bevel: 0.02 });
-    for (let i = 0; i < 6; i++) for (const y of [low + 0.57, low + 2.17, low + 3.77]) s.shape.tube([[p + 0.3 + i * 0.376, y, at - 0.12], [p + 0.3 + i * 0.376, y, at - 0.06]], 0.045, BRONZE, 8);
-  }
+  const { x: d, half: o } = DOORS, z = -58.95; s.box(d - o, d + o, F, 10.6, z - 0.15, z + 0.15, P.planks, { unseen: true });
+  for (const e of [-1, 1]) { const a = Math.min(d, d + e * o) + 0.015, b = Math.max(d, d + e * o) - 0.015; s.shape.box([a, F + 0.02, z - 0.07], [b, 10.55, z + 0.07], P.red, { bevel: 0.02 }); for (const y of [F + 0.5, F + 2.6]) s.shape.box([a + 0.08, y, z + 0.07], [b - 0.08, y + 0.2, z + 0.12], P.wood, { bevel: 0.015 }); s.shape.box([d + e * 0.2 - 0.05, F + 1, z + 0.07], [d + e * 0.2 + 0.05, F + 1.35, z + 0.15], P.brass, { bevel: 0.02 }); }
+  s.shape.box([d - 1.5, F + 1.65, z + 0.12], [d + 1.5, F + 1.82, z + 0.26], P.wood, { bevel: 0.02 }); s.lamp([d, F + 3.9, z + 1.2], WARM, 16, 9);
+  const at = 12.02, low = 12.7; s.box(-77.6, -72.4, low, 15.7, at, at + 0.2, P.planks, { unseen: true });
+  for (let i = 0; i < 9; i++) { const r = hash2(i, 77); s.shape.box([-77.6 + i * 0.578, low, at + 0.02 * r], [-77.04 + i * 0.578, 15.7, at + 0.12], { ...P.planks, tint: [0.6 - 0.16 * r, 0.44 - 0.1 * r, 0.3] }, { bevel: 0.01 }); } for (const y of [13.3, 14.9]) s.shape.box([-77.6, y, at - 0.1], [-72.4, y + 0.24, at], P.iron, { bevel: 0.02 });
+  s.box(-59.3, -56.7, F, F + 2.7, 7.12, 7.4, P.planks, { unseen: true });
 }
 /** washing from pier to pier, high over the tables, and the board with a tag for every table, red for who has eaten */
 export function life(s: Set4): void {
