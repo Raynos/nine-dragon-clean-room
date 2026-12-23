@@ -27,7 +27,7 @@ const WELL = { south: 5.12, east: 28, north: -6.2, wall: 14.64, high: 23 } as co
 export const WELL_WALLS = [[21.5, 5.3, 6.9, 24, 0.1], [28.18, -0.5, 0.1, 24, 5.8]] as const;
 
 /** the hole in this floor for the flights to the district below: x, z, x, z */
-const HOLE = [17.1, 0.1, 21.5, 3.1] as const;
+export const HOLE = [17.1, 0.1, 21.5, 3.1] as const;
 /** `down`: those flights are there. Else the floor goes over them */
 export function stairHouse(b: Block, down = false): void {
   const s = b.walls; well(b, down);

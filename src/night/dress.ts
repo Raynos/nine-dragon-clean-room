@@ -2,7 +2,7 @@
 // passages with their shops, and one gap in the northern row from which one looks out over the gorge. Only the stall he fell through is still a heap.
 import { passages } from './passages';
 import { lightWell } from './light-well';
-import { WELL_WALLS, stairHouse } from './stair-house';
+import { HOLE, WELL_WALLS, stairHouse } from './stair-house';
 import { wayUp } from './way-up';
 import card from '../../districts/night-market/place.json';
 import { leads, type WayOut } from '../zone/open/ways';
@@ -89,6 +89,11 @@ export async function dressed(city = false, down = false): Promise<NightMarket> 
     for (const all of [ground.solids, solids] as { x: number; y: number; z: number; hx: number }[][]) all.splice(0, Infinity, ...all.filter((q) => !(q.y > 20 && q.hx > 5) && !(q.x > 15 && Math.abs(q.z) < 5)));
     delete (look.shapes as Record<string, unknown>).far; lamps.splice(0, Infinity, ...lamps.filter((l) => Math.hypot(l.at[0] - 4.5, l.at[2] - 4) < 40));
   }
+  // Where the flights go on down, the floor's one solid has their hole as well, or he walks on air over it
+  if (down) for (const all of [ground.solids, solids] as { x: number; y: number; z: number; hx: number; hy: number; hz: number }[][]) all.splice(0, Infinity, ...all.flatMap((q) => {
+    const [a, c, d, e] = HOLE, x0 = q.x - q.hx, x1 = q.x + q.hx, z0 = q.z - q.hz, z1 = q.z + q.hz; if (q.y > 0 || q.hx < 5 || x1 <= a || x0 >= d || z1 <= c || z0 >= e) return [q];
+    return [[x0, a, z0, z1], [d, x1, z0, z1], [a, d, z0, c], [a, d, e, z1]].filter(([u, v, w, t]) => v! > u! && t! > w!).map(([u, v, w, t]) => ({ ...q, x: (u! + v!) / 2, z: (w! + t!) / 2, hx: (v! - u!) / 2, hz: (t! - w!) / 2 }));
+  }));
   // the stalls are whole again, but for the heap; two are gone altogether
   for (const [i, q] of HALL.stalls.entries()) { const n = i + 1; if (n === GAP || n === TRADER) { states.add(`stall ${n}`, 'gone', () => {}); states.show(`stall ${n}`, 'gone'); if (n === GAP) continue; } else states.show(`stall ${n}`, n === HEAP ? 'broken' : 'whole'); ground.solids.push(box(q.at.x, q.at.z, q.hx, n === HEAP ? 0.6 : 1, q.hz)); }
   states.show('roof west', 'up', true); states.show('roof east', 'up', true); states.show('tank', 'whole'); if (city) { stairHouse(b, down); lightWell(b); }
