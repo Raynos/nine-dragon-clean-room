@@ -6,7 +6,7 @@ const its = (w) => w.p.evaluate(() => { const { six, men = [], one: { game: { he
 const text = (t) => JSON.stringify(t);
 export default [
   ['opens', 90, async (w) => {
-    if (!await w.arrives('station-road/travel')) return; await w.wait(1500); await w.put([113.7, 282.3, -0.7], -Math.PI / 2, 4000);
+    if (!await w.arrives('station-road/travel')) return; await w.wait(1500);
     await w.p.evaluate(async (at) => { const { SixTen } = await import(at), g = window.one.game, six = (window.six = new SixTen(g)); await six.readies(); six.on(true); g.extras.add({ draw(dt) { six.draw(dt); }, stop() {} }); six.put(4, 0, 0); }, w.brings[brings[0]]);
     await w.wait(1500); const t = await its(w); w.check('he stands on the train at the platform', t.aboard && t.v === 0, text(t));
   }],
@@ -27,6 +27,6 @@ export default [
   }],
   ['the rock', 60, async (w) => {
     await w.p.evaluate(() => { const { six } = window; six.train.stands(-120); six.put(4, 0, 0); six.goes('west', 9); }); await w.wait(16000); const t = await its(w); w.check('it stops before the rock, with him on it', t.aboard && t.v < 0.2 && t.at[0] > -198 && t.at[0] < -180, text(t));
-    await w.p.evaluate(() => { window.six.stop(); }); await w.put([113.7, 282.4, -0.7], -Math.PI / 2, 5000); const y = await w.p.evaluate(() => window.one.game.hero.pos.y); w.check('and the one at the platform can be stood on as before', y > 281.9 && y < 282.4, y.toFixed(2));
+    await w.p.evaluate(() => { window.six.stop(); }); /* (a moment only: without a story that ground is closed, and he is fetched) */ await w.put([113.7, 282.4, -0.7], -Math.PI / 2, 600); const y = await w.p.evaluate(() => window.one.game.hero.pos.y); w.check('and the one at the platform can be stood on as before', y > 281.9 && y < 282.4, y.toFixed(2));
   }],
 ];

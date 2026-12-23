@@ -24,8 +24,8 @@ import { TrainView } from '../../rides/train-view';
 
 /** what the page's own game has, and a test's has not */
 interface Dressed { screen?: { wear?: Wear }; view?: { makes?(o: THREE.Object3D): Promise<void> } }
-/** m under its roofs: from there on he has fallen; s he may stand beside it or under it; and s between two looks whether the platform is clear */
-const UNDER = 12, LOW = 3, LOOKS = 1;
+/** m under its roofs: from there on he has fallen; s he may stand beside it or under it; and s between two looks whether the platform is clear; and so far to its side he is still by it (m) */
+const UNDER = 12, LOW = 3, LOOKS = 1, BESIDE = 14;
 /** m/s: slow enough that the city stays round a whole fight, 300 m of it */ export const PACE = 4;
 export interface Signal { /** where the middle of the train stands (x) */ x: number; /** so long (s) */ secs: number }
 
@@ -39,7 +39,9 @@ export class SixTen {
   }
   /** Its scanned surfaces and its shaders, before the first picture of it: until then it is painted plainly. Call it while nobody looks */
   async readies(): Promise<void> {
-    const { screen, view } = this.city as unknown as Dressed, wear = screen?.wear; if (wear) { await wear.scans.add(RAIL_SCANS); this.view.dress(wear, 0.1); } await view?.makes?.(this.view.group);
+    const { screen, view } = this.city as unknown as Dressed, wear = screen?.wear; if (wear) { await wear.scans.add(RAIL_SCANS); this.view.dress(wear, 0.1); }
+    // (the city gives whatever is new in it its own lamps, a picture or two later: a shader made before that is made twice, and until then the cars have no sides)
+    if (view?.makes) for (let n = 0; n < 2; n++) { for (let i = 0; i < 4; i++) await new Promise((ok) => requestAnimationFrame(ok)); await view.makes(this.view.group); }
   }
   /** the ground for whoever fights on it */
   get roofs(): Roofs { return this.train.roofs; }
@@ -61,9 +63,11 @@ export class SixTen {
   /** while he is at it: it moves and carries him, his line takes its irons, and a fall ends on it again */
   on(yes: boolean): void {
     const { city } = this, back = (city as unknown as { back?: Back }).back; if (yes === !!this.was) return;
-    if (yes) { this.was = { hooks: city.hero.moreHooks, aboard: back?.aboard ?? null }; this.hooks.give(city.hero); if (back) back.aboard = () => this.way.find(); city.moves = () => this.moves(); city.aboard = () => this.train.aboard; return; }
+    if (yes) { this.was = { hooks: city.hero.moreHooks, aboard: back?.aboard ?? null }; this.hooks.give(city.hero); if (back) back.aboard = () => this.way.find(); city.moves = () => this.moves(); city.aboard = () => this.train.aboard || this.beside; return; }
     city.hero.moreHooks = this.was!.hooks; if (back) back.aboard = this.was!.aboard; this.was = null; city.moves = city.aboard = null;
   }
+  /** On the ledge by it, or in the air next to it: it still has him, and the city's border (zone/city/edge.ts) does not fetch him. Further off he is gone from it */
+  private get beside(): boolean { const { pos } = this.city.hero, to = this.roofs.nearest(pos)!; return Math.hypot(pos.x - to.x, pos.z - to.z) < BESIDE && pos.y > to.y - UNDER; }
   private moves(): void {
     const { city, train } = this, { hero, fight } = city; if ((this.looked += M.tick) > LOOKS) { this.looked = 0; train.clears(); } this.signals();
     city.cam.ease(this.rides.tick(hero)); train.moved(); this.hooks.moved(); this.way.tick();
