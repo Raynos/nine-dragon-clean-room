@@ -160,6 +160,7 @@ export class Dress {
   async round(at: Vec): Promise<void> {
     this.to = { x: at.x, y: at.y, z: at.z }; this.till = this.seconds + 60;
     const far = (c: Card): number => away(at, c.box), near = this.cards.filter((c) => far(c) < NEAR).sort((a, b) => far(a) - far(b)), first = this.first(at);
+    /* (their shapes all at once, each in a worker: put in they still are one after the other) */ for (const c of near) if ((c === first || far(c) < FIRST) && !this.all.has(c.id) && hasShapes(c.id)) void shapesOf(c.id, { phone: this.city.phone }).catch(() => undefined);
     for (const c of near) if (c === first || c.id === GATES || far(c) < FIRST) { await this.coming.get(c.id); const is = this.all.get(c.id); if (!is || (is === 'broken' && this.again.waits(c.id))) await this.comes(c, false); else if (typeof is !== 'string' && is.entering) this.enters(is, is.entering, true); }
   }
   private readonly coming = new Map<string, Promise<void>>(); private readonly again = new Again();

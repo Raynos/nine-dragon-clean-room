@@ -55,14 +55,22 @@ export interface Wish extends For { id: string; n: number; done: readonly string
 export function asThere({ done, fence }: Pick<Wish, 'done' | 'fence'>): void { settle((m) => done.includes(m)); if (!fence) for (const c of CARDS) Object.assign(c, { open: undefined }); }
 export interface Answer { n: number; made?: Packed; wrong?: string }
 
-let worker: Worker | null = null, last = 0; const waits = new Map<number, { yes(p: Packed): void; no(e: Error): void }>(), made = new Map<string, Promise<Drawn>>();
-/** once nobody waits for it, the worker and its memory go */
-const ends = (e?: Error): void => { if (e) for (const w of waits.values()) w.no(e); if (e) waits.clear(); if (!waits.size) { worker?.terminate(); worker = null; } };
+interface Waits { yes(p: Packed): void; no(e: Error): void }
+/** one worker, and who waits for it */ interface Hand { worker: Worker; waits: Map<number, Waits> }
+/** Those at work. Where he comes in up to four districts are waited for, and one worker drew them one after the other: 2.2 s at the square, of which its own shapes are 1.4 (23 December 2026) */
+const hands: Hand[] = [], made = new Map<string, Promise<Drawn>>(); let last = 0;
+/** so many at once: each has a script and lists of its own, which a phone has no room for */
+const most = (phone: boolean): number => (phone ? 1 : Math.max(1, Math.min(3, Math.floor(((globalThis.navigator as Navigator | undefined)?.hardwareConcurrency ?? 4) / 4))));
+/** once nobody waits for it, a worker and its memory go */
+const ends = (h: Hand, e?: Error): void => { if (e) { for (const w of h.waits.values()) w.no(e); h.waits.clear(); } if (h.waits.size) return; h.worker.terminate(); const i = hands.indexOf(h); if (i >= 0) hands.splice(i, 1); };
+function begins(): Hand {
+  const h: Hand = { worker: new Worker(new URL('./shapes-worker.ts', import.meta.url), { type: 'module' }), waits: new Map() }; hands.push(h);
+  h.worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = h.waits.get(data.n); h.waits.delete(data.n); if (data.made) w?.yes(data.made); else w?.no(new Error(data.wrong)); ends(h); }; h.worker.onerror = (e) => { ends(h, new Error(e.message || 'the worker for shapes did not start')); }; return h;
+}
 function asks(id: string, { phone }: For): Promise<Packed> {
   if (typeof Worker === 'undefined') return Promise.reject(new Error('no workers here'));
-  if (!worker) { worker = new Worker(new URL('./shapes-worker.ts', import.meta.url), { type: 'module' });
-    worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = waits.get(data.n); waits.delete(data.n); if (data.made) w?.yes(data.made); else w?.no(new Error(data.wrong)); ends(); }; worker.onerror = (e) => { ends(new Error(e.message || 'the worker for shapes did not start')); }; }
-  return new Promise((yes, no) => { const n = ++last; waits.set(n, { yes, no }); worker!.postMessage({ id, phone, n, done: settledBy(), fence: FENCE } satisfies Wish); });
+  /* (whoever is at work already is taken only when there may be no more) */ const h = hands.length < most(phone) ? begins() : hands.reduce((a, b) => (b.waits.size < a.waits.size ? b : a));
+  return new Promise((yes, no) => { const n = ++last; h.waits.set(n, { yes, no }); h.worker.postMessage({ id, phone, n, done: settledBy(), fence: FENCE } satisfies Wish); });
 }
 /** the districts whose shapes are here */
 export const drawnNow = (): string[] => [...new Set([...made.keys()].map((k) => k.split(' ')[0]!))];
