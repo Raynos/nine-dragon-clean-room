@@ -183,12 +183,13 @@ const holds = () => { const is = read(join(temp, 'nine-dragon-room/holds.txt'));
 
 /** Is it time for a new browser? Over 5 GB for each that is open (the line measures them only together), or after fifteen pictures (the lead, 22 December 23:35) */
 export const heavy = (held, open) => held > 5 * Math.max(1, open);
-/** How many browsers may there be? One while a heavy run the lead put first waits for memory (its waiter writes wants.txt every few seconds), two while a page run waits (the lead, 23:50), else four.
+/** How many browsers may there be? One while a heavy run the lead put first waits for memory (its waiter writes wants.txt every few seconds), else four, also while page runs wait:
+ *  two were tried on 22 December from 23:53 on, and served 35 calls in ten minutes instead of 60, with as many page runs beside them (10).
  *  Looked up every three seconds in the line's folder (tools/ship/room.py) */
 const LINE = process.env.STILLS_LINE ?? join(temp, 'nine-dragon-room'); let looked = [0, 4];
 export const most = (at = LINE, now = Date.now()) => {
   if (at === LINE && now - looked[0] < 3000) return looked[1];
-  let is = 4; try { if (now / 1000 - (read(join(at, 'wants.txt'))?.[0] ?? 0) < 20) is = 1; else if (readdirSync(at).some((name) => { if (!/^\d+\.json$/.test(name)) return false; const o = read(join(at, name)); return o?.state === 'waits' && (o.was ?? o.kind) === 'pages' && !o.what.startsWith('stills for everybody'); })) is = 2; } catch { /* no line */ }
+  const is = now / 1000 - (read(join(at, 'wants.txt'))?.[0] ?? 0) < 20 ? 1 : 4;
   if (at === LINE) looked = [now, is]; return is;
 };
 
