@@ -22,7 +22,7 @@ export const LAWNS: readonly Rect[] = [{ x0: 209.4, x1: 224.4, z0: -140.6, z1: -
 /** the way from the round gate to the tea house */ export const PATH: Rect = { x0: GARDEN.x0, x1: 226.8, z0: -125.45, z1: -121.9 };
 export const RILL = { z: -125.75, x0: 207.6, x1: 224.9, wide: .3, /** its water, above the city's slab */ y: Y + .025 } as const;
 /** the pines cut into clouds: where they stand, how high, and which way they lean (degrees) */
-export const CLOUDS: readonly { at: XZ; high: number; lean: number }[] = [{ at: [212.2, -137.6], high: 4.4, lean: 20 }, { at: [221.6, -129.4], high: 3.3, lean: 200 }, { at: [218.4, -139], high: 2.6, lean: 110 }, { at: [213.4, -119.1], high: 3.6, lean: 300 }, { at: [223.2, -119.2], high: 2.7, lean: 60 }];
+export const CLOUDS: readonly { at: XZ; high: number; lean: number }[] = [{ at: [212.2, -137.6], high: 4.4, lean: 20 }, { at: [221.6, -129.4], high: 3.3, lean: 200 }, { at: [218.4, -139], high: 2.6, lean: 110 }, /* the garden's landmark, seen first by whoever comes in */ { at: [217.3, -118.5], high: 5.6, lean: 160 }, { at: [223.2, -119.2], high: 2.7, lean: 60 }];
 /** the gardeners' door in the white wall, always shut: whoever works here comes in by it. Its middle, half its width, its height */
 export const DOOR = { x: 212, z: -115.96, half: .55, high: 2.05 } as const;
 /** clipped hedges: from, to, half thick, high */

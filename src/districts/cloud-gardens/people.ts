@@ -1,6 +1,7 @@
 // Who is in the first garden: those who cut, sweep and carry water, a few old guests at the tea house, two who look out over the valley. Nobody calls out here, and
 // nobody hurries. The most important first (src/zone/people.ts says how it is read).
 import type { People, Stands } from '../../zone/people';
+import { BEHIND } from './whet';
 import { Y } from './where';
 
 const RAD = Math.PI / 180, N = 0, E = 90, S = 180, W = 270;
@@ -8,10 +9,14 @@ const one = (id: string, x: number, z: number, turn: number, does: Stands['does'
 const way = (...p: readonly (readonly [number, number])[]): { x: number; y: number; z: number }[] => p.map(([x, z]) => ({ x, y: Y + .03, z }));
 export const people: People = {
   stands: [
+    // at the grindstone, behind the bench (`bench-keeper` of zone.ts)
+    one('grinds', BEHIND.x, BEHIND.z, S, 'sell', { role: 'vendor', voice: 'tiles' }),
     // at the hedges, and at the low clouds of the smallest pine
-    one('cuts-hedge', 226.0, -136.6, W, 'over', { voice: 'tiles' }), one('cuts-pine', 219.9, -137.7, 230, 'up', { voice: 'porter' }),
+    one('cuts-hedge', 226.0, -136.6, W, 'over', { voice: 'tiles' }), one('cuts-pine', 219.9, -137.7, 230, 'up', { voice: 'porter', hours: [6, 12] }), one('cuts-pine-noon', 214.2, -119.6, 60, 'eat', { voice: 'porter', hours: [12, 14] }), one('cuts-pine-late', 219.9, -137.7, 230, 'up', { voice: 'porter', hours: [14, 20] }), one('cuts-pine-night', 213.6, -118.9, 10, 'hip', { voice: 'porter', hours: [20, 24] }),
     // under the tea house's eave: two who talk, one with his bird
-    one('guest-1', 226.05, -130.7, W, 'cup', { voice: 'granny' }), one('guest-2', 226.0, -131.75, 0, 'hears', { voice: 'shop' }), one('bird', 225.2, -120.4, W, 'cage', { voice: 'tiles' }),
+    one('guest-1', 226.05, -130.7, W, 'cup', { voice: 'granny', hours: [10, 22] }), one('guest-2', 226.0, -131.75, 0, 'hears', { voice: 'shop' }), one('bird', 225.2, -120.4, W, 'cage', { voice: 'tiles', hours: [11, 21] }),
+    // where the same three are at other hours: her exercises on the lawn before the students come, his bird in the first sun, and the tools laid out by lamplight
+    one('guest-1-early', 212.6, -119, E, 'behind', { voice: 'granny', hours: [5, 10] }), one('bird-early', 207.5, -129.6, W, 'cage', { voice: 'tiles', hours: [5, 11] }), one('bird-late', 226.05, -129.4, W, 'cup', { voice: 'tiles', hours: [21, 1] }),
     // at the balustrade over the valley
     one('looks-out', 207.0, -140.5, W, 'rail', { voice: 'granny' }), one('looks-far', 207.05, -117.4, W, 'behind', { voice: 'shop', hours: [16, 23] }),
     // by the water

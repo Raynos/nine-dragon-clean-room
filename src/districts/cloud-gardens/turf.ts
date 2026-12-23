@@ -6,6 +6,7 @@ import { between } from '../../look/things/make';
 import { float, mix, positionWorld, sin, smoothstep, texture, vec3 } from '../../look/tsl';
 import type { Rect } from './where';
 
+/** drawn once, for all lawns */ let drawn: THREE.CanvasTexture | null = null;
 const SIDE = 512, METRES = 1.7;
 function sheet(): THREE.CanvasTexture {
   const c = document.createElement('canvas'), d = c.getContext('2d')!, r = dice(4711); c.width = c.height = SIDE; d.fillStyle = 'rgb(38,58,22)'; d.fillRect(0, 0, SIDE, SIDE); d.lineCap = 'round';
@@ -22,5 +23,5 @@ export function turf(lawns: readonly Rect[], y: number): THREE.Mesh {
   for (const { x0, x1, z0, z1 } of lawns) { const n = at.length / 3; for (const [x, z] of [[x0, z0], [x0, z1], [x1, z1], [x1, z0]] as const) { at.push(x, y, z); uv.push(x / METRES, z / METRES); } index.push(n, n + 1, n + 2, n, n + 2, n + 3); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(at.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(index);
   const m = new THREE.MeshStandardNodeMaterial({ roughness: .95, metalness: 0 }), stripe = smoothstep(-.25, .25, sin(positionWorld.x.mul(Math.PI / 1.1))), patch = sin(positionWorld.x.mul(.9).add(sin(positionWorld.z.mul(.7)))).mul(sin(positionWorld.z.mul(1.1).add(1.3))).mul(.09);
-  m.colorNode = texture(sheet()).rgb.mul(mix(vec3(1.02, 1.14, .92), vec3(1.4, 1.46, 1.14), stripe)).mul(float(1).add(patch)); const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.name = 'lawn'; return mesh;
+  m.colorNode = texture(drawn ??= sheet()).rgb.mul(mix(vec3(1.6, 1.72, 1.25), vec3(2.15, 2.2, 1.6), stripe)).mul(float(1).add(patch)); const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.name = 'lawn'; return mesh;
 }

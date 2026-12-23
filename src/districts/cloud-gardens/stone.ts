@@ -5,9 +5,9 @@ import { painted, plain, turned } from '../../look/things/make';
 import { DOOR, BRIDGE, END, GARDEN, GATE, LAWNS, PATH, PIER, RILL, STAIR, TEA, TOP, Y, type Rect } from './where';
 
 const WHITE: Paint = { scan: 'concrete-cast', tint: [2, 1.98, 1.9], wet: .2, grime: .35 }, /** lime wash, done again every spring */ WALL = plain([.8, .79, .73], { wet: .12, grime: .3 }), SLAB: Paint = { scan: 'paving-slabs', tint: [1.5, 1.48, 1.42], wet: .3, grime: .5 }, GRAVEL: Paint = { scan: 'concrete-stained', tint: [1.45, 1.38, 1.22], wet: .2, grime: .5 },
-  TILE: Paint = { scan: 'roof-tiles', tint: [.62, .8, .74], wet: .4, grime: .5 }, RED = painted([.34, .035, .02], { wet: .55 }), WOOD: Paint = { scan: 'wood-dark', tint: [1.25, .82, .6], wet: .35, grime: .3 }, BRASS = plain([.62, .43, .16], { metal: 1, wet: .7 }), PAPER = plain([1, .84, .6], { glow: .22 }), /** the sky lies in it, and a lantern's gleam */ WATER = plain([.3, .38, .46], { metal: .9, wet: .96, grime: 0 });
+  TILE: Paint = { scan: 'roof-tiles', tint: [.62, .8, .74], wet: .4, grime: .5 }, RED = painted([.34, .035, .02], { wet: .55 }), WOOD: Paint = { scan: 'wood-dark', tint: [1.25, .82, .6], wet: .35, grime: .3 }, BRASS = plain([.62, .43, .16], { metal: 1, wet: .7 }), PAPER = plain([1, .84, .6], { glow: .22 }), /** the sky lies in it */ WATER = plain([.15, .17, .2], { metal: .9, wet: .96, grime: 0 });
 /** what grows between the slabs of the path, and the slabs: four stones, none quite like the next */
-const MOSS = plain([.05, .075, .025], { wet: .1, grime: .4 }), STONES: readonly Paint[] = ([[1.12, 1.03, .95], [1.34, 1.24, 1.12], [.94, .9, .89], [1.24, 1.15, 1.03]] as const).map((tint) => ({ scan: 'concrete-cast', tint, wet: .3, grime: .5 }));
+const MOSS = plain([.09, .15, .035], { wet: .1, grime: .4 }), STONES: readonly Paint[] = ([[1.56, 1.4, 1.24], [1.86, 1.68, 1.46], [1.32, 1.24, 1.18], [1.72, 1.56, 1.34]] as const).map((tint) => ({ scan: 'concrete-cast', tint, wet: .3, grime: .3 }));
 
 /** a level strip, its picture laid as the city's metres run */
 const flat = (s: Shape, { x0, x1, z0, z1 }: Rect, y: number, paint: Paint): void => { if (x1 - x0 > .01 && z1 - z0 > .01) s.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], paint, { normal: [0, 1, 0], uv: [[x0, z1], [x1, z1], [x1, z0], [x0, z0]] }); };
@@ -19,8 +19,8 @@ export function without(r: Rect, holes: readonly Rect[]): Rect[] {
 const LAID = Y + .01;
 /** the path's slabs, four side by side, each row laid by itself, with a finger of moss between them */
 function slabs(s: Shape): void {
-  const { x0, x1, z0, z1 } = PATH, rows = 4, deep = (z1 - z0) / rows, gap = .013; let k = 0;
-  for (let row = 0; row < rows; row++) for (let x = x0; x < x1 - .02; k++) { const long = .95 + .5 * Math.abs(Math.sin(k * 12.9 + row * 4.1)), to = x1 - x - long < .5 ? x1 : x + long; flat(s, { x0: x + gap, x1: to - gap, z0: z0 + row * deep + gap, z1: z0 + (row + 1) * deep - gap }, LAID + .012, STONES[Math.floor(Math.abs(Math.sin(k * 7.3 + row)) * 3.999)]!); x = to; }
+  const { x0, x1, z0, z1 } = PATH, rows = 4, deep = (z1 - z0) / rows, gap = .02; let k = 0;
+  for (let row = 0; row < rows; row++) for (let x = x0; x < x1 - .02; k++) { const long = .8 + .4 * Math.abs(Math.sin(k * 12.9 + row * 4.1)), to = x1 - x - long < .5 ? x1 : x + long; flat(s, { x0: x + gap, x1: to - gap, z0: z0 + row * deep + gap, z1: z0 + (row + 1) * deep - gap }, LAID + .012, STONES[Math.floor(Math.abs(Math.sin(k * 7.3 + row)) * 3.999)]!); x = to; }
 }
 /** gravel, slabs on the ways, a stone edge round each lawn, and the rim one sees from outside */
 export function floor(wet: Shape, s: Shape): void {
@@ -74,7 +74,7 @@ export function gate(s: Shape, shut: boolean): void {
   });
 }
 /** a roof of green tiles whose eaves sweep up at the corners. `e`: how far its four sides stand out from the walls, west, east, south, north */
-function sweptRoof(s: Shape, { x0, x1, z0, z1 }: Rect, y: number, rise: number, e: readonly [number, number, number, number]): void {
+export function sweptRoof(s: Shape, { x0, x1, z0, z1 }: Rect, y: number, rise: number, e: readonly [number, number, number, number]): void {
   const cx = (x0 + x1) / 2, a0 = x0 - e[0], a1 = x1 + e[1], c0 = z0 - e[2], c1 = z1 + e[3], hip = Math.min(cx - a0, a1 - cx) * .95, M = 7, N = 14;
   const at = (side: number, u: number, t: number): V3 => { // u along the eave, t from the eave to the ridge
     const lift = .55 * Math.abs(2 * u - 1) ** 5 * (1 - t) ** 3, up = y + rise * (t * .55 + t * t * .45) + lift, zA = c0 + hip * t, zB = c1 - hip * t;
@@ -107,7 +107,7 @@ function turned_(s: Shape, r: number): void { // a round window on a wall that l
 function lantern(s: Shape, at: V3): void { s.at(at, 0, () => { s.tube([[0, .5, 0], [0, .85, 0]], .008, WOOD, 4); turned(s, [0, 0, 0], [[.1, .02], [.17, .08], [.22, .22], [.22, .32], [.17, .44], [.1, .5]], PAPER, 14); for (const y of [0, .49]) turned(s, [0, y, 0], [[.11, 0], [.11, .035], [0, .04]], WOOD, 12); s.lamp({ at: [0, .2, 0], colour: [1, .74, .46], power: 26, reach: 8, kind: 'lamp' }); }); }
 /** a stone lantern at knee height */
 export function stoneLantern(s: Shape, x: number, z: number): void {
-  s.at([x, Y, z], 30, () => { turned(s, [0, 0, 0], [[.2, 0], [.2, .08], [.1, .14], [.085, .42], [.17, .5], [.17, .54]], WHITE, 6); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; s.box([Math.cos(a) * .13 - .02, .54, Math.sin(a) * .13 - .02], [Math.cos(a) * .13 + .02, .74, Math.sin(a) * .13 + .02], WHITE, { skip: 'yY' }); } turned(s, [0, .54, 0], [[.08, 0], [.09, .1], [.07, .2]], PAPER, 8); turned(s, [0, .74, 0], [[.3, 0], [.29, .04], [.12, .15], [.05, .17], [.06, .22], [0, .27]], WHITE, 6); s.lamp({ at: [0, .64, 0], colour: [1, .7, .42], power: 14, reach: 6, kind: 'lamp' }); });
+  s.at([x, Y, z], 30, () => { turned(s, [0, 0, 0], [[.2, 0], [.2, .08], [.1, .14], [.085, .42], [.17, .5], [.17, .54]], WHITE, 6); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; s.box([Math.cos(a) * .13 - .02, .54, Math.sin(a) * .13 - .02], [Math.cos(a) * .13 + .02, .74, Math.sin(a) * .13 + .02], WHITE, { skip: 'yY' }); } turned(s, [0, .54, 0], [[.08, 0], [.09, .1], [.07, .2]], PAPER, 8); turned(s, [0, .74, 0], [[.3, 0], [.29, .04], [.12, .15], [.05, .17], [.06, .22], [0, .27]], WHITE, 6); s.lamp({ at: [0, .64, 0], colour: [1, .71, .36], power: 32, reach: 11, kind: 'lamp' }); });
 }
 /** the stair along the east edge, stone steps between two solid sides, and the block under the upper landing with a blind arch in its face */
 export function stairs(s: Shape): void {

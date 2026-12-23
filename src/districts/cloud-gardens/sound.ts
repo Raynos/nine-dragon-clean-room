@@ -1,12 +1,15 @@
 // What one hears in the first garden: the city's hum from below, which dies away as he steps on to the grass, the water in its channel, and shears. All of it is made here,
 // out of noise and a few tones, and it is as quiet as a bed may be: a voice lies far over it.
 import { dice } from '../../look/stand/street';
-import { LAWNS, RILL, Y, type Rect } from './where';
+import { LAWNS, RILL, TOP, Y, type Rect } from './where';
 
 type V = { readonly x: number; readonly y: number; readonly z: number };
 const away = (r: Rect, x: number, z: number): number => Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.z0 - z, 0, z - r.z1));
-/** how much of the city's hum is heard where he stands: none on the grass, a little on the stones between, all of it on the bridge. Above or below the garden, all */
-export function hum(p: V): number { if (Math.abs(p.y - Y) > 3) return 1; const d = Math.min(...LAWNS.map((l) => away(l, p.x, p.z))); return d === 0 ? 0 : Math.min(1, .3 + d * .14); }
+/** the last lawn, seen from above: its middle and half its width; the footbridge leads to it from the south (last.ts) */
+const LAST = { x: 235.1, z: -45, half: 17.5 } as const;
+/** How much of the city's hum is heard where he stands: none on the grass, a little on the stones between, all of it on the red bridge. On the footbridge it dies away with
+ *  every step, and round the still pool there is none. Elsewhere above or below the garden, all */
+export function hum(p: V): number { if (Math.abs(p.y - TOP) < 3) return Math.min(1, Math.max(0, Math.hypot(p.x - LAST.x, p.z - LAST.z) - LAST.half) / 45); if (Math.abs(p.y - Y) > 3) return 1; const d = Math.min(...LAWNS.map((l) => away(l, p.x, p.z))); return d === 0 ? 0 : Math.min(1, .3 + d * .14); }
 /** the water, by how far off the channel is: loudest at its spout */
 export function water(p: V): number { const d = Math.hypot(Math.max(RILL.x0 - p.x, 0, p.x - RILL.x1), p.y - Y, p.z - RILL.z), spout = Math.hypot(p.x - RILL.x1 - .35, p.y - Y, p.z - RILL.z); return Math.min(1, .45 / (1 + (d / 3) ** 2) + .75 / (1 + (spout / 3) ** 2)); }
 /** the two who cut: at the hedge and at the smallest pine (people.ts). Each cuts a few times, then looks at it */
