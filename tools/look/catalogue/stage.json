@@ -1,0 +1,10 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "basket-hoist", "pack": "things", "file": "basket_hoist.glb", "triangles": [768], "most": 128, "sharp": "^q_", "mosts": {"q_(blade|papier|raw|needles|bark|wire|black|lens|canvas|scales|fur|greens|horn|lacquer)": 256, "q_": 128}, "points": 160},
+  {"name": "weapon-rack", "pack": "things", "file": "weapon_rack.glb", "triangles": [750], "most": 128, "sharp": "^q_", "mosts": {"q_(blade|papier|raw|needles|bark|wire|black|lens|canvas|scales|fur|greens|horn|lacquer)": 256, "q_": 128}},
+  {"name": "stage-pine", "pack": "things", "file": "stage_pine.glb", "triangles": [784], "most": 128, "sharp": "^q_", "mosts": {"q_(blade|papier|raw|needles|bark|wire|black|lens|canvas|scales|fur|greens|horn|lacquer)": 256, "q_": 128}, "points": 128},
+  {"name": "paper-lion", "pack": "things", "file": "paper_lion.glb", "triangles": [1764], "most": 128, "sharp": "^q_", "mosts": {"q_(blade|papier|raw|needles|bark|wire|black|lens|canvas|scales|fur|greens|horn|lacquer)": 256, "q_": 128}},
+  {"name": "film-camera", "pack": "things", "file": "film_camera.glb", "triangles": [1556], "most": 128, "sharp": "^q_", "mosts": {"q_(blade|papier|raw|needles|bark|wire|black|lens|canvas|scales|fur|greens|horn|lacquer)": 256, "q_": 128}},
+  {"name": "rail-piece", "pack": "things", "file": "rail_piece.glb", "triangles": [108], "most": 128, "sharp": "^q_", "mosts": {"q_(blade|papier|raw|needles|bark|wire|black|lens|canvas|scales|fur|greens|horn|lacquer)": 256, "q_": 128}},
+  {"name": "folding-chair", "pack": "things", "file": "folding_chair.glb", "triangles": [380], "most": 128, "sharp": "^q_", "mosts": {"q_(blade|papier|raw|needles|bark|wire|black|lens|canvas|scales|fur|greens|horn|lacquer)": 256, "q_": 128}},
+  {"name": "lion-costume", "pack": "things", "file": "lion_costume.glb", "triangles": [1198], "most": 128, "sharp": "^q_", "mosts": {"q_(blade|papier|raw|needles|bark|wire|black|lens|canvas|scales|fur|greens|horn|lacquer)": 256, "q_": 128}, "points": 160}
+] }
