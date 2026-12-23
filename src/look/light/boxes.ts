@@ -90,12 +90,24 @@ export function upright(solids: readonly Turned[]): Float32Array {
   for (const { of: { at, from }, no } of where) for (let i = from[no]!, end = from[no + 1]!; i < end; i++) out[to++] = at[i]!;
   return out;
 }
+/** A house or a floor that is turned in the plan only: strips of `CUT` across it, each as long as it is there on average. In squares it was some hundred boxes, half of all the city's. False: squares are fewer */
+function strips(at: readonly number[], half: readonly number[], m: readonly number[], squares: number, out: number[]): boolean {
+  const wide = (k: number): number => half[0]! * Math.abs(m[k]!) + half[2]! * Math.abs(m[6 + k]!), over = wide(0) <= wide(2) ? 0 : 2, along = 2 - over, n = Math.ceil((wide(over) * 2) / CUT); if (n >= squares) return false;
+  /** from where to where it goes at `s`, one end or the other */
+  const end = (s: number, high: boolean): number => { let e = high ? Infinity : -Infinity; for (const k of [0, 2]) { const u = (-s * m[k * 3 + over]!) / m[k * 3 + along]!, w = half[k]! / Math.abs(m[k * 3 + along]!); e = high ? Math.min(e, u + w) : Math.max(e, u - w); } return e; };
+  for (let i = 0, step = (wide(over) * 2) / n; i < n; i++) {
+    const s = -wide(over) + i * step, mean = (high: boolean): number => (end(s + step * 0.1, high) + end(s + step / 2, high) + end(s + step * 0.9, high)) / 3, low = [0, at[1]! - half[1]!, 0], high = [0, at[1]! + half[1]!, 0];
+    low[over] = at[over]! + s; high[over] = low[over]! + step; low[along] = at[along]! + mean(false); high[along] = at[along]! + mean(true); if (high[along]! > low[along]!) out.push(...low, ...high);
+  }
+  return true;
+}
 /** the upright boxes of one solid, put on the end of `out` */
 function cut({ x, y, z, hx, hy, hz, yaw = 0, rot = yaw ? { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } : undefined }: Turned, out: number[]): void {
   if (!rot || (Math.abs(rot.x) < 1e-4 && Math.abs(rot.y) < 1e-4 && Math.abs(rot.z) < 1e-4)) { out.push(x - hx, y - hy, z - hz, x + hx, y + hy, z + hz); return; }
   const { x: a, y: b, z: c, w } = rot, m = [1 - 2 * (b * b + c * c), 2 * (a * b + w * c), 2 * (a * c - w * b), 2 * (a * b - w * c), 1 - 2 * (a * a + c * c), 2 * (b * c + w * a), 2 * (a * c + w * b), 2 * (b * c - w * a), 1 - 2 * (a * a + b * b)];
   // (a side that lies along an axis again needs no cutting: a house at a quarter turn stays one box, one turned in the plan is cut in the plan only)
   const cuts = [hx, hy, hz].map((h, t) => (Math.max(Math.abs(m[t * 3]), Math.abs(m[t * 3 + 1]), Math.abs(m[t * 3 + 2])) > 0.99999 ? 1 : Math.min(64, Math.max(1, Math.ceil((h * 2) / CUT))))), h = [hx / cuts[0], hy / cuts[1], hz / cuts[2]];
+  if (cuts[1] === 1 && Math.abs(m[4]) > 0.99999 && cuts[0] > 1 && cuts[2] > 1 && strips([x, y, z], [hx, hy, hz], m, cuts[0] * cuts[2], out)) return;
   // (a piece is drawn in a little, so that a thin wall at 45 degrees does not grow fat; at a quarter turn not at all, or light came through between the pieces)
   const e = [0, 1, 2].map((k) => (Math.abs(m[k]) * h[0] + Math.abs(m[3 + k]) * h[1] + Math.abs(m[6 + k]) * h[2]) * (1 - 0.2 * Math.min(1, Math.max(0, Math.abs(m[k]) + Math.abs(m[3 + k]) + Math.abs(m[6 + k]) - 1) / 0.414)));
   for (let i = 0; i < cuts[0]; i++) for (let j = 0; j < cuts[1]; j++) for (let k = 0; k < cuts[2]; k++) {
