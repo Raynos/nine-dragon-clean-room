@@ -12,6 +12,8 @@ export const CAMP = 'engine-row.gate', MID = { x: -238.4, z: -103 } as const;
 const at = (x: number, z: number) => ({ x: MID.x + x, y: ROAD + .05, z: MID.z + z }), man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(x, z), facing: Math.PI }), from = (f: Foe): boolean => f.den === CAMP;
 export const zone: Ground = {
   id: 'engine-row', name: 'Engine Row', levels: [19, 20], fixed: true, keepers: ['tea'], finds, rares: [],
+  // The street ends in the north, and a beginner who ran from the gate stood there with nowhere to go: they turn back before the travel stop, and before the tea
+  quiet: [card.spots.stop!.at, { x: -225.5, y: ROAD, z: -154.2 }],
   // she pours beside the first stall at the rail, between two gusts
   spots: { ...card.spots, tea: { at: { x: -225.5, y: ROAD + .03, z: -154.2 }, facing: Math.PI / 2 }, 'tea-keeper': { at: { x: -224.4, y: ROAD + .03, z: -154.2 }, facing: -Math.PI / 2 } },
   // The rail beside the gust hums with every blade, and one of its rivets is bad. Whoever taps along it has the wind to reckon with, or pulls the brake first
