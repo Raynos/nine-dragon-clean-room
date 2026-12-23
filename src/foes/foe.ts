@@ -977,7 +977,8 @@ export class Foe {
     }
     // A blow too weak to cut deeply is also less able to stagger an over-level guard.
     const poise = b.poise * overLevelTakes(this.level, f.fighter.level);
-    amount = Math.max(1, Math.round(amount));
+    // (whoever says himself that it did nothing to him loses nothing: the picture then says "Blocked" and no number)
+    amount = own?.blocked && b.amount <= 0 && !b.poise && !b.knock ? 0 : Math.max(1, Math.round(amount));
     this.hp = Math.max(this.least, this.hp - amount);
     if (!blocked) this.struck = { at: f.time, x: b.dx, z: b.dz, hard: b.heavy || broke };
     if (this.hp <= 0) {
