@@ -66,6 +66,12 @@ export interface Way {
    *  `comes`: the long thrust twice, and after the second the sash pulls tight: her side is open for so long as `STRETCH`
    *  `last`: only a blow that has just gone through her guard counts */
   third?: 'wall' | 'comes' | 'last';
+  /** The fourth, on the landing outside a sleeping child's door. Everything he was taught works on her, the Change and the Drop too.
+   *  `softly` with the flat: the old reading, one cut for one opening. `bottles` with the flat still: what got him through last does not get him through again, as in
+   *  the second fight. `edge` when she has stopped hiding how tired the arm is: whatever he does lands */
+  fourth?: 'softly' | 'bottles' | 'edge';
+  /** nobody may hear them: the blades slide, and never ring */ quiet?: boolean;
+  /** one opening is one cut: for so long after it (s) her sword is back before her, whichever side he is on */ once?: number;
 }
 export const WAYS = {
   /** nothing works */
@@ -76,10 +82,16 @@ export const WAYS = {
   wall: { third: 'wall', takes: 2, share: 0.11, earnest: 0.11, least: 0, rests: [1.7, 1.3], looks: 1.4, phrases: [1, 2], parts: [1, 1] },
   comes: { third: 'comes', takes: 3, share: 0.12, earnest: 0.12, least: 0, rests: [1.6, 1.3], looks: 2, presses: 3, phrases: [1, 2], parts: [1, 1] },
   last: { third: 'last', takes: 1, share: 0.12, earnest: 0.12, least: 0, rests: [1.4, 1.1], looks: 0, phrases: [1, 2], parts: [1, 1] },
+  /** the fourth, in its three */
+  softly: { fourth: 'softly', quiet: true, once: 1.2, takes: 3, share: 0.1, earnest: 0.1, least: 0, rests: [1.5, 1.3], looks: 1.4, presses: 3, phrases: [2, 3], parts: [2, 2] },
+  bottles: { fourth: 'bottles', quiet: true, once: 1.2, takes: 3, share: 0.11, earnest: 0.11, least: 0, rests: [1.5, 1.2], looks: 1.4, presses: 3, phrases: [2, 3], parts: [2, 2] },
+  edge: { fourth: 'edge', quiet: true, once: 0.9, takes: 4, share: 0.13, earnest: 0.13, least: 0, rests: [1.9, 1.6], looks: 1.2, presses: 3, phrases: [2, 3], parts: [1, 1] },
 } as const satisfies Record<string, Way>;
 export type WayId = keyof typeof WAYS;
 /** s that her side is open when the sash has pulled tight; and how much faster she turns as a wall */
 export const STRETCH = 1, TURNS = 2.4;
+/** towards a door she cuts short: so much of a blow's reach and of its push is left. Her step in is as long as ever, so it still gets to him */
+export const CAREFUL = { reach: 0.8, knock: 0.35 } as const;
 
 /** what the fight says happened, for the voices, the camera and the scene after it */
 export type DuelEvent =
@@ -121,7 +133,7 @@ export class OneHand implements Mind {
   shown = 0; clean = 0; cuts = 0;
   /** her blows since the last he turned cleanly; how long she has been here (s); and whether she has made up her mind once */
   private missed = 0; private stood = 0; private decided = false;
-  private slow = 0; private meant = 0; private went = false; private wentAt = -99; private before: Stroke = 'back'; private rested = 0; private began = -1; private act: Act | null = null;
+  private gotAt = -9; private slow = 0; private meant = 0; private went = false; private wentAt = -99; private before: Stroke = 'back'; private rested = 0; private began = -1; private act: Act | null = null;
   constructor(readonly f: Foe, private readonly b: Grip, readonly way: Way, private readonly tells: (e: DuelEvent) => void) {
     this.guard = new Guard(() => f.fight.time);
     this.phase = way.waits ? 'waits' : 'comes';
@@ -158,12 +170,22 @@ export class OneHand implements Mind {
   get swivel(): number { if (this.way.third === 'wall') return this.veiled?.() ? 0 : ONE_HAND.turns * TURNS; return this.guard.rate * (this.f.fight.time - this.rounds < 0.6 ? 1.6 : 1); }
   /** the third fight: is there something between him and her eyes, or was there a moment ago? The mission knows that */
   veiled: (() => boolean) | null = null;
+  /** the fourth: is there a door close behind him? Towards a door she never thrusts, and what she does is short. The mission knows that as well */
+  careful: (() => boolean) | null = null;
+  /** she remembers how he got through last */
+  private get minds(): boolean { return !this.taught || this.way.fourth === 'bottles'; }
+  /** what he has been taught works on her */
+  get taught(): boolean { return !!(this.way.third || this.way.fourth); }
   /** her second long thrust is still to come */ private again = false; private doubled = false; /** blows since her last long thrust, turned or not */ private plain = 0;
-  // ---- what his lessons do to her (src/moves/moves.ts, Taught), in the third fight only
-  wrapped(secs: number): void { if (this.way.third) this.guard.opened(secs); }
-  fooled(): void { if (this.way.third) this.guard.opened(0.5); }
-  broken(): void { if (this.way.third) this.guard.opened(0.5); }
-  drawn(): void { if (this.way.third && !this.f.act) this.guard.opened(0.4); }
+  // ---- what his lessons do to her (src/moves/moves.ts, Taught), in the third fight and the fourth
+  wrapped(secs: number): void { if (this.taught) this.guard.opened(secs); }
+  fooled(): void { if (this.taught) this.guard.opened(0.5); }
+  broken(): void { if (this.taught) this.guard.opened(0.5); }
+  drawn(): void { if (this.taught && !this.f.act) this.guard.opened(0.4); }
+  /** the second cut came out of his other hand: nothing on her hears of that by itself, so the mission says it (MoveEvent `did`, 'change') */
+  changed(): void { if (this.way.fourth) this.guard.opened(0.4); }
+  /** Something has made a noise: whatever she was about to do she leaves, and stands still for so long (s) */
+  listens(secs: number): void { this.b.drop(); this.b.enter('fight'); this.gives(this.f.pos, secs); }
   tick(): void {
     this.watch();
     const { f, look } = this, a = f.act;
@@ -195,8 +217,9 @@ export class OneHand implements Mind {
     if (guard.ready && this.rested >= rest && off < 0.5) {
       const id = this.next(d);
       if (id && !this.decided && this.slow > 0) { b.enter('fight'); f.begin(STROKES[id], f.fight.time + STROKES[id].wind + this.slow); return true; }
-      // (in the third fight she thrusts from close by as well: he may not stand where it can't be asked for)
-      if (id === 'long' && way.third === 'comes') { b.enter('fight'); f.begin(STROKES.long, f.fight.time + STROKES.long.wind); return true; }
+      // (in the third fight and the fourth she thrusts from close by as well: he may not stand where it can't be asked for)
+      if (id === 'long' && (way.third === 'comes' || way.fourth)) { b.enter('fight'); f.begin(STROKES.long, f.fight.time + STROKES.long.wind); return true; }
+      if (id && id !== 'long' && this.careful?.()) { const { reach, knock } = STROKES[id]; b.enter('fight'); f.begin({ ...STROKES[id], reach: reach * CAREFUL.reach, knock: knock! * CAREFUL.knock }, f.fight.time + STROKES[id].wind); return true; }
       if (id && b.ask(id)) return true;
     }
     if (d > 2.2 && way.third !== 'wall') b.step(x, z, f.kind.speed * (this.after ? 2.2 : this.earnest ? 1.5 : 1));
@@ -240,7 +263,7 @@ export class OneHand implements Mind {
   private watch(): void {
     const { f, guard } = this, { hero } = f.fight, { x, z, d } = this.him, on = hero.dodging >= 0;
     if (!on) { this.dashing = false; return; }
-    if (this.dashing || d > 4 || this.phase !== 'comes' || this.way.arrives || this.way.third) return;
+    if (this.dashing || d > 4 || this.phase !== 'comes' || this.way.arrives || !this.minds) return;
     // (to her left, and not away from her)
     const side = hero.vel.x * Math.cos(f.facing) - hero.vel.z * Math.sin(f.facing), away = hero.vel.x * x + hero.vel.z * z;
     if (side < 3 || away > 6) return;
@@ -255,7 +278,8 @@ export class OneHand implements Mind {
     // (no blade turns the long one: while he is still learning to turn hers, she comes nearer instead)
     const learns = !!this.way.asks && !this.decided && this.missed >= 2;
     const ends = this.left === 1 && this.parts === 0 && this.before !== 'long', kept = this.rested > 3.5 || this.after;
-    if (this.way.third === 'comes' && this.plain >= 2 && d >= 1.2 && d <= STROKES.long.from[1]) return 'long';
+    if (this.careful?.()) return d > STROKES.across.from[1] ? null : this.before === 'across' ? 'back' : this.before === 'back' && d < 2.4 ? 'rising' : 'across';
+    if ((this.way.third === 'comes' || (this.way.fourth && !(this.minds && this.knows === 'thrust'))) && this.plain >= 2 && d >= 1.2 && d <= STROKES.long.from[1]) return 'long';
     if (!learns && (ends || kept) && this.knows !== 'thrust' && d >= STROKES.long.from[0] && d <= STROKES.long.from[1] && (d > 3 || this.knows === 'sweep' || this.before !== 'long')) return 'long';
     if (d > STROKES.across.from[1]) return null;
     return this.before === 'across' ? 'back' : this.before === 'back' && d < 2.4 ? 'rising' : 'across';
@@ -299,13 +323,13 @@ export class OneHand implements Mind {
     this.missed = 0; if (this.clean >= this.way.asks && !this.decided) this.decides();
   }
   blow(b: Blow) {
-    const { f, guard, way, met } = this, from = Math.atan2(-b.dx, -b.dz), at = angDiff(f.facing, from), round = f.act?.a.id === 'round' && !f.act.tell.struck && f.act.tell.strikeAt - f.fight.time < 0.2, over = way.third ? (way.third === 'last' ? !guard.held : guard.covers(f.facing, from)) : round || guard.covers(f.facing, from) || this.path === this.knows;
+    const { f, guard, way, met } = this, from = Math.atan2(-b.dx, -b.dz), at = angDiff(f.facing, from), round = f.act?.a.id === 'round' && !f.act.tell.struck && f.act.tell.strikeAt - f.fight.time < 0.2, over = this.taught ? (way.third === 'last' ? !guard.held : way.fourth ? f.fight.time - this.gotAt < (way.once ?? 0) || (!guard.held && /* (her sword is before her, not over her head) */ !b.drop && (guard.covers(f.facing, from) || (this.minds && this.path === this.knows))) : guard.covers(f.facing, from)) : round || guard.covers(f.facing, from) || this.path === this.knows;
     if (this.began < 0) this.began = f.fight.time;
     if (this.phase === 'over') return { amount: 0, poise: 0, knock: 0, blocked: true };
     if (!over && !way.arrives) return { knock: 0, poise: 0 };
     met.side = clamp(at / (TAU / 4), -1, 1); met.at = f.fight.time;
     if (!over && way.arrives) { f.facing = from; if (!this.went) this.goes(true); }
-    f.fight.emit({ type: 'clang' });
+    if (!way.quiet) f.fight.emit({ type: 'clang' });
     if (way.ends && !this.turning && this.lasted > way.ends[0] && this.said) this.over();
     else if (this.phase === 'waits') {
       this.to('touch'); f.fight.fighter.step(f.facing, 0.02, TOUCH - 0.1);
@@ -315,7 +339,7 @@ export class OneHand implements Mind {
   }
   struck(_b: Blow, blocked: boolean): void {
     if (blocked) return;
-    this.cuts++;
+    this.cuts++; this.gotAt = this.f.fight.time;
     this.knows = this.path;
     this.again = this.doubled = false; this.guard.woke(); this.left = this.parts = 0; this.still = false; // (she knows where he is now)
     const left = (this.way.takes ?? Infinity) - this.cuts;
