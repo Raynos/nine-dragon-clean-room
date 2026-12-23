@@ -36,7 +36,7 @@ function runs(o: Zone, r: RaceAt, shows: (id: string, pins: readonly Mark[]) => 
   const hoops = new Hoops(hoopsOf(r), r.ahead ?? (r.load ? 2 : Infinity)); game.scene.add(hoops.group); hoops.show(null);
   let dash: Dash | null = null, shown = -1, blows = 0, /** s that a missed hoop is still said, or what fell out */ miss = 0, said = '', carried: Carried | null = null;
   // (a fight and a race don't go together: he needs his enemies' names and health in the picture)
-  o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
+  const deaf = o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
   const off = (why: string): 'lost' => { mmo.note({ type: 'say', text: why }); return 'lost'; };
   const marks = (): void => {
     const best = saved.best[COURSE.id], medal = medalOf(COURSE, best), all: Mark[] = [{ id: ID, kind: 'activity', at: start, name: medal ? `${COURSE.name}: ${NAMES[medal]}, ${secs(best!)} s` : COURSE.name, done: medal === 'gold' }];
@@ -81,7 +81,7 @@ function runs(o: Zone, r: RaceAt, shows: (id: string, pins: readonly Mark[]) => 
       if (carried?.look) { const { pos, vel, facing } = game.hero; carried.look.draw(dt, game.him, pos, facing, Math.hypot(vel.x, vel.z)); }
       const { device } = o.input, by = before(r, device); clock.draw(d, miss > 0 ? said : null, by, carried ? `${carried.pole.load.word} ${carried.pole.left} of ${carried.pole.load.each * 2}` : '');
     },
-    end() { hoops.stop(); clock.stop(); leads(r, null); dropLook(look.group); },
+    end() { deaf(); hoops.stop(); clock.stop(); leads(r, null); dropLook(look.group); },
   };
 }
 export default {

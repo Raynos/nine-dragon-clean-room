@@ -49,7 +49,7 @@ class There implements Running {
   constructor(private readonly h: Head, private readonly o: Zone, private readonly mark: Mark) {
     // (a save closed in the fight can open where he stands: out of there at once, and not only when his body is loaded)
     makesRoom(o.game, mark.at, o.game.marks[`${h.id}-in`], h.ring);
-    this.ground = h.ground?.(o, mark); o.fight.on((e) => { if (e.type === 'hurt' && this.fights && e.tell.foe === this.is?.foe) this.cost.set(e.tell.attack.id, (this.cost.get(e.tell.attack.id) ?? 0) + e.amount); });
+    this.ground = h.ground?.(o, mark); this.deaf = o.fight.on((e) => { if (e.type === 'hurt' && this.fights && e.tell.foe === this.is?.foe) this.cost.set(e.tell.attack.id, (this.cost.get(e.tell.attack.id) ?? 0) + e.amount); });
   }
   private missed(): void { const [id] = [...this.cost].sort((a, b) => b[1] - a[1])[0] ?? [], text = id && this.h.learns?.[id]; if (text && this.tries >= TOLD) this.o.mmo.note({ type: 'say', text }); }
   private stands(): void {
@@ -90,7 +90,8 @@ class There implements Running {
     this.away = h.left && this.fights && !o.near(at, h.left.m) ? this.away + dt : 0; if (h.left && this.away > h.left.s) this.stands();
   }
   draw(dt: number): void { this.ground?.draw?.(dt); this.is?.draw?.(dt); }
-  end(): void { this.over = true; this.clears(); this.ground?.end?.(); }
+  private deaf: (() => void) | null = null;
+  end(): void { this.over = true; this.deaf?.(); this.clears(); this.ground?.end?.(); }
 }
 export const worldBoss = (h: Head): Part => ({
   id: h.id,

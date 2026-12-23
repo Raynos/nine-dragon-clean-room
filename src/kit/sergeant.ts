@@ -22,7 +22,7 @@ export class Sergeant implements Mind {
   /** s for which the hook can take his legs */ open = 0; /** s for which he still lies */ lies = 0;
   /** how often it has */ hooked = 0; blocked = 0;
   private was = ''; private n = 0;
-  constructor(readonly f: Foe, private readonly b: Grip) { f.fight.on((e: FightEvent) => { if (e.type === 'yank' && e.foe === f) this.legs(); }); }
+  constructor(readonly f: Foe, private readonly b: Grip) { f.fight.on((e: FightEvent) => { if (e.type === 'yank' && e.foe === f) this.legs(); }, f); }
   get winded(): boolean { return this.open > 0; }
   private legs(): void {
     // he does not fly over like the others: his feet go, and he sits down hard where he stood

@@ -61,7 +61,7 @@ export class Conductor implements Mind {
   /** s until his train; it does not run before the fight has begun */ train: number = FARE.train; runs = false; holes = 0;
   private side = 1; private turn = 0;
   constructor(private readonly f: Foe, private readonly b: Grip) {
-    f.fight.on((e) => { if (e.type === 'hurt' && e.tell?.foe === f && this.runs && e.tell.attack.id !== 'bag') { this.holes++; this.train = Math.max(0, this.train - FARE.hole); } });
+    f.fight.on((e) => { if (e.type === 'hurt' && e.tell?.foe === f && this.runs && e.tell.attack.id !== 'bag') { this.holes++; this.train = Math.max(0, this.train - FARE.hole); } }, f);
   }
   /** it stands in the station: he has to go */
   get called(): boolean { return this.runs && this.train <= 0; }

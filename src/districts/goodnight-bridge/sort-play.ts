@@ -16,7 +16,7 @@ export const START = { x: -47.5, y: DECK + .05, z: MID + 5.4 };
 const AWAY = 15, REST = 1.2, secs = (t: number): string => t.toFixed(1);
 export function sorting(o: Zone): Running {
   const { game, visit, mmo, haul } = o, saved = visit.file.hero.get(racesPart), facing = EAST * Math.PI / 180, mid = { x: ROW.reduce((n, f) => n + f.x, 0) / ROW.length, z: MID + ROW.reduce((n, f) => n + f.q, 0) / ROW.length };
-  let on = false, blows = 0, over = false; o.fight.on((e) => { if (!over && e.type === 'hurt') blows++; });
+  let on = false, blows = 0, over = false; const deaf = o.fight.on((e) => { if (!over && e.type === 'hurt') blows++; });
   const shows = (): void => {
     const best = saved.best[ID], medal = medalOf({ medals: TIMES }, best); o.marks([{ id: ID, kind: 'activity', at: START, name: medal ? `${NAME}: ${NAMES[medal]}, ${secs(best!)} s` : NAME, done: medal === 'gold' }]);
     o.offers(on || game.hero.people?.length ? [] : [{ id: ID, at: START, reach: 2, word: 'Sort the balsa from the oak', press: begins }]);
@@ -41,5 +41,5 @@ export function sorting(o: Zone): Running {
     if (q.wrong) rows.push({ text: `${q.wrong === 1 ? 'One blow' : `${q.wrong} blows`} on oak: ${q.wrong * WRONG} s of your time.`, quiet: true }); if (coins) rows.push({ text: `You earn ${coins} coins.`, quiet: true });
     o.menu((shut) => ({ id: ID, title: NAME, back: shut, rows: () => [...rows, { act: 'Once more', main: true, do: () => { shut(); begins(); } }, { act: 'Leave', do: shut }] })); shows();
   };
-  shows(); return { end() { over = true; row.struck = null; } };
+  shows(); return { end() { over = true; deaf(); row.struck = null; } };
 }

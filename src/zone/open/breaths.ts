@@ -22,7 +22,7 @@ class Beat {
 function beds(o: Zone, r: BreathAt, shows: () => void): { readonly on: boolean; offer(): Offer | null; pin(): Mark; draw(): void; end(): void } {
   const { game, visit, mmo, haul } = o, ID = `breaths ${r.id}`, saved = visit.file.hero.get(racesPart); let beat: Beat | null = null, now: Breaths | null = null, blows = 0, had = false;
   const laden = (): boolean => game.hero.people.length > 0, medalOf = (share: number | undefined): Medal | null => (share === undefined ? null : [...ALL].reverse().find((m) => share >= SHARES[m]) ?? null);
-  o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
+  const deaf = o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
   const off = (why: string): 'lost' => { mmo.note({ type: 'say', text: why }); return 'lost'; };
   const begins = (): void => {
     const q = new Breaths(r.of, STREET.t); let rest = 0, said = 'Wait for the click', left = 3;
@@ -50,7 +50,7 @@ function beds(o: Zone, r: BreathAt, shows: () => void): { readonly on: boolean; 
     offer: () => (now || laden() ? null : { id: ID, at: r.start, reach: 1.8, word: r.word, waits: 6, press: begins }),
     get on(): boolean { return !!now; },
     pin: () => { const medal = medalOf(saved.best[r.id]); return { id: ID, kind: 'activity', at: r.start, name: medal ? `${r.name}: ${NAMES[medal]}` : r.name, done: medal === 'gold' }; },
-    draw() { if (laden() !== had) { had = !had; shows(); } }, end() { beat?.stop(); beat = null; },
+    draw() { if (laden() !== had) { had = !had; shows(); } }, end() { deaf(); beat?.stop(); beat = null; },
   };
 }
 export default {

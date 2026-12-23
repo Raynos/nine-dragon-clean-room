@@ -98,8 +98,8 @@ export default {
   id: 'food', beside: true,
   begin(o) {
     const { visit, mmo, fight, haul } = o, meal = mealOf(visit), rng = new Rng(`food/${visit.earner.person.played}`), here = STALLS.flatMap((s) => { const c = counter(o, s.id, s.keeper ?? ours(o, s.id, s.ours)); return c ? [{ s, c }] : []; }); let ate: { id: string; c: Counter } | null = null, wait = 0;
-    const his = !FED.has(fight); let over = false;
-    if (his) { FED.add(fight); fight.on((e) => { if (over || e.type !== 'kill' || !e.credited) return; const i = lucky(rng, visit, e.foe.level, haul.level); if (i) haul.finds(i, { ...e.foe.pos }); }); }
+    const his = !FED.has(fight); let over = false, deaf: (() => void) | null = null;
+    if (his) { FED.add(fight); deaf = fight.on((e) => { if (over || e.type !== 'kill' || !e.credited) return; const i = lucky(rng, visit, e.foe.level, haul.level); if (i) haul.finds(i, { ...e.foe.pos }); }); }
     const opens = ({ s, c }: (typeof here)[number]): void => { faces(o, c.by); mmo.shop = stall({ id: s.id, name: s.name, word: 'Helps for 10 to 15 minutes, and fills your health' }, s.dishes, visit, (id) => { ate = { id, c }; mmo.shop = null; o.soon(); }); };
     o.marks(here.map(({ s, c }) => ({ id: s.id, kind: 'food', at: c.at, name: s.name }))); o.offers(here.flatMap((h) => [{ id: h.s.id, at: h.c.at, reach: h.c.reach, word: COOK.word, press: () => opens(h) }, ...atEnd(h.c).map((c) => ({ id: `${h.s.id}-end`, at: c.at, reach: 1.3, word: COOK.word, press: () => opens({ s: h.s, c }) }))]));
     return {
@@ -107,7 +107,7 @@ export default {
         for (const { c } of here) c.stand?.tick(dt); const { played } = visit.earner.person; if (his) { feed(fight.fighter, meal, played); if ((wait -= dt) <= 0) { wait = 0.25; mmo.buff('meal', buffs(meal, played)); } }
         if (ate && o.plays(eats(o, ate.id, ate.c))) ate = null;
       },
-      draw(dt) { for (const { c } of here) c.stand?.draw(dt); }, end() { for (const { c } of here) c.stand?.end(); over = true; if (his) { FED.delete(fight); mmo.buff('meal', []); } },
+      draw(dt) { for (const { c } of here) c.stand?.draw(dt); }, end() { for (const { c } of here) c.stand?.end(); over = true; deaf?.(); if (his) { FED.delete(fight); mmo.buff('meal', []); } },
     };
   },
 } satisfies Part;

@@ -100,7 +100,7 @@ export class Fight {
   /** a blow holds the two it is between, and nobody else (combat/hurt.ts) */
   private readonly hold = new Hold();
   private ids = 0;
-  private ears: ((e: FightEvent) => void)[] = [];
+  private ears: readonly { readonly f: (e: FightEvent) => void; readonly of: Foe | undefined }[] = [];
 
   constructor(s: FightSetup) {
     this.place = s.place; this.phys = s.place.phys; this.hero = s.hero; this.nav = s.nav;
@@ -116,8 +116,11 @@ export class Fight {
     this.on((e) => { if (e.type === 'hurt') this.director.landed(this.time); if (e.type === 'tell') this.shown.set(e.tell, this.easeNow); });
   }
 
-  on(f: (e: FightEvent) => void): void { this.ears.push(f); }
-  emit(e: FightEvent): void { for (const f of this.ears) f(e); }
+  /** Hears all that happens, until what it gives back is called. The city's fight lives as long as the city: whoever comes and goes there has to stop listening, or he stays in memory
+   *  with all that is his (23 December 2026: every boss who had ever stood there, head and all). A fighter names himself in `of`: with him it ends by itself */
+  on(f: (e: FightEvent) => void, of?: Foe): () => void { const ear = { f, of }; this.ears = [...this.ears, ear]; return () => { this.ears = this.ears.filter((x) => x !== ear); }; }
+  emit(e: FightEvent): void { for (const { f } of this.ears) f(e); }
+  /** how many listen */ get heard(): number { return this.ears.length; }
   nextId(): number { return ++this.ids; }
 
   /** One tick of M.tick seconds: the hero, the foes, the shots, the physics. */
@@ -261,7 +264,7 @@ export class Fight {
     const i = this.foes.indexOf(f);
     if (i < 0) return;
     if (f.act) f.act.tell.done = true;
-    this.foes.splice(i, 1);
+    this.foes.splice(i, 1); if (this.ears.some((x) => x.of === f)) this.ears = this.ears.filter((x) => x.of !== f);
     f.dispose();
   }
   died(f: Foe, cause: Cause, credited: boolean): void {

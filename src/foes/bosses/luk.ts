@@ -96,7 +96,7 @@ export class Luk implements Mind {
   private n = 0; private crowd = 0; private saw: Act | null = null; private told = 0; private bends = 0; private begun = false; private swept: Stack[] = []; private covered = false;
   constructor(readonly f: Foe, private readonly b: Grip, readonly o: LukSetup = {}) {
     const rope = o.rope ?? LUK.rope; this.ropes = { 1: rope, [-1]: rope };
-    f.fight.on((e) => { if (e.type === 'parry' && e.tell.foe === f && this.part === 3 && !e.precise && !e.tell.attack.heavy && this.far > LUK.bends.far) this.bends = LUK.bends.after; });
+    f.fight.on((e) => { if (e.type === 'parry' && e.tell.foe === f && this.part === 3 && !e.precise && !e.tell.attack.heavy && this.far > LUK.bends.far) this.bends = LUK.bends.after; }, f);
   }
   get swivel(): number { return this.part === 3 ? 7 : 3.2; }
   private get far(): number { const h = this.f.fight.hero.pos; return Math.hypot(h.x - this.f.pos.x, h.z - this.f.pos.z); }

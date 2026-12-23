@@ -11,5 +11,5 @@ export function headFight(fight: Fight, visit: Visit, head: Foe, id: string): vo
     // (down, or he yields. "give_up" is neither: he has lost sight of the hero and goes home)
     if (over || (e.type !== 'boss_yield' && !(e.type === 'kill' && his(e))) || e.foe !== head) return;
     over = true; visit.beatHead(id);
-  });
+  }, head);
 }

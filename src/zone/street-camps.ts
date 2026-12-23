@@ -30,7 +30,7 @@ export function holdCamps(fight: Fight, visit: Visit, dens: readonly Den[], soon
     }
   };
   visit.before.push(writes);
-  fight.on((e) => {
+  const deaf = fight.on((e) => {
     if (over || e.type !== 'kill' || !his(e)) return;
     const d = mine.get(e.foe.den);
     if (!d || e.foe.place < 0) return;
@@ -38,5 +38,5 @@ export function holdCamps(fight: Fight, visit: Visit, dens: readonly Den[], soon
     if (city.thinned(d.id).down.length >= d.foes.length) visit.beatCamp(d.id);
     soon();
   });
-  return () => { if (over) return; writes(); over = true; const i = visit.before.indexOf(writes); if (i >= 0) visit.before.splice(i, 1); for (const id of mine.keys()) fight.dens.remove(id); };
+  return () => { if (over) return; writes(); over = true; deaf(); const i = visit.before.indexOf(writes); if (i >= 0) visit.before.splice(i, 1); for (const id of mine.keys()) fight.dens.remove(id); };
 }

@@ -16,7 +16,7 @@ async function run(o: Zone, c: ChaseAt, shows: () => void): Promise<{ offer(): O
   const { game, visit, mmo, haul } = o, ID = `chase ${c.id}`, saved = visit.file.hero.get(racesPart), clock = new DashClock(), look = await c.look(() => game.hero.pos), total = along(c.way).at(-1)!; let now: Chase | null = null, blows = 0, was = ''; game.scene.add(look.group);
   const shut = (): boolean => !!c.shut?.({ on: visit.quests.save.on, event: street.event });
   const taken = (): boolean => game.hero.people.length > 0 || shut(), state = (): string => `${taken()} ${now?.next ?? ''}`;
-  o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
+  const deaf = o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
   const off = (why: string): 'lost' => { mmo.note({ type: 'say', text: why }); return 'lost'; };
   /** the irons of its goals: only the next one's goes before the others */
   const irons = (next: number | null): void => { if (c.goals.some((g) => g.iron)) for (const a of game.hero.moreHooks(game.hero.pos)) { const i = c.goals.findIndex((g) => g.iron === a.id); if (i >= 0) a.first = i === next; } };
@@ -53,7 +53,7 @@ async function run(o: Zone, c: ChaseAt, shows: () => void): Promise<{ offer(): O
       return shut() ? [] : [{ id: ID, kind: 'activity', at: c.start, name: medal ? `${c.name}: ${NAMES[medal]}, ${secs(best!)} s` : c.name, done: asks(c, best) === null }];
     },
     draw(dt) { const q = now, r = q?.rival() ?? { at: c.way[0]!, facing: Math.atan2(c.way[1]!.x - c.way[0]!.x, c.way[1]!.z - c.way[0]!.z) }, runs = !!q?.going && !q.ended; look.put(r.at, r.facing, runs ? total / q!.secs : 0, dt, runs); const is = state(); if (is !== was) { was = is; shows(); } },
-    end() { clock.stop(); look.stop(); },
+    end() { deaf(); clock.stop(); look.stop(); },
   };
 }
 export default {

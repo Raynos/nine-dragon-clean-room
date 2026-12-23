@@ -54,7 +54,7 @@ class Spear implements Mind {
       const now = this.f.fight.time, meant = now - this.cut > MEANT && this.rush < RUSH;
       this.cut = now;
       if (meant && this.f.alive && !this.f.yielded && this.met()) this.beaten();
-    }); }
+    }, this.f); }
     const p = this.f.fight.hero.pos, to = way(p, this.f.pos);
     if (this.was) this.rush += (((p.x - this.was.x) * to.x + (p.z - this.was.z) * to.z) * 60 - this.rush) * 0.15;
     this.was = { x: p.x, z: p.z };

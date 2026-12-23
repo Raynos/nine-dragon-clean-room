@@ -55,7 +55,7 @@ export class Yiu implements Mind {
   private t = 0; private struck_ = false; private butted = false; private sat = false; private weigh = false; private drops = false; private jumps = 0; private saw: Act | null = null; private met = false; private begun = false; private grace = 0; private readonly lever: { x: number; z: number };
   constructor(readonly f: Foe, private readonly b: Grip, readonly o: YiuSetup) {
     this.lever = o.lever ?? { x: 0, z: -2.7 }; this.jumps = f.fight.hero.jumps;
-    f.fight.on((e) => { if (e.type === 'parry' && e.tell.foe === f && e.tell.attack.id === 'hook') this.met = true; if (e.type === 'hurt' && e.tell.foe === f && e.tell.attack.id === 'hook') this.pulls(); });
+    f.fight.on((e) => { if (e.type === 'parry' && e.tell.foe === f && e.tell.attack.id === 'hook') this.met = true; if (e.type === 'hurt' && e.tell.foe === f && e.tell.attack.id === 'hook') this.pulls(); }, f);
   }
   private get hero(): Vec { return this.f.fight.hero.pos; }
   private get far(): number { return Math.hypot(this.hero.x - this.f.pos.x, this.hero.z - this.f.pos.z); }

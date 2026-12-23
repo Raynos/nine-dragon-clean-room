@@ -25,7 +25,7 @@ class DashSword implements Mind {
   constructor(private f: Foe, private b: Grip) { this.side = f.id % 2 ? 1 : -1; }
   private get through(): boolean { const { f } = this; return this.shown && this.step === 2 && f.st === 'attack' && !f.act?.tell.struck; }
   tick(): void {
-    if (!this.hears) { this.hears = true; this.f.fight.on((e) => { if (e.type === 'swing' && (this.step === 0 || this.step === 1) && flat(this.f.pos, this.f.fight.hero.pos) < 6) this.shown = true; }); }
+    if (!this.hears) { this.hears = true; this.f.fight.on((e) => { if (e.type === 'swing' && (this.step === 0 || this.step === 1) && flat(this.f.pos, this.f.fight.hero.pos) < 6) this.shown = true; }, this.f); }
     if (this.f.st !== 'attack') { this.step = -1; this.shown = false; }
     this.look.as = this.shown ? 'seen' : undefined;
   }

@@ -29,9 +29,9 @@ class Post {
   /** `stands`: at his post. `asks`: so long is still left to pay (s). `fights`; `goes`: he is on his way out, and so long until nobody draws him */
   private how: 'none' | 'stands' | 'asks' | 'fights' | 'goes' = 'none'; private left = 0; private shown = ''; /** he has let him go without a ticket */ private off = false; /** so many times the train has been heard */ private heard = 0;
   constructor(private readonly o: Zone, private readonly mark: Mark) {
-    o.fight.on((e) => { if (this.over || e.type !== 'kill' || e.foe !== this.foe) return; const { won } = o.visit; if (!won.rares.includes(ID)) won.rares.push(ID); this.taken(); this.foe = null; this.is('none'); });
+    this.deaf.push(o.fight.on((e) => { if (this.over || e.type !== 'kill' || e.foe !== this.foe) return; const { won } = o.visit; if (!won.rares.includes(ID)) won.rares.push(ID); this.taken(); this.foe = null; this.is('none'); }));
     // (a blow is an answer too)
-    o.fight.on((e) => { if (!this.over && e.type === 'hit' && e.hit.foe === this.foe && (this.how === 'stands' || this.how === 'asks')) this.begins(); });
+    this.deaf.push(o.fight.on((e) => { if (!this.over && e.type === 'hit' && e.hit.foe === this.foe && (this.how === 'stands' || this.how === 'asks')) this.begins(); }));
   }
   /** he has been had, or has had his money: he comes round again when a rare does */
   private taken(): void { this.o.visit.city.takeRare(ID); this.o.soon(); }
@@ -84,7 +84,8 @@ class Post {
     }
     this.tells();
   }
-  end(): void { this.over = true; if (this.foe) this.o.fight.remove(this.foe); }
+  private readonly deaf: (() => void)[] = [];
+  end(): void { this.over = true; for (const f of this.deaf.splice(0)) f(); if (this.foe) this.o.fight.remove(this.foe); }
 }
 
 export default {

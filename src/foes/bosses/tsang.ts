@@ -80,7 +80,7 @@ export class Tsang implements Mind {
   round: 1 | 2 | 3 = 1; /** punches into the air since his gloves last sank */ misses = 0; /** s his gloves are down */ open = 0; /** s on the floor */ down = 0; private fell = false;
   private rest = 0.6; /** s until the next punch of a row */ private gap = 0; private bell = 0; private lean = 0; private since = 0; private row: readonly (keyof typeof PUNCHES)[] = []; private turn = 0; private saw: Act | null = null; private met = false; private near = false; private begun = false;
   constructor(readonly f: Foe, private readonly b: Grip, readonly o: TsangSetup) {
-    f.fight.on((e) => { if ((e.type !== 'hurt' && e.type !== 'parry') || e.tell.foe !== f) return; this.met = true; if (e.type === 'hurt') this.gap = TSANG.gap; });
+    f.fight.on((e) => { if ((e.type !== 'hurt' && e.type !== 'parry') || e.tell.foe !== f) return; this.met = true; if (e.type === 'hurt') this.gap = TSANG.gap; }, f);
   }
   private get far(): number { const h = this.f.fight.hero.pos; return Math.hypot(h.x - this.f.pos.x, h.z - this.f.pos.z); }
   private get floor(): number { return this.round === 3 ? (this.fell ? 0 : 1) : Math.ceil(this.f.maxHp * (1 - this.round * THIRD)); }

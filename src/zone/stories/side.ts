@@ -150,7 +150,7 @@ export class Side {
   private begins(): void { if (this.on) return; this.on = true; const scene = GAMES[this.of.game].scenes?.[0]; if (scene) this.t.scene(scene); }
   act(): Act {
     const { t, of } = this, { o } = t, { hero, fight } = o.game, near = of.near ?? 3, first: Offer = { id: `${of.game} begins`, at: this.start, reach: 2.2, word: of.press ?? '', press: () => (of.pins ? this.plays() : this.begins()) };
-    let over = false, stands = true; const off = fight.on((e) => { if (e.type === 'hit') this.hits++; }) as unknown as (() => void) | void, now = new Map<unknown, Offer>(); this.anew();
+    let over = false, stands = true; const off = fight.on((e) => { if (e.type === 'hit') this.hits++; }), now = new Map<unknown, Offer>(); this.anew();
     const ask = (): Offer[] => {
       const a = this.on && !of.pins && !this.game.over ? this.game.asking : null; if (!a) return []; let x = now.get(a); if (!x) { now.clear(); now.set(a, (x = { id: `${of.game} ask`, at: hero.pos, reach: 9, always: true, word: a.ask.say ?? 'Do it', ...(a.how === 'hold' || a.how === 'wind' || a.how === 'both' ? { hold: a.secs } : {}), press: () => { this.pressed = true; } })); } return [x];
     };
@@ -163,7 +163,7 @@ export class Side {
       },
       draw: (dt) => this.draws(dt), offers: () => (this.on ? ask() : of.press ? [first] : []),
       to: () => { const m = this.on ? this.game.show().mark : null; return m ? this.world(m) : this.on ? null : this.start; }, count: () => null,
-      end: () => { off?.(); const keep = of.keeps && this.game.over ? this.foes : []; if (!keep.length) for (const f of this.foes) if (f.alive) fight.remove(f); this.clears(); },
+      end: () => { off(); const keep = of.keeps && this.game.over ? this.foes : []; if (!keep.length) for (const f of this.foes) if (f.alive) fight.remove(f); this.clears(); },
     };
   }
   /** with his hands only: the lens is the story's, the button is there for a key and a finger, and he can always get up */

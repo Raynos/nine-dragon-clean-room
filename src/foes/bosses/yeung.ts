@@ -62,7 +62,7 @@ export class Yeung implements Mind {
     f.fight.on((e) => {
       if (this.over || !f.awake) return;
       if (e.type === 'swing') { /* (a plain cut right after a turned blow is a counter by itself: he asked for no heavy one) */ if (e.heavy && e.move !== COUNTER.id) this.spills('heavy'); else this.rocks(YEUNG.rocks.cut, 'cut'); } else if (e.type === 'parry' && e.tell.foe === f) this.rocks(YEUNG.rocks.turned, 'cut'); else if (e.type === 'hurt') { if (e.tell.foe === f) this.hit = true; this.spills('hurt'); }
-    });
+    }, f);
   }
   private get over(): boolean { return !this.f.alive || this.f.yielded; }
   private get hero(): Vec { return this.f.fight.hero.pos; }

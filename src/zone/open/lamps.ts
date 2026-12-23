@@ -15,7 +15,7 @@ const REST = 1.3, STILL = 2, NAMES = { gold: 'Gold', silver: 'Silver', bronze: '
 function round(o: Zone, r: LampsAt, shows: () => void): { offer(): Offer | null; pins(): Mark[]; draw(dt: number): void; end(): void } {
   const { game, visit, mmo, haul } = o, ID = `lamps ${r.id}`, saved = visit.file.hero.get(racesPart), clock = new DashClock(), look = new LampsLook(r); let now: Lighting | null = null, blows = 0, had = false; game.scene.add(look.group);
   const laden = (): boolean => game.hero.people.length > 0, rests = (): void => look.show(() => saved.best[r.id] !== undefined); rests();
-  o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
+  const deaf = o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
   const off = (why: string): 'lost' => { mmo.note({ type: 'say', text: why }); return 'lost'; };
   const begins = (): void => {
     const q = new Lighting(r, saved, visit.earner, o.clock); let rest = 0, still = 0, stops = false, again = false, was = { ...r.start };
@@ -47,7 +47,7 @@ function round(o: Zone, r: LampsAt, shows: () => void): { offer(): Offer | null;
       if (now) { const { lit } = now; return r.lamps.flatMap((l, n): Mark[] => (lit.has(n) ? [] : [{ id: `${ID}.${l.id}`, kind: 'goal', at: l.at, name: 'Lamp', rim: true, over: HIGH + 0.75 }])); }
       const medal = medalOf(r, saved.best[r.id]); return [{ id: ID, kind: 'activity', at: r.start, name: medal ? `${r.name}: ${NAMES[medal]}, ${secs(saved.best[r.id]!)} s` : r.name, done: medal === 'gold' }];
     },
-    draw(dt) { look.draw(dt); if (laden() !== had) { had = !had; shows(); } }, end() { clock.stop(); look.stop(); },
+    draw(dt) { look.draw(dt); if (laden() !== had) { had = !had; shows(); } }, end() { deaf(); clock.stop(); look.stop(); },
   };
 }
 export default {

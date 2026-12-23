@@ -90,7 +90,7 @@ export class Chow implements Mind {
       if (e.type === 'parry' && e.tell.foe === f) this.breaks();
       if (e.type === 'hurt' && e.tell.foe === f) this.met = true;
       if (e.type === 'clang' && this.narrow) { this.bit = f.fight.time; this.tell({ type: 'sticks' }); }
-    });
+    }, f);
   }
   private get hero(): Vec { return this.f.fight.hero.pos; }
   private get far(): number { return Math.hypot(this.hero.x - this.f.pos.x, this.hero.z - this.f.pos.z); }

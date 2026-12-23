@@ -80,7 +80,7 @@ export function furniture(): Set {
       const blow = (from: Vec, dx: number, dz: number, his: boolean): void => { for (const f of near(from, struck(from, dx, dz))) if (his && ours.has(f.id)) { row.struck?.(f.id); hits(f, dx, dz); } else hits(f, dx, dz); };
       const hits = (f: Piece, dx: number, dz: number): void => { if (woodOf(f) === 'balsa') breaks(f, dx, dz); else { const is = states.get(f.id)!; if (is.shaken < .2) game.sound('table_tap', at(f)); is.shaken = 1; } };
       // (an ear cannot be taken off again: once he has gone it hears nothing more)
-      fight.on((e) => { if (over) return; if (e.type === 'swing') blow(hero.pos, Math.sin(hero.facing), Math.cos(hero.facing), true); else if (e.type === 'strike' && !e.tell.spot) blow(e.tell.foe.pos, Math.sin(e.tell.yaw), Math.cos(e.tell.yaw), false); });
+      const deaf = fight.on((e) => { if (over) return; if (e.type === 'swing') blow(hero.pos, Math.sin(hero.facing), Math.cos(hero.facing), true); else if (e.type === 'strike' && !e.tell.spot) blow(e.tell.foe.pos, Math.sin(e.tell.yaw), Math.cos(e.tell.yaw), false); });
       const whole = (g: Piece): void => { states.get(g.id)!.broken = 0; const s = soft(g); if (s) { s.broken = false; for (let i = 0; i < s.body.numColliders(); i++) s.body.collider(i).setEnabled(true); } };
       const mends = row.mend = (): void => { for (const f of ROW) whole(f); dust.clear(); };
       return {
@@ -88,7 +88,7 @@ export function furniture(): Set {
           const f = under(hero.pos); if (f && woodOf(f) === 'balsa' && !states.get(f.id)!.broken) { stood = on === f.id ? stood + dt : 0; on = f.id; if (stood > RULES.bears && !(row.struck && ours.has(f.id))) breaks(f, 0, 0); } else on = null;
           for (const g of FURNITURE) { const is = states.get(g.id)!; is.shaken = Math.max(0, is.shaken - dt * 3.5); if (!is.broken) continue; is.broken = Math.max(.01, is.broken - dt); if (is.broken > .01 || Math.hypot(hero.pos.x - g.x, hero.pos.z - MID - g.q) < RULES.far) continue; whole(g); }
         },
-        stop() { over = true; if (row.mend === mends) row.mend = null; for (const is of states.values()) is.broken = is.shaken = 0; dust.clear(); game.scene.remove(dust.group); if (smash === dust) smash = null; },
+        stop() { over = true; deaf(); if (row.mend === mends) row.mend = null; for (const is of states.values()) is.broken = is.shaken = 0; dust.clear(); game.scene.remove(dust.group); if (smash === dust) smash = null; },
       };
     },
   };

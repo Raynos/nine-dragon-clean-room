@@ -17,7 +17,7 @@ const REST = 0.9, AWAY = [1.72, 2.05] as const, NAMES = { gold: 'Gold', silver: 
 export function boxes(o: Zone, r: SortingAt, shows: () => void): AtBoxes {
   const { game, visit, mmo, haul, input } = o, ID = `sorting ${r.id}`, saved = visit.file.hero.get(racesPart), clock = new DashClock(), look = new SortingLook(r); let now: Sorting | null = null, blows = 0, had = false, stops = false; game.scene.add(look.group);
   const laden = (): boolean => game.hero.people.length > 0, off = (why: string): 'lost' => { mmo.note({ type: 'say', text: why }); return 'lost'; };
-  o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
+  const deaf = o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
   const win = new SortingWindow({
     puts(n) { const q = now, l = q?.letter; if (!q || !l) return; const how = q.put(n); if (how === 'wrong') { game.sound('ui_deny'); look.no(); win.no(n); } else if (how) { look.goes(l, n); look.heap(q.heap.slice(q.next, q.next + 3)); game.sound(q.over ? 'gong' : 'table_tap'); if (q.over) o.soon(); } },
     leaves() { stops = true; },
@@ -44,6 +44,6 @@ export function boxes(o: Zone, r: SortingAt, shows: () => void): AtBoxes {
   return {
     get on(): boolean { return !!now; }, offer: () => (now || laden() ? null : { id: ID, at: r.start, reach: 1.7, word: r.word, waits: 6, press: begins }),
     pin: () => { const best = saved.best[r.id], medal = medalOf(r, best); return { id: ID, kind: 'activity', at: r.start, name: medal ? `${r.name}: ${NAMES[medal]}, ${secs(best!)} s` : r.name, done: medal === 'gold' }; },
-    draw(dt) { look.draw(dt); if (laden() !== had) { had = !had; shows(); } }, end() { removeEventListener('keydown', key); clock.stop(); win.stop(); look.stop(); },
+    draw(dt) { look.draw(dt); if (laden() !== had) { had = !had; shows(); } }, end() { deaf(); removeEventListener('keydown', key); clock.stop(); win.stop(); look.stop(); },
   };
 }

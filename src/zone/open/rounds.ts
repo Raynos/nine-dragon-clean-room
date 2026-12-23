@@ -15,7 +15,7 @@ const secs = (t: number): string => t.toFixed(1);
 function runs(o: Zone, r: RoundAt, shows: () => void): { readonly on: boolean; offer(): Offer | null; pin(): Mark; draw(dt: number): void; end(): void } {
   const { game, visit, mmo, haul } = o, ID = `round ${r.id}`, saved = visit.file.hero.get(racesPart), look = new RivetsLook(r); game.scene.add(look.group); let now: Rivets | null = null, blows = 0, had = false;
   /** he carries somebody: his hands are full */ const laden = (): boolean => !!game.hero.people?.length;
-  o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
+  const deaf = o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
   const off = (why: string): 'lost' => { mmo.note({ type: 'say', text: why }); return 'lost'; };
   const begins = (): void => {
     const q = new Rivets(r, Math.random); let rest = 0;
@@ -47,7 +47,7 @@ function runs(o: Zone, r: RoundAt, shows: () => void): { readonly on: boolean; o
     offer: () => (now || laden() ? null : { id: ID, at: r.start, reach: 2, word: r.word, waits: 6, press: begins }),
     get on(): boolean { return !!now; },
     pin: () => { const best = saved.best[r.id], medal = medalOf(r, best); return { id: ID, kind: 'activity', at: r.start, name: medal ? `${r.name}: ${NAMES[medal]}, ${secs(best!)} s` : r.name, done: medal === 'gold' }; },
-    draw(dt) { look.draw(dt); if (laden() !== had) { had = !had; shows(); } }, end: () => { look.stop(); },
+    draw(dt) { look.draw(dt); if (laden() !== had) { had = !had; shows(); } }, end: () => { deaf(); look.stop(); },
   };
 }
 export default {
