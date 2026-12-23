@@ -16,7 +16,7 @@ export function gives(high: number, far: number, t: number): { down: number; on:
 }
 
 export const glide: Beat = ({ game, fresh }) => {
-  const { hero, marks } = game; hero.umbrella = true; if (fresh) game.put('start');
+  const { hero, marks } = game; hero.umbrella = true; if (fresh) { game.put('start'); /* (down there is the lamp, and the town: straight ahead there is only sky) */ game.cam.pitch = -0.42; }
   let on = 0, air = 0, open = 0, gone = false, flown = false; const door = { x: DOOR.x + 1, y: 0, z: DOOR.z };
   // (which roof he stands on, or -1)
   const stands = (): number => (hero.grounded ? ROOFS.findIndex((r) => Math.abs(hero.pos.y - r.y) < 1.2 && flat(hero.pos, r) < Math.hypot(r.hx, r.hz) + 0.5) : -1);

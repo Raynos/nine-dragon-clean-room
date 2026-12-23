@@ -1,11 +1,13 @@
 // Mission 7, Six Hundred and Eleven: what the page plays for each of its beats (pages/one/README.md). The order is beats.ts's, the hill at dawn is gap.ts's,
-// the two slabs over the way in are slabs.ts's. What still only stands in for its beat is named at the end.
+// the two slabs over the way in are slabs.ts's.
 import type { Beat, Mission } from '../../../pages/one/types';
 import { expectedTier } from '../../combat/balance';
-import { black, type Goes, walks } from '../plain';
+import { type Goes, walks } from '../plain';
 import { M7, type M7Beat } from './beats';
+import { goodNews, rollCall } from './call';
 import { forty } from './forty';
-import { gap, ground, IN, WALL } from './gap';
+import { frame } from './frame';
+import { evening, gap, ground, IN, WALL } from './gap';
 import { down, inside } from './inside';
 import { lift } from './lift';
 import { drone, faces, guards, winchman } from './ride';
@@ -37,14 +39,13 @@ const wayIn: Beat = (c) => {
 };
 
 const STARTS: Record<M7Beat, Beat> = {
-  book, slabs: lifts, 'way-in': wayIn, 'way-down': down(false), sill: down(true), 'roll-call': black(), 'good-news': black(), faces, drone, guards, winchman, forty, glide, frame: black(),
+  book, slabs: lifts, 'way-in': wayIn, 'way-down': down(false), sill: down(true), 'roll-call': rollCall, 'good-news': goodNews, faces, drone, guards, winchman, forty, glide, frame,
 };
 /** the story's level for it (story/quests/m7.json) */
 const LEVEL = 7;
 
 export const mission: Mission = {
-  id: 'm7', beats: M7, starts: STARTS, places: { gap: { build: gap }, heap: { build: inside }, lift: { build: lift }, room: { build: room }, roofs: { build: roofs } },
-  async opened(game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'gap') { ground(game); wait(game, WALL); } },
-  scenes: { sill: 'bottom', 'roll-call': null, faces: 'lift', drone: 'lift', guards: 'lift', winchman: 'lift', forty: null, glide: null },
-  plain: ['roll-call', 'good-news', 'frame'] satisfies M7Beat[],
+  id: 'm7', beats: M7, starts: STARTS, places: { gap: { build: gap }, evening: { build: evening }, heap: { build: inside }, lift: { build: lift }, room: { build: room }, roofs: { build: roofs } },
+  async opened(game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'gap' || game.id === 'evening') { ground(game); wait(game, WALL); } },
+  scenes: { sill: 'bottom', 'roll-call': 'above', 'good-news': 'screen', faces: 'lift', drone: 'lift', guards: 'lift', winchman: 'lift', forty: null, glide: null, frame: null },
 };

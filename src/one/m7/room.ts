@@ -21,14 +21,14 @@ const lo = (b: Solid): V3 => [b.x - b.hx, b.y - b.hy, b.z - b.hz], hi = (b: Soli
 export const hook = (i: number): readonly [x: number, y: number] => [-4.3 + (i % 20) * 0.4, i < 20 ? 1.95 : 1.55];
 
 /** a picture written by the page itself: the few words that hang in here. `w`, `h` in m; it looks along +z */
-function written(w: number, h: number, at: V3, yaw: number, draws: (c: CanvasRenderingContext2D, w: number, h: number) => void): THREE.Mesh {
+export function written(w: number, h: number, at: V3, yaw: number, draws: (c: CanvasRenderingContext2D, w: number, h: number) => void): THREE.Mesh {
   const k = 512 / Math.max(w, h), canvas = document.createElement('canvas'); canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); const c = canvas.getContext('2d')!; c.textAlign = 'center'; c.textBaseline = 'middle'; draws(c, canvas.width, canvas.height);
   const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardNodeMaterial({ map, roughness: 0.85 })); mesh.position.set(...at); mesh.rotation.y = yaw; mesh.receiveShadow = true; return mesh;
 }
 const mark = (x: number, y: number, z: number, facing: number): Mark => ({ at: { x, y: y + 0.03, z }, facing });
 /** the ride's own evening, a little later */
 const HOUR = 19.3, SUN = 122;
-const SERIF = '"Songti SC", "Noto Serif CJK SC", serif';
+export const SERIF = '"Songti SC", "Noto Serif CJK SC", serif';
 function words(): THREE.Object3D[] {
   if (!painted()) return []; const all: THREE.Object3D[] = [], front = -Z + 0.115;
   ROOM.goods.forEach((x, i) => {

@@ -1,0 +1,31 @@
+// Mission 7, "Knock": the same evening. He goes up to a door that has no house, knocks, though nobody asks who it is, opens it himself, and sits down with the three behind it (7.5).
+import type { Beat } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
+import { FEI, FONG, YUN } from '../m4/folk';
+import { Cast } from '../m4/cast';
+import type { Goes } from '../plain';
+import { FRAME, leaf, SHUT, TABLE } from './set';
+import { chat } from './talk';
+
+export const frame: Beat = ({ game, fresh }) => {
+  if (fresh) game.put('evening'); leaf.open = leaf.was = 0; const { hero, marks } = game, c = Cast.in(game), { phys } = game.fight, shut = phys.platform([SHUT]); phys.step();
+  const fong = c.put('fong', FONG, { x: 0.1, y: 0, z: TABLE.z - 1, facing: 0 }), yun = c.put('yun', YUN, { x: 1.55, y: 0, z: TABLE.z - 0.35, facing: -0.9 }), fei = c.put('fei', FEI, { x: -1.5, y: 0, z: TABLE.z - 0.3, facing: 1.1 }); fong.bears = 'before';
+  const talk = chat(game, 'frame', { who: { yun, fong, fei } }), knob: Vec = { x: FRAME.x + 0.6, y: 1.1, z: FRAME.z + 0.1 }, front = marks['kang-door'].at, seat = marks.table.at; let is: 'comes' | 'knocked' | 'open' | 'talks' = 'comes', t = 0, taps = 0;
+  for (const s of [fong, yun, fei]) s.looks = () => (is === 'comes' ? null : hero.pos);
+  const near = (p: { x: number; z: number }, d: number): boolean => Math.hypot(hero.pos.x - p.x, hero.pos.z - p.z) < d;
+  const knocks = (): void => { is = 'knocked'; t = 0; taps = 0; }, opens = (): void => { is = 'open'; phys.movePlatform(shut, 0, -60, 0); game.sound('door', knob); };
+  const playing: Goes & { readonly todo: { text: string; at?: Vec } | null } = {
+    get hands() { return is === 'talks' ? 'none' as const : 'walk' as const; }, get lens() { return is === 'talks' ? talk.lens : undefined; }, get to() { return is === 'talks' ? null : is === 'open' ? seat : front; },
+    get todo() { return is === 'comes' ? { text: 'Go to the red door', at: { ...knob, y: 1.6 } } : is === 'knocked' ? null : is === 'open' ? { text: 'Go to the table', at: { ...seat, y: 1.4 } } : null; },
+    use: () => (is === 'comes' && near(front, 1.1) && hero.pos.z > FRAME.z ? { at: knob, word: 'Knock', press: knocks } : is === 'knocked' && t > 1.6 && near(front, 1.6) ? { at: knob, word: 'Open', press: opens } : null),
+    tick(dt) {
+      t += dt; leaf.was = leaf.open; if (is === 'knocked' && taps < 3 && t > 0.12 + taps * 0.32) { taps++; game.sound('table_tap', knob); }
+      if (is === 'open' || is === 'talks') leaf.open = Math.min(1, leaf.open + dt / 0.9);
+      if (is === 'open' && near(seat, 0.8)) is = 'talks'; return is === 'talks' ? talk.tick(dt) : 'on';
+    },
+    draw(dt, k) { if (is === 'talks') talk.draw?.(dt, k); },
+    skip() { if (is === 'comes') { game.put('kang-door'); knocks(); } else if (is === 'knocked') opens(); else if (is === 'open') { game.put('table'); is = 'talks'; } else talk.skip?.(); },
+    stop() { talk.stop(); phys.movePlatform(shut, 0, -60, 0); },
+  };
+  return playing;
+};

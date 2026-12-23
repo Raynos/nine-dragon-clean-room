@@ -26,7 +26,8 @@ export const M7 = [
   /** the changing room: the log, the seals, and what he tells them */
   { id: 'forty', place: 'room', step: 'forty', goal: true, takes: 'wave', after: forty.skip, loads: 'roofs' },
   /** down over three roofs under Kang's umbrella */
-  { id: 'glide', place: 'roofs', step: 'glide', goal: true, loads: 'gap' },
-  { id: 'frame', place: 'gap', step: 'knock', goal: true, after: frame.skip },
+  { id: 'glide', place: 'roofs', step: 'glide', goal: true, loads: 'evening' },
+  /** the same evening: a door without a house, and the table behind it */
+  { id: 'frame', place: 'evening', step: 'knock', goal: true, after: frame.skip },
 ] as const satisfies readonly Beat[];
 export type M7Beat = (typeof M7)[number]['id'];

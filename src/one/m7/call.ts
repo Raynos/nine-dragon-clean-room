@@ -1,0 +1,85 @@
+// Mission 7, the morning on the square: the street has lined up by floors, Mrs Fong goes down her book, and one line in it has no tick (roll call). Then the screen comes on,
+// and Fei has him by the sleeve (7.3).
+import * as THREE from 'three/webgpu';
+import type { Beat, Extra, Game, Host } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
+import { hash2 } from '../../core/rng';
+import { oneScreen } from '../../screens/one';
+import { ROLES } from '../m3/folk';
+import { Cast } from '../m4/cast';
+import { FEI, FONG, YUN } from '../m4/folk';
+import { painted } from '../m6/furnish';
+import type { Goes } from '../plain';
+import { shot } from '../standing';
+import { People, type Spot } from './people';
+import { SERIF, written } from './room';
+import { chat } from './talk';
+
+/** s for all the floors to call their number; how many there are without him */
+export const CALL = { secs: 9, all: 611 } as const;
+/** the one from the roof, whose cart it was */
+const OLD_MAN = { ...ROLES.father, seed: 163, params: { ...ROLES.father.params, height: 1.63, build: -0.3, muscle: -0.4, age: 74 }, outfit: { ...ROLES.father.outfit, hair: { col: [0.42, 0.41, 0.4] as [number, number, number], style: 'short' as const } } };
+const BOOK = { x: -1.2, z: 19.1 } as const, PAGE: Vec = { x: BOOK.x + 0.06, y: 1.2, z: BOOK.z + 0.52 };
+/** the floors, one behind the other, with a lane before her for him; all look at her. (On the left it is free: there the screen comes on, and Fei stands under it) */
+export const LINES: readonly Spot[] = Array.from({ length: 44 }, (_, i): Spot => { const row = Math.floor(i / 11), n = i % 11, x = -3.5 + n * 0.98 + (n > 2 ? 1.5 : 0) + 0.24 * (hash2(i, 1) - 0.5), z = 21.9 + row * 1.25 + 0.3 * (hash2(i, 2) - 0.5); return { at: [x, z], facing: Math.atan2(BOOK.x - x, BOOK.z - z) + 0.3 * (hash2(i, 3) - 0.5), busy: false }; });
+/** the page: a line and a tick for each, and the last one without */
+function page(): THREE.Mesh | null {
+  if (!painted()) return null; const m = written(0.3, 0.4, [PAGE.x, PAGE.y, PAGE.z], 0, (c, w, h) => {
+    c.fillStyle = '#e6dcc0'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(70,60,120,.35)'; c.lineWidth = 2; c.textAlign = 'left'; const row = (i: number): number => h * (0.07 + i * 0.082);
+    for (let i = 0; i < 11; i++) { c.beginPath(); c.moveTo(0, row(i) + h * 0.03); c.lineTo(w, row(i) + h * 0.03); c.stroke(); } c.fillStyle = '#2a2430'; c.font = `italic ${h * 0.04}px ${SERIF}`;
+    for (let i = 0; i < 9; i++) { c.fillText(`Red Door, floor ${10 + i}. ${31 + Math.floor(9 * hash2(i, 5))}.`, w * 0.05, row(i)); c.strokeStyle = '#7a1d16'; c.lineWidth = 4; c.beginPath(); c.moveTo(w * 0.86, row(i)); c.lineTo(w * 0.89, row(i) + h * 0.015); c.lineTo(w * 0.95, row(i) - h * 0.025); c.stroke(); }
+    c.font = `italic bold ${h * 0.041}px ${SERIF}`; c.fillText('Red Door, ground floor. The doorman. 1.', w * 0.05, row(10));
+  }); m.rotation.set(-0.95, 0, 0); (m.material as THREE.MeshStandardNodeMaterial).side = THREE.DoubleSide; return m;
+}
+/** the counter in his hand, over the foot of the page: 611, and then one more */
+function counter(): { mesh: THREE.Mesh; says(n: number): void } | null {
+  if (!painted()) return null; let paper: CanvasRenderingContext2D | null = null; const m = written(0.075, 0.042, [PAGE.x + 0.085, PAGE.y - 0.045, PAGE.z + 0.13], 0, (c) => { paper = c; }), map = (m.material as THREE.MeshStandardNodeMaterial).map!; m.rotation.set(-0.95, 0, 0.08);
+  return { mesh: m, says(n) { const c = paper!, { width: w, height: h } = c.canvas; c.fillStyle = '#b9bcc0'; c.fillRect(0, 0, w, h); c.fillStyle = '#17181b'; c.fillRect(w * 0.1, h * 0.16, w * 0.8, h * 0.68); c.fillStyle = '#f1ead6'; c.font = `bold ${h * 0.62}px "Courier New", monospace`; [...String(n)].forEach((d, i) => c.fillText(d, w * (0.24 + i * 0.26), h * 0.53)); map.needsUpdate = true; } };
+}
+/** those with a name, on the square */
+function called(game: Game): { c: Cast; people: People } {
+  const c = Cast.in(game), people = People.of(game, LINES); c.put('fong', FONG, { ...BOOK, y: 0, facing: 0 }).bears = 'before'; c.put('yun', YUN, { x: -3.2, y: 0, z: 19.6, facing: 0.7 }); return { c, people };
+}
+
+export const rollCall: Beat = ({ game, fresh }) => {
+  const { c, people } = called(game), fong = c.has('fong')!, yun = c.has('yun')!, old = c.put('cart-man', OLD_MAN, { x: 0.35, y: 0, z: 20.6, facing: Math.PI }), { hero, marks } = game, sheet = page(), clicker = counter(); if (fresh) game.put({ at: marks.foot.at, facing: -0.9 });
+  let is: 'comes' | 'calls' | 'book' | 'clicked' = 'comes', t = 0, n = 0, now: string | null = null; const at = { x: BOOK.x + 0.1, y: 0, z: BOOK.z + 1.45 }; old.looks = () => (is === 'comes' ? fong.pos : hero.pos); yun.looks = () => (is === 'clicked' ? hero.pos : fong.pos); fong.looks = () => (is === 'calls' ? null : hero.pos);
+  // (drawn from the start, deep under the square: made when she turns the book round, it came too late for its own picture)
+  const papers = [sheet, clicker?.mesh].flatMap((m) => (m ? [m] : [])), DEEP = 30, away = (): void => { for (const m of papers) { game.scene.remove(m); m.geometry.dispose(); } }; clicker?.says(CALL.all); for (const m of papers) { m.position.y -= DEEP; m.frustumCulled = false; game.scene.add(m); }
+  const turns = (): void => { is = 'book'; t = 0; n = CALL.all; people.up = 0; for (const m of papers) m.position.y += DEEP; }, clicks = (): void => { is = 'clicked'; t = 0; const k = game.click('all'); clicker?.says(CALL.all + 1); now = `Red Door ${k || CALL.all + 1}`; game.sound('click', PAGE); };
+  const wide = (): ReturnType<typeof shot> => shot({ x: -6.6, y: 3, z: 18.6 }, { x: 0.6, y: 0.9, z: 22.6 }, 52, game.camera.aspect), read = (): ReturnType<typeof shot> => shot({ x: PAGE.x, y: PAGE.y + 0.42, z: PAGE.z + 0.42 }, PAGE, 40, game.camera.aspect);
+  const playing: Goes & { readonly todo: { text: string; at?: Vec } | null } = {
+    get hands() { return is === 'comes' ? 'walk' as const : 'none' as const; }, get to() { return is === 'comes' ? at : null; }, get todo() { return is === 'comes' ? { text: 'Go to Mrs Fong', at: { ...fong.pos, y: 1.7 } } : null; },
+    get count() { return is === 'comes' ? null : now ?? `Red Door ${n}`; }, get lens() { return is === 'comes' ? undefined : is === 'calls' ? wide : is === 'book' || t < 2.6 ? read : wide; },
+    // (one button, and no word on it, only what the counter says: she has turned the book round, and it is in his hand)
+    get prompt() { return is === 'book' && t > 1.4 ? { press: 'interact' as const, text: String(CALL.all) } : null; },
+    use: () => (is === 'book' && t > 1.4 ? { at: PAGE, word: '', press: clicks } : null),
+    tick(dt) {
+      t += dt; if (is === 'comes') { if (Math.hypot(hero.pos.x - at.x, hero.pos.z - at.z) < 0.9) { is = 'calls'; t = 0; hero.facing = Math.PI; game.cue('roll-call'); } return 'on'; }
+      if (is === 'calls') { const k = Math.min(1, t / CALL.secs); n = Math.floor(CALL.all * k); people.up = Math.floor(LINES.length * k); if (t > CALL.secs + 0.8) turns(); return 'on'; }
+      if (is === 'clicked') { if (t > 2.6 && t - dt <= 2.6) { away(); game.cue('after-the-click'); } return t > 6 ? 'done' : 'on'; } return 'on';
+    },
+    skip() { if (is === 'comes') { game.put({ at: { ...at, y: 0.05 }, facing: Math.PI }); } else if (is === 'calls') turns(); else if (is === 'book') clicks(); else t = 6; },
+    stop() { away(); people.up = 0; old.looks = yun.looks = fong.looks = null; },
+  };
+  return playing;
+};
+
+/** the street's screen, on its post behind the lines: dark until he is on */
+async function screenOn(game: Game): Promise<Extra | null> {
+  if (!painted()) return null; const one = await oneScreen((game as Game & Pick<Host, 'screen'>).screen.renderer, { id: 'square', kind: 'panel', at: [-6.9, 3.2, 23.6], turn: 78, lean: 8, wide: 2.6, tall: 1.46, age: 0.4, dirt: 0.35, bright: 0.75 }, { still: true }); game.scene.add(one.group);
+  return { draw: (dt: number) => one.tick(dt), stop() { game.scene.remove(one.group); one.channel.dispose(); one.screens.dispose(); } };
+}
+
+export const goodNews: Beat = ({ game, fresh }) => {
+  const { c, people } = called(game), { hero, marks } = game, yun = c.put('yun', YUN, { x: -3.5, y: 0, z: 24.9, facing: -1.2 }), fei = c.put('fei', FEI, { ...marks.fei.at, y: 0, facing: marks.fei.facing }); if (fresh) game.put({ at: { x: BOOK.x + 0.1, y: 0.05, z: BOOK.z + 1.6 }, facing: Math.PI / 2 });
+  const talk = chat(game, 'good-news', { who: { fei, yun } }), front: Vec = { x: fei.pos.x + 1.1, y: 0, z: fei.pos.z + 0.3 }; let on = false, over = false, lit: Extra | null = null; people.up = 9; fei.looks = yun.looks = () => (on ? hero.pos : { x: -6.9, y: 1.7, z: 23.6 });
+  void screenOn(game).then((e) => { if (!e) return; if (over) e.stop(); else game.extras.add((lit = e)); }, (e: unknown) => console.warn('the screen on the square stays dark:', e));
+  const playing: Goes & { readonly todo: { text: string; at?: Vec } | null } = {
+    get hands() { return on ? 'none' as const : 'walk' as const; }, get lens() { return on ? talk.lens : undefined; }, get to() { return on ? null : front; }, get todo() { return on ? null : { text: 'Find her under the screen', at: { ...fei.pos, y: 1.7 } }; },
+    tick(dt) { if (on) return talk.tick(dt); if (Math.hypot(hero.pos.x - front.x, hero.pos.z - front.z) < 1) { on = true; people.up = 0; people.seen = fei.pos; } return 'on'; },
+    draw(dt, k) { if (on) talk.draw?.(dt, k); }, skip() { if (on) talk.skip?.(); else game.put({ at: { ...front, y: 0.05 }, facing: -Math.PI / 2 }); },
+    stop() { over = true; talk.stop(); people.seen = null; people.up = 0; if (lit) { game.extras.delete(lit); lit.stop(); } },
+  };
+  return playing;
+};

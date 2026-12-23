@@ -130,3 +130,18 @@ it('comes down over the three roofs under the umbrella, one after the other, and
   if (process.env.SAY) process.stdout.write(`RIDE glide: roofs ${down.join(', ')}; done after ${t.toFixed(1)} s, ${back} times back, hardest landing ${hit.toFixed(1)} m/s, health ${(fight.fighter.hp / fight.fighter.maxHp).toFixed(2)}, he is at ${[hero.pos.x, hero.pos.y, hero.pos.z].map((v) => v.toFixed(1)).join(' ')}\n`);
   expect(state).toBe('done'); expect(down).toHaveLength(3); expect(fight.fighter.hp).toBe(fight.fighter.maxHp);
 });
+
+/** plays a beat on foot as a player would: goes where it sends him, presses what it offers */
+async function onFoot(id: string, beat: string, most = 60): Promise<{ says: string[]; t: number; state: string; counts: string[]; words: string[] }> {
+  const g = Object.assign(await open(id), { count: () => 611, click: () => 612 }), { hero, fight, hand, look } = g, NONE = new KitPad(), says: string[] = [], counts: string[] = [], words: string[] = []; let t = 0, state = 'on';
+  const p = (await (mission.starts[beat] as Beat)({ game: g, fresh: true, tries: 0 } as unknown as Cue)) as Playing & { to: Vec | null; todo: { text: string } | null };
+  for (; t < most && state === 'on'; t += M.tick) {
+    const { to } = p, a = p.use?.() ?? null, none = (p.hands ?? 'all') === 'none'; if (p.todo && says.at(-1) !== p.todo.text) says.push(p.todo.text); if (p.count && counts.at(-1) !== p.count) counts.push(p.count); hand.now += M.tick; hand.move.x = hand.move.y = 0;
+    if (a) { words.push(a.word); a.press(); } else if (to && !none) hand.to(hero.pos, to.x, to.z, look, 1);
+    fight.tick(none ? NONE : hand, look); for (const e of [...g.extras] as { tick?(dt: number): void }[]) e.tick?.(M.tick); state = p.tick(M.tick);
+  }
+  if (process.env.SAY) process.stdout.write(`RIDE ${beat}: ${says.join(', ')}; pressed ${JSON.stringify(words)}; ${counts.at(0)} to ${counts.at(-1)}; ${state} after ${t.toFixed(1)} s, at ${[hero.pos.x, hero.pos.y, hero.pos.z].map((v) => v.toFixed(1)).join(' ')}\n`); p.stop(); return { says, t, state, counts, words };
+}
+it('counts the street, and then one more, on a button without a word', { timeout: 60_000 }, async () => { const r = await onFoot('gap', 'roll-call'); expect(r.state).toBe('done'); expect(r.words).toEqual(['']); expect(r.counts.at(-1)).toBe('Red Door 612'); expect(r.counts).toContain('Red Door 611'); });
+it('goes to Fei by the screen', { timeout: 60_000 }, async () => { const r = await onFoot('gap', 'good-news'); expect(r.state).toBe('done'); expect(r.says).toEqual(['Find her under the screen']); });
+it('knocks at the door without a house, opens it himself, and goes through it to the table', { timeout: 60_000 }, async () => { const r = await onFoot('evening', 'frame'); expect(r.state).toBe('done'); expect(r.words).toEqual(['Knock', 'Open']); expect(r.says).toEqual(['Go to the red door', 'Go to the table']); });
