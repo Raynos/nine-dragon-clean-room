@@ -1,7 +1,7 @@
 // What happens in a street by itself (src/zone/open/happens.ts): the thief who is caught at a sprint and the one who is let go, a quarrel that is parted, the power
 // that fails and comes back. And that whoever lives in a district is there once. The page's clock of events is cut short by script; all else are keys.
 export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['west-market', 'kite-roofs'], brings = ['src/zone/open/happens.ts', 'src/zone/people.ts', 'src/zone/thief.ts'];
-const MARKET = [-201.1, 250.2, 65.57], SQUARE = [-2.6, 250.1, 88.6];
+/* (before the market's stop: further north a gang has him down while he waits) */ const MARKET = [-210.1, 250.2, 109.2], SQUARE = [-2.6, 250.1, 88.6];
 
 /** from now on `window.__s` says what goes on: { id, pin, can } */
 const watches = (w) => w.p.evaluate(async ([happens, people, thieves]) => {

@@ -12,6 +12,7 @@
 // A WALK exports its parts, [name, most seconds, async (w) => ...], as default. The first part opens the page, with w.open() or w.arrives('kite-roofs/stop'); one that fails or takes too long doesn't stop the next.
 //   export const save = 'after-mission-6'     a save of tools/saves (without it he is new), with   export const as = { level: 17, coins: 600 }
 //   export const opens = ['kite-roofs']       districts that are still shut and are opened for this walk alone
+//   export const reads = [['src/districts/west-market/where.ts', 'SHUT: boolean = true', 'SHUT: boolean = false']]   and a smaller thing that is shut: there, one text for another
 //   export const sets = [['src/zone/open/x.ts', 'closed: true, ', '']]   words of the game that are others for this walk alone: for what is still shut in another way
 //   export const brings = ['tests/one/m14-player.ts']   modules that go into the page with the game, and share its own ones: in a part,
 //                                             await w.p.evaluate(async (at) => { const { player } = await import(at); ... }, w.brings['tests/one/m14-player.ts'])
@@ -46,6 +47,10 @@ if (prepares) {
     const file = join(resolve(where), path), text = readFileSync(file, 'utf8');
     if (text.split(was).length !== 2) { console.error(`${path}: "${was}" stands there ${text.split(was).length - 1} times and not once, so the walk can't change it`); process.exit(1); }
     writeFileSync(file, text.replace(was, () => is)); console.log(`${path}: "${was}" is "${is}" for this walk`);
+  }
+  for (const [path, was, now] of walk.reads ?? []) {
+    const at = join(resolve(where), path), text = readFileSync(at, 'utf8'); if (text.includes(now)) { console.log(`${path} says "${now}" already`); continue; }
+    if (text.split(was).length !== 2) { console.error(`${path} has not exactly one "${was}"`); process.exit(1); } writeFileSync(at, text.replace(was, () => now)); console.log(`${path} says "${now}" for this walk`);
   }
   for (const path of Object.keys(BRINGS)) if (!existsSync(join(where, path))) { console.error(`this commit has no ${path}, which the walk brings`); process.exit(1); }
   // (as parts of the same build they get the page's own modules, not copies of them)
