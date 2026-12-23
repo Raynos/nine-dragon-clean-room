@@ -59,15 +59,16 @@ it('has no two rooms with one name, or with the same one thing that is true of t
   for (const k of ['id', 'only', 'name'] as const) { const say = all.map(({ of, c }) => (k === 'id' ? `${of}/${c.id}` : c[k])); expect(new Set(say).size).toBe(say.length); }
 });
 
-it('keeps the city out of the picture while he is in, but for the sun, and gives back only what it took', () => {
+it('keeps the city out of every picture while he is in, a new shadow of the sun waits until he is out, and it gives back only what it took', () => {
   const thing = (visible = true, isLight = false) => ({ visible, traverse(f: (o: object) => void) { f({ isLight }); } }), walls = thing(), sun = thing(true, true), away = thing(false), street = thing(), told: number[][] = [];
-  const light = { carry: (l: number, ...at: number[]) => { told.push([l, ...at]); }, near: { tint() {}, shade() {} }, sky: { value: new Color(1, 2, 3) }, ground: { value: new Color(1, 1, 1) }, round: { value: new Color(0, 0, 0) }, thrown: { value: 0.4 } }, open = (): number[] => [light.sky.value.g, light.ground.value.r, light.thrown.value], i = new Indoors(), eye = { x: 1, y: 2, z: 6 }, draw = (shadow: boolean): void => { i.draw(eye, light as never, 7, [street] as never, shadow); }, now = (): boolean[] => [walls, sun, away, street].map((x) => x.visible);
+  const light = { carry: (l: number, ...at: number[]) => { told.push([l, ...at]); }, near: { tint() {}, shade() {} }, sky: { value: new Color(1, 2, 3) }, ground: { value: new Color(1, 1, 1) }, round: { value: new Color(0, 0, 0) }, thrown: { value: 0.4 } }, open = (): number[] => [light.sky.value.g, light.ground.value.r, light.thrown.value], i = new Indoors(), eye = { x: 1, y: 2, z: 6 }, shadow = { needsUpdate: false }, draw = (asked: boolean): void => { shadow.needsUpdate = asked; i.draw(eye, light as never, 7, [street] as never, shadow); }, now = (): boolean[] => [walls, sun, away, street].map((x) => x.visible);
   i.settles({ children: [walls, sun, away] } as never); draw(false); expect(told).toEqual([]);
   i.room = [{ at: [1, 2, 3], colour: [1, 1, 1], power: 5, shade: new Float32Array(1) }]; draw(false); expect(told).toHaveLength(SPARE.length); expect(told[0]).toEqual([7, 1, 2, 3]); expect(told[1]![2]).toBeLessThan(-500); expect(now()).toEqual([false, true, false, false]); expect(open()).toEqual([0, 0, 0]);
   // (the hour has changed while he was in)
   light.sky.value.setRGB(1, 5, 3); draw(false); expect(open()).toEqual([0, 0, 0]);
-  draw(true); expect(now()).toEqual([true, true, false, true]); draw(false); expect(now()).toEqual([false, true, false, false]);
-  i.room = null; told.length = 0; draw(false); expect(open()).toEqual([5, 1, 0.4]); expect(now()).toEqual([true, true, false, true]); expect(told.every((t) => t[2]! < -500)).toBe(true); told.length = 0; draw(false); expect(told).toEqual([]);
+  // (without the city's walls the sun would shine in, and with them a wall stood before the lens)
+  draw(true); expect(now()).toEqual([false, true, false, false]); expect(shadow.needsUpdate).toBe(false); draw(false); expect(shadow.needsUpdate).toBe(false);
+  i.room = null; told.length = 0; draw(false); expect(shadow.needsUpdate).toBe(true); expect(open()).toEqual([5, 1, 0.4]); expect(now()).toEqual([true, true, false, true]); expect(told.every((t) => t[2]! < -500)).toBe(true); told.length = 0; draw(false); expect(told).toEqual([]);
   // (nobody said that he has left, but he looks from 40 m off)
   i.room = [{ at: [1, 2, 3], colour: [1, 1, 1], power: 5, shade: new Float32Array(1) }]; draw(false); expect(now()).toEqual([false, true, false, false]); eye.x = 41; draw(false); expect(i.room).toBeNull(); expect(now()).toEqual([true, true, false, true]);
 });

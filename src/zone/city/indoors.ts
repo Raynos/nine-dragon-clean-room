@@ -1,8 +1,9 @@
 // While he is in a room of a house (src/zone/open/rooms.ts), the city round it is not drawn, and four lamps of nobody's burn in it.
 //
 // The lamps are in the list of the city's lights all the time, at its end, far below everything: a lamp that is added makes both grids of the light anew.
-// On a circuit that no street has (0), so that a street without power doesn't put them out. In the pictures in which the sun's shadow is drawn anew the city is
-// there: without its walls the sun would shine into the room.
+// On a circuit that no street has (0), so that a street without power doesn't put them out. The sun's shadow is not drawn anew meanwhile: without the city's walls
+// the sun would shine into the room, and the shadow he came in with has them. Whoever asks for a new one gets it when he is outside. (Until 23 December 2026 the city
+// was drawn in those pictures: a flash by day, and in the evening, when no sun ever answers, a house's front stood before the lens for good.)
 import type * as THREE from 'three/webgpu';
 import type { CityLight, Source } from '../../look/light/light';
 
@@ -15,14 +16,14 @@ export const SPARE: readonly Source[] = Array.from({ length: MANY }, (_, i) => (
 
 export class Indoors {
   /** the lamps of the room he is in; null: he is outside */ room: readonly Burns[] | null = null;
-  private outside: THREE.Object3D[] = []; private was = false; private readonly hid = new Set<THREE.Object3D>();
+  private outside: THREE.Object3D[] = []; private was = false; /** a new shadow was asked for while he was in */ private owed = false; private readonly hid = new Set<THREE.Object3D>();
   /** what stands in the scene before anybody comes into it is the city. (Never a light: every shader is written again when one goes) */
   settles(scene: THREE.Scene): void { this.outside = scene.children.filter((o) => { let lit = false; o.traverse((x) => { lit ||= (x as THREE.Light).isLight === true; }); return !lit; }); }
   /** once a picture, last of all. `first`: the place of the first spare lamp in the list; `districts`: what is drawn of each that is in */
-  draw(eye: { x: number; y: number; z: number }, light: Pick<CityLight, 'near' | 'carry' | Open>, first: number, districts: Iterable<THREE.Object3D>, shadow: boolean): void {
+  draw(eye: { x: number; y: number; z: number }, light: Pick<CityLight, 'near' | 'carry' | Open>, first: number, districts: Iterable<THREE.Object3D>, shadow: { needsUpdate: boolean }): void {
     const l0 = this.room?.[0]; if (l0 && Math.hypot(eye.x - l0.at[0], eye.y - l0.at[1], eye.z - l0.at[2]) > LEFT) this.room = null; const { room } = this; if (!room && !this.was) return;
     if (first >= 0) for (let i = 0; i < MANY; i++) { const l = room?.[i]; if (l) { light.carry(first + i, ...l.at); light.near.tint(first + i, l.colour[0] * l.power, l.colour[1] * l.power, l.colour[2] * l.power); light.near.shade(first + i, l.shade); } else { light.near.shade(first + i, null); light.carry(first + i, i * 3, AWAY, 0); } }
-    if (room && !shadow) { for (const o of [...this.outside, ...districts]) if (o.visible) { o.visible = false; this.hid.add(o); } } else { for (const o of this.hid) o.visible = true; this.hid.clear(); }
+    if (room) { if (shadow.needsUpdate) { shadow.needsUpdate = false; this.owed = true; } for (const o of [...this.outside, ...districts]) if (o.visible) { o.visible = false; this.hid.add(o); } } else { for (const o of this.hid) o.visible = true; this.hid.clear(); if (this.owed) { this.owed = false; shadow.needsUpdate = true; } }
     this.closes(light, !!room); this.was = !!room;
   }
   /** No sky in a room, and no street that throws the day back: the grids of that light are coarse, and where the room comes near the edge of its tower they take it for open air. The hour writes these numbers anew when it likes, so they are looked at in every picture */
