@@ -3,6 +3,7 @@
 import type { Block } from '../../look/kit/block';
 import { facade } from '../../look/street/dress';
 import { streetShapes } from '../../look/street/look';
+import { plain } from '../../look/things/make';
 import type { Shapes } from '../../zone/city/shapes';
 import { again, Paving, railSolid, ROOF, RUST, STAINED, WALL } from './again';
 import bodies from './bodies.json';
@@ -56,6 +57,11 @@ function also(b: Block): void {
   // round the legs of the high trestle: whoever waits there for the evening's first bowl
   for (const [name, x, z, turn, seed] of [['cart', -156.2, -46.6, 90, 14], ['crates', -153.2, -50, 20, 15], ['pot', -153.4, -48, 0, 16], ['gas', -158.6, -47.2, 0, 17], ['basket', -160.4, -43.6, 0, 18], ['carton', -159.4, -42.4, 30, 19]] as const) b.draw(name, [x, FOOT, z], turn, { seed });
   b.draw('lanterns', [-156, 256, -47.6], 0, { seed: 31, to: [-3, -0.4, 17], open: true });
+  // the platform's yellow line along the gorge's railing, worn and chipped, half a metre in
+  for (const { left: [x, z], right: [x1, z1] } of PLAN.fronts.filter((f) => f.id.startsWith('edge '))) {
+    const long = Math.hypot(x1 - x, z1 - z), dx = (x1 - x) / long, dz = (z1 - z) / long, n = Math.max(1, Math.round(long / 0.9)), piece = long / n;
+    for (let i = 0; i < n; i++) { const r = Math.abs(Math.sin(x * 7 + i * 5.3)), at = i * piece, wide = 0.05 + (r > 0.8 ? -0.018 : 0.01); if (r < 0.1) continue; b.walls.at([x + dx * at - dz * 0.55, FOOT, z + dz * at + dx * 0.55], Math.atan2(dx, dz) / RAD, () => b.walls.box([-wide, 0, r * 0.07], [wide, 0.007, piece - (1 - r) * 0.09], LINE, { skip: 'y' })); }
+  }
   // light that reaches the ground: before the shops, in the gate, and in the lane under the rails
   for (const [x, y, z, power] of [[-157, 2.7, -20.2, 34], [-175, 2.7, 8, 34], [-175, 2.7, 13.6, 34], [-184.2, 2.7, 8, 30], [-184.2, 2.7, 13.6, 30], [-184.2, 2.7, -12, 30], [-168.6, 4.4, -14.6, 44], [-169.8, 4.4, -9.4, 44], [-174, 3.4, -3, 34], [-180, 3.4, -1.6, 34], [-162.4, 3.2, -27.4, 34], [-157, 3.2, -31.4, 34], [-152.6, 3.4, -41.6, 38], [-158, 3.2, -40, 34]] as const) b.walls.lamp({ at: [x, FOOT + y, z], colour: [1, 0.7, 0.4], power, reach: 11, kind: 'lamp' });
   // the last of the sky on the tall blocks' sides, which would else stand there black
@@ -83,6 +89,7 @@ function also(b: Block): void {
   for (const [name, x, z, turn, seed] of [['cart', -162, -36.4, 40, 2], ['cart', -188.2, -1.2, 80, 5], ['crates', -172.2, 1.6, 0, 4], ['crates', -174.6, -19.8, 20, 7], ['pot', -161.9, -19.2, 0, 3], ['pot', -152, -19.2, 0, 6], ['carton', -188.6, 3.4, 30, 9], ['gas', -164.6, 3.7, 0, 8]] as const) b.draw(name, [x, FOOT, z], turn, { seed });
 }
 
+const LINE = plain([0.62, 0.31, 0.05], { grime: 0.75, wet: 0.3 });
 /** Nobody walks there, but everybody looks there: the ground past the railing by the Conductor and beyond the shutter on the road north, up to the edge.
  *  Four corners each, as Paving.quad takes them, and what stands on it: part, x, z, turn, seed */
 const BEYOND = [[[-147.2, -36.6], [-139.4, -39.2], [-132.2, -46.6], [-140.6, -57.4]], [[-132.2, -46.6], [-119, -62.6], [-126.4, -73.4], [-140.6, -57.4]], [[-119, -62.6], [-105.4, -76.6], [-111.6, -88], [-126.4, -73.4]], [[-139.5, -64], [-124.4, -75.6], [-128.6, -80], [-142, -79.6]], [[-150.6, -70.5], [-139.5, -64], [-142, -79.6], [-151.6, -78.6]]] as const;
