@@ -103,7 +103,7 @@ const caseOf = (open: boolean) => (s: Shape): void => {
 };
 
 export const story: Story = {
-  untried: true, quest: ID, giver: MOTHER, inside: true,
+  quest: ID, giver: MOTHER, inside: true,
   roles: {
     [MOTHER]: { seed: 9611, params: { sex: 1, age: 36, height: 1.58, build: .1, muscle: 0, skin: .42, headScale: 1.03, face: { fat: .1, cheek: .2, brow: -.3, jawWidth: -.2, noseLen: -.2 } }, outfit: wears([.2, .1, .05], .62, 1.4, { col: BLACK, style: 'bun' }) },
     [SHE]: { seed: 9643, params: { sex: 1, age: 78, height: 1.46, build: -.35, muscle: -.4, skin: .43, headScale: 1.06, face: { fat: -.2, cheek: .1, jawWidth: -.3, chin: -.2, brow: -.3, noseLen: .1 } }, outfit: wears([.06, .1, .12], .58, 1.7, { col: [.42, .41, .4], style: 'bun' }) },
