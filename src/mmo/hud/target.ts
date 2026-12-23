@@ -46,9 +46,6 @@ const kept = (by: MoveLayer | null, f: Foe, a: Attack): readonly [Answer, string
 };
 /** for the sign over his head: the one surest thing to do, in a word. What is written on the blow (`does`) goes before all else. Under a scene's own rules (as below) only the stroke's name. Null: it is no blow */
 export const answer = (fight: Fight, a: Attack, f: Foe): readonly [Answer, string] | null => { if (a.does) { const it = WORDS.find(([, is]) => is === a.does)!; return [it[1], it[2]]; } const by = fenced(fight); if (by !== undefined && advice(a)[1]) return kept(by, f, a); if (OWN[a.id]) return OWN[a.id]!; const does = advice(a)[1]; if (!does) return null; if (fight.moves && !(fight.moves instanceof Moves)) return ['watch', a.name]; const it = WORDS.find(([w]) => does.startsWith(w)); return it ? [it[1], it[2]] : null; };
-/** for the bar. Somebody of the story has names of his own for his strokes. Where a scene answers blows by rules of its own (any layer but the plain taught
- *  moves) the advice may be untrue: there only the stroke's name */
-const calls = (fight: Fight, f: Foe, a: Attack, known: boolean): string => { if (named(f) && known) return a.name; if (a.does || fenced(fight) !== undefined) { const it = answer(fight, a, f); return !it || it[0] === 'watch' ? a.name : `${a.name}: ${it[1].toLowerCase()}!`; } if (fight.moves && !(fight.moves instanceof Moves)) return a.name; const [what, does] = advice(a), name = named(f) && does ? a.name : what; return does ? `${name}: ${does}!` : name; };
 /** Press now: so long (s) before the blow, however long the warning was. Whoever presses 0.2 to 0.4 s after he sees it parries, and jumps in time */
 const NOW = 0.42;
 export const pressNow = ({ time }: Fight, { act }: Foe): boolean => !!act && !act.tell.done && act.tell.strikeAt - time <= NOW;
@@ -67,7 +64,7 @@ export class Target {
   hears(e: FightEvent): void {
     if (e.type === 'hit' && !e.hit.foe.staged) { /* (`staged`: a thing he strikes, such as a pipe, is nobody he fights) */ this.foe = e.hit.foe; this.left = HOLDS; } else if (e.type === 'parry' && e.near && e.tell.foe.alive) { this.foe = e.tell.foe; this.left = HOLDS; }
   }
-  draw(dt: number, fight: Fight, him: Vec, knows: (f: Foe, a: Attack) => boolean = () => false): void {
+  draw(dt: number, fight: Fight, him: Vec): void {
     this.left -= dt; const far = (f: Foe): number => Math.hypot(f.pos.x - him.x, f.pos.y - him.y, f.pos.z - him.z), men = fight.foes.filter((f) => f.awake && fights(f) && far(f) < 40), boss = men.find(named);
     // (one with a name stays up there whoever else is hit; a dead one for a moment, to see the bar run out)
     const kept = this.foe && fight.foes.includes(this.foe) && (fights(this.foe) ? this.left > 0 : this.left > HOLDS - 0.7) ? this.foe : null;
@@ -79,6 +76,6 @@ export class Target {
     const act = f.act, open = f.broken, k = comesIn(fight, f);
     say(this.level, String(f.level)); this.level.dataset.is = threat(f.level, fight.fighter.level); say(this.name, f.name); say(this.rank, f.boss?.under ?? (endless(f) ? '' : RANK[f.rank])); this.hp.set(f.hp, f.maxHp, dt);
     put(this.stagger.firstElementChild as HTMLElement, 'transform', `scaleX(${f.stagger.toFixed(3)})`); this.root.classList.toggle('broken', open);
-    this.cast.classList.toggle('on', open || (named(f) && !!act && !act.tell.done)); put(this.cast.firstElementChild as HTMLElement, 'transform', `scaleX(${open ? 0 : k.toFixed(3)})`); say(this.cast.lastElementChild as HTMLElement, open ? 'Staggered' : act ? calls(fight, f, act.a, knows(f, act.a)) : ''); this.cast.classList.toggle('heavy', !open && !!act?.a.heavy);
+    this.cast.classList.toggle('on', open || (named(f) && !!act && !act.tell.done)); put(this.cast.firstElementChild as HTMLElement, 'transform', `scaleX(${open ? 0 : k.toFixed(3)})`); say(this.cast.lastElementChild as HTMLElement, open ? 'Staggered' : act ? act.a.name : ''); this.cast.classList.toggle('heavy', !open && !!act?.a.heavy);
   }
 }

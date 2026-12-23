@@ -68,7 +68,7 @@ export class Over {
       const a = f.act!.a, says = answer(g.fight, a, f); if (!says || i >= SIGNS) continue;
       // (a boss's: key and word, large, and what he calls the blow small under it. Once he has learned it, only that name, in the same colour)
       const boss = says[0] !== 'watch' && teaches(f, a), knows = boss && !!learned?.knows(g.fight, f, a), full = boss && !knows, does = says[0] === 'parry' || says[0] === 'hold' ? 'parry' : says[0] === 'dodge' || says[0] === 'jump' ? says[0] : null, cap = full && does ? key(does) : '', word = knows ? a.name : says[1], under = full ? a.name : ''; if (full && does && !thumb) thumb = `${does}${pressNow(g.fight, f) ? ' now' : ''}`;
-      const wide = full ? Math.max(130, (cap.length + word.length) * 12 + 70, under.length * 7.5 + 50) : Math.max(104, word.length * 8.5 + 40), tall = full ? 50 : 28; const s = this.find(g, { x: f.pos.x, y: f.pos.y + 1.2, z: f.pos.z }), top = this.plates.find((p) => p.foe === f)?.top ?? NaN;
+      const wide = full ? Math.max(130, (cap.length + word.length) * 12 + 70, under.length * 7.5 + 50) : Math.max(104, word.length * 8.5 + 40), tall = full ? 60 : 30; const s = this.find(g, { x: f.pos.x, y: f.pos.y + 1.2, z: f.pos.z }), top = this.plates.find((p) => p.foe === f)?.top ?? NaN;
       // (over his name, or his head; out of the picture, beside the arrow to him. Never under what stands on top of the picture)
       let { x, y } = s; if (s.out) y -= 24; else y = (top === top ? top : this.find(g, { x: f.pos.x, y: f.pos.y + f.kind.height + 0.2, z: f.pos.z }).y) - 4;
       x = Math.max(wide / 2 + 6, Math.min(w - wide / 2 - 6, x)); y = Math.max(tall + 8, y);
@@ -92,8 +92,8 @@ export class Over {
   covered(x: number, low: number, half: number, tall: number): boolean { return this.frames.some((r) => low - tall < r.bottom && low > r.top && x + half > r.left && x - half < r.right); }
   /** `under`: what lies on top of the picture and has to be read, such as the frame of whom he fights. No name stands on it or behind it, nor on a prompt */
   draw(dt: number, g: Seen, under: readonly HTMLElement[] = []): void {
-    // (at once when a prompt comes or says something else: it is often there for a moment only)
-    const asks = [...document.querySelectorAll('.hint-box:not([hidden])')], is = asks.map((e) => e.textContent).join('|'); if ((this.framed -= dt) <= 0 || is !== this.asked) { this.framed = 0.15; this.asked = is; this.frames = [...under, ...asks].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); }
+    // (at once when a frame or a prompt comes, or says something else: it is often there for a moment only. The strip under the big bar, with a boss's blow on it, is one of them)
+    const asks = [...document.querySelectorAll('.hint-box:not([hidden]), .mmo-cast.on')], is = `${under.filter((e) => !e.hidden).length}|${asks.map((e) => e.textContent).join('|')}`; if ((this.framed -= dt) <= 0 || is !== this.asked) { this.framed = 0.15; this.asked = is; this.frames = [...under, ...asks].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); }
     // (as the camera stands now, not as it stood in the last picture)
     g.camera.updateMatrixWorld();
     const { camera, fight, hero } = g, w = innerWidth, height = innerHeight, v = this.v, at = (x: number, y: number, z: number): boolean => { v.set(x, y, z).project(camera); v.x = (v.x * 0.5 + 0.5) * w; v.y = (0.5 - v.y * 0.5) * height; return v.z < 1 && v.z > -1; };
