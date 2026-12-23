@@ -26,7 +26,7 @@ async function opens(step: string, past: string[], done: readonly string[]) {
 const settles = async (): Promise<void> => { for (let i = 0; i < 6; i++) await Promise.resolve(); };
 
 it('goes up, finds the line and the slip, and Kam comes in with his buckets', async () => {
-  const q = await opens('line', ['kettle', 'tank', 'page'], ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']); q.tick(20);
+  const q = await opens('line', ['kettle', 'tank', 'page'], ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7']); q.tick(20);
   // (the mark stands at his door, and he is not in the street)
   expect(q.word()).toBe('Go up'); expect(q.run().mark?.at).toMatchObject({ x: DOOR.x, z: DOOR.z }); q.press(); await settles(); q.tick(20); expect(q.hero.pos.y).toBeGreaterThan(270);
   const at = q.run().mark!.at; expect(at.y).toBeGreaterThan(270); for (let i = 0; i < 2; i++) { const to = q.run().mark!.at; q.hero.teleport({ x: to.x + (i ? 0.3 : 1), y: 276.05, z: to.z + (i ? 0.75 : 0.2) }); q.tick(5); expect(q.word()).toBe('Look'); q.press(); q.tick(60); /* (it stays before his eyes for as long as it takes to read) */ expect(q.plays()).toBe('none'); q.tick(i ? 165 : 180); }
@@ -35,5 +35,5 @@ it('goes up, finds the line and the slip, and Kam comes in with his buckets', as
   q.hero.teleport({ x: -183, y: 276.05, z: -20.6 }); q.tick(5); expect(q.word()).toBe('Go down'); q.press(); await settles(); q.tick(20); expect(q.hero.pos.y).toBeLessThan(251); expect(q.word()).not.toBe('Go up');
 }, 60000);
 it('whoever went away before Kam came finds him another time', async () => {
-  const q = await opens('kam', ['kettle', 'tank', 'page', 'line'], ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']); q.tick(20); expect(q.word()).toBe('Go up'); q.press(); await settles(); q.tick(260); expect(q.talks).toEqual([`${ID}/third-floor`]); expect(q.step()).toBe('register');
+  const q = await opens('kam', ['kettle', 'tank', 'page', 'line'], ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7']); q.tick(20); expect(q.word()).toBe('Go up'); q.press(); await settles(); q.tick(260); expect(q.talks).toEqual([`${ID}/third-floor`]); expect(q.step()).toBe('register');
 }, 60000);

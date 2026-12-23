@@ -6,7 +6,7 @@ const now = (w) => w.p.evaluate((id) => { const o = window.one, q = o.visit.ques
 const said = (v) => JSON.stringify({ ...v, shown: undefined }), until = async (w, yes, secs) => { let v = await now(w); for (let i = 0; i < secs * 4 && !yes(v); i++) { await w.wait(250); v = await now(w); } return v; };
 export default [['up the stair and round his room', 170, async (w) => {
   if (!(await w.open())) return;
-  await w.p.evaluate((id) => { const { quests: q } = window.one.visit; for (const m of ['m5', 'm6', 'm7', 'm8']) if (!q.done(m)) q.save.over.push({ id: m, how: 'done' }); q.save.over = q.save.over.filter((x) => x.id !== id); q.save.on[id] = 'line'; q.save.past[id] = ['kettle', 'tank', 'page']; }, ID);
+  await w.p.evaluate((id) => { const { quests: q } = window.one.visit; for (const m of ['m5', 'm6', 'm7']) if (!q.done(m)) q.save.over.push({ id: m, how: 'done' }); q.save.over = q.save.over.filter((x) => x.id !== id); q.save.on[id] = 'line'; q.save.past[id] = ['kettle', 'tank', 'page']; }, ID);
   await w.put(FROM, w.SOUTH, 1500); let v = await until(w, (x) => x.shown.includes('kettle-woman'), 40); const was = v; if (!w.check('the story is there, and Kam is not in the street', v.shown.includes('kettle-woman') && !v.shown.includes('kam'), said(v))) return;
   for (const [x, z] of STREET) await w.e.walk(x, z, 0.5, 9); v = await until(w, (x) => x.use === 'Go up', 5); if (!w.check('his door can be opened', v.use === 'Go up', said(v))) return;
   await w.key('KeyE'); v = await until(w, (x) => x.at[1] > 270, 8); if (!w.check('he is up in the room', v.at[1] > 270, said(v))) return; await w.wait(1200);

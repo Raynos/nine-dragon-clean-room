@@ -5,7 +5,7 @@
     { "id": "kettle", "text": "Ask what's wrong with the water", "goal": { "do": "talk", "to": "kettle-woman", "talk": "the-man-in-the-tank/kettle" }, "from": "The kettle" },
     { "id": "tank", "text": "Climb to the roof tank and open the lid", "goal": { "do": "use", "at": "roof-tank", "verb": "Lift" }, "from": "The kettle" },
     { "id": "page", "text": "", "goal": { "do": "beat", "foes": "tank-guards" }, "shown": false, "from": "The kettle" },
-    { "id": "line", "text": "Find out who had washing line to spare", "goal": { "do": "look", "at": "washing-line" }, "waits": { "done": "m8" }, "from": "The tank" },
+    { "id": "line", "text": "Find out who had washing line to spare", "goal": { "do": "look", "at": "washing-line" }, "waits": { "done": "m7" }, "from": "The tank" },
     { "id": "kam", "text": "", "goal": { "do": "talk", "to": "kam-flat", "talk": "the-man-in-the-tank/third-floor" }, "shown": false, "from": "The tank" },
     { "id": "register", "text": "Look for Kam's family in the station's register", "goal": { "do": "look", "at": "station-register" }, "waits": { "done": "m13" }, "from": "The register" },
     { "id": "stair", "text": "Go back to the stair with the tank", "goal": { "do": "choose", "at": "kettle-woman", "talk": "the-man-in-the-tank/landing", "options": [ { "id": "told", "text": "Third floor." }, { "id": "kept", "text": "I'll tell you if I know." } ] }, "from": "The register" },
