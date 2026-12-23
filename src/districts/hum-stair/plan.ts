@@ -40,7 +40,7 @@ const ENDS = [[67.2, -96.55, 71.9, -96.8], [66.5, -110.75, 71.4, -110.98]] as co
 const bar = (y: number, [a, b, c, d]: readonly [number, number, number, number]): Bar => [a, y + HIGH / 2, b, c, y + HIGH / 2, d, HIGH, .1];
 /** in the lowest the wire bridge begins in the south: there only the piece beside its mouth */ const BESIDE = [67.2, -96.55, 68.66, -96.63] as const;
 /** and round its head, where the rock beside the road is as high as the road: to the south between the stair's wall and the road's railing, and to the north from the roof house on */
-const HEADS = [[77.15, -103.9, 84.05, HEAD[1]], [77.3, -110.45, 84.05, HEAD[0]], [71.4, -110.98, 73, -111.05]] as const, TOP = STREETS[2];
+const HEADS = [[77.15, -103.9, 84.05, HEAD[1]], [77.3, -110.45, 84.05, HEAD[0]], [71.4, -110.98, 73, -111.05], /* (and from the road's railing to the wall of Station Road) */ [101.05, -78.62, 102.6, -77.75]] as const, TOP = STREETS[2];
 const MORE: readonly Bar[] = [...STREETS.flatMap((y) => [y === LOW ? bar(y, BESIDE) : bar(y, ENDS[0]), y === LOW ? bar(y, [66.5, -110.75, HUM.x0 - .05, -110.92]) : bar(y, ENDS[1])]), ...HEADS.map((q) => bar(TOP, q))];
 /** a low wall of the city's at the head, which he could leap over into the gorge: an edge stands on it */ const PARAPET = bar(TOP, [71.9, -97.2, 78.8, -97.5]);
 /** the railings of the iron steps: along their western side, round the landing, and in the east as far as the stair's wall. Slanting ones from height to height */
@@ -57,11 +57,16 @@ const guard = (q: Bar, [x, z]: readonly [number, number]): Solid => { const s = 
 /** a slanting railing in short upright pieces, so that it stands no higher than a railing anywhere */
 const cut = ([ax, ay, az, bx, by, bz, high, wide]: Bar): Bar[] => { const n = Math.max(1, Math.round(Math.abs(ay - by) / .35)), at = (a: number, b: number, t: number): number => a + (b - a) * t; return Array.from({ length: n }, (_, i): Bar => [at(ax, bx, i / n), at(ay, by, i / n), at(az, bz, i / n), at(ax, bx, (i + 1) / n), at(ay, by, (i + 1) / n), at(az, bz, (i + 1) / n), high, wide]); };
 const spin = (deg: number): NonNullable<Solid['rot']> => ({ x: 0, y: Math.sin(deg * RAD / 2), z: 0, w: Math.cos(deg * RAD / 2) });
+/** Over its head no storey stands: he pulls himself up on the rock, the roof house and the road's walls, and leaps from there. Unseen edges round all of it, from a height to 262 */
+const ON_ROAD = [96, -92] as const, ROUND: readonly (readonly [ax: number, az: number, bx: number, bz: number, inside: readonly [number, number], low: number])[] = [
+  [66.9, -96.95, 85.2, -97.75, INSIDE, 250.2], [77.5, -97.45, 85.2, -97.75, INSIDE, 247.5], [66.4, -111.05, 84.1, -110.35, INSIDE, 251.1], [66.35, -111.6, 67.15, -96.6, INSIDE, 212.6],
+  [101.05, -78.62, 102.6, -77.75, ON_ROAD, 250.2], [102.6, -78.1, 101.5, -69.3, [106, -74], 253.4], [...flat(LONG + .1, BACK), ...flat(LONG + .1, EDGE - .4), ON_ROAD, 253.4]];
+const high = ([ax, az, bx, bz, inside, low]: typeof ROUND[number]): Solid => ({ ...guard(bar(low, [ax, az, bx, bz]), inside), y: (low + 262) / 2, hy: (262 - low) / 2 });
 export function climbSolids(): Solid[] {
   const mid = (HUM.x0 + HUM.x1) / 2, top = (HUM.z0 + HUM.z1) / 2, floor = (x0: number, x1: number, y: number, z0: number, z1: number, deep: number): Solid => ({ tone: 'floor', x: (x0 + x1) / 2, y: y - deep / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: deep / 2, hz: (z1 - z0) / 2, rot: spin(0) });
   // (a railing along z holds him from the steps' middle line, one along x from the middle of the landing)
   const inside = (q: Bar): readonly [number, number] => (q[0] === q[3] ? [mid, (q[2] + q[5]) / 2] : [(q[0] + q[3]) / 2, top]);
-  return [...MORE.map((q) => upright(q, -.1, HIGH, .04)), ...[...MORE, PARAPET, ...RAILS].map((q) => guard(q, q[1] > TOP && q[0] > 77 ? HEADMID : INSIDE)), ...IRON.flatMap(cut).flatMap((q) => [upright(q, -.05, HIGH, .03), guard(q, inside(q))]),
+  return [...MORE.map((q) => upright(q, -.1, HIGH, .04)), ...[...MORE, PARAPET, ...RAILS].map((q) => guard(q, q[1] > TOP && q[0] > 77 ? HEADMID : INSIDE)), ...ROUND.map(high), ...IRON.flatMap(cut).flatMap((q) => [upright(q, -.05, HIGH, .03), guard(q, inside(q))]),
     floor(HUM.x0, HUM.out, HUM.y, HUM.z0, HUM.z1, .16), ...treads().map((q) => floor(HUM.x0, HUM.x1, q.y, q.z0 - .02, q.z1, .12))];
 }
 /** where a way leads on that nobody has dressed: down from the lowest street */
