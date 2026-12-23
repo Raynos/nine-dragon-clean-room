@@ -1,7 +1,9 @@
-import { expect, test } from 'vitest';
+import { afterEach, expect, test } from 'vitest';
 import { card } from '../../src/districts/drowned-market/card';
 import { people } from '../../src/districts/drowned-market/people';
 import { AT } from '../../src/districts/drowned-market/where';
+import { CARDS, settle } from '../../src/zone/city/district';
+import { Edge } from '../../src/zone/city/edge';
 
 const feet = [...people.stands.map((s) => ({ id: s.id, p: s.at })), ...people.rounds.flatMap((r) => r.along.map((p, i) => ({ id: `${r.id} ${i}`, p })))];
 const from = (p: { x: number; z: number }): number => Math.hypot(p.x - AT.x, p.z - AT.z);
@@ -19,4 +21,10 @@ test('nobody stands in another, and only its keeper stands on a spot of the card
 });
 test('the camps have their 4 m', () => {
   for (const k of ['camp ring', 'camp hall']) for (const { id, at } of people.stands) { const c = card.spots[k]!.at; if (Math.abs(c.y - at.y) < 2) expect(Math.hypot(c.x - at.x, c.z - at.z), `${id} in ${k}`).toBeGreaterThan(4); }
+});
+
+afterEach(() => settle(() => false));
+test('it is shut until mission 4 is done: whoever falls into the hall before is not inside, and afterwards he is', () => {
+  const hall = card.spots.hall!.at, inside = (done: string[]): boolean => { settle((id) => done.includes(id)); return new Edge(CARDS).inside(hall); };
+  expect(inside([])).toBe(false); expect(inside(['m1', 'm2', 'm3'])).toBe(false); expect(inside(['m1', 'm2', 'm3', 'm4'])).toBe(true);
 });

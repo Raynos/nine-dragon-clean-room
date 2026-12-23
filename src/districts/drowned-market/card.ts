@@ -8,6 +8,7 @@
 //   Runs it    Madam Rain, market singer. The company cut her hall's lights, and she stayed.
 //   Only here  a boat that never bumps the piers, and the boatwoman who poles it.
 //   Sound      single drops, a pole on brick, a voice from no direction.
+import { after } from './m4';
 import type { Card } from '../../zone/city/district';
 import { BOARDS, BRIDGE, CLIMB, EAST, FOOT, HALL_AIR, facing, round, toCity } from './where';
 
@@ -17,6 +18,7 @@ const mark = (x: number, y: number, z: number, deg: number) => ({ at: toCity(x, 
 const at = (y: number, deg: number, r: number, turn: number) => { const [x, z] = round(deg, r); return mark(x, y, z, deg + turn); };
 export const card: Card = {
   id: 'drowned-market', number: 5, name: 'Drowned Market', box: { min: FOOT.min, max: { x: CLIMB.max.x, y: FOOT.max.y, z: CLIMB.max.z } }, covers: [FOOT, EAST, CLIMB], gone: BOARDS, unpainted: [HALL_AIR],
+  after,
   // Hall, ring 1 and the bridge. The stairs up to ring 2 and the hall's arches are barred by the look itself
   walk: [{ min: { x: 74, y: 63, z: 94 }, max: { x: 166, y: 119, z: 186 } }, EAST], stops: { stop: 'Drowned Market' },
   // over the bridge to the street in the canyon, which no district has yet: no folder has that name
