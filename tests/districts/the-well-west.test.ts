@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import * as THREE from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { AT } from '../../src/districts/the-well/where';
@@ -7,6 +9,9 @@ import { people } from '../../src/districts/the-well-west/people';
 import { BEND, LONG, along, wireAt } from '../../src/districts/the-well-west/where';
 import { zone } from '../../src/districts/the-well-west/zone';
 import { away } from '../../src/zone/city/district';
+import { shuts } from '../../src/zone/city/edge';
+import { TileNav } from '../../src/ways/nav';
+import { Ways } from '../../src/ways/bundle';
 
 interface Box { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { y: number; w: number }; edge?: number }
 const looks = await load({ phone: false }), solids = looks.ground!.solids as readonly Box[];
@@ -27,6 +32,14 @@ describe('The Long Line, the western deck of The Well', () => {
   it('is open for a player from the yard to its end, two metres to each side of the middle', () => { for (let m = 0.5; m <= LONG - 0.6; m += 0.25) for (const by of [-1.9, 0, 1.9]) expect.soft([m, by, blocked(city(m, by), 0.36)]).toEqual([m, by, undefined]); });
   it('holds him at the railing on both sides, all along, but not before the stair, which the city shuts', () => {
     const { at, wide } = card.ways![1]!; for (let m = 0.5; m <= LONG - 0.6; m += 0.25) for (const way of [-1, 1]) { const p = city(m, way * 3.88); if (Math.hypot(p.x - at.x, p.z - at.z) < wide / 2 + 0.1 || (way > 0 && Math.abs(m - BEND) < 0.9)) continue; /* (inside the bend the two lines cross) */ expect.soft([m, way, !!blocked(p, 0.05)]).toEqual([m, way, true]); }
+  });
+  it('leaves the enemies their floor, with all that it puts on it: its three gangs stand, and find the way to him', () => {
+    // (as the page does it, open.ts: whatever a district adds closes the floor in the upright box round it. One long slanting rail closed it under the water carrier, and he never came)
+    const { city: id } = JSON.parse(readFileSync('pages/city/now.json', 'utf8')) as { city: string }, ways = new Ways(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/ways/${id}.ways`))).buffer), nav = new TileNav(); for (const k of ways.ids) { const tile = ways.tile(k); if (tile) nav.put(k, tile); }
+    for (const b of solids) if (!b.edge) { const { min, max, on } = shuts({ ...b, x: b.x + AT.x, y: b.y + AT.y, z: b.z + AT.z } as Parameters<typeof shuts>[0]); if (max.y > min.y) nav.close(min, max, 'the deck', on); }
+    for (const c of zone.camps) for (const f of c.bands.flat()) expect.soft([c.id, !!nav.nearest(f.at, 0.9)]).toEqual([c.id, true]);
+    for (let m = 2; m < LONG - 2; m += 1) expect.soft([m, !!nav.nearest(city(m, 0), 0.9)]).toEqual([m, true]);
+    expect(nav.path(city(4, 0), city(LONG - 4, 0), 60_000)).toBeTruthy();
   });
   it('has its paving where one walks, from end to end and from side to side', () => {
     const g = looks.look!.wet!.build(), p = g.getAttribute('position'), at = g.index!, tris = Array.from({ length: at.count / 3 }, (_, i) => [0, 1, 2].map((k) => { const v = at.getX(i * 3 + k); return [p.getX(v), p.getZ(v)] as const; }));
