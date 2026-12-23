@@ -77,7 +77,7 @@ export class CityLight extends THREE.Light {
   private age = 0;
   private readonly mid: number; private busy = false; private stale = { fine: true, coarse: true }; private want: [number, number, number] = [0, 0, 0]; private waiting: (() => void)[] = [];
 
-  constructor(renderer: THREE.WebGPURenderer, public solids: readonly Turned[], public lamps: readonly Source[], o: LightOpts = {}) {
+  constructor(renderer: THREE.WebGPURenderer, solids: readonly Turned[], public lamps: readonly Source[], o: LightOpts = {}) {
     super(0xffffff, 1);
     this.parts = { grid: true, near: true, ...o.parts };
     const size = o.phone ? PHONE : { fine: FINE, coarse: COARSE }, list = pack(lamps); this.burns = new Float32Array(lamps.length).fill(1); this.levels = new Float32Array(lamps.length).fill(1); this.held = new Uint8Array(lamps.length); this.grids = new Grids(renderer, size.fine, size.coarse);
@@ -100,9 +100,9 @@ export class CityLight extends THREE.Light {
   /** the hour, the power or the walls changed: both grids are made again, one after the other */
   again(): void { this.stale = { fine: true, coarse: true }; }
   /** other lamps, and other things in their way: a part of the city has come in or gone. Both grids are made again */
-  relit(solids: readonly Turned[], lamps: readonly Source[]): void { const list = pack(lamps), boxes = upright(solids), { fine: { block: fine }, coarse: { block: coarse } } = this.grids; this.solids = solids; this.lamps = lamps; this.burns = new Float32Array(lamps.length).fill(1); this.levels = new Float32Array(lamps.length).fill(1); this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.near.set(list); this.worker.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list, quick: true } satisfies Ask); this.again(); }
+  relit(solids: readonly Turned[], lamps: readonly Source[]): void { const list = pack(lamps), boxes = upright(solids), { fine: { block: fine }, coarse: { block: coarse } } = this.grids; this.lamps = lamps; this.burns = new Float32Array(lamps.length).fill(1); this.levels = new Float32Array(lamps.length).fill(1); this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.near.set(list); this.worker.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list, quick: true } satisfies Ask); this.again(); }
   /** boxes went or came inside `where` (low x, y, z, high x, y, z) */
-  rebuilt(solids: readonly Turned[], where: readonly number[]): void { this.solids = solids; this.send({ do: 'boxes', boxes: upright(solids), where }); this.near.forget(where); this.again(); }
+  rebuilt(solids: readonly Turned[], where: readonly number[]): void { this.send({ do: 'boxes', boxes: upright(solids), where }); this.near.forget(where); this.again(); }
 
   /** Once a frame, before it is drawn. */
   follow(eye: THREE.Vector3, dt: number, flicker?: (lamp: number) => number): void {

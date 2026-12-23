@@ -52,26 +52,35 @@ export class Boxes {
   }
 }
 
-/** what became of a solid. A city has 55,000, and when a part of it comes in all of them are asked for again */
-const known = new WeakMap<Turned, readonly number[]>();
+/** what became of some solids that came together: their boxes one after the other, and where each solid's begin */
+interface Kept { at: Float32Array; from: Uint32Array }
+/** so many solids share one of them: a list for each would be mostly the lists themselves */
+const TOGETHER = 512;
+/** What became of a solid: whose list, and which in it. A city has 95,000, and when a part of it comes in all of them are asked for again. It goes when the solids go */
+const known = new WeakMap<Turned, { of: Kept; no: number }>();
 /** Solids of any turn as upright boxes, six numbers each. A solid that has been here must not be changed afterwards: make another */
 export function upright(solids: readonly Turned[]): Float32Array {
-  let n = 0; const all = solids.map((s) => { let q = known.get(s); if (!q) known.set(s, (q = boxesOf([s]))); n += q.length; return q; });
-  const out = new Float32Array(n); let at = 0; for (const q of all) for (let i = 0; i < q.length; i++) out[at++] = q[i]!; return out;
-}
-function boxesOf(solids: readonly Turned[]): readonly number[] {
-  const out: number[] = [];
-  for (const { x, y, z, hx, hy, hz, yaw = 0, rot = yaw ? { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } : undefined } of solids) {
-    if (!rot || (Math.abs(rot.x) < 1e-4 && Math.abs(rot.y) < 1e-4 && Math.abs(rot.z) < 1e-4)) { out.push(x - hx, y - hy, z - hz, x + hx, y + hy, z + hz); continue; }
-    const { x: a, y: b, z: c, w } = rot, m = [1 - 2 * (b * b + c * c), 2 * (a * b + w * c), 2 * (a * c - w * b), 2 * (a * b - w * c), 1 - 2 * (a * a + c * c), 2 * (b * c + w * a), 2 * (a * c + w * b), 2 * (b * c - w * a), 1 - 2 * (a * a + b * b)];
-    // (a side that lies along an axis again needs no cutting: a house at a quarter turn stays one box, one turned in the plan is cut in the plan only)
-    const cuts = [hx, hy, hz].map((h, t) => (Math.max(Math.abs(m[t * 3]), Math.abs(m[t * 3 + 1]), Math.abs(m[t * 3 + 2])) > 0.99999 ? 1 : Math.min(64, Math.max(1, Math.ceil((h * 2) / CUT))))), h = [hx / cuts[0], hy / cuts[1], hz / cuts[2]];
-    // (a piece is drawn in a little, so that a thin wall at 45 degrees does not grow fat; at a quarter turn not at all, or light came through between the pieces)
-    const e = [0, 1, 2].map((k) => (Math.abs(m[k]) * h[0] + Math.abs(m[3 + k]) * h[1] + Math.abs(m[6 + k]) * h[2]) * (1 - 0.2 * Math.min(1, Math.max(0, Math.abs(m[k]) + Math.abs(m[3 + k]) + Math.abs(m[6 + k]) - 1) / 0.414)));
-    for (let i = 0; i < cuts[0]; i++) for (let j = 0; j < cuts[1]; j++) for (let k = 0; k < cuts[2]; k++) {
-      const p = [(2 * i + 1) * h[0] - hx, (2 * j + 1) * h[1] - hy, (2 * k + 1) * h[2] - hz], q = [0, 1, 2].map((t) => p[0] * m[t] + p[1] * m[3 + t] + p[2] * m[6 + t]);
-      out.push(x + q[0] - e[0], y + q[1] - e[1], z + q[2] - e[2], x + q[0] + e[0], y + q[1] + e[1], z + q[2] + e[2]);
-    }
+  const fresh = solids.filter((s) => !known.has(s));
+  for (let i = 0; i < fresh.length; i += TOGETHER) {
+    const some = fresh.slice(i, i + TOGETHER), from = new Uint32Array(some.length + 1), all: number[] = [], of: Kept = { at: new Float32Array(0), from };
+    some.forEach((s, no) => { cut(s, all); from[no + 1] = all.length; known.set(s, { of, no }); });
+    of.at = new Float32Array(all);
   }
+  const where = solids.map((s) => known.get(s)!); let n = 0; for (const { of, no } of where) n += of.from[no + 1]! - of.from[no]!;
+  const out = new Float32Array(n); let to = 0;
+  for (const { of: { at, from }, no } of where) for (let i = from[no]!, end = from[no + 1]!; i < end; i++) out[to++] = at[i]!;
   return out;
+}
+/** the upright boxes of one solid, put on the end of `out` */
+function cut({ x, y, z, hx, hy, hz, yaw = 0, rot = yaw ? { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } : undefined }: Turned, out: number[]): void {
+  if (!rot || (Math.abs(rot.x) < 1e-4 && Math.abs(rot.y) < 1e-4 && Math.abs(rot.z) < 1e-4)) { out.push(x - hx, y - hy, z - hz, x + hx, y + hy, z + hz); return; }
+  const { x: a, y: b, z: c, w } = rot, m = [1 - 2 * (b * b + c * c), 2 * (a * b + w * c), 2 * (a * c - w * b), 2 * (a * b - w * c), 1 - 2 * (a * a + c * c), 2 * (b * c + w * a), 2 * (a * c + w * b), 2 * (b * c - w * a), 1 - 2 * (a * a + b * b)];
+  // (a side that lies along an axis again needs no cutting: a house at a quarter turn stays one box, one turned in the plan is cut in the plan only)
+  const cuts = [hx, hy, hz].map((h, t) => (Math.max(Math.abs(m[t * 3]), Math.abs(m[t * 3 + 1]), Math.abs(m[t * 3 + 2])) > 0.99999 ? 1 : Math.min(64, Math.max(1, Math.ceil((h * 2) / CUT))))), h = [hx / cuts[0], hy / cuts[1], hz / cuts[2]];
+  // (a piece is drawn in a little, so that a thin wall at 45 degrees does not grow fat; at a quarter turn not at all, or light came through between the pieces)
+  const e = [0, 1, 2].map((k) => (Math.abs(m[k]) * h[0] + Math.abs(m[3 + k]) * h[1] + Math.abs(m[6 + k]) * h[2]) * (1 - 0.2 * Math.min(1, Math.max(0, Math.abs(m[k]) + Math.abs(m[3 + k]) + Math.abs(m[6 + k]) - 1) / 0.414)));
+  for (let i = 0; i < cuts[0]; i++) for (let j = 0; j < cuts[1]; j++) for (let k = 0; k < cuts[2]; k++) {
+    const p = [(2 * i + 1) * h[0] - hx, (2 * j + 1) * h[1] - hy, (2 * k + 1) * h[2] - hz], q = [0, 1, 2].map((t) => p[0] * m[t] + p[1] * m[3 + t] + p[2] * m[6 + t]);
+    out.push(x + q[0] - e[0], y + q[1] - e[1], z + q[2] - e[2], x + q[0] + e[0], y + q[1] + e[1], z + q[2] + e[2]);
+  }
 }
