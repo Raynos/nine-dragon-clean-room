@@ -2,6 +2,7 @@
 import type { Solid } from '../../core/place';
 import { Block } from '../../look/kit/block';
 import { Shape, type Paint, type V3 } from '../../look/parts/shape';
+import { dice } from '../../look/stand/street';
 import { overWay } from '../../look/street/over-way';
 import type { Shapes } from '../../zone/city/shapes';
 import { USUAL, colour } from './beat';
@@ -14,7 +15,7 @@ import { BRICK, EMBER, IRON, RUST, SAND, SOOT, TIN, WHITE, WOOD, works } from '.
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
 /** a box on the paving: its middle, how far along the street and across it */
 const flat = (s: number, q: number, along: number, across: number, low: number, high: number): Flat => { const [x, , z] = spot(s, q); return { x, y: FLOOR + (low + high) / 2, z, hx: across, hy: (high - low) / 2, hz: along, yaw: south(s) * Math.PI / 180 }; };
-const PAVING: Paint = { scan: 'paving-blocks', tint: [.4, .36, .34], grime: 1, wet: .55 }, SLAB: Paint = { scan: 'concrete-dark', tint: [.5, .45, .42], grime: 1, wet: .35 }, CHAR: Paint = { scan: 'concrete-dark', tint: [.3, .26, .25], grime: 1, wet: .1 }, DARK: Paint = { scan: 'plain', tint: [.004, .005, .006] };
+const PAVING: Paint = { scan: 'paving-blocks', tint: [.32, .27, .245], grime: 1, wet: .55 }, SLAB: Paint = { scan: 'concrete-dark', tint: [.36, .32, .3], grime: 1, wet: .35 }, CHAR: Paint = { scan: 'concrete-dark', tint: [.3, .26, .25], grime: 1, wet: .1 }, DARK: Paint = { scan: 'plain', tint: [.004, .005, .006] };
 /** m along the street from one row to the next */
 const STEP = 1.4;
 const steps = (a: number, b: number, by = STEP): number[] => { const n = Math.max(1, Math.round((b - a) / by)); return Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n); };
@@ -28,6 +29,15 @@ function floor(wet: Shape): void {
   const { q, half, kerb } = CHANNEL, w = q - half - kerb, e = q + half + kerb, { from, to } = PIECE, g = GRILLE, g0 = g.s - g.half, g1 = g.s + g.half;
   ribbon(wet, from, to, -8.4, -6.2, 0, SLAB); ribbon(wet, from, OPEN.from, 6.2, 8.4, 0, SLAB); ribbon(wet, OPEN.from, OPEN.to, 6.2, OPEN.q + .3, 0, SLAB); ribbon(wet, OPEN.to, to, 6.2, 8.4, 0, SLAB); /* (under all of it one dark sheet: the strips' joints don't meet where the street turns, and the city's pale deck showed through) */ ribbon(wet, from, to, -8.4, 8.4, -.015, SLAB); ribbon(wet, OPEN.from - 4, OPEN.to + 1, 8.4, OPEN.q + .3, -.015, SLAB); ribbon(wet, from, to, -6.2, w - .9, 0, PAVING); ribbon(wet, from, to, w - .9, e + .9, 0, CHAR);
   ribbon(wet, from, to, e + .9, g.q - g.half, 0, PAVING); ribbon(wet, from, to, g.q + g.half, 6.2, 0, PAVING); ribbon(wet, from, g0, g.q - g.half, g.q + g.half, 0, PAVING); ribbon(wet, g1, to, g.q - g.half, g.q + g.half, 0, PAVING);
+}
+/** Soot, and rust that has run: patches on the paving, none alike. `s` and `q` are drawn by lot, so that none lies in the channel or on the grille */
+function patches(s: Shape): void {
+  const r = dice(7_301), kinds: readonly Paint[] = [[.13, .112, .105], [.19, .165, .15], [.27, .185, .145]].map(([r, g, b]) => ({ ...PAVING, tint: [r!, g!, b!] }));
+  for (let n = 0; n < 34; n++) {
+    const u = 25 + r() * 61, east = r() < .72, q = east ? -1.2 + r() * 6.6 : -6 + r() * 1.7, w = .35 + r() * (east ? .95 : .45), long = 1 + r() * 1.1; if (Math.hypot(u - GRILLE.s, q - GRILLE.q) < GRILLE.half * 1.5 + w * long) continue;
+    const edge = Array.from({ length: 10 }, (_, i): V3 => { const a = -i / 10 * Math.PI * 2, k = w * (.68 + .5 * r()); return spot(u + Math.sin(a) * k * long, Math.min(east ? 6.1 : -3.55, Math.max(east ? -1.7 : -8.3, q + Math.cos(a) * k)), .004 + n * .00015); });
+    for (const i of [1, 3, 5, 7]) s.quad(edge[0]!, edge[i]!, edge[i + 1]!, edge[i + 2]!, kinds[n % 3]!, { normal: [0, 1, 0] });
+  }
 }
 /** the channel's two kerbs and its bottom. The melt in it is a mesh of its own (melt.ts) */
 function channel(s: Shape): void {
@@ -74,7 +84,7 @@ function cooling(s: Shape): void {
   COOLING.forEach(([u, q, turn], n) => s.at(spot(u, q), south(u) + turn, () => {
     for (const z of [-.8, .8]) s.box([-1.05, 0, z - .08], [1.05, .14, z + .08], IRON, { bevel: .02, skip: 'y' });
     for (let i = 0; i < 9; i++) { const x = -.92 + i * .23, hot = Math.max(0, 1 - Math.abs(i - 4 + (n % 3) - 1) * .22); s.box([x - .07, .14, -1.25], [x + .07, .27, 1.25], IRON, { bevel: .02 }); if (hot > .2) s.box([x - .05, .262, -.95 * hot], [x + .05, .275, .95 * hot], { scan: 'plain', tint: [1, .06 + .1 * hot, .01], glow: .16 + .34 * hot }, { skip: 'y' }); }
-    s.lamp({ at: [0, 1, 0], colour: [1, .26, .06], power: 58, reach: 12, kind: 'lamp' });
+    s.lamp({ at: [0, 1, 0], colour: [1, .26, .06], power: 40, reach: 9, kind: 'lamp' });
   }));
 }
 /** the railing before the slag, at the bend. Above it, unseen, it holds whoever jumps at it: behind it is a ledge of rock where he would be stuck */
@@ -108,8 +118,8 @@ export const stops = ({ yaw, ...q }: Flat): Solid => ({ tone: 'wall', ...q, rot:
 /** the shops' bodies, for the light: open in front, so that the hearth gets out */
 const bodies = (): Flat[] => SHOPS.map((o) => { const a = o.turn * Math.PI / 180, back = o.kind === 'shut' ? 0 : 1.4; return { x: o.x - Math.sin(a) * back, y: FLOOR + o.high / 2, z: o.z - Math.cos(a) * back, hx: o.wide / 2, hy: o.high / 2, hz: DEEP / 2 - back, yaw: a }; });
 export const shapes: Shapes = () => {
-  const b = new Block({ ground: FLOOR }), s = b.walls, wet = new Shape(); for (const g of GLOWS) s.lamp({ at: spot(g.s, g.q, 1.5), colour: colour(.6), power: g.power * USUAL, reach: 13, kind: 'lamp' });
-  floor(wet); channel(s); furnace(s); tapLever(s); bed(s); grille(s); about(s); cooling(s); hall(s, wet); gaps(s); rail(s, EDGE.map((u) => spot(u, OPEN.q)), { paint: RUST });
+  const b = new Block({ ground: FLOOR }), s = b.walls, wet = new Shape(); for (const g of GLOWS) s.lamp({ at: spot(g.s, g.q, 1.5), colour: colour(.6), power: g.power * USUAL, reach: 9, kind: 'lamp' });
+  floor(wet); patches(wet); channel(s); furnace(s); tapLever(s); bed(s); grille(s); about(s); cooling(s); hall(s, wet); gaps(s); rail(s, EDGE.map((u) => spot(u, OPEN.q)), { paint: RUST });
   SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => works(s, o, i + 3, bricked)); }); overhead(s); slag(s); kitchen(s);
   const own = solidsOf(), shade = [...own.filter((q) => q.hx * q.hz > .4), ...bodies(), ...hallShade()];
   const lens = overWay([s], shade, [...[2.5, 8, 14, 20].map((z) => inHall(3.8, z)), ...[27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 86].map((u) => spot(u, 1))].map((at) => ({ at, free: 6 })));

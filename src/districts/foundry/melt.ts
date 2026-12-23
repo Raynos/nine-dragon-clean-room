@@ -14,7 +14,7 @@ function pools(): THREE.BufferGeometry {
   const strip = (a: number, b: number, q0: number, q1: number, y: number, u: (s: number) => number): void => { const n = Math.max(1, Math.round((b - a) / .7)); for (let i = 0; i <= n; i++) { const s = a + (b - a) * i / n, k = at.length / 3; at.push(...spot(s, q0, y), ...spot(s, q1, y)); far.push(u(s), u(s)); edge.push(-1, 1); if (i < n) index.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } };
   strip(from - .1, to + .15, q - half, q + half, melt, (s) => Math.max(0, s - from));
   // out of the furnace's mouth, down the spout (shapes.ts), which comes in at a slant
-  { const ds = from - FURNACE.s, dq = q - FURNACE.q, l = Math.hypot(ds, dq), a = ds / l, b = dq / l, k = at.length / 3; for (const [d, y] of [[FURNACE.r + .24, .42], [l + .1, melt + .01]] as const) for (const w of [-.29, .29]) at.push(...spot(FURNACE.s + a * d - b * w, FURNACE.q + b * d + a * w, y)); far.push(0, 0, 0, 0); edge.push(-1, 1, -1, 1); index.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+  { const ds = from - FURNACE.s, dq = q - FURNACE.q, l = Math.hypot(ds, dq), a = ds / l, b = dq / l, k = at.length / 3; for (const [d, y] of [[FURNACE.r + .24, .42], [l - .08, .37], [l + .14, melt + .01]] as const) for (const w of [-.29, .29]) at.push(...spot(FURNACE.s + a * d - b * w, FURNACE.q + b * d + a * w, y)); for (const i of [k, k + 2]) index.push(i, i + 2, i + 1, i + 1, i + 2, i + 3); far.push(0, 0, 0, 0, 0, 0); edge.push(-1, 1, -1, 1, -1, 1); }
   const long = (BED.to - BED.from) / ROWS, wide = (BED.q1 - BED.q0) / ACROSS;
   // one runner down the middle of the bed, and the moulds it feeds
   strip(BED.from, BED.to - .3, q - .07, q + .07, .25, (s) => s - from);

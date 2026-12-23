@@ -50,7 +50,7 @@ export const FURNACE = { s: 28.6, q: -4.9, r: 1.55, high: 8.4 } as const;
 /** the lever at the furnace's tap: whoever holds it opens it himself */
 export const TAP = { s: 29.3, q: -2.75 } as const;
 /** The channel: from the furnace's spout to the casting bed at the bend. `half` is the melt, `kerb` what it lies between. It keeps to the west, and leaves the middle free */
-export const CHANNEL = { q: -2.6, from: 30.6, to: 50.4, half: .36, kerb: .24, high: .34, melt: .2 } as const;
+export const CHANNEL = { q: -2.6, from: 30.6, to: 50.4, half: .36, kerb: .24, high: .34, melt: .3 } as const;
 /** iron plates over it to walk on: their middle along the street, and how wide */
 export const PLATES = [36.2, 44.6] as const, PLATE = { half: 1.1, high: .4, over: 1.5 } as const;
 /** an iron grate over it, the third way across: its middle along the street, half as long, half as wide, and how thick */
@@ -62,6 +62,6 @@ export const GRILLE = { s: sOf(118), q: .7, half: 1.15 } as const;
 /** a place by name */
 export const mark = (s: number, q: number, more = 0): { at: { x: number; y: number; z: number }; facing: number } => { const [x, y, z] = spot(s, q, .05); return { at: { x, y, z }, facing: (south(s) + more) * Math.PI / 180 }; };
 /** The lamps of the melt, the first of the street's: over the channel every 3.3 m, and one over the bed. `u` is how far down the channel */
-export const GLOWS: readonly { s: number; q: number; u: number; power: number }[] = [...[0, 1, 2, 3, 4, 5].map((i) => ({ s: 32 + i * 3.3, q: CHANNEL.q, u: 1.4 + i * 3.3, power: 88 })), { s: 52.5, q: -2.6, u: 21.5, power: 105 }];
+export const GLOWS: readonly { s: number; q: number; u: number; power: number }[] = [...[0, 1, 2, 3, 4, 5].map((i) => ({ s: 32 + i * 3.3, q: CHANNEL.q, u: 1.4 + i * 3.3, power: 46 })), { s: 52.5, q: -2.6, u: 21.5, power: 56 }];
 /** where on the street a place of the city lies */
 export function outOf(x: number, z: number): { s: number; q: number } { let s = sOf(z); for (let i = 0; i < 4; i++) { const r = road(s); s = Math.min(LONG, Math.max(0, s + (x - r.x) * r.ax + (z - r.z) * r.az)); } const r = road(s); return { s, q: (x - r.x) * r.az - (z - r.z) * r.ax }; }

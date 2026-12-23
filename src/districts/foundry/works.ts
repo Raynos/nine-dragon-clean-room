@@ -17,7 +17,7 @@ function hearth(s: Shape, x: number, side: number): void {
   // the hood, narrowing into the pipe that goes up the front
   const lo: V3[] = [[x - .85, 1.75, z + 1.15], [x + .85, 1.75, z + 1.15], [x + .85, 1.75, z], [x - .85, 1.75, z]], hi: V3[] = [[x - .22, 2.7, z + .5], [x + .22, 2.7, z + .5], [x + .22, 2.7, z], [x - .22, 2.7, z]];
   for (let i = 0; i < 3; i++) { const j = (i + 1) % 4, a = i === 2 ? 3 : i, b = i === 2 ? 0 : j; if (i < 2) s.quad(lo[i]!, lo[j]!, hi[j]!, hi[i]!, IRON); else s.quad(lo[a]!, lo[b]!, hi[b]!, hi[a]!, IRON); }
-  s.box([x - .22, 2.7, z], [x + .22, HIGH, z + .5], IRON, { skip: 'yYz' }); s.lamp({ at: [x + side * .5, 1.45, z + 1.6], colour: [1, .4, .12], power: 62, reach: 11, kind: 'room' });
+  s.box([x - .22, 2.7, z], [x + .22, HIGH, z + .5], IRON, { skip: 'yYz' }); s.lamp({ at: [x + side * .5, 1.45, z + 1.6], colour: [1, .4, .12], power: 46, reach: 9, kind: 'room' });
   // a bar with a red end, which lies across the anvil (gear.ts), and a tub of water
   const ax = x + side * 1.35, az = -.95;
   s.box([ax - .1, .885, az - .02], [ax + .16, .915, az + .02], WHITE); s.box([ax + .16, .885, az - .02], [ax + .85, .915, az + .02], IRON);
