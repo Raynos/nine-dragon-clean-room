@@ -102,6 +102,7 @@ export const SIGNS: SignSpec[] = [
   { id: 'tolet', text: '招租', gloss: 'to let', style: 'paint', vertical: true, fg: '#b3140f', bg: '#e9e3cf' },
   { id: 'square', text: '龍門廣場', gloss: 'Dragon Gate Square', style: 'paint', fg: '#e9e4d2', bg: '#1b2b3a' },
   { id: 'station', text: '穿樓站', en: 'Through-Tower Station', gloss: 'Through-Tower Station (over its hole, and under its platform)', style: 'paint', fg: '#f0c95a', bg: '#12332a', font: 'kai' },
+  { id: 'to-station', text: '東崖站', en: 'Station Road', gloss: 'East Cliff station, and in English the road to it (the boards on the New Tower\'s bridge, with an arrow)', style: 'paint', fg: '#f0c95a', bg: '#12332a' },
   { id: 'steps-stop', text: '十八梯站', en: 'Eighteen Steps', gloss: 'Eighteen Steps stop (the boards at its station)', style: 'paint', fg: '#f0c95a', bg: '#12332a' },
   { id: 'herbalist', text: '藥材舖', gloss: 'herbalist: a shop of medicinal materials', style: 'paint', fg: '#f3ecd2', bg: '#5a3418', font: 'kai' },
   { id: 'car-shed', text: '車廠', en: 'Car Shed', gloss: 'the maintenance depot below Train Street', style: 'paint', fg: '#fae5c2', bg: '#234e4b' },

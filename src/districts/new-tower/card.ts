@@ -17,7 +17,8 @@ const spot = (x: number, z: number, degrees: number): { at: { x: number; y: numb
 export const card: Card = {
   open: true,
   id: 'new-tower', number: 21, name: 'The New Tower',
-  box: { min: { x: 34, y: Y - 6, z: 118 }, max: { x: TOWER.x - TOWER.inner, y: Y + 40, z: 162 } },
+  // (it begins where the square's ends, so that no metre between them is nobody's)
+  box: { min: { x: 32.2, y: Y - 6, z: 118 }, max: { x: TOWER.x - TOWER.inner, y: Y + 40, z: 162 } },
   // what the city hangs on the tower's face: signs, washing, awnings. The tower is new, and nobody lives in it. (Its walls are far longer than such a box, so they stay)
   covers: ALL.map((n) => { const { x, z } = (([a, , b]) => ({ x: a, z: b }))(face(n, 1.7).at); return { min: { x: x - 6.3, y: Y + 4.5, z: z - 6.3 }, max: { x: x + 6.3, y: TOP + .5, z: z + 6.3 } }; }),
   // the slanted slab, the bridge and the platform before the gate
