@@ -3,7 +3,6 @@
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
-import { sergeant } from '../../kit/sergeant';
 import type { Finds } from '../../zone/finds';
 import type { Ground } from '../../zone/grounds';
 import { passer, type TroubleAt } from '../../zone/open/trouble';
@@ -13,7 +12,7 @@ import { ROW, floorOf } from './where';
 
 const THIEVES = 'hanging-village.thieves', TAGS = 'hanging-village.tags', NORTH = Math.PI, EAST = Math.PI / 2;
 const man = (row: number, own: DenFoe['own']) => (x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own, at: { x, y: floorOf(row) + .05, z }, facing: NORTH });
-const two = (id: string) => man(1, OWN[id]), three = (id: string) => man(2, OWN[id]), chief = man(2, Object.assign(sergeant(), { elite: true, name: 'Rope inspector' }));
+const two = (id: string) => man(1, OWN[id]), three = (id: string) => man(2, OWN[id]), /* (no sergeant: with those two beside him the ordinary test player beat him 4 times of 12) */ chief = man(2, { ...OWN.baton!, elite: true, name: 'Rope inspector', hp: OWN.baton!.hp * 2.5 });
 const of = (den: string) => (f: Foe): boolean => f.den === den, box = (row: number, from: number, to: number) => ({ min: { x: -180.6, y: floorOf(row) - 1.2, z: from }, max: { x: -173.6, y: floorOf(row) + 2.6, z: to } });
 /** the first row from the rope makers' post to the last house, between the wall and the drop: the galleries hang a little further back from house to house */
 const LINE = { x: -174.33, z: -117.23, yaw: Math.atan2(-1.57, 21.4) } as const;

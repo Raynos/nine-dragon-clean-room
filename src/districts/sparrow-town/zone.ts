@@ -12,6 +12,8 @@ const STRIP = 'sparrow-town.strip', MID = 47, RAD = Math.PI / 180;
 const at = (x: number, z: number, up = .05) => { const [X, Y, Z] = spot(x, z, up); return { x: X, y: Y, z: Z }; };
 const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(MID + x, z), facing: NORTH * RAD });
 const low = at(MID - 7, 2.4), high = at(MID + 8.6, -2.4), from = (f: Foe): boolean => f.den === STRIP;
+/** he has the order for the steel in his pocket */
+const HEAD = { ...OWN.shield!, elite: true, name: 'Strip foreman', hp: OWN.shield!.hp * 2 };
 /** counting beads in the last bay, its open side to the street */
 export const BEADS: Gambling = { spot: { id: 'sparrow beads', at: at((BAYS[5]!.from + BAYS[5]!.to) / 2, -4.15, .015), turn: (180 + LEAN) * RAD, hangs: 2.6 }, game: 'beads', name: 'Counting beads', word: 'Sit down and bet on the beads', hat: 'reed-hat' };
 export const zone: Ground = {
@@ -21,6 +23,7 @@ export const zone: Ground = {
   camps: [{ id: STRIP, name: 'Strip crew', level: 14, respawn: 60, mark: at(MID, 0), box: { min: { x: Math.min(low.x, high.x), y: FLOOR - 1, z: low.z }, max: { x: Math.max(low.x, high.x), y: FLOOR + 3, z: high.z } }, bands: [
     [man('baton', -1.6, .7), man('shield', .6, -.9), man('rifle', 3.4, .8)],
     [man('shield', -1.4, -.6), man('lampbreaker', .9, 1), man('baton', 1.2, -1.2), man('baton', 3.6, .3)],
+    [{ ...man('baton', .4, .2), own: HEAD }, man('baton', -1.6, -1), man('rifle', 3.4, .8)],
   ] }],
   jobs: [
     { id: 'sparrow-town.steel', name: 'Hands off the steel', text: 'Beat those who strip the street', of: 3, counts: from, at: at(MID, 0) },
