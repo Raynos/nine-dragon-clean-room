@@ -5,6 +5,7 @@
 //   node tools/zone/bar.mjs black-streets    one of them, or several
 //   --after 12                               as it is after mission 12. Left out: after mission 6
 //   --json                                   the numbers, for another script
+// REACH: a district that is open and that nobody can get to. That one is a fault, and tests/zone/bar.test.ts is red as long as it lasts.
 //
 // The first list is the plan's (docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-22-opus-open-zone-PLAN.md, "Open"), the second part 3.3 of
 // docs/research/v2-for-real/plan/zone.md. What only eyes, keys or a clock can tell is not counted: see NOT below.
@@ -38,9 +39,11 @@ export function lacks(d) {
   }
   return [open, end];
 }
+/** An open district that nobody can get to. `reach`: the mission after which he first can, by a stop he has been told of or on foot from a place he can get to; null: never */
+export const cutOff = (d) => (d.open && !d.reached ? `REACH: nobody can get here${d.reach === null ? ' (no stop that `known` in its chart.json tells of, no open way from a neighbour)' : ` before mission ${d.reach} is done`}` : null);
 export function sheet(d) {
   const [open, end] = lacks(d), list = (all) => (all.length ? [...new Set(all)].join(', ') : 'none'), n = (k, one, many = `${one}s`) => `${k} ${k === 1 ? one : many}`;
-  return [`D${d.number} ${d.name} (${d.id}), ${d.open ? 'open' : 'shut'}`,
+  return [`D${d.number} ${d.name} (${d.id}), ${d.open ? 'open' : 'shut'}`, ...(cutOff(d) ? [`  ${cutOff(d)}`] : []),
     `  there      ${[n(d.camps, 'camp'), n(d.patrols, 'patrol'), n(d.elites, 'gang with an elite', 'gangs with an elite'), n(d.jobs, 'contract'), n(d.views, 'viewpoint'), n(d.finds, 'find')].join(', ')}`,
     `             rares: ${list(d.rares)}; stories: ${list(d.stories)}`, `             shops: ${list(d.shops)}; food: ${list(d.food)}; to do: ${list(d.plays)}`,
     `             on foot to: ${list(d.ways)}`, `             people: ${d.hours === null ? 'its own crowd, not counted' : `${d.people}, ${d.hours} of them by the hour`}; missions begin or end: ${list(d.missions)}`,
@@ -51,14 +54,14 @@ export function sheet(d) {
 const READER = `
 const at = (p) => p.split('/').at(-2), byId = (all) => Object.fromEntries(Object.entries(all).map(([p, get]) => [at(p), get]));
 const zones = byId(import.meta.glob('/src/districts/*/zone.ts')), peoples = byId(import.meta.glob('/src/districts/*/people.ts')), windows = byId(import.meta.glob('/src/districts/*/windows.ts'));
-const errands = byId(import.meta.glob('/districts/*/errands.json', { eager: true, import: 'default' })), stories = import.meta.glob('/src/one/stories/*/*.ts'), missions = import.meta.glob(['/src/one/m*/zone.ts', '/src/one/m*-zone.ts']);
+const charts = byId(import.meta.glob('/src/districts/*/chart.json', { eager: true, import: 'default' })), errands = byId(import.meta.glob('/districts/*/errands.json', { eager: true, import: 'default' })), stories = import.meta.glob('/src/one/stories/*/*.ts'), missions = import.meta.glob(['/src/one/m*/zone.ts', '/src/one/m*-zone.ts']);
 import { EVERY, settle } from '/src/zone/city/district.ts';
 import { locked } from '/src/zone/city/edge.ts';
 import { eliteOf } from '/src/zone/grounds.ts';
-async function read(n, text) {
-  const done = (m) => Number(m.slice(1)) <= n; settle(done); const wrong = {}, tell = (id, e) => { (wrong[id] ??= []).push(String(e?.message ?? e).split('\\n')[0].slice(0, 160)); };
+async function read(n, text, bare) {
+  const by = (k) => (m) => Number(m.slice(1)) <= k, done = by(n); settle(done); const wrong = {}, tell = (id, e) => { (wrong[id] ??= []).push(String(e?.message ?? e).split('\\n')[0].slice(0, 160)); };
   const cards = EVERY.filter((c) => c.number > 0), whole = (id) => { const c = cards.find((x) => x.id === id); return c ? c.partOf ?? c.id : id; }, of = Object.fromEntries(cards.map((c) => [c.id, c])), grounds = {};
-  await Promise.allSettled([zones, peoples, stories, missions].flatMap((all) => Object.values(all).map((get) => get())));
+  await Promise.allSettled((bare ? [zones] : [zones, peoples, stories, missions]).flatMap((all) => Object.values(all).map((get) => get())));
   for (const c of cards) try {
     if (zones[c.id]) { const m = await zones[c.id](); grounds[c.id] = m.zoneNow?.() ?? m.zone; }
     else if (c.id === 'night-market') grounds[c.id] = (await import('/src/night/ground.ts')).GROUND;
@@ -69,6 +72,7 @@ async function read(n, text) {
     }
   } catch (e) { tell(whole(c.id), e); }
   // on foot: the ways that are open on both sides, the doors to a street that loads by itself, and a part without gates whose ground runs into its neighbour's
+  const walks = (done) => {
   const joins = {}, join = (a, b, how = '') => { const x = whole(a), y = whole(b); if (x !== y) { (joins[x] ??= {})[y + how] = 1; (joins[y] ??= {})[x + how] = 1; } };
   const boxes = (c) => c.walk ?? [c.box], meet = (a, b) => boxes(a).some((p) => boxes(b).some((q) => ['x', 'y', 'z'].every((k) => Math.min(p.max[k], q.max[k]) - Math.max(p.min[k], q.min[k]) > .3)));
   const ends = cards.filter((c) => c.open);
@@ -77,15 +81,24 @@ async function read(n, text) {
     for (const w of grounds[c.id]?.ways ?? []) if (w.to === 'stair-street' || (of[w.to]?.open && w.to !== c.id)) join(c.id, w.to, ' (a door)');
     if (c.ways && !c.ways.length) for (const q of ends) if (q !== c && meet(c, q)) join(c.id, q.id);
   }
+  return joins; };
+  // Who can be got to in every state: he begins in the stair street, is set down on the square, and travels to each open stop that he has been told of (city-chart.ts)
+  const stopsOf = (c) => [...Object.keys(c.stops ?? {}), ...(charts[c.id]?.within ?? []).filter((w) => w.place === c.id && w.spot).map((w) => w.spot)], reach = {}; let now;
+  for (let k = 0; k <= 20; k++) {
+    settle(by(k)); const joins = walks(by(k)), there = new Set(['stair-street', 'dragon-gate', ...cards.filter((c) => c.open && stopsOf(c).some((q) => { const m = charts[whole(c.id)]?.known?.[q]; return m === true || (m && by(k)(m)); })).map((c) => whole(c.id))]);
+    for (const a of there) for (const b of Object.keys(joins[a] ?? {})) there.add(b.replace(' (a door)', ''));
+    for (const a of there) reach[a] ??= k; if (k === n) now = there;
+  }
+  settle(done); const joins = walks(done);
   const told = {}, soon = {}, count = {};
-  for (const [p, get] of Object.entries(stories)) try { const { story: s } = await get(); ((s.untried ? soon : told)[whole(at(p))] ??= []).push(s.quest); } catch (e) { tell(whole(at(p)), e); }
-  for (const [p, get] of Object.entries(missions)) try { const { zone: z } = await get(), m = /m\\d+/.exec(p)[0]; for (const [how, q] of [['begins', z.begins], ['ends', z.ends]]) if (q) { const spot = q.at ?? q.spot, id = whole(q.place === 'city' ? spot.split('/')[0] : q.place); (count[id] ??= []).push(m + ' ' + how); } } catch (e) { tell('missions', e); }
+  if (!bare) for (const [p, get] of Object.entries(stories)) try { const { story: s } = await get(); ((s.untried ? soon : told)[whole(at(p))] ??= []).push(s.quest); } catch (e) { tell(whole(at(p)), e); }
+  if (!bare) for (const [p, get] of Object.entries(missions)) try { const { zone: z } = await get(), m = /m\\d+/.exec(p)[0]; for (const [how, q] of [['begins', z.begins], ['ends', z.ends]]) if (q) { const spot = q.at ?? q.spot, id = whole(q.place === 'city' ? spot.split('/')[0] : q.place); (count[id] ??= []).push(m + ' ' + how); } } catch (e) { tell('missions', e); }
   const out = [];
   for (const c of cards.filter((x) => !x.partOf)) {
-    const parts = cards.filter((x) => whole(x.id) === c.id), use = c.open ? parts.filter((x) => x.open) : parts, d = { id: c.id, number: c.number, name: c.name, open: !!c.open, stops: 0, camps: 0, patrols: 0, elites: 0, rares: [], jobs: 0, quiet: 0, stories: told[c.id] ?? [], soon: soon[c.id] ?? [], shops: [], food: [], plays: [], views: 0, finds: 0, ways: Object.keys(joins[c.id] ?? {}).filter((w, _, all) => !all.some((q) => w === q + ' (a door)')).sort(), people: 0, hours: 0, missions: count[c.id] ?? [], marks: [], wrong: wrong[c.id] ?? [] };
+    const parts = cards.filter((x) => whole(x.id) === c.id), use = c.open ? parts.filter((x) => x.open) : parts, d = { id: c.id, number: c.number, name: c.name, open: !!c.open, reach: reach[c.id] ?? null, reached: now.has(c.id), stops: 0, camps: 0, patrols: 0, elites: 0, rares: [], jobs: 0, quiet: 0, stories: told[c.id] ?? [], soon: soon[c.id] ?? [], shops: [], food: [], plays: [], views: 0, finds: 0, ways: Object.keys(joins[c.id] ?? {}).filter((w, _, all) => !all.some((q) => w === q + ' (a door)')).sort(), people: 0, hours: 0, missions: count[c.id] ?? [], marks: [], wrong: wrong[c.id] ?? [] };
     for (const x of use) {
       const z = grounds[x.id], names = new Set([...Object.keys(x.spots), ...Object.keys(z?.spots ?? {})]), has = (i, always) => names.has(i) && (always || names.has(i + '-keeper') || (z.keepers ?? []).includes(i));
-      d.stops += Object.keys(x.stops ?? {}).length; d.marks.push(...names); if (windows[x.id]) d.plays.push('windows'); if (errands[x.id]?.length) d.plays.push('errand');
+      d.stops += stopsOf(x).length; d.marks.push(...names); if (windows[x.id]) d.plays.push('windows'); if (errands[x.id]?.length) d.plays.push('errand');
       if (z) {
         d.camps += z.camps.filter((q) => !q.walks).length; d.patrols += z.camps.filter((q) => q.walks).length; d.elites += z.camps.filter((q) => q.bands.flat().some(eliteOf)).length;
         d.rares.push(...z.rares.map((r) => r.name)); if (names.has('conductor')) d.rares.push('The Conductor'); d.jobs += z.jobs.length; d.quiet += z.jobs.filter((j) => j.work || j.deed).length;
@@ -93,16 +106,17 @@ async function read(n, text) {
         d.shops.push(...['smith', 'trader', 'bench', 'tailor'].filter((i) => has(i, i === 'smith'))); d.food.push(...['cook', 'noodles', 'tea'].filter((i) => has(i, i === 'cook')));
         d.plays.push(...(z.races ?? []).map(() => 'race'), ...(z.rounds ?? []).map(() => 'rivets'), ...(z.breaths ?? []).map(() => 'breathing'), ...(z.tables ?? []).map((t) => t.game), ...(z.levers ?? []).map((l) => l.id), ...(names.has('radio-set') ? ['radio'] : []), ...(names.has('coil-hook') ? ['coil'] : []));
       }
-      try { const p = (await peoples[x.id]?.())?.people; if (p) { const all = [...p.stands, ...p.rounds]; d.people += all.length; d.hours += all.filter((q) => q.hours).length; } else if (c.id === 'night-market') d.hours = null; } catch (e) { d.wrong.push('people: ' + String(e?.message ?? e).slice(0, 140)); }
+      if (!bare) try { const p = (await peoples[x.id]?.())?.people; if (p) { const all = [...p.stands, ...p.rounds]; d.people += all.length; d.hours += all.filter((q) => q.hours).length; } else if (c.id === 'night-market') d.hours = null; } catch (e) { d.wrong.push('people: ' + String(e?.message ?? e).slice(0, 140)); }
     }
     out.push(d);
   }
   return { cards: out.sort((a, b) => a.number - b.number), wrong: wrong.missions ?? [] };
 }`;
 
-export async function count(after = 6) {
+/** `bare`: only what stands on the cards, charts and zones, in half the time */
+export async function count(after = 6, bare = false) {
   const { runnerImport } = await import('vite'), has = (path) => existsSync(join(HOME, path)), text = (path) => (has(path) ? readFileSync(join(HOME, path), 'utf8') : '');
-  const mine = { name: 'bar', enforce: 'pre', /* (some of a story's files bring a style sheet, which only a page can read) */ resolveId: (id) => (id === 'virtual:bar' ? '\0bar.js' : /\.css(\?|$)/.test(id) ? '\0none.js' : undefined), load: (id) => (id === '\0none.js' ? 'export default "";' : id === '\0bar.js' ? `${READER}\nexport const answer = await read(${Number(after)}, ${JSON.stringify(text('src/districts/dragon-gate/look.ts'))});` : undefined) };
+  const mine = { name: 'bar', enforce: 'pre', /* (some of a story's files bring a style sheet, which only a page can read) */ resolveId: (id) => (id === 'virtual:bar' ? '\0bar.js' : /\.css(\?|$)/.test(id) ? '\0none.js' : undefined), load: (id) => (id === '\0none.js' ? 'export default "";' : id === '\0bar.js' ? `${READER}\nexport const answer = await read(${Number(after)}, ${JSON.stringify(text('src/districts/dragon-gate/look.ts'))}, ${!!bare});` : undefined) };
   const { module } = await runnerImport('virtual:bar', { root: HOME, configFile: false, logLevel: 'silent', plugins: [mine] }), { cards, wrong } = module.answer;
   let share = null;
   for (const d of cards) {
@@ -119,6 +133,7 @@ if (import.meta.main) {
   const some = cards.filter((d) => !positionals.length || positionals.includes(d.id));
   if (values.json) console.log(JSON.stringify(some, null, 1)); else {
     if (some.length) console.log(`After mission ${values.after}, with the open edits of this folder.\n\n${some.map(sheet).join('\n\n')}\n\n${NOT}`);
+    if (some.length > 1) console.log(`Open, and nobody can get there: ${some.filter(cutOff).map((d) => (d.reach === null ? d.name : `${d.name} (before mission ${d.reach})`)).join(', ') || 'none'}.`);
     if (some.length > 1) console.log(`Nothing countable missing for "open": ${some.filter((d) => !lacks(d)[0].length).map((d) => d.name).join(', ') || 'none'}.`);
     for (const w of wrong) console.log(`! missions: ${w}`);
   }
