@@ -50,9 +50,15 @@ async function launch() {
     close: async () => { const gone = new Promise((done) => child.on('close', done)); guard.kill(); child.kill(); await gone; rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); } };
 }
 
-/** Runs in the page before its own scripts: the graphics card gets everything but the order to draw */
-const NO_PICTURE = () => { for (const C of [globalThis.WebGL2RenderingContext]) for (const k of Object.getOwnPropertyNames(C?.prototype ?? {})) if (/^(draw(Arrays|Elements|RangeElements)|clearBuffer|clear$|blitFramebuffer|generateMipmap)/.test(k)) C.prototype[k] = () => {};
-  const { getExtension } = globalThis.WebGL2RenderingContext?.prototype ?? {}; if (getExtension) WebGL2RenderingContext.prototype.getExtension = function (name) { const e = getExtension.call(this, name); if (e && /multi_draw/i.test(name)) for (const k in e) if (typeof e[k] === 'function') e[k] = () => {}; return e; }; };
+/** Runs in the page before its own scripts: the graphics card gets no work. No shader is made, nothing is copied to it and nothing drawn, and it says that all is well */
+const NO_PICTURE = () => {
+  const P = globalThis.WebGL2RenderingContext?.prototype; if (!P) return;
+  const idle = /^(draw(?!ingBuffer)|clear|blit|generateMipmap|tex(Sub)?Image|texStorage|compressedTex|copy|buffer(Data|SubData)|renderbufferStorage|(compile|link|validate)(Shader|Program)|useProgram|uniform|vertexAttrib|readPixels|bindBufferBase|bindBufferRange)/;
+  for (const k of Object.getOwnPropertyNames(P)) if (idle.test(k)) P[k] = () => {};
+  P.getShaderParameter = P.getProgramParameter = (_, what) => (what === P.ACTIVE_UNIFORMS || what === P.ACTIVE_ATTRIBUTES || what === P.ACTIVE_UNIFORM_BLOCKS ? 0 : true);
+  P.getShaderInfoLog = P.getProgramInfoLog = () => ''; P.checkFramebufferStatus = () => P.FRAMEBUFFER_COMPLETE; P.getError = () => 0;
+  const { getExtension } = P; P.getExtension = function (name) { const e = getExtension.call(this, name); if (e && /multi_draw/i.test(name)) for (const k in e) if (typeof e[k] === 'function') e[k] = () => {}; return e; };
+};
 /** Runs in the page, again and again: presses his row as soon as it stands there, and says how far the city is */
 const look = (row) => {
   if (!document.body) return {};
@@ -63,7 +69,7 @@ const look = (row) => {
 };
 /** Runs in the page: the first ticks of the city, in which the parts of the district he is in begin. The page itself waits for its shaders with them */
 const begins = async () => {
-  const { town, game } = window.one, city = window.__city, here = city?.dress.zoneAt(game.hero.pos) ?? null; if (here) town.enters(here);
+  const { town, game, screen } = window.one, city = window.__city, here = city?.dress.zoneAt(game.hero.pos) ?? null; await screen.renderer.setAnimationLoop(null); if (here) town.enters(here);
   for (let i = 0; i < 20; i++) { town.tick(1 / 60); await new Promise((r) => setTimeout(r, 50)); }
   return here?.id ?? '';
 };
