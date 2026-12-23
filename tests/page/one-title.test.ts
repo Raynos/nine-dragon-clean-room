@@ -43,7 +43,7 @@ it('sets a new player down on the square once the switch is turned, and nobody e
 
 it('names every way by the district it leads to, as the cards and the first page do', async () => {
   const { CARDS } = await import('../../src/zone/city/district'), { CALLED, partOf, placeName } = await import('../../pages/one/missions');
-  for (const c of CARDS) if (c.open || c.stops) expect(placeName(partOf('city', `${c.id}/stop`)), c.id).toBe(c.name);
+  for (const c of CARDS) expect(placeName(partOf('city', `${c.id}/stop`)), c.id).toBe(c.name);
   expect([partOf('city'), partOf('night-market', 'in'), partOf('stair-street', 'red-door')]).toEqual(['city', 'night-market', 'stair-street']);
   const { readFileSync } = await import('node:fs'), page = readFileSync(new URL('../../pages/one/index.html', import.meta.url), 'utf8'); for (const [id, name] of Object.entries(CALLED)) expect(page).toContain(`'${id}': '${name}'`);
 });

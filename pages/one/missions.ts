@@ -20,11 +20,11 @@ export const ZONES: Readonly<Record<string, ZoneOf>> = Object.fromEntries(Object
 /** THE SWITCH: where a new player stands after "Enter the city". 'city' sets him down on Dragon Gate Square, in the one city and with no door before it. To be turned on the day Red Door's
  *  terrace and West Market are open; and the first picture in index.html (`HOME` there) with it */
 export const ARRIVES: string = HOME;
-/** what a place or a district is called before it is open: by its id, `night-market` is Night Market. index.html has these once more */
+/** what a place is called that no district's card names: by its id, `night-market` is Night Market. index.html has these once more, for the moment before the page's script is there, and the two districts a player comes into most */
 export const CALLED: Readonly<Record<string, string>> = { [HOME]: 'Stair street', city: 'Nine Dragon', 'dragon-gate': 'Dragon Gate Square', 'new-tower': 'The New Tower' };
 /** whose picture and name stand over the way there: in the big city those of the district his spot lies in ('<district>/<name>') */
 export const partOf = (place: string, spot?: string | null): string => (place === 'city' && spot?.includes('/') ? spot.split('/')[0] : place);
-export const placeName = (id: string): string => CALLED[id] ?? id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+export const placeName = (id: string): string => CALLED[id] ?? CARDS.find((c) => c.id === id)?.name ?? id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 /** the place he stands in when he goes into the city at that mission's end: where it left him, if that is a place of the city already */
 const ENDS: Readonly<Record<string, string>> = { m1: 'night-market' };
 export const outOf = (mission: string): string => [ZONES[mission]?.ends?.place, ENDS[mission]].find((x) => x !== undefined && x in PLACES) ?? HOME;
