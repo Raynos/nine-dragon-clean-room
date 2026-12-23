@@ -8,7 +8,7 @@ import { p } from '../../src/look/things/make';
 import type { Shown } from './places';
 
 export function washing(ask: URLSearchParams): Shown {
-  const side = ask.get('side') ?? 'new', smooth = Number(ask.get('smooth') ?? 0), only = ask.has('whites') ? 'whites' as const : undefined, bad = side === 'bad', today = side === 'today' || bad, s = new Shape(), t = new Shape(), c = new Green(), solids: [V3, V3][] = [[[-40, -1, -60], [40, -.02, 40]]];
+  const side = ask.get('side') ?? 'new', smooth = Number(ask.get('smooth') ?? 0), only = ask.has('whites') ? 'whites' as const : ask.has('faded') ? 'faded' as const : undefined, bad = side === 'bad', today = side === 'today' || bad, s = new Shape(), t = new Shape(), c = new Green(), solids: [V3, V3][] = [[[-40, -1, -60], [40, -.02, 40]]];
   const block = (lo: V3, hi: V3, scan: string, tint: V3): void => { s.box(lo, hi, p(scan, tint, { grime: .6 })); solids.push([lo, hi]); };
   s.quad([-30, 0, 20], [30, 0, 20], [30, 0, -40], [-30, 0, -40], p('paving-slabs', [1.4, 1.35, 1.25], { grime: .5 }));
   block([-9, 0, -9], [-3, 9, 0], 'plaster-pink', [1.35, 1.2, 1.05]); block([3, 0, -9], [9, 9, 0], 'plaster-mossy', [1.3, 1.3, 1.25]); block([-5, 0, -34], [5, 11, -28], 'concrete-stained', [1.3, 1.3, 1.25]);

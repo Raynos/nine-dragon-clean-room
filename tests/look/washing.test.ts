@@ -44,4 +44,18 @@ describe('poles and lines', () => {
     const rough = (smooth: number): number => { const g = new Green(); hang(g, 'shirt', [0, 3, 0], { seed: 5, near: 1, smooth }); const p = g.build().getAttribute('position'), z = Array.from({ length: p.count }, (_, i) => p.getZ(i)), m = z.reduce((q, v) => q + v, 0) / z.length; return Math.sqrt(z.reduce((q, v) => q + (v - m) ** 2, 0) / z.length); }; expect(rough(1)).toBeLessThan(rough(0) * .5); expect(wash({ smooth: 0 }).build().boundingBox).toEqual(wash({}).build().boundingBox);
     expect(wash({ only: ['linen'], size: 1.3 }).build().boundingBox!.min.y).toBeLessThan(wash({ only: ['linen'] }).build().boundingBox!.min.y - .2); expect(wash({ only: undefined }).triangles).toBe(wash({}).triangles);
   });
+  it('hangs old clothes when asked for faded ones, deeper when asked for that', () => {
+    const wash = (o: object): Green => { const g = new Green(); line(g, new Shape(), [-3, 5, 0], [3, 5, 0], { seed: 41, near: 1, smooth: .7, ...o }); return g; };
+    expect(wash({ sag: .12 }).build().boundingBox!.min.y).toBeLessThan(wash({}).build().boundingBox!.min.y - .1);
+    for (let seed = 1; seed <= 12; seed++) { const g = wash({ seed, only: 'faded' }), b = g.build().boundingBox!; expect(g.triangles, `${seed}`).toBeGreaterThan(500); expect(g.triangles, `${seed}`).toBeLessThan(4200); expect(b.min.x, `${seed}`).toBeGreaterThan(-3.1); expect(b.max.x, `${seed}`).toBeLessThan(3.1); expect(b.max.y, `${seed}`).toBeLessThan(5.1); }
+  });
+  it('lets sleeves hang free of a shirt held by its shoulders, and sews a patch on its front', () => {
+    const shirt = (o: object, seed = 5): Green => { const g = new Green(); hang(g, 'shirt', [0, 3, 0], { seed, near: 1, ...o }); return g; }, wide = (g: Green): number => { const b = g.build().boundingBox!; return b.max.x - b.min.x; };
+    expect(wide(shirt({ shoulders: true }))).toBeLessThan(wide(shirt({})) * .85); expect(shirt({ patch: true }).triangles - shirt({}).triangles).toBe(18);
+    for (let seed = 1; seed <= 8; seed++) {
+      const g = shirt({ shoulders: true, hem: .03, patch: true }, seed).build(), p = g.getAttribute('position'), i = g.index!; let back = 0;
+      for (let t = 0; t < i.count; t += 3) { const [a, b, c] = [i.getX(t), i.getX(t + 1), i.getX(t + 2)]; if ((p.getX(b) - p.getX(a)) * (p.getY(c) - p.getY(a)) - (p.getY(b) - p.getY(a)) * (p.getX(c) - p.getX(a)) < -2e-4) back++; }
+      expect(back / (i.count / 3), `${seed}`).toBeLessThan(.06);
+    }
+  });
 });
