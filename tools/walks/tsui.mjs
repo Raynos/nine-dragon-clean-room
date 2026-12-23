@@ -11,5 +11,5 @@ const strikes = async (p) => {
   return known('Cut') && !known('Heavy blow') ? HEAVY : CUT;
 };
 export default [
-  ['tsui', 620, async (w) => { await whole(w, 19); await bout('Tsui', 'tsui', 'goodnight-bridge/stop', { strikes })(w); }],
+  ['tsui', 620, async (w) => { if (!await w.arrives('goodnight-bridge/stop')) return; await whole(w, 19); await bout('Tsui', 'tsui', 'goodnight-bridge/stop', { strikes })(w); }],
 ];
