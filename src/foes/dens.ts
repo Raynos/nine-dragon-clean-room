@@ -58,6 +58,8 @@ interface Camp {
 export class Dens {
   /** ground where nobody fights him: no camp wakes while he stands there, and whoever followed him turns back */
   quiet: ((at: Vec) => boolean) | null = null;
+  /** For whoever has just begun: this camp does not come at him now, for others are on him. And so many may be awake at once before nobody can call a friend */
+  holds: ((id: string) => boolean) | null = null; most: (() => number) | null = null;
   private live = new Map<string, Camp>();
   constructor(private fight: Fight, dens: readonly Den[]) { for (const den of dens) this.add(den); }
   add(den: Den): void { if (!this.live.has(den.id)) this.live.set(den.id, { den, foes: [], clearedAt: -Infinity, in: false, dead: new Set(), deadAt: 0, left: new Map(), first: true, engage: !!den.coming, retryAt: 0 }); }
@@ -144,7 +146,7 @@ export class Dens {
       if (!d.in) continue;
       d.foes = d.foes.filter((x) => { if (!x.alive && x.place >= 0) this.remember(d, x.place); return x.alive; });
       if (!d.foes.length) { d.in = false; d.clearedAt = f.time; d.dead.clear(); d.left.clear(); continue; }
-      if (!d.den.passive && far === 0 && !f.fighter.down && this.noticed(d, h) && !this.quiet?.(h)) this.wake(d);
+      if (!d.den.passive && far === 0 && !f.fighter.down && this.noticed(d, h) && !this.quiet?.(h) && !this.holds?.(d.den.id)) this.wake(d);
     }
   }
   private noticed({ den: { walks }, foes }: Camp, h: Vec): boolean { return !walks || foes.some((x) => x.awake || Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < walks.notices); }
@@ -210,7 +212,7 @@ export class Dens {
     if (asleep && d.foes.some((x) => x.awake)) this.fight.emit({ type: 'wake', den: d.den.id });
   }
   /** one of them was hurt: they all know */
-  alarm(foe: Foe): void { const d = this.live.get(foe.den); if (d) this.wake(d); else foe.wake(); }
+  alarm(foe: Foe): void { const d = this.live.get(foe.den); if (d && !this.holds?.(foe.den)) this.wake(d); else foe.wake(); }
   callAt(foe: Foe): Vec | null { return this.live.get(foe.den)?.den.callAt ?? null; }
   /** a friend joins for this fight */
   join(foe: Foe): void { this.live.get(foe.den)?.foes.push(foe); }

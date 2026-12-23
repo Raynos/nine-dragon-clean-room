@@ -240,6 +240,7 @@ export class Fight {
     this.emit({ type: 'line_cut' });
   }
   call(by: Foe): void {
+    if (this.dens.most && this.foes.filter((f) => f.awake && f.alive && !f.yielded).length >= this.dens.most()) return;
     const there = this.dens.callAt(by), at = by.nav.nearest(there && this.ready(there) ? there : by.pos, 3) ?? by.pos;
     const friend = this.spawn(FOES.friend, by.level, at, { den: by.den, nav: by.nav });
     friend.friend = true;
