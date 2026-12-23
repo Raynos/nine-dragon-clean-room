@@ -13,7 +13,7 @@ const ROUND = [[115.2, -107.3], [120.5, -108.1], [120.4, -110.1], [115.2, -109.6
 
 export default [
   ['stair', 150, async (w) => {
-    if (!w.p) await w.open(); await w.put([111, 250.4, -96], w.NORTH, 1500); await goes(w, 113.6, -106.8); let up = 0;
+    await w.open(); await w.put([111, 250.4, -96], w.NORTH, 1500); await goes(w, 113.6, -106.8); let up = 0;
     for (; up < 12; up++) { for (const [x, z] of ROUND) await goes(w, x, z, .45); const v = await w.is(); if (Math.abs(v.y - 250 - (up + 1) * 20 / 3) > .8) break; }
     w.check('he walks up all twelve landings', up === 12, `${up}, ${w.text(await w.is())}`); await goes(w, 114.5, -104.3); const far = await goes(w, 122.5, -104.6, .5, 4), v = await w.is(); w.check('the shutter to Tower Road holds', far > 1.5 && v.x < 120.6 && Math.abs(v.y - 330) < .6, w.text(v));
   }],
