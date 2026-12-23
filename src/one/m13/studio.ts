@@ -82,7 +82,7 @@ export const tea: Beat = ({ game, fresh }) => {
 };
 /** The controls come back. What lies there can be looked at; then the telephone rings, and he takes the receiver out of his hand. She has already hung up */
 export const DESK = { rings: 16, soon: 5, looks: 2.6, film: 1, see: 5.4, takes: 8.6, dead: 2.4 } as const;
-const LOOK = [{ at: ROOM.towel, word: 'Take the towel', eye: V(3.9, 1.5, 1.2), near: 1.6 }, { at: ROOM.spike, word: 'Look at the cards', eye: V(-0.95, 1.5, -2.02), near: 1.5 }, { at: ROOM.sheet, word: 'Look at the sheet', eye: V(0.25, 1.35, -2.3), near: 1.5 }, { at: ROOM.cards, word: 'Look at the white cards', eye: V(0.85, 1.35, -2.1), near: 1.5 }] as const;
+const LOOK = [{ at: ROOM.towel, word: 'Take the towel', eye: V(3.9, 1.5, 1.2), near: 1.6 }, { at: ROOM.spike, word: 'Look at the cards', eye: V(-0.95, 1.5, -2.02), near: 1.5 }, { at: ROOM.sheet, word: 'Look at the sheet', eye: V(0.25, 1.35, -2.3), near: 1.5 }, { at: ROOM.cards, word: 'Take a white card', eye: V(0.85, 1.35, -2.1), near: 1.5 }] as const;
 export const desk: Beat = ({ game, fresh }) => {
   if (fresh) { for (const w of people(game).twelve) w.hide(true); game.put('chair'); } const { shing } = people(game), { hero } = game; calls(shing, false); shing.looks = () => hero.pos; const seen = new Set<number>(); let t = 0, on: 'free' | 'rings' | 'talks' | 'dead' = 'free', at = 0, look = -1, looks = 0, ring = 0, n = 0, helped = false, left = false, word: (() => void) | null = null;
   const to = (p: typeof on): void => { on = p; at = 0; }, says = (id: string): void => { word?.(); word = game.says(`m13/studio.${id}`); }, near = (p: Vec, d: number): boolean => flat(hero.pos, p) < d, take = V(ROOM.sits.x, 1.2, ROOM.desk.z1);
@@ -90,12 +90,12 @@ export const desk: Beat = ({ game, fresh }) => {
     get hands() { return look >= 0 || on === 'dead' ? 'none' as const : 'walk' as const; }, get to() { return on === 'talks' && at > DESK.takes ? V(0, 0, -1.6) : null; }, get at() { return on; }, skip() { left = true; },
     use() {
       if (look >= 0) return null; if (on === 'talks' && at > DESK.takes) return near(take, 1.7) ? { at: take, word: 'Take the receiver', press() { word?.(); word = null; shing.st.contact = undefined; STUDIO.call = 2; game.sound('dry_fire', take); to('dead'); } } : null;
-      if (on !== 'free') return null; let best = -1, d = 9; LOOK.forEach((l, i) => { const f = flat(hero.pos, l.at); if (!seen.has(i) && f < l.near && f < d) { best = i; d = f; } }); const l = LOOK[best]; return l ? { at: { ...l.at }, word: l.word, press() { seen.add(best); look = best; looks = 0; game.sound('dry_fire', l.at); } } : null;
+      if (on !== 'free') return null; let best = -1, d = 9; LOOK.forEach((l, i) => { const f = flat(hero.pos, l.at); if (!seen.has(i) && f < l.near && f < d) { best = i; d = f; } }); const l = LOOK[best]; return l ? { at: { ...l.at }, word: l.word, press() { seen.add(best); look = best; looks = 0; /* (an invitation: mission 17 asks for it) */ if (best === 3) game.mark('card', 'taken'); game.sound(best === 3 ? 'pickup' : 'dry_fire', l.at); } } : null;
     },
     tick(dt: number) {
       t += dt; at += dt; if (look >= 0 && (looks += dt) > DESK.looks) look = -1; if (!helped && on === 'free' && look < 0 && game.hand.isHeld('attack')) { helped = true; says('help'); }
       if (on === 'free' && look < 0 && (t > DESK.rings || (seen.size === LOOK.length && t > DESK.soon))) to('rings'); if (on === 'rings') { if ((ring -= dt) < 0) { ring = 1.6; game.sound('ward_phone', ROOM.phone); } if (at > 2.6) { calls(shing, true); to('talks'); } }
-      if (on === 'talks') { if (n < 1 && at > DESK.film) { n = 1; says('film'); } if (n < 2 && at > DESK.see) { n = 2; says('see-her'); } } return left || (on === 'dead' && at > DESK.dead) ? 'done' : 'on';
+      if (on === 'talks') { if (n < 1 && at > DESK.film) { n = 1; says('film'); } if (n < 2 && at > DESK.see) { n = 2; says('see-her'); } } const over = left || (on === 'dead' && at > DESK.dead); if (over) game.mark('card', 'left'); /* (only if he has not taken one) */ return over ? 'done' : 'on';
     },
     lens(): Lens | null { const l = LOOK[look]; if (l) return shot(l.eye, l.at, 34); return on === 'dead' ? shot(V(1.5, 1.6, -0.6), V(0, 1.2, -2.6), 44) : null; }, stop() { word?.(); calls(shing, false); shing.looks = null; },
   } as unknown as Playing;

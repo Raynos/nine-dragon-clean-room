@@ -10,5 +10,6 @@
     { "id": "fong", "text": "Ask Mrs Fong for the lower streets. Then ask each district in person", "goal": { "do": "talk", "to": "fong-valve-hall", "talk": "m13/slowly" }, "from": "8. Done" },
     { "id": "clinics", "text": "Ask the clinics to switch off for one night", "goal": { "do": "go", "at": "clinic-ring" }, "from": "9. Slowly" }
   ],
-  "marks": [ { "id": "gift", "options": [ "door", "kang", "nothing" ], "by": "what he asks Shing for, in the talk m13/one-night" } ]
+  "marks": [ { "id": "gift", "options": [ "door", "kang", "nothing" ], "by": "what he asks Shing for, in the talk m13/one-night" },
+             { "id": "card", "options": [ "taken", "left" ], "by": "does he take one of the white cards on the desk: with it he comes into the ballroom of m17 by the front door" } ]
 }

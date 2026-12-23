@@ -13,6 +13,6 @@ import { cloud, ledge } from './ledge';
 export const LEVEL = 17;
 export const mission: Mission = {
   id: 'm17', beats: M17, starts: { cloud, coat, hold, figure, chorus, chair, stair, ho, doors, 'on-her-back': onHerBackBeat, 'long-cell': longCell, footbridge: footbridgeBeat, before, cut, draw, break: breaks, hers, stamp, 'leave-it-off': leaveItOff } satisfies Record<M17Beat, Beat>,
-  armed: ['footbridge', 'cut', 'draw', 'hers'], places: { ledge: { build: ledge }, ballroom: { build: ballroom }, garden: { build: garden }, cells: { build: cells } }, plain: M17.map((b) => b.id),
+  armed: ['footbridge', 'cut', 'draw', 'hers'], places: { ledge: { build: ledge }, ballroom: { build: ballroom }, garden: { build: garden }, cells: { build: cells } }, plain: M17.map((b) => b.id), after: 'street-after', ends: 'lawn',
   async opened(game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'ballroom') guests(game); if (game.id === 'garden') cast(game); },
 };
