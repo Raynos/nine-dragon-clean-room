@@ -1,26 +1,40 @@
-// The market's evening colours: four of the stalls' bulbs burn in coloured glass, one each in jade, magenta, vermilion and cyan, so that the damp paving
-// draws their lines; and two strings of small bulbs sag over the aisle. The lamps are the ones that hang there already: none is new.
+// The market's evening colours: four of the stalls' bulbs burn in coloured glass, the warm lamps over the aisle and on the pillar are turned down so that the
+// colours tell, three strings of bulbs and paper lanterns sag over the aisle, and green hangs from roofs, pillars and balconies. No lamp is new.
 // Places are the hall's own metres (src/look/market/hall.ts).
 import type { Green } from '../../look/green/green';
 import { climber } from '../../look/green/plants';
-import { strongest } from '../../look/light/lines';
-import type { Lamp, Shape, V3 } from '../../look/parts/shape';
+import type { Lamp, Paint, Shape, V3 } from '../../look/parts/shape';
 import { turned } from '../../look/things/make';
 
 type RGB = [number, number, number];
+const JADE: RGB = [.008, .694, .413], PINK: RGB = [1, .034, .238], ORANGE: RGB = [1, .29, .047], CYAN: RGB = [.037, .623, .76], GOLD: RGB = [1, .62, .3];
 /** which bulb, by where it hangs, and its colour (linear) */
 export const GLASS: readonly { x: number; z: number; colour: RGB }[] = [
-  { x: -2.95, z: -3.63, colour: [.032, .823, .434] }, { x: 2.22, z: -3.63, colour: [1, .042, .266] },
-  { x: 9.83, z: 2.42, colour: [1, .08, .04] }, { x: 12.57, z: -3.63, colour: [.056, .716, .838] },
+  { x: -2.95, z: -3.63, colour: JADE }, { x: 2.22, z: -3.63, colour: PINK }, { x: 8.7, z: -3.63, colour: CYAN }, { x: 9.83, z: 2.42, colour: [1, .08, .04] },
 ];
 /** a coloured lamp gives less light than a white one of the same power, and reaches 3 m past the edge of its stall */
-const POWER = 34, REACH = 4.6;
-/** from pillar to pillar, across the aisle, and how far each sags, m */
-export const STRINGS: readonly { from: V3; to: V3; sag: number }[] = [
-  { from: [-3.75, 4.7, -4.35], to: [3.85, 4.75, 4.35], sag: .75 }, { from: [5.15, 4.75, 4.35], to: [12.75, 4.7, -4.35], sag: .7 },
+const POWER = 36, REACH = 4.6;
+/** What lies in the damp paving (light/lines.ts): the signs, the stalls' lamps and the lit shops at both ends, as one sees them there and not as they burn. `much`: 1 is a full line */
+const LYING: readonly { at: V3; colour: RGB; much: number; wide: number }[] = [
+  { at: [-2.95, 2.3, -3], colour: JADE, much: .8, wide: .3 }, { at: [.3, 2.4, -2.7], colour: ORANGE, much: .5, wide: .3 }, { at: [2.22, 2.3, -2.7], colour: PINK, much: 1, wide: .35 }, { at: [4.5, 3.4, -4], colour: CYAN, much: .7, wide: .7 },
+  { at: [6.6, 2.4, -2.6], colour: PINK, much: .9, wide: .35 }, { at: [8.7, 2.3, -2.7], colour: CYAN, much: .9, wide: .3 }, { at: [11.4, 2.4, -2.6], colour: ORANGE, much: .6, wide: .3 },
+  { at: [-3.5, 2.4, 1.4], colour: ORANGE, much: .6, wide: .4 }, { at: [.2, 2.4, 1.6], colour: JADE, much: .7, wide: .3 }, { at: [3, 2.4, 1.6], colour: ORANGE, much: .55, wide: .3 }, { at: [6.9, 2.4, 1.6], colour: JADE, much: .75, wide: .3 }, { at: [9.83, 2.3, 1.6], colour: PINK, much: .6, wide: .3 },
+  { at: [-5.4, 3, -2.2], colour: PINK, much: .9, wide: .5 }, { at: [-5.4, 3, 1], colour: CYAN, much: .6, wide: .4 }, { at: [-6.5, 2, -.5], colour: ORANGE, much: .7, wide: .8 }, { at: [14.2, 2.4, -.4], colour: GOLD, much: .4, wide: .8 },
 ];
-const EVERY = .46, BULB: readonly (readonly [number, number])[] = [[0, 0], [.026, .012], [.034, .036], [.024, .062], [.011, .08]];
+export const lying = ({ x, y, z }: { x: number; y: number; z: number }): { at: V3; colour: RGB; power: number; wide: number }[] => LYING.map((l) => ({ at: [l.at[0] + x, l.at[1] + y, l.at[2] + z], colour: l.colour, power: l.much * 45, wide: l.wide }));
 
+/** from wall to pillar over the aisle, and how far each sags, m */
+export const STRINGS: readonly { from: V3; to: V3; sag: number }[] = [
+  { from: [-4.85, 5.5, 1.8], to: [4.9, 5.4, -4.35], sag: 1.45 }, { from: [3.9, 5.35, 4.35], to: [13.85, 5.5, -2.2], sag: 1.5 }, { from: [-4.85, 5.35, -3.4], to: [4.3, 5.25, 4.35], sag: 1.35 },
+];
+/** the paper lanterns: how far along a string, across (m), and its paper */
+const LANTERNS: readonly { t: number; wide: number; paper: RGB }[] = [{ t: .2, wide: .5, paper: [1, .13, .03] }, { t: .43, wide: .36, paper: [1, .48, .06] }, { t: .75, wide: .44, paper: [1, .74, .35] }];
+const EVERY = .56, BULB: readonly (readonly [number, number])[] = [[0, 0], [.034, .014], [.045, .046], [.032, .08], [.012, .1]];
+/** six ribs of bamboo under the paper */
+const RIBS: readonly (readonly [number, number])[] = Array.from({ length: 13 }, (_, i) => { const a = (.06 + .88 * i / 12) * Math.PI; return [Math.sin(a) * (i % 2 ? .5 : .475), .43 - Math.cos(a) * .43] as const; });
+
+/** a ring of its paper, from below: dark rims of wood, brightest round the flame, a shade darker beside every rib */
+const papered = (paper: RGB, j: number): Paint => { if (j < 1 || j > 10) return { scan: 'plain', tint: [.03, .02, .015] }; const lit = (.035 + .1 * Math.sin((j + .5) / 12 * Math.PI) ** 2) * (j % 2 ? 1 : .7); return { scan: 'plain', tint: [paper[0], paper[1] * (.65 + lit * 2.6), paper[2]], glow: lit }; };
 /** where a string hangs at `t`, 0 to 1 */
 export const hangs = ({ from, to, sag }: (typeof STRINGS)[number], t: number): V3 => [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t - sag * 4 * t * (1 - t), from[2] + (to[2] - from[2]) * t];
 
@@ -31,21 +45,23 @@ export function colours(s: Shape, lamps: Lamp[]): void {
     lamps[i] = { ...l, colour: g.colour, power: POWER, reach: REACH };
     turned(s, [l.at[0], l.at[1] + .02, l.at[2]], [[0, 0], [.05, .012], [.078, .05], [.082, .085], [.06, .13], [.04, .15]], { scan: 'plain', tint: g.colour, glow: .55 }, 12);
   }
-  // (the cold lamp in the middle of the aisle lay on the damp stone as a white patch)
-  for (const [i, l] of lamps.entries()) if (l.at[1] > 4 && Math.abs(l.at[2] + .6) < .1 && l.colour[2] > .9) lamps[i] = { ...l, colour: [1, .7, .4] };
-  for (const q of STRINGS) {
-    const long = Math.hypot(q.to[0] - q.from[0], q.to[2] - q.from[2]), n = Math.round(long / EVERY); s.tube(Array.from({ length: 17 }, (_, i) => hangs(q, i / 16)), .009, { scan: 'plain', tint: [.02, .02, .022], wet: .5 }, 4);
-    for (let i = 1; i < n; i++) { const [x, y, z] = hangs(q, i / n); turned(s, [x, y - .09, z], BULB, { scan: 'plain', tint: [1, .7, .36], glow: .6 }, 6); }
+  for (const [i, l] of lamps.entries()) {
+    // over the aisle: their light lay on everything alike, yellow, and the cold one as a white patch on the stone
+    if (l.at[1] > 4 && Math.abs(l.at[2] + .6) < .1) lamps[i] = { ...l, colour: GOLD, power: l.power * .62 };
+    // on the pillar in the north, beside the awnings
+    else if (l.kind === 'lamp' && Math.abs(l.at[1] - 2.95) < .1 && Math.abs(l.at[2] + 5) < .3) lamps[i] = { ...l, power: l.power * .35, reach: 2.5 };
   }
+  STRINGS.forEach((q, k) => {
+    const long = Math.hypot(q.to[0] - q.from[0], q.to[2] - q.from[2]), n = Math.round(long / EVERY); s.tube(Array.from({ length: 21 }, (_, i) => hangs(q, i / 20)), .011, { scan: 'plain', tint: [.02, .02, .022], wet: .5 }, 4);
+    for (let i = 1; i < n; i++) { const t = i / n, [x, y, z] = hangs(q, t); if (LANTERNS.every((l) => Math.abs(l.t - t) * long > .3)) turned(s, [x, y - .11, z], BULB, { scan: 'plain', tint: [1, .7, .36], glow: .6 }, 6); }
+    LANTERNS.forEach(({ t, wide }, i) => { const { paper } = LANTERNS[(i + k) % 3]!, [x, y, z] = hangs(q, t); s.tube([[x, y, z], [x, y - .1, z]], .006, { scan: 'plain', tint: [.02, .02, .022] }, 3); turned(s, [x, y - .1 - wide * .86, z], RIBS.map(([r, h]) => [r * wide, h * wide] as const), { scan: 'plain', tint: paper, glow: .1 }, 14, { paints: RIBS.slice(1).map((_, j) => papered(paper, j)) }); });
+  });
 }
 
-/** The lamps whose lines are drawn in the paving beyond their reach, in the world's metres: those of the aisle and of the signs over it. The coloured ones lie stronger there than they burn: more light would wash out the awnings over them */
-export const shines = (lamps: readonly Lamp[], { x, y, z }: { x: number; y: number; z: number }): ReturnType<typeof strongest> => strongest(lamps.filter((l) => l.at[0] > -5 && l.at[0] < 14 && l.at[2] > -6 && l.at[2] < 6 && l.at[1] > 1.95 && l.power >= 30))
-  .map((l) => ({ ...l, power: l.power * (l.power === POWER ? 5 : 1), at: [l.at[0] + x, l.at[1] + y, l.at[2] + z] }));
-
-/** what hangs green over the aisle: from the two roofs in the south, and on the western front beside the way through */
+/** what hangs green over the aisle: from the two roofs in the south, on the western front beside the way through, and on the pillars */
 export const HANGING: readonly { at: V3; turn: number; wide: number; drop: number; seed: number }[] = [
-  { at: [-.9, 6.6, 6.88], turn: 180, wide: 1.9, drop: 1.7, seed: 3 }, { at: [10.9, 6.6, 6.88], turn: 180, wide: 2.3, drop: 1.5, seed: 8 },
-  { at: [-4.88, 5.1, -2.6], turn: 90, wide: 1.5, drop: 1.4, seed: 5 }, { at: [-4.88, 5.1, 1.7], turn: 90, wide: 1.7, drop: 1.6, seed: 12 },
+  { at: [-.9, 6.6, 6.88], turn: 180, wide: 1.9, drop: 2, seed: 3 }, { at: [10.9, 6.6, 6.88], turn: 180, wide: 2.3, drop: 1.9, seed: 8 },
+  { at: [-4.88, 5.1, -2.6], turn: 90, wide: 1.2, drop: 1.8, seed: 5 }, { at: [-4.88, 5.1, 1.9], turn: 90, wide: 1.3, drop: 1.9, seed: 12 },
+  { at: [5.14, 5.6, -5], turn: 90, wide: .9, drop: 2.1, seed: 21 }, { at: [3.86, 5.4, -4.9], turn: -90, wide: .8, drop: 1.5, seed: 26 }, { at: [3.86, 5.7, 5], turn: -90, wide: .9, drop: 2.2, seed: 33 }, { at: [4.5, 5.5, 4.36], turn: 180, wide: .8, drop: 1.6, seed: 39 },
 ];
-export function hanging(g: Green): void { for (const { at, turn, ...o } of HANGING) g.at(at, turn, () => climber(g, { ...o, near: 1, loose: .6, out: .4, crown: .25 })); }
+export function hanging(g: Green): void { for (const { at, turn, ...o } of HANGING) g.at(at, turn, () => climber(g, { ...o, near: 0, loose: .75, out: .4, crown: .2 })); }

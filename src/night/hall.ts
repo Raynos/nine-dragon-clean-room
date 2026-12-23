@@ -8,12 +8,15 @@ import type { Solid } from '../core/place';
 import { HALL } from '../kit/wreck-hall';
 import { Block, type Ask, type PartName } from '../look/kit/block';
 import { PILLARS, TABLE } from '../look/market/hall';
+import { melon } from '../look/green/goods';
 import type { MarketPlace } from '../look/market/market';
 import type { Lamp, Shape } from '../look/parts/shape';
 import { dice } from '../look/stand/street';
 
 /** by their numbers in the hall's list, from 1: the heap under the sign; the gap to look out of; the trader's place */
 export const HEAP = 1, GAP = 8, TRADER = 9;
+/** a fruit counter that is there in peace only: with the two beside it the southern row begins at the pillar */
+export const COUNTER = { x: 6.85, z: 2.3, hx: 1.2, hz: 0.5 } as const;
 /** how the stalls stand in peace, `n` from 1. The trader's has nothing on it, for his own table stands there */
 export const standsAs = (n: number): 'whole' | 'broken' | 'gone' => (n === GAP || n === TRADER ? 'gone' : n === HEAP ? 'broken' : 'whole');
 const WARM: Lamp['colour'] = [1, 0.66, 0.34], COLD: Lamp['colour'] = [0.75, 0.95, 1];
@@ -54,6 +57,8 @@ export function hall(m: MarketPlace, { city = false, down = false, up = null }: 
   m.grille(!city && !up, true); if (!city) ground.solids.push(up ? box(17.75, 0, 0.1, 4.6, 3.3) : box(14.35, 0, 0.06, 4.6, 1.75));
   // the trader's table: its back is on the south side
   const { at: his } = HALL.stalls[TRADER - 1], back = his.z + TABLE.deep / 2; put('stall', his.x, back, 180, { seed: 96, wide: TABLE.wide, out: TABLE.deep + 0.1, bare: true });
+  put('stall', COUNTER.x, COUNTER.z + TABLE.deep / 2, 180, { seed: 131, wide: TABLE.wide, out: TABLE.deep + 0.1 }); ground.solids.push(box(COUNTER.x, COUNTER.z, COUNTER.hx, 1, COUNTER.hz));
+  for (const [i, [x, z]] of ([[5.98, 2.3], [6.3, 2.42], [6.22, 2.1], [6.6, 2.24], [6.92, 2.4]] as const).entries()) look.goods.at([x, 0.83, z], 25 + i * 47, () => melon(look.goods, { seed: 40 + i, long: 0.34 + (i % 3) * 0.03, near: 1 }));
   // the corner to play in: a wire over the table; and lamps on brackets along the walk, for whoever goes there
   s.tube([[-4.9, 3.5, 13.3], [-3.5, 3.38, 13.3], [-2.1, 3.5, 13.3]], 0.014, IRON, 5); lamps.push({ at: [-3.55, 1.75, 13.3], colour: WARM, power: 26, reach: 5, kind: 'lamp' });
   for (const [x, cold] of [[1.5, 0], [8.8, 0], [12.4, 1]] as const) { s.tube([[x, 3.1, 13.1], [x, 3.25, 13.35], [x, 3.2, 13.75], [x, 3.02, 13.8]], 0.018, IRON, 6); s.box([x - 0.16, 2.92, 13.64], [x + 0.16, 3.02, 13.96], { scan: 'plain', tint: [0.03, 0.1, 0.07], wet: 0.9 }, { bevel: 0.03 }); s.box([x - 0.05, 2.86, 13.75], [x + 0.05, 2.92, 13.85], { scan: 'plain', tint: cold ? [0.8, 0.95, 1] : [1, 0.74, 0.42], glow: 0.8 }); lamps.push({ at: [x, 2.7, 13.8], colour: cold ? COLD : WARM, power: 30, reach: 8, kind: 'lamp' }); }

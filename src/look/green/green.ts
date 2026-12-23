@@ -50,6 +50,8 @@ export class Green {
   }
 
   tri(a: number, b: number, c: number): void { this.index.push(a, b, c); }
+  /** all of it in a darker or another colour: old cloth in a dim street */
+  dyed(by: RGB): void { const { c } = this; for (let i = 0; i < c.length; i += 4) for (let k = 0; k < 3; k++) c[i + k]! *= by[k]!; }
 
   leaf(o: Leaf): void {
     const { cell, rows, lobes } = CUTS[o.kind], keep = o.near ? ROWS[o.near] : null, cy = Math.cos(o.yaw), sy = Math.sin(o.yaw), L = o.long, cr = Math.cos(o.roll), sr = Math.sin(o.roll), k = o.out ? o.round ?? .5 : 0, out = o.out ?? [0, 1, 0]; this.leaves++;

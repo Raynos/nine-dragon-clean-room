@@ -101,9 +101,9 @@ function rubble(s: Shape, heaps: readonly (readonly [x: number, z: number, wide:
   }
 }
 /** What years of trade leave on a floor, and in the dark lane behind the stalls and between the shops */
-function used(s: Shape, put: (part: PartName, x: number, z: number, turn?: number, o?: Partial<Ask>, y?: number) => void): void {
+function used(s: Shape, put: (part: PartName, x: number, z: number, turn?: number, o?: Partial<Ask>, y?: number) => void, /** wet cardboard lies about */ card = true): void {
   const r = dice(77), CARD: Paint = { scan: 'plaster-mossy', wet: .7, grime: 1 };
-  for (const [x, z, w, d, t] of [[1.7, -2.35, 1, .6, 12], [7.3, 1.2, .9, .7, -24], [10.2, -2.3, 1.1, .5, 6], [-3.9, .9, .8, .6, 38], [5.7, 3.3, 1.2, .7, 71], [10.7, 4.6, .7, .9, 15], [-3.3, 5.7, 1, .7, -14]] as const) { const k = .75 + r() * .6; flat(s, x, z, w, d, t, { ...CARD, tint: [.52 * k, .34 * k, .2 * k] }); if (r() < .6) flat(s, x + .2, z + .25, w * .7, d * .6, t + 30, { ...CARD, tint: [.4 * k, .27 * k, .17 * k] }, .02); }
+  if (card) for (const [x, z, w, d, t] of [[1.7, -2.35, 1, .6, 12], [7.3, 1.2, .9, .7, -24], [10.2, -2.3, 1.1, .5, 6], [-3.9, .9, .8, .6, 38], [5.7, 3.3, 1.2, .7, 71], [10.7, 4.6, .7, .9, 15], [-3.3, 5.7, 1, .7, -14]] as const) { const k = .75 + r() * .6; flat(s, x, z, w, d, t, { ...CARD, tint: [.52 * k, .34 * k, .2 * k] }); if (r() < .6) flat(s, x + .2, z + .25, w * .7, d * .6, t + 30, { ...CARD, tint: [.4 * k, .27 * k, .17 * k] }, .02); }
   // an open gutter down the middle has been covered with iron, and two drains take the water
   for (const [x, z] of [[2.2, -.55], [8.3, -.55], [-2.9, 5]] as const) { s.box([x - .34, 0, z - .26], [x + .34, .012, z + .26], { scan: 'metal-flaking', tint: [.42, .4, .38], wet: 1, grime: 1 }, { skip: 'y' }); for (let i = 0; i < 7; i++) flat(s, x - .25 + i * .083, z, .035, .4, 0, { scan: 'plain', tint: [.008, .008, .009], wet: 1 }, .014); }
   // the lane between the shops: cloths on a line, a lamp, and things put away for the night
@@ -163,7 +163,7 @@ function* building(stair = true): Generator<undefined, MarketPlace> {
   put('cart', 5.6, 9.4, 14); for (const [x, z, t] of [[-4.4, -5.4, 10], [4.4, -3.9, 4], [8.6, -5.5, 12], [13.3, -5.3, -20], [13.2, 7.9, 8]] as const) put('crates', x, z, t); for (const [x, z] of [[-2.9, -5.7], [5.1, -4.0], [10.6, -5.6], [-3, 3.6], [10.9, 3.5], [6.2, 4.6]] as const) { put('basket', x, z); put('carton', x + .55, z + .1, 24); } for (const [x, z] of [[-4.6, 2.2], [13.55, 1.95 + .5]] as const) put('gas', x, z); yield;
   // a cable over the aisle from wall to wall with four lamps: his fight needs light on the floor
   const over = (x: number): number => 6.1 - .5 * Math.sin((x - ROOM.x0) / (ROOM.x1 - ROOM.x0) * Math.PI); s.tube(Array.from({ length: 13 }, (_, i): V3 => { const x = ROOM.x0 + (ROOM.x1 - ROOM.x0) * i / 12; return [x, over(x), -.6]; }), .012, IRON, 4); for (const [i, x] of [-2.6, 1.9, 6.4, 10.9].entries()) { s.tube([[x, over(x), -.6], [x, 5, -.6]], .007, IRON, 4); shade(s, [x, 4.7, -.6], { size: .24, cold: i === 2, power: 95, reach: 11 }); } yield;
-  used(s, put); yield;
+  used(s, put, stair); yield;
   // light over the heads: lanterns from the north posts to the shops, and signs on the pillars
   for (const [x, X, seed] of LANTERNS) { s.tube([[x, 0, -6], [x, 6.45, -6]], .04, IRON, 6); put('lanterns', x, -6, 0, { seed, open: true, to: [X - x, -.1, 12.8] }, 6.4); } yield;
   s.at([4.5, 3.4, -4.37], 0, () => hangSign(s, '冰', { size: 1, colour: [.1, .9, .85], power: 26, off: .5, turn: 0 })); s.at([5.13, 3.3, 5], 90, () => hangSign(s, '麵', { size: 1.05, colour: RED, edge: [1, .66, .16], power: 26, off: .9, turn: 90 })); yield;

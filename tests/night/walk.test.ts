@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PILLARS, ROOM } from '../../src/look/market/hall';
 import { HALL } from '../../src/kit/wreck-hall';
 import { GAP, HERE } from '../../src/night/dress';
+import { COUNTER } from '../../src/night/hall';
 import { free } from '../../src/night/open';
 import { WAYS } from '../../src/night/people';
 import { SPOTS } from '../../src/night/spots';
@@ -11,7 +12,7 @@ import { leads } from '../../src/zone/open/ways';
 /** what stands on the floor, as boxes: middle and half sizes */
 const THINGS = [
   ...HALL.stalls.filter((_, i) => i + 1 !== GAP).map((s) => ({ id: s.id, x: s.at.x, z: s.at.z, hx: s.hx, hz: s.hz })), ...PILLARS.map(([x, z], i) => ({ id: `pillar ${i}`, x, z, hx: 0.63, hz: 0.63 })),
-  { id: 'shops west', x: 0.25, z: 10, hx: 2.35, hz: 3.1 }, { id: 'shops east', x: 9.5, z: 10, hx: 3.1, hz: 3.1 }, ...HERE.filter((s) => !s.small && s.at[1] === 0).map((s) => ({ id: s.name as string, x: s.at[0], z: s.at[2], hx: 0.4, hz: 0.3 })),
+  { id: 'fruit counter', ...COUNTER }, { id: 'shops west', x: 0.25, z: 10, hx: 2.35, hz: 3.1 }, { id: 'shops east', x: 9.5, z: 10, hx: 3.1, hz: 3.1 }, ...HERE.filter((s) => !s.small && s.at[1] === 0).map((s) => ({ id: s.name as string, x: s.at[0], z: s.at[2], hx: 0.4, hz: 0.3 })),
 ];
 const inside = (x: number, z: number, by = 0): string | null => THINGS.find((b) => Math.abs(x - b.x) < b.hx + by && Math.abs(z - b.z) < b.hz + by)?.id ?? null;
 const hall = (x: number, z: number): boolean => (x > ROOM.x0 && x < ROOM.x1 && z > ROOM.z0 && z < ROOM.z1) || (Math.abs(z) < 1.7 && x < 0 && x > -15.9) || (Math.abs(z - 10) < 1.7 && x > -13.9 && x < 22.9);

@@ -52,7 +52,7 @@ export interface Extra {
    *  What a level wet face mirrors, already blurred by its roughness: added by the mirror's strength (Fresnel) */
   mirror?: (rough: N, slope: N) => N;
   /** Ground that people keep wet, whatever the weather and the roof over it: damp all over, without black standing water, so that lamps draw long soft lines in it: what it throws back of those too far for the real lights (light/lines.ts), added */
-  damp?: (rough: N, slope: N) => N;
+  damp?: ((rough: N, slope: N) => N) & { /** darker and wetter still, for painted lines (`streaks`) */ soaked?: boolean };
   /** For cloth in the sun: the light that falls on its other side, and shines through in the cloth's own colour */
   through?: () => N;
 }
@@ -131,7 +131,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   const stain: N = mix(vec3(.035, .028, .02), vec3(.085, .045, .02), smoothstep(.45, .7, n1.a));
 
   // water
-  const kept = !!extra.damp, rain: N = kept ? paint.a : paint.a.mul(sky.wet);
+  const kept = !!extra.damp, soaked = !!extra.damp?.soaked, rain: N = kept ? paint.a : paint.a.mul(sky.wet);
   const pool: N = smoothstep(.0, .16, rain.mul(.62).add(n1.r.mul(.75)).add(n2.r.mul(.12)).sub(colour.a.mul(.34)).sub(.72)).mul(level).mul(step(.02, rain));
   const film: N = rain.mul(mix(n2.b.mul(.25).add(.45).add(damp.mul(.35)), float(1), level));
 
@@ -150,7 +150,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   base = base.mul(float(1).sub(film.mul(soaks.mul(.34).add(.1)))).mul(float(1).sub(pool.mul(kept ? .2 : .42)));
 
   // (soaked stone is dark, and gives back lamps rather than the air's pale light: that comes from every side and made it look dry)
-  if (kept) base = base.mul(.42);
+  if (kept) base = base.mul(soaked ? .3 : .42);
   const ribs: N = ribbed.mul(rust.oneMinus());
   // (wet stone glitters: its film follows the grain, finer than the scan holds)
   const grain: N = vec2(n3.r, n3.g).sub(.5).mul(film).mul(level).mul(.22);
@@ -159,7 +159,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   let rough: N = mix(mix(relief.b, float(.95), grime.mul(.75)), float(.92), rust);
   rough = mix(rough, float(.62), bare);
   rough = mix(rough, rough.mul(.42).add(.05), film);
-  rough = kept ? mix(mix(float(.32), float(.44), smoothstep(.2, .9, rough)), float(.28), pool) : mix(rough, float(.045), pool);
+  rough = kept ? mix(mix(float(soaked ? .46 : .32), float(soaked ? .6 : .44), smoothstep(.2, .9, rough)), float(soaked ? .4 : .28), pool) : mix(rough, float(.045), pool);
   // slopes that change within a pixel (Tokuyoshi and Kaplanyan)
   const sx: N = dFdx(slope), sy: N = dFdy(slope), wide: N = min(dot(sx, sx).add(dot(sy, sy)).mul(.55), .16).mul(ribs.mul(.9).oneMinus());
   rough = sqrt(clamp(rough.mul(rough).add(wide), .0016, 1)).mul(ribs.mul(.42).oneMinus());
@@ -175,7 +175,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   const { through } = extra;
   if (through) { mat.emissiveNode = Fn(() => own.add(skin.mul(tint).mul(cloud).mul(grime.mul(.5).oneMinus()).mul(through())))(); return mat; }
   // (damp stone breaks the picture up in its own grain: only standing water shows all of it, else the whole floor is one pale sheet)
-  if (extra.damp) { mat.emissiveNode = Fn(() => own.add(extra.damp!(rough.mul(.62), slope.mul(1.7)).mul(1.6).mul(level).mul(float(1).sub(plain))))(); return mat; }
+  if (extra.damp) { mat.emissiveNode = Fn(() => own.add((soaked ? extra.damp!(rough, slope.mul(1.7)).mul(flat) : extra.damp!(rough.mul(.62), slope.mul(1.7)).mul(1.6)).mul(level).mul(float(1).sub(plain))))(); return mat; }
   mat.emissiveNode = extra.mirror ? own.add(extra.mirror(max(rough, mix(float(.36), float(.07), pool)), slope).mul(level).mul(mix(float(.3), float(1), pool)).mul(float(1).sub(plain))) : own;
   return mat;
 }

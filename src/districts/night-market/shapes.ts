@@ -15,6 +15,6 @@ export const shapes: Shapes = () => {
   const { movers, shapes: walls, ...look } = m.look, at = new THREE.Matrix4(), all: Record<string, Shape> = { ...walls };
   // Nothing breaks here and no grille comes down: what mission 1 keeps out of sight, far below, is left out, and the rest stands still like the walls
   for (const [i, q] of movers.entries()) { q.at(0, at); if (at.elements[13]! > -1000) all[`stands ${i}`] = q.shape; }
-  colours(all.peace!, m.lamps); hanging(look.green);
+  colours(all.peace!, m.lamps); hanging(look.green); look.awnings.dyed([.6, .47, .42]);
   return { look: { ...look, shapes: all, lens: m.lens }, lamps: m.lamps, solids: m.solids, ground: { solids: m.ground.solids }, prints: m.prints.map(({ name, at: where }) => ({ name: name as StreetPrint['name'], at: where })) };
 };

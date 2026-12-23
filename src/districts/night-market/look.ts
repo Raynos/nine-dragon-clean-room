@@ -3,14 +3,14 @@
 import type { Asked, Looks } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
 import { HALL, LIES } from '../../kit/wreck-hall';
-import { lines } from '../../look/light/lines';
+import { streaks } from '../../look/light/lines';
 import type { Print, PrintName } from '../../look/market/prints';
 import { laid } from '../../night/dress';
 import { GROUND } from '../../night/ground';
 import { standsAs } from '../../night/hall';
 import { people } from '../../night/people';
 import { card } from './card';
-import { shines } from './colours';
+import { lying } from './colours';
 import { Steam } from './steam';
 
 /** as the hall hangs them; the one half of the great sign that still burns is lit again here, for the worker sends names and places only */
@@ -18,11 +18,11 @@ const painted = (all: readonly { name: string; at: Print['at'] }[]): Print[] => 
 
 export const load = async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): Promise<Looks> => {
   // (the art and the signs are fetched while the worker draws)
-  const drawn = shapesOf(card.id, { phone }), [{ look, lamps, solids, ground }, { things, feet, shade, kept }] = await Promise.all([drawn, laid(drawn.then((d) => painted(d.prints)))]), steam = new Steam(LIES);
+  const drawn = shapesOf(card.id, { phone }), [{ look, lamps, solids, ground }, { things, feet, shade, kept }] = await Promise.all([drawn, laid(drawn.then((d) => painted(d.prints)))]), steam = new Steam(lamps, LIES);
   // (what lies on a stall is there only if that stall stands so)
   for (const i of HALL.stalls.keys()) for (const how of ['whole', 'broken']) kept.show(`stall ${i + 1}: ${how}`, how === standsAs(i + 1));
   return {
-    look: { ...look, damp: lines(shines(lamps, LIES)) }, things: [...things, steam.mesh], solids: [...solids, ...shade], lamps, at: LIES, ground: { solids: [...ground.solids, ...feet] },
-    draw: (dt, eye) => { steam.draw(dt, eye); }, end: () => { steam.dispose(); }, zone: { ...GROUND, spots: card.spots }, begin: (game) => people(game, LIES),
+    look: { ...look, damp: streaks(lying(LIES)) }, things: [...things, steam.mesh], solids: [...solids, ...shade], lamps, at: LIES, ground: { solids: [...ground.solids, ...feet] },
+    draw: (dt) => { steam.draw(dt); }, end: () => { steam.dispose(); }, zone: { ...GROUND, spots: card.spots }, begin: (game) => people(game, LIES),
   };
 };
