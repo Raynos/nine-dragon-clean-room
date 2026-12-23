@@ -27,6 +27,6 @@ export const card: Card = {
   // the upper road's railing before the climb, and the lantern of the lower one: drawn anew, with a gap where he comes up
   unpainted: [{ min: { x: -85.2, y: UPPER - .1, z: -94 }, max: { x: -83.6, y: UPPER + 1.3, z: -89.4 } }],
   spots: { foot: spot(4.2, 0, 4.2, -Math.PI / 2), climb: spot(.5, 0, 4.2, Math.PI), top: spot(-1, UPPER - LOWER, 3.7, 0), 
-    stop: road('high', -107, 1.2, 0), noodles: road('low', -78.4, -.7, 90), tea: road('high', -78.4, -.7, 90), bench: road('high', -66.4, -.7, 90) },
+    stop: road('high', -107, 1.2, 0), /** where he stands before a counter, and who serves behind it */ noodles: road('low', -78.62, 1.25, -90), 'noodles-keeper': road('low', -78.62, -.75, 90), tea: road('high', -79, 1.2, -90), 'tea-keeper': road('high', -79, -.75, 90), bench: road('high', -67.63, 1.2, -90), 'bench-keeper': road('high', -67.63, -.75, 90) },
   stops: { stop: 'Coffin Row' },
 };

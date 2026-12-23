@@ -4,6 +4,7 @@ import { hash2 } from '../../core/rng';
 import { BULB, type CoffinRowName, openCoffinRow } from '../../look/catalogue/coffin-row';
 import { Green } from '../../look/green/green';
 import { cells, HOME, type Rack, RACKS } from './racks';
+import { wares } from './stalls';
 
 const NUMBERS = ['107', '214', '318', '352', '406', '431', '529', '618', '744', '873'] as const;
 /** which mesh a rack belongs to: a road's piece of 25 m */
@@ -27,5 +28,6 @@ export async function things(): Promise<THREE.Mesh[]> {
       if (!far) { const n = hash2(r.id, 66); g.at([n < .5 ? -.02 : .62, 0, HOME.front + .1], 0, () => props.put(g, 'bunk-ladder', { dirt: .4 })); }
     });
   }
-  return [...all].map(([key, g]) => { const m = props.mesh(g); m.name = `coffin row ${key}`; return m; });
+  const market = new Green(), shop = new Green(), sets = await wares(market, shop);
+  return [sets.market.mesh(market), sets.shop.mesh(shop), ...[...all].map(([key, g]) => { const m = props.mesh(g); m.name = `coffin row ${key}`; return m; })];
 }

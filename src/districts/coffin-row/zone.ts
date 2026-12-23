@@ -19,7 +19,7 @@ const camp = (id: string, name: string, road: Road, from: number, to: number, mo
 const of = (den: string) => (f: Foe): boolean => f.den === den, beat = on('low', -119, 1.2, .05), end = on('low', -101, 1.2, .05);
 
 export const zone: Ground = {
-  id: 'coffin-row', name: 'Coffin Row', levels: [7, 9], spots: card.spots, finds,
+  id: 'coffin-row', name: 'Coffin Row', levels: [7, 9], spots: card.spots, finds, keepers: ['noodles', 'tea', 'bench'],
   // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
   camps: [
     camp(EMPTY, 'Emptying crew', 'low', -63, -50.5, { level: 8, respawn: 60, bands: [

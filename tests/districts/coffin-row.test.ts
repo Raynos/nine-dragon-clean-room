@@ -2,7 +2,11 @@
 import { expect, it } from 'vitest';
 import { HOMES } from '../../src/districts/coffin-row/climb';
 import { boards, DEEP, HIGH, LOW, onPlate } from '../../src/districts/coffin-row/roads';
-import { into, LOWER, out, UPPER } from '../../src/districts/coffin-row/where';
+import { homeAt, REMARKS, Remarks } from '../../src/districts/coffin-row/remarks';
+import { RACKS } from '../../src/districts/coffin-row/racks';
+import { STALLS } from '../../src/districts/coffin-row/stalls';
+import { card } from '../../src/districts/coffin-row/card';
+import { into, LOWER, on, out, UPPER } from '../../src/districts/coffin-row/where';
 
 it('no joint between two plates of a road is open, and no step in it is higher than 16 cm', () => {
   const all = boards();
@@ -21,4 +25,12 @@ it('the bay lies between the two roads, and a place goes to the city and back', 
   expect(UPPER - LOWER).toBeCloseTo(8.54); const p = into(out(1.2, 3.4, 5.6)); expect([p.x, p.y, p.z].map((v) => +v.toFixed(6))).toEqual([1.2, 3.4, 5.6]);
   // the gorge is in the east, the way up through the homes ends under the upper road's outer edge
   expect(out(0, 0, 5).x).toBeGreaterThan(out(0, 0, 0).x); expect(HOMES[2]!.box.z[1]).toBeGreaterThan(4.6);
+});
+it('each home has its say when he comes into it, never the same twice running, and the way through them is found', () => {
+  expect(homeAt(.4, .1, 2)).toBe(0); expect(homeAt(.5, 2.75, 2)).toBe(1); expect(homeAt(0, 5.35, 5)).toBe(2); expect(homeAt(.4, .1, 4.4)).toBeNull(); expect(homeAt(0, 8.6, 4)).toBeNull();
+  const says = new Remarks(4), heard: string[] = []; for (let round = 0; round < 3; round++) { for (const home of [0, 1, 2]) for (let t = 0; t < 240; t++) { const text = says.at(home, 1 / 60); if (text) heard.push(text); } says.left(); }
+  expect(heard).toHaveLength(9); expect(new Set(heard).size).toBe(9); for (const all of REMARKS) for (const text of all) expect(text.length).toBeLessThan(45);
+});
+it('a counter stands in a free gap between two racks, and nobody who serves there stands in one', () => {
+  for (const { id, road, z, wide } of STALLS) { const y = on(road, z, 0).y; for (const r of RACKS) if (Math.abs(r.y - y) < 1.5) expect(Math.abs(r.z - z) - r.wide / 2 - wide / 2, `${id} beside the rack at ${r.z}`).toBeGreaterThan(-.02); for (const n of [id, `${id}-keeper`]) expect(card.spots[n], n).toBeDefined(); }
 });
