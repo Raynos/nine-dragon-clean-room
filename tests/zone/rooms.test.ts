@@ -1,5 +1,5 @@
 // The rooms one can go into (src/zone/rooms/card.ts): what can be told of a card without the city.
-import { Color } from 'three/webgpu';
+import { Color, Vector2 } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { IN, freeTo } from '../../src/zone/rooms/lens';
 import { Shape } from '../../src/look/parts/shape';
@@ -71,4 +71,10 @@ it('keeps the city out of every picture while he is in, a new shadow of the sun 
   i.room = null; told.length = 0; draw(false); expect(shadow.needsUpdate).toBe(true); expect(open()).toEqual([5, 1, 0.4]); expect(now()).toEqual([true, true, false, true]); expect(told.every((t) => t[2]! < -500)).toBe(true); told.length = 0; draw(false); expect(told).toEqual([]);
   // (nobody said that he has left, but he looks from 40 m off)
   i.room = [{ at: [1, 2, 3], colour: [1, 1, 1], power: 5, shade: new Float32Array(1) }]; draw(false); expect(now()).toEqual([false, true, false, false]); eye.x = 41; draw(false); expect(i.room).toBeNull(); expect(now()).toEqual([true, true, false, true]);
+});
+it('gives a room a sky of its own, and the city its own back as the hour has it by then', () => {
+  const light = { carry() {}, near: { tint() {}, shade() {} }, sky: { value: new Color(1, 2, 3) }, ground: { value: new Color(1, 1, 1) }, round: { value: new Color(0, 0, 0) }, thrown: { value: 0.4 }, lift: { value: new Vector2(1, 0.2) } }, i = new Indoors(), draw = (): void => i.draw({ x: 1, y: 2, z: 6 }, light as never, 7, [], { needsUpdate: false }), is = (): number[] => [...light.sky.value.toArray(), ...light.ground.value.toArray(), ...light.lift.value.toArray()];
+  i.settles({ children: [] } as never); i.room = [{ at: [1, 2, 3], colour: [1, 1, 1], power: 5, shade: new Float32Array(1) }]; i.own = { sky: [0.5, 0.6, 0.7], ground: [0.1, 0.2, 0.3] }; for (let n = 0; n < 3; n++) { draw(); expect(is()).toEqual([0.5, 0.6, 0.7, 0.1, 0.2, 0.3, 0, 1]); }
+  light.sky.value.setRGB(4, 5, 6); light.lift.value.set(1, 0.4); draw(); expect(is()).toEqual([0.5, 0.6, 0.7, 0.1, 0.2, 0.3, 0, 1]); i.own = { sky: [0, 0, 0.1], ground: [0, 0, 0] }; draw(); expect(is()).toEqual([0, 0, 0.1, 0, 0, 0, 0, 1]);
+  i.room = i.own = null; draw(); expect(is()).toEqual([4, 5, 6, 1, 1, 1, 1, 0.4]);
 });

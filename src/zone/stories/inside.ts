@@ -7,7 +7,7 @@ import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import type { BoxCol } from '../../core/physics';
 import { roundOf } from '../../look/light/round';
-import type { Burns } from '../city/indoors';
+import type { Air, Burns } from '../city/indoors';
 import { indoors } from '../city/now';
 import type { Tools } from './story';
 
@@ -15,9 +15,9 @@ import type { Tools } from './story';
 export type Lamp = Omit<Burns, 'shade'>;
 export interface InsideOf {
   solids: () => readonly BoxCol[]; /** what is drawn of it */ shows: readonly THREE.Object3D[]; /** that point is in it */ holds: (at: Vec) => boolean;
-  /** the one lamp in it: where, how strong and how far (m) */ lamp: () => { at: Vec; power: number; reach: number };
+  /** the one lamp in it: where, how strong and how far (m) */ lamp: () => { at: Vec; power: number; reach: number; /** left out: the lamp's own colour */ colour?: readonly [number, number, number]; /** as strong at any distance, like a sun: `reach` 0 then */ even?: boolean };
   /** In the city: four lamps at most that burn in here, lamp by lamp as in every room of a house (city/indoors.ts), 8 m far; the city itself isn't drawn then. The first one hangs within 15 m of every
-   *  lens in here. Asked every tick. A room of 3 by 4 m has 7 in its middle */ burns?: () => readonly Lamp[]; /** the room lies in the open air, not in a house: the sun is put out in it, or it would shine through the walls */ sunless?: boolean;
+   *  lens in here. Asked every tick. A room of 3 by 4 m has 7 in its middle */ burns?: () => readonly Lamp[]; /** the room lies in the open air, not in a house: the sun is put out in it, or it would shine through the walls */ sunless?: boolean; /** with `burns`: a sky of its own, for a hall that four lamps don't fill (city/indoors.ts) */ air?: () => Air;
   /** he has just come in, or gone: under the dark still */ turned?: (on: boolean) => void;
 }
 export class Inside {
@@ -36,13 +36,13 @@ export class Inside {
   }
   /** (he fell and stood up elsewhere, or a script put him there) */
   tick(): void { if (this.on && !this.busy && !this.of.holds(this.t.o.game.hero.pos)) this.sets(false); this.burn(); }
-  private burn(): void { const { burns } = this.of; if (!burns || !this.on) return; const shade = (open ??= roundOf(() => 9)); indoors(burns().map((l) => ({ ...l, shade })), this.of.sunless); }
+  private burn(): void { const { burns } = this.of; if (!burns || !this.on) return; const shade = (open ??= roundOf(() => 9)); indoors(burns().map((l) => ({ ...l, shade })), this.of.sunless, this.of.air?.() ?? null); }
   /** It is the one lamp every place has, for the flash of his steel. It is set right before the picture is taken, after the fight has had it */
   private lights(): () => void {
     const { scene } = this.t.o.game, lamp = scene.children.find((c): c is THREE.PointLight => (c as THREE.PointLight).isPointLight === true); if (!lamp) return () => undefined;
-    const was = scene.onBeforeRender, reach = lamp.distance; let lit = false;
-    scene.onBeforeRender = (...a) => { was.apply(scene, a); if (!this.on) { if (lit) { lit = false; lamp.distance = reach; lamp.intensity = 0; } return; } lit = true; const l = this.of.lamp(); lamp.distance = l.reach; lamp.position.set(l.at.x, l.at.y, l.at.z); lamp.intensity = l.power; };
-    return () => { scene.onBeforeRender = was; lamp.distance = reach; };
+    const was = scene.onBeforeRender, { distance: reach, decay } = lamp, hue = lamp.color.clone(); let lit = false; const rests = (): void => { lamp.distance = reach; lamp.decay = decay; lamp.color.copy(hue); };
+    scene.onBeforeRender = (...a) => { was.apply(scene, a); if (!this.on) { if (lit) { lit = false; rests(); lamp.intensity = 0; } return; } lit = true; const l = this.of.lamp(); lamp.distance = l.reach; lamp.decay = l.even ? 0 : decay; if (l.colour) lamp.color.setRGB(...l.colour); else lamp.color.copy(hue); lamp.position.set(l.at.x, l.at.y, l.at.z); lamp.intensity = l.power; };
+    return () => { scene.onBeforeRender = was; rests(); };
   }
   stop(): void { this.sets(false); this.undo(); }
 }
