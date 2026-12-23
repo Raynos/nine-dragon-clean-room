@@ -20,7 +20,7 @@ export const INTO = Math.atan2(-N.x, -N.z), ALONG = Math.atan2(E.x, E.z);
 /** the roof, the top of the bare wall, the ledge, and where the wire goes in; the wall's face, and that of the homes, which lies further back */
 export const ROOF = 77, LEDGE = 73.8, FACE = 0.475, BACK = -0.49, GAP = { u: 0.06, y: 75.02 } as const;
 /** the balcony, and the ledge along the wall */
-const CAGE = { u0: 3.02, u1: 6.55, out: 1.55, top: 76.35 } as const, SHELF = { u0: -3, u1: 3.02, out: 1.45 } as const;
+const CAGE = { u0: 3.02, u1: 6.55, out: 1.55, top: 76.35 } as const, SHELF = { u0: -3, u1: 3.02, out: 1.45 } as const, /* the tin on the cage */ TOP = { u0: 5.2, u1: 6.47, v0: -0.03, v1: 1.5 } as const;
 
 /** the roofs of the row from the gable on: middle and turn. `a` to the river, `b` to the south */
 const ROOFS = [[-77.24, -76.01, -8.3], [-76.44, -82.36, -6.04], [-75.88, -88.71, -4.02], [-75.5, -95.05, -2.86]] as const;
@@ -91,7 +91,7 @@ function balcony(s: Shape): void {
   // the cage: two rows of bars, bellied a little below, and open above, where the roof is
   const bar = (u: number, v: number, du: number, dv: number): void => s.tube([[u, y, v], [u + du * 0.09, y + 0.5, v + dv * 0.09], [u, y + 1.15, v], [u, top, v]], 0.0095, CAGED, 5); for (let u = u0 + 0.06; u <= u1 + 0.01; u += 0.135) bar(u, out - 0.02, 0, 1); for (let v = 0.84; v < out - 0.1; v += 0.135) bar(u1, v, 1, 0); for (let v = SHELF.out + 0.02; v < out; v += 0.05) bar(u0, v, 0, 0);
   for (const h of [0.03, 1.15, 1.9, top - y]) { s.tube([[u0, y + h, out - 0.02], [u1, y + h, out - 0.02], [u1, y + h, 0.74]], 0.015, CAGED, 6); } for (const u of [u0, u1]) s.tube([[u, y, out - 0.02], [u, top, out - 0.02]], 0.022, CAGED, 7);
-  for (const v of [0.2, 0.95]) s.tube([[u0 + 1.7, top, v], [u1, top, v]], 0.015, CAGED, 6); s.tube([[u0 + 1.7, top, out], [u0 + 1.7, top, 0]], 0.015, CAGED, 6); s.at([u0 + 2.6, top + 0.03, 0.72], 0, () => s.box([-0.82, 0, -0.75], [0.85, 0.02, 0.78], TIN));
+  for (const v of [0.2, 0.95]) s.tube([[u0 + 1.7, top, v], [u1, top, v]], 0.015, CAGED, 6); s.tube([[u0 + 1.7, top, out], [u0 + 1.7, top, 0]], 0.015, CAGED, 6); s.box([TOP.u0, top + 0.03, TOP.v0], [TOP.u1, top + 0.05, TOP.v1], TIN);
   // what is kept in it: pots with what is left of an onion bed, a basin, a broom, a stool, a shirt that was forgotten
   for (const [u, v, r, h] of [[6.2, 1.2, 0.15, 0.24], [5.85, 1.27, 0.11, 0.18], [6.25, 0.86, 0.12, 0.2]] as const) { s.tube([[u, y, v], [u, y + h, v]], r, plain(0.3, 0.12, 0.06), 11, true); for (let k = 0; k < 9; k++) { const a = k * 2.4, l = 0.16 + 0.2 * hash2(k, u * 10); s.tube([[u + Math.cos(a) * r * 0.5, y + h, v + Math.sin(a) * r * 0.5], [u + Math.cos(a) * r, y + h + l, v + Math.sin(a) * r], [u + Math.cos(a) * (r + 0.1), y + h + l * 1.2, v + Math.sin(a) * (r + 0.1)]], 0.006, plain(0.07, 0.19, 0.05), 4); } }
   s.at([5.4, y, -0.18], 14, () => { s.tube([[0, 0, 0], [0, 0.17, 0]], 0.25, plain(0.12, 0.26, 0.34, { wet: 0.7 }), 16, true); s.tube([[0, 0.15, 0], [0, 0.18, 0]], 0.27, plain(0.5, 0.5, 0.46, { wet: 0.7 }), 16, true); }); s.tube([[6.42, y + 0.02, -0.1], [6.5, y + 1.45, -0.34]], 0.014, WOOD, 6); s.box([6.32, y, -0.22], [6.52, y + 0.16, 0], plain(0.4, 0.28, 0.1), { bevel: 0.02 });
@@ -111,10 +111,16 @@ export function endWall(s: Shape): void { wires(s); s.at([MID.x, 0, MID.z], TURN
 
 const Q = { x: 0, y: Math.sin((TURN * RAD) / 2), z: 0, w: Math.cos((TURN * RAD) / 2) };
 const box = (u0: number, u1: number, y0: number, y1: number, v0: number, v1: number, more: Partial<BoxCol> = {}): BoxCol => ({ ...gable((u0 + u1) / 2, (v0 + v1) / 2, (y0 + y1) / 2), hx: (u1 - u0) / 2, hy: (y1 - y0) / 2, hz: (v1 - v0) / 2, rot: Q, ...more });
+/** the same across the balcony's two ends: `out` degrees from the way over the yard */
+const end = (u: number, v0: number, v1: number, out: number): BoxCol => { const a = ((TURN + out) * RAD) / 2; return { ...gable(u, (v0 + v1) / 2, (LEDGE + ROOF + 4.8) / 2), hx: (v1 - v0) / 2, hy: (ROOF + 4.8 - LEDGE) / 2, hz: 0.06, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) }, edge: 1 }; };
 /** The two slabs, the tin at the end, and what holds him in the cage and at the rail: him only, and no lens. The masts are thin enough to go round */
 export const endSolids = (): BoxCol[] => [
   box(CAGE.u0, CAGE.u1, LEDGE - 0.16, LEDGE, BACK, CAGE.out), box(SHELF.u0, SHELF.u1, LEDGE - 0.13, LEDGE, FACE - 0.05, SHELF.out), box(SHELF.u0 - 0.06, SHELF.u0, LEDGE, LEDGE + 1.8, FACE, SHELF.out),
-  box(SHELF.u0, CAGE.u0, LEDGE, LEDGE + 2.4, SHELF.out - 0.06, SHELF.out + 0.06, { edge: 1 }), box(CAGE.u0, CAGE.u1, LEDGE, CAGE.top + 0.2, CAGE.out - 0.08, CAGE.out + 0.04, { edge: 1 }),
+  // (higher than his two leaps from the roof: whoever ran off it came to rest on the top of a lower one, in the air, and went down into the yard)
+  box(SHELF.u0, CAGE.u0, LEDGE, ROOF + 4.8, SHELF.out - 0.06, SHELF.out + 0.06, { edge: 1 }), box(CAGE.u0, CAGE.u1, LEDGE, ROOF + 4.8, CAGE.out - 0.08, CAGE.out + 0.04, { edge: 1 }),
+  end(CAGE.u1 - 0.02, BACK, CAGE.out, 90), end(SHELF.u0 - 0.03, FACE, SHELF.out, -90),
+  // the sheet of tin over half the cage: one comes down on it, and through the open half beside it
+  box(TOP.u0, TOP.u1, CAGE.top + 0.03, CAGE.top + 0.05, TOP.v0, TOP.v1),
   ...AERIALS.map(({ at }): BoxCol => ({ x: at.x, y: ROOF + 0.08, z: at.z, hx: 0.2, hy: 0.08, hz: 0.2 })),
 ];
 /** Up from the yard to the roof, beside the balcony: over the last pillar's head, which stands out from the edge */

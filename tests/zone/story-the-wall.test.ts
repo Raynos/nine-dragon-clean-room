@@ -2,7 +2,7 @@
 import { Scene } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import type { Game, Playing } from '../../pages/one/types';
-import { AERIALS, GAP, LEDGE, ROOF, UP, endSolids, gable } from '../../src/districts/riverside/end-wall';
+import { AERIALS, FACE, GAP, LEDGE, ROOF, TURN, UP, endSolids, gable } from '../../src/districts/riverside/end-wall';
 import { story } from '../../src/one/stories/riverside/the-wall';
 import { Mmo } from '../../src/mmo/state';
 import { anchorOf } from '../../src/zone/hooks';
@@ -12,6 +12,11 @@ import type { Shelf } from '../../src/zone/saves';
 import { Run } from '../../src/zone/stories/run';
 import { City, Visit } from '../../src/zone/visit';
 import type { Vec } from '../../src/core/hook';
+import { Physics } from '../../src/core/physics';
+import { Place, type Solid } from '../../src/core/place';
+import { M } from '../../src/metrics';
+import { CodePad } from '../../src/move/climb-bot';
+import { Climber } from '../../src/move/climber';
 import { ring } from '../combat/ring';
 
 const ID = 'the-wall', shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
@@ -51,3 +56,19 @@ it('the iron lands him on the roof, his line reaches it from the yard, and from 
   const on = endSolids(), top = (u: number, v: number): number => { const p = gable(u, v, 0); return Math.max(0, ...on.filter((b) => !b.edge && b.y < LEDGE).filter((b) => { const a = 2 * Math.atan2(b.rot?.y ?? 0, b.rot?.w ?? 1), dx = p.x - b.x, dz = p.z - b.z; return Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) <= b.hx + 1e-6 && Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) <= b.hz + 1e-6; }).map((b) => b.y + b.hy)); };
   for (let u = -2.9; u < 6.5; u += 0.1) for (const v of u > 3.1 ? [-0.4, 0.2, 0.9, 1.4] : [0.6, 0.95, 1.35]) expect(top(u, v), `${u.toFixed(1)}, ${v}`).toBeCloseTo(LEDGE);
 });
+it('whoever goes over the edge there, walking, running, with one leap or two, comes down on the balcony or the ledge, and not in the yard', async () => {
+  const a = TURN * Math.PI / 360, wall = (u0: number, u1: number, y0: number, y1: number, v0: number, v1: number): Solid => ({ tone: 'wall', ...gable((u0 + u1) / 2, (v0 + v1) / 2, (y0 + y1) / 2), hx: (u1 - u0) / 2, hy: (y1 - y0) / 2, hz: (v1 - v0) / 2, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } });
+  // (the house with its roof, set back behind the cage; and the yard)
+  const solids = [wall(-6, 3.02, 64, ROOF, -9, FACE), wall(3.02, 6.7, 64, ROOF, -9, -0.49), wall(-20, 20, 63, 64, -20, 20), ...endSolids().map((b): Solid => ({ tone: 'wall', ...b }))], bad: string[] = [], o = gable(0, 0, 0);
+  for (const u of [-2, 0, 2, 3.4, 4.2, 5, 5.6, 6]) for (const slant of [-0.35, 0, 0.35]) for (const leaps of [0, 1, 2]) for (const slow of [1, 0.4]) {
+    const off = u + Math.tan(slant) * (u > 2.8 ? 4.51 : 5.48); if (off < -2.6 || off > 6.2) continue; /* (past the balcony's ends the roof ends over the yard) */
+    const place = new Place(await Physics.create(), { solids, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } }), h = new Climber(place, gable(u, -5, ROOF + 0.05), 0), pad = new CodePad(), way = TURN * Math.PI / 180 + slant, x = Math.sin(way), z = Math.cos(way), look = { yaw: way + Math.PI, pitch: 0 }; let left = 0;
+    for (let n = 0; n < 5 / M.tick; n++) {
+      pad.now += M.tick; const v = (h.pos.x - o.x) * Math.sin(TURN * Math.PI / 180) + (h.pos.z - o.z) * Math.cos(TURN * Math.PI / 180); if (h.pos.y > ROOF - 1.5 || v < 0.6) pad.world(x * slow, z * slow, look); else pad.world(0, 0, look);
+      if (!left && v > (u > 2.8 ? -1.1 : -0.1)) { left = n; if (leaps) pad.press('jump'); } else if (left && leaps > 1 && n === left + 26) pad.press('jump'); else if (left && (n === left + 8 || n === left + 34)) pad.release('jump'); h.tick(pad, look); place.phys.step(); if (h.pos.y < LEDGE - 1) break;
+    }
+    // (on the sheet of tin over the cage he stands as well, and beside it is the way down. Whoever holds the leap opens his umbrella and sails where he likes)
+    if (Math.abs(h.pos.y - LEDGE) > 0.35 && Math.abs(h.pos.y - 76.4) > 0.1 && !(Math.abs(h.pos.y - ROOF) < 0.7 && !left)) bad.push(`u ${u}, ${slant}, ${leaps} leaps, ${slow}: y ${h.pos.y.toFixed(2)} at u ${((h.pos.x - o.x) * Math.cos(TURN * Math.PI / 180) - (h.pos.z - o.z) * Math.sin(TURN * Math.PI / 180)).toFixed(1)}`);
+  }
+  expect(bad).toEqual([]);
+}, 110000);

@@ -3,7 +3,7 @@
 export const save = 'after-mission-6', as = { level: 8, coins: 600 }, opens = ['riverside'], url = '?city=city';
 const ID = 'the-wall', KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
 /** (src/districts/riverside/end-wall.ts, in the city's metres) */
-const YARD = [-73.23, -67.02], IRON = [-72.66, -70.93], ROOF = 77, LEDGE = 73.8, WINDOWS = [[-71.88, -74.62], [-71.17, -79.89]], DRAIN = [-76.34, -73.03], CAGE = [-75.36, -71.48], SHELF = [-77.25, -71.67], HERE = [-79.36, -72.04];
+const YARD = [-73.23, -67.02], IRON = [-72.66, -70.93], ROOF = 77, LEDGE = 73.8, WINDOWS = [[-71.88, -74.62], [-71.17, -79.89]], DRAIN = [-76.34, -73.03], CAGE = [-75.85, -71.55], SHELF = [-77.25, -71.67], HERE = [-79.36, -72.04];
 const now = (w) => w.p.evaluate((id) => {
   const o = window.one, q = o.visit.quests, h = o.game.hero.pos, r = (v) => +v.toFixed(1), cam = o.game.camera, rows = [...document.querySelectorAll('.track, #tracker, .tasks')].map((e) => e.innerText).join(' ');
   return { at: [r(h.x), r(h.y), r(h.z)], st: o.game.hero.st, lens: [r(cam.position.x), r(cam.position.y), r(cam.position.z)], step: q.save.on[id] ?? null, talk: o.words.talking, line: o.words.line, prompt: o.playing?.prompt?.text ?? null, xp: o.visit.earner.total, coins: o.visit.earner.person.coins, log: rows.includes('wire') };
