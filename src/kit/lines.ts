@@ -233,6 +233,8 @@ export class Shared extends Ears implements Tied {
         this.edge = clamp(lerp(this.wasIn, r.s, 0.5), -path.half + 0.4, path.half - 0.4); this.long = LINES.hangs;
         this.a = clamp(Math.asin(clamp((r.s - this.edge) / this.long, -1, 1)), -0.8, 0.8); this.v = clamp((h.vel.x * path.along.x + h.vel.z * path.along.z) / this.long, -1.6, 1.6);
         h.hangs();
+        // (a blow from above waits for ground, and he could not climb until it gave up: the rope ends it)
+        this.fight.fighter.plunge = null;
         this.emit({ type: 'taut', foe: null, at: { ...h.pos } });
         if (this.comes) this.sends();
       }

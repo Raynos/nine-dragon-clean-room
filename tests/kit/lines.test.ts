@@ -58,6 +58,14 @@ describe('one rope, and Old Sze (M15)', () => {
     expect(hurt).toBeLessThan(1);     // (the drop costs him nothing)
     expect(g.rope.both).toBeGreaterThan(3); expect(g.rope.over).toBe(true); expect(hero.pos.y).toBeLessThan(-1.5);
   });
+  it('ends his blow from above where it catches him, so that he can climb at once', { timeout: 60_000 }, async () => {
+    let falls = false, caught = 0;
+    await play(room('rope'), { secs: 60, each: (s, g) => {
+      const r = (g as Sze).rope, { fighter } = s.fight; if (!r.has && !falls && s.hero.pos.y < -0.3) { falls = true; fighter.plunge = { from: s.hero.pos.y, foe: null, t: 0 }; }
+      if (falls && r.has) { caught++; expect(fighter.plunge).toBeNull(); }
+    } });
+    expect(caught).toBeGreaterThan(0);
+  });
   it('is lost by one who stands there; and does not end for one who always climbs', { timeout: 60_000 }, async () => {
     expect((await play(room('rope'), { how: 'idle', secs: 120 })).game.ended).toBe('failed');
     expect((await play(room('rope'), { how: 'climbs', secs: 45 })).game.ended).not.toBe('done');
