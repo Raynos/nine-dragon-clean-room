@@ -47,6 +47,12 @@ function reach(net: Net, from: number, foe: Vec | null, far: number): Map<number
 /** all that hangs together with a point (m of way, each once) */
 export const roomFrom = (net: Net, from: number): number => { let m = 0; for (const n of reach(net, from, null, Infinity).keys()) for (const t of net.to[n]!) m += t.m / 2; return m; };
 
+/** Out of sight by the shortest way, as a line of points without the one he is at: when nobody is after him any more. Empty: there is no such place, or he is there */
+export function hides(net: Net, from: number, seen: (p: Vec) => boolean): number[] {
+  const got = reach(net, from, null, Infinity); let best = -1, least = Infinity; for (const [n, g] of got) if (g.dear < least && !seen(net.at[n]!)) { least = g.dear; best = n; }
+  const line: number[] = []; for (let n = best; n >= 0 && n !== from; n = got.get(n)!.by) line.unshift(n); return line;
+}
+
 /** Where he runs to next, as a line of points without the one he is at. Empty: he is cornered. `now`: where he was running to, which he keeps to unless another place is much better */
 export function flees(net: Net, from: number, foe: Vec, now = -1, /** past him, however near he is */ past = false): number[] {
   const got = reach(net, from, past ? null : foe, FLIGHT.ahead); let best = -1, most = -Infinity;

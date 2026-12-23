@@ -1,7 +1,7 @@
 // The thief who runs off with somebody's bag (src/zone/thief.ts) and how he runs away over the people's ways (src/zone/flight.ts).
 import { expect, test } from 'vitest';
 import type { Vec } from '../../src/core/hook';
-import { between, FLIGHT, flees, netOf, roomFrom, type Net } from '../../src/zone/flight';
+import { between, FLIGHT, flees, hides, netOf, roomFrom, type Net } from '../../src/zone/flight';
 import type { People } from '../../src/zone/people';
 import { comesOut, THIEF } from '../../src/zone/thief';
 
@@ -16,6 +16,10 @@ test('he runs away from the hero, and where there is no way out he stays or slip
 test('ways that come near each other are one net, unless something stands between them, and no way leads by a gang', () => {
   const ways = [[p(-30), p(30)], [p(10, 1.5), p(10, 40)]]; expect(roomFrom(netOf(ways, free), 0)).toBeCloseTo(100, -1); expect(roomFrom(netOf(ways, () => false), 0)).toBeCloseTo(60, 0);
   const gang = netOf(ways, free, (q) => between(q, p(0)) > THIEF.gang); expect(Math.min(...gang.at.map((q) => between(q, p(0))))).toBeGreaterThan(THIEF.gang); expect(roomFrom(gang, 0)).toBeLessThan(25);
+});
+test('once nobody is after him he goes out of sight by the shortest way', () => {
+  const end = (seen: (q: Vec) => boolean): number => { const l = hides(street, near(street, p(0)), seen); return l.length ? street.at[l.at(-1)!]!.x : NaN; };
+  expect(end(({ x }) => x > -12)).toBeCloseTo(-12, 0); expect(end(({ x }) => x > -20 && x < 9)).toBeCloseTo(9, 0); expect(end(() => true), 'nowhere').toBeNaN(); expect(end(() => false), 'he is').toBeNaN();
 });
 test('he comes out where nobody sees him, but near to where one would', () => {
   const seen = ({ x }: Vec): boolean => x > -14, n = comesOut(street, p(0, 3), seen), at = street.at[n]!; expect(seen(at)).toBe(false); expect(at.x).toBeGreaterThan(-20); expect(between(at, p(0, 3))).toBeGreaterThan(THIEF.far);

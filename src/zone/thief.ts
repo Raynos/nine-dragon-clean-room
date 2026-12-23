@@ -5,7 +5,7 @@ import type { Vec } from '../core/hook';
 import { Standing } from '../one/standing';
 import { partsOf } from '../yard/parts';
 import { whose } from './city/district';
-import { between, FLIGHT, flees, netOf, roomFrom, type Net } from './flight';
+import { between, FLIGHT, flees, hides, netOf, roomFrom, type Net } from './flight';
 import type { Zone } from './open';
 import { passer, type TroubleAt } from './open/trouble';
 import { street, type People } from './people';
@@ -60,7 +60,8 @@ export class Thief {
   private get pace(): number { return this.caught ? 1.5 : this.dart > 0 ? THIEF.slips : THIEF.about - this.left < THIEF.tires ? THIEF.pace : THIEF.tired; }
   private thinks(net: Net, who: Standing, past = false): void {
     let at = 0, least = Infinity; net.at.forEach((p, i) => { const d = between(p, who.pos); if (d < least) { least = d; at = i; } });
-    const line = flees(net, at, this.o.game.hero.pos, past ? -1 : this.goal, past); this.goal = line.at(-1) ?? -1; this.line = line.map((n) => net.at[n]!); this.think = past ? THIEF.dart : THIEF.thinks;
+    // (got away, or let go with a word: round the next corner, and not to and fro before his eyes)
+    const { hero } = this.o.game, off = this.caught || this.left <= 0 ? hides(net, at, (p) => between(p, hero.pos) < THIEF.far + 1 || this.o.fight.seesAt(p)) : [], line = off.length ? off : flees(net, at, hero.pos, past ? -1 : this.goal, past); this.goal = line.at(-1) ?? -1; this.line = line.map((n) => net.at[n]!); this.think = past ? THIEF.dart : THIEF.thinks;
   }
   private done(won: boolean): void {
     const { o, who } = this; o.marks([]); o.tasks([]); this.offers(false); street.runs = null; if (!won || !who) return;
