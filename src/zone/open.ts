@@ -103,8 +103,8 @@ export class Open {
     return best;
   }
   /** the door he stands at says why it is shut */
-  private shut(): { at: Vec; word: string; press(): void } | null {
-    if (this.now || !this.base.fight.fighting) return null; const o = this.all.flatMap((x) => x.offers).find((x) => x.shut && this.far(x.at) <= (x.reach ?? 2)); return o ? { at: o.at, word: o.shut!, press() {} } : null;
+  private shut(): { at: Vec; word: string; press(): void; mute: true } | null {
+    if (this.now || !this.base.fight.fighting) return null; const o = this.all.flatMap((x) => x.offers).find((x) => x.shut && this.far(x.at) <= (x.reach ?? 2)); return o ? { at: o.at, word: o.shut!, press() {}, mute: true } : null;
   }
   private press(o: Offer): void { try { o.press(); } catch (e) { const one = this.all.find((x) => x.offers.includes(o)); if (one) this.puts(one, e); } }
   private readonly walk: Playing = ((open: Open): Playing => ({

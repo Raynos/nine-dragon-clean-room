@@ -57,7 +57,7 @@ describe('the open zone', () => {
     const men = GROUND.camps.flatMap((c) => c.bands.flat()).map((f) => f.at); for (const z of GROUND.trouble!.spots) expect(Math.min(...men.map((m) => Math.hypot(m.x, m.y - groundAt(z), m.z - z))) > ROOM, `z ${z}`).toBe(true);
   });
   it('says at a mission\'s door why it is shut while somebody is after him', async () => {
-    const { open, r, went } = await zone([missions]); open.tick(1 / 60); let fights = true; Object.defineProperty(r.fight, 'fighting', { get: () => fights }); Object.assign(r.hero.pos, GROUND.missions); const u = open.playing.use!()!; expect(u.word).toBe('Not while they\'re after you'); u.press(); expect(went).toEqual([]);
+    const { open, r, went } = await zone([missions]); open.tick(1 / 60); let fights = true; Object.defineProperty(r.fight, 'fighting', { get: () => fights }); Object.assign(r.hero.pos, GROUND.missions); const u = open.playing.use!()!; expect(u.word).toBe('Not while they\'re after you'); expect(u.mute, 'no key before a word that does nothing').toBe(true); u.press(); expect(went).toEqual([]);
     Object.assign(r.hero.pos, { z: 20 }); expect(open.playing.use!()).toBe(null); Object.assign(r.hero.pos, GROUND.missions); fights = false; expect(open.playing.use!()!.word).toContain('Begin');
   });
   it('begins a mission at the door it names, and where the place says so if that door is elsewhere or unknown', async () => {
