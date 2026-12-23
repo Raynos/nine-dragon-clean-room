@@ -14,9 +14,21 @@ export default [
   ['tsang', 600, async (w) => {
     if (!await w.arrives('station-road/travel')) return; await w.wait(1500); const e = eyes(w.p, (...x) => w.say('  ', ...x), HANDS.slow), goes = []; let won = false;
     for (let i = 1; i <= 3 && !won; i++) {
-      const m = await w.p.evaluate(() => { const { at, facing } = window.one.game.marks['tsang-in']; return { at: [at.x, at.y, at.z], facing }; }); await w.put(m.at, m.facing, 2500); if (!await begins(w)) return;
+      const m = await w.p.evaluate(() => { const { at, facing } = window.one.game.marks['station-road/tsang-in']; return { at: [at.x, at.y, at.z], facing }; }); await w.put(m.at, m.facing, 2500); if (!await begins(w)) return;
       const r = await e.fight(170); won = r.won || await beaten(w); goes.push(r); w.say(`   try ${i}:`, how(r)); await w.wait(5000);
     }
     w.check('he is beaten within three tries', won, `${goes.length} tries`);
+  }],
+  // (three fights with the same patrol, he whole each time; it comes back 90 s after it is beaten)
+  ['patrol', 700, async (w) => {
+    const den = 'station-road.patrol', Y = 250.2, e = eyes(w.p, (...x) => w.say('  ', ...x), HANDS.slow), comes = async () => { await w.put([194.2, Y, 26], w.NORTH, 1500); await w.put([194.2, Y, 41], w.SOUTH, 800); };
+    const men = () => w.p.evaluate((id) => window.one.game.fight.dens.of(id).filter((f) => f.alive && !f.yielded).length, den); let won = 0, met = 0;
+    for (let i = 1; i <= 3; i++) {
+      await w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; }); await comes();
+      for (let k = 1; k <= 110 && !(await men()); k++) { if (k % 20 === 0) await comes(); await w.wait(1000); }
+      const n = await men(); if (!n) { w.say(`   fight ${i}: the patrol is not there`); continue; }
+      met++; const r = await e.fight(90), left = await men(); if (!r.down && !left) won++; w.say(`   fight ${i}, ${n} men, ${left} left:`, how(r)); await w.wait(6000);
+    }
+    w.check('the patrol was there', met > 0, `${won} of ${met} won`);
   }],
 ];
