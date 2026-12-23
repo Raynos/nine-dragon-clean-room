@@ -7,7 +7,8 @@ import type { BuildPlace, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { dice } from '../../look/stand/street';
 import { Set4 } from '../m4/build';
-import { P, type Paint } from '../m4/paints';
+import { P } from '../m4/paints';
+import { fronts } from './fronts';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y, z), facing });
 /** how high the lane lies after the steps, and before the wall */
@@ -18,21 +19,11 @@ export const LANE = { slip: 14.5, lift: 26.6, end: 33.4, beam: 11.8, guards: 21 
 export const LAMPS: readonly Vec[] = [V(-1.45, 3, 11.5), V(1.45, 3, 6.5), V(-1.45, 3, 1.5), V(1.45, 4, -4.5), V(-1.2, 4, -12.7), V(6.5, 4, -9.75), V(14, 4, -12.85), V(19.5, 4, -9.75), V(25, 4, -12.85), V(31, 4.9, -9.75)];
 
 export const lane: BuildPlace = async () => {
-  const s = new Set4(), { shape } = s, r = dice(808), WALLS: readonly Paint[] = [P.plaster, P.pink, P.teal, P.cast, P.plaster], pick = <T>(a: readonly T[]): T => a[Math.floor(r() * a.length)];
+  const s = new Set4(), { shape } = s, r = dice(808);
   // the ground: paving, six steps, paving, five steps, and the place before the wall
   s.floor(-4, 4, 0, -1, 16, P.wetPaving, 1, { wet: true }); s.stair(-1.75, 1.75, 0, -1, -1, 6, 0.17, 0.42, P.stone); s.floor(-4, 40, UP, -18, -3.5, P.wetPaving, 1.6, { wet: true });
   for (let i = 0; i < 5; i++) s.box(27 + i * 0.45, 40, UP - 0.4, UP + 0.17 * (i + 1), -13.4, -9.2, P.stone, { tone: 'floor' });
-  /** one house front along the lane: from a to b on the side that looks `way`, its face at `f`. `axis` z: the first part, x: after the corner */
-  const front = (axis: 'z' | 'x', a: number, b: number, f: number, way: 1 | -1, y: number, high: number): void => {
-    const paint = pick(WALLS), box = (u0: number, u1: number, y0: number, y1: number, d0: number, d1: number, p: Paint, ghost = true): void => { const w0 = Math.min(f + way * d0, f + way * d1), w1 = Math.max(f + way * d0, f + way * d1); if (axis === 'z') s.box(w0, w1, y0, y1, u0, u1, p, { ghost, clear: ghost }); else s.box(u0, u1, y0, y1, w0, w1, p, { ghost, clear: ghost }); };
-    box(a, b, y - 0.6, y + high, -1.6, 0, paint, false); box(a, b, y, y + 0.5, 0, 0.03, P.stone); box(a - 0.1, b + 0.1, y + high, y + high + 0.16, -1.8, 0.35, P.tiles);
-    const mid = (a + b) / 2 + (r() - 0.5) * 0.4, door = r() < 0.4 ? P.red : P.wood;
-    // (nothing stands out into the way of the box further than a hand)
-    box(mid - 0.52, mid + 0.52, y, y + 2.1, 0, 0.05, P.dark); box(mid - 0.45, mid + 0.45, y, y + 2.02, 0.03, 0.08, door); box(mid - 0.6, mid + 0.6, y + 2.1, y + 2.24, 0, 0.1, P.wood); box(mid - 0.62, mid + 0.62, y, y + 0.1, 0, 0.12, P.stone);
-    for (const side of [-1, 1]) if (b - a > 3.4) { const m = mid + side * 1.25; if (m - 0.4 > a && m + 0.4 < b) { const lit = r() < 0.6; box(m - 0.4, m + 0.4, y + 1.05, y + 1.95, 0, 0.03, lit ? { scan: 'plain', tint: [1, 0.62, 0.3], glow: 0.3 } : P.dark); for (const u of [-0.4, 0, 0.4]) box(m + u - 0.025, m + u + 0.025, y + 1.05, y + 1.95, 0.03, 0.06, P.wood); } }
-    for (let level = 1; y + level * 2.8 + 1.6 < y + high; level++) for (let u = a + 0.7; u < b - 0.6; u += 1.5) { if (r() < 0.25) continue; const v = y + level * 2.8; box(u, u + 0.8, v, v + 1.1, 0, 0.03, r() < 0.45 ? { scan: 'plain', tint: [1, 0.66, 0.36], glow: 0.35 } : P.dark); box(u - 0.08, u + 0.88, v - 0.1, v, 0, 0.14, P.wood); }
-  };
-  const row = (axis: 'z' | 'x', from: number, to: number, f: number, way: 1 | -1, y: (u: number) => number): void => { for (let u = from; u < to - 0.1;) { const w = Math.min(to - u, 3 + r() * 1.6), e = to - (u + w) < 1.6 ? to : u + w; front(axis, u, e, f, way, y(u), 5 + r() * 4.5); u = e; } };
+  const { row } = fronts(s, r);
   row('z', -13.2, 16, -1.7, 1, (z) => (z < -3 ? UP : 0)); row('z', -9.4, 16, 1.7, -1, (z) => (z < -3 ? UP : 0)); row('x', -3.3, 35, -13.2, 1, (x) => (x > 28.8 ? TOP : UP)); row('x', 1.7, 35, -9.4, -1, (x) => (x > 28.8 ? TOP : UP));
   s.box(-4, 4, 0, 6, 16, 16.6, P.cast);
   // the beam: 1.72 m over the lane, and the lid goes at 1.92. A roof hangs on it, so that one sees why it is there

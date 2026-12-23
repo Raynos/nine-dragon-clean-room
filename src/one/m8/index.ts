@@ -1,5 +1,5 @@
-// Mission 8, The Burying (missions/m06-m10.md, M8), for the page that plays missions (?m=8). So far one corner of a coffin in its lane, and the end: Brother Shek in the temple yard.
-// The funeral, the show and the street are not built: a line says so, and the mission goes on to the temple.
+// Mission 8, The Burying (missions/m06-m10.md, M8), for the page that plays missions (?m=8). So far one corner of a coffin in its lane, the street of the hats, and the end: Brother Shek in the temple yard.
+// The funeral, the show and the roofs are not built: a line says so, and the mission goes on to the temple.
 import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game, Mission, Playing } from '../../../pages/one/types';
 import type { HeroBody } from '../../yard/bodies';
@@ -14,9 +14,11 @@ import type { Beat as Listed } from '../run';
 import { once } from '../m2/talks';
 import { ShekFight, type ShekEvent } from './shek';
 import { carry } from './carry';
+import { hats } from './hats';
 import { lane } from './lane';
 import { Ends, Enters, keeper, lamp, temple, unbuilt } from './staged';
 import { StrapView } from './strap';
+import { street } from './street';
 import { FALLS, SMOKE, WATER, YARD, yard } from './yard';
 
 const LEVEL = 8;
@@ -94,10 +96,10 @@ const shek: Beat = ({ game, fresh, tries }) => {
 };
 
 const M8 = [
-  { id: 'carry', place: 'lane', goal: true, step: 'carry', loads: 'yard' }, { id: 'flowers', place: 'yard', goal: false, step: 'flowers', takes: 'kept' }, { id: 'sit', place: 'yard', goal: false, step: 'sit' }, { id: 'hats', place: 'yard', goal: false, step: 'hats' },
+  { id: 'carry', place: 'lane', goal: true, step: 'carry', loads: 'yard' }, { id: 'flowers', place: 'yard', goal: false, step: 'flowers', takes: 'kept', loads: 'street' }, { id: 'sit', place: 'yard', goal: false, step: 'sit' }, { id: 'hats', place: 'street', goal: false, step: 'hats' },
   { id: 'temple', place: 'yard', goal: true, step: 'temple' }, { id: 'shek', place: 'yard', goal: true, step: 'shek' }, { id: 'lamp', place: 'yard', goal: true, step: 'lamp' },
 ] as const satisfies readonly Listed[];
 export const mission: Mission = {
-  id: 'm8', beats: M8, starts: { carry, flowers: unbuilt('The white flowers.'), sit: unbuilt('The last scene of the show.'), hats: unbuilt('The street and its hats.'), temple, shek, lamp }, places: { lane: { build: lane }, yard: { build: yard } }, scenes: { shek: 'entrance', lamp: null }, retry: { shek: 'again' }, armed: ['shek'], plain: ['carry', 'flowers', 'sit', 'hats', 'temple', 'shek', 'lamp'],
+  id: 'm8', beats: M8, starts: { carry, flowers: unbuilt('The white flowers.'), sit: unbuilt('The last scene of the show.'), hats, temple, shek, lamp }, places: { lane: { build: lane }, yard: { build: yard }, street: { build: street } }, scenes: { shek: 'entrance', lamp: null }, retry: { shek: 'again' }, armed: ['shek'], plain: ['carry', 'flowers', 'sit', 'hats', 'temple', 'shek', 'lamp'],
   async opened(game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); /* (made and drawn before anybody sees the yard: made as he comes to it, he would stop the picture) */ if (game.id === 'yard') keeper(game).away(); },
 };
