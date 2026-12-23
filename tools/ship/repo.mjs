@@ -7,7 +7,7 @@
 // joined line by line, so the server's change is not undone by accident.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { closeSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, readlinkSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, readlinkSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { Worker } from 'node:worker_threads';
@@ -81,30 +81,47 @@ function holders(name) {
   return living.map((file) => { try { return readFileSync(join(own, file), 'utf8'); } catch { return ''; } }).filter(Boolean).join('; ') || 'another helper';
 }
 
+/** The place of whoever asks first is before all who ask later. Its name sorts by itself: the time it began, then the process. SHIP_FIRST=1 stands before all others: for a fault in the
+ *  public game, on the lead's word only. */
+export const myTurn = (at = Date.now()) => `${process.env.SHIP_FIRST === '1' ? 0 : 1}-${at}-${process.pid}`;
+/** Who stands before me in that line. A place whose process is gone is thrown away. Whoever waits writes his place anew each time he asks: one that is 30 seconds old belongs to nobody, also
+ *  when another program has got its process number since. */
+function before(name, turn) {
+  const all = readdirSync(own).filter((file) => file.startsWith(`${name}.turn.`)).filter((file) => {
+    try { process.kill(Number(file.split('-').pop()), 0); return true; } catch (error) { if (error.code === 'EPERM') return true; rmSync(join(own, file), { force: true }); return false; }
+  });
+  const fresh = (file) => { try { return Date.now() - statSync(join(own, file)).mtimeMs < 30_000; } catch { return false; } };
+  return all.filter((file) => file.slice(name.length + 6) < turn && fresh(file)).length;
+}
+
 /** Waited as long as `patience` allows. */
 export class Busy extends Error {}
 
 /** One at a time. The system drops the lock when its holder dies, so it can never go stale. `what` is
  *  shown to those who wait. After `limit` seconds the holder is ended, and the next ship puts right
- *  whatever it had begun. With `patience`, in seconds, it stops waiting and throws Busy. */
-export async function withLock(name, work, log = console.error, { shared = false, what = '', limit = 0, patience = 0 } = {}) {
+ *  whatever it had begun. With `patience`, in seconds, it stops waiting and throws Busy.
+ *  `turn` (myTurn): in the order of asking. Without it everybody asks again ten times a second and luck decides: with twenty waiting, some stood there for twenty minutes (23 December 2026). */
+export async function withLock(name, work, log = console.error, { shared = false, what = '', limit = 0, patience = 0, turn = '' } = {}) {
   const lock = new DatabaseSync(join(own, `${name}.lock`), { timeout: 0 });
   const who = join(own, `${name}.holder.${process.pid}`);
   const started = Date.now();
+  const place = turn && join(own, `${name}.turn.${turn}`);
   let said = 0;
-  for (;;) {
-    try { lock.exec(shared ? 'BEGIN; SELECT * FROM sqlite_schema' : 'BEGIN EXCLUSIVE'); break; } catch (error) {
+  try { for (;;) {
+    if (place) writeFileSync(place, '');
+    const ahead = place ? before(name, turn) : 0;
+    try { if (ahead) throw new Error('busy: not my turn'); lock.exec(shared ? 'BEGIN; SELECT * FROM sqlite_schema' : 'BEGIN EXCLUSIVE'); break; } catch (error) {
       if (lock.isTransaction) lock.exec('ROLLBACK');
       if (!/locked|busy/i.test(error.message)) throw error;
       if (patience && Date.now() - started > patience * 1000) { lock.close(); throw new Busy(); }
       if (Date.now() - started > 30 * 60_000) throw new Refused(`Waited 30 minutes for the ${name} lock. Tell the lead.`);
       if (Date.now() - said > 15_000) {
         said = Date.now();
-        log(`Waiting for the ${name} lock. Now: ${holders(name)}`);
+        log(`Waiting for the ${name} lock${place ? `, ${ahead ? `${ahead} before you` : 'you are next'}` : ''}. Now: ${holders(name)}`);
       }
-      sleep(100 + Math.random() * 100);
+      sleep(ahead > 1 ? 300 : 100 + Math.random() * 100);
     }
-  }
+  } } finally { if (place) rmSync(place, { force: true }); }
   const watch = limit && endAfter(limit, `Held the ${name} lock for ${limit} seconds, so this was ended for the others. Your files are as they were.\n`
     + 'If it said "Pushed as" above, the commit is on the server. If not, ship again.\n');
   try {
@@ -277,17 +294,23 @@ function recover() {
 }
 
 export function fetch() {
-  const done = run(['fetch', '--quiet', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main']);
+  let done;
+  // (somebody who fetches at the same moment has the name in his hand: that is no reason to lose one's place in the line)
+  for (let tries = 0; tries < 20; tries++) {
+    done = run(['fetch', '--quiet', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main']);
+    if (done.status === 0 || !/cannot lock ref|\.lock/.test(done.stderr)) break;
+    sleep(100 + Math.random() * 200);
+  }
   if (done.status !== 0) throw new Refused(`Could not reach the server. Nothing was committed and your files are as they were.\n${done.stderr}`);
   return git(['rev-parse', 'refs/remotes/origin/main']);
 }
 
-/** Bring the server's commits in. Returns the new tip. Call it under the lock. */
-export function takeIn(say = () => {}) {
+/** Bring the server's commits in. Returns the new tip. Call it under the lock. `fetched`: somebody asked the server a moment ago, and if it has moved since, it refuses the push. */
+export function takeIn(say = () => {}, { fetched = false } = {}) {
   if (git(['symbolic-ref', '-q', 'HEAD']) !== MAIN) throw new Refused('This folder is not on main. Tell the lead.');
   recover();
-  for (;;) {
-    const server = fetch(), here = tip();
+  for (;; fetched = false) {
+    const server = fetched ? git(['rev-parse', 'refs/remotes/origin/main']) : fetch(), here = tip();
     let next = here;
     if (ok(['merge-base', '--is-ancestor', here, server])) next = server;
     else if (!ok(['merge-base', '--is-ancestor', server, here])) {

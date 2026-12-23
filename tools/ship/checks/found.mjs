@@ -2,10 +2,9 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-export default async function found(changed, { root, tree, writeOut }) {
+export default async function found(changed, { root, tree, folder = join(root, '.vite/ship/tree'), writeOut }) {
   const code = new Set(changed.map(({ path }) => path).filter((path) => /^(?:src|pages)\/.*\.ts$/.test(path)));
   if (!code.size || !existsSync(join(root, 'node_modules/vite'))) return [];
-  const folder = join(root, '.vite/ship/tree');
   writeOut(tree, folder);
   return (await import('../found.mjs')).look(folder, code);
 }

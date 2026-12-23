@@ -6,8 +6,6 @@ import { join } from 'node:path';
 import { remembers } from '../tsc.mjs';
 
 const TOUCHES = /\.(?:ts|tsx|mts)$|(?:^|\/)(?:tsconfig[^/]*|package)\.json$|^(?:src|tests|tools|pages|story|districts)\/.*\.json$/;
-// Pictures and films have no types, and they are most of the repository.
-const HEAVY = ['docs/mockups', 'docs/research'];
 
 function mistakes(folder, root) {
   const packages = join(root, 'node_modules');
@@ -21,15 +19,14 @@ function mistakes(folder, root) {
 }
 const plain = (line) => line.replace(/\(\d+,\d+\)/, '');
 
-export default function types(changed, { root, tree, base, writeOut, say }) {
+export default function types(changed, { root, tree, base, folder = join(root, '.vite/ship/tree'), writeOut, say }) {
   if (!changed.some(({ path }) => TOUCHES.test(path))) return [];
   if (!existsSync(join(root, 'node_modules/typescript'))) return ['node_modules is missing. Run: pnpm install --frozen-lockfile'];
-  const folder = join(root, '.vite/ship/tree');
-  writeOut(tree, folder, HEAVY);
+  writeOut(tree, folder);
   if (!existsSync(join(folder, 'tsconfig.json'))) return [];
   const now = mistakes(folder, root);
   if (!now.length) return [];
-  const before = new Set(mistakes(writeOut(base, folder, HEAVY), root).map(plain));
+  const before = new Set(mistakes(writeOut(base, folder), root).map(plain));
   const fresh = now.filter((line) => !before.has(plain(line)));
   if (!fresh.length) say(`Note: main already had ${now.length} type mistakes. Tell the lead.`);
   return fresh;

@@ -1,6 +1,6 @@
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -276,7 +276,7 @@ describe('ship', () => {
 
   it('ends a ship whose git hangs, tells the next who holds the lock, and the next one lands', async () => {
     const real = execFileSync('which', ['git'], { encoding: 'utf8' }).trim(), bin = join(home, 'bin');
-    put('git', `#!/bin/sh\ncase "$*" in *hash-object*) exec sleep 600;; esac\nexec ${real} "$@"\n`, bin);
+    put('git', `#!/bin/sh\ncase "$*" in *"push --quiet"*) exec sleep 600;; esac\nexec ${real} "$@"\n`, bin);
     chmodSync(join(bin, 'git'), 0o755);
     put('stuck.txt', 'stuck\n');
     put('mine.txt', 'mine\n');
@@ -288,7 +288,7 @@ describe('ship', () => {
     const holds = () => existsSync(join(here, '.git/ship')) && readdirSync(join(here, '.git/ship')).some((file) => file.startsWith('ship.holder.'));
     await expect.poll(holds, { timeout: 60_000 }).toBe(true);
     const next = ship('Add mine (B2)', 'mine.txt');
-    expect(next.said).toMatch(/Waiting for the ship lock\. Now: process \d+, since [\d:]+, "Add stuck \(L2\)"/);
+    expect(next.said).toMatch(/Waiting for the ship lock, you are next\. Now: process \d+, since [\d:]+, "Add stuck \(L2\)"/);
     expect(next.said).toContain('Pushed as');
     await ended;
     expect(said).toContain('ship again');
@@ -332,6 +332,36 @@ describe('ship', () => {
     expect(read(path)).toBe(text);
   });
 
+  it('checks before the lock: a type mistake is refused without ever holding it', async () => {
+    put('src/a.ts', 'export const a: number = "one";\n');
+    const holder = spawn(process.execPath, ['--input-type=module', '-e', `import { withLock } from ${JSON.stringify(join(TOOLS, 'ship/repo.mjs'))}; await withLock('ship', () => new Promise((done) => setTimeout(done, 60000)));`], { cwd: here, stdio: 'ignore' });
+    try {
+      mkdirSync(join(here, '.git/ship'), { recursive: true }); for (let i = 0; i < 100 && !readdirSync(join(here, '.git/ship')).some((name) => name.startsWith('ship.holder.')); i++) await new Promise((next) => setTimeout(next, 100));
+      const done = ship('Change a (B2)', 'src/a.ts'); expect(done.ok).toBe(false); expect(done.said).toMatch(/src\/a\.ts\(1,14\): error TS2322/); expect(done.said).not.toMatch(/Waiting for the ship lock/);
+    } finally { holder.kill('SIGKILL'); }
+  }, 60_000);
+  it('goes in the order of asking, past a place whose process is gone, and the public game\'s fault first', async () => {
+    // ('a' holds the lock until all the others stand in the line, however slowly they start)
+    const lock = (what: string, env = {}) => spawn(process.execPath, ['--input-type=module', '-e', `import { appendFileSync, existsSync } from 'node:fs'; import { myTurn, withLock } from ${JSON.stringify(join(TOOLS, 'ship/repo.mjs'))};
+      await withLock('ship', async () => { appendFileSync('order.txt', '${what} '); while ('${what}' === 'a' && !existsSync('go')) await new Promise((next) => setTimeout(next, 50)); }, () => {}, { turn: myTurn() });`], { cwd: here, stdio: 'ignore', env: { ...process.env, SHIP_FIRST: '', ...env } });
+    const turns = () => { try { return readdirSync(join(here, '.git/ship')).filter((name) => name.startsWith('ship.turn.') && !/-(?:999999|1)$/.test(name)).length; } catch { return 0; } };
+    const until = async (is: () => boolean) => { for (let i = 0; i < 1500 && !is(); i++) await new Promise((next) => setTimeout(next, 20)); expect(is()).toBe(true); };
+    const all = [lock('a')]; await until(() => existsSync(join(here, 'order.txt')));
+    // (one whose process is gone, and one whose number another program has now)
+    put('.git/ship/ship.turn.1-1-999999', ''); put('.git/ship/ship.turn.1-1-1', ''); utimesSync(join(here, '.git/ship/ship.turn.1-1-1'), 1, 1);
+    for (const [i, what] of ['b', 'c', 'd'].entries()) { all.push(lock(what)); await until(() => turns() === i + 1); }
+    all.push(lock('first', { SHIP_FIRST: '1' })); await until(() => turns() === 4); put('go', '');
+    await Promise.all(all.map((one) => one.exitCode !== null || new Promise((done) => one.on('close', done))));
+    expect(read('order.txt')).toBe('a first b c d '); expect(turns()).toBe(0);
+  }, 120_000);
+  it('knows what the server has and this folder has not yet', () => {
+    fromBrowser('src/a.ts', 'export const b: number = 1;\n'); put('src/c.ts', "import { a } from './a';\nexport const c = a;\n");
+    const done = ship('Add c (B2)', 'src/c.ts'); expect(done.ok).toBe(false); expect(done.said).toMatch(/src\/c\.ts\(1,10\): error/);
+  }, 60_000);
+  it('notes how long the lock was held, and whether the types were looked at again', () => {
+    fromBrowser('src/far.ts', 'export const far = 1;\n'); put('src/d.ts', 'export const d = 1;\n'); expect(ship('Add d (B2)', 'src/d.ts').ok).toBe(true);
+    const last = JSON.parse(read('.git/ship/times.txt').trim().split('\n').at(-1)!); expect(last.again).toBe('none'); expect(last.held).toBeGreaterThan(0); expect(last.landed).toMatch(/^[0-9a-f]{8}$/);
+  }, 60_000);
   it('does not blame a helper for a type mistake that was on main already', () => {
     fromBrowser('src/broken.ts', 'export const b: number = "two";\n');
     put('src/good.ts', 'export const good = 1;\n');

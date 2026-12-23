@@ -2,9 +2,9 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-export default async function script(changed, { root, tree, writeOut }) {
+export default async function script(changed, { root, tree, folder = join(root, '.vite/ship/tree'), writeOut }) {
   if (!changed.some(({ path }) => /^(?:story\/(?:talks|lines|quests)\/|story\/people\.json$|tools\/script|docs\/research\/v2-for-real\/story-v2\/(?:missions\/|NAMES\.md$))/.test(path))) return [];
-  const folder = join(root, '.vite/ship/tree'), tool = join(folder, 'tools/script.mjs');
+  const tool = join(folder, 'tools/script.mjs');
   writeOut(tree, folder);
   if (!existsSync(tool)) return [];
   const { wrong } = (await import(tool)).look(folder);
