@@ -1,9 +1,7 @@
 // The long gallery in the garden tower (src/districts/four-towers/gallery.ts), and Yeung in it. By real keys: from the travel stop over the steps into the lift, up, down the whole
 // length of the room and back, and down again to the road. Then up once more, and up to three goes at him with the slow hand of by-a-slow-hand.mjs.
-// (He is shut until somebody has fought him so: for this walk alone he is there.)
 import { bout, whole } from './by-a-slow-hand.mjs';
 export const save = 'after-mission-6', as = { level: 16, coins: 300 }, brings = ['tests/foes/ledger.ts', 'src/combat/balance.ts'];
-export const sets = [['src/zone/open/yeung.ts', 'closed: true, ', '']];
 export default [
   ['gallery', 160, async (w) => {
     if (!await w.arrives('four-towers/stop')) return;

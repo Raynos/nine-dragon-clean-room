@@ -29,7 +29,7 @@ export const YEUNG = {
   staff: { pace: 1.35, stops: 1.5, knocks: 0.62, walks: 1.2, door: 1.2, every: 3.4 },
   /** so near the table he can put his cup down (m) */
   table: 1.7,
-  eases: [1, 0.66, 0.4],
+  eases: [1, 0.6, 0.36],
 } as const;
 const blow = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, does: 'parry', strike: 'arc', from: [0, 3.2], wind: 1.2, recover: 0.5, cd: 0.2, mul: 0.8, reach: 2.8, arc: 130, lunge: 0.7, lock: 0.2, knock: 1.5, ...o });
 export const YEUNG_BLOWS: Readonly<Record<'long' | 'turn' | 'free' | 'first' | 'second' | 'third', Attack>> = {

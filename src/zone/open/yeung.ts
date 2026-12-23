@@ -24,7 +24,7 @@ let staff: Made | undefined;
 const crossing = new WeakMap<object, { house: House | null; now: readonly Tray[] }>();
 const SPILLS = 'A dash, a jump or a heavy blow spills your tea, and he may cut. Walk, parry, and cut lightly.';
 export default worldBoss({
-  id: ID, name: 'Yeung', closed: true, body: YEUNG_BODY, reach: 3, greets: true, floor: [10, 1.5], level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  id: ID, name: 'Yeung', body: YEUNG_BODY, reach: 3, greets: true, floor: [10, 1.5], level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   learns: { long: `Stand and parry the long cut. ${SPILLS}`, turn: 'His tea leans away from where he is about to go. Parry as the cut comes round.', free: SPILLS, first: 'Three quick cuts: parry each, then he stands open.', second: 'Three quick cuts: parry each, then he stands open.', third: 'After the third cut he stands open.' },
   load: async (o) => { staff = await files[`../../districts/${o.place}/house.ts`]?.(); },
   ground(o) { const has: { house: House | null; now: readonly Tray[] } = { house: null, now: [] }; crossing.set(o, has); return { draw: (dt) => { has.house?.draw(dt, has.now); }, end: () => { crossing.delete(o); has.house?.end(); } }; },
