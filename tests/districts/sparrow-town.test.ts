@@ -6,7 +6,7 @@ import { byHand } from '../../src/districts/sparrow-town/dressing';
 import { people } from '../../src/districts/sparrow-town/people';
 import { DARK, PLAN } from '../../src/districts/sparrow-town/plan';
 import { Rivets } from '../../src/districts/sparrow-town/rivets';
-import { solidsOf } from '../../src/districts/sparrow-town/shapes';
+import { shapes, solidsOf } from '../../src/districts/sparrow-town/shapes';
 import { FLOOR, HALF, LONG, spot } from '../../src/districts/sparrow-town/where';
 import { zone } from '../../src/districts/sparrow-town/zone';
 import { streetShapes } from '../../src/look/street/look';
@@ -24,7 +24,7 @@ test('nobody is put into something solid', () => {
 });
 test('the rivets fly outside the rail, and their lamps flare one after another', () => {
   const r = new Rivets(), lamps = r.lamps(); for (const { at } of lamps) expect(out(at[0], at[2])).toBeGreaterThan(HALF + 1.5);
-  const peak = lamps.map(() => [0, 0] as [number, number]); for (let t = 0; t < 7; t += .02) { r.draw(.02); lamps.forEach((l, i) => { const v = l.live(); if (v > peak[i]![0]) peak[i] = [v, t]; }); } for (let i = 1; i < 5; i++) expect(peak[i]![1]).toBeGreaterThan(peak[i - 1]![1]); expect(peak.every(([v]) => v > 40)).toBe(true);
+  const peak = lamps.map(() => [0, 0] as [number, number]); /* (one throw: the next one comes after 6.2 s) */ for (let t = 0; t < 6; t += .02) { r.draw(.02); lamps.forEach((l, i) => { const v = l.live(); if (v > peak[i]![0]) peak[i] = [v, t]; }); } for (let i = 1; i < 5; i++) expect(peak[i]![1]).toBeGreaterThan(peak[i - 1]![1]); expect(peak.every(([v]) => v > 40)).toBe(true);
 });
 test('it costs no more than it may; with the power out only what people make burns', () => {
   const lit = streetShapes(PLAN, byHand(false)), dark = streetShapes(DARK, byHand(true)), of = ({ look: l }: typeof lit): number => [...Object.values(l.shapes), l.green, l.cloth, l.awnings, l.goods].reduce((n, s) => n + (s?.triangles ?? 0), 0);
@@ -34,3 +34,7 @@ test('every sound it asks for exists', () => {
   const known = new Set<string>([...SFX_IDS, 'bucket']), code = import.meta.glob<string>(['../../src/districts/sparrow-town/rivets.ts', '../../src/zone/open/rounds.ts'], { eager: true, query: '?raw', import: 'default' });
   const asked = Object.values(code).flatMap((c) => [...c.matchAll(/(?:says|sound)\(([^;]*?)(?:, |\))/g)].flatMap((m) => [...m[1]!.replace(/=== '\w+'/g, '').matchAll(/'(\w+)'/g)].map((q) => q[1]!))); expect(asked.length).toBeGreaterThan(6); expect(asked.filter((s) => !known.has(s))).toEqual([]);
 });
+test('the worker can draw it, and hand it over', async () => {
+  const made = await shapes({ phone: false }); expect(() => structuredClone({ lamps: made.lamps, prints: made.prints, solids: made.solids, ground: made.ground })).not.toThrow(); expect(made.solids!.every((b) => [b.x, b.y, b.z, b.hx, b.hy, b.hz].every(Number.isFinite))).toBe(true);
+  for (const { at } of made.lamps) expect(at.every(Number.isFinite)).toBe(true);
+}, 60_000);

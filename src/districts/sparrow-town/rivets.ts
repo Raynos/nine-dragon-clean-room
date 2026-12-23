@@ -10,8 +10,8 @@ import { spot } from './where';
 export type Live = Lamp & { live(): number };
 interface Line { from: V3; to: V3; /** s in the air, from one to the next, and how late the first one comes */ air: number; every: number; late: number; /** can one hear it from the street? */ heard: boolean }
 /** hers, and the other gang's on the roofs of the two towers across the drop */
-const LINES: readonly Line[] = [{ from: spot(FORGE.x + .5, FORGE.z, FORGE.y + 1.3), to: spot(CATCH.x - .55, CATCH.z, CATCH.y + 1.15), air: 1.5, every: 6.6, late: 1, heard: true }, { from: [171.4, 118.4, 224.6], to: [161, 118.6, 233.4], air: 1.45, every: 8.3, late: 4.2, heard: false }];
-const G = 9.8, /** pieces of glow behind the head, and s between two of them */ TAIL = 9, STEP = .022, SIZE = .05, /** s: how long a set rivet still glows */ COOLS = 4;
+const LINES: readonly Line[] = [{ from: spot(FORGE.x + .5, FORGE.z, FORGE.y + 1.3), to: spot(CATCH.x - .55, CATCH.z, CATCH.y + 1.15), air: 1.5, every: 5.2, late: 1, heard: true }, { from: [171.4, 118.4, 224.6], to: [161, 118.6, 233.4], air: 1.45, every: 8.3, late: 4.2, heard: false }];
+const G = 9.8, /** pieces of glow behind the head, and s between two of them */ TAIL = 16, STEP = .02, SIZE = .1, /** s: how long a set rivet still glows */ COOLS = 4;
 /** the hammer: s after it was caught */
 const STROKES = [1, 1.42, 1.84, 2.26, 2.68] as const;
 /** where it is, t s after it was thrown */
@@ -51,7 +51,7 @@ export class Rivets {
   /** her line's lamps: dark until one goes by. And the glow of the one that is being set */
   lamps(): Live[] {
     const [l] = LINES as readonly [Line, ...Line[]], lamp = (at: V3, reach: number, live: () => number): Live => ({ at, colour: FIRE, power: 1, reach, kind: 'lamp', live });
-    return [...FLARES.map((f) => lamp(flight(l, f * l.air), 15, () => { const s = this.since(l); return s > l.air + .3 ? 0 : 120 * Math.exp(-(((s / l.air - f) / .15) ** 2)); })), lamp([l.to[0], l.to[1] + .2, l.to[2]], 11, () => { const q = this.since(l) - l.air; return q < 0 || q > COOLS ? 0 : 55 * (1 - q / COOLS) ** 2; })];
+    return [...FLARES.map((f) => lamp(flight(l, f * l.air), 15, () => { const s = this.since(l); return s > l.air + .3 ? 0 : 210 * Math.exp(-(((s / l.air - f) / .15) ** 2)); })), lamp([l.to[0], l.to[1] + .2, l.to[2]], 11, () => { const q = this.since(l) - l.air; return q < 0 || q > COOLS ? 0 : 80 * (1 - q / COOLS) ** 2; })];
   }
   /** heard within 45 m, while there is a game */
   begin(game: Game): Extra { this.says = (id, [x, y, z]) => { const h = game.hero.pos; if (Math.hypot(h.x - x, h.y - y, h.z - z) < 45) game.sound(id, { x, y, z }); }; return { stop: () => { this.says = null; } }; }
