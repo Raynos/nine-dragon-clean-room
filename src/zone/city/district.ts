@@ -5,6 +5,7 @@
 //
 // Everything is in the city's own metres (the start square's floor is y 250), or about `at` if the parts have a zero of their own.
 // The city keeps the ground: what he walks on and bumps into is the city's, and what a district adds to it is in `ground`.
+import type { Soft } from '../../move/catches';
 import type * as THREE from 'three/webgpu';
 import type { Extra, Game, Mark, PlaceParts } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
@@ -47,7 +48,7 @@ export interface Hands { carry(lamp: number, x: number, y: number, z: number): v
 export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | 'lamps'> {
   /** `lens`: what only the lens keeps out of, or it stands inside awnings and roofs. streetLook puts it there; a street drawn otherwise asks overWay (src/look/street/over-way.ts) */ look?: PlaceParts['look'] & { lens?: readonly Veil[] };
   /** where its zero lies in the city; left out: 0, 0, 0 */ at?: Vec;
-  /** solid things of its own, such as stalls */ ground?: Pick<PlaceParts['ground'], 'solids'>;
+  /** solid things of its own, such as stalls; `softs`: nets that take any fall, awnings that break one (src/move/catches.ts) */ ground?: Pick<PlaceParts['ground'], 'solids'> & { softs?: readonly Soft[] };
   /** Something of it shall look another way (`game.show`): false if it has nothing of that name */ shows?(name: string, how: string): boolean;
   /** once a picture, while he is near */ draw?(dt: number, eye: THREE.Vector3): void;
   /** Lamps that change as they burn (melt, sparks), asked once a picture: `tint(lamp, r, g, b)` with the lamp's place in its own `lamps`, and linear colour times

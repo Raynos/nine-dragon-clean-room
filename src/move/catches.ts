@@ -67,6 +67,17 @@ export class Catches {
     phys.refreshQueries();
   }
 
+  private readonly named = new Map<string, { s: Soft; body: RAPIER.RigidBody; broken: boolean }[]>();
+  /** What a district brings with it catches him too, as long as that is there; `drop` takes it out again by the same name */
+  add(name: string, softs: readonly Soft[]): void {
+    this.drop(name); const all = softs.map((s) => ({ s, body: this.phys.addStatic([s]), broken: false }));
+    for (const x of all) { this.softs.push(x); this.byBody.set(x.body.handle, x); } this.named.set(name, all); this.phys.refreshQueries();
+  }
+  drop(name: string): void {
+    const all = this.named.get(name); if (!all) return; this.named.delete(name);
+    for (const x of all) { this.softs.splice(this.softs.indexOf(x), 1); this.byBody.delete(x.body.handle); this.phys.world.removeRigidBody(x.body); } this.phys.refreshQueries();
+  }
+
   softOf(c: RAPIER.Collider | null | undefined): Soft | null { const b = c?.parent(); return (b && this.byBody.get(b.handle)?.s) || null; }
   breakIt(s: Soft): void {
     const x = this.softs.find((o) => o.s === s);

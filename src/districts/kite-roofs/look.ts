@@ -5,11 +5,12 @@ import { shapesOf } from '../../zone/city/shapes';
 import { blows, type Takes } from './air';
 import { blown } from './blown';
 import { card } from './card';
+import { softsOf } from './solid';
 
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const { prints: _, ...drawn } = await shapesOf(card.id, { phone }), wind = typeof document === 'undefined' ? null : blown();
   return {
-    ...drawn, things: wind ? [wind.group] : [], draw: (dt) => wind?.draw(dt), end: () => wind?.end(),
+    ...drawn, ground: { ...drawn.ground, solids: drawn.ground?.solids ?? [], softs: softsOf() }, things: wind ? [wind.group] : [], draw: (dt) => wind?.draw(dt), end: () => wind?.end(),
     begin(game) { const stops = blows(game.fight.place as unknown as Takes); return { stop: stops }; },
   };
 }

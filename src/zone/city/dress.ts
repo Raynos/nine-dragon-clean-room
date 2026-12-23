@@ -37,7 +37,7 @@ import type { Extra, Game } from '../../../pages/one/types';
 /** a tile that waits for its order: how it is then put in its place, and what draws a part of it from then on */
 interface Tile { geometry: THREE.BufferGeometry; many?: Many; puts(o: Ordered): (start: number, count: number) => void }
 interface Thin { order: Ordered; low: number[]; high: number[]; part(start: number, count: number): void }
-interface In { /** the place of its first lamp among all of them; -1 until it is lit */ first: number; /** its tiles in order, more and more of them */ thin: Thin[]; card: Card; looks: Looks; group: THREE.Group; body: { remove(): void } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[]; /** its people, once there is a game */ lives?: Extra | 'comes'; /** does the lens see it (Card.unseen)? Its people rest when not */ seen: boolean; awake: boolean; /** pictures that it is still drawn in whole, seen or not: so its shaders are there before he sees it */ fresh: number; /** and what is culled again after these */ culled: THREE.Object3D[]; /** he came near on foot: what of it isn't in the picture yet (entering.ts) */ entering: Entering | null }
+interface In { /** the place of its first lamp among all of them; -1 until it is lit */ first: number; /** its tiles in order, more and more of them */ thin: Thin[]; card: Card; looks: Looks; group: THREE.Group; body: { remove(): void } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[]; /** its people, once there is a game */ lives?: Extra | 'comes'; /** its nets are the hero's too */ nets?: true; /** does the lens see it (Card.unseen)? Its people rest when not */ seen: boolean; awake: boolean; /** pictures that it is still drawn in whole, seen or not: so its shaders are there before he sees it */ fresh: number; /** and what is culled again after these */ culled: THREE.Object3D[]; /** he came near on foot: what of it isn't in the picture yet (entering.ts) */ entering: Entering | null }
 export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; done: NonNullable<Asked['done']>; /** nothing is seen yet: whatever comes in now would only keep the cover closed (it waits for every shader that is asked for) */ covered(): boolean; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { remove(): void }; /** and what only the lens keeps out of */ veils(boxes: Veil[]): { dispose(): void }; /** none while the city opens */ game(): Game | null; /** a number that changes when cells of the city come or go */ cells(): number }
 
 const GATES = 'gates', gatesCard = (ways: readonly Way[]): Card => { const of = (f: (...n: number[]) => number, k: 'x' | 'y' | 'z'): number => f(...ways.map((w) => w.at[k])); return { id: GATES, number: 0, name: '', spots: {}, box: { min: { x: of(Math.min, 'x'), y: of(Math.min, 'y'), z: of(Math.min, 'z') }, max: { x: of(Math.max, 'x'), y: of(Math.max, 'y'), z: of(Math.max, 'z') } } }; };
@@ -85,6 +85,7 @@ export class Dress {
     }
     for (const b of this.blown) b.wind(this.air.storm); this.air.follow(this.city.camera, dt); this.holds.updateMatrixWorld();
     const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) sun.shadow.needsUpdate = true;
+    for (const q of this.all.values()) if (typeof q !== 'string' && !q.nets && q.looks.ground?.softs?.length) this.nets(q);
     for (const q of this.all.values()) if (typeof q !== 'string' && q.card.unseen) this.shows(q, eye, sun.shadow.needsUpdate);
   }
   /** What the lens cannot see is not drawn. (It stays solid and lit, and in the pictures in which the sun's shadow is drawn anew it is there: a deck that is away would let the sun into the hall below) */
@@ -141,12 +142,18 @@ export class Dress {
       }
     } catch (e) { this.tiles.length = 0; if (!this.ended) console.warn('the districts are drawn whole at every distance:', e); } finally { this.orders = false; }
   }
+  /** A district may be there before the hero is: its nets go to him as soon as both are */
+  private nets(q: In): void {
+    const game = this.city.game(); if (!game) return; const at = q.looks.at ?? { x: 0, y: 0, z: 0 }; q.nets = true;
+    game.hero.catches.add(q.card.id, q.looks.ground!.softs!.map((s) => ({ ...s, x: s.x + at.x, y: s.y + at.y, z: s.z + at.z })));
+  }
   /** (he may be gone again before they are made) */
   private async begins(q: In): Promise<void> {
     q.lives = 'comes'; const game = this.city.game()!;
     try { const lives = await q.looks.begin!(game); if (this.all.get(q.card.id) !== q) { lives.stop(); return; } q.lives = lives; q.awake = true; if (q.card.unseen) q.fresh = FRESH; game.extras.add(lives); } catch (e) { console.error(`district ${q.card.id}: its people`, e); }
   }
-  private goes({ card, looks, group, body, own, lives }: In): void {
+  private goes({ card, looks, group, body, own, lives, nets }: In): void {
+    if (nets) this.city.game()?.hero.catches.drop(card.id);
     if (lives && lives !== 'comes') { this.city.game()?.extras.delete(lives); lives.stop(); }
     looks.end?.(); this.city.hides(card, false); this.city.scene.remove(group); group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const o of own) o.dispose(); body?.remove(); this.all.delete(card.id); this.relit();
   }
