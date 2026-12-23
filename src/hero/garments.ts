@@ -124,6 +124,8 @@ const fold = (u: number, v: number, seed: number) => 1 - 2 * Math.pow(Math.min(1
  * breadth outside them there, and wherever one of its folds dips inside the trousers a dark notch shows in the coat.
  */
 const SEAT = 0.005;
+/** and how much closer they are cut where a closed coat hides them (m): on whoever stands on one leg the hip goes out to the side, and on a thin woman a dark patch came through her coat there */
+const HID = 0.015;
 
 /** Heavy work cloth, trouser leg or sleeve: how high it stands at a place, -1 in the bottom of a crease .. 1 on a roll. It breaks where
  * the limb bends and where it lands on boot or glove, in rolls with sharp valleys that run slantwise and never quite round. */
@@ -141,10 +143,11 @@ export function trousers(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, c = W.out.trousers;
   const m0 = g.mark();
   const phone = W.courier && B.q < .9, work = !!W.out.guard || (!!W.out.carp && !W.out.chrome);
+  const hid = W.courier || W.out.stripped || W.out.guard || W.out.coat.hem > 0.74 ? 0 : HID * B.s;
   const nv = phone ? 3 : Math.round(8 * B.q), rings: Ring[] = [];
   for (let i = 0; i <= nv; i++) {
     const y = lerp(B.crotchY - 0.01, W.out.stripped ? Math.max(M.hipY + 0.14 * B.s, beltY(B) - 0.02 * B.s) : M.hipY + 0.14 * B.s, i / nv), t = B.torso(y);
-    const k = SEAT + (W.out.legs?.wide ?? 0) * B.s * 0.5 * ss(M.hipY + 0.13 * B.s, M.hipY - 0.01 * B.s, y);
+    const k = SEAT - hid + (W.out.legs?.wide ?? 0) * B.s * 0.5 * ss(M.hipY + 0.13 * B.s, M.hipY - 0.01 * B.s, y);
     rings.push({ c: new Vector3(0, y, t.cz), q: ID_Q, rx: t.w + k, rz: t.f + k, rzb: t.b + k, n: t.n, v: y });
   }
   g.tube(rings, phone ? 12 : Math.round(26 * B.q), { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat(c), cap0: true });
@@ -155,7 +158,7 @@ export function trousers(W: Wardrobe) {
   const cut = W.out.legs, low = !cut && W.out.boots.top > 1.5, end = cut ? cut.end : low ? 1.89 : Math.min(1.9, W.out.boots.top + 0.12), over = (t: number): number => (low ? 0.012 * ss(1.4, 1.74, t) : 0);
   for (const sd of ['L', 'R'] as const) {
     const m1 = g.mark(), seed = sd === 'L' ? 3 : 7;
-    const rs = (work ? [...LEG.filter((t, i) => t < end - 0.02 && (W.out.guard || i % 3 !== 1)), end] : stations(0.04, end, Math.round(12 * B.q))).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3) + over(t) + (work ? 0.011 * ss(full[0], full[1], t) + 0.006 * gauss(t, 1.62, 0.12) : 0)));
+    const rs = (work ? [...LEG.filter((t, i) => t < end - 0.02 && (W.out.guard || i % 3 !== 1)), end] : stations(0.04, end, Math.round(12 * B.q))).map((t) => B.limbRing('leg', sd, t, SEAT - hid * ss(0.32, 0.12, t) + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3) + over(t) + (work ? 0.011 * ss(full[0], full[1], t) + 0.006 * gauss(t, 1.62, 0.12) : 0)));
     if (cut) { for (const r of rs) { const k = (cut.wide ?? 0) * B.s * ss(0.1, end, r.s!); r.rx += k; r.rz += k; } const e = (d: number, o: number): Ring => B.limbRing('leg', sd, end + d, (0.016 + (cut.wide ?? 0) + o) * B.s); rs.push(e(0.004, -0.004), e(-0.06, -0.006)); if (cut.roll) { const m = g.mark(); g.tube([e(-0.1, 0.003), e(-0.092, 0.012), e(-0.05, 0.015), e(0.006, 0.013), e(0.016, 0.006), e(-0.02, -0.002)], 14, { mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('leg', sd, r.s!, o), disp: (r, i, a) => (i && i < 5 ? 0.002 * B.s * Math.sin(a * 3 + r.s! * 30 + seed) : 0), col: (_r, i, a, o) => { const k = (i > 4 ? 0.5 : 1.16) + 0.06 * Math.sin(a * 5); for (let j = 0; j < 3; j++) o[j] = c[j] * k; } }); g.smooth(m); } }
     // (no coat hangs over his hips: the leg goes up into the seat, or daylight shows between them at the outer side)
     if (W.out.stripped) rs.unshift(B.limbRing('leg', sd, -0.16, SEAT - 0.02 * B.s), B.limbRing('leg', sd, -0.06, SEAT - 0.002 * B.s));
