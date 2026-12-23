@@ -10,7 +10,8 @@ import { Cast } from '../m4/cast';
 import { FEI, FONG, YUN } from '../m4/folk';
 import { painted } from '../m6/furnish';
 import type { Goes } from '../plain';
-import { shot } from '../standing';
+import { BAREHEADED, HEAD } from '../../zone/shops/noodle-man';
+import { headed, shot } from '../standing';
 import { People, type Spot } from './people';
 import { SERIF, written } from './room';
 import { chat } from './talk';
@@ -31,18 +32,29 @@ function page(): THREE.Mesh | null {
     c.font = `italic bold ${h * 0.041}px ${SERIF}`; c.fillText('Red Door, ground floor. The doorman. 1.', w * 0.05, row(10));
   }); m.rotation.set(-0.95, 0, 0); (m.material as THREE.MeshStandardNodeMaterial).side = THREE.DoubleSide; return m;
 }
-/** the counter in his hand, over the foot of the page: 611, and then one more */
+/** the counter in his hand, under the page's last line and not over it: 611, and then one more */
 function counter(): { mesh: THREE.Mesh; says(n: number): void } | null {
-  if (!painted()) return null; let paper: CanvasRenderingContext2D | null = null; const m = written(0.075, 0.042, [PAGE.x + 0.085, PAGE.y - 0.045, PAGE.z + 0.13], 0, (c) => { paper = c; }), map = (m.material as THREE.MeshStandardNodeMaterial).map!; m.rotation.set(-0.95, 0, 0.08);
+  if (!painted()) return null; let paper: CanvasRenderingContext2D | null = null; const m = written(0.075, 0.042, [PAGE.x + 0.1, PAGE.y - 0.075, PAGE.z + 0.178], 0, (c) => { paper = c; }), map = (m.material as THREE.MeshStandardNodeMaterial).map!; m.rotation.set(-0.95, 0, 0.08);
   return { mesh: m, says(n) { const c = paper!, { width: w, height: h } = c.canvas; c.fillStyle = '#b9bcc0'; c.fillRect(0, 0, w, h); c.fillStyle = '#17181b'; c.fillRect(w * 0.1, h * 0.16, w * 0.8, h * 0.68); c.fillStyle = '#f1ead6'; c.font = `bold ${h * 0.62}px "Courier New", monospace`; [...String(n)].forEach((d, i) => c.fillText(d, w * (0.24 + i * 0.26), h * 0.53)); map.needsUpdate = true; } };
 }
+/** the noodle man's paper cap: whole on his head, in his hand, and on his head again with a piece out of its brim */
+function cap(body: { sockets: Record<'head' | 'gripR', THREE.Object3D> }): { hand(): void; cut(): void } | null {
+  if (!painted()) return null; const made = (gap: number): THREE.Group => {
+    const g = new THREE.Group(), paper = new THREE.MeshStandardNodeMaterial({ color: 0xcfc9b4, roughness: 0.95, side: THREE.DoubleSide }), band = new THREE.MeshStandardNodeMaterial({ color: 0xa89f86, roughness: 0.95, side: THREE.DoubleSide });
+    const side = new THREE.Mesh(new THREE.CylinderGeometry(0.094, 0.1, 0.075, 28, 1, true), paper), top = new THREE.Mesh(new THREE.CircleGeometry(0.094, 28), paper), brim = new THREE.Mesh(new THREE.CylinderGeometry(0.104, 0.108, 0.034, 32, 1, true, 0.45 + gap / 2, 2 * Math.PI - gap), band);
+    side.position.y = 0.0375; top.position.y = 0.075; top.rotation.x = -Math.PI / 2; brim.position.y = 0.014; g.add(side, top, brim); g.traverse((o) => { o.castShadow = true; }); return g;
+  }, whole = made(0), cut = made(0.75), { head, gripR } = body.sockets; for (const m of [whole, cut]) { m.position.set(0, -0.045, -0.005); head.add(m); } cut.scale.setScalar(0.001);
+  return { hand() { gripR.add(whole); whole.position.set(0, 0.02, 0.09); }, cut() { whole.removeFromParent(); cut.scale.setScalar(1); } };
+}
+/** s after the click: he takes it off, the cleaver goes through it twice, he puts it back on and goes on frying */
+const SNIPS = { off: 3, cuts: [3.7, 4.2], on: 5, over: 8 } as const;
 /** those with a name, on the square */
 function called(game: Game): { c: Cast; people: People } {
   const c = Cast.in(game), people = People.of(game, LINES); c.put('fong', FONG, { ...BOOK, y: 0, facing: 0 }).bears = 'before'; c.put('yun', YUN, { x: -3.2, y: 0, z: 19.6, facing: 0.7 }); return { c, people };
 }
 
 export const rollCall: Beat = ({ game, fresh }) => {
-  const { c, people } = called(game), fong = c.has('fong')!, yun = c.has('yun')!, old = c.put('cart-man', OLD_MAN, { x: 0.35, y: 0, z: 20.6, facing: Math.PI }), { hero, marks } = game, sheet = page(), clicker = counter(); if (fresh) game.put({ at: marks.foot.at, facing: -0.9 });
+  const { c, people } = called(game), fong = c.has('fong')!, yun = c.has('yun')!, old = c.put('cart-man', OLD_MAN, { x: 0.35, y: 0, z: 20.6, facing: Math.PI }), { hero, marks } = game, sheet = page(), clicker = counter(), cook = c.has('cook') ?? c.put('cook', BAREHEADED, { x: 1.55, y: 0, z: 20.2, facing: -2.3 }), paper = cap(cook.body); cook.bears = 'before'; if (painted()) void headed(cook.body, HEAD); if (fresh) game.put({ at: marks.foot.at, facing: -0.9 });
   let is: 'comes' | 'calls' | 'book' | 'clicked' = 'comes', t = 0, n = 0, now: string | null = null; const at = { x: BOOK.x + 0.1, y: 0, z: BOOK.z + 1.45 }; old.looks = () => (is === 'comes' ? fong.pos : hero.pos); yun.looks = () => (is === 'clicked' ? hero.pos : fong.pos); fong.looks = () => (is === 'calls' ? null : hero.pos);
   // (drawn from the start, deep under the square: made when she turns the book round, it came too late for its own picture)
   const papers = [sheet, clicker?.mesh].flatMap((m) => (m ? [m] : [])), DEEP = 30, away = (): void => { for (const m of papers) { game.scene.remove(m); m.geometry.dispose(); } }; clicker?.says(CALL.all); for (const m of papers) { m.position.y -= DEEP; m.frustumCulled = false; game.scene.add(m); }
@@ -57,9 +69,9 @@ export const rollCall: Beat = ({ game, fresh }) => {
     tick(dt) {
       t += dt; if (is === 'comes') { if (Math.hypot(hero.pos.x - at.x, hero.pos.z - at.z) < 0.9) { is = 'calls'; t = 0; hero.facing = Math.PI; game.cue('roll-call'); } return 'on'; }
       if (is === 'calls') { const k = Math.min(1, t / CALL.secs); n = Math.floor(CALL.all * k); people.up = Math.floor(LINES.length * k); if (t > CALL.secs + 0.8) turns(); return 'on'; }
-      if (is === 'clicked') { if (t > 2.6 && t - dt <= 2.6) { away(); game.cue('after-the-click'); } return t > 6 ? 'done' : 'on'; } return 'on';
+      if (is === 'clicked') { if (t > 2.6 && t - dt <= 2.6) { away(); game.cue('after-the-click'); } const at = (s: number): boolean => t > s && t - dt <= s; if (at(SNIPS.off)) paper?.hand(); if (SNIPS.cuts.some(at)) game.sound('table_tap', cook.pos); if (at(SNIPS.on)) paper?.cut(); return t > SNIPS.over ? 'done' : 'on'; } return 'on';
     },
-    skip() { if (is === 'comes') { game.put({ at: { ...at, y: 0.05 }, facing: Math.PI }); } else if (is === 'calls') turns(); else if (is === 'book') clicks(); else t = 6; },
+    skip() { if (is === 'comes') { game.put({ at: { ...at, y: 0.05 }, facing: Math.PI }); } else if (is === 'calls') turns(); else if (is === 'book') clicks(); else { paper?.cut(); t = SNIPS.over; } },
     stop() { away(); people.up = 0; old.looks = yun.looks = fong.looks = null; },
   };
   return playing;

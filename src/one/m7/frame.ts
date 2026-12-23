@@ -6,11 +6,16 @@ import { Cast } from '../m4/cast';
 import type { Goes } from '../plain';
 import { FRAME, leaf, SHUT, TABLE } from './set';
 import { chat } from './talk';
+import { farLamp } from './far-lamp';
+
+/** s after Yun begins to speak */
+const BUZZ = 1.6;
 
 export const frame: Beat = ({ game, fresh }) => {
   if (fresh) game.put('evening'); leaf.open = leaf.was = 0; const { hero, marks } = game, c = Cast.in(game), { phys } = game.fight, shut = phys.platform([SHUT]); phys.step();
   const fong = c.put('fong', FONG, { x: 0.1, y: 0, z: TABLE.z - 1, facing: 0 }), yun = c.put('yun', YUN, { x: 1.55, y: 0, z: TABLE.z - 0.35, facing: -0.9 }), fei = c.put('fei', FEI, { x: -1.5, y: 0, z: TABLE.z - 0.3, facing: 1.1 }); fong.bears = 'before';
-  const talk = chat(game, 'frame', { who: { yun, fong, fei } }), knob: Vec = { x: FRAME.x + 0.6, y: 1.1, z: FRAME.z + 0.1 }, front = marks['kang-door'].at, seat = marks.table.at; let is: 'comes' | 'knocked' | 'open' | 'talks' = 'comes', t = 0, taps = 0;
+  // (her phone, at ten past nine; and while the next one speaks, far off one window comes on: Bo's lamp)
+  let buzz = -1; const lamp = farLamp(game), talk = chat(game, 'frame', { who: { yun, fong, fei }, line: (l) => { if (l === 'went') buzz = 0; else if (buzz >= 0) { lamp?.on(); buzz = -1; } } }), knob: Vec = { x: FRAME.x + 0.6, y: 1.1, z: FRAME.z + 0.1 }, front = marks['kang-door'].at, seat = marks.table.at; let is: 'comes' | 'knocked' | 'open' | 'talks' = 'comes', t = 0, taps = 0;
   for (const s of [fong, yun, fei]) s.looks = () => (is === 'comes' ? null : hero.pos);
   const near = (p: { x: number; z: number }, d: number): boolean => Math.hypot(hero.pos.x - p.x, hero.pos.z - p.z) < d;
   const knocks = (): void => { is = 'knocked'; t = 0; taps = 0; }, opens = (): void => { is = 'open'; phys.movePlatform(shut, 0, -60, 0); game.sound('door', knob); };
@@ -21,11 +26,12 @@ export const frame: Beat = ({ game, fresh }) => {
     tick(dt) {
       t += dt; leaf.was = leaf.open; if (is === 'knocked' && taps < 3 && t > 0.12 + taps * 0.32) { taps++; game.sound('table_tap', knob); }
       if (is === 'open' || is === 'talks') leaf.open = Math.min(1, leaf.open + dt / 0.9);
+      if (buzz >= 0 && (buzz += dt) > BUZZ && buzz - dt <= BUZZ) game.sound('neon_buzz', { ...fei.pos, y: 1 });
       if (is === 'open' && near(seat, 0.8)) is = 'talks'; return is === 'talks' ? talk.tick(dt) : 'on';
     },
     draw(dt, k) { if (is === 'talks') talk.draw?.(dt, k); },
     skip() { if (is === 'comes') { game.put('kang-door'); knocks(); } else if (is === 'knocked') opens(); else if (is === 'open') { game.put('table'); is = 'talks'; } else talk.skip?.(); },
-    stop() { talk.stop(); phys.movePlatform(shut, 0, -60, 0); },
+    stop() { talk.stop(); lamp?.stop(); phys.movePlatform(shut, 0, -60, 0); },
   };
   return playing;
 };

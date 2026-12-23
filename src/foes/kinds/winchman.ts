@@ -127,7 +127,7 @@ export const kind: OwnKind = {
     { id: 'left', name: 'First hook', strike: 'pull', from: [WINCH.near, 14], wind: 1.05, lock: 0.45, recover: 0.1, cd: 2.6, mul: 0.55, reach: 0.22, speed: 30, far: 16, knock: 1, sever: true },
     { id: 'right', name: 'Second hook', strike: 'pull', from: [0, 16], wind: 0.95, lock: 0.5, recover: 0.1, cd: 0, mul: 0.55, reach: 0.22, speed: 30, far: 16, knock: 1, sever: true, chained: true },
     { id: 'haul', name: 'Both home', strike: 'pull', from: [0, 16], wind: 0.95, lock: 0.5, recover: 1.1, cd: 0, mul: 1.2, reach: 0.75, speed: 22, far: 16, heavy: true, sever: true, chained: true },
-    { id: 'irons', name: 'Both irons', strike: 'arc', from: [0, 2.7], wind: 0.8, recover: 0.95, cd: 1.8, mul: 1.1, reach: 2.4, arc: 130, lunge: 0.5, knock: 4 },
+    { id: 'irons', name: 'Both irons', strike: 'arc', does: 'parry', from: [0, 2.7], wind: 0.8, recover: 0.95, cd: 1.8, mul: 1.1, reach: 2.4, arc: 130, lunge: 0.5, knock: 4 },
   ],
   mind: (f, b) => new Winchman(f, b),
 };

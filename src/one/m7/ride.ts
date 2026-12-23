@@ -10,7 +10,7 @@ import type { Foe } from '../../foes/foe';
 import { eyeBody } from '../../foes/eye-body';
 import { send } from '../../foes/kinds';
 import type { HookMan } from '../../foes/kinds/hookman';
-import type { Winchman } from '../../foes/kinds/winchman';
+import { kind as WINCHMAN, type Winchman } from '../../foes/kinds/winchman';
 import { PASSENGERS } from '../../hero/lift';
 import { hash2 } from '../../core/rng';
 import type { Goes } from '../plain';
@@ -37,6 +37,8 @@ const TAKEN = new Set<number>(); for (const [x, z] of NAMED) { let best = -1, fa
 /** their costumes are clean and new, but no signal colours: each nearer to its own grey */
 export const calm = (c: number): number => { const v = [c >> 16, (c >> 8) & 255, c & 255] as const, y = 0.3 * v[0] + 0.55 * v[1] + 0.15 * v[2]; return v.reduce<number>((n, q) => (n << 8) | Math.round(Math.min(255, (q + (y - q) * 0.4) * 1.15)), 0); };
 
+/** The last one of this mission has more in him than the same man in a gang: a player who goes by the signs needs 60 to 90 s for him, up here alone with him. (With what he has in a gang it was 30 s) */
+const FOREMAN = { ...WINCHMAN, hp: WINCHMAN.hp * 2.3 };
 /** where each side of the roof is: over the edge there he comes */
 const FROM: Record<Side, Vec> = { left: { x: 0, y: 0.05, z: -2.4 }, right: { x: 0, y: 0.05, z: 2.4 }, open: { x: -3.4, y: 0.05, z: 0 }, rails: { x: 3.4, y: 0.05, z: 0 }, 'walk-left': { x: 0, y: 0.05, z: -CAR.z - WALK.off }, 'walk-right': { x: 0, y: 0.05, z: CAR.z + WALK.off } };
 
@@ -77,7 +79,7 @@ export class Ride implements Extra {
     const live = this.up.filter((f) => f.alive && !f.yielded); if (!this.sent && (this.wave > 1 || this.seen.size >= RIDE.all || this.t > RIDE.finds)) { this.sent = true; roof.at(this.wave); }
     if (this.sent) {
       if (fight.markedBy) roof.marked = true; const drones = live.filter((f) => (f.kind.id as string) === 'watcher').length;
-      for (const c of roof.tick(DT, { men: live.length - drones, drones, braked: !!this.boss?.braked })) { const f = send(fight, c.kind, LEVEL, { ...FROM[c.from] }); f.wake(); this.up.push(f); if (c.kind === 'watcher' && painted()) game.wears(f, eyeBody(f)); if (c.from.startsWith('walk-')) (f.mind as HookMan).across = true; if (c.kind === 'winchman') { this.boss = f.mind as Winchman; this.boss.brake = { x: 3.4, y: 0, z: 0 }; } }
+      for (const c of roof.tick(DT, { men: live.length - drones, drones, braked: !!this.boss?.braked })) { const f = c.kind === 'winchman' ? fight.spawn('cleaver_boy', LEVEL, { ...FROM[c.from] }, { own: FOREMAN }) : send(fight, c.kind, LEVEL, { ...FROM[c.from] }); f.wake(); this.up.push(f); if (c.kind === 'watcher' && painted()) game.wears(f, eyeBody(f)); if (c.from.startsWith('walk-')) (f.mind as HookMan).across = true; if (c.kind === 'winchman') { this.boss = f.mind as Winchman; this.boss.brake = { x: 3.4, y: 0, z: 0 }; } }
       for (const f of this.up) if (f.alive && f.pos.y < -3) f.overboard();
       // (who can't get the drone down is not held up by it for ever: it has seen enough, and is gone the next time it is well away from him)
       this.watched = drones ? this.watched + DT : 0; if (this.watched > RIDE.eye) { const f = live.find((o) => (o.kind.id as string) === 'watcher')!; if (Math.hypot(f.pos.x - p.x, f.pos.z - p.z) > 7) { roof.marked = true; fight.remove(f); this.up.splice(this.up.indexOf(f), 1); } }

@@ -5,6 +5,7 @@ import type { Vec } from '../../core/hook';
 import { hash2 } from '../../core/rng';
 import { beard, GAO_OPEN, WOMAN_IN_GREEN } from '../../hero/lift';
 import { Cast } from '../m4/cast';
+import { HO } from '../m4/folk';
 import { painted } from '../m6/furnish';
 import type { Goes } from '../plain';
 import { headed } from '../standing';
@@ -26,11 +27,13 @@ export const AT: readonly Spot[] = Array.from({ length: 38 }, (_, i) => {
 export const forty: Beat = ({ game, fresh }) => {
   const { marks, hero } = game, all = People.of(game, AT), c = Cast.in(game), { log } = ROOM, exit = marks.hoist.at; if (fresh) game.put('start');
   const gao = c.has('gao') ?? c.put('gao', GAO_OPEN, { ...marks.gao.at, facing: marks.gao.facing }), green = c.has('green') ?? c.put('green', WOMAN_IN_GREEN, { x: -2.6, y: 0, z: -2.1, facing: 0.9 }); gao.bears = 'loose'; green.bears = 'before';
+  // (the two who come up the stair; till then they are there and not seen, so that nothing of them is made while he looks)
+  const guards = [0, 1].map((i) => { const g = c.put(`stair-${i}`, { ...HO, seed: 4021 + 7 * i }, { x: -ROOM.x - 0.9 - i * 0.7, y: -9, z: ROOM.stair.z, facing: Math.PI / 2 }); g.looks = () => (told ? hero.pos : null); return g; });
   if (painted() && !gao.body.sockets.gripR.getObjectByName('beard')) { gao.body.sockets.gripR.add(beard(gao.body, false)); void headed(gao.body, 'gao'); void headed(green.body, 'green-woman'); }
   const talk = chat(game, 'forty', { who: { gao, 'woman-in-green': green }, line: (l) => { if (l === 'opened') all.still = true; } }), near = (p: Vec, d: number): boolean => Math.hypot(hero.pos.x - p.x, hero.pos.z - p.z) < d && hero.pos.y < 0.6;
   let read = false, on = false, told = false, t = 0; const LOG = { x: log.x, y: log.y, z: log.z + 0.3 };
   gao.looks = green.looks = () => (read ? hero.pos : null);
-  const reads = (): void => { read = true; game.sound('table_tap', LOG); }, ends = (): void => { on = false; told = true; all.seen = null; talk.stop(); t = 0; all.still = true; green.bears = null; green.goes(-ROOM.x + 0.55, ROOM.stair.z, Math.PI / 2, 2.4); green.looks = null; gao.looks = () => hero.pos; };
+  const reads = (): void => { read = true; game.sound('table_tap', LOG); }, ends = (): void => { on = false; told = true; all.seen = null; talk.stop(); t = 0; all.still = true; green.bears = null; green.goes(-ROOM.x + 0.55, ROOM.stair.z, Math.PI / 2, 2.4); green.looks = null; gao.looks = () => hero.pos; for (const [i, g] of guards.entries()) { g.put(-ROOM.x - 0.9 - i * 0.7, ROOM.stair.z, Math.PI / 2); g.body.group.visible = true; } };
   const playing: Goes & { readonly todo: { text: string; at?: Vec } | null } = {
     get hands() { return on ? 'none' as const : 'walk' as const; }, get lens() { return on ? talk.lens : undefined; },
     get to() { return on ? null : !read ? { x: log.x, y: 0, z: log.z + 0.9 } : !told ? marks.talk.at : exit; },
@@ -42,6 +45,8 @@ export const forty: Beat = ({ game, fresh }) => {
       if (!told) return 'on';
       // (boots on the stair, nearer and nearer; she stands in the doorway with her arms out)
       if (Math.floor(t / 0.42) !== Math.floor((t - dt) / 0.42) && t < HOLDS.door) game.sound('boots', { x: -ROOM.x - 3 + 2 * Math.min(1, t / 4), y: -1.5 + 1.5 * Math.min(1, t / 4), z: ROOM.stair.z });
+      // (they do not strike her: they take her by the arms and set her aside, and then they are in the room)
+      if (t >= HOLDS.door && t - dt < HOLDS.door) { green.goes(-ROOM.x + 0.75, ROOM.stair.z - 1.35, 1.1, 1.1); green.bears = 'before'; guards[0]!.goes(-ROOM.x + 0.75, ROOM.stair.z - 0.35, Math.PI / 2, 1.3); guards[1]!.goes(-ROOM.x + 0.55, ROOM.stair.z + 0.45, Math.PI / 2, 1.3); }
       return near(exit, 0.9) ? 'done' : 'on';
     },
     draw(dt, k) { if (on) talk.draw?.(dt, k); },
