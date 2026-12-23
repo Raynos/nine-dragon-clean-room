@@ -24,20 +24,27 @@ export interface Staged {
 }
 /** s until it looks again where it could not begin */
 const LOOKS = 1.5;
+/** s ahead that the street's gathering is told of it and thins out; and for so long at most, by turns, while it cannot begin */
+const SOON = 30, TOLD = 90;
 /** the first one he wins is as long as a side story, and pays as one; every time after that it is an event of the street */
 export const paysAs = (been: Been | null): 'side' | 'event' => (been?.won ? 'event' : 'side');
 /** s until it is due; 0: now */
 export const dueIn = (e: Pick<BigEvent, 'again'>, been: Been | null, played: number): number => (been ? Math.max(0, been.at + e.again[been.how] - played) : 0);
 
 export class Big {
-  on = false; private wait: number; private over = false; private readonly kept: Record<string, Been>;
+  on = false; private wait: number; private early = 0; private over = false; private readonly kept: Record<string, Been>;
   constructor(private readonly o: Zone, readonly event: BigEvent, private readonly staged: Staged) { this.wait = event.first; this.kept = o.visit.file.mine.get(eventsPart).been; }
   get been(): Been | null { return this.kept[this.event.id] ?? null; }
   private get may(): boolean { const { o, event: e } = this; return o.calm && !o.busy && street.event === null && o.haul.level >= e.level && (!e.after || o.visit.quests.done(e.after)) && dueIn(e, this.been, o.visit.earner.person.played) <= 0; }
   tick(dt: number): void {
     const { o, staged, event: e } = this; if (this.on) { const how = staged.tick(dt); if (how) this.ends(how); return; }
-    staged.rests(dt, this.been); if ((this.wait -= dt) > 0) return; this.wait = LOOKS; if (!this.may || !staged.can()) return; this.on = true; street.event = e.id; staged.begins(); o.mmo.note({ type: 'task', name: e.name, what: 'new' });
+    staged.rests(dt, this.been); this.tells(dt); if ((this.wait -= dt) > 0) return; this.wait = LOOKS; if (!this.may || !staged.can()) return; this.on = true; street.event = e.id; this.hushes(); staged.begins(); o.mmo.note({ type: 'task', name: e.name, what: 'new' });
   }
+  private tells(dt: number): void {
+    const { o, event: e } = this, near = Math.max(this.wait, dueIn(e, this.been, o.visit.earner.person.played)) < SOON && street.event === null && o.haul.level >= e.level && (!e.after || o.visit.quests.done(e.after)); if (!near) { this.hushes(); return; }
+    const told = this.early % (2 * TOLD) < TOLD; this.early += dt; if (told) street.soon ??= e.id; else if (street.soon === e.id) street.soon = null;
+  }
+  private hushes(): void { this.early = 0; if (street.soon === this.event.id) street.soon = null; }
   private ends(how: How): void {
     const { o, event: e, been } = this; this.on = false; if (street.event === e.id) street.event = null; if (how === 'won') o.haul.gives(o.visit.earner.errand(paysAs(been)), e.name, e.id);
     this.kept[e.id] = { how, at: o.visit.earner.person.played, won: (been?.won ?? 0) + (how === 'won' ? 1 : 0) }; if (how !== 'left') o.mmo.note({ type: 'task', name: e.name, what: how === 'won' ? 'done' : 'failed' }); o.soon();
@@ -45,5 +52,5 @@ export class Big {
   /** what was lost is put right: from now on the street is as after a win, but it was a short job and is paid as one */
   mends(): void { const { o, event: e, been } = this; if (been?.how !== 'lost') return; this.kept[e.id] = { ...been, how: 'won', at: o.visit.earner.person.played }; o.haul.gives(o.visit.earner.errand('job'), e.name, e.id); o.soon(); }
   draw(dt: number): void { this.staged.draw?.(dt); }
-  end(): void { if (this.over) return; this.over = true; if (this.on) this.ends(this.staged.leaves()); this.staged.end(); }
+  end(): void { if (this.over) return; this.over = true; this.hushes(); if (this.on) this.ends(this.staged.leaves()); this.staged.end(); }
 }

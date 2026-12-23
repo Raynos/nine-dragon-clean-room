@@ -5,7 +5,7 @@ import type { Zone } from '../../src/zone/open';
 import eventsPart from '../../src/zone/parts/events';
 import { street } from '../../src/zone/people';
 
-afterEach(() => { street.event = null; });
+afterEach(() => { street.event = null; street.soon = null; });
 function scene(more: Partial<BigEvent> = {}) {
   const save = eventsPart.fresh(), paid: string[] = [], notes: string[] = [], person = { played: 100 }, now = { calm: true, busy: false, can: true, how: null as How | null, done: false, begun: 0, ended: 0, rests: [] as (How | null)[] };
   const event: BigEvent = { id: 'test', name: 'Test', level: 4, first: 10, again: { won: 600, lost: 1200, left: 60 }, makes: () => Promise.reject(new Error('not asked for')), ...more };
@@ -29,4 +29,8 @@ test('he leaves in the middle: it ends as it says, once, and the street is free'
 test('the save keeps what it knows, and drops what it cannot read', () => {
   expect(eventsPart.read({ been: { a: { how: 'won', at: 5, won: 2 }, b: { how: 'maybe', at: 1 }, c: 7, d: { how: 'lost', at: 'x' } } })).toEqual({ been: { a: { how: 'won', at: 5, won: 2 }, d: { how: 'lost', at: 0, won: 0 } } }); for (const raw of [null, 3, [], { been: [] }]) expect(eventsPart.read(raw).been).toEqual({});
   expect(dueIn({ again: { won: 10, lost: 20, left: 5 } }, null, 0)).toBe(0); expect(dueIn({ again: { won: 10, lost: Infinity, left: 5 } }, { how: 'lost', at: 1, won: 0 }, 1e8)).toBe(Infinity);
+});
+test('the street is told half a minute ahead, by turns while it cannot begin, and it is taken back', () => {
+  const s = scene({ first: 60 }); s.walk(25); expect(street.soon).toBeNull(); s.walk(10); expect(street.soon).toBe('test'); s.now.can = false; s.walk(100); expect(street.soon).toBeNull(); s.walk(90); expect(street.soon).toBe('test');
+  s.now.can = true; s.walk(3); expect(street.event).toBe('test'); expect(street.soon).toBeNull(); const t = scene(); street.event = null; t.walk(2); expect(street.soon).toBe('test'); t.big.end(); expect(street.soon).toBeNull();
 });
