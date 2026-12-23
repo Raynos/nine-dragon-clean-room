@@ -14,7 +14,8 @@ import { onPhone, stands, weather } from '../city/now';
 import { folkOf, guestsIn, LampsHeld, planOf, sharedOf, type Own, type People, poseAt, street } from '../people';
 
 /** a fighter is run from as if he were so wide (m); who comes or goes by the hour does it so far off (m), or where he does not look; feet are set on the steps up to here (m) */
-const WIDE = 1.2, FAR = 32, STEPS = 28, LIGHT = [0.02, 0.022, 0.026] as const, /** the evening sky over a square on whoever turns their back on the lamps: a street at night has 0.4 of it (one/m3/folk.ts) */ OPEN_SKY = 1, /** s: the sky's light on them changes in about so long when he goes under a roof */ DIMS = 0.6;
+const WIDE = 1.2, FAR = 32, STEPS = 28, LIGHT = [0.02, 0.022, 0.026] as const, /** the evening sky over a square on whoever turns their back on the lamps: a street at night has 0.4 of it (one/m3/folk.ts) */ OPEN_SKY = 1, /** s: the sky's light on them changes in about so long when he goes under a roof */ DIMS = 0.6,
+  /** the pale line that the sky draws along whoever stands before it: less than half of what a mission's deep street has, or by the open sky of the evening they look cut out */ LINE = { rim: 0.3, edge: 0.5 };
 const files = import.meta.glob<People>('../../districts/*/people.ts', { import: 'people' }) as Readonly<Record<string, (() => Promise<People>) | undefined>>;
 /** what they do under an awning until it is over */
 const WAITING = ['fold', 'pockets', 'hip', 'behind'] as const;
@@ -39,8 +40,8 @@ export const peopleAhead = async (): Promise<void> => { const [{ HER, nightRoste
 async function crowdOf(o: Zone, more: () => readonly Live[], /** how much of the sky reaches them where he is, 0 to 1 */ skyAt: () => number): Promise<{ draw(dt: number): void; end(): void }> {
   const { game } = o, there = sharedOf(game.scene); if (there) { there.joins(more); return { draw() {}, end() { there.joins(() => []); } }; }
   const [{ SHOPS, SKY }, { CrowdView }, { Things }, { FloorShade }, { HER, nightDye, nightRoster }] = await Promise.all([import('../../crowd/sky'), import('../../crowd/view'), import('../../crowd/things'), import('../../crowd/floor-shade'), import('../../crowd/wardrobe')]);
-  const view = new CrowdView(game.scene, game.camera, { bodies: BODIES, roster: nightRoster(24).filter((x) => x.key !== HER), most: 32, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(56) }); view.group.name = 'people'; await view.make(); SHOPS.much.value = 0; let t = 0, sky = SKY.much.value = skyAt();
-  return { draw(dt) { t += dt; /* (only while it changes: a mission's own crowd sets it too) */ const to = skyAt(); if (sky !== to) { sky += (to - sky) * Math.min(1, dt / DIMS); if (Math.abs(to - sky) < 0.004) sky = to; SKY.much.value = sky; } view.draw(dt, t, game.camera.position, more(), null); }, end() { game.scene.remove(view.group); } };
+  const view = new CrowdView(game.scene, game.camera, { bodies: BODIES, roster: nightRoster(24).filter((x) => x.key !== HER), most: 32, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(56) }); view.group.name = 'people'; await view.make(); SHOPS.much.value = 0; let t = 0, sky = SKY.much.value = skyAt(); const was = { rim: SKY.rim.value, edge: SKY.edge.value }, line = (l: typeof was): void => { SKY.rim.value = l.rim; SKY.edge.value = l.edge; }; line(LINE);
+  return { draw(dt) { t += dt; /* (only while it changes: a mission's own crowd sets it too) */ const to = skyAt(); if (sky !== to) { sky += (to - sky) * Math.min(1, dt / DIMS); if (Math.abs(to - sky) < 0.004) sky = to; SKY.much.value = sky; } view.draw(dt, t, game.camera.position, more(), null); }, end() { line(was); game.scene.remove(view.group); } };
 }
 
 export default {

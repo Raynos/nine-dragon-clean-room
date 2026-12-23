@@ -32,6 +32,8 @@ const towards = (s, at, sprint) => { const a = Math.atan2(at.x - s.x, at.z - s.z
 const comes = async (w, id, secs) => { const n = await next(w, id); if (!w.check(`there is an event ${id}`, n === 1)) return null; const s = await waits(w, (q) => q.id === id && q.pin, secs); return w.check(`it comes: ${id}`, !!s.pin, `now ${s.id}, going on ${s.event}`) ? s : null; };
 /** where he is and what he thinks, for the log */
 const thinks = (w) => w.p.evaluate(() => { const { thief: t, why, puts } = window.__s, p = t?.who?.pos; return `${why} set by others: ${puts.splice(0).join(" | ")} now ${JSON.stringify(t && { left: +t.left.toFixed(1), rest: t.rest, way: t.line.length, walks: t.who?.walking, seen: p && t.o.fight.seesAt(p), at: p && [p.x, p.y, p.z].map((v) => +v.toFixed(1)) })}`; });
+/** what may have refused a cut: whether he is calm, in a story, and how many of the district's lamps burn at this hour */
+const refuses = (w) => w.p.evaluate(() => { const { h } = window.__s, d = window.__city.dress, q = d.all.get('west-market'), { light, hours } = d.air, n = q?.looks?.lamps.length ?? 0, from = q?.first ?? -1; let on = 0; for (let i = 0; i < n && from >= 0; i++) on += light.burns[from + i]; return JSON.stringify({ calm: h?.o.calm, busy: h?.o.busy, clock: h?.o.clock.now, wait: h?.wait, streets: !!q?.streets, first: from, lamps: n, burn: +on.toFixed(1), day: hours?.hour?.day }); });
 /** the square's own thief may be about: only one thing at a time */
 const quiet = async (w) => { await waits(w, (q) => q.id === null, 60); const s = await waits(w, (q) => q.event === null, 70); return w.check('nothing else goes on', s.event === null, `${s.event}`); };
 
@@ -51,7 +53,7 @@ export default [
   }],
   ['power', 150, async (w) => {
     const share = () => w.p.evaluate(() => window.__city.dress.air.power.of('west-market')), id = async () => (await now(w)).id; await w.put(MARKET, 2.89, 800); if (!await quiet(w)) return; await next(w, 'power'); let dark = 1, t = 0; for (; t < 20 && dark > 0.01; t += 0.25) { await w.wait(250); dark = await share(); }
-    if (!w.check('the power fails, street after street', dark < 0.01, `${dark.toFixed(2)} after ${t.toFixed(1)} s, now ${await id()}, going on ${(await now(w)).event}`)) return; let back = 0; for (t = 0; t < 100 && back < 0.99; t += 0.5) { await w.wait(500); back = await share(); } w.check('it is back within a minute and a half', back > 0.99 && t > 30, `after ${t.toFixed(0)} s`);
+    if (!w.check('the power fails, street after street', dark < 0.01, `${dark.toFixed(2)} after ${t.toFixed(1)} s, now ${await id()}, going on ${(await now(w)).event}; ${await refuses(w)}`)) return; let back = 0; for (t = 0; t < 100 && back < 0.99; t += 0.5) { await w.wait(500); back = await share(); } w.check('it is back within a minute and a half', back > 0.99 && t > 30, `after ${t.toFixed(0)} s`);
   }],
   ['quarrel', 170, async (w) => {
     await w.arrives('dragon-gate/stop'); await w.put(SQUARE, 0.07, 2500); if (!await quiet(w)) return; const was = await w.is(), s = await comes(w, 'quarrel', 45); if (!s) return; const at = s.pin, more = await waits(w, (q) => q.posts >= 6, 14); w.check('people come and look on', more.posts >= 5, `${more.posts} with the two`);
