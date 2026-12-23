@@ -31,7 +31,7 @@ type Flat = { x: number; z: number };
  *  under her shoulder blade, hers on the outside of his arm, just below the shoulder (on top of it, it hides his chin). `f0` the floor. Heights and shoulders are read from the two bodies; tests/one/m17-hold.test.ts measures where the hands come */
 export function clasp(p: Flat, f: Flat, side: Flat, f0: number, him: Hero, her: Hero): { hand: Vec; his: Required<Pick<Contact, 'left' | 'right'>>; hers: Required<Pick<Contact, 'left' | 'right'>> } {
   const on = (a: number, b: number, y: number): Vec => ({ x: p.x + f.x * a + side.x * b, y: f0 + y, z: p.z + f.z * a + side.z * b }), to = (a: number, b: number, y: number): [number, number, number] => [f.x * a + side.x * b, y, f.z * a + side.z * b];
-  const tip = (b: Hero): { x: number; y: number } => { const q = b.rig.restPos[b.rig.id.armR]; return { x: Math.abs(q.x), y: q.y }; }, a = tip(him), b = tip(her), out = 0.281 * (him.rig.m.H + her.rig.m.H) / 2, high = (a.y + b.y) / 2 - 0.03;
+  const tip = (b: Hero): { x: number; y: number } => { const q = b.rig.restPos[b.rig.id.armR]; return { x: Math.abs(q.x), y: q.y }; }, a = tip(him), b = tip(her), out = 0.281 * (him.rig.m.H + her.rig.m.H) / 2, /* (below their chins, or it hides a face when they turn) */ high = (a.y + b.y) / 2 - 0.1;
   return {
     hand: on(0, out, high),
     his: { left: { ...on(-0.015, out, high), palm: { fingers: to(0, 0.35, 0.94), back: to(-1, 0, 0) }, curl: 0.5 }, right: { ...on(0.2, -0.04 - b.x, b.y - 0.25), palm: { fingers: to(0.8, 0.6, 0), back: to(0.6, -0.8, 0) }, curl: 0.2 } },
