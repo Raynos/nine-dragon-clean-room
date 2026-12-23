@@ -108,7 +108,9 @@ export const lift: BuildPlace = async () => {
   return {
     look: { shapes: { lift: s }, movers: [{ shape: city, at: (_t: number, m: Matrix4) => { m.makeTranslation(0, down(share), 0); } }] }, things: [...(painted() ? glass() : []), round],
     ground: { solids: own }, solids: own.map(({ x, y, z, hx, hy, hz }) => ({ x, y, z, hx, hy, hz })), lamps, lights: { clock: HOUR, open: 1, bearing: SUN },
-    marks: { start: mark(0, PLANK.y, PLANK.z0 + 1.5, 0), roof: mark(2.4, 0, 1, -Math.PI / 2) }, box: { min: { x: -4, y: -2, z: -7 }, max: { x: 4, y: 5, z: 7 } }, gone: -9,
+    marks: { start: mark(0, PLANK.y, PLANK.z0 + 1.5, 0), roof: mark(2.4, 0, 1, -Math.PI / 2) }, box: { min: { x: -4, y: -2, z: -7 }, max: { x: 4, y: 5, z: 7 } },
+    // (the two rails beside the car: they go by, but always stand there, and he was hidden behind one)
+    lens: [0.6, -2.6].map((z) => block(4.7, 5.25, -8, 14, z - 0.2, z + 0.2)), gone: -9,
     draw(_dt: number, between: number) { share = between; round.position.y = down(between); },
   };
 };
