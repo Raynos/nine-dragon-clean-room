@@ -394,6 +394,12 @@ meet. Hui 許 Xǔ and 徐 Xú would be close, so Tsui is 崔 Cuī.
 | cut hat          | 缺角帽 (?)    | quējiǎo mào    | a hat with a corner      |
 |                  |               |                | gone. Not 破帽, "shabby  |
 |                  |               |                | hat"                     |
+| gold leaf        | 金箔 (?)      | jīnbó          | the gold beater's sign   |
+| paper offerings  | 紙紮 (?)      | zhǐzhā         | paper houses and money,  |
+|                  |               |                | burnt for the dead       |
+| coffin shop      | 長生店 (?)    | chángshēngdiàn | shop of long life, the   |
+|                  |               |                | polite old word          |
+| incense          | 香 (?)        | xiāng          | the coil maker's sign    |
 
 The Red Door keeps its English name. In Chinese always write the block or the
 theatre in full, never 紅門 alone.
