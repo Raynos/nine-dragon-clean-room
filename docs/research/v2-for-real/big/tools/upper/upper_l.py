@@ -268,7 +268,7 @@ def openings():
             a0=c1
     DR[:]=[r for i,r in enumerate(DR) if i not in gone]+new; print('parapets taken away between two floors of one height, or opened:',n)
 HUTS=((-226.8,75.,69.3),)                                 # it shut 1,459 m2 of Gold Street's north end in
-EXITS=(('u.clW33s.15',-.55,.5,-1.5,2.7),('u.clW33s.15',-2.5,-.6,1.9,2.9),('u.clW33s.15',-2.5,-1.8,2.9,9.))      # past the corner of a shop on Gold Street: a sign and a bush shut 30 homes in
+EXITS=(('u.clW33s.15',-.55,.5,-1.5,1.1),('u.clW33s.15',-2.7,-.6,-.1,1.1),('u.clW33s.15',-2.7,-1.8,.2,9.))      # past the corner of a shop on Gold Street, over the plate of goldstep(): a rail, a sign and a bush shut 91 floors in
 def clearways():
     """nothing painted hangs or stands in a stair or on a link of mine: every small painted thing between knee and 1.95 m over the steps, and 0.8 m past both ends, is taken away. Built pieces stay, and stepcheck.py names them"""
     for x,y,z in HUTS:                                       # a painted hut that leaves less than 0.9 m between itself and the edge goes as a whole, floor, walls, roof and awning
@@ -389,6 +389,17 @@ def ledgepath():
         g=f.by(a+L*(j+.5),-D/2-1.45); bx('slab',f'u.ledgepath{j}',g,0,0,y-.45,y+.02,L-.02,2.5,on='rock',mat=2,col=PAVE,g=f'u.ledgepath{j}',dist=18,walk=True,cliff=('W',sW(g(0,0)[1])),strong='steel',clear=['u.W4h1l1*'])
         realrail(f'u.ledgepath{j}.rl',g(-L/2+.05,-1.18),g(L/2-.05,-1.18),y,y,f'u.ledgepath{j}',18)
     print('way ledge path before u.W4h1l1:',round(b-a,1),'m')
+def goldstep():
+    """91 floors stand behind the last landing of the stair u.clW33s: it ends in a shop's wall on Gold Street. A plate before the shop's corner, on a block set on the slope, leads round it into the gap for the view, and so on to the street. The shop stays"""
+    i,j=IX.get('u.clW33s.15'),IX.get('u.goldlip15')
+    if i is None or j is None: return
+    q,s=P[i],P[j]; y=75.; front=s['c'][0]+s['size'][2]/2; side=s['c'][2]-s['size'][0]/2; z1=q['c'][2]-q['size'][0]/2+.03; z0=z1-2.1; x1=front+1.55; x0=front-1.2
+    if not(z0+1.1<side<z1 and x1>front+1.2): print('WAY gold step: the shop or the landing stands elsewhere now'); return
+    id='u.goldstep'; f=F((x0+x1)/2,(z0+z1)/2,q['yaw']); g=F(front-.2,(z0+z1)/2,q['yaw'])
+    bx('foundation',id+'.pad',g,0,0,71.3,y-.45,1.9,1.4,on='rock',col=CONC,g=id,dist=18)
+    bx('slab',id,f,0,0,y-.45,y,2.1,x1-x0,on=[id+'.pad'],mat=2,col=PAVE,g=id,dist=18,walk=True,strong='steel',clear=['u.clW33s*','u.goldlip15*'])
+    realrail(id+'.rl0',(x1-.08,z0+.06),(x1-.08,z1-.1),y,y,id,18); realrail(id+'.rl1',(x1-.08,z0+.06),(front+.1,z0+.06),y,y,id,18)
+    print('way gold step: past the corner of u.goldlip15, free before its wall',round(x1-front,2),'m')
 def studio_in():
     """M13, M19: Shing's studio over Goodnight Bridge: a steel stair from the bridge's street up to the west porch, the door, and behind it the great empty hall, 62 x 16 m and 11 m high"""
     if 'u.studio.stage' not in IX: return
@@ -417,7 +428,7 @@ def carpplates():
 def inside_(q,x,z):
     g=math.radians(q['yaw']); dx,dz=x-q['c'][0],z-q['c'][2]; return abs(dx*math.cos(g)-dz*math.sin(g))<q['size'][0]/2 and abs(dx*math.sin(g)+dz*math.cos(g))<q['size'][2]/2
 def ways_late():
-    cloudstair(); _A.clear(); studio_in(); _A.clear(); streetstairs(); _A.clear(); ledgepath(); _A.clear()
+    cloudstair(); _A.clear(); studio_in(); _A.clear(); streetstairs(); _A.clear(); ledgepath(); _A.clear(); goldstep(); _A.clear()
     """the same, on to the landings of the wall stairs: those are only built in the skeleton's last step"""
     sl=lambda pre,y0,y1:[q for q in P if q['kind']=='slab' and not q.get('ends3') and any(q['id'].startswith(p) for p in pre) and y0<=_top(q)<=y1]
     goldhead()
