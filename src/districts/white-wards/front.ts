@@ -54,7 +54,7 @@ function skin(k: Kit, f: Front, far: boolean): void {
   for (const h of low.slice(1)) { window(s, { at: [h[0], h[1]], wide: h[2] - h[0], tall: h[3] - h[1], lit: f.kind === 'open' ? 0 : 0.85, room: ROOMS.corridor, tint: [2, 1.96, 1.75], panes: 2 }); }
 }
 /** a cold tube under a white hood at the height of a lintel, and what it gives */
-function strip(k: Kit, x: number, y: number, wide: number, power = 6): void { k.s.box([x - wide / 2, y, 0.02], [x + wide / 2, y + 0.07, 0.2], W.enamel, { bevel: 0.012 }); k.glow.cold.tube([[x - wide / 2 + 0.05, y - 0.02, 0.11], [x + wide / 2 - 0.05, y - 0.02, 0.11]], 0.024, { scan: 'plain', tint: [1, 1, 1] }, 6, true); k.s.lamp({ at: [x, y - 0.35, 1.0], colour: L.cold, power, reach: 7.5, kind: 'lamp' }); }
+function strip(k: Kit, x: number, y: number, wide: number, power = 6): void { k.s.box([x - wide / 2, y, 0.02], [x + wide / 2, y + 0.07, 0.2], W.enamel, { bevel: 0.012 }); k.glow.cold.tube([[x - wide / 2 + 0.05, y - 0.02, 0.11], [x + wide / 2 - 0.05, y - 0.02, 0.11]], 0.024, { scan: 'plain', tint: [1, 1, 1] }, 6, true); k.s.lamp({ at: [x, y - 0.35, 1.7], colour: L.cold, power, reach: 8.5, kind: 'lamp' }); }
 /** A clinic's blind: stripes of white and one colour on two arms, thin enough that day comes through. The wall is at z 0 */
 function blind(s: Shape, { wide, out, drop, tint, far }: { wide: number; out: number; drop: number; tint: RGB; far: boolean }): void {
   const n = Math.max(4, Math.round(wide / 0.3)), rows = far ? 1 : 4, y = (t: number, x: number): number => -drop * t - Math.sin(t * Math.PI) * 0.045 * (0.6 + 0.4 * Math.cos(x * 5)), plain: RGB = [0.82, 0.84, 0.78];
@@ -76,7 +76,7 @@ function over(k: Kit, x: number, y: number, z: number, size: number, draw: () =>
   along(k, [x, y, z], 90, draw); for (const q of [-1, 1]) s.lamp({ at: [x + q * 0.9, y + size / 2, z], colour, power: 8, reach: 7, kind: 'sign' });
 }
 /** what is behind and before each of the first street's fronts */
-const OCHRE: Paint = { scan: 'plain', tint: [0.95, 0.58, 0.07], wet: 0.12 }, BOARD: Paint = { scan: 'plain', tint: [0.003, 0.055, 0.057], wet: 0.4, glow: 0.05 }, EDGE: Paint = { scan: 'plain', tint: [0.02, 0.045, 0.047], wet: 0.4 }, BAR: Paint = { ...W.frame, tint: [0.13, 0.185, 0.18] };
+const OCHRE: Paint = { scan: 'plain', tint: [1.3, 0.82, 0.12], wet: 0.12 }, BOARD: Paint = { scan: 'plain', tint: [0.003, 0.055, 0.057], wet: 0.4, glow: 0.05 }, EDGE: Paint = { scan: 'plain', tint: [0.02, 0.045, 0.047], wet: 0.4 }, BAR: Paint = { ...W.frame, tint: [0.13, 0.185, 0.18] };
 const KETTLE: Paint = { scan: 'plain', tint: [0.66, 0.42, 0.17], metal: 1, wet: 0.6 };
 const INSIDE: Readonly<Record<number, (k: Kit) => void>> = {
   // the head of the bridge: two pillars of tile, the board of the ring over them
@@ -144,7 +144,7 @@ export function front(k: Kit, f: Front, far = false, within = INSIDE[f.bay]): vo
       if (f.kind === 'shut') s.at([mid, 0, 0], 0, () => shutFront(s, { wide, high: h[3], tint: [0.95, 1.12, 1.1] })); if (f.kind === 'door') s.at([mid, 0, 0], 0, () => door(s, { open: false, tint: [1.6, 2, 1.8], lamp: L.home }));
       if (f.kind === 'pane') { s.pane({ at: [h[0], 0.95, -0.2], wide, tall: h[3] - 0.95, room: f.room ?? ROOMS.goods, lit: 0.95 }); s.box([h[0], 0, -0.3], [h[2], 0.9, -0.02], W.jade); s.box([h[0] - 0.04, 0.9, -0.22], [h[2] + 0.04, 0.96, 0.12], W.chrome, { bevel: 0.012 }); frame(s, [h[0], 0.95, h[2], h[3]], 3); s.lamp({ at: [mid, 2.1, 0.5], colour: L.home, power: 14, reach: 5.5, kind: 'room' }); }
       if (f.cloth) s.at([mid, h[3] + 0.36, 0.02], 0, () => blind(s, { wide: wide + 0.35, out: far ? 1.1 : 1.4, drop: 0.46, tint: f.cloth!, far }));
-      if (!far) strip(k, f.kind === 'glass' ? 0 : 1.55, f.kind === 'gate' || f.kind === 'yard' ? 4.72 : 3.18, f.kind === 'glass' ? 2.6 : 1.1, f.kind === 'glass' ? 8 : 6); else if (f.bay % 2) s.lamp({ at: [0, 3, 1.2], colour: f.bay % 4 ? L.home : L.cold, power: 13, reach: 8, kind: 'lamp' });
+      if (!far) strip(k, f.kind === 'glass' ? 0 : 1.55, f.kind === 'gate' || f.kind === 'yard' ? 4.72 : 3.18, f.kind === 'glass' ? 2.6 : 1.1, f.kind === 'glass' ? 8 : 9); else if (f.bay % 2) s.lamp({ at: [0, 3, 1.2], colour: f.bay % 4 ? L.home : L.cold, power: 13, reach: 8, kind: 'lamp' });
     }
     if (!far) within?.(k);
   });

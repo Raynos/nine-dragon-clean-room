@@ -15,7 +15,7 @@ export function bare(s: Shape, glow: Shape, o: { deep: number; high?: number; li
   // (each from its left end to its right, as one sees it from inside)
   wall([-a, 0, z0], [-b, 0, z1]); wall([-b, 0, z1], [b, 0, z1]); wall([b, 0, z1], [a, 0, z0]);
   for (let z = o.deep > 4 ? -1.6 : -1.1; z > z1 + 0.8; z -= 1.25) { s.box([-0.92, h - 0.07, z - 0.04], [0.92, h - 0.02, z + 0.04], W.frame); glow.tube([[-0.9, h - 0.095, z], [0.9, h - 0.095, z]], 0.018, white, 6, true); }
-  for (const z of [Math.max(-1.7, z1 * 0.45), z1 * 0.72]) s.lamp({ at: [0, h - 0.7, z], colour: o.warm ? [1, 0.8, 0.58] : [0.66, 1, 0.97], power: (o.warm ? 7 : 6.6) * (o.lit ?? 1), reach: 5.2, kind: 'room', inside: true });
+  for (const z of [Math.max(-1.5, z1 * 0.4), z1 * 0.58]) s.lamp({ at: [0, h - 0.7, z], colour: o.warm ? [1, 0.8, 0.58] : [0.66, 1, 0.97], power: (o.warm ? 7 : 6.6) * (o.lit ?? 1), reach: 5.2, kind: 'room', inside: true });
 }
 const SHEET: Paint = { scan: 'plain', tint: [0.085, 0.29, 0.33] }, WOOL: Paint = { scan: 'plain', tint: [0.56, 0.58, 0.46] }, SKINS = [[0.44, 0.27, 0.18], [0.32, 0.18, 0.11], [0.52, 0.35, 0.25]] as const;
 /** Somebody in a bed of the art set, on his back, a rubber mask over the face: a blue-green sheet, a folded blanket over the feet. Head at -x, the mattress' top at .68 */

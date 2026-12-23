@@ -7,8 +7,8 @@ import { zone } from '../../src/districts/white-wards/zone';
 import { cut } from '../../src/zone/city/shapes';
 
 const made = shapes({ phone: false }), { solids } = made.ground, half = (y: number, w: number): number => 2 * Math.atan2(y, w);
-/** is there something solid of ours within `r` of a man of 1.75 m standing there? */
-const hit = (x: number, y: number, z: number, r = 0.3): boolean => solids.some((b) => { const a = b.rot ? half(b.rot.y, b.rot.w) : 0, dx = x - b.x, dz = z - b.z, u = dx * Math.cos(a) - dz * Math.sin(a), v = dx * Math.sin(a) + dz * Math.cos(a); return Math.abs(u) < b.hx + r && Math.abs(v) < b.hz + r && y + 0.25 < b.y + b.hy && y + 1.75 > b.y - b.hy; });
+/** is there something solid of ours within `r` of a man of 1.75 m standing there? (An unseen edge over a rail holds him alone, and nobody else) */
+const hit = (x: number, y: number, z: number, r = 0.3): boolean => solids.some((b) => { if (b.edge) return false; const a = b.rot ? half(b.rot.y, b.rot.w) : 0, dx = x - b.x, dz = z - b.z, u = dx * Math.cos(a) - dz * Math.sin(a), v = dx * Math.sin(a) + dz * Math.cos(a); return Math.abs(u) < b.hx + r && Math.abs(v) < b.hz + r && y + 0.25 < b.y + b.hy && y + 1.75 > b.y - b.hy; });
 
 describe('White Wards', () => {
   it('costs no more than a district may', () => {
@@ -26,6 +26,11 @@ describe('White Wards', () => {
   it('has the walk free from the bridge in the west up to the white door, and a rail along the hollow', () => {
     for (let bay = -12; bay < 13; bay++) for (const x of [-2, -1, 0, 1, 2]) { const p = on(bay, x, 0, 2.6); expect(hit(p[0], p[1], p[2]), `bay ${bay} at ${x}`).toBe(false); }
     for (let bay = -12; bay <= 13; bay++) for (const x of [-3, -1.5, 0]) { const p = on(bay, x, 0, 4.35); expect(hit(p[0], p[1], p[2], 0.05), `rail ${bay} at ${x}`).toBe(true); }
+  });
+  it('holds him over the whole rail: the unseen edge of each bay crosses the next one, with no gap to slide through', () => {
+    const lines = solids.filter((b) => 'edge' in b && b.edge).map((b) => { const c = 1 - 2 * b.rot!.y ** 2, s = 2 * b.rot!.y * b.rot!.w; return [[b.x - c * b.hx, b.z + s * b.hx], [b.x + c * b.hx, b.z - s * b.hx]] as const; }); expect(lines.length).toBe(47);
+    const side = (a: readonly number[], b: readonly number[], p: readonly number[]): number => (b[0]! - a[0]!) * (p[1]! - a[1]!) - (b[1]! - a[1]!) * (p[0]! - a[0]!);
+    for (let i = 1; i < lines.length; i++) { const [a, b] = lines[i - 1]!, [c, d] = lines[i]!; expect(side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0, `edge ${i - 1} and the next`).toBe(true); }
   });
   it('gives its gang a floor of its own, for the city\'s ways end before the yard', () => {
     for (const c of zone.camps) { expect(c.roof, c.id).toBeDefined(); const { min, max } = c.roof!; for (const f of c.bands.flat()) for (const k of ['x', 'y', 'z'] as const) { expect(f.at[k]).toBeGreaterThan(min[k]); expect(f.at[k]).toBeLessThan(max[k]); } }

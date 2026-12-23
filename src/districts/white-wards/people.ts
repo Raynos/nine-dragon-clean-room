@@ -13,7 +13,7 @@ const climb = (from: number, to: number, z: number): Vec[] => { const out: Vec[]
 const goes = (id: string, along: Vec[], pace: number, more: Partial<Goes> = {}): Goes => ({ id, along, pace, dry: true, ...more });
 
 /** coats for a queue that shall not be one brown wall */
-const PLUM: Dye = { coat: [0.19, 0.041, 0.074], trim: [0.09, 0.02, 0.04], legs: [0.05, 0.045, 0.06] }, SLATE: Dye = { coat: [0.089, 0.185, 0.254], trim: [0.045, 0.09, 0.13], legs: [0.05, 0.05, 0.06] }, COAL: Dye = { coat: [0.05, 0.075, 0.085], trim: [0.025, 0.035, 0.04], legs: [0.05, 0.05, 0.055] }, UMBER: Dye = { coat: [0.11, 0.09, 0.062], trim: [0.05, 0.042, 0.03], legs: [0.045, 0.05, 0.07] }, SAND: Dye = { coat: [0.5, 0.36, 0.24], trim: [0.26, 0.17, 0.1], legs: [0.09, 0.07, 0.055] };
+const PLUM: Dye = { coat: [0.12, 0.042, 0.06], trim: [0.09, 0.02, 0.04], legs: [0.05, 0.045, 0.06] }, SLATE: Dye = { coat: [0.06, 0.105, 0.14], trim: [0.045, 0.09, 0.13], legs: [0.05, 0.05, 0.06] }, COAL: Dye = { coat: [0.05, 0.075, 0.085], trim: [0.025, 0.035, 0.04], legs: [0.05, 0.05, 0.055] }, UMBER: Dye = { coat: [0.11, 0.09, 0.062], trim: [0.05, 0.042, 0.03], legs: [0.045, 0.05, 0.07] }, SAND: Dye = { coat: [0.5, 0.36, 0.24], trim: [0.26, 0.17, 0.1], legs: [0.09, 0.07, 0.055] };
 export const people: People = {
   stands: [
     // before the chemist's; the queue for the ward, in one line along its glass, a pair of painted soles for each (front.ts)

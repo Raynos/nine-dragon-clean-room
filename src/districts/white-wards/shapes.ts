@@ -7,7 +7,7 @@ import { Shape, type V3 } from '../../look/parts/shape';
 import type { Drawn, Shapes } from '../../zone/city/shapes';
 import { BELOW, STANDING, WITHIN } from './below';
 import { FRONTS, farFronts, front, mouth, type Front, type Kit } from './front';
-import { RAIL, TOP, clothe, rail } from './tower';
+import { RAIL, TOP, clothe, rail, porch, porchSolids } from './tower';
 import { HALF, RAD, aside, on, turnOf } from './where';
 
 /** a solid box in a bay's own metres */
@@ -30,14 +30,17 @@ const STANDS: readonly (readonly [bay: number, x0: number, x1: number, y: number
 export function solids(first = false): Solid[] {
   const { x0, x1, z } = RAIL, out = (first ? FRONTS : [...BELOW, ...FRONTS]).flatMap(frontSolids);
   for (const [bay, a, b, y, c, d] of first ? STANDS : [...STANDS, ...STANDING]) out.push(block(bay, a, b, 0, y, c, d));
+  for (const [ax, bx, ay, by, az, bz] of porchSolids) out.push({ x: (ax + bx) / 2, y: (ay + by) / 2, z: (az + bz) / 2, hx: (bx - ax) / 2, hy: (by - ay) / 2, hz: (bz - az) / 2, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' });
   // the rail reaches under its own floor, so that nothing is open where the next bay stands higher
   for (let bay = -24; bay < 23; bay++) out.push(block(bay, x0 - 0.05, x1 + 0.1, -1.1, 1.15, z - 0.06, z + 0.06));
+  // and over all of it an unseen edge that holds him alone, or a leap at a run takes him over: tools/zone/rails.mjs passes over a rail as deep as this one. Each runs on to where it meets the next bay's (x 2.19), or he slides out between the two
+  for (let bay = -24; bay < 23; bay++) out.push({ ...block(bay, x0 - 0.05, 2.35, 1, 9, z - 0.06, z + 0.06), edge: 1 });
   return out;
 }
 export const shapes = (({ phone, first = false }: { readonly phone: boolean; readonly first?: boolean }): Drawn => {
   const tower = new Shape(), street = new Shape(), rooms = new Shape(), far = new Shape(), cloth = new Green(), light: Turned[] = [], glow = { air: new Shape(), cold: new Shape(), tooth: new Shape(), eye: new Shape(), foot: new Shape() };
   clothe(tower, light); for (const f of FRONTS) front({ s: f.kind === 'open' || f.kind === 'glass' || f.kind === 'yard' ? rooms : street, glow } satisfies Kit, f);
-  if (!first) for (const f of BELOW) front({ s: f.kind === 'open' || f.kind === 'yard' ? rooms : street, glow }, f, false, WITHIN[f.bay]); farFronts({ s: far, glow }, first ? -1 : -12);
+  if (!first) for (const f of BELOW) front({ s: f.kind === 'open' || f.kind === 'yard' ? rooms : street, glow }, f, false, WITHIN[f.bay]); farFronts({ s: far, glow }, first ? -1 : -12); porch(street);
   for (let bay = -24; bay < 23; bay++) rail(bay >= (first ? -1 : -12) && bay <= 13 ? street : far, bay, bay < (first ? -3 : -14) || bay > 15);
   // sheets and gowns over the hollow, from rail to rail, always aslant and never through its middle; and on canes under the upper windows
   const up = (bay: number, y: number): V3 => on(bay, 0, y, 4.2);

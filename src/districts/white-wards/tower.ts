@@ -6,7 +6,7 @@ import { ROOMS } from '../../look/parts/panes';
 import { balcony, cooler, pipes, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { P } from '../../one/m4/paints';
-import { W } from './paint';
+import { L, W } from './paint';
 import { RAD, STEP, floorOf, on, turnOf } from './where';
 import tower from './tower.json';
 
@@ -16,7 +16,7 @@ type Row = readonly [x: number, y: number, z: number, long: number, high: number
 export function bayOf(x: number, y: number, z: number): number { const b = Math.floor((((Math.atan2(z, x) / RAD) % 360) + 360) % 360 / 15); return b + 24 * Math.round((y - floorOf(b)) / 23); }
 
 /** white where the clinics are, and every home in a paint of its own */
-const WORN: Paint = { scan: 'plain', tint: [0.42, 0.43, 0.3], wet: 0.15, grime: 0.45 };
+const WORN: Paint = { scan: 'plain', tint: [0.72, 0.71, 0.52], wet: 0.15, grime: 0.35 };
 const HOMES: readonly Paint[] = [{ ...P.pink, tint: [2, 1.5, 1.35], grime: 0.3 }, { ...P.teal, tint: [1.7, 2, 1.8], grime: 0.3 }, { ...P.plaster, tint: [2, 1.75, 1.2], grime: 0.3 }, { ...P.plaster, tint: [1.9, 2, 1.9], grime: 0.25 }, { ...P.pink, tint: [2, 1.9, 1.1], grime: 0.3 }, { ...P.plaster, tint: [1.2, 1.7, 2], grime: 0.3 }];
 function homes(s: Shape, light: Turned[]): void {
   const rooms = [ROOMS.living, ROOMS.bedroom, ROOMS.kitchen, ROOMS.workshop];
@@ -55,6 +55,19 @@ export function walls(s: Shape, light: Turned[]): void {
     if (slab || fin || ring) light.push({ x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, yaw: turn * RAD });
   }
   for (const [x, y, z, l, h, w, turn] of tower.steps as unknown as Row[]) s.at([x, y, z], turn, () => { s.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], W.step, { bevel: 0.015 }); /* (its edge was painted once: worn through where they tread) */ if (l < 0.5) for (let i = 0, z = -w / 2 + 0.02; z < w / 2 - 0.05; i++) { const n = hash2(Math.round(x * 90 + y * 700), i), end = Math.min(w / 2 - 0.02, z + 0.35 + n * 1.1); s.box([-l / 2 - 0.004, h / 2 - 0.045, z], [-l / 2 + 0.05 + n * 0.035, h / 2 + 0.004, end], WORN); z = end + (n > 0.45 ? 0.12 : 0.02); } });
+}
+/** The porch between the great arch and the covered way to the bridge: the city's floor ends in the open there, 30 m up. A wall with a barred window on each
+ *  side, and a roof. Metres from the tower's middle: [x0, x1, y0, y1, z0, z1]. Solid as they stand here */
+const PORCH = { y: 6.74, high: 3.68, z0: 28.5, z1: 32.1, sill: 1.35, head: 2.55, from: 29.15, to: 30.35 } as const, SIDES = [[-6.8, -6.64], [-1.16, -1.0]] as const;
+export const porchSolids: readonly (readonly [number, number, number, number, number, number])[] = [...SIDES.map(([a, b]) => [a, b, PORCH.y - 0.4, PORCH.y + PORCH.high, PORCH.z0, PORCH.z1] as const), [-6.9, -0.9, PORCH.y + PORCH.high, PORCH.y + PORCH.high + 0.16, PORCH.z0, PORCH.z1]];
+export function porch(s: Shape): void {
+  const { y, high, z0, z1, sill, head, from, to } = PORCH;
+  for (const [a, b] of SIDES) {
+    s.box([a, y - 0.4, z0], [b, y + 1.2, z1], W.jade); s.box([a - 0.01, y + 1.2, z0], [b + 0.01, y + 1.26, z1], W.line); s.box([a, y + 1.26, z0], [b, y + sill, z1], W.tile); s.box([a, y + sill, z0], [b, y + head, from], W.tile); s.box([a, y + sill, to], [b, y + head, z1], W.tile); s.box([a, y + head, z0], [b, y + high, z1], W.tile);
+    const m = (a + b) / 2; for (const h of [sill, head]) s.box([a - 0.03, y + h - 0.03, from - 0.03], [b + 0.03, y + h + 0.03, to + 0.03], W.iron); for (let i = 1; i < 7; i++) { const z = from + ((to - from) * i) / 7; s.tube([[m, y + sill, z], [m, y + head, z]], 0.014, W.iron, 6); }
+  }
+  s.box([-6.9, y + high, z0], [-0.9, y + high + 0.16, z1], W.high);
+  s.box([-4.0, y + high - 0.3, 28.9], [-3.8, y + high, 29.1], W.frame, { bevel: 0.02 }); s.box([-3.98, y + high - 0.36, 28.92], [-3.82, y + high - 0.3, 29.08], { scan: 'plain', tint: L.home, glow: 0.7 }); s.lamp({ at: [-3.9, y + high - 0.7, 28.4], colour: L.home, power: 9, reach: 7, kind: 'lamp' });
 }
 /** The rail along the hollow, bay by bay: chrome over a pane of wire, a wooden rail for the hand of whoever walks badly. Solid: `rails` */
 export const RAIL = { x0: -3.55, x1: 0.8, z: 4.33, high: 1.12 } as const;
