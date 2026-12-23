@@ -13,17 +13,17 @@ import { quits, type Act, type Grip, type Mind, type OwnKind, type Shown } from 
 
 const DT = M.tick, THIRD = 1 / 3;
 export const FOK = {
-  /** he keeps so far off in the dark (m), and goes round at that pace (m/s); and to a lamp at this one */
-  keeps: 3.9, pace: 1.5, comes: 2.7,
+  /** he keeps so far off in the dark (m), and goes round at that pace (m/s); and to a lamp at this one; to a window he hurries, for it is his street */
+  keeps: 3.9, pace: 1.5, comes: 2.7, hurries: 4.4,
   /** a lamp is left alone when he is so far from it (m), for so long (s); so near to one that is out he takes it up again (m) */
   alone: 2.3, left: 0.5, takes: 1.3,
   /** s he looks both ways, and s he bends over it; in round three s before a window */
-  looks: 0.9, bends: [3.2, 3, 3.2], /** s he stands in his own light when it met nobody, and when it did */ glares: 3, dazzles: 1.1,
+  looks: [0.9, 0.9, 0.45], bends: [3.2, 3, 3.2], /** s he stands in his own light when it met nobody, and when it did */ glares: 3, dazzles: 1.1,
   /** s the hero sees nothing after it; and s the hot tin ticks */ blind: 1.5, ticks: 5, each: 0.45,
   /** what gets through: in the dark, after a blow of his, and at a lamp; the first heavy one there */
   dark: 0.22, spent: 0.6, tells: 1.45, heavy: 1.25,
   /** s between two blows out of the dark, in each round; and so many of them before his lamp */
-  rests: [1.5, 1.2, 1.7], blows: 2, windows: 5,
+  rests: [1.5, 1.2, 2.3], blows: 2, windows: 5,
   eases: [0.82, 0.6, 0.38],
 } as const;
 /** by round: what brings him into a light */
@@ -90,11 +90,11 @@ export class Fok implements Mind {
     const { f, b } = this, h = this.hero, d = Math.hypot(h.x - f.pos.x, h.z - f.pos.z), to = this.goal;
     if (this.state === 'glares') { b.face(h, 1.5); if (this.t > this.until) { this.wait = 1; this.is('dark'); } return true; }
     if (this.state === 'bends') { if (to) b.face(to, 5); if (this.t > FOK.bends[this.round - 1]! || (this.round === 3 && f.hp <= this.floor && this.t > 0.4)) this.leaves(); return true; }
-    if (this.state === 'looks') { b.face(to ?? h, 2); if (!to) this.is('dark'); else if (this.t > FOK.looks) this.is('bends'); return true; }
+    if (this.state === 'looks') { b.face(to ?? h, 2); if (!to) this.is('dark'); else if (this.t > FOK.looks[this.round - 1]!) this.is('bends'); return true; }
     if (to && (this.state === 'comes' || this.apart > FOK.left)) {
       // (whoever waits beside it is seen, and he stays where he is)
       if (this.apart <= 0) { this.is('dark'); this.wait = Math.max(this.wait, 0.4); }
-      else { this.is('comes'); const l = Math.hypot(to.x - f.pos.x, to.z - f.pos.z); b.face(to, 6); if (l < 1.05 || (this.t > 6 && l < 2)) this.is('looks'); else if (!b.go(to, FOK.comes)) b.step((to.x - f.pos.x) / l, (to.z - f.pos.z) / l, FOK.comes); return true; }
+      else { this.is('comes'); const l = Math.hypot(to.x - f.pos.x, to.z - f.pos.z); b.face(to, 6); if (l < 1.05 || (this.t > 6 && l < 2)) this.is('looks'); else if (!b.go(to, this.round === 3 ? FOK.hurries : FOK.comes)) b.step((to.x - f.pos.x) / l, (to.z - f.pos.z) / l, FOK.comes); return true; }
     }
     b.face(h, 6); if (this.wait <= 0 && d < FOK_BLOWS.stave.from[1]) {
       const id = this.round === 2 && this.n >= FOK.blows ? 'glare' : this.n % 2 ? 'sweep' : 'stave'; b.rest(id, 0); if (b.ask(id, { blind: true })) { this.wait = FOK.rests[this.round - 1]!; return true; }
