@@ -22,6 +22,8 @@ export const GABLES = HOUSES.map(({ x, z, hx, hz, top }) => ({ min: { x: x - hx 
 export const PAINTED = [{ min: { x: 174, y: 395.05, z: -169.3 }, max: { x: 205, y: 407.3, z: -98.2 } }, { min: { x: 166, y: 395.08, z: -169 }, max: { x: 174, y: 399, z: -134.6 } }, { min: { x: 167, y: 395.08, z: -125 }, max: { x: 174, y: 399, z: -98.2 } }];
 /** the engine house at the street's north end, with the great wind engine on its roof */
 export const ENGINE = { x: 179.8, z: -174.2, hx: 5.6, hz: 5.2, top: 419.7, /** the slab on it, between the engine's four legs */ deck: 420.8 } as const;
+/** the counter of the tea house on the street: the middle of its front, on w3 */
+export const TEA = { x: 176.5, z: -136.45 } as const;
 /** The street's middle line, 7 m wide: it bends inland towards the south */
 export const LINE: readonly (readonly [x: number, z: number])[] = [[170.3, -178], [170.2, -167.9], [170.3, -160.3], [170.6, -152.2], [171.1, -144.2], [172.2, -136.2], [173.2, -128.3], [174.1, -121], [175.9, -114.3], [177.2, -107.7], [178.3, -101.4]];
 export const HALF = 3.5;

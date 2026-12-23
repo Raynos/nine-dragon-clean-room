@@ -25,7 +25,7 @@ function walls(b: Block, h: House, i: number): void {
   side([x0, z0], [x0, z1], shop ? STREET + FLOOR : GROUND, .9, 0); side([x1, z1], [x1, z0], GROUND, .5, 1); side([x0, z1], [x1, z1], next(1), .5, 2); side([x1, z0], [x0, z0], next(-1), .5, 3);
   if (!shop) return;
   // the street's side below: a workshop that is open, and a door
-  const w = h.hz, open = i % 5 !== 2, wide = Math.min(4.4, w * 2 - 2.9), a = -w + .5;
+  const w = h.hz, open = i !== 4, wide = Math.min(4.4, w * 2 - 2.9), a = -w + .5;
   b.at([x0, STREET, h.z], -90, () => {
     wallWith(b.walls, [-w, 0, w, FLOOR], [[a, .06, a + wide, 2.66], [w - 1.75, .06, w - .65, 2.4]], mod(PLASTER, i), .3); b.walls.box([-w, FLOOR - .22, 0], [w, FLOOR, .14], DARK, { bevel: .02 });
     b.hang('shop', [a + wide / 2, .06, 0], 0, { seed: 60 + i * 7, wide, high: 2.6, open, trade: mod(['tailor', 'hardware', 'tea', 'electric'] as const, i) }); b.hang('door', [w - 1.2, .06, 0], 0, { seed: 91 + i, wide: 1.1, high: 2.34 });

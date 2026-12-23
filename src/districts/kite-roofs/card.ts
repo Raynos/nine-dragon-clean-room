@@ -11,7 +11,7 @@
 //   not here   neon, crowds, traffic
 //   next to    The Four Towers, Cloud Gardens (from x 205 on), and the kite ridge north of the engine house, which is its second piece
 import type { Card } from '../../zone/city/district';
-import { ENGINE, FOLDS, GABLES, PAINTED, STREET, middle, on } from './where';
+import { ENGINE, FOLDS, GABLES, PAINTED, STREET, TEA, middle, on } from './where';
 
 const street = (z: number, turn: number, off = 0) => on(middle(z) + off, STREET, z, turn), SOUTH = 0, EAST = 90, NORTH = 180, WEST = 270;
 export const card: Card = {
@@ -29,6 +29,6 @@ export const card: Card = {
   stops: { stop: 'Kite Roofs' },
   spots: {
     rise: street(-150, NORTH, .6), stop: street(-163.6, SOUTH, 2.1), lip: street(-157, WEST, -1.6), court: on(188, 395, -147, EAST), lane: on(184, 395, -110.2, EAST), top: on(ENGINE.x, ENGINE.deck, ENGINE.z + 1.6, SOUTH),
-    shop: street(-141.5, EAST, 3), end: street(-104, NORTH), yard: on(188.4, 395, -128.4, SOUTH),
+    /** he drinks here, and she who makes it stands behind the counter (src/zone/open/food.ts) */ tea: on(TEA.x - 1.1, STREET, TEA.z, EAST), 'tea-keeper': on(TEA.x + .5, STREET, TEA.z, WEST), end: street(-104, NORTH), yard: on(188.4, 395, -128.4, SOUTH),
   },
 };

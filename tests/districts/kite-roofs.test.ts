@@ -11,6 +11,9 @@ import { BRIDGE, ENGINE, HALF, HOUSES, LINE, NET, STAIR, STREET, middle } from '
 import { hooks } from '../../src/districts/kite-roofs/hooks';
 import { FLIGHTS, STEPS, landingOf, stepOf } from '../../src/districts/kite-roofs/stair';
 import { people } from '../../src/districts/kite-roofs/people';
+import { COURSE } from '../../src/districts/kite-roofs/race';
+import { FOOT, zone } from '../../src/districts/kite-roofs/zone';
+import { Dash } from '../../src/life/dash';
 import { LOFTS, NETS, softsOf, solidsOf } from '../../src/districts/kite-roofs/solid';
 import { M } from '../../src/metrics';
 import { builtCity, type Packed } from '../../src/page/city-file';
@@ -126,5 +129,23 @@ describe('the street of the Kite Roofs', () => {
   });
   it('and nothing stands on the roofs but what is drawn there', () => {
     for (const h of HOUSES) { const all = city().filter((b) => Math.abs(b.y - h.top - 1.2) < b.hy); for (let u = -.9; u <= .9; u += .3) for (let v = -.9; v <= .9; v += .3) { const x = h.x + h.hx * u, z = h.z + h.hz * v; expect([h.id, u, v, all.filter((b) => inside(b, x, h.top + 1.2, z, .1)).length]).toEqual([h.id, u, v, 0]); } }
+  });
+});
+describe('what there is to do on the Kite Roofs', () => {
+  it('the race can be won: whoever flies from wind to wind comes through every hoop, by the game\'s own clock', async () => {
+    const f = await flies(COURSE.start, GUSTS.map((g) => g.id), ENGINE), dash = new Dash(COURSE, { best: {}, splits: {}, paid: {} } as never, { errand: () => ({ xp: 0, coins: 0 }), take: () => ({ xp: 0, coins: 0 }), person: { level: 17 } } as never, { day: () => 1 } as never);
+    for (const p of f.path) dash.tick(M.tick, p);
+    // (he comes down somewhere on the engine house, and walks to the finish from there)
+    const p = { ...f.h.pos }; expect(p.y).toBeGreaterThan(ENGINE.top); for (let i = 0; i < 90 && !dash.over; i++) { const dx = ENGINE.x - p.x, dz = ENGINE.z - p.z, l = Math.hypot(dx, dz) || 1; p.x += dx / l * 4 * M.tick; p.z += dz / l * 4 * M.tick; dash.tick(M.tick, p); }
+    if (process.env.KITE_LOG) console.log('race', dash.t.toFixed(1), dash.missed, dash.splits.map((t) => t.toFixed(1)).join(' '));
+    expect(dash.missed).toBe(0); expect(dash.next).toBe(COURSE.gates.length); expect(dash.over?.medal).not.toBeNull();
+  });
+  it('the gang stands on the street with room, away from where he comes in, drinks tea or meets people', () => {
+    const all = [...city(), ...solidsOf()], camp = zone.camps[0]!, far = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
+    for (const m of camp.bands.flat()) { const p = m.at; expect(all.some((b) => inside(b, p.x, p.y - .2, p.z))).toBe(true); expect(all.some((b) => inside(b, p.x, p.y + 1, p.z, .3))).toBe(false); expect(p.x > camp.box.min.x && p.x < camp.box.max.x && p.z > camp.box.min.z && p.z < camp.box.max.z).toBe(true); for (const q of ['tea', 'stop', 'rise', 'end'] as const) expect(far(p, zone.spots![q]!.at), q).toBeGreaterThan(11); }
+    for (const p of [...people.stands.map((s) => s.at), ...people.rounds.flatMap((r) => r.along)]) if (Math.abs(p.y - STREET) < 1) expect(far(p, FOOT)).toBeGreaterThan(9);
+  });
+  it('what is hidden lies on a floor, and the look-out has room', () => {
+    const all = [...city(), ...solidsOf(), ...softsOf()]; for (const f of [...zone.finds!.hidden, ...zone.finds!.views]) { const p = f.on!.at; expect([f.id, all.some((b) => inside(b, p.x, p.y - .12, p.z)), all.some((b) => inside(b, p.x, p.y + 1, p.z, .3))]).toEqual([f.id, true, false]); }
   });
 });

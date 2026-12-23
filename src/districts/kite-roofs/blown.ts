@@ -5,6 +5,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { positionLocal } from 'three/tsl';
 import { instanceIndex, sin, uniform, uv, vec3 } from '../../look/tsl';
 import { GUSTS, type Gust } from './air';
+import { COURSE } from './race';
 import { HALF, STREET, middle } from './where';
 
 const SCRAPS = 90, MASTS = 7, /** m: how high a mast is, and how long the ribbon that stands up from it */ MAST = 1.9, LONG = 4.6, /** streaks of dust in a column */ STREAKS = 16, luck = (n: number): number => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
@@ -38,12 +39,16 @@ export function blown(gusts: readonly Gust[] = GUSTS): Blown {
     const by = soft(); by.vertexColors = true; const kite = new THREE.Mesh(kiteShape(g.colour), by), line = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1, 4).translate(0, .5, 0), string); kite.scale.setScalar(1.9); kite.castShadow = true;
     const foot = mastsOf(g)[0] ?? { x: g.x, y: g.y0, z: g.z }; group.add(kite, line); return { g, kite, line, foot: new THREE.Vector3(foot.x, foot.y + MAST, foot.z), n: i * 2.3 };
   });
+  // the hoops of the race hang on wires, and each wire on a kite (their ends: src/zone/open/races.ts)
+  const held = COURSE.gates.filter((g) => g.flown).flatMap((g, i) => [-1, 1].map((e) => ({ x: g.at.x + Math.cos(g.yaw) * 4.6 * e, y: g.at.y + 3.1, z: g.at.z - Math.sin(g.yaw) * 4.6 * e, turn: g.yaw + Math.PI, n: i * 1.7 + e }))), paired = soft(); paired.vertexColors = true;
+  const small = new THREE.InstancedMesh(kiteShape(0xd8431f), paired, held.length); small.frustumCulled = false; small.castShadow = true; group.add(small);
   for (const x of [scraps, ribbons, poles]) { x.frustumCulled = false; x.castShadow = x === poles; group.add(x); }
   let s = 0; const to = new THREE.Vector3();
   const draw = (dt: number): void => {
     s += dt; t.value = s;
     gusts.forEach((g, i) => { const high = g.y1 - g.y0; for (let k = 0; k < SCRAPS; k++) { const n = i * SCRAPS + k, way = (luck(n) + s * g.lift * (.8 + luck(n + 900) * .4) / high) % 1, r = g.r * Math.sqrt(luck(n + 300)) * (.75 + .25 * Math.sin(way * 5 + n)), a = luck(n + 600) * 6.283 + way * 7, size = Math.min(1, way * 9, (1 - way) * 6); m.compose(at.set(g.x + Math.cos(a) * r, g.y0 + way * high, g.z + Math.sin(a) * r), q.setFromEuler(e.set(s * 3.1 + n, s * 2.3 + n * 2, n)), one.setScalar(size)); scraps.setMatrixAt(n, m); } }); one.setScalar(1); scraps.instanceMatrix.needsUpdate = true;
     gusts.forEach((g, i) => { const high = g.y1 - g.y0; for (let k = 0; k < STREAKS; k++) { const n = 5000 + i * STREAKS + k, way = (luck(n) + s * g.lift / high) % 1, a = luck(n + 600) * 6.283 + way * 2, d = g.r * (.35 + .6 * luck(n + 300)); dust.setMatrixAt(i * STREAKS + k, m.compose(at.set(g.x + Math.cos(a) * d, g.y0 + way * high, g.z + Math.sin(a) * d), q.setFromAxisAngle(up, a), one.setScalar(Math.min(1, way * 6, (1 - way) * 6)))); } }); one.setScalar(1); dust.instanceMatrix.needsUpdate = true;
+    held.forEach((h, i) => { small.setMatrixAt(i, m.compose(at.set(h.x, h.y + .3 + Math.sin(s * 1.1 + h.n) * .12, h.z), q.setFromEuler(e.set(-.5, h.turn + Math.sin(s * .6 + h.n) * .3, Math.sin(s * .9 + h.n) * .2)), one)); }); small.instanceMatrix.needsUpdate = true;
     for (const { g, kite, line, foot, n } of kites) { kite.position.set(g.x + Math.sin(s * .5 + n) * 1.6, g.y1 + 3 + Math.sin(s * .83 + n) * .8, g.z + Math.cos(s * .43 + n) * 1.6); kite.rotation.set(-.5 + Math.sin(s * 1.3 + n) * .1, Math.PI * .75 + Math.sin(s * .37 + n) * .5, Math.sin(s * .9 + n) * .22); to.copy(kite.position).sub(foot); const long = to.length(); line.position.copy(foot); line.quaternion.setFromUnitVectors(up, to.divideScalar(long)); line.scale.set(1, long, 1); }
   };
   draw(0); return { group, draw, end() { group.removeFromParent(); group.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); (o.material as THREE.Material).dispose(); } }); } };
