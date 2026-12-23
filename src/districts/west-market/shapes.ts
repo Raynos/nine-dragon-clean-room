@@ -20,7 +20,7 @@ const stops = (q: Flat): Solid => { const { yaw, ...b } = q; return { tone: 'wal
 /** The shops' lamps, which laid the whole row in one orange: half as strong, and the nearest to a dark shade hangs under it, cool */
 function shaded(lamps: readonly Lamp[]): Lamp[] {
   const under = new Map<Lamp, readonly number[]>(); for (const [s, q] of SHADES) { const at = spot(s, q, 2.2), far = (l: Lamp): number => Math.hypot(l.at[0] - at[0], l.at[2] - at[2]), l = lamps.filter((x) => x.kind === 'room' && x.power === 32 && !under.has(x)).sort((a, b) => far(a) - far(b))[0]; if (l && far(l) < 4) under.set(l, at); }
-  return lamps.map((l) => { const at = under.get(l); return at ? { ...l, at: [at[0]!, at[1]!, at[2]!], colour: [.56, .9, .8], power: 26, reach: 5 } : l.kind === 'room' && l.power === 32 ? { ...l, power: 18 } : l; });
+  return lamps.map((l) => { const at = under.get(l); return at ? { ...l, at: [at[0]!, at[1]!, at[2]!], colour: [.56, .9, .8], power: 26, reach: 5 } : l.kind === 'room' && l.power === 32 ? { ...l, power: 18 } : /* (on white tiles, and the lens stands in the shop when he turns his back to it) */ l.kind === 'room' && l.power === 34 && l.colour[2] > .9 ? { ...l, power: 15 } : l; });
 }
 /** what of ours one bumps into, stands on or hides behind */
 export function solidsOf(): Flat[] {

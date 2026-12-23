@@ -14,6 +14,8 @@ import { SIDE, TEXELS } from './round';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 export const NEAREST = 128;
+/** no nearer than this does a lamp grow brighter (m²): at a hand's breadth it had 25 times its strength, and leaves, awnings and the wall beside the lens burnt out to white */
+const CLOSE = 1.3;
 const ACROSS = 16;
 /** cells of the list, m, and how many lamps one can name */
 const CELL = 4, NX = 28, NY = 18, NZ = 28, NAMES = 24, WIDE = 224;
@@ -116,7 +118,7 @@ export class Near {
       const cx = l[o] / CELL - low[0], cy = l[o + 1] / CELL - low[1], cz = l[o + 2] / CELL - low[2], g = r / CELL, from = (c: number): number => Math.max(0, Math.floor(c - g)), to = (c: number, n: number): number => Math.min(n - 1, Math.floor(c + g)), off = (c: number, q: number): number => (c < q ? q - c : c > q + 1 ? c - q - 1 : 0);
       for (let z = from(cz), z1 = to(cz, NZ), y1 = to(cy, NY), x1 = to(cx, NX); z <= z1; z++) for (let y = from(cy); y <= y1; y++) for (let x = from(cx); x <= x1; x++) {
         const u = off(cx, x), v = off(cy, y), w = off(cz, z), dd = (u * u + v * v + w * w) / (g * g); if (dd >= 1) continue;
-        const cell = (z * NY + y) * NX + x, first = cell * NAMES, k = 1 - dd * dd, does = bright * k * k / Math.max(dd * r * r, 0.5); let at = count[cell];
+        const cell = (z * NY + y) * NX + x, first = cell * NAMES, k = 1 - dd * dd, does = bright * k * k / Math.max(dd * r * r, CLOSE); let at = count[cell];
         if (at === NAMES) { this.dropped++; at = 0; for (let q = 1; q < NAMES; q++) if (worth[first + q] < worth[first + at]) at = q; if (worth[first + at] >= does) continue; } else count[cell]++;
         names[first + at] = i + 1; worth[first + at] = does;
       }
@@ -138,7 +140,7 @@ export class Near {
         const A: N = this.numbers.element(who.sub(1)).toVar(), to: N = A.xyz.sub(p).toVar(), dd: N = dot(to, to).toVar(), rr: N = A.w.mul(A.w);
         If(dd.lessThan(rr), () => {
           const B: N = this.numbers.element(who.add(NEAREST - 1)).toVar(), w: N = dd.div(rr), fall: N = float(1).sub(w.mul(w)), lit: N = this.sees(to.negate(), B.w, dd);
-          light(normalize(to), B.rgb.mul(fall.mul(fall).div(max(dd, 0.04))).mul(lit));
+          light(normalize(to), B.rgb.mul(fall.mul(fall).div(max(dd, CLOSE))).mul(lit));
         });
       });
     });
