@@ -69,7 +69,8 @@ function hall(s: Shape): void {
     }
     for (const c of [-half + .22, -half * .31, half * .31, half - .22]) s.box([c - .22, Math.abs(c) > half * .5 ? 0 : front ? 4.6 : 7.4, -.02], [c + .22, high, .2], brick, { bevel: .03 });
     for (const y of [4.5, 11.6, 18.6]) if (front || y > 11) { s.box([-half - .06, y - .16, -.02], [half + .06, y + .16, .27], iron, { bevel: .02 }); for (let c = -half + .5; c < half; c += .8) s.box([c - .05, y - .05, .27], [c + .05, y + .05, .31], iron, { bevel: .02 }); }
-    if (!front) return;
+    // (over the painting on the side to the roofs, and the same on the back)
+    if (!front) { s.tube([[0, 6.6, 0], [0, 6.9, .7], [0, 6.7, 1.5]], .04, iron, 6); s.box([-.2, 6.42, 1.3], [.2, 6.7, 1.7], iron, { bevel: .06 }); s.box([-.13, 6.38, 1.37], [.13, 6.43, 1.63], { scan: 'plain', tint: [1, .74, .46], glow: .6 }); s.lamp({ at: [0, 6.2, 1.5], colour: [1, .74, .46], power: 46, reach: 11, kind: 'lamp' }); return; }
     // the door: two iron leaves on a rail, one a hand's breadth open, and light in the gap
     s.quad([-1.7, .1, -.27], [1.7, .1, -.27], [1.7, 4.1, -.27], [-1.7, 4.1, -.27], light); for (const [a, b] of [[-1.72, -.12], [.12, 1.72]] as const) { s.box([a, .1, -.2], [b, 4.1, -.12], iron); for (const y of [.5, 2.1, 3.7]) s.box([a + .05, y - .07, -.12], [b - .05, y + .07, -.07], DARK); }
     s.tube([[-2.1, 4.24, .16], [2.1, 4.24, .16]], .05, DARK, 6, true); s.lamp({ at: [0, 3.6, 1.1], colour: [1, .72, .44], power: 30, reach: 9, kind: 'lamp' });
