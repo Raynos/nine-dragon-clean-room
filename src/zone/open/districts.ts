@@ -20,9 +20,11 @@ export default {
       mmo.area = now ? mmo.areas.find((a) => a.id === now.id) ?? mmo.areas.find((a) => a.id === whole) ?? { id: whole!, name: now.name, found: [] } : null;
     };
     looks(); // (at once: the first name he reads is that of the district he comes up in, not the city's)
+    const stays = (): void => { if (mmo.area && mmo.area.id !== 'city') last = mmo.area; else if (last && is) mmo.area = last; };
     return {
       // (the district's own parts end with it and take the name along: on the way between two it stays)
-      tick(dt) { if (mmo.area && mmo.area.id !== 'city') last = mmo.area; else if (last && is) mmo.area = last; if ((wait -= dt) > 0) return; wait = EVERY; looks(); },
+      tick(dt) { stays(); if ((wait -= dt) > 0) return; wait = EVERY; looks(); },
+      /* (and before the picture: a part that ended after this one's tick left the round map without a name for one picture) */ draw: stays,
       end() { mmo.area = null; },
     };
   },

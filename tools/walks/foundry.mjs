@@ -1,6 +1,6 @@
 // The Foundry, for somebody of level 11: he comes by the map's own button, sees the smith, eats, opens the six hidden things, looks out over the slag, beats the cutting crew and is paid,
 // carries two bars, and the page is closed and opened again. Then the crew's second band and the third with the head cutter, whether they come after him, and
-// leaps over the slag's railing, at the gate and at the shutter in the south. No picture is drawn.
+// leaps over the slag's railing and at the gate (in the south the rolling street goes on: foundry-rolls.mjs). No picture is drawn.
 export const save = 'after-mission-6', as = { level: 11, coins: 600 };
 /** the street */ export const Y = 65.08, CREW = 'foundry.cutters', BEFORE = [-68, Y, 138.8], DOWN = -.2;
 
@@ -17,7 +17,7 @@ export default [
     const card = () => w.p.evaluate(() => { const c = document.querySelector('.mmo-city'); return { name: c?.querySelector('strong')?.textContent ?? '', says: c?.innerText.replace(/\s+/g, ' ') ?? '' }; }), sheet = await w.p.evaluate(() => { const r = document.querySelector('.mmo-map canvas')?.getBoundingClientRect(); return r ? [r.x, r.y, r.width, r.height] : null; }); if (!w.check('the map opens', !!sheet)) return;
     let c = await card(); const seen = new Set(); for (let y = 0.05; y < 0.98 && c.name !== 'The Foundry'; y += 0.045) for (let x = 0.1; x < 0.95 && c.name !== 'The Foundry' && w.left() > 60; x += 0.06) { await w.tap(sheet[0] + sheet[2] * x, sheet[1] + sheet[3] * y, 30); await w.wait(60); c = await card(); seen.add(c.name); }
     if (!w.check('the Foundry can be chosen on it by a click', c.name === 'The Foundry', [...seen].join(', '))) return; if (!w.check('its card has the button', await w.press('Travel: '), c.says)) return;
-    const there = (q) => q.ready && Math.abs(q.y - Y) < 2 && Math.hypot(q.x + 67.07, q.z - 101.2) < 5, v = await w.until(there, 60); w.check('one click takes him to the Foundry', there(v), w.text(v)); await w.wait(1500);
+    const there = (q) => q.ready && Math.abs(q.y - Y) < 2 && Math.hypot(q.x + 62.3, q.z - 109.7) < 5, v = await w.until(there, 60); w.check('one click takes him to the Foundry', there(v), w.text(v)); await w.wait(1500);
     const a = await w.is(); await w.p.keyboard.down('KeyW'); await w.wait(900); await w.p.keyboard.up('KeyW'); const b = await w.is(); w.check('and he walks there by himself', Math.hypot(a.x - b.x, a.z - b.z) > 1, w.text(b));
   }],
   ['smith', 25, (w) => w.counter([-55.1, Y, 119.23], w.EAST, 'smith')],
@@ -37,7 +37,7 @@ export default [
   }],
   ['again', 110, async (w) => { await w.put([-61.7, Y, 125.7], w.SOUTH, 1500); await w.again('at the casting bed'); }],
   ['second', 130, async (w) => { await next(w); await w.gang(CREW, BEFORE, DOWN, { men: 2, pays: false }); }],
-  ['head', 150, async (w) => { await next(w); w.say('   who stands there:', JSON.stringify(await crew(w))); await w.gang(CREW, BEFORE, DOWN, { men: 3, pays: false, most: 90 }); }],
+  ['head', 150, async (w) => { await next(w); await well(w); w.say('   who stands there:', JSON.stringify(await crew(w))); await w.gang(CREW, BEFORE, DOWN, { men: 3, pays: false, most: 90 }); }],
   ['follows', 60, async (w) => {
     await next(w); await w.put(BEFORE, DOWN, 800); await w.e.walk(-70.2, 147, 1, 9, { until: async () => (await crew(w)).some((m) => m.awake) }); const met = await crew(w); if (!w.check('they come for him', met.some((m) => m.awake), JSON.stringify(met))) return;
     await w.put([-68.5, Y, 131], w.SOUTH, 200); const was = await crew(w); let least = Infinity; for (let i = 0; i < 40 && least > 3; i++) { await w.wait(150); least = Math.min(least, ...(await crew(w)).filter((m) => m.awake).map((m) => m.far)); }
@@ -45,6 +45,6 @@ export default [
   }],
   ['leaps', 60, async (w) => {
     await w.p.evaluate(() => window.one.game.put('foundry/stop')); await w.wait(6000); await well(w);
-    for (const [what, at, facing] of [["the slag's railing", [-58, Y, 141.5], w.EAST], ["the slag's railing by the kitchen", [-57.5, Y, 131.5], w.EAST], ['the gate', [-70.7, Y, 86], .29 + Math.PI], ['the shutter', [-75.4, Y, 158], -.5]]) { await w.leaps(what, at, facing, 64.4); const v = await w.is(); w.check(`${what}: he did leap`, Math.hypot(v.x - at[0], v.z - at[2]) > .5, w.text(v)); w.check(`${what}: he is still in the street`, v.x > -92 && v.x < -46 && v.z > 79 && v.z < 164.5, w.text(v)); }
+    for (const [what, at, facing] of [["the slag's railing", [-58, Y, 141.5], w.EAST], ["the slag's railing by the kitchen", [-57.5, Y, 131.5], w.EAST], ['the gate', [-70.7, Y, 86], .29 + Math.PI]]) { await w.leaps(what, at, facing, 64.4); const v = await w.is(); w.check(`${what}: he did leap`, Math.hypot(v.x - at[0], v.z - at[2]) > .5, w.text(v)); w.check(`${what}: he is still in the street`, v.x > -92 && v.x < -46 && v.z > 79 && v.z < 164.5, w.text(v)); }
   }],
 ];
