@@ -1,6 +1,7 @@
 // The Wall, its first part. On the roof at the end of the quay every aerial's wire goes down to a window, but for one. He finds which, goes after it over the edge,
 // down by the drain into a caged balcony and along a ledge, to where it goes in between two bricks. Behind them a radio is on, and somebody asks after the river.
-// (Whom he says he killed, and what his wife knows, comes after mission 8: until then the story rests.) The house itself is the district's: end-wall.ts.
+// (Whom he says he killed, and what his wife knows, belongs after mission 8. The noodle stall, the flat and the landing aren't built: until they are, the step `ming` waits for
+// mission 9 in story/quests/the-wall.json, where the story ends, so that the log sends nobody to a talk that isn't there. Built: back to m8.) The house: end-wall.ts.
 import type { Lens, Playing } from '../../../../pages/one/types';
 import type { Vec } from '../../../core/hook';
 import { AERIALS, FACE, GAP, INTO, LEDGE, ROOF, TURN, UP, gable } from '../../../districts/riverside/end-wall';

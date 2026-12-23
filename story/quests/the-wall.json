@@ -4,7 +4,7 @@
   "steps": [
     { "id": "wire", "text": "Follow the wire that goes to no window", "goal": { "do": "go", "at": "wire-end-wall" }, "from": "The wire" },
     { "id": "bricks", "text": "", "goal": { "do": "talk", "to": "leung-through-bricks", "talk": "the-wall/bricks" }, "shown": false, "from": "The wire" },
-    { "id": "ming", "text": "Ask about Ming at the noodle stall", "goal": { "do": "talk", "to": "mings-stall", "talk": "the-wall/noodles" }, "waits": { "done": "m8" }, "from": "The noodles" },
+    { "id": "ming", "text": "Ask about Ming at the noodle stall", "goal": { "do": "talk", "to": "mings-stall", "talk": "the-wall/noodles" }, "waits": { "done": "m9" }, "from": "The noodles" },
     { "id": "flat", "text": "Go up to the flat over the noodle stall", "goal": { "do": "go", "at": "walled-up-flat" }, "from": "The noodles" },
     { "id": "crew", "text": "", "goal": { "do": "beat", "foes": "clearing-crew" }, "shown": false, "from": "The noodles" },
     { "id": "arm", "text": "", "goal": { "do": "talk", "to": "mrs-leung", "talk": "the-wall/arm" }, "shown": false, "from": "The noodles" },
