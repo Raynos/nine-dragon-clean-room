@@ -22,7 +22,7 @@ export const load = async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): 
   // (what lies on a stall is there only if that stall stands so)
   for (const i of HALL.stalls.keys()) for (const how of ['whole', 'broken']) kept.show(`stall ${i + 1}: ${how}`, how === standsAs(i + 1));
   return {
-    look: { ...look, damp: streaks(lying(LIES, phone), phone ? { rough: .07, thin: .4 } : {}) }, things: [...things, steam.mesh], solids: [...solids, ...shade], lamps, at: LIES, ground: { solids: [...ground.solids, ...feet] },
+    look: { ...look, damp: streaks(lying(LIES, phone), phone ? { rough: .2, thin: .4 } : {}) }, things: [...things, steam.mesh], solids: [...solids, ...shade], lamps, at: LIES, ground: { solids: [...ground.solids, ...feet] },
     draw: (dt) => { steam.draw(dt); }, end: () => { steam.dispose(); }, zone, begin: (game) => people(game, LIES),
   };
 };

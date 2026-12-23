@@ -47,12 +47,14 @@ const papered = (paper: RGB, j: number): Paint => { if (j < 1 || j > 10) return 
 /** where a string hangs at `t`, 0 to 1 */
 export const hangs = ({ from, to, sag }: (typeof STRINGS)[number], t: number): V3 => [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t - sag * 4 * t * (1 - t), from[2] + (to[2] - from[2]) * t];
 
+/** glass with a light behind it: far paler than what it throws */
+const pale = ([r, g, b]: RGB): RGB => { const top = Math.max(r, g, b, .01); return [r / top * .5 + .5, g / top * .5 + .5, b / top * .5 + .5]; };
 /** gives the bulbs their glass and hangs the strings: drawn into `s`, and the lamps changed where they are in the list */
 export function colours(s: Shape, lamps: Lamp[]): void {
   for (const g of GLASS) {
     const i = lamps.findIndex((l) => l.kind === 'lamp' && l.at[1] < 2.6 && Math.hypot(l.at[0] - g.x, l.at[2] - g.z) < .3), l = lamps[i]; if (!l) continue;
     lamps[i] = { ...l, colour: g.colour, power: g.power, reach: REACH };
-    turned(s, [l.at[0], l.at[1] + .02, l.at[2]], [[0, 0], [.05, .012], [.078, .05], [.082, .085], [.06, .13], [.04, .15]], { scan: 'plain', tint: g.colour, glow: g.power > 30 ? .5 : .22 }, 12);
+    turned(s, [l.at[0], l.at[1] + .02, l.at[2]], [[0, 0], [.03, .008], [.047, .032], [.049, .054], [.038, .09], [.026, .12]], { scan: 'plain', tint: pale(g.colour), glow: g.power > 30 ? .34 : .2 }, 12);
   }
   for (const [i, l] of lamps.entries()) {
     if (l.kind === 'lamp' && Math.abs(l.at[1] - 2.3) < .05 && (Math.abs(l.at[2] + 3.63) < .1 || Math.abs(l.at[2] - 2.42) < .1) && !GLASS.some((g) => g.colour === l.colour)) { lamps[i] = { ...l, at: [l.at[0], l.at[1], l.at[2] + (l.at[2] < 0 ? OUT : -OUT)], colour: BUYERS, power: 34, reach: 5.5 }; continue; }

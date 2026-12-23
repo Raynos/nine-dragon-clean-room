@@ -57,7 +57,7 @@ export function hall(m: MarketPlace, { city = false, down = false, up = null }: 
   m.grille(!city && !up, true); if (!city) ground.solids.push(up ? box(17.75, 0, 0.1, 4.6, 3.3) : box(14.35, 0, 0.06, 4.6, 1.75));
   // the trader's table: its back is on the south side
   const { at: his } = HALL.stalls[TRADER - 1], back = his.z + TABLE.deep / 2; put('stall', his.x, back, 180, { seed: 96, wide: TABLE.wide, out: TABLE.deep + 0.1, bare: true });
-  put('stall', COUNTER.x, COUNTER.z + TABLE.deep / 2, 180, { seed: 131, wide: TABLE.wide, out: TABLE.deep + 0.1 }); ground.solids.push(box(COUNTER.x, COUNTER.z, COUNTER.hx, 1, COUNTER.hz));
+  put('stall', COUNTER.x, COUNTER.z + TABLE.deep / 2, 180, { seed: 131, wide: TABLE.wide, out: TABLE.deep + 0.1, pieces: true }); ground.solids.push(box(COUNTER.x, COUNTER.z, COUNTER.hx, 1, COUNTER.hz));
   for (const [i, [x, z]] of ([[5.98, 2.3], [6.3, 2.42], [6.22, 2.1], [6.6, 2.24], [6.92, 2.4]] as const).entries()) look.goods.at([x, 0.83, z], 25 + i * 47, () => melon(look.goods, { seed: 40 + i, long: 0.34 + (i % 3) * 0.03, near: 1 }));
   // the corner to play in: a wire over the table; and lamps on brackets along the walk, for whoever goes there
   s.tube([[-4.9, 3.5, 13.3], [-3.5, 3.38, 13.3], [-2.1, 3.5, 13.3]], 0.014, IRON, 5); lamps.push({ at: [-3.55, 1.75, 13.3], colour: WARM, power: 26, reach: 5, kind: 'lamp' });

@@ -27,7 +27,8 @@ export const card: Card = {
   covers: [box(-30.6, 12.4, 224, 249.2, 82, 105), box(0.2, 1.8, 225.9, 249.99, 83, 105), box(10.9, 22, 224, 249.2, 94.2, 105), box(10.9, 30.6, 224, 249.2, 82, 95.6), box(10.9, 20.9, 225.9, 251.3, 85.5, 92.5), box(-10.6, 12.6, 205, 226.5, 102, 126)],
   // the plain stalls and shelves on this floor: ours stand elsewhere
   gone: [box(-8.5, 10.5, 225.98, 231, 82.6, 104.2), box(-21, -8.5, 225.98, 231, 87, 101), box(10.9, 20, 225.98, 231, 97, 101)],
-  unpainted: [box(-21, 20, 225.98, 232, 82.6, 105)],
+  // (the last two: the shelves of the plain halls behind the closed ends of the passages)
+  unpainted: [box(-21, 20, 225.98, 232, 82.6, 105), box(-28.4, -21, 225.98, 232, 82.6, 105), box(20, 27.2, 225.98, 232, 82.6, 95.6)],
   // From most of the square's deck one sees nothing of the hall, tried with the lens at 77 places: only in its north, where the deck ends, and by the
   // stair's hole. (A net lies over the square's opening. When that goes, this has to be looked at again.) On the roofs, higher up, it is drawn
   unseen: [box(-34, 36, 250.2, 253.4, 99, 158), box(-34, 4, 250.2, 253.4, 91.5, 103)],
