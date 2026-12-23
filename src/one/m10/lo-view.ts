@@ -17,7 +17,7 @@ export const LO: Boss = {
   seed: 1210, params: { sex: 1, age: 60, neck: 0.012, height: 1.64, build: 0.15, muscle: 0.55, skin: 0.42, legRatio: -0.1, face: { jawWidth: 0.3, cheek: 0.35, brow: 0.2, eyeSize: -0.15, fat: -0.1 } },
   outfit: { coat: { col: hex(0x6f7276), trim: hex(0x54575c), hem: 0.98, flare: 0.02, sleeve: 0.95, sash: hex(0x2d2a28), belt: null }, trousers: hex(0x34363a), boots: { col: hex(0x2a2622), top: 1.97, sole: 0.03, soleCol: hex(0xa88558) }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: hex(0x8f8e8b), style: 'bun', grey: 0.6 }, held: null },
 };
-const RED = new THREE.Color(0.5, 0.02, 0.004), BRIGHT = new THREE.Color(3.2, 0.85, 0.12), BLACK = new THREE.Color(0, 0, 0);
+const RED = new THREE.Color(0.5, 0.02, 0.004), BRIGHT = new THREE.Color(2.4, 0.42, 0.03), BLACK = new THREE.Color(0, 0, 0);
 
 /** Her blade: a mesh of its own, bent anew in every picture while it is soft */
 class Blade {

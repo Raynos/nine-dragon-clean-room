@@ -27,7 +27,7 @@ export const STEAM = { mesh: null as THREE.Object3D | null, light: { value: 0 },
 
 /** a straight blade of her length with its tang, the point up; `rough`: as it comes out of the forge, thick and without an edge */
 export function bladeGeo(rough = true, rows = 12): THREE.BufferGeometry {
-  const L = 0.76, w = rough ? 0.021 : 0.0165, th = rough ? 0.0062 : 0.0036, pos: number[] = [], idx: number[] = [];
+  const L = 0.76, w = rough ? 0.027 : 0.0165, th = rough ? 0.0075 : 0.0036, pos: number[] = [], idx: number[] = [];
   for (let i = 0; i <= rows; i++) { const t = i / rows, y = t * L, k = t < 0.86 ? 1 - 0.14 * t : 0.88 * Math.sqrt(Math.max(0, 1 - ((t - 0.86) / 0.14) ** 2)) + 0.012; pos.push(0, y, w * k, th * (1 - 0.4 * t), y, 0, 0, y, -w * k, -th * (1 - 0.4 * t), y, 0); if (i < rows) for (let j = 0; j < 4; j++) { const a = i * 4 + j, b = i * 4 + ((j + 1) % 4); idx.push(a, b, a + 4, b, b + 4, a + 4); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); const flat = g.toNonIndexed(); flat.computeVertexNormals(); return flat;
 }
@@ -43,18 +43,20 @@ async function tools(s: Set4): Promise<THREE.Object3D[]> {
 
 export const room: BuildPlace = async () => {
   const s = new Set4(), { shape } = s, r = dice(1010), { hx, z0, z1, high } = ROOM, FIRE = [1, 0.42, 0.12] as const, LAMP = [1, 0.7, 0.42] as const;
-  const BRICK: Paint = { ...P.brick, tint: [0.34, 0.24, 0.2], grime: 1 }, IRON: Paint = { ...P.iron, tint: [0.2, 0.2, 0.21] }, SOOT: Paint = { ...P.dark, tint: [0.14, 0.13, 0.13], grime: 1 }, EMBER: Paint = { scan: 'plain', tint: [1, 0.3, 0.05], glow: 0.85 };
+  const BRICK: Paint = { scan: 'paving-blocks', tint: [0.4, 0.25, 0.19], wet: 0, grime: 1 }, IRON: Paint = { ...P.iron, tint: [0.2, 0.2, 0.21] }, SOOT: Paint = { ...P.dark, tint: [0.14, 0.13, 0.13], grime: 1 }, EMBER: Paint = { scan: 'plain', tint: [1, 0.3, 0.05], glow: 0.85 };
   // brick with iron along its foot, a floor of plates with the seams between them, and beams under a black roof
-  s.floor(-hx, hx, 0, z0, z1, { ...P.black, tint: [0.07, 0.07, 0.075] }, 0.6); for (const side of [-1, 1]) s.box(Math.min(side * hx, side * (hx + 0.4)), Math.max(side * hx, side * (hx + 0.4)), 0, high, z0 - 0.4, z1 + 0.4, BRICK);
+  s.floor(-hx - 0.5, hx + 0.5, 0, z0 - 0.5, z1 + 0.5, { scan: 'metal-sheet', tint: [0.2, 0.2, 0.21], wet: 0.1, grime: 0.8 }, 0.6); for (const side of [-1, 1]) s.box(Math.min(side * hx, side * (hx + 0.4)), Math.max(side * hx, side * (hx + 0.4)), 0, high, z0 - 0.4, z1 + 0.4, BRICK);
   s.box(-hx, -0.62, 0, high, z1, z1 + 0.4, BRICK); s.box(0.62, hx, 0, high, z1, z1 + 0.4, BRICK); s.box(-0.62, 0.62, 2.15, high, z1, z1 + 0.4, BRICK); s.box(-0.62, 0.62, 0, 2.15, z1 + 0.16, z1 + 0.26, P.wood); for (const x of [-0.4, 0, 0.4]) shape.box([x - 0.012, 0.05, z1 + 0.13], [x + 0.012, 2.1, z1 + 0.16], IRON);
   for (const side of [-1, 1]) shape.box([side * (hx - 0.03) - 0.03, 0, z0], [side * (hx - 0.03) + 0.03, 0.5, z1], IRON);
   // (the holes in the roof: two shafts of noon on the plates, never on the rack)
-  const roof: [number, number, number, number][] = [[-hx, hx, z0, -4.4], [-hx, hx, 4.4, z1 + 0.4], [-hx, -3.4, -4.4, 4.4], [3.6, hx, -4.4, 4.4], [-3.4, 3.6, -4.4, -0.2], [-2.3, 2.4, -0.2, 0.9], [-3.4, 3.6, 0.9, 4.4]]; for (const [a, b, c, d] of roof) s.box(a, b, high, high + 0.25, c, d, SOOT, { ghost: true });
+  const roof: [number, number, number, number][] = [[-hx, hx, z0, -4.4], [-hx, hx, 4.4, z1 + 0.4], [-hx, -3.4, -4.4, 4.4], [3.6, hx, -4.4, 4.4], [-3.4, 3.6, -4.4, -0.2], [-2.3, 2.4, -0.2, 0.9], [-3.4, 3.6, 0.9, 4.4]]; for (const [a, b, c, d] of roof) s.box(a, b, high, high + 0.25, c, d, SOOT);
   for (let i = -3; i <= 3; i++) shape.box([-hx, high - 0.24, i * 1.9 - 0.09], [hx, high, i * 1.9 + 0.09], P.wood); for (const x of [-3.2, 3.2]) shape.tube([[x, high - 0.3, z0], [x, high - 0.3, z1]], 0.07, IRON, 8);
   // the fire: a mouth in the far wall as wide as the rack, and a hood over it
-  const back = z0; s.box(-hx, -2.3, 0, high, back - 0.5, back, BRICK); s.box(2.3, hx, 0, high, back - 0.5, back, BRICK); s.box(-2.3, 2.3, 1.9, high, back - 0.5, back, SOOT); s.box(-2.3, 2.3, 0, 0.62, back - 1.1, back + 0.32, { ...P.brick, tint: [0.4, 0.27, 0.21], grime: 1 }); s.box(-2.3, 2.3, 0, high, back - 1.5, back - 1.1, SOOT);
+  const back = z0; s.box(-hx, -2.3, 0, high, back - 0.5, back, BRICK); s.box(2.3, hx, 0, high, back - 0.5, back, BRICK); s.box(-2.3, 2.3, 1.9, high, back - 0.5, back, SOOT); s.box(-2.3, 2.3, 0, 0.62, back - 1.1, back + 0.32, { scan: 'paving-blocks', tint: [0.46, 0.27, 0.19], wet: 0, grime: 1 }); s.box(-2.3, 2.3, 0, high, back - 1.5, back - 1.1, SOOT);
   shape.box([-2.2, 0.62, back - 1.05], [2.2, 0.7, back + 0.12], EMBER); for (let i = 0; i < 90; i++) { const x = -2.1 + r() * 4.2, z = back - 1 + r() * 1.05, k = 0.04 + r() * 0.07; shape.box([x - k, 0.68, z - k], [x + k, 0.72 + k * 1.3, z + k], r() < 0.55 ? { scan: 'plain', tint: [1, 0.2 + 0.25 * r(), 0.04], glow: 0.35 + 0.6 * r() } : SOOT); }
-  shape.sweep([[-2.7, 0], [2.7, 0], [2.7, 0.06], [-2.7, 0.06]], [[0, 1.95, back + 0.75], [0, 2.7, back + 0.35], [0, 3.6, back + 0.05]], IRON, { ends: true }); shape.lamp({ at: [-1.2, 1.15, back + 0.5], colour: FIRE, power: 120, reach: 13, kind: 'lamp' }); shape.lamp({ at: [1.2, 1.15, back + 0.5], colour: FIRE, power: 120, reach: 13, kind: 'lamp' });
+  for (const x of [-2.5, 2.3]) s.box(x, x + 0.2, 0, high, back - 1.5, back - 0.45, SOOT);
+  { const f = back + 0.8, g = back + 0.02, lo = 1.95, hi = 3.7, w = 2.6, n = 1.5; shape.quad([-w, lo, f], [w, lo, f], [n, hi, g], [-n, hi, g], IRON); shape.quad([w, lo, f], [w, lo, g], [n, hi, g], [n, hi, g], IRON); shape.quad([-w, lo, g], [-w, lo, f], [-n, hi, g], [-n, hi, g], IRON); shape.box([-w - 0.03, lo - 0.1, f - 0.05], [w + 0.03, lo + 0.03, f + 0.03], IRON, { bevel: 0.015 }); for (const x of [-w, w]) shape.box([Math.min(x, x * 1.012), lo - 0.1, g], [Math.max(x, x * 1.012), lo + 0.03, f], IRON); s.box(-n, n, hi - 0.02, high, back, back + 0.3, IRON, { ghost: true }); }
+  shape.lamp({ at: [-1.2, 1.15, back + 0.5], colour: FIRE, power: 120, reach: 13, kind: 'lamp' }); shape.lamp({ at: [1.2, 1.15, back + 0.5], colour: FIRE, power: 120, reach: 13, kind: 'lamp' });
   // the rack before it: two rails, and the blades stand in them with their points in the coals
   for (const [y, z] of [[0.86, back + 0.42], [1.32, back + 0.3]]) shape.tube([[-2.1, y, z], [2.1, y, z]], 0.022, IRON, 8); for (const x of [-2.1, 2.1]) shape.tube([[x, 0, back + 0.46], [x, 1.4, back + 0.28]], 0.03, IRON, 8); s.box(-2.2, 2.2, 0, 1.2, back + 0.32, back + 0.5, IRON, { unseen: true, clear: true });
   const n = 30, blades = new THREE.InstancedMesh(bladeGeo(), new THREE.MeshStandardNodeMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.75 }), n), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), hot = new THREE.Color();
