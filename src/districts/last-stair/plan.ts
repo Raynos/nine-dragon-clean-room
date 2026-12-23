@@ -13,7 +13,7 @@ const all = told as unknown as Flights;
 export type Rim = readonly [ax: number, az: number, bx: number, bz: number, y0: number, y1: number, out: number];
 type Run = readonly [number, number, number, number, number, number];
 /** the narrow stair's flights and landings, lowest first */
-const RUNS = (all.beams as unknown as readonly (readonly number[])[]).filter((q) => q[0]! > -184 && q[7]! > .5).sort((a, b) => a[1]! - b[1]!) as unknown as readonly Run[];
+export const RUNS = (all.beams as unknown as readonly (readonly number[])[]).filter((q) => q[0]! > -184 && q[7]! > .5).sort((a, b) => a[1]! - b[1]!) as unknown as readonly Run[];
 const FLOORS = all.boxes.filter(([x, , , , h, w]) => x! > -184 && h! < .4 && w! > 4).sort((a, b) => a[1]! - b[1]!).map(([x, y, z, , h, w]) => ({ x0: x! - w! / 2, x1: x! + w! / 2, y: y! + h! / 2, z: z! }));
 const HALF = .605, DEEP = .75, LAST = FLOORS.length - 1, /** where the last landing reaches the street */ STREET = -182.1;
 /** what is free of a landing's side, from x0 to x1, between the flights that begin or end there */

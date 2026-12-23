@@ -12,6 +12,7 @@ import { Ways, packWays } from '../../ways/bundle';
 import { gatesOf, type Gates } from '../../ways/gates';
 import { TileNav } from '../../ways/nav';
 import type { Tile } from '../../ways/tiles';
+import type { Lane } from '../../ground/feel';
 import { EVERY, type Box, type Card } from './district';
 import { undress } from './undress';
 
@@ -31,7 +32,7 @@ export function columns(boxes: readonly Box[]): Column[] {
 }
 /** What a district itself lays down to walk on, or sets in the way, where the city's own floor isn't enough (Coffin Row's boards over the joints of its road): the same
  *  solids that its look gives the game, in the city's metres, and without anything that needs a page */
-const BOARDS = import.meta.glob<() => Solid[]>('../../districts/*/floors.ts', { import: 'floors', eager: true });
+const OWN = Object.values(import.meta.glob<{ floors(): Solid[]; /** its stairs that are too narrow for the grid (../../ground/feel.ts) */ lanes?: readonly Lane[] }>('../../districts/*/floors.ts', { eager: true })), LANES = OWN.flatMap((d) => d.lanes ?? []);
 /** what is baked: the first part, and every district that has a card, whether open, closed or still waiting */
 export const OPEN: readonly Column[] = columns([...FIRST, ...EVERY.flatMap(wide)]);
 
@@ -41,9 +42,9 @@ export async function feel(file: Packed, open: readonly Column[]): Promise<Uint8
   // (what stands within 3 m of a column counts, so the cells round it are in as well)
   const round = new Set<CellId>(); for (const { i, k, lo, hi } of open) for (let a = i - 1; a <= i + 1; a++) for (let c = k - 1; c <= k + 1; c++) for (let j = lo - 1; j <= hi + 1; j++) round.add(`${a},${j},${c}`);
   for (const id of round) if (cells.has(id)) place.addCell(id, cells.solid(id));
-  for (const own of Object.values(BOARDS)) phys.addStatic(own());
+  for (const own of OWN) phys.addStatic(own.floors());
   phys.refreshQueries();
-  for (const { i, k, lo, hi } of open) for (const [id, t] of bakeColumn(phys, i, k, lo, hi)) tiles.set(id, t);
+  for (const { i, k, lo, hi } of open) for (const [id, t] of bakeColumn(phys, i, k, lo, hi, LANES)) tiles.set(id, t);
   return packWays({ tiles, gates: new Map() });
 }
 /** all parts in one file, with the gates from cell to cell */

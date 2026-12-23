@@ -9,7 +9,11 @@ import { DIRS, floorAt, MAX_FALL, PITCH, sides, STEP, type FlatData } from './fl
 
 const NO_TURN = { x: 0, y: 0, z: 0, w: 1 };
 
-export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonly Vec[] | 'all', anchors: readonly Anchor[]): FlatData {
+/** A flight of stairs so narrow that he only fits on its middle, where that lies between two lines of the grid: inside this box the floors are felt so far beside their line (m, less than half its pitch) */
+export interface Lane { min: Vec; max: Vec; dx: number; dz: number }
+/** the lane of a flight that runs along z at that x, from y0 to y1; none where the grid's own line lies well enough on it */
+export const laneAt = (x: number, z0: number, z1: number, y0: number, y1: number): Lane[] => { const line = Math.round(x / PITCH) * PITCH; return Math.abs(x - line) < 0.12 ? [] : [{ min: { x: line - 0.01, y: Math.min(y0, y1) - 0.3, z: Math.min(z0, z1) }, max: { x: line + 0.01, y: Math.max(y0, y1) + 0.3, z: Math.max(z0, z1) }, dx: x - line, dz: 0 }]; };
+export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonly Vec[] | 'all', anchors: readonly Anchor[], lanes: readonly Lane[] = []): FlatData {
   const { min, max } = box, nx = Math.floor((max.x - min.x) / PITCH) + 1, nz = Math.floor((max.z - min.z) / PITCH) + 1;
   const body = new RAPIER.Capsule(0.32, M.bodyRadius - 0.02), solid = groups(0xffff, G_WORLD | G_PLATFORM), flat = Math.cos(((M.slopeClimb - 8) * Math.PI) / 180);
   // room to stand: from a step's height up, so the next stair is not a wall
@@ -33,6 +37,12 @@ export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonl
       if (!h) break;
       if (h.t > 1e-4) { y -= h.t; if (h.ny >= flat && room(x, y, z) && footing(x, y, z)) { ys.push(y); col.push(c); } }
       y -= 0.2; // on down through what was hit
+    }
+    const its = lanes.filter((l) => x >= l.min.x && x <= l.max.x && z >= l.min.z && z <= l.max.z);
+    if (its.length) {
+      const own = ys.splice(first[c]).filter((y) => !its.some((l) => y >= l.min.y && y <= l.max.y)); col.length = first[c];
+      for (const l of its) for (let y = l.max.y; y > l.min.y;) { const h = phys.cast(x + l.dx, y, z + l.dz, 0, -1, 0, y - l.min.y); if (!h) break; if (h.t > 1e-4) { y -= h.t; if (h.ny >= flat && room(x + l.dx, y, z + l.dz) && footing(x + l.dx, y, z + l.dz)) own.push(y); } y -= 0.2; }
+      for (const y of own.sort((a, b) => b - a)) { ys.push(y); col.push(c); }
     }
     first[c + 1] = ys.length;
   }

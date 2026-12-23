@@ -9,6 +9,7 @@ import { TileNav } from '../../src/ways/nav';
 import { CARDS } from '../../src/zone/city/district';
 import { closed, gateSolid, locked, shuts } from '../../src/zone/city/edge';
 import { shapes as stair } from '../../src/districts/stair-to-red-door/shapes';
+import { solids as tower } from '../../src/districts/tower-walk/plan';
 import { shapes as north } from '../../src/districts/station-road-north/shapes';
 import part from '../../src/zone/open/road';
 import { Wide, WIDE } from '../../src/ways/wide';
@@ -17,8 +18,8 @@ export const all = new TileNav(), ways = new Ways(new Uint8Array(gunzipSync(read
 /** what the arrow knows in the game: the floors round him, that come and go as he goes */ export const nav = new TileNav();
 // (the gates that are shut, as the city shuts them)
 for (const w of [...closed(CARDS, () => false), ...CARDS.filter((c) => c.open).flatMap((c) => (c.ways ?? []).filter((x) => locked(x, () => false)))]) { const { min, max, on } = shuts(gateSolid(w)); for (const n of [all, nav]) n.close(min, max, '', on); }
-// (and what the two parts of the road have put up of their own, railings and walls)
-for (const q of [north({ phone: false }), stair({ phone: false })].flatMap((s) => s.ground.solids)) if (!q.edge && q.tone !== 'floor') { const { min, max, on } = shuts(q); for (const n of [all, nav]) n.close(min, max, '', on); }
+// (and what the parts of the road have put up of their own, railings and walls, and the fan houses behind the New Tower)
+for (const q of [...[north({ phone: false }), stair({ phone: false })].flatMap((s) => s.ground.solids), ...tower()]) if (!q.edge && q.tone !== 'floor') { const { min, max, on } = shuts(q); for (const n of [all, nav]) n.close(min, max, '', on); }
 export const spot = (id: string, name: string): Vec => ({ ...CARDS.find((c) => c.id === id)!.spots[name]!.at }), gap = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const REACH = Number(process.env.REACH ?? WIDE.reach);
 /** where he comes to, who starts at `from` and only ever goes straight at the arrow's next corner */

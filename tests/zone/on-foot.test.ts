@@ -5,6 +5,7 @@ import { expect, it } from 'vitest';
 import type { Vec } from '../../src/core/hook';
 import { CARDS, type Box } from '../../src/zone/city/district';
 import { doors, long, otherEnd, road } from '../../src/zone/city/road';
+import { all as floors } from './follows';
 
 /** the Hanging Village and what lies behind it: its way is the public stair at Kitchen Line's northern end, 250 to 325 (../../src/districts/cliff-stair, being built); and the freight yard, whose stair comes after it: until then only its travel stop leads there */
 const OWED: readonly string[] = ['edge-gate-yard', 'engine-row', 'hanging-village', 'last-stair', 'steel-door'];
@@ -23,6 +24,22 @@ it('a gate without a shutter stands at the district that it names, or that one n
   for (const c of open) for (const w of c.ways ?? []) { const there = open.find((q) => q.id === w.to); if (!there || w.until || otherEnd(c, w, there)) continue; const d = Math.min(...(there.walk ?? [there.box]).map((b) => off(w.at, b))); if (d > 3) bad.push(`${c.id}: ${w.to} is ${d.toFixed(0)} m from the gate at ${[w.at.x, w.at.y, w.at.z].map((v) => v.toFixed(0)).join(', ')}`); }
   expect(bad).toEqual([]);
 });
+it('in every open district the felt floors join each gate to an open neighbour with the others and with its stops, both ways', () => {
+  const grown = 4, bad: string[] = []; let asked = 0;
+  for (const c of open) {
+    // (its own gates may stand outside its box: the gardeners' stair begins 17 m under the garden)
+    const its = [c.box.min, c.box.max, ...(c.ways ?? []).map((w) => w.at)], all = (k: 'x' | 'y' | 'z'): number[] => its.map((q) => q[k]), boxes = [{ min: { x: Math.min(...all('x')), y: Math.min(...all('y')), z: Math.min(...all('z')) }, max: { x: Math.max(...all('x')), y: Math.max(...all('y')), z: Math.max(...all('z')) } }, ...(c.walk ?? [])], here = (p: Vec): boolean => boxes.some(({ min, max }) => p.x > min.x - grown && p.x < max.x + grown && p.y > min.y - grown && p.y < max.y + grown && p.z > min.z - grown && p.z < max.z + grown);
+    const free = (id: string): boolean => !!gates.get(c.id)?.some((g) => g.to === id), theirs = open.flatMap((q) => (q === c ? [] : (q.ways ?? []).filter((w) => w.to === c.id && !otherEnd(q, w, c)).map((w) => ({ name: q.id, at: w.at }))));
+    const ends = [...[...(c.ways ?? []), ...(c.joins ?? [])].map((w) => ({ name: w.to, at: w.at })), ...theirs].filter(({ name }) => free(name)); for (const n of Object.keys(c.stops ?? {})) ends.push({ name: `its own ${n}`, at: c.spots[n]!.at });
+    if (ends.length < 2) continue;
+    // every floor within a metre and a half of each end; from one end's floors as far as one comes inside the district, never by a step higher than he climbs. The piece that most ends touch counts
+    const near = ends.map(({ at }) => { const l = new Set<number>(); for (let x = -1.5; x <= 1.5; x += .5) for (let z = -1.5; z <= 1.5; z += .5) { const f = floors.nearestId({ x: at.x + x, y: at.y, z: at.z + z }, 1.2); if (f >= 0) l.add(f); } return [...l]; }), of = new Map<number, number>(); let pieces = 0;
+    for (const f of near.flat()) { if (of.has(f)) continue; const n = pieces++, todo = [f]; of.set(f, n); while (todo.length) for (const g of floors.beside(todo.pop()!)) if (g >= 0 && !of.has(g) && here(floors.point(g))) { of.set(g, n); todo.push(g); } }
+    const touch = (n: number): boolean[] => near.map((l) => l.some((f) => of.get(f) === n)), best = Array.from({ length: pieces }, (_, n) => touch(n)).sort((a, b) => b.filter(Boolean).length - a.filter(Boolean).length)[0] ?? [];
+    ends.forEach(({ name, at }, i) => { asked++; const what = `${c.id}: ${name}`; if (!best[i]) bad.push(`${what} at ${[at.x, at.y, at.z].map((v) => v.toFixed(0)).join(', ')}${near[i]!.length ? '' : ', no floor there'}`); });
+  }
+  console.log(`FLOORS: ${asked} gates and stops asked; not joined: ${bad.join('; ') || 'none'}`); expect(bad).toEqual([]);
+}, 60_000);
 it('the way to Red Door goes round the locked tower and down the public stair, and back the same way', () => {
   const a = spot('dragon-gate', Object.keys(CARDS.find((c) => c.id === 'dragon-gate')!.stops!)[0]!), b = spot('red-door', 'stop'), there = road(a, b, CARDS, gates)!, ids = there.map((d) => d.to);
   expect(ids.slice(-3)).toEqual(['station-road-north', 'stair-to-red-door', 'red-door']); expect(ids).not.toContain('goodnight-bridge'); expect(ids.some((id) => id === 'letter-walk' || id === 'tower-walk'), ids.join()).toBe(true);
