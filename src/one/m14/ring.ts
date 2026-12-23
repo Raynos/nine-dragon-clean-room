@@ -55,7 +55,8 @@ export function ground(): Solid[] {
 /** what gives light of its own there: how bright, how much of it a breath takes, and which sign it is (the district's own numbers, look.ts) */
 const LIT = { 'wards-cold': [L.cold, 2.3, 0.3], 'wards-tooth': [L.tooth, 2.6, 0.16], 'wards-eye': [L.eye, 2.8, 0.16], 'wards-foot': [L.foot, 2.2, 0.16] } as const;
 type Lit = keyof typeof LIT; const off = new Set<Lit>();
-export const sign = (name: 'tooth' | 'eye' | 'foot', on: boolean): void => { if (on) off.delete(`wards-${name}`); else off.add(`wards-${name}`); };
+/** 'cold': the tubes in every room and over every door */
+export const sign = (name: 'cold' | 'tooth' | 'eye' | 'foot', on: boolean): void => { if (on) off.delete(`wards-${name}`); else off.add(`wards-${name}`); };
 /** (the district's shapes at their source: what its worker hands to the city is cut already, and no other place can draw on it) */
 export const ring: BuildPlace = async (): Promise<PlaceParts> => {
   const phone = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches, made = shapes({ phone }), drawn: Record<string, Shape> = { ...made.look.shapes }, things: THREE.Object3D[] = [breaker()], lit: { name: Lit; material: THREE.MeshBasicNodeMaterial; now: number }[] = []; off.clear();
@@ -83,8 +84,11 @@ export const WHO = {
   // the young woman who wants to be like Zhen: very upright, short hair, the left arm tied down
   pupil: { seed: 1455, params: { sex: 1, age: 19, height: 1.65, build: -0.35, muscle: 0.3, skin: 0.37 }, outfit: plain([0.07, 0.07, 0.09], { col: INK, style: 'short' }, { coat: { col: [0.07, 0.07, 0.09], trim: VIOLET, hem: 0.6, flare: 0.05, sleeve: 0.9, sash: VIOLET, belt: null } }) },
 } satisfies Record<string, GangRole>;
+/** Doctor Lin's torch, at his belt now: he needs the one hand he has. Made with the place, dark, so that no light comes new in a fight */
+const torch = once((game: Game) => { const l = new THREE.SpotLight(0xffe9c4, 0, 17, 0.62, 0.7, 1.1), fill = new THREE.PointLight(0xffe2b8, 0, 5, 1.5); l.castShadow = false; l.name = 'the torch at his belt'; game.scene.add(l, l.target, fill); return { l, fill }; });
 /** Who stands on the ring in this mission. Made once, before anybody sees it; each is hidden until his beat */
 export const folk = once((game: Game) => {
+  torch(game);
   const put = (role: GangRole, m: Mark, y = 0): Standing => { const s = new Standing(game.scene, role, { x: m.at.x, y: m.at.y - 0.05 + y, z: m.at.z, facing: m.facing }); game.extras.add(s); return s; };
   const all = { dentist: put(WHO.dentist, mark(9, 0.35, -2.4, -100)), midwife: put(WHO.midwife, mark(1, -1.2, -0.9, 0)), 'ward-sister': put(WHO.sister, mark(5, 1.15, -4.1, 0)), officer: put(SERGEANT, mark(0, -1.7, 1.25, 0)), pupil: put(WHO.pupil, mark(5, -2.2, 0.72, 0)), coughs: put(WHO.coughs, mark(5, -1, 0.72, 0)) };
   for (const s of [all.pupil, all.coughs]) { s.st.mode = 'sit'; s.st.seat = 0.46; } all.pupil.st.tied = true; return all;
@@ -105,13 +109,13 @@ export const counters: Beat = ({ game, fresh }) => {
 /** small red lamps over the wards, all of them ringing: thin, and never in step */
 class Alarms implements Extra {
   private readonly lamps: THREE.Mesh[] = []; private t = 0; on = true;
-  constructor(private readonly game: Game) { for (let bay = 0; bay < 14; bay++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 10), new THREE.MeshBasicNodeMaterial({ color: 0x2a0402 })), p = at(bay, 1.6, 0.16, 3.05); m.position.set(p.x, p.y, p.z); this.lamps.push(m); game.scene.add(m); } game.extras.add(this); }
+  constructor(private readonly game: Game) { for (let bay = 0; bay < 14; bay++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.036, 14, 10), new THREE.MeshBasicNodeMaterial({ color: 0x2a0402 })), p = at(bay, 1.6, 0.16, 3.05); m.position.set(p.x, p.y, p.z); this.lamps.push(m); game.scene.add(m); } game.extras.add(this); }
   draw(dt: number): void { this.t += dt; this.lamps.forEach((m, i) => { const k = this.on ? Math.max(0, Math.sin(this.t * 3.1 + i * 1.7)) ** 2 : 0; (m.material as THREE.MeshBasicNodeMaterial).color.setRGB(0.12 + 1.5 * k, 0.02 + 0.05 * k, 0.015); }); const n = Math.floor(this.t * 1.6); if (this.on && n !== Math.floor((this.t - dt) * 1.6)) { const p = this.lamps[(n * 5) % this.lamps.length].position; this.game.sound('xp_tick', { x: p.x, y: p.y, z: p.z }); } }
   stop(): void { for (const m of this.lamps) m.removeFromParent(); this.game.extras.delete(this); }
 }
 /** From the white door down to the breaker in the dark, with only his left; and at the end the officer puts his own hand to the lever */
 export const round: Beat = ({ game }) => {
-  game.put('dark'); game.light.reset(); game.light.blackout(); for (const s of ['tooth', 'eye', 'foot'] as const) sign(s, false); const { fight, hero } = game, f = only(game, 'officer'), alarms = new Alarms(game), less = new Less(fight), worn = arms(game, less), lever = game.scene.getObjectByName('the lever'), men: Foe[] = [], goal = mark(0, -1.7, 1.3, 180).at;
+  game.put('dark'); game.light.reset(); game.light.blackout(); for (const s of ['tooth', 'eye', 'foot'] as const) sign(s, false); sign('cold', false); const { fight, hero } = game, beam = torch(game); beam.l.intensity = 70; beam.fill.intensity = 5; const f = only(game, 'officer'), alarms = new Alarms(game), less = new Less(fight), worn = arms(game, less), lever = game.scene.getObjectByName('the lever'), men: Foe[] = [], goal = mark(0, -1.7, 1.3, 180).at;
   less.numbs('right'); less.hand = 'left'; void game.readies?.({ baton: 2, shield: 2, hound: 1 }).catch(() => { /* then they are made when they come */ });
   for (const [i, [bay, kind]] of RING14.stand.entries()) men.push(fight.spawn('cleaver_boy', RING14.level, at(bay, i % 2 ? -1.2 : -2.4, i % 2 ? 1.6 : 3.1), { own: OWN[kind], facing: (turnOf(bay) + 90) * RAD }));
   let t = 0, met = 0, pull = 0, up = 0, woke = false; f.officer.looks = () => hero.pos; f.officer.put(at(0, -1.7, 1.25).x, at(0, -1.7, 1.25).z, mark(0, 0, 0, 0).facing);
@@ -125,10 +129,11 @@ export const round: Beat = ({ game }) => {
       // he listens to the alarms; then he turns round to the lever himself
       if (met > 4) f.officer.goes(at(0, -1.25, 0.85).x, at(0, -1.25, 0.85).z, mark(0, 0, 0, 180).facing);
       if (!up) { pull = playing.prompt && game.hand.isHeld('interact') ? pull + dt : 0; if (pull >= RING14.pulls) { up = 0.001; game.sound('hit_metal', goal); } if (lever) lever.rotation.x = 1.9 * Math.min(1, pull / RING14.pulls); }
-      else { const was = up; up += dt; if (was < 0.5 && up >= 0.5) { game.light.back(); alarms.on = false; } for (const [k, s] of [[1.1, 'foot'], [1.7, 'eye'], [2.3, 'tooth']] as const) if (was < k && up >= k) { sign(s, true); game.sound('xp_tick', goal); } }
+      else { const was = up; up += dt; if (was < 0.5 && up >= 0.5) { game.light.back(); alarms.on = false; } for (const [k, s] of [[0.8, 'cold'], [1.3, 'foot'], [1.8, 'eye'], [2.3, 'tooth']] as const) if (was < k && up >= k) { sign(s, true); game.sound('xp_tick', goal); } }
       return up > 4 ? 'done' : 'on';
     },
-    stop() { worn(); less.end(); alarms.stop(); for (const m of men) if (!m.gone) fight.remove(m); f.officer.looks = null; game.light.back(); if (lever) lever.rotation.x = 0; for (const s of ['tooth', 'eye', 'foot'] as const) sign(s, true); },
+    draw() { const p = hero.pos, s = Math.sin(hero.facing), c = Math.cos(hero.facing); beam.l.position.set(p.x + s * 0.25, p.y + 1.15, p.z + c * 0.25); beam.l.target.position.set(p.x + s * 6, p.y + 0.55, p.z + c * 6); beam.fill.position.set(p.x - s * 0.9, p.y + 2, p.z - c * 0.9); },
+    stop() { worn(); less.end(); alarms.stop(); for (const m of men) if (!m.gone) fight.remove(m); f.officer.looks = null; game.light.back(); beam.l.intensity = beam.fill.intensity = 0; if (lever) lever.rotation.x = 0; for (const s of ['cold', 'tooth', 'eye', 'foot'] as const) sign(s, true); },
   };
   return Object.assign(playing, { round: { men, less } });
 };
