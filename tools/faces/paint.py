@@ -253,7 +253,7 @@ if person.get('style') in ('cropped', 'sides'):  # the same stubble goes on wher
         lit = colour @ [.3, .59, .11]
         tone_ = colour[seen & (lit < np.percentile(lit[seen], 40))].mean(0) if person['style'] == 'cropped' else np.median(colour[seen], 0)
         if person['style'] == 'cropped':  # as dark as the painted hair next to it
-            tone_ = shot[seen & (lit < .5 * (tone['front'] @ [.3, .59, .11]))].mean(0)
+            tone_ = shot[seen & (lit < .5 * (tone['front'] @ [.3, .59, .11]))].mean(0) if person.get('hair_crop', 1) > .4 else shot[seen & (lit < np.percentile(lit[seen], 45))].mean(0)  # (shaved: the grey of the stubble, without the bare skin at its edge)
         root = tone_ * np.exp(speck / speck.std() * min(.34 if person['style'] == 'cropped' else .4, np.log(colour[seen] @ [.3, .59, .11] + 1e-4).std()))[..., None]
 if person.get('style') == 'cropped':  # the painted hair runs into ours with no skin between them, and the nape in no line
     rough = np.random.default_rng(6).normal(size=(S, S)).astype(np.float32)
