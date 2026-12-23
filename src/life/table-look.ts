@@ -12,6 +12,7 @@ import { openGames, type GamesName } from '../look/catalogue/games';
 import { Green } from '../look/green/green';
 import type { Lamp } from '../look/parts/shape';
 import { headed, Standing } from '../one/standing';
+import { partsOf } from '../yard/parts';
 import type { Rival } from './cards';
 
 /** how high its top is, and the stools */
@@ -72,7 +73,7 @@ export class TableLook implements Extra {
     this.shows([2, 5, 4]); this.counts(52);
   }
   static async open(game: Game, spot: TableAt, kind: Kind): Promise<TableLook> {
-    const look = new TableLook(game, spot, kind), props = await openGames(), one = (put: (add: (name: GamesName, x: number, y: number, z: number, turn?: number) => void) => void): THREE.Mesh => { const g = new Green(); put((name, x, y, z, turn = 0) => g.at([x, y, z], turn, () => { props.put(g, name); })); return props.mesh(g); };
+    const look = new TableLook(game, spot, kind), /* (their heads come from the workers meanwhile: made here, they kept the page still for half a second) */ [props, heads] = await Promise.all([openGames(), Promise.all(FOLK.map((f) => partsOf(f.role, 'npc', true).catch(() => undefined)))]), one = (put: (add: (name: GamesName, x: number, y: number, z: number, turn?: number) => void) => void): THREE.Mesh => { const g = new Green(); put((name, x, y, z, turn = 0) => g.at([x, y, z], turn, () => { props.put(g, name); })); return props.mesh(g); };
     look.group.add(one((add) => {
       add('dice-table', 0, 0, 0); for (const f of FOLK) add('low-stool', f.x, 0, f.z); add('low-stool', FAR, 0, 0); add('table-lamp', 0.05, LAMP, 0);
       // (what lies before each of them)
@@ -81,8 +82,8 @@ export class TableLook implements Extra {
     const lid = one((add) => add('dice-lid', 0, 0, 0)); lid.scale.setScalar(CUP); look.cup.add(lid);
     for (const name of ['coins-few', 'coins-pile', 'coins-heap'] as const) { const m = one((add) => add(name, 0, 0, 0)); m.position.set(0.36, TOP, 0.12); m.visible = false; look.stakes.push(m); look.group.add(m); }
     game.scene.add(look.group);
-    for (const f of FOLK) {
-      const s = new Standing(game.scene, f.role, { ...placed(spot, f.x, 0, f.z), facing: f.facing + spot.turn }); s.st.mode = 'sit'; s.st.seat = STOOL; look.folk.push(s); void headed(s.body, f.head, false, false);
+    for (const [i, f] of FOLK.entries()) {
+      const parts = heads[i], s = new Standing(game.scene, f.role, { ...placed(spot, f.x, 0, f.z), facing: f.facing + spot.turn }, parts ? { parts } : {}); s.st.mode = 'sit'; s.st.seat = STOOL; look.folk.push(s); void headed(s.body, f.head, false, false);
     }
     look.folk[0]!.looks = () => (look.played && look.raised > 0.7 ? game.hero.pos : look.low()); look.folk[1]!.looks = () => look.low(); look.folk[2]!.looks = () => (look.played && look.raised > 0.7 ? { ...game.hero.pos, y: spot.at.y - 0.4 } : look.low());
     game.extras.add(look); return look;
