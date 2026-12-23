@@ -14,8 +14,8 @@ export const finds: Finds = {
   views: [{ id: 'hoist', name: 'The hoist', ...up(4, -.7, 1.1, 0), from: view + 1.1, to: view - 1.1, shows: 90, down: .3 }],
   hidden: [
     // on the road: at the foot of the painted bridge gate, behind the scale, and between the loads at the back of the smith's yard
-    { id: 'gate', look: 'bundle', paint: 'red', ...on(-6.6, 2.9, 0, 200), holds: { pockets: 4 } }, { id: 'scale', look: 'satchel', ...on(-4.6, -10.2, 0, 30), holds: { pockets: 5 } }, { id: 'sacks', look: 'kitbag', paint: 'olive', ...on(50, -16.5, 0, 20), holds: { base: 'reed-hat', grade: 2 } },
+    { id: 'gate', look: 'bundle', paint: 'red', ...on(-9.3, 2.9, 0, 200), holds: { pockets: 4 } }, { id: 'scale', look: 'satchel', ...on(-4.6, -10.2, 0, 30), holds: { pockets: 5 } }, { id: 'sacks', look: 'kitbag', paint: 'olive', ...on(50, -16.5, 0, 20), holds: { base: 'reed-hat', grade: 2 } },
     // by his line: a low roof of the yard, the hoist, and the highest house in the north, from roof to roof
-    { id: 'yard-roof', look: 'parcels', ...on(-4.6, -16.6, 4.9, 60), holds: { pockets: 7 } }, { id: 'hoist', look: 'valise', paint: 'green', ...up(3, .85, .9, -20), holds: { pockets: 9 } }, { id: 'high-house', look: 'red-chest', ...on(scale.to - 1.2, scale.q - scale.deep + 1.6, scale.top, 30), holds: { base: 'step-boots', grade: 2 } },
+    { id: 'yard-roof', look: 'parcels', ...on(-4.6, -16.6, 4.67, 60), holds: { pockets: 7 } }, { id: 'hoist', look: 'valise', paint: 'green', ...up(3, .85, .9, -20), holds: { pockets: 9 } }, { id: 'high-house', look: 'red-chest', ...on(scale.to - 1.2, scale.q - scale.deep + 1.6, scale.top, 30), holds: { base: 'step-boots', grade: 2 } },
   ],
 };
