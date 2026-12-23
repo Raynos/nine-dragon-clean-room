@@ -4,14 +4,18 @@ import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { Finds } from '../../zone/finds';
-import type { Ground } from '../../zone/grounds';
+import { each, workOf, type Ground, type Job } from '../../zone/grounds';
 import { card } from './card';
+import { people } from './people';
 import { FLOOR, TAP, south, spot } from './where';
 
 const CREW = 'foundry.cutters', MIDDLE = { s: 70, q: 2 } as const, ROUND = 7.6, { spots } = card, from = (f: Foe): boolean => f.den === CREW;
 const at = (s: number, q: number) => { const [x, y, z] = spot(s, q, .05); return { x, y, z }; }, middle = at(MIDDLE.s, MIDDLE.q);
 /** he comes down the street from the north */
 const man = (id: string, s: number, q: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(s, q), facing: (south(s) + 180) * Math.PI / 180 });
+/** he says what is cut up: as strong as two of his men */
+const HEAD = { ...OWN.torch!, elite: true, name: 'Head cutter', hp: OWN.torch!.hp * 2 };
+const by = (id: string) => people.stands.find((p) => p.id === id)!.at;
 export const finds: Finds = {
   // (no view: rock and roofs stand round the whole street, and a telescope would look at a wall)
   views: [],
@@ -29,9 +33,13 @@ export const zone: Ground = {
     [man('torch', 70, .4), man('hookman', 71.4, 4.4), man('hookman', 67.6, 3.4)],
     // (the winchman is worth two: with a second torch an ordinary man lost one fight in three)
     [man('winchman', 72.4, .6), man('torch', 67.8, -.6)],
+    [{ ...man('torch', 70, 1.2), own: HEAD }, man('docker', 71.8, 4.6), man('hookman', 67.4, 3.6)],
   ] }],
-  jobs: [
-    { id: 'foundry.crew', name: 'Room to pour', text: 'Beat the cutting crew', of: 3, counts: from, at: middle },
-    { id: 'foundry.crew-again', name: 'The bend stays free', text: 'Beat the crew and those who come after', of: 6, counts: from, at: middle },
-  ],
+  jobs: each<Job>(card.id, 'contract', {
+    'foundry.crew': (id) => ({ id, name: 'Room to pour', text: 'Beat the cutting crew', of: 3, counts: from, at: middle }),
+    // (from the bars' seller to the slag's railing: past the noodles, and not through the bend)
+    'foundry.bars': (id) => workOf(id, 'Two bars short', 'Fetch the bars from who sells them', { kind: 'bring', take: { at: by('sells-bars'), word: 'Take the bars' }, give: { at: by('looks-down'), word: 'Hand them over' }, to: 'Bring them to the slag\'s railing' }),
+    'foundry.crew-again': (id) => ({ id, name: 'The bend stays free', text: 'Beat the crew and those who come after', of: 6, counts: from, at: middle }),
+    'foundry.pour': (id) => workOf(id, 'Before it sets', 'Run from the gate to the casting bed', { kind: 'run', word: 'Start running', through: [spots.gate!.at, spots.yard!.at, spots.head!.at, spots.bed!.at], secs: 12 }),
+  }),
 };
