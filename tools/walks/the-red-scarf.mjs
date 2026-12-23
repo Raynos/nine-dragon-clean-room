@@ -1,6 +1,6 @@
 // The Red Scarf, by keys and whole, once with each answer: his daughter behind the barrels, three men brought down in the second in which he swings, what he is told, and
 // what the lane shows when the page is opened again. By script: the save, that mission 9 is done, and the story taken back for the second answer.
-export const save = 'after-mission-6', url = '?city=city&stories=all', as = { level: 10, coins: 600 };
+export const save = 'after-mission-6', url = '?city=city', as = { level: 10, coins: 600 };
 const ID = 'the-red-scarf', T = (-31.34 * Math.PI) / 180;
 /** the rules' own metres (x across the way, z back to where he hides) in the city: src/one/stories/temple-street/the-red-scarf.ts, `on` */
 const on = (x, z) => { const q = 2 + x, s = -3.2 + z; return [-119 + q * Math.cos(T) + s * Math.sin(T), -q * Math.sin(T) + s * Math.cos(T)]; };

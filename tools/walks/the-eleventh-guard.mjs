@@ -1,6 +1,6 @@
 // The Eleventh Guard, in the medicine yard under the arch: down the back stair to Cheuk, his round, the porter, the cat and nobody, five men over the wall, and the nurse, once
 // with each answer. By script: the save (mission 7 done), where each half begins, and the story taken back for the second answer. All else is by the keys.
-export const save = 'after-mission-6', as = { level: 8, coins: 600 }, url = '?city=city&stories=all', opens = ['coffin-row', 'arch-foot'];
+export const save = 'after-mission-6', as = { level: 8, coins: 600 }, url = '?city=city';
 const ID = 'the-eleventh-guard', LANDING = [-117, 180.05, -42.4];
 /** the round, in the city (ROUND and ZERO of the yard's where.ts) */ const ROUND = [[.2, 5.2], [4.6, 4.6], [4.6, -4.4], [-.4, -4.9], [-4.8, -4.4], [-4.9, 4.2], [.2, 5.2]].map(([x, z]) => [-130 + x, -61.5 + z]);
 /** from the landing down the back stair; round to the way down, and in at the gate; and the same back */
@@ -18,7 +18,7 @@ const talks = async (w, what, yes, answer = null) => {
     if (s.talking && !s.replies && Date.now() - pressed > 1100) { pressed = Date.now(); await w.key('KeyE', 60); }
   }); return w.check(what, yes(q), short(q));
 };
-const goes = async (w, what, way, near = .55) => { let r = { d: 0 }; for (const [i, [x, z]] of way.entries()) { r = await w.e.walk(x, z, near, 12, { flat: true }); if (r.d > near + .6) return w.check(`${what}, corner ${i + 1}`, false, `${r.d.toFixed(1)} m off, ${short(await now(w))}`); } return w.check(what, true, short(await now(w))); };
+const goes = async (w, what, way, near = .55) => { let r = { d: 0 }; for (const [i, [x, z]] of way.entries()) { r = await w.e.walk(x, z, near, 12, { flat: true }); if ((await now(w)).talking) break; /* (she speaks to him first) */ if (r.d > near + .6) return w.check(`${what}, corner ${i + 1}`, false, `${r.d.toFixed(1)} m off, ${short(await now(w))}`); } return w.check(what, true, short(await now(w))); };
 const use = async (w, word, secs, hold = 0) => { /* (what is held is a prompt and no use) */ const says = () => w.p.evaluate(() => window.one.playing?.prompt?.text ?? window.one.playing?.use?.()?.word ?? null); let is = null; for (let i = 0; i < secs * 8 && (is = await says()) !== word; i++) await w.wait(120); if (!w.check(`"${word}" is offered`, is === word, `${is}, ${w.text(await w.is())}`)) return false; await w.key('KeyE', hold || 70); await w.wait(300); return true; };
 
 const stair = async (w) => {
