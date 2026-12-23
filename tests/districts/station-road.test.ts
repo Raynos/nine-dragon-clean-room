@@ -12,6 +12,7 @@ import { LAMPS, LONG, LORRIES, on, stands } from '../../src/districts/station-ro
 import { WALLS } from '../../src/districts/station-road/walls';
 import { zone } from '../../src/districts/station-road/zone';
 import { Edge } from '../../src/zone/city/edge';
+import { QUIET } from '../../src/zone/grounds';
 import { faults, onWay } from '../../src/look/street/plan';
 
 test('the street kit takes the plan as it is', () => { expect(faults(PLAN)).toEqual([]); });
@@ -92,4 +93,11 @@ test('whoever falls off the road is set back, and whoever walks down to the hall
 test('where he gets up there is room round him and his lens, and no gang near', () => {
   const { x, z } = card.spots.rise!.at; for (const { name, at, half } of stands()) expect(Math.hypot(at[0] - x, at[2] - z) - half, name).toBeGreaterThan(3);
   for (const { mark, name } of zone.camps) expect(Math.hypot(mark.x - x, mark.z - z), name).toBeGreaterThan(25);
+});
+test('nobody follows him to the station or to the noodle cart, and every gang, the patrol\'s way and Tsang\'s ring lie outside that quiet ground', () => {
+  const quiet = zone.quiet!; expect(quiet).toHaveLength(2); expect(quiet[0]).toBe(card.spots.travel!.at); expect(quiet[1]).toBe(zone.spots!.noodles!.at);
+  for (const q of quiet) {
+    for (const c of zone.camps) { const { min, max } = c.box!, off = (['x', 'z'] as const).map((k) => Math.max(min[k] - q[k], 0, q[k] - max[k])); expect(Math.hypot(...off), c.id).toBeGreaterThan(QUIET); }
+    const t = card.spots.tsang!.at; expect(Math.hypot(t.x - q.x, t.y - q.y, t.z - q.z)).toBeGreaterThan(QUIET);
+  }
 });

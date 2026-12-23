@@ -24,6 +24,8 @@ const WALK = at(11, 2.4);
 const by = (id: string) => people.stands.find((p) => p.id === id)!.at;
 export const zone: Ground = {
   id: 'station-road', name: 'Station Road', levels: [1, 3], finds,
+  // (before the station and at the noodle cart nobody follows him)
+  quiet: [card.spots.travel!.at, NOODLES],
   // he comes through the arch at night, and stands on its far side
   rares: each<Rare>('station-road', 'rare', { 'night-porter': (id) => ({ id, name: 'Night Porter', from: 21, to: 5, days: 6, at: ['arch'], level: 3, foe: { kind: 'cleaver_boy', variant: 'night_porter', facing: card.spots['arch-end']!.facing }, spots: { arch: card.spots['arch-end']!.at } }) }),
   camps: [
