@@ -64,7 +64,7 @@ test('the gangs stand on free ground in their own camps, away from the hall, and
       for (const z of [6.9, -8.3]) expect(Math.max(Math.abs(at.x - 186), Math.abs(at.z - z)), c.name).toBeGreaterThan(3.8); for (const q of LORRIES) expect(Math.hypot(at.x - on(q.along, q.across).at[0], at.z - on(q.along, q.across).at[2]), `${c.name} and a lorry`).toBeGreaterThan(1.7);
     } }
   }
-  for (const j of zone.jobs.filter((x) => !x.work)) expect(zone.camps.some((c) => j.counts({ den: c.id } as never)), j.name).toBe(true);
+  for (const j of zone.jobs.filter((x) => !x.work)) expect(zone.camps.some((c) => j.counts({ den: c.id, rank: c.hard ? 'elite' : 'common' } as never)), j.name).toBe(true);
 });
 test("the slot of the hall's stair: solid steps from the road to its floor, a solid rail round three sides, and open where one goes down", () => {
   const { x0, x1, end, z0, z1, top } = HALL.stair, mid = (z0 + z1) / 2, treads = hall(new Shape()), rails = edges();

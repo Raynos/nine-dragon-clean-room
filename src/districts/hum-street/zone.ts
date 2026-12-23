@@ -3,6 +3,7 @@
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
+import { sergeant } from '../../kit/sergeant';
 import type { Ground } from '../../zone/grounds';
 import { card } from './card';
 import { finds } from './finds';
@@ -20,8 +21,10 @@ export const zone: Ground = {
   camps: [{ id: CAMP, name: 'Gate contractors', level: 6, respawn: 60, mark: at(GANG.middle, 1.8), box: { min: { x: Math.min(a.x, b.x), y: FLOOR - 1.5, z: Math.min(a.z, b.z) }, max: { x: Math.max(a.x, b.x), y: FLOOR + 2.5, z: Math.max(a.z, b.z) } }, bands: [
     [man('shield', 34.4, 1.8), man('baton', 36, 0.9), man('baton', 36.6, 2.6)],
     [man('baton', 34.4, 1.2), man('baton', 35.2, 2.6), man('rifle', 38.6, 1.9)],
+    // (he fills the gallery, so there are two)
+    [{ ...man('baton', 35.4, 1.8), own: Object.assign(sergeant(), { elite: true, /* (2.6 is mission 1's: here he comes with guards) */ hp: 2, name: 'Contractors\' sergeant' }) }, man('baton', 37.4, 1.2)],
   ] }],
-  rares: [{ id: 'bell-runner', name: 'Bell Runner', from: 0, to: 24, days: 6, at: ['shops'], level: 6, foe: { kind: 'painted_knife', variant: 'bell_runner', facing: Math.PI }, spots: { shops: at(16.5, 1.9) } }],
+  rares: [{ id: 'bell-runner', name: 'Bell Runner', from: 17, to: 3, days: 6, at: ['shops'], level: 6, foe: { kind: 'painted_knife', variant: 'bell_runner', facing: Math.PI }, spots: { shops: at(16.5, 1.9) } }],
   jobs: [
     { id: 'hum-street.open-benches', name: 'The benches stay open', text: 'Beat the gate contractors', of: 3, counts: from, at: at(GANG.middle, 1.8) },
     { id: 'hum-street.no-numbers', name: 'Nobody gets a number', text: 'Beat them and those who come after', of: 6, counts: from, at: at(GANG.middle, 1.8) },

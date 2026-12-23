@@ -11,6 +11,8 @@ import { facing, toCity } from './where';
 const THIEVES = 'drowned-market.thieves', { spots } = card;
 /** the hall's own metres: he comes from the stair at +z, so that is where they look */
 const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: toCity(x, 0.05, z), facing: facing(0) });
+/** he shares out what they take: as strong as two */
+const HEAD = { ...OWN.docker!, elite: true, name: 'Head thief', hp: OWN.docker!.hp * 2 };
 /** m from the hall's middle: inside the ring of counters, whose nearest pillars stand at 12 */
 const HALL = 9, a = toCity(HALL, -1, -HALL), b = toCity(-HALL, 3, HALL), from = (f: Foe): boolean => f.den === THIEVES;
 
@@ -21,6 +23,7 @@ export const zone: Ground = {
   camps: [{ id: THIEVES, name: 'Tank thieves', level: 6, respawn: 60, mark: toCity(0, 0.05, 0), box: { min: { x: Math.min(a.x, b.x), y: a.y, z: Math.min(a.z, b.z) }, max: { x: Math.max(a.x, b.x), y: b.y, z: Math.max(a.z, b.z) } }, bands: [
     [man('docker', 0, 1.6), man('runner', -2.4, -0.6), man('cleaver', 2.2, -0.4)],
     [man('tollgun', 0.3, -2.2), man('cleaver', -1.9, 1), man('docker', 1.8, 1.3), man('cleaver', -0.2, 0.2)],
+    [{ ...man('docker', 0, 0.2), own: HEAD }, man('cleaver', -2.2, 0.8), man('runner', 2.2, -0.8)],
   ] }],
   jobs: [
     { id: 'drowned-market.tanks', name: 'Nobody empties the tanks', text: 'Beat the thieves in the hall', of: 3, counts: from, at: toCity(0, 0.05, 0) },
