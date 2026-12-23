@@ -66,7 +66,7 @@ export const ring: BuildPlace = async (): Promise<PlaceParts> => {
   const shine = (dt: number): void => { for (const q of lit) { const [c, power, deep] = LIT[q.name]; q.now += ((off.has(q.name) ? 0.04 : 1) - q.now) * Math.min(1, dt * 7); q.material.color.setRGB(c[0], c[1], c[2]).multiplyScalar(power * q.now * (1 - deep * (1 - STREET.swell))); } }; shine(0);
   return {
     look: { ...made.look, shapes: drawn }, things, ground: { solids: [...ground(), ...made.ground.solids] }, solids: made.solids, lamps: made.lamps, lights: { clock: 21, faces: 0.6 }, gone: -8, draw(dt) { STREET.tick(Math.min(dt, 1)); shine(dt); art?.breathes(STREET.swell); },
-    marks: { start: mark(3, -1.6, 2.6, 90), dark: mark(13, -1.4, 2.4, -90), breaker: mark(0, -1.7, 1.6, 180), bench: mark(4, 0.2, 2.6, 90), out: mark(6, -1.4, 2.5, -90) }, box: { min: V(-28, -1.5, -28), max: V(28, 17, 28) },
+    marks: { start: mark(3, -1.6, 2.6, 90), dark: mark(13, -1.4, 2.4, -90), breaker: mark(0, -1.7, 1.6, 180), bench: mark(4, 0.2, 2.6, 90), watch: mark(6, -1.4, 2.7, 70), out: mark(6, -1.4, 2.7, -90) }, box: { min: V(-28, -1.5, -28), max: V(28, 17, 28) },
   };
 };
 /** an iron cupboard with a lever as long as an arm */
@@ -153,14 +153,15 @@ const roof = once((game: Game) => {
 /** All signs go out, teeth, eyes, feet, for one second: and in it, over the hollow on a dark roof, a woman does a sword form with her left hand. The signs come back, and she is still there, until she ties the arm down again.
  *  Then he may go. Ping stands by the bench, for whoever talks to him first */
 export const YES = { tooth: 1.2, eye: 1.7, foot: 2.2, /** the lamps too, and the look over the hollow */ dark: 2.6, back: 3.6, ties: 7.2, over: 9, /** so far he goes on (m) */ goes: 7 } as const;
-export const yes: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('out'); game.light.reset(); const f = only(game, 'ping'), her = roof(game), from = { ...game.hero.pos }, eye = at(6, -1.4, 3.9, 1.7), signs = ['tooth', 'eye', 'foot'] as const; let t = 0, asked = false;
+export const yes: Beat = ({ game }) => {
+  // (he is in the first picture himself: hidden from the start of a place, he would be drawn for the first time only after the film, and come a second late)
+  game.put('watch'); game.light.reset(); const f = only(game, 'ping'), her = roof(game), from = { ...game.hero.pos }, eye = at(6, -1.4, 3.9, 1.7), signs = ['tooth', 'eye', 'foot'] as const; let t = 0, asked = false;
   const lit = (): void => { game.light.back(); for (const s of signs) sign(s, true); }, near = (): boolean => !asked && flat(f.ping.pos, game.hero.pos) < 1.9; f.ping.looks = () => (flat(f.ping.pos, game.hero.pos) < 5 ? game.hero.pos : null); her.st.tied = false;
   return {
-    get hands() { return t < YES.over ? 'none' as const : 'walk' as const; }, skip() { if (t < YES.over) { t = YES.over; lit(); } },
+    get hands() { return t < YES.over ? 'none' as const : 'walk' as const; }, skip() { if (t < YES.over) { if (t < YES.dark) game.put('out'); t = YES.over; lit(); } },
     get prompt() { return t < YES.over ? null : near() ? { press: 'interact' as const, text: 'Talk to Ping' } : { press: 'walk' as const, text: 'Go on' }; },
     tick(dt) {
-      const was = t, now = (k: number): boolean => was < k && t >= k; t += dt; for (const s of signs) if (now(YES[s])) { sign(s, false); game.sound('xp_tick', eye); } if (now(YES.dark)) game.light.blackout(); if (now(YES.back)) lit(); if (now(YES.ties)) her.st.tied = true;
+      const was = t, now = (k: number): boolean => was < k && t >= k; t += dt; for (const s of signs) if (now(YES[s])) { sign(s, false); game.sound('xp_tick', eye); } if (now(YES.dark)) { game.light.blackout(); game.put('out'); } if (now(YES.back)) lit(); if (now(YES.ties)) her.st.tied = true;
       if (t < YES.over) return 'on'; if (near() && game.hand.consume('interact')) { asked = true; game.cue('talks-to-ping'); } return flat(from, game.hero.pos) > YES.goes ? 'done' : 'on';
     },
     draw() {
@@ -170,7 +171,7 @@ export const yes: Beat = ({ game, fresh }) => {
       her.st.contact = { weight: 1, left: { x: p.x + c * (0.2 + side) + s * out, y: p.y + up, z: p.z - s * (0.2 + side) + c * out, curl: 0.95 } }; her.st.dips = 0.25 + 0.2 * Math.sin(u * 0.8);
     },
     lens(): Lens | null {
-      if (t >= YES.over) return null; if (t < YES.dark) return { ...shot(at(5, 0.2, 2.6, 2.3), at(9, 1.2, 1.2, 3), 46, game.camera.aspect), hero: false };
+      if (t >= YES.over) return null; if (t < YES.dark) return shot(at(5, 0.2, 1.7, 2.1), at(9, 1.2, 1.4, 2.8), 48, game.camera.aspect);
       const k = Math.min(1, (t - YES.dark) / (YES.ties - YES.dark)); return { ...shot(eye, { ...her.pos, y: her.pos.y + 1.05 }, 9 - 3.6 * k * k * (3 - 2 * k), game.camera.aspect), hero: false };
     },
     stop() { her.st.contact = undefined; f.ping.looks = null; lit(); },
