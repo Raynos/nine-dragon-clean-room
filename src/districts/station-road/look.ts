@@ -10,7 +10,9 @@ import { kerb, railing, solids as edges } from './edge';
 import { bigLamp, hall } from './hall';
 import { CUT, PLAN } from './plan';
 import { faces } from './signs';
-import { bareWall, kerbside, landings, lines, pools } from './road';
+import { openPosters } from '../../look/catalogue/posters';
+import { Green } from '../../look/green/green';
+import { bareWall, kerbside, kiosk, landings, lines, oldWall, PAINTING, pools } from './road';
 import { bays, portal, station } from './station';
 import { furniture, lamps as posts, lorriesOf, paving, POSTERS, verge } from './things';
 import { roof, stands } from './roof';
@@ -24,12 +26,13 @@ import { zone } from './zone';
 /** the city's hour (src/zone/city/open.ts) */
 const CLOCK = 18.64;
 export const load = async (): Promise<Looks> => {
-  const [rails, props, painted, houses] = await Promise.all([railing(), furniture(), faces(POSTERS), behind(towers, list as unknown as Parameters<typeof behind<'awake' | 'asleep'>>[1], { awake: [.75, 1], asleep: [.12, .5] }, CLOCK, 1.6)]);
+  const [rails, props, posters, painted, houses] = await Promise.all([railing(), furniture(), openPosters(), faces(POSTERS), behind(towers, list as unknown as Parameters<typeof behind<'awake' | 'asleep'>>[1], { awake: [.75, 1], asleep: [.12, .5] }, CLOCK, 1.6)]);
   let cars: Solid[] = [];
-  const { look, things, solids, lamps } = streetLook(PLAN, (b) => { kerb(b.walls); posts(b.walls); cars = lorriesOf(b.walls); station(b.walls); portal(b.walls); kerbside(b); landings(b.walls); stair(b.walls); walls(b.walls); bareWall(b.walls); if (stands(CARDS)) roof(b.walls); if (CUT) cars.push(...hall(b.walls)); }), lamp = CUT ? bigLamp() : null;
+  const { look, things, solids, lamps } = streetLook(PLAN, (b) => { kerb(b.walls); posts(b.walls); cars = lorriesOf(b.walls); station(b.walls); portal(b.walls); kerbside(b); landings(b.walls); stair(b.walls); walls(b.walls); bareWall(b.walls); oldWall(b.walls); kiosk(b); if (stands(CARDS)) roof(b.walls); if (CUT) cars.push(...hall(b.walls)); }), lamp = CUT ? bigLamp() : null;
   // (the kit gives each shop two or three lamps close to its wall: too much for this pale plaster)
   for (const l of lamps) if (l.kind !== 'lamp' && !(l.at[0] < 197 && l.at[2] > 4 && l.at[2] < 19)) l.power *= .38;
+  const old = new Green(); old.at(PAINTING.at, PAINTING.turn, () => posters.put(old, 'painting-tram'));
   paving(look.wet); verge(look.wet, look.shapes[PLAN.id]!); lines(look.wet, look.shapes[PLAN.id]!);
   const rock = new Rock(); rockface(rock, ROCK);
-  return { look: { ...look, rock, lens: [...(look.lens ?? []), ...rockLens(ROCK)] }, things: [...things, ...rails.things, ...props.things, ...painted, pools(), ...train(), ...houses, ...(lamp ? [lamp.thing] : [])], solids, lamps, zone, ground: { solids: [...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...edges(), ...props.solids, ...bays(), ...wallSolids(), ...coaches(), ...cars] }, draw: (dt, eye) => { rails.draw(eye); lamp?.tick(dt); } };
+  return { look: { ...look, rock, lens: [...(look.lens ?? []), ...rockLens(ROCK)] }, things: [...things, ...rails.things, ...props.things, posters.mesh(old), ...painted, pools(), ...train(), ...houses, ...(lamp ? [lamp.thing] : [])], solids, lamps, zone, ground: { solids: [...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...edges(), ...props.solids, ...bays(), ...wallSolids(), ...coaches(), ...cars] }, draw: (dt, eye) => { rails.draw(eye); lamp?.tick(dt); } };
 };

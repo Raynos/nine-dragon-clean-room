@@ -2,14 +2,14 @@
 // what people have put down along the kerb.
 import * as THREE from 'three/webgpu';
 import { Fn, uniformArray } from 'three/tsl';
-import { attribute, cameraPosition, exp, float, max, mix, normalize, positionWorld, smoothstep, step, vec3, vec4 } from '../../look/tsl';
+import { attribute, cameraPosition, exp, float, max, min, mix, normalize, positionWorld, smoothstep, step, vec3, vec4 } from '../../look/tsl';
 import { mx_noise_float } from 'three/tsl';
 import type { Block, PartName } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { cooler, pipes } from '../../look/parts/parts';
+import { cooler, lantern, pipes } from '../../look/parts/parts';
 import { BLACK, painted, plain, turned } from '../../look/things/make';
 import { dice } from '../../look/stand/street';
-import { BLADES, NAME } from './station';
+import { BLADES, NAME, STATION } from './station';
 import { BARE, Y } from './plan';
 import { INNER_LAMPS, LAMPS, LONG, on } from './things';
 
@@ -55,6 +55,26 @@ export function bareWall(s: Shape): void {
   });
 }
 
+const LOOSE: Paint = { scan: 'plain', tint: [.3, .13, .085], wet: .25, grime: .9 }, MORTAR: Paint = { scan: 'concrete-stained', tint: [.42, .38, .33], wet: .5, grime: 1 };
+/** Where the plaster has come off a wall: rows of bricks with a ragged edge, `wide` and `tall` m round the origin, the wall behind them (z = 0) */
+export function bricks(s: Shape, wide: number, tall: number, seed: number): void {
+  const r = dice(seed), H = .085, L = .24, rows = Math.max(3, Math.round(tall / H)); for (let j = 0; j < rows; j++) {
+    const v = (j + .5) / rows * 2 - 1, half = wide / 2 * Math.sqrt(Math.max(.05, 1 - v * v)) * (.72 + r() * .4), y = (j - rows / 2) * H, first = -half + (j % 2) * L / 2, n = Math.max(1, Math.round((half - first) / L)); s.box([first - .05, y - .012, 0], [first + n * L + .04, y + H - .004, .008], MORTAR, { skip: 'z' });
+    for (let i = 0; i < n; i++) { const t = .75 + r() * .5, out = .014 + r() * .014; s.box([first + i * L, y, 0], [first + (i + 1) * L - .014, y + H - .014, out], { ...LOOSE, tint: [.3 * t, .13 * t, .085 * t] }, { skip: 'z' }); }
+  }
+}
+/** The station's south wall, which one sees from the whole road: the plaster is off in four places, and rust has run down below the painting's lower corners */
+export const PAINTING = { at: [STATION.x0 + 2.36, STATION.y + 3.98, STATION.z1 + .045] as V3, turn: 0 } as const;
+export function oldWall(s: Shape): void {
+  const z = STATION.z1 + .022; for (const [x, y, wide, tall, seed] of [[.75, 7.95, 1.2, .8, 5], [5.45, 1.9, 1.3, .8, 8], [3.9, 9.1, .8, .5, 13], [.55, 1.7, .7, .6, 21]] as const) s.at([STATION.x0 + x, STATION.y + y, z], 0, () => bricks(s, wide, tall, seed));
+}
+/** The news stand under an awning of its own, with three paper lanterns at its edge and a lamp on what lies there */
+export function kiosk(b: Block): void {
+  const { at: [x, y, z], turn } = on(39.3, 5, .1), way = turn - 10; b.at([x, y, z], way, () => {
+    b.draw('awning', [0, 2.62, -.3], 0, { seed: 3, wide: 2.3 }); for (const e of [-.8, 0, .8]) b.walls.at([e, 1.98, 1.02], 0, () => lantern(b.walls, { size: .17, colour: [1, .5, .16] })); shade(b.walls, [0, 2.2, .45], 26, 5);
+  });
+}
+
 /** where water stands: metres along and across, and how long and wide */
 const POOLS: readonly (readonly [number, number, number, number])[] = [[8, -1.9, 3.4, 1.1], [15, 2.4, 2.6, .9], [20.5, -.4, 4.2, 1.5], [28, 1.5, 3.2, 1.2], [33, -2.3, 3.6, 1], [40.5, .9, 4.6, 1.6], [46, 5.6, 3.8, 1.4], [47, -1.4, 3.6, 1.3], [52.5, 2.3, 3.4, 1.3], [54, 6.3, 2.6, 1], [60.5, -1.9, 4, 1.2], [66, 1.2, 3.6, 1.2], [73.5, -.6, 4.4, 1.5], [79, 2.6, 2.6, 1], [87, -1.8, 3.8, 1.2], [94, 1.3, 4, 1.4], [101, -1.1, 3.4, 1.2], [110, 1.6, 3.6, 1.2]];
 /** The pools, one draw. Each dot sends the look on from the water and asks what it meets: the lamps at the drop, the bulbs under the canopy, the station's
@@ -73,10 +93,11 @@ export function pools(): THREE.Mesh {
     for (let i = 0; i < spots.length; i++) { const L: N = (list as N).element(i), to: N = L.xyz.sub(P), far: N = to.length(), d: N = to.div(far), side: N = d.x.mul(R.z).sub(d.z.mul(R.x)), up: N = d.y.sub(R.y); out.addAssign(vec3(1, .56, .22).mul(L.w).mul(exp(side.mul(side).mul(-2600).sub(up.mul(up).mul(120)))).mul(1.15)); }
     // boards: the place where the look goes through each one's plane
     const board = (x: N, u: N, hu: number, v: N, hv: number, soft: number): N => step(0, x).mul(smoothstep(hu + soft, hu - soft, u.abs())).mul(smoothstep(hv + soft * 2, hv - soft * 2, v.abs()));
-    const k: N = float(NAME.at[0]).sub(P.x).div(R.x.abs().lessThan(.001).select(.001, R.x)), q: N = P.add(R.mul(k)); out.addAssign(vec3(.9, .4, .17).mul(board(k, q.z.sub(NAME.at[2]), NAME.wide / 2, q.y.sub(NAME.at[1]), NAME.tall / 2, .25)));
-    for (const z of BLADES.z) { const kz: N = float(z).sub(P.z).div(R.z.abs().lessThan(.001).select(.001, R.z)), w: N = P.add(R.mul(kz)); out.addAssign(vec3(.85, .38, .16).mul(board(kz, w.x.sub(BLADES.x), BLADES.wide / 2, w.y.sub(BLADES.y + BLADES.tall / 2), BLADES.tall / 2, .16))); }
+    const k: N = float(NAME.at[0]).sub(P.x).div(R.x.abs().lessThan(.001).select(.001, R.x)), q: N = P.add(R.mul(k)); out.addAssign(vec3(.34, .15, .065).mul(board(k, q.z.sub(NAME.at[2]), NAME.wide / 2, q.y.sub(NAME.at[1]), NAME.tall / 2, .25)));
+    for (const z of BLADES.z) { const kz: N = float(z).sub(P.z).div(R.z.abs().lessThan(.001).select(.001, R.z)), w: N = P.add(R.mul(kz)); out.addAssign(vec3(.34, .15, .065).mul(board(kz, w.x.sub(BLADES.x), BLADES.wide / 2, w.y.sub(BLADES.y + BLADES.tall / 2), BLADES.tall / 2, .16))); }
     const bright: N = float(.1).add(float(.9).mul(max(float(1).sub(R.y), 0).pow(3))), edge: N = smoothstep(.05, .5, (attribute('deep', 'float') as N).add((mx_noise_float(P.mul(1.7)) as N).mul(.35)));
-    return vec4(out.mul(bright), edge.mul(bright.mul(.8).add(.22).min(.94)));
+    // (seen flat, all of it together would be one pale sheet on the road)
+    return vec4(min(out, vec3(.62, .4, .26)).mul(bright), edge.mul(bright.mul(.8).add(.22).min(.94)));
   })();
   m.colorNode = seen.rgb; m.opacityNode = seen.a; const mesh = new THREE.Mesh(g, m); mesh.name = 'water that stands on the road'; mesh.renderOrder = 2; return mesh;
 }
