@@ -29,7 +29,7 @@ export function redsOf(log) {
 }
 /** too slow is another fault than the one that is looked for */
 const SLOW = /timed out in \d+ ?ms/i;
-/** the names as vitest's -t and its JSON have them */
+/** a name as vitest's JSON has it. (Its -t wants the ` > ` between a group and its test, as the log has it) */
 const plain = (name) => name.replaceAll(' > ', ' ').trim();
 /** The first red one of `commits`, oldest first, the last of which is red and all before them green: halving. `tries(i)` says red, green or null (it can't say).
  *  Gives { from, to }: the first red one is after `from` (-1: before them all) and `to` at the latest */
@@ -85,12 +85,12 @@ async function main() {
     const open = all.filter((c) => !(key(c, commit) in tried.all)), folder = join(kept, 'tree'), out = join(kept, 'out.json');
     if (open.length) {
       writeOut(commit, folder); if (!existsSync(join(folder, 'node_modules'))) symlinkSync(join(root, 'node_modules'), join(folder, 'node_modules')); rmSync(out, { force: true });
-      const here = open.filter((c) => existsSync(join(folder, c.file))), names = here.flatMap((c) => c.names), which = names.includes('') ? [] : ['-t', `^(?:${[...new Set(names)].map((n) => plain(n).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('|')})$`];
+      const here = open.filter((c) => existsSync(join(folder, c.file))), names = here.flatMap((c) => c.names), which = names.includes('') ? [] : ['-t', `^(?:${[...new Set(names)].map((n) => n.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('|')})$`];
       const line = process.env.CI ? [] : ['python3', join(root, 'tools/ship/room.py'), 'run', '--gb', '2', '--kind', 'types', '--what', `whose commit made ${here.length} test files red, on ${commit.slice(0, 8)}, under 3 min`, '--'], [first, ...words] = [...line, 'perl', '-e', `alarm ${LONG}; exec @ARGV`, process.execPath, join(folder, 'node_modules/vitest/vitest.mjs'), 'run', ...here.map((c) => c.file), ...which, '--reporter=json', `--outputFile=${out}`]; if (here.length) spawnSync(first, words, { cwd: folder, stdio: ['ignore', 'ignore', 'inherit'] });
       const found = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')).testResults : null;
       for (const c of open) {
         if (!here.includes(c)) { tried.all[key(c, commit)] = 'green'; continue; } /* (the test is newer than that commit) */ const mine = found?.find((r) => r.name.endsWith(c.file)); if (!mine) continue;
-        const bad = mine.assertionResults.filter((a) => a.status === 'failed'), failed = bad.map((a) => a.fullName.trim()); if (!SLOW.test(c.says) && (bad.length ? bad.every((a) => SLOW.test(a.failureMessages.join())) : SLOW.test(mine.message))) continue; tried.all[key(c, commit)] = c.names.some((n) => (n ? failed.includes(plain(n)) : mine.status === 'failed')) || (mine.status === 'failed' && !mine.assertionResults.length) ? 'red' : 'green';
+        const bad = mine.assertionResults.filter((a) => a.status === 'failed'), failed = bad.map((a) => a.fullName.trim()); /* (named, and not run) */ if (mine.assertionResults.some((a) => a.status === 'skipped' && c.names.some((n) => n && plain(n) === a.fullName.trim()))) continue; if (!SLOW.test(c.says) && (bad.length ? bad.every((a) => SLOW.test(a.failureMessages.join())) : SLOW.test(mine.message))) continue; tried.all[key(c, commit)] = c.names.some((n) => (n ? failed.includes(plain(n)) : mine.status === 'failed')) || (mine.status === 'failed' && !mine.assertionResults.length) ? 'red' : 'green';
       }
       tried.keep();
     }
