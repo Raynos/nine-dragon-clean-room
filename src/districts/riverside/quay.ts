@@ -59,7 +59,8 @@ function vault(s: Shape): void {
   for (let z = SOUTH - 1; z > NORTH - 1; z -= 1.5) { const at = (a: number, q: number, y: number): V3 => { const [x, w] = arcade(a, q); return [x, STREET + y, w]; }, b = z - 1.5; s.quad(at(z, HOMES + 0.4, 5.2), at(b, HOMES + 0.4, 5.2), at(b, SHOPS + 0.2, 5.2), at(z, SHOPS + 0.2, 5.2), BOARDS, { u0: z });
     const [x, w] = arcade(z, 0.4); s.at([x, STREET, w], over(z) * RAD, () => s.box([-0.09, 4.94, -1.95], [0.09, 5.2, 1.95], P.wood, { bevel: 0.015, skip: 'Y' })); }
 }
-const POSTS = [-77.5, -84.2, -93, -100.5, -108, -121] as const, STALLS = [[-79.5, 12.6, 2.7, 'teal'], [-90.4, 12.4, 2.5, 'red'], [-98, 12.7, 2.8, 'rose'], [-108, 12.7, 2.4, 'teal']] as const, NETS = [[-104.4, 11.6, 4.2], [-119.4, 11.8, 3.6]] as const;
+const POSTS = [-77.5, -84.2, -93, -100.5, -108, -121] as const;
+export const STALLS = [[-79.5, 12.6, 2.7, 'teal'], [-90.4, 12.4, 2.5, 'red'], [-98, 12.7, 2.8, 'rose'], [-108, 12.7, 2.4, 'teal']] as const, NETS = [[-104.4, 11.6, 4.2], [-119.4, 11.8, 3.6]] as const;
 /** hands the street kit's block all that is ours */
 export function byHand(b: Block): void {
   const s = b.walls; vault(s); HOUSES.forEach(([a, z], i) => { facade(b, { left: arcade(a, HOMES), right: arcade(z, HOMES), from: STREET + 6.1, top: STREET + 12, seed: 211 + i * 3, reach: 0.9 }); });

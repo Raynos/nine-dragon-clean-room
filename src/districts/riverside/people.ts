@@ -1,0 +1,34 @@
+// Who lives on the west quay, and what they do: fishmongers and their buyers, boat people, and those who sit by a packed bag. The most important first: on a
+// phone, or where the picture gets slow, the end of each list is left out.
+import type { Does, Goes, People, Stands } from '../../zone/people';
+import { BANK, SHOPS, STREET, arcade, by, over } from './where';
+import { STALLS } from './quay';
+
+const RAD = Math.PI / 180, Y = STREET + 0.03, RIVER = 0, SOUTHWARD = 90, HOUSES = 180, NORTHWARD = -90;
+/** on the open quay, m from the river's middle; `turn`: degrees off looking over the river */
+const open = (id: string, z: number, out: number, turn: number, does: Does | undefined, role: Stands['role'], more: Partial<Stands> = {}): Stands => { const p = by(z, out, Y); return { id, at: p, facing: over(z) + turn * RAD, does, role, ...more }; };
+/** under the arcade, m from its middle towards the shops */
+const under = (id: string, z: number, q: number, turn: number, does: Does | undefined, role: Stands['role'], more: Partial<Stands> = {}): Stands => { const [x, w] = arcade(z, q); return { id, at: { x, y: Y, z: w }, facing: over(z) + turn * RAD, does, role, dry: true, ...more }; };
+const WORK: readonly Does[] = ['calls', 'sell', 'haggles', 'sell'];
+const line = (from: number, to: number, at: (z: number) => { x: number; y: number; z: number }): Goes['along'] => { const n = Math.max(1, Math.round(Math.abs(to - from) / 6)); return Array.from({ length: n + 1 }, (_, i) => at(from + ((to - from) * i) / n)); };
+const arc = (q: number) => (z: number) => { const [x, w] = arcade(z, q); return { x, y: Y, z: w }; }, bank = (out: number) => (z: number) => by(z, out, Y);
+
+export const people: People = {
+  stands: [
+    ...STALLS.flatMap(([z, out], i) => [open(`stall-${i}`, z + 0.2, out + 0.42, RIVER, WORK[i % WORK.length], 'vendor'), open(`stall-${i}-buys`, z - 0.4, out - 1.75, HOUSES, i % 2 ? 'over' : 'haggles', 'customer')]),
+    // the crane, and whoever waits for what hangs on it
+    open('crane', -98.6, BANK + 1.9, NORTHWARD, 'up', 'vendor'), open('waits-1', -104.9, BANK + 1.3, RIVER, 'tells', 'watcher'), open('waits-2', -105.9, BANK + 1.4, NORTHWARD + 180, 'hears', 'watcher'),
+    // by their bags: they do not know for what day
+    under('bag-1', -79.6, SHOPS - 0.6, RIVER, undefined, 'sitter'), under('bag-2', -101.3, SHOPS - 0.6, RIVER + 20, 'fan', 'sitter', { voice: 'granny' }), under('bag-3', -124.3, SHOPS - 0.6, RIVER - 15, 'bowl', 'sitter'),
+    // under the arcade, at the shops
+    under('shop-1', -76, SHOPS - 1.1, HOUSES, 'over', 'customer'), under('shop-2', -88, SHOPS - 1.1, HOUSES, 'haggles', 'customer'), under('talk-1', -94.6, 0.7, SOUTHWARD, 'tells', 'watcher'), under('talk-2', -93.5, 0.7, NORTHWARD, 'hears', 'watcher'), under('shop-3', -106, SHOPS - 1.1, HOUSES, 'over', 'customer'), under('shop-4', -121, SHOPS - 1.1, HOUSES, 'over', 'customer'),
+    // he looks at the marks on the steps, whether it comes
+    open('marks', -90.9, BANK + 1.3, RIVER, 'lean', 'watcher'), open('forge', -123.4, BANK + 4, RIVER + 30, 'watch', 'watcher'),
+  ],
+  rounds: [
+    { id: 'carries-fish', along: line(-117.5, -75.5, arc(0.2)), carries: 'crate', pace: 1.05, stops: [{ at: 0, secs: 6 }, { at: 7, secs: 7 }] },
+    { id: 'along-the-bank', along: line(-107.4, -92.6, bank(BANK + 6.2)), pace: 0.9, stops: [{ at: 0, secs: 9 }, { at: 2, secs: 5 }] },
+    { id: 'to-the-shops', along: line(-76.5, -98, arc(-0.6)), pace: 1, carries: 'bag', stops: [{ at: 0, secs: 5 }, { at: 4, secs: 12 }] },
+    { id: 'child', along: line(-99, -123, arc(-0.4)), pace: 1.5, child: true, stops: [{ at: 0, secs: 3 }, { at: 4, secs: 4 }] },
+  ],
+};
