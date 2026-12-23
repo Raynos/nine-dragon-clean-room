@@ -291,7 +291,7 @@ export class Foe {
   round: { to: Vec; back: Vec; pace: number; rest: number } | null = null;
   private tickRound(r: NonNullable<Foe['round']>): void {
     if (r.rest > 0) { r.rest -= DT; return; }
-    if (flat(this.pos, r.to) < 0.7 || !this.follow(r.to, r.pace)) { [r.to, r.back] = [r.back, r.to]; r.rest = 3; this.way = null; }
+    if (flat(this.pos, r.to) < 0.7 || !this.follow(r.to, r.pace)) { [r.to, r.back] = [r.back, r.to]; r.rest = 3; this.way = this.wayTo = null; } // (and looks anew then: a kept "no way" would hold him for minutes)
     this.home = { ...this.pos };
   }
   /** looks up there, its guard down: the first blow tells */

@@ -1,4 +1,5 @@
 // The camps of the big city's districts: everybody stands on the open road, in his own camp, and none where somebody arrives.
+import type { Vec } from '../../src/core/hook';
 import { expect, it } from 'vitest';
 import { card } from '../../src/districts/west-market/card';
 import { HALF, outOf } from '../../src/districts/west-market/where';
@@ -29,6 +30,12 @@ it('a patrol walks there and back until he comes near, then all of it fights', a
   r.run(30, () => { set(-12, 0); const { z } = men[0].pos; far = Math.max(far, z); if (far > 4.5 && z < -5) back = true; return back; });
   expect(far).toBeGreaterThan(4.5); expect(back, 'and back').toBe(true); expect(men.some((m) => m.awake)).toBe(false);
   set(men[0].pos.x - 4, men[0].pos.z); r.run(0.5); expect(men.every((m) => m.awake)).toBe(true);
+});
+it('a patrol goes on within seconds though there was no way at first: the floor at its far end comes later than its men', async () => {
+  const r = await ring({ level: 3 }), { fight } = r, real = fight.nav, stay = (): boolean => { Object.assign(fight.hero.pos, { x: -12, z: 0 }); return false; }; let there = false; stay();
+  const nav = { nearest: (p: Vec, d?: number) => real.nearest(p, d), path: (a: Vec, b: Vec) => (there ? real.path(a, b) : null), lineClear: (a: Vec, b: Vec) => there && real.lineClear(a, b) };
+  fight.dens.add({ id: 'walk', name: 'Patrol', level: 3, box: { min: { x: -14, y: 49, z: -14 }, max: { x: 14, y: 53, z: 14 } }, foes: [{ kind: 'cleaver_boy', at: { x: 10, y: 50, z: -8 } }], nav, walks: { by: { x: 0, y: 0, z: 14 }, pace: 1.5, notices: 6 } });
+  r.run(4, stay); const [man] = fight.dens.of('walk'); expect(Math.abs(man.pos.z + 8)).toBeLessThan(0.3); there = true; r.run(9, stay); expect(man.pos.z).toBeGreaterThan(-6);
 });
 it('Hum Street: three on the narrow gallery, none on the grating or where he comes in, and a rare between the shops', () => {
   const on = ({ x, z }: { x: number; z: number }): { s: number; out: number } => ({ s: z - FROM, out: FRONT - x });
