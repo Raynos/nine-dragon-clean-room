@@ -58,6 +58,7 @@ const CHAPTER_BASES = {
   'steel-shoulder-plate': { slot: 'coat', name: 'Steel shoulder plate', what: 'A curved plate of door steel on two straps.', picture: 'plate-coat', look: { colour: '#5f666c', accent: '#c9d2d6' } },
   'soft-shoes': { slot: 'boots', name: 'Soft shoes', what: 'Cloth soles. Somebody climbed a net in them, and nobody heard.', picture: 'step-boots', look: { colour: '#24262b', accent: '#8f8a7c' } },
   'oiled-umbrella': { slot: 'module', name: 'Oiled umbrella', what: 'Oiled paper on bamboo, mended by somebody who works by touch.', picture: 'umbrella', look: { colour: '#7a5a2e', accent: '#d9b25e' } },
+  'nine-pocket-coat': { slot: 'coat', name: 'Nine-pocket coat', what: 'A postman’s wool coat, with a pocket for every street he had.', picture: 'post-coat', look: { colour: '#3d5a4a', accent: '#c9a24b' } },
 } as const satisfies Record<string, ChapterBase>;
 
 export const BASES = { ...STANDARD, ...CHAPTER_BASES };
@@ -77,6 +78,7 @@ export const UNIQUE_REWARDS = {
   'steel-shoulder-plate': { base: 'steel-shoulder-plate', grade: 2, level: 3 },
   'soft-shoes': { base: 'soft-shoes', grade: 2, level: 5 },
   'oiled-umbrella': { base: 'oiled-umbrella', grade: 2, level: 4 },
+  'nine-pocket-coat': { base: 'nine-pocket-coat', grade: 2, level: 8 },
 } as const satisfies Record<string, { base: BaseId; grade: Grade; level: number }>;
 export type RewardId = keyof typeof UNIQUE_REWARDS;
 const REWARD_IDS = Object.keys(UNIQUE_REWARDS) as RewardId[];
