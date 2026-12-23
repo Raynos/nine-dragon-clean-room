@@ -1,0 +1,22 @@
+// D13, First Station, levels 10 to 12: the power station that everybody above says has drowned.
+//
+//   Shape      two halls of stone piers, 40 m high, under a river: one for the wheels, one for the people.
+//   Moving     along the tables, round the piers; later up on the rim of a wheel.
+//   Light      amber, from bulbs on strings. It never goes out: the company can't reach this wire.
+//   Landmark   one long table for a whole town, and the cable, as thick as a bus, that goes up out of the hall.
+//   Trade      none for money's sake: soup, mending, haircuts, a dentist.
+//   Runs it    Captain Yip, who keeps the gate and stamps the tags for tomorrow's rice.
+//   Only here  the light belongs to nobody. The river turns it, and a whole town eats under it.
+//   Sound      the river going over, a low note from the wheels, chopsticks.
+import type { Card } from '../../zone/city/district';
+import { BOX, DOORS, FLOOR, WOOD } from './where';
+
+const mark = (x: number, z: number, deg: number, y = FLOOR) => ({ at: { x, y: y + 0.05, z }, facing: (deg * Math.PI) / 180 });
+export const card: Card = {
+  id: 'first-station', number: 13, name: 'First Station', box: BOX, covers: [BOX], unpainted: [BOX], gone: [WOOD], stops: { stop: 'First Station' },
+  // (facing: 0 looks along +z, to the front door; 180 to the far wall)
+  spots: {
+    stop: mark(-67.5, -7.6, 180), shop: mark(-57.6, -16.6, 90), soup: mark(-65.6, -4.2, 0), story: mark(-67.5, -34.1, 0), contract: mark(-58, -44.6, 90),
+    telephone: mark(-50.4, -47.6, 0), doors: mark(DOORS.x, -56, 0), board: mark(-58.2, -25.3, 90), bunks: mark(-76, -13.2, -90), cable: mark(-76.9, -38.6, 180), front: mark(-75, 5.6, 0, 10), 'warm-wall': mark(-58, 5.6, 0),
+  },
+};

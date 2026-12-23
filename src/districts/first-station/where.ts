@@ -1,0 +1,25 @@
+// D13: where the First Station's hall lies in the city. City metres (the start square's floor is y 250), read from the city's own pieces.
+import type { Vec } from '../../core/hook';
+
+/** the hall's floor */
+export const FLOOR = 7.2;
+/** the supper hall within its walls, and the end of the wheels' nave in front of it, up to the wooden wall */
+export const HALL = { x0: -78.8, x1: -56.2, z0: -43.8, z1: 6.8 } as const, FORE = { x0: -70, x1: -36, z0: -58.5, z1: -46.2 } as const, ROOF = 47;
+/** the two rows of piers, 3.6 m square, and their places along the hall */
+export const ROWS = [-73.4, -61.6] as const, PIERS = [-41, -33, -25, -17, -9.5, -2] as const, HALF = 1.8;
+/** all that is drawn here; the city's plain pieces wholly inside it are not */
+export const BOX = { min: { x: -80.1, y: 3.9, z: -59.6 }, max: { x: -35.5, y: 53.1, z: 12.1 } } as const;
+/** the long tables: two rows down the middle, in lengths with a way across between them */
+export const TABLE = { rows: [-69.5, -65.5], high: 0.76, half: 0.42, bench: 0.78, seat: 0.44, lengths: [[-41.5, -35], [-33.2, -26.7], [-24.9, -18.4], [-16.6, -10.1]] } as const;
+/** along the west wall: the bunks, nine high; along the east one the old switchboard */
+export const BUNKS = { z0: -21, z1: -5, wide: 2, high: 1.02, deep: 0.95, levels: 9 } as const, BOARD = { z0: -29.6, z1: -21 } as const;
+/** the one cable that goes up out of the hall */
+export const CABLE = { x: -77.2, z: -42.1, r: 1.15 } as const;
+/** shopfronts: the middle of each and its width, along the west wall and the east one */
+export const SHOPS = { west: [[-35.5, 4.4], [-30, 4.4], [-24.6, 4.4]], east: [[-39.5, 4.6], [-33.8, 4.4], [-16.6, 4.6], [-11, 4.4], [-5.4, 4.4]] } as const;
+/** the telephone hangs on the far wall, straight ahead of whoever comes through the wooden doors */
+export const PHONE: Vec = { x: -50.4, y: FLOOR, z: -46.2 };
+/** the double doors in the wooden wall. The city has them at x -50.4, where one looks at a bare wall; ours open on the tables */
+export const DOORS = { x: -64, half: 1.75 } as const;
+/** the city's own wooden wall: it goes */
+export const WOOD = { min: { x: -69.1, y: 3.9, z: -59.6 }, max: { x: -36.9, y: 24.1, z: -58.4 } } as const;
