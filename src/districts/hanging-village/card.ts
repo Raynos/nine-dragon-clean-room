@@ -17,7 +17,7 @@ export const card: Card = {
   walk: [{ min: { x: -181.5, y: BELOW - .6, z: -133.2 }, max: { x: -172.6, y: 367, z: -88.6 } }, { min: { x: -181.5, y: 330.6, z: -163 }, max: { x: -172, y: 367, z: -133 } }],
   box: { min: { x: -182, y: GOLD - 2, z: -172 }, max: { x: -165.4, y: 371, z: -86 } },
   // two things the city hangs over the third row's roofs, solid and not drawn: a high jump met them
-  unpainted: [{ min: { x: -181, y: 349, z: -114 }, max: { x: -173.5, y: 351.2, z: -108 } }],
+  unpainted: [/* a block of the old city, 1.1 m wide, beside the way in, hidden and still solid */ { min: { x: -168.95, y: 325.4, z: -136.6 }, max: { x: -167.45, y: 327, z: -135.4 } }, { min: { x: -181, y: 349, z: -114 }, max: { x: -173.5, y: 351.2, z: -108 } }],
   // the city's plain steps, planks, houses, props and washing under what is drawn here. They stay solid: he walks on the city's own floors
   covers: [
     { min: { x: -181, y: GOLD - 1.2, z: -149.4 }, max: { x: -171.5, y: 336.2, z: -131 } }, { min: { x: -181, y: 331.5, z: -134.5 }, max: { x: -171.5, y: 362.9, z: -121 } },
