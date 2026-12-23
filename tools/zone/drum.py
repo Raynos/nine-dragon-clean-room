@@ -1,4 +1,4 @@
-"""python3 tools/zone/drum.py CITY.gz : the foot of the Drum and the climb to its bridge out of a city's file, for src/districts/drowned-market (drum.json, climb.json). Run it anew with each new city.
+"""python3 tools/zone/drum.py CITY.gz : the foot of the Drum and the climb to its bridge out of a city's file, for src/districts/drowned-market (drum.json, climb.json, lane.json). Run it anew with each new city.
 
 In the metres of the flooded hall (mission 4): hall x = 140 - city z, hall z = city x - 120, floor 0 = y 64.2; angles in degrees, as Shape.at takes them.
 Only shapes and places are read, because the file has no names."""
@@ -36,28 +36,33 @@ json.dump(dict(city=C['city'], boxes=boxes, flights=flights, rails=rails), open(
 print(C['city'], len(boxes), 'boxes', homes, 'blocks of homes left out', len(flights), 'flights', len(rails), 'rails', os.path.getsize(OUT) // 1024, 'kB')
 
 
-# ---- the climb (climb.ts): the wall stair from the gorge's floor to the street at the bridge. As above, but the homes stay, each with its free sides
+# ---- two more cuts, as above, but the homes stay, each with its free sides. The climb (climb.ts): the wall stair from the gorge's floor to the street at
+# the bridge. The lane (lane.ts): the way on the gorge's floor to the Drum, and from the Drum to that stair. The same boxes stand in where.ts
 CLIMB = ((184.6, 62., 144.), (206., 112., 190.))
-got = [q for q in C['pieces'] if within(q, *CLIMB) and not inside(q)]
-blocks = [q for q in C['pieces'] if not q.get('ends') and abs(q['c'][0] - 196) < 24 and abs(q['c'][2] - 167) < 36 and q['size'][1] > 1]
-def solid(x, y, z, but):
+LANE = ((104., 61., 38.), (178., 126.1, 94.)), ((166., 60.5, 150.), (184.6, 126.1, 194.))
+def solid(x, y, z, but, blocks):
     for q in blocks:
         if q is but: continue
         a = math.radians(q['yaw']); dx, dz = x - q['c'][0], z - q['c'][2]; u, v = dx * math.cos(a) - dz * math.sin(a), dx * math.sin(a) + dz * math.cos(a)
         if abs(u) < q['size'][0] / 2 and abs(v) < q['size'][2] / 2 and abs(y - q['c'][1]) < q['size'][1] / 2: return True
     return False
-def free(q):
+def free(q, blocks):
     """bits: 1 +z, 2 +x, 4 -z, 8 -x of the block's own axes: 0.9 m before the middle of that side nothing stands"""
     a = math.radians(q['yaw']); l, _, w = q['size']; n = 0
     for k, (u, v) in enumerate(((0, w / 2 + .9), (l / 2 + .9, 0), (0, -w / 2 - .9), (-l / 2 - .9, 0))):
-        if not solid(q['c'][0] + u * math.cos(a) + v * math.sin(a), q['c'][1], q['c'][2] - u * math.sin(a) + v * math.cos(a), q): n |= 1 << k
+        if not solid(q['c'][0] + u * math.cos(a) + v * math.sin(a), q['c'][1], q['c'][2] - u * math.sin(a) + v * math.cos(a), q, blocks): n |= 1 << k
     return n
-climb = dict(city=C['city'], boxes=[], homes=[], flights=[], rails=[])
-for q in got:
-    if q['shape'] == 'bar':
-        t = q.get('steps')
-        if t: climb['flights'].append([*turn(t['first']), *turn(t['last']), t['n'], r2(t['deep']), r2(t['wide'])])
-        else: climb['rails'].append([*turn(q['ends'][0]), *turn(q['ends'][1]), *map(r2, q['thick'])])
-    else: climb['homes' if q['shape'] == 'homes' else 'boxes'].append([*turn(q['c']), *map(r2, q['size']), r2((q['yaw'] - 90) % 360), *([free(q)] if q['shape'] == 'homes' else [])])
-OUT = OUT.replace('drum.json', 'climb.json'); json.dump(climb, open(OUT, 'w'), separators=(',', ':'))
-print('climb:', *(f'{len(v)} {k}' for k, v in climb.items() if k != 'city'), os.path.getsize(OUT) // 1024, 'kB')
+def cut(name, here, not_in):
+    mid = [((b[0][k] + b[1][k]) / 2, (b[1][k] - b[0][k]) / 2 + 13.5) for b in here for k in (0, 2)]
+    blocks = [q for q in C['pieces'] if not q.get('ends') and q['size'][1] > 1 and any(abs(q['c'][0] - x) < ex and abs(q['c'][2] - z) < ez for (x, ex), (z, ez) in zip(mid[::2], mid[1::2]))]
+    got = [q for q in C['pieces'] if any(within(q, *b) for b in here) and not inside(q) and not any(within(q, *b) for b in not_in)]; out = dict(city=C['city'], boxes=[], homes=[], flights=[], rails=[])
+    for q in got:
+        if q['shape'] == 'bar':
+            t = q.get('steps')
+            if t: out['flights'].append([*turn(t['first']), *turn(t['last']), t['n'], r2(t['deep']), r2(t['wide'])])
+            else: out['rails'].append([*turn(q['ends'][0]), *turn(q['ends'][1]), *map(r2, q['thick'])])
+        else: out['homes' if q['shape'] == 'homes' else 'boxes'].append([*turn(q['c']), *map(r2, q['size']), r2((q['yaw'] - 90) % 360), *([free(q, blocks)] if q['shape'] == 'homes' else [])])
+    path = OUT.replace('drum.json', f'{name}.json'); json.dump(out, open(path, 'w'), separators=(',', ':'))
+    print(f'{name}:', *(f'{len(v)} {k}' for k, v in out.items() if k != 'city'), os.path.getsize(path) // 1024, 'kB')
+cut('climb', (CLIMB,), ())
+cut('lane', LANE, (CLIMB,))

@@ -26,7 +26,14 @@ export interface Table { x: number; z: number; a: number }
 interface Load { name: WestMarketName | DrownedMarketName; at: V3; turn: number }
 export interface Left { tables: Table[]; loads: Load[] }
 
-/** the noodle bar and its sign, the lamps, the tables as they were left, and what lies on the counters of the ring */
+/** the tables as they were left, and all that is a thing of its own and stands or hangs somewhere (`loose`) */
+export function left(): Left {
+  const tables: Table[] = [], loads: Load[] = [];
+  for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2 + 0.02, [x, z] = round(a / RAD, 20.2); if (Math.abs(x) >= 4.5) tables.push({ x, z, a }); }
+  for (let k = 0; k < 12; k++) if (k % 6) loads.push(...laid(k));
+  loads.push(...afloat(), ...sold(), ...hungThings()); return { tables, loads };
+}
+/** the noodle bar and its sign, the lamps, the tables, and what lies on the counters of the ring */
 export function furnish(s: Set4): Left {
   const { shape } = s;
   s.box(-3, 3, 0, 0.95, -Z + 0.9, -Z + 1.9, P.counter, { bevel: 0.03 }); for (const x of [-2.2, -0.6]) shape.tube([[x, 0, -Z + 0.05], [x, 3.9, -Z + 0.05]], 0.04, P.iron); shape.box([-2.3, 2.1, -Z], [-0.5, 3.9, -Z + 0.1], P.iron, { bevel: 0.02 });
@@ -37,14 +44,12 @@ export function furnish(s: Set4): Left {
   shape.lamp({ at: [0.7, 1.8, -Z + 3.6], colour: [1, 0.86, 0.88], power: 8, reach: 4.5, kind: 'room' });
   // lamps at the height of a knee, under black shades: the water is lit, and nothing above a belt
   for (const [x, z] of [[-6.6, -7], [6.6, -7], [-7.6, 0], [7.6, 0.4], [-6, 6.8], [6, 6.6], [0, -10.6], [-2.4, 11.6], [2.6, 17]] as const) knee(s, x, z);
-  const tables: Table[] = [], loads: Load[] = [];
-  for (let k = 0; k < 12; k++) {
-    const a = (k / 12) * Math.PI * 2 + 0.02, [x, z] = round(a / RAD, 20.2); if (Math.abs(x) < 4.5) continue;
+  const all = left(); for (const { x, z, a } of all.tables) {
     shape.at([x, 0, z], a / RAD, () => { shape.box([-1, 0.7, -0.45], [1, 0.76, 0.45], P.wood, { bevel: 0.02 }); for (const q of [-0.85, 0.85]) shape.box([q - 0.04, 0, -0.35], [q + 0.04, 0.7, 0.35], P.iron); });
-    s.solids.push({ x, y: 0.4, z, hx: 1, hy: 0.4, hz: 0.45, rot: turn('y', a), tone: 'wall' }); tables.push({ x, z, a });
+    s.solids.push({ x, y: 0.4, z, hx: 1, hy: 0.4, hz: 0.45, rot: turn('y', a), tone: 'wall' });
   }
-  for (let k = 0; k < 12; k++) if (k % 6) { const deg = k * 30, [x, z] = round(deg, 14); shape.at([x, TOP, z], deg + 180, () => goods(s, k)); loads.push(...laid(k)); }
-  loads.push(...afloat(), ...sold(), ...hungThings()); return { tables, loads };
+  for (let k = 0; k < 12; k++) if (k % 6) { const deg = k * 30, [x, z] = round(deg, 14); shape.at([x, TOP, z], deg + 180, () => goods(s, k)); }
+  return all;
 }
 /** what is a thing and no box: stools, the painted sign, her poster */
 export const loose = async ({ tables, loads }: Left): Promise<THREE.Object3D[]> => [

@@ -10,14 +10,14 @@
 //   Sound      single drops, a pole on brick, a voice from no direction.
 import { after } from './m4';
 import type { Card } from '../../zone/city/district';
-import { BOARDS, BRIDGE, CLIMB, EAST, FOOT, HALL_AIR, facing, round, toCity } from './where';
+import { BOARDS, BRIDGE, CLIMB, EAST, FOOT, HALL_AIR, LANE, facing, round, toCity } from './where';
 
 const along = (r: number): [number, number, number] => { const [x, z] = round(BRIDGE.deg, r); return [x, BRIDGE.y, z]; };
 const mark = (x: number, y: number, z: number, deg: number) => ({ at: toCity(x, y + 0.05, z), facing: facing(deg) });
 /** by hall degrees and metres from the middle; `turn` 0 looks out from the middle, 180 in */
 const at = (y: number, deg: number, r: number, turn: number) => { const [x, z] = round(deg, r); return mark(x, y, z, deg + turn); };
 export const card: Card = {
-  id: 'drowned-market', number: 5, name: 'Drowned Market', box: { min: FOOT.min, max: { x: CLIMB.max.x, y: FOOT.max.y, z: CLIMB.max.z } }, covers: [FOOT, EAST, CLIMB], gone: BOARDS, unpainted: [HALL_AIR],
+  id: 'drowned-market', number: 5, name: 'Drowned Market', box: { min: { ...FOOT.min, z: LANE[0].min.z }, max: { x: CLIMB.max.x, y: FOOT.max.y, z: LANE[1].max.z } }, covers: [FOOT, EAST, CLIMB, ...LANE], gone: BOARDS, unpainted: [HALL_AIR],
   after,
   // Hall, ring 1 and the bridge. The stairs up to ring 2 and the hall's arches are barred by the look itself
   walk: [{ min: { x: 74, y: 63, z: 94 }, max: { x: 166, y: 119, z: 186 } }, EAST], stops: { stop: 'Drowned Market' },
