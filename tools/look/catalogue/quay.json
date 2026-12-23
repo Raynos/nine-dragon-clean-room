@@ -1,0 +1,6 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "sunk-sampan", "pack": "things", "file": "sunk_sampan.glb", "triangles": [634], "most": 128, "sharp": "^q_", "mosts": {"q_(planks|net|clay|cast|lid)": 256, "q_": 128}, "points": 128},
+  {"name": "water-ladder", "pack": "things", "file": "water_ladder.glb", "triangles": [512], "most": 128, "sharp": "^q_", "mosts": {"q_(planks|net|clay|cast|lid)": 256, "q_": 128}, "wall": true, "points": 160},
+  {"name": "wet-nets", "pack": "things", "file": "wet_nets.glb", "triangles": [788], "most": 128, "sharp": "^q_", "mosts": {"q_(planks|net|clay|cast|lid)": 256, "q_": 128}},
+  {"name": "cracked-jar", "pack": "things", "file": "cracked_jar.glb", "triangles": [502], "most": 128, "sharp": "^q_", "mosts": {"q_(planks|net|clay|cast|lid)": 256, "q_": 128}}
+] }

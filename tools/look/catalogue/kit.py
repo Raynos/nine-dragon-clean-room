@@ -12,9 +12,9 @@ TAU = math.tau
 
 def kit(sheet, cells, parts, along=(), more={}):
     """a model that wears `sheet`: `cells` its sixteen names, `parts` cut-outs (left, top, right, bottom of 1024), `along` those whose grain runs left to right,
-    `more` by name: a whole tall picture, or (another sheet, a cut-out of it, its size if not 256)"""
+    `more` by name: a whole tall picture, or (another sheet, a cut-out of it, its size if not 256), or a picture (small())"""
     own = Image.open(sheet).convert('RGB').resize((1024, 1024), Image.LANCZOS); village.ACROSS |= set(along)
-    def fetch(q): return Image.open(q).convert('RGB').resize((512, 1024), Image.LANCZOS) if isinstance(q, str) else Image.open(q[0]).convert('RGB').resize((1024, 1024), Image.LANCZOS).crop(q[1]).resize(q[2] if len(q) > 2 else (256, 256), Image.LANCZOS)
+    def fetch(q): return q if isinstance(q, Image.Image) else Image.open(q).convert('RGB').resize((512, 1024), Image.LANCZOS) if isinstance(q, str) else Image.open(q[0]).convert('RGB').resize((1024, 1024), Image.LANCZOS).crop(q[1]).resize(q[2] if len(q) > 2 else (256, 256), Image.LANCZOS)
     class Kit(Bunk):
         def save(self, path):
             seen = {'q_' + m: cell(own, cells, m) if m in cells else fetch(more[m]) if m in more else own.crop(parts[m]).resize((256, 256), Image.LANCZOS) for m in self.parts}
@@ -28,6 +28,11 @@ def kit(sheet, cells, parts, along=(), more={}):
     return Kit
 
 
+def small(sheet, box):
+    """a cut-out laid down four times, each beside its own mirror image: what is on it comes out half as large, and no seam shows"""
+    q = Image.open(sheet).convert('RGB').resize((1024, 1024), Image.LANCZOS).crop(box).resize((256, 256), Image.LANCZOS); o = Image.new('RGB', (512, 512)); f = Image.FLIP_LEFT_RIGHT; g = q.transpose(Image.FLIP_TOP_BOTTOM)
+    for p, at in ((q, (0, 0)), (q.transpose(f), (256, 0)), (g, (0, 256)), (g.transpose(f), (256, 256))): o.paste(p, at)
+    return o
 def flat(m, mat, P, mid, up, tint=W, box=None, N=None):
     """a flat shape round a middle it can be seen from; its picture laid over `box`, metres across"""
     n = len(P); s = unit(cross((0, 0, 1) if abs(up[2]) < .9 else (0, 1, 0), up)); t = cross(up, s); w = box or 2 * max(math.dist(p, mid) for p in P); uv = lambda p: tuple(.5 + .96 * sum(a * b for a, b in zip(sub(p, mid), q)) / w for q in (s, t))
