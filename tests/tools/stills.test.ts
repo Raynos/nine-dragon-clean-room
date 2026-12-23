@@ -8,7 +8,7 @@ import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
 import { thereOf } from '../../tools/draw-there.mjs';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, ahead, answered, beatFor, clean, counted, follows, heavy, helps, home, matters, most, old, placeOf, portOf, queue, refused, roomy, rounds, saved, saveOf, scriptOf, whose, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, advice, ahead, answered, beatFor, clean, counted, follows, heavy, helps, home, matters, most, old, partsOf, placeOf, portOf, queue, refused, roomy, rounds, saved, saveOf, scriptOf, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -132,4 +132,10 @@ test('refuses a script that failed twice, until it is another one, the page is m
   expect(refused(book, w, T + 61_000)).toContain('__END is not defined'); expect([refused(book, of('__END', 'mended=1'), T + 61_000), refused(book, of('window.__END'), T + 61_000), refused(book, w, T + 60_000 + 1800_001)]).toEqual(['', '', '']);
   expect(refused(book, { ...w, steps: w.steps.map(([a, b]: [string, string]) => [a, b.replace('towers', 'kites')]) }, T + 61_000)).toBe('');
   expect(counted(book, w, true, '', T + 62_000)).toEqual({}); expect(refused(counted(book, of('__END', 'mended=1'), false, 'x', T + 62_000), w, T + 63_000)).toBe('');
+});
+
+test('says for which picture GitHub will do, with the line to copy', () => {
+  const words = ['page=/one/?city=city&hud=0', 'at=west-market/stop', 'at=west-market/tea', 'shot=/x/a.png'], parts = partsOf(wishOf(words)); expect(parts).toEqual(['src/districts/west-market']);
+  expect(partsOf(wishOf(['page=/one/?m=16&at=ridge', 'shot=/x/a.png']))).toContain('src/one/m16'); expect(partsOf(wishOf(['page=/one/?city=city', 'at=1,2,3,0', 'shot=/x/a.png']))).toBeNull();
+  expect(advice(words, parts, [], 25)).toContain("node tools/stills.mjs 'page=/one/?city=city&hud=0' at=west-market/stop at=west-market/tea shot=/x/a.png main=1"); const no = advice(words, parts, ['src/districts/west-market/zone.ts'], 25); expect(no).toContain('west-market/zone.ts'); expect(no).not.toContain('main=1');
 });

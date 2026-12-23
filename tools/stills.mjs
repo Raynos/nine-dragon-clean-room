@@ -11,7 +11,7 @@
 //                          in a page that is open already, whoever opened it: 1 s instead of 20. A page is only used again while its files are as they are on the disk
 //   beat=lamps             a mission goes to that beat in the same page, as if it were opened there: page='/one/?m=16&at=supper' go=1.5 shot=a.png beat=lamps go=1.5 shot=b.png
 //                          Wishes for later beats of the mission that is open go on in its page by themselves
-//   main=1                 what is pushed to main will do for this picture: while more than 40 wishes wait, one of GitHub's machines draws it (tools/draw-there.mjs)
+//   main=1                 what is pushed to main will do for this picture: while more than 20 wishes wait, one of GitHub's machines draws it (tools/draw-there.mjs)
 //   mended=1               the same script failed twice and is refused now, for half an hour: say so when it was the page that you have mended. A changed script is another one
 //   go=2.5                 so many seconds of the game, frame by frame (`window.one.go`; on other pages it waits so long)
 //   wait=2                 so many seconds of the clock
@@ -41,7 +41,7 @@ const write = (path, what) => { writeFileSync(`${path}.new`, JSON.stringify(what
 const temp = process.platform === 'darwin' ? (await promisify(execFile)('getconf', ['DARWIN_USER_TEMP_DIR'])).stdout.trim() : tmpdir();
 const folder = join(process.env.STILLS_DIR ?? join(temp, 'nine-dragon-stills'), 'everybody'), taker = join(folder, 'taker.json'), FAILED = join(folder, 'failed.json');
 /** s without a wish after which the browser closes */ const IDLE = Number(process.env.STILLS_IDLE ?? 600);
-/** so many wishes wait before GitHub's machines help (the lead, 23 December) */ const MANY = Number(process.env.STILLS_MANY ?? 40);
+/** so many wishes wait before GitHub's machines help (the lead, 23 December) */ const MANY = Number(process.env.STILLS_MANY ?? 20);
 /** s after which a browser gives a wish up, whatever it is waiting for: of 483 wishes one ever took longer */ const MOST = Number(process.env.STILLS_MOST ?? 120);
 /** what a browser of a run is at: its own process and its wishes. So a renewed run can begin beside the old one, and take each browser as it comes free */
 const laneOf = (n) => join(folder, `lane-${n}.json`), others = () => [0, 1, 2, 3].map((n) => read(laneOf(n))).filter((l) => l && l.pid !== process.pid && alive(l.pid));
@@ -154,7 +154,7 @@ const KEYS = { Enter: 13, Escape: 27, Space: 32, Tab: 9, ShiftLeft: 16, ArrowLef
 /** One Chrome of its own, spoken to directly: the words are agent-browser's, but each of those was a program of its own and took 1 to 3 s on a full
  *  Mac, ten times a still. Its folder stays, so what was made of the shaders is there the next time. Started at the first word after a `close`. */
 async function browser(n = 0) {
-  let chrome = null, ws = null, tab = null, id = 0, load = null, port = 0; const open = new Map(), wrong = [];
+  let chrome = null, ws = null, tab = null, id = 0, load = null, port = 0; const open = new Map(), wrong = [], heard = [];
   const end = () => { try { chrome?.kill(); } catch { /* gone */ } chrome = ws = null; for (const no of open.values()) no({ error: { message: 'the browser ended' } }); open.clear(); };
   process.on('exit', end);
   const send = (method, params = {}, ms = 100_000) => new Promise((yes, no) => { const n = ++id, late = setTimeout(() => { open.delete(n); no(new Error(`${method}: no answer after ${ms / 1000} s`)); }, ms); open.set(n, (d) => { clearTimeout(late); if (d.error) no(new Error(d.error.message)); else yes(d.result); }); ws.send(JSON.stringify({ id: n, method, params })); });
@@ -168,6 +168,7 @@ async function browser(n = 0) {
     tab = page.id; ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((yes, no) => { ws.onopen = yes; ws.onerror = () => no(new Error('Chrome does not answer')); }); const me = ws; ws.onclose = () => { if (ws === me) end(); };
     ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) { open.get(d.id)?.(d); open.delete(d.id); return; }
       if (d.method === 'Page.loadEventFired') load?.(); if (d.method === 'Page.javascriptDialogOpening') void send('Page.handleJavaScriptDialog', { accept: true }).catch(() => 0);
+      if (d.method === 'Runtime.consoleAPICalled') { heard.push(d.params.args.map((a) => a.value ?? a.description ?? '').join(' ').slice(0, 300)); if (heard.length > 40) heard.shift(); }
       if (d.method === 'Runtime.exceptionThrown') wrong.push(d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text); };
     await send('Runtime.enable'); await send('Page.enable'); await send('Page.addScriptToEvaluateOnNewDocument', { source: 'performance.setResourceTimingBufferSize(20000)' });
   };
@@ -183,7 +184,8 @@ async function browser(n = 0) {
     async press(code) { const key = /^Key[A-Z]$/.test(code) ? code[3].toLowerCase() : /^Digit\d$/.test(code) ? code[5] : code === 'Space' ? ' ' : code.length === 1 ? code : code.replace(/(Left|Right)$/, (x) => (/^Arrow/.test(code) ? x : '')), word = code.length === 1 && /[a-z]/i.test(code) ? `Key${code.toUpperCase()}` : code, windowsVirtualKeyCode = KEYS[code] ?? key.toUpperCase().charCodeAt(0);
       for (const type of ['keyDown', 'keyUp']) { await send('Input.dispatchKeyEvent', { type, key, code: word, windowsVirtualKeyCode, ...(type === 'keyDown' && key.length === 1 ? { text: key } : {}) }); if (type === 'keyDown') await pause(.06); } return ''; },
     async screenshot(path) { const is = await send('Page.captureScreenshot', { ...(/\.jpe?g$/.test(path) ? { format: 'jpeg', quality: 88 } : { format: 'png' }) }); writeFileSync(path, Buffer.from(is.data, 'base64')); return path; },
-    async errors(clear) { const said = wrong.join('\n'); if (clear) wrong.length = 0; return said; },
+    /** what the page wrote for its makers, the newest last */ async console() { return heard.join('\n'); },
+    async errors(clear) { if (clear) heard.length = 0; const said = wrong.join('\n'); if (clear) wrong.length = 0; return said; },
   };
   /** a new empty tab instead of the one just used: what that held goes back, on the graphics chip too */
   const fresh = async () => { if (!ws) return; const was = tab, old = ws, page = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json(); await speak(page); old.close(); await fetch(`http://127.0.0.1:${port}/json/close/${was}`).catch(() => 0); };
@@ -215,6 +217,14 @@ export const missionOf = (url) => { const u = new URL(url), m = u.searchParams.g
 /** May this wish begin at its own beat in the page of that mission that is open? (`run.begin(beat)` is what the page itself does with `at=`.) Only if nothing was changed in it, and only forwards, as the story goes:
  *  what a later beat has broken or opened may still be so in an earlier one. `beats`: the mission's, in their order; `now`: the one it is at. Gives the number of the beat, -1 for no */
 export const beatFor = (last, w, beats, now) => { const a = missionOf(last.url), b = missionOf(addressOf(w.page)); if (!a || !b || a.url !== b.url || w.alone || w.save || last.save || !last.ok || !last.clean || last.view !== w.view) return -1; const k = b.at === null ? 0 : beats.indexOf(b.at); return k > beats.indexOf(now) ? k : -1; };
+/** The folders and files a wish looks at: the districts its places are named after, or its mission. Null when that is not to be seen from it (a place by its metres) */
+export const partsOf = (w) => { const m = new URL(addressOf(w.page)).searchParams.get('m'), at = w.steps.filter(([what]) => what === 'at').map(([, how]) => how); if (m) return [`src/one/m${m}`, `src/one/m${m}.ts`, `src/one/m${m}-*`];
+  return at.length && at.every((how) => typeof how === 'string') ? [...new Set(at.map((how) => `src/districts/${how.split('/')[0]}`))] : null; };
+/** which files in them are not as on main at GitHub, whoever has them open */
+const openHere = (parts) => { if (!parts) return []; const git = (...a) => spawnSync('git', ['-C', ROOT, ...a], { encoding: 'utf8' }).stdout?.split('\n').filter(Boolean) ?? []; return [...new Set([...git('diff', '--name-only', 'origin/main', '--', ...parts), ...git('ls-files', '--others', '--exclude-standard', '--', ...parts)])]; };
+export const advice = (words, parts, open, n) => { const line = ['node', 'tools/stills.mjs', ...words.filter((w) => !w.startsWith('main=')), 'main=1'].map((w) => (/^[\w=.,:/-]+$/.test(w) ? w : `'${w.replaceAll("'", "'\\''")}'`)).join(' ');
+  if (open.length) return `(${n} wishes wait. GitHub cannot draw this one: ${open.slice(0, 3).join(', ')}${open.length > 3 ? ` and ${open.length - 3} more` : ''} are not on main as they are here)`;
+  return parts ? `(${n} wishes wait. All of ${parts[0]} is on main. If you have changed nothing else for this picture, end this and let GitHub draw it, in 3 to 6 min:\n${line})` : `(${n} wishes wait. If what is pushed to main will do for this picture, end this and let GitHub draw it, in 3 to 6 min:\n${line})`; };
 /** One caller's script, whatever its address and its files are called; without a script, the page. Of 400 openings 57 failed, a fifth of all the time, mostly the same script again and again */
 export const scriptOf = (w) => { const own = w.steps.filter(([what]) => what === 'js' || what === 'press').map(([, how]) => String(how).replace(/\/scratchpad\/\S*?\.(png|jpe?g)/g, '')); return createHash('sha256').update(JSON.stringify([whose(w), own.length ? own : [same(addressOf(w.page)), w.steps.filter(([what]) => what !== 'shot')]])).digest('hex').slice(0, 16); };
 /** what is known of scripts that failed: `book`, by script. One good picture, half an hour or `mended` and it is forgotten. Gives why this one is refused, or '' */
@@ -332,7 +342,7 @@ async function ask(words) {
   const no = refused(read(FAILED) ?? {}, wish); if (no) { console.error(no); process.exit(1); }
   /* (many wait, and what is on main will do: one of GitHub's machines. Whatever goes wrong there, it is taken here) */
   if (waiting().length > MANY) { const { thereOf, roomThere, drawsThere } = await import('./draw-there.mjs'), there = thereOf(wish, addressOf(wish.page), PORT);
-    if (!wish.main) { if (!there.no) console.log(`(${waiting().length} wishes wait. If what is pushed to main will do for this picture, ask with main=1: then GitHub draws it, in 3 to 5 min)`); }
+    if (!wish.main) { if (!there.no) console.log(advice(words, partsOf(wish), openHere(partsOf(wish)), waiting().length)); }
     else if (there.no) console.log(`(not for GitHub: ${there.no})`); else try { if (await roomThere()) { console.log((await drawsThere(there)).join('\n')); process.exit(0); } console.log('(GitHub has no machine free for it now)'); } catch (e) { console.log(`(taken here after all: ${String(e.stderr || e.message).trim().slice(0, 300)})`); } }
   const id = `${Date.now()}-${process.pid}`, mine = join(folder, `wish-${id}.json`), done = join(folder, `done-${id}.json`);
   write(mine, { ...wish, id, at: Date.now(), pid: process.pid }); const drop = () => rmSync(mine, { force: true });
