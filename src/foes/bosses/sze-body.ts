@@ -9,19 +9,19 @@ import { cord, laid, pad } from '../../hero/guard';
 import type { Hero } from '../../hero/hero';
 import { lerp, ss } from '../../hero/rng';
 import type { Boss } from './bodies';
-import { hangs } from './sung-body';
+import { hangs, plumb } from './sung-body';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 const CANVAS = hex(0x8b7b5d), SEAM = hex(0x6f6144), TAR = hex(0x3b2f25), LEGS = hex(0x43474a), WEB = hex(0x5a3a22), WORN = hex(0x93693f), STEEL = hex(0x8d9294), HEMP = hex(0xc4ad7a), SHOE = hex(0x2a2521), WRAP = hex(0x6b6352), HAIR = hex(0x9c9992);
 const V = (x = 0, y = 0, z = 0): THREE.Vector3 => new THREE.Vector3(x, y, z), PI = Math.PI;
 
-/** broad webbing: over both shoulders, round the chest and the hips, a loop round each thigh; a steel ring before the breastbone and one between the blades */
+/** broad webbing: over both shoulders, round the chest and the hips; a steel ring before the breastbone and one between the blades */
 function harness(W: Wardrobe): void {
   const { B, gear: g } = W, s = B.s, yb = beltY(B), M = B.rig.m, trunk = (p: THREE.Vector3, o: Skin): void => { B.torsoSkin(p, o); }, at = laid(W), high = M.shY - 0.135 * s;
   const web = (_v: number, a: number): RGB => (Math.abs(Math.sin(a)) > 0.93 ? WORN : WEB);
   for (const x of [-0.1, 0.1]) band(g, B, overShoulder(B, x, -0.02, -0.02, 0.031, 6).map((p) => { /* (the jacket lies closer on her shoulders than on her chest: down to it) */ return V(p.x, p.y - 0.012 * s * ss(M.shY - 0.17 * s, M.shY + 0.03 * s, p.y), p.z); }), 0.019, 0.0042, 8, trunk, web);
-  const round = (y: number, h: number, off: number): void => { const m = g.mark(); g.tube([[-h, off - 0.004], [-h, off + 0.004], [h, off + 0.004], [h, off - 0.004]].map(([d, e]) => ({ ...coatRing(B, y + d * s, e * s), s: d })), 28, { mat: MAT.leather, skin: (_r, _i, _a, p, o) => { trunk(p, o); }, col: (r, _i, a, o) => { const k = 0.9 + 0.14 * Math.sin(a * 7 + r.s! * 90); for (let j = 0; j < 3; j++) o[j] = WEB[j] * k; } }); g.smooth(m); };
-  round(high, 0.017, 0.009); round(yb - 0.01 * s, 0.026, 0.012);
+  const round = (y: number, h: number, off: number, slim = 0): void => { const m = g.mark(); g.tube([[-h, off - 0.004], [-h, off + 0.004], [h, off + 0.004], [h, off - 0.004]].map(([d, e]) => { const r = coatRing(B, y + d * s, e * s); return { ...r, rx: r.rx - slim * s, s: d }; }), 28, { mat: MAT.leather, skin: (_r, _i, _a, p, o) => { trunk(p, o); }, col: (r, _i, a, o) => { const k = 0.9 + 0.14 * Math.sin(a * 7 + r.s! * 90); for (let j = 0; j < 3; j++) o[j] = WEB[j] * k; } }); g.smooth(m); };
+  /* (under her arms it goes in, or it comes out of the sleeves) */ round(high, 0.017, 0.009, 0.022); round(yb - 0.01 * s, 0.026, 0.012);
   // where they cross there is a plate of leather with the ring sewn in: the line of the path is clipped to that one
   for (const back of [false, true]) {
     pad(g, at.chest(0, high, 0.012 * s, back, 0.7), { w: 0.038 * s, h: 0.032 * s, n: 3, thick: 0.006 * s, mat: MAT.leather, col: WEB, edge: WORN, skin: trunk, seg: 12 });
@@ -29,7 +29,6 @@ function harness(W: Wardrobe): void {
   }
   pad(g, at.waist(0, yb - 0.01 * s, 0.016 * s), { w: 0.03 * s, h: 0.026 * s, n: 6, thick: 0.006 * s, mat: MAT.metal, col: STEEL, skin: trunk, seg: 12 });
   for (const sd of ['L', 'R'] as const) {
-    const m = g.mark(); g.tube([[0.25, 0.008], [0.25, 0.0195], [0.31, 0.0195], [0.31, 0.008]].map(([t, e]) => ({ ...B.limbRing('leg', sd, t, e * s), s: t })), 16, { mat: MAT.leather, skin: (r, _i, _a, _p, o) => { B.limbSkin('leg', sd, r.s!, o); }, col: (_r, _i, _a, o) => { for (let j = 0; j < 3; j++) o[j] = WEB[j]; } }); g.smooth(m);
     // strips of old canvas wound round her shins
     const n = g.mark(); g.tube([1.3, 1.31, 1.42, 1.53, 1.62, 1.71, 1.8, 1.9, 1.91].map((t, i, all) => ({ ...B.limbRing('leg', sd, t, (i === 0 || i === all.length - 1 ? 0.003 : 0.0105 + 0.0025 * (i % 2)) * s), s: t })), 12, { mat: MAT.cloth, skin: (r, _i, _a, _p, o) => { B.limbSkin('leg', sd, r.s!, o); }, col: (r, i, a, o) => { const k = 0.86 + 0.16 * Math.sin(r.s! * 70 + a) - 0.1 * (i % 2); for (let j = 0; j < 3; j++) o[j] = WRAP[j] * k; } }); g.smooth(n);
   }
@@ -57,7 +56,7 @@ export const SZE_BODY: Boss = {
   fittings: (W) => { tarred(W); harness(W); },
 };
 
-export interface SzeThings { /** a lump of lead on its eye: the line is made fast at its origin, it hangs down -y. In her right hand until somebody takes it */ lead: THREE.Group; /** right hand, its edge along +y; not seen until she draws it */ knife: THREE.Group; /** the same knife in its sheath, behind the coil */ sheathed: THREE.Group; /** she has it in her hand, or behind the coil */ draws(out: boolean): void }
+export interface SzeThings { /** a lump of lead on its eye: the line is made fast at its origin, it hangs down -y. In her right hand until somebody takes it */ lead: THREE.Group; /** every frame, after the bones, as long as the lead is in her hand: it hangs straight down */ hangs(): void; /** right hand, its edge along +y; not seen until she draws it */ knife: THREE.Group; /** the same knife in its sheath, behind the coil */ sheathed: THREE.Group; /** she has it in her hand, or behind the coil */ draws(out: boolean): void }
 /** Once, after `create` */
 export function szeThings(body: Hero): SzeThings {
   const s = body.body.s, B = body.body, grey = new THREE.MeshStandardNodeMaterial({ color: 0x6f7478, roughness: 0.55, metalness: 0.55 }), steel = new THREE.MeshStandardNodeMaterial({ color: 0xc2c8c8, roughness: 0.28, metalness: 0.8 }), wood = new THREE.MeshStandardNodeMaterial({ color: 0x6b4526, roughness: 0.7 }), hemp = new THREE.MeshStandardNodeMaterial({ color: 0xd8c596, roughness: 0.9 }), red = new THREE.MeshStandardNodeMaterial({ color: 0xa8301f, roughness: 0.9 }), hide = new THREE.MeshStandardNodeMaterial({ color: 0x3f2a1a, roughness: 0.75 });
@@ -74,5 +73,5 @@ export function szeThings(body: Hero): SzeThings {
   body.sockets.gripR.add(lead, knife); knife.visible = false;
   // (behind the coil, a little to her back, its grip leaning forward to the hand)
   const ring = coatRing(B, beltY(B) - 0.01 * s), a = 2.15; sheathed.position.set(Math.sin(a) * (ring.rx + 0.034 * s), beltY(B) + 0.015 * s, ring.c.z + Math.cos(a) * ((ring.rzb ?? ring.rz) + 0.034 * s)); sheathed.rotation.set(0.35, a, 0, 'YXZ'); hangs(body, body.rig.id.hips, sheathed);
-  return { lead, knife, sheathed, draws(out) { knife.visible = out; hilt.visible = !out; lead.visible = !out; } };
+  return { lead, knife, sheathed, hangs() { plumb(body, lead); }, draws(out) { knife.visible = out; hilt.visible = !out; lead.visible = !out; } };
 }

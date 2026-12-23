@@ -56,6 +56,11 @@ export function hangs(body: Hero, bone: number, o: THREE.Object3D): void {
   const { restPos, restQ } = body.rig, back = restQ[bone].clone().invert();
   o.position.sub(restPos[bone]).applyQuaternion(back); o.quaternion.premultiply(back); body.bones[bone].add(o);
 }
+/** For what hangs from a hand by a handle or a line (a lantern, a lead, a full cup): call it every frame, after the bones. It stands straight in the world and looks the way
+ *  the body looks, whatever the hand does */
+export function plumb(body: Hero, o: THREE.Object3D): void {
+  if (!o.parent) return; const f = body.group.getWorldDirection(new THREE.Vector3()); o.quaternion.copy(o.parent.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(f.x, f.z)));
+}
 /** a straight blade, two edges and a ridge, a small brass guard, a dark grip; `L`: how long from the guard (m), 0.55 as long as a forearm with its hand */
 export function shortSword(s: number, L = 0.55): THREE.Mesh {
   const prof = [[0, 0.0165], [L * 0.65, 0.0145], [L - 0.06, 0.0125], [L, 0.0004]] as const, pos: number[] = [], col: number[] = [], idx: number[] = [], c = new THREE.Color();
