@@ -69,9 +69,14 @@ const RAILS = (all.beams as unknown as readonly Bar[]).filter(([, ay, , , by, , 
 const upright = ([ax, ay, az, bx, by, bz]: Bar, low: number, high: number, more: number): Solid & { rot: NonNullable<Solid['rot']> } => { const t = Math.atan2(-(bz - az), bx - ax) / 2, foot = Math.min(ay, by) - HIGH / 2; return { tone: 'wall', x: (ax + bx) / 2, y: foot + (low + high) / 2, z: (az + bz) / 2, hx: Math.hypot(bx - ax, bz - az) / 2 + more, hy: (high - low) / 2, hz: .05, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) } }; };
 /** the unseen edge over a railing that holds him on foot, and him alone (src/core/physics.ts, `edge`). `inside`: a place on his side of it */
 const guard = (q: Bar, [x, z]: Flat): Solid => { const s = upright(q, HIGH, HIGH + HOLDS, .08), yaw = 2 * Math.atan2(s.rot.y, s.rot.w); return { ...s, edge: (s.x - x) * Math.sin(yaw) + (s.z - z) * Math.cos(yaw) > 0 ? 1 : -1 }; };
+/** At its head no storey stands over him: he pulls himself up on the walls round the well and on the roof house, and leaps from there. Unseen edges round all of it, from a height to 262: along the well's rim to the
+ *  east and the wall behind its highest landing, at both ends of the uppermost street, and along the drop behind the roof house */
+const ROUND: readonly (readonly [Flat, Flat, inside: Flat, low: number])[] = [[[132.2, -35.02], [136.2, -39.52], [131, -39.6], 250.2], [[136.2, -39.52], [139.7, -43.4], [131, -42], 247.2], [[139.7, -43.4], [134.4, -47.2], [131, -42], 250.1],
+  [[132.6, -34.69], [129.29, -30.94], MID, 251.1], /* (across the slit between that end and the well's rim) */ [[132.2, -34.67], [133, -35.33], MID, 250.2], [[123.37, -42.83], [120.06, -39.08], MID, 251.1], [[123.37, -42.83], [129.85, -48.75], [131, -42], 250.2]];
+const high = ([[ax, az], [bx, bz], inside, low]: typeof ROUND[number]): Solid => { const s = guard(bar(low - HIGH, [ax, az, bx, bz]), inside); return { ...s, y: (low + 262) / 2, hy: (262 - low) / 2 }; };
 const spin = (deg: number): NonNullable<Solid['rot']> => ({ x: 0, y: Math.sin(deg * RAD / 2), z: 0, w: Math.cos(deg * RAD / 2) });
 export const solids = (): Solid[] => [
-  ...MORE.flatMap(([q, inside]) => [upright(q, -.1, HIGH, .04), guard(q, inside)]), ...PARAPETS.map(([q, inside]) => guard(bar(TOP, q), inside)), { ...guard(bar(TOP, STRIP), ONSTRIP), y: TOP + 2.5, hy: 2.6 }, ...RAILS.map((q) => guard(q, q[1] > STREETS[0] && Math.max(q[0], q[3]) < 129.4 ? MID : WELL)),
+  ...MORE.flatMap(([q, inside]) => [upright(q, -.1, HIGH, .04), guard(q, inside)]), ...PARAPETS.map(([q, inside]) => guard(bar(TOP, q), inside)), { ...guard(bar(TOP, STRIP), ONSTRIP), y: TOP + 2.5, hy: 2.6 }, ...ROUND.map(high), ...RAILS.map((q) => guard(q, q[1] > STREETS[0] && Math.max(q[0], q[3]) < 129.4 ? MID : WELL)),
   ...BEHIND.map((q): Solid => ({ tone: 'wall', x: q.x, y: (q.y0 + q.y1) / 2, z: q.z, hx: q.half, hy: (q.y1 - q.y0) / 2, hz: .15, rot: spin(WALL_TURN) })),
   { tone: 'wall', x: PIER.x, y: (Y - 1 + PIER.footTop) / 2, z: PIER.z, hx: PIER.foot, hy: (PIER.footTop - Y + 1) / 2, hz: PIER.foot },
 ];
