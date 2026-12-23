@@ -82,7 +82,7 @@ function dug(s: Shape): void {
   for (const x of [1.36, 2.44]) s.box([x - 0.06, -0.05, back - 0.02], [x + 0.06, 2.2, back + 0.1], DARK, { bevel: 0.01 }); s.box([1.3, 2.14, back - 0.02], [2.5, 2.27, back + 0.1], DARK, { bevel: 0.01 });
   s.box([1.42, 0, back - 0.05], [2.38, 2.14, back], RED); s.box([1.5, 1.2, back], [2.3, 1.95, back + 0.012], { scan: 'plain', tint: [1, 0.72, 0.42], glow: 0.7 }); for (const x of [1.76, 2.02]) s.box([x, 1.2, back + 0.01], [x + 0.03, 1.95, back + 0.025], RED); s.tube([[2.28, 0.95, back + 0.02], [2.28, 1.1, back + 0.07]], 0.014, IRON, 6);
   // the light they left on for whoever has to pass
-  for (const z of [1.2, 4.6, 8, 11.4]) { const y0 = groundAt(z) + 2.5; s.tube([[mid, y0 + 0.02, z], [mid, y0 - 0.16, z]], 0.008, IRON, 4); s.box([mid - 0.05, y0 - 0.3, z - 0.05], [mid + 0.05, y0 - 0.16, z + 0.05], LIT, { bevel: 0.03 }); s.lamp({ at: [mid, y0 - 0.36, z], colour: [1, 0.74, 0.46], power: 16, reach: 6, kind: 'lamp' }); }
+  for (const z of [1.2, 4.6, 8, 11.4]) { const y0 = groundAt(z) + 2.5; s.tube([[mid, y0 + 0.02, z], [mid, y0 - 0.16, z]], 0.008, IRON, 4); s.box([mid - 0.05, y0 - 0.3, z - 0.05], [mid + 0.05, y0 - 0.16, z + 0.05], LIT, { bevel: 0.03 }); s.lamp({ at: [mid, y0 - 0.36, z], colour: [1, 0.74, 0.46], /* (the one before the door shows that it is one) */ power: z < 2 ? 46 : 18, reach: 6, kind: 'lamp' }); }
   // planks over what still lies on the landing before it
   for (let i = 0; i < 4; i++) s.box([x0 + 0.1 + i * 0.49, landing - 0.02, out - 0.9], [x0 + 0.1 + i * 0.49 + 0.44, landing + 0.045, out + 1.3 + 0.2 * hash2(i, 79)], WOOD, { bevel: 0.01, shift: i });
 }
