@@ -21,24 +21,26 @@ const of = (den: string) => (f: Foe): boolean => f.den === den, beat = on('low',
 export const zone: Ground = {
   id: 'coffin-row', name: 'Coffin Row', levels: [7, 9], spots: card.spots, finds, keepers: ['noodles', 'tea'],
   // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
+  // (the stair in the rock comes out on both roads at z -59.9: one crew stands north of it below, the other south of it above. Side by side at its mouths a crew that
+  // followed him up brought him to the other, and he had six men on him)
   camps: [
-    camp(EMPTY, 'Emptying crew', 'low', -63, -50.5, { level: 8, respawn: 60, bands: [
-      [e('hookman', -59.4, 1.2), e('baton', -57.6, .2), e('baton', -57.2, 1.6)],
-      [e('hookman', -59.2, .4), e('torch', -57, 1.5), e('baton', -58.2, 1.7), e('baton', -55.4, .3)],
+    camp(EMPTY, 'Emptying crew', 'low', -73.5, -64, { level: 8, respawn: 60, bands: [
+      [e('hookman', -69.6, 1.2), e('baton', -67.8, .2), e('baton', -67.4, 1.6)],
+      [e('hookman', -69.4, .4), e('torch', -67.2, 1.5), e('baton', -68.4, 1.7), e('baton', -65.6, .3)],
     ] }),
-    camp(CABLE, 'Cable crew', 'high', -63, -50.5, { level: 9, respawn: 60, bands: [
-      [c('torch', -59.2, 1.1), c('hookman', -57.2, .2), c('hookman', -56.8, 1.7)],
+    camp(CABLE, 'Cable crew', 'high', -57.2, -50.5, { level: 9, respawn: 60, bands: [
+      [c('torch', -55.8, 1.1), c('hookman', -54, .3), c('hookman', -53.6, 1.7)],
       // (the winchman is worth two)
-      [c('torch', -58, .1), c('winchman', -54.6, 1.3)],
+      [c('torch', -56, .3), c('winchman', -53, 1.3)],
     ] }),
     camp(PATROL, 'Bed counters', 'low', -121, -98, { level: 9, hard: true, respawn: 90, mark: beat, walks: { by: { x: end.x - beat.x, y: 0, z: end.z - beat.z }, pace: 1.15, notices: 7 },
       bands: [[{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, name: 'Bed counter' }), at: beat, facing: SOUTH }, p('shield', -120.6, .5), p('baton', -120.8, 1.7)]] }),
   ],
   rares: [{ id: 'night-porter', name: 'Night Porter', from: 18, to: 6, days: 6, at: ['upper'], level: 9, foe: { kind: 'cleaver_boy', variant: 'night_porter', facing: SOUTH }, spots: { upper: on('high', -118.6, 1.2, .05) } }],
   jobs: [
-    { id: 'coffin-row.beds', name: 'Nobody loses a bed', text: 'Beat the emptying crew', of: 3, counts: of(EMPTY), at: on('low', -57, 1, .05) },
-    { id: 'coffin-row.lamps', name: 'The lamps stay up', text: 'Beat the cable crew', of: 3, counts: of(CABLE), at: on('high', -57, 1, .05) },
+    { id: 'coffin-row.beds', name: 'Nobody loses a bed', text: 'Beat the emptying crew', of: 3, counts: of(EMPTY), at: on('low', -68, 1, .05) },
+    { id: 'coffin-row.lamps', name: 'The lamps stay up', text: 'Beat the cable crew', of: 3, counts: of(CABLE), at: on('high', -54.5, 1, .05) },
     { id: 'coffin-row.count', name: 'Nobody counts here', text: 'Beat whoever leads the patrol', of: 1, counts: (f) => f.den === PATROL && f.rank === 'elite', at: beat },
-    { id: 'coffin-row.sleep', name: 'Let them sleep', text: 'Beat anyone who wakes the row', of: 7, counts: (f) => f.den === EMPTY || f.den === CABLE, at: on('low', -57, 1, .05) },
+    { id: 'coffin-row.sleep', name: 'Let them sleep', text: 'Beat anyone who wakes the row', of: 7, counts: (f) => f.den === EMPTY || f.den === CABLE, at: on('low', -68, 1, .05) },
   ],
 };

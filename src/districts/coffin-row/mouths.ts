@@ -69,6 +69,8 @@ export function linings(s: Shape): void {
       // the wall towards the road, less the two passages
       s.quad([-w, 0, face], [x0, 0, face], [x0, high, face], [-w, high, face], WASHED, { u0: n * 5 + 6 }); for (const [a, c] of [[HIGH, doors[1]], [doors[1] + HIGH, high]] as const) s.quad([x1, a, face], [-w, a, face], [-w, c, face], [x1, c, face], WASHED, { u0: n * 5 + 8 });
       for (const y of h.rings) { s.box([x0, y - .02, back - .01], [x1, y + .37, back + .135], LOG, { bevel: .02, shift: y }); s.box([x0 - .01, y - .02, back], [x0 + .135, y + .37, face], LOG, { bevel: .02, shift: y + 3 }); s.box([x1 - .135, y - .02, back], [x1 + .01, y + .37, face], LOG, { bevel: .02, shift: y + 5 }); }
+      // the concrete over each passage, seen from inside
+      for (const y of doors) s.box([-w - .02, y + HIGH - .03, face - .12], [x1, y + HIGH + .5, face + .01], LOG, { bevel: .02, shift: y });
       // the spine between the flights, both sides and both ends
       const [e, f] = [-5.025, -.805], [g, k] = [-1.305, -1.195]; s.quad([e, 0, k], [f, 0, k], [f, high, k], [e, high, k], WASHED, { u0: n + 11 }); s.quad([f, 0, g], [e, 0, g], [e, high, g], [f, high, g], WASHED, { u0: n + 13 }); s.box([f - .01, 0, g - .015], [f + .03, high, k + .015], LOG, { bevel: .01 }); s.box([e - .03, 0, g - .015], [e + .01, high, k + .015], LOG, { bevel: .01 });
       // a bulb over every landing

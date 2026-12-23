@@ -85,3 +85,17 @@ it('behind every counter somebody serves: the shops bring one for noodles and te
   for (const { id } of STALLS) if (!zone.keepers!.includes(id)) { const k = card.spots[`${id}-keeper`]!, p = people.stands!.find((q) => q.id === `${id}-keeper`)!; expect(p, id).toBeDefined(); expect(p.hours, id).toBeUndefined(); expect(Math.hypot(p.at.x - k.at.x, p.at.z - k.at.z)).toBeLessThan(.1); }
   expect(zone.keepers).not.toContain('bench');
 });
+it('whoever fights one crew does not wake another: far apart on a road, a whole stair between two roads, and no crew at a stair', () => {
+  // a crew wakes when he steps into its box, a patrol when he is within `notices` of one of them besides (src/foes/dens.ts); a fight moves about by some metres
+  const FIGHT = 5, stairs = [...new Set(MOUTHS.map((m) => m.z))], range = (c: (typeof zone.camps)[number]): number => FIGHT + (c.walks?.notices ?? 0), to = (c: (typeof zone.camps)[number], z: number): number => Math.max(0, c.box.min.z - z, z - c.box.max.z);
+  for (const [i, a] of zone.camps.entries()) {
+    for (const m of MOUTHS) if (Math.abs(m.y - a.box.min.y - 1.5) < 1) expect(to(a, m.z), `${a.id} at the stair ${m.id}`).toBeGreaterThan(1.5);
+    for (const f of a.bands.flat()) expect(to(a, f.at.z), `${a.id} in its own box`).toBe(0);
+    for (const b of zone.camps.slice(i + 1)) {
+      const same = Math.abs(a.box.min.y - b.box.min.y) < 2, along = Math.max(b.box.min.z - a.box.max.z, a.box.min.z - b.box.max.z);
+      // from one road to the other over a stair: through both passages and down four flights, about 40 m, here counted as 25
+      const way = same ? along : Math.min(...stairs.map((z) => to(a, z) + 25 + to(b, z))); expect(way, `${a.id} and ${b.id}`).toBeGreaterThan(Math.max(range(a), range(b)));
+      if (!same) expect(Math.max(b.box.min.y - a.box.max.y, a.box.min.y - b.box.max.y), `${a.id} under ${b.id}`).toBeGreaterThan(3);
+    }
+  }
+});

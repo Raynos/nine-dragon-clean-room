@@ -27,7 +27,7 @@ export const people: People = {
     // water and rice from end to end; the shift that comes home; and somebody who only carries her bag
     { id: 'carries', along: way('high', -118, -78, 1.35), carries: 'pole', pace: 1.05, stops: [{ at: 0, secs: 7 }, { at: 4, secs: 6 }, { at: 8, secs: 10 }] },
     { id: 'home-late', along: way('low', -84, -119, 1.55), pace: .85, carries: 'bag', stops: [{ at: 0, secs: 9 }, { at: 7, secs: 14 }], hours: DAWN },
-    { id: 'off-to-work', along: way('low', -119, -72, 1.2), pace: 1.25, stops: [{ at: 0, secs: 12 }, { at: 9, secs: 8 }], hours: DUSK },
+    { id: 'off-to-work', along: way('low', -119, -75, 1.2), pace: 1.25, stops: [{ at: 0, secs: 12 }, { at: 9, secs: 8 }], hours: DUSK },
     { id: 'laundry', along: way('high', -84, -112, 1.75), pace: .95, carries: 'sack', stops: [{ at: 0, secs: 8 }, { at: 6, secs: 9 }] },
   ],
 };
