@@ -44,10 +44,12 @@ const THIRD = 1 / 3;
 /** a thumb that stays down so long means the heavy button (s): one button is both there (moves/arts/wrap.ts) */
 const THUMB = 0.16;
 
-const throws = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [0, SHEK.strap + 0.2], wind: 1, recover: 0.35, cd: 0.1, mul: 0.7, reach: SHEK.strap, arc: 26, lock: 0.22, ...o });
+/** `does`: what one does against it. The sign over his head says it (mmo/hud/target.ts); the blow's name alone taught nobody to jump */
+type Answered = Attack & { readonly does: 'jump' | 'parry' | 'dodge' };
+const throws = (id: string, name: string, o: Partial<Attack> & Pick<Answered, 'does'>): Answered => ({ id, name, strike: 'arc', from: [0, SHEK.strap + 0.2], wind: 1, recover: 0.35, cd: 0.1, mul: 0.7, reach: SHEK.strap, arc: 26, lock: 0.22, ...o });
 export const BLOWS = {
-  low: throws('low', 'For the ankles', { low: true, mul: 0.9, knock: 3 }), high: throws('high', 'For the blade', { mul: 1, knock: 4 }),
-  shoulder: throws('shoulder', 'His shoulder', { from: [0, 1.9], wind: 0.75, recover: 0.6, mul: 0.6, reach: 1.9, arc: 130, knock: 8 }),
+  low: throws('low', 'For the ankles', { does: 'jump', low: true, mul: 0.9, knock: 3 }), high: throws('high', 'For the blade', { does: 'parry', mul: 1, knock: 4 }),
+  shoulder: throws('shoulder', 'His shoulder', { does: 'dodge', from: [0, 1.9], wind: 0.75, recover: 0.6, mul: 0.6, reach: 1.9, arc: 130, knock: 8 }),
 } as const;
 
 export type ShekEvent =
@@ -69,7 +71,7 @@ export class ShekMind implements Mind {
   /** throws that this soaking is still good for */ left: number = SHEK.soaks[0];
   /** while he is led and does not fight: how he stands, how wet it is, and where he goes, at so many m/s */ acts: { stance: string; wet: number; at?: Vec; pace?: number; face?: Vec } | null = null;
   /** s he is open for */ open = 0; /** s left at the trough; -1: on his way there */ dips = 0;
-  /** s that he runs behind his strap for; s that he is past him for */ private runs = 0; private past = 0; private follows = false; private highs = 0; private ran = false;
+  /** s that he runs behind his strap for; s that he is past him for */ private runs = 0; private past = 0; private follows = false; private highs = 0;
   private wait = 1; private crowd = 0; private n = 0; private saw: Act | null = null; private turned = false; private flew = false;
   constructor(readonly f: Foe, readonly b: Grip, readonly w: ShekFight) {}
   private get far(): number { return flat(this.f.pos, this.f.fight.hero.pos); }
@@ -85,7 +87,7 @@ export class ShekMind implements Mind {
     if (act !== this.saw) {
       const was = this.saw; this.saw = act; this.turned = this.flew = false; look.wrist = 0;
       if (was?.tell.struck && was.a.id !== 'shoulder' && !w.wound) this.after();
-      if (was?.a.id === 'shoulder' && this.ran) { this.ran = false; if (was.tell.struck) { this.crowd = 0; this.open = this.past = SHEK.comes.past; } }
+      if (was?.a.id === 'shoulder') { /* (always: whoever stood too near and got out of its way has earned his cuts) */ if (was.tell.struck) { this.crowd = 0; this.open = this.past = SHEK.comes.past; } }
     }
     const soak = pick(SHEK.soaks, w.stage - 1); /* (as long as it still grips it is dark: white means that it slides, and nothing else) */ look.wet += ((this.left > 0 ? 0.62 + 0.38 * clamp(this.left / soak, 0, 1) : 0) - look.wet) * Math.min(1, DT * 4);
     look.stance = w.wound ? 'taut' : w.wrapped > 0 ? 'caught' : this.open > 0 ? 'hands' : this.dips > 0 ? 'soaks' : this.dips < 0 ? 'walks' : 'holds';
@@ -115,7 +117,7 @@ export class ShekMind implements Mind {
     }
     b.face(h, 5); const d = this.far;
     if (this.runs > 0) {
-      this.runs -= DT; if (d < SHEK.comes.near) { if (b.ask('shoulder')) { this.runs = 0; this.ran = true; } return true; }
+      this.runs -= DT; if (d < SHEK.comes.near) { if (b.ask('shoulder')) this.runs = 0; return true; }
       b.step((h.x - f.pos.x) / d, (h.z - f.pos.z) / d, SHEK.comes.pace); if (this.runs <= 0) this.wait = 0.4; return true;
     }
     if (this.crowd > SHEK.crowd.secs && b.ask('shoulder')) { this.crowd = 0; return true; }
