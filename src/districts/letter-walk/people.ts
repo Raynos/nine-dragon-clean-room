@@ -1,9 +1,9 @@
 // Who is on the letter walk. They have come to wave: to a sister, a son, somebody who went up in one of the last weeks. Nobody waves back, and none of
 // them finds that odd yet. src/zone/people.ts says how it is read.
 import type { People, Stands } from '../../zone/people';
-import { BENCH, LAST, ROOM, TEA, at, frame } from './plan';
+import { BENCH, ROOM, YARD, TEA, at, frame } from './plan';
 
-const RAD = Math.PI / 180, UP = 180, OUT = 0, BACK = 90;
+const RAD = Math.PI / 180, UP = 180, OUT = 0;
 /** in slice n, at (x, z); `turn` as in the card: 180 looks up at the tower */
 const one = (id: string, n: number, x: number, z: number, turn: number, does: Stands['does'], more: Partial<Stands> = {}): Stands => ({ id, at: at(n, x, z, .03), facing: (frame(n).turn + turn) * RAD, does, role: 'watcher', ...more });
 const sits = { role: 'sitter', seat: BENCH.high } as const, seat = BENCH.z[0] + .22;
@@ -21,7 +21,7 @@ export const people: People = {
     one('clerk', ROOM, .55, -3.05, OUT, 'fold', { voice: 'shop', role: 'vendor', dry: true, hours: [7, 22] }),
     one('waits-1', ROOM, .55, -.8, UP, 'pockets', { voice: 'tiles', role: 'customer', dry: true }), one('waits-2', ROOM, .9, .5, UP - 12, 'phone', { voice: 'bun', role: 'customer' }),
     // and one who has turned his back to it all
-    one('view', 23, 1.8, 5.35, OUT, 'rail', { voice: 'skewer' }), one('yard', LAST, -.9, 2.6, BACK, 'hip', { voice: 'porter', hours: [7, 21] }),
+    one('view', 23, 1.8, 5.35, OUT, 'rail', { voice: 'skewer' }), one('yard', YARD, 3, 2.2, UP, 'hip', { voice: 'porter', hours: [7, 21] }),
   ],
   rounds: [
     { id: 'parcels', along: [at(16, -2.4, 1.6, .03), at(18, 0, 2.7, .03), at(20, 0, 2.2, .03), at(ROOM, 1.7, 1.6, .03)], carries: 'parcel', pace: 1, voice: 'porter', stops: [{ at: 0, secs: 7 }, { at: 3, secs: 11 }] },

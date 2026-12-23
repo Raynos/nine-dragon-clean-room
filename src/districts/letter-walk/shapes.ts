@@ -8,7 +8,7 @@ import { turned } from '../../look/things/make';
 import type { Shapes } from '../../zone/city/shapes';
 import { BRASS, BRONZE, PALE, STONE, post, railing } from '../new-tower/foot';
 import { TOWER } from '../new-tower/plan';
-import { BENCH, BENCHES, COUNTER, DEEP, EDGE, FIRST, HEAPS, LAST, POSTS, ROOM, SLICES, START, TEA, TEA_AT, THICK, UP, WIDE, bay, frame, half, on, rails, solids } from './plan';
+import { BENCH, BENCHES, COUNTER, DEEP, EDGE, FIRST, HEAPS, LAST, POSTS, ROOM, SLICES, START, TEA, TEA_AT, THICK, UP, WIDE, YARD, bay, frame, half, on, rails, side, solids } from './plan';
 
 const RAD = Math.PI / 180, STEP = 360 / TOWER.slices, WARM = [1, .64, .32] as const;
 const STRIP: Paint = { scan: 'paving-granite', tint: [.2, .25, .36], wet: 1, grime: .05 }, UNDER: Paint = { scan: 'concrete-plain', tint: [.62, .62, .6], wet: 0, grime: .4 }, JADE: Paint = { scan: 'plain', tint: [.03, .066, .056], wet: .35, grime: .3 }, PIPE: Paint = { scan: 'plain', tint: [.2, .24, .2], metal: .3, wet: .4, grime: .7 };
@@ -34,10 +34,10 @@ function board(s: Shape, id: string, tall: number, glow = 0): void { const w = t
 
 function deck(s: Shape, wet: Shape): void {
   for (const n of SLICES) {
-    const { at, turn } = frame(n), r = (z: number): number => (n === FIRST ? START : half(z)), h = half(WIDE), e = r(WIDE);
+    const { at, turn } = frame(n), l = (z: number): number => side(n, z)[0], r = (z: number): number => side(n, z)[1], h = -l(WIDE), e = r(WIDE);
     wet.at(at, turn, () => {
-      for (const [c, d, by] of [[0, 2.2, STONE], [2.2, 3.9, STRIP], [3.9, WIDE, STONE]] as const) wet.quad([-half(d), 0, d], [r(d), 0, d], [r(c), 0, c], [-half(c), 0, c], by, { normal: [0, 1, 0], uv: [[-half(d), -d], [r(d), -d], [r(c), -c], [-half(c), -c]] });
-      for (const z of [2.2, 3.9]) wet.box([-half(z), 0, z - .04], [r(z), .008, z + .04], BRONZE, { skip: 'y' });
+      for (const [c, d, by] of [[0, 2.2, STONE], [2.2, 3.9, STRIP], [3.9, WIDE, STONE]] as const) wet.quad([l(d), 0, d], [r(d), 0, d], [r(c), 0, c], [l(c), 0, c], by, { normal: [0, 1, 0], uv: [[l(d), -d], [r(d), -d], [r(c), -c], [l(c), -c]] });
+      for (const z of [2.2, 3.9]) wet.box([l(z), 0, z - .04], [r(z), .008, z + .04], BRONZE, { skip: 'y' });
       // (and where two slices meet, a thin line of bronze)
       if (n > FIRST) wet.quad([half(WIDE) - .02, .006, WIDE], [half(WIDE) + .02, .006, WIDE], [half(0) + .02, .006, 0], [half(0) - .02, .006, 0], BRONZE, { normal: [0, 1, 0] });
     });
@@ -45,21 +45,21 @@ function deck(s: Shape, wet: Shape): void {
       // the edge over the drop, as at the bridge: a deep pale band with ribs
       s.box([-h, -.95, WIDE - .04], [e, .02, WIDE + .1], PALE, { skip: 'z' }); s.box([-h, -1.02, WIDE - .04], [e, -.95, WIDE + .14], BRONZE, { skip: 'z' }); for (let x = -h + .7; x < e - .2; x += 1.72) s.box([x - .1, -.95, WIDE + .08], [x + .1, .02, WIDE + .16], PALE, { skip: 'z' });
       if (n === FIRST) s.box([e - .06, -.95, 1.2], [e + .06, .02, WIDE], PALE);
-      s.quad([-half(1), -THICK, 1], [r(1), -THICK, 1], [e, -THICK, WIDE], [-h, -THICK, WIDE], UNDER, { normal: [0, -1, 0] });
+      s.quad([l(1), -THICK, 1], [r(1), -THICK, 1], [e, -THICK, WIDE], [-h, -THICK, WIDE], UNDER, { normal: [0, -1, 0] });
       // under it brackets that lean back to the slab the tower stands on, a lamp on each, and pipes that go round with the walk
-      for (const x of n === FIRST ? [-2.5, .8] : [-2.5, 2.5]) {
+      for (const x of n === FIRST ? [-2.5, .8] : n === LAST ? [] : [-2.5, 2.5]) {
         s.box([x - .13, -.62, 1.2], [x + .13, -THICK, WIDE], JADE, { skip: 'Y' }); s.box([x - .2, -.68, 1.2], [x + .2, -.62, WIDE - .1], JADE); s.box([x - .3, -5, 1.18], [x + .3, -.4, 1.34], JADE);
         s.tube([[x, -.6, WIDE - .5], [x, -4.6, 1.3]], .15, JADE, 8); s.tube([[x, -.6, 3.3], [x, -2.9, 1.3]], .09, JADE, 6); for (const y of [-4.6, -2.9]) s.tube([[x - .26, y, 1.4], [x + .26, y, 1.4]], .11, BRASS, 8, true);
         s.tube([[x, -.68, 4.4], [x, -.84, 4.4]], .05, BRONZE, 8); s.tube([[x, -.82, 4.4], [x, -.86, 4.4]], .22, BRONZE, 12, true); s.tube([[x, -.86, 4.4], [x, -1.02, 4.4]], .1, GLASS, 10, true); s.lamp({ at: [x, -1.15, 4.4], colour: WARM, power: 40, reach: 11, kind: 'lamp' });
       }
-      const m = (r(2) - half(2)) / 2; for (const [z, y, q] of [[1.75, -.9, .13], [2.12, -.84, .08], [2.35, -.82, .05]] as const) { s.tube([[-half(z), y, z], [r(z), y, z]], q, PIPE, 8); if (n % 2) s.tube([[m - .1, y, z], [m + .1, y, z]], q * 1.35, BRASS, 8, true); }
-      for (const l of rails(n)) l.slice(1).forEach(([bx, bz], i) => { const [ax, az] = l[i]!; s.at([ax, 0, az], Math.atan2(-(bz - az), bx - ax) / RAD, () => railing(s, Math.hypot(bx - ax, bz - az))); });
-      if (n > FIRST) post(s, [0, 0, POSTS]);
+      const m = (r(2) + l(2)) / 2; for (const [z, y, q] of [[1.75, -.9, .13], [2.12, -.84, .08], [2.35, -.82, .05]] as const) { s.tube([[l(z), y, z], [r(z), y, z]], q, PIPE, 8); if (n % 2) s.tube([[m - .1, y, z], [m + .1, y, z]], q * 1.35, BRASS, 8, true); }
+      for (const run of rails(n)) run.slice(1).forEach(([bx, bz], i) => { const [ax, az] = run[i]!; s.at([ax, 0, az], Math.atan2(-(bz - az), bx - ax) / RAD, () => railing(s, Math.hypot(bx - ax, bz - az))); });
+      if (n > FIRST && n < LAST) post(s, [0, 0, POSTS]);
     });
   }
-  // the letters, from lamp to lamp; the first line begins on a pole by the gate, the last ends on one in the yard. Before the letter room there is none
-  const a = on(FIRST, START - .15, EDGE - .15, 2.62), z = on(LAST, -half(EDGE) + .3, EDGE - .15, 2.62), ends: V3[] = [a, ...SLICES.slice(1).map((n) => on(n, 0, POSTS, 2.86)), z];
-  for (const e of [a, z]) s.tube([[e[0], UP, e[2]], [e[0], e[1] + .1, e[2]]], .03, WOOD, 6, true); ends.slice(1).forEach((b, i) => { if (i !== ROOM - FIRST) line(s, ends[i]!, b, .34, 40 + i * 7); });
+  // the letters, from lamp to lamp; the first line begins on a pole by the gate, the last ends on the last lamp. Before the letter room there is none
+  const a = on(FIRST, START - .15, EDGE - .15, 2.62), ends: V3[] = [a, ...SLICES.slice(1, -1).map((n) => on(n, 0, POSTS, 2.86))];
+  s.tube([[a[0], UP, a[2]], [a[0], a[1] + .1, a[2]]], .03, WOOD, 6, true); ends.slice(1).forEach((b, i) => { if (i !== ROOM - FIRST) line(s, ends[i]!, b, .34, 40 + i * 7); });
 }
 /** what closes the upper part of an open bay: the same frosted window as in all the others, from `low` up */
 function over(s: Shape, low: number): void {
@@ -121,16 +121,15 @@ function heaps(b: Block): void {
     for (const k of w > 1.6 ? [.22, .5, .78] : [.3, .7]) { const x = x0 + w * k; for (const z of [z0 - .012, z1 + .012]) s.box([x - .012, .1, z - .008], [x + .012, high, z + .008], ROPE); s.box([x - .012, high - .002, z0 - .012], [x + .012, high + .014, z1 + .012], ROPE); }
     for (const z of [z0 - .012, z1 + .012]) s.box([x0, mid - .012, z - .006], [x1, mid + .012, z + .006], ROPE);
   }
-  b.draw('cart', [1.5, 0, 1.3], 200, { seed: 5 });
 }
 export const shapes: Shapes = () => {
   const b = new Block(), s = b.walls, wet = new Shape(), inside = (n: number, draw: () => void): void => { const { at, turn } = frame(n); b.at(at, turn, () => wet.at(at, turn, draw)); };
-  deck(s, wet); inside(TEA, () => tea(b)); inside(ROOM, () => room(s, wet)); inside(LAST, () => heaps(b));
+  deck(s, wet); inside(TEA, () => tea(b)); inside(ROOM, () => room(s, wet)); inside(YARD, () => heaps(b)); inside(YARD - 1, () => b.draw('cart', [-2.6, 0, 1], 90, { seed: 5 }));
   for (const [n, x] of BENCHES) inside(n, () => { const [a, c] = BENCH.z, h = BENCH.high; for (let i = 0; i < 4; i++) s.box([x - BENCH.half, h - .04, a + i * .115], [x + BENCH.half, h, a + i * .115 + .1], PLANK, { bevel: .008 }); for (const e of [-1, 1]) s.box([x + e * .72 - .05, 0, a + .03], [x + e * .72 + .05, h - .04, c - .03], BRONZE); });
   // what it says at the way in: up there is no telephone. On two legs before the railing, to whoever comes from the gate
   inside(FIRST, () => s.at([-3.5, 0, 5.1], 128, () => { const w = signShape('no-phones') * .5; for (const e of [-1, 1]) s.box([e * (w / 2 - .15) - .04, 0, -.05], [e * (w / 2 - .15) + .04, 2.2, 0], WOOD); s.at([0, 1.62, 0], 0, () => board(s, 'no-phones', .5)); s.at([0, .98, 0], 0, () => board(s, 'please-write', .5)); }));
-  for (const [i, many] of [[17, 12], [19, 17], [20, 9], [21, 21], [22, 16], [23, 19], [24, 8]] as const) pinned(s, i, many);
+  for (const [i, many] of [[17, 12], [19, 17], [20, 9], [21, 21], [22, 16], [23, 19], [24, 8], [26, 12], [28, 14], [29, 7], [30, 11]] as const) pinned(s, i, many);
   // pots along the wall, before the tower's feet
-  for (const n of [19, 20, 21, 23, 24]) inside(n, () => { for (const x of [-3.6, 3.4]) b.draw('pot', [x, 0, .45], n * 40 + x * 30, { seed: n * 5 + Math.round(x), high: .6 }); });
+  for (const n of [19, 20, 21, 23, 24, 28, 30]) inside(n, () => { for (const x of [-3.6, 3.4]) b.draw('pot', [x, 0, .45], n * 40 + x * 30, { seed: n * 5 + Math.round(x), high: .6 }); });
   return { look: { shapes: { 'letter-walk': s }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet, lens: [] }, prints: [], lamps: s.lamps, solids: [], ground: { solids: solids() } };
 };

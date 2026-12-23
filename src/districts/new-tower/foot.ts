@@ -4,7 +4,7 @@ import type { Solid } from '../../core/place';
 import { signShape } from '../../look/doors/fronts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { CARDS } from '../../zone/city/district';
-import { AFAR, ALL, BRIDGE, FLOORS, GATE, HALF, LANDING, LETTERS, NORTH, OUT, PLATE, RAILS, SILL, STOREY, TOWER, WIDE, Y, face, floorsOf } from './plan';
+import { AFAR as LEFT, ALL, BRIDGE, FLOORS, GATE, HALF, LANDING, LETTERS, NORTH, OUT, PLATE, RAILS, SILL, STOREY, TOWER, WIDE, Y, face, floorsOf } from './plan';
 
 export const STONE: Paint = { scan: 'paving-granite', tint: [1.05, 1.02, .96], wet: .8, grime: .2 }, STRIP: Paint = { scan: 'paving-granite', tint: [.2, .25, .36], wet: 1, grime: .05 };
 export const PALE: Paint = { scan: 'concrete-plain', tint: [1.5, 1.5, 1.46], wet: .3, grime: .06 }, FOOT: Paint = { scan: 'paving-granite', tint: [.74, .72, .68], wet: .5, grime: .3 }, TILE: Paint = { scan: 'tile-white', tint: [1.1, 1.06, .96], wet: .3, grime: .1 };
@@ -102,6 +102,8 @@ export function leaves(s: Shape, shut: boolean): void {
 }
 /** beside its two gates the tower's feet stand open to the street: a high window of frosted glass in each, all the way round, so that nobody gets in past a gate */
 export const BAYS = ALL.filter((n) => n % HALF !== 0 && n % HALF !== HALF - 1);
+/** (whoever may go round the north side sees those near by as well) */
+const afar = (n: number): boolean => !north() && (LEFT as readonly number[]).includes(n);
 /** without those that stand open to the letter walk */
 const panes = (): readonly number[] => (north() ? BAYS.filter((n) => !(LETTERS as readonly number[]).includes(n)) : BAYS);
 export function bays(s: Shape): void {
@@ -139,12 +141,12 @@ export function gate(s: Shape, wet: Shape): void {
 
 /** the tower's face, all the way round: a pale skin over the city's plain wall, one bronze-framed frosted window like the next, up to the top */
 export function front(s: Shape): void {
-  for (const n of ALL) { const { at, turn } = face(n, .1), afar = (AFAR as readonly number[]).includes(n); s.at(at, turn, () => {
+  for (const n of ALL) { const { at, turn } = face(n, .1), plain = afar(n); s.at(at, turn, () => {
     const h = WIDE / 2 + .03, lo = SILL[0] - Y, hi = SILL[1] - Y, floors = floorsOf(n), top = hi + floors * STOREY;
     // the wall over the street's walls: a slab with a slit of light under its cornice
     s.box([-h, lo, 0], [h, hi, .12], PALE, { skip: 'z' }); s.box([-h, lo - .02, 0], [h, lo + .3, .3], BRONZE, { skip: 'z' }); s.box([-h, hi - .2, 0], [h, hi + .18, .55], PALE, { skip: 'z', bevel: .03 }); s.quad([-h, hi - .34, .13], [h, hi - .34, .13], [h, hi - .24, .13], [-h, hi - .24, .13], SLIT);
     s.quad([-h, hi, 0], [h, hi, 0], [h, top, 0], [-h, top, 0], PALE); s.box([-.16 - h, hi, 0], [.16 - h, top, .34], PALE, { skip: 'zy' });
-    for (let f = 0; f < floors; f++) { const y = hi + f * STOREY, near = f < 7 && !afar; if (f) if (near) s.box([-h, y - .1, 0], [h, y + .1, .16], PALE, { skip: 'z' }); else s.quad([-h, y - .1, .05], [h, y - .1, .05], [h, y + .1, .05], [-h, y + .1, .05], { ...PALE, tint: [.8, .76, .68] });
+    for (let f = 0; f < floors; f++) { const y = hi + f * STOREY, near = f < 7 && !plain; if (f) if (near) s.box([-h, y - .1, 0], [h, y + .1, .16], PALE, { skip: 'z' }); else s.quad([-h, y - .1, .05], [h, y - .1, .05], [h, y + .1, .05], [-h, y + .1, .05], { ...PALE, tint: [.8, .76, .68] });
       for (let k = 0; k < 3; k++) { const x = (k - 1) * WIDE / 3 + (k - 1) * -.06, w = .72, a = y + .95, b = y + 3.05, lit = f < LIT, glass: Paint = lit ? { scan: 'plain', tint: [1, .6, .3], glow: .045 } : DARK;
         if (near) { for (const e of [-1, 1]) s.box([x + e * w - .05, a, 0], [x + e * w + .05, b, .13], BRONZE, { skip: 'z' }); s.box([x - w - .05, b - .03, 0], [x + w + .05, b + .06, .13], BRONZE, { skip: 'z' }); s.box([x - w - .14, a - .1, 0], [x + w + .14, a, .24], PALE, { skip: 'z' }); s.box([x - .02, a, .02], [x + .02, b, .08], BRONZE, { skip: 'zyY' }); }
         else s.quad([x - w - .08, a - .08, .06], [x + w + .08, a - .08, .06], [x + w + .08, b + .08, .06], [x - w - .08, b + .08, .06], BRONZE);
@@ -160,7 +162,7 @@ export const storeyOf = (floor: number): number => Math.max(0, Math.min(FLOORS -
 /** so many storeys stand all the way round; the higher ones only in the north-west, where the ring's top climbs */
 export const ROUND = Math.min(...ALL.map(floorsOf));
 /** one ring of windows, `out` before the glass that is there */
-const ring = (s: Shape, f: number, out: number, by: Paint): void => { for (const n of ALL) if (f < floorsOf(n)) { const { at, turn } = face(n, .1), y = SILL[1] - Y + f * STOREY; s.at(at, turn, () => { for (let k = 0; k < 3; k++) { const x = (k - 1) * WIDE / 3 + (k - 1) * -.06, w = .72, a = y + .95, b = y + 3.05, z = (f < 7 && !(AFAR as readonly number[]).includes(n) ? .03 : .1) + out; s.quad([x - w, a, z], [x + w, a, z], [x + w, b, z], [x - w, b, z], by); } }); } };
+const ring = (s: Shape, f: number, out: number, by: Paint): void => { for (const n of ALL) if (f < floorsOf(n)) { const { at, turn } = face(n, .1), y = SILL[1] - Y + f * STOREY; s.at(at, turn, () => { for (let k = 0; k < 3; k++) { const x = (k - 1) * WIDE / 3 + (k - 1) * -.06, w = .72, a = y + .95, b = y + 3.05, z = (f < 7 && !afar(n) ? .03 : .1) + out; s.quad([x - w, a, z], [x + w, a, z], [x + w, b, z], [x - w, b, z], by); } }); } };
 /** dark glass over every window that is lit on other evenings, and over the slits under the cornices */
 export function black(s: Shape): void {
   for (let f = 0; f < LIT; f++) ring(s, f, .012, DARK);

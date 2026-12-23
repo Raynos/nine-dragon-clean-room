@@ -1,5 +1,5 @@
-// The letter walk: a terrace six metres wide round the north side of the New Tower's foot, from the platform before the west gate as far as the
-// porters' yard. People stand on it and wave up at the lit windows. It is measured by slices, as the maintenance walk in the south is
+// The letter walk: a terrace six metres wide round the north side of the New Tower's foot, from the platform before the west gate to the bridge
+// before the east gate. People stand on it and wave up at the lit windows. It is measured by slices, as the maintenance walk in the south is
 // (../tower-walk/plan.ts): in a slice, x runs along its face and z is how far one is out from the 45 m of the wall. One goes round towards -x.
 import type { Solid } from '../../core/place';
 import { LETTERS, NORTH, TOWER } from '../new-tower/plan';
@@ -7,8 +7,9 @@ import { UP, frame, half, on } from '../tower-walk/plan';
 
 export { UP, frame, half, on };
 const RAD = Math.PI / 180;
-/** the slices it goes round. In the first it begins at x = START, where the railing of the gate's platform ends */
-export const FIRST = 16, LAST = 26, START = NORTH.start;
+/** The slices it goes round. In the first it begins at x = START, where the railing of the west gate's platform ends; of the last it has only the corner north of the east
+ *  bridge, up to that bridge's own edge (z 132.3) */
+export const FIRST = 16, LAST = 31, START = NORTH.start;
 export const SLICES = Array.from({ length: LAST - FIRST + 1 }, (_, i) => FIRST + i);
 /** m: how wide it is, how thick its slab, its railing, and how far in from the edge that and the lamps stand */
 export const WIDE = 6, THICK = .3, RAIL = 1.1, EDGE = WIDE - .1, POSTS = WIDE - .42;
@@ -18,33 +19,36 @@ export const [TEA, ROOM] = LETTERS;
 export const DEEP = 4.6, COUNTER = [-2.5, -1.95] as const, TEA_AT = -.35;
 /** half as wide as the bay between two feet is, so far out */
 export const bay = (z: number): number => half(z) - 1.83;
-/** where the yard at the far end is full of what was never carried up: x and z from, to, and how high, in the last slice */
-export const HEAPS: readonly (readonly [x0: number, x1: number, z0: number, z1: number, high: number])[] = [[-4.3, -2.3, .5, 1.5, 2.2], [-4.3, -2.5, 1.7, 2.7, 1.45], [-4.4, -2.1, 3.6, 4.6, 2.05], [-1.6, -.2, .35, 1.25, 1.1]];
+/** the slice where along the wall stands what was never carried up: x and z from, to, and how high */
+export const YARD = 27, HEAPS: readonly (readonly [x0: number, x1: number, z0: number, z1: number, high: number])[] = [[2.4, 4.2, .3, 1.3, 2.2], [.7, 2.2, .3, 1.3, 1.45], [-1.9, -.4, .3, 1.3, 2.05], [-3.5, -2.2, .35, 1.2, 1.1]];
 /** benches whose backs are to the drop: slice, x of the middle. 1.8 m long */
 export const BENCHES: readonly (readonly [n: number, x: number])[] = [[19, 2.3], [20, -2.3], [21, 2.6]];
 export const BENCH = { z: [4.75, 5.2], half: .9, high: .45 } as const;
-/** its railings in slice n, each from one place (x, z) to the next */
+/** from where to where slice n goes, `z` out from the wall */
+export const side = (n: number, z: number): readonly [from: number, to: number] => [n === LAST ? 3.307 - .0985 * z : -half(z), n === FIRST ? START : half(z)];
+/** its railings in slice n, each from one place (x, z) to the next. At both ends it goes on in the railing of a bridge */
 export function rails(n: number): (readonly (readonly [number, number])[])[] {
-  const h = half(EDGE); return n === FIRST ? [[[-h, EDGE], [START, EDGE], [START, NORTH.out]]] : n === LAST ? [[[h, EDGE], [-h + .1, EDGE], [-h + .1, .05]]] : [[[-h, EDGE], [h, EDGE]]];
+  const h = half(EDGE); return n === FIRST ? [[[-h, EDGE], [START, EDGE], [START, NORTH.out]]] : [[[side(n, EDGE)[0], EDGE], [h, EDGE]]];
 }
 /** m: so high over the railing he is held on foot */ const HOLDS = 8;
 /** what one stands on and bumps into, in the city's metres */
 export function solids(): Solid[] {
   const out: Solid[] = [], add = (n: number, tone: Solid['tone'], x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, more: Partial<Solid> = {}): void => { const [x, y, z] = on(n, (x0 + x1) / 2, (z0 + z1) / 2, (y0 + y1) / 2), t = frame(n).turn * RAD / 2; out.push({ tone, x, y, z, hx: Math.abs(x1 - x0) / 2, hy: (y1 - y0) / 2, hz: Math.abs(z1 - z0) / 2, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, ...more }); };
   for (const n of SLICES) {
-    add(n, 'floor', -half(WIDE), n === FIRST ? START : half(WIDE), -THICK, 0, 0, WIDE);
+    add(n, 'floor', ...side(n, WIDE), -THICK, 0, 0, WIDE);
     for (const line of rails(n)) line.slice(1).forEach((q, i) => {
       const [ax, az] = line[i]!, [bx, bz] = q; if (az === bz) add(n, 'wall', Math.min(ax, bx), Math.max(ax, bx), 0, RAIL, az - .07, az + .07); else add(n, 'wall', ax - .07, ax + .07, 0, RAIL, Math.min(az, bz), Math.max(az, bz));
       // over each an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): the drop lies outside
-      const flat = az === bz, t = (frame(n).turn + (flat ? 0 : 90)) * RAD / 2, long = Math.hypot(bx - ax, bz - az) / 2 + .1; add(n, 'wall', 0, 0, RAIL, RAIL + HOLDS, 0, 0, { ...at(n, (ax + bx) / 2, (az + bz) / 2, RAIL + HOLDS / 2 - .05), hx: long, hz: .05, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, edge: flat || ax > -2 ? 1 : -1 });
+      const flat = az === bz, t = (frame(n).turn + (flat ? 0 : 90)) * RAD / 2, long = Math.hypot(bx - ax, bz - az) / 2 + .1; add(n, 'wall', 0, 0, RAIL, RAIL + HOLDS, 0, 0, { ...at(n, (ax + bx) / 2, (az + bz) / 2, RAIL + HOLDS / 2 - .05), hx: long, hz: .05, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, edge: 1 });
     });
-    if (n > FIRST) add(n, 'wall', -.1, .1, 0, 3.4, POSTS - .1, POSTS + .1);
+    if (n > FIRST && n < LAST) add(n, 'wall', -.1, .1, 0, 3.4, POSTS - .1, POSTS + .1);
   }
   // the letter room's back wall and its counter; the bun shop's counter and its wall
   add(ROOM, 'wall', -bay(-DEEP), bay(-DEEP), 0, 4.9, -DEEP - .2, -DEEP); add(ROOM, 'wall', -bay(-2.2), bay(-2.2) - .95, 0, 1.05, ...COUNTER);
   add(TEA, 'wall', -bay(TEA_AT), bay(TEA_AT), 0, 1, TEA_AT - .5, TEA_AT + .08); add(TEA, 'wall', -bay(-2), bay(-2), 0, 4.9, TEA_AT - 1.75, TEA_AT - 1.55);
   for (const [n, x] of BENCHES) add(n, 'wall', x - BENCH.half, x + BENCH.half, 0, BENCH.high, ...BENCH.z);
-  for (const [a, b, c, d, high] of HEAPS) add(LAST, 'wall', a, b, 0, high, c, d);
+  for (const [a, b, c, d, high] of HEAPS) add(YARD, 'wall', a, b, 0, high, c, d);
+  add(YARD - 1, 'wall', -3.6, -1.6, 0, 1.2, .5, 1.5);
   return out;
 }
 const at = (n: number, x: number, z: number, up: number): { x: number; y: number; z: number } => { const [a, b, c] = on(n, x, z, up); return { x: a, y: b, z: c }; };

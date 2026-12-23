@@ -6,7 +6,7 @@ import type { Finds } from '../../zone/finds';
 import { workOf, type Ground } from '../../zone/grounds';
 import { card } from './card';
 import { people } from './people';
-import { LAST, UP, WIDE, at, frame, half, on } from './plan';
+import { UP, WIDE, YARD, at, frame, half, on } from './plan';
 
 const QUIET = 'letter-walk.quiet', RAD = Math.PI / 180, N = 24;
 const man = (id: string, x: number, z: number, turn: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(N, x, z, .05), facing: (frame(N).turn + turn) * RAD });
@@ -14,7 +14,7 @@ const man = (id: string, x: number, z: number, turn: number): DenFoe => ({ kind:
 const ground = (() => { const p = [on(N - 1, 0, .4), on(N - 1, 0, WIDE - .5), on(N + 1, 0, .4), on(N + 1, 0, WIDE - .5), on(N, half(WIDE), WIDE - .5), on(N, -half(WIDE), WIDE - .5)], xs = p.map((q) => q[0]), zs = p.map((q) => q[2]); return { min: { x: Math.min(...xs), y: UP - 1, z: Math.min(...zs) }, max: { x: Math.max(...xs), y: UP + 2.6, z: Math.max(...zs) } }; })();
 export const finds: Finds = {
   views: [{ id: 'arch', name: 'Under the arch', on: card.spots.view!, from: (frame(21).turn - 60) * RAD, to: (frame(21).turn + 60) * RAD, shows: 60, down: .12 }],
-  hidden: [{ id: 'behind-the-beds', look: 'satchel', on: { at: at(LAST, -3.4, 3.15, .05), facing: (frame(LAST).turn + 90) * RAD }, holds: { pockets: 14 } }],
+  hidden: [{ id: 'behind-the-beds', look: 'satchel', on: { at: at(YARD, .15, .75, .05), facing: frame(YARD).turn * RAD }, holds: { pockets: 14 } }],
 };
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [16, 18], spots: card.spots, people, finds, rares: [], keepers: ['tea'], quiet: [card.spots.tea!.at, card.spots.letters!.at],
