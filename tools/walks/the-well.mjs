@@ -2,7 +2,7 @@
 // to the shut gate before the lift's platform, where no leap takes him past. Then noodles, the toll men with their contract, and the page closed and opened again.
 export const save = 'after-mission-6', as = { level: 5, coins: 300 };
 /** the street, and the terrace over it */ const Y = 211.05, TOP = 216.41;
-/** the middle of the hoist, and the place before it, below and above */ const HOIST = [-9.51, 37.22], BEFORE = [-12.3, 35.6], STREET = [-13.7, 37.4];
+/** the middle of the hoist, and the place before it, below and above (on the foot of a strut); and the free street, 2.5 m from any foot */ const HOIST = [-9.51, 37.22], BEFORE = [-12.3, 35.6], STREET = [-15.4, 36.2];
 /** the shut gate, and a point straight behind it: he has to look there, or his leaps prove nothing */ const GATE = [-3.19, 15.19], BEHIND = [2, 10];
 const look = async (w, x, z) => { let a = 9; for (let i = 0; i < 80 && Math.abs(a) > 0.04; i++) { const s = await w.e.see(); a = Math.atan2(-(x - s.x), -(z - s.z)) - s.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); await w.e.turn(a); await w.wait(20); } return Math.abs(a); };
 
