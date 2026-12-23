@@ -8,6 +8,7 @@ import type { Shapes } from '../../zone/city/shapes';
 import { luck, slack } from '../hanging-village/houses';
 import { GUSTS, type Gust } from './air';
 import { LOFTS, NETS, PLANKS, solidsOf } from './solid';
+import { stair } from './stair';
 import { HALF, HOUSES, NET, STREET, middle, type House } from './where';
 
 type RGB = readonly [number, number, number];
@@ -86,7 +87,7 @@ export const shapes: Shapes = () => {
   const b = new Block({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
   HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i));
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
-  street(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out);
+  stair(out, { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } }); street(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out);
   // the fence to the gardens: cane, as high as two men
   for (let z = -170; z <= -98; z += .34) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) out.tube([[204.98, GROUND + y, -170], [204.98, GROUND + y, -98]], .05, DARK, 5);
   const all = [b.walls, roofs.walls, ground, out];

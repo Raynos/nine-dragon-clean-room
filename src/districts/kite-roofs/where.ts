@@ -24,4 +24,6 @@ export const HALF = 3.5;
 export function middle(z: number): number { const i = Math.min(LINE.length - 2, Math.max(0, LINE.findIndex(([, b]) => b >= z) - 1)), [x0, z0] = LINE[i]!, [x1, z1] = LINE[i + 1]!; return x0 + (x1 - x0) * Math.min(1, Math.max(0, (z - z0) / (z1 - z0))); }
 /** the red bridge over it all, and the folding stair up to it: nobody flies through those */
 export const BRIDGE = { z: -123.8, half: 2.2, from: 166.6, to: 213.7, low: 407.6, top: 412 } as const, STAIR = { x: 171.4, z: -130.7, hx: 1.9, hz: 4.4, top: 413.1 } as const;
+/** the box that holds the whole stair, and the bridge's short piece to it */
+export const FOLDS = { min: { x: 169.5, y: 394.75, z: -134.4 }, max: { x: 173.3, y: 413.4, z: -125.45 } } as const;
 export const on = (x: number, y: number, z: number, degrees = 0): { at: Vec; facing: number } => ({ at: { x, y: y + .05, z }, facing: degrees * Math.PI / 180 });

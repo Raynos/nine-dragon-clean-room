@@ -7,6 +7,7 @@ import { Place, type Solid } from '../../src/core/place';
 import { GUSTS, blows, gustOf } from '../../src/districts/kite-roofs/air';
 import { BRIDGE, ENGINE, HALF, HOUSES, LINE, NET, STAIR, STREET, middle } from '../../src/districts/kite-roofs/where';
 import { hooks } from '../../src/districts/kite-roofs/hooks';
+import { FLIGHTS, STEPS, landingOf, stepOf } from '../../src/districts/kite-roofs/stair';
 import { people } from '../../src/districts/kite-roofs/people';
 import { LOFTS, NETS, softsOf, solidsOf } from '../../src/districts/kite-roofs/solid';
 import { M } from '../../src/metrics';
@@ -98,5 +99,12 @@ describe('the people of the Kite Roofs', () => {
   });
   it('have their way free from end to end', () => {
     for (const r of people.rounds) for (let i = 1; i < r.along.length; i++) for (let t = 0; t <= 1; t += .05) { const a = r.along[i - 1]!, b = r.along[i]!, p = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }; expect([r.id, i, +t.toFixed(2), floor(p), free(p)]).toEqual([r.id, i, +t.toFixed(2), true, true]); }
+  });
+});
+describe('the stair to the red bridge', () => {
+  it('goes up evenly from the street to the bridge, step by step and landing by landing', () => {
+    const tops = [STREET]; for (let f = 0; f < FLIGHTS; f++) { for (let n = 0; n < STEPS; n++) tops.push(stepOf(f, n)[1]); tops.push(landingOf(f)[1]); }
+    for (let i = 1; i < tops.length; i++) { expect(tops[i]! - tops[i - 1]!).toBeGreaterThan(.15); expect(tops[i]! - tops[i - 1]!).toBeLessThan(.2); }
+    expect(tops.at(-1)!).toBeCloseTo(BRIDGE.top, 1);
   });
 });
