@@ -5,7 +5,7 @@ import { signShape } from '../../look/doors/fronts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { CARDS } from '../../zone/city/district';
-import { AFAR as LEFT, ALL, BRIDGE, FLOORS, GATE, HALF, LANDING, LETTERS, NORTH, OUT, PLATE, RAILS, SILL, STOREY, TOWER, WIDE, Y, face, floorsOf } from './plan';
+import { AFAR as LEFT, ALL, BRIDGE, COURT_GAP, FLOORS, GATE, HALF, LANDING, LETTERS, NORTH, OUT, PLATE, RAILS, SILL, STOREY, TOWER, WIDE, Y, face, floorsOf } from './plan';
 
 export const STONE: Paint = { scan: 'paving-granite', tint: [1.05, 1.02, .96], wet: .8, grime: .2 }, STRIP: Paint = { scan: 'paving-granite', tint: [.2, .25, .36], wet: 1, grime: .05 };
 export const PALE: Paint = { scan: 'concrete-plain', tint: [1.5, 1.5, 1.46], wet: .3, grime: .06 }, FOOT: Paint = { scan: 'paving-granite', tint: [.74, .72, .68], wet: .5, grime: .3 }, TILE: Paint = { scan: 'tile-white', tint: [1.1, 1.06, .96], wet: .3, grime: .1 };
@@ -87,8 +87,13 @@ export function bridge(s: Shape, wet: Shape, walk = false): void {
 export const walks = (): boolean => CARDS.some((c) => c.id === 'tower-walk' && !!c.open);
 /** and round the north side, to the people who write letters? */
 export const north = (): boolean => CARDS.some((c) => c.id === 'letter-walk' && !!c.open);
+/** and down into the court with the screen? */
+export const court = (): boolean => CARDS.some((c) => c.id === 'sunken-court' && !!c.open);
+type Line = readonly (readonly [number, number])[];
+/** a line without the gap at the court's stair */
+const apart = (line: Line, n: number): Line[] => { const i = line.findIndex(([x], k) => n > 0 && k > 0 && x > COURT_GAP[1] && line[k - 1]![0] < COURT_GAP[0]); if (i < 0 || !court()) return [line]; const [a, b] = [line[i - 1]!, line[i]!], on = (x: number): readonly [number, number] => [x, a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])]; return [[...line.slice(0, i), on(COURT_GAP[0])], [on(COURT_GAP[1]), ...line.slice(i)]]; };
 /** the railings, one straight run after the other. `walk`: the way out on to the ledge round the foot stands open */
-const runs = (walk: boolean): { at: V3; turn: number; long: number; line: number }[] => RAILS.map((line, n) => (n || !north() ? line : [...line.slice(0, -2), NORTH.rail])).flatMap((line, n) => line.slice(1).flatMap((b, i) => { const a = line[i]!; if (walk && a[1] === OUT.z && b[1] === OUT.z) return []; const dx = b[0] - a[0], dz = b[1] - a[1]; return [{ at: [a[0], Y, a[1]] as V3, turn: Math.atan2(-dz, dx) / RAD, long: Math.hypot(dx, dz), line: n }]; }));
+const runs = (walk: boolean): { at: V3; turn: number; long: number; line: number }[] => RAILS.map((line, n) => (n || !north() ? line : [...line.slice(0, -2), NORTH.rail])).flatMap((all, n) => apart(all, n).flatMap((line) => line.slice(1).flatMap((b, i) => { const a = line[i]!; if (walk && a[1] === OUT.z && b[1] === OUT.z) return []; const dx = b[0] - a[0], dz = b[1] - a[1]; return [{ at: [a[0], Y, a[1]] as V3, turn: Math.atan2(-dz, dx) / RAD, long: Math.hypot(dx, dz), line: n }]; })));
 
 /** how high the hills on the gate's glass stand `x` metres from its middle: the far ones, the middle ones, the near ones. The two peaks are beside the seal */
 const hills = (x: number, k: number): number => (k === 0 ? 1.75 + 1.15 * Math.max(0, 1 - Math.abs(Math.abs(x) - 1.15) / 1.5) + .16 * Math.sin(x * 3.1) : k === 1 ? 1.35 + .34 * Math.sin(x * 1.3 + 1) + .14 * Math.sin(x * 3.7) : .85 + .26 * Math.sin(x * .9 + 2.4) + .1 * Math.sin(x * 2.9 + 1));

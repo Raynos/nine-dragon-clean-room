@@ -36,6 +36,8 @@ export const RAILS: readonly (readonly (readonly [number, number])[])[] = [
 ];
 /** The way out on to the ledge round the foot: x from, to, in the south railing's last run. Closed by a rail until the walk there is open */
 export const OUT = { x: [73.95, 75.75], z: 147.42 } as const;
+/** The gap in the south railing where nine steps go down into the sunken court (../sunken-court): x from, to, between two lamps */
+export const COURT_GAP = [59.6, 62.4] as const;
 /** The way out on to the letter walk round the north side (../letter-walk): there the north railing ends at `rail` (x, z) instead of at the tower's wall.
  *  In slice 16's own metres the terrace begins at x = `start`, and its own railing goes on from `out` metres before the wall */
 export const NORTH = { rail: [74.37, 137], start: 1.49, out: .71 } as const;

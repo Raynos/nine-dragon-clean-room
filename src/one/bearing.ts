@@ -28,6 +28,8 @@ const BEARINGS = {
   sack: of(5.5, [at(0, [-0.17, 0.26, 0.12], [0.24, -0.46, 0.09], [-3, -4, 9, 3], [0, 0.03, 0.03]), at(1.5, [-0.17, 0.25, 0.12], [0.24, -0.46, 0.1], [-4, -5, 12, 4], [0, 0.045, 0.035])]),
   /** a loudhailer at his mouth in his right hand, the other hand on his belt */
   calls: of(4, [at(0, [-0.06, 0.225, 0.23], [0.235, -0.3, 0.06], [0, 0, 2, 0], [0, 0.008, 0.01]), at(1.3, [-0.05, 0.235, 0.24], [0.235, -0.3, 0.06], [2, 3, 5, 0], [0.01, 0.01, 0.015])]),
+  /** the right arm out before him at the height of a shoulder: he takes hold of somebody, or holds something out over him */
+  reaches: of(3, [at(0, [-0.07, 0.07, 0.47], [0.24, -0.42, 0.1], [14, 6, 9, 0], [0.05, 0.02, 0.01]), at(1.2, [-0.06, 0.05, 0.45], [0.24, -0.43, 0.11], [11, 4, 7, 0], [0.04, 0.02, 0.015])]),
 } as const satisfies Record<string, Blow>;
 export type Bearing = keyof typeof BEARINGS;
 for (const [k, b] of Object.entries(BEARINGS)) MORE[`bears ${k}`] = b;
