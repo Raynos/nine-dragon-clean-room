@@ -5,7 +5,7 @@ import { ROOMS } from '../../look/parts/panes';
 import { DOOR, door, neonSign, pipes, plant, shutFront, signBoard, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { CLOTH, L, W, type RGB } from './paint';
-import { BEDS, machineOf } from './beds';
+import { BEDS, liftOf, machineOf } from './beds';
 import { bare, cabinet, hose, sleeper } from './room';
 import { eye, foot, tooth, type Glow } from './signs';
 import { TOP } from './tower';
@@ -76,7 +76,7 @@ function over(k: Kit, x: number, y: number, z: number, size: number, draw: () =>
   along(k, [x, y, z], 90, draw); for (const q of [-1, 1]) s.lamp({ at: [x + q * 0.9, y + size / 2, z], colour, power: 8, reach: 7, kind: 'sign' });
 }
 /** what is behind and before each of the first street's fronts */
-const OCHRE: Paint = { scan: 'plain', tint: [0.66, 0.43, 0.08], wet: 0.12 }, BOARD: Paint = { scan: 'plain', tint: [0.003, 0.055, 0.057], wet: 0.4, glow: 0.05 }, EDGE: Paint = { scan: 'plain', tint: [0.02, 0.045, 0.047], wet: 0.4 }, BAR: Paint = { ...W.frame, tint: [0.13, 0.185, 0.18] };
+const OCHRE: Paint = { scan: 'plain', tint: [0.95, 0.58, 0.07], wet: 0.12 }, BOARD: Paint = { scan: 'plain', tint: [0.003, 0.055, 0.057], wet: 0.4, glow: 0.05 }, EDGE: Paint = { scan: 'plain', tint: [0.02, 0.045, 0.047], wet: 0.4 }, BAR: Paint = { ...W.frame, tint: [0.13, 0.185, 0.18] };
 const KETTLE: Paint = { scan: 'plain', tint: [0.66, 0.42, 0.17], metal: 1, wet: 0.6 };
 const INSIDE: Readonly<Record<number, (k: Kit) => void>> = {
   // the head of the bridge: two pillars of tile, the board of the ring over them
@@ -121,8 +121,8 @@ const INSIDE: Readonly<Record<number, (k: Kit) => void>> = {
 /** where whoever waits shall stand: an ochre line, worn off in places, and a pair of soles for each of them */
 export const WAITS = [-0.65, -1.4, -2.15, -2.9, -3.6] as const;
 function queue(s: Shape): void {
-  const y = 0.036; for (let x = -3.75, n = 0; x < LEVEL - 0.1; n++) { const long = 0.16 + hash2(n, 61) * 0.5, wide = 0.065 + hash2(n, 62) * 0.03; s.box([x, 0, 2.4 - wide / 2], [Math.min(x + long, LEVEL - 0.05), y, 2.4 + wide / 2], OCHRE); x += long + (hash2(n, 63) < 0.35 ? 0.09 : 0.012); }
-  for (const x of WAITS) for (const q of [-1, 1]) { const z = 2.05 + q * 0.095, sole = (cx: number, long: number, wide: number): void => { const ring = Array.from({ length: 8 }, (_, i): V3 => [cx + Math.cos((i * Math.PI) / 4) * long, y, z - Math.sin((i * Math.PI) / 4) * wide]); for (const [a, b, c, d] of [[0, 1, 2, 3], [0, 3, 4, 7], [4, 5, 6, 7]] as const) s.quad(ring[a]!, ring[b]!, ring[c]!, ring[d]!, OCHRE); }; sole(x + 0.06 + q * 0.02, 0.095, 0.055); sole(x - 0.095 + q * 0.02, 0.045, 0.042); }
+  const y = 0.046; for (let x = -3.75, n = 0; x < LEVEL - 0.1; n++) { const long = 0.16 + hash2(n, 61) * 0.5, wide = 0.065 + hash2(n, 62) * 0.03; const end = Math.min(x + long, LEVEL - 0.05), a = 2.4 - wide / 2, b = 2.4 + wide / 2; s.quad([x, y, b], [end, y, b], [end, y, a], [x, y, a], OCHRE); x += long + (hash2(n, 63) < 0.35 ? 0.09 : 0.012); }
+  for (const x of WAITS) for (const q of [-1, 1]) { const z = 2.05 + q * 0.088, sole = (cx: number, long: number, wide: number): void => { const ring = Array.from({ length: 8 }, (_, i): V3 => [cx + Math.cos((i * Math.PI) / 4) * long, y, z - Math.sin((i * Math.PI) / 4) * wide]); for (const [a, b, c, d] of [[0, 1, 2, 3], [0, 3, 4, 7], [4, 5, 6, 7]] as const) s.quad(ring[a]!, ring[b]!, ring[c]!, ring[d]!, OCHRE); }; sole(x + 0.05 + q * 0.03, 0.082, 0.052); sole(x - 0.09 + q * 0.03, 0.038, 0.037); }
 }
 /** The sign on the pier between the wards: a dark board, one open eye in a thin tube. It watches over whoever sleeps there, and goes dark with the lamps */
 function watches({ s, glow }: Kit): void {
@@ -130,8 +130,8 @@ function watches({ s, glow }: Kit): void {
   for (const q of [-1, 1]) glow.cold.tube(lid(q), 0.0145, white, 6, true); glow.cold.tube(Array.from({ length: 17 }, (_, i) => [Math.cos((i * Math.PI) / 8) * 0.078, y + Math.sin((i * Math.PI) / 8) * 0.078, z] as const), 0.0145, white, 6); glow.cold.tube([[0, y, z - 0.01], [0, y, z + 0.006]], 0.032, white, 12, true);
 }
 function ward({ s, glow }: Kit, seed: number): void {
-  queue(s); bare(s, glow.cold, { deep: 5.9 });
-  for (const [i, b] of BEDS.filter((q) => q.bay === seed + 2).entries()) along({ s, glow }, [b.x, 0.03, b.z], b.turn, () => { sleeper(s, seed * 3 + i); hose(s); const { at, turn } = machineOf(b); along({ s, glow }, at, turn, () => cabinet(s, glow.air)); });
+  queue(s); const lift = liftOf(seed + 2); bare(s, glow.cold, { deep: 5.9, lift });
+  for (const [i, b] of BEDS.filter((q) => q.bay === seed + 2).entries()) along({ s, glow }, [b.x, 0.03 + lift, b.z], b.turn, () => { sleeper(s, seed * 3 + i); hose(s); const { at, turn } = machineOf(b); along({ s, glow }, at, turn, () => cabinet(s, glow.air)); });
   s.box([-2.4, 0.0, -0.3], [2.4, 0.64, -0.24], W.jade);
 }
 

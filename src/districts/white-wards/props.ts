@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { BELLOWS, openWhiteWards, type WhiteWardsName } from '../../look/catalogue/white-wards';
 import { Green } from '../../look/green/green';
-import { BEDS, machineOf } from './beds';
+import { BEDS, liftOf, machineOf } from './beds';
 import { FAN_AXIS, FAN_BLADES, PUMP_BELLOWS, openPump, type PumpName } from '../../look/catalogue/pump';
 import { PUMPS } from './below';
 import { CABINET } from './room';
@@ -38,10 +38,10 @@ export interface Props { things: THREE.Object3D[]; /** how full the bellows are,
 export async function props({ first = false }: { first?: boolean } = {}): Promise<Props> {
   const set = await openWhiteWards(), g = new Green(), things: THREE.Object3D[] = [], bellows: THREE.Object3D[] = []; let fan: THREE.Object3D | null = null;
   const inBay = (to: Green, bay: number, draw: () => void, y?: number): void => { const [x, h, z] = on(bay, 0, 0, 0); to.at([x, y ?? h, z], turnOf(bay), draw); };
-  for (const [bay, all] of Object.entries(first ? PUTS : { ...UNDER, ...PUTS })) inBay(g, Number(bay), () => { for (const [name, x, y, z, turn] of all) g.at([x, y, z], turn, () => { set.put(g, name); }); });
+  for (const [bay, all] of Object.entries(first ? PUTS : { ...UNDER, ...PUTS })) inBay(g, Number(bay), () => { for (const [name, x, y, z, turn] of all) g.at([x, y === FLOOR ? y + liftOf(Number(bay)) : y, z], turn, () => { set.put(g, name); }); });
   for (const bay of new Set(BEDS.map((b) => b.bay))) {
-    const mine = BEDS.filter((b) => b.bay === bay), up = new Green(), still = mine.every((b) => b.still), foot = on(bay, 0, FLOOR + (still ? BELLOWS[1] : CABINET), 0)[1];
-    inBay(g, bay, () => { for (const b of mine) g.at([b.x, FLOOR, b.z], b.turn, () => { set.put(g, 'ward-bed'); g.at(machineOf(b).at, machineOf(b).turn, () => { if (!b.still) return; /* (the others' are cabinets: room.ts) */ set.put(g, 'breath-machine'); g.at([0.42, 0.72, 0.1], 0, () => { set.put(g, 'hand-bag'); }); }); }); });
+    const mine = BEDS.filter((b) => b.bay === bay), up = new Green(), still = mine.every((b) => b.still), foot = on(bay, 0, FLOOR + (still ? BELLOWS[1] : CABINET) + liftOf(bay), 0)[1];
+    inBay(g, bay, () => { for (const b of mine) g.at([b.x, FLOOR + liftOf(bay), b.z], b.turn, () => { set.put(g, 'ward-bed'); g.at(machineOf(b).at, machineOf(b).turn, () => { if (!b.still) return; /* (the others' are cabinets: room.ts) */ set.put(g, 'breath-machine'); g.at([0.42, 0.72, 0.1], 0, () => { set.put(g, 'hand-bag'); }); }); }); });
     inBay(up, bay, () => { for (const b of mine) up.at([b.x, 0, b.z], b.turn, () => up.at(machineOf(b).at, machineOf(b).turn, () => up.at(b.still ? [BELLOWS[0], 0, BELLOWS[2]] : [0, 0, 0], 0, () => { set.put(up, 'breath-bellows'); }))); }, 0);
     const m = set.mesh(up); m.position.y = foot; m.scale.y = 0.35; m.castShadow = false; things.push(m); if (!still) bellows.push(m);
   }

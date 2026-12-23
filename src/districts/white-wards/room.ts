@@ -6,16 +6,16 @@ import { aside } from './where';
 const white = { scan: 'plain', tint: [1, 1, 1] } as const;
 
 /** the ceiling is dark, so that one sees the tubes themselves, one behind the other into the depth, and not only their glare */
-const CEILING: Paint = { ...W.under, tint: [0.2, 0.3, 0.29] };
+const CEILING: Paint = { ...W.under, tint: [0.42, 0.56, 0.54] };
 /** the room behind a front: tiles, narrow tubes under a dark ceiling, a back wall `deep` metres in. `glow` takes the tubes */
-export function bare(s: Shape, glow: Shape, o: { deep: number; high?: number; lit?: number; warm?: boolean }): void {
-  const h = o.high ?? 3.36, a = aside(-0.3), b = aside(-o.deep), z0 = -0.3, z1 = -o.deep, y = 0.025;
+export function bare(s: Shape, glow: Shape, o: { deep: number; high?: number; lit?: number; warm?: boolean; /** m: its floor lies that much higher */ lift?: number }): void {
+  const h = o.high ?? 3.36, a = aside(-0.3), b = aside(-o.deep), z0 = -0.3, z1 = -o.deep, y = 0.025 + (o.lift ?? 0), band = 1.3 + (o.lift ?? 0) * 0.6;
   s.quad([-a, y, z0], [a, y, z0], [b, y, z1], [-b, y, z1], W.floor); s.quad([-b, h, z1], [b, h, z1], [a, h, z0], [-a, h, z0], CEILING);
-  const wall = (p: V3, q: V3): void => { const at = (v: V3, k: number): V3 => [v[0], k, v[2]]; s.quad(at(p, y), at(q, y), at(q, 1.3), at(p, 1.3), W.jade, { v0: 0 }); s.quad(at(p, 1.36), at(q, 1.36), at(q, h), at(p, h), W.tile, { v0: 1.36 }); s.quad(at(p, 1.3), at(q, 1.3), at(q, 1.36), at(p, 1.36), W.line); };
+  const wall = (p: V3, q: V3): void => { const at = (v: V3, k: number): V3 => [v[0], k, v[2]]; s.quad(at(p, y), at(q, y), at(q, band), at(p, band), W.jade, { v0: 0 }); s.quad(at(p, band + 0.06), at(q, band + 0.06), at(q, h), at(p, h), W.tile, { v0: 1.36 }); s.quad(at(p, band), at(q, band), at(q, band + 0.06), at(p, band + 0.06), W.line); };
   // (each from its left end to its right, as one sees it from inside)
   wall([-a, 0, z0], [-b, 0, z1]); wall([-b, 0, z1], [b, 0, z1]); wall([b, 0, z1], [a, 0, z0]);
-  for (let z = -0.85; z > z1 + 0.4; z -= 1.3) { s.box([-1.12, h - 0.07, z - 0.04], [1.12, h - 0.02, z + 0.04], W.frame); glow.tube([[-1.1, h - 0.095, z], [1.1, h - 0.095, z]], 0.02, white, 6, true); }
-  for (const z of [Math.max(-1.1, z1 * 0.4), z1 * 0.66]) s.lamp({ at: [0, h - 0.7, z], colour: o.warm ? [1, 0.8, 0.58] : [0.66, 1, 0.97], power: (o.warm ? 7 : 5) * (o.lit ?? 1), reach: 4.8, kind: 'room', inside: true });
+  for (let z = o.deep > 4 ? -1.6 : -1.1; z > z1 + 0.8; z -= 1.25) { s.box([-0.92, h - 0.07, z - 0.04], [0.92, h - 0.02, z + 0.04], W.frame); glow.tube([[-0.9, h - 0.095, z], [0.9, h - 0.095, z]], 0.018, white, 6, true); }
+  for (const z of [Math.max(-1.7, z1 * 0.45), z1 * 0.72]) s.lamp({ at: [0, h - 0.7, z], colour: o.warm ? [1, 0.8, 0.58] : [0.66, 1, 0.97], power: (o.warm ? 7 : 6.6) * (o.lit ?? 1), reach: 5.2, kind: 'room', inside: true });
 }
 const SHEET: Paint = { scan: 'plain', tint: [0.085, 0.29, 0.33] }, WOOL: Paint = { scan: 'plain', tint: [0.56, 0.58, 0.46] }, SKINS = [[0.44, 0.27, 0.18], [0.32, 0.18, 0.11], [0.52, 0.35, 0.25]] as const;
 /** Somebody in a bed of the art set, on his back, a rubber mask over the face: a blue-green sheet, a folded blanket over the feet. Head at -x, the mattress' top at .68 */
