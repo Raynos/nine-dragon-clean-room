@@ -7,7 +7,7 @@ import { ball, bowl } from '../../look/things/make';
 import { BANK, STREET, by, over } from './where';
 
 const RAD = 180 / Math.PI, plain = (r: number, g: number, b: number, wet = 0.9): Paint => ({ scan: 'plain', tint: [r, g, b], wet, grime: 0.1 });
-const BELLY = plain(0.7, 0.7, 0.64), SIDE = plain(0.3, 0.35, 0.39), BACK = plain(0.035, 0.06, 0.09), ICE = plain(0.16, 0.22, 0.27, 1), SLAT: Paint = { scan: 'wood-planks', tint: [1.25, 1, 0.7], grime: 0.4, wet: 0.5 };
+const BELLY = plain(0.7, 0.7, 0.64), SIDE = plain(0.3, 0.35, 0.39), BACK = plain(0.035, 0.06, 0.09), ICE = plain(0.36, 0.41, 0.44, 1), SLAT: Paint = { scan: 'wood-planks', tint: [1.25, 1, 0.7], grime: 0.4, wet: 0.5 };
 /** half its height at t from nose to tail, of its own length */
 const THICK = [0.012, 0.075, 0.115, 0.12, 0.1, 0.065, 0.03, 0.022] as const;
 /** a fish on its side, its nose to +x, its back to -z: only what is seen from above */
@@ -19,11 +19,11 @@ function fish(s: Shape, at: V3, turn: number, long: number): void {
     ball(s, [0.4 * long, THICK[1] * long * 0.5, -0.012 * long], 0.012 * long + 0.002, plain(0.01, 0.01, 0.012), 5);
   });
 }
-/** ice in lumps, and on it so many fish side by side and in so many rows: laid straight, or they are pebbles from five metres off. `y`: how high the ice lies */
+/** ice in lumps, and on it so many fish side by side and in so many rows: most of them straight, or they are pebbles from five metres off, but as they were thrown in: here one lies across, there one the other way round. `y`: how high the ice lies */
 function bed(s: Shape, wide: number, deep: number, y: number, across: number, rows: number, seed: number): void {
   s.box([-wide / 2, y - 0.08, -deep / 2], [wide / 2, y, deep / 2], ICE, { skip: 'yxXzZ' });
   for (let i = 0; i < Math.round(wide * deep * 60); i++) { const r = 0.018 + hash2(seed, i) * 0.026, x = (hash2(seed + 1, i) - 0.5) * (wide - 0.08), z = (hash2(seed + 2, i) - 0.5) * (deep - 0.08); s.at([x, y - r * 0.4, z], hash2(seed + 3, i) * 360, () => s.box([-r, 0, -r * 0.8], [r, r * 1.1, r * 0.8], ICE, { skip: 'y' })); }
-  const step = wide / across; for (let k = 0; k < rows; k++) for (let i = 0; i < across; i++) { const long = (deep / rows) * (0.9 + hash2(seed + 4, k * 20 + i) * 0.14); fish(s, [-wide / 2 + (i + 0.5) * step, y + 0.014, ((k + 0.5) / rows - 0.5) * deep], 84 + hash2(seed + 5, k * 20 + i) * 12, Math.min(long, 0.52)); }
+  const step = wide / across; for (let k = 0; k < rows; k++) for (let i = 0; i < across; i++) { const long = (deep / rows) * (0.9 + hash2(seed + 4, k * 20 + i) * 0.14); fish(s, [-wide / 2 + (i + 0.5) * step, y + 0.014, ((k + 0.5) / rows - 0.5) * deep], 84 + (hash2(seed + 5, k * 20 + i) - 0.5) * 40 + (hash2(seed + 6, k * 20 + i) > 0.72 ? 180 : 0), Math.min(long, 0.52)); }
 }
 /** a flat crate of slats, 1.1 by 0.7 m */
 function crate(s: Shape, seed: number): void {
@@ -31,7 +31,7 @@ function crate(s: Shape, seed: number): void {
   for (const x of [-w + 0.03, w - 0.03]) for (const z of [-d + 0.03, d - 0.03]) s.box([x - 0.02, 0, z - 0.02], [x + 0.02, 0.25, z + 0.02], SLAT); bed(s, 2 * w - 0.03, 2 * d - 0.03, 0.19, 8, 1, seed);
 }
 /** along the quay, m from the river's middle, turned by, and which it is */
-const LIES = [['table', -95.55, 12.75, 0], ['crate', -92.95, 13.3, -14], /* before the first stall, for whoever comes from the stop */ ['crate', -76.6, 13.3, 24]] as const, TOP = 0.74;
+const LIES = [/* (beside the stall and not before the water: from the houses the river was hidden behind it) */ ['table', -96.05, 12.2, 90], ['crate', -92.95, 13.3, -14], /* before the first stall, for whoever comes from the stop */ ['crate', -76.6, 13.3, 24]] as const, TOP = 0.74;
 /** they lean towards the houses, for whoever comes from there */
 const LEAN = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.2);
 export function caught(s: Shape): void {

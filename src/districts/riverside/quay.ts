@@ -24,7 +24,7 @@ export function paving(wet: Shape): void {
   for (let i = 0; i < n; i++) for (let k = 0; k < rows; k++) {
     const at = (z: number, u: number): V3 => { const [x, q] = arcade(z, SHOPS + 0.1), b = by(z, BANK + 0.1); return [x + (b.x - x) * u, y, q + (b.z - q) * u]; }, row = NORTH - 2 + (i + (k % 2) * 0.5) * step, a = row + gap * (0.6 + r()), e = row + step - gap * (0.6 + r()), u = k / rows + 0.0009, v = (k + 1) / rows - 0.0009, t = 0.72 + r() * 0.5, far = k > 14, warm = 0.92 + r() * 0.16;
     if (!k && i % 4 === 0) { const b = Math.min(row + step * 4, SOUTH + 2.4), low = (p: V3): V3 => [p[0], p[1] - 0.012, p[2]]; wet.quad(low(at(row, 0)), low(at(b, 0)), low(at(b, 1)), low(at(row, 1)), JOINT); }
-    wet.quad(at(a, u), at(e, u), at(e, v), at(a, v), { ...SLABS, tint: [Math.min(2, 1.85 * t * warm), 1.36 * t, 0.98 * t], wet: (far ? 0.3 : 0.1) + r() * 0.16, grime: 0.4 + r() * 0.4 }, { u0: a + r() * 3, v0: u * 14 });
+    wet.quad(at(a, u), at(e, u), at(e, v), at(a, v), { ...SLABS, tint: [Math.min(2, 2.3 * t * warm), Math.min(2, 1.78 * t), 1.3 * t], wet: (far ? 0.3 : 0.1) + r() * 0.16, grime: 0.4 + r() * 0.4 }, { u0: a + r() * 3, v0: u * 14 });
   }
 }
 const IRON: Paint = { scan: 'metal-flaking', tint: [0.42, 0.4, 0.38], grime: 0.8, wet: 0.5 }, ROPE: Paint = { scan: 'plain', tint: [0.2, 0.15, 0.09], wet: 0.1 }, NET: Paint = { scan: 'plain', tint: [0.1, 0.16, 0.13], wet: 0.4 };
@@ -33,7 +33,7 @@ const RAD = 180 / Math.PI;
 function post(s: Shape, z: number, pink: boolean): void {
   const p = by(z, BANK + 0.75), hue: V3 = pink ? [1, 0.24, 0.42] : WARM; s.at([p.x, STREET, p.z], over(z) * RAD, () => {
     s.tube([[0, 0, 0], [0, 3.5, 0], [0, 3.75, 0.25], [0, 3.75, 1.5]], 0.045, IRON, 8); s.tube([[0, 2.9, 0], [0, 3.72, 0.9]], 0.02, IRON, 5); s.box([-0.16, 0, -0.16], [0.16, 0.22, 0.16], P.stone, { bevel: 0.03, skip: 'y' });
-    s.at([0, 3.7, 1.45], 0, () => lantern(s, { size: 0.2, colour: hue })); s.lamp({ at: [0, 3.2, 1.45], colour: hue, power: 26, reach: 13, kind: 'lamp' });
+    s.at([0, 3.7, 1.45], 0, () => lantern(s, { size: 0.2, colour: hue })); s.lamp({ at: [0, 3.2, 1.45], colour: hue, power: 40, reach: 14, kind: 'lamp' });
   });
 }
 /** two poles with a net over the line between them */
