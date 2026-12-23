@@ -10,6 +10,6 @@ export const card: Card = {
   id: 'sunken-court', partOf: 'new-tower', number: 21, name: 'The New Tower',
   // (the bridge to the gate and the passage behind it as well: the New Tower has no ground of its own, and what goes on here goes on there)
   box: { min: { x: 45.5, y: LOW - 1, z: 133 }, max: { x: 92, y: Y + 9, z: Z[1] + WALL } },
-  walk: [{ min: { x: X[0], y: LOW - .5, z: Z[0] - .4 }, max: { x: X[1], y: Y + 6, z: Z[1] } }], ways: [], joins: [{ at: { x: MID, y: Y, z: Z[0] - .6 }, to: 'new-tower' }],
+  walk: [{ min: { x: X[0], y: LOW - .5, z: Z[0] - .4 }, max: { x: X[1], y: Y + 6, z: Z[1] } }], ways: [], joins: [{ at: { x: MID, y: Y, z: Z[0] - .6 }, to: 'new-tower' }], open: true,
   spots: { stair: at(MID, Y, STAIR.z - .3, 0), foot: at(MID, LOW, FOOT_Z + .7, 0), front: at(MID, LOW, 157.6, 180) },
 };

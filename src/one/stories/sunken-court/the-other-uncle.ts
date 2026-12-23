@@ -179,7 +179,7 @@ function porch(t: Tools): Act {
   };
 }
 export const story: Story = {
-  untried: true, quest: ID, giver: TAI, roles: CAST, before, acts: { jacket, rope, crowd: (t) => things.get(t)!.side.act(), court, voice, porch },
+  quest: ID, giver: TAI, roles: CAST, before, acts: { jacket, rope, crowd: (t) => things.get(t)!.side.act(), court, voice, porch },
   places: {}, stands: { [`${ID}/rope`]: { at: p3(ZERO.x - .9, Y, ZERO.z + .3), facing: EAST }, [`${ID}/court`]: { at: p3(RAIL.x - 1.1, Y, RAIL.z - .3), facing: SOUTH + .5 } },
   async begin(t) {
     const { props, o: { game } } = t, phone = (game as { screen?: { phone?: boolean } }).screen?.phone ?? false, lamps = [...LAMPS.map(([x, z]) => ({ at: [x + (x < MID ? .7 : -.7), LOW + 1.5, z], colour: [1, .64, .32], power: 34, reach: 8, kind: 'lamp' })), { at: [MID, SCREEN.to + .6, SCREEN.z], colour: [1, .7, .3], power: 20, reach: 9, kind: 'sign' }] as unknown as Lamp[];
