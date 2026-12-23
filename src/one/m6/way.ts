@@ -84,7 +84,7 @@ export const out: Beat = ({ game, fresh }) => {
   shutter.open = STEEL.knees; void children(game); if (painted()) void across(game).then((a) => a?.makes()); game.put('start'); game.hero.empty(); const g = new Theatre(game.fight.place, game.hero, 1), was = game.armed, own = new THREE.Group(); let view: View | null = null; game.armed = false; game.scene.add(own); const her = painted() ? new RunsAhead(game) : null; let began = false; game.cam.yaw = 0; game.cam.pitch = -0.1; game.cam.cut();
   const out: Vec = { x: 0, y: STEEL.y, z: STEEL.z };
   return {
-    /** the round map and the goal say how far it is, and which way */ to: out,
+    /** the round map and the goal say how far it is, and which way */ to: out, /** and nothing else stands there to be done */ only: true,
     // (his arms are full: the kit's carrying keeps his sword and his hook from him)
     /** the kit's own, for a bot */ theatre: g,
     hands: 'walk', count: String(COUNT.all - COUNT.short), /** only where there is something to slide under */ get prompt() { return game.hero.pos.z < STEEL.z + 5 && !game.hero.low ? { press: 'dodge' as const, text: 'Slide' } : null; },
@@ -95,7 +95,7 @@ export const out: Beat = ({ game, fresh }) => {
       const stage = game.hero.pos.z > -1; if (stage && !began) return 'on'; began = true; if (stage) g.t = Math.max(0, g.t - M.tick); g.tick(); if (g.ended === 'failed') return 'lost'; return g.ended === 'done' ? 'done' : 'on'; },
     draw(dt: number) { view ??= rooms[0].view(g, game.hero, { drawing: { scene: own } } as never); view.draw(dt, game.hero.pos); her?.draw(dt); },
     stop() { game.hero.empty(); her?.stop(); game.armed = was; own.removeFromParent(); },
-  } as Playing & { to: Vec };
+  } as Playing & { to: Vec; only: true };
 };
 /** Step 15. She stands ten metres off and looks at her left hand. There is nothing to press but talk */
 export const hand: Beat = ({ game }) => {
