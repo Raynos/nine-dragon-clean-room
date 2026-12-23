@@ -8,6 +8,7 @@ import { OWN } from '../../foes/kinds';
 import { workOf, type Ground } from '../../zone/grounds';
 import { card } from './card';
 import { ROBE } from './cart';
+import { LOFT } from './loft-where';
 import { people } from './people';
 import { DECK, HOMES, MID, NET, YARD, spot } from './where';
 
@@ -25,7 +26,7 @@ const GROUND = { min: { x: YARD.x0, y: DECK - 1, z: MID - 9.8 }, max: { x: YARD.
 /** the guards' street: from here to the east, and back */
 const BEAT = { x: -77, q: .6, long: 15 } as const, guard = (id: string, x: number, q: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(BEAT.x + x, BEAT.q + q), facing: 90 * RAD });
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [19, 20], fixed: true, people, rares: [], keepers: ['tea'], quiet: [at(-7, 5)],
+  id: card.id, name: card.name, levels: [19, 20], fixed: true, people, rares: [], keepers: ['tea'], quiet: [at(-7, 5), /* (Tsui's loft: the set guards ran after him up the stair and into her fight. Two metres over the boards, so that the street under it is no quiet ground) */ { x: (LOFT.x0 + LOFT.x1) / 2, y: LOFT.floor + 2, z: (LOFT.z0 + LOFT.door) / 2 }],
   camps: [{ id: BLADES, name: 'Hired blades', level: 19, respawn: 120, mark: at(X, 0), box: { min: { x: X - HX, y: DECK - 1, z: MID - HQ }, max: { x: X + HX, y: DECK + 2.6, z: MID + HQ } }, bands: [
     [man('knives', -3, .8), man('spear', -.4, -1.4), man('dashsword', 2.6, .7)],
     [man('dashsword', -3, -1), man('spear', -.4, 1.4), man('spear', 2.6, -1.1)],
