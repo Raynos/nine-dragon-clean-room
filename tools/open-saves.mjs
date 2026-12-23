@@ -10,13 +10,14 @@
 // It is over when the city is made and its parts have begun. Nothing is drawn (NO_PICTURE): without a graphics chip one picture of the city takes
 // minutes. So how it looks, whether he can walk, and phones are not seen here. A save: `what` it is, the `row` he presses, and all that the browser `kept`.
 // SHADERS=1 has every shader really made, and `missing` ones are a fault. With it he also makes the save's `journey`, a travel stop. REFUSE=once or always tries that check itself.
+// LOST=2 refuses each district's script twice on that journey: do they stand there in the end?
 // PROFILE=1 says where each opening's time goes: the page's steps, and the functions that took longest.
 // It needs Chrome, and nothing else (CHROME=/path/to/chrome). ANGLE=metal uses a Mac's graphics chip.
 import { spawn } from 'node:child_process';
 import { createReadStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { extname, join, normalize, resolve } from 'node:path';
+import { basename, extname, join, normalize, resolve } from 'node:path';
 
 const PATIENCE = Number(process.env.PATIENCE ?? 120_000), TABS = Number(process.env.TABS ?? 3);
 /** m, along the ground and up: he comes in at the nearest good place to stand */ const FAR = 40, HIGH = 10;
@@ -30,10 +31,13 @@ const SAVES = join(import.meta.dirname, 'saves'), [where, ...only] = process.arg
 if (!where) { console.error('usage: node tools/open-saves.mjs <folder or address> [save ...]'); process.exit(2); }
 const saves = (only.length ? only : readdirSync(SAVES).filter((file) => file.endsWith('.json')).map((file) => file.slice(0, -5))).map((name) => ({ name, ...JSON.parse(readFileSync(join(SAVES, `${name}.json`), 'utf8')) }));
 
+/** LOST=2: on his journey the server refuses the script of each district so many times (src/zone/city/again.ts has to ask again) */
+const LOST = Number(process.env.LOST ?? 0), lost = { on: false, times: new Map() }, refuses = (name) => { if (!lost.on || !/^look-.*\.js$/.test(name)) return false; const n = (lost.times.get(name) ?? 0) + 1; lost.times.set(name, n); return n <= LOST; };
 function serve(folder) {
   const root = resolve(folder), server = createServer((ask, answer) => {
     let file = join(root, normalize(decodeURIComponent(new URL(ask.url, 'http://x').pathname)));
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
+    if (refuses(basename(file))) { answer.writeHead(503).end(); return; }
     if (!file.startsWith(root) || !existsSync(file)) { answer.writeHead(404).end(); return; }
     answer.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'content-length': statSync(file).size }); createReadStream(file).pipe(answer);
   });
@@ -106,7 +110,7 @@ async function open({ send, listeners }, address, { name: save, row, kept, journ
   const wrong = [], started = Date.now(), listen = ({ method, params, sessionId: from }) => {
     if (from !== sessionId) return;
     if (method === 'Runtime.exceptionThrown') wrong.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
-    if (method === 'Runtime.consoleAPICalled') { const words = params.args.map((arg) => arg.value ?? arg.description).join(' '); /* (what the chip refuses is asked for once more: only what is missing in the end is wrong, and that is counted) */ if (SHADERS && /pipeline creation failed/.test(words)) { console.log(`    ${save}, refused: ${words.split('\n')[0].slice(0, 400)}`); return; } if (params.type === 'error' || /^the city goes on without/.test(words)) wrong.push(words); }
+    if (method === 'Runtime.consoleAPICalled') { const words = params.args.map((arg) => arg.value ?? arg.description).join(' '); /* (what the chip refuses is asked for once more: only what is missing in the end is wrong, and that is counted) */ if (SHADERS && /pipeline creation failed/.test(words)) { console.log(`    ${save}, refused: ${words.split('\n')[0].slice(0, 400)}`); return; } if (lost.on && /look-\S+\.js/.test(words)) { console.log(`    ${save}, ${((Date.now() - started) / 1000).toFixed(0)} s: ${words.split('\n')[0].slice(0, 200)}`); return; } if (params.type === 'error' || /^the city goes on without/.test(words)) wrong.push(words); }
   };
   listeners.add(listen); let now = {}, step = '', pressed = false, zone = '', opened = 0;
   try {
@@ -147,9 +151,17 @@ async function shaded(run, where, wrong) {
 const travels = (to) => { const { city } = window.one.mmo, stop = city?.stops.find((x) => x.id.endsWith(to)); if (!stop) return `there is no stop ${to}, only ${city?.stops.map((x) => x.id).join(', ')}`; city.go(stop.id); return ''; };
 /** Runs in the page: is he there, and is it seen? */
 const arrived = (to) => { const { game, town, veiled } = window.one ?? {}, at = game?.marks?.[to]?.at, p = game?.hero?.pos; return !!town && !veiled && !!at && !!p && Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z) < 25; };
+/** Runs in the page: how the districts near him are */
+const districts = () => Object.fromEntries([...window.__city?.dress.all ?? []].map(([id, is]) => [id, typeof is === 'string' ? is : 'stands']));
 async function goesTo(run, to, wrong) {
+  lost.on = !!LOST;
   const no = await run(travels, to); if (no) { wrong.push(no); return; } const t0 = Date.now(); let there = false; while (!there && Date.now() - t0 < PATIENCE) { await rest(300); there = await run(arrived, to).catch((e) => (/context|navigat/i.test(e.message) ? false : Promise.reject(e))); }
   if (!there) wrong.push(`he does not come to ${to} in ${PATIENCE / 1000} s`); else { console.log(`    he is at ${to} after ${((Date.now() - t0) / 1000).toFixed(0)} s`); await shaded(run, `on the way to ${to}`, wrong); }
+  if (LOST && there) {
+    const t1 = Date.now(); let is; do { await rest(500); is = await run(districts); } while (/broken|comes/.test(JSON.stringify(is)) && Date.now() - t1 < 60_000);
+    console.log(`    districts: ${JSON.stringify(is)}. Asked for: ${[...lost.times].map(([name, n]) => `${name} ${n} times`).join(', ')}`);
+    if (is[to.split('/')[0]] !== 'stands' || /broken/.test(JSON.stringify(is))) wrong.push(`a district whose script was refused ${LOST} times does not stand: ${JSON.stringify(is)}`);
+  }
 }
 
 const online = /^https?:/.test(where), server = online ? null : await serve(where), base = online ? where.replace(/\/?$/, '/') : `http://127.0.0.1:${server.address().port}/`;
