@@ -17,8 +17,8 @@ const white = (c: number): number => .55 + c * .45;
 export class Steam {
   readonly mesh: THREE.Mesh; private readonly time: { value: number }; private readonly noise = bakeNoise();
   constructor(lamps: readonly Lamp[], { x, y, z }: { x: number; y: number; z: number }) {
-    const there = ([a, b, c]: V3): V3 => [a + x, b + y, c + z], puffs: Puffs[] = POTS.map(({ at, much }) => ({ at: there(at), high: 1.4 + .7 * much, wide: .26 + .1 * much, thick: 1.05 * much }));
-    const { mesh, time } = steamMesh(puffs, lamps.map((l) => ({ ...l, at: there(l.at), power: l.power * .3, colour: [white(l.colour[0]), white(l.colour[1]), white(l.colour[2])] })), this.noise, () => vec3(.09, .1, .115));
+    const there = ([a, b, c]: V3): V3 => [a + x, b + y, c + z], puffs: Puffs[] = POTS.map(({ at, much }) => ({ at: there(at), high: 1.4 + .7 * much, wide: .26 + .1 * much, thick: 1.4 * much }));
+    const { mesh, time } = steamMesh(puffs, lamps.map((l) => ({ ...l, at: there(l.at), power: l.power * .3, colour: [white(l.colour[0]), white(l.colour[1]), white(l.colour[2])] })), this.noise, () => vec3(.1, .125, .165));
     this.mesh = mesh; this.time = time; mesh.name = 'steam'; mesh.position.set(-x, -y, -z);
   }
   draw(dt: number): void { this.time.value += Math.min(dt, .1); }

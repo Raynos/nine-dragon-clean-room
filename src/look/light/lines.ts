@@ -42,16 +42,18 @@ const slab = (): { at: N; to: N } => { const p: N = positionWorld.xz.div(SLAB), 
 const stone = (): N => { const { at, to } = slab(), wide: N = max(fwidth(positionWorld.xz), vec2(.004)), open: N = smoothstep(vec2(JOINT), wide.add(JOINT), to), thin: N = clamp(float(JOINT * 2).div(max(wide.x, wide.y)), .25, 1); return mix(float(1), min(open.x, open.y).mul(.85).add(.15), thin).mul(fract(sin(dot(at, vec2(12.99, 78.23))).mul(4375.85)).mul(.5).add(.75)); };
 
 /** The same as a picture, and no reckoning of light: each line is as bright as its lamp is told to be, whatever the distance, narrow across and long toward the
- *  eye, and the stone's own slopes break it up. For a street that lays its lines by hand (districts/night-market/colours.ts); its ground is soaked */
-export function streaks(lamps: readonly (Pick<Lamp, 'at' | 'colour' | 'power'> & { wide?: number })[]): ((rough: N, slope: N) => N) & { soaked: () => N } {
+ *  eye, and the stone's own slopes break it up. For a street that lays its lines by hand (districts/night-market/colours.ts); its ground is soaked.
+ *  `rough`: how much the stone's own grain breaks a line up, 1 at most; the coarser the picture, the more it marbles.
+ *  `thin`: how narrow a line is, 1 as on a desktop */
+export function streaks(lamps: readonly (Pick<Lamp, 'at' | 'colour' | 'power'> & { wide?: number })[], { rough: grains = .55, thin: slim = 1 }: { rough?: number; thin?: number } = {}): ((rough: N, slope: N) => N) & { soaked: () => N } {
   const where: N = uniformArray(lamps.map((l) => new THREE.Vector4(...l.at, (l.wide ?? .2) / 2)), 'vec4'), what: N = uniformArray(lamps.map((l) => { const much = Math.min(1, l.power / FULL) / Math.max(...l.colour, .01); return new THREE.Vector3(...l.colour.map((c) => c * much)); }), 'vec3');
   return Object.assign((rough: N, grain: N): N => {
-    const { at: which } = slab(), slope: N = grain.mul(1.5).add(vec2(fract(sin(dot(which, vec2(41.3, 28.9))).mul(2371.3)), fract(sin(dot(which, vec2(17.7, 63.1))).mul(3517.9))).sub(.5).mul(LEVEL)).toVar();
+    const { at: which } = slab(), slope: N = grain.mul(1.5 * grains).add(vec2(fract(sin(dot(which, vec2(41.3, 28.9))).mul(2371.3)), fract(sin(dot(which, vec2(17.7, 63.1))).mul(3517.9))).sub(.5).mul(LEVEL)).toVar();
     const P: N = positionWorld, view: N = normalize(cameraPosition.sub(P)).toVar(), to: N = normalize(view.xz.add(1e-4)).toVar(), off: N = vec2(to.y.negate(), to.x).toVar(), sum: N = vec3(0).toVar(), soft: N = rough.mul(2.2).toVar();
     Loop(lamps.length, ({ i }: { i: N }) => {
       const at: N = where.element(i).toVar(), way: N = at.xyz.sub(P).toVar(), far: N = max(way.length(), .5).toVar(), half: N = way.div(far).add(view).toVar();
       // how a face there would have to lean, against how it leans: across the line, and along it
-      const lean: N = half.xz.div(max(half.y, .02)).sub(slope).toVar(), a: N = dot(lean, off).div(soft.mul(ACROSS).add(at.w.div(far))), b: N = dot(lean, to).div(soft.mul(ALONG).add(.06)), k: N = a.mul(a).add(b.mul(b)).add(1);
+      const lean: N = half.xz.div(max(half.y, .02)).sub(slope).toVar(), a: N = dot(lean, off).div(soft.mul(ACROSS * slim).add(at.w.div(far))), b: N = dot(lean, to).div(soft.mul(ALONG).add(.06)), k: N = a.mul(a).add(b.mul(b)).add(1);
       sum.addAssign(what.element(i).mul(smoothstep(26, 12, far)).div(k.mul(k)));
     });
     // (looked at from straight above, damp stone throws back little)
