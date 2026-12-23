@@ -11,8 +11,9 @@ import { DOORWAY, Leaves } from '../../look/terrace/leaves';
 import { turnOf } from '../../look/street/plan';
 import { Doorway } from '../../one/m3/where';
 import { TERRACE_PLAN } from './shapes';
+import states from './states.json';
 
-export const HUNG = 'm3';
+/** the mission in which the new leaves are hung */ export const HUNG = states.hung;
 /** the middle of its sill, and the way it looks */
 export const RED_DOOR: Doorway = (() => { const f = TERRACE_PLAN.fronts.find((q) => q.doors.some((d) => d.id === 'red door'))!, d = f.doors.find((q) => q.id === 'red door')!, t = turnOf(f) * Math.PI / 180; return new Doorway({ x: f.left[0] + Math.cos(t) * d.at, y: d.y, z: f.left[1] - Math.sin(t) * d.at }, t); })();
 /** the plain city's own stoop, columns, door and canopy: the middle of each, in the doorway's metres */
