@@ -164,10 +164,17 @@ export class Physics {
   /** take apart what removeCell left, so many solids at most: about 0.0015 ms each */
   sweep(most: number) {
     for (let body = this.leaving.at(-1); body && most > 0; body = this.leaving.at(-1)) {
-      const n = body.numColliders();
-      if (n <= most) { this.world.removeRigidBody(body); this.leaving.pop(); most -= Math.max(1, n); continue; }
-      for (; most > 0; most--) this.world.removeCollider(body.collider(body.numColliders() - 1), false);
+      for (let n = body.numColliders(); n > 0 && most > 0; n--, most--) this.world.removeCollider(body.collider(n - 1), false);
+      if (body.numColliders()) return;
+      this.leaving.pop(); most--; this.bare(body);
     }
+  }
+  /** Removes a body that has no solids left. The library's own way looks through every solid there is for some that went with it: in the city that
+   *  is 60,000, 10 to 50 ms for each building of a cell that he leaves behind */
+  private bare(body: RAPIER.RigidBody): void {
+    const { bodies, islands, colliders, softBodies, impulseJoints, multibodyJoints } = this.world, { raw, map } = bodies as unknown as { raw?: { remove(...a: unknown[]): void }; map?: { delete(handle: number): void } };
+    if (!raw || !map) { this.world.removeRigidBody(body); return; }
+    const { handle } = body; raw.remove(handle, islands.raw, colliders.raw, softBodies.raw, impulseJoints.raw, multibodyJoints.raw); map.delete(handle);
   }
   /** One building's solids, out of every cell that is in, at once: it has fallen, or been taken away. A cell that comes in later comes without it */
   removeBuilding(of: string) {

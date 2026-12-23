@@ -57,7 +57,7 @@ export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | '
    *  back. Without `end` it is loaded once and kept, pictures and all */ end?(): void;
 }
 /** m from a district's box: nearer than NEAR it comes, further than FAR it goes */
-export const NEAR = 90, FAR = 130;
+export const NEAR = 90, FAR = 130, /** m: so near, a second district is waited for as well before he is seen */ FIRST = 25;
 export const inside = (b: { x: number; y: number; z: number; hx: number; hy: number; hz: number }, { min, max }: Box): boolean => b.x - b.hx >= min.x && b.x + b.hx <= max.x && b.y - b.hy >= min.y && b.y + b.hy <= max.y && b.z - b.hz >= min.z && b.z + b.hz <= max.z;
 /** A piece as wide, high and deep as it stands: a wall 9 m long that is turned by a quarter reaches 4.5 m the other way */
 export function spread({ x, y, z, hx, hy, hz, rot, yaw = 0 }: Piece): { x: number; y: number; z: number; hx: number; hy: number; hz: number } {

@@ -52,8 +52,14 @@ export class Boxes {
   }
 }
 
-/** Solids of any turn as upright boxes, six numbers each. */
+/** what became of a solid. A city has 55,000, and when a part of it comes in all of them are asked for again */
+const known = new WeakMap<Turned, readonly number[]>();
+/** Solids of any turn as upright boxes, six numbers each. A solid that has been here must not be changed afterwards: make another */
 export function upright(solids: readonly Turned[]): Float32Array {
+  let n = 0; const all = solids.map((s) => { let q = known.get(s); if (!q) known.set(s, (q = boxesOf([s]))); n += q.length; return q; });
+  const out = new Float32Array(n); let at = 0; for (const q of all) for (let i = 0; i < q.length; i++) out[at++] = q[i]!; return out;
+}
+function boxesOf(solids: readonly Turned[]): readonly number[] {
   const out: number[] = [];
   for (const { x, y, z, hx, hy, hz, yaw = 0, rot = yaw ? { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } : undefined } of solids) {
     if (!rot || (Math.abs(rot.x) < 1e-4 && Math.abs(rot.y) < 1e-4 && Math.abs(rot.z) < 1e-4)) { out.push(x - hx, y - hy, z - hz, x + hx, y + hy, z + hz); continue; }
@@ -67,5 +73,5 @@ export function upright(solids: readonly Turned[]): Float32Array {
       out.push(x + q[0] - e[0], y + q[1] - e[1], z + q[2] - e[2], x + q[0] + e[0], y + q[1] + e[1], z + q[2] + e[2]);
     }
   }
-  return Float32Array.from(out);
+  return out;
 }

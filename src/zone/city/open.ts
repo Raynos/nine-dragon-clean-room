@@ -8,7 +8,7 @@ import { Day } from '../../../pages/city/day';
 import { cityWalls } from '../../../pages/city/look';
 import { OneGame } from '../../../pages/one/game';
 import type { Scenery, Screen } from '../../../pages/one/stage';
-import type { Game, Host, OneLight, PlaceParts } from '../../../pages/one/types';
+import type { Game, Host, Mark, OneLight, PlaceParts } from '../../../pages/one/types';
 import { Seen } from '../../far/seen';
 import { builtCity, fetchCity, waterOf } from '../../page/city-file';
 import { waterSheet } from '../../page/water';
@@ -16,11 +16,10 @@ import { M } from '../../metrics';
 import { TIERS } from '../../render/tier';
 import { Ways } from '../../ways/bundle';
 import { CARDS, away, settle } from './district';
-import { nearest } from './marks';
 import { Dress } from './dress';
 import { Contact } from '../../yard/contact';
 import { Edge, closed, shuts } from './edge';
-import { MARKS } from './marks';
+import { MARKS, came, nearest } from './marks';
 import { cityIs } from './now';
 import { CityGround } from './stream';
 import { folder, waysFiles } from './files';
@@ -52,16 +51,18 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   // (the flash of his steel stands there from the start: a lamp that comes in with him would have every shader written again)
   const flash = Contact.lamp(); scene.add(flash);
   // (its things glow as the hour has it, like the city's own windows)
-  const dress = new Dress({ renderer, scene, camera, stands: built.geo.solids.filter((b) => !b.near), clock, wear: host.screen.wear, phone: host.told.phone, done, hides: (c, yes) => ground.hides(c, yes), veils: (boxes) => { const body = ground.phys.addVeils(boxes); return { dispose: () => ground.phys.world.removeRigidBody(body) }; }, solid: (boxes) => { const body = ground.phys.addStatic(boxes), by = `district ${++added}`; for (const b of boxes) { const { min, max } = shuts(b); if (max.y > min.y) ground.nav.close(min, max, by); } return { remove: () => { ground.phys.world.removeRigidBody(body); ground.nav.open(by); } }; }, game: () => game as Game | null, cells: () => ground.drawing.triangles }, closed(CARDS, done)), edge = new Edge(CARDS, nearest);
-  await dress.round(MARKS[at].at); took('dress');
+  const dress = new Dress({ renderer, scene, camera, stands: built.geo.solids.filter((b) => !b.near), clock, wear: host.screen.wear, phone: host.told.phone, done, hides: (c, yes) => ground.hides(c, yes), veils: (boxes) => { const body = ground.phys.addVeils(boxes); return { dispose: () => ground.phys.world.removeRigidBody(body) }; }, solid: (boxes) => { const body = ground.phys.addStatic(boxes), by = `district ${++added}`; for (const b of boxes) { const { min, max } = shuts(b); if (max.y > min.y) ground.nav.close(min, max, by); } return { remove: () => { ground.phys.world.removeRigidBody(body); ground.nav.open(by); } }; }, game: () => game as Game | null, cells: () => ground.drawing.triangles, covered: () => document.documentElement.dataset.shown !== 'yes' }, closed(CARDS, done)), edge = new Edge(CARDS, nearest);
+  // (he comes back to where he was: that place is built, and not the square first)
+  const stood = at === 'start' && !came.byName ? host.told.stood?.() ?? null : null, from = stood ?? MARKS[at].at, marks = stood ? Object.assign(Object.create(MARKS) as Record<string, Mark>, { stood: { at: stood, facing: 0 } }) : MARKS;
+  await dress.round(from); took('dress');
   const view: Scenery = {
     flash, scene, light, ready: true, makes: () => Promise.resolve(), anew: () => { day.set(day.now); },
-    draw(dt) { dress.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? MARKS[at].at; day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); screen.pictures++; },
+    draw(dt) { dress.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); screen.pictures++; },
     stop() { dress.dispose(); day.dispose(); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
   };
-  const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks: MARKS, states: { show: (name, how) => dress.show(name, how) }, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
-  await ground.round(MARKS[at].at); took('round');
-  dress.settled(); game = await OneGame.over('city', screen, view, parts, { place: ground.place, nav: ground.nav, ready: (p) => ground.ready(p), tick: (h) => { const back = edge.tick(h, M.tick); if (back) game?.put(back); return ground.tick(h); } }, host.drift, host.input, host.told, at); took('hero');
+  const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks, states: { show: (name, how) => dress.show(name, how) }, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
+  await ground.round(from); took('round');
+  dress.settled(); void dress.ahead(from); game = await OneGame.over('city', screen, view, parts, { place: ground.place, nav: ground.nav, ready: (p) => ground.ready(p), tick: (h) => { const back = edge.tick(h, M.tick); if (back) game?.put(back); return ground.tick(h); } }, host.drift, host.input, host.told, stood ? 'stood' : at); took('hero');
   cityIs(ground, (p) => dress.zoneAt(p), (p) => dress.round(p)); Object.assign(window, { __city: { ground, day, built, dress, took: TOOK } });
   return game;
 }

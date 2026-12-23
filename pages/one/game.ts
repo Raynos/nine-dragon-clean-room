@@ -48,6 +48,7 @@ const walks = (c: FightControls): FightControls => ({ get move() { return c.move
 export interface Comes { place: Place; nav: Nav; /** is the ground there in yet? */ ready(p: Vec): boolean; /** before each tick. False: what he could touch in it is not in yet, and time stands still */ tick(hero: Carrier): boolean }
 
 export interface Solid { readonly from: Physics; readonly which: readonly ReturnType<Physics['platform']>[] }
+/** m from him: so far off a man may be missing for a moment */ const FAR_OFF = 15;
 export class OneGame implements PlayedGame {
   readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
   readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>(); moves: (() => void) | null = null; aboard: (() => boolean) | null = null;
@@ -184,11 +185,13 @@ export class OneGame implements PlayedGame {
   }
   private bodies(world: number): void {
     const { fight, foes, spare, feet, scene, shown } = this, now = new Set(fight.foes);
+    // (whoever comes into sight far off stands there a moment later, once his head is painted beside the page, and one in each picture: a body made here stops it for 50 to 200 ms)
+    let made = false; const off = (f: Foe): boolean => Math.hypot(f.pos.x - feet.x, f.pos.z - feet.z) > FAR_OFF;
     if (this.early && ++this.drawnEarly > 200) this.early = false; /* (nobody covered this place: then he is made at once, as in a fight) */
     for (const f of fight.foes) {
       const own = this.worn.get(f), dt = fight.holds(f) ? 0 : world;
       if (own) { if (!shown.has(own)) { shown.add(own); scene.add(own.group); this.light.edge?.on(own.group); } own.draw(dt, feet); continue; }
-      let b = foes.get(f); if (!b) { const i = spare.findIndex((x) => x.foe.kind.id === f.kind.id); if (i >= 0) b = spare.splice(i, 1)[0].takes(f); else if (this.early && !this.heads.has(f)) { void this.headed(f); continue; } else { b = new FoeBody(f, 'npc', undefined, this.heads.get(f)); this.light.edge?.on(b.body.group); } foes.set(f, b); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
+      let b = foes.get(f); if (!b) { const i = spare.findIndex((x) => x.foe.kind.id === f.kind.id); if (i >= 0) b = spare.splice(i, 1)[0].takes(f); else if (!this.heads.has(f) && (this.early || off(f))) { void this.headed(f); continue; } else if (made && off(f)) continue; else { made = true; b = new FoeBody(f, 'npc', undefined, this.heads.get(f)); this.light.edge?.on(b.body.group); } foes.set(f, b); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
     }
     for (const [f, b] of foes) if (!now.has(f)) { scene.remove(b.body.group); foes.delete(f); spare.push(b); }
     for (const own of shown) if (![...now].some((f) => this.worn.get(f) === own)) { scene.remove(own.group); shown.delete(own); }

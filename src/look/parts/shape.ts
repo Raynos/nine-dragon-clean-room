@@ -34,6 +34,9 @@ const unit = (a: V3): V3 => { const l = Math.hypot(...a) || 1; return [a[0] / l,
 /** A painted or lit board that wears a word from src/look/signs.ts. `at` is its lower left corner. */
 export interface Board { id: string; at: V3; right: V3; up: V3; wide: number; tall: number; glow: number }
 
+/** numbers as bytes, `by` times as large. (A loop: `Uint8Array.from` with a function takes many times as long) */
+const whole = (a: readonly number[], by: number): Uint8Array => { const out = new Uint8Array(a.length); for (let i = 0; i < a.length; i++) out[i] = Math.min(255, Math.max(0, Math.round(a[i]! * by))); return out; };
+
 export class Shape {
   private p: number[] = []; private n: number[] = []; private t: number[] = []; private c: number[] = []; private s: number[] = []; private r: number[] = [];
   private index: number[] = [];
@@ -209,8 +212,8 @@ export class Shape {
     const n = new Int8Array(count * 4); for (let i = 0; i < count; i++) for (let k = 0; k < 3; k++) n[i * 4 + k] = Math.round(this.n[i * 3 + k] * 127);
     g.setAttribute('normal', new THREE.BufferAttribute(n, 4, true));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(this.t, 2));
-    g.setAttribute('aTint', new THREE.BufferAttribute(Uint8Array.from(this.c, (v) => Math.min(255, Math.max(0, Math.round(v * 255)))), 4, true));
-    g.setAttribute('aSurf', new THREE.BufferAttribute(Uint8Array.from(this.s, (v) => Math.min(255, Math.max(0, Math.round(v)))), 4, true));
+    g.setAttribute('aTint', new THREE.BufferAttribute(whole(this.c, 255), 4, true));
+    g.setAttribute('aSurf', new THREE.BufferAttribute(whole(this.s, 1), 4, true));
     g.setAttribute('aRun', new THREE.Float32BufferAttribute(this.r, 2));
     g.setIndex(count > 65535 ? new THREE.Uint32BufferAttribute(this.index, 1) : new THREE.Uint16BufferAttribute(this.index, 1));
     g.computeBoundingSphere(); g.computeBoundingBox();

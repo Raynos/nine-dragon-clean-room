@@ -31,6 +31,8 @@ class Ready { constructor(readonly tiles: THREE.BufferGeometry[], readonly trian
   build(): never { throw new Error('this shape is cut already (src/zone/city/shapes.ts): draw on it in the district\'s shapes.ts'); } }
 /** a shape in tiles, whoever cut it */
 export const cut = (s: { build(): THREE.BufferGeometry }, size: number): THREE.BufferGeometry[] => (s instanceof Ready ? s.tiles : tilesOf(s.build(), size));
+/** The same for a look that stays: what was drawn on the page is let go once it is cut. Its lists of numbers are four times as large as its tiles, and nobody draws on it any more */
+export function cutIn(all: object, name: string, size: number): THREE.BufferGeometry[] { const of = all as Record<string, Shape>, s = of[name]!; if (!(s instanceof Ready)) of[name] = new Ready(cut(s, size), s.triangles, s.panes, s.boards, s.bills) as unknown as Shape; return cut(of[name]!, size); }
 
 /** what the worker sends: arrays only */
 export function pack({ look, prints, ...rest }: Drawn): Packed {

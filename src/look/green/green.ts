@@ -78,9 +78,9 @@ export class Green {
   }
 
   build(): THREE.BufferGeometry {
-    const g = new THREE.BufferGeometry(), count = this.points, bytes = (a: number[]): Uint8Array => Uint8Array.from(a, (v) => Math.min(255, Math.max(0, Math.round(v * 255))));
+    const g = new THREE.BufferGeometry(), count = this.points, /* (a loop: `from` with a function takes many times as long, and a market has 600,000 of these) */ whole = <T extends Uint8Array | Uint16Array>(out: T, a: readonly number[], most: number): T => { for (let i = 0; i < a.length; i++) out[i] = Math.min(most, Math.max(0, Math.round(a[i]! * most))); return out; }, bytes = (a: readonly number[]): Uint8Array => whole(new Uint8Array(a.length), a, 255);
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); const n = new Int8Array(count * 4); for (let i = 0; i < count; i++) for (let k = 0; k < 3; k++) n[i * 4 + k] = Math.round(this.n[i * 3 + k]! * 127);
-    g.setAttribute('normal', new THREE.BufferAttribute(n, 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(Uint16Array.from(this.t, (v) => Math.min(65535, Math.max(0, Math.round(v * 65535)))), 2, true)); g.setAttribute('aTint', new THREE.BufferAttribute(bytes(this.c), 4, true));
+    g.setAttribute('normal', new THREE.BufferAttribute(n, 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(whole(new Uint16Array(this.t.length), this.t, 65535), 2, true)); g.setAttribute('aTint', new THREE.BufferAttribute(bytes(this.c), 4, true));
     g.setAttribute('aWind', new THREE.BufferAttribute(bytes(this.w), 4, true));
     g.setIndex(count > 65535 ? new THREE.Uint32BufferAttribute(this.index, 1) : new THREE.Uint16BufferAttribute(this.index, 1)); g.computeBoundingSphere(); g.computeBoundingBox(); return g;
   }
