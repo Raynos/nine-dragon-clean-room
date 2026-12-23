@@ -156,7 +156,7 @@ const FOLD = 0.175;
 /** and in a blow no leg is quite straight: of its length. (From straight, a foot that comes 3 cm nearer throws the knee out by 12) */
 const BENT = 0.985;
 /** How straight a leg is under somebody who only stands there: of all its length, hip to ankle. Residents, Ren, Ren with a blade out; and how much less the leg without his weight on it */
-const TALL = { rest: 0.99, ren: 0.972, armed: 0.958, loose: 0.009, /** and no more than this, whatever he does */ end: 0.992 };
+const TALL = { rest: 0.994, ren: 0.972, armed: 0.958, loose: 0.009, /** and no more than this, whatever he does */ end: 0.994 };
 /** a step in brakes: at this speed he still goes so many seconds' worth of it (combat/fighter.ts, stepPace) */
 const COMES = 0.05;
 /** a foot that only comes after the body in a blow: half a stance behind */
