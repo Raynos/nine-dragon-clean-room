@@ -1,4 +1,4 @@
-// The rooms one can go into (src/zone/rooms/card.ts), the same way everywhere: over each of their doors hangs one small sign, a lit doorway in brass, and no other
+// The rooms one can go into (src/zone/rooms/card.ts), the same way everywhere: beside each of their doors hangs one small sign, a lit doorway in brass, and no other
 // door in the city has it. E goes in, under the dark.
 //
 // ONE is open at a time. While he is in, whatever is solid of the city in its space is off, its own floor and walls stand there (a platform: the lens goes through it,
@@ -31,7 +31,8 @@ const BUILDERS = import.meta.env.DEV && typeof location !== 'undefined' && new U
 /** he walks slower in a room; s between two looks at what of the city has come into it again (cells come and go); m of black round it */
 const PACE = 0.6, AGAIN = 0.5, ROUND = 6, SEEN = 60;
 const BRASS = plain([0.62, 0.4, 0.14], { metal: 1, wet: 0.6 }), LIT = plain([1, 0.72, 0.36], { glow: 0.9 });
-/** the sign, over the middle of a door: a brass plate with a doorway of light in it, its leaf ajar */
+/** the sign, beside a door at the height of his eyes (over it an awning would hide it), so many metres from its middle: a brass plate with a doorway of light in it, its leaf ajar */
+const BESIDE = 0.86;
 function sign(s: Shape): void {
   s.box([-0.17, 0, 0], [0.17, 0.44, 0.03], BRASS, { bevel: 0.008, skip: 'z' }); s.quad([-0.09, 0.06, 0.032], [0.09, 0.06, 0.032], [0.09, 0.37, 0.032], [-0.09, 0.37, 0.032], LIT);
   s.box([-0.12, 0.06, 0.03], [-0.09, 0.4, 0.06], BRASS); s.box([0.09, 0.06, 0.03], [0.12, 0.4, 0.06], BRASS); s.box([-0.12, 0.37, 0.03], [0.12, 0.4, 0.06], BRASS); s.at([-0.09, 0.06, 0.035], -58, () => { s.box([0, 0, 0], [0.12, 0.31, 0.008], BRASS); });
@@ -95,7 +96,7 @@ export default {
       o.offers([{ id: 'out of the room', at: placeIn(c, 0, c.size[1] / 2 - 0.3), reach: 1.2, word: 'Go out', always: true, press: () => { out(c); } }, ...left.map((d): Offer => ({ id: `room ${d.id}`, at: placeIn(c, ...d.at), reach: 1.2, word: d.word, press: () => { does(w, d); } }))]);
     };
     /** the rooms of a district he comes near to */
-    const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) { const c = coming[i]!; if (away(hero.pos, c.box) > NEAR) continue; coming.splice(i, 1); void files[`../../districts/${c.id}/indoors.ts`]!().then((all) => { if (over) return; for (const card of all) { if (card.shut && !BUILDERS) continue; const { at: [x, y, z], out: turn } = card.door; doors.push({ of: c.id, card, sign: signs.add(sign, { x: x + Math.sin(turn) * 0.05, y: y + 2.42, z: z + Math.cos(turn) * 0.05 }, turn) }); } if (!room) offers(); }).catch((e: unknown) => { console.warn(`no rooms in ${c.id}:`, e); }); } };
+    const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) { const c = coming[i]!; if (away(hero.pos, c.box) > NEAR) continue; coming.splice(i, 1); void files[`../../districts/${c.id}/indoors.ts`]!().then((all) => { if (over) return; for (const card of all) { if (card.shut && !BUILDERS) continue; const { at: [x, y, z], out: turn } = card.door; doors.push({ of: c.id, card, sign: signs.add(sign, { x: x + Math.sin(turn) * 0.05 + Math.cos(turn) * BESIDE, y: y + 1.35, z: z + Math.cos(turn) * 0.05 - Math.sin(turn) * BESIDE }, turn) }); } if (!room) offers(); }).catch((e: unknown) => { console.warn(`no rooms in ${c.id}:`, e); }); } };
     const run: Running = {
       tick(dt) {
         /* (he fell, stood up elsewhere, or a journey has taken him) */ if (room && !busy && !holds(room.card, hero.pos, 0.6)) { leaves(); offers(); }

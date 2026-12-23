@@ -2,7 +2,7 @@
 // way round, a gang behind him at the door, a journey, a defeat and a closed page while he is inside. Each part leaves the city as it was: its walls solid, its lens and his pace his own.
 export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['west-market'], sets = [['src/districts/porters-row/indoors.ts', "shut: true, id: 'suits'", "id: 'suits'"]];
 /** before its door, on the street; and the tower's wall over it, as a ray from the road finds it */
-const DOOR = { x: -231.95, y: 250.1, z: 210.7 }, FLOOR = 253.6, GANG = 'west-market.cans';
+const DOOR = { x: -231.7, y: 250.1, z: 204.8 }, FLOOR = 253.6, GANG = 'west-market.cans';
 const KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
 /** how it is with the room and the city round it */
 const now = (w) => w.p.evaluate(() => {

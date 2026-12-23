@@ -13,7 +13,7 @@ const WARM = [1, 0.66, 0.36] as const, WALLS = [0.9, 0.62, 0.42] as const;
 export const indoors: readonly RoomCard[] = [
   {
     shut: true, id: 'suits', name: 'Over the tailor', only: 'Suits hang here that were paid for and never fetched, each with its ticket. He airs them every week.',
-    door: doorIn('row 2', -73.6), up: 3.6, aside: 2.7, size: [4, 3.4, 2.7], taste: 'old', finish: 0,
+    door: doorIn('row 2', -67.7), up: 3.6, aside: -2.7, size: [4, 3.4, 2.7], taste: 'old', finish: 0,
     lamps: [{ at: [0.2, 1.95, -0.1], colour: WARM, power: 7 }, { at: [-1.5, 1.3, 0.9], colour: WALLS, power: 1.6, bare: true }, { at: [1.5, 1.2, -1.1], colour: WALLS, power: 1.6, bare: true }],
     pieces: [
       { it: 'clothes rail', at: [-1.7, -0.4], turn: 90 }, { it: 'clothes rail', at: [-0.95, -1.42] }, { it: 'treadle sewing machine', at: [1.62, 0.1], turn: -90 }, { it: 'wooden stool', at: [1.0, 0.1] },

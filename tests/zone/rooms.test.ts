@@ -5,6 +5,7 @@ import { comesIn, goesOut, holds, hull, into, placeIn, type RoomCard } from '../
 import { Indoors, SPARE } from '../../src/zone/city/indoors';
 import { TOWERS as ROW } from '../../src/districts/porters-row/plan';
 import { TOWERS as MARKET } from '../../src/districts/west-market/plan';
+import type { Finds } from '../../src/zone/finds';
 import { SHELF } from '../../src/districts/west-market/where';
 
 const all = Object.entries(import.meta.glob<readonly RoomCard[]>('../../src/districts/*/indoors.ts', { eager: true, import: 'indoors' })).flatMap(([path, rooms]) => rooms.map((c) => ({ of: path.split('/').at(-2)!, id: c.id, c })));
@@ -25,6 +26,11 @@ const TOWERS: Readonly<Record<string, typeof ROW>> = { 'porters-row': ROW, 'west
 it.each(all)('$of/$id lies wholly inside one solid of the city', ({ of, c }) => {
   const h = hull(c), { out } = c.door, over = TOWERS[of]!.map((t) => { const a = t.yaw * Math.PI / 180; return Math.max(h.y + h.hy - t.top, SHELF - h.y + h.hy, ...[-1, 1].flatMap((i) => [-1, 1].flatMap((k) => { const x = h.x + Math.cos(out) * h.hx * i + Math.sin(out) * h.hz * k - t.x, z = h.z - Math.sin(out) * h.hx * i + Math.cos(out) * h.hz * k - t.z; return [Math.abs(Math.cos(a) * x - Math.sin(a) * z) - t.hx, Math.abs(Math.sin(a) * x + Math.cos(a) * z) - t.hz]; }))); });
   expect(Math.min(...over)).toBeLessThan(-0.2);
+});
+/** what lies hidden, by district: E opens the nearer of two, so a thing by a door would be opened in its place */
+const FINDS = import.meta.glob<Finds>('../../src/districts/*/finds.ts', { eager: true, import: 'finds' });
+it.each(all)('$of/$id has nothing hidden within 3 m of its door', ({ of, c }) => {
+  const [x, y, z] = c.door.at; for (const h of FINDS[`../../src/districts/${of}/finds.ts`]?.hidden ?? []) if (h.on) expect(Math.hypot(h.on.at.x - x, h.on.at.y - y, h.on.at.z - z), h.id).toBeGreaterThan(3);
 });
 it('has no two rooms with one name, or with the same one thing that is true of them', () => {
   for (const k of ['id', 'only', 'name'] as const) { const say = all.map(({ of, c }) => (k === 'id' ? `${of}/${c.id}` : c[k])); expect(new Set(say).size).toBe(say.length); }
