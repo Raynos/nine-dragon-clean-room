@@ -40,7 +40,7 @@ export const roofOf = (p: { z: number }): number => (p.z > -15 ? 0 : p.z > -31 ?
 const flat = (tint: readonly [number, number, number], glow = 0): Paint => ({ scan: 'plain', tint, wet: 0, ...(glow ? { glow } : {}) });
 const GLAZE = { ...P.tiles, tint: [0.5, 0.62, 0.5] } as Paint, WARM = flat([1, 0.6, 0.28], 0.4);
 /** a temple hall under its roof: red posts, plaster between them, and lit paper windows. `far`: nobody comes there, he only sees it */
-function hall(s: Set4, r: Roof, tiles: Paint, far = false): void {
+export function hall(s: Set4, r: Roof, tiles: Paint, far = false): void {
   const { shape } = s, w = wide(r), l = r.long / 2, x = r.along === 'x', low = eave(r);
   // u goes along the ridge, v across it
   const box = (u0: number, u1: number, y0: number, y1: number, v0: number, v1: number, p: Paint, ghost = far, bevel = 0): void => { if (x) s.box(r.x + u0, r.x + u1, y0, y1, r.z + v0, r.z + v1, p, { ghost, clear: ghost, bevel }); else s.box(r.x + v0, r.x + v1, y0, y1, r.z + u0, r.z + u1, p, { ghost, clear: ghost, bevel }); };
@@ -59,9 +59,9 @@ function hall(s: Set4, r: Roof, tiles: Paint, far = false): void {
 export const tops: BuildPlace = () => {
   const s = new Set4(), { shape } = s, r = dice(881), { first, second, third, temple } = ROOFS;
   s.floor(-60, 60, 0, -110, 40, P.paving, 1); for (const h of [first, second, third]) hall(s, h, P.tiles); hall(s, temple, GLAZE);
-  // the great hall's wall. A paler line is worn along it: he is not the first who runs here
+  // the great hall's wall. Soles have left their marks along it: he is not the first who runs here
   s.box(WALL.x, WALL.x + 1.2, 0, WALL.high, WALL.to, WALL.from, P.pink); s.box(WALL.x - 0.3, WALL.x + 1.5, WALL.high, WALL.high + 0.2, WALL.to - 0.2, WALL.from + 0.2, P.tiles, { ghost: true, clear: true }); shape.box([WALL.x - 0.03, 0, WALL.to], [WALL.x, 1.2, WALL.from], P.stone);
-  for (let z = -25.6; z > -36.5; z -= 0.62 + r() * 0.3) shape.box([WALL.x - 0.006, 5.05 + r() * 0.25, z - 0.17], [WALL.x, 5.2 + r() * 0.35, z + 0.17], flat([0.62, 0.55, 0.47])); for (let z = WALL.from - 2; z > WALL.to; z -= 4.4) shape.box([WALL.x - 0.12, 0, z - 0.14], [WALL.x, WALL.high, z + 0.14], P.red);
+  for (let z = -25.6; z > -36.5; z -= 0.62 + r() * 0.3) { const y = 5 + r() * 0.45, l = 0.16 + r() * 0.3; shape.box([WALL.x - 0.004, y, z - l], [WALL.x, y + 0.05 + r() * 0.05, z + l], { ...P.pink, tint: [0.5, 0.42, 0.38] }); } for (let z = WALL.from - 2; z > WALL.to; z -= 4.4) shape.box([WALL.x - 0.12, 0, z - 0.14], [WALL.x, WALL.high, z + 0.14], P.red);
   // a bell on the second roof's end
   { const x = second.x - 4.6, y = second.ridge, z = second.z, bronze = flat([0.3, 0.24, 0.13]); for (const d of [-0.62, 0.62]) shape.tube([[x, y - 0.2, z + d], [x, y + 1.9, z + d]], 0.07, P.red, 10, true); shape.box([x - 0.1, y + 1.85, z - 0.85], [x + 0.1, y + 2.02, z + 0.85], P.red); for (const [y0, y1, a] of [[1.55, 1.68, 0.15], [1.4, 1.55, 0.25], [0.95, 1.4, 0.3], [0.75, 0.95, 0.35]] as const) shape.tube([[x, y + y0, z], [x, y + y1, z]], a, bronze, 18, true); s.box(x - 0.36, x + 0.36, y, y + 2, z - 0.7, z + 0.7, P.red, { unseen: true, clear: true }); }
   // the opening over the coils: a low frame, red light in it
@@ -69,12 +69,21 @@ export const tops: BuildPlace = () => {
   // down on the left the gates, shut, with the chain across them, and the lantern of the men who did it
   { const z = -33, x = -13; s.box(x - 5, x + 5, 0, 4.4, z - 1, z, P.pink, { ghost: true }); shape.box([x - 5.3, 4.4, z - 1.3], [x + 5.3, 4.6, z + 0.3], P.tiles); for (const k of [-1, 1]) { shape.box([x + Math.min(0.03 * k, 1.7 * k), 0, z], [x + Math.max(0.03 * k, 1.7 * k), 3.4, z + 0.09], P.red); shape.tube([[x + k * 1.2, 1.9, z + 0.12], [x + k * 0.5, 1.45, z + 0.17], [x, 1.35, z + 0.18]], 0.045, P.iron, 6); } s.lamp([x + 2.3, 2.7, z + 0.4], [1, 0.72, 0.42], 26, 9); }
   // lanterns along his way, under the eaves and on the ridge
-  for (const [x, y, z] of [[0, 4.2, -14.1], [-5.8, 4, -16.2], [2.6, 7.2, -24], [2.6, 7.2, -37.6], [-1.4, 6.2, -50.2]] as const) s.lamp([x, y, z], [1, 0.62, 0.3], 16, 8);
+  for (const [x, y, z] of [[0, 4.2, -14.1], [-5.8, 4, -16.2], [2.6, 7.2, -24], [2.6, 7.2, -37.6], [-1.4, 6.2, -50.2]] as const) { s.lamp([x, y, z], [1, 0.62, 0.3], 16, 8); if (y > 7) { shape.tube([[WALL.x, y + 0.42, z], [x, y + 0.42, z]], 0.025, P.iron); shape.tube([[x, y + 0.42, z], [x, y + 0.1, z]], 0.01, P.iron, 5); } }
   // more halls on both sides, and behind them the houses of the city with their windows
   for (const [x, z, along, long, n, ridge] of [[-13, -8, 'z', 14, 7, 4.8], [11.5, -4, 'z', 16, 8, 6.4], [-15, -22, 'x', 9, 6, 4.4], [14, -28, 'z', 20, 9, 10.5], [-15, -47, 'z', 15, 8, 5.4], [13, -52, 'z', 14, 8, 6.2], [-24, -30, 'z', 18, 8, 6.8], [2, 14, 'x', 16, 8, 5.2]] as const) hall(s, { x, z, along, long, n, ridge }, n === 9 ? GLAZE : P.tiles, true);
   const WALLS = [P.plaster, P.pink, P.teal, P.cast];
-  for (let i = 0; i < 46; i++) { const a = (i / 46) * 2 * PI + r() * 0.1, d = 44 + (i % 3) * 13 + r() * 5, x = Math.sin(a) * d, z = -26 + Math.cos(a) * d, w = 3.5 + r() * 4, h = 9 + (i % 3) * 8 + r() * 12; shape.box([x - w, -2, z - w], [x + w, h, z + w], WALLS[i % 4]); shape.box([x - w * 0.6, h, z - w * 0.5], [x + w * 0.2, h + 1.8, z + w * 0.4], P.cast);
-    const sx = -Math.sign(x), sz = -Math.sign(z + 26); for (let y = 3; y < h - 1; y += 2.9) for (let u = -w + 0.9; u < w - 0.8; u += 1.7) { if (r() < 0.55) shape.box([x + (sx > 0 ? w : -w - 0.04), y, z + u], [x + (sx > 0 ? w + 0.04 : -w), y + 1.3, z + u + 0.9], r() < 0.4 ? WARM : P.dark); if (r() < 0.55) shape.box([x + u, y, z + (sz > 0 ? w : -w - 0.04)], [x + u + 0.9, y + 1.3, z + (sz > 0 ? w + 0.04 : -w)], r() < 0.4 ? WARM : P.dark); } }
+  // (to the west they are low: from there the last sun comes over the roofs)
+  for (let i = 0; i < 58; i++) {
+    const a = (i / 58) * 2 * PI + r() * 0.08, west = Math.sin(a) < -0.45, d = 54 + (i % 3) * 16 + r() * 6, x = Math.sin(a) * d, z = -28 + Math.cos(a) * d * 1.15, w = 3 + r() * 4, h = west ? 4 + r() * 4 : 12 + (i % 3) * 9 + r() * 14, paint = WALLS[Math.floor(r() * 4)]!, sx = -Math.sign(x), sz = -Math.sign(z + 28);
+    shape.box([x - w, -2, z - w], [x + w, h, z + w], paint); shape.box([x - w - 0.2, h, z - w - 0.2], [x + w + 0.2, h + 0.35, z + w + 0.2], P.cast); shape.box([x - w * 0.6, h, z - w * 0.5], [x + w * 0.2, h + 2.2, z + w * 0.4], paint); shape.tube([[x + w * 0.55, h + 0.3, z], [x + w * 0.55, h + 2, z]], 0.85, P.iron, 12, true); for (const m of [-0.5, 0.35]) shape.tube([[x + w * m, h, z + w * 0.7], [x + w * m, h + 3 + r() * 3, z + w * 0.7]], 0.05, P.iron, 5);
+    for (let y = 2.6; y < h - 1.6; y += 2.9) {
+      // a ledge at every floor, windows in rows, and here and there a cage or a balcony before one
+      shape.box([x - w - 0.09, y - 0.55, z - w - 0.09], [x + w + 0.09, y - 0.4, z + w + 0.09], P.cast);
+      const face = (u: number, out: number, y0: number, y1: number, wide: number, p: Paint, on: 'x' | 'z'): void => { if (on === 'x') shape.box([x + Math.min(sx * w, sx * (w + out)), y0, z + u], [x + Math.max(sx * w, sx * (w + out)), y1, z + u + wide], p); else shape.box([x + u, y0, z + Math.min(sz * w, sz * (w + out))], [x + u + wide, y1, z + Math.max(sz * w, sz * (w + out))], p); };
+      for (const on of ['x', 'z'] as const) for (let u = -w + 0.7; u < w - 1.3; u += 1.75) { const k = r(); face(u, 0.04, y, y + 1.35, 1.1, k < 0.4 ? WARM : P.dark, on); if (k > 0.72) face(u - 0.15, 0.6, y - 0.4, y + 0.35, 1.4, k > 0.86 ? P.iron : P.planks, on); }
+    }
+  }
   const smoke: Steam[] = [{ at: [HATCH.x, HATCH.y + 0.2, HATCH.z], high: 5, wide: 1, thick: 0.8 }, { at: [-13, 4.8, -10], high: 4, wide: 0.7, thick: 0.5 }, { at: [14, 10.5, -30], high: 5, wide: 0.9, thick: 0.5 }, { at: [-15, 5.4, -46], high: 4, wide: 0.7, thick: 0.5 }], wisps = steamMesh(smoke, shape.lamps, clouds());
   return {
     look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [wisps.mesh], wet: 0.01, gone: 2.4, lights: { clock: 17.75, bearing: 292, open: 1, faces: 1.1 },
