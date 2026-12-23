@@ -25,6 +25,8 @@ export const zone: Ground = {
   finds: {
     views: [{ id: 'rail', name: 'Over the edge', ...on('view'), from: (-28 + 110) * RAD, to: (-28 + 250) * RAD, shows: 60, down: 0.35 }],
     // behind the chandler's house, where nobody but he goes; and what a basket has brought up to the terrace
-    hidden: [{ id: 'behind-chandler', look: 'kitbag', paint: 'olive', ...on('find 1'), holds: { pockets: 5 } }, { id: 'terrace', look: 'parcels', ...on('find 2'), holds: { base: 'step-boots', grade: 2 } }],
+    hidden: [{ id: 'behind-chandler', look: 'kitbag', paint: 'olive', ...on('find 1'), holds: { pockets: 5 } }, { id: 'terrace', look: 'parcels', ...on('find 2'), holds: { base: 'step-boots', grade: 2 } },
+      // the school bag that came off its rope, where the crooked bridge ends at the boards; what a porter put down half way up the stair; the toll men's box, behind their table; and what nobody has fetched from the deck
+      { id: 'school-bag', look: 'satchel', ...on('find 3'), holds: { pockets: 4 } }, { id: 'half-way', look: 'bundle', paint: 'red', ...on('find 4'), holds: { base: 'reed-hat', grade: 1 } }, { id: 'toll-box', look: 'iron-chest', ...on('find 5'), holds: { pockets: 8 } }, { id: 'left-on-deck', look: 'cane-case', ...on('find 6'), holds: { pockets: 5 } }],
   },
 };
