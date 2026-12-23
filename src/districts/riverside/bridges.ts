@@ -16,7 +16,7 @@ export const PLAIN = [ROOFED, BARE].map(({ x, z, long }) => ({ min: { x: x - lon
 
 /** paper lanterns from bank to bank before the roofed bridge's arch, and their light in the water */
 const CORD = { z: ROOFED.z + 2.35, half: 7.2, y: 67.1 } as const;
-export const UNDER = [-3.6, 0, 3.6].map((x, i) => ({ at: [ROOFED.x + x, CORD.y - 0.7, CORD.z] as const, hue: i === 1 ? [1, 0.2, 0.32] as const : [1, 0.55, 0.2] as const }));
+export const UNDER = [-0.667, -0.222, 0.667].map((k, i) => ({ at: [ROOFED.x + k * CORD.half, CORD.y - 0.7, CORD.z] as const, hue: i === 1 ? [1, 0.2, 0.32] as const : [1, 0.55, 0.2] as const }));
 export function bridges(s: Shape): void {
   lanterns(s, [ROOFED.x - CORD.half, CORD.y, CORD.z], [ROOFED.x + CORD.half, CORD.y, CORD.z], { seed: 2, count: 9 });
   for (const { x, z } of [ROOFED, BARE]) s.at([x, 62.2, z], 0, () => { arch(s, { span: 15.8, rise: 4.3, deep: 3.4, over: 0.72, foot: 1, paint: STONE }); for (const k of [-1, 1]) s.box([k * 8.4 - 0.62, -2.2, -1.95], [k * 8.4 + 0.62, 1.7, 1.95], WET, { bevel: 0.08, skip: 'y' }); });

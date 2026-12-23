@@ -13,7 +13,7 @@ const DEBTS = 'riverside.collectors', HOOKS = 'riverside.hook-men', Y = STREET +
 type Mid = readonly [z: number, out: number];
 /** the open ground between the southern stalls, and that between the bridge's steps and the crane */
 const debts: Mid = [-85, 14.6], hooks: Mid = [-104.6, 17.4];
-/** metres down the quay and towards the houses from a camp's middle; they look north, from where he comes by the stop */
+/** metres down the quay and towards the houses from a camp's middle; they look south, from where he comes by the stop */
 const man = ([z, out]: Mid) => (id: string, along: number, back: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: by(z + along, out + back, Y), facing: over(z) - Math.PI / 2 }), d = man(debts), h = man(hooks);
 const camp = (id: string, name: string, [z, out]: Mid, round: number, more: Pick<Camp, 'level' | 'respawn' | 'bands'>): Camp => { const m = by(z, out, Y); return { id, name, mark: m, box: { min: { x: m.x - round, y: Y - 1.5, z: m.z - round }, max: { x: m.x + round, y: Y + 2.5, z: m.z + round } }, ...more }; };
 const from = (den: string) => (f: Foe): boolean => f.den === den, at = ([z, out]: Mid) => by(z, out, Y);

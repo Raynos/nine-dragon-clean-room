@@ -1,0 +1,29 @@
+// The old ferry house on the far bank, with its neon fish, and what stands about on the quay out of the same set. The house stands on piles in the water, astride the
+// wall of the pump pit, which was a black block in the middle of the view. Its set has only a front and two sides, so its back, seen from the pit, is ours.
+import type * as THREE from 'three/webgpu';
+import { FERRY, FERRY_FLOOR, FERRY_FRONT, openFerry, type FerryName } from '../../look/catalogue/ferry';
+import { Green } from '../../look/green/green';
+import type { Shape, V3 } from '../../look/parts/shape';
+import { BANK, STREET, by, over } from './where';
+
+const RAD = 180 / Math.PI, Z = -99, FLOOR = STREET + 0.95, AT: V3 = [-39.7, FLOOR - FERRY_FLOOR, Z], TURN = over(Z) * RAD + 180, FISH: V3 = [4.42, FERRY_FLOOR + 1.9, FERRY_FRONT + 0.06];
+/** out of the house's own frame */
+const on = ([x, y, z]: V3): V3 => { const a = TURN / RAD, c = Math.cos(a), s = Math.sin(a); return [AT[0] + x * c + z * s, AT[1] + y, AT[2] - x * s + z * c]; };
+type Put = readonly [name: FerryName, z: number, out: number, turn: number];
+const QUAY: readonly Put[] = [['rope-coil', -94.6, BANK + 1.3, 20], ['rope-thrown', -108.4, BANK + 1.5, 70], ['rope-coil', -81.7, BANK + 1.4, 200], ['fish-cart', -95.2, 16.6, 200], ['fish-rack', -76.4, 10.4, 80], ['tea-corner', -98, 19, 0], ['water-jars', -91.4, 19.4, 10], ['river-shrine', -114.4, BANK + 1, 180]];
+export async function ferry(): Promise<THREE.Object3D[]> {
+  if (typeof document === 'undefined') return []; const set = await openFerry(), g = new Green(); g.at(AT, TURN, () => set.put(g, 'ferry-house', { near: 2, dirt: 0.3 })); for (const part of ['fish-bracket', 'fish-glass', 'fish-scales'] as const) g.at(on(FISH), TURN, () => set.put(g, part, { near: 2, dirt: 0.3 }));
+  for (const [name, z, out, turn] of QUAY) { const p = by(z, out); g.at([p.x, STREET + 0.03, p.z], over(z) * RAD + turn, () => set.put(g, name, { dirt: 0.3 })); } return [set.mesh(g)];
+}
+/** its back wall, and its light: two lamps over the water and the red of the fish on the bricks */
+export function farBank(s: Shape): void {
+  s.at(AT, TURN, () => { s.box([-4.85, FERRY_FLOOR, -3.2], [4.85, FERRY_FLOOR + 5.2, -3.05], { scan: 'tile-brown', tint: [0.6, 0.45, 0.38], grime: 0.8, wet: 0.4 }, { bevel: 0.01 });
+    // (old bricks are nearly black: they want more light than plaster)
+    for (const x of [-3, 1.6]) s.lamp({ at: [x, FERRY_FLOOR + 3.1, FERRY_FRONT + 2.1], colour: [1, 0.66, 0.38], power: 130, reach: 11, kind: 'lamp' }); s.lamp({ at: [FISH[0] - 0.4, FISH[1] + 1.3, FERRY_FRONT + 1.3], colour: [1, 0.16, 0.26], power: 90, reach: 8, kind: 'lamp' }); });
+}
+/** what of it lies in the water */
+export const FAR: readonly { at: V3; hue: V3 }[] = [{ at: on([FISH[0], FISH[1] + 1.3, FERRY_FRONT + 0.3]), hue: [1.7, 0.2, 0.4] }, { at: on([1.6, FERRY_FLOOR + 1.6, FERRY_FRONT + 0.3]), hue: [1.2, 0.7, 0.26] }, { at: on([-1.4, FERRY_FLOOR + 1.6, FERRY_FRONT + 0.3]), hue: [1, 0.6, 0.28] }];
+/** what of it stands in his way */
+export function stuff(): { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }[] {
+  return [{ x: AT[0], y: FLOOR + 3, z: AT[2], hx: 4.9, hy: 4, hz: 2.6, yaw: TURN / RAD }, ...QUAY.filter(([n]) => !n.startsWith('rope')).map(([name, z, out, turn]) => { const p = by(z, out), [w, h, d] = FERRY[name].size; return { x: p.x, y: STREET + h! / 2, z: p.z, hx: w! / 2, hy: h! / 2, hz: d! / 2, yaw: over(z) + turn / RAD }; })];
+}

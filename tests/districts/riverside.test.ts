@@ -5,6 +5,7 @@ import { Heard } from '../../src/districts/riverside/siren';
 import { HIGH, LOW, SHUTS, OPENS, level, warns } from '../../src/districts/riverside/tide';
 import { card } from '../../src/districts/riverside/card';
 import { people } from '../../src/districts/riverside/people';
+import { stuff } from '../../src/districts/riverside/ferry';
 import { blocks } from '../../src/districts/riverside/things';
 import { HOUSE, STREET, by } from '../../src/districts/riverside/where';
 
@@ -25,6 +26,6 @@ it('the siren calls once for every turn, twice when the water comes, and not at 
 // (the stop and the one who gives work once stood in it: the picture was black)
 it('nobody arrives, stands, walks or lies inside the house on the quay', () => {
   const inside = ({ x, z }: { x: number; z: number }, by = 0.4): boolean => x > HOUSE.x0 - by && x < HOUSE.x1 + by && z > HOUSE.z0 - by && z < HOUSE.z1 + by;
-  const at: [string, { x: number; z: number }][] = [...Object.entries(card.spots!).map(([id, m]): [string, { x: number; z: number }] => [id, m.at]), ...people.stands.map((p): [string, { x: number; z: number }] => [p.id, p.at]), ...people.rounds.flatMap((p) => p.along.map((q): [string, { x: number; z: number }] => [p.id, q])), ...people.crowd!.places.flatMap((p, i) => p.along.map((q): [string, { x: number; z: number }] => [`crowd ${i}`, q])), ...blocks().map((b, i): [string, { x: number; z: number }] => [`thing ${i}`, b])];
+  const at: [string, { x: number; z: number }][] = [...Object.entries(card.spots!).map(([id, m]): [string, { x: number; z: number }] => [id, m.at]), ...people.stands.map((p): [string, { x: number; z: number }] => [p.id, p.at]), ...people.rounds.flatMap((p) => p.along.map((q): [string, { x: number; z: number }] => [p.id, q])), ...people.crowd!.places.flatMap((p, i) => p.along.map((q): [string, { x: number; z: number }] => [`crowd ${i}`, q])), ...[...blocks(), ...stuff()].map((b, i): [string, { x: number; z: number }] => [`thing ${i}`, b])];
   expect(at.filter(([, p]) => inside(p)).map(([id]) => id)).toEqual([]);
 });

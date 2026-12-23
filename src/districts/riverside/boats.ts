@@ -15,10 +15,10 @@ const OWN = new Set<Name>(Object.keys(DRAUGHT) as RiversideName[]);
 const LIE: readonly (readonly [name: Name, z: number, out: number, turn: number, leans: number])[] = [
   ['market-boat', -108.5, BANK - 1.5, 4, 1], ['goods-boat', -101.6, BANK - 1.6, -5, -1], ['noodle-boat', -94.5, BANK - 1.5, 3, 1], ['row-boat', -81.4, BANK - 3.4, 28, -1],
   // in the stream, and never aground: the ferry at the northern steps, two houses that float, a pen with fish in it
-  ['river-ferry', -116.8, -1.6, 2, 0], ['house-boat', -96, -4.6, -3, 0], ['house-boat', -76.5, -4.4, 5, 0], ['fish-pen', -103.6, -5, 8, 0]];
-/** Boats with paper lanterns on a cord between two poles: which of LIE, half the way between the poles, and how high the cord hangs (m). They are what lies in the water as rose and gold */
+  ['river-ferry', -116.8, -1.6, 2, 0], ['house-boat', -88, -4.4, -3, 0], ['house-boat', -76.5, -4.4, 5, 0], ['fish-pen', -107.6, -4.8, 8, 0]];
+/** (each light in the water stands under a lantern that burns, src/look/doors/fronts.ts: every sixth is out) Boats with paper lanterns on a cord between two poles: which of LIE, half the way between the poles, and how high the cord hangs (m). They are what lies in the water as rose and gold */
 const FESTIVE = [[2, 2.2, 2.35], [5, 3.7, 3], [6, 3.7, 3]] as const;
-export const GLOWS: readonly { at: readonly [number, number, number]; hue: readonly [number, number, number] }[] = FESTIVE.flatMap(([i, half]) => [-0.5, 0.5].map((k, n) => { const [, z, out] = LIE[i]!, p = by(z + half * k * 1.3, out); return { at: [p.x, STREET + 1.7, p.z] as const, hue: n ? [1, 0.2, 0.3] as const : [1, 0.55, 0.2] as const }; }));
+export const GLOWS: readonly { at: readonly [number, number, number]; hue: readonly [number, number, number] }[] = FESTIVE.flatMap(([i, half]) => (half > 3 ? [[-0.57, 0], [0.57, 1]] : [[-0.4, 0], [0.4, 1]]).map(([k, n]) => { const [, z, out] = LIE[i]!, p = by(z + half * k!, out); return { at: [p.x, STREET + 1.7, p.z] as const, hue: n ? [1, 0.2, 0.2] as const : [1, 0.55, 0.2] as const }; }));
 function string(i: number, half: number, high: number): Shape {
   const s = new Shape(); for (const k of [-1, 1]) s.tube([[0, 0.3, k * half], [0.03, high * 0.6, k * half], [0, high + 0.08, k * (half + 0.05)]], 0.025, P.wood, 6); lanterns(s, [0, high, -half], [0, high, half], { seed: 3 + i, count: half > 3 ? 7 : 5 });
   // (a lamp of the city stands still, and these swim: their light is in the paper and in the water)
