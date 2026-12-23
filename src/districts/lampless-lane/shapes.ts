@@ -68,7 +68,8 @@ function tin(s: Shape): void {
 function floor(s: Shape): void {
   // (what shows between the slabs: the city's own floor is not drawn here)
   s.box([NORTH, -.1, HOMES - .3], [END + .3, -.03, TIN + .3], SOOT, { skip: 'xXyzZ' });
-  for (let x = NORTH, n = 0; x < END; x += 1.25, n++) for (const side of [-1, 1]) for (const [k, [a, b]] of ([[.2, 1.3], [1.3, 2.46]] as const).entries()) { const g = .5 + .22 * hash2(n, k + (side + 1) * 3), lo = side < 0 ? -b : a, hi = side < 0 ? -a : b, off = (k + (side > 0 ? 1 : 0)) % 2 * .5; s.box([Math.max(NORTH, x + off + .012), -.03, lo + .01], [Math.min(END, x + off + 1.238), .012, hi - .01], p('paving-slabs', [g, g * .98, g * .94], { grime: .8, wet: .2 }), { skip: 'y' }); }
+  // (no faces along the joints: down there they took the daylight from behind the walls, and shone)
+  for (let x = NORTH, n = 0; x < END; x += 1.25, n++) for (const side of [-1, 1]) for (const [k, [a, b]] of ([[.2, 1.3], [1.3, 2.46]] as const).entries()) { const g = .5 + .22 * hash2(n, k + (side + 1) * 3), lo = side < 0 ? -b : a, hi = side < 0 ? -a : b, off = (k + (side > 0 ? 1 : 0)) % 2 * .5; s.box([Math.max(NORTH, x + off + .012), -.03, lo + .01], [Math.min(END, x + off + 1.238), .012, hi - .01], p('paving-slabs', [g, g * .98, g * .94], { grime: .8, wet: .2 }), { skip: 'yzZ' }); }
   s.quad([NORTH, .006, .2], [END, .006, .2], [END, .006, -.2], [NORTH, .006, -.2], WATER); for (const [x, q, l, w] of [[5, -.5, 1.6, .5], [11.6, .7, 2.2, .7], [17.5, -.75, 1.9, .6], [22.4, .6, 1.4, .45], [27, -.4, 2.6, .8], [32, .8, 1.7, .6], [37, -.6, 2, .7]] as const) { const N = 12, at = (i: number): [number, number, number] => { const a = i / N * Math.PI * 2, r = 1 + .16 * Math.sin(a * 3 + x); return [x + Math.cos(a) * l / 2 * r, .0145, q - Math.sin(a) * w / 2 * r]; }; for (let i = 0; i < N; i += 2) s.quad([x, .0145, q], at(i), at(i + 1), at(i + 2), WATER, { normal: [0, 1, 0] }); }
 }
 /** the ledges overhead: two planks on arms of iron, along the homes and along the tin */
@@ -103,8 +104,12 @@ function draws(s: Shape): void {
 const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number): Yawed => { const [X, Y, Z] = spot(x, z, y); return { x: X, y: Y + hy, z: Z, hx, hy, hz, yaw: TURN }; };
 const solid = ({ yaw, ...b }: Yawed): Solid => ({ tone: 'wall', ...b, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
 const mid = (NORTH + END) / 2, half = (END - NORTH) / 2;
+/** a solid of the lane for whoever builds in it: its middle s and q, its foot, half its size along, up and out */
+export const block = (s: number, q: number, up: number, hs: number, hy: number, hq: number): Solid => solid(box(s, up, q, hs, hy, hq));
+/** the planks overhead: somebody sits on them, and he may */
+const boards = (): Yawed[] => PLANKS.rows.map((q) => box((PLANKS.from + PLANKS.to) / 2, PLANKS.high - .08, q, (PLANKS.to - PLANKS.from) / 2, .04, PLANKS.deep / 2));
 const walls = (): Yawed[] => [box(mid, 0, HOMES - .16, half, CEILING / 2, .15), box(mid, 0, TIN + .16, half, CEILING / 2, .1), box(END + .14, 0, 0, .14, CEILING / 2, 2.8)], things = (): Yawed[] => CRATES.map(([x, z, hx, hz, high]) => box(x, 0, z, hx, high / 2, hz));
 export const shapes: Shapes = () => {
   const all = new Shape(); all.at(spot(0, 0), OUT, () => draws(all));
-  return { look: { shapes: { walls: all } }, lamps: all.lamps, prints: [], solids: [...walls(), box(mid, CEILING - .1, 0, half, .1, 2.8), ...things()], ground: { solids: [...walls(), ...things()].map(solid) } };
+  return { look: { shapes: { walls: all } }, lamps: all.lamps, prints: [], solids: [...walls(), box(mid, CEILING - .1, 0, half, .1, 2.8), ...things()], ground: { solids: [...walls(), ...things(), ...boards()].map(solid) } };
 };
