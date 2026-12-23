@@ -51,7 +51,10 @@ function walls(s: Set4): void {
   }
 }
 /** low light on the walls behind the ring, so that pillars and stairs stand before something */
-function lights({ shape }: Set4): void { for (let k = 0; k < 9; k++) { const [x, z] = round(k * 40 + 20, 32); shape.lamp({ at: [x, 2.4, z], colour: k % 3 === 1 ? [0.2, 0.9, 0.82] : k % 3 === 2 ? [1, 0.2, 0.42] : [1, 0.55, 0.28], power: 13, reach: 13, kind: 'lamp' }); } }
+function lights({ shape }: Set4): void {
+  // (cold light from the shaft over the hall's middle: without it whoever fights there is a black shape before the tanks. It says 'room', so it doesn't lie in the water)
+  for (let k = 0; k < 5; k++) { const [x, z] = round(k * 72 + 36, 6.5); shape.lamp({ at: [x, 3.9, z], colour: [.42, .8, 1], power: 40, reach: 11, kind: 'room' }); }
+  for (let k = 0; k < 9; k++) { const [x, z] = round(k * 40 + 20, 32); shape.lamp({ at: [x, 2.4, z], colour: k % 3 === 1 ? [0.2, 0.9, 0.82] : k % 3 === 2 ? [1, 0.2, 0.42] : [1, 0.55, 0.28], power: 13, reach: 13, kind: 'lamp' }); } }
 /** While the market is held: in every third bay of the wall a shop with somebody's rooms over it, its sill in the water. None near the noodle
  *  bar, the stairs and the flood gates, and none in mission 4, when the lights are cut */
 function trade(s: Set4): void {
