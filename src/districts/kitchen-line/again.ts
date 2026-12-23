@@ -1,5 +1,6 @@
 // The city's own plain pieces drawn again in the street kit's surfaces, for what stands round a dressed street: walls, floors, arches, and houses
 // with fronts toward whoever looks at them. The pieces come from tools/look/district-bodies.mjs, and the district's card hides the plain ones.
+import type { Solid } from '../../core/place';
 import type { Block } from '../../look/kit/block';
 import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
@@ -13,8 +14,14 @@ const STONE: Paint = { scan: 'paving-slabs', tint: [0.8, 0.77, 0.73], wet: 0.9, 
  * lie over one another at one height without a seam or a flicker */
 export class Paving {
   readonly shape = new Shape();
+  /** The same as something to stand on, 2 cm lower, as high as the city's own slabs. Those end on a slant here and there, and whoever stepped on to paving
+   *  beyond them fell through it. Into the look's `ground` */
+  readonly solids: Solid[] = [];
   /** four corners, x and z, against the clock as seen from above */
-  quad(corners: readonly V2[], y: number): void { const [a, c, d, e] = corners.map(([x, z]): V3 => [x, y, z]); this.shape.quad(a!, c!, d!, e!, STONE, { uv: corners.map(([x, z]) => [x, -z] as const), normal: [0, 1, 0] }); }
+  quad(corners: readonly V2[], y: number): void { const [a, c, d, e] = corners.map(([x, z]): V3 => [x, y, z]); this.shape.quad(a!, c!, d!, e!, STONE, { uv: corners.map(([x, z]) => [x, -z] as const), normal: [0, 1, 0] });
+    const xs = corners.map(([x]) => x), zs = corners.map(([, z]) => z), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, hy = 0.15;
+    this.solids.push({ tone: 'floor', x: mx, y: y - 0.02 - hy, z: mz, hx: (x1 - x0) / 2, hy, hz: (z1 - z0) / 2, hull: corners.flatMap(([x, z]) => [x - mx, -hy, z - mz, x - mx, hy, z - mz]) });
+  }
   flat(x0: number, z0: number, x1: number, z1: number, y: number): void { this.quad([[x0, z1], [x1, z1], [x1, z0], [x0, z0]], y); }
   /** along a way, so far to its left and to its right */
   strip(way: readonly V2[], left: number, right: number, y: number): void {

@@ -67,5 +67,5 @@ export async function load({ phone }: Asked): Promise<Looks> {
     ...FRONTS.map((f) => { const dx = f.right[0] - f.left[0], dz = f.right[1] - f.left[1], l = Math.hypot(dx, dz); return box((f.left[0] + f.right[0]) / 2 + dz / l * 1.8, (FOOT + f.top) / 2, (f.left[1] + f.right[1]) / 2 - dx / l * 1.8, l / 2, (f.top - FOOT) / 2, 1.8, Math.atan2(-dz, dx)); }),
   ];
   const shine = new Shine(floor.shape, lamps, phone); all.push(shine.mesh);
-  return { look, things: all, solids, lamps, zone, ground: { solids: own }, draw: (dt, eye) => { shine.draw(dt, eye); stood.see(eye); }, end: () => shine.end() };
+  return { look, things: all, solids, lamps, zone, ground: { solids: [...floor.solids, ...own] }, draw: (dt, eye) => { shine.draw(dt, eye); stood.see(eye); }, end: () => shine.end() };
 }

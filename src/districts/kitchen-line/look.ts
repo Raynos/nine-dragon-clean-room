@@ -85,7 +85,7 @@ export async function load({ phone }: Asked): Promise<Looks> {
   const { look, things, solids, lamps } = streetLook(PLAN, also), all = [...things], floor = new Paving(), stood = new Stood();
   look.wet = floor.shape; floor.strip(PLAN.way.map((p) => [p.at[0], p.at[2]] as const), 4.4, 4.4, FOOT);
   for (const [x0, z0, x1, z1] of [[-186, -6, -161.5, 4.6], [-187.7, 4.6, -171.4, 23], [-196, -6, -186, 4.6], [-187.7, -18, -172.4, -6], [-161.5, -6, -150, 4.6], [-164, -20.5, -152.5, -16.3]] as const) floor.flat(x0, z0, x1, z1, FOOT);
-  floor.quad([[-164, -30], [-150, -36], [-146, -56], [-166, -56]], FOOT); floor.quad([[-150.4, -32.2], [-143.2, -37.2], [-138.5, -46], [-150, -46]], FOOT);
+  floor.quad([[-164, -30], [-150, -36], [-146, -56], [-166, -56]], FOOT); floor.quad([[-150.4, -32.2], [-143.2, -37.2], [-138.5, -46], [-150, -46]], FOOT); /* up to the row at the cliff's foot */ floor.quad([[-146, -54], [-139.5, -64], [-150.6, -70.5], [-161, -55.5]], FOOT); floor.strip([[-144.2, -48.3], [-142.9, -52], [-137.5, -59.3], [-130.5, -65.6]], 4.1, 4.1, FOOT);
   floor.quad([[-184.4, -15.4], [-166.4, -17.6], [-153.6, -36.4], [-175.6, -41.5]], FOOT);
   if (typeof document !== 'undefined') {
     const [props, street, fronts] = await Promise.all([openKitchen(), openKitchenStreet(), openFronts()]); for (const f of NORTH) stood.put('north', fronts, f.name, [f.x, FOOT, f.z], f.turn); all.push(...await stationThings()); const cell = (y: number, z: number): string => (y > 260 ? 'roof' : z < -18 ? 'yard' : 'square'), stand = (name: KitchenStreetName, x: number, y: number, z: number, turn: number, paint?: string): void => stood.put(cell(y, z), street, name, [x, y, z], turn, paint ? { paint } : {});
@@ -113,5 +113,5 @@ export async function load({ phone }: Asked): Promise<Looks> {
   const gate = { x: -165.12, y: FOOT + 2.5, z: -10.4, hx: 4.6, hy: 2.6, hz: 0.68, rot: { x: 0, y: Math.sin(65 * RAD / 2), z: 0, w: Math.cos(65 * RAD / 2) }, tone: 'wall' as const };
   const north = NORTH.map((f) => { const h = f.turn * RAD / 2; return { x: f.x + Math.sin(h * 2) * 0.17, y: FOOT + 1.8, z: f.z + Math.cos(h * 2) * 0.17, hx: 1.82, hy: 1.8, hz: 0.17, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }; });
   const train = new Passing(), shine = new Shine(floor.shape, lamps, phone); all.push(train.group, shine.mesh);
-  return { look, things: all, solids, lamps, zone, ground: { solids: [...stalls, ...houses, ...north, gate, ...stationSolids()] }, draw: (dt, eye) => { train.step(dt); shine.draw(dt, eye); stood.see(eye); }, end: () => { train.end(); shine.end(); } };
+  return { look, things: all, solids, lamps, zone, ground: { solids: [...floor.solids, ...stalls, ...houses, ...north, gate, ...stationSolids()] }, draw: (dt, eye) => { train.step(dt); shine.draw(dt, eye); stood.see(eye); }, end: () => { train.end(); shine.end(); } };
 }

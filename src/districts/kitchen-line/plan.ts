@@ -26,6 +26,8 @@ export const PLAN: StreetPlan = {
     front('cooks 1', [-182.6, -16.6], [-180.1, -24.1], 256.4), front('cooks 2', [-180, -24.4], [-177.5, -31.9], 259.6), front('cooks 3', [-177.4, -32.2], [-174.9, -39.7], 257),
     // the northern end: a low row before the high trestle's plinth. Before the long house stand the hairdresser and the repairs (NORTH in where.ts)
     front('north, tea', [-160.6, -39.4], [-157.38, -41.6], 256.8, { ground: 'shops', sells: ['tea'] }), front('north, homes', [-157.38, -41.6], [-150.95, -45.98], 259.4, { ground: 'blank' }),
+    // and a row at the cliff's foot, or one looks from there at the bare rock
+    front('north, cliff', [-160.5, -55], [-155.6, -62.3], 263.4, { ground: 'shops', sells: ['noodles'] }), front('north, cliff homes', [-155.6, -62.3], [-150.5, -69.9], 259.4, { ground: 'blank' }),
     // the edge over the valley
     rail('edge 0', [-143.4, -37.4], [-150.38, -32.42]), rail('edge 1', [-150.38, -32.42], [-153.34, -30.82]), rail('edge 2', [-153.34, -30.82], [-155.13, -28.35]), rail('edge 3', [-155.13, -28.35], [-157.49, -25.12]), rail('edge 4', [-157.49, -25.12], [-159.46, -21.5]),
   ],
