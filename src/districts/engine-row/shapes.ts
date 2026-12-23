@@ -33,7 +33,7 @@ export const shapes: Shapes = () => {
   const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); paving(look.wet);
   // (the kit's shop lamps are made for a narrow street: under this open sky they burn the walls white)
   for (const l of lamps) if (l.kind !== 'lamp') l.power *= .25;
-  // (and the one that hangs a hand's breadth over the tea stand's awning only glows)
-  for (const l of lamps) if (l.kind !== 'lamp' && Math.abs(l.at[0] - STAND.x) < 1.6 && Math.abs(l.at[2] - STAND.z) < 1.8) { l.power *= .1; l.colour = [1, .46, .1]; }
+  // (and the dead shop's own cold ones, a hand's breadth over the tea stand's awning, only glow: the stand has two lanterns)
+  for (const l of lamps) if (Math.abs(l.at[0] - STAND.x) < 1.6 && Math.abs(l.at[2] - STAND.z) < 1.8 && l.at[1] > ROAD + 2.4) { l.power *= .08; l.colour = [1, .46, .1]; }
   return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hy > .5 && q.hx * q.hz > .2)], ground: { solids: [...own.map(solid), ...guards()] } };
 };
