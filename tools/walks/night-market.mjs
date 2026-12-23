@@ -16,5 +16,11 @@ export default [
   ['noodles', 25, (w) => w.counter([5.8, DOWN, 93.6], w.SOUTH, 'noodle counter')],
   ['tea', 25, (w) => w.counter([1.9, DOWN, 95.4], w.SOUTH, 'tea cart')],
   ['trader', 25, (w) => w.counter([-7, DOWN, 90.15], w.SOUTH, 'trader')],
+  // (beyond the closed ends of the passages the city has solid things that nobody sees)
+  ['ends', 60, async (w) => {
+    for (const [what, x, z, to] of [['west', -16.5, 89, -27], ['south-west', -15, 99.4, -27], ['south-east', 16, 99, 28], ['behind the stair', 18.6, 89, 28]]) {
+      await w.put([x, DOWN, z], to < 0 ? w.WEST : w.EAST, 600); await w.e.walk(to, z, .5, 5); const v = await w.is(); w.check(`the end of the passage ${what} holds him`, v.x > -21.3 && v.x < 22 && Math.abs(v.y - DOWN) < .4, w.text(v));
+    }
+  }],
   ['up', 90, async (w) => { await w.put([8, DOWN, 88.6], w.EAST); await goes(w, 'from the hall up to the square', [[12.8, 87.4], ...[...FLIGHTS.slice(0, 3)].reverse(), ...[...FLIGHTS].reverse(), ...[...FLIGHTS].reverse(), ...[...FLIGHTS].reverse(), [9.5, 90.7], [3, 90.7]], UP); }],
 ];
