@@ -62,6 +62,6 @@ const later = (what, s) => async (w) => { await w.again(what); await w.put(LOW(s
 export default [
   ['opens', 150, async (w) => { await w.open(); await w.put(LOW(1.5, 0.2), w.SOUTH, 9000); const q = await now(w); w.check('before mission 13 nobody waits at the cord', !q.marks.length, q.marks.join()); await w.p.evaluate(() => { window.one.visit.quests.save.over.push({ id: 'm13', how: 'done' }); }); }],
   ['cord', 200, cord], ['hunt', 320, hunt], ['home', 200, ends('home', 1)], ['home-later', 120, later('after the door home', 44.2)],
-  ['anew', 200, async (w) => { await w.p.evaluate((id) => { const s = window.one.visit.quests.save; s.over = s.over.filter((q) => q.id !== id); delete s.chose[`${id}.visitor`]; delete s.past[id]; }, ID); await cord(w); }],
+  ['anew', 200, async (w) => { await w.p.evaluate((id) => { const s = window.one.visit.quests.save; s.over = s.over.filter((q) => q.id !== id); delete s.chose[`${id}.visitor`]; delete s.past[id]; window.one.visit.keep(); }, ID); /* (a page that opened with it over has not built the hunt) */ await w.again('before it is told anew'); await cord(w); }],
   ['hunt-2', 320, hunt], ['behind', 200, ends('behind', 2)], ['behind-later', 120, later('after she stays', 24)],
 ];
