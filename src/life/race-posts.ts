@@ -13,7 +13,7 @@ import { lanternShape, paper } from './hoops';
 import type { Load } from './porter';
 
 /** a post: where it stands, which way its arm goes, and where he comes down */
-export interface Post { id: string; at: Vec; arm: readonly [x: number, z: number]; land: Vec }
+export interface Post { id: string; at: Vec; arm: readonly [x: number, z: number]; land: Vec; /** how far up its lantern hangs, where he has to come in over a rail (m; 3.3: his feet are 0.9 over the floor there) */ high?: number }
 /** A race of a place. All of it is data: the course with its hoops and medals, and what is put up for it */
 export interface RaceAt {
   course: DashData;
@@ -27,9 +27,9 @@ export interface RaceAt {
   /** falls before his feet at the first gold */ prize: BaseId;
 }
 /** how far up the lantern hangs (m) */
-const HIGH = 3.3, of = (r: RaceAt): string => `race ${r.course.id}`;
+const HIGH = 3.3, highOf = (p: Post): number => p.high ?? HIGH, of = (r: RaceAt): string => `race ${r.course.id}`;
 /** (the lantern hangs out over the street: from down there nothing is between it and him) */
-const lanternAt = (p: Post): Vec => ({ x: p.at.x + p.arm[0], y: p.at.y + HIGH, z: p.at.z + p.arm[1] });
+const lanternAt = (p: Post): Vec => ({ x: p.at.x + p.arm[0], y: p.at.y + highOf(p), z: p.at.z + p.arm[1] });
 const made = new WeakMap<RaceAt, Anchor[]>();
 export function hooksOf(r: RaceAt): readonly Anchor[] {
   let all = made.get(r); if (!all) made.set(r, (all = r.posts.map((p) => ({ id: `race ${p.id}`, ...lanternAt(p), land: p.land, of: of(r), first: false })))); return all;
@@ -53,7 +53,7 @@ function posts(all: readonly Post[]): THREE.Object3D[] {
   const iron = new THREE.MeshStandardNodeMaterial({ color: 0x3b3733, roughness: 0.55, metalness: 0.7 }), m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), n = all.length;
   const pole = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.045, 0.06, HIGH + 0.35, 8), iron, n), arm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.05, 1), iron, n), lamp = new THREE.InstancedMesh(lanternShape(0.24), paper(0x3fd6a8, 1.5), n);
   all.forEach((p, i) => {
-    const l = lanternAt(p), [dx, dz] = p.arm, long = Math.hypot(dx, dz); pole.setMatrixAt(i, m.makeTranslation(p.at.x, p.at.y + (HIGH + 0.35) / 2, p.at.z)); q.setFromAxisAngle(up, Math.atan2(dx, dz));
+    const l = lanternAt(p), [dx, dz] = p.arm, long = Math.hypot(dx, dz); const k = (highOf(p) + 0.35) / (HIGH + 0.35); pole.setMatrixAt(i, m.makeScale(1, k, 1).setPosition(p.at.x, p.at.y + (highOf(p) + 0.35) / 2, p.at.z)); q.setFromAxisAngle(up, Math.atan2(dx, dz));
     arm.setMatrixAt(i, m.compose(new THREE.Vector3(p.at.x + dx / 2, l.y + 0.3, p.at.z + dz / 2), q, new THREE.Vector3(1, 1, long + 0.1))); lamp.setMatrixAt(i, m.makeTranslation(l.x, l.y, l.z));
   });
   pole.castShadow = arm.castShadow = true; for (const x of [pole, arm, lamp]) x.frustumCulled = false; return [pole, arm, lamp];
