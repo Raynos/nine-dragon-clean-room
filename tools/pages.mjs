@@ -49,10 +49,12 @@ export function asOnDisk(root) {
 async function serve() {
   const { createServer, loadConfigFromFile, mergeConfig } = await import('vite'), env = { command: 'serve', mode: 'development' };
   let last = Date.now(); const own = { name: 'shared', configureServer(server) { server.middlewares.use((ask, say, next) => { if (ask.url === '/__shared') return say.end(ROOT); last = Date.now(); next(); }); } };
-  const server = await createServer(mergeConfig((await loadConfigFromFile(env, join(ROOT, 'vite.pages.config.ts'))).config, {
+  const config = mergeConfig((await loadConfigFromFile(env, join(ROOT, 'vite.pages.config.ts'))).config, {
     configFile: false, plugins: [own, asOnDisk(ROOT)], cacheDir: join(ROOT, '.vite/shared'),
-    server: { port: PORT, strictPort: true, host: 'localhost', hmr: false, watch: null },
-  }));
+    server: { port: PORT, strictPort: true, host: 'localhost', hmr: false },
+  });
+  /* (mergeConfig leaves out what is null: so it watched all the same, and a change of many files at once made everybody's pages wait up to 43 s. asOnDisk looks at each file when it is asked for) */ config.server.watch = null;
+  const server = await createServer(config);
   await server.listen(); setInterval(() => { if (Date.now() - last > IDLE) void server.close().then(() => process.exit(0)); }, 5000);
 }
 
