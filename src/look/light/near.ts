@@ -15,9 +15,10 @@ type N = any;
 export const NEAREST = 128;
 const ACROSS = 16;
 /** cells of the list, m, and how many lamps one can name */
-/** m a carried lamp goes before what it sees is worked out again */
-const STEP = 0.2;
 const CELL = 4, NX = 28, NY = 18, NZ = 28, NAMES = 24, WIDE = 224;
+
+/** m a carried lamp goes before what it sees is worked out again, by how far it is from the lens: 0.2 up to 8 m, 0.5 at 20, 1 at 40 */
+export const stepAt = (far: number): number => Math.max(0.2, far / 40);
 
 export class Near {
   private readonly data = Array.from({ length: NEAREST * 2 }, () => new THREE.Vector4()); private readonly numbers: N = uniformArray(this.data, 'vec4');
@@ -37,7 +38,7 @@ export class Near {
   /** lamps whose colour changes as they burn, such as a screen's: linear colour times power, as in the list */
   private readonly live = new Map<number, [number, number, number]>();
   /** lamps that somebody carries: where each was when its place was last told to the worker, and when the nearest were last picked */
-  private readonly carried = new Map<number, { told: THREE.Vector3; picked: THREE.Vector3 }>(); private stir = false;
+  private readonly carried = new Map<number, { told: THREE.Vector3; picked: THREE.Vector3; /** a question is out: the next one waits for its answer, so that they never pile up */ asked: boolean }>(); private stir = false;
   constructor(private lamps: Float32Array, private readonly ask: (lamps: number[]) => void, readonly most = NEAREST) {
     this.slots = Array.from({ length: most }, () => null);
     for (const t of [this.list]) { t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; }
@@ -48,18 +49,20 @@ export class Near {
   tint(lamp: number, r: number, g: number, b: number): void { const c = this.live.get(lamp); if (c) { c[0] = r; c[1] = g; c[2] = b; } else this.live.set(lamp, [r, g, b]); }
   /** where a lamp is now */
   at(lamp: number): [number, number, number] { const o = lamp * LAMP; return [this.lamps[o], this.lamps[o + 1], this.lamps[o + 2]]; }
-  /** A lamp in somebody's hand is here now. Its light is there at once; its shade follows in steps of `STEP`. The grids don't know where it went: put it out in them (`CityLight.level`) */
+  /** A lamp in somebody's hand is here now. Its light is there at once; its shade follows in steps (`stepAt`), one question at a time. The grids don't know where it went: CityLight.carry keeps it out of them */
   move(lamp: number, x: number, y: number, z: number): void {
-    const l = this.lamps, o = lamp * LAMP; let c = this.carried.get(lamp); if (!c) this.carried.set(lamp, (c = { told: new THREE.Vector3(1e9, 0, 0), picked: new THREE.Vector3(l[o], l[o + 1], l[o + 2]) })); l[o] = x; l[o + 1] = y; l[o + 2] = z;
+    const l = this.lamps, o = lamp * LAMP; let c = this.carried.get(lamp); if (!c) this.carried.set(lamp, (c = { told: new THREE.Vector3(1e9, 0, 0), picked: new THREE.Vector3(l[o], l[o + 1], l[o + 2]), asked: false })); l[o] = x; l[o + 1] = y; l[o + 2] = z;
     if (Math.hypot(x - c.picked.x, y - c.picked.y, z - c.picked.z) > 1) this.stir = true;
-    if (this.place.has(lamp) && Math.hypot(x - c.told.x, y - c.told.y, z - c.told.z) > STEP) { c.told.set(x, y, z); this.ask([lamp]); }
+    if (!c.asked && this.place.has(lamp) && Math.hypot(x - c.told.x, y - c.told.y, z - c.told.z) > stepAt(Math.hypot(x - this.eye.value.x, y - this.eye.value.y, z - this.eye.value.z))) { c.told.set(x, y, z); c.asked = true; this.ask([lamp]); }
   }
+  /** It was put down where it is now: a lamp like any other again, with the shade of that place */
+  putDown(lamp: number): void { if (this.carried.delete(lamp) && this.place.has(lamp)) this.ask([lamp]); }
   /** forget what these see: something near them moved */
   forget(where: readonly number[]): void { const l = this.lamps, again: number[] = []; for (const s of this.slots) if (s) { const o = s.lamp * LAMP, r = l[o + 3]; if ([0, 1, 2].every((a) => l[o + a] + r >= where[a] && l[o + a] - r <= where[a + 3])) again.push(s.lamp); } if (again.length) this.ask(again); }
 
   /** what a lamp sees has been worked out */
   saw(lamp: number, map: Float32Array): void {
-    const at = this.place.get(lamp); if (at === undefined) return; const s = this.slots[at]!, x = (at % ACROSS) * SIDE, y = Math.floor(at / ACROSS) * SIDE, H = THREE.DataUtils.toHalfFloat;
+    const c = this.carried.get(lamp), at = this.place.get(lamp); if (c) c.asked = false; if (at === undefined) return; const s = this.slots[at]!, x = (at % ACROSS) * SIDE, y = Math.floor(at / ACROSS) * SIDE, H = THREE.DataUtils.toHalfFloat;
     for (let i = 0; i < TEXELS; i++) this.seen[(y + Math.floor(i / SIDE)) * ACROSS * SIDE + x + (i % SIDE)] = H(map[i]);
     s.map = true; this.round.needsUpdate = true;
   }
@@ -76,6 +79,7 @@ export class Near {
       const now = new Set(this.order.map((q) => q.n)), want: number[] = [];
       slots.forEach((s, i) => { if (s && !now.has(s.lamp)) { place.delete(s.lamp); slots[i] = null; } });
       let free = 0; for (const { n } of this.order) if (!place.has(n)) { while (slots[free]) free++; slots[free] = { lamp: n, map: false, on: 0 }; place.set(n, free); want.push(n); }
+      for (const n of want) { const c = this.carried.get(n); if (c) { c.asked = true; c.told.fromArray(l, n * LAMP); } }
       if (want.length) this.ask(want);
     }
     // (a metre and a half to spare: he may go one before they are picked again, and the edge may glide both ways)

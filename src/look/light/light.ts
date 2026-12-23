@@ -57,12 +57,14 @@ export class CityLight extends THREE.Light {
   power: Float32Array = new Float32Array(256).fill(1);
   /** by lamp, 0 to 1: put out where the day is bright (hours.ts). `daylight` settles it by the hour */
   burns: Float32Array; private open: Float32Array | null = null; readonly day = uniform(0);
-  /** By lamp, 0 to 1 and more: what somebody has made of it. Lit or put out by hand (`level`), or carried and so not in the grids at all (`carry`) */
+  /** By lamp, 0 to 1 and more: what somebody has made of it. Lit or put out by hand (`level`); a carried one is not in the grids at all (`carry`, until `putDown`) */
   private levels: Float32Array; private held: Uint8Array;
   /** Somebody lights this lamp or puts it out. `grids`: they are made again with it, half a second later; not for what only flickers */
   level(lamp: number, much: number, grids = false): void { this.levels[lamp] = much; if (grids && !this.held[lamp]) this.again(); }
-  /** Somebody carries this lamp and is here now */
-  carry(lamp: number, x: number, y: number, z: number): void { this.held[lamp] = 1; this.near.move(lamp, x, y, z); }
+  /** Somebody carries this lamp and is here now. The first time it goes out of the grids, where its glow would stay behind */
+  carry(lamp: number, x: number, y: number, z: number): void { if (!this.held[lamp]) { this.held[lamp] = 1; this.again(); } this.near.move(lamp, x, y, z); }
+  /** It was put down where it is now, and lights from afar again. Both workers hear its new place before the next bake */
+  putDown(lamp: number): void { if (!this.held[lamp]) return; this.held[lamp] = 0; this.send({ do: 'set', lamp, at: this.near.at(lamp) }); this.near.putDown(lamp); this.again(); }
   daylight(day: number): void { this.day.value = day; this.settle(); }
   private settle(): void {
     if (!this.open) return; let most = 0; const now = this.open.map((o) => burning(o, this.day.value as number)); for (let i = 0; i < now.length; i++) most = Math.max(most, Math.abs(now[i] - this.burns[i]));

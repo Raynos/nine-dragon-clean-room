@@ -1,8 +1,10 @@
 // Two districts come in one after the other, and the light of the first is still being worked out when the second one's lamps are there. The
 // late answer is about another list of lamps: taken for this one, it left the last lamps without a number, and all that is lit went black and blue.
-import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { CityLight, type Source } from '../../../src/look/light/light';
+import { stepAt } from '../../../src/look/light/near';
+import { TEXELS } from '../../../src/look/light/round';
 
 interface Ask { do: string; which?: 'fine' | 'coarse'; burns?: Float32Array; lamps?: Float32Array; age?: number }
 class Still { static all: Still[] = []; asked: Ask[] = []; onmessage: ((e: { data: unknown }) => void) | null = null; constructor() { Still.all.push(this); } postMessage(q: Ask): void { this.asked.push(structuredClone(q)); } terminate(): void { /* nothing runs */ } }
@@ -25,11 +27,22 @@ test('a late answer about the lamps before does not touch the lamps of now', () 
   slow.onmessage!({ data: answer(second, 8, opens()[1]!.age) }); expect(light.burns.length).toBe(8); expect([...light.burns].every(Number.isFinite)).toBe(true); expect(Math.max(...light.burns), 'under the open noon sky they go out').toBeLessThan(.5);
 });
 
-test('a carried lamp is where its hand is, asks for its shade there, and is in no grid; a lit one is', () => {
-  const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer;
-  const light = new CityLight(renderer, [], lamps(3), { phone: true }), [slow, quick] = Still.all as [Still, Still], eye = new THREE.Vector3(), rounds = (): { lamps: number[]; at: number[] }[] => quick.asked.filter((q) => q.do === 'round') as never;
-  light.follow(eye, .016); expect(rounds()).toHaveLength(1); expect(rounds()[0]!.at).toHaveLength(9);
-  light.carry(1, 3, 1.5, 4); expect(rounds().at(-1)).toMatchObject({ lamps: [1], at: [3, 1.5, 4] }); const asked = rounds().length; light.carry(1, 3.1, 1.5, 4); expect(rounds(), 'not for every centimetre').toHaveLength(asked);
-  light.level(2, .5, true); light.level(0, 0); light.again(); light.carry(1, 3, 1.5, 4); const first = slow.asked.find((q) => q.do === 'bake')!; expect(first).toBeDefined();
-  (light as unknown as { busy: boolean }).busy = false; light.follow(eye, .016); const bake = slow.asked.filter((q) => q.do === 'bake').at(-1)!; expect([...bake.burns!]).toEqual([0, 0, .5]);
+describe('a lamp in somebody\'s hand', () => {
+  const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer, eye = new THREE.Vector3();
+  const made = () => { const light = new CityLight(renderer, [], lamps(3), { phone: true }), [slow, quick] = Still.all as [Still, Still]; light.follow(eye, .016);
+    const rounds = (): { lamps: number[]; at: number[] }[] => quick.asked.filter((q) => q.do === 'round') as never, bakes = (): Ask[] => slow.asked.filter((q) => q.do === 'bake'), age = (slow.asked[0] as Ask).age, saw = (lamp: number): void => { quick.onmessage!({ data: { did: 'round', age, lamp, map: new Float32Array(TEXELS) } }); };
+    /** the bake that is out comes in, and the next one is asked for */ const next = (): Ask => { const was = bakes().length; slow.onmessage!({ data: answer(bakes()[was - 1]!, 3, age) }); for (let i = 0; i < 200 && bakes().length === was; i++) light.follow(eye, .016); return bakes().at(-1)!; };
+    return { light, slow, quick, rounds, bakes, saw, next }; };
+  test('picked up, the grids are made again once without it', () => {
+    const { light, next } = made(), again = vi.spyOn(light, 'again'); light.carry(1, 3, 1.5, 4); light.carry(1, 3.1, 1.5, 4); light.carry(1, 3.2, 1.5, 4); expect(again).toHaveBeenCalledTimes(1); expect([...next().burns!]).toEqual([1, 0, 1]);
+  });
+  test('put down, both workers hear where before the next bake, and it is in the grids again', () => {
+    const { light, slow, quick, next } = made(); light.carry(1, 3, 1.5, 4); light.putDown(1); const set = { do: 'set', lamp: 1, at: [3, 1.5, 4] }; expect(quick.asked).toContainEqual(set); const at = slow.asked.findIndex((q) => q.do === 'set'); expect(slow.asked[at]).toEqual(set);
+    const bake = next(); expect(slow.asked.indexOf(bake)).toBeGreaterThan(at); expect([...bake.burns!]).toEqual([1, 1, 1]); expect(quick.asked.at(-1), 'and its shade is that of the place').toMatchObject({ do: 'round', lamps: [1], at: [3, 1.5, 4] });
+  });
+  test('one open question at a time, then with its newest place; none for a hand\'s breadth', () => {
+    const { light, rounds, saw } = made(); for (const l of [0, 1, 2]) saw(l); light.carry(1, 3, 1.5, 4); expect(rounds().at(-1)).toMatchObject({ lamps: [1], at: [3, 1.5, 4] }); const n = rounds().length;
+    light.carry(1, 4, 1.5, 4); light.carry(1, 5, 1.5, 4); expect(rounds()).toHaveLength(n); saw(1); light.carry(1, 5.5, 1.5, 4); expect(rounds()).toHaveLength(n + 1); expect(rounds().at(-1)!.at).toEqual([5.5, 1.5, 4]); saw(1); light.carry(1, 5.6, 1.5, 4); expect(rounds()).toHaveLength(n + 1);
+    expect([stepAt(3), stepAt(20), stepAt(40)]).toEqual([.2, .5, 1]);
+  });
 });
