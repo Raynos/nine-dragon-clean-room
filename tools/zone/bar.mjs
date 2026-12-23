@@ -22,7 +22,8 @@ const HEADS = { 2: 'luk', 3: 'rail-king', 4: 'kang', 5: 'madam-rain', 6: 'forema
 /** the square is home: no gangs and no head. The Night Market's gangs and head come at levels 19 to 20 */
 const HOMELY = 1, PEACE = new Set([HOMELY, 14]);
 
-/** Of these the plan asks less, as decided on 23 December 2026: so much is enough, and why. It is printed with the district, so that nobody takes it for forgotten */
+/** Of these the plan asks less, as decided on 23 December 2026: so much is enough, and why. It is printed with the district, so that nobody takes it for forgotten.
+ *  `head`: this head waits, for what `why` says. Nobody opens one of these without asking the lead: src/zone/open/ holds none of them with neither `closed: true` nor an `open` of its own (tests/zone/bar.test.ts) */
 export const AGREED = {
   5: { stories: 0, why: 'no side story is asked. The script gives it none, and none of the others fits' },
   7: { stories: 0, why: 'no side story is asked. The script gives it none; One Tap and Mrs Yiu are there instead' },
@@ -30,8 +31,11 @@ export const AGREED = {
   12: { stories: 0, why: 'no side story is asked. The script gives it none. (If one is found for it after all, this line goes)' },
   13: { ways: 1, why: 'one way on foot is enough. The station is a secret, behind the warm wall; its second way, mission 11\'s path, comes with the next join of the city' },
   14: { stories: 0, why: 'no side story is asked. The script gives it none; it gets a small evening happening of its own instead, which is not counted here' },
-  23: { ways: 1, stories: 0, why: 'one way on foot is enough, the stair up from the Hanging Village. And no side story is asked: the script gives it none. The Tenth Family plays in a freight yard 350 m below it' },
+  21: { head: 'mak', until: 'mission 18', why: 'its head, Mak, waits for mission 18: his place lies behind the tower\'s gate, which that mission opens, and his last line tells how it is got through' },
+  23: { head: 'fung', until: 'the ending', ways: 1, stories: 0, why: 'its head, Fung, waits for the ending, which her quarrel gives away. One way on foot is enough, the stair up from the Hanging Village. And no side story is asked: the script gives it none. The Tenth Family plays in a freight yard 350 m below it' },
 };
+/** A head whose district is not one of the 24: by his own name */
+export const APART = { kwok: { until: 'mission 15', why: 'Kwok of the Carp waits for mission 15, which his quarrel is about, and the Carp is not in the city' } };
 /** what is missing, from the numbers alone: [for "open", for "finished"] */
 export function lacks(d) {
   const less = AGREED[d.number] ?? {}, open = [], end = [], want = (list, has, least, what, many = `${what}s`) => { if (has < least) list.push(least === 1 ? what : `${least - has} ${least - has === 1 ? what : many}`); };
@@ -43,7 +47,7 @@ export function lacks(d) {
   want(open, d.views, 1, 'viewpoint'); want(open, d.finds, 6, 'find'); if (d.hours !== null) want(open, d.hours, 1, 'people who come and go by the hour');
   if (d.share) end.push(...d.share); else {
     if (d.number !== HOMELY) {
-      if (d.head !== 'open') end.push({ closed: 'its head: fight written, still shut', rules: 'its head: rules written, not in the city', body: 'its head: a body, no fight here' }[d.head] ?? 'its head');
+      if (d.head !== 'open' && !less.head) end.push({ closed: 'its head: fight written, still shut', rules: 'its head: rules written, not in the city', body: 'its head: a body, no fight here' }[d.head] ?? 'its head');
       want(end, d.camps, 3, 'camp'); end.push('3 camps that take something from the head\'s fight');
     }
     end.push('40 finished rooms', '3 named people with a day of their own', 'the hidden climb', 'the card\'s 8 lines', `districts/${d.id}/share.json, which says all of these`);
@@ -80,6 +84,8 @@ export function tales(stories, last, inside = null) {
 }
 /** An open district that nobody can get to. `reach`: the mission after which he first can, by a stop he has been told of or on foot from a place he can get to; null: never */
 export const cutOff = (d) => (d.open && !d.reached ? `REACH: nobody can get here${d.reach === null ? ' (no stop that `known` in its chart.json tells of, no open way from a neighbour)' : ` before mission ${d.reach} is done`}` : null);
+/** the heads that wait, and for what: not missing */
+export const waiting = () => `Heads that wait, as agreed: ${[...Object.values(AGREED).filter((a) => a.head), ...Object.entries(APART).map(([head, a]) => ({ head, ...a }))].map((a) => `${a.head} (until ${a.until})`).join(', ')}.`;
 export function sheet(d) {
   const [open, end] = lacks(d), list = (all) => (all.length ? [...new Set(all)].join(', ') : 'none'), n = (k, one, many = `${one}s`) => `${k} ${k === 1 ? one : many}`;
   return [`D${d.number} ${d.name} (${d.id}), ${d.open ? 'open' : 'shut'}`, ...(cutOff(d) ? [`  ${cutOff(d)}`] : []),
@@ -182,6 +188,7 @@ if (import.meta.main) {
     if (some.length) console.log(`After mission ${after}, with the open edits of this folder.\n\n${some.map(sheet).join('\n\n')}\n\n${NOT}`);
     if (some.length > 1) console.log(`Open, and nobody can get there: ${some.filter(cutOff).map((d) => (d.reach === null ? d.name : `${d.name} (before mission ${d.reach})`)).join(', ') || 'none'}.`);
     if (some.length > 1) console.log(`Nothing countable missing for "open": ${some.filter((d) => !lacks(d)[0].length).map((d) => d.name).join(', ') || 'none'}.`);
+    if (some.length > 1) console.log(waiting());
     if (some.length > 1) console.log(tales(stories, last, inside));
     for (const w of wrong) console.log(`! missions: ${w}`);
   }

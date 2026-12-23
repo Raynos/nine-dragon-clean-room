@@ -2,7 +2,7 @@
 // district also says how one gets there. (On 23 December 2026 Riverside was open for half an hour, with no way on foot and a stop that nobody was told of.)
 import { expect, it } from 'vitest';
 // @ts-expect-error: a tool, without types
-import { count, cutOff, ends, lacks, met, sheet, tales } from '../../tools/zone/bar.mjs';
+import { AGREED, APART, count, cutOff, ends, lacks, met, sheet, tales, waiting } from '../../tools/zone/bar.mjs';
 
 const full = { id: 'made-up', number: 6, name: 'Made Up', open: true, stops: 1, camps: 2, patrols: 1, elites: 1, rares: [], jobs: 2, quiet: 1, stories: ['one'], soon: [], shops: ['trader'], food: ['tea'], plays: ['race'], views: 1, finds: 6, ways: ['a', 'b'], later: [], people: 12, hours: 3, missions: [], head: 'closed', reach: 0, reached: true, wrong: [] };
 
@@ -22,6 +22,12 @@ it('asks one way of two districts and no story of four, and says why', () => {
   expect(lacks({ ...one, number: 23 })[0]).toEqual([]);
   for (const number of [5, 7, 12]) expect(lacks({ ...none, number })[0]).toEqual([]);
   expect(lacks({ ...one, ways: [] })[0]).toEqual(['way in on foot']); expect(sheet(one)).toMatch(/agreed .*one way.*\n  finished   \S/); expect(sheet(none)).toMatch(/agreed .*no side story/);
+});
+it('names the heads that wait as waiting, not as missing, and none of them stands open in the city', () => {
+  const d = { ...full, number: 21, head: 'closed' }; expect(lacks(d)[1].join()).not.toMatch(/its head/); expect(lacks({ ...d, number: 6 })[1].join()).toMatch(/its head/); expect(sheet(d)).toMatch(/agreed .*Mak, waits for mission 18/);
+  expect(waiting()).toMatch(/mak \(until mission 18\), fung \(until the ending\), kwok \(until mission 15\)/);
+  const files = import.meta.glob<string>('../../src/zone/open/*.ts', { eager: true, query: '?raw', import: 'default' }), heads = [...Object.values(AGREED as Record<string, { head?: string }>).flatMap((a) => a.head ?? []), ...Object.keys(APART)];
+  for (const id of heads) { const text = files[`../../src/zone/open/${id}.ts`]; if (text !== undefined) expect(text, `${id} waits: see AGREED in tools/zone/bar.mjs`).toMatch(/\bclosed: true\b|\bopen(: |\()/); }
 });
 it('names a way that a later mission opens, and does not count it', () => {
   const d = { ...full, ways: ['a'], later: ['b (after mission 17)'] }; expect(lacks(d)[0]).toEqual(['1 way in on foot']); expect(sheet(d)).toMatch(/not counted yet: b \(after mission 17\)/);
