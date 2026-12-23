@@ -6,9 +6,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, ahead, answered, follows, helps, home, portOf, queue, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, ahead, answered, follows, heavy, helps, home, portOf, queue, rounds, wanted, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
+
+test('begins a browser anew over 5 GB each, and makes room while a heavy run of the lead\'s waits first', () => {
+  expect([heavy(4.9, 1), heavy(5.1, 1), heavy(9.9, 2), heavy(10.1, 2), heavy(5.1, 0)]).toEqual([false, true, false, true, true]);
+  const at = join(mkdtempSync(join(tmpdir(), 'stills-wants-')), 'wants.txt'); expect(wanted(at)).toBe(false); writeFileSync(at, JSON.stringify([1000, 7])); expect([wanted(at, 1_010_000), wanted(at, 1_030_000)]).toEqual([true, false]);
+});
 
 test('puts the moments of all who want the same page into one order, and opens it once', () => {
   const [one, ...more] = rounds([wish('a', 'page=/one/?at=dark', 'go=1', 'shot=/t/a1.png', 'go=2', 'shot=/t/a2.png'), wish('b', 'page=/one/?at=dark', 'go=1.5', 'shot=/t/b.jpg')]);

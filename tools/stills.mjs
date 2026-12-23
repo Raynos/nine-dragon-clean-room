@@ -159,26 +159,32 @@ const free = () => Number(spawnSync('/usr/sbin/sysctl', ['-n', 'kern.memorystatu
 /** GB this run and its browser hold, as the line measured them in the last seconds (tools/ship/room.py); 0 when it did not */
 const holds = () => { const is = read(join(temp, 'nine-dragon-room/holds.txt')); return is && Date.now() / 1000 - is[0] < 30 ? is[1][process.env.STILLS_SEAT ?? String(process.pid)]?.[0] ?? 0 : 0; };
 
+/** GB a browser may hold. Above it, it begins anew between two pictures (the lead, 22 December 23:05). The line measures them only together, so it is so much for each that is open */
+export const heavy = (held, open) => held > 5 * Math.max(1, open);
+/** does a heavy run that the lead put first wait for memory? Its waiter writes so every few seconds (tools/ship/room.py). Then one browser goes on, and the others are closed after their picture */
+export const wanted = (at = process.env.STILLS_WANTS ?? join(temp, 'nine-dragon-room/wants.txt'), now = Date.now()) => { const is = read(at); return !!is && now / 1000 - is[0] < 20; };
+
 /** the run that has its place in the line: serves all wishes, also those that come while it is at it */
 async function take() {
   const other = read(taker); if (other?.in && other.pid !== process.pid && alive(other.pid)) return;   // (two at once would share one browser)
   write(taker, { pid: process.pid, in: true });
-  let last = Date.now(); const busy = new Set(), going = new Set(); let newest = 0;   /* (when a browser was last begun: its memory shows only after a while) */ const ends = Date.now() + 3 * 3600_000, own = statSync(import.meta.filename).mtimeMs, changed = () => { try { return statSync(import.meta.filename).mtimeMs !== own; } catch { return false; } }; for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
+  let last = Date.now(), renewed = 0; const busy = new Set(), going = new Set(), open = new Set(), full = () => Date.now() - renewed > 12_000 /* (the line measures every eight) */ && heavy(holds(), open.size + others().length); let newest = 0;   /* (when a browser was last begun: its memory shows only after a while) */ const ends = Date.now() + 3 * 3600_000, own = statSync(import.meta.filename).mtimeMs, changed = () => { try { return statSync(import.meta.filename).mtimeMs !== own; } catch { return false; } }; for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
   // (a changed tool begins at once in the same place of the line, beside this run, and gets each browser when that is through with its wish: once all waited for one that slept)
   let next = null; const renew = () => { if (next || !changed() || Date.now() > ends) return; next = new Promise((yes) => { write(taker, { pid: process.pid }); const run = spawn(process.execPath, [import.meta.filename, '--take'], { stdio: 'inherit', env: { ...process.env, STILLS_SEAT: process.env.STILLS_SEAT ?? String(process.pid) } }); process.on('exit', () => run.kill()); run.on('exit', yes); }); };
   const look = setInterval(renew, 1000);
   const lane = async (n) => { while (others().some((l) => l.n === n)) await pause(.3); const at = (wishes) => write(laneOf(n), { n, pid: process.pid, wishes }); at([]);
-    const ab = await browser(n); let opened = 0, bare = true, turn = 0, kept = null; try {
+    const own_ = await browser(n), ab = async (...what) => { if (what[0] === 'close') { open.delete(n); renewed = Date.now(); } else if (what[0] === 'open') open.add(n); return own_(...what); }; let opened = 0, bare = true, turn = 0, kept = null; try {
     while (busy.size || others().length || Date.now() - last < IDLE * 1000) {
       if (Date.now() > ends || changed()) break;
       if (readdirSync(temp).some((name) => /^nine-dragon-held-\d+\.json$/.test(name))) { last = Date.now(); await pause(1); continue; }   // (a quiet window is open: tools/quiet-window.mjs)
       const theirs = new Set(others().flatMap((l) => l.wishes)), some = queue(waiting().filter((w) => !busy.has(w.id) && !theirs.has(w.id)), read(join(folder, 'first.json')), !n && turn % 2);
-      const next = kept && kept.times < 4 ? some.find((w) => follows(kept, w)) : null; if (kept && !next) { kept = null; await ab('fresh'); continue; }
-      if (!next && (!some.length || !helps(n - others().filter((l) => l.n < n).length /* (one that the run before still has does not count) */, some.length, n > 1 ? free() : 100, n > 1 ? holds() : 0, opened > 0) || (n > 1 && !opened && Date.now() - newest < 15_000))) {
+      if (n && opened && wanted()) { opened = 0; bare = true; kept = null; await ab('close').catch(() => ''); continue; }
+      const next = kept && kept.times < 4 && !full() ? some.find((w) => follows(kept, w)) : null; if (kept && !next) { kept = null; await ab('fresh'); continue; }
+      if (!next && (!some.length || (n && wanted()) || !helps(n - others().filter((l) => l.n < n).length /* (one that the run before still has does not count) */, some.length, n > 1 ? free() : 100, n > 1 ? holds() : 0, opened > 0) || (n > 1 && !opened && Date.now() - newest < 15_000))) {
         // (nobody asks: the page goes, so that it draws nothing, and after every fifteen the browser too, which gives its memory back)
         if (!bare && Date.now() - last > 3000) { bare = true; if (opened >= 15 || n > 1) { opened = 0; await ab('close').catch(() => ''); } }
         await pause(.4); continue;
-      } bare = false; if (!opened) newest = Date.now(); if (!next && (++opened > 25 || holds() > Math.min(17, 5 * (going.size + 1)))) { opened = 1; await ab('close').catch(() => ''); }
+      } bare = false; if (!opened) newest = Date.now(); if (!next && (++opened > 25 || full())) { opened = 1; await ab('close').catch(() => ''); }
       if (some.some((w) => !/^https?:/.test(w.page)) && !(await home())) await shared(PORT);
       const round = rounds(next ? [next] : some)[0], began = Date.now(); if (round.wishes.some((w) => busy.has(w.id) || !existsSync(join(folder, `wish-${w.id}.json`)))) continue;   /* (taken, or no longer asked for, while this browser was closing) */ let shown = 0; going.add(n); turn++; for (const w of round.wishes) busy.add(w.id); at(round.wishes.map((w) => w.id)); const said = Object.fromEntries(round.wishes.map((w) => [w.id, []])), all = (line) => { for (const w of round.wishes) said[w.id].push(line); }; let ok = true;
       // (what goes on after the limit has no browser any more: `hers` refuses, and the one that slept is closed)
