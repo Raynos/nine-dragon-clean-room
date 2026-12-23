@@ -32,6 +32,7 @@ describe('where the tables stand', () => {
     const seen = h.look(dice)!; expect(seen).toHaveLength(3); expect(h.looks).toBe(false); expect(h.look(dice)).toBeNull();
     // (closing the page gives him no other look, and no other dice)
     const again = new House(nightPart.read(JSON.parse(JSON.stringify(night))), e, clock); expect(again.look(dice)).toBeNull(); const r = again.bet(dice, 'big', LEAST); expect(typeof r === 'string' ? r : r.thrown).toEqual(seen);
-    expect(new House(nightPart.fresh(), new Earner(personPart.fresh()), clock).look(dice)).toBeNull();
+    // (nor does a man look who has too little to bet)
+    const poor = new Earner(personPart.fresh()); poor.person.coins = 0; expect(new House(nightPart.fresh(), poor, clock).look(dice)).toBeNull();
   });
 });

@@ -104,7 +104,7 @@ describe('a bout', () => {
     const a = await bout(6, { strong: true });
     a.run(200, () => a.b.wave === 1); a.run(9, () => a.b.state === 'fight');
     const coins = a.b.purse.coins, again = arenaPart.read(JSON.parse(JSON.stringify(a.saved))), b = await bout(6, { saved: again });
-    expect(coins).toBeGreaterThan(0); expect(b.e.person.coins).toBe(coins); expect(again.purse).toBe(null); expect(b.b.wave).toBe(0);
+    expect(coins).toBeGreaterThan(0); expect(b.e.person.coins - personPart.fresh().coins).toBe(coins); expect(again.purse).toBe(null); expect(b.b.wave).toBe(0);
   }, 60_000);
   it('five waves are a win: a prize once a day', async () => {
     const a = await bout(3, { strong: true });
