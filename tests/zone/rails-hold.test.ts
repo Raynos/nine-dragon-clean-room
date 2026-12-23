@@ -37,7 +37,7 @@ const LEAPS = 3;
 /** Open, and their edges are not laid yet: said aloud, and not red. Whoever lays them takes the name out; a name too many does no harm */
 const OWED: readonly string[] = [];
 /** Open, and somewhere a floor is drawn that holds nobody (23 December 2026, first count): said, and not red. Whoever mends the last place of one takes its name out */
-const HOLLOW: readonly string[] = ['dragon-gate', 'drowned-market', 'hanging-village', 'kitchen-line', 'red-door', 'sparrow-town', 'the-well', 'west-market'];
+const HOLLOW: readonly string[] = ['dragon-gate', 'drowned-market', 'hanging-village', 'red-door', 'sparrow-town', 'the-well', 'west-market'];
 /** m round the district's box that stand as well */
 const ROUND = 25, { env } = process, path = env.CITY ?? `.vite/films/${now.file.split('/').pop()!}`, EDGES = 'src/zone/city/edges', DIR = `${EDGES}/${now.city}`, only = env.ONLY?.split(',');
 const rows: Record<string, readonly Row[]> = Object.fromEntries((existsSync(DIR) ? readdirSync(DIR) : []).map((f) => [f.replace('.json', ''), JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as Row[]]));

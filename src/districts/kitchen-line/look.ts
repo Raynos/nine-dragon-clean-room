@@ -38,8 +38,10 @@ export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   }
   const train = new Passing(), lock = new Lock(); all.push(train.group, lock.group);
   // (the paving is damp under every roof, and the cooks' lamps draw their lines in it: 16 of them, first those of the stalls)
-  const cooks = [...STALLS, ...STANDS].map((s) => at(s, 0, 1, 2)), near = (l: Lamp): number => Math.min(...cooks.map(([x, , z]) => Math.hypot(l.at[0] - x, l.at[2] - z))) + (l.at[1] > 254 ? 99 : 0), damp = lines(drawn.lamps.filter((l) => l.kind === 'lamp').sort((a, b) => near(a) - near(b)).slice(0, 16));
-  return { ...drawn, look: { ...drawn.look!, damp }, things: all, zone,
+  const cooks = [...STALLS, ...STANDS].map((s) => at(s, 0, 1, 2)), near = (l: Lamp): number => Math.min(...cooks.map(([x, , z]) => Math.hypot(l.at[0] - x, l.at[2] - z))) + (l.at[1] > 254 ? 99 : 0), damp = lines(drawn.lamps.filter((l) => l.kind === 'lamp').sort((a, b) => near(a) - near(b)).slice(0, 16).map((l) => ({ ...l, colour: [l.colour[0], l.colour[1] * 0.68, l.colour[2] * 0.45] as const, power: l.power * 0.25, wide: 0.1 })));
+  // (the bracket lamp before the painting and the white one beside it washed it out)
+  const lamps = drawn.lamps.map((l) => (l.kind === 'lamp' && Math.abs(l.at[1] - 252.7) < 0.2 && Math.hypot(l.at[0] + 153.4, l.at[2] + 64.5) < 1.8 ? { ...l, power: l.power * 0.35 } : l));
+  return { ...drawn, look: { ...drawn.look!, damp }, lamps, things: all, zone,
     shows(name, how) { if (name === 'train' && how === 'comes') train.comes(); else if (name === 'tap') lock.group.visible = how !== 'open'; else return false; return true; },
     draw: (dt, eye) => { train.step(dt); stood.see(eye); }, end: () => { train.end(); lock.end(); } };
 }

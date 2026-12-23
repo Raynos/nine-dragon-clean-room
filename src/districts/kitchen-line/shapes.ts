@@ -4,6 +4,7 @@ import type { Block } from '../../look/kit/block';
 import type { Paint } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import { streetShapes } from '../../look/street/look';
+import { edge } from '../../zone/city/edges';
 import type { Shapes } from '../../zone/city/shapes';
 import { stool } from '../../zone/stories/things';
 import { again, Paving, railSolid, ROOF, RUST, STAINED, WALL } from './again';
@@ -48,7 +49,7 @@ function also(b: Block): void {
   // the homes over the gate, on all sides but the one that touches its neighbour
   facade(b, { left: [-164.1, -18.05], right: [-173.1, -18.05], from: TOPS.homes, top: TOPS.low, seed: 31 }); facade(b, { left: [-173.1, -5.95], right: [-164.1, -5.95], from: TOPS.homes, top: TOPS.low, seed: 32 }); facade(b, { left: [-173.15, -18], right: [-173.15, -6], from: TOPS.homes, top: TOPS.low, seed: 33 });
   // and the blocks' ends, which look on to the lanes between them
-  facade(b, { left: [-164.1, 4.55], right: [-173.1, 4.55], from: FOOT, top: TOPS.low, seed: 34 });  facade(b, { left: [-161.55, -18], right: [-161.55, -6], from: FOOT, top: TOPS.low, seed: 37 }); facade(b, { left: [-161.5, -5.95], right: [-152.5, -5.95], from: FOOT, top: TOPS.low, seed: 38 }); facade(b, { left: [-173.1, 16.65], right: [-164.1, 16.65], from: FOOT, top: TOPS.low, seed: 39 }); facade(b, { left: [-195, 16.65], right: [-185.95, 16.65], from: FOOT, top: TOPS.high, seed: 40 });
+  facade(b, { left: [-164.1, 4.55], right: [-173.1, 4.55], from: FOOT, top: TOPS.low, /* (with 34 a cloth hung before the face of whoever talks there) */ seed: 234 });  facade(b, { left: [-161.55, -18], right: [-161.55, -6], from: FOOT, top: TOPS.low, seed: 37 }); facade(b, { left: [-161.5, -5.95], right: [-152.5, -5.95], from: FOOT, top: TOPS.low, seed: 38 }); facade(b, { left: [-173.1, 16.65], right: [-164.1, 16.65], from: FOOT, top: TOPS.low, seed: 39 }); facade(b, { left: [-195, 16.65], right: [-185.95, 16.65], from: FOOT, top: TOPS.high, seed: 40 });
   facade(b, { left: [-185.95, 4.55], right: [-195, 4.55], from: FOOT, top: TOPS.high, seed: 35 }); facade(b, { left: [-195, -5.95], right: [-185.95, -5.95], from: FOOT, top: TOPS.high, seed: 36 });
   // the gate's beam says where one is, from both sides, and lanterns hang under it
   for (const [z, turn] of [[-18.1, 180], [-5.9, 0]] as const) { b.draw('board', [-168.6, 255.5, z], turn, { seed: 5, wide: 6, high: 1.1, sign: 'restaurant', open: true }); for (const x of [-171.9, -165.3]) b.draw('sign', [x, 255.3, z], turn, { seed: Math.abs(Math.round(x)), high: 1.7, open: true }); }
@@ -64,8 +65,8 @@ function also(b: Block): void {
   arrows(b); lineMap(b);
   // light that reaches the ground: before the shops, in the gate, and in the lane under the rails
   for (const [x, y, z, power] of [[-157, 2.7, -20.2, 34], [-175, 2.7, 8, 34], [-175, 2.7, 13.6, 34], [-184.2, 2.7, 8, 30], [-184.2, 2.7, 13.6, 30], [-184.2, 2.7, -12, 30], [-168.6, 4.4, -14.6, 44], [-169.8, 4.4, -9.4, 44], [-174, 3.4, -3, 34], [-180, 3.4, -1.6, 34], [-162.4, 3.2, -27.4, 34], [-157, 3.2, -31.4, 34], [-152.6, 3.4, -41.6, 38], [-158, 3.2, -40, 34]] as const) b.walls.lamp({ at: [x, FOOT + y, z], colour: [1, 0.7, 0.4], power, reach: 11, kind: 'lamp' });
-  // a knee-high wall where the low roofs end over a drop
-  for (const [x0, z0, x1, z1] of PARAPETS) { const l = Math.hypot(x1 - x0, z1 - z0), turn = Math.atan2(-(z1 - z0), x1 - x0) / RAD; b.walls.at([(x0 + x1) / 2, TOPS.low, (z0 + z1) / 2], turn, () => { b.walls.box([-l / 2, 0, -0.09], [l / 2, 0.5, 0.09], WALL, { bevel: 0.03 }); b.walls.box([-l / 2, 0.5, -0.13], [l / 2, 0.57, 0.13], STAINED, { bevel: 0.02 }); }); }
+  // a low wall where the low roofs end over a drop
+  for (const [x0, z0, x1, z1] of PARAPETS) { const l = Math.hypot(x1 - x0, z1 - z0), turn = Math.atan2(-(z1 - z0), x1 - x0) / RAD; b.walls.at([(x0 + x1) / 2, TOPS.low, (z0 + z1) / 2], turn, () => { b.walls.box([-l / 2, 0, -0.09], [l / 2, 0.65, 0.09], WALL, { bevel: 0.03 }); b.walls.box([-l / 2, 0.65, -0.13], [l / 2, 0.72, 0.13], STAINED, { bevel: 0.02 }); }); }
   // two bulbs under an enamel shade: on a bracket over the stools by the noodle wall, and on a post by the round tank on the gate's roof
   for (const [[x, y, z], [u, w], power] of BULBS) {
     b.walls.tube([[x, y, z], [u, y + 0.12, w]], 0.022, RUST, 6); b.walls.tube([[u, y + 0.12, w], [u, y, w]], 0.05, RUST, 8, true); b.walls.tube([[u, y, w], [u, y - 0.08, w]], 0.19, SHADE, 12, true); b.walls.tube([[u, y - 0.18, w], [u, y - 0.08, w]], 0.055, { scan: 'plain', tint: [1, 0.74, 0.42], glow: 0.9 }, 7, true);
@@ -102,7 +103,10 @@ function also(b: Block): void {
 const BEYOND = [[[-147.2, -36.6], [-139.4, -39.2], [-132.2, -46.6], [-140.6, -57.4]], [[-132.2, -46.6], [-119, -62.6], [-126.4, -73.4], [-140.6, -57.4]], [[-119, -62.6], [-105.4, -76.6], [-111.6, -88], [-126.4, -73.4]], [[-139.5, -64], [-124.4, -75.6], [-128.6, -80], [-142, -79.6]], [[-150.6, -70.5], [-139.5, -64], [-142, -79.6], [-151.6, -78.6]]] as const;
 const LEFT = [['lampPost', -132.6, -50.6, 215, 6], ['lampPost', -121.8, -62.4, 215, 3], ['cart', -130.2, -54.4, 40, 14], ['crates', -134.4, -49.4, 45, 2], ['crates', -128.4, -55.8, 60, 5], ['gas', -133.2, -49.8, 0, 7], ['basket', -129.2, -56.9, 0, 12], ['carton', -127.2, -57.2, 20, 9], ['cistern', -124.6, -60, 45, 4], ['cistern', -126.4, -58.4, 45, 11], ['pot', -122.6, -61.4, 0, 6], ['crates', -138.8, -76.8, 0, 4], ['pot', -129.4, -77, 0, 9]] as const;
 const SHADE: Paint = { scan: 'metal-green', tint: [0.9, 1, 0.9], grime: 0.6, wet: 0.5 };
-/** from, to (x, z) */ const PARAPETS = [[-173, -17.88, -164, -17.88], [-172.88, -17.9, -172.88, -16.9], [-173, -6.12, -164, -6.12], [-173, 16.38, -164, 16.38], [-172.88, 16.4, -172.88, 15.4]] as const;
+/** from, to (x, z): round the gate's roof and the valley house's, which are one; and round the southern one, open to the square, where the ring over the street lands */
+const PARAPETS = [[-173, -17.88, -162.9, -17.88], [-163.1, -17.5, -151.3, -17.5], [-151.4, -17.6, -151.4, -6], [-173, -6.12, -151.3, -6.12], [-172.88, -17.9, -172.88, -16.9], [-173, 16.38, -162.9, 16.38], [-163, 5.2, -163, 16.5], [-172.88, 16.4, -172.88, 15.4]] as const;
+/** the roofs as wide as they are drawn, eaves and all (x and z from, to), and the ridge of the low house in the north: what the city has under them is a metre less on every side */
+const DECKS = [[-174.2, -162.55, -19.1, -4.9, 269.42], [-162.65, -151.1, -17.7, -4.9, 269.42], [-172.8, -162.7, 4.6, 18, 269.42], [-165.5, -164.5, -45.65, -44.95, 256.28]] as const;
 /** the post by the tank on the gate's roof: x, z */ const MAST = [-171.6, -13.6] as const;
 /** a bracket's foot, where its lamp hangs (x, z), and how bright */
 const BULBS = [[[-169.5, FOOT + 2.9, 4.75], [-169.5, 2.9], 40], [[MAST[0], TOPS.low + 3.2, MAST[1]], [-169.9, -14.3], 60]] as const;
@@ -122,7 +126,11 @@ export const shapes: Shapes = () => {
   for (const s of STANDS.slice(0, 4)) { const [x, , z] = at(s, 0.2, -2.1), h = s.turn * RAD / 2; stalls.push({ x, y: FOOT + 0.6, z, hx: 1.4, hy: 0.6, hz: 0.38, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }); }
   for (const [x, z] of TABLES) stalls.push({ x, y: FOOT + 0.4, z, hx: 0.36, hy: 0.4, hz: 0.36, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
   for (const [x, z] of POSTS) stalls.push({ x, y: FOOT + 1.6, z, hx: 0.14, hy: 1.6, hz: 0.14, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
-  for (const [x0, z0, x1, z1] of PARAPETS) stalls.push({ x: (x0 + x1) / 2, y: TOPS.low + 0.28, z: (z0 + z1) / 2, hx: Math.abs(x1 - x0) / 2 + 0.1, hy: 0.28, hz: Math.abs(z1 - z0) / 2 + 0.1, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
+  for (const [x0, z0, x1, z1] of PARAPETS) stalls.push({ x: (x0 + x1) / 2, y: TOPS.low + 0.36, z: (z0 + z1) / 2, hx: Math.abs(x1 - x0) / 2 + 0.1, hy: 0.36, hz: Math.abs(z1 - z0) / 2 + 0.1, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
+  // (behind the southern one it goes 24 m down: nobody leaps over it by mistake. tools/zone/rails.mjs lays those over the others)
+  // (their unseen edges are laid here: the eaves stand out past the walls, so tools/zone/rails.mjs sees no drop behind them. An edge holds only whoever comes from behind it: each looks out over its drop)
+  for (const [x0, z0, x1, z1] of PARAPETS) stalls.push(edge([(x0 + x1) / 2, TOPS.low + 0.72, (z0 + z1) / 2, Math.hypot(x1 - x0, z1 - z0) / 2 + 0.1, 8, x0 === x1 ? (x0 < -170 ? -90 : 90) : z0 < -17 ? 180 : 0]) as (typeof stalls)[number]);
+  for (const [x0, x1, z0, z1, top] of DECKS) stalls.push({ x: (x0 + x1) / 2, y: top - 0.15, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: 0.15, hz: (z1 - z0) / 2, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
   stalls.push({ x: MAST[0], y: TOPS.low + 1.6, z: MAST[1], hx: 0.06, hy: 1.6, hz: 0.06, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
   // (the cooks on the roofs)
   for (const [x, z, turn] of ROOFS) { const h = turn * RAD / 2; stalls.push({ x: x + Math.sin(turn * RAD) * 0.5, y: TOPS.low + 0.52, z: z + Math.cos(turn * RAD) * 0.5, hx: 1.5, hy: 0.5, hz: 0.5, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }); }

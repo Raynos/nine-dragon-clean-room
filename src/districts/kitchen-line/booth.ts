@@ -8,7 +8,7 @@ import { FOOT } from './card';
 import { at, type Stand } from './where';
 
 const RAD = Math.PI / 180, TIMBER: Paint = { scan: 'wood-planks', tint: [0.34, 0.24, 0.17], grime: 0.6, wet: 0.35 }, PLANKS: Paint = { scan: 'wood-planks', tint: [0.2, 0.15, 0.12], grime: 0.7, wet: 0.4 };
-const CREAM = dyed([0.72, 0.52, 0.31], { grime: 0.35 }), PAPER: Paint = { scan: 'plain', tint: [1, 0.62, 0.2], glow: 0.85 }, IRON = plain([0.05, 0.035, 0.03], { grime: 0.5, wet: 0.4 });
+const CREAM = dyed([0.72, 0.52, 0.31], { grime: 0.35 }), PAPER: Paint = { scan: 'plain', tint: [1, 0.4, 0.075], glow: 0.3 }, IRON = plain([0.05, 0.035, 0.03], { grime: 0.5, wet: 0.4 });
 /** the two cloths, by turns: red and teal */ const DYES = [plain([0.34, 0.045, 0.02], { grime: 0.35 }), plain([0.03, 0.12, 0.1], { grime: 0.35 })] as const;
 
 /** Four posts, beams, a ridge, and the cloth over it: 15 stripes, a scalloped edge before and behind. Three lanterns and their light hang under the front beam */
@@ -55,7 +55,7 @@ export function lineMap(b: Block): void {
 }
 export const mapSolid: Solid = { x: MAP.x, y: FOOT + 1.8, z: MAP.z, hx: HALF + 0.09, hy: 1.8, hz: 0.1, rot: { x: 0, y: Math.sin(MAP.turn * RAD / 2), z: 0, w: Math.cos(MAP.turn * RAD / 2) }, tone: 'wall' };
 
-const OCHRE = plain([0.56, 0.26, 0.035], { grime: 0.8, wet: 0.3 }), PALE = plain([0.5, 0.33, 0.13], { grime: 0.85, wet: 0.3 }), chance = (i: number, k: number): number => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+const OCHRE = plain([0.56, 0.26, 0.035], { grime: 0.8, wet: 0.3 }), PALE = plain([0.6, 0.42, 0.18], { grime: 0.4, wet: 0.3 }), chance = (i: number, k: number): number => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
 /** Paint on stone in small flakes, `gone` of them worn away (0 to 1). `has`: is there paint, so far along and across */
 function flakes(w: W, from: readonly [number, number], turn: number, long: number, wide: number, size: readonly [number, number], gone: number, paint: Paint, has: (u: number, v: number) => boolean = () => true): void {
   const n = Math.max(1, Math.round(long / size[0])), m = Math.max(1, Math.round(wide / size[1])), l = long / n, k = wide / m;
@@ -69,5 +69,11 @@ function flakes(w: W, from: readonly [number, number], turn: number, long: numbe
 }
 /** the platform's edge: one line all along a railing, half a metre in */
 export function edgeLine(b: Block, [x, z]: readonly [number, number], [u, v]: readonly [number, number]): void { const long = Math.hypot(u - x, v - z), dx = (u - x) / long, dz = (v - z) / long; flakes(b.walls, [x - dz * 0.55, z + dx * 0.55], Math.atan2(dx, dz) / RAD, long, 0.12, [0.14, 0.04], 0.25, OCHRE); }
-/** two arrows on the ground toward the barrier: a shaft, and a head as wide as they are */
-export function arrows(b: Block): void { for (const at of [[-150.1, -37.8], [-148, -38.5]] as const) flakes(b.walls, at, 108.8, 1.2, 0.55, [0.06, 0.04], 0.14, PALE, (u, v) => (u < 0.68 ? Math.abs(v) < 0.1 : Math.abs(v) < (1.2 - u) * 0.53)); }
+/** two arrows on the ground toward the barrier: a shaft and a head, whole but for a chip or two */
+export function arrows(b: Block): void {
+  for (const [i, [x, z]] of ([[-150.1, -37.8], [-148, -38.5]] as const).entries()) b.walls.at([x, FOOT + 0.007, z], 108.8, () => {
+    const flat = (x0: number, x1: number, z0: number, z1: number, u0 = x0, u1 = x1): void => b.walls.quad([x0, 0, z1], [x1, 0, z1], [u1, 0, z0], [u0, 0, z0], PALE);
+    const chip = 0.2 + i * 0.27; flat(-0.1, 0.1, 0, chip); flat(-0.1, 0.045, chip, chip + 0.05); flat(-0.1, 0.1, chip + 0.05, 0.7);
+    flat(-0.012, 0.012, 0.7, 1.2, -0.275, 0.275);
+  });
+}
