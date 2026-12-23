@@ -94,6 +94,15 @@ function sheet(s: Shape, x: number, z: number, w: number, d: number, yaw: number
   });
 }
 
+/** The light they dig by, and lanterns along the cleared way and on the treads. By itself, because the dust wants to know them where nothing of the heap is drawn (the page: that is done in a worker) */
+function lights(s: Shape): void {
+  workLamp(s, 11.9, 0, 16.2, 150, [9.4, 6.9, 12.4]); workLamp(s, BOARDS[1].x + 1.2, top, BOARDS[1].z + 0.6, 200, [2, top + 2.6, -4]); s.lamp({ at: [-9, 7.6, 9], colour: [1, 0.72, 0.46], power: 34, reach: 13, kind: 'lamp' });
+  for (const [x, z] of LANTERNS) {
+    const h = z > till(x) || room(x, z) < 0 ? 0 : heapTop(x, z) ?? 0, y = h < 0.2 ? 0 : h + 0.12;
+    s.tube([[x, y, z], [x, y + 0.3, z]], 0.09, LIT, 8, true); s.tube([[x, y + 0.3, z], [x, y + 0.36, z]], 0.11, IRON, 8, true); s.lamp({ at: [x, y + 0.75, z], colour: [1, 0.6, 0.3], power: 13, reach: 6, kind: 'lamp' });
+  }
+}
+
 function heap(s: Shape): void {
   drawHeap(s, { dark: DARK, old: OLD, brick: BRICK, iron: IRON }, 420, false, till, room);
   // the boards that hold it back along the way: posts, planks with gaps, here and there somebody's door or a sheet of tin
@@ -130,12 +139,7 @@ function heap(s: Shape): void {
   s.at([-7.6, (heapTop(-7.6, 9.6) ?? 0) + 0.3, 9.6], 35, () => s.box([-1.5, -0.47, -0.05], [1.5, 0.47, 0.05], RED, { bevel: 0.02 }), new Quaternion().setFromEuler(new Euler(-0.75, 0, 0.3)));
   sheet(s, 18.2, 12.5, 1.7, 1.1, 8, 0.42); sheet(s, 20, 13, 1.5, 1.2, -12, 0.5);
   rooms(s, 15.98, -0.4, 6.6, 18);
-  // the light they dig by, and lanterns along the cleared way and on the treads
-  workLamp(s, 11.9, 0, 16.2, 150, [9.4, 6.9, 12.4]); workLamp(s, BOARDS[1].x + 1.2, top, BOARDS[1].z + 0.6, 200, [2, top + 2.6, -4]); s.lamp({ at: [-9, 7.6, 9], colour: [1, 0.72, 0.46], power: 34, reach: 13, kind: 'lamp' });
-  for (const [x, z] of LANTERNS) {
-    const h = z > till(x) || room(x, z) < 0 ? 0 : heapTop(x, z) ?? 0, y = h < 0.2 ? 0 : h + 0.12;
-    s.tube([[x, y, z], [x, y + 0.3, z]], 0.09, LIT, 8, true); s.tube([[x, y + 0.3, z], [x, y + 0.36, z]], 0.11, IRON, 8, true); s.lamp({ at: [x, y + 0.75, z], colour: [1, 0.6, 0.3], power: 13, reach: 6, kind: 'lamp' });
-  }
+  lights(s);
 }
 
 /** the heap's triangles in the city's metres, as they are drawn, every corner once */
@@ -155,19 +159,21 @@ let noise: ReturnType<typeof bakeNoise> | undefined;
 /** where it still smokes: from its cracks, slowly, in the light of the lamps beside it */
 const DUST: readonly Steam[] = Array.from({ length: 16 }, (_, i): Steam => { const x = -11 + 22 * hash2(i, 61), z = -5 + 15 * hash2(i, 62); return { at: city(x, (heapTop(x, z) ?? 0) + 0.1, z), high: 3.5 + 4 * hash2(i, 63), wide: 1.5 + 1.3 * hash2(i, 64), thick: 0.2 + 0.18 * hash2(i, 65) }; });
 
+/** where the heap's lamps hang, in the city's metres, without drawing it */
+export const lamps = (): readonly Lamp[] => { const s = new Shape(); s.at(city(0, 0, 0), ALONG.turn, () => lights(s)); return s.lamps; };
+
 export const fallen = (): { draw(b: Block): void; solids: Solid[]; begin(game: Game): Extra } => {
-  const treads = steps(HILL); let lamps: readonly Lamp[] = [];
+  const treads = steps(HILL);
   return {
     draw(b) {
-      const s = b.walls, from = s.lamps.length; s.at(city(0, 0, 0), ALONG.turn, () => heap(s));
+      const s = b.walls; s.at(city(0, 0, 0), ALONG.turn, () => heap(s));
       treads.forEach((t, i) => { s.at([t.x, t.y, t.z], 0, () => s.box([-t.hx, -t.hy, -t.hz], [t.hx, t.hy, t.hz], i % 4 === 1 ? OLD : WOOD, { bevel: 0.015, shift: i }), new Quaternion(t.q.x, t.q.y, t.q.z, t.q.w)); });
-      lamps = s.lamps.slice(from);
     },
     solids: [...treads.map(({ q, ...t }): Solid => ({ ...t, rot: q, tone: 'floor' })), ...BOARDS.map(({ x, y, z, wide, deep }) => box(x - wide / 2, x + wide / 2, y - 0.12, y, z - deep / 2, z + deep / 2, 'floor')), ...inside(),
       // (the theatre's raft was the floor of the way to the lane too, and it is gone with the theatre)
       box(-20, 12, -0.5, 0, -12.6, 9.6, 'floor')],
     begin(game) {
-      const { phys } = game.fight, body = phys.addStatic([], ground()), { mesh, time } = steamMesh(DUST, lamps, (noise ??= bakeNoise())); game.scene.add(mesh);
+      const { phys } = game.fight, body = phys.addStatic([], ground()), { mesh, time } = steamMesh(DUST, lamps(), (noise ??= bakeNoise())); game.scene.add(mesh);
       return { draw(dt) { time.value += dt * 0.6; }, stop() { phys.world.removeRigidBody(body); game.scene.remove(mesh); mesh.geometry.dispose(); (mesh.material as { dispose(): void }).dispose(); } };
     },
   };

@@ -2,7 +2,7 @@
 // the treads to its top, and whoever searches there has something under their feet.
 import { beforeAll, expect, it } from 'vitest';
 import { Physics } from '../../src/core/physics';
-import { fallen, ground, searchers, spots } from '../../src/districts/red-door/fallen';
+import { fallen, ground, lamps, searchers, spots } from '../../src/districts/red-door/fallen';
 import { Block } from '../../src/look/kit/block';
 import { ALONG, spot } from '../../src/look/street/where';
 import { Bot } from '../bot';
@@ -40,4 +40,8 @@ it('holds up everybody who searches, and the two spots', () => {
 });
 it('is drawn into the street\'s one block, with its lamps, and light enough', () => {
   const b = new Block(); f.draw(b); let n = 0; b.walls.each(() => { n++; }); expect(b.walls.lamps.length).toBeGreaterThan(7); expect(n).toBeLessThan(45000); expect(n).toBeGreaterThan(8000);
+});
+it('knows its lamps where nothing was drawn, the same as the drawn heap has', () => {
+  const b = new Block(), known = lamps(), key = (l: { at: readonly number[] }) => l.at.map((v) => v.toFixed(2)).join(); f.draw(b); const drawn = new Set(b.walls.lamps.map(key));
+  expect(known.length).toBeGreaterThan(5); for (const l of known) expect(drawn.has(key(l)), key(l)).toBe(true);
 });
