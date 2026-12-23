@@ -147,6 +147,8 @@ export class ShekMind implements Mind {
     const { w } = this, soft = w.wrapped > 0 || this.open > 0 || this.past > 0, share = soft ? SHEK.soft : this.dips !== 0 ? SHEK.walks : SHEK.held;
     // (with the last of the water he keeps the strap between them, and looks at nothing but the sword: only the Wrap opens him, and his own run past whoever is gone)
     const k = w.stage >= 2 && w.wrapped <= 0 && this.past <= 0 ? Math.min(share, SHEK.held) : share;
+    // (what can cost him nothing shows no number: the pipe has to go first, and at the very end only the Wrap is left)
+    if (w.spent) return { amount: 0, poise: 0, knock: 0, blocked: true };
     return { amount: b.amount * k * (b.bolt ? 0.5 : 1), poise: 0, knock: 0, blocked: k <= SHEK.held };
   }
   slips(): boolean { return false; }
@@ -198,6 +200,8 @@ export class ShekFight {
   private floor(): void { this.foe.change(this.blows(), SHEK.pace, Math.ceil(this.foe.maxHp * (1 - this.stage * THIRD)) || 1); }
   /** what to press, while it would do something and he has not learned it yet, or has forgotten it */
   get offer(): { text: string; press: 'heavy' } | null { return this.wound?.met && this.stage > 1 && (this.wraps_ === 0 || this.missed >= 2) ? { text: 'Wrap', press: 'heavy' } : null; }
+  /** cuts are over for this part: something else has to be done */
+  get spent(): boolean { return this.dries || (this.stage === 3 && this.foe.hp <= 1); }
   /** the first part is over for him, and only the water still helps Shek */
   get dries(): boolean { return this.stage === 1 && this.foe.hp <= Math.ceil(this.foe.maxHp * (1 - THIRD)); }
 
