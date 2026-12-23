@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { attribute, frontFacing, mix, normalize, select, transformNormalToView, uniform, vec3 } from 'three/tsl';
 import type { RGB } from '../town/clothes';
+import { fruit, greens } from './produce';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
@@ -56,7 +57,9 @@ function cutHat(): Bit[] {
   return out;
 }
 const slats = (): Bit[] => { const out: Bit[] = [], c = [hex(0x8a6238), hex(0x76522e), hex(0x94703f)]; for (let i = 0; i < 3; i++) { const y = 0.03 + i * 0.085; for (const z of [-0.15, 0.15]) out.push({ g: new THREE.BoxGeometry(0.5, 0.068, 0.014).translate(0, y, z), c: c[i] }); for (const x of [-0.245, 0.245]) out.push({ g: new THREE.BoxGeometry(0.014, 0.068, 0.3).translate(x, y, 0), c: c[(i + 1) % 3] }); } out.push({ g: new THREE.BoxGeometry(0.48, 0.012, 0.29), c: c[1] }); return out; };
-const greens = (): Bit[] => Array.from({ length: 9 }, (_, i) => ({ g: new THREE.IcosahedronGeometry(0.075, 1).scale(1, 0.8, 1).translate(-0.17 + (i % 3) * 0.17, 0.24 + 0.02 * ((i * 7) % 3), -0.09 + Math.floor(i / 3) * 0.09), c: hex([0x6f9a3c, 0xa8c266, 0xd8742a, 0x4f7f34][i % 4]) }));
+/** what has its own colours: at `x`, `y`, `z` */
+const laid = (all: THREE.BufferGeometry[], x: number, y: number, z: number, rough = 0.6): Bit[] => all.map((g) => ({ g: g.translate(x, y, z), c: [1, 1, 1], rough }));
+const load = (): Bit[] => [...[[-0.18, -0.07], [-0.17, 0.08], [-0.04, 0.01], [0.02, 0.09]].flatMap(([x, z], i) => laid(greens(i + 3, 0.1), x, 0.215, z, 0.8)), ...laid(fruit('orange', 5, 0.115, 0.036, 2), 0.13, 0.235, 0)];
 const CHINA: RGB = hex(0xb9b4a6), WOOD: RGB = hex(0x6b4526), POLE: RGB = hex(0xa88a5c), IRON: RGB = hex(0x26262a), STEEL: RGB = hex(0x8d9094), HIDE: RGB = hex(0x3a2a1f);
 const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   umbrella: () => [...([[0, 1], [1, 0.74]] as const).flatMap(([odd, k]): Bit[] => [{ g: canopy(odd, [0, 0.3, 0.62, 0.9]), c: [k, k, k], own: 1, glow: -1, rough: 0.8 }, { g: canopy(odd, [0.9, 1]), c: [k * 0.5, k * 0.47, k * 0.52], own: 1, glow: -1, rough: 0.8 }]), ...Array.from({ length: 8 }, (_, i) => { const a = (i / 4) * Math.PI; return { g: rod(0.006, Math.sin(a) * 0.04, 0.885, Math.cos(a) * 0.04, Math.sin(a) * 0.32, 0.812, Math.cos(a) * 0.32, 3), c: IRON }; }), { g: rod(0.012, 0, 0.87, 0, 0, 0.93, 0, 5), c: IRON }, { g: rod(0.014, 0, -0.1, 0, 0, 0.93, 0), c: POLE, rough: 0.5 }, { g: rod(0.015, 0, -0.13, 0, 0, -0.02, 0, 6), c: WOOD }],
@@ -73,14 +76,14 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   sword: () => [{ g: new THREE.BoxGeometry(0.03, 0.045, 0.78).translate(0, 0, -0.32), c: hex(0x17130f), rough: 0.4 }, { g: new THREE.CylinderGeometry(0.05, 0.05, 0.012, 10).rotateX(Math.PI / 2).translate(0, 0, 0.076), c: hex(0x6a5330), rough: 0.35 }, { g: rod(0.014, 0, 0, 0.08, 0, 0, 0.31, 7), c: hex(0x4a1d16) }],
   // a trestle with baskets of fruit and greens, in front of whoever bends over it: from the ground between their feet
   stand: () => [{ g: new THREE.BoxGeometry(1.05, 0.04, 0.5).translate(0, 0.82, 0.6), c: hex(0x7a5836) }, ...[[-0.46, 0.4], [0.46, 0.4], [-0.46, 0.8], [0.46, 0.8]].map(([x, z]) => ({ g: new THREE.BoxGeometry(0.05, 0.8, 0.05).translate(x, 0.4, z), c: WOOD })), { g: new THREE.BoxGeometry(0.95, 0.1, 0.03).translate(0, 0.74, 0.38), c: WOOD },
-    ...[-0.32, 0.02, 0.35].flatMap((x, k): Bit[] => [{ g: new THREE.CylinderGeometry(0.16, 0.12, 0.11, 12, 1, true).translate(x, 0.895, 0.62), c: hex(0xa07a44) }, ...Array.from({ length: 6 }, (_, i) => ({ g: new THREE.IcosahedronGeometry(k === 1 ? 0.055 : 0.048, 1).translate(x + Math.cos(i * 1.05) * (i ? 0.085 : 0), 0.95 + (i ? 0 : 0.035), 0.62 + Math.sin(i * 1.05) * (i ? 0.085 : 0)), c: hex([[0xd8742a, 0xe0862e], [0x6f9a3c, 0x86ac4a], [0xb8362a, 0xc84a30]][k][i % 2]), rough: 0.5 }))])],
+    ...[-0.32, 0.02, 0.35].flatMap((x, k): Bit[] => [{ g: new THREE.CylinderGeometry(0.16, 0.12, 0.11, 12, 1, true).translate(x, 0.895, 0.62), c: hex(0xa07a44) }, ...laid(fruit((['orange', 'lime', 'apple'] as const)[k]!, 11 + k, 0.15, k === 1 ? 0.034 : 0.04, 2), x, 0.945, 0.62)])],
   // a carrying pole over one shoulder, a little bent by what hangs from its two ends: greens in front, oranges behind
   pole: () => [
     ...[-3, -2, -1, 0, 1, 2].map((i): Bit => ({ g: rod(0.017, 0, -0.012 * (i / 3) ** 2 * 3, i * 0.26, 0, -0.012 * ((i + 1) / 3) ** 2 * 3, (i + 1) * 0.26, 6), c: POLE })),
     ...[-0.74, 0.74].flatMap((z): Bit[] => [
       ...[0, 1, 2].map((i): Bit => { const a = (i / 3) * Math.PI * 2 + 0.4; return { g: rod(0.004, 0, -0.03, z, Math.sin(a) * 0.2, -0.72, z + Math.cos(a) * 0.2, 3), c: hex(0x5c4a30) }; }),
       { g: new THREE.CylinderGeometry(0.215, 0.15, 0.2, 14, 1).translate(0, -0.8, z), c: hex(0xa07a44) }, { g: new THREE.TorusGeometry(0.213, 0.014, 5, 16).rotateX(Math.PI / 2).translate(0, -0.7, z), c: hex(0x8a6436) },
-      ...Array.from({ length: 8 }, (_, i): Bit => { const a = i * 0.9, r = i ? 0.115 : 0; return { g: new THREE.IcosahedronGeometry(z > 0 ? 0.08 : 0.065, 1).scale(1, 0.85, 1).translate(Math.cos(a) * r, -0.68 + (i ? 0 : 0.045), z + Math.sin(a) * r), c: hex(z > 0 ? [0x6f9a3c, 0x86ac4a, 0xa8c266][i % 3] : [0xd8742a, 0xe0862e][i % 2]), rough: 0.6 }; }),
+      ...(z > 0 ? [[0, 0], [0.12, 0.03], [-0.05, 0.12], [-0.12, -0.03], [0.04, -0.12]].flatMap(([x, d], i) => laid(greens(i + 1, 0.115), x!, i ? -0.725 : -0.69, z + d!, 0.8)) : laid(fruit('orange', 2, 0.205, 0.042), 0, -0.71, z)),
     ]),
   ],
   // a bamboo cage with a dome and a hook, and a yellow bird on its perch. (Its bars are thicker than real ones, dark, and few: at 8 m two thin pale ones side by side are a haze)
@@ -91,7 +94,7 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
     { g: new THREE.CylinderGeometry(0.174, 0.174, 0.034, 20).translate(0, -0.512, 0), c: BAR }, { g: rod(0.005, 0, -0.11, 0, 0, 0, 0, 4), c: IRON }, { g: rod(0.005, -0.16, -0.39, 0, 0.16, -0.39, 0, 4), c: BAR },
     { g: new THREE.SphereGeometry(0.036, 8, 6).scale(0.8, 1.3, 0.9).translate(0, -0.345, 0), c: hex(0xd9c61c) }, { g: new THREE.SphereGeometry(0.022, 7, 5).translate(0, -0.297, 0.01), c: hex(0xb8cc3a) },
   ],
-  crate: () => [...slats(), ...greens()],
+  crate: () => [...slats(), ...load()],
   // a wooden tub with suds, and the low stool of whoever washes in it: from the ground between their feet
   tub: () => [{ g: new THREE.CylinderGeometry(0.27, 0.22, 0.24, 18, 1, true).translate(0, 0.12, 0.62), c: hex(0x7c5836) }, { g: new THREE.TorusGeometry(0.262, 0.01, 5, 20).rotateX(Math.PI / 2).translate(0, 0.17, 0.62), c: IRON, rough: 0.5 }, { g: new THREE.CircleGeometry(0.25, 18).rotateX(-Math.PI / 2).translate(0, 0.19, 0.62), c: hex(0xa9b4b8), rough: 0.25 }, { g: sack(0.13, 0.05, 0.1).translate(0.03, 0.21, 0.66), c: hex(0xb8ad98) }, { g: new THREE.BoxGeometry(0.34, 0.03, 0.24).translate(0, 0.27, -0.02), c: WOOD }, ...[-0.13, 0.13].map((x) => ({ g: new THREE.BoxGeometry(0.03, 0.26, 0.2).translate(x, 0.13, -0.02), c: WOOD }))],
   'cut hat': cutHat,
@@ -105,7 +108,7 @@ function geometry(name: Thing): THREE.InstancedBufferGeometry {
   const pos: number[] = [], nrm: number[] = [], col: number[] = [], how: number[] = [];
   for (const { g: raw, c, own = 0, glow = 0, rough = 0.75 } of BITS[name]()) {
     const g = raw.index ? raw.toNonIndexed() : raw, p = g.attributes.position, n = g.attributes.normal;
-    for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nrm.push(n.getX(i), n.getY(i), n.getZ(i)); col.push(...c, own); how.push(rough, glow); }
+    for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nrm.push(n.getX(i), n.getY(i), n.getZ(i)); const paint = g.attributes.color; if (paint) col.push(paint.getX(i), paint.getY(i), paint.getZ(i), own); else col.push(...c, own); how.push(rough, glow); }
   }
   const g = new THREE.InstancedBufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
