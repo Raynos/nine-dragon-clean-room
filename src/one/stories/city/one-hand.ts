@@ -82,8 +82,8 @@ function act(t: Tools): Act {
 
 export const story: Story = {
   quest: ID, giver: 'ho', roles: {}, before: act,
-  // (none: a step that only asks him to go somewhere is done as he stands there, and at the lookout he is not on the roof yet)
-  places: {},
+  // (people near it speak of it. By a name that no step asks for: a step that only sends him somewhere is done as he stands there, and at the lookout he is not on the roof yet)
+  places: { 'the-lookout': LANDING },
   acts: { roof: act, three: act, car: act, ten: act, zhen: act, stand: act },
   begin(t) {
     const says = (id: string): void => { void t.o.voice?.say(id); }, line = new Line(t.o.game, says), it: Here = { line, hall: hallOf(t.o.game, says), folk: null, beats: null, cabin: null, made: null, again: !!t.o.visit.file.mine.get(beatPart).at[AMID] && t.o.visit.quests.on(ID) }; all.set(t, it);
