@@ -9,6 +9,7 @@ import { dice } from '../../look/stand/street';
 import { facade } from '../../look/street/dress';
 import { silkUmbrella } from '../../look/things/lived';
 import { BLACK, BRASS, COLD, DARK, GREEN, GREY, INOX, IRON, PLANK, RUBBER, RUST, STEEL, WARM, WOOD, WORN_INOX, YELLOW, bulb, can, dyed, edgeRail, leads, live, p, pick, plain, trough, turned, wire, workLamp } from './made';
+import { feeds, floor, shelter } from './platform';
 import { EDGE, END, IN, LANDING } from './where';
 
 const SLAB: Paint = p('concrete-dark', [.72, .74, .76], { wet: .3, grime: .9 }), WORN: Paint = p('concrete-stained', [.62, .63, .64], { wet: .75, grime: .7 }), LIME: Paint = p('plaster-pink', [.86, .8, .7], { grime: .75 }), INSIDE: Paint = p('plaster-mossy', [.9, .78, .6], { grime: .6 }), NIGHT: Paint = plain([.004, .004, .005]);
@@ -80,8 +81,7 @@ function house(b: Block): void {
 
 /** the landing itself: its deck, rails to three sides, transformers behind a yellow line, the roof where one waits, and the frame that carries the cables over */
 function landing(b: Block, wet: Shape): void {
-  const s = b.walls, r = dice(911), cols = 12, rows = 6, dx = (Q1 - Q0) / cols, dz = (S1 - S0) / rows;
-  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const x = S0 + j * dz, z = Q0 + i * dx, k = .78 + r() * .4; wet.quad([x, .006, z + dx], [x + dz, .006, z + dx], [x + dz, .006, z], [x, .006, z], { ...WORN, tint: [.62 * k, .63 * k, .64 * k], wet: .55 + r() * .4 }, { u0: x, v0: z }); }
+  const s = b.walls; floor(s, wet); feeds(s);
   s.box([S0, -.92, Q0], [S1, -.001, Q1], SLAB, { skip: 'Y' }); for (const [lo, hi] of [[[S0 - .1, -.55, Q0], [S0, -.05, Q1 + .1]], [[S1, -.55, Q0], [S1 + .1, -.05, Q1 + .1]], [[S0, -.55, Q1], [S1, -.05, Q1 + .1]]] as const) s.box(lo as unknown as V3, hi as unknown as V3, RUST, { bevel: .01 });
   s.at([S0 + .07, 0, Q1 - .05], 90, () => edgeRail(s, Q1 - KIU.front - .15, 2)); s.at([S1 - .07, 0, Q1 - .05], 90, () => edgeRail(s, Q1 - .05 - IN.far, 5)); s.at([S1 - .07, 0, IN.near], 90, () => edgeRail(s, IN.near - KIU.front, 1)); for (const [a, c] of [[S0 + .07, -9.95], [-4.8, S1 - .07]] as const) s.at([a, 0, Q1 - .07], 0, () => edgeRail(s, c - a, 1));
   // two transformers in the corner, a yellow line round them, a cabinet beside
@@ -92,7 +92,7 @@ function landing(b: Block, wet: Shape): void {
   for (let i = 0; i < 9; i++) { const q = i % 3 ? .03 : .045, to: V3 = [.3, i < 5 ? 4.84 : 5.14, (i < 5 ? .8 : 2.15) + (i % 5) * .11], over: V3 = [S1 - .28, 5.4, .55 + i * .27], from: V3 = [-10.55, 5.4, 5 + i * .4]; wire(s, from, over, .55 + (i % 4) * .13, q, RUBBER, 12); wire(s, over, to, .22 + (i % 3) * .05, q, RUBBER, 7); if (i % 3 === 0) wire(s, [-10.3, 2.7, 5.9 + i * .33], from, .1, .02, RUBBER, 5); }
   for (const z of [.7, 1.9, 3]) live(s, [S1 - .28, 5.36, z], z === 1.9);
   // where one waits for the train of carts over the bridge: a tin roof on four posts, a bench, a lamp
-  s.at([S1 - .95, 0, 6.6], 0, () => { for (const x of [-.55, .55]) for (const z of [-1.5, 1.5]) s.box([x - .045, 0, z - .045], [x + .045, x < 0 ? 2.55 : 2.8, z + .045], IRON); s.sweep([[-.8, 0], [.8, .32], [.8, .37], [-.8, .05]], [[0, 2.52, -1.8], [0, 2.52, 1.8]], p('roof-tin', [.62, .72, .7], { grime: 1, wet: .5 }), { closed: true, ends: true }); s.box([.12, .42, -1.3], [.5, .48, 1.3], PLANK, { bevel: .012 }); for (const z of [-1.1, 1.1]) s.box([.16, 0, z - .04], [.46, .42, z + .04], IRON); });
+  s.at([S1 - .95, 0, 6.6], 0, () => { shelter(s); for (const x of [-.55, .55]) for (const z of [-1.5, 1.5]) s.box([x - .045, 0, z - .045], [x + .045, x < 0 ? 2.55 : 2.8, z + .045], IRON); s.sweep([[-.8, 0], [.8, .32], [.8, .37], [-.8, .05]], [[0, 2.52, -1.8], [0, 2.52, 1.8]], p('roof-tin', [.62, .72, .7], { grime: 1, wet: .5 }), { closed: true, ends: true }); s.box([.12, .42, -1.3], [.5, .48, 1.3], PLANK, { bevel: .012 }); for (const z of [-1.1, 1.1]) s.box([.16, 0, z - .04], [.46, .42, z + .04], IRON); });
   s.lamp({ at: [S1 - 1, 2.2, 6.6], colour: WARM, power: 24, reach: 6, kind: 'lamp' }); trough(s, [S1 - .95, 2.46, 6.6], .9, 0, WARM);
   for (const [x, z, cold] of [[S0 + .2, 2.3, false], [S1 - .2, 9.3, true]] as const) { const k = x < -8 ? 1 : -1; s.tube([[x, 0, z], [x, 3.3, z], [x + k * .15, 3.5, z], [x + k * .8, 3.52, z]], .035, IRON, 7); workLamp(s, [x + k * .8, 3.54, z], .3, { power: 34, reach: 8, q: .24, colour: cold ? COLD : WARM }); }
   // a lamp on the frame, for the grating and the bare end of the first workshop
