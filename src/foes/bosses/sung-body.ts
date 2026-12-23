@@ -85,7 +85,7 @@ const FITS: Readonly<Record<'built' | 'head', Fit>> = {
 /** Once, after `create`. `fit`: 'head' as soon as she wears her finished head, 'built' on the face the body brings */
 export function sungThings(body: Hero, fit: keyof typeof FITS = 'built'): SungThings {
   const { rig } = body, { id, m } = rig, s = body.body.s, k = m.hk, gold = new THREE.MeshStandardNodeMaterial({ color: 0xc9983c, roughness: 0.24, metalness: 0.95, emissive: 0xffd890, emissiveIntensity: 0 });
-  const glass = new THREE.MeshStandardNodeMaterial({ color: 0xd6e2e4, roughness: 0.06, transparent: true, opacity: 0.16, depthWrite: false, emissive: 0xfff2d8, emissiveIntensity: 0 });
+  const glass = new THREE.MeshStandardNodeMaterial({ color: 0x0b0f11, roughness: 0.06, transparent: true, opacity: 0.16, depthWrite: false, emissive: 0xfff2d8, emissiveIntensity: 0 });
   const glasses = new THREE.Group(); glasses.name = 'glasses'; const F = FITS[fit], y = m.headY + F.y * k, z = F.z * k, X = F.x * k;
   const add = (g: THREE.BufferGeometry, mat: THREE.Material): void => { const o = new THREE.Mesh(g, mat); o.castShadow = false; glasses.add(o); }, wire = (at: THREE.Vector3[], r = 0.0011): void => { add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(at), at.length * 3, r * k, 4), gold); };
   const lens = (side: 1 | -1): THREE.Object3D => {
