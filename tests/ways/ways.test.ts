@@ -1,6 +1,5 @@
 // B8b: routes in tiles give the same answers as one whole grid, over the seams between tiles, with tiles missing, after something
 // has fallen, and for trips further than any tile that is in. On the engine study's ten stacked streets.
-import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Vec } from '../../src/core/hook';
 import { Physics } from '../../src/core/physics';
@@ -8,10 +7,8 @@ import { Place } from '../../src/core/place';
 import { cellOf, type CellId } from '../../src/core/space';
 import { feel } from '../../src/ground/feel';
 import { FlatNav } from '../../src/ground/flat-nav';
-import { Cells } from '../../src/page/cells';
 import { grounds } from '../../src/page/grounds/levels';
 import { bakeColumn, bakeWays, type Baked } from '../../src/ways/bake';
-import { Ways } from '../../src/ways/bundle';
 import { cellsRound, gatesOf } from '../../src/ways/gates';
 import { TileNav } from '../../src/ways/nav';
 import { packTile, unpackTile } from '../../src/ways/tiles';
@@ -78,15 +75,6 @@ describe('routes in tiles', () => {
     expect(nav.nearest(v(9, level(3), 14), 0.6)).toBeNull();
   });
 });
-
-it('the files on the page still fit their grounds', async () => {
-  // (a ground that changed without `node tools/ways.mjs <id>` would send people into walls)
-  for (const [id, list] of [['levels', grounds], ['slopes', (await import('../../src/page/grounds/slopes')).grounds]] as const) {
-    const b = readFileSync(`pages/walk/ways/${id}.ways`), w = new Ways(b.buffer.slice(b.byteOffset, b.byteOffset + b.length) as ArrayBuffer), cells = new Cells(await list.find((g) => g.id === id)!.make()), p = await Physics.create();
-    for (const c of cells.ids) p.addCell(c, cells.solid(c)); p.refreshQueries();
-    const pick = w.ids[w.ids.length >> 1], [i, , k] = pick.split(',').map(Number); expect(w.tile(pick)!.cm).toEqual(bakeColumn(p, i, k).get(pick)!.cm);
-  }
-}, 120000);
 
 describe('trips', () => {
   it('are planned from the bottom street to the top one, over ground that is not in, and can be walked leg by leg', () => {

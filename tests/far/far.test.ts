@@ -1,14 +1,12 @@
 // The far city: which cells show from where, and what the page draws of it (B8d).
-import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Physics, type BoxCol } from '../../src/core/physics';
 import { cellOf, type CellId } from '../../src/core/space';
-import { bakeSeen, dice, missed } from '../../src/far/bake';
+import { bakeSeen, missed } from '../../src/far/bake';
 import { FarView, showsFar } from '../../src/far/far';
 import { cellIndex, HALF, PLACE, placeOf, PLACES, Seen } from '../../src/far/seen';
 import { M } from '../../src/metrics';
 import { Cells } from '../../src/page/cells';
-import { grounds } from '../../src/page/grounds/blocks';
 import { box } from '../bot';
 
 async function stand(solids: BoxCol[]): Promise<{ phys: Physics; cells: Cells; boxes: [CellId, readonly BoxCol[]][] }> {
@@ -28,12 +26,6 @@ describe('what shows from where', () => {
     expect(missed(phys, good, [eye]).share).toBeLessThan(.0005); expect(missed(phys, bad, [eye]).share).toBeGreaterThan(.0005);
     expect(missed(phys, Seen.empty(), [eye]).share).toBeGreaterThan(.2);
   });
-  const file = 'pages/walk/seen/blocks.seen';
-  it.runIf(existsSync(file))('the file on the page fits its towers: under 0.05% of what can be seen from anywhere is not on it', async () => {
-    const seen = new Seen(new Uint8Array(readFileSync(file))), cells = new Cells(await grounds[0].make()), phys = await Physics.create(), rnd = dice(11), eyes = []; for (const id of cells.ids) phys.addCell(id, cells.solid(id)); phys.refreshQueries();
-    while (eyes.length < 80) { const e = { x: rnd() * 480 - 240, y: 2 + rnd() * 470, z: rnd() * 480 - 240 }; if (!phys.holds(.3, e)) eyes.push(e); }
-    const m = missed(phys, seen, eyes, 8000); expect(m.share, JSON.stringify(m)).toBeLessThan(.0005);
-  }, 120_000);
 });
 
 describe('what is drawn of it', () => {

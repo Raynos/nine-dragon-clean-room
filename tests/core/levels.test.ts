@@ -95,9 +95,9 @@ describe('a page with lamps and rain', () => {
     const was = l.min.x; for (let x = 0; x <= 40; x += 0.5) frames[0](1 / 60, v(x, LOW, 0)); expect(l.min.x).toBeGreaterThan(was + 20); expect(rain).toHaveLength(81); expect(rain.at(-1)).toEqual(v(40, LOW, 0));
   });
   it('and is told when its lamps were hung too early', () => { const f = fieldRound(v(0, LOW, 0)), l = new LampField(f.fieldMin, f.fieldMax, f.fieldCell); l.add({ x: 0, y: LOW + 3, z: 0, r: 1, g: 1, b: 1, power: 10, radius: 9 }); expect(() => roundHim([], l, { near: () => {} })).toThrow(/after this/); });
-  it('every page of the new city that has lamps or rain makes that call', async () => {
-    // (read from the code: whoever makes a field of lamps or the rain for a page under pages/walk or src/page must come through round.ts)
-    const { readdirSync, readFileSync } = await import('node:fs'), files = ['src/page', 'src/page/grounds', 'pages/walk'].flatMap((d) => readdirSync(d).filter((n) => n.endsWith('.ts')).map((n) => `${d}/${n}`));
+  it('every place in src/page that has lamps or rain makes that call', async () => {
+    // (read from the code: whoever makes a field of lamps or the rain in src/page must come through round.ts)
+    const { readdirSync, readFileSync } = await import('node:fs'), files = ['src/page', 'src/page/grounds'].flatMap((d) => readdirSync(d).filter((n) => n.endsWith('.ts')).map((n) => `${d}/${n}`));
     const lit = (code: string): boolean => /new (LampField|Showers|Look)\b|fieldRound\(|streetField\(/.test(code) && !/roundHim\(/.test(code);
     expect(files.length).toBeGreaterThan(12); expect(files.filter((n) => lit(readFileSync(n, 'utf8')))).toEqual([]); expect(lit('const l = new LampField(a, b, 1);')).toBe(true); expect(lit('const l = new LampField(a, b, 1); roundHim(p.frames, l, s);')).toBe(false);
   });

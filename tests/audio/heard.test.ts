@@ -5,12 +5,9 @@ import { describe, expect, it } from 'vitest';
 import { HisSounds, type Heard } from '../../src/audio/his-sounds';
 
 /** who has no HisSounds, and why. A page goes by its folder */
-const SILENT: Record<string, string> = {
-  'pages/home': 'runs his steps by hand; moves in its next commit',
-  'pages/water': 'not moved yet',
-};
+const SILENT: Record<string, string> = {};
 /** who runs his steps by hand until it has moved */
-const BY_HAND = ['pages/arena', 'pages/fall', 'pages/guards', 'pages/home', 'pages/walk'];
+const BY_HAND: string[] = [];
 const sources = ['src', 'pages'].flatMap((d) => (readdirSync(d, { recursive: true }) as string[]).filter((f) => f.endsWith('.ts')).map((f) => `${d}/${f}`)).map((f) => ({ f: f.replace(/^(pages\/\w+)\/page\.ts$/, '$1'), text: readFileSync(f, 'utf8') }));
 
 describe('him, heard', () => {
