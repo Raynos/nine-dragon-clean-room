@@ -8,8 +8,8 @@ import { on, out, TURN } from './where';
 /** a mark's middle over the floor he comes to */
 const STANDS = 1.1;
 type P = { x: number; y: number; z: number };
-/** between the man with the birdcage and the postman's last letterbox */
-const START = on('low', -82.7, .95, .05);
+/** Between the woman with the birdcage and the postman's last letterbox, and so far out that the road lies open before him: nearer to the rock he ran into the first home's wall */
+const START = on('low', -82.9, 1.35, .05);
 /** The marks: in at the first home's curtain, through the hatch into the second, up the ladder into the third, out on the upper road, and along it to the tea. `wide`: the
  *  hoop's radius; its lanterns stand .28 m further out, and a home is 2.4 m high inside. `turn` (degrees): 0 looks over the gorge, 180 into the homes, 90 along the road to the tea */
 export const MARKS: readonly { at: P; r: number; wide: number; turn: number }[] = [

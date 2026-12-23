@@ -32,8 +32,8 @@ export default [
   ['crew', 130, (w) => w.gang(EMPTY, [-88.4, LOW, -76.5], w.SOUTH, { men: 3 })],
   // the race: up through the homes and along the upper road, by keys
   ['race', 90, async (w) => {
-    await well(w); const was = await w.is(); await w.put([-87.02, LOW, -82.62], w.NORTH, 1000); const v = await w.until((q) => q.use === 'Supper upstairs', 6); if (!w.check('he can start the race', v.use === 'Supper upstairs', w.text(v))) return; await w.key('KeyE'); await w.wait(900);
-    const t0 = Date.now(); w.check('he gets up through the homes and along to the tea', await steers(w, [[-85, -90, 150], ...CLIMB, [-86.51, -84.95, 158.44], [-87.51, -79.51, 158.44]], 60), w.text(await w.is())); w.say('   by the page\'s clock', ((Date.now() - t0) / 1000).toFixed(1), 's');
+    await well(w); const was = await w.is(); await w.put([-86.6, LOW, -82.8], w.NORTH, 1000); const v = await w.until((q) => q.use === 'Supper upstairs', 6); if (!w.check('he can start the race', v.use === 'Supper upstairs', w.text(v))) return; await w.key('KeyE'); await w.wait(900);
+    const t0 = Date.now(); w.check('he gets up through the homes and along to the tea', await steers(w, [[-85.7, -86, 150], [-85, -90, 150], ...CLIMB, [-86.51, -84.95, 158.44], [-87.51, -79.51, 158.44]], 60), w.text(await w.is())); w.say('   by the page\'s clock', ((Date.now() - t0) / 1000).toFixed(1), 's');
     await w.wait(2500); const words = await w.words(3000); w.say('   it says:', words.slice(-700)); w.check('it has his time, and a medal', /seconds\. (Gold|Silver|Bronze) medal/.test(words)); /* (never Escape: with no board there it opens the pause menu, and then the whole walk stands still) */ await w.press('Leave'); await w.wait(600); const is = await w.is(); w.check('the medal is paid', is.coins > was.coins, `${was.coins} to ${is.coins}`);
   }],
   // down the stair in the rock to its mouth, south to the cable crew, and back to the mouth in the middle of the fight: the other crew must sleep on
