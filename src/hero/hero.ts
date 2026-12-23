@@ -277,8 +277,10 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     if (out.legs) for (const sd of ['L', 'R'] as const) bareLeg(skin, body, sd, out.legs.end - 0.12, body.skinTone.map((v) => v * BODY_TINT) as [number, number, number]);
     // (sleeves torn off at the shoulder: the whole arm is seen)
     const torn = !courier && !out.gloves && out.coat.sleeve < 0.6;
+    // (a glove goes up under a long sleeve; with short ones the forearm over it is bare)
+    const sleeved = !!out.gloves && out.coat.sleeve > 1.2;
     if (out.stripped) bareChest(skin, body, out.stripped === true ? null : out.stripped);
-    else for (const sd of ['L', 'R'] as const) { if (metal(sd)) buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, MAT.metal, chrome!.col); else if (torn) bareArm(skin, body, sd, body.skinTone.map((v) => v * BODY_TINT) as [number, number, number], null, out.coat.sleeve - 0.12, 12, 12); else buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, out.gloves ? MAT.leather : MAT.skin, out.gloves ?? undefined); }
+    else for (const sd of ['L', 'R'] as const) { if (metal(sd)) buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, MAT.metal, chrome!.col); else if (torn) bareArm(skin, body, sd, body.skinTone.map((v) => v * BODY_TINT) as [number, number, number], null, out.coat.sleeve - 0.12, 12, 12); else buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, sleeved ? MAT.leather : MAT.skin, sleeved ? out.gloves! : undefined); }
     const piece = (part: Hero['costume'][number]['part'], draw: () => void) => {
       const a = gear.verts, b = cloth.col.length / 4;
       draw();
