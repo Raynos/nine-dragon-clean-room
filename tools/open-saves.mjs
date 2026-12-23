@@ -11,6 +11,7 @@
 // minutes. So how it looks, whether he can walk, and phones are not seen here. A save: `what` it is, the `row` he presses, and all that the browser `kept`.
 // One of them, with `everywhere`, also has the city's parts begin in every open district.
 // SHADERS=1 has every shader really made, and `missing` ones are a fault. With it he also makes the save's `journey`, a travel stop. REFUSE=once or always tries that check itself.
+// SPOIL=kite-roofs gives that district's finds a wrong colour, to try the check itself.
 // LOST=2 refuses each district's script twice on that journey: do they stand there in the end?
 // PROFILE=1 says where each opening's time goes: the page's steps, and the functions that took longest.
 // It needs Chrome, and nothing else (CHROME=/path/to/chrome). ANGLE=metal uses a Mac's graphics chip.
@@ -24,7 +25,6 @@ const PATIENCE = Number(process.env.PATIENCE ?? 120_000), TABS = Number(process.
 /** m, along the ground and up: he comes in at the nearest good place to stand */ const FAR = 40, HIGH = 10;
 /** SHADERS=1: with WebGPU, worked out by the processor. Every shader is really made, and still nothing is drawn. Then the page can count those that were refused */
 const SHADERS = !!process.env.SHADERS, CHIP = SHADERS ? WEBGPU : [];
-/** while it is tried */ const STRICT = !!process.env.STRICT;
 const rest = (ms) => new Promise((done) => setTimeout(done, ms));
 
 const SAVES = join(import.meta.dirname, 'saves'), [where, ...only] = process.argv.slice(2);
@@ -58,7 +58,7 @@ const look = (row) => {
 };
 /** Runs in the page: the first ticks of the city, until every part of the district he is in has begun. The page itself waits for its shaders with them.
  *  And a district's places have to be there by name: most parts (bosses, shops, camps) say nothing when theirs is missing, they just don't come */
-const begins = async (STRICT) => {
+const begins = async () => {
   const { town, game, screen } = window.one, city = window.__city, here = city?.dress.zoneAt(game.hero.pos) ?? null, marks = { ...game.marks }, wrong = [];
   for (const { card } of city?.dress.all.values() ?? []) if (card?.open) {
     const gone = Object.keys(card.spots).filter((k) => !marks[`${card.id}/${k}`]); if (gone.length) wrong.push(`${card.name}: the game does not know ${gone.length} of its places, such as ${gone.slice(0, 3).join(', ')}`);
@@ -68,18 +68,19 @@ const begins = async (STRICT) => {
   do { town.tick(1 / 60); await new Promise((r) => setTimeout(r, 50)); } while (here && begun() < own && performance.now() - from < 20000);
   await new Promise((r) => setTimeout(r, 300)); town.tick(1 / 60);
   // (the finds and viewpoints of his district are the card's, and there are some)
-  const { area } = window.one.mmo, found = area?.id === here?.id ? area.found.map((f) => f.of) : []; if (STRICT && here && (found.length < 2 || found.some((n) => !n))) wrong.push(`${here.name}: no finds or no viewpoints, but ${found.join(' and ') || 'nothing of explore at all'}`);
+  const { area } = window.one.mmo, found = area?.id === here?.id ? area.found.map((f) => f.of) : []; if (here && (found.length < 2 || found.some((n) => !n))) wrong.push(`${here.name}: no finds or no viewpoints, but ${found.join(' and ') || 'nothing of explore at all'}`);
   return { wrong, zone: here ? `${here.id}, ${begun()} of ${own} parts, ${found.join(' views and ')} finds` : '' };
 };
 /** Runs in the page, for a save with `everywhere`: the parts of the city begin for each open district in turn, as when he walks into it. What breaks there is said with its name.
- *  (23 December 2026: one wrong colour in the Drowned Market's finds, and explore was out in that district. No save stands there, so nobody asked) */
-const everywhere = async (id) => {
+ *  (23 December 2026: one wrong colour in the Drowned Market's finds, and explore was out in that district, which was still shut: no save stands there, and nobody asked) */
+const everywhere = async (id, spoil) => {
   const { town, game, mmo } = window.one, { dress } = window.__city, wrong = [], card = dress.cards.find((c) => c.id === id), at = `${card.name} (${id})`, was = { warn: console.warn, error: console.error }; let went = `${id} has no ground`;
   console.warn = console.error = (...all) => { if (all.some((x) => x instanceof Error) || /goes on without/.test(all[0])) wrong.push(`${at}: ${all.map((x) => (x instanceof Error ? `${x.name}: ${x.message}` : String(x))).join(' ')}`); };
   try {
     const from = performance.now(), had = dress.all.has(card.id); await dress.coming.get(card.id); if (!dress.all.has(card.id)) await dress.comes(card, false);
     const is = dress.all.get(id), zone = is?.looks?.zone; if (typeof is === 'string') wrong.push(`${at}: it does not stand, but ${is}`);
     if (zone) {
+      if (spoil) zone.finds = { ...zone.finds, hidden: zone.finds.hidden.map((h) => ({ ...h, look: 'bundle', paint: 'no such colour' })) };
       const own = town.parts.filter((p) => !p.places || p.places.includes(zone.id)).length, begun = () => town.all.filter((x) => x.of?.id === zone.id).length, start = performance.now(); town.enters(zone);
       do { town.tick(1 / 60); await new Promise((r) => setTimeout(r, 10)); } while (begun() < own && performance.now() - start < 15000);
       await new Promise((r) => setTimeout(r, 100)); town.tick(1 / 60); if (begun() < own) wrong.push(`${at}: only ${begun()} of its ${own} parts began in 15 s`);
@@ -107,7 +108,7 @@ async function open({ send, listeners }, address, { name: save, row, kept, journ
   const wrong = [], started = Date.now(), listen = ({ method, params, sessionId: from }) => {
     if (from !== sessionId) return;
     if (method === 'Runtime.exceptionThrown') wrong.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
-    if (method === 'Runtime.consoleAPICalled') { const words = params.args.map((arg) => arg.value ?? arg.description).join(' '); /* (what the chip refuses is asked for once more: only what is missing in the end is wrong, and that is counted) */ if (SHADERS && /pipeline creation failed/.test(words)) { console.log(`    ${save}, refused: ${words.split('\n')[0].slice(0, 400)}`); return; } if (lost.on && /look-\S+\.js/.test(words)) { console.log(`    ${save}, ${((Date.now() - started) / 1000).toFixed(0)} s: ${words.split('\n')[0].slice(0, 200)}`); return; } /* (an error that the page has caught, says as a warning and goes on without is one too) */ if (params.type === 'error' || /^the city goes on without/.test(words) || (STRICT && params.args.some((arg) => arg.subtype === 'error'))) wrong.push(words); }
+    if (method === 'Runtime.consoleAPICalled') { const words = params.args.map((arg) => arg.value ?? arg.description).join(' '); /* (what the chip refuses is asked for once more: only what is missing in the end is wrong, and that is counted) */ if (SHADERS && /pipeline creation failed/.test(words)) { console.log(`    ${save}, refused: ${words.split('\n')[0].slice(0, 400)}`); return; } if (lost.on && /look-\S+\.js/.test(words)) { console.log(`    ${save}, ${((Date.now() - started) / 1000).toFixed(0)} s: ${words.split('\n')[0].slice(0, 200)}`); return; } /* (an error that the page has caught, says as a warning and goes on without is one too) */ if (params.type === 'error' || /^the city goes on without/.test(words) || params.args.some((arg) => arg.subtype === 'error')) wrong.push(words); }
   };
   listeners.add(listen); let now = {}, step = '', pressed = false, zone = '', opened = 0;
   try {
@@ -128,8 +129,8 @@ async function open({ send, listeners }, address, { name: save, row, kept, journ
     if (!wrong.length) {
       opened = Date.now(); if (SHADERS) await shaded(run, `${save}, opened`, wrong); if (SHADERS && journey && !wrong.length) await goesTo(run, journey, wrong); const stood = kept['test-one.stood'];
       if (stood?.place === 'city' && kept['test-one.stay'] === 'city' && !near(now.pos, stood.at)) wrong.push(`he stood at ${said(stood.at)}, and comes back at ${said(now.pos)}`);
-      const parts = await run(begins, STRICT); ({ zone } = parts); wrong.push(...parts.wrong);
-      if (all && STRICT) { const went = []; for (const id of await run(() => window.__city.dress.cards.filter((c) => c.open).map((c) => c.id))) { const one = await run(everywhere, id); wrong.push(...one.wrong); went.push(one.went); } console.log(`    ${save}, in every open district, views+finds: ${went.join('; ')}`); }
+      const parts = await run(begins); ({ zone } = parts); wrong.push(...parts.wrong);
+      if (all) { const went = []; for (const id of await run(() => window.__city.dress.cards.filter((c) => c.open).map((c) => c.id))) { const one = await run(everywhere, id, process.env.SPOIL === id); wrong.push(...one.wrong); went.push(one.went); } console.log(`    ${save}, in every open district, views+finds: ${went.join('; ')}`); }
     }
     if (process.env.PROFILE) console.log(`    ${save}, what took longest:`), longest((await tab('Profiler.stop')).profile);
   } catch (error) { wrong.push(error.message); } finally { listeners.delete(listen); await send('Target.closeTarget', { targetId }); await send('Target.disposeBrowserContext', { browserContextId }).catch(() => {}); }

@@ -21,8 +21,8 @@ on:
       lost:
         description: So many times the script of each district is refused on the journey. With shaders
         default: ''
-      strict:
-        description: 1 also tries what is new in the check
+      spoil:
+        description: This district's finds get a wrong colour, to try the check itself. With night-market
         default: ''
       refuse:
         description: once or always. The chip refuses a few shaders, to try the check itself
@@ -65,7 +65,7 @@ jobs:
           PROFILE: ${{ inputs.profile }}
           SHADERS: ${{ inputs.shaders }}
           REFUSE: ${{ inputs.refuse }}
-          STRICT: ${{ inputs.strict }}
+          SPOIL: ${{ inputs.spoil }}
           LOST: ${{ inputs.lost || '0' }}
           COMMIT: ${{ inputs.commit }}
           GH_TOKEN: ${{ github.token }}
