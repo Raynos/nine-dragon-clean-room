@@ -27,6 +27,8 @@ export default {
     // (its post stands at his right hand as he comes out, the board the way he looks)
     const here = known.filter((s) => s.place === o.place).map(({ mark: { at, facing }, name }) => ({ at: [at.x - Math.cos(facing) * 1.2, at.y, at.z + Math.sin(facing) * 1.2] as const, turn: (facing * 180) / Math.PI, name }));
     const posts = here.length ? await travelStop(here) : null; if (posts) game.scene.add(posts); const { phys } = fight.place, solid = posts && phys.addStatic(here.map(({ at: [x, y, z] }) => ({ x, y: y + 1.3, z, hx: 0.06, hy: 1.3, hz: 0.06 })));
+    // (by the spot's own name: a stop of the city is called by its card's too)
+    const since = ({ district, spot }: Known): string | true | undefined => SHEETS[district]?.known?.[spot.split('/').at(-1)!], knows = (s: Known): boolean => { const by = since(s); return by === true || (!!by && visit.quests.done(by)); };
     let travels = false;
     const go = (id: string): void => {
       const to = known.find((s) => s.id === id); if (!to || travels || fight.fighting || !o.calm) return;
@@ -40,7 +42,7 @@ export default {
         const floor = sheet?.floor ?? floorAt(p.y - START); return { ...(inCity ? { x: p.x, z: p.z } : middle(sheet!)), floor, facing: hero.facing, district: own && sheet ? own : null };
       },
       get goal() { const next = o.missions.map((id) => visit.quests.book.get(id)).find((q) => q && !visit.quests.done(q.id)), id = next && districtOf(next.place); return next && id ? { district: id, name: next.name } : null; },
-      get stops() { const now = at(); return known.map(({ mark: _, place: __, spot, ...s }) => ({ ...s, found: kept.found.includes(s.id) || visit.quests.done(SHEETS[s.district]?.known?.[spot] ?? ''), here: s.id === now?.id })); },
+      get stops() { const now = at(); return known.map((k) => { const { mark: _, place: __, spot: ___, ...s } = k; return { ...s, ...(since(k) === true ? { train: true } : {}), found: kept.found.includes(s.id) || knows(k), here: s.id === now?.id }; }); },
       go, get not() { return fight.fighting ? 'Not in a fight' : !o.calm ? 'Not now' : at() ? null : 'Walk to a travel stop first'; },
     };
     mmo.city = city; let wait = 0;

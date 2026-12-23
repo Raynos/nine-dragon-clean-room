@@ -11,7 +11,7 @@ type XZ = readonly [number, number];
 interface Drawn { at: XZ; lines: readonly (readonly XZ[])[]; red?: readonly (readonly XZ[])[] }
 export interface Sheet {
   number: number; name: string; levels: XZ; /** 0 is the highest */ floor: number; /** the places in it that quests and missions name */ places: readonly string[];
-  /** a travel stop that counts as found once that mission is done, for he was there in it: the spot's name, and the mission */ known?: Readonly<Record<string, string>>; /** other levels, once that quest is done */ later?: { after: string; levels: XZ };
+  /** a travel stop that counts as found once that mission is done, for he was there in it: the spot's name, and the mission; true: from the start, as trains go there */ known?: Readonly<Record<string, string | true>>; /** other levels, once that quest is done */ later?: { after: string; levels: XZ };
   drawn?: readonly Drawn[]; /** the railway: along x, on legs, with a train on it */ rail?: { z: number; up: number; from: number; to: number; legs: readonly number[]; train: XZ };
   /** its lowest and its highest floor over the start square */ up: XZ; outline: readonly (readonly XZ[])[];
 }
@@ -61,9 +61,9 @@ export class CityMap {
     const id = this.at, s = SHEETS[id]!, { open, goal, him, stops, go, not } = this.city, free = open.includes(id), mine = stops.filter((t) => t.district === id && t.found), lost = stops.filter((t) => t.district === id && !t.found).length, area = this.mmo.area;
     const is = JSON.stringify([id, free, goal, him?.district, mine, lost, not, area?.found]); if (is === this.cardIs) return; this.cardIs = is;
     this.card.replaceChildren(h('strong', '', s.name), h('span', '', `${FLOORS[s.floor]![0]}, level ${this.levels(id)}`),
-      ...(him?.district === id ? [h('p', 'him', 'You are here')] : []), ...(goal?.district === id ? [h('p', 'goal', `Main quest: ${goal.name}`)] : []), ...(free ? [] : [h('p', 'dim', 'Still closed')]), ...(lost ? [h('p', 'dim', lost > 1 ? `${lost} travel stops not found yet` : 'Travel stop not found yet')] : []),
+      ...(him?.district === id ? [h('p', 'him', 'You are here')] : []), ...(goal?.district === id ? [h('p', 'goal', `Main quest: ${goal.name}`)] : []), ...(free ? [] : [h('p', 'dim', 'Still closed')]), ...(lost ? [h('p', 'dim', lost > 1 ? `${lost} travel stops not found yet` : 'Travel stop not found yet')] : []), ...(not && mine.some((t) => t.train && !t.here) ? [h('p', 'dim', 'By train from any stop you have found')] : []),
       ...(area?.id === id ? area.found.map((f) => h('p', 'dim', `${f.word} ${f.have}/${f.of}`)) : []),
-      ...(go ? mine.filter((t) => !t.here).map((t) => { const b = h('button', '', not ?? `Travel: ${t.name}`); b.type = 'button'; b.disabled = !!not; b.addEventListener('click', (e) => { e.stopPropagation(); go(t.id); }); return b; }) : []));
+      ...(go ? mine.filter((t) => !t.here).map((t) => { const b = h('button', '', not ?? `${t.train ? 'By train' : 'Travel'}: ${t.name}`); b.type = 'button'; b.disabled = !!not; b.addEventListener('click', (e) => { e.stopPropagation(); go(t.id); }); return b; }) : []));
   }
 
   private small = false;
