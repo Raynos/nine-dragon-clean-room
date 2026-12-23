@@ -75,8 +75,8 @@ export class Hud {
   private stopped = false; private measured = 0; private readonly upright = matchMedia('(max-aspect-ratio: 1/1) and (max-width: 700px)');
   /** on an upright phone the tracker and the log grow downwards: whom he fights and what he can press stand under both, however long they are */
   private lays(dt: number): void {
-    if ((this.measured -= dt) > 0) return; this.measured = 0.25; const { style } = document.body; if (!this.upright.matches) { style.removeProperty('--under'); return; }
-    const low = (el: HTMLElement): number => { const r = el.getBoundingClientRect(); return r.height > 4 ? r.bottom : 0; }; style.setProperty('--under', `${Math.ceil(Math.max(low(this.compass.root), low(this.logRows)) + 8)}px`);
+    if ((this.measured -= dt) > 0) return; this.measured = 0.25; const { style } = document.body; if (!this.upright.matches) { for (const x of ['--under', '--tasks', '--foe']) style.removeProperty(x); return; }
+    const low = (el: HTMLElement): number => { const r = el.getBoundingClientRect(); return r.height > 4 ? r.bottom : 0; }; const tasks = low(this.compass.root); style.setProperty('--tasks', `${Math.ceil(tasks + 8)}px`); style.setProperty('--under', `${Math.ceil(Math.max(tasks, low(this.logRows)) + 8)}px`); const foe = this.target.root.offsetHeight; if (foe) style.setProperty('--foe', `${foe}px`);
   }
   private slot(id: WayId): void {
     if (id === ('rise' as WayId)) this.bar.append(h('span', 'mmo-gap'));
@@ -85,7 +85,7 @@ export class Hud {
 
   /** The page goes on without this screen: windows shut, no key heard, nothing of it left in the page. Before the next one is made */
   stop(): void {
-    if (this.stopped) return; this.stopped = true; this.over.clear(); for (const w of [this.bag, this.shop, this.quests, this.map]) w.stop(); this.fight = null; this.root.remove(); document.body.classList.remove('mmo-on', 'has-mmo'); document.body.style.removeProperty('--under');
+    if (this.stopped) return; this.stopped = true; this.over.clear(); for (const w of [this.bag, this.shop, this.quests, this.map]) w.stop(); this.fight = null; this.root.remove(); document.body.classList.remove('mmo-on', 'has-mmo'); for (const x of ['--under', '--tasks', '--foe']) document.body.style.removeProperty(x);
   }
 
   draw(dt: number, g: Seen, now: Now): void {
