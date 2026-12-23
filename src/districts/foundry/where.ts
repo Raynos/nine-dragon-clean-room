@@ -9,7 +9,9 @@ export const DECK = 65, FLOOR = 65.03;
 /** the middle, from north to south: the joints between the city's own floor pieces */
 const LINE: readonly (readonly [x: number, z: number])[] = [[-75.6, 80.2], [-69.4, 86.6], [-66.9, 94.2], [-64.6, 101.8], [-62.7, 109.5], [-62, 117.4], [-62, 125.3], [-63.5, 133.1], [-67, 140.3], [-70.3, 147.5], [-73.5, 154.8], [-77, 162], [-81.5, 168.7],
   // (from here on: the rolling street, ../foundry-rolls)
-  [-85.6, 175.5], [-89.4, 182.6], [-93.7, 189.4], [-98, 196.1], [-101.3, 203.4], [-104.5, 210.7], [-107.6, 218.1], [-110.9, 225.4]];
+  [-85.6, 175.5], [-89.4, 182.6], [-93.7, 189.4], [-98, 196.1], [-101.3, 203.4], [-104.5, 210.7], [-107.6, 218.1], [-110.9, 225.4],
+  // (and here: the street's end, ../yard-stair)
+  [-113.9, 232.8], [-117, 240.2], [-118.55, 243.88]];
 const RUN = LINE.reduce<number[]>((all, p, i) => [...all, i ? all[i - 1]! + Math.hypot(p[0] - LINE[i - 1]![0], p[1] - LINE[i - 1]![1]) : 0], []);
 export const LONG = RUN.at(-1)!;
 

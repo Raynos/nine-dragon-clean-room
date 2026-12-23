@@ -4,6 +4,7 @@ import { Shape, type V3 } from '../../look/parts/shape';
 import type { Shapes } from '../../zone/city/shapes';
 import { PAVING, SLAB, cooling, flat, ribbon, steps, stops, type Flat } from '../foundry/shapes';
 import { DEEP, FLOOR, south, spot } from '../foundry/where';
+import { yardStair } from '../yard-stair/open';
 import { BRICK, IRON, RUST, STEEL, TIN, works } from '../foundry/works';
 import { AT, COOLING, FRAME, GLOWS, PIECE, ROLLS, SHOPS, STACKS, TABLE, TURN, WHEEL, byTable } from './where';
 
@@ -70,20 +71,20 @@ const GAPS = SHOPS.flatMap((o, i) => SHOPS.slice(i + 1).filter((n) => Math.hypot
 const WALLS = [...GAPS, { a: { x: -86.99, z: 156.56, turn: 61, high: 5.8 }, b: SHOPS[0]! }, { a: { x: -67.36, z: 167.36, turn: -119, high: 5.8 }, b: SHOPS[7]! }].map(({ a, b }) => { const [ax, az] = front(a), [bx, bz] = front(b); return { x: (ax + bx) / 2, z: (az + bz) / 2, turn: (a.turn + b.turn) / 2, half: 1.3, high: Math.min(a.high, b.high) - .3 }; });
 function walls(s: Shape): void { for (const g of WALLS) s.at([g.x, FLOOR, g.z], g.turn, () => { s.box([-g.half, 0, -.1], [g.half, g.high, 0], TIN, { skip: 'yxX' }); for (const y of [.9, 2.4]) s.box([-g.half, y, 0], [g.half, y + .09, .06], IRON, { skip: 'z' }); }); }
 
-/** The southern end: the yard's gate, two leaves of tin on a rail between brick piers, shut for the night, a wicket in one of them, and a lamp over it. Whoever is beyond it is seen no more */
+/** The southern end: the yard's gate, two leaves of tin on a rail between brick piers, a wicket in one of them, and a lamp over it. The western leaf is pushed back over the other one: there the street goes on (../yard-stair) */
 const END = { s: 143.9, half: 8.7, high: 6.1 } as const;
 function gate(s: Shape): void {
   s.at(spot(END.s, 0), south(END.s) + 180, () => {
-    const { half, high } = END; for (const x of [-half, half]) { s.box([x - .45, 0, -.35], [x + .45, high + .5, .35], BRICK, { bevel: .03, skip: 'y' }); s.box([x - .55, high + .5, -.45], [x + .55, high + .66, .45], IRON, { bevel: .02 }); }
+    const { half, high } = END, back = yardStair() ? .34 - half : 0; for (const x of [-half, half]) { s.box([x - .45, 0, -.35], [x + .45, high + .5, .35], BRICK, { bevel: .03, skip: 'y' }); s.box([x - .55, high + .5, -.45], [x + .55, high + .66, .45], IRON, { bevel: .02 }); }
     for (const [k, paint] of [[-1, TIN], [1, { ...TIN, tint: [.42, .3, .24] as [number, number, number] }]] as const) {
-      const a = k < 0 ? -half + .4 : .06, b = k < 0 ? .1 : half - .4, z = k < 0 ? 0 : .12; s.box([a, .08, z - .04], [b, high, z], paint, { skip: 'y' });
+      const a = k < 0 ? -half + .4 : .06 + back, b = k < 0 ? .1 : half - .4 + back, z = k < 0 ? 0 : .12; s.box([a, .08, z - .04], [b, high, z], paint, { skip: 'y' });
       for (let x = a + .2; x < b; x += .42) s.box([x, .1, z], [x + .09, high - .05, z + .035], paint, { skip: 'yYz' }); for (const y of [.12, 1.5, 3.2, 4.9, high - .16]) s.box([a, y, z + .02], [b, y + .13, z + .08], RUST, { bevel: .01, skip: 'z' });
       for (const x of [a + 1.2, b - 1.3]) { s.tube([[x - .06, high + .16, z + .06], [x + .06, high + .16, z + .06]], .13, IRON, 12, true); s.box([x - .05, high - .1, z], [x + .05, high + .16, z + .06], IRON, { skip: 'yY' }); }
     }
     s.box([-half, high + .28, -.12], [half, high + .5, .18], IRON, { bevel: .02 }); s.box([-half + .4, -.02, -.1], [half - .4, .03, .2], STEEL, { skip: 'y' });
     // the wicket, its bar, and three strokes of ochre paint where the carts have to stop
-    s.box([1.5, .12, .12], [2.5, 2.2, .19], { ...RUST, tint: [.3, .12, .07] }, { bevel: .015, skip: 'z' }); s.box([1.35, 1.12, .19], [2.7, 1.22, .24], STEEL, { bevel: .01 }); s.tube([[1.62, 1.0, .2], [1.62, .82, .24]], .035, IRON, 8, true);
-    for (let i = 0; i < 6; i++) { const x = -5.8 + i * .8; s.quad([x, .5, .09], [x + .4, .5, .09], [x + .8, 1.3, .09], [x + .4, 1.3, .09], OCHRE, { normal: [0, 0, 1] }); }
+    s.at([back, 0, 0], 0, () => { s.box([1.5, .12, .12], [2.5, 2.2, .19], { ...RUST, tint: [.3, .12, .07] }, { bevel: .015, skip: 'z' }); s.box([1.35, 1.12, .19], [2.7, 1.22, .24], STEEL, { bevel: .01 }); s.tube([[1.62, 1.0, .2], [1.62, .82, .24]], .035, IRON, 8, true); });
+    if (!back) for (let i = 0; i < 6; i++) { const x = -5.8 + i * .8; s.quad([x, .5, .09], [x + .4, .5, .09], [x + .8, 1.3, .09], [x + .4, 1.3, .09], OCHRE, { normal: [0, 0, 1] }); }
     s.at([2, 0, .1], 0, () => hooded(s, 0)); s.at([-5.2, 1.4, .1], 0, () => hooded(s, 0));
   });
 }
@@ -95,7 +96,7 @@ export function solidsOf(): Flat[] {
   for (const k of [-1, 1]) own(0, k * (ROLLS.half + l), wide, l, high); own(0, 0, ROLLS.wide, ROLLS.half, 1.88); own(WHEEL.x + .1, 0, .4, WHEEL.r, high + .3 + WHEEL.r);
   for (const [u, q, turn, many] of STACKS) { const b = flat(u, q, FRAME.long + .04, FRAME.wide + .04, 0, many * FRAME.step); out.push({ ...b, yaw: b.yaw + turn * Math.PI / 180 }); }
   for (const [u, q, turn] of COOLING) { const b = flat(u, q, 1.25, 1.05, 0, .27); out.push({ ...b, yaw: b.yaw + turn * Math.PI / 180 }); }
-  out.push(...WALLS.map((g) => ({ x: g.x, y: FLOOR + g.high / 2, z: g.z, hx: g.half, hy: g.high / 2, hz: .1, yaw: g.turn * Math.PI / 180 }))); return out;
+  out.push(flat(END.s, 4.2, .14, 4.2, 0, END.high)); out.push(...WALLS.map((g) => ({ x: g.x, y: FLOOR + g.high / 2, z: g.z, hx: g.half, hy: g.high / 2, hz: .1, yaw: g.turn * Math.PI / 180 }))); return out;
 }
 const bodies = (): Flat[] => SHOPS.map((o) => { const a = o.turn * Math.PI / 180, back = o.kind === 'shut' ? 0 : 1.4; return { x: o.x - Math.sin(a) * back, y: FLOOR + o.high / 2, z: o.z - Math.cos(a) * back, hx: o.wide / 2, hy: o.high / 2, hz: DEEP / 2 - back, yaw: a }; });
 /** the workshop right behind the mill */

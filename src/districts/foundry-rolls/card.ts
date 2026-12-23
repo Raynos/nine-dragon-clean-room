@@ -17,7 +17,7 @@ export const card: Card = {
   open: true, id: 'foundry-rolls', partOf: 'foundry', number: 11, name: 'The Foundry', /* (no stop of its own; tools/walk.mjs opens it by this word) */ stops: {},
   box: { min: { x: -124, y: DECK - 2, z: 157 }, max: { x: -66, y: DECK + 20, z: 222 } }, floor: [...EDGE.map((s) => side(s, -9)), ...[...EDGE].reverse().map((s) => side(s, 9))],
   walk: [{ min: { x: -101, y: DECK - .5, z: 157 }, max: { x: -66, y: DECK + 9, z: 186 } }, { min: { x: -113, y: DECK - .5, z: 178 }, max: { x: -76, y: DECK + 9, z: 205 } }, { min: { x: -118, y: DECK - .5, z: 192 }, max: { x: -86, y: DECK + 9, z: 217 } }],
-  ways: [{ ...mark(88.6, 0, 180), wide: 17, high: 5, over: 4, to: 'foundry' }, { ...mark(143.4, 0), wide: 17, high: 5, over: 4, to: 'low-houses' }],
+  ways: [{ ...mark(88.6, 0, 180), wide: 17, high: 5, over: 4, to: 'foundry' }, /* the open half of the yard's gate */ { ...mark(143.4, -4.2), wide: 8.2, high: 5, over: 4, to: 'yard-stair' }],
   // the plain workshops of both rows, which stay solid; not the floor
   covers: [{ min: { x: -121, y: DECK - .1, z: 157 }, max: { x: -85.4, y: DECK + 9, z: 212 } }, { min: { x: -101, y: DECK - .1, z: 168.6 }, max: { x: -66, y: DECK + 9, z: 221 } }],
   unpainted: [{ min: { x: -122, y: DECK - .1, z: 162.6 }, max: { x: -66, y: DECK + 14, z: 218 } }],

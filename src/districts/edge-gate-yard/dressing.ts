@@ -80,10 +80,10 @@ function lift(s: Shape): void {
   s.box([x - h, y, z - h - .06], [x + h, y + 3.3, z - h], TIN); s.box([x + h, y, z - h], [x + h + .06, y + 3.3, z + h], TIN); s.tube([[x, y + 3.2, z], [x, y + 3.28, z]], .1, PALEBULB, 10, true); s.lamp({ at: [x, y + 2.7, z], colour: COLD, power: 11, reach: 6.5, kind: 'lamp' }); for (const a of [-.3, .3]) s.tube([[x + a, y + 3.5, z], [x + a, y + 26, z - 1.5]], .02, BLACK, 4);
 }
 
-/** the deck and all that is on it, but for the signal box */
-export function deck(s: Shape): void {
+/** the deck and all that is on it, but for the signal box. `way`: one can come in on foot */
+export function deck(s: Shape, way: boolean): void {
   tracks(s); shed(s, RIM.north, -1); shed(s, RIM.south, 1); piles(s); house(s); lift(s);
-  fence(s, [RIM.west, RIM.north], [SHED.west, RIM.north]); fence(s, [SHED.east, RIM.north], [RIM.east, RIM.north]); fence(s, [RIM.east, RIM.north], [RIM.east, GAP.z - GAP.half]); fence(s, [RIM.east, GAP.z + GAP.half], [RIM.east, RIM.south]); /* (the way out on foot: a gate of bars, shut) */ for (let z = GAP.z - GAP.half + .1; z < GAP.z + GAP.half; z += .2) s.tube([[RIM.east, YARD + .08, z], [RIM.east, YARD + 2.2, z]], .016, IRON, 5); for (const y of [.12, 1.1, 2.16]) s.box([RIM.east - .03, YARD + y, GAP.z - GAP.half], [RIM.east + .03, YARD + y + .07, GAP.z + GAP.half], IRON); fence(s, [RIM.east, RIM.south], [SHED.east, RIM.south]);
+  fence(s, [RIM.west, RIM.north], [SHED.west, RIM.north]); fence(s, [SHED.east, RIM.north], [RIM.east, RIM.north]); fence(s, [RIM.east, RIM.north], [RIM.east, GAP.z - GAP.half]); fence(s, [RIM.east, GAP.z + GAP.half], [RIM.east, RIM.south]); /* the way out on foot: a gate of bars, pushed back into the yard once the iron stair is open */ s.at([RIM.east, YARD, GAP.z - GAP.half], way ? 174 : -90, () => { for (let x = .1; x < GAP.half * 2; x += .2) s.tube([[x, .08, 0], [x, 2.2, 0]], .016, IRON, 5); for (const y of [.12, 1.1, 2.16]) s.box([0, y, -.03], [GAP.half * 2, y + .07, .03], IRON); }); fence(s, [RIM.east, RIM.south], [SHED.east, RIM.south]);
   rail(s, [[RIM.west, YARD, RIM.north], [RIM.west, YARD, RIM.south]], { high: 1.1, paint: RUST }); s.box([RIM.west - .12, YARD - .5, RIM.north - .4], [RIM.west - .02, YARD + .14, RIM.south + .3], STONE);
   lamp(s, -193.2, 226.1, 20, 30); lamp(s, -184.4, 245.2, 180, 26); lamp(s, -177.2, 227.4, -45, 26); wire(s, [-193.2, YARD + 5.5, 226.1], [-184.4, YARD + 5.5, 245.2], .9, .012); wire(s, [-184.4, YARD + 5.5, 245.2], [HOUSE.west, YARD + HOUSE.high + .1, 244], .5, .012); wire(s, [-193.2, YARD + 5.5, 226.1], [BOX.east, BOX.floor + 2.5, BOX.north], .7, .012);
   // a water crane between the second and the third track, and pipes along the east fence
