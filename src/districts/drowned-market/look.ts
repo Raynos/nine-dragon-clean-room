@@ -5,9 +5,12 @@ import type { Solid } from '../../core/place';
 import { stall } from '../../one/m4/drum';
 import { Set4 } from '../../one/m4/build';
 import { P, type Paint } from '../../one/m4/paints';
+import { tableLamp } from '../../life/table-look';
+import type { Lamp } from '../../look/parts/shape';
 import type { Asked, Looks } from '../../zone/city/district';
 import { bridge } from './bridge';
 import { climbs } from './climb';
+import { CARDS } from './finds';
 import drum from './drum.json';
 import { furnish, loose, market, pillars, type Left } from './furnish';
 import { hung } from './hung';
@@ -80,9 +83,11 @@ const PARTS: readonly ((s: Set4) => void)[] = [
 ];
 /** Every part has a shape of its own, with a pause after it: all in one go held the game up for seconds as he came near */
 const pause = (): Promise<void> => new Promise((done) => { setTimeout(done, 16); });
+/** the lamp over the card table: the look's lamps are told from the hall's middle */
+const cards = (): Lamp => { const l = tableLamp(CARDS.spot); return { ...l, at: [l.at[0] - AT.x, l.at[1] - AT.y, l.at[2] - AT.z] }; };
 export async function load({ phone }: Asked): Promise<Looks> {
   let left: Left = { tables: [], loads: [] }; const all = new THREE.Group(), sets: Set4[] = []; all.rotation.y = TURN * RAD;
   for (const part of [(s: Set4): void => { left = furnish(s); }, ...PARTS]) { const s = new Set4(); s.shape.at([0, 0, 0], TURN, () => part(s)); sets.push(s); await pause(); }
   all.add(...await loose(left), pool(46.5, 0.02, sets.flatMap((s) => s.shape.lamps), AT, phone));
-  return { at: AT, look: { shapes: Object.fromEntries(sets.map((s, i) => [`part ${i}`, s.shape])) }, things: [all], lamps: sets.flatMap((s) => s.shape.lamps), solids: sets.flatMap((s) => s.light.map((b) => ({ ...b, x: b.z, z: -b.x, yaw: (b.yaw ?? 0) + TURN * RAD }))), ground: { solids: sets.flatMap((s) => s.solids.map(turned)) } };
+  return { at: AT, look: { shapes: Object.fromEntries(sets.map((s, i) => [`part ${i}`, s.shape])) }, things: [all], lamps: [...sets.flatMap((s) => s.shape.lamps), cards()], solids: sets.flatMap((s) => s.light.map((b) => ({ ...b, x: b.z, z: -b.x, yaw: (b.yaw ?? 0) + TURN * RAD }))), ground: { solids: sets.flatMap((s) => s.solids.map(turned)) } };
 }
