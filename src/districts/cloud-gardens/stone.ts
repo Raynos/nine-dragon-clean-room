@@ -13,11 +13,13 @@ const flat = (s: Shape, { x0, x1, z0, z1 }: Rect, y: number, paint: Paint): void
 export function without(r: Rect, holes: readonly Rect[]): Rect[] {
   let out = [r]; for (const h of holes) out = out.flatMap((q) => { const a = Math.max(q.x0, h.x0), b = Math.min(q.x1, h.x1), c = Math.max(q.z0, h.z0), d = Math.min(q.z1, h.z1); return a >= b || c >= d ? [q] : [{ ...q, z1: c }, { ...q, z0: d }, { ...q, x1: a, z0: c, z1: d }, { ...q, x0: b, z0: c, z1: d }].filter((p) => p.x1 - p.x0 > .001 && p.z1 - p.z0 > .001); }); return out;
 }
+/** a finger over the city's floor: its bridge runs on into the garden, as high as the garden is, and stays drawn */
+const LAID = Y + .01;
 /** gravel, slabs on the ways, a stone edge round each lawn, and the rim one sees from outside */
 export function floor(wet: Shape, s: Shape): void {
   const { x0, x1, z0, z1 } = GARDEN, ways: Rect[] = [{ x0, x1: TEA.x0, z0: -125.45, z1: -121.9 }, { x0, x1, z0, z1: -141.7 }, { x0: x0, x1: 208.4, z0: -141.7, z1: -125.45 }, { x0: 225.6, x1: STAIR.rail[0], z0: -141.7, z1: TEA.z0 }], rill: Rect = { x0: RILL.x0, x1: RILL.x1, z0: RILL.z - RILL.wide / 2, z1: RILL.z + RILL.wide / 2 }, ground = GARDEN, lawns = LAWNS;
-  for (const w of ways) for (const q of without(w, [rill])) flat(wet, q, Y, SLAB);
-  for (const q of without(ground, [...lawns, ...ways, rill])) flat(wet, q, Y, GRAVEL);
+  for (const w of ways) for (const q of without(w, [rill])) flat(wet, q, LAID, SLAB);
+  for (const q of without(ground, [...lawns, ...ways, rill])) flat(wet, q, LAID, GRAVEL);
   for (const l of lawns) { const e = .11; for (const [a, b, c, d] of [[l.x0 - e, l.z0 - e, l.x1 + e, l.z0], [l.x0 - e, l.z1, l.x1 + e, l.z1 + e], [l.x0 - e, l.z0, l.x0, l.z1], [l.x1, l.z0, l.x1 + e, l.z1]] as const) s.box([a, Y - .02, b], [c, Y + .045, d], WHITE, { bevel: .012, skip: 'y' }); }
   s.box([x0 - .12, Y - .62, z0 - .12], [x1 + .12, Y - .004, z1 + .12], WHITE, { skip: 'Yy' }); s.box([x0 - .24, Y - .2, z0 - .24], [x1 + .24, Y - .006, z0], WHITE, { bevel: .03 }); s.box([x0 - .24, Y - .2, z1], [x1 + .24, Y - .006, z1 + .24], WHITE, { bevel: .03 }); s.box([x0 - .24, Y - .2, z0], [x0, Y - .006, z1], WHITE, { bevel: .03 }); s.box([x1, Y - .2, z0], [x1 + .24, Y - .006, z1], WHITE, { bevel: .03 });
   // the channel: two stone lips, water a finger deep, a basin under the spout, and at the edge it runs out over the drop
