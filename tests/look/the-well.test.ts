@@ -5,6 +5,7 @@ import { people } from '../../src/districts/the-well/people';
 import { ROPES, heightOf, landingAt } from '../../src/districts/the-well/ropes';
 import well from '../../src/districts/the-well/well.json';
 import { AT, LIFT, RAD } from '../../src/districts/the-well/where';
+import { zone } from '../../src/districts/the-well/zone';
 
 const looks = await load({ phone: false });
 interface Box { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { y: number; w: number } }
@@ -19,6 +20,7 @@ describe('The Well', () => {
   it('costs what a district may', () => { const n = Object.values(looks.look!.shapes!).reduce((sum, s) => sum + s.triangles, 0) + looks.look!.wet!.triangles; console.log('triangles', n, 'lamps', looks.lamps!.length, 'solids', solids.length); expect(n).toBeLessThan(1_500_000); });
   it('has every named spot and everybody of its people free of walls', () => {
     for (const [name, m] of Object.entries(card.spots)) if (!name.endsWith('-keeper')) expect.soft([name, blocked(m.at)]).toEqual([name, undefined]);
+    for (const c of zone.camps) for (const f of c.bands.flat()) expect.soft([c.id, blocked(f.at, 0.4)]).toEqual([c.id, undefined]);
     for (const p of people.stands) expect.soft([p.id, blocked(p.at, 0.15)]).toEqual([p.id, undefined]);
     for (const p of people.rounds) for (const q of p.stops ?? []) expect.soft([p.id, q.at < p.along.length]).toEqual([p.id, true]);
     for (const p of people.rounds) p.along.forEach((q, i) => { const o = p.along[i + 1] ?? q; for (let k = 0; k <= 10; k++) expect.soft([p.id, i, k, blocked({ x: q.x + ((o.x - q.x) * k) / 10, y: q.y + ((o.y - q.y) * k) / 10, z: q.z + ((o.z - q.z) * k) / 10 }, 0.2)]).toEqual([p.id, i, k, undefined]); });
@@ -28,7 +30,7 @@ describe('The Well', () => {
   });
   it('keeps the spot at which the Night Market opens its floor over the stair', () => { expect(card.spots['stair-head']).toBeDefined(); });
   it('lets a player through everywhere along the street', () => {
-    const way = [[-3, 36.6], [-41, 36.9], [-44.6, 37.2], [-46.2, 38.12], [-49.6, 38.12], [-52, 37], [-63, 36.9], [-80, 38], [-96, 38]].map(([deg, r]) => ({ x: AT.x + r! * Math.sin(deg! * RAD), y: AT.y + 0.05, z: AT.z + r! * Math.cos(deg! * RAD) })), bend = (i: number, k: number) => ({ x: way[i]!.x + ((way[i + 1]!.x - way[i]!.x) * k) / 20, y: AT.y + 0.05, z: way[i]!.z + ((way[i + 1]!.z - way[i]!.z) * k) / 20 });
+    const way = [[-3, 36.6], [-41, 36.9], [-44, 38.12], [-46.2, 38.14], [-50.6, 38.1], [-52, 37], [-63, 36.9], [-80, 38], [-96, 38]].map(([deg, r]) => ({ x: AT.x + r! * Math.sin(deg! * RAD), y: AT.y + 0.05, z: AT.z + r! * Math.cos(deg! * RAD) })), bend = (i: number, k: number) => ({ x: way[i]!.x + ((way[i + 1]!.x - way[i]!.x) * k) / 20, y: AT.y + 0.05, z: way[i]!.z + ((way[i + 1]!.z - way[i]!.z) * k) / 20 });
     for (const i of [2, 3, 4]) for (let k = 0; k <= 20; k++) expect.soft([i, k, blocked(bend(i, k), 0.36)]).toEqual([i, k, undefined]);
   });
   it('leaves Mrs Yiu’s column free from top to bottom', () => { for (const r of ROPES) expect(Math.hypot(r.at[0], r.at[2])).toBeGreaterThan(LIFT.half * 2); });

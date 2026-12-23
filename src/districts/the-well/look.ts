@@ -6,14 +6,14 @@ import { openNightMarket, type NightMarketName } from '../../look/catalogue/nigh
 import { openWestMarket, type WestMarketName } from '../../look/catalogue/west-market';
 import { Green } from '../../look/green/green';
 import type { V3 } from '../../look/parts/shape';
-import { Set4 } from '../../one/m4/build';
+import { Set4 } from './own';
 import type { Asked, Looks } from '../../zone/city/district';
 import { deck } from './deck';
 import { hall, stairwell } from './hall';
 import { middle } from './middle';
 import { booms, moving, type Load } from './ropes';
 import { street } from './street';
-import { AT, on } from './where';
+import { AT, RAD, RING, on, round } from './where';
 import { zone } from './zone';
 
 /** by angle, metres from the middle, how it is turned (0 looks out, 180 in), height, metres aside */
@@ -30,11 +30,13 @@ const LOADS: readonly (readonly [WestMarketName, x: number, z: number, turn: num
   ['crate-sling', 2, 56, 80], ['jute-sack', 1.8, 58, 20], ['jute-sack', 1.9, 58.6, 100], ['jute-sack', 1.85, 58.3, 60, 0.4], ['loading-basket', 2.1, 60.6, 85], ['hamper', 1.7, 62.2, 90], ['sling-stand', 7.8, 57.4, -90], ['platform-scale', 7.9, 60.2, -90], ['rope-coils', 7.8, 62, 60], ['rope-coils', 7.7, 62.5, 100, 0.2],
   ['market-bench', 1.7, 66.4, 90], ['back-basket', 1.7, 68, 100], ['rice-jar', 7.9, 65.6, 0], ['rice-jar', 8, 66.3, 40], ['rice-jar', 7.4, 66, 80], ['crate-sling', 7.6, 70.4, -80], ['jute-sack', 7.9, 72.2, 10], ['citrus-crate', 1.8, 71.6, 90], ['citrus-crate', 1.8, 71.6, 84, 0.17], ['citrus-crate', 1.9, 72.3, 95], ['porters-board', 2.2, 76.2, 40], ['hoist', 7.8, 75.4, -60],
 ];
-const KITCHEN: readonly Put<KitchenStreetName>[] = [['steamers', -7.5, 38.5, 180, 0.98], ['round-table', -11.6, 36.2, 0], ['low-stool', -13, 36.2, 0], ['low-stool', -11.6, 35.2, 0], ['low-stool', -10.3, 36.4, 0], ['round-table', -84, 44.4, 0], ['low-stool', -82.9, 44, 0], ['low-stool', -74.6, 41.2, 0], ['low-stool', -71.6, 41, 0]];
+const KITCHEN: readonly Put<KitchenStreetName>[] = [['steamers', -7.5, 38.5, 180, 0.98], ['round-table', -14.4, 34.3, 0], ['low-stool', -15.9, 34.3, 0], ['low-stool', -14.3, 35.2, 0], ['low-stool', -12.9, 34.4, 0], ['round-table', -84, 44.4, 0], ['low-stool', -82.9, 44, 0], ['low-stool', -74.6, 41.2, 0], ['low-stool', -71.6, 41, 0]];
 const NIGHT: readonly Put<NightMarketName>[] = [['bird-cages', -27.8, 36.6, 180, 5.44], ['noodle-stove', -33.9, 34.7, 180, 5.44], ['stock-pot', -33.9, 34.7, 180, 6], ['lantern-posts', -92, 38.9, 180]];
 const BAGS: readonly LaidPiece[] = [{ name: 'bundle', at: on(-3.4, 34.4), turn: 40, paint: 'red' }, { name: 'parcels', at: on(-18.6, 38), turn: 170 }, { name: 'kitbag', at: on(-98.9, 38), turn: 80, paint: 'brown' }, { name: 'sack', at: on(-39.4, 34), turn: 20 }];
 
 function lay<K extends string>(g: Green, props: { put(g: Green, name: K, o?: { dirt?: number }): number }, all: readonly Put<K>[]): void { for (const [name, deg, r, turn, y = 0, by = 0] of all) g.at([...on(deg, r, y, by)] as [number, number, number], deg + turn, () => props.put(g, name, { dirt: 0.65 })); }
+/** The lens stays in the street: out of the gaps between the houses, where a wall would stand between it and him */
+const POCKETS = Array.from({ length: 22 }, (_, i) => { const deg = -8 - i * 2.7, [x, z] = round(deg, RING.front + 4.1); return { x, y: 2.5, z, hx: 1, hy: 2.5, hz: 4, rot: { x: 0, y: Math.sin((deg * RAD) / 2), z: 0, w: Math.cos((deg * RAD) / 2) } }; });
 export async function load(_: Asked): Promise<Looks> {
   const s = new Set4(); s.shape.at([0, 0, 0], 0, () => { middle(s); street(s); deck(s); hall(s); stairwell(s); booms(s.shape); });
   const things: THREE.Object3D[] = []; let draw: ((dt: number) => void) | undefined, end: (() => void) | undefined;
@@ -49,5 +51,5 @@ export async function load(_: Asked): Promise<Looks> {
     };
     const m = moving(loads); draw = m.draw; end = m.end; things.push(m.group); for (const q of [west.mesh(a), kitchen.mesh(b), night.mesh(c), bags.mesh]) { q.castShadow = false; things.push(q); }
   } catch (e) { console.warn('the ropes of The Well hang empty:', e); }
-  return { at: AT, look: { shapes: { 'the-well': s.shape }, wet: s.wet }, things, lamps: s.shape.lamps, solids: s.light as Looks['solids'], ground: { solids: s.solids }, zone, draw, end };
+  return { at: AT, look: { shapes: { 'the-well': s.shape }, wet: s.wet, green: s.leaves, cloth: s.wash, lens: POCKETS }, things, lamps: s.shape.lamps, solids: s.light as Looks['solids'], ground: { solids: s.solids }, zone, draw, end };
 }

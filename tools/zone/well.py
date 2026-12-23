@@ -5,7 +5,7 @@ Only shapes and places are read, because the file has no names."""
 import gzip, json, math, os, sys
 
 AT = 2., 211., 4.
-BOXES = ((-50., 176.5, -48.), (54., 223., 56.)), ((2.4, 205., 53.), (11.6, 218., 84.)), ((.9, 209.9, 82.5), (22.4, 225.95, 95.4))          # where.ts hides the city's plain pieces that lie wholly inside one of these
+BOXES = ((-50., 176.5, -48.), (54., 223., 56.)), ((2.4, 205., 53.), (11.6, 218., 84.)), ((.9, 209., 82.5), (22.4, 225.95, 95.4)), ((11.8, 220.4, 89.), (20.2, 227.4, 92.2))          # where.ts hides the city's plain pieces that lie wholly inside one of these
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/districts/the-well/well.json')
 C = json.load(gzip.open(sys.argv[1]))['city']
 r2 = lambda v: round(v, 2)
