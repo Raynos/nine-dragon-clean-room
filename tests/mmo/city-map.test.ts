@@ -21,7 +21,7 @@ it('calls each district as its card does, and has it near the box on that card',
 });
 it('knows the spot of each travel stop in a place of its own', () => {
   const spots: Record<string, object> = { 'night-market': SPOTS, 'stair-street': free.ground.spots! };
-  const all = Object.values(SHEETS).flatMap((s) => s.within ?? []); expect(all.length).toBeGreaterThan(1); for (const w of all) if (w.spot) expect(spots[w.place], w.place).toHaveProperty([w.spot]);
+  const all = Object.values(SHEETS).flatMap((s) => s.within ?? []); /* (Stair Street; the Night Market is in the city) */ expect(all.length).toBeGreaterThan(0); for (const w of all) if (w.spot) expect(spots[w.place], w.place).toHaveProperty([w.spot]);
 });
 /** a bit wider than the real letters */
 const letters = (dpr: number) => (t: string, size: number): number => t.length * size * dpr * 0.54;
