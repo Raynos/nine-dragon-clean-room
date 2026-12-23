@@ -15,7 +15,7 @@ export default {
     const later: Run[] = []; let makes = false, wait = 0; const without = (path: string, e: unknown): void => console.warn(`the city goes on without ${path}:`, e);
     // (one after the other, while he walks already: bodies are made between the pictures. And a story that isn't his yet costs nothing)
     const next = async (): Promise<void> => {
-      if (makes) return; makes = true; for (const run of [...later]) if (run.wanted && !over) { later.splice(later.indexOf(run), 1); try { await run.begin(); if (over) run.end(); else runs.push(run); } catch (e) { run.end(); without(run.quest.id, e); } } makes = false;
+      if (makes) return; makes = true; for (const run of [...later]) if (run.wanted && !over) { later.splice(later.indexOf(run), 1); try { await run.begin(); if (over) run.end(); else runs.push(run); } catch (e) { run.end(); /* (he has gone while its people were made: there is nobody to miss it) */ if (!over) without(run.quest.id, e); } } makes = false;
     };
     void (async () => { for (const [path, get] of mine) try { const { story } = await get(); /* (he may have left while it was loading: whoever is made now, nobody ends) */ if (over) return; if (story.untried && !ALL) continue; later.push(new Run(o, story)); } catch (e) { without(path, e); } await next(); })();
     o.mmo.follows = (id) => { quests.track(id); said = ''; o.soon(); };
