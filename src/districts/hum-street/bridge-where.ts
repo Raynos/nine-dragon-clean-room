@@ -7,5 +7,7 @@ export const TURNED = { x: 0, y: Math.sin(A / 2), z: 0, w: Math.cos(A / 2) } as 
 export const over = (t: number, o: number, up = 0): [number, number, number] => [BRIDGE.at[0] + C * t + N * o, BRIDGE.at[1] + up, BRIDGE.at[2] - N * t + C * o];
 /** the flat trolley on the track, and the crates under their tarpaulin beside it: from, to, and to the side from, to */
 export const TROLLEY = [-12.8, -11.1, -.86, .5] as const, CRATES = [-9.7, -8.1, -2.3, -1.45] as const;
+/** the tea cart on the live row: from, to, and to the side from its counter's edge to the back, behind which she stands */
+export const CART = { from: -17.1, to: -15.4, near: .98, far: 1.72 } as const;
 /** he looks along it, away from the landing, or back to it */
 export const AWAY = Math.atan2(C, -N), BACK = AWAY + Math.PI;

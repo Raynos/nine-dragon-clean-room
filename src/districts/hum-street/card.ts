@@ -11,7 +11,7 @@
 //   Only here  rows that are live between yellow lines; nobody sleeps on this street, every front is open and at work
 //   Sound      one low note, a radio being tuned, a soldering iron, a fan with a bent blade
 import type { Card } from '../../zone/city/district';
-import { AWAY, over } from './bridge-where';
+import { AWAY, CART, UP, over } from './bridge-where';
 import { EDGE, END, FLOOR, FROM, FRONT, STEPS, spot } from './where';
 
 const RAD = Math.PI / 180;
@@ -20,6 +20,8 @@ const mark = (s: number, out: number, turn: number) => { const [x, y, z] = spot(
 /** The dark stair well of "Who's on the Stairs", inside the rock behind the umbrella shop: nothing of the city is in there, neither solid nor drawn (the rock's face ends at x 82).
  *  The story brings it and takes it away, and he comes in and goes out through the dark at `kiu-stair` */
 export const WELL = { min: { x: 82.3, y: 211, z: -170.8 }, max: { x: 86.1, y: 224, z: -163.6 } } as const;
+/** at the tea cart on the bridge: he before its counter, she behind it */
+const cart = (o: number, turned: number) => { const [x, y, z] = over((CART.from + CART.to) / 2 - .1, o, UP + .02); return { at: { x, y, z }, facing: AWAY - Math.PI / 2 + turned }; };
 const [fx, fy, fz] = over(27, 0), FAR = { x: fx, y: fy, z: fz };
 export const card: Card = {
   id: 'hum-street', number: 6, name: 'Hum Street',
@@ -47,7 +49,7 @@ export const card: Card = {
     /** Auntie Kiu, 13 m and more from the nearest fight: before her bench, the free seat by the dark house door, and that door */ kiu: mark(-8.6, -.35, -90), 'kiu-seat': mark(-6.86, -.7, -90), 'kiu-stair': mark(-5.9, -.2, 90),
     bridge: mark(1, 2, 0), stair: mark(44.4, 2, 180), /** the switch hall's street door */ hall: mark(43.9, 1.85, 0), /** the radio he tunes himself: where he stands, and its foot on the counter */ radio: mark(5, .72, 90), 'radio-set': { at: { x: spot(4.66, -.22)[0], y: FLOOR + .95, z: spot(4.66, 0)[2] }, facing: -90 * RAD }, meter: mark(20.9, 1.1, 90), shop: mark(37, 1.1, 90), food: mark(16.7, 1.4, 90), /** her own door: she looks at whoever comes along the street; and where he comes out of the hall again */ wu: mark(43.6, 1.3, 180), 'wu-in': mark(39.4, 1.75, 0),
     // who sells, and where he stands for it (src/zone/open/food.ts, shops.ts)
-    bench: mark(3.9, 1.1, 90), 'bench-keeper': mark(3.6, -.95, -90), noodles: mark(16.7, 1.4, 90), 'noodles-keeper': mark(16.4, -1, -90),
+    bench: mark(3.9, 1.1, 90), 'bench-keeper': mark(3.6, -.95, -90), noodles: mark(16.7, 1.4, 90), 'noodles-keeper': mark(16.4, -1, -90), tea: cart(CART.near - .5, 0), 'tea-keeper': cart(CART.far + .32, Math.PI),
     camp: mark(35.4, 1.9, 180), patrol: mark(12, 1.9, 0), gap: mark(26.8, 1.8, 0), overlook: mark(20, EDGE - .8, -90),
   },
 };

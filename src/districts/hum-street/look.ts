@@ -6,14 +6,18 @@ import { openRoofs, type RoofName } from '../../look/catalogue/roofs';
 import { openWorkshop, type WorkshopName } from '../../look/catalogue/workshop';
 import { Green } from '../../look/green/green';
 import { lines, strongest } from '../../look/light/lines';
+import { bakeNoise } from '../../look/noise';
 import type { V3 } from '../../look/parts/shape';
+import { steamMesh } from '../../look/parts/steam';
 import type { Asked, Looks } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
+import { BRIDGE } from './bridge-where';
 import { card } from './card';
 import { SIGNS } from './dressing';
 import { running } from './moving';
 import { printed } from './prints';
 import { SET } from './ends';
+import { STEAMS } from './tea';
 import { BAYS, ORIGIN, TURN } from './where';
 import { zone } from './zone';
 
@@ -44,7 +48,11 @@ export async function load({ phone }: Asked): Promise<Looks> {
     for (const [name, at, turn] of GEAR) g.at(ORIGIN, TURN, () => g.at(at, turn, () => roofs.put(g, name, { dirt: .6 }))); 
     for (const [name, at, turn, paint] of TOOLS) t.at(ORIGIN, TURN, () => t.at(at, turn, () => shop.put(t, name, { dirt: .55, paint }))); 
     for (const [name, at, turn] of POWER) w.at(ORIGIN, TURN, () => w.at(at, turn, () => power.put(w, name, { dirt: .55 }))); for (const [name, at, turn, lean = 0] of SET) w.at(ORIGIN, TURN, () => w.at(at, turn, () => power.put(w, name, { dirt: .45 }), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), lean * RAD))); for (const m of [roofs.mesh(g), shop.mesh(t), power.mesh(w)]) { /* (small things: the walls and the rib throw the street's shadow) */ m.castShadow = false; things.push(m); } things.push(signs.mesh); ends.push(signs.end);
-    const fans = running(INTO_CITY); things.push(fans.mesh); ends.push(fans.end); draw = fans.draw;
+    const fans = running(INTO_CITY); things.push(fans.mesh); ends.push(fans.end);
+    // (over the kettles of the tea cart, lit by its own bulbs)
+    const on = new THREE.Matrix4().compose(new THREE.Vector3(...BRIDGE.at), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), BRIDGE.turn * RAD), new THREE.Vector3(1, 1, 1)), at = STEAMS.map((q) => ({ ...q, at: new THREE.Vector3(...q.at).applyMatrix4(on).toArray() as V3 })), [first] = at;
+    const steam = steamMesh(at, drawn.lamps.filter((l) => Math.hypot(l.at[0] - first!.at[0], l.at[2] - first!.at[2]) < 6), bakeNoise()); things.push(steam.mesh); ends.push(() => { steam.mesh.geometry.dispose(); (steam.mesh.material as THREE.Material).dispose(); });
+    draw = (dt) => { fans.draw(dt); steam.time.value += dt; };
   }
   // (gold lines in the landing's damp ground: of its own lamps, and of the signs at the street's mouth. Whole, or with the counters' lamps too, the paving burned out white)
   const near = (to: number) => drawn.lamps.filter((l) => l.at[2] < ORIGIN[2] + to), shines = [...strongest(near(1.6), 7), ...strongest(near(20).filter((l) => l.kind === 'sign' && l.at[2] >= ORIGIN[2] + 1.6), 5)].map((l) => ({ ...l, power: l.power * .6, colour: [l.colour[0], l.colour[1] * .82, l.colour[2] * .55] as typeof l.colour }));

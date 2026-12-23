@@ -8,8 +8,9 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { cloth } from '../../look/things/make';
 import { edge } from '../../zone/city/edges';
-import { BRIDGE, CRATES, GATE, LONG, TROLLEY, TURNED, UP, over } from './bridge-where';
+import { BRIDGE, CART, CRATES, GATE, LONG, TROLLEY, TURNED, UP, over } from './bridge-where';
 import { BLACK, COLD, GREY, INOX, IRON, PLANK, RUBBER, RUST, STEEL, WARM, WORN_INOX, YELLOW, can, coil, edgeRail, live, liveRow, p, plain, wire, workLamp } from './made';
+import { teaCart } from './tea';
 
 const { from, to, half } = BRIDGE, MESH: Paint = plain([.2, .21, .21], { metal: .8, wet: .4 }), BAG: Paint = plain([.34, .31, .25], { grime: .9 }), CARD: Paint = plain([.62, .58, .46], { grime: .6, wet: .3 }), RED: Paint = plain([.5, .045, .025], { grime: .5, wet: .4 });
 /** from here on the tower's own walls stand to both sides */
@@ -77,7 +78,7 @@ export function bridge(b: Block, wet: Shape): void {
   for (const x of PORTALS) { for (const k of [-1, 1]) { s.box([x - .09, -.3, k * (half + .16) - .09], [x + .09, 5.3, k * (half + .16) + .09], RUST, { bevel: .015 }); s.tube([[x, 4.3, k * (half + .1)], [x, 5.2, k * (half - .9)]], .035, IRON, 6); } s.box([x - .1, 5.16, -half - .3], [x + .1, 5.36, half + .3], RUST, { bevel: .015 }); for (const z of [-1.5, 0, 1.5]) live(s, [x, 5.36, z], z === 0); }
   const hangs = [from - .4, ...PORTALS, to + .6]; for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) { const q = i % 3 ? .03 : .05, z = -1.6 + i * .53; wire(s, [hangs[j]!, j ? 5.46 : 5.3, z], [hangs[j + 1]!, j < 2 ? 5.46 : 6.1, z], .5 + (i * 5 % 4) * .16, q, RUBBER, 14); }
   for (const [x, k] of LAMPS) { const z = k * (half - .06); s.tube([[x, 0, z], [x, 3.2, z], [x, 3.42, z - k * .16], [x, 3.46, z - k * .85]], .034, IRON, 7); s.box([x - .08, .9, z - .1], [x + .08, 1.2, z + .02], GREY, { bevel: .01 }); workLamp(s, [x, 3.46, z - k * .85], .3, { power: 36, reach: 9, q: .24, colour: WARM }); }
-  s.at([GATE, .02, 0], 0, () => gate(s)); freight(s);
+  s.at([GATE, .02, 0], 0, () => gate(s)); freight(s); teaCart(s);
 }
 
 const solid = (t0: number, t1: number, high: number, o0: number, o1: number): Solid => { const [x, y, z] = over((t0 + t1) / 2, (o0 + o1) / 2, high / 2); return { tone: 'wall', x, y, z, hx: (t1 - t0) / 2, hy: high / 2, hz: (o1 - o0) / 2, rot: TURNED }; };
@@ -85,5 +86,5 @@ const solid = (t0: number, t1: number, high: number, o0: number, o1: number): So
 export const bridgeSolids = (): Solid[] => {
   const g = GATE, side = (k: 1 | -1): Solid => { const t0 = k > 0 ? LONG : from, [x, y, z] = over((t0 + to) / 2, k * half, 1.12); return edge([x, y, z, (to - t0) / 2, 8, BRIDGE.turn + (k > 0 ? 0 : 180)]); };
   return [{ ...solid(from, to, UP, -half, half), y: BRIDGE.at[1] + UP - .1, hy: .1 }, solid(LONG, to, 1.12, half - .04, half + .06), solid(from, to, 1.12, -half - .06, -half + .04), solid(g - .1, g + .1, 3.5, half - .25, half), solid(g - .1, g + .1, 3.5, -half, -half + .25), solid(g + 3.1, g + 5.3, .84, -2.3, -1),
-    solid(g + 5.6, g + 6.9, 1.25, 1.45, half), solid(g - 3.25, g - 2.1, .3, -2.1, -1.65), solid(g + 1.1, g + 1.7, .36, 1.7, half), solid(g - 1.75, g - 1.45, .68, -1.15, .75), solid(TROLLEY[0], TROLLEY[1], .95, TROLLEY[2], TROLLEY[3]), solid(CRATES[0], CRATES[1] + 1.02, .72, CRATES[2], CRATES[3]), side(1), side(-1)];
+    solid(g + 5.6, g + 6.9, 1.25, 1.45, half), solid(g - 3.25, g - 2.1, .3, -2.1, -1.65), solid(g + 1.1, g + 1.7, .36, 1.7, half), solid(g - 1.75, g - 1.45, .68, -1.15, .75), solid(TROLLEY[0], TROLLEY[1], .95, TROLLEY[2], TROLLEY[3]), solid(CRATES[0], CRATES[1] + 1.02, .72, CRATES[2], CRATES[3]), solid(CART.from, CART.to, .95, CART.near, CART.far), side(1), side(-1)];
 };

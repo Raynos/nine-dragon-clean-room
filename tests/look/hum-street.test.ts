@@ -5,7 +5,7 @@ import { finds } from '../../src/districts/hum-street/finds';
 import { hooks } from '../../src/districts/hum-street/hooks';
 import { anchorOf } from '../../src/zone/hooks';
 import { people } from '../../src/districts/hum-street/people';
-import { AWAY, BRIDGE, GATE, over } from '../../src/districts/hum-street/bridge-where';
+import { AWAY, BRIDGE, CART, GATE, over } from '../../src/districts/hum-street/bridge-where';
 import { zone } from '../../src/districts/hum-street/zone';
 import { BAYS, EDGE, FLOOR, FROM, FRONT, HALVES, IN, LANDING, LINK } from '../../src/districts/hum-street/where';
 
@@ -26,7 +26,13 @@ describe('Hum Street', () => {
     const solids = (await made).ground!.solids!.filter((b) => !b.edge && !b.rot); for (let z = FROM + 1; z < FROM + 45; z += .25) { const s = z - FROM, gap = s > LINK.from - .3 && s < LINK.to + .3; let best = 0, run = 0; for (let out = 0; out < EDGE; out += .05) { const x = FRONT - out, shut = solids.some((b) => Math.abs(b.x - x) < b.hx && Math.abs(b.z - z) < b.hz && b.y + b.hy > FLOOR + .1 && b.y - b.hy < FLOOR + 1.8); run = shut ? 0 : run + .05; best = Math.max(best, run); } expect(best, `${s.toFixed(1)} m on`).toBeGreaterThan(gap ? 2.3 : 2.05); }
   });
   it('puts every spot on a floor, clear of what stands there', async () => {
-    const solids = (await made).ground!.solids!.filter((b) => !b.edge && !b.rot); for (const [name, { at }] of Object.entries(card.spots)) { const s = at.z - FROM, out = FRONT - at.x; const north = s > LANDING.from && s < LANDING.to; expect(north || HALVES.some((h) => s > h.from && s < h.to) || (s > LINK.from && s < LINK.to), name).toBe(true); expect(out, name).toBeLessThan(north ? LANDING.far : EDGE); expect(solids.some((b) => Math.abs(b.x - at.x) < b.hx + .3 && Math.abs(b.z - at.z) < b.hz + .3 && b.y + b.hy > FLOOR + .1), name).toBe(/-keeper$|-set$/.test(name)); }
+    const solids = (await made).ground!.solids!.filter((b) => !b.edge && !b.rot); for (const [name, { at }] of Object.entries(card.spots)) { const s = at.z - FROM, out = FRONT - at.x; if (at.x < FRONT - LANDING.far) continue; /* (on the bridge: the next one) */ const north = s > LANDING.from && s < LANDING.to; expect(north || HALVES.some((h) => s > h.from && s < h.to) || (s > LINK.from && s < LINK.to), name).toBe(true); expect(out, name).toBeLessThan(north ? LANDING.far : EDGE); expect(solids.some((b) => Math.abs(b.x - at.x) < b.hx + .3 && Math.abs(b.z - at.z) < b.hz + .3 && b.y + b.hy > FLOOR + .1), name).toBe(/-keeper$|-set$/.test(name)); }
+  });
+  it('has a tea cart on the bridge: he has room before its counter, she between it and the rail, and the planks beside it stay free', async () => {
+    const [him, her] = (['tea', 'tea-keeper'] as const).map((k) => ({ ...onIt(card.spots[k]!.at.x, card.spots[k]!.at.z), y: card.spots[k]!.at.y })), mid = (CART.from + CART.to) / 2; expect(zone.keepers).toContain('tea');
+    for (const p of [him!, her!]) { expect(Math.abs(p.t - mid)).toBeLessThan(.4); expect(Math.abs(p.y - over(0, 0)[1])).toBeLessThan(.1); } expect(CART.near - him!.o).toBeGreaterThan(.4); expect(CART.near - him!.o).toBeLessThan(.7);
+    expect(her!.o - CART.far).toBeGreaterThan(.25); expect(BRIDGE.half - her!.o).toBeGreaterThan(.3); expect(CART.near + BRIDGE.half).toBeGreaterThan(3);
+    for (const p of people.stands) { const q = onIt(p.at.x, p.at.z); expect(Math.hypot(q.t - him!.t, q.o - him!.o), p.id).toBeGreaterThan(1.2); }
   });
   it('has people who stand and walk where there is floor, clear of what stands there', async () => {
     const solids = (await made).ground!.solids!.filter((b) => !b.edge && !b.rot), bad: string[] = [], shut = (await made).ground!.solids!.filter((b) => !b.edge && b.rot && b.y + b.hy > FLOOR + .3), look = (id: string, at: { x: number; z: number }, inside: boolean) => { const { t, o } = onIt(at.x, at.z); if (at.x < FRONT - LANDING.far) { if (Math.abs(o) > BRIDGE.half - .6 || t < BRIDGE.from - .5 || t > GATE - 12) bad.push(`${id}: not on the bridge before the crew`); if (shut.some((b) => { const q = onIt(b.x, b.z); return Math.abs(t - q.t) < b.hx + .25 && Math.abs(o - q.o) < b.hz + .25; })) bad.push(`${id}: in something on the bridge`); return; } const s = at.z - FROM, out = FRONT - at.x, gap = s > LINK.from && s < LINK.to, north = s > LANDING.from + .2 && s < LANDING.to - .2; if ((s < 0 && !north) || s > 45.3 || out > (north ? LANDING.far : gap ? LINK.far : EDGE) - .2 || (gap && out < LINK.near + .2)) bad.push(`${id}: no floor at ${s.toFixed(1)}`); if (!inside && solids.some((b) => Math.abs(b.x - at.x) < b.hx + .15 && Math.abs(b.z - at.z) < b.hz + .15 && b.y + b.hy > FLOOR + .1 && b.y - b.hy < FLOOR + 1.8)) bad.push(`${id}: in something at ${s.toFixed(1)}`); };
