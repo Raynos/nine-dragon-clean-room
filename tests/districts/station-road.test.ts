@@ -75,3 +75,7 @@ test('whoever falls off the road is set back, and whoever walks down to the hall
   const { x0, x1, z0, z1, top } = HALL.stair; for (let k = 0; k <= 1; k += .05) expect(edge.inside(inHall(x0 + (x1 - x0) * k, top * k, (z0 + z1) / 2)), `${k}`).toBe(true);
   for (const { at } of Object.values(card.spots)) expect(edge.inside(at)).toBe(true);
 });
+test('where he gets up there is room round him and his lens, and no gang near', () => {
+  const { x, z } = card.spots.rise!.at; for (const { name, at, half } of stands()) expect(Math.hypot(at[0] - x, at[2] - z) - half, name).toBeGreaterThan(3);
+  for (const { mark, name } of zone.camps) expect(Math.hypot(mark.x - x, mark.z - z), name).toBeGreaterThan(25);
+});
