@@ -6,14 +6,17 @@ import { blows, type Takes } from './air';
 import { blown } from './blown';
 import { card } from './card';
 import { rimsOf, softsOf } from './solid';
+import { silk } from './silk';
+import { SixOClock } from './six';
 import { bodies, stood } from './things';
 import { zone } from './zone';
 
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
-  const { prints: _, ...drawn } = await shapesOf(card.id, { phone }), bare = typeof document === 'undefined', wind = bare ? null : blown(), set = bare ? null : await stood().catch((e: unknown) => { console.warn('the Kite Roofs stand without their tanks:', e); return null; }), things = set?.things ?? [];
+  const { prints: _, ...drawn } = await shapesOf(card.id, { phone }), bare = typeof document === 'undefined', wind = bare ? null : blown(), sail = bare ? null : silk(), set = bare ? null : await stood().catch((e: unknown) => { console.warn('the Kite Roofs stand without their tanks:', e); return null; }), things = set?.things ?? [];
+  /** he under his canopy, if he is about */ let flier: (() => Parameters<NonNullable<typeof sail>['draw']>[1]) | null = null;
   for (const t of things) t.castShadow = false;
   return {
-    ...drawn, zone, ground: { ...drawn.ground, solids: [...drawn.ground?.solids ?? [], ...bodies(), ...rimsOf()], softs: softsOf() }, things: wind ? [wind.group, ...things] : [], draw(dt) { wind?.draw(dt); set?.draw(dt); }, end: () => wind?.end(),
-    begin(game) { const stops = blows(game.fight.place as unknown as Takes); return { stop: stops }; },
+    ...drawn, zone, ground: { ...drawn.ground, solids: [...drawn.ground?.solids ?? [], ...bodies(), ...rimsOf()], softs: softsOf() }, things: wind && sail ? [wind.group, sail.group, ...things] : [], draw(dt) { wind?.draw(dt); set?.draw(dt); sail?.draw(dt, flier?.() ?? null); }, end: () => { wind?.end(); sail?.end(); },
+    begin(game) { const stops = blows(game.fight.place as unknown as Takes), { fight } = game; flier = () => { for (const f of fight.foes) if (f.mind instanceof SixOClock && f.alive) return { six: f.mind, pos: f.pos, facing: f.facing }; return null; }; return { stop: () => { flier = null; stops(); } }; },
   };
 }
