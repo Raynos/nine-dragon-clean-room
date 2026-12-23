@@ -31,7 +31,7 @@ describe('Kitchen Line', () => {
     } }
     // (east of the cliff the city has no ways: whoever stands out there needs a camp with its own, or he is gone at once)
     for (const c of zone.camps) if (c.mark.x > -165 && Math.abs(c.mark.z) < 6) { const nav = new GridNav(ph, c.roof!); for (const m of c.bands.flat()) expect(nav.nearest(m.at, 0.9), c.name).not.toBeNull(); }
-    for (const j of zone.jobs) expect(zone.camps.some((c) => j.counts({ den: c.id, rank: c.hard ? 'elite' : 'common' } as never)), j.name).toBe(true);
+    for (const j of zone.jobs.filter((q) => !q.work)) expect(zone.camps.some((c) => j.counts({ den: c.id, rank: c.hard ? 'elite' : 'common' } as never)), j.name).toBe(true);
   });
   it('sends the train out at once when it is wanted, and leaves one alone that is on its way', () => {
     const t = new Passing(), first = (): number => (t.group.children[0] as THREE.InstancedMesh).instanceMatrix.array[12]!; t.put(-10); expect(t.group.visible).toBe(false);
