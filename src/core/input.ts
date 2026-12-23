@@ -78,7 +78,8 @@ export class Input {
   }
 
   /** the mouse looks again, if the browser lets it so soon; else from the first click */
-  lock(): void { try { void (this.el.requestPointerLock?.() as unknown as Promise<void> | undefined)?.catch?.(() => {}); } catch { /* then so */ } }
+  /** It takes the mouse. Not from a finger: with the mouse caught, no touch reaches the stick any more */
+  lock(): void { if (this.device === 'touch') return; try { void (this.el.requestPointerLock?.() as unknown as Promise<void> | undefined)?.catch?.(() => {}); } catch { /* then so */ } }
 
   constructor(private el: HTMLElement) {
     this.setKeys(USUAL);

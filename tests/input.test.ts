@@ -25,6 +25,10 @@ describe('ownership of physical controls', () => {
     vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === '(pointer: coarse)' })); const { input, key } = harness(); expect(input.device).toBe('touch');
     key('KeyW', true); expect(input.device).toBe('desktop');
   });
+  it('takes no mouse from a finger, whatever window he shuts, and takes it again from who plays with one', () => {
+    const { input, canvas, key } = harness(); input.setTouchMove(0, 1, true); input.lock(); expect(canvas.requestPointerLock).not.toHaveBeenCalled();
+    key('KeyW', true); input.lock(); expect(canvas.requestPointerLock).toHaveBeenCalledTimes(1);
+  });
   it('uses the first right click after unlock, keeping the usual left click to recapture', () => {
     const { input, canvas, mouse, lock } = harness();
     input.rangedMode = true;
