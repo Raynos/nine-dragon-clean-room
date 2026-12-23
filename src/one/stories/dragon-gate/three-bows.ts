@@ -1,0 +1,182 @@
+// Three Bows. Behind the last door of a house that is being cleared two people are getting married, and the groom's own squad comes up the stair to free
+// him. He holds the landing while the bows are called, or opens the door and lets them see. The landing is closed all round and stands over the house's
+// roof: solid and drawn only while he is in it (zone/stories/inside.ts), so nobody sees it from the square. Its floor is y 0 here, the door in the north.
+import * as THREE from 'three/webgpu';
+import type { Vec } from '../../../core/hook';
+import { type BoxCol, turn } from '../../../core/physics';
+import { CREW, SERGEANT } from '../../../foes/clips/crew';
+import type { Outfit, RGB } from '../../../hero/garments';
+import { plate } from '../../../look/doors/doors';
+import type { Paint, Shape } from '../../../look/parts/shape';
+import { ball, BRASS, can, CHINA, cloth, dyed, p, plain, RED_WOOD, soft, turned, WOOD } from '../../../look/things/make';
+import { Inside } from '../../../zone/stories/inside';
+import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
+import { chair } from '../../../zone/stories/things';
+
+const PI = Math.PI, ID = 'three-bows';
+/** the landing's middle, over the roof of the square's house w5; and that house's street door, with the spot before it */
+const O: Vec = { x: -23.6, y: 276, z: 126 }, at = (x: number, z: number, y = 0): Vec => ({ x: O.x + x, y: O.y + y, z: O.z + z });
+const DOOR: Vec = { x: -18.4, y: 250.05, z: 125.7 }, BEFORE: Vec = { x: -17.5, y: 250.05, z: 125.7 }, OUT = PI / 2;
+/** the landing: half its width, its two ends and its height; the door; the stair down; the room behind the door */
+const W = 3.8, N = -3.1, S = 6.2, H = 2.9, GAP = 0.75, HEAD = 2.2, FLIGHT = 1.3, STEPS = 8, RISE = 0.175, TREAD = 0.28, FOOT = S + STEPS * TREAD, LOW = -STEPS * RISE, END = FOOT + 1.5, ROOM = { x: 3, z: -7.4, h: 2.7 };
+/** where he comes up, and where he turns to go down */ const TOP = at(0, 5), DOWN = at(0, S + 0.2);
+const holds = (q: Vec): boolean => Math.abs(q.x - O.x) < W + 0.6 && q.z > O.z + ROOM.z - 0.5 && q.z < O.z + END + 0.5 && q.y > O.y + LOW - 0.8 && q.y < O.y + H + 1;
+
+// ---------------------------------------------------------------- who
+const INK: RGB = [0.028, 0.03, 0.036], HAIR: RGB = [0.014, 0.012, 0.012], GREY: RGB = [0.3, 0.29, 0.28], RED: RGB = [0.34, 0.018, 0.02], GOLD: RGB = [0.36, 0.22, 0.05], SHOE: RGB = [0.02, 0.017, 0.015];
+const wears = (coat: RGB, hem: number, sleeve: number, hair: Outfit['hair'], more: Partial<Outfit> = {}): Outfit => ({ coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem, flare: 0.05, sleeve, sash: null, belt: null }, trousers: INK, boots: { col: SHOE, top: 1.1, sole: 0.012 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair, held: null, ...more });
+const red = (hem: number, sleeve: number): Outfit['coat'] => ({ col: RED, trim: GOLD, hem, flare: 0.06, sleeve, sash: null, belt: null });
+const guest = (seed: number, sex: 0 | 1, age: number, height: number, build: number, coat: RGB, hair: Outfit['hair']): Role => ({ seed, params: { sex, age, height, build, muscle: 0, skin: 0.36 + (seed % 7) * 0.018, headScale: sex ? 1.03 : 1.01, face: { fat: build * 0.6, brow: sex ? -0.4 : 0.2, jawWidth: sex ? -0.3 : 0.3 } }, outfit: wears(coat, sex ? 0.6 : 0.45, 1.85, hair) });
+const GUESTS: Readonly<Record<string, Role>> = {
+  'guest-1': guest(8811, 1, 63, 1.55, 0.3, [0.07, 0.09, 0.12], { col: GREY, style: 'bun' }), 'guest-2': guest(8832, 0, 58, 1.68, 0.4, [0.05, 0.05, 0.055], { col: [0.12, 0.115, 0.11], style: 'short', cut: 'parted' }), 'guest-3': guest(8853, 1, 36, 1.6, -0.1, [0.05, 0.12, 0.09], { col: HAIR, style: 'bun' }),
+  'guest-4': guest(8874, 0, 40, 1.72, -0.2, [0.13, 0.1, 0.06], { col: HAIR, style: 'short' }), 'guest-5': guest(8895, 1, 24, 1.62, -0.3, [0.2, 0.1, 0.13], { col: HAIR, style: 'long' }), 'guest-6': guest(8916, 0, 69, 1.63, -0.2, [0.09, 0.075, 0.06], { col: GREY, style: 'short' }),
+};
+/** three of the squad who can still stand, or sit */
+const SQUAD: Readonly<Record<string, Role>> = { 'squad-1': { ...CREW[1], seed: 8937 }, 'squad-2': { ...CREW[4], seed: 8958 }, 'squad-3': { ...CREW[3], seed: 8979 } };
+const ROLES: Readonly<Record<string, Role>> = {
+  'brides-mother': { seed: 8701, params: { sex: 1, age: 56, height: 1.57, build: 0.35, muscle: 0, skin: 0.4, headScale: 1.04, face: { fat: 0.5, jawWidth: -0.2, brow: -0.5, eyeSize: 0.2, lips: 0.3, cheek: 0.2 } }, outfit: wears([0.16, 0.03, 0.045], 0.62, 1.7, { col: [0.05, 0.047, 0.045], style: 'bun' }, { coat: { ...red(0.62, 1.7), col: [0.16, 0.03, 0.045] } }) },
+  // (his guard's trousers, and his sergeant's shirt)
+  groom: { seed: 8722, params: { sex: 0, age: 23, height: 1.74, build: -0.15, muscle: 0.4, skin: 0.36, face: { jawWidth: 0.1, chin: 0.2, brow: 0, eyeSize: 0.2, fat: -0.1 } }, outfit: wears([0.42, 0.4, 0.36], 0.25, 1.9, { col: HAIR, style: 'short', cut: 'parted' }, { trousers: CREW[0].outfit.trousers, scarf: { col: RED, tail: 0.25 } }) },
+  bride: { seed: 8743, params: { sex: 1, age: 22, height: 1.62, build: -0.3, muscle: 0, skin: 0.33, face: { jawWidth: -0.4, eyeSize: 0.3, lips: 0.3, brow: -0.5 } }, outfit: wears(RED, 0.9, 1.9, { col: HAIR, style: 'bun' }, { coat: red(0.9, 1.9), trousers: RED }) },
+  'bows-old-man': { seed: 8764, params: { sex: 0, age: 77, height: 1.6, build: -0.4, muscle: -0.4, skin: 0.45, headScale: 1.05, face: { cheek: -0.3, fat: -0.3, brow: -0.1, noseLen: 0.3, eyeSize: -0.1 } }, outfit: wears([0.035, 0.04, 0.07], 0.95, 1.9, { col: [0.42, 0.41, 0.39], style: 'short' }) },
+  child: { seed: 8785, params: { sex: 1, age: 6, height: 1.16, build: -0.4, muscle: -0.4, skin: 0.35, headScale: 1.2 }, outfit: wears([0.36, 0.09, 0.07], 0.55, 1.7, { col: HAIR, style: 'short' }) },
+  // (he has lost his cap on the stairs)
+  sergeant: { ...SERGEANT, seed: 8806, params: { ...SERGEANT.params, age: 45, height: 1.86 }, outfit: { ...SERGEANT.outfit, cap: null, hair: { col: [0.09, 0.085, 0.08], style: 'short' } } },
+  ...GUESTS, ...SQUAD,
+};
+const HOME = ['brides-mother', 'groom', 'bride', 'bows-old-man', 'child', ...Object.keys(GUESTS)], MEN = Object.keys(SQUAD);
+
+// ---------------------------------------------------------------- the house
+const LIME = p('plaster-mossy', [0.98, 0.93, 0.76], { grime: 0.8 }), OIL = p('plaster-teal', [0.62, 0.9, 0.76], { grime: 0.9, wet: 0.35 }), SLAB = p('concrete-stained', [0.72, 0.7, 0.66], { grime: 0.8, wet: 0.25 }), LINE = plain([0.02, 0.05, 0.04]), PAPER = plain([0.46, 0.02, 0.018]), GILT = plain([0.62, 0.38, 0.09], { wet: 0.5 }), FLAME = plain([1, 0.62, 0.22], { glow: 1 }), CREAM = p('plaster-mossy', [1.25, 1.05, 0.78], { grime: 0.35 });
+type Box = readonly [x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, paint: Paint];
+/** all that is flat and solid: the landing, its walls with the hole for the door, and the walls beside the flight */
+const boxes = (): Box[] => [
+  [-W, W, -0.2, 0, N, S, SLAB], [-W, W, H, H + 0.15, N - 0.15, S, LIME], [-W - 0.15, -W, -0.2, H, N - 0.15, S + 0.15, LIME], [W, W + 0.15, -0.2, H, N - 0.15, S + 0.15, LIME],
+  [-W, -GAP, 0, H, N - 0.15, N, LIME], [GAP, W, 0, H, N - 0.15, N, LIME], [-GAP, GAP, HEAD, H, N - 0.15, N, LIME], [-W, -FLIGHT, 0, H, S, S + 0.15, LIME], [FLIGHT, W, 0, H, S, S + 0.15, LIME],
+  [-FLIGHT - 0.15, -FLIGHT, LOW - 0.2, H, S + 0.15, END, LIME], [FLIGHT, FLIGHT + 0.15, LOW - 0.2, H, S + 0.15, END, LIME], [-FLIGHT, FLIGHT, LOW - 0.2, LOW, FOOT, END, SLAB], [-FLIGHT - 0.15, FLIGHT + 0.15, LOW - 0.2, H, END, END + 0.15, LIME], [-FLIGHT, FLIGHT, H, H + 0.15, S, END, LIME],
+  [-ROOM.x, ROOM.x, -0.2, 0, ROOM.z, N, RED_WOOD], [-ROOM.x, ROOM.x, ROOM.h, ROOM.h + 0.15, ROOM.z, N - 0.15, CREAM], [-ROOM.x - 0.15, -ROOM.x, 0, ROOM.h, ROOM.z, N - 0.15, CREAM], [ROOM.x, ROOM.x + 0.15, 0, ROOM.h, ROOM.z, N - 0.15, CREAM], [-ROOM.x, ROOM.x, 0, ROOM.h, ROOM.z - 0.15, ROOM.z, CREAM],
+];
+/** (under his feet the flight is one slope. And into the room one looks, and does not go: the doorway is shut to him, whatever the door does) */
+const solids = (): BoxCol[] => {
+  const long = FOOT - S, a = Math.atan2(-LOW, long), box = ([x0, x1, y0, y1, z0, z1]: Box): BoxCol => ({ ...at((x0 + x1) / 2, (z0 + z1) / 2, (y0 + y1) / 2), hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
+  return [...boxes().map(box), box([-GAP, GAP, 0, HEAD, N - 0.12, N - 0.02, LIME]), { ...at(0, S + long / 2, LOW / 2 - 0.1 / Math.cos(a)), hx: FLIGHT, hy: 0.1, hz: long / 2 / Math.cos(a), rot: turn('x', a) }];
+};
+function house(s: Shape): void {
+  for (const [x0, x1, y0, y1, z0, z1, paint] of boxes()) s.box([x0, y0, z0], [x1, y1, z1], paint);
+  for (let i = 0; i < STEPS; i++) { const z = S + i * TREAD, y = -(i + 1) * RISE; s.box([-FLIGHT, y - 0.25, z], [FLIGHT, y, z + TREAD + 0.02], SLAB, { bevel: 0.012 }); }
+  // oil paint up to the shoulder with a dark line on it, on every wall of the landing
+  const q = 0.012, high = 1.25, dado = (a: readonly [number, number], b: readonly [number, number]): void => { s.box([a[0], 0, a[1]], [b[0], high, b[1]], OIL); s.box([a[0], high, a[1]], [b[0], high + 0.03, b[1]], LINE); };
+  dado([-W, N], [-W + q, S]); dado([W - q, N], [W, S]); dado([-W, N], [-GAP - 0.09, N + q]); dado([GAP + 0.09, N], [W, N + q]); dado([-W, S - q], [-FLIGHT, S]); dado([FLIGHT, S - q], [W, S]);
+  // the frame of the last door; and four homes that are empty already, their doors shut and a number on each
+  for (const e of [-1, 1]) s.box([e * GAP - 0.09, 0, N - 0.02], [e * GAP + 0.09, HEAD + 0.09, N + 0.03], WOOD, { bevel: 0.008 }); s.box([-GAP - 0.09, HEAD, N - 0.02], [GAP + 0.09, HEAD + 0.12, N + 0.03], WOOD, { bevel: 0.008 });
+  for (const [i, [x, z]] of ([[-W, -0.6], [-W, 3.4], [W, -0.6], [W, 3.4]] as const).entries()) s.at([x, 0, z], x < 0 ? 90 : -90, () => { s.box([-0.52, 0, 0], [0.52, 2.12, 0.05], WOOD, { bevel: 0.01 }); s.box([-0.44, 0.02, 0.04], [0.44, 2.04, 0.075], p('metal-green', [0.7, 0.85, 0.72], { grime: 0.8 }), { bevel: 0.006 }); for (let k = 0; k < 5; k++) s.box([-0.4 + k * 0.19, 0.1, 0.075], [-0.375 + k * 0.19, 1.96, 0.095], p('metal-flaking', [0.5, 0.45, 0.4], { grime: 0.8 })); plate(s, 701 + i, 0, 1.72, 0.1, GILT, plain([0.03, 0.02, 0.02])); ball(s, [0.36, 1.02, 0.1], 0.03, BRASS); });
+  // the lamp on its wire, and the pipes in the corner
+  s.tube([[0, H, 1.4], [0, 2.52, 1.4]], 0.007, LINE, 5); turned(s, [0, 2.36, 1.4], [[0.21, 0], [0.09, 0.12], [0.03, 0.17]], p('metal-green', [0.8, 0.95, 0.85]), 18); turned(s, [0, 2.31, 1.4], [[0, 0], [0.035, 0.015], [0.045, 0.05], [0.025, 0.09]], plain([1, 0.82, 0.5], { glow: 1 }), 12);
+  for (const x of [-W + 0.08, -W + 0.19]) s.tube([[x, 0, S - 0.1], [x, H, S - 0.1]], 0.035, p('metal-flaking', [0.45, 0.4, 0.36], { grime: 0.8 }), 8);
+  // the room: a red cloth with the word on it, the table under it with candles and oranges
+  cloth(s, (u, v) => [-1.5 + u * 3, 2.45 - v * 1.6, ROOM.z + 0.05 + Math.sin(u * 40) * 0.012 * v], 40, 6, dyed(RED), { wide: 3, tall: 1.6 }); s.at([0, 1.72, ROOM.z + 0.085], 0, () => joy(s, 0.82, GILT));
+  s.box([-1.1, 0.8, ROOM.z + 0.15], [1.1, 0.86, ROOM.z + 0.75], RED_WOOD, { bevel: 0.01 }); s.box([-1.08, 0.3, ROOM.z + 0.72], [1.08, 0.8, ROOM.z + 0.745], dyed(RED)); for (const x of [-1.02, 1.02]) s.box([x - 0.04, 0, ROOM.z + 0.2], [x + 0.04, 0.8, ROOM.z + 0.28], RED_WOOD);
+  for (const x of [-0.85, -0.6, 0.6, 0.85]) { can(s, [x, 0.86, ROOM.z + 0.42], 0.026, 0.24, plain([0.5, 0.03, 0.025], { wet: 0.4 }), 10); ball(s, [x, 1.125, ROOM.z + 0.42], 0.018, FLAME, 8, 1.9); }
+  turned(s, [0, 0.86, ROOM.z + 0.45], [[0.09, 0], [0.17, 0.05], [0.16, 0.055], [0, 0.03]], CHINA, 16); for (const [x, y, z] of [[-0.07, 0.93, 0], [0.07, 0.93, 0.02], [0, 0.93, -0.07], [0, 1.02, -0.01]] as const) ball(s, [x, y, ROOM.z + 0.45 + z], 0.055, plain([0.62, 0.22, 0.02], { wet: 0.4 }), 10);
+  for (const x of [-1.9, 1.9]) { s.tube([[x, ROOM.h, ROOM.z + 1.6], [x, 2.35, ROOM.z + 1.6]], 0.005, LINE, 4); turned(s, [x, 2, ROOM.z + 1.6], [[0.05, 0], [0.17, 0.09], [0.19, 0.18], [0.17, 0.27], [0.05, 0.36]], plain([0.75, 0.06, 0.03], { glow: 0.55 }), 16); }
+}
+/** the word for a wedding, joy twice side by side, cut out of one sheet: `size` high, its middle at the origin, its face to +z */
+function joy(s: Shape, size: number, paint: Paint): void {
+  const k = size / 10, bar = (x0: number, x1: number, y: number, w = 0.62): void => s.box([x0 * k, (y - w / 2) * k, 0], [x1 * k, (y + w / 2) * k, 0.006], paint), post = (x: number, y0: number, y1: number, w = 0.62): void => s.box([(x - w / 2) * k, y0 * k, 0], [(x + w / 2) * k, y1 * k, 0.006], paint);
+  const mouth = (c: number, y0: number, y1: number, h: number): void => { bar(c - h, c + h, y0); bar(c - h, c + h, y1); post(c - h + 0.31, y0, y1); post(c + h - 0.31, y0, y1); };
+  for (const c of [-2.45, 2.45]) { bar(c - 2.2, c + 2.2, 4); post(c, 2.7, 5); bar(c - 1.6, c + 1.6, 2.7); mouth(c, 0.5, 1.8, 1.5); post(c - 0.9, -0.95, 0); post(c + 0.9, -0.95, 0); mouth(c, -4.4, -2.5, 1.6); }
+  // (the one long stroke that holds the two together)
+  bar(-4.9, 4.9, -1.2);
+}
+/** the leaf, hung at the origin and shut along +x: red paper on it, on its point, with the word */
+function leaf(s: Shape): void {
+  const w = GAP * 2 - 0.02; s.box([0.01, 0.015, -0.05], [w, HEAD - 0.01, 0], p('metal-green', [0.75, 0.42, 0.32], { grime: 0.55 }), { bevel: 0.008 }); for (const [y0, y1] of [[0.16, 0.92], [1.08, 2.04]] as const) s.box([0.17, y0, 0], [w - 0.16, y1, 0.012], p('metal-green', [0.68, 0.36, 0.28], { grime: 0.6 }), { bevel: 0.006 });
+  s.at([w / 2, 1.55, 0.016], 0, () => s.at([0, 0, 0], 0, () => s.box([-0.25, -0.25, 0], [0.25, 0.25, 0.003], PAPER), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), PI / 4))); s.at([w / 2, 1.55, 0.02], 0, () => joy(s, 0.36, GILT));
+  s.box([w - 0.13, 0.96, 0], [w - 0.05, 1.12, 0.012], BRASS); s.tube([[w - 0.09, 1.05, 0.01], [w - 0.09, 1.05, 0.055], [w - 0.2, 1.05, 0.06]], 0.011, BRASS, 8);
+}
+/** eleven pairs of slippers, a child's sandals, and one pair of guard's boots, polished that day: along the wall beside the door, toes to it */
+function shoes(s: Shape): void {
+  const hues: RGB[] = [[0.3, 0.05, 0.05], [0.06, 0.08, 0.14], [0.13, 0.09, 0.05], [0.05, 0.12, 0.09], [0.2, 0.14, 0.05], [0.09, 0.05, 0.1]], sole = plain([0.04, 0.034, 0.03]);
+  for (let i = 0; i < 13; i++) {
+    const x = 1.02 + i * 0.212, boot = i === 0, small = i === 12, long = boot ? 0.3 : small ? 0.16 : 0.24 + (i % 3) * 0.01, wide = boot ? 0.1 : small ? 0.055 : 0.08, z = N + 0.07 + long / 2, paint = boot ? plain([0.012, 0.012, 0.013], { wet: 1 }) : dyed(small ? [0.34, 0.12, 0.1] : hues[i % 6]);
+    for (const e of [-1, 1]) s.at([x + e * wide * 0.56, 0, z], ((i * 7 + (e > 0 ? 3 : 0)) % 7) - 3, () => { s.box([-wide / 2, 0, -long / 2], [wide / 2, boot ? 0.028 : 0.016, long / 2], sole, { bevel: 0.007 }); if (boot) { soft(s, [0, 0.02, -0.06], [wide * 0.98, 0.085, 0.17], paint, 1); soft(s, [0, 0.02, 0.075], [wide * 0.92, 0.24, 0.13], paint, 2, 12, 3.4); } else soft(s, [0, 0.004, -long * 0.2], [wide * 0.98, small ? 0.035 : 0.05, long * 0.56], paint, i); });
+  }
+}
+/** the ribbon the two of them hold, one at each end */
+const ribbon = (s: Shape): void => { cloth(s, (u, v) => [-0.42 + u * 0.84, 0.95 - Math.sin(u * PI) * 0.17 - v * 0.07, 0.02 * Math.sin(u * 9)], 16, 2, dyed([0.39, 0.02, 0.02]), { wide: 0.84, tall: 0.07 }); soft(s, [0, 0.69, 0], [0.13, 0.12, 0.1], dyed([0.39, 0.02, 0.02]), 3); };
+/** what nine men leave on a landing */
+function blood(s: Shape): void {
+  const wet = plain([0.05, 0.003, 0.003], { wet: 1 }); for (const [x, z, r] of [[-2.6, 2.2, 0.26], [-2.35, 2.55, 0.1], [1.8, 4.4, 0.2], [0.5, 5.3, 0.14], [0.35, 5.75, 0.09], [-0.9, 1.1, 0.12], [2.9, 1.9, 0.17]] as const) turned(s, [x, 0.001, z], [[r, 0], [r * 0.9, 0.003], [0, 0.003]], wet, 11);
+  for (let i = 0; i < 5; i++) turned(s, [0.3 - i * 0.05, -(i + 1) * RISE + 0.001, S + (i + 0.5) * TREAD], [[0.07 - i * 0.008, 0], [0, 0.003]], wet, 9);
+}
+
+// ---------------------------------------------------------------- what is there now
+interface Things { room: Inside; leaf: THREE.Group; shoes: THREE.Group; ribbon: THREE.Group; blood: THREE.Group; seat: THREE.Group; /** how far the door stands open, 0 to 1, and how far it shall */ ajar: number; wants: number; /** which of its pictures is shown while he is in it */ now: 'before' | 'shown' | 'kept' | 'after'; /** how low the two bow, 0 to 1 */ bows: number }
+const things = new WeakMap<Tools, Things>(), /** (he may leave before it is all there) */ stops = new WeakMap<Tools, () => void>();
+const chosen = (t: Tools): string | null => t.o.visit.quests.chose(ID, 'door') ?? null;
+/** who and what stands there: only while he is in it, for otherwise they would stand in the sky */
+function dress(t: Tools): void {
+  const it = things.get(t)!, { cast } = t, on = it.room.on, put = (who: string, x: number, z: number, facing: number, sits?: number) => cast.put(who, { ...at(x, z), facing, ...(sits === undefined ? {} : { sits }) });
+  cast.hide(...HOME, ...MEN, 'sergeant'); it.shoes.visible = on && it.now !== 'after'; it.leaf.visible = on; it.blood.visible = on && it.now !== 'before' && chosen(t) === 'shut'; it.ribbon.visible = it.seat.visible = false; if (!on || it.now === 'after') return;
+  if (it.now === 'before') { put('brides-mother', 1.35, N + 0.95, 0.25).bears = 'before'; return; }
+  // behind the door: the old man by the table, and everybody else along the walls
+  put('bows-old-man', 1.35, ROOM.z + 1.15, -0.7).bears = 'before'; put('child', -1.3, -5.6, 1.1).looks = () => t.o.game.hero.pos;
+  for (const [i, who] of Object.keys(GUESTS).entries()) { const left = i % 2 === 0, g = put(who, left ? -2.3 : 2.3, -6.1 + (i >> 1) * 0.95, left ? PI / 2 : -PI / 2); g.bears = i % 3 ? 'before' : 'folded'; g.looks = () => cast.get('bride').pos; }
+  if (it.now === 'shown') {
+    // the two hold the ribbon; he who leads them has hold of a chair, and those who can stand are behind him
+    for (const [who, x] of [['groom', -0.5], ['bride', 0.5]] as const) put(who, x, -5.1, x < 0 ? PI / 2 : -PI / 2).looks = null; const r = at(0, -5.1), c = at(0.62, -1.85); it.ribbon.position.set(r.x, r.y, r.z); it.seat.position.set(c.x, c.y, c.z); it.seat.rotation.y = PI; it.ribbon.visible = it.seat.visible = true;
+    put('brides-mother', 1.2, -4.1, -0.5).looks = () => cast.get('sergeant').pos; put('sergeant', 0.55, -1.25, PI).looks = () => cast.get('groom').pos;
+    for (const [i, who] of MEN.entries()) { const s = put(who, [-1.1, 1.5, 0.35][i], [0.5, 0.35, 1.3][i], PI + [-0.2, 0.25, 0][i]); s.st.mode = 'move'; s.looks = () => cast.get('groom').pos; s.bears = i === 1 ? 'before' : null; }
+    return;
+  }
+  // he was kept out of it until it was done: the two in the doorway, his men along the walls, and one flat on his back
+  put('bride', 0.32, N - 0.45, 0).looks = null; put('groom', -0.36, N - 0.35, 0); put('brides-mother', 1.3, -4.6, -0.3);
+  for (const [who, x, z, f] of [['sergeant', -W + 0.42, 2.2, PI / 2], ['squad-1', W - 0.42, 1.8, -PI / 2], ['squad-2', 2.3, S - 0.42, PI]] as const) put(who, x, z, f, 0.12).looks = null;
+  const flat = put('squad-3', -0.7, 4.3, 0.4); flat.st.mode = 'down'; flat.looks = null;
+}
+const B = new THREE.Euler();
+/** the two of them bow to each other */
+function bow(t: Tools, who: string, k: number): void { if (k <= 0.01 || !t.cast.has(who)) return; const { bones, rig: { id } } = t.cast.get(who).body; for (const [bone, by] of [[id.spine, 0.5], [id.chest, 0.45], [id.neck, 0.2]] as const) { bones[bone].quaternion.multiply(new THREE.Quaternion().setFromEuler(B.set(by * k, 0, 0))); bones[bone].updateMatrixWorld(true); } }
+
+// ---------------------------------------------------------------- up, and down again
+const up = (t: Tools) => ({ id: `${ID} up`, at: DOOR, reach: 1.7, word: 'Go up', press: () => things.get(t)!.room.moves({ at: TOP, facing: PI }) });
+const down = (t: Tools, then?: () => void) => ({ id: `${ID} down`, at: DOWN, reach: 1.5, word: 'Go down', press: () => things.get(t)!.room.leaves({ at: BEFORE, facing: OUT }, then) });
+/** her mother stands at the door; whoever hears her out is in it */
+function landing(t: Tools): Act {
+  const { room } = things.get(t)!, { quests } = t.o.visit, in_ = up(t), out = down(t); let on = false;
+  const says = (): void => { if (!quests.on(ID)) { t.begins(); return; } on ||= t.talks(`${ID}/landing`, () => { if (quests.step(ID)?.id === 'landing') t.done(); }); };
+  const word = { id: `${ID} talk`, at: at(1.35, N + 0.95), reach: 2.3, word: 'Talk', press: says };
+  return { /* (he has just taken it on by speaking to her) */ tick() { if (!on && room.on && !room.busy && quests.on(ID)) says(); }, offers: () => (on ? [] : room.on ? [word, out] : [in_]), to: () => (room.on ? word.at : DOOR) };
+}
+/** the bows are called behind it, and his squad is on the stair */
+function door(t: Tools): Act { const { room } = things.get(t)!, in_ = up(t); return { offers: () => (room.on ? [] : [in_]), to: () => (room.on ? at(0, N) : DOOR) }; }
+
+export const story: Story = {
+  untried: true, quest: ID, giver: 'brides-mother', roles: ROLES, places: { 'seventh-landing': DOOR, 'red-paper-door': at(0, N) },
+  stands: { [`${ID}/landing`]: { at: at(0.3, -1), facing: PI - 0.75 } }, before: landing, acts: { landing, door },
+  begin(t) {
+    const { props } = t, { extras } = t.o.game, shell = props.add(house, O), it = { leaf: props.add(leaf, at(-GAP + 0.01, N)), shoes: props.add(shoes, O), ribbon: props.add(ribbon, O), blood: props.add(blood, O), seat: props.add((s) => chair(s), O), ajar: 0, wants: 0, now: 'before', bows: 0 } as unknown as Things; things.set(t, it);
+    // (while the door is open its candles count for more than the lamp)
+    it.room = new Inside(t, { solids, shows: [shell], holds, turned: () => dress(t), lamp: () => ({ at: at(0, 1.4 - 5.2 * it.ajar, 2.2 + 0.1 * it.ajar), power: 24 + 6 * it.ajar, reach: 11 }) });
+    const keep = { tick(dt: number) { it.room.tick(); it.ajar += Math.max(-dt * 1.4, Math.min(dt * 1.4, it.wants - it.ajar)); }, draw() { it.leaf.rotation.y = it.ajar * 1.75; if (it.now === 'shown') for (const who of ['groom', 'bride']) bow(t, who, it.bows); }, stop() {} };
+    extras.add(keep); stops.set(t, () => { extras.delete(keep); it.room.stop(); });
+  },
+  sets(t, step) { const it = things.get(t)!; it.now = step === null && t.o.visit.quests.done(ID) ? 'after' : 'before'; it.wants = it.ajar = it.bows = 0; dress(t); },
+  after(t, fresh) {
+    const it = things.get(t)!, { room } = it, { cast } = t, open = chosen(t) === 'open', in_ = up(t); let time = 0, leg = 0;
+    // (only he who was there sees the end of it; whoever comes up later finds the red paper, and nobody behind it)
+    if (fresh && room.on) { it.now = open ? 'shown' : 'kept'; it.wants = 1; dress(t); t.scene(open ? 'open-door' : 'shut-door'); } else leg = 9;
+    const out = down(t, () => { leg = 9; t.scene(null); it.now = 'after'; it.wants = it.ajar = 0; dress(t); });
+    return {
+      tick(dt) {
+        if (leg === 9 || !room.on) return; time += dt;
+        if (open) { if (leg === 0 && time > 1) { leg = 1; t.cue('they-see-him'); } /* (the last bow is very slow) */ it.bows = Math.max(0, Math.sin(Math.min(1, Math.max(0, (time - 4) / 5)) * PI)); return; }
+        const g = cast.get('groom'), his = cast.get('sergeant'), to = (x: number, z: number, f: number): void => { const q = at(x, z); g.goes(q.x, q.z, f, 1.1); };
+        // he goes to one of them, and then to him who came for him
+        if (leg === 0 && time > 1.4) { leg = 1; to(2.6, 1.7, PI / 2); g.looks = () => cast.get('squad-1').pos; } else if (leg === 1 && !g.walking && time > 6) { leg = 2; to(-2.6, 2.2, -PI / 2); g.looks = () => his.pos; } else if (leg === 2 && !g.walking) { leg = 3; his.looks = () => g.pos; t.cue('ties-up-his-arm'); }
+      },
+      offers: () => (room.on ? [out] : [in_]), to: () => null,
+    };
+  },
+  end(t) { stops.get(t)?.(); },
+};

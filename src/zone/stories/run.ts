@@ -101,7 +101,7 @@ export class Run implements Tools {
   // ---------------------------------------------------------------- what the screen says of it
   /** where he has to go now */
   get to(): Vec | null {
-    if (this.later) return null; const s = this.step === null ? null : this.quests.step(this.quest.id); if (!s) return this.open && this.cast.has(this.story.giver) ? this.cast.get(this.story.giver).pos : null;
+    if (this.later) return null; const s = this.step === null ? null : this.quests.step(this.quest.id); /* (whoever has it to give may be out of sight until he comes in: then the act says where to go) */ if (!s) return !this.open ? null : this.cast.has(this.story.giver) ? this.cast.get(this.story.giver).pos : this.act?.to?.() ?? null;
     const act = this.act?.to?.(); if (act) return act; const talk = talkOf(s), who = talk && whom(talk); return who && this.cast.has(who) ? this.cast.get(who).pos : this.story.places[String(s.goal.at ?? '')] ?? null;
   }
   get mark(): Mark | null {
