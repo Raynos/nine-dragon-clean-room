@@ -18,6 +18,7 @@ import jobsPart from './parts/jobs';
 import { camp, his, holdCamps } from './street-camps';
 import type { TroubleAt } from './open/trouble';
 import type { WayOut } from './open/ways';
+import { CARDS } from './city/district';
 import type { RaceAt } from '../life/race-posts';
 import type { RoundAt } from '../life/rivets';
 import type { BreathAt } from '../life/breaths';
@@ -35,9 +36,12 @@ export interface Job { /** once for all grounds */ id: string; name: string; tex
   /** the place it is done in, if that is another one: he takes it here, and there it is that place's own job of the same `id`. `way`: how he gets there */ in?: string; way?: string;
   /** offered only while this is so, at his level: the place it is done in may not be open yet */ when?: (level: number) => boolean;
   /** it is no fight: it counts when this has ended well (Haul.gives) */ deed?: string;
-  /** it is something else than beating somebody: how it is done (src/zone/works.ts) */ work?: Work }
+  /** it is something else than beating somebody: how it is done (src/zone/works.ts) */ work?: Work;
+  /** One link of a chain through several districts: each is done once in a life, and offered first. `after`: the link before it, without which nobody offers it. `next`: the
+   *  one after it, and `says` where that one waits: it stands on the right until he has taken it. `reward`: the last one pays a thing with a name (src/game/items.ts). `through`:
+   *  the districts it leads through: nobody begins it before all of them are open */ chain?: { after?: string; through?: readonly string[]; next?: string; says?: string; reward?: string } }
 /** a contract of another kind than fighting: `of`, `counts` and `at` follow from what is to be done */
-export const workOf = (id: string, name: string, text: string, work: Work): Job => ({ id, name, text, work, of: stepsOf(work), counts: () => false, at: work.kind === 'bring' ? work.take.at : work.kind === 'find' ? work.at[0]! : work.kind === 'run' ? work.through[0]! : work.at });
+export const workOf = (id: string, name: string, text: string, work: Work, chain?: Job['chain']): Job => ({ id, name, text, work, ...(chain ? { chain } : {}), of: stepsOf(work), counts: () => false, at: work.kind === 'bring' ? work.take.at : work.kind === 'find' ? work.at[0]! : work.kind === 'run' ? work.through[0]! : work.at });
 /** A district's list of contracts, camps or rares, by their ids, each made by itself: one that fails is left out and named in the console, and its district
  *  stands without it. In a plain list it would take the whole district down. (tests/zone/every-state.test.ts and tools/open-saves.mjs fail on that word) */
 export const each = <T>(district: string, what: string, all: Readonly<Record<string, (id: string) => T>>): T[] =>
@@ -145,6 +149,8 @@ export class Grounds {
   }
   private breath = 0;
   private beats(f: Foe): void { const { less } = this.save; if (less[f.den] && !this.fight.foes.some((x) => x !== f && x.den === f.den && x.alive && !x.yielded)) delete less[f.den]; if (this.haul.level <= REST.level && f.den && !this.fight.foes.some((x) => x !== f && x.den === f.den && x.alive && !x.yielded)) { this.breath = BREATH.share; if (this.ground.smith && !this.save.sells && this.visit.gear.bag.length) this.sells = true; } }
+  /** where a chain goes on, for as long as he hasn't taken the next link */
+  private get leads(): Task[] { const { paid, on } = this.save; return this.ground.jobs.flatMap(({ id, name, chain }): Task[] => (chain?.next && chain.says && id in paid && !(chain.next in paid) && !Object.values(on).some((x) => x.id === chain.next) ? [{ id: `${id}.lead`, kind: 'side', name, lines: [{ text: chain.says }] }] : [])); }
   /** after his first gang one line about the smith, once, until he has been there */
   private sells = false;
   private get trade(): Task[] { const { smith } = this.ground; if (!this.sells || !smith) return []; if (far(this.fight.hero.pos, smith) < 3 || !this.visit.gear.bag.length) { this.sells = false; this.save.sells = true; this.soon(); return []; } return [{ id: 'sell', kind: 'side', name: 'Sell what you found', lines: [{ text: 'The smith buys it' }], at: smith }]; }
@@ -178,15 +184,17 @@ export class Grounds {
     return ground.camps.filter((c) => this.band(c, 20).some((f) => j.counts({ den: c.id, rank: eliteOf(f) ? 'elite' : 'common' } as unknown as Foe))).map((c) => ({ c, back: this.back(c) })).sort((a, b) => a.back - b.back || far(a.c.mark, h) - far(b.c.mark, h))[0] ?? null;
   }
   /** s until this contract hangs there again (one that would take longer than any can is from another city's clock) */
-  private rests(j: Job): number { const left = (this.save.paid[j.id] ?? 0) - this.visit.city.clock.now; return left > 0 && left <= AGAIN ? left : 0; }
+  /** a link of a chain that is behind him, or that nobody offers yet */
+  private shut({ id, chain }: Job): boolean { const { paid } = this.save; return !!chain && (id in paid || !!chain.through?.some((d) => !CARDS.find((c) => c.id === d)?.open) || (!!chain.after && !(chain.after in paid))); }
+  private rests(j: Job): number { if (this.shut(j)) return Infinity; const left = (this.save.paid[j.id] ?? 0) - this.visit.city.clock.now; return left > 0 && left <= AGAIN ? left : 0; }
   /** what is said where nothing is left to take. Null: there is work */
-  get none(): string | null { const { ground: { jobs } } = this; if (!jobs.length || jobs.some((j) => this.on(j)) || (this.idle ? this.choices().length : jobs.some((j) => !this.rests(j)))) return null; const next = Math.min(...jobs.map((j) => this.rests(j)).filter((s) => s > 0)); return next < Infinity ? `New work in ${Math.ceil(next / 60)} min` : 'No work just now'; }
+  get none(): string | null { const { ground: { jobs } } = this; if (!jobs.length || jobs.some((j) => this.on(j)) || (this.idle ? this.choices().length : jobs.some((j) => !this.rests(j)))) return null; const next = Math.min(...jobs.map((j) => this.rests(j)).filter((s) => s > 0 && s < Infinity)); return next < Infinity ? `New work in ${Math.ceil(next / 60)} min` : 'No work just now'; }
   private get hurt(): boolean { const { hp, maxHp } = this.fight.fighter; return hp < maxHp * REST.share; }
   /** none on, and the next one is his to choose at the board */
   get idle(): boolean { const { save: { done }, ground: { jobs, board, camps } } = this; return !!board && (done > 0 || !camps.length) && !!jobs.length && !jobs.some((j) => this.on(j)); }
   /** what hangs there now: three at most, those first whose people are there. Up to a roof nobody is sent who has just begun */
   choices(): { job: Job; says: string }[] {
-    const { ground: { jobs }, save: { on, done } } = this, all = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !this.rests(j) && (!j.in || !on[j.in]) && (j.when?.(this.haul.level) ?? true)).map((job) => ({ job, to: this.camp(job) })).filter(({ to }) => !(this.fresh && to?.c.roof)); return all.sort((a, b) => (a.to?.back ?? 0) - (b.to?.back ?? 0)).slice(0, 3).map(({ job, to }) => ({ job, says: to ? this.about(to) : job.way ?? '' }));
+    const { ground: { jobs }, save: { on, done } } = this, all = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !this.rests(j) && (!j.in || !on[j.in]) && (j.when?.(this.haul.level) ?? true)).map((job) => ({ job, to: this.camp(job) })).filter(({ to }) => !(this.fresh && to?.c.roof)); return all.sort((a, b) => Number(!!b.job.chain) - Number(!!a.job.chain) || (a.to?.back ?? 0) - (b.to?.back ?? 0)).slice(0, 3).map(({ job, to }) => ({ job, says: to ? this.about(to) : job.way ?? '' }));
   }
   /** the level of a contract that is still too much for him, or 0. (Without a camp it is as hard as the way there: a place that keeps its levels has them all round) */
   private above(j: Job): number { const to = this.camp(j), { ground, haul } = this, level = to ? this.level(to.c.level, to.c.hard) : ground.fixed ? ground.levels[0] : 0; return level > haul.level + ABOVE ? level : 0; }
@@ -208,7 +216,7 @@ export class Grounds {
   }
   private counts(job: Job, n: number): void {
     const { visit, save: s } = this, on = this.on(job); if (!on) return; on.have = Math.min(job.of, on.have + n); this.soon(); if (on.have < job.of) return;
-    delete s.on[this.key(job)]; s.done++; s.paid[job.id] = visit.city.clock.now + AGAIN; this.mmo.note({ type: 'task', name: job.name, what: 'done' }); this.haul.gives(visit.earner.errand('contract'), `Contract: ${job.name}`); if (s.done % PRIZE === 0) this.haul.prize();
+    delete s.on[this.key(job)]; s.done++; s.paid[job.id] = visit.city.clock.now + AGAIN; this.mmo.note({ type: 'task', name: job.name, what: 'done' }); this.haul.gives(visit.earner.errand('contract'), `Contract: ${job.name}`); if (s.done % PRIZE === 0) this.haul.prize(); if (job.chain?.reward) this.haul.reward(job.chain.reward);
   }
   /** a rare is there while the city says so. Whoever is fighting it goes on fighting it */
   private rounds(): void { for (const r of this.ground.rares) this.round(r); }
@@ -250,6 +258,6 @@ export class Grounds {
     if (this.doing) marks.push(...this.doing.marks);
     if (ground.board && this.idle && !this.none) marks.push({ id: `${ground.id}.board`, kind: 'board', at: ground.board, name: 'Work', rim: true });
     mmo.marks = [...marks, ...mmo.marks.filter((m) => m.kind === 'loot')];
-    mmo.tasks = [...this.work(), ...this.trade];
+    mmo.tasks = [...this.work(), ...this.trade, ...this.leads];
   }
 }

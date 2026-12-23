@@ -5,7 +5,7 @@ import type { Den, DenFoe } from '../../src/foes/dens';
 import type { Foe } from '../../src/foes/foe';
 import { Mmo, type Note } from '../../src/mmo/state';
 import { GROUND } from '../../src/one/m3/ground';
-import { eliteOf, Grounds, QUIET, type Ground } from '../../src/zone/grounds';
+import { eliteOf, Grounds, QUIET, type Ground, type Job } from '../../src/zone/grounds';
 import { Haul } from '../../src/zone/haul';
 import { board } from '../../src/zone/haul-board';
 import type { Shelf } from '../../src/zone/saves';
@@ -22,6 +22,7 @@ import { ring } from '../combat/ring';
 
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
 const man = (x: number, z: number) => ({ kind: 'cleaver_boy' as const, own: OWN.baton, at: { x, y: 0, z } });
+const OPEN = CARDS.find((c) => c.open)!.id;
 /** the level he comes to that street with */
 const haulLevel = 3;
 /** a camp of two in front of him, a rare behind him, and two contracts */
@@ -58,6 +59,15 @@ describe('the street once its mission is over', () => {
     const { mmo, notes, run, haul, visit } = await open(shelf(), { fixed: true, camps: at({ x: 0, y: 0, z: 0 }).camps.map((c) => ({ ...c, level: haulLevel + 4 })) }), news = (): string[] => notes.flatMap((n) => (n.type === 'task' && n.what === 'new' ? [n.name] : [])); run(0.5);
     expect(haul.level).toBe(haulLevel); expect(news()).toEqual([]); expect(mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ of: 2 }, { text: `Level ${haulLevel + 4}, 2 of them`, above: true }] });
     visit.earner.person.level++; run(0.5); expect(haul.level).toBe(haulLevel + 1); expect(news()).toEqual(['Two']); expect(mmo.tasks[0]!.lines[1]!.above).toBeUndefined(); run(1); expect(news(), 'once').toEqual(['Two']);
+  });
+  it('leads through a chain link by link, each once, tells where the next one waits, and pays the thing at its end', async () => {
+    const s = shelf(), here = (id: string) => ({ id, name: `Place ${id}` }), link = (id: string, chain: NonNullable<Job['chain']>): Job => ({ id, name: id, text: 'Beat one', of: 1, counts: (f) => f.den === 'g.camp', at: { x: 0, y: 0, z: 0 }, chain });
+    const one = link('one', { through: [OPEN], next: 'two', says: 'It goes on at the other place' }), two = link('two', { after: 'one', reward: 'pipe-jian' }), plain: Job = { ...link('plain', {}), chain: undefined };
+    const early = await open(s, { ...here('b'), jobs: [two, plain] }); early.run(0.5); expect(early.mmo.tasks[0]!.name, 'nobody offers the second first').toBe('plain'); early.g.end(); delete early.visit.file.hero.get(jobsPart).on.b; early.visit.keep();
+    const a = await open(s, { ...here('a'), jobs: [one, plain] }); a.run(0.5); expect(a.mmo.tasks[0]!.name).toBe('one'); a.falls(a.camp()[0]!); a.run(0.5); expect(a.mmo.tasks.map((t) => [t.name, t.lines[0]!.text])).toContainEqual(['one', 'It goes on at the other place']);
+    a.run(1); const now = a.visit.file.hero.get(jobsPart); expect(now.on.a?.id, 'once').not.toBe('one'); a.g.end(); a.visit.keep();
+    const b = await open(s, { ...here('b'), jobs: [plain, two] }); b.visit.file.hero.get(jobsPart).done = 1; b.run(0.5); expect(b.mmo.tasks[0]!.name).toBe('two'); expect(b.visit.gear.rewards).not.toContain('pipe-jian'); b.falls(b.camp()[0]!); b.run(0.5); expect(b.visit.gear.rewards).toContain('pipe-jian');
+    b.g.end(); b.visit.keep(); const locked = await open(shelf(), { ...here('a'), jobs: [link('one', { through: ['nowhere'] }), plain] }); locked.run(0.5); expect(locked.mmo.tasks[0]!.name, 'it would lead to a locked door').toBe('plain'); const again = await open(s, { ...here('a'), jobs: [one, plain] }); again.run(0.5); expect(again.mmo.tasks.map((t) => t.name)).not.toContain('one');
   });
   it('leaves a gang away that has no floor to stand on, and says so once', async () => {
     const { r, run, camp, mmo, visit } = await open(), warn = console.warn, said: string[] = []; console.warn = (x: string) => { said.push(x); };
