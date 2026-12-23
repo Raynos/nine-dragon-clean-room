@@ -57,6 +57,8 @@ async function launch() {
 /** Runs in the page before its own scripts: the graphics card gets no work. No shader is made, nothing is copied to it and nothing drawn, and it says that all is well */
 const NO_PICTURE = () => {
   for (const C of [globalThis.GPURenderPassEncoder, globalThis.GPURenderBundleEncoder, globalThis.GPUComputePassEncoder]) for (const k of C ? Object.getOwnPropertyNames(C.prototype) : []) if (/^(draw|dispatchWorkgroups)/.test(k)) C.prototype[k] = () => {};
+  // (to try this check itself: REFUSE=once or always has the chip refuse a few)
+  const D = globalThis.GPUDevice?.prototype, how = 'REFUSE'; if (D && how) { let n = 0; const bad = new Set(), { createRenderPipelineAsync: makes } = D; D.createRenderPipelineAsync = function (o) { if (++n % 40 === 0) bad.add(o.label); if (how === 'once' ? n % 40 === 0 : bad.has(o.label)) return Promise.reject(new TypeError('refused on purpose')); return makes.call(this, o); }; }
   const P = globalThis.WebGL2RenderingContext?.prototype; if (!P) return;
   const real = /^(create|getParameter|getExtension|getSupported|getContextAttributes|getShaderPrecisionFormat|getInternalformatParameter|isContextLost|constructor)/;
   const { getExtension } = P, says = { getShaderInfoLog: '', getProgramInfoLog: '', checkFramebufferStatus: P.FRAMEBUFFER_COMPLETE, getError: 0, getUniformBlockIndex: P.INVALID_INDEX, getUniformLocation: null, getAttribLocation: -1,
@@ -111,7 +113,7 @@ async function open({ send, listeners }, address, { name: save, row, kept }) {
     await tab('Emulation.setFocusEmulationEnabled', { enabled: true });
     // (once: what the page itself writes stays)
     const store = Object.fromEntries(Object.entries(kept).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]));
-    await tab('Page.addScriptToEvaluateOnNewDocument', { source: `(${NO_PICTURE})(); if (location.protocol !== 'about:' && !sessionStorage.getItem('open-saves')) { sessionStorage.setItem('open-saves', '1'); for (const [k, v] of Object.entries(${JSON.stringify(store)})) localStorage.setItem(k, v); }` });
+    await tab('Page.addScriptToEvaluateOnNewDocument', { source: `(${String(NO_PICTURE).replace("'REFUSE'", `'${process.env.REFUSE ?? ''}'`)})(); if (location.protocol !== 'about:' && !sessionStorage.getItem('open-saves')) { sessionStorage.setItem('open-saves', '1'); for (const [k, v] of Object.entries(${JSON.stringify(store)})) localStorage.setItem(k, v); }` });
     if (process.env.PROFILE) { await tab('Profiler.enable'); await tab('Profiler.setSamplingInterval', { interval: 1000 }); await tab('Profiler.start'); }
     await tab('Page.navigate', { url: address });
     while (!wrong.length && Date.now() - started < PATIENCE) {
@@ -132,10 +134,10 @@ async function open({ send, listeners }, address, { name: save, row, kept }) {
 }
 
 /** Runs in the page: its shaders */
-const shades = () => { const { screen: { shaders: s, renderer }, draws } = window.one; return { gpu: !!renderer.backend.isWebGPUBackend, asked: s.asked, here: s.here, failed: [...s.failed], missing: s.missing, draws }; };
+const shades = () => { const { screen: { shaders: s, renderer, pictures: draws } } = window.one; return { gpu: !!renderer.backend.isWebGPUBackend, asked: s.asked, here: s.here, failed: [...s.failed], missing: s.missing, draws }; };
 /** 5 s after a place has opened, and ten pictures: what is still missing then stays away */
 async function shaded(run, where, wrong) {
-  const from = await run(shades), t0 = Date.now(); let now = from; do { await rest(500); now = await run(shades); } while ((Date.now() - t0 < 5000 || now.draws < from.draws + 10 || now.missing) && Date.now() - t0 < 60_000);
+  const t0 = Date.now(), from = await run(shades); if (process.env.PROFILE) console.log(`    ${where}: first answer after ${Date.now() - t0} ms`); let now = from; do { await rest(500); now = await run(shades); } while ((Date.now() - t0 < 5000 || now.draws < from.draws + 10 || now.missing) && Date.now() - t0 < 60_000);
   console.log(`    ${where}: ${now.gpu ? 'WebGPU' : 'NOT WebGPU'}, ${now.here} of ${now.asked} shaders made, ${now.draws - from.draws} pictures in ${((Date.now() - t0) / 1000).toFixed(0)} s, ${now.missing} missing, ${now.failed.length} refused${now.failed.length ? `: ${[...new Set(now.failed)].join(', ')}` : ''}`);
   if (!now.gpu) wrong.push('this Chrome has no WebGPU, so no shader was tried'); if (now.missing) wrong.push(`${where}: ${now.missing} shaders are missing. Refused: ${[...new Set(now.failed)].join(', ')}`);
 }
