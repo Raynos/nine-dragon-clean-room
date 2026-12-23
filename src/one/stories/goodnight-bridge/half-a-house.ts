@@ -102,7 +102,8 @@ export const story: Story = {
       chair: add((s) => chair(s)),
       kettle: add((s) => { s.box([-0.13, 0.006, -0.13], [0.13, 0.05, 0.13], IRON, { bevel: 0.008 }); can(s, [0, 0.05, 0], 0.1, 0.15, IRON, 14); can(s, [0, 0.2, 0], 0.05, 0.025, BLACK, 10); s.tube([[0.09, 0.12, 0], [0.17, 0.17, 0]], 0.014, IRON, 6); s.tube([[-0.07, 0.2, 0], [-0.05, 0.3, 0], [0.05, 0.3, 0], [0.07, 0.2, 0]], 0.009, BLACK, 6); }, KETTLE.x, LINE.now),
       cups: add((s) => { for (const u of [-0.06, 0.06]) can(s, [u, 0.73, 0], 0.034, 0.07, CHINA, 12); }, 1.4, -0.4),
-      tin: add((s) => { can(s, [0, 0.005, 0], 0.075, 0.13, IRON, 14); can(s, [0, 0.132, 0], 0.066, 0.004, BLACK, 14); s.tube([[0.02, 0.13, 0], [0.12, 0.22, 0.02]], 0.008, WOOD, 6); }, 1.9, LINE.now - 0.3),
+      // (each has painted: a tin on her side of the line, and one on his)
+      tin: add((s) => { for (const [x, z] of [[0, 0], [0.16, 0.68]] as const) { can(s, [x, 0.005, z], 0.075, 0.13, IRON, 14); can(s, [x, 0.132, z], 0.066, 0.004, BLACK, 14); s.tube([[x + 0.02, 0.13, z], [x + 0.12, 0.22, z + 0.02]], 0.008, WOOD, 6); } }, 1.9, LINE.now - 0.3),
       // hers, lit; and over his, what one sees of a lamp that is out (home.ts, HIS)
       lamp: add((s) => can(s, [0, 2, 0], 0.052, 0.09, GLOW, 12), 1.76, -0.55), dark: add((s) => can(s, [0, 2.17, 0], 0.052, 0.13, BLACK, 12), 1.5, 2.3),
       wires: Array.from({ length: 4 }, () => props.add((s) => s.tube([[-0.5, 0, 0], [0.5, 0, 0]], 0.017, BLACK, 7))), ends: [0, 1].map(() => props.add((s) => s.box([-0.035, -0.011, -0.011], [0.035, 0.011, 0.011], plain([0.86, 0.4, 0.16], { glow: 0.12, metal: 1 })))), spark: props.add((s) => s.box([-0.05, -0.05, -0.05], [0.05, 0.05, 0.05], GLOW)),

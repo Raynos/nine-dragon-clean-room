@@ -18,7 +18,7 @@ const man = (id: string, x: number, q: number): DenFoe => ({ kind: 'cleaver_boy'
 const from = (f: Foe): boolean => f.den === BLADES;
 /** The net crew in the yard: the man with the long pole looks to the street, his back to the net. (His own body comes from the art side; until then he looks like any spear) */
 const CREW = 'goodnight-bridge.crew', GUARDS = 'goodnight-bridge.guards', YX = (YARD.x0 + YARD.x1) / 2, YQ = -6.2;
-const NET_MAN = { ...OWN.spear!, elite: true, name: 'Net man', hp: OWN.spear!.hp * 3, dmg: 1.25 };
+const NET_MAN = { ...OWN.spear!, elite: true, name: 'Net man', hp: OWN.spear!.hp * 4, dmg: 1.6 };
 const crew = (own: DenFoe['own'], x: number, q: number): DenFoe => ({ kind: 'cleaver_boy', own, at: at(YX + x, YQ + q), facing: 0 });
 /** the yard and the street before it. The city has a house where the yard is, so its felt floors end there: they keep to this ground */
 const GROUND = { min: { x: YARD.x0, y: DECK - 1, z: MID - 9.8 }, max: { x: YARD.x1, y: DECK + 2.6, z: MID + 2.4 } };
@@ -28,7 +28,7 @@ export const zone: Ground = {
   id: card.id, name: card.name, levels: [19, 20], fixed: true, people, rares: [], keepers: ['tea'], quiet: [at(-7, 5)],
   camps: [{ id: BLADES, name: 'Hired blades', level: 19, respawn: 120, mark: at(X, 0), box: { min: { x: X - HX, y: DECK - 1, z: MID - HQ }, max: { x: X + HX, y: DECK + 2.6, z: MID + HQ } }, bands: [
     [man('knives', -3, .8), man('spear', -.4, -1.4), man('dashsword', 2.6, .7)],
-    [man('dashsword', -3, -1), man('knives', -.4, 1.4), man('spear', 2.6, -1.1)],
+    [man('dashsword', -3, -1), man('spear', -.4, 1.4), man('spear', 2.6, -1.1)],
   ] },
   { id: CREW, name: 'Net crew', level: 20, respawn: 90, mark: at(YX, YQ), box: GROUND, roof: GROUND, bands: [
     [crew(NET_MAN, 0, -.6), crew(OWN.hookman, -1.9, .9), crew(OWN.docker, 1.7, 1)],

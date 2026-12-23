@@ -15,7 +15,7 @@ export default [
   ['blades', 130, (w) => w.gang('goodnight-bridge.blades', [12, Y, -61], w.EAST, { men: 3 })],
   // no fight: the robe the wind has taken, out of the net under the hall's window and up to whoever hangs up the clothes (here he is put at both)
   ['robe', 60, async (w) => {
-    await w.put([0.4, NET, -49.7], w.WEST, 1500); let v = await w.until((q) => q.use, 8); if (!w.check('he can take the robe', v.use === 'Take the robe', `${w.text(v)}; ${await tasks(w)}`)) return; const was = v.coins; await w.key('KeyE'); await w.wait(1200);
+    await w.put([-0.4, NET, -49.7], w.WEST, 1500); let v = await w.until((q) => q.use, 8); if (!w.check('he can take the robe', v.use === 'Take the robe', `${w.text(v)}; ${await tasks(w)}`)) return; const was = v.coins; await w.key('KeyE'); await w.wait(1200);
     await w.put([-30.4, Y, -60.4], w.WEST, 1500); v = await w.until((q) => q.use === 'Hand it over', 8); if (!w.check('he can hand it over', v.use === 'Hand it over', `${w.text(v)}; ${await tasks(w)}`)) return; await w.key('KeyE'); v = await w.until((q) => q.coins > was, 6); w.check('the robe is paid', v.coins > was, `${was} to ${v.coins}`);
   }],
   ['crew', 170, async (w) => { await well(w); await w.gang('goodnight-bridge.crew', [-86, Y, -60], w.NORTH, { men: 3 }); }],
@@ -25,6 +25,6 @@ export default [
     await w.gang('goodnight-bridge.guards', [-60.5, Y, -60.4], w.WEST, { men: 2, pays: false });
   }],
   ['finds', 90, async (w) => { for (const [x, y, z, what] of [[4.5, NET, -49.7, 'satchel in the south net'], [-24, NET, -72.3, 'bundle in the north net'], [20, Y, -70, 'case on the north walk'], [-56, NET, -49.7, 'valise under the house'], [-82.4, NET, -72.2, 'bag in the net of the yard'], [-93.4, Y, -59, 'parcels at the far gate']]) await w.find([x + (y === Y && x > 0 ? -1 : y === NET ? 1 : 0), y, z], y === Y && x > 0 ? w.EAST : y === NET ? w.WEST : 0, what); }],
-  ['steps', 60, async (w) => { await w.put([-39, Y, -55], 0, 900); const r = await w.e.walk(-39, -49.4, 0.6, 9, { flat: true }); let v = await w.is(); w.check('down the steps into the net', r.d < 1.1 && Math.abs(v.y - 336.35) < 0.4, w.text(v)); await w.e.walk(-39, -54, 0.6, 9, { flat: true }); v = await w.is(); w.check('and up again', Math.abs(v.y - 337.75) < 0.3, w.text(v)); }],
+  ['steps', 60, async (w) => { await w.put([-39, Y, -55], 0, 900); const r = await w.e.walk(-39, -48.7, 0.5, 9, { flat: true }); let v = await w.is(); w.check('down the steps into the net', r.d < 1.1 && Math.abs(v.y - 336.35) < 0.4, w.text(v)); await w.e.walk(-39, -54, 0.6, 9, { flat: true }); v = await w.is(); w.check('and up again', Math.abs(v.y - 337.75) < 0.3, w.text(v)); }],
   ['street', 90, async (w) => { await w.put([-46, Y, -61], w.EAST, 900); await w.again('on the street'); }],
 ];
