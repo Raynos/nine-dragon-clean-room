@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import places from '../../pages/city/places.json';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
-import { ridgeRims, ridgeSolids } from '../../src/districts/kite-roofs/ridge';
+import { PERCH, ridgeRims, ridgeSolids, WALK } from '../../src/districts/kite-roofs/ridge';
 import { GUSTS, blows, gustOf } from '../../src/districts/kite-roofs/air';
 import { BRIDGE, ENGINE, HALF, HOUSES, LINE, NET, STAIR, STREET, middle } from '../../src/districts/kite-roofs/where';
 import { hooks } from '../../src/districts/kite-roofs/hooks';
@@ -82,8 +82,8 @@ describe('the irons of the Kite Roofs', () => {
       expect([h.id, all.some((b) => inside(b, x, h.floor + .9, z, .3))]).toEqual([h.id, false]);
     }
   });
-  it('are in reach from where he needs them: the street, a lower roof, the net', () => {
-    const floors = [...LINE.map(([x, z]) => ({ x, y: STREET, z })), ...HOUSES.map((h) => ({ x: h.x, y: h.top, z: h.z })), ...NETS.flatMap((n) => [n.z0 + 4, (n.z0 + n.z1) / 2, n.z1 - 4].map((z) => ({ x: (n.x0 + n.x1) / 2, y: NET, z })))];
+  it('are in reach from where he needs them: the street, a lower roof, the net, the ridge', () => {
+    const floors = [{ x: PERCH.x, y: WALK, z: PERCH.z + 4 }, ...LINE.map(([x, z]) => ({ x, y: STREET, z })), ...HOUSES.map((h) => ({ x: h.x, y: h.top, z: h.z })), ...NETS.flatMap((n) => [n.z0 + 4, (n.z0 + n.z1) / 2, n.z1 - 4].map((z) => ({ x: (n.x0 + n.x1) / 2, y: NET, z })))];
     for (const h of hooks) expect([h.id, floors.some((f) => f.y < h.floor - 1 && Math.hypot(f.x - h.at[0], f.y + 1.5 - h.at[1], f.z - h.at[2]) < 13)]).toEqual([h.id, true]);
     expect(LOFTS.length).toBeGreaterThan(0);
   });

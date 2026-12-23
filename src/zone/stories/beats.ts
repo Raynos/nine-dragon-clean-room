@@ -11,11 +11,11 @@ export interface BeatsOf { /** the beat to begin with; left out or unknown: the 
 /** what the page asks of what is played, always of the one that is on; and `fight`: the rules of a duel, for whoever plays it in a test */
 const ASKED = ['to', 'film', 'speaks', 'count', 'prompt', 'fallLoses', 'shot', 'draw', 'lens', 'body', 'black', 'asks', 'use', 'duel', 'offer', 'skip', 'scenes', 'fight'] as const;
 export class Beats {
-  private i: number; private now: Playing | null = null; private over = false; private broke: unknown = null; /** what lay over the picture as the last one ended: it stays until the next is there */ private held: Playing['black']; readonly playing: Playing;
+  private i: number; private now: Playing | null = null; private over = false; private broke: unknown = null; /** what lay over the picture as the last one ended: it stays until the next is there */ private held: Playing['black']; /** the last look of the one before, while it gets dark for the next */ private seen: ReturnType<NonNullable<Playing['lens']>> = null; readonly playing: Playing;
   constructor(private readonly parts: readonly BeatPart[], private readonly o: BeatsOf = {}) {
     const k = Math.max(0, parts.findIndex((p) => p.id === o.at)), back = parts[k]!.back; this.i = back === undefined ? k : Math.max(0, parts.findIndex((p) => p.id === back));
     const own = { tick: (dt: number) => this.tick(dt), stop: () => this.stop() } as Playing; Object.defineProperty(own, 'hands', { get: () => (this.now ? this.now.hands ?? 'all' : 'none') });
-    for (const k of ASKED) Object.defineProperty(own, k, { get: () => { if (k === 'black' && !this.now) return this.held; const v = (this.now as unknown as Record<string, unknown> | null)?.[k]; return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(this.now) : v; } });
+    for (const k of ASKED) Object.defineProperty(own, k, { get: () => { if (k === 'black' && !this.now) return this.held; if (k === 'lens') return this.now?.lens || this.seen ? (dt: number) => (this.now ? (this.seen = this.now.lens?.(dt) ?? null) : this.held === true ? this.seen : null) : undefined; const v = (this.now as unknown as Record<string, unknown> | null)?.[k]; return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(this.now) : v; } });
     Object.defineProperty(own, 'comesBack', { get: () => this.backs }); this.playing = own; this.begins(true);
   }
   private get backs(): boolean { return !!this.o.fell && !this.now?.fallLoses && mayFall(this.now); }

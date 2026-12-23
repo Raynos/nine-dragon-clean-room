@@ -29,6 +29,8 @@ const bodies = new WeakMap<Game, Hero>(), cuts = new WeakMap<Game, (on: boolean)
 export const cheekOf = (game: Game, cut: boolean): void => cuts.get(game)?.(cut);
 /** her robe under a noon sky: the same plum, dyed darker, or the daylight makes it pink */
 async function atNoon(): Promise<Hero> { const { outfit } = ZHEN, b = create(ZHEN.params, ZHEN.seed, 'hero', { outfit: { ...outfit, coat: { ...outfit!.coat!, col: [0.03, 0.0045, 0.0085], trim: [0.24, 0.23, 0.22] } } }); await Worn.on(b, 'zhen').catch((e: unknown) => { console.warn('Zhen has no finished head:', e); }); return b; }
+/** she is in two places of one story, one after the other: the same body, and it hangs where she stands */
+export const lends = (from: Game, to: Game): void => { const b = bodies.get(from); if (b) bodies.set(to, b); };
 export async function herself(game: Game): Promise<void> { if (typeof document !== 'undefined' && !bodies.has(game)) { const b = game.id === 'gate' ? await atNoon() : await herBody(); b.group.visible = false; game.scene.add(b.group); game.light.edge?.on(b.group); bodies.set(game, b); learn(); cuts.set(game, cutOn(b)); } }
 export const works = once((game: Game) => { const w = new Works(game); game.extras.add(w); return w; });
 
@@ -38,7 +40,7 @@ export const locks = (t: number, walks = false, who: 'locked' | 'zhen_locked' = 
 /** she stands or walks, her sword in her hand and its point low, and looks at whom she talks to */
 export class Stands implements Talks {
   readonly pos: Vec; looks: (() => Vec | null) | null = null; speaks: (() => boolean) | null = null; to: Vec | null = null; private readonly st: HeroState; readonly body: Hero | undefined; t = 0; /** m/s */ pace = 1.9; /** her sword lies somewhere else */ bare = false; /** it is in its sheath */ sheathed = false; /** on one knee */ kneels = false; /** her blade is locked in his, and she walks so many m/s with it */ locked: number | null = null; private down = 0;
-  constructor(private readonly game: Game, at: Vec, public facing = 0) { this.pos = { ...at }; this.st = { pos: { ...at }, facing, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: true, tied: true }; this.body = bodies.get(game); if (this.body) this.body.group.visible = true; game.extras.add(this); }
+  constructor(private readonly game: Game, at: Vec, public facing = 0) { this.pos = { ...at }; this.st = { pos: { ...at }, facing, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: true, tied: true }; this.body = bodies.get(game); if (this.body) { const { group } = this.body; if (group.parent !== game.scene) game.scene.add(group); group.visible = true; } game.extras.add(this); }
   tick(): void {
     const { pos, to, st } = this; this.t += DT; const d = to ? flat(pos, to) : 0, look = this.looks?.(), want = to && d > 0.05 ? Math.atan2(to.x - pos.x, to.z - pos.z) : look ? Math.atan2(look.x - pos.x, look.z - pos.z) : this.facing; if (to && d > 0.05) { const by = Math.min(d, this.pace * DT); st.vel = V(((to.x - pos.x) / d) * this.pace, 0, ((to.z - pos.z) / d) * this.pace); pos.x += ((to.x - pos.x) / d) * by; pos.z += ((to.z - pos.z) / d) * by; } else st.vel = V(0, 0, 0);
     const off = angDiff(this.facing, want); this.facing += Math.sign(off) * Math.min(Math.abs(off), 5 * DT);

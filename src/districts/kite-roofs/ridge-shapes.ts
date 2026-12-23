@@ -2,7 +2,7 @@
 // lantern each and flags of paper between them, two chimneys, and the nets on canes under the eaves with boards back up. Every row is drawn, for he walks on them.
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { luck, slack } from '../hanging-village/houses';
-import { CHIMNEYS, CLAMP, DOWN, EAVES, FOOTBRIDGE, GANGWAYS, NETTED, POSTS, RAMP, REACH, RIDGE_NETS, RIM, ROOFS, SPAN, STAY, STEEP, TOP, WALK, type Roof } from './ridge';
+import { CHIMNEYS, CLAMP, DOWN, EAVES, FOOTBRIDGE, GANGWAYS, NETTED, POSTS, RAMP, REACH, RIDGE_NETS, RIM, ROOFS, SPAN, STAY, STEEP, TOP, WALK, type Roof, PERCH } from './ridge';
 import * as THREE from 'three/webgpu';
 
 type RGB = readonly [number, number, number];
@@ -33,7 +33,8 @@ function post(s: Shape, { x, z, top }: (typeof POSTS)[number], next?: (typeof PO
   s.tube([[x, WALK - .1, z], [x, top, z]], .09, RED, 8, true); for (const y of [.35, 1.6]) s.tube([[x, WALK + y, z], [x, WALK + y + .12, z]], .11, ROPE, 8); s.box([x - .2, WALK, z - .2], [x + .2, WALK + .09, z + .2], DARK, { bevel: .02 });
   // the lantern on an arm over the walk; the lantern itself is in ridge-lights.ts, for it can go out; its light is one lamp each
   s.tube([[x, top - .35, z], [x + .75, top - .2, z]], .03, DARK, 6); s.tube([[x + .7, top - .22, z], [x + .7, top - .42, z]], .01, ROPE, 3); for (const y of [top - .44, top - .86]) s.tube([[x + .7, y, z], [x + .7, y + .05, z]], .09, RED, 8, true); s.lamp({ at: [x + .7, top - .95, z], colour: [1, .62, .32], power: 30, reach: 9, kind: 'lamp' });
-  if (!next) return; const a: V3 = [x, top - .1, z], b: V3 = [next.x, next.top - .1, next.z], long = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.floor(long / .62); slack(s, a, b, .3, .012, ROPE, 9);
+  if (!next) { const { half: h } = PERCH; for (let i = 0; i < 4; i++) s.box([x - h, PERCH.y - .05, z - h + i * h / 2 + .01], [x + h, PERCH.y, z - h + (i + 1) * h / 2 - .01], RED, { bevel: .01 }); for (const e of [-1, 1]) s.tube([[x, top - .5, z], [x + e * h * .8, PERCH.y - .06, z]], .025, DARK, 5); return; }
+  const a: V3 = [x, top - .1, z], b: V3 = [next.x, next.top - .1, next.z], long = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.floor(long / .62); slack(s, a, b, .3, .012, ROPE, 9);
   for (let i = 1; i < n; i++) { const t = i / n, w = .17 / long, y = (u: number): number => a[1] + (b[1] - a[1]) * u - .3 * 4 * u * (1 - u), at = (u: number, down: number, out = 0): V3 => [a[0] + (b[0] - a[0]) * u + out, y(u) - down, a[2] + (b[2] - a[2]) * u], tint = of(FLAGS, i + Math.round(z)), sway = (luck('flag', i + z) - .3) * .16; const p = at(t - w, .01), q = at(t + w, .01), r = at(t, .46, sway); const paint: Paint = { scan: 'plain', tint: [...tint] as [number, number, number], grime: .2 }; s.quad(p, q, r, r, paint); s.quad(q, p, r, r, paint); }
 }
 function chimney(s: Shape, c: (typeof CHIMNEYS)[number]): void {

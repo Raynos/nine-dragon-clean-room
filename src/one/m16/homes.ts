@@ -1,9 +1,12 @@
-// What one sees in the New Tower's windows from the ridge (missions/m16-m20.md, M16, steps 7 and 8): a room behind each, with its lamp, its curtains and whoever is
+// What one sees in the New Tower's windows from the Kite Roofs (missions/m16-m20.md, M16, steps 7 and 8): a room behind each, with its lamp, its curtains and whoever is
 // at home. Sixteen rooms are drawn once, on one sheet; every window shows one of them. On the fortieth floor, one window: a mother, and a boy of ten who reads.
+// The tower is the city's (districts/new-tower/plan.ts). From here, 310 m off, the city draws it with any windows; so its side towards the roofs gets a face of its own, a little
+// before the wall, floor by floor as the tower is built, and it is there only for whoever looks from up here.
 import * as THREE from 'three/webgpu';
 import { attribute, float, mix, smoothstep, texture, uv, varying, vec2, vec3 } from 'three/tsl';
 import { hash2 } from '../../core/rng';
-import { TOWER, type Tower } from '../m5-places';
+import type { Vec } from '../../core/hook';
+import { face, FLOORS, floorsOf, SILL, STOREY, TOWER, WIDE, Y } from '../../districts/new-tower/plan';
 
 type Pen = CanvasRenderingContext2D;
 const W = 256, H = 160, SIDE = 4, DARK = '#120a06';
@@ -34,20 +37,33 @@ function room(g: Pen, n: number): void {
   const cloth = `hsl(${[14, 36, 200, 350][n % 4]},${n % 4 === 2 ? 22 : 48}%,`, full = n === 10 || n === 14, open = n === THEIRS ? 20 : 14 + d(11) * 34, part = (x0: number, x1: number): void => { for (let x = x0; x < x1; x += 4) box(g, `${cloth}${(full ? 37 : 24) + 9 * Math.sin(x * 0.42 + n)}%)`, x, 0, Math.min(4.4, x1 - x), H); };
   if (full) { part(0, W); g.globalAlpha = 0.55; lamp(g, at, 60, 120); g.globalAlpha = 1; } else if (n % 5 !== 3) { part(0, open); part(W - (n === THEIRS ? 16 : open * (0.6 + d(12))), W); } else for (let i = 0; i < 7 + d(12) * 8; i++) box(g, 'rgba(60,30,12,.9)', 0, i * 5.6, W, 3.4);
 }
-/** All the windows. `set` like the tower's own, which it hides behind them */
-export function homes(t: Tower, his: { floor: number; window: number }): { mesh: THREE.InstancedMesh; set(floor: number, window: number, k: number): void; paint(): void } {
-  const { all, wide, storey, r: R, round } = TOWER, step = (2 * Math.PI) / round, n = all * wide, sheet = document.createElement('canvas'); sheet.width = W * SIDE; sheet.height = H * SIDE; const g = sheet.getContext('2d')!;
+/** the slices one sees from the roofs, from left to right; three windows each. The story's floor 40 is the 30th over the sill, as in districts/new-tower/foot.ts */
+const SLICES = Array.from({ length: 14 }, (_, i) => 31 - i), WINDOWS = SLICES.length * 3, LOWEST = 11, OUT = 2.6;
+/** the storey of a floor, from 0 */ const storey = (floor: number): number => floor - LOWEST;
+/** how high the middle of that floor's windows is (m); it need not be a whole one */
+export const highOf = (floor: number): number => SILL[1] + storey(floor) * STOREY + 2;
+/** how many of its floors stand all the way across */ export const FLOOR = { lowest: LOWEST, highest: LOWEST + FLOORS - 1, windows: WINDOWS } as const;
+/** where a window's middle is, `out` m before the wall */
+export function windowAt(floor: number, window: number, out = OUT + 0.12): Vec & { turn: number; slice: number } { const slice = SLICES[Math.floor((window - 1) / 3)]!, k = ((window - 1) % 3) - 1, { at, turn } = face(slice, out), a = (turn * Math.PI) / 180, x = (k * WIDE) / 3; return { x: at[0] + Math.cos(a) * x, y: highOf(floor), z: at[2] - Math.sin(a) * x, turn: a, slice }; }
+export interface Homes { readonly group: THREE.Group; /** how much of its light a window has: 0 none, 1 as in the evening */ set(floor: number, window: number, k: number): void; paint(): void }
+/** That side of the tower. `his`: the window that is told about */
+export function homes(his: { floor: number; window: number }): Homes {
+  const n = FLOORS * WINDOWS, sheet = document.createElement('canvas'); sheet.width = W * SIDE; sheet.height = H * SIDE; const g = sheet.getContext('2d')!;
   for (let i = 0; i < SIDE * SIDE; i++) { g.save(); g.translate((i % SIDE) * W, Math.floor(i / SIDE) * H); g.beginPath(); g.rect(0, 0, W, H); g.clip(); room(g, i); g.restore(); }
   const map = new THREE.CanvasTexture(sheet); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
-  const pane = new THREE.PlaneGeometry(R * step * 0.86, storey * 0.66), what = new Float32Array(n * 4), glow = new THREE.InstancedBufferAttribute(new Float32Array(n), 1); glow.setUsage(THREE.DynamicDrawUsage);
-  for (let f = 1; f <= all; f++) for (let w = 1; w <= wide; w++) { const i = (f - 1) * wide + w - 1, own = f === his.floor && w === his.window, pick = own ? THEIRS : 1 + Math.floor(hash2(f, w) * 15); what.set([pick % SIDE, SIDE - 1 - Math.floor(pick / SIDE), own ? 1.5 : 0.5 + 0.5 * hash2(w, f + 90), !own && hash2(f + 7, w) < 0.5 ? 1 : 0], i * 4); }
+  const pane = new THREE.PlaneGeometry(2.5, 1.8), what = new Float32Array(n * 4), glow = new THREE.InstancedBufferAttribute(new Float32Array(n), 1); glow.setUsage(THREE.DynamicDrawUsage); const of = (f: number, w: number): number => storey(f) * WINDOWS + w - 1;
+  for (let f = LOWEST; f < LOWEST + FLOORS; f++) for (let w = 1; w <= WINDOWS; w++) { const own = f === his.floor && w === his.window, pick = own ? THEIRS : 1 + Math.floor(hash2(f, w) * 15); what.set([pick % SIDE, SIDE - 1 - Math.floor(pick / SIDE), own ? 1.5 : 0.5 + 0.5 * hash2(w, f + 90), !own && hash2(f + 7, w) < 0.5 ? 1 : 0], of(f, w) * 4); }
   pane.setAttribute('iRoom', new THREE.InstancedBufferAttribute(what, 4)); pane.setAttribute('iGlow', glow);
-  const m = new THREE.MeshBasicNodeMaterial(), q = varying(attribute('iRoom', 'vec4')) as unknown as ReturnType<typeof vec3> & { w: ReturnType<typeof float> }, k = varying(attribute('iGlow', 'float')) as unknown as ReturnType<typeof float>, p = uv(), x = mix(p.x, p.x.oneMinus(), q.w);
-  const inside = texture(map, vec2(q.x.add(x.mul(0.98).add(0.01)), q.y.add(p.y.mul(0.97).add(0.015))).div(SIDE)).rgb, edge = smoothstep(0, 0.035, p.x).mul(smoothstep(1, 0.965, p.x)).mul(smoothstep(0, 0.045, p.y)).mul(smoothstep(1, 0.955, p.y));
+  const m = new THREE.MeshBasicNodeMaterial({ fog: false }), q = varying(attribute('iRoom', 'vec4')) as unknown as ReturnType<typeof vec3> & { w: ReturnType<typeof float> }, k = varying(attribute('iGlow', 'float')) as unknown as ReturnType<typeof float>, p = uv(), x = mix(p.x, p.x.oneMinus(), q.w);
+  const inside = texture(map, vec2(q.x.add(x.mul(0.98).add(0.01)), q.y.add(p.y.mul(0.97).add(0.015))).div(SIDE)).rgb;
   // out: glass that has the last of the sky on it, a little more towards its top
-  m.colorNode = mix(vec3(0.004, 0.006, 0.01), inside.mul(mix(vec3(0.8, 0.92, 1.12), vec3(1.12, 0.98, 0.8), smoothstep(1.1, 1.4, q.z))).mul(q.z).mul(k).mul(1.55).add(vec3(0.034, 0.054, 0.092).mul(p.y.mul(1.5).add(0.25)).mul(q.z.mul(q.z))), edge);
-  const mesh = new THREE.InstancedMesh(pane, m, n), a4 = new THREE.Matrix4(), v = new THREE.Vector3(), turn = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
-  for (let f = 1; f <= all; f++) for (let w = 1; w <= wide; w++) { const a = (w - (wide + 1) / 2) * step; mesh.setMatrixAt((f - 1) * wide + w - 1, a4.compose(v.set(Math.sin(a) * (R + 0.2), (f - 0.47) * storey, Math.cos(a) * (R + 0.2)), turn.setFromAxisAngle(up, a), one)); }
-  mesh.frustumCulled = false; mesh.name = 'the rooms of the New Tower'; for (const o of t.group.children) if (o instanceof THREE.InstancedMesh && (o.geometry instanceof THREE.PlaneGeometry || o.geometry instanceof THREE.ShapeGeometry)) o.visible = false; t.group.add(mesh); mesh.updateMatrixWorld(true);
-  const set = (f: number, w: number, to: number): void => { glow.setX((f - 1) * wide + w - 1, to); }; return { mesh, set, paint() { glow.needsUpdate = true; } };
+  m.colorNode = inside.mul(mix(vec3(0.8, 0.92, 1.12), vec3(1.12, 0.98, 0.8), smoothstep(1.1, 1.4, q.z))).mul(q.z).mul(k).mul(1.55).add(vec3(0.034, 0.054, 0.092).mul(p.y.mul(1.5).add(0.25)).mul(q.z.mul(q.z)));
+  const panes = new THREE.InstancedMesh(pane, m, n), a4 = new THREE.Matrix4(), v = new THREE.Vector3(), turn = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1), none = new THREE.Vector3(0, 0, 0);
+  for (let f = LOWEST; f < LOWEST + FLOORS; f++) for (let w = 1; w <= WINDOWS; w++) { const at = windowAt(f, w); panes.setMatrixAt(of(f, w), a4.compose(v.set(at.x, at.y, at.z), turn.setFromAxisAngle(up, at.turn), storey(f) < floorsOf(at.slice) ? one : none)); }
+  // the wall between them: a sheet to a slice, and a sill to a floor
+  const wall: number[] = [], dark: number[] = [], stone: number[] = [], quad = (n: number, out: number, y0: number, y1: number, tint: number): void => { const { at, turn } = face(n, out), a = (turn * Math.PI) / 180, h = WIDE / 2 + 0.2, c = Math.cos(a) * h, s = -Math.sin(a) * h, l: [number, number] = [at[0] - c, at[2] - s], r: [number, number] = [at[0] + c, at[2] + s]; for (const [[X, Z], y] of [[l, y0], [r, y0], [r, y1], [l, y0], [r, y1], [l, y1]] as const) { wall.push(X, y, Z); dark.push(Math.sin(a), 0, Math.cos(a)); stone.push(tint, tint, tint); } };
+  for (const n of SLICES) { const top = floorsOf(n); quad(n, OUT, Y + 5, SILL[1] + top * STOREY + 1, 0.55); for (let f = 0; f <= top; f++) quad(n, OUT + 0.06, SILL[1] + f * STOREY - 0.2, SILL[1] + f * STOREY + 0.25, 1); }
+  const body = new THREE.BufferGeometry(); body.setAttribute('position', new THREE.Float32BufferAttribute(wall, 3)); body.setAttribute('normal', new THREE.Float32BufferAttribute(dark, 3)); body.setAttribute('color', new THREE.Float32BufferAttribute(stone, 3));
+  const faces = new THREE.Mesh(body, new THREE.MeshStandardNodeMaterial({ color: 0x8d857c, roughness: 0.8, vertexColors: true })), group = new THREE.Group(); panes.frustumCulled = faces.frustumCulled = false; group.add(faces, panes); group.name = 'the rooms of the New Tower'; group.visible = false;
+  return { group, set: (f, w, to) => { glow.setX(of(f, w), to); }, paint() { glow.needsUpdate = true; } };
 }

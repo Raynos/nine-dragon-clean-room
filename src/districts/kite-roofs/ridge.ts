@@ -23,6 +23,8 @@ export function ridge(z: number): number { const i = Math.max(1, ROOFS.findIndex
 const joint = (i: number): number => (ROOFS[i]!.z - ROOFS[i]!.long / 2 + ROOFS[i + 1]!.z + ROOFS[i + 1]!.long / 2) / 2;
 /** the six kite posts, one where two roofs meet, on the valley's side of the walk */
 export const POSTS = ROOFS.slice(1).map((_, i) => { const z = joint(i); return { x: ridge(z) - 1.25, z, top: WALK + 3.5 }; });
+/** The last one in the north has a little board on top, where kites are let off: whoever stands on it comes down on what is under it (hooks.ts has its iron) */
+export const PERCH = { x: POSTS.at(-1)!.x, y: POSTS.at(-1)!.top + .1, z: POSTS.at(-1)!.z, half: .42 } as const;
 /** two chimneys, beside the walk on the side of the yard */
 export const CHIMNEYS = [[1, .6], [4, .4]].map(([i, along]) => ({ ...over(ROOFS[i!]!, along!, 2.9), yaw: ROOFS[i!]!.yaw, half: .5, top: 425.3 }));
 
@@ -60,6 +62,7 @@ export const ridgeSolids = (): Solid[] => [
     return [{ tone: 'floor', x: r.x, y: WALK - .2, z: r.z, hx, hy: .2, hz: TOP, rot: turn }, slab(1), slab(-1), { tone: 'wall', x: r.x, y: 420.3, z: r.z, hx: r.long / 2, hy: 1.2, hz: 3.4, rot: turn }];
   }),
   ...POSTS.map((p): Solid => ({ tone: 'wall', x: p.x, y: (WALK + p.top) / 2, z: p.z, hx: .1, hy: (p.top - WALK) / 2, hz: .1 })),
+  { tone: 'floor', x: PERCH.x, y: PERCH.y - .04, z: PERCH.z, hx: PERCH.half, hy: .04, hz: PERCH.half },
   { tone: 'wall', x: STAY.x, y: (WALK + STAY.top) / 2, z: STAY.z, hx: .13, hy: (STAY.top - WALK) / 2, hz: .13 },
   ...CHIMNEYS.map((c): Solid => ({ tone: 'wall', x: c.x, y: (c.top + 420.5) / 2, z: c.z, hx: c.half, hy: (c.top - 420.5) / 2, hz: c.half, rot: { x: 0, y: Math.sin(c.yaw * RAD / 2), z: 0, w: Math.cos(c.yaw * RAD / 2) } })),
 ];

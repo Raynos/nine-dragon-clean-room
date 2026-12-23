@@ -1,21 +1,10 @@
-// The sixteenth mission's list of beats against the real story file: it opens at every beat, as ?m=16&at= does, and goes through from the first to the last. And
-// the small rules that have no fight in them: the count, the day of that room, her way over the bridge.
+// The small rules of mission 16 that have no fight in them: the count, the day of that room, the string, the cable, her way over the bridge. That it goes
+// through from the first beat to the last is in their-windows.test.ts.
 import { expect, it } from 'vitest';
 import { STRING, Sweeps } from '../../src/one/m16/strings';
 import { timeAt } from '../../src/one/m16/beach';
-import { M16 } from '../../src/one/m16/beats';
-import { COUNT, Counting, KNOCKS, onWay } from '../../src/one/m16/nine';
-import { onCable, TALL } from '../../src/one/m16/ridge';
-import { Run, type Place, type Playing } from '../../src/one/run';
-import { City, Visit } from '../../src/zone/visit';
-
-const opened = async (at?: string) => {
-  const visit = new Visit(new City(null), null), playing: Playing = { tick: () => 'done', stop() { /* nothing */ } }, place: Place = { stop() { /* nothing */ } };
-  const run = new Run('m16', M16, { visit, starts: Object.fromEntries(M16.map((b) => [b.id, () => playing])), places: Object.fromEntries(M16.map((b) => [b.place, async () => place])) });
-  run.begin(at); for (let i = 0; i < 8; i++) await Promise.resolve(); return { run, visit };
-};
-it.each(M16.map((b) => b.id))('opens at %s', async (id) => { const { run } = await opened(id); expect(run.phase).toBe('on'); expect(run.beat.id).toBe(id); });
-it('goes through to its end', async () => { const { run, visit } = await opened(); for (let i = 0; i < 40 && !run.over; i++) { run.tick(0.1); for (let k = 0; k < 8; k++) await Promise.resolve(); } expect(run.over).toBe(true); expect(visit.quests.done('m16')).toBe(true); });
+import { COUNT, Counting, KNOCKS, onWay, TALL } from '../../src/one/m16/nine';
+import { onCable } from '../../src/districts/steel-door/where';
 
 const counts = (holds: (c: Counting) => boolean) => { const c = new Counting(); for (let i = 0; i < 60 * 60 && !c.over; i++) c.tick(1 / 60, holds(c)); return c; };
 it('they meet at forty: quick skips a floor, slow moves his lips, and in between nobody is teased', () => {

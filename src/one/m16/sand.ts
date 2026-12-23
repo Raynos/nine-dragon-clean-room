@@ -24,10 +24,10 @@ export function solids(): BoxCol[] {
 export class Sand {
   readonly at: AtDoor; readonly room: Inside; readonly day: Day;
   constructor(t: Tools) {
-    const { game } = t.o; this.at = new AtDoor(game, SAND, MARKS, { id: 'beach' }); const all = new THREE.Group(), own = things(true); this.day = own[0]!.userData.day as Day; all.add(...own); all.visible = false; this.at.group.add(all);
+    const { game } = t.o; this.at = new AtDoor(game, SAND, MARKS, { id: 'beach' }); const all = new THREE.Group(), own = things(); this.day = own[0]!.userData.day as Day; all.add(...own); this.at.group.add(all); this.at.group.visible = false; /* (with everybody in it) */
     const shell = t.props.add((s) => { still(Object.assign(new Set4(), { shape: s })); }, SAND.at, SAND.out);
     this.room = new Inside(t, {
-      sunless: true, shows: [all, shell], solids, holds: (p) => { const q = SAND.from(p); return Math.abs(q.x) < ROOM.hx + 1 && q.z > ROOM.z0 && q.z < ROOM.z1 + 1 && q.y > -3 && q.y < ROOM.high; },
+      sunless: true, shows: [this.at.group, shell], solids, holds: (p) => { const q = SAND.from(p); return Math.abs(q.x) < ROOM.hx + 1 && q.z > ROOM.z0 && q.z < ROOM.z1 + 1 && q.y > -3 && q.y < ROOM.high; },
       lamp: () => ({ at: SAND.to(0, 8, 0), power: 0, reach: 1 }), air: () => { const { colour: c, falls: k, sky, ground } = this.day.lit, h = game.hero.pos, p = SAND.from(h), { hangs } = this.day, d = SAND.dir(hangs.x - p.x * 0.3, hangs.z - p.z); return { sky, ground, sun: { colour: [c[0] * k, c[1] * k, c[2] * k], way: [d.x, Math.max(1.6, hangs.y) - 0.6, d.z] } }; },
       // (the first of them says that he is in here still: it goes with the lens)
       burns: () => { const p = game.camera.position; return [{ at: [p.x, p.y, p.z], colour: [1, 0.9, 0.75], power: 0 }]; },

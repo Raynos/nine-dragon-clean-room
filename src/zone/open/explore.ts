@@ -116,6 +116,6 @@ export default {
       });
     };
     tells(); let next = o.beside;
-    return { /* (he has gone over the border: its name comes, or goes) */ tick(dt) { laid?.tick(dt); if (next === o.beside) return; next = o.beside; if (!next) tells(); else if (mmo.area?.id === place) mmo.area = null; }, draw: (dt) => lights.draw(dt, game.camera), end() { lights.end(); laid?.end(); bags?.removeFromParent(); bags?.geometry.dispose(); mmo.pin(`explore ${place}`, []); if (mmo.area?.id === place) mmo.area = null; } };
+    return { /* (he has gone over the border: its name comes, or goes) */ tick(dt) { laid?.tick(dt); if (next === o.beside) return; next = o.beside; if (!next) tells(); else if (mmo.area?.id === place) mmo.area = null; }, draw(dt) { lights.group.visible = !o.film; lights.draw(dt, game.camera); }, end() { lights.end(); laid?.end(); bags?.removeFromParent(); bags?.geometry.dispose(); mmo.pin(`explore ${place}`, []); if (mmo.area?.id === place) mmo.area = null; } };
   },
 } satisfies Part;

@@ -48,6 +48,7 @@ export class Siu implements Mind {
   private get hero(): Vec { return this.f.fight.hero.pos; }
   private get far(): number { return Math.hypot(this.hero.x - this.f.pos.x, this.hero.z - this.f.pos.z); }
   private get at(): Vec { return this.o.posts[this.post]!; }
+  /** (whoever lies in the net under the eaves is left alone until he is up again) */ private get up(): boolean { return this.hero.y > this.at.y - 1.5; }
   private tell(e: SiuEvent): void { this.o.on?.(e); }
   private to(mood: Mood, holds = 0): void { this.mood = mood; this.t = 0; this.holds = holds; }
   private begins(): void { const k = SIU.eases[Math.min(this.o.tries ?? 0, SIU.eases.length - 1)]!; this.f.change(Object.values(SIU_BLOWS).map((a) => ({ ...a, mul: a.mul * k })), 3, 0); }
@@ -75,6 +76,7 @@ export class Siu implements Mind {
   fight(): boolean {
     const { f, b } = this, h = this.hero, d = this.far; b.face(h, this.open > 0 ? 2 : 9); if (this.mood === 'leaps' || this.open > 0) return true;
     // (a pause runs only while no blow is under way: here he is in none)
+    if (!this.up && this.mood !== 'up') { this.t = 0; return true; }
     if (this.since > SIU.string && this.mood !== 'up') { b.rest('string', 0); if (b.ask('string', { blind: true, far: true })) { this.swings = 0; this.side = this.side === 1 ? -1 : 1; this.tell({ type: 'leans', side: this.side }); } return true; }
     if (this.mood === 'waits') {
       if (this.t < SIU.stands) return true; if (this.last_) { this.to('crossed'); this.tell({ type: 'crossed' }); return true; }

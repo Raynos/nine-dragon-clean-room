@@ -23,7 +23,7 @@ export class AtDoor {
   readonly group = new THREE.Group(); readonly game: Game; private readonly eye = new THREE.PerspectiveCamera(); private readonly turn: THREE.Quaternion;
   constructor(private readonly of: Game, readonly door: Doorway, /** in its own metres */ readonly marks: Readonly<Record<string, Mark>> = {}, /** what this place answers itself: its name, what it shows */ own: Partial<Pick<Game, 'id' | 'show'>> = {}) {
     const { hero } = of, { group, eye } = this; group.position.set(door.at.x, door.at.y, door.at.z); group.rotation.y = door.out; this.turn = group.quaternion.clone().invert(); of.scene.add(group);
-    const him = as(hero as unknown as Game, { get pos() { return door.from(hero.pos); }, get vel() { const v = hero.vel, d = door.from({ x: v.x + door.at.x, y: door.at.y, z: v.z + door.at.z }); return { x: d.x, y: v.y, z: d.z }; }, get facing() { return hero.facing - door.out; }, carry: (to: Vec, turn: number) => { hero.carry(door.to(to.x, to.y, to.z), turn); } });
+    const him = as(hero as unknown as Game, { get pos() { return door.from(hero.pos); }, get vel() { const v = hero.vel, d = door.from({ x: v.x + door.at.x, y: door.at.y, z: v.z + door.at.z }); return { x: d.x, y: v.y, z: d.z }; }, get facing() { return hero.facing - door.out; }, set facing(yaw: number) { hero.facing = yaw + door.out; }, carry: (to: Vec, turn: number) => { hero.carry(door.to(to.x, to.y, to.z), turn); } });
     this.game = as(of, {
       scene: group as unknown as THREE.Scene, camera: eye, hero: him as unknown as Game['hero'], marks, id: 'door', ...own,
       put: (m: string | Mark) => { const k = typeof m === 'string' ? marks[m] : m; if (!k) throw new Error(`no such place at the door: ${String(m)}`); of.put({ ...k, at: door.to(k.at.x, k.at.y, k.at.z), facing: k.facing + door.out }); },
@@ -39,6 +39,7 @@ export class AtDoor {
     return async (c) => {
       const p = await beat({ ...c, game: this.game, place: this.game }), own: Partial<Playing> = {};
       if (p.lens) own.lens = (dt) => this.shows(p.lens!(dt)); if (p.use) own.use = () => { const u = p.use!(); return u && { ...u, at: out(u.at) }; };
+      if (p.body) own.body = (gone) => { const b = p.body!(gone); if (!b) return b; const { hookTarget: h, lookAt: l } = b, v = door.dir(b.vel.x, b.vel.z); return { ...b, pos: out(b.pos), facing: b.facing + door.out, vel: { x: v.x, y: b.vel.y, z: v.z }, ...(h ? { hookTarget: out(h) } : {}), ...(l ? { lookAt: out(l) } : {}) }; };
       return Object.create(p, { ...Object.getOwnPropertyDescriptors(own), to: { get: () => { const to = (p as { to?: Vec | null }).to; return to && out(to); } } }) as Playing;
     };
   }

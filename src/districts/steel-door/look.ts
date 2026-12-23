@@ -14,7 +14,7 @@ function door(): { group: THREE.Group; draw(): void } {
   for (const [ids, w, h, x, y, ground, ink] of [[['air-works', 'no-flame'], 1.5, 0.78, 0, 2.47, '#e7e1d0', '#a3241c'], [['dust'], 1.5, 0.22, 0, 1.63, '#d8b53a', '#1b1c1e']] as const) { const p = plate(ids, w, h, { ground, ink }); p.position.set(x, y, 0.095); sheet.add(p); }
   // (a strip of that light lies under it, and has for as long as anybody knows)
   const strip = new THREE.Mesh(new THREE.BoxGeometry(hx * 2 - 0.1, 0.035, 0.05), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(3.2, 2.9, 2.2) })); strip.position.set(0, 0.018, -0.02);
-  const light = new THREE.Mesh(new THREE.PlaneGeometry(hx * 2, high), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(7, 6.4, 5) })); light.position.set(0, high / 2, -1.1);
+  const light = new THREE.Mesh(new THREE.PlaneGeometry(hx * 2, high), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(7, 6.4, 5) })); light.position.set(0, high / 2, -0.12); /* (in front of the rock: the sheet falls into the glare) */
   group.add(sheet, strip, light); group.matrixAutoUpdate = false; group.matrix.copy(PLACE); group.name = 'the steel door';
   return { group, draw() { sheet.rotation.x = -RUNS.falls * (Math.PI / 2); light.visible = RUNS.light; } };
 }
