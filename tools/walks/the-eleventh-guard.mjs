@@ -7,7 +7,7 @@ const ID = 'the-eleventh-guard', LANDING = [-117, 180.05, -42.4];
 const TO_HIM = [[-118.3, -43.3], [-124.6, -43.4], [-125.7, -43.1]], TO_YARD = [[-128.5, -46.5], [-136.7, -50.2], [-136.7, -53.6], [-130.2, -53.6], [-129.6, -55.4]], HOME = [[-129.6, -55], [-130, -53.6], [-136.7, -53.6], [-136.7, -50.2], [-128.6, -44.2]];
 const now = (w) => w.p.evaluate((id) => {
   const o = window.one, q = o.visit.quests, h = o.game.hero.pos, r = document.querySelector('.talk-reply'), text = [...document.querySelectorAll('[class*=talk], [class*=caption]')].filter((x) => x.getBoundingClientRect().width).map((x) => x.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)[0] ?? '';
-  return { step: q.save.on[id] ?? null, done: q.done(id), chose: q.save.chose[`${id}.nurse`] ?? null, talking: !!o.words?.talking, replies: !!r && r.getBoundingClientRect().width > 0, text: text.slice(0, 160), x: +h.x.toFixed(1), y: +h.y.toFixed(1), z: +h.z.toFixed(1), hp: Math.round(o.game.fight.fighter.hp), men: o.game.fight.foes.filter((m) => m.alive && !m.yielded).length };
+  return { step: q.save.on[id] ?? null, done: q.done(id), chose: q.save.chose[`${id}.nurse`] ?? null, talking: !!o.words?.talking, replies: !!r && r.getBoundingClientRect().width > 0, text: text.slice(0, 160), x: +h.x.toFixed(1), y: +h.y.toFixed(1), z: +h.z.toFixed(1), hp: Math.round(o.game.fight.fighter.hp), /* (those in the yard, and not a gang of the row below) */ men: o.game.fight.foes.filter((m) => m.alive && !m.yielded && Math.abs(m.pos.y - 173) < 5 && Math.hypot(m.pos.x + 130, m.pos.z + 61.5) < 16).length };
 }, ID);
 const short = (q) => JSON.stringify(q);
 /** waits until `yes`, and says every new line on the screen */
@@ -27,14 +27,15 @@ const stair = async (w) => {
 };
 const round = async (w) => {
   if (!(await goes(w, 'round, down, and in at the gate', TO_YARD))) return; let calls = 0, n = 0; const end = Date.now() + 110_000;
-  while (Date.now() < end) { const v = await w.is(); if (v.men) break; if (v.use === 'Call out') { calls++; await w.wait(500); await w.key('KeyE', 70); await w.wait(2800); w.say(`   called out, ${calls}:`, (await now(w)).text); continue; } const [x, z] = ROUND[n % ROUND.length], r = await w.e.walk(x, z, .7, 5, { flat: true, until: async () => (await w.is()).use === 'Call out' || (await w.is()).men > 0 }); if (r.d < 1.3) n++; }
-  let q = await till(w, (s) => s.men > 0, 10); w.check('he has called out three times, and five men come over the wall', calls === 3 && q.men === 5, `${calls} times, ${short(q)}`); await w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
+  while (Date.now() < end) { const v = await w.is(); if ((await now(w)).men) break; if (v.use === 'Call out') { calls++; await w.wait(500); await w.key('KeyE', 70); await w.wait(2800); w.say(`   called out, ${calls}:`, (await now(w)).text); continue; } const [x, z] = ROUND[n % ROUND.length], r = await w.e.walk(x, z, .7, 5, { flat: true, until: async () => (await w.is()).use === 'Call out' || (await now(w)).men > 0 }); if (r.d < 1.3) n++; }
+  let q = await till(w, (s) => s.men >= 5, 10); w.check('he has called out three times, and five men come over the wall', calls === 3 && q.men === 5, `${calls} times, ${short(q)}`); await w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
   for (let i = 0; i < 6 && (q = await now(w)).step === 'yard'; i++) { const r = await w.e.fight(60); w.say('   a fight', JSON.stringify({ won: r.won, down: r.down, secs: r.secs, blows: r.blows, low: r.low, max: r.max })); await w.wait(1500); } q = await now(w); w.check('and are beaten', q.step === 'nurse', short(q));
 };
 const nurse = (option, n) => async (w) => {
   await goes(w, 'to the wall', [[-134.6, -58], [-134.6, -65.6], [-130.6, -65.4]].slice((await now(w)).x < -128 ? 0 : 2), .8); await talks(w, `she has his answer: ${option}`, (q) => q.chose === option && !q.talking, n);
 };
 const ends = (option) => async (w) => {
+  const first = await now(w); w.check('the story still waits for his last words', !first.done, short(first));
   if (option === 'through') { await w.wait(1200); if (!(await use(w, 'Do up the bootlace', 12, 6500))) return; const q = await till(w, (s) => s.step === 'keep-it', 60); w.check('they have been to the store and are over the wall again', q.step === 'keep-it', short(q)); }
   else { await w.wait(9000); w.say('   ', (await now(w)).text); }
   await goes(w, 'out at the gate, up, and to him', [[-134.6, -65.4], [-134.6, -57.6], ...HOME]); const v = await w.until((q) => q.use === 'Talk', 6); if (v.use === 'Talk') await w.key('KeyE'); await talks(w, 'the last words', (s) => s.done); await w.wait(5000); const q = await now(w); w.check('it is done, and paid', q.done && q.chose === option, short(q)); w.say('   it says:', await w.words(400));

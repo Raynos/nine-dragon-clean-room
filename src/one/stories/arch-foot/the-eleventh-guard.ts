@@ -119,7 +119,7 @@ function hangs(t: Tools, k: number, of: 'empty' | 'full' = 'empty'): void { cons
 function wall(t: Tools): Act {
   const { o } = t; let time = 0, on = false, there = false, said = false; const down = new Climbers(t, false); posts(t); jacket(t, true);
   return {
-    tick(dt) { time += dt; if (!on) { if (!o.calm || !o.near(HERS, 15)) return; on = true; time = 0; o.game.sound('cloth', PRAM.top); } if (time > ROPE * .6 && !there) there = down.tick(dt); if (there && !said && o.near(HERS, 5.5)) said = t.talks(`${ID}/wall`, () => t.done()); },
+    tick(dt) { time += dt; if (!on) { if (!o.calm || !o.near(HERS, 15)) return; on = true; time = 0; o.game.sound('cloth', PRAM.top); } if (time > ROPE * .6 && !there) there = down.tick(dt); if (there && !said && o.near(HERS, 5.5)) said = t.talks(`${ID}/wall`, /* (his answer is given in the middle of the talk, and has moved the story on: the next step is not over with its last line) */ () => { if (o.visit.quests.step(ID)?.id === 'nurse') t.done(); }); },
     draw() { if (on) hangs(t, time / ROPE); watches(t, time, there); }, offers: () => [], to: () => HERS, end() { jacket(t, false); things.get(t)!.all.rope.visible = false; },
   };
 }
