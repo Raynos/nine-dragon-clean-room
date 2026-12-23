@@ -9,23 +9,16 @@ import { type Paint, Shape, type V3 } from '../look/parts/shape';
 import { dice } from '../look/stand/street';
 import { p, plain } from '../look/things/make';
 import { solidsOf } from './solid';
-import { BOARDS, DOOR, ROOM, SHELF, SPOTS, TABLE } from './spots';
+import { IRON, shelf } from './shelf';
+import { DOOR, ROOM, SHELF, SPOTS, TABLE } from './spots';
 
-const { wide: W, deep: D, high: H } = ROOM, IRON = plain([0.05, 0.055, 0.06], { wet: 0.4 }), WOOD = p('wood-planks', [1, 0.8, 0.6], { grime: 0.5 });
+const { wide: W, deep: D, high: H } = ROOM;
 /** what is his and the others', out of the art branch: `turn` 0 looks south */
 const HOMELY: readonly { name: HomeName; at: V3; turn: number }[] = [
   ...[20, 92, 164, 236, 308].map((a, i) => ({ name: 'cane-chair' as const, at: [TABLE.x + Math.sin(a * Math.PI / 180) * 0.98, 0, TABLE.z + Math.cos(a * Math.PI / 180) * 0.98] as V3, turn: a + 180 + [6, -9, 4, 14, -5][i]! })),
   { name: 'folding-screen', at: [6.72, 0, 0.86], turn: 88 }, { name: 'rug', at: [7.9, 0.003, 1.72], turn: 90 }, { name: 'bedside', at: [6.98, 0, 1.55], turn: 200 }, { name: 'alarm-clock', at: [6.98, 0.434, 1.5], turn: 200 }, { name: 'bird-cage', at: [2.62, 0, 0.36], turn: 10 }, { name: 'house-door', at: [(DOOR.from + DOOR.to) / 2, 0, D + 0.05], turn: 180 }, { name: 'wall-shelf', at: [0.02, 1.45, 5.3], turn: 90 },
 ];
 
-/** iron posts and boards along the eastern wall, with a tube of light over them */
-function shelf(s: Shape): void {
-  const { x, z0, z1, deep } = SHELF, a = x - deep / 2, b = x + deep / 2;
-  for (const { y } of BOARDS) { s.box([a, y - 0.035, z0], [b, y, z1], WOOD, { bevel: 0.006 }); s.box([a - 0.012, y - 0.05, z0], [a, y + 0.012, z1], IRON); }
-  for (const z of [z0, (z0 + z1) / 2, z1]) for (const X of [a, b - 0.035]) s.box([X, 0, z - 0.018], [X + 0.035, 2.75, z + 0.018], IRON);
-  s.box([a - 0.35, H - 0.1, z0 + 0.8], [a - 0.27, H - 0.05, z1 - 0.8], plain([1, 0.86, 0.62], { glow: 0.7 }));
-  for (const z of [z0 + 1.1, z1 - 1.1]) s.lamp({ at: [a - 0.55, H - 0.3, z], colour: [1, 0.76, 0.46], power: 17, reach: 4.6, kind: 'lamp' });
-}
 /** the other side: a railway on its bridge, then house over house with their lights, and signs without words between them */
 function gorge(s: Shape): void {
   const r = dice(4417), haze = (away: number): Paint => plain([0.075 + away * 0.0011, 0.07 + away * 0.0009, 0.125 + away * 0.0016], { glow: 0.05 });
@@ -42,7 +35,7 @@ function gorge(s: Shape): void {
 }
 
 export async function dressed(): Promise<PlaceParts & { marks: typeof SPOTS }> {
-  const s = new Shape(), far = new Shape(), { d, ...hard } = solidsOf(s); shelf(s); gorge(far);
+  const s = new Shape(), far = new Shape(), { d, ...hard } = solidsOf(s); shelf(s, SHELF, H); gorge(far);
   // over the table, lower than the ceiling's own lamp; and the street's red light on the sill
   s.tube([[TABLE.x, H, TABLE.z], [TABLE.x, 2.05, TABLE.z]], 0.008, IRON, 5); s.tube([[TABLE.x, 2.08, TABLE.z], [TABLE.x, 1.98, TABLE.z], [TABLE.x, 1.86, TABLE.z]], 0.1, plain([0.1, 0.3, 0.2]), 14); s.lamp({ at: [TABLE.x, 1.75, TABLE.z], colour: [1, 0.68, 0.36], power: 30, reach: 6, kind: 'lamp' });
   s.lamp({ at: [4.5, 1.5, -0.7], colour: [1, 0.32, 0.4], power: 14, reach: 4.5, kind: 'sign' });

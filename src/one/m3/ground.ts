@@ -5,10 +5,12 @@ import type { Foe } from '../../foes/foe';
 import { OPEN } from '../../districts/red-door/open';
 import { OWN } from '../../foes/kinds';
 import { sergeant } from '../../kit/sergeant';
+import { hatDoor } from '../../rooms/hat';
 import type { Finds } from '../../zone/finds';
 import type { Ground } from '../../zone/grounds';
 import { door, wardrobe } from './beats';
 import { Folk, ROLES, street } from './folk';
+import { TO_HIS_ROOM } from './his-room';
 import { PEOPLE, PEOPLE_BELOW } from './people';
 import { RACE } from './roof-race';
 import { TOPS } from './roofs';
@@ -93,10 +95,10 @@ export const free: Free = {
 /** The same street once mission 6 is done: the page takes this one instead of `free` then. He comes in on the landing, below the hill, and the red door's spot and the next mission's
  *  mark are at its foot, since the door is gone. The toll gang stood there: it is gone too, with its two contracts, for people dig there now */
 const LOWER = (r: Ground['rares'][number]): Ground['rares'][number] => { const spots = Object.fromEntries(Object.entries(r.spots).filter(([, p]) => p.z > 40)); return { ...r, at: Object.keys(spots), spots }; };
-const FOOT = { at: at(0, 15.2), facing: PI }, SPOTS: Ground['spots'] = { ...GROUND.spots, 'red-door': FOOT };
+const FOOT = { at: at(0, 15.2), facing: PI }, SPOTS: Ground['spots'] = { ...GROUND.spots, 'red-door': FOOT, /** before his own door: the one room between the shops */ 'his-door': { at: at(3.3, 34.6), facing: -PI / 2 } };
 /** The way to the market is dug free (fallen.ts, DUG). The one to the terrace lies under the hill: until there is another door for it, it is left out */
-const WAYS_BELOW: Ground['ways'] = GROUND.ways!.filter((w) => w.id !== 'to-terrace');
+const WAYS_BELOW: Ground['ways'] = [...GROUND.ways!.filter((w) => w.id !== 'to-terrace'), TO_HIS_ROOM];
 export const fallen: Free = {
   place: 'roofs-fallen', mark: FOOT, ground: { ...GROUND, camps: GROUND.camps.filter((c) => c.id !== LANDING), /* (he comes in on the landing: none of them there) */ rares: GROUND.rares.map(LOWER), jobs: GROUND.jobs!.filter((j) => !['stair-street.toll', 'stair-street.eight'].includes(j.id)), missions: at(0, 15.2), spots: SPOTS, finds: FINDS, /* (no roof race: it starts, turns and ends on the theatre) */ people: PEOPLE_BELOW, ways: WAYS_BELOW }, spot: (name) => SPOTS![name] ?? null,
-  async opens(game) { game.show('cart', 'none'); game.show('wardrobe', '0,-4000,0,0'); Folk.of(game).only(); await street(game); await game.readies?.({ cleaver: 4, docker: 2, tollgun: 1, runner: 1, baton: 2, sergeant: 1 }); },
+  async opens(game) { game.show('cart', 'none'); game.show('wardrobe', '0,-4000,0,0'); Folk.of(game).only(); await street(game); game.scene.add(await hatDoor([4.4, foot.y, 34.6], -90)); await game.readies?.({ cleaver: 4, docker: 2, tollgun: 1, runner: 1, baton: 2, sergeant: 1 }); },
 };

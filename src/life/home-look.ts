@@ -32,7 +32,7 @@ export async function homeLook(at: HomeAt, found: readonly Found[], views: reado
   const adds = (m: THREE.Mesh): void => { m.castShadow = m.receiveShadow = true; group.add(m); own.push(m.geometry); }, { shelf, wall, hooks } = at;
   const lie = shelved(found.map(({ look }) => ({ size: sizeOf(look), flat: flat(look) })), shelf.boards, shelf.long), where = (q: { along: number; y: number }): V3 => from(shelf.at, shelf.turn, q.along, q.y, 0), turned = (n: number): number => shelf.turn + ((n * 37) % 9) - 4;
   const bags = lie.filter((q) => isBag(found[q.n]!.look)), rest = lie.filter((q) => !isBag(found[q.n]!.look));
-  if (bags.length) adds((await layLuggage(bags.map((q) => { const { look, paint } = found[q.n]!; return { name: look as LuggageName, at: where(q), turn: turned(q.n), ...(paint && { paint }) }; }))).mesh);
+  if (bags.length) adds((await layLuggage(bags.map((q) => { const { look, paint } = found[q.n]!; const name = look as LuggageName; return { name, at: where(q), turn: turned(q.n), /* (a paint it does not come in would take the whole shelf with it) */ ...(paint && LUGGAGE[name].paints.includes(paint) && { paint }) }; }))).mesh);
   if (rest.length) { const finds = await openFinds(), f = new Green(); for (const q of rest) f.at(where(q), turned(q.n), () => finds.put(f, found[q.n]!.look as FindsName, { near: 1 })); adds(finds.mesh(f)); }
   const shown = views.slice(0, wall.across * wall.up); if (shown.length) {
     const map = painted(shown), paper = new THREE.MeshStandardNodeMaterial({ map, roughness: 0.75 }); own.push(map, paper);
