@@ -3,11 +3,12 @@
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/red-door/card';
 import { spots } from '../../src/districts/red-door/fallen';
-import { load, MORE, TERRACE_PLAN } from '../../src/districts/red-door/look';
+import { load } from '../../src/districts/red-door/look';
 import { people } from '../../src/districts/red-door/people';
+import { MORE, TERRACE_PLAN } from '../../src/districts/red-door/shapes';
 import { joinRails } from '../../src/look/street/plan';
 import { ALONG } from '../../src/look/street/where';
-import { inside } from '../../src/zone/city/district';
+import { inside, settle } from '../../src/zone/city/district';
 
 const looks = await load(), stands = looks.ground!.solids!;
 /** m from a point on the ground to a turned box, 0 inside it */
@@ -47,7 +48,7 @@ test('the tower\'s gang stands in its camp, a stride apart, and out of the way o
   });
 });
 test('after its mission the theatre is gone from it, and every spot stands clear of the hill and inside what is open', async () => {
-  const { mission, card: then } = card.after!, down = await load({ done: (id: string) => id === mission } as never), hill = down.ground!.solids!.filter((b) => b.y - b.hy < 193.6 && b.tone !== 'floor');
+  const { mission, card: then } = card.after!; settle((id) => id === mission); const down = await load().finally(() => { settle(() => false); }), hill = down.ground!.solids!.filter((b) => b.y - b.hy < 193.6 && b.tone !== 'floor');
   expect(down.ground!.solids!.length).not.toBe(stands.length); expect(then.spots!['heap-foot']!.at.x).toBeCloseTo(spots['heap-foot'].at.x, 1); expect(then.spots!['heap-top']!.at.y).toBeCloseTo(spots['heap-top'].at.y, 0);
   for (const [name, { at }] of Object.entries(then.spots!)) { expect([name, then.walk!.some(({ min, max }) => at.x >= min.x - .5 && at.x <= max.x + .5 && at.y >= min.y && at.y <= max.y && at.z >= min.z - .5 && at.z <= max.z + .5)]).toEqual([name, true]); if (!name.startsWith('heap')) for (const b of hill) expect(off(at.x, at.z, b), name).toBeGreaterThan(0.3); }
 });
