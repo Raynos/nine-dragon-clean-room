@@ -39,7 +39,7 @@ const DOOR: Paint = { scan: 'wood-dark', tint: [1.5, 1, 0.75], grime: 0.6 }, FRA
 /** M that walls, floor and ceiling go on past the room's corners. Nobody sees it while the wall across stands there; when that is gone because the lens is behind it, there is no black gap beside it */
 const ON = 2.4;
 /** a wall from its left end as one sees it from inside, in the plane z = 0 */
-function wall(s: Shape, f: Finish, long: number, high: number, on: number): void {
+export function wall(s: Shape, f: Finish, long: number, high: number, on: number): void {
   const a = -on, b = long + on; s.quad([a, 0, 0], [b, 0, 0], [b, f.rise, 0], [a, f.rise, 0], f.low, { base: 0 }); s.quad([a, f.rise, 0], [b, f.rise, 0], [b, high, 0], [a, high, 0], f.wall, { v0: f.rise, top: high });
   s.box([a, f.rise - 0.025, 0], [b, f.rise + 0.025, 0.022], f.band, { skip: 'zxX' }); s.box([a, 0, 0], [b, 0.09, 0.016], f.band, { skip: 'zyxX' });
 }

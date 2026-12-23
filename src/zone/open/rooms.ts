@@ -59,9 +59,9 @@ class Table {
   draw(dt: number): void { this.t += dt; this.round.shows(this.part, this.t); }
 }
 
-/** the room he is in */
-class Within {
-  readonly tables: readonly Table[]; /** his hands are at one of them: the lens is there, and nothing stands before it */ busy = false;
+/** the room he is in (a story that has one of its own opens it so too: src/one/stories/city/twelve-a-minute.ts) */
+export class Within {
+  readonly tables: readonly Table[]; /** his hands are at one of them: the lens is there, and nothing stands before it */ busy = false; /** walls that are not drawn just now: a story has its own there, with an open door in it */ readonly without = new Set<Side>();
   private readonly body; private readonly off = new Set<number>(); private wait = 0; private readonly parts: [Side | 'middle', THREE.Object3D][]; private readonly things: [Piece, Side | null, THREE.Object3D][] = []; private readonly black: THREE.Mesh; private readonly gone: () => void;
   /** (no iron of the street's holds his line in here: it would pull him out through the wall) */ private readonly none = (): readonly Anchor[] => []; private readonly irons;
   private readonly quiet = (): boolean => true; private readonly was;
@@ -88,7 +88,7 @@ class Within {
   /** how the lens stands decides which walls are drawn, and what stands before it goes */
   draw(dt: number): void {
     for (const t of this.tables) t.draw(dt); const { card } = this, { camera, hero: { pos } } = this.o.game, hide = behind(card, camera.position), eye = into(card, camera.position), him = into(card, { x: pos.x, y: pos.y + 1.1, z: pos.z });
-    for (const [side, g] of this.parts) g.visible = side === 'middle' || !hide.has(side); for (const [p, side, g] of this.things) g.visible = !(side && hide.has(side)) && (this.busy || !before(p, eye, him));
+    for (const [side, g] of this.parts) g.visible = side === 'middle' || (!hide.has(side) && !this.without.has(side)); for (const [p, side, g] of this.things) g.visible = !(side && hide.has(side)) && (this.busy || !before(p, eye, him));
   }
   tick(dt: number): void { if ((this.wait -= dt) <= 0) { this.wait = AGAIN; this.clears(); } }
   end(): void {
