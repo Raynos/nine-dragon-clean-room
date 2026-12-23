@@ -4,7 +4,8 @@ import { Shape } from '../../look/parts/shape';
 import type { Asked, Looks } from '../../zone/city/district';
 import { card } from './card';
 import { bays, bridge, front, gate, leaves, solids } from './foot';
-import { BEHIND, LEAVES, leaf, leafTurn, makSolids, room, turned } from './mak';
+import { BEHIND, LEAVES, leaf, leafTurn, lidSolid, makSolids, room, turned } from './mak';
+import { Shadows } from './shadows';
 
 /** the mission that opens the gate: the card says which */
 const OPENS = card.ways?.find((w) => w.until)?.until;
@@ -12,6 +13,7 @@ const OPENS = card.ways?.find((w) => w.until)?.until;
 export const load = async ({ done }: Partial<Asked> = {}): Promise<Looks> => {
   const s = new Shape(), wet = new Shape(), mak = new Shape(), shut = !(OPENS && done?.(OPENS)); bridge(s, wet, shut); gate(s, wet); leaves(s, shut); bays(s); front(s); room(mak);
   const movers = LEAVES.map((l, i) => ({ shape: leaf(l.wide, l.side, BEHIND[i]), at: (_: number, m: THREE.Matrix4): void => { m.makeRotationY(leafTurn(l, turned[i]!) * Math.PI / 180).setPosition(...l.hinge); } }));
+  const shadows = typeof document === 'undefined' ? null : new Shadows();
   // (with an `end` it is built anew at each coming, so the leaves are never the ones of before the mission)
-  return { look: { shapes: { 'new-tower': s, 'mak-room': mak }, wet, movers }, lamps: [...s.lamps, ...mak.lamps], solids: [], ground: { solids: [...solids(shut), ...makSolids()] }, end: () => {} };
+  return { look: { shapes: { 'new-tower': s, 'mak-room': mak }, wet, movers }, lamps: [...s.lamps, ...mak.lamps], solids: [], ground: { solids: [...solids(shut), ...makSolids(), lidSolid()] }, ...(shadows ? { things: [shadows.group], draw: (dt: number, eye: THREE.Vector3): void => shadows.see(dt, eye) } : {}), end: () => {} };
 };
