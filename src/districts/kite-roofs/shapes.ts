@@ -8,6 +8,7 @@ import type { Shapes } from '../../zone/city/shapes';
 import { luck, slack } from '../hanging-village/houses';
 import { kiteStair } from '../kite-stair/open';
 import { GUSTS, type Gust } from './air';
+import { cable } from '../steel-door/shapes';
 import { ridgeLook } from './ridge-shapes';
 import { riggers } from './riggers';
 import { AROUND, END, GAP, HIGH, LOFTS, NETS, PLANKS, RING, solidsOf } from './solid';
@@ -198,5 +199,5 @@ export const shapes: Shapes = () => {
   // the fence to the gardens: cane, as high as two men
   for (let z = -170; z <= -98; z += .34) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) out.tube([[204.98, GROUND + y, -170], [204.98, GROUND + y, -98]], .05, DARK, 5);
   const ridge = new Shape(); ridgeLook(ridge, out); riggers(ridge); const sides = new Shape(); towerSides(sides); const all = [b.walls, roofs.walls, ridge, ground, out, sides];
-  return { look: { shapes: { 'kite-houses': b.walls, 'kite-roofs': roofs.walls, 'kite-ridge': ridge, 'kite-towers': sides, 'kite-net': out }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet: ground }, prints: [], lamps: all.flatMap((s) => [...s.lamps]), solids: HOUSES.map((h) => ({ x: h.x, y: (GROUND + h.top) / 2, z: h.z, hx: h.hx, hy: (h.top - GROUND) / 2, hz: h.hz })), ground: { solids: solidsOf() } };
+  return { look: { shapes: { 'kite-houses': b.walls, 'kite-roofs': roofs.walls, 'kite-ridge': ridge, 'kite-towers': sides, 'kite-net': out, cable: cable() }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet: ground }, prints: [], lamps: all.flatMap((s) => [...s.lamps]), solids: HOUSES.map((h) => ({ x: h.x, y: (GROUND + h.top) / 2, z: h.z, hx: h.hx, hy: (h.top - GROUND) / 2, hz: h.hz })), ground: { solids: solidsOf() } };
 };

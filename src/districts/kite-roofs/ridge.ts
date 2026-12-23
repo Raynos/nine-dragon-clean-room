@@ -3,6 +3,7 @@
 // The walk is kept free from end to end: mission 16 fights here.
 import type { Solid } from '../../core/place';
 import type { Soft } from '../../move/catches';
+import { CABLE } from '../steel-door/where';
 
 /** the boards on top; the tiles' lower edge */ export const WALK = 423.15, EAVES = 419.55;
 /** One of the seven houses: the middle of its roof, how long that is along the ridge, and how it is turned, in degrees as the city has it (90: along z) */
@@ -49,8 +50,8 @@ export const FOOTBRIDGE = { from: { x: 184.75, y: 419.74, z: -169.5 }, to: { x: 
 export const SPAN: readonly { x: number; y: number; z: number }[] = Array.from({ length: FOOTBRIDGE.pieces + 1 }, (_, i) => { const { from: a, to: b, pieces, sag } = FOOTBRIDGE, t = i / pieces; return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t - sag * 4 * t * (1 - t), z: a.z + (b.z - a.z) * t }; });
 /** its railings hold him on foot, on either side: unseen, and there is a rope to see */
 const railings = (): Solid[] => SPAN.slice(1).flatMap((b, i) => { const a = SPAN[i]!, dx = b.x - a.x, dz = b.z - a.z, long = Math.hypot(dx, dz), t = Math.atan2(-dz, dx) / 2; return ([1, -1] as const).map((side): Solid => ({ tone: 'wall', x: (a.x + b.x) / 2 - dz / long * side * (FOOTBRIDGE.wide / 2 - .04), y: (a.y + b.y) / 2 + 1.2, z: (a.z + b.z) / 2 + dx / long * side * (FOOTBRIDGE.wide / 2 - .04), hx: long / 2 + .02, hy: 2.2, hz: .05, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, edge: side })); });
-/** the clamp of the thick cable that leaves for the valley in mission 16: on an arm out of the engine's north-west leg, over the roof's edge */
-export const CLAMP = { x: 173.6, y: 424.1, z: -174.4 } as const;
+/** The thick cable leaves here for the ledge with the steel door across the valley, over the heads of whoever walks: held in a clamp on an arm of a mast, which stands on the walk's yard side */
+export const CLAMP = CABLE.from, STAY = { x: ridge(CLAMP.z) + 1.28, z: CLAMP.z, top: CLAMP.y + 1.15, foot: { x: ridge(CLAMP.z) + 5.2, y: EAVES + .5, z: CLAMP.z - .4 } } as const;
 export const ridgeSolids = (): Solid[] => [
   ...[...GANGWAYS, RAMP].map(board), ...SPAN.slice(1).map((b, i) => board({ foot: b, head: SPAN[i]!, wide: FOOTBRIDGE.wide })),
   ...ROOFS.flatMap((r): Solid[] => {
@@ -59,5 +60,6 @@ export const ridgeSolids = (): Solid[] => [
     return [{ tone: 'floor', x: r.x, y: WALK - .2, z: r.z, hx, hy: .2, hz: TOP, rot: turn }, slab(1), slab(-1), { tone: 'wall', x: r.x, y: 420.3, z: r.z, hx: r.long / 2, hy: 1.2, hz: 3.4, rot: turn }];
   }),
   ...POSTS.map((p): Solid => ({ tone: 'wall', x: p.x, y: (WALK + p.top) / 2, z: p.z, hx: .1, hy: (p.top - WALK) / 2, hz: .1 })),
+  { tone: 'wall', x: STAY.x, y: (WALK + STAY.top) / 2, z: STAY.z, hx: .13, hy: (STAY.top - WALK) / 2, hz: .13 },
   ...CHIMNEYS.map((c): Solid => ({ tone: 'wall', x: c.x, y: (c.top + 420.5) / 2, z: c.z, hx: c.half, hy: (c.top - 420.5) / 2, hz: c.half, rot: { x: 0, y: Math.sin(c.yaw * RAD / 2), z: 0, w: Math.cos(c.yaw * RAD / 2) } })),
 ];
