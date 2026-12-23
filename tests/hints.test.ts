@@ -49,6 +49,11 @@ describe('when a prompt comes', () => {
     hero.grounded = false; hero.pos.y = 2.4; hero.vel.y = 3; runs(0.4); hero.grounded = true; hero.pos.y = 0.05; hero.vel.y = 0; runs(1); expect(h.now?.id).toBe('jump'); // (he missed the edge)
     hero.pos.y = 2.95; runs(0.1); expect(h.now).toBe(null); hero.pos.y = 0.05; expect(until(h, 40)).toBe(-1);
   });
+  it('of the hook over the gap: as soon as it would catch, until he has flown on it, and not only looked at the ring', () => {
+    let near = false; const hero = { pos: { x: 0, y: 3, z: 0 }, vel: { x: 0, y: 0, z: 0 }, grounded: true, hook: null as object | null, st: 'move' }, h = new Hints(firstHints({ hero, fighter: { alive: true, act: null, parrying: 0 }, foes: [], on() {} } as never, { part: () => 'gap', hooks: () => near }), toldOn(null)), runs = (secs: number): void => { for (let t = 0; t < secs; t += 1 / 60) h.tick(1 / 60); };
+    runs(9); expect(h.now).toBe(null); near = true; hero.hook = {}; runs(0.3); expect(h.now?.id).toBe('hook'); near = false; hero.hook = null; runs(2); expect(h.now).toBe(null);
+    near = true; hero.hook = {}; runs(0.3); expect(h.now?.id).toBe('hook'); hero.st = 'zip'; runs(0.05); expect(h.now).toBe(null); hero.st = 'move'; expect(until(h, 40)).toBe(-1);
+  });
   it('one at a time', () => { const h = new Hints([one(), one({ id: 'b' })], toldOn(null)); until(h, 9); expect(h.now?.id).toBe('a'); for (let i = 0; i < 60 * STANDS + 60 && h.now?.id === 'a'; i++) h.tick(1 / 60); until(h, 9); expect(h.now?.id).toBe('b'); });
 });
 

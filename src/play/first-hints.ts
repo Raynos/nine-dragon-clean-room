@@ -1,5 +1,5 @@
 // The buttons of the first mission: each is shown only where it would help, only after six seconds of not finding it, and once
-// (hints.ts); only the way out of the first car comes back, for without it nothing goes on. `where` says which part he is in; in a part that is not named here nothing is shown at all.
+// (hints.ts); only the way out of the first car and the hook over the gap come at once and come back, for without them nothing goes on. `where` says which part he is in; in a part that is not named here nothing is shown at all.
 import type { Fight } from '../combat/fight';
 import { HATCH } from '../move/cars';
 import type { Hint } from './hints';
@@ -30,7 +30,7 @@ export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
     { id: 'dash', over: falls, way: 'dodge', say: 'Dash inside his swing', brief: true, can: () => is('roof') && coming(), did: () => h.st === 'dodge' },
     { id: 'block', over: falls, way: 'parry', say: 'Block as it lands', brief: true, can: () => is('plank') && coming(), did: () => him.parrying > 0 },
     { id: 'block-her', over: falls, way: 'parry', say: 'Block as it lands', brief: true, can: () => is('duel') && lost > 0 && coming(), did: () => is('duel') && him.parrying > 0, fails: () => lost },
-    { id: 'hook', way: 'grapple', say: 'Hook', can: () => is('gap', 'wreck') && !!at.hooks?.(), did: () => h.hook !== null },
+    { id: 'hook', way: 'grapple', say: 'Hook', can: () => is('gap', 'wreck') && !!at.hooks?.(), /* (`hero.hook` is only what the hook would take: it flies when he hangs on it) */ did: () => h.st === 'zip', again: { here: () => is('gap'), after: 6 } },
     { id: 'handle', way: 'interact', say: 'Pull the handle', can: () => is('gap') && !!at.handle?.(), did: pulled },
   ];
 }
