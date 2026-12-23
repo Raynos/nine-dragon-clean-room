@@ -20,7 +20,7 @@ const at = (s: number, q: number, up = .02): Vec => { const [x, y, z] = spot(s, 
 /** the rules' zero, and their way ahead: down the lane. Their x is q, and their z runs back to the stairwell */
 const ZERO = 20, AHEAD = Math.PI + SOUTH * RAD, rules = (s: number, q: number): [number, number] => [q, ZERO - s];
 /** where the lane is bricked up, how high the wall is and one of its rows; and from where he lays the last one */
-const WALL = 3.2, HIGH = 2.75, ROW = .16, LAYS = at(1.9, 0), BUCKET = [SCARF + 1.7, -1.75] as const, LEDGE = PLANKS.high;
+const WALL = 3.2, ROW = .16, HIGH = 17 * ROW, /** as high as her chest; and the gap by the homes she still goes through */ CHEST = 8 * ROW, GAP = HOMES + 1.05, LAYS = at(1.9, 0), BUCKET = [SCARF + 1.7, -1.75] as const, LEDGE = PLANKS.high;
 const LIES = at(SCARF, .1), HERS = { at: at(SCARF + 1.3, PLANKS.rows[0], LEDGE), facing: facing(NORTH + 25) }, CORNER = at(4.7, -.7), OUTSIDE = at(GREEN + 1.1, -1.85);
 
 // ---------------------------------------------------------------- who
@@ -45,7 +45,7 @@ const thief = (id: string): Role => { const n = Number(id.split(' ').at(-1)) || 
 const CLOTH = dyed([.075, .09, .1], { wet: .9 }), FLAME = { scan: 'plain', tint: [1, .66, .26] as RGB, glow: 1 }, GONE = plain([.05, .05, .05], { wet: .6 }), TICK = dyed([.3, .29, .25]), BRICK = p('paving-blocks', [.62, .34, .26], { grime: .5 }), LIME = plain([.42, .41, .38]);
 const scarf = (s: Shape): void => { for (const [i, [x, z, w]] of ([[0, 0, .5], [.16, .12, .34], [-.2, .07, .3]] as const).entries()) s.box([x - w / 2, i * .014, z - .06], [x + w / 2, i * .014 + .02, z + .06], CLOTH, { bevel: .008 }); };
 /** a cloth over mouth and nose, tied behind: in the metres of a head, whose face looks along +z */
-const mask = (s: Shape): void => { const N = 10; for (let i = 0; i < N; i++) { const a = (i / N - .5) * Math.PI * 1.5, b = ((i + 1) / N - .5) * Math.PI * 1.5, q = (g: number, r: number): [number, number] => [Math.sin(g) * r * .85, Math.cos(g) * r - .005], [x, z] = q(a, .112), [X, Z] = q(b, .112), [u, w] = q(a, .098), [U, W] = q(b, .098); s.quad([x, .055, z], [X, .055, Z], [X, -.045, Z], [x, -.045, z], CLOTH); s.quad([x, -.045, z], [X, -.045, Z], [U, -.1, W], [u, -.1, w], CLOTH); } };
+const mask = (s: Shape): void => { const N = 12, ring = (y: number, wide: number, deep: number) => (i: number): [number, number, number] => { const a = (i / N - .5) * Math.PI * 1.5; return [Math.sin(a) * wide, y, Math.cos(a) * deep - .004]; }, rows = [ring(-.092, .066, .098), ring(-.045, .088, .122), ring(.012, .09, .126)]; for (let i = 0; i < N; i++) for (const k of [0, 1]) s.quad(rows[k]!(i), rows[k]!(i + 1), rows[k + 1]!(i + 1), rows[k + 1]!(i), CLOTH); };
 /** a hand lamp: glass between two rims, and the ring one carries it by at its top */
 const lamp = (lit: boolean) => (s: Shape): void => { s.tube([[0, 0, 0], [0, .05, 0]], .075, STEEL, 14, true); s.tube([[0, .05, 0], [0, .18, 0]], .055, lit ? FLAME : GONE, 12); for (const a of [0, 1, 2, 3]) { const x = Math.cos(a * Math.PI / 2) * .068, z = Math.sin(a * Math.PI / 2) * .068; s.tube([[x, .04, z], [x, .19, z]], .004, STEEL, 4); } s.tube([[0, .18, 0], [0, .23, 0]], .062, STEEL, 14, true); s.tube(Array.from({ length: 13 }, (_, i): [number, number, number] => [Math.cos(i / 6 * Math.PI) * .05, .27 + Math.sin(i / 6 * Math.PI) * .05, 0]), .005, STEEL, 5); };
 /** the lamplighter's pole, hanging down from its upper end: 3.2 m, an iron hook at its foot */
@@ -71,7 +71,7 @@ const stool = (s: Shape): void => { s.box([-.2, .36, -.16], [.2, .4, .16], WOOD,
 
 type Body = ReturnType<Tools['o']['fight']['phys']['addStatic']>;
 interface Things {
-  scarf: THREE.Group; his: THREE.Group; out: THREE.Group; light: THREE.Mesh; pole: THREE.Group; cage: THREE.Group; wall: THREE.Group; last: THREE.Group; sign: THREE.Group; fill: THREE.Group; beyond: THREE.Group; leaf: THREE.Group; shut: THREE.Group; washing: THREE.Group; stool: THREE.Group;
+  scarf: THREE.Group; his: THREE.Group; out: THREE.Group; light: THREE.Mesh; pole: THREE.Group; cage: THREE.Group; wall: THREE.Group; low: THREE.Group; fills: THREE.Group[]; last: THREE.Group; sign: THREE.Group; fill: THREE.Group; beyond: THREE.Group; leaf: THREE.Group; shut: THREE.Group; washing: THREE.Group; stool: THREE.Group;
   masks: Map<string, THREE.Group>; loads: Map<string, THREE.Group>; solid: Body | null; first: Side | null; second: Side | null; /** the three, once their lamps are out: where each stood */ blind: { at: Vec; facing: number }[]; phase: 0 | 1;
 }
 const things = new WeakMap<Tools, Things>();
@@ -80,7 +80,7 @@ const LANE = OUT * RAD;
 /** a brick wall stops him, and one that isn't there does not */
 function closes(t: Tools, on: boolean): void { const it = things.get(t)!, { phys } = t.o.fight; if (on && !it.solid) it.solid = phys.addStatic([block(WALL, 0, 0, .12, HIGH / 2, 2.6)]); else if (!on && it.solid) { phys.world.removeRigidBody(it.solid); it.solid = null; } }
 /** the cloth over somebody's mouth, or not */
-function covers(t: Tools, who: string, on: boolean): void { const g = things.get(t)!.masks.get(who)!, { bones, rig } = t.cast.get(who).body; if (on) { bones[rig.id.head].add(g); g.position.set(0, .03, .02); g.rotation.set(0, 0, 0); } g.visible = on; }
+function covers(t: Tools, who: string, on: boolean): void { const g = things.get(t)!.masks.get(who)!, { bones, rig } = t.cast.get(who).body; if (on) { bones[rig.id.head].add(g); g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); } g.visible = on; }
 /** over him on the ledges, two on either side; she is the one by the scarf */
 function above(t: Tools): void { const { cast } = t; cast.put('sau', { ...HERS.at, facing: HERS.facing }); covers(t, 'sau', true); for (const [i, who] of FOUR.entries()) { const side = i % 2, s = [15.2, 12.4, 24.5, 19.6][i]!; cast.put(who, { ...at(s, PLANKS.rows[side]!, LEDGE), facing: facing(side ? ROCK : OUT) }); covers(t, who, true); } }
 
@@ -108,6 +108,9 @@ function dark(t: Tools): Act {
   };
 }
 
+/** She speaks by herself, from up there: nobody can walk up to her. (Whoever comes back later has to come near the scarf's place again) */
+function speaks(t: Tools): Act { return { tick() { if (t.o.calm && t.o.near(LIES, 6)) t.talks(`${ID}/dark`, () => t.done()); }, offers: () => [], to: () => LIES }; }
+
 // ---------------------------------------------------------------- three lamps, and six men in the dark
 /** Each goes up the lane and down again on his own side of the drums and crates, so that whoever crouches behind one has him pass by */
 const ROUNDS = [[[33, .65], [13.5, .65], [13.5, -.2], [33, -.2]], [[27, -.3], [27, .5], [15.5, .5], [15.5, -.3]], [[31, .2], [20, .2], [20, -.7], [31, -.7]]] as const;
@@ -123,13 +126,19 @@ function lamps(t: Tools): Act {
 function catches(t: Tools, id: string, side: Side): void { const n = Number(id.split(' ').at(-1)) || 0, who = FOUR[n]!, m = side.game.show().men[n]!; if (!m.lamp) return; (side.game as unknown as { blind(id: string): void }).blind(id); const w = side.world(m.at), f = side.facing(m.facing), { cast } = t; cast.put(who, { x: w.x + Math.cos(f) * .75, z: w.z - Math.sin(f) * .75, y: w.y, facing: f - Math.PI / 2 }).bears = 'before'; covers(t, who, true); t.o.game.sound('land', w); }
 
 // ---------------------------------------------------------------- brick it up
+/** It stands as high as her chest when she goes in once more, and comes out with nothing; then the four lay row upon row, and the last one is his */
 function row(t: Tools): Act {
-  const { o } = t, it = things.get(t)!; let on = false, laid = false; t.scene('last-row');
+  const { cast, o } = t, it = things.get(t)!; let on = false, legs = 0, time = 0, up = 0, laid = false; t.scene('last-row'); it.low.visible = true;
+  const goes = (s: number, q: number, deg = NORTH): void => { const w = at(s, q); cast.get('sau').goes(w.x, w.z, facing(deg), .8); }; cast.put('sau', { ...at(6.6, -1.7), facing: facing(NORTH) }); goes(4.2, -1.95);
   const lays: Offer = { id: `${ID} row`, at: LAYS, reach: 1.8, word: 'Lay the last row', hold: 3, press() { laid = true; it.last.visible = true; o.game.sound('block_fall', LAYS); } };
   return {
     // (whoever stands on the wrong side of it, from a save or the talk, is on the stair's side)
-    tick() { if (!on) { on = true; if (o.near(at(WALL + 20, 0), 20.3)) o.game.put({ at: at(1.4, .3), facing: facing(SOUTH) }); t.cue('comes-out-with-nothing'); } if (laid && t.quiet) t.done(); },
-    offers: () => (laid || !t.quiet ? [] : [lays]), to: () => LAYS,
+    tick(dt) {
+      if (!on) { on = true; if (o.near(at(WALL + 20, 0), 20.3)) o.game.put({ at: at(1.4, .3), facing: facing(SOUTH) }); }
+      if (legs < 3) { if (!cast.get('sau').walking) { legs++; if (legs === 1) goes(2.2, -1.95); else if (legs === 2) goes(1.9, -1.35, SOUTH + 40); else t.cue('comes-out-with-nothing'); } return; }
+      time += dt; if (up < it.fills.length) { if (time > 1.2 + up * .5 && t.quiet) { it.fills[up++]!.visible = true; o.game.sound('block_fall', LAYS); } return; } if (laid && t.quiet) t.done();
+    },
+    offers: () => (laid || up < it.fills.length ? [] : [lays]), to: () => LAYS,
   };
 }
 
@@ -137,9 +146,11 @@ function row(t: Tools): Act {
 function goBy(t: Tools): Act {
   const { cast, o } = t, it = things.get(t)!, FROM = [12.5, 14.6, 17] as const; let time = 0, asked = false, on = false; t.scene('hole');
   for (const [i, who] of FAMILIES.entries()) { cast.put(who, { ...at(FROM[i]!, .9 - i * .5), facing: facing(NORTH) }); const g = it.loads.get(who)!, { pos } = cast.get(who); g.visible = true; g.position.set(pos.x, pos.y, pos.z); }
+  // (the four look at their feet, and she has a lot of breath and doesn't use it)
+  const five = ['sau', ...FOUR].map((who, i) => { const [s, q] = ([[7.3, -1.75], [9, -1.8], [10.7, -1.75], [8.1, 1.95], [9.9, 1.95]] as const)[i]!, w = at(s, q), man = cast.put(who, { ...at(4.6 + i * .7, i < 3 ? -1.6 : 1.8), facing: facing(SOUTH) }); man.goes(w.x, w.z, facing(q < 0 ? OUT : ROCK), 1.1); covers(t, who, who !== 'sau'); return man; });
   const walks = (who: string, s: number, q: number, pace: number): void => { const w = at(s, q); cast.get(who).goes(w.x, w.z, facing(NORTH), pace); }; FAMILIES.forEach((who, i) => walks(who, 6.6 + i * 1.7, .9 - i * .5, 1.05));
   return {
-    tick(dt) { time += dt; if (!asked && !cast.get('mattress-man').walking) { asked = true; t.cue('beds-go-by'); } if (asked && !on && time > 9 && t.quiet) { on = true; FAMILIES.forEach((who, i) => walks(who, .2, .9 - i * .5, 1.05)); } if (on) for (const who of FAMILIES) if (cast.has(who) && !cast.get(who).walking) { cast.hide(who); it.loads.get(who)!.visible = false; } },
+    tick(dt) { time += dt; if (!asked && !cast.get('mattress-man').walking) { asked = true; covers(t, 'sau', true); for (const man of five.slice(1)) man.looks = () => ({ x: man.pos.x + Math.sin(man.facing) * .5, y: man.pos.y - 1.5, z: man.pos.z + Math.cos(man.facing) * .5 }); t.cue('beds-go-by'); } if (asked && !on && time > 9 && t.quiet) { on = true; FAMILIES.forEach((who, i) => walks(who, .2, .9 - i * .5, 1.05)); } if (on) for (const who of FAMILIES) if (cast.has(who) && !cast.get(who).walking) { cast.hide(who); it.loads.get(who)!.visible = false; } },
     draw() { for (const who of FAMILIES) { if (!cast.has(who)) continue; const g = it.loads.get(who)!, { pos, facing: f } = cast.get(who), back = who === 'mattress-man' ? -.24 : .34, up = who === 'mattress-man' ? .32 : .78; g.position.set(pos.x + Math.sin(f) * back, pos.y + up, pos.z + Math.cos(f) * back); g.rotation.set(0, f, 0); } },
     offers: () => [],
   };
@@ -151,11 +162,12 @@ export const story: Story = {
   untried: true, quest: ID, giver: 'sau', before: dark, roles: ROLES,
   places: { 'wet-scarf': LIES, 'sau-overhead': HERS.at, 'sau-corner': CORNER, 'last-row': LAYS },
   stands: { [`${ID}/dark`]: { at: at(SCARF - .3, .35), facing: facing(SOUTH - 20) }, [`${ID}/corner`]: { at: at(6.2, -.2), facing: facing(NORTH) } },
-  acts: { scarf: dark, lamps, row },
+  acts: { scarf: dark, dark: speaks, lamps, row },
   async begin(t) {
     const { props, o } = t, { quests } = o.visit, light = pool(); props.group.add(light);
     const it: Things = {
-      scarf: props.add(scarf, LIES, LANE + .5), his: props.add(lamp(true)), out: props.add(lamp(false), at(...BUCKET, .12), .4), light, pole: props.add(pole), cage: props.add(cage, at(CAGE, HOMES + .24, 1.45), LANE), wall: props.add((s) => bricks(s, 0, HIGH - ROW, HOMES, TIN), at(WALL, 0, 0), LANE), last: props.add((s) => bricks(s, HIGH - ROW, HIGH, HOMES, TIN), at(WALL, 0, 0), LANE),
+      scarf: props.add(scarf, LIES, LANE + .5), his: props.add(lamp(true)), out: props.add(lamp(false), at(...BUCKET, .12), .4), light, pole: props.add(pole), cage: props.add(cage, at(CAGE, HOMES + .24, 1.45), LANE), wall: props.add((s) => bricks(s, 0, HIGH - ROW, HOMES, TIN), at(WALL, 0, 0), LANE), low: props.add((s) => bricks(s, 0, CHEST, GAP, TIN), at(WALL, 0, 0), LANE),
+      fills: [props.add((s) => bricks(s, 0, CHEST, HOMES, GAP), at(WALL, 0, 0), LANE), ...[0, 1, 2, 3].map((n) => props.add((s) => bricks(s, CHEST + n * 2 * ROW, CHEST + (n + 1) * 2 * ROW, HOMES, TIN), at(WALL, 0, 0), LANE))], last: props.add((s) => bricks(s, HIGH - ROW, HIGH, HOMES, TIN), at(WALL, 0, 0), LANE),
       sign: props.add((s) => painted(s, .62), at(WALL - .135, 0, 1.45), facing(NORTH)), fill: props.add((s) => bricks(s, 0, HOLE.high + .02, HOLE.q0 - .02, HOLE.q1 + .02), at(END + .14, 0, 0), LANE), beyond: props.add(beyond, at(0, 0, 0), LANE), leaf: props.add(leaf, at(GREEN - .57, HOMES - .06, 0), LANE - 1.9), shut: props.add(leaf, at(GREEN - .57, HOMES - .06, 0), LANE), washing: props.add(washing, at(GREEN + 3, 0, 0), LANE), stool: props.add(stool, OUTSIDE, LANE),
       masks: new Map(['sau', ...FOUR].map((who) => [who, props.add(mask)])), loads: new Map([['mattress-man', props.add(mattress)], ['moves-1', props.add(bundle)], ['moves-2', props.add(mattress)]]), solid: null, first: null, second: null, blind: [], phase: 0,
     };
@@ -167,18 +179,18 @@ export const story: Story = {
   },
   sets(t, step) {
     const it = things.get(t)!, { cast, o: { visit: { quests } } } = t, over = step === null && quests.done(ID), late = step === null && quests.late(ID), out = over && quests.chose(ID, 'gas') === 'out', brick = late || over && !out; cast.hide(...Object.keys(ROLES));
-    for (const g of [it.scarf, it.his, it.light, it.pole, it.leaf, it.washing, it.stool, it.beyond, it.sign, it.wall, it.last, ...it.masks.values(), ...it.loads.values()]) g.visible = false; closes(t, brick || step === 'row');
+    for (const g of [it.scarf, it.his, it.light, it.pole, it.leaf, it.washing, it.stool, it.beyond, it.sign, it.wall, it.low, ...it.fills, it.last, ...it.masks.values(), ...it.loads.values()]) g.visible = false; closes(t, brick || step === 'row');
     it.fill.visible = !out; it.beyond.visible = it.leaf.visible = it.washing.visible = it.stool.visible = out; it.shut.visible = !out; it.cage.visible = !over; it.out.visible = step !== null && step !== 'scarf'; if (!over) shows(it.cage, at(CAGE, HOMES + .24, 1.45), LANE);
-    if (brick || step === 'row') { it.wall.visible = true; it.last.visible = it.sign.visible = brick; }
+    if (brick) it.wall.visible = it.last.visible = it.sign.visible = true;
     if (late) return; /* (before it is his nobody is seen: the mark is where the scarf falls, and not on a ledge) */ if (step === null && !over) return; if (step === 'scarf' || step === 'dark') { above(t); return; } if (step === 'lamps') return;
     if (step === 'gas') { cast.put('sau', { ...CORNER, facing: facing(SOUTH) }); for (const [i, who] of FOUR.entries()) { cast.put(who, { ...at(2.4 + (i % 2) * .9, [-1.5, -1.6, 1.4, 1.5][i]!), facing: facing(SOUTH) }); covers(t, who, true); } return; }
-    if (step === 'row') { cast.put('sau', { ...at(1.9, -1.35), facing: facing(SOUTH + 40) }); for (const [i, who] of FOUR.entries()) cast.put(who, { ...at([.7, .3, 1.1, .4][i]!, [-1.9, -.9, 1.7, .9][i]!), facing: facing(SOUTH) }); return; }
+    if (step === 'row') { for (const [i, who] of FOUR.entries()) cast.put(who, { ...at([.7, .3, 1.1, .4][i]!, [-1.9, -.9, 1.7, .9][i]!), facing: facing(SOUTH) }); return; }
     // a week later: outside her door, or where the lane ends now, with the bird
     if (out) cast.put('sau', { ...OUTSIDE, facing: facing(OUT), sits: .4 }); else { cast.put('sau', { ...at(1.7, -1.5), facing: facing(SOUTH + 30) }); shows(it.cage, at(1.95, -2.05, 0), LANE); }
   },
   /** at once: the nine families, or her brush. And whenever he comes by later: how it goes on */
   after(t, fresh) {
-    const out = t.o.visit.quests.chose(ID, 'gas') === 'out'; if (fresh && out) { t.cast.hide('sau'); return goBy(t); } if (fresh) return {};
+    const out = t.o.visit.quests.chose(ID, 'gas') === 'out'; if (fresh && out) return goBy(t); if (fresh) return {};
     t.scene('week-later'); return { tick() { if (t.o.near(t.cast.get('sau').pos, 4.5)) t.cue('passing-by'); }, offers: () => [] };
   },
   end(t) { const it = things.get(t); if (!it) return; it.first?.stop(); it.second?.stop(); closes(t, false); it.light.geometry.dispose(); (it.light.material as THREE.Material).dispose(); things.delete(t); },

@@ -4,7 +4,7 @@ export const save = 'after-mission-6', as = { level: 12, coins: 600 }, url = '?c
 const ID = 'put-out-that-light', Y = 64.05, W = (s, q) => [190.95 + 0.0337 * s - 0.9994 * q, Y, 189 + 0.9994 * s + 0.0337 * q];
 const now = (w) => w.p.evaluate((id) => {
   const o = window.one, q = o.visit.quests, h = o.game.hero.pos, r = document.querySelector('.talk-reply'), text = [...document.querySelectorAll('[class*=talk], [class*=caption]')].filter((x) => x.getBoundingClientRect().width).map((x) => x.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)[0] ?? '';
-  const lamps = []; o.game.scene.traverse((m) => { if (m.name === 'Lamp in a hand' && m.visible && m.parent?.visible) { const e = m.matrixWorld.elements; lamps.push([e[12], e[14]]); } });
+  const lamps = []; o.game.scene.traverse((m) => { if (m.material?.name === 'Lamp on the floor' && m.visible && m.parent?.visible) lamps.push([m.position.x, m.position.z, m.rotation.y]); });
   return { step: q.save.on[id] ?? null, done: q.done(id), chose: q.save.chose[`${id}.gas`] ?? null, talking: !!o.words?.talking, replies: !!r && r.getBoundingClientRect().width > 0, text: text.slice(0, 160), asks: o.playing?.prompt?.text ?? null, s: h.z - 189 - 0.0337 * (190.95 - h.x), hp: Math.round(o.game.fight.fighter.hp), men: o.game.fight.foes.filter((m) => m.alive && !m.yielded).length, marks: o.mmo.marks.filter((m) => m.id === id).map((m) => `${m.kind} ${m.at.x.toFixed(1)} ${m.at.z.toFixed(1)}`), lamps };
 }, ID);
 const short = ({ lamps, ...q }) => JSON.stringify({ ...q, s: +q.s.toFixed(1), lamps: lamps.length });
@@ -20,19 +20,31 @@ const goes = async (w, what, s, q, near = 0.6) => { const [x, , z] = W(s, q), r 
 const use = async (w, word, secs, hold = 0) => { const v = await w.until((q) => q.use === word, secs); if (!w.check(`"${word}" is offered`, v.use === word, w.text(v))) return false; await w.key('KeyE', hold || 70); await w.wait(300); return true; };
 
 const scarf = (walksOn) => async (w) => {
-  await w.put(W(1, 0), w.SOUTH, 6000); let q = await now(w); w.check('the mark is where the scarf falls, and he sees nobody', q.marks.length === 1, q.marks.join());
+  await w.put(W(1, 0), w.SOUTH, 6000); let q = await till(w, (s) => s.marks.length > 0, 20); w.check('the mark is where the scarf falls, and he sees nobody', q.marks.length === 1, q.marks.join());
   await goes(w, 'down the lane', 7, 0); q = await till(w, (s) => s.step === 'scarf', 8); if (!w.check('a scarf has fallen, and it is his', q.step === 'scarf', short(q))) return;
   if (walksOn) { await goes(w, 'past it, with his lamp', 12.6, 0.2); await w.wait(3500); q = await now(w); w.check('the story still waits at the scarf', q.step === 'scarf', short(q)); await goes(w, 'and back to it', 9.6, 0.1); }
   else await goes(w, 'to it', 9, 0.1); if (!(await use(w, 'Put it on', 6))) return; await talks(w, 'Sau has said why', (s) => s.step === 'lamps' && !s.talking);
 };
+/** the drums and crates: s, q, half as long, half as wide (CRATES in the lane's shapes) */
+const HIDES = [[17.6, -1.75, 0.6, 0.55], [22, 1.65, 0.65, 0.6], [27.4, -1.7, 0.7, 0.55], [31.6, 1.6, 0.55, 0.6]], SEES = 9;
+const own = (x, z) => { const a = x - 190.95, b = z - 189; return [0.0337 * a + 0.9994 * b, 0.0337 * b - 0.9994 * a]; };
+const hidden = ([s, q], [S, Q]) => HIDES.some(([cs, cq, hs, hq]) => { for (let k = 0.05; k < 1; k += 0.05) if (Math.abs(s + (S - s) * k - cs) < hs && Math.abs(q + (Q - q) * k - cq) < hq) return true; return false; });
+/** the next step on the way to whoever is nearest, from behind, that no lamp falls on: as the rules' own player goes (Unseen.wise) */
+const steals = (h, men) => {
+  const near = [...men].sort((a, b) => Math.hypot(a.at[0] - h[0], a.at[1] - h[1]) - Math.hypot(b.at[0] - h[0], b.at[1] - h[1]))[0], goal = [near.at[0] - near.to[0] * 1.2, near.at[1] - near.to[1] * 1.2]; let best = h, least = Infinity;
+  for (let i = 0; i <= 16; i++) {
+    const r = i === 16 ? 0 : 1.6, a = (i / 16) * Math.PI * 2, p = [h[0] + Math.cos(a) * r, h[1] + Math.sin(a) * r]; if (p[1] < -2 || p[1] > 1.95 || HIDES.some(([cs, cq, hs, hq]) => Math.abs(p[0] - cs) < hs + 0.45 && Math.abs(p[1] - cq) < hq + 0.45)) continue;
+    const danger = Math.max(0, ...men.map((m) => { const d = Math.hypot(p[0] - m.at[0], p[1] - m.at[1]); return d < SEES + 1.5 && !hidden(m.at, p) ? Math.max(0, ((p[0] - m.at[0]) * m.to[0] + (p[1] - m.at[1]) * m.to[1]) / (d || 1) - 0.35) * (SEES + 2 - d) : 0; })), c = Math.hypot(p[0] - goal[0], p[1] - goal[1]) + danger * 6; if (c < least) { least = c; best = p; }
+  }
+  return best;
+};
 const lamps = async (w) => {
-  let q = await now(w), best = q.lamps.length, back = 0, from = Date.now(), was = q.s; w.check('three lamps come down the lane', best === 3, short(q));
-  // he waits behind the first drum until one has turned round near him, and goes after him
+  let q = await till(w, (s) => s.lamps.length > 0, 6), best = q.lamps.length, back = 0, was = q.s, last = 0; const from = Date.now(); w.check('three lamps come down the lane', best === 3, short(q));
   while (Date.now() - from < 150_000 && !(q = await now(w)).men && q.step === 'lamps') {
-    if (q.asks) { await w.key('KeyE', 70); await w.wait(250); const n = (await now(w)).lamps.length; if (n < best) { best = n; w.say(`    ${3 - n} out after ${((Date.now() - from) / 1000).toFixed(0)} s`); } continue; }
-    if (Math.abs(q.s - was) > 3 && q.s < 12) back++; was = q.s; const h = await w.is(), near = q.lamps.map(([x, z]) => ({ x, z, d: Math.hypot(x - h.x, z - h.z), s: z - 189 })).sort((a, b) => a.d - b.d)[0];
-    const old = near && (await w.wait(90), (await now(w)).lamps.map(([x, z]) => ({ z, d: Math.hypot(x - near.x, z - near.z) })).sort((a, b) => a.d - b.d)[0]), away = old && (old.z - near.z) * (near.z - h.z) > 0.0005;
-    if (near && away && near.d < 9) await w.e.walk(near.x, near.z, 0.9, 0.6, { flat: true }); else { const [x, , z] = W(15.7, -1.9); if (Math.hypot(h.x - x, h.z - z) > 0.5) await w.e.walk(x, z, 0.35, 1.2, { flat: true }); else await w.wait(80); }
+    const n = q.lamps.length; if (n < best) { best = n; w.say(`    ${3 - n} out after ${((Date.now() - from) / 1000).toFixed(0)} s`); } if (Math.abs(q.s - was) > 2.5) back++; was = q.s;
+    if (q.asks) { if (Date.now() - last > 250) { last = Date.now(); await w.key('KeyE', 70); } else await w.wait(50); continue; } if (!n) { await w.wait(80); continue; }
+    const v = await w.is(), h = own(v.x, v.z), men = q.lamps.map(([x, z, f]) => { const a = own(x, z), b = own(x + Math.sin(f), z + Math.cos(f)); return { at: a, to: [b[0] - a[0], b[1] - a[1]] }; }), to = steals(h, men);
+    if (to === h) { await w.wait(60); continue; } const [x, , z] = W(to[0], to[1]); await w.e.walk(x, z, 0.3, 0.25, { flat: true });
   }
   w.check('all three are out', best === 0 || q.men > 0 || q.step !== 'lamps', `${short(q)}, thrown back about ${back} times`); q = await till(w, (s) => s.men > 0, 12); w.check('six men are there in the dark', q.men > 0, short(q));
   for (let i = 0; i < 8 && (q = await now(w)).step === 'lamps'; i++) { const r = await w.e.fight(60); w.say('   a fight', JSON.stringify({ won: r.won, down: r.down, secs: r.secs, blows: r.blows, low: r.low, max: r.max })); await w.wait(1500); } q = await now(w); w.check('and beaten', q.step === 'gas', short(q));

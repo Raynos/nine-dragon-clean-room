@@ -24,7 +24,7 @@ async function open(s: Shelf, option: 'out' | 'brick') {
   const talk = (id: string): Playing => ({ hands: 'none', tick: () => 'done', stop() { heard.push(id); if (id.endsWith('/corner')) quests.heard({ [`${ID}.gas`]: option }); } });
   const game = { scene: new Scene(), hero: r.hero, fight: r.fight, camera: { aspect: 1.6 }, cam: { yaw: 0 }, extras: new Set(), light: {}, armed: true, line: null, talk, enter() {}, cue: (n: string) => cues.push(n), said: () => true, put: (m: { at: { x: number; y: number; z: number } }) => r.hero.teleport({ ...m.at }), sound() {}, hand: { isHeld: () => false } } as unknown as Game;
   const base = { place: 'x', game, visit, fight: r.fight, input: { move: { x: 0, y: 0 } }, clock: visit.city.clock, mmo, haul, ground: { name: 'Somewhere' }, soon: () => visit.keep() } as unknown as Base; let run!: Run;
-  const zone = await Open.begin(base, [{ id: 'one', async begin(o) { run = new Run(o, { ...story, acts: { ...story.acts, lamps: (t) => ({ tick: () => t.done(), offers: () => [] }) } }); await run.begin(); return { tick(dt) { run.tick(dt); o.offers(run.offers()); }, draw(dt) { for (const e of [...game.extras]) (e as { draw?(dt: number): void }).draw?.(dt); } }; } }]);
+  const zone = await Open.begin(base, [{ id: 'one', async begin(o) { run = new Run(o, { ...story, acts: { ...story.acts, lamps: (t) => ({ tick: () => t.done(), offers: () => [] }) } }); await run.begin(); return { tick(dt) { run.tick(dt); o.offers(run.offers()); }, draw(dt) { for (const e of [...game.extras] as { tick?(dt: number): void; draw?(dt: number): void }[]) { e.tick?.(dt); e.draw?.(dt); } } }; } }]);
   // (the ring lies elsewhere: he is held in the lane by hand)
   let place: { x: number; y: number; z: number } | null = null; const go = (ticks = 5): void => { for (let i = 0; i < ticks; i++) { if (place) r.hero.teleport({ ...place }); zone.tick(1 / 60); zone.draw?.(1 / 60); } }, to = (at: number, q = 0): void => { const [x, y, z] = spot(at, q, .05); place = { x, y, z }; go(); };
   return { quests, visit, heard, cues, run, go, to, step: () => (quests.on(ID) ? quests.step(ID)?.id ?? null : null), press: () => { const o = run.offers()[0]; expect(o, `something to press at ${quests.step(ID)?.id}`).toBeDefined(); o!.press(); go(20); } };
@@ -33,8 +33,8 @@ type Played = Awaited<ReturnType<typeof open>>;
 /** from wherever it stands to its end */
 function ends(p: Played): void {
   for (let n = 0; n < 12 && !p.quests.done(ID); n++) {
-    const step = p.step(); if (step === null || step === 'scarf') { p.to(SCARF - 1); p.go(60); if (p.step() === 'scarf') p.press(); } else if (step === 'dark') { p.to(SCARF); p.go(20); if (p.step() === 'dark') p.press(); }
-    else if (step === 'gas') { p.to(5.6); p.go(20); if (p.step() === 'gas') p.press(); } else if (step === 'row') { p.to(1.6); p.go(10); expect(p.run.offers()[0]?.hold).toBe(3); p.press(); } else p.go(20);
+    const step = p.step(); if (step === null || step === 'scarf') { p.to(SCARF - 1); p.go(60); if (p.step() === 'scarf') p.press(); } else if (step === 'dark') { p.to(SCARF - 2); p.go(20); }
+    else if (step === 'gas') { p.to(5.6); p.go(20); if (p.step() === 'gas') p.press(); } else if (step === 'row') { p.to(1.6); p.go(900); expect(p.run.offers()[0]?.hold).toBe(3); p.press(); } else p.go(20);
   }
 }
 describe('Put Out That Light', () => {
@@ -48,7 +48,7 @@ describe('Put Out That Light', () => {
     const p = await open(shelf(), 'out'); p.to(SCARF - 1); p.go(60); expect(p.step()).toBe('scarf'); p.to(SCARF + 3); p.go(240); expect(p.step()).toBe('scarf'); expect(p.run.offers()[0]?.word).toBe('Put it on'); p.to(SCARF); p.press(); expect(['dark', 'lamps', 'gas']).toContain(p.step());
   }, 60_000);
   it('goes on at every step he left it at', async () => {
-    for (const option of ['out', 'brick'] as const) { const s = shelf(); let p = await open(s, option); p.to(SCARF - 1); p.go(60); for (let n = 0; n < 10 && !p.quests.done(ID); n++) { const was = p.step(); p.visit.keep(); p = await open(s, option); p.go(1); if (was !== 'lamps') expect(p.quests.done(ID) ? null : p.step(), 'as he left it').toBe(was); const step = p.step(); if (step === 'scarf' || step === 'dark') { p.to(SCARF); p.go(60); p.press(); } else if (step === 'gas') { p.to(5.6); p.go(10); if (p.step() === 'gas') p.press(); } else if (step === 'row') { p.to(1.6); p.go(10); p.press(); } else p.go(10); } expect(p.quests.done(ID), `${option}: ${p.step()}`).toBe(true); }
+    for (const option of ['out', 'brick'] as const) { const s = shelf(); let p = await open(s, option); p.to(SCARF - 1); p.go(60); for (let n = 0; n < 10 && !p.quests.done(ID); n++) { const was = p.step(); p.visit.keep(); p = await open(s, option); p.go(1); if (was !== 'lamps') expect(p.quests.done(ID) ? null : p.step(), 'as he left it').toBe(was); const step = p.step(); if (step === 'scarf') { p.to(SCARF); p.go(60); p.press(); } else if (step === 'dark') { p.to(1); p.go(20); expect(p.step(), 'she waits until he is near').toBe('dark'); p.to(SCARF - 2); p.go(20); } else if (step === 'gas') { p.to(5.6); p.go(10); if (p.step() === 'gas') p.press(); } else if (step === 'row') { p.to(1.6); p.go(900); p.press(); } else p.go(10); } expect(p.quests.done(ID), `${option}: ${p.step()}`).toBe(true); }
   }, 120_000);
 });
 describe('its three lamps', () => {
