@@ -19,7 +19,7 @@ import { partsOf } from '../../../yard/parts';
 import { Inside } from '../../../zone/stories/inside';
 import { Side } from '../../../zone/stories/side';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
-import { chair } from '../../../zone/stories/things';
+import { chair, table } from '../../../zone/stories/things';
 
 const PI = Math.PI, ID = 'three-bows';
 /** the landing's middle; and the street door of the square's house w5, with the spot before it */
@@ -41,10 +41,13 @@ const GUESTS: Readonly<Record<string, Role>> = {
 };
 /** three of the squad who can still stand, or sit */
 const SQUAD: Readonly<Record<string, Role>> = { 'squad-1': { ...CREW[1], seed: 8937 }, 'squad-2': { ...CREW[4], seed: 8958 }, 'squad-3': { ...CREW[3], seed: 8979 } };
+const GROOM: Role['params'] = { sex: 0, age: 23, height: 1.74, build: -0.15, muscle: 0.4, skin: 0.36, face: { jawWidth: 0.1, chin: 0.2, brow: 0, eyeSize: 0.2, fat: -0.1 } };
 const ROLES: Readonly<Record<string, Role>> = {
   'brides-mother': { seed: 8701, params: { sex: 1, age: 56, height: 1.57, build: 0.35, muscle: 0, skin: 0.4, headScale: 1.04, face: { fat: 0.5, jawWidth: -0.2, brow: -0.5, eyeSize: 0.2, lips: 0.3, cheek: 0.2 } }, outfit: wears([0.16, 0.03, 0.045], 0.62, 1.7, { col: [0.05, 0.047, 0.045], style: 'bun' }, { coat: { ...red(0.62, 1.7), col: [0.16, 0.03, 0.045] } }) },
   // (his guard's trousers, and his sergeant's shirt)
-  groom: { seed: 8722, params: { sex: 0, age: 23, height: 1.74, build: -0.15, muscle: 0.4, skin: 0.36, face: { jawWidth: 0.1, chin: 0.2, brow: 0, eyeSize: 0.2, fat: -0.1 } }, outfit: wears([0.42, 0.4, 0.36], 0.25, 1.9, { col: HAIR, style: 'short', cut: 'parted' }, { trousers: CREW[0].outfit.trousers, scarf: { col: RED, tail: 0.25 } }) },
+  groom: { seed: 8722, params: GROOM, outfit: wears([0.42, 0.4, 0.36], 0.25, 1.9, { col: HAIR, style: 'short', cut: 'parted' }, { trousers: CREW[0].outfit.trousers, scarf: { col: RED, tail: 0.25 } }) },
+  // (a week later, where he was kept out of it: a cook's apron over the same shirt)
+  'groom-cooks': { seed: 8722, params: GROOM, outfit: wears([0.42, 0.4, 0.36], 0.25, 1.4, { col: HAIR, style: 'short', cut: 'parted' }, { apron: { col: [0.44, 0.43, 0.4], edge: [0.3, 0.29, 0.27] } }) },
   bride: { seed: 8743, params: { sex: 1, age: 22, height: 1.62, build: -0.3, muscle: 0, skin: 0.33, face: { jawWidth: -0.4, eyeSize: 0.3, lips: 0.3, brow: -0.5 } }, outfit: wears(RED, 0.9, 1.9, { col: HAIR, style: 'bun' }, { coat: red(0.9, 1.9), trousers: RED }) },
   'bows-old-man': { seed: 8764, params: { sex: 0, age: 77, height: 1.6, build: -0.4, muscle: -0.4, skin: 0.45, headScale: 1.05, face: { cheek: -0.3, fat: -0.3, brow: -0.1, noseLen: 0.3, eyeSize: -0.1 } }, outfit: wears([0.035, 0.04, 0.07], 0.95, 1.9, { col: [0.42, 0.41, 0.39], style: 'short' }) },
   child: { seed: 8785, params: { sex: 1, age: 6, height: 1.16, build: -0.4, muscle: -0.4, skin: 0.35, headScale: 1.2 }, outfit: wears([0.36, 0.09, 0.07], 0.55, 1.7, { col: HAIR, style: 'short' }) },
@@ -52,7 +55,7 @@ const ROLES: Readonly<Record<string, Role>> = {
   sergeant: { ...SERGEANT, seed: 8806, params: { ...SERGEANT.params, age: 45, height: 1.86 }, outfit: { ...SERGEANT.outfit, cap: null, hair: { col: [0.09, 0.085, 0.08], style: 'short' } } },
   ...GUESTS, ...SQUAD,
 };
-const HOME = ['brides-mother', 'groom', 'bride', 'bows-old-man', 'child', ...Object.keys(GUESTS)], MEN = Object.keys(SQUAD);
+const HOME = ['brides-mother', 'groom', 'groom-cooks', 'bride', 'bows-old-man', 'child', ...Object.keys(GUESTS)], MEN = Object.keys(SQUAD);
 
 // ---------------------------------------------------------------- the house
 const LIME = p('plaster-mossy', [0.98, 0.93, 0.76], { grime: 0.8 }), OIL = p('plaster-teal', [0.62, 0.9, 0.76], { grime: 0.9, wet: 0.35 }), SLAB = p('concrete-stained', [0.72, 0.7, 0.66], { grime: 0.8, wet: 0.25 }), LINE = plain([0.02, 0.05, 0.04]), PAPER = plain([0.46, 0.02, 0.018]), GILT = plain([0.62, 0.38, 0.09], { wet: 0.5 }), FLAME = plain([1, 0.62, 0.22], { glow: 1 }), CREAM = p('plaster-mossy', [1.25, 1.05, 0.78], { grime: 0.35 });
@@ -112,6 +115,12 @@ function shoes(s: Shape): void {
 }
 /** the ribbon the two of them hold, one at each end */
 const ribbon = (s: Shape): void => { cloth(s, (u, v) => [-0.42 + u * 0.84, 0.95 - Math.sin(u * PI) * 0.17 - v * 0.07, 0.02 * Math.sin(u * 9)], 16, 2, dyed([0.39, 0.02, 0.02]), { wide: 0.84, tall: 0.07 }); soft(s, [0, 0.69, 0], [0.13, 0.12, 0.1], dyed([0.39, 0.02, 0.02]), 3); };
+/** in her lap: a dish under a cloth, tied up to be carried */
+const dish = (s: Shape): void => { turned(s, [0, 0, 0], [[0.07, 0], [0.13, 0.05], [0.125, 0.055], [0, 0.04]], CHINA, 16); soft(s, [0, 0.04, 0], [0.22, 0.07, 0.22], dyed([0.5, 0.46, 0.38]), 4); for (const x of [-0.03, 0.03]) soft(s, [x, 0.1, 0], [0.06, 0.035, 0.035], dyed([0.5, 0.46, 0.38]), 5); };
+/** what he has before him: a table with a tray on it, plates in two heaps and one by itself */
+function plates(s: Shape): void {
+  table(s, 0.8); s.box([-0.3, 0.74, -0.2], [0.3, 0.752, 0.2], p('metal-green', [1.1, 1.05, 0.95], { grime: 0.3 }), { bevel: 0.004 }); for (const [x, z, n] of [[-0.15, -0.03, 7], [0.13, -0.05, 4], [0.05, 0.1, 1]] as const) for (let i = 0; i < n; i++) turned(s, [x, 0.753 + i * 0.013, z], [[0.05, 0], [0.095, 0.014], [0.09, 0.017], [0, 0.007]], CHINA, 18);
+}
 /** what nine men leave on a landing */
 function blood(s: Shape): void {
   const wet = plain([0.05, 0.003, 0.003], { wet: 1 }); for (const [x, z, r] of [[-2.6, 2.2, 0.26], [-2.35, 2.55, 0.1], [1.8, 4.4, 0.2], [0.5, 5.3, 0.14], [0.35, 5.75, 0.09], [-0.9, 1.1, 0.12], [2.9, 1.9, 0.17]] as const) turned(s, [x, 0.001, z], [[r, 0], [r * 0.9, 0.003], [0, 0.003]], wet, 11);
@@ -120,13 +129,22 @@ function blood(s: Shape): void {
 
 // ---------------------------------------------------------------- what is there now
 interface Things { room: Inside; leaf: THREE.Group; shoes: THREE.Group; ribbon: THREE.Group; blood: THREE.Group; seat: THREE.Group; /** how far the door stands open, 0 to 1, and how far it shall */ ajar: number; wants: number; /** which of its pictures is shown while he is in it */ now: 'before' | 'shown' | 'kept' | 'after'; /** how low the two bow, 0 to 1 */ bows: number;
+  /** a week later, by the street door: he comes back, and did not see it end just now */ week: boolean; chair: THREE.Group; dish: THREE.Group; plates: THREE.Group;
   /** the fight for the door, and him who leads it: as he comes first, and without his cap */ side: Side; /** the ground his men know, made when he is in it: the city's own ends in the street */ nav: GridNav | null; leads: FoeBody[]; led: Foe | null; /** he has answered, and what came of it stands there already */ told: boolean }
 const things = new WeakMap<Tools, Things>(), /** (he may leave before it is all there) */ stops = new WeakMap<Tools, () => void>();
 const chosen = (t: Tools): string | null => t.o.visit.quests.chose(ID, 'door') ?? null;
+/** a week later: beside the street door her mother sits with a dish for him, or he himself puts plates on a tray */
+const WEEK: Vec = { x: -17.9, y: DOOR.y, z: 123.7 };
+function week(t: Tools, on: boolean): void {
+  const it = things.get(t)!, { cast } = t, open = chosen(t) === 'open', { x, z } = WEEK; it.chair.visible = it.dish.visible = on && open; it.plates.visible = on && !open; if (!on) return;
+  if (open) { cast.put('brides-mother', { x, z, facing: OUT, sits: 0.46 }).bears = 'before'; const y = cast.floor(x, z, DOOR.y); it.chair.position.set(x, y, z); it.dish.position.set(x + 0.24, y + 0.6, z); }
+  // (it is his line, whichever of the two bodies says it: it is heard from where the first one is)
+  else { cast.get('groom').put(x, z, OUT); cast.put('groom-cooks', { x, z, facing: OUT }).bears = 'before'; it.plates.position.set(x + 0.68, cast.floor(x + 0.68, z, DOOR.y), z); }
+}
 /** who and what stands there: only while he is in it, for otherwise they would stand in the sky */
 function dress(t: Tools): void {
   const it = things.get(t)!, { cast } = t, on = it.room.on, put = (who: string, x: number, z: number, facing: number, sits?: number) => cast.put(who, { ...at(x, z), facing, ...(sits === undefined ? {} : { sits }) });
-  cast.hide(...HOME, ...MEN, 'sergeant'); it.shoes.visible = on && it.now !== 'after'; it.leaf.visible = on; it.blood.visible = on && it.now !== 'before' && chosen(t) === 'shut'; it.ribbon.visible = it.seat.visible = false; if (!on || it.now === 'after') return;
+  cast.hide(...HOME, ...MEN, 'sergeant'); /* (whoever has given up sits on the stair, and has no floor without it) */ if (!on) for (const f of it.side?.foes ?? []) if (t.o.fight.foes.includes(f)) t.o.fight.remove(f); week(t, !on && it.week); it.shoes.visible = on && it.now !== 'after'; it.leaf.visible = on; it.blood.visible = on && it.now !== 'before' && chosen(t) === 'shut'; it.ribbon.visible = it.seat.visible = false; if (!on || it.now === 'after') return;
   const step = t.o.visit.quests.step(ID)?.id; if (it.now === 'before') { if (step !== 'door' || !t.o.visit.quests.on(ID)) put('brides-mother', 1.35, N + 0.95, 0.25).bears = 'before'; return; }
   // behind the door: the old man by the table, and everybody else along the walls
   put('bows-old-man', 1.35, ROOM.z + 1.15, -0.7).bears = 'before'; put('child', -1.3, -5.6, 1.1).looks = () => t.o.game.hero.pos;
@@ -190,7 +208,7 @@ export const story: Story = {
   untried: true, quest: ID, giver: 'brides-mother', roles: ROLES, places: { 'seventh-landing': DOOR, 'red-paper-door': at(0, N) },
   stands: { [`${ID}/landing`]: { at: at(0.3, -1), facing: PI - 0.75 } }, before: landing, acts: { landing, door },
   async begin(t) {
-    const { props } = t, { extras } = t.o.game, shell = props.add(house, O), it = { leaf: props.add(leaf, at(-GAP + 0.01, N)), shoes: props.add(shoes, O), ribbon: props.add(ribbon, O), blood: props.add(blood, O), seat: props.add((s) => chair(s), O), ajar: 0, wants: 0, now: 'before', bows: 0, nav: null, leads: [], led: null, told: false } as unknown as Things; things.set(t, it);
+    const { props } = t, { extras } = t.o.game, shell = props.add(house, O), it = { leaf: props.add(leaf, at(-GAP + 0.01, N)), shoes: props.add(shoes, O), ribbon: props.add(ribbon, O), blood: props.add(blood, O), seat: props.add((s) => chair(s), O), chair: props.add((s) => chair(s), WEEK), dish: props.add(dish, WEEK), plates: props.add(plates, WEEK), week: false, ajar: 0, wants: 0, now: 'before', bows: 0, nav: null, leads: [], led: null, told: false } as unknown as Things; things.set(t, it);
     // (while the door is open its candles count for more than the lamp)
     it.room = new Inside(t, { solids, shows: [shell], holds, turned: () => dress(t), lamp: () => ({ at: at(0, 1.4 - 5.2 * it.ajar, 2.2 + 0.1 * it.ajar), power: 24 + 6 * it.ajar, reach: 11 }) });
     it.side = await Side.make(t, { game: `${ID}/door`, at: O, near: 6, keeps: true, sends: (f, as) => sends(t, f, as), answers: (option, foes) => answers(t, option, foes) });
@@ -198,14 +216,16 @@ export const story: Story = {
     const keep = { tick(dt: number) { it.room.tick(); it.ajar += Math.max(-dt * 1.4, Math.min(dt * 1.4, it.wants - it.ajar)); }, draw() { it.leaf.rotation.y = it.ajar * 1.75; if (it.now === 'shown') for (const who of ['groom', 'bride']) bow(t, who, it.bows); }, stop() {} };
     extras.add(keep); stops.set(t, () => { extras.delete(keep); it.side.stop(); it.room.stop(); });
   },
-  sets(t, step) { const it = things.get(t)!; /* (what came of it stands there since he answered) */ if (it.told && step === null) return; it.told = false; it.led = null; it.now = step === null && t.o.visit.quests.done(ID) ? 'after' : 'before'; it.wants = it.ajar = it.bows = 0; dress(t); },
+  sets(t, step) { const it = things.get(t)!; /* (what came of it stands there since he answered) */ if (it.told && step === null) return; it.told = false; it.led = null; it.week = false; it.now = step === null && t.o.visit.quests.done(ID) ? 'after' : 'before'; it.wants = it.ajar = it.bows = 0; dress(t); },
   after(t, fresh) {
     const it = things.get(t)!, { room } = it, { cast } = t, open = chosen(t) === 'open', in_ = up(t); let time = 0, leg = 0;
     // (only he who was there sees the end of it; whoever comes up later finds the red paper, and nobody behind it)
-    if (fresh && room.on) { if (!it.told) { it.now = open ? 'shown' : 'kept'; it.wants = 1; dress(t); } it.told = false; t.scene(open ? 'open-door' : 'shut-door'); } else leg = 9;
+    if (fresh && room.on) { if (!it.told) { it.now = open ? 'shown' : 'kept'; it.wants = 1; dress(t); } it.told = false; t.scene(open ? 'open-door' : 'shut-door'); } else { leg = 9; it.week = true; dress(t); }
+    let passed = false;
     const out = down(t, () => { leg = 9; t.scene(null); it.now = 'after'; it.wants = it.ajar = 0; dress(t); });
     return {
       tick(dt) {
+        if (it.week && !passed && !room.on && t.o.near(WEEK, 4)) { passed = true; t.scene('week-later'); t.cue('passing-by'); }
         if (leg === 9 || !room.on) return; time += dt;
         if (open) { if (leg === 0 && time > 1) { leg = 1; t.cue('they-see-him'); } /* (the last bow is very slow) */ it.bows = Math.max(0, Math.sin(Math.min(1, Math.max(0, (time - 4) / 5)) * PI)); return; }
         const g = cast.get('groom'), his = cast.get('sergeant'), to = (x: number, z: number, f: number): void => { const q = at(x, z); g.goes(q.x, q.z, f, 1.1); };
