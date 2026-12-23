@@ -3,5 +3,5 @@
 import { COURIER_OUTFIT } from './garments';
 import type { GangRole } from './gang';
 
-/** (no build is named yet: seed 1 draws it, 1.57 m tall. The one written for him is COURIER in params.ts, 1.75 m) */
-export const HIM: Pick<GangRole, 'params' | 'seed' | 'outfit'> = { params: {}, seed: 1, outfit: COURIER_OUTFIT };
+/** 1.75 m, lean and strong. (`params: {}` gives the one he had until 23 December: seed 1 drew it, 1.57 m tall) */
+export const HIM: Pick<GangRole, 'params' | 'seed' | 'outfit'> = { params: { height: 1.75, build: -0.15, muscle: 0.6, sex: 0, age: 24, legRatio: 0.25, square: true }, seed: 1, outfit: COURIER_OUTFIT };
