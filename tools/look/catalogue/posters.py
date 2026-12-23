@@ -21,7 +21,7 @@ class Posters(Bunk):
         own = {'p_' + m: picture(m) for m in self.parts}; self.parts = {'p_' + m: q for m, q in self.parts.items()}; self.pictures = {}; self.save_with(path, own)
 
 
-def sheet(m, mat, at, w, h, turn=0, seed=1, torn=.03, bite=.1, off=.05, rim=.012, tint=(1, 1, 1)):
+def sheet(m, mat, at, w, h, turn=0, seed=1, torn=.03, bite=.1, off=.05, rim=.012, tint=(1, 1, 1), gap=.014):
     """a ragged sheet: `torn` how rough its edge is (of its width), `bite` how much is gone at one or two corners, `off` how far those that are left come off"""
     r = random.Random(seed); n = 9; c, s = math.cos(turn), math.sin(turn); lost = r.sample(range(4), r.choice((1, 1, 2))); line = []; corners = ((0, 0), (1, 0), (1, 1), (0, 1))
     for side in range(4):
@@ -32,12 +32,14 @@ def sheet(m, mat, at, w, h, turn=0, seed=1, torn=.03, bite=.1, off=.05, rim=.012
                 if k in lost and d < g: e = (g - d) * .75; x += e * (1 if a == 0 else -1); y += e * (1 if b == 0 else -1)
             line.append((x, y))
     N = len(line); bend = {corners[k]: r.uniform(.3, 1) * off for k in range(4) if k not in lost}
-    def P(u, v): z = .004 + sum(e * max(0, 1 - math.hypot(u - a, (v - b) * h / w) / .42) ** 2 for (a, b), e in bend.items()); x, y = (u - .5) * w, (v - .5) * h; return (at[0] + x * c - y * s, at[1] + x * s + y * c, at[2] + z)
+    def P(u, v): z = gap + sum(e * max(0, 1 - math.hypot(u - a, (v - b) * h / w) / .42) ** 2 for (a, b), e in bend.items()); x, y = (u - .5) * w, (v - .5) * h; return (at[0] + x * c - y * s, at[1] + x * s + y * c, at[2] + z)
     ring = lambda q: [(.5 + (x - .5) * q, .5 + (y - .5) * q) for x, y in line]; rings = [ring(.55), ring(.82), ring(1 - rim / w * 2), line]; uv = lambda p: (min(.995, max(.005, p[0])), min(.995, max(.005, 1 - p[1])))
     for i in range(0, N, 2): q = [rings[0][(i + k) % N] for k in (0, 1, 2)]; m.quad(mat, P(.5, .5), *[P(*p) for p in q], ((.5, .5), *[uv(p) for p in q]), tint)
     for k in range(3):
         t = tuple(min(1.5, v * 1.3) for v in tint) if k == 2 else tint  # the torn rim is paler
         for i in range(N): e = (i + 1) % N; p = (rings[k][i], rings[k + 1][i], rings[k + 1][e], rings[k][e]); q = [P(*a) for a in p]; f = unit(cross(sub(q[1], q[0]), sub(q[3], q[0]))); f = f if f[2] > .2 else (0, 0, 1); m.quad(mat, *q, [uv(a) for a in p], t, [f] * 4)
+
+    for i in range(N): a, b = P(*line[i]), P(*line[(i + 1) % N]); m.quad(mat, (a[0], a[1], 0), (b[0], b[1], 0), b, a, [uv(line[i])] * 2 + [uv(line[(i + 1) % N])] * 2, tuple(v * .45 for v in tint))  # its edge, back to the wall: it holds the sheet off it, or the two would flicker
 
 
 def one(name, w, seed, **k):
@@ -46,16 +48,16 @@ def one(name, w, seed, **k):
 MASK = [one('red', .72, 1), one('jade', .66, 2, bite=.2), one('pale', .66, 3, torn=.045), one('black', .72, 4, bite=.24), one('halves', .84, 5), one('monkey', .66, 6, torn=.05), one('old', .9, 7, bite=.16), one('demon', 1.05, 8, bite=.12)]
 def masks_column(m):
     """three under each other, 1 m wide, 2.6 high, their edges over one another"""
-    for i, (n, x, y, w, a) in enumerate((('halves', -.03, .46, .7, .05), ('jade', .08, 1.28, .74, -.06), ('red', -.06, 2.08, .74, .03))): sheet(m, n, (x, y, .008 * i), w, w * 1.333, a, 20 + i, bite=.16)
+    for i, (n, x, y, w, a) in enumerate((('halves', -.03, .46, .7, .05), ('jade', .08, 1.28, .74, -.06), ('red', -.06, 2.08, .74, .03))): sheet(m, n, (x, y, .012 * i), w, w * 1.333, a, 20 + i, bite=.16)
 def masks_wall(m):
     """six pasted over each other in years, 2.8 m wide, 1.9 high"""
     faded = (.8, .78, .74)
-    for i, (n, x, y, w, a, t) in enumerate((('old', -1.0, .75, .74, -.05, faded), ('pale', .1, 1.3, .72, .06, faded), ('black', 1.0, .72, .74, .04, (.9, .88, .85)), ('red', -.52, 1.2, .76, .03, (1, 1, 1)), ('monkey', .55, .68, .7, -.07, (1, 1, 1)), ('demon', -.12, .62, .8, .02, (1.05, 1.05, 1.05)))): sheet(m, n, (x, y, .007 * i), w, w * 1.333, a, 40 + i, bite=.2, torn=.04)
+    for i, (n, x, y, w, a, t) in enumerate((('old', -1.0, .75, .74, -.05, faded), ('pale', .1, 1.3, .72, .06, faded), ('black', 1.0, .72, .74, .04, (.9, .88, .85)), ('red', -.52, 1.2, .76, .03, (1, 1, 1)), ('monkey', .55, .68, .7, -.07, (1, 1, 1)), ('demon', -.12, .62, .8, .02, (1.05, 1.05, 1.05)))): sheet(m, n, (x, y, .012 * i), w, w * 1.333, a, 40 + i, bite=.2, torn=.04)
 def masks_scraps(m):
     """what is left of two, for a pier or a doorpost, .8 m wide"""
-    sheet(m, 'jade', (-.05, .5, 0), .62, .83, -.04, 61, bite=.55, torn=.07); sheet(m, 'black', (.1, 1.05, .008), .6, .8, .07, 64, bite=.5, torn=.07)
+    sheet(m, 'jade', (-.05, .5, 0), .62, .83, -.04, 61, bite=.55, torn=.07); sheet(m, 'black', (.1, 1.05, .012), .6, .8, .07, 64, bite=.5, torn=.07)
 def painted(name, seed):
-    def make(m): sheet(m, name, (0, 1.4, 0), 4.2, 2.8, 0, seed, torn=.013, bite=.09, off=0, rim=.03, tint=(.92, .92, .92))
+    def make(m): sheet(m, name, (0, 1.4, 0), 4.2, 2.8, 0, seed, torn=.013, bite=.09, off=0, rim=.03, tint=(1.05, 1.05, 1.05), gap=.022)
     make.__name__ = 'painting_' + name; return make
 
 

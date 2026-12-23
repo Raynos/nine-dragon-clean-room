@@ -17,7 +17,7 @@ studio.quad([-9, 0, -1.6], [9, 0, -1.6], [9, 5, -1.6], [-9, 5, -1.6], p('concret
 for (const [at, colour, power] of [[[-1.9, 2.5, 2.2], [1, .8, .6], 60], [[2.3, 1.7, 1.6], [.45, .7, 1], 26], [[-1.7, 1.2, -1.1], [1, .35, .3], 9]] as const) studio.lamp({ at: at as V3, colour: colour as V3, power, reach: 10, kind: 'lamp' });
 async function open(): Promise<void> {
   const own: Record<string, Shape> = {}, floor: [V3, V3][] = [[[-40, -1, -40], [40, -.02, 40]]];
-  const stage = await openStage(document.querySelector<HTMLCanvasElement>('#gl')!, { shapes: { studio, ...own }, solids: [...floor, [[-40, 0, -2.4], [40, 5, -1.6]]], spots: {}, hour: 20 }, ask);
+  const stage = await openStage(document.querySelector<HTMLCanvasElement>('#gl')!, { shapes: { studio, ...own }, solids: [...floor, [[-40, 0, -2.4], [40, 5, -1.6]]], spots: {}, hour: Number(ask.get('hour') ?? 20) }, ask);
   let shown: THREE.Object3D | null = null;
   const fit = (o: THREE.Object3D, hang: number): THREE.Vector3 => {
     o.position.set(0, 0, 0); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o, true), size = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
