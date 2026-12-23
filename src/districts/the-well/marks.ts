@@ -25,6 +25,8 @@ export function onSide(g: { at(where: V3, turn: number, draw: () => void): void 
 export function marks(s: Set4): void {
   const { shape } = s, white: Paint = { ...P.plaster, tint: [1.15, 1.1, 1], grime: 0.8 }, red: Paint = { ...P.red, tint: [1.7, 0.4, 0.28] }, all = struts();
   for (const q of all) for (const [a, b, paint] of [[3.1, 3.45, white], [3.45, 3.95, red], [3.95, 4.3, white]] as const) shape.tube([on(q, a), on(q, b)], q.r * STEEP, paint, 26);
+  // a work lamp on each, on the side of whoever comes over the bridge, or in the evening they are one black mass beside the street
+  for (const q of all) { const east = (a: number): number => { const [x, , z] = skin(q, 2.5, a); return Math.atan2(x, z); }, a = east(0.95) > east(-0.95) ? 0.95 : -0.95, foot = skin(q, 2.5, a), out = skin({ ...q, r: q.r + 0.34 }, 2.5, a), mid = foot.map((v, i) => v + (out[i]! - v) * 0.6) as unknown as V3; shape.tube([foot, mid], 0.035, P.iron, 6, true); shape.tube([mid, out], 0.05, { scan: 'plain', tint: [1, 0.78, 0.46], glow: 0.75, wet: 0 }, 8, true); shape.lamp({ at: skin({ ...q, r: q.r + 0.75 }, 2.5, a), colour: WARM, power: 13, reach: 6.5, kind: 'lamp' }); }
   // the fish, a hand's height over the box, on the strut by the bridge: its belly, back and tail, an eye, two bubbles
   const f = all.find((q) => Math.abs(q.from[0] - 1.2) < 0.3), chalk: Paint = { scan: 'plain', tint: [0.62, 0.6, 0.54], wet: 0 }; if (f) for (const side of [1, -1]) {
     const at = (u: number, v: number): V3 => skin(f, 5.3 + u, side * (1.15 - v)), draw = (line: readonly (readonly [number, number])[]): void => shape.tube(line.map(([u, v]) => at(u, v)), 0.011, chalk, 4);

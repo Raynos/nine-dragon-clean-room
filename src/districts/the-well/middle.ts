@@ -18,8 +18,10 @@ const DECK: Paint = { ...P.planks, tint: [0.62, 0.52, 0.42] }, TIN: Paint = { ..
 
 /** One of the great legs that carry the square: a steel pipe in old red lead, a flange every few metres, its ends well inside what they stand on */
 function strut(s: Set4, a: V3, b: V3, r: number): void {
-  const { shape } = s, long = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), at = (d: number): V3 => [a[0] + ((b[0] - a[0]) * d) / long, a[1] + ((b[1] - a[1]) * d) / long, a[2] + ((b[2] - a[2]) * d) / long], lead: Paint = { scan: 'metal-flaking', tint: [0.92, 0.46, 0.34], grime: 0.75, wet: 0.35 };
-  shape.tube([at(-r * 1.5), at(long + r)], r * 0.86, lead, 20); const n = Math.max(2, Math.round(long / 3.2)); for (let k = 0; k <= n; k++) { const d = 0.9 + ((long - 1.8) * k) / n; shape.tube([at(d - 0.07), at(d + 0.07)], r, P.iron, 20, true); }
+  const { shape } = s, long = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), at = (d: number): V3 => [a[0] + ((b[0] - a[0]) * d) / long, a[1] + ((b[1] - a[1]) * d) / long, a[2] + ((b[2] - a[2]) * d) / long], lead: Paint = { scan: 'concrete-plain', tint: [0.46, 0.145, 0.1], grime: 1, wet: 0.45 }, rust: Paint = { scan: 'metal-flaking', tint: [0.7, 0.4, 0.3], grime: 0.9, wet: 0.2 };
+  shape.tube([at(-r * 1.5), at(long + r)], r * 0.86, lead, 20); const n = Math.max(2, Math.round(long / 3.2)); for (let k = 0; k <= n; k++) { const d = 0.9 + ((long - 1.8) * k) / n; shape.tube([at(d - 0.07), at(d + 0.07)], r, P.iron, 20, true); if (r > 0.9) for (const [q, w] of [[-1, 0.2 + hash2(k, 7) * 0.25], [1, 0.12 + hash2(k, 8) * 0.2]] as const) shape.tube([at(d + q * 0.05), at(d + q * (0.07 + w))], r * 0.872, rust, 20, true); }
+  // (rust only where water stands, at the flanges; between them old paint and the welder's seam. Patches as wide as the pipe made it look like cloth)
+  if (r > 0.9) { const flat = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, dx = (b[0] - a[0]) / long, dy = (b[1] - a[1]) / long, dz = (b[2] - a[2]) / long, up: V3 = [-dy * dx * long / flat, flat / long, -dy * dz * long / flat], seam = (d: number): V3 => { const c = at(d), q = r * 0.86; return [c[0] + up[0] * q, c[1] + up[1] * q, c[2] + up[2] * q]; }; shape.tube([seam(0), seam(long)], 0.022, { ...lead, grime: 0.9 }, 5); }
 }
 /** The wall at the rim, 2.6 m high: old paint up to the hip, a worn line over it, a coping of tiles; at its ends too, where a bridge comes in */
 function rim(s: Set4, l: number, w: number): void {
