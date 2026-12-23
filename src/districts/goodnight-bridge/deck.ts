@@ -1,0 +1,78 @@
+// What is under his feet on Goodnight Bridge and beside him: steel plates with strips of grating where the screen's light comes up, the railing along both
+// open edges, the net on its arms below the edge, and the steps down to it. `deckStops` is the solid side of the same numbers.
+import type { Block } from '../../look/kit/block';
+import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { dice } from '../../look/stand/street';
+import { p, plain } from '../../look/things/make';
+import { DECK, FROM, HATCH, HATCHES, MID, NET, NETS, RAIL_HIGH, RAIL_PIECES, SCREEN, TO, railAt, spot } from './where';
+
+const PLATE: Paint = p('metal-sheet', [.5, .52, .52], { wet: .55, grime: .7 }), KERB: Paint = p('metal-flaking', [.78, .62, .2], { wet: .4, grime: .8 }), GREEN: Paint = p('metal-flaking', [.34, .62, .54], { wet: .35, grime: .55 }), WIRE: Paint = p('metal-flaking', [.7, .7, .68], { wet: .3, grime: .4 }), BAR: Paint = p('metal-flaking', [.36, .36, .36], { wet: .6, grime: .6 }), CORD: Paint = plain([.07, .16, .15]), GRIP: Paint = p('wood-planks', [.95, .62, .38], { wet: .3, grime: .5 });
+/** the grating: two strips along the bridge, `q` metres off its middle line, .7 m wide */
+export const GRATES = [-3.05, 3.05] as const;
+/** how much of the screen's light comes up at x: all of it over the screen, a little at the gap */
+export const fromBelow = (x: number): number => Math.max(.16, 1 - Math.max(0, Math.abs(x - SCREEN.x) - SCREEN.wide / 2) / 55);
+
+/** the plates, into the street's wet floor */
+export function plates(wet: Shape): void {
+  const r = dice(907), step = 2.8, n = Math.round((TO + .4 - FROM) / step), long = (TO + .4 - FROM) / n;
+  const flat = (x0: number, x1: number, q0: number, q1: number, up: number, paint: Paint): void => wet.quad(spot(x0, q1, up), spot(x1, q1, up), spot(x1, q0, up), spot(x0, q0, up), paint, { u0: x0, v0: q0 });
+  for (let i = 0; i < n; i++) {
+    const a = FROM + i * long, b = a + long;
+    flat(a, b, -10, 10, .006, p('metal-sheet', [.12, .12, .12], { wet: .4, grime: .9 }));
+    // between the strips the plates lie across the way, outside of them along it. Feet have worn the middle bright
+    for (const [q0, q1] of [[-2.66, -.9], [-.88, .88], [.9, 2.66], [3.44, 5.6], [5.62, 7.8], [7.82, 9.74], [-5.6, -3.44], [-7.8, -5.62], [-9.74, -7.82]] as const) {
+      const k = .82 + r() * .32, worn = Math.abs(q0 + q1) < .5; flat(a + .012, b - .012, q0, q1, .014, { ...PLATE, tint: [.5 * k * (worn ? 1.25 : 1), .52 * k * (worn ? 1.2 : 1), .52 * k * (worn ? 1.12 : 1)], wet: worn ? .85 : .4 + r() * .3, grime: worn ? .35 : .75 });
+    }
+    // the hollow under the strips: dark, with the show's blue in it
+    for (const q of GRATES) flat(a, b, q - .36, q + .36, .01, { scan: 'plain', tint: [.05, .16, .24], glow: .1 + .16 * fromBelow((a + b) / 2) });
+  }
+}
+/** the bars of the strips, a kerb at each edge, and the plates' bolts beside the way */
+export function bars(s: Shape): void {
+  for (const q of GRATES) { for (const e of [-.36, .36]) s.box(spot(FROM, q + e - .02, .008), spot(TO + .4, q + e + .02, .03), BAR); for (let x = FROM; x < TO + .3; x += .14) s.box(spot(x, q - .35, .008), spot(x + .03, q + .35, .028), BAR, { skip: 'y' }); }
+}
+const LEAN = .16;
+/** One length of railing: posts that lean out over the drop, a worn wooden grip, four ropes of wire. Its own foot is at 0, +z is outward */
+function rail(s: Shape, long: number, seed: number): void {
+  const r = dice(seed), n = Math.max(1, Math.round(long / 2.1)), H = RAIL_HIGH, out = (y: number): number => y * LEAN;
+  s.box([-long / 2, 0, -.1], [long / 2, .14, .1], KERB, { bevel: .02, skip: 'y' });
+  for (let i = 0; i <= n; i++) { const x = -long / 2 + .04 + (long - .08) * i / n; s.box([x - .09, .1, -.09], [x + .09, .22, .09], GREEN, { bevel: .015 }); s.tube([[x, .1, 0], [x, H - .02, out(H)]], .036, GREEN, 8, true); s.tube([[x, .16, .02], [x, -.34, .19]], .03, GREEN, 6); }
+  for (const y of [.36, .58, .8, .98]) s.tube(Array.from({ length: n * 2 + 1 }, (_, i): V3 => { const x = -long / 2 + long * i / (n * 2); return [x, y - (i % 2 ? .012 + r() * .015 : 0), out(y)]; }), .009, WIRE, 4);
+  s.tube([[-long / 2, H, out(H)], [long / 2, H, out(H)]], .044, GRIP, 9, true);
+}
+export function railings(b: Block): void {
+  const s = b.walls;
+  RAIL_PIECES.forEach((q, i) => { const { x, long, z } = railAt(q); b.at([x, DECK, z], q.side > 0 ? 0 : 180, () => rail(s, long, 40 + i)); });
+  for (const { side, x } of HATCHES) b.at([x, DECK, MID + side * 10], side > 0 ? 0 : 180, () => {
+    // a chain hangs open beside it, three steps go down
+    for (const e of [-HATCH, HATCH]) s.tube([[e, .1, -.18], [e, RAIL_HIGH + .3, 0]], .045, KERB, 8, true);
+    s.tube(Array.from({ length: 6 }, (_, i): V3 => [-HATCH + .04, .95 - i * .15, .02 + Math.sin(i) * .02]), .014, WIRE, 5);
+    for (let k = 0; k < 3; k++) { const y = -.33 * (k + 1), z = .16 + k * .32; s.box([-HATCH, y - .04, z], [HATCH, y, z + .32], PLATE, { bevel: .01 }); s.box([-HATCH, y - .05, z + .29], [HATCH, y + .004, z + .325], KERB); }
+    for (const e of [-HATCH, HATCH]) s.tube([[e, -.1, .1], [e, -NET.down, 1.3]], .035, GREEN, 6);
+  });
+}
+/** the net on its arms */
+export function nets(s: Shape): void {
+  for (const { side, x0, x1 } of NETS) {
+    const y = DECK - NET.down, z = (q: number): number => MID + side * q, n = Math.round((x1 - x0) / 3.2), sag = (t: number): number => Math.sin(Math.PI * t) * .16, L = NET.out - NET.from, r = dice(Math.round(x1) + 300);
+    const at = (x: number, t: number, i: number): V3 => [x, y - sag(t) - Math.abs(Math.sin(i * .9)) * .02, z(NET.from + L * t)];
+    for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; s.tube([[x, DECK - .9, z(9.1)], [x, y - .1, z(NET.from)], [x, y - .06, z(NET.out)], [x, y + NET.rim, z(NET.out + .28)]], .05, GREEN, 6, true); s.tube([[x, y - 1.35, z(8.9)], [x, y - .12, z(NET.out - .5)]], .036, GREEN, 5); }
+    for (let k = 0; k <= 10; k++) s.tube(Array.from({ length: n * 2 + 1 }, (_, i) => at(x0 + (x1 - x0) * i / (n * 2), k / 10, i)), .008, CORD, 3);
+    for (let x = x0, i = 0; x <= x1; x += .25, i++) s.tube([0, .33, .66, 1].map((t) => at(x, t, i)), .008, CORD, 3);
+    for (const h of [.3, .6, NET.rim]) s.tube([[x0, y + h, z(NET.out + .26 * h)], [x1, y + h, z(NET.out + .26 * h)]], h === NET.rim ? .02 : .009, h === NET.rim ? WIRE : CORD, 4);
+    for (let x = x0; x <= x1; x += .5) s.tube([[x, y, z(NET.out)], [x, y + NET.rim, z(NET.out + .28)]], .008, CORD, 3);
+    // what the wind has taken from the street: a slipper, a fan, letters of the show
+    for (let k = 0; k < 9; k++) { const x = x0 + (x1 - x0) * r(), q = NET.from + .5 + r() * (L - .9), a = r() * 180; s.at([x, y - .1, z(q)], a, () => { const w = .12 + r() * .16; s.box([-w, 0, -.06], [w, .015 + r() * .05, .08], plain(r() < .4 ? [.5, .07, .05] : r() < .5 ? [.62, .55, .4] : [.1, .28, .34]), { bevel: .01 }); }); }
+  }
+}
+interface Stop { x: number; y: number; z: number; hx: number; hy: number; hz: number }
+/** railings, the steps, the net and its rim. A railing is a full body's thickness of iron from the deck up; the net's floor is thin and firm */
+export function deckStops(): Stop[] {
+  const out: Stop[] = [];
+  for (const q of RAIL_PIECES) { const { x, z, long } = railAt(q); out.push({ x, y: DECK + RAIL_HIGH / 2, z: z + q.side * .09, hx: long / 2, hy: RAIL_HIGH / 2, hz: .1 }); }
+  for (const { side, x } of HATCHES) for (let k = 0; k < 3; k++) { const top = DECK - .33 * (k + 1); out.push({ x, y: top - .06, z: MID + side * (10.16 + k * .32 + .16), hx: HATCH, hy: .06, hz: .17 }); }
+  for (const { side, x0, x1 } of NETS) { const x = (x0 + x1) / 2, hx = (x1 - x0) / 2, y = DECK - NET.down;
+    out.push({ x, y: y - .2, z: MID + side * (NET.from + NET.out) / 2, hx, hy: .1, hz: (NET.out - NET.from) / 2 + .1 }, { x, y: y + NET.rim / 2, z: MID + side * (NET.out + .16), hx, hy: NET.rim / 2, hz: .12 });
+    for (const e of [x0, x1]) out.push({ x: e, y: y + .55, z: MID + side * (NET.from + NET.out) / 2, hx: .08, hy: .65, hz: (NET.out - NET.from) / 2 + .2 }); }
+  return out;
+}

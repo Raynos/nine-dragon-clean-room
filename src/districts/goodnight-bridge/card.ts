@@ -1,0 +1,31 @@
+// D22, Goodnight Bridge, levels 19 and 20: Tsui, who has planned every fight of the show for twenty years.
+//
+//   Shape      the back of a steel arch, 20 m wide, 88 m over the start square. Nothing beside it and nothing under it.
+//   Moving     from shelter to shelter: through the red gate house, over a gap without a house, into a low hall between steel fins, and round
+//              behind the stalls along the outer edge.
+//   Light      from below. Shing's giant screen hangs under the edge on the square's side and shines up on railings, bellies and washing.
+//   Landmark   the lit studio with its round office, over the hall. One sees it from the square.
+//   Trade      what the show needs: furniture, wigs, masks, painted cloth, lamps. And seats, cushions and tea for who comes to see it.
+//   Runs it    Tsui, 49, knee pads, a pencil behind her ear. She knows what he will do before he does it.
+//   People     joiners, wig makers, painters, lamp hands; actors on their break; whoever lives in the homes on the bridge.
+//   Trouble    strong and practised. He may come early, the map warns him.
+//   Only here  half of the furniture is balsa and half is oak, painted the same. One breaks in a fight, the other holds him.
+//   Sound      wind over an open edge, the deck's hum, the show from below, a saw.
+import type { Card } from '../../zone/city/district';
+import type { Mark } from '../../../pages/one/types';
+import { DECK, EAST, FROM, MID, NET, SQUARE, TO, WARD, WARDS, WEST, spot } from './where';
+const RAD = Math.PI / 180, mark = (x: number, q: number, turn: number): Mark => { const [a, y, z] = spot(x, q, .05); return { at: { x: a, y, z }, facing: turn * RAD }; };
+export const card: Card = {
+  id: 'goodnight-bridge', number: 22, name: 'Goodnight Bridge',
+  box: { min: { x: FROM - .4, y: 300, z: -76 }, max: { x: 56, y: 392, z: -46 } },
+  walk: [{ min: { x: FROM, y: DECK - 2, z: MID - NET.out - .3 }, max: { x: TO + .4, y: 362, z: MID + NET.out + .3 } }],
+  ways: [
+    // the homes in the west and in the east are not dressed yet: no folder has these names
+    { ...mark(FROM + .3, 0, WEST), wide: 6.7, high: 6.4, to: 'goodnight-bridge-west' }, { ...mark(TO + .1, 0, EAST), wide: 20, high: 5.2, over: 8, to: 'goodnight-bridge-east' },
+    { ...mark(WARDS.x, WARDS.q + .5, WARD), wide: 2.3, high: 3, over: 6, to: 'white-wards' },
+  ],
+  // the plain gate house, the homes beside it, stalls, frames and studio. The deck stays the city's
+  covers: [{ min: { x: -67, y: DECK + .02, z: -71.7 }, max: { x: -50.4, y: 368, z: -50 } }, { min: { x: -34.6, y: DECK + .02, z: -70.6 }, max: { x: 34.5, y: 392, z: -50.6 } }],
+  stops: { stop: 'Goodnight Bridge' },
+  spots: { stop: mark(-47.6, -2.6, EAST), rise: mark(-46, 0, EAST), gap: mark(-42, 0, SQUARE), edge: mark(-42, 9, SQUARE), hall: mark(-31, 0, EAST), window: mark(-5.6, 8.7, SQUARE), wards: mark(WARDS.x, -8.9, WARD), east: mark(31, 0, WEST), gate: mark(-62, 0, EAST) },
+};

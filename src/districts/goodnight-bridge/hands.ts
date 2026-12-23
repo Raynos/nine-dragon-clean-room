@@ -1,0 +1,34 @@
+// What people have put on the bridge, out of the art sets: what is made here for the show, and what those need who come to see it. `q` is metres off the
+// middle line, plus towards the square; the turn is in degrees, 0 looks towards the square.
+import * as THREE from 'three/webgpu';
+import { PROPS, openProps } from '../../look/catalogue/catalogue';
+import { LANE_PROPS, openLane } from '../../look/catalogue/lane';
+import { STREET, THEATRE, openStreet, openTheatre } from '../../look/catalogue/red-door';
+import { WEST_MARKET, openWestMarket } from '../../look/catalogue/west-market';
+import type { Props } from '../../look/catalogue/catalogue';
+import { Green } from '../../look/green/green';
+import { DECK, MID } from './where';
+
+export type Hand = readonly [name: string, x: number, q: number, turn: number, up?: number];
+const N = 180, E = 90, W = -90;
+export const HANDS: readonly Hand[] = [
+  // the gap: what has to be tied down stands at the kerbs in the lee, seats look at the drop
+  ['market-bench', -48.6, 8.6, 0], ['market-bench', -37.2, -8.6, N], ['spotlight', -35.2, -7.6, 60], ['rope-coils', -36.4, 7.9, 10], ['poster-stand', -49.4, -3.6, 60],
+  // under the first frames: the show's bill, clothes on the way to the actors, a drum
+  ['costume-rail', -31, 5.1, 4], ['poster-stand', -28, 3.2, W], ['drum', -26.6, -3.1, 0], ['masks', -23.9, -3.55, 0, .7], ['costume-chest', -20.2, 3.2, N], ['costume-chest', -19.2, 3.15, 172], ['crowns', -17.4, -3.3, 0], ['red-stool', -15, 2.9, 0], ['red-stool', -14.2, 3, 30], ['make-up-mirror', -12.7, -3.2, 0],
+  // the window: seats for those who look down at the square
+  ['market-bench', -9.4, 7.7, 0], ['market-bench', -3.2, 7.7, 0], ['red-stool', -6.2, 7.6, 0], ['spotlight', -10.6, 5, 30],
+  ['shadow-screen', 3.6, -3.2, 0], ['folding-screen', 8.2, 3.2, N], ['folding-screen', 9.6, 3.1, 176], ['pipa', 13.6, -3.1, 0], ['erhus', 14.6, -3.1, 10], ['red-robe', 19.4, -3.7, 0, 1], ['blue-robe', 20.4, -3.7, 0, 1], ['costume-rail', 24.6, 3.1, N], ['round-table', 28.4, 2.7, 0], ['stool', 27.6, 2.7, 0], ['stool', 29.2, 2.7, 0], ['spotlight', 32.2, -3.3, E],
+];
+const SOFT = new Set(['poster-stand', 'rope-coils', 'red-robe', 'blue-robe', 'pipa', 'erhus', 'masks', 'stool', 'red-stool']);
+const SIZES = { ...PROPS, ...WEST_MARKET, ...LANE_PROPS, ...STREET, ...THEATRE } as unknown as Readonly<Record<string, { size: readonly number[] }>>;
+export const handStops = (): { at: [number, number, number]; half: [number, number, number]; turn: number }[] => HANDS.filter(([n]) => !SOFT.has(n)).map(([n, x, q, turn, up = 0]) => { const [w = 1, h = 1, d = 1] = SIZES[n]!.size; return { at: [x, DECK + up, MID + q], half: [w / 2, h / 2, d / 2], turn }; });
+/** one mesh for each set and each 32 m; a pause after every few pieces */
+export async function hands(all: readonly Hand[] = HANDS): Promise<THREE.Mesh[]> {
+  const out: THREE.Mesh[] = []; let since = performance.now(); const breath = async (): Promise<void> => { if (performance.now() - since > 5) { await new Promise((r) => { setTimeout(r, 16); }); since = performance.now(); } };
+  for (const [facts, open] of [[WEST_MARKET, openWestMarket], [LANE_PROPS, openLane], [PROPS, openProps], [STREET, openStreet], [THEATRE, openTheatre]] as const) {
+    const tiles = new Map<number, Hand[]>(); for (const h of all) if (h[0] in facts) { const k = Math.floor(h[1] / 32); tiles.set(k, [...(tiles.get(k) ?? []), h]); } if (!tiles.size) continue;
+    const props = await (open as () => Promise<unknown>)() as Props<string>; for (const mine of tiles.values()) { const g = new Green(); for (const [n, x, q, turn, up = 0] of mine) { g.at([x, DECK + .015 + up, MID + q], turn, () => { props.put(g, n); }); await breath(); } const m = props.mesh(g); m.castShadow = false; m.receiveShadow = true; out.push(m); await breath(); }
+  }
+  return out;
+}
