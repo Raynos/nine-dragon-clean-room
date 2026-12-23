@@ -3,6 +3,7 @@
 import type { Block } from '../../look/kit/block';
 import type { Paint, V3 } from '../../look/parts/shape';
 import { Shape } from '../../look/parts/shape';
+import { line } from '../../look/green/washing';
 import { facade } from '../../look/street/dress';
 import { dice } from '../../look/stand/street';
 import { IRON, OCHRE, RED, WOOD, mast } from './engine';
@@ -30,6 +31,8 @@ export const BARRELS: readonly V2[] = [[-228.1, -120.4], [-228.8, -120.9], [-238
 /** canvas on frames, sewn for the wheels, in the yard */
 export const SAILS: readonly V2[] = [[-239.8, -113.2], [-239.8, -115.6]];
 
+/** what hangs over the street: work shirts and towels, pegged at every corner because of the gusts */
+const WASH = ['shirt', 'towel', 'check', 'vest', 'towel', 'jacket'] as const;
 export function byHand(b: Block): void {
   const s = b.walls;
   for (const e of ENGINES) s.at([e.x, ROAD, e.z], e.turn, () => mast(s, e.n, e === FIVE));
@@ -50,7 +53,7 @@ export function byHand(b: Block): void {
   for (const [z, seed, wide] of [[-156, 11, 2.4], [-150.4, 23, 2.2], [-136.4, 37, 2.6]] as const) b.draw('stall', [-223.6, ROAD, z], -90, { seed, wide, out: .8 });
   for (const [name, x, z, turn, seed] of [['crates', -228.6, -148.4, 90, 3], ['basket', -228.5, -140.2, 0, 5], ['gas', -228.5, -133.8, 0, 2], ['pot', -228.6, -127, 0, 4], ['pot', -228.6, -122.2, 0, 7], ['cart', -237.4, -119.6, 80, 6], ['crates', -229.4, -108, 0, 8], ['pot', -223.9, -122.4, 0, 9], ['basket', -224.1, -131.2, 0, 10], ['gas', -229.5, -102, 0, 11], ['pot', -229.4, -104.6, 0, 12]] as const) b.draw(name, [x, ROAD, z], turn, { seed });
   // lines from the roofs to posts at the rail: washing on the short days, lanterns after dark
-  for (const [z, what] of [[-158, 'line'], [-151, 'lanterns'], [-142, 'line'], [-134.6, 'lanterns'], [-124, 'line']] as const) { const post: V3 = [-223.35, ROAD, z]; s.tube([post, [post[0], ROAD + 4.6, z]], .06, RED, 8, true); b.draw(what, [-229.1, ROAD + 5, z], 0, { seed: Math.round(-z), to: [5.7, -.5, 0], open: true }); }
+  for (const [z, what] of [[-158, 'line'], [-151, 'lanterns'], [-142, 'line'], [-134.6, 'lanterns'], [-124, 'line']] as const) { const post: V3 = [-223.35, ROAD, z]; s.tube([post, [post[0], ROAD + 4.6, z]], .06, RED, 8, true); if (what === 'lanterns') b.draw(what, [-229.1, ROAD + 5, z], 0, { seed: Math.round(-z), to: [5.7, -.5, 0], open: true }); else line(b.washing, b.walls, [-229.1, ROAD + 5, z], [-223.4, ROAD + 4.5, z], { seed: Math.round(-z), near: b.distant ? 0 : 1, only: WASH, smooth: .6 }); }
   for (const z of [-154.4, -144.9, -130, -101.8]) b.draw('lampPost', [z < -109 ? -223.5 : -224.5, ROAD, z], -90, { seed: Math.round(-z), open: true });
   for (const [x, z, k] of [[-233, -156, 0], [-234, -150, 1], [-232.6, -140, 1], [-235, -135, 0], [-233, -128, 0], [-232.4, -104, 1]] as const) b.draw(k ? 'cistern' : 'aerial', [x, 456.65, z], 20, { seed: Math.round(-x - z) });
 }

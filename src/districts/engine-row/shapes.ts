@@ -28,6 +28,6 @@ const solid = ({ yaw, ...b }: Flat): Solid => ({ tone: 'wall', ...b, rot: { x: 0
 export const shapes: Shapes = () => {
   const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); paving(look.wet);
   // (the kit's shop lamps are made for a narrow street: under this open sky they burn the walls white)
-  for (const l of lamps) if (l.kind !== 'lamp') l.power *= .5;
+  for (const l of lamps) if (l.kind !== 'lamp') l.power *= .25;
   return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hy > .5 && q.hx * q.hz > .2)], ground: { solids: [...own.map(solid), ...guards()] } };
 };

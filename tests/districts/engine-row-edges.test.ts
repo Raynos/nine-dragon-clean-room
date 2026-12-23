@@ -1,6 +1,6 @@
 // Nobody dies on Engine Row by a jump at a rail: along the whole edge, at its bends, over the parapets and on the gangway, tried with the real body.
 // And whoever opens the umbrella still leaves.
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { card } from '../../src/districts/engine-row/card';
@@ -9,7 +9,9 @@ import { HOUSES } from '../../src/districts/engine-row/plan';
 import { shapes } from '../../src/districts/engine-row/shapes';
 import { BACK, ENGINES, LIP, ROAD, by, type V2 } from '../../src/districts/engine-row/where';
 import { M } from '../../src/metrics';
-import { gateSolid } from '../../src/zone/city/edge';
+import { CARDS, settle } from '../../src/zone/city/district';
+import { Edge, closed, gateSolid } from '../../src/zone/city/edge';
+import { zone } from '../../src/districts/engine-row/zone';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
 
@@ -62,4 +64,11 @@ describe('the edge of Engine Row', () => {
     expect(fell).toEqual([]); expect(Number(tries({ x: -224.4, y: ROAD + .1, z: -125.45 }, Math.PI / 2, 'runs', 2.2).at.split(', ')[1])).toBeGreaterThan(452.5);
   }, 120_000);
   it('lets him leave with the umbrella open', () => { expect(Number(tries({ x: -225, y: ROAD + .1, z: -140 }, Math.PI / 2, 'jumps', 3, true).at.split(',')[0])).toBeGreaterThan(-221); }, 60_000);
+});
+
+afterEach(() => settle(() => false));
+it('opens after mission 6 and not before: every spot of it is inside, and both ways out are shut', () => {
+  const mine = () => CARDS.find((c) => c.id === card.id)!; settle((id) => /^m[1-5]$/.test(id)); expect(mine().open).toBeFalsy();
+  settle((id) => /^m[1-6]$/.test(id)); expect(mine().open).toBe(true); const e = new Edge([mine()]);
+  for (const [k, { at }] of Object.entries({ ...mine().spots, ...zone.spots })) expect(e.inside(at), k).toBe(true); expect(closed([mine()], () => true).length).toBe(2);
 });

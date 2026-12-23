@@ -22,4 +22,9 @@ export const people: People = {
     { id: 'carries', along: way([-226.2, -161], [-226.4, -150], [-226.4, -138], [-226.2, -126], [-225.6, -121]), carries: 'crate', pace: 1, voice: 'porter', dry: true, stops: [{ at: 0, secs: 8 }, { at: 4, secs: 10, facing: S }] },
     { id: 'keeper', along: way([-226.8, -119.4], [-233, -119.4], [-237, -117.2], [-236.8, -112]), pace: .7, voice: 'tiles', dry: true, stops: [{ at: 0, secs: 9, does: 'behind', facing: E * RAD }, { at: 3, secs: 14, does: 'up', facing: 60 * RAD }] },
   ],
+  // the others: before the corner shop's fruit, at the rail, and up and down the boards. None of them in the gust, at the brake or where the gang stands
+  crowd: { places: [
+    { does: 'stands', along: way([-228.1, -127.2], [-228.1, -122.8]), facing: W * RAD, many: 2 }, { does: 'stands', along: way([-223.9, -121.4], [-223.9, -118.2]), facing: E * RAD, many: 2 },
+    { does: 'walks', along: way([-226.9, -160], [-226.9, -146], [-226.6, -133], [-226.2, -122]), many: 2 },
+  ], phone: 3 },
 };

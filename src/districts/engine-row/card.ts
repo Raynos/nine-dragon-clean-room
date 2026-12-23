@@ -12,6 +12,7 @@
 //   Sound      the wheels, very low; canvas; iron that hums underfoot
 import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
+import { after } from './m6';
 import { BRAKE, LIP, ROAD } from './where';
 
 const RAD = Math.PI / 180, mark = (x: number, z: number, degrees: number, y: number = ROAD): Mark => ({ at: { x, y: y + .05, z }, facing: degrees * RAD });
@@ -25,7 +26,7 @@ export const card: Card = {
   ways: [{ at: { x: -225.6, y: ROAD, z: -163.2 }, facing: Math.PI, wide: 6, high: 4, over: 4, to: 'engine-row-north' }, { at: { x: LIP[0]!.at(-1)![0], y: ROAD, z: -125.5 }, facing: 90 * RAD, wide: 1.9, high: 3, over: 4, to: 'last-stair' }],
   // the city's houses, sheds and engines, which are drawn here anew. Its gangway and the feet of the engines stay as they are
   covers: [{ min: { x: -250.4, y: 449, z: -164 }, max: { x: -217, y: 490, z: -127 } }, { min: { x: -250.4, y: 449, z: -127.1 }, max: { x: -223.2, y: 490, z: -123.9 } }, { min: { x: -250.4, y: 449, z: -132.4 }, max: { x: -223.2, y: 490, z: -120 } }, { min: { x: -250.4, y: 449, z: -124 }, max: { x: -217, y: 490, z: -84 } }, { min: { x: -250.4, y: 457, z: -222 }, max: { x: -217, y: 490, z: -164 } }],
-  stops: { stop: 'Engine Row' },
+  after, stops: { stop: 'Engine Row' },
   spots: {
     rise: mark(-225.6, -146, 0), stop: mark(-224.6, -141, -90), row: mark(-225.6, -128.6, 0), brake: mark(BRAKE.x, BRAKE.z - .9, 0), yard: mark(-235.6, -118.4, 45), gust: mark(-226.9, -98, 180), south: mark(-228.2, -92.8, 180), gate: mark(-239.6, -106.4, -90),
   },
