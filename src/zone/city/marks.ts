@@ -20,5 +20,5 @@ settles(() => {
 });
 /** the nearest of them, for whoever was beaten at `at`. A floor up or down counts double */
 export const nearest = (at: { x: number; y: number; z: number }): Mark => { const far = ({ at: b }: Mark): number => Math.hypot(b.x - at.x, (b.y - at.y) * 2, b.z - at.z); return up.reduce((a, b) => (far(b) < far(a) ? b : a)); };
-/** where he comes in: there, or at the open spot nearest to it */
-export const FIRST: Mark = some ? nearest(HOME.at) : HOME;
+/** where he comes in: there, once the square is open, or else at the nearest place to get up. (Never asked of `nearest` alone: it knows only the places after a defeat) */
+export const FIRST: Mark = openSpots['dragon-gate/start'] ?? (some ? nearest(HOME.at) : HOME);

@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest';
 import { CARDS, FAR, NEAR, SPOTS, away, inside, seen, settle, settles, type Box, type Card } from '../../src/zone/city/district';
 import { closed } from '../../src/zone/city/edge';
-import { spot } from '../../src/zone/city/marks';
+import { FIRST, spot } from '../../src/zone/city/marks';
 
 const box: Box = { min: { x: 0, y: 0, z: 0 }, max: { x: 10, y: 5, z: 10 } };
 const piece = (x: number, hx: number) => ({ x, y: 2, z: 5, hx, hy: 1, hz: 1 });
@@ -40,4 +40,7 @@ test('a hall is not drawn from the deck over it, but is from the edge of a hole 
   const card = { unseen: [box, { min: { x: 7.5, y: 0, z: 0 }, max: { x: 20, y: 5, z: 10 } }] }, at = (x: number, y = 2.5): { x: number; y: number; z: number } => ({ x, y, z: 5 });
   expect(seen({}, at(5), true)).toBe(true); expect(seen(card, at(5), true)).toBe(false); expect(seen(card, at(-1), false)).toBe(true); expect(seen(card, at(5, 9), false)).toBe(true);
   expect(seen(card, at(0.5), true)).toBe(true); expect(seen(card, at(0.5), false)).toBe(false); expect(seen(card, at(8.7), true), 'where two boxes meet').toBe(false);
+});
+test('whoever comes into the city for the first time stands at the square\'s start, not where one gets up there after a defeat', () => {
+  const square = CARDS.find((c) => c.id === 'dragon-gate')!; expect(square.open).toBe(true); expect(FIRST.at).toEqual(square.spots.start!.at); expect(FIRST.at).not.toEqual(square.spots.rise!.at);
 });
