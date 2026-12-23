@@ -35,7 +35,7 @@ export function lines(wet: Shape, s: Shape): void {
 
 /** Where the road has been mended: metres along and across, how long and wide, and with what. Slate slabs that somebody had left over, and bricks laid flat */
 const MENDS: readonly (readonly [number, number, number, number, 'slate' | 'brick'])[] = [[10.4, -2.4, 1.9, 1.2, 'slate'], [17.6, .95, 1.3, .8, 'brick'], [25, -.62, 1.7, 1, 'brick'], [30.6, 2.5, 1.9, 1, 'slate'], [37, 2.35, 2.2, 1.3, 'brick'], [44, -2.7, 1.5, .9, 'slate'], [57.4, -.62, 1.2, .8, 'brick'], [62.6, 2.4, 1.8, 1, 'slate'], [69.4, -2.6, 2, 1.1, 'brick'], [82.4, 1, 1.4, .9, 'slate'], [90, 2.5, 2.1, 1.2, 'brick'], [98, -2.5, 1.7, 1, 'slate'], [105.6, -.62, 1.5, .9, 'brick']];
-const SLATE = [.5, .56, .66] as const, CLAY = [1.1, .5, .36] as const, BED: Paint = { scan: 'concrete-dark', tint: [.4, .37, .34], wet: .8, grime: 1 };
+const SLATE = [.42, .54, .76] as const, CLAY = [1.75, .62, .4] as const, BED: Paint = { scan: 'concrete-dark', tint: [.4, .37, .34], wet: .8, grime: 1 };
 export function mends(wet: Shape): void {
   const flat = (x0: number, z0: number, x1: number, z1: number, up: number, paint: Paint): void => wet.quad([x0, up, z1], [x1, up, z1], [x1, up, z0], [x0, up, z0], paint, { normal: [0, 1, 0] });
   for (const [k, [a, x, long, wide, kind]] of MENDS.entries()) {
@@ -60,7 +60,9 @@ const ENAMEL = painted([.05, .16, .13], { wet: .6, grime: .7 }), BULB = plain([1
 function shade(s: Shape, at: V3, power: number, reach: number): void { turned(s, at, [[.3, 0], [.31, .012], [.23, .1], [.08, .2], [.05, .3], [0, .31]], ENAMEL, 14); turned(s, [at[0], at[1] - .03, at[2]], [[0, 0], [.05, .015], [.06, .08], [.03, .15]], BULB, 8); s.lamp({ at: [at[0], at[1] - .16, at[2]], colour: [1, .74, .43], power, reach, kind: 'lamp' }); }
 /** The stair up the cliff behind the station: a lamp on a long flex over its foot and over each landing, so that one sees from the road that it goes up. Middles of the landings, and the underside each lamp hangs from (the city's group 3406) */
 const LANDINGS: readonly (readonly [number, number, number, number])[] = [[188.5, 250, -16.92, 252.88], [189.92, 253.33, -17.28, 259.54], [190.52, 260, -17.44, 266.21], [190.77, 266.66, -17.5, 272.88], [191.28, 273.33, -17.64, 279.54], [191.41, 280, -17.67, 286.21], [191.65, 286.66, -17.73, 292.88]];
-export function landings(s: Shape): void { for (const [x, y, z, top] of LANDINGS) { const up = Math.min(y + 2.75, top - .35); s.tube([[x, top, z], [x, up + .3, z]], .012, BLACK, 4); shade(s, [x, up, z], 52, 9); } }
+/** a lamp on a flex over a landing, from the underside above it (`top`) */
+export function lampOver(s: Shape, [x, y, z]: V3, top: number): void { const up = Math.min(y + 2.75, top - .35); s.tube([[x, top, z], [x, up + .3, z]], .012, BLACK, 4); shade(s, [x, up, z], 52, 9); }
+export function landings(s: Shape): void { for (const [x, y, z, top] of LANDINGS) lampOver(s, [x, y, z], top); }
 
 /** the bare end of the house beside the station: Tsang's posters under a lamp, coolers and pipes over them */
 export function bareWall(s: Shape): void {
@@ -70,10 +72,13 @@ export function bareWall(s: Shape): void {
   });
 }
 
-const LOOSE: Paint = { scan: 'plain', tint: [.3, .13, .085], wet: .25, grime: .9 }, MORTAR: Paint = { scan: 'concrete-stained', tint: [.42, .38, .33], wet: .5, grime: 1 };
+const LOOSE: Paint = { scan: 'plain', tint: [.3, .13, .085], wet: .25, grime: .9 }, MORTAR: Paint = { scan: 'concrete-stained', tint: [.42, .38, .33], wet: .5, grime: 1 }, COAT: Paint = { scan: 'plaster-mossy', tint: [1.05, .96, .82], wet: .3, grime: .8 };
 /** Where the plaster has come off a wall: rows of bricks with a ragged edge, `wide` and `tall` m round the origin, the wall behind them (z = 0) */
 export function bricks(s: Shape, wide: number, tall: number, seed: number): void {
-  const r = dice(seed), H = .085, L = .24, rows = Math.max(3, Math.round(tall / H)); for (let j = 0; j < rows; j++) {
+  const r = dice(seed), H = .085, L = .24, rows = Math.max(3, Math.round(tall / H));
+  // the undercoat round them, where only the paint and the top coat have come off: its edge is broken, no two pieces alike
+  const N = 22, rim = Array.from({ length: N }, (_, i): V3 => { const a = i / N * Math.PI * 2, far = .98 + r() * .5; return [Math.cos(a) * (wide / 2 + .05) * far, Math.sin(a) * (tall / 2 + .05) * far, .004]; }); for (let i = 0; i < N; i += 2) s.quad([0, 0, .004], rim[i]!, rim[i + 1]!, rim[(i + 2) % N]!, COAT, { normal: [0, 0, 1] });
+  for (let j = 0; j < rows; j++) {
     const v = (j + .5) / rows * 2 - 1, half = wide / 2 * Math.sqrt(Math.max(.05, 1 - v * v)) * (.72 + r() * .4), y = (j - rows / 2) * H, first = -half + (j % 2) * L / 2, n = Math.max(1, Math.round((half - first) / L)); s.box([first - .05, y - .012, 0], [first + n * L + .04, y + H - .004, .008], MORTAR, { skip: 'z' });
     for (let i = 0; i < n; i++) { const t = .75 + r() * .5, out = .014 + r() * .014; s.box([first + i * L, y, 0], [first + (i + 1) * L - .014, y + H - .014, out], { ...LOOSE, tint: [.3 * t, .13 * t, .085 * t] }, { skip: 'z' }); }
   }
@@ -81,7 +86,7 @@ export function bricks(s: Shape, wide: number, tall: number, seed: number): void
 /** The station's south wall, which one sees from the whole road: the plaster is off in four places, and rust has run down below the painting's lower corners */
 export const PAINTING = { at: [STATION.x0 + 2.36, STATION.y + 3.98, STATION.z1 + .045] as V3, turn: 0 } as const;
 export function oldWall(s: Shape): void {
-  const z = STATION.z1 + .022; for (const [x, y, wide, tall, seed] of [[.75, 7.95, 1.2, .8, 5], [5.45, 1.9, 1.3, .8, 8], [3.9, 9.1, .8, .5, 13], [.55, 1.7, .7, .6, 21]] as const) s.at([STATION.x0 + x, STATION.y + y, z], 0, () => bricks(s, wide, tall, seed));
+  const z = STATION.z1 + .022; for (const [x, y, wide, tall, seed] of [[.75, 7.95, .85, .55, 5], [5.45, 1.9, .8, .5, 8], [3.9, 9.1, .6, .4, 13], [.55, 1.7, .5, .4, 21]] as const) s.at([STATION.x0 + x, STATION.y + y, z], 0, () => bricks(s, wide, tall, seed));
   // (a lamp on an arm over the painting, or nobody sees it after sunset)
   const [px, py, pz] = PAINTING.at; s.tube([[px, py + 3.1, pz], [px, py + 3.5, pz + .5], [px, py + 3.5, pz + 1.1], [px, py + 3.3, pz + 1.3]], .022, BLACK, 6, true); shade(s, [px, py + 3, pz + 1.3], 30, 8);
 }
@@ -97,10 +102,22 @@ export function streaks(): THREE.Mesh {
   const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), P: N = positionWorld; m.colorNode = vec3(.018, .013, .01); m.opacityNode = (attribute('dark', 'float') as N).mul((mx_noise_float(vec3(P.x.mul(9), P.y.mul(1.6), 3)) as N).mul(.45).add(.8)).clamp(0, .8);
   const mesh = new THREE.Mesh(g, m); mesh.name = 'rain streaks on the station wall'; mesh.renderOrder = 1; return mesh;
 }
+const RED: Paint = { scan: 'plain', tint: [.387, .056, .036], wet: .4, grime: .7 }, CREAM: Paint = { scan: 'plain', tint: [.8, .59, .29], wet: .4, grime: .7 };
+/** a straight awning in stripes, its front edge in scallops: from the wall (z = 0) `out` m to the front and `down` m lower there */
+function striped(s: Shape, wide: number, out: number, down: number): void {
+  const n = Math.round(wide / .21), w = wide / n, top = (x0: number, x1: number, up: number, paint: Paint): void => { s.quad([x0, up - down, out], [x1, up - down, out], [x1, up, 0], [x0, up, 0], paint); s.quad([x1, up - down - .02, out], [x0, up - down - .02, out], [x0, up - .02, 0], [x1, up - .02, 0], { ...paint, wet: 0 }); };
+  for (let i = 0; i < n; i++) {
+    const x = -wide / 2 + w * i, paint = i % 2 ? CREAM : RED; top(x, x + w, 0, paint);
+    // (a scallop: half a round, as five points under its stripe, seen from both sides)
+    const y = -down, dip = (k: number): V3 => { const a = Math.PI * k / 6; return [x + w / 2 - Math.cos(a) * w / 2, y - .09 - Math.sin(a) * .1, out + .006]; }; s.quad([x, y - .09, out + .006], [x + w, y - .09, out + .006], [x + w, y, out + .006], [x, y, out + .006], paint); s.quad([x + w, y - .09, out], [x, y - .09, out], [x, y, out], [x + w, y, out], paint);
+    for (const [a, b, c, d] of [[0, 1, 5, 6], [1, 2, 4, 5], [2, 3, 3, 4]] as const) { const [e, f, g, h] = [dip(a), dip(b), dip(c), dip(d)]; s.quad(e, f, g, h, paint); s.quad(h, g, f, e, paint); }
+  }
+  for (const e of [-1, 1]) { const x = e * (wide / 2 - .03); s.tube([[x, -.03, 0], [x, -down - .03, out]], .016, BLACK, 5); s.tube([[x, -down - .6, 0], [x, -down * .75 - .03, out * .75]], .013, BLACK, 5); } s.tube([[-wide / 2, -down - .03, out], [wide / 2, -down - .03, out]], .016, BLACK, 5);
+}
 /** The news stand under an awning of its own, with three paper lanterns at its edge and a lamp on what lies there */
 export function kiosk(b: Block): void {
   const { at: [x, y, z], turn } = on(39.3, 5, .1), way = turn - 10; b.at([x, y, z], way, () => {
-    b.draw('awning', [0, 2.62, -.3], 0, { seed: 3, wide: 2.3 }); for (const e of [-.8, 0, .8]) b.walls.at([e, 1.98, 1.02], 0, () => lantern(b.walls, { size: .17, colour: [1, .5, .16] })); shade(b.walls, [0, 2.2, .45], 26, 5);
+    b.walls.at([0, 2.78, -.35], 0, () => striped(b.walls, 2.52, 1.45, .46)); for (const e of [-.8, 0, .8]) b.walls.at([e, 1.98, 1.02], 0, () => lantern(b.walls, { size: .17, colour: [1, .5, .16] })); shade(b.walls, [0, 2.2, .45], 26, 5);
   });
 }
 
@@ -117,16 +134,17 @@ export function pools(): THREE.Mesh {
   const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
   const seen: N = (Fn as N)(() => {
     const P: N = positionWorld, V: N = normalize(P.sub(cameraPosition)), ripple: N = vec3((mx_noise_float(P.mul(2.3)) as N).mul(.022), 0, (mx_noise_float(P.mul(2.3).add(17)) as N).mul(.022)), R: N = normalize(vec3(V.x, V.y.negate().max(.02), V.z).add(ripple));
-    const out: N = mix(vec3(.035, .035, .05), mix(vec3(.2, .115, .13), vec3(.05, .05, .065), smoothstep(.02, .5, R.y)), smoothstep(.25, -.15, R.x)).toVar();
-    // lamps: a round glow, drawn out upright as on real water
-    for (let i = 0; i < spots.length; i++) { const L: N = (list as N).element(i), to: N = L.xyz.sub(P), far: N = to.length(), d: N = to.div(far), side: N = d.x.mul(R.z).sub(d.z.mul(R.x)), up: N = d.y.sub(R.y); out.addAssign(vec3(1, .56, .22).mul(L.w).mul(exp(side.mul(side).mul(-2600).sub(up.mul(up).mul(120)))).mul(1.15)); }
+    const out: N = mix(vec3(.035, .035, .05), mix(vec3(.2, .115, .13), vec3(.05, .05, .065), smoothstep(.02, .5, R.y)), smoothstep(.25, -.15, R.x)).toVar(), glow: N = vec3(0, 0, 0).toVar();
+    // lamps: a small bright core and a faint tail drawn out upright, as on real water, and broken by the ripples
+    for (let i = 0; i < spots.length; i++) { const L: N = (list as N).element(i), to: N = L.xyz.sub(P), far: N = to.length(), d: N = to.div(far), side: N = d.x.mul(R.z).sub(d.z.mul(R.x)), up: N = d.y.sub(R.y); glow.addAssign(vec3(1, .56, .22).mul(L.w).mul(exp(side.mul(side).mul(-5200).sub(up.mul(up).mul(300))).mul(.8).add(exp(side.mul(side).mul(-1700).sub(up.mul(up).mul(26))).mul(.15)).add(exp(to.x.mul(to.x).add(to.z.mul(to.z)).mul(-.35)).mul(.12)))); }
+    // (a lamp also lies in the water below it wherever one stands, softly: the water is never quite still)
     // boards: the place where the look goes through each one's plane
     const board = (x: N, u: N, hu: number, v: N, hv: number, soft: number): N => step(0, x).mul(smoothstep(hu + soft, hu - soft, u.abs())).mul(smoothstep(hv + soft * 2, hv - soft * 2, v.abs()));
     const k: N = float(NAME.at[0]).sub(P.x).div(R.x.abs().lessThan(.001).select(.001, R.x)), q: N = P.add(R.mul(k)); out.addAssign(vec3(.34, .15, .065).mul(board(k, q.z.sub(NAME.at[2]), NAME.wide / 2, q.y.sub(NAME.at[1]), NAME.tall / 2, .25)));
     for (const z of BLADES.z) { const kz: N = float(z).sub(P.z).div(R.z.abs().lessThan(.001).select(.001, R.z)), w: N = P.add(R.mul(kz)); out.addAssign(vec3(.34, .15, .065).mul(board(kz, w.x.sub(BLADES.x), BLADES.wide / 2, w.y.sub(BLADES.y + BLADES.tall / 2), BLADES.tall / 2, .16))); }
     const bright: N = float(.1).add(float(.9).mul(max(float(1).sub(R.y), 0).pow(3))), edge: N = smoothstep(.08, .85, (attribute('deep', 'float') as N).add((mx_noise_float(P.mul(1.7)) as N).mul(.35)));
     // (seen flat, all of it together would be one pale sheet on the road)
-    return vec4(min(out, vec3(.3, .2, .14)).mul(bright), edge.mul(bright.mul(.55).add(.2).min(.7)));
+    const shine: N = glow.mul(smoothstep(-.35, .3, (mx_noise_float(vec3(P.x.mul(9), P.z.mul(15), 9)) as N)).mul(.75).add(.25)); return vec4(min(out, vec3(.3, .2, .14)).mul(bright).add(min(shine, vec3(.8, .46, .2))), edge.mul(bright.mul(.55).add(.2).add(shine.x.mul(.8)).min(.92)));
   })();
   m.colorNode = seen.rgb; m.opacityNode = seen.a; const mesh = new THREE.Mesh(g, m); mesh.name = 'water that stands on the road'; mesh.renderOrder = 2; return mesh;
 }
