@@ -30,7 +30,7 @@ export async function follows(from: Vec, goal: Vec, /** where he stops, if not a
     const to = r?.at ?? goal, d = Math.hypot(to.x - hero.pos.x, to.z - hero.pos.z) || 1, go = Math.min(d, .5), p = { x: hero.pos.x + (to.x - hero.pos.x) / d * go, y: hero.pos.y + (to.y - hero.pos.y) / d * go, z: hero.pos.z + (to.z - hero.pos.z) / d * go };
     // (he stands on what is under him there: within a step or two of where he was)
     const on = all.nearest(p, 1.2) ?? all.nearest(p, 2.2);
-    /* (a corner of the way itself half a metre on he may always take: on the turn of a steep stair the straight line across is none) */ if (on && (all.lineClear(hero.pos, on) || (gap(on, to) < .1 && gap(hero.pos, on) < 1))) hero.pos = on;
+    /* (a corner of the way itself half a metre on he may always take: on the turn of a steep stair the straight line across is none; and so with the next step, where a centimetre in the floors' file decides whether that line is clear) */ if (on && (all.lineClear(hero.pos, on) || (gap(on, to) < .1 && gap(hero.pos, on) < 1) || (gap(hero.pos, on) < 1.2 && (all.path(hero.pos, on)?.length ?? 9) <= 2))) hero.pos = on;
   }
   for (const id of nav.loaded) nav.drop(id);
   return { left: gap(hero.pos, goal), steps, names, at: hero.pos };

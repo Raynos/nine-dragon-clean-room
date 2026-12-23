@@ -1,32 +1,11 @@
-// Three things people have put up here: a kitchen on the planks at the head of the stair to the second row, where he eats; the mender's bench over it, on the third; and, on the second street, old
-// steps of the path tied across the flight that goes down to the yards, with a notice: nobody has been let down there since the houses stand on the path.
+// Two things people have put up here: a kitchen on the planks at the head of the stair to the second row, where he eats; and the mender's bench over it, on the third.
 import type { Veil } from '../../core/physics';
 import type { Solid } from '../../core/place';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { HEMP, IRON, lantern, lashing, luck, slack } from './houses';
-import { PATH, floorOf } from './where';
+import { floorOf } from './where';
 
-/** so many old steps are tied up there */
-const TAKEN = 7, Y = 331.25;
 const wood = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.35 * k, 1.08 * k, .82 * k], wet: .3, grime: .45 }), OLD: Paint = { scan: 'wood-dark', tint: [1.15, .9, .7], wet: .3, grime: .45 }, TIN: Paint = { scan: 'metal-flaking', tint: [.8, .84, .82], wet: .5, grime: .5 };
-
-/** where the steps are tied up: from x, to x, along which z, how high: from the rock to the flight that goes on up, on the landing before the first house */
-export const BAR = { x: [-177.9, -174.66], y: Y, z: -156.62, high: 2.35 } as const;
-export function bar(s: Shape): void {
-  const { x: [a, b], z, high } = BAR, posts = [a + .22, -175.95, b - .06];
-  for (const x of posts) { s.tube([[x, Y - .3, z], [x + .02, Y + high, z]], .062, wood(1.05), 8, true); s.tube([[x, Y + 1.5, z - .02], [x, Y - .1, z - 1]], .04, OLD, 6); }
-  // each step as long as the path is wide; two of them reach across it, one after the other, and hardly one lies level
-  for (let k = 0; k < TAKEN; k++) {
-    const y = Y + .2 + k * .29, c = luck('taken', k), lean = (luck('lean', k) - .5) * .16, from = k % 2 ? a + .05 : b - PATH.wide - .02, x0 = from + (c - .5) * .12, w = .115;
-    s.quad([x0, y - w, z + .1], [x0 + PATH.wide, y + lean - w, z + .1], [x0 + PATH.wide, y + lean + w, z + .1], [x0, y + w, z + .1], wood(.75 + c * .5)); s.quad([x0, y + w, z + .1], [x0 + PATH.wide, y + lean + w, z + .1], [x0 + PATH.wide, y + lean + w, z + .06], [x0, y + w, z + .06], wood(.9 + c * .4));
-    s.quad([x0 + PATH.wide, y + lean - w, z + .06], [x0, y - w, z + .06], [x0, y + w, z + .06], [x0 + PATH.wide, y + lean + w, z + .06], wood(.7 + c * .4));
-    for (const x of posts) if (x > x0 && x < x0 + PATH.wide) lashing(s, [x, y + lean * (x - x0) / PATH.wide, z + .02], .1, 2);
-  }
-  for (const y of [2.2, 1.95]) for (let i = 0; i < 2; i++) slack(s, [posts[i]!, Y + y, z], [posts[i + 1]!, Y + y, z], .13, .028, HEMP, 9);
-  s.box([-177.8, Y + 1.18, z + .12], [-175.82, Y + 1.7, z + .16], OLD, { bevel: .01 }); s.board({ id: 'no-way', at: [-177.75, Y + 1.21, z + .165], wide: 1.88, tall: .47, glow: 0 });
-  // a storm lamp on the post beside it, or nobody can read it under the stair
-  s.box([-175.6, Y + 1.72, z + .14], [-175.38, Y + 1.74, z + .3], OLD); lantern(s, [-175.57, Y + 1.46, z + .15], [-175.41, Y + 1.7, z + .29]); s.lamp({ at: [-175.7, Y + 1.62, z + .7], colour: [1, .68, .36], power: 9, reach: 4.5, kind: 'lamp' });
-}
 
 /** the kitchen: its counter's front looks out over the drop, he stands before it, and she cooks behind it */
 export const KITCHEN = { y: floorOf(1) + .03, front: -174.84, back: -175.42, z: [-122.3, -120.1], top: .94 } as const;
@@ -69,5 +48,4 @@ const lidOf = (K: Stall): Veil => { const x0 = K.back - 1.05, x1 = K.front + .5,
 export const stallLids = (): Veil[] => [KITCHEN, MENDER].map(lidOf);
 export const stallSolids = (): Solid[] => [
   ...[KITCHEN, MENDER].map((K): Solid => ({ x: (K.front + K.back) / 2, y: K.y + K.top / 2, z: (K.z[0] + K.z[1]) / 2, hx: (K.front - K.back) / 2 + .06, hy: K.top / 2, hz: (K.z[1] - K.z[0]) / 2 + .06, tone: 'wall' })),
-  { x: (BAR.x[0] + BAR.x[1]) / 2, y: BAR.y + BAR.high / 2, z: BAR.z, hx: (BAR.x[1] - BAR.x[0]) / 2, hy: BAR.high / 2, hz: .12, tone: 'wall' },
 ];

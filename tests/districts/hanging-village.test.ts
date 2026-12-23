@@ -14,7 +14,7 @@ import { roofLid } from '../../src/districts/hanging-village/houses';
 import { SECOND, STAIR, TERRACES, before } from '../../src/districts/hanging-village/second';
 import { HOUSES, PATH, PLATES, floorOf, topOf } from '../../src/districts/hanging-village/where';
 import { BEDS, NEAR, bedAt, rockAt, rockSolids } from '../../src/districts/hanging-village/rock';
-import { BAR, KITCHEN, MENDER, stallSolids } from '../../src/districts/hanging-village/stall';
+import { KITCHEN, MENDER, stallSolids } from '../../src/districts/hanging-village/stall';
 import { LINE_RACE } from '../../src/districts/hanging-village/line';
 import { finds, trouble, zone } from '../../src/districts/hanging-village/zone';
 import { eliteOf } from '../../src/zone/grounds';
@@ -124,14 +124,12 @@ test('both gangs stand on their row\'s floor with room round each man, away from
 test('the lad runs in the middle of the way all along the row', () => {
   const { x, z, yaw } = trouble.from!, [a, b] = trouble.ends; for (let l = a; l <= b; l += .2) { const px = x + .4 * Math.cos(yaw) + l * Math.sin(yaw), pz = z - .4 * Math.sin(yaw) + l * Math.cos(yaw); expect(free(0, px, pz), `${px.toFixed(2)} ${pz.toFixed(2)}`).toBe(true); for (const p of people.stands) if (Math.abs(p.at.y - floorOf(0)) < 1) expect(Math.hypot(p.at.x - px, p.at.z - pz), p.id).toBeGreaterThan(.4); }
 });
-test('what is hidden lies on boards, the kitchen leaves the stair free, and the steps tied up close the flight to the yards', () => {
+test('what is hidden lies on boards, and the kitchen leaves the stair free', () => {
   for (const { id, on } of finds.hidden) { const { x, y, z } = on!.at, f = y - .05; expect(f === BELOW ? BOARDS.some((b) => z > b.from + .3 && z < b.to - .3 && x < b.front - .25 && x > b.front - b.deep + .25) : free(rowAt(f), x, z) || beside(x, f, z), id).toBe(true); }
   // the mender's bench stands as the kitchen does, a floor higher; he has room before it, and a walker room between it and the rail
   const [stall, bench] = stallSolids(); expect(MENDER.y).toBeCloseTo(floorOf(2) + .03, 5); for (const name of ['bench', 'bench-keeper']) { const { at } = card.spots[name]!; expect(Math.abs(at.x - bench!.x) - bench!.hx, name).toBeGreaterThan(.3); expect(free(2, at.x, at.z), name).toBe(true); } expect(PLATES.find((p) => p.row === 2)!.front - .12 - bench!.x - bench!.hx).toBeGreaterThan(.85);
   expect(stall!.z - stall!.hz).toBeGreaterThan(-122.7); for (const name of ['noodles', 'noodles-keeper']) { const { at } = card.spots[name]!; expect(Math.abs(at.x - stall!.x) - stall!.hx, name).toBeGreaterThan(.3); expect(free(1, at.x, at.z), name).toBe(true); }
-  expect(KITCHEN.y).toBeCloseTo(floorOf(1) + .03, 5); const [down, up] = [STAIR.flights[1]!, STAIR.flights[2]!], h = STAIR.turns.wide / 2;
-  // from the rock's side to past the flight that goes down, and the one that goes on up stays free
-  expect(BAR.y).toBeCloseTo(STAIR.landings[1]!.y, 1); expect(BAR.x[0]).toBeLessThan(STAIR.landings[1]!.x - STAIR.landings[1]!.deep / 2 + .1); expect(BAR.x[1]).toBeGreaterThan(down.x + h); expect(BAR.x[1]).toBeLessThan(up.x - h); expect(BAR.z).toBeGreaterThan(STAIR.landings[1]!.z - .75);
+  expect(KITCHEN.y).toBeCloseTo(floorOf(1) + .03, 5);
 });
 test('the path comes down from the first street on to the second\'s lowest terrace, and from there it is level to every house and to the stair', () => {
   const { x: [, x], z: [z0, z1], n, rise, first, wide } = PATH, [low] = TERRACES, k = (low!.y - first) / rise, z = z0 + (z1 - z0) * k / (n - 1); expect(z > low!.from + 1.2 && z < low!.to, `${z}`).toBe(true); expect(x + wide / 2 < low!.front && x - wide / 2 > low!.front - low!.deep - .1).toBe(true);

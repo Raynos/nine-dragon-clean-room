@@ -12,7 +12,7 @@ import { washing } from './linen';
 import { growth, handline, rock, rockSolids } from './rock';
 import { SECOND, STAIR, secondRow, terraceRails } from './second';
 import { upper, upperSolids } from './upper';
-import { bar, kitchen, mender, stallLids, stallSolids } from './stall';
+import { kitchen, mender, stallLids, stallSolids } from './stall';
 import { dropEdges, greatRope, landingRails, path, plankRails, planks, ropeWork, stair, ties } from './way';
 import { HOUSES, LANDINGS, LOW, ROPES, ropeAt } from './where';
 
@@ -25,7 +25,7 @@ export const shapes: Shapes = () => {
   const near = Object.assign(new Block({ ground: YARD }), { leaves: b.leaves, washing: b.washing, awnings: b.awnings, goods: b.goods }), yard = near.walls; across(b); yards(near, yard);
   for (const h of HOUSES) house(h.row ? high : low, h, h.row === 0);
   for (const h of SECOND) house(second, h, h.row < 3); secondRow(second); stair(second, STAIR); deck(over); upper(over);
-  path(way); bar(way); kitchen(high); mender(high); handline(low); planks(way); stair(way); ropeWork(low); hangingWalk(low); ties(high); ROPES.forEach((_, i) => greatRope(ropes, i, 354));
+  path(way); kitchen(high); mender(high); handline(low); planks(way); stair(way); ropeWork(low); hangingWalk(low); ties(high); ROPES.forEach((_, i) => greatRope(ropes, i, 354));
   const cloth = washing(high, b.washing), green = growth(b.leaves);
   return { look: { shapes: { 'village-ropes': ropes, 'village-low': low, 'village-high': high, 'village-second': second, 'village-way': way, 'village-deck': over, 'village-across': b.walls, 'village-yards': yard }, rock: rock(324, 366, -172, -88), cloth, green, awnings: b.awnings, goods: b.goods, lens: [...HOUSES.map(roofLid), ...SECOND.map(roofLid), ...stallLids()] },
     lamps: [...low.lamps, ...high.lamps, ...second.lamps, ...way.lamps, ...over.lamps, ...yard.lamps, ...b.walls.lamps], solids: [], ground: { solids: [...solids(), ...rockSolids(), ...landingRails({ landings: LANDINGS }), ...landingRails(STAIR), ...HOUSES.map(galleryRail), ...SECOND.map(galleryRail), ...terraceRails(), ...deckSolids(), ...upperSolids(), ...plankRails(), ...dropEdges(STAIR), ...boards(), ...yardFloor(), ...stallSolids()] }, prints: [] };

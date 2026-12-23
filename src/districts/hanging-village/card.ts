@@ -1,6 +1,7 @@
 // D16, the Hanging Village: wooden houses on a bare cliff, held by four ropes as thick as a man. There is no street here, only a path of planks before the
 // doors, and under the floors a second village for whoever dares to hang there. Bright, windy and quiet; the trade is rope, and Old Sze makes it.
 import type { Card } from '../../zone/city/district';
+import { YARDS } from '../cliff-stair/where';
 import { HANGS } from '../last-stair/where';
 import { BELOW } from './below';
 import { SECOND, before } from './second';
@@ -15,7 +16,9 @@ export const card: Card = {
   // after mission 6 the station knows it, and the map says how hard it is there
   open: true, stops: { stop: 'Hanging Village' },
   // from the topmost gallery over the bridge of planks, up to Engine Row
-  ways: [{ at: { x: HANGS.x, y: HANGS.y, z: HANGS.z }, facing: HANGS.facing, wide: HANGS.wide, high: 2.6, over: 2.4, to: 'last-stair' }],
+  ways: [{ at: { x: HANGS.x, y: HANGS.y, z: HANGS.z }, facing: HANGS.facing, wide: HANGS.wide, high: 2.6, over: 2.4, to: 'last-stair' },
+    // and down to the back yards, by the public stair to Kitchen Line
+    { at: { x: YARDS.x, y: YARDS.y, z: YARDS.z }, facing: YARDS.facing + Math.PI, wide: YARDS.wide, high: 2.4, to: 'cliff-stair' }],
   // the three rows, their stair and the boards under them; and the second street, from its terrace to its stair. The yards below it wait (stall.ts)
   walk: [{ min: { x: -181.5, y: BELOW - .6, z: -133.2 }, max: { x: -172.6, y: 367, z: -88.6 } }, { min: { x: -181.5, y: 330.6, z: -163 }, max: { x: -172, y: 367, z: -133 } }],
   box: { min: { x: -182, y: GOLD - 2, z: -172 }, max: { x: -165.4, y: 371, z: -86 } },
@@ -29,6 +32,8 @@ export const card: Card = {
     { min: { x: -181, y: 357, z: -125 }, max: { x: -171.5, y: 362.9, z: -117 } },
     // the back yards at the cliff's foot
     { min: { x: -177.6, y: GOLD - 1, z: -162 }, max: { x: -164.2, y: 331, z: -85.2 } }, { min: { x: -187, y: GOLD - 1, z: -92.8 }, max: { x: -174.3, y: GOLD + .3, z: -62 } },
+    // and the plain shacks there, with what lies on their roofs
+    { min: { x: -186.6, y: GOLD - 1, z: -80.6 }, max: { x: -174.6, y: 328.4, z: -67.6 } }, { min: { x: -170.2, y: GOLD - 1, z: -70.8 }, max: { x: -164.6, y: 328.4, z: -65.4 } }, { min: { x: -190.8, y: GOLD - 1, z: -70 }, max: { x: -183.6, y: 328.4, z: -63.4 } }, { min: { x: -191.8, y: GOLD - 1, z: -79.6 }, max: { x: -185.6, y: 328.4, z: -73.3 } },
     // the second street and its stair
     { min: { x: -184.5, y: 326.6, z: -155.3 }, max: { x: -172, y: 367.5, z: -134.6 } }, { min: { x: -181, y: GOLD - 1.6, z: -163.2 }, max: { x: -172.4, y: 358, z: -154.9 } },
     // the plain huts on the roofs across the gap

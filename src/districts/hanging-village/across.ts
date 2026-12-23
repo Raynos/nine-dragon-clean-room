@@ -64,7 +64,8 @@ export function across(b: Block): void {
 /** A shed: its middle, along x and z, how high, degrees; `lit`: somebody is in */
 export interface Shed { x: number; z: number; wide: number; deep: number; high: number; turn: number; lit: boolean }
 export const SHEDS: readonly Shed[] = ([[-169.4, -132.2, 3.8, 3.8, 2.6, -7.7, 0], [-174.4, -137.3, 3.7, 3.5, 2.6, -3, 1], [-169, -142.5, 3.5, 3.4, 2.6, 2.8, 1], [-170.7, -112.3, 3.5, 4.4, 2.8, -6.3, 1], [-171.2, -107.4, 3.3, 4.3, 2.8, 3.9, 0],
-  [-171.7, -102.7, 3.1, 4.4, 5.4, -1.4, 1], [-172.3, -97.9, 3.7, 4.6, 5.4, -1.4, 0], [-173.1, -93.4, 4, 4.2, 2.6, -3.7, 1]] as const).map(([x, z, wide, deep, high, turn, lit]) => ({ x, z, wide, deep, high, turn, lit: !!lit }));
+  [-171.7, -102.7, 3.1, 4.4, 5.4, -1.4, 1], [-172.3, -97.9, 3.7, 4.6, 5.4, -1.4, 0], [-173.1, -93.4, 4, 4.2, 2.6, -3.7, 1],
+  /* on the ledge at the head of the public stair */ [-179.07, -77.82, 4.42, 3.99, 2.6, -1.7, 0], [-183.24, -75.47, 4.2, 3.3, 2.8, -9.4, 0], [-182.8, -70.78, 4.43, 3.95, 2.6, -13.3, 1], [-167.42, -68.15, 3.89, 3.29, 2.8, -9.4, 0], [-187.29, -66.65, 3.46, 4.03, 2.8, -15.7, 0], [-188.37, -76.29, 4.1, 3.69, 2.6, -6.4, 0]] as const).map(([x, z, wide, deep, high, turn, lit]) => ({ x, z, wide, deep, high, turn, lit: !!lit }));
 /** beds: the middle of each patch of three rows, 4 m wide */
 const BEDS: readonly V2[] = [[-168.4, -158.1], [-173.7, -152.9], [-168.6, -147.7], [-173.7, -89.9], [-178.6, -80], [-181.4, -73.5]];
 const EARTH: Paint = { scan: 'plain', tint: [.13, .095, .06], wet: .35, grime: .7 }, GROUND: Paint = { scan: 'concrete-stained', tint: [.5, .44, .36], wet: .75, grime: .9 }, SLAB: Paint = { scan: 'paving-slabs', tint: [.72, .68, .62], wet: .8, grime: .6 };
@@ -73,9 +74,9 @@ export function yards(b: Block, s: Shape): void {
   const g = b.leaves, y = YARD + .06;
   // trodden ground from the rock to the walls, and one row of slabs down the middle, from the path's foot to the last shed
   const flat = (x0: number, x1: number, z0: number, z1: number, h: number, by: Paint): void => s.quad([x0, h, z1], [x1, h, z1], [x1, h, z0], [x0, h, z0], by, { uv: [[x0, -z1], [x1, -z1], [x1, -z0], [x0, -z0]] });
-  for (let z = -170; z < -86; z += 6) flat(-178.5, z > -100 ? -167 : -163.4, z, Math.min(-84, z + 6), y, GROUND);
+  for (let z = -170; z < -86; z += 6) flat(z > -93 ? -184 : -178.5, z > -100 ? -167 : -163.4, z, Math.min(-84, z + 6), y, GROUND);
   // (the far end lies 1 cm higher in the city: 4 cm up, and over the whole of its slab)
-  for (let z = -86; z < -62; z += 6) flat(-186.5, z < -78 ? -174.6 : -166.6, z, z + 6, y + .04, GROUND);
+  for (let z = -86; z < -62; z += 6) flat(-186.5, z < -78 ? -174.6 : z < -70 ? -166.6 : -168.6, z, z + 6, y + .04, GROUND);
   for (let z = -160.5; z < -118; z += 1.05) s.box([-171.9 + luck('slab', z * 10) * .12, y, z], [-171 + luck('slab', z * 10 + 1) * .12, y + .04, z + .98], SLAB, { skip: 'y' });
   SHEDS.forEach((d, i) => shed(b, s, d, i));
   for (const [i, [x, z]] of BEDS.entries()) for (const k of [-1.5, 0, 1.5]) {
