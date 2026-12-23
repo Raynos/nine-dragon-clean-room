@@ -1,0 +1,39 @@
+# Do players who come back get into the city? tools/open-saves.mjs, on any commit. The publish job asks the same before it publishes.
+# Started by hand:   gh workflow run saves.yml -f commit=145e37196
+name: Open the saves
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: The game of this commit. The tool and the saves are the newest ones
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tool
+          sparse-checkout: tools
+      - uses: actions/checkout@v4
+        with:
+          path: game
+          ref: ${{ inputs.commit }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+        working-directory: game
+      - run: npx vite build --config vite.pages.config.ts --outDir ../site/next --logLevel warn
+        working-directory: game
+      - run: node --input-type=module -e "import { readFileSync, writeFileSync } from 'node:fs'; import { atTheRoot } from './game/tools/front-door.ts'; writeFileSync('site/index.html', atTheRoot(readFileSync('site/next/one/index.html', 'utf8')).html)"
+      - run: node tool/tools/open-saves.mjs site
