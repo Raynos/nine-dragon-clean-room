@@ -16,6 +16,7 @@ const STILL: RigState = { chains: 0.3, passing: -1 };
 const rigs = new WeakMap<object, { rig: YiuRig; of: Yiu | null }>();
 export default worldBoss({
   id: ID, name: 'Mrs Yiu', closed: true, body: YIU_BODY, reach: 3, greets: true, floor: [7, 1.1], level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  learns: { hook: 'Turn her hook aside with the blade, then cut while the floor is heavy.', butt: 'She drives the butt of the hook at whoever stands too close: dodge it.', weight: 'When the cable squeals, get away from the open side.', brake: 'While the platform falls, hold the parry until the brake bites.' },
   ground(o, { at, facing }) {
     // (the platform's own +x is the open side, to her right as she looks along it; its -z is the side one comes from)
     const rig = new YiuRig({ x: -0.52, z: PLACE.ahead }, PLACE.gate), has = { rig, of: null as Yiu | null }; rigs.set(o, has); rig.group.position.set(at.x + Math.sin(facing) * PLACE.ahead, at.y, at.z + Math.cos(facing) * PLACE.ahead); rig.group.rotation.y = facing + Math.PI; o.game.scene.add(rig.group); o.game.light.edge?.on(rig.group);

@@ -11,16 +11,17 @@ import { ring } from '../combat/ring';
 vi.mock('../../src/yard/parts', () => ({ partsOf: () => Promise.resolve(undefined) }));
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
 async function place(o: { visit?: Visit; greets?: true; open?: boolean; closed?: true } = {}) {
-  const s = shelf(), visit = o.visit ?? new Visit(new City(s), s), r = await ring({ at: { x: 0, y: 50, z: 6 } }), asked: Asked[] = [], talks: string[] = []; let offers: readonly Offer[] = [], marks = 0, prizes = 0, given = 0, now: { p: Playing; then?: (h: 'done' | 'lost') => void } | null = null; const again = new Set<Foe>(), put: unknown[] = [], ends: string[] = [];
+  const s = shelf(), visit = o.visit ?? new Visit(new City(s), s), r = await ring({ at: { x: 0, y: 50, z: 6 } }), asked: Asked[] = [], talks: string[] = []; let offers: readonly Offer[] = [], marks = 0, prizes = 0, given = 0, now: { p: Playing; then?: (h: 'done' | 'lost') => void } | null = null; const again = new Set<Foe>(), put: unknown[] = [], ends: string[] = [], notes: string[] = [];
   const zone = {
+    mmo: { note: (n: { text: string }) => { notes.push(n.text); } },
     fight: r.fight, visit, haul: { level: 5, again, prize: () => { prizes++; }, gives: () => { given++; } }, offers: (all: readonly Offer[]) => { offers = all; }, marks: (all: readonly unknown[]) => { marks = all.length; },
     near: (at: { x: number; z: number }, d: number) => Math.hypot(at.x - r.hero.pos.x, at.z - r.hero.pos.z) <= d, plays: (p: Playing, then?: (h: 'done' | 'lost') => void) => { if (now) return false; now = { p, then }; return true; },
     game: { hero: r.hero, light: {}, wears() {}, talk: (id: string) => { talks.push(id); return { hands: 'none', tick: () => 'done', stop() {} }; }, put: (m: unknown) => { put.push(m); }, marks: { him: { at: { x: 0, y: 50, z: 0 }, facing: 0 }, 'him-in': { at: { x: 0, y: 50, z: 6 }, facing: 0 } } },
   } as unknown as Zone;
-  const part = worldBoss({ id: 'him', name: 'Him', body: {} as never, level: () => 5, ...(o.greets ? { greets: o.greets } : {}), ...(o.closed ? { closed: o.closed } : {}), ...(o.open === undefined ? {} : { open: () => o.open! }), stands: (a) => { asked.push(a); return { foe: r.fight.spawn('cleaver_boy', a.level, { ...a.mark.at }, { committed: true, nav: a.nav }), wears: { group: {} as never, draw() {} }, end: () => { ends.push('end'); } }; } });
+  const part = worldBoss({ id: 'him', name: 'Him', learns: { slash: 'Turn it aside.', shove: 'Step back.' }, body: {} as never, level: () => 5, ...(o.greets ? { greets: o.greets } : {}), ...(o.closed ? { closed: o.closed } : {}), ...(o.open === undefined ? {} : { open: () => o.open! }), stands: (a) => { asked.push(a); return { foe: r.fight.spawn('cleaver_boy', a.level, { ...a.mark.at }, { committed: true, nav: a.nav }), wears: { group: {} as never, draw() {} }, end: () => { ends.push('end'); } }; } });
   const run = part.begin(zone) as Running | undefined; await Promise.resolve(); await Promise.resolve();
   const ticks = async (secs: number): Promise<void> => { for (let t = 0; t < secs; t += 1 / 20) { run?.tick?.(1 / 20); const n = now; if (n && n.p.tick(1 / 20) !== 'on') { now = null; n.p.stop(); n.then?.('done'); } if (t < 0.2) await Promise.resolve(); } };
-  return { r, visit, asked, talks, run, ticks, put, again, ends, get word() { return offers[0]?.word; }, press: () => { offers[0]!.press(); }, get marks() { return marks; }, get prizes() { return prizes; }, get given() { return given; }, get plays() { return !!now; } };
+  return { r, visit, asked, talks, run, ticks, put, again, ends, notes, get word() { return offers[0]?.word; }, press: () => { offers[0]!.press(); }, get marks() { return marks; }, get prizes() { return prizes; }, get given() { return given; }, get plays() { return !!now; } };
 }
 type There = Awaited<ReturnType<typeof place>>;
 const wins = (t: There): void => { t.visit.beatHead('him'); t.asked[t.asked.length - 1]!.beaten(); };
@@ -31,6 +32,10 @@ describe('a head of a district', () => {
   });
   it('beats him: he gets up at the way in, and is met with the other word by somebody a little kinder', async () => {
     t.press(); await t.ticks(0.2); t.r.fight.remove(t.r.fight.foes[0]!); await t.ticks(0.2); expect(t.put.length).toBe(1); expect(t.asked.map((a) => a.tries)).toEqual([0, 1]); expect(t.word).toBe('Fight Him'); expect(t.ends.length).toBe(1); t.press(); await t.ticks(0.2); expect(t.talks).toEqual(['him/before', 'him/again']);
+  });
+  it('tells him from the third defeat on what cost him most', async () => {
+    const loses = async (...by: readonly (readonly [string, number])[]): Promise<void> => { t.press(); await t.ticks(0.2); const foe = t.r.fight.foes[0]!; for (const [id, amount] of by) t.r.fight.emit({ type: 'hurt', tell: { foe, attack: { id } }, amount } as never); t.r.fight.remove(foe); await t.ticks(0.2); };
+    await loses(['slash', 5], ['shove', 3]); await loses(['shove', 6]); expect(t.notes).toEqual([]); await loses(['slash', 1]); expect(t.notes).toEqual(['Step back.']); await loses(['slash', 9]); expect(t.notes).toEqual(['Step back.', 'Turn it aside.']); await loses(['a blow without a word', 90]); expect(t.notes.length).toBe(2);
   });
   it('is beaten: once a sure piece and his last word, then nothing until half an hour is over and nobody looks', async () => {
     t.press(); await t.ticks(0.2); const xp = t.visit.earner.person.xp; wins(t); expect([t.prizes, t.given, t.marks]).toEqual([1, 1, 0]); expect(t.visit.earner.person.xp).toBeGreaterThan(xp); await t.ticks(3); expect(t.talks).toEqual(['him/before', 'him/after']);

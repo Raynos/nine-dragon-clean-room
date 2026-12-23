@@ -30,16 +30,23 @@ export interface Head {
   /** or a floor of his own making, once its ground is in: null until then */ walks?(o: Zone, mark: Mark): GridNav | null;
   /** the lens of the fight a little otherwise (Playing.shot) */ shot?: Playing['shot'];
   /** further from his mark than so many metres for so many seconds, and one has left */ left?: { m: number; s: number };
+  /** What answers each of his blows, by its id, in one short sentence. Who has lost three times reads the one for the blow that cost him most */ learns?: Readonly<Record<string, string>>;
   /** what belongs to his place and is there with or without him */ ground?(o: Zone, mark: Mark): Running;
   stands(a: Asked): Stood;
 }
+/** after so many defeats he is told what he missed */
+const TOLD = 3;
 /** he never comes into being before somebody's eyes (m) */
 const UNSEEN = 55;
 
 class There implements Running {
   private is: Stood | null = null; private parts: Parts | undefined; private readonly ground: Running | undefined;
   private asked = false; private came = false; private over = false; private late = 0; private tries = 0; private lvl = 1; private spoke = false; private fights = false; private done = false; private won = false; private away = 0; private says = 0; private own: readonly Offer[] = [];
-  constructor(private readonly h: Head, private readonly o: Zone, private readonly mark: Mark) { this.ground = h.ground?.(o, mark); }
+  /** what each of his blows has cost him so far, since the last win */ private readonly cost = new Map<string, number>();
+  constructor(private readonly h: Head, private readonly o: Zone, private readonly mark: Mark) {
+    this.ground = h.ground?.(o, mark); o.fight.on((e) => { if (e.type === 'hurt' && this.fights && e.tell.foe === this.is?.foe) this.cost.set(e.tell.attack.id, (this.cost.get(e.tell.attack.id) ?? 0) + e.amount); });
+  }
+  private missed(): void { const [id] = [...this.cost].sort((a, b) => b[1] - a[1])[0] ?? [], text = id && this.h.learns?.[id]; if (text && this.tries >= TOLD) this.o.mmo.note({ type: 'say', text }); }
   private stands(): void {
     const { h, o, mark } = this, { game, fight, visit } = o; this.late = 0.25; this.clears(); makesRoom(game, mark.at, game.marks[`${h.id}-in`]);
     const nav = h.walks ? h.walks(o, mark) : floorRound(fight.phys, mark.at, ...(h.floor ?? [])); if (!nav) return;
@@ -69,11 +76,11 @@ class There implements Running {
     if (!this.asked && o.near(at, h.near ?? 40)) { this.asked = true; void Promise.all([partsOf(h.body, 'npc'), h.load?.(o)]).then(([p]) => { this.parts = p; this.came = !this.over; }).catch((e: unknown) => { console.warn(`${h.name} does not come:`, e); }); }
     if (this.done) {
       if (this.says > 0 && (this.says -= dt) <= 0 && !o.plays(o.game.talk(`${h.id}/after`))) this.says = 0.5;
-      if (this.says <= 0 && !o.near(at, UNSEEN) && o.visit.headBack(h.id) <= 0) { this.done = this.spoke = false; this.tries = 0; this.clears(); } return;
+      if (this.says <= 0 && !o.near(at, UNSEEN) && o.visit.headBack(h.id) <= 0) { this.done = this.spoke = false; this.tries = 0; this.cost.clear(); this.clears(); } return;
     }
     if (!this.is) { if (this.came && (this.late -= dt) <= 0) this.stands(); return; }
     // beaten by him: everybody was taken off the floor, and he stands there again
-    if (!o.fight.foes.includes(this.is.foe)) { this.tries++; const way = o.game.marks[`${h.id}-in`]; if (this.fights && way) o.game.put(way); this.stands(); return; }
+    if (!o.fight.foes.includes(this.is.foe)) { this.tries++; const way = o.game.marks[`${h.id}-in`]; if (this.fights && way) o.game.put(way); this.missed(); this.stands(); return; }
     this.away = h.left && this.fights && !o.near(at, h.left.m) ? this.away + dt : 0; if (h.left && this.away > h.left.s) this.stands();
   }
   draw(dt: number): void { this.ground?.draw?.(dt); this.is?.draw?.(dt); }
