@@ -1,0 +1,57 @@
+// Captain Yip's fight (src/one/m12/yip.ts), played by hands that see late and miss things, and by hands that only know one button.
+import { describe, expect, it } from 'vitest';
+import { Hand } from '../../src/combat/bot';
+import type { Action } from '../../src/core/input';
+import { Rng } from '../../src/core/rng';
+import { open, type Bout } from '../../src/kit/bout';
+import { block } from '../../src/kit/grey';
+import { M } from '../../src/metrics';
+import { WALK } from '../../src/one/m12/walkway';
+import { YIP, YipFight, type YipEvent } from '../../src/one/m12/yip';
+
+const { hx, near, far } = WALK, yard = { id: 'yip', level: 12, yard: () => ({ solids: [block(-hx - 0.5, hx + 0.5, -1, 0, far - 1, near + 1, 'floor'), block(-hx - 0.4, -hx, 0, 3, far - 1, near + 1), block(hx, hx + 0.4, 0, 3, far - 1, near + 1), block(-hx, hx, 0, 3, far - 0.5, far), block(-hx, hx, 0, 3, near, near + 0.5)], spawn: { x: 0, y: 0, z: near - 2 }, facing: Math.PI }) } as unknown as Bout;
+type Fight = Awaited<ReturnType<typeof bout>>;
+async function bout(seed: number, tries = 0) {
+  const s = await open(yard, seed), told: YipEvent[] = [], by: Record<string, number> = {}, hand = new Hand(), look = { yaw: 0, pitch: 0 }; let t = 0;
+  const w = new YipFight(s.fight, { at: WALK.at, doors: WALK.doors, gaps: WALK.gaps, tries, on: (e) => told.push(e) });
+  s.fight.on((e) => { if (e.type === 'hurt') by[e.tell.attack.id] = (by[e.tell.attack.id] ?? 0) + e.amount; if (e.type === 'scathed') by[e.what] = (by[e.what] ?? 0) + e.amount; });
+  return { ...s, w, told, by, hand, look, rng: new Rng(seed), get t() { return t; }, step() { hand.now += M.tick; s.fight.tick(hand, look); w.tick(); t += M.tick; }, count: (e: YipEvent['type']) => told.filter((x) => x.type === e).length };
+}
+interface Who { /** of her blows he answers */ heeds: number; /** s until he acts on what he sees */ late: number; /** how often he puts his weight into it at first; every time it sends him past her he does it less */ heavy: number; /** of the Turns he could do, he does */ turns: number; only?: Action }
+function player(b: Fight, o: Who): () => void {
+  const { rng, w, hand, hero } = b, seen = new Map<object, { how: 'miss' | 'parry' | 'dodge'; at: number }>(); let next = 0, bound = -1, does = false, since = -1;
+  return () => {
+    const act = w.foe.act, p = hero.pos, f = w.foe.pos, d = Math.hypot(p.x - f.x, p.z - f.z); b.look.yaw = Math.atan2(p.x - f.x, p.z - f.z); hand.move.x = hand.move.y = 0;
+    if (o.only) { if (d > 1.4) hand.move.y = 1; if (b.t > next) { hand.tap(o.only); next = b.t + 0.25; } return; }
+    if (w.leans) { if (bound < 0) { bound = b.t; does = rng.next() < o.turns; } if (does && b.t - bound > o.late * 0.6) hand.move.y = -1; return; } bound = -1;
+    if (act && !act.tell.struck) { let q = seen.get(act); if (!q) seen.set(act, (q = { how: rng.next() > o.heeds ? 'miss' : w.stage === 3 || rng.next() < 0.6 ? 'parry' : 'dodge', at: rng.range(0.07, 0.19) })); if (q.how !== 'miss' && act.tell.strikeAt - b.fight.time < q.at) { if (q.how === 'dodge') hand.move.x = 1; hand.tap(q.how as Action); q.how = 'miss'; return; } if (q.how === 'parry') return; }
+    // an arm is on its way: out of the gap
+    for (const g of w.wheels) if (g.state !== 'off' && Math.abs(p.z - g.at.z) < 0.9 && rng.next() < o.heeds) hand.move.y = d > 3 ? 1 : -1;
+    const soft = w.mind.open > 0.2; since = soft ? (since < 0 ? b.t : since) : -1;
+    if ((soft && b.t - since > o.late) || (w.stage < 3 && !act)) { if (d > 1.6) hand.move.y = 1; if (d < 2.4 && b.t > next) { hand.tap(rng.next() < o.heavy * 0.8 ** w.rode ? 'heavy' : 'attack'); next = b.t + rng.range(0.35, 0.9); } }
+  };
+}
+const played = async (seed: number, o: Who, tries = 0, secs = 240) => { const b = await bout(seed, tries), think = player(b, o); while (b.w.state === 'on' && b.t < secs) { think(); b.step(); } return b; };
+const WHO = { knows: { heeds: 0.95, late: 0.15, heavy: 0, turns: 1 }, new: { heeds: 0.6, late: 0.4, heavy: 0.3, turns: 0.6 }, clumsy: { heeds: 0.4, late: 0.6, heavy: 0.4, turns: 0.45 } } satisfies Record<string, Who>;
+async function table(who: keyof typeof WHO, many: number) {
+  const all = [];
+  for (let s = 1; s <= many; s++) { const t: number[] = []; let won = false, n = 0, b!: Fight; for (; n < 3 && !won; n++) { b = await played(s * 10 + n, WHO[who], n); won = b.w.state === 'won'; t.push(Math.round(b.t)); } all.push({ won, n, t, hp: Math.round((100 * Math.max(0, b.fight.fighter.hp)) / b.fight.fighter.maxHp), stage: b.w.stage, rode: b.w.rode, turned: b.w.turned, by: b.by, max: b.fight.fighter.maxHp }); }
+  console.log(`YIP ${who}: won 1st ${all.filter((a) => a.won && a.n === 1).length}, 2nd ${all.filter((a) => a.won && a.n === 2).length}, 3rd ${all.filter((a) => a.won && a.n === 3).length}, never ${all.filter((a) => !a.won).length}\n` + all.map((a) => JSON.stringify(a)).join('\n')); return all;
+}
+const share = (a: { won: boolean; n: number }[], by: number): number => a.filter((x) => x.won && x.n <= by).length / a.length;
+describe('Captain Yip', () => {
+  it('falls to whoever knows the Turn, and to somebody new and somebody clumsy within three tries', async () => {
+    const knows = await table('knows', 4), fresh = await table('new', 6), clumsy = await table('clumsy', 6);
+    expect(share(knows, 1)).toBeGreaterThanOrEqual(0.75); expect(share(fresh, 3)).toBeGreaterThanOrEqual(0.8); expect(share(clumsy, 3)).toBeGreaterThanOrEqual(0.6);
+  }, 240_000);
+  it.each(['attack', 'heavy', 'parry'] as const)('does not fall to %s alone', async (only) => { const b = await played(2, { ...WHO.knows, only }, 0, 90); expect(b.w.state).not.toBe('won'); }, 60_000);
+  it('sends him past her on his own heavy blow, shows it before, and lets him off twice', async () => {
+    const b = await bout(1); const f = b.w.foe.pos; while (b.w.rode < 3 && b.t < 40) { const p = b.hero.pos, d = Math.hypot(p.x - f.x, p.z - f.z); b.look.yaw = Math.atan2(p.x - f.x, p.z - f.z); b.hand.move.y = d > 2 ? 1 : 0; if (d < 2.6 && b.w.mind.rides && !b.w.foe.act && b.w.riding <= 0) b.hand.tap('heavy'); b.step(); }
+    const at = (e: YipEvent['type']): number => b.told.findIndex((x) => x.type === e); expect(b.w.rode).toBe(3); expect(at('gives')).toBeGreaterThanOrEqual(0); expect(at('gives')).toBeLessThan(at('rides')); expect(b.count('falls')).toBe(1);
+  }, 60_000);
+  it('never sends him off the walkway, from ten places along it and whichever way he strikes', async () => {
+    const b = await bout(4); for (let i = 0; i < 40; i++) { const z = WALK.far + 2 + ((i % 10) / 9) * (near - far - 4), a = (i * Math.PI) / 4 + 0.2, x = ((i % 3) - 1) * (hx - 0.7); Object.assign(b.w.foe.pos, { x, y: 0, z }); b.hero.teleport({ x: Math.max(-hx + 0.5, Math.min(hx - 0.5, x + Math.sin(a) * 1.4)), y: 0.05, z: z + Math.cos(a) * 1.4 }); b.fight.fighter.hp = b.fight.fighter.maxHp; b.step(); b.w.rides({ dx: -Math.sin(a), dz: -Math.cos(a) } as never); for (let k = 0; k < 70; k++) { b.step(); expect(Math.abs(b.hero.pos.x)).toBeLessThan(hx); expect(b.hero.pos.y).toBeGreaterThan(-0.2); expect(b.hero.pos.z).toBeGreaterThan(far); expect(b.hero.pos.z).toBeLessThan(near); } }
+  }, 60_000);
+  it('drags her thrust wide for the child, once', async () => { const b = await played(3, WHO.knows); expect(b.count('child')).toBe(1); expect(b.count('ball')).toBe(1); expect(b.count('kick')).toBe(1); expect(b.w.turned).toBe(YIP.turns); }, 60_000);
+  it('leaves nothing of itself behind', async () => { const b = await bout(1), was = b.fight.moves; expect(was).not.toBeNull(); b.w.stop(); expect(b.fight.moves).toBeNull(); expect(b.fight.foes).toHaveLength(0); }, 60_000);
+});
