@@ -13,7 +13,7 @@ import { street } from '../people';
 /** s that the end stays in the picture before the result; s on the same spot before the button for giving up comes; s that the one who has won goes on being seen */
 const REST = 1.3, STILL = 2, NAMES = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze' } as const;
 async function run(o: Zone, c: ChaseAt, shows: () => void): Promise<{ offer(): Offer | null; pins(): Mark[]; draw(dt: number): void; end(): void }> {
-  const { game, visit, mmo, haul } = o, ID = `chase ${c.id}`, saved = visit.file.hero.get(racesPart), clock = new DashClock(), look = await c.look(), total = along(c.way).at(-1)!; let now: Chase | null = null, blows = 0, was = ''; game.scene.add(look.group);
+  const { game, visit, mmo, haul } = o, ID = `chase ${c.id}`, saved = visit.file.hero.get(racesPart), clock = new DashClock(), look = await c.look(() => game.hero.pos), total = along(c.way).at(-1)!; let now: Chase | null = null, blows = 0, was = ''; game.scene.add(look.group);
   const shut = (): boolean => !!c.shut?.({ on: visit.quests.save.on, event: street.event });
   const taken = (): boolean => game.hero.people.length > 0 || shut(), state = (): string => `${taken()} ${now?.next ?? ''}`;
   o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });

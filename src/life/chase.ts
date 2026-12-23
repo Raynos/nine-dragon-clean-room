@@ -20,7 +20,7 @@ export interface ChaseAt {
   /** the way it goes, from corner to corner */ way: readonly Vec[];
   goals: readonly Goal[]; /** at every goal he has to be first, and not only at the last */ each: boolean;
   /** s in which the rival is at the end, for each medal; and so he has to be faster than that */ medals: Readonly<Record<Medal, number>>;
-  prize: BaseId; look(): Promise<RivalLook>;
+  prize: BaseId; /** `him`: where the player is, for somebody who looks at him */ look(him: () => Vec): Promise<RivalLook>;
   /** not now, something else needs the place: `on`, his side stories and the step each is at; `event`, what goes on in the street (src/zone/people.ts) */ shut?(now: { on: Readonly<Record<string, string>>; event: string | null }): boolean;
 }
 const OFF = 0.6, apart = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
