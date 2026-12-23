@@ -1,6 +1,7 @@
 // What the map of the whole city knows of the game: who is open, where he is, where the main quest goes on, and the travel stops. A stop is found by
 // walking up to it; from then on he comes back to it from any other stop, chosen on the map. Where stops are stands on the districts' cards (`stops`),
 // and for the free places of their own on the chart of the district they lie in (`within`): no place is named here.
+import { besideOf, postAt } from './stop-post';
 import { endStop, travelStop } from '../../look/things/stop';
 import type { City, Stop } from '../../mmo/state';
 import type { Mark } from '../../../pages/one/types';
@@ -25,9 +26,9 @@ export default {
         return [{ id: `${w.place}/${w.spot}`, name: w.name, district, at: w.at ? { x: w.at[0], z: w.at[1] } : middle(s), found: false, mark, place: w.place, spot: w.spot, left: w.left }];
       })),
     ];
-    const far = (m: Mark): number => Math.hypot(m.at.x - hero.pos.x, m.at.y - hero.pos.y, m.at.z - hero.pos.z), at = (): Known | null => known.find((s) => s.place === o.place && s.mark && far(s.mark) < NEAR) ?? null, open = [...new Set([...CARDS.filter((c) => c.open).map((c) => whole(c.id)), ...(o.places ?? []).flatMap((p) => districtOf(p) ?? [])])];
-    // (its post stands beside him as he comes out, the board the way he looks)
-    const here = known.flatMap(({ place, mark, left, name }) => (place === o.place && mark ? [{ ...mark, side: left ? -1.2 : 1.2, name }] : [])).map(({ at, facing, side, name }) => ({ at: [at.x - Math.cos(facing) * side, at.y, at.z + Math.sin(facing) * side] as const, turn: (facing * 180) / Math.PI, name }));
+    // (its post stands where it hides nothing from him as he comes out, the board the way he looks. In a place of its own: at his hand, for there is a wall behind him)
+    const here = known.flatMap(({ id, district, place, spot: by, mark, left, name }) => (place === o.place && mark ? [{ id, at: postAt(mark, place === 'city' ? besideOf(SHEETS[district]?.post, by.split('/').at(-1)!) : [left ? -1.2 : 1.2, 0]), turn: (mark.facing * 180) / Math.PI, name }] : []));
+    const far = (m: Pick<Mark, 'at'>): number => Math.hypot(m.at.x - hero.pos.x, m.at.y - hero.pos.y, m.at.z - hero.pos.z), at = (): Known | null => known.find((s) => s.place === o.place && s.mark && (far(s.mark) < NEAR || here.some((h) => h.id === s.id && far({ at: { x: h.at[0], y: h.at[1], z: h.at[2] } }) < NEAR))) ?? null, open = [...new Set([...CARDS.filter((c) => c.open).map((c) => whole(c.id)), ...(o.places ?? []).flatMap((p) => districtOf(p) ?? [])])];
     const posts = here.length ? await travelStop(here) : null; if (posts) game.scene.add(posts); const { phys } = fight.place, solid = posts && phys.addStatic(here.map(({ at: [x, y, z] }) => ({ x, y: y + 1.3, z, hx: 0.06, hy: 1.3, hz: 0.06 })));
     // (by the spot's own name: a stop of the city is called by its card's too)
     const since = ({ district, spot }: Known): string | true | undefined => SHEETS[district]?.known?.[spot.split('/').at(-1)!], knows = (s: Known): boolean => { const by = since(s); return by === true || (!!by && visit.quests.done(by)); };
