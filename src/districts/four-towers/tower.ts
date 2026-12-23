@@ -5,8 +5,8 @@ import type { Green } from '../../look/green/green';
 import { dice } from '../../look/stand/street';
 import { between, turned } from '../../look/things/make';
 import { hedge } from '../cloud-gardens/plants';
-import { A, B, COLUMN, COLUMNS, COLUMNS_B, LOBBY, RAFT } from './plan';
-import { ALABASTER, BRONZE, COVE, CRYSTAL, GLASS, GOLD, JADE, PALE, WALL, WARM } from './stone';
+import { A, B, COLUMN, COLUMNS, COLUMNS_B, LOBBY, OUT, RAFT } from './plan';
+import { ALABASTER, BAND, BRONZE, COVE, CRYSTAL, GLASS, GOLD, JADE, PALE, WALL, WARM } from './stone';
 
 /** where a face of a square house stands: 0 west to the road, 1 south, 2 east, 3 north; `out` from the middle. +x runs along it, +z looks out of it */
 const TURN = [-90, 0, 90, 180] as const;
@@ -21,7 +21,7 @@ function windows(s: Shape, half: number, floors: number, high: number, bays: num
   for (let f = 0; f < floors; f++) for (let i = 0; i < bays; i++) {
     // a home is two or three windows wide: what is lit is lit together
     const lit = Math.sin(seed * 7.3 + f * 3.7 + Math.floor((i + f) / 3) * 5.1) > .28, a = -half + i * w + .13, b = a + w - .26, y0 = f * high + .22, y1 = (f + 1) * high - .3, k = between(r, .8, 1.15);
-    s.quad([a, y0, -.35], [b, y0, -.35], [b, y1, -.35], [a, y1, -.35], lit ? { scan: 'plain', tint: [k, .64 * k, .36 * k], glow: .035, wet: .8 } : GLASS);
+    s.quad([a, y0, -.35], [b, y0, -.35], [b, y1, -.35], [a, y1, -.35], lit ? { scan: 'plain', tint: [k, .64 * k, .36 * k], glow: .02, wet: .8 } : GLASS);
     if (lit) { const c = a + (b - a) * between(r, .12, .3); s.quad([a, y0, -.3], [c, y0, -.3], [c, y1, -.3], [a, y1, -.3], { scan: 'plain', tint: [.5, .42, .32] }); }
     s.box([a, y0 + .92, -.3], [b, y0 + .97, -.24], BRONZE, { skip: 'zxX' });
   }
@@ -65,11 +65,26 @@ function columns(s: Shape, front: readonly number[]): void {
 function drum(s: Shape, r0: number, y0: number, r1: number, y1: number, by: typeof PALE, n = 32): void {
   for (let i = 0; i < n; i++) { const p = (q: number, k: number, y: number): V3 => [A.x + Math.sin(k / n * 6.2832) * q, y, A.z + Math.cos(k / n * 6.2832) * q]; s.quad(p(r0, i, y0), p(r0, i + 1, y0), p(r1, i + 1, y1), p(r1, i, y1), by); }
 }
+/** the ballroom itself: a round floor with nothing on it. Rings of pale and green stone, eight columns, the lifts behind gold in the middle */
+function hall(s: Shape, g: number): void {
+  const y = A.ball, ring = (r0: number, r1: number, up: number, by: typeof PALE): void => { for (let i = 0; i < 32; i++) { const p = (q: number, k: number): V3 => [A.x + Math.sin(k / 32 * 6.2832) * q, y + up, A.z + Math.cos(k / 32 * 6.2832) * q]; s.quad(p(r1, i), p(r1, i + 1), p(r0, i + 1), p(r0, i), by, { u0: i * .4, v0: r0 }); } };
+  ring(13, g + .5, .014, PALE); ring(12.4, 13, .014, BAND); ring(12.34, 12.4, .015, GOLD); ring(4.4, 12.34, .014, PALE); ring(4.34, 4.4, .015, GOLD); ring(2, 4.34, .014, BAND);
+  for (let i = 0; i < 32; i++) { const p = (q: number, k: number): V3 => [A.x + Math.sin(k / 32 * 6.2832) * q, A.lid - .02, A.z + Math.cos(k / 32 * 6.2832) * q]; s.quad(p(2, i), p(2, i + 1), p(g, i + 1), p(g, i), WALL); }
+  for (let i = 0; i < 8; i++) { const t = (i + .5) / 8 * 6.2832; s.at([A.x + Math.cos(t) * 11.2, y, A.z + Math.sin(t) * 11.2], -t * 180 / Math.PI, () => { s.box([-.78, 0, -.78], [.78, 9.5, .78], JADE, { skip: 'yY', bevel: .06 }); s.box([-.86, 0, -.86], [.86, .3, .86], GOLD, { skip: 'y', bevel: .02 }); s.box([-.86, 8.9, -.86], [.86, 9.1, .86], GOLD, { bevel: .02 }); }); }
+  for (const side of [0, 1, 2, 3] as const) face(s, side, 2.74, y, () => { s.box([-2.76, 0, -.1], [2.76, 9.5, 0], JADE, { skip: 'zyY' }); for (const x of [-1.35, 1.35]) { s.box([x - .85, .02, 0], [x + .85, 3, .05], GOLD, { skip: 'zy', bevel: .01 }); s.box([x - .012, .02, .05], [x + .012, 3, .056], BAND, { skip: 'z' }); } for (const x of [-2.5, 0, 2.5]) s.box([x - .12, 0, 0], [x + .12, 9.4, .08], ALABASTER, { skip: 'zyY' }); });
+  for (let i = 0; i < 4; i++) { const t = i / 4 * 6.2832, x = A.x + Math.cos(t) * 7.4, z = A.z + Math.sin(t) * 7.4; s.at([x, y - 1.2, z], 0, () => chandelier(s, 0, 8.6, 0)); s.box([x - .01, y + 8.3, z - .01], [x + .01, A.lid, z + .01], BRONZE, { skip: 'yY' }); s.lamp({ at: [x, y + 6, z], colour: WARM, power: 95, reach: 14, kind: 'room' }); }
+}
 /** the neck opens in four steps to the round floor; over it the ballroom, all glass and gold, lit from within, and its broad flat lid */
 function ballroom(s: Shape): void {
   for (const [i, r] of [13.3, 14.8, 16.3, 17.7].entries()) { const y = A.neck + i * 3, was = i ? [13.3, 14.8, 16.3][i - 1]! : 12.2; drum(s, was, y, r, y + .02, { ...ALABASTER, glow: .03 }); drum(s, r, y + .02, r, y + 2.7, WALL); drum(s, r + .06, y + 2.7, r + .06, y + 3, GOLD); }
-  const n = 32, g = A.r - .3; drum(s, g, A.ball, g, A.lid, { scan: 'plain', tint: [1, .68, .34], glow: .07, wet: .8 });
-  for (let i = 0; i < n; i++) { const t = i / n * 6.2832; s.at([A.x + Math.sin(t) * g, A.ball, A.z + Math.cos(t) * g], i / n * 360, () => { s.box([-.1, 0, -.05], [.1, 9.5, .26], GOLD, { skip: 'zyY' }); const w = Math.PI * g / n; for (const y of [1.1, 6.2]) s.box([-w, y - .05, 0], [w, y + .05, .12], GOLD, { skip: 'zxX' }); }); }
+  const n = 32, g = A.r - .3, lit = { scan: 'plain', tint: [1, .68, .34], glow: .022, wet: .8 } as const, night = { ...GLASS, tint: [.05, .06, .075] } as const;
+  // (glass seen from outside is the light within; from inside it is the dark gorge. Over the door to the bridge it begins higher up)
+  const pane = (a: V3, b: V3, y0: number, y1: number): void => { const p = (q: V3, y: number): V3 => [q[0], y, q[2]], back = (q: V3, y: number): V3 => [A.x + (q[0] - A.x) * .996, y, A.z + (q[2] - A.z) * .996]; s.quad(p(a, y0), p(b, y0), p(b, y1), p(a, y1), lit); s.quad(back(b, y0), back(a, y0), back(a, y1), back(b, y1), night); };
+  const rim = (k: number): V3 => [A.x + Math.sin(k / n * 6.2832) * g, 0, A.z + Math.cos(k / n * 6.2832) * g], over = A.ball + OUT.high;
+  for (let i = 0; i < n; i++) { const a = rim(i), b = rim(i + 1); if (i !== 7 && i !== 8) { pane(a, b, A.ball, A.lid); continue; } pane(a, b, over, A.lid); const z = i === 7 ? OUT.z1 : OUT.z0, t = (z - a[2]) / (b[2] - a[2]), m: V3 = [a[0] + (b[0] - a[0]) * t, 0, z]; if (i === 7) pane(a, m, A.ball, over); else pane(m, b, A.ball, over); }
+  for (const z of [OUT.z0 - .09, OUT.z1 + .09]) s.box([OUT.x - .3, A.ball, z - .09], [OUT.x + .3, over, z + .09], GOLD, { skip: 'yY', bevel: .015 }); s.box([OUT.x - .3, over, OUT.z0 - .18], [OUT.x + .35, over + .2, OUT.z1 + .18], GOLD, { bevel: .02 });
+  hall(s, g);
+  for (let i = 0; i < n; i++) { const t = i / n * 6.2832; s.at([A.x + Math.sin(t) * g, A.ball, A.z + Math.cos(t) * g], i / n * 360, () => { const door = i === 8, w = Math.PI * g / n; s.box([-.1, door ? OUT.high : 0, -.12], [.1, 9.5, .26], GOLD, { skip: 'yY' }); for (const y of door ? [6.2] : [1.1, 6.2]) s.box([-w, y - .05, 0], [w, y + .05, .12], GOLD, { skip: 'zxX' }); }); }
   drum(s, A.r + .3, A.ball - .35, A.r + .3, A.ball, COVE); drum(s, g, A.lid, A.r + .9, A.lid + .02, COVE); drum(s, A.r + .9, A.lid + .02, A.r + .9, A.top, GOLD); drum(s, A.r + .9, A.top, 9, A.top + .05, WALL);
 }
 /** what a tower stands on: the lobby and the columns round it */

@@ -5,7 +5,7 @@ import type { Shape, V3 } from '../../look/parts/shape';
 import { hedge } from '../cloud-gardens/plants';
 import { dice } from '../../look/stand/street';
 import { between, plain } from '../../look/things/make';
-import { A, BASIN, BENCHES, EDGE, HEDGED, RAFT, ROAD, STAIR, STAIR_B, STEPS, TREE, TREES, Y, edge, kerb } from './plan';
+import { A, BASIN, BENCHES, DOOR, EDGE, HEDGED, RAFT, ROAD, STAIR, STAIR_B, STEPS, TREE, TREES, Y, edge, kerb } from './plan';
 import { BAND, BRONZE, COVE, JADE, PALE, WALL, WARM } from './stone';
 
 /** Slabs 1.6 m long from the railing to the steps, a dark band along either side, and a fine line of bronze beside each */
@@ -21,6 +21,9 @@ export function paving(wet: Shape): void {
     for (let k = 0; k < 2; k++) { const m = between(r, .93, 1.06), u = (q: number, t: number): number => q + 2.2 + (ROAD.east - .34 - q - 2.2) * t; flat(u(b, k / 2), u(b, (k + 1) / 2), z0, z1, u(a, k / 2), u(a, (k + 1) / 2), { ...PALE, tint: [1.35 * m, 1.3 * m, 1.2 * m] }); }
     flat(ROAD.east - .34, ROAD.east - .3, z0, z1, ROAD.east - .34, ROAD.east - .3, BRONZE); flat(ROAD.east - .3, ROAD.east, z0, z1, ROAD.east - .3, ROAD.east, BAND);
   }
+  // (between the last band and the first step, and in the gap up to the garden wall)
+  wet.quad([ROAD.east, y, ROAD.to], [STEPS[1][0], y, ROAD.to], [STEPS[1][0], y, ROAD.from], [ROAD.east, y, ROAD.from], PALE, { u0: ROAD.east, v0: 0 });
+  wet.quad([STEPS[1][0], y, STAIR.from], [DOOR.x + .04, y, STAIR.from], [DOOR.x + .04, y, STAIR_B.to], [STEPS[1][0], y, STAIR_B.to], PALE, { u0: ROAD.east, v0: 0 });
   // the three steps and the platform before the lobby, with a line of light under each nosing
   for (const S of [STAIR, STAIR_B]) for (const [i, [x, top]] of STEPS.entries()) { if (!i) continue; const next = STEPS[i + 1]?.[0] ?? 140.1, was = STEPS[i - 1]![1];
     wet.quad([x, top + .012, S.to], [next, top + .012, S.to], [next, top + .012, S.from], [x, top + .012, S.from], PALE, { u0: x, v0: 0 });
