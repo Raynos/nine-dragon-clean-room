@@ -1,7 +1,7 @@
 // What of ours one stands on or bumps into: for the shapes, and for the test that flies through it.
 import type { Solid } from '../../core/place';
 import type { Soft } from '../../move/catches';
-import { ENGINE, NET, STREET, houseOf } from './where';
+import { BRIDGE, ENGINE, NET, STAIR, STREET, houseOf } from './where';
 
 /** The net along the cliff, from the engine house to where the street turns away, from the towers' feet to under the street. A step off the lip ends here */
 export const NETS = [
@@ -34,6 +34,10 @@ const rim = (x: number, z: number, long: number, y0: number, y1: number, out: nu
 const UNDER = STREET - .85, OVER = STREET + 9;
 export const rimsOf = (): Solid[] => [
   rim(161.7, -145.8, 65.2, NET - .1, OVER, 270), rim(164.2, -178.3, 5.2, NET - .1, OVER, 180), rim(165.5, -113.3, 7.8, NET - .1, UNDER, 0), rim(169.3, -123.2, 20, NET - .1, UNDER, 90), rim(168.4, -139.9, 2.2, NET - .1, UNDER, 180),
+  // the folding stair to the red bridge, from its second flight up: over its railings is the street, and nothing to land on. Open in the south at the top, to the bridge
+  rim(STAIR.x - 1.95, -130.25, 8.7, STREET + 3.6, STAIR.top + 10, 270), rim(STAIR.x + 1.95, -130.25, 8.7, STREET + 3.6, STAIR.top + 10, 90), rim(STAIR.x, -134.65, 4, STREET + 3.6, STAIR.top + 10, 180), rim(STAIR.x, -126.05, 4, STREET + 3.6, BRIDGE.top - 2.4, 0),
+  // and on both sides of the narrow piece from its top to the bridge
+  rim(170.56, -126.45, 1, BRIDGE.top - .1, STAIR.top + 10, 270), rim(172.24, -126.45, 1, BRIDGE.top - .1, STAIR.top + 10, 90),
   rim((END.x0 + END.x1) / 2, END.z, END.x1 - END.x0 + .1, STREET - .3, STREET + 18, 0), rim(END.x0, -100.7, 5, STREET - .3, OVER, 270),
   ...([[AROUND.x0 + .1, ENGINE.z, 270], [AROUND.x1 - .1, ENGINE.z, 90], [ENGINE.x, AROUND.z1 - .1, 0]] as const).map(([x, z, out]) => rim(x, z, out ? AROUND.z1 - AROUND.z0 : AROUND.x1 - AROUND.x0, HIGH - .1, HIGH + 13, out)),
   ...([[AROUND.x0, NEXT[0]], [NEXT[1], AROUND.x1]] as const).map(([a, b]) => rim((a + b) / 2, AROUND.z0 + .1, b - a, HIGH - .1, HIGH + 13, 180)),
