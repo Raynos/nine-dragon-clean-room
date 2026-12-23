@@ -1,0 +1,126 @@
+{
+ "macro": {
+  "gender": 1.0,
+  "age": 0.6,
+  "muscle": 0.35,
+  "weight": 0.2,
+  "height": 0.55,
+  "proportions": 0.75
+ },
+ "race": {
+  "asian": 1.0,
+  "caucasian": 0.0,
+  "african": 0.0
+ },
+ "skin": "old_asian_male",
+ "keep": 0.36,
+ "moves": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "browInnerUp"
+ ],
+ "skin_file": "old_lightskinned_male_diffuse2.png",
+ "views": {
+  "front": [
+   0,
+   0,
+   610,
+   857
+  ],
+  "quarter": [
+   615,
+   0,
+   1190,
+   857
+  ],
+  "side": [
+   1195,
+   0,
+   1836,
+   857
+  ]
+ },
+ "profile": [
+  -112,
+  68
+ ],
+ "marks": {
+  "cornea": [
+   1737,
+   330
+  ],
+  "wing": [
+   1752,
+   455
+  ],
+  "ear top": [
+   1445,
+   318
+  ],
+  "ear low": [
+   1478,
+   536
+  ],
+  "ear back": [
+   1370,
+   395
+  ],
+  "ear front": [
+   1500,
+   420
+  ]
+ },
+ "style": "short",
+ "hairline": 80,
+ "hairs": {
+  "brows": 2.2,
+  "brow length": 1.4,
+  "beard": 0.8,
+  "lash": 2.6
+ },
+ "neck": 60,
+ "ease": 9.0,
+ "nearer": {
+  "jowl": 8,
+  "top": 8,
+  "back": 10
+ },
+ "mirror": "whole",
+ "hair_seed": 120,
+ "forehead": [
+  15,
+  88
+ ],
+ "look": {
+  "grain": 0.9,
+  "dirt": 0.05,
+  "wet": 0.1,
+  "sun": 0.2,
+  "tired": 0.3,
+  "round": "collar",
+  "light": "lamp",
+  "hair": {
+   "root": [
+    0.3,
+    0.295,
+    0.285
+   ],
+   "tip": [
+    0.62,
+    0.61,
+    0.59
+   ]
+  }
+ },
+ "cards": true,
+ "bald": [
+  58,
+  50,
+  -31
+ ],
+ "hair_crop": 1.0,
+ "hair_height": 6
+}

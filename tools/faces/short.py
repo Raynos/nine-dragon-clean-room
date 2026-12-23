@@ -46,7 +46,9 @@ def grow(strips, person, skin, used, tree):
     rng = np.random.default_rng(person.get('hair_seed', 82))
     locks = Locks(strips, used, tree, rng)
     parted = person['style'] == 'parted'
+    bald = person.get('bald')
     crop = person.get('hair_crop', 0)  # clippered, combed forward from the crown
+    wave = person.get('hair_wave', 0)  # a hand's breadth long and wavy: how many mm a lock swings to each side
     project = scalp(skin[used])
     h = person['hairline']
     rim = np.array([[0,h,12], [23,h+2,10], [42,h-4,6], [51,42,0], [56,28,-12],
@@ -86,23 +88,31 @@ def grow(strips, person, skin, used, tree):
         if not parted:
             x,y,z = np.moveaxis(p,-1,0)
             depth += .72*np.sin(.29*x+.21*z) + .39*np.cos(.58*x+.36*y-.26*z)
+        if bald:  # up there nothing grows: [how high the hair reaches at the sides, and at the back]
+            x, y, z = np.moveaxis(p, -1, 0)
+            back = np.clip((-z - 60) / 60, 0, 1)
+            depth = np.minimum(depth, bald[0] + (bald[1] - bald[0]) * back + 2.2 * np.sin(.31 * x + .4) + 1.6 * np.sin(.47 * z) - y)
+            if len(bald) > 2:  # [.., and how far forward]
+                depth = np.minimum(depth, bald[2] - z + 2.6 * np.sin(.36 * y) + 1.4 * np.sin(.8 * y + 1))
         return depth
 
     def loft(p):
         x,y,z = np.moveaxis(p,-1,0)
         top = np.clip((y-22)/56,0,1)
         height = 3.9 + top*(person.get('hair_height',10)-3.9)
+        if wave:  # full at the sides too, over the ears, and flat again at the nape
+            height += (1-top)*np.clip((y+48)/40,0,1)*6*np.clip((-z-18)/30,0,1)
         if parted:
             height *= 1-.77*np.exp(-((x-36)/4.5)**2)*np.clip((z+98)/20,0,1)
         if crop:
             height *= .62
-        return height*np.clip((inset(p)+2)/16,.05,1)
+        return height*np.clip((inset(p)+2)/(30 if bald else 16),.05,1)
 
     # Recess the continuous undercoat beneath the overlapping locks.
     t = np.linspace(0,.997,25)[:,None,None]
     base,n = project(unroll(boundary(np.linspace(0,1,73))[None]*(1-t)))
     d = inset(base)
-    locks.append(base+n*(loft(base)*.46+.55)[...,None], n, np.clip((d-3)/9,0,1), FILL, 2, 3, shade=.87)
+    locks.append(base+n*(loft(base)*.46+.55)[...,None], n, np.clip((d-3)/(20 if bald else 9),0,1), FILL, 2, 3, shade=.87)
 
     seeds = MID+90*unit(rng.normal(size=(12000,3)))
     seeds = seeds[inset(seeds)>1][:2680]
@@ -111,6 +121,8 @@ def grow(strips, person, skin, used, tree):
     if not parted:
         # Scatter the fine roots across the edge rather than along one curve.
         edge_seeds += rng.normal(0,2.2,edge_seeds.shape)
+    if bald:
+        edge_seeds = edge_seeds[inset(edge_seeds) > -3]
     if parted:
         part = np.linspace(-90,6,170)
         q = np.stack([np.full_like(part,36),np.interp(part,[-90,-50,6],[92,97,58]),part],1)
@@ -148,12 +160,17 @@ def grow(strips, person, skin, used, tree):
         length = rand(16,23,len(p)) + np.clip((y-15)/43,0,1)*rand(19,24,len(p))
     if crop:
         length *= crop
+    if wave:
+        length *= 1.38
     length[count:] *= .72
     t = np.linspace(0,1,6)[None,:,None]
     q = p[:,None]+length[:,None,None]*t*tangent[:,None]
     q += cross[:,None]*np.sin(t*np.pi)*rand(-.78,.78,(len(p),1,1))
     if not parted:
         q += cross[:,None]*np.sin(2*np.pi*t)*rand(-1.6,1.6,(len(p),1,1))
+    if wave:  # neighbours swing together, so that the locks fall in waves and not as a fur
+        phase = (.055*x+.075*y-.06*z+.9*np.sin(.045*x-.03*z))[:,None,None]
+        q += cross[:,None]*(np.sin(phase+t*4.6)-np.sin(phase))*wave*np.clip(length/30,.3,1.2)[:,None,None]
     if parted:
         q[:,:,0] = np.where((sweep>.55)[:,None],36+side[:,None]*np.maximum(.65,side[:,None]*(q[:,:,0]-36)),q[:,:,0])
     q,n = project(q)
@@ -162,6 +179,9 @@ def grow(strips, person, skin, used, tree):
     if not parted:
         lift[count:] *= .66
     heights = .3+loft(q)*lift*(.44+.56*np.sin(t[:,:,0]*2.6)**.55)
+    if wave:  # and rise and fall with it
+        heights *= 1+.24*np.cos(phase[:,:,0]+t[:,:,0]*4.6)
+        heights += loft(q)*.45*t[:,:,0]**2*(rng.random((len(p),1))<.16)  # a tip here and there stands off
     w = rand(12,21,(len(p),1))*(.8+.28*top[:,None])
     w[count:] *= .58
     a = unit(np.cross(np.gradient(q,axis=1),n))
@@ -229,7 +249,7 @@ def grow(strips, person, skin, used, tree):
         kind = BABY if baby else (FULL,BODY,FULL,FINE,LOOSE)[i%5]
         fade = np.clip((d[i]+(1 if baby else -1))/(6 if baby else 10),0,1)
         if not parted:
-            fade = np.clip((d[i]+(4 if baby else -1))/(8 if baby else 14),0,1)
+            fade = np.clip((d[i]+(4 if baby else -1))/((8 if baby else 14)*(1.8 if bald else 1)),0,1)
         shade = .12+.8*rng.beta(.85,.85)
         if not parted:
             temple = np.clip((abs(x[i])-42)/18,0,1)*front[i]
@@ -240,7 +260,7 @@ def grow(strips, person, skin, used, tree):
         locks.ribbon(line, out, rand(11,16)*(1-.6*np.linspace(0,1,6)**2), (FULL,BODY,FINE)[k%3], shade=.2+.5*rng.random())
     if not parted:
         print('locks laid over bare patches', len(patches))
-    for i in range(count,count+310):
+    for i in range(count,min(count+310,len(p))):
         # Individual fine hairs soften the edge of the cut.
         line = q[i] + n[i]*heights[i,:,None]
         if inset(q[i,-1]) < -4 or (not parted and inset(q[i,0]) < -4):
