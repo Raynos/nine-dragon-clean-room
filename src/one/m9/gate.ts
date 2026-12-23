@@ -20,6 +20,18 @@ export const steelAt = (t: number): number => (t < GATE.slow ? STREET.tall - ((S
 export function fence(p: Vec, from: number): number | null {
   const { z, to, high, thick } = STREET.tables; return p.x > to + 0.25 || p.y > high - 0.12 || Math.abs(p.z - z) > thick ? null : z + (from >= z ? thick : -thick);
 }
+/** Puts him there, and with him the body that he meets walls with. (His `pos` alone is not enough: that body stays behind, and from then on he is stopped by walls that are not there) */
+interface Him { readonly pos: Vec; facing: number; carry(to: Vec, turned: number): void }
+const shift = (him: Him, x: number, z: number): void => { if (x !== him.pos.x || z !== him.pos.z) him.carry({ x, y: him.pos.y, z }, 0); };
+/** nobody gets through a gate that is down: he is put back */
+export function bars(him: Him, lets: boolean): void { const { pos } = him, g = STREET.gate; if (!lets && Math.abs(pos.x) < STREET.open + 0.2 && pos.z < g + 0.42 && pos.z > g - 1) shift(him, pos.x, g + 0.42); }
+/** What holds him while the gate is wound: the handle draws him to it, and the bars, her tables and the steel stop him. `side`: the side of the tables that he is on; it gives back the one he is on now */
+export function holdsHim(him: Him, rules: WindingGate, winds: boolean, side: number, dt: number): number {
+  const { pos } = him; if (winds) { const k = Math.min(1, dt * 7); shift(him, pos.x + (STREET.post.x + 0.1 - pos.x) * k, pos.z + (STREET.gate + 0.86 - pos.z) * k); him.facing = Math.PI; }
+  bars(him, rules.lets); const stop = fence(pos, side); if (stop !== null) shift(him, pos.x, stop); const now = stop === null ? pos.z : side;
+  // (nobody walks through steel that is down)
+  if (rules.steel < 1.9 && pos.z < STREET.steel + 0.55 && pos.y < STREET.foot.y + 1) shift(him, pos.x, STREET.steel + 0.55); return now;
+}
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
 
 export class WindingGate {
@@ -35,6 +47,11 @@ export class WindingGate {
     if (this.boy === 'missed') { if (flat(p, AT.boy) < GATE.boy && Math.abs(p.y - AT.boy.y) < 1) return 'boy'; if (this.lets) return null; }
     if (this.steel <= 0 && this.lets) return p.z < STREET.steel + 1.7 && p.y < STREET.foot.y + 1 ? 'hand' : flat(p, STREET.post) < GATE.near && this.high < GATE.top ? 'wind' : null;
     return flat(p, STREET.post) < GATE.near && p.y > -0.6 && this.high < GATE.top ? 'wind' : null;
+  }
+  /** where he is wanted next: at the bag, with the boy, at the handle, at the steel when it is down. Null: he need only wait */
+  get mark(): Vec | null {
+    if (this.bag === 'jammed') return AT.bag; if (this.boy === 'missed' && this.lets) return AT.boy; if (this.boy === 'follows') return { x: 0, y: 0, z: STREET.gate + 1.2 };
+    return this.steel <= 0 && this.lets ? { x: 0, y: STREET.foot.y, z: STREET.steel } : this.high < GATE.top ? STREET.post : null;
   }
   /** a press, for everything but the handle */
   press(p: Vec): void {

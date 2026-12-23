@@ -1,12 +1,12 @@
 // The sledge of mission 9, by somebody who heeds the word and by somebody who does nothing. And its last street: Lady Sung's collectors on their real ground, fought by an ordinary bot and a careless one, and the winding gate, by a quick hand and a slow one.
 import { describe, expect, it } from 'vitest';
 import type { Drift } from '../../pages/one/types';
-import { Bot, CARELESS, ORDINARY, type Skill } from '../../src/combat/bot';
+import { Bot, CARELESS, Hand, ORDINARY, type Skill } from '../../src/combat/bot';
 import { expectedTier } from '../../src/combat/balance';
 import { open, type Bout } from '../../src/kit/bout';
 import { M } from '../../src/metrics';
 import { Collectors, COMERS, MOST } from '../../src/one/m9/collectors';
-import { AT, fence, GATE, type GateEvent, steelAt, WindingGate } from '../../src/one/m9/gate';
+import { AT, fence, GATE, type GateEvent, holdsHim, steelAt, WindingGate } from '../../src/one/m9/gate';
 import { type Does, SledgeRun } from '../../src/one/m9/ride';
 import { STREET, street } from '../../src/one/m9/street';
 
@@ -70,4 +70,26 @@ describe('the coffin sledge', () => {
     for (const w of ['root', 'gap', 'bend']) expect(met).toContain(w);
   });
   it('knocks whoever does nothing about, and still brings him down', () => { const { run } = rides(false); console.log('SLEDGE nothing', Math.round(run.t), 's, hits', run.hits); expect(run.over).toBe(true); expect(run.hits).toBeGreaterThan(8); });
+});
+
+/** he himself, with the real ground under him: `to` is where he walks */
+async function walked(from: { x: number; z: number }) {
+  const s = await open({ id: 'gate', level: 9, yard: () => ({ solids: parts.ground.solids, spawn: { x: from.x, y: 0, z: from.z }, facing: Math.PI }) } as unknown as Bout, 1), rules = new WindingGate(), hand = new Hand(), look = { yaw: 0, pitch: 0 }; let side = from.z;
+  const go = (to: { x: number; z: number } | null, secs: number, winds = false): void => { for (let t = 0; t < secs; t += M.tick) { const p = s.hero.pos, far = to ? Math.hypot(to.x - p.x, to.z - p.z) : 0; hand.move.y = far > 0.2 ? 1 : 0; if (to && far > 0.2) look.yaw = Math.atan2(p.x - to.x, p.z - to.z); hand.now += M.tick; s.fight.tick(hand, look); const w = winds && rules.can(p) === 'wind'; rules.tick(M.tick, p, w); side = holdsHim(s.hero, rules, w, side, M.tick); } };
+  return { rules, go, at: s.hero.pos };
+}
+describe('he himself at the gate', () => {
+  it('winds it, and then walks down the stair to the steel and up again: walls stop him where they are, and nowhere else', async () => {
+    const { rules, go, at } = await walked({ x: 0, z: 11 });
+    // (into the table, which stops him, and round its end)
+    go({ x: 0, z: 4 }, 2); expect(at.z).toBeGreaterThan(STREET.tables.z); go({ x: 3.55, z: 9.4 }, 3); go({ x: 3.55, z: 7 }, 2); expect(at.z).toBeLessThan(STREET.tables.z - STREET.tables.thick);
+    // (into the bars, and then to the handle)
+    go({ x: 0, z: 1.2 }, 3); go({ x: 0, z: -3 }, 2); expect(at.z).toBeGreaterThan(STREET.gate + 0.4); go({ x: 1.75, z: 1 }, 2); go(null, 7, true); expect(rules.bag).toBe('jammed'); go({ x: 0, z: 1.1 }, 1); rules.press(at); expect(rules.bag).toBe('cut');
+    go({ x: 1.75, z: 1 }, 2); go(null, 12, true); expect(rules.high).toBe(GATE.top); go({ x: 0, z: 1.1 }, 1.5); go({ x: 0, z: -14.4 }, 6); expect(at.y).toBeLessThan(STREET.foot.y + 0.1); expect(at.z).toBeLessThan(-14);
+    // (the steel, when it is down)
+    go(null, 40); expect(rules.steel).toBe(0); expect(rules.can(at)).toBe('hand'); go({ x: 0, z: -20 }, 2); expect(at.z).toBeGreaterThan(STREET.steel + 0.5); go({ x: 0, z: 1.4 }, 5); expect(at.y).toBeGreaterThan(-0.1); expect(at.z).toBeGreaterThan(1);
+  }, 60_000);
+  it('has a mark for whatever he is wanted at next', () => {
+    const g = new WindingGate(); expect(g.mark).toBe(STREET.post); g.bag = 'jammed'; expect(g.mark).toBe(AT.bag); g.bag = 'cut'; g.boy = 'missed'; expect(g.mark).toBe(STREET.post); g.high = GATE.top; expect(g.mark).toBe(AT.boy); g.boy = 'follows'; expect(g.mark!.y).toBe(0); g.boy = 'out'; expect(g.mark).toBeNull(); g.steel = 0; expect(g.mark!.z).toBe(STREET.steel);
+  });
 });
