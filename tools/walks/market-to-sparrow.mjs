@@ -24,7 +24,7 @@ export default [
   ['down', 200, async (w) => { await w.put([189.6, 104.05, 183], Math.PI, 3000); await go(w, 'down the stairwell to the bank', WELL.slice(1), 2); }],
   ['lane', 200, async (w) => {
     await w.put([189.4, FLOOR + .05, 181], -Math.PI / 2, 2500); if (!(await go(w, 'from the bank through the lane to its northern end', LANE))) return;
-    await w.p.keyboard.down('KeyW'); await w.wait(2500); await w.p.keyboard.up('KeyW'); const v = await w.is(); w.check('the northern gate holds him, and he is not set back', v.z > 42 && v.z < 48.5 && Math.abs(v.y - FLOOR) < .6, w.text(v));
+    await w.p.keyboard.down('KeyW'); await w.wait(2500); await w.p.keyboard.up('KeyW'); const v = await w.is(); w.check('the northern gate holds him, and he is not set back', (v.x - 128.44) * .656 + (v.z - 43.73) * .755 > 0 && (v.x - 133.45) * .792 - (v.z - 42.4) * .61 < 0 && v.z < 48.5 && Math.abs(v.y - FLOOR) < .6, w.text(v));
     await go(w, 'and back to the bank', [...back(LANE), [189.4, FLOOR, 181]]);
   }],
   ['up', 200, async (w) => { await w.put([189.4, FLOOR + .05, 181], Math.PI / 2, 2500); await go(w, 'from the bank up to Sparrow Town\'s first street', [...back(WELL), [189.2, 103.1, 188], [190.3, 103.1, 192.4]], 2); }],

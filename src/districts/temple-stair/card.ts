@@ -8,6 +8,8 @@ const spot = (x: number, y: number, z: number, degrees: number): Mark => ({ at: 
 export const card: Card = {
   id: 'temple-stair', partOf: 'coffin-row', number: 8, name: 'Coffin Row', open: true,
   box: { min: { x: -124.2, y: LOW - 3, z: -51.2 }, max: { x: -94.6, y: TOP + 8, z: -25 } },
+  // (the ledge up to the back stair's gate: the medicine yard's box reaches over it)
+  floor: [[-118.1, -41.2], [-118.1, -42], [-124.2, -42], [-119.5, -37.4], [-119.5, -25.1], [-94.7, -25.1], [-94.7, -41.2]],
   walk: [{ min: { x: -105, y: LOW - .6, z: -50.6 }, max: { x: -95, y: STREET + 4, z: -38 } }, { min: { x: -117.6, y: STREET - .6, z: -41 }, max: { x: -95, y: TOP + 6, z: -25.4 } }, { min: { x: -124, y: TOP - 1, z: -44.4 }, max: { x: -100, y: TOP + 6, z: -32 } }],
   // the stair with its homes, which are drawn here
   covers: stair,

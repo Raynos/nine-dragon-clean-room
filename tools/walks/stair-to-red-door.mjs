@@ -16,7 +16,7 @@ const ROAD = [[178, TOP, 13], [173, TOP, 9.5], [170.5, TOP, 3.5], [167.5, TOP, -
 /** one storey, from its upper landing over the gorge to the rock and on to the lower one: down by the flight at the city's side, and back by the other */
 const DOWN = Array.from({ length: 9 }, (_, i) => TOP - i * STOREY).flatMap((y) => { const [p, q] = y - STOREY < 208 ? [[134.13, -39.9], [132.04, -41.75]] : [[134.5, -40.33], [132.41, -42.17]]; return [[128.5, y, -37.7, .6], [q[0] + .55, y - STOREY / 2, q[1] - .6, .6], [p[0] + .55, y - STOREY / 2, p[1] - .6, .6], [130.6, y - STOREY, -35.9, .6]]; });
 /** the ledge, Red Door's gate and its terrace up to the stop */
-const LEDGE = [[130.5, LOW, -27.5], [131.6, LOW, -20], [134.5, LOW, -14.4], [141.5, LOW, -13.4], [150, LOW, -13], [154.6, LOW, -9.4], [157, LOW, -3.4], [160, LOW, 4.5], [163, LOW, 10], [166.5, LOW, 15], [169.5, LOW, 20.5], [166.5, LOW, 26], [162, LOW, 30], [157.5, LOW, 34], [158.5, LOW, 41.5], [161.5, LOW, 47], [165, LOW, 51.5], [170.1, LOW, 57.6]];
+const LEDGE = [[130.5, LOW, -27.5], [131.6, LOW, -20], [134.5, LOW, -14.4], [141.5, LOW, -13.4], [150, LOW, -13], [154.6, LOW, -9.4], [157, LOW, -3.4], [160, LOW, 4.5], [163, LOW, 10], [166.5, LOW, 15], [169.5, LOW, 20.5], [166.5, LOW, 26], [162, LOW, 30], [158, LOW, 35], [161.7, LOW, 42], [166, LOW, 50], [170.1, LOW, 57.6]];
 /** he sprints from `at` and leaps three times: how far he moved, his lowest, and where he is */
 async function run(w, at, facing) {
   await w.put(at, facing, 900); let far = 0, low = Infinity, v = {}; await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(150);

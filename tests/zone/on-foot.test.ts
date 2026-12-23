@@ -4,7 +4,7 @@
 import { expect, it } from 'vitest';
 import { CARDS, type Card } from '../../src/zone/city/district';
 
-const OWED: readonly string[] = ['black-streets', 'coffin-row', 'drowned-market', 'engine-row', 'first-station', 'foundry', 'foundry-rolls', 'red-door', 'riverside', 'sparrow-town', 'temple-stair', 'temple-street'];
+const OWED: readonly string[] = ['arch-foot', 'black-streets', 'coffin-row', 'drowned-market', 'engine-row', 'first-station', 'foundry', 'foundry-rolls', 'red-door', 'riverside', 'sparrow-town', 'temple-stair', 'temple-street'];
 const open = CARDS.filter((c) => c.open), to = (a: Card, b: Card) => (a.ways ?? []).filter((w) => w.to === b.id);
 /** the two walks round the New Tower's foot name no way: they run on into the bridges at both ends without a gate */
 const ROUND = ['letter-walk', 'tower-walk'], ENDS = ['new-tower', 'station-road-bridge'], runsOn = (a: Card, b: Card): boolean => (ROUND.includes(a.id) && ENDS.includes(b.id)) || (ROUND.includes(b.id) && ENDS.includes(a.id));
