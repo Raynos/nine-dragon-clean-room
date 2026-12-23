@@ -9,6 +9,7 @@ import { coils } from './coils';
 import { SOLID, hollow } from './hollow';
 import { STANDS, candles, props } from './props';
 import { shops } from './shops';
+import { holds } from './rail';
 import { AT, TURN } from './where';
 import { zone } from './zone';
 
@@ -17,5 +18,5 @@ const pause = (): Promise<void> => new Promise((done) => { setTimeout(done, 16);
 export async function load(_: Asked): Promise<Looks> {
   const shapes: Record<string, Shape> = {}; for (const [name, part] of Object.entries({ hollow, shops, coils, candles })) { const s = new Shape(); s.at([0, 0, 0], TURN, () => part(s)); shapes[name] = s; await pause(); }
   const moves = [new Ash(), new Smoke()], all = new THREE.Group(); all.add(...moves.map((m) => m.mesh), await props());
-  return { at: AT, zone, look: { shapes }, things: [all], lamps: Object.values(shapes).flatMap((s) => s.lamps), solids: [], ground: { solids: [...SOLID, ...STANDS].map(turned) }, draw: (dt, eye) => { for (const m of moves) m.draw(dt, eye); }, end: () => { for (const m of moves) m.dispose(); } };
+  return { at: AT, zone, look: { shapes }, things: [all], begin: holds, lamps: Object.values(shapes).flatMap((s) => s.lamps), solids: [], ground: { solids: [...SOLID, ...STANDS].map(turned) }, draw: (dt, eye) => { for (const m of moves) m.draw(dt, eye); }, end: () => { for (const m of moves) m.dispose(); } };
 }

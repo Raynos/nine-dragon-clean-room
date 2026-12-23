@@ -105,7 +105,7 @@ function urn(s: Shape): void {
   s.lamp({ at: [URN.q, 1.6, URN.s], colour: EMBER_LIGHT, power: 4, reach: 5, kind: 'lamp' });
 }
 /** a rail where the floor ends, the gorge under it */
-const RAIL = Array.from({ length: 16 }, (_, i): V3 => { const z = PIECE[0] - 1.4 + i * 3.2; return [edge(z) - 0.42, 0.16, z]; });
+const RAIL = Array.from({ length: 18 }, (_, i): V3 => { const z = PIECE[0] - 1.4 + i * 3.2; return [edge(z) - 0.42, 0.16, z]; });
 /** the evening comes in between the columns, blue */
 function evening(s: Shape): void { for (let i = 0; i + 1 < FRONT.length; i++) { const z = (FRONT[i]![1] + FRONT[i + 1]![1]) / 2; s.lamp({ at: [edge(z) - 0.2, 5.2, z], colour: [0.3, 0.5, 1], power: 13, reach: 9, kind: 'lamp' }); } }
 export function hollow(s: Shape): void {

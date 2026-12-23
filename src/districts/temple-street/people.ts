@@ -25,8 +25,8 @@ export const people: People = {
   ],
   rounds: [
     walk('brings-coils', [[-2.6, 5], [-2.6, 13], [-2.6, 19], [-2.5, 25.4]], 1, { carries: 'crate', stops: [{ at: 0, secs: 7 }, { at: 3, secs: 9 }] }),
-    walk('comes-to-mourn', [[-2.3, 1], [-2.6, 8], [-4.4, 13.2], [-6.4, 14.4]], 0.8, { carries: 'bag', stops: [{ at: 0, secs: 6 }, { at: 3, secs: 24, does: 'hears', facing: (TURN + ROCK) * RAD }] }),
+    walk('comes-to-mourn', [[-2.3, 5.2], [-2.6, 8.4], [-4.4, 13.2], [-6.4, 14.4]], 0.8, { carries: 'bag', stops: [{ at: 0, secs: 6 }, { at: 3, secs: 24, does: 'hears', facing: (TURN + ROCK) * RAD }] }),
     walk('along-the-rail', [[2.6, 6], [2.9, 13], [2.6, 20], [2.4, 25.6]], 0.75, { stops: [{ at: 0, secs: 10 }, { at: 2, secs: 14, does: 'rail', facing: (TURN + GORGE) * RAD }, { at: 3, secs: 8 }] }),
-    walk('planks', [[-2.3, 51], [-2.3, 45], [-2.2, 39.5]], 1.05, { carries: 'pole', hours: DAY, stops: [{ at: 0, secs: 8 }, { at: 2, secs: 8 }] }),
+    walk('planks', [[-2.4, 49.6], [-2.3, 45], [-2.2, 39.5]], 1.05, { carries: 'pole', hours: DAY, stops: [{ at: 0, secs: 8 }, { at: 2, secs: 8 }] }),
   ],
 };
