@@ -2,7 +2,7 @@
 //   whole      from its first beat to its last in one go
 //   forty      begun at `forty`, closed there and opened again out of its own save; on to the glide
 //   frame      the same at `frame`, to the mission's end, and what comes after it
-//   winchman   his fight by the player who sees only the screen (three tries): it should take 60 to 90 s
+//   winchman   his fight by the player who sees only the screen (up to four fights): it should take 60 to 90 s
 const KEYS = 'tests/one/m7-keys.ts';
 export const save = 'after-mission-6', brings = [KEYS], url = '?m=7&at=book';
 
@@ -28,15 +28,17 @@ export default [
   ['whole', 1150, async (w) => { if (await plays(w, 'end')) await after(w); }],
   ['forty', 420, async (w) => { if (await reopened(w, 'forty')) await plays(w, 'glide'); }],
   ['frame', 420, async (w) => { if (await reopened(w, 'frame') && await plays(w, 'end')) await after(w); }],
-  ['winchman', 420, async (w) => {
-    await w.open('?m=7&at=winchman'); await w.until((q) => q.phase === 'on' && q.beat === 'winchman', 40); const tries = []; let one = { secs: 0, low: 1e9, blows: 0, answers: 0, by: {} };
-    const ask = () => w.p.evaluate(() => { const o = window.one, to = o.playing?.to; return { beat: o.run.beat?.id, phase: o.run.phase, lost: o.events.filter((e) => e.type === 'lost').length, use: o.playing?.use?.()?.word ?? null, to: to ? { x: to.x, z: to.z } : null, foes: o.game?.fight.foes.filter((f) => f.alive).map((f) => `${f.kind.id} ${Math.round(f.hp)} of ${Math.round(f.maxHp)}`).join() }; });
-    let q = await ask(), lost = q.lost, from = Date.now(), first = 0; const close = (how) => { tries.push(how); w.say(`   try ${tries.length}: ${how} after ${((Date.now() - (first || from)) / 1000).toFixed(0)} s, fighting ${one.secs.toFixed(0)} s, health at its lowest ${one.low} of ${one.max}, struck ${one.blows}, answered ${one.answers}, hurt by ${JSON.stringify(one.by)}`); one = { secs: 0, low: 1e9, blows: 0, answers: 0, by: {} }; first = 0; from = Date.now(); };
-    while (w.left() > 30 && tries.length < 3) {
-      q = await ask().catch(() => q); if (q.lost > lost) { lost = q.lost; close('lost'); await w.until((v) => v.phase === 'on' && v.hp > 100, 15); continue; } if (q.beat !== 'winchman') { close('won'); break; } if (q.phase !== 'on') { await w.wait(100); continue; }
-      const s = await w.e.see(); if (s?.men.length || s?.signs.length) { first ||= Date.now(); const r = await w.e.fight(8); one.secs += r.secs; one.low = Math.min(one.low, r.low); one.max = r.max; one.blows += r.blows; one.answers += r.answers; for (const [k, h] of Object.entries(r.by)) one.by[k] = (one.by[k] ?? 0) + h; w.say(`   ${q.foes}`); continue; }
-      if (q.use) await w.key('KeyE', 90); else if (q.to && s && Math.hypot(q.to.x - s.x, q.to.z - s.z) > 0.6) await w.e.walk(q.to.x, q.to.z, 0.5, 2, { until: async () => (await w.e.see())?.men.length > 0 }); else { await w.e.turn(0.4); await w.wait(150); }
+  ['winchman', 540, async (w) => {
+    const ask = () => w.p.evaluate(() => { const o = window.one, to = o.playing?.to; return { beat: o.run.beat?.id, phase: o.run.phase, lost: o.events.some((e) => e.type === 'lost'), use: o.playing?.use?.()?.word ?? null, to: to ? { x: to.x, z: to.z } : null, foes: o.game?.fight.foes.filter((f) => f.alive).map((f) => `${f.kind.id} ${Math.round(f.hp)} of ${Math.round(f.maxHp)}`).join() }; }); const tries = [];
+    for (let i = 0; i < 4 && w.left() > 130; i++) {
+      await w.open('?m=7&at=winchman'); await w.until((q) => q.phase === 'on' && q.beat === 'winchman', 40); const one = { secs: 0, low: 1e9, blows: 0, answers: 0, by: {} }; let q = await ask(), how = 'not decided', end = 0; const from = Date.now();
+      while (Date.now() - from < 120_000) {
+        q = await ask().catch(() => q); if (q.lost) { how = 'lost'; break; } if (q.beat !== 'winchman') { how = 'won'; break; } if (q.phase !== 'on') { await w.wait(100); continue; }
+        const s = await w.e.see(); if (s?.men.length || s?.signs.length) { const r = await w.e.fight(4); one.secs += r.secs; if (r.low > 0) one.low = Math.min(one.low, r.low); one.blows += r.blows; one.answers += r.answers; for (const [k, h] of Object.entries(r.by)) one.by[k] = (one.by[k] ?? 0) + h; end = s.hp; continue; }
+        if (q.use) await w.key('KeyE', 90); else if (q.to && s && Math.hypot(q.to.x - s.x, q.to.z - s.z) > 0.6) await w.e.walk(q.to.x, q.to.z, 0.5, 2, { until: async () => (await w.e.see())?.men.length > 0 }); else { await w.e.turn(0.4); await w.wait(150); }
+      }
+      tries.push({ how, secs: Math.round(one.secs) }); w.say(`   try ${i + 1}: ${how}, fighting ${one.secs.toFixed(0)} s, health at its lowest ${one.low}, ${end} near the end, struck ${one.blows}, answered ${one.answers}, hurt by ${JSON.stringify(one.by)}${how === 'won' ? '' : `, ${q.foes}`}`);
     }
-    w.check('the fair player beats the winchman', tries.at(-1) === 'won', tries.join(', '));
+    const won = tries.filter((t) => t.how === 'won'); w.check('the fair player beats the winchman, in 60 to 90 s', won.length * 2 > tries.length && won.every((t) => t.secs >= 60 && t.secs <= 90), tries.map((t) => `${t.how} ${t.secs} s`).join(', '));
   }],
 ];
