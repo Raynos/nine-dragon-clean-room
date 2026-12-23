@@ -14,7 +14,7 @@ const one = (id, stop, far) => [id, 170, async (w) => {
     await w.wait(waits); const b = await skip(w); if (!w.check(`after ${waits / 1000} s of it Skip is there for a finger`, !!b && b.mine && b.w >= 36 && b.h >= 28, JSON.stringify(b))) return;
     await w.tap(b.x, b.y); await w.until(async () => !(await talks(w)), 3); w.check('one tap, and the talk is over', !(await talks(w)));
     await w.finger.down(1, 150, 260); await w.wait(100); await w.finger.move(1, 150, 200); await w.wait(300); const m = await w.p.evaluate(() => window.one.input.move); await w.finger.up(1); w.check('the stick is his again', Math.hypot(m?.x ?? 0, m?.y ?? 0) > 0.3, JSON.stringify(m));
-    if (waits === 300) await w.again(id);
+    if (waits === 300) await w.open(); // (the fight has begun)
   }
 }];
 export default [['opens', 120, (w) => w.open()], one('luk', 'west-market/stop', 2.4), one('tsang', 'station-road/travel', 3)];
