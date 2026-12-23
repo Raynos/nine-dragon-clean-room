@@ -237,7 +237,7 @@ export class SungFight {
   constructor(readonly fight: Fight, readonly o: SungSetup) {
     const n = o.tries ?? 0, ease = pick(SUNG.eases, n); this.gap = pick(SUNG.gap, n) + (o.bet === 2 ? SUNG.silent : 0);
     const attacks = [{ ...CUTS.row, wind: pick(SUNG.wind, n), mul: CUTS.row.mul * ease }, { ...CUTS.answer, mul: CUTS.answer.mul * ease }];
-    this.foe = fight.spawn('cleaver_boy', o.level ?? 9, o.at, { own: kindOf({ id: 'sung', name: 'Lady Sung', attacks, mind: (f, b) => (this.mind = new SungMind(f, b, this)) }), committed: true });
+    this.foe = fight.spawn('cleaver_boy', o.level ?? 9, o.at, { own: kindOf({ id: 'sung', name: 'Lady Sung', attacks, mind: (f, b) => (this.mind = new SungMind(f, b, this)) }), committed: true }); this.foe.warden = true; /* (the gold plate with the crown; it says no more about a lie than before) */
     this.before = fight.moves; this.lies = new Lies(this, fight.moves); fight.moves = this.lies; this.foe.wake();
     fight.on((e) => { if (this.gone) return; if (e.type === 'evade' && e.tell.foe === this.foe) this.mind.slipped(); else if (e.type === 'hurt' && e.tell.foe === this.foe) this.tell({ type: 'hers' }); });
     if (o.first === 'his') this.mind.offers(); else if (o.first === 'hers') this.mind.strikes();
