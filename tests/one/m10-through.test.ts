@@ -6,6 +6,6 @@ import { thinks10 } from './m10-player';
 import { through } from './m10-walks';
 
 it('goes from the hot floor to the shut gate in one go', { timeout: 170_000 }, async () => {
-  const r = await through(mission, 10, { thinks: thinks10 });
+  const r = await through(mission, 10, { thinks: thinks10, keys: true });
   const text = `THROUGH ${JSON.stringify(r.took)} tries ${JSON.stringify(r.tries)}`; console.log(text); expect(r.over, text).toBe(true); expect(r.order).toEqual(mission.beats.map((b) => b.id)); expect(r.done).toBe(true);
 });

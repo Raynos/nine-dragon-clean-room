@@ -3,7 +3,7 @@
 import type { Hand } from '../../src/combat/bot';
 import type { Action } from '../../src/core/input';
 import { thinks10 } from './m10-player';
-import { type Now, plain } from './m10-walks';
+import { eight, type Now, plain } from './m10-walks';
 import { thinks11 } from './m11-player';
 import { thinks16 } from './m16-player';
 
@@ -18,7 +18,7 @@ export function plays(mission: 10 | 11 | 16): { told(): Told; stop(): void } {
   let now: Now | null = null, was: unknown = null, own: Hand | null = null, talk = 0, turn = false, keys = 0, broke: string | null = null, going = true; const code = (a: Action): string => CODE[a] ?? '';
   const hand = { now: 0, move: { x: 0, y: 0 }, press: (a: Action) => { want.add(code(a)); }, release: (a: Action) => { want.delete(code(a)); }, tap: (a: Action) => { taps.push(code(a)); }, isHeld: (a: Action) => want.has(code(a)), heldFor: () => 0, consume: () => false };
   const key = (c: string, on: boolean): void => { if (on === down.has(c)) return; if (on) down.add(c); else down.delete(c); window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c, bubbles: true })); keys++; };
-  const flush = (): void => { const m = hand.move, all = new Set(want), t = taps.splice(0); if (m.y > 0.3) all.add('KeyW'); if (m.y < -0.3) all.add('KeyS'); if (m.x > 0.3) all.add('KeyD'); if (m.x < -0.3) all.add('KeyA'); for (const c of [...down]) if (!all.has(c) || t.includes(c)) key(c, false); for (const c of [...all, ...t]) if (c) key(c, true); };
+  const flush = (): void => { const m = hand.move, all = new Set(want), t = taps.splice(0); const { x, y } = eight(m); if (y > 0) all.add('KeyW'); if (y < 0) all.add('KeyS'); if (x > 0) all.add('KeyD'); if (x < 0) all.add('KeyA'); for (const c of [...down]) if (!all.has(c) || t.includes(c)) key(c, false); for (const c of [...all, ...t]) if (c) key(c, true); };
   const free = (): void => { want.clear(); taps.length = 0; hand.move.x = hand.move.y = 0; flush(); };
   function step(): void {
     const o = one(), g = o?.game, p = o?.playing; if (!g || !p || o.veiled || o.run.phase !== 'on') { free(); return; }

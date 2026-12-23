@@ -60,8 +60,8 @@ export class Works implements Extra {
   constructor(private readonly game: Game) { this.leaf = game.scene.getObjectByName(LEAF); game.scene.add(this.pump.group, this.roll); }
   tick(): void {
     const { yard, game } = this, h = game.hero.pos; yard.tick(h, this.her ?? undefined); const by = h.y < YARD.pump.high ? yard.out(h) : null;
-    // (it doesn't stop for him: it takes him along, or aside)
-    if (by) game.hero.teleport({ x: h.x + by.x, y: h.y, z: h.z + by.z }, game.hero.facing);
+    // (it doesn't stop for him: it takes him along, or aside; and he keeps his pace, or he would stick to it)
+    if (by) game.hero.carry({ x: h.x + by.x, y: h.y, z: h.z + by.z }, 0);
     if (yard.pump !== null && (this.clank -= DT) < 0) { this.clank = 0.5; game.sound('step_metal', { x: 0, y: 0.3, z: yard.pump }); }
   }
   draw(dt = DT): void {
