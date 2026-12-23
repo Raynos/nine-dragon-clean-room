@@ -147,7 +147,7 @@ export function ground(): { verts: Float32Array; idx: Uint32Array } {
 }
 
 /** the inside of the heap in steps of a metre, half a metre under its skin: it stops light and lens; his feet are on the triangles */
-const inside = (): Solid[] => Array.from({ length: 24 }, (_, i) => 15 - i).flatMap((z) => ([[-12, -4.25], [-4.25, 3.75], [3.75, 12]] as const).flatMap(([a, b]) => {
+const inside = (): Solid[] => Array.from({ length: 24 }, (_, i) => 15 - i).flatMap((z) => CUTS.flatMap(({ x0: a, x1: b }) => {
   const h = Math.min(...[a + 0.3, (a + b) / 2, b - 0.3].flatMap((x) => [heapTop(x, z - 0.95) ?? 0, heapTop(x, z - 0.05) ?? 0])) - 0.5; return h > 0.3 && z <= till((a + b) / 2) ? [box(a, b, 0, h, z - 1, z, 'wall')] : [];
 }));
 
