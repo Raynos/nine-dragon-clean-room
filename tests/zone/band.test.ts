@@ -17,6 +17,10 @@ describe('the men of a side story', () => {
     const { band, hero, floor, awake } = await open(); band.tick(); band.tick(); expect(awake()).toEqual([false, false, false]); expect(band.count).toEqual({ have: 0, of: 3 });
     hero.teleport({ ...floor, x: floor.x + 1.5 }); band.tick(); expect(awake()).toEqual([true, false, false]); hero.teleport({ ...floor, x: floor.x - 2 }); band.tick(); expect(awake()).toEqual([false, false, false]);
   });
+  it('stand by while others are on him, and not for one who runs about elsewhere', async () => {
+    const { band, fight, hero, floor, awake } = await open(); band.tick(); const other = send(fight, 'cleaver', 1, { x: floor.x + 2, y: floor.y, z: floor.z }); other.wake(); hero.teleport({ ...floor, x: floor.x + 1.5 }); band.tick(); expect(awake()).toEqual([false, false, false]);
+    other.pos.x = floor.x + 20; band.tick(); expect(awake()).toEqual([true, false, false]);
+  });
   it('stay beaten, and the others are whole again when he comes back from a defeat', async () => {
     const { band, visit, fight, hero, floor, awake } = await open(); band.tick(); hero.teleport({ ...floor, x: floor.x + 1.5 }); band.tick(); const [first, second] = band.men; (first as unknown as { st: string }).st = 'dead'; band.tick(); expect(band.left).toEqual([1, 2]); expect(visit.won.fallen['some-men']).toEqual([0]); hero.teleport({ ...floor, x: floor.x + 2.5 }); band.tick(); expect(awake().slice(1)).toEqual([true, true]);
     (fight.fighter as unknown as { hp: number }).hp = 0; Object.defineProperty(fight.fighter, 'down', { value: true, configurable: true }); band.tick(); Object.defineProperty(fight.fighter, 'down', { value: false, configurable: true }); hero.teleport(floor); band.tick(); band.tick();

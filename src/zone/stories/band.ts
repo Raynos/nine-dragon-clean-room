@@ -10,6 +10,7 @@ export interface BandOf {
   /** puts number `i` there, asleep */ sends(i: number): Foe;
   /** they begin when he is so near (m) */ near: number; /** here he has left their ground */ out(at: Vec): boolean;
   fell?(i: number, f: Foe): void;
+  /** nobody is there before it is his group's turn: they come up from somewhere */ turns?: boolean;
 }
 export class Band {
   readonly men: (Foe | null)[]; private beaten = false; private readonly group: readonly number[];
@@ -20,9 +21,10 @@ export class Band {
   tick(): void {
     const { t: { o }, of, men, group } = this, { fight, hero } = o.game, out = hero.dead || fight.fighter.down;
     if (out) this.beaten = true; else if (this.beaten) { this.beaten = false; for (const f of men) if (f?.alive) fight.remove(f); }
-    for (const i of this.left) { const f = men[i]; if (f && !f.alive) { o.visit.fell(of.foes, i); o.soon(); of.fell?.(i, f); } else if ((!f || !fight.foes.includes(f)) && !out) men[i] = of.sends(i); }
+    const turn = this.left.length ? group[this.left[0]] : -1;
+    for (const i of this.left) { const f = men[i]; if (of.turns && !f && group[i] !== turn) continue; if (f && !f.alive) { o.visit.fell(of.foes, i); o.soon(); of.fell?.(i, f); } else if ((!f || !fight.foes.includes(f)) && !out) men[i] = of.sends(i); }
     const left = this.left, now = left.length ? group[left[0]] : -1, far = (i: number): number => { const f = men[i], h = hero.pos; return f ? Math.hypot(f.pos.x - h.x, f.pos.y - h.y, f.pos.z - h.z) : Infinity; };
-    this.near = Math.min(Infinity, ...left.filter((i) => group[i] === now).map(far)); const others = fight.foes.some((f) => f.awake && f.alive && f.den !== of.den), gone = of.out(hero.pos);
+    this.near = Math.min(Infinity, ...left.filter((i) => group[i] === now).map(far)); /* (he has others on him already: a thief who runs about elsewhere is no reason to stand by) */ const others = fight.foes.some((f) => f.awake && f.alive && !f.yielded && f.den !== of.den && Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z) < 7), gone = of.out(hero.pos);
     for (const i of left) { const f = men[i]; if (!f?.alive || out) continue; if (gone) { if (f.awake) f.leave(f.home); } else if (!f.awake && f.st !== 'home' && ((group[i] === now && this.near < of.near && !others) || f.hp < f.maxHp)) f.wake(); }
   }
   /** where the next of them is */
