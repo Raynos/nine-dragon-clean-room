@@ -82,7 +82,7 @@ export const telephone: Beat = ({ game }) => {
       t += dt; turns(game, kit, dt); if (part === 'rings') { if ((ring -= dt) < 0) { ring = LINE.rings; game.sound('ward_phone', SPOTS.phone); } if (t > 2 && !c.wen.walking) { to('hear'); end = game.says('m12/telephone.hear'); } }
       else if (part === 'hear' && t > LINE.hear) { to('five'); end?.(); c.wen.put(SPOTS.phone.x, SPOTS.phone.z, P); } else if (part === 'five' && t > LINE.five) { to('top'); end = game.says('m12/telephone.top'); }
       else if (part === 'top' && t > LINE.top) { to('hand'); c.kit.put(kit.x, kit.z, 0.75); c.kit.looks = () => SPOTS.phone; }
-      else if (part === 'hand') { if (!breath) { breath = true; game.sound('rustle', kit); } if (game.hand.isHeld('interact')) k = Math.min(1, k + dt / LINE.held); else if (k > 0) { k = 0; breath = false; } if (k >= 1) { to('dead'); game.sound('click', SPOTS.phone); } }
+      else if (part === 'hand') { if (!breath) { breath = true; game.sound('dodge', kit); } if (game.hand.isHeld('interact')) k = Math.min(1, k + dt / LINE.held); else if (k > 0) { k = 0; breath = false; } if (k >= 1) { to('dead'); game.sound('dry_fire', SPOTS.phone); } }
       return part === 'dead' && t > 1.4 ? 'done' : 'on';
     },
     lens() {
@@ -101,7 +101,7 @@ export const light: Beat = ({ game }) => {
   return {
     hands: 'none', skip() { left = true; }, stop() { w.put(1); c.wu.hide(true); needle(game, 0); },
     tick(dt) {
-      t += dt; if (t > 0.3) w.to = 1; if (heard === 0 && t > 0.4) { heard = 1; game.sound('groan', V(-67.5, F + 4, -40)); } if (heard === 1 && t > LIGHT.lifts) { heard = 2; game.sound('click', V(DIAL.x, DIAL.y, DIAL.z)); }
+      t += dt; if (t > 0.3) w.to = 1; if (heard === 0 && t > 0.4) { heard = 1; game.sound('groan', V(-67.5, F + 4, -40)); } if (heard === 1 && t > LIGHT.lifts) { heard = 2; game.sound('dry_fire', V(DIAL.x, DIAL.y, DIAL.z)); }
       // (it goes a little too far, and comes back)
       const k = Math.min(1, Math.max(0, (t - LIGHT.lifts) / (LIGHT.ten - LIGHT.lifts))), q = k * k * (3 - 2 * k); needle(game, q + (k >= 1 ? 0.035 * Math.exp(-(t - LIGHT.ten) * 4) * Math.sin((t - LIGHT.ten) * 16) : 0)); if (t > LIGHT.turns) c.wu.goes(DIAL.wu.x, DIAL.wu.z + 0.02, 0); return left || t > LIGHT.over ? 'done' : 'on';
     },
@@ -131,7 +131,7 @@ export const lamps: Beat = ({ game, fresh }) => {
   const to = (p: typeof part): void => { part = p; t = 0; }, near = (): boolean => flat(game.hero.pos, at) < 2.6;
   return {
     get hands() { return part === 'all' || part === 'cord' || part === 'pilot' ? 'walk' as const : 'none' as const; }, to: V(at.x, F, at.z), skip() { b.lamps = b.pilot = b.down = 1; to('lit'); t = 9; },
-    use: () => (!near() ? null : part === 'all' ? { at, word: 'Pull the handle', press() { to('throws'); game.sound('lever', at); } } : part === 'cord' || part === 'pilot' ? { at: V(at.x, at.y + 0.6, at.z + 0.5), word: 'Pull the cord', press() { game.sound('click', at); if (part === 'pilot') { b.lamps = 1; to('lit'); end = game.says('m12/board.older'); } else { b.lamps = 0; to('hold'); } } } : null),
+    use: () => (!near() ? null : part === 'all' ? { at, word: 'Pull the handle', press() { to('throws'); game.sound('lever', at); } } : part === 'cord' || part === 'pilot' ? { at: V(at.x, at.y + 0.6, at.z + 0.5), word: 'Pull the cord', press() { game.sound('dry_fire', at); if (part === 'pilot') { b.lamps = 1; to('lit'); end = game.says('m12/board.older'); } else { b.lamps = 0; to('hold'); } } } : null),
     get prompt() { return part === 'hold' ? { press: 'interact' as const, text: 'Hold it down', hold: HOLDS, far: held / HOLDS } : null; },
     tick(dt) {
       t += dt; if (part === 'throws') { b.down = t < 0.5 ? t / 0.5 : t < 1.5 ? 1 : Math.max(0, 1 - (t - 1.5) / 0.12); b.lamps = t < 0.4 ? 1 : t < 1.5 ? 0.25 + 0.06 * Math.sin(t * 40) : 1; if (t >= 0.5 && t - dt < 0.5) game.sound('groan', at); if (t >= 1.5 && t - dt < 1.5) game.sound('hit_metal', at); if (t > 2.2) { b.down = 0; b.lamps = 1; to('cord'); } }

@@ -78,7 +78,7 @@ export const lift: Beat = ({ game }) => {
 /** He is on the telephone, writes a card, and waves him in; then they talk */
 export const tea: Beat = ({ game, fresh }) => {
   if (fresh) for (const w of people(game).twelve) w.hide(true); game.put('chair'); const { shing } = people(game); calls(shing, true); let t = 0, talk: Playing | null = null, word: (() => void) | null = null; shing.looks = () => (t > 3 ? game.hero.pos : null);
-  return { hands: 'none', skip() { if (talk) talk.skip?.(); else t = 9; }, draw: (dt, k) => talk?.draw?.(dt, k), tick(dt) { if (talk) return talk.tick(dt); t += dt; if (!word && t > 0.8) word = game.says('m13/studio.sixty-one'); if (t > 5) { word?.(); calls(shing, false); game.sound('click', ROOM.phone); talk = among(game, 'm13/tea', { shing }, 'shing'); } return 'on'; }, lens: (dt) => talk?.lens?.(dt) ?? shot(V(1.7, 1.5, -0.4), V(-0.1, 1.05, -3.3), 44), stop() { word?.(); talk?.stop(); } } as Playing;
+  return { hands: 'none', skip() { if (talk) talk.skip?.(); else t = 9; }, draw: (dt, k) => talk?.draw?.(dt, k), tick(dt) { if (talk) return talk.tick(dt); t += dt; if (!word && t > 0.8) word = game.says('m13/studio.sixty-one'); if (t > 5) { word?.(); calls(shing, false); game.sound('dry_fire', ROOM.phone); talk = among(game, 'm13/tea', { shing }, 'shing'); } return 'on'; }, lens: (dt) => talk?.lens?.(dt) ?? shot(V(1.7, 1.5, -0.4), V(-0.1, 1.05, -3.3), 44), stop() { word?.(); talk?.stop(); } } as Playing;
 };
 /** The controls come back. What lies there can be looked at; then the telephone rings, and he takes the receiver out of his hand. She has already hung up */
 export const DESK = { rings: 16, soon: 5, looks: 2.6, film: 1, see: 5.4, takes: 8.6, dead: 2.4 } as const;
@@ -89,8 +89,8 @@ export const desk: Beat = ({ game, fresh }) => {
   return {
     get hands() { return look >= 0 || on === 'dead' ? 'none' as const : 'walk' as const; }, get to() { return on === 'talks' && at > DESK.takes ? V(0, 0, -1.6) : null; }, get at() { return on; }, skip() { left = true; },
     use() {
-      if (look >= 0) return null; if (on === 'talks' && at > DESK.takes) return near(take, 1.7) ? { at: take, word: 'Take the receiver', press() { word?.(); word = null; shing.st.contact = undefined; STUDIO.call = 2; game.sound('click', take); to('dead'); } } : null;
-      if (on !== 'free') return null; let best = -1, d = 9; LOOK.forEach((l, i) => { const f = flat(hero.pos, l.at); if (!seen.has(i) && f < l.near && f < d) { best = i; d = f; } }); const l = LOOK[best]; return l ? { at: { ...l.at }, word: l.word, press() { seen.add(best); look = best; looks = 0; game.sound('click', l.at); } } : null;
+      if (look >= 0) return null; if (on === 'talks' && at > DESK.takes) return near(take, 1.7) ? { at: take, word: 'Take the receiver', press() { word?.(); word = null; shing.st.contact = undefined; STUDIO.call = 2; game.sound('dry_fire', take); to('dead'); } } : null;
+      if (on !== 'free') return null; let best = -1, d = 9; LOOK.forEach((l, i) => { const f = flat(hero.pos, l.at); if (!seen.has(i) && f < l.near && f < d) { best = i; d = f; } }); const l = LOOK[best]; return l ? { at: { ...l.at }, word: l.word, press() { seen.add(best); look = best; looks = 0; game.sound('dry_fire', l.at); } } : null;
     },
     tick(dt: number) {
       t += dt; at += dt; if (look >= 0 && (looks += dt) > DESK.looks) look = -1; if (!helped && on === 'free' && look < 0 && game.hand.isHeld('attack')) { helped = true; says('help'); }
@@ -103,7 +103,7 @@ export const desk: Beat = ({ game, fresh }) => {
 /** It is the first thing he hasn't said yes to. Then boots in the corridor, the window, and eleven small red lights */
 export const oneNight: Beat = ({ game, fresh }) => {
   if (fresh) for (const w of people(game).twelve) w.hide(true); game.put('chair'); const { shing } = people(game); calls(shing, false); const talk = among(game, 'm13/one-night', { shing }, 'tao', 'shing'); let end = -1;
-  return { hands: 'none', skip() { if (end < 0) talk.skip?.(); else end = 9; }, draw: (dt, k) => talk.draw?.(dt, k), tick(dt) { if (end < 0) { if (talk.tick(dt) !== 'done') return 'on'; talk.stop(); end = 0; game.put('window'); shing.looks = () => game.hero.pos; } end += dt; const was = STUDIO.reds; STUDIO.reds = Math.min(11, Math.floor(end / 0.24)); if (STUDIO.reds > was) game.sound('click', ROOM.window); return end > 4 ? 'done' : 'on'; }, lens: (dt) => (end < 0 ? talk.lens?.(dt) ?? null : shot(V(1.6, 1.8, -1.6), V(3, 1.6, -5.5), 52)), stop() { if (end < 0) talk.stop(); shing.looks = null; } } as Playing;
+  return { hands: 'none', skip() { if (end < 0) talk.skip?.(); else end = 9; }, draw: (dt, k) => talk.draw?.(dt, k), tick(dt) { if (end < 0) { if (talk.tick(dt) !== 'done') return 'on'; talk.stop(); end = 0; game.put('window'); shing.looks = () => game.hero.pos; } end += dt; const was = STUDIO.reds; STUDIO.reds = Math.min(11, Math.floor(end / 0.24)); if (STUDIO.reds > was) game.sound('dry_fire', ROOM.window); return end > 4 ? 'done' : 'on'; }, lens: (dt) => (end < 0 ? talk.lens?.(dt) ?? null : shot(V(1.6, 1.8, -1.6), V(3, 1.6, -5.5), 52)), stop() { if (end < 0) talk.stop(); shing.looks = null; } } as Playing;
 };
 
 /** The valve hall under the lower streets: a small table among the wheels, laid for two; the drain beside her, running */

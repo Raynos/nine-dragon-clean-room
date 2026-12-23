@@ -84,7 +84,7 @@ const NAMES = ['start', 'arch', 'street', 'bridge'] as const;
 /** Four goes. Whoever falls, or is shot down, begins again at the last landing he stood on */
 export const glide: Beat = ({ game, fresh }) => {
   const { hero, fight } = game, { fighter } = fight; hero.umbrella = true; watching(game); if (fresh) { game.put('start'); game.cam.pitch = -0.3; } Object.assign(SKY, { reds: HUNT.reds, spot: null, hot: 0, line: null, fires: 0, dark: 0, bo: 0 });
-  let on = 1, air = 0, open = 0, flown = false, shut = false, again = 0, word: (() => void) | null = null, asked = false, night = 0; const hunt = new Hunt((what) => { if (what === 'found') game.sound('click', hero.pos); if (what === 'hit' || what === 'missed') { SKY.fires = 0.5; game.sound('hit_metal', hero.pos); if (what === 'hit') game.cam.shake?.(0.25); } });
+  let on = 1, air = 0, open = 0, flown = false, shut = false, again = 0, word: (() => void) | null = null, asked = false, night = 0; const hunt = new Hunt((what) => { if (what === 'found') game.sound('dry_fire', hero.pos); if (what === 'hit' || what === 'missed') { SKY.fires = 0.5; game.sound('hit_metal', hero.pos); if (what === 'hit') game.cam.shake?.(0.25); } });
   const says = (id: string): void => { word?.(); word = game.says(`m13/glide.${id}`); }, back = (): void => { again++; hero.fold(); game.put(NAMES[on - 1]!); air = open = 0; shut = false; hunt.loses(HUNT.calm); };
   const playing = {
     hunt, get again() { return again; }, get on() { return on; }, hands: 'walk' as const, get to() { return on <= LAST ? LANDS[on]! : FRAME; },

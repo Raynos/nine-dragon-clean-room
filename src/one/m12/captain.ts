@@ -62,7 +62,7 @@ class Body {
   constructor(foe: Foe, game: Game) { this.body = new FoeBody(foe, 'npc', { ...WHO, holds: true }); this.cut = yipThings(this.body.body).cut; this.group.add(this.body.body.group); if (typeof document !== 'undefined') void headed(this.body.body, 'yip'); game.light.edge?.on(this.body.body.group); }
   draw(dt: number, him: Vec): void { this.body.draw(dt, him, ''); }
 }
-const HEARD: Partial<Record<YipEvent['type'], readonly [string, 'hers' | 'his' | 'doors']>> = { gives: ['rustle', 'hers'], rides: ['dodge', 'his'], falls: ['hit_metal', 'his'], stopped: ['parry', 'his'], turned: ['swing', 'hers'], ball: ['thud', 'doors'], kick: ['thud', 'hers'] };
+const HEARD: Partial<Record<YipEvent['type'], readonly [string, 'hers' | 'his' | 'doors']>> = { gives: ['dodge', 'hers'], rides: ['dodge', 'his'], falls: ['hit_metal', 'his'], stopped: ['parry', 'his'], turned: ['guandao_swing', 'hers'], ball: ['land_heavy', 'doors'], kick: ['land_heavy', 'hers'] };
 /** the child behind him: in by the back door, down low at the rail behind his back, and off again */
 class Child { private t = 0; private back = false;
   constructor(private readonly kit: Standing, private readonly game: Game) { const h = game.hero.pos; kit.hide(false); kit.put(0.9, Math.min(WALK.near - 0.5, h.z + 6), Math.PI); this.runs(); }
