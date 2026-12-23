@@ -23,7 +23,10 @@ export async function shared(port = PORT) {
 
 async function serve() {
   const { createServer, loadConfigFromFile, mergeConfig } = await import('vite'), env = { command: 'serve', mode: 'development' };
-  let last = Date.now(); const own = { name: 'shared', configureServer(server) { server.middlewares.use((ask, say, next) => { if (ask.url === '/__shared') return say.end(ROOT); last = Date.now(); next(); }); } };
+  // (without hmr Vite overlooks files that come or go: whatever collects a folder with import.meta.glob kept its first list, and on 22 December the
+  //  zone's streets stood without gangs. So those that collect are read again; nothing else is, and no open page notices)
+  const collect = new Set(), again = (server) => () => { const { moduleGraph } = server.environments.client; for (const id of collect) for (const m of moduleGraph.getModulesByFile(id) ?? []) moduleGraph.invalidateModule(m); };
+  let last = Date.now(); const own = { name: 'shared', enforce: 'pre', transform(code, id) { if (code.includes('import.meta.glob')) collect.add(id.split('?')[0]); }, configureServer(server) { server.watcher.add(['src', 'story'].map((d) => join(ROOT, d))) /* (its own folder is pages/: of these it would only know the files it has read) */; server.watcher.on('add', again(server)).on('unlink', again(server)); server.middlewares.use((ask, say, next) => { if (ask.url === '/__shared') return say.end(ROOT); last = Date.now(); next(); }); } };
   const server = await createServer(mergeConfig((await loadConfigFromFile(env, join(ROOT, 'vite.pages.config.ts'))).config, {
     configFile: false, plugins: [own], cacheDir: join(ROOT, '.vite/shared'),
     server: { port: PORT, strictPort: true, host: 'localhost', hmr: false, watch: { ignored: ['**/docs/**', '**/tests/**', '**/dist/**', '**/dist-site/**', '**/dist-next/**', '**/.vite/**', '**/project/**'] } },
