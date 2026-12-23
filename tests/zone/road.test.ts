@@ -1,7 +1,10 @@
 // The way on foot as the arrow shows it: somebody who only ever goes straight at the next corner comes from the square to Red Door and back, over the floors the enemies walk on.
 import { expect, it } from 'vitest';
 import { CARDS } from '../../src/zone/city/district';
-import { follows, gap, spot } from './follows';
+import { Mmo } from '../../src/mmo/state';
+import { Wide } from '../../src/ways/wide';
+import part from '../../src/zone/open/road';
+import { follows, gap, nav, spot, ways } from './follows';
 
 it('leads up from the Night Market, round the railings of its stair', async () => { const up = await follows({ x: 8.2, y: 226.03, z: 88.55 }, spot('dragon-gate', 'stop')); expect(up.left, JSON.stringify(up)).toBeLessThan(3.1); });
 it('leads from the square to Red Door, and back', async () => {
@@ -27,3 +30,17 @@ it('leads to the nearest travel stop when nobody can walk to the goal, and says 
   const stair = CARDS.find((c) => c.id === 'last-stair')! as { open?: true }, a = spot('kitchen-line', 'from the tables'), stop = spot('kitchen-line', 'stop'); delete stair.open;
   try { const there = await follows(a, spot('engine-row', 'stop'), stop); expect(gap(there.at, stop), JSON.stringify(there)).toBeLessThan(3.1); expect(there.names).toEqual(['a travel stop']); } finally { stair.open = true; }
 }, 60_000);
+// (at the foot of the stair from Coffin Row up to The Well he ran against the railing's end for 50 s: the arrow had already passed on to the corner behind it, 23 December 2026)
+it('leads him round a railing\'s end, where his body needs more room than the floors say', async () => {
+  const pos = { x: -130.3, y: 215.2, z: -30.2 }, goal = spot('dragon-gate', 'stop'), mmo = new Mmo(); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]);
+  const round = new Wide(nav, ways); while (!round.tick(pos)); const run = await part.begin({ game: { hero: { pos, grounded: true } }, mmo, fight: { nav }, visit: { quests: { done: () => false } } } as never);
+  /* (the railing on both sides of its end, as rays found it in the game; he is 0.4 m thick and is pushed out of it) */ const RAIL = [[-133.5, -27.2], [-135.4, -26], [-136.5, -25.7], [-137.2, -25], [-138, -24.72], [-131, -21.4]] as const, dt = 1 / 20; let t = 0;
+  for (; t < 30 && pos.z < -21.6; t += dt) {
+    run!.tick!(dt); nav.work(1e6); const to = mmo.roads[0]?.at; if (!to || t < 1) continue; const d = Math.hypot(to.x - pos.x, to.z - pos.z) || 1; pos.x += (to.x - pos.x) / d * 4 * dt; pos.z += (to.z - pos.z) / d * 4 * dt;
+    for (const [i, [bx, bz]] of RAIL.entries()) {
+      if (!i) continue; const [ax, az] = RAIL[i - 1]!, k = Math.max(0, Math.min(1, ((pos.x - ax) * (bx - ax) + (pos.z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2))), x = pos.x - ax - (bx - ax) * k, z = pos.z - az - (bz - az) * k, off = Math.hypot(x, z); if (off < 0.4) { pos.x += x / off * (0.4 - off); pos.z += z / off * (0.4 - off); }
+    }
+    pos.y = nav.nearest(pos, 1.2)?.y ?? pos.y;
+  }
+  for (const id of nav.loaded) nav.drop(id); expect(t, JSON.stringify(pos)).toBeLessThan(6);
+});
