@@ -18,7 +18,7 @@ type Side = 'L' | 'R';
 const SIDES = ['L', 'R'] as const, TAU = Math.PI * 2;
 const wrap = (a: number): number => a - TAU * Math.round(a / TAU);
 /** how far a bone may turn, or a hip, a foot or a knee go, in a sixtieth of a second from rest (rad, m), and how many times as far as in the one before */
-const PUSH = { turn: 0.015, tilt: 0.02, hips: 0.015, foot: 0.03, step: 0.085, pole: 0.04, toe: 0.2, more: 0.5 } as const;
+const PUSH = { turn: 0.015, tilt: 0.02, hips: 0.015, foot: 0.03, step: 0.085, pole: 0.04, toe: 0.2, more: 0.5, /** a bone in the first pictures of a blow */ blow: 0.2, on: 1.4 } as const;
 /** a spring is 90% home after `SPAN / k` s */
 const SPAN = 3.9;
 /** a foot takes its time: a step, not a twitch */
@@ -27,6 +27,8 @@ const STEPS = 0.65;
 const LANDS = 40;
 /** a foot that was up in his stride as a blow began, and is to push him off: how fast it comes down (1/s) */
 const DROPS = 30;
+/** so many pictures a blow has just begun */
+const EARLY = 3;
 /** how near the floor a foot has to be to stand on it (m) */
 const LOW = 0.1;
 const AHEAD = new Vector3(0, 0, 1), UP = new Vector3(0, 1, 0), _k = new Quaternion();
@@ -73,7 +75,7 @@ function byTurn(v: Vector3, out: Quaternion): Quaternion {
   const a = v.length(), k = a < 1e-7 ? 0 : Math.sin(a / 2) / a;
   return out.set(v.x * k, v.y * k, v.z * k, Math.cos(a / 2));
 }
-interface How { fresh: boolean; anew: boolean; trust: boolean; k: number; dt: number }
+interface How { fresh: boolean; anew: boolean; trust: boolean; /** a blow has just begun */ blow?: boolean; k: number; dt: number }
 /** the same for a bone */
 class Bone {
   readonly off = new Vector3(); readonly speed = new Vector3(); readonly went = new Vector3(); readonly step = new Vector3();
@@ -83,7 +85,7 @@ class Bone {
   /** it was turned once more after go(): this is what was shown */
   keep(q: Quaternion, dt: number): void { this.shown.copy(q); if (dt > 0) turnOf(_q.copy(q).multiply(_r.copy(this.before).invert()), this.went).multiplyScalar(1 / dt); }
   /** this picture's turn `to` becomes what is shown */
-  go(to: Quaternion, { fresh, anew, trust, k, dt }: How, from: number): void {
+  go(to: Quaternion, { fresh, anew, trust, blow, k, dt }: How, from: number): void {
     const { off, speed, went, step, raw, shown } = this, room = Math.max(1, dt * 60);
     if (dt > 0) this.before.copy(fresh ? to : shown);
     if (fresh) { raw.copy(to); shown.copy(to); off.set(0, 0, 0); speed.set(0, 0, 0); went.set(0, 0, 0); step.set(0, 0, 0); return; }
@@ -93,7 +95,7 @@ class Bone {
       turnOf(_q.copy(to).multiply(_r.copy(raw).invert()), _v);
       if (trust) step.copy(_v).multiplyScalar(1 / room);
       else {
-        const over = push(step, _v, from, room, null);
+        const over = push(step, _v, blow ? PUSH.blow : from, room, null, blow ? PUSH.on : PUSH.more);
         // (the difference there was, on top of what is too much)
         if (over.lengthSq() > 0) turnOf(byTurn(off, _r).multiply(byTurn(over.negate(), _q)), off);
       }
@@ -118,6 +120,7 @@ export class Flow {
   private readonly knees = { L: new Bone(-1), R: new Bone(-1) };
   /** where he stood in the last picture */
   private readonly at = new Vector3();
+  /** pictures since something new began */ private young = 0;
   private fresh = true; private lowNew = false; private highNew = false; private k = SPAN / 0.1; private readonly v = new Vector3();
 
   constructor(rig: Rig) {
@@ -125,7 +128,7 @@ export class Flow {
     this.bones = rig.names.flatMap((n, i) => (legs.test(n) ? [] : [new Bone(i)]));
   }
   /** something new begins with this picture: over so long (s) */
-  begin(span: number): void { this.lowNew = this.highNew = true; this.k = SPAN / span; }
+  begin(span: number): void { this.young = 0; this.lowNew = this.highNew = true; this.k = SPAN / span; }
   /** he is somewhere else, or nobody has looked for a while: start from the next pose as it is */
   reset(): void { this.fresh = true; }
 
@@ -185,10 +188,10 @@ export class Flow {
     at.set(x, y, z); this.lowNew = false; if (!held || fresh) { this.stood.L = down.L; this.stood.R = down.R; }
   }
 
-  /** after it: everything above the hips. `trust`: this move is known to have no jump in it (tests/hero/clips.test.ts), and is as fast as it means to be */
-  upper(local: Quaternion[], dt: number, trust = false): void {
-    const { fresh, k } = this, anew = this.highNew;
-    const how: How = { fresh, anew, trust, k, dt };
+  /** After it: everything above the hips. `trust`: the hands keep to something in the world. `blow`: this move is known to have no jump in it (tests/hero/clips.test.ts), and is as fast as it
+   *  means to be. But it may begin in the middle of another, or with him turned right round, which no clip knows of: so not in its first pictures */
+  upper(local: Quaternion[], dt: number, trust = false, blow = false): void {
+    const { fresh, k } = this, anew = this.highNew, early = blow && this.young < EARLY, how: How = { fresh, anew, trust: trust || (blow && !early), blow: early, k, dt }; if (dt > 0) this.young++;
     for (const b of this.bones) b.go(local[b.i], how, PUSH.turn);
     this.fresh = this.highNew = false;
   }

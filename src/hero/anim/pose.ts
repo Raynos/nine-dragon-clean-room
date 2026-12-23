@@ -82,6 +82,11 @@ function frame(y: Vector3, zHint: Vector3, out: Quaternion): Quaternion {
   else { const s = 2 * Math.sqrt(1 + m22 - m00 - m11); out.set((m02 + m20) / s, (m12 + m21) / s, 0.25 * s, (m10 - m01) / s); }
   return out;
 }
+const smooth = (t: number): number => { const u = clamp(t, 0, 1); return u * u * (3 - 2 * u); };
+/** m/s a knee may go round on top of what hip and foot make it go */
+const SWINGS = 5;
+/** rad/s he turns at most on his feet; more is a blow or a dodge that has him face the other way at once */
+const TURNS = 20;
 
 /** Turns poses into bone rotations for one skeleton. */
 export class Solver {
@@ -227,7 +232,30 @@ export class Solver {
     h.pos.lerp(_d, weight);
   }
 
-  private ik(root: number, mid: number, A: Vector3, T: Vector3, pole: Vector3, l1: number, l2: number, par: Quaternion): number {
+  /** which way each knee pointed in the picture before (`to`), off the line from hip to foot (`on`), and s since then (-1: nobody asks, and it is not kept to; 0: the picture is held) */
+  private readonly bent: Partial<Record<Side, { to: Vector3; on: Vector3 }>> = {}; private readonly along = new Quaternion(); private since = -1; private faced = 0;
+  /** A knee swings round the line from hip to foot no faster than SWINGS. With the foot drawn up to the hip that line runs along the way the knee is to point, which may then turn over at once,
+   *  and the knee was half a metre away in the next picture. The foot stays where it is meant to be. (Elbows are carried after the solve: flow.ts, `upper`) */
+  private swings(leg: Side, m: Vector3, n: Vector3, off: number): void {
+    const had = this.bent[leg]; if (!had) { this.bent[leg] = { to: m.clone(), on: n.clone() }; return; }
+    const { to: was, on } = had;
+    if (this.since >= 0) {
+      // (the limb's line has gone on since: what is off it goes with it)
+      was.applyQuaternion(this.along.setFromUnitVectors(on, n)); const most = (SWINGS * this.since) / Math.max(off, 1e-3), by = Math.atan2(_a.crossVectors(was, m).dot(n), was.dot(m));
+      if (Math.abs(by) > most) m.copy(was).applyAxisAngle(n, Math.sign(by) * most).addScaledVector(n, -m.dot(n)).normalize();
+    }
+    was.copy(m); on.copy(n);
+  }
+
+  /** A knee is a hinge across him. Where the leg runs along the way his knee is to point (the heel drawn up behind him, a kick straight out in front), that way says nothing of where the knee
+   *  goes, and turned over as the foot passed the height of his hip: there the hinge says it, down behind him and up in front */
+  private hinge(m: Vector3, n: Vector3, pole: Vector3): void {
+    const flat = Math.hypot(pole.x, pole.z), w = flat < 1e-3 ? 0 : smooth((Math.abs(n.dot(pole)) / pole.length() - 0.5) / 0.35); if (w <= 0) return;
+    _a.crossVectors(n, _b.set(pole.z / flat, 0, -pole.x / flat)); if (_a.lengthSq() < 0.05) return;
+    m.multiplyScalar(1 - w).addScaledVector(_a.normalize(), w); if (m.lengthSq() < 1e-3) m.copy(_a); m.addScaledVector(n, -m.dot(n)).normalize();
+  }
+
+  private ik(root: number, mid: number, A: Vector3, T: Vector3, pole: Vector3, l1: number, l2: number, par: Quaternion, leg?: Side): number {
     const { wq, wp, localQ } = this;
     _n.subVectors(T, A);
     let d = _n.length();
@@ -238,6 +266,7 @@ export class Solver {
     if (_m.lengthSq() < 1e-8) _m.set(0, 0, 1).addScaledVector(_n, -_n.z);
     _m.normalize();
     const ca = clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1), sa = Math.sqrt(1 - ca * ca);
+    if (leg) { this.hinge(_m, _n, pole); this.swings(leg, _m, _n, l1 * sa); }
     _u.copy(_n).multiplyScalar(ca).addScaledVector(_m, sa);          // upper bone direction
     wp[mid].copy(A).addScaledVector(_u, l1);
     _d.copy(A).addScaledVector(_n, d).sub(wp[mid]).normalize();       // lower bone direction
@@ -248,8 +277,11 @@ export class Solver {
     return Math.PI - Math.acos(clamp((l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2), -1, 1));
   }
 
-  /** Solve a pose into localQ and hipsPos, with limbs placed from left to right. */
-  solve(p: Pose, leftSleeve?: Contact['leftSleeve']) {
+  /** Solve a pose into localQ and hipsPos, with limbs placed from left to right. `dt`: s since the picture before, for a body that is seen moving, which looks `facing` now */
+  solve(p: Pose, leftSleeve?: Contact['leftSleeve'], dt = -1, facing = 0) {
+    // (he turns about in one picture for a dodge or a cut, and his feet and hands stay where they were on the floor: so do his knees. In a turn he makes on his feet they go with him)
+    this.since = dt; const round = Math.atan2(Math.sin(this.faced - facing), Math.cos(this.faced - facing));
+    if (dt >= 0) { if (Math.abs(round) > TURNS * dt) for (const b of [this.bent.L, this.bent.R]) if (b) for (const v of [b.to, b.on]) v.applyAxisAngle(UP, round); this.faced = facing; }
     const { id, rig, wq, wp, localQ } = this;
     this.trunk(p);
     this.hipsPos.copy(wp[id.hips]);
@@ -290,7 +322,7 @@ export class Solver {
     }
     for (const s of SIDES) {
       const ft = p.foot(s), t = id['thigh' + s], sh = id['shin' + s], fb = id['foot' + s], toe = id['toe' + s];
-      this.bend[s === 'L' ? 'legL' : 'legR'] = this.ik(t, sh, wp[t], ft.pos, ft.pole, this.thigh, this.shin, wq[id.hips]);
+      this.bend[s === 'L' ? 'legL' : 'legR'] = this.ik(t, sh, wp[t], ft.pos, ft.pole, this.thigh, this.shin, wq[id.hips], s);
       wp[fb].copy(rig.localPos[fb]).applyQuaternion(wq[sh]).add(wp[sh]);
       // foot: rest frame turned by yaw, then pitched about its own side axis
       _q.setFromEuler(_e.set(ft.pitch, ft.yaw, ft.roll, 'YXZ'));

@@ -40,6 +40,8 @@ class Foot {
   drawn = false;
   /** and whether it was in the air already when that step began: then it sets out from him, not from a place in the world */
   flew = false;
+  /** in his stride: snatched up off its beat, left behind or beside him */
+  torn = false;
   /** how much of the way he goes the one he pushes off from still goes with him: it comes down, and stays behind till the leg is straight */
   along = 1;
   /** he stops himself on it, out of his walk, as a blow begins: see BRACE */
@@ -163,6 +165,8 @@ const COMES = 0.05;
 const FOLLOW: Record<Side, readonly [number, number, number]> = { L: [0.15, -0.3, 0.35], R: [-0.15, -0.3, -0.35] };
 /** the foot he stops himself on when a blow begins out of his walk: so far before his hips (of 1.75 m), further for each m/s he still has, in so many s */
 const BRACE = { on: 0.16, by: 0.12, in: 0.16 } as const;
+/** m/s a foot goes up at most that is snatched up off the beat of his stride */
+const RISES = 5;
 /** the same for one whose left foot leads: it stays ahead of him, also when the next punch begins before it was home */
 const LEADS: typeof FOLLOW = { L: [0.13, 0.12, 0], R: [-0.15, -0.3, -0.45] };
 /** how fast he gets up out of a blow once the fight has let go of it, as a share of the pace it had */
@@ -731,9 +735,9 @@ export class Animator {
       h.rot.premultiply(_turn); h.pole.applyQuaternion(_turn);
     }
     if (st.tied) this.bind(p);
-    S.solve(p, st.contact?.leftSleeve);
+    S.solve(p, st.contact?.leftSleeve, dt, st.facing);
     const on = both ? S.grasp() : 0;
-    this.flow.upper(S.localQ, dt, keeps || (inBlow && !!st.clip));
+    this.flow.upper(S.localQ, dt, keeps, inBlow && !!st.clip);
     this.held = on > 0 ? Math.min(1, this.held + dt / BLEND.over) : 0;
     if (both) { S.regrasp(on * this.held); this.flow.keep(S.localQ, this.arms, dt); }
     // the eyes: aimed on their own at `gaze`, else they lead the head a little
@@ -847,7 +851,7 @@ export class Animator {
     for (const sd of SIDES) {
       const f = this.feet[sd], off = sd === 'L' ? 0 : 0.5, rb = this.restBall[sd];
       const p0 = (prev + off) % 1, p1 = (this.phase + off) % 1;
-      const ox = f.x, oz = f.z, wasPlanted = f.planted, tipped = f.pitch;
+      const ox = f.x, oz = f.z, wasPlanted = f.planted, tipped = f.pitch, high = f.y;
       // where this foot wants to be set down
       let tx: number, tz: number, left0 = 0;
       if (moving) {
@@ -870,7 +874,7 @@ export class Animator {
         // XZ remains fixed. A lift deck, spawn or change of floor can change Y.
         if (st.travelling || mark) f.y = gnd(f.x, f.z) + this.ballH;
         f.stance += dt;
-        let lift = false;
+        let lift = false, snatched = false;
         if (moving) {
           // the gait lifts it at the end of its stance; a foot left too far behind lifts early
           const behind = -((f.x - st.pos.x) * vx + (f.z - st.pos.z) * vz) / speed, half = (speed * g.duty) / g.hz / 2;
@@ -892,7 +896,7 @@ export class Animator {
             // side) it does not come through at a stride's leisure: it is snatched up and put down.
             // (the right foot has not been moved yet in this picture: in the air it is where it was, a step of the body back)
             const ahead = ((other.x - st.pos.x) * vx + (other.z - st.pos.z) * vz) / speed + (sd === 'L' && !other.planted ? speed * dt : 0);
-            if (ahead < -0.25 * s || wide) { f.dur = clamp(f.dur * 0.5, 0.14, 0.24); f.lift *= 0.7; }
+            if (ahead < -0.25 * s || wide) { f.dur = clamp(f.dur * 0.5, 0.14, 0.24); f.lift *= 0.7; snatched = true; }
             const off = sd === 'L' ? 0 : 0.5;
             this.phase = (((1 - f.dur * g.hz - off) % 1) + 1) % 1; prev = this.phase;
             if (!other.planted && other.u < 0.95) other.dur = clamp((1 - ((this.phase + 0.5 - off) % 1)) / g.hz / (1 - other.u), 0.1, 0.6);
@@ -906,9 +910,9 @@ export class Animator {
           if (lift) { f.dur = clamp(0.2 + err * 0.25, 0.2, 0.34); f.lift = (clamp(0.03 + err * 0.12, 0.03, 0.09) + (st.life ? 0.045 * Math.min(1, yawErr) : 0)) * s; }
         }
         // (pushed off it, or drawn along by a blow of his own: whatever the other foot is doing, he cannot stand on this one. Getting up from a seat he can: they are out in front of it)
-        if (!moving && !lift && this.wSit < 0.02 && Math.hypot(f.x - st.pos.x, f.z - st.pos.z) > 0.42 * s) { lift = true; f.dur = 0.16; f.lift = 0.07 * s; }
+        if (!moving && !lift && this.wSit < 0.02 && Math.hypot(f.x - st.pos.x, f.z - st.pos.z) > 0.42 * s) { lift = snatched = true; f.dur = 0.16; f.lift = 0.07 * s; }
         if (lift) {
-          f.planted = false; f.u = 0; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.fslope = f.slope; f.ox = f.x - st.pos.x; f.oz = f.z - st.pos.z;
+          f.torn = snatched; f.planted = false; f.u = 0; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.fslope = f.slope; f.ox = f.x - st.pos.x; f.oz = f.z - st.pos.z;
           // (no further off than a leg trails: it is in the air now, and whatever it was left behind by is not drawn out)
           const far = Math.hypot(f.ox, f.oz), most = 0.54 * s;
           if (moving && far > most) { f.ox *= most / far; f.oz *= most / far; }
@@ -928,6 +932,8 @@ export class Animator {
         const arc = Math.sin(Math.PI * Math.pow(f.u, rise > 0.04 ? 0.7 : lerp(0.9, 0.62, run)));
         // going up, the foot only has to clear the edge of the step: the climb itself lifts the knee
         f.y = lerp(f.fy, f.ty, rise > 0 ? ss(0, 0.6, f.u) : ss(0.4, 1, f.u)) + (rise > 0.04 ? f.lift * 0.45 + rise * 0.1 : f.lift + Math.abs(rise) * 0.3) * arc;
+        // (one snatched up off the beat has little time for its swing, and was a hand and a half up in its first picture)
+        if (f.torn) f.y = Math.min(f.y, high + RISES * s * dt);
         f.yaw = f.fyaw + wrap(st.facing - f.fyaw) * e;
         // heel up as it leaves, toes up before it lands
         f.pitch = lerp(lerp(0.55, 1.0, run), 0, ss(0, 0.5, f.u)) * (moving ? 1 : 0.3) - lerp(0.3, 0.06, run) * ss(0.45, 0.8, f.u) * ss(1.02, 0.86, f.u) * (moving ? 1 : 0);

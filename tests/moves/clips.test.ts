@@ -57,7 +57,7 @@ describe('the clips of the lessons', () => {
       return Math.max(...far) - far[0];
     };
     expect(back(RAISED)).toBeLessThan(0.12);
-    expect(back(0)).toBeGreaterThan(back(RAISED) + 0.1); // (from the beginning of its wind-up, as it was, his blade went back first)
+    expect(back(0)).toBeGreaterThan(back(RAISED) + 0.05); // (from the beginning of its wind-up, as it was, his blade went back first: by 7 cm now, as his arm cannot jump in the first pictures of a blow, see src/hero/anim/flow.ts)
   });
   it('a point that goes past him is caught', () => {
     const good = CLIPS.inch as Blow, turned: Blow = { ...good, keys: good.keys.map((k) => ({ ...k, hand: [k.hand[0] + 70, k.hand[1], k.hand[2]] as never, blade: [k.blade[0] + 70, k.blade[1]] as never })) };

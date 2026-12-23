@@ -10,7 +10,7 @@ const SECS = Number(process.env.FIGHT_SECS ?? 600);
  * only ever goes down. Every jump counts, whoever's and in whatever, but for a leg whose foot takes hold of the floor or leaves
  * it while the body goes on (clip-check.ts, `excuse`); how often that is said is bounded as well. LIST=1 names every one.
  */
-const CEILING = { all: 56, hero: 11, excused: 48 }; // (measured: 50, 8, 41; the fight goes a little differently with every change and on every machine)
+const CEILING = { all: 38, hero: 10, excused: 48 }; // (measured, at 1.57 m and at 1.75 m alike: 32, 7, 44; the fight goes a little differently with every change and on every machine)
 it('a long fight has no more joints that jump than are known, and no hand that stays up', async () => {
   const w = await watchFight(SECS), by = new Map<string, { n: number; m: number; at: number }>(), why = new Map<string, number>();
   for (const j of w.jumps) { const k = `${j.who.replace(/ \d+$/, '')}: ${j.was} > ${j.now}, ${j.joint}`, x = by.get(k) ?? { n: 0, m: 0, at: j.t }; x.n++; x.m = Math.max(x.m, j.m); by.set(k, x); }
