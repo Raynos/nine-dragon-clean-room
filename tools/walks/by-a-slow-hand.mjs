@@ -2,7 +2,7 @@
 // It says how each fight went and asks only what has to hold: that each begins and ends. Whether he wins is chance: read several runs. He is to beat Tsang within three tries nine
 // times in ten, and a patrol of his own level most times. (Counted without a picture: tests/foes/tsang.test.ts)
 import { HANDS, eyes } from '../zone/by-keys.mjs';
-export const save = 'after-mission-6', as = { level: 3, coins: 300 }, brings = ['tests/foes/ledger.ts'];
+export const save = 'after-mission-6', as = { level: 3, coins: 300 }, brings = ['tests/foes/ledger.ts', 'src/combat/balance.ts'];
 const how = (r) => `${r.won ? 'won' : r.down ? 'down' : 'neither'} in ${r.secs} s, lowest ${r.low} of ${r.max}, ${r.blows} blows, ${r.answers} answers, ${r.missed} missed ${JSON.stringify(r.by)}`;
 const beaten = (w, id) => w.p.evaluate((who) => window.one.visit.won.heads.includes(who), id);
 /** whatever is said is clicked on, until he may fight */
@@ -21,23 +21,33 @@ const bout = (name, id, stop) => async (w) => {
   }
   w.check('every fight with him had an end', goes.every((r) => r.won || r.down || won), won ? `beaten at try ${goes.length}` : 'not beaten');
 };
+/** Five fights with a gang, he whole and of that level each time. It is beaten out of the way after each, and comes again at once */
+const patrol = (den, level) => async (w) => {
+  await w.p.evaluate(async ([at, to]) => { const { expectedTier } = await import(at), { game: { fight }, visit } = window.one; visit.earner.person.level = to; for (const g of Object.values(visit.gear.worn)) if (g) g.level = to; fight.fighter.grow(to, expectedTier(to)); }, [w.brings[brings[1]], level]);
+  const e = eyes(w.p, (...x) => w.say('  ', ...x), HANDS.slow), men = () => w.p.evaluate((id) => window.one.game.fight.dens.of(id).filter((f) => f.alive && !f.yielded).length, den); let won = 0, met = 0;
+  // (to the far end of its beat, with his back to where it begins: nobody comes out while he looks)
+  const spot = () => w.p.evaluate((id) => { const d = window.one.game.fight.dens.live.get(id)?.den; if (!d) return null; const { at } = d.foes[0], by = d.walks?.by ?? { x: 0, z: 6 }; return { at: [at.x + by.x, at.y + 0.1, at.z + by.z], away: Math.atan2(by.x, by.z) }; }, den), comes = async () => { const q = await spot(); if (q) await w.put(q.at, q.away, 1500); return q; };
+  for (let k = 0; k < 20 && !(await spot()); k++) await w.wait(500); if (!w.check(`the city knows ${den}`, !!(await spot()))) return; await comes(); await w.wait(4000);
+  for (let i = 1; i <= 5; i++) {
+    await w.p.evaluate((id) => { const { fight } = window.one.game, f = fight.fighter; f.hp = f.maxHp; fight.dens.leaves(id, 0); }, den); await comes();
+    for (let k = 1; k <= 30 && !(await men()); k++) { if (k % 10 === 0) await comes(); await w.wait(1000); }
+    const n = await men(); if (!n) { w.say(`   fight ${i}: nobody is there`); continue; }
+    // (they walk their beat and look ahead: he goes up to the nearest until one of them has seen him)
+    const near = () => w.p.evaluate((id) => { const { fight, hero } = window.one.game, d = (f) => Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z), f = fight.dens.of(id).filter((x) => x.alive).sort((a, b) => d(a) - d(b))[0]; return f && { x: f.pos.x, z: f.pos.z, awake: f.awake, level: f.level }; }, den);
+    let f = null; for (let k = 0; k < 20; k++) { f = await near(); if (!f || f.awake) break; await e.walk(f.x, f.z, 2.5, 2); }
+    const r = await e.fight(90), left = await men(); if (r.blows) met++; if (!r.down && !left) won++; w.say(`   fight ${i}, ${n} men of level ${f?.level}, ${left} left:`, how(r)); await w.wait(6000);
+  }
+  w.check(`he has fought ${den} five times`, met === 5, `${won} of ${met} won`);
+};
 export default [
   ['opens', 60, async (w) => { await w.open(); }],
   ['tsang', 600, bout('Tsang', 'tsang', 'station-road/travel')],
   ['luk', 600, bout('Luk', 'luk', 'west-market/stop')],
-  // (three fights with the same patrol, he whole each time; it comes back 90 s after it is beaten)
-  ['patrol', 700, async (w) => {
-    if (!await w.arrives('station-road/travel')) return; await w.wait(1500); const den = 'station-road.patrol', Y = 250.2, e = eyes(w.p, (...x) => w.say('  ', ...x), HANDS.slow), comes = async () => { await w.put([194.2, Y, 26], w.NORTH, 1500); await w.put([194.2, Y, 41], w.SOUTH, 800); };
-    const men = () => w.p.evaluate((id) => window.one.game.fight.dens.of(id).filter((f) => f.alive && !f.yielded).length, den); let won = 0, met = 0;
-    for (let i = 1; i <= 3; i++) {
-      await w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; }); await comes();
-      for (let k = 1; k <= 110 && !(await men()); k++) { if (k % 20 === 0) await comes(); await w.wait(1000); }
-      const n = await men(); if (!n) { w.say(`   fight ${i}: the patrol is not there`); continue; }
-      // (they walk their beat and look ahead: he goes up to the nearest until one of them has seen him)
-      const near = () => w.p.evaluate((id) => { const { fight, hero } = window.one.game, d = (f) => Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z), f = fight.dens.of(id).filter((x) => x.alive).sort((a, b) => d(a) - d(b))[0]; return f && { x: f.pos.x, z: f.pos.z, awake: f.awake }; }, den);
-      for (let k = 0; k < 20; k++) { const f = await near(); if (!f || f.awake) break; await e.walk(f.x, f.z, 2.5, 2); }
-      const r = await e.fight(90), left = await men(); if (r.blows) met++; if (!r.down && !left) won++; w.say(`   fight ${i}, ${n} men, ${left} left:`, how(r)); await w.wait(6000);
-    }
-    w.check('he has fought the patrol each time', met === 3, `${won} of ${met} won`);
-  }],
+  ['station', 500, patrol('station-road.patrol', 3)],
+  ['west', 500, patrol('west-market.patrol', 3)],
+  ['red', 500, patrol('red-door.patrol', 2)],
+  ['coffin', 500, patrol('coffin-row.patrol', 8)],
+  ['temple', 500, patrol('temple-street.papers', 8)],
+  ['foundry', 500, patrol('foundry-rolls.patrol', 11)],
+  ['letter', 500, patrol('letter-walk.quiet', 16)],
 ];
