@@ -1,22 +1,17 @@
 // Temple Street as the city calls it when he comes near (src/zone/city/district.ts): the whole hollow; the ledge north of it and the flat roof south are the plain city's still.
+// What is drawn and what is solid is in shapes.ts.
 import * as THREE from 'three/webgpu';
-import type { Solid } from '../../core/place';
-import { Shape } from '../../look/parts/shape';
 import type { Asked, Looks } from '../../zone/city/district';
+import { shapesOf } from '../../zone/city/shapes';
 import { Ash } from './ash';
-import { Smoke } from './smoke';
-import { coils } from './coils';
-import { SOLID, hollow } from './hollow';
-import { STANDS, candles, props } from './props';
-import { shops } from './shops';
+import { card } from './card';
+import { props } from './props';
 import { holds } from './rail';
-import { AT, TURN } from './where';
+import { Smoke } from './smoke';
+import { AT } from './where';
 import { zone } from './zone';
 
-const RAD = Math.PI / 180, turned = (b: Solid): Solid => { const h = (TURN * RAD) / 2 + (b.rot ? Math.atan2(b.rot.y, b.rot.w) : 0), c = Math.cos(TURN * RAD), n = Math.sin(TURN * RAD); return { ...b, x: b.x * c + b.z * n, z: -b.x * n + b.z * c, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) } }; };
-const pause = (): Promise<void> => new Promise((done) => { setTimeout(done, 16); });
-export async function load(_: Asked): Promise<Looks> {
-  const shapes: Record<string, Shape> = {}; for (const [name, part] of Object.entries({ hollow, shops, coils, candles })) { const s = new Shape(); s.at([0, 0, 0], TURN, () => part(s)); shapes[name] = s; await pause(); }
-  const moves = [new Ash(), new Smoke()], all = new THREE.Group(); all.add(...moves.map((m) => m.mesh), await props());
-  return { at: AT, zone, look: { shapes }, things: [all], begin: holds, lamps: Object.values(shapes).flatMap((s) => s.lamps), solids: [], ground: { solids: [...SOLID, ...STANDS].map(turned) }, draw: (dt, eye) => { for (const m of moves) m.draw(dt, eye); }, end: () => { for (const m of moves) m.dispose(); } };
+export async function load({ phone }: Asked): Promise<Looks> {
+  const [{ prints: _, ...drawn }, set] = await Promise.all([shapesOf(card.id, { phone }), props()]), moves = [new Ash(), new Smoke()], all = new THREE.Group(); all.add(...moves.map((m) => m.mesh), set);
+  return { ...drawn, at: AT, zone, things: [all], begin: holds, draw: (dt, eye) => { for (const m of moves) m.draw(dt, eye); }, end: () => { for (const m of moves) m.dispose(); } };
 }

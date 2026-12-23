@@ -1,16 +1,13 @@
 // What stands in the hollow out of the street's own set (src/look/catalogue/temple-street.ts): in the two workshops, at the burial door and against the columns.
 import type * as THREE from 'three/webgpu';
-import type { Solid } from '../../core/place';
 import { FLAMES, openTempleStreet, type TempleStreetName } from '../../look/catalogue/temple-street';
 import { Green } from '../../look/green/green';
-import type { Shape, V3 } from '../../look/parts/shape';
-import { P } from '../../one/m4/paints';
-import { card } from './card';
-import { BURIAL, HOUSES, TURN, toHollow } from './where';
+import type { V3 } from '../../look/parts/shape';
+import { ASH_BOX, RACK } from './stands';
+import { BURIAL, HOUSES, TURN } from './where';
 
 type Put = readonly [name: TempleStreetName, at: V3, turn: number];
 /** in the hollow: q, height, s. A thing turned by 90 has its back to the rock */
-const RACK: V3 = [-7.55, 0.03, 11.15], ASH_BOX: V3 = [-7.6, 0.03, 18.75];
 const HOLLOW: readonly Put[] = [
   ['candle-rack', RACK, 90], ['ash-box', ASH_BOX, 90], ['ash-sack', [-7.5, 0.03, 19.85], 60], ['ash-sack', [-7.0, 0.03, 20.2], 200], ['offering-house', [-8.4, 0.03, 12.5], 100], ['paper-horse', [-8.2, 0.03, 16.75], 60], ['gold-basket', [-7.5, 0.03, 12.95], 0], ['paper-money', [-7.7, 0.03, 16.1], 75], ['straw-broom', [1.62, 0.03, 10.6], 90],
   // for whoever was buried today
@@ -32,6 +29,3 @@ export async function props(): Promise<THREE.Object3D> {
   g.at([0, 0, 0], TURN, () => { all([...HOLLOW, ...SIDES, ['candle-flames', [RACK[0] + FLAMES[2], RACK[1] + FLAMES[1], RACK[2] - FLAMES[0]], 90]]); for (const [i, h] of HOUSES.entries()) g.at([h.front, 0, h.s], 90, () => all([...[GOLD, MAKER, PAPER, COFFINS][i]!, ...[-1, 1].map((k): Put => ['paper-lantern-white', [k * (h.half - 0.14), 3.12, 0.5], k * 40])])); });
   return set.mesh(g);
 }
-/** the light of the candles on their rack */
-export const candles = (s: Shape): void => { const { at: hook } = card.spots['coil-hook']!, { q, s: z } = toHollow(hook); s.tube([[q, 0.02, z], [q, 0.06, z]], 0.16, P.iron, 10, true); s.tube([[q, 0.05, z], [q, 1.18, z]], 0.018, P.iron, 7); s.tube([[q, 1.18, z], [q, 1.2, z]], 0.075, P.brass, 10, true); s.tube([[q, 1.2, z], [q, 1.305, z]], 0.033, { scan: 'plain', tint: [0.42, 0.03, 0.02], wet: 0.2 }, 9, true); s.tube([[q, 1.31, z], [q, 1.33, z], [q, 1.375, z]], 0.01, { scan: 'plain', tint: [1, 0.62, 0.22], glow: 1, wet: 0 }, 6, true); s.tube([[q, 3.75, z], [q, 20, z]], 0.007, P.black, 3); s.lamp({ at: [-8.4, 0.75, 31.2], colour: [1, 0.36, 0.1], power: 8, reach: 5, kind: 'lamp' }); s.lamp({ at: [2.5, 1.1, 22.9], colour: [1, 0.36, 0.1], power: 8, reach: 5, kind: 'lamp' }); s.lamp({ at: [RACK[0] + 0.6, 1.7, RACK[2]], colour: [1, 0.58, 0.24], power: 11, reach: 6, kind: 'lamp' }); };
-export const STANDS: readonly Solid[] = ([[RACK[0], RACK[2], 0.32, 0.7], [ASH_BOX[0], ASH_BOX[2], 0.32, 0.7], [-8.6, 31.2, 0.5, 0.5], [-7.3, 28.75, 0.34, 0.54], [-9.7, 35.95, 0.4, 0.84], [-7.9, 45.05, 1.05, 0.38], [-7.6, 20.86, 0.78, 0.25], [2.5, 22.9, 0.42, 0.34]] as const).map(([x, z, hx, hz]) => ({ x, y: 0.5, z, hx, hy: 0.5, hz, tone: 'wall' as const }));
