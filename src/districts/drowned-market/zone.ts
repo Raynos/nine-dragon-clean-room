@@ -1,6 +1,6 @@
 // What there is to fight, to take on and to buy in the Drowned Market. Tank thieves stand in the middle of the flooded hall, where Madam Rain is met in
 // mission 4: nobody of the market goes there, and he sees them from the stair. Work is given on ring 1, and the trader has his counter in the blind yard.
-// On the ring itself two more: men who take rent for the water in the tanks, and a company patrol that goes up and down before the shut shops.
+// On the terrace at the eastern bridge's end men wait for the ice carts. On the ring itself two more: men who take rent for the water in the tanks, and a company patrol that goes up and down before the shut shops.
 import type { Vec } from '../../core/hook';
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
@@ -29,6 +29,8 @@ const AT = 62, rent = (id: string, deg: number, r: number, looks: number): DenFo
 const FROM = ring(-113, 27.9), TO = ring(-141, 27.9), BEAT = { x: TO.x - FROM.x, y: 0, z: TO.z - FROM.z }, along = Math.atan2(BEAT.x, BEAT.z), long = Math.hypot(BEAT.x, BEAT.z);
 const guard = (side: number, back: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN.baton, at: { x: FROM.x - (BEAT.x * back + BEAT.z * side) / long, y: FROM.y, z: FROM.z - (BEAT.z * back - BEAT.x * side) / long }, facing: along });
 
+/** the wide terrace in the east, before the rock: from the bridge they are seen over its whole length */
+const ICE = 'drowned-market.ice', EAST = { x: 193.6, y: 103.05, z: 145 } as const, waits = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: { x: EAST.x + x, y: EAST.y, z: EAST.z + z }, facing: -Math.PI / 2 });
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [4, 6], finds,
   // once the stalls are shut she comes in with the water, at the hall's far wall
@@ -44,6 +46,10 @@ export const zone: Ground = {
     [rent('docker', 0, 28.6, 180), rent('cleaver', -4, 26.9, -90), rent('cleaver', 4, 27.1, 90)],
     [rent('tollgun', 1, 28.9, 180), rent('runner', -4, 27.2, -90), rent('cleaver', 4.5, 26.8, 90), rent('docker', 0, 26.6, 180)],
   ] },
+  { id: ICE, name: 'Ice robbers', level: 6, respawn: 75, mark: EAST, box: box([EAST], 6.5), bands: [
+    [waits('spear', -1.2, -1.2), waits('docker', .6, 1.4), waits('cleaver', 1.8, -1.6)],
+    [waits('knives', -1, 1), waits('docker', .8, -1), waits('runner', 1.9, 1.3)],
+  ] },
   { id: PATROL, name: 'Company patrol', level: 6, hard: true, respawn: 90, mark: FROM, walks: { by: BEAT, pace: 1.1, notices: 6.5 }, box: box([FROM, TO], 3.2), bands: [
     [{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, /* (2.6 is mission 1's: here he comes with two guards) */ hp: 1.4, dmg: 0.7, name: 'Patrol sergeant' }), at: FROM, facing: along }, guard(-0.9, 1.7), guard(0.9, 1.9)],
   ] }],
@@ -51,6 +57,7 @@ export const zone: Ground = {
     { id: 'drowned-market.tanks', name: 'Nobody empties the tanks', text: 'Beat the thieves in the hall', of: 3, counts: from, at: toCity(0, 0.05, 0) },
     { id: 'drowned-market.six', name: 'Quiet water', text: 'Beat them and those who come after', of: 6, counts: from, at: toCity(0, 0.05, 0) },
     { id: 'drowned-market.rent', name: 'Water costs nothing', text: 'Beat the men who take rent', of: 3, counts: (f) => f.den === RENT, at: ring(AT, 27.4) },
+    { id: 'drowned-market.ice', name: 'Ice for the morning', text: 'Beat the men who rob the ice carts', of: 3, counts: (f) => f.den === ICE, at: EAST },
     { id: 'drowned-market.beat', name: 'The ring is ours', text: 'Beat whoever leads the patrol', of: 1, counts: (f) => f.den === PATROL && f.rank === 'elite', at: FROM },
   ],
 };

@@ -21,6 +21,7 @@ export default [
   ['counters', 60, async (w) => { await w.counter(at(16.9, 38.9, RING), out(16.9), 'trader'); await w.counter(at(5.6, 38.9, RING), out(5.6), 'noodles'); }],
   ['rails', 60, async (w) => { for (const deg of [30, 84, 140, -40, -95, -150]) await w.leaps(`the ring's rail at ${deg} degrees`, at(deg, 27.4, RING + .1), out(deg + 180), 101.5); }],
   // round the hall's wall, half a turn, from the ring down into the water
+  ['ice', 110, (w) => w.gang('drowned-market.ice', [181, 103.1, 147], w.EAST, { men: 3, pays: false })],
   ['stair', 120, async (w) => {
     await w.put(at(-12, 27, RING), out(-12)); await goes(w, at(-12.2, 23.6, 0)[0], at(-12.2, 23.6, 0)[2]); let lost = 0;
     for (let k = 0; k <= 17; k++) { const [x, , z] = at(-9 + 186.8 * k / 17, 22.6, 0); if (await goes(w, x, z, 1, 6) > 1.8) lost++; }
