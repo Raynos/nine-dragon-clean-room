@@ -1,5 +1,6 @@
 // Mission 7, Six Hundred and Eleven. It is still shut in the game; ?m=7 opens it. Who plays: tests/one/m7-keys.ts, by real key events.
 //   whole      from its first beat to its last in one go
+//   street     from Stair Street, by the way he goes after mission 6 (only since the mission is open)
 //   forty      begun at `forty`, closed there and opened again out of its own save; on to the glide
 //   frame      the same at `frame`, to the mission's end, and what comes after it
 //   winchman   his fight by the player who sees only the screen (up to four fights): it should take 60 to 90 s
@@ -26,6 +27,11 @@ const after = async (w) => { for (let i = 0; i < 5; i++) { await w.wait(3000); c
 export default [
   ['opens', 100, (w) => w.open()],
   ['whole', 1150, async (w) => { if (await plays(w, 'end')) await after(w); }],
+  ['street', 200, async (w) => {
+    await w.open('?city=stair-street'); const at = await w.p.evaluate(() => { const m = window.one.game.marks['red-door']?.at; return m && { x: m.x, z: m.z }; }); if (!w.check('the street has the place before the stair', !!at)) return;
+    for (let i = 0; i < 4; i++) { const r = await w.e.walk(at.x, at.z, 0.8, 25); if (r.d < 1.2) break; } const v = await w.until((q) => q.use, 5); if (!w.check('he walks to it, and it offers the mission', /Six Hundred/.test(v.use ?? ''), w.text(v))) return;
+    await w.key('KeyE', 90); const q = await w.until((x) => x.ready && x.beat === 'book' && x.phase === 'on', 60); w.check('it begins', q.beat === 'book', `in ${q.beat}, ${w.text(q)}`); if (q.beat === 'book') await plays(w, 'slabs');
+  }],
   ['forty', 420, async (w) => { if (await reopened(w, 'forty')) await plays(w, 'glide'); }],
   ['frame', 420, async (w) => { if (await reopened(w, 'frame') && await plays(w, 'end')) await after(w); }],
   ['winchman', 540, async (w) => {

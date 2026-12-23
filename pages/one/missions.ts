@@ -7,7 +7,7 @@ for (const [path, get] of Object.entries(import.meta.glob<{ mission: Mission }>(
 const nth = (id: string): number => Number(id.slice(1));
 export const HERE: readonly string[] = Object.keys(files).sort((a, b) => nth(a) - nth(b));
 /** the missions the end of the one before leads into: those that have been played on this page from start to end. The others are there with ?m=N */
-export const SEEN: readonly string[] = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
+export const SEEN: readonly string[] = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'];
 /** those whose look is finished too. Over every other one stands "Rough version. Not finished." */
 export const FINISHED: readonly string[] = ['m1'];
 /** as the story calls them. index.html has them once more: it shows the name before any script is there */
