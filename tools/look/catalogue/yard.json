@@ -1,0 +1,10 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "pasting-table", "pack": "things", "file": "pasting_table.glb", "triangles": [904], "most": 128, "sharp": "^q_", "mosts": {"q_(table|incense|round|timber|mould|bronze|tray|leaf|redwax|beeswax)": 256, "q_": 128}},
+  {"name": "bundle-cart", "pack": "things", "file": "bundle_cart.glb", "triangles": [1472], "most": 128, "sharp": "^q_", "mosts": {"q_(table|incense|round|timber|mould|bronze|tray|leaf|redwax|beeswax)": 256, "q_": 128}},
+  {"name": "drying-rack", "pack": "things", "file": "drying_rack.glb", "triangles": [392], "most": 128, "sharp": "^q_", "mosts": {"q_(table|incense|round|timber|mould|bronze|tray|leaf|redwax|beeswax)": 256, "q_": 128}},
+  {"name": "candle-bench", "pack": "things", "file": "candle_bench.glb", "triangles": [644], "most": 128, "sharp": "^q_", "mosts": {"q_(table|incense|round|timber|mould|bronze|tray|leaf|redwax|beeswax)": 256, "q_": 128}},
+  {"name": "candle-shelf", "pack": "things", "file": "candle_shelf.glb", "triangles": [1254], "most": 128, "sharp": "^q_", "mosts": {"q_(table|incense|round|timber|mould|bronze|tray|leaf|redwax|beeswax)": 256, "q_": 128}},
+  {"name": "wax-crate", "pack": "things", "file": "wax_crate.glb", "triangles": [220], "most": 128, "sharp": "^q_", "mosts": {"q_(table|incense|round|timber|mould|bronze|tray|leaf|redwax|beeswax)": 256, "q_": 128}},
+  {"name": "coffin-bier", "pack": "things", "file": "coffin_bier.glb", "triangles": [480], "most": 128, "sharp": "^q_", "mosts": {"q_(table|incense|round|timber|mould|bronze|tray|leaf|redwax|beeswax)": 256, "q_": 128}},
+  {"name": "bell-frame", "pack": "things", "file": "bell_frame.glb", "triangles": [690], "most": 128, "sharp": "^q_", "mosts": {"q_(table|incense|round|timber|mould|bronze|tray|leaf|redwax|beeswax)": 256, "q_": 128}}
+] }
