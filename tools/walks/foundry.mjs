@@ -18,7 +18,7 @@ export default [
   ['gang', 110, async (w) => { await well(w); await w.gang(CREW, BEFORE, DOWN, { men: 3 }); }],
   ['bars', 60, async (w) => {
     await w.put([-56.6, Y, 125.8], w.EAST, 1500); let v = await w.until((q) => q.use, 6); if (!w.check('he can take the bars', v.use === 'Take the bars', `${w.text(v)}; ${await tasks(w)}`)) return; const was = v.coins; await w.key('KeyE'); await w.wait(1200);
-    await w.e.walk(-60, 131, 1, 9); await w.e.walk(-59.4, 139.5, 1, 9); await w.e.walk(-56.6, 144.2, 1, 9); v = await w.until((q) => q.use, 6); w.check('he can hand them over', v.use === 'Hand them over', `${w.text(v)}; ${await tasks(w)}`); await w.key('KeyE'); v = await w.until((q) => q.coins > was, 6); w.check('the bars are paid', v.coins > was, `${was} to ${v.coins}`);
+    await w.e.walk(-60, 131, 1, 9); await w.e.walk(-58.6, 140, .8, 9); await w.e.walk(-56, 144.3, .5, 9); v = await w.until((q) => q.use, 6); w.check('he can hand them over', v.use === 'Hand them over', `${w.text(v)}; ${await tasks(w)}`); await w.key('KeyE'); v = await w.until((q) => q.coins > was, 6); w.check('the bars are paid', v.coins > was, `${was} to ${v.coins}`);
   }],
   ['again', 110, async (w) => { await w.put([-61.7, Y, 125.7], w.SOUTH, 1500); await w.again('at the casting bed'); }],
   ['second', 130, async (w) => { await next(w); await w.gang(CREW, BEFORE, DOWN, { men: 2, pays: false }); }],
