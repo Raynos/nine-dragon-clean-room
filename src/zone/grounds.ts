@@ -60,6 +60,8 @@ const grown = (f: DenFoe, level: number): DenFoe => (!f.own || f.own.elite || f.
 const NOTICES = 5;
 /** with every camp empty the first that he doesn't see is back after so many seconds; from so far away (m) */
 const HURRY = { left: 8, far: 12 } as const;
+/** so many men of a camp lost without a blow, and it is known that it has no floor */
+const LOST = 4;
 /** m: nearer than this a gang that he looks at doesn't come back (dens.ts, SEEN, from each of its posts) */
 const STAYS = 45;
 /** m: higher or lower than that is another floor */
@@ -97,7 +99,7 @@ export class Grounds {
     haul.free = true; haul.deeds.add(this.deed); this.dens = ground.camps.map((c) => { const level = this.level(c.level, c.hard); return camp({ ...c, level, foes: this.band(c, level), unseen: true, waits: () => this.waits(c.id, c.mark, !!c.hard), ...(c.roof ? { nav: new GridNav(fight.phys, c.roof) } : {}) }); }); for (const c of ground.camps) this.empty.set(c.id, visit.city.campBack(c.id, c.respawn) > 0); for (const d of this.dens) fight.dens.add(d);
     this.lets = holdCamps(fight, visit, this.dens, soon); this.rounds(); const { quiet } = ground; if (quiet) fight.dens.quiet = (p) => quiet.some((q) => far(p, q) < QUIET - EDGE); fight.director.apart = () => (this.fresh ? NEW.apart : 0);
     fight.dens.holds = (id) => this.fresh && fight.foes.some((f) => f.awake && f.alive && !f.yielded && f.den !== id); fight.dens.most = () => (this.fresh ? NEW.most[visit.won.camps.length ? 1 : 0] : Infinity); fight.most = PLAIN; fight.dens.steps = () => (this.fresh && !visit.won.camps.length ? NEW.steps : 0);
-    fight.on((e) => { if (this.over) return; if (e.type === 'kill' && his(e)) { this.beats(e.foe); this.fell(e.foe); } if (e.type === 'hero_down') this.felled = e.tell?.foe.den ?? fight.foes.find((f) => f.awake && f.alive)?.den ?? null; });
+    fight.on((e) => { if (this.over) return; if (e.type === 'kill' && e.cause === 'lost') this.bares(e.foe); if (e.type === 'kill' && his(e)) { this.beats(e.foe); this.fell(e.foe); } if (e.type === 'hero_down') this.felled = e.tell?.foe.den ?? fight.foes.find((f) => f.awake && f.alive)?.den ?? null; });
   }
   /** he leaves it, and stays in the same game: its camps and rares go with it, and the save knows them */
   end(): void { if (this.over) return; this.over = true; this.haul.deeds.delete(this.deed); this.lets(); this.fight.dens.quiet = this.fight.dens.holds = this.fight.dens.most = this.fight.dens.steps = null; this.fight.director.apart = null; this.fight.most = 1; for (const { den } of this.out.values()) this.fight.dens.remove(den); this.out.clear(); }
@@ -113,8 +115,14 @@ export class Grounds {
     return camps.find(({ id: c, mark: m, walks: w }) => there(c, m, ...(w ? [{ x: m.x + w.by.x, y: m.y + w.by.y, z: m.z + w.by.z }] : [])))?.name ?? rares.find((r) => { const o = out.get(r.id); return !!o && there(o.den, o.at); })?.name ?? null;
   }
   private later(id: string, mark: Vec, hard: boolean): boolean { return !this.fight.dens.of(id).length && ((hard && this.fresh) || this.busy(id, mark)); }
+  /** Camps with no floor under their men: all of them were lost before anybody had struck one. They stay away until he comes to this district again, or they would be made anew without end */
+  private readonly bare = new Map<string, number>();
+  private bares(f: Foe): void {
+    const { den } = f, c = this.ground.camps.find((x) => x.id === den); if (!c || f.hurtAt > -Infinity) return; const n = (this.bare.get(c.id) ?? 0) + 1; this.bare.set(c.id, n);
+    if (n === LOST) console.warn(`the gang ${c.id} stays away: there is no floor under its men (a camp beyond the city's own ways needs a \`roof\`)`);
+  }
   private waits(id: string, mark: Vec, hard: boolean): boolean {
-    const { held, fight } = this; if (this.later(id, mark, hard)) { held.add(id); return true; }
+    const { held, fight } = this; if ((this.bare.get(id) ?? 0) >= LOST) { held.add(id); return true; } if (this.later(id, mark, hard)) { held.add(id); return true; }
     if (held.has(id) && (far(fight.hero.pos, mark) < HURRY.far || fight.seesAt(mark))) return true; held.delete(id); return false;
   }
   /** as a beginner meets a gang: two of them, and then the others */
