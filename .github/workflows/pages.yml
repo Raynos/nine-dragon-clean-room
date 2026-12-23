@@ -64,8 +64,6 @@ jobs:
       # Whoever plays while a new version goes out still needs the files of his own.
       - run: node tools/keep-old.mjs dist-site "$RUNNER_TEMP/last" https://raynos.github.io/nine-dragon-clean-room/
         continue-on-error: true
-      # Which version is public: an open page that misses a file asks for it.
-      - run: echo "{\"commit\":\"$GITHUB_SHA\"}" > dist-site/next/version.json
       # GitHub Pages takes a site of 1 GB. The biggest folders are named, and from 900 MB on it warns.
       - run: |
           du -sm dist-site dist-site/* dist-site/next/* | sort -rn | head -12
@@ -153,7 +151,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        saves: [after-mission-6, square]
+        saves: [after-mission-6, square, there-and-back]
     steps:
       - uses: actions/checkout@v4
         with:
