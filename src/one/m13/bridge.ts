@@ -67,7 +67,7 @@ export class Throw implements Extra {
       const p = g.position; if (!g.visible || p.z < 0.3 || Math.abs(p.x) > 1.2 + p.z * 0.75) continue; g.updateMatrixWorld(true);
       g.traverseVisible((o) => {
         const m = o as THREE.Mesh; if (!m.isMesh || (m.material as THREE.Material).transparent) return; if ((m as THREE.SkinnedMesh).isSkinnedMesh) { who.push(m); return; }
-        let q = this.stiff.get(m); if (!q || q.geometry !== m.geometry) { q = new THREE.Mesh(m.geometry, m.material); q.matrixAutoUpdate = false; q.frustumCulled = false; this.stiff.set(m, q); } q.matrix.copy(m.matrixWorld); q.matrixWorldNeedsUpdate = true; who.push(q);
+        let q = this.stiff.get(m); if (!q || q.geometry !== m.geometry) { q = new THREE.Mesh(m.geometry, m.material); q.userData = m.userData; /* (whose cloth it is) */ q.matrixAutoUpdate = false; q.frustumCulled = false; this.stiff.set(m, q); } q.matrix.copy(m.matrixWorld); q.matrixWorldNeedsUpdate = true; who.push(q);
       });
     }
     beam.people = who; this.channel.tick(renderer); beam.tick(renderer, dt);

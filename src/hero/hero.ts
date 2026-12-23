@@ -325,7 +325,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   // (a man with his arms bare to the shoulder has the skin of them painted: veins, hair, sun)
   const armsBare = !opts.bare && !opts.oneBody && (!!out.stripped || (!courier && !out.gloves && out.coat.sleeve < 0.6)), bareMat = armsBare ? heroMaterial({ arm: true }) : mats;
   if (armsBare) { hero.uniforms.push(bareMat.uniforms); for (const g of [skin, gear]) for (let v = 0; v < g.verts; v++) if (g.mat[v] === MAT.skin) for (let i = 0; i < 3; i++) g.col[v * 4 + i] *= BARE_TONE[i]; }
-  const bodyMesh = hero.addSkinned(skin, bareMat.material, 'skin');
+  const bodyMesh = hero.addSkinned(skin, bareMat.material, 'skin'); bodyMesh.userData.own = bareMat.uniforms;
   if (armsBare) bodyMesh.userData.tone = BARE_TONE;
   // the head is its own mesh: it alone carries the face's morph targets and painted map
   const face = opts.face ?? faceTexture(head.marks, p, out.hair, T.faceTex, seed, courier);
@@ -336,7 +336,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   // (the painted face leaves the graphics card with the head's shape, when a place goes or a real face is put on; it comes back if it is drawn again)
   if (face) hero.head.geometry.addEventListener('dispose', () => face.dispose());
   if (head.shade && face) { const sh = hero.addSkinned(head.shade, shadeMaterial(), 'eyeShade'); sh.castShadow = sh.receiveShadow = false; sh.renderOrder = 2; }
-  const worn = gear.tris ? hero.addSkinned(gear, mats.material, 'gear') : bodyMesh;
+  const worn = gear.tris ? hero.addSkinned(gear, mats.material, 'gear') : bodyMesh; if (worn !== bodyMesh) worn.userData.own = mats.uniforms; if (!face) hero.head.userData.own = mats.uniforms;
   // (skin that lies in the clothes' mesh was warmed with the rest: it says so too, or a finished head dyes it yellower than the neck)
   if (armsBare) worn.userData.tone = BARE_TONE;
   if (maskIndices) hero.mask = { geometry: worn.geometry, start: maskStart };
@@ -345,20 +345,20 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     if (tier !== 'hero') { hero.sim.passes = 3; if (tier !== 'heroPhone') hero.sim.parts = 1; }
     hero.clothGPU = new ClothGPU(cloth.cols, cloth.rows);
     hero.clothRows = cloth.row0;
-    const cm = heroMaterial({ cloth: hero.clothGPU, courier: W.courier });
+    const cm = heroMaterial({ cloth: true, courier: W.courier });
     hero.uniforms.push(cm.uniforms);
-    const mesh = new THREE.Mesh(cloth.toGeometry(), cm.material);
+    const mesh = new THREE.Mesh(cloth.toGeometry(), cm.material); mesh.userData.own = cm.uniforms; mesh.userData.mine = hero.clothGPU.mine;
     mesh.name = 'cloth'; mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.userData.lit = hero.lit; mesh.userData.neon = hero.neon; mesh.userData.gone = hero.gone;
     hero.group.add(mesh); hero.meshes.push(mesh); hero.triangles += cloth.tris;
   }
   if (out.sword && !opts.bare) {
     const sg = swordGeo(body.s);
     const sm = new THREE.Mesh(sg.toGeometry(), mats.material);
-    sm.name = 'sword'; sm.castShadow = true;
+    sm.name = 'sword'; sm.userData.own = mats.uniforms; sm.castShadow = true;
     hero.sword = sm; hero.triangles += sg.tris; hero.meshes.push(sm);
     hero.setWeapon('sheathed');
     const um = new THREE.Mesh(umbrellaGeo(body.s, tier === 'heroPhone').toGeometry(), mats.material);
-    um.name = 'umbrella'; um.castShadow = true; um.visible = false;
+    um.name = 'umbrella'; um.userData.own = mats.uniforms; um.castShadow = true; um.visible = false;
     hero.umbrella = um; hero.sockets.gripR.add(um); hero.meshes.push(um);
   }
   // skin: older is drier and more mottled; a brim or a hood keeps the rain off a face

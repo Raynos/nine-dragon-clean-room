@@ -11,7 +11,7 @@ import {
 import { LAYER, detailTextures } from './textures';
 import armUrl from './arm.webp';
 import { brocade } from './brocade';
-import type { ClothGPU } from './cloth';
+import { ClothGPU } from './cloth';
 
 //                    cloth  wool  leather straw metal skin  eye   hair  sole  glow  face  polished leather, matt shell, silk
 const T = {
@@ -57,10 +57,13 @@ const NEON = uniform(0).onObjectUpdate(({ object }) => (object?.userData.neon as
  * where they are, and never get smaller (`mesh.userData.gone`, { value }; Hero.fade). Asked for per mesh, as LIT is.
  */
 const GONE = uniform(0).onObjectUpdate(({ object }) => (object?.userData.gone as { value: number } | undefined)?.value ?? 0);
+/** how old somebody's skin is, and how hot his blade glows: asked for per mesh too (`mesh.userData.own`, the `uniforms` heroMaterial gave with the material) */
+const own = (object: THREE.Object3D | null | undefined): HeroUniforms | undefined => object?.userData.own as HeroUniforms | undefined;
+const AGE = uniform(0).onObjectUpdate(({ object }) => own(object)?.age.value ?? 0), GLOW = uniform(0).onObjectUpdate(({ object }) => own(object)?.glow.value ?? 0);
 /** how bright such a thing is beside a sunlit wall (1), steady and at full flare */
 const SHINE = 1.6, FLARE = 6;
 
-export interface MaterialOpts { cloth?: ClothGPU; courier?: boolean; brim?: number; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean; /** the skin of a man bare to the waist: his arms carry a painted map (bare.ts writes where), and he sweats */ arm?: boolean }
+export interface MaterialOpts { /** a mesh of simulated cloth: it brings its sheet along (`mesh.userData.mine`, ClothGPU.mine) */ cloth?: boolean; courier?: boolean; brim?: number; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean; /** the skin of a man bare to the waist: his arms carry a painted map (bare.ts writes where), and he sweats */ arm?: boolean }
 
 /** Normal bent by a tangent-space map, with the frame taken from screen derivatives (no tangents needed). */
 function perturb(N: any, st: any, mapXY: any, strength: any) {
@@ -89,9 +92,19 @@ function armSkin(): { map: THREE.Texture; there: { value: number } } {
   map.wrapS = THREE.RepeatWrapping; map.colorSpace = THREE.NoColorSpace; map.anisotropy = 4; return (armMap = { map, there });
 }
 
+/** One material for all bodies of a kind, for as long as the page lives: three.js writes a shader for every material built, though each of them says the same. What is one person's own is asked for mesh by mesh */
+const made = new Map<string, THREE.MeshPhysicalNodeMaterial>();
+/** The material, and the numbers that are this person's own: put them on every mesh that wears it, `mesh.userData.own = uniforms`. A painted face still has a material of its own */
 export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysicalNodeMaterial; uniforms: HeroUniforms } {
-  const m = new THREE.MeshPhysicalNodeMaterial();
-  const wet = WET, glow = uniform(0), glowColor = uniform(new THREE.Color(1, 0.35, 0.12)), age = uniform(0), skinWet = uniform(1), hairBody = uniform(1);
+  if (o.face) return build(o);
+  const name = [o.cloth ? 'cloth' : 'body', ...(o.courier ? ['courier'] : []), ...(o.arm ? ['bare arms'] : [])].join(', '), key = `${name} ${o.detailSize ?? 256} ${o.hair ?? ''} ${o.brim ?? ''}`;
+  let m = made.get(key); if (!m) { m = build(o).material; m.name = name; made.set(key, m); }
+  return { material: m, uniforms: { wet: WET, glow: { value: 0 }, glowColor: { value: EMBER }, age: { value: 0 }, skinWet: { value: 1 }, hairBody: { value: 1 } } as unknown as HeroUniforms };
+}
+const EMBER = new THREE.Color(1, 0.35, 0.12);
+function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uniforms: HeroUniforms } {
+  const m = new THREE.MeshPhysicalNodeMaterial(); m.name = 'head';
+  const wet = WET, glow: any = o.face ? uniform(0) : GLOW, glowColor = uniform(EMBER), age: any = o.face ? uniform(0) : AGE, skinWet = uniform(1), hairBody = uniform(1);
   const id = int(attribute('mat', 'float').add(0.5));
   // the table rides in three vec4 arrays: one uniform buffer each (a stage may hold only 12)
   const keys = Object.keys(T) as (keyof typeof T)[];
@@ -108,9 +121,10 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
 
   let N: any = normalView, Nw: any = normalWorld; // the world normal says what the rain reaches
   if (o.cloth) {
-    m.positionNode = o.cloth.positionNode;
-    N = normalize(transformNormalToView(o.cloth.normalNode));
-    Nw = normalize(modelWorldMatrix.mul(vec4(o.cloth.normalNode, 0)).xyz);
+    const sheet = ClothGPU.anybody();
+    m.positionNode = sheet.positionNode;
+    N = normalize(transformNormalToView(sheet.normalNode));
+    Nw = normalize(modelWorldMatrix.mul(vec4(sheet.normalNode, 0)).xyz);
   }
   // Noise rides the body as it was built, so it does not swim when a limb bends.
   const P0: any = positionGeometry;
@@ -218,6 +232,8 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const isHair: any = smoothstep(6.5, 6.9, matF).mul(smoothstep(7.5, 7.1, matF));
   /** a hair card keeps its strands' fullness in the colour's alpha, where other things keep how hollow they are */
   const isCardAll: any = o.hair ? isHair.mul(smoothstep(0.4, 0.6, attribute('uv1', 'vec2').x)) : float(0);
+  // (the edge light, rides/edge-light.ts, leaves out what lies inside: no sky reaches the lining of a collar)
+  (m as unknown as { openNode: unknown }).openNode = mix(smoothstep(0.35, 0.8, vc.a), float(1), isCardAll);
   const inside: any = o.face ? mix(float(frontFacing.select(1, 0.02)), float(1), isHair) : float(1);
   if (o.hair) {
     // A card is cut into strands: each has its own width, starts a little way in and stops where it likes, sooner at the
@@ -362,8 +378,9 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
 }
 
 /** The lids' shade on the eyes (head.ts): black, see-through by the vertex colour's alpha. */
+let lids: THREE.MeshBasicNodeMaterial | null = null;
 export function shadeMaterial(): THREE.MeshBasicNodeMaterial {
-  const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  if (lids) return lids; const m = lids = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide }); m.name = 'eye shade';
   const vc = vertexColor();
   m.colorNode = vc.rgb; m.opacityNode = vc.a;
   return m;

@@ -24,6 +24,8 @@ export interface SheetOpts {
 }
 
 /** Builds the render mesh of every patch of one person. */
+/** how far an edge's normal leans out of the cloth, against its face's */
+const OUT = 12;
 export class ClothGeo {
   pos: number[] = []; aCloth: number[] = []; aSlope: number[] = []; uv: number[] = []; col: number[] = []; mat: number[] = []; idx: number[] = [];
   private panel?: number[];
@@ -84,21 +86,26 @@ export class ClothGeo {
       }
     }
     // close the three free edges so the cloth has a visible thickness
-    const edge = (n: number, f: (t: number) => [number, number]) => {
+    // (such an edge looks out of the cloth, down or to the side: `out` leans its normal over there. With the two faces' own normals the lamp before him shone on the hem behind him)
+    const edge = (n: number, out: [number, number], f: (t: number) => [number, number]) => {
       const base = this.pos.length / 3;
-      for (let i = 0; i <= n; i++) { const [cu, rv] = f(i / n); push(cu, rv, 1); push(cu, rv, -1); }
+      for (let i = 0; i <= n; i++) { const [cu, rv] = f(i / n); for (const side of [1, -1]) { const k = push(cu, rv, side) * 3; this.aSlope[k] = -OUT * out[0] * side; this.aSlope[k + 1] = -OUT * out[1] * side; } }
       for (let i = 0; i < n; i++) { const p0 = base + i * 2; this.idx.push(p0, p0 + 1, p0 + 3, p0, p0 + 3, p0 + 2, p0, p0 + 3, p0 + 1, p0, p0 + 2, p0 + 3); }
     };
-    edge(o.nu, (t) => [across[Math.round(t * o.nu)], rows - 1]);
-    edge(o.nv, (t) => [0, down[Math.round(t * o.nv)]]);
-    edge(o.nv, (t) => [cols - 1, down[Math.round(t * o.nv)]]);
+    edge(o.nu, [0, 1], (t) => [across[Math.round(t * o.nu)], rows - 1]);
+    edge(o.nv, [-1, 0], (t) => [0, down[Math.round(t * o.nv)]]);
+    edge(o.nv, [1, 0], (t) => [cols - 1, down[Math.round(t * o.nv)]]);
     if (o.fringe) {
       const [count, len, wd] = o.fringe;
       for (let k = 0; k < count; k++) {
         const cu = ((k + 0.5) / count) * (cols - 1), l = len * (0.7 + 0.3 * Math.abs(Math.sin(k * 12.9898)));
         const dc = (wd / 2) / (Math.hypot(R(1, rows - 1, 0) - R(0, rows - 1, 0), R(1, rows - 1, 1) - R(0, rows - 1, 1), R(1, rows - 1, 2) - R(0, rows - 1, 2)) || 1);
-        const p0 = push(cu - dc, rows - 1, 1), p1 = push(cu + dc, rows - 1, 1), p2 = push(cu + dc * 0.3, rows - 1, 1, l), p3 = push(cu - dc * 0.3, rows - 1, 1, l);
-        this.idx.push(p0, p3, p2, p0, p2, p1, p0, p2, p3, p0, p1, p2);
+        // (seen from behind it is lit from behind: each side of a thread has the normal of its own side. With one for both, the lamp in his hand made the fringe on his back glow)
+        for (const side of [1, -1]) {
+          const p0 = push(cu - dc, rows - 1, side), p1 = push(cu + dc, rows - 1, side), p2 = push(cu + dc * 0.3, rows - 1, side, l), p3 = push(cu - dc * 0.3, rows - 1, side, l);
+          for (const p of [p0, p1, p2, p3]) this.aCloth[p * 4 + 2] -= side * o.thick * 0.5; // (one thread, not two a finger's breadth apart)
+          if (side > 0) this.idx.push(p0, p3, p2, p0, p2, p1); else this.idx.push(p0, p2, p3, p0, p1, p2);
+        }
       }
     }
   }
@@ -118,7 +125,7 @@ export class ClothGeo {
   }
 }
 
-/** whose sheet is this? (one material serves many people, and each brings their own: src/town/shared.ts) */
+/** whose sheet is this? (one material serves everybody, and each mesh brings its own: `mesh.userData.mine = clothGPU.mine`) */
 const owner = new WeakMap<THREE.Texture, ClothGPU>();
 
 /** The particle texture and the shader nodes that read it: rows of places, rows of normals, and the places of the picture before. */
@@ -133,12 +140,21 @@ export class ClothGPU {
   /** down from a place to where it was in the last picture. 0 when the cloth has not been laid out since: then it is where it was */
   private readonly wasRow: any = uniform(0, 'int').onObjectUpdate(({ object, frameId }: any): number => (owner.get(object?.userData.mine?.sheet) ?? this).back(frameId));
   private fresh = false; private shownAt = -1;
+  /** what the one cloth material asks of a mesh that wears it */
+  readonly mine: { sheet: THREE.Texture; normalRow: number };
+  private static shape: ClothGPU | null = null;
+  /** the nodes for everybody's cloth: they read the sheet of whoever is being drawn */
+  static anybody(): ClothGPU {
+    if (ClothGPU.shape) return ClothGPU.shape; const all = ClothGPU.shape = new ClothGPU(1, 1), of = (o: THREE.Object3D | null | undefined): ClothGPU['mine'] => (o?.userData.mine as ClothGPU['mine'] | undefined) ?? all.mine;
+    for (const n of all.reads) n.onObjectUpdate(({ object }: { object?: THREE.Object3D }) => of(object).sheet);
+    all.normalRow.onObjectUpdate(({ object }) => of(object).normalRow); return all;
+  }
   constructor(readonly cols: number, readonly rows: number) {
     this.data = new Float32Array(cols * rows * 3 * 4);
     this.tex = new THREE.DataTexture(this.data, cols, rows * 3, THREE.RGBAFormat, THREE.FloatType);
     this.tex.minFilter = this.tex.magFilter = THREE.NearestFilter;
     this.tex.needsUpdate = true;
-    owner.set(this.tex, this);
+    owner.set(this.tex, this); this.mine = { sheet: this.tex, normalRow: rows };
     this.normalRow.value = rows;
     const a = attribute('aCloth', 'vec4'), s = attribute('aSlope', 'vec3');
     const c0 = floor(a.x), r0 = floor(a.y), fx = a.x.sub(c0), fy = a.y.sub(r0), ic = int(c0), ir = int(r0);

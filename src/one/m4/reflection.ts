@@ -40,7 +40,7 @@ export class Reflection {
     };
     const all: THREE.Mesh[] = []; body.traverse((o) => { if ((o as THREE.Mesh).isMesh) all.push(o as THREE.Mesh); });
     for (const m of all) {
-      const skin = m as THREE.SkinnedMesh, mat = dress(m.material, m.geometry); let coat: THREE.Mesh; if (skin.isSkinnedMesh) { const c = new THREE.SkinnedMesh(m.geometry, mat); c.bindMode = skin.bindMode; c.bind(skin.skeleton, skin.bindMatrix); coat = c as unknown as THREE.Mesh; } else coat = new THREE.Mesh(m.geometry, mat);
+      const skin = m as THREE.SkinnedMesh, mat = dress(m.material, m.geometry); let coat: THREE.Mesh; if (skin.isSkinnedMesh) { const c = new THREE.SkinnedMesh(m.geometry, mat); c.bindMode = skin.bindMode; c.bind(skin.skeleton, skin.bindMatrix); coat = c as unknown as THREE.Mesh; } else coat = new THREE.Mesh(m.geometry, mat); coat.userData = m.userData; // (whose cloth it is)
       coat.frustumCulled = false; coat.castShadow = false; coat.renderOrder = 3; m.add(coat); this.own.push({ m, coat });
     }
   }

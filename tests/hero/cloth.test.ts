@@ -18,7 +18,7 @@ import { idleState, type HeroState } from '../../src/hero/state';
 import { CAST } from '../../src/hero/cast';
 import { Driver, type Scenario } from '../../tools/hero/driver';
 import { ground } from '../../tools/hero/stage';
-import { Shared } from '../../src/town/shared';
+import { ClothGPU } from '../../src/hero/cloth';
 
 const GAITS: Scenario[] = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'ramp', 'stairs', 'dodge', 'jump'];
 const DT = 1 / 60;
@@ -27,18 +27,20 @@ interface Worst { pin: number; row: number; side: number; long: number; inside: 
 const worst = (): Worst => ({ pin: 0, row: 0, side: 0, long: 0, inside: 0 });
 const KEYS = Object.keys(worst()) as (keyof Worst)[];
 
-it('uses one resident cloth material for different sheets and reads each sheet’s normal rows', () => {
+it('uses one cloth material for everybody’s sheets and reads each sheet’s normal rows', () => {
   const { params, seed, outfit } = CAST.girl, face = new THREE.Texture();
   const scarf = create(params, seed, 'npc', { outfit, face });
   const coat = create(params, seed, 'npc', { outfit: { ...outfit, scarf: null }, face });
   const slots = [scarf, coat].map((h) => h.meshes.find((m): m is THREE.Mesh => m instanceof THREE.Mesh && m.name === 'cloth')!);
   expect(scarf.clothGPU!.rows).not.toBe(coat.clothGPU!.rows);
-  const shared = new Shared();
-  shared.dress(scarf, face);
-  shared.dress(coat, face);
   expect(slots[0].material).toBe(slots[1].material);
+  // skin and clothes too; a painted face is a person's own, and so is an age
+  const part = (h: Hero, name: string) => h.meshes.find((m) => m.name === name) as THREE.Mesh;
+  expect(part(scarf, 'gear').material).toBe(part(coat, 'gear').material); expect(part(scarf, 'head').material).not.toBe(part(coat, 'head').material);
+  const old = create({ ...params, age: 78 }, seed, 'npc', { outfit, face }), age = (h: Hero): number => (part(h, 'skin').userData.own as { age: { value: number } }).age.value;
+  expect(part(old, 'skin').material).toBe(part(scarf, 'skin').material); expect(age(old)).toBe(1); expect(age(scarf)).toBe(0);
 
-  const offset = scarf.clothGPU!.normalRow, frame = new THREE.NodeFrame();
+  const offset = ClothGPU.anybody().normalRow, frame = new THREE.NodeFrame();
   for (const [i, body] of [coat, scarf].entries()) {
     frame.object = slots[1 - i];
     offset.update(frame);
@@ -47,8 +49,7 @@ it('uses one resident cloth material for different sheets and reads each sheet�
 });
 
 it('says where the cloth was in the last picture: its own, once, and not somebody else’s', () => {
-  const { params, seed, outfit } = CAST.girl, face = new THREE.Texture(), two = [0, 1].map(() => create(params, seed, 'npc', { outfit, face })), shared = new Shared();
-  for (const h of two) shared.dress(h, face);
+  const { params, seed, outfit } = CAST.girl, face = new THREE.Texture(), two = [0, 1].map(() => create(params, seed, 'npc', { outfit, face }));
   const slot = (h: Hero) => h.meshes.find((m): m is THREE.Mesh => m instanceof THREE.Mesh && m.name === 'cloth')!;
   const st = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' as const };
   const turn = (h: Hero, facing: number) => h.update(DT, { ...st, facing });
@@ -58,14 +59,26 @@ it('says where the cloth was in the last picture: its own, once, and not somebod
   const rows = was(), now = places(); let moved = 0;
   for (let i = 0; i < before.length; i += 4) { for (const k of [0, 1, 2]) expect(rows[i + k]).toBe(before[i + k]); moved = Math.max(moved, Math.hypot(now[i] - before[i], now[i + 1] - before[i + 1], now[i + 2] - before[i + 2])); }
   expect(moved).toBeGreaterThan(0.005); // (a turn like that throws it about)
-  // the material is the first one's; drawn on the second it reads the second's sheet, wherever it reads one
-  const lent = two[0].clothGPU! as unknown as { reads: THREE.TextureNode[]; wasRow: THREE.UniformNode<'int', number> }, frame = new THREE.NodeFrame();
+  // drawn on the second, the one material reads the second's sheet, wherever it reads one
+  const lent = ClothGPU.anybody() as unknown as { reads: THREE.TextureNode[]; wasRow: THREE.UniformNode<'int', number> }, frame = new THREE.NodeFrame();
   expect(lent.reads.length).toBeGreaterThan(11);
   frame.object = slot(two[1]); for (const n of lent.reads) { n.update(frame); expect(n.value).toBe(g.tex); }
   // moved in the picture after it was laid out, in all its passes; and still in the next, if nobody laid it out again
   const down = (picture: number) => { frame.frameId = picture; lent.wasRow.update(frame); return lent.wasRow.value; };
   expect([down(7), down(7), down(8)]).toEqual([g.rows * 2, g.rows * 2, 0]);
   turn(two[1], 0.6); expect(down(9)).toBe(g.rows * 2);
+});
+
+it('lights every face of the cloth, its fringe too, from the side one sees it from', () => {
+  const h = create(CAST.girl.params, CAST.girl.seed, 'npc', { outfit: CAST.girl.outfit, face: new THREE.Texture() }), g = (h.meshes.find((m) => m.name === 'cloth') as THREE.Mesh).geometry, at = g.attributes.aCloth, slope = g.attributes.aSlope, ix = g.index!;
+  // (which way a triangle turns, laid flat by column and by row, the fringe hanging on below: that says whose side it is)
+  const flat = (i: number): [number, number] => [at.getX(i), at.getY(i) + at.getW(i) * 20]; let threads = 0;
+  for (let k = 0; k < ix.count; k += 3) {
+    const v = [0, 1, 2].map((j) => ix.getX(k + j)), sides = new Set(v.map((i) => slope.getZ(i))); if (sides.size > 1) continue; // (the closed edges join both)
+    const [a, b, c] = v.map(flat), turn = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (Math.abs(turn) < 1e-7) continue;
+    expect(-Math.sign(turn)).toBe(slope.getZ(v[0])); if (v.some((i) => at.getW(i) > 0)) threads++;
+  }
+  expect(threads).toBeGreaterThan(20);
 });
 
 /** Measure the skirt as it is now and keep the worst of each thing. */

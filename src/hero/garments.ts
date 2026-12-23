@@ -392,7 +392,7 @@ export function coatUpper(W: Wardrobe) {
       const k = (1 - 0.39 * under) * (i === rings.length - 1 ? 0.19 : 0.915 + 0.085 * Math.cos(a * 4));
       const throat = ss(shTop, neckTop, r.s!) * ss(0.15, 0.9, Math.cos(a));
       const shadow = !W.out.scarf && !W.courier ? 1 - 0.49 * throat : 1;
-      o[0] = col[0] * k * shadow; o[1] = col[1] * k * shadow; o[2] = col[2] * k * shadow;
+      o[0] = col[0] * k * shadow; o[1] = col[1] * k * shadow; o[2] = col[2] * k * shadow; if (!W.courier && i === rings.length - 1) o[3] = 0.3; // (inside the collar)
     },
     disp: (r, _i, a) => puff(r.s!, a),
   });
