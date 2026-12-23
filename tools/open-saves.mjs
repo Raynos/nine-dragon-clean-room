@@ -98,13 +98,12 @@ async function open({ send, listeners }, address, { name: save, row, kept }) {
   const run = async (code, ...given) => { const { result, exceptionDetails } = await tab('Runtime.evaluate', { expression: `(${code})(${given.map((x) => JSON.stringify(x)).join()})`, returnByValue: true, awaitPromise: true }); if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text); return result.value; };
   const wrong = [], started = Date.now(), listen = ({ method, params, sessionId: from }) => {
     if (from !== sessionId) return;
-    if (method === 'Network.requestWillBeSent') city = /([0-9a-f]{8})-[0-9a-f]+\.city/.exec(params.request.url)?.[1] ?? city;
     if (method === 'Runtime.exceptionThrown') wrong.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
     if (method === 'Runtime.consoleAPICalled') { const words = params.args.map((arg) => arg.value ?? arg.description).join(' '); if (params.type === 'error' || /^the city goes on without/.test(words)) wrong.push(words); }
   };
-  let city = ''; listeners.add(listen); let now = {}, step = '', pressed = false, zone = '', other = false, opened = 0;
+  listeners.add(listen); let now = {}, step = '', pressed = false, zone = '', opened = 0;
   try {
-    for (const domain of ['Page', 'Runtime', 'Network']) await tab(`${domain}.enable`);
+    for (const domain of ['Page', 'Runtime']) await tab(`${domain}.enable`);
     await tab('Emulation.setFocusEmulationEnabled', { enabled: true });
     // (once: what the page itself writes stays)
     const store = Object.fromEntries(Object.entries(kept).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]));
@@ -120,14 +119,12 @@ async function open({ send, listeners }, address, { name: save, row, kept }) {
     if (!wrong.length && !(now.town && pressed)) wrong.push(`${pressed ? 'the city is not there' : `no row "${row}" to press`} after ${PATIENCE / 1000} s. Its last step: ${now.step}. It says: ${now.says} ${now.title ?? ''}`);
     if (!wrong.length) {
       opened = Date.now(); const stood = kept['test-one.stood'];
-      // (in another build of the city he stands at the nearest place with a name, however far: src/zone/comeback.ts)
-      const { spot } = kept['test-one.both-hands.hero.1']?.parts ?? {}; other = !!spot?.shape && spot.shape !== city;
-      if (!other && stood?.place === 'city' && kept['test-one.stay'] === 'city' && !near(now.pos, stood.at)) wrong.push(`he stood at ${said(stood.at)}, and comes back at ${said(now.pos)}`);
+      if (stood?.place === 'city' && kept['test-one.stay'] === 'city' && !near(now.pos, stood.at)) wrong.push(`he stood at ${said(stood.at)}, and comes back at ${said(now.pos)}`);
       const parts = await run(begins); ({ zone } = parts); wrong.push(...parts.wrong);
     }
     if (process.env.PROFILE) longest((await tab('Profiler.stop')).profile);
   } catch (error) { wrong.push(error.message); } finally { listeners.delete(listen); await send('Target.closeTarget', { targetId }); await send('Target.disposeBrowserContext', { browserContextId }).catch(() => {}); }
-  return { wrong, zone, other, pos: now.pos, seconds: ((opened || Date.now()) - started) / 1000 };
+  return { wrong, zone, pos: now.pos, seconds: ((opened || Date.now()) - started) / 1000 };
 }
 
 const online = /^https?:/.test(where), server = online ? null : await serve(where), base = online ? where.replace(/\/?$/, '/') : `http://127.0.0.1:${server.address().port}/`;
@@ -137,8 +134,8 @@ await Promise.all(Array.from({ length: TABS }, async () => {
     let is = await open(browser, base, save);
     // (nothing broke, but it took too long: that may be the machine, so it gets a second chance)
     if (is.wrong.length && is.wrong.every((line) => /^(the city is not there|no row|the page is stuck)/.test(line))) { console.log(`slow   ${save.name}: ${is.wrong[0]} Once more.`); is = await open(browser, base, save); }
-    const { wrong, zone, other, pos, seconds } = is; if (wrong.length) broken++;
-    console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${save.name}, ${seconds.toFixed(1)} s${pos ? `, at ${said(pos)}` : ''}${zone ? `, ${zone}` : ''}. ${save.what}.${other ? ' (Its save is from an older city, so where he stands is not compared. Its `shape` is the city of pages/city/now.json.)' : ''}`);
+    const { wrong, zone, pos, seconds } = is; if (wrong.length) broken++;
+    console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${save.name}, ${seconds.toFixed(1)} s${pos ? `, at ${said(pos)}` : ''}${zone ? `, ${zone}` : ''}. ${save.what}.`);
     for (const line of new Set(wrong.slice(0, 6))) console.log(`    ${String(line).slice(0, 500).replaceAll('\n', '\n    ')}`);
   }
 }));
