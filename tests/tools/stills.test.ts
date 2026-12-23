@@ -6,7 +6,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, ahead, answered, clean, follows, heavy, helps, home, matters, most, old, placeOf, portOf, queue, roomy, rounds, saved, saveOf, whose, wishOf, uncovered } from '../../tools/stills.mjs';
+import { thereOf } from '../../tools/draw-there.mjs';
+// @ts-expect-error a tool in plain JavaScript
+import { addressOf, ahead, answered, beatFor, clean, counted, follows, heavy, helps, home, matters, most, old, placeOf, portOf, queue, refused, roomy, rounds, saved, saveOf, scriptOf, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -107,4 +109,27 @@ test('knows which files of an open page are old, and leaves out those of distric
   const root = mkdtempSync(join(tmpdir(), 'nd-old-')), a = join(root, 'a.ts'), now = Date.now(); writeFileSync(a, 'x'); const at = (when: number, port = 5): [string, number] => [`http://localhost:${port}/@fs${a}?t=1`, when];
   expect([old([at(now + 60_000)], root, 5), old([at(now - 60_000)], root, 5), old([[`http://localhost:5/one/page.ts`, 0]], '', 5), old([[`http://localhost:5/@fs${root}/gone.ts`, now]], root, 5)]).toEqual([[], [a], [], [join(root, 'gone.ts')]]);
   const all = ['/r/src/districts/hum-street/look.ts', '/r/src/districts/foundry/look.ts']; expect([matters(all, ['hum-street']), matters([...all, '/r/src/look/day.ts'], []), matters(all, null)]).toEqual([[all[0]], ['/r/src/look/day.ts'], all]);
+});
+
+test('goes on to a later beat of the mission that is open, never back, and only if nothing was changed in its page', () => {
+  const last = { ok: true, clean: true, view: '1280x720', url: addressOf('/one/?m=16&at=supper') }, beats = ['supper', 'lamps', 'ridge'], of = (page: string, ...more: string[]) => wish('a', `page=${page}`, 'go=1', ...more, 'shot=/x/a.png'), is = (w: object, more = {}, now = 'lamps') => beatFor({ ...last, ...more }, w, beats, now);
+  expect([is(of('/one/?m=16&at=ridge')), is(of('/one/?at=ridge&m=16')), is(of('/one/?m=16&at=lamps')), is(of('/one/?m=16&at=supper')), is(of('/one/?m=16')), is(of('/one/?m=15&at=ridge')), is(of('/one/?m=16&at=gone'))]).toEqual([2, 2, -1, -1, -1, -1, -1]);
+  expect([is(of('/one/?m=16&at=ridge'), { clean: false }), is(of('/one/?m=16&at=ridge', 'view=390x844')), is(of('/one/?m=16&at=ridge', 'alone=1')), is(of('/one/?city=city'), { url: addressOf('/one/?city=city') })]).toEqual([-1, -1, -1, -1]);
+  expect(of('/one/?m=16', 'beat=lamps').steps).toEqual([['go', 1], ['beat', 'lamps'], ['shot', '/x/a.png']]); expect(() => of('/one/?m=16', 'beat=a b')).toThrow();
+});
+
+test('sends to GitHub only what names nothing of this Mac', () => {
+  const of = (...words: string[]) => { const w = wishOf(words); return thereOf(w, addressOf(w.page, 47353), 47353); }, page = 'page=/one/?city=city&clock=18.64';
+  expect(of(page, 'at=west-market/stop', 'go=1', 'shot=/mine/x/a.jpg', 'at=1,250,2,90', 'shot=/mine/x/b.png')).toMatchObject({ files: ['/mine/x/a.jpg', '/mine/x/b.png'], wish: { view: '1280x720', steps: [['at', 'west-market/stop'], ['go', 1], ['shot', '1'], ['at', {}], ['shot', '2']] } });
+  expect(JSON.stringify(of(page, 'shot=/mine/x/a.jpg').wish)).not.toMatch(/mine|localhost/);
+  for (const words of [[page, 'js=1'], [page, 'press=KeyE'], ['page=/one/?city=city&from=/@fs/mine/x'], ['page=http://localhost:47400/one/?m=2'], ['page=http://example.com:47353/one/?m=2'], ['page=/faces/?who=x']]) expect(of(...words, 'shot=/x/a.png').no, words.join(' ')).toBeTruthy();
+});
+
+test('refuses a script that failed twice, until it is another one, the page is mended or half an hour is over', () => {
+  const of = (js: string, ...more: string[]) => wishOf(['page=/one/?city=city&v=1', `js=${js}`, 'shot=/a/scratchpad/towers/1.png', ...more]), w = of('__END'), T = 1e9;
+  let book = counted({}, w, false, 'failed: __END is not defined', T); expect(refused(book, w, T + 1)).toBe('');
+  const next = { ...of('__END'), page: 'http://x.localhost:47418/one/?city=city&v=2' }; expect(scriptOf(next)).toBe(scriptOf(w)); book = counted(book, next, false, 'failed: __END is not defined', T + 60_000);
+  expect(refused(book, w, T + 61_000)).toContain('__END is not defined'); expect([refused(book, of('__END', 'mended=1'), T + 61_000), refused(book, of('window.__END'), T + 61_000), refused(book, w, T + 60_000 + 1800_001)]).toEqual(['', '', '']);
+  expect(refused(book, { ...w, steps: w.steps.map(([a, b]: [string, string]) => [a, b.replace('towers', 'kites')]) }, T + 61_000)).toBe('');
+  expect(counted(book, w, true, '', T + 62_000)).toEqual({}); expect(refused(counted(book, of('__END', 'mended=1'), false, 'x', T + 62_000), w, T + 63_000)).toBe('');
 });
