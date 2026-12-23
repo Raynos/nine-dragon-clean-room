@@ -4,7 +4,7 @@ import { expect, test, vi } from 'vitest';
 import { card } from '../../src/districts/cloud-gardens/card';
 import { settle } from '../../src/zone/city/district';
 import { grown, shapes, solidsOf } from '../../src/districts/cloud-gardens/shapes';
-import { FLOORS, GARDEN, TEA, TOP, Y, within } from '../../src/districts/cloud-gardens/where';
+import { FLOORS, GARDEN, RILL, TEA, TOP, Y, within } from '../../src/districts/cloud-gardens/where';
 import { people } from '../../src/districts/cloud-gardens/people';
 import { zone } from '../../src/districts/cloud-gardens/zone';
 import { finds } from '../../src/districts/cloud-gardens/finds';
@@ -71,4 +71,7 @@ test('every railing up on the landings is solid, and the stair and the footbridg
   const all = solidsOf(), at = (x: number, z: number, y: number): boolean => all.some((q) => Math.abs(q.x - x) <= q.hx + .2 && Math.abs(q.z - z) <= q.hz + .2 && Math.abs(q.y - y) <= q.hy);
   for (const { from: [a, b], to: [c, d], y } of UPPER) for (let t = 0; t <= 1; t += .1) expect(at(a + (c - a) * t, b + (d - b) * t, y + .5), `${a}, ${b}`).toBe(true);
   expect(at(234.2, -122.6, TOP + .5)).toBe(false); expect(at(229.6, -117.8, TOP + .5)).toBe(false); expect(at(234.2, -131.5, 417.3)).toBe(false);
+});
+test('the water of the channel lies over the city\'s own slab, between its stone lips', () => {
+  expect(RILL.y).toBeGreaterThan(Y + .015); expect(RILL.y).toBeLessThan(Y + .05);
 });
