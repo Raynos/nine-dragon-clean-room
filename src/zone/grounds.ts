@@ -65,7 +65,8 @@ export interface Ground {
 export interface Rare extends Round { name: string; level: number; /** where the city's own ways don't reach, as for a camp */ roof?: Box3; foe: Omit<DenFoe, 'at'>; /** by the names in `at` */ spots: Readonly<Record<string, Vec>> }
 export const eliteOf = (f: Pick<DenFoe, 'kind' | 'own' | 'variant'>): boolean => !!(f.own ? f.own.elite : f.variant ? variantKind(f.variant).elite : KINDS[f.kind].elite);
 /** Nobody meets a kind before its level (foes.json, each kind's `levels`): until then a plain one of his own people stands in his place */
-const grown = (f: DenFoe, level: number): DenFoe => (!f.own || f.own.elite || f.own.levels[0] <= level ? f : { ...f, own: OWN[f.own.family === 'gang' ? 'cleaver' : 'baton'] });
+/** thieves and works men: who stands in for them wears no guard's helmet */ const THIEVES: ReadonlySet<string> = new Set(['gang', 'works', 'cutoff']);
+const grown = (f: DenFoe, level: number): DenFoe => (!f.own || f.own.elite || f.own.levels[0] <= level ? f : { ...f, own: OWN[THIEVES.has(f.own.family) ? 'cleaver' : 'baton'] });
 /** how far from where it stands a rare notices him (m) */
 const NOTICES = 5;
 /** with every camp empty the first that he doesn't see is back after so many seconds; from so far away (m) */

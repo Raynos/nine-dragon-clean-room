@@ -150,6 +150,11 @@ describe('the street once its mission is over', () => {
       expect(GROUND.camps.filter((c) => inside(c.box, at.z)).map((c) => c.id), name).toEqual([]); for (const x of GROUND.rares) for (const s of Object.values(x.spots)) expect(Math.abs(s.z - at.z), `${name} ${x.id}`).toBeGreaterThan(5.5);
     }
   });
+  it('puts a plain thief in the place of a thief he cannot meet yet, and a guard only for a guard', async () => { for (const [one, two, a, b] of [['hookman', 'rifle', 'cleaver', 'baton'], ['lampbreaker', 'tollgun', 'cleaver', 'cleaver']] as const) {
+    const visit = new Visit(new City(null), null), r = await ring({ level: 1 }), p = { ...r.hero.pos }, G = at(p), post = (id: string, x: number) => ({ ...man(p.x + x, p.z - 9), own: OWN[id] });
+    new Grounds({ ...G, rares: [], camps: [{ ...G.camps[0]!, bands: [[post(one, -1), post(two, 1)]] }] }, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), new Mmo());
+    const { live } = r.fight.dens as unknown as { live: Map<string, { den: Den }> }; expect(live.get(G.camps[0]!.id)!.den.foes.map((f) => f.own!.id)).toEqual([a, b]);
+  } });
   it('lets a new hero meet nobody before his level', async () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 1 }), haul = new Haul(visit, visit.quests.book.get('m1')!); new Grounds(GROUND, r.fight, visit, haul, new Mmo());
     const { dens } = r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }, gang = dens.live.get('stair-street.landing')!.den; expect(gang.level).toBe(1); expect(gang.foes.map((f) => f.own!.id)).toEqual(['cleaver', 'cleaver']);
