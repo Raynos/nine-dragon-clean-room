@@ -121,7 +121,8 @@ export const rope: Beat = ({ game }) => {
   const { hero } = game, both = on, { fight } = both; let talk: Playing | null = null; const who = (): string | null => says('m15/good-rope', game.line);
   const playing: Playing = {
     duel: true, hands: 'none', skip() { talk?.skip?.(); },
-    lens(): Lens { const h = hero.pos, f = fight.foe.pos, z = (h.z + f.z) / 2, k = game.camera.aspect, by = who() === 'tao' ? h : who() === 'sze' ? f : null; return by ? shot(V(3.6, by.y + 1.75, by.z + (by === h ? 0.7 : -0.7)), V(by.x, by.y + 1.5, by.z), 34, k) : shot(V(5.4, h.y + 1.5, z + 1.6), V(1.8, h.y + 1.3, z), 46, k); },
+    // (over the shoulder of whoever listens, from the open side: there the sun is)
+    lens(): Lens { const h = hero.pos, f = fight.foe.pos, z = (h.z + f.z) / 2, k = game.camera.aspect, by = who() === 'tao' ? h : who() === 'sze' ? f : null, way = Math.sign(by === h ? h.z - f.z : f.z - h.z) || 1; return by ? shot(V(by.x + 1.05, by.y + 1.62, by.z - way * 1.55), V(by.x, by.y + 1.5, by.z), 38, k) : shot(V(5.4, h.y + 1.5, z), V(1.8, h.y + 1.25, z), 46, k); },
     tick(dt) { fight.tick(); if (fight.state === 'won') talk ??= game.talk('good-rope'); return talk ? talk.tick(dt) : 'on'; },
     draw(dt, k) { talk?.draw?.(dt, k); both.draw(dt); }, stop() { talk?.stop(); both.ends(); },
   };

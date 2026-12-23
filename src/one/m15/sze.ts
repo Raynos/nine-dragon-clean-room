@@ -28,7 +28,7 @@ export const SZE = {
   /** between two planks that she cuts (s), and so many whole ones are left to her and to him */ cuts: 3.2, leaves: 5,
   /** she does not stay near him: one quick way back (m/s, s); or, with no path left behind her, past him on her line (up, m/s), and so long until she can again (s) */ away: 5.4, steps: 0.7, lift: 10.5, again: 5,
   /** the haul: so long he has to hold against her, and so long she takes to have him over the edge (s) */ haul: 0.8, wound: 2.4, /** and so far she gets off her heels by it (s) */ off_heels: 2.4,
-  /** they hang side by side so long, and it is over (s) */ hangs: 3.2,
+  /** they hang side by side so long, and it is over (s); so far from each other (m), and so quickly she swings over to there (m/s) */ hangs: 3.2, apart: 1.7, over: 1.5,
   /** the parts end at these shares of her health */ parts: [2 / 3, 1 / 3, 0.04],
   /** lost to her never, once, twice: so hard her blows are, and so much longer she warns */ eases: [1.8, 1.35, 0.9], slower: [1, 1.12, 1.25],
 } as const;
@@ -117,7 +117,7 @@ export class SzeFight {
   wind(): void { this.winds = 0; this.hauled = 0; this.tell({ type: 'wound' }); }
   /** once a tick; `holds`: he has the hook's button down */
   tick(holds = false): void {
-    const { rope, hero, foe, fight } = this; rope.after(); this.heels = Math.max(0, this.heels - DT); if (this.state !== 'on') return;
+    const { rope, hero, foe, fight } = this; rope.after(); this.heels = Math.max(0, this.heels - DT); if (rope.comes && rope.both > 0) this.apart(); if (this.state !== 'on') return;
     if (fight.fighter.down || hero.dead) { this.state = 'lost'; return; }
     if (this.part < 3 && foe.hp <= this.floor()) { this.part = (this.part + 1) as 2 | 3; foe.change(this.all, SZE.backs, this.floor()); this.cutT = 0.6; this.tell({ type: 'part', part: this.part }); }
     if (this.part === 3 && this.pulled && foe.hp <= this.floor()) rope.comes = true;
@@ -151,6 +151,12 @@ export class SzeFight {
     if (rope.comes && !rope.has && hero.grounded && rope.rel(hero.pos).o < rope.path.wide && (this.lastT += DT) > 1.2) { this.lastT = 0; this.over = 0.35; }
     this.beside = rope.both > 0 && !rope.up ? this.beside + DT : 0; if (this.beside > this.rests) { this.state = 'won'; this.tell({ type: 'won' }); }
   }
+  /** Side by side, and not in one another: her clip goes along the edge, and each turns from the wall to the other */
+  private apart(): void {
+    const { rope, hero, foe } = this, { path } = rope, at = foe.line?.at; if (!at) return; const h = rope.rel(hero.pos).s, c = rope.rel(at).s; if (!this.side) { this.side = Math.sign(c - h) || 1; if (Math.abs(h + this.side * SZE.apart) > path.half - 0.4) this.side *= -1; }
+    const { side } = this; Object.assign(at, rope.spot(c + clamp(h + side * SZE.apart - c, -SZE.over * DT, SZE.over * DT), path.wide - 0.35)); const k = 0.9 * clamp(rope.both / 0.9, 0, 1), turned = (way: number): number => Math.atan2(path.along.x * way * k - path.out.x * (1 - k), path.along.z * way * k - path.out.z * (1 - k)); hero.facing = turned(side); foe.facing = turned(-side);
+  }
+  private side = 0;
   /** her fight is over already: both go down on the rope, and it is won as soon as they hang there. For whoever comes back to the talk */
   ends(): void { this.part = 3; this.hauls = 1; this.foe.change(this.all, SZE.backs, this.floor()); this.foe.hold(1); this.rope.comes = true; this.over = 0.35; this.rests = 0.4; }
   private rests: number = SZE.hangs; /** s that they hang there side by side, and he does not climb */ beside = 0; private was = false; private over = 0; private lastT = 0;
