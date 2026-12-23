@@ -223,7 +223,7 @@ function week(t: Tools, told: boolean): Act {
 }
 
 export const story: Story = {
-  untried: true, quest: ID, /** (two gangs near the seat and the bunks: nobody fights beside them) */ rests: ['first-station.wire', BUNK_GANG], giver: 'shum', roles: ROLES,
+  quest: ID, /** (two gangs near the seat and the bunks: nobody fights beside them) */ rests: ['first-station.wire', BUNK_GANG], giver: 'shum', roles: ROLES,
   places: { 'wheel-bench': SEAT, 'shum-table': END, 'kau-bench': SEAT, 'three-folds-bunk': before(CHILDS, 1.4), 'kau-bunk': before(KAUS), 'bunk-rows': before(KAUS) },
   stands: { [`${ID}/shum`]: { at: on(-51.45, -53.9), facing: PI + 0.78 }, [`${ID}/table`]: { at: on(-51.45, -53.9), facing: PI + 0.78 }, [`${ID}/told`]: { at: on(-51.45, -53.9), facing: PI + 0.5 }, [`${ID}/kau`]: { at: before(KAUS + 0.35, 0.85), facing: PI } },
   ways: { giver: UP_THE_HALL, bunks: TO_BUNKS, men: [...TO_BUNKS].reverse() },
