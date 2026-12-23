@@ -4,7 +4,6 @@ import type { FindsName } from '../../look/catalogue/finds';
 import type { FrontsName } from '../../look/catalogue/fronts';
 import type { GardenName } from '../../look/catalogue/garden';
 import type { HangingVillageName } from '../../look/catalogue/hanging-village';
-import type { PondName } from '../../look/catalogue/pond';
 import type { SquareName } from '../../look/catalogue/square';
 import { TEA, TOP, Y } from './where';
 
@@ -24,11 +23,7 @@ export const GARDEN_PUTS: readonly (readonly [...put: Required<Put<GardenName>>,
   // tea on the upper landing, clear of both leaps
   ['tea-table', 228.75, -121.95, 0, [.45, .3, .5], TOP - Y], ['drum-stool', 229.6, -121.8, 0, [.19, .19, .48], TOP - Y], ['drum-stool', 228.7, -121.2, 0, [.19, .19, .48], TOP - Y],
 ];
-/** One flower bed, about 2 m long: what grows in it, from its middle. No two beds are turned alike */
-const BED: readonly (readonly [PondName, number, number])[] = [['azalea', -.62, .02], ['azalea', .2, .14], ['azalea', .86, -.1], ['azalea-small', -.2, -.36], ['azalea-small', .55, .46], ['azalea-small', -1.08, .26], ['azalea-small', 1.3, .2], ['azalea-small', .42, -.4]];
-/** the beds' middles and turns: three on each side of the path, the rest along the hedge and the white wall, all clear of the yard where the students practise */
-const BEDS: readonly (readonly [x: number, z: number, turn: number])[] = [[214.6, -120.65, 4], [220.4, -120.6, 184], [223.4, -118.1, 100], [212.3, -127, 178], [216.9, -126.95, -3], [221.4, -127, 186], [223.75, -139.3, 82], [210.3, -119.5, 92], [220.9, -117.85, 176]];
-/** one brushes through them: they stop nobody */
-export const POND_PUTS: readonly Put<PondName>[] = BEDS.flatMap(([x, z, turn], b) => BED.map(([n, u, v], i): Put<PondName> => { const c = Math.cos(turn * Math.PI / 180), q = Math.sin(turn * Math.PI / 180); return [n, x + u * c + v * q, z - u * q + v * c, (b * 67 + i * 101) % 360, undefined]; }));
+/** The flower beds: their middle, turn and length. Few and loose, with open lawn between them, all clear of the yard where the students practise */
+export const BEDS: readonly (readonly [x: number, z: number, turn: number, wide: number])[] = [[213.2, -127.4, 6, 2.3], [222.6, -127.3, -8, 1.9], [222.3, -119.9, 172, 2.4], [210.3, -119.3, 84, 2], [223.6, -139, 80, 2.2], [210.6, -132.6, 95, 2.4]];
 export const FRONT: readonly [FrontsName, number, number, number] = ['teahouse-front', TEA.x0 - .02, MID, -90];
 export const STOPS = [...SQUARE_PUTS, ...FINDS_PUTS, ...WORK_PUTS, ...GARDEN_PUTS].flatMap(([, x, z, , stop, up = 0]) => (stop ? [{ x, y: Y + up + stop[2] / 2, z, hx: stop[0], hy: stop[2] / 2, hz: stop[1] }] : []));

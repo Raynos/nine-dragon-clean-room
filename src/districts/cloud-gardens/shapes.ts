@@ -8,8 +8,8 @@ import type { Shapes } from '../../zone/city/shapes';
 import { redBridge } from './bridge';
 import { climb, climbSolids } from './climb';
 import { shut } from './gate';
-import { bamboo, blades, cloudPine, fallen, hedge } from './plants';
-import { STOPS } from './puts';
+import { bamboo, blades, cloudPine, fallen, flowerbed, hedge } from './plants';
+import { BEDS, STOPS } from './puts';
 import { footSolids, footbridge } from './foot';
 import { lastLawn, lastSolids } from './last';
 import { guards } from './rails';
@@ -31,8 +31,8 @@ export function solidsOf(shut = true): Flat[] {
 }
 const HOUSE = { x0: 236, x1: 246, z0: -152, z1: -140, y: 414.8 } as const;
 export function grown(s: Shape): Green {
-  const g = new Green(); CLOUDS.forEach((c, i) => { cloudPine(g, s, i + 1, c.at, Y, c.high, c.lean, /* (the landmark in full, the others are seen from further off) */ c.high > 5 ? 1 : .7); }); HEDGES.forEach((h, i) => { hedge(g, s, i + 1, h.from, h.to, Y, h.half, h.high); }); LAWNS.forEach((l, i) => { blades(g, i + 1, l, Y + .01); });
-  fallen(g, 1, PATH, Y + .026, 420);
+  const g = new Green(); CLOUDS.forEach((c, i) => { cloudPine(g, s, i + 1, c.at, Y, c.high, c.lean, /* (the landmark in full, the others are seen from further off) */ c.high > 5 ? .85 : .6); }); HEDGES.forEach((h, i) => { hedge(g, s, i + 1, h.from, h.to, Y, h.half, h.high); }); LAWNS.forEach((l, i) => { blades(g, i + 1, l, Y + .01); });
+  fallen(g, 1, PATH, Y + .026, 420); BEDS.forEach(([x, z, turn, wide], i) => { flowerbed(g, i + 1, [x, z], Y, turn, wide); });
   // on the shelf behind the garden and beside it, so that the bare rock and the blind backs of the houses there are not seen
   bamboo(g, 1, { x0: 237.2, x1: 241.5, z0: -143, z1: -116 }, 395, 27, 150); bamboo(g, 2, { x0: 207, x1: 227, z0: -114.6, z1: -112.6 }, 395, 24.5, 70); bamboo(g, 3, { x0: 229, x1: 236, z0: -147.6, z1: -145 }, 395, 24, 26);
   // over the top storey of the plain house at the south-east corner, which stands in the view of the hills

@@ -52,7 +52,7 @@ it('whoever wades makes a ring for every step, and who stands beside the pool or
   expect(wades(at(0, POOL.z1 - .3))).toBe(true); expect(wades(at(0, POOL.z1 + .3))).toBe(false); for (let i = 0; i <= 60; i++) walk(1 / 60, at(-4 + i * .05, -7)); expect(rings.length).toBe(4); expect(Math.max(...rings.slice(1))).toBeLessThanOrEqual(1);
   rings.length = 0; for (let i = 0; i <= 60; i++) walk(1 / 60, at(-1 + i * .05, -7, .8)); expect(rings).toEqual([]);
 });
-it('the marshal and his guard have floor under all of their round, and nothing stands in it', () => {
+it('the head gardener and his guards have floor under all of their round, and nothing stands in it', () => {
   const place = places[1]!, camp = zone.camps.find((c) => c.walks)!, nav = new GridNav(place.phys, camp.roof!), { by } = camp.walks!; expect(Math.hypot(by.x, by.z)).toBeGreaterThan(12); expect(by.y).toBe(0);
   for (const f of camp.bands.flat()) for (let k = 0; k <= 1; k += .02) {
     const p = { x: f.at.x + by.x * k, y: f.at.y, z: f.at.z + by.z * k }, { min, max } = camp.box; expect(p.x > min.x + 1 && p.x < max.x - 1 && p.z > min.z + 1 && p.z < max.z - 1).toBe(true);

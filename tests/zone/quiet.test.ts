@@ -19,7 +19,7 @@ for (const card of CARDS.filter((c) => c.open && `../../src/districts/${c.id}/zo
  *  A stop or a counter needs no `quiet`: its circle comes by itself, and is smaller where a gang is near. One that a place names itself is never made smaller */
 const ROOM = 1;
 /** Gangs with a man that near to quiet ground today, though outside it. Whoever moves one of the two takes the line out */
-const CLOSE: readonly string[] = ['cloud-gardens.yard'];
+const CLOSE: readonly string[] = [];
 for (const card of CARDS.filter((c) => `../../src/districts/${c.id}/zone.ts` in zones)) test(`${card.id}: no quiet ground where a gang stands, open or shut`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = (made.zone ?? made.zoneNow?.())!, quiet = quietOf(zone), bad = new Set<string>();
   for (const c of zone.camps) for (const { at } of c.bands.flat()) for (const k of c.walks ? [0, 0.25, 0.5, 0.75, 1] : [0]) {

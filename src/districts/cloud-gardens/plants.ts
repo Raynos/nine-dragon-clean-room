@@ -8,7 +8,7 @@ import { dice } from '../../look/stand/street';
 import { between, plain, turned, type Dice } from '../../look/things/make';
 import type { Rect, XZ } from './where';
 
-const /** what one sees between the leaves of a cloud and of a hedge */ HEART = plain([.045, .085, .034], { wet: 0, grime: .2 }), BARK: RGB = [.21, .13, .08], /** a pine's needles: beneath, in the middle, and on the upper tips (linear) */ NEEDLE: readonly RGB[] = [[.02, .075, .05], [.095, .26, .1], [.46, .64, .17]], PINE: readonly RGB[] = [[.62, .82, .5], [.5, .74, .46], [.72, .88, .5]];
+const /** what one sees between the leaves of a cloud and of a hedge */ HEART = plain([.045, .085, .034], { wet: 0, grime: .2 }), BARK: RGB = [.085, .05, .032], /** a pine's needles: beneath, in the middle, and on the upper tips (linear) */ NEEDLE: readonly RGB[] = [[.012, .045, .022], [.08, .2, .065], [.27, .37, .085]], PINE: readonly RGB[] = [[.62, .82, .5], [.5, .74, .46], [.72, .88, .5]];
 const unit = (x: number, y: number, z: number): V3 => { const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
 /** one small leaf that lies on a clipped face: `N` is the way that face looks. `hangs`: down along an upright face, for one that points out of it is seen from its edge only */
 function clipped(g: Green, r: Dice, at: V3, N: V3, long: number, tint: RGB, open: number, sway: number, hangs = false): void {
@@ -35,14 +35,14 @@ function tuft(g: Green, r: Dice, at: V3, N: V3, long: number, light: number, ope
 }
 /** One tier: a flat cloud of needles, dome above and level below, with a soft edge. It is dark within and beneath, and light only on its upper tips */
 function tier(g: Green, r: Dice, at: V3, wide: number, high: number, full: number): void {
-  const n = Math.round(wide * wide * 600 * full);
+  const n = Math.round(wide * wide * 520 * full);
   for (let i = 0; i < n; i++) {
     const a = r() * 6.2832, rim = i % 4 === 0, /* (a third hang below: he walks under them) */ below = i % 3 === 1, q = rim ? between(r, .84, 1) : Math.sqrt(r()) * .95, lump = 1 + .09 * Math.sin(a * 3 + at[0]) + .06 * Math.sin(a * 5 + at[2]), h = below ? .26 - .22 * q : Math.sqrt(Math.max(0, 1 - q * q)) * .9, N = below ? unit(Math.cos(a) * (.3 + q * .7), -.25 - .4 * (1 - q), Math.sin(a) * (.3 + q * .7)) : unit(Math.cos(a) * q, .3 + h * 1.3, Math.sin(a) * q);
-    tuft(g, r, [at[0] + Math.cos(a) * q * wide * .88 * lump, at[1] + (h - .06) * high, at[2] + Math.sin(a) * q * wide * .88 * lump], N, between(r, .1, .15) * (.75 + .3 * wide), below ? .34 + .2 * q : .3 + .55 * h, below ? .45 : .5 + .5 * h, /* (fewer needles are broader ones) */ (.75 + .3 * wide) / Math.sqrt(full));
+    tuft(g, r, [at[0] + Math.cos(a) * q * wide * .88 * lump, at[1] + (h - .06) * high, at[2] + Math.sin(a) * q * wide * .88 * lump], N, between(r, .1, .15) * (.75 + .3 * wide), below ? .34 + .2 * q : .3 + .55 * h, below ? .45 : .5 + .5 * h, /* (fewer needles are broader ones) */ 1.55 * (.75 + .3 * wide) / Math.sqrt(full));
   }
 }
 /** a needle pine's clouds: how far up the trunk, which way from its lean (radians), how far out and how wide in heights of the tree */
-const STOREYS: readonly (readonly [number, number, number, number])[] = [[.4, .3, .34, .24], [.42, 2.5, .3, .25], [.45, 4.5, .27, .2], [.62, 1.3, .22, .2], [.64, 3.6, .24, .21], [.8, .1, .15, .17], [.82, 2.9, .14, .16], [1, 0, 0, .19]];
+const STOREYS: readonly (readonly [number, number, number, number])[] = [[.34, .3, .36, .29], [.38, 2.5, .32, .3], [.42, 4.5, .29, .25], [.6, 1.3, .24, .25], [.62, 3.6, .25, .25], [.8, .1, .16, .21], [.82, 2.9, .15, .2], [1, 0, 0, .22]];
 /** a pine that has been cut for a hundred years: a bent trunk, bare arms, and a cloud at the end of each */
 export function cloudPine(g: Green, s: Shape, seed: number, [x, z]: XZ, y: number, high: number, lean: number, /** soft tiers of needles instead of its leaves: 1 as dense as they are seen from close by, .4 from 15 m on; 0 the leaves */ needles = 0): void {
   const r = dice(seed * 53 + 17), a = lean * Math.PI / 180, tint = PINE[seed % 3]!, out = high * .2, trunk = (t: number): V3 => [x + Math.cos(a) * out * Math.sin(t * 2.6) + Math.sin(a) * out * .45 * Math.sin(t * 6), y + high * .9 * t, z + Math.sin(a) * out * Math.sin(t * 2.6) - Math.cos(a) * out * .45 * Math.sin(t * 6)];
@@ -51,7 +51,7 @@ export function cloudPine(g: Green, s: Shape, seed: number, [x, z]: XZ, y: numbe
   if (needles) { // eight flat clouds in four storeys, the lowest the widest, so that one knows the tree by its outline from the other end of the garden
     for (const [t, turn, far, wide] of STOREYS) {
       const from = trunk(t), b = a + turn, reach = high * far * between(r, .92, 1.08), to: V3 = [from[0] + Math.cos(b) * reach, from[1] + high * .035, from[2] + Math.sin(b) * reach];
-      if (far) g.stem([from, [(from[0] + to[0]) / 2, from[1] - high * .012, (from[2] + to[2]) / 2], to], high * .016, BARK, { sides: 5, sway: .1 }); tier(g, r, [to[0], to[1] + .06, to[2]], high * wide * between(r, .94, 1.06), high * (far ? .1 : .13), needles);
+      if (far) g.stem([from, [(from[0] + to[0]) / 2, from[1] - high * .012, (from[2] + to[2]) / 2], to], high * .016, BARK, { sides: 5, sway: .1 }); tier(g, r, [to[0], to[1] + .06, to[2]], high * wide * between(r, .94, 1.06), high * (far ? .115 : .145), needles);
     }
     return;
   }
@@ -61,6 +61,19 @@ export function cloudPine(g: Green, s: Shape, seed: number, [x, z]: XZ, y: numbe
     g.stem([from, [(from[0] + to[0]) / 2, from[1] - high * .012, (from[2] + to[2]) / 2], to], high * .016, BARK, { sides: 5, sway: .1 }); const w = high * between(r, .17, .22); cushion(g, s, r, [to[0], to[1] + .08, to[2]], w, high * .09, tint);
   }
   const top = trunk(1); cushion(g, s, r, [top[0], top[1] + .05, top[2]], high * .2, high * .12, tint);
+}
+/** the pinks of a bed: which petal, and its tone */
+const PINKS: readonly (readonly ['bract' | 'pale', RGB])[] = [['bract', [1.8, 1.35, .95]], ['pale', [1.5, .72, .85]], ['pale', [1.7, 1.3, 1.3]]];
+/** An airy bed of azaleas, `wide` m long and half as deep: pointed leaves in a low heap, and over them single flowers of five petals, each turned its own way. One brushes through it */
+export function flowerbed(g: Green, seed: number, [x, z]: XZ, y: number, turn: number, wide: number, high = .42): void {
+  const r = dice(seed * 73 + 21), a = wide / 2, b = a * .56, heap = (q: number, k: number): number => high * (1 - q ** 2.2) * (.72 + .28 * Math.sin(k * 3 + seed)) + .04;
+  g.at([x, y, z], turn, () => {
+    for (let i = 0, n = Math.round(wide * 105); i < n; i++) { const k = r() * 6.2832, q = Math.sqrt(r()), h = heap(q, k) * between(r, .45, 1), N = unit(Math.cos(k) * q, .7, Math.sin(k) * q), m = between(r, .65, 1.25); g.leaf({ at: [Math.cos(k) * q * a, h, Math.sin(k) * q * b], long: between(r, .09, .15), kind: 'small', near: 0, yaw: k + between(r, -1.1, 1.1), rise: between(r, .1, 1), droop: between(r, .3, .9), roll: between(r, -.4, .4), fold: .3, wide: .8, tint: [.62 * m, .85 * m, .36 * m], open: .3 + .7 * h / high, sway: .3, beat: r(), out: N, round: .6 }); }
+    for (let i = 0, n = Math.round(wide * 28); i < n; i++) {
+      const k = r() * 6.2832, q = Math.sqrt(r()) * .97, spin = r() * 6.2832, tilt = between(r, .15, .6), size = between(r, .05, .072), at: V3 = [Math.cos(k) * q * a, heap(q, k) + between(r, .02, .07), Math.sin(k) * q * b], [kind, tone] = PINKS[Math.floor(r() ** 1.3 * 3)]!, m = between(r, .82, 1.15), beat = r(), N = unit(Math.cos(k) * q * tilt * 2, 1, Math.sin(k) * q * tilt * 2);
+      for (let j = 0; j < 5; j++) { const w = spin + j * 1.2566; g.leaf({ at, long: size * between(r, .9, 1.1), kind, near: 0, yaw: w, rise: .5 - (Math.cos(w) * N[0] + Math.sin(w) * N[2]) * 1.1, droop: .55, roll: 0, fold: .12, wide: 1.3, tint: [tone[0] * m, tone[1] * m, tone[2] * m], open: 1, sway: .5, beat, out: N, round: .6 }); }
+    }
+  });
 }
 /** leaves that have fallen along both edges of a way, thicker in some places than in others: nobody has swept there yet */
 export function fallen(g: Green, seed: number, { x0, x1, z0, z1 }: Rect, y: number, count: number): void {

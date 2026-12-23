@@ -27,6 +27,6 @@ export const CLOUDS: readonly { at: XZ; high: number; lean: number }[] = [{ at: 
 export const DOOR = { x: 212, z: -115.96, half: .55, high: 2.05 } as const;
 /** clipped hedges: from, to, half thick, high */
 export const HEDGES: readonly { from: XZ; to: XZ; half: number; high: number }[] = [
-  { from: [225.1, -140.4], to: [225.1, -133.2], half: .38, high: .95 }, { from: [209.8, -141.2], to: [224.2, -141.2], half: .3, high: .55 }, { from: [208.9, -139.9], to: [208.9, -130.2], half: .3, high: .55 },
+  { from: [225.1, -140.4], to: [225.1, -133.2], half: .38, high: .5 }, { from: [209.8, -141.2], to: [224.2, -141.2], half: .3, high: .55 }, { from: [208.9, -139.9], to: [208.9, -130.2], half: .3, high: .55 },
 ];
 export const within = ({ x0, x1, z0, z1 }: Rect, x: number, z: number, more = 0): boolean => x > x0 - more && x < x1 + more && z > z0 - more && z < z1 + more;

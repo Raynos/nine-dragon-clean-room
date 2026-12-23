@@ -23,5 +23,5 @@ export function turf(lawns: readonly Rect[], y: number): THREE.Mesh {
   for (const { x0, x1, z0, z1 } of lawns) { const n = at.length / 3; for (const [x, z] of [[x0, z0], [x0, z1], [x1, z1], [x1, z0]] as const) { at.push(x, y, z); uv.push(x / METRES, z / METRES); } index.push(n, n + 1, n + 2, n, n + 2, n + 3); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(at.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(index);
   const m = new THREE.MeshStandardNodeMaterial({ roughness: .95, metalness: 0 }), stripe = smoothstep(-.25, .25, sin(positionWorld.x.mul(Math.PI / 1.1))), patch = sin(positionWorld.x.mul(.9).add(sin(positionWorld.z.mul(.7)))).mul(sin(positionWorld.z.mul(1.1).add(1.3))).mul(.09);
-  m.colorNode = texture(drawn ??= sheet()).rgb.mul(mix(vec3(1.6, 1.72, 1.25), vec3(2.15, 2.2, 1.6), stripe)).mul(float(1).add(patch)); const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.name = 'lawn'; return mesh;
+  m.colorNode = texture(drawn ??= sheet()).rgb.mul(mix(vec3(2, 2.1, 1.5), vec3(2.6, 2.65, 1.9), stripe)).mul(float(1).add(patch)); const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.name = 'lawn'; return mesh;
 }
