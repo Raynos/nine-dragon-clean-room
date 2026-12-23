@@ -27,7 +27,8 @@ function leap(place: Place, x: number, z: number, foot: number, ox: number, oz: 
   return { over, ran };
 }
 /** every 2.5 m of every railing: where, and the way over it */
-const places = edges().flatMap((e, i) => { const yaw = 2 * Math.atan2(e.rot!.y, e.rot!.w), runs = [...railRuns(), ...TERRACE_RUNS], r = runs[i]!, n = Math.max(1, Math.round(r.long / 2.5)); return Array.from({ length: n }, (_, k) => { const q = ((k + .5) / n - .5) * r.long; return { x: e.x + Math.cos(yaw) * q, z: e.z - Math.sin(yaw) * q, foot: r.at[1], ox: Math.sin(yaw) * e.edge!, oz: Math.cos(yaw) * e.edge!, run: r.long < 3.5 && i >= railRuns().length ? 1 : 1.9 }; }); });
+// (after them come the two sides of the sill to the cliff's stair, which has no floor here: tests/zone/rails-hold.test.ts leaps there, in the city)
+const runs = [...railRuns(), ...TERRACE_RUNS], places = edges().slice(0, runs.length).flatMap((e, i) => { const yaw = 2 * Math.atan2(e.rot!.y, e.rot!.w), r = runs[i]!, n = Math.max(1, Math.round(r.long / 2.5)); return Array.from({ length: n }, (_, k) => { const q = ((k + .5) / n - .5) * r.long; return { x: e.x + Math.cos(yaw) * q, z: e.z - Math.sin(yaw) * q, foot: r.at[1], ox: Math.sin(yaw) * e.edge!, oz: Math.cos(yaw) * e.edge!, run: r.long < 3.5 && i >= railRuns().length ? 1 : 1.9 }; }); });
 test('he runs, and no leap takes him over a railing', () => {
   expect(places.length).toBeGreaterThan(55); const over: string[] = []; let still = 0;
   for (const p of places) for (const twice of [false, true]) { const r = leap(held, p.x, p.z, p.foot, p.ox, p.oz, p.run, twice); if (r.ran < .3) still++; if (r.over > .35) over.push(`${p.x.toFixed(1)}, ${p.z.toFixed(1)}${twice ? ', two leaps' : ''}: ${r.over.toFixed(1)} m`); }
