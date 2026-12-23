@@ -111,7 +111,7 @@ function dark(t: Tools): Act {
 // ---------------------------------------------------------------- three lamps, and six men in the dark
 /** Each goes up the lane and down again on his own side of the drums and crates, so that whoever crouches behind one has him pass by */
 const ROUNDS = [[[33, .65], [13.5, .65], [13.5, -.2], [33, -.2]], [[27, -.3], [27, .5], [15.5, .5], [15.5, -.3]], [[31, .2], [20, .2], [20, -.7], [31, -.7]]] as const;
-export const NUMBERS = { say: 'Take the lamp', start: rules(SCARF + 1.2, 0), stays: true, boxes: CRATES.map(([s, q, hs, hq, high]) => [...rules(s, q), hq, hs, high]), men: ROUNDS.map((walk) => ({ dress: 'runner', stands: .6, walk: walk.map(([s, q]) => rules(s, q)) })) };
+export const NUMBERS = { start: rules(SCARF + 1.2, 0), stays: true, boxes: CRATES.map(([s, q, hs, hq, high]) => [...rules(s, q), hq, hs, high]), men: ROUNDS.map((walk) => ({ dress: 'runner', stands: .6, walk: walk.map(([s, q]) => rules(s, q)) })) };
 function lamps(t: Tools): Act {
   const it = things.get(t)!; it.phase = 0; const one = it.first!.act(); let two: Act | null = null; const now = (): Act => two ?? one;
   return {
