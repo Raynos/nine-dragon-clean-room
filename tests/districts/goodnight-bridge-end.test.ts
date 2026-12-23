@@ -15,8 +15,8 @@ const clear = (x: number, y: number, z: number): number => Math.min(...[...ours,
 test('the plan has no faults', () => { expect(faults(PLAN)).toEqual([]); });
 test('at every edge of the deck there is a house or a railing, and over each railing the unseen edge', () => {
   for (const side of [-1, 1] as const) for (let x = FROM; x < (side > 0 ? TO : 170); x += .1) expect(houses.some((h) => h.side === side && x > h.x0 - .06 && x < h.x1 + .06) || RAILS.some((r) => r.side === side && x > r.x0 - .06 && x < r.x1 + .16), `${x.toFixed(1)} ${side}`).toBe(true);
-  // (the annex, the deck's eastern end: three railings, open only at the stair's head)
-  expect(ENDS.length).toBe(3); const edges = solidsOf().filter((b) => b.edge); expect(edges.length).toBe(RAILS.length + ENDS.length);
+  // (the annex, the deck's eastern end: four railings, open only at the stair's head, and two edges over the stair's side)
+  expect(ENDS.length).toBe(4); const edges = solidsOf().filter((b) => b.edge); expect(edges.length).toBe(RAILS.length + ENDS.length + 2);
   for (const [x, z, side] of [[170.2, -73, -1], [175.8, -60, 1]] as const) expect(clear(x, DECK, z), `${x} ${side}`).toBeLessThan(.2); expect(clear(TO, DECK, -73.6)).toBeGreaterThan(1.4);
 });
 test('the way is free from the street to the gate', () => {

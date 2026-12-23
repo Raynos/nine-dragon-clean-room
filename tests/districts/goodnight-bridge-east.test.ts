@@ -1,4 +1,4 @@
-// The east of Goodnight Bridge, shut: no edge without a house or a railing, the street free from end to end, and what the card takes out really out.
+// The east of Goodnight Bridge: no edge without a house or a railing, the street free from end to end, and what the card takes out really out.
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/goodnight-bridge-east/card';
 import { people } from '../../src/districts/goodnight-bridge-east/people';
@@ -25,5 +25,5 @@ test('the two beams are really out, and nothing else', () => {
   // (as src/zone/city/undress.ts measures them. Pieces 30676 and 30683 of 878defec: their middle and their size)
   for (const [x, y, z, wide, high, deep] of [[46.26, 344.67, -60.86, 8.88, .8, 2.2], [75.21, 347.67, -60.85, 8.72, .8, 2.2]] as const) { const r = Math.hypot(wide, deep) / 2;
     expect(card.gone!.some(({ min, max }) => x - r > min.x && x + r < max.x && z - r > min.z && z + r < max.z && y - high / 2 > min.y && y + high / 2 < max.y), `${x}`).toBe(true); }
-  expect(card.open).toBeUndefined(); expect(DECK).toBe(337.75);
+  expect(DECK).toBe(337.75);
 });

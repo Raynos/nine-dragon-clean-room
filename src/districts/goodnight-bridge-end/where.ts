@@ -21,6 +21,8 @@ export const RAILS: readonly Rail[] = [
 export const ANNEX = { x0: 170, x1: TO, z0: -76, z1: -71 } as const;
 export const ENDS: readonly { from: Flat; to: Flat; out: number }[] = [
   { from: [170.18, -76], to: [170.18, -71], out: -90 }, { from: [170, -75.82], to: [TO, -75.82], out: 180 }, { from: [TO - .18, -71.6], to: [TO - .18, -51], out: 90 },
+  // (from there over to the stair's own rail)
+  { from: [TO - .18, -71.75], to: [177.3, -72.05], out: 0 },
 ];
 /** the square without a house, where the lanterns hang: poles at these places (x, q), and how high the cords are tied */
 export const LANTERNS = { xs: [151.5, 158, 164.5, 171], qs: [-5.6, 5.6], high: 5.1 } as const;

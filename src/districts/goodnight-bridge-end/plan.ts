@@ -38,6 +38,8 @@ const line = ([ax, az]: Flat, [bx, bz]: Flat, low: number, high: number, thick: 
 const RAIL = 1.16, HOLDS = 24;
 /** the railings at the deck's end, and over each the unseen edge that holds him on foot (src/core/physics.ts, `edge`) */
 const atTheEnd = (): Solid[] => ENDS.flatMap(({ from, to, out }) => { const s = line(from, to, DECK + RAIL, DECK + HOLDS, .06, .1), t = 2 * Math.atan2(s.rot.y, s.rot.w), o = out * RAD; return [line(from, to, DECK, DECK + RAIL, .1), { ...s, edge: Math.sin(t) * Math.sin(o) + Math.cos(t) * Math.cos(o) > 0 ? 1 as const : -1 as const }]; });
+/** over the stair's northern rail, from its head to where one could jump down: beyond it the ground is nobody's. In steps, so that one walks through under it */
+const besideStair = (): Solid[] => ([[177.2, -72.1, 180.6, -73.47, 336.6], [180.6, -73.47, 184.4, -75, 334.4]] as const).map(([a, b, c, d, low]) => ({ ...line([a, b], [c, d], low, DECK + 8, .05, .1), edge: 1 as const }));
 /** the stile's steps on both sides, each from the court's floor up, and its flat top over the pipe */
 export const TREADS: readonly { b0: number; b1: number; y: number }[] = ([-1, 1] as const).flatMap((k) => Array.from({ length: STILE.steps }, (_, i) => { const a = STILE.flat + i * STILE.tread, b = a + STILE.tread; return { b0: k > 0 ? a : -b, b1: k > 0 ? b : -a, y: STILE.top - (STILE.top - COURT.y) * (i + 1) / (STILE.steps + 1) }; }));
 const tread = (b0: number, b1: number, y: number, deep: number): Solid => { const [x, z] = onStile(0, (b0 + b1) / 2); return { tone: 'floor', floor: 'wood', x, y: y - deep / 2, z, hx: STILE.half, hy: deep / 2, hz: (b1 - b0) / 2, rot: spin(STILE.turn) }; };
@@ -48,7 +50,7 @@ export const SEATS = [[173.9, 4.4], [173.9, -4.6]] as const, SEAT = { long: 1.3,
 export function solidsOf(): Solid[] {
   const post = (x: number, z: number, y: number, high: number, half: number): Solid => ({ tone: 'wall', x, y: y + high / 2, z, hx: half, hy: high / 2, hz: half });
   return [
-    ...deckStops(RAILS, [], []).map((q): Solid => ({ tone: 'wall', ...q })), ...overRails(RAILS, []).map(({ yaw = 0, ...q }): Solid => ({ tone: 'wall', ...q, rot: spin(yaw / RAD) })), ...atTheEnd(),
+    ...deckStops(RAILS, [], []).map((q): Solid => ({ tone: 'wall', ...q })), ...overRails(RAILS, []).map(({ yaw = 0, ...q }): Solid => ({ tone: 'wall', ...q, rot: spin(yaw / RAD) })), ...atTheEnd(), ...besideStair(),
     ...[-1, 1].flatMap((k) => [-1, 1].map((e): Solid => ({ tone: 'wall', x: OVER.x + e * (OVER.half + .1), y: DECK + 3.2, z: MID + k * (OVER.from - .12), hx: .26, hy: 3.2, hz: .26 }))),
     ...POLES.map(([x, z]) => post(x, z, DECK, LANTERNS.high, .09)), ...SEATS.map(([x, q]): Solid => ({ tone: 'wall', x, y: DECK + SEAT.high / 2, z: MID + q, hx: SEAT.half, hy: SEAT.high / 2, hz: SEAT.long })),
     ...BOARDS.map(([a, b]) => line(a, b, LOW, COURT.y + BOARD, .1)), ...NETS.map(([a, b]) => line(a, b, COURT.y, NET, .05)), ...stile(),

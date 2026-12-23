@@ -1,5 +1,5 @@
 // The east of Goodnight Bridge (D22), its second street, in a folder of its own, so that a phone holds only the part he is in. The card of the whole is in
-// ../goodnight-bridge. SHUT until the whole way to the Four Towers holds: this deck up to x 176, the stair down, and the rink.
+// ../goodnight-bridge. It goes on in ../goodnight-bridge-end, and from there down to the Four Towers.
 //
 //   Shape      a street of homes out of the wind, 6 m wide, with slots through which one sees how high it is
 //   Light      front rooms and small lamps; the blue of the screen fades from house to house
@@ -22,5 +22,5 @@ export const card: Card = {
   // two bare beams over the street. (Measured by half their diagonal: with tighter boxes they are unseen and still solid)
   gone: [{ min: { x: 41.5, y: 344.2, z: -65.6 }, max: { x: 51, y: 345.2, z: -56.1 } }, { min: { x: 70.6, y: 347.2, z: -65.5 }, max: { x: 79.9, y: 348.2, z: -56.2 } }],
   spots: { rise: mark(37, 0, EAST), slot: mark((SLOT.x0 + SLOT.x1) / 2, 4, SQUARE), street: mark(84, 0, EAST) },
-  stops: {},
+  open: true, stops: {},
 };
