@@ -13,14 +13,15 @@ import type { RoomStorey } from '../core/rooms';
 import type { CellMeshes } from '../core/stream';
 import { bounded } from '../draw/bounds';
 import { SharedMeshes } from '../draw/shared';
+import { Whole, type Room } from '../draw/whole';
 import type { FarMeshes } from '../far/far';
 import type { Tier } from '../render/tier';
 import { joinMesh, type Mesh, type PageCell } from './cells';
 
 /** a box of shadow this far (m) round the hero */
 const SHADE = 34;
-/** Room in one set of buffers for the cells beyond. three writes the shader's text again for every set, 20 ms each time, so there are few: the whole city from afar is 3.2 million
- *  corners and 4.5 million indices (878defec), three sets of these. They were 13 of the usual size, and hold as many bytes */
+/** Room in one set of buffers for the cells beyond. three writes the shader's text again for every set, 20 ms each time, so there are few. The game's own city
+ *  has one, of its exact size (`whole`) */
 const FAR = { vertices: 1_200_000, indices: 1_700_000, pieces: 1024 } as const;
 /** what each tone is, in the order cells.ts numbers them: floor, wall, pass, fail, land */
 const HEX = [0x7b8087, 0xa1998c, 0x4a9a70, 0x9a6a58, 0x6f7a66];
@@ -77,11 +78,12 @@ export class Drawing implements CellMeshes {
   /** made with the first piece, when the material is known */
   private shared: SharedMeshes | null = null;
   private farShared: SharedMeshes | null = null;
+  private farWhole: Whole | null = null;
   private readonly sizes = new Map<string, { triangles: number; bytes: number }>();
   /** triangles and bytes of the cells and rooms that are in (the shared buffers hold more: Drawing.held) */
   triangles = 0;
   bytes = 0;
-  get held(): number { return (this.shared?.stats.bytes ?? 0) + (this.farShared?.stats.bytes ?? 0); }
+  get held(): number { return (this.shared?.stats.bytes ?? 0) + (this.farShared?.stats.bytes ?? 0) + (this.farWhole?.bytes ?? 0); }
 
   constructor(readonly renderer: THREE.WebGPURenderer, tier: Tier, camera?: THREE.PerspectiveCamera) {
     this.camera = camera ?? new THREE.PerspectiveCamera(60, 1, NEAR, 900);
@@ -120,6 +122,13 @@ export class Drawing implements CellMeshes {
     remove: (id) => this.farShared?.remove(id),
     show: (id, on) => { if (this.farShared?.has(id)) this.farShared.show(id, on); },
   };
+
+  /** The same for a city whose cells beyond are all known, in the order given: fewer draws, and the page keeps no copy of them. Asked for before the first is added */
+  whole(rooms: ReadonlyMap<string, Room>): FarMeshes<Mesh> {
+    const w = this.farWhole = new Whole(this.own.far ?? this.material, rooms, 'Shared • the city, far'); this.scene.add(w.mesh);
+    return { add: (id, m) => w.add(id, toGeometry(m), m.at), remove: (id) => w.remove(id), show: (id, on) => w.show(id, on) };
+  }
+  /** now and then */ tick(): void { this.farWhole?.tick(this.renderer); }
 
   private put(id: string, m: Mesh): void {
     this.take(id); if (!m.idx.length) { this.sizes.set(id, { triangles: 0, bytes: 0 }); return; }
@@ -161,7 +170,7 @@ export class Drawing implements CellMeshes {
     if (c.fov !== fov || c.near !== near) { c.fov = fov; c.near = near; c.updateProjectionMatrix(); }
   }
   /** the ground is left: what it holds on the card goes */
-  dispose(): void { this.shared?.dispose(); this.farShared?.dispose(); this.shared = this.farShared = null; this.material.dispose(); this.own.far?.dispose(); this.sun.dispose(); this.sizes.clear(); }
+  dispose(): void { this.shared?.dispose(); this.farShared?.dispose(); this.farWhole?.dispose(); this.shared = this.farShared = this.farWhole = null; this.material.dispose(); this.own.far?.dispose(); this.sun.dispose(); this.sizes.clear(); }
   draw(): void { if (this.own.draw) this.own.draw(this.renderer, this.scene, this.camera); else this.renderer.render(this.scene, this.camera); }
 }
 const AT = new THREE.Matrix4();

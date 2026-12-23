@@ -1,7 +1,7 @@
 // The city beyond the cells that are in: a plain joined mesh for each far cell, nothing solid, and only of those that can be seen
 // from where the camera is (seen.ts). A far cell gives way in the same tick to the real one, and comes back when that goes.
 //
-// Cost: one draw for each cell on the list that is in view, and no shadow. Making a cell's mesh takes about 0.1 ms, two a frame.
+// Cost: one draw for each cell on the list that is in view, or for several side by side (src/draw/whole.ts), and no shadow. Making a cell's mesh takes about 0.1 ms, two a frame.
 import type { Vec } from '../core/hook';
 import type { BoxCol } from '../core/physics';
 import { cellMid, type CellId } from '../core/space';
@@ -9,7 +9,7 @@ import { M } from '../metrics';
 import { cellIndex, placeOf, type Seen } from './seen';
 
 export interface FarMeshes<T> { add(id: CellId, mesh: T): void; remove(id: CellId): void; show(id: CellId, on: boolean): void }
-export interface FarSource<T> { ids: readonly CellId[]; make(id: CellId): T }
+export interface FarSource<T> { ids: readonly CellId[]; make(id: CellId): T; /** every cell is made once, in the order of `ids`, also those nobody sees yet, and none is given up (src/draw/whole.ts) */ all?: boolean }
 
 /** made in one frame, and how many are kept that nobody sees now */
 const MAKE = 2, SPARE = 96;
@@ -31,7 +31,8 @@ export class FarView<T> {
   /** once a frame: where the camera is */
   look(eye: Vec): void {
     this.n++; const p = placeOf(eye); if (p !== this.place) { this.place = p; this.list(eye); }
-    let left = MAKE;
+    let left = MAKE; const { all, ids } = this.source;
+    if (all) { if (this.made.size < ids.length) for (const id of ids) if (!this.made.has(id)) { this.out.add(id, this.source.make(id)); this.made.set(id, { on: true, used: this.n }); this.set(id); if (!--left) break; } return; }
     for (const id of this.want) if (!this.made.has(id) && !this.near.has(id)) { this.out.add(id, this.source.make(id)); this.made.set(id, { on: true, used: this.n }); if (!--left) break; }
     if (this.made.size > this.wanted.size + SPARE) { let old: CellId | null = null, used = Infinity; for (const [id, m] of this.made) if (!this.wanted.has(id) && m.used < used) { old = id; used = m.used; } if (old) { this.out.remove(old); this.made.delete(old); } }
   }
@@ -58,5 +59,5 @@ export class FarView<T> {
     });
   }
   /** for tests and the page's corner */
-  get counts(): { wanted: number; shown: number; made: number; missing: number } { let shown = 0, missing = 0; for (const m of this.made.values()) if (m.on) shown++; for (const id of this.want) if (!this.near.has(id) && !this.made.has(id)) missing++; return { wanted: this.want.length, shown, made: this.made.size, missing }; }
+  get counts(): { wanted: number; shown: number; made: number; missing: number } { let shown = 0, missing = 0; for (const m of this.made.values()) if (m.on) shown++; const { all, ids } = this.source; for (const id of all ? ids : this.want) if ((all || !this.near.has(id)) && !this.made.has(id)) missing++; return { wanted: this.want.length, shown, made: this.made.size, missing }; }
 }

@@ -133,6 +133,8 @@ export class Cells {
   /** the cells a building, or a room's storey, has blocks in */
   holding(kind: 'of' | 'room', name: string): Iterable<CellId> { return this.by.get(`${kind} ${name}`) ?? []; }
   solid(id: CellId): CellData { return this.data.get(id)!; }
+  /** the most that `make` can come to with those left out */
+  most(id: CellId, absent: (b: BoxCol) => boolean): { vertices: number; indices: number } { const c = this.data.get(id)!, n = c.boxes.reduce((k, b) => k + (absent(b) ? 0 : 1), 0), land = c.tris?.idx.length ?? 0; return { vertices: n * 24 + land, indices: n * 36 + land }; }
   /** `absent`: blocks to leave out of the picture (Physics.absent) */
   make(id: CellId, absent?: (b: BoxCol) => boolean): PageCell {
     const c = this.data.get(id)!, [i, j, k] = id.split(',').map(Number), s = M.cellSize, half = (Math.ceil(M.cubeSize / s) * s) / 2;

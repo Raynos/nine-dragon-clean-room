@@ -9,6 +9,7 @@ import { Physics, type BoxCol } from '../../core/physics';
 import { Place } from '../../core/place';
 import { cellMid, cellOf, type CellId } from '../../core/space';
 import { CellStream } from '../../core/stream';
+import { inOrder } from '../../draw/whole';
 import { FarView, showsFar } from '../../far/far';
 import type { Seen } from '../../far/seen';
 import { Cells, type Mesh, type PageCell } from '../../page/cells';
@@ -46,7 +47,8 @@ export class CityGround {
       add: (id, data) => { drawing.add(id, this.madeAt.get(id) === this.turns ? data as PageCell : this.fresh(id)); this.far.isNear(id, true); const t = ways?.tile(id); if (t) this.nav.put(id, t); },
       remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.nav.drop(id); },
     });
-    this.far = new FarView({ ids: cells.ids, make: (id) => cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b) || this.bare(b)).mesh }, drawing.far, seen);
+    const ids = inOrder(cells.ids), rooms = new Map(ids.map((id) => [id, cells.most(id, (b) => !showsFar(b))]));
+    this.far = new FarView({ ids, all: true, make: (id) => cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b) || this.bare(b)).mesh }, drawing.whole(rooms), seen);
     for (const id of ways?.ids ?? []) this.nav.gates(id, ways!.gates(id));
   }
   static async open(built: Built, look: MakeLook, o: { renderer: THREE.WebGPURenderer; camera: THREE.PerspectiveCamera; tier: Tier; seen: Seen | null; ways: Ways | null; /** cut beforehand */ land?: Land | null }): Promise<CityGround> {
@@ -55,7 +57,7 @@ export class CityGround {
   }
 
   /** once a tick, before anybody moves. False: ground he could touch is missing, and time stands still */
-  tick(h: Him): boolean { this.stream.tick(h.pos, h.vel, h); this.nav.work(); this.wide?.tick(h.pos); return !this.stream.holds(h.pos, h.vel); }
+  tick(h: Him): boolean { this.stream.tick(h.pos, h.vel, h); this.nav.work(); this.wide?.tick(h.pos); this.drawing.tick(); return !this.stream.holds(h.pos, h.vel); }
   /** he has left the city: its ground and all that is drawn of it go. It can't be opened again after that */
   end(): void { this.drawing.dispose(); this.phys.world.free(); }
   /** is the ground there in? */
