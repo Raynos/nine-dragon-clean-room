@@ -87,7 +87,7 @@ export class ShekMind implements Mind {
       if (was?.tell.struck && was.a.id !== 'shoulder' && !w.wound) this.after();
       if (was?.a.id === 'shoulder' && this.ran) { this.ran = false; if (was.tell.struck) { this.crowd = 0; this.open = this.past = SHEK.comes.past; } }
     }
-    const soak = pick(SHEK.soaks, w.stage - 1); look.wet += (clamp(this.left / soak, 0, 1) - look.wet) * Math.min(1, DT * 4);
+    const soak = pick(SHEK.soaks, w.stage - 1); /* (as long as it still grips it is dark: white means that it slides, and nothing else) */ look.wet += ((this.left > 0 ? 0.62 + 0.38 * clamp(this.left / soak, 0, 1) : 0) - look.wet) * Math.min(1, DT * 4);
     look.stance = w.wound ? 'taut' : w.wrapped > 0 ? 'caught' : this.open > 0 ? 'hands' : this.dips > 0 ? 'soaks' : this.dips < 0 ? 'walks' : 'holds';
   }
   /** a throw is out: one less in the canvas, and he looks at his hands */
