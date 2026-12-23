@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 import { Set4 } from '../../src/one/m4/build';
 import { card } from '../../src/districts/first-station/card';
 import { WHITE, parts, whiteness } from '../../src/districts/first-station/hall';
+import { floorAt, stair } from '../../src/districts/first-station/stair';
 import { load } from '../../src/districts/first-station/look';
 import { zone } from '../../src/districts/first-station/zone';
 import { people } from '../../src/districts/first-station/people';
@@ -37,4 +38,8 @@ test('there is a plate over the slot in the city\'s floor, on the way to the doo
 test('whoever is asked about the tag can be walked up to, and somebody is there to answer', () => {
   const job = zone.jobs.find((j) => j.work?.kind === 'find')!, at = job.work!.kind === 'find' ? job.work!.at : []; expect(at.length).toBeGreaterThan(2);
   for (const p of at) { expect(inPier(p.x, p.z), `${p.x} ${p.z}`).toBe(false); expect(solids.filter((b) => Math.abs(p.x - b.x) < b.hx + .3 && Math.abs(p.z - b.z) < b.hz + .3 && b.y + b.hy > FLOOR + .3 && b.y - b.hy < FLOOR + 1.6), `${p.x} ${p.z}`).toEqual([]); expect(Math.min(...people.stands.map((q) => Math.hypot(q.at.x - p.x, q.at.z - p.z))), `${p.x} ${p.z}`).toBeLessThan(2.4); }
+});
+test('the stair behind the warm wall lies on the city\'s own steps, from the hall to the quay', () => {
+  for (const [z, y] of [[10, 7.2], [14.5, 7.375], [19.1, 10], [20, 10], [25.6, 12.7], [35, 12.7]] as const) expect(floorAt(z), `z ${z}`).toBeCloseTo(y, 2);
+  const s = new Set4(); stair(s); expect(s.solids).toEqual([]); expect(s.shape.triangles).toBeLessThan(12_000);
 });

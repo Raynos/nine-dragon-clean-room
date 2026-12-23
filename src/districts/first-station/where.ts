@@ -27,3 +27,5 @@ export const WOOD = { min: { x: -69.1, y: 3.9, z: -59.6 }, max: { x: -36.9, y: 2
 export const STORES = { shut: [0, 1], z0: -43.2, z1: -31.4, x0: -59.4, x1: -56.6 } as const;
 /** the iron trunk along the switchboard's foot, where the wires go in: its top is a row of rivets */
 export const TRUNK = { x0: -56.82, x1: -56.36, top: 0.72, z0: -29.3, z1: -21.3 } as const;
+/** The door to the Black Streets. To open it, once that street is open: this, and the city's own leaf in the doorway (x -59.2 to -56.8, z 8.1 to 8.4) into the card's `gone` */
+export const WARM_WALL_OPEN: boolean = false;

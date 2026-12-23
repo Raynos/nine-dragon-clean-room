@@ -6,7 +6,8 @@ import { ROOMS } from '../../look/parts/panes';
 import type { Lamp } from '../../look/parts/shape';
 import type { Set4 } from '../../one/m4/build';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
-import { BOARD, BUNKS, CABLE, DOORS, FLOOR as F, FORE, HALL, HALF, PHONE, PIERS, ROOF, ROWS, SHOPS, STORES, TABLE, TRUNK } from './where';
+import { BOARD, BUNKS, CABLE, DOORS, FLOOR as F, FORE, HALL, HALF, PHONE, PIERS, ROOF, ROWS, SHOPS, STORES, TABLE, TRUNK, WARM_WALL_OPEN } from './where';
+import { stair } from './stair';
 import { dress } from './dressing';
 
 const STONE: Paint = { scan: 'concrete-cast', tint: [0.86, 0.74, 0.58], wet: 0.12, grime: 0.75 }, FOOT: Paint = { ...STONE, tint: [0.46, 0.4, 0.33], wet: 0.35, grime: 1 }, ROCK: Paint = { scan: 'concrete-dark', tint: [0.5, 0.45, 0.38], wet: 0.4, grime: 0.9 };
@@ -31,6 +32,8 @@ export function stone(s: Set4, alone = false): void {
   ground([x0, F - 0.4, z0], [x1, F, 0], PAVING); ground([FORE.x0, F - 0.4, FORE.z0 - 1], [FORE.x1, F, z0], PAVING); ground([-63.4, F - 0.4, 0], [x1, F, z1 + 1.2], PAVING);
   for (let i = 0; i < 17; i++) { const y = F + (2.8 / 17) * (i + 1); ground([x0, y - 0.3, 0.02 + 0.3 * i], [-63.4, y, i < 16 ? 0.34 + 0.3 * i : z1], TREAD); s.shape.box([-63.42, F, 0.02 + 0.3 * i], [-63.4, y, i < 16 ? 0.32 + 0.3 * i : z1], STONE); }
   for (let i = 0; i < 17; i++) { const y = 10 + (2.9 / 17) * (i + 1), z = 6 + (4.8 / 17) * i; ground([-77.5, y - 0.3, z], [-72.5, y, i < 16 ? z + 0.3 : 12], TREAD); }
+  // (four piers of the nave stand in the wooden wall and a finger out of it; they end outside this hall, so the city draws them, bare)
+  for (const x of [-68.6, -59.5, -46.5, -37.4]) { w(x - 1.83, x + 1.83, F - 0.3, F + 1.5, -58.52, -58.45, FOOT); w(x - 1.83, x + 1.83, F + 1.5, ROOF, -58.52, -58.46); }
   // the wooden wall with Captain Yip's doors, standing open to this side: not where the city has them, so that he looks down the tables from them
   const wood = (a: number, b: number, y0: number, y1: number): void => { for (let x = a; x < b - 0.01; x += 0.62) s.box(x, Math.min(b, x + 0.6), y0, y1, -59.4, -58.6 + 0.06 * hash2(Math.round(x * 9), 4), { ...P.planks, tint: [0.62, 0.44, 0.28] }, SEEN); };
   const { x: d, half: o } = DOORS; wood(-69, d - o, F - 0.3, 24); wood(d + o, -37, F - 0.3, 24); wood(d - o, d + o, 10.6, 24); for (const [a, b, y] of [[-69, d - o, F - 0.3], [d + o, -37, F - 0.3], [d - o, d + o, 10.6]] as const) s.box(a, b, y, 24, -59.5, -58.5, P.planks, { unseen: true });
@@ -46,7 +49,24 @@ function screen(s: Set4): void {
   s.box(FORE.x0 - 0.1, FORE.x1 + 0.1, 24, ROOF, z - 0.5, z - 0.1, ROCK, { ghost: true });
   const at = 12.02, low = 12.7; s.box(-77.6, -72.4, low, 15.7, at, at + 0.2, P.planks, { unseen: true });
   for (let i = 0; i < 9; i++) { const r = hash2(i, 77); s.shape.box([-77.6 + i * 0.578, low, at + 0.02 * r], [-77.04 + i * 0.578, 15.7, at + 0.12], { ...P.planks, tint: [0.6 - 0.16 * r, 0.44 - 0.1 * r, 0.3] }, { bevel: 0.01 }); } for (const y of [13.3, 14.9]) s.shape.box([-77.6, y, at - 0.1], [-72.4, y + 0.24, at], P.iron, { bevel: 0.02 });
+}
+/** the door in the warm wall, planks with iron across them, as long as the stair behind it (stair.ts) leads into a shut street */
+export function warmDoor(s: Set4): void {
   s.box(-59.3, -56.7, F, F + 2.7, 7.12, 7.4, P.planks, { unseen: true });
+  for (let i = 0; i < 8; i++) { const r = hash2(i, 91); s.shape.box([-59.2 + i * 0.3 + 0.006, F + 0.02, 7.14 + 0.015 * r], [-58.9 + i * 0.3 - 0.006, F + 2.6, 7.3], { ...P.planks, tint: [0.42 - 0.1 * r, 0.3 - 0.07 * r, 0.2] }, { bevel: 0.01 }); }
+  s.shape.box([-59.2, F, 7.28], [-56.8, F + 2.6, 7.36], P.planks); for (const y of [0.4, 1.25, 2.1]) s.shape.box([-59.16, F + y, 7.09], [-56.84, F + y + 0.09, 7.14], P.iron, { bevel: 0.01 });
+}
+const BANNERS: readonly V3[] = [[0.2, 0.035, 0.022], [0.27, 0.13, 0.025], [0.025, 0.05, 0.1], [0.17, 0.03, 0.03]];
+/** A frayed cloth with one picture sewn on, the same from both sides: what is to be had below. 0 bowl, 1 scissors, 2 needle, 3 fish. [0, 0, 0] is the middle of its upper edge */
+function banner(s: Set4, what: number, seed: number): void {
+  const cloth: Paint = { ...P.cloth, tint: BANNERS[what]! }, sewn: Paint = { ...P.cloth, tint: what === 1 ? [0.07, 0.06, 0.05] : [0.5, 0.42, 0.3] }, w = 0.56;
+  const line = (r: number, ...p: readonly (readonly [number, number])[]): void => s.shape.tube(p.map(([x, y]): V3 => [x, y, 0]), r, sewn, 5), round = (x: number, y: number, a: number, b: number, from = 0, to = 2): (readonly [number, number])[] => Array.from({ length: 13 }, (_, i) => { const t = Math.PI * (from + ((to - from) * i) / 12); return [x + a * Math.cos(t), y + b * Math.sin(t)] as const; });
+  s.shape.box([-w, -1.3, -0.012], [w, 0, 0.012], cloth); s.shape.box([-w, -0.06, -0.02], [w, 0.02, 0.02], cloth);
+  for (let i = 0; i < 9; i++) { const x = -w + (i * 2 * w) / 9, r = hash2(i, seed); s.shape.box([x + 0.008, -1.36 - 0.26 * r, -0.01], [x + (2 * w) / 9 - 0.012 * r, -1.3, 0.01], cloth); }
+  if (what === 0) { line(0.03, ...round(0, -0.72, 0.36, 0.34, 1, 2)); line(0.035, [-0.4, -0.72], [0.4, -0.72]); line(0.03, [-0.14, -1.09], [0.14, -1.09]); for (const x of [-0.16, 0, 0.16]) line(0.018, [x, -0.6], [x + 0.05, -0.5], [x - 0.03, -0.4], [x + 0.03, -0.28]); }
+  if (what === 1) for (const e of [-1, 1]) { line(0.03, [-0.17 * e, -0.2], [0, -0.66], [0.13 * e, -0.88]); line(0.026, ...round(0.18 * e, -1.02, 0.12, 0.15)); }
+  if (what === 2) { line(0.036, [-0.16, -1.12], [0.14, -0.36]); line(0.024, ...round(0.175, -0.26, 0.055, 0.1)); line(0.022, [0.17, -0.25], [0.36, -0.45], [0.3, -0.72], [-0.02, -0.66], [-0.3, -0.5], [-0.34, -0.8], [0.06, -1.02], [0.3, -1.14]); }
+  if (what === 3) { line(0.028, ...round(-0.06, -0.68, 0.32, 0.2)); line(0.028, [0.25, -0.68], [0.45, -0.5], [0.41, -0.68], [0.45, -0.86], [0.25, -0.68]); line(0.03, [-0.25, -0.63], [-0.23, -0.63]); for (const x of [-0.12, 0.02, 0.14]) line(0.014, ...round(x - 0.06, -0.68, 0.06, 0.13, -0.5, 0.5)); }
 }
 /** washing from pier to pier, high over the tables, and the board with a tag for every table, red for who has eaten */
 export function life(s: Set4): void {
@@ -54,7 +74,9 @@ export function life(s: Set4): void {
   PIERS.forEach((z, i) => {
     for (const [k, y] of [4.7, 6.8, 9.4, 12.6, 16].entries()) {
       if (hash2(i, k + 5) < 0.3) continue; const m = z + (k % 2 ? 0.9 : -0.9), at = (t: number): number => F + y - 1.2 * t * (1 - t); s.shape.tube(Array.from({ length: 7 }, (_, q): V3 => [x0 + ((x1 - x0) * q) / 6, at(q / 6), m]), 0.012, P.iron, 4);
-      for (let q = 0; q < 9; q++) { const t = (q + 0.7) / 9.6, r = hash2(q + i * 11, k), x = x0 + (x1 - x0) * t; if (r < 0.3) continue; const c = CLOTHS[(q * 3 + k + i) % CLOTHS.length]!, w = 0.13 + 0.26 * hash2(q, i + k * 5), long = 0.45 + 1.1 * hash2(k + q * 3, i), old = (v: number): number => 0.12 + v * 0.42, tint: readonly [number, number, number] = r > 0.55 ? [0.42, 0.39, 0.33] : [old(c[0]), old(c[1]), old(c[2])];
+      // (the lowest line is the one he sees: four pictures, and a little washing between them)
+      if (!k) for (let q = 0; q < 4; q++) { const t = 0.14 + q * 0.24; s.shape.at([x0 + (x1 - x0) * t, at(t), m], 0, () => banner(s, (q + i) % 4, q + i * 7)); }
+      for (let q = 0; q < 9; q++) { const t = k ? (q + 0.7) / 9.6 : 0.26 + q * 0.24, r = hash2(q + i * 11, k), x = x0 + (x1 - x0) * t; if (r < 0.3 || (!k && q > 2)) continue; const c = CLOTHS[(q * 3 + k + i) % CLOTHS.length]!, w = (0.13 + 0.26 * hash2(q, i + k * 5)) * (k ? 1 : 0.5), long = (0.45 + 1.1 * hash2(k + q * 3, i)) * (k ? 1 : 0.5), old = (v: number): number => 0.12 + v * 0.42, tint: readonly [number, number, number] = r > 0.55 ? (k ? [0.27, 0.25, 0.22] : [0.42, 0.39, 0.33]) : [old(c[0]), old(c[1]), old(c[2])];
         for (const [e, f] of r > 0.8 ? [[-1, -0.12], [0.12, 1]] as const : [[-1, 1]] as const) s.shape.box([x + e * w, at(t) - long, m - 0.012], [x + f * w, at(t) - 0.22, m + 0.012], { ...P.cloth, tint }); s.shape.box([x - w, at(t) - 0.24, m - 0.014], [x + w, at(t), m + 0.014], { ...P.cloth, tint }); }
     }
   });
@@ -165,4 +187,4 @@ export function ends(s: Set4): void {
 export const WHITE: readonly Lamp[] = [-51.75, ...PIERS].flatMap((z) => (z < HALL.z0 - 4 ? [-64, -53] : [-71.2, -63.8]).map((x): Lamp => ({ at: [x, F + 9.5, z + (z < HALL.z0 - 4 ? 0 : HALF + 0.6)], colour: [1, 0.95, 0.86], power: 90, reach: 22, kind: 'lamp' })));
 export const whiteness = (k: number, { at: [, , z] }: Lamp): number => { const [a, b] = [-51.75, PIERS[PIERS.length - 1]! + HALF + 0.6], t = (z - a) / (b - a), q = Math.min(1, Math.max(0, k * 1.25 - t) / 0.25); return q * q * (3 - 2 * q); };
 /** all of the hall, in the order of building. `shut`: the way to the wheels is boarded up */
-export const parts = (alone = false, shut = false): readonly ((s: Set4) => void)[] => [(s) => stone(s, alone), dress, tables, bulbs, homes, bunks, switchboard, cable, ends, life, ...(shut ? [screen] : [])];
+export const parts = (alone = false, shut = false): readonly ((s: Set4) => void)[] => [(s) => stone(s, alone), dress, tables, bulbs, homes, bunks, switchboard, cable, ends, life, ...(shut ? [screen, WARM_WALL_OPEN ? stair : warmDoor] : [])];
