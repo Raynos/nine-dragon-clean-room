@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { ARENAS, Bout, levelOf, waveOf, WAVES } from '../../src/life/arena';
+import { ARENAS, Bout, DEN, levelOf, waveOf, WAVES } from '../../src/life/arena';
 import { pit } from '../../src/life/pit';
-import { OWN } from '../../src/foes/kinds';
+import { OWN, send } from '../../src/foes/kinds';
 import foes from '../../story/foes.json';
 import { Clock, DAY } from '../../src/zone/clock';
 import { Earner } from '../../src/zone/earn';
@@ -66,7 +66,7 @@ describe('a bout', () => {
     b.tick(1 / 60);
     expect(r.fight.foes.every((f) => f.awake)).toBe(true);
     for (const f of [...r.fight.foes]) f.hit({ amount: 99999, poise: 0, knock: 0, heavy: true, dx: 0, dz: -1 });
-    const friend = r.add('baton', 3, 3);
+    const friend = send(r.fight, 'baton', 4, { x: 3, y: 50, z: 3 }, { den: DEN, unpaid: true }); friend.wake();
     b.tick(1 / 60);
     expect(b.wave, 'the friend still stands').toBe(0);
     friend.hit({ amount: 99999, poise: 0, knock: 0, heavy: true, dx: 0, dz: -1 }); b.tick(1 / 60);

@@ -20,8 +20,8 @@ export const ARENAS: ReadonlyMap<string, ArenaData> = new Map(Object.values(file
 
 interface KindData { family: string; levels: readonly (readonly number[])[]; /** in one fight */ most?: number; /** he fights from a ledge */ ledge?: boolean }
 const KIND = kinds as unknown as Readonly<Record<string, KindData>>;
-const { foe: PART, more: MORE, fall: FALL, heals: HEALS, breath: BREATH, waves: WAVES } = guesses.arena;
-export { WAVES, FALL };
+const { foe: PART, more: MORE, fall: FALL, heals: HEALS, breath: BREATH, waves: WAVES, entry: ENTRY } = guesses.arena;
+export { WAVES, FALL, ENTRY };
 /** kinds in one fight, and foes in one */
 const KINDS_AT_ONCE = 4, FOES_AT_ONCE = 7;
 
@@ -46,7 +46,9 @@ export const levelOf = (n: number, hero: number): number => Math.min(MAX_LEVEL, 
 /** the floor of one, where it stands */
 export interface Floor { /** where he begins, and is set down after a fall */ home: Vec; /** where they come in */ doors: readonly Vec[] }
 export type BoutEnd = { how: 'won' | 'left' | 'fell'; waves: number; xp: number; coins: number; best: boolean };
-const up = (f: Foe): boolean => f.alive && !f.yielded && !f.gone;
+/** its men belong to it and to no camp of the street: only they are waited for and taken away, and they pay nothing by themselves, for the purse does */
+export const DEN = 'arena';
+const up = (f: Foe): boolean => f.den === DEN && f.alive && !f.yielded && !f.gone;
 
 export class Bout {
   /** waves he has beaten; the next is this one, from 0 */
@@ -78,6 +80,9 @@ export class Bout {
   /** takes the purse. Only between two waves: nobody walks out of a fight */
   leave(): boolean { if (this.state !== 'breath') return false; this.over(this.wave >= WAVES ? 'won' : 'left'); return true; }
 
+  /** he is down, and the page has seen it first */
+  falls(): void { if (this.state !== 'over') this.over('fell'); }
+
   private send(): void {
     const f = this.fight, field = fieldOf(f), level = levelOf(this.wave, this.earner.person.level), taken: Vec[] = [], h = f.heroGround;
     this.clear();
@@ -86,7 +91,7 @@ export class Bout {
     this.next.forEach((id, n) => {
       const perch = KIND[id].ledge ? field.perches.filter((p) => !field.holder(p)).sort((a, b) => Math.hypot(b.at.x - h.x, b.at.z - h.z) - Math.hypot(a.at.x - h.x, a.at.z - h.z))[0] : undefined, at = perch?.at ?? this.spot(doors[n % Math.min(2, doors.length)], taken);
       taken.push(at);
-      const foe = send(f, id, level, at, { facing: Math.atan2(h.x - at.x, h.z - at.z) });
+      const foe = send(f, id, level, at, { facing: Math.atan2(h.x - at.x, h.z - at.z), den: DEN, unpaid: true });
       if (perch) field.take(perch, foe);
       foe.wake();
     });
@@ -100,7 +105,7 @@ export class Bout {
     return door;
   }
   /** those who gave up, and those on the ground */
-  private clear(): void { for (const x of [...this.fight.foes]) this.fight.remove(x); }
+  private clear(): void { for (const x of [...this.fight.foes]) if (x.den === DEN) this.fight.remove(x); }
 
   private beaten(): void {
     const hero = this.earner.person.level, pay = foePay('common', levelOf(this.wave, hero), hero), n = this.next.length * PART * (1 + MORE * this.wave), had = this.purse, { fighter } = this.fight;

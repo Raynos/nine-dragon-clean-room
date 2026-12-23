@@ -69,7 +69,7 @@ export default {
     street.folk = () => (list as Somebody[]).flatMap((a) => { const h = own.get(a.who.id); if (a.scared || a.haven) return []; return [(h && folkOf(a, !!a.walk, h, h.at[a.i])) || { id: a.who.id, pos: a.pos, free: false, stays: true as const }]; });
     return {
       tick(dt) {
-        comes(); const { hero } = game, rain = weather(); danger.length = 0; for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
+        comes(); const { hero } = game, rain = weather(); danger.length = 0; if (!o.ground.people?.brave) for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
         crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: rain?.now ?? 0, ...(rain && { dry: (p: Vec) => rain.dry(p), covered }), danger, keep: none, runs: street.runs, posts: street.posts, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
         for (const a of crowd.awake as Iterable<Somebody>) {
           const h = own.get(a.who.id)!; if ((h.on && !stands(h.on)) || !isHere(a, h)) continue; if (h.wears) a.wears = h.wears; if (h.crowd) a.many = true; const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', post = flees ? undefined : street.posts.get(a.who.id), waits = a.haven && !post && !flees, hands = flees ? null : a.walk ? h.way : h.at[a.i] ?? h.way;

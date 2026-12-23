@@ -33,6 +33,7 @@ export interface People {
   stands: readonly Stands[]; rounds: readonly Goes[];
   /** how much of the evening sky lights people while he is in this district's box, 0 to 1; left out: 1, as under the open sky. For halls and drains. Or a list of
    *  boxes with their own value, where only a part of the district lies under a roof: the first he is in counts, and outside them it is 1 */ sky?: number | readonly { box: Box; sky: number }[];
+  /** they came to see a fight: nobody runs from one here, or hides */ brave?: true;
   /** everybody here wears dark, worn work clothes: one in ten has a warm coat, and nobody a pale one */ work?: true;
   /** more people for the middle distance: only the places, who stands there is worked out (gather.ts) */ crowd?: Gathering;
 }

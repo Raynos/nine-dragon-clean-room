@@ -23,13 +23,14 @@
     "rake": 0.025
   },
   "arena": {
-    "about": "What a beaten foe adds to the purse, as a part of what he pays in the street. How much more each later wave adds. What is left of the purse when he falls. The part of his health a wave won gives back. Seconds between waves. Waves to a win",
-    "foe": 0.3,
+    "about": "What a beaten foe adds to the purse, as a part of what he pays in the street. How much more each later wave adds. What is left of the purse when he falls. The part of his health a wave won gives back. Seconds between waves. Waves to a win. What it costs to go in (coins)",
+    "foe": 0.4,
     "more": 0.1,
     "fall": 0.5,
     "heals": 0.4,
     "breath": 5,
-    "waves": 5
+    "waves": 5,
+    "entry": 25
   },
   "food": {
     "about": "A plain bowl costs so much, and so much a level. Each dish costs this many bowls",
