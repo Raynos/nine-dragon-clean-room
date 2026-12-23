@@ -33,6 +33,7 @@ export const ridge: Beat = ({ game, fresh, tries }) => {
     hands: 'all', get to() { return onwards(hero.pos); }, skip() { over = true; },
     tick() {
       const { x, y, z } = hero.pos, up = y > LOW - 0.6; HIRED.forEach(([kind, at, from], i) => { if (!came[i] && up && x > from) { came[i] = true; const f = send(fight, kind, level, { ...at }, { facing: -Math.PI / 2 }); f.wake(); men.push(f); } });
+      /* (whoever fell off and climbs back up is not let past: they had given up on him) */ if (up) for (const f of men) if (!f.awake && f.alive && !f.gone && !f.yielded && flat(f.pos, hero.pos) < 8 && Math.abs(f.pos.y - y) < 2) f.wake();
       if (!shots && up && x > 177.4) { shots = 1; lamp.visible = false; game.sound('steel_snap', LAMP); game.sound('lantern_pop', LAMP); game.cam.shake?.(0.25); }
       if (fight.fighter.down || !fight.fighter.alive) return 'lost'; return over || (z < -179.4 && y > WALK - 0.6 && hero.grounded) ? 'done' : 'on';
     }, stop() { for (const f of men) if (!f.gone) fight.remove(f); game.extras.delete(line); line.stop(); lamp.visible = false; },

@@ -4,7 +4,7 @@
 import type { Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Solid } from '../../core/place';
-import { over, PERCH, POSTS, ridge as middle, ROOFS, SPAN, WALK } from '../../districts/kite-roofs/ridge';
+import { over, PERCH, POSTS, RAMP, ridge as middle, ROOFS, SPAN, WALK } from '../../districts/kite-roofs/ridge';
 import { ENGINE } from '../../districts/kite-roofs/where';
 import { CABLE } from '../../districts/steel-door/where';
 import { P, type Paint } from '../../look/hall/paints';
@@ -22,8 +22,11 @@ const PI = Math.PI;
 export { PERCH, WALK, middle };
 const along = (z: number): Vec => V(middle(z), WALK, z);
 export const MARKS: Readonly<Record<string, Mark>> = { start: mark(175.7, LOW, -155.4, PI / 2), ridge: { ...mark(0, WALK, 0, PI), at: { ...along(-180.4), y: WALK + 0.05 } }, end: { ...mark(0, WALK, 0, PI), at: { ...along(-215), y: WALK + 0.05 } }, beside: { at: { ...HIS, y: DECK + 0.05 }, facing: 0 } };
+const TOP = SPAN[0]!, LAST = SPAN.at(-1)!, LONG = Math.hypot(TOP.x - LAST.x, TOP.z - LAST.z), DIR = { x: (TOP.x - LAST.x) / LONG, z: (TOP.z - LAST.z) / LONG };
+/** on the high roof, a step before the footbridge's lower end, in its line: straight to its top one runs along outside the railing, and down */ export const FOOT = V(LAST.x - DIR.x * 0.7, HIGH, LAST.z - DIR.z * 0.7);
+/** is he on the footbridge, or right before it? */ export const onSpan = (p: Vec): boolean => { const x = p.x - LAST.x, z = p.z - LAST.z, s = x * DIR.x + z * DIR.z; return s > -1.1 && s < LONG + 1 && Math.abs(x * DIR.z - z * DIR.x) < 0.65; };
 /** the irons and boards on his way, from where he is */
-export function onwards(p: Vec): Vec { if (p.y > DECK - 0.8) return along(-180.4); if (p.y > HIGH - 1) return { ...SPAN[0]! }; /* (down on the street: the iron over the first roof) */ if (p.y < LOW - 1.5) return V(172.4, 395.1, -155.5); return p.x > 195.4 ? V(199, LOW, -150.6) : p.x > 184 ? V(196.2, LOW, -152.4) : V(185.6, LOW, -152.6); }
+export function onwards(p: Vec): Vec { if (p.y > DECK - 0.8) return along(-180.4); /* (at the top of the footbridge: over the engine house's roof, and up on the deck) */ if (p.y > SPAN[0]!.y - 0.9) return { ...RAMP.foot }; if (p.y > HIGH - 1) return onSpan(p) ? { ...SPAN[0]! } : { ...FOOT }; /* (down on the street: the iron over the first roof) */ if (p.y < LOW - 1.5) return V(172.4, 395.1, -155.5); return p.x > 195.4 ? V(199, LOW, -150.6) : p.x > 184 ? V(196.2, LOW, -152.4) : V(185.6, LOW, -152.6); }
 
 const IRON: Paint = { scan: 'metal-flaking', tint: [0.3, 0.31, 0.33], wet: 0.2, grime: 0.7 }, GREEN: Paint = { scan: 'metal-green', tint: [0.42, 0.55, 0.5], wet: 0.2, grime: 0.6 };
 /** the post the lamp hangs on; a red scarf on a rail, with nobody near it */

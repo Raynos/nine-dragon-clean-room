@@ -6,7 +6,7 @@ import { Rng } from '../../src/core/rng';
 import type { Foe } from '../../src/foes/foe';
 import { city, home } from '../../src/districts/steel-door/where';
 import { LEDGE, type Keeper } from '../../src/one/m16/ledge';
-import { HIGH, LOW, PERCH, WALK } from '../../src/one/m16/ridge';
+import { DECK, HIGH, LOW, onwards, PERCH, WALK } from '../../src/one/m16/ridge';
 import type { Siu } from '../../src/one/m16/siu';
 import { byKeys, type Now, type Plays, type Where } from './by-keys';
 import { fights, plain } from './m12-hands';
@@ -26,10 +26,16 @@ function above(n: Now, top: Vec, foe: Foe): () => void {
 /** over the roofs: whoever is near is fought, the gap is leapt, and where the iron is he throws his line */
 function roofs(n: Now): () => void {
   const blow = fights(n, 'm16 roofs'); let next = 0; return () => {
-    const { hero, fight } = n.g, h = hero.pos; if (hero.st === 'hang') { rests(n); if (n.t > next) { next = n.t + 0.7; n.hand.tap('jump'); } return; } if (h.y < LOW - 2 && h.x < 173.5 && hero.grounded && n.t > next && flat(h, { x: 172.4, z: -155.5 }) < 1) { rests(n); looks(n, { x: 174.5, y: LOW + 1.35, z: -155.5 }); next = n.t + 1.6; n.hand.tap('grapple'); return; } const foe = fight.foes.find((f) => f.alive && !f.gone && !f.yielded && flat(f.pos, h) < 6.5 && Math.abs(f.pos.y - h.y) < 1.5 && roofOf(f.pos.x) === roofOf(h.x)); if (foe) { blow(); return; }
+    const { hero, fight } = n.g, h = hero.pos; if (hero.st === 'hang') { rests(n); if (n.t > next) { next = n.t + 0.7; n.hand.tap('jump'); } return; } if (h.y < LOW - 2 && h.x < 173.5 && hero.grounded && n.t > next && flat(h, { x: 172.4, z: -155.5 }) < 1) { rests(n); looks(n, { x: 174.5, y: LOW + 1.35, z: -155.5 }); next = n.t + 1.6; n.hand.tap('grapple'); return; } const foe = fight.foes.find((f) => f.alive && f.awake && !f.gone && !f.yielded && flat(f.pos, h) < 6.5 && Math.abs(f.pos.y - h.y) < 1.5 && roofOf(f.pos.x) === roofOf(h.x)); if (foe) { blow(); return; }
     if (h.y > LOW - 1 && h.y < HIGH - 1 && h.x > 197.6 && h.z > -152.2 && hero.grounded && n.t > next) { rests(n); looks(n, { x: 199, y: HIGH + 1.35, z: -150 }); next = n.t + 1.6; n.hand.tap('grapple'); return; }
     if (h.x > 192.6 && h.x < 195.4 && h.y > LOW - 1 && h.y < LOW + 3) { rests(n); looks(n, { x: 198, y: h.y + 1.5, z: -152.2 }); n.hand.move.y = 1; if (hero.grounded && h.x > 193.1 && n.t > next) { next = n.t + 1; n.hand.tap('jump'); } return; }
-    if (n.t > next || hero.grounded) plain(n); else rests(n);
+    // (down between the houses: out at the north end of the alley, along behind them, and back to the first iron)
+    if (h.y < LOW - 2 && h.x > 173.6 && h.x < 197 && h.z > -161.5 && h.z < -141) { rests(n); const to = Math.abs(h.z + 160.4) > 0.7 ? { x: h.x, y: h.y, z: -160.4 } : { x: 172.4, y: h.y, z: -160.4 }; looks(n, { ...to, y: h.y + 1.5 }); n.hand.move.y = 1; return; }
+    // (from the engine house's roof up on to the deck, which is a leap)
+    if (h.y > 419 && h.y < DECK - 0.5) { rests(n); looks(n, { ...onwards(h), y: h.y + 1.5 }); n.hand.move.y = 1; if (hero.grounded && flat(h, { x: 184.75, z: -169.5 }) > 1 && n.t > next) { next = n.t + 0.9; n.hand.tap('jump'); } return; }
+    // (a gap the ground's own ways don't know: straight over)
+    if (h.x > 184 && h.x < 187.4 && h.y > LOW - 1 && h.y < LOW + 3) { rests(n); looks(n, { x: 190, y: h.y + 1.5, z: -152.5 }); n.hand.move.y = 1; if (hero.grounded && h.x > 185.3 && n.t > next) { next = n.t + 1; n.hand.tap('jump'); } return; }
+    if (n.t > next || hero.grounded) plain(n, true); else rests(n);
   };
 }
 function siu(n: Now): () => void {
