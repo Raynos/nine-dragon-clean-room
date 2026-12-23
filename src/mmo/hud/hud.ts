@@ -16,6 +16,8 @@ import { portrait } from '../../talk/book';
 import { deed, icon, NAMED, picture, type DeedId } from '../../ui/icons';
 import { settings } from '../../ui/settings';
 import type { Mmo, Note } from '../state';
+import type { AnswersSave } from '../../zone/parts/answers';
+import { Learned } from './answers';
 import { followed, QuestPane } from './quests';
 import { ShopPane } from './shop';
 import { Signs } from './signs';
@@ -49,17 +51,17 @@ const STAYS = 9, ROWS = 7;
 
 export class Hud {
   readonly root = h('div', 'mmo'); readonly compass: Compass; readonly map: BigMap; readonly bag: Bag; readonly shop: ShopPane; readonly quests: QuestPane; private readonly signs = new Signs();
-  private readonly over: Over; private readonly target: Target;
+  private readonly over: Over; private readonly target: Target; private readonly learned: Learned;
   private readonly hp = new Meter('hp'); private readonly breath = new Meter('breath'); private readonly level = h('b', 'mmo-level'); private readonly frame: HTMLElement; private readonly buffs = h('div', 'mmo-buffs');
   private readonly slots: Slot[] = []; private readonly bar = h('div', 'mmo-bar'); private readonly xp = h('div', 'mmo-xp'); private readonly xpFill = h('i'); private readonly xpText = h('span');
   private readonly log = h('div', 'mmo-log'); private readonly logRows = h('div', 'mmo-log-rows'); private readonly lines: { el: HTMLElement; left: number }[] = []; private readonly toast = h('div', 'mmo-toast'); private toasts: Note[] = []; /** when each was put in line */ private readonly since = new WeakMap<Note, number>(); private clock = 0; /** the better things he has been told of (null: not looked yet) */ private told: Set<number> | null = null; private toastLeft = 0;
   private readonly heard = new WeakSet<Fight>(); private fight: Fight | null = null; private shown = false; private buffsAre = ''; private readonly keys = h('div', 'mmo-keys'); private keysAre = ''; /** the place he was last told that he is in */ private areaIs: string | null = null; private readonly has: readonly ('bag' | 'log' | 'map' | 'menu')[];
 
   /** `goal`: the page's own goal line, which moves in under the round map */
-  constructor(readonly mmo: Mmo, private readonly input: Input, o: { who: string; name: string; quest: string; goal: HTMLElement; menu?: () => void; /** what is to be painted under the maps on a riding roof */ ground?: () => Promise<Ground>; /** the game stands still, and gives the mouse free, as long as a window needs it */ still?: (on: boolean) => void }) {
+  constructor(readonly mmo: Mmo, private readonly input: Input, o: { who: string; name: string; quest: string; goal: HTMLElement; /** what he has learned of the bosses' blows, as his save keeps it */ answers?: AnswersSave; menu?: () => void; /** what is to be painted under the maps on a riding roof */ ground?: () => Promise<Ground>; /** the game stands still, and gives the mouse free, as long as a window needs it */ still?: (on: boolean) => void }) {
     const face = portrait(o.who), art = h('span', 'mmo-face'); if (face) art.style.backgroundImage = `url("${face}")`;
     this.frame = h('section', 'mmo-me', h('div', 'mmo-medal', art, this.level), h('div', 'mmo-me-bars', h('strong', '', o.name), this.hp.root, this.breath.root)); this.frame.setAttribute('aria-label', o.name);
-    this.compass = new Compass(mmo, { quest: o.quest, goal: o.goal, opens: () => this.map.turn(), log: () => this.quests.turn(true) }); this.map = new BigMap(mmo, o.quest, o.still ?? null, () => [settings.keys.map]); this.bag = new Bag(mmo, { who: o.who, name: o.name, health: () => this.fight?.fighter.maxHp ?? 0, still: o.still ?? null, closes: () => [settings.keys.bag, settings.keys.character] }); this.shop = new ShopPane(mmo, o.still ?? null); this.quests = new QuestPane(mmo, o.still ?? null, () => [settings.keys.log]); this.over = new Over(); this.target = new Target();
+    this.learned = new Learned(o.answers); this.compass = new Compass(mmo, { quest: o.quest, goal: o.goal, opens: () => this.map.turn(), log: () => this.quests.turn(true) }); this.map = new BigMap(mmo, o.quest, o.still ?? null, () => [settings.keys.map]); this.bag = new Bag(mmo, { who: o.who, name: o.name, health: () => this.fight?.fighter.maxHp ?? 0, still: o.still ?? null, closes: () => [settings.keys.bag, settings.keys.character] }); this.shop = new ShopPane(mmo, o.still ?? null); this.quests = new QuestPane(mmo, o.still ?? null, () => [settings.keys.log]); this.over = new Over(); this.target = new Target();
     for (const id of ['attack', 'heavy', 'parry', 'dodge', 'jump', 'grapple', ...TECHNIQUES] as WayId[]) this.slot(id);
     this.xp.append(this.xpFill, this.xpText); const foot = h('div', 'mmo-foot', this.bar, this.xp);
     const menu = h('button', 'mmo-menu'); menu.type = 'button'; menu.innerHTML = icon('menu'); menu.setAttribute('aria-label', 'Menu'); menu.hidden = !o.menu; menu.addEventListener('click', () => o.menu?.());
@@ -81,7 +83,7 @@ export class Hud {
 
   /** The page goes on without this screen: windows shut, no key heard, nothing of it left in the page. Before the next one is made */
   stop(): void {
-    if (this.stopped) return; this.stopped = true; for (const w of [this.bag, this.shop, this.quests, this.map]) w.stop(); this.fight = null; this.root.remove(); document.body.classList.remove('mmo-on', 'has-mmo'); document.body.style.removeProperty('--under');
+    if (this.stopped) return; this.stopped = true; this.over.clear(); for (const w of [this.bag, this.shop, this.quests, this.map]) w.stop(); this.fight = null; this.root.remove(); document.body.classList.remove('mmo-on', 'has-mmo'); document.body.style.removeProperty('--under');
   }
 
   draw(dt: number, g: Seen, now: Now): void {
@@ -94,7 +96,7 @@ export class Hud {
     this.calm = g.fight.fighting ? 0 : this.calm + dt;
     const { fight, hero } = g, f = fight.fighter, low = f.hp > 0 && f.hp < f.maxHp * 0.3;
     this.hp.set(f.hp, f.maxHp, dt); this.breath.set(hero.stamina, M.staminaMax, dt); say(this.level, String(this.mmo.level)); this.frame.classList.toggle('low', low); this.root.classList.toggle('low', low); this.root.classList.toggle('fighting', fight.fighting);
-    this.drawBuffs(g); this.drawBar(g, now); this.drawXp(); this.drawKeys(); this.drawBetter(); this.target.draw(dt, fight, hero.pos); this.compass.draw(dt, g, now.to, now.comes, now.todo, now.only); this.over.draw(dt, g, [this.target.root, this.compass.root, this.frame, ...(this.toast.classList.contains('on') ? [this.toast] : [])]); this.signs.draw(dt, g, this.mmo, (x, low, half, tall) => this.over.covered(x, low, half, tall)); this.over.points(g, now.to, now.comes ?? null, followed(this.mmo)?.at ?? null, this.target.told); this.map.draw(dt, g, now.to); this.drawLog(dt); this.lays(dt);
+    this.drawBuffs(g); this.drawBar(g, now); this.drawXp(); this.drawKeys(); this.drawBetter(); this.learned.tick(dt, fight); this.target.draw(dt, fight, hero.pos, (f, a) => this.learned.knows(fight, f, a)); this.compass.draw(dt, g, now.to, now.comes, now.todo, now.only); this.over.draw(dt, g, [this.target.root, this.compass.root, this.frame, ...(this.toast.classList.contains('on') ? [this.toast] : [])]); this.signs.draw(dt, g, this.mmo, (x, low, half, tall) => this.over.covered(x, low, half, tall)); this.over.points(g, now.to, now.comes ?? null, followed(this.mmo)?.at ?? null, this.learned, (does) => (this.input.device === 'touch' ? '' : press(does, this.input.device, settings.keys).caps.map((c) => SHORT[c] ?? c).join('+'))); this.map.draw(dt, g, now.to); this.drawLog(dt); this.lays(dt);
   }
 
   private drawBuffs(g: Seen): void {
@@ -135,7 +137,7 @@ export class Hud {
   }
   private drawXp(): void { const { level, xp, next } = this.mmo; put(this.xpFill, 'transform', `scaleX(${next ? (xp / next).toFixed(4) : 1})`); say(this.xpText, next ? `Level ${level}   ${xp.toLocaleString('en')} / ${next.toLocaleString('en')} XP` : `Level ${level}`); }
 
-  private hears(e: FightEvent, g: Seen): void { if (!this.shown) return; this.over.hears(e, g); this.target.hears(e); if (blows.on) this.tells(e); }
+  private hears(e: FightEvent, g: Seen): void { if (!this.shown) return; this.over.hears(e, g); this.target.hears(e); this.learned.hears(e, g.fight); if (blows.on) this.tells(e); }
 
   private line(cls: string, ...kids: (Node | string)[]): void { const el = h('p', cls, ...kids); this.logRows.append(el); this.lines.push({ el, left: STAYS }); while (this.lines.length > ROWS) this.lines.shift()!.el.remove(); }
   /** the blows, if he wants them in the log */

@@ -4,6 +4,7 @@ import type { Input } from '../core/input';
 import type { Visit } from '../zone/visit';
 import { Hud, type Now, type Seen } from './hud/hud';
 import type { Ground } from './hud/chart';
+import answers from '../zone/parts/answers';
 import { Mmo } from './state';
 
 /** the land under a mission's maps, where its own floor stands still and the world goes by: one file each, called after the mission */
@@ -16,7 +17,7 @@ interface Beat { readonly hands?: Now['hands']; /** where he has to go now */ re
 export interface MmoPage { readonly mmo: Mmo; readonly hud: Hud; draw(dt: number, game: Seen, beat: Beat | null, show: boolean): void; /** takes this screen out of the page for good; call it before the next `mmoPage` */ stop(): void }
 
 export function mmoPage(o: { input: Input; visit: Visit; mission: string; goal: HTMLElement; menu: () => void; still?: (on: boolean) => void }): MmoPage {
-  const under = grounds[`./grounds/${o.mission}.ts`], mmo = new Mmo(), hud = new Hud(mmo, o.input, { who: 'tao', name: 'Ren Tao', quest: o.visit.quests.book.get(o.mission)?.name ?? '', goal: o.goal, menu: o.menu, still: o.still, ground: under ? async () => (await under()).default() : undefined });
+  const under = grounds[`./grounds/${o.mission}.ts`], mmo = new Mmo(), hud = new Hud(mmo, o.input, { who: 'tao', name: 'Ren Tao', quest: o.visit.quests.book.get(o.mission)?.name ?? '', goal: o.goal, answers: o.visit.file.hero.get(answers), menu: o.menu, still: o.still, ground: under ? async () => (await under()).default() : undefined });
   return {
     mmo, hud, stop: () => hud.stop(),
     draw(dt, game, beat, show) {

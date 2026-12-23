@@ -14,6 +14,8 @@ export type Strike = 'arc' | 'ring' | 'shot' | 'pull' | 'leap' | 'dash' | 'smoke
 
 export interface Attack {
   id: string;
+  /** What he does against it, for a boss and wherever a fight has rules of its own: the sign says it with its key until he has it (mmo/hud/answers.ts). It has to be true */
+  does?: 'parry' | 'hold' | 'dodge' | 'jump' | 'clear';
   /** the caption on the screen */
   name: string;
   strike: Strike;
