@@ -6,11 +6,18 @@
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import type { BoxCol } from '../../core/physics';
+import { roundOf } from '../../look/light/round';
+import type { Burns } from '../city/indoors';
+import { indoors } from '../city/now';
 import type { Tools } from './story';
 
+/** (nothing in a story's room stops its lamps: the city's own sum would, for the room lies in a solid house) */ let open: Float32Array | null = null;
+export type Lamp = Omit<Burns, 'shade'>;
 export interface InsideOf {
   solids: () => readonly BoxCol[]; /** what is drawn of it */ shows: readonly THREE.Object3D[]; /** that point is in it */ holds: (at: Vec) => boolean;
   /** the one lamp in it: where, how strong and how far (m) */ lamp: () => { at: Vec; power: number; reach: number };
+  /** In the city: four lamps at most that burn in here, lamp by lamp as in every room of a house (city/indoors.ts), 8 m far; the city itself isn't drawn then. The first one hangs within 15 m of every
+   *  lens in here. Asked every tick. A room of 3 by 4 m has 7 in its middle */ burns?: () => readonly Lamp[];
   /** he has just come in, or gone: under the dark still */ turned?: (on: boolean) => void;
 }
 export class Inside {
@@ -24,11 +31,12 @@ export class Inside {
     void (o.covered?.(work) ?? Promise.resolve(work())).finally(() => { this.busy = false; then?.(); });
   }
   private sets(on: boolean): void {
-    const { phys } = this.t.o.fight; if (on === this.on) return; if (on) this.body = phys.addStatic([...this.of.solids()]); else { phys.world.removeRigidBody(this.body!); this.body = null; }
+    const { phys } = this.t.o.fight; if (on === this.on) return; if (on) this.body = phys.addStatic([...this.of.solids()]); else { phys.world.removeRigidBody(this.body!); this.body = null; indoors(null); } this.burn();
     for (const g of this.of.shows) g.visible = on; (this.t.o.game.light as { indoors?: number }).indoors = on ? 1 : 0; this.of.turned?.(on);
   }
   /** (he fell and stood up elsewhere, or a script put him there) */
-  tick(): void { if (this.on && !this.busy && !this.of.holds(this.t.o.game.hero.pos)) this.sets(false); }
+  tick(): void { if (this.on && !this.busy && !this.of.holds(this.t.o.game.hero.pos)) this.sets(false); this.burn(); }
+  private burn(): void { const { burns } = this.of; if (!burns || !this.on) return; const shade = (open ??= roundOf(() => 9)); indoors(burns().map((l) => ({ ...l, shade }))); }
   /** It is the one lamp every place has, for the flash of his steel. It is set right before the picture is taken, after the fight has had it */
   private lights(): () => void {
     const { scene } = this.t.o.game, lamp = scene.children.find((c): c is THREE.PointLight => (c as THREE.PointLight).isPointLight === true); if (!lamp) return () => undefined;
