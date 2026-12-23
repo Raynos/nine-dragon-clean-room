@@ -23,6 +23,10 @@ export function nightDye(seed: number): Dye {
   return { coat: k < 0.1 ? pick(PALE, seed, 172) : k < 0.225 ? pick(WARM, seed, 173) : pick(COAT, seed, 174), trim: pick(TRIM, seed, 175), legs: pick(LEGS, seed, 176) };
 }
 
+/** Work clothes, for halls and drains: the browns, blacks and olives alone (the slate turns blue), one warm coat in ten, none pale */
+const WORK = COAT.slice(0, 8), WORK_TRIM = TRIM.slice(2, 4), WORK_LEGS = LEGS.slice(0, 5);
+export function workDye(seed: number): Dye { return { coat: hash2(seed, 171) < 0.1 ? pick(WARM, seed, 173) : pick(WORK, seed, 174), trim: pick(WORK_TRIM, seed, 175), legs: pick(WORK_LEGS, seed, 176) }; }
+
 type Wear = Partial<Omit<Outfit, 'coat'>> & { coat?: Partial<Outfit['coat']> };
 /** (`top`: 1 is at the knee, 2 at the ankle: work shoes, under the trousers) */
 const boots = (top = 1.2): Outfit['boots'] => ({ col: INK, top: Math.max(1.68, top), sole: 0.024 });

@@ -1,17 +1,20 @@
 // The people who live here, by the hour: who sells, who eats, who waits, who walks which way round (`people` of the place's Ground,
 // src/zone/people.ts, and `people` of src/districts/<id>/people.ts, fetched when he comes near).
+// A district's people come once all of its look stands there: before that they would sit in the air.
 // They step aside for him, run from a fight and come back when it is over. Near ones are bodies, far ones figures, from the one crowd the place has.
 import type { Vec } from '../../core/hook';
 import type { Physics } from '../../core/physics';
 import { hash2 } from '../../core/rng';
 import type { Live } from '../../crowd/view';
+import type { Dye } from '../../town/clothes';
 import { Crowd, type Ball } from '../../town/crowd';
 import type { Part, Zone } from '../open';
-import { away, CARDS, NEAR } from '../city/district';
+import { away, CARDS, NEAR, type Card } from '../city/district';
+import { stands } from '../city/now';
 import { LampsHeld, planOf, sharedOf, type Own, type People } from '../people';
 
 /** a fighter is run from as if he were so wide (m); who comes or goes by the hour does it so far off (m), or where he does not look; feet are set on the steps up to here (m) */
-const WIDE = 1.2, FAR = 32, STEPS = 28, LIGHT = [0.02, 0.022, 0.026] as const, /** the evening sky over a square on whoever turns their back on the lamps: a street at night has 0.4 of it (one/m3/folk.ts) */ OPEN_SKY = 1;
+const WIDE = 1.2, FAR = 32, STEPS = 28, LIGHT = [0.02, 0.022, 0.026] as const, /** the evening sky over a square on whoever turns their back on the lamps: a street at night has 0.4 of it (one/m3/folk.ts) */ OPEN_SKY = 1, /** s: the sky's light on them changes in about so long when he goes under a roof */ DIMS = 0.6;
 const files = import.meta.glob<People>('../../districts/*/people.ts', { import: 'people' }) as Readonly<Record<string, (() => Promise<People>) | undefined>>;
 type Somebody = Live & { i: number; walk: unknown; scared: number };
 
@@ -25,11 +28,11 @@ export function footing(phys: Pick<Physics, 'cast' | 'below'>, from: Vec, x: num
   const hit = phys.below(x, y, z, 1.7); return hit && y - hit.t - from.y <= RISE ? y - hit.t : null;
 }
 
-async function crowdOf(o: Zone, more: () => readonly Live[]): Promise<{ draw(dt: number): void; end(): void }> {
+async function crowdOf(o: Zone, more: () => readonly Live[], /** how much of the sky reaches them where he is, 0 to 1 */ skyAt: () => number): Promise<{ draw(dt: number): void; end(): void }> {
   const { game } = o, there = sharedOf(game.scene); if (there) { there.joins(more); return { draw() {}, end() { there.joins(() => []); } }; }
   const [{ SHOPS, SKY }, { CrowdView }, { Things }, { FloorShade }, { HER, nightDye, nightRoster }] = await Promise.all([import('../../crowd/sky'), import('../../crowd/view'), import('../../crowd/things'), import('../../crowd/floor-shade'), import('../../crowd/wardrobe')]);
-  const view = new CrowdView(game.scene, game.camera, { bodies: 12, roster: nightRoster(24).filter((x) => x.key !== HER), most: 32, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(56) }); view.group.name = 'people'; await view.make(); SHOPS.much.value = 0; SKY.much.value = OPEN_SKY; let t = 0;
-  return { draw(dt) { t += dt; view.draw(dt, t, game.camera.position, more(), null); }, end() { game.scene.remove(view.group); } };
+  const view = new CrowdView(game.scene, game.camera, { bodies: 12, roster: nightRoster(24).filter((x) => x.key !== HER), most: 32, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(56) }); view.group.name = 'people'; await view.make(); SHOPS.much.value = 0; let t = 0, sky = SKY.much.value = skyAt();
+  return { draw(dt) { t += dt; /* (only while it changes: a mission's own crowd sets it too) */ const to = skyAt(); if (sky !== to) { sky += (to - sky) * Math.min(1, dt / DIMS); if (Math.abs(to - sky) < 0.004) sky = to; SKY.much.value = sky; } view.draw(dt, t, game.camera.position, more(), null); }, end() { game.scene.remove(view.group); } };
 }
 
 export default {
@@ -37,24 +40,27 @@ export default {
   async begin(o) {
     /* (a district's own part runs beside the city's, which has them all already) */ const { game, clock } = o, coming = o.inside ? [] : CARDS.flatMap((c) => { const get = files[`../../districts/${c.id}/people.ts`]; return get && Object.keys(c.spots).some((k) => game.marks[`${c.id}/${k}`]) ? [{ c, get }] : []; });
     if (!o.ground.people && !coming.length) return;
-    const own = new Map<string, Own>(), crowd = new Crowd(), here = new Map<string, boolean>(), danger: Ball[] = [], none: Ball[] = []; let list: Live[] = [];
-    const live = (p: People, id: string): void => { const made = planOf(p, id, { rain: true }); for (const [k, h] of made.own) own.set(k, h); crowd.add(made.plan); };
-    if (o.ground.people) live(o.ground.people, o.place);
+    const own = new Map<string, Own & { /** the district whose look has to stand first */ on?: string; wears?: Dye }>(), roofs: { box: Card['box']; sky: number }[] = [], crowd = new Crowd(), here = new Map<string, boolean>(), danger: Ball[] = [], none: Ball[] = []; let list: Live[] = [];
+    const live = async (p: People, id: string, card?: Card): Promise<void> => {
+      const dye = p.work ? (await import('../../crowd/wardrobe')).workDye : null, made = planOf(p, id, { rain: true }), seeds = new Map(made.plan.residents.map((r) => [r.id, r.seed])); if (card && p.sky !== undefined) roofs.push({ box: card.box, sky: p.sky });
+      for (const [k, h] of made.own) own.set(k, { ...h, on: card?.id, ...(dye && { wears: dye(seeds.get(k)!) }) }); crowd.add(made.plan);
+    };
+    if (o.ground.people) await live(o.ground.people, o.place);
     /** a district whose list cannot be read stays empty, and the rest goes on */
-    const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) if (away(game.hero.pos, coming[i]!.c.box) < NEAR) { const [{ c, get }] = coming.splice(i, 1) as [(typeof coming)[number]]; void get().then((p) => live(p, c.id)).catch((e: unknown) => { console.warn(`nobody lives in ${c.id}:`, e); }); } };
+    const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) if (away(game.hero.pos, coming[i]!.c.box) < NEAR) { const [{ c, get }] = coming.splice(i, 1) as [(typeof coming)[number]]; void get().then((p) => live(p, c.id, c)).catch((e: unknown) => { console.warn(`nobody lives in ${c.id}:`, e); }); } };
     /** by the hour, and never before his eyes */
     const isHere = (p: Live, h: Own): boolean => {
       const { id } = p.who, now = here.get(id), due = (!h.hours || clock.between(h.hours[0], h.hours[1])) && (!h.beaten || o.visit.city.campBack(...h.beaten) > 0); if (now === undefined) { here.set(id, due); return due; }
       if (now !== due && (p.far > FAR || !o.fight.seesAt(p.pos))) { here.set(id, due); return due; } return now;
     };
     const feel = (from: Vec, x: number, z: number): number | null => footing(o.fight.place.phys, from, x, z);
-    const view = await crowdOf(o, () => list), held = new LampsHeld(game.scene);
+    const view = await crowdOf(o, () => list, () => roofs.find((r) => away(game.hero.pos, r.box) === 0)?.sky ?? OPEN_SKY), held = new LampsHeld(game.scene);
     return {
       tick(dt) {
         comes(); const { hero } = game; danger.length = 0; for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
         crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: 0, danger, keep: none, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
         for (const a of crowd.awake as Iterable<Somebody>) {
-          const h = own.get(a.who.id)!; if (!isHere(a, h)) continue; const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', hands = flees ? null : a.walk ? h.way : h.at[a.i] ?? h.way;
+          const h = own.get(a.who.id)!; if ((h.on && !stands(h.on)) || !isHere(a, h)) continue; if (h.wears) a.wears = h.wears; const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', hands = flees ? null : a.walk ? h.way : h.at[a.i] ?? h.way;
           a.pose = hands?.pose ?? null; a.holds = hands?.holds ?? []; a.own ??= LIGHT.map((v) => v * (0.7 + hash2(a.who.seed, 3))) as unknown as Live['own'];
           if (a.walk && a.far < STEPS) { const hit = o.fight.place.phys.below(a.pos.x, a.pos.y + 0.8, a.pos.z, 1.5); if (hit && 0.8 - hit.t <= RISE) a.pos.y += 0.8 - hit.t; }
           if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a);

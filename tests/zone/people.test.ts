@@ -1,7 +1,9 @@
 import { expect, test } from 'vitest';
 import { Crowd } from '../../src/town/crowd';
 import { LampsHeld, lampsOf, planOf, shares, type People } from '../../src/zone/people';
+import { workDye } from '../../src/crowd/wardrobe';
 import { SPOTS } from '../../src/zone/city/district';
+import { cityIs } from '../../src/zone/city/now';
 import part, { footing } from '../../src/zone/open/people';
 import type { Zone } from '../../src/zone/open';
 import type { Live } from '../../src/crowd/view';
@@ -31,6 +33,21 @@ test('the districts\' people come once, with the city, and not again for the dis
   const run = await part.begin(zone({})); await new Promise((r) => setTimeout(r)); for (let i = 0; i < 90; i++) { run!.tick!(1 / 30); if (i < 9) await new Promise((r) => setTimeout(r, 40)); }
   const ids = more().map((a) => a.who.id); expect(ids.length).toBeGreaterThan(15); expect(new Set(ids).size).toBe(ids.length);
   expect(await part.begin(zone({ inside: true, place: 'called-otherwise', ground: { id: 'called-otherwise' } }))).toBeUndefined();
+});
+
+test('a district\'s people come only once all of its look stands there', async () => {
+  const scene = {}, at = SPOTS['west-market/bridge']!.at; let more: () => readonly Live[] = () => [], there = false; shares(scene, { joins(m) { more = m; } });
+  const o = { place: 'city', ground: { id: 'city' }, game: { scene, marks: SPOTS, hero: { pos: at, vel: { x: 0, y: 0, z: 0 } } }, clock: { between: () => true }, fight: { foes: [], seesAt: () => true, place: { phys: { cast: () => null, below: () => null } } } } as unknown as Zone;
+  cityIs({} as never, null, null, (id) => there && id === 'west-market');
+  try {
+    const run = await part.begin(o), ticks = async (): Promise<void> => { for (let i = 0; i < 90; i++) { run!.tick!(1 / 30); if (i < 9) await new Promise((r) => setTimeout(r, 40)); } };
+    await ticks(); expect(more()).toEqual([]); there = true; await ticks(); const ids = more().map((a) => a.who.id); expect(ids.length).toBeGreaterThan(5); expect(ids.every((id) => id.startsWith('west-market/'))).toBe(true);
+  } finally { cityIs(null); }
+});
+
+test('work clothes are dark, and one coat in about ten is warm', () => {
+  const light = (c: readonly number[]): number => Math.max(...c), coats = Array.from({ length: 400 }, (_, i) => workDye(i * 17 + 1).coat), warm = coats.filter((c) => c[0]! > 0.1).length;
+  expect(Math.max(...coats.map(light))).toBeLessThan(0.25); expect(warm).toBeGreaterThan(20); expect(warm).toBeLessThan(65);
 });
 
 test('nobody steps up on a table that he could look over, but anybody climbs a stair', () => {

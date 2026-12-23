@@ -22,7 +22,11 @@ interface Somebody {
 export interface Stands extends Somebody { at: Vec; /** 0 looks along +z, a quarter turn along +x (rad) */ facing: number; does?: Does; role?: 'vendor' | 'customer' | 'sitter' | 'watcher'; /** the height of their seat (m); a sitter's is a stool's */ seat?: number; /** where they run to from a fight, there and back; left out: they crouch where they are */ away?: readonly Vec[] }
 export interface Stop { /** the number of the point where they stop */ at: number; secs: number; does?: Does; facing?: number; seat?: number }
 export interface Goes extends Somebody { /** there and back; or round, if `round` */ along: readonly Vec[]; round?: boolean; pace?: number; carries?: Does; stops?: readonly Stop[] }
-export interface People { stands: readonly Stands[]; rounds: readonly Goes[] }
+export interface People {
+  stands: readonly Stands[]; rounds: readonly Goes[];
+  /** how much of the evening sky lights people while he is in this district's box, 0 to 1; left out: 1, as under the open sky. For halls and drains */ sky?: number;
+  /** everybody here wears dark, worn work clothes: one in ten has a warm coat, and nobody a pale one */ work?: true;
+}
 
 /** what the hands are at in the pose and what has to be in them */
 export interface Hands { pose: Pose | null; holds: readonly Thing[] }

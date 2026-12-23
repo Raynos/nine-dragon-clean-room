@@ -98,6 +98,8 @@ export class Dress {
   private readonly stale = new Stale();
   /** Whichever district near by has something of that name lets it look so (`game.show`) */
   show(name: string, how: string): boolean { let any = false; for (const q of this.all.values()) if (typeof q !== 'string' && q.looks.shows?.(name, how)) any = true; return any; }
+  /** All of that district is in: solid, and every piece of it in the picture (one whose look failed never is) */
+  stands(id: string): boolean { const q = this.all.get(id); return !!q && typeof q !== 'string' && !q.entering; }
   /** The ground of the district he is in */
   zoneAt(p: Vec): Ground | null {
     const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string' && !!q.looks.zone), on = whose(p, this.zone, all.map((q) => q.card));
