@@ -28,6 +28,8 @@ export const card: Card = {
     // the footbridge to the last lawn begins on the upper landing
     { at: { x: 229.7, y: 421.6, z: -117.8 }, facing: 0, wide: 2.2, high: 3, over: 3, to: 'cloud-gardens-lawn' },
   ],
+  // from the upper landing he may jump down into the garden, over its west side and its south
+  leaps: [{ min: { x: 227.6, y: 421.4, z: -122.9 }, max: { x: 228.2, y: 423, z: -117.6 } }, { min: { x: 227.6, y: 421.4, z: -122.9 }, max: { x: 233.2, y: 423, z: -122.4 } }],
   // from then on the round gate stands open, for everybody
   after: { mission: states.gate, card: {} },
   open: true, stops: { stop: 'Cloud Gardens' },
