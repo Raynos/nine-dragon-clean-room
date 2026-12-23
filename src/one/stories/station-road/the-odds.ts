@@ -20,7 +20,7 @@ import type { Act, Story, Tools } from '../../../zone/stories/story';
 import lines from '../../../../story/lines/the-odds.json';
 
 const PI = Math.PI, ID = 'the-odds', { floor: F, top: T } = TEA, EAST = PI / 2, WEST = -PI / 2, at = (x: number, z: number, up = 0): Vec => ({ x, y: F + up, z });
-/** what is written there, for whoever can't read it: nobody says it aloud */ const says = (scene: string): string => lines.scenes.find((s) => s.id === scene)!.lines[0]!.text!;
+/** what is written there, for whoever can't read it: nobody says it aloud */ const says = (scene: string, i = 0): string => lines.scenes.find((s) => s.id === scene)!.lines[i]!.text!;
 /** the cupboard on the wall behind her, its lower middle; its door, whose hinges are in the south; and where one stands who wants it off */
 const BOX = at(TEA.wall + 0.01, 15.98, 1.02), W = 0.84, H = 0.78, DEEP = 0.22, DOOR = at(200.15, 15.9), ALTOGETHER = 2.72, A_HAND = 0.3;
 /** on the counter: her tin, and the cup nobody drinks */ const TIN = at(TEA.x + 0.02, 16.72, T), CUP = at(TEA.x + 0.06, 14.47, T);
@@ -52,7 +52,7 @@ function written([x, y, w, h]: readonly [number, number, number, number], wide: 
   const g = new THREE.PlaneGeometry(wide, wide * h / w), uv = g.getAttribute('uv') as THREE.BufferAttribute; for (let i = 0; i < 4; i++) uv.setXY(i, (x + uv.getX(i) * w) / 1024, 1 - (y + (1 - uv.getY(i)) * h) / 512); const o = new THREE.Mesh(g, m); o.rotation.y = PI; o.receiveShadow = true; return o;
 }
 
-interface Things { box: THREE.Group; door: THREE.Group; slate: THREE.Object3D; slip: THREE.Object3D; tin: THREE.Group; coin: THREE.Group; cup: THREE.Group; rag: THREE.Group; steam: { mesh: THREE.Mesh; time: { value: number } }[];
+interface Things { box: THREE.Group; door: THREE.Group; slate: THREE.Object3D; slip: THREE.Object3D; /** the other half, from the boss's own pocket: he holds it to the first, then turns it over */ half: THREE.Object3D; back: THREE.Object3D; /** so long already (s); nought: it is in Tao's pocket */ fits: number; tin: THREE.Group; coin: THREE.Group; cup: THREE.Group; rag: THREE.Group; steam: { mesh: THREE.Mesh; time: { value: number } }[];
   /** how far the door is open (rad), and how far its upper hinge has given way, 0 to 1 */ open: number; hangs: number; /** how crooked the slip is */ crooked: number; /** the coin on its way, 0 to 1; nought: none */ falls: number; from: Vec; /** she wipes there (z), so long already (s); nought: she doesn't */ wipes: number; wiped: number;
   /** he has put it in, or walked away, a moment ago: Friday comes to him, and he need not come back for it */ now: boolean; read: boolean; nav: Nav | null; /** who is at the door of the six */ takes: number; picture: THREE.Texture | null }
 const things = new WeakMap<Tools, Things>();
@@ -143,6 +143,7 @@ function each(t: Tools, dt: number): void {
   const shows = step === 'cup' && (line === 'others' || line === 'hundred' || line === 'gentleman'), wide = late ? ALTOGETHER : shows ? A_HAND : 0; it.open += (wide - it.open) * Math.min(1, dt * (late ? 3 : 5));
   if (shows && !it.read) { it.read = true; t.o.mmo.note({ type: 'say', text: says('slate') }); }
   it.door.rotation.set(0, -it.open, -0.21 * it.hangs, 'YXZ'); it.slip.rotation.z = it.crooked;
+  if (it.fits > 0) { const was = it.fits; it.fits += dt; if (was < 2.2 && it.fits >= 2.2) t.o.mmo.note({ type: 'say', text: says('other-half') }); if (was < 5 && it.fits >= 5) t.o.mmo.note({ type: 'say', text: says('other-half', 1) }); if (it.fits > 8.5) it.fits = 0; } it.half.visible = it.fits >= 2.2 && it.fits < 5; it.back.visible = it.fits >= 5;
   if (it.falls > 0 && it.falls < 1) { it.falls = Math.min(1, it.falls + dt / 0.55); const k = it.falls, g = it.coin.position; g.set(it.from.x + (TIN.x - it.from.x) * k, it.from.y + (TIN.y + 0.15 - it.from.y) * k + Math.sin(k * PI) * 0.16, it.from.z + (TIN.z - it.from.z) * k); it.coin.rotation.set(k * 14, 0.5, 0); } it.coin.visible = it.falls > 0 && it.falls < 1;
   it.rag.visible = it.wipes > 0; if (it.wipes > 0) { const k = Math.max(0, it.wiped - 1.1) * 4.2, p = at(TEA.x - 0.02 + Math.sin(k) * 0.08, it.wipes + Math.sin(k * 0.5) * 0.17, T + 0.002); it.rag.position.set(p.x, p.y, p.z); it.rag.rotation.y = Math.sin(k) * 0.4; if (hers && Math.abs(cast.get('miss-chau').pos.z - it.wipes) < 0.25) reaches(t, 'R', { ...p, y: p.y + 0.05 }); }
   else if (hers && shows && it.open > 0.03) reaches(t, 'L', { x: BOX.x + DEEP + Math.sin(it.open) * W * 0.92, y: BOX.y + H * 0.45, z: BOX.z + W / 2 - Math.cos(it.open) * W * 0.92 });
@@ -160,9 +161,11 @@ export const story: Story = {
     const { props, o: { game } } = t, wear = (game as unknown as { screen?: { wear?: Wear } }).screen?.wear, box = props.add(cupboard, BOX, EAST), door = props.add(leaf); box.add(door); door.position.set(-W / 2, 0, DEEP); door.visible = true;
     let picture: THREE.Texture | null = null; if (wear) { picture = await new THREE.TextureLoader().loadAsync(odds); picture.colorSpace = THREE.SRGBColorSpace; picture.anisotropy = 8; }
     const m = new THREE.MeshStandardNodeMaterial({ map: picture, roughness: 0.9, alphaTest: 0.5 }), slate = written([0, 0, 512, 320], 0.66, m), slip = written([0, 328, 200, 180], 0.2, m); slate.position.set(W / 2, 0.52, -0.024); slip.position.set(W / 2 + 0.04, 0.17, -0.026); door.add(slate, slip);
+    // (the torn edges fit: a millimetre of paper to a point of the picture, and both tears lie in the same 14)
+    const half = written([208, 328, 200, 180], 0.2, m), back = written([416, 328, 200, 180], 0.2, m); for (const p of [half, back]) { p.rotation.y = 0; p.visible = false; slip.add(p); } half.position.set(0.186, 0, 0.001); back.position.set(0.215, -0.01, 0.004);
     const lamps = [200.6].flatMap((x) => [14.9, 17.6].map((z) => ({ at: [x, F + 1.85, z] as const, colour: [1, 0.76, 0.44] as const, power: 30, reach: 6.5, kind: 'lamp' as const }))), steam = wear ? [[14.58, 14.16].map((z) => ({ at: [TEA.wall + 0.42, F + 1.05, z] as const, high: 0.55, wide: 0.09, thick: 0.4 })), [{ at: [CUP.x, CUP.y + 0.07, CUP.z] as const, high: 0.42, wide: 0.05, thick: 0.5 }]].map((all) => steamMesh(all, lamps, wear.dirt.noise)) : [];
     for (const s of steam) { s.mesh.visible = false; props.group.add(s.mesh); }
-    things.set(t, { box, door, slate, slip, tin: props.add(tin, TIN), coin: props.add(coin), cup: props.add(poured, CUP), rag: props.add(rag), steam: steam as Things['steam'], open: 0, hangs: 0, crooked: 0, falls: 0, from: TIN, wipes: 0, wiped: 0, now: false, read: false, nav: null, takes: -1, picture });
+    things.set(t, { box, door, slate, slip, half, back, fits: 0, tin: props.add(tin, TIN), coin: props.add(coin), cup: props.add(poured, CUP), rag: props.add(rag), steam: steam as Things['steam'], open: 0, hangs: 0, crooked: 0, falls: 0, from: TIN, wipes: 0, wiped: 0, now: false, read: false, nav: null, takes: -1, picture });
     const mine = { draw: (dt: number) => each(t, dt), stop: () => undefined }; extras.set(t, mine); game.extras.add(mine);
   },
   sets(t, step) {
@@ -170,8 +173,8 @@ export const story: Story = {
     it.box.visible = it.tin.visible = there; it.slip.visible = late; it.cup.visible = late && !beaten; for (const s of it.steam) s.mesh.visible = false; if (!there) return cast.hide('miss-chau'); if (late && !it.now) it.open = ALTOGETHER; it.hangs = beaten ? 1 : step === 'night' ? it.hangs : 0; if (beaten) it.crooked = 0;
     const to = step === 'night' ? BY_SIDE : late ? BY_OPEN : BY_SHUT, now = cast.has('miss-chau') && !it.now, her = now ? cast.get('miss-chau') : cast.put('miss-chau', { ...to, facing: EAST }); if (now && Math.hypot(her.pos.x - to.x, her.pos.z - to.z) > 0.05) her.goes(to.x, to.z, EAST, 1.2); her.bears = 'before';
   },
-  /** the slip can be read as long as it hangs there */
-  beside(t) { const it = things.get(t); return it?.slip.visible && it.open > 2 && t.o.visit.quests.step(ID)?.id !== 'night' ? [{ id: `${ID} slip`, at: at(TEA.x, 16.85, 1), reach: 1.7, word: 'Read', press: () => t.o.mmo.note({ type: 'say', text: says('pinned-slip') }) }] : []; },
+  /** The slip can be read as long as it hangs there. After mission 7 he has its other half in his pocket, and puts it to the first */
+  beside(t) { const it = things.get(t); return it?.slip.visible && it.open > 2 && t.o.visit.quests.step(ID)?.id !== 'night' ? [{ id: `${ID} slip`, at: at(TEA.x, 16.85, 1), reach: 1.7, word: 'Read', press: () => { if (it.fits) return; t.o.mmo.note({ type: 'say', text: says('pinned-slip') }); const { quests } = t.o.visit; if (quests.done('m7') && quests.past(ID, 'night')) it.fits = 0.001; } }] : []; },
   end(t) { const mine = extras.get(t); if (mine) t.o.game.extras.delete(mine); things.get(t)?.picture?.dispose(); things.delete(t); },
 };
 const extras = new WeakMap<Tools, { draw(dt: number): void; stop(): void }>();

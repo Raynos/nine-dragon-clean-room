@@ -52,5 +52,7 @@ const two = await open(s, ['m4'], 0, FAR); two.go(6); expect(two.step()).toBe('c
     // (he leaves in the middle of it: the two he has beaten stay beaten)
     const back = await open(s, []); expect(back.step()).toBe('night'); expect(back.run.log?.lines[0]).toMatchObject({ have: 2, of: 6 }); const men = () => back.fight.foes.filter((f) => f.den === 'the-odds' && f.alive && !f.yielded); for (let i = 0; i < 2; i++) { back.go(2); expect(men().length).toBe(2); for (const f of men()) quits(f); } back.go(6);
     expect(back.step()).toBe('settle'); expect(back.run.log).toBe(null); expect(back.run.mark).toBe(null); expect(back.press()).toBe('Read'); expect(back.reads()).toContain("K., doorman. One month's wages. Whenever"); expect(back.run.cast.has('miss-chau')).toBe(true);
+    // (after mission 7 the other half is in his own pocket, and fits; before it there is nothing to put to the slip)
+    const on = "it comes", behind = "For the company's roof."; back.go(9); expect(back.reads()).not.toContain(on); back.visit.keep(); const last = await open(s, ['m7']); last.go(1); expect(last.press()).toBe('Read'); last.go(3); expect(last.reads()).toContain(on); expect(last.reads()).not.toContain(behind); last.go(3); expect(last.reads()).toContain(behind);
   });
 });

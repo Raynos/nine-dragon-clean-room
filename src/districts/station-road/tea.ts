@@ -66,6 +66,9 @@ export const cup = (s: Shape, at: V3): void => { turned(s, at, [[.045, 0], [.062
 const PORCELAIN = plain([.62, .6, .54], { wet: .7, grime: .3 }), TEA_BROWN = plain([.12, .04, .012], { wet: .9 });
 const kettle = (s: Shape, [x, y, z]: V3): void => { turned(s, [x, y, z], [[.1, 0], [.12, .02], [.115, .1], [.07, .15], [.03, .16], [0, .165]], INOX, 14); s.tube([[x + .1, y + .06, z], [x + .17, y + .13, z]], .014, INOX, 6); s.tube([[x - .08, y + .14, z], [x - .06, y + .23, z], [x + .06, y + .23, z], [x + .08, y + .14, z]], .008, BLACK, 5); };
 
+/** The striped cloth over the guests, for the lens alone: from above it hid whoever he fought at the counter */
+export function teaLens(): Solid[] { return [{ x: 201.6, y: TEA.floor + 2.47, z: 15.6, hx: .7, hy: .28, hz: 2.72, tone: 'wall' }]; }
+
 /** the counter, her bench, the crates, and the steps */
 export function teaSolids(): Solid[] {
   const { floor: F } = TEA, box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => ({ x: (x0 + x1) / 2, y: F + (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, tone: 'wall' });
