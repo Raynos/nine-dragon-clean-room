@@ -10,7 +10,7 @@ const said = (v) => JSON.stringify({ ...v, shown: v.shown.length }), until = asy
 const listens = async (w) => { for (let i = 0; i < 40 && (await now(w)).talk; i++) { await w.key('Enter'); await w.wait(400); } };
 
 const plays = (what) => async (w) => {
-  if (!w.p) await w.open();
+  if ((await w.is()).x === undefined && !(await w.open())) return;
   await w.p.evaluate((id) => { const { quests: q } = window.one.visit; for (const m of ['m5', 'm6', 'm7', 'm8', 'm9']) if (!q.done(m)) q.save.over.push({ id: m, how: 'done' }); q.save.over = q.save.over.filter((x) => x.id !== id); for (const k of Object.keys(q.save.chose)) if (k.startsWith(`${id}.`)) delete q.save.chose[k]; delete q.save.on[id]; delete q.save.past[id]; }, ID);
   await w.put(STREET, w.WEST, 1500); let v = await until(w, (x) => x.use === 'Go up', 40); if (!w.check('the street door can be gone in at', v.use === 'Go up', said(v))) return; const was = v;
   await w.key('KeyE'); v = await until(w, (x) => x.at[1] > UP - 0.5 && x.shown.includes('brides-mother'), 12); if (!w.check('he stands on the landing, and she before the door', v.at[1] > UP - 0.5 && v.shown.includes('brides-mother'), said(v))) return; await w.wait(1200);
