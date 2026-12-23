@@ -23,6 +23,7 @@ export const HEARD: Readonly<Record<string, Hears>> = {
   'night-market': { bed: { market: .85, hum: .13 }, calls: [['sizzle', 5, 12, ['noodles', 'fish']], ['cleaver', 10, 24, ['fish', 'scale-fish']], ['cup', 9, 20, ['tea']]] },
   'white-wards': { bed: { market: .08, hum: .12, pumps: .3, town: .5 }, calls: [['click', 2.4, 2.4, ['ward', 'pumps'], 1.3], ['steam', 9, 21, ['pumps']], ['wood', 24, 50]] },
   'hanging-village': { bed: { market: .14, wind: .19, town: 1.2 }, calls: [['rope', 6, 16], ['mallet', 16, 36, ['work']], ['plates', 18, 40, ['kitchens']]] },
+  'steel-door': { bed: { market: .06, wind: .2, town: 1, hum: .22, pumps: .12 }, /* (engine 4's heart behind the steel) */ calls: [['thud', 5.2, 5.2, ['door'], .8], ['rope', 9, 22, ['edge']]] },
   'sparrow-town': { bed: { market: .3, wind: .15 }, calls: [['hammer', 8, 19, ['forge', 'strip']], ['cup', 12, 28, ['supper', 'noodles']]] },
   'kite-roofs': { bed: { market: .1, wind: .22, town: 1.2, hum: .1 }, calls: [['paper', 4, 11], ['cloth', 9, 22, ['lane', 'yard']]] },
   'four-towers': { bed: { market: .02, town: .9, wind: .12, hush: .4 }, calls: [['broom', 14, 32, ['start', 'basin']], ['cup', 16, 36, ['lane', 'noodles']], ['steam', 18, 40, ['lane']]] },

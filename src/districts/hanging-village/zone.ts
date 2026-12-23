@@ -36,7 +36,7 @@ export const finds: Finds = {
     { id: 'third-row', look: 'satchel', ...at(-176.05, floorOf(2), -119.3, EAST), holds: { pockets: 6 } },
     // over the third row, on the planks at the head of the stair; and in the second street on the fourth floor's terrace, where the patrol turns, and where its own stair ends
     { id: 'stair-head', look: 'shoulder-bag', ...at(-176.5, floorOf(4), -118.1, EAST), holds: { pockets: 8 } }, { id: 'fourth-terrace', look: 'sack', ...at(-175.4, TERRACES[3]!.y, -135.5, EAST), holds: { base: 'reed-hat', grade: 2 } },
-    { id: 'second-stair', look: 'parcels', ...at(-176.6, STAIR.landings.at(-1)!.y, -162.35, 0), holds: { pockets: 7 } },
+    { id: 'second-stair', look: 'parcels', ...at(-178.05, STAIR.landings.at(-1)!.y, -162.3, 0), holds: { pockets: 7 } },
   ],
 };
 export const zone: Ground = {

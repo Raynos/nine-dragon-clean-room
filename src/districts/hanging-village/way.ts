@@ -69,8 +69,8 @@ export function planks(s: Shape): void {
   for (const p of PLATES) if (p.row || (p.from > -117 && p.from < -93)) { const x = p.front - .12, y = floorOf(p.row); s.tube([[x, y + 1, p.from - .1], [x, y + .98, p.to + .1]], .04, wood(1.1), 6); slack(s, [x, y + .55, p.from - .1], [x, y + .55, p.to + .1], .06, .02); }
 }
 /** the stair from row to row: treads on two stringers, a rope for the hand, landings of planks */
-export interface Stair { flights: typeof FLIGHTS; landings: typeof LANDINGS; turns: { south: number; north: number; wide: number; rise: number; steps: number }; id: string; /** the landing whose far end is open: something goes on from there */ open?: number }
-export function stair(s: Shape, { flights, landings, turns, id, open }: Stair = { flights: FLIGHTS, landings: LANDINGS, turns: TURNS, id: '' }): void {
+export interface Stair { flights: typeof FLIGHTS; landings: typeof LANDINGS; turns: { south: number; north: number; wide: number; rise: number; steps: number }; id: string; /** the landing whose far end is open: something goes on from there */ open?: number; /** and a gap in the rope on that landing's side, from x to x */ gap?: readonly [number, number] }
+export function stair(s: Shape, { flights, landings, turns, id, open, gap }: Stair = { flights: FLIGHTS, landings: LANDINGS, turns: TURNS, id: '' }): void {
   const { south, north, wide, rise, steps } = turns, h = wide / 2, run = (south - north) / steps;
   flights.forEach(({ x, y }, k) => {
     const up = k % 2 === 0, at = (i: number, off: number, lift: number): V3 => [x + off, y + rise * i / steps + lift, up ? south - run * i : north + run * i];
@@ -84,15 +84,16 @@ export function stair(s: Shape, { flights, landings, turns, id, open }: Stair = 
     for (let i = 0; i < n; i++) { const c = luck(`${id}land`, k * 30 + i); s.box([x - deep / 2 + i * w + .005, y - .05, z - .75], [x - deep / 2 + (i + 1) * w - .005, y + .025, z + .75 + (c - .5) * .06], { ...wood(.8 + c * .5), turn: true }); }
     for (const q of [-.55, .55]) s.box([x - deep / 2, y - .3, z + q - .08], [x + deep / 2 + .1, y - .05, z + q + .08], OLD);
     // (the side away from the flights is open where a row of houses begins: every second landing)
-    poles(s, k % 2 ? [[out, y, z - .68], [out, y, z + .68]] : [...(k === open ? [] : [[out, y, z + .68] as V3]), [out, y, z - .68], [x - deep / 2 + 1.1, y, z + e * .68]], `${id}land${k}`);
+    if (k === open && gap) { poles(s, [[out, y, z - .68], [gap[1], y, z - .68]], `${id}land${k}`); poles(s, [[gap[0], y, z - .68], [x - deep / 2 + 1.1, y, z - .68]], `${id}land${k}`); } else poles(s, k % 2 ? [[out, y, z - .68], [out, y, z + .68]] : [...(k === open ? [] : [[out, y, z + .68] as V3]), [out, y, z - .68], [x - deep / 2 + 1.1, y, z + e * .68]], `${id}land${k}`);
     // (the lowest of the first street stands on two posts: its brace ran across his head as he arrived)
     if (!id && !k) for (const q of [-.6, .6]) s.tube([[out - .1, ROW, z + q], [out - .1, y - .28, z + q]], .07, OLD, 7);
     else s.tube([[out - .2, y - .25, z], [rockAt(y - 2, z) + .1, y - 2, z]], .08, OLD, 7);
   });
 }
 /** What he bumps into at the stair's landings: their rails, as they are drawn above. The city has none there, and he ran out through the drawn one */
-export const landingRails = ({ landings, open }: Pick<Stair, 'landings' | 'open'>): Solid[] => landings.flatMap(({ x, z, y, deep }, k): Solid[] => {
+export const landingRails = ({ landings, open, gap }: Pick<Stair, 'landings' | 'open' | 'gap'>): Solid[] => landings.flatMap(({ x, z, y, deep }, k): Solid[] => {
   const out = x + deep / 2 - .1, inner = x - deep / 2 + 1.1, e = k % 2 ? 1 : -1, high = .54, box = (cx: number, cz: number, hx: number, hz: number): Solid => ({ x: cx, y: y + high, z: cz, hx, hy: high, hz, tone: 'wall' });
+  if (k === open && gap) return [[gap[1], out], [inner, gap[0]]].map(([a, b]) => box((a! + b!) / 2, z + e * .68, (b! - a!) / 2, .04));
   return [...(k === open ? [] : [box(out, z, .04, .7)]), ...(k % 2 ? [] : [box((out + inner) / 2, z + e * .68, (out - inner) / 2, .04)])];
 });
 /** A great rope: three strands as thick as a thigh laid round each other, each of them ridged with yarns, bound in red every few metres, tied off below the first row round a log with stones on it */

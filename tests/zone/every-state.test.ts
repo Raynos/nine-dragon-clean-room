@@ -30,6 +30,8 @@ const ELSEWHERE: Readonly<Record<string, (card: Card) => Promise<Ground | null>>
   'new-tower': async () => null,
   // (the wheels' hall behind the supper hall: what there is to do in the station is in the zone of ../first-station)
   'first-station-wheels': async () => null,
+  // (and the ledge at the end of the Hanging Village's second street)
+  'steel-door': async () => null,
 };
 const why = (e: unknown): string => (e instanceof Error ? `${e.message} ${/src\/[^\s)]+/.exec(e.stack?.split('\n').slice(1).join('\n') ?? '')?.[0] ?? ''}` : String(e));
 const STATES = [0, 1, 2, 3, 4, 5, 6, 20], called = (n: number): string => (n ? `after mission ${n}` : 'before mission 1');
