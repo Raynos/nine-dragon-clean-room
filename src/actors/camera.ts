@@ -10,8 +10,9 @@ import { STEADY, SteadyLens } from './steady';
 
 /** the near plane: M.lensRadius must hold all of it, at any window shape (tests/camera.test.ts) */
 export const NEAR = 0.1;
-/** and at the least, when the lens brushes along a wall on its way in. Nearer to one than M.lensRadius the picture begins closer in proportion, so that none of its corners cuts that wall open */
-const CLOSEST = 0.003;
+/** and at the least, when the lens brushes along a wall on its way in. Nearer to one than M.lensRadius the picture begins closer in proportion, so that none of its corners cuts that wall open.
+ *  This is for 2 mm: nearer than that counts as behind the wall (`cutAway`). At 0.003 it reached into a wall 2 mm off */
+const CLOSEST = 0.0009;
 export const FOV_WIDE = 52;
 export const FOV_TALL = 74;
 /** highest point of the hero's capsule axis: a lens ball here is always inside the body */
