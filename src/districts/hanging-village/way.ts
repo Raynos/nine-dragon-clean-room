@@ -1,4 +1,5 @@
 // The way through the Hanging Village and what holds it: planks, steps, the stair, the great ropes, and the line one clips on to.
+import type { Solid } from '../../core/place';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { HEMP, IRON, lashing, luck, slack } from './houses';
 import { rockAt } from './rock';
@@ -35,10 +36,24 @@ export function path(s: Shape): void {
   const eyes = Array.from({ length: 5 }, (_, i): V3 => { const p = at(head + (1 - head) * i / 4, 0, 1.25); return [rockAt(p[1], p[2]) + .52, p[1], p[2]]; }); s.tube(eyes, .012, STEEL, 5);
   for (const [x, y, z] of eyes) { s.tube([[x - .5, y + .05, z], [x, y, z]], .018, IRON, 5); s.tube(Array.from({ length: 8 }, (_, i): V3 => [x, y + Math.sin(i * .9) * .04, z + Math.cos(i * .9) * .04]), .011, IRON, 4); }
 }
+/** Rails that stand nowhere in the city, so they are solid here too: beside the foot of the stair, across the first row's end and the step before it, across the
+ *  landing of the fourth row, which nobody lives on, and at three corners of the fifth */
+const FIFTH = floorOf(4), OURS: readonly (readonly V3[])[] = [
+  [[-173.45, ROW, -124.6], [-173.45, ROW, -123.2]], [[-176.38, ROW, -89.65], [-178.7, ROW, -89.65]], [[-174.95, ROW, -94.45], [-175.7, ROW, -94.45]],
+  [[LANDINGS[5]!.x + LANDINGS[5]!.deep / 2 - .1, LANDINGS[5]!.y, LANDINGS[5]!.z + .68], [LANDINGS[5]!.x - LANDINGS[5]!.deep / 2 + .3, LANDINGS[5]!.y, LANDINGS[5]!.z + .68]],
+  [[-174.95, FIFTH, -114.2], [-174.95, FIFTH, -112.2], [-175.35, FIFTH, -112.2]], [[-175.66, FIFTH, -107.3], [-175.66, FIFTH, -105.9]], [[-175.66, FIFTH, -102.4], [-175.66, FIFTH, -100.4], [-176.2, FIFTH, -100.4]],
+];
+/** a rail from there to there, for him to run against */
+const between = (a: V3, b: V3): Solid => ({ x: (a[0] + b[0]) / 2, y: a[1] + .53, z: (a[2] + b[2]) / 2, hx: Math.max(.045, Math.abs(a[0] - b[0]) / 2), hy: .53, hz: Math.max(.045, Math.abs(a[2] - b[2]) / 2), tone: 'wall' });
+export const plankRails = (): Solid[] => [
+  ...OURS.flatMap((line) => line.slice(1).map((b, i) => between(line[i]!, b))),
+  // (between the houses of the first row the city has its rail before the stair and at the end alone)
+  ...PLATES.filter((p) => !p.row && p.from > -108 && p.from < -96).map((p) => between([p.front - .12, ROW, p.from], [p.front - .12, ROW, p.to])),
+];
 export function planks(s: Shape): void {
   PLATES.forEach((p, k) => plate(s, p, k));
   // rails where there is no house: before the stair, before the rope makers' place, and at the end
-  poles(s, [[-174.42, ROW, -133], [-173.42, ROW, -133], [-173.42, ROW, -130.5]], 'before'); poles(s, [[-173.47, ROW, -123.2], [-173.47, ROW, -117.5]], 'after'); poles(s, [[-176.3, ROW, -92.4], [-176.35, ROW, -89.7]], 'end');
+  poles(s, [[-174.42, ROW, -133], [-173.42, ROW, -133], [-173.42, ROW, -130.5]], 'before'); poles(s, [[-173.47, ROW, -123.2], [-173.47, ROW, -117.5]], 'after'); poles(s, [[-176.3, ROW, -92.4], [-176.35, ROW, -89.7]], 'end'); OURS.forEach((line, i) => poles(s, line, `ours${i}`));
   for (const p of PLATES) if (p.row || (p.from > -117 && p.from < -93)) { const x = p.front - .12, y = floorOf(p.row); s.tube([[x, y + 1, p.from - .1], [x, y + .98, p.to + .1]], .04, wood(1.1), 6); slack(s, [x, y + .55, p.from - .1], [x, y + .55, p.to + .1], .06, .02); }
 }
 /** the stair from row to row: treads on two stringers, a rope for the hand, landings of planks */
@@ -58,9 +73,16 @@ export function stair(s: Shape, { flights, landings, turns, id }: Stair = { flig
     for (const q of [-.55, .55]) s.box([x - deep / 2, y - .3, z + q - .08], [x + deep / 2 + .1, y - .05, z + q + .08], OLD);
     // (the side away from the flights is open where a row of houses begins: every second landing)
     poles(s, k % 2 ? [[out, y, z - .68], [out, y, z + .68]] : [[out, y, z + .68], [out, y, z - .68], [x - deep / 2 + 1.1, y, z + e * .68]], `${id}land${k}`);
-    s.tube([[out - .2, y - .25, z], [rockAt(y - 2, z) + .1, y - 2, z]], .08, OLD, 7);
+    // (the lowest of the first street stands on two posts: its brace ran across his head as he arrived)
+    if (!id && !k) for (const q of [-.6, .6]) s.tube([[out - .1, ROW, z + q], [out - .1, y - .28, z + q]], .07, OLD, 7);
+    else s.tube([[out - .2, y - .25, z], [rockAt(y - 2, z) + .1, y - 2, z]], .08, OLD, 7);
   });
 }
+/** What he bumps into at the stair's landings: their rails, as they are drawn above. The city has none there, and he ran out through the drawn one */
+export const landingRails = ({ landings }: Pick<Stair, 'landings'>): Solid[] => landings.flatMap(({ x, z, y, deep }, k): Solid[] => {
+  const out = x + deep / 2 - .1, inner = x - deep / 2 + 1.1, e = k % 2 ? 1 : -1, high = .54, box = (cx: number, cz: number, hx: number, hz: number): Solid => ({ x: cx, y: y + high, z: cz, hx, hy: high, hz, tone: 'wall' });
+  return [box(out, z, .04, .7), ...(k % 2 ? [] : [box((out + inner) / 2, z + e * .68, (out - inner) / 2, .04)])];
+});
 /** A great rope: three strands as thick as a thigh laid round each other, each of them ridged with yarns, bound in red every few metres, tied off below the first row round a log with stones on it */
 export function greatRope(s: Shape, i: number, top: number): void {
   const step = .15, n = Math.round((top - LOW) / step), LAY = 2.7, STRAND = .165, OFF = .16, SIDES = 14, laid = (k: number): Paint => ({ scan: 'plain', tint: [.42 * k, .3 * k, .155 * k], wet: 0, grime: .6 }), red: Paint = { scan: 'plain', tint: [.33, .05, .034], wet: .05, grime: .3 };

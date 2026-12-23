@@ -19,6 +19,6 @@ function under(z: number): Hook {
 function gallery(id: string, along: number): Hook { const h = SECOND.find((q) => q.id === id)!, floor = topOf(h); return { id: `second-${id}`, at: [h.x + h.edge! + OUT, floor + 1.35, h.z - along], turn: WEST, floor, in: OUT + .8 }; }
 export const hooks: readonly Hook[] = [
   gallery('b0h0', 0), gallery('b2h0', 0), gallery('b0h1', 0), gallery('b2h1', -1.6), gallery('b1h2', 1.8), gallery('b0h3', 0), gallery('b2h3', 0), gallery('b1h5', 0),
-  onto(0, -131), onto(0, -104), onto(0, -92.6), onto(1, -121.2), onto(1, -107), onto(1, -96.3), onto(2, -121), onto(2, -109.3), onto(2, -98.6),
+  onto(0, -131), onto(0, -104), onto(0, -92.6), onto(1, -117.8), onto(1, -107), onto(1, -96.3), onto(2, -121), onto(2, -109.3), onto(2, -98.6),
   under(-115), under(-104), under(-97.4),
 ];

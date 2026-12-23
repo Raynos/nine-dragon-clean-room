@@ -19,7 +19,7 @@ export const people: People = {
     }),
   ],
   rounds: [
-    // water and rice, from the path along the doors to the end and back
-    { id: 'carries', along: [[-175.6, -132], [-175.3, -124.3], [-174.95, -122.7], [-174.25, -121.1], [-174.25, -118.4], [-174.25, -115], [-174.8, -110], [-174.8, -106.2], [-175, -102], [-176, -99.5], [-176, -94], [-176.9, -92.6]].map(([x, z]) => ({ x: x!, y: ROW + .03, z: z! })), carries: 'pole', voice: 'porter', dry: true, pace: 1.05, stops: [{ at: 0, secs: 8 }, { at: 11, secs: 14, does: 'talk', facing: W * RAD }] },
+    // water and rice, from the foot of the stair along the doors to the end and back. Not past the stop: whoever arrived stood in him
+    { id: 'carries', along: [[-174.95, -122.9], [-174.25, -121.1], [-174.25, -118.4], [-174.25, -115], [-174.8, -110], [-174.8, -106.2], [-175, -102], [-176, -99.5], [-176, -94], [-176.9, -92.6]].map(([x, z]) => ({ x: x!, y: ROW + .03, z: z! })), carries: 'pole', voice: 'porter', dry: true, pace: 1.05, stops: [{ at: 0, secs: 8 }, { at: 9, secs: 14, does: 'talk', facing: W * RAD }] },
   ],
 };

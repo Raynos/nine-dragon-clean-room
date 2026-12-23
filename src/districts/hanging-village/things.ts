@@ -5,11 +5,11 @@ import { openHangingVillage, type HangingVillageName } from '../../look/catalogu
 import { Green } from '../../look/green/green';
 import type { V3 } from '../../look/parts/shape';
 import { Stood } from '../kitchen-line/stood';
-import { YARD } from './across';
+import { OUT, WASH, YARD } from './across';
 import { ON_ROOFS } from './tops';
 import { EAVE, SECOND, before } from './second';
 import { KITCHEN as STALL } from './stall';
-import { ROW, floorOf } from './where';
+import { HOUSES, ROW, floorOf, topOf } from './where';
 
 /** which group, what, where (its foot, or its top if it hangs), and to which side its front looks: 0 south, 90 out over the drop */
 export type Put = readonly [string, HangingVillageName, V3, number];
@@ -31,6 +31,11 @@ export const PUTS: readonly Put[] = [
   ['yard', 'hand-pump', [-169.9, G, -127.9], 200], ['yard', 'buckets', [-169.1, G, -127.5], 0], ['yard', 'hen-coop', [-166.9, G, -125.4], 270], ['yard', 'firewood', [-169.2, G, -134.55], 180], ['yard', 'bamboo-bundle', [-172.75, G, -124], 90],
   ['foot', 'street-shrine', [-165.1, G, -151.6], 270], ['foot', 'offering', [-166.1, G, -151.6], 270], ['foot', 'wheelbarrow', [-170.9, G, -155.2], 35], ['foot', 'buckets', [-172.6, G, -149.9], 0],
 ];
+/** What a rope maker hangs on his own side wall: coils on pegs, and a tall hank behind them. Which house, and which side: 1 north, -1 south. The way along the row passes there */
+const PEGS: readonly (readonly [string, 1 | -1])[] = [['v63', 1], ['v61', 1], ['v30', -1], ['v51', 1]];
+const ROPES_OUT: readonly Put[] = PEGS.flatMap(([id, e]): Put[] => { const h = HOUSES.find((q) => q.id === id)!, z = h.z - e * (h.wide / 2 - .15 + .012), turn = 90 + e * 90; return [[`pegs ${id}`, 'rope-pegs', [h.x + .6, topOf(h) + .8, z], turn], [`pegs ${id}`, 'rope-hank-tall', [h.x - .35, topOf(h) + 2.35, z - e * .12], turn]]; });
+/** the washing across the gap, always in its simple form */
+const BLOWN = WASH.map(([x, y, z]) => ['blown-wash', x - OUT, y - .71, z, 270] as const);
 /** the second street's kitchens: house, thing, along its front from the middle (away from the door), out from its middle, over its floor, turned */
 const KITCHEN: readonly (readonly [string, HangingVillageName, number, number, number, number])[] = [
   ['b1h0', 'gas-stove', .55, 1.52, .42, 90], ['b1h0', 'kettle', .7, 1.52, .66, 60], ['b1h0', 'food-safe', -.6, 2.3, -.44, 90], ['b1h0', 'dried-fish-bar', 0, 2.75, EAVE, 90], ['b0h0', 'dried-fish-bar', .7, 2.75, EAVE, 90], ['b0h0', 'cane-chair', .5, 1.55, .03, 90], ['b0h0', 'buckets', 1.2, 1.5, .03, 0],
@@ -41,8 +46,8 @@ export const KITCHENS: readonly Put[] = KITCHEN.map(([id, name, along, out, up, 
 /** all of it, as soon as the set is there. Without it the village stands as before */
 export async function things(): Promise<{ things: THREE.Object3D[]; see: (eye: { x: number; y: number; z: number }) => void }> {
   try {
-    const props = await openHangingVillage(), stood = new Stood(), far = new Green(); for (const [group, name, at, turn] of [...PUTS, ...KITCHENS]) stood.put(group, props, name, at, turn);
-    for (const [name, x, y, z, turn] of ON_ROOFS) far.at([x, y, z], turn, () => { props.put(far, name, { near: 0 }); });
+    const props = await openHangingVillage(), stood = new Stood(), far = new Green(); for (const [group, name, at, turn] of [...PUTS, ...ROPES_OUT, ...KITCHENS]) stood.put(group, props, name, at, turn);
+    for (const [name, x, y, z, turn] of [...ON_ROOFS, ...BLOWN]) far.at([x, y, z], turn, () => { props.put(far, name, { near: 0 }); });
     const roofs = props.mesh(far); roofs.castShadow = false; return { things: [await stood.done(), roofs], see: (eye) => stood.see(eye) };
   } catch (e) { console.warn('the village\'s things did not come', e); return { things: [], see: () => {} }; }
 }

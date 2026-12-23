@@ -4,11 +4,13 @@ import { SHEDS, WALLS, YARD } from '../../src/districts/hanging-village/across';
 import { BELOW, BOARDS } from '../../src/districts/hanging-village/below';
 import { card } from '../../src/districts/hanging-village/card';
 import { hooks } from '../../src/districts/hanging-village/hooks';
-import { load, shapes, solids } from '../../src/districts/hanging-village/look';
+import { load } from '../../src/districts/hanging-village/look';
+import { shapes, solids } from '../../src/districts/hanging-village/shapes';
 import { people } from '../../src/districts/hanging-village/people';
 import { HANGING_VILLAGE } from '../../src/look/catalogue/hanging-village';
 import { KITCHENS, PUTS } from '../../src/districts/hanging-village/things';
 import { ON_ROOFS } from '../../src/districts/hanging-village/tops';
+import { roofLid } from '../../src/districts/hanging-village/houses';
 import { SECOND, STAIR, TERRACES, before } from '../../src/districts/hanging-village/second';
 import { HOUSES, PATH, PLATES, floorOf, topOf } from '../../src/districts/hanging-village/where';
 import { NEAR, rockAt, rockSolids } from '../../src/districts/hanging-village/rock';
@@ -32,10 +34,10 @@ const galleryAt = (y: number, z: number, more = 0) => SECOND.find((h) => Math.ab
 const stands = (x: number, y: number, z: number): boolean => { const h = galleryAt(y, z); return h ? x > h.x + 1.5 && x < h.x + 3.15 - .3 : free(rowAt(y), x, z); };
 const rowAt = (y: number): number => Math.round((y - floorOf(0)) / 6.25);
 
-test('it costs no more than 380,000 triangles in all, 110,000 in one mesh, and 48 lamps (3.8 to 4.8 ms a picture with the first street alone, on 2026-12-22)', async () => {
-  const { hung, ...each } = shapes(), n = Object.values(each).map((s) => s.triangles), { lamps } = await load();
-  console.log(Object.keys(each).map((k, i) => `${k} ${n[i]}`).join(', '), 'triangles', lamps?.length, 'lamps', each.low.panes.length + each.high.panes.length, 'panes');
-  expect(Math.max(...n)).toBeLessThan(110000); expect(n.reduce((a, b) => a + b) + hung.reduce((a, { shape }) => a + shape.triangles, 0)).toBeLessThan(380000); expect(lamps!.length).toBeLessThanOrEqual(48);
+test('it costs no more than 385,000 triangles in all, 110,000 in one mesh, and 48 lamps (3.8 to 4.8 ms a picture with the first street alone, on 2026-12-22)', async () => {
+  const { shapes: walls, lens: _, ...rest } = shapes({ phone: false }).look, n = [...Object.values(walls), ...Object.values(rest)].map((s) => (s as { triangles: number }).triangles), { lamps, look } = await load();
+  console.log([...Object.keys(walls), ...Object.keys(rest)].map((k, i) => `${k} ${n[i]}`).join(', '), 'triangles', lamps?.length, 'lamps', Object.values(walls).reduce((s, w) => s + w.panes.length, 0), 'panes');
+  expect(Math.max(...n)).toBeLessThan(110000); expect(n.reduce((a, b) => a + b) + look!.movers!.reduce((a, { shape }) => a + shape.triangles, 0)).toBeLessThan(385000); expect(lamps!.length).toBeLessThanOrEqual(48);
 });
 test('nobody is stopped on the planks by the ropes, and no spot stands in them', () => {
   for (const { x, y, z, hx, hy, hz } of solids()) {
@@ -122,4 +124,10 @@ test('the painted rock stands before the city\'s floors, and nobody stands in it
   const men = zone.camps.flatMap((c) => c.bands.flatMap((b) => b.map((f, i): [string, { x: number; y: number; z: number }] => [`${c.name} ${i}`, f.at]))), all = [...men, ...finds.hidden.map((f) => [f.id, f.on!.at] as const), ...people.stands.map((p) => [p.id, p.at] as const), ...Object.entries(card.spots!).map(([k, s]) => [k, s.at] as const)];
   for (const [name, { x, y, z }] of all) if (z > -131.5) expect(x - Math.max(...[.2, 1, 1.7].map((u) => rockAt(y + u, z))) - NEAR, name).toBeGreaterThan(.25);
   for (const { x, y, z, hx, hy, hz } of rockSolids()) for (const [name, a] of all) if (Math.abs(a.z - z) < hz + .3 && a.y < y + hy && a.y + 1.7 > y - hy) expect(a.x - x - hx, name).toBeGreaterThan(.32);
+});
+test('the lens keeps under the roofs: over each gallery a lid follows the sheets, high enough for whoever stands there', () => {
+  for (const h of [...HOUSES, ...SECOND]) { const l = roofLid(h), t = h.turn * Math.PI / 180, n = [2 * (l.rot!.x * l.rot!.y - l.rot!.w * l.rot!.z), 1 - 2 * (l.rot!.x ** 2 + l.rot!.z ** 2), 2 * (l.rot!.y * l.rot!.z + l.rot!.w * l.rot!.x)] as const;
+    // over the middle of the way, a step before the wall, and at the eaves
+    const over = (out: number): number => { const dx = h.x + Math.sin(t) * out - l.x, dz = h.z + Math.cos(t) * out - l.z; return l.y - (n[0] * dx + n[2] * dz) / n[1] - topOf(h); };
+    expect(over(1.3), h.id).toBeGreaterThan(over(2.6) + .3); expect(over(2.6), h.id).toBeGreaterThan(2.4); }
 });

@@ -21,6 +21,8 @@ export const card: Card = {
   covers: [
     { min: { x: -181, y: GOLD - 1.2, z: -149.4 }, max: { x: -171.5, y: 336.2, z: -131 } }, { min: { x: -181, y: 331.5, z: -134.5 }, max: { x: -171.5, y: 362.9, z: -121 } },
     { min: { x: -184.5, y: 326.5, z: -124.6 }, max: { x: -171.2, y: 352, z: -88.3 } },
+    // the planks at the head of the stair
+    { min: { x: -181, y: 357, z: -125 }, max: { x: -171.5, y: 362.9, z: -117 } },
     // the back yards at the cliff's foot
     { min: { x: -177.6, y: GOLD - 1, z: -162 }, max: { x: -164.2, y: 331, z: -85.2 } }, { min: { x: -187, y: GOLD - 1, z: -92.8 }, max: { x: -174.3, y: GOLD + .3, z: -62 } },
     // the second street and its stair

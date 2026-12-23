@@ -12,7 +12,7 @@ import { looksOf } from '../../src/zone/city/district';
 // (no picture is decoded here: the loader would ask four times and wait 45 s each, src/look/pictures.ts)
 vi.mock('../../src/look/pictures', () => ({ compressed: async () => new THREE.Texture(), pictureAt: async () => new THREE.Texture() }));
 /** These have none yet (23 December 2026). The list only gets shorter, and no new one comes in. Whoever has split his look needn't touch it: a name too many does no harm, and it goes later */
-const WITHOUT = ['coffin-row', 'first-station', 'hanging-village', 'riverside'];
+const WITHOUT = ['coffin-row', 'first-station', 'riverside'];
 const AT = new URL('../../src/districts/', import.meta.url), has = (id: string, file: string): boolean => existsSync(new URL(`${id}/${file}`, AT));
 
 it('every district has its shapes in a file for the worker', () => {

@@ -22,6 +22,8 @@ export const PLATES: readonly { from: number; to: number; front: number; deep: n
   { from: -101.9, to: -100.1, front: -174.55, deep: 4.3, row: 0 }, { from: -95, to: -92.6, front: -175.6, deep: 4.3, row: 0 }, { from: -92.6, to: -89.6, front: -176.2, deep: 4.4, row: 0 },
   { from: -123.4, to: -119, front: -173.65, deep: 4.3, row: 1 }, { from: -112.9, to: -109.7, front: -174.05, deep: 4.3, row: 1 }, { from: -104.1, to: -102.3, front: -174.7, deep: 4.2, row: 1 }, { from: -98.3, to: -93.6, front: -175.65, deep: 4.4, row: 1 },
   { from: -123.4, to: -118.2, front: -174.05, deep: 4.3, row: 2 }, { from: -112.6, to: -110.7, front: -174.4, deep: 4.3, row: 2 }, { from: -107.6, to: -105.8, front: -174.75, deep: 4.3, row: 2 }, { from: -101.6, to: -95.9, front: -175.6, deep: 4.4, row: 2 },
+  // at the head of the stair, before the city's own last house up there
+  { from: -123.4, to: -117.3, front: -174.8, deep: 4.3, row: 4 },
 ];
 /** the path's steps: the first and the last one's middle, their number, wide across the way, and the rise of one */
 export const PATH = { x: [-175.77, -175.98], z: [-148.69, -133.15], n: 44, wide: 2.8, rise: .1777, first: 325.78 } as const;

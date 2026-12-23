@@ -31,6 +31,9 @@ export const FLANKS: readonly Flank[] = [{ x0: -167.1, x1: -164.4, z: -108.78, t
   { x0: -167, x1: -156.3, z: -108.74, top: 352.7, looks: -1, from: 349.3 }, { x0: -167.6, x1: -157.7, z: -88.72, top: 352.7, looks: 1, from: 349.3 }];
 /** the narrow ways between two houses, boarded up: x, from z, to z, the top */
 const GAPS = [[-164, -119.05, -117.5, 345.2], [-164.3, -109.85, -108.65, 348.6], [-164, -171.75, -170.75, 348.6]] as const;
+/** washing the wind blows along the walls over there, each on two canes: the wall's x, the line's height, its middle. It hangs `OUT` m before the wall, 5.5 m long */
+export const WASH: readonly V3[] = [[-164.78, 335.9, -138.6], [-165.85, 337.6, -125.3], [-165.02, 341.4, -113.7], [-166.98, 335.4, -102.3], [-165.85, 342.4, -124.8]];
+export const OUT = 1.15;
 const LAMPS: readonly V3[] = [[-164.8, 330.6, -139], [-165.9, 336.4, -125.2], [-165.1, 330.2, -114], [-167.1, 337, -103.4], [-167.7, 331.2, -93.4], [-164.3, 334, -151.6]];
 const PLASTER: readonly Paint[] = [{ scan: 'plaster-pink', tint: [1, .95, .9], wet: .7, grime: .7 }, { scan: 'plaster-mossy', tint: [1.2, 1.2, 1.1], wet: .7, grime: .7 }, { scan: 'plaster-teal', tint: [1, 1.05, 1], wet: .7, grime: .7 }], RUSTY: Paint = { scan: 'metal-flaking', tint: [.55, .5, .48], wet: .5, grime: .5 };
 function flank(s: Shape, { x0, x1, z, top, looks, from = YARD }: Flank, i: number): void {
@@ -42,6 +45,7 @@ function flank(s: Shape, { x0, x1, z, top, looks, from = YARD }: Flank, i: numbe
 }
 const TIN = (k: number): Paint => ({ scan: 'roof-tin', tint: ([[.92, .5, .38], [.7, .82, .82], [1.05, .98, .9]] as const)[k % 3]!, wet: .6, grime: .7 });
 export function across(b: Block): void {
+  for (const [x, y, z] of WASH) for (const e of [-1, 1]) b.walls.tube([[x + .1, y - .25, z + e * 2.75], [x - OUT - .15, y + .02, z + e * 2.75]], .025, DARK, 5);
   b.distant = true;
   WALLS.forEach((w, i) => facade(b, { ...w, seed: SEEDS[i]!, reach: .9 })); FLANKS.forEach((f, i) => flank(b.walls, f, i));
   for (const [i, [x, z0, z1, top]] of GAPS.entries()) b.walls.at([x, YARD, (z0 + z1) / 2], -90, () => { const w = (z1 - z0) / 2, s = b.walls; s.box([-w, 0, -.12], [w, top - YARD, 0], { scan: 'metal-sheet', tint: i % 2 ? [.5, .42, .36] : [.42, .5, .48], wet: .6, grime: .9 }, { skip: 'yxX' }); for (let y = 2.9; y < top - YARD; y += 2.95) s.box([-w, y, 0], [w, y + .14, .08], { scan: 'wood-dark', tint: [1, .82, .68], wet: .3, grime: .5 }, { skip: 'z' }); s.tube([[w - .25, .1, .14], [w - .25, top - YARD, .14]], .05, RUSTY, 6); });

@@ -1,0 +1,30 @@
+// The Hanging Village's shapes: all that is drawn and reckoned, without a picture, so that a worker can do it while he is still elsewhere
+// (src/zone/city/shapes.ts). What people use there, what swings in the wind and the zone are in look.ts.
+import type { Solid } from '../../core/place';
+import { Block } from '../../look/kit/block';
+import { Shape } from '../../look/parts/shape';
+import type { Shapes } from '../../zone/city/shapes';
+import { YARD, across, yards } from './across';
+import { boards, hangingWalk } from './below';
+import { galleryRail, house, roofLid } from './houses';
+import { washing } from './linen';
+import { growth, rock, rockSolids } from './rock';
+import { SECOND, STAIR, secondRow, terraceRails } from './second';
+import { bar, kitchen, stallLid, stallSolids } from './stall';
+import { greatRope, landingRails, path, plankRails, planks, ropeWork, stair, ties } from './way';
+import { HOUSES, LANDINGS, LOW, ROPES, ropeAt } from './where';
+
+/** the ropes hang a step before the rail, and nobody jumps through them */
+export const solids = (): Solid[] => ROPES.flatMap((_, i) => [0, 1, 2, 3].map((k): Solid => { const y = LOW + 3 + k * 6, [x, , z] = ropeAt(i, y); return { x, y, z, hx: .26, hy: 3, hz: .26, tone: 'wall' }; }));
+/** meshes of their own, so that what lies behind him or over his head is not drawn. `far`: the houses across the gap, made for no nearer than 9 m */
+export const shapes: Shapes = () => {
+  const ropes = new Shape(), low = new Shape(), high = new Shape(), second = new Shape(), way = new Shape(), b = new Block({ plain: true, ground: YARD });
+  // (the yards are seen from a step away: whole crates, not the thin ones of the far side, but leaves and cloth in the same meshes)
+  const near = Object.assign(new Block({ ground: YARD }), { leaves: b.leaves, washing: b.washing, awnings: b.awnings, goods: b.goods }), yard = near.walls; across(b); yards(near, yard);
+  for (const h of HOUSES) house(h.row ? high : low, h, h.row === 0);
+  for (const h of SECOND) house(second, h, h.row < 3); secondRow(second); stair(second, STAIR);
+  path(way); bar(way); kitchen(high); planks(way); stair(way); ropeWork(low); hangingWalk(low); ties(high); ROPES.forEach((_, i) => greatRope(ropes, i, 354));
+  const cloth = washing(high, b.washing), green = growth(b.leaves);
+  return { look: { shapes: { 'village-ropes': ropes, 'village-low': low, 'village-high': high, 'village-second': second, 'village-way': way, 'village-across': b.walls, 'village-yards': yard }, rock: rock(324, 366, -172, -88), cloth, green, awnings: b.awnings, goods: b.goods, lens: [...HOUSES.map(roofLid), ...SECOND.map(roofLid), stallLid()] },
+    lamps: [...low.lamps, ...high.lamps, ...second.lamps, ...way.lamps, ...yard.lamps, ...b.walls.lamps], solids: [], ground: { solids: [...solids(), ...rockSolids(), ...landingRails({ landings: LANDINGS }), ...landingRails(STAIR), ...HOUSES.map(galleryRail), ...SECOND.map(galleryRail), ...terraceRails(), ...plankRails(), ...boards(), ...stallSolids()] }, prints: [] };
+};

@@ -1,8 +1,9 @@
 // Two things people have put up here: a kitchen on the planks at the head of the stair to the second row, where he eats, and, on the second street, old
 // steps of the path tied across the flight that goes down to the yards, with a notice: nobody has been let down there since the houses stand on the path.
+import type { Veil } from '../../core/physics';
 import type { Solid } from '../../core/place';
 import type { Paint, Shape } from '../../look/parts/shape';
-import { HEMP, lashing, luck, slack } from './houses';
+import { HEMP, lantern, lashing, luck, slack } from './houses';
 import { PATH, floorOf } from './where';
 
 /** so many old steps are tied up there */
@@ -24,7 +25,7 @@ export function bar(s: Shape): void {
   for (const y of [2.2, 1.95]) for (let i = 0; i < 2; i++) slack(s, [posts[i]!, Y + y, z], [posts[i + 1]!, Y + y, z], .13, .028, HEMP, 9);
   s.box([-177.8, Y + 1.18, z + .12], [-175.82, Y + 1.7, z + .16], OLD, { bevel: .01 }); s.board({ id: 'no-way', at: [-177.75, Y + 1.21, z + .165], wide: 1.88, tall: .47, glow: 0 });
   // a storm lamp on the post beside it, or nobody can read it under the stair
-  s.box([-175.6, Y + 1.72, z + .14], [-175.38, Y + 1.74, z + .3], OLD); s.box([-175.57, Y + 1.46, z + .15], [-175.41, Y + 1.7, z + .29], { scan: 'plain', tint: [1, .66, .32], glow: .3 }, { bevel: .03 }); s.lamp({ at: [-175.7, Y + 1.62, z + .7], colour: [1, .68, .36], power: 9, reach: 4.5, kind: 'lamp' });
+  s.box([-175.6, Y + 1.72, z + .14], [-175.38, Y + 1.74, z + .3], OLD); lantern(s, [-175.57, Y + 1.46, z + .15], [-175.41, Y + 1.7, z + .29]); s.lamp({ at: [-175.7, Y + 1.62, z + .7], colour: [1, .68, .36], power: 9, reach: 4.5, kind: 'lamp' });
 }
 
 /** the kitchen: its counter's front looks out over the drop, he stands before it, and she cooks behind it */
@@ -41,8 +42,10 @@ export function kitchen(s: Shape): void {
   for (let i = 0; i < 9; i++) { const z0 = a - .4 + (b - a + .8) * i / 9, z1 = z0 + (b - a + .8) / 9 + .03, up = .05 + (i % 2) * .018; s.quad([x0, high(x0) + up, z1], [x1, high(x1) + up, z1], [x1, high(x1) + up, z0], [x0, high(x0) + up, z0], TIN); s.quad([x0, high(x0) + up - .012, z0], [x1, high(x1) + up - .012, z0], [x1, high(x1) + up - .012, z1], [x0, high(x0) + up - .012, z1], TIN); }
   // a bulb on its wire over the pots, and a lamp of oiled paper on each front pole, which lights whoever stands there
   s.tube([[back + .1, high(back) - .02, mid], [back + .1, y + 1.82, mid]], .008, OLD, 4); s.tube([[back + .1, y + 1.74, mid], [back + .1, y + 1.83, mid]], .035, { scan: 'plain', tint: [1, .72, .4], glow: .5 }, 8, true); s.lamp({ at: [back + .1, y + 1.72, mid], colour: [1, .7, .4], power: 9, reach: 3.6, kind: 'lamp' });
-  for (const z of [a - .02, b + .02]) { const x = front + .16; s.tube([[front + .02, y + 2.2, z], [x, y + 2.2, z], [x, y + 2.08, z]], .014, OLD, 5); s.box([x - .09, y + 1.8, z - .09], [x + .09, y + 2.07, z + .09], { scan: 'plain', tint: [1, .64, .3], glow: .3 }, { bevel: .03 }); s.lamp({ at: [x + .35, y + 1.8, z + (z < mid ? .3 : -.3)], colour: [1, .68, .36], power: 13, reach: 4.2, kind: 'lamp' }); }
+  for (const z of [a - .02, b + .02]) { const x = front + .16; s.tube([[front + .02, y + 2.2, z], [x, y + 2.2, z], [x, y + 2.08, z]], .014, OLD, 5); lantern(s, [x - .09, y + 1.8, z - .09], [x + .09, y + 2.07, z + .09]); s.lamp({ at: [x + .35, y + 1.8, z + (z < mid ? .3 : -.3)], colour: [1, .68, .36], power: 13, reach: 4.2, kind: 'lamp' }); }
 }
+/** the kitchen's roof, for the lens alone */
+export const stallLid = (): Veil => { const x0 = KITCHEN.back - 1.05, x1 = KITCHEN.front + .5, a = Math.atan(.16); return { x: (x0 + x1) / 2, y: KITCHEN.y + 2.55 + ((x0 + x1) / 2 - KITCHEN.back) * .16, z: (KITCHEN.z[0] + KITCHEN.z[1]) / 2, hx: (x1 - x0) / 2 / Math.cos(a), hy: .05, hz: (KITCHEN.z[1] - KITCHEN.z[0]) / 2 + .4, rot: { x: 0, y: 0, z: Math.sin(a / 2), w: Math.cos(a / 2) } }; };
 export const stallSolids = (): Solid[] => [
   { x: (KITCHEN.front + KITCHEN.back) / 2, y: KITCHEN.y + KITCHEN.top / 2, z: (KITCHEN.z[0] + KITCHEN.z[1]) / 2, hx: (KITCHEN.front - KITCHEN.back) / 2 + .06, hy: KITCHEN.top / 2, hz: (KITCHEN.z[1] - KITCHEN.z[0]) / 2 + .06, tone: 'wall' },
   { x: (BAR.x[0] + BAR.x[1]) / 2, y: BAR.y + BAR.high / 2, z: BAR.z, hx: (BAR.x[1] - BAR.x[0]) / 2, hy: BAR.high / 2, hz: .12, tone: 'wall' },

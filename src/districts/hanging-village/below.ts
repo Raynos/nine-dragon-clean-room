@@ -1,5 +1,5 @@
-// The second village: a walk of boards hung on ropes under the first row's floors, for whoever dares. No stair leads to it. One comes down on the line, or
-// lets oneself drop from the planks; irons under the front beams bring one up again. The boards are solid; the ropes beside them hold nobody.
+// The second village: a walk of boards hung on ropes under the first row's floors, for whoever dares. No stair leads to it. One comes down on the line;
+// irons under the front beams bring one up again. The boards are solid; the ropes beside them hold nobody.
 import type { Solid } from '../../core/place';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { HEMP, lashing, luck, slack } from './houses';

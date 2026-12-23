@@ -1,7 +1,8 @@
 // The village's second street, over the path's foot: three houses side by side, five floors of them, each with a gallery deep enough to cook on, and a stair
 // of its own up from the yards. The first street makes rope; this one feeds it. Measured on the city's own pieces, which stay solid under it.
+import type { Solid } from '../../core/place';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { doorOf, luck } from './houses';
+import { doorOf, lantern, luck } from './houses';
 import { rockAt } from './rock';
 import { poles } from './way';
 import type { House } from './where';
@@ -36,9 +37,14 @@ export function secondRow(s: Shape): void {
     // (on the lowest the path comes down through the gap in its rail)
     const x = front - .1, end = to - .08; poles(s, [[x, y, from + .1], [x, y, end], [k ? back + .9 : -174.3, y, end]], `terrace${k}`);
     // a lamp of oiled paper on the last house's end wall, or the path comes down into the dark
-    if (k < 3) { const lx = front - 2.7, lz = from + .34, up = y + 2.15; s.tube([[lx, up + .22, from - .1], [lx, up + .22, lz], [lx, up + .1, lz]], .014, OLD, 5); s.box([lx - .1, up - .22, lz - .1], [lx + .1, up + .1, lz + .1], { scan: 'plain', tint: [1, .64, .3], glow: .3 }, { bevel: .03 }); s.lamp({ at: [lx + .1, up - .1, lz + .5], colour: [1, .68, .36], power: 15, reach: 5.5, kind: 'lamp' }); }
+    if (k < 3) { const lx = front - 2.7, lz = from + .34, up = y + 2.15; s.tube([[lx, up + .22, from - .1], [lx, up + .22, lz], [lx, up + .1, lz]], .014, OLD, 5); lantern(s, [lx - .1, up - .22, lz - .1], [lx + .1, up + .1, lz + .1]); s.lamp({ at: [lx + .1, up - .1, lz + .5], colour: [1, .68, .36], power: 15, reach: 5.5, kind: 'lamp' }); }
     // trays of greens that dry on a trestle by the rock
     const high = y + .72, a = from + .5, b = from + (k ? 3.9 : 1.75), mid = back + (k ? 1.3 : .62); for (const e of [-.26, .26]) s.tube([[mid + e, high, a - .15], [mid + e, high, b + .15]], .032, wood(1.1), 6, true); for (const z of [a, b]) for (const e of [-1, 1]) s.tube([[mid + e * .34, y, z], [mid + e * .2, high + .03, z]], .028, OLD, 5);
     for (let z = a + .36, i = 0; z < b; z += .82, i++) { const c = luck('tray', k * 9 + i); s.tube([[mid + (c - .5) * .1, high + .03, z], [mid + (c - .5) * .1, high + .075, z]], .37, wood(1.3 + c * .3), 14, true); s.tube([[mid + (c - .5) * .1, high + .07, z], [mid + (c - .5) * .1, high + .1, z]], .31, { scan: 'plain', tint: c < .5 ? [.34, .36, .12] : [.5, .26, .1], wet: .05, grime: .3 }, 12, true); }
   }
 }
+/** the terraces' rails, solid as they are drawn: along the drop, and at the end where the ground is far below (on the lowest, up to the gap where the path comes in) */
+export const terraceRails = (): Solid[] => TERRACES.flatMap(({ front, deep, from, to, y }, k): Solid[] => {
+  const x = front - .1, end = to - .08, inner = k ? front - deep + .9 : -174.3, box = (cx: number, cz: number, hx: number, hz: number): Solid => ({ x: cx, y: y + .53, z: cz, hx, hy: .53, hz, tone: 'wall' });
+  return [box(x, (from + end) / 2, .045, (end - from) / 2), box((x + inner) / 2, end, (x - inner) / 2, .045)];
+});

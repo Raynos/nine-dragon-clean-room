@@ -1,5 +1,7 @@
 // The houses of the Hanging Village, drawn over the city's plain ones. Everything is timber and rope and small enough to carry up a ladder: boards of
 // many ages, tin on the roof, two long legs with a rope round each head. The underside is drawn as well as the front: people hang there on purpose.
+import type { Solid } from '../../core/place';
+import type { Veil } from '../../core/physics';
 import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { plant, stool, wallWith, window, type Hole } from '../../look/parts/parts';
 import { topOf, type House } from './where';
@@ -35,9 +37,15 @@ export function slack(s: Shape, a: V3, b: V3, down: number, r = .022, by: Paint 
   s.tube(Array.from({ length: n + 1 }, (_, i): V3 => { const t = i / n; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - 4 * down * t * (1 - t), a[2] + (b[2] - a[2]) * t]; }), r, by, 5);
 }
 /** a lamp of oiled paper in a frame of cane, on a hook. `light` is where its light goes, which stays where it is when the wind has the lamp */
-function lamp(s: Shape, at: V3, power: number, light: Shape = s, where: V3 = at): void {
-  if (power) light.lamp({ at: [where[0], where[1] - .32, where[2] + .1], colour: WARM, power, reach: 6, kind: 'lamp' });
-  s.at(at, 0, () => { s.tube([[0, 0, 0], [0, .2, 0]], .008, IRON, 4); s.box([-.1, -.27, -.1], [.1, -.02, .1], { scan: 'plain', tint: [1, .62, .27], glow: .3 }, { bevel: .03 });
+const light = (s: Shape, at: V3, power: number): void => { s.lamp({ at: [at[0], at[1] - .32, at[2] + .1], colour: WARM, power, reach: 6, kind: 'lamp' }); };
+/** A lantern of oiled paper on a frame of cane: dark paper that glows by itself, or its own lamp close by paints it plain white */
+export function lantern(s: Shape, [x0, y0, z0]: V3, [x1, y1, z1]: V3): void {
+  s.box([x0, y0, z0], [x1, y1, z1], { scan: 'plain', tint: [.42, .17, .04], glow: .62 }, { bevel: .03 });
+  const cane = dark([1.3, .9, .5]); for (let i = 1; i < 4; i++) { const y = y0 + (y1 - y0) * i / 4; s.box([x0 - .005, y - .005, z0 - .005], [x1 + .005, y + .005, z1 + .005], cane, { skip: 'yY' }); }
+}
+function lamp(s: Shape, at: V3, power: number): void {
+  if (power) light(s, at, power);
+  s.at(at, 0, () => { s.tube([[0, 0, 0], [0, .2, 0]], .008, IRON, 4); lantern(s, [-.1, -.27, -.1], [.1, -.02, .1]);
     for (const y of [-.29, -.02]) s.box([-.12, y, -.12], [.12, y + .025, .12], dark()); });
 }
 /** a bird in a cage under the eaves: that is what they have here where others have a wireless */
@@ -52,9 +60,8 @@ export interface Hung { shape: Shape; at: V3; turn: number; long: number }
 /** how far before the middle of the floor the front wall stands, the floor ends, and the back of the house lies on the rock */
 export const FRONT = 1.21, EDGE = 2.75, BACK = -2.75;
 /** One house in its own frame: x along the cliff, z out of it, 0 the top of its floor. `near`: he comes to its door, so it gets all the small things */
-export function house(s: Shape, h: House, near: boolean, hung: Hung[] = []): void {
+export function house(s: Shape, h: House, near: boolean): void {
   const E = h.edge ?? EDGE, L = (n: number): number => luck(h.id, n), w = h.wide / 2, W = w - .15, H = h.tall ? 5.75 : 2.95, skin = wood(pick(SKINS, L(1))), frame = dark(L(2) < .5 ? [1, .82, .68] : [.7, .9, .84]), tin: Paint = { scan: 'roof-tin', tint: pick(TINS, L(3)), wet: .4, grime: .6 };
-  const t = h.turn * Math.PI / 180, hang = ([x, y, z]: V3, long: number, draw: (own: Shape) => void): void => { const own = new Shape(); draw(own); hung.push({ shape: own, at: [h.x + Math.cos(t) * x + Math.sin(t) * z, topOf(h) + y, h.z - Math.sin(t) * x + Math.cos(t) * z], turn: h.turn, long }); };
   s.at([h.x, topOf(h), h.z], h.turn, () => {
     // ---- the front: a door that slides, one or two windows with shutters, boards
     const doorAt = (L(4) < .5 ? -1 : 1) * (W - .85), D = .47, holes: Hole[] = [[doorAt - D, .06, doorAt + D, 2.08]], spare = doorAt < 0 ? [doorAt + D + .55, W - .4] as const : [-W + .4, doorAt - D - .55] as const, wide = spare[1] - spare[0], n = wide > 3 ? 2 : 1;
@@ -65,8 +72,8 @@ export function house(s: Shape, h: House, near: boolean, hung: Hung[] = []): voi
       holes.slice(1).forEach(([a, b, c, d], i) => {
         const lit = L(20 + i) < .72; window(s, { at: [a, b], wide: c - a, tall: d - b, lit: lit ? .55 + L(30 + i) * .4 : .04, room: Math.floor(L(40 + i) * 12), panes: 2, sill: false, tint: [1.1, .82, .6] });
         s.box([a - .1, b - .08, 0], [c + .1, b, .16], frame, { bevel: .012 }); s.box([a - .1, d, 0], [c + .1, d + .07, .1], frame);
-        // shutters, folded back or ajar, tied with a cord
-        for (const e of [-1, 1]) { const x = e < 0 ? a : c, open = L(50 + i * 2 + (e > 0 ? 1 : 0)) < .8 ? 172 : 118, q = (c - a) / 2; s.at([x, b, .03], e < 0 ? 180 + open : -open, () => s.at([0, 0, 0], 0, () => { const [x0, x1] = e < 0 ? [0, q] : [-q, 0]; s.box([x0, 0, -.018], [x1, d - b, .018], wood([.75, .8, .7]), { bevel: .006 }); for (const y of [.14, d - b - .2]) s.box([x0 + .02, y, .018], [x1 - .02, y + .07, .036], frame, { skip: 'z' }); })); }
+        // shutters, folded back, some not quite: ajar they stood across the way and hid whoever walked there
+        for (const e of [-1, 1]) { const x = e < 0 ? a : c, open = L(50 + i * 2 + (e > 0 ? 1 : 0)) < .8 ? 172 : 158, q = (c - a) / 2; s.at([x, b, .03], e < 0 ? 180 + open : -open, () => s.at([0, 0, 0], 0, () => { const [x0, x1] = e < 0 ? [0, q] : [-q, 0]; s.box([x0, 0, -.018], [x1, d - b, .018], wood([.75, .8, .7]), { bevel: .006 }); for (const y of [.14, d - b - .2]) s.box([x0 + .02, y, .018], [x1 - .02, y + .07, .036], frame, { skip: 'z' }); })); }
         if (near && L(60 + i) < .7) s.box([a - .04, b - .3, .06], [c + .04, b - .1, .3], frame, { bevel: .01 }), [0, 1, 2].forEach((k) => s.at([a + .14 + k * (c - a - .28) / 2, b - .14, .18], k * 70, () => plant(s, { size: .2, seed: k + L(61) * 9, pot: false })));
       });
       const [a, b, c, d] = holes[0]!, ajar = near && L(5) < .4 ? .42 : 0;
@@ -97,13 +104,13 @@ export function house(s: Shape, h: House, near: boolean, hung: Hung[] = []): voi
     if (!h.tall) for (const x of [-w + .12, w - .12]) { s.tube([[x, -.25, E - .12], [x, fy - .1, E - .12]], .062, dark([1.25, .95, .7]), 8); if (near) lashing(s, [x, .92, E - .12], .085); }
     s.tube([[-w + .02, 1, E - .12], [w - .02, .97, E - .12]], .042, wood([1.5, 1.15, .8]), 7, true); s.tube([[-w + .02, .13, E - .12], [w - .02, .13, E - .12]], .03, dark(), 6);
     const m = Math.round(h.wide / .3); for (let i = 1; i < m; i++) { const x = -w + h.wide * i / m, k = L(160 + i); if (k < .62) s.tube([[x, .13, E - .12], [x + (k - .3) * .1, .99, E - .12]], .017, dark([1.3, 1, .75]), 5); else s.box([x - .05, .13, E - .135], [x + .05, .98, E - .105], wood([1.4, 1.2, 1]), { skip: 'yY' }); }
-    const lampAt: V3 = [doorAt * .55, fy - .12, E - .5]; if (near) hang(lampAt, .5, (own) => lamp(own, [0, -.2, 0], 26, s, lampAt)); else lamp(s, lampAt, 9);
-    if (near) { if (L(9) < .75) hang([-doorAt * .8, fy - .1, E - .42], .6, (own) => cage(own, [0, -.34, 0])); s.at([-doorAt * .92, 0, FRONT + .32], 0, () => stool(s)); s.at([doorAt < 0 ? W - .25 : -W + .25, 0, E - .38], 0, () => plant(s, { size: .42, seed: L(10) * 50 })); }
-    under(s, h, near, hang);
+    const lampAt: V3 = [doorAt * .55, fy - .12, E - .5]; if (near) light(s, lampAt, 26); else lamp(s, lampAt, 9);
+    if (near) { s.at([-doorAt * .92, 0, FRONT + .32], 0, () => stool(s)); s.at([doorAt < 0 ? W - .25 : -W + .25, 0, E - .38], 0, () => plant(s, { size: .42, seed: L(10) * 50 })); }
+    under(s, h, near);
   });
 }
 /** what hangs below a floor: beams across, joists, the two legs with their braces, the rope round each head */
-function under(s: Shape, h: House, near: boolean, hang: (at: V3, long: number, draw: (own: Shape) => void) => void): void {
+function under(s: Shape, h: House, near: boolean): void {
   const E = h.edge ?? EDGE, L = (n: number): number => luck(h.id, n), w = h.wide / 2, old = dark([1.15, .9, .7]), log = wood([1.1, .86, .64]);
   // the floor itself: boards from house to house, their ends uneven over the edge
   const n = Math.round(h.wide / .235); for (let i = 0; i < n; i++) { const x = -w + h.wide * i / n, k = .8 + L(200 + i) * .55; s.box([x + .006, -.05, BACK], [x + h.wide / n - .006, .03 + (L(230 + i) - .5) * .008, E + (L(260 + i) - .35) * .09], wood([1.35 * k, 1.08 * k, .82 * k], { turn: true, wet: .35 }), { skip: 'z' }); }
@@ -118,9 +125,27 @@ function under(s: Shape, h: House, near: boolean, hang: (at: V3, long: number, d
   }
   if (h.foot > 3) { const a = w - .7; s.tube([[-a, -1.1, 2.1], [a, -3.6, 1.12]], .06, log, 6); s.tube([[a, -1.1, 2.12], [-a, -3.6, 1.14]], .06, log, 6); s.tube([[-a - .3, -2.72, 1.5], [a + .3, -2.72, 1.5]], .07, log, 7, true);
     // a hatch, a bucket on its line, and what one keeps in the cool below the floor
-    const x = (L(11) - .5) * w; s.box([x - .42, -.47, .5], [x + .42, -.43, 1.02], old); const deep = 2.8 + L(12) * 1.4;
-    hang([x + .7, -.3, .8], deep, (own) => { own.tube([[0, 0, 0], [0, -deep, 0]], .009, HEMP, 4); own.tube([[0, -deep - .32, 0], [0, -deep, 0]], .14, { scan: 'metal-sheet', tint: [.7, .85, .95], wet: .7 }, 9, true); });
+    const x = (L(11) - .5) * w; s.box([x - .42, -.47, .5], [x + .42, -.43, 1.02], old);
     for (let i = 0; i < 3; i++) s.at([-x * .8 + i * .28, -.62, 1.55], i * 40, () => s.box([-.1, -.3 - L(13 + i) * .2, -.1], [.1, .14, .1], { scan: 'plain', tint: pick([[.42, .3, .16], [.5, .12, .07], [.2, .28, .2]] as RGB[], L(16 + i)) }, { bevel: .05 })); }
 }
 /** where a house has its door, along its front: m to the right of its middle for whoever looks at it from outside */
 export const doorOf = (h: House): number => (luck(h.id, 4) < .5 ? -1 : 1) * (h.wide / 2 - 1);
+/** What swings at a house in the wind: the lamp and the cage under its eaves, the bucket under its floor. Drawn on the page, for it moves; the lamp's light stays with the house */
+export function swings(h: House, near: boolean): Hung[] {
+  const E = h.edge ?? EDGE, L = (n: number): number => luck(h.id, n), w = h.wide / 2, W = w - .15, doorAt = (L(4) < .5 ? -1 : 1) * (W - .85), fy = h.tall ? 5.8 : 2.67, all: Hung[] = [], t = h.turn * Math.PI / 180;
+  const hang = ([x, y, z]: V3, long: number, draw: (own: Shape) => void): void => { const own = new Shape(); draw(own); all.push({ shape: own, at: [h.x + Math.cos(t) * x + Math.sin(t) * z, topOf(h) + y, h.z - Math.sin(t) * x + Math.cos(t) * z], turn: h.turn, long }); };
+  if (near) { hang([doorAt * .55, fy - .12, E - .5], .5, (own) => lamp(own, [0, -.2, 0], 0)); if (L(9) < .75) hang([-doorAt * .8, fy - .1, E - .42], .6, (own) => cage(own, [0, -.34, 0])); }
+  if (h.foot > 3) { const x = (L(11) - .5) * w, deep = 2.8 + L(12) * 1.4; hang([x + .7, -.3, .8], deep, (own) => { own.tube([[0, 0, 0], [0, -deep, 0]], .009, HEMP, 4); own.tube([[0, -deep - .32, 0], [0, -deep, 0]], .14, { scan: 'metal-sheet', tint: [.7, .85, .95], wet: .7 }, 9, true); }); }
+  return all;
+}
+/** The front slope of a house's roof, for the lens alone: over the way it stood above the sheets in a fight, and they covered half the picture. From the eaves to a step behind the front wall */
+export function roofLid(h: House): Veil {
+  const E = h.edge ?? EDGE, H = h.tall ? 5.75 : 2.95, z0 = h.tall ? FRONT + .75 : E + .22, y0 = h.tall ? H + .05 : H - .28, up = (H + 1.05 + luck(h.id, 8) * .35 - y0) / (z0 + .55), z1 = FRONT - .8, y1 = y0 + (z0 - z1) * up;
+  const t = h.turn * Math.PI / 180, a = Math.atan(up), z = (z0 + z1) / 2, sy = Math.sin(t / 2), cy = Math.cos(t / 2), sx = Math.sin(a / 2), cx = Math.cos(a / 2);
+  return { x: h.x + Math.sin(t) * z, y: topOf(h) + (y0 + y1) / 2 + .03, z: h.z + Math.cos(t) * z, hx: h.wide / 2 + .32, hy: .05, hz: Math.hypot(z0 - z1, y1 - y0) / 2, rot: { x: cy * sx, y: sy * cx, z: -sy * sx, w: cy * cx } };
+}
+/** The rail along a gallery's edge, solid as it is drawn above: the city has none of its own there, and he walked out through it */
+export function galleryRail(h: House): Solid {
+  const t = h.turn * Math.PI / 180, z = (h.edge ?? EDGE) - .12;
+  return { x: h.x + Math.sin(t) * z, y: topOf(h) + .5, z: h.z + Math.cos(t) * z, hx: h.wide / 2, hy: .5, hz: .045, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) }, tone: 'wall' };
+}
