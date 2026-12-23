@@ -10,9 +10,9 @@ const RAD = Math.PI / 180, SEAT = .42;
 const at = (x: number, z: number, up = .02): Vec => { const [X, Y, Z] = spot(x, z, up); return { x: X, y: Y, z: Z }; };
 const stand = (id: string, x: number, z: number, turn: number, does: Does, role: Stands['role'], more: Partial<Stands> = {}): Stands => ({ id, at: at(x, z), facing: turn * RAD, does, role, dry: true, ...more });
 /** the steel gangs' work clothes: slate, brick brown and worn ochre over dark trousers */
-const rgb = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as unknown as RGB, JACKETS: readonly Dye[] = [[0x34404a, 0x282527], [0x784332, 0x34302e], [0xa07839, 0x3a322a]].map(([coat, trim]) => ({ coat: rgb(coat!), trim: rgb(trim!), legs: rgb(0x2c2d33) }));
+const rgb = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as unknown as RGB, JACKETS: readonly Dye[] = [[0x34404a, 0x282527], [0x784332, 0x34302e], [0x4a3c28, 0x3a322a]].map(([coat, trim]) => ({ coat: rgb(coat!), trim: rgb(trim!), legs: rgb(0x2c2d33) }));
 /** on the beam across the drop, the first one next to the rail: they face whoever arrives */
-const sits = (n: number, does: Does, lean = 0): Stands => stand(`supper-${n}`, SUPPER.x, 0, NORTH + lean, does, 'sitter', { at: at(SUPPER.x, SUPPER.from + (n - 1) * SUPPER.every, SUPPER.y - SEAT), seat: SEAT, voice: n % 3 === 2 ? 'porter' : 'tiles', dye: JACKETS[n % 3]! });
+const sits = (n: number, does: Does, lean = 0): Stands => stand(`supper-${n}`, SUPPER.x, 0, NORTH + lean, does, 'sitter', { at: at(SUPPER.x, SUPPER.from + (n - 1) * SUPPER.every, SUPPER.y - SEAT), seat: SEAT, voice: n === 1 ? 'skewer' : n % 3 === 2 ? 'porter' : 'tiles', dye: JACKETS[n % 3]! });
 const looks = (id: string, x: number, does: Does, lean = 0): Stands => stand(id, x, LEDGE.z, OUT + lean, does, 'sitter', { at: at(x, LEDGE.z, LEDGE.y - SEAT), seat: SEAT });
 export const people: People = {
   stands: [
@@ -30,6 +30,6 @@ export const people: People = {
   // before the spare forge, at the rail over the supper, on the bench at the arrival, and up and down the street: none near the strip crew or the round
   crowd: { most: 7, phone: 4, places: [
     { does: 'stands', along: [at(17.7, -2.1), at(20.4, -2.1)], facing: ROCK * RAD, many: 2 }, { does: 'stands', along: [at(19.4, 1.85), at(22.8, 1.85)], facing: OUT * RAD, many: 2 },
-    { does: 'sits', along: [at(4.1, -2.1)], facing: OUT * RAD, seat: .45, many: 1 }, { does: 'walks', along: [at(8.6, -1.05), at(23, -1.05)], many: 2 },
+    { does: 'sits', along: [at(4.1, -2.1)], facing: OUT * RAD, seat: .45, many: 1 }, /* (not past the two counters: there the lens stands behind him) */ { does: 'walks', along: [at(18, -.95), at(26.4, -.95)], many: 2 },
   ] },
 };

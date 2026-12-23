@@ -101,6 +101,18 @@ function load(s: Shape): void {
   for (const c of [-.38, .36]) { turned(s, [x, y + .02, z + c], [[.16, 0], [.27, .16], [.28, .2], [.25, .2], [.2, .14]], DARK, 14); turned(s, [x, y + .15, z + c], [[.24, 0], [.14, .04], [0, .06]], { scan: 'plain', tint: [1, .24, .03], glow: .8 }, 12); for (let i = 0; i < 9; i++) { const a = i * 2.4, q = .04 + i * .018, X = x + Math.cos(a) * q, Z = z + c + Math.sin(a) * q; s.tube([[X, y + .16, Z], [X + .01, y + .27 + i % 3 * .015, Z]], .016, { scan: 'plain', tint: [1, .5, .08], glow: .95 }, 6, true); s.tube([[X + .01, y + .27 + i % 3 * .015, Z], [X + .01, y + .295 + i % 3 * .015, Z]], .03, { scan: 'plain', tint: [1, .5, .08], glow: .95 }, 7, true); } }
   s.lamp({ at: [x - .2, y + .62, z], colour: FIRE, power: 34, reach: 8, kind: 'lamp' });
 }
+/** The house across the drop, a plain one of the city's (its north wall at x 27, the one towards the street at z 14.95): what people live with, hung on
+ *  it: drainpipes, fan boxes, washing. And a little of the evening's violet on its walls */
+function across(b: Block): void {
+  const s = b.walls, N = 26.98, W = 14.88, PIPE = p('metal-flaking', [.62, .5, .46], { grime: .8, wet: .3 });
+  const pipe = (at: (y: number, o: number) => V3, low: number, high: number): void => { s.tube([at(high, -.12), at(high - .12, .1), at(low + .3, .1), at(low, .32)], .06, PIPE, 7, true); for (let y = low + 1.2; y < high; y += 2.6) s.tube([at(y, .1), at(y + .07, .1)], .085, DARK, 7, true); };
+  for (const [z, low, high] of [[15.5, -11, 12], [19.35, -8, 9], [23.7, -11, 11]] as const) pipe((y, o) => [N - o, y, z], low, high); pipe((y, o) => [31.9, y, W - o], -10, 12);
+  // a fan box: its case, the ring round the fan, the blades behind it, two brackets
+  const fan = (x: number, y: number, z: number, turn: number): void => { s.at([x, y, z], turn, () => { s.box([-.4, 0, -.05], [.4, .54, .34], p('metal-sheet', [.95, .93, .86], { grime: .85, wet: .2 }), { bevel: .02 }); s.tube(Array.from({ length: 15 }, (_, j): V3 => [-.1 + Math.cos(j / 7 * Math.PI) * .2, .27 + Math.sin(j / 7 * Math.PI) * .2, .35]), .014, DARK, 5); for (let k = 0; k < 4; k++) s.box([-.28, .15 + k * .08, .345], [.08, .162 + k * .08, .355], DARK); s.box([.18, .1, .335], [.33, .44, .35], DARK); for (const e of [-.3, .3]) s.box([e - .02, -.2, -.05], [e + .02, 0, .3], IRON); }); };
+  for (const [z, y] of [[16.4, 4.4], [16.4, -1.9], [20.3, 1.2], [20.3, -5.1]] as const) fan(N - .02, y, z, -90); for (const [x, y] of [[28.1, 2.6], [33, -.6]] as const) fan(x, y, W - .02, 180);
+  b.draw('washing', [N - .1, 3.6, 18], -90, { seed: 61, wide: 2.8 }); b.draw('washing', [N - .1, -2.6, 21.6], -90, { seed: 64, wide: 3 }); b.draw('washing', [30, 5.2, W - .1], 180, { seed: 67, wide: 2.6 });
+  s.lamp({ at: [21, 3.5, 17.5], colour: [.66, .56, .86], power: 70, reach: 15, kind: 'lamp' });
+}
 /** the six bays: rope and bolts, soup, the spare forge, plates and kegs, hammocks, the table under its shade */
 function bays(b: Block): void {
   const s = b.walls, mid = (i: number): number => (BAYS[i]!.from + BAYS[i]!.to) / 2, shelf = (i: number, y: number, deep = .45): void => { const { from, to } = BAYS[i]!; s.box([from + .05, y, BACK + .1], [to - .05, y + .04, BACK + .1 + deep], PLANK, { bevel: .006 }); };
@@ -132,7 +144,7 @@ function ends(s: Shape): void {
 /** everything, into the street kit's block. The lamps under the ceiling burn only while the plan is not `dead`: so does the block for `lamps` */
 export const byHand = (dark: boolean) => (b: Block): void => {
   const s = b.walls; b.at(spot(0, 0), OUT, () => {
-    shell(s); gantry(s); load(s); supper(s); line(s); bays(b); tried(s); ends(s);
+    shell(s); gantry(s); load(s); supper(s); line(s); across(b); bays(b); tried(s); ends(s);
     s.dead = dark; for (const x of [5.4, 14.4, 25, 34.8, 44.4, 53.2]) hangs(s, x, 4.6, .3, TOP - .3); s.dead = false;
     b.draw('washing', [36, 5.4, -HALF - .1], 0, { seed: 41, wide: 2.6 }); b.draw('washing', [52.6, 5.6, -HALF - .1], 0, { seed: 44, wide: 2.4 }); b.draw('line', [3, 7.6, -HALF], 0, { seed: 47, to: [6.6, 7.8, HALF - .4] });
   });
