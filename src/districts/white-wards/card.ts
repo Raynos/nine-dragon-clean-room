@@ -25,9 +25,9 @@ export const card: Card = {
   ways: [{ at: { x: -3.9, y: 337.75, z: -109 }, facing: 0, wide: 4.6, high: 3.6, to: 'goodnight-bridge' }, { at: mark(-1, 0, -7, 180, 0).at, facing: mark(-1, 0, 0, 180).facing, wide: 6, high: 4.4, to: 'east-bridge' },
     { at: mark(-12, 0, -7, 180, 0).at, facing: mark(-12, 0, 0, 180).facing, wide: 6, high: 4.4, to: 'west-bridge' }, { at: mark(-12, -3.2, 2.2, -90, 0).at, facing: mark(-12, 0, 0, -90).facing, wide: 4.8, high: 4, over: 4, to: 'ring-below' }, { at: mark(13, 0.2, 2.2, 90, 0).at, facing: mark(13, 0, 0, 90).facing, wide: 4.8, high: 4, over: 4, to: 'ring-above' }],
   // he comes out at the head of the bridge, looking up the street, the post between him and the rail; known after mission 6 (chart.json)
-  stops: { travel: 'White Wards' },
+  open: true, stops: { travel: 'White Wards' },
   spots: {
-    /* he gets up here when he was beaten: before the ward's window, eight doors below the yard */ rise: mark(4, -1.2, 2.2, 90),
+    /* he gets up here when he was beaten: by the tea counter, 19 m from the bridge watch and ten doors below the yard */ rise: mark(2, -2.6, 2.6, 90),
     travel: mark(-1, -0.6, 2.5, 90), street: mark(-1, -1.5, 2.4, 90), tea: mark(2, -0.6, 0.45, 180), /* (over his left shoulder: the counter, and the queue up the stairs) */ 'tea-lens': mark(2, -2.0, 1.75, 0, 0), cable: mark(-8, -1.6, 0.75, -90), 'tea-keeper': mark(2, -0.6, -1.3, 0), ward: mark(4, -1.2, 2.2, 180), 'ward-door': mark(5, -1, -4.6, 180), bench: mark(5, -1.6, 1.3, 0), rack: mark(3, -2.1, 1.05, 180), bag: mark(5, -0.95, -2.9, -90),
     midwife: mark(1, -1.2, 1.1, 180), eyes: mark(7, -1.2, 1.1, 180), 'bone-setter': mark(8, -1.1, 1.1, 180), dentist: mark(9, -1.1, 1.1, 180), sister: mark(5, 1.1, -2.6, 0), feet: mark(10, -1.2, 1.1, 180), 'white-door': mark(13, -1.1, 1.1, 180),
     below: mark(-3, -1.5, 2.4, -90), pumps: mark(-9, -0.4, 1.6, 180), limbs: mark(-7, -0.6, 1.6, 180), view: mark(6, -1.4, 3.8, 0), camp: mark(12, -0.4, -1.8, 0), top: mark(13, -1.4, 2.4, -90), 'find 1': mark(5, 1.4, -4.7, 180), 'find 2': mark(12, 1.35, -4.4, 90),
