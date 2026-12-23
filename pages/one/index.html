@@ -15,7 +15,7 @@
     try { had = Number(sessionStorage.getItem(KEY)) || 0; } catch { had = 9; }
     window.fetch = async (what, how) => {
       for (const ms of [400, 1200, 3000]) {
-        try { const r = await get(what, how); /* (a new version went out while he plays, and took it away) */ if (r.status === 404 && /\/assets\//.test(r.url)) window.fileGone = r.url; if (r.status < 500 || (how?.method ?? what?.method ?? 'GET') !== 'GET') return r; } catch (e) { if (how?.signal?.aborted || e?.name === 'AbortError' || (how?.method ?? what?.method ?? 'GET') !== 'GET') throw e; }
+        try { const r = await get(what, how); /* (a new version went out while he plays, and took it away) */ if (r.status === 404 && /\/assets\//.test(r.url)) { window.fileGone = r.url; dispatchEvent(new Event('filegone')); /* (newer.ts) */ } if (r.status < 500 || (how?.method ?? what?.method ?? 'GET') !== 'GET') return r; } catch (e) { if (how?.signal?.aborted || e?.name === 'AbortError' || (how?.method ?? what?.method ?? 'GET') !== 'GET') throw e; }
         await rest(ms);
       }
       return get(what, how);

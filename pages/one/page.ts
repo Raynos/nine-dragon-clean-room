@@ -47,6 +47,7 @@ import { OneGame } from './game';
 import { byFinger } from './finger';
 import { KeptPlaces, most, single, standIn, watches, type StandIn } from './kept';
 import { More } from './more';
+import { newerHere } from './newer';
 import { AMID, ANEW, arrived, FROM, Pause, paused, wipe, STAY, STOOD } from './pause';
 import { verdict } from './rules';
 import { Screen } from './stage';
@@ -124,6 +125,8 @@ async function boot(): Promise<void> {
   const again = (): void => { /* (the picture he leaves stands there until the next one is drawn) */ if (now?.there) { now.frame(0); goes(still(canvas)); } else goes(null); const at = new URL(location.href); at.search = ''; if (location.search) location.replace(at); else location.reload(); };
   /** the same way, but by a page load: where to is on the shelf by now, and only `fresh` is not */
   const opens = (goes: Goes): void => { if (goes.fresh && goes.mission) shelf?.setItem(ANEW, goes.mission); again(); };
+  /** a new version went out, and a file of his is no longer there (newer.ts): the page opens again where he stands */
+  const newer = newerHere(), renews = (): void => { console.info('a newer version is out, and a file of this one is gone: the page opens again where he stands'); input.letGo(); input.blocked = true; now?.saves(); dark(true); wait.textContent = 'There is a new version of the game. One moment.'; document.body.classList.add('loading'); setTimeout(again, 1200); };
   /** From one stay to the next in the same page: his last picture stays, the next place's first one comes over it, and the game goes on in that. False: this has to
    *  be done by opening the page again. That is so on a phone, which has no memory to spare, and for mission 1 a second time (its file remembers the first). When the graphics card has filled up, the page opens again too, but that is known only after he has left: what a place leaves behind is not all given back yet */
   const changes = (goes: Goes): boolean => {
@@ -228,13 +231,13 @@ async function boot(): Promise<void> {
   run.on((e) => {
     events.push({ type: e.type, id: 'id' in e ? e.id : undefined, t: time });
     step(`${e.type} ${'id' in e ? e.id : ''}`); if (e.type === 'opens') dark(true);
-    if (e.type === 'beat') { if (e.id === run.beats[0].id) shelf?.removeItem(AMID); else shelf?.setItem(AMID, mission.id); one.at(mission.id, e.id, run.beat.place); const scene = mission.scenes?.[e.id]; if (scene !== undefined) words.enter(scene); words.street(mission.streets?.[e.id] ?? null); if (!document.body.classList.contains('loading')) wait.textContent = ''; const here = run.beat.place; if (here !== seen) { seen = here; cover(); } else dark(false); offer = 0; }
+    if (e.type === 'beat') { if (e.id === run.beats[0].id) shelf?.removeItem(AMID); else shelf?.setItem(AMID, mission.id); one.at(mission.id, e.id, run.beat.place); const scene = mission.scenes?.[e.id]; if (scene !== undefined) words.enter(scene); words.street(mission.streets?.[e.id] ?? null); if (!document.body.classList.contains('loading')) wait.textContent = ''; const here = run.beat.place; if (here !== seen) { seen = here; cover(); } else dark(false); offer = 0; if (!game?.fight.fighting && !words.talking && newer.takes()) { covers++; renews(); } }
     if (e.type === 'lost') dark(true);
     if (e.type === 'again') { const scene = mission.retry?.[e.id]; if (scene) words.again(scene); }
     if (e.type === 'after') goal.flash(e.text);
     if (e.type === 'over') { playing = null; haul.settles(); tells(); const ends = ZONES[mission.id]?.ends; if (ends && ends.place in PLACES) { enters(ends.place, ends.spot); return; } if (!game) void open(mission.beats.at(-1)!.place).then((g) => { if (mission.ends) g.put(mission.ends); mission.ended?.(g as Game); game = g; dark(false); /* (nobody else takes the first picture away: no beat begins here) */ lifts(); }).catch((x: unknown) => { if (!gone) throw x; }); wait.textContent = ''; document.body.classList.remove('loading'); words.street(mission.after ?? null); document.body.classList.add('over'); pause.ends(); $('stay').focus({ preventScroll: true }); }
     if (e.type === 'broken' && anew(e.error)) return;
-    if (e.type === 'broken') { step('waits'); document.getElementById('first')?.remove(); console.error(e.id, e.error); wait.textContent = `This part of the mission does not start (${e.id}): ${e.error.message}`; }
+    if (e.type === 'broken') { /* (its file did not come: the page tries that once more) */ if (anew(e.error)) return; step('waits'); document.getElementById('first')?.remove(); console.error(e.id, e.error); wait.textContent = `This part of the mission does not start (${e.id}): ${e.error.message}`; }
   });
   /** to that mission, from its first beat when `anew` says so */
   const to = (id: string, anew: string | null): void => { keeper.now(); shelf?.setItem('mission', id); shelf?.removeItem(STAY); if (anew !== 'all' && changes({ mission: id, fresh: !!anew })) return; if (anew) shelf?.setItem(ANEW, anew); again(); };
@@ -275,6 +278,7 @@ async function boot(): Promise<void> {
     const lit = box.draw(film || says || words.talking ? null : hintsOf(now).now, input.device, settings.keys), kit = now.kit.now(); touch(now.hero.hook !== null, lit ? { ...kit, lit: [...kit.lit ?? [], lit] } : kit);
     document.body.classList.toggle('watches', words.talking || film && (p?.hands ?? 'none') === 'none'); if (words.talking || words.saying) document.getElementById('first')?.classList.add('speaks'); document.body.classList.toggle('hurt', f.hp < f.maxHp * 0.99 && !film); ($('hp').firstElementChild as HTMLElement).style.width = `${100 * f.hp / f.maxHp}%`;
     if (town && !veiled && (wrote += dt) > 3) { wrote = 0; marksIt(); }
+    if (town && newer.tick(dt, live() && !veiled && !film && !words.talking && town.calm && now.hero.grounded && !now.hero.dead)) { covers++; renews(); }
     town?.draw(dt); round.draw(dt, now, p, live() && !film && !words.talking && !behind && !veiled);
   };
   let draws = { calls: 0, triangles: 0 }; const renderInfo = (): void => { const { render } = screen.renderer.info; draws = { calls: render.drawCalls, triangles: render.triangles }; screen.renderer.info.reset(); };
