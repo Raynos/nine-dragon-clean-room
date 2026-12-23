@@ -37,38 +37,40 @@ function squares(boxes: readonly Box[]): (Square | undefined)[] {
   for (const b of boxes) for (let i = of(b.min.x - 1); i <= of(b.max.x + 1); i++) for (let k = of(b.min.z - 1); k <= of(b.max.z + 1); k++) { const q = all[i * N + k] ??= { lo: Infinity, hi: -Infinity, boxes: [] }; q.lo = Math.min(q.lo, b.min.y - 1); q.hi = Math.max(q.hi, b.max.y + 1); q.boxes.push(b); }
   return all;
 }
+/** Finds the boxes about a point, and says whether one of them holds it: asked 290 000 times while he waits, so the heights lie by themselves and nearly all fall out at the first look */
+function finder(boxes: readonly Box[]): { at(x: number, y: number, z: number): Square | undefined; within(x: number, y: number, z: number): Square | undefined } {
+  const all = squares(boxes), lo = Float64Array.from(all, (q) => q?.lo ?? Infinity), hi = Float64Array.from(all, (q) => q?.hi ?? -Infinity);
+  const at = (x: number, y: number, z: number): Square | undefined => { const n = square(x, z); return n >= 0 && y >= lo[n]! && y <= hi[n]! ? all[n] : undefined; };
+  return { at, within(x, y, z) { const q = at(x, y, z); if (q) for (const { min, max } of q.boxes) if (x >= min.x && x <= max.x && y >= min.y && y <= max.y && z >= min.z && z <= max.z) return q; return undefined; } };
+}
 const metre = (x: number, z: number): number => Math.floor(x + 256) * 1024 + Math.floor(z + 256);
 /** The rule: what a district hides has no body either, or he bumps into what nobody sees. Only floors, steps, walls and railings keep theirs, for
  *  the district draws its own over them. Gives what goes, by its place in the file */
 export function bodiless({ rows, bars }: { rows: readonly Row[]; bars: readonly Row[] }, cards: readonly Card[] = CARDS): { rows: Set<number>; bars: Set<number> } {
-  const out = { rows: new Set<number>(), bars: new Set<number>() }, all = squares(cards.flatMap((c) => c.covers ?? [])), steps = new Map<number, Row[]>(), maybe: number[] = [];
-  // (the heights lie by themselves: this look is taken 290 000 times while he waits)
-  const lo = Float64Array.from(all, (q) => q?.lo ?? Infinity), hi = Float64Array.from(all, (q) => q?.hi ?? -Infinity);
-  const at = (x: number, y: number, z: number): Square | undefined => { const n = square(x, z); return n >= 0 && y >= lo[n]! && y <= hi[n]! ? all[n] : undefined; };
+  const out = { rows: new Set<number>(), bars: new Set<number>() }, { at, within } = finder(cards.flatMap((c) => c.covers ?? [])), steps = new Map<number, Row[]>(), maybe: number[] = [];
   // (a box that hides it whole holds its middle too, and that costs less to ask)
-  const within = (q: Square, x: number, y: number, z: number): boolean => { for (const { min, max } of q.boxes) if (x >= min.x && x <= max.x && y >= min.y && y <= max.y && z >= min.z && z <= max.z) return true; return false; };
   const covers = (q: Square, is: Space | null): boolean => { if (is) for (const b of q.boxes) if (inside(is, b)) return true; return false; };
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i]!; if (!at(r[0]!, r[1]!, r[2]!)) continue; maybe.push(i);
     if (treads(r)) { const m = metre(r[0]!, r[2]!), had = steps.get(m); if (had) had.push(r); else steps.set(m, [r]); }
   }
   const round = (r: Row): Row[] => { const near: Row[] = []; if (treads(r)) for (let i = -1; i <= 1; i++) for (let k = -1; k <= 1; k++) near.push(...steps.get(metre(r[0]! + i, r[2]! + k)) ?? []); return near; };
-  for (const i of maybe) { const r = rows[i]!, q = at(r[0]!, r[1]!, r[2]!)!; if (within(q, r[0]!, r[1]!, r[2]!) && covers(q, roomOf(r)) && !holds(r, round(r))) out.rows.add(i); }
+  for (const i of maybe) { const r = rows[i]!, q = within(r[0]!, r[1]!, r[2]!); if (q && covers(q, roomOf(r)) && !holds(r, round(r))) out.rows.add(i); }
   for (let i = 0; i < bars.length; i++) {
-    const r = bars[i]!, x = (r[0]! + r[3]!) / 2, y = (r[1]! + r[4]!) / 2, z = (r[2]! + r[5]!) / 2, q = at(x, y, z);
-    if (q && !railing(r) && within(q, x, y, z) && covers(q, roomOfBar(r))) out.bars.add(i);
+    const r = bars[i]!, x = (r[0]! + r[3]!) / 2, y = (r[1]! + r[4]!) / 2, z = (r[2]! + r[5]!) / 2, q = within(x, y, z);
+    if (q && !railing(r) && covers(q, roomOfBar(r))) out.bars.add(i);
   }
   return out;
 }
 
 export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS): void {
-  const land = city.land as { water?: CityWater[]; rooms?: Room[] }, cut = cards.flatMap((k) => k.rooms ?? []), gone = cards.flatMap((k) => k.gone ?? []), plain = [...gone, ...cards.flatMap((k) => k.unpainted ?? [])], bare = bodiless(drawn, cards);
+  const land = city.land as { water?: CityWater[]; rooms?: Room[] }, cut = cards.flatMap((k) => k.rooms ?? []), gone = cards.flatMap((k) => k.gone ?? []), goes = finder(gone), plain = finder([...gone, ...cards.flatMap((k) => k.unpainted ?? [])]), bare = bodiless(drawn, cards);
   land.water = land.water?.filter(({ c }) => !cards.some((k) => k.covers?.some((b) => inside(point(...c), b))));
   if (cut.length) land.rooms = [...(land.rooms ?? []), ...cut];
   // (a piece takes the room it really has as it is turned: measured by its half diagonal, a long bridge or wall never fitted into the box drawn round it, and stood there unseen)
-  if (gone.length) city.pieces = city.pieces.filter(({ c, size, yaw }) => { const a = yaw * Math.PI / 180, u = Math.abs(Math.cos(a)), v = Math.abs(Math.sin(a)); return !gone.some((b) => inside({ x: c[0], y: c[1], z: c[2], hx: (size[0] * u + size[2] * v) / 2, hy: size[1] / 2, hz: (size[0] * v + size[2] * u) / 2 }, b)); });
-  const off = (x: number, y: number, z: number): boolean => plain.some((b) => inside(point(x, y, z), b));
-  drawn.rows = drawn.rows.filter(([x, y, z], i) => !bare.rows.has(i) && !off(x!, y!, z!)); drawn.bars = drawn.bars.filter(([x, y, z, u, v, w], i) => !bare.bars.has(i) && !off((x! + u!) / 2, (y! + v!) / 2, (z! + w!) / 2));
+  if (gone.length) city.pieces = city.pieces.filter(({ c, size, yaw }) => { const q = goes.within(c[0], c[1], c[2]); if (!q) return true; const a = yaw * Math.PI / 180, u = Math.abs(Math.cos(a)), v = Math.abs(Math.sin(a)); return !q.boxes.some((b) => inside({ x: c[0], y: c[1], z: c[2], hx: (size[0] * u + size[2] * v) / 2, hy: size[1] / 2, hz: (size[0] * v + size[2] * u) / 2 }, b)); });
+  const off = (x: number, y: number, z: number): boolean => !!plain.within(x, y, z);
+  drawn.rows = drawn.rows.filter((r, i) => !bare.rows.has(i) && !off(r[0]!, r[1]!, r[2]!)); drawn.bars = drawn.bars.filter((r, i) => !bare.bars.has(i) && !off((r[0]! + r[3]!) / 2, (r[1]! + r[4]!) / 2, (r[2]! + r[5]!) / 2));
   // (both files say how many they hold, and the city does not open if that is wrong)
   city.counts.pieces = city.pieces.length; drawn.counts = { rows: drawn.rows.length, bars: drawn.bars.length };
 }
