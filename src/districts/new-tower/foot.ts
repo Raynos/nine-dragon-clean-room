@@ -149,6 +149,21 @@ export function front(s: Shape): void {
   }); }
 }
 
+/** The lights, for a mission: `lit()` as on every evening; `lit(null)` the whole tower black; `lit(31)` black but for that floor of the story, one storey higher for each number */
+let only: number | null | undefined; export const lit = (floor?: number | null): void => { only = floor; }, isLit = (): number | null | undefined => only;
+/** the story's floor 40 lies at the landing's height in the drawing, 29 storeys over the sill */
+export const storeyOf = (floor: number): number => Math.max(0, Math.min(FLOORS - 1, Math.round(floor) - 11));
+/** so many storeys stand all the way round; the higher ones only in the north-west, where the ring's top climbs */
+export const ROUND = Math.min(...ALL.map(floorsOf));
+/** one ring of windows, `out` before the glass that is there */
+const ring = (s: Shape, f: number, out: number, by: Paint): void => { for (const n of ALL) if (f < floorsOf(n)) { const { at, turn } = face(n, .1), y = SILL[1] - Y + f * STOREY; s.at(at, turn, () => { for (let k = 0; k < 3; k++) { const x = (k - 1) * WIDE / 3 + (k - 1) * -.06, w = .72, a = y + .95, b = y + 3.05, z = (f < 7 && !(AFAR as readonly number[]).includes(n) ? .03 : .1) + out; s.quad([x - w, a, z], [x + w, a, z], [x + w, b, z], [x - w, b, z], by); } }); } };
+/** dark glass over every window that is lit on other evenings, and over the slits under the cornices */
+export function black(s: Shape): void {
+  for (let f = 0; f < LIT; f++) ring(s, f, .012, DARK);
+  for (const n of ALL) { const { at, turn } = face(n, .1), h = WIDE / 2 + .03, hi = SILL[1] - Y; s.at(at, turn, () => s.quad([-h, hi - .35, .142], [h, hi - .35, .142], [h, hi - .23, .142], [-h, hi - .23, .142], DARK)); }
+}
+/** The one floor that is lit then, that storey counted from 0. Those under ROUND are all alike: one is enough, moved up or down */
+export const oneFloor = (s: Shape, storey = 8): void => { ring(s, storey, .024, { scan: 'plain', tint: [1, .6, .3], glow: .09 }); };
 /** Over each railing stands an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): with a run and a second jump he went over. The north line
  *  has the drop behind it, the south line before it, as they run from the square to the tower */
 export const edges = (walk: boolean): Solid[] => runs(walk).map(({ at: [x, , z], turn, long, line }): Solid => ({ x: x + Math.cos(turn * RAD) * long / 2, y: Y + 5.1, z: z - Math.sin(turn * RAD) * long / 2, hx: long / 2 + .08, hy: 4.05, hz: .05, rot: { x: 0, y: Math.sin(turn * RAD / 2), z: 0, w: Math.cos(turn * RAD / 2) }, tone: 'wall', edge: line ? 1 : -1 }));

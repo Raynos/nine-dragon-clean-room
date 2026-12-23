@@ -1,14 +1,15 @@
 // The New Tower's foot: its things keep the way free, it stays within what a district may cost, and it hides only what hangs on the tower.
+import * as THREE from 'three/webgpu';
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/new-tower/card';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
-import { edges, solids } from '../../src/districts/new-tower/foot';
+import { ROUND, edges, lit, solids, storeyOf } from '../../src/districts/new-tower/foot';
 import { makSolids } from '../../src/districts/new-tower/mak';
 import { load } from '../../src/districts/new-tower/look';
 import { shapes } from '../../src/districts/new-tower/shapes';
 import { people } from '../../src/districts/new-tower/people';
-import { BRIDGE, OUT, RAILS, TOWER } from '../../src/districts/new-tower/plan';
+import { BRIDGE, FLOORS, OUT, RAILS, SILL, STOREY, TOWER } from '../../src/districts/new-tower/plan';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
@@ -65,3 +66,12 @@ test('no leap at a run takes him over a railing, with one jump or two; without t
   // (and each looks the way of the drop: off the bridge's middle line, off the slab's, out of the gate's platform)
   for (const g of edges(false)) { const t = 2 * Math.atan2(g.rot!.y, g.rot!.w), nx = Math.sin(t) * g.edge!, nz = Math.cos(t) * g.edge!, z = g.x < 49 ? 148.02 - Math.tan(31.2 * Math.PI / 180) * (g.x - 41.95) : 143.6; expect(g.x > 74 && g.z < 139 ? -nx - nz * .01 : nz * Math.sign(g.z - z), `${g.x.toFixed(1)} ${g.z.toFixed(1)}`).toBeGreaterThan(0); }
 }, 60_000);
+test('for a mission the tower goes black but for one floor, which moves up by one storey for each number; on other evenings neither is drawn', async () => {
+  const { look } = await load(), [night, floor, ...above] = look!.movers!.slice(-2 - FLOORS + ROUND), m = new THREE.Matrix4(), size = (s: typeof night): number => { s!.at(0, m); return m.elements[0]!; }, high = (): number => { floor!.at(0, m); return m.elements[13]!; };
+  expect([size(night), size(floor)]).toEqual([0, 0]); lit(null); expect([size(night), size(floor)]).toEqual([1, 0]);
+  lit(31); expect([size(night), size(floor)]).toEqual([1, 1]); const a = high(); lit(32); expect(high() - a).toBeCloseTo(STOREY, 5);
+  // higher than the lowest part of the ring stands, a floor has a shape of its own: only where the tower is that high
+  lit(61); expect(size(floor)).toBe(0); expect(above.map((a) => size(a)).filter(Boolean)).toHaveLength(1); expect(above[storeyOf(61) - ROUND]!.shape.triangles).toBeGreaterThan(0); expect(above[storeyOf(61) - ROUND]!.shape.triangles).toBeLessThan(floor!.shape.triangles);
+  // floor 40 lies at the landing's own height, y 369.85
+  lit(40); expect(SILL[1] + storeyOf(40) * STOREY).toBeCloseTo(369.85, 0); lit(); expect([size(night), size(floor)]).toEqual([0, 0]);
+});
