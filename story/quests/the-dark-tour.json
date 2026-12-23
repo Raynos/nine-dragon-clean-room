@@ -2,7 +2,7 @@
   "id": "the-dark-tour", "kind": "side", "name": "The Dark Tour", "level": 14, "place": "sparrow-dark-stair",
   "opens": { "done": "m13" }, "until": { "done": "m15" },
   "steps": [
-    { "id": "cord", "text": "Follow the tour up the dark street", "goal": { "do": "go", "at": "sparrow-dark-stair" }, "from": "The red cord" },
+    { "id": "cord", "text": "Follow the tour up the dark street", "goal": { "do": "go", "at": "sparrow-dark-stair", "within": 3.6 }, "from": "The red cord" },
     { "id": "door", "text": "", "goal": { "do": "talk", "to": "grey-driver", "talk": "the-dark-tour/door" }, "shown": false, "from": "The red cord" },
     { "id": "hunt", "text": "Hunt the guards from above, one lamp at a time", "goal": { "do": "play", "what": "one-lamp-at-a-time" }, "from": "The red cord" },
     { "id": "visitor", "text": "", "goal": { "do": "choose", "at": "lone-visitor", "talk": "the-dark-tour/visitor", "options": [ { "id": "home", "text": "Go home, miss. It isn't safe." }, { "id": "behind", "text": "He's behind you." } ] }, "shown": false, "from": "The red cord" },
