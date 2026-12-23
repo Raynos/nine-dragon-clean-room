@@ -49,6 +49,10 @@ export default [
     const has = () => w.p.evaluate(() => { const { mmo } = window.one; return { side: getComputedStyle(document.querySelector('.mmo-side')).visibility, words: mmo ? 'yes' : 'no' }; }), a = await has(); w.check('no street on the screen in here: map and contract are gone', a.side === 'hidden', text(a));
     await w.wait(2500); const said = (await w.words(900)).slice(-420); w.say('   after he tried it on:', said); w.check('the coat is his', /Post coat|coat/i.test(said), said.slice(-120)); await steps(w, [1.1, 1.05]); await w.key('KeyE'); await w.wait(900); w.say('   the second time:', (await w.words(900)).slice(-200));
   }],
+  ['line', 40, async (w) => {
+    const was = await now(w); for (let i = 0; i < 6; i++) { await w.p.evaluate(() => { const { cam } = window.one.game; cam.yaw += Math.PI / 3; }); await w.wait(200); await w.key('KeyQ'); await w.wait(500); }
+    const v = await now(w); w.check('no iron of the street takes his line in here', inside(v) && Math.hypot(v.x - was.x, v.z - was.z) < 0.5, text(v));
+  }],
   ['walls', 60, async (w) => {
     let low = Infinity, far = 0; for (const k of KEYS) { await w.p.keyboard.down(k); for (let i = 0; i < 20; i++) { await w.wait(100); const v = await now(w); low = Math.min(low, v.y); far = Math.max(far, Math.hypot(v.x - ROOM.x, v.z - ROOM.z)); } await w.p.keyboard.up(k); await w.key('Space'); await w.wait(700); }
     const v = await now(w); w.check('its walls and floor hold him, running and leaping', low > FLOOR - 0.2 && far < 2.7 && inside(v), `lowest ${low.toFixed(2)}, farthest from its middle ${far.toFixed(2)}; ${text(v)}`);

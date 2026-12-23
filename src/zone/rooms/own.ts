@@ -8,7 +8,7 @@ const own = (name: string, size: readonly [number, number, number], draw: Look['
 /** A window on a wall, its foot at `up`: panes of old glass that glow in the colour of the signs outside, brighter below, where they hang. Put a `bare` lamp of that colour before it */
 export const windowOf = (colour: RGB, wide = 0.9, high = 1): Look => own('window on the street', [wide, 0.1, high], (s) => {
   const w = wide / 2, rows = 3, f = 0.05; s.box([-w, 0, -0.05], [w, high, -0.045], plain([0.01, 0.01, 0.012]));
-  for (let r = 0; r < rows; r++) for (const k of [-1, 1]) { const y0 = f + (high - f) / rows * r, y1 = f + (high - f) / rows * (r + 1) - 0.03, x0 = k < 0 ? -w + f : 0.015, x1 = k < 0 ? -0.015 : w - f, by = [1, 0.62, 0.34][r]! * (k < 0 ? 1 : 0.8); s.quad([x0, y0, -0.035], [x1, y0, -0.035], [x1, y1, -0.035], [x0, y1, -0.035], plain([colour[0] * by, colour[1] * by, colour[2] * by], { glow: 0.55 })); }
+  for (let r = 0; r < rows; r++) for (const k of [-1, 1]) { const y0 = f + (high - f) / rows * r, y1 = f + (high - f) / rows * (r + 1) - 0.03, x0 = k < 0 ? -w + f : 0.015, x1 = k < 0 ? -0.015 : w - f, by = [0.62, 0.3, 0.12][r]! * (k < 0 ? 1 : 0.7); s.quad([x0, y0, -0.035], [x1, y0, -0.035], [x1, y1, -0.035], [x0, y1, -0.035], plain([colour[0] * by, colour[1] * by, colour[2] * by], { glow: 0.22 })); }
   for (const x of [-w, w - f]) s.box([x, 0, -0.05], [x + f, high, 0.02], WOOD); s.box([-0.015, 0, -0.045], [0.015, high, 0], WOOD); for (let r = 0; r <= rows; r++) { const y = (high - f) / rows * r; s.box([-w, y, -0.045], [w, y + (r % rows ? 0.03 : f), r % rows ? 0 : 0.02], WOOD); } s.box([-w - 0.05, -0.03, -0.05], [w + 0.05, 0, 0.09], WOOD);
 });
 /** a board along a wall, full of bolts of cloth with their ends to the room, two and three high */

@@ -15,10 +15,10 @@ export const indoors: readonly RoomCard[] = [
   {
     shut: true, id: 'suits', name: 'Over the tailor', only: 'Suits hang here that were paid for and never fetched, each with its ticket. He airs them every week.',
     door: doorIn('row 2', -67.7), up: 3.6, aside: -2.7, size: [4, 3.4, 2.7], taste: 'old', finish: 0,
-    lamps: [{ at: [0.35, 1.95, 0.1], colour: WARM, power: 7 }, { at: [0, 2.35, 0], colour: WALLS, power: 3.2, bare: true }, { at: [1.1, 1.45, 1.15], colour: PINK, power: 2.6, bare: true }, { at: [-1.2, 0.8, 0.3], colour: WALLS, power: 1.2, bare: true }],
+    lamps: [{ at: [0.35, 1.95, 0.1], colour: WARM, power: 7 }, { at: [0, 2.35, 0], colour: WALLS, power: 3.2, bare: true }, { at: [1.1, 1.45, 1.15], colour: PINK, power: 1.3, bare: true }, { at: [-1.0, 1.5, -1.5], colour: WALLS, power: 1.8, bare: true }],
     pieces: [
       { it: 'clothes rail', at: [-1.7, -0.4], turn: 90 }, { it: 'clothes rail', at: [-0.95, -1.42] }, { it: 'treadle sewing machine', at: [1.62, 0.1], turn: -90 }, { it: 'wooden stool', at: [1.0, 0.1] },
-      { it: 'wardrobe with a mirror', at: [0.55, -1.4] }, { it: 'taped cartons', at: [1.5, -1.4] }, { it: 'ancestor shelf', at: [-1.65, 1.35], turn: 90 }, { it: halfCoat(3), at: [1.6, 1.3], turn: 200 },
+      { it: 'wardrobe with a mirror', at: [0.55, -1.4] }, { it: 'taped cartons', at: [1.5, -1.4] }, { it: 'ancestor shelf', at: [-1.65, 1.35], turn: 90 }, { it: halfCoat(0), at: [1.6, 1.3], turn: 200 },
       { it: boltShelf(3.9), at: [0, -1.48], up: 1.98 }, { it: patterns(1.5), at: [1.97, 0.05], turn: -90, up: 1.22 }, { it: windowOf(PINK), at: [1.15, 1.64], turn: 180, up: 1.05 },
       { it: 'teapot and cups', at: [1.36, -1.36], up: 0.9 }, { it: 'sewing basket', at: [1.72, -1.4], up: 0.9 }, { it: 'tear-off calendar', at: [-1.97, 0.6], turn: 90, up: 1.3 },
     ],

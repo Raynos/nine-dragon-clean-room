@@ -19,6 +19,7 @@ import type { Shape } from '../../look/parts/shape';
 import { away, CARDS, NEAR } from '../city/district';
 import { indoors, stands } from '../city/now';
 import type { Offer, Part, Running, Zone } from '../open';
+import type { Anchor } from '../../core/hook';
 import { brings } from '../people';
 import './rooms.css';
 import roomsPart from '../parts/rooms';
@@ -32,8 +33,8 @@ const BUILDERS = import.meta.env.DEV && typeof location !== 'undefined' && new U
 /** he walks slower in a room; s between two looks at what of the city has come into it again (cells come and go); m of black round it */
 const PACE = 0.6, AGAIN = 0.5, ROUND = 6, SEEN = 60;
 const BRASS = plain([0.62, 0.4, 0.14], { metal: 1, wet: 0.6 }), LIT = plain([1, 0.72, 0.36], { glow: 0.9 });
-/** the sign, beside a door at the height of his eyes (over it an awning would hide it), so many metres from its middle: a brass plate with a doorway of light in it, its leaf ajar */
-const BESIDE = 0.86;
+/** the sign, beside a door at the height of his eyes (over it an awning would hide it), so many metres from its middle, on the left of whoever stands before it (the house number hangs on the right): a brass plate with a doorway of light in it, its leaf ajar */
+const BESIDE = -0.86;
 /** ms: it stays dark so long at most while a room is made ready */
 const LATEST = 4000;
 function sign(s: Shape): void {
@@ -45,6 +46,7 @@ interface Door { of: string; card: RoomCard; sign: THREE.Object3D }
 /** the room he is in */
 class Within {
   private readonly body; private readonly off = new Set<number>(); private wait = 0; private readonly parts: [Side | 'middle', THREE.Object3D][]; private readonly things: [Piece, Side | null, THREE.Object3D][] = []; private readonly black: THREE.Mesh; private readonly gone: () => void;
+  /** (no iron of the street's holds his line in here: it would pull him out through the wall) */ private readonly none = (): readonly Anchor[] => []; private readonly irons;
   private readonly quiet = (): boolean => true; private readonly was;
   constructor(private readonly o: Zone, readonly of: string, readonly card: RoomCard, private readonly props: Props) {
     const { phys } = o.fight, m = hull(card), at = placeIn(card, 0, 0);
@@ -54,7 +56,7 @@ class Within {
     const dark = new THREE.MeshBasicNodeMaterial({ color: 0, side: THREE.BackSide, fog: false }); this.black = new THREE.Mesh(new THREE.BoxGeometry((m.hx + ROUND) * 2, m.hy * 2 + ROUND, (m.hz + ROUND) * 2), dark); this.black.name = 'round the room'; /* (it begins right under the floor: whoever walks in the street below is behind it) */ this.black.position.set(m.x, m.y + ROUND / 2, m.z); this.black.rotation.y = card.door.out; o.game.scene.add(this.black);
     indoors(card.lamps.map((l) => { const p = placeIn(card, l.at[0], l.at[2], l.at[1]); return { at: [p.x, p.y, p.z] as const, colour: l.colour, power: l.power, shade: shadeOf(card, l) }; }));
     const all = (card.lives ?? []).filter((l) => !l.hours || o.clock.between(l.hours[0], l.hours[1])).map((l, i) => this.man(l, i)), r = Math.hypot(m.hx, m.hz); this.gone = brings(o.game.scene, { on: of, box: { min: { x: m.x - r, y: m.y - m.hy, z: m.z - r }, max: { x: m.x + r, y: m.y + m.hy, z: m.z + r } }, now: () => all });
-    this.was = o.fight.dens.quiet; o.fight.dens.quiet = this.quiet; o.game.hero.wade = PACE;
+    this.irons = o.game.hero.moreHooks; o.game.hero.moreHooks = this.none; this.was = o.fight.dens.quiet; o.fight.dens.quiet = this.quiet; o.game.hero.wade = PACE;
   }
   private man(l: Lives, i: number): Live {
     return { who: { id: `${this.of}/${this.card.id}/${i}`, role: 'sitter', voice: 'tiles', seed: l.seed, pace: 0, stops: [], walks: [] }, pos: placeIn(this.card, l.at[0], l.at[1]), vel: { x: 0, y: 0, z: 0 }, facing: this.card.door.out + l.turn * Math.PI / 180, doing: l.does, seat: l.seat ?? 0.45, look: null, far: 0, idle: true, act: null, job: null, pose: l.pose ?? null, holds: [], own: [0.02, 0.022, 0.026].map((v) => v * (0.7 + hash2(l.seed, 3))) as unknown as Live['own'] };
@@ -73,7 +75,7 @@ class Within {
   tick(dt: number): void { if ((this.wait -= dt) <= 0) { this.wait = AGAIN; this.clears(); } }
   end(): void {
     const { phys, dens } = this.o.fight, { world } = phys; for (const h of this.off) { const c = world.getCollider(h); if (c?.isValid()) c.setEnabled(true); }
-    world.removeRigidBody(this.body); phys.platforms.delete(this.body); this.props.stop(); this.black.removeFromParent(); this.black.geometry.dispose(); (this.black.material as THREE.Material).dispose(); indoors(null); this.gone(); this.o.game.hero.wade = 1; if (dens.quiet === this.quiet) dens.quiet = this.was;
+    world.removeRigidBody(this.body); phys.platforms.delete(this.body); this.props.stop(); this.black.removeFromParent(); this.black.geometry.dispose(); (this.black.material as THREE.Material).dispose(); indoors(null); this.gone(); this.o.game.hero.wade = 1; if (dens.quiet === this.quiet) dens.quiet = this.was; const { hero } = this.o.game; if (hero.moreHooks === this.none) hero.moreHooks = this.irons;
   }
 }
 

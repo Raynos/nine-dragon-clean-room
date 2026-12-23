@@ -7,7 +7,7 @@ import { dice } from '../../look/stand/street';
 import { LOOKS, seedOf, sizeOf } from '../../look/things/all';
 import { Boxes } from '../../look/light/boxes';
 import { roundOf } from '../../look/light/round';
-import { BLACK, plain } from '../../look/things/make';
+import { BLACK, BRASS, ball, plain } from '../../look/things/make';
 import { FINISHES, type Finish } from '../../look/things/room';
 import type { Look } from '../../look/things/thing';
 import { DOORWAY, THICK, hull, into, middle, type Bulb, type Piece, type RoomCard, type Side } from './card';
@@ -35,20 +35,22 @@ export function solids(c: RoomCard): BoxCol[] {
 }
 
 const DOOR: Paint = { scan: 'wood-dark', tint: [1.5, 1, 0.75], grime: 0.6 }, FRAME: Paint = { scan: 'wood-dark', tint: [1, 0.72, 0.55], grime: 0.7 };
+/** M that walls, floor and ceiling go on past the room's corners. Nobody sees it while the wall across stands there; when that is gone because the lens is behind it, there is no black gap beside it */
+const ON = 2.4;
 /** a wall from its left end as one sees it from inside, in the plane z = 0 */
 function wall(s: Shape, f: Finish, long: number, high: number): void {
-  s.quad([0, 0, 0], [long, 0, 0], [long, f.rise, 0], [0, f.rise, 0], f.low, { base: 0 }); s.quad([0, f.rise, 0], [long, f.rise, 0], [long, high, 0], [0, high, 0], f.wall, { v0: f.rise, top: high });
-  s.box([0, f.rise - 0.025, 0], [long, f.rise + 0.025, 0.022], f.band, { skip: 'zxX' }); s.box([0, 0, 0], [long, 0.09, 0.016], f.band, { skip: 'zyxX' });
+  const a = -ON, b = long + ON; s.quad([a, 0, 0], [b, 0, 0], [b, f.rise, 0], [a, f.rise, 0], f.low, { base: 0 }); s.quad([a, f.rise, 0], [b, f.rise, 0], [b, high, 0], [a, high, 0], f.wall, { v0: f.rise, top: high });
+  s.box([a, f.rise - 0.025, 0], [b, f.rise + 0.025, 0.022], f.band, { skip: 'zxX' }); s.box([a, 0, 0], [b, 0.09, 0.016], f.band, { skip: 'zyxX' });
 }
 /** draws one part of it, in the room's own metres: the walls with what hangs on them. What stands on the floor comes one by one (`thing`) */
 export function draws(c: RoomCard, s: Shape, part: Side | 'middle'): void {
   const f = finishOf(c), [w, d, h] = c.size, walls: Readonly<Record<Side, readonly [V3, number, number]>> = { back: [[-w / 2, 0, -d / 2], 0, w], right: [[w / 2, 0, -d / 2], -90, d], door: [[w / 2, 0, d / 2], 180, w], left: [[-w / 2, 0, d / 2], 90, d] };
   if (part === 'middle') {
-    s.quad([-w / 2, 0, d / 2], [w / 2, 0, d / 2], [w / 2, 0, -d / 2], [-w / 2, 0, -d / 2], f.floor); s.quad([-w / 2, h, -d / 2], [w / 2, h, -d / 2], [w / 2, h, d / 2], [-w / 2, h, d / 2], f.ceiling);
+    const X = w / 2 + ON, Z = d / 2 + ON; s.quad([-X, 0, Z], [X, 0, Z], [X, 0, -Z], [-X, 0, -Z], f.floor); s.quad([-X, h, -Z], [X, h, -Z], [X, h, Z], [-X, h, Z], f.ceiling);
     for (const b of c.lamps) if (!b.bare) { const [x, y, z] = b.at; s.tube([[x, h, z], [x, y + 0.14, z]], 0.006, BLACK, 4); s.box([x - 0.03, y + 0.05, z - 0.03], [x + 0.03, y + 0.14, z + 0.03], BLACK); s.box([x - 0.035, y - 0.03, z - 0.035], [x + 0.035, y + 0.05, z + 0.035], plain(b.colour, { glow: 1 }), { bevel: 0.02 }); }
   } else {
     const [at, turn, long] = walls[part]; s.at(at, turn, () => { wall(s, f, long, h); });
-    if (part === 'door') s.at([0, 0, d / 2], 180, () => { const e = DOORWAY / 2; s.box([-e, 0, 0], [e, 2.1, 0.03], DOOR, { skip: 'z' }); for (const x of [-e - 0.08, e]) s.box([x, 0, 0], [x + 0.08, 2.18, 0.06], FRAME, { skip: 'z' }); s.box([-e - 0.08, 2.1, 0], [e + 0.08, 2.18, 0.06], FRAME, { skip: 'z' }); s.box([e - 0.14, 0.98, 0.03], [e - 0.08, 1.04, 0.09], plain([0.62, 0.4, 0.14], { metal: 1, wet: 0.6 })); });
+    if (part === 'door') s.at([0, 0, d / 2], 180, () => { const e = DOORWAY / 2; s.box([-e, 0, 0], [e, 2.1, 0.03], DOOR, { skip: 'z' }); for (const x of [-e - 0.08, e]) s.box([x, 0, 0], [x + 0.08, 2.18, 0.06], FRAME, { skip: 'z' }); s.box([-e - 0.08, 2.1, 0], [e + 0.08, 2.18, 0.06], FRAME, { skip: 'z' }); ball(s, [e - 0.11, 1.0, 0.06], 0.026, BRASS); });
   }
   c.pieces.forEach((p, i) => { if (!stands(p) && (sideOf(c, p) ?? 'middle') === part) thing(c, s, i); });
 }
