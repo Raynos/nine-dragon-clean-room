@@ -32,7 +32,7 @@ export class Screen {
   static async open(canvas: HTMLCanvasElement, ask: URLSearchParams): Promise<Screen> {
     const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
     renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; thinShadows(); await renderer.init(); const shaders = inBackground(renderer);
-    const [scans, dirt, rooms] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id)), dirtPictures(), roomPictures()]);
+    const [scans, dirt, rooms] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id), matchMedia('(pointer: coarse)').matches), dirtPictures(), roomPictures()]);
     return new Screen(renderer, ask, shaders, { scans, dirt, rooms });
   }
   private readonly size = (): void => { const { renderer, camera, ask } = this, w = Number(ask.get('w')) || innerWidth, h = Number(ask.get('h')) || innerHeight; renderer.setPixelRatio(Number(ask.get('ratio')) || Math.min(devicePixelRatio, 1.5)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };

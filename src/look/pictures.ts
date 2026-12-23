@@ -2,6 +2,7 @@
 // Made by tools/look/catalogue/compress.py. What the card can read is asked of the browser here, so a caller needs no renderer.
 import * as THREE from 'three/webgpu';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { letsGo } from './let-go';
 import { asked, plain } from './plain';
 
 /** three's names for what a card can read, as KTX2Loader asks for them, and what they are called in WebGL */
@@ -26,9 +27,9 @@ async function decoded(url: string): Promise<THREE.Texture> {
     const by = await mine; return await new Promise<THREE.Texture>((done, no) => { bell = setTimeout(() => no(new Error(`the decoder says nothing: ${url}`)), SILENT); by.parse(bytes, done, no); });
   } catch (e) { /* (a decoder that did not come whole fails for ever: the next try gets a new one) */ if (loader === mine) loader = null; throw e; } finally { clearTimeout(bell); }
 }
-/** A picture out of a .ktx2 file, all its smaller sizes with it. It can't be drawn on or read back. If it never comes, or can't be read, a plain one stands in its place, as for all others (plain.ts) */
+/** A picture out of a .ktx2 file, all its smaller sizes with it. It can't be drawn on or read back, and its bytes leave the page once it is up (let-go.ts). If it never comes, or can't be read, a plain one stands in its place, as for all others (plain.ts) */
 export async function compressed(url: string, get = decoded, rests?: readonly number[], stand: (url: string) => THREE.Texture = (u) => new THREE.CanvasTexture(plain(u) as unknown as HTMLCanvasElement)): Promise<THREE.Texture> {
-  try { return await asked(() => get(url), rests); } catch (e) { console.warn(`this picture did not come, and a plain one stands in its place: ${url}`, e); return stand(url); }
+  const comes = (): Promise<THREE.CompressedTexture> => asked(() => get(url) as Promise<THREE.CompressedTexture>, rests); try { return letsGo(await comes(), comes); } catch (e) { console.warn(`this picture did not come, and a plain one stands in its place: ${url}`, e); return stand(url); }
 }
 /** Any picture, by its address: compressed if it's a .ktx2. Those are not turned upside down while loading; who needs that has it packed so. */
 export const pictureAt = (url: string): Promise<THREE.Texture> => /\.ktx2(\?|$)/.test(url) ? compressed(url) : new THREE.TextureLoader().loadAsync(url);

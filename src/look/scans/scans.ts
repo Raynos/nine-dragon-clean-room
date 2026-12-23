@@ -25,7 +25,7 @@ export const layerOf = (id: string): number => {
 };
 
 const urls = import.meta.glob('./files/*.ktx2', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
-const KINDS = ['colour', 'relief'] as const;
+const KINDS = ['colour', 'relief'] as const, NONE = new Uint8Array(0);
 type Kind = (typeof KINDS)[number];
 
 /** One picture's layers joined into one, step by step from the sharpest. Exported for its test. */
@@ -43,6 +43,7 @@ export class Scans {
   private readonly here = new Set<string>();
   private readonly sent = new Set<Kind>();
   private readonly loader: KTX2Loader;
+  /** bytes on the graphics chip */ bytes = 0;
   /** steps of sharpness left out: 0 on a laptop, 1 on a phone */
   private constructor(renderer: THREE.WebGPURenderer, private readonly skip: number) {
     this.loader = new KTX2Loader().detectSupport(renderer);
@@ -78,6 +79,7 @@ export class Scans {
     if (!into) {
       const all = steps.map(({ data, width, height }) => ({ data: new Uint8Array(data.length * SCANS.length), width, height }));
       into = new THREE.CompressedArrayTexture(all as never, steps[0].width, steps[0].height, SCANS.length, from.format, from.type);
+      this.bytes += all.reduce((n, s) => n + s.data.length, 0);
       into.name = `Scans • ${kind}`;
       into.colorSpace = kind === 'colour' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
       into.wrapS = into.wrapT = THREE.RepeatWrapping;
@@ -85,13 +87,11 @@ export class Scans {
       into.anisotropy = this.skip ? 4 : 8;
       (this as unknown as Record<Kind, THREE.CompressedArrayTexture>)[kind] = into;
       // the first time, everything is sent: naming layers before that would leave the unnamed ones black
-      into.onUpdate = () => { this.sent.add(kind); };
+      into.onUpdate = () => { this.sent.add(kind); /* (all are up, and no more can come: the page's own copy goes) */ if (this.here.size === SCANS.length) for (const s of into!.mipmaps as unknown as { data: Uint8Array }[]) s.data = NONE; };
     } else if (this.sent.has(kind)) into.addLayerUpdate(layer);
     place(into.mipmaps as never, steps, layer);
     into.needsUpdate = true;
     from.dispose();
   }
 
-  /** bytes on the graphics chip */
-  get bytes(): number { return KINDS.reduce((n, k) => n + this[k].mipmaps!.reduce((m, s) => m + (s as { data: Uint8Array }).data.length, 0), 0); }
 }

@@ -2,6 +2,7 @@
 // Millimetres in the file, metres on the page. Y is up, the face looks along +Z, the origin lies between the eyes.
 import { atOnce, between } from '../core/breath';
 import * as THREE from 'three/webgpu';
+import { whole } from '../look/let-go';
 import { compressed } from '../look/pictures';
 import type { Look } from './person';
 
@@ -45,7 +46,7 @@ function picture(path: string, colour: boolean): Promise<THREE.Texture> {
 }
 /** Ren Tao and Zhen, whom the lens gets nearest to, keep the relief of their skin uncompressed for the close head */
 const skinOf = (name: string, what: string): string => (urls[`./heads/${name}/${what}.webp`] ? `${name}/${what}.webp` : `${name}/${what}.ktx2`);
-/** Nobody is on the screen (he goes to another place): the heads' pictures leave the graphics card, for each person with a close head some 8 MB on Macs and phones and 17 on most PCs, for everybody else a quarter of that. They stay in memory, and go up again by themselves with the next body that wears them */
+/** Nobody is on the screen (he goes to another place): the heads' pictures leave the graphics card, for each person with a close head some 8 MB on Macs and phones and 17 on most PCs, for everybody else a quarter of that. The next body that wears them has them fetched again (let-go.ts) */
 export function headsRest(): void { for (const p of pictures.values()) void p.then((t) => t.dispose()).catch(() => { /* (it never came) */ }); }
 async function fetched(path: string, colour: boolean): Promise<THREE.Texture> {
   const p = await (path.endsWith('.ktx2') ? compressed(url(path)) : new THREE.TextureLoader().loadAsync(url(path)));
@@ -57,7 +58,7 @@ async function fetched(path: string, colour: boolean): Promise<THREE.Texture> {
 export function readHead(name: string, sizes: string[]): Promise<Head> {
   const key = [name, ...sizes].join(); let one = read.get(key);
   if (!one) { one = load(name, sizes); read.set(key, one); one.catch(() => read.delete(key)); } // (a second body with the same head shares its files and pictures)
-  return one;
+  return one.then(async (h) => { /* (off the card since: back before he shows his face) */ await Promise.all([h.color, h.detail, h.mask].map((t) => whole(t).catch(() => undefined))); return h; });
 }
 const read = new Map<string, Promise<Head>>();
 async function load(name: string, sizes: string[]): Promise<Head> {

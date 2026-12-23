@@ -1,0 +1,30 @@
+// A picture that is up on the graphics chip needn't lie in the page as well. `letsGo` gives its bytes back once they are up, and fetches the file again when
+// the picture is wanted anew: after it was taken off the chip (`dispose`), or after somebody has set `needsUpdate`. Until it is back three draws its own
+// blank picture, as for every one that is still loading; whoever can wait asks `whole` first. A lost chip needs nothing: the page opens again (kept.ts).
+import type * as THREE from 'three/webgpu';
+
+interface Step { data: ArrayBufferView | null; width: number; height: number }
+const NONE = new Uint8Array(0), away = new WeakMap<THREE.Texture, () => Promise<void>>();
+
+/** `again` brings the same picture once more; its steps are taken over */
+export function letsGo<T extends THREE.CompressedTexture>(t: T, again: () => Promise<THREE.CompressedTexture>): T {
+  const steps = (): Step[] => t.mipmaps as unknown as Step[], up = t.onUpdate as ((t: THREE.Texture) => void) | null;
+  const lies = (): void => {
+    const version = t.version; let coming: Promise<void> | null = null, off = false;
+    for (const s of steps()) s.data = NONE;
+    const comes = (): Promise<void> => coming ??= again().then((from) => {
+      (from.mipmaps as unknown as Step[]).forEach((s, i) => { steps()[i]!.data = s.data; }); t.removeEventListener('dispose', gone); away.delete(t);
+      Object.defineProperty(t, 'version', { value: version, writable: true, enumerable: true, configurable: true }); t.needsUpdate = true;
+    }).catch((e: unknown) => { coming = null; throw e; });
+    const asks = (): void => { comes().catch((e: unknown) => { console.warn(`a picture did not come again: ${t.name}`, e); }); };
+    // (off the chip its version is 0 for whoever looks, which three takes for "still loading"; the first to look sends for it)
+    const gone = (): void => { off = true; };
+    Object.defineProperty(t, 'version', { get: () => { if (!off) return version; asks(); return 0; }, set: () => { asks(); }, enumerable: true, configurable: true });
+    t.addEventListener('dispose', gone); away.set(t, () => (off || coming ? comes() : Promise.resolve()));
+  };
+  // (three still notes this version down after it has told us)
+  t.onUpdate = (x: THREE.Texture) => { up?.(x); if (!away.has(t)) queueMicrotask(lies); };
+  return t;
+}
+/** when the picture has its bytes, or is up on the chip */
+export const whole = (t: THREE.Texture): Promise<void> => away.get(t)?.() ?? Promise.resolve();
