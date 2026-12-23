@@ -15,6 +15,7 @@
 // while (a sun's shadow, a meter's first reading) has to be drawn again after it. WebGL2 is left as it is.
 import type * as THREE from 'three/webgpu';
 import { works } from '../core/works';
+import { letsTextsGo } from './modules';
 import { OnceMore, type Wants } from './once-more';
 
 type Promises = Promise<unknown>[];
@@ -51,6 +52,7 @@ export async function firstPictures(o: { arrived(): unknown; shaders: Pick<Ready
 }
 
 export function inBackground(renderer: THREE.WebGPURenderer): Ready {
+  letsTextsGo(renderer);
   const backend = renderer.backend as unknown as Backend, was = backend.createRenderPipeline; let asked = 0, here = 0, /** when a shader last came in: while they come, somebody who waits is not forgotten */ moved = 0; const names: string[] = [];
   /** how many shaders are on their way for a thing */ const coming = new Map<THREE.Object3D, number>(), misses = (person: THREE.Object3D): boolean => { for (const o of coming.keys()) for (let at: THREE.Object3D | null = o; at; at = at.parent) if (at === person) return true; return false; };
   /** whose a thing is, as long as he has never been whole. After that he is drawn as he comes: a new sword must not make him blink */ const whose = new WeakMap<THREE.Object3D, THREE.Object3D | null>(), met = new WeakMap<THREE.Object3D, number>(), whole = new WeakSet<THREE.Object3D>();
