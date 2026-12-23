@@ -39,7 +39,8 @@ print(C['city'], len(boxes), 'boxes', homes, 'blocks of homes left out', len(fli
 # ---- two more cuts, as above, but the homes stay, each with its free sides. The climb (climb.ts): the wall stair from the gorge's floor to the street at
 # the bridge. The lane (lane.ts): the way on the gorge's floor to the Drum, and from the Drum to that stair. The same boxes stand in where.ts
 CLIMB = ((184.6, 62., 144.), (206., 112., 190.))
-LANE = ((104., 61., 38.), (178., 126.1, 94.)), ((166., 60.5, 150.), (184.6, 126.1, 194.))
+# (without the stair up to Red Door at its northern end, which is drawn whole by src/districts/stair-below-red-door)
+LANE = ((104., 61., 47.5), (178., 126.1, 94.)), ((133.5, 61., 42.), (178., 126.1, 94.)), ((139., 61., 38.), (178., 126.1, 94.)), ((104., 61., 38.), (114.5, 126.1, 94.)), ((166., 60.5, 150.), (184.6, 126.1, 194.))
 def solid(x, y, z, but, blocks):
     for q in blocks:
         if q is but: continue

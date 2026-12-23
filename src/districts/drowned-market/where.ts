@@ -21,7 +21,9 @@ export const GHOSTS = ([[75.9, 75.5, 93.7], [76.1, 75.5, 102.9], [80.3, 75.5, 93
 export const HEAD = { min: { x: 182, y: 101.5, z: 142 }, max: { x: 204, y: 108, z: 176.4 } } as const;
 /** the wall stair from the gorge's floor up to the street at the bridge (climb.ts). In tools/zone/drum.py too */
 export const CLIMB = { min: { x: 184.6, y: 62, z: 144 }, max: { x: 206, y: 112, z: 190 } } as const;
-/** the way on the gorge's floor to the Drum, and the strip from the Drum to the wall stair (lane.ts). In tools/zone/drum.py too */
+/** what of the lane is drawn here: all but the stair up to Red Door at its northern end (../stair-below-red-door), as in tools/zone/drum.py */
+export const DRAWN = [{ min: { x: 104, y: 61, z: 47.5 }, max: { x: 178, y: 126.1, z: 94 } }, { min: { x: 133.5, y: 61, z: 42 }, max: { x: 178, y: 126.1, z: 94 } }, { min: { x: 139, y: 61, z: 38 }, max: { x: 178, y: 126.1, z: 94 } }, { min: { x: 104, y: 61, z: 38 }, max: { x: 114.5, y: 126.1, z: 94 } }, { min: { x: 166, y: 60.5, z: 150 }, max: { x: 184.6, y: 126.1, z: 194 } }] as const;
+/** the way on the gorge's floor to the Drum, and the strip from the Drum to the wall stair (lane.ts). */
 export const LANE = [{ min: { x: 104, y: 61, z: 38 }, max: { x: 178, y: 126.1, z: 94 } }, { min: { x: 166, y: 60.5, z: 150 }, max: { x: 184.6, y: 126.1, z: 194 } }] as const;
 /** where he may be on that floor, from the foot of the stairs in the north to the bank's gate: its two ends and the strip between them along the Drum's wall */
 export const OUTSIDE = [{ min: { x: 104, y: 62.5, z: 42 }, max: { x: 178, y: 72, z: 96 } }, { min: { x: 144, y: 62.5, z: 92 }, max: { x: 178, y: 72, z: 152 } }, { min: { x: 164, y: 62.5, z: 150 }, max: { x: 188.4, y: 72, z: 188.4 } }] as const;
