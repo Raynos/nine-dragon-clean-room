@@ -18,8 +18,9 @@ import { yard } from '../move/hands';
 const STAIR = [block(-3.8, 3.8, -1, 0, 0, 3.2, 'floor'), block(-3.8, 3.8, 0, 6, -0.4, 0), ...steps(0, -5.1, 3.2 + 30 * 0.34, '-z', 30, 0.17, 0.34, 3.8), block(-3.8, 3.8, -6.1, -5.1, 13.4, 20.4, 'floor'), block(-4.2, -3.8, -6, 6, -0.4, 20.4), block(3.8, 4.2, -6, 6, -0.4, 20.4)];
 /** the red door as it hangs in the city, on five steps of its own before a flat terrace; turned as the wall is (tests/one/m3-where.test.ts asks the city's plan for both) */
 export const RED = new Doorway({ x: 171.154, y: 192.7, z: 47.549 }, -47.194 * Math.PI / 180);
-const FRONT = [block(-8, 8, -1.2, -0.7, 0, 12, 'floor'), ...[0, 1, 2, 3, 4].map((i) => block(-1.6, 1.6, -0.8, -0.14 * i, 0, 1.16 + i * 0.36, 'floor')), block(-8, -1.15, -1, 5, -0.5, 0), block(1.15, 8, -1, 5, -0.5, 0), block(-1.15, 1.15, -1, 5, -0.6, -0.4)];
-const turned = (all: readonly Solid[], d: Doorway): Solid[] => all.map((b) => ({ ...b, ...d.to(b.x, b.y, b.z), rot: { x: 0, y: Math.sin(d.out / 2), z: 0, w: Math.cos(d.out / 2) } }));
+/** the ground before it in the city: a landing, five low steps, the terrace */
+export const FRONT = [block(-8, 8, -1.2, -0.7, 0, 12, 'floor'), ...[0, 1, 2, 3, 4].map((i) => block(-1.6, 1.6, -0.8, -0.14 * i, 0, 1.16 + i * 0.36, 'floor')), block(-8, -1.15, -1, 5, -0.5, 0), block(1.15, 8, -1, 5, -0.5, 0), block(-1.15, 1.15, -1, 5, -0.6, -0.4)];
+export const turned = (all: readonly Solid[], d: Doorway): Solid[] => all.map((b) => ({ ...b, ...d.to(b.x, b.y, b.z), rot: { x: 0, y: Math.sin(d.out / 2), z: 0, w: Math.cos(d.out / 2) } }));
 const marks = (d: Doorway) => ({ kang: { at: d.to(0, 0, 0.62), facing: d.out }, 'before-kang': { at: d.at.y ? d.to(0, -0.65, 3.2) : { x: 0, y: 0, z: 2.4 }, facing: Math.PI + d.out } });
 export type Now = { hand: Hand; t: number; n: number; /** to him (m) */ d: number; /** till his blow lands (s) */ left: number; /** it stands on the screen */ told: boolean; /** an empty breath */ breathes: boolean; tick: number };
 export type Way = (s: Now) => void;

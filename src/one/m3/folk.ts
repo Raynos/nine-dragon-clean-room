@@ -60,8 +60,8 @@ export type Held = keyof typeof HOLDS;
 export class Folk implements Extra {
   private readonly all = new Map<Who, Standing>(); private readonly shown = new Set<Who>(); private follows: { s: Standing; far: number; side: number } | null = null; private talk: string | null = null; private readonly high: (z: number) => number;
   private parry = -1;
-  constructor(readonly game: Game) { this.high = game.id === 'gate' ? downTo : groundAt; game.extras.add(this); }
-  static of(game: Game): Folk { let f = folks.get(game); if (!f) folks.set(game, (f = new Folk(game))); return f; }
+  constructor(readonly game: Game, high?: (z: number) => number) { this.high = high ?? (game.id === 'gate' ? downTo : groundAt); game.extras.add(this); }
+  /** `high`: the ground they walk on, by how far out (z), if it is not the old stair's */ static of(game: Game, high?: (z: number) => number): Folk { let f = folks.get(game); if (!f) folks.set(game, (f = new Folk(game, high))); return f; }
   get(who: Who, parts?: Parts): Standing {
     let s = this.all.get(who); if (s) return s;
     s = new Standing(this.game.scene, ROLES[who], { x: 0, z: 0, facing: 0 }, { parts }); s.looks = () => this.game.hero.pos; s.speaks = () => this.talk !== null && says(this.talk, this.game.line) === who; this.all.set(who, s); if (who === 'kang') this.holds('kang', 'bar'); 
