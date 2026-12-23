@@ -16,11 +16,11 @@ it('asks no gangs of the square and the Night Market, and no head of the square'
   for (const number of [1, 14]) expect(lacks({ ...bare, number })[0]).toEqual([]);
   expect(lacks({ ...bare, number: 1, head: null })[1].join()).not.toMatch(/head|camp/); expect(lacks({ ...bare, number: 14 })[1].join()).toMatch(/its head/);
 });
-it('asks one way of two districts and no story of three, and says why', () => {
+it('asks one way of two districts and no story of four, and says why', () => {
   const one = { ...full, number: 13, ways: ['a'] }, none = { ...full, number: 14, stories: [] };
   for (const d of [one, none]) { expect(lacks(d)[0]).toEqual([]); expect(lacks({ ...d, number: 6 })[0]).toHaveLength(1); }
   expect(lacks({ ...one, number: 23 })[0]).toEqual([]);
-  for (const number of [5, 12]) expect(lacks({ ...none, number })[0]).toEqual([]);
+  for (const number of [5, 7, 12]) expect(lacks({ ...none, number })[0]).toEqual([]);
   expect(lacks({ ...one, ways: [] })[0]).toEqual(['way in on foot']); expect(sheet(one)).toMatch(/agreed .*one way.*\n  finished   \S/); expect(sheet(none)).toMatch(/agreed .*no side story/);
 });
 it('names a way that a later mission opens, and does not count it', () => {
