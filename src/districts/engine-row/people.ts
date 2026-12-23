@@ -28,6 +28,9 @@ export const people: People = {
     { ...one('up-there', 0, 0, 110, 'behind', 'watcher', { voice: 'tiles', ...OCHRE }), at: ((p) => ({ x: p[0], y: p[1], z: p[2] }))(by(FIVE, .95, 2.55, DECK.y + .03)) },
     // in the north: two at a crate of pins, one who looks out where the company's men have turned round
     one('pins-1', -230.4, -194.1, S, 'over', 'vendor', { voice: 'porter', ...TEAL }), one('pins-2', -229.4, -194, S - 15, 'hip', 'watcher', { voice: 'granny' }), one('far-rail', -226.35, -201.8, E, 'rail', 'watcher', { voice: 'shop', ...BRICK }),
+    // past the last wheel: two at a game under the engine and one who knows better, and two at the students' fire
+    one('game-1', -236.79, -206.96, -152, 'over', 'customer', { voice: 'porter', ...OCHRE }), one('game-2', -237.73, -208.72, 28, 'chats', 'customer', { voice: 'tiles', ...TEAL }), one('game-3', -238.14, -207.15, 118, 'hip', 'watcher', { voice: 'granny', ...BRICK }),
+    one('fire-1', -239.3, -213.9, W - 30, 'chats', 'watcher', { voice: 'shop', ...LINEN }), one('fire-2', -240.3, -213.5, S + 170, 'behind', 'watcher', { voice: 'porter', ...RUST }),
     one('tells', -227.6, -142.2, 60, 'tells', 'watcher', { voice: 'skewer' }), one('hears', -226.7, -141.6, W - 30, 'hears', 'watcher', { voice: 'shop' }),
     // Three who have a day of their own, and the same coat all day long. The sailmaker sews while the sun is on her bench, eats by the tea stand, brings the rags in from the
     // line behind the grease shed, and stands at the rail when it is dark

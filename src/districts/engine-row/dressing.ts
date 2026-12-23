@@ -11,6 +11,7 @@ import { dice } from '../../look/stand/street';
 import { IRON, OCHRE, RED, WOOD, mast } from './engine';
 import { forge } from './forge';
 import { END, STAND } from './keepers';
+import { head } from './head';
 import { north } from './north';
 import { HOUSES } from './plan';
 import { BACK, BRAKE, DRUM, ENGINES, FIVE, GATE, MOUTH, ROAD, SHELF, type V2 } from './where';
@@ -23,13 +24,13 @@ export function paving(wet: Shape): void {
     const edge = z < -109 ? -222.8 : z < -104 ? -223.2 : z < -99.5 ? -223.7 : z < -95 ? -224.6 : z < -91 ? -225.8 : -229.2, x1 = Math.min(x + cell, edge), z1 = Math.min(z + cell, -88); if (x1 - x < .1 || z1 - z < .1) continue;
     const by = x > -228.6 ? BOARDS : ROCK, y = ROAD + .012, lay = (a: number, b: number, k: number): void => { if (b - a > .05) wet.quad([a, y, z1], [b, y, z1], [b, y, z], [a, y, z], { ...by, tint: [by.tint![0] * k, by.tint![1] * k, by.tint![2] * k] }, { u0: Math.floor(r() * 5), v0: Math.floor(r() * 5) }); }, k = .84 + r() * .3;
     // the boards are worn pale where everybody walks, and darken by and by towards the doors and the rail
-    if (by === ROCK) lay(x, x1, k); else for (const [a, b, worn] of [[-229, -228.1, 1.05], [-228.1, -227.2, 1.3], [-227.2, -226.5, 1.7], [-226.5, -225.1, 2.05], [-225.1, -224.4, 1.75], [-224.4, -223.6, 1.45], [-223.6, -222, 1.2]] as const) lay(Math.max(x, a), Math.min(x1, b), worn * (.92 + k * .1));
+    if (by === ROCK) lay(x, x1, k); else for (const [a, b, worn] of [[-229, -228.1, 1.4], [-228.1, -227.2, 1.6], [-227.2, -226.5, 1.85], [-226.5, -225.1, 2.05], [-225.1, -224.4, 1.75], [-224.4, -223.6, 1.65], [-223.6, -222, 1.5]] as const) lay(Math.max(x, a), Math.min(x1, b), worn * (.92 + k * .1));
   }
 }
 /** walls of stone, breast high, with a coping: round the yard and at the south end */
 function parapet(s: Shape, a: V2, b: V2): void {
   const long = Math.hypot(b[0] - a[0], b[1] - a[1]), turn = Math.atan2(-(b[1] - a[1]), b[0] - a[0]) * 180 / Math.PI;
-  s.at([(a[0] + b[0]) / 2, SHELF, (a[1] + b[1]) / 2], turn, () => { s.box([-long / 2, 0, -.18], [long / 2, 1.18, .18], BRICK); s.box([-long / 2 - .05, 1.18, -.26], [long / 2 + .05, 1.32, .26], STONE, { bevel: .03 }); });
+  s.at([(a[0] + b[0]) / 2, SHELF, (a[1] + b[1]) / 2], turn, () => { s.box([-long / 2, -.9, -.18], [long / 2, 1.18, .18], BRICK); s.box([-long / 2 - .05, 1.18, -.26], [long / 2 + .05, 1.32, .26], STONE, { bevel: .03 }); });
 }
 /** the alleys between the houses, each shut by a wall a little back from the fronts */
 export const ALLEYS = [{ x: -231, z: -145.15, half: 2.1 }, { x: -230.6, z: -132.45, half: .5 }] as const;
@@ -94,12 +95,12 @@ export function byHand(b: Block): void {
   s.box([-235.55, SHELF - .05, -107.25], [-229.65, SHELF + .135, -99.95], STONE, { bevel: .03 });
   // two ochre lines along the doors, trodden off in places: what stands outside must stay behind them
   { const r = dice(41), OLD: Paint = { scan: 'plain', tint: [.27, .17, .05], wet: .1, grime: 1 }; for (const x of [-227.36, -227.18]) for (let z = -159; z < -111;) { const long = .35 + r() * 1.5, z1 = Math.min(-111, z + long), a = x - .045 + r() * .035, c = x + .045 - r() * .035, k = .6 + r() * .5; s.quad([a, ROAD + .03, z1], [c, ROAD + .03, z1], [x + .045 - r() * .03, ROAD + .03, z], [x - .045 + r() * .03, ROAD + .03, z], { ...OLD, tint: [.27 * k, .17 * k, .05 * k] }); z = z1 + (r() < .45 ? .25 + r() * 1.3 : .05); } }
-  // grease that never comes out
-  for (const [x, z, q] of [[-226.2, -122.6, .34], [-225.8, -122.9, .2], [-226.9, -131.4, .26], [-225.1, -136.8, .3], [-226.4, -149.2, .36], [-226.8, -149.6, .2], [-227.6, -119.2, .4]] as const) s.tube([[x, ROAD + .01, z], [x, ROAD + .026, z]], q, { scan: 'plain', tint: [.035, .028, .022], wet: .3 }, 14, true);
+  // grease that never comes out: brown and thin, or it reads as a hole in the boards
+  for (const [x, z, q] of [[-226.2, -122.6, .34], [-225.8, -122.9, .2], [-226.9, -131.4, .26], [-225.1, -136.8, .3], [-226.4, -149.2, .36], [-226.8, -149.6, .2], [-227.6, -119.2, .4]] as const) for (const [dx, dz, k] of [[0, 0, .62], [.5, .3, .34], [-.35, .55, .26]] as const) s.tube([[x + dx * q, ROAD + .01, z + dz * q], [x + dx * q, ROAD + .024 + k * .002, z + dz * q]], q * k, { scan: 'wood-planks', tint: [.5, .36, .24], wet: .35, grime: .5 }, 11, true);
   tea(s);
   drum(s);
   forge(s);
-  north(b);
+  north(b); head(b);
   // the barred gangway
   { const { x, north, south, high } = MOUTH; for (const z of [north, south]) s.box([x - .06, ROAD, z - .06], [x + .06, ROAD + high + .12, z + .06], RED, { bevel: .01 }); for (const y of [.12, 1.1, high]) s.box([x - .025, ROAD + y - .03, north], [x + .025, ROAD + y + .03, south], IRON); for (let z = north + .15; z < south - .05; z += .15) s.tube([[x, ROAD + .12, z], [x, ROAD + high + .1, z]], .014, IRON, 6); s.box([x - .09, ROAD + .98, -125.62], [x + .05, ROAD + 1.24, -125.38], OCHRE, { bevel: .015 }); }
   // the bolted gate to the deck behind the sixth engine: bars, and a bolt as thick as an arm

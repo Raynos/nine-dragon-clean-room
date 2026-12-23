@@ -16,7 +16,7 @@ export async function load({ phone, done }: Pick<Asked, 'phone' | 'done'>): Prom
   const [{ prints, ...drawn }, kept] = await Promise.all([shapesOf(card.id, { phone }), keepers()]), late = done?.(BRAKES.until) ?? false, works = moving(late), { levers: _, ...unbraked } = zone;
   const { lamps = [] } = drawn, steam = steamMesh([-.42, -.08, .24].map((x) => ({ at: [END.x + x, ROAD + END.high + .24, END.z], high: .75, wide: .16, thick: .5 })), lamps, bakeNoise());
   // the lamps along the boards draw long soft lines in them; faint ones, for the boards are worn and not wet
-  const shine = lamps.filter((l) => l.at[0] > -229.6 && l.at[1] < ROAD + 5.5 && l.colour[0] >= l.colour[2]).sort((a, b) => b.power - a.power).slice(0, phone ? 6 : 14).map((l) => ({ ...l, power: Math.min(l.power, 22) * .5, wide: .4 }));
+  const shine = lamps.filter((l) => l.at[0] > -229.6 && l.at[1] < ROAD + 5.5 && l.colour[0] >= l.colour[2]).sort((a, b) => b.power - a.power).slice(0, phone ? 6 : 14).map((l) => ({ ...l, power: Math.min(l.power, 22) * .25, wide: .5 }));
   return { ...drawn, look: { ...drawn.look, movers: works.movers, damp: lines(shine) }, things: [...streetThings(PLAN, prints), kept, steam.mesh, ...works.things], zone: late ? unbraked : zone, draw: (dt) => { steam.time.value += dt; works.draw(dt); }, begin: (game) => works.begin(game), end: () => works.end(),
     // engine five's brake; whoever pulls its lever asks for it by this name
     shows: (name, how) => name === 'engine-row.brake' && !late && works.brakes(how === 'on') };

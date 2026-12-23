@@ -14,7 +14,7 @@ export const CAMP = 'engine-row.gate', MID = { x: -238.4, z: -103 } as const;
  *  grease shed: he takes the pins out of the wheels that stand */
 export const PRACTICE = 'engine-row.yard', PINS = 'engine-row.pins';
 const RAD = Math.PI / 180, BEAT = { x: -226.7, z: -189.6 } as const, TO = { x: .1, y: 0, z: 18.6 } as const, put = (x: number, z: number, id: string, turn: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: { x, y: ROAD + .05, z }, facing: turn * RAD }), pupil = (id: string, x: number, z: number, turn: number): DenFoe => put(YARD.x + x, YARD.z + z, id, turn);
-const FITTER = { ...OWN.baton!, elite: true, name: 'Company fitter', look: 'fitter', hp: OWN.baton!.hp * 3, dmg: 1.25 };
+const FITTER = { ...OWN.baton!, elite: true, name: 'Company fitter', look: 'fitter', hp: OWN.baton!.hp * 4.5, dmg: 1.8 };
 const at = (x: number, z: number) => ({ x: MID.x + x, y: ROAD + .05, z: MID.z + z }), man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(x, z), facing: Math.PI }), from = (f: Foe): boolean => f.den === CAMP;
 const vec = ([x, y, z]: Readonly<V3>) => ({ x, y, z });
 export const zone: Ground = {

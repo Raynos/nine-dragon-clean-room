@@ -6,6 +6,8 @@ import { BEFORE, DECK, HUB, LIFT, RADIUS, ROAD } from './where';
 import { BLADES, STEP } from './beat';
 
 export const RED: Paint = { scan: 'metal-flaking', tint: [1.35, .42, .26], grime: .5, wet: .1 }, IRON: Paint = { scan: 'metal-flaking', tint: [.55, .52, .5], grime: .7, wet: .1 }, PALE: Paint = { scan: 'metal-sheet', tint: [1.25, 1.16, .98], grime: .45, wet: .1 }, OCHRE: Paint = { scan: 'metal-flaking', tint: [1.5, 1.08, .4], grime: .5, wet: .1 }, WOOD: Paint = { scan: 'wood-planks', tint: [1.05, .8, .58], grime: .55, wet: .1 }, BLACK: Paint = { scan: 'plain', tint: [.03, .03, .035] };
+/** the legs are old and dark; the orange is left to edges, lattice and rivets */
+const LEG: Paint = { scan: 'metal-flaking', tint: [.44, .165, .11], grime: .8, wet: .1 };
 const FOOTING: Paint = { scan: 'concrete-stained', tint: [.95, .88, .78], grime: .8, wet: .15 };
 const H = HUB - ROAD, FOOT = 3.2, HEAD = .8;
 /** half the mast's width so high over the street */
@@ -26,7 +28,7 @@ export function number(s: Shape, n: string, x: number, z0: number, y: number, si
 /** all of it that stands still. `deck`: engine five's, with the lift beside it */
 export function mast(s: Shape, n: string, deck: boolean): void {
   const legs = [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const, at = (k: number, y: number): V3 => { const w = halfAt(y); return [legs[k % 4]![0] * w, y, legs[k % 4]![1] * w]; };
-  for (let k = 0; k < 4; k++) { const a = at(k, .3), b = at(k, H - .8); s.sweep([[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]], [a, b], RED, { closed: true, ends: true }); /* (a hand wider and higher than the city's own block, which goes down into the rock and is still drawn inside it) */ s.box([a[0] - 1.6, 0, a[2] - 1.6], [a[0] + 1.6, .365, a[2] + 1.6], FOOTING, { bevel: .04 }); s.box([a[0] - .85, .33, a[2] - .85], [a[0] + .85, .62, a[2] + .85], IRON, { bevel: .03 }); for (const e of [[-.65, -.65], [.65, -.65], [.65, .65], [-.65, .65]] as const) s.tube([[a[0] + e[0], .6, a[2] + e[1]], [a[0] + e[0], .74, a[2] + e[1]]], .07, IRON, 6, true); }
+  for (let k = 0; k < 4; k++) { const a = at(k, .3), b = at(k, H - .8); s.sweep([[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]], [a, b], LEG, { closed: true, ends: true }); for (const e of [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]] as const) s.tube([[a[0] + e[0], a[1], a[2] + e[1]], [b[0] + e[0], b[1], b[2] + e[1]]], .035, RED, 4); /* (a hand wider and higher than the city's own block, which goes down into the rock and is still drawn inside it) */ s.box([a[0] - 1.6, 0, a[2] - 1.6], [a[0] + 1.6, .365, a[2] + 1.6], FOOTING, { bevel: .04 }); s.box([a[0] - .85, .33, a[2] - .85], [a[0] + .85, .62, a[2] + .85], IRON, { bevel: .03 }); for (const e of [[-.65, -.65], [.65, -.65], [.65, .65], [-.65, .65]] as const) s.tube([[a[0] + e[0], .6, a[2] + e[1]], [a[0] + e[0], .74, a[2] + e[1]]], .07, IRON, 6, true); }
   const rows = [4.6, 9.2, 13.5, 17.4, 20.8, 23.4];
   rows.forEach((y, i) => { for (let k = 0; k < 4; k++) { s.tube([at(k, y), at(k + 1, y)], .13, RED, 6); if (i) { s.tube([at(k, rows[i - 1]!), at(k + 1, y)], .075, IRON, 5); s.tube([at(k + 1, rows[i - 1]!), at(k, y)], .075, IRON, 5); } } });
   // the head, its shaft, the tail with the number, and the red lamp

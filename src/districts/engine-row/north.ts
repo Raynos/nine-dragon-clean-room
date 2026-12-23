@@ -24,9 +24,9 @@ export function pavingNorth(wet: Shape): void {
   for (let z = -227; z < -162.9; z += cell) {
     const z1 = Math.min(z + cell, -162.8), e = Math.min(edgeAt(z), edgeAt(z1)) + .55, planks = z > -205, from = planks ? e - 5.4 : e;
     const lay = (a: number, b: number, by: Paint, k: number): void => { if (b - a > .05) wet.quad([a, y, z1], [b, y, z1], [b, y, z], [a, y, z], { ...by, tint: [by.tint![0] * k, by.tint![1] * k, by.tint![2] * k] }, { u0: Math.floor(r() * 5), v0: Math.floor(r() * 5) }); };
-    for (let x = -242.4; x < from; x += cell) lay(x, Math.min(x + cell, from), ROCK, .84 + r() * .3);
+    for (let x = -242.4; x < from; x += cell) lay(x, Math.min(x + cell, from), ROCK, (z < -203 ? 1.25 : 1) * (.84 + r() * .3));
     // (fewer feet than in the south: the boards are greyer, and worn only in the middle)
-    if (planks) { const k = .86 + r() * .2; for (const [a, b, worn] of [[-5.4, -4.2, .82], [-4.2, -3.2, 1.05], [-3.2, -1.9, 1.45], [-1.9, -1, 1.1], [-1, 0, .85]] as const) lay(e + a, e + b, BOARDS, worn * k); }
+    if (planks) { const k = .86 + r() * .2; for (const [a, b, worn] of [[-5.4, -4.2, 1.2], [-4.2, -3.2, 1.35], [-3.2, -1.9, 1.6], [-1.9, -1, 1.4], [-1, 0, 1.2]] as const) lay(e + a, e + b, BOARDS, worn * k); }
   }
 }
 
