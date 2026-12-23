@@ -35,8 +35,8 @@ export const zone: Ground = {
   ] },
   // (whoever leads them digs where others burn: his own look and his own spade come later; until then a plain spear)
   { id: COFFINS, name: 'Coffin thieves', level: 8, respawn: 60, mark: toCity(-1.2, 0.05, 48.2), box: boxOf(JOINER), bands: [
-    [man('spear', -1.4, 48.4), man('docker', -2.9, 49.6), man('runner', 0.2, 49.8)],
-    [man('docker', -2.4, 48.2), man('cleaver', -0.6, 49.9), man('runner', 0.5, 48.4)],
+    [man('spear', -1.4, 48.4), man('docker', -2.9, 49.6), man('runner', -0.6, 49.9)],
+    [man('docker', -2.4, 48.2), man('cleaver', -0.6, 49.9), man('runner', -0.9, 48.3)],
   ] },
   { id: PATROL, name: 'Paper patrol', level: 9, hard: true, respawn: 90, mark: beat, walks: { by: { x: turn.x - beat.x, y: 0, z: turn.z - beat.z }, pace: 1.1, notices: 6 }, box: boxOf(SHELF),
     bands: [[{ ...guard('baton', 2, -4.9), own: Object.assign(sergeant(), { elite: true, name: 'Name taker' }) }, guard('baton', 1.3, -4), guard('shield', 2.7, -3.9)]] }],

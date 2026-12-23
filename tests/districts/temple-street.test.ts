@@ -13,7 +13,7 @@ import { shapes } from '../../src/districts/temple-street/shapes';
 import { AT, LEDGE, edge, toCity, toHollow } from '../../src/districts/temple-street/where';
 import { zone } from '../../src/districts/temple-street/zone';
 import { CARDS, settle } from '../../src/zone/city/district';
-import { Edge, closed } from '../../src/zone/city/edge';
+import { Edge, closed, shuts } from '../../src/zone/city/edge';
 
 const feet = [...people.stands.map((s) => ({ id: s.id, p: s.at })), ...people.rounds.flatMap((r) => r.along.map((p, i) => ({ id: `${r.id} ${i}`, p })))].map(({ id, p }) => ({ id, ...toHollow(p) }));
 test('the rail holds whoever is in the air over it, and lets him go along it, back, and out on his hook', () => {
@@ -48,3 +48,11 @@ test('the loft wants a run at the wall: a leap from close by does not get him up
   const up = async (from: number) => { const { r, here, to } = await feetOn(from, -12); let t = 0; if (from > -2) to(-1, -12, 1); r.hand.press('jump'); to(-7, -12, 2.6, () => { if (++t === 24) r.hand.release('jump'); }); r.run(1); return { ...here(), to }; };
   expect((await up(-3.4)).y).toBeLessThan(0.3); const on = await up(1.4); expect(on.y).toBeGreaterThan(LOFT.y - 0.1); expect(on.q).toBeLessThan(LOFT.front); const { to } = on; expect(to(0.8, -11.6, 6)).toBe(true);
 }, 30000);
+// (two of three grave robbers had no floor within 4 m on their map and were gone before he saw them, and the third never took a step)
+test('every man of a gang has floor on his map, and so has the whole lane between them and him', () => {
+  const { ground } = shapes({ phone: false }) as unknown as { ground: { solids: Parameters<typeof shuts>[0][] } }, all = ground.solids.filter((b) => !b.edge).map((b) => { const at = { ...b, x: b.x + AT.x, y: b.y + AT.y, z: b.z + AT.z }; return { of: toHollow(at), ...shuts(at) }; });
+  const by = (p: { x: number; y: number; z: number }) => all.filter(({ min, max }) => p.x >= min.x && p.x <= max.x && p.y >= min.y && p.y <= max.y && p.z >= min.z && p.z <= max.z).map((b) => b.of), shut: unknown[] = [];
+  for (const c of zone.camps) for (const f of c.bands.flat()) for (const o of by(f.at)) shut.push([c.id, toHollow(f.at), o]);
+  for (let s = 6; s < 50; s += 0.5) for (const o of by(toCity(-2.6, 0.05, s))) shut.push(['lane', s, o]);
+  expect(shut).toEqual([]);
+});
