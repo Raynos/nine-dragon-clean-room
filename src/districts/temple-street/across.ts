@@ -30,7 +30,7 @@ function side(s: Shape, seed: number): void {
   s.tube([[h - 0.25, STACK.foot, 0.1], [h - 0.25, STACK.top - 1.5, 0.1]], 0.07, RUST, 7); s.lamp({ at: [-1.1, 5.9, 1.5], colour: WARM, power: 20, reach: 8, kind: 'lamp' }); s.lamp({ at: [1.1, -0.7, 1.6], colour: WARM, power: 24, reach: 9, kind: 'lamp' });
 }
 function chimney(s: Shape): void {
-  const { x, z, half: h, top, foot } = STACK, out = h + 0.05; s.box([x - out, foot, z - out], [x + out, top + 0.03, z + out], BRICK, { bevel: 0.04, skip: 'y' });
+  const { x, z, half: h, top, foot } = STACK, out = h + 0.4; /* (the city draws its own a hand or two outside its measure: a shell nearer than that is hidden in it) */ s.box([x - out, foot, z - out], [x + out, top + 0.03, z + out], BRICK, { bevel: 0.04, skip: 'y' });
   for (let y = foot + 1; y < top; y += 3.3) s.box([x - out - 0.05, y - 0.07, z - out - 0.05], [x + out + 0.05, y + 0.07, z + out + 0.05], RUST, { bevel: 0.015 }); s.box([x - out - 0.22, top - 0.55, z - out - 0.22], [x + out + 0.22, top + 0.1, z + out + 0.22], BRICK, { bevel: 0.05 });
   // to the street, and up along the gorge
   s.at([x - out, 0, z], -90, () => side(s, 1)); s.at([x, 0, z - out], 180, () => side(s, 2));
