@@ -34,3 +34,7 @@ test('nobody stands where he arrives', () => {
   const { at } = card.spots.stop!, far = (p: { x: number; z: number }): number => Math.hypot(p.x - at.x, p.z - at.z); for (const s of people.stands) expect(far(s.at), s.id).toBeGreaterThan(1.5); for (const g of people.rounds) for (const s of g.stops ?? [{ at: 0 }]) expect(far(g.along[s.at]!), g.id).toBeGreaterThan(1.5);
 });
 test('there is a plate over the slot in the city\'s floor, on the way to the doors', () => { for (const x of [-71, -67.5, -64]) for (const z of [-45, -44.4, -43.8]) expect(solids.some((b) => Math.abs(x - b.x) <= b.hx && Math.abs(z - b.z) <= b.hz && Math.abs(b.y + b.hy - FLOOR) < 0.01), `${x} ${z}`).toBe(true); });
+test('whoever is asked about the tag can be walked up to, and somebody is there to answer', () => {
+  const job = zone.jobs.find((j) => j.work?.kind === 'find')!, at = job.work!.kind === 'find' ? job.work!.at : []; expect(at.length).toBeGreaterThan(2);
+  for (const p of at) { expect(inPier(p.x, p.z), `${p.x} ${p.z}`).toBe(false); expect(solids.filter((b) => Math.abs(p.x - b.x) < b.hx + .3 && Math.abs(p.z - b.z) < b.hz + .3 && b.y + b.hy > FLOOR + .3 && b.y - b.hy < FLOOR + 1.6), `${p.x} ${p.z}`).toEqual([]); expect(Math.min(...people.stands.map((q) => Math.hypot(q.at.x - p.x, q.at.z - p.z))), `${p.x} ${p.z}`).toBeLessThan(2.4); }
+});

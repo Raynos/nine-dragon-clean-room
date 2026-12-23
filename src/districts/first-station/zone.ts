@@ -4,7 +4,7 @@ import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { Finds } from '../../zone/finds';
-import type { Ground } from '../../zone/grounds';
+import { workOf, type Ground } from '../../zone/grounds';
 import { card } from './card';
 import { FLOOR, STORES, TRUNK } from './where';
 
@@ -22,6 +22,8 @@ export const finds: Finds = {
 const STORE = 'first-station.stores', { x0, x1, z0, z1 } = STORES, from = (f: Foe): boolean => f.den === STORE, at = (x: number, z: number) => ({ x, y: FLOOR + 0.05, z }), middle = at(-58, -37);
 /** he comes up the aisle from the shops, at +z */
 const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(x, z), facing: 0 });
+/** at the end of a table, before two shops in the west wall, and by the two who talk */
+const ASKED = [at(-69.5, -25.8), at(-77.9, -30), at(-77.9, -24.6), at(-59.4, -8.4)];
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [10, 12], rares: [], spots, finds, board: spots.contract!.at,
   // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
@@ -34,5 +36,7 @@ export const zone: Ground = {
   jobs: [
     { id: 'first-station.table', name: 'One table', text: 'Beat the hoarders at the stores', of: 3, counts: from, at: middle },
     { id: 'first-station.six', name: 'Open the stores', text: 'Beat them and those who come after', of: 6, counts: from, at: middle },
+    // (the board has a tag for every table, red for who has eaten: those who eat, wash, mend and talk are asked, another one knows each time)
+    workOf('first-station.tag', 'One tag left', 'Ask whose tag still hangs on the board', { kind: 'find', at: ASKED, word: 'Ask', no: 'Not mine. I\'ve eaten.' }),
   ],
 };
