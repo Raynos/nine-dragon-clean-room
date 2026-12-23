@@ -1,6 +1,7 @@
 // The Four Towers: the road and the servants' lane can be walked, the small door too, nobody is put into something solid, and it costs no more than it may.
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/four-towers/card';
+import { districtAt } from '../../src/zone/open/districts';
 import { Ball } from '../../src/districts/four-towers/guests';
 import { people } from '../../src/districts/four-towers/people';
 import { zone } from '../../src/districts/four-towers/zone';
@@ -51,3 +52,7 @@ test('it costs no more than it may', () => {
   expect(sum).toBeLessThan(320_000); expect(b.walls.lamps.length).toBeLessThan(60);
   const made = shapes({ phone: false }); expect(made.lamps.length).toBe(b.walls.lamps.length); console.log('lens boxes', made.look.lens?.length);
 }, 60_000);
+test('in the ballroom the map reads The Four Towers up to its eastern door, though Kite Roofs lies round it, and on the street under it Kite Roofs', () => {
+  for (let x: number = A.x - 12; x <= OUT.x; x += .5) expect(districtAt({ x, y: A.ball + .1, z: A.z }, null)?.id, `x ${x}`).toBe('four-towers');
+  expect(districtAt({ x: 183, y: 395.2, z: A.z }, null)?.id).toBe('kite-roofs');
+});

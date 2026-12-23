@@ -15,7 +15,9 @@ import { A, B, COURT, DOOR, EDGE, HALL, HATCH, LANE, OUT, RAFT, ROAD, ROCK, Y, s
 
 /** Tower Road and its forecourt from above, with the terrace in the west where the stair from Station Road comes up: their boxes lie over one another there. Corner by
  *  corner, down the railing from the north, round the terrace, and back along the towers */
-const FLOOR: NonNullable<Card['floor']> = [...EDGE.filter(([, z]) => z <= -107.8), [129.5, -107.4], [120.5, -106.8], [120.5, -99.8], [131, -100.8], ...EDGE.slice(-1), [COURT.x1 + .3, COURT.z1], [COURT.x1 + .3, COURT.z0 - .2], [140, COURT.z0 - .2], [140, ROAD.from]];
+const FLOOR: NonNullable<Card['floor']> = [...EDGE.filter(([, z]) => z <= -107.8), [129.5, -107.4], [120.5, -106.8], [120.5, -99.8], [131, -100.8], ...EDGE.slice(-1), [COURT.x1 + .3, COURT.z1], [COURT.x1 + .3, COURT.z0 - .2], [140, COURT.z0 - .2], [140, ROAD.from],
+  // and the ballroom's eastern third, which lies in Kite Roofs' box: there and back over the same line
+  EDGE[0]!, [156, HALL.min.z], [OUT.x + 1.95, HALL.min.z], [OUT.x + 1.95, HALL.max.z], [156, HALL.max.z], [156, HALL.min.z]];
 
 export const card: Card = {
   id: 'four-towers', number: 19, name: 'The Four Towers',
@@ -25,7 +27,7 @@ export const card: Card = {
   // the ballroom's one door, onto the red bridge. The road's south end and the gap to the public lifts have gates of their own (court.ts): Goodnight Bridge and Station Road
   // lie behind the one, Kite Roofs up the other, and their streets there are not finished
   ways: [{ at: { x: OUT.x, y: A.ball + .03, z: (OUT.z0 + OUT.z1) / 2 }, facing: Math.PI / 2, wide: OUT.z1 - OUT.z0, high: OUT.high, over: 4, to: 'cloud-gardens' }],
-  stops: { stop: 'The Four Towers' },
+  open: true, stops: { stop: 'The Four Towers' },
   // The towers with all the city hangs on them, the road before them, and the lane behind the wall. Of the fourth only the foot and the top: a stair climbs its side to the cliff
   // huts and crates that the plain city puts where the forecourt is empty
   unpainted: [{ min: { x: 133.5, y: Y - .6, z: -110.4 }, max: { x: 156, y: Y + 9, z: -94.6 } }],
