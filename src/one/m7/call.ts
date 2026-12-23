@@ -5,6 +5,7 @@ import type { Beat, Extra, Game, Host } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { hash2 } from '../../core/rng';
 import { oneScreen } from '../../screens/one';
+import { SLATE_MAN } from '../../hero/lift';
 import { ROLES } from '../m3/folk';
 import { Cast } from '../m4/cast';
 import { FEI, FONG, YUN } from '../m4/folk';
@@ -59,10 +60,12 @@ export const rollCall: Beat = ({ game, fresh }) => {
   // (drawn from the start, deep under the square: made when she turns the book round, it came too late for its own picture)
   const papers = [sheet, clicker?.mesh].flatMap((m) => (m ? [m] : [])), DEEP = 30, away = (): void => { for (const m of papers) { game.scene.remove(m); m.geometry.dispose(); } }; clicker?.says(CALL.all); for (const m of papers) { m.position.y -= DEEP; m.frustumCulled = false; game.scene.add(m); }
   const turns = (): void => { is = 'book'; t = 0; n = CALL.all; people.up = 0; for (const m of papers) m.position.y += DEEP; }, clicks = (): void => { is = 'clicked'; t = 0; const k = game.click('all'); clicker?.says(CALL.all + 1); now = `Red Door ${k || CALL.all + 1}`; game.sound('click', PAGE); };
+  // (the noodle man at his work, from three metres off and no nearer: nobody makes anything of it)
+  const pan = (): ReturnType<typeof shot> => shot({ x: 0.1, y: 1.72, z: 17.3 }, { x: 1.15, y: 1.28, z: 20.2 }, 36, game.camera.aspect);
   const wide = (): ReturnType<typeof shot> => shot({ x: -6.6, y: 3, z: 18.6 }, { x: 0.6, y: 0.9, z: 22.6 }, 52, game.camera.aspect), read = (): ReturnType<typeof shot> => shot({ x: PAGE.x, y: PAGE.y + 0.42, z: PAGE.z + 0.42 }, PAGE, 40, game.camera.aspect);
   const playing: Goes & { readonly todo: { text: string; at?: Vec } | null } = {
     get hands() { return is === 'comes' ? 'walk' as const : 'none' as const; }, get to() { return is === 'comes' ? at : null; }, get todo() { return is === 'comes' ? { text: 'Go to Mrs Fong', at: { ...fong.pos, y: 1.7 } } : null; },
-    get count() { return is === 'comes' ? null : now ?? `Red Door ${n}`; }, get lens() { return is === 'comes' ? undefined : is === 'calls' ? wide : is === 'book' || t < 2.6 ? read : wide; },
+    get count() { return is === 'comes' ? null : now ?? `Red Door ${n}`; }, get lens() { return is === 'comes' ? undefined : is === 'calls' ? wide : is === 'book' || t < 2.6 ? read : t < 6.4 ? pan : wide; },
     // (one button, and no word on it, only what the counter says: she has turned the book round, and it is in his hand)
     get prompt() { return is === 'book' && t > 1.4 ? { press: 'interact' as const, text: String(CALL.all) } : null; },
     use: () => (is === 'book' && t > 1.4 ? { at: PAGE, word: '', press: clicks } : null),
@@ -83,15 +86,32 @@ async function screenOn(game: Game): Promise<Extra | null> {
   return { draw: (dt: number) => one.tick(dt), stop() { game.scene.remove(one.group); one.channel.dispose(); one.screens.dispose(); } };
 }
 
+/** The company man with his box of 611 tickets: he comes up to the noodle man and the father from floor twelve, and it is those two who shake their heads. He holds it out for a while, and goes away */
+const OFFER = { comes: { x: 5.6, z: 20.7 }, stands: { x: 3, z: 20.7 }, no: [2.3, 4.4], leaves: 4.9, over: 7 } as const;
+const COMPANY = { ...SLATE_MAN, seed: 1511 };
+/** no: his eyes go from one side of that man to the other */
+const shakes = (at: Vec, t: number, late = 0): Vec => { const k = t - OFFER.no[0] - late; return { x: at.x, y: at.y, z: at.z + (k > 0 && t < OFFER.no[1] ? 1.1 * Math.sin(k * 7.5) : 0) }; };
+function tickets(): THREE.Group {
+  const g = new THREE.Group(), card = new THREE.MeshStandardNodeMaterial({ color: 0xb08a4a, roughness: 0.9 }), box = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.2, 0.28), card); g.add(box);
+  const face = written(0.34, 0.13, [0, 0, 0.142], 0, (c, w, h) => { c.fillStyle = '#efe3c4'; c.fillRect(0, 0, w, h); c.fillStyle = '#8f1d14'; c.font = `bold ${h * 0.62}px ${SERIF}`; c.fillText('611', w / 2, h * 0.54); }); g.add(face); box.castShadow = true; return g;
+}
+
 export const goodNews: Beat = ({ game, fresh }) => {
   const { c, people } = called(game), { hero, marks } = game, yun = c.put('yun', YUN, { x: -3.5, y: 0, z: 24.9, facing: -1.2 }), fei = c.put('fei', FEI, { ...marks.fei.at, y: 0, facing: marks.fei.facing }); if (fresh) game.put({ at: { x: BOOK.x + 0.1, y: 0.05, z: BOOK.z + 1.6 }, facing: Math.PI / 2 });
-  const talk = chat(game, 'good-news', { who: { fei, yun } }), front: Vec = { x: fei.pos.x + 1.1, y: 0, z: fei.pos.z + 0.3 }; let on = false, over = false, lit: Extra | null = null; people.up = 9; fei.looks = yun.looks = () => (on ? hero.pos : { x: -6.9, y: 1.7, z: 23.6 });
+  const talk = chat(game, 'good-news', { who: { fei, yun } }), front: Vec = { x: fei.pos.x + 1.1, y: 0, z: fei.pos.z + 0.3 }; let on = false, over = false, lit: Extra | null = null; people.up = 9;
+  const cook = c.has('cook') ?? c.put('cook', BAREHEADED, { x: 1.55, y: 0, z: 20.2, facing: Math.PI / 2 }), father = c.put('father', ROLES.father, { x: 1.35, y: 0, z: 21, facing: Math.PI / 2 }), man = c.put('company', COMPANY, { ...OFFER.comes, y: 0, facing: -Math.PI / 2 }), crate = painted() ? tickets() : null; let offers = -1; man.bears = 'load';
+  if (crate) { man.body.group.add(crate); crate.position.set(0, 1.02, 0.36); void headed(father.body, 'father'); if (fresh) { cap(cook.body)?.cut(); void headed(cook.body, HEAD); } }
+  const goes = (): void => { talk.stop(); on = false; offers = 0; people.seen = { x: 2.2, y: 0, z: 20.6 }; cook.put(1.55, 20.2, Math.PI / 2); cook.bears = 'folded'; father.bears = 'loose'; man.goes(OFFER.stands.x, OFFER.stands.z, -Math.PI / 2, 1.5); cook.looks = () => shakes(man.pos, offers); father.looks = () => shakes(man.pos, offers, 0.35); man.looks = () => (offers < OFFER.leaves ? cook.pos : null); };
+  const three = (): ReturnType<typeof shot> => shot({ x: 2.9, y: 1.62, z: 17.3 }, { x: 2.3, y: 1.2, z: 20.7 }, 36, game.camera.aspect);
+  fei.looks = yun.looks = () => (on ? hero.pos : { x: -6.9, y: 1.7, z: 23.6 });
   void screenOn(game).then((e) => { if (!e) return; if (over) e.stop(); else game.extras.add((lit = e)); }, (e: unknown) => console.warn('the screen on the square stays dark:', e));
   const playing: Goes & { readonly todo: { text: string; at?: Vec } | null } = {
-    get hands() { return on ? 'none' as const : 'walk' as const; }, get lens() { return on ? talk.lens : undefined; }, get to() { return on ? null : front; }, get todo() { return on ? null : { text: 'Find her under the screen', at: { ...fei.pos, y: 1.7 } }; },
-    tick(dt) { if (on) return talk.tick(dt); if (Math.hypot(hero.pos.x - front.x, hero.pos.z - front.z) < 1) { on = true; people.up = 0; people.seen = fei.pos; } return 'on'; },
-    draw(dt, k) { if (on) talk.draw?.(dt, k); }, skip() { if (on) talk.skip?.(); else game.put({ at: { ...front, y: 0.05 }, facing: -Math.PI / 2 }); },
-    stop() { over = true; talk.stop(); people.seen = null; people.up = 0; if (lit) { game.extras.delete(lit); lit.stop(); } },
+    get hands() { return on || offers >= 0 ? 'none' as const : 'walk' as const; }, get lens() { return offers >= 0 ? three : on ? talk.lens : undefined; }, get to() { return on || offers >= 0 ? null : front; }, get todo() { return on || offers >= 0 ? null : { text: 'Find her under the screen', at: { ...fei.pos, y: 1.7 } }; },
+    tick(dt) {
+      if (offers >= 0) { const was = offers; offers += dt; if (was < OFFER.leaves && offers >= OFFER.leaves) man.goes(OFFER.comes.x + 3, OFFER.comes.z, Math.PI / 2, 1.4); return offers > OFFER.over ? 'done' : 'on'; }
+      if (on) { if (talk.tick(dt) !== 'on') goes(); return 'on'; } if (Math.hypot(hero.pos.x - front.x, hero.pos.z - front.z) < 1) { on = true; people.up = 0; people.seen = fei.pos; } return 'on'; },
+    draw(dt, k) { if (on) talk.draw?.(dt, k); }, skip() { if (offers >= 0) offers = OFFER.over; else if (on) talk.skip?.(); else game.put({ at: { ...front, y: 0.05 }, facing: -Math.PI / 2 }); },
+    stop() { over = true; if (offers < 0) talk.stop(); cook.looks = father.looks = man.looks = null; people.seen = null; people.up = 0; if (lit) { game.extras.delete(lit); lit.stop(); } },
   };
   return playing;
 };
