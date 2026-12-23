@@ -7,7 +7,7 @@ import { yard } from './yard';
 
 const Y = 50;
 async function hallOf(o: { tries?: number; seed?: number; home?: boolean } = {}) {
-  const hall = new Hall({ x: 0, y: Y, z: 0 }), said: (ChowEvent & { t: number })[] = [], desk = hall.desk, r = await yard({ level: 8, seed: o.seed ?? 7, boxes: hall.boxes(), at: { x: AISLES[2]!, y: Y, z: -3.6 } });
+  const hall = new Hall({ x: 0, y: Y, z: 0 }), said: (ChowEvent & { t: number })[] = [], desk = hall.desk, r = await yard({ level: 8, seed: o.seed ?? 7, boxes: [...hall.boxes(), hall.gate], at: { x: AISLES[2]!, y: Y, z: -3.6 } });
   const { foe, chow } = chowIn(r.fight, 8, { x: AISLES[2]!, y: Y, z: 1 }, Math.PI, { hall, tries: o.tries, home: o.home, on: (e) => said.push({ ...e, t: r.fight.time }) }); foe.wake(); void desk;
   return { r, hall, foe, chow, said, whole: () => { r.fighter.hp = r.fighter.maxHp; return false; } };
 }

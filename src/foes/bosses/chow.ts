@@ -41,7 +41,7 @@ export const IRONS: Readonly<Record<'left' | 'right' | 'elbow' | 'drop', Attack>
 
 // ---------------------------------------------------------------- the hall
 /** Four aisles side by side along z, bunks between them, a cross aisle at either end, and the washroom behind the northern one. In its own metres, the middle of the four at 0, 0 */
-export const HALL = { aisle: 1.4, bunk: 1.8, long: 10, cross: 1.5, high: 2.55, tall: 6, bath: { wide: 6.4, deep: 6 }, door: 1.6 } as const;
+export const HALL = { aisle: 1.4, bunk: 1.8, long: 10, cross: 1.5, high: 2.55, tall: 6, bath: { wide: 6.4, deep: 6 }, door: 1.6, /** the way in */ entry: 1.4 } as const;
 const PITCH = HALL.aisle + HALL.bunk, HALF = HALL.long / 2, END = HALF + HALL.cross, OUTER = 2 * PITCH;
 export const AISLES: readonly number[] = [-1.5, -0.5, 0.5, 1.5].map((k) => k * PITCH);
 /** where the door to the washroom is: at the head of the third aisle */
@@ -54,16 +54,18 @@ export class Hall {
   bath(p: { x: number; z: number }): boolean { const o = this.own(p); return o.z > END + 0.3; }
   /** in one of the four aisles, between the bunks: which; or -1 */
   aisle(p: { x: number; z: number }): number { const o = this.own(p); return Math.abs(o.z) > HALF ? -1 : AISLES.findIndex((x) => Math.abs(o.x - x) <= HALL.aisle / 2 + 0.05); }
-  /** all that is solid: bunks and walls */
+  /** all that is solid: bunks and walls. The way in, at the foot of the third aisle, is open; `gate` shuts it for as long as it is about something */
   boxes(): BoxCol[] {
-    const rot = { x: 0, y: Math.sin(this.yaw / 2), z: 0, w: Math.cos(this.yaw / 2) }, box = (x0: number, x1: number, z0: number, z1: number, high: number): BoxCol => { const p = this.world((x0 + x1) / 2, (z0 + z1) / 2); return { x: p.x, y: this.middle.y + high / 2, z: p.z, hx: (x1 - x0) / 2, hy: high / 2, hz: (z1 - z0) / 2, rot }; };
+    const box = (...a: readonly [x0: number, x1: number, z0: number, z1: number, high: number]): BoxCol => this.box(...a), e = HALL.entry / 2;
     const w = OUTER + 0.2, b = HALL.bath.wide / 2, far = END + HALL.bath.deep, d = HALL.door / 2;
     return [
       ...[-1, 0, 1].map((k) => box(k * PITCH - HALL.bunk / 2, k * PITCH + HALL.bunk / 2, -HALF, HALF, HALL.high)), ...[-1, 1].map((k) => { const x = k * (AISLES[3]! + HALL.aisle / 2 + 0.45); return box(x - 0.45, x + 0.45, -HALF, HALF, HALL.high); }),
-      box(-w, w, -END - 0.2, -END, HALL.tall), box(-w - 0.2, -w, -END, END, HALL.tall), box(w, w + 0.2, -END, END, HALL.tall), box(-w, DOOR - d, END, END + 0.2, HALL.tall), box(DOOR + d, w, END, END + 0.2, HALL.tall),
+      box(-w, DOOR - e, -END - 0.2, -END, HALL.tall), box(DOOR + e, w, -END - 0.2, -END, HALL.tall), box(-w - 0.2, -w, -END, END, HALL.tall), box(w, w + 0.2, -END, END, HALL.tall), box(-w, DOOR - d, END, END + 0.2, HALL.tall), box(DOOR + d, w, END, END + 0.2, HALL.tall),
       box(DOOR - b - 0.2, DOOR - b, END, far, HALL.tall), box(DOOR + b, DOOR + b + 0.2, END, far, HALL.tall), box(DOOR - b, DOOR + b, far, far + 0.2, HALL.tall),
     ];
   }
+  get gate(): BoxCol { return this.box(DOOR - HALL.entry / 2, DOOR + HALL.entry / 2, -END - 0.2, -END, HALL.tall); }
+  private box(x0: number, x1: number, z0: number, z1: number, high: number): BoxCol { const p = this.world((x0 + x1) / 2, (z0 + z1) / 2); return { x: p.x, y: this.middle.y + high / 2, z: p.z, hx: (x1 - x0) / 2, hy: high / 2, hz: (z1 - z0) / 2, rot: { x: 0, y: Math.sin(this.yaw / 2), z: 0, w: Math.cos(this.yaw / 2) } }; }
   /** the middle of the washroom */
   get tiles(): { x: number; z: number } { return this.world(DOOR, END + HALL.bath.deep / 2 + 0.3); }
   /** before the first bunk of the third aisle: where he comes in, and where she stands */

@@ -1,7 +1,7 @@
 // A district's head as every one of them stands in the open city, whoever he is: he waits on his mark until he is spoken to, then it is about it, one against
 // one. Who loses gets up at his way in and may go again at once, against somebody a little kinder. Beaten, his name goes into the save, the first time with a
 // sure piece; half an hour of play later he stands there again (Visit.headBack). What is his own, a file in src/zone/open/ says (`Head`).
-import type { Mark } from '../../pages/one/types';
+import type { Mark, Playing } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import type { Foe } from '../foes/foe';
 import type { GridNav } from '../foes/nav';
@@ -25,6 +25,8 @@ export interface Head {
   /** his word for a loser is right for a winner too: he says it before a rematch. Without it there is no talk then */ greets?: true;
   /** what else has to be there before he can be drawn */ load?(): Promise<unknown>; /** he is made when somebody comes so near (m), and can be spoken to from so near (m) */ near?: number; reach?: number;
   /** how much floor of his own he needs: so far round him, and so far out it has to be there on all sides (m) */ floor?: readonly [round: number, out: number];
+  /** or a floor of his own making, once its ground is in: null until then */ walks?(o: Zone, mark: Mark): GridNav | null;
+  /** the lens of the fight a little otherwise (Playing.shot) */ shot?: Playing['shot'];
   /** further from his mark than so many metres for so many seconds, and one has left */ left?: { m: number; s: number };
   /** what belongs to his place and is there with or without him */ ground?(o: Zone, mark: Mark): Running;
   stands(a: Asked): Stood;
@@ -38,7 +40,7 @@ class There implements Running {
   constructor(private readonly h: Head, private readonly o: Zone, private readonly mark: Mark) { this.ground = h.ground?.(o, mark); }
   private stands(): void {
     const { h, o, mark } = this, { game, fight, visit } = o; this.late = 0.25; this.clears(); makesRoom(game, mark.at, game.marks[`${h.id}-in`]);
-    const nav = floorRound(fight.phys, mark.at, ...(h.floor ?? [])); if (!nav) return;
+    const nav = h.walks ? h.walks(o, mark) : floorRound(fight.phys, mark.at, ...(h.floor ?? [])); if (!nav) return;
     this.won = visit.won.heads.includes(h.id); this.lvl = h.level(o); this.fights = false; this.away = 0;
     const is = this.is = h.stands({ o, mark, tries: this.tries, level: this.lvl, parts: this.parts, nav, beaten: () => { this.beaten(); } });
     if (this.won) o.haul.again.add(is.foe); is.foe.hold(1e9); headFight(fight, visit, is.foe, h.id); game.wears(is.foe, is.wears); game.light.edge?.on(is.wears.group); this.offers();
@@ -52,7 +54,7 @@ class There implements Running {
   }
   private begins(): void {
     const { is, o } = this; if (!is || is.foe.gone || this.fights) return; this.spoke = this.fights = true; this.offers(); is.begins?.(); is.foe.hold(0); is.foe.wake();
-    o.plays({ hands: 'all', duel: true, tick: () => (this.fights && this.is === is ? 'on' : 'done'), stop() {}, get count() { return is.count?.() ?? null; } });
+    o.plays({ hands: 'all', duel: true, ...(this.h.shot ? { shot: this.h.shot } : {}), tick: () => (this.fights && this.is === is ? 'on' : 'done'), stop() {}, get count() { return is.count?.() ?? null; } });
   }
   private beaten(): void {
     const { o, h: { name }, lvl } = this, { earner } = o.visit; this.done = true; this.fights = false; this.offers();
