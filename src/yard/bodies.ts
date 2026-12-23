@@ -205,5 +205,7 @@ export class FoeBody {
     if ((f.kind.id as string) === 'luk') this.luk(f, st, dt); else if ((f.kind.id as string) === 'tsang') this.tsang(f, st);
     emptyHands(this.body, true); this.body.update(dt, st);
     if (this.thing?.follow) { this.body.group.updateMatrixWorld(true); this.thing.follow(st.clip?.u ?? 0); }
+    // (what his mind shows and his hands hold: the hook man's red rag, up before he throws)
+    if (this.thing?.shows) { this.body.group.updateMatrixWorld(true); this.thing.shows(f.mind?.look, dt); }
   }
 }
