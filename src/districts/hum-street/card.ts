@@ -16,13 +16,16 @@ import { EDGE, END, FLOOR, FROM, FRONT, LANDING, spot } from './where';
 const RAD = Math.PI / 180;
 /** `turn` as the city has it: 0 looks along +z, on towards the stair; 180 back to the bridge; 90 at the workshops; -90 over the drop */
 const mark = (s: number, out: number, turn: number) => { const [x, y, z] = spot(s, out, .05); return { at: { x, y, z }, facing: turn * RAD }; };
+/** The dark stair well of "Who's on the Stairs", inside the rock behind the umbrella shop: nothing of the city is in there, neither solid nor drawn (the rock's face ends at x 82).
+ *  The story brings it and takes it away, and he comes in and goes out through the dark at `kiu-stair` */
+export const WELL = { min: { x: 82.3, y: 211, z: -170.8 }, max: { x: 86.1, y: 224, z: -163.6 } } as const;
 export const card: Card = {
   id: 'hum-street', number: 6, name: 'Hum Street',
-  box: { min: { x: 65.5, y: FLOOR - 4, z: -171.5 }, max: { x: 84, y: FLOOR + 9, z: -110 } },
+  box: { min: { x: 65.5, y: FLOOR - 4, z: -171.5 }, max: { x: 87, y: FLOOR + 9, z: -110 } },
   // the city's plain decks, needles, struts and homes of this one rib. (The struts reach 6.92 m up, the needles of the rib above begin to count at 7.4)
   covers: [{ min: { x: 70.5, y: FLOOR - 2, z: -160.4 }, max: { x: 86, y: FLOOR + 7.1, z: -114 } }, /* the landing's plain slab; its pillar stays */ { min: { x: 65.9, y: FLOOR - .9, z: -170.9 }, max: { x: 81, y: FLOOR + .15, z: -163.6 } }],
-  // where he may be: the landing with Auntie Kiu's roof, the grating, and the rib up to under the next one
-  walk: [{ min: { x: 66, y: FLOOR - .2, z: -170.8 }, max: { x: 81, y: FLOOR + 9, z: -163.7 } }, { min: { x: FRONT - EDGE, y: FLOOR - .4, z: -164 }, max: { x: FRONT + .2, y: FLOOR + 6.8, z: FROM + END } }],
+  // where he may be: the landing with Auntie Kiu's roof, the grating, the rib up to under the next one, and the well
+  walk: [{ min: { x: 66, y: FLOOR - .2, z: -170.8 }, max: { x: 81, y: FLOOR + 9, z: -163.7 } }, { min: { x: FRONT - EDGE, y: FLOOR - .4, z: -164 }, max: { x: FRONT + .2, y: FLOOR + 6.8, z: FROM + END } }, WELL],
   // (the hall's door in the south is mission 5's, and shut)
   ways: [{ at: { x: 65.9, y: FLOOR + LANDING.up, z: -167.27 }, facing: -67.6 * RAD, wide: 5.6, high: 4, to: 'white-wards' }],
   stops: { stop: 'Hum Street' },
