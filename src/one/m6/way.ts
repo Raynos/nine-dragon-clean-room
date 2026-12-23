@@ -51,7 +51,7 @@ export const race = climbs({ from: 'foot', race: true }), wall = climbs({ from: 
 /** Step 3. On to it, and the brake off */
 export const hoist: Beat = ({ game, fresh }) => {
   if (fresh) game.put('edge'); let go = false; const at = { x: HOIST.x, y: 0.12, z: HOIST.z };
-  return { hands: 'walk', to: at, offer: { press: 'interact', text: 'Let the brake off' }, tick: () => (go ? 'done' : 'on'), use: () => (near(game.hero.pos, at, 1.5) ? { at, word: 'Let the brake off', press() { go = true; game.sound('lever', at); game.cue('platform'); } } : null), stop() {} } as Going;
+  return { hands: 'walk', to: at, /* (not while he hangs on the wall 20 m below it) */ get offer() { return near(game.hero.pos, at, 5) ? { press: 'interact' as const, text: 'Let the brake off' } : undefined; }, tick: () => (go ? 'done' : 'on'), use: () => (near(game.hero.pos, at, 1.5) ? { at, word: 'Let the brake off', press() { go = true; game.sound('lever', at); game.cue('platform'); } } : null), stop() {} } as Going;
 };
 /** the show's last two lines, through the wood, one after the other */
 const after = (...all: Beat[]): Beat => (c) => {
