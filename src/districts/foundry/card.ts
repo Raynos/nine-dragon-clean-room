@@ -25,6 +25,8 @@ export const card: Card = {
   walk: [{ min: { x: -81, y: DECK - .5, z: 76 }, max: { x: -53, y: DECK + 17, z: 106 } }, { min: { x: -78.6, y: DECK - .5, z: 104 }, max: { x: -46, y: DECK + 9, z: 137 } }, { min: { x: -92, y: DECK - .5, z: 135 }, max: { x: -46, y: DECK + 9, z: 163 } }],
   // on down the street, to where the bars are rolled (../foundry-rolls): the one way on while the gate is shut
   ways: [{ ...mark(86.8, 0), wide: 17, high: 5, over: 4, to: 'foundry-rolls' }, /* through the workshop that is open to its back, to the river */ { at: BACK, facing: OUT, wide: PASSAGE.half * 2, high: PASSAGE.high, to: 'river-bank' }],
+  // and through the hole in the street, down the climb (stair.ts, ../black-streets/climb.ts)
+  joins: [{ at: { x: -56.6, y: DECK, z: 113.4 }, to: 'black-streets' }],
   // the city's shell of that workshop: ours has a passage in it
   gone: [{ min: { x: -54.8, y: DECK - .1, z: 103.9 }, max: { x: -46.9, y: DECK + 6.5, z: 112.5 } }],
   // the plain workshops, which stay solid: the west row and the east row, and not the floor
