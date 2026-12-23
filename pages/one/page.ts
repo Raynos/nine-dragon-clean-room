@@ -260,7 +260,7 @@ async function boot(): Promise<void> {
     game?.tick(live() ? playing : null, words.talking || !live());
     /* (not behind the big map: he sees no door there) */ const u = live() && !round.hud.map.on ? playing?.use?.() : null; if (u && input.consume('interact')) u.press();
     const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && !live()) playing = null; if (free && game) walks(game);
-    if (game && live()) hintsOf(game).tick(M.tick / game.hero.pace); if (game) { haul.tick(M.tick, words.talking || filmed || !live()); tells(); } keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
+    if (game && live()) hintsOf(game).tick(M.tick / game.hero.pace); if (game) { haul.tick(M.tick, words.talking || filmed || !live(), input.heldFor('parry')); tells(); } keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
   };
   let opening = 0, filmed = false;
   const frame = (dt: number): void => {

@@ -9,8 +9,10 @@ import type { Vec } from '../core/hook';
 import { Rng } from '../core/rng';
 import type { Foe } from '../foes/foe';
 import { better, canDiscard, drop, type Gear, type Item, reward, salvage, type Slot, slotOf, stow, wear, wornOf } from '../game/items';
+import { Habits } from './habits';
 import { foePay, MAX_LEVEL, toNext } from './pay';
 import beatPart from './parts/beat';
+import habitsPart from './parts/habits';
 import type { Quest } from './quest';
 import { his } from './street-camps';
 import type { Visit } from './visit';
@@ -86,9 +88,10 @@ export class Haul {
   /** something was put on elsewhere: in the menu */
   refits(): void { this.dress(); this.soon(); this.tell({ type: 'fits' }); }
 
+  /** what he does in it, counted (habits.ts) */ private readonly habits = new WeakMap<Fight, Habits>();
   /** the game he is in now: asked for in every tick, and it does something only when it is another one */
   joins(fight: Fight): void {
-    if (fight === this.fight) return; this.sweeps(); this.fight = fight; this.dress(); if (this.known.has(fight)) return; this.known.add(fight);
+    if (fight === this.fight) return; this.sweeps(); this.fight = fight; this.dress(); if (this.known.has(fight)) return; this.known.add(fight); this.habits.set(fight, new Habits(this.visit.file.hero.get(habitsPart), fight));
     fight.on((e) => { if (e.type === 'kill' && fight === this.fight && (this.free ? his(e) : e.credited || e.cause === 'fall')) this.pays(e.foe); if (e.type === 'boss_yield') this.pays(e.foe); });
   }
   /** what else changes him while it lasts: a meal. Whoever adds one calls refits() when it begins and when it is over */
@@ -129,9 +132,9 @@ export class Haul {
     return best;
   }
 
-  /** after the fight's own tick. `still`: he looks on, at a film or a talk, and a new level would be lost on him */
-  tick(dt: number, still = false): void {
-    const { fight, visit: { earner: { person } } } = this; if (!fight) return;
+  /** after the fight's own tick. `still`: he looks on, at a film or a talk, and a new level would be lost on him. `parry`: s that button has been down */
+  tick(dt: number, still = false, parry = 0): void {
+    const { fight, visit: { earner: { person } } } = this; if (!fight) return; this.habits.get(fight)?.tick(parry);
     for (const f of fight.foes) if (f.yielded && f.alive && !this.paid.has(f)) this.pays(f);
     this.quiet = fight.fighting ? 0 : this.quiet + dt; const h = fight.hero.pos;
     for (const x of [...this.fallen]) { x.t += dt; if (x.t > 0.6 && (Math.hypot(x.at.x - h.x, x.at.y - h.y, x.at.z - h.z) < RULES.near || (this.quiet > RULES.comes && x.t > RULES.comes))) this.takes(x); }
