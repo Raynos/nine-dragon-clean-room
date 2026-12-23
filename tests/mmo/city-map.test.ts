@@ -16,7 +16,8 @@ it('knows the district of every mission of the main story', () => {
   expect(main.filter((q) => !districtOf(q.place)).map((q) => `${q.id} ${q.place}`)).toEqual([]);
 });
 it('calls each district as its card does, and has it near the box on that card', () => {
-  for (const c of CARDS) { const s = SHEETS[c.partOf ?? c.id]!; expect(s, c.id).toBeDefined(); expect([s.number, s.name]).toEqual([c.number, c.name]); }
+  for (const c of CARDS.filter((q) => q.story)) expect(SHEETS[c.id], `${c.id} is the ground of a story: the map doesn't name it`).toBeUndefined();
+  for (const c of CARDS.filter((q) => !q.story)) { const s = SHEETS[c.partOf ?? c.id]!; expect(s, c.id).toBeDefined(); expect([s.number, s.name]).toEqual([c.number, c.name]); }
 });
 it('knows the spot of each travel stop in a place of its own', () => {
   const spots: Record<string, object> = { 'night-market': SPOTS, 'stair-street': free.ground.spots! };

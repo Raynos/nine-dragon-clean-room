@@ -9,8 +9,9 @@ interface Data {
   men: readonly { dress: string; walk: readonly (readonly [number, number])[]; /** he stands this long at each end (s) */ stands: number }[];
   /** walls and drawers: x, z, half their size, how high */
   boxes: readonly (readonly [number, number, number, number, number])[];
-  /** cars that roll by themselves, one after another: where the track is, how long a car is, how fast, and how far apart */
-  cars?: { x: readonly number[]; long: number; pace: number; apart: number };
+  /** cars that roll by themselves, one after another: where the track is, how long a car is, how fast, and how far apart; `half`: from the middle to where
+   *  they come in and go out (m), if the ground isn't 24 m long each way */
+  cars?: { x: readonly number[]; long: number; pace: number; apart: number; half?: number };
   start: readonly [number, number];
   /** where he has to get to; without it, all of them have to be out of it */
   to?: readonly [number, number];
@@ -28,7 +29,7 @@ class Unseen extends Game {
   }
   private cars(): { x: number; z: number; hx: number; hz: number }[] {
     const c = this.d.cars;
-    return c ? c.x.flatMap((x, i) => { const loop = HALF * 2 + c.long, n = Math.floor(loop / c.apart), way = i % 2 ? 1 : -1; return Array.from({ length: n }, (_, k) => { const u = (((k * c.apart + this.t * c.pace + i * 5) % loop) + loop) % loop - loop / 2; return { x, z: u * way, hx: 1.1, hz: c.long / 2 }; }); }) : [];
+    return c ? c.x.flatMap((x, i) => { const loop = (c.half ?? HALF) * 2 + c.long, n = Math.floor(loop / c.apart), way = i % 2 ? 1 : -1; return Array.from({ length: n }, (_, k) => { const u = (((k * c.apart + this.t * c.pace + i * 5) % loop) + loop) % loop - loop / 2; return { x, z: u * way, hx: 1.1, hz: c.long / 2 }; }); }) : [];
   }
   private sees(g: Guard, p: Vec, high: readonly { x: number; z: number; hx: number; hz: number }[]): boolean {
     const d = off(g.at, p);
