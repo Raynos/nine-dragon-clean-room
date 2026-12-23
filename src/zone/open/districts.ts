@@ -12,7 +12,7 @@ export const districtAt = (p: Vec, was: Card | null, cards: readonly Card[] = CA
 export default {
   id: 'districts', places: ['city'],
   begin({ game, mmo }) {
-    let is: Card | null = null, wait = 0;
+    let is: Card | null = null, wait = 0, last: typeof mmo.area = null;
     const looks = (): void => {
       const now = districtAt(game.hero.pos, is) ?? is; if (now === is) return;
       const whole = now?.partOf ?? now?.id, was = is?.partOf ?? is?.id; is = now; if (whole === was) return;
@@ -20,7 +20,8 @@ export default {
     };
     looks(); // (at once: the first name he reads is that of the district he comes up in, not the city's)
     return {
-      tick(dt) { if ((wait -= dt) > 0) return; wait = EVERY; looks(); },
+      // (the district's own parts end with it and take the name along: on the way between two it stays)
+      tick(dt) { if (mmo.area && mmo.area.id !== 'city') last = mmo.area; else if (last && is) mmo.area = last; if ((wait -= dt) > 0) return; wait = EVERY; looks(); },
       end() { mmo.area = null; },
     };
   },

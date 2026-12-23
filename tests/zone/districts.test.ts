@@ -37,3 +37,9 @@ it('on the bridge the last name stands until the next district begins', () => {
   const pos = { x: -216, y: 250.2, z: 138 }, mmo = { area: null as { name: string } | null }, part = districts.begin({ game: { hero: { pos } }, mmo } as unknown as Parameters<typeof districts.begin>[0]) as { tick(dt: number): void }, at = (x: number, z = 141): string | undefined => { pos.x = x; pos.z = z; part.tick(1); return mmo.area?.name; };
   expect(mmo.area?.name).toBe('West Market'); expect(at(-150)).toBe('West Market'); expect(at(-60)).toBe('West Market'); expect(at(-10, 110)).toBe('Dragon Gate Square'); expect(at(-60)).toBe('Dragon Gate Square'); expect(at(-150)).toBe('Dragon Gate Square'); expect(at(-200)).toBe('West Market');
 });
+it('the name stays when the parts of a district end with it and take it along', () => {
+  const card = CARDS.find((c) => c.open && !c.partOf)!, { min, max } = card.box, pos = { x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }, mmo = { area: null as { id: string; name: string } | null };
+  const part = districts.begin({ game: { hero: { pos } }, mmo } as unknown as Parameters<typeof districts.begin>[0]) as { tick(dt: number): void }, was = mmo.area!.name;
+  part.tick(0.02); mmo.area = null; Object.assign(pos, { x: 9000, z: 9000 }); part.tick(0.02); expect(mmo.area!.name).toBe(was);
+  mmo.area = { id: 'city', name: 'the whole city' }; part.tick(0.02); expect(mmo.area.name).toBe(was);
+});
