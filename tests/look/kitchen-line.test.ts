@@ -1,3 +1,4 @@
+import type * as THREE from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { card } from '../../src/districts/kitchen-line/card';
 import bodies from '../../src/districts/kitchen-line/bodies.json';
@@ -5,6 +6,7 @@ import { load } from '../../src/districts/kitchen-line/look';
 import { PLAN } from '../../src/districts/kitchen-line/plan';
 import { faults } from '../../src/look/street/plan';
 import { Physics } from '../../src/core/physics';
+import { Passing } from '../../src/districts/kitchen-line/train';
 
 describe('Kitchen Line', () => {
   it('has a street that can be dressed, and light enough for a phone', async () => {
@@ -17,5 +19,9 @@ describe('Kitchen Line', () => {
   it('carries him wherever it is paved: the city\'s own slabs end on a slant before the noodle row', async () => {
     const ph = await Physics.create(), { ground } = await load({ phone: true }); ph.addStatic(ground!.solids!); ph.world.step();
     for (const [x, z] of [[-174, 11.5], [-175, 13], [-176.5, 16.5], [-150, -60]] as const) { const hit = ph.cast(x, 251, z, 0, -1, 0, 3); expect(hit, `${x}, ${z}`).not.toBeNull(); }
+  });
+  it('sends the train out at once when it is wanted, and leaves one alone that is on its way', () => {
+    const t = new Passing(), first = (): number => (t.group.children[0] as THREE.InstancedMesh).instanceMatrix.array[12]!; t.put(-10); expect(t.group.visible).toBe(false);
+    t.comes(); t.step(1); expect(t.group.visible).toBe(true); t.step(5); const at = first(); t.comes(); expect(first()).toBe(at); t.end();
   });
 });

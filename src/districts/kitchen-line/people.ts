@@ -4,6 +4,7 @@ import type { Vec } from '../../core/hook';
 import type { People, Stands } from '../../zone/people';
 import { FOOT } from './card';
 import { PLAN, TOPS } from './plan';
+import { TAP } from './tap';
 import { at, ROOFS, STANDS, stoolsOf, TABLES } from './where';
 
 const RAD = Math.PI / 180, COOK = ['rubber shoes', 'apron'] as const, PORTER = ['rubber shoes', 'towel'] as const;
@@ -21,11 +22,15 @@ const LINE = PLAN.way.flatMap(({ at: p }): (readonly [number, number, number])[]
 /** along it, from one of its points to another, `by` m to its side */
 const way = (from: number, to: number, by: number): Vec[] => { const step = to > from ? 1 : -1, all = LINE; return Array.from({ length: Math.abs(to - from) + 1 }, (_, k) => { const i = from + k * step, p = all[i]!, a = all[Math.max(0, i - 1)]!, b = all[Math.min(END, i + 1)]!, l = Math.hypot(b[0] - a[0], b[2] - a[2]); return { x: p[0] + (b[2] - a[2]) / l * by, y: FOOT + 0.02, z: p[2] - (b[0] - a[0]) / l * by }; }); };
 
+/** once the gang at the tap is beaten: one draws water, and two wait behind with what they carry */
+const tapAt = (out: number, side: number): Vec => { const a = TAP.turn * RAD; return { x: TAP.x + Math.sin(a) * out + Math.cos(a) * side, y: FOOT + 0.02, z: TAP.z + Math.cos(a) * out - Math.sin(a) * side }; };
+const queue = (['wash', 'pole', 'bag'] as const).map((does, i): Stands => ({ id: `tap-${i}`, at: tapAt(1.05 + i * 0.95, i * 0.14), facing: (TAP.turn + 180) * RAD, does, role: 'watcher', wears: i === 1 ? PORTER : COOK, beaten: ['kitchen-line.tap', 60] }));
 export const people: People = {
   stands: [
     ...cooks.slice(0, 5), ...guests.slice(0, 6), ...round.slice(0, 3), ...cooks.slice(5), roofs[0]!, ...guests.slice(6), ...round.slice(3), ...roofs.slice(1),
     { id: 'hair-waits', at: { x: -153.9, y: FOOT + 0.02, z: -41.9 }, facing: 34.3 * RAD, does: 'phone', role: 'watcher' }, { id: 'mender', at: { x: -150.9, y: FOOT + 0.02, z: -43.6 }, facing: 10 * RAD, does: 'calls', role: 'vendor', wears: COOK },
     { id: 'waits-train', at: { x: -193.4, y: FOOT + 0.02, z: -3 }, facing: 1.2, does: 'phone', role: 'watcher' }, { id: 'waits-bag', at: { x: -192.9, y: FOOT + 0.02, z: 1.7 }, facing: 1.9, does: 'bag', role: 'watcher' },
+    ...queue,
   ],
   // (they turn round before the bend to the long tables, where a camp stands, and pass the Conductor's place at the northern end with 3 m between)
   rounds: [

@@ -30,6 +30,8 @@ export class Passing {
     for (let i = 0; i < CARS; i++) { const s = gone - i * PITCH - PITCH / 2; if (s < 0 || s > long) continue; this.m.makeTranslation(back ? TRACK.to - s : TRACK.from + s, TRACK.y, TRACK.z); for (const p of this.parts) p.setMatrixAt(on, this.m); on++; }
     this.group.visible = on > 0; for (const p of this.parts) { p.count = on; p.instanceMatrix.needsUpdate = true; }
   }
+  /** It is wanted now: out of the rock at once, unless one is on its way already */
+  comes(): void { if (this.group.visible) return; const turn = PAUSE + (TRACK.to - TRACK.from + CARS * PITCH) / SPEED; this.t = Math.floor(this.t / turn) * turn + PAUSE; this.step(0); }
   /** for a picture: so many seconds after it came out */ put(seconds: number): void { this.t = PAUSE + seconds; this.step(0); }
   end(): void { for (const p of this.parts) { p.geometry.dispose(); (p.material as THREE.Material).dispose(); } }
 }

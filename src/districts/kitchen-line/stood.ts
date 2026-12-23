@@ -11,11 +11,13 @@ interface Put { props: Props<string>; name: string; at: V3; turn: number; paint?
 export class Stood {
   readonly group = new THREE.Group(); private readonly lists = new Map<string, Put[]>(); private readonly cells: { x: number; y: number; z: number; reach: number; fine: THREE.Group; far: THREE.Group }[] = [];
   put<K extends string>(cell: string, props: Props<K>, name: K, at: V3, turn: number, o: { paint?: string; dirt?: number } = {}): void { const l = this.lists.get(cell) ?? []; l.push({ props: props as unknown as Props<string>, name, at, turn, ...o }); this.lists.set(cell, l); }
-  done(): THREE.Group {
+  /** (it draws a thing at a time and lets a picture through every 5 ms: at the square's bridge this would be one long stop) */
+  async done(): Promise<THREE.Group> {
+    let t = performance.now(); const rest = async (): Promise<void> => { if (performance.now() - t < 5) return; await new Promise((r) => { setTimeout(r, 16); }); t = performance.now(); };
     for (const list of this.lists.values()) {
       const n = list.length, x = list.reduce((s, p) => s + p.at[0], 0) / n, y = list.reduce((s, p) => s + p.at[1], 0) / n, z = list.reduce((s, p) => s + p.at[2], 0) / n, reach = Math.max(...list.map((p) => Math.hypot(p.at[0] - x, p.at[2] - z)));
-      const form = (near: 0 | 2): THREE.Group => { const g = new THREE.Group(); for (const props of new Set(list.map((p) => p.props))) { const q = new Green(); for (const p of list) if (p.props === props) q.at(p.at, p.turn, () => { props.put(q, p.name, { near, ...(p.paint ? { paint: p.paint } : {}), ...(p.dirt === undefined ? {} : { dirt: p.dirt }) }); }); const m = props.mesh(q); m.castShadow = false; m.receiveShadow = true; g.add(m); } this.group.add(g); return g; };
-      this.cells.push({ x, y, z, reach, fine: form(2), far: form(0) });
+      const form = async (near: 0 | 2): Promise<THREE.Group> => { const g = new THREE.Group(); for (const props of new Set(list.map((p) => p.props))) { const q = new Green(); for (const p of list) if (p.props === props) { await rest(); q.at(p.at, p.turn, () => { props.put(q, p.name, { near, ...(p.paint ? { paint: p.paint } : {}), ...(p.dirt === undefined ? {} : { dirt: p.dirt }) }); }); } await rest(); const m = props.mesh(q); m.castShadow = false; m.receiveShadow = true; g.add(m); } this.group.add(g); return g; };
+      this.cells.push({ x, y, z, reach, fine: await form(2), far: await form(0) });
     }
     this.see({ x: 0, y: 0, z: 0 }); return this.group;
   }

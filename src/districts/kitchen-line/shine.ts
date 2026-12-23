@@ -2,7 +2,7 @@
 // him as a wet stone does it, whole in the puddles and faint between them. One draw. Nothing is mirrored but light: no house and no person.
 import * as THREE from 'three/webgpu';
 import { Loop, uniformArray } from 'three/tsl';
-import type { Lamp, Shape } from '../../look/parts/shape';
+import type { Lamp } from '../../look/parts/shape';
 import { bakeNoise } from '../../look/noise';
 import { cameraPosition, clamp, dot, exp, float, Fn, length, normalize, positionWorld, smoothstep, texture, vec2, vec3 } from '../../look/tsl';
 
@@ -11,8 +11,9 @@ type N = any;
 /** how many lamps it knows at a time, and how long their light is followed over the ground (m) */
 const MOST = { desk: 20, phone: 8 } as const, FAR = 34;
 export class Shine {
-  readonly mesh: THREE.Mesh; private readonly at: THREE.Vector4[]; private readonly tint: THREE.Vector4[]; private wait = 0; private readonly noise = bakeNoise();
-  constructor(floor: Shape, private readonly lamps: readonly Lamp[], phone: boolean) {
+  readonly mesh = new THREE.Group(); private readonly m: THREE.Material; private readonly at: THREE.Vector4[]; private readonly tint: THREE.Vector4[]; private wait = 0; private readonly noise = bakeNoise();
+  /** `floor`: its tiles, as `cut` gives them (src/zone/city/shapes.ts): one draw each */
+  constructor(private readonly floor: readonly THREE.BufferGeometry[], private readonly lamps: readonly Lamp[], phone: boolean) {
     const most = phone ? MOST.phone : MOST.desk; this.at = Array.from({ length: most }, () => new THREE.Vector4(0, -999, 0, 0)); this.tint = Array.from({ length: most }, () => new THREE.Vector4());
     const A: N = uniformArray(this.at), T: N = uniformArray(this.tint), m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
     m.colorNode = Fn(() => {
@@ -28,7 +29,7 @@ export class Shine {
       const graze: N = float(1).sub(V.y.abs()).pow(4).mul(0.9).add(0.1);
       return sum.mul(graze).mul(pool.mul(1.25).add(0.4)).mul(float(1).sub(smoothstep(40, 60, far)));
     })();
-    this.mesh = new THREE.Mesh(floor.build(), m); this.mesh.position.y = 0.004; this.mesh.name = 'Shine'; this.mesh.renderOrder = 2; this.near(new THREE.Vector3());
+    this.m = m; for (const g of floor) { const t = new THREE.Mesh(g, m); t.name = 'Shine'; t.renderOrder = 2; this.mesh.add(t); } this.mesh.position.y = 0.004; this.near(new THREE.Vector3());
   }
   /** the nearest lamps, chosen anew a few times a second */
   draw(dt: number, eye: THREE.Vector3): void { this.wait -= dt; if (this.wait > 0) return; this.wait = 0.25; this.near(eye); }
@@ -36,5 +37,5 @@ export class Shine {
     const d = (l: Lamp): number => (l.at[0] - eye.x) ** 2 + (l.at[1] - eye.y) ** 2 + (l.at[2] - eye.z) ** 2, all = this.lamps.filter((l) => l.at[1] < 262).sort((a, b) => d(a) - d(b));
     for (const [i, a] of this.at.entries()) { const l = all[i], t = this.tint[i]!; if (!l) { a.set(0, -999, 0, 0); t.set(0, 0, 0, 0); continue; } const k = Math.min(1.6, l.power / 26); a.set(l.at[0], l.at[1], l.at[2], l.kind === 'lamp' ? 0.2 : 0.5); t.set(l.colour[0] * k, l.colour[1] * k, l.colour[2] * k, 0); }
   }
-  end(): void { this.mesh.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); this.noise.dispose(); }
+  end(): void { for (const g of this.floor) g.dispose(); this.m.dispose(); this.noise.dispose(); }
 }

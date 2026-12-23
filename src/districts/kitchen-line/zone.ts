@@ -1,11 +1,20 @@
 // Kitchen Line as a place of its own in his save: a counter where he eats, served by the cook who stands there (people.ts). Its camps, contracts and finds
 // come to it here; the spots kept free for them are in card.ts.
+import type { DenFoe } from '../../foes/dens';
+import { OWN } from '../../foes/kinds';
 import type { Ground } from '../../zone/grounds';
-import { FOOT } from './card';
+import { card, FOOT } from './card';
 import { at, STANDS } from './where';
 
 const RAD = Math.PI / 180, stall = STANDS[2]!, mark = (a: number, out: number, turn: number) => { const [x, , z] = at(stall, a, out); return { at: { x, y: FOOT + 0.02, z }, facing: (stall.turn + turn) * RAD }; };
+/** A water post (story-v2/bosses-and-zone.md, 6): a street gang has hung a lock on the cooks' tap, where the lane bends to the long tables */
+const TAP = 'kitchen-line.tap', post = card.spots.camp!, man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: { x: post.at.x + x, y: FOOT + 0.05, z: post.at.z + z }, facing: post.facing });
 export const zone: Ground = {
-  id: 'kitchen-line', name: 'Kitchen Line', levels: [1, 3], camps: [], rares: [], jobs: [],
+  id: 'kitchen-line', name: 'Kitchen Line', levels: [1, 3], rares: [],
+  camps: [{ id: TAP, name: 'Locked tap', mark: { x: post.at.x, y: FOOT + 0.05, z: post.at.z }, level: 3, respawn: 60, box: { min: { x: post.at.x - 5.5, y: FOOT - 1.5, z: post.at.z - 5.5 }, max: { x: post.at.x + 5.5, y: FOOT + 2.5, z: post.at.z + 5.5 } }, bands: [
+    [man('cleaver', -1.3, 0.2), man('cleaver', 1.2, -0.6), man('runner', 0.4, 1.6)],
+    [man('cleaver', -1.6, -0.4), man('docker', 0.2, -1.2), man('cleaver', 1.7, 0.5), man('runner', -0.2, 1.7)],
+  ] }],
+  jobs: [{ id: 'kitchen-line.water', name: 'Water for the kitchens', text: 'Beat the gang at the locked tap', of: 3, counts: (f) => f.den === TAP, at: { x: post.at.x, y: FOOT + 0.05, z: post.at.z } }],
   spots: { /** between two stools at the third stall of the yard, and the cook behind it */ noodles: mark(-0.24, 1.4, 180), 'noodles-keeper': mark(-0.35, -0.55, 0), /** where the lens stands while he eats: past the awning's posts */ 'noodles-lens': mark(1.21, 2.95, 180) },
 };
