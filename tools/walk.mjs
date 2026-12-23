@@ -197,13 +197,21 @@ const w = {
   },
 };
 
+/** What the page may hold in MB, and how many may listen to its fight. All 26 stops one after the other: 1,170 to 2,115 MB, and about 30 listeners (23 December 2026). A walk through six districts
+ *  held 2.2 GB and lost its page, because whoever had gone was still held */
+const HOLDS = 2200, EARS = 80;
+const weighs = async () => {
+  if (!page || page.isClosed()) return; let v = null; try { await Promise.race([devtools.send('HeapProfiler.collectGarbage'), rest(15_000)]); const h = await devtools.send('Runtime.getHeapUsage'); v = { mb: Math.round((h.usedSize + (h.backingStorageSize ?? 0)) / 1e6), ears: await Promise.race([page.evaluate(() => window.one?.game?.fight?.heard ?? 0), rest(15_000).then(() => 0)]) }; } catch (e) { say('   (what the page holds is not to be had:', `${String(e).split('\n')[0].slice(0, 120)})`); return; }
+  say(`   the page holds ${v.mb} MB, and ${v.ears} listen to its fight`); if (v.mb > HOLDS) check(`the page holds no more than ${HOLDS} MB`, false, `${v.mb} after ${part}`); if (v.ears > EARS) check(`no more than ${EARS} listen to the fight`, false, `${v.ears} after ${part}`);
+};
+
 process.on('unhandledRejection', (e) => say('   (', String(e).slice(0, 200), ')'));
 const asked = only?.split(',').filter(Boolean), strange = asked?.filter((a) => !PARTS.some(([is]) => is === a)) ?? [];
 console.log(`WALK ${name}${asked?.length ? `, only ${asked.join(', ')}` : ''}, ${REAL ? 'in real time' : 'its time held at 60 pictures a second'}`); if (strange.length) check(`there is a part ${strange.join(', ')}`, false, `there are ${PARTS.map(([is]) => is).join(', ')}`);
 for (const [i, [is, secs, run]] of PARTS.entries()) {
   if (asked?.length && i && !asked.includes(is)) continue; const from = Date.now(), wall = clock(), pictures = made, busy = spent, before = bad; part = is; ends = from + secs * 1000; say(`-- ${is}`);
   try { await run(w); } catch (e) { check(is, false, e instanceof Late ? `its ${secs} s are over` : String(e.stack ?? e).split('\n').slice(0, 3).join(' | ').slice(0, 400)); }
-  ends = Infinity; for (const id of [...fingers.keys()]) await w.finger.up(id).catch(() => {}); await its?.e.free().catch(() => {}); for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'Space']) await page?.keyboard.up(k).catch(() => {});
+  ends = Infinity; for (const id of [...fingers.keys()]) await w.finger.up(id).catch(() => {}); await its?.e.free().catch(() => {}); for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'Space']) await page?.keyboard.up(k).catch(() => {}); await weighs();
   say(`   ${part}: ${bad === before ? 'held' : 'DID NOT HOLD'}, ${((Date.now() - from) / 1000).toFixed(0)} s, by the wall clock ${((clock() - wall) / 1000).toFixed(0)} s${REAL || spent === busy ? '' : `, ${(1000 * (made - pictures) / (spent - busy)).toFixed(0)} pictures a second`}`);
 }
 check('no error in the page', !errors.size, errors.size ? `${errors.size}: ${[...errors].join(' || ').slice(0, 1200)}` : '');

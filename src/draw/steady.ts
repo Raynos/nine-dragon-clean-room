@@ -4,8 +4,9 @@
 
 /** what this needs of three's renderer */
 interface Inside { _callDepth?: number; _objects?: { _renderObjects?: { readonly size: number } } }
-/** things three has a list of: well under a thousand where all is right, up to 1,500 after many journeys */
-export const MANY = 5000;
+/** things three has a list of. All 26 stops of the city one after the other, on a computer: never more than 1,797, and 1,408 after the last (23 December 2026). More than this, and something is not
+ *  given back when it goes (draw/ends.ts); a walk fails by it, since it is told as an error (tools/walk.mjs) */
+export const MANY = 2500;
 /** pictures in a row: about two seconds */
 export const FAILS = 120;
 /** pictures between two looks at the list */
