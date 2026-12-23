@@ -72,7 +72,7 @@ export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crow
     // the hoist: they take a net off when it rests at the bottom (6 s, moving.ts)
     stand('hoist-1', HOIST.s - 1.75, HOIST.q + 3.5, NORTH, 'up', 'vendor', PORTER), stand('hoist-2', HOIST.s + 1.65, HOIST.q + 3.6, SOUTH, 'crate', 'vendor', PORTER),
     ...near.slice(0, 5).flatMap((r) => [seller(r), buyer(r)]), yard[0]!, yard[1]!, yard[4]!,
-    stand('yard-buys-1', -12.3, -4.5, ROCK, 'over', 'customer'), stand('yard-buys-2', -8.4, -4.5, ROCK, 'haggles', 'customer'), stand('yard-buys-3', 8.4, -4.4, ROCK, 'over', 'customer'),
+    stand('yard-buys-1', -12.3, -4.5, ROCK, 'over', 'customer'), stand('yard-buys-3', 8.4, -4.4, ROCK, 'over', 'customer'),
     // tea at the table before the noodle shop (hands.ts)
     stand('tea-1', 26.2 + Math.cos(.4) * .78, -5.4 + Math.sin(.4) * .78, ROCK, 'bowl', 'sitter'), stand('tea-2', 26.2 + Math.cos(2.3) * .78, -5.4 + Math.sin(2.3) * .78, SOUTH, 'eat', 'sitter', PORTER),
     ...near.slice(5).map(seller), yard[2]!, yard[3]!,
