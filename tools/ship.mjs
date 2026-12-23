@@ -16,6 +16,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { ownerWord, sayOwner } from './ship/owner.mjs';
 import { Busy, Refused, buildTree, changes, fetch, git, heldFiles, myTurn, named, own, publish, blobSizes, readBlobs, root, serverIn, sides, sleep, takeIn, tip, withLock, writeOut } from './ship/repo.mjs';
+import { sayLeans } from './ship/leans.mjs';
 import { sayRed } from './ship/red.mjs';
 import { related } from './ship/related.mjs';
 
@@ -169,7 +170,7 @@ function finish() {
   const held = heldFiles();
   if (held.length) say(`Changed on the server and here, so left alone until their owner ships them: ${held.join(', ')}\nShip such a file with this tool, never with git commit: that would undo the server's side. Both sides: node tools/ship.mjs --sides <file>`);
   sayOwner(ownerWord(tip()), say);
-  sayRed(say);
+  sayRed(say); if (landed) sayLeans(landed, root, say);
 }
 
 try { await ship(); } catch (error) {

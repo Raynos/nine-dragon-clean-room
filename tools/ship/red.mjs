@@ -1,5 +1,5 @@
 // What is red on main, for whoever ships next: the marks of the newest air check on GitHub
-// (tools/air-changed.mjs). Commits carry a row and not a helper's name, so the row says whose it is.
+// (tools/air-changed.mjs), and each red test with its commit (tools/whose-red.mjs, which whose-red.yml starts after every red run). Commits carry a row and not a helper's name, so the row says whose it is.
 // It never stops or slows a ship by more than a few seconds: no answer means nothing is said.
 import { spawnSync } from 'node:child_process';
 
@@ -9,10 +9,20 @@ const ask = (path, by) => {
   return JSON.parse(stdout);
 };
 
+/** the red tests, unless a run has been green since */
+function sayTests(say, by) {
+  try {
+    const [found] = ask('actions/workflows/whose-red.yml/runs?branch=main&status=completed&per_page=1', by).workflow_runs, job = ask(`actions/runs/${found.id}/jobs`, by).jobs.find(({ name }) => name === 'find'); if (job?.conclusion !== 'failure') return;
+    const [last] = ask('actions/workflows/tests.yml/runs?branch=main&status=success&per_page=1', by).workflow_runs; if (last && last.created_at > found.created_at) return;
+    for (const { title, message } of ask(`check-runs/${job.id}/annotations`, by).filter(({ title }) => title === 'Red test')) say(`RED on main. ${title}: ${message}\nIf that commit is yours, mend it before anything else.`);
+  } catch { /* GitHub did not answer in time */ }
+}
+
 export function sayRed(say) {
   try {
     const by = Date.now() + 6000;
     if (!/github\.com/.test(spawnSync('git', ['remote', 'get-url', 'origin'], { encoding: 'utf8' }).stdout)) return;
+    sayTests(say, by);
     for (const run of ask('actions/workflows/tests.yml/runs?branch=main&per_page=5', by).workflow_runs) {
       const air = ask(`actions/runs/${run.id}/jobs`, by).jobs.find((job) => job.name === 'air');
       if (!['success', 'failure'].includes(air?.conclusion)) continue;

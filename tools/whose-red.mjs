@@ -96,14 +96,15 @@ async function main() {
     }
     return (c) => tried.all[key(c, commit)] ?? null;
   };
+  /** the answer, and on GitHub a mark that ship.mjs shows to whoever ships next */ const says = (c, answer) => { console.log(`${head(c)}\n  ${answer}`); if (process.env.CI) console.log(`::error title=Red test::${`${head(c).trim()}\n  ${answer}`.replaceAll('%', '%25').replaceAll('\r', '').replaceAll('\n', '%0A')}`); };
   let mend = now.types.length; const at = cases.length ? tries(cases, tip) : null, still = cases.filter((c) => at(c) !== 'green'), fine = cases.filter((c) => at(c) === 'green');
   if (fine.length) { const then = tries(fine, newest.head_sha); for (const c of fine) console.log(`${head(c)}\n  ${then(c) === 'red' ? 'MENDED since then: green on main as it is now.' : `NOT RED HERE, on ${newest.head_sha.slice(0, 8)} neither: only on the server, or not each time.${c.good ? ` The server had it green on ${c.good.slice(0, 8)}.` : ''}`}`); }
   for (const c of still) {
-    mend++; if (at(c) === null) { console.log(`${head(c)}\n  CAN'T SAY: it is too slow here to tell.${c.good ? ` It is one of the ${c.commits.length} commits after ${c.good.slice(0, 8)}, up to ${c.red.slice(0, 8)}.` : ''}`); continue; }
-    if (!c.good) { console.log(`${head(c)}\n  RED IN ALL of the last ${older.slice(0, BACK).length + 1} runs. The last commit to the test: ${said(git(['log', '-1', '--format=%H', tip, '--', c.file]).trim())}`); continue; }
+    mend++; if (at(c) === null) { says(c, `CAN'T SAY: it is too slow here to tell.${c.good ? ` It is one of the ${c.commits.length} commits after ${c.good.slice(0, 8)}, up to ${c.red.slice(0, 8)}.` : ''}`); continue; }
+    if (!c.good) { says(c, `RED IN ALL of the last ${older.slice(0, BACK).length + 1} runs. The last commit to the test: ${said(git(['log', '-1', '--format=%H', tip, '--', c.file]).trim())}`); continue; }
     // (all that are still open go along, so the next one finds its answers there)
     const { from, to } = await firstRed(c.commits, (i) => tries(still.filter((x) => x.commits.includes(c.commits[i])), c.commits[i])(c)), before = from < 0 ? c.good : c.commits[from], sure = tries([c], before)(c) === 'green' && tries([c], c.commits[to])(c) === 'red';
-    console.log(`${head(c)}\n  ${!sure ? `NOT SURE: here it is not green before and red after, as on the server. By the server it is after ${before.slice(0, 8)}, at the latest` : to - from > 1 ? `ONE OF ${to - from}, the last of them` : 'SINCE'} ${said(c.commits[to])}`);
+    says(c, `${!sure ? `NOT SURE: here it is not green before and red after, as on the server. By the server it is after ${before.slice(0, 8)}, at the latest` : to - from > 1 ? `ONE OF ${to - from}, the last of them` : 'SINCE'} ${said(c.commits[to])}`);
   }
   if (!cases.length && !mend) console.log('No test is red.'); process.exitCode = mend ? 1 : 0;
 }

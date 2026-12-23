@@ -1,8 +1,13 @@
-# Whose commit turned the tests red: tools/whose-red.mjs, on a machine that has nothing else to do. Started by hand, and it says its answer here:
+# Whose commit turned the tests red: tools/whose-red.mjs, on a machine that has nothing else to do. It starts by itself after every red run of the tests, and
+# tools/ship.mjs shows what it found to whoever ships next. By hand, with the answer here:
 #   node tools/whose-red.mjs --there
 name: Whose red
 
 on:
+  workflow_run:
+    workflows: ['Tests']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       only:
@@ -14,11 +19,13 @@ permissions:
   actions: read
 
 concurrency:
-  group: whose-red
+  # (runs that have nothing to look for must not push one that has out of the line)
+  group: whose-red-${{ github.event.workflow_run.conclusion || 'failure' }}
   cancel-in-progress: false
 
 jobs:
   find:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
