@@ -147,8 +147,8 @@ export const strip: Beat = ({ game, fresh }) => {
   game.light.reset(); const was = { ...game.hero.pos, yaw: game.hero.facing }; game.put('strip'); /* (his feet come along: left where they were, they pull him down to the floor) */ game.him.carried(was, { ...game.hero.pos, yaw: game.hero.facing }); const wu = put(game, 'wu', WU_ROLE, 'sits'); wu.st.mode = 'sit'; wu.st.seat = 0.1; guards(game, 6, true); let knocked = false;
   const board = (): Lens => shot(V(0.4, 1.7, -48.6), V(0, 3.9, -53.3), 52), paper = (): Lens => shot(V(-0.75, 1.75, -50.6), V(0.05, 0.62, -52.9), 40);
   const p = round(game, 'strip', { 'foreman-wu': wu }, { side: -1.7, calm: true, cuts: { lamps: paper, polish: board }, tick(_dt, line) { if (line === 'slow' && !knocked) { knocked = true; game.sound('door', game.marks.inside.at); } }, over() { wu.st.mode = 'move'; } });
-  // (the grab at her collar ends in a deep bend, and he is two seconds coming up from it: they pass here, before the first picture)
-  for (let i = 0; i < 75; i++) game.him.update(1 / 30, p.body!(0)!); return fresh ? drawnFirst(game, p, wu) : p;
+  // (the grab at her collar ends in a deep bend, and he is two seconds coming up from it: they pass here, before the first picture. And so does her sitting down: the lens is set for her sitting, and cut off her head while she still stood)
+  for (let i = 0; i < 75; i++) { game.him.update(1 / 30, p.body!(0)!); wu.draw(1 / 30); } return fresh ? drawnFirst(game, p, wu) : p;
 };
 const lamps = once((game: Game) => { const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.05, 0.1), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(0.25, 1.3, 0.5) }), 12), q = new THREE.Matrix4(); for (let i = 0; i < 12; i++) { const k = i / 11; m.setMatrixAt(i, q.makeTranslation(-0.4 + (TUNNEL.x + 0.1) * k, 0.03, -50.2 - 1 * k)); } m.frustumCulled = false; game.scene.add(m); return m; });
 /** out by the cables, while behind him it goes dark */
