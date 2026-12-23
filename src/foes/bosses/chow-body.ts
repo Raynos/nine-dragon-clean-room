@@ -58,7 +58,8 @@ export const CHOW_BODY: Boss = {
 /** the same for whoever puts her finished head on: the cloth lies close on it */
 export const CHOW_HEAD_BODY: Boss = { ...CHOW_BODY, fittings: dressed('high') };
 
-export interface ChowThings { /** a bed-iron in each hand, along y, its hooked end up. One can be dropped, and handed back to her from a bunk */ left: THREE.Group; right: THREE.Group }
+const LAID = (240 / 180) * Math.PI;
+export interface ChowThings { /** a bed-iron in each hand, out of the bottom of the fist and back along the forearm, its hooked end at the elbow. One can be dropped, and handed back to her from a bunk */ left: THREE.Group; right: THREE.Group }
 /** Once, after `create` */
 export function chowThings(body: Hero): ChowThings {
   const s = body.body.s, iron = new THREE.MeshStandardNodeMaterial({ color: 0x6d7274, roughness: 0.45, metalness: 0.7 }), paint = new THREE.MeshStandardNodeMaterial({ color: 0x6f8a80, roughness: 0.6, metalness: 0.2 }), rag = new THREE.MeshStandardNodeMaterial({ color: 0xb5a98c, roughness: 0.95 });
@@ -67,7 +68,8 @@ export function chowThings(body: Hero): ChowThings {
     // an angle off the side of a bunk: two flat sides, green paint left on it where nobody's hand goes, bare iron at the end; rag wound round the grip
     add(new THREE.BoxGeometry(0.004, 0.36, 0.028).translate(0, 0.115, 0), paint); add(new THREE.BoxGeometry(0.022, 0.36, 0.004).translate(0.01, 0.115, -0.012), paint); add(new THREE.CylinderGeometry(0.0165, 0.0165, 0.1, 8), rag);
     add(new THREE.BoxGeometry(0.0052, 0.055, 0.03).translate(0, 0.3, 0), iron); add(new THREE.BoxGeometry(0.0052, 0.016, 0.034).translate(0, 0.32, 0.028), iron); add(new THREE.BoxGeometry(0.0052, 0.03, 0.012).translate(0, 0.307, 0.04), iron); add(new THREE.BoxGeometry(0.0052, 0.02, 0.029).translate(0, -0.066, 0), iron);
-    o.scale.setScalar(s * 1.1); return o;
+    // (held the other way up, and laid back along her forearm to the elbow)
+    o.rotation.x = LAID; o.scale.setScalar(s * 1.1); return o;
   };
   const left = make('iron L'), right = make('iron R'); body.sockets.gripL.add(left); body.sockets.gripR.add(right); return { left, right };
 }

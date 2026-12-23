@@ -349,7 +349,7 @@ export class Animator {
       const b = this.blow!;
       if (dt > 0 && clip.u > b.u) b.pace = clamp((clip.u - b.u) / dt, 1, 2.6);
       b.u = clip.u;
-    } else if (this.blow && this.blow.u < 3 && !this.blow.out && speed < 0.3 && m === 'move' && st.grounded && !st.action && !st.blow) {
+    } else if (this.blow && this.blow.u < 3 && !this.blow.out && speed < 0.3 && m === 'move' && st.grounded && !st.action && !st.blow && !this.blow.clip.brief) {
       // nobody hurries him: he gets up out of it in his own time, and steps back to where he stands
       this.blow.u = Math.min(3, this.blow.u + this.blow.pace * RISE * dt);
     } else if (this.blow) {
