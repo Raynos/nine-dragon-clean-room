@@ -147,9 +147,10 @@ export class Quests implements Known {
     this.finish(l.quest, l.step);
     return true;
   }
-  /** A mission's beat is over that led him to where this step wants him. The city itself sees nobody arrive while something is played (goals/go.ts); so the beat says it */
+  /** A mission's beat is over that led him to where this step wants him. The city itself sees nobody arrive while something is played (goals/go.ts); so the beat says it. The same with whom he
+   *  had to beat in it, and what he had to count */
   came(id: string, step: string): boolean {
-    const l = this.now(id, step); if (l?.step.goal.do !== 'go') return this.did(id, step);
+    const l = this.now(id, step); if (!l || !['go', 'beat', 'count'].includes(l.step.goal.do)) return this.did(id, step);
     this.finish(l.quest, l.step); return true;
   }
   /** a choice is made once, and kept for good */

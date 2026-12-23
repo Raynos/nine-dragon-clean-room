@@ -19,3 +19,6 @@ it('lets one lamp have a shade of its own, and gives every other lamp what was r
   near.shade(1, map(8)); expect([0, 1, 2].map(seen)).toEqual([2, 8, 2]); for (const n of [0, 1, 2]) near.saw(n, map(4)); expect([0, 1, 2].map(seen)).toEqual([4, 8, 4]);
   asked.length = 0; near.shade(1, null); expect(asked).toEqual([[1]]); near.saw(1, map(4)); expect(seen(1)).toBe(4);
 });
+it('burns a lamp whose shade is known as soon as it comes near, and waits for no answer', () => {
+  const near = new Near(list(1, 300), () => undefined); near.follow(eye, 0.1, power); near.shade(1, new Float32Array(4096).fill(9)); near.move(1, 2, 3, 0); for (let i = 0; i < 20; i++) near.follow(eye, 0.1, power); expect(burning(near)[2]).toBeGreaterThan(0.5); expect(burning(near)[1]).toBe(0);
+});

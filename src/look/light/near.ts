@@ -94,7 +94,7 @@ export class Near {
       const now = new Set(this.order.map((q) => q.n)), want = this.kept.splice(0).filter((n) => now.has(n));
       slots.forEach((s, i) => { if (s && !now.has(s.lamp)) { place.delete(s.lamp); slots[i] = null; } });
       let free = 0; for (const { n } of this.order) if (!place.has(n)) { while (slots[free]) free++; slots[free] = { lamp: n, map: false, on: 0 }; place.set(n, free); want.push(n); }
-      for (const n of want) { const c = this.carried.get(n); if (c) { c.asked = true; c.told.fromArray(l, n * LAMP); } }
+      for (const n of want) { const c = this.carried.get(n); if (c) { c.asked = true; c.told.fromArray(l, n * LAMP); } /* (whose shade is known needs no answer: a room he was put into stayed dark until the worker had been through all the others, 2 s and more) */ const map = this.own.get(n); if (map) this.saw(n, map); }
       if (want.length) this.ask(want);
     }
     // (a metre and a half to spare: he may go one before they are picked again, and the edge may glide both ways)

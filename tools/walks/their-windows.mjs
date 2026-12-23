@@ -23,7 +23,7 @@ export default [
   plays('beach', 'count', 200),
   ['between', 200, async (w) => {
     const q = await till(w, (s) => s.x > -178, 30), goal = await w.words(3000); w.check('after the sun he stands on the ledge again, and his way is his own', q.step === 'ridge' && q.beat === 'count' && Math.abs(q.y - LEDGE[1]) < 1, `${JSON.stringify(q)} ${goal.slice(0, 200)}`);
-    await w.e.walk(-172.6, -164, 0.8, 12, { flat: true }); const m = await now(w); w.check('he can walk about there', Math.hypot(m.x - q.x, m.z - q.z) > 1.5, JSON.stringify(m)); await w.again('later'); await w.put(AWAY, 0, 6000); const a = await now(w); w.check('and in the city, on the same step', a.step === 'ridge' && a.beat === 'count', JSON.stringify(a));
+    await w.e.walk(-172.6, -164, 0.8, 12, { flat: true }); const m = await now(w); w.check('he can walk about there', Math.hypot(m.x - q.x, m.z - q.z) > 1.5, JSON.stringify(m)); /* (where he stands is kept once a second) */ await w.wait(2500); await w.again('later'); await w.put(AWAY, 0, 6000); const a = await now(w); w.check('and in the city, on the same step', a.step === 'ridge' && a.beat === 'count', JSON.stringify(a));
     await w.put(DECK, 0, 9000); await w.e.walk(179.9, -172, 0.6, 12, { flat: true }); if (!(await use(w, 'Stand beside her', 40))) return; const c = await till(w, (s) => s.beat === 'count', 10); w.check('she has waited for him', c.beat === 'count', JSON.stringify(c));
   }],
   plays('count', 'end', 200),

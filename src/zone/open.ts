@@ -33,7 +33,7 @@ export interface Base {
   readonly ground: Ground; readonly visit: Visit; readonly fight: Fight; readonly input: Input; readonly clock: Clock; readonly mmo: Mmo; readonly haul: Haul;
   /** for a part that makes a tone of its own; everything else is game.sound */ readonly audio?: AudioEngine;
   /** The voice of whoever says something in passing: how long it takes (s), 0 if there is none. Only while nobody else speaks. `busy`: a passer-by does, under a caption (Game.street). Left out: nobody is heard */ readonly voice?: { say(take: string): Promise<number>; hush(): void; readonly busy?: boolean };
-  /** What a beat of a mission sounds like, its music and its bed (src/one/sound.ts), as long as it is played here; null: the city's own again */ readonly hears?: (beat: { mission: string; beat: string } | null) => void;
+  /** What a beat of a mission sounds like, its music and its bed (src/one/sound.ts), as long as it is played here; null: the city's own again */ readonly hears?: (beat: { mission: string; beat: string; /** for a beat without a sound of its own: the place it plays in, as the mission calls it */ place?: string } | null) => void;
   /** something worth keeping has happened: the save is written at the end of this tick */ soon(): void;
   /** a menu over the game, which stands still under it. Its page's `back` is `shut` */ menu(page: (shut: () => void) => Page): void;
   /** a window of the part's own: the game stands still while it is on, and the mouse is free */ window(on: boolean): void;

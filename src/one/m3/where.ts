@@ -38,7 +38,7 @@ export class AtDoor {
     const { door } = this, out = (p: Vec): Vec => ({ ...p, ...door.to(p.x, p.y, p.z) });
     return async (c) => {
       const p = await beat({ ...c, game: this.game, place: this.game }), own: Partial<Playing> = {};
-      if (p.lens) own.lens = (dt) => this.shows(p.lens!(dt)); if (p.use) own.use = () => { const u = p.use!(); return u && { ...u, at: out(u.at) }; };
+      /* (some have a lens of their own only for a while: it is asked for anew each time) */ Object.defineProperty(own, 'lens', { enumerable: true, get: () => { const { lens } = p; return lens && ((dt: number) => this.shows(lens.call(p, dt))); } }); if (p.use) own.use = () => { const u = p.use!(); return u && { ...u, at: out(u.at) }; };
       if (p.body) own.body = (gone) => { const b = p.body!(gone); if (!b) return b; const { hookTarget: h, lookAt: l } = b, v = door.dir(b.vel.x, b.vel.z); return { ...b, pos: out(b.pos), facing: b.facing + door.out, vel: { x: v.x, y: b.vel.y, z: v.z }, ...(h ? { hookTarget: out(h) } : {}), ...(l ? { lookAt: out(l) } : {}) }; };
       return Object.create(p, { ...Object.getOwnPropertyDescriptors(own), to: { get: () => { const to = (p as { to?: Vec | null }).to; return to && out(to); } } }) as Playing;
     };
