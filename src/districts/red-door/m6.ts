@@ -14,7 +14,7 @@ const high = (m: { at: { x: number; y: number; z: number }; facing: number }, y:
 /** Once the theatre lies there: along the rail and at both ends the ground is free. The way down to the stair street is a door of the tall house then. `line`,
  *  `screen` and `kang-door` are for mission 7 */
 const spots = (before: Card['spots']): Card['spots'] => ({
-    rise: at(31, 6.5, NORTH), stair: at(36, 5.5, OUT), foot: at(29.4, 6.3, NORTH), door: at(26.4, 6.2, IN), view: at(20.5, 8.9, OUT), south: before.south, north: at(-6.6, 4.1, SOUTH), camp: at(1.5, 5.7, SOUTH), lane: before.lane, shop: before.shop,
+    rise: at(31, 6.5, NORTH), stair: at(36, 5.5, OUT), foot: at(29.4, 6.3, NORTH), door: at(26.4, 6.2, IN), /** (at the wide place by the heap's foot: farther on two metres are all there is between heap and rail, and a telescope there shut the way to the lane) */ view: at(24.1, 10.9, OUT), south: before.south, north: at(-6.6, 4.1, SOUTH), camp: at(1.5, 5.7, SOUTH), lane: before.lane, shop: before.shop,
     stop: at(31.4, 8.9, IN), 'heap-foot': at(24.5, 9.39, IN), 'heap-top': high(at(14, -9.51, OUT), 10.05), line: at(25, 9.2, SOUTH), screen: at(30.6, 8.49, NORTH), 'kang-door': at(27.5, 7.19, OUT),
 });
 export const after = ({ walk = [], spots: before }: Pick<Card, 'walk' | 'spots'>): Card['after'] => ({
