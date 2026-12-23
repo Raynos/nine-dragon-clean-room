@@ -38,10 +38,10 @@ it('a patrol goes on within seconds though there was no way at first: the floor 
   fight.dens.add({ id: 'walk', name: 'Patrol', level: 3, box: { min: { x: -14, y: 49, z: -14 }, max: { x: 14, y: 53, z: 14 } }, foes: [{ kind: 'cleaver_boy', at: { x: 10, y: 50, z: -8 } }], nav, walks: { by: { x: 0, y: 0, z: 14 }, pace: 1.5, notices: 6 } });
   r.run(4, stay); const [man] = fight.dens.of('walk'); expect(Math.abs(man.pos.z + 8)).toBeLessThan(0.3); there = true; r.run(9, stay); expect(man.pos.z).toBeGreaterThan(-6);
 });
-it('Hum Street: three on the narrow gallery, none on the grating or where he comes in, and a rare between the shops', () => {
+it('Hum Street: three on the narrow gallery, none on the grating or where he comes in, and a rare beyond the gap, away from every counter', () => {
   const on = ({ x, z }: { x: number; z: number }): { s: number; out: number } => ({ s: z - FROM, out: FRONT - x });
   for (const c of hum.camps) for (const b of c.bands) { expect(b.length).toBe(b.some(eliteOf) ? 2 : 3); for (const { at } of b) { const { s, out } = on(at); expect(s).toBeGreaterThan(LINK.to + 2); expect(s).toBeLessThan(42); expect(out).toBeGreaterThan(0.6); expect(out).toBeLessThan(EDGE - 0.6); expect(at.x > c.box.min.x && at.x < c.box.max.x && at.z > c.box.min.z && at.z < c.box.max.z).toBe(true); for (const o of b) if (o.at !== at) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z)).toBeGreaterThan(1.1); } }
-  for (const r of hum.rares) for (const p of Object.values(r.spots)) { const { s } = on(p); expect(s).toBeGreaterThan(10); expect(s).toBeLessThan(23); }
+  for (const r of hum.rares) for (const p of Object.values(r.spots)) { const { s } = on(p); expect(s).toBeGreaterThan(LINK.to - 0.5); expect(s).toBeLessThan(31); for (const n of ['bench', 'noodles', 'radio']) expect(Math.hypot(p.x - hum.spots![n]!.at.x, p.z - hum.spots![n]!.at.z), n).toBeGreaterThan(10); }
   for (const j of hum.jobs) expect(hum.camps.some((c) => j.counts({ den: c.id } as never)), j.name).toBe(true);
 });
 it('Drowned Market: the thieves stand apart in the hall\'s middle, his work and the trader up on the ring', () => {

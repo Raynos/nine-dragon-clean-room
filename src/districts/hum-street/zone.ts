@@ -24,7 +24,8 @@ export const zone: Ground = {
     // (he fills the gallery, so there are two)
     [{ ...man('baton', 35.4, 1.8), own: Object.assign(sergeant(), { elite: true, /* (2.6 is mission 1's: here he comes with guards) */ hp: 2, name: 'Contractors\' sergeant' }) }, man('baton', 37.4, 1.2)],
   ] }],
-  rares: [{ id: 'bell-runner', name: 'Bell Runner', from: 17, to: 3, days: 6, at: ['shops'], level: 6, foe: { kind: 'painted_knife', variant: 'bell_runner', facing: Math.PI }, spots: { shops: at(16.5, 1.9) } }],
+  // (beyond the gap: he once stood before the noodles, and from five in the afternoon on nobody could eat)
+  rares: [{ id: 'bell-runner', name: 'Bell Runner', from: 17, to: 3, days: 6, at: ['shops'], level: 6, foe: { kind: 'painted_knife', variant: 'bell_runner', facing: Math.PI }, spots: { shops: at(28.6, 1.9) } }],
   jobs: [
     { id: 'hum-street.open-benches', name: 'The benches stay open', text: 'Beat the gate contractors', of: 3, counts: from, at: at(GANG.middle, 1.8) },
     { id: 'hum-street.no-numbers', name: 'Nobody gets a number', text: 'Beat them and those who come after', of: 6, counts: from, at: at(GANG.middle, 1.8) },
