@@ -36,8 +36,15 @@ export class Rain {
     this.drips = quads(DRIPS); this.drips.instanceCount = 0; add(this.drips, this.dripping(), 'Rain • drips');
   }
 
+  private last: Roofs | null = null;
+  /** Does something stand over this place, by the map that the drops themselves ask? Off its edge, and before there is one, it is wet */
+  dry(p: { x: number; y: number; z: number }): boolean {
+    const r = this.last; if (!r) return false; const i = Math.round((p.x + r.lean[0] * (p.y - r.y) - r.x) / STEP), k = Math.round((p.z + r.lean[1] * (p.y - r.y) - r.z) / STEP);
+    return i >= 0 && k >= 0 && i < SIDE && k < SIDE && r.land[k * SIDE + i]! + r.y > p.y + 1.6;
+  }
   /** the map came back from the worker */
   take(r: Roofs): void {
+    this.last = r;
     const H = THREE.DataUtils.toHalfFloat; for (let i = 0; i < SIDE * SIDE; i++) { this.data[i * 2] = H(r.land[i]); this.data[i * 2 + 1] = H(r.spare[i]); }
     this.map.needsUpdate = true; (this.from.value as THREE.Vector4).set(r.x, r.z, r.y, 1); (this.slant.value as THREE.Vector2).set(r.lean[0], r.lean[1]); (this.edges.array as Float32Array).set(r.drips); this.edges.needsUpdate = true; this.drips.instanceCount = r.count; this.took = r.ms;
   }

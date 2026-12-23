@@ -27,6 +27,10 @@ const RACE = 5.6, QUEUE = 2.6;
 const ASIDE = 1.2;
 /** more rain than this and people stop nowhere wet, and hurry */
 export const SHELTER = 0.35;
+/** a roof further off than this is not run to (m) */
+const HAVEN = 9;
+/** the map of roofs goes no further than this from him (m): beyond it they only hurry */
+const ROOFS = 28;
 /** something falling is looked at from this far (m) */
 const SEEN = 34;
 /** longer than this (s) it is no start but a wonder: seen from this far (m, on the ground), and come closer to by so much at most */
@@ -48,6 +52,7 @@ export interface World {
   /** people run from these, and stop nowhere inside those; one of 4 m or more empties (STAGE) */
   /** how near the hero's way may come to somebody before they give way (m), when it is not the usual: he carries something wide */ berth?: number;
   danger: readonly Ball[]; keep: readonly Ball[];
+  /** is a place out of the rain, and does this one care? (an umbrella). Left out: they stop nowhere wet, and hurry, but look for no roof */ dry?(p: Vec): boolean; covered?(who: Resident): boolean;
   /** is this part of the city there? */
   ready(p: Vec): boolean;
   feel: Feel;
@@ -115,6 +120,8 @@ class Person implements Live {
   saw = -Infinity;
   startled: { p: Vec; at: number; for: number } | null = null;
   asked = { x: NaN, z: NaN };
+  /** the dry place they have run to, how long they have been out in the wet, and when they look for one again */
+  haven: { x: number; z: number } | null = null; soaked = 0; looks = 0;
   readonly day: number;
   constructor(readonly who: Resident) { this.day = who.walks.length ? who.stops.reduce((n, s, i) => n + s.secs + who.walks[i].length / who.pace, 0) : Infinity; }
   get begun(): number { return this.who.from ?? hash2(this.who.seed, 3) * this.day; }
@@ -306,6 +313,8 @@ export class Crowd {
         // (the day goes on from here)
         if (a.walk && a.s >= a.walk.length) this.arrive(a);
       }
+    } else if (this.shelters(a, dt, w)) {
+      // (their day stands still until it is over)
     } else if (a.walk) {
       pace = who.pace * (wet && !a.spot.dry ? 1.35 : wet ? 1.12 : 1);
       if (a.startled && this.clock > a.startled.at) pace = 0;
@@ -333,7 +342,7 @@ export class Crowd {
       if (a.s >= a.walk.length) this.arrive(a); else if (a.s <= 0 && a.back) { a.walk = null; a.back = false; a.s = a.t = 0; }
     } else {
       a.t += dt;
-      if (who.walks.length && (a.t >= who.stops[a.i].secs || (wet && !a.spot.dry) || inside(a.spot, w.keep) || (a.t < 1 && this.taken(a)))) { a.walk = who.walks[a.i]; a.s = a.t = 0; a.back = false; }
+      if (who.walks.length && (a.t >= who.stops[a.i].secs || (wet && !a.spot.dry && !(w.dry && a.far < ROOFS && w.dry(a.pos))) || inside(a.spot, w.keep) || (a.t < 1 && this.taken(a)))) { a.walk = who.walks[a.i]; a.s = a.t = 0; a.back = false; }
     }
     this.marvels(a);
     const wonder = a.startled && a.startled.for > LONG && this.clock > a.startled.at && !a.scared ? a.startled.p : null;
@@ -343,9 +352,9 @@ export class Crowd {
     const { on, way } = this;
     this.place(a, on, way);
     if (a.back) { way.x = -way.x; way.z = -way.z; }
-    this.aside(a, on, way, pace, w);
+    if (a.haven && !a.scared) { a.want.x = a.haven.x - on.x; a.want.z = a.haven.z - on.z; } else this.aside(a, on, way, pace, w);
     if (wonder && a.bold && !a.greets && !a.spot.job && a.doing !== 'sit') this.nearer(a, on, wonder);
-    const quick = Math.hypot(w.vel.x, w.vel.z) > 5 || a.scared ? 4.2 : 2, gx = a.want.x - a.off.x, gz = a.want.z - a.off.z, g = Math.hypot(gx, gz), k = g > 1e-4 ? Math.min(1, (quick * dt) / g) : 0;
+    const quick = Math.hypot(w.vel.x, w.vel.z) > 5 || a.scared || a.haven ? 4.2 : 2, gx = a.want.x - a.off.x, gz = a.want.z - a.off.z, g = Math.hypot(gx, gz), k = g > 1e-4 ? Math.min(1, (quick * dt) / g) : 0;
     a.off.x += gx * k; a.off.z += gz * k;
 
     const fx = a.fore.x * a.fore.m, fz = a.fore.z * a.fore.m;
@@ -398,6 +407,21 @@ export class Crowd {
   }
   private front(a: Person): number { return a.who.kind === 'child' ? FRONT * 0.75 : FRONT; }
   /** how far in front of a seat they are by now: there as they come to it and as they leave, over it while they sit */
+  /** A shower: whoever has no umbrella and stands or walks in the wet runs to the nearest place that a roof or an awning keeps dry, one after the other, and stays until it is over */
+  private shelters(a: Person, dt: number, w: World): boolean {
+    if (w.rain < SHELTER || !w.dry || a.who.carries === 'ride' || a.who.role === 'vendor' || w.covered?.(a.who)) { a.haven = null; a.soaked = 0; return false; }
+    if (a.haven) return true; if (a.far > ROOFS) return false;
+    // (under a roof already: they go on below it, and wait at its edge)
+    if (w.dry(a.pos)) { a.soaked = 0; return !!a.walk && !w.dry(along(a.walk, clamp(a.s + (a.back ? -1.5 : 1.5), 0, a.walk.length), this.on)); }
+    a.soaked += dt; if (a.soaked < 0.4 + 2.2 * hash2(a.who.seed, 61) || this.clock < a.looks) return false; a.looks = this.clock + 1.2;
+    const from = hash2(a.who.seed, 62) * Math.PI * 2;
+    for (let r = 1; r <= HAVEN; r += 0.8) for (let k = 0; k < 12; k++) {
+      const t = from + (k / 12) * Math.PI * 2, x = a.pos.x + Math.sin(t) * r, z = a.pos.z + Math.cos(t) * r; if (!w.dry({ x, y: a.pos.y, z }) || this.crowded(a, x, z)) continue;
+      const y = w.feel(a.pos, x, z); if (y !== null && w.dry({ x, y, z })) { a.haven = { x, z }; return true; }
+    }
+    return false;
+  }
+  private crowded(a: Person, x: number, z: number): boolean { for (const b of this.up) if (b !== a && Math.hypot((b.haven?.x ?? b.pos.x) - x, (b.haven?.z ?? b.pos.z) - z) < 0.6 && Math.abs(b.pos.y - a.pos.y) < 2) return true; return false; }
   private rise(a: Person, dt: number): void {
     const { stops } = a.who, { walk, fore } = a, to = stops[(a.i + 1) % stops.length].spot;
     let seat: Spot | null = null, want = 0;

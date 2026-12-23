@@ -10,13 +10,15 @@ import type { Dye } from '../../town/clothes';
 import { Crowd, type Ball } from '../../town/crowd';
 import type { Part, Zone } from '../open';
 import { away, CARDS, NEAR, type Card } from '../city/district';
-import { onPhone, stands } from '../city/now';
+import { onPhone, stands, weather } from '../city/now';
 import { guestsIn, LampsHeld, planOf, sharedOf, type Own, type People } from '../people';
 
 /** a fighter is run from as if he were so wide (m); who comes or goes by the hour does it so far off (m), or where he does not look; feet are set on the steps up to here (m) */
 const WIDE = 1.2, FAR = 32, STEPS = 28, LIGHT = [0.02, 0.022, 0.026] as const, /** the evening sky over a square on whoever turns their back on the lamps: a street at night has 0.4 of it (one/m3/folk.ts) */ OPEN_SKY = 1, /** s: the sky's light on them changes in about so long when he goes under a roof */ DIMS = 0.6;
 const files = import.meta.glob<People>('../../districts/*/people.ts', { import: 'people' }) as Readonly<Record<string, (() => Promise<People>) | undefined>>;
-type Somebody = Live & { i: number; walk: unknown; scared: number };
+/** what they do under an awning until it is over */
+const WAITING = ['fold', 'pockets', 'hip', 'behind'] as const;
+type Somebody = Live & { /** the dry place they have run to */ haven: { x: number; z: number } | null; i: number; walk: unknown; scared: number };
 
 /** a district's own people (Guests) are asleep while he is further from them than this (m) */
 const GUESTS = 20;
@@ -55,15 +57,16 @@ export default {
       const { id } = p.who, now = here.get(id), due = (!h.hours || clock.between(h.hours[0], h.hours[1])) && (!h.beaten || o.visit.city.campBack(...h.beaten) > 0); if (now === undefined) { here.set(id, due); return due; }
       if (now !== due && (p.far > FAR || !o.fight.seesAt(p.pos))) { here.set(id, due); return due; } return now;
     };
+    /** an umbrella up, or a lamp to look after: they go on in the rain */ const covered = ({ id }: Live['who']): boolean => { const h = own.get(id); return !!h && (!!h.lamp || h.way.holds.includes('umbrella') || h.at.some((x) => x.holds.includes('umbrella'))); };
     const feel = (from: Vec, x: number, z: number): number | null => footing(o.fight.place.phys, from, x, z);
     const view = await crowdOf(o, () => list, () => roofs.find((r) => away(game.hero.pos, r.box) === 0)?.sky ?? OPEN_SKY), held = new LampsHeld(game.scene);
     return {
       tick(dt) {
-        comes(); const { hero } = game; danger.length = 0; for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
-        crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: 0, danger, keep: none, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
+        comes(); const { hero } = game, rain = weather(); danger.length = 0; for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
+        crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: rain?.now ?? 0, ...(rain && { dry: (p: Vec) => rain.dry(p), covered }), danger, keep: none, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
         for (const a of crowd.awake as Iterable<Somebody>) {
-          const h = own.get(a.who.id)!; if ((h.on && !stands(h.on)) || !isHere(a, h)) continue; if (h.wears) a.wears = h.wears; if (h.crowd) a.many = true; const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', hands = flees ? null : a.walk ? h.way : h.at[a.i] ?? h.way;
-          a.pose = hands?.pose ?? null; a.holds = hands?.holds ?? []; a.own ??= LIGHT.map((v) => v * (0.7 + hash2(a.who.seed, 3))) as unknown as Live['own'];
+          const h = own.get(a.who.id)!; if ((h.on && !stands(h.on)) || !isHere(a, h)) continue; if (h.wears) a.wears = h.wears; if (h.crowd) a.many = true; const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', waits = a.haven && !flees, hands = flees ? null : a.walk ? h.way : h.at[a.i] ?? h.way;
+          a.pose = hands?.pose ?? (waits ? (Math.hypot(a.vel.x, a.vel.z) > 0.4 ? 'rain' : WAITING[a.who.seed % WAITING.length]!) : null); a.holds = hands?.holds ?? []; a.own ??= LIGHT.map((v) => v * (0.7 + hash2(a.who.seed, 3))) as unknown as Live['own'];
           if (a.walk && a.far < STEPS) { const hit = o.fight.place.phys.below(a.pos.x, a.pos.y + 0.8, a.pos.z, 1.5); if (hit && 0.8 - hit.t <= RISE) a.pos.y += 0.8 - hit.t; }
           if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a);
         }
