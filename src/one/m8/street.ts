@@ -46,8 +46,8 @@ export const street: BuildPlace = async () => {
   s.lamp([-SIDE + 0.5, 2.4, BARBER - 0.9], [1, 0.72, 0.42], 5, 6); s.lamp([SIDE - 0.5, 2.4, STAIR + 0.9], [1, 0.72, 0.42], 5, 6); s.lamp([-SIDE + 0.5, 2.7, BACK], [1, 0.72, 0.42], 4, 6);
   // what stands by the walls: baskets, a folded table, stools they have carried home from the show
   for (const [x, z, w, h] of [[-3.95, 1.4, 0.8, 0.7], [3.9, -1.2, 0.9, 0.85], [3.95, -13.4, 0.8, 0.6], [-3.95, -10.2, 0.8, 0.75], [-3.95, -25.4, 0.9, 0.8]] as const) { s.box(x - w / 2, x + w / 2, 0, h, z - w / 2, z + w / 2, P.planks, { bevel: 0.03, clear: true }); shape.box([x - w / 2 - 0.03, h - 0.09, z - w / 2 - 0.03], [x + w / 2 + 0.03, h, z + w / 2 + 0.03], P.wood); }
-  // white strips over the street, still up from the morning
-  for (const z of [-3.2, -10.6, -17.6, -28.2]) { const y = 5.6 + r() * 0.5; shape.tube([[-SIDE, y, z], [0, y - 0.45, z + 0.15], [SIDE, y, z]], 0.014, P.iron, 4); for (let i = 1; i < 9; i++) { const k = i / 9, x = -SIDE + k * SIDE * 2, v = y - 1.8 * k * (1 - k); shape.box([x - 0.16, v - 0.7 - 0.3 * r(), z + 0.06], [x + 0.16, v, z + 0.075], paint([0.74, 0.72, 0.67])); } }
+  // white strips over the street, still up from the morning: short, and close under the eaves, or the lens has one before it when it looks down
+  for (const z of [-3.2, -10.6, -17.6, -28.2]) { const y = 5.85 + r() * 0.12; shape.tube([[-SIDE, y, z], [0, y - 0.22, z + 0.15], [SIDE, y, z]], 0.014, P.iron, 4); for (let i = 1; i < 9; i++) { const k = i / 9, x = -SIDE + k * SIDE * 2, v = y - 0.9 * k * (1 - k); shape.box([x - 0.16, v - 0.42 - 0.16 * r(), z + 0.06], [x + 0.16, v, z + 0.075], paint([0.74, 0.72, 0.67])); } }
   const lies = helmet(), hats = [cutHat([-SIDE + 0.2, 2.42, BARBER], Math.PI / 2), cutHat([SIDE - 0.2, 2.42, STAIR], -Math.PI / 2)], { start } = plain();
   return {
     look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [lies, ...hats], wet: 0.08, lights: { clock: 15.6, open: 0.9 },

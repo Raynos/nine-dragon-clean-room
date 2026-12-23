@@ -11,6 +11,7 @@ import { Green } from '../../look/green/green';
 import { dice } from '../../look/stand/street';
 import { HEAD, NOODLE_MAN } from '../../zone/shops/noodle-man';
 import type { Bearing } from '../bearing';
+import { block } from '../../kit/grey';
 import { flat, once } from '../m2/talks';
 import { RAIL_KING } from '../m2/folk';
 import { Set4 } from '../m4/build';
@@ -65,10 +66,14 @@ const set = once((game: Game) => {
 /** those who have come after him, on both sides of the way and up the steps */
 const mourners = (): Sits[] => { const r = dice(611), all: Sits[] = []; for (let i = 0; i < 26; i++) { const side = i % 2 ? 1 : -1, x = 18.6 + (i >> 1) * 0.78 + r() * 0.2, y = x > 27 ? Math.min(TOP, UP + 0.17 * Math.ceil((x - 27) / 0.45)) : UP; all.push({ at: V(x, y, -11.3 + side * (1.28 + r() * 0.35)), facing: PI / 2 - side * 0.25, pose: i % 3 ? 'listen' : 'fold', holds: [] }); } return all; };
 const crowd = once((game: Game) => { const c = new Crowd4(game, mourners(), true); c.sees = V(BIER.x, TOP + 0.8, BIER.z); game.extras.add(c); return c; });
+/** they are made while he still carries, and nobody sees them: made only at the coffin, they came one after another into an empty lane */
+export const gathers = (game: Game): void => { crowd(game).here = 0; };
 
+/** nobody walks through him, or over the flowers: from the lamp on, the lane is shut */
+const shut = once((game: Game) => game.fight.phys.addStatic([block(BIER.x - 1.62, BIER.x + 3, TOP - 0.5, TOP + 3, BIER.z - 4, BIER.z + 4)]));
 /** Step 2, "Say goodbye": he goes up through all of them to the coffin, and stands there. Nothing is asked of him; when he has stood a while, it is over */
 export const wall: Beat = ({ game }) => {
-  const c = Cast.in(game), scene = set(game), { hero } = game, foot = V(BIER.x - 2, TOP, BIER.z), was = game.armed; let stood = 0; game.light.reset(); game.armed = false; crowd(game); scene.lit(true); game.put({ at: V(23.6, UP, BIER.z), facing: PI / 2 });
+  const c = Cast.in(game), scene = set(game), { hero } = game, foot = V(BIER.x - 2, TOP, BIER.z), was = game.armed; let stood = 0; game.light.reset(); game.armed = false; crowd(game).here = Infinity; shut(game); scene.lit(true); game.put({ at: V(23.6, UP, BIER.z), facing: PI / 2 });
   for (const { name, role, x, z, how } of [...NEAREST, ...BEHIND]) { const is = c.has(name), s = c.put(name, role, { x, y: TOP, z, facing: Math.atan2(BIER.x - x, BIER.z - z) }, (name === 'shek' ? { parts: { fittings: SHEK.fittings } } : {}) as object); s.bears = how; s.looks = () => V(BIER.x, TOP - 0.75, BIER.z); if (!is && typeof document !== 'undefined') { game.light.edge?.on(s.body.group); if (name === 'shek') void hisHead(s.body); if (name === 'cook') void headed(s.body, HEAD); if (name === 'wu') void wuHead(s.body); } }
   quiet(true); const playing: Goes = {
     hands: 'walk',
