@@ -28,7 +28,7 @@ export function plays(mission: 10 | 11): { told(): Told; stop(): void } {
       now = { id, g: seen, p, t: 0, tries: tries[id] - 1, think: null, pressed: -9, path: [], looked: -9 }; now.think = thinks[id]?.(now) ?? null;
     }
     const n = now!; n.t += DT; hand.now += DT; hand.move.x = hand.move.y = 0; took[n.id] = (took[n.id] ?? 0) + DT;
-    if (o.words.talking && (p.hands ?? 'all') !== 'all') { talk += DT; if (talk > 1.6) { talk = 0; taps.push('KeyE'); } } else if (n.think) n.think(); else plain(n);
+    if (o.words.talking && (p.hands ?? 'all') !== 'all') { talk += DT; if (talk > 1.6) { talk = 0; taps.push('KeyE', 'Digit1'); /* (a talk that waits for a deed of his takes only its number) */ } } else if (n.think) n.think(); else plain(n);
     if (own) { const q = own as Hand; hand.move.x = q.move.x; hand.move.y = q.move.y; for (const a of ['jump', 'interact'] as const) if (q.isHeld(a)) want.add(code(a)); else want.delete(code(a)); }
     flush();
   }

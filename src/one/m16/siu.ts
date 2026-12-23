@@ -16,7 +16,7 @@ const DT = M.tick;
 export const SIU = {
   /** from one post to the next: so long (s), and so high over the boards (m); and he stands so long before he does anything (s) */ leap: 0.85, high: 1.15, stands: 0.55,
   /** s his hooks stay open before he gives up waiting and strikes */ lures: 2.4, /** so long is he open: after his second blow, when he was fooled, and after he came down */ open: { struck: 0.95, fooled: 1.7, fell: 1.3 },
-  /** he has the sword: s Tao can do nothing but step, and how far (m) in how long (s) he is tugged */ caught: 0.7, tugs: 1.5, over: 0.28,
+  /** he has the sword: s Tao can do nothing but step, and how far (m) in how long (s) he is tugged */ caught: 0.7, tugs: 1.5, over: 0.28, /** and from the catch on he waits so long (s) before he strikes: the sign for it comes when Tao's hands are his own again */ after: 1, /** s out of reach before he comes to him by way of the post */ bored: 2.4,
   /** s between two strings; so far along the ridge from where it is held it finds somebody (m) */ string: 10, wide: 3.4,
   /** up on the post for so long (s) before the warning begins, and how high (m) */ up: 0.5, /** at the last one: s without a try until somebody shows how it is done */ shows: 30,
   /** so near he strikes (m), and so far off he waits */ near: 2.7, eases: [1, 0.75, 0.5],
@@ -39,7 +39,7 @@ type Mood = 'leaps' | 'waits' | 'closed' | 'open' | 'up' | 'fooled' | 'crossed';
 export class Siu implements Mind {
   readonly look: Shown = { stance: 'closed', k: 0 }; readonly dogged = true; readonly looms = 9; readonly swivel = 9; readonly stays = true;
   /** which post he keeps, 0 is the last */ post: number; mood: Mood = 'leaps'; /** s he is open */ open = 0; /** the string on its way: 0 to 1, or -1; and from which side */ swings = -1; side: 1 | -1 = 1;
-  private t = 0; private n = 0; private since = 0; private tried = 0; private begun = false; private from: Vec | null = null; private saw: Act | null = null; private struckBy = 0; private readonly floors: number[];
+  private t = 0; private n = 0; private since = 0; private tried = 0; private begun = false; private from: Vec | null = null; private saw: Act | null = null; private struckBy = 0; private holds = 0; private readonly floors: number[];
   constructor(readonly f: Foe, private readonly b: Grip, readonly o: SiuSetup) {
     this.post = o.posts.length - 1; this.floors = o.posts.map((_, i) => Math.ceil((f.maxHp * (i + 1)) / o.posts.length));
     f.fight.on((e) => { if (e.type === 'parry' && e.tell.foe === f && (e.tell.attack.id === 'snap' || e.tell.attack.id === 'back')) this.turned(); });
@@ -49,7 +49,7 @@ export class Siu implements Mind {
   private get far(): number { return Math.hypot(this.hero.x - this.f.pos.x, this.hero.z - this.f.pos.z); }
   private get at(): Vec { return this.o.posts[this.post]!; }
   private tell(e: SiuEvent): void { this.o.on?.(e); }
-  private to(mood: Mood): void { this.mood = mood; this.t = 0; }
+  private to(mood: Mood, holds = 0): void { this.mood = mood; this.t = 0; this.holds = holds; }
   private begins(): void { const k = SIU.eases[Math.min(this.o.tries ?? 0, SIU.eases.length - 1)]!; this.f.change(Object.values(SIU_BLOWS).map((a) => ({ ...a, mul: a.mul * k })), 3, 0); }
   /** a blow that counted: one post further, or the last one, crossed */
   private driven(): void {
@@ -69,7 +69,7 @@ export class Siu implements Mind {
   }
   private over({ a, tell }: Act): void {
     if (a.id === 'string') { this.swings = -1; this.since = 0; return; } if (this.mood === 'leaps' || !tell.struck) return;
-    if (a.id === 'back' && !this.last_) { this.open = SIU.open.struck; return; } if (a.id === 'fall') { this.open = SIU.open.fell; return; } if (a.id === 'back') this.to('crossed');
+    if (a.id === 'back' && !this.last_) { this.open = SIU.open.struck; return; } if (a.id === 'fall') { this.open = SIU.open.fell; /* (whom he has knocked down may get up before a string comes) */ this.since = Math.min(this.since, SIU.string - 3); return; } if (a.id === 'back') this.to('crossed');
   }
 
   fight(): boolean {
@@ -79,14 +79,15 @@ export class Siu implements Mind {
     if (this.mood === 'waits') {
       if (this.t < SIU.stands) return true; if (this.last_) { this.to('crossed'); this.tell({ type: 'crossed' }); return true; }
       // closed, open, off the post, and so on: each of the three at the first posts already
-      const what = (['closed', 'open', 'up'] as const)[(this.n++ + (this.o.posts.length - 1 - this.post)) % 3]!; this.to(what); if (what === 'up') { this.from = { ...f.pos }; this.tell({ type: 'up' }); } return true;
+      const what = (['closed', 'open', 'up'] as const)[(this.n++ + (this.o.posts.length - 1 - this.post)) % 3]!; if (what === 'up') this.rises(); else this.to(what); return true;
     }
     if (this.mood === 'up') { if (this.t > SIU.up) { b.rest('fall', 0); b.ask('fall', { blind: true, far: true }); } return true; }
-    if (this.mood === 'open' && this.t < SIU.lures) return true;
+    if (this.t < this.holds || (this.mood === 'open' && this.t < SIU.lures)) return true;
     if (this.mood === 'crossed' && this.t < 2.6) return true;
-    if (d < SIU.near) { b.rest('snap', 0); b.ask('snap'); } else if (this.mood === 'open') this.to('closed');
+    if (d < SIU.near) { b.rest('snap', 0); b.ask('snap'); } else if (this.mood === 'open') this.to('closed'); else if (this.mood === 'closed' && this.t > SIU.bored) this.rises();
     return true;
   }
+  private rises(): void { this.to('up'); this.from = { ...this.f.pos }; this.tell({ type: 'up' }); }
   /** from post to post, and up on one: through the air, and nobody is in his way there */
   move(): boolean {
     const { b, f, from } = this, step = this.t / SIU.leap;
@@ -122,7 +123,7 @@ export class Siu implements Mind {
   }
   /** a plain cut into open hooks: he has the sword, tugs, and closes them */
   private catches(): void {
-    const { f, o } = this, { fight } = f, n = o.across(this.hero); this.tell({ type: 'caught' }); (fight.moves as { bind?(s: number): void } | undefined)?.bind?.(SIU.caught); fight.fighter.step(Math.atan2(n.x, n.z), SIU.tugs, SIU.over); this.to('closed');
+    const { f, o } = this, { fight } = f, n = o.across(this.hero); this.tell({ type: 'caught' }); (fight.moves as { bind?(s: number): void } | undefined)?.bind?.(SIU.caught); fight.fighter.step(Math.atan2(n.x, n.z), SIU.tugs, SIU.over); this.to('closed', SIU.after);
   }
   struck(): void { /* what counts is said in `blow` */ }
   slips(): boolean { return false; }
