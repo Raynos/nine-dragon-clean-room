@@ -24,6 +24,7 @@ import { STREET } from '../../kit/breath';
 import { Less } from '../../kit/less';
 import type { Shape } from '../../look/parts/shape';
 import { once } from '../m2/talks';
+import type { Goes } from '../plain';
 import { Standing, shot } from '../standing';
 import { arms } from './arms';
 import { bound } from './grip';
@@ -102,7 +103,7 @@ export const counters: Beat = ({ game, fresh }) => {
   if (fresh) game.put('start'); game.light.reset(); const f = only(game, 'dentist', 'midwife', 'ward-sister'), asked = new Set<string>(), where = RING14.counters.map((c) => ({ id: c.id, at: spot(c.spot).at })); let end = 0;
   const near = () => where.find((c) => !asked.has(c.id) && away(c.at, game.hero.pos) < RING14.asks) ?? null; for (const c of RING14.counters) f[c.id].looks = () => (away(f[c.id].pos, game.hero.pos) < 5 ? game.hero.pos : null);
   return Object.assign({
-    hands: 'walk' as const, get prompt() { return near() ? { press: 'interact' as const, text: 'Ask' } : null; }, get count() { return `Counters ${asked.size} of 3`; },
+    hands: 'walk' as const, get to() { return where.filter((c) => !asked.has(c.id)).sort((a, b) => away(a.at, game.hero.pos) - away(b.at, game.hero.pos))[0]?.at ?? null; }, get prompt() { return near() ? { press: 'interact' as const, text: 'Ask' } : null; }, get count() { return `Counters ${asked.size} of 3`; },
     tick(dt: number): 'on' | 'done' { const c = near(); if (c && game.hand.consume('interact')) { asked.add(c.id); game.cue(c.id); } return asked.size === 3 && (end += dt) > 4 ? 'done' : 'on'; },
     stop() { for (const s of Object.values(f)) s.looks = null; },
   }, { asked });
@@ -121,8 +122,8 @@ export const round: Beat = ({ game }) => {
   less.numbs('right'); less.hand = 'left'; void game.readies?.({ baton: 2, shield: 2, hound: 1 }).catch(() => { /* then they are made when they come */ });
   for (const [i, [bay, kind]] of RING14.stand.entries()) men.push(fight.spawn('cleaver_boy', RING14.level, at(bay, i % 2 ? -1.2 : -2.4, i % 2 ? 1.6 : 3.1), { own: OWN[kind], facing: (turnOf(bay) + 90) * RAD }));
   let t = 0, met = 0, pull = 0, up = 0, woke = false; f.officer.looks = () => hero.pos; f.officer.put(at(0, -1.7, 1.25).x, at(0, -1.7, 1.25).z, mark(0, 0, 0, 0).facing);
-  const near = (): boolean => men.some((m) => m.alive && !m.gone && away(m.pos, hero.pos) < 9), playing: Playing = {
-    get hands() { return up ? 'none' as const : met && !near() ? 'walk' as const : 'all' as const; },
+  const near = (): boolean => men.some((m) => m.alive && !m.gone && away(m.pos, hero.pos) < 9), playing: Goes = {
+    get hands() { return up ? 'none' as const : met && !near() ? 'walk' as const : 'all' as const; }, get to() { return up ? null : goal; },
     get prompt() { return met > 5 && !up && !near() && flat(hero.pos, goal) < 1.9 ? { press: 'interact' as const, text: 'Pull it with him', hold: RING14.pulls, far: Math.min(1, pull / RING14.pulls) } : null; },
     lens(): Lens | null { if (!up) return null; const a = at(1, 0.4, 3.9, 2.1), b = at(3, 0, 1, 1.4); return shot(a, up < 1.1 ? { ...goal, y: goal.y + 1.1 } : b, 48, game.camera.aspect); },
     tick(dt) {
@@ -143,7 +144,7 @@ export const round: Beat = ({ game }) => {
 /** Outside her door sit a young woman, very upright, and an old man with a cough. She moves along to let him go first */
 export const bench: Beat = ({ game, fresh }) => {
   if (fresh) game.put('bench'); game.light.reset(); const f = only(game, 'pupil', 'coughs', 'ward-sister'); f.pupil.looks = f.coughs.looks = () => game.hero.pos; const bare = bound(game); let t = 0; const door = spot('ward-door').at, ready = (): boolean => t > 9 && away(game.hero.pos, door) < 1.8;
-  return { hands: 'walk', get prompt() { return ready() ? { press: 'interact' as const, text: 'Go in' } : null; }, tick(dt) { t += dt; return ready() && game.hand.consume('interact') ? 'done' : 'on'; }, stop() { bare(); f.pupil.looks = f.coughs.looks = null; } };
+  return { hands: 'walk', to: door, get prompt() { return ready() ? { press: 'interact' as const, text: 'Go in' } : null; }, tick(dt) { t += dt; return ready() && game.hand.consume('interact') ? 'done' : 'on'; }, stop() { bare(); f.pupil.looks = f.coughs.looks = null; } };
 };
 
 /** a stick for a sword, and nobody watching: on top of the wall on the other side, between two fins, with the evening behind her. Zhen's own body, without the sash that ties her arm down */

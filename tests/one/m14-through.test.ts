@@ -17,6 +17,7 @@ import type { LinFight } from '../../src/one/m14/lin';
 import { WINDOWS, type Chase } from '../../src/one/m14/long';
 import { ward } from '../../src/one/m14/night';
 import { WARD, type Trail } from '../../src/one/m14/trail';
+import type { Goes } from '../../src/one/plain';
 import { Run } from '../../src/one/run';
 import { City, Visit } from '../../src/zone/visit';
 import { type Bare, open } from './m12-bare';
@@ -39,7 +40,7 @@ const goes: Record<string, (n: Now) => Vec | null> = {
   room: () => V(0, 1.9), round: ({ g }) => { const [x, y, z] = on(0, -1.7, 0.05, 1.5); return round(g, V(x, z, y)); }, bench: ({ g }) => round(g, spot('ward-door')), yes: ({ g }) => lane(Math.max(0, bayOf(g.hero.pos) - 1)),
 };
 it('goes from the three counters to the walk past Ping in one go', { timeout: 170_000 }, async () => {
-  const visit = new Visit(new City(null), null), order: string[] = [], took: Record<string, number> = {}, tries: Record<string, number> = {}; let on: Now | null = null, men: Foe[] = [], beaten = 0;
+  const visit = new Visit(new City(null), null), marked = new Set<string>(), order: string[] = [], took: Record<string, number> = {}, tries: Record<string, number> = {}; let on: Now | null = null, men: Foe[] = [], beaten = 0;
   const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: { place: Bare; tries: number }) => {
     const p = await (mission.starts[b.id] as Beat)({ ...c, game: c.place } as unknown as Cue), g = c.place, now: Now = { id: b.id, g, p, t: 0, bot: null, think: null, pressed: -9 }; if (order.at(-1) !== b.id) order.push(b.id); tries[b.id] = c.tries + 1; const { hand } = g; if (b.id === 'round') men = (p as unknown as { round: { men: Foe[] } }).round.men;
     if (b.id === 'lin') now.think = player({ rng: new Rng(20 + c.tries), w: (p as unknown as { lin: LinFight }).lin, hand, hero: g.hero, look: g.cam, fight: g.fight, get t() { return now.t; } } as Plays, WHO.knows);
@@ -62,9 +63,9 @@ it('goes from the three counters to the walk past Ping in one go', { timeout: 17
       else if (press === 'interact' && !prompt?.hold && now.t - now.pressed > 0.4 && (now.id !== 'bags' || ward(g as never).t < 0.25)) { now.pressed = now.t; hand.tap('interact'); }
       else if (hands !== 'none' && to && flat(h, to) > 0.15 && !prompt?.hold) { cam.yaw = Math.atan2(h.x - to.x, h.z - to.z); hand.move.y = 1; }
     }
-    if (now.id === 'round') beaten = men.filter((m) => !m.alive).length;
+    if ((p as Goes).to) marked.add(now.id); if (now.id === 'round') beaten = men.filter((m) => !m.alive).length;
     g.fight.tick(hands === 'none' ? (NOBODY as never) : hand, cam as never); for (const e of [...g.extras]) e.tick?.(M.tick); p.lens?.(M.tick); run.tick(M.tick);
     const at = `${h.x.toFixed(1)}, ${h.y.toFixed(1)}, ${h.z.toFixed(1)}`; if (h.y < g.gone && now.id !== 'hound') throw new Error(`${now.id}: he fell at ${at}`); if (now.t > 200) throw new Error(`${now.id}: still at ${at} (bay ${bayOf(h)}), on his way to ${JSON.stringify(to)}, try ${tries[now.id]}, prompt ${JSON.stringify(prompt)}, ${hands}, ${g.fight.foes.map((f) => `${f.st} ${f.act?.a.id ?? '-'} ${f.alive ? Math.round(f.hp) : 'dead'} at ${f.pos.x.toFixed(1)} ${f.pos.y.toFixed(1)} ${f.pos.z.toFixed(1)}`).join('; ')}`);
   }
-  const text = `THROUGH ${JSON.stringify(took)} tries ${JSON.stringify(tries)}, guards beaten ${beaten}`; console.log(text); expect(run.over, text).toBe(true); expect(beaten, 'the guards in the dark wake up, and have to be beaten').toBe(6); expect(order).toEqual(mission.beats.map((b) => b.id)); expect(visit.quests.done('m14')).toBe(true);
+  const text = `THROUGH ${JSON.stringify(took)} tries ${JSON.stringify(tries)}, guards beaten ${beaten}`; console.log(text); expect(run.over, text).toBe(true); expect(beaten, 'the guards in the dark wake up, and have to be beaten').toBe(6); expect(order).toEqual(mission.beats.map((b) => b.id)); expect([...marked], 'the way is marked with its metres').toEqual(expect.arrayContaining(['counters', 'round', 'bench'])); expect(visit.quests.done('m14')).toBe(true);
 });

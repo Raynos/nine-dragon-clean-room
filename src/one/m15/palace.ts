@@ -101,7 +101,7 @@ export const supper: Beat = ({ game, fresh }) => {
   if (fresh) game.put('start'); game.light.reset(); lets(game, false); laid(game.scene)?.stands(); const c = room(game, { gone: 0, eight: true, table: true }), { hero } = game; let n = 0, t = 0, ticket = false, talk: Playing | null = null, last = 'fong'; const who = (): string | null => says('m15/fish', game.line); c.girl.looks = () => (flat(c.girl.pos, hero.pos) < 5 ? hero.pos : c.fong.pos);
   const near = (): boolean => n >= 3 && flat(hero.pos, PALACE.seat) < 1.9;
   return {
-    get hands() { return talk ? 'none' as const : 'walk' as const; }, skip() { talk?.skip?.(); }, get count() { return n && !talk ? `In ${n}` : null; },
+    get hands() { return talk ? 'none' as const : 'walk' as const; }, get to() { return talk ? null : PALACE.seat; }, skip() { talk?.skip?.(); }, get count() { return n && !talk ? `In ${n}` : null; },
     get prompt() { return talk ? null : n < 3 ? { press: 'interact' as const, text: 'Click' } : near() ? { press: 'interact' as const, text: 'Sit down' } : null; },
     lens: () => (talk ? across(game, c, last) : null), draw: (dt, k) => talk?.draw?.(dt, k), body: () => (talk ? seat(game, 0) : null),
     tick(dt) { t += dt; last = who() ?? last; if (talk) return talk.tick(dt); if (!ticket && n >= 3 && hero.pos.z < PALACE.front - 1) { ticket = true; game.cue('ticket'); } if (game.hand.consume('interact')) { if (n < 3) { n++; game.click('in'); game.sound('table_tap', hero.pos); } else if (near()) { game.put('seat'); talk = game.talk('fish'); for (const s of [c.fong, c.yun, c.fei]) s.speaks = () => who() === (s === c.fong ? 'fong' : s === c.yun ? 'yun' : 'fei'); } } return 'on'; },

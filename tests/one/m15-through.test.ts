@@ -12,6 +12,7 @@ import { mission } from '../../src/one/m15';
 import { BLADES, PALACE } from '../../src/one/m15/palace';
 import type { SzeFight } from '../../src/one/m15/sze';
 import { BOARDS } from '../../src/one/m15/under';
+import type { Goes } from '../../src/one/plain';
 import { Run } from '../../src/one/run';
 import { City, Visit } from '../../src/zone/visit';
 import { type Bare, open } from './m12-bare';
@@ -33,7 +34,7 @@ const goes: Record<string, (n: Now) => Vec | null> = {
 const jumps = ({ id, g }: Now): boolean => { const { z } = g.hero.pos; return id === 'under' ? BOARDS.some(([, e]) => z - e < 0.75 && z - e > 0) : id === 'out' && z < ledge.end + 1.2; };
 
 async function through(from: string, to: string | null): Promise<void> {
-  const visit = new Visit(new City(null), null), order: string[] = [], took: Record<string, number> = {}, tries: Record<string, number> = {}; let on: Now | null = null, men: Foe[] = [], ended = false;
+  const visit = new Visit(new City(null), null), marked = new Set<string>(), order: string[] = [], took: Record<string, number> = {}, tries: Record<string, number> = {}; let on: Now | null = null, men: Foe[] = [], ended = false;
   const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: { place: Bare; tries: number }) => {
     if (b.id === to) { ended = true; return { tick: () => 'on', stop() { /* nothing */ } }; }
     const p = await (mission.starts[b.id] as Beat)({ ...c, game: c.place } as unknown as Cue), g = c.place, now: Now = { id: b.id, g, p, t: 0, bot: null, think: null, pressed: -9 }; if (order.at(-1) !== b.id) order.push(b.id); tries[b.id] = c.tries + 1;
@@ -53,12 +54,12 @@ async function through(from: string, to: string | null): Promise<void> {
       else if (prompt?.press === 'interact' && !prompt.hold && now.t - now.pressed > 0.4) { now.pressed = now.t; hand.tap('interact'); }
       else if (hands !== 'none' && aim && flat(h, aim) > 0.15 && !prompt?.hold) { cam.yaw = Math.atan2(h.x - aim.x, h.z - aim.z); hand.move.y = 1; if (hero.grounded && jumps(now)) hand.press('jump'); else if (hero.vel.y < 0 && hand.isHeld('jump')) hand.release('jump'); }
     }
-    g.fight.shield = hands !== 'all'; g.fight.tick(hands === 'none' ? (NOBODY as never) : hand, cam as never); for (const e of [...g.extras]) e.tick?.(M.tick); p.lens?.(M.tick); p.body?.(M.tick); run.tick(M.tick);
+    if ((p as Goes).to) marked.add(id); g.fight.shield = hands !== 'all'; g.fight.tick(hands === 'none' ? (NOBODY as never) : hand, cam as never); for (const e of [...g.extras]) e.tick?.(M.tick); p.lens?.(M.tick); p.body?.(M.tick); run.tick(M.tick);
     const at = `${h.x.toFixed(1)}, ${h.y.toFixed(1)}, ${h.z.toFixed(1)}`; if (h.y < g.gone && id !== 'out' && id !== 'sze') throw new Error(`${id}: he fell at ${at}`);
     if (now.t > 200) throw new Error(`${id}: still at ${at}, try ${tries[id]}, prompt ${JSON.stringify(prompt)}, ${hands}, ${g.fight.foes.map((f) => `${f.st} ${Math.round(f.hp)}`).join(' ')}`);
   }
   const ids = mission.beats.map((b) => b.id as string), text = `THROUGH ${JSON.stringify(took)} tries ${JSON.stringify(tries)}`; if (process.env.TELL) throw new Error(text);
-  expect(ended || run.over, text).toBe(true); expect(order).toEqual(ids.slice(ids.indexOf(from), to ? ids.indexOf(to) : undefined));
+  expect(ended || run.over, text).toBe(true); expect(order).toEqual(ids.slice(ids.indexOf(from), to ? ids.indexOf(to) : undefined)); expect([...marked], 'the way is marked with its metres').toEqual(expect.arrayContaining(['path', 'under', 'supper', 'out'].filter((b) => order.includes(b))));
   if (!to) { expect(men, 'both halves of the eight have come').toHaveLength(2 * BLADES.each); expect(visit.quests.done('m15')).toBe(true); }
 }
 it('goes from the square to the vote on the cliff in one go', { timeout: 118_000 }, () => through('square', 'supper'));

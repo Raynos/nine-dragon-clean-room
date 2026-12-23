@@ -14,6 +14,7 @@ import { flat, once } from '../m2/talks';
 import { Set4 } from '../m4/build';
 import { PUBLIC } from '../m4/folk';
 import { P, type Paint } from '../m4/paints';
+import type { Goes } from '../plain';
 import { Standing, shot } from '../standing';
 import { sits } from './path';
 
@@ -62,7 +63,8 @@ export const saws = once((game: Game) => { const s = new Standing(game.scene, YO
 /** Six inches over his head: radios, frying, somebody singing a baby to sleep. And the saw */
 export const beams: Beat = ({ game, fresh }) => {
   if (fresh) game.put('start'); game.light.reset(); saws(game).st.mode = 'cower'; sits(game).hide(true); let t = 0; const { hero } = game;
-  return { hands: 'walk', tick(dt) { const was = t; t += dt; if (Math.floor(t / 0.9) !== Math.floor(was / 0.9)) game.sound('step_stone', V(-4.4, TOP, ANCHOR.tail.z)); return hero.grounded && hero.pos.y > TOP - 0.3 ? 'done' : 'on'; }, stop() { /* nothing of his stays */ } };
+  // (along the boards to the foot of the stair in the rock, and then up to the lip)
+  return { hands: 'walk', get to() { return hero.pos.z > STAIR.z + 1.5 ? V(STAIR.wide / 2, 0, STAIR.z) : V(STAIR.wide / 2, TOP, STAIR.z - STEPS * RUN); }, tick(dt) { const was = t; t += dt; if (Math.floor(t / 0.9) !== Math.floor(was / 0.9)) game.sound('step_stone', V(-4.4, TOP, ANCHOR.tail.z)); return hero.grounded && hero.pos.y > TOP - 0.3 ? 'done' : 'on'; }, stop() { /* nothing of his stays */ } };
 };
 
 /** They were made so that one old woman could take up the slack. The ratchet holds what he wins */
@@ -70,8 +72,8 @@ export const anchor: Beat = ({ game, fresh, tries }) => {
   if (fresh || tries) game.put('lip'); game.light.reset(); const { hero, scene } = game, man = saws(game), she = sits(game), { tail, turns } = ANCHOR, whole = scene.getObjectByName('whole'), end = scene.getObjectByName('tail'), wheel = scene.getObjectByName('the crank'), homes = scene.getObjectByName('the houses'), runs = ANCHOR.runs[Math.min(tries, ANCHOR.runs.length - 1)]!;
   let t = 0, out = 0, is: 'saws' | 'runs' | 'winds' | 'done' = 'saws', n = 0, done = 0, talk: Playing | null = null, last = 'sze'; const who = (): string | null => says('m15/vote', game.line); she.hide(true); she.st.mode = 'move'; she.st.seat = undefined; man.put(-4.4, tail.z + 0.7, Math.PI); man.st.mode = 'cower'; man.looks = null; if (whole) whole.visible = true; if (end) end.visible = false; if (homes) homes.position.y = 0;
   const at = (): Vec => V(tail.from + (tail.to - tail.from) * (out / runs) - 0.2, TOP, tail.z), two = (): boolean => n >= ANCHOR.two;
-  const playing: Playing = {
-    get hands() { return is === 'winds' || is === 'done' ? 'none' as const : 'walk' as const; }, skip() { talk?.skip?.(); },
+  const playing: Goes = {
+    get hands() { return is === 'winds' || is === 'done' ? 'none' as const : 'walk' as const; }, get to() { return is === 'runs' ? at() : null; }, skip() { talk?.skip?.(); },
     get prompt() { if (is === 'runs') return flat(hero.pos, at()) < ANCHOR.takes ? { press: 'interact' as const, text: 'Take the end of it' } : { press: 'walk' as const, text: 'Catch the end of the rope' }; return is === 'winds' ? { press: 'interact' as const, text: 'Wind it in', hold: turns * ANCHOR.turn, far: n / turns } : null; },
     lens(): Lens | null { const k = game.camera.aspect; if (talk) return last === 'tao' ? shot(V(-3.9, TOP + 1.6, -43.4), V(-5.75, TOP + 1.4, -45), 40, k) : shot(V(-5.3, TOP + 1.55, -44.4), V(she.pos.x, TOP + 1.15, she.pos.z), 40, k); return is === 'winds' || is === 'done' ? shot(V(-3.2, TOP + 1.9, -41.9), V(-6.4, TOP + 1, -45.4), 46, k) : null; },
     tick(dt) {

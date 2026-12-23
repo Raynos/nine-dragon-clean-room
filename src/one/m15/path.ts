@@ -86,7 +86,7 @@ const whole = (game: Game): void => { const { phys } = game.fight; for (const p 
 export const walk: Beat = ({ game, fresh }) => {
   if (fresh) game.put('start'); game.light.reset(); const she = sits(game), { hero } = game; she.hide(false); she.put(0.62, WAY.sits, 0); she.st.mode = 'sit'; she.st.seat = 0.12; let talk: Playing | null = null; const who = (): string | null => says('m15/clip-on', game.line); let last = 'sze'; she.looks = () => (hero.pos.z < 12 ? hero.pos : null); she.speaks = () => who() === 'sze';
   return {
-    get hands() { return talk ? 'none' as const : 'walk' as const; }, skip() { talk?.skip?.(); }, draw: (dt, k) => talk?.draw?.(dt, k),
+    get hands() { return talk ? 'none' as const : 'walk' as const; }, get to() { return talk ? null : she.pos; }, skip() { talk?.skip?.(); }, draw: (dt, k) => talk?.draw?.(dt, k),
     lens(): Lens | null { if (!talk) return null; const k = game.camera.aspect, h = hero.pos, f = she.pos; return last === 'tao' ? shot(V(1.5, 1.5, f.z + 0.4), V(h.x, 1.4, h.z), 40, k) : shot(V(2.3, 1.5, h.z - 0.7), V(f.x, 0.75, f.z), 44, k); },
     tick(dt) { last = who() ?? last; if (talk) return talk.tick(dt); if (hero.grounded && hero.pos.z < WAY.sits + WAY.speaks) { talk = game.talk('clip-on'); she.st.mode = 'move'; she.st.seat = undefined; } return 'on'; },
     stop() { talk?.stop(); she.looks = she.speaks = null; she.hide(true); },
