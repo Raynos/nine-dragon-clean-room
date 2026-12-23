@@ -15,15 +15,21 @@ import { round } from './where';
 const GROUND = -0.2, TOP = GROUND + 0.015;
 /** the outer wall's middle, m from the hall's; and the way itself, x and z */
 const SKIN = 46.72, WAY: readonly (readonly [number, number])[] = [[94, 8], [69, 8], [65, 13], [64.5, 29], [56, 30], [39, 30], [19, 44], [-2, 48], [-20, 48], [-23, 61], [-41, 61], [-41, 68]];
+/** the city's x 188: from there on the paving is the bank's, at the foot of the stairwell */
+const END = 68;
 const toWay = (x: number, z: number): number => Math.min(...WAY.slice(1).map(([bx, bz], i) => { const [ax, az] = WAY[i]!, dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))); return Math.hypot(ax + dx * t - x, az + dz * t - z); }));
 const WET: Paint = { ...P.wetPaving, wet: 1, grime: 0.9 }, DIRT: Paint = { scan: 'concrete-dark', tint: [0.44, 0.42, 0.38], grime: 1, wet: 0.75 };
 
-/** slabs where people walk, trodden concrete beside them, in squares of 4 m: none under the Drum, none in the cliff */
-function ground({ shape }: Set4): void {
-  for (let x = -52; x < 104; x += 4) for (let z = -16; z < 80; z += 4) {
-    const cx = x + 2, cz = z + 2; if (Math.hypot(cx, cz) < 44 || cz > 26 + (98 - cx) * 0.8) continue;
-    const by = toWay(cx, cz) + (hash2(x + 900, z) - 0.5) * 2; if (by > 30) continue;
-    shape.box([x, TOP - 0.05, z], [x + 4, TOP, z + 4], by < 4.4 ? WET : DIRT, { skip: 'xXyzZ' });
+/** Slabs where people walk, trodden concrete beside them, in squares of 4 m: none under the Drum, none in the cliff. Under every row of them a metre of floor, a finger
+ *  lower than the city's own ground, so that no step changes: that ground has holes, and he sank through the paving at seven places */
+function ground({ shape, solids }: Set4): void {
+  for (let x = -52; x < 104; x += 4) for (let z = -16, from = NaN; z <= 80; z += 4) {
+    const laid = z < 80 && slab(x, z); if (laid && Number.isNaN(from)) from = z; else if (!laid && !Number.isNaN(from)) { solids.push({ tone: 'floor', x: x + 2, y: GROUND - 0.51, z: (from + z) / 2, hx: 2, hy: 0.5, hz: (z - from) / 2 }); from = NaN; }
+  }
+  function slab(x: number, z: number): boolean {
+    const cx = x + 2, cz = z + 2; if (Math.hypot(cx, cz) < 44 || cz > 26 + (98 - cx) * 0.8 || z >= END) return false;
+    const by = toWay(cx, cz) + (hash2(x + 900, z) - 0.5) * 2; if (by > 30) return false;
+    shape.box([x, TOP - 0.05, z], [x + 4, TOP, z + 4], by < 4.4 ? WET : DIRT, { skip: 'xXyzZ' }); return true;
   }
 }
 /** lamps along the way, 12 m apart, each on the side of the houses and its arm over the slabs */

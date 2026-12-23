@@ -63,9 +63,9 @@ describe('the edges of the Drowned Market', () => {
     for (const h of HEADS.down) for (let k = 1; k <= 3; k++) { const a = h + 1 + k * 22.5, y = RING.y - 2.3 * 2 * k + 0.35, [x, z] = round(a, 22.6); const f = place.phys.cast(x, y + 1.5, z, 0, -1, 0, 4); if (!f) { fell.push(`no floor at ${a}`); continue; } for (const aim of [0, 30, 180, 210]) for (const how of HOWS) { const from = { x, y: y + 1.55 - f.t, z }, t = tries(from, a + aim, how, 2); if (t.fell > 6) fell.push(`${a} deg, aim ${aim}, ${how}: ${t.at}`); } }
     expect(fell).toEqual([]);
   }, 240_000);
-  it('hold him on the roofed parts of the bridge', () => {
+  it('hold him on the whole bridge, its open middle too', () => {
     const fell: string[] = [], [cx, cz] = round(BRIDGE.deg, BRIDGE.r), a = BRIDGE.deg * RAD;
-    for (const v of [-7, -5, 5, 7]) for (const side of [90, -90]) for (const how of HOWS) { const t = tries({ x: cx + v * Math.sin(a), y: BRIDGE.y + 0.1, z: cz + v * Math.cos(a) }, BRIDGE.deg + side, how, 2); if (t.fell > 6) fell.push(`${v} m, ${side}, ${how}: ${t.at}`); }
+    for (const v of [-9, -6, -1.5, 0, 1.5, 6, 9]) for (const side of [90, -90]) for (const how of HOWS) { const t = tries({ x: cx + v * Math.sin(a), y: BRIDGE.y + 0.1, z: cz + v * Math.cos(a) }, BRIDGE.deg + side, how, 2); if (t.fell > 6) fell.push(`${v} m, ${side}, ${how}: ${t.at}`); }
     expect(fell).toEqual([]);
   }, 240_000);
   // (from r 27.4 on the blocks under the walls carry him, which drum.json leaves out)
