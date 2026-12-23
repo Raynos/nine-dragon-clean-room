@@ -66,7 +66,7 @@ function cards(t: Tools): Act {
 const BACKERS: readonly (readonly [x: number, z: number, own: keyof typeof OWN])[] = [[-0.9, 5.4, 'cleaver'], [0.9, 5.8, 'cleaver'], [0.8, 7.9, 'docker'], [-0.8, 8.3, 'cleaver'], [-0.9, 10.3, 'cleaver'], [0.9, 10.6, 'docker']];
 function stairs(t: Tools): Act {
   const { fight, game } = t.o, it = things.get(t)!; let quiet = 0;
-  const band = new Band(t, { foes: 'card-room-backers', den: ID, groups: [2, 2, 2], near: 3.4, out: (h) => h.z > 12.6, sends(i) { const [x, z, own] = BACKERS[i]; return fight.spawn('cleaver_boy', fight.fighter.level, { x, y: groundAt(z) + 0.1, z }, { own: { ...OWN[own], name: 'Nam’s man' }, facing: PI, den: ID }); } });
+  const band = new Band(t, { foes: 'card-room-backers', den: ID, groups: [2, 2, 2], near: 3.4, out: (h) => h.z > 12.6, sends(i, as) { const [x, z, own] = BACKERS[i]; return fight.spawn('cleaver_boy', fight.fighter.level, { x, y: groundAt(z) + 0.1, z }, { own: { ...OWN[own], name: 'Nam’s man' }, facing: PI, ...as }); } });
   t.scene('backers');
   return {
     tick(dt) { band.tick(); quiet = band.left.length ? 0 : quiet + dt; if (quiet > 0.6 && t.o.near(STEP, 4.2)) t.done(); },

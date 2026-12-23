@@ -109,8 +109,8 @@ function stair(t: Tools): Act {
   const offers = MEN.map((_, i) => ({ id: `kick ${i}`, at: { x: 0, y: 0, z: 0 } as Vec, reach: KICK.reach, word: 'Kick it low', always: true, press: () => kick(i) }));
   const band = new Band(t, {
     foes: FOES, den: DEN, groups: GROUPS, near: NEAR, out: (h) => h.z > EDGE, fell: (_, f) => game.sound('door', f.pos),
-    sends(i) {
-      const [x, z] = STANDS[i], f = fight.spawn('cleaver_boy', fight.fighter.level, { ...on(x, z), y: groundAt(z) + 0.1 }, { own: { ...OWN.shield, name: 'Tung’s man' }, facing: 0, den: DEN }), h = new Holds(f, it.men[i].takes(f), it.doors[i], x < 0 ? -1 : 1); holds[i] = h; offers[i].at = f.pos;
+    sends(i, as) {
+      const [x, z] = STANDS[i], f = fight.spawn('cleaver_boy', fight.fighter.level, { ...on(x, z), y: groundAt(z) + 0.1 }, { own: { ...OWN.shield, name: 'Tung’s man' }, facing: 0, ...as }), h = new Holds(f, it.men[i].takes(f), it.doors[i], x < 0 ? -1 : 1); holds[i] = h; offers[i].at = f.pos;
       game.wears(f, { get group() { return h.group; }, draw: (dt, him) => h.draw(dt, him) }); return f;
     },
   });
@@ -165,8 +165,8 @@ export const story: Story = {
   roles: {
     'gallery-neighbour': { face: 'neighbour', seed: 3011, params: { height: 1.58, build: 0.15, muscle: 0, sex: 1, age: 50, skin: 0.42, face: { jawWidth: -0.6, fat: 0.6, brow: -0.6, browTilt: -0.3, eyeSize: 0.3, lips: 0.3, chin: -0.4 } }, outfit: wears([0.13, 0.055, 0.06], 0.62, INK, { col: [0.13, 0.125, 0.12], style: 'long', cut: 'parted' }, { scarf: { col: [0.05, 0.12, 0.11], tail: 0.15 } }) },
     tung: { seed: 3032, params: { height: 1.7, build: 0.5, muscle: 0, sex: 0, age: 45, skin: 0.38 }, outfit: wears([0.055, 0.05, 0.062], 0.44, INK, { col: HAIR, style: 'short', cut: 'brushed' }, { scarf: { col: [0.2, 0.15, 0.06], tail: 0.2 } }) },
-    'miss-fu': { seed: 3053, params: { height: 1.61, build: -0.35, muscle: 0, sex: 1, age: 38, skin: 0.36, face: { jawWidth: -0.5, fat: -0.2, brow: -0.6, eyeSize: 0.3, lips: 0.2, chin: -0.2 } }, outfit: wears([0.045, 0.085, 0.12], 0.4, INK, { col: HAIR, style: 'long' }) },
-    'mr-fu': { seed: 3074, params: { height: 1.66, build: -0.6, muscle: -0.3, sex: 0, age: 76, skin: 0.4 }, outfit: { ...wears([0.075, 0.08, 0.095], 0.78, [0.26, 0.3, 0.34], { col: WHITE, style: 'short' }), boots: { col: [0.12, 0.08, 0.06], top: 1.9, sole: 0.012 } } },
+    'miss-fu': { face: 'miss-fu', seed: 3053, params: { height: 1.61, build: -0.35, muscle: 0, sex: 1, age: 38, skin: 0.36, face: { jawWidth: -0.5, fat: -0.2, brow: -0.6, eyeSize: 0.3, lips: 0.2, chin: -0.2 } }, outfit: wears([0.045, 0.085, 0.12], 0.4, INK, { col: HAIR, style: 'long' }) },
+    'mr-fu': { face: 'mr-fu', seed: 3074, params: { height: 1.66, build: -0.6, muscle: -0.3, sex: 0, age: 76, skin: 0.4 }, outfit: { ...wears([0.075, 0.08, 0.095], 0.78, [0.26, 0.3, 0.34], { col: WHITE, style: 'short' }), boots: { col: [0.12, 0.08, 0.06], top: 1.9, sole: 0.012 } } },
   },
   places: { 'gallery-neighbour': WAITS, 'fu-daughter': MISS, 'fu-door': TO },
   stands: { 'seven-doors/ask': { at: on(-1.75, 11.45), facing: -PI / 2 }, 'seven-doors/fu': { at: { x: -2.1, y: 0.02, z: 2.15 }, facing: -PI / 2 } },

@@ -9,8 +9,8 @@ import { ring } from '../combat/ring';
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
 async function open(visit = new Visit(new City(shelf()), shelf())) {
   const r = await ring({ level: 3 }), h = r.hero.pos, floor = { ...h }, t = { o: { game: { hero: r.hero, fight: r.fight }, fight: r.fight, visit, soon() {} } } as unknown as Tools;
-  const band = new Band(t, { foes: 'some-men', den: 'men', groups: [1, 2], near: 3, out: (p) => p.x < floor.x - 1, sends: (i) => { const f = send(r.fight, 'cleaver', 1, { x: floor.x + 4 + i, y: floor.y, z: floor.z }); (f as { den: string }).den = 'men'; return f; } });
-  return { band, visit, fight: r.fight, hero: r.hero, floor, awake: () => band.men.map((f) => !!f?.awake) };
+  const band = new Band(t, { foes: 'some-men', den: 'men', groups: [1, 2], near: 3, out: (p) => p.x < floor.x - 1, sends: (i, as) => send(r.fight, 'cleaver', 1, { x: floor.x + 4 + i, y: floor.y, z: floor.z }, as) });
+  return { r, band, visit, fight: r.fight, hero: r.hero, floor, awake: () => band.men.map((f) => !!f?.awake) };
 }
 describe('the men of a side story', () => {
   it('begin when he is near, one group after the other, and let him go', async () => {
@@ -20,6 +20,10 @@ describe('the men of a side story', () => {
   it('stand by while others are on him, and not for one who runs about elsewhere', async () => {
     const { band, fight, hero, floor, awake } = await open(); band.tick(); const other = send(fight, 'cleaver', 1, { x: floor.x + 2, y: floor.y, z: floor.z }); other.wake(); hero.teleport({ ...floor, x: floor.x + 1.5 }); band.tick(); expect(awake()).toEqual([false, false, false]);
     other.pos.x = floor.x + 20; band.tick(); expect(awake()).toEqual([true, false, false]);
+  });
+  it('fight on quiet ground too, where a gang of the street gives up', async () => {
+    const { r, band, fight, hero, floor, awake } = await open(); fight.dens.quiet = () => true; hero.teleport({ ...floor, x: floor.x + 1.5 }); const other = send(fight, 'cleaver', 1, { x: floor.x + 30, y: floor.y, z: floor.z }); other.wake();
+    for (let i = 0; i < 30; i++) { band.tick(); r.tick(); } expect(other.awake).toBe(false); expect(awake()).toEqual([true, false, false]);
   });
   it('stay beaten, and the others are whole again when he comes back from a defeat', async () => {
     const { band, visit, fight, hero, floor, awake } = await open(); band.tick(); hero.teleport({ ...floor, x: floor.x + 1.5 }); band.tick(); const [first, second] = band.men; (first as unknown as { st: string }).st = 'dead'; band.tick(); expect(band.left).toEqual([1, 2]); expect(visit.won.fallen['some-men']).toEqual([0]); hero.teleport({ ...floor, x: floor.x + 2.5 }); band.tick(); expect(awake().slice(1)).toEqual([true, true]);
