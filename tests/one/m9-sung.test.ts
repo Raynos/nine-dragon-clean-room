@@ -6,7 +6,10 @@ import { Rng } from '../../src/core/rng';
 import { open, type Bout } from '../../src/kit/bout';
 import { block } from '../../src/kit/grey';
 import { M } from '../../src/metrics';
-import { SungFight, type SungEvent, type SungSetup } from '../../src/one/m9/sung';
+import { Learned } from '../../src/mmo/hud/answers';
+import { answer, pressNow } from '../../src/mmo/hud/target';
+import { EASE } from '../../src/combat/ease';
+import { CUTS, SungFight, type SungEvent, type SungSetup } from '../../src/one/m9/sung';
 
 const V = (x: number, z: number) => ({ x, y: 0, z }), table = (x: number, z: number) => block(x - 0.75, x + 0.75, 0, 0.8, z - 0.75, z + 0.75);
 const room = { id: 'sung', level: 9, yard: () => ({ solids: [block(-9.2, 9.2, -1, 0, -6.9, 6.9, 'floor'), block(-7.9, -7.2, 0, 0.8, -4.5, 4.5), block(7.2, 7.9, 0, 0.8, -4.5, 4.5), block(-7.2, 7.2, 0, 0.8, -5.2, -4.5), block(-7.2, 7.2, 0, 0.8, 4.5, 5.2), block(-9.7, -9.2, 0, 4, -7, 7), block(9.2, 9.7, 0, 4, -7, 7), block(-9.2, 9.2, 0, 4, -7.4, -6.9), block(-9.2, 9.2, 0, 4, 6.9, 7.4), table(-4.6, 0), table(4.6, 0)], spawn: { x: 0, y: 0, z: 3 }, facing: Math.PI }) } as unknown as Bout;
@@ -80,6 +83,18 @@ describe('Lady Sung', () => {
   it('gives him the first blow if he counted right, and takes it if he did not', async () => {
     const his = await bout(2, { first: 'his' }); while (his.t < 5 && !his.count('touch')) { const p = his.hero.pos, f = his.w.foe.pos; his.look.yaw = Math.atan2(p.x - f.x, p.z - f.z); to(his, f.x, f.z, 1.7); if (Math.hypot(p.x - f.x, p.z - f.z) < 2.4) his.hand.tap('attack'); his.step(); } expect(his.w.touches).toBe(1);
     const hers = await bout(2, { first: 'hers' }); while (hers.t < 6 && !hers.count('stroke')) hers.step(); const { e } = hers.told.find((x) => x.e.type === 'stroke')!; expect(e.type === 'stroke' && e.stroke.true).toBe(true);
+  }, 60_000);
+  // (for the sign over her, which says what to press: it must be true, and silent about a lie)
+  it.each([[1, 'easy'], [1, 'normal'], [1, 'hard'], [2, 'easy'], [2, 'normal'], [2, 'hard']] as const)('bet %i, %s: the sign says parry only when she means it, and it still helps 0.25 s after it lights', async (bet, ease) => {
+    const b = await bout(11, { bet }), learned = new Learned(), seen = { lie: 0, true: 0, answer: 0 }, late: number[] = []; b.fight.ease = EASE[ease]; b.fight.on((e) => learned.hears(e, b.fight)); const lit = { s: null as object | null, at: 0 }; let pressed: object | null = null, hers = 0, turned = 0; b.fight.on((e) => { if (e.type === 'parry') turned++; if (e.type === 'hurt') hers++; });
+    while (b.t < 60 && turned < 8) {
+      const { foe, mind } = b.w, p = b.hero.pos; b.fight.fighter.hp = b.fight.fighter.maxHp; b.look.yaw = Math.atan2(p.x - foe.pos.x, p.z - foe.pos.z); to(b, foe.pos.x, foe.pos.z, 2.2); if (bet === 2 && !foe.act && mind.fooledT <= 0 && b.t > 9 && Math.floor(b.t * 60) % 150 === 0) b.hand.tap('heavy');
+      b.step(); learned.tick(M.tick, b.fight); const s = mind.stroke, act = foe.act; if (!s || !act || act.tell.done) continue;
+      const says = answer(b.fight, act.a, foe)![0]; expect(says).toBe(s.true ? 'parry' : 'watch'); if (!s.true) { seen.lie++; continue; } seen[act.a.id === 'answer' ? 'answer' : 'true']++;
+      if (lit.s !== s && pressNow(b.fight, foe)) { lit.s = s; lit.at = b.t; late.push(act.tell.strikeAt - b.fight.time); } if (lit.s === s && pressed !== s && b.t >= lit.at + 0.25) { pressed = s; b.hand.tap('parry'); }
+    }
+    console.log(`SIGN bet ${bet} ${ease}: turned ${turned}, hit ${hers}, lit ${Math.min(...late).toFixed(2)} to ${Math.max(...late).toFixed(2)} s before, answers ${seen.answer > 0}`);
+    expect(seen.lie).toBeGreaterThan(0); expect(turned).toBeGreaterThanOrEqual(4); expect(hers).toBe(0); expect(learned.knows(b.fight, b.w.foe, { ...CUTS.row, ...CUTS.meant })).toBe(true);
   }, 60_000);
   it('leaves nothing of herself behind', async () => { const b = await bout(1); b.w.stop(); expect(b.fight.moves).toBeNull(); expect(b.fight.foes).toHaveLength(0); }, 60_000);
 });

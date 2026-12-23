@@ -51,7 +51,8 @@ const kindOf = (o: Partial<OwnKind>): OwnKind => ({ family: 'hired', zh: '', lev
 const cut = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [0, 3.3], wind: 1, recover: 0.75, cd: 0.1, mul: 1.15, reach: 2.7, arc: 110, lunge: 0.5, knock: 2, lock: 0.1, ...o });
 export const CUTS = {
   /** the row: false ones, and mostly one that is meant */ row: cut('row', 'Her sleeve', {}),
-  /** without a lie before it: when the first blow is hers, and in the second bet when he has struck honestly and hard */ answer: cut('answer', 'Her answer', { wind: 0.62, recover: 0.7, mul: 0.95 }),
+  /** the one of a row that is meant, once her eyes have come round to him: only now does the sign over her say what helps. In a false one it says nothing (mmo/hud/target.ts) */ meant: { id: 'meant', does: 'parry' } as const,
+  /** without a lie before it: when the first blow is hers, and in the second bet when he has struck honestly and hard */ answer: cut('answer', 'Her answer', { does: 'parry', wind: 0.62, recover: 0.7, mul: 0.95 }),
 } as const;
 
 export type SungEvent =
@@ -67,6 +68,7 @@ export interface SungSetup {
   tables?: readonly Over[]; /** what the lamp hangs from, how high it hangs over the floor (m), and along which way it swings (rad) */ lamp?: { at: Vec; low: number; yaw: number };
   on?: (e: SungEvent) => void;
 }
+type Signed = { -readonly [K in keyof Tell]: Tell[K] };
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
 const pick = <T>(a: readonly T[], i: number): T => a[Math.min(i, a.length - 1)];
 
@@ -100,13 +102,15 @@ export class SungMind implements Mind {
     this.row = { strokes: meant ? [...false_, { true: true, at }] : false_, i: 0, left: act.tell.strikeAt - this.f.fight.time, of: act.tell.strikeAt - act.tell.t0 }; this.starts();
   }
   private starts(): void { const stroke = this.stroke!; this.look.eyes = stroke.true ? stroke.at : 'sword'; if (stroke.true) this.look.flash = 1; this.w.tell({ type: 'stroke', stroke }); }
+  /** The fight knows one blow for the whole row. So the sign, and what he learns of her, get the stroke that is on its way now, and when it lands */
+  private signs(act: Act, left: number): void { if (this.stroke!.true) act.a = { ...act.a, ...CUTS.meant }; Object.assign(act.tell as Signed, { attack: act.a, t0: this.f.fight.time, strikeAt: this.f.fight.time + left }); }
   during(_act: Act, left: number): void { if (this.row) this.row.left = left; }
   /** The strokes after the first: all of them in the one blow the fight knows of. Its warning is the first one's, which is a lie */
   strike(act: Act): boolean {
     const { row, b, f, w } = this; if (!row) { act.over = true; return true; }
-    if (act.t > 0) row.left -= DT; if (row.left > 1e-6) return true;
+    if (act.t > 0) { row.left -= DT; (act.tell as Signed).strikeAt = f.fight.time + row.left; } if (row.left > 1e-6) return true;
     const s = row.strokes[row.i]; w.tell({ type: 'past', stroke: s });
-    if (!s.true && row.i < row.strokes.length - 1) { row.i++; row.of = row.left = w.gap; act.dashed = act.t + w.gap; this.starts(); return true; }
+    if (!s.true && row.i < row.strokes.length - 1) { row.i++; row.of = row.left = w.gap; act.dashed = act.t + w.gap; this.starts(); this.signs(act, w.gap); return true; }
     // (a step in with the one that is meant: whoever only stood back from the false one is still in her reach)
     if (s.true) { act.tell.at = { ...f.pos }; act.tell.yaw = f.facing; act.hit = b.sweep(act.a, act.tell, f.pos, act.a.reach); }
     act.dashed = act.t; act.over = true; this.row = null; this.wait = Math.max(this.wait, pick(SUNG.breath, w.o.bet - 1) * (s.true ? 1 : 0.5)); return true;
