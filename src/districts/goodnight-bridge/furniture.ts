@@ -10,6 +10,7 @@ import { Shape, type Paint } from '../../look/parts/shape';
 import { p } from '../../look/things/make';
 import type { Soft } from '../../move/catches';
 import { wind } from './blown';
+import { row } from './sort';
 import { DECK, MID } from './where';
 
 type Kind = 'chair' | 'table' | 'crate' | 'chest';
@@ -17,7 +18,13 @@ export interface Piece { id: string; kind: Kind; wood: 'balsa' | 'oak'; x: numbe
 /** width, height, depth (m) */
 export const SIZE: Readonly<Record<Kind, readonly [number, number, number]>> = { chair: [.52, 1.02, .52], table: [1.25, .82, .8], crate: [.86, .86, .86], chest: [1.02, .62, .6] };
 const one = (id: string, kind: Kind, wood: Piece['wood'], x: number, q: number, turn: number): Piece => ({ id, kind, wood, x, q, turn });
+/** The eight in the wind of the gap, two and two of a kind. Their wood is dealt anew at every round (sort.ts); this is how they stand before the first */
+export const ROW: readonly Piece[] = [
+  one('r1', 'crate', 'oak', -47, 3.9, 4), one('r2', 'chair', 'balsa', -44.3, 3.7, -20), one('r3', 'table', 'oak', -41.4, 3.9, 6), one('r4', 'chest', 'balsa', -38.4, 3.7, -8),
+  one('r5', 'chair', 'oak', -46.2, 6.9, 150), one('r6', 'table', 'balsa', -43.3, 7, -5), one('r7', 'chest', 'oak', -40.3, 6.8, 12), one('r8', 'crate', 'balsa', -37.6, 6.6, -10),
+];
 export const FURNITURE: readonly Piece[] = [
+  ...ROW,
   // on the way to the great door, in the lee of the north side of the gap: two of each, one of either wood
   one('g1', 'crate', 'oak', -42.6, -7.9, 8), one('g2', 'crate', 'balsa', -41.5, -8.1, -6), one('g3', 'chair', 'balsa', -42.3, -6.4, 40), one('g4', 'chest', 'oak', -40, -7.4, 95),
   // where the blades have settled, against the stalls on both sides
@@ -44,9 +51,12 @@ export function drawn(kind: Kind): Shape {
 }
 const RAD = Math.PI / 180, box = ({ kind, x, q, turn }: Piece): Omit<Solid, 'tone'> => { const [w, h, d] = SIZE[kind], a = turn * RAD; return { x, y: DECK + h / 2, z: MID + q, hx: w / 2, hy: h / 2, hz: d / 2, rot: { x: 0, y: Math.sin(a / 2), z: 0, w: Math.cos(a / 2) } }; };
 const nameOf = (f: Piece): string => `goodnight-bridge ${f.id}`;
-/** oak is simply solid */
-export const oak = (): Solid[] => FURNITURE.filter((f) => f.wood === 'oak').map((f) => ({ ...box(f), tone: 'wall' }));
-export const balsa = (): Soft[] => FURNITURE.filter((f) => f.wood === 'balsa').map((f) => ({ ...box(f), id: nameOf(f), kind: 'awning' }));
+const ours = new Set(ROW.map((f) => f.id));
+/** what it is of now */
+export const woodOf = (f: Piece): Piece['wood'] => row.wood.get(f.id) ?? f.wood;
+/** oak is simply solid. (Any of the row may be balsa in the next round, so all eight of it can be taken away) */
+export const oak = (): Solid[] => FURNITURE.filter((f) => f.wood === 'oak' && !ours.has(f.id)).map((f) => ({ ...box(f), tone: 'wall' }));
+export const balsa = (): Soft[] => FURNITURE.filter((f) => f.wood === 'balsa' || ours.has(f.id)).map((f) => ({ ...box(f), id: nameOf(f), kind: 'awning' }));
 
 /** m from the one who strikes to the piece's middle, beside half its width; how wide the blow goes (cosine); s he may stand on balsa; s until it is
  *  replaced, and how far away he is then (m) */
@@ -65,7 +75,7 @@ export function furniture(): Set {
     movers: FURNITURE.map((f, i) => ({ shape: drawn(f.kind), at: (s, m) => {
       const is = states.get(f.id)!; if (is.broken > 0) { m.makeTranslation(f.x, DECK - 400, MID + f.q); return; }
       // balsa: a gust gets under it, and it knocks from one foot to the other. Oak only shivers when it is struck
-      const gust = f.wood === 'balsa' ? Math.max(0, wind(s, f.x) - .5) * 2.2 : 0, rock = gust * .028 * Math.sin(s * 9 + i * 2) + is.shaken * .03 * Math.sin(s * 70), half = SIZE[f.kind][0] / 2;
+      const gust = woodOf(f) === 'balsa' ? Math.max(0, wind(s, f.x) - .5) * 2.2 : 0, rock = gust * (ours.has(f.id) ? .05 : .028) * Math.sin(s * 9 + i * 2) + is.shaken * .03 * Math.sin(s * 70), half = SIZE[f.kind][0] / 2;
       m.makeRotationFromEuler(turn.set(0, f.turn * RAD, rock, 'YXZ')).setPosition(f.x, DECK + .015 + Math.abs(rock) * half, MID + f.q);
     } })),
     draw(dt) { smash?.draw(dt); },
@@ -73,15 +83,20 @@ export function furniture(): Set {
       const { fight, hero } = game, dust = smash = new Smash(); game.scene.add(dust.group); let over = false, stood = 0, on: string | null = null;
       const soft = (f: Piece) => hero.catches.softs.find((x) => x.s.id === nameOf(f)), at = (f: Piece): Vec => ({ x: f.x, y: DECK + .02, z: MID + f.q });
       const breaks = (f: Piece, dx: number, dz: number): void => { const is = states.get(f.id)!; if (is.broken > 0) return; is.broken = RULES.back; const s = soft(f); if (s) hero.catches.breakIt(s.s); const [w, , d] = SIZE[f.kind]; dust.wood(at(f), { x: dx, z: dz }, w / 2, d / 2, f.turn * RAD, 'fish'); game.sound('step_wood', at(f)); };
-      const blow = (from: Vec, dx: number, dz: number): void => { for (const f of struck(from, dx, dz)) if (f.wood === 'balsa') breaks(f, dx, dz); else { const is = states.get(f.id)!; if (is.shaken < .2) game.sound('table_tap', at(f)); is.shaken = 1; } };
+      // (in a round one blow counts for one piece, the nearest: two that stand side by side are two decisions)
+      const near = (from: Vec, all: Piece[]): Piece[] => { const far = (f: Piece): number => Math.hypot(f.x - from.x, MID + f.q - from.z), mine = all.filter((f) => ours.has(f.id) && !states.get(f.id)!.broken).sort((a, b) => far(a) - far(b)); return row.struck ? mine.slice(0, 1) : all; };
+      const blow = (from: Vec, dx: number, dz: number, his: boolean): void => { for (const f of near(from, struck(from, dx, dz))) if (his && ours.has(f.id)) { row.struck?.(f.id); hits(f, dx, dz); } else hits(f, dx, dz); };
+      const hits = (f: Piece, dx: number, dz: number): void => { if (woodOf(f) === 'balsa') breaks(f, dx, dz); else { const is = states.get(f.id)!; if (is.shaken < .2) game.sound('table_tap', at(f)); is.shaken = 1; } };
       // (an ear cannot be taken off again: once he has gone it hears nothing more)
-      fight.on((e) => { if (over) return; if (e.type === 'swing') blow(hero.pos, Math.sin(hero.facing), Math.cos(hero.facing)); else if (e.type === 'strike' && !e.tell.spot) blow(e.tell.foe.pos, Math.sin(e.tell.yaw), Math.cos(e.tell.yaw)); });
+      fight.on((e) => { if (over) return; if (e.type === 'swing') blow(hero.pos, Math.sin(hero.facing), Math.cos(hero.facing), true); else if (e.type === 'strike' && !e.tell.spot) blow(e.tell.foe.pos, Math.sin(e.tell.yaw), Math.cos(e.tell.yaw), false); });
+      const whole = (g: Piece): void => { states.get(g.id)!.broken = 0; const s = soft(g); if (s) { s.broken = false; for (let i = 0; i < s.body.numColliders(); i++) s.body.collider(i).setEnabled(true); } };
+      const mends = row.mend = (): void => { for (const f of ROW) whole(f); dust.clear(); };
       return {
         tick(dt) {
-          const f = under(hero.pos); if (f?.wood === 'balsa' && !states.get(f.id)!.broken) { stood = on === f.id ? stood + dt : 0; on = f.id; if (stood > RULES.bears) breaks(f, 0, 0); } else on = null;
-          for (const g of FURNITURE) { const is = states.get(g.id)!; is.shaken = Math.max(0, is.shaken - dt * 3.5); if (!is.broken) continue; is.broken = Math.max(.01, is.broken - dt); if (is.broken > .01 || Math.hypot(hero.pos.x - g.x, hero.pos.z - MID - g.q) < RULES.far) continue; is.broken = 0; const s = soft(g); if (s) { s.broken = false; for (let i = 0; i < s.body.numColliders(); i++) s.body.collider(i).setEnabled(true); } }
+          const f = under(hero.pos); if (f && woodOf(f) === 'balsa' && !states.get(f.id)!.broken) { stood = on === f.id ? stood + dt : 0; on = f.id; if (stood > RULES.bears && !(row.struck && ours.has(f.id))) breaks(f, 0, 0); } else on = null;
+          for (const g of FURNITURE) { const is = states.get(g.id)!; is.shaken = Math.max(0, is.shaken - dt * 3.5); if (!is.broken) continue; is.broken = Math.max(.01, is.broken - dt); if (is.broken > .01 || Math.hypot(hero.pos.x - g.x, hero.pos.z - MID - g.q) < RULES.far) continue; whole(g); }
         },
-        stop() { over = true; for (const is of states.values()) is.broken = is.shaken = 0; dust.clear(); game.scene.remove(dust.group); if (smash === dust) smash = null; },
+        stop() { over = true; if (row.mend === mends) row.mend = null; for (const is of states.values()) is.broken = is.shaken = 0; dust.clear(); game.scene.remove(dust.group); if (smash === dust) smash = null; },
       };
     },
   };

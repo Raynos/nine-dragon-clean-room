@@ -8,9 +8,9 @@ export const FROM = -66.8, TO = 34;
 export const GATE = { x: -62, half: 4.8, /** the ends of its two feet across the bridge */ from: 3.35, to: 9.45, ceiling: 344.25, over: 345.05, roof: 354.05, top: 359.45 } as const;
 /** the homes between the gate house and the gap; `side` 1 is towards the square */
 export interface Home { id: string; x0: number; x1: number; side: 1 | -1; from: number; to: number; top: number }
-export const HOMES: readonly Home[] = [{ id: 'home south', x0: -56.1, x1: -50.8, side: 1, from: 3.25, to: 9.55, top: 344.25 }, { id: 'home north', x0: -56.4, x1: -51.1, side: -1, from: 3.25, to: 9.55, top: 353.25 }];
+export const HOMES: readonly Home[] = [{ id: 'home south', x0: -57.2, x1: -48.57, side: 1, from: 3.25, to: 9.55, top: 344.25 }, { id: 'home north', x0: -56.4, x1: -51.1, side: -1, from: 3.25, to: 9.55, top: 353.25 }];
 /** no house on either side */
-export const GAP = { x0: -50.8, x1: -33.8 } as const;
+export const GAP = { x0: -48.57, x1: -33.8 } as const;
 /** the studio's frames: a fin on each side from `from` to `to` metres off the middle line, and a beam across */
 export const FRAMES: readonly number[] = Array.from({ length: 13 }, (_, i) => -33.6 + i * 5.6);
 export const FIN = { from: 3.9, to: 8.2, beam: 343, ceiling: 344.98, floor: 345.28 } as const;
@@ -33,7 +33,7 @@ export const RAILS: readonly Rail[] = [
   { side: 1, x0: GAP.x0 + .05, x1: 34.7 },
   { side: -1, x0: HOMES[1]!.x1 + .05, x1: WARDS.x - WARDS.half }, { side: -1, x0: WARDS.x + WARDS.half, x1: 33.7 },
   // the slot between the gate house and the home beside it
-  { side: 1, x0: -57.2, x1: -56.1 }, { side: -1, x0: -57.2, x1: -56.4 },
+  { side: -1, x0: -57.2, x1: -56.4 },
 ];
 export const railAt = ({ side, x0, x1 }: Rail): { x: number; z: number; long: number } => ({ x: (x0 + x1) / 2, z: MID + side * EDGE, long: x1 - x0 });
 export const RAIL_HIGH = 1.16;

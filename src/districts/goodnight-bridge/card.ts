@@ -25,7 +25,7 @@ export const card: Card = {
     { ...mark(-3.7, -109 - MID, WARD), wide: 6, high: 3.6, to: 'white-wards' },
   ],
   // the plain gate house, the homes beside it, stalls, frames and studio, and the covered way's walls and roof. The decks stay the city's
-  covers: [{ min: { x: -67, y: DECK - .1, z: -71.7 }, max: { x: -50.4, y: 368, z: -50 } }, { min: { x: -34.6, y: DECK - .1, z: -70.6 }, max: { x: 34.5, y: 392, z: -50.6 } }, { min: { x: -6.7, y: DECK - .1, z: -107.6 }, max: { x: -1.1, y: DECK + 4, z: -70.9 } }],
+  covers: [{ min: { x: -67, y: DECK - .1, z: -71.7 }, max: { x: -48.4, y: 368, z: -50 } }, { min: { x: -34.6, y: DECK - .1, z: -70.6 }, max: { x: 34.5, y: 392, z: -50.6 } }, { min: { x: -6.7, y: DECK - .1, z: -107.6 }, max: { x: -1.1, y: DECK + 4, z: -70.9 } }],
   // the bare city's stalls, beams and signs would stand among ours, some of them in the way
   unpainted: [{ min: { x: FROM, y: DECK - .3, z: -72 }, max: { x: TO + .5, y: 392, z: -50 } }],
   stops: { stop: 'Goodnight Bridge' },

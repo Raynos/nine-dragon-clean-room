@@ -23,6 +23,6 @@ export const people: People = {
   rounds: [
     { id: 'prop-hand', along: way([-46, 1.8], [-40, 2.2], [-33, .6], [-24, .6], [-14, 1.1], [-3, .9], [8, 1]), carries: 'crate', pace: 1.05, voice: 'porter', stops: [{ at: 0, secs: 7 }, { at: 6, secs: 9 }] },
     { id: 'water', along: way([10, -1.2], [-2, -1], [-14, -1.1], [-26, -1.2], [-33, 1], [-40.5, 1.9], [-47, .6], [-58, -.8]), carries: 'pole', pace: 1.1, voice: 'skewer', stops: [{ at: 0, secs: 8 }, { at: 7, secs: 8 }] },
-    { id: 'stroller', along: way([-52, .8], [-46, 3.6], [-40, 4.4], [-35, 1.6], [-32.6, 1], [-28, .9], [-22, 1.8], [-9, 1.9]), pace: .8, voice: 'bun', stops: [{ at: 1, secs: 9 }, { at: 7, secs: 12 }] },
+    { id: 'stroller', along: way([-52, .8], [-46, 1.9], [-40, 1.9], [-35, 1.6], [-32.6, 1], [-28, .9], [-22, 1.8], [-9, 1.9]), pace: .8, voice: 'bun', stops: [{ at: 1, secs: 9 }, { at: 7, secs: 12 }] },
   ],
 };

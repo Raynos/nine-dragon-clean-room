@@ -1,5 +1,5 @@
 // The covered way from the walk behind the stalls to the White Wards, 37 m long and 4.3 m wide. Whoever visits the sick goes through here: green steel ribs, boards
-// up to the hip, wired glass over them, and slits between the bays through which the gorge is seen. The lamps are warm at our end and white at theirs.
+// up to the hip, and over them open wire, through which the gorge is seen. The lamps are warm at our end and white at theirs.
 // Its walls, floor and roof are the city's bodies; this is what one sees of them.
 import * as THREE from 'three/webgpu';
 import type { Block } from '../../look/kit/block';
@@ -9,7 +9,7 @@ import { dyed, p, plain } from '../../look/things/make';
 import { wind } from './blown';
 import { COVERED, DECK } from './where';
 
-const RIB: Paint = p('metal-flaking', [.34, .62, .54], { wet: .3, grime: .55 }), BOARD: Paint = p('wood-planks', [.72, .95, .82], { turn: true, grime: .55 }), RAIL: Paint = p('wood-planks', [1.15, .8, .5], { grime: .4 }), ROOF: Paint = p('roof-tin', [.5, .56, .54], { grime: .7 }), FLOOR: Paint = p('metal-sheet', [.5, .52, .5], { wet: .3, grime: .7 }), IRON: Paint = p('metal-flaking', [.4, .44, .42], { grime: .6 });
+const RIB: Paint = p('metal-flaking', [.34, .62, .54], { wet: .3, grime: .55 }), BOARD: Paint = p('wood-planks', [.72, .95, .82], { turn: true, grime: .55 }), RAIL: Paint = p('wood-planks', [1.15, .8, .5], { grime: .4 }), ROOF: Paint = p('roof-tin', [.5, .56, .54], { grime: .7 }), FLOOR: Paint = p('metal-sheet', [.5, .52, .5], { wet: .3, grime: .7 }), WIRE: Paint = p('metal-flaking', [.62, .64, .6], { grime: .4 }), IRON: Paint = p('metal-flaking', [.4, .44, .42], { grime: .6 });
 const { x0, x1, z0, z1, high } = COVERED, MIDDLE = (x0 + x1) / 2, N = 20, STEP = (z1 - z0) / N, SLIT = .1;
 type RGB = [number, number, number];
 /** 0 at our end, 1 at the White Wards' */
@@ -21,12 +21,13 @@ export function coveredWay(b: Block): void {
     s.quad([x0, DECK + .012, e], [x1, DECK + .012, e], [x1, DECK + .012, a], [x0, DECK + .012, a], { ...FLOOR, tint: [.5 * shade, .52 * shade, .5 * shade] }, { u0: 0, v0: a });
     s.quad([x0, top, a], [x1, top, a], [x1, top, e], [x0, top, e], ROOF, { u0: 0, v0: a });
     for (const [x, side] of [[x0, 1], [x1, -1]] as const) {
-      // boards to the hip, a rail worn by hands, and glass with wire in it, some panes mended with tin
+      // boards to the hip, a rail worn by hands, and wire, mended here and there with tin
       const n = 8, w = long / n; for (let j = 0; j < n; j++) { const c = .8 + r() * .35; s.box([Math.min(x, x + side * .05), DECK + .02, a + j * w + .006], [Math.max(x, x + side * .05), DECK + .98, a + (j + 1) * w - .006], { ...BOARD, tint: [.72 * c, .95 * c, .82 * c] }, { bevel: .006 }); }
       s.tube([[x + side * .13, DECK + 1.02, a], [x + side * .13, DECK + 1.02, e]], .032, RAIL, 8, true); for (const z of [a + .2, e - .2]) s.tube([[x + side * .02, DECK + .93, z], [x + side * .13, DECK + 1, z]], .014, IRON, 5);
       for (let j = 0; j < 2; j++) { const q0 = a + j * long / 2 + .03, wide = long / 2 - .06, mended = r() < .12;
         if (mended) s.box([Math.min(x, x + side * .03), DECK + 1.12, q0], [Math.max(x, x + side * .03), DECK + 2.62, q0 + wide], IRON, { bevel: .006 });
-        else s.quad(...((side > 0 ? [[x + .012, DECK + 1.12, q0 + wide], [x + .012, DECK + 1.12, q0], [x + .012, DECK + 2.62, q0], [x + .012, DECK + 2.62, q0 + wide]] : [[x - .012, DECK + 1.12, q0], [x - .012, DECK + 1.12, q0 + wide], [x - .012, DECK + 2.62, q0 + wide], [x - .012, DECK + 2.62, q0]]) as [V3, V3, V3, V3]), plain(mix([.36, .3, .3], [.42, .5, .55], k), { glow: .1, wet: .9 }));
+        // open wire: one hears the wind here, and looks down into the gorge
+        else { const c = x + side * .015; for (let k = 1; k < 9; k++) s.box([c - .003, DECK + 1.12, q0 + wide * k / 9 - .003], [c + .003, DECK + 2.62, q0 + wide * k / 9 + .003], WIRE, { skip: 'yY' }); for (let k = 0; k <= 12; k++) s.box([c - .003, DECK + 1.12 + k * .125 - .003, q0], [c + .003, DECK + 1.12 + k * .125 + .003, q0 + wide], WIRE, { skip: 'zZ' }); }
         for (const y of [1.62, 2.12]) s.box([Math.min(x, x + side * .03), DECK + y - .014, q0], [Math.max(x, x + side * .03), DECK + y + .014, q0 + wide], RIB); }
       s.box([Math.min(x, x + side * .08), DECK + 2.62, a], [Math.max(x, x + side * .08), DECK + 2.74, e], RIB, { bevel: .01 }); s.box([Math.min(x, x + side * .06), DECK + 2.74, a], [Math.max(x, x + side * .06), top, e], BOARD);
     }

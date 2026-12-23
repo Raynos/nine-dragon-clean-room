@@ -13,7 +13,7 @@ export type Hand = readonly [name: string, x: number, q: number, turn: number, u
 const N = 180, E = 90, W = -90;
 export const HANDS: readonly Hand[] = [
   // the gap: what has to be tied down stands at the kerbs in the lee, seats look at the drop
-  ['market-bench', -48.6, 8.6, 0], ['market-bench', -37.2, -8.6, N], ['spotlight', -35.2, -7.6, 60], ['rope-coils', -36.4, 7.9, 10], ['poster-stand', -49.4, -3.6, 60],
+  ['market-bench', -47.4, 8.7, 0], ['market-bench', -37.2, -8.6, N], ['spotlight', -35.2, -7.6, 60], ['rope-coils', -36.4, 7.9, 10], ['poster-stand', -49.4, -3.6, 60],
   // under the first frames: the show's bill, clothes on the way to the actors, a drum
   ['costume-rail', -31, 3.05, 2], ['poster-stand', -28, 3.2, W], ['drum', -26.6, -3.1, 0], ['masks', -23.9, -3.55, 0, .7], ['costume-chest', -20.2, 3.2, N], ['costume-chest', -19.2, 3.15, 172], ['crowns', -17.4, -3.3, 0], ['red-stool', -15, 2.9, 0], ['red-stool', -14.2, 3, 30], ['make-up-mirror', -12.7, -3.2, 0],
   // the window: seats for those who look down at the square

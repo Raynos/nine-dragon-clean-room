@@ -9,7 +9,7 @@ const POLE: Paint = p('wood-planks', [1.1, .8, .5], { grime: .6 }), IRON: Paint 
 export interface Flag { x: number; q: number; up: number; long: number; wide: number; hue: readonly [number, number, number] }
 const HUES = [[.62, .06, .04], [.72, .5, .1], [.05, .3, .32], [.6, .16, .26], [.1, .16, .36]] as const;
 /** a pole at the kerb with its strip: along both sides of the gap, and one before each mouth of the hall */
-export const FLAGS: readonly Flag[] = [-49.6, -46.4, -43.2, -36.6].flatMap((x, i) => [{ x, q: 9.62, up: 4.4 + i % 2 * .5, long: 2.7 + i % 3 * .35, wide: .62, hue: HUES[i % 5]! }, { x: x + 1.1, q: -9.62, up: 4.7 - i % 2 * .4, long: 2.4 + (i + 1) % 3 * .4, wide: .58, hue: HUES[(i + 2) % 5]! }]);
+export const FLAGS: readonly Flag[] = [-49.6, -46.4, -43.2, -36.6].flatMap((x, i) => [{ x: Math.max(x, -48.2), q: 9.62, up: 4.4 + i % 2 * .5, long: 2.7 + i % 3 * .35, wide: .62, hue: HUES[i % 5]! }, { x: x + 1.1, q: -9.62, up: 4.7 - i % 2 * .4, long: 2.4 + (i + 1) % 3 * .4, wide: .58, hue: HUES[(i + 2) % 5]! }]);
 export function poles(s: Shape): void { for (const { x, q, up } of FLAGS) { const z = MID + q; s.tube([[x, DECK, z], [x, DECK + up, z]], .042, POLE, 7, true); s.box([x - .08, DECK + .9, z - .08], [x + .08, DECK + .98, z + .08], IRON); s.box([x - .08, DECK + .2, z - .08], [x + .08, DECK + .28, z + .08], IRON); } }
 /** the cloth from its pole along +z, waves in it, torn at the end */
 function strip({ long, wide, hue }: Flag, seed: number): Shape {

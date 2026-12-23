@@ -1,11 +1,13 @@
 // Goodnight Bridge: no edge without a railing or a net, the way through is free, a fall through an opening ends in the net, and it costs what it may.
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/goodnight-bridge/card';
-import { FURNITURE, SIZE, furniture, struck, under } from '../../src/districts/goodnight-bridge/furniture';
+import { FURNITURE, ROW, SIZE, furniture, struck, under } from '../../src/districts/goodnight-bridge/furniture';
 import { HANDS } from '../../src/districts/goodnight-bridge/hands';
 import { hooks } from '../../src/districts/goodnight-bridge/hooks';
 import { people } from '../../src/districts/goodnight-bridge/people';
 import { PLAN } from '../../src/districts/goodnight-bridge/plan';
+import { Sort, WRONG, deal } from '../../src/districts/goodnight-bridge/sort';
+import { START } from '../../src/districts/goodnight-bridge/sort-play';
 import { byHand, softsOf, solidsOf } from '../../src/districts/goodnight-bridge/shapes';
 import { BAYS, COVERED, DECK, GATE, HATCHES, HOMES, MID, NET, NETS, STAIR, STALL, STUDIO, TO, WARDS } from '../../src/districts/goodnight-bridge/where';
 import { zone } from '../../src/districts/goodnight-bridge/zone';
@@ -13,13 +15,15 @@ import { streetLook } from '../../src/look/street/look';
 import { faults } from '../../src/look/street/plan';
 
 type Flat = ReturnType<typeof solidsOf>[number];
-/** the city's own houses, which stay solid under ours */
-const CITY: Flat[] = [...HOMES.map((h) => ({ x: (h.x0 + h.x1) / 2, y: 341, z: MID + h.side * 6.4, hx: (h.x1 - h.x0) / 2, hy: 3.25, hz: 3.15 })), ...[-1, 1].map((k) => ({ x: GATE.x, y: 341, z: MID + k * 6.4, hx: 4.8, hy: 3.25, hz: 3.05 })), ...BAYS.map(({ x, side }) => ({ x, y: 339.5, z: MID + side * 6.15, hx: STALL.half, hy: 1.75, hz: 2.3 }))];
+/** the city's own houses, which stay solid under ours: as its file has them (54ab8281, pieces 19471, 19492, 19508 and 19509), and not as where.ts says */
+const HOUSES: Flat[] = [{ x: -53.45, y: 341, z: -54.6, hx: 4.875, hy: 3.25, hz: 3.15 }, { x: -53.75, y: 345.5, z: -67.4, hx: 2.675, hy: 7.75, hz: 3.15 }, { x: -62, y: 341, z: -54.6, hx: 4.8, hy: 3.25, hz: 3.05 }, { x: -62, y: 341, z: -67.4, hx: 4.8, hy: 3.25, hz: 3.05 }];
+const CITY: Flat[] = [...HOUSES, ...BAYS.map(({ x, side }) => ({ x, y: 339.5, z: MID + side * 6.15, hx: STALL.half, hy: 1.75, hz: 2.3 }))];
 const gap = (b: Flat, x: number, y: number, z: number): number => { if (y + 1.8 < b.y - b.hy || y > b.y + b.hy) return 99; const dx = x - b.x, dz = z - b.z, c = Math.cos(b.yaw ?? 0), s = Math.sin(b.yaw ?? 0); return Math.hypot(Math.max(0, Math.abs(dx * c - dz * s) - b.hx), Math.max(0, Math.abs(dx * s + dz * c) - b.hz)); };
 const yawOf = (r?: { y: number; w: number }): number => (r ? 2 * Math.atan2(r.y, r.w) : 0), SOFT = softsOf().map((b) => ({ ...b, yaw: yawOf(b.rot) }));
-const OAK: Flat[] = FURNITURE.filter((f) => f.wood === 'oak').map(({ kind, x, q, turn }) => ({ x, y: DECK + SIZE[kind][1] / 2, z: MID + q, hx: SIZE[kind][0] / 2, hy: SIZE[kind][1] / 2, hz: SIZE[kind][2] / 2, yaw: turn * Math.PI / 180 }));
+const OAK: Flat[] = FURNITURE.filter((f) => f.wood === 'oak' && !ROW.includes(f)).map(({ kind, x, q, turn }) => ({ x, y: DECK + SIZE[kind][1] / 2, z: MID + q, hx: SIZE[kind][0] / 2, hy: SIZE[kind][1] / 2, hz: SIZE[kind][2] / 2, yaw: turn * Math.PI / 180 }));
 const all: Flat[] = [...solidsOf(), ...CITY, ...SOFT, ...OAK], clear = (x: number, y: number, z: number): number => Math.min(...all.map((b) => gap(b, x, y, z)));
 
+test('our two homes are as wide as the city built them, so that none of its bare walls shows', () => { for (const [i, h] of HOMES.entries()) { const c = HOUSES[i]!; expect(h.x1).toBeCloseTo(c.x + c.hx, 1); expect(card.covers!.some(({ min, max }) => c.x - c.hx > min.x && c.x + c.hx < max.x && c.y - c.hy > min.y && c.z - c.hz > min.z && c.z + c.hz < max.z), h.id).toBe(true); } });
 test('the plan has no faults', () => { expect(faults(PLAN)).toEqual([]); });
 test('nobody walks off the deck: at every edge a house, a railing, the way to the White Wards, or an opening with the net under it', () => {
   for (const side of [-1, 1] as const) for (let x = GATE.x - 4.7; x <= TO - .4; x += .1) {
@@ -64,6 +68,11 @@ test('the iron at the gap lands on the low roof, where the viewpoint is', () => 
   const [h] = hooks, a = h!.turn * Math.PI / 180, x = h!.at[0] + Math.sin(a) * h!.in!, z = h!.at[2] + Math.cos(a) * h!.in!, home = HOMES[0]!, [view] = zone.finds!.views; expect(h!.floor).toBe(home.top);
   for (const [X, Z] of [[x, z], [view!.on!.at.x, view!.on!.at.z]] as const) { expect(X > home.x0 + .5 && X < home.x1 - .5, 'over the roof').toBe(true); expect((Z - MID) * home.side > home.from + .5 && (Z - MID) * home.side < home.to - .5).toBe(true); expect(clear(X, home.top + .05, Z)).toBeGreaterThan(.4); }
 });
+test('balsa or oak: half of the row is dealt balsa, breaking all of it ends the round, and oak costs seconds', () => {
+  const seen = new Set<string>(); for (let n = 0; n < 40; n++) { let k = n; const wood = deal(ROW.map((f) => f.id), () => ((k = (k * 9301 + 49297) % 233280) / 233280)); expect([...wood.values()].filter((w) => w === 'balsa')).toHaveLength(4); seen.add(ROW.map((f) => wood.get(f.id)![0]).join('')); } expect(seen.size, 'never twice the same for long').toBeGreaterThan(12);
+  const q = new Sort(deal(ROW.map((f) => f.id), () => .3)), of = (w: string): string[] => ROW.map((f) => f.id).filter((id) => q.wood.get(id) === w), [oak] = of('oak'); q.tick(2); expect(q.strikes(oak!)).toBe('holds'); expect(q.t).toBe(2 + WRONG); for (const id of of('balsa')) expect(q.strikes(id)).toBe('breaks'); expect(q.over).toBe(true); q.tick(5); expect(q.t).toBe(2 + WRONG); expect(q.strikes(of('balsa')[0]!)).toBeNull();
+});
+test('the row stands so far apart that he meets one at a time, and there is room to walk round each', () => { expect(clear(START.x, START.y, START.z)).toBeGreaterThan(.5); for (const f of ROW) for (const g of ROW) if (f !== g) expect(Math.hypot(f.x - g.x, f.q - g.q), `${f.id} and ${g.id}`).toBeGreaterThan(2.4); });
 test('what is hidden lies where he can stand, and there is room at the tea', () => {
   for (const { id, on } of zone.finds!.hidden) expect(clear(on!.at.x, on!.at.y, on!.at.z), id).toBeGreaterThan(.35);
   for (const k of ['tea', 'tea-keeper']) { const { at } = zone.spots![k]!; expect(clear(at.x, at.y, at.z), k).toBeGreaterThan(.3); }
