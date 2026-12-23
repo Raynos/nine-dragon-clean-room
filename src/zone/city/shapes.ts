@@ -63,9 +63,13 @@ function asks(id: string, { phone }: For): Promise<Packed> {
     worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = waits.get(data.n); waits.delete(data.n); if (data.made) w?.yes(data.made); else w?.no(new Error(data.wrong)); ends(); }; worker.onerror = (e) => { ends(new Error(e.message || 'the worker for shapes did not start')); }; }
   return new Promise((yes, no) => { const n = ++last; waits.set(n, { yes, no }); worker!.postMessage({ id, phone, n, done: settledBy(), fence: FENCE } satisfies Wish); });
 }
-/** The shapes of a district: made once and kept. Ask early (ahead.ts), and they are there when he comes */
+/** the districts whose shapes are here */
+export const drawnNow = (): string[] => [...new Set([...made.keys()].map((k) => k.split(' ')[0]!))];
+/** he is far from it: up to 60 MB each, and the worker draws them again if he comes back */
+export const forgetsShapes = (id: string): void => { for (const k of made.keys()) if (k.startsWith(`${id} `)) made.delete(k); };
+/** The shapes of a district: made once, and kept until `forgetsShapes`. Ask a little early (dress.ts), and they are there when he comes */
 export function shapesOf(id: string, { phone }: For): Promise<Drawn> {
-  const key = [id, phone, ...settledBy()].join(' '); let p = made.get(key); if (p) return p;
+  const key = [id, phone, ...settledBy()].join(' '); let p = made.get(key); if (p) return p; forgetsShapes(id); /* (as they were before a mission changed the cards) */
   p = asks(id, { phone }).then(unpack, async (e: unknown) => { if (typeof Worker !== 'undefined') console.warn(`the shapes of ${id} are made on the page:`, e); return (await here[path(id)]!())({ phone }); });
   made.set(key, p); p.catch(() => { made.delete(key); }); return p;
 }

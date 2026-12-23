@@ -5,6 +5,8 @@
 // Cost: the draws of a mission's place for each district that is in. One comes in at a time, the nearest before the lens first, a shape in each frame. The painted sheets
 // (awnings, cloth, leaves, goods, rock, papers) and their materials are made once, for all districts.
 //
+// It keeps the districts that stand and the one he was in before. All that belongs to any other is given back (`tends`): kept, they were 280 MB and more.
+//
 // Each district stands there whole at first. A worker then puts its tiles in order, and one after the other they get thinner with the distance
 // (src/look/far/cells.ts): a square of 827,000 triangles is 239,000 from 60 m off. `over.on.value = 0` shows it without.
 import * as THREE from 'three/webgpu';
@@ -26,9 +28,10 @@ import { MANY } from '../../look/kit/blocks';
 import { CityAir } from '../../look/light/air';
 import type { Turned } from '../../look/light/boxes';
 import { scanMaterial, weather, type Weather } from '../../look/scans/material';
-import { CARDS, FAR, NEAR, FIRST, away, codeOf, inside, looksOf, seen, spread, whose, type Asked, type Card, type Looks, type Way } from './district';
+import { CARDS, FAR, NEAR, FIRST, away, codeOf, forgetsLook, inside, looksNow, looksOf, seen, spread, whose, type Asked, type Card, type Looks, type Way } from './district';
 import { gatesOf } from './gates';
-import { TILE, cutIn, hasShapes, shapesOf } from './shapes';
+import { TILE, cutIn, drawnNow, forgetsShapes, hasShapes, shapesOf } from './shapes';
+import { forgets, undresses } from './forgets';
 import { Again, didNotCome } from './again';
 import { Entering, bodiesFor } from './entering';
 import { Stale } from './stale';
@@ -43,7 +46,7 @@ export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; came
 
 const GATES = 'gates', gatesCard = (ways: readonly Way[]): Card => { const of = (f: (...n: number[]) => number, k: 'x' | 'y' | 'z'): number => f(...ways.map((w) => w.at[k])); return { id: GATES, number: 0, name: '', spots: {}, box: { min: { x: of(Math.min, 'x'), y: of(Math.min, 'y'), z: of(Math.min, 'z') }, max: { x: of(Math.max, 'x'), y: of(Math.max, 'y'), z: of(Math.max, 'z') } } }; };
 
-const FRESH = 3, /** m: so much further off it counts when all of it lies behind the lens */ BEHIND = 40;
+const /** m past FAR in which what is drawn already stays, so that nothing is drawn over and over for somebody who walks to and fro */ STAYS = 30, FRESH = 3, /** m: so much further off it counts when all of it lies behind the lens */ BEHIND = 40;
 /** the next turn of the page: a picture may come between */ const turn = (): Promise<void> => new Promise((r) => { setTimeout(r, 16); });
 export class Dress {
   readonly air: CityAir; private readonly now: Weather; private readonly holds = new THREE.Scene(); private readonly own: THREE.Node; readonly all = new Map<string, In | 'comes' | 'broken'>(); private readonly skin: THREE.Material; private busy = false; private seconds = 0; /** ms on this thread that each took to come in */ readonly took: Record<string, number> = {};
@@ -84,6 +87,7 @@ export class Dress {
       const d = away(eye, card.box); if (this.all.get(card.id) === 'broken' && this.again.now(card.id, this.seconds, d)) this.all.delete(card.id); const is = this.all.get(card.id);
       if (is && typeof is !== 'string') { if (d > FAR) this.goes(is); else { if (is.entering) this.enters(is, is.entering); else if (!is.lives && is.looks.begin && this.city.game()) void this.begins(is); for (const t of is.thin) t.part(...range(t.order, this.over.near(t.low, t.high))); for (const to of is.moves) to(this.seconds); is.looks.draw?.(dt, eye); if (is.first >= 0) { const { light } = this.air, { first } = is; is.looks.burns?.((l, r, g, b) => { light.near.tint(first + l, r, g, b); }); is.looks.carries?.({ carry: (l, x, y, z) => { light.carry(first + l, x, y, z); }, putDown: (l) => { light.putDown(first + l); }, level: (l, much, grids) => { light.level(first + l, much, grids); } }); } } }
     }
+    if (this.seconds >= this.tended) { this.tended = this.seconds + 1; this.tends(eye); }
     if (!this.busy && !this.city.covered()) { const next = this.next(eye); if (next) void this.comes(next); }
     for (const b of this.blown) b.wind(this.air.storm); this.air.follow(this.city.camera, dt); this.holds.updateMatrixWorld();
     const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) sun.shadow.needsUpdate = true;
@@ -119,9 +123,19 @@ export class Dress {
     q.entering = null; this.city.hides(q.card, true); this.stale.now(); const game = this.city.game(), need = bodiesFor(q.looks.zone); if (game && need) void game.readies?.(need).catch((x: unknown) => { console.warn(`district ${q.card.id}: its fighters`, x); });
   }
   /** every material that has been in a picture */ private readonly met = new WeakSet<THREE.Material>();
-  /** what is drawn of the districts round him, open or not, is drawn in the worker while he is still in this one. One after the other, the nearest first */
-  async ahead(at: Vec): Promise<void> {
-    const far = this.city.phone ? NEAR : 250; for (const c of CARDS.filter((x) => away(at, x.box) < far).sort((a, b) => away(at, a.box) - away(at, b.box))) { if (this.ended) return; try { await codeOf(c.id); if (hasShapes(c.id)) await shapesOf(c.id, { phone: this.city.phone }); } catch (e) { console.warn(`${c.id} was not drawn ahead:`, e); } }
+  /** What is kept, looked through once a second: what stands, the one he was in before this one, and what he may come to next. That is drawn in the worker while he is still on his way, one after the other */
+  private tends(eye: Vec): void {
+    const on = whose(eye, this.on)?.id; if (on && on !== this.on) { this.before = this.on; this.on = on; }
+    const near = new Set(this.cards.filter((c) => away(eye, c.box) < FAR + STAYS).map((c) => c.id)); for (const id of new Set([...looksNow(), ...drawnNow()])) if (!near.has(id) && !this.all.has(id) && id !== this.before) this.lets(id);
+    void this.ahead(eye);
+  }
+  private tended = 0; private on: string | null = null; private before: string | null = null; private asks = false; /** what was drawn ahead or could not be, until he has been far from it */ private readonly asked = new Set<string>();
+  private lets(id: string): void { forgetsShapes(id); this.asked.delete(id); const looks = forgetsLook(id); if (looks) this.undresses(looks); }
+  /** its own things and their pictures; what others wear stays */
+  private undresses({ things }: Looks): void { if (things) for (const m of undresses(things, this.city.scene) as (THREE.Material & { lightsNode?: unknown })[]) if (this.borrowed.delete(m)) m.lightsNode = null; }
+  private async ahead(at: Vec): Promise<void> {
+    if (this.asks || this.city.phone) return; const c = CARDS.filter((x) => away(at, x.box) < FAR && !this.all.has(x.id) && !this.asked.has(x.id)).sort((a, b) => away(at, a.box) - away(at, b.box))[0]; if (!c) return;
+    this.asks = true; this.asked.add(c.id); try { await codeOf(c.id); if (!this.ended && hasShapes(c.id)) await shapesOf(c.id, { phone: false }); } catch (e) { console.warn(`${c.id} was not drawn ahead:`, e); } finally { this.asks = false; }
   }
   /** the one he waits for when he is put there: the district he stands in, or else the nearest */
   first(at: Vec): Card | undefined { const own = whose(at, null, CARDS); return own && this.cards.includes(own) ? own : this.cards.filter((c) => c.id !== GATES && away(at, c.box) < NEAR).sort((a, b) => away(at, a.box) - away(at, b.box))[0]; }
@@ -167,7 +181,7 @@ export class Dress {
   private goes({ card, looks, group, body, own, lives, nets }: In): void {
     if (nets) this.city.game()?.hero.catches.drop(card.id);
     if (lives && lives !== 'comes') { this.city.game()?.extras.delete(lives); lives.stop(); }
-    looks.end?.(); this.city.hides(card, false); this.city.scene.remove(group); group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const o of own) o.dispose(); body?.remove(); this.all.delete(card.id); this.relit();
+    looks.end?.(); this.city.hides(card, false); forgets(this.city.renderer, group); this.city.scene.remove(group); if (looks.end) this.undresses(looks); group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const o of own) o.dispose(); body?.remove(); this.all.delete(card.id); this.relit();
   }
   /** What of the city this district hides: it stands in the light's way no longer, or walls that nobody sees would shade its shops */
   private bareOf(card: Card): readonly Turned[] {
@@ -209,5 +223,7 @@ export class Dress {
     this.ended = true; this.tiles.length = 0; rest();
     for (const q of this.all.values()) if (typeof q !== 'string') { if (!q.awake && q.lives && q.lives !== 'comes') q.lives.stop(); /* (whoever is awake the game stops) */ q.looks.end?.(); for (const o of q.own) o.dispose(); }
     for (const m of this.made.values()) void m.then((x) => x.dispose()); for (const m of this.borrowed) { m.lightsNode = null; m.needsUpdate = true; } this.air.dispose();
+    /* (the city is left: only the shapes of the district he was in stay, for his way back) */ const on = this.on; for (const id of looksNow()) { const l = forgetsLook(id); if (l) this.undresses(l); } for (const id of drawnNow()) if (id !== on) forgetsShapes(id);
+    this.all.clear(); this.borrowed.clear(); this.holds.clear();
   }
 }

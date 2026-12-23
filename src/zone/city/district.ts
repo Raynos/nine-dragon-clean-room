@@ -70,7 +70,7 @@ export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | '
   /** Its people, and whatever else lives: made when he comes near, stopped when he goes. In the city's metres, `at` doesn't move them */
   begin?(game: Game): Extra | Promise<Extra>;
   /** He went away, or left the city: frees what `load` made, above all the pictures painted for it. Then `load` is asked again when he comes
-   *  back. Without `end` it is loaded once and kept, pictures and all */ end?(): void;
+   *  back. Without `end` it is kept, pictures and all, as long as he is near or has only just left (Dress.tends) */ end?(): void;
 }
 /** m from a district's box: nearer than NEAR it comes, further than FAR it goes */
 export const NEAR = 90, FAR = 130, /** m: so near, a second district is waited for as well before he is seen */ FIRST = 25;
@@ -117,6 +117,10 @@ export const looksOf = async (id: string, o: Asked): Promise<Looks> => {
   const was = kept.get(id), get = looks[`../../districts/${id}/look.ts`]; if (was) return was; if (!get) throw new Error(`src/districts/${id} has no look.ts`);
   const made = await (await get())(o); if (!made.end) kept.set(id, made); return made;
 };
+/** the districts whose looks are here, though they may not stand */
+export const looksNow = (): string[] => [...kept.keys()];
+/** he is far from it: whoever comes back has it loaded again. What there was, for whoever has to give back its materials */
+export const forgetsLook = (id: string): Looks | undefined => { const l = kept.get(id); kept.delete(id); return l; };
 /** every spot of every district, by '<id>/<name>' */
 export const SPOTS: Readonly<Record<string, Mark>> = {};
 const was = new Map<Card, Card>(), hears: (() => void)[] = [];

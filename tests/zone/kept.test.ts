@@ -1,0 +1,28 @@
+// What stays in memory while he walks through six districts: the ones that stand and the one before, and never more. Before this every district he had been near stayed until the page was closed
+import * as THREE from 'three/webgpu';
+import { afterEach, expect, test, vi } from 'vitest';
+import type * as District from '../../src/zone/city/district';
+import type * as ShapesFile from '../../src/zone/city/shapes';
+
+const here = vi.hoisted(() => ({ looks: new Map<string, { things: unknown[]; look: { shapes: object }; lamps: never[]; solids: never[]; end?(): void }>(), shapes: new Set<string>(), ended: [] as string[], made: 0 }));
+const SIX = ['a', 'b', 'c', 'd', 'e', 'f'], WIDE = 100, cards = SIX.map((id, i) => ({ id, number: i + 1, name: id, spots: {}, box: { min: { x: i * 2 * WIDE, y: 0, z: 0 }, max: { x: i * 2 * WIDE + WIDE, y: 10, z: WIDE } } }));
+vi.mock('../../src/zone/city/district', async (all) => { const was = await all<typeof District>(); return { ...was, CARDS: cards, codeOf: async () => {}, whose: (p: { x: number }) => cards.find((c) => p.x >= c.box.min.x && p.x <= c.box.max.x) ?? null,
+  looksNow: () => [...here.looks.keys()].filter((id) => !here.looks.get(id)!.end), forgetsLook: (id: string) => { const l = here.looks.get(id); if (!l?.end) here.looks.delete(id); return l?.end ? undefined : l; },
+  looksOf: async (id: string) => { const was2 = here.looks.get(id); if (was2) return was2; here.shapes.add(id); here.made++; const mesh = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardNodeMaterial()); mesh.name = id;
+    /* (every second one frees its own pictures) */ const l = { things: [mesh], look: { shapes: {} }, lamps: [] as never[], solids: [] as never[], ...(SIX.indexOf(id) % 2 && { end: () => { here.ended.push(id); here.looks.delete(id); } }) }; here.looks.set(id, l); return l; } }; });
+vi.mock('../../src/zone/city/shapes', async (all) => ({ ...await all<typeof ShapesFile>(), hasShapes: () => true, shapesOf: async (id: string) => { here.shapes.add(id); }, drawnNow: () => [...here.shapes], forgetsShapes: (id: string) => { here.shapes.delete(id); } }));
+const { Dress } = await import('../../src/zone/city/dress'), { Again } = await import('../../src/zone/city/again');
+afterEach(() => { vi.restoreAllMocks(); });
+
+test('through six districts and back: what stands and the one before, nothing else, and the renderer forgets what has gone', async () => {
+  const scene = new THREE.Scene(), objects = new Set<{ object: THREE.Object3D; scene: unknown; dispose(): void }>(), given: string[] = [];
+  const draws = (): void => { scene.traverse((o) => { if ((o as THREE.Mesh).isMesh && ![...objects].some((k) => k.object === o)) { const k = { object: o, scene, dispose: () => { objects.delete(k); } }; objects.add(k); (o as THREE.Mesh<THREE.BufferGeometry, THREE.Material>).material.addEventListener('dispose', () => { given.push(o.name); }); } }); };
+  const dress = Object.assign(Object.create(Dress.prototype) as object, { all: new Map(), cards, again: new Again(), coming: new Map(), tiles: [], blown: [], took: {}, seconds: 0, tended: 0, on: null, before: null, asks: false, asked: new Set(), busy: false, guests: false, borrowed: new Set(), made: new Map(), looked: new WeakSet(), stale: { tick: () => false }, over: { look() {}, near: () => 0 }, holds: new THREE.Scene(),
+    make: async (l: { things: THREE.Object3D[] }) => { const g = new THREE.Group(); g.add(...l.things); return g; }, order() {}, relit() {}, nets() {}, enters: (q: { entering: unknown }) => { q.entering = null; }, air: { dispose() {}, follow() {}, hours: { sun: { shadow: {} }, hour: { sun: [0] } } },
+    city: { renderer: { _objects: { _renderObjects: objects } }, scene, phone: false, camera: new THREE.PerspectiveCamera(60), covered: () => false, game: () => null, cells: () => 0, hides() {} } }) as unknown as InstanceType<typeof Dress>;
+  const walks = async (from: number, to: number): Promise<{ looks: number; shapes: number; drawn: number }> => { const most = { looks: 0, shapes: 0, drawn: 0 }; for (let i = 0; i <= 200; i++) { dress.draw(new THREE.Vector3(from + (to - from) * i / 200, 1, 50), 1); await new Promise((r) => { setTimeout(r, 0); }); draws(); most.looks = Math.max(most.looks, here.looks.size); most.shapes = Math.max(most.shapes, here.shapes.size); most.drawn = Math.max(most.drawn, objects.size); } return most; };
+  const end = 11 * WIDE, out = await walks(50, end); expect(here.made).toBeGreaterThanOrEqual(6); for (const m of [out, await walks(end, 50)]) { expect(m.drawn).toBeLessThanOrEqual(3); expect(m.looks).toBeLessThanOrEqual(4); expect(m.shapes).toBeLessThanOrEqual(4); }
+  // (b, d and f free their own; a, c and e were given back here. At the end only a stands: b lies 150 m off)
+  expect(new Set(given)).toEqual(new Set(SIX)); expect([...here.looks.keys()]).toEqual(['a']);
+  dress.dispose(); expect([...here.looks.keys()].filter((id) => !here.looks.get(id)!.end)).toEqual([]); expect([...here.shapes]).toEqual(['a']);
+}, 20_000);

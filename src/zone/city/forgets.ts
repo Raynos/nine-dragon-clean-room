@@ -1,0 +1,20 @@
+// What three keeps of things that have gone. It has a list of everything it has ever drawn, and from there it holds the thing, its shapes, its pictures and all that
+// stands beside it. Giving back a shape's buffers doesn't take the thing off that list, only its material's end does, and most materials here are everybody's. So
+// each district he had walked away from stayed in memory whole, and so did each city he had left (23 December 2026).
+import type * as THREE from 'three/webgpu';
+
+interface Kept { readonly object: THREE.Object3D; readonly scene: unknown; dispose(): void }
+const keptBy = (renderer: unknown): ReadonlySet<Kept> => (renderer as { _objects?: { _renderObjects?: Set<Kept> } })._objects?._renderObjects ?? new Set();
+const under = (o: THREE.Object3D, top: THREE.Object3D): boolean => { for (let x: THREE.Object3D | null = o; x; x = x.parent) if (x === top) return true; return false; };
+
+/** `top` has gone, with all that hangs on it. Say so while it still hangs there. Whoever shows it again pays for it again */
+export function forgets(renderer: unknown, top: THREE.Object3D): void { for (const k of [...keptBy(renderer)]) if (under(k.object, top)) k.dispose(); }
+/** a whole scene has gone, also what was drawn in it and had left it already */
+export function forgetsScene(renderer: unknown, scene: THREE.Scene): void { for (const k of [...keptBy(renderer)]) if (k.scene === scene) k.dispose(); }
+
+/** The materials of these things that nothing else in the scene wears are given back, and their pictures go with them. One that is everybody's and just isn't worn here
+ *  is made anew when it comes back */
+export function undresses(things: readonly THREE.Object3D[], scene: THREE.Scene): THREE.Material[] {
+  const by = (o: THREE.Object3D): THREE.Material[] => [(o as THREE.Mesh).material ?? []].flat(), worn = new Set<THREE.Material>(); for (const t of things) t.traverse((o) => { for (const m of by(o)) worn.add(m); });
+  scene.traverse((o) => { for (const m of by(o)) worn.delete(m); }); for (const m of worn) m.dispose(); return [...worn];
+}
