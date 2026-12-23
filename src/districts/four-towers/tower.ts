@@ -5,7 +5,7 @@ import type { Green } from '../../look/green/green';
 import { dice } from '../../look/stand/street';
 import { between, turned } from '../../look/things/make';
 import { hedge } from '../cloud-gardens/plants';
-import { A, B, COLUMN, COLUMNS, COLUMNS_B, LOBBY, OUT, RAFT } from './plan';
+import { A, B, COLUMN, COLUMNS, COLUMNS_B, LOBBY, OUT, RAFT, Y } from './plan';
 import { ALABASTER, BAND, BRONZE, COVE, CRYSTAL, GLASS, GOLD, JADE, PALE, WALL, WARM } from './stone';
 
 /** where a face of a square house stands: 0 west to the road, 1 south, 2 east, 3 north; `out` from the middle. +x runs along it, +z looks out of it */
@@ -117,8 +117,20 @@ export function gardenTower(s: Shape, g: Green): void {
   }
   for (const side of [0, 1, 2, 3] as const) face(s, side, side % 2 ? 7 : 8.4, 416, () => { const w = side % 2 ? 8.4 : 7; s.quad([-w, 0, 0], [w, 0, 0], [w, 5.6, 0], [-w, 5.6, 0], { ...ALABASTER, glow: .025 }); }, { x: 153.2, z: B.z });
 }
+/** The first tower's south side, which fills half the picture from the court: green stone and lit alabaster by turns behind the columns, a line of brass at each storey's height,
+ *  the raft's own floor before it, and two troughs of light at its edge, or all of it would be one black wall as soon as the sun is off it */
+function southSide(s: Shape): void {
+  const out = 9, wide = 9.2, edge = A.half - .06; s.box([A.x - 9, Y - .1, A.z + edge], [A.x + A.half, RAFT + .012, A.z + A.half + .1], JADE, { skip: 'zy', bevel: .015 }); s.box([A.x - 9, RAFT - .07, A.z + A.half + .1], [A.x + A.half, RAFT - .04, A.z + A.half + .115], COVE, { skip: 'zxX' });
+  for (let i = 0; i < 9; i++) { const a = A.x - 9 + i * 22 / 9, b = a + 22 / 9; s.quad([a, RAFT + .013, A.z + A.half], [b, RAFT + .013, A.z + A.half], [b, RAFT + .013, A.z + out], [a, RAFT + .013, A.z + out], i % 2 ? PALE : { ...PALE, tint: [1.18, 1.12, 1.02] }, { u0: a, v0: 0 }); }
+  face(s, 1, out, RAFT, () => {
+    const n = 18, w = wide * 2 / n;
+    for (let i = 0; i < n; i++) { const x = -wide + i * w, bright = i % 6 === 1 || i % 6 === 4; s.box([x + .05, .5, 0], [x + w - .05, 8.7, bright ? .04 : .08], bright ? { ...ALABASTER, glow: .06 } : { ...JADE, tint: [.12, .26, .2] }, { skip: 'zy' }); s.box([x - .02, .5, 0], [x + .02, 8.7, .12], BRONZE, { skip: 'zyY' }); }
+    for (const y of [.5, 3.05, 6.1, 8.7]) s.box([-wide, y - .04, 0], [wide, y + .04, .14], GOLD, { skip: 'zxX' });
+  });
+  for (const x of [-7.8, 0]) { s.box([A.x + x - 1.1, RAFT, A.z + 11.6], [A.x + x + 1.1, RAFT + .16, A.z + 11.9], BRONZE, { skip: 'y', bevel: .01 }); s.box([A.x + x - 1.05, RAFT + .161, A.z + 11.64], [A.x + x + 1.05, RAFT + .165, A.z + 11.86], { ...COVE, glow: .5 }, { skip: 'yxXzZ' }); s.lamp({ at: [A.x + x, RAFT + .9, A.z + 11.9], colour: WARM, power: 70, reach: 11, kind: 'lamp' }); }
+}
 export function tower(s: Shape): void {
-  foot(s, A, COLUMNS, 13);
+  foot(s, A, COLUMNS, 13); southSide(s);
   const y = A.sill, q = A.half;
   for (const side of [0, 1, 2, 3] as const) {
     face(s, side, q, y, () => { windows(s, q, 7, (A.open[0] - y) / 7, 9, side + 1); s.box([-q - .3, -.35, -.3], [q + .3, .3, .3], BRONZE, { bevel: .03 }); s.box([-q - .4, A.open[0] - y - .3, -.4], [q + .4, A.open[0] - y + .35, .4], WALL, { bevel: .04 }); });
