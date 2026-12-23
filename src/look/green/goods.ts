@@ -1,6 +1,6 @@
 // The market's goods (row L12): heaps of fruit, leaves and fish, whole melons and hands of bananas. A heap is one skin that follows a
 // painted heap (goods.webp) up and down by its own heights (goods.json), so 40 oranges cost 400 triangles and not 4,000. All goods of
-// a street go into one `Green`: one mesh, one draw. Within reach, in the trays of a stall, round fruit lies there one by one (`fruits`).
+// a street go into one `Green`: one mesh, one draw.
 //
 //   const goods = new Green(); goods.at(where, turn, () => heap(goods, 'oranges', { seed, wide: .9, deep: .45, near: 2 }));
 //   const paint = goodsMaterial(await goodsSheets()); add(goods.build(), paint);
@@ -9,7 +9,7 @@ import { sheet } from '../sheet';
 import { attribute, dFdx, dFdy, float, length, mix, normalGeometry, normalize, positionView, smoothstep, texture, transformNormalToView, uv, vec3 } from '../tsl';
 import type { V3 } from '../parts/shape';
 import { dice } from '../stand/street';
-import { between, pick } from '../things/make';
+import { between } from '../things/make';
 import type { Green, Near, RGB } from './green';
 import form from './goods.json';
 import formUrl from './goods-form.webp';
@@ -60,41 +60,6 @@ export function bananas(c: Green, o: { seed: number; near: Near }): void {
 }
 /** a point in the melon's pale rind, for what has no picture of its own: it is told by the attribute `round` and drawn in its tint alone */
 const PLAIN: readonly [number, number] = [KINDS.melon.at[0]! + .06, KINDS.melon.at[1]! + .25];
-
-/** What is round enough to lie there one by one: its radius (m), its height to its width, its skin, the cheek the sun gave it, its top. In linear light */
-const ROUND: Partial<Record<Heaped, { q: number; tall: number; skin: readonly RGB[]; cheek: RGB; top: RGB; tip: number }>> = {
-  oranges: { q: .045, tall: .94, skin: [[.94, .3, .008], [.9, .36, .02], [.86, .24, .008]], cheek: [.95, .4, .03], top: [.2, .22, .04], tip: 0 },
-  tomatoes: { q: .043, tall: .84, skin: [[.69, .037, .022], [.62, .05, .02], [.72, .09, .025]], cheek: [.75, .14, .03], top: [.09, .2, .03], tip: 0 },
-  mangoes: { q: .047, tall: 1, skin: [[.95, .6, .27], [.95, .52, .2], [.85, .62, .26]], cheek: [.84, .2, .12], top: [.3, .2, .06], tip: 0 },
-  garlic: { q: .038, tall: .95, skin: [[.72, .64, .5], [.78, .7, .58], [.66, .54, .44]], cheek: [.52, .3, .36], top: [.55, .46, .3], tip: .55 },
-  limes: { q: .034, tall: .95, skin: [[.28, .4, .04], [.2, .34, .03], [.38, .44, .06]], cheek: [.42, .45, .08], top: [.12, .16, .03], tip: 0 },
-};
-/** can it lie in a tray fruit by fruit? Leaves and fish cannot */
-export const single = (of: Heaped): boolean => !!ROUND[of];
-/** Single fruit for a tray within reach, where a heap of one skin looks swollen: one close layer over a low mound, and under it the painted heap, for what shows between
- *  them. The middle of its foot is the origin, as with `heap`, and it stays inside `wide` and `deep`. 24 triangles each at a hand's reach (`near` 2), else 18.
- *  `slope`: how far its board falls towards +z, m to the metre */
-export function fruits(c: Green, of: Heaped, o: Heap & { slope?: number }): void {
-  const { q, tall, skin, cheek, top, tip } = ROUND[of]!, r = dice(o.seed * 61 + 7), n = o.near === 2 ? 8 : 6, W = o.wide / 2, D = o.deep / 2, slope = o.slope ?? 0, up0 = o.high ?? .09, k0 = 1.45, lit = (a: RGB, k: number): RGB => [Math.min(2, a[0] * k), Math.min(2, a[1] * k), Math.min(2, a[2] * k)];
-  const put = (at: V3, n1: V3, tint: RGB, open: number): number => c.point(at, n1, PLAIN[0], PLAIN[1], tint, open, 0, 0, 1), mound = (x: number, z: number): number => up0 * (1 - (x / W) ** 2) * (1 - (z / D) ** 2) - z * slope;
-  c.at([0, 0, 0], 0, () => heap(c, of, { ...o, near: 0, high: up0, tint: [.62, .56, .5] }), slope ? new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.atan(slope)) : undefined);
-  const one = (x: number, y: number, z: number, s: number, low: number): void => {
-    const hue = pick(r, skin), g = between(r, .82, 1.1) * k0, sun = r() * 6.283, lean = [between(r, -.45, .45), between(r, -.45, .45)] as const, up = new THREE.Vector3(lean[0], 1, lean[1]).normalize(), side = new THREE.Vector3(1, 0, 0).addScaledVector(up, -up.x).normalize(), out = new THREE.Vector3().crossVectors(side, up), m = new THREE.Vector3(), w = new THREE.Vector3();
-    const rows = [.78, 1.6].map((t, j) => Array.from({ length: n }, (_, i) => {
-      const h = (i + j * .5) / n * 6.2832, red = Math.max(0, Math.cos(h - sun)) * between(r, .6, .95); m.copy(side).multiplyScalar(Math.cos(h) * Math.sin(t)).addScaledVector(out, Math.sin(h) * Math.sin(t)).addScaledVector(up, Math.cos(t)); w.copy(m).multiplyScalar(s); w.y *= tall;
-      return put([x + w.x, y + w.y, z + w.z], [m.x, m.y, m.z], lit([0, 1, 2].map((v) => hue[v]! + (cheek[v]! - hue[v]!) * red) as unknown as RGB, g * (j ? .5 : 1)), j ? low * .5 : 1); }));
-    const peak = put([x + up.x * s * (1 + tip) * .97, y + up.y * s * tall * (tip ? 1 + tip : .95), z + up.z * s * (1 + tip) * .97], [up.x, up.y, up.z], lit([0, 1, 2].map((v) => hue[v]! * .35 + top[v]! * .65) as unknown as RGB, g), 1);
-    for (let i = 0; i < n; i++) { const j = (i + 1) % n, [p, u] = rows as [number[], number[]]; c.tri(peak, p[j]!, p[i]!); c.tri(p[i]!, p[j]!, u[i]!); c.tri(p[j]!, u[j]!, u[i]!); }
-  };
-  // rows from the back to the front, every second one set off by half a fruit; the outermost lie against the tray's rim
-  const w = W - q * 1.08, d = D - q * 1.08, rows = Math.max(1, Math.round(2 * d / (q * 1.72)) + 1), many = Math.max(1, Math.floor(w / (q * .97)) + 1), leaves: V3[] = [];
-  for (let j = 0; j < rows; j++) {
-    const z0 = rows > 1 ? -d + 2 * d * j / (rows - 1) : 0, odd = j % 2, count = Math.max(1, many - odd), step = many > 1 ? 2 * w / (many - 1) : 0;
-    for (let i = 0; i < count; i++) { const e = q * .07, s = q * between(r, .95, 1.06), x = Math.max(-w, Math.min(w, (i - (count - 1) / 2) * step + between(r, -e, e))), z = Math.max(-d, Math.min(d, z0 + between(r, -e, e))), y = mound(x, z) + q * between(r, .62, .92); one(x, y, z, s, .5 + .5 * Math.min(1, mound(x, z) / up0 + .3)); if (r() < .06) leaves.push([x, y + s * tall, z]); }
-  }
-  // a leaf here and there that came with them; it points into the tray
-  if (of !== 'garlic') for (const [x, y, z] of leaves.slice(0, 3)) { const h = Math.atan2(-z, -x) + between(r, -.9, .9), L = q * .95, [u, v] = [Math.cos(h) * L, Math.sin(h) * L], green = lit([.055, .13, .025], between(r, .9, 1.5)), N: V3 = [0, 1, 0], P = [put([x, y - .002, z], N, green, 1), put([x + u - v * .38, y + .009, z + v + u * .38], N, green, 1), put([x + u * 2, y - .008, z + v * 2], N, green, 1), put([x + u + v * .38, y + .009, z + v - u * .38], N, green, 1)] as const; c.tri(P[0], P[1], P[2]); c.tri(P[0], P[2], P[3]); }
-}
 
 export async function goodsSheets(): Promise<{ paint: THREE.Texture; form: THREE.Texture }> { const load = (url: string, colour: boolean): Promise<THREE.Texture> => sheet(url, (t) => { t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; }); const [paint, shape] = await Promise.all([load(paintUrl, true), load(formUrl, false)]); return { paint, form: shape }; }
 /** `calm`, 0 to 1: colours held back, as for leaves. `plain`: the shape alone, in chalk */

@@ -1,7 +1,7 @@
 // What a market street is full of, for a street seen in full sun and from above (row L14g asked for it, L23c): awnings, stalls with
 // heaps of goods, crates, baskets, bottles, a loaded cart, bird cages, and plants fit to stand half a metre from the lens.
 // Every one takes a seed and `far` (a cheap one of the same size and colour), and stands or hangs at its origin. Fronts face +z.
-import { bananas as fingers, fruits, heap, melon, single, type Heaped } from '../green/goods';
+import { bananas as fingers, heap, melon, type Heaped } from '../green/goods';
 import type { Green } from '../green/green';
 import * as THREE from 'three/webgpu';
 import type { Paint, Shape, V3 } from '../parts/shape';
@@ -113,8 +113,8 @@ export function stall(s: Shape, o: Set & { wide?: number; deep?: number; goods?:
 /** a tray of painted goods: on a board that slopes to the buyer, or melons with leaves and limes round them on a flat one */
 function heaped(c: Green, g: Goods, o: { seed: number; near: Near; wide: number; deep: number; sloped: boolean }): void {
   const r = dice(o.seed * 5 + 1), { wide, deep, near } = o;
-  if (g === 'melons') { const n = Math.max(1, Math.floor(wide / .36)); for (let i = 0; i < n; i++) for (let j = 0; j < 2; j++) c.at([(i - (n - 1) / 2) * wide / n + between(r, -.02, .02), .015, -deep * .3 + j * .27], between(r, -35, 35), () => melon(c, { seed: o.seed * 9 + i * 2 + j, long: between(r, .3, .38), near })); if (n > 1) c.at([between(r, -.06, .06), .17, -deep * .16], between(r, 50, 120), () => melon(c, { seed: o.seed + 77, long: .32, near })); c.at([0, .01, deep * .34], 0, () => { const kind = r() < .5 ? 'limes' : 'greens', q = { seed: o.seed, wide, deep: deep * .3, near, high: .07 }; if (near && single(kind)) fruits(c, kind, { ...q, near: 1 }); else heap(c, kind, q); }); return; }
-  const kind = HEAPS[g]!; for (const k of [0, 1]) c.at([0, .035 + .13 * (k ? .24 : .74), (k ? 1 : -1) * deep / 4], 0, () => { const q = { seed: o.seed * 2 + k, wide, deep: deep / 2 + .03, near, high: (kind === 'fish' ? .04 : .1) + (k ? 0 : .03) }; if (near && single(kind)) fruits(c, kind, { ...q, deep: deep / 2, near: k ? 2 : 1, high: .06, slope: .13 / deep }); else heap(c, kind, q); });
+  if (g === 'melons') { const n = Math.max(1, Math.floor(wide / .36)); for (let i = 0; i < n; i++) for (let j = 0; j < 2; j++) c.at([(i - (n - 1) / 2) * wide / n + between(r, -.02, .02), .015, -deep * .3 + j * .27], between(r, -35, 35), () => melon(c, { seed: o.seed * 9 + i * 2 + j, long: between(r, .3, .38), near })); if (n > 1) c.at([between(r, -.06, .06), .17, -deep * .16], between(r, 50, 120), () => melon(c, { seed: o.seed + 77, long: .32, near })); c.at([0, .01, deep * .34], 0, () => heap(c, r() < .5 ? 'limes' : 'greens', { seed: o.seed, wide, deep: deep * .3, near, high: .07 })); return; }
+  const kind = HEAPS[g]!; for (const k of [0, 1]) c.at([0, .035 + .13 * (k ? .24 : .74), (k ? 1 : -1) * deep / 4], 0, () => heap(c, kind, { seed: o.seed * 2 + k, wide, deep: deep / 2 + .03, near, high: (kind === 'fish' ? .04 : .1) + (k ? 0 : .03) }));
 }
 /** a hand of bananas on a hook */
 export function bananas(s: Shape, o: Set): void { const r = dice(o.seed + 66); wire(s, [0, 0, 0], [0, -.16, 0], 0, .004); for (let k = 0; k < (o.far ? 1 : 3); k++) for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + k * .4, y = -.17 - k * .09, L = between(r, .85, 1.1), q = (t: number): V3 => [Math.cos(a) * (.02 + Math.sin(t * 2.2) * .085) * L, y - t * .17 * L, Math.sin(a) * (.02 + Math.sin(t * 2.2) * .085) * L]; s.tube(o.far ? [q(0), q(1)] : [q(0), q(.3), q(.65), q(1)], .018, plain([.6, between(r, .38, .46), .03], { wet: .3 }), o.far ? 3 : 5, true); } }
