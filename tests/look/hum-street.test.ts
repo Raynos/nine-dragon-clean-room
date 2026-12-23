@@ -45,6 +45,10 @@ describe('Hum Street', () => {
     while (next.length) { const [x, z] = next.pop()!, key = `${Math.round(x * 10)},${Math.round(z * 10)}`; if (seen.has(key) || x > FRONT || z < FROM + LANDING.from - 1 || z > FROM + LANDING.to + 1 || !free(x, z)) continue; seen.add(key); out = Math.max(out, FRONT - x); if (FRONT - x > LANDING.far + 1) break; next.push([x + .1, z], [x - .1, z], [x, z + .1], [x, z - .1]); }
     expect(seen.size).toBeGreaterThan(1000); expect(out).toBeLessThan(LANDING.far + .1);
   });
+  it('keeps the lens out of the bay behind the gap, and no other place on the way', async () => {
+    const lens = (await made).look!.lens!, held = (q: number, out: number, up: number): boolean => lens.some((b) => Math.abs(b.x - (FRONT - out)) < b.hx + .2 && Math.abs(b.y - FLOOR - up) < b.hy + .2 && Math.abs(b.z - FROM - q) < b.hz + .2);
+    for (const q of [25.4, 27, 28.3]) for (const up of [1, 2, 3.6]) { expect(held(q, -.62, up)).toBe(true); expect(held(q, LINK.near, up)).toBe(false); }
+  });
   it('lands him and lays its finds on free ground', async () => {
     const solids = (await made).ground!.solids!, bad: string[] = [];
     const looks = (id: string, { x, y, z }: { x: number; y: number; z: number }, wide: number): void => {
