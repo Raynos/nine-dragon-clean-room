@@ -25,7 +25,7 @@ station's name on signs, clocks and a bench is our own, written with Nine
 Dragon Song (src/look/letters).
 
 lane.*, station-road.*, night-market.*, kitchen-street.*, workshop.*, west-market.*
-square.*, games.*, finds.*, hum-street.*, drowned-market.*, new-tower.*, hanging-village.*, temple-street.*, coffin-row.*, riverside.*, white-wards.*, foundry.*, backs.*, posters.*, first-station.*, kite-roofs.*, ballroom.*, garden.*, rivet.* and home.* come
+square.*, games.*, finds.*, hum-street.*, drowned-market.*, new-tower.*, hanging-village.*, temple-street.*, coffin-row.*, riverside.*, white-wards.*, foundry.*, backs.*, posters.*, first-station.*, kite-roofs.*, ballroom.*, garden.*, rivet.*, bridge.*, black.*, ferry.*, keeper.* and home.* come
 from the same branch and folder, by the same converter; the lists of the same names are in
 tools/look/catalogue. Each pack's notes were read on 22 December 2026: shapes and pictures are made by the scripts
 in the packs, nothing is somebody else's model, scan or photograph. Names of
@@ -59,6 +59,10 @@ surfaces painted with an image model too),
 out of ballroom.py all of ballroom.* (sixteen surfaces of its own, painted with an image model too),
 out of garden.py all of garden.* (sixteen surfaces of its own, painted with an image model too),
 out of rivet.py all of rivet.* (sixteen surfaces of its own, painted with an image model too),
+out of bridge.py all of bridge.* (sixteen surfaces and one tall landscape of its own, painted with an image model too),
+out of black.py all of black.* (sixteen surfaces of its own, painted with an image model too),
+out of ferry.py all of ferry.* (sixteen surfaces of its own, painted with an image model too),
+out of keeper.py all of keeper.* (sixteen surfaces of its own, painted with an image model too),
 the boat, pole, trap, net, crate and diving gear in drowned-market.*,
 out of fish.py the laden boats, the goods for stalls, the mooring post and all that hangs there, and the doors, benches, wedges,
 tools, bottle, bunk and small table in new-tower.*, and the door-lamp in home.*. Their nine surfaces, the

@@ -49,7 +49,16 @@ async function open(): Promise<void> {
     const at = (end: string): string => laneUrl.replace('lane.bin', `${list}.${end}`); /* (read by address: the running server does not see lists that came after its start in a glob) */
     const all = (await (await fetch(at('json'))).json() as { props: Record<string, PropFacts> }).props, small = /html/.test((await fetch(at('ktx2'), { method: 'HEAD' })).headers.get('content-type') ?? 'html') ? 'webp' : 'ktx2', props = await opener(all, at('bin'), at(small))(), g = new Green(), n = props.put(g, name, o), m = new THREE.Group(); m.add(props.mesh(g)); put(m); fit(m, hang); await stage.settle(12); return n;
   };
-  Object.assign(window, { __props: { prop, row, laid, luggage, red, of,
+  /** a whole list on one floor in one picture, each thing brought to the same size, in the list's order from the left at the back; for one still a set */
+  const all = async (list: string, o: PutProp = {}, wide = 5): Promise<string> => {
+    const at = (end: string): string => laneUrl.replace('lane.bin', `${list}.${end}`), facts = (await (await fetch(at('json'))).json() as { props: Record<string, PropFacts> }).props, props = await opener(facts, at('bin'), at('ktx2'))(), m = new THREE.Group(), names = Object.keys(facts), rows = Math.ceil(names.length / wide);
+    names.forEach((name, i) => {
+      const g = new Green(), size = facts[name]!.size, k = .86 / Math.max(size[0], size[1], size[2] * .8), one = new THREE.Group(); props.put(g, name, o); one.add(props.mesh(g)); one.updateMatrixWorld(true);
+      const b = new THREE.Box3().setFromObject(one, true), c = b.getCenter(new THREE.Vector3()), row = Math.floor(i / wide); one.scale.setScalar(k); one.position.set((i % wide - (wide - 1) / 2) * 1.02 - c.x * k, -b.min.y * k, -1.05 + row * 1.12 - c.z * k); m.add(one);
+    });
+    put(m); const z = -1.05 + (rows - 1) * .56; stage.aim({ eye: [0, 2.6 + rows * .62, z + 3 + rows * .62], at: [0, .22, z + .12], fov: 40 }); await stage.settle(20); return names.join(',');
+  };
+  Object.assign(window, { __props: { prop, row, laid, luggage, red, of, all,
     raw: async (url: string, hang = 0) => { const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js'); const g = await new GLTFLoader().loadAsync(url); put(g.scene); const s = fit(g.scene, hang); await stage.settle(12); return s.toArray(); },
     own: async (name: string, hang = 0) => { const l = LOOKS.find((q) => q.name === name)!; const mat = (stage.scene.getObjectByProperty('isBatchedMesh', true) as THREE.Mesh).material as THREE.Material, s = piece(l, 3), g = new THREE.Group(); g.add(new THREE.Mesh(s.build(), mat)); put(g); const z = fit(g, hang); await stage.settle(12); return [...z.toArray(), s.triangles, ...sizeOf(l)]; },
   } });
