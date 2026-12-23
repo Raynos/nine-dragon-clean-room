@@ -1,7 +1,6 @@
 // The first piece of Goodnight Bridge as a place of fights. Hired blades have settled at the east end of the hall, among the furniture that waits for the
 // show. Between them and the gap it stays quiet: that is where the show's people work, and where one looks down at the screen. Tsui's fight is not here.
-// Nobody here is made weaker for whoever comes early: the map has warned him. At their own level four at once were too many (a careful player fell after
-// 18 s with two of them down), so they are three, one of each kind.
+// Nobody here is made weaker for whoever comes early: the map has warned him. They are three, one of each kind, as in Four Towers.
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';

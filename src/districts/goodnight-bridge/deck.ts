@@ -4,7 +4,7 @@ import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { p, plain } from '../../look/things/make';
-import { DECK, DRAWN, HATCH, HATCHES, MID, NET, NETS, RAIL_HIGH, RAIL_PIECES, SCREEN, TO, railAt, spot } from './where';
+import { FRAMES, DECK, DRAWN, HATCH, HATCHES, MID, NET, NETS, RAIL_HIGH, RAIL_PIECES, SCREEN, TO, railAt, spot } from './where';
 
 const PLATE: Paint = p('metal-sheet', [.5, .52, .52], { wet: .55, grime: .7 }), KERB: Paint = p('metal-flaking', [.78, .62, .2], { wet: .4, grime: .8 }), GREEN: Paint = p('metal-flaking', [.34, .62, .54], { wet: .35, grime: .55 }), WIRE: Paint = p('metal-flaking', [.7, .7, .68], { wet: .3, grime: .4 }), BAR: Paint = p('metal-flaking', [.36, .36, .36], { wet: .6, grime: .6 }), CORD: Paint = plain([.07, .16, .15]), GRIP: Paint = p('wood-planks', [.95, .62, .38], { wet: .3, grime: .5 });
 /** the grating: two strips along the bridge, `q` metres off its middle line, .7 m wide */
@@ -13,6 +13,8 @@ export const GRATES = [-3.05, 3.05] as const;
 export const fromBelow = (x: number): number => Math.max(.16, 1 - Math.max(0, Math.abs(x - SCREEN.x) - SCREEN.wide / 2) / 55);
 
 /** the plates, into the street's wet floor */
+/** under the hall's own lamps the same light went nearly white on both sides of a fight, so in there it is less than out in the gap */
+const dim = (x: number): number => (x > FRAMES[0]! ? .5 : 1);
 export function plates(wet: Shape): void {
   const r = dice(907), step = 2.8, n = Math.round((TO + .4 - DRAWN) / step), long = (TO + .4 - DRAWN) / n;
   const flat = (x0: number, x1: number, q0: number, q1: number, up: number, paint: Paint): void => wet.quad(spot(x0, q1, up), spot(x1, q1, up), spot(x1, q0, up), spot(x0, q0, up), paint, { u0: x0, v0: q0 });
@@ -24,11 +26,11 @@ export function plates(wet: Shape): void {
       const k = .82 + r() * .32, worn = Math.abs(q0 + q1) < .5; flat(a + .012, b - .012, q0, q1, .014, { ...PLATE, tint: [.5 * k * (worn ? 1.25 : 1), .52 * k * (worn ? 1.2 : 1), .52 * k * (worn ? 1.12 : 1)], wet: worn ? .85 : .4 + r() * .3, grime: worn ? .35 : .75 });
     }
     // the hollow under the strips: dark, with the show's blue in it
-    for (const q of GRATES) flat(a, b, q - .36, q + .36, .01, { scan: 'plain', tint: [.06, .27, .38], glow: .22 + .34 * fromBelow((a + b) / 2) });
+    for (const q of GRATES) flat(a, b, q - .36, q + .36, .01, { scan: 'plain', tint: [.06, .27, .38], glow: (.22 + .34 * fromBelow((a + b) / 2)) * dim((a + b) / 2) });
   }
   // the light that comes up through them lies on the plates to each side, and fades within 1.1 m
   for (const q of GRATES) for (const k of [-1, 1]) for (let x = DRAWN; x < TO; x += 2.4) {
-    const x1 = Math.min(TO + .4, x + 2.4), ids = [.38, .74, 1.5].map((o, i) => [x, x1].map((at) => { const l = fromBelow(at) * [.34, .13, 0][i]!; return wet.point(spot(at, q + k * o, .0165), [0, 1, 0], at, q + k * o, { ...PLATE, tint: [.5 - .3 * [1, .5, 0][i]!, .52 + .12 * [1, .5, 0][i]!, .52 + .42 * [1, .5, 0][i]!], wet: .6, grime: .5, glow: l }); }));
+    const x1 = Math.min(TO + .4, x + 2.4), ids = [.38, .74, 1.5].map((o, i) => [x, x1].map((at) => { const l = fromBelow(at) * dim(x) * [.34, .13, 0][i]!; return wet.point(spot(at, q + k * o, .0165), [0, 1, 0], at, q + k * o, { ...PLATE, tint: [.5 - .3 * [1, .5, 0][i]!, .52 + .12 * [1, .5, 0][i]!, .52 + .42 * [1, .5, 0][i]!], wet: .6, grime: .5, glow: l }); }));
     for (let i = 0; i < 2; i++) { const [a, b] = ids[i]!, [c, d] = ids[i + 1]!; if (k > 0) { wet.tri(a!, c!, d!); wet.tri(a!, d!, b!); } else { wet.tri(a!, d!, c!); wet.tri(a!, b!, d!); } }
   }
 }

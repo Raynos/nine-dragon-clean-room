@@ -44,6 +44,8 @@ export function cloth(b: Block): void {
     for (let i = 1; i < 5; i++) for (const y of [.06, high - .05]) s.box([i * wide / 5 - .025, y - .05, -.05], [i * wide / 5 + .025, y + .05, .05], ROPE, { bevel: .01 });
     for (const x of [.3, wide - .3]) soft(s, [x, .13, .3], [.52, .26, .34], p('concrete-plain', [2, 1.6, 1], { grime: .5 }), x * 7);
   });
+  // a paper lamp on the table where two of the crew have a break (hands.ts, people.ts)
+  b.at([-35.7, DECK + .8, MID + 5.6], 12, () => { const t = b.walls; t.box([-.085, .02, -.085], [.085, .3, .085], plain([1, .66, .3], { glow: .8 }), { bevel: .02 }); for (const y of [0, .295]) t.box([-.1, y, -.1], [.1, y + .025, .1], p('wood-dark', [.7, .5, .4]), { bevel: .005 }); });
   // from the frame's corner to the steel: shirts and a cloth
   const s = b.walls, from = [x0 - .1, DECK + high + .25, z1 + .1] as const, to = [FRAMES[0]! - .3, DECK + 4.7, MID + 4.4] as const, at = (t: number): readonly [number, number, number] => [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t - .34 * 4 * t * (1 - t), from[2] + (to[2] - from[2]) * t];
   wire(s, from, to, .34, .01, ROPE, 12); const turn = -Math.atan2(to[2] - from[2], to[0] - from[0]) * 180 / Math.PI;
