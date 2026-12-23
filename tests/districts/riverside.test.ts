@@ -7,6 +7,9 @@ import { card } from '../../src/districts/riverside/card';
 import sheet from '../../src/districts/riverside/chart.json';
 import { people } from '../../src/districts/riverside/people';
 import { stuff } from '../../src/districts/riverside/ferry';
+import { flight } from '../../src/districts/riverside/bridges';
+import { caughtBlocks } from '../../src/districts/riverside/catch';
+import { tradeBlocks } from '../../src/districts/riverside/trade';
 import { blocks } from '../../src/districts/riverside/things';
 import { HOUSE, STREET, by } from '../../src/districts/riverside/where';
 import { zone } from '../../src/districts/riverside/zone';
@@ -39,4 +42,12 @@ it('no quiet ground lies where he fights a gang: not under its men, nor two metr
   const far = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z), bad: string[] = [];
   for (const c of zone.camps) for (const { at } of c.bands.flat()) for (const k of c.walks ? [0, 0.5, 1] : [0]) for (const q of quietOf(zone)) { const p = { x: at.x + (c.walks?.by.x ?? 0) * k, z: at.z + (c.walks?.by.z ?? 0) * k }; if (far(p, q.at) < q.r + 2) bad.push(`${c.id}: ${q.name}, ${far(p, q.at).toFixed(1)} m, quiet ${q.r.toFixed(1)}`); }
   expect(bad).toEqual([]);
+});
+it('nothing stands in the way of whoever walks a round there to be fought, and nobody of the quay\'s people either', () => {
+  const solid: { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw?: number }[] = [...blocks(), ...stuff(), ...caughtBlocks(), ...tradeBlocks(), ...flight()], bad: string[] = [];
+  for (const c of zone.camps.filter((q) => q.walks)) for (const { at } of c.bands.flat()) for (let k = 0; k <= 1; k += 0.04) { const p = { x: at.x + c.walks!.by.x * k, z: at.z + c.walks!.by.z * k };
+    for (const b of solid) { const dx = p.x - b.x, dz = p.z - b.z, a = b.yaw ?? 0, u = dx * Math.cos(a) - dz * Math.sin(a), w = dx * Math.sin(a) + dz * Math.cos(a); if (Math.abs(u) < b.hx + 0.4 && Math.abs(w) < b.hz + 0.4 && b.y + b.hy > STREET + 0.3 && b.y - b.hy < STREET + 2) bad.push(`${c.id} at ${p.z.toFixed(1)}: ${b.x.toFixed(1)}, ${b.z.toFixed(1)}`); }
+    if (p.x > HOUSE.x0 - 0.4 && p.x < HOUSE.x1 + 0.4 && p.z > HOUSE.z0 - 0.4 && p.z < HOUSE.z1 + 0.4) bad.push(`${c.id} in the house at ${p.z.toFixed(1)}`);
+    for (const s of [...people.stands.map((q) => q.at), ...people.rounds.flatMap((r) => r.along)]) if (Math.hypot(s.x - p.x, s.z - p.z) < 1.2) bad.push(`${c.id}: somebody at ${s.x.toFixed(1)}, ${s.z.toFixed(1)}`); }
+  expect([...new Set(bad)]).toEqual([]);
 });

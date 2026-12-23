@@ -27,13 +27,13 @@ export const people: People = {
     // under the arcade, at the shops
     under('shop-1', -76, SHOPS - 1.1, HOUSES, 'over', 'customer'), under('shop-2', -88, SHOPS - 1.1, HOUSES, 'haggles', 'customer'), under('talk-1', -94.6, 0.7, SOUTHWARD, 'tells', 'watcher'), under('talk-2', -93.5, 0.7, NORTHWARD, 'hears', 'watcher'), under('shop-3', -106, SHOPS - 1.1, HOUSES, 'over', 'customer'), under('shop-4', -121, SHOPS - 1.1, HOUSES, 'over', 'customer'),
     // three who wait for the ferry, with all they have
-    open('ferry-1', -95.7, BANK + 1.6, RIVER + 12, 'bag', 'watcher', { dye: coat(0.1, 0.16, 0.13) }), open('ferry-2', -94.75, BANK + 1.75, RIVER - 6, 'sack', 'watcher', { voice: 'granny', dye: coat(0.27, 0.05, 0.045) }), open('ferry-3', -93.7, BANK + 1.55, RIVER - 14, 'crate', 'watcher', { dye: coat(0.3, 0.2, 0.11) }),
+    open('ferry-1', -96.6, BANK + 1.6, RIVER + 12, 'bag', 'watcher', { dye: coat(0.1, 0.16, 0.13) }), open('ferry-2', -88.7, BANK + 1.75, RIVER - 6, 'sack', 'watcher', { voice: 'granny', dye: coat(0.27, 0.05, 0.045) }), open('ferry-3', -87.6, BANK + 1.55, RIVER - 14, 'crate', 'watcher', { dye: coat(0.3, 0.2, 0.11) }),
     // he looks at the marks on the steps, whether it comes
     open('marks', -90.9, BANK + 1.3, RIVER, 'lean', 'watcher'), open('forge', -123.4, BANK + 4, RIVER + 30, 'watch', 'watcher'),
   ],
   // whoever waits at the northern edge, and the many before the shops
   crowd: { most: 9, places: [
-    { does: 'stands', along: [by(-120.6, BANK + 1.6, Y), by(-119, BANK + 1.6, Y)], many: 2, facing: over(-117) },
+    { does: 'stands', along: [by(-79, BANK + 1.6, Y), by(-77.6, BANK + 1.6, Y)], many: 2, facing: over(-78) },
     { does: 'stands', along: line(-79, -121, arc(SHOPS - 1.2)), many: 4, facing: over(-97) + Math.PI }, { does: 'walks', along: line(-74, -124, arc(-1.1)), many: 3 }] },
   rounds: [
     { id: 'carries-fish', along: line(-117.5, -75.5, arc(0.2)), carries: 'crate', pace: 1.05, stops: [{ at: 0, secs: 6 }, { at: 7, secs: 7 }] },

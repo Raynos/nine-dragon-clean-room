@@ -20,6 +20,7 @@ export default [
   ['tea', 25, async (w) => { const [p, f] = await spot(w, 'tea'); await w.counter(p, f, 'tea cart'); }],
   ['collectors', 130, async (w) => { await well(w); const [p, f] = await spot(w, 'stop'); await w.gang(DEBTS, p, f, { men: 3 }); }],
   ['hook-men', 130, async (w) => { await well(w); const [p, f] = await spot(w, 'quay'); await w.gang(HOOKS, p, f, { men: 3 }); }],
+  ['ferryman', 130, async (w) => { await well(w); const [p, f] = await spot(w, 'north'); await w.gang('riverside.ferryman', p, f, { men: 2, most: 90 }); }],
   ['dice', 110, async (w) => {
     // (he sits down, plays once and gets up; then he sits down again and opens the pause menu first. Both times he has to walk away by himself)
     const table = () => w.p.evaluate(() => document.body.innerText.includes('Get up')), walks = async (how) => { const a = await w.is(); await w.p.keyboard.down('KeyS'); await w.wait(1200); await w.p.keyboard.up('KeyS'); const b = await w.is(); w.check(`${how} he walks away from the table`, Math.hypot(a.x - b.x, a.z - b.z) > 1, `${w.text(a)}, then ${w.text(b)}`); };
