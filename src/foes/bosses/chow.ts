@@ -32,12 +32,12 @@ export const CHOW = {
   enjoys: 1, /** and if he does not come in after her for so long, she comes out to him (s) */ waits: 12, inside: 1.45, shoved: 7, room: 1.9, /** and out of his arm her irons turn nearly all of it */ outside: 0.25,
   /** hands hold on to his sleeve when he has stood in one place so long (s), at most so often, and for so long */
   still: 3, hands: 7, sleeve: 0.45,
-  eases: [1, 0.66, 0.3], /** with her nephews home */ home: 0.75,
+  eases: [1, 0.55, 0.22], /** with her nephews home */ home: 0.75,
 } as const;
 const STUCK: Weak = { word: 'Stuck', line: 'Wide cuts stick in the bedposts here. Parry her first iron, and cut while she stands open.' }, CLOSE: Weak = { word: 'Too close', line: 'She is inside your sword. A heavy blow makes room again.' };
 const iron = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', does: 'parry', from: [0, 1.75], wind: 0.29, recover: 0.05, cd: 0.02, mul: 0.15, reach: 1.25, arc: 110, lunge: 0.35, stops: true, knock: 0.3, lock: 0.06, ...o });
 export const IRONS: Readonly<Record<'left' | 'right' | 'elbow' | 'drop', Attack>> = {
-  left: iron('left', 'Iron from the left', { wind: CHOW.tick, mul: 0.32 }), right: iron('right', 'Iron from the right', { wind: CHOW.tick, mul: 0.28 }), elbow: iron('elbow', 'Elbows and irons', { row: true, mul: 0.15 }),
+  left: iron('left', 'Iron from the left', { wind: CHOW.tick, mul: 0.42 }), right: iron('right', 'Iron from the right', { wind: CHOW.tick, mul: 0.38 }), elbow: iron('elbow', 'Elbows and irons', { row: true, mul: 0.23 }),
   drop: iron('drop', 'Out of the top bunk', { does: 'dodge', from: [0, 60], wind: CHOW.swings, recover: 0.2, mul: 0.75, reach: 1.45, arc: 360, lunge: 0, knock: 4, heavy: true, lock: 0.2 }),
 };
 
@@ -165,7 +165,7 @@ export class Chow implements Mind {
 }
 export const chowKind = (o: ChowSetup, made?: (m: Chow) => void): OwnKind => ({
   id: 'chow', family: 'gang', name: 'Chow', zh: '', levels: [1, 20], outline: 'Small, grey hair in a knot, an iron as long as her forearm in either hand.', asks: 'Elbows in. The point goes where a wide cut sticks.',
-  hp: 9.7, speed: CHOW.pace[0], keep: 0.9, poise: 1000, radius: 0.32, height: 1.55, elite: true, attacks: Object.values(IRONS) as Attack[],
+  hp: 12, speed: CHOW.pace[0], keep: 0.9, poise: 1000, radius: 0.32, height: 1.55, elite: true, attacks: Object.values(IRONS) as Attack[],
   mind: (f: Foe, b: Grip) => { const m = new Chow(f, b, o); made?.(m); return m; },
 } as unknown as OwnKind);
 /** Chow, there; `foe.wake()` begins it. The hall's `boxes()` have to stand before the ground is felt */
