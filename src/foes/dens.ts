@@ -32,7 +32,7 @@ export interface Den {
   passive?: boolean;
   /** Delay after a clear, in fight seconds. Never refill on top of the player. */
   respawn?: number;
-  /** They come back only while he cannot see it: nobody stands there from one picture to the next. */
+  /** They come back only while he cannot see it: nobody stands there from one picture to the next. From `SEEN` m on he may: a place he walks towards is not empty when he gets there. */
   unseen?: boolean;
   /** Wait for an entrance that can dispatch the whole party. */
   reinforce?: boolean;
@@ -54,6 +54,9 @@ interface Camp {
   dead: Set<number>; deadAt: number; left: Map<number, number>;
   first: boolean; engage: boolean; retryAt: number;
 }
+
+/** m: a man who appears farther off than this is a few dots in the picture */
+const SEEN = 45;
 
 export class Dens {
   /** ground where nobody fights him: no camp wakes while he stands there, and whoever followed him turns back */
@@ -159,7 +162,7 @@ export class Dens {
       if (den.once || far === 0 || f.time - clearedAt < (den.respawn ?? FOES.respawn)) return false;
       const h = f.hero.pos, near = (p: Vec) => Math.hypot(h.x - p.x, h.y - p.y, h.z - p.z) <= 3;
       if (den.callAt && (near(den.callAt) || !f.ready(den.callAt))) return false;
-      if (den.foes.some((x) => near(x.at)) || (den.unseen && den.foes.some((x) => f.seesAt(x.at)))) return false;
+      if (den.foes.some((x) => near(x.at)) || (den.unseen && den.foes.some((x) => Math.hypot(h.x - x.at.x, h.y - x.at.y, h.z - x.at.z) < SEEN && f.seesAt(x.at)))) return false;
     }
     return den.foes.every((x) => f.ready(x.at) && (!first || !x.from || f.ready(x.from)));
   }
