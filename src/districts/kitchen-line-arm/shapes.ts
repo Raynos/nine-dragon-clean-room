@@ -6,9 +6,9 @@ import type { Block } from '../../look/kit/block';
 import { facade } from '../../look/street/dress';
 import { streetShapes } from '../../look/street/look';
 import type { Shapes } from '../../zone/city/shapes';
-import { Paving, RUST, WALL } from '../kitchen-line/again';
+import { Paving, railSolid, RUST, WALL } from '../kitchen-line/again';
 import { beside, FOOT, TERRACE, WALK } from './card';
-import { FRONTS, PLAN } from './plan';
+import { FRONTS, NOTCH, PLAN } from './plan';
 import { CARTS, EDGE, out, ROWS, SEATS, STANDS, TABLES } from './where';
 
 const DEG = 180 / Math.PI;
@@ -49,5 +49,5 @@ export const shapes: Shapes = () => {
     ...STANDS.map((s) => { const [x, , z] = out(s, 0, 0.5); return box(x, TERRACE + 0.5, z, s.wide / 2, 0.5, 0.5, s.turn / DEG); }), ...TABLES.map((q) => box(q.x, TERRACE + 0.4, q.z, 0.36, 0.4, 0.36, 0)),
     ...FRONTS.map((f) => { const dx = f.right[0] - f.left[0], dz = f.right[1] - f.left[1], l = Math.hypot(dx, dz); return box((f.left[0] + f.right[0]) / 2 + dz / l * 1.8, (FOOT + f.top) / 2, (f.left[1] + f.right[1]) / 2 - dx / l * 1.8, l / 2, (f.top - FOOT) / 2, 1.8, Math.atan2(-dz, dx)); }),
   ];
-  return { look, lamps, prints, solids, ground: { solids: [...floor.solids, ...own] } };
+  return { look, lamps, prints, solids, ground: { solids: [...floor.solids, railSolid(NOTCH, FOOT), ...own] } };
 };

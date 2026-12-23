@@ -4,7 +4,7 @@ import type { Block } from '../../look/kit/block';
 import { facade } from '../../look/street/dress';
 import { streetShapes } from '../../look/street/look';
 import type { Shapes } from '../../zone/city/shapes';
-import { again, Paving, ROOF, RUST, STAINED, WALL } from './again';
+import { again, Paving, railSolid, ROOF, RUST, STAINED, WALL } from './again';
 import bodies from './bodies.json';
 import { FOOT } from './card';
 import { PLAN, TOPS } from './plan';
@@ -93,5 +93,5 @@ export const shapes: Shapes = () => {
   // (the gate's east wall stands 1.1 m further in than in the city's file of 910b377b: so it is drawn since then)
   const gate = { x: -165.12, y: FOOT + 2.5, z: -10.4, hx: 4.6, hy: 2.6, hz: 0.68, rot: { x: 0, y: Math.sin(65 * RAD / 2), z: 0, w: Math.cos(65 * RAD / 2) }, tone: 'wall' as const };
   const north = NORTH.map((f) => { const h = f.turn * RAD / 2; return { x: f.x + Math.sin(h * 2) * 0.17, y: FOOT + 1.8, z: f.z + Math.cos(h * 2) * 0.17, hx: 1.82, hy: 1.8, hz: 0.17, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }; });
-  return { look, lamps, prints, solids, ground: { solids: [...floor.solids, ...stalls, ...houses, ...north, gate, tapSolid, ...stationSolids()] } };
+  return { look, lamps, prints, solids, ground: { solids: [...floor.solids, ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => railSolid(f, FOOT)), ...stalls, ...houses, ...north, gate, tapSolid, ...stationSolids()] } };
 };

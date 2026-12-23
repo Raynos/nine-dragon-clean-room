@@ -29,6 +29,10 @@ export class Paving {
     for (let i = 0; i + 1 < at.length; i++) this.quad([at[i]![0], at[i]![1], at[i + 1]![1], at[i + 1]![0]], y);
   }
 }
+/** the body of a railing the city doesn't have: the street kit only draws it, and he ran through */
+export function railSolid({ left, right }: { left: V2; right: V2 }, y: number): Solid {
+  const dx = right[0] - left[0], dz = right[1] - left[1], h = Math.atan2(-dz, dx) / 2; return { tone: 'wall', x: (left[0] + right[0]) / 2, y: y + 0.55, z: (left[1] + right[1]) / 2, hx: Math.hypot(dx, dz) / 2, hy: 0.55, hz: 0.06, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) } };
+}
 /** a bar from one end to the other: four sides, and its ends */
 function bar(b: Block, [, x0, y0, z0, x1, y1, z1, up, across, yaw, steel]: readonly number[]): void {
   const d = [x1! - x0!, y1! - y0!, z1! - z0!] as const, l = Math.hypot(...d), flat = Math.hypot(d[0], d[2]), t = yaw! * RAD, k = across! / 2, h = up! / 2, paint = steel ? RUST : STAINED; if (l < 0.05) return;

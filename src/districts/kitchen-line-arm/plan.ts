@@ -8,4 +8,6 @@ const HOUSES: readonly (readonly [from: number, to: number, high: number, sells?
 ];
 const BACK = -5.3;
 export const FRONTS: readonly Front[] = HOUSES.map(([from, to, high, sells], i) => { const l = beside(to, BACK), r = beside(from, BACK); return { id: `cliff ${i + 1}`, left: [l.x, l.z], right: [r.x, r.z], foot: [FOOT, FOOT], top: FOOT + high, deep: 3, doors: [], ground: sells ? 'shops' : 'homes', ...(sells ? { sells } : {}) } satisfies Front; });
-export const PLAN: StreetPlan = { id: 'kitchen-line-arm', seed: 4111, way: WALK.slice(0, 3).map(([x, z]) => ({ at: [x, FOOT, z], free: 7.4 })), fronts: [...FRONTS] };
+/** the open notch between the terrace and the square: the terrace's side of it */
+export const NOTCH: Front = { id: 'notch', kind: 'rail', left: [-179.4, 24.3], right: [-169.9, 28.5], foot: [FOOT, FOOT], top: FOOT, deep: 0, doors: [] };
+export const PLAN: StreetPlan = { id: 'kitchen-line-arm', seed: 4111, way: WALK.slice(0, 3).map(([x, z]) => ({ at: [x, FOOT, z], free: 7.4 })), fronts: [...FRONTS, NOTCH] };
