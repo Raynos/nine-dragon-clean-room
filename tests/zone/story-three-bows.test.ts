@@ -60,7 +60,7 @@ for (const how of ['open', 'shut'] as const) it(`is fought on the landing by tho
 
 for (const how of ['open', 'shut'] as const) it(`has somebody at the street door when he comes back: ${how}`, async () => {
   const over = [...M9.over, { id: ID, how: 'done' }], { run, cues, hero, use, walk, go } = await place({ over: structuredClone(over), chose: { [`${ID}.door`]: how } }), who = how === 'open' ? 'brides-mother' : 'groom-cooks';
-  await walk(-17.4, 124.6); await go(0.5); expect(run.cast.has(who)).toBe(true); expect(run.cast.has(how === 'open' ? 'groom-cooks' : 'brides-mother')).toBe(false); expect(cues).toContain('passing-by');
+  await walk(-17.4, 124.6); await go(0.5); expect(run.cast.has(who)).toBe(true); expect(run.cast.get(who).pos.y).toBeCloseTo(STREET, 1); if (how === 'shut') expect(run.cast.get('groom').pos.y).toBeCloseTo(STREET, 1); expect(run.cast.has(how === 'open' ? 'groom-cooks' : 'brides-mother')).toBe(false); expect(cues).toContain('passing-by');
   await walk(-17.6, 125.7); await use('Go up'); expect(hero.pos.y).toBeCloseTo(FLOOR, 0); expect(run.cast.has(who)).toBe(false); expect(run.cast.has('bride')).toBe(false);
 }, 30000);
 

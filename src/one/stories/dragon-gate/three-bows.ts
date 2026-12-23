@@ -138,9 +138,9 @@ const chosen = (t: Tools): string | null => t.o.visit.quests.chose(ID, 'door') ?
 const WEEK: Vec = { x: -17.9, y: DOOR.y, z: 123.7 };
 function week(t: Tools, on: boolean): void {
   const it = things.get(t)!, { cast } = t, open = chosen(t) === 'open', { x, z } = WEEK; it.chair.visible = it.dish.visible = on && open; it.plates.visible = on && !open; if (!on) return;
-  if (open) { cast.put('brides-mother', { x, z, facing: OUT, sits: 0.46 }).bears = 'before'; const y = cast.floor(x, z, DOOR.y); it.chair.position.set(x, y, z); it.dish.position.set(x + 0.24, y + 0.6, z); }
+  if (open) { const y = cast.floor(x, z, DOOR.y); /* (said, or he looks for it where she stood last: on the landing) */ cast.put('brides-mother', { x, y, z, facing: OUT, sits: 0.46 }).bears = 'before'; it.chair.position.set(x, y, z); it.dish.position.set(x + 0.24, y + 0.6, z); }
   // (it is his line, whichever of the two bodies says it: it is heard from where the first one is)
-  else { cast.get('groom').put(x, z, OUT); cast.put('groom-cooks', { x, z, facing: OUT }).bears = 'before'; it.plates.position.set(x + 0.68, cast.floor(x + 0.68, z, DOOR.y), z); }
+  else { const y = cast.floor(x, z, DOOR.y), first = cast.get('groom'); first.put(x, z, OUT); first.pos.y = y; cast.put('groom-cooks', { x, y, z, facing: OUT }).bears = 'before'; it.plates.position.set(x + 0.68, cast.floor(x + 0.68, z, DOOR.y), z); }
 }
 /** who and what stands there: only while he is in it, for otherwise they would stand in the sky */
 function dress(t: Tools): void {
