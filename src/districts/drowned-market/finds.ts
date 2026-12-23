@@ -2,12 +2,21 @@
 import type { Gambling } from '../../life/table-look';
 import type { Finds } from '../../zone/finds';
 import { card } from './card';
-import { facing, round, toCity } from './where';
+import { ROOFS, SLAB } from './hooks';
+import { BRIDGE, RING, facing, round, toCity } from './where';
 
+/** on the roof of a low house of the ring, `deep` metres behind its front */
+const roof = ([deg, high]: readonly [number, number], deep: number) => { const [x, z] = round(deg + 1.7, RING.front + deep); return { on: { at: toCity(x, RING.y + high + SLAB + .05, z), facing: facing(deg + 180) } }; };
 export const finds: Finds = {
-  views: [],
+  views: [{ id: 'bridge', name: 'The bridge', on: card.spots.view!, from: facing(BRIDGE.deg + 125), to: facing(BRIDGE.deg + 55), shows: 70, down: .3 }],
   // under the foot of the stair, in the water, where one comes down and has it behind him
-  hidden: [{ id: 'stair', look: 'satchel', on: card.spots['find 1']!, holds: { pockets: 6 } }],
+  hidden: [{ id: 'stair', look: 'satchel', on: card.spots['find 1']!, holds: { pockets: 6 } },
+    // behind a pillar of the hall, and by the flood gate
+    { id: 'pillar', look: 'bundle', paint: 'red', on: card.spots['find 2']!, holds: { pockets: 6 } }, { id: 'flood-gate', look: 'kitbag', paint: 'olive', on: card.spots['find 3']!, holds: { base: 'roof-boots', grade: 2 } },
+    // on the ring: at the back of the blind yard, at the shut stair, and in the passage to the bridge
+    { id: 'yard', look: 'valise', paint: 'green', on: card.spots['find 4']!, holds: { pockets: 7 } }, { id: 'shut-stair', look: 'cane-case', on: card.spots['find 5']!, holds: { pockets: 6 } }, { id: 'passage', look: 'suitcase', paint: 'brown', on: card.spots['find 6']!, holds: { pockets: 5 } },
+    // by his line: on the lowest roof, and on the high one across the hall
+    { id: 'low-roof', look: 'parcels', ...roof(ROOFS.low, 3), holds: { pockets: 8 } }, { id: 'far-roof', look: 'iron-chest', ...roof(ROOFS.far, 2.6), holds: { base: 'plate-coat', grade: 3 } }],
 };
 /** in the blind yard across the ring from the bridge, dry under its net: the open side, its +x, is to the street */
 const YARD = -95.6, [x, z] = round(YARD, 35.2);

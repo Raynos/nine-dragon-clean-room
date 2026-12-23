@@ -5,6 +5,7 @@ import type { Set4 } from '../../one/m4/build';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, PINK, TEAL, WARM, awning, balcony, cooler, hangSign, lantern, neonSign, pipes, shop, shutFront, wallWith, window, type Hole } from '../../look/parts/parts';
+import { SLAB } from './hooks';
 import { HOMES, RING, isOpen, round } from './where';
 
 const WIDE = 4.2, FLOOR = 3.6, UP = 3.4;
@@ -26,7 +27,7 @@ export function home(s: Set4, deg: number, high: number, seed: number): void {
   shape.at([w - 0.1, 0, 0.02], 0, () => pipes(shape, { from: 0, to: high, count: 2, radius: 0.05 }));
   if (open) shape.at([-w - 0.1, 3.5, 0.35], 0, () => hangSign(shape, WORDS[seed % WORDS.length]!, { size: 0.8, colour: seed % 3 ? TEAL : PINK, power: 9 }));
   // (the roof of a low block: its edge, and a tank)
-  shape.box([-w, high, -5], [w, high + 0.12, 0.12], P.cast); if (high < 15 && r(99) < 0.6) shape.tube([[0.6, high + 0.1, -2], [0.6, high + 1.6, -2]], 0.65, P.iron, 14, true); if (r(98) < 0.5) shape.at([-1, high + 0.12, -1.2], 90, () => cooler(shape));
+  const slab = high < 15 ? SLAB : 0.12; /* (up to where the city's house ends, on which he stands) */ shape.box([-w, high, -5], [w, high + slab, 0.12], P.cast); if (high < 15 && r(99) < 0.6) shape.tube([[0.6, high + 0.1, -2], [0.6, high + 1.6, -2]], 0.65, P.iron, 14, true); if (r(98) < 0.5) shape.at([-1, high + slab, -1.2], 90, () => cooler(shape));
 }
 /** nets hung to dry from pier to pier over the gallery, with floats: they close the sight upwards here and there */
 function net(s: Set4, deg: number, y: number, seed: number): void {
