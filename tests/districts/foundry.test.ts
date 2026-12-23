@@ -16,7 +16,7 @@ test('the melt comes down the channel, stays while it runs and has cooled before
   expect(burns(CHANNEL.from + 3, 1)).toBe(false);
 });
 test('nobody stands or walks in what is solid or in the melt, and the grille lies free beside the channel', () => {
-  const own = solidsOf(), at = [...people.stands.map((p) => ({ id: p.id, ...p.at })), ...people.rounds.flatMap((r) => r.along.map((p) => ({ id: r.id, ...p })))];
+  const own = /* (not the floor he stands on) */ solidsOf().filter((b) => b.y + b.hy > FLOOR), at = [...people.stands.map((p) => ({ id: p.id, ...p.at })), ...people.rounds.flatMap((r) => r.along.map((p) => ({ id: r.id, ...p })))];
   const hit = (p: { x: number; z: number }, by = .25) => own.some((b) => { const c = Math.cos(b.yaw), s = Math.sin(b.yaw), x = p.x - b.x, z = p.z - b.z; return Math.abs(x * c - z * s) < b.hx + by && Math.abs(x * s + z * c) < b.hz + by; });
   at.push(...Object.entries(card.spots).filter(([id]) => id !== 'plate').map(([id, m]) => ({ id, ...m.at })), ...zone.camps.flatMap((c) => c.bands.flat().map((f) => ({ id: f.own!.id, ...f.at }))));
   expect(at.filter((p) => hit(p)).map((p) => p.id)).toEqual([]);
@@ -47,4 +47,8 @@ test('nobody jumps over the railing at the bend: behind it is a ledge he would b
   const high = solidsOf().filter((o) => o.y - o.hy < FLOOR + .1 && o.y + o.hy > FLOOR + 6), holds = (x: number, z: number): boolean => high.some((o) => { const c = Math.cos(o.yaw), n = Math.sin(o.yaw), dx = x - o.x, dz = z - o.z; return Math.abs(dx * c - dz * n) < o.hx && Math.abs(dx * n + dz * c) < o.hz; });
   // straight out from the street, every quarter of a metre: each way crosses something high
   for (let s = OPEN.from; s <= OPEN.to; s += .25) { let held = false; for (let q = OPEN.q - 1; q < OPEN.q + 1 && !held; q += .04) { const [x, , z] = spot(s, q); held = holds(x, z); } expect(held, `at ${s}`).toBe(true); }
+});
+test('the paving bears him everywhere, over the slits between the decks of the city as well', () => {
+  const floors = solidsOf().filter((o) => Math.abs(o.y + o.hy - (FLOOR - .03)) < .001);
+  for (let s = 2; s < 88; s += .5) for (let q = -6; q <= 6; q += 1) { const [x, , z] = spot(s, q); expect(floors.some((o) => { const c = Math.cos(o.yaw), n = Math.sin(o.yaw), dx = x - o.x, dz = z - o.z; return Math.abs(dx * c - dz * n) < o.hx && Math.abs(dx * n + dz * c) < o.hz; }), `at ${s}, ${q}`).toBe(true); }
 });

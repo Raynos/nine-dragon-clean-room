@@ -1,5 +1,5 @@
 // What there is to do in the Foundry's first street: the cutting crew, who cut up at the bend what comes through the gate and let nobody by; a smith, two
-// contracts, three things to find and a place at the railing to look from.
+// contracts and three things to find.
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
@@ -13,8 +13,8 @@ const at = (s: number, q: number) => { const [x, y, z] = spot(s, q, .05); return
 /** he comes down the street from the north */
 const man = (id: string, s: number, q: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(s, q), facing: (south(s) + 180) * Math.PI / 180 });
 export const finds: Finds = {
-  // over the railing at the bend, up the river's gap and down it
-  views: [{ id: 'river-rail', name: 'Over the river', on: spots.view!, from: spots.view!.facing - .9, to: spots.view!.facing + .9, shows: 60, down: .2 }],
+  // (no view: rock and roofs stand round the whole street, and a telescope would look at a wall)
+  views: [],
   hidden: [
     // behind the furnace; between the coke and the railing; and by the last ladle
     { id: 'furnace', look: 'kitbag', paint: 'olive', on: spots['find 1']!, holds: { pockets: 7 } }, { id: 'railing', look: 'satchel', on: spots['find 2']!, holds: { pockets: 9 } }, { id: 'ladle', look: 'red-chest', on: spots['find 3']!, holds: { base: 'step-boots', grade: 3 } },

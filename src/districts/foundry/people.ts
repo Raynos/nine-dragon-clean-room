@@ -16,12 +16,12 @@ export const people: { stands: readonly Stands[]; rounds: readonly Round[] } = {
     stand('waits-for-bars', 47.4, 5.2, EAST, 'haggles', 'customer', CARRIER), stand('sells-bars', 47.6, 6.4, WEST, 'tells', 'vendor', FOUNDER), stand('west-smith', 38.4, -5.6, EAST, 'calls', 'vendor', FOUNDER),
     // (the noon meal, on what lies about)
     stand('eats', 41.6, 4.9, GATE, 'eat', 'watcher', FOUNDER), stand('eats-too', 40.6, 4.7, SOUTH, 'bowl', 'watcher', CARRIER),
-    // at the edge over the river, and where the castings cool
+    // at the slag's railing, and where the castings cool
     stand('looks-down', 63.6, 12.6, EAST, 'rail', 'watcher', FOUNDER), stand('turns-bars', 82.6, 3.6, EAST, 'over', 'watcher', FOUNDER),
   ],
   rounds: [
-    { id: 'brings-moulds', along: way(28, 57, 3.4), carries: 'crate', pace: 1.05, stops: [{ at: 0, secs: 7 }, { at: 4, secs: 8 }], wears: FOUNDER },
+    { id: 'brings-moulds', along: way(28, 57, 3.4), carries: 'parcel', pace: 1.05, stops: [{ at: 0, secs: 7 }, { at: 4, secs: 8 }], wears: FOUNDER },
     { id: 'brings-coke', along: way(54, 31, -5.1), carries: 'sack', pace: .95, stops: [{ at: 0, secs: 8 }, { at: 4, secs: 9 }], wears: CARRIER },
-    { id: 'brings-bars', along: way(29, 54, 4.4), carries: 'crate', pace: 1.15, stops: [{ at: 0, secs: 9 }, { at: 5, secs: 6 }], wears: CARRIER },
+    { id: 'brings-bars', along: way(29, 54, 4.4), carries: 'parcel', pace: 1.15, stops: [{ at: 0, secs: 9 }, { at: 5, secs: 6 }], wears: CARRIER },
   ],
 };

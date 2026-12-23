@@ -5,6 +5,7 @@ import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { overWay } from '../../look/street/over-way';
 import type { Shapes } from '../../zone/city/shapes';
 import { USUAL, colour } from './beat';
+import { RACK, bricked, overhead, slag } from './bend';
 import { rail } from '../../look/parts/parts';
 import { hall, hallShade, hallSolids, inHall } from './hall';
 import { BED, CHANNEL, COOLING, DEEP, FLOOR, FURNACE, GLOWS, GRILLE, HAMMER, OPEN, PIECE, PLATE, PLATES, SHOPS, TAP, south, spot } from './where';
@@ -25,7 +26,7 @@ function side(s: Shape, a: number, b: number, q: number, y0: number, y1: number,
 /** the paving, darker where the melt has spat for sixty years, and a gutter of slabs before each row */
 function floor(wet: Shape): void {
   const { q, half, kerb } = CHANNEL, w = q - half - kerb, e = q + half + kerb, { from, to } = PIECE, g = GRILLE, g0 = g.s - g.half, g1 = g.s + g.half;
-  ribbon(wet, from, to, -8.4, -6.2, 0, SLAB); ribbon(wet, from, OPEN.from, 6.2, 8.4, 0, SLAB); ribbon(wet, OPEN.from, OPEN.to, 6.2, OPEN.q + .3, 0, SLAB); ribbon(wet, OPEN.to, to, 6.2, 8.4, 0, SLAB); ribbon(wet, from, to, -6.2, w - .9, 0, PAVING); ribbon(wet, from, to, w - .9, e + .9, 0, CHAR);
+  ribbon(wet, from, to, -8.4, -6.2, 0, SLAB); ribbon(wet, from, OPEN.from, 6.2, 8.4, 0, SLAB); ribbon(wet, OPEN.from, OPEN.to, 6.2, OPEN.q + .3, 0, SLAB); ribbon(wet, OPEN.to, to, 6.2, 8.4, 0, SLAB); /* (and beside the last shop before it, out to the railing) */ ribbon(wet, OPEN.from - 1.3, OPEN.from, 8.4, OPEN.q + .3, 0, SLAB); ribbon(wet, from, to, -6.2, w - .9, 0, PAVING); ribbon(wet, from, to, w - .9, e + .9, 0, CHAR);
   ribbon(wet, from, to, e + .9, g.q - g.half, 0, PAVING); ribbon(wet, from, to, g.q + g.half, 6.2, 0, PAVING); ribbon(wet, from, g0, g.q - g.half, g.q + g.half, 0, PAVING); ribbon(wet, g1, to, g.q - g.half, g.q + g.half, 0, PAVING);
 }
 /** the channel's two kerbs and its bottom. The melt in it is a mesh of its own (melt.ts) */
@@ -76,7 +77,7 @@ function cooling(s: Shape): void {
     s.lamp({ at: [0, 1, 0], colour: [1, .26, .06], power: 58, reach: 12, kind: 'lamp' });
   }));
 }
-/** the railing over the river, at the bend. Above it, unseen, it holds whoever jumps at it: behind it is a ledge of rock where he would be stuck */
+/** the railing before the slag, at the bend. Above it, unseen, it holds whoever jumps at it: behind it is a ledge of rock where he would be stuck */
 const HOLDS = 9;
 const EDGE = steps(OPEN.from - 3.6, OPEN.to + 1.2, 3.6);
 
@@ -87,11 +88,14 @@ function gaps(s: Shape): void { for (const g of GAPS) s.at([g.x, FLOOR, g.z], g.
 /** what of ours one bumps into or stands on: the shops are the city's own */
 export function solidsOf(): Flat[] {
   const { q, half, kerb, high, from, to } = CHANNEL, out: Flat[] = [], at = steps(from, to, 2.8);
+  // (The city's decks turn with the street and leave slits between them, wedges up to half a metre wide. What is paved bears him everywhere: a floor of short pieces, level with theirs)
+  const paved = steps(1, PIECE.to + 1, 2); for (let i = 1; i < paved.length; i++) { const m = (paved[i - 1]! + paved[i]!) / 2, e = m > OPEN.from - 1.3 && m < OPEN.to ? OPEN.q + .3 : 7; out.push(flat(m, (e - 7) / 2, 1.35, (e + 7) / 2, -.5, -.03)); }
   // (the kerbs lie in short pieces, since the street bends)
   for (let i = 1; i < at.length; i++) { const m = (at[i - 1]! + at[i]!) / 2, l = (at[i]! - at[i - 1]!) / 2 + .03; for (const k of [-1, 1]) out.push(flat(m, q + k * (half + kerb / 2), l, kerb / 2, 0, high)); }
   for (const u of PLATES) out.push(flat(u, q, PLATE.half, PLATE.over - .5, PLATE.high - .06, PLATE.high), flat(u, q - PLATE.over + .25, PLATE.half, .25, 0, .2), flat(u, q + PLATE.over - .25, PLATE.half, .25, 0, .2));
   out.push(flat(FURNACE.s, FURNACE.q, FURNACE.r, FURNACE.r, 0, FURNACE.high), flat((BED.from + BED.to) / 2, (BED.q0 + BED.q1) / 2, (BED.to - BED.from) / 2 + .1, (BED.q1 - BED.q0) / 2 + .1, 0, .26));
   out.push(flat(TAP.s, TAP.q, .1, .1, 0, 1));
+  for (const o of SHOPS) if (o.kind === 'bricked') { const a = o.turn * Math.PI / 180, d = DEEP / 2 + RACK.out / 2 + .02; out.push({ x: o.x + Math.sin(a) * d + Math.cos(a) * RACK.x, y: FLOOR + RACK.high / 2, z: o.z + Math.cos(a) * d - Math.sin(a) * RACK.x, hx: RACK.half + .1, hy: RACK.high / 2, hz: RACK.out / 2 + .04, yaw: a }); }
   out.push(...hallSolids(), ...GAPS.map((g) => ({ x: g.x, y: FLOOR + g.high / 2, z: g.z, hx: g.half, hy: g.high / 2, hz: .1, yaw: g.turn * Math.PI / 180 })));
   for (const [u, k, turn] of COOLING) { const b = flat(u, k, 1.25, 1.05, 0, .27); out.push({ ...b, yaw: b.yaw + turn * Math.PI / 180 }); }
   for (let i = 1; i < EDGE.length; i++) { const [ax, , az] = spot(EDGE[i - 1]!, OPEN.q), [bx, , bz] = spot(EDGE[i]!, OPEN.q); out.push({ x: (ax + bx) / 2, y: FLOOR + HOLDS / 2, z: (az + bz) / 2, hx: .06, hy: HOLDS / 2, hz: Math.hypot(bx - ax, bz - az) / 2 + .1, yaw: Math.atan2(bx - ax, bz - az) }); }
@@ -105,7 +109,7 @@ const bodies = (): Flat[] => SHOPS.map((o) => { const a = o.turn * Math.PI / 180
 export const shapes: Shapes = () => {
   const b = new Block({ ground: FLOOR }), s = b.walls, wet = new Shape(); for (const g of GLOWS) s.lamp({ at: spot(g.s, g.q, 1.5), colour: colour(.6), power: g.power * USUAL, reach: 13, kind: 'lamp' });
   floor(wet); channel(s); furnace(s); tapLever(s); bed(s); grille(s); about(s); cooling(s); hall(s, wet); gaps(s); rail(s, EDGE.map((u) => spot(u, OPEN.q)), { paint: RUST });
-  SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => works(s, o, i + 3)); });
+  SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => works(s, o, i + 3, bricked)); }); overhead(s); slag(s);
   const own = solidsOf(), shade = [...own.filter((q) => q.hx * q.hz > .4), ...bodies(), ...hallShade()];
   const lens = overWay([s], shade, [...[2.5, 8, 14, 20].map((z) => inHall(3.8, z)), ...[27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 86].map((u) => spot(u, 1))].map((at) => ({ at, free: 6 })));
   return { look: { shapes: { foundry: s }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, rock: b.rock, wet, lens }, lamps: s.lamps, prints: [], solids: shade, ground: { solids: own.map(stops) } };

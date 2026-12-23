@@ -29,6 +29,6 @@ export const card: Card = {
   // the plain city's stalls, signs and awnings in this piece
   unpainted: [{ min: { x: -88, y: DECK - .1, z: 78 }, max: { x: -46, y: DECK + 19, z: 107 } }, { min: { x: -92, y: DECK - .1, z: 106.6 }, max: { x: -46, y: DECK + 14, z: 162.6 } }],
   spots: { gate: hallMark(3.8, 4.4, 180), yard: hallMark(3.8, 21, 180), 'lo-door': hallMark(10.4, 5.6, 90), stop: hallMark(2.2, 22.6, 0), head: mark(26.5, .8), channel: mark(35, 1), plate: mark(36.2, -1.2, -90), grille: mark(37.8, 3, -90), bed: mark(49, .4, -30), cooling: mark(70, 1, 0), end: mark(86, .6, 180),
-    smith: mark(42.7, 6.9, 90), 'smith-keeper': mark(42.7, 9.25, -90), contract: mark(54.5, 5.2, 90), view: mark(66, 12.4, 90),
+    smith: mark(42.7, 6.9, 90), 'smith-keeper': mark(42.7, 9.25, -90), contract: mark(54.5, 5.2, 90),
     'find 1': mark(30.3, -7.1, -90), 'find 2': mark(59.8, 12.6, 40), 'find 3': mark(86.4, -6.6, -60) },
 };
