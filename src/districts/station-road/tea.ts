@@ -49,7 +49,7 @@ export function tea(s: Shape): void {
   s.at([197.35, F, 18.62], 180, () => pipes(s, { from: 0, to: 3, count: 3, radius: .04 }));
   // two lamps under the flight, and a strip of cloth at the stair's edge that keeps the rain off the guests
   for (const [z, up] of [[14.9, 3.72], [17.6, 2.86]] as const) { s.tube([[200.45, F + up, z], [200.45, F + 2.2, z]], .008, BLACK, 4); turned(s, [200.45, F + 1.98, z], [[.19, 0], [.2, .012], [.15, .09], [.05, .17], [.03, .23], [0, .235]], IRON, 14); turned(s, [200.45, F + 1.96, z], [[0, 0], [.045, .02], [.045, .08]], LIT, 8); s.lamp({ at: [200.6, F + 1.85, z], colour: [1, .76, .44], power: 30, reach: 6.5, kind: 'lamp' }); }
-  s.at([200.92, F + 2.72, 15.6], 90, () => striped(s, 5.4, 1.35, .3, [GREEN_CLOTH, CREAM_CLOTH]));
+  s.at([CLOTH[0], CLOTH[1] - .05, CLOTH[2]], 90, () => striped(s, 5.4, .13, .03, [GREEN_CLOTH, CREAM_CLOTH]));
   // the step down from the hall's landing, and the steps to the road
   s.box([200.76, F - .02, OPENING.z0 + .06], [201.12, F + .22, OPENING.z1 - .06], GRANITE, { bevel: .015 }); for (const z of [OPENING.z0 - .04, OPENING.z1 + .02]) { s.tube([[OPENING.x, F + .44, z], [OPENING.x, F + 1.5, z]], .03, IRON, 6, true); ball(s, [OPENING.x, F + 1.52, z], .045, BRASS, 8); }
   for (let i = 0; i < STEPS.n; i++) s.box([STEPS.x0, F - .96, STEPS.z + i * STEPS.deep], [STEPS.x1, F - (i + 1) * STEPS.rise, STEPS.z + (i + 1) * STEPS.deep], GRANITE, { bevel: .015, skip: 'yz' });
@@ -66,8 +66,10 @@ export const cup = (s: Shape, at: V3): void => { turned(s, at, [[.045, 0], [.062
 const PORCELAIN = plain([.62, .6, .54], { wet: .7, grime: .3 }), TEA_BROWN = plain([.12, .04, .012], { wet: .9 });
 const kettle = (s: Shape, [x, y, z]: V3): void => { turned(s, [x, y, z], [[.1, 0], [.12, .02], [.115, .1], [.07, .15], [.03, .16], [0, .165]], INOX, 14); s.tube([[x + .1, y + .06, z], [x + .17, y + .13, z]], .014, INOX, 6); s.tube([[x - .08, y + .14, z], [x - .06, y + .23, z], [x + .06, y + .23, z], [x + .08, y + .14, z]], .008, BLACK, 5); };
 
-/** The striped cloth over the guests, for the lens alone: from above it hid whoever he fought at the counter */
-export function teaLens(): Solid[] { return [{ x: 201.6, y: TEA.floor + 2.47, z: 15.6, hx: .7, hy: .28, hz: 2.72, tone: 'wall' }]; }
+/** Where the striped cloth over the guests begins, at the edge of the stair (it faces east). The street has it rolled in, with its fringe; the counter's story lets it out by
+ *  day, and she rolls it in before the six come: from above it hid whoever he fought under it */
+export const CLOTH: V3 = [200.92, TEA.floor + 2.72, 15.6];
+export const cloth = (s: Shape): void => striped(s, 5.4, 1.35, .3, [GREEN_CLOTH, CREAM_CLOTH]);
 
 /** the counter, her bench, the crates, and the steps */
 export function teaSolids(): Solid[] {

@@ -6,7 +6,7 @@ import type { Playing } from '../../../../pages/one/types';
 import type { Wear } from '../../../../pages/one/stage';
 import type { Vec } from '../../../core/hook';
 import odds from '../../../districts/station-road/odds.webp';
-import { cup as cupOf, TEA } from '../../../districts/station-road/tea';
+import { CLOTH, cloth, cup as cupOf, TEA } from '../../../districts/station-road/tea';
 import { way } from '../../../foes/field';
 import { OWN } from '../../../foes/kinds';
 import type { OwnKind } from '../../../foes/mind';
@@ -25,7 +25,7 @@ const PI = Math.PI, ID = 'the-odds', { floor: F, top: T } = TEA, EAST = PI / 2, 
 const BOX = at(TEA.wall + 0.01, 15.98, 1.02), W = 0.84, H = 0.78, DEEP = 0.22, DOOR = at(200.15, 15.9), ALTOGETHER = 2.72, A_HAND = 0.3;
 /** on the counter: her tin, and the cup nobody drinks */ const TIN = at(TEA.x + 0.02, 16.72, T), CUP = at(TEA.x + 0.06, 14.47, T);
 /** where she stands: beside the door that is shut, beside the one that is open, and out of their way */ const BY_SHUT = at(200.12, 16.06), BY_OPEN = at(200.2, 15.12), BY_SIDE = at(200.35, 17.75);
-/** from the road past the south end of the hall, and up the steps */ const IN: readonly Vec[] = [{ x: 187.6, y: 250.2, z: 19.9 }, { x: 202.4, y: 250.2, z: 20.9 }, at(202.4, 18.6)];
+/** from the road past the south end of the hall, and up the steps */ const IN: readonly Vec[] = [{ x: 189.4, y: 250.2, z: 19.9 }, { x: 202.4, y: 250.2, z: 20.9 }, at(202.4, 18.6)];
 /** (two at a time, on the first landing over the counter: they have come down from the platform) */ const HEAD = [{ x: 198.75, y: 254.2, z: 18.05 }, { x: 197.95, y: 254.2, z: 17.6 }] as const;
 const OLD: RGB = [0.3, 0.29, 0.28], PLUM: RGB = [0.095, 0.03, 0.05];
 const WEARS: Outfit = { coat: { col: PLUM, trim: [0.2, 0.15, 0.09], hem: 0.42, flare: 0.04, sleeve: 1.35, sash: null, belt: null }, trousers: [0.028, 0.03, 0.036], boots: { col: [0.02, 0.017, 0.015], top: 0.9, sole: 0.012 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: OLD, style: 'bun', grey: 0.6 }, held: null };
@@ -52,7 +52,7 @@ function written([x, y, w, h]: readonly [number, number, number, number], wide: 
   const g = new THREE.PlaneGeometry(wide, wide * h / w), uv = g.getAttribute('uv') as THREE.BufferAttribute; for (let i = 0; i < 4; i++) uv.setXY(i, (x + uv.getX(i) * w) / 1024, 1 - (y + (1 - uv.getY(i)) * h) / 512); const o = new THREE.Mesh(g, m); o.rotation.y = PI; o.receiveShadow = true; return o;
 }
 
-interface Things { box: THREE.Group; door: THREE.Group; slate: THREE.Object3D; slip: THREE.Object3D; /** the other half, from the boss's own pocket: he holds it to the first, then turns it over */ half: THREE.Object3D; back: THREE.Object3D; /** so long already (s); nought: it is in Tao's pocket */ fits: number; tin: THREE.Group; coin: THREE.Group; cup: THREE.Group; rag: THREE.Group; steam: { mesh: THREE.Mesh; time: { value: number } }[];
+interface Things { /** the striped cloth over the guests: how far it is out, 0 to 1, and how far it should be */ cloth: THREE.Group; out: number; wide: number; box: THREE.Group; door: THREE.Group; slate: THREE.Object3D; slip: THREE.Object3D; /** the other half, from the boss's own pocket: he holds it to the first, then turns it over */ half: THREE.Object3D; back: THREE.Object3D; /** so long already (s); nought: it is in Tao's pocket */ fits: number; tin: THREE.Group; coin: THREE.Group; cup: THREE.Group; rag: THREE.Group; steam: { mesh: THREE.Mesh; time: { value: number } }[];
   /** how far the door is open (rad), and how far its upper hinge has given way, 0 to 1 */ open: number; hangs: number; /** how crooked the slip is */ crooked: number; /** the coin on its way, 0 to 1; nought: none */ falls: number; from: Vec; /** she wipes there (z), so long already (s); nought: she doesn't */ wipes: number; wiped: number;
   /** he has put it in, or walked away, a moment ago: Friday comes to him, and he need not come back for it */ now: boolean; read: boolean; nav: Nav | null; /** who is at the door of the six */ takes: number; picture: THREE.Texture | null }
 const things = new WeakMap<Tools, Things>();
@@ -138,7 +138,7 @@ function reaches(t: Tools, side: 'L' | 'R', to: Vec): void {
   const { bones, rig: { id } } = t.cast.get('miss-chau').body, arm = bones[id[`arm${side}`]]!, fore = bones[id[`fore${side}`]]!, hand = bones[id[`hand${side}`]]!; TO.set(to.x, to.y, to.z); arm.getWorldPosition(ELBOW).lerp(TO, 0.5); ELBOW.y -= 0.09; points(arm, fore, ELBOW); points(fore, hand, TO);
 }
 function each(t: Tools, dt: number): void {
-  const it = things.get(t); if (!it?.box.visible) return; const { cast, o: { game, visit } } = t, step = visit.quests.step(ID)?.id ?? null, { line } = game, late = visit.quests.past(ID, 'coin') && friday(t), hers = cast.has('miss-chau');
+  const it = things.get(t); if (!it) return; it.out += Math.max(-dt / 1.1, Math.min(dt / 1.1, it.wide - it.out)); it.cloth.visible = it.out > 0.08; it.cloth.scale.z = Math.max(0.08, it.out); if (!it.box.visible) return; const { cast, o: { game, visit } } = t, step = visit.quests.step(ID)?.id ?? null, { line } = game, late = visit.quests.past(ID, 'coin') && friday(t), hers = cast.has('miss-chau');
   // (she opens it the width of a hand while she says what is in it)
   const shows = step === 'cup' && (line === 'others' || line === 'hundred' || line === 'gentleman'), wide = late ? ALTOGETHER : shows ? A_HAND : 0; it.open += (wide - it.open) * Math.min(1, dt * (late ? 3 : 5));
   if (shows && !it.read) { it.read = true; t.o.mmo.note({ type: 'say', text: says('slate') }); }
@@ -165,12 +165,12 @@ export const story: Story = {
     const half = written([208, 328, 200, 180], 0.2, m), back = written([416, 328, 200, 180], 0.2, m); for (const p of [half, back]) { p.rotation.y = 0; p.visible = false; slip.add(p); } half.position.set(0.186, 0, 0.001); back.position.set(0.215, -0.01, 0.004);
     const lamps = [200.6].flatMap((x) => [14.9, 17.6].map((z) => ({ at: [x, F + 1.85, z] as const, colour: [1, 0.76, 0.44] as const, power: 30, reach: 6.5, kind: 'lamp' as const }))), steam = wear ? [[14.58, 14.16].map((z) => ({ at: [TEA.wall + 0.42, F + 1.05, z] as const, high: 0.55, wide: 0.09, thick: 0.4 })), [{ at: [CUP.x, CUP.y + 0.07, CUP.z] as const, high: 0.42, wide: 0.05, thick: 0.5 }]].map((all) => steamMesh(all, lamps, wear.dirt.noise)) : [];
     for (const s of steam) { s.mesh.visible = false; props.group.add(s.mesh); }
-    things.set(t, { box, door, slate, slip, half, back, fits: 0, tin: props.add(tin, TIN), coin: props.add(coin), cup: props.add(poured, CUP), rag: props.add(rag), steam: steam as Things['steam'], open: 0, hangs: 0, crooked: 0, falls: 0, from: TIN, wipes: 0, wiped: 0, now: false, read: false, nav: null, takes: -1, picture });
+    things.set(t, { cloth: props.add(cloth, { x: CLOTH[0], y: CLOTH[1], z: CLOTH[2] }, EAST), out: t.o.visit.quests.step(ID)?.id === 'night' ? 0 : 1, wide: 1, box, door, slate, slip, half, back, fits: 0, tin: props.add(tin, TIN), coin: props.add(coin), cup: props.add(poured, CUP), rag: props.add(rag), steam: steam as Things['steam'], open: 0, hangs: 0, crooked: 0, falls: 0, from: TIN, wipes: 0, wiped: 0, now: false, read: false, nav: null, takes: -1, picture });
     const mine = { draw: (dt: number) => each(t, dt), stop: () => undefined }; extras.set(t, mine); game.extras.add(mine);
   },
   sets(t, step) {
     const it = things.get(t)!, { cast, o: { visit: { quests } } } = t, there = quests.open(t.quest) || quests.on(ID), late = quests.past(ID, 'coin') && friday(t), beaten = quests.past(ID, 'night');
-    it.box.visible = it.tin.visible = there; it.slip.visible = late; it.cup.visible = late && !beaten; for (const s of it.steam) s.mesh.visible = false; if (!there) return cast.hide('miss-chau'); if (late && !it.now) it.open = ALTOGETHER; it.hangs = beaten ? 1 : step === 'night' ? it.hangs : 0; if (beaten) it.crooked = 0;
+    it.wide = step === 'night' ? 0 : 1; it.box.visible = it.tin.visible = there; it.slip.visible = late; it.cup.visible = late && !beaten; for (const s of it.steam) s.mesh.visible = false; if (!there) return cast.hide('miss-chau'); if (late && !it.now) it.open = ALTOGETHER; it.hangs = beaten ? 1 : step === 'night' ? it.hangs : 0; if (beaten) it.crooked = 0;
     const to = step === 'night' ? BY_SIDE : late ? BY_OPEN : BY_SHUT, now = cast.has('miss-chau') && !it.now, her = now ? cast.get('miss-chau') : cast.put('miss-chau', { ...to, facing: EAST }); if (now && Math.hypot(her.pos.x - to.x, her.pos.z - to.z) > 0.05) her.goes(to.x, to.z, EAST, 1.2); her.bears = 'before';
   },
   /** The slip can be read as long as it hangs there. After mission 7 he has its other half in his pocket, and puts it to the first */

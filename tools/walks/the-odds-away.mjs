@@ -9,7 +9,7 @@ export default [
     const was = await story(w); await w.put(COUNTER, w.WEST); await w.wait(800); if (!(await goes(w, 'away from the counter, to the road', [186, 250.2, 19.5], 3))) return;
     const v = await w.until(async () => (await story(w)).bet === 'none', 6), s = await story(w); w.check('he has put nothing in, and keeps his coins', s.bet === 'none' && s.coins === was.coins, `${was.coins} to ${s.coins}, ${w.text(v)}`);
     await w.wait(8000); const f = await story(w); w.check('it is Friday, and the log sends him back to her', f.step === 'friday' && !f.line, JSON.stringify(f));
-    for (const [x, z] of [[187.6, 19.9], [202.4, 20.9], [202.4, 18.6], [202.2, 15.6]]) await w.e.walk(x, z, 0.6, 12, { flat: true }); let t = await story(w); if (!t.line) await press(w, 'Talk'); t = await hears(w); w.check('she says who comes', t.step === 'night' && t.said.length > 0, JSON.stringify(t));
+    for (const [x, z] of [[189.4, 19.9], [202.4, 20.9], [202.4, 18.6], [202.2, 15.6]]) await w.e.walk(x, z, 0.6, 12, { flat: true }); let t = await story(w); if (!t.line) await press(w, 'Talk'); t = await hears(w); w.check('she says who comes', t.step === 'night' && t.said.length > 0, JSON.stringify(t));
   }],
   ['night', 260, (w) => night(w)],
   ['again', 120, async (w) => { await w.put(COUNTER, w.WEST, 5000); await w.again('at the counter'); const s = await story(w); w.check('it still rests, and no coin of his is in the tin', s.step === 'settle' && s.bet === 'none', JSON.stringify(s)); }],
