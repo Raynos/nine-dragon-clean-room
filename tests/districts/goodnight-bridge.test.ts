@@ -1,4 +1,5 @@
 // Goodnight Bridge: no edge without a railing or a net, the way through is free, a fall through an opening ends in the net, and it costs what it may.
+import { RACK, RACKS } from '../../src/districts/goodnight-bridge/loft-where';
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/goodnight-bridge/card';
 import { ROBE } from '../../src/districts/goodnight-bridge/cart';
@@ -22,8 +23,8 @@ import { faults } from '../../src/look/street/plan';
 type Flat = ReturnType<typeof solidsOf>[number];
 /** the city's own houses, which stay solid under ours: as its file has them (54ab8281, pieces 19471, 19492, 19508 and 19509), and not as where.ts says */
 const HOUSES: Flat[] = [{ x: -53.45, y: 341, z: -54.6, hx: 4.875, hy: 3.25, hz: 3.15 }, { x: -53.75, y: 345.5, z: -67.4, hx: 2.675, hy: 7.75, hz: 3.15 }, { x: -62, y: 341, z: -54.6, hx: 4.8, hy: 3.25, hz: 3.05 }, { x: -62, y: 341, z: -67.4, hx: 4.8, hy: 3.25, hz: 3.05 }];
-/** those in the west, without 19489 and the beam 30672, which the card takes out (19466 to 19470, 19488, 19490, 19491, and the feet of 19504 and 19505) */
-const WEST: Flat[] = [[-95.7, 9.75, 15.5, 1], [-87.5, 6.15, 12.5, 1], [-81.5, 5.35, 6.5, 1], [-75.5, 6.15, 12.5, 1], [-69.1, 6.15, 12.5, 1], [-104, 9.6, 6.5, 1], [-95.95, 9.75, 12.5, -1], [-77.75, 6.15, 6.5, -1], [-69.55, 9.75, 6.5, -1], [-104, 9.6, 6.5, -1]].map(([x, w, h, side]) => ({ x: x!, y: 337.75 + h! / 2, z: MID + side! * 6.4, hx: w! / 2, hy: h! / 2, hz: 3.15 }));
+/** those in the west, without 19489 and the beam 30672, which the card takes out (19466 to 19470, 19488, 19490, 19491, and the north foot of 19504 and 19505. The south one is the stair to the loft, and the houses beside it end at its walls: loft-where.ts) */
+const WEST: Flat[] = [[-95.01, 8.38, 15.5, 1], [-87.5, 6.15, 12.5, 1], [-81.5, 5.35, 6.5, 1], [-75.5, 6.15, 12.5, 1], [-69.1, 6.15, 12.5, 1], [-95.14, 8.12, 12.5, -1], [-77.75, 6.15, 6.5, -1], [-69.55, 9.75, 6.5, -1], [-104, 9.6, 6.5, -1]].map(([x, w, h, side]) => ({ x: x!, y: 337.75 + h! / 2, z: MID + side! * 6.4, hx: w! / 2, hy: h! / 2, hz: 3.15 }));
 /** (the low one in the south is taken out of the city: a room stands there, in `solidsOf`) */
 const CITY: Flat[] = [...HOUSES.slice(1), ...WEST, ...BAYS.map(({ x, side }) => ({ x, y: 339.5, z: MID + side * 6.15, hx: STALL.half, hy: 1.75, hz: 2.3 }))];
 const gap = (b: Flat, x: number, y: number, z: number): number => { if (y + 1.8 < b.y - b.hy || y > b.y + b.hy) return 99; const dx = x - b.x, dz = z - b.z, c = Math.cos(b.yaw ?? 0), s = Math.sin(b.yaw ?? 0); return Math.hypot(Math.max(0, Math.abs(dx * c - dz * s) - b.hx), Math.max(0, Math.abs(dx * s + dz * c) - b.hz)); };
@@ -93,7 +94,7 @@ test('the gangs, the guards on their whole walk, the counters and the finds have
   // (nobody of the street stands or walks in a gang's ground)
   const all = [...people.stands.map((s) => s.at), ...[...people.crowd!.places, ...people.rounds].flatMap(({ along }) => along.flatMap((a, i) => (along[i + 1] ? Array.from({ length: 11 }, (_, k) => ({ x: a.x + (along[i + 1]!.x - a.x) * k / 10, z: a.z + (along[i + 1]!.z - a.z) * k / 10 })) : [a])))]; for (const { box, id } of zone.camps) for (const { x, z } of all) expect(x > box.min.x && x < box.max.x && z > box.min.z && z < box.max.z, `${id}: ${x.toFixed(1)}, ${(z - MID).toFixed(1)}`).toBe(false);
 });
-test('no art piece stands inside a house or a stall', () => { for (const [name, x, q, , up = 0] of HANDS) expect(Math.min(...CITY.map((b) => gap(b, x, DECK + up + .05, MID + q))), `${name} at ${x}, ${q}`).toBeGreaterThan(.1); });
+test('no art piece stands inside a house or a stall', () => { for (const [name, x, q, , up = 0] of HANDS) /* (the chairs on the loft's racks stand on their shelves) */ if (!RACKS.some(([rx, rz]) => Math.abs(x - rx) < RACK.deep / 2 && Math.abs(MID + q - rz) < RACK.half)) expect(Math.min(...CITY.map((b) => gap(b, x, DECK + up + .05, MID + q))), `${name} at ${x}, ${q}`).toBeGreaterThan(.1); });
 test('the people have room where they stand and on their way', () => {
   // (somebody who is at the same place twice a day is not in his own way)
   for (const { id, at, is } of people.stands) { expect(clear(at.x, at.y, at.z), id).toBeGreaterThan(.2); for (const o of people.stands) if (o.id !== id && !(is && o.is === is)) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z), `${id} and ${o.id}`).toBeGreaterThan(.9); }

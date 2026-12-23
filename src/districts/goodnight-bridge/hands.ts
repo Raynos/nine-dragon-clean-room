@@ -11,6 +11,7 @@ import { POSTERS, openPosters } from '../../look/catalogue/posters';
 import { WEST_MARKET, openWestMarket } from '../../look/catalogue/west-market';
 import type { Props } from '../../look/catalogue/catalogue';
 import { Green } from '../../look/green/green';
+import { LOFT_HANDS } from './loft-where';
 import { DECK, MID } from './where';
 
 export type Hand = readonly [name: string, x: number, q: number, turn: number, up?: number];
@@ -36,6 +37,7 @@ export const HANDS: readonly Hand[] = [
   // the yard in the west: hens and pigeons, a pump, the neighbours' shrine, chairs that look down
   ['street-shrine', -90.45, -5.1, E], ['hen-coop', -90.3, -8.1, E], ['pigeon-loft', -81.5, -7.6, W], ['hand-pump', -81.4, -4.3, W], ['buckets', -82.1, -5.1, 0], ['buckets', -81.5, -5.4, 40], ['firewood', -90.7, -6.9, E], ['weighed-tarp', -88, -4.4, 8], ['cane-chair', -87.4, -8.9, N], ['cane-chair', -86.6, -8.8, 168], ['camellia-pot', -90.6, -3.7, 0], ['kumquat-pot', -90.55, -9.3, 0],
   // the street in the west
+  ...LOFT_HANDS,
   ['bicycle', -96.6, 2.92, 0], ['kumquat-pot', -91, 2.85, 0], ['cane-chair', -82.6, 2.9, N], ['cane-chair', -76.6, -2.9, 10], ['camellia-pot', -75.2, -2.85, 0], ['carry-basket', -73.6, 2.85, 0],
 ];
 const SOFT = new Set(['coat', 'weighed-tarp', 'buckets', 'carry-basket', 'poster-stand', 'rope-coils', 'red-robe', 'blue-robe', 'pipa', 'erhus', 'masks', 'stool', 'red-stool', 'mask-red', 'mask-pale', 'mask-jade', 'masks-wall', 'masks-column', 'mask-demon', 'mask-monkey', 'mask-halves', 'mask-old', 'masks-scraps', 'paint-pots', 'stage-weights']);

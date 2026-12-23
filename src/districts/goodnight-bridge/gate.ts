@@ -19,16 +19,16 @@ function tiled(s: Shape, x: number, y: number, hx: number, hz: number, high: num
 }
 interface House { x: number; half: number; from: number; to: number; ceiling: number; over: number; roof: number; /** of the lantern house on its roof. Left out: none */ top?: number }
 /** `RED` is the one at the gap; the one at the west end is painted `paint` and has a flat roof ridge and nothing on it */
-export function gateHouse(b: Block, house: House = GATE, seed = 311, RED: Paint = REDDISH): void {
+export function gateHouse(b: Block, house: House = GATE, seed = 311, RED: Paint = REDDISH, /** its floor and the storey on it are drawn elsewhere (loft.ts) */ hollow = false): void {
   const s = b.walls, { x, half, from, ceiling, over, roof, top } = house;
   // its four feet towards the street, the beams between them, the floor over the street
   for (const k of [-1, 1]) for (const e of [-1, 1]) { const px = x + e * (half + .1), z = MID + k * (from - .12); s.box([px - .24, DECK, z - .24], [px + .24, ceiling, z + .24], RED, { bevel: .04, skip: 'yY' }); s.box([px - .34, DECK, z - .34], [px + .34, DECK + .55, z + .34], STONE, { bevel: .05, skip: 'y' }); for (const h of [1.1, 5.7]) s.box([px - .27, DECK + h, z - .27], [px + .27, DECK + h + .1, z + .27], GOLD, { bevel: .01 });
     s.quad(...([[px, ceiling - 1.3, z - k * .2], [px, ceiling, z - k * 1.6], [px, ceiling, z - k * .2], [px, ceiling, z - k * .2]] as [V3, V3, V3, V3]), RED); }
-  s.box([x - half - .35, ceiling, MID - 9.5], [x + half + .35, over, MID + 9.5], RED, { bevel: .05 }); for (let q = -3; q <= 3; q += 1) s.box([x - half, ceiling - .22, MID + q - .09], [x + half, ceiling, MID + q + .09], DARK, { skip: 'Y' });
+  if (!hollow) s.box([x - half - .35, ceiling, MID - 9.5], [x + half + .35, over, MID + 9.5], RED, { bevel: .05 }); for (let q = -3; q <= 3; q += 1) s.box([x - half, ceiling - .22, MID + q - .09], [x + half, ceiling, MID + q + .09], DARK, { skip: 'Y' });
   for (const e of [-1, 1]) for (let z = -9; z <= 9; z += .75) s.box([x + e * (half + .35) - .05, over - .5, MID + z - .11], [x + e * (half + .35) + .05, over - .28, MID + z + .11], GOLD, { bevel: .015 });
   // two storeys of homes over it, seen from both sides and from the edges; a roof, and the lantern house on it
   const w0 = x - 4.5, w1 = x + 4.5, z0 = MID - 8.8, z1 = MID + 8.8;
-  facade(b, { left: [w1, z1], right: [w1, z0], from: over, top: roof, seed, reach: 1, bare: true }); facade(b, { left: [w0, z0], right: [w0, z1], from: over, top: roof, seed: seed + 6, reach: 1, bare: true }); facade(b, { left: [w0, z1], right: [w1, z1], from: over, top: roof, seed: seed + 12, reach: .8, bare: true }); facade(b, { left: [w1, z0], right: [w0, z0], from: over, top: roof, seed: seed + 20, reach: .8, bare: true });
+  if (!hollow) { facade(b, { left: [w1, z1], right: [w1, z0], from: over, top: roof, seed, reach: 1, bare: true }); facade(b, { left: [w0, z0], right: [w0, z1], from: over, top: roof, seed: seed + 6, reach: 1, bare: true }); facade(b, { left: [w0, z1], right: [w1, z1], from: over, top: roof, seed: seed + 12, reach: .8, bare: true }); facade(b, { left: [w1, z0], right: [w0, z0], from: over, top: roof, seed: seed + 20, reach: .8, bare: true }); }
   tiled(s, x, roof, 5.7, 9.7, 2.2, RED); if (top) { s.box([x - 2.5, roof + .5, MID - 3], [x + 2.5, top, MID + 3], RED, { bevel: .04, skip: 'y' }); tiled(s, x, top, 3.5, 4, 1.7, RED);
   for (const e of [-1, 1]) for (let i = -2; i <= 2; i++) { const pz = MID + i * 1.12; s.box([x + e * 2.5 - .05, roof + 2.4, pz - .46], [x + e * 2.5 + .05, roof + 4.7, pz + .46], DARK, { bevel: .01 }); s.box([x + e * 2.54 - .03, roof + 2.5, pz - .38], [x + e * 2.54 + .03, roof + 4.6, pz + .38], plain([1, .6, .26], { glow: .55 })); for (let y = 2.9; y < 4.6; y += .42) s.box([x + e * 2.58 - .02, roof + y, pz - .4], [x + e * 2.58 + .02, roof + y + .04, pz + .4], DARK); }
   s.lamp({ at: [x + 4, roof + 3.4, MID], colour: [1, .5, .22], power: 70, reach: 13, kind: 'sign' }); }

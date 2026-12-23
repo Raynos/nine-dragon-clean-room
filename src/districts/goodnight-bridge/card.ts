@@ -13,6 +13,7 @@
 //   Sound      wind over an open edge, the deck's hum, the show from below, a saw.
 import type { Card } from '../../zone/city/district';
 import type { Mark } from '../../../pages/one/types';
+import { LOFT_CARVED, LOFT_GONE, loftSpots } from './loft-where';
 import { COVERED, DECK, DRAWN, EAST, MID, NET, NETS, SQUARE, TO, WARD, WARDS, WEST, spot } from './where';
 const RAD = Math.PI / 180, mark = (x: number, q: number, turn: number): Mark => { const [a, y, z] = spot(x, q, .05); return { at: { x: a, y, z }, facing: turn * RAD }; };
 export const card: Card = {
@@ -29,11 +30,12 @@ export const card: Card = {
   // one low house in the west, whose place is the yard, and the bare beam over the street, whose place is the plank way. (The floors are felt anew)
   // and the low house at the gap, which is hollow now: a room (home.ts). All three wide, for a piece is measured by half its diagonal: with too tight a box it is
   // no longer drawn, and still stands there, solid
-  gone: [{ min: { x: -59.4, y: DECK - .1, z: MID + .5 }, max: { x: -47.5, y: 344.45, z: MID + 12.3 } }, { min: { x: -91.9, y: DECK - .1, z: -73.4 }, max: { x: -80, y: 344.45, z: -61.4 } }, { min: { x: -84.2, y: 344.1, z: -65.6 }, max: { x: -75.1, y: 345.3, z: -56.4 } }],
+  // and in the west the plain gate house's south foot with the storey over the street: Tsui's loft
+  carved: LOFT_CARVED, gone: [...LOFT_GONE, { min: { x: -59.4, y: DECK - .1, z: MID + .5 }, max: { x: -47.5, y: 344.45, z: MID + 12.3 } }, { min: { x: -91.9, y: DECK - .1, z: -73.4 }, max: { x: -80, y: 344.45, z: -61.4 } }, { min: { x: -84.2, y: 344.1, z: -65.6 }, max: { x: -75.1, y: 345.3, z: -56.4 } }],
   // the bare city's stalls, beams and signs would stand among ours, some of them in the way
   unpainted: [{ min: { x: DRAWN, y: DECK - .3, z: -72 }, max: { x: TO + .5, y: 392, z: -50 } }],
   // over the railing into a net: meant. Past the net's rim nobody gets (edges.ts)
   leaps: NETS.map(({ side, x0, x1 }) => ({ min: { x: x0, y: DECK - 1.6, z: MID + side * 11.4 - 2 }, max: { x: x1, y: DECK + 3, z: MID + side * 11.4 + 2 } })),
   open: true, stops: { stop: 'Goodnight Bridge' },
-  spots: { stop: mark(-47.6, -2.6, EAST), rise: mark(-46, 0, EAST), gap: mark(-42, 0, SQUARE), edge: mark(-42, 9, SQUARE), hall: mark(-31, 0, EAST), window: mark(-5.6, 8.7, SQUARE), trader: mark(-37.75, -5.6, WEST), 'trader-keeper': mark(-40.05, -5.6, EAST), wards: mark(WARDS.x, -8.9, WARD), east: mark(31, 0, WEST), gate: mark(-62, 0, EAST) },
+  spots: { stop: mark(-47.6, -2.6, EAST), rise: mark(-46, 0, EAST), gap: mark(-42, 0, SQUARE), edge: mark(-42, 9, SQUARE), hall: mark(-31, 0, EAST), window: mark(-5.6, 8.7, SQUARE), trader: mark(-37.75, -5.6, WEST), 'trader-keeper': mark(-40.05, -5.6, EAST), wards: mark(WARDS.x, -8.9, WARD), east: mark(31, 0, WEST), gate: mark(-62, 0, EAST), ...loftSpots },
 };
