@@ -16,13 +16,13 @@ export function measure(way: readonly V3[]): Measure {
   return { on, LONG: way.slice(1).reduce((n, b, i) => n + Math.hypot(b[0] - way[i]![0], b[2] - way[i]![2]), 0) };
 }
 
-const STONE: Paint = { scan: 'paving-slabs', tint: [.62, .6, .6], wet: .8, grime: .55 };
+const STONE: Paint = { scan: 'paving-slabs', tint: [.86, .93, 1.07], wet: .8, grime: .55 };
 /** the paving, from one side of the street (metres across) to the other */
 export function pave(wet: Shape, { on, LONG }: Measure, from: number, to: number): void {
   const N = Math.ceil(LONG / 3); for (let i = 0; i < N; i++) { const [p, q] = [LONG * i / N, LONG * (i + 1) / N], a = on(p, from).at, b = on(q, from).at, c = on(q, to).at, d = on(p, to).at; wet.quad(a, d, c, b, STONE, { normal: [0, 1, 0], uv: [[p, -from], [p, -to], [q, -to], [q, -from]] }); }
 }
 
-export const YARD: Paint = { scan: 'concrete-stained', tint: [.62, .6, .57], wet: .9, grime: 1 }, RIM: Paint = { scan: 'paving-granite', tint: [.85, .85, .85], wet: .8, grime: .9 };
+export const YARD: Paint = { scan: 'concrete-stained', tint: [.84, .87, .95], wet: .9, grime: 1 }, RIM: Paint = { scan: 'paving-granite', tint: [.85, .85, .85], wet: .8, grime: .9 };
 /** a granite kerb's outline */ export const CURB = [[-.11, -.2], [.11, -.2], [.11, .11], [-.09, .11], [-.11, .09]] as const;
 /** the ground beside the street, a hand (HAND, m) higher than the paving: from its granite kerb (metres across) to where it ends. With a floor of its own, for the city's lies lower */
 export const HAND = .1;
@@ -50,5 +50,5 @@ export function yardLamp(s: Shape): void {
   turned(s, [0, 0, 0], [[.16, 0], [.16, .06], [.12, .1], [.1, .42], [.06, .5], [.05, 4.4], [.07, 4.44], [.03, 4.7], [0, 4.74]], IRON, 10);
   s.tube([[0, 4.3, 0], [0, 4.62, .5], [0, 4.7, 1.1], [0, 4.55, 1.5]], .024, IRON, 6, true); s.tube([[0, 3.7, 0], [0, 4.2, .3], [0, 4.63, .7]], .014, IRON, 5);
   turned(s, [0, 4.2, 1.5], [[.34, 0], [.35, .012], [.27, .1], [.09, .22], [.06, .34], [0, .35]], SHADE, 16); turned(s, [0, 4.2, 1.5], [[0, .2], [.09, .19], [.265, .085], [.335, .006]], INNER, 16); turned(s, [0, 4.17, 1.5], [[0, 0], [.04, .01], [.06, .06], [.04, .12], [.02, .16]], BULB, 8);
-  s.lamp({ at: [0, 4.05, 1.5], colour: [1, .72, .42], power: 60, reach: 13, kind: 'lamp' });
+  s.lamp({ at: [0, 4.05, 1.5], colour: [1, .72, .42], power: 48, reach: 12, kind: 'lamp' });
 }

@@ -147,8 +147,64 @@ def plate(number):
     return worn(im, 0.5, (96, 58, 32))
 
 
+def tea():
+    """the lit box in the passage beside the station: tea, that way"""
+    im = Image.new("RGB", (400, 400), (52, 74, 40))
+    ImageDraw.Draw(im).rectangle((14, 14, 385, 385), outline=(230, 214, 150), width=8)
+    text(im, (200, 192), "茶", font("lxgw-wenkai-tc", 700, 300, "茶"), (255, 240, 190), 5, halo=((190, 220, 90), 18))
+    return im
+
+
+def written(d, at, line, px, fill):
+    """one sign after the other, for the font keeps its commas in another file. A comma and a full stop are drawn: they lie low on the left of their square"""
+    for i, c in enumerate(line):
+        x, y = at[0] + (i - (len(line) - 1) / 2) * px, at[1]
+        if c in "，。":
+            x, y, r = x - px * 0.28, y + px * 0.3, px * 0.09
+            if c == "。":
+                d.ellipse((x - r, y - r, x + r, y + r), outline=fill, width=max(2, px // 24))
+            else:
+                d.line([(x + r * 0.6, y - r), (x + r * 0.5, y + r * 0.4), (x - r * 0.6, y + r * 1.7)], fill=fill, width=max(3, px // 14))
+        else:
+            d.text((x, y), c, font=font("lxgw-wenkai-tc", 700, px, c), fill=fill, anchor="mm")
+
+
+def slate(words):
+    """The inside of Miss Chau's cupboard door: chalk on slate. Without words it has been wiped, and one sees that something stood there"""
+    im = worn(Image.new("RGB", (512, 320), (34, 42, 40)), 0.25, (58, 66, 62))
+    ink = Image.new("L", im.size, 0)
+    for line, y, px in (("任濤勝任真。", 112, 82), ("二百。", 226, 92)):
+        written(ImageDraw.Draw(ink), (270, y), line, px, 255)
+    grain = noise(512, 320, 2).point(lambda v: 255 if v > 92 else 70)
+    if words:
+        ink = ImageChops.multiply(ink.filter(ImageFilter.GaussianBlur(0.7)), grain)
+    else:
+        ink = ImageChops.lighter(ink.filter(ImageFilter.GaussianBlur(9)).point(lambda v: v // 5), noise(512, 320, 60).point(lambda v: v // 9))
+    im.paste(Image.new("RGB", im.size, (228, 226, 214)), (0, 0), ink)
+    return im.convert("RGBA")
+
+
+def slip(lines, px, torn, back=False):
+    """a slip of paper, torn down one side: Kang's square hand"""
+    w, h = 200, 180
+    im = worn(Image.new("RGB", (w, h), (222, 204, 160) if not back else (206, 188, 146)), 0.18, (150, 118, 76)).convert("RGBA")
+    for i, line in enumerate(lines):
+        written(ImageDraw.Draw(im), (w / 2, h * (i + 0.5) / len(lines)), line, px, (26, 30, 52, 255))
+    edge, cut = np.cumsum(RND.normal(0, 1.5, h)), Image.new("L", (w, h), 255)
+    for y, e in enumerate(edge - edge.mean()):
+        x = 7 + max(-6.0, min(8.0, e))
+        ImageDraw.Draw(cut).line([(0, y), (x, y)] if torn == "left" else [(w - x, y), (w, y)], fill=0)
+    im.putalpha(cut)
+    return im
+
+
 page = Image.new("RGB", (SIZE, SIZE), (40, 34, 28))
 for im, at in ((name(), (0, 0)), (blade(), (1720, 0)), (clock(), (0, 320)), (poster(False), (540, 320)), (poster(True), (1080, 320)), (mural(), (0, 1100)), (board("拳館", (240, 206, 128), (92, 20, 14)), (640, 1100)), (board("售票", (236, 226, 190), (22, 62, 52)), (640, 1380)), (plate("6"), (640, 1660)), (plate("7"), (920, 1660))):
     page.paste(im, at)
+page.paste(tea(), (1500, 1200))
 page.save(OUT, quality=84, method=6)
+odds = Image.new("RGBA", (1024, 512), (34, 42, 40, 255))
+for im, at in ((slate(True), (0, 0)), (slate(False), (512, 0)), (slip(("康，看門的。", "押一個月工錢。", "不論"), 27, "right"), (0, 328)), (slip(("哪一天。",), 34, "left"), (208, 328)), (slip(("給戲班", "蓋屋頂。"), 40, "right", True), (416, 328))):
+    odds.paste(im, at)
+odds.save(OUT.with_name("odds.webp"), quality=86, method=6)
 print(OUT.stat().st_size // 1024, "KB")

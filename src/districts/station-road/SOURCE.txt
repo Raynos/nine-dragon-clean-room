@@ -4,3 +4,6 @@ towers.bin, towers.json and covers.json are worked out by tools/zone/station-roa
 
 signs.webp is drawn by tools/zone/station-road-signs.py with the open fonts Noto Serif TC and LXGW WenKai TC (OFL, from package.json). The two gloves
 on the posters and on the station's wall are tools/zone/station-road-gloves.webp, painted for this game by an image model. No real person is in them.
+
+odds.webp (the slate inside the cupboard door at the tea counter, and the slip under it) and the tea sign in signs.webp come out of the same script and
+the same fonts.

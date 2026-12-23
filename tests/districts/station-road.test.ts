@@ -8,6 +8,7 @@ import { Shape } from '../../src/look/parts/shape';
 import { people } from '../../src/districts/station-road/people';
 import { gather } from '../../src/zone/gather';
 import { bays } from '../../src/districts/station-road/station';
+import { STALL } from '../../src/districts/station-road/stall';
 import { LAMPS, LONG, LORRIES, on, stands } from '../../src/districts/station-road/things';
 import { WALLS } from '../../src/districts/station-road/walls';
 import { zone } from '../../src/districts/station-road/zone';
@@ -35,8 +36,11 @@ test('one can walk up the steps into the station: only its doorway is open', () 
 });
 test('nothing stands inside the foot of a railway pier', () => { for (const { name, at } of stands()) for (const z of [6.9, -8.3]) expect(Math.max(Math.abs(at[0] - 186), Math.abs(at[2] - z)), name).toBeGreaterThan(3.3); });
 test('the people in the middle distance stand in nothing, and walk through nothing', () => {
-  const { stands: more, rounds } = gather(people as unknown as Parameters<typeof gather>[0], people.crowd), at = [...more.filter((q) => !q.seat).map((q) => ({ id: q.id, p: q.at })), ...rounds.flatMap((r) => r.along.flatMap((p, i) => { const b = r.along[i + 1] ?? p; return [0, .25, .5, .75].map((k) => ({ id: r.id, p: { x: p.x + (b.x - p.x) * k, y: p.y, z: p.z + (b.z - p.z) * k } })); }))];
-  expect(more.length + rounds.length).toBeGreaterThan(10); for (const { id, p } of at) { for (const q of stands()) expect(Math.hypot(p.x - q.at[0], p.z - q.at[2]) - q.half, `${id} and ${q.name}`).toBeGreaterThan(.2); for (const a of LAMPS) { const [x, , z] = on(a, -3.62).at; expect(Math.hypot(p.x - x, p.z - z), `${id} and a lamp`).toBeGreaterThan(.5); } }
+  const { stands: more, rounds } = gather(people as unknown as Parameters<typeof gather>[0], people.crowd), walks = people.rounds.filter((r) => r.crowd), at = [...more.filter((q) => !q.seat).map((q) => ({ id: q.id, p: q.at })), ...[...rounds, ...walks].flatMap((r) => r.along.flatMap((p, i) => { const b = r.along[i + 1] ?? p; return [0, .25, .5, .75].map((k) => ({ id: r.id, p: { x: p.x + (b.x - p.x) * k, y: p.y, z: p.z + (b.z - p.z) * k } })); }))];
+  expect(more.length + rounds.length + walks.length).toBeGreaterThan(20); for (const { id, p } of at) { expect(Math.hypot(p.x - STALL.at[0], p.z - STALL.at[2]), `${id} and the stall`).toBeGreaterThan(1.75); for (const q of stands()) expect(Math.hypot(p.x - q.at[0], p.z - q.at[2]) - q.half, `${id} and ${q.name}`).toBeGreaterThan(.2); for (const a of LAMPS) { const [x, , z] = on(a, -3.62).at; expect(Math.hypot(p.x - x, p.z - z), `${id} and a lamp`).toBeGreaterThan(.5); } }
+});
+test('nobody stands within 5 m of where he comes up the road from the south', () => {
+  const { x, z } = card.spots.road!.at, { stands: more } = gather(people as unknown as Parameters<typeof gather>[0], people.crowd); for (const q of [...people.stands, ...more]) expect(Math.hypot(q.at.x - x, q.at.z - z), q.id).toBeGreaterThan(5);
 });
 test('people have room: 0.7 m from one another, and nobody walks through what stands on the road', () => {
   const all = people.stands; all.forEach((a, i) => all.slice(i + 1).forEach((b) => expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id}`).toBeGreaterThan(.7)));
@@ -100,4 +104,9 @@ test('nobody follows him to the station or to the noodle cart, and every gang, t
     for (const c of zone.camps) { const { min, max } = c.box!, off = (['x', 'z'] as const).map((k) => Math.max(min[k] - q[k], 0, q[k] - max[k])); expect(Math.hypot(...off), c.id).toBeGreaterThan(QUIET); }
     const t = card.spots.tsang!.at; expect(Math.hypot(t.x - q.x, t.y - q.y, t.z - q.z)).toBeGreaterThan(QUIET);
   }
+});
+
+test('the railing between the hall\'s landing and the tea counter is out of the way, whole', () => {
+  // (a piece goes only when the circle round it lies in a `gone` box: src/zone/city/undress.ts)
+  for (const z of [11.5, 12.3]) { const r = Math.hypot(.78, .1) / 2; expect((card.gone ?? []).some(({ min, max }) => 200.67 - r >= min.x && 200.67 + r <= max.x && 251.4 >= min.y && 252.5 <= max.y && z - r >= min.z && z + r <= max.z), `the rail at ${z}`).toBe(true); }
 });

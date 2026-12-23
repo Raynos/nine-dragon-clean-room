@@ -16,7 +16,7 @@ const RAD = Math.PI / 180;
 /** places on the road: metres along it and across, + to the cliff */
 export const { on, LONG } = measure(PLAN.way.map((w) => w.at));
 
-const SLABS: Paint = { scan: 'concrete-stained', tint: [.62, .6, .57], wet: .9, grime: 1 }, KERB: Paint = { scan: 'paving-granite', tint: [.85, .85, .85], wet: .8, grime: .9 };
+const SLABS: Paint = { scan: 'concrete-stained', tint: [.84, .87, .95], wet: .9, grime: 1 }, KERB: Paint = { scan: 'paving-granite', tint: [.85, .85, .85], wet: .8, grime: .9 };
 /** the hall's open stair, as the road runs: along it, and across */
 const STAIR = { from: 23.1, to: 36.7, near: 5.28, far: 7.32 } as const;
 /** the paving, from the edge over the drop to the kerb before the cliff */
@@ -60,12 +60,12 @@ export const POSTERS: readonly Put[] = [
 interface Stands<K> { name: K; along: number; across: number; /** degrees more than looking across the road to the drop */ turn?: number; /** nothing solid: one walks over or round it */ soft?: true }
 /** the forecourt is from 44 to 56 m; freight waits by the south end, where lorries load */
 const ROAD: readonly Stands<StationRoadName>[] = [
-  { name: 'departures-board', along: 41.5, across: 4.9, turn: 14 }, { name: 'timetable-pole', along: 57.5, across: 4.4 }, { name: 'drinks-cabinet', along: 49.86, across: 5.2, turn: -26 }, { name: 'scroll-bench', along: 53.92, across: 7.16, turn: -26 }, { name: 'scroll-bench', along: 61.5, across: 7 },
+  { name: 'departures-board', along: 41.5, across: 4.9, turn: 14 }, { name: 'timetable-pole', along: 57.5, across: 4.4 }, { name: 'drinks-cabinet', along: 49.86, across: 5.2, turn: -26 }, { name: 'scroll-bench', along: 53.92, across: 7.16, turn: -26 }, { name: 'scroll-bench', along: 63.6, across: 7.2 },
   { name: 'case-stack', along: 55.19, across: 9.06, turn: 12 }, { name: 'dock-truck', along: 56.22, across: 7.8, turn: -35 },
   { name: 'tally-board', along: 21, across: 5.2, turn: -8 }, { name: 'case-stack', along: 17.6, across: 5.2, turn: -6 }, { name: 'case-stack', along: 15.9, across: 5.5, turn: 84 }, { name: 'dock-truck', along: 14.2, across: 4.9, turn: 40 }, { name: 'case-stack', along: 26, across: -3.1, turn: 6 }, { name: 'case-stack', along: 63.6, across: -3.1, turn: -5 }, { name: 'dock-truck', along: 96, across: -3, turn: 95 }, { name: 'tied-parcel', along: 18.9, across: 4.7, turn: 25, soft: true }, { name: 'tied-parcel', along: 19.5, across: 5, turn: -50, soft: true },
 ];
 const OLD: readonly Stands<StationName>[] = [
-  { name: 'ticket-office', along: 39.7, across: 7.26, turn: -24 }, { name: 'news-stand', along: 39.3, across: 5, turn: -10 }, { name: 'post-clock', along: 55.2, across: 4.6, turn: 90 }, { name: 'platform-cart', along: 16.6, across: 7.4, turn: 20 }, { name: 'litter-bin', along: 48.58, across: 4.69, turn: -26 }, { name: 'sack-truck', along: 19.9, across: 6.4, turn: 60 },
+  { name: 'ticket-office', along: 39.7, across: 7.26, turn: -24 }, { name: 'post-clock', along: 55.2, across: 4.6, turn: 90 }, { name: 'platform-cart', along: 16.6, across: 7.4, turn: 20 }, { name: 'litter-bin', along: 48.58, across: 4.69, turn: -26 }, { name: 'sack-truck', along: 19.9, across: 6.4, turn: 60 },
   { name: 'stone-bench', along: 66, across: -2.9, turn: 180 }, { name: 'stone-bench', along: 80, across: -2.9, turn: 180 }, { name: 'fuchsia', along: 40.96, across: 7.13, soft: true }, { name: 'fuchsia', along: 46.61, across: 9.58, soft: true },
 ];
 /** a noodle cart under the lamp at the drop, and where its guests sit */

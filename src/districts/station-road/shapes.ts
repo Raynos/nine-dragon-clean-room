@@ -10,20 +10,22 @@ import { ROCK } from './cliff';
 import { kerb, solids as edges } from './edge';
 import { hall } from './hall';
 import { CUT, PLAN } from './plan';
-import { bareWall, kerbside, kiosk, landings, lines, mends, oldWall } from './road';
+import { bareWall, kerbside, landings, lines, evening, mends, oldWall } from './road';
 import { roof, stands } from './roof';
 import { stair } from './stair';
+import { stall, stallSolid } from './stall';
 import { bays, portal, station } from './station';
+import { tea, teaSolids } from './tea';
 import { lamps as posts, lorriesOf, paving, verge } from './things';
 import { coaches } from './train';
 import { wallSolids, walls } from './walls';
 
 export const shapes: Shapes = () => {
   let cars: Solid[] = [];
-  const { look, solids, lamps, prints } = streetShapes(PLAN, (b) => { kerb(b.walls); posts(b.walls); cars = lorriesOf(b.walls); station(b.walls); portal(b.walls); kerbside(b); landings(b.walls); stair(b.walls); walls(b.walls); bareWall(b.walls); oldWall(b.walls); kiosk(b); if (stands(CARDS)) roof(b.walls); if (CUT) cars.push(...hall(b.walls)); });
+  const { look, solids, lamps, prints } = streetShapes(PLAN, (b) => { kerb(b.walls); posts(b.walls); cars = lorriesOf(b.walls); station(b.walls); portal(b.walls); kerbside(b); landings(b.walls); evening(b.walls); stair(b.walls); walls(b.walls); bareWall(b.walls); tea(b.walls); oldWall(b.walls); stall(b); if (stands(CARDS)) roof(b.walls); if (CUT) cars.push(...hall(b.walls)); });
   // (the kit gives each shop two or three lamps close to its wall: too much for this pale plaster)
   for (const l of lamps) if (l.kind !== 'lamp' && !(l.at[0] < 197 && l.at[2] > 4 && l.at[2] < 19)) l.power *= .38;
   paving(look.wet); verge(look.wet, look.shapes[PLAN.id]!); lines(look.wet, look.shapes[PLAN.id]!); mends(look.wet);
   const rock = new Rock(); rockface(rock, ROCK);
-  return { look: { ...look, rock, lens: [...(look.lens ?? []), ...rockLens(ROCK)] }, prints, solids, lamps, ground: { solids: [...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...edges(), ...bays(), ...wallSolids(), ...coaches(), ...cars] } };
+  return { look: { ...look, rock, lens: [...(look.lens ?? []), ...rockLens(ROCK)] }, prints, solids, lamps, ground: { solids: [...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...edges(), ...bays(), ...teaSolids(), stallSolid(), ...wallSolids(), ...coaches(), ...cars] } };
 };

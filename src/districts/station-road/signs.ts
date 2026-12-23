@@ -4,10 +4,11 @@ import * as THREE from 'three/webgpu';
 import type { V3 } from '../../look/parts/shape';
 import url from './signs.webp';
 import { STATION, BLADES, CLOCK, NAME } from './station';
+import { TEA_BOX } from './tea';
 
 const PAGE = 2048;
 /** x, y, wide, tall on the picture, from its upper left corner */
-const FACES = { name: [0, 0, 1664, 295], blade: [1720, 0, 320, 1126], clock: [0, 320, 512, 512], poster: [540, 320, 512, 737], after: [1080, 320, 512, 737], mural: [0, 1100, 610, 944], boxing: [640, 1100, 820, 256], tickets: [640, 1380, 820, 256], six: [640, 1660, 256, 320], seven: [920, 1660, 256, 320] } as const;
+const FACES = { name: [0, 0, 1664, 295], blade: [1720, 0, 320, 1126], clock: [0, 320, 512, 512], poster: [540, 320, 512, 737], after: [1080, 320, 512, 737], mural: [0, 1100, 610, 944], boxing: [640, 1100, 820, 256], tickets: [640, 1380, 820, 256], six: [640, 1660, 256, 320], seven: [920, 1660, 256, 320], tea: [1500, 1200, 400, 400] } as const;
 export type Face = keyof typeof FACES;
 /** a face: its middle, the turn of its front from +z (degrees), and its size (m). `round`: only the disc of it */
 export interface Put { face: Face; at: V3; turn: number; wide: number; tall: number; tilt?: number; round?: true }
@@ -30,6 +31,8 @@ const { at: NAMED, wide, tall } = NAME;
 const LIT: readonly Put[] = [
   { face: 'name', at: NAMED, turn: -90, wide, tall }, { face: 'clock', at: CLOCK.at, turn: -90, wide: CLOCK.half * 1.8, tall: CLOCK.half * 1.8, round: true },
   ...BLADES.z.flatMap((z) => [1, -1].map((a): Put => ({ face: 'blade', at: [BLADES.x, BLADES.y + BLADES.tall / 2, z + a * .108], turn: a > 0 ? 0 : 180, wide: BLADES.wide, tall: BLADES.tall }))),
+  // (the green box in the passage to the tea counter)
+  ...[-1, 1].map((a): Put => ({ face: 'tea', at: [TEA_BOX.at[0] + a * .074, TEA_BOX.at[1], TEA_BOX.at[2]], turn: a * 90, wide: TEA_BOX.half * 2, tall: TEA_BOX.half * 2 })),
 ];
 /** what is painted on the station itself; look.ts adds the posters along the road */
 const PAINTED: readonly Put[] = [{ face: 'mural', at: [STATION.x0 + 3.2, STATION.y + 11.95, STATION.z1 + .05], turn: 0, wide: 5.2, tall: 8.05 },

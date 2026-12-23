@@ -24,6 +24,8 @@ export default [
   }],
   ['road', 60, async (w) => { await w.put([148, 250.3, -38], w.NORTH); let lost = 0; for (const [x, z] of [[143, -46.6], [142.4, -51.5], [139.5, -57], [121, -61], [107, -74], [112, -78.6], [126, -74.8], [133, -70], [126, -74.8], [113.5, -84], [111, -96]]) if (await goes(w, x, z, .9, 6) > 1.6) lost++; w.check('from the road to the foot of the stair', !lost, w.text(await w.is())); }],
   ['again', 90, async (w) => { await w.put([113.4, 290.2, -106.8], w.WEST, 4000); await w.again('at 290'); const far = await goes(w, 112.6, -104, .5, 4); w.check('and he walks on', far < 1.2, w.text(await w.is())); }],
+  // through the hall one comes out at the tea counter, and by its steps to the road again
+  ['through', 60, async (w) => { await w.put([184.5, 250.3, 12.05], w.EAST, 900); let lost = 0; for (const [x, z] of [[192, 12.05], [199.5, 11.9], [202.4, 12.4], [202.45, 18.8], [202.4, 21.2], [196, 20.3], [187, 19.4]]) if (await goes(w, x, z, .7, 7) > 1.4) lost++; w.check('through the hall, past the tea counter and round to the road', !lost, w.text(await w.is())); }],
   // whoever goes out through a gap in the railing over the drop is set back on the road, alive
   ['gaps', 90, async (w) => {
     for (const [x, z, ox, oz] of [[175.44, 10.35, 162.36, 16.83], [162.61, -16.74, 149.79, -9.76], [148.51, -39.69, 137.42, -30.19]]) for (const jumps of [false, true]) {
