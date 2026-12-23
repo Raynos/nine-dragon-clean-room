@@ -3,6 +3,7 @@
 // locks their blades. Then she gives no step, and the door does.
 //
 // Metres, y up. The door stands on z 0 and the rock behind it; the ledge goes out to +z, and there is nothing after it.
+import { LOCK } from '../../duel/clips';
 import * as THREE from 'three/webgpu';
 import type { Beat, BuildPlace, Game, Mark, Playing } from '../../../pages/one/types';
 import type { Attack } from '../../foes/data';
@@ -95,11 +96,11 @@ export const clash: Beat = ({ game, fresh, tries }) => {
     use: () => (!her.locked && t > KEEP.shows ? { at: V(2.4, LEDGE.pipe.y + 0.9, LEDGE.pipe.z), word: 'Up on the pipe, and cut on the way down', mute: true as const, press() { /* it only says so */ } } : null), skip() { her.locked = true; falls = 9; },
     tick(dt) {
       t += dt; if (!her.locked) { Object.assign(from, foe.pos); fight.fighter.hp = Math.max(1, fight.fighter.hp); return 'on'; }
-      if (falls < 0) { const z = from.z + (0.42 - from.z) * at(); foe.carry(() => V(from.x, 0, z), 0); hero.carry(V(from.x, 0.05, z + 1.02), 0); hero.facing = Math.PI; if (game.hand.isHeld('interact')) held += dt; else held = Math.max(0, held - dt * 0.6); if ((note -= dt) <= 0 && held > 0) { note = 0.7; game.sound('groan', foe.pos); } if (held >= KEEP.holds) { falls = 0; if (light) light.visible = true; game.sound('steel_snap', foe.pos); } return 'on'; }
+      if (falls < 0) { const z = from.z + (0.42 - from.z) * at(); foe.carry(() => V(from.x, 0, z), 0); hero.carry(V(from.x, 0.05, z + LOCK.apart), 0); hero.facing = Math.PI; if (game.hand.isHeld('interact')) held += dt; else held = Math.max(0, held - dt * 0.6); if ((note -= dt) <= 0 && held > 0) { note = 0.7; game.sound('groan', foe.pos); } if (held >= KEEP.holds) { falls = 0; if (light) light.visible = true; game.sound('steel_snap', foe.pos); } return 'on'; }
       const old = falls; falls += dt; if (old < 0.85 && falls >= 0.85) { game.sound('land_heavy', foe.pos); game.sound('block_fall', foe.pos); } return falls > 1.5 ? 'done' : 'on';
     },
-    draw() { body.locked = her.locked ? 0 : null; if (!her.locked && her.turned < 0.3) (body as unknown as { st: HeroState }).st.action = { name: 'parry', t: her.turned }; if (sheet) sheet.rotation.x = -tip() * (Math.PI / 2); if (falls >= 0 && body.body) { const a = tip() * (Math.PI / 2); body.body.group.position.set(from.x, Math.cos(a) * 0.05 + 0.12 * tip(), 0.2 - Math.sin(a) * 0.4 - tip() * 0.6); body.body.group.rotation.x = -a * 0.92; } },
-    body(): HeroState | null { if (!her.locked) return null; const z = falls < 0 ? hero.pos.z : 1.44 - 2 * tip(); return { pos: V(from.x, 0.05 + 0.25 * tip(), z), facing: Math.PI, vel: V(0, 0, 0), grounded: true, mode: tip() > 0.6 ? 'cower' : 'move', armed: true, action: locks(0, t), clip: null, blow: null, lookAt: V(foe.pos.x, 1.4, foe.pos.z) } as HeroState; },
+    draw() { body.locked = her.locked ? 0 : null; if (her.locked) body.t = t; if (!her.locked && her.turned < 0.3) (body as unknown as { st: HeroState }).st.action = { name: 'parry', t: her.turned }; if (sheet) sheet.rotation.x = -tip() * (Math.PI / 2); if (falls >= 0 && body.body) { const a = tip() * (Math.PI / 2); body.body.group.position.set(from.x, Math.cos(a) * 0.05 + 0.12 * tip(), 0.2 - Math.sin(a) * 0.4 - tip() * 0.6); body.body.group.rotation.x = -a * 0.92; } },
+    body(): HeroState | null { if (!her.locked) return null; const z = falls < 0 ? hero.pos.z : 0.42 + LOCK.apart - 2 * tip(); return { pos: V(from.x, 0.05 + 0.25 * tip(), z), facing: Math.PI, vel: V(0, 0, 0), grounded: true, mode: tip() > 0.6 ? 'cower' : 'move', armed: true, ...locks(t), blow: null, lookAt: V(foe.pos.x, 1.4, foe.pos.z) } as HeroState; },
     lens() { if (!her.locked) return null; if (falls < 0) return shot(V(from.x + 2.1, 1.5, foe.pos.z + 1.35), V(from.x, 1.28, foe.pos.z + 0.45), 44 - 5 * at(), game.camera.aspect); return shot(V(from.x + 0.9, 1.75, 4.1 - falls), V(0, 1.2 - 0.5 * tip(), -1.5), 50, game.camera.aspect); },
     stop() { fight.moves = was; if (!foe.gone) fight.remove(foe); if (body.body) body.body.group.rotation.x = 0; body.stop(); if (sheet) sheet.rotation.x = 0; if (light) light.visible = false; },
   } as Playing;

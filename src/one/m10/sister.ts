@@ -1,5 +1,6 @@
 // Zhen at the gate, the third time. In the yard and on the way to it, before the fight, across the pump, and in the three parts of the fight itself
 // (rules: src/duel/zhen.ts, WAYS.wall, comes and last). One body for all of it.
+import { learn, LOCK } from '../../duel/clips';
 import * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
@@ -24,11 +25,11 @@ const KNOWS = ['stop', 'listen', 'slide', 'wrap', 'false-cut', 'break'];
 const bodies = new WeakMap<Game, Hero>(), cuts = new WeakMap<Game, (on: boolean) => void>();
 /** her left cheek: whole, or cut, as it is from the last part of the fight on */
 export const cheekOf = (game: Game, cut: boolean): void => cuts.get(game)?.(cut);
-export async function herself(game: Game): Promise<void> { if (typeof document !== 'undefined' && !bodies.has(game)) { const b = await herBody(); b.group.visible = false; game.scene.add(b.group); game.light.edge?.on(b.group); bodies.set(game, b); cuts.set(game, cutOn(b)); } }
+export async function herself(game: Game): Promise<void> { if (typeof document !== 'undefined' && !bodies.has(game)) { const b = await herBody(); b.group.visible = false; game.scene.add(b.group); game.light.edge?.on(b.group); bodies.set(game, b); learn(); cuts.set(game, cutOn(b)); } }
 export const works = once((game: Game) => { const w = new Works(game); game.extras.add(w); return w; });
 
-/** two blades that hold each other: a parry that doesn't end, and shivers under the weight */
-export const locks = (on: number | null, t: number): HeroState['action'] => (on === null ? null : { name: 'parry', t: 0.11 + 0.015 * Math.sin(t * 13) * Math.sin(t * 5.1) });
+/** two blades that hold each other, his and hers in the same time `t` (s). Whoever goes while they hold has it as his stance, or his feet slide */
+export const locks = (t: number, walks = false, who: 'locked' | 'zhen_locked' = 'locked'): Pick<HeroState, 'action' | 'clip' | 'stance'> => (walks ? { action: null, clip: null, stance: who } : { action: null, clip: { name: who, u: 1 + (t / LOCK.round) % 1 }, stance: null });
 
 /** she stands or walks, her sword in her hand and its point low, and looks at whom she talks to */
 export class Stands implements Talks {
@@ -38,7 +39,7 @@ export class Stands implements Talks {
     const { pos, to, st } = this; this.t += DT; const d = to ? flat(pos, to) : 0, look = this.looks?.(), want = to && d > 0.05 ? Math.atan2(to.x - pos.x, to.z - pos.z) : look ? Math.atan2(look.x - pos.x, look.z - pos.z) : this.facing; if (to && d > 0.05) { const by = Math.min(d, this.pace * DT); st.vel = V(((to.x - pos.x) / d) * this.pace, 0, ((to.z - pos.z) / d) * this.pace); pos.x += ((to.x - pos.x) / d) * by; pos.z += ((to.z - pos.z) / d) * by; } else st.vel = V(0, 0, 0);
     const off = angDiff(this.facing, want); this.facing += Math.sign(off) * Math.min(Math.abs(off), 5 * DT);
   }
-  draw(dt: number): void { const { st, pos } = this; Object.assign(st.pos, pos); st.facing = this.facing; const at = this.looks?.(); st.lookAt = at ? { x: at.x, y: at.y + 1.5, z: at.z } : null; st.speak = this.speaks?.() ? 1 : 0; st.armed = !this.bare && !this.sheathed; this.down = this.kneels ? this.down + dt : 0; st.mode = this.kneels ? 'down' : 'move'; st.down = this.kneels ? { t: Math.min(1, this.down * 3), knee: true } : null; st.action = locks(this.locked, this.t); if (this.locked !== null) st.vel = V(Math.sin(this.facing) * this.locked, 0, Math.cos(this.facing) * this.locked); if (this.body?.sword) this.body.sword.visible = !this.bare; this.body?.update(dt, st); }
+  draw(dt: number): void { const { st, pos } = this; Object.assign(st.pos, pos); st.facing = this.facing; const at = this.looks?.(); st.lookAt = at ? { x: at.x, y: at.y + 1.5, z: at.z } : null; st.speak = this.speaks?.() ? 1 : 0; st.armed = !this.bare && !this.sheathed; this.down = this.kneels ? this.down + dt : 0; st.mode = this.kneels ? 'down' : 'move'; st.down = this.kneels ? { t: Math.min(1, this.down * 3), knee: true } : null; st.action = null; st.clip = null; st.stance = null; if (this.locked !== null) Object.assign(st, locks(this.t, this.locked !== 0, 'zhen_locked')); if (this.locked !== null) st.vel = V(Math.sin(this.facing) * this.locked, 0, Math.cos(this.facing) * this.locked); if (this.body?.sword) this.body.sword.visible = !this.bare; this.body?.update(dt, st); }
   stop(): void { if (this.body) { this.body.group.visible = false; if (this.body.sword) this.body.sword.visible = true; } this.game.extras.delete(this); }
 }
 

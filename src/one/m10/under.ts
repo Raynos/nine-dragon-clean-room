@@ -1,5 +1,6 @@
 // The end of the tenth mission: a man hangs over the casting pit, and Tao waits, whatever is pressed; and, once her cheek is cut, she walks him back under the
 // gate with their blades locked, until he slides. The last picture is a lamp that comes rolling in under it.
+import { LOCK } from '../../duel/clips';
 import * as THREE from 'three/webgpu';
 import type { Beat, Extra } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
@@ -58,18 +59,18 @@ export class Walked {
 }
 
 export const under: Beat = ({ game, fresh, tries }) => {
-  const w = works(game), { yard } = w, walk = new Walked(), her = new Stands(game, V(0, 0, BACK.from.z + 0.95), Math.PI), light = game.scene.getObjectByName(HAND)!, LINES = ['crew', 'clock', 'goods', 'windows'], WHEN = [1.2, 3.6, 6.4, 8.8]; if (fresh || tries) game.put('under'); cheekOf(game, true); Object.assign(yard, { runs: false, pump: null, drum: null, shut: 0, falls: true });
+  const w = works(game), { yard } = w, walk = new Walked(), her = new Stands(game, V(0, 0, BACK.from.z + LOCK.apart), Math.PI), light = game.scene.getObjectByName(HAND)!, LINES = ['crew', 'clock', 'goods', 'windows'], WHEN = [1.2, 3.6, 6.4, 8.8]; if (fresh || tries) game.put('under'); cheekOf(game, true); Object.assign(yard, { runs: false, pump: null, drum: null, shut: 0, falls: true });
   let said = 0, line: (() => void) | null = null, slid = -1, rung = 0; her.looks = () => (said === 1 || said === 2 ? V(0, 1, -6) : game.hero.pos); burns(light, true); light.rotation.x = 0; light.position.set(1.3, 0.06, 2.6); game.put({ at: V(0, 0, BACK.from.z), facing: 0 });
   let back = 0; const slides = (): void => { slid = 0; her.locked = null; game.sound('slap', game.hero.pos); }, ready = (): boolean => slid < 0 && walk.asks(yard.gap);
   return {
     get hands() { return slid > 1.2 ? 'walk' as const : 'none' as const; }, get prompt() { return ready() ? { text: 'Slide', press: 'dodge' as const } : null; }, skip() { if (slid < 0) { yard.shut = Math.max(yard.shut, 0.75); slides(); } else slid = 99; },
     lens: () => { if (slid < 0) { const e = ease(walk.t / 9); return shot(V(4.6 - 0.8 * e, 1.25, walk.z + 0.9), V(0, 1.15, walk.z + 0.1), 46); } return slid < 1.2 ? shot(V(2.6, 0.45, -3.6), V(0, 0.5, 0.4), 50) : null; },
     /** the blades locked, and back he goes; and then on his back, feet to the gate, till he is through and up again */
-    body: () => { const { hero } = game, is = { pos: { ...hero.pos }, facing: 0, grounded: true, armed: true, tied: true }; return (slid < 0 ? { ...is, vel: V(0, 0, back), mode: 'move', action: locks(0, walk.t) } : slid < 1.75 ? { ...is, vel: V(0, 0, 0), mode: 'down', down: { t: slid + 0.25, up: 1.2, way: 'back' } } : null) as HeroState | null; },
+    body: () => { const { hero } = game, is = { pos: { ...hero.pos }, facing: 0, grounded: true, armed: true, tied: true }; return (slid < 0 ? { ...is, vel: V(0, 0, back), mode: 'move', ...locks(walk.t, true) } : slid < 1.75 ? { ...is, vel: V(0, 0, 0), mode: 'down', down: { t: slid + 0.25, up: 1.2, way: 'back' } } : null) as HeroState | null; },
     tick(dt) {
       const { hero } = game; if (rung < 3 && walk.t > rung * 1.1) { rung++; game.sound('bell', V(0, 6, 1)); } if (said < 4 && walk.t > WHEN[said]) line = game.says(`m10/backwards.${LINES[said++]}`);
       if (slid < 0) {
-        const pushed = (['attack', 'heavy', 'parry'] as const).some((k) => game.hand.consume(k)); if (walk.tick(dt, pushed) > 0.1) game.sound(pushed ? 'parry' : 'step_metal', hero.pos); back = (walk.z - hero.pos.z) / dt; her.locked = -back; hero.teleport(V(0, hero.pos.y, walk.z), 0); her.pos.z = walk.z + 0.95;
+        const pushed = (['attack', 'heavy', 'parry'] as const).some((k) => game.hand.consume(k)); if (walk.tick(dt, pushed) > 0.1) game.sound(pushed ? 'parry' : 'step_metal', hero.pos); back = (walk.z - hero.pos.z) / dt; her.locked = -back; her.t = walk.t; hero.teleport(V(0, hero.pos.y, walk.z), 0); her.pos.z = walk.z + LOCK.apart;
         if (ready() && game.hand.consume('dodge')) slides(); return yard.gap < BACK.least ? 'lost' : 'on';
       }
       const from = slid; slid += dt; if (slid < 0.75) { const k = ease(slid / 0.75); hero.teleport(V(0, hero.pos.y, walk.z + (-2.4 - walk.z) * k), 0); } else if (from < 0.75) game.sound('grapple_zip', hero.pos);

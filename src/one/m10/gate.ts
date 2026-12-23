@@ -60,7 +60,7 @@ export const gate: BuildPlace = async () => {
   put(new THREE.BoxGeometry(w * 2, h, leaf.thick * 0.6), iron, 0, h / 2, 0); for (let i = 0; i < 6; i++) put(new THREE.BoxGeometry(w * 2, 0.22, leaf.thick), iron, 0, 0.12 + i * ((h - 0.24) / 5), 0); for (let i = 0; i <= 7; i++) put(new THREE.BoxGeometry(0.2, h, leaf.thick * 0.9), iron, -w + 0.1 + i * ((w * 2 - 0.2) / 7), h / 2, 0); for (let i = 0; i < 14; i++) put(new THREE.BoxGeometry(0.5, 0.2, 0.02), stripe, -w + 0.5 + i, 0.12, leaf.thick / 2 + 0.01);
   door.name = LEAF; door.position.set(0, h + 0.1, -0.45);
   return {
-    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [door, steam.mesh, handLamp()], lights: { clock: 12.7, bearing: 150, open: 1.4, faces: 0.8 }, draw: (dt) => { steam.time.value += dt; },
+    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [door, steam.mesh, handLamp()], lights: { clock: 12.7, bearing: 150, open: 1.4, faces: 0.34 }, draw: (dt) => { steam.time.value += dt; },
     marks: { start: mark(0, 21.5), roller: mark(3.6, 8.4), before: mark(0, 5.2), fight: mark(YARD.him.x, YARD.him.z), pump: mark(3, 4), lip: mark(-2.1, 7.9, -Math.PI / 2), under: mark(0, 4.6), inside: mark(0, -5, 0) }, box: { min: V(-hx, -3, -deep), max: V(hx, 2, out) },
   };
 };
