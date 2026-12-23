@@ -44,10 +44,12 @@ export class Ahead {
     const then = lenses.map(({ eye, look, fov }) => { const { aspect, near, far, coordinateSystem } = this.camera, c = new THREE.PerspectiveCamera(fov, aspect, near, far); c.coordinateSystem = coordinateSystem; c.position.set(eye.x, eye.y, eye.z); c.rotation.set(look.pitch, look.yaw, 0, 'YXZ'); c.updateProjectionMatrix(); c.updateMatrixWorld(true); return inside(c); });
     // (whether a district shows says nothing: the sun's picture shows some that the lens does not. So all of it is asked for; what is made already costs nothing. And what is hidden in a place shows from near by)
     const at = new THREE.Vector3(), near = (m: THREE.Mesh): boolean => { m.getWorldPosition(at); return lenses.some(({ eye }) => Math.hypot(at.x - eye.x, at.y - eye.y, at.z - eye.z) < CLOSE); };
-    const into = (o: THREE.Object3D, shown: boolean): void => {
-      const m = o as THREE.Mesh; if (m.isMesh && (!m.frustumCulled || then.some((f) => f.intersectsObject(m))) && (shown || near(m))) this.all.push(m); for (const c of o.children) into(c, shown && c.visible);
+    // (what is hidden further off comes after all that shows: a street puts its boards, its damp ground and what people carry away while nobody looks there, and has them back in the
+    // film's first picture. Without them that one took 117 ms)
+    const later: THREE.Object3D[] = [], into = (o: THREE.Object3D, shown: boolean): void => {
+      const m = o as THREE.Mesh; if (m.isMesh && (!m.frustumCulled || then.some((f) => f.intersectsObject(m)))) (shown || near(m) ? this.all : later).push(m); for (const c of o.children) into(c, shown && c.visible);
     };
-    for (const top of scene.children) if (top.visible || top.name) into(top, true);
+    for (const top of scene.children) if (top.visible || top.name) into(top, top.visible); this.all.push(...later);
   }
   get left(): number { return this.all.length; }
   draw(): void { if (this.busy) return; let o = this.all.shift(); while (o && !o.parent) o = this.all.shift(); if (!o) return; this.busy = true; void this.makes(o).catch((e: unknown) => console.warn('nothing could be made ahead:', e)).then(() => { this.busy = false; }); }

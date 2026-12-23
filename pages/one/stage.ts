@@ -16,7 +16,7 @@ import { billMaterial, billMesh, boardAtlas, boardMaterial, boardMesh } from '..
 import { paneMaterial, paneMesh, roomPictures } from '../../src/look/parts/panes';
 import { dirtPictures, scanMaterial } from '../../src/look/scans/material';
 import { SCANS, Scans } from '../../src/look/scans/scans';
-import { Workshop } from '../../src/look/workshop';
+import { aheadOf } from '../../src/look/ahead';
 import { forgetsLoose } from '../../src/zone/city/forgets';
 import type { OneLight, PlaceParts } from './types';
 import { halfShapes } from '../../src/render/half-shapes';
@@ -71,21 +71,7 @@ export class Screen {
     let base = new Set(scene.children); const stands = new Map<THREE.Object3D, { seen: boolean; at: THREE.Vector3; turn: THREE.Quaternion; size: THREE.Vector3 }>();
     /** those of the last visit, whose shaders the next one's still find */ let last: THREE.Object3D[] = []; const shed = (l: THREE.Object3D[]): void => { for (const x of l) x.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); };
     let seconds = 0, drawn = 0; const lamps = new SameLamps();
-    // three.js makes them a slice at a time if it is asked beforehand, and all in one picture if not (Zhen's first in C2: 1.4 s). It works for the
-    // target that is set when it is called, and between two slices it sets that one again: the page's pictures would then go into the pass and not on
-    // to the screen, and all is black. So after every slice the page's own target is put back
-    const shop = new Workshop(screen);
-    const made = (o: THREE.Object3D, whole: boolean): Promise<void> => shop.does(async () => {
-        const r = screen.renderer as unknown as THREE.WebGPURenderer & { _finishPreCompile?(): void }, slice = r._finishPreCompile, pass = light.dark.scenePass as unknown as { renderTarget: THREE.RenderTarget; options: { samples?: number }; setSize(w: number, h: number): void; getMRT(): unknown }; /* (what it needs is that this place has been drawn once: then the pass has its target. Not that the light is `ready`: its grids are written again and again, and for the first seconds of every place nothing was made beforehand at all) */ if (!slice || (!drawn && !whole)) return;
-        /* (never drawn: the pass gets the target its first drawing would give it, as three's own PassNode.setup and updateBefore do) */ if (!drawn) { const rt = pass.renderTarget, size = r.getDrawingBufferSize(new THREE.Vector2()); rt.samples = pass.options.samples ?? r.samples; rt.texture.type = r.getOutputBufferType(); pass.setSize(size.x, size.y); }
-        const target = r.getRenderTarget(), mrt = r.getMRT(), was = new Map<THREE.Object3D, [boolean, boolean]>(), back = (): void => { r.setRenderTarget(target); r.setMRT(mrt as never); };
-        o.traverse((x) => { was.set(x, [x.visible, x.frustumCulled]); if (!whole) x.visible = true; x.frustumCulled = false; const g = (x as THREE.Mesh).geometry; if (g && !g.boundingSphere) g.computeBoundingSphere(); });
-        r._finishPreCompile = function () { slice.call(this); back(); };
-        try {
-          let done: Promise<unknown>; try { r.setRenderTarget(pass.renderTarget); r.setMRT(pass.getMRT() as never); done = r.compileAsync(o, camera, scene); } finally { back(); for (const [x, [seen, culled]] of was) { x.visible = seen; x.frustumCulled = culled; } }
-          await done;
-        } finally { r._finishPreCompile = slice; back(); }
-    });
+    const ahead = aheadOf(screen, scene, camera, () => light.dark.scenePass, () => drawn), { shop } = ahead;
     const view: Scenery & { bodies: unknown[] } = {
       bodies: [], flash, scene, light, get ready() { return light.ready; },
       draw(dt) {
@@ -93,7 +79,7 @@ export class Screen {
         light.frame(dt, drift.gone); light.render(); screen.pictures++; drawn++; lamps.look((renderer.lighting as unknown as { getNode(s: THREE.Scene): { getLights(): THREE.Light[] } }).getNode(scene).getLights());
       },
       lights({ x, y, z }) { camera.position.set(x, y + 1.9, z); light.frame(0, drift.gone); },
-      makes: (o) => made(o, false), prepares: () => made(scene, true),
+      makes: ahead.makes, prepares: ahead.prepares,
       /** drawn whole again: what is only drawn when it is asked for was drawn while shaders were still missing */ anew() { light.air.hours.sun.shadow.needsUpdate = true; light.dark.anew(); },
       // (what is shared between places stays: the scans, the dirt, the rooms and the painted sheets, look/sheet.ts)
       settles(but = []) { base = new Set(scene.children.filter((x) => !but.includes(x))); stands.clear(); for (const x of base) x.traverse((o) => { if (!(o as THREE.Bone).isBone) stands.set(o, { seen: o.visible, at: o.position.clone(), turn: o.quaternion.clone(), size: o.scale.clone() }); }); },
