@@ -7,7 +7,7 @@ import type { Beat } from '../run';
 
 export const M10 = [
   /** over the ladles and along the chains, past two torch men, to the small quiet door */
-  { id: 'floor', place: 'foundry', step: 'find', goal: true },
+  { id: 'floor', place: 'hall', step: 'find', goal: true, loads: 'foundry' },
   { id: 'bench', place: 'foundry', step: 'bench', goal: true, after: bench.skip },
   { id: 'lo', place: 'foundry', step: 'lo', goal: true, loads: 'gate' },
   /** ten to one: the pumps come in, and Sung's third roller hides him up to five metres from the gate */

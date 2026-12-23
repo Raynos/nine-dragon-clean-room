@@ -180,14 +180,17 @@ export class LoFight {
     this.foe.wake(); this.ground();
   }
   tell(e: LoEvent): void { this.o.on?.(e); }
-  private ground(): void { this.foe.change(Object.values(CUTS).map((a) => ({ ...a, mul: a.mul * this.ease, wind: a.wind * this.waits })), LO.comes, Math.ceil(this.foe.maxHp * (1 - this.stage * THIRD)) || 1); }
+  private ground(): void { this.foe.change(Object.values(CUTS).map((a) => ({ ...a, mul: a.mul * this.ease, wind: a.wind * this.waits })).map((a) => Object.defineProperty(a, 'does', { enumerable: true, get: () => this.answers(a.id) })), LO.comes, Math.ceil(this.foe.maxHp * (1 - this.stage * THIRD)) || 1); }
+  /** What the sign over her head tells him to do (`Attack.does`), read anew for every blow, for it hangs on the iron. Bright iron has no such word: that one is
+   *  folded, and `offer` says so. Nothing helps against the black edge that wants his sword and not him */
+  private answers(id: string): Attack['does'] { return id === 'edge' || this.mind?.look.iron === 'soft' ? undefined : id === 'push' ? 'dodge' : 'parry'; }
   private costs(share: number): void { const { foe } = this; foe.hp = Math.max(foe.hp - foe.maxHp * share, Math.ceil(foe.maxHp * (1 - this.stage * THIRD)) || 1); }
   /** what to press, while it would do something and he hasn't learned it yet, or has forgotten it */
   get offer(): { text: string; press: 'heavy' } | null {
     const can = (id: string): boolean => !!this.moves.arts.find((a) => a.id === id)?.chance?.();
     if (this.stage === 2 && can('wrap')) return { text: 'Wrap', press: 'heavy' };
     if (this.stage === 3 && this.through === 0 && this.mind.look.iron === 'good' && can('break')) return { text: 'Go through', press: 'heavy' };
-    return this.stage === 1 && this.folded === 0 && this.mind.look.iron === 'soft' && this.mind.does === 'fights' && flat(this.foe.pos, this.fight.hero.pos) < 3.4 ? { text: 'Fold it', press: 'heavy' } : null;
+    return this.stage === 1 && this.mind.look.iron === 'soft' && this.mind.does === 'fights' && flat(this.foe.pos, this.fight.hero.pos) < 3.4 ? { text: 'Fold it', press: 'heavy' } : null;
   }
 
   // ---------------------------------------------------------------- one
@@ -196,7 +199,7 @@ export class LoFight {
   gone(): void { this.dulled++; this.mind.does = this.folded >= LO.folds || this.dulled >= LO.dulls ? 'trough' : 'rack'; }
   /** the black one meets his, and his is in two pieces. Play goes on */
   breaks(): void {
-    if (this.stage !== 1) return; const { foe, mind } = this; this.stage = 2; foe.hp = Math.min(foe.hp, foe.maxHp * 2 * THIRD); this.fight.fighter.act = null; this.fight.fighter.parrying = 0; this.less.snaps(); this.ground();
+    if (this.stage !== 1) return; const { foe, mind } = this; this.stage = 2; Object.assign(mind.look, { iron: 'black', heat: 0, sag: 0 }); foe.hp = Math.min(foe.hp, foe.maxHp * 2 * THIRD); this.fight.fighter.act = null; this.fight.fighter.parrying = 0; this.less.snaps(); this.ground();
     for (const p of this.plates) p.cool(); this.lit.clear(); this.tell({ type: 'snaps' }); this.tell({ type: 'steam' }); mind.goes('hunts'); mind.hunt();
   }
   /** how thick the steam is to be, 0 or 1; the view follows it slowly */ get steam(): number { return this.stage === 2 && this.state === 'on' ? 1 : 0; }

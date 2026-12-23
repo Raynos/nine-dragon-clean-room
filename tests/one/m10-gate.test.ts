@@ -21,6 +21,12 @@ describe('Zhen at the gate', () => {
     for (let i = 0; i < 40 * 60 && !log.includes('pulls'); i++) { fighter.hp = fighter.maxHp; r.hero.teleport({ x: foe.pos.x + Math.sin(foe.facing) * 3.6, y, z: foe.pos.z + Math.cos(foe.facing) * 3.6 }, foe.facing + Math.PI); fight.tick(hand, { yaw: 0, pitch: 0 }); if (her.guard.held) open++; }
     expect(open).toBeLessThan(3); const i = log.indexOf('pulls'); expect(i).toBeGreaterThan(1); expect(log.slice(i - 2, i)).toEqual(['long', 'long']); expect(her.guard.covers(0, 0)).toBe(false); for (let k = 0; k < (STRETCH + 0.1) * 60; k++) fight.tick(hand, { yaw: 0, pitch: 0 }); expect(her.guard.held).toBe(false);
   });
+  it('never stands still before somebody who answers every blow, and thrusts twice again and again', async () => {
+    const { fight, hero, fighter } = await ring({ seed: 1 }), hand = new Hand(), look = { yaw: 0, pitch: 0 }, y = 50 + M.bodySkin, blows: { id: string; t: number }[] = []; let pulls = 0, side = 0, pressed: object | null = null;
+    const foe = fight.spawn('cleaver_boy', 10, { x: 0, y, z: 0 }, { own: zhenOneHand(WAYS.comes, (e) => { if (e.type === 'lifts') blows.push({ id: e.stroke, t: fight.time }); if (e.type === 'pulls') pulls++; }), facing: 0 }); foe.wake(); hero.teleport({ x: 0, y, z: 2.4 }, Math.PI);
+    for (let i = 0; i < 40 * 60; i++) { const h = hero.pos, a = foe.act; fighter.hp = fighter.maxHp; look.yaw = Math.atan2(h.x - foe.pos.x, h.z - foe.pos.z); if ((side -= M.tick) <= 0) hand.move.x = 0; if (a && !a.tell.struck && pressed !== a.tell && a.tell.strikeAt - fight.time <= 0.17) { pressed = a.tell; if (a.a.id === 'long') { hand.move.x = 1; side = 0.25; hand.tap('dodge'); } else hand.tap('parry'); } hand.now += M.tick; fight.tick(hand, look); }
+    expect(pulls).toBeGreaterThan(2); expect(Math.max(...blows.slice(1).map((b, i) => b.t - blows[i].t))).toBeLessThan(6);
+  });
   it('in the last part nothing counts but what goes through her guard', async () => { const d = await stands('last', 'left', (her) => { her.veiled = () => true; }); expect(d.hits).toBe(0); const e = await stands('last', 'front', (her) => her.broken()); expect(e.hits).toBe(1); expect(e.her.phase).toBe('over'); });
 });
 describe('the lip and the way under', () => {

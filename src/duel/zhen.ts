@@ -21,11 +21,11 @@ export type Stroke = 'across' | 'back' | 'rising' | 'long' | 'round';
 /** how far she steps in to each, at most (m): never nearer him than `NEAR`, and never through him */
 const STEPS: Readonly<Record<Stroke, number>> = { across: 0.6, back: 0.6, rising: 0.4, long: 1.9, round: 0 }, NEAR = 1.45;
 export const STROKES: Readonly<Record<Stroke, Attack>> = {
-  across: { id: 'across', name: 'Across', strike: 'arc', from: [0, 3], wind: 0.5, recover: 0.35, cd: 0.1, mul: 1, reach: 2.9, arc: 120, knock: 5 },
-  back: { id: 'back', name: 'And back', strike: 'arc', from: [0, 3], wind: 0.5, recover: 0.35, cd: 0.1, mul: 1, reach: 2.9, arc: 120, knock: 5 },
-  rising: { id: 'rising', name: 'Off the ground', strike: 'arc', from: [0, 2.4], wind: 0.5, recover: 0.4, cd: 0.1, mul: 1, reach: 2.6, arc: 60, knock: 5 },
+  across: { id: 'across', name: 'Across', does: 'parry', strike: 'arc', from: [0, 3], wind: 0.5, recover: 0.35, cd: 0.1, mul: 1, reach: 2.9, arc: 120, knock: 5 },
+  back: { id: 'back', name: 'And back', does: 'parry', strike: 'arc', from: [0, 3], wind: 0.5, recover: 0.35, cd: 0.1, mul: 1, reach: 2.9, arc: 120, knock: 5 },
+  rising: { id: 'rising', name: 'Off the ground', does: 'parry', strike: 'arc', from: [0, 2.4], wind: 0.5, recover: 0.4, cd: 0.1, mul: 1, reach: 2.6, arc: 60, knock: 5 },
   /** she breathes out and her back heel lifts; then all of her is behind the point. No blade turns that: it has to be got out of the way of */
-  long: { id: 'long', name: 'The long thrust', strike: 'arc', from: [2.6, 5.2], wind: 0.7, recover: 0.6, cd: 0.1, mul: 1, reach: 3.2, arc: 26, knock: 7, heavy: true },
+  long: { id: 'long', name: 'The long thrust', does: 'dodge', strike: 'arc', from: [2.6, 5.2], wind: 0.7, recover: 0.6, cd: 0.1, mul: 1, reach: 3.2, arc: 26, knock: 7, heavy: true },
   /** her answer to somebody who is on his way past her left: right round, low, the sword last */
   round: { id: 'round', name: 'Right round', strike: 'arc', from: [0, 3.4], wind: 0.5, recover: 0.5, cd: 0.1, mul: 1, reach: 2.4, arc: 360, knock: 6 },
 };
@@ -158,7 +158,7 @@ export class OneHand implements Mind {
   get swivel(): number { if (this.way.third === 'wall') return this.veiled?.() ? 0 : ONE_HAND.turns * TURNS; return this.guard.rate * (this.f.fight.time - this.rounds < 0.6 ? 1.6 : 1); }
   /** the third fight: is there something between him and her eyes, or was there a moment ago? The mission knows that */
   veiled: (() => boolean) | null = null;
-  /** her second long thrust is still to come */ private again = false; private doubled = false;
+  /** her second long thrust is still to come */ private again = false; private doubled = false; /** blows since her last long thrust, turned or not */ private plain = 0;
   // ---- what his lessons do to her (src/moves/moves.ts, Taught), in the third fight only
   wrapped(secs: number): void { if (this.way.third) this.guard.opened(secs); }
   fooled(): void { if (this.way.third) this.guard.opened(0.5); }
@@ -170,7 +170,7 @@ export class OneHand implements Mind {
     this.phaseT += DT; this.stood += DT;
     if (this.phase === 'waits' && this.stood > (this.way.comes ?? Infinity)) { if (this.began < 0) this.began = f.fight.time; this.to('comes'); this.tells({ type: 'comes' }); }
     this.helps(a);
-    if (a !== this.act) { this.act = a; if (a) this.tells({ type: 'lifts', stroke: a.a.id as Stroke }); }
+    if (a !== this.act) { this.act = a; if (a) { this.plain = a.a.id === 'long' ? 0 : this.plain + 1; } if (a) this.tells({ type: 'lifts', stroke: a.a.id as Stroke }); }
     const up = !!a && !a.tell.struck;
     look.tip = clamp(look.tip + (up || this.left > 0 ? DT / 0.12 : -DT / 0.3), 0, 1);
     look.stance = this.phase === 'touch' ? 'touch' : this.phase === 'rolls' ? 'roll' : 'rest';
@@ -195,6 +195,8 @@ export class OneHand implements Mind {
     if (guard.ready && this.rested >= rest && off < 0.5) {
       const id = this.next(d);
       if (id && !this.decided && this.slow > 0) { b.enter('fight'); f.begin(STROKES[id], f.fight.time + STROKES[id].wind + this.slow); return true; }
+      // (in the third fight she thrusts from close by as well: he may not stand where it can't be asked for)
+      if (id === 'long' && way.third === 'comes') { b.enter('fight'); f.begin(STROKES.long, f.fight.time + STROKES.long.wind); return true; }
       if (id && b.ask(id)) return true;
     }
     if (d > 2.2 && way.third !== 'wall') b.step(x, z, f.kind.speed * (this.after ? 2.2 : this.earnest ? 1.5 : 1));
@@ -253,6 +255,7 @@ export class OneHand implements Mind {
     // (no blade turns the long one: while he is still learning to turn hers, she comes nearer instead)
     const learns = !!this.way.asks && !this.decided && this.missed >= 2;
     const ends = this.left === 1 && this.parts === 0 && this.before !== 'long', kept = this.rested > 3.5 || this.after;
+    if (this.way.third === 'comes' && this.plain >= 2 && d >= 1.2 && d <= STROKES.long.from[1]) return 'long';
     if (!learns && (ends || kept) && this.knows !== 'thrust' && d >= STROKES.long.from[0] && d <= STROKES.long.from[1] && (d > 3 || this.knows === 'sweep' || this.before !== 'long')) return 'long';
     if (d > STROKES.across.from[1]) return null;
     return this.before === 'across' ? 'back' : this.before === 'back' && d < 2.4 ? 'rising' : 'across';

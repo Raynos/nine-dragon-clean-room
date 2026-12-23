@@ -1,5 +1,5 @@
-// Mission 10, The Gate (missions/m06-m10.md, M10), for the page that plays missions (?m=10). So far Master Lo's room, her fight and how it ends, and
-// Zhen at the gate in three parts. The floor of the foundry with its two torch men is not built: a line says so, and the mission goes on.
+// Mission 10, The Gate (missions/m06-m10.md, M10), for the page that plays missions (?m=10). The hot floor, Master Lo's room, and
+// Zhen at the gate, each in a small place of its own till The Foundry (D11) has them.
 import type { Beat, Extra, Game, Mission, Playing } from '../../../pages/one/types';
 import type { Foe } from '../../foes/foe';
 import type { HeroBody } from '../../yard/bodies';
@@ -7,12 +7,12 @@ import { expectedTier } from '../../combat/balance';
 import { HazardView } from '../../kit/hazard-view';
 import { LessBody } from '../../kit/less-body';
 import type { Todo } from '../../mmo/page';
-import { unbuilt } from '../m8/staged';
 import { M10, type M10Beat } from './beats';
 import { LoFight } from './lo';
 import { LoBody } from './lo-view';
 import { GOOD, ROOM, room } from './room';
 import { gate } from './gate';
+import { floor, hall } from './hot';
 import { before, cheek, comes, herself, pump, wall, yard } from './sister';
 import { lip, under } from './under';
 import { bench, Ends, Enters, smith } from './staged';
@@ -40,9 +40,9 @@ const lo: Beat = ({ game, fresh, tries }) => {
 };
 
 const starts: Record<M10Beat, Beat> = {
-  floor: unbuilt('The floor of the foundry.'), bench, lo, yard, before, wall, pump, comes, lip, cheek, under,
+  floor, bench, lo, yard, before, wall, pump, comes, lip, cheek, under,
 };
 export const mission: Mission = {
-  id: 'm10', beats: M10, starts, places: { foundry: { build: room }, gate: { build: gate } }, scenes: { lo: 'entrance', yard: null }, retry: { wall: 'again', comes: 'again', cheek: 'again' }, armed: ['lo', 'wall', 'comes', 'cheek'], plain: M10.map((b) => b.id),
+  id: 'm10', beats: M10, starts, places: { hall: { build: hall }, foundry: { build: room }, gate: { build: gate } }, scenes: { lo: 'entrance', yard: null }, retry: { wall: 'again', comes: 'again', cheek: 'again' }, armed: ['floor', 'lo', 'wall', 'comes', 'cheek'], plain: M10.map((b) => b.id),
   async opened(game: Game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'foundry') smith(game).away(); if (game.id === 'gate') await herself(game); },
 };
