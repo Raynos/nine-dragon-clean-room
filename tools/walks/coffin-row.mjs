@@ -18,7 +18,9 @@ const steers = async (w, way, secs) => {
     if (p.on && p.y > y - .12 && far < (jump ? .75 : .4)) { at++; turns = 0; took.push(((Date.now() - from) / 1000).toFixed(1)); from = Date.now(); continue; }
     const ahead = -(dx * Math.sin(p.yaw) + dz * Math.cos(p.yaw)) / (far || 1), right = (dx * Math.cos(p.yaw) - dz * Math.sin(p.yaw)) / (far || 1), keys = new Set();
     if (far > .15) { if (ahead > .38) keys.add('KeyW'); if (ahead < -.38) keys.add('KeyS'); if (right > .38) keys.add('KeyD'); if (right < -.38) keys.add('KeyA'); } await hold(keys);
-    if (jump && p.on && p.y < y - .1 && turns % 7 === 3) await w.key('Space', 60); await w.wait(100);
+    if (jump && p.on && p.y < y - .1 && turns % 7 === 3) await w.key('Space', 60);
+    // (at a run he makes .6 m in a tenth of a second: with steps that long he swung to and fro round a point for half a minute)
+    if (turns % 25 === 0) w.say(`     ${turns} turns at point ${at + 1}: ${p.x.toFixed(2)}, ${p.z.toFixed(2)}, y ${p.y.toFixed(2)}, ${far.toFixed(2)} m off, yaw ${p.yaw.toFixed(2)}, ${p.on ? 'stands' : 'in the air'}, ${[...keys].join(' ')}`); await w.wait(far < 1.3 ? 34 : 100);
   }
   await hold(new Set()); w.say('   seconds from point to point:', took.join(' ')); if (at < way.length) w.say(`   he is stuck before point ${at + 1} of ${way.length}:`, w.text(await w.is())); return at === way.length;
 };
