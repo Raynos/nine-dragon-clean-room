@@ -7,7 +7,7 @@ import { FLOOR, rise, spot } from './where';
 const mark = (s: number, q: number, turn: number) => { const [x, y, z] = spot(s, q, rise(s) + .05); return { at: { x, y, z }, facing: turn * Math.PI / 180 }; };
 export const card: Card = {
   id: 'sparrow-town-below', partOf: 'sparrow-town', number: 17, name: 'Sparrow Town',
-  stops: {},
+  open: true, stops: {},
   box: { min: { x: 186, y: FLOOR - 2, z: 186 }, max: { x: 196, y: FLOOR + 11, z: 250 } },
   walk: [{ min: { x: 187.6, y: FLOOR - 1, z: 187.4 }, max: { x: 195, y: FLOOR + 9, z: 249 } }],
   // the plain city's fronts, pillars and beams on this storey, which don't know that it is dark here (they stay solid): the wall is drawn anew in shapes.ts

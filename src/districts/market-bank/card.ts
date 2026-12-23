@@ -6,7 +6,7 @@ import { GATE, LANE, UP, X0, X1, Y, Z0, Z1 } from './plan';
 const E = Math.PI / 2, spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: Y + .05, z }, facing });
 export const card: Card = {
   id: 'market-bank', partOf: 'drowned-market', number: 5, name: 'Drowned Market',
-  stops: {},
+  open: true, stops: {},
   // (only as high as the stair's first landing: over that the stairwell is Sparrow Town's)
   box: { min: { x: X0, y: Y - 1, z: Z0 }, max: { x: 203, y: UP.y + .3, z: Z1 } }, walk: [{ min: { x: X0 - .2, y: Y - 1, z: Z0 }, max: { x: 203, y: UP.y + .4, z: Z1 } }],
   ways: [{ at: { x: X0, y: Y, z: GATE.z }, facing: -E, wide: GATE.wide, high: GATE.high, over: 5, to: 'drowned-market' }, { at: { x: UP.x, y: UP.y, z: UP.z }, facing: E, wide: UP.wide, high: 3, to: 'sparrow-town-steps' },

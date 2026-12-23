@@ -19,6 +19,6 @@ export const card: Card = {
     // the storey at y 76, where nobody has built, and the last flight down to the foot
     way(192.5, 76.1, 188.2, 0, 1.8, 'under-the-dark-stair'), way(198.6, 67.3, 181.3, -E, 2.9, 'market-bank', 3),
   ],
-  stops: {},
+  open: true, stops: {},
   spots: { upper: { at: { x: 190.3, y: 104.05, z: 183 }, facing: N }, lower: { at: { x: 190.6, y: 84.05, z: 181.5 }, facing: 0 } },
 };
