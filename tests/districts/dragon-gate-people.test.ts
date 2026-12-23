@@ -1,11 +1,13 @@
 import { expect, test } from 'vitest';
+import { artStops } from '../../src/districts/dragon-gate/art';
+import { propStops } from '../../src/districts/dragon-gate/props';
 import { people } from '../../src/districts/dragon-gate/people';
 import { card } from '../../src/districts/dragon-gate/card';
 import { DECK, FLOOR, HOUSES, isHole, KIOSKS, TEMPLE } from '../../src/districts/dragon-gate/plan';
 import { stops } from '../../src/districts/dragon-gate/square';
 
 interface Box { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { y: number; w: number; x: number; z: number } }
-const all: Box[] = [...(stops() as Box[]).filter((b) => (b as { tone?: string }).tone !== 'floor'), ...KIOSKS.map(([x, z, t]) => { const a = t * Math.PI / 360; return { x, y: FLOOR + 1.3, z, hx: 1.5, hy: 1.3, hz: 1, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; }),
+const all: Box[] = [...(propStops() as Box[]), ...(artStops() as Box[]), ...(stops() as Box[]).filter((b) => (b as { tone?: string }).tone !== 'floor'), ...KIOSKS.map(([x, z, t]) => { const a = t * Math.PI / 360; return { x, y: FLOOR + 1.3, z, hx: 1.5, hy: 1.3, hz: 1, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; }),
   ...Object.values(HOUSES).map(([x0, x1, z0, z1, top]) => ({ x: (x0 + x1) / 2, y: (FLOOR + top) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (top - FLOOR) / 2, hz: (z1 - z0) / 2 })), { x: TEMPLE.x, y: FLOOR + 3, z: TEMPLE.z, hx: TEMPLE.hall[0], hy: 3, hz: TEMPLE.hall[1] }];
 const room = (p: { x: number; y: number; z: number }): number => Math.min(...all.filter((b) => b.y - b.hy < p.y + 1.7 && b.y + b.hy > p.y + 0.1).map((b) => { const a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, x = p.x - b.x, z = p.z - b.z, u = Math.abs(x * Math.cos(a) - z * Math.sin(a)) - b.hx, v = Math.abs(x * Math.sin(a) + z * Math.cos(a)) - b.hz; return u < 0 && v < 0 ? Math.max(u, v) : Math.hypot(Math.max(u, 0), Math.max(v, 0)); }));
 const feet = [...people.stands.map((s) => ({ id: s.id, p: s.at })), ...people.rounds.flatMap((r) => r.along.map((p, i) => ({ id: `${r.id} ${i}`, p })))];
@@ -20,6 +22,10 @@ test('nobody stands in another, nor in the line from the start to the temple', (
   expect(s.length + people.rounds.length).toBeLessThan(36);
 });
 test('they leave the shops\' counters, the stair and the ways in free', () => {
-  const free = ['smith', 'noodles', 'tea', 'tailor', 'smith-keeper', 'noodles-keeper', 'tea-keeper', 'tailor-keeper', 'stair', 'from market', 'rise', 'start'].map((id) => ({ id, at: card.spots[id]!.at }));
+  const free = ['smith', 'noodles', 'tea', 'tailor', 'smith-keeper', 'noodles-keeper', 'tea-keeper', 'tailor-keeper', 'stair', 'from market', 'rise', 'start', 'stop'].map((id) => ({ id, at: card.spots[id]!.at }));
   for (const [who, p] of [...people.stands.map((s) => [s.id, s.at] as const), ...people.rounds.flatMap((r) => r.along.map((q) => [r.id, q] as const))]) for (const { id, at } of free) if (Math.abs(at.y - p.y) < 2) expect(Math.hypot(at.x - p.x, at.z - p.z), `${who} at ${id}`).toBeGreaterThan(id === 'stair' || id === 'from market' ? 1.5 : 1.2);
+});
+test('where he comes out at the travel stop nothing stands before him, nor where its post is set up', () => {
+  const { at, facing: a } = card.spots.stop!, on = (ahead: number, right: number) => ({ x: at.x + Math.sin(a) * ahead - Math.cos(a) * right, y: at.y, z: at.z + Math.cos(a) * ahead + Math.sin(a) * right });
+  for (const ahead of [0, 1, 2, 3]) expect(room(on(ahead, 0)), `${ahead} m ahead`).toBeGreaterThan(.8); expect(room(on(0, 1.2)), 'the post').toBeGreaterThan(.6);
 });
