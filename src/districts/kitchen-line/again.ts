@@ -54,7 +54,7 @@ export function again(b: Block, rows: readonly (readonly number[])[], seen: (x: 
     const [what, x, y, z, l, h, w, yaw, half = 0, straight = 0, rise = 0] = row;
     const hx = l! / 2, hy = h! / 2, hz = w! / 2, paint = what === 1 ? ROOF : hy > 6 ? STAINED : WALL;
     b.walls.at([x!, y!, z!], yaw!, () => {
-      if (what !== 3) { b.walls.box([-hx, -hy, -hz], [hx, hy, hz], paint, y! - hy < 254 && Math.min(hx, hy, hz) > 0.2 ? { bevel: 0.05 } : {}); return; }
+      if (what !== 3) { b.walls.box([-hx, -hy, -hz], [hx, hy, hz], paint, /* (no soft edges below the street, where nobody is near) */ y! - hy > 247 && y! - hy < 254 && Math.min(hx, hy, hz) > 0.2 ? { bevel: 0.05 } : {}); return; }
       const N = 10, under = (u: number): number => Math.min(hy, -hy + straight + rise * Math.sqrt(Math.max(0, 1 - (u / half) ** 2)));
       if (half < hx) for (const s of [-1, 1]) b.walls.box([s < 0 ? -hx : half, -hy, -hz], [s < 0 ? -half : hx, hy, hz], STAINED);
       for (let i = 0; i < N; i++) { const u0 = -half + 2 * half * i / N, u1 = -half + 2 * half * (i + 1) / N, a = under(u0), c = under(u1); b.walls.quad([u0, a, hz], [u1, c, hz], [u1, hy, hz], [u0, hy, hz], STAINED, { u0 }); b.walls.quad([u1, c, -hz], [u0, a, -hz], [u0, hy, -hz], [u1, hy, -hz], STAINED, { u0 }); b.walls.quad([u0, a, -hz], [u1, c, -hz], [u1, c, hz], [u0, a, hz], STAINED); }

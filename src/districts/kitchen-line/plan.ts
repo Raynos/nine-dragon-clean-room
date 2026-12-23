@@ -33,6 +33,8 @@ export const PLAN: StreetPlan = {
     rail('north, end', [-150.5, -69.9], [-138.4, -64.5]),
     // the notch between the square and the terrace of the long tables, open down to the gorge (its terrace side is in the other half's plan)
     rail('notch 0', [-171.5, 16.9], [-171.5, 22.9]), rail('notch 1', [-171.5, 22.9], [-179.6, 22.9]), rail('notch 2', [-179.6, 22.9], [-179.4, 24.3]),
+    // the deck's end, east of the square
+    rail('deck', [-150.3, -5.9], [-150.3, 4.3]),
     rail('edge 0', [-143.4, -37.4], [-150.38, -32.42]), rail('edge 1', [-150.38, -32.42], [-153.34, -30.82]), rail('edge 2', [-153.34, -30.82], [-155.13, -28.35]), rail('edge 3', [-155.13, -28.35], [-157.49, -25.12]), rail('edge 4', [-157.49, -25.12], [-159.46, -21.5]),
   ],
 };

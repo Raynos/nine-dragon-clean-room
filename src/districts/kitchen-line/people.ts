@@ -5,7 +5,7 @@ import type { People, Stands } from '../../zone/people';
 import { FOOT } from './card';
 import { PLAN, TOPS } from './plan';
 import { TAP } from './tap';
-import { at, ROOFS, STANDS, stoolsOf, TABLES } from './where';
+import { at, ROOFS, STALLS, STANDS, stoolsOf, TABLES } from './where';
 
 const RAD = Math.PI / 180, COOK = ['rubber shoes', 'apron'] as const, PORTER = ['rubber shoes', 'towel'] as const;
 const on = ([x, , z]: readonly [number, number, number], y: number = FOOT): Vec => ({ x, y: y + 0.02, z }), look = (from: Vec, x: number, z: number): number => Math.atan2(x - from.x, z - from.z);
@@ -17,6 +17,8 @@ const cooks = STANDS.map((s, i): Stands => i < 4 ? { id: `cook-${i}`, at: on(at(
 const guests = STANDS.flatMap((s, i) => (i % 2 ? [1] : [0, 2]).map((q): Stands => ({ id: `eats-${i}-${q}`, at: on(stoolsOf(s, i)[q]!), facing: (s.turn + 180) * RAD, does: eats[q]!, role: 'sitter', seat: 0.3, dry: true, ...(q === 1 ? { wears: PORTER } : {}) })));
 const round = TABLES.flatMap(([x, z], t) => [t % 3, (t + 1) % 3].slice(0, t % 2 ? 1 : 2).map((i, n): Stands => { const a = i * 2.1 + x, p = { x: x + Math.cos(a) * 0.8, y: FOOT + 0.02, z: z + Math.sin(a) * 0.8 }; return { id: `table-${t}-${n}`, at: p, facing: look(p, x, z), does: n ? 'talk' : 'eat', role: 'sitter', seat: 0.3, dry: true }; }));
 const roofs = ROOFS.map(([x, z, turn], i): Stands => ({ id: `roof-cook-${i}`, at: { x: x - Math.sin(turn * RAD) * 0.5, y: TOPS.low + 0.04, z: z - Math.cos(turn * RAD) * 0.5 }, facing: turn * RAD, does: i === 1 ? 'calls' : 'pot', role: 'vendor', dry: true, wears: COOK }));
+/** the two stalls at the northern end */
+const north = STALLS.flatMap((s, i): Stands[] => [{ id: `north-cook-${i}`, at: on(at(s, -s.wide / 2 - 0.45, 0.6)), facing: (s.turn + 60) * RAD, does: 'pot', role: 'vendor', dry: true, wears: COOK }, ...(i ? [2] : [0, 2]).map((q): Stands => ({ id: `north-eats-${i}-${q}`, at: on(stoolsOf(s, i)[q]!), facing: (s.turn + 180) * RAD, does: eats[q]!, role: 'sitter', seat: 0.3, dry: true }))]);
 /** the street's own middle, and one point more, round the corner of the stall south of the pier */
 const LINE = PLAN.way.flatMap(({ at: p }): (readonly [number, number, number])[] => (p[2] === 13 ? [[-174.7, FOOT, 11.9], p] : [p])), END = LINE.length - 1, LAST = END - 1;
 /** along it, from one of its points to another, `by` m to its side */
@@ -30,7 +32,7 @@ export const people: People = {
     ...cooks.slice(0, 5), ...guests.slice(0, 6), ...round.slice(0, 3), ...cooks.slice(5), roofs[0]!, ...guests.slice(6), ...round.slice(3), ...roofs.slice(1),
     { id: 'hair-waits', at: { x: -153.9, y: FOOT + 0.02, z: -41.9 }, facing: 34.3 * RAD, does: 'phone', role: 'watcher' }, { id: 'mender', at: { x: -150.9, y: FOOT + 0.02, z: -43.6 }, facing: 10 * RAD, does: 'calls', role: 'vendor', wears: COOK },
     { id: 'waits-train', at: { x: -193.4, y: FOOT + 0.02, z: -3 }, facing: 1.2, does: 'phone', role: 'watcher' }, { id: 'waits-bag', at: { x: -192.9, y: FOOT + 0.02, z: 1.7 }, facing: 1.9, does: 'bag', role: 'watcher' },
-    ...queue,
+    ...north, ...queue,
   ],
   // (they turn round before the bend to the long tables, where a camp stands, and pass the Conductor's place at the northern end with 3 m between)
   rounds: [

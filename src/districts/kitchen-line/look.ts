@@ -13,7 +13,7 @@ import { stationThings } from './station';
 import { Stood } from './stood';
 import { Lock } from './tap';
 import { Passing } from './train';
-import { at, NORTH, ROOFS, STANDS, stoolsOf, TABLES } from './where';
+import { at, NORTH, ROOFS, STALLS, STANDS, stoolsOf, TABLES } from './where';
 import { zone } from './zone';
 
 const RAD = Math.PI / 180;
@@ -24,6 +24,7 @@ export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
     for (const s of STANDS) s.cooks.forEach((name, i) => { const n = s.cooks.length, deep = name === 'noodle-stove' ? 0.22 : 0.5, [x, y, z] = at(s, (i - (n - 1) / 2) * (s.wide / n), deep, 0.76); stand(name, x, y, z, s.turn); });
     // behind each cook what he needs, and before him low stools
     for (const [i, s] of STANDS.entries()) { const back = i < 4 ? -1.7 : 0; if (back) { const name = (['prep-counter', 'steamer-shelf', 'warm-cabinet', 'steel-sink'] as const)[i]!, [x, y, z] = at(s, -0.5, back - 0.6); stand(name, x, y, z, s.turn); const [u, v, w] = at(s, 1, back - 0.4); stand(i % 2 ? 'pot-trolley' : 'grocer-rack', u, v, w, s.turn - 8); } for (const [q, a] of [-0.95, 0, 0.95].entries()) { const [x, y, z] = stoolsOf(s, i)[q]!; stand('low-stool', x, y, z, i * 40 + a * 50, (['own', 'blue', 'green'] as const)[(i + Math.round(a)) % 3 || 0]); } }
+    for (const [i, s] of STALLS.entries()) { s.cooks.forEach((name, k) => { const [x, y, z] = at(s, (k - 0.5) * s.wide / 2, name === 'noodle-stove' ? 0.22 : 0.5, 0.76); stood.put('north', street, name, [x, y, z], s.turn); }); for (const [q, [x, y, z]] of stoolsOf(s, i).entries()) stood.put('north', street, 'low-stool', [x, y, z], q * 50, { paint: (['own', 'blue', 'green'] as const)[(q + i) % 3]! }); }
     // the lift for bowls hangs from the trestle over the roof, a bowl window looks on to the square, and tables stand where the light falls
     stand('bowl-lift', -165.6, 272.4, -5.4, 0); stand('bowl-window', -173.2, FOOT + 1.05, 5.4, -90);
     for (const [x, z] of TABLES) { stand('round-table', x, FOOT, z, x * 20); for (let i = 0; i < 3; i++) { const a = i * 2.1 + x; stand('low-stool', x + Math.cos(a) * 0.8, FOOT, z + Math.sin(a) * 0.8, a * 57, (['own', 'blue', 'green'] as const)[i]); } }
