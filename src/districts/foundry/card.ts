@@ -30,5 +30,5 @@ export const card: Card = {
   unpainted: [{ min: { x: -88, y: DECK - .1, z: 78 }, max: { x: -46, y: DECK + 19, z: 107 } }, { min: { x: -92, y: DECK - .1, z: 106.6 }, max: { x: -46, y: DECK + 14, z: 162.6 } }],
   spots: { gate: hallMark(3.8, 4.4, 180), yard: hallMark(3.8, 21, 180), 'lo-door': hallMark(10.4, 5.6, 90), stop: hallMark(2.2, 22.6, 0), head: mark(26.5, .8), channel: mark(35, 1), plate: mark(36.2, -1.2, -90), grille: mark(37.8, 3, -90), bed: mark(49, .4, -30), cooling: mark(70, 1, 0), end: mark(86, .6, 180),
     smith: mark(42.7, 6.9, 90), 'smith-keeper': mark(42.7, 9.25, -90), contract: mark(54.5, 5.2, 90), /** he eats here, and the cook behind it */ noodles: mark(57.4, 8.3, 90), 'noodles-keeper': mark(57.4, 10.45, -90),
-    'find 1': mark(30.3, -7.1, -90), 'find 2': mark(59.8, 12.6, 40), 'find 3': mark(86.4, -6.6, -60) },
+    'find 1': mark(30.3, -7.1, -90), 'find 2': mark(59.8, 12.6, 40), 'find 3': mark(86.4, -6.6, -60), 'find 4': hallMark(-4.1, 3.2, -150), 'find 5': mark(62.8, -6.4, -90), 'find 6': mark(85.4, 6.5, 90), /** at the railing, where the slag ends and the low houses begin */ view: mark(61.7, 11.9, 90) },
 };

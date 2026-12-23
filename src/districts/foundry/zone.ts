@@ -1,5 +1,5 @@
-// What there is to do in the Foundry's first street: the cutting crew, who cut up at the bend what comes through the gate and let nobody by; a smith, two
-// contracts and three things to find.
+// What there is to do in the Foundry's first street: the cutting crew, who cut up at the bend what comes through the gate and let nobody by; a smith,
+// contracts, six things to find and a view.
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
@@ -19,11 +19,13 @@ const HEAD = { ...OWN.torch!, elite: true, name: 'Head cutter', hp: OWN.torch!.h
 const WINCH = { ...OWN.winchman!, hp: OWN.winchman!.hp * 1.5, dmg: 1.15 };
 const by = (id: string) => people.stands.find((p) => p.id === id)!.at;
 export const finds: Finds = {
-  // (no view: rock and roofs stand round the whole street, and a telescope would look at a wall)
-  views: [],
+  // from the glowing slag (east) over the castings to the low houses and the sky behind them (south): the one side where neither rock nor roofs stand
+  views: [{ id: 'slag', name: 'Over the slag', on: spots.view!, from: spots.view!.facing + .1, to: spots.view!.facing - 1.6, shows: 60, down: .06 }],
   hidden: [
     // behind the furnace; between the coke and the railing; and by the last ladle
     { id: 'furnace', look: 'kitbag', paint: 'olive', on: spots['find 1']!, holds: { pockets: 7 } }, { id: 'railing', look: 'satchel', on: spots['find 2']!, holds: { pockets: 9 } }, { id: 'ladle', look: 'red-chest', on: spots['find 3']!, holds: { base: 'step-boots', grade: 3 } },
+    // between the casting pit and the gate; under the painted hammer, where a blade was left to be fetched; and at the shut store, past the crew
+    { id: 'pit', look: 'cash-box', on: spots['find 4']!, holds: { pockets: 8 } }, { id: 'hammer', look: 'long-case', on: spots['find 5']!, holds: { base: 'rail-jian', grade: 2 } }, { id: 'store', look: 'chest', paint: 'red', on: spots['find 6']!, holds: { pockets: 10 } },
   ],
 };
 export const zone: Ground = {

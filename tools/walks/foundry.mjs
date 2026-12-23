@@ -1,4 +1,4 @@
-// The Foundry, for somebody of level 11: he comes by the map's own button, sees the smith, eats, opens the three hidden things, beats the cutting crew and is paid,
+// The Foundry, for somebody of level 11: he comes by the map's own button, sees the smith, eats, opens the six hidden things, looks out over the slag, beats the cutting crew and is paid,
 // carries two bars, and the page is closed and opened again. Then the crew's second band and the third with the head cutter, whether they come after him, and
 // leaps over the slag's railing, at the gate and at the shutter in the south. No picture is drawn.
 export const save = 'after-mission-6', as = { level: 11, coins: 600 };
@@ -22,7 +22,12 @@ export default [
   }],
   ['smith', 25, (w) => w.counter([-55.1, Y, 119.23], w.EAST, 'smith')],
   ['kitchen', 25, (w) => w.counter([-56.07, Y, 136.7], 1.22, 'kitchen')],
-  ['finds', 60, async (w) => { await w.find([-70.23, Y, 108.59], -1.36, 'bag behind the furnace'); await w.find([-53.45, Y, 141.24], .27, 'satchel at the railing'); await w.find([-81.94, Y, 157.06], -1.53, 'chest by the last ladle'); }],
+  ['finds', 60, async (w) => { await w.find([-70.23, Y, 108.59], -1.36, 'bag behind the furnace'); await w.find([-53.45, Y, 141.24], .27, 'satchel at the railing'); await w.find([-81.94, Y, 157.06], -1.53, 'chest by the last ladle');
+    for (const [n, what] of [[4, 'cash box by the casting pit'], [5, 'case under the painted hammer'], [6, 'red chest at the shut store']]) { const m = await w.p.evaluate((k) => { const q = window.one.game.marks[k]; return q && [[q.at.x, q.at.y, q.at.z], q.facing]; }, `foundry/find ${n}`); if (w.check(`${what}: its place is known`, !!m)) await w.find(m[0], m[1], what); } }],
+  ['view', 45, async (w) => {
+    const m = await w.p.evaluate(() => { const q = window.one.game.marks['foundry/view']; return [[q.at.x, q.at.y, q.at.z], q.facing]; }), was = (await w.is()).xp; await w.put(m[0], m[1], 1200); const v = await w.until((q) => q.use === 'Look out', 6); if (!w.check('he can look out over the slag', v.use === 'Look out', w.text(v))) return;
+    await w.key('KeyE'); await w.wait(9000); await w.key('Escape'); await w.wait(1500); const now = await w.is(), seen = await w.p.evaluate(() => window.one.visit.won.finds.filter((f) => f.includes('foundry'))); w.check('the view is his, and he stands there again', seen.some((f) => f.includes('slag')) && now.ready !== false, `${seen.join(', ')}; ${w.text(now)}, xp before ${was}`);
+  }],
   ['gang', 110, async (w) => { await well(w); await w.gang(CREW, BEFORE, DOWN, { men: 3 }); }],
   ['bars', 60, async (w) => {
     await w.put([-56.6, Y, 125.8], w.EAST, 1500); let v = await w.until((q) => q.use, 6); if (!w.check('he can take the bars', v.use === 'Take the bars', `${w.text(v)}; ${await tasks(w)}`)) return; const was = v.coins; await w.key('KeyE'); await w.wait(1200);
