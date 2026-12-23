@@ -49,6 +49,8 @@ export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | '
   /** solid things of its own, such as stalls */ ground?: Pick<PlaceParts['ground'], 'solids'>;
   /** Something of it shall look another way (`game.show`): false if it has nothing of that name */ shows?(name: string, how: string): boolean;
   /** once a picture, while he is near */ draw?(dt: number, eye: THREE.Vector3): void;
+  /** Lamps that change as they burn (melt, sparks), asked once a picture: `tint(lamp, r, g, b)` with the lamp's place in its own `lamps`, and linear colour times
+   *  power. List each with its usual one: which are the nearest, and the wide light, keep to that */ burns?(tint: (lamp: number, r: number, g: number, b: number) => void): void;
   /** Its camps, jobs, rares, finds and spots, in the city's metres, with the same `id` as where it is a free place of its own: then it is
    *  the same place in his save. It plays while he is in the district's box (Open.enters) */
   zone?: Ground;
