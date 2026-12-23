@@ -22,6 +22,10 @@ export const GABLES = HOUSES.map(({ x, z, hx, hz, top }) => ({ min: { x: x - hx 
 export const PAINTED = [{ min: { x: 174, y: 395.05, z: -169.3 }, max: { x: 205, y: 407.3, z: -98.2 } }, { min: { x: 166, y: 395.08, z: -169 }, max: { x: 174, y: 399, z: -134.6 } }, { min: { x: 167, y: 395.08, z: -125 }, max: { x: 174, y: 399, z: -98.2 } },
   // the city's struts between the wind engine's feet: hidden, for shapes.ts draws the engine, they still had bodies, and nobody came through between the legs
   { min: { x: 175, y: 421.95, z: -179 }, max: { x: 184.6, y: 424.05, z: -169.4 } },
+  // and its unseen parapet on the slab's side towards the footbridge: it stopped whoever ran the storm warning
+  { min: { x: 183.4, y: 421.2, z: -172.2 }, max: { x: 183.8, y: 421.4, z: -171.7 } },
+  // and its bare poles along the lip before the engine house
+  { min: { x: 166, y: 396, z: -180 }, max: { x: 171.2, y: 397, z: -169 } },
   // a board over the landing of the stair up the cliff: under it he has no room to take the next step
   { min: { x: 166.9, y: 394.8, z: -126.8 }, max: { x: 167.5, y: 394.96, z: -126.2 } }];
 /** the engine house at the street's north end, with the great wind engine on its roof */

@@ -72,7 +72,7 @@ export class SixOClock implements Mind {
   }
 }
 export const kind: OwnKind = {
-  ...OWN.dashsword!, name: "Six O'Clock", zh: '六點鐘', leaves: 'parachute-silk', levels: [16, 18], strong: true, heavy: true, hp: 3, poise: 99,
+  ...OWN.dashsword!, look: 'cream-suit', name: "Six O'Clock", zh: '六點鐘', leaves: 'parachute-silk', levels: [16, 18], strong: true, heavy: true, hp: 3, poise: 99,
   outline: 'A man in a good suit under a canopy of parachute silk, a short sword in his right hand.',
   asks: 'Only in the air can you catch him. Touch him there, or let the hook take you to him, three times.',
   attacks: [{ id: 'silk', name: 'Cut the silk', strike: 'arc', from: [0, 5], wind: .85, recover: .4, cd: 4.5, mul: .4, reach: 3.6, arc: 360, knock: 0 }],

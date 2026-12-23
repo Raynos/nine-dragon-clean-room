@@ -173,7 +173,7 @@ function tower(s: Shape): void {
 }
 /** The board at its back: cream planks with a red border, cut like a swallow's tail at the end, and the swallow itself on both sides */
 function vane(s: Shape): void {
-  /* (from the street and the wind one sees it against the light: so the paint has a little of its own) */ const cream: Paint = { scan: 'plain', tint: [.8, .66, .42], grime: .35, glow: .16 }, edge: Paint = { scan: 'plain', tint: [.62, .1, .05], grime: .3, glow: .14 }, ink: Paint = { scan: 'plain', tint: [.05, .14, .2], grime: .2, glow: .05 }, iron: Paint = { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .3, grime: .4 };
+  /* (from the street and the wind one sees it against the light: so the paint has a little of its own) */ const cream: Paint = { scan: 'plain', tint: [.8, .66, .42], grime: .35, glow: .012 }, edge: Paint = { scan: 'plain', tint: [.62, .1, .05], grime: .3, glow: .012 }, ink: Paint = { scan: 'plain', tint: [.05, .14, .2], grime: .2 }, iron: Paint = { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .3, grime: .4 };
   s.at([173.14, 436.9, -178.18], 239.308, () => {
     const n = 11, w = 5.2 / n, half = (z: number): number => 1.25 + (z + 2.6) / 5.2 * .85;
     for (let i = 0; i < n; i++) { const z = -2.6 + i * w, h = half(z + w / 2), gap = i >= n - 3 ? (i - n + 4) * .42 : 0, paint = i === 0 || i >= n - 2 ? edge : cream; for (const e of [-1, 1]) s.box([-.05, e > 0 ? gap : -h, z + .012], [.05, e > 0 ? h : -gap, z + w - .012], paint, { bevel: .01 }); }

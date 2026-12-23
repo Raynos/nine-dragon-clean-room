@@ -41,7 +41,7 @@ const TRIES: readonly Try[] = [
 ];
 /** the ridge with its own roofs in the real city, and somebody who walks from place to place on it, or leaps */
 async function ridgeIn(): Promise<{ hero(x: number, y: number, z: number): Climber; go(h: Climber, to: readonly (readonly [number, number])[], secs: number, jump?: number): number }> {
-  const file = JSON.parse(gunzipSync(readFileSync(process.env.KITE_CITY!)).toString()) as Packed; undress(file, [...CARDS, { ...card, gone: [ROOFTOPS], covers: [], unpainted: [] }]);
+  const file = JSON.parse(gunzipSync(readFileSync(process.env.KITE_CITY!)).toString()) as Packed; undress(file, [...CARDS, { ...card, gone: [ROOFTOPS], covers: [] }]);
   const city = builtCity(file, places as never).geo.solids.filter((b: Solid) => b.x > 125 && b.x < 235 && b.z > -300 && b.z < -150 && b.y + b.hy > 300);
   const place = new Place(await Physics.create(), { solids: [...city, ...solidsOf(), ...bodies(), ...rimsOf(), ...ridgeSolids(), ...ridgeRims()], anchors: [], updrafts: [], labels: [], spawn: { x: 171, y: STREET, z: -170 } }); place.phys.step(); place.phys.refreshQueries();
   return { hero(x, y, z) { const h = new Climber(place, { x, y, z }, 0); h.catches.add('kite-roofs', [...softsOf(), ...ridgeSofts()]); place.phys.refreshQueries(); return h; }, go(h, to, secs, jump = 0) {
