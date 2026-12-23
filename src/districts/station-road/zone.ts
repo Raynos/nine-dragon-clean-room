@@ -7,6 +7,7 @@ import { sergeant } from '../../kit/sergeant';
 import { each, workOf, type Camp, type Ground, type Job, type Rare } from '../../zone/grounds';
 import { card } from './card';
 import { finds } from './finds';
+import { byLuggage, LOOKS_OUT } from './luggage';
 import { people } from './people';
 import { on } from './things';
 
@@ -16,7 +17,7 @@ const at = (along: number, across: number): { x: number; y: number; z: number } 
 /** he comes from the station, so they look down the road to the south */
 const man = (id: string, along: number, across: number): DenFoe => { const a = at(along, across), b = at(along - 1, across); return { kind: 'cleaver_boy', own: OWN[id], at: a, facing: Math.atan2(b.x - a.x, b.z - a.z) }; };
 const camp = (id: string, name: string, along: number, across: number, round: number, more: Pick<Camp, 'level' | 'respawn' | 'bands'>): Camp => { const m = at(along, across); return { id, name, mark: m, box: { min: { x: m.x - round, y: m.y - 1.5, z: m.z - round }, max: { x: m.x + round, y: m.y + 2.5, z: m.z + round } }, ...more }; };
-const from = (den: string) => (f: Foe): boolean => f.den === den, NOODLES = at(58.9, -.85), COOK = { x: 170.65, y: NOODLES.y, z: 4.4 };
+const from = (den: string) => (f: Foe): boolean => f.den === den, NOODLES = at(58.9, -.85), COOK = { x: 170.65, y: NOODLES.y, z: 4.4 }, LUGGAGE = (([x, y, z]) => ({ x, y: y + .05, z }))(byLuggage(.05, 1.15));
 
 /** the patrol goes so far and back again */
 const WALK = at(11, 2.4);
@@ -49,5 +50,6 @@ export const zone: Ground = {
     'station-road.badge': (id) => ({ id, name: 'No badge on the road', text: 'Beat whoever leads the patrol', of: 1, counts: (f) => f.den === PATROL && f.rank === 'elite', at: at(6, 2.4) }),
     'station-road.seven': (id) => ({ id, name: 'A quiet road', text: 'Beat anyone who robs it', of: 7, counts: (f) => f.den === TOLL || f.den === LORRY, at: at(100, 1) }),
   }),
-  spots: { /** at the noodle cart, between its stools, and the cook behind it */ noodles: { at: NOODLES, facing: Math.atan2(COOK.x - NOODLES.x, COOK.z - NOODLES.z) }, 'noodles-keeper': { at: COOK, facing: Math.atan2(NOODLES.x - COOK.x, NOODLES.z - COOK.z) } },
+  spots: { /** at left luggage, and who sells there */ trader: { at: LUGGAGE, facing: LOOKS_OUT + Math.PI }, 'trader-keeper': { at: by('luggage-man'), facing: LOOKS_OUT },
+    /** at the noodle cart, between its stools, and the cook behind it */ noodles: { at: NOODLES, facing: Math.atan2(COOK.x - NOODLES.x, COOK.z - NOODLES.z) }, 'noodles-keeper': { at: COOK, facing: Math.atan2(NOODLES.x - COOK.x, NOODLES.z - COOK.z) } },
 };

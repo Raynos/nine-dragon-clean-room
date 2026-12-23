@@ -14,7 +14,7 @@ import { LONG, on } from './things';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
-const RAIL = plain([.2, .19, .18], { metal: 1, wet: .6, grime: .6 }), GROOVE = plain([.012, .011, .01], { wet: .6 }), SETTS: Paint = { scan: 'paving-blocks', tint: [.8, .83, .93], wet: .9, grime: 1 }, WHITE: Paint = { scan: 'concrete-plain', tint: [1.5, 1.45, 1.3], wet: .7, grime: 1 }, YELLOW: Paint = { scan: 'concrete-plain', tint: [2.5, 1.5, .26], wet: .7, grime: .8 }, COVER: Paint = { scan: 'metal-flaking', tint: [.42, .4, .38], wet: .9, grime: .9 };
+const RAIL = plain([.2, .19, .18], { metal: 1, wet: .6, grime: .6 }), GROOVE = plain([.012, .011, .01], { wet: .6 }), SETTS: Paint = { scan: 'paving-blocks', tint: [.74, .77, .87], wet: .45, grime: 1 }, WHITE: Paint = { scan: 'concrete-plain', tint: [1.5, 1.45, 1.3], wet: .7, grime: 1 }, YELLOW: Paint = { scan: 'concrete-plain', tint: [2.5, 1.5, .26], wet: .7, grime: .8 }, COVER: Paint = { scan: 'metal-flaking', tint: [.42, .4, .38], wet: .9, grime: .9 };
 /** a strip along the road between two distances from its middle, just over the paving */
 function strip(s: Shape, from: number, to: number, a: number, b: number, up: number, paint: Paint): void { const n = Math.max(1, Math.ceil((to - from) / 4)); for (let i = 0; i < n; i++) { const p = from + (to - from) * i / n, q = from + (to - from) * (i + 1) / n; s.quad(on(p, a, up).at, on(p, b, up).at, on(q, b, up).at, on(q, a, up).at, paint, { normal: [0, 1, 0], u0: p, v0: a }); } }
 
@@ -34,14 +34,14 @@ export function lines(wet: Shape, s: Shape): void {
 
 /** Where the road has been mended: metres along and across, how long and wide, and with what. Slate slabs that somebody had left over, and bricks laid flat */
 const MENDS: readonly (readonly [number, number, number, number, 'slate' | 'brick'])[] = [[28.4, -2.7, 1.8, 1.2, 'slate'], [33.4, 1.45, 1.9, 1.3, 'brick'], [34.2, -.62, 1.6, 1.1, 'brick'], [40.8, 1.5, 1.8, 1, 'slate'], [41.2, -2.6, 1.5, 1, 'brick'], [47.6, -.62, 1.7, 1.1, 'brick'], [52.6, 1.4, 1.9, 1, 'slate'], [66, 1.4, 1.7, 1.1, 'brick'], [77.5, -.62, 1.6, 1, 'brick'], [10.4, -2.4, 1.9, 1.2, 'slate'], [17.6, .95, 1.3, .8, 'brick'], [25, -.62, 1.7, 1, 'brick'], [30.6, 2.5, 1.9, 1, 'slate'], [37, 2.35, 2.2, 1.3, 'brick'], [44, -2.7, 1.5, .9, 'slate'], [57.4, -.62, 1.2, .8, 'brick'], [62.6, 2.4, 1.8, 1, 'slate'], [69.4, -2.6, 2, 1.1, 'brick'], [82.4, 1, 1.4, .9, 'slate'], [90, 2.5, 2.1, 1.2, 'brick'], [98, -2.5, 1.7, 1, 'slate'], [105.6, -.62, 1.5, .9, 'brick']];
-const SLATE = [.72, .95, 1.4] as const, CLAY = [3.4, 1.15, .75] as const, BED: Paint = { scan: 'concrete-dark', tint: [.4, .37, .34], wet: .8, grime: 1 };
+const SLATE = [.72, .95, 1.4] as const, CLAY = [3.4, 1.15, .75] as const, BED: Paint = { scan: 'concrete-dark', tint: [.4, .37, .34], wet: .4, grime: 1 };
 export function mends(wet: Shape): void {
   const flat = (x0: number, z0: number, x1: number, z1: number, up: number, paint: Paint): void => wet.quad([x0, up, z1], [x1, up, z1], [x1, up, z0], [x0, up, z0], paint, { normal: [0, 1, 0] });
   for (const [k, [a, x, long, wide, kind]] of MENDS.entries()) {
     const r = dice(300 + k), brick = kind === 'brick', [L, H] = brick ? [.24, .115] : [.62, .42], rows = Math.max(2, Math.round(wide / H)), { at, turn } = on(a, x); wet.at(at, turn, () => {
       for (let j = 0; j < rows; j++) {
         const v = (j + .5) / rows * 2 - 1, half = long / 2 * (brick ? Math.sqrt(Math.max(.12, 1 - v * v * .8)) * (.8 + r() * .3) : .75 + r() * .3), z = (j - rows / 2) * H, first = -half + (j % 2) * L / 2, n = Math.max(1, Math.round((half - first) / L)); flat(first - .03, z - .012, first + n * L + .02, z + H, .009, BED);
-        for (let i = 0; i < n; i++) { const t = .8 + r() * .4, c = brick ? CLAY : SLATE; flat(first + i * L, z, first + (i + 1) * L - .014, z + H - .014, .0135, { scan: brick ? 'concrete-stained' : 'paving-granite', tint: [c[0] * t, c[1] * t, c[2] * t], wet: brick ? .7 : .95, grime: .8 }); }
+        for (let i = 0; i < n; i++) { const t = .8 + r() * .4, c = brick ? CLAY : SLATE; flat(first + i * L, z, first + (i + 1) * L - .014, z + H - .014, .0135, { scan: brick ? 'concrete-stained' : 'paving-granite', tint: [c[0] * t, c[1] * t, c[2] * t], wet: brick ? .3 : .5, grime: .8 }); }
       }
     });
   }

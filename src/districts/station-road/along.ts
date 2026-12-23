@@ -16,7 +16,7 @@ export function measure(way: readonly V3[]): Measure {
   return { on, LONG: way.slice(1).reduce((n, b, i) => n + Math.hypot(b[0] - way[i]![0], b[2] - way[i]![2]), 0) };
 }
 
-const STONE: Paint = { scan: 'paving-slabs', tint: [.86, .93, 1.07], wet: .8, grime: .55 };
+const STONE: Paint = { scan: 'paving-slabs', tint: [.76, .82, .94], wet: .4, grime: .55 };
 /** the paving, from one side of the street (metres across) to the other */
 export function pave(wet: Shape, { on, LONG }: Measure, from: number, to: number): void {
   const N = Math.ceil(LONG / 3); for (let i = 0; i < N; i++) { const [p, q] = [LONG * i / N, LONG * (i + 1) / N], a = on(p, from).at, b = on(q, from).at, c = on(q, to).at, d = on(p, to).at; wet.quad(a, d, c, b, STONE, { normal: [0, 1, 0], uv: [[p, -from], [p, -to], [q, -to], [q, -from]] }); }

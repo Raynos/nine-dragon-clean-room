@@ -8,6 +8,7 @@ import { Shape } from '../../src/look/parts/shape';
 import { people } from '../../src/districts/station-road/people';
 import { gather } from '../../src/zone/gather';
 import { bays } from '../../src/districts/station-road/station';
+import { LUGGAGE, luggageSolids } from '../../src/districts/station-road/luggage';
 import { STALL } from '../../src/districts/station-road/stall';
 import { LAMPS, LONG, LORRIES, on, stands } from '../../src/districts/station-road/things';
 import { WALLS } from '../../src/districts/station-road/walls';
@@ -37,7 +38,11 @@ test('one can walk up the steps into the station: only its doorway is open', () 
 test('nothing stands inside the foot of a railway pier', () => { for (const { name, at } of stands()) for (const z of [6.9, -8.3]) expect(Math.max(Math.abs(at[0] - 186), Math.abs(at[2] - z)), name).toBeGreaterThan(3.3); });
 test('the people in the middle distance stand in nothing, and walk through nothing', () => {
   const { stands: more, rounds } = gather(people as unknown as Parameters<typeof gather>[0], people.crowd), walks = people.rounds.filter((r) => r.crowd), at = [...more.filter((q) => !q.seat).map((q) => ({ id: q.id, p: q.at })), ...[...rounds, ...walks].flatMap((r) => r.along.flatMap((p, i) => { const b = r.along[i + 1] ?? p; return [0, .25, .5, .75].map((k) => ({ id: r.id, p: { x: p.x + (b.x - p.x) * k, y: p.y, z: p.z + (b.z - p.z) * k } })); }))];
-  expect(more.length + rounds.length + walks.length).toBeGreaterThan(20); for (const { id, p } of at) { expect(Math.hypot(p.x - STALL.at[0], p.z - STALL.at[2]), `${id} and the stall`).toBeGreaterThan(1.75); for (const q of stands()) expect(Math.hypot(p.x - q.at[0], p.z - q.at[2]) - q.half, `${id} and ${q.name}`).toBeGreaterThan(.2); for (const a of LAMPS) { const [x, , z] = on(a, -3.62).at; expect(Math.hypot(p.x - x, p.z - z), `${id} and a lamp`).toBeGreaterThan(.5); } }
+  expect(more.length + rounds.length + walks.length).toBeGreaterThan(20); for (const { id, p } of at) { expect(Math.hypot(p.x - STALL.at[0], p.z - STALL.at[2]), `${id} and the stall`).toBeGreaterThan(1.75); expect(Math.hypot(p.x - LUGGAGE.at[0], p.z - LUGGAGE.at[2]), `${id} and the luggage counter`).toBeGreaterThan(1.75); for (const q of stands()) expect(Math.hypot(p.x - q.at[0], p.z - q.at[2]) - q.half, `${id} and ${q.name}`).toBeGreaterThan(.2); for (const a of LAMPS) { const [x, , z] = on(a, -3.62).at; expect(Math.hypot(p.x - x, p.z - z), `${id} and a lamp`).toBeGreaterThan(.5); } }
+});
+test('at left luggage he and the seller stand free, face each other, and the counter is between them', () => {
+  const { trader, 'trader-keeper': keeper } = zone.spots!, a = trader!.at, b = keeper!.at; expect(Math.hypot(a.x - b.x, a.z - b.z)).toBeCloseTo(1.95, 1); expect(Math.abs(Math.cos(trader!.facing) + Math.cos(keeper!.facing))).toBeLessThan(.01);
+  for (const p of [a, b]) for (const q of luggageSolids()) { const t = 2 * Math.atan2(q.rot!.y, q.rot!.w), dx = p.x - q.x, dz = p.z - q.z, u = Math.abs(dx * Math.cos(t) - dz * Math.sin(t)) - q.hx, v = Math.abs(dx * Math.sin(t) + dz * Math.cos(t)) - q.hz; expect(Math.max(u, v)).toBeGreaterThan(.36); }
 });
 test('nobody stands within 5 m of where he comes up the road from the south', () => {
   const { x, z } = card.spots.road!.at, { stands: more } = gather(people as unknown as Parameters<typeof gather>[0], people.crowd); for (const q of [...people.stands, ...more]) expect(Math.hypot(q.at.x - x, q.at.z - z), q.id).toBeGreaterThan(5);

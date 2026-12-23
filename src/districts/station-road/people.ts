@@ -2,6 +2,7 @@
 // where the picture gets slow, the end of each list is left out. Data only; an id never changes once it is out. What reads it is the street life's (row O12).
 import type { Dye } from '../../town/clothes';
 import type { Gathering } from '../../zone/gather';
+import { byLuggage, LOOKS_OUT } from './luggage';
 import { byStall } from './stall';
 import { on } from './things';
 
@@ -39,6 +40,7 @@ const strolls: Round[] = STROLL.map(([from, to, across, up, dye, carries, pace],
 /** at the noodle stall: a place as it stands, and who looks where */
 const by = (x: number, z: number): XZ => { const [a, , b] = byStall(x, z); return [a, b]; };
 
+const LUGGAGE_MAN: XZ = (([x, , z]) => [x, z] as const)(byLuggage(.05, -.8));
 const TICKETS: XZ = [188.5, 17.75], BOARD: XZ = [185.6, 17.1], CART: XZ = [171.25, 5.05];
 export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crowd: Gathering } = {
   crowd,
@@ -49,6 +51,8 @@ export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crow
     stand('cook', [170.65, 4.4], CART, 'pot', 'vendor', { y: ROAD }), stand('noodles-1', [172.6, 5.29], CART, 'bowl', 'sitter', { y: ROAD, seat: .45 }), stand('noodles-2', [172.35, 4.42], CART, 'eat', 'sitter', { y: ROAD, seat: .45, wears: PORTER }),
     // at the stall past the hall's stair: she cooks, one eats at the counter's end, one waits beside it
     stand('fries', by(-.45, -.2), by(-.45, 3), 'pot', 'vendor', { dye: GREEN }), stand('stall-1', by(-1.05, 1.15), by(-.6, .3), 'eat', 'customer', { dye: OCHRE }), stand('stall-2', by(2.2, .9), by(.4, .2), 'pockets', 'customer', { dye: BLUE }),
+    // who sells what nobody has fetched from left luggage: the shops' trader (zone.ts, `trader-keeper`)
+    { ...stand('luggage-man', LUGGAGE_MAN, spot(60, -3), 'proud', 'vendor', { dye: BLUE }), facing: LOOKS_OUT },
     // on the steps, with the evening before them; one leans at the drop
     stand('steps-1', [188.7, 15.4], [180, 15], 'phone', 'sitter', { y: 250.7, seat: .3 }), stand('steps-2', [188.7, 14.6], [180, 13], 'pockets', 'sitter', { y: 250.7, seat: .3 }), stand('looks-out', spot(50, -3.05), spot(50, -9), 'rail', 'watcher', { y: ROAD }),
     // the porters' corner at the tally board

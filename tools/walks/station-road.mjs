@@ -1,6 +1,6 @@
 // Station Road's way north: from the road under the arch to the foot of the open stair, up its twelve landings to Tower Road at 330 m by real keys,
 // leaps at every railing on the way, the page closed and opened again half way up and over the seam to The Four Towers. Then the three gaps in the road's railing.
-export const save = 'after-mission-6', as = { level: 8, coins: 100 };
+export const save = 'after-mission-6', as = { level: 8, coins: 900 };
 /** from where he is to x, z by the W key, corrected as he goes; how near he came */
 const goes = async (w, x, z, near = .5, secs = 7) => {
   const looks = (v) => w.p.evaluate((yaw) => { window.one.game.cam.yaw = yaw; }, Math.atan2(v.x - x, v.z - z)); let v = await w.is(); await looks(v); await w.p.keyboard.down('KeyW');
@@ -24,6 +24,12 @@ export default [
   }],
   ['road', 60, async (w) => { await w.put([148, 250.3, -38], w.NORTH); let lost = 0; for (const [x, z] of [[143, -46.6], [142.4, -51.5], [139.5, -57], [121, -61], [107, -74], [112, -78.6], [126, -74.8], [133, -70], [126, -74.8], [113.5, -84], [111, -96]]) if (await goes(w, x, z, .9, 6) > 1.6) lost++; w.check('from the road to the foot of the stair', !lost, w.text(await w.is())); }],
   ['again', 90, async (w) => { await w.put([113.4, 290.2, -106.8], w.WEST, 4000); await w.again('at 290'); const far = await goes(w, 112.6, -104, .5, 4); w.check('and he walks on', far < 1.2, w.text(await w.is())); }],
+  // left luggage sells what nobody has fetched
+  ['shop', 50, async (w) => {
+    await w.put([178.01, 250.3, 1.06], 2.53, 1000); const v = await w.until((q) => q.use, 5); if (!w.check('there is something to do at left luggage', !!v.use, w.text(v))) return;
+    await w.key('KeyE'); await w.wait(1500); w.say('   it says:', await w.words()); const there = await w.press('Buy for'), is = await w.until((q) => q.coins < v.coins, 5);
+    w.check('he buys a thing and pays for it', is.coins < v.coins, `${v.coins} to ${is.coins} coins, the button ${there ? 'was' : 'was not'} there`); await w.key('Escape'); await w.wait(600);
+  }],
   // through the hall one comes out at the tea counter, and by its steps to the road again
   ['through', 60, async (w) => { await w.put([184.5, 250.3, 12.05], w.EAST, 900); let lost = 0; for (const [x, z] of [[192, 12.05], [199.5, 11.9], [202.4, 12.4], [202.45, 18.8], [202.4, 21.2], [196, 20.3], [187, 19.4]]) if (await goes(w, x, z, .7, 7) > 1.4) lost++; w.check('through the hall, past the tea counter and round to the road', !lost, w.text(await w.is())); }],
   // whoever goes out through a gap in the railing over the drop is set back on the road, alive
