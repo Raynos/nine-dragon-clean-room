@@ -1,5 +1,5 @@
-// The letter walk under the New Tower, for somebody of level 17: he comes by its stop, goes on foot from the bridge through the gap in the railing to the far
-// end, eats, hands a letter in, beats the quiet men, opens the case behind the beds and leaps at the railing in every second slice.
+// The letter walk under the New Tower, for somebody of level 17: he comes by its stop, goes on foot from the square's bridge through the gap in the railing
+// round to Station Road's bridge, eats, hands a letter in, beats the quiet men, opens the case behind the beds and leaps at the railing in every second slice.
 export const save = 'after-mission-6', as = { level: 17, coins: 600 }, opens = ['letter-walk'];
 const RAD = Math.PI / 180, UP = 250.09;
 /** as src/districts/tower-walk/plan.ts measures it: in slice n, x along its face and z out from the wall */
@@ -13,7 +13,7 @@ async function goes(w, points) {
   }
   await w.p.keyboard.up('KeyW'); w.check('he comes to the other end', near <= 1.4 && Math.abs(v.y - 250) < .4, `${near.toFixed(1)} m from it, ${w.text(v)}`); w.check('nothing stops him on the way', longest < 1, `he stood ${longest.toFixed(1)} s`);
 }
-const WAY = [[66, UP, 143], [74.9, UP, 141], [75.4, UP, 138], on(16, -.6, 2.4), on(17, 0, 2.9), on(18, 0, 3), on(19, 0, 2.9), on(20, 0, 2.6), on(21, 0, 2.7), on(22, 0, 3)];
+const WAY = [[66, UP, 143], [74.9, UP, 141], [75.4, UP, 138], on(16, -.6, 2.4), on(17, 0, 2.9), on(18, 0, 3), on(19, 0, 2.9), on(20, 0, 2.6), on(21, 0, 2.7), on(22, 0, 3)], EAST = [on(26, 0, 3.2), on(27, 0, 3.2), on(28, 0, 3), on(29, 0, 3), on(30, 0, 3), on(30, -3, 3.4), [167.6, UP, 134.6], [172, UP, 136.2]];
 
 export default [
   ['arrive', 150, (w) => w.arrives('letter-walk/stop')],
@@ -24,10 +24,11 @@ export default [
     await w.put(on(22, -.35, -1.25), out(22) + Math.PI, 1200); v = await w.until((q) => /hand/i.test(q.use ?? ''), 6); if (!w.check('it can be handed in at the counter', /hand/i.test(v.use ?? ''), w.text(v))) return; await w.key('KeyE'); v = await w.until((q) => q.coins > was.coins || q.xp > was.xp || q.level > was.level, 8); w.check('and he is paid for it', v.coins > was.coins || v.xp > was.xp || v.level > was.level, w.text(v));
   }],
   ['gang', 130, (w) => w.gang('letter-walk.quiet', on(22, -2.5, 3), out(22) - Math.PI / 2, { men: 3 })],
-  ['find', 25, (w) => w.find(on(26, -2.6, 3.15), out(26) - Math.PI / 2, 'satchel behind the beds')],
+  ['east', 80, async (w) => { await w.put(on(25, -2, 3.2), out(25) - Math.PI / 2, 4000); await goes(w, EAST); }],
+  ['find', 25, (w) => w.find(on(27, .15, 1.7), out(27) + Math.PI, 'satchel between the beds')],
   ['leaps', 90, async (w) => {
-    for (const n of [17, 19, 21, 23, 25]) await w.leaps(`the railing in slice ${n}`, on(n, 1.2, 3), out(n), 249.5);
-    await w.leaps('the end by the gate', on(16, -1.4, 3.4), out(16) + Math.PI / 2, 249.5); await w.leaps('the far end', on(26, -1.6, 3.15), out(26) - Math.PI / 2, 249.5);
+    for (const n of [17, 19, 21, 23, 25, 27, 29, 30]) await w.leaps(`the railing in slice ${n}`, on(n, 1.2, 3), out(n), 249.5);
+    await w.leaps('the end by the gate', on(16, -1.4, 3.4), out(16) + Math.PI / 2, 249.5); await w.leaps('the corner by the east bridge', on(31, 3.7, 3), out(31), 249.5);
   }],
   ['again', 90, async (w) => { await w.put(on(21, 0, 3), out(21), 1500); await w.again('on the terrace'); }],
 ];
