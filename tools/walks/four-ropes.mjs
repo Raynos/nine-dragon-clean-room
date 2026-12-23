@@ -20,7 +20,7 @@ const goes = async (w, what, way, near = 0.45) => { for (const [i, [x, z]] of wa
 /** up one rope: he walks at the wall, and leaps again and again until he stands on the board over it */
 const climbs = async (w, n) => {
   const [foot, wall, y] = ROPES[n]; if (!(await goes(w, `to the foot of rope ${n + 1}`, [foot], 0.35))) return false; let last = 0; const c = Date.now();
-  await w.e.walk(...wall, 0.2, 30, { flat: true, until: async () => { const v = await w.is(); if (v.st === 'move' && v.y > y - 0.15) return true; if (Date.now() - last > 700) { last = Date.now(); await w.key('Space', 90); } return false; } }); const v = await w.is();
+  await w.e.walk(...wall, 0.2, 30, { flat: true, until: async () => { const v = await w.is(); if (v.st === 'move' && v.y > y - 0.15) return true; if (Date.now() - last > 700) { last = Date.now(); await w.key('Space', 90); } return false; } }); await w.wait(700); /* (he comes over the edge in a leap) */ const v = await w.is();
   return w.check(`rope ${n + 1} brings him to its board`, Math.abs(v.y - y) < 0.4 && v.hp > 0, `${((Date.now() - c) / 1000).toFixed(1)} s; ${w.text(v)}`);
 };
 const asks = async (w) => {
@@ -29,7 +29,7 @@ const asks = async (w) => {
 };
 const up = async (w) => { await goes(w, 'in under the first rope', [[164.6, -178.4]]); for (let n = 0; n < 4; n++) if (!(await climbs(w, n))) return; const v = await w.is(); w.check('and it cost him nothing', v.hp > 0, w.text(v)); };
 const answers = (option, n) => async (w) => {
-  const was = await w.is(); await goes(w, 'along to where Wing sits', [[163.33, -184.9]], 0.4); if (!(await talks(w, `he answers: ${option}`, (q) => q.done || q.step === 'catch', n))) return; const q = await now(w); w.check('his answer is kept', q.chose === option, String(q.chose));
+  const was = await w.is(); await goes(w, 'along to where Wing sits', [[163.33, -184.9]], 0.4); const v = await w.until((s) => s.use === 'Talk', 8); if (!w.check('he can speak to Wing', v.use === 'Talk', w.text(v))) return; await w.key('KeyE', 70); if (!(await talks(w, `he answers: ${option}`, (q) => q.done || q.step === 'catch', n))) return; const q = await now(w); w.check('his answer is kept', q.chose === option, String(q.chose));
   if (option === 'down') { await w.wait(4000); const v = await w.is(); w.check('it is paid', v.coins >= was.coins, `${was.coins} to ${v.coins}`); w.say('   it says:', await w.words(400)); }
 };
 /** round the corner, the arm out, and the hand shut when Wing comes by; then he holds */
@@ -44,6 +44,6 @@ const week = (option) => async (w) => { await w.again('a week later'); await w.p
 export default [
   ['roofs', 150, async (w) => { await w.open(); await w.put(STORE, w.WEST, 9000); const q = await now(w); w.check('before mission 13 nobody has anything to ask', !q.marks.length, q.marks.join()); await w.p.evaluate(() => { window.one.visit.quests.save.over.push({ id: 'm13', how: 'done' }); }); }],
   ['asks', 150, asks], ['up', 160, up], ['down', 150, answers('down', 1)], ['week', 120, week('down')],
-  ['anew', 150, async (w) => { await w.p.evaluate((id) => { const s = window.one.visit.quests.save; s.over = s.over.filter((q) => q.id !== id); delete s.chose[`${id}.wing`]; delete s.past[id]; }, ID); await asks(w); }],
+  ['anew', 150, async (w) => { await w.p.evaluate((id) => { const s = window.one.visit.quests.save; s.over = s.over.filter((q) => q.id !== id); delete s.on[id]; delete s.chose[`${id}.wing`]; delete s.past[id]; }, ID); await asks(w); }],
   ['up-2', 160, up], ['fall', 150, answers('fall', 2)], ['catch', 150, caught], ['week-2', 120, week('fall')],
 ];
