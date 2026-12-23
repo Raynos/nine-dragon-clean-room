@@ -55,15 +55,15 @@ export function ground(): Solid[] {
   for (const bay of [-2, 15]) { const p = at(bay, 0, 2.2, 3); box(p.x, p.y, p.z, 0.4, 9, 9, turnOf(bay), 'wall'); } return out;
 }
 /** what gives light of its own there: how bright, how much of it a breath takes, and which sign it is (the district's own numbers, look.ts) */
-const LIT = { 'wards-cold': [L.cold, 2.3, 0.3], 'wards-tooth': [L.tooth, 2.6, 0.16], 'wards-eye': [L.eye, 2.8, 0.16], 'wards-foot': [L.foot, 2.2, 0.16] } as const;
+const LIT = { 'wards-air': [[0.5, 1, 0.82], 0.85, 0.7], 'wards-cold': [L.cold, 2.3, 0.3], 'wards-tooth': [L.tooth, 2.6, 0.16], 'wards-eye': [L.eye, 2.8, 0.16], 'wards-foot': [L.foot, 2.2, 0.16] } as const;
 type Lit = keyof typeof LIT; const off = new Set<Lit>();
-/** 'cold': the tubes in every room and over every door */
-export const sign = (name: 'cold' | 'tooth' | 'eye' | 'foot', on: boolean): void => { if (on) off.delete(`wards-${name}`); else off.add(`wards-${name}`); };
+/** 'cold': the tubes in every room and over every door, and the lungs on the pier with them */
+export const sign = (name: 'cold' | 'tooth' | 'eye' | 'foot', on: boolean): void => { for (const n of name === 'cold' ? ['wards-cold', 'wards-air'] as const : [`wards-${name}`] as const) if (on) off.delete(n); else off.add(n); };
 /** (the district's shapes at their source: what its worker hands to the city is cut already, and no other place can draw on it) */
 export const ring: BuildPlace = async (): Promise<PlaceParts> => {
-  const phone = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches, made = shapes({ phone }), drawn: Record<string, Shape> = { ...made.look.shapes }, things: THREE.Object3D[] = [breaker()], lit: { name: Lit; material: THREE.MeshBasicNodeMaterial; now: number }[] = []; off.clear();
+  const phone = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches, made = shapes({ phone, first: true }), drawn: Record<string, Shape> = { ...made.look.shapes }, things: THREE.Object3D[] = [breaker()], lit: { name: Lit; material: THREE.MeshBasicNodeMaterial; now: number }[] = []; off.clear();
   for (const name of Object.keys(LIT) as Lit[]) { const s = drawn[name]; delete drawn[name]; if (!s?.triangles) continue; const material = new THREE.MeshBasicNodeMaterial(), m = new THREE.Mesh(s.build(), material); m.name = name; m.frustumCulled = false; things.push(m); lit.push({ name, material, now: 1 }); }
-  let art: Awaited<ReturnType<typeof props>> | null = null; if (typeof document !== 'undefined') try { art = await props(); things.push(...art.things); } catch (e) { console.warn('the ring has no beds:', e); }
+  let art: Awaited<ReturnType<typeof props>> | null = null; if (typeof document !== 'undefined') try { art = await props({ first: true }); things.push(...art.things); } catch (e) { console.warn('the ring has no beds:', e); }
   const shine = (dt: number): void => { for (const q of lit) { const [c, power, deep] = LIT[q.name]; q.now += ((off.has(q.name) ? 0.04 : 1) - q.now) * Math.min(1, dt * 7); q.material.color.setRGB(c[0], c[1], c[2]).multiplyScalar(power * q.now * (1 - deep * (1 - STREET.swell))); } }; shine(0);
   return {
     look: { ...made.look, shapes: drawn }, things, ground: { solids: [...ground(), ...made.ground.solids] }, solids: made.solids, lamps: made.lamps, lights: { clock: 21, faces: 0.6 }, gone: -8, draw(dt) { STREET.tick(Math.min(dt, 1)); shine(dt); art?.breathes(STREET.swell); },
