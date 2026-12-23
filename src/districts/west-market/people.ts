@@ -4,7 +4,7 @@ import { NORTH_STALLS, RAIL_STALLS, YARD_STALLS } from './stalls';
 import { HALF, HOIST, ROAD, SHELF, east, spot } from './where';
 
 interface At { x: number; y: number; z: number }
-export interface Stands { id: string; at: At; /** 0 looks along +z, a quarter turn along +x */ facing: number; does: string; role: 'vendor' | 'customer' | 'sitter' | 'watcher'; wears?: readonly string[] }
+export interface Stands { id: string; at: At; /** 0 looks along +z, a quarter turn along +x */ facing: number; does: string; role: 'vendor' | 'customer' | 'sitter' | 'watcher'; wears?: readonly string[]; /** only while that camp is beaten, which comes back after so many seconds */ beaten?: readonly [camp: string, secs: number] }
 export interface Round { id: string; along: readonly At[]; carries?: string; /** m a second */ pace: number; /** `at`: number of the point he stops at */ stops: readonly { at: number; secs: number }[]; wears?: readonly string[] }
 export const PORTER = ['rubber shoes', 'towel'] as const, OUT = 0, ROCK = 180, NORTH = 90, SOUTH = -90;
 const at = (s: number, q: number): At => { const [x, , z] = spot(s, q); return { x, y: q < -HALF ? SHELF + .03 : ROAD + .015, z }; };

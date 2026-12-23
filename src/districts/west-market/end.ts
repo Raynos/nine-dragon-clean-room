@@ -10,12 +10,12 @@ import { ROAD, east, spot } from './where';
 export const END = { s: -36, q: -2, wide: 8.4, high: 4.5 } as const;
 const BRICK: Paint = p('paving-blocks', [1.35, .66, .48], { wet: .35, grime: .75 }), CAP: Paint = p('concrete-stained', [.92, .86, .76], { grime: .7, wet: .3 }), TIN: Paint = p('roof-tin', [.62, .72, .66], { grime: .8 }), IRON: Paint = p('metal-flaking', [.42, .36, .32], { grime: .8, wet: .3 });
 /** in the portal's own metres x runs from the railing to the houses, and +z looks up the street */
-const TOP = 6.6, EAST = -4, WEST = 10.2, A = -END.q - END.wide / 2, B = -END.q + END.wide / 2;
+const TOP = 6.6, EAST = -4, WEST = 17.5, A = -END.q - END.wide / 2, B = -END.q + END.wide / 2;
 export function southEnd(b: Block): void {
   const s = b.walls;
   b.at(spot(END.s, 0), east(END.s) + 90, () => {
     s.box([EAST, -.3, -.3], [A, TOP, .1], BRICK); s.box([B, -.3, -.3], [WEST, TOP, .1], BRICK); s.box([A, END.high, -.3], [B, TOP, .1], BRICK);
-    for (const x of [EAST + .2, A - .3, B + .3, WEST - .2]) { s.box([x - .32, -.3, -.42], [x + .32, TOP + .25, .3], BRICK, { bevel: .02 }); s.box([x - .4, TOP + .25, -.5], [x + .4, TOP + .42, .38], CAP, { bevel: .03 }); s.box([x - .38, -.3, -.48], [x + .38, .7, .36], CAP, { bevel: .03 }); }
+    for (const x of [EAST + .2, A - .3, B + .3, 10, WEST - .2]) { s.box([x - .32, -.3, -.42], [x + .32, TOP + .25, .3], BRICK, { bevel: .02 }); s.box([x - .4, TOP + .25, -.5], [x + .4, TOP + .42, .38], CAP, { bevel: .03 }); s.box([x - .38, -.3, -.48], [x + .38, .7, .36], CAP, { bevel: .03 }); }
     s.box([A - .3, END.high, -.36], [B + .3, END.high + .34, .2], CAP, { bevel: .02 }); s.box([EAST, TOP, -.36], [WEST, TOP + .14, .16], CAP, { bevel: .02 });
     // a tin roof over the opening, on iron arms, and the freight board above
     s.quad([A - .5, END.high + .5, 1.7], [B + .5, END.high + .5, 1.7], [B + .5, END.high + 1, .1], [A - .5, END.high + 1, .1], TIN); s.quad([A - .5, END.high + .98, .1], [B + .5, END.high + .98, .1], [B + .5, END.high + .47, 1.7], [A - .5, END.high + .47, 1.7], { ...TIN, tint: [.3, .34, .31] });

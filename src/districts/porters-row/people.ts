@@ -17,11 +17,16 @@ export const people: { stands: readonly Stands[]; rounds: readonly Round[] } = {
     stand('tea-house', -90, -7.8, OUT, 'pot', 'vendor'), sits('tea-1', -86.4, -6, .1, 'cup', PORTER), sits('tea-2', -86.4, -6, 1.7, 'tells'), sits('tea-3', -86.4, -6, 3.3, 'hears', PORTER),
     ...STALLS.flatMap(([s], i) => (i % 2 ? [] : [stand(`rail-${i}-buys`, s - .35, 1.25, OUT, i ? 'haggles' : 'over', 'customer', PORTER)])),
     sits('eats-4', -58.2, -5.9, .9, 'bowl', PORTER), sits('eats-5', -58.2, -5.9, 2.9, 'eat', PORTER),
-    stand('talk-1', -79.2, 2.9, ROCK, 'tells', 'watcher', PORTER), stand('talk-2', -80, 1.9, OUT, 'hears', 'watcher', PORTER), stand('looks-out', -92.6, 3.35, OUT, 'rail', 'watcher'), stand('shoes', -70.2, -7.2, OUT, 'calls', 'vendor'),
+    stand('talk-1', -79.2, 2.9, ROCK, 'tells', 'watcher', PORTER), stand('talk-2', -80, 1.9, OUT, 'hears', 'watcher', PORTER), stand('mid-1', -70.4, 1.7, NORTH, 'tells', 'watcher', PORTER), stand('mid-2', -69.2, 1.9, SOUTH, 'hears', 'watcher', PORTER), stand('mid-3', -72, -4.6, OUT, 'crate', 'vendor', PORTER),
+    // once the water is free again they come for it
+    { ...stand('water-1', -79.2, 1.6, OUT, 'up', 'customer', PORTER), beaten: ['west-market.cans', 60] as const }, { ...stand('water-2', -80.6, 1.5, OUT, 'haggles', 'customer', PORTER), beaten: ['west-market.cans', 60] as const },
+    stand('looks-out', -92.6, 3.35, OUT, 'rail', 'watcher'), stand('shoes', -70.2, -7.2, OUT, 'calls', 'vendor'),
   ],
   rounds: [
     { id: 'porter-in', along: way(-41, -104, -.6), carries: 'pole', pace: 1.2, stops: [{ at: 0, secs: 7 }, { at: 11, secs: 6 }], wears: PORTER },
     { id: 'porter-out', along: way(-102, -42, -2.2), carries: 'sack', pace: 1.05, stops: [{ at: 0, secs: 6 }, { at: 10, secs: 8 }], wears: PORTER },
+    { id: 'porter-mid', along: way(-60, -100, 1.2), carries: 'pole', pace: 1.15, stops: [{ at: 0, secs: 5 }, { at: 7, secs: 7 }], wears: PORTER },
+    { id: 'porter-crate', along: way(-94, -58, -3.1), carries: 'crate', pace: 1.1, stops: [{ at: 0, secs: 7 }, { at: 6, secs: 6 }], wears: PORTER },
     { id: 'shopper-1', along: way(-50, -96, .5), carries: 'bag', pace: .95, stops: [{ at: 0, secs: 9 }, { at: 3, secs: 11 }, { at: 8, secs: 9 }] },
   ],
 };

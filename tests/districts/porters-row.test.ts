@@ -5,7 +5,7 @@ import { card } from '../../src/districts/porters-row/card';
 import { byHand } from '../../src/districts/porters-row/dressing';
 import { solidsOf } from '../../src/districts/porters-row/shapes';
 import { people } from '../../src/districts/porters-row/people';
-import { PLAN } from '../../src/districts/porters-row/plan';
+import { PLAN, TOWERS } from '../../src/districts/porters-row/plan';
 import { zone } from '../../src/districts/porters-row/zone';
 import { HALF, ROAD, outOf, road, spot } from '../../src/districts/west-market/where';
 import { whose } from '../../src/zone/city/district';
@@ -32,4 +32,8 @@ test('the third camp that has something of Luk\'s stands on the open road, in ba
 });
 test('while the Row is shut, nothing of it reaches the open market: its gang and contract begin only for somebody inside its box', () => {
   for (let s = -35.4; s <= 98; s += 1) for (const q of [-7, 0, 3]) { const [x, y, z] = spot(s, q); expect(whose({ x, y, z }, 'west-market')?.id, `${s} m`).toBe('west-market'); }
+});
+test('whoever leaves the road to the west comes to a house, the hall or a wall, and never behind them', () => {
+  const all = [...solidsOf(), ...TOWERS.map((t) => ({ x: t.x, y: 260, z: t.z, hx: t.hx, hy: 12, hz: t.hz, yaw: t.yaw * Math.PI / 180 }))];
+  for (let z = 172.4; z < 250; z += .2) { let x = -228; while (x > -250 && Math.min(...all.map((b) => gap(b, x, ROAD - .1, z))) > .25) x -= .1; expect(x, `z ${z.toFixed(1)}`).toBeGreaterThan(z > 172.7 && z < 185 ? -249.6 : -241.9); }
 });

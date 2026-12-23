@@ -5,7 +5,7 @@ import type { Paint, V3 } from '../../look/parts/shape';
 import { dye, p } from '../../look/things/make';
 import { lamp, load, roofBoard, sacks } from '../west-market/made';
 import { ROAD, SHELF } from '../west-market/where';
-import { DOWN, HALL } from './plan';
+import { DOWN, HALL, SLITS } from './plan';
 
 const OIL: Paint = p('concrete-stained', [.2, .42, .34], { grime: .7, wet: .5 }), PIER: Paint = p('concrete-stained', [.95, .88, .8], { grime: .8, wet: .3 }), TILE: Paint = p('tile-white', [.42, .47, .4], { grime: .95, wet: .4 }), IRON: Paint = p('metal-flaking', [.55, .5, .47], { grime: .8, wet: .3 }), RED: Paint = p('wood-planks', [.95, .13, .08], { grime: .5, wet: .4 }), TIN: Paint = p('roof-tin', [.62, .72, .66], { grime: .8 }), FLOOR: Paint = { scan: 'concrete-stained', tint: [.62, .58, .52], wet: .6, grime: .8 };
 export function hall(b: Block): void {
@@ -48,5 +48,7 @@ export function doorDown(b: Block): void {
 /** what of both stops feet */
 export function hallStops(): { at: V3; half: [number, number, number]; turn: number }[] {
   const { z, front, back, half } = HALL, y = SHELF;
-  return [...[-1, 1].map((k) => ({ at: [front - 1.65, y, z + k * 6.7] as V3, half: [1.68, 5, .8] as [number, number, number], turn: 0 })), { at: [back, y, z], half: [.15, 4.5, half], turn: 0 }, /* the gallery: one can stand on it */ { at: [back + 1.25, y + 4.1, z], half: [1.25, .07, half], turn: 0 }, ...[[-246.6, 5.2, 2], [-246.4, -5.2, 2], [-236.8, -7.3, 1.2], [-235.6, 7, 1.2]].map(([x, w, l]) => ({ at: [x!, y, z + w!] as V3, half: [l!, .55, .5] as [number, number, number], turn: 0 })), ...[-1, 1].map((k) => ({ at: [DOWN.x - .5, ROAD - .1, DOWN.z + k * (DOWN.wide / 2 + .15)] as V3, half: [.16, 2, .16] as [number, number, number], turn: 0 }))];
+  // (walls between the houses, and the rock beside the hall and at the road's end)
+  const rock = (x: number, from: number, to: number) => ({ at: [x - .5, y, (from + to) / 2] as V3, half: [.5, 5, (to - from) / 2] as [number, number, number], turn: 0 });
+  return [...SLITS.map((q) => ({ at: [q.x, y, q.z] as V3, half: [q.half, 2.8, .2] as [number, number, number], turn: q.turn })), rock(-241.2, 185.6, 192.4), rock(-236.3, 239.4, 251), ...[-1, 1].map((k) => ({ at: [front - 1.65, y, z + k * 6.7] as V3, half: [1.68, 5, .8] as [number, number, number], turn: 0 })), { at: [back, y, z], half: [.15, 4.5, half], turn: 0 }, /* the gallery: one can stand on it */ { at: [back + 1.25, y + 4.1, z], half: [1.25, .07, half], turn: 0 }, ...[[-246.6, 5.2, 2], [-246.4, -5.2, 2], [-236.8, -7.3, 1.2], [-235.6, 7, 1.2]].map(([x, w, l]) => ({ at: [x!, y, z + w!] as V3, half: [l!, .55, .5] as [number, number, number], turn: 0 })), ...[-1, 1].map((k) => ({ at: [DOWN.x - .5, ROAD - .1, DOWN.z + k * (DOWN.wide / 2 + .15)] as V3, half: [.16, 2, .16] as [number, number, number], turn: 0 }))];
 }

@@ -9,7 +9,7 @@ const mark = (s: number, q: number, turn: number) => { const [x, y, z] = spot(s,
 export const card: Card = {
   id: 'porters-row', partOf: 'west-market', number: 2, name: 'West Market',
   box: { min: { x: -250.4, y: 240, z: 174.4 }, max: { x: -212, y: 310, z: 250.4 } },
-  walk: [{ min: { x: -250, y: 247, z: 172 }, max: { x: -212, y: 296, z: 250.4 } }],
+  walk: [{ min: { x: -250, y: 247, z: 172 }, max: { x: -219.6, y: 296, z: 192 } }, { min: { x: -237, y: 247, z: 190 }, max: { x: -221.2, y: 296, z: 250.4 } }],
   ways: [
     { ...mark(-36, -2, east(-36) + 90), wide: 8.4, high: 4.5, over: 8, to: 'west-market' },
     // the stair down to the Night Market begins here one day
