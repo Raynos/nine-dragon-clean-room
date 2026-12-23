@@ -2,12 +2,12 @@
 import { describe, expect, it } from 'vitest';
 import type { Drift } from '../../pages/one/types';
 import { Hand } from '../../src/combat/bot';
-import { BOTTOM, DOOR, RINGS, TOP } from '../../src/drains/ground';
+import { BOTTOM, DOOR, RINGS } from '../../src/drains/ground';
 import { GridNav } from '../../src/foes/nav';
 import { open, type Bout } from '../../src/kit/bout';
 import { M } from '../../src/metrics';
 import { COUNT, DoorFight } from '../../src/one/m11/door';
-import { drains, PERCHES, STAIR } from '../../src/one/m11/drains';
+import { drains, PERCHES, SHELVES, STAIR } from '../../src/one/m11/drains';
 import { THIEVES } from '../../src/one/m11/line';
 import { V } from '../../src/one/m11/river';
 
@@ -32,7 +32,7 @@ async function plays(seed: number, how: { aside: boolean; stops: number }, secs 
 
 describe('the drains of The Count', () => {
   it('have a floor for every foot in the box the page is given', async () => {
-    const { s, parts } = await foot(1), nav = new GridNav(s.place.phys, parts.box); for (const at of [...THIEVES.dark, ...THIEVES.hang.map((p) => V(p.x, TOP, p.z)), ...PERCHES.map((p) => p.at), V(56, BOTTOM, 50.5), V(49.5, BOTTOM, 46.6), V(83, STAIR.y, STAIR.z)]) expect(nav.nearest(at, 0.9), JSON.stringify(at)).toBeTruthy(); expect(RINGS).toHaveLength(4);
+    const { s, parts } = await foot(1), nav = new GridNav(s.place.phys, parts.box); for (const at of [...THIEVES.dark, ...SHELVES.flatMap((p) => [p.at, p.foot]), ...PERCHES.map((p) => p.at), V(56, BOTTOM, 50.5), V(49.5, BOTTOM, 46.6), V(83, STAIR.y, STAIR.z)]) expect(nav.nearest(at, 0.9), JSON.stringify(at)).toBeTruthy(); expect(RINGS).toHaveLength(4);
   });
   it('count everybody through when nobody is in their way, one click for each, and stop at one short', async () => {
     const { s } = await foot(1), clicks: number[] = [], f = new DoorFight(s.fight, { click: (n) => clicks.push(n) }); (f as unknown as { wait: number }).wait = 1e9; let t = 0; for (; t < 200 && !f.over; t += M.tick) f.tick(M.tick);

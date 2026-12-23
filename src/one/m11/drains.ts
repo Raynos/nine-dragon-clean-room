@@ -19,6 +19,8 @@ const mark = (x: number, y: number, z: number, facing: number): Mark => ({ at: V
 /** pipes across the shaft that a slinger stands on: the far wall, and the north one */
 const PIPES = [[50.6, 52, 46, 48.6, 92], [48.6, 51, 54.7, 56, 86], [50.6, 52, 52.2, 54.6, 80], [48.6, 51, 54.7, 56, 74], [50.6, 52, 46, 48.6, 69]] as const;
 export const PERCHES: readonly Perch[] = PIPES.map(([x0, x1, z0, z1, y]) => ({ at: V((x0 + x1) / 2, y, (z0 + z1) / 2), foot: V(49, BOTTOM, (z0 + z1) / 2) }));
+/** thick pipes along the long bend's wall, on brackets, high over his knee: whoever drops from there needs something to sit on. His way beside them stays free */
+export const SHELVES: readonly Perch[] = [20, 29, 38].map((z) => ({ at: V(10.55, TOP + 1.5, z), foot: V(9.2, TOP, z) }));
 /** the stair behind the door: half its width along z, and where he stands on it */
 export const STAIR = { x0: 80, x1: 90, z: 50.5, half: 1.5, y: BOTTOM, wall: V(85, BOTTOM + 1.3, 49) } as const;
 export const IRONS = 'rungs, rings and ropes';
@@ -59,6 +61,7 @@ export const drains: BuildPlace = async () => {
   const BRICK: Paint = { scan: 'paving-blocks', tint: [0.27, 0.23, 0.2], wet: 0.5, grime: 1 }, FLOOR: Paint = { ...P.stone, tint: [0.27, 0.28, 0.28], wet: 0.9 }, IRON: Paint = { ...P.iron, tint: [0.24, 0.2, 0.17] }, DRY: Paint = { ...P.stone, tint: [0.42, 0.38, 0.33], wet: 0, grime: 0.4 };
   for (const b of built.geo.solids) { const paint = b.tone === 'floor' ? FLOOR : BRICK; s.solids.push(b); s.light.push({ x: b.x, y: b.y, z: b.z, hx: b.hx, hy: b.hy, hz: b.hz }); shape.box([b.x - b.hx, b.y - b.hy, b.z - b.hz], [b.x + b.hx, b.y + b.hy, b.z + b.hz], paint, { top: FLOOR }); }
   for (const [x0, x1, z0, z1, y] of PIPES) { s.solids.push(block(x0, x1, y - 0.25, y, z0, z1, 'floor')); const along = x1 - x0 > z1 - z0; for (const k of [0.25, 0.75]) shape.tube(along ? [[x0, y - 0.14, z0 + (z1 - z0) * k], [x1, y - 0.14, z0 + (z1 - z0) * k]] : [[x0 + (x1 - x0) * k, y - 0.14, z0], [x0 + (x1 - x0) * k, y - 0.14, z1]], 0.14, IRON, 12, true); }
+  for (const { at } of SHELVES) { s.solids.push(block(ROOMS.bend.x1 - 0.9, ROOMS.bend.x1, at.y - 0.3, at.y, at.z - 1.1, at.z + 1.1, 'floor')); for (const x of [0.22, 0.66]) shape.tube([[ROOMS.bend.x1 - x, at.y - 0.21, at.z - 1.1], [ROOMS.bend.x1 - x, at.y - 0.21, at.z + 1.1]], 0.21, IRON, 14, true); for (const z of [-0.8, 0.8]) shape.box([ROOMS.bend.x1 - 0.92, at.y - 0.5, at.z + z - 0.05], [ROOMS.bend.x1, at.y - 0.42, at.z + z + 0.05], IRON); }
   // pipes along the tunnels, and a hoop of iron every few metres
   for (const r of [ROOMS.right1, ROOMS.right2, ROOMS.wrong1]) { const y = r.ceil - 0.35; shape.tube([[r.x0, y, r.z0 + 0.2], [r.x1, y, r.z0 + 0.2]], 0.13, IRON, 10); for (let x = r.x0 + 1.2; x < r.x1; x += 3.4) { shape.box([x, r.floor, r.z0], [x + 0.12, r.ceil, r.z0 + 0.07], IRON); shape.box([x, r.floor, r.z1 - 0.07], [x + 0.12, r.ceil, r.z1], IRON); } }
   for (const r of [ROOMS.bend, ROOMS.north]) { shape.tube([[r.x0 + 0.2, r.ceil - 0.35, r.z0], [r.x0 + 0.2, r.ceil - 0.35, r.z1]], 0.13, IRON, 10); for (let z = r.z0 + 1.2; z < r.z1; z += 3.4) shape.box([r.x0, r.floor, z], [r.x0 + 0.07, r.ceil, z + 0.12], IRON); }

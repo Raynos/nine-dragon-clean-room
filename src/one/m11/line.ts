@@ -17,13 +17,13 @@ import { FEI } from '../fei';
 import { flat, once, shot } from '../m2/talks';
 import { YUN } from '../m3/yun-look';
 import { Standing } from '../standing';
-import { IRONS, type Irons, PERCHES } from './drains';
+import { IRONS, type Irons, PERCHES, SHELVES } from './drains';
 import { carried } from './flame';
 import { among, voice } from './queue';
 import { V } from './river';
 
-/** where the droppers hang in the long bend, and from where the lamp breakers come */
-export const THIEVES = { hang: [V(9.6, TOP + 2.1, 20), V(9.4, TOP + 2.1, 29), V(9.6, TOP + 2.1, 38)], dark: [V(28, TOP, 51), V(30, TOP, 50.2), V(31.5, TOP, 51.8)], wakes: 14.6, near: 3.4 } as const;
+/** from where the lamp breakers come, and when; and how near he is when a dropper on her pipe or a slinger on his sees him (m) */
+export const THIEVES = { dark: [V(28, TOP, 51), V(30, TOP, 50.2), V(31.5, TOP, 51.8)], wakes: 14.6, near: 3.4, sees: 6.4, slings: 15 } as const;
 
 /** the drains' game in this place, and all that is drawn of it; made as the place opens */
 export const drained = once((game: Game) => {
@@ -50,12 +50,13 @@ export function calm(game: Game, lean = 0.5): void { const c = carried(game); c.
 /** The flame leans away from the tunnel that is shut. Droppers in the long bend; and past the second fork three men who want his lamp out, and then come from behind */
 export const forks: Beat = ({ game, fresh, tries }) => {
   const d = drained(game), { rules } = d, { fight, hero } = game, level = fight.fighter.level, field = fieldOf(fight); if (fresh || tries) game.put('start'); carried(game).rules = false; rules.lamp.light(); rules.breath.full();
-  const perches: Perch[] = THIEVES.hang.map((at) => ({ at: { ...at }, foot: V(at.x, TOP, at.z) })); field.perches.push(...perches); const men: Foe[] = perches.map((p) => send(fight, 'dropper', level, { ...p.at }, { perch: true, facing: Math.PI })), dark: Foe[] = [];
+  const perches: Perch[] = SHELVES.map((p) => ({ at: { ...p.at }, foot: { ...p.foot } })); field.perches.push(...perches); const men: Foe[] = perches.map((p) => send(fight, 'dropper', level, { ...p.at }, { facing: Math.PI })), dark: Foe[] = [];
   const his: Lit = { at: V(0, -99, 0), r: 5, lit: true }; let ears: Ears | null = null, hears: EarsView | null = null, over = false; field.lamps.push(his); const up = (all: Foe[]): number => all.filter((f) => f.alive && !f.gone && !f.yielded).length;
   return {
     hands: 'all', get prompt() { return d.prompt; }, get count() { return dark.length && up(dark) ? `${up(dark)} left` : null; }, /** at the shaft already, and one of them is still behind him in the dark */ get to() { const f = hero.pos.x > 33 ? dark.find((m) => m.alive && !m.gone && !m.yielded) : null; return f ? { ...f.pos } : null; }, skip() { over = true; },
     tick(dt) {
       d.tick(dt); const h = hero.pos; Object.assign(his.at, V(h.x, h.y + 1.2, h.z)); if (over) { game.put('head'); return 'done'; }
+      for (const f of men) if (f.open && !f.awake && flat(f.pos, h) < THIEVES.sees) f.wake();
       if (!dark.length && h.x > THIEVES.wakes && h.z > 48) { ears = new Ears(fight); hears = new EarsView(ears, game.scene); for (const at of THIEVES.dark) { const f = fight.spawn('cleaver_boy', level, { ...at }, { own: ears.wants(OWN.lampbreaker), facing: -Math.PI / 2, committed: true }); f.wake(); dark.push(f); } }
       // (his pole reaches the glass, or he only comes near enough: either way it is out)
       if (rules.lamp.lit && his.lit && dark.some((f) => f.alive && flat(f.pos, h) < THIEVES.near)) { his.lit = false; rules.lamp.out(); game.sound('lantern_pop', h); } if (!his.lit && rules.lamp.lit && !up(dark)) his.lit = true; ears?.tick();
@@ -80,12 +81,12 @@ export const rope: Beat = ({ game, fresh }) => {
 /** Forty metres, four rings, slingers on the pipes across from him; the fourth rope holds, they look at the water and leave, and the first of the queue come down */
 export const drop: Beat = ({ game, fresh, tries }) => {
   const d = drained(game), { rules } = d, { fight, hero } = game, field = fieldOf(fight); if (fresh || tries) game.put('head'); carried(game).rules = false; rules.lamp.light(); rules.breath.full(); if (fresh) rules.tied.clear();
-  const perches = PERCHES.map((p) => ({ at: { ...p.at }, foot: { ...p.foot } })); field.perches.push(...perches); const men = [0, 2, 4].map((i) => send(fight, 'slinger', fight.fighter.level, { ...perches[i].at }, { perch: true, facing: -Math.PI / 2 })); let t = 0, over = false, away = false;
+  const perches = PERCHES.map((p) => ({ at: { ...p.at }, foot: { ...p.foot } })); field.perches.push(...perches); const men = [0, 2, 4].map((i) => send(fight, 'slinger', fight.fighter.level, { ...perches[i].at }, { facing: -Math.PI / 2 })); let t = 0, over = false, away = false;
   const leaves = (): void => { if (away) return; away = true; for (const f of men) if (!f.gone) fight.remove(f); };
   return {
     hands: 'all', get prompt() { return d.prompt; }, get count() { return rules.people.running ? null : `${rules.tied.size} of ${RINGS.length}`; }, get to() { const r = RINGS[rules.next]; return r ? r.stand : null; }, skip() { over = true; for (let i = 0; i < RINGS.length; i++) rules.tied.add(i); },
     lens: () => (rules.people.running && t > 0.8 && t < 13 && hero.pos.y < BOTTOM + 14 ? shot(V(50.8, BOTTOM + 1.5, 47), V(SHAFT.x0 + 1, BOTTOM + 13 + t, 50.8), 62) : null),
-    tick(dt) { d.tick(dt); d.irons.water = rules.tied.size >= 2 ? 0.06 : 0; if (over) { leaves(); return 'done'; } if (rules.people.running) { leaves(); t += dt; } if (fight.fighter.down || !fight.fighter.alive) return 'lost'; return rules.people.through >= 6 ? 'done' : 'on'; },
+    tick(dt) { d.tick(dt); d.irons.water = rules.tied.size >= 2 ? 0.06 : 0; if (over) { leaves(); return 'done'; } for (const f of men) if (f.open && !f.awake && hero.pos.x > SHAFT.x0 && Math.abs(f.pos.y - hero.pos.y) < THIEVES.slings) f.wake(); if (rules.people.running) { leaves(); t += dt; } if (fight.fighter.down || !fight.fighter.alive) return 'lost'; return rules.people.through >= 6 ? 'done' : 'on'; },
     stop() { leaves(); for (const p of perches) field.perches.splice(field.perches.indexOf(p), 1); },
   } as Playing;
 };

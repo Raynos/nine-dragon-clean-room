@@ -29,9 +29,9 @@ export function walks(n: Now, to: Vec, near = 0.15): void {
   const a = n.path[0] ?? to; if (flat(hero.pos, a) > near) { cam.yaw = Math.atan2(hero.pos.x - a.x, hero.pos.z - a.z); hand.move.y = 1; }
 }
 export async function through(m: Mission, level: number, o: { thinks: Partial<Record<string, (n: Now) => () => void>>; /** s a beat may take */ most?: number }) {
-  const visit = new Visit(new City(null), null), order: string[] = [], took: Record<string, number> = {}, tries: Record<string, number> = {}; let on: Now | null = null, broke: unknown = null;
+  const visit = new Visit(new City(null), null), order: string[] = [], took: Record<string, number> = {}, tries: Record<string, number> = {}; let on: Now | null = null, broke: unknown = null; const hands = new WeakMap<Bare, Hand>();
   const starts = Object.fromEntries(m.beats.map((b) => [b.id, async (c: { place: Bare; tries: number }) => {
-    let p: Playing; try { p = await (m.starts[b.id] as Beat)({ ...c, game: c.place } as unknown as Cue); } catch (e) { broke = e; throw e; } const now: Now = { id: b.id, g: c.place, p, t: 0, tries: c.tries, think: null, pressed: -9, path: [], looked: -9 }; if (order.at(-1) !== b.id) order.push(b.id); tries[b.id] = c.tries + 1; now.think = o.thinks[b.id]?.(now) ?? null; on = now; return p;
+    /* (a beat may have been played with another pad: his own hands again) */ c.place.hand = hands.get(c.place) ?? c.place.hand; hands.set(c.place, c.place.hand); let p: Playing; try { p = await (m.starts[b.id] as Beat)({ ...c, game: c.place } as unknown as Cue); } catch (e) { broke = e; throw e; } const now: Now = { id: b.id, g: c.place, p, t: 0, tries: c.tries, think: null, pressed: -9, path: [], looked: -9 }; if (order.at(-1) !== b.id) order.push(b.id); tries[b.id] = c.tries + 1; now.think = o.thinks[b.id]?.(now) ?? null; on = now; return p;
   }]));
   const run = new Run(m.id, m.beats, { visit, starts: starts as never, places: Object.fromEntries(Object.keys(m.places).map((id) => { let made: Promise<Bare> | null = null; return [id, () => (made ??= whole(m, id, level)) as never]; })) }); run.on((e) => { if (e.type === 'broken') throw e.error; }); run.begin();
   for (let k = 0; k < 60 * 1200 && !run.over; k++) {
