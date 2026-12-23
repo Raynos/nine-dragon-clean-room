@@ -56,8 +56,8 @@ public game's own address. Nothing else counts as delivered.
 |                            | 2, 6, 7; beside it 12, 16, 14, 10, then 9, 17,  |
 |                            | 15, 11, 13, then 19, 20, 18. 8 waits for the    |
 |                            | owner                                           |
-| Missions begun in a street | None. Mission 1 in the city is written and      |
-|                            | being played through, not on main yet           |
+| Missions begun in a street | One: mission 1, whole, from the lookout to the  |
+|                            | Night Market. Mission 3 is being built          |
 | Side stories               | 20 of 30 can be met, 15 of them finished. Each  |
 |                            | begins at its level while its mission is not in |
 |                            | the city. Five stop on the way until their last |
