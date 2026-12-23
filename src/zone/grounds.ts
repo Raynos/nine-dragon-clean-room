@@ -51,6 +51,8 @@ const grown = (f: DenFoe, level: number): DenFoe => (!f.own || f.own.elite || f.
 const NOTICES = 5;
 /** with every camp empty the first that he doesn't see is back after so many seconds; from so far away (m) */
 const HURRY = { left: 8, far: 12 } as const;
+/** m: higher or lower than that is another floor */
+const STOREY = 3;
 /** Up to this level health begins to come back as soon as nobody fights him, so much of it a second, until his own rest does it (RULES.restAfter): ten to
  *  fifteen seconds from nothing to all, so that a meal is worth its coins. Below that share of it nobody gives him new work */
 const REST = { level: 3, rate: 0.05, share: 0.7 } as const;
@@ -65,7 +67,9 @@ const EASY = { none: 3, one: 4 } as const;
 
 /** Whoever has just begun (below this level) meets no hard camp and no rare, a gang comes two and two, the second two so many seconds after the first, and
  *  there are so many between the blows of two different men */
-const NEW = { below: 2, pair: 2, next: 12, apart: 1.5 } as const;
+const NEW = { below: 2, pair: 2, next: 8, apart: 1.5 } as const;
+/** Up to this level a plain gang is back after so many seconds: he has few places to go to, and walks between them otherwise */
+const SOON = { level: 2, secs: 25 } as const;
 /** m: how far quiet ground goes, and how much further in he has to be before they let him go; and camps nearer to each other than that take turns */
 export const QUIET = 10; const EDGE = 1, TURNS = 7;
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -130,9 +134,9 @@ export class Grounds {
   private get hurt(): boolean { const { hp, maxHp } = this.fight.fighter; return hp < maxHp * REST.share; }
   /** none on, and the next one is his to choose at the board */
   get idle(): boolean { const { save: { done }, ground: { jobs, board, camps } } = this; return !!board && (done > 0 || !camps.length) && !!jobs.length && !jobs.some((j) => this.on(j)); }
-  /** what hangs there now: three at most, those first whose people are there */
+  /** what hangs there now: three at most, those first whose people are there. Up to a roof nobody is sent who has just begun */
   choices(): { job: Job; says: string }[] {
-    const { ground: { jobs }, save: { on, done } } = this, all = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !j.in || !on[j.in]).map((job) => ({ job, to: this.camp(job) })); return all.sort((a, b) => (a.to?.back ?? 0) - (b.to?.back ?? 0)).slice(0, 3).map(({ job, to }) => ({ job, says: to ? this.about(to) : '' }));
+    const { ground: { jobs }, save: { on, done } } = this, all = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !j.in || !on[j.in]).map((job) => ({ job, to: this.camp(job) })).filter(({ to }) => !(this.fresh && to?.c.roof)); return all.sort((a, b) => (a.to?.back ?? 0) - (b.to?.back ?? 0)).slice(0, 3).map(({ job, to }) => ({ job, says: to ? this.about(to) : job.way ?? '' }));
   }
   take(id: string): void { const { save: { on }, ground } = this, job = ground.jobs.find((j) => j.id === id); if (!job || !this.idle) return; on[job.in ?? ground.id] = { id, have: 0 }; this.t = 0; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
   /** where a camp is now: a patrol is where it walks */
@@ -162,13 +166,13 @@ export class Grounds {
   }
   /** once he has emptied it, the next band makes ready; and while nobody stands there it grows with him */
   private camps(d: Den, c: Camp): void {
-    const { visit, fight, save, empty } = this, is = visit.city.campBack(c.id, c.respawn) > 0; if (is && !empty.get(c.id)) { const n = save.bands[c.id] = (save.bands[c.id] ?? 0) + 1; if (this.fresh && !c.hard && n % 2) visit.city.hurry(c.id, NEW.next, c.respawn); this.soon(); } empty.set(c.id, is);
+    const { visit, fight, save, empty } = this, is = visit.city.campBack(c.id, c.respawn) > 0; if (is && !empty.get(c.id)) { const n = save.bands[c.id] = (save.bands[c.id] ?? 0) + 1; if (!c.hard && !this.ground.fixed && this.haul.level <= SOON.level) visit.city.hurry(c.id, this.fresh && n % 2 ? NEW.next : SOON.secs, c.respawn); this.soon(); } empty.set(c.id, is);
     if (fight.dens.of(c.id).length || visit.city.thinned(c.id).down.length) return; const level = this.level(c.level, c.hard); Object.assign(d, { level, foes: this.band(c, level) });
   }
-  /** somebody is always there or on his way */
+  /** somebody is always there or on his way. (A crew over his head is not: whoever stays below walks from one empty place to the next) */
   private hurries(): void {
     const { ground: { camps }, visit: { city }, fight } = this, back = (c: Camp): number => this.back(c), h = fight.hero.pos;
-    if (camps.length && !fight.fighting && camps.every((c) => back(c) > 0)) { const next = camps.filter((c) => back(c) < Infinity).filter(({ mark: m }) => Math.hypot(m.x - h.x, m.y - h.y, m.z - h.z) > HURRY.far && !fight.seesAt(m)).sort((a, b) => back(a) - back(b))[0]; if (next) city.hurry(next.id, HURRY.left, next.respawn); }
+    if (camps.length && !fight.fighting && camps.every((c) => back(c) > 0 || (!!c.roof && Math.abs(c.mark.y - h.y) > STOREY))) { const next = camps.filter((c) => back(c) < Infinity).filter(({ mark: m }) => Math.hypot(m.x - h.x, m.y - h.y, m.z - h.z) > HURRY.far && !fight.seesAt(m)).sort((a, b) => back(a) - back(b))[0]; if (next) city.hurry(next.id, HURRY.left, next.respawn); }
     // (the fight has a clock of its own for them)
     for (const c of camps) if (back(c) === 0 && !fight.dens.of(c.id).length) fight.dens.prepare(c.id);
   }
