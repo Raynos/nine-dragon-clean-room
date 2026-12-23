@@ -32,7 +32,7 @@ const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy'
 /** in step along the bunks, towards the front door */
 const steps = (id: string, off: number, back: number): DenFoe => ({ ...man(id, BEAT.x + off, BEAT.z - back), facing: 0 });
 /** round the reel in the nave's far end, between two of its pillars, with their eyes on the doors */
-const cuts = (id: string, x: number, z: number): DenFoe => ({ ...man(id, x, z), facing: -PI / 2 });
+const cuts = (id: string, x: number, z: number): DenFoe => ({ ...man(id, x, z), own: { ...OWN[id]!, look: 'copper-wire' }, facing: -PI / 2 });
 /** he holds the key to both stores: as strong as two */
 const HEAD = { ...OWN.docker!, elite: true, name: 'Head hoarder', hp: OWN.docker!.hp * 3, dmg: 1.25 };
 /** at the end of a table, before two shops in the west wall, and by the two who talk */
@@ -49,7 +49,7 @@ export const zone: Ground = {
     [steps('cleaver', 0, 0), steps('runner', -0.5, 1.2), steps('cleaver', 0.5, 1.3)],
     [steps('docker', 0, 0), steps('cleaver', -0.5, 1.3), steps('runner', 0.5, 1.2)],
   ] },
-  { id: WIRE, name: 'Copper thieves', level: 12, respawn: 60, mark: BY_REEL, /* (the city's felt floors have a slit across the nave at x -61.3: floors.ts closes it, and with the next feeling this line goes) */ roof: { min: { x: -70, y: FLOOR - .5, z: -58.5 }, max: { x: -36, y: FLOOR + 3, z: -46.2 } }, box: { min: { x: -48.5, y: FLOOR - 1.5, z: -57.6 }, max: { x: -36.4, y: FLOOR + 2.5, z: -47 } }, bands: [
+  { id: WIRE, name: 'Copper thieves', level: 12, respawn: 60, mark: BY_REEL, box: { min: { x: -48.5, y: FLOOR - 1.5, z: -57.6 }, max: { x: -36.4, y: FLOOR + 2.5, z: -47 } }, bands: [
     [cuts('cleaver', -43.6, -50.6), cuts('hookman', -42.4, -54.9), cuts('runner', -40.6, -50.2)],
     [cuts('docker', -43.8, -54.4), cuts('cleaver', -43.2, -50.4), cuts('slinger', -40.2, -53.6)],
     [cuts('hookman', -43.7, -51), cuts('cleaver', -43.6, -54.8), cuts('cleaver', -40.4, -52.2)],
