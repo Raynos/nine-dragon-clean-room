@@ -13,8 +13,10 @@ import type { LoFight } from './lo';
 import { GOOD, ROOM } from './room';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), ease = (k: number): number => { const t = Math.min(1, Math.max(0, k)); return t * t * (3 - 2 * t); };
+/** somebody in a talk */
+export interface Talks { readonly pos: Vec; looks: (() => Vec | null) | null; speaks: (() => boolean) | null }
 /** a talk with one person, who has the word named `name` in it: whoever speaks is seen */
-export function talkOf(game: Game, id: string, them: Standing, name: string, line?: (now: string | null) => void): Playing {
+export function talkOf(game: Game, id: string, them: Talks, name: string, line?: (now: string | null) => void): Playing {
   const talk = game.talk(id), view = new TalkView(game), quest = `m10/${id}`; let last = name, was: string | null = null; them.looks = () => game.hero.pos; them.speaks = () => last === name && !!game.line;
   return {
     hands: 'none', skip: () => talk.skip?.(), draw: (dt, k) => talk.draw?.(dt, k), lens: (dt) => view.lens(dt, { who: { pos: them.pos, eyes: 1.46 }, speaks: last === 'tao' ? 'hero' : 'who' }),
@@ -24,7 +26,7 @@ export function talkOf(game: Game, id: string, them: Standing, name: string, lin
 }
 /** she herself outside her fight */
 export const smith = once((game: Game) => {
-  const b = ROOM.bench, s = new Standing(game.scene, LO, { ...b, facing: Math.PI / 2 }); game.extras.add(s); game.light.edge?.on(s.body.group);
+  const b = ROOM.bench, s = new Standing(game.scene, LO, { ...b, facing: Math.PI / 2 }, { parts: { fittings: LO.fittings } as never }); game.extras.add(s); game.light.edge?.on(s.body.group);
   return { s, waits(): void { s.hide(false); s.put(b.x, b.z, Math.PI / 2); }, away(): void { s.hide(true); } };
 });
 /** In at the small quiet door and up to her bench; and there she taps his sword */
@@ -65,6 +67,6 @@ export class Ends {
   tick(dt: number): boolean { this.t += dt; if (this.t > this.hums) { this.hums += 1.3; this.game.sound('duel_point', this.at); } return this.t > 5; }
   /** the point is a hand deep in the iron; its other end shivers till she has heard enough */
   draw(): void { const k = 0.09 * Math.exp(-this.t * 0.9); this.sword.position.set(this.at.x, 0.62, this.at.z); this.sword.rotation.set(Math.PI + k * Math.sin(this.t * 61), 0.6, 0.07 + k * Math.cos(this.t * 57)); }
-  lens(): Lens { const { foe } = this.fight, e = ease(this.t / 5), a = Math.atan2(foe.pos.x - this.at.x, foe.pos.z - this.at.z) + 1.35, far = 2.7 - 0.6 * e, room = (v: number, m: number): number => Math.max(-m, Math.min(m, v)); return shot(V(room(this.at.x + Math.sin(a) * far, 5.9), 0.95, room(this.at.z + Math.cos(a) * far, 5.4)), V((foe.pos.x + this.at.x) / 2, 0.95, (foe.pos.z + this.at.z) / 2), 42); }
+  lens(): Lens { const { foe } = this.fight, e = ease(this.t / 5), a = Math.atan2(foe.pos.x - this.at.x, foe.pos.z - this.at.z) + 1.35, far = 3.2 - 0.6 * e, room = (v: number, m: number): number => Math.max(-m, Math.min(m, v)); return shot(V(room(this.at.x + Math.sin(a) * far, 5.9), 0.95, room(this.at.z + Math.cos(a) * far, 5.4)), V(foe.pos.x * 0.35 + this.at.x * 0.65, 0.78, foe.pos.z * 0.35 + this.at.z * 0.65), 42); }
   over(): void { this.sword.removeFromParent(); }
 }
