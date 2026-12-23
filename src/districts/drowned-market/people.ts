@@ -30,7 +30,13 @@ const counter = (k: number, sells: Does, buys: Does | null, by = 0.7): Stands[] 
 /** in a boat, on its thwart */
 const afloat = (id: string, deg: number, by: number, does: Does): Stands => stand(id, on(0.1, deg, 24.2, by), deg, by > 0 ? -90 : 90, does, 'sitter', { seat: 0.34, wears: WET });
 
+/** customers for the middle distance, on the counters' outer side and before the stalls on the wall: the ring's inner side belongs to whoever fights */
+const before = (k: number, r: number, half: number): Vec[] => [on(HALL, k - half, r), on(HALL, k, r), on(HALL, k + half, r)];
 export const people: People = {
+  crowd: { most: 12, phone: 5, places: [
+    ...[2, 4, 8, 10].map((k) => ({ does: 'stands' as const, along: before(k * 30, 17.15, 3.5), facing: facing(k * 30 + IN), many: k % 4 ? 2 : 1 })),
+    ...[7, 25, 28].map((k) => ({ does: 'stands' as const, along: before(bay(k), 27.4, 4), facing: facing(bay(k) + OUT), many: 2 })),
+  ] },
   stands: [
     ...shops.slice(0, 5).flatMap((s) => [seller(s), buyer(s)]),
     // whom one speaks to: the trader and the cook in their two blind yards, each at the card's own spot behind a counter, and who gives work
