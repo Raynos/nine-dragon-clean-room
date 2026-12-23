@@ -12,6 +12,7 @@ import { painted } from './furnish';
 import { BLOCK, HOIST } from './ground';
 import { AtWork } from './her';
 import { COUNT } from './more';
+import { Laden } from './laden';
 import { children, shutter, STEEL } from './shutter';
 import { Stands, tells, told, type Told } from './talks';
 
@@ -68,7 +69,7 @@ export const out: Beat = ({ game, fresh }) => {
   return {
     // (his arms are full: the kit's carrying keeps his sword and his hook from him)
     /** the kit's own, for a bot */ theatre: g,
-    hands: 'walk', count: String(COUNT.all - COUNT.short), offer: { press: 'dodge', text: 'Slide' },
+    hands: 'walk', count: String(COUNT.all - COUNT.short), offer: { press: 'dodge', text: 'Slide' }, body: () => Laden.of(game)?.body() ?? null,
     tick() { g.tick(); if (g.ended === 'failed') return 'lost'; return g.ended === 'done' ? 'done' : 'on'; },
     draw(dt: number) { view ??= rooms[0].view(g, game.hero, { drawing: { scene: own } } as never); view.draw(dt, game.hero.pos); },
     stop() { game.hero.empty(); game.armed = was; own.removeFromParent(); },

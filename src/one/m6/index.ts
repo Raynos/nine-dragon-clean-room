@@ -9,6 +9,7 @@ import { fall } from './fall';
 import { cartThings, painted } from './furnish';
 import { house, red, street, theatre } from './ground';
 import { herBody } from './her';
+import { Laden } from './laden';
 import { cart, exchange, free } from './roof';
 import { neighbours, terrace } from './terrace';
 import { across } from './across';
@@ -32,6 +33,7 @@ export const mission: Mission = {
     const who: Partial<Record<string, readonly Who[]>> = { terrace: ['kang', 'yun', 'fei'], block: ['yun', 'ho'], theatre: ['kang'] };
     await Promise.all([game.id === 'terrace' && neighbours(game), painted() && Cast.of(game).peopled(who[game.id] ?? []), game.id === 'block' && cartThings().catch(() => null), painted() && game.id === 'street' && awaited(game).catch(() => null), painted() && game.id === 'theatre' && across(game)]);
     if (game.id === 'block' || game.id === 'fall' || game.id === 'theatre' || game.id === 'street') { game.zhen = await herBody(); below(game, game.zhen); }
+    if (painted() && (game.id === 'fall' || game.id === 'theatre')) Laden.ready(game, game.id === 'fall' ? ['peng', 'lok', 'sister'] : ['lok', 'sister']);
   },
   /** as short as they can be for now: the ride down the hoist, the two films, and the last lines of the show */
   plain: ['platform', 'last-scene', 'c7', 'c8'] satisfies M6Beat[],

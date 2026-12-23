@@ -32,6 +32,9 @@ export const roster = (who: readonly Resident[]): Wanted[] => {
   return who.map((id) => { const o = at(WHO[id].slot); return { ...o, key: `home ${id}`, params: { ...o.params, ...WHO[id].params }, outfit: { ...o.outfit, hat: null, hood: null } }; });
 };
 
+/** by this everybody's coat has its colour: the same whoever else is there */
+export const seedOf = (id: Resident): number => 840 + 17 * RESIDENTS.indexOf(id);
+
 class Neighbour implements Live {
   readonly who: Live['who']; readonly pos: Vec = { x: 0, y: 0, z: 0 }; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing = 0; doing: Live['doing'] = 'stand'; look: Vec | null = null; far = 0; readonly idle = true; act: Live['act'] = null; job: Live['job'] = null; seat?: number;
   pose: Pose | Bend | null = null; holds: Live['holds'] = []; readonly body: string; here = false; reel = 0;
@@ -43,7 +46,7 @@ class Neighbour implements Live {
 }
 
 export async function residents(game: Stage, who: readonly Resident[] = RESIDENTS): Promise<Residents> {
-  const cast = roster(who), all = new Map(who.map((id, i) => [id, new Neighbour(id, cast[i].look, 840 + i * 17)]));
+  const cast = roster(who), all = new Map(who.map((id, i) => [id, new Neighbour(id, cast[i].look, seedOf(id))]));
   const view = new CrowdView(game.scene, game.camera, { bodies: cast.length, roster: cast, most: cast.length, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(8) });
   await view.make();
   let clock = 0; const people: Neighbour[] = [];
