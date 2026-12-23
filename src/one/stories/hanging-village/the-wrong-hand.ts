@@ -25,7 +25,7 @@ const at = (on: number, north: number): Vec => ({ x: DECK.x + on, y: F, z: DECK.
 /** the rules' way ahead is out over the gap: Jun has the evening behind him */ const TURN = -PI / 2;
 const WAITS = { ...at(1.1, 0), facing: IN }, HIS = { ...at(-0.6, 0.1), facing: OUT };
 /** before the rack, his back to whoever asks; and the stool by the outer rail */
-const BY_RACK = { x: RACK[0], y: F, z: RACK[2] - 0.62, facing: 0 }, STOOL = at(3.3, 1.7), SITS = { x: STOOL.x - 0.36, z: STOOL.z, facing: IN, sits: 0.42 };
+const BY_RACK = { x: RACK[0], y: F, z: RACK[2] - 0.62, facing: 0 }, STOOL = at(3.3, 1.7), SITS = { x: STOOL.x - 0.36, y: F, z: STOOL.z, facing: IN, sits: 0.42 };
 
 // ---------------------------------------------------------------- who
 const [JUN] = STUDENTS, HAIR = JUN!.outfit.hair, { params, seed } = JUN!;
@@ -127,7 +127,7 @@ const place = (i: number): Vec => (i ? at(-1.6 + Math.floor((i - 1) / 2) * 1.5, 
 function loads(it: Things, body: { sockets: { head: THREE.Object3D }; group: THREE.Group }): void { const { load } = it; body.sockets.head.getWorldPosition(A); const y = body.group.rotation.y; load.visible = true; load.position.set(A.x + Math.cos(y) * 0.23, A.y - 0.3, A.z - Math.sin(y) * 0.23); load.rotation.set(0.12, y + PI / 2, 0); }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'jun', roles: ROLES, places: { 'dusk-training-roof': at(0, 0), /** where he sits as he puts his question */ 'jun-on-the-roof': { x: SITS.x, y: F, z: SITS.z } },
+  quest: ID, giver: 'jun', roles: ROLES, places: { 'dusk-training-roof': at(0, 0), /** where he sits as he puts his question */ 'jun-on-the-roof': { x: SITS.x, y: F, z: SITS.z } },
   stands: {
     [`${ID}/first`]: { at: HIS, facing: OUT }, [`${ID}/beds`]: { at: { x: BY_RACK.x - 1.05, y: F, z: BY_RACK.z - 0.95 }, facing: 0.8 }, [`${ID}/warm`]: { at: HIS, facing: OUT },
     [`${ID}/trial`]: { at: { x: STOOL.x - 1.9, y: F, z: STOOL.z - 0.25 }, facing: OUT }, [`${ID}/right`]: { at: HIS, facing: OUT },
