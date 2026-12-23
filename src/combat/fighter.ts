@@ -598,7 +598,7 @@ export class Fighter {
     const amount = heroHit({ heroLevel: this.level, foeLevel: f.level, tier: this.tier + (ranged ? worn.bow : worn.blade), base: b.base, mul: b.mul * (1 + this.fed.hits), behind, crit, roll: fight.rng.next() });
     const r = f.hit({ amount, poise: b.poise, knock: b.knock, heavy: b.heavy, dx: b.dx, dz: b.dz, drop: b.drop, bolt: ranged && b.weapon !== 'firework' });
     const stop = !b.stop ? 0 : r.blocked ? RULES.stopBlock : Math.min(RULES.stopMax, b.stop + (r.killed ? RULES.stopKill : 0));
-    const hit: Hit = { foe: f, weapon: b.weapon, move: b.move, amount: r.amount, crit, behind, blocked: r.blocked, killed: r.killed, heavy: b.heavy, dx: b.dx, dz: b.dz, at: b.at, stop };
+    const hit: Hit = { foe: f, weapon: b.weapon, move: b.move, amount: r.amount, crit, behind, blocked: r.blocked, killed: r.killed, heavy: b.heavy, dx: b.dx, dz: b.dz, at: b.at, stop, ...(r.weak && { weak: r.weak }) };
     if (worn.breath && !r.blocked) this.hero.stamina = Math.min(M.staminaMax, this.hero.stamina + worn.breath);
     if (b.stop && !r.blocked && b.move !== SKILLS.ultimate.move.id && b.move !== 'wall impact' && b.move !== 'sent back') {
       const style = ranged ? 'shot' : b.heavy ? b.move : 'cut';

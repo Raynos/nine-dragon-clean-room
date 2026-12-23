@@ -3,6 +3,7 @@
 //   Round one    crossing. She throws from her forge, and he comes to her. One dot goes up, stops, drops back a little: that is the throw.
 //   Round two    the forge. One high, one at his feet, then the tongs. A blade turns the high one aside, and it goes where he leans.
 //   Round three  the lid. No light at all, and she is up in the steel. He sends what she throws to where he heard her boots.
+import type { Weak } from '../../combat/events';
 import type { Fight } from '../../combat/fight';
 import type { Vec } from '../../core/hook';
 import { angDiff } from '../../core/rng';
@@ -31,6 +32,7 @@ export const SZETO = {
   /** her health at the end of round two */ lid: 0.45,
   eases: [1.05, 0.72, 0.42],
 } as const;
+const FORGE: Weak = { word: 'Too far', line: 'She throws from across the dark. Cross the deck to her forge.' }, ABOVE: Weak = { word: 'Too far', line: 'She is up in the steel. Parry a rivet and send it to where you heard her boots.' };
 const blow = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'ring', from: [0, 60], wind: 1.35, recover: 0.35, cd: 0.2, mul: 0.8, reach: 60, arc: 360, lock: 0, knock: 3, ...o });
 export const SZETO_BLOWS: Readonly<Record<'rivet' | 'high' | 'low' | 'dark' | 'tongs', Attack>> = {
   rivet: blow('rivet', 'A rivet', { does: 'dodge', wind: 1.4 }),
@@ -140,7 +142,7 @@ export class Szeto implements Mind {
   parried(): void { if (this.f.st === 'stagger') this.b.enter('fight'); }
   blow(b: Blow) {
     if (this.open > 0) return { amount: b.amount * SZETO.tells, poise: 0, knock: 0 };
-    const out = this.round === 1 || this.over !== 'deck'; return { amount: b.amount * (out ? SZETO.far : SZETO.through), poise: 0, knock: 0, ...(out ? { blocked: true } : {}) };
+    const out = this.round === 1 || this.over !== 'deck'; return { amount: b.amount * (out ? SZETO.far : SZETO.through), poise: 0, knock: 0, ...(out ? { blocked: true, weak: this.round === 1 ? FORGE : ABOVE } : {}) };
   }
   /** the next round: he has crossed, or the lid goes on the forge */
   private next(): void { this.round = (this.round + 1) as 2 | 3; this.open = 0; this.leans = null; this.b.drop(); this.gone(); this.n = 0; this.wait = 0.9; this.begins(); this.tell({ type: 'round', round: this.round as 2 | 3 }); if (this.round === 3) { this.tell({ type: 'lid' }); this.climbs(); } }

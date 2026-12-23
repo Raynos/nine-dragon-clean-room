@@ -4,6 +4,7 @@
 //   Round two    he works on the body and walks one into the ropes. With his own back on a rope he leans, and comes off it twice as fast.
 //   Round three  he throws everything: his knees bend, and the right comes up from the floor. Slipped, there is the whole of him. He gets up at nine, once.
 import type RAPIER from '@dimforge/rapier3d-compat';
+import type { Weak } from '../../combat/events';
 import type { Fight } from '../../combat/fight';
 import type { Vec } from '../../core/hook';
 import type { Physics } from '../../core/physics';
@@ -33,6 +34,8 @@ export const TSANG = {
   count: 9, again: 0.24,
   eases: [1, 0.8, 0.6],
 } as const;
+/** (a block costs him nothing, a miss does: after three of them his gloves sink) */
+const GLOVES: Weak = { word: 'Blocked', line: 'His gloves are up. Slip three punches: they sink, and then he can be hit.' };
 const punch = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', does: 'dodge', from: [0, 2.1], wind: 0.45, recover: 0.2, cd: 0.05, mul: 0.3, reach: 1.25, arc: 70, lunge: 0.6, knock: 0.6, lock: 0.12, ...o });
 export const PUNCHES: Readonly<Record<'jab' | 'cross' | 'body' | 'spring' | 'rise', Attack>> = {
   jab: punch('jab', 'Straight left', {}),
@@ -131,7 +134,7 @@ export class Tsang implements Mind {
     if (this.open > 0) return { amount: b.amount * TSANG.open, poise: 0, knock: 0 };
     // (a clean one drives him back: in round two that is on to his rope)
     if (this.round === 2 && !this.f.act) this.b.shove(b.dx * 2.2, b.dz * 2.2);
-    return a < 1.1 ? { amount: b.amount * TSANG.through, poise: 0, knock: 0, blocked: true } : { amount: b.amount * TSANG.side, poise: 0, knock: 0 };
+    return a < 1.1 ? { amount: b.amount * TSANG.through, poise: 0, knock: 0, blocked: true, weak: GLOVES } : { amount: b.amount * TSANG.side, poise: 0, knock: 0 };
   }
   struck(): void {
     const { f } = this; if (f.hp > this.floor) return;

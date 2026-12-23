@@ -1,0 +1,20 @@
+// A foe with a trick takes hardly anything from a cut at the wrong moment. The word at the number says so each time (src/mmo/hud/over.ts); here, after the third
+// such cut in a row, the box at the bottom says what to do instead. Word and sentence stand beside the rule that weakens the cut (`Weak`, src/combat/events.ts).
+import type { FightEvent } from '../combat/events';
+import type { Foe } from '../foes/foe';
+
+/** cuts in a row until it is said; s it stands; s until the same sentence may come again */
+export const ROW = 3, STAYS = 7, AGAIN = 20;
+export class WeakCuts {
+  /** what stands in the box now */ now: { id: string; say: string } | null = null;
+  private of: Foe | null = null; private n = 0; private up = 0; private t = 0; private readonly said = new Map<string, number>();
+  constructor(fight: { on(f: (e: FightEvent) => void): void }) { fight.on((e) => { this.hears(e); }); }
+  private hears(e: FightEvent): void {
+    if (e.type === 'hero_down' || (e.type === 'kill' && e.foe === this.of)) { this.now = null; this.n = 0; return; } if (e.type !== 'hit') return;
+    const { hit: { foe, weak } } = e; if (foe !== this.of) { this.of = foe; this.n = 0; }
+    if (!weak) { this.n = 0; return; } if (++this.n < ROW || this.now) return;
+    this.n = 0; if (this.t - (this.said.get(weak.line) ?? -Infinity) < AGAIN) return; this.said.set(weak.line, this.t); this.up = 0; this.now = { id: `weak ${weak.word}`, say: weak.line };
+  }
+  /** `dt`: s */
+  tick(dt: number): void { this.t += dt; if (this.now && (this.up += dt) > STAYS) this.now = null; }
+}

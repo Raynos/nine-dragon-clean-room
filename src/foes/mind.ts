@@ -3,7 +3,7 @@
 // which of its blows to ask for and when, what a cut does to it, when it has had enough. It cannot hurt anybody by itself.
 // Each kind is one file in kinds/, found by its folder. A foe with no mind is what it always was.
 import type { Vec } from '../core/hook';
-import type { Tell } from '../combat/events';
+import type { Tell, Weak } from '../combat/events';
 import type { Attack, Brain, Kind } from './data';
 import type { Blow, Foe, FoeState } from './foe';
 
@@ -78,7 +78,7 @@ export interface Mind {
   /** the blow itself, each tick from when it lands until `act.over`: true when this was all of it */
   strike?(act: Act): boolean;
   /** what a cut does to it: changes to the blow. `blocked`: it met something hard */
-  blow?(b: Blow): (Partial<Blow> & { blocked?: boolean }) | null;
+  blow?(b: Blow): (Partial<Blow> & { blocked?: boolean; /** it was the wrong moment, and this is why */ weak?: Weak }) | null;
   /** it took that, and is still there */
   struck?(b: Blow, blocked: boolean): void;
   /** its own blow met a blade */

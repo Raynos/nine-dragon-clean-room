@@ -3,6 +3,7 @@
 //   Round one    between floors. She hardly leaves her lever, and strikes as the floor gets heavy. A cut thrown while he is light bounces off her; after her blow the same cut tells.
 //   Round two    the weight. Her hook pulls him to the open side, and then the counterweight comes past there: four tonnes of iron and its wind. He gets away from that side.
 //   Round three  she lets go of the lever: a long way down, and then the brake. In the air one comes down flat; with his knees bent he stands over her.
+import type { Weak } from '../../combat/events';
 import type { Fight } from '../../combat/fight';
 import type { Vec } from '../../core/hook';
 import { M } from '../../metrics';
@@ -41,6 +42,8 @@ export interface YiuSetup {
   /** her platform: its chains, and its own metres: +x is the open side, and her lever stands at `lever` */ ropes: Ropes; lever?: { x: number; z: number };
   /** s he has held his parry: his knees are bent */ knees?: () => number; tries?: number; on?: (e: YiuEvent) => void;
 }
+/** (story-v2: light, whatever he throws at her bounces off; the chains say which it is) */
+const BOUNCES: Weak = { word: 'Bounced', line: 'While the chains hang slack you are too light to cut. Strike when they pull tight.' };
 type Phase = 'light' | 'heavy' | 'falls';
 export class Yiu implements Mind {
   readonly look: Shown = { stance: 'lever', k: 0 };
@@ -136,7 +139,7 @@ export class Yiu implements Mind {
   parried(): void { if (this.f.st === 'stagger') this.b.enter('fight'); }
   blow(b: Blow) {
     if (this.open > 0) { let more = 1; if (b.heavy && !this.sat) { this.sat = true; this.open += YIU.sits; more = 1.15; this.tell({ type: 'sits' }); } return { amount: b.amount * YIU.tells * more, poise: 0, knock: 0 }; }
-    if (this.phase !== 'heavy') { if (this.grace <= 0) { this.grace = 0.6; this.tell({ type: 'bounces' }); } return { amount: b.amount * YIU.bounce, poise: 0, knock: 0, blocked: true }; }
+    if (this.phase !== 'heavy') { if (this.grace <= 0) { this.grace = 0.6; this.tell({ type: 'bounces' }); } return { amount: b.amount * YIU.bounce, poise: 0, knock: 0, blocked: true, weak: BOUNCES }; }
     return { amount: b.amount * YIU.through, poise: 0, knock: 0 };
   }
   struck(): void {

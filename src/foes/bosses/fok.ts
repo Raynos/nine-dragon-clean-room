@@ -3,6 +3,7 @@
 //   Round one    his lamp, the hero's. Put down and left alone, Fok comes to it, looks both ways and bends to turn down the wick. Then he is there for everybody.
 //   Round two    Fok's own. The shutter squeaks, and then it is white: an arm before the eyes, or the back turned, and it is Fok who stands in his own light.
 //   Round three  no lamp at all, but oil behind the windows. Each one lit, he has to go and see. Five of them burning, and he has stopped fighting.
+import type { Weak } from '../../combat/events';
 import type { Fight } from '../../combat/fight';
 import type { Vec } from '../../core/hook';
 import { M } from '../../metrics';
@@ -25,6 +26,8 @@ export const FOK = {
   rests: [1.5, 1.2, 1.7], blows: 2, windows: 5,
   eases: [0.82, 0.6, 0.38],
 } as const;
+/** by round: what brings him into a light */
+const DARK: readonly Weak[] = ['Put your lamp down and walk away from it: he comes to it.', 'Parry when the shutter squeaks: then he stands in his own light.', 'Light a window and walk away from it: he comes to it.'].map((line) => ({ word: 'Too dark', line: `In the dark your blade hardly finds him. ${line}` }));
 const blow = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [0, 4.6], wind: 1, recover: 0.6, cd: 0.2, mul: 1, reach: 4.7, arc: 34, lock: 0.22, ...o });
 export const FOK_BLOWS: Readonly<Record<'stave' | 'sweep' | 'glare', Attack>> = {
   stave: blow('stave', 'The stave', { does: 'parry', wind: 0.95, mul: 0.8, reach: 3.2, lunge: 1.5, knock: 3 }),
@@ -115,7 +118,7 @@ export class Fok implements Mind {
   parried(): void { this.until = this.t + 1; if (this.f.st === 'stagger') this.b.enter('fight'); }
   blow(b: Blow) {
     if (this.lit) { let more = 1; if (b.heavy && !this.heavy) { this.heavy = true; more = FOK.heavy; } return { amount: b.amount * FOK.tells * more, poise: 0, knock: 0 }; }
-    const spent = this.state === 'dark' && this.t < this.until; return { amount: b.amount * (spent ? FOK.spent : FOK.dark), poise: 0, knock: 0, ...(spent ? {} : { blocked: true }) };
+    const spent = this.state === 'dark' && this.t < this.until; return { amount: b.amount * (spent ? FOK.spent : FOK.dark), poise: 0, knock: 0, ...(spent ? {} : { blocked: true, weak: DARK[this.round - 1]! }) };
   }
   struck(): void {
     const { f } = this; if (this.round === 3 || f.hp > this.floor) return; this.b.drop(); const { lamp } = this;

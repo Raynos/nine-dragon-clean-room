@@ -40,7 +40,7 @@ export class Over {
   hears(e: FightEvent, g: Seen): void {
     if (e.type === 'parry' && holdsOnce(g.fight) && this.holds()) this.used = true;
     const over = (f: Foe): Vec => ({ x: f.pos.x, y: f.pos.y + f.kind.height * 0.85, z: f.pos.z });
-    if (e.type === 'hit') { const { hit } = e; if (hit.blocked && hit.amount <= 0) this.number(over(hit.foe), 'Blocked', 'word'); else if (hit.amount > 0) this.number({ x: hit.at.x, y: Math.max(hit.at.y, hit.foe.pos.y + 1), z: hit.at.z }, String(Math.round(hit.amount)), hit.crit || hit.behind ? 'crit' : hit.heavy ? 'heavy' : hit.blocked ? 'weak' : ''); }
+    if (e.type === 'hit') { const { hit } = e; if (hit.weak) this.number({ x: hit.at.x, y: Math.max(hit.at.y, hit.foe.pos.y + 1), z: hit.at.z }, hit.amount > 0 ? `${Math.round(hit.amount)} ${hit.weak.word}` : hit.weak.word, 'weak'); else if (hit.blocked && hit.amount <= 0) this.number(over(hit.foe), 'Blocked', 'word'); else if (hit.amount > 0) this.number({ x: hit.at.x, y: Math.max(hit.at.y, hit.foe.pos.y + 1), z: hit.at.z }, String(Math.round(hit.amount)), hit.crit || hit.behind ? 'crit' : hit.heavy ? 'heavy' : hit.blocked ? 'weak' : ''); }
     else if (e.type === 'hurt' || e.type === 'scathed') { if (e.amount > 0) this.number({ x: g.hero.pos.x, y: g.hero.pos.y + 1.5, z: g.hero.pos.z }, `-${Math.round(e.amount)}`, 'mine'); }
     else if (e.type === 'parry') this.number(e.at, e.precise ? 'Perfect parry' : 'Parried', 'word good'); else if (e.type === 'evade' && e.slip) this.number({ x: g.hero.pos.x, y: g.hero.pos.y + 1.7, z: g.hero.pos.z }, 'Dodged', 'word good'); else if (e.type === 'broken') this.number(over(e.foe), 'Staggered', 'word big');
   }

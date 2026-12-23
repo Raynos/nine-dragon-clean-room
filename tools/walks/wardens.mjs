@@ -11,7 +11,7 @@ const follows = async (w, id, name) => {
   const began = q.me.y; let low = began;
   while (gap(q.me, q.pin.at) > 3 && legs++ < 40 && stuck < 3 && q.to) {
     if (q.fights) { await w.e.fight(60); await w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; }); q = await is(w, id); continue; }
-    const from = q.me, to = q.to; await w.e.walk(to.x, to.z, 1.1, 14); await w.e.free(); q = await is(w, id); low = Math.min(low, q.me.y); stuck = gap(from, q.me) < 0.7 ? stuck + 1 : 0; w.say(`   ${legs}. from ${at(from)} to ${at(to)}: is ${at(q.me)}`);
+    const from = q.me, to = q.to; await w.e.walk(to.x, to.z, 1.1, 14); await w.e.free(); await w.wait(500); q = await is(w, id); low = Math.min(low, q.me.y); stuck = gap(from, q.me) < 0.7 ? stuck + 1 : 0; w.say(`   ${legs}. from ${at(from)} to ${at(to)}: is ${at(q.me)}`);
   }
   const v = await w.until((s) => new RegExp(name).test(s.use ?? ''), 8); w.check(`the mark has led him to ${name}`, new RegExp(name).test(v.use ?? '') || gap(q.me, q.pin.at) < 3.2, `${gap(q.me, q.pin.at).toFixed(1)} m; ${w.text(v)}`);
 };

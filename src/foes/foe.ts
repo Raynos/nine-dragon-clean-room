@@ -5,7 +5,7 @@ import type { Fight } from '../combat/fight';
 import { RULES } from '../combat/data';
 import { foeHit, foeHp, overLevelTakes, restScale } from '../combat/balance';
 import { bossPlan, type BossPlan } from '../combat/boss';
-import type { Cause, Tell } from '../combat/events';
+import type { Cause, Tell, Weak } from '../combat/events';
 import type { Vec } from '../core/hook';
 import { G_ENEMY, G_PLATFORM, G_WORLD, groups, type Capsule } from '../core/physics';
 import { angDiff, clamp, TAU } from '../core/rng';
@@ -944,15 +944,16 @@ export class Foe {
     return true;
   }
   /** the hero's blow; says what got through */
-  hit(b: Blow): { amount: number; blocked: boolean; killed: boolean } {
-    const r = this.takes(b);
+  hit(b: Blow): { amount: number; blocked: boolean; killed: boolean; weak?: Weak } {
+    this.weak = null; const r = this.takes(b), weak = this.weak as Weak | null;
     if (!r.killed && this.alive && !this.yielded) this.mind?.struck?.(b, r.blocked);
-    return r;
+    return weak && !r.killed ? { ...r, weak } : r;
   }
+  private weak: Weak | null = null;
   private takes(b: Blow): { amount: number; blocked: boolean; killed: boolean } {
     if (this.yielded) return { amount: 0, blocked: true, killed: false };
     const own = b.finish ? null : this.mind?.blow?.(b);
-    if (own) b = { ...b, ...own };
+    if (own) { b = { ...b, ...own }; this.weak = own.weak ?? null; }
     const f = this.fight;
     this.hurtAt = f.time;
     this.rest = 0;

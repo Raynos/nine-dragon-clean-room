@@ -4,6 +4,7 @@
 //                breaks the row. A wide cut bites a bedpost and sticks for half a second; the point does not.
 //   Round two    over the top. Up through somebody's bunk, and all the curtains hang still but one: there she comes down. Whoever stood aside has her for a moment.
 //   Round three  the washroom, and room to swing at last. She steps inside his arm, where a long sword does nothing. The heavy blow at that distance is the pommel: it makes room again.
+import type { Weak } from '../../combat/events';
 import type { Fight } from '../../combat/fight';
 import type { Vec } from '../../core/hook';
 import type { BoxCol } from '../../core/physics';
@@ -33,6 +34,7 @@ export const CHOW = {
   still: 3, hands: 7, sleeve: 0.45,
   eases: [1, 0.72, 0.42], /** with her nephews home */ home: 0.75,
 } as const;
+const STUCK: Weak = { word: 'Stuck', line: 'Wide cuts stick in the bedposts here. Parry her first iron, and cut while she stands open.' }, CLOSE: Weak = { word: 'Too close', line: 'She is inside your sword. A heavy blow makes room again.' };
 const iron = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', does: 'parry', from: [0, 1.75], wind: 0.29, recover: 0.05, cd: 0.02, mul: 0.15, reach: 1.25, arc: 110, lunge: 0.35, knock: 0.3, lock: 0.06, ...o });
 export const IRONS: Readonly<Record<'left' | 'right' | 'elbow' | 'drop', Attack>> = {
   left: iron('left', 'Iron from the left', { wind: CHOW.tick, mul: 0.24 }), right: iron('right', 'Iron from the right', { wind: CHOW.tick, mul: 0.2 }), elbow: iron('elbow', 'Elbows and irons', {}),
@@ -145,10 +147,10 @@ export class Chow implements Mind {
   blow(b: Blow) {
     const { f } = this, none = { amount: 0, poise: 0, knock: 0, blocked: true };
     if (this.over || (this.round === 3 && !this.there)) return none;
-    if (this.narrow && f.fight.time - this.bit < 0.1) return { amount: b.amount * CHOW.bitten, poise: 0, knock: 0, blocked: true };
+    if (this.narrow && f.fight.time - this.bit < 0.1) return { amount: b.amount * CHOW.bitten, poise: 0, knock: 0, blocked: true, weak: STUCK };
     if (this.open > 0 || this.enjoys > 0) return { amount: b.amount * CHOW.open, poise: 0, knock: 0 };
     // inside his arm nothing of a long sword finds her but the end of it
-    if (this.round === 3 && this.far < CHOW.inside) { if (!b.heavy) return none; this.b.drop(); this.b.shove(b.dx * CHOW.shoved, b.dz * CHOW.shoved); this.opens(CHOW.room); this.tell({ type: 'pommel' }); return { amount: b.amount * 0.5, poise: 0, knock: 0 }; }
+    if (this.round === 3 && this.far < CHOW.inside) { if (!b.heavy) return { ...none, weak: CLOSE }; this.b.drop(); this.b.shove(b.dx * CHOW.shoved, b.dz * CHOW.shoved); this.opens(CHOW.room); this.tell({ type: 'pommel' }); return { amount: b.amount * 0.5, poise: 0, knock: 0 }; }
     return { amount: b.amount * (this.round === 3 ? CHOW.outside : CHOW.through), poise: 0, knock: 0 };
   }
   struck(): void {

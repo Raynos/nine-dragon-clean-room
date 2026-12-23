@@ -37,7 +37,10 @@ export interface Tell {
 export const tellLive = (t: Tell): boolean => !t.done || t.flying > 0 || t.lingering === true;
 
 export type Cause = 'hero' | 'fall' | 'talisman' | 'lost' | 'gave_up';
+/** Why a cut hardly did anything: a short word for the number, and what to do instead */
+export interface Weak { word: string; line: string }
 export interface Hit {
+  /** it met him at the wrong moment */ weak?: Weak;
   foe: Foe; weapon: WeaponId | 'drop' | 'hook'; move: Move['id']; amount: number;
   crit: boolean; behind: boolean; blocked: boolean; killed: boolean;
   heavy: boolean;
