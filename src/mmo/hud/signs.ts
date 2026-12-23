@@ -3,6 +3,7 @@
 import { Vector3 } from 'three/webgpu';
 import { PICTURES, picture, type PictureId } from '../../ui/icons';
 import type { Mark, Mmo } from '../state';
+import { touch, type Box } from './city-map';
 import { h, say } from './dom';
 import type { Seen } from './hud';
 
@@ -21,6 +22,18 @@ export function imageOf(m: Mark): HTMLImageElement | null {
 }
 interface Sign { el: HTMLElement; art: HTMLElement; name: HTMLElement; is: string; seen: boolean; look: number }
 
+/** a sign in the picture: the foot of its small drawing, how large it is drawn, the name it would like, and whether it has it now */
+export interface Hung { x: number; y: number; scale: number; name: string; /** height of the drawing (px) */ art: number; had: boolean }
+/** Who may have his name, the nearest given first: a name that would touch the name or the drawing of a nearer one stays away, and only its drawing is left.
+ *  One that is away comes back only with some room to spare, so that none flickers as he walks */
+export function mayName(all: readonly Hung[]): boolean[] {
+  const taken: Box[] = [];
+  return all.map(({ x, y, scale, name, art, had }) => {
+    const own: Box = { x, foot: y, half: (art / 2) * scale, high: art * scale }, said: Box = { x, foot: y - (art + 3) * scale, half: name.length * 4 * scale, high: 19 * scale };
+    const may = !!name && !taken.some((b) => touch(said, b, had ? 2 : 10)); taken.push(own); if (may) taken.push(said); return may;
+  });
+}
+
 export class Signs {
   readonly root = h('div', 'mmo-signs'); private readonly all = new Map<string, Sign>(); private readonly v = new Vector3();
   clear(): void { for (const s of this.all.values()) s.el.remove(); this.all.clear(); }
@@ -29,12 +42,16 @@ export class Signs {
     // (while he fights only who has something to do with it: the rest is in the way of the blows)
     const now = fight.fighting ? [] : mmo.pins.filter((m) => m.over !== null && !m.done && (ART[m.kind] || WORD[m.kind]) && (m.kind !== 'giver' || m.quest !== 'done') && far(m) < (m.kind === 'door' ? NAMED : FAR)).sort((a, b) => far(a) - far(b)).slice(0, MOST), keep = new Set(now.map((m) => m.id));
     for (const [id, s] of this.all) if (!keep.has(id)) { s.el.remove(); this.all.delete(id); }
+    const hung: (Hung & { s: Sign })[] = [];
     for (const m of now) {
       let s = this.all.get(m.id); if (!s) { const art = h('i'), name = h('span'), el = h('div', 'mmo-sign', name, art); this.root.append(el); this.all.set(m.id, (s = { el, art, name, is: '', seen: false, look: 0 })); }
       const is = `${m.kind} ${m.quest ?? ''}`; if (is !== s.is) { s.is = is; s.el.className = `mmo-sign ${m.kind} ${m.quest ?? ''}`; const id = ART[m.kind]; if (id) s.art.innerHTML = picture(id); else s.art.textContent = glyph(m) ?? WORD[m.kind] ?? ''; }
       const d = far(m), y = m.at.y + (m.over ?? OVER), v = this.v.set(m.at.x, y, m.at.z).project(camera), on = v.z < 1 && v.z > -1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1; s.el.hidden = !on || covered((v.x * 0.5 + 0.5) * innerWidth, (0.5 - v.y * 0.5) * innerHeight, 34, 56); if (s.el.hidden) continue;
       if ((s.look -= dt) <= 0) { s.look = 0.25; const c = camera.position, dx = m.at.x - c.x, dy = y - c.y, dz = m.at.z - c.z, l = Math.hypot(dx, dy, dz); s.seen = l < 0.6 || !fight.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l - 0.6); }
-      s.el.classList.toggle('hid', !s.seen); say(s.name, d < NAMED ? m.name ?? '' : ''); s.el.style.transform = `translate(-50%, -100%) translate(${((v.x * 0.5 + 0.5) * innerWidth).toFixed(1)}px, ${((0.5 - v.y * 0.5) * innerHeight).toFixed(1)}px) scale(${Math.max(0.6, Math.min(1, 1.12 - d / 60)).toFixed(2)})`;
+      const x = (v.x * 0.5 + 0.5) * innerWidth, low = (0.5 - v.y * 0.5) * innerHeight, scale = Math.max(0.6, Math.min(1, 1.12 - d / 60)), name = d < NAMED ? m.name ?? '' : '';
+      s.el.classList.toggle('hid', !s.seen); s.el.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${low.toFixed(1)}px) scale(${scale.toFixed(2)})`;
+      if (s.seen) hung.push({ s, x, y: low, scale, name, art: m.kind === 'giver' ? 48 : m.kind === 'mission' ? 42 : 34, had: !!s.name.textContent });
     }
+    mayName(hung).forEach((may, i) => say(hung[i]!.s.name, may ? hung[i]!.name : ''));
   }
 }

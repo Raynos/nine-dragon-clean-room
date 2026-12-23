@@ -79,12 +79,13 @@ export class Over {
   private first(f: Foe): number { return f.act && !f.act.tell.done ? 1 : 0; }
   private keeps(f: Foe): number { return this.plates.find((p) => p.foe === f)?.big ? 2.5 : 0; }
 
-  private frames: DOMRect[] = []; private framed = 0;
+  private frames: DOMRect[] = []; private framed = 0; private asked = '';
   /** something `tall` by twice `half` that stands on that point would lie on what has to be read */
   covered(x: number, low: number, half: number, tall: number): boolean { return this.frames.some((r) => low - tall < r.bottom && low > r.top && x + half > r.left && x - half < r.right); }
   /** `under`: what lies on top of the picture and has to be read, such as the frame of whom he fights. No name stands on it or behind it, nor on a prompt */
   draw(dt: number, g: Seen, under: readonly HTMLElement[] = []): void {
-    if ((this.framed -= dt) <= 0) { this.framed = 0.15; this.frames = [...under, ...document.querySelectorAll('.hint-box:not([hidden])')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); }
+    // (at once when a prompt comes or says something else: it is often there for a moment only)
+    const asks = [...document.querySelectorAll('.hint-box:not([hidden])')], is = asks.map((e) => e.textContent).join('|'); if ((this.framed -= dt) <= 0 || is !== this.asked) { this.framed = 0.15; this.asked = is; this.frames = [...under, ...asks].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); }
     // (as the camera stands now, not as it stood in the last picture)
     g.camera.updateMatrixWorld();
     const { camera, fight, hero } = g, w = innerWidth, height = innerHeight, v = this.v, at = (x: number, y: number, z: number): boolean => { v.set(x, y, z).project(camera); v.x = (v.x * 0.5 + 0.5) * w; v.y = (0.5 - v.y * 0.5) * height; return v.z < 1 && v.z > -1; };

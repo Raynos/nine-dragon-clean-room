@@ -55,7 +55,7 @@ export class Target {
   clear(): void { this.foe = null; this.left = 0; }
   /** whose blows are told up here: only somebody with a name. Everybody else has the sign over his head */ get told(): Foe | null { return !this.root.hidden && this.of && named(this.of) ? this.of : null; }
   hears(e: FightEvent): void {
-    if (e.type === 'hit') { this.foe = e.hit.foe; this.left = HOLDS; } else if (e.type === 'parry' && e.near && e.tell.foe.alive) { this.foe = e.tell.foe; this.left = HOLDS; }
+    if (e.type === 'hit' && !e.hit.foe.staged) { /* (`staged`: a thing he strikes, such as a pipe, is nobody he fights) */ this.foe = e.hit.foe; this.left = HOLDS; } else if (e.type === 'parry' && e.near && e.tell.foe.alive) { this.foe = e.tell.foe; this.left = HOLDS; }
   }
   draw(dt: number, fight: Fight, him: Vec): void {
     this.left -= dt; const far = (f: Foe): number => Math.hypot(f.pos.x - him.x, f.pos.y - him.y, f.pos.z - him.z), men = fight.foes.filter((f) => f.awake && fights(f) && far(f) < 40), boss = men.find(named);
