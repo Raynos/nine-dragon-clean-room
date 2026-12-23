@@ -22,5 +22,7 @@ export const finds: Finds = {
     // on the roofs, by his line (hooks.ts): the tea house and the corner house from the deck, the others from roof to roof
     { id: 'tea-roof', look: 'parcel-stack', ...on(-17.2, HOUSES.tea![4], 94.4, 270), holds: { pockets: 6 } }, { id: 'corner-roof', look: 'valise', paint: 'green', ...on(19.2, HOUSES.corner![4], 100.6, 45), holds: { pockets: 8 } }, { id: 'behind-chimney', look: 'satchel', ...on(-27.5, HOUSES.w3![4], 112.6, 315), holds: { pockets: 9 } },
     { id: 'pigeon-roof', look: 'kitbag', paint: 'olive', ...on(-20, HOUSES.w6![4], 141.9, 45), holds: { base: 'plate-coat', grade: 2 } }, { id: 'stair-house', look: 'suitcase', paint: 'brown', ...on(29.5, HOUSES.e3![4], 105.5, 135), holds: { base: 'opera-hat', grade: 2 } }, { id: 'east-tower', look: 'iron-chest', ...on(29.4, HOUSES.e4![4], 122.5, 45), holds: { base: 'roof-boots', grade: 2 } },
+    // in the home on the roof in the south-east, in by its door, its window or its hatch (rooms.ts)
+    { id: 'roof-home', look: 'iron-chest', ...on(25.4, HOUSES.e6![4], 141.5, 180), holds: { base: 'rail-jian', grade: 2 } },
   ],
 };

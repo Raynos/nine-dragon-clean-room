@@ -38,6 +38,8 @@ export function roofStops(kit: readonly Roof[]): Solid[] {
   return [
     ...Object.values(HOUSES).flatMap(([x0, x1, z0, z1, y]) => [box(x0, x1, y, y + EDGE, z0 - OUT, z0 - OUT + THICK), box(x0, x1, y, y + EDGE, z1 + OUT - THICK, z1 + OUT), box(x0 - OUT, x0 - OUT + THICK, y, y + EDGE, z0, z1), box(x1 + OUT - THICK, x1 + OUT, y, y + EDGE, z0, z1)]),
     ...kit.flatMap(({ at: [x, , z], y, turn, shed }) => { if (!shed) return []; const a = turn * Math.PI / 180, mid = (shed[0] + shed[1]) / 2, back = -2.6, cx = x + mid * Math.cos(a) + back * Math.sin(a), cz = z - mid * Math.sin(a) + back * Math.cos(a), hx = (shed[1] - shed[0]) / 2; return [box(cx - hx, cx + hx, y, y + shed[2], cz - 1.4, cz + 1.4, turn)]; }),
+    // (the water tanks that square.ts puts up there: on every roof but the one with the home)
+    ...Object.entries(HOUSES).flatMap(([id, [x0, x1, z0, z1, y]], i) => { if (id === 'e6') return []; const x = (x0 + x1) / 2 - 2.4, z = (z0 + z1) / 2 + (i % 2 ? 2.4 : -2.2); return [box(x - .68, x + .68, y, y + 2.2, z - .68, z + .68, i * 40)]; }),
     ...[...PLANT.map(place), ...HOUSEHOLD.map(place)].map((q) => box(q.x - q.hx, q.x + q.hx, q.y, q.y + q.high, q.z - q.hz, q.z + q.hz, Math.abs(q.turn) === 90 ? 0 : q.turn)),
   ];
 }
