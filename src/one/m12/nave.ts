@@ -77,6 +77,8 @@ export const nave: BuildPlace = async () => {
   s.box(EAST, -door, water - 1, 21, far - 0.6, far - 0.35, P.dark, { unseen: true }); s.box(door, WEST, water - 1, 21, far - 0.6, far - 0.35, P.dark, { unseen: true }); s.box(-door, door, 0, 5, far - 0.6, far - 0.35, P.dark, { unseen: true, clear: true });
   for (const y of [3.5, 9, 15, 20]) shape.box([EAST, y, far - 0.4], [WEST, y + 0.32, far - 0.12], P.wood, { bevel: 0.03 }); for (const x of [-door - 0.24, door]) shape.box([x, 0, far - 0.4], [x + 0.24, 3.5, far - 0.1], P.wood, { bevel: 0.03 });
   const leaf = (side: 1 | -1): Shape => { const l = new Shape(), w = door - 0.02, a = side > 0 ? -w : 0, b = side > 0 ? 0 : w; l.box([a, 0.09, -0.05], [b, doorHigh, 0.05], P.red, { bevel: 0.02 }); for (const y of [0.5, 1.7, 2.9]) l.box([a + 0.04, y, 0.05], [b - 0.04, y + 0.16, 0.09], P.wood, { bevel: 0.01 }); const x = side > 0 ? a + 0.16 : b - 0.16; l.box([x - 0.03, 1, 0.05], [x + 0.03, 1.4, 0.12], P.brass); return l; };
+  // (behind it, till the hall stands there itself: a floor, a wall of rock and one warm lamp, so that nobody sees the sky through open doors)
+  shape.box([EAST, water - 2, far - 12.6], [WEST, roof, far - 12], ROCK); s.floor(-door - 3, door + 3, 0, far - 12, far - 0.6, P.stone, 0.3); s.lamp([0.9, 2.9, far - 7], GOLD, 24, 10);
   // light under the doors: there is something behind them
   shape.box([-door, 0.012, far - 0.52], [door, 0.075, far - 0.5], { scan: 'plain', tint: [1, 0.72, 0.36], glow: 0.75 });
   // every bulb is lit: strings of them from pier to pier, and lamps on the piers at a hand's reach

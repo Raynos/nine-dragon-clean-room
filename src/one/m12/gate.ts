@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import type { Beat, Game, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
+import { clearWay } from '../../town/clearing';
 import { flat, once, shot } from '../m2/talks';
 import { LATE } from '../m4/folk';
 import { Standing } from '../standing';
@@ -29,9 +30,10 @@ export const rim: Beat = ({ game }) => {
     get hands() { return a === null ? 'walk' as const : 'none' as const; }, to: at, skip: off, use: () => (a === null && !done && near() ? { at: V(WALK.hx + 0.6, 0.9, LAST.at.z), word: 'Step on the rim', press() { a = RIM.on; hero.rooted = true; game.sound('step_metal', at); } } : null),
     get prompt() { return a !== null && a > RIM.off[0] && a < RIM.off[1] ? { press: 'jump' as const, text: 'Step off' } : null; },
     tick(dt) { if (a !== null) { a += speed * dt; hero.teleport(onRim(a), -Math.PI / 2); if (a > RIM.off[0] && a < RIM.off[1] && game.hand.isHeld('jump')) off(); else if (a > RIM.over) back(); } return done ? 'done' : 'on'; },
+    draw() { if (a !== null) { const p = hero.pos; clearWay(game.camera.position, { x: p.x, y: p.y + 1, z: p.z }); } },
     // (from the middle of the nave, beside the wheel's own plane: its arms go by between him and the lens)
     lens() { if (a === null) return null; const p = onRim(a); return shot(V(0.3 * p.x - 0.9, p.y + 1.5, HUB.z + 1.9), V(p.x, p.y + 1.1, p.z), 58); },
-    stop() { hero.rooted = false; },
+    stop() { hero.rooted = false; clearWay({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }); },
   } as Playing;
 };
 /** They have to turn together, and the iron won't move for one hand: he lays his sword down first */
@@ -54,7 +56,7 @@ export const c9: Beat = ({ game }) => {
   return {
     hands: 'none', skip() { left = true; }, stop() { RUNS.turns = null; RUNS.water = 1; },
     tick(dt) { t += dt; if (!low && t > 3) { low = true; game.sound('block_fall', V(GANTRY.x, 10, GANTRY.falls)); game.sound('groan', HUB); } RUNS.water = Math.min(1, Math.max(0, (t - 3) / 0.9)); const k = Math.max(0, t - 3.6) / 7; turns.forEach((w, i) => { w.turn = (w.turn + dt * slow * (1 + 26 * Math.max(0, k - i * 0.12) ** 2)) % TAU; }); return left || t > 15 ? 'done' : 'on'; },
-    lens() { const { x, y, mine, falls } = GANTRY; if (t < 3) return shot(V(x + 1.6, y + 1.5, mine + 1.1), V(x, y + 1, mine), 40); if (t < 9) { const k = (t - 3) / 6; return shot(V(-1.2, 6.5 - 2.5 * k, 13 - 2 * k), V(x + 1, 12 - 5 * k, falls - 6 * k), 62); } const k = (t - 9) / 6; return shot(V(1.4, 21 + 5 * k, 11.5), V(-1.6 * (1 - k), 1, WALK.far + 2.6), 54 + 6 * k); },
+    lens() { const { x, y, mine, falls } = GANTRY; if (t < 3) return shot(V(x + 0.9, y + 1.7, mine + 3.4), V(x - 0.2, y + 0.95, mine), 40); if (t < 9) { const k = (t - 3) / 6; return shot(V(-1.2, 6.5 - 2.5 * k, 13 - 2 * k), V(x + 1, 12 - 5 * k, falls - 6 * k), 62); } const k = (t - 9) / 6; return shot(V(1.4, 21 + 5 * k, 11.5), V(-1.6 * (1 - k), 1, WALK.far + 2.6), 54 + 6 * k); },
   };
 };
 export const running: Beat = ({ game }) => { empty(game); RUNS.water = 1; game.put('after'); game.light.reset(); const w = wen(game), h = game.hero.pos; w.hide(false); w.put(h.x - 1.1, h.z + 1.35, 2.4); return among(game, 'running', 'wen', { wen: w }); };

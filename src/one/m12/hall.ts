@@ -18,7 +18,7 @@ export const hall: BuildPlace = async () => {
   const s = new Set4(); for (const part of parts(true)) part(s);
   return {
     look: { shapes: { all: s.shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, /* (the white ones last: Light finds them there) */ lamps: [...s.shape.lamps, ...WHITE], lights: { clock: 21, open: 0.3, faces: 1 }, gone: F - 1.5,
-    marks: { start: mark(-64, -56, 0), doors: mark(-64, -56, 0), phone: mark(-54.5, -51, Math.PI / 2), talk: mark(-57.5, -49.5, 0), bunks: mark(-70.8, -31, 0), ladder: mark(SPOTS.ladder.x + 1.3, SPOTS.ladder.z, -Math.PI / 2), board: mark(-59.2, SPOTS.handle.z, Math.PI / 2), cable: mark(-75.4, -37.4, Math.PI) },
+    marks: { start: mark(-64, -56, 0), doors: mark(-64, -56, 0), phone: mark(-54.5, -51, Math.PI / 2), talk: mark(-57.5, -49.5, 0), bunks: mark(-70.8, -31, 0), ladder: mark(SPOTS.ladder.x + 1.3, SPOTS.ladder.z, -Math.PI / 2), board: mark(-58.3, SPOTS.handle.z, Math.PI / 2), cable: mark(-75.4, -37.4, Math.PI) },
     box: { min: V(HALL.x0, F - 0.5, FORE.z0), max: V(FORE.x1, F + 2, HALL.z1) },
   };
 };
@@ -52,7 +52,7 @@ export class Board implements Extra {
     this.handle = new THREE.Group(); const brass = new THREE.MeshStandardNodeMaterial({ color: 0xb98a3a, metalness: 0.9, roughness: 0.3 }), wood = new THREE.MeshStandardNodeMaterial({ color: 0x3a2214, roughness: 0.5 }), rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.55, 10).translate(0, 0.275, 0), brass), grip = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 12).rotateX(Math.PI / 2).translate(0, 0.56, 0), wood);
     for (const o of [rod, grip]) { o.castShadow = true; this.handle.add(o); } const { handle: h } = SPOTS; this.handle.position.set(h.x, h.y, h.z); game.scene.add(this.forty, this.one, this.handle); game.extras.add(this); this.draw();
   }
-  draw(): void { const k = this.lamps; this.glow.color.setRGB(0.05 + 2.6 * k, 0.04 + 1.9 * k * k, 0.03 + 1.1 * k ** 3); this.eye.color.setRGB(0.05 + 2.2 * this.pilot, 0.04 + 1.6 * this.pilot, 0.03 + 0.8 * this.pilot); this.handle.rotation.z = 0.35 + 1.75 * this.down; }
+  draw(): void { const k = this.lamps; this.glow.color.setRGB(0.05 + 1.5 * k, 0.04 + 1.05 * k * k, 0.03 + 0.55 * k ** 3); this.eye.color.setRGB(0.05 + 2.2 * this.pilot, 0.04 + 1.6 * this.pilot, 0.03 + 0.8 * this.pilot); this.handle.rotation.z = 0.35 + 1.75 * this.down; }
   stop(): void { for (const o of [this.forty, this.one, this.handle]) o.removeFromParent(); }
 }
 export const board = once((game: Game) => new Board(game));

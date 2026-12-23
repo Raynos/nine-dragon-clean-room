@@ -1,5 +1,5 @@
 // Mission 12 in the hall: nine thousand people at supper, a bowl of soup, the telephone, one lamp in the top bunk, the old board, and the foot of the cable.
-// Whoever has no body of his own yet has a stand-in's: Kit, Wen, Bo, Mrs Au, the old woman.
+// Whoever has no body of his own yet has a stand-in's: Wen, Bo, the old woman.
 import * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
@@ -10,12 +10,13 @@ import type { GangRole } from '../../hero/gang';
 import { says } from '../cabin';
 import { flat, once, shot } from '../m2/talks';
 import { ROLES } from '../m3/folk';
-import { COATED, FEI, LATE, MOTHER, YUN } from '../m4/folk';
+import { FEI, LATE, MOTHER, YUN } from '../m4/folk';
+import { KIT, MRS_AU } from '../m11/people';
 import { headed, Standing } from '../standing';
 import { board, SPOTS, supper, white } from './hall';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), P = Math.PI;
-const CAST = { yip: YIP_BODY, kit: ROLES.boy, woman: MOTHER, wen: LATE, 'mrs-au': COATED, yun: YUN, fei: FEI, bo: { ...ROLES.boy, seed: 79 } } satisfies Record<string, GangRole>;
+const CAST = { yip: YIP_BODY, kit: KIT, woman: MOTHER, wen: LATE, 'mrs-au': MRS_AU, yun: YUN, fei: FEI, bo: { ...ROLES.boy, seed: 79 } } satisfies Record<string, GangRole>;
 type Who = keyof typeof CAST;
 /** as the story's lines call them */
 const NAMES: Readonly<Record<string, Who>> = { yip: 'yip', kit: 'kit', 'm12-old-woman': 'woman', wen: 'wen', 'mrs-au': 'mrs-au', yun: 'yun', fei: 'fei', bo: 'bo' };
@@ -35,18 +36,18 @@ export const cast = once((game: Game) => {
 const turns = (game: Game, to: Vec, dt: number): void => { const { hero } = game, off = angDiff(hero.facing, Math.atan2(to.x - hero.pos.x, to.z - hero.pos.z)); hero.facing += Math.sign(off) * Math.min(Math.abs(off), 5 * dt); };
 
 /** A talk of several: whoever has the word is in the picture, seen from beside the one who had it before him */
-export function among(game: Game, id: string, first: Who, folk?: Partial<Record<Who, Standing>>): Playing {
-  const talk = game.talk(`m12/${id}`), quest = `m12/${id}`, c = (folk ?? cast(game)) as Record<Who, Standing>, here = Object.entries(NAMES).filter(([, w]) => c[w]); let now: Who | 'tao' = first, before: Who | 'tao' = 'tao';
+export function among(game: Game, id: string, first: Who, folk?: Partial<Record<Who, Standing>>, /** whom the first of them speaks to */ second: Who | 'tao' = 'tao'): Playing {
+  const talk = game.talk(`m12/${id}`), quest = `m12/${id}`, c = (folk ?? cast(game)) as Record<Who, Standing>, here = Object.entries(NAMES).filter(([, w]) => c[w]); let now: Who | 'tao' = first, before: Who | 'tao' = second;
   const at = (w: Who | 'tao'): Vec => (w === 'tao' ? game.hero.pos : c[w].pos), eyes = (w: Who | 'tao'): number => (w === 'tao' ? 1.55 : c[w].eyes);
   for (const [name, w] of here) { c[w].speaks = () => says(quest, game.line) === name; c[w].looks = () => at(now === w ? before : now); }
   return {
     hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}), draw: (dt, k) => talk.draw?.(dt, k), stop() { for (const [, w] of here) c[w].speaks = c[w].looks = null; talk.stop(); },
     tick(dt) { const word = says(quest, game.line), w = word === 'tao' ? 'tao' : word ? NAMES[word] : undefined; if (w && w !== now) { before = now; now = w; } turns(game, at(now === 'tao' ? before : now), dt); return talk.tick(dt); },
-    lens(): Lens { const a = at(now), b = at(before), d = Math.max(0.6, flat(a, b)), x = (b.x - a.x) / d, z = (b.z - a.z) / d, far = Math.max(1.05, Math.min(1.9, d * 0.75)), y = a.y + eyes(now); return shot({ x: a.x + x * far + z * 0.5, y: y + 0.08, z: a.z + z * far - x * 0.5 }, { x: a.x, y: y - 0.06, z: a.z }, 40); },
+    lens(): Lens { const a = at(now), b = at(before), d = Math.max(0.6, flat(a, b)), x = (b.x - a.x) / d, z = (b.z - a.z) / d, /* (two who sit close: from the side, or the one's back is all there is of the other) */ close = d < 1.3, far = close ? 0.55 : Math.max(1.05, Math.min(1.9, d * 0.75)), side = close ? 1.15 : 0.5, y = a.y + eyes(now); return shot({ x: a.x + x * far + z * side, y: y + 0.08, z: a.z + z * far - x * side }, { x: a.x, y: y - 0.06, z: a.z }, 40); },
   };
 }
 /** a talk by itself, with these people in these places */
-const scene = (id: string, first: Who, mark: string, at: Parameters<ReturnType<typeof cast>['only']>[0], more: { k?: number; begins?(game: Game): void } = {}): Beat => ({ game }) => { game.put(mark); game.light.reset(); white(game).put(more.k ?? 1); supper(game); cast(game).only(at); more.begins?.(game); return among(game, id, first); };
+const scene = (id: string, first: Who, mark: string, at: Parameters<ReturnType<typeof cast>['only']>[0], more: { k?: number; second?: Who; begins?(game: Game): void } = {}): Beat => ({ game }) => { game.put(mark); game.light.reset(); white(game).put(more.k ?? 1); supper(game); cast(game).only(at); more.begins?.(game); return among(game, id, first, undefined, more.second); };
 /** he walks there, and then they talk */
 function goesTo(game: Game, to: Vec, near: number, then: () => Playing, o: { word?: string; pressed?(): void } = {}): Playing & { to: Vec } {
   let talk: Playing | null = null; const here = (): boolean => flat(game.hero.pos, to) < near && Math.abs(game.hero.pos.y - to.y) < 1.5, go = (): void => { if (talk) return; o.pressed?.(); talk = then(); };
@@ -102,7 +103,7 @@ export const bunks: Beat = ({ game, fresh }) => {
     lens() { if (climbs < 0) return null; const k = Math.min(1, climbs / 6); return shot(V(ladder.x + 3.4, F + 1.1 + 1.6 * k, ladder.z + 2.6), V(ladder.x - 0.4, F + 1.4 + (top - 1) * k, ladder.z), 46); }, stop() { /* they stay for the talk */ },
   } as Playing;
 };
-export const tookAges = scene('took-ages', 'bo', 'ladder', { yun: [SPOTS.ladder.x - 0.5, SPOTS.ladder.z, -P / 2, SPOTS.top - 0.75], bo: [SPOTS.ladder.x - 1.25, SPOTS.ladder.z + 0.35, P / 2, SPOTS.top], fei: [SPOTS.ladder.x + 0.7, SPOTS.ladder.z + 1.1, P] }, { begins(game) { const { bo } = cast(game); bo.st.mode = 'sit'; bo.st.seat = 0.1; } });
+export const tookAges = scene('took-ages', 'bo', 'ladder', { yun: [SPOTS.ladder.x - 0.5, SPOTS.ladder.z, -P / 2, SPOTS.top - 0.75], bo: [SPOTS.ladder.x - 1.25, SPOTS.ladder.z + 0.35, P / 2, SPOTS.top], fei: [SPOTS.ladder.x + 0.7, SPOTS.ladder.z + 1.1, P] }, { second: 'yun', begins(game) { const { bo } = cast(game); bo.st.mode = 'sit'; bo.st.seat = 0.1; } });
 
 const WEN = [SPOTS.handle.x - 1.15, SPOTS.handle.z - 1.35, 0.6] as const;
 export const wen: Beat = ({ game, fresh }) => { if (fresh) game.put('ladder'); game.light.reset(); white(game).put(1); supper(game); const b = board(game); b.lamps = 1; b.down = b.pilot = 0; cast(game).only({ wen: WEN }); return goesTo(game, V(SPOTS.handle.x - 2, F, SPOTS.handle.z), 2.2, () => among(game, 'one-ward', 'wen')); };
