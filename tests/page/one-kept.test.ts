@@ -2,7 +2,7 @@ import { expect, it, vi } from 'vitest';
 import { noCanvas } from '../one/no-canvas';
 
 noCanvas();
-const { KeptPlaces, single, standIn, watches } = await import('../../pages/one/kept'), { Physics, G_PLATFORM } = await import('../../src/core/physics');
+const { KeptPlaces, most, single, standIn, watches } = await import('../../pages/one/kept'), { Physics, G_PLATFORM } = await import('../../src/core/physics');
 type Game = Parameters<typeof standIn>[0];
 
 /** a place with one neighbour, as far as the shelf of places sees it */
@@ -19,6 +19,16 @@ it('keeps two, and lets the one go that he left longest ago', () => {
   const log: string[] = [], kept = new KeptPlaces(); for (const id of ['street', 'market', 'roof']) kept.puts(id, place(id, log));
   expect(kept.size).toBe(2); expect(log.filter((x) => x.endsWith('go'))).toEqual(['street: people go', 'street: walls go']);
   log.length = 0; kept.frees(); expect(log).toEqual(['market: people go', 'market: walls go']); expect(kept.takes('roof')).not.toBeNull(); kept.frees(); expect(kept.size).toBe(0);
+});
+it('keeps none where there is little memory', () => {
+  expect([most(true, 8), most(false, 4), most(false, 8), most(false, undefined)]).toEqual([0, 0, 2, 2]); const log: string[] = [], kept = new KeptPlaces(0); kept.puts('street', place('street', log)); expect(kept.size).toBe(0); expect(log).toEqual(['street rests', 'street: people go', 'street: walls go']);
+});
+it('gives a place up after five minutes, but not in a fight, and not if he has been back', () => {
+  vi.useFakeTimers(); try {
+    const log: string[] = [], kept = new KeptPlaces(2, () => calm); let calm = true; kept.puts('street', place('street', log)); vi.advanceTimersByTime(299e3); expect(kept.size).toBe(1); calm = false; vi.advanceTimersByTime(20e3); expect(kept.size).toBe(1);
+    calm = true; vi.advanceTimersByTime(5e3); expect(kept.size).toBe(0); expect(log).toEqual(['street rests', 'street: people go', 'street: walls go']);
+    log.length = 0; kept.puts('market', place('market', log)); vi.advanceTimersByTime(200e3); kept.takes('market'); kept.puts('market', place('market', log)); vi.advanceTimersByTime(200e3); expect(kept.size).toBe(1); expect(log).toEqual(['market rests', 'market rests']);
+  } finally { vi.useRealTimers(); }
 });
 it('stands in for whichever game is played there now, for asking, telling and calling', () => {
   const game = (hp: number) => ({ hp, armed: true, hurt(this: { hp: number }) { return --this.hp; } }) as unknown as Game, a = game(10), b = game(50), stand = standIn(a), g = stand.game as unknown as { hp: number; armed: boolean; hurt(): number };

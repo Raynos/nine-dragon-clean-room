@@ -45,7 +45,7 @@ import { after, FINISHED, HOME, inCity, missionOf, outOf, partOf, PLACES, placeN
 import beatPart from '../../src/zone/parts/beat';
 import { OneGame } from './game';
 import { byFinger } from './finger';
-import { KeptPlaces, single, standIn, watches, type StandIn } from './kept';
+import { KeptPlaces, most, single, standIn, watches, type StandIn } from './kept';
 import { More } from './more';
 import { AMID, ANEW, arrived, FROM, Pause, paused, wipe, STAY, STOOD } from './pause';
 import { verdict } from './rules';
@@ -105,7 +105,7 @@ async function boot(): Promise<void> {
   // (both at once: the one waits for the graphics chip and the surfaces, the other for its files. The city's own file meanwhile as well)
   if (first.place === 'city') void import('../../src/zone/city/early').then((m) => m.early()).catch(() => undefined);
   const missionAt = (g: Goes): Promise<Mission> => missionOf(g.place !== undefined ? PLACES[g.place].mission : g.mission!), [screen] = await Promise.all([Screen.open(canvas, q), missionAt(first)]); step('screen');
-  let now: Stay | null = null; const kept = new KeptPlaces();
+  let now: Stay | null = null; const kept = new KeptPlaces(most(coarse), () => !(now?.game as OneGame | null | undefined)?.fight.fighting);
   const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), spoken = ctx?.createGain(), voices = ctx && new Voices(ctx, takesOf, spoken); if (spoken) { spoken.connect(ctx!.destination); onSettings((v) => { spoken.gain.value = v.speech * v.master; }); } if (silent) audio.setMuted(true); else { listenToPage(audio, document, window); for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => { if (!pause.on) void ctx!.resume(); }); }
   if (q.has('new') || q.has('at') || ask) for (const k of ['heard', 'shown']) shelf?.removeItem(k);
   const one = new OneSound(audio);
