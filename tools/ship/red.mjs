@@ -12,9 +12,10 @@ const ask = (path, by) => {
 /** the red tests, unless a run has been green since */
 function sayTests(say, by) {
   try {
-    // (most of its runs are left out, for the tests that began them had been too)
-    const found = ask('actions/workflows/whose-red.yml/runs?branch=main&per_page=60', by).workflow_runs.find(({ conclusion }) => ['success', 'failure'].includes(conclusion)); if (found?.conclusion !== 'failure') return;
-    const [green] = ask('actions/workflows/tests.yml/runs?branch=main&status=success&per_page=1', by).workflow_runs; if (green?.updated_at > found.updated_at) return;
+    // (one run of each kind, all three at once: most runs are left out, for the tests that began them had been too, and a long list takes GitHub 4 s)
+    const last = (flow, status) => `gh api 'repos/{owner}/{repo}/actions/workflows/${flow}.yml/runs?branch=main&status=${status}&per_page=1' --jq '.workflow_runs[0] | "${flow} ${status} \\(.updated_at) \\(.id)"' &`;
+    const said = spawnSync('sh', ['-c', `${last('whose-red', 'failure')} ${last('whose-red', 'success')} ${last('tests', 'success')} wait`], { encoding: 'utf8', timeout: Math.max(1, by - Date.now()) }).stdout.split('\n').map((l) => l.split(' '));
+    const red = said.find(([, status]) => status === 'failure'), found = { id: red?.[3], at: red?.[2] }; if (said.length < 4 || !/^\d+$/.test(found.id) || said.some(([, status, at]) => status === 'success' && at !== 'null' && at > found.at)) return;
     const job = ask(`actions/runs/${found.id}/jobs`, by).jobs.find(({ name }) => name === 'find'); if (!job) return;
     for (const { title, message } of ask(`check-runs/${job.id}/annotations`, by).filter(({ title }) => title === 'Red test')) say(`RED on main. ${title}: ${message}\nIf that commit is yours, mend it before anything else.`);
   } catch { /* GitHub did not answer in time */ }
@@ -23,7 +24,7 @@ function sayTests(say, by) {
 export function sayRed(say) {
   try {
     if (!/github\.com/.test(spawnSync('git', ['remote', 'get-url', 'origin'], { encoding: 'utf8' }).stdout)) return;
-    sayTests(say, Date.now() + 8000); const by = Date.now() + 6000;
+    sayTests(say, Date.now() + 12_000); const by = Date.now() + 6000;
     for (const run of ask('actions/workflows/tests.yml/runs?branch=main&per_page=5', by).workflow_runs) {
       const air = ask(`actions/runs/${run.id}/jobs`, by).jobs.find((job) => job.name === 'air');
       if (!['success', 'failure'].includes(air?.conclusion)) continue;

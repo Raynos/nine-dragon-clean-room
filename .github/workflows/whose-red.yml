@@ -42,7 +42,11 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: node tools/whose-red.mjs --only "$ONLY"
+      # (the city's file as in tests.yml, or the tests that need it say nothing here)
+      - run: node tools/films.mjs .vite/films --city
+      - run: |
+          export CITY=$PWD/.vite/films/$(node -p "require('./pages/city/now.json').file.split('/').pop()") ; export KITE_CITY=$CITY
+          node tools/whose-red.mjs --only "$ONLY"
         env:
           ONLY: ${{ inputs.only }}
           GH_TOKEN: ${{ github.token }}

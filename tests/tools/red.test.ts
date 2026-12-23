@@ -42,3 +42,18 @@ test('it says nothing when the check passed, or when GitHub does not answer', ()
   writeFileSync(join(work, 'gh'), '#!/bin/sh\nexit 1');
   expect(said()).toMatchObject({ status: 0, stdout: '', stderr: '' });
 });
+
+test('it shows each red test with its commit, until a run of the tests has been green after it', () => {
+  const found = (green: string): void => { writeFileSync(join(work, 'gh'), `#!/bin/sh
+case "$2" in
+  *whose-red*failure*) echo 'whose-red failure 2026-12-23T11:00:00Z 7';;
+  *whose-red*success*) echo 'whose-red success null null';;
+  *tests.yml*success*) echo 'tests success ${green} 8';;
+  *workflows*) echo '{"workflow_runs":[]}';;
+  *runs/7/jobs) echo '{"jobs":[{"id":70,"name":"find"}]}';;
+  *check-runs/70/*) echo '[{"title":"Red test","message":"tests/a.test.ts SINCE abc row D4"},{"title":"","message":"Process completed"}]';;
+  *) exit 1;;
+esac`); chmodSync(join(work, 'gh'), 0o755); };
+  found('2026-12-23T10:00:00Z'); expect(said().stdout).toBe('RED on main. Red test: tests/a.test.ts SINCE abc row D4\nIf that commit is yours, mend it before anything else.\n');
+  found('2026-12-23T12:00:00Z'); expect(said().stdout).toBe('');
+});
