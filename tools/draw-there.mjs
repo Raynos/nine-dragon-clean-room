@@ -23,7 +23,7 @@ export function thereOf(wish, address, port) {
 /** is there room for one more of ours? */
 export async function roomThere() {
   const all = JSON.parse(await gh('api', `${RUNS}?per_page=60`, '--jq', '[.workflow_runs[] | select(.status != "completed") | {name, status}]'));
-  return all.filter((r) => r.name.startsWith('Draw')).length < MOST && !all.some((r) => r.status === 'queued' && !r.name.startsWith('Draw'));
+  return all.filter((r) => r.name.startsWith('Draw')).length < MOST && !all.some((r) => r.status === 'queued' && !/^(Draw|Walk)/.test(r.name));
 }
 /** gives what the machine said, and puts the pictures where they were asked for */
 export async function drawsThere({ wish, files }, commit = 'main') {
