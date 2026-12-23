@@ -10,7 +10,8 @@ import { undress } from './undress';
 export function raised(file: Packed): string[] {
   const all = new Set(builtCity(file, places).raised); undress(file, EVERY); for (const id of builtCity(file, places).raised) all.add(id); return [...all].sort((a, b) => Number(a) - Number(b) || (a < b ? -1 : 1));
 }
+/** with the rooms that the districts have cut into the rock */
 export function cutLand(file: Packed): { bytes: Uint8Array; cells: number; triangles: number } {
-  const { land } = builtCity(file, places); if (!land) throw new Error('this city has no land'); const cells = landByCell(land);
+  undress(file, EVERY); const { land } = builtCity(file, places); if (!land) throw new Error('this city has no land'); const cells = landByCell(land);
   return { bytes: packLand(cells), cells: cells.size, triangles: [...cells.values()].reduce((n, c) => n + c.idx.length / 3, 0) };
 }

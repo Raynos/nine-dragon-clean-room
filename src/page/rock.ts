@@ -11,7 +11,8 @@ import type { Tri } from './land';
 type P2 = readonly [x: number, z: number];
 /** One wall of cliffs. `foot`: its line, about a metre from point to point. `lips[i]`: how far behind point i the rock reaches each of `tops` (m) */
 export interface Bank { foot: readonly P2[]; tops: readonly number[]; lips: readonly (readonly number[])[] }
-export interface Room { /** its middle, and half its size: along, up, across */ c: readonly [number, number, number]; half: readonly [number, number, number]; /** degrees, as a piece's */ yaw: number }
+export interface Room { /** its middle, and half its size: along, up, across */ c: readonly [number, number, number]; half: readonly [number, number, number]; /** degrees, as a piece's */ yaw: number;
+  /** only a hole: no walls, floor or ceiling of rock round it. For where the rock is no more than a skin over something that has its own */ hole?: true }
 export interface Rock {
   /** the valley's floor, and how far a cliff leans back for each metre up */ floor: number; lean: number; banks: readonly Bank[];
   river: { line: readonly P2[]; half: number; bed: number; /** only north of this */ north: number };
@@ -169,7 +170,7 @@ export class RockLand implements Land {
   /** The walls, floor and ceiling of each room, where they are in the rock and not in the next room: in one piece where all of it is rock, in pieces of a metre where it comes out */
   private roomFaces(put: (t: Tri) => void): void {
     for (const r of this.rooms) {
-      const a = (r.yaw * Math.PI) / 180, axes = [[Math.cos(a), 0, -Math.sin(a)], [0, 1, 0], [Math.sin(a), 0, Math.cos(a)]], others = this.rooms.filter((o) => o !== r), airs = this.airs(this.bankOf(this.row(r.c[0], r.c[2])));
+      if (r.hole) continue; const a = (r.yaw * Math.PI) / 180, axes = [[Math.cos(a), 0, -Math.sin(a)], [0, 1, 0], [Math.sin(a), 0, Math.cos(a)]], others = this.rooms.filter((o) => o !== r), airs = this.airs(this.bankOf(this.row(r.c[0], r.c[2])));
       type At = { p: number[]; q: Row }; const mix = (m: At, n: At, t: number): At => ({ p: mix3(m.p, n.p, t), q: between(m.q, n.q, t) });
       for (let ax = 0; ax < 3; ax++) for (const sign of [-1, 1]) {
         const u = (ax + 1) % 3, v = (ax + 2) % 3, open = others.map((o) => this.joined(o, ax === 1 ? null : axes[ax].map((n) => n * sign))), point = (s: number, t: number): At => { const p = [0, 1, 2].map((i) => r.c[i] + axes[ax][i] * sign * r.half[ax] + axes[u][i] * s + axes[v][i] * t); return { p, q: this.row(p[0], p[2]) }; };

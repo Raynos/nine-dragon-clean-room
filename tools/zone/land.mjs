@@ -3,7 +3,7 @@
 //   node tools/zone/land.mjs <the city's file, .city.gz>      writes src/zone/city/land/<city>.land, and beside it <city>.raised.json: which pieces lie in
 //                                                             the plane of the ground and are raised by a centimetre. The page would ask the rock 230,000 times
 //
-// Once for each new city. The districts' cards change nothing in it. tools/zone/new-city.mjs runs it with the others.
+// Once for each new city, and again when a district's card gets a `rooms` of its own (what is cut out of the rock); nothing else of a card changes it. tools/zone/new-city.mjs runs it with the others.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
