@@ -81,6 +81,25 @@ export function lidOn(body: Hero): THREE.Object3D {
   turn.position.set(0, m.headY + 0.1 * k, -0.008 * k).sub(restPos[id.head]).applyQuaternion(back); turn.quaternion.copy(back); body.bones[id.head].add(turn);
   return lid;
 }
+/** What Ho's helmet has inside, seen when he takes it off and holds it out: a dark padded lining, a band with a buckle, and tucked in behind the band a slice of a straw hat's
+ *  brim, as long as a hand. `lid`: what `lidOn` gave; the straw is a thing of its own, for whoever takes it out */
+export function strawIn(body: Hero, lid: THREE.Object3D): THREE.Object3D {
+  const k = body.rig.m.hk, add = (on: THREE.Object3D, g: THREE.BufferGeometry, color: number, side: THREE.Side = THREE.FrontSide): THREE.Mesh => { const o = new THREE.Mesh(g, new THREE.MeshStandardNodeMaterial({ color, roughness: 0.92, side })); o.receiveShadow = true; on.add(o); return o; };
+  add(lid, new THREE.SphereGeometry(0.1195 * k, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.53), 0x34322f, THREE.BackSide).scale.set(0.93, 1, 1.1);
+  const band = add(lid, new THREE.CylinderGeometry(0.115 * k, 0.1175 * k, 0.034 * k, 26, 1, true), 0x5b4636, THREE.DoubleSide); band.scale.set(0.93, 1, 1.1); band.position.y = 0.008 * k;
+  // the slice: seven plaits of the brim one outside the other, cut straight on both sides, the outermost bound; it stands up behind the band at the back of his head
+  const straw = new THREE.Group(); straw.name = 'straw';
+  for (let i = 0; i < 7; i++) {
+    const r = (0.2 + i * 0.0105) * k, n = 14, wide = 0.21, pos: number[] = [], col: number[] = [], idx: number[] = [], c = new THREE.Color(i === 6 ? 0x8a6a35 : i % 2 ? 0xc9a860 : 0xb8944d);
+    for (let j = 0; j <= n; j++) { const a = (j / n - 0.5) * 2 * wide, up = 0.0011 * k * (j % 2 ? 1 : -1); for (const [d, z] of [[-0.0054, 0], [0, 0.0014], [0.0054, 0]] as const) { pos.push(Math.sin(a) * (r + d * k), Math.cos(a) * (r + d * k) - 0.2 * k, z * k + up); const h = 0.8 + 0.2 * ((j + i) % 2) - (d ? 0.18 : 0); col.push(c.r * h, c.g * h, c.b * h); } }
+    for (let j = 0; j < n; j++) for (let e = 0; e < 2; e++) { const a = j * 3 + e; idx.push(a, a + 3, a + 4, a, a + 4, a + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const o = new THREE.Mesh(g, new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide })); o.castShadow = o.receiveShadow = true; straw.add(o);
+  }
+  // (its inner end behind the band, its face to whoever looks into the helmet)
+  straw.position.set(0.016 * k, 0.012 * k, -0.103 * k); straw.rotation.set(0.95, 0, 0.2); lid.add(straw);
+  return straw;
+}
 /** the bucket for everybody's knives, in Ho's left hand */
 export function bucketIn(body: Hero): THREE.Object3D {
   const s = body.body.s, g = new THREE.Group(), add = (geo: THREE.BufferGeometry, y: number, m: THREE.Material = STEEL): THREE.Mesh => { const mesh = new THREE.Mesh(geo, m); mesh.position.y = y * s; mesh.castShadow = true; g.add(mesh); return mesh; };
