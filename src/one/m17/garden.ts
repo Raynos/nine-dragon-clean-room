@@ -62,7 +62,7 @@ export const garden: BuildPlace = () => {
   // the iron door in the blind arch, with the dark behind it
   const leaf = new Shape(); leaf.box([-0.04, 0, -0.62], [0.04, 2.15, 0.62], IRON, { bevel: 0.015 }); for (const y of [0.3, 1.75]) leaf.box([-0.07, y, -0.6], [-0.03, y + 0.1, 0.6], IRON); mine.box([d.x - 0.03, Y, d.z - 0.64], [d.x + 0.01, Y + 2.2, d.z + 0.64], plain([0.004, 0.004, 0.005]));
   const bucket = new Shape(); bucket.at([ON.ho.x - 0.55, Y, ON.ho.z + 0.35], 0, () => { bucket.tube([[0, 0, 0], [0, 0.3, 0]], 0.15, IRON, 18, true); });
-  const phone = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches, lamps = [...s.lamps, ...far.lamps, ...foot.lamps, ...last.lamps], water = ringWater({ x: WATER.at.x, z: WATER.at.z, y: WATER.at.y + 0.012, wide: WATER.wide, deep: WATER.wide, turn: WATER.turn, phone }); water.sky([0.95, 0.55, 0.3], [0.2, 0.34, 0.52], [0.34, 0.3, 0.44], 90);
+  const phone = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches, lamps = [...s.lamps, ...far.lamps, ...foot.lamps, ...last.lamps], water = ringWater({ x: WATER.at.x, z: WATER.at.z, y: WATER.at.y + 0.012, wide: WATER.wide, deep: WATER.wide, turn: WATER.turn, phone }); water.sky([0.95, 0.55, 0.3], [0.2, 0.34, 0.52], [0.34, 0.3, 0.44], 90, [2.2, 1, 0.4]);
   const eyes = [[190, Y + 1.6, BRIDGE.z], [215, Y + 1.6, -128], [230, TOP + 1.6, -119], [228, TOP + 1.6, -90], [WATER.at.x, 423.6, WATER.at.z]] as const, town = ROUND.map((h) => [h[0] + 220, h[1] + 385, h[2] - 95, ...h.slice(3)] as unknown as (typeof ROUND)[number]).filter((h) => h[1]! + h[4]! / 2 < 408);
   let was = V(0, 0, 0), step = 0;
   return {

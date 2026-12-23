@@ -13,6 +13,7 @@ import { A, OUT } from '../../districts/four-towers/plan';
 import { ballroomAlone } from '../../districts/four-towers/shapes';
 import { KWAN_BODY, kwanThings } from '../../foes/bosses/kwan-body';
 import { CREW } from '../../foes/clips/crew';
+import type { Tier } from '../../hero/params';
 import type { HeroState } from '../../hero/state';
 import { block } from '../../kit/grey';
 import { Shape, type Paint } from '../m4/paints';
@@ -82,8 +83,8 @@ function screen(): THREE.Mesh {
 
 /** whoever has a part tonight. `tao` is he himself in the black coat, drawn in place of his usual body while he has it on */
 export const cast = once((game: Game) => {
-  const add = (role: Parameters<typeof stands>[1], [d, r]: readonly [number, number], look: number): Standing => { const p = at(d, r); return stands(game, role, { x: p.x, y: F, z: p.z, facing: look }); };
-  const c = { tao: add(IN_BLACK, HALL.door, 90 * RAD), kwan: add(KWAN_BODY, HALL.asks, facing(at(...HALL.asks), at(...HALL.door))), singer: add(SINGER, HALL.singer, 90 * RAD), waiter: add(WAITER, HALL.tray, facing(at(...HALL.tray), at(...HALL.door))), man: add(OLD_MAN, [66, 11.6], 200 * RAD), wife: add(WIFE, [70, 11.2], 230 * RAD), medals: add(MEDALS, [100, 11.8], -80 * RAD), sisters: SISTERS.map((q, i) => add(q, [108 + i * 3, 11.8], -70 * RAD)), guards: HALL.guards.map((g, i) => add(CREW[i + 1]!, g, -90 * RAD)) };
+  const phone = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches, add = (role: Parameters<typeof stands>[1], [d, r]: readonly [number, number], look: number, tier: Tier = 'npc'): Standing => { const p = at(d, r); return stands(game, role, { x: p.x, y: F, z: p.z, facing: look }, tier); };
+  const c = { tao: add(IN_BLACK, HALL.door, 90 * RAD), kwan: add(KWAN_BODY, HALL.asks, facing(at(...HALL.asks), at(...HALL.door)), /* (her hands and gloves are right at the lens: 23,200 triangles in place of 16,450; a phone keeps to the fewer until the dance has been timed on one) */ phone ? 'npc' : 'heroPhone'), singer: add(SINGER, HALL.singer, 90 * RAD), waiter: add(WAITER, HALL.tray, facing(at(...HALL.tray), at(...HALL.door))), man: add(OLD_MAN, [66, 11.6], 200 * RAD), wife: add(WIFE, [70, 11.2], 230 * RAD), medals: add(MEDALS, [100, 11.8], -80 * RAD), sisters: SISTERS.map((q, i) => add(q, [108 + i * 3, 11.8], -70 * RAD)), guards: HALL.guards.map((g, i) => add(CREW[i + 1]!, g, -90 * RAD)) };
   if (typeof document !== 'undefined') void headed(c.tao.body, 'ren-tao'); c.singer.pos.y += 0.42; const needle = kwanThings(c.kwan.body); needle.holds(null); return { ...c, needle };
 });
 /** the band while nobody has to keep time with it. `far`: through a wall */
