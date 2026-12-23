@@ -11,8 +11,9 @@ const now = (w) => w.p.evaluate(([id, who]) => {
 const said = (v) => JSON.stringify({ ...v, shown: undefined }), listens = async (w, most = 40) => { for (let i = 0; i < most && (await now(w)).talk; i++) { await w.key('Enter'); await w.wait(400); } };
 const until = async (w, yes, secs) => { let v = await now(w); for (let i = 0; i < secs * 4 && !yes(v); i++) { await w.wait(250); v = await now(w); } return v; };
 
+let there = false;
 const plays = (key, what) => async (w) => {
-  if (!w.p) await w.open();
+  if (!there) { if (!(await w.open())) return; there = true; }
   await w.p.evaluate((id) => { const { quests: q, won } = window.one.visit; for (const m of ['m5', 'm6', 'm7']) if (!q.done(m)) q.save.over.push({ id: m, how: 'done' }); q.save.over = q.save.over.filter((x) => x.id !== id); for (const k of Object.keys(q.save.chose)) if (k.startsWith(`${id}.`)) delete q.save.chose[k]; delete q.save.on[id]; delete q.save.past[id]; void won; }, ID);
   await w.put(LANDING, w.SOUTH, 1500); let v = await until(w, (x) => x.shown.includes('mrs-ko'), 40); for (let i = 0; i < 5 && Math.abs(v.at[1] - 158.6) > 0.6; i++) { await w.put(LANDING, w.SOUTH, 1500); v = await now(w); }
   if (!w.check('she sits on the landing', v.shown.includes('mrs-ko'), said(v))) return; const was = v;
@@ -21,7 +22,7 @@ const plays = (key, what) => async (w) => {
   await w.e.walk(-86, -89, 0.6, 4); for (const [n, [x, z]] of WAY.entries()) { await w.e.walk(x, z, 0.7, 7); v = await now(w); if (n % 5 === 0) w.say(`   corner ${n}:`, said(v)); if (v.step !== 'round') break; }
   v = await until(w, (x) => x.step === 'hui' && x.talk, 25); if (!w.check('he keeps up to the fourth box, and the postman speaks', v.step === 'hui' && v.talk, said(v))) return;
   for (let i = 0; i < 25 && (await now(w)).line !== null; i++) { await w.key('Enter'); await w.wait(400); }
-  await w.p.keyboard.down(key); await w.wait(1600); await w.p.keyboard.up(key); await w.wait(1500); const chose = await w.p.evaluate((id) => window.one.visit.quests.chose(id, 'hui'), ID); w.check(`his answer is kept: ${what}`, chose === what, String(chose));
+  /* (held in small steps: one long wait is a burst of pictures, and the talk counts no time in it) */ await w.p.keyboard.down(key); for (let i = 0; i < 95; i++) await w.wait(17); await w.p.keyboard.up(key); await w.wait(1500); const chose = await w.p.evaluate((id) => window.one.visit.quests.chose(id, 'hui'), ID); w.check(`his answer is kept: ${what}`, chose === what, String(chose));
   await listens(w); await w.wait(4000); v = await now(w); w.say('   after it:', said(v)); await listens(w); v = await until(w, (x) => x.xp > was.xp, 25); await w.wait(5000); v = await now(w);
   w.check('the first part is paid', v.xp > was.xp && v.coins > was.coins, `${v.xp - was.xp} xp, ${v.coins - was.coins} coins`); w.check('the log shows no step he can\'t do', !v.log, said(v));
 };
