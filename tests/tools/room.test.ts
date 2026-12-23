@@ -256,6 +256,15 @@ it('puts the names the lead has written down before all others, also those put f
   runs[1].kill('SIGKILL'); expect(await until(() => isIn().includes('the walk, 1'))).toBe(true); expect(isIn()).not.toContain('by hand');
 }, 60_000);
 
+it('keeps the room for a heavy run the lead put first: no page run passes it, a check does, and the order follows the newest list', async () => {
+  const quick = { ROOM_PASS: '1' }, says = (names: string[]) => writeFileSync(join(folder, 'front.txt'), JSON.stringify({ until: Date.now() / 1000 + 300, names })); says(['a walk', 'the bake']);
+  start('full', 'strength', 6, quick); expect(await until(() => isIn().length === 1)).toBe(true);
+  start('a walk', 'pages', 8, quick); expect(await waits('a walk')).toBe(true); start('the bake', 'strength', 8, quick); expect(await waits('the bake')).toBe(true); const order = () => [...list().matchAll(/^ {2}waits .* {2}(.+), process/gm)].map((m) => m[1]);
+  expect(order()).toEqual(['a walk', 'the bake']); says(['the bake', 'a walk']); expect(await until(() => order()[0] === 'the bake')).toBe(true);
+  start('small page', 'pages', 1, quick); expect(await waits('small page')).toBe(true); await wait(9); expect(isIn()).toEqual(['full']); expect(existsSync(join(folder, 'wants.txt'))).toBe(true);
+  runs[0].kill('SIGKILL'); expect(await until(() => isIn().includes('the bake'))).toBe(true);
+}, 90_000);
+
 it('lets nobody have more than two page runs waiting, and the checker three', async () => {
   start('full', 'pages', 9); expect(await until(() => isIn().length === 1)).toBe(true); const said: string[] = [];
   const his = (helper: string, name: string) => { const run = spawn('python3', ['-I', ROOM, 'run', '--gb', '11', '--kind', 'pages', '--what', name, '--', '/bin/sh', '-c', `: /scratchpad/${helper}/x; exec sleep 150`], { env: env() }); for (const out of [run.stdout, run.stderr]) out.on('data', (some) => { said.push(String(some)); log.push(...String(some).trim().split('\n')); }); runs.push(run); return run; };

@@ -449,9 +449,10 @@ def turns(at, some, city):
     whole = city or any(of(o) == 'whole' and (o['state'] == 'waits' or o['gb'] >= LARGE) for o in some)
     for o in all_turns:
         if not joins(o) and o['turn'] not in (*MARKS, 'seat') and (city or (whole and not checks(o))): back(at, o)
-    for i, name in enumerate(front(at)[0]):
-        for o in line:
-            if name in o['what'] and not o['came'] < 0: o.update(was=of(o), began=o.get('began', o['came']), kind='whole', came=i - 100 + o.get('began', o['came']) % 1e6 * 1e-7, first='by its name, on the lead\'s word'); o.pop('turn', None); write(at, o)
+    names = front(at)[0]                                                                   # (as the list stands now: whoever was put first by an older one, or by hand, moves with it)
+    for o in line:
+        i = next((i for i, name in enumerate(names) if name in o['what']), None); began = o.get('began', o['came'])
+        if i is not None and abs(o['came'] - (came := i - 100 + began % 1e6 * 1e-7)) > 1e-9: o.update(was=of(o), began=began, kind='whole', came=came, first='by its name, on the lead\'s word'); o.pop('turn', None); write(at, o)
     give = lambda o, came, why: (o.update(was=of(o), began=o['came'], kind='whole', came=came, turn=True, first=why), write(at, o))
     for o in line:
         if warm(o) and not o.get('first'): give(o, TURN - 5, 'it takes the stills for everybody'); o['turn'] = 'seat'; write(at, o)
@@ -693,7 +694,7 @@ def take(pid, *how, **more):
 
 
 OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
-RULES = 10                              # one more with every change to who goes in: copies of the repository then hand over to the newest
+RULES = 11                              # one more with every change to who goes in: copies of the repository then hand over to the newest
 
 
 def newest():
@@ -778,7 +779,8 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
             elif ahead:
                 why, mem = f"{ahead} ahead of you, first {lead['what']}", None
                 stands = time.time() - lead['stuck'] if lead.get('stuck') else 0
-                if PASS < stands < ALONE and not moving(at) and not (city and kind == 'types') and of(lead) != 'whole':
+                # (nobody but a check passes a heavy run that the lead put first: page runs kept taking the 7 GB tonight's bake needed, 22 December 23:05)
+                if PASS < stands < ALONE and not (named(lead) and of(lead) == 'strength' and of(one) != 'types') and not moving(at) and not (city and kind == 'types') and of(lead) != 'whole':
                     try: free = float(open(count).read()) if time.time() - os.path.getmtime(count) < 20 else 0
                     except (OSError, ValueError): free = 0
                     if gb <= free and not any(o['gb'] <= free for o in line[1:ahead]):
@@ -792,6 +794,8 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
                     free, parts = fits(some, ps, mem)
                     if free >= gb or (not running and time.time() - one.get('stuck', time.time()) > ALONE and not (free + SPARE < 4 and city_runs())): return enter('In')
                     with open(count, 'w') as f: f.write(str(free))
+                    if named(one) and of(one) == 'strength':                               # (the stills make room for it: tools/stills.mjs reads this)
+                        with open(os.path.join(at, 'wants.txt'), 'w') as f: json.dump([time.time(), gb], f)
                     if not one.get('stuck'): one['stuck'] = time.time(); write(at, one)
                     why = f'you are first; {gb:g} GB do not fit yet, {max(free, 0):.0f} free ({parts})'
             if why and mine and known is not None and left >= LEAST and not moving(at) and fits(some, ps, known)[0] >= gb: return enter('In by the lane for small checks', lane=True)
