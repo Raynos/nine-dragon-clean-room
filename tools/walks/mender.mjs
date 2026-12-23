@@ -23,8 +23,8 @@ export default [
   }],
   ['door', 30, async (w) => { await goes(w, -208.69, 62.38); const v = await goes(w, -211.11, 61.77); w.check('he walks in by the door', by(v, -211.11, 61.77, 259.7, 0.7), w.text(v)); }],
   ['box', 40, async (w) => {
-    await goes(w, -211.4, 58.9); const was = await goes(w, -211.55, 58.1); if (!w.check('the box in the corner can be opened', !!was.use, w.text(was))) return; await w.key('KeyE'); await w.wait(2500);
-    const v = await w.is(); w.say('   it says:', await w.words(420)); w.check('something was in it', v.coins > was.coins || v.use !== was.use, `${was.coins} to ${v.coins} coins, ${v.use}`); /* (no Escape: nothing is open, and it would bring the pause) */
+    await goes(w, -211.4, 58.9); /* (right up to it: from a metre off, the set on the desk is nearer to him, and E tunes that) */ const was = await goes(w, -211.85, 57.66, { near: 0.25 }); if (!w.check('the box in the corner can be opened', /Open/.test(was.use ?? ''), w.text(was))) return; await w.key('KeyE'); await w.wait(2500);
+    const v = await w.is(); w.say('   it says:', await w.words(420)); w.check('coins were in it', v.coins > was.coins, `${was.coins} to ${v.coins} coins, ${v.use}`); /* (no Escape: nothing is open, and it would bring the pause) */
   }],
   ['radio', 50, async (w) => {
     const v = await goes(w, -210.83, 58.5); if (!w.check('the set can be tuned', /Tune/.test(v.use ?? ''), w.text(v))) return; await w.key('KeyE'); await w.wait(1300); const a = await w.words(600); w.say('   the set:', a);
