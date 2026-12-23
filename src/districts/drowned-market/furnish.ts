@@ -136,11 +136,11 @@ export function market(s: Set4, open = false): void {
     const deg = k * 11.25 + 5.6; if (!kept(k)) continue;
     const [x, z] = round(deg, 29.6), [a, b] = round(deg + 3, 27); stall(s, x, 0.45, z, 3.4, 0.9, 1.5, deg + 180);
     shape.at([x, 0.45, z], deg + 180, () => shape.box([-1.7, -0.45, -0.75], [1.7, 0.45, 0.75], P.counter, { bevel: 0.03 })); s.solids.push({ x, y: 0.45, z, hx: 1.75, hy: 0.45, hz: 0.8, rot: turn('y', deg * RAD), tone: 'wall' });
-    knee(s, a, b, open ? 6 : 11);
+    knee(s, a, b, open ? 9 : 11);
     shape.at([x, 0, z], deg + 180, () => {
       const tint = CANVAS[k % CANVAS.length]!; shape.at([0, 2.75, -0.7], 0, () => awning(shape, { wide: 3.5, out: 1.9, drop: 0.45, tin: k % 4 === 0, tint: k % 4 ? tint : undefined })); for (const u of [-1.7, 1.7]) shape.tube([[u, 0, 1.1], [u, 2.3, 1.1]], 0.03, P.iron, 5);
       shape.box([-1.75, 0.9, -0.82], [1.75, 2.75, -0.78], { ...P.cloth, tint: [tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6] });
-      if (open) { const u = k % 2 ? 0.8 : -0.8; shape.at([u, 1.86, 0.3], 0, () => lantern(shape, { size: 0.3 })); shape.lamp({ at: [u, 1.8, 0.7], colour: WARM, power: 4.5, reach: 6, kind: 'lamp' }); }
+      if (open) { const u = k % 2 ? 0.8 : -0.8; shape.at([u, 1.86, 0.3], 0, () => lantern(shape, { size: 0.3 })); shape.lamp({ at: [u, 1.8, 0.7], colour: WARM, power: 9, reach: 9, kind: 'lamp' }); }
     });
   }
   for (const { deg } of BOATS) { const [u, v] = round(deg, 24.2); if (open) shape.at([u, 0, v], deg + 90, () => boat(s)); s.solids.push({ x: u, y: 0.24, z: v, hx: 0.76, hy: 0.24, hz: 2.6, rot: turn('y', (deg + 90) * RAD), tone: 'wall' }); }

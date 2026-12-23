@@ -20,6 +20,14 @@ const lap = (r: number, way: 1 | -1, from: number): Vec[] => Array.from({ length
 const arc = (floor: number, from: number, to: number, r: number): Vec[] => { const n = Math.max(1, Math.round(Math.abs(to - from) / 7)); return Array.from({ length: n + 1 }, (_, i) => on(floor, from + ((to - from) * i) / n, r)); };
 const goes = (id: string, along: Vec[], pace: number, more: Partial<Goes> = {}): Goes => ({ id, along, pace, dry: true, ...more });
 
+/** At the ring of tiled counters round the hall's middle (r 12 to 16 m, 1.3 m high): who sells stands behind, who buys on the side of the middle.
+ *  `k`: the counter, one every 30 degrees; 0 and 6 are the way in and the noodle bar */
+const counter = (k: number, sells: Does, buys: Does | null, by = 0.7): Stands[] => [
+  stand(`ring-${k}`, on(HALL, k * 30, 16.55, by), k * 30, IN, sells, 'vendor', { wears: WET }), ...(buys ? [stand(`ring-${k}-buys`, on(HALL, k * 30, 11.45, by - 0.6), k * 30, OUT, buys, 'customer')] : []),
+];
+/** in a boat, on its thwart */
+const afloat = (id: string, deg: number, by: number, does: Does): Stands => stand(id, on(0.1, deg, 24.2, by), deg, by > 0 ? -90 : 90, does, 'sitter', { seat: 0.34, wears: WET });
+
 export const people: People = {
   stands: [
     ...shops.slice(0, 5).flatMap((s) => [seller(s), buyer(s)]),
@@ -32,11 +40,15 @@ export const people: People = {
     stand('hall-eels', on(HALL, bay(7), 28.1, 1.2), bay(7), IN, 'calls', 'vendor', { wears: WET }), stand('hall-eels-buys', on(HALL, bay(7), 28, -0.5), bay(7), OUT, 'over', 'customer'),
     stand('hall-shells', on(HALL, bay(25), 28.1, 1.2), bay(25), IN, 'sell', 'vendor', { wears: WET }), stand('hall-shells-buys', on(HALL, bay(25), 28, -0.5), bay(25), OUT, 'haggles', 'customer'),
     stand('hall-tubs', on(HALL, bay(28), 28, 0.9), bay(28), IN, 'wash', 'vendor', { wears: WET }), stand('hall-guest', toCity(-2.3, 0.03, -12.55), 180, 0, 'eat', 'sitter'),
+    // the cook, between the noodle bar and its sign; and trade at the counters, as one sees it from the middle
+    stand('hall-cook', toCity(0.9, 0.03, -14.55), 0, 0, 'pot', 'vendor', { wears: WET }), ...counter(5, 'sell', 'haggles'), ...counter(7, 'calls', 'over', -0.6), ...counter(3, 'sell', 'over'), ...counter(9, 'wash', 'haggles', -0.8), ...counter(1, 'calls', 'over', 0.2), ...counter(11, 'sell', null),
+    afloat('boat-goods', 100, 1.1, 'sell'), afloat('boat-noodles', 262, -0.9, 'pot'),
   ],
   rounds: [
     goes('ring-round', lap(27.4, 1, -20), 1.1, { round: true, stops: [{ at: 9, secs: 7, does: 'phone' }] }), goes('ring-back', lap(26.3, -1, 60), 0.95, { round: true, carries: 'sack' }),
     goes('from-bridge', [on(RING.y, -5.625, 60), on(RING.y, -5.625, 46), on(RING.y, -5.625, 33), ...arc(RING.y, -8, -60, 28.2)], 1.15, { carries: 'pole', stops: [{ at: 0, secs: 6 }, { at: 10, secs: 14, does: 'strap' }] }),
     goes('yard', [on(RING.y, 16.9, 37), ...arc(RING.y, 16.9, 30, 27.9)], 1, { carries: 'crate', stops: [{ at: 0, secs: 12, does: 'fold' }, { at: 3, secs: 9 }] }),
+    goes('hall-round', arc(HALL, 40, 160, 18.4), 0.75, { carries: 'sack', wears: WET, stops: [{ at: 0, secs: 8 }, { at: 9, secs: 11, does: 'tells' }] }),
     goes('hall-carries', arc(HALL, bay(9), bay(12), 26), 0.8, { carries: 'crate', wears: WET, stops: [{ at: 0, secs: 10 }, { at: 5, secs: 16, does: 'up' }] }),
   ],
 };
