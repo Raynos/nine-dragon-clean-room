@@ -7,7 +7,7 @@ import { angDiff } from '../../core/rng';
 import { TalkView } from '../../game/talk-view';
 import { says } from '../cabin';
 import { flat, once, shot } from '../m2/talks';
-import { Standing } from '../standing';
+import { headed, Standing } from '../standing';
 import { LO } from './lo-view';
 import type { LoFight } from './lo';
 import { GOOD, ROOM } from './room';
@@ -26,7 +26,7 @@ export function talkOf(game: Game, id: string, them: Talks, name: string, line?:
 }
 /** she herself outside her fight */
 export const smith = once((game: Game) => {
-  const b = ROOM.bench, s = new Standing(game.scene, LO, { ...b, facing: Math.PI / 2 }, { parts: { fittings: LO.fittings } as never }); game.extras.add(s); game.light.edge?.on(s.body.group);
+  const b = ROOM.bench, s = new Standing(game.scene, LO, { ...b, facing: Math.PI / 2 }, { parts: { fittings: LO.fittings } as never }); if (typeof document !== 'undefined') void headed(s.body, 'lo'); game.extras.add(s); game.light.edge?.on(s.body.group);
   return { s, waits(): void { s.hide(false); s.put(b.x, b.z, Math.PI / 2); }, away(): void { s.hide(true); } };
 });
 /** In at the small quiet door and up to her bench; and there she taps his sword */

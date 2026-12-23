@@ -7,9 +7,9 @@ import type { Live } from '../../crowd/view';
 import { BOTTOM, DOOR, SHAFT } from '../../drains/ground';
 import type { Foe } from '../../foes/foe';
 import { send } from '../../foes/kinds';
-import type { StreetVoiceId } from '../../town/lines';
 import { flat, once, shot } from '../m2/talks';
 import { Standing } from '../standing';
+import { Runner } from './crowd';
 import { STAIR } from './drains';
 import { carried } from './flame';
 import { calm, drained } from './line';
@@ -23,13 +23,8 @@ export const COUNT = {
   /** thieves at him at once, and from one to the next (s) */ most: 3, comes: 4,
 } as const;
 // (no slingers: they looked at the water and left when the fourth rope held)
-const X0 = SHAFT.x1 - 0.5, X1 = DOOR.x - 0.2, FROM = [V(49.5, BOTTOM, 46.4), V(49.5, BOTTOM, 54.6), V(50.8, BOTTOM, 46), V(50.8, BOTTOM, 55)], KINDS = ['dropper', 'lampbreaker', 'dropper'] as const, VOICES: readonly StreetVoiceId[] = ['porter', 'shop', 'granny', 'tiles', 'bun', 'skewer'];
+const X0 = SHAFT.x1 - 0.5, X1 = DOOR.x - 0.2, FROM = [V(49.5, BOTTOM, 46.4), V(49.5, BOTTOM, 54.6), V(50.8, BOTTOM, 46), V(50.8, BOTTOM, 55)], KINDS = ['dropper', 'lampbreaker', 'dropper'] as const;
 
-/** somebody of the queue on the way to the door */
-class Runner implements Live {
-  readonly who: Live['who']; readonly pos = V(0, BOTTOM, 0); readonly vel = V(0, 0, 0); facing = Math.PI / 2; doing: Live['doing'] = 'stand'; look: Live['look'] = null; far = 0; readonly idle = false; act: Live['act'] = null; job: Live['job'] = null;
-  constructor(readonly n: number, z: number) { this.who = { id: `m11/${n}`, role: 'stroller', kind: n % 9 === 4 ? 'child' : undefined, voice: VOICES[n % VOICES.length], seed: 2100 + (n % 60) * 13, pace: 1, stops: [], walks: [] }; Object.assign(this.pos, V(X0 - 6.5, BOTTOM, z)); }
-}
 /** The rules alone, for the page and for the tests */
 export class DoorFight {
   /** the number */ n: number = COUNT.from + COUNT.first; readonly runs: Runner[] = []; readonly men: Foe[] = []; /** the thief they cannot get by; null: they run */ blocks: Foe | null = null; private sent = 0; private born = COUNT.from + COUNT.first; private next = 0; private wait = 1.5; private readonly rng = new Rng('the iron door'); over = false;
@@ -40,7 +35,7 @@ export class DoorFight {
   tick(dt: number): void {
     if (this.over) return; const { runs } = this; this.blocks = null;
     if ((this.wait -= dt) <= 0 && this.up.length < COUNT.most) { this.wait = COUNT.comes; const i = this.sent++, f = send(this.fight, KINDS[i % KINDS.length], this.fight.fighter.level, { ...FROM[i % FROM.length] }, { facing: Math.PI / 2 }); f.wake(); this.men.push(f); }
-    if ((this.next -= dt) <= 0 && this.born < COUNT.short && runs.length < 24 && (!runs.length || runs[runs.length - 1].pos.x > X0 - 5.6)) { this.next = COUNT.every; this.born++; runs.push(new Runner(this.born, DOOR.z + this.rng.range(-0.5, 0.5))); }
+    if ((this.next -= dt) <= 0 && this.born < COUNT.short && runs.length < 24 && (!runs.length || runs[runs.length - 1].pos.x > X0 - 5.6)) { this.next = COUNT.every; this.born++; runs.push(new Runner(this.born, V(X0 - 6.5, BOTTOM, DOOR.z + this.rng.range(-0.5, 0.5)))); }
     for (let i = 0; i < runs.length; i++) {
       const r = runs[i], ahead = runs[i - 1], thief = this.shut(r.pos.x), pace = thief || (ahead && ahead.pos.x - r.pos.x < 0.62) ? 0 : COUNT.runs; this.blocks ??= thief; r.vel.x = pace; r.pos.x += pace * dt; r.pos.z += (DOOR.z - r.pos.z) * Math.min(1, dt * (r.pos.x > X1 - 2.5 ? 3 : 0)); r.doing = pace ? 'walk' as Live['doing'] : 'stand';
     }

@@ -28,6 +28,12 @@ export function walks(n: Now, to: Vec, near = 0.15): void {
   const { hero, hand, cam, ways } = n.g; if (n.t - n.looked > 1) { n.looked = n.t; n.path = [...(ways.path(hero.pos, to) ?? [to])]; } while (n.path.length > 1 && flat(hero.pos, n.path[0]) < 0.45) n.path.shift();
   const a = n.path[0] ?? to; if (flat(hero.pos, a) > near) { cam.yaw = Math.atan2(hero.pos.x - a.x, hero.pos.z - a.z); hand.move.y = 1; }
 }
+/** goes where he is led, and presses or holds what is offered */
+export function plain(now: Now): void {
+  const { p, g: { hand } } = now, { prompt } = p, use = p.use?.(), to = (p as { to?: Vec | null }).to;
+  const press = prompt?.press as Action; if (prompt?.hold) { if (!hand.isHeld(press)) hand.press(press); } else { for (const a of ['interact'] as const) if (hand.isHeld(a)) hand.release(a); if (prompt && now.t - now.pressed > 0.4) { now.pressed = now.t; hand.tap(press); } }
+  if ((p.hands ?? 'all') !== 'none') { if (use && now.t - now.pressed > 0.6) { now.pressed = now.t; use.press(); } else if (to) walks(now, to); }
+}
 export async function through(m: Mission, level: number, o: { thinks: Partial<Record<string, (n: Now) => () => void>>; /** s a beat may take */ most?: number }) {
   const visit = new Visit(new City(null), null), order: string[] = [], took: Record<string, number> = {}, tries: Record<string, number> = {}; let on: Now | null = null, broke: unknown = null; const hands = new WeakMap<Bare, Hand>();
   const starts = Object.fromEntries(m.beats.map((b) => [b.id, async (c: { place: Bare; tries: number }) => {
@@ -37,12 +43,9 @@ export async function through(m: Mission, level: number, o: { thinks: Partial<Re
   for (let k = 0; k < 60 * 1200 && !run.over; k++) {
     if (broke) throw broke;
     if (run.phase !== 'on') { await new Promise((r) => setTimeout(r)); run.tick(M.tick); continue; }
-    const now = on! as Now, { g, p } = now, { hero, cam } = g, hand: Hand = g.hand, h = hero.pos; hand.now += M.tick; hand.move.x = hand.move.y = 0; now.t += M.tick; took[now.id] = +now.t.toFixed(1); const hands = p.hands ?? 'all', { prompt } = p, use = p.use?.(), to = (p as { to?: Vec | null }).to;
+    const now = on! as Now, { g, p } = now, { hero, cam } = g, hand: Hand = g.hand, h = hero.pos; hand.now += M.tick; hand.move.x = hand.move.y = 0; now.t += M.tick; took[now.id] = +now.t.toFixed(1); const hands = p.hands ?? 'all', { prompt } = p, to = (p as { to?: Vec | null }).to;
     if (now.think) now.think();
-    else {
-      const press = prompt?.press as Action; if (prompt?.hold) { if (!hand.isHeld(press)) hand.press(press); } else { for (const a of ['interact'] as const) if (hand.isHeld(a)) hand.release(a); if (prompt && now.t - now.pressed > 0.4) { now.pressed = now.t; hand.tap(press); } }
-      if (hands !== 'none') { if (use && now.t - now.pressed > 0.6) { now.pressed = now.t; use.press(); } else if (to) walks(now, to); }
-    }
+    else plain(now);
     g.fight.tick(hands === 'none' ? (NOBODY as never) : hand, cam as never); for (const e of [...g.extras]) e.tick?.(M.tick); p.lens?.(M.tick); run.tick(M.tick);
     const at = `${h.x.toFixed(1)}, ${h.y.toFixed(1)}, ${h.z.toFixed(1)}`; if (h.y < g.gone) throw new Error(`${now.id}: he fell at ${at}`); if (now.t > (o.most ?? 200) || (tries[now.id] ?? 0) > 6) throw new Error(`${now.id}: still at ${at}, on his way to ${JSON.stringify(to)}, try ${tries[now.id]}, prompt ${JSON.stringify(prompt)}, took ${JSON.stringify(took)}`);
   }

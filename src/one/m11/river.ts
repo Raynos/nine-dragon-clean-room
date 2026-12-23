@@ -10,6 +10,7 @@ import type { AirPlan } from '../../drains/air';
 import { dice } from '../../look/stand/street';
 import { Set4 } from '../m4/build';
 import { P, type Paint } from '../m4/paints';
+import { signs } from './signs';
 
 export const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 const mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y, z), facing });
@@ -81,7 +82,7 @@ export const river: BuildPlace = async () => {
   return {
     look: { shapes: { all: shape }, wet: s.wet },
     ground: { solids: s.solids, anchors: [V(-7.6, 2.7, -19), V(-7.6, 2.7, -25.5), V(-2.4, 2.7, -30.6), V(3.4, 2.7, -30.6), V(7.6, 2.7, -26)].map((a, i) => ({ id: `pit-${i}`, ...a, land: V(Math.max(-7, Math.min(7, a.x)), 0, Math.max(-30, a.z)) })) },
-    solids: s.light, lamps: shape.lamps, things: [all, lid, view.group], lights: { clock: 23.5, open: 0, faces: 0.5 },
+    solids: s.light, lamps: shape.lamps, things: [all, lid, view.group, ...signs()], lights: { clock: 23.5, open: 0, faces: 0.5 },
     marks: { start: mark(0, 0, 22.4), queue: mark(-3.6, 0, 7.6), rim: mark(1.2, 0, -14.5), hatch: mark(0, -3, -20.2) }, /* (it reaches under the pit's floor, or no foot finds that) */ box: { min: V(-ledge, floor - 0.6, back), max: V(ledge, 2, start) },
   };
 };

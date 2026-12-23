@@ -7,6 +7,7 @@ import type { Vec } from '../../core/hook';
 import { angDiff } from '../../core/rng';
 import { LO_BODY as LO } from '../../foes/bosses/lo-body';
 import { FoeBody } from '../../yard/bodies';
+import { headed } from '../standing';
 import type { Iron, LoEvent, LoFight } from './lo';
 import { bladeGeo, GOOD, STEAM } from './room';
 
@@ -52,7 +53,7 @@ export class LoBody {
   readonly body: FoeBody; readonly group = new THREE.Group(); private readonly rough = new Blade(true); private readonly fine = new Blade(false); private readonly drops = new Drops(); private readonly down = Array.from({ length: 3 }, folded); private readonly fell = [9, 9, 9]; private n = 0;
   private readonly glow = new THREE.PointLight(0xff7a2c, 0, 4.5, 1.7); private t = 0; private yaw = 0; private readonly tip = new THREE.Vector3(); private readonly was = new THREE.Vector3(); private readonly grip = new THREE.Vector3(); private readonly good: THREE.Object3D | undefined; private steam = 0;
   constructor(private readonly fight: LoFight, private readonly game: Game) {
-    this.body = new FoeBody(fight.foe, 'npc', { ...LO, holds: true }); const { gripR } = this.body.body.sockets; gripR.add(this.rough.mesh, this.fine.mesh); this.glow.castShadow = false;
+    this.body = new FoeBody(fight.foe, 'npc', { ...LO, holds: true }); const { gripR } = this.body.body.sockets; gripR.add(this.rough.mesh, this.fine.mesh); if (typeof document !== 'undefined') void headed(this.body.body, 'lo'); this.glow.castShadow = false;
     this.good = game.scene.getObjectByName(GOOD); this.group.add(this.body.body.group, this.drops.group, this.glow, ...this.down);
   }
   /** what is heard of it, and what is let fall. Soft iron sounds flat and low, dull iron rings, the black one is thin and high */

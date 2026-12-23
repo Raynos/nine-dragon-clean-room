@@ -5,23 +5,29 @@ import type { Beat, Extra, Game, Playing } from '../../../pages/one/types';
 import { FloorShade } from '../../crowd/floor-shade';
 import { CrowdView } from '../../crowd/view';
 import { HER, nightDye, nightRoster } from '../../crowd/wardrobe';
+import type { Vec } from '../../core/hook';
 import { Air } from '../../drains/air';
 import { DrainGame } from '../../drains/game';
 import { BOTTOM, RINGS, SHAFT, TOP } from '../../drains/ground';
 import { fieldOf, type Lamp as Lit, type Perch } from '../../foes/field';
 import type { Foe } from '../../foes/foe';
 import { OWN, send } from '../../foes/kinds';
+import { emptyHands } from '../../hero/anim/pose';
 import { Ears } from '../../kit/ears';
 import { EarsView } from '../../kit/ears-view';
+import { seat } from '../../kit/people';
 import { FEI } from '../fei';
 import { flat, once, shot } from '../m2/talks';
 import { YUN } from '../m3/yun-look';
-import { Standing } from '../standing';
+import { headed, Standing } from '../standing';
+import { Above, ABOVE, GRATING } from './above';
+import { front, type Runner } from './crowd';
 import { IRONS, type Irons, PERCHES, SHELVES } from './drains';
 import { carried } from './flame';
 import { among, voice } from './queue';
 import { V } from './river';
 
+const EAST = Math.PI / 2;
 /** from where the lamp breakers come, and when; and how near he is when a dropper on her pipe or a slinger on his sees him (m) */
 export const THIEVES = { dark: [V(28, TOP, 51), V(30, TOP, 50.2), V(31.5, TOP, 51.8)], wakes: 14.6, near: 3.4, sees: 6.4, slings: 15 } as const;
 
@@ -47,34 +53,45 @@ export const drained = once((game: Game) => {
 /** the lamp burns in good air and nobody asks him anything: a talk, the door, the stair. `lean`: how hard the shaft blows it back */
 export function calm(game: Game, lean = 0.5): void { const c = carried(game); c.rules = true; c.air = new Air({ pockets: [], draught: lean ? [V(60, TOP, 50.5), V(-40, TOP, 50.5)] : [] }); c.lamp.light(); c.lamp.tall = 1; }
 
+/** the first of the queue, wherever they have come to behind him; one crowd for every beat up here */
+const behind = once((game: Game) => { let all: Runner[] = []; drained(game).others.add(() => all); return { /** `up`: that is what they look at */ stand(at: Vec, facing: number, n: number, up: Vec | null = null): void { all = front(n, at, facing); for (const p of all) p.look = up; }, gone(): void { all = []; } }; });
+const above = (game: Game): Above => game.scene.getObjectByName(ABOVE)!.userData.above as Above;
+/** s he looks up through the grating, the first time he stands under it */
+const LOOKS = 5;
 /** The flame leans away from the tunnel that is shut. Droppers in the long bend; and past the second fork three men who want his lamp out, and then come from behind */
 export const forks: Beat = ({ game, fresh, tries }) => {
   const d = drained(game), { rules } = d, { fight, hero } = game, level = fight.fighter.level, field = fieldOf(fight); if (fresh || tries) game.put('start'); carried(game).rules = false; rules.lamp.light(); rules.breath.full();
   const perches: Perch[] = SHELVES.map((p) => ({ at: { ...p.at }, foot: { ...p.foot } })); field.perches.push(...perches); const men: Foe[] = perches.map((p) => send(fight, 'dropper', level, { ...p.at }, { facing: Math.PI })), dark: Foe[] = [];
-  const his: Lit = { at: V(0, -99, 0), r: 5, lit: true }; let ears: Ears | null = null, hears: EarsView | null = null, over = false; field.lamps.push(his); const up = (all: Foe[]): number => all.filter((f) => f.alive && !f.gone && !f.yielded).length;
+  const his: Lit = { at: V(0, -99, 0), r: 5, lit: true }; let ears: Ears | null = null, hears: EarsView | null = null, over = false, still = 0, looks = tries ? 99 : -1; const sky = above(game), queue = behind(game); field.lamps.push(his); const up = (all: Foe[]): number => all.filter((f) => f.alive && !f.gone && !f.yielded).length;
   return {
-    hands: 'all', get prompt() { return d.prompt; }, get count() { return dark.length && up(dark) ? `${up(dark)} left` : null; }, /** at the shaft already, and one of them is still behind him in the dark */ get to() { const f = hero.pos.x > 33 ? dark.find((m) => m.alive && !m.gone && !m.yielded) : null; return f ? { ...f.pos } : null; }, skip() { over = true; },
+    get hands() { return looks >= 0 && looks < LOOKS ? 'none' as const : 'all' as const; }, /** four hundred metres, and very small, going up, a lift full of people who wave */ lens: () => { if (looks < 0 || looks >= LOOKS) return null; const h = hero.pos, e = Math.min(1, looks / LOOKS); return shot(V(GRATING.x + 1.5 - 0.25 * e, TOP + 0.55, GRATING.z + 1.6 - 0.2 * e), V(GRATING.x - 0.95, TOP + 6.5, GRATING.z - 0.4), game.camera.aspect < 1 ? 74 : 62); },
+    get prompt() { return looks >= 0 && looks < LOOKS ? null : d.prompt; }, get count() { return dark.length && up(dark) ? `${up(dark)} left` : null; }, /** at the shaft already, and one of them is still behind him in the dark; or nobody has struck for a while: each waits for the other round a corner */ get to() { const f = hero.pos.x > 33 || still > 6 ? dark.find((m) => m.alive && !m.gone && !m.yielded) : null; return f ? { ...f.pos } : null; }, skip() { if (looks >= 0 && looks < LOOKS) looks = LOOKS; else over = true; },
     tick(dt) {
       d.tick(dt); const h = hero.pos; Object.assign(his.at, V(h.x, h.y + 1.2, h.z)); if (over) { game.put('head'); return 'done'; }
       for (const f of men) if (f.open && !f.awake && flat(f.pos, h) < THIEVES.sees) f.wake();
+      // (he stands under the grating, and nobody is after him)
+      if (looks < 0 && rules.quiet && h.z > 48.6 && Math.abs(h.x - GRATING.x) < 2.6) { looks = 0; sky.looks(); game.put({ at: V(GRATING.x - 0.2, TOP, GRATING.z - 0.5), facing: 0.9 }); queue.stand(V(9.5, TOP, 44.6), 0, 12, V(GRATING.x, TOP + 60, GRATING.z)); } else if (looks >= 0) looks += dt;
       if (!dark.length && h.x > THIEVES.wakes && h.z > 48) { ears = new Ears(fight); hears = new EarsView(ears, game.scene); for (const at of THIEVES.dark) { const f = fight.spawn('cleaver_boy', level, { ...at }, { own: ears.wants(OWN.lampbreaker), facing: -Math.PI / 2, committed: true }); f.wake(); dark.push(f); } }
       // (his pole reaches the glass, or he only comes near enough: either way it is out)
-      if (rules.lamp.lit && his.lit && dark.some((f) => f.alive && flat(f.pos, h) < THIEVES.near)) { his.lit = false; rules.lamp.out(); game.sound('lantern_pop', h); } if (!his.lit && rules.lamp.lit && !up(dark)) his.lit = true; ears?.tick();
+      if (rules.lamp.lit && his.lit && dark.some((f) => f.alive && flat(f.pos, h) < THIEVES.near)) { his.lit = false; rules.lamp.out(); game.sound('lantern_pop', h); } if (!his.lit && rules.lamp.lit && !up(dark)) his.lit = true; ears?.tick(); still = dark.some((f) => f.act) || fight.fighter.act ? 0 : still + dt;
       if (fight.fighter.down || !fight.fighter.alive) return 'lost'; return h.x > 34.6 && dark.length && !up(dark) ? 'done' : 'on';
     },
-    draw(dt) { hears?.draw(dt, hero.pos); },
-    stop() { for (const f of [...men, ...dark]) if (!f.gone) fight.remove(f); for (const p of perches) field.perches.splice(field.perches.indexOf(p), 1); field.lamps.splice(field.lamps.indexOf(his), 1); (hears as { stop?(): void; end?(): void } | null)?.stop?.(); if (!rules.lamp.lit) rules.lamp.light(); },
+    draw(dt) { hears?.draw(dt, hero.pos); const h = hero.pos; sky.see(h.y > TOP - 2 && h.x > 1 && h.x < 17 && h.z > 43 && h.z < 57, dt); },
+    stop() { for (const f of [...men, ...dark]) if (!f.gone) fight.remove(f); for (const p of perches) field.perches.splice(field.perches.indexOf(p), 1); field.lamps.splice(field.lamps.indexOf(his), 1); (hears as { stop?(): void; end?(): void } | null)?.stop?.(); if (!rules.lamp.lit) rules.lamp.light(); sky.stop(); queue.gone(); },
   } as Playing;
 };
 
 /** Yun comes down a rope with Fei. Up is no good: ten minutes each. A burning rag falls, slows, and comes back up past his face */
 export const rope: Beat = ({ game, fresh }) => {
   drained(game); if (fresh) game.put('head'); calm(game); const yun = new Standing(game.scene, YUN, { x: 38.7, y: TOP, z: 49.7, facing: -Math.PI / 2 }), fei = new Standing(game.scene, FEI, { x: 38.4, y: TOP, z: 51.5, facing: -Math.PI / 2 }), both = [yun, fei]; for (const s of both) { game.extras.add(s); game.light.edge?.on(s.body.group); }
+  // (Fei is on Yun's back, and has had her eyes shut since the top)
+  yun.st.load = { how: 'back', heavy: 0.45, tired: 0.7 }; emptyHands(fei.body); { const { body } = fei, own = body.update.bind(body); body.update = (dt, st) => own(dt, { ...st, face: { shut: 1 }, speak: fei.speaks?.() ? 1 : 0 } as typeof st); fei.tick = () => { const s = Math.sin(yun.facing), c = Math.cos(yun.facing); Object.assign(fei.pos, V(yun.pos.x - s * 0.26, TOP + 0.3, yun.pos.z - c * 0.26)); }; fei.draw = (dt) => seat(body, yun.body, 'onBack', yun.facing, dt); }
+  if (typeof document !== 'undefined') { void headed(yun.body, 'yun'); void headed(fei.body, 'fei'); } behind(game).stand(V(33.2, TOP, 51), EAST, 12);
   const rag = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color().setRGB(5, 2, 0.4) })); rag.visible = false; game.scene.add(rag); let t = -1;
   const talk = among(game, 'rope', { yun: voice(yun, 1.5), fei: voice(fei, 1.45) }, { first: 'yun', line(l) { if (l === 'then') t = Math.max(t, 0); }, lens: (l) => (l === 'then' && t < 2.6 ? shot(V(37.4, TOP + 2.1, 52.6), V(41.6, TOP - 0.2, 50.2), 52) : null) });
   return Object.assign(Object.create(null, Object.getOwnPropertyDescriptors(talk)) as Playing, {
     draw(dt: number, k: number) { talk.draw?.(dt, k); if (t < 0) return; t += dt; rag.visible = t < 3.4; const fall = t < 1.4 ? -4.5 * Math.sin((t / 1.4) * (Math.PI / 2)) : -4.5 + 9 * ((t - 1.4) / 2) ** 2; rag.position.set(41.3 + 0.1 * Math.sin(t * 9), TOP + 1.2 + fall, 50.2); },
-    stop() { talk.stop(); game.scene.remove(rag); for (const s of both) { game.extras.delete(s); s.stop(); } },
+    stop() { talk.stop(); behind(game).gone(); game.scene.remove(rag); for (const s of both) { game.extras.delete(s); s.stop(); } },
   });
 };
 

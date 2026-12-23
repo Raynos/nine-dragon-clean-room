@@ -1,16 +1,18 @@
 // Those who play mission 10 with the keys, for its tests and for the run through the whole of it (m10-through.test.ts): Master Lo's guest, and Tao at the gate
 // before Zhen. No test is in here.
-import type { Hand } from '../../src/combat/bot';
+import { Bot, type Hand, ORDINARY } from '../../src/combat/bot';
 import type { Fight } from '../../src/combat/fight';
 import type { Vec } from '../../src/core/hook';
 import type { Action } from '../../src/core/input';
-import type { Rng } from '../../src/core/rng';
+import { Rng } from '../../src/core/rng';
+import type { OneOnOne } from '../../src/duel/one';
 import type { OneHand } from '../../src/duel/zhen';
 import type { Foe } from '../../src/foes/foe';
+import { HOT } from '../../src/one/m10/hot';
 import type { LoFight } from '../../src/one/m10/lo';
-import type { Yard } from '../../src/one/m10/works';
+import type { Works, Yard } from '../../src/one/m10/works';
+import { flat, type Now, walks } from './m10-walks';
 
-const flat = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
 /** what he sees and holds: the fight, his own hands and where he looks */
 export interface Hands { rng: Rng; hand: Hand; hero: { readonly pos: Vec }; look: { yaw: number; pitch: number }; fight: Fight; readonly t: number }
 export interface Plays extends Hands { w: LoFight }
@@ -70,3 +72,23 @@ function goes(yard: Yard): (p: Vec, her: Vec) => { x: number; z: number; runs: b
     n = 0; return { x: 1.95, z: 5, runs: false };
   };
 }
+
+const his = (n: Now): Hands => ({ rng: new Rng(20 + n.tries), hand: n.g.hand, hero: n.g.hero, look: n.g.cam, fight: n.g.fight, get t() { return n.t; } });
+/** the torch men first; then ladle by ladle, a jump from the middle of each */
+const floor = (n: Now) => {
+  const { g } = n, { hero, hand, cam, fight } = g, bot = new Bot(fight, ORDINARY, `m10 floor ${n.tries}`, { ranged: false, hook: false }, hand), over = [{ x: -1.4, y: 0, z: HOT.trench[1] + 0.9 }, ...HOT.ladles, { x: -0.9, y: 0, z: HOT.trench[0] - 0.8 }]; let next = 0, held = 0;
+  return () => {
+    const h = hero.pos, foe = fight.foes.find((f) => f.alive && !f.gone && !f.yielded && flat(f.pos, h) < 7 && Math.sign(f.pos.z - 6) === Math.sign(h.z - 6)); if (hand.isHeld('jump') && (held += 1 / 60) > 0.2) hand.release('jump');
+    if (foe && !foe.awake) { next = 0; walks(n, foe.pos); return; }
+    if (foe && hero.grounded && (h.z > HOT.trench[1] || h.z < HOT.trench[0])) { hand.now -= 1 / 60; bot.think(); cam.yaw = bot.look.yaw; cam.pitch = bot.look.pitch; next = 0; return; }
+    if (h.z < HOT.trench[0]) { const use = n.p.use?.(); if (use) use.press(); else walks(n, HOT.door); return; }
+    if (h.z > HOT.trench[1] + 0.3 && next > 1 && hero.grounded) next = 0; const a = over[next]; if (!a) return; if (flat(h, a) < 0.35 && hero.grounded) { next++; return; }
+    cam.yaw = Math.atan2(h.x - a.x, h.z - a.z); hand.move.y = Math.min(1, flat(h, a) / 0.6); if (next > 0 && hero.grounded && flat(h, a) > 1.4 && !hand.isHeld('jump')) { const from = over[next - 1]; if (flat(h, from) > 0.35) { hand.press('jump'); held = 0; } }
+  };
+};
+const zhen = (part: 'wall' | 'comes' | 'last') => (n: Now) => { const { one, works } = n.p as unknown as { one: OneOnOne; works: Works }; return sister(his(n), { foe: one.foe, her: one.her, yard: works.yard, part, offer: () => !!n.p.prompt }); };
+/** his own hands for each beat that asks for more than walking and pressing */
+export const thinks10: Partial<Record<string, (n: Now) => () => void>> = {
+    floor, lo: (n) => { const { lo } = n.p as unknown as { lo: LoFight }, own = player(Object.assign(his(n), { w: lo }) as never, WHO.knows); return () => { if (n.p.hands !== 'none') own(); }; }, wall: zhen('wall'), comes: zhen('comes'), cheek: zhen('last'),
+    lip: (n) => () => { if (n.t - n.pressed > 1.5) { n.pressed = n.t; n.g.hand.tap('attack'); } },
+};

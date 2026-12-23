@@ -13,6 +13,7 @@ import type { Perch } from '../../foes/field';
 import { block } from '../../kit/grey';
 import { Set4 } from '../m4/build';
 import { P, type Paint } from '../m4/paints';
+import { Above, GRATING, round } from './above';
 import { LAMP, V } from './river';
 
 const mark = (x: number, y: number, z: number, facing: number): Mark => ({ at: V(x, y, z), facing }), EAST = Math.PI / 2;
@@ -59,7 +60,9 @@ export class Irons {
 export const drains: BuildPlace = async () => {
   const s = new Set4(), { shape } = s, built = buildDrains(), COLD = [0.55, 0.72, 1] as const;
   const BRICK: Paint = { scan: 'paving-blocks', tint: [0.27, 0.23, 0.2], wet: 0.5, grime: 1 }, FLOOR: Paint = { ...P.stone, tint: [0.27, 0.28, 0.28], wet: 0.9 }, IRON: Paint = { ...P.iron, tint: [0.24, 0.2, 0.17] }, DRY: Paint = { ...P.stone, tint: [0.42, 0.38, 0.33], wet: 0, grime: 0.4 };
-  for (const b of built.geo.solids) { const paint = b.tone === 'floor' ? FLOOR : BRICK; s.solids.push(b); s.light.push({ x: b.x, y: b.y, z: b.z, hx: b.hx, hy: b.hy, hz: b.hz }); shape.box([b.x - b.hx, b.y - b.hy, b.z - b.hz], [b.x + b.hx, b.y + b.hy, b.z + b.hz], paint, { top: FLOOR }); }
+  for (const b of built.geo.solids) { const paint = b.tone === 'floor' ? FLOOR : BRICK; s.solids.push(b); s.light.push({ x: b.x, y: b.y, z: b.z, hx: b.hx, hy: b.hy, hz: b.hz }); for (const [min, max] of round([[b.x - b.hx, b.y - b.hy, b.z - b.hz], [b.x + b.hx, b.y + b.hy, b.z + b.hz]])) shape.box([...min], [...max], paint, { top: FLOOR }); }
+  // the storm grating in the second fork's roof, and what is over it
+  { const { x, z, half: h, y } = GRATING; for (let i = 0; i <= 9; i++) { const k = -h + (i / 9) * 2 * h; shape.box([x + k - 0.022, y - 0.02, z - h], [x + k + 0.022, y + 0.07, z + h], IRON); } for (const k of [-0.6, 0.6]) shape.box([x - h, y + 0.07, z + k - 0.04], [x + h, y + 0.13, z + k + 0.04], IRON); shape.lamp({ at: [x, y - 0.6, z], colour: COLD, power: 9, reach: 8, kind: 'lamp' }); }
   for (const [x0, x1, z0, z1, y] of PIPES) { s.solids.push(block(x0, x1, y - 0.25, y, z0, z1, 'floor')); const along = x1 - x0 > z1 - z0; for (const k of [0.25, 0.75]) shape.tube(along ? [[x0, y - 0.14, z0 + (z1 - z0) * k], [x1, y - 0.14, z0 + (z1 - z0) * k]] : [[x0 + (x1 - x0) * k, y - 0.14, z0], [x0 + (x1 - x0) * k, y - 0.14, z1]], 0.14, IRON, 12, true); }
   for (const { at } of SHELVES) { s.solids.push(block(ROOMS.bend.x1 - 0.9, ROOMS.bend.x1, at.y - 0.3, at.y, at.z - 1.1, at.z + 1.1, 'floor')); for (const x of [0.22, 0.66]) shape.tube([[ROOMS.bend.x1 - x, at.y - 0.21, at.z - 1.1], [ROOMS.bend.x1 - x, at.y - 0.21, at.z + 1.1]], 0.21, IRON, 14, true); for (const z of [-0.8, 0.8]) shape.box([ROOMS.bend.x1 - 0.92, at.y - 0.5, at.z + z - 0.05], [ROOMS.bend.x1, at.y - 0.42, at.z + z + 0.05], IRON); }
   // pipes along the tunnels, and a hoop of iron every few metres
@@ -72,7 +75,7 @@ export const drains: BuildPlace = async () => {
   shape.lamp({ at: [STAIR.wall.x, y + 0.5, STAIR.wall.z + 0.35], colour: [1, 0.4, 0.16], power: 3.2, reach: 5, kind: 'lamp' });
   const view = new LampView(); view.group.name = LAMP; view.group.userData.view = view;
   return {
-    look: { shapes: { all: shape } }, ground: { solids: s.solids, anchors: built.geo.anchors, catches: built.catches }, solids: s.light, lamps: shape.lamps, things: [new Irons().group, view.group], lights: { clock: 23.5, open: 0, faces: 0.5 },
+    look: { shapes: { all: shape } }, ground: { solids: s.solids, anchors: built.geo.anchors, catches: built.catches }, solids: s.light, lamps: shape.lamps, things: [new Irons().group, view.group, new Above().group], lights: { clock: 23.5, open: 0, faces: 0.5 },
     marks: { start: mark(0, TOP, -9, 0), head: mark(36.6, TOP, 50.5, EAST), foot: mark(54.5, BOTTOM, 50.5, -EAST), stair: mark(83.4, BOTTOM, 50.5, EAST) }, box: { min: V(-36, BOTTOM - 0.6, -17), max: V(92, TOP + 2.4, 91) },
   };
 };
