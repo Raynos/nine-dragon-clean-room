@@ -19,7 +19,7 @@ export const hatch: Beat = ({ game, fresh }): Move => {
   const { hero } = game, deck = game.deck!; let stood = 0;
   if (fresh) { deck.ride.lidKept = false; game.put('seat'); }
   return {
-    hands: 'walk', /** the hatch itself: over his head, so the screen says how far up it is */ to: { x: HATCH.x, y: CABLE_CAR.roof, z: HATCH.z },
+    hands: 'walk', /** the hatch itself. The screen draws a mark 0.6 m over its point (mmo/hud/over.ts): any higher than this and it stood on the ceiling, metres before the hatch */ to: { x: HATCH.x, y: CABLE_CAR.roof - 0.9, z: HATCH.z },
     tick(dt) { stood = hero.grounded && deck.on(hero.pos) ? stood + dt : 0; if (stood < 0.2) return 'on'; deck.ride.lidKept = true; return 'done'; },
     stop() { /* nothing of it stays behind */ },
   };

@@ -7,8 +7,8 @@ import type { Hint } from './hints';
 export type Part = 'car' | 'roof' | 'plank' | 'gap' | 'wreck' | /** Zhen on the roof */ 'duel';
 export interface FirstWhere { /** null: a fight he has to win by himself, a talk or a scene */ part(): Part | null; /** he stands at the brake handle */ handle?(): boolean; /** something hangs in reach of his hook */ hooks?(): boolean }
 
-/** m: so near to the middle of the hatch he stands under it */
-const UNDER = 1.3;
+/** m: so near to the middle of the hatch he is at it: he jumps from a step before it */
+const UNDER = 2.2;
 
 export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
   const h = fight.hero, him = fight.fighter, is = (...p: Part[]): boolean => { const now = at.part(); return !!now && p.includes(now) && him.alive; };

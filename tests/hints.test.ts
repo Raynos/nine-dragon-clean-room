@@ -45,7 +45,7 @@ describe('when a prompt comes', () => {
     toldOn(s).shown('jump'); toldOn(s).shown('walk'); const h = new Hints(firstHints(fight, { part: () => 'car' }), toldOn(s)), runs = (secs: number): void => { for (let t = 0; t < secs; t += 1 / 60) h.tick(1 / 60); };
     runs(14); expect(h.now).toBe(null); runs(2); expect(h.now?.id).toBe('jump'); runs(STANDS); expect(h.now).toBe(null); // (far from it: after 15 s, and again)
     runs(20); expect(h.now?.id).toBe('jump'); runs(STANDS); expect(h.now).toBe(null);
-    hero.pos.z = -4.2; runs(0.3); expect(h.now?.id).toBe('jump'); runs(60); expect(h.now?.id).toBe('jump'); // (under it: at once, and it stays)
+    hero.pos.z = -3; runs(0.3); expect(h.now?.id).toBe('jump'); runs(60); expect(h.now?.id).toBe('jump'); // (under it: at once, and it stays)
     hero.grounded = false; hero.pos.y = 2.4; hero.vel.y = 3; runs(0.4); hero.grounded = true; hero.pos.y = 0.05; hero.vel.y = 0; runs(1); expect(h.now?.id).toBe('jump'); // (he missed the edge)
     hero.pos.y = 2.95; runs(0.1); expect(h.now).toBe(null); hero.pos.y = 0.05; expect(until(h, 40)).toBe(-1);
   });
