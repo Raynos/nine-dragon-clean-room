@@ -94,14 +94,14 @@ const NONE = new KitPad();
 Object.defineProperty(Bare.prototype, 'hand', { get(this: Bare) { return this.use ?? this.pad; } });
 
 /** the whole of it, or a part, on the real runner. `times`: how long each beat took (s) */
-async function plays(how: Ways2, o: { at?: string; until?: string; secs?: number; stuck?: number; each?: (g: Bare, id: string, p: Playing, t: number) => void } = {}) {
+async function plays(how: Ways2, o: { at?: string; until?: string; secs?: number; /** and no further than this */ enough?: () => boolean; stuck?: number; each?: (g: Bare, id: string, p: Playing, t: number) => void } = {}) {
   const visit = new Visit(new City(null), null); const times: Record<string, number> = {}, counts: number[] = [], lost: string[] = []; let on: { id: string; g: Bare; p: Playing; act: () => void; t: number } | null = null; const all: Bare[] = [];
   const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: { place: Bare; fresh: boolean; tries: number }) => { const g = c.place; if (c.fresh) g.clean(); const p = await (mission.starts[b.id] as Beat)({ ...c, game: g } as unknown as Cue); on = { id: b.id, g, p, act: player(b.id, g, p, how), t: 0 }; const tick = p.tick.bind(p); return Object.assign(p, { tick: (dt: number) => { const is = tick(dt); return is === 'on' && g.fight.fighter.down && !g.hero.dead ? 'lost' as const : is; } }); }]));
   const run = new Run('m6', M6, { visit, starts: starts as never, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, async () => { const g = await Bare.open(id, visit); g.fight.fighter.grow(6, 2); all.push(g); return g as never; }])) });
   run.on((e) => { if (e.type === 'broken') throw e.error; if (e.type === 'lost') lost.push(e.id); });
   run.begin(o.at); let t = 0;
   let net = { id: '', left: alone(false) };
-  for (; t < (o.secs ?? 900) && !run.over && run.beat.id !== o.until; t += M.tick) {
+  for (; t < (o.secs ?? 900) && !run.over && run.beat.id !== o.until && !o.enough?.(); t += M.tick) {
     if (run.phase !== 'on') { await new Promise((r) => setTimeout(r)); run.tick(M.tick); continue; }
     const now = on!, { g, p } = now; now.act(); g.fight.shield = (p.hands ?? 'all') !== 'all'; g.fight.tick((p.hands ?? 'all') === 'none' ? NONE : g.hand, g.look); for (const e of [...g.extras] as { tick?(dt: number): void }[]) e.tick?.(M.tick);
     now.t += M.tick; times[now.id] = now.t; o.each?.(g, now.id, p, now.t); const c = (p as { count?: string }).count; if (c && counts.at(-1) !== Number(c)) counts.push(Number(c)); run.tick(M.tick);
@@ -124,16 +124,25 @@ describe('One More Cut', () => {
     expect(at).toEqual(['door terrace', 'race block', 'platform block', 'last-scene block', 'his-play terrace', 'supper terrace']); expect(r.times.door, 'a short walk to the door').toBeLessThan(8);
   });
   it('whoever leaves the table alone is told how long it has, gets a second chance at the edge, and hears why he lost it', { timeout: 100_000 }, async () => {
-    const said: string[] = []; let secs = 0, black: unknown = null;
-    await plays({ table: 'leaves' }, { at: 'open-room', until: 'one-stair', secs: 150, each: (g, _id, p, t) => { const q = p as Playing & { todo?: { text: string } | null; black?: string | true }; if (typeof q.black === 'string') black = q.black; if (black) return; if (q.todo?.text.includes('table')) { secs += M.tick; said.push(q.todo.text); } } });
+    const said: string[] = [], shares: number[] = []; let secs = 0, black: unknown = null;
+    await plays({ table: 'leaves' }, { at: 'open-room', until: 'one-stair', secs: 150, enough: () => black !== null, each: (_g, _id, p) => { const q = p as Playing & { todo?: { text: string; share?: number } | null; black?: string | true }; if (typeof q.black === 'string') black = q.black; if (black) return; if (q.todo?.text.includes('table')) { secs += M.tick; said.push(q.todo.text); shares.push(q.todo.share!); } } });
     expect(said[0]).toBe('Hold the table: 0:33'); expect(said).toContain('Last chance, hold the table: 0:20'); expect(black).toBe('The table slid over the edge'); expect(secs).toBeGreaterThan(50);
+    // (the bar runs out, is full once more, and runs out again)
+    expect(shares[0]).toBeGreaterThan(0.95); expect(shares.filter((v, i) => i > 0 && v > shares[i - 1]! + 0.5)).toHaveLength(1); expect(shares.at(-1)).toBeLessThan(0.05);
   });
-  it('in the falling house the goal is what holds him up, at its own place, and the way down only when it is open', { timeout: 200_000 }, async () => {
-    const goals = async (at: string, until: string): Promise<string[]> => { const said: string[] = []; await plays({}, { at, until, secs: 150, each: (_g, _id, p) => { const { todo, to } = p as Playing & { todo?: { text: string; at?: Vec } | null; to?: Vec | null }, text = todo?.text.replace(/: \d:\d\d$/, '') ?? 'down'; if (said.at(-1) !== text) said.push(text); if (todo?.at) expect(to).toEqual(todo.at); } }); return said; };
+  interface In { folds: Set<number>; trailed: boolean; tabled: boolean; peng: boolean; floor: number; part: string; cable: { state: string }; beam: object | null; beamT: number; jams: { open: boolean; section: string }[]; apart: { section(id: string): { moving: boolean } } }
+  const free: Record<string, (h: In) => boolean> = { fight: () => false, table: (h) => h.tabled && h.jams[0].open, doors: (h) => h.jams.every((j) => j.open), dust: (h) => h.floor < 0 || h.folds.has(h.floor), peng: (h) => h.peng, cable: (h) => h.floor !== 4 || h.cable.state === 'off', stair: (h) => h.trailed, old: (h) => !h.beam || h.beamT >= 1 };
+  const goals = async (at: string, until: string): Promise<string[]> => { const said: string[] = []; await plays({}, { at, until, secs: 170, each: (g, id, p) => {
+      const { todo, to, black } = p as Playing & { todo?: { text: string; at?: Vec } | null; to?: Vec | null; black?: unknown }, text = todo?.text.replace(/: \d:\d\d$/, '') ?? 'down', fall = Fall.of(g as unknown as Game, id as 'well', false), h = fall.house as unknown as In; if (black) return;
+      if (said.at(-1) !== text) said.push(text); if (todo) expect(to ?? undefined).toEqual(todo.at); else if (!(free[h.part]?.(h) ?? true)) throw new Error(`${h.part}: the way out is shown, and it is shut`);
+    } }); return said; };
+  // (two halves: each stays under two minutes)
+  it('no beat of the falling house shows the way out while something is still to be done there: down to the corridor\'s end', { timeout: 120_000 }, async () => {
     // (the stair was clear: nobody is behind the room's own door)
     expect((await goals('open-room', 'well')).slice(0, 3)).toEqual(['Beat the guards', 'Hold the table', 'down']);
-    const hall = await goals('corridor', 'one-stair'); for (const t of ['Cut the boards off the door', 'Beat the guards', 'Let them out first', 'Pick up Mrs Peng', 'Hit the switch past the cable']) expect(hall).toContain(t);
+    const hall = await goals('corridor', 'one-stair'); for (const t of ['Cut the boards off the door', 'Go into the dust', 'Beat the guards', 'Let them out first', 'Pick up Mrs Peng', 'Hit the switch past the cable']) expect(hall).toContain(t);
   });
+  it('and from the only stair to the street', { timeout: 120_000 }, async () => { expect(await goals('one-stair', 'old-floors')).toContain('More are coming'); expect(await goals('old-floors', 'theatre')).toContain('Stop the beam'); });
   it('the sign over her long thrust says to hold the blade up, for no tap of parry stops it', { timeout: 100_000 }, async () => {
     const said = new Set<string>(); await plays({ exchange: 'well' }, { at: 'exchange', until: 'free', secs: 60, each: ({ fight }) => { for (const { attack: a, foe } of fight.director.tells) if (a.id === 'cut' || a.id === 'long') said.add(`${a.id}: ${answer(fight, a, foe)?.[1]}`); } });
     expect([...said].sort()).toEqual(['cut: Parry', 'long: Hold']);

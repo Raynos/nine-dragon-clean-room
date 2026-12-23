@@ -110,7 +110,7 @@ function load(l: LoadSpec): Shape {
 }
 
 /** the house that is played now: what is drawn goes by it, and without one nothing is there */
-export const worn: { by: House | null; /** where the lens is */ eye?: Vec; /** the wallpaper and the furniture of the place that was made last */ papers?: (h: House | null) => void } = { by: null };
+export const worn: { by: House | null; /** where the lens is */ eye?: Vec; /** where the orange lamp stands: by what he has to do now, and by the way on once that is open */ way?: () => Vec; /** the wallpaper and the furniture of the place that was made last */ papers?: (h: House | null) => void } = { by: null };
 /** Lampshades on cords. Each is a weight: its hook goes with the ceiling, and it swings until it hangs straight again. So does the lamp that stands for the way on */
 class Swing {
   private readonly all = new Map<number, { x: number; z: number; vx: number; vz: number; at: Vec }>(); readonly way = new THREE.Vector3(); /** the lamp nearest to him, for a light that swings with it */ readonly near = new THREE.Vector3(); lit = false;
@@ -175,7 +175,7 @@ export function dress(real = painted()): { movers: Mover[]; sheets: Sheet[]; gro
   for (const [i, [x, z]] of ([[-0.75, 0], [0, -0.75], [0, 0.75], [0.75, 0]] as const).entries()) { const s = new Shape(); stand(s, 'stool', i % 2 ? 'wooden' : 'bamboo', [0, 0, 0], i * 40, [0.35, 0.35, 0.45], 70 + i); add(s, (h) => { if (h.part !== 'fight' && h.part !== 'table') return null; const q = h.apart.section('flat'); return { at: q.world({ x: h.tableX + x, y: 0, z }), rot: q.rot }; }); }
   // its lamps, and the one that stands for the way on
   for (let i = 0; i < LAMPS; i++) { const s = shade(i); out.push({ shape: s, at(_t, into) { if (!worn.by || !swing.place(i, into)) into.copy(AWAY); } }); }
-  const way = (shape: Shape, up: number, stands: boolean): void => { out.push({ shape, at(t, into) { const h = worn.by, l = h?.light; if (!h || !l || (stands && h.part === 'well')) { into.copy(AWAY); return; } const sway = 0.07 * Math.sin(t * 2.1), z = l.z + (h.part === 'fight' || h.part === 'table' ? 1.35 : 0.45); swing.way.set(l.x, l.y + 1.45, z); into.compose(P.set(l.x, l.y + up, z), Q.setFromEuler(E.set(0, 0, stands ? 0 : sway)), ONE); } }); };
+  const way = (shape: Shape, up: number, stands: boolean): void => { out.push({ shape, at(t, into) { const h = worn.by, l = h && (worn.way?.() ?? h.light); if (!h || !l || (stands && h.part === 'well')) { into.copy(AWAY); return; } const sway = 0.07 * Math.sin(t * 2.1), z = l.z + (h.part === 'fight' || h.part === 'table' ? 1.35 : 0.45); swing.way.set(l.x, l.y + 1.45, z); into.compose(P.set(l.x, l.y + up, z), Q.setFromEuler(E.set(0, 0, stands ? 0 : sway)), ONE); } }); };
   way(lantern(), 1.42, false); way(crook(), 0, true);
   return { movers: out, sheets, groups };
 }

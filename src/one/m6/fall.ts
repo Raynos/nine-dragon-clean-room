@@ -28,7 +28,7 @@ const PARTS: readonly Part[] = ['fight', 'table', 'down', 'well', 'doors', 'dust
 /** the part of the house with which each beat is over; the last one is over when he is out */
 const UNTIL: Readonly<Record<FallBeat, Part | null>> = { 'open-room': 'well', well: 'doors', corridor: 'stair', 'one-stair': 'seam', 'old-floors': null };
 /** what the house keeps to itself. The kit's owner brings a start at each part; until then it is set from here */
-interface Inside { part: Part; partT: number; stop: Vec; sent: number; lurches: number; trailed: boolean; family: boolean; peng: boolean; tabled: boolean; held: number; saved: number; inHall(x: number, floor: number, z: number): Vec; walkers: readonly unknown[]; cable: { state: string }; beam: { at: Vec } | null; beamT: number; bar: Parameters<Scene['fight']['phys']['world']['removeRigidBody']>[0] }
+interface Inside { part: Part; partT: number; stop: Vec; sent: number; lurches: number; trailed: boolean; family: boolean; peng: boolean; tabled: boolean; held: number; saved: number; folds: ReadonlySet<number>; inHall(x: number, floor: number, z: number): Vec; walkers: readonly unknown[]; cable: { state: string }; beam: { at: Vec } | null; beamT: number; bar: Parameters<Scene['fight']['phys']['world']['removeRigidBody']>[0] }
 const later = (a: Part, b: Part): boolean => PARTS.indexOf(a) >= PARTS.indexOf(b);
 
 export const yard = bouts[0].yard;
@@ -81,8 +81,8 @@ export class Fall implements Extra {
     game.put({ at: { x: 1, y: 50, z: 0 }, facing: -Math.PI / 2 }); this.house = new House(s, seed); this.free = carries(game, s);
     // the twelve behind the dresser are the ones who never got down the stair. If it was clear the room has a table and a kettle in it, and nobody
     const [dresser] = this.house.jams; if (stair === 'clear') { dresser.open = true; dresser.people = 0; } else dresser.people = COUNT.twelve;
-    settle(this.house, s, beat); this.was = this.house.part; game.cam.yaw = game.hero.facing + Math.PI + (beat === 'open-room' ? 0.32 : 0); /* (so that he does not stand before the four at their table) */ game.cam.pitch = -0.2; game.cam.cut();
-    this.tally = new Tally(stair); this.tally.settle(Tally.goal(this.house, stair)); game.extras.add(this); falls.set(game, this); worn.by = this.house; this.homes = new Homes(game); this.beside = new Beside(game, this.house);
+    settle(this.house, s, beat); this.was = this.house.part; game.cam.yaw = game.hero.facing + Math.PI + (beat === 'open-room' ? 0.32 : beat === 'corridor' ? -1 : 0); /* (so that he does not stand before the four at their table; and in the corridor straight behind him is the end wall, and the lens stood in it) */ game.cam.pitch = -0.2; game.cam.cut();
+    this.tally = new Tally(stair); this.tally.settle(Tally.goal(this.house, stair)); game.extras.add(this); falls.set(game, this); worn.by = this.house; worn.way = () => this.lamp; this.homes = new Homes(game); this.beside = new Beside(game, this.house);
   }
   /** the house of this place, as it stands; anew if a beat is begun again */
   static of(game: Game, beat: FallBeat, fresh: boolean): Fall { const f = falls.get(game); if (f && !fresh) return f; f?.stop(); return new Fall(game, beat); }
@@ -91,6 +91,12 @@ export class Fall implements Extra {
   private through(): void {
     const { game, house: { part } } = this, { hero } = game, p = hero.pos; if (!later(part, 'seam') || part === 'out' || !hero.grounded || p.y < 15.5 || p.z < 23.5) { this.lid = 0; return; }
     if ((this.lid += M.tick) < 0.4) return; this.lid = 0; const { stop } = this.house as unknown as Inside; game.sound('land_heavy'); game.put({ at: part === 'seam' || part === 'quiet' ? { x: 11.1, y: 13.1, z: 25 } : { ...stop }, facing: 0 });
+  }
+  /** Where the orange lamp stands ("Follow the orange! Light the door."): it used to stand on the floor that was still shut. Beside the thing, and never in his way to it */
+  get lamp(): Vec {
+    const { house: h } = this, own = h as unknown as Inside, { first } = this, flat = h.apart.section('flat'); if (h.part === 'fight' || (h.part === 'table' && !h.tabled)) return flat.world({ x: 7.4, y: 0, z: 0 });
+    if (first?.at && (h.part === 'table' || h.part === 'doors')) { const s = h.part === 'table' ? flat : h.apart.section('hall'), q = s.local(first.at); return s.world({ x: q.x + 1, y: q.y, z: q.z - Math.sign(q.z) * 1.1 }); }
+    return first?.at && (h.part === 'dust' || h.part === 'cable') ? first.at : h.part === 'peng' && first ? own.inHall(2.6, 3, -0.6) : h.light;
   }
   /** The table does not go over the first time it gets to the edge: it catches there for a while, and only after that is it lost. s left of that */
   private edge = 0; private caught = false;
@@ -138,14 +144,17 @@ export class Fall implements Extra {
     if (part === 'stair' && next.act.a.id === 'ram') this.calls('slide', next.act); else if (part === 'fight' && next.kind.name === 'Shield' && !next.act.a.heavy) this.calls('stop', next.act);
   }
   /** What holds him up here, and where. Without it the screen sent him to a floor that was not open yet, while the table slid away from him (or a door stood jammed) somewhere else */
-  get first(): { text: string; at?: Vec } | null {
+  get first(): { text: string; at?: Vec; /** how much of the time is left, 1 to 0: the bar under it */ share?: number } | null {
     const { house: h } = this, { part, floor } = h, own = h as unknown as Inside; if (part === 'fight') return { text: 'Beat the guards' };
-    if (part === 'table' && !h.tabled) { const last = this.edge > 0, secs = Math.max(0, Math.ceil(last ? this.edge : (EDGE.at - h.tableX) / EDGE.slides)); return { text: `${last ? 'Last chance, hold the table' : 'Hold the table'}: ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, at: h.below }; }
+    if (part === 'table' && !h.tabled) { const last = this.edge > 0, secs = Math.max(0, Math.ceil(last ? this.edge : (EDGE.at - h.tableX) / EDGE.slides)); return { text: `${last ? 'Last chance, hold the table' : 'Hold the table'}: ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, at: h.below, share: clamp(last ? this.edge / EDGE.lasts : (EDGE.at - h.tableX) / (EDGE.at - 3.6), 0, 1) }; }
     if (part === 'table' || part === 'doors') {
       const p = this.game.hero.pos, far = (q: Vec): number => Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z), doors = h.jams.filter((j) => !j.open && j.section === (part === 'table' ? 'flat' : 'hall')).map((j) => h.apart.section(j.section).world(j.at)).sort((a, b) => far(a) - far(b));
       return doors[0] ? { text: 'Cut the boards off the door', at: doors[0] } : null;
     }
     if ((part === 'dust' || part === 'stair') && h.up.length) return { text: 'Beat the guards' };
+    // (the floor by the far end opens when they are beaten, and they come when he is a few steps in; on the stair they come in lots)
+    if (part === 'dust' && floor >= 0 && !own.folds.has(floor)) return { text: 'Go into the dust', at: own.inHall(0, floor, 0) };
+    if (part === 'stair' && !own.trailed) return { text: 'More are coming' };
     // (the three before her crawl out past him first)
     if (part === 'peng' && !h.peng) return { text: own.walkers.length ? 'Let them out first' : 'Pick up Mrs Peng', at: own.inHall(1.2, 3, 1.1) };
     if (part === 'cable' && floor === 4 && own.cable.state !== 'off') return { text: 'Hit the switch past the cable', at: own.inHall(3, 4, 0) };
@@ -215,7 +224,7 @@ export function houseLamps(game: Game): void { const l = { swings: new THREE.Poi
 
 
 /** the old ladies' table: where in the flat it catches (m), how fast the house lets it slide (m/s, src/kit/bouts/house.ts), and how long it stays there (s) */
-const EDGE = { at: 6.5, slides: 0.09, lasts: 20 } as const, /** the reason stands on the black so long (s) */ SAID = 2.4;
+const EDGE = { /* (it stands at 3.6 to begin with) */ at: 6.5, slides: 0.09, lasts: 20 } as const, /** the reason stands on the black so long (s) */ SAID = 2.4;
 export const fall = (beat: FallBeat): Beat => async ({ game, fresh }) => {
   const f = Fall.of(game, beat, fresh), until = UNTIL[beat]; // (nobody sees the table without the four: it is dark until they are there, but not for ever)
   await Promise.race([f.homes.come, new Promise<void>((r) => { setTimeout(r, 9000); })]);
