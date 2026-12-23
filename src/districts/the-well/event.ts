@@ -11,6 +11,7 @@ import type { Vec } from '../../core/hook';
 import { clamp } from '../../core/rng';
 import { FEELS } from '../../faces/feel';
 import { OWN } from '../../foes/kinds';
+import type { Den } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import type { Outfit } from '../../hero/garments';
 import type { RGB } from '../../look/things/make';
@@ -29,7 +30,7 @@ import { type Tins, tins } from './tins';
 import { AT, RAD } from './where';
 
 /** `water`: s a can. `peace`: at so many it is theirs. `sign`: s the queues wait for him, and he for them. `far`: m from the tap, and so long (s), and he has given it up */
-export const TAP_RULES = { all: CANS * 2, water: 1.5, peace: 60, sign: 240, nears: { m: 9, s: 14 }, gone: { m: 60, s: 12 }, far: { m: 30, s: 8 }, /** s the man with the padlock needs */ lock: 11, reach: 2.6, /** m: nobody comes into being nearer to him */ appears: 28, ends: 9.2 } as const;
+export const TAP_RULES = { all: CANS * 2, water: 1.5, peace: 60, sign: 240, nears: { m: 9, s: 14 }, gone: { m: 60, s: 12 }, far: { m: 30, s: 8 }, /** s the man with the padlock needs */ lock: 14, reach: 2.6, /** m: nobody comes into being nearer to him */ appears: 28, ends: 9.2 } as const;
 /** who comes, and when: so many cans full. `lock`: one with a padlock, who minds nothing but the tap until he is struck */
 export const WAVES: readonly { at: number; men: readonly string[]; lock?: true; /** the men of the yard come first, if they stand there */ yard?: true }[] = [
   { at: 1, men: ['cleaver', 'runner', 'docker'], yard: true }, { at: 16, men: [], lock: true }, { at: 30, men: ['cleaver', 'docker'] }, { at: 44, men: ['runner'], lock: true }, { at: 53, men: ['cleaver', 'runner'], lock: true },
@@ -50,7 +51,7 @@ const YAW = (a: Vec, b: Vec): number => Math.atan2(b.x - a.x, b.z - a.z);
 
 type Phase = 'rest' | 'sign' | 'runs' | 'film' | 'after' | 'home';
 export class OneTap implements Staged {
-  phase: Phase = 'rest'; filled = 0; private t = 0; private near = 0; private gone = 0; private far = 0; private beat = 1; private readonly q: Queues; private readonly things: Record<string, THREE.Group> = {}; private readonly dens: string[] = []; private wave = 0; private sent = 0; private locks: { den: string; k: number; tick: number } | null = null; private peace = false; private over = false; private ended: How | null = null;
+  phase: Phase = 'rest'; filled = 0; private t = 0; private near = 0; private gone = 0; private far = 0; private beat = 1; private readonly q: Queues; private readonly things: Record<string, THREE.Group> = {}; private readonly dens: string[] = []; /** what the fight has of them: nobody in it wakes by himself once it is `passive` */ private readonly gangs = new Map<string, Den>(); private wave = 0; private sent = 0; private locks: { den: string; k: number; tick: number } | null = null; private peace = false; private over = false; private ended: How | null = null;
   private readonly rowAt = [0, 0]; private sound: Tins | null = null; private readonly away: (() => void)[] = []; private stage: 'none' | 'won' | 'lost' | 'left' | null = null; private readonly sits: Waiter[]; private readonly carries: Waiter[]; private step = 0; private film = false; private mending: 'no' | 'broken' = 'no'; /** the two who come when it is broken */ private last = ''; private clears = 0; private guests = false;
   private constructor(private readonly o: Zone, private readonly mends: () => void, private readonly props: Props, private readonly cast: Cast) {
     this.q = new Queues(onPhone() ? 5 : 8); this.sits = [new Waiter(0, 2), new Waiter(1, 5)]; this.carries = [new Waiter(0, 11), new Waiter(1, 12), new Waiter(0, 14)];
@@ -104,8 +105,8 @@ export class OneTap implements Staged {
   private from(): Vec { const { fight } = this.o, far = (p: Vec): number => Math.hypot(p.x - this.hero.x, p.z - this.hero.z), all = [...WAYS].sort((a, b) => Number(fight.seesAt(a)) - Number(fight.seesAt(b)) || WAYS.indexOf(a) - WAYS.indexOf(b)); return all.find((p) => far(p) > 10 && !fight.seesAt(p)) ?? [...WAYS].sort((a, b) => far(b) - far(a))[0]!; }
   private sends(men: readonly string[], lock: boolean): string {
     const { o } = this, id = `the-well.one-tap.${this.sent++}`, from = this.from(), to = YAW(from, TAP), side = { x: Math.cos(to), z: -Math.sin(to) }; this.dens.push(id);
-    o.fight.dens.add({ id, name: 'One Tap', level: clamp(o.haul.level, 4, 6), once: true, ...(lock ? { passive: true } : { coming: true }), box: { min: { x: TAP.x - 24, y: TAP.y - 2, z: TAP.z - 24 }, max: { x: TAP.x + 24, y: TAP.y + 3, z: TAP.z + 24 } },
-      foes: men.map((own, i) => { const d = (i - (men.length - 1) / 2) * 1.3, p = { x: from.x + side.x * d, y: from.y, z: from.z + side.z * d }; return { kind: 'cleaver_boy' as const, own: OWN[own]!, at: lock ? LOCKS : p, facing: lock ? TAPS.deg * RAD : to, ...(lock && { from: p }) }; }) }); return id;
+    const den: Den = { id, name: 'One Tap', level: clamp(o.haul.level, 4, 6), once: true, ...(lock ? { passive: true } : { coming: true }), box: { min: { x: TAP.x - 24, y: TAP.y - 2, z: TAP.z - 24 }, max: { x: TAP.x + 24, y: TAP.y + 3, z: TAP.z + 24 } },
+      foes: men.map((own, i) => { const d = (i - (men.length - 1) / 2) * 1.3, p = { x: from.x + side.x * d, y: from.y, z: from.z + side.z * d }; return { kind: 'cleaver_boy' as const, own: OWN[own]!, at: lock ? LOCKS : p, facing: lock ? TAPS.deg * RAD : to, ...(lock && { from: p }) }; }) }; this.gangs.set(id, den); o.fight.dens.add(den); return id;
   }
   private comes(w: (typeof WAVES)[number]): void {
     const { dens } = this.o.fight; if (w.yard && dens.of(YARD).some((f) => f.alive && !f.yielded)) dens.engage(YARD); else if (w.men.length) this.sends(w.men, false); if (w.lock && !this.locks) this.locks = { den: this.sends(['docker'], true), k: 0, tick: 0 };
@@ -137,7 +138,7 @@ export class OneTap implements Staged {
   }
   private sets(name: string, [deg, r]: readonly [number, number], note: number): void { const g = this.things[name]!, p = at(deg, r, 0.05); g.position.set(p.x, p.y, p.z); g.rotation.y = deg * RAD; this.tins?.tin(note, 0.3, Math.min(6, this.ears)); }
   /** the gang goes home: nobody has said that it is over, and everybody knows */
-  private yields(): void { for (const id of this.dens) for (const f of this.men(id)) f.leave(WAYS[1]!); for (const f of this.men(YARD)) if (f.awake) f.leave({ ...f.home }); this.clears = 14; }
+  private yields(): void { for (const id of this.dens) { this.gangs.get(id)!.passive = true; for (const f of this.men(id)) f.leave(WAYS[1]!); } for (const f of this.men(YARD)) if (f.awake) f.leave({ ...f.home }); this.clears = 14; }
   /** three pictures: her step over the line, his the other way, and from over the edge how the two streets become one */
   private lens(): Lens | null {
     const { t } = this, a = this.o.game.camera.aspect, up = (deg: number, r: number, y: number): Vec => at(deg, r, y); if (t < STEPS[B].t[0]) return shot(up(-69.4, 36.5 - t * 0.04, 0.95), up(-65.7, 35.3, 0.8), 40, a);

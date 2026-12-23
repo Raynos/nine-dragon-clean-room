@@ -28,7 +28,7 @@ const holds = async (w, secs, idle = false) => {
   const end = Date.now() + secs * 1000; let s = await now(w), locks = 0;
   while (s.phase === 'runs' && Date.now() < end) {
     if (s.lock && !idle && Math.hypot(s.lock.x - TAP[0], s.lock.z - TAP[1]) < 4) { locks++; await w.e.walk(s.lock.x, s.lock.z, 1.3, 4); await w.e.free(); for (let i = 0; i < 4; i++) { await w.p.mouse.down(); await w.wait(60); await w.p.mouse.up(); await w.wait(220); } }
-    else if (s.men) await w.e.fight(4); else if (Math.hypot(s.x - TX, s.z - TZ) > 3) { await w.e.walk(TX, TZ, 1.2, 5); await w.e.free(); } else await w.wait(200);
+    else if (s.men) await w.e.fight(3); else if (Math.hypot(s.x - TX, s.z - TZ) > 3) { await w.e.walk(TX, TZ, 1.2, 5); await w.e.free(); } else await w.wait(200);
     s = await now(w);
   }
   w.say(`   ${locks} times at the man with the padlock`, text(s)); return s;
