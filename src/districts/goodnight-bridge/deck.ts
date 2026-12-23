@@ -13,8 +13,11 @@ export const GRATES = [-3.05, 3.05] as const;
 export const fromBelow = (x: number): number => Math.max(.16, 1 - Math.max(0, Math.abs(x - SCREEN.x) - SCREEN.wide / 2) / 55);
 
 /** the plates, into the street's wet floor */
-/** under the hall's own lamps the same light went nearly white on both sides of a fight, so in there it is less than out in the gap */
-const dim = (x: number): number => (x > FRAMES[0]! ? .5 : 1);
+/** under the hall's own lamps the same light went nearly white on both sides of a fight, so in there it is a third of that out in the gap */
+const dim = (x: number): number => (x > FRAMES[0]! ? .32 : 1);
+/** the deck's paint beside a grating, for its three rows of points, from blue to the deck's own grey. What glows there glows in this colour, so in the hall it is
+ *  as blue but darker: its lamps light the paint as well, and a pale blue went white under them */
+const paint = (x: number, row: number): [number, number, number] => { const k = [1, .5, 0][row]!, to = x > FRAMES[0]! ? [.05, .2, .32] : [.2, .64, .94]; return [.5, .52, .52].map((own, i) => own + (to[i]! - own) * k) as [number, number, number]; };
 export function plates(wet: Shape): void {
   const r = dice(907), step = 2.8, n = Math.round((TO + .4 - DRAWN) / step), long = (TO + .4 - DRAWN) / n;
   const flat = (x0: number, x1: number, q0: number, q1: number, up: number, paint: Paint): void => wet.quad(spot(x0, q1, up), spot(x1, q1, up), spot(x1, q0, up), spot(x0, q0, up), paint, { u0: x0, v0: q0 });
@@ -30,7 +33,7 @@ export function plates(wet: Shape): void {
   }
   // the light that comes up through them lies on the plates to each side, and fades within 1.1 m
   for (const q of GRATES) for (const k of [-1, 1]) for (let x = DRAWN; x < TO; x += 2.4) {
-    const x1 = Math.min(TO + .4, x + 2.4), ids = [.38, .74, 1.5].map((o, i) => [x, x1].map((at) => { const l = fromBelow(at) * dim(x) * [.34, .13, 0][i]!; return wet.point(spot(at, q + k * o, .0165), [0, 1, 0], at, q + k * o, { ...PLATE, tint: [.5 - .3 * [1, .5, 0][i]!, .52 + .12 * [1, .5, 0][i]!, .52 + .42 * [1, .5, 0][i]!], wet: .6, grime: .5, glow: l }); }));
+    const x1 = Math.min(TO + .4, x + 2.4), ids = [.38, .74, 1.5].map((o, i) => [x, x1].map((at) => { const l = fromBelow(at) * dim(x) * [.34, .13, 0][i]!; return wet.point(spot(at, q + k * o, .0165), [0, 1, 0], at, q + k * o, { ...PLATE, tint: paint(x, i), wet: .6, grime: .5, glow: l }); }));
     for (let i = 0; i < 2; i++) { const [a, b] = ids[i]!, [c, d] = ids[i + 1]!; if (k > 0) { wet.tri(a!, c!, d!); wet.tri(a!, d!, b!); } else { wet.tri(a!, d!, c!); wet.tri(a!, b!, d!); } }
   }
 }
