@@ -8,6 +8,7 @@ import { card } from '../../../districts/kitchen-line/card';
 import { TOPS } from '../../../districts/kitchen-line/plan';
 import { OWN } from '../../../foes/kinds';
 import type { GridNav } from '../../../foes/nav';
+import { hairOf } from '../../../hero/cuts';
 import type { Outfit, RGB } from '../../../hero/garments';
 import { wade } from '../../../kit/flood';
 import type { Shape } from '../../../look/parts/shape';
@@ -29,8 +30,8 @@ const inside = (p: Vec): boolean => Math.hypot(p.x - C.x, p.z - C.z) < R && p.y 
 const HAIR: RGB = [0.014, 0.012, 0.012], INK: RGB = [0.028, 0.03, 0.036], SHOE: RGB = [0.02, 0.017, 0.015];
 const wears = (coat: RGB, hem: number, sleeve: number, hair: Outfit['hair'], more: Partial<Outfit> = {}): Outfit => ({ coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem, flare: 0.05, sleeve, sash: null, belt: null }, trousers: INK, boots: { col: SHOE, top: 1.1, sole: 0.014 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair, held: null, ...more });
 const ROLES: Readonly<Record<string, Role>> = {
-  'kettle-woman': { seed: 7012, params: { sex: 1, age: 55, height: 1.58, build: 0.3, muscle: 0.05, skin: 0.44, headScale: 1.03, face: { jawWidth: -0.3, fat: 0.35, brow: -0.4, eyeSize: 0.15, lips: 0.1, chin: -0.2 } }, outfit: wears([0.045, 0.085, 0.075], 0.62, 1.2, { col: [0.13, 0.125, 0.12], style: 'bun' }) },
-  kam: { seed: 7033, params: { sex: 0, age: 44, height: 1.72, build: -0.1, muscle: 0.35, skin: 0.48, face: { cheek: -0.2, brow: 0.1, eyeSize: 0.2, chin: -0.2 } }, outfit: wears([0.11, 0.095, 0.07], 0.3, 0.9, { col: HAIR, style: 'short', cut: 'parted' }) },
+  'kettle-woman': { seed: 7012, params: { sex: 1, age: 55, height: 1.58, build: 0.3, muscle: 0.05, skin: 0.44, headScale: 1.03, face: { jawWidth: -0.6, fat: 0.6, brow: -0.6, browTilt: -0.3, eyeSize: 0.3, lips: 0.35, chin: -0.4 } }, outfit: wears([0.045, 0.085, 0.075], 0.62, 1.2, hairOf('perm', 0.45)) },
+  kam: { seed: 7033, params: { sex: 0, age: 44, height: 1.72, build: -0.1, muscle: 0.35, skin: 0.48, face: { cheek: -0.2, brow: 0.1, eyeSize: 0.2, chin: -0.2 } }, outfit: wears([0.11, 0.095, 0.07], 0.86, 0.9, hairOf('side', 0.1)) },
   clerk: { seed: 7054, params: { sex: 0, age: 38, height: 1.7, build: -0.2, skin: 0.4 }, outfit: wears([0.04, 0.05, 0.07], 0.35, 1.85, { col: HAIR, style: 'short' }) },
 };
 

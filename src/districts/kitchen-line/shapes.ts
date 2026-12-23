@@ -1,6 +1,7 @@
 // Kitchen Line's shapes: the street kit's fronts on the city's own blocks (plan.ts), the homes over the gate, a cooks' yard where the walk is widest, and
 // what is solid of it. No picture is needed for it, so a worker draws it while he is still elsewhere (src/zone/city/shapes.ts); the rest is in look.ts.
 import type { Block } from '../../look/kit/block';
+import type { Paint } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import { streetShapes } from '../../look/street/look';
 import { plain } from '../../look/things/make';
@@ -28,7 +29,7 @@ function also(b: Block): void {
   const core = (x0: number, x1: number, z0: number, z1: number, y0: number, y1: number): void => { b.walls.box([x0, y0, z0], [x1, y1 - 0.21, z1], WALL, { skip: 'Yy' }); b.walls.box([x0 - 1.4, y1 - 0.2, z0 - 1.4], [x1 + 1.4, y1 + 0.02, z1 + 1.4], ROOF, { skip: 'y' }); };
   core(-161.2, -152.5, -16.3, -6.3, FOOT - 0.9, TOPS.low); core(-171.4, -164.1, 6, 16.6, FOOT - 0.1, TOPS.low); core(-172.8, -164.4, -17.7, -6.3, TOPS.homes, TOPS.low);
   core(-195, -187.7, 4.9, 16.6, FOOT - 0.1, TOPS.high); core(-195, -187.7, -18, -6.3, FOOT - 0.1, TOPS.high);
-  for (const [x, z, y] of [[-157, -12, TOPS.low], [-168.6, 10, TOPS.low], [-168.6, -12, TOPS.low], [-190.5, 10, TOPS.high], [-190.5, -12, TOPS.high]] as const) { b.draw('cistern', [x - 2, y, z + 2], 0, { seed: Math.round(-x) }); b.draw('aerial', [x + /* (there stands the round tank of a side story) */ (x === -168.6 && z < 0 ? 4.3 : 2.4), y, z - 3], 0, { seed: Math.round(-x) + 1 }); }
+  for (const [x, z, y] of [[-157, -12, TOPS.low], [-168.6, 10, TOPS.low], [-168.6, -12, TOPS.low], [-190.5, 10, TOPS.high], [-190.5, -12, TOPS.high]] as const) { b.draw('cistern', [x - 2, y, z + 2], 0, { seed: Math.round(-x) }); b.draw('aerial', [x + /* (there stands the round tank of a side story) */ (x === -168.6 && z < 0 ? -4.2 : 2.4), y, z - 3], 0, { seed: Math.round(-x) + 1 }); }
   // the cooks on the low roofs, right under the rails: from here the bowls go up to a train that has stopped
   for (const [x, z, turn, seed] of ROOFS) { const y = TOPS.low + 0.02; b.draw('stall', [x, y, z], turn, { seed, wide: 3, bare: true, out: 1.05 }); b.draw('awning', [x, y + 2.9, z], turn, { seed, wide: 3.6, reach: 2.3 }); b.walls.lamp({ at: [x + Math.sin(turn * RAD) * 0.9, y + 2.1, z + Math.cos(turn * RAD) * 0.9], colour: [1, 0.66, 0.34], power: 26, reach: 8, kind: 'lamp' }); b.draw('gas', [x + 2.1, y, z], turn, { seed }); b.draw('crates', [x - 2.2, y, z], turn + 8, { seed }); }
   for (const [i, [a, c]] of ([[[-171.6, 272.4, -7], [-171.6, 272.2, 6]], [[-166, 272.6, -7], [-159.6, 272.3, -7]], [[-164.8, 272.4, 5.4], [-154, 272.6, -6.6]]] as const).entries()) b.draw('lanterns', [...a], 0, { seed: 70 + i, to: [c[0] - a[0], c[1] - a[1], c[2] - a[2]], open: true });
@@ -64,6 +65,12 @@ function also(b: Block): void {
   }
   // light that reaches the ground: before the shops, in the gate, and in the lane under the rails
   for (const [x, y, z, power] of [[-157, 2.7, -20.2, 34], [-175, 2.7, 8, 34], [-175, 2.7, 13.6, 34], [-184.2, 2.7, 8, 30], [-184.2, 2.7, 13.6, 30], [-184.2, 2.7, -12, 30], [-168.6, 4.4, -14.6, 44], [-169.8, 4.4, -9.4, 44], [-174, 3.4, -3, 34], [-180, 3.4, -1.6, 34], [-162.4, 3.2, -27.4, 34], [-157, 3.2, -31.4, 34], [-152.6, 3.4, -41.6, 38], [-158, 3.2, -40, 34]] as const) b.walls.lamp({ at: [x, FOOT + y, z], colour: [1, 0.7, 0.4], power, reach: 11, kind: 'lamp' });
+  // two bulbs under an enamel shade: on a bracket over the stools by the noodle wall, and on a post by the round tank on the gate's roof
+  for (const [[x, y, z], [u, w], power] of BULBS) {
+    b.walls.tube([[x, y, z], [u, y + 0.12, w]], 0.022, RUST, 6); b.walls.tube([[u, y + 0.12, w], [u, y, w]], 0.05, RUST, 8, true); b.walls.tube([[u, y, w], [u, y - 0.08, w]], 0.19, SHADE, 12, true); b.walls.tube([[u, y - 0.18, w], [u, y - 0.08, w]], 0.055, { scan: 'plain', tint: [1, 0.74, 0.42], glow: 0.9 }, 7, true);
+    b.walls.lamp({ at: [u, y - 0.3, w], colour: [1, 0.72, 0.42], power, reach: 11, kind: 'lamp' });
+  }
+  b.walls.tube([[MAST[0], TOPS.low, MAST[1]], [MAST[0], TOPS.low + 3.35, MAST[1]]], 0.045, RUST, 7, true);
   // the last of the sky on the tall blocks' sides, which would else stand there black
   for (const [x, y, z] of [[-168.6, 261, 23], [-190.5, 262, 24], [-190.5, 278, 24], [-179, 268, 14], [-171, 262, -30], [-164, 266, -26], [-179, 264, -13], [-160, 264, 1], [-190, 263, 0], [-156, 262, -28]] as const) b.walls.lamp({ at: [x, y, z], colour: [0.86, 0.66, 0.72], power: 85, reach: 24, kind: 'lamp' });
   // (the two shop fronts glow by themselves, but throw no light on the street)
@@ -94,6 +101,10 @@ const LINE = plain([0.62, 0.31, 0.05], { grime: 0.75, wet: 0.3 });
  *  Four corners each, as Paving.quad takes them, and what stands on it: part, x, z, turn, seed */
 const BEYOND = [[[-147.2, -36.6], [-139.4, -39.2], [-132.2, -46.6], [-140.6, -57.4]], [[-132.2, -46.6], [-119, -62.6], [-126.4, -73.4], [-140.6, -57.4]], [[-119, -62.6], [-105.4, -76.6], [-111.6, -88], [-126.4, -73.4]], [[-139.5, -64], [-124.4, -75.6], [-128.6, -80], [-142, -79.6]], [[-150.6, -70.5], [-139.5, -64], [-142, -79.6], [-151.6, -78.6]]] as const;
 const LEFT = [['lampPost', -132.6, -50.6, 215, 6], ['lampPost', -121.8, -62.4, 215, 3], ['cart', -130.2, -54.4, 40, 14], ['crates', -134.4, -49.4, 45, 2], ['crates', -128.4, -55.8, 60, 5], ['gas', -133.2, -49.8, 0, 7], ['basket', -129.2, -56.9, 0, 12], ['carton', -127.2, -57.2, 20, 9], ['cistern', -124.6, -60, 45, 4], ['cistern', -126.4, -58.4, 45, 11], ['pot', -122.6, -61.4, 0, 6], ['crates', -138.8, -76.8, 0, 4], ['pot', -129.4, -77, 0, 9]] as const;
+const SHADE: Paint = { scan: 'metal-green', tint: [0.9, 1, 0.9], grime: 0.6, wet: 0.5 };
+/** the post by the tank on the gate's roof: x, z */ const MAST = [-171.6, -13.6] as const;
+/** a bracket's foot, where its lamp hangs (x, z), and how bright */
+const BULBS = [[[-169.5, FOOT + 2.9, 4.75], [-169.5, 2.9], 40], [[MAST[0], TOPS.low + 3.2, MAST[1]], [-169.9, -14.3], 60]] as const;
 /** lamp posts: x, z, turn, seed */
 const POSTS = [[-149.4, -47.4, 62, 6], [-139.6, -44.8, 200, 6], [-159.2, -21.9, -118, 3], [-154.6, -29.3, -125, 3], [-157.2, 3.8, 180, 5], [-186.2, 19.4, 130, 3]] as const;
 export const shapes: Shapes = () => {
@@ -110,6 +121,7 @@ export const shapes: Shapes = () => {
   for (const s of STANDS.slice(0, 4)) { const [x, , z] = at(s, 0.2, -2.1), h = s.turn * RAD / 2; stalls.push({ x, y: FOOT + 0.6, z, hx: 1.4, hy: 0.6, hz: 0.38, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }); }
   for (const [x, z] of TABLES) stalls.push({ x, y: FOOT + 0.4, z, hx: 0.36, hy: 0.4, hz: 0.36, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
   for (const [x, z] of POSTS) stalls.push({ x, y: FOOT + 1.6, z, hx: 0.14, hy: 1.6, hz: 0.14, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
+  stalls.push({ x: MAST[0], y: TOPS.low + 1.6, z: MAST[1], hx: 0.06, hy: 1.6, hz: 0.06, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
   // (the cooks on the roofs)
   for (const [x, z, turn] of ROOFS) { const h = turn * RAD / 2; stalls.push({ x: x + Math.sin(turn * RAD) * 0.5, y: TOPS.low + 0.52, z: z + Math.cos(turn * RAD) * 0.5, hx: 1.5, hy: 0.5, hz: 0.5, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }); }
   // and the cooks' houses, which the city doesn't have
