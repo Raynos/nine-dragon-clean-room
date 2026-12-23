@@ -6,7 +6,7 @@ import { expectedTier } from '../../src/combat/balance';
 import { open, type Bout } from '../../src/kit/bout';
 import { M } from '../../src/metrics';
 import { Collectors, COMERS, MOST } from '../../src/one/m9/collectors';
-import { AT, GATE, type GateEvent, WindingGate } from '../../src/one/m9/gate';
+import { AT, fence, GATE, type GateEvent, steelAt, WindingGate } from '../../src/one/m9/gate';
 import { type Does, SledgeRun } from '../../src/one/m9/ride';
 import { STREET, street } from '../../src/one/m9/street';
 
@@ -27,8 +27,8 @@ describe('the collectors', () => {
 });
 
 /** walks at 4.5 m/s, `slow` times as slowly, and waits so long before every new thing (s) */
-function winds(slow: number, waits: number) {
-  const said: { e: GateEvent; t: number }[] = [], g = new WindingGate((e) => said.push({ e, t: g.t })), p = { x: 0.6, y: 0, z: 9 }, dt = 1 / 60; let idle = waits, last = '';
+function winds(slow: number, waits: number, stands = 0) {
+  const said: { e: GateEvent; t: number }[] = [], g = new WindingGate((e) => said.push({ e, t: g.t })), p = { x: 0.6, y: 0, z: 9 }, dt = 1 / 60; let idle = waits, last = ''; for (let t = 0; t < stands; t += dt) g.tick(dt, p, false);
   const y = (z: number): number => (z > STREET.top ? 0 : Math.max(STREET.foot.y, ((STREET.top - z) / (STREET.top - STREET.foot.z)) * STREET.foot.y));
   for (let i = 0; i < 60 * 240 && !g.over; i++) {
     const to = g.bag === 'jammed' ? AT.bag : g.boy === 'missed' && g.lets ? AT.boy : g.boy === 'follows' ? { x: 0, z: 1.4 } : g.steel <= 0 && g.lets ? { x: 0, z: STREET.steel + 1 } : STREET.post, what = `${g.bag}${g.boy}${g.steel <= 0}`;
@@ -41,6 +41,15 @@ describe('the winding gate', () => {
   it('lets all nine out for a quick hand, and four for a slow one', () => {
     const quick = winds(1, 0.4), slow = winds(1.6, 9); console.log('GATE quick', quick.g.out, Math.round(quick.g.t), JSON.stringify(quick.said.filter((x) => x.e !== 'click').map((x) => [x.e, Math.round(x.t)])), '\nslow', slow.g.out, Math.round(slow.g.t), JSON.stringify(slow.said.filter((x) => x.e !== 'click').map((x) => [x.e, Math.round(x.t)])));
     expect(quick.g.over).toBe(true); expect(quick.g.out).toBe(GATE.people); expect(slow.g.over).toBe(true); expect(slow.g.out).toBeGreaterThanOrEqual(GATE.sure); expect(slow.g.out).toBeLessThan(GATE.people); expect(slow.g.out + slow.g.back).toBe(GATE.people);
+  });
+  it('is a race: who stands still loses people from the first quarter of a minute on, and before the steel is down only four are out', () => {
+    const outs = [0, 5, 14, 18, 25, 45].map((s) => winds(1, 0.4, s).g.out); console.log('GATE stands still', JSON.stringify(outs)); expect(outs.slice(0, 2)).toEqual([9, 9]); expect(outs[2]).toBeLessThan(9); expect(outs[3]).toBeLessThan(outs[2]!); expect(outs.slice(4)).toEqual([4, 4]);
+  });
+  it('drops its steel faster once it is at head height, and never lets it up', () => {
+    let was = steelAt(0); for (let t = 0.1; t < 60; t += 0.1) { const now = steelAt(t); expect(now).toBeLessThanOrEqual(was); was = now; } expect(steelAt(GATE.slow)).toBeCloseTo(GATE.shout, 5); expect(steelAt(GATE.slow + GATE.fast)).toBe(0); expect(steelAt(GATE.slow - 5) - steelAt(GATE.slow)).toBeLessThan(steelAt(GATE.slow) - steelAt(GATE.slow + 5));
+  });
+  it('has her tables stop who walks, from both sides, and not who jumps or goes round their end', () => {
+    const { z, to, thick } = STREET.tables; expect(fence({ x: 0, y: 0, z: z + 0.1 }, z + 1)).toBe(z + thick); expect(fence({ x: 0, y: 0, z: z + 0.1 }, z - 1)).toBe(z - thick); expect(fence({ x: 0, y: 0.8, z }, z + 1)).toBeNull(); expect(fence({ x: to + 0.4, y: 0, z }, z + 1)).toBeNull(); expect(to + 0.4 + 0.35).toBeLessThan(STREET.half);
   });
   it('closes its steel at the same time whatever he does', () => { const shut = (x: ReturnType<typeof winds>): number => x.said.find((s) => s.e === 'shut')!.t; expect(shut(winds(1, 0.4))).toBeCloseTo(shut(winds(1.6, 9)), 5); });
   it('jams once and misses the boy once, and nobody comes under it before it is at the knee', () => {

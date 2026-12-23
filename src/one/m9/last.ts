@@ -19,13 +19,13 @@ import { RAIN_TALKS } from '../m4/folk';
 import { headed, shot as framed, Standing } from '../standing';
 import { Collectors } from './collectors';
 import { COMPANY, COMPANY_LIFT, Goes, rider } from './company';
-import { AT, GATE as RULES, WindingGate } from './gate';
+import { AT, fence, GATE as RULES, WindingGate } from './gate';
 import { inChest as keys, type At } from '../../foes/clips/key';
 import { MORE } from '../../hero/anim/blows';
 import { M } from '../../metrics';
 import { CLOCK, lights, ROOM, setClock } from './room';
 import { lady, stateOf } from './staged';
-import { CANDLES, FAR, FLOORS, GATE, HANDLE, LIT, NIGHT, NIGHTS, STEEL, STREET } from './street';
+import { CANDLES, FAR, FLOORS, GATE, HANDLE, LIT, NIGHT, NIGHTS, STEEL, STREET, TABLES } from './street';
 
 /** one turn of the handle, 0 to 3: his right hand goes round with it, his left lies on the wall */
 const turn = (t: number): At => { const a = (t / 3) * Math.PI * 2; return { t, hand: [-0.06 - Math.sin(a) * 0.24, -0.16 + Math.cos(a) * 0.26, 0.42], to: [0, 0.2, 1], trunk: [-6 - Math.sin(a) * 8, 6 - Math.cos(a) * 5, 14 - Math.cos(a) * 9, 0], hips: [-0.02 - Math.sin(a) * 0.03, 0.08 - Math.cos(a) * 0.04, 0.02], off: [0.3, 0.02, 0.4] }; };
@@ -87,7 +87,7 @@ function dark(game: Game, yes: boolean, where = 0): void {
   if (yes) game.light.blackout(); else game.light.reset(); const far = game.scene.getObjectByName(FAR); if (far) (far as THREE.InstancedMesh).count = yes ? 0 : 1240; const floors = game.scene.getObjectByName(FLOORS) as THREE.InstancedMesh | undefined; if (floors) floors.count = yes ? LIT : 0; const sky = game.scene.getObjectByName(NIGHT) as THREE.Mesh | undefined; if (sky) (sky.material as THREE.MeshBasicNodeMaterial).color.setHex(yes ? NIGHTS.dark : NIGHTS.lit); CANDLES.forEach((n, i) => { const l = game.scene.getObjectByName(n) as THREE.PointLight | undefined; if (l) l.intensity = yes && i === where ? [16, 7][i]! : 0; });
 }
 
-/** What he said to the forty in mission 7. (The page answers only for its own mission so far; asked for as 'm7/forty'. Until then: as ever) */
+/** What he said to the forty in mission 7. (Nothing chosen, as with ?at=: as ever) */
 const forty = (game: Game): 'wave' | 'home' => (game.chose('m7/forty') === 'home' ? 'home' : 'wave');
 /** Down the last street, past the family, and through her collectors */
 export const stair: Beat = ({ game, fresh, tries }) => {
@@ -120,23 +120,24 @@ export const stair: Beat = ({ game, fresh, tries }) => {
 export const gate: Beat = ({ game }) => {
   game.put('house'); dark(game, true); const people = state(game).people, { hero, scene } = game, steel = scene.getObjectByName(STEEL), crank = scene.getObjectByName(HANDLE), left: One[] = []; people?.shows('gate'); if (crank) crank.visible = true; let hush: (() => void) | null = null;
   const nine = people?.nine ?? [], boy = nine[RULES.people - 1], bag = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.5, 0.3), new THREE.MeshStandardNodeMaterial({ color: 0x5b4630, roughness: 0.95 })); bag.position.set(AT.bag.x, -40, STREET.gate); bag.castShadow = true; scene.add(bag);
-  const away = (p: One): void => { p.walks([V(p.pos.x * 0.6, 0, 1.2), V(hash2(left.length, 2) * 3 - 0.5, 0, 4.5 + left.length * 0.75)], 2); left.push(p); };
+  const away = (p: One): void => { p.walks([V(p.pos.x * 0.6, 0, 1.2), V(hash2(left.length, 2) * 3 - 0.5, 0, 3.4 + left.length * 0.5)], 2); left.push(p); };
   const rules = new WindingGate((e) => {
     if (e === 'click') game.sound('clack', STREET.post); else if (e === 'jams') { bag.position.y = 0.35; game.sound('hit_metal', AT.bag); } else if (e === 'cut') { bag.position.y = -40; game.sound('cloth', AT.bag); }
     else if (e === 'out') { const next = nine.find((p) => p !== boy && !left.includes(p)); if (rules.boy === 'out' && !left.includes(boy)) away(boy); else if (next) away(next); }
     else if (e === 'missed') { boy?.put(AT.boy, 0); } else if (e === 'boy') game.sound('yes', AT.boy);
     else if (e === 'shout') { game.cue('steel-at-head-height'); const rest = nine.filter((p) => !left.includes(p) && !(p === boy && rules.boy === 'follows')); rest.slice(Math.max(0, RULES.sure - rules.out)).forEach((p, i) => p.walks([V(p.pos.x, 0, STREET.foot.z - 1), V(-1 + (i % 4) * 0.7, 0, STREET.steel - 6)], 3.4)); }
-    else if (e === 'shut') game.sound('land_heavy', V(0, STREET.foot.y, STREET.steel));
+    else if (e === 'link') game.sound('step_metal', V(0, STREET.foot.y + 1, STREET.steel)); else if (e === 'shut') game.sound('land_heavy', V(0, STREET.foot.y, STREET.steel));
   });
+  const tables = scene.getObjectByName(TABLES); if (tables) tables.position.y = 0; let side = hero.pos.z;
   let winds = 0; const words = { wind: 'Wind', cut: 'Cut the bag free', boy: 'Take him along', hand: 'Lay your hand on it' } as const; let laid = -1;
   const playing: Playing = {
-    get hands() { return laid >= 0 ? 'none' as const : 'walk' as const; }, get count() { return `Out ${rules.out}`; },
-    get prompt() { return laid < 0 && rules.can(hero.pos) === 'wind' ? { press: 'interact' as const, text: 'Wind', hold: RULES.turn, far: rules.turns % 1 } : null; },
+    get hands() { return laid >= 0 ? 'none' as const : 'walk' as const; }, get count() { return `Out ${rules.out} of ${RULES.people}`; },
+    get prompt() { return laid < 0 && hero.pos.z > STREET.tables.z && hero.pos.z < STREET.tables.z + 1.9 && hero.pos.x < STREET.tables.to ? { press: 'jump' as const, text: 'Jump' } : laid < 0 && rules.can(hero.pos) === 'wind' ? { press: 'interact' as const, text: 'Wind', hold: RULES.turn, far: rules.turns % 1 } : null; },
     use() { const what = rules.can(hero.pos); if (!what || what === 'wind' || laid >= 0) return null; const p = what === 'hand' ? V(hero.pos.x, STREET.foot.y + 1.3, STREET.steel) : what === 'cut' ? V(AT.bag.x, 1, AT.bag.z) : V(AT.boy.x, AT.boy.y + 1.3, AT.boy.z); return { at: p, word: words[what], press() { rules.press(hero.pos); if (what === 'hand') { laid = 0; hero.facing = Math.PI; hush = null; } } }; },
     tick(dt) {
       const holds = laid < 0 && game.hand.isHeld('interact') && rules.can(hero.pos) === 'wind'; winds = holds ? 0.25 : Math.max(0, winds - dt); rules.tick(dt, hero.pos, holds);
       // (to the handle, and his face to it; whoever walks lets go of it)
-      if (holds) { const k = Math.min(1, dt * 7); hero.pos.x += (STREET.post.x + 0.1 - hero.pos.x) * k; hero.pos.z += (STREET.gate + 0.86 - hero.pos.z) * k; hero.facing = Math.PI; } bars(game, rules.lets); gateAt(game, rules.high); if (crank) crank.rotation.z = -rules.turns * Math.PI * 2; if (steel) steel.position.y = STREET.foot.y + rules.steel;
+      if (holds) { const k = Math.min(1, dt * 7); hero.pos.x += (STREET.post.x + 0.1 - hero.pos.x) * k; hero.pos.z += (STREET.gate + 0.86 - hero.pos.z) * k; hero.facing = Math.PI; } bars(game, rules.lets); const stop = fence(hero.pos, side); if (stop === null) side = hero.pos.z; else hero.pos.z = stop; gateAt(game, rules.high); if (crank) crank.rotation.z = -rules.turns * Math.PI * 2; if (steel) steel.position.y = STREET.foot.y + rules.steel;
       if (rules.boy === 'follows' && boy) { const d = flat(boy.pos, hero.pos); if (d > 0.9) boy.walks([V(hero.pos.x, 0, hero.pos.z)], Math.min(4.6, 1 + d * 2.4)); }
       // (nobody walks through steel that is down)
       if (rules.steel < 1.9 && hero.pos.z < STREET.steel + 0.55 && hero.pos.y < STREET.foot.y + 1) hero.pos.z = STREET.steel + 0.55;
@@ -144,7 +145,7 @@ export const gate: Beat = ({ game }) => {
     },
     body: () => (winds > 0 && laid < 0 && Math.hypot(hero.vel.x, hero.vel.z) < 0.6 ? { pos: { x: hero.pos.x, y: hero.pos.y - M.bodySkin, z: hero.pos.z }, facing: Math.PI, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: false, action: null, blow: null, clip: null, /** (a stance and no clip: a clip would put his sword in his hand) */ stance: 'm9_winds' as never } : null),
     lens(): Lens | null { if (laid < 0) return null; const p = hero.pos, k = Math.min(1, laid / 4); return framed(V(p.x + 1.7 - 0.3 * k, p.y + 1.5, p.z + 1.3), V(p.x, p.y + 1.35, STREET.steel + 0.2), 40, game.camera.aspect); },
-    stop() { hush?.(); scene.remove(bag); if (crank) crank.visible = false; if (steel) steel.position.y = STREET.foot.y; },
+    stop() { hush?.(); if (tables) tables.position.y = -60; scene.remove(bag); if (crank) crank.visible = false; if (steel) steel.position.y = STREET.foot.y; },
   };
   return Object.assign(playing, { gate: rules });
 };

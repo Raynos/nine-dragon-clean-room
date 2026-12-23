@@ -16,7 +16,7 @@ const plain = (tint: [number, number, number], more: Partial<Paint> = {}): Paint
 const STEPS = 24, RISE = 0.17, RUN = 0.34;
 /** half the street's width and where it begins; the gate, its opening and the post one winds at; the stair's foot, and the steel door; her door; the balcony */
 export const STREET = {
-  half: 4, from: 24, gate: 0, open: 1.2, high: 2.3, post: V(1.75, 0, 0.75), top: -0.5, foot: V(0, -STEPS * RISE, -0.5 - STEPS * RUN), steel: -0.5 - STEPS * RUN - 6.5, tall: 3.2, door: V(-3.7, 0, 11), rail: V(0, 6, 40), family: V(-2.6, 0, 7.4),
+  half: 4, from: 24, gate: 0, open: 1.2, high: 2.3, post: V(1.75, 0, 0.75), top: -0.5, foot: V(0, -STEPS * RISE, -0.5 - STEPS * RUN), steel: -0.5 - STEPS * RUN - 6.5, tall: 3.2, door: V(-3.7, 0, 11), rail: V(0, 6, 40), family: V(-2.6, 0, 7.4), /** her tables on their sides across the street, from the left wall as far as x (m) */ tables: { z: 8.4, to: 3, high: 0.86, thick: 0.42 },
 } as const;
 /** what moves, by name; and the light of the candles, there from the first picture on and dark */
 export const GATE = 'the winding gate', HANDLE = 'the handle in its socket', STEEL = 'the steel door', CANDLES = ['the candles at the gate', 'the candles on the balcony'] as const;
@@ -33,6 +33,19 @@ function gate(): THREE.Group {
 function handle(): THREE.Group {
   const g = new THREE.Group(), steel = new THREE.MeshStandardNodeMaterial({ color: 0x8b8f90, roughness: 0.35, metalness: 0.9 }), wood = new THREE.MeshStandardNodeMaterial({ color: 0x5a3417, roughness: 0.6 });
   g.add(mesh(new THREE.BoxGeometry(0.035, 0.035, 0.22).translate(0, 0, 0.08), steel), mesh(new THREE.BoxGeometry(0.05, 0.36, 0.025).translate(0, 0.16, 0.19), steel), mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.16, 12).rotateX(Math.PI / 2).translate(0, 0.32, 0.28), wood)); g.name = HANDLE; g.position.set(STREET.post.x, 1.05, STREET.gate + 0.12); g.visible = false; return g;
+}
+/** Three of her tables, carried out and thrown over in the dark, with the cards that lay on them. Under the ground until then */
+export const TABLES = 'her tables on their sides';
+function tables(): THREE.Group {
+  const g = new THREE.Group(), { half: X, tables: { z, to, high: h } } = STREET, r = dice(41), cloth = new THREE.MeshStandardNodeMaterial({ color: 0x1f5a3c, roughness: 0.95 }), wood = new THREE.MeshStandardNodeMaterial({ color: 0x4a2814, roughness: 0.5 }), card = new THREE.MeshStandardNodeMaterial({ color: 0xd9cfb6, roughness: 0.7 }), w = (to + X) / 3;
+  for (let i = 0; i < 3; i++) {
+    const t = new THREE.Group(), long = w - 0.06; t.position.set(-X + w * (i + 0.5), 0, z + (r() - 0.5) * 0.16); t.rotation.y = (r() - 0.5) * 0.12;
+    t.add(mesh(new THREE.BoxGeometry(long, h, 0.05).translate(0, h / 2, 0), wood), mesh(new THREE.BoxGeometry(long - 0.16, h - 0.16, 0.02).translate(0, h / 2, 0.031), cloth));
+    for (const y of [0.03, h - 0.03]) t.add(mesh(new THREE.BoxGeometry(long, 0.06, 0.09).translate(0, y, 0.02), wood)); for (const x of [-1, 1]) t.add(mesh(new THREE.BoxGeometry(0.06, h, 0.09).translate(x * (long / 2 - 0.03), h / 2, 0.02), wood));
+    for (const x of [-1, 1]) for (const y of [0.1, h - 0.1]) t.add(mesh(new THREE.CylinderGeometry(0.028, 0.02, 0.62, 10).rotateX(-Math.PI / 2).translate(x * (long / 2 - 0.14), y, -0.33), wood)); g.add(t);
+  }
+  const cards = new THREE.InstancedMesh(new THREE.BoxGeometry(0.063, 0.002, 0.088), card, 26), m = new THREE.Matrix4(); for (let i = 0; i < 26; i++) cards.setMatrixAt(i, m.makeRotationY(r() * 6).setPosition(-X + 0.4 + r() * (to + X), 0.004 + i * 0.0002, z + 0.25 + r() * r() * 2.2)); cards.frustumCulled = false; cards.receiveShadow = true;
+  g.add(cards); g.name = TABLES; g.position.y = -60; return g;
 }
 function steelDoor(): THREE.Group {
   const g = new THREE.Group(), plate = new THREE.MeshStandardNodeMaterial({ color: 0x4d5357, roughness: 0.5, metalness: 0.7 }), warn = new THREE.MeshStandardNodeMaterial({ color: 0x9a7414, roughness: 0.7 }), w = 2 * STREET.half, h = STREET.tall;
@@ -92,7 +105,7 @@ export const street: BuildPlace = async () => {
   const water = mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2).translate(120, -41, 0), new THREE.MeshStandardNodeMaterial({ color: 0x05080b, roughness: 0.25 })); water.castShadow = false;
   return {
     look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, wet: 0.012, lights: { clock: 22.6, open: 0.3, faces: 1.7 },
-    things: [gate(), handle(), steelDoor(), companyLift(), night(), tower(), far(), water, light(CANDLES[0], V(-1.2, 1.3, 2)), light(CANDLES[1], V(-2.2, rail.y + 0.9, rail.z + 0.6))],
+    things: [gate(), handle(), tables(), steelDoor(), companyLift(), night(), tower(), far(), water, light(CANDLES[0], V(-1.2, 1.3, 2)), light(CANDLES[1], V(-2.2, rail.y + 0.9, rail.z + 0.6))],
     marks: { start: mark(0, 0, 21), gate: mark(0.6, 0, 6), house: mark(-3, 0, 11, Math.PI / 2), balcony: mark(0, rail.y, rail.z + 0.9), rail: mark(0, rail.y, rail.z - 1.9) }, box: { min: V(-X, foot.y - 0.5, steel), max: V(X, 2, Z) },
   };
 };
