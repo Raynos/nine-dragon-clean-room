@@ -25,7 +25,7 @@ export const ROOF = {
 export interface RoofLook {
   /** the hour of the sky (0 to 24) */ clock?: number; /** how deep the rain stands on it (m): 0 dry, M20 has a finger's depth, 0.02 */ water?: number;
   /** how many of the windows have a light, 0 to 1: the city above the middle line, and below it; and the strength of each */ upper?: readonly [lit: number, power: number]; lower?: readonly [lit: number, power: number]; /** candles in the lower half, 0 to 1 */ candles?: number;
-  /** what the clock over the door says */ says?: string; /** more for the light, by name (PlaceParts.lights) */ lights?: object; /** the lamps on the roof itself, 0 to 1 */ lamps?: number; /** more marks, by name */ marks?: Readonly<Record<string, Mark>>;
+  /** what the clock over the door says */ says?: string; /** more for the light, by name (PlaceParts.lights) */ lights?: object; /** the lamps on the roof itself, 0 to 1 */ lamps?: number; /** towards -x there are no slopes: one looks out over the edge of this valley into the next */ open?: boolean; /** more marks, by name */ marks?: Readonly<Record<string, Mark>>;
 }
 export interface Roof {
   /** the city's windows; `power` and `down` as in lit.ts */ readonly upper: Lit; readonly lower: Lit; readonly candles: Lit;
@@ -50,7 +50,7 @@ function valley(look: RoofLook): { mass: Shape; upper: Shape; lower: Shape; cand
   }
   // the slopes round the valley, higher than this roof: without them its low wall hid the city from every lens on it, and nobody saw it go dark and come back
   for (let i = 0; i < 150; i++) {
-    const a = ((i + 0.6 * die()) / 150) * Math.PI * 2 * 5, r = 176 + 24 * Math.floor(i / 30) + 12 * die(), w = 9 + 7 * die(), tall = -13 + (r - 176) * 0.4 + 9 * die(), turn = (a * 180) / Math.PI + 180 + 14 * (die() - 0.5), foot: V3 = [Math.sin(a) * r, 0, Math.cos(a) * r], k = r / 175;
+    const a = ((i + 0.6 * die()) / 150) * Math.PI * 2 * 5, r = 176 + 24 * Math.floor(i / 30) + 12 * die(), w = 9 + 7 * die(), tall = -13 + (r - 176) * 0.4 + 9 * die(), turn = (a * 180) / Math.PI + 180 + 14 * (die() - 0.5), foot: V3 = [Math.sin(a) * r, 0, Math.cos(a) * r], k = r / 175; if (look.open && foot[0] < -0.6 * r) continue;
     mass.at(foot, turn, () => mass.box([-w, -110, -6], [w, tall, 6], MASS, { skip: 'yz' })); for (let y = tall - 2.6 * k; y > -64; y -= 3.7 * k) for (let x = -w + 1.4; x < w - 1; x += 2.5 * k) if (die() < top * 0.8) upper.at(foot, turn, () => upper.quad([x - 0.62 * k, y, 6.05], [x + 0.62 * k, y, 6.05], [x + 0.62 * k, y + 1.5 * k, 6.05], [x - 0.62 * k, y + 1.5 * k, 6.05], HOT));
   }
   return { mass, upper, lower, candles };
