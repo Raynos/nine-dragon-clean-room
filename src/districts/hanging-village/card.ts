@@ -1,0 +1,21 @@
+// D16, the Hanging Village: wooden houses on a bare cliff, held by four ropes as thick as a man. There is no street here, only a path of planks before the
+// doors, and under the floors a second village for whoever dares to hang there. Bright, windy and quiet; the trade is rope, and Old Sze makes it.
+import type { Card } from '../../zone/city/district';
+import { GOLD, LANDINGS, ROW, floorOf } from './where';
+
+const spot = (x: number, y: number, z: number, degrees: number): { at: { x: number; y: number; z: number }; facing: number } => ({ at: { x, y: y + .05, z }, facing: degrees * Math.PI / 180 });
+export const card: Card = {
+  id: 'hanging-village', number: 16, name: 'Hanging Village',
+  box: { min: { x: -182, y: GOLD - 2, z: -152 }, max: { x: -168, y: 364, z: -86 } },
+  // the city's plain steps, planks, houses, props and washing under what is drawn here. They stay solid: he walks on the city's own floors
+  covers: [
+    { min: { x: -181, y: GOLD - 1.2, z: -149.4 }, max: { x: -171.5, y: 336.2, z: -131 } }, { min: { x: -181, y: 331.5, z: -134.5 }, max: { x: -171.5, y: 362.2, z: -121 } },
+    { min: { x: -184.5, y: 326.5, z: -124.6 }, max: { x: -171.2, y: 352, z: -88.3 } },
+    // the back yards at the cliff's foot
+    { min: { x: -177.6, y: GOLD - 1, z: -162 }, max: { x: -164.2, y: 331, z: -85.2 } }, { min: { x: -187, y: GOLD - 1, z: -92.8 }, max: { x: -174.3, y: GOLD + .3, z: -62 } },
+  ],
+  spots: {
+    foot: spot(-173.6, GOLD, -153.4, -22), path: spot(-175.9, ROW, -132.4, 0), work: spot(-174.9, ROW, -121, 0), doors: spot(-174, ROW, -110, 0), end: spot(-176.9, ROW, -91.5, 180),
+    second: spot(-175.7, floorOf(1), -121.4, 0), third: spot(-176, floorOf(2), -121.6, 0), view: spot(-175, LANDINGS[7]!.y, -123.8, 90),
+  },
+};
