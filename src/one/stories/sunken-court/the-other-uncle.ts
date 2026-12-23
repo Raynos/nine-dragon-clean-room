@@ -125,9 +125,9 @@ function sets(t: Tools, step: string | null): void {
   const before = step === null && !over && !late && t.o.visit.quests.open(t.quest), sit = before || step === 'jacket' || step === 'rope' || step === 'crowd' || step === 'court' || step === 'voice' || step === 'porch';
   it.high = it.to = over && !after ? HIGH.over : late ? HIGH.full : over ? HIGH.dry : step === 'voice' || step === 'court' ? HIGH.third : step === 'porch' ? HIGH.fourth : sit ? HIGH.third : HIGH.dry;
   if (sit) SEATED.forEach((_, i) => sits(t, i)); else it.open = it.opens = 0;
-  if (before || step === 'jacket' || step === 'rope') { const s = cast.put(TAI, { x: ZERO.x + .5, z: ZERO.z + .5, facing: WEST }); s.bears = 'nurses'; cast.put(ROPE, { x: ZERO.x + 1.1, z: ZERO.z - .75, facing: WEST - .5 }).bears = 'sack'; cast.put(WOMAN, { x: ZERO.x + 1.5, z: ZERO.z + 1.35, facing: WEST - 1 }).bears = 'hip'; for (const who of [ROPE, WOMAN]) cast.get(who).looks = () => cast.get(TAI).pos; }
+  if (before || step === 'jacket' || step === 'rope') { const s = cast.put(TAI, { x: ZERO.x + .5, y: Y, z: ZERO.z + .5, facing: WEST }); s.bears = 'nurses'; cast.put(ROPE, { x: ZERO.x + 1.1, y: Y, z: ZERO.z - .75, facing: WEST - .5 }).bears = 'sack'; cast.put(WOMAN, { x: ZERO.x + 1.5, y: Y, z: ZERO.z + 1.35, facing: WEST - 1 }).bears = 'hip'; for (const who of [ROPE, WOMAN]) cast.get(who).looks = () => cast.get(TAI).pos; }
   if (step === 'crowd') it.without.length = 0;
-  if (step === 'court') cast.put(TAI, { x: ZERO.x + LONG + .4, z: ZERO.z + .5, facing: SOUTH });
+  if (step === 'court') cast.put(TAI, { x: ZERO.x + LONG + .4, y: Y, z: ZERO.z + .5, facing: SOUTH });
   if (step === 'voice') cast.put(TAI, { ...RAIL, facing: SOUTH });
   // (come back to in the middle of it: the others are up, and she waits)
   if (step === 'porch') { it.open = it.opens = 0; SEATED.forEach((_, i) => { if (i) inRow(t, i); }); cast.put(voice ? TAI : BARE, { ...(voice ? TWO : FIVE), x: MID + .9, facing: SOUTH }); }
