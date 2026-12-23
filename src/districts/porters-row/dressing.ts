@@ -31,7 +31,8 @@ export function byHand(b: Block): void {
   // half way: where two loads are put down for a talk, a rack of poles at the railing, and the porters' water, which others sit on
   for (const [a, q, turn, cans] of [[-72.2, 2.5, 8, 0], [-79.8, 2.7, 4, 1], [-66.6, -5.3, 12, 1]] as const) b.at(spot(a, q, .03), east(a) + turn, () => yoke(b, { seed: Math.round(a * 5 + 990), cans: !!cans }));
   b.at(spot(-74.3, 3.35, .02), east(-74.3) + 180, () => poleRack(s, 1741, 11)); b.at(spot(-70.9, -5.2, .03), east(-70.9), () => sacks(b, { wide: 3, high: 5, seed: 1467 }));
-  // the road stops here
+  // the road stops here, under a lamp of its own
+  b.draw('lampPost', spot(-104.8, -8.2, .03), east(-104.8) + 90, { seed: 77, open: true }); s.lamp({ at: spot(-104.8, -7.4, 3.6), colour: [1, .72, .42], power: 90, reach: 14, kind: 'lamp' });
   b.draw('rail', spot(-109.9, 1.2), east(-109.9) + 90, { seed: 9, wide: 5.6 }); b.draw('rail', spot(-109.9, -5.6), east(-109.9) + 90, { seed: 10, wide: 7.6 });
   for (const [a, from, z, up] of [[-51.6, -8.3, -52.8, 8], [-60, -8.4, -61.4, 7.4], [-70.4, -8.3, -72, 9], [-82.4, -8.4, -80.6, 7.6], [-90, -8.5, -92.4, 8.6], [-99.4, -8.5, -101, 7.2]] as const) cord(spot(a, from, up), spot(z, 3.7, 4.6), 6, .8, 3);
   // over the place before the hall, from its piers to the railing
