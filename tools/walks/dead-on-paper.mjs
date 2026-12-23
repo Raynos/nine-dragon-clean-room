@@ -5,7 +5,7 @@ const ID = 'dead-on-paper', OUT = 58.7 * Math.PI / 180;
 /** along the shut house's front, and away from it (`at` of the story) */ const at = (u, v) => [-109.4 + u * Math.cos(OUT) + v * Math.sin(OUT), -25.7 - u * Math.sin(OUT) + v * Math.cos(OUT)];
 /** in the hall, by its own numbers */ const hall = (x, z) => [-108 + x, 30 + z];
 const HALL = 116, RUNGS = [-128.9, -6.5], HERS = at(0.05, 2.3), DOOR = at(0.62, 1.75), HATCH = at(0.85, 1.7);
-/** from the steps along the shelf to the court with the rungs */ const THERE = [[-105.4, -23.2], [-107, -17], [-111.5, -9.5], [-118, -5.5], [-124, -3.4], [-127, -4.4], RUNGS], BACK = [...THERE.slice(0, -1).reverse(), HERS];
+/** from the steps along the shelf to the court with the rungs */ const THERE = [[-105.4, -23.2], [-107, -17], [-111.5, -9.5], [-118, -5.9], /* (behind the tea counter, whose two ends make a corner) */ [-123.2, -5.3], [-127, -4.6], RUNGS], BACK = [...THERE.slice(0, -1).reverse(), HERS];
 const now = (w) => w.p.evaluate((id) => {
   const o = window.one, q = o.visit.quests, h = o.game.hero.pos, r = document.querySelector('.talk-reply'), text = [...document.querySelectorAll('[class*=talk], [class*=caption]')].filter((x) => x.getBoundingClientRect().width).map((x) => x.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)[0] ?? '', lamps = [];
   o.game.scene.traverse((m) => { if (m.material?.name === 'Lamp in a hand' && m.parent?.visible !== false && m.visible) { const e = m.matrixWorld.elements; if (Math.abs(e[13] - 117) < 2) lamps.push([+(e[12] + 108).toFixed(1), +(e[14] - 30).toFixed(1)]); } });
@@ -57,7 +57,7 @@ const wheel = async (w) => {
   await goes(w, 'to the hatch', [HATCH]); if (!(await use(w, 'Go down'))) return; let q = await near(w, 127); if (!w.check('he is in the cellar', Math.abs(q.y - 127) < .8, short(q))) return; await w.e.walk(-107.75, 19.6, .5, 6, { flat: true });
   if (!(await use(w, 'Turn the wheel', 8, 7000))) return; q = await till(w, (s) => s.done, 30); w.check('it turns by itself, and the son takes over', q.done, short(q)); await w.e.walk(-106.2, 21.1, .6, 6, { flat: true }); if (!(await use(w, 'Go up'))) return; q = await near(w, 110); w.check('and he is in the street again', Math.abs(q.y - 110) < .8, short(q));
 };
-const week = async (w) => { await w.again('a week later'); await w.put([at(0.4, 4.6)[0], 110.05, at(0.4, 4.6)[1]], w.WEST, 5000); let heard = ''; await goes(w, 'to the steps', [at(0.2, 2.6)], .7); await till(w, () => false, 9, (q) => { if (q.text && !heard.includes(q.text)) heard += ` ${q.text}`; }); w.say('   heard:', heard); w.check('she has something to say', heard.length > 10); };
+const week = async (w) => { /* (away from her as the page opens, or she has said it before anybody listens) */ await w.put([-124.8, 110.05, 14.5], w.WEST, 3000); await w.again('a week later'); await w.put([at(0.4, 4.6)[0], 110.05, at(0.4, 4.6)[1]], w.WEST, 5000); let heard = ''; await goes(w, 'to the steps', [at(0.2, 2.6)], .7); await till(w, () => false, 9, (q) => { if (q.text && !heard.includes(q.text)) heard += ` ${q.text}`; }); w.say('   heard:', heard); w.check('she has something to say', heard.length > 10); };
 
 export default [
   ['steps', 200, async (w) => { await w.open(); await steps(w); }], ['room', 90, room], ['sneaks', 260, sneaks], ['cards', 90, cards], ['fight', 330, fight], ['back', 130, asks('back', 1)], ['stamps', 70, stamps], ['week', 120, week],

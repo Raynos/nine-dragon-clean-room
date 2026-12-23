@@ -30,7 +30,7 @@ export default [
   ['ledge', 90, async (w) => {
     await w.put(at(-2.6, 7), face(180)); await goes(w, [[-3.6, 3], [2.8, -1.5], [3, -9], [2.4, -14], [2.4, -27.6]]);
     // (nobody comes through the shutter)
-    await w.p.keyboard.down('KeyW'); await w.wait(1500); await w.p.keyboard.up('KeyW'); const v = await w.is(); w.check('the shutter to the wall stair holds', own(v).s > -30.4, say(v)); await goes(w, [[2.4, -21.5], [2.2, -17], [-3.3, -17]]);
+    await w.p.keyboard.down('KeyW'); await w.wait(1500); await w.p.keyboard.up('KeyW'); const v = await w.is(); w.check('the way to the wall stair is open', own(v).s < -32, say(v)); await goes(w, [[2.4, -21.5], [2.2, -17], [-3.3, -17]]);
     // (where he is goes into the save once a second)
     await w.wait(1600); await w.again('in the arcade');
   }],

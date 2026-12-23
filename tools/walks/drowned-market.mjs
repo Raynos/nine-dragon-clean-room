@@ -46,5 +46,5 @@ export default [
       await w.wait(2600); const v = await w.is(); w.check(`his line takes him up to the ${what}`, v.y > 103 + high - .5 && v.hp > 0, w.text(v));
     }
   }],
-  ['again', 90, async (w) => { await w.put(at(0, 9, HALL), out(180), 4000); await w.again('in the hall'); }],
+  ['again', 90, async (w) => { /* (at a pillar, and not among the gang: whoever closes the page beside awake men is set 8 m clear of them) */ await w.put([114.7, 64.3, 120.6], out(180), 4000); await w.again('in the hall'); }],
 ];
