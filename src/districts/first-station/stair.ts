@@ -1,5 +1,5 @@
 // The stair behind the warm wall, up to the quay of the Black Streets. Its steps and the rock round it are the city's own and solid already; here they get their surfaces, a rail and
-// light. Nobody sees it before that street opens: until then the door in the warm wall is shut (warmDoor in hall.ts), and this is not built.
+// light.
 import { hash2 } from '../../core/rng';
 import { WARM } from '../../look/parts/parts';
 import type { Set4 } from '../../look/hall/build';
@@ -16,10 +16,10 @@ export const floorAt = (z: number): number => { for (const { z: a, y, n, rise } 
 export function stair(s: Set4): void {
   const seen = { ghost: true } as const, box = (a: V3, b: V3, paint: Paint): void => s.box(a[0], b[0], a[1], b[1], a[2], b[2], paint, seen);
   // the room at its foot
-  box([-61.5, F - 0.1, 8], [-54.5, F + 0.012, 14.4], TREAD); box([-61.8, F, 8], [-61.62, F + 3.3, 13.5], WALL); box([-54.38, F, 8], [-54.2, F + 3.3, 13.5], WALL); box([-61.8, F + 3.3, 8], [-54.2, F + 3.5, 13.5], ROCK);
+  box([-61.5, F - 0.1, 8], [-54.5, F + 0.012, 13.4], TREAD); box([X - HALF, F - 0.1, 13.4], [X + HALF, F + 0.012, 14.4], TREAD); box([-61.8, F, 8], [-61.62, F + 3.3, 13.5], WALL); box([-54.38, F, 8], [-54.2, F + 3.3, 13.5], WALL); box([-61.8, F + 3.3, 8], [-54.2, F + 3.5, 13.5], ROCK);
   for (const [a, b] of [[-61.8, X - TUBE], [X + TUBE, -54.2]] as const) box([a, F, 13.36], [b, F + 3.3, 13.5], WALL);
-  // (the back of the hall's wall, round the doorway)
-  for (const [a, b, y] of [[-61.8, -59.2, F], [-56.8, -54.2, F], [-59.2, -56.8, F + 2.6]] as const) box([a, y, 8.01], [b, F + 3.3, 8.09], WALL);
+  // (the back of the hall's wall, round the doorway: as thick as the city's rock stands out there, or that and two of its lamps looked through)
+  for (const [a, b, y] of [[-61.8, -59.2, F], [-56.8, -54.2, F], [-59.2, -56.8, F + 2.6]] as const) box([a, y, 8.01], [b, F + 3.3, 8.75], WALL);
   // both flights and the landing, a finger over the city's own
   for (const { z, y, n, rise } of FLIGHTS) for (let i = 0; i < n; i++) { const top = y + rise * (i + 1); box([X - HALF, top - rise - 0.02, z + 0.3 * i], [X + HALF, top + 0.008, z + 0.3 * (i + 1) + 0.03], { ...TREAD, tint: hash2(i, 5) > 0.7 ? [0.66, 0.6, 0.5] : TREAD.tint! }); }
   box([X - HALF, 9.9, 19.2], [X + HALF, 10.009, 21.2], TREAD); box([X - HALF, TOP - 0.1, 25.7], [X + HALF, TOP + 0.009, END], TREAD);
@@ -29,6 +29,10 @@ export function stair(s: Set4): void {
     for (const e of [-1, 1]) { const [p, q] = e < 0 ? [X - TUBE - 0.02, X - HALF] : [X + HALF, X + TUBE + 0.02]; box([p, low, z], [q, high, b], WALL); }
     box([X - TUBE, high, z], [X + TUBE, high + 0.25, b], ROCK);
   }
+  // the crossway at its head, from the quay's end into the rock
+  box([-66, TOP - 0.1, 40.2], [-56.8, TOP + 0.009, 42.6], TREAD); box([-66, TOP - 0.2, 42.56], [-56.8, TOP + 2.75, 42.7], WALL); box([-66, TOP - 0.2, 40.1], [X - TUBE, TOP + 2.75, 40.24], WALL); box([X + TUBE - 0.02, TOP - 0.2, 40.1], [X + TUBE + 0.12, TOP + 2.75, 42.7], WALL); box([-66, TOP + 2.75, 40.1], [X + TUBE, TOP + 3, 42.7], ROCK);
+  // (and beside its mouth a wall before the bare rock, at the quay's end)
+  box([-70.5, TOP - 1.2, 40.06], [-65.98, TOP + 0.009, 43.6], TREAD); box([-71, TOP - 0.9, 39.8], [-65.98, TOP + 9, 40.1], WALL); box([-66.1, TOP + 2.75, 40.3], [-65.9, TOP + 9, 43.6], WALL); box([-66.1, TOP - 0.2, 42.56], [-65.9, TOP + 9, 43.9], WALL);
   // (a pipe takes the hall's warmth up to the street; the rail is what his hand finds)
   const along = [8.4, 13.4, 14.4, 19.2, 21.2, 25.7, END], line = (x: number, up: number, r: number, paint: Paint): void => { s.shape.tube(along.map((z): V3 => [x, floorAt(z - 0.01) + up, z]), r, paint, 8); };
   line(X + HALF - 0.07, 2.52, 0.055, PIPE); line(X - HALF + 0.1, 0.95, 0.025, P.iron);

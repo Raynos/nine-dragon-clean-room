@@ -12,6 +12,7 @@ export const ABOVE: boolean = true;
 export const LOWER: Row = { up: 0, high: CEILING - FLOOR }, UPPER: Row = { up: 8, high: 5.4 };
 /** the middle of the lane before each pier, and how it is turned (city pieces d.black.<n>.-1.1.lane) */
 export const ARCHES: Readonly<Record<number, readonly [x: number, z: number, turn: number]>> = {
+  /* (upstream of the fourth there is no street of ours, only the quay under it) */ 0: [-68.989, 46.229, -80.272], 1: [-67.637, 54.114, -80.272], 2: [-66.321, 61.807, -79.133], 3: [-65.05, 69.311, -76.854],
   4: [-63.072, 76.425, -73.44], 5: [-60.457, 83.572, -71.16], 6: [-57.665, 91.266, -72.24], 7: [-54.728, 99.516, -76.68], 8: [-52.266, 108.239, -83.34], 9: [-52.2, 117.471, -90.56], 10: [-52.304, 126.797, -98.34], 11: [-54.04, 135.871, -106.68], 12: [-57.739, 144.017, -112.24], 13: [-61.361, 151.804, -115.68],
 };
 /** the street's bays, by the arch they come after */
@@ -38,10 +39,10 @@ export function sections({ from, to, out }: (typeof DECKS)[number]): { a: V3; b:
 export const CRATE = [10, 5.72, -3.35] as const;
 /** the shelf behind the cook on the deck, on the ninth bay: x of its middle, z, and how high its board lies */
 export const SHELF = { n: 9, x: 5.2, z: 4.2, high: 1.02 } as const;
-export const RAILS = [[[4, 3], [5, 3]], [[7, 5], [8, -0.95]], [[8, 1], [9, 0.5]], [[11, 3], [12, -0.8]], [[12, 0.75], [13, 2]]] as const, WAYS_IN = [[8, -0.95, 1], [12, -0.8, 0.75]] as const;
-/** Iron gates, locked: across both ends of this first street, from its back wall to its edge, and before the two landings. The streets behind them are not
+export const RAILS = [[[4, -1.7], [4, -0.55]], [[4, 1.1], [5, 3]], [[7, 5], [8, -0.95]], [[8, 1], [9, 0.5]], [[11, 3], [12, -0.8]], [[12, 0.75], [13, 2]]] as const, WAYS_IN = [[4, -0.55, 1.1], [8, -0.95, 1], [12, -0.8, 0.75]] as const;
+/** Iron gates, locked: across both ends of this first street, and before one landing. (Upstream the gate stands at the fourth pier, just past the stair down to the quay.) The streets behind them are not
  *  made yet. Each a line, from and to: arch, x, z */
-export const GATES = [[[4, 3.2, BACK], [4, 3.2, EDGE]], [[13, 1.9, BACK], [13, 1.9, EDGE]], ...WAYS_IN.slice(ABOVE ? 1 : 0).map(([n, a, b]) => [[n, a, EDGE - 0.06], [n, b, EDGE - 0.06]] as const)] as const;
+export const GATES = [[[4, -1.7, -1.02], [4, -1.7, EDGE]], [[13, 1.9, BACK], [13, 1.9, EDGE]], ...WAYS_IN.slice(ABOVE ? 2 : 1).map(([n, a, b]) => [[n, a, EDGE - 0.06], [n, b, EDGE - 0.06]] as const)] as const;
 /** The same for the street above: at both its ends, before the second well, and in the wells: the way down from the first street, and the way on up from the second */
 export const UP_RAILS = [[[4, 3], [8, -0.95]], [[8, 1], [12, -0.8]], [[12, 0.75], [13, 2]]] as const;
 /** (climb.ts says whether the well is open to the lid) */
@@ -56,6 +57,10 @@ export const SHUT: readonly (readonly [V3, V3])[] = [
 export const GORGE = { min: { x: -128, y: 11.45, z: 41 }, max: { x: -40, y: 63.9, z: 247 } };
 /** The city's boards over the joints between two bays, 14 cm high: hidden here with everything of the city's, but solid, so that he walked on air. The floor under them is ours (street.ts, `solidsOf`) */
 export const BUMPS = [FLOOR, FLOOR + UPPER.up].map((y) => ({ min: { x: -68, y: y - 0.05, z: 82 }, max: { x: -44, y: y + 0.25, z: 153 } }));
+/** The quay under the first street, 0.95 m over the river, from the stair at the fourth arch upstream to the passage into the First Station (first-station/stair.ts): how much lower than the street, and the two boxes he may be in there, the stair's and its own */
+export const QUAY = 12.7 - FLOOR, DOWN_THERE = [{ min: { x: -70, y: 11, z: 74 }, max: { x: -58, y: 21, z: 87 } }, { min: { x: -72.5, y: 11, z: 40 }, max: { x: -56.5, y: 17.3, z: 80 } }] as const;
+/** a thin pole of the city's on the turn of that stair: nobody sees it in here, and it stood in everybody's way */
+export const POLE = { min: { x: -63.6, y: 15.3, z: 84.55 }, max: { x: -63.3, y: 17.9, z: 84.9 } } as const;
 export const BOX = { min: { x: -66, y: 10.5, z: 77 }, max: { x: -40, y: ABOVE ? 31.6 : 27, z: 158 } };
 
 /** Forty doors: two at the back of each bay, one in each of its sides, one in the pier's front. Their numbers run downstream */

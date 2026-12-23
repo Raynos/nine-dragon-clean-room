@@ -7,7 +7,7 @@ import { CLIMB, ROWS, climbSolids } from './climb';
 import { patch } from './homes';
 import { rail } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { ABOVE, ARCHES, BACK, BAYS, CRATE, DECKS, EDGE, FLOOR, FRONTS, LOWER, PIER, PROUD, RAILS, SHELF, SHUT, UPPER, UP_RAILS, WATER, between, city, sections, turnOf, type Row } from './where';
+import { ABOVE, ARCHES, BACK, BAYS, CRATE, DECKS, EDGE, FLOOR, FRONTS, LOWER, PIER, PROUD, QUAY, RAILS, SHELF, SHUT, UPPER, UP_RAILS, WATER, between, city, sections, turnOf, type Row } from './where';
 
 const p = (scan: string, tint: V3, wet: number, grime: number): Paint => ({ scan, tint, wet, grime });
 const STONE = p('paving-granite', [0.66, 0.68, 0.74], 0.95, 0.5), SLAB = p('concrete-stained', [0.64, 0.7, 0.8], 0.6, 1), WOOD = p('wood-planks', [1.25, 1.05, 0.85], 0.55, 0.6), BEAM = p('wood-dark', [0.9, 0.75, 0.6], 0.4, 0.8), WHITE: Paint = { scan: 'concrete-plain', tint: [2, 1.98, 1.9], wet: 0.3, grime: 0.15 }, UNDER = p('concrete-dark', [0.85, 0.85, 0.85], 0.5, 1);
@@ -74,6 +74,20 @@ export function kitchen(s: Shape): void {
     for (const q of [-0.15, 0, 0.15]) for (let i = 0; i < 6; i++) { const y = (k: number): number => 2.28 + k * 0.045, w = (k: number): number => q + Math.sin(k * 1.05 + q * 6) * 0.03; s.quad([w(i) - 0.014, y(i), -0.159], [w(i) + 0.014, y(i), -0.159], [w(i + 1) + 0.014, y(i + 1), -0.159], [w(i + 1) - 0.014, y(i + 1), -0.159], CREAM, { normal: [0, 0, 1] }); }
   });
 }
+/** the gap between the lane and the landings of the stair at the fourth arch, on the street and down on the quay: arch, x, z of its middle */
+const SILL = [4, 0.28, 1.05] as const;
+export function sills(s: Shape): void { for (const by of [0, QUAY]) s.at(city(...SILL, by), turnOf(SILL[0]), () => s.box([-0.76, -0.2, -0.16], [0.76, 0.014, 0.16], SLAB, { bevel: 0.006 })); }
+/** On the stairwell's wall beside the railing, before the landing: a bowl with its steam, and an arrow down the stair to the quay. Whoever is hungry finds the station's hall without reading */
+export function hungry(s: Shape): void {
+  const CREAM: Paint = { scan: 'concrete-plain', tint: [1.5, 1.18, 0.72], grime: 0.6, wet: 0.2 }, half = Array.from({ length: 15 }, (_, i): [number, number] => { const a = Math.PI + (Math.PI * i) / 14; return [Math.cos(a) * 0.4, Math.sin(a) * 0.28]; });
+  // (the wall is the city's: its middle, its turn, and 0.15 m from that to its face)
+  s.at([-63.04, FLOOR + 2.55, 81.23], 110.1, () => {
+    const x = 1.55, z = 0.196; for (let i = 0; i < 5; i++) s.box([x - 0.62, -0.52 + i * 0.22, 0.15], [x + 1.2, -0.31 + i * 0.22, 0.185 + (i % 2) * 0.006], { scan: 'concrete-plain', tint: [0.42 - (i % 2) * 0.05, 0.1, 0.06], grime: 0.8, wet: 0.2 }, { bevel: 0.004 });
+    patch(s, x, 0.08, z, half, CREAM); patch(s, x, -0.23, z, [[-0.16, -0.04], [0.16, -0.04], [0.13, 0.06], [-0.13, 0.06]], CREAM);
+    for (const q of [-0.19, 0, 0.19]) for (let i = 0; i < 6; i++) { const w = (k: number): number => x + q + Math.sin(k * 1.1 + q * 7) * 0.035, y = (k: number): number => 0.15 + k * 0.055; s.quad([w(i) - 0.02, y(i), z], [w(i) + 0.02, y(i), z], [w(i + 1) + 0.02, y(i + 1), z], [w(i + 1) - 0.02, y(i + 1), z], CREAM, { normal: [0, 0, 1] }); }
+    patch(s, x + 0.78, 0.05, z, [[-0.3, 0.16], [0.09, -0.14], [0.16, -0.05], [-0.23, 0.25]], CREAM); patch(s, x + 0.78, 0.05, z, [[-0.02, -0.24], [0.33, -0.27], [0.24, 0.08]], CREAM);
+  });
+}
 /** Along the street above there is no iron any more: it was carried off, and somebody nailed boards to what posts were left, so that nobody walks over the edge in the dark */
 export function boarded(s: Shape): V3[][] {
   const lines = UP_RAILS.map(([[n, x], [m, y]]) => { const out = [city(n, x, EDGE - 0.06, UPPER.up)]; for (let k = n; k <= m; k++) for (const q of [-PIER, 6]) if ((k > n || q > x + 0.4) && (k < m || q < y - 0.4) && k <= 13) out.push(city(k, q, EDGE - 0.06, UPPER.up)); out.push(city(m, y, EDGE - 0.06, UPPER.up)); return out; });
@@ -116,7 +130,7 @@ export function solidsOf(): { ground: Solid[]; light: Yawed[] } {
   const rows = ABOVE ? [LOWER, UPPER] : [LOWER], fronts = rows.flatMap(({ up: by, high }) => FRONTS.map((f) => yawed([f.at[0] - Math.sin(f.turn * Math.PI / 180) * PROUD / 2, FLOOR + by + high / 2, f.at[2] - Math.cos(f.turn * Math.PI / 180) * PROUD / 2], f.turn, [f.wide / 2, high / 2, PROUD / 2])));
   const boards = DECKS.flatMap((d) => sections(d).map(({ a, b, c, d: e }) => { const o = between(e, c), i = between(a, b), mid = mix(i.mid, o.mid, 0.5), deep = Math.hypot(o.mid[0] - i.mid[0], o.mid[2] - i.mid[2]); return yawed(up(mid, -0.15), between(mix(a, e, 0.5), mix(b, c, 0.5)).turn, [Math.max(i.long, o.long) / 2 + 0.03, 0.15, deep / 2 + 0.05]); }));
   // (the city's slabs end with the bay, and between there and the next pier the paving had nothing under it: he fell through into the storey below)
-  const joint = (by: number): Yawed => yawed(city(8, 0.1, 1.05, by - 0.15), turnOf(8), [0.95, 0.15, 0.35]), deep = (EDGE - BACK) / 2, strip = (n: number, x: number, by: number): Yawed => yawed(city(n, x, (EDGE + BACK) / 2, by - 0.15), turnOf(n), [1.1, 0.15, deep + 0.05]), ends = Object.keys(ARCHES).map(Number).filter((n) => n >= 5).flatMap((n) => rows.flatMap(({ up: by }) => [strip(n, -PIER - 0.9, by), ...(n < 13 ? [strip(n, 6.9, by)] : [])]));
+  const joint = (by: number): Yawed => yawed(city(8, 0.1, 1.05, by - 0.15), turnOf(8), [0.95, 0.15, 0.35]), sill = (by: number): Yawed => yawed(city(...SILL, by - 0.15), turnOf(SILL[0]), [0.76, 0.15, 0.35]), deep = (EDGE - BACK) / 2, strip = (n: number, x: number, by: number): Yawed => yawed(city(n, x, (EDGE + BACK) / 2, by - 0.15), turnOf(n), [1.1, 0.15, deep + 0.05]), ends = Object.keys(ARCHES).map(Number).filter((n) => n >= 5).flatMap((n) => rows.flatMap(({ up: by }) => [strip(n, -PIER - 0.9, by), ...(n < 13 ? [strip(n, 6.9, by)] : [])]));
   // (and in the street above they are shallower than the paving: a strip along the back of each bay)
   const behind = ABOVE ? across().slice(0, -1).map((q, i): Yawed => { const { mid, long, turn } = between(q.back, across()[i + 1]!.back); return yawed(up(mid, UPPER.up - 0.15), turn, [long / 2 + 0.05, 0.15, 0.6]); }) : [];
   const lines: V3[][] = []; const none = { tube() {}, box() {}, quad() {}, at(_: V3, __: number, draw: () => void) { draw(); } } as unknown as Shape; lines.push(...railings(none));
@@ -124,5 +138,5 @@ export function solidsOf(): { ground: Solid[]; light: Yawed[] } {
   const wall = (a: V3, b: V3, high: number = HOLDS): Yawed => { const { mid, long, turn } = between(a, b); return yawed(up(mid, high / 2), turn, [long / 2 + 0.03, high / 2, 0.05]); };
   const rails = [...lines.flatMap((l) => l.slice(1).map((b, i) => wall(l[i]!, b))), ...SHUT.map(([a, b]) => wall(a, b, a[1] > FLOOR ? UPPER.high : 7.4)), ...(CLIMB ? climbSolids().walls : []), ...(ABOVE ? boarded(none) : []).flatMap((l) => l.slice(1).map((b, i) => wall(l[i]!, b, UPPER.high)))];
   const solid = (tone: 'wall' | 'floor') => ({ yaw, ...q }: Yawed): Solid => ({ ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) }, tone });
-  return { ground: [...fronts.map(solid('wall')), ...rails.map(solid('wall')), ...boards.map(solid('floor')), ...[...ends, ...behind, ...rows.map((r) => joint(r.up)), ...(CLIMB ? [...ROWS.map(joint), ...climbSolids().floors] : [])].map(solid('floor'))], light: [...fronts, ...boards] };
+  return { ground: [...fronts.map(solid('wall')), ...rails.map(solid('wall')), ...boards.map(solid('floor')), ...[...ends, ...behind, ...rows.map((r) => joint(r.up)), sill(0), sill(QUAY), ...(CLIMB ? [...ROWS.map(joint), ...climbSolids().floors] : [])].map(solid('floor'))], light: [...fronts, ...boards] };
 }

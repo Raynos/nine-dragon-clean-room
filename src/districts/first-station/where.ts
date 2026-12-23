@@ -31,8 +31,9 @@ export const WOOD = { min: { x: -69.1, y: 3.9, z: -59.6 }, max: { x: -36.9, y: 2
 export const STORES = { shut: [0, 1], z0: -43.2, z1: -31.4, x0: -59.4, x1: -56.6 } as const;
 /** the iron trunk along the switchboard's foot, where the wires go in: its top is a row of rivets */
 export const TRUNK = { x0: -56.82, x1: -56.36, top: 0.72, z0: -29.3, z1: -21.3 } as const;
-/** The door to the Black Streets. It opens once mission 12 is done and that street is open, never before: that people live here is the surprise of that mission. Then the city's own leaf in the doorway (x -59.2 to -56.8, z 8.1 to 8.4) goes into the card's `gone` */
-export const WARM_WALL_OPEN: boolean = false;
+/** The way to the Black Streets, open: through the warm wall, up the stair (stair.ts) and along their quay. The city's own leaf in the doorway is gone, and he may be on the stair (card.ts) */
+export const WARM_WALL_OPEN: boolean = true;
+export const LEAF = { min: { x: -59.3, y: 7, z: 8 }, max: { x: -56.7, y: 10, z: 8.5 } } as const, STAIR = { min: { x: -61.9, y: 6.9, z: 8 }, max: { x: -54.1, y: 16, z: 42.8 } } as const, CROSSWAY = { min: { x: -66.1, y: 12.3, z: 40.1 }, max: { x: -56.6, y: 16, z: 42.8 } } as const, /** the last of the quay before it, and the beam over its mouth */ QUAY_END = { min: { x: -70.7, y: 9.7, z: 39.9 }, max: { x: -56.4, y: 16.2, z: 44.8 } } as const;
 /** the drum the copper thieves wind the wire on, in the nave between two pillars: x, z */
 export const REEL = [-42, -52.4] as const;
 /** the big things on the floor, which stop him: middle x and z, half as wide, how high, half as deep. Stools, sacks, lockers, and the generator under its cover */
