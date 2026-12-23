@@ -4,7 +4,7 @@
 import type { Solid } from '../../core/place';
 import { rockface, rockLens, type Face } from '../../look/green/face';
 import type { Block, PartName } from '../../look/kit/block';
-import type { Paint, V3 } from '../../look/parts/shape';
+import type { Lamp, Paint, V3 } from '../../look/parts/shape';
 import { handSolids, hangByHand } from '../../look/street/by-hand';
 import { build, dress, facade } from '../../look/street/dress';
 import { streetShapes } from '../../look/street/look';
@@ -112,6 +112,13 @@ const HILL: Face = {
   foot: 192.5, lean: [-ALONG.out[0] * .059, -ALONG.out[1] * .059], low: 192, high: 250, seed: 61, open: ([x, , z], top) => top < 205 && spot(1, 0)[0] * ALONG.u[0] + spot(1, 0)[2] * ALONG.u[1] > x * ALONG.u[0] + z * ALONG.u[1],
 };
 
+/** The kit's two strong lamps over the middle of the way washed the theatre's wall in one flat orange. Here they are weaker and paler, and the small ones on the
+ *  wall itself brighter and shorter: a warm pool under each, and dark plaster between them */
+const pools = (lamps: readonly Lamp[]): Lamp[] => lamps.map((l): Lamp => {
+  if (l.power > 100) return { ...l, power: 40, colour: [1, .82, .64] };
+  const dx = l.at[0] - ALONG.at[0], dz = l.at[2] - ALONG.at[1], q = dx * ALONG.out[0] + dz * ALONG.out[1]; return l.power === 20 && l.reach === 7 && q < .8 ? { ...l, power: 34, reach: 5, colour: [1, .75, .5] } : l;
+});
+
 /** does the theatre lie there? The worker is told what is finished, as the page is */
 export const lies = (): boolean => settledBy().includes(card.after!.mission);
 export const planNow = (): StreetPlan => (lies() ? FALLEN_PLAN : TERRACE_PLAN);
@@ -125,5 +132,5 @@ export const shapes: Shapes = () => {
   }
   // (the houses, floors and rails are the city's: only what stands on the ground is added)
   const stands = [plan, ...MORE].flatMap((p) => handSolids(p.id)).map((q): Solid => ({ x: q.x, y: q.y, z: q.z, hx: q.hx, hy: q.hy, hz: q.hz, rot: { x: 0, y: Math.sin(q.yaw / 2), z: 0, w: Math.cos(q.yaw / 2) }, tone: 'wall' }));
-  return { look, lamps, prints, solids, ground: { solids: [...stands, ...roofSolids(), ...link(), ...well(), ...kerbs(), ...(down ? down.solids : [headSolid(), rail(), ...stoop()])] } };
+  return { look, lamps: down ? lamps : pools(lamps), prints, solids, ground: { solids: [...stands, ...roofSolids(), ...link(), ...well(), ...kerbs(), ...(down ? down.solids : [headSolid(), rail(), ...stoop()])] } };
 };

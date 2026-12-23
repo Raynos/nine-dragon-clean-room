@@ -23,6 +23,7 @@ import bin from './city/towers.bin?url';
 import list from './city/towers.json';
 import { drawHeap, HEAP, heapSolids } from './fallen';
 import { sign } from './signs';
+import { goldBird } from './door-gold';
 
 export const STAIR = {
   /** half the doorway and its height; how far the dry shelf goes */
@@ -70,14 +71,19 @@ export const FALLEN: StreetPlan = { ...PLAN, id: 'stair-fallen', fronts: PLAN.fr
 
 const RED: Paint = { scan: 'wood-planks', tint: [0.62, 0.05, 0.035], wet: 0.25, grime: 0.35 }, DARK: Paint = { scan: 'wood-dark', tint: [0.6, 0.4, 0.3], grime: 0.4 }, BRASS: Paint = { scan: 'plain', tint: [0.72, 0.47, 0.16], metal: 1, wet: 0.7 }, CARPET: Paint = { scan: 'plain', tint: [0.24, 0.012, 0.014], wet: 0 }, PLASTER: Paint = { scan: 'plaster-pink', tint: [0.62, 0.3, 0.24], grime: 0.5 };
 /** lacquer: the one red in the street that is meant to be seen from its foot */
-const LACQUER: Paint = { scan: 'wood-planks', tint: [1.75, 0.1, 0.07], wet: 0.45, grime: 0.12 }, PANEL: Paint = { ...LACQUER, tint: [1.4, 0.07, 0.05] };
+const LACQUER: Paint = { scan: 'wood-planks', tint: [1.75, 0.1, 0.07], wet: 0.45, grime: 0.12 }, PANEL: Paint = { ...LACQUER, tint: [1.4, 0.07, 0.05] }, /** the new leaves: a darker red, for the gold on it */ AGED: Paint = { ...LACQUER, tint: [1.05, 0.06, 0.055], grime: 0.25 };
 /** two leaves in one frame, its lower middle at the origin, 6 cm thick; `old`: carved panels and studs, or planks somebody has just painted */
 function door(old: boolean, s = new Shape(), sides: readonly number[] = [-1, 1]): Shape {
   const { half, high } = STAIR.door, w = half - 0.03, h = high - 0.04;
   for (const a of sides) {
-    const x0 = a < 0 ? -w : 0.006, x1 = a < 0 ? -0.006 : w; s.box([x0, 0.02, -0.03], [x1, h, 0.03], LACQUER, { bevel: 0.008 });
+    const x0 = a < 0 ? -w : 0.006, x1 = a < 0 ? -0.006 : w; s.box([x0, 0.02, -0.03], [x1, h, 0.03], old ? LACQUER : AGED, { bevel: 0.008 });
     if (old) for (const z of [-1, 1]) { for (const [y0, y1] of [[0.25, 1.05], [1.25, 2.05], [2.2, 2.65]] as const) s.box([x0 + 0.13, y0, z > 0 ? 0.028 : -0.05], [x1 - 0.13, y1, z > 0 ? 0.05 : -0.028], PANEL, { bevel: 0.012 }); for (let y = 0.12; y < h; y += 0.29) for (const x of [x0 + 0.06, x1 - 0.06]) s.box([x - 0.022, y - 0.022, z > 0 ? 0.03 : -0.05], [x + 0.022, y + 0.022, z > 0 ? 0.05 : -0.03], BRASS, { bevel: 0.009 }); }
-    else for (const y of [0.4, 1.5, 2.5]) s.box([x0 + 0.02, y - 0.07, -0.055], [x1 - 0.02, y + 0.07, -0.028], { ...LACQUER, tint: [2, 0.16, 0.1] }, { bevel: 0.006 });
+    else {
+      for (const y of [0.4, 1.5, 2.5]) s.box([x0 + 0.02, y - 0.07, -0.055], [x1 - 0.02, y + 0.07, -0.028], { ...LACQUER, tint: [2, 0.16, 0.1] }, { bevel: 0.006 });
+      // to the street: a foot worn dark, studs along the edges, and what the stage painter once put on it
+      s.box([x0 + 0.004, 0.02, 0.028], [x1 - 0.004, 0.17, 0.033], { ...LACQUER, tint: [0.42, 0.035, 0.03], grime: 0.8 }); goldBird(s, a, 0.034);
+      const stud = (x: number, y: number): void => s.box([x - 0.02, y - 0.02, 0.03], [x + 0.02, y + 0.02, 0.046], BRASS); for (let i = 0; i < 11; i++) stud(a * (w - 0.055), 0.12 + (h - 0.2) * i / 10); for (let i = 0; i < 4; i++) stud(a * (0.1 + (w - 0.3) * i / 3), h - 0.08);
+    }
     s.tube([[a * 0.1, 1.05, 0.05], [a * 0.1, 1.05, 0.1], [a * 0.1, 1.35, 0.1], [a * 0.1, 1.35, 0.05]], 0.013, BRASS, 8, true);
   }
   return s;
