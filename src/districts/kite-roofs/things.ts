@@ -6,6 +6,7 @@ import type { HangingVillageName } from '../../look/catalogue/hanging-village';
 import type { RoofName } from '../../look/catalogue/roofs';
 import type { KiteRoofsName } from '../../look/catalogue/kite-roofs';
 import type { PosterName } from '../../look/catalogue/posters';
+import { GUSTS } from './air';
 import { LOFTS } from './solid';
 import { ENGINE, HALL, LEGS, STREET, houseOf } from './where';
 
@@ -45,14 +46,18 @@ export const MADE: readonly { name: KiteRoofsName; at: readonly [number, number,
 ];
 /** on the engine house's bare foot: a painted crane to the south, and what is left of old posters on both sides of its door */
 export const PASTED: readonly { name: PosterName; at: readonly [number, number, number]; turn: number }[] = [
+  // (and a carp on the first house's bare side, over the window)
+  { name: 'painting-carp', at: [177.4, 398.7, houseOf('w1').z - houseOf('w1').hz - .07], turn: 180 },
   { name: 'painting-crane', at: [HALL.x, HALL.from + 2.6, HALL.z + HALL.hz + .015], turn: 0 },
   { name: 'masks-column', at: [HALL.x - HALL.hx - .01, HALL.from + 1.1, HALL.z - 3.15], turn: -90 }, { name: 'masks-scraps', at: [HALL.x - HALL.hx - .01, HALL.from + 1.5, HALL.z + 3.1], turn: -90 },
 ];
 /** as what one bumps into */
 export const bodies = (): Solid[] => [...THINGS, ...MADE].flatMap(({ at: [x, y, z], turn, body }) => { if (!body) return []; const [hx, hy, hz] = body, a = turn * Math.PI / 360; return [{ tone: 'wall', x, y: y + hy, z, hx, hy, hz, ...(turn && { rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }) }]; });
-/** as pictures, and the whirligigs' wheels, which the wind turns. The sets are fetched only when he comes near */
+/** the kites on the masts, by turns; each stands on its ribbon as on a tail */
+const FLOWN = ['kite-swallow', 'kite-goldfish', 'kite-hawk', 'kite-butterfly'] as const;
+/** as pictures, and what the wind turns or shakes: the whirligigs' wheels and the kites on the street's masts. The sets are fetched only when he comes near */
 export async function stood(): Promise<{ things: THREE.Object3D[]; draw(dt: number): void }> {
-  const [{ openRoofs }, { openHangingVillage }, { openPosters }, { openKiteRoofs, WHIRLS, WHIRL_AXLE }, { Green }] = await Promise.all([import('../../look/catalogue/roofs'), import('../../look/catalogue/hanging-village'), import('../../look/catalogue/posters'), import('../../look/catalogue/kite-roofs'), import('../../look/green/green')]), [roofs, village, posters, kites] = await Promise.all([openRoofs(), openHangingVillage(), openPosters(), openKiteRoofs()]), a = new Green(), b = new Green(), c = new Green(), d = new Green(), w = new Green();
+  const [{ openRoofs }, { openHangingVillage }, { openPosters }, { openKiteRoofs, WHIRLS, WHIRL_AXLE }, { Green }, { LONG, MAST, mastsOf, tipOf }] = await Promise.all([import('../../look/catalogue/roofs'), import('../../look/catalogue/hanging-village'), import('../../look/catalogue/posters'), import('../../look/catalogue/kite-roofs'), import('../../look/green/green'), import('./blown')]), [roofs, village, posters, kites] = await Promise.all([openRoofs(), openHangingVillage(), openPosters(), openKiteRoofs()]), a = new Green(), b = new Green(), c = new Green(), d = new Green(), w = new Green();
   for (const { set, name, at, turn } of THINGS) if (set === 'roofs') a.at([...at], turn, () => roofs.put(a, name as RoofName, { dirt: .5 })); else if (set === 'kites') d.at([...at], turn, () => kites.put(d, name as KiteRoofsName)); else b.at([...at], turn, () => village.put(b, name as HangingVillageName, { dirt: .5 }));
   for (const { name, at, turn } of PASTED) c.at([...at], turn, () => posters.put(c, name));
   for (const { name, at, turn } of MADE) d.at([...at], turn, () => kites.put(d, name));
@@ -60,5 +65,10 @@ export async function stood(): Promise<{ things: THREE.Object3D[]; draw(dt: numb
   w.at([0, -WHIRL_AXLE, 0], 0, () => kites.put(w, 'whirl-wheel')); const one = kites.mesh(w), wheels = THINGS.filter((t) => t.name === 'whirl-pole').flatMap(({ at, turn }) => WHIRLS.map(([x, y, z], i) => {
     const m = i || at !== THINGS.find((t) => t.name === 'whirl-pole')!.at ? one.clone() : one, q = turn * Math.PI / 180; m.rotation.order = 'YXZ'; m.rotation.y = q; m.position.set(at[0] + x * Math.cos(q) + z * Math.sin(q), at[1] + y + WHIRL_AXLE, at[2] - x * Math.sin(q) + z * Math.cos(q)); return m;
   }));
-  return { things: [roofs.mesh(a), village.mesh(b), posters.mesh(c), kites.mesh(d), ...wheels], draw(dt) { wheels.forEach((m, i) => { m.rotation.z += dt * (i % 2 ? -4.6 : 3.4); }); } };
+  const kinds = FLOWN.map((name) => { const g = new Green(); g.at([0, 0, 0], 0, () => kites.put(g, name)); return kites.mesh(g); }), used = new Set<THREE.Object3D>();
+  const flown = GUSTS.flatMap((g) => mastsOf(g)).flatMap((m, i) => { if (m.y !== STREET) return []; const k = kinds[i % kinds.length]!, mesh = used.has(k) ? k.clone() : k; used.add(k); mesh.scale.setScalar(1.45); return [{ m, i, mesh }]; }); let s = 0;
+  return { things: [roofs.mesh(a), village.mesh(b), posters.mesh(c), kites.mesh(d), ...wheels, ...flown.map((f) => f.mesh)], draw(dt) {
+    s += dt; for (const { m, i, mesh } of flown) { const [x, z] = tipOf(i, s, m.turn); mesh.position.set(m.x + x, m.y + MAST + LONG - .15, m.z + z); mesh.rotation.set(-.12, .15 + Math.sin(s * .7 + i) * .3, -x * .5); }
+    wheels.forEach((m, i) => { m.rotation.z += dt * (i % 2 ? -4.6 : 3.4); });
+  } };
 }

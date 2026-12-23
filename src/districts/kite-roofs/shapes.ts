@@ -89,6 +89,13 @@ function street(s: Shape): void {
     const x = a - HALF + .1; s.tube([[x, y, z], [x, y + 1.05, z]], .05, RED, 7, true); if (!door && !GUSTS.some((g) => g.x < 170 && Math.abs(g.z - z - 2) < g.r - .4)) for (const up of [.55, .98]) slack(s, [x, y + up, z], [c - HALF + .1, y + up, z + 2], .07, .02, ROPE, 5);
   }
 }
+/** scraps of paper the wind has left along both edges of the street */
+function litter(s: Shape): void {
+  for (let i = 0; i < 150; i++) {
+    const z = -178 + luck('scrap', i) * 79, edge = i % 2 ? -1 : 1, x = middle(z) + edge * (HALF - .2 - luck('scrap', i + 200) ** 2 * 1.1), a = luck('scrap', i + 400) * 6.28, w = .06 + luck('scrap', i + 600) * .09, y = STREET + .026, t = mod([[.62, .26, .2], [.3, .48, .4], [.7, .52, .25], [.7, .66, .55]] as const, i);
+    const p = (q: number, r: number): V3 => [x + Math.cos(a + q) * r, y + luck('scrap', i + q) * .012, z + Math.sin(a + q) * r]; s.quad(p(4.7, w), p(3.1, w * 1.5), p(1.5, w), p(0, w * 1.4), { scan: 'plain', tint: [t[0], t[1], t[2]], grime: .25 }, { normal: [0, 1, 0] });
+  }
+}
 /** the lanes and the yard behind the houses */
 function yard(s: Shape): void { for (let z = -170; z < -98; z += 4) for (let x = 174; x < 205; x += 4) if (!HOUSES.some((h) => x > h.x - h.hx && x + 4 < h.x + h.hx && z > h.z - h.hz && z + 4 < h.z + h.hz)) s.box([x === 174 ? Math.min(174, middle(z) + HALF - .3, middle(z + 4) + HALF - .3) : Math.max(x, middle(z) + HALF - 1), GROUND - .1, z], [Math.min(x + 4, 205), GROUND + .02, z + 4], { scan: 'paving-blocks', tint: [1.2, 1.12, .98], wet: .3, grime: .55 }, { skip: 'yxXzZ' }); }
 /** The net: ropes the thickness of a thumb on bamboo arms that stand out of the cliff */
@@ -128,7 +135,7 @@ export const shapes: Shapes = () => {
   const b = new Block({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
   HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); hall(roofs.walls);
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
-  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); lanterns(out); tower(out); engineLamp(out);
+  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); lanterns(out); tower(out); engineLamp(out);
   // the fence to the gardens: cane, as high as two men
   for (let z = -170; z <= -98; z += .34) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) out.tube([[204.98, GROUND + y, -170], [204.98, GROUND + y, -98]], .05, DARK, 5);
   const all = [b.walls, roofs.walls, ground, out];
