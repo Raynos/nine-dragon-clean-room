@@ -41,7 +41,7 @@ export const zone: Ground = {
     { id: 'kite-roofs.free-stair', name: 'The stair is free', text: 'Beat the gang at the bridge stair', of: 3, counts: from(TOLL), at: at(0, 0) },
     workOf('kite-roofs.kite', 'A kite for the engine', 'Fetch the kite from the seller', { kind: 'bring', take: { at: { x: SELLER.x - 1.3, y: STREET + .05, z: SELLER.z }, word: 'Take the kite' }, give: { at: card.spots.top!.at, word: 'Tie it on' }, to: 'Bring it up to the wind engine' }),
     { id: 'kite-roofs.cut-kites', name: 'Cut kites', text: 'Beat whoever cuts the kites down', of: 1, counts: (f) => f.den === GLASS && f.rank === 'elite', at: yard(0, 0) },
-    // (from the last post along the ridge, over the engine house and down the footbridge)
-    workOf('kite-roofs.warning', 'Wind from the north', 'Run the storm warning down the ridge', { kind: 'run', word: 'Start running', secs: 24, through: [...[...POSTS].reverse().map((p) => ({ x: p.x + 1.25, y: WALK + .05, z: p.z })), { ...SPAN[0]!, y: SPAN[0]!.y + .05 }, { ...SPAN.at(-1)!, y: SPAN.at(-1)!.y + .05 }] }),
+    // (from the last post along the ridge, off it on to the wind engine's slab and across, down the footbridge)
+    workOf('kite-roofs.warning', 'Wind from the north', 'Run the storm warning down the ridge', { kind: 'run', word: 'Start running', secs: 20, through: [...[...POSTS].reverse().map((p) => ({ x: p.x + 1.25, y: WALK + .05, z: p.z })), { ...SPAN[0]!, y: SPAN[0]!.y + .05 }, { ...SPAN.at(-1)!, y: SPAN.at(-1)!.y + .05 }] }),
   ],
 };

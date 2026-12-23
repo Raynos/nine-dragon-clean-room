@@ -8,7 +8,7 @@ const tasks = (w) => w.p.evaluate(() => (window.one.mmo.tasks ?? []).map((k) => 
 export default [
   ['arrive', 150, (w) => w.arrives('kite-roofs/stop')],
   ['tea', 25, (w) => w.counter([175.3, Y, -136.45], w.EAST, 'tea counter')],
-  ['tailor', 40, async (w) => { const was = await w.is(); await w.put([173.9, Y, -155.8], w.EAST, 1000); const v = await w.until((q) => q.use, 5); if (!w.check('the tailor serves him', !!v.use, w.text(v))) return; await w.key('KeyE'); await w.wait(1500); w.say('   it says:', await w.words()); await w.key('ArrowDown'); await w.key('Enter'); await w.wait(1200); await w.key('Enter'); await w.wait(5000); const is = await w.is(); w.check('he has bought a coat, and paid for it', is.coins < was.coins, `${was.coins}, now ${is.coins}`); await w.key('Escape'); await w.wait(500); }],
+  ['tailor', 40, async (w) => { const was = await w.is(); await w.put([173.9, Y, -155.8], w.EAST, 1000); const v = await w.until((q) => q.use, 5); if (!w.check('the tailor serves him', !!v.use, w.text(v))) return; await w.key('KeyE'); await w.wait(1500); w.say('   it says:', await w.words()); await w.key('ArrowDown'); await w.key('Enter'); await w.wait(1200); await w.key('Enter'); await w.wait(5000); const is = await w.is(); w.check('he has bought a coat, and paid for it', is.coins < was.coins, `${was.coins}, now ${is.coins}`); /* (the window shuts by itself: Escape would open the menu, and the game stands still) */ await w.wait(500); }],
   ['gang', 130, (w) => w.gang('kite-roofs.toll', [175, Y, -134], w.SOUTH, { men: 3 })],
   // the second contract is no fight: a kite from the seller on the street up to the wind engine, where only the wind or an iron takes him (here he is put there)
   ['kite', 60, async (w) => {
@@ -19,7 +19,7 @@ export default [
   ['cutters', 150, async (w) => { await well(w); await w.gang('kite-roofs.glass', [188, 395.1, -126.8], w.EAST, { men: 3 }); }],
   ['warning', 70, async (w) => {
     await w.put([186.3, 423.3, -220], w.NORTH, 1500); let v = await w.until((q) => q.use, 8); if (!w.check('he can start the run', v.use === 'Start running', `${w.text(v)}; ${await tasks(w)}`)) return; const was = v.coins; await w.key('KeyE'); await w.p.keyboard.down('ShiftLeft');
-    for (const [x, z] of [[182.3, -210], [180.7, -199], [180.3, -191], [179.9, -184], [179.8, -180], [175, -179.6], [174.8, -169.2], [184.75, -169.5], [188.1, -164.2], [191.4, -159], [194.8, -153.7], [198.3, -148]]) await w.e.walk(x, z, 1, 7, { flat: true });
+    for (const [x, z] of [[182.3, -210], [180.7, -199], [180.3, -191], [180, -184], [180.8, -180], [180.8, -176.6], [182.9, -171.6], [184.75, -169.5], [188.1, -164.2], [191.4, -159], [194.8, -153.7], [198.3, -148]]) await w.e.walk(x, z, 1, 7, { flat: true });
     await w.p.keyboard.up('ShiftLeft'); v = await w.until((q) => q.coins > was, 6); w.check('the warning is there in time, and paid', v.coins > was, `${w.text(v)}; ${was} to ${v.coins}; ${await tasks(w)}`);
   }],
   ['watch', 60, async (w) => { await well(w); await w.gang('kite-roofs.watch', [179.9, 423.3, -182.3], w.NORTH, { men: 2, pays: false }); }],
