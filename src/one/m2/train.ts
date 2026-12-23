@@ -52,7 +52,7 @@ export class TrainGame implements PlayedGame {
   private time = 0; private drag = 1; private scrape = 0; private lifts = 0; private swung = 0; /** the terminus's lamp over the two of them as they talk: it still swings from the stop, slower and slower */ private readonly bulb = new THREE.PointLight(0xffb870, 0, 11, 1.5); private ducked = 0; private readonly slid = { x: 0, z: 0 };
 
   private constructor(private readonly host: Host, readonly run: Run) {
-    const { fight, course } = run, phone = host.told.phone; this.fight = fight; this.hero = run.hero as Carrier; this.rides = run.rides; this.kit = new Kit(fight); this.cars = run.ride.cars.map(() => new THREE.Matrix4());
+    const { fight, course } = run, phone = host.told.phone; this.fight = fight; this.hero = run.hero as Carrier; this.rides = run.rides; this.kit = new Kit(fight, true); /* (up here it is steel against steel: no bow, so no button for one) */ this.cars = run.ride.cars.map(() => new THREE.Matrix4());
     const cam = this.cam = new SpringCamera(run.place.phys), framing = new Framing(cam, fight), { scene, sun, rim, rail } = this; feel(fight, cam); cam.riding = true;
     this.body = new HeroBody(fight); new MovesBody(this.body, run.moves); this.him = this.body.body; this.ducks();
     this.world = new Scenery(course); this.world.group.matrixAutoUpdate = false; this.contact = new Contact(fight); this.throws();
@@ -108,6 +108,8 @@ export class TrainGame implements PlayedGame {
 
   tick(p: Playing | null, still: boolean): void {
     const { run, fight, cam, host: { input } } = this; this.lensOf.before(); this.time += M.tick; input.rangedMode = false; fight.thumb = input.device === 'touch'; if (this.quiet) fight.shield = true;
+    // (nor does its key do anything: it would only break off the cut he is in)
+    input.consume('holster'); input.consume('nextRanged');
     run.tick(still || (p?.hands ?? 'all') === 'none' ? NONE : input, cam); fight.fighter.drawn = 'melee'; for (const e of [...this.extras]) e.tick?.(M.tick);
   }
   draw(dt: number, k: number, p: Playing | null): void {
