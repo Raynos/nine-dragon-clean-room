@@ -4,10 +4,11 @@ export const save = 'after-mission-6', as = { level: 10, coins: 100 };
 const Y = 64.1;
 /** the middle of the way (WAY in src/districts/river-bank/plan.ts), every other corner */
 const WAY = [[-43.8, -64], [-46.9, -56], [-50.2, -47.6], [-51.6, -43], [-51.6, -36], [-52, -33.3, .5], [-53.6, -32.2, .5], [-55.4, -28], [-54.2, -21], [-50.4, -15], [-49.9, -4], [-50.4, 8], [-49.8, 19], [-49.2, 28], [-51, 35], [-55.2, 40.4], [-55, 47], [-53.4, 54], [-52.6, 63], [-51.7, 71], [-51.4, 78.5], [-48.6, 88], [-45.7, 98], [-43.6, 104.4]];
-const go = async (w, what, way, y) => { for (const [i, [x, z, near = .7]] of way.entries()) { await w.e.walk(x, z, near, 14, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .6 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; ${w.text(v)}`); } const v = await w.is(); return w.check(what, y === undefined || Math.abs(v.y - y) < .4, w.text(v)); };
+const go = async (w, what, way, y) => { for (const [i, [x, z, near = .7]] of way.entries()) { await w.e.walk(x, z, near, 14, { flat: true }); /* (the shutter breakers stand beside the way) */ for (let k = 0; k < 3 && (await w.e.see())?.men.length; k++) { const r = await w.e.fight(70); w.say('   a fight on the way', JSON.stringify({ won: r.won, down: r.down, secs: r.secs, low: r.low })); if (r.down) break; await w.e.walk(x, z, near, 14, { flat: true }); } const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .6 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; ${w.text(v)}`); } const v = await w.is(); return w.check(what, y === undefined || Math.abs(v.y - y) < .4, w.text(v)); };
 /** through the workshop: from the foot of its steps up to its deck, and out into the street */
 const PASSAGE = [[-43.2, 107.3], [-46.4, 107.6], [-51, 108.2], [-56.5, 108.8]];
 export default [
+  ['shutters', 170, async (w) => { if (await w.arrives('riverside/stop')) await w.gang('river-bank.shutters', [-51.5, Y, 9.5], w.SOUTH, { men: 3, pays: false }); }],
   ['there', 170, async (w) => {
     if (!(await w.arrives('riverside/stop'))) return; await w.put([-61.4, Y, -70.6], w.NORTH, 1200);
     if (!(await go(w, 'over the southern bridge', [[-61, -73], [-59.2, -80.6], [-50, -82], [-41.2, -82], [-41.15, -80], [-41.6, -73]], 64))) return;
