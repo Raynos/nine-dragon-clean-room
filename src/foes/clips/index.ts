@@ -14,11 +14,12 @@ import { TSANG_CLIPS } from './tsang';
 import { SHEK_CLIPS } from './shek';
 import { LO_CLIPS } from './lo';
 import { STREET } from './street';
+import { SUNG_CLIPS } from './sung';
 import { WAITS } from './waits';
 import { WORKS } from './works';
 import { YIP_CLIPS } from './yip';
 
-const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS, ...SHEK_CLIPS, ...YIP_CLIPS, ...LO_CLIPS };
+const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS, ...SHEK_CLIPS, ...YIP_CLIPS, ...LO_CLIPS, ...SUNG_CLIPS };
 /** Whoever waits holds his blade with a straight wrist. Guns have an upper side, and what is round or nothing needs no easing */
 const GUNS = /^(toll|rifle|marksman|slinger|torch|grenade)_/;
 export const FOE_BLOWS: Readonly<Record<string, Blow>> = Object.fromEntries(Object.entries(ALL).map(([k, b]) => [k, b.loop && !GUNS.test(k) && !b.round && !b.empty ? { ...b, eases: true } : b]));
@@ -37,6 +38,8 @@ export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   yip: { rest: 'yip_points', blows: { thrust: 'spear_thrust', long: 'spear_thrust', shaft: 'yip_shaft' }, stances: { points: 'yip_points', gives: 'yip_gives', open: 'yip_open', pushes: 'yip_pushes', turned: 'yip_turned', knee: 'yip_knee', ball: 'yip_points' } },
   // (her rules: src/one/m10/lo.ts)
   lo: { rest: 'lo_holds', blows: { one: 'lo_one', two: 'lo_two', three: 'lo_three', edge: 'lo_edge', black: 'lo_black', flick: 'lo_flick', push: 'lo_push' }, again: { flick: 'lo_flick_back' }, stances: { lo_holds: 'lo_holds', lo_open: 'lo_open', lo_walks: 'lo_walks', lo_picks: 'lo_picks', lo_dips: 'lo_dips', lo_looks: 'lo_looks', lo_listens: 'lo_listens' } },
+  // (her rules: src/one/m9/sung.ts; which stroke it is, a lie or one of the three, she says herself)
+  sung: { rest: 'sung_rest', blows: { head: 'sung_head', arm: 'sung_arm', leg: 'sung_leg' }, stances: { sung_lie: 'sung_lie', sung_rest: 'sung_rest', sung_open: 'sung_open', sung_fooled: 'sung_fooled', sung_offers: 'sung_offers', sung_pays: 'sung_pays', sung_hop: 'sung_hop', sung_catch: 'sung_catch' } },
   tollgun: { rest: 'toll_shot', calm: ['toll_leans'], blows: { toll: 'toll_shot', club: 'toll_club' } },
   rifle: { rest: 'rifle_burst', blows: { burst: 'rifle_burst', butt: 'rifle_butt' } },
   marksman: { rest: 'marksman_shot', blows: { shot: 'marksman_shot' } },
@@ -68,6 +71,7 @@ export const THEIRS: Readonly<Record<string, readonly { id: string; wind: number
   sergeant: [{ id: 'over', wind: 1.1, recover: 1, reach: 2.7, lunge: 0.9 }, { id: 'flat', wind: 0.9, recover: 0.8, reach: 2.6, lunge: 0.7 }],
   yip: [{ id: 'thrust', wind: 0.8, recover: 0.6, reach: 4 }, { id: 'long', wind: 1, recover: 0.9, reach: 4.4, lunge: 1.4 }, { id: 'shaft', wind: 0.8, recover: 0.8, reach: 2.6 }],
   lo: [{ id: 'one', wind: 0.62, recover: 0.2, reach: 2.4, lunge: 1.5 }, { id: 'two', wind: 0.4, recover: 0.2, reach: 2.4, lunge: 1 }, { id: 'three', wind: 0.46, recover: 0.4, reach: 2.4, lunge: 1 }, { id: 'edge', wind: 0.95, recover: 0.5, reach: 3, lunge: 2 }, { id: 'black', wind: 0.95, recover: 0.6, reach: 2.6, lunge: 3 }, { id: 'flick', wind: 0.4, recover: 0.12, reach: 2.5, lunge: 0.9 }, { id: 'push', wind: 0.85, recover: 0.7, reach: 2.6, lunge: 1.4 }],
+  sung: [...['head', 'arm', 'leg'].map((id) => ({ id, wind: 0.95, recover: 0.54, reach: 2.7, lunge: 0.5 }))],
   shek: [{ id: 'high', wind: 1.15, recover: 0.35, reach: 5 }, { id: 'low', wind: 1.15, recover: 0.35, reach: 5 }, { id: 'shoulder', wind: 0.75, recover: 0.6, reach: 1.9 }],
 };
 
