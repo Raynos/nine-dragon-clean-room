@@ -106,15 +106,16 @@ class Ward implements Extra {
   }
   /** a new night: everybody is where he begins */
   plays(trail: Trail | null): void { this.trail = trail; this.live.length = 0; this.laid.length = 0; if (trail) trail.hush.onEvent((e) => { if (e.type === 'noise') this.live.push({ at: e.at, far: e.far, covered: e.covered, t: 0 }); }); }
+  /** (in the game's time, not the picture's: the squeezes are counted by it) */ tick(dt: number): void { const { trail: w } = this; this.t = w ? w.hush.t : (this.t + dt) % HUSH.every; }
   draw(dt: number): void {
-    const { trail: w, m, c } = this; if (!w) { this.t = (this.t + dt) % HUSH.every; } else this.t = w.hush.t; const k = swell(this.t), click = w ? w.hush.click : this.t < 0.2;
+    const { trail: w, m, c } = this; const k = swell(this.t), click = w ? w.hush.click : this.t < 0.2;
     if (this.bellows) this.bellows.scale.y = 0.35 + 0.65 * k; this.air.emissiveIntensity = 0.05 + 0.75 * k * k;
     this.lamps.begin(); for (const a of MACHINES) this.lamps.add(m.makeScale(click ? 1.35 : 1, click ? 1.35 : 1, click ? 1.35 : 1).setPosition(a.x - Math.sign(a.x) * 0.31, 1.06, a.z + 0.2), click ? c.setRGB(0.15, 2.6, 0.8) : c.setRGB(0.03, 0.12, 0.2)); this.lamps.end();
     this.rings.begin(); for (let i = this.live.length - 1; i >= 0; i--) { const r = this.live[i]; if ((r.t += dt) > 0.8) { this.live.splice(i, 1); continue; } const u = r.t / 0.8, size = r.far * (1 - (1 - u) ** 2.2); this.rings.add(m.makeScale(size, 1, size).setPosition(r.at.x, Math.max(0, r.at.y) + 0.03, r.at.z), (r.covered || r.far < HUSH.walk ? c.setRGB(0.16, 0.22, 0.24) : c.setRGB(1.5, 0.22, 0.08)).multiplyScalar((1 - u) * (r.covered ? 0.6 : 1))); } this.rings.end();
     // her hand, down over the side of the bed, and the slipper under it: from beside the bed's foot on to the drop
     const s = w?.slipper ?? 0, ease = s * s * (3 - 2 * s), d = LAST, sx = d.x + 0.01, sz = d.z + 0.03 + 0.34 * (1 - ease); this.shoe.position.set(sx, 0.005, sz); this.shoe.rotation.y = 1.35 + 0.5 * (1 - ease); const st = this.old.st, on = w && w.hound.st !== 'away' ? 1 : 0, p = new THREE.Vector3(sx - 0.06, 0.24 + 0.16 * (1 - on), sz + 0.02).applyMatrix4(this.back);
     st.contact = { weight: Math.min(1, (st.contact?.weight ?? 0) + (on ? dt * 2.2 : -dt * 2.2)) }; if (st.contact.weight < 0) st.contact.weight = 0; if (st.contact.weight > 0) st.contact.right = { x: p.x, y: p.y, z: p.z, curl: 0.4 }; this.old.draw(dt);
-    if (this.lights) this.low.position.set(this.lights.x, this.lights.y, this.lights.z); this.low.intensity += ((this.lights ? 5 : on ? 3.2 : 0) - this.low.intensity) * Math.min(1, dt * 3);
+    if (this.lights) this.low.position.set(this.lights.x, this.lights.y, this.lights.z); this.low.intensity += ((this.lights ? 13 : on ? 3.2 : 0) - this.low.intensity) * Math.min(1, dt * 3);
     if (!w) { this.hound.draw([], dt); for (const b of this.beams) { b.light.intensity = 0; b.cone.visible = b.lamp.visible = false; } for (const g of this.guards) g.body.group.visible = false; return; }
     const h = w.hound, away = h.st === 'away'; this.hound.draw([{ x: h.pos.x, y: 0, z: h.pos.z, facing: h.facing, stance: h.st === 'stands' ? 'crouch' : 'ready', hidden: away }], dt);
     w.hush.watches.forEach((o, i) => {

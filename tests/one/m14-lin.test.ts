@@ -7,9 +7,10 @@ import { block } from '../../src/kit/grey';
 import { M } from '../../src/metrics';
 import { EVERY } from '../../src/kit/breath';
 import { SLEEP, Sleeper } from '../../src/one/m14/breath';
-import { LinFight, over, type LinEvent } from '../../src/one/m14/lin';
+import { LinFight, type LinEvent } from '../../src/one/m14/lin';
+import { player, TABLE, WHO, world, type Who } from './m14-player';
 
-const TABLE = { x: 0, z: 0, hx: 1.05, hz: 0.42 }, V = (x: number, z: number) => ({ x, y: 0, z });
+const V = (x: number, z: number) => ({ x, y: 0, z });
 const room = { id: 'lin', level: 14, yard: () => ({ solids: [block(-6, 6, -1, 0, -5.5, 5.5, 'floor'), block(-6, -5.5, 0, 3.4, -5.5, 5.5), block(5.5, 6, 0, 3.4, -5.5, 5.5), block(-6, 6, 0, 3.4, -5.5, -5), block(-6, 6, 0, 3.4, 5, 5.5), block(-1.05, 1.05, 0, 0.95, -0.42, 0.42)], spawn: V(0, 3.4), facing: Math.PI }) } as unknown as Bout;
 type Fight = Awaited<ReturnType<typeof bout>>;
 async function bout(seed: number, tries = 0) {
@@ -17,35 +18,6 @@ async function bout(seed: number, tries = 0) {
   const w = new LinFight(s.fight, { at: V(0, -1.5), table: TABLE, tries, on: (e) => told.push({ e: e.type, t }) });
   return { ...s, w, told, hand, look, rng: new Rng(seed), get t() { return t; }, step() { hand.now += M.tick; s.fight.tick(hand, look); w.tick(); t += M.tick; }, count: (e: LinEvent['type']) => told.filter((x) => x.e === e).length };
 }
-/** the stick, that way in the world */
-function world(b: Fight, x: number, z: number): void { const l = Math.hypot(x, z) || 1, c = Math.cos(b.look.yaw), s = Math.sin(b.look.yaw); b.hand.move.x = (c * x - s * z) / l; b.hand.move.y = (-s * x - c * z) / l; }
-/** round the table to where she is, and near enough */
-function up(b: Fight, near: number): void {
-  const p = b.hero.pos, f = b.w.foe.pos, d = Math.hypot(f.x - p.x, f.z - p.z); if (d < near && !over(TABLE, p, f)) return;
-  if (!over(TABLE, p, f, 0.35)) { world(b, f.x - p.x, f.z - p.z); return; } const r = Math.hypot(p.x / 1.9, p.z / 1.3), turn = Math.sign(p.x * f.z - p.z * f.x) || 1; world(b, -p.z * turn + (r < 1 ? p.x : 0), p.x * turn + (r < 1 ? p.z : 0));
-}
-interface Who { /** of her cuts he sees coming so many */ heeds: number; /** s until he uses an opening */ late: number; /** blows on the dead side until he turns it away; 99: never */ learns: number; /** he catches the sword */ catches: number; only?: boolean }
-function player(b: Fight, o: Who) {
-  const { rng, w, hand, hero } = b, seen = new Map<object, { does: 'ward' | 'dodge' | 'miss'; at: number }>(); let next = 0, soft = -1, turned = 0, falls = -1;
-  return () => {
-    const p = hero.pos, f = w.foe.pos, act = w.foe.act; b.look.yaw = Math.atan2(p.x - f.x, p.z - f.z); hand.move.x = hand.move.y = 0;
-    if (o.only) { up(b, 1.9); if (b.t > next) { hand.tap('attack'); next = b.t + 0.25; } return; }
-    if (w.less.falling !== null) { if (falls < 0) falls = b.t + (rng.next() < o.catches ? rng.range(0.2, 0.5) : 9); if (b.t > falls) hand.tap('attack'); return; }
-    if (w.less.lies) { world(b, w.less.lies.x - p.x, w.less.lies.z - p.z); return; }
-    if (act && !act.tell.struck) {
-      let q = seen.get(act); if (!q) { seen.set(act, (q = { does: rng.next() > o.heeds ? 'miss' : rng.next() < 0.75 ? 'ward' : 'dodge', at: rng.range(0.08, 0.2) })); if (w.less.open) turned++; }
-      const left = act.tell.strikeAt - b.fight.time, { open } = w.less;
-      if (q.does !== 'miss' && left < 0.45 && q.does === 'ward' && open && turned > o.learns) { const a = Math.atan2(f.x - p.x, f.z - p.z) + (open === 'left' ? 0.5 : -0.5); world(b, Math.sin(a), Math.cos(a)); }
-      if (q.does !== 'miss' && left < q.at) { if (q.does === 'dodge') hand.move.x = 1; hand.tap(q.does === 'ward' ? 'parry' : 'dodge'); q.does = 'miss'; } return;
-    }
-    soft = w.mind.open > 0 ? (soft < 0 ? b.t : soft) : -1;
-    if (soft >= 0 && b.t - soft > o.late) { up(b, 1.8); if (Math.hypot(f.x - p.x, f.z - p.z) < 2.6 && !over(TABLE, p, f) && b.t > next) { hand.tap('attack'); next = b.t + 0.3; } }
-  };
-}
-const WHO: Record<'knows' | 'new' | 'clumsy' | 'square' | 'cuts', Who> = {
-  knows: { heeds: 0.95, late: 0.12, learns: 0, catches: 1 }, new: { heeds: 0.68, late: 0.3, learns: 3, catches: 0.6 }, clumsy: { heeds: 0.5, late: 0.4, learns: 5, catches: 0.3 },
-  /** wards everything, and never turns */ square: { heeds: 0.9, late: 0.2, learns: 99, catches: 1 }, cuts: { heeds: 0, late: 0, learns: 99, catches: 0, only: true },
-};
 const played = async (seed: number, o: Who, tries = 0, secs = 260) => { const b = await bout(seed, tries), think = player(b, o); while (b.w.state === 'on' && b.t < secs) { think(); b.step(); } return b; };
 async function table(who: keyof typeof WHO, many: number) {
   const all = [];

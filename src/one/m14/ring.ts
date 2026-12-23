@@ -37,7 +37,7 @@ export const RING14 = {
   /** the three he asks, by the cue of their line; and the sign over each */ counters: [{ id: 'dentist', spot: 'dentist' }, { id: 'midwife', spot: 'midwife' }, { id: 'ward-sister', spot: 'sister' }] as const, asks: 2.1,
   /** the breaker, in bay 0, and the officer before it; so near he shouts (m) */ breaker: { bay: 0, x: -1.7, z: 0.34 }, shouts: 5.5,
   /** who stands in the way: which bay, what, and the level */ stand: [[10, 'baton'], [10, 'baton'], [7, 'shield'], [6, 'baton'], [4, 'hound'], [2, 'shield']] as const, level: 13,
-  /** s until the right arm begins to wake; s that both pull */ wakes: 60, pulls: 1.4,
+  /** so near they hear him in the dark (m): they have no camp that would wake them */ hears: 8.5, /** s until the right arm begins to wake; s that both pull */ wakes: 60, pulls: 1.4,
 } as const;
 
 type Row = readonly [number, number, number, number, number, number, number];
@@ -125,6 +125,7 @@ export const round: Beat = ({ game }) => {
     get prompt() { return met > 5 && !up && !near() && flat(hero.pos, goal) < 1.9 ? { press: 'interact' as const, text: 'Pull it with him', hold: RING14.pulls, far: Math.min(1, pull / RING14.pulls) } : null; },
     lens(): Lens | null { if (!up) return null; const a = at(1, 0.4, 3.9, 2.1), b = at(3, 0, 1, 1.4); return shot(a, up < 1.1 ? { ...goal, y: goal.y + 1.1 } : b, 48, game.camera.aspect); },
     tick(dt) {
+      for (const m of men) if (!m.awake && m.alive && away(m.pos, hero.pos) < RING14.hears) m.wake();
       t += dt; if (!woke && t > RING14.wakes) { woke = true; less.wakes('right'); }
       if (!met && away(hero.pos, goal) < RING14.shouts) { met = 0.001; game.enter('breaker'); } if (met) met += dt;
       // he listens to the alarms; then he turns round to the lever himself

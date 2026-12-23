@@ -54,6 +54,7 @@ class SzeMind implements Mind {
   /** s that she is open yet. The fight keeps it: Shared lays an object of its own over this one, and both are asked */ get open(): number { return this.w.open; } set open(v: number) { this.w.open = v; }
   private saw: Act | null = null; private wait = 1.2; private n = 0; private leaves = 0; private swung = 0; private was = 0; private hushed = false;
   constructor(readonly f: Foe, readonly b: Grip, readonly w: SzeFight) {}
+  /** the next throw is the one round his arm */ hauls(): void { this.n |= 1; }
   get swivel(): number { return 7; }
   tick(): void {
     const { f, b, w, look } = this, { act } = f; this.open = Math.max(0, this.open - DT); this.wait -= DT; this.swung -= DT; this.leaves -= DT; if (this.was > 0 && this.open <= 0) this.leaves = SZE.steps; this.was = this.open;
@@ -63,7 +64,7 @@ class SzeMind implements Mind {
       if (was) { this.wait = 0.55; if (was.a.id !== 'knife') w.tell({ type: 'lands' }); if (was.tell.struck || was.tell.done) this.open = Math.max(this.open, SZE.open.missed); }
     }
     if (act && act.a.id !== 'knife' && !this.hushed && act.tell.strikeAt - w.fight.time < SZE.quiet) { this.hushed = true; w.tell({ type: 'quiet' }); }
-    look.stance = act ? act.a.id : this.open > 0 ? 'open' : w.rope.braced ? 'braced' : 'stands';
+    look.stance = act ? act.a.id : w.winds >= 0 ? 'winds' : this.open > 0 ? (w.heels > 0 ? 'hauled' : 'open') : w.rope.braced ? 'braced' : 'stands';
   }
   fight(): boolean {
     const { f, b, w } = this, { rope, fight } = w, h = fight.hero.pos, s = rope.rel(f.pos).s, d = rope.rel(h).s - s; b.face(h, 7);
@@ -94,7 +95,7 @@ export class SzeFight {
   state: 'on' | 'won' | 'lost' = 'on'; part: 1 | 2 | 3 = 1; readonly foe: Foe; readonly rope: Shared; mind!: SzeMind;
   /** by plank: whole, loose, gone; and how long each loose one has had his weight on it */ readonly planks: ('whole' | 'loose' | 'gone')[]; readonly bears: number[];
   /** s since the line took his arm, -1 while it has not; and how much of the haul he has done, 0 to 1 */ winds = -1; hauled = 0; hauls = 0; drags = 0;
-  open = 0; private cutT = 1.5; private readonly all: Cut[]; private readonly name: (n: number) => string;
+  open = 0; /** s that she is still off her heels from his haul */ heels = 0; private cutT = 1.5; private readonly all: Cut[]; private readonly name: (n: number) => string;
   constructor(readonly fight: Fight, readonly hero: Carrier, readonly o: SzeSetup) {
     const n = o.tries ?? 0, set = blows(pick(SZE.eases, n), pick(SZE.slower, n)); this.all = Object.values(set); this.name = o.name ?? plankName; this.planks = Array.from({ length: planksOf(o.path) }, () => 'whole' as const); this.bears = this.planks.map(() => 0);
     this.rope = new Shared(fight, hero, o.path);
@@ -116,17 +117,15 @@ export class SzeFight {
   wind(): void { this.winds = 0; this.hauled = 0; this.tell({ type: 'wound' }); }
   /** once a tick; `holds`: he has the hook's button down */
   tick(holds = false): void {
-    const { rope, hero, foe, fight } = this; rope.after(); if (this.state !== 'on') return;
+    const { rope, hero, foe, fight } = this; rope.after(); this.heels = Math.max(0, this.heels - DT); if (this.state !== 'on') return;
     if (fight.fighter.down || hero.dead) { this.state = 'lost'; return; }
-    if (this.part < 3 && foe.hp <= this.floor()) { this.part = (this.part + 1) as 2 | 3; foe.change(this.all, SZE.backs, this.floor()); this.cutT = 0.6; this.tell({ type: 'part', part: this.part }); }
+    if (this.part < 3 && foe.hp <= this.floor()) { this.part = (this.part + 1) as 2 | 3; foe.change(this.all, SZE.backs, this.floor()); this.cutT = 0.6; if (this.part === 3) this.mind.hauls(); this.tell({ type: 'part', part: this.part }); }
     if (this.part === 3 && foe.hp <= this.floor()) rope.comes = true;
     // ---- she cuts the plank between them, the one at her own feet's end, as long as each has somewhere to stand
     const s = rope.rel(foe.pos).s, h = rope.rel(hero.pos).s;
     if (this.part > 1 && !rope.braced && !rope.over && this.winds < 0 && !foe.act && (this.cutT -= DT) <= 0) {
       const way = Math.sign(h - s) || 1, n = this.plankAt(s) + way; if (this.planks[n] === 'whole' && n !== this.plankAt(h) && this.planks.filter((p) => p === 'whole').length > SZE.leaves) { this.planks[n] = 'loose'; this.cutT = SZE.cuts; this.tell({ type: 'loose', plank: n, at: rope.spot(this.middle(n), rope.path.wide / 2) }); } else this.cutT = 0.4;
     }
-    // (a blow from above that he began on the way down waits for a floor, and keeps his jump from him: on the rope there is none, and he could not climb)
-    if (rope.has) fight.fighter.plunge = null;
     // ---- a loose one under his feet
     if (!rope.has && hero.grounded && Math.abs(hero.pos.y - rope.path.at.y) < 0.4) { const n = this.plankAt(h); if (Math.abs(h) < rope.path.half && this.planks[n] === 'loose' && (this.bears[n] += DT) > SZE.holds) this.drops(n); }
     // (through a hole he slides out along the wall, until the rope has him as it has whoever goes over the edge)
@@ -141,7 +140,7 @@ export class SzeFight {
       this.winds += DT; foe.hold(0.2); if (rope.has || rope.over) this.winds = -1;
       else {
         this.hauled = clamp(this.hauled + (holds ? DT / SZE.haul : -DT * 0.5), 0, 1); const { along, out } = rope.path, way = Math.sign(s - h) || 1, pull = holds ? 0 : 1.6; hero.drive(along.x * way * pull + out.x * pull * 0.45, along.z * way * pull + out.z * pull * 0.45);
-        if (this.hauled >= 1) { this.winds = -1; this.hauls++; this.open = SZE.off_heels; this.tell({ type: 'hauled' }); }
+        if (this.hauled >= 1) { this.winds = -1; this.hauls++; this.open = this.heels = SZE.off_heels; this.tell({ type: 'hauled' }); }
         else if (this.winds > SZE.wound) { this.winds = -1; this.drags++; hero.drive(out.x * 7, out.z * 7); this.tell({ type: 'dragged' }); this.over = 0.35; }
       }
     }
