@@ -44,6 +44,8 @@ export interface Front {
   top: number;
   /** from here to here (metres from its left end) the kit hangs nothing on it: whoever gives the plan has that stretch */
   clear?: readonly [number, number];
+  /** a rail that ends at its right end: what is open after it stays open, however near the next one begins */
+  ends?: boolean;
   /** nothing stands at its foot: a ledge is there, or whoever gives the plan fills it by hand */
   tidy?: boolean;
   /** metres from its left end, from and to: over the shops there are only windows, no rooms, balconies, washing or great signs. Something large is hung there */
@@ -95,7 +97,7 @@ export function onWay(way: readonly WayPoint[], x: number, z: number): OnWay {
 export function joinRails(plan: StreetPlan): Front[] {
   const rails = plan.fronts.filter((f) => f.kind === 'rail'), out: Front[] = [];
   for (const a of rails) {
-    let best: Front | null = null, near = 3.2;
+    if (a.ends) continue; let best: Front | null = null, near = 3.2;
     for (const b of rails) { const d = Math.hypot(b.left[0] - a.right[0], b.left[1] - a.right[1]); if (b !== a && d < near && Math.abs(b.foot[0] - a.foot[1]) < .7) { near = d; best = b; } }
     if (!best || near < .12) continue; const left = a.right, right = best.left, at = (k: number): V2 => [left[0] + (right[0] - left[0]) * k, left[1] + (right[1] - left[1]) * k];
     if ([.25, .5, .75].some((k) => { const q = onWay(plan.way, ...at(k)); return q.off < q.free / 2 - .01; })) continue;

@@ -3,6 +3,7 @@ import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dyed, p, painted, plain, turned } from '../../look/things/make';
 import { BACK, BAYS, CEILING, FLOOR, HALF, LONG, OUT, spot } from './where';
+import { OPEN } from './way-down';
 import { DARK, FIRE, IRON, PLANK, RED, ROPE, beam, hangs, planks, post, rod, tin } from './steel';
 
 const TOP = CEILING - FLOOR, PIER: Paint = p('concrete-stained', [.82, .76, .7], { grime: .85, wet: .3 }), SLAB: Paint = p('concrete-dark', [.8, .76, .7], { grime: .8, wet: .1 }), MARK: Paint = p('plain', [.5, .1, .04], { wet: .3 });
@@ -152,7 +153,7 @@ export const byHand = (dark: boolean) => (b: Block): void => {
 /** What stops feet, in the street's metres: middle, height of its foot, half sizes */
 export const STOPS: readonly (readonly [x: number, y: number, z: number, hx: number, hy: number, hz: number])[] = [
   ...WALLS.map(([x, w]) => [x, 0, x > 8 && x < 33.5 ? (BACK - HALF) / 2 : -2.8, w / 2, 3, x > 8 && x < 33.5 ? (HALF + BACK) / -2 : .3] as const),
-  ...BAYS.map((b) => [(b.from + b.to) / 2, 0, BACK - .1, 1.75, 3, .12] as const), [29.7, 0, HALF - .08, 29.8, .56, .05], [LONG - .45, 0, 0, .1, 1.6, 2.7], [.1, 0, -1, .06, .53, 1.6], [(TRIED.from + TRIED.to) / 2, 0, TRIED.z, (TRIED.to - TRIED.from) / 2 + .35, .41, .13],
+  ...BAYS.map((b) => [(b.from + b.to) / 2, 0, BACK - .1, 1.75, 3, .12] as const), /* the rail, open where the steel stair goes down */ ...[[-.1, OPEN.from], [OPEN.to, LONG + .5]].map(([a, b]) => [(a! + b!) / 2, 0, HALF - .08, (b! - a!) / 2, .56, .05] as const), [LONG - .45, 0, 0, .1, 1.6, 2.7], [.1, 0, -1, .06, .53, 1.6], [(TRIED.from + TRIED.to) / 2, 0, TRIED.z, (TRIED.to - TRIED.from) / 2 + .35, .41, .13],
   [(BAYS[3]!.from + BAYS[3]!.to) / 2, 0, -HALF - .9, 1.45, .16, .14],
   // the beams beyond the rail, as wide as they are drawn: the one two sit on, its brackets, and the supper's
   [(LEDGE.from + LEDGE.to) / 2, LEDGE.y - .4, LEDGE.z, (LEDGE.to - LEDGE.from) / 2, .2, .15], ...[LEDGE.from + .5, LEDGE.to - .5].map((x) => [x, LEDGE.y - .66, (HALF + LEDGE.z + .5) / 2, .1, .13, (LEDGE.z + .5 - HALF) / 2] as const),

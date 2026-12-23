@@ -37,6 +37,13 @@ it('a leap at a railing does not take him over it, and without the edges it does
   const held = over(places[1]!); expect(held, held.join('\n')).toEqual([]); expect(free.length).toBeGreaterThan(20);
 }, 170_000);
 
+it('lets him out through the open rail, down the steps and in by the flap, on foot', () => {
+  const p = places[1]!, [x, , z] = spot(2.05, 1), h = new Climber(p, { x, y: FLOOR + .05, z }, 0), pad = new CodePad(), at = (): [number, number] => { const a = h.pos.x - ox, b = h.pos.z - oz; return [a * (sx - ox) + b * (sz - oz), a * (qx - ox) + b * (qz - oz)]; };
+  for (const [s, q, y] of [[2.05, 3.4, 0], [10.9, 3.6, -6], [10.4, 5.4, -6], [9.5, 5.6, -6], [9.5, 8.6, -6]] as const) {
+    for (let t = 0, n = 0; t < 6; t += M.tick, n++) { const [a, b] = at(); if (Math.hypot(a - s, b - q) < .3) break; const [X, , Z] = spot(s, q), dx = X - h.pos.x, dz = Z - h.pos.z, d = Math.hypot(dx, dz), look = { yaw: Math.atan2(dx, dz) + Math.PI, pitch: 0 }; pad.now += M.tick; pad.world(dx / d, dz / d, look); h.tick(pad, look); p.phys.step(); }
+    const [a, b] = at(); expect([Math.hypot(a - s, b - q) < .35, Math.abs(h.pos.y - FLOOR - y) < .3], `to ${s}, ${q}: he is at ${a.toFixed(1)}, ${b.toFixed(1)}, ${(h.pos.y - FLOOR).toFixed(1)}`).toEqual([true, true]);
+  }
+}, 30_000);
 it('holds him on the steel stair down to the gantry, on every step and on both landings, whichever way he leaps', () => {
   const p = places[1]!, fell: string[] = []; let on = 0;
   for (const [s, q] of [[1.7, 3.4], [2.3, 3.6], ...Array.from({ length: 8 }, (_, i) => [3.1 + i * .9, 3.55]), [10.9, 3.6], [9.2, 5.6], [10.9, 5.6]] as const) for (let k = 0; k < 8; k++) {

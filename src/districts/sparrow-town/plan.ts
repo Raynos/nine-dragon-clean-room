@@ -8,7 +8,7 @@ const at = (s: number, q: number): readonly [number, number] => { const [x, , z]
 const home = (id: string, from: number, to: number, q: number, more: Partial<Front> = {}): Front => ({ id, left: at(from, q), right: at(to, q), foot: [FLOOR, FLOOR], top: CEILING - .1, lid: false, corner: true, deep: 4, doors: [], ground: 'homes', ...more });
 const door = (id: string, m: number) => ({ id, at: m, y: FLOOR, wide: 1.2, high: 2.4, open: false });
 /** The rail at the drop, open only where the steel stair goes down (way-down.ts). Its pieces, 6 m each at most */
-const rails: Front[] = [[.2, OPEN.from] as const, [OPEN.to, 6.05] as const, ...Array.from({ length: 9 }, (_, i) => [6.05 + i * 5.85, 11.9 + i * 5.85] as const)].map(([a, b], i) => { return { id: `rail ${i}`, kind: 'rail' as const, left: at(b, HALF - .1), right: at(a, HALF - .1), foot: [FLOOR, FLOOR] as const, top: FLOOR, deep: 0, doors: [] }; });
+const rails: Front[] = [[.2, OPEN.from] as const, [OPEN.to, 6.05] as const, ...Array.from({ length: 9 }, (_, i) => [6.05 + i * 5.85, 11.9 + i * 5.85] as const)].map(([a, b], i) => { return { id: `rail ${i}`, kind: 'rail' as const, left: at(b, HALF - .1), right: at(a, HALF - .1), foot: [FLOOR, FLOOR] as const, top: FLOOR, deep: 0, doors: [], ...(a === OPEN.to ? { ends: true } : {}) }; });
 export const PLAN: StreetPlan = {
   id: 'sparrow-town-1', seed: 1714, bare: true, yard: 5.4,
   way: [.3, 8, 16, 25, 34, 42, 50, LONG - .6].map((s) => ({ at: spot(s, 0), free: 4, over: CEILING - FLOOR })),
