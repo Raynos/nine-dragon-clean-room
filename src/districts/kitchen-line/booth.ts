@@ -47,11 +47,11 @@ export function lineMap(b: Block): void {
     for (let i = 0; i < 9; i++) { const l = (HALF * 2 - 0.18) / 9, x = -HALF + 0.09 + i * l, r = Math.abs(Math.sin(i * 7.3)); w.box([x + 0.004, 0.08 + r * 0.05, -0.025 - r * 0.008], [x + l - 0.004, 3.3, 0.02 - r * 0.008], PLANKS, { bevel: 0.006 }); }
     w.box([-HALF - 0.28, 3.5, -0.26], [HALF + 0.28, 3.58, 0.34], TIMBER, { bevel: 0.015 }); w.box([-HALF, 3.3, -0.05], [HALF, 3.5, 0.05], TIMBER, { bevel: 0.01 });
     // the panel in its frame, a lit sheet of amber glass; over it an empty plate of red enamel
-    const X = -0.625, Y = 1.15; w.box([X - 0.06, Y - 0.06, 0.02], [X + 1.31, Y + 1.46, 0.06], IRON, { bevel: 0.01 }); w.quad([X, Y, 0.064], [X + 1.25, Y, 0.064], [X + 1.25, Y + 1.4, 0.064], [X, Y + 1.4, 0.064], { scan: 'plain', tint: [0.8, 0.42, 0.12], glow: 0.16 });
+    const X = -0.625, Y = 1.15; w.box([X - 0.06, Y - 0.06, 0.02], [X + 1.31, Y + 1.46, 0.06], IRON, { bevel: 0.01 }); w.quad([X, Y, 0.064], [X + 1.25, Y, 0.064], [X + 1.25, Y + 1.4, 0.064], [X, Y + 1.4, 0.064], { scan: 'plain', tint: [0.58, 0.35, 0.1], glow: 0.07, grime: 0.5 });
     w.box([-0.34, 2.82, 0.02], [0.34, 3.02, 0.05], RED, { bevel: 0.012 });
     for (const [paint, points] of LINES) for (const [i, [x, y]] of points.entries()) { const next = points[i + 1]; stop(w, X + x, Y + y, paint); if (next) stroke(w, [X + x, Y + y], [X + next[0], Y + next[1]], paint); }
   });
-  const t = MAP.turn * RAD; w.lamp({ at: [MAP.x + Math.sin(t) * 0.7, FOOT + 1.9, MAP.z + Math.cos(t) * 0.7], colour: [1, 0.62, 0.26], power: 6, reach: 4, kind: 'lamp' });
+  const t = MAP.turn * RAD; w.lamp({ at: [MAP.x + Math.sin(t) * 0.7, FOOT + 1.9, MAP.z + Math.cos(t) * 0.7], colour: [1, 0.62, 0.26], power: 3.5, reach: 4, kind: 'lamp' });
 }
 export const mapSolid: Solid = { x: MAP.x, y: FOOT + 1.8, z: MAP.z, hx: HALF + 0.09, hy: 1.8, hz: 0.1, rot: { x: 0, y: Math.sin(MAP.turn * RAD / 2), z: 0, w: Math.cos(MAP.turn * RAD / 2) }, tone: 'wall' };
 
