@@ -38,7 +38,7 @@ export async function roomThere() {
 /** gives what the machine said, and puts the pictures where they were asked for */
 export async function drawsThere({ wish, files }, commit = 'main') {
   const sha = await asks('api', `repos/{owner}/{repo}/commits/${commit}`, '--jq', '.sha'), is = sealed(wish), url = await gh('workflow', 'run', 'draw.yml', '-f', `wish=${is.wish}`, '-f', `checked=${is.checked}`, '-f', `commit=${sha}`), id = url.split('/').at(-1); if (!/^\d+$/.test(id)) throw new Error('gh does not say which run it is');
-  console.log(`GitHub draws it, from ${sha.slice(0, 8)} on main (what is not pushed is not in it): ${url}`); await rest(150);
+  console.log(`GitHub draws it, from ${sha.slice(0, 8)} on main (what is not pushed is not in it): ${url}`); await rest(15);
   let job; do { await rest(20); [job] = JSON.parse(await asks('api', `${RUNS}/${id}/jobs`)).jobs; } while (job?.status !== 'completed');
   const said = (await asks('api', '--allow-escape-sequences', `repos/{owner}/{repo}/actions/jobs/${job.id}/logs`)).split('\n').map((l) => l.replace(/^\S+Z /, '')).filter((l) => /^ *\d+\.\d |^##\[error\](?!Process)/.test(l)); if (job.conclusion !== 'success') throw new Error(`GitHub did not manage it (${job.conclusion}): ${said.slice(-3).join(' | ') || 'it did not come to the pictures'}`);
   const box = mkdtempSync(join(tmpdir(), 'nine-dragon-drawn-')); try {
@@ -55,6 +55,8 @@ if (import.meta.main && process.argv[2] === '--takes') {
   /* (only here: stills.mjs itself asks this file while it runs, and the two would wait for each other) */ const { addressOf, wishOf } = await import('./stills.mjs'), port = process.env.PAGES_PORT ?? 47353;
   const words = process.argv.slice(2), commit = words.find((w) => w.startsWith('commit='))?.slice(7); let is;
   try { const wish = wishOf(words.filter((w) => !w.startsWith('commit='))); is = thereOf(wish, addressOf(wish.page), port, true); if (is.no) throw new Error(is.no); } catch (e) { console.error(e.message); process.exit(2); }
-  for (let said = false; !await roomThere(); said = true) { if (!said) console.log('GitHub is full with ours: this one waits for its turn.'); await rest(30 + 15 * Math.random()); }
-  try { console.log((await drawsThere(is, commit)).join('\n')); } catch (e) { console.error(e.message); process.exit(1); }
+  for (let said = false; ; said = true) {
+    if (await roomThere().catch(() => false)) try { console.log((await drawsThere(is, commit)).join('\n')); break; } catch (e) { /* (somebody else was quicker by a second) */ if (!/No room for this one/.test(e.message)) { console.error(e.message); process.exit(1); } }
+    if (!said) console.log('GitHub is full with ours: this one waits for its turn.'); await rest(30 + 30 * Math.random());
+  }
 }
