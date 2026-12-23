@@ -15,7 +15,7 @@ import { waterSheet } from '../../page/water';
 import { M } from '../../metrics';
 import { TIERS } from '../../render/tier';
 import { Ways } from '../../ways/bundle';
-import { CARDS, away, settle } from './district';
+import { begins, CARDS, away, settle } from './district';
 import { Dress } from './dress';
 import { Contact } from '../../yard/contact';
 import { Edge, closed, shuts } from './edge';
@@ -23,6 +23,7 @@ import { came, marksFor, nearest } from './marks';
 import { cityIs } from './now';
 import { CityGround } from './stream';
 import { folder, waysFile } from './files';
+import { heroParts } from '../../yard/parts';
 import { landOf } from './land';
 import { undress } from './undress';
 
@@ -39,20 +40,21 @@ async function waysOf(city: string): Promise<Ways | null> {
 export const TOOK: Record<string, number> = {};
 export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const screen = host.screen as unknown as Screen, { renderer, camera } = screen, tier = TIERS[host.told.phone ? 'phone' : 'desktop']; let t = performance.now(); const took = (what: string): void => { const n = performance.now(); TOOK[what] = Math.round(n - t); t = n; };
-  const floors = waysOf(now.city), land = landOf(now.city), file = await fetchCity(now, folder(), (k) => says(`Loading the city: ${Math.min(99, Math.round(100 * k))}%`)); took('file'); settle((id) => host.told.done?.(id) ?? false); undress(file); says('Building the city'); await rest();
+  // (he comes back to where he was: that place is built, and not the square first)
+  const stood = at === 'start' && !came.byName ? host.told.stood?.() ?? null : null, { marks, mark } = marksFor(at, stood), from = marks[mark]!.at, done = (id: string): boolean => host.told.done?.(id) ?? false;
+  settle(done); begins(from, { phone: host.told.phone, done }); void heroParts();
+  const floors = waysOf(now.city), land = landOf(now.city), file = await fetchCity(now, folder(), (k) => says(`Loading the city: ${Math.min(99, Math.round(100 * k))}%`)); took('file'); undress(file); says('Building the city'); await rest();
   const built = builtCity(file, places); took('pieces'); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
   const day = new Day(file.light), clock = Number(new URLSearchParams(location.search).get('clock') ?? 18.64), seen = file.seen ? new Seen(bytesOf(file.seen)) : null;
   // (the plain city knows two hours, its evening and noon; the districts' lamps and sky know every one: `?clock=12`)
   if (clock > 8 && clock < 16) day.now = 'noon';
   const ground = await CityGround.open(built, day.look(cityWalls(file.palette, day.lit)), { renderer, camera, tier, seen, ways: await floors, land: await land }), { scene } = ground.drawing; took('cells'); scene.add(waterSheet(waterOf(file)));
   const light: OneLight = { dusk() {}, blackout() {}, back() {}, reset() {} };
-  let game: OneGame | null = null, added = 0; const done = (id: string): boolean => host.told.done?.(id) ?? false;
+  let game: OneGame | null = null, added = 0;
   // (the flash of his steel stands there from the start: a lamp that comes in with him would have every shader written again)
   const flash = Contact.lamp(); scene.add(flash);
   // (its things glow as the hour has it, like the city's own windows)
   const dress = new Dress({ renderer, scene, camera, stands: built.geo.solids.filter((b) => !b.near), clock, wear: host.screen.wear, phone: host.told.phone, done, hides: (c, yes) => ground.hides(c, yes), veils: (boxes) => { const body = ground.phys.addVeils(boxes); return { dispose: () => ground.phys.world.removeRigidBody(body) }; }, solid: (boxes) => { const body = ground.phys.addStatic(boxes), by = `district ${++added}`; for (const b of boxes) { const { min, max } = shuts(b); if (max.y > min.y) ground.nav.close(min, max, by); } return { remove: () => { ground.phys.world.removeRigidBody(body); ground.nav.open(by); } }; }, game: () => game as Game | null, cells: () => ground.drawing.triangles, covered: () => document.documentElement.dataset.shown !== 'yes' || document.body.classList.contains('loading') }, closed(CARDS, done)), edge = new Edge(CARDS, nearest);
-  // (he comes back to where he was: that place is built, and not the square first)
-  const stood = at === 'start' && !came.byName ? host.told.stood?.() ?? null : null, { marks, mark } = marksFor(at, stood), from = marks[mark]!.at;
   await dress.round(from); took('dress');
   const view: Scenery = {
     flash, scene, light, ready: true, makes: () => Promise.resolve(), anew: () => { day.set(day.now); },

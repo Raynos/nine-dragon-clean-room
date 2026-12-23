@@ -94,7 +94,15 @@ const size = ({ min, max }: Box): number => (max.x - min.x) * (max.y - min.y) * 
 export const whose = (p: Vec, was: string | null, all: readonly Card[] = CARDS): Card | null =>
   all.filter((c) => away(p, c.box) <= (c.id === was ? KEEPS : 0)).sort((a, b) => Number(!!b.open) - Number(!!a.open) || size(a.box) - size(b.box))[0] ?? null;
 const kept = new Map<string, Looks>();
+/** looks begun before their city stood; each is handed on once */
+const begun = new Map<string, Promise<Looks>>();
+/** The look of the district he begins in, while the city's file is still on its way: it is what he waits for longest. Once the cards are settled */
+export function begins(at: Vec, o: Asked): void {
+  const [card] = CARDS.filter((c) => away(at, c.box) < NEAR).sort((a, b) => away(at, a.box) - away(at, b.box)); if (!card || kept.has(card.id) || begun.has(card.id)) return;
+  const look = looksOf(card.id, o); look.catch(() => {}); /* (whoever asks for it hears of it) */ begun.set(card.id, look);
+}
 export const looksOf = async (id: string, o: Asked): Promise<Looks> => {
+  const early = begun.get(id); if (early) { begun.delete(id); return early; }
   const was = kept.get(id), get = looks[`../../districts/${id}/look.ts`]; if (was) return was; if (!get) throw new Error(`src/districts/${id} has no look.ts`);
   const made = await (await get())(o); if (!made.end) kept.set(id, made); return made;
 };
