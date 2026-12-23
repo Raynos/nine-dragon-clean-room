@@ -1,4 +1,4 @@
-// Somebody who fights Captain Yip with the keys: for her own test (m12-yip.test.ts) and for the run through the whole mission (m12-through.test.ts). No test is in here.
+// Somebody who fights Captain Yip with the keys: for her own test (m12-yip.test.ts) and for the walk through the whole mission (m12-hands.ts). No test is in here.
 import type { Hand } from '../../src/combat/bot';
 import type { Fight } from '../../src/combat/fight';
 import type { Vec } from '../../src/core/hook';

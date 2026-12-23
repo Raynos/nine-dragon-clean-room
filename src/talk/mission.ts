@@ -141,7 +141,7 @@ export class Words {
   }
   /** One line by itself, at once, with its voice, also while a film or a lens of a beat's own has the screen: 'm6/kang.late'. It stays as long as the voice takes. What it gives back ends it early, for the beat's `stop`: skipped is skipped, its scene does not say it later */
   say(id: string): () => void {
-    const [, quest, scene, line] = /^([^/]+)\/([^.]+)\.(.+)$/.exec(id) ?? [], own = quest === this.quest, /* (or of a side story in the free street, by its full name) */ key = own ? scene : `${quest}/${scene}`, alone = own || !!LINES[quest]?.scenes.some((x) => x.id === scene) && !/^m\d/.test(quest) ? lineOf(this.scene(key), line) : null;
+    const [, quest, scene, line] = /^([^/]+)\/([^.]+)\.(.+)$/.exec(id) ?? [], own = quest === this.quest, /* (or of a story that plays in the city, by its full name) */ key = own ? scene : `${quest}/${scene}`, alone = own || !!LINES[quest]?.scenes.some((x) => x.id === scene) ? lineOf(this.scene(key), line) : null;
     if (!alone?.lines.length) throw new Error(`no line ${id} in ${this.quest}`);
     const { log, voices, known, home } = this.o, captions = new Captions(own ? this.quest : quest, alone, { log, voices, known, home });
     this.one?.captions.remove(); this.one = { scene: key, captions };

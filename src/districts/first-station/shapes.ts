@@ -3,6 +3,7 @@
 import { Set4 } from '../../look/hall/build';
 import type { Shapes } from '../../zone/city/shapes';
 import { P, type Paint, type V3 } from '../../look/hall/paints';
+import { closet } from './dials';
 import { drum, plates } from './floors';
 import { parts } from './hall';
 import { FLOOR as F, REEL } from './where';
@@ -18,6 +19,6 @@ function reel(s: Set4): void {
   g.tube([[x + .1, F + .24, z - .2], [x + .5, F + .03, z - .5], [x + 1.7, F + .03, z - .1], [x + 2.6, F + .03, z + .3], [x + 2.76, F + .4, z + .3], [x + 2.76, F + 4.6, z + .3]], .02, copper, 5);
 }
 export const shapes: Shapes = () => {
-  const sets = [...parts(false, true), reel].map((part) => { const s = new Set4(); part(s); return s; });
+  const sets = [...parts(false, true), reel, closet].map((part) => { const s = new Set4(); part(s); return s; });
   return { look: { shapes: Object.fromEntries(sets.map((s, i) => [`part ${i}`, s.shape])) }, lamps: sets.flatMap((s) => s.shape.lamps), solids: sets.flatMap((s) => s.light), prints: [], ground: { solids: [...sets.flatMap((s) => s.solids), ...plates(), drum(), KITCHEN] } };
 };

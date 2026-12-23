@@ -1,5 +1,5 @@
-// Every beat of missions 12 and 13 as it is really staged, begun in the middle as ?at= does, without a picture: it starts, runs for three seconds with nobody at
-// the keys, says where the lens stands, can be skipped or not, and leaves no foe behind. (m12-beats and m13-beats only look at the order.) How it looks, this doesn't say.
+// Every beat of mission 13 on the bridge as it is really staged, begun in the middle as ?at= does, without a picture: it starts, runs for three seconds with nobody at
+// the keys, says where the lens stands, can be skipped or not, and leaves no foe behind. (m13-beats only looks at the order.) How it looks, this doesn't say.
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import type { Beat, Cue, Game, Mission, Playing } from '../../pages/one/types';
@@ -12,7 +12,6 @@ import { Carrier } from '../../src/kit/carry';
 import { KitPad } from '../../src/kit/pad';
 import { Ways } from '../../src/kit/ways';
 import { M } from '../../src/metrics';
-import { mission as m12 } from '../../src/one/m12';
 import { mission as m13 } from '../../src/one/m13';
 
 async function open(mission: Mission, id: string) {
@@ -27,7 +26,7 @@ async function open(mission: Mission, id: string) {
 /** (each place is built once: the hall alone takes many seconds) */
 const built = new Map<string, ReturnType<typeof open>>(), once = (m: Mission, id: string): ReturnType<typeof open> => { let g = built.get(m.id + id); if (!g) built.set(m.id + id, (g = open(m, id))); return g; };
 // (mission 13's other places are the borrowed street, with a talk or one black line)
-const all = [m12, m13].flatMap((m) => m.beats.filter((b) => m.id === 'm12' || b.place === 'bridge').map((b) => [m.id, b.id, b.place, m] as const));
+const all = [m13].flatMap((m) => m.beats.filter((b) => b.place === 'bridge').map((b) => [m.id, b.id, b.place, m] as const));
 it.each(all)('%s %s plays', { timeout: 60_000 }, async (_m, id, where, mission) => {
   const { game, said } = await once(mission, where), look = { yaw: 0, pitch: -0.1 }, NONE = new KitPad(), p = await (mission.starts[id] as Beat)({ game, place: game, fresh: true, tries: 0, other: () => null } as unknown as Cue); let is = 'on'; said.length = 0;
   for (let t = 0; t < 3 && is === 'on'; t += M.tick) {

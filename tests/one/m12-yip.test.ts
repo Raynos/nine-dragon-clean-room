@@ -5,7 +5,7 @@ import { Rng } from '../../src/core/rng';
 import { open, type Bout } from '../../src/kit/bout';
 import { block } from '../../src/kit/grey';
 import { M } from '../../src/metrics';
-import { WALK } from '../../src/one/m12/walkway';
+import { WALK } from '../../src/districts/first-station-wheels/where';
 import { YIP, YipFight, type YipEvent } from '../../src/one/m12/yip';
 import { player, WHO, type Who } from './m12-player';
 

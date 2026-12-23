@@ -6,11 +6,14 @@ import { CARDS } from '../../src/zone/city/district';
 import { doors, long, road } from '../../src/zone/city/road';
 
 const OWED: readonly string[] = [];
+/** a hall behind one door of an open district, and the mission that opens this door: it waits by design, and is reached on foot after it */
+const WAITS: Readonly<Record<string, string>> = { 'first-station-wheels': 'm12' };
 const open = CARDS.filter((c) => c.open), gates = doors(CARDS, () => false), spot = (id: string, name: string) => CARDS.find((c) => c.id === id)!.spots[name]!.at;
+const reached = (to: typeof gates): Set<string> => { const seen = new Set(['dragon-gate']), todo = [...seen]; while (todo.length) for (const w of to.get(todo.pop()!) ?? []) if (!seen.has(w.to)) { seen.add(w.to); todo.push(w.to); } return seen; };
 it('from the square he can walk to every open district that isn\'t owed', () => {
-  const seen = new Set(['dragon-gate']), todo = [...seen]; while (todo.length) for (const { to } of gates.get(todo.pop()!) ?? []) if (!seen.has(to)) { seen.add(to); todo.push(to); }
-  const not = open.map((c) => c.id).filter((id) => !seen.has(id)).sort(), locked = open.flatMap((c) => (c.ways ?? []).filter((w) => w.until).map((w) => `${c.id} to ${w.to} after ${w.until}`));
-  console.log(`ON FOOT ${seen.size} of ${open.length} open cards; not: ${not.join(', ')}\nlocked: ${locked.join('; ')}`); expect(not).toEqual([...OWED].sort());
+  const seen = reached(gates), not = open.map((c) => c.id).filter((id) => !seen.has(id)).sort(), locked = open.flatMap((c) => (c.ways ?? []).filter((w) => w.until).map((w) => `${c.id} to ${w.to} after ${w.until}`));
+  console.log(`ON FOOT ${seen.size} of ${open.length} open cards; not: ${not.join(', ')}\nlocked: ${locked.join('; ')}`); expect(not).toEqual([...OWED, ...Object.keys(WAITS)].sort());
+  for (const [id, mission] of Object.entries(WAITS)) expect(reached(doors(CARDS, (m) => m === mission)).has(id), `${id} after ${mission}`).toBe(true);
 });
 it('the way to Red Door goes round the locked tower and down the public stair, and back the same way', () => {
   const a = spot('dragon-gate', Object.keys(CARDS.find((c) => c.id === 'dragon-gate')!.stops!)[0]!), b = spot('red-door', 'stop'), there = road(a, b, CARDS, gates)!, ids = there.map((d) => d.to);

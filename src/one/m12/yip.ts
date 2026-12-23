@@ -49,7 +49,7 @@ export type YipEvent =
   /** the ball comes out; she sends it back */ | { type: 'ball' | 'kick' }
   /** she pushes; it was stopped; she goes round on it, for the nth time */ | { type: 'push' | 'stopped' } | { type: 'turned'; n: number }
   | { type: 'stage'; n: 2 | 3 } | { type: 'won' };
-export interface YipSetup { tries?: number; level?: number; at: Vec; /** before the doors: there she stops the ball */ doors: Vec; /** where the wheels' arms come through the walkway: `aside` is where the hub is, + or - x */ gaps: readonly { at: Vec; aside: number; up: number; r: number; arms: number; every: number; from?: number }[]; on?: (e: YipEvent) => void }
+export interface YipSetup { tries?: number; level?: number; at: Vec; /** before the doors: there she stops the ball */ doors: Vec; /** where the wheels' arms come through the walkway: `aside` is where the hub is, + or - x */ gaps: readonly { at: Vec; /** which way the hall lies (rad) */ yaw?: number; aside: number; up: number; r: number; arms: number; every: number; from?: number }[]; on?: (e: YipEvent) => void }
 /** s before the middle of an arm is there that its edge is (kit/hazards.ts, Wheel) */
 const reaches = (w: Wheel): number => ((w.arm + 0.3) / Math.hypot(w.o.up - 0.9, w.o.aside)) * ((w.o.every * w.o.arms) / (Math.PI * 2));
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
@@ -150,7 +150,7 @@ export class YipFight {
   constructor(readonly fight: Fight, readonly o: YipSetup) {
     const n = o.tries ?? 0; this.ease = pick(YIP.eases, n); this.waits = pick(YIP.waits, n);
     this.foe = fight.spawn('cleaver_boy', o.level ?? 12, o.at, { own: kindOf({ attacks: this.blows(), mind: (f, b) => (this.mind = new YipMind(f, b, this)) }), committed: true });
-    this.wheels = o.gaps.map((g) => new Wheel({ ...g, yaw: 0 })); this.hazards = new Hazards([...this.wheels]);
+    this.wheels = o.gaps.map((g) => new Wheel({ yaw: 0, ...g })); this.hazards = new Hazards([...this.wheels]);
     this.before = fight.moves; this.lean = new Lean(this, fight.moves); fight.moves = this.lean; this.foe.wake(); this.floor();
   }
   tell(e: YipEvent): void { this.o.on?.(e); }

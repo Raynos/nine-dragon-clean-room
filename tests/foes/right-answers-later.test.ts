@@ -5,7 +5,7 @@ import { WAYS, zhenOneHand, type OneHand } from '../../src/duel/zhen';
 import { open, type Bout } from '../../src/kit/bout';
 import { block } from '../../src/kit/grey';
 import { M } from '../../src/metrics';
-import { WALK } from '../../src/one/m12/walkway';
+import { WALK } from '../../src/districts/first-station-wheels/where';
 import { YipFight } from '../../src/one/m12/yip';
 import { LinFight } from '../../src/one/m14/lin';
 import { MokFight } from '../../src/one/m17/mok';

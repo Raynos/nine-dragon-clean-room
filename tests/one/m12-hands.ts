@@ -1,4 +1,4 @@
-// Whoever plays missions 12 and 13 in the running page, by real key events: for the walks tools/walks/m12.mjs and m13.mjs, which bring this module into it. He thinks
+// Whoever plays missions 12 and 13 in the running page, by real key events: for the walks tools/walks/the-first-station.mjs and m13.mjs, which bring this module into it. He thinks
 // as in the tests that go through them (m12-player.ts, m13-player.ts): goes where he is led, presses what is offered, holds what is to be held. No test is in here.
 import type { Playing } from '../../pages/one/types';
 import { Bot } from '../../src/combat/bot';
@@ -6,7 +6,7 @@ import type { Vec } from '../../src/core/hook';
 import { Rng } from '../../src/core/rng';
 import type { YipFight } from '../../src/one/m12/yip';
 import type { Nine } from '../../src/one/m13/falls';
-import { byKeys, type Now, type Plays } from './by-keys';
+import { byKeys, type Now, type Plays, type Where } from './by-keys';
 import type { Bare } from './m12-bare';
 import { player, WHO, type Plays as Yips } from './m12-player';
 import { climber, flier, round, type Way } from './m13-player';
@@ -38,5 +38,7 @@ export const hands13: Plays = {
   },
   acts(n) { if (n.think && n.p.hands !== 'none') n.think(); else plain(n); },
 };
-/** in the page: the mission that is open */
-export const plays = () => byKeys(new URLSearchParams(location.search).get('m') === '13' ? hands13 : hands12);
+interface City { visit: { quests: { done(id: string): boolean }; file: { mine: { live: Map<string, { at: Record<string, string> }> } } } }
+/** (mission 12 plays inside the city) */ const where: Where = () => { const { visit } = (window as unknown as { one: City }).one, id = visit.file.mine.live.get('beat')?.at.m12 ?? '', over = visit.quests.done('m12'); return { id, on: !!id && !over, over }; };
+/** in the page: mission 12 in the city, and mission 13 on its own page */
+export const plays12 = () => byKeys(hands12, where), plays = () => byKeys(hands13);

@@ -28,6 +28,8 @@ const ELSEWHERE: Readonly<Record<string, (card: Card) => Promise<Ground | null>>
   'dragon-gate': async (card) => { const { jobs } = await import('../../src/districts/dragon-gate/work'), { finds } = await import('../../src/districts/dragon-gate/finds'); return { id: card.id, name: card.name, levels: [1, 3], camps: [], jobs, rares: [], spots: card.spots, finds }; },
   'night-market': async (card) => ({ ...(await import('../../src/night/ground')).GROUND, spots: card.spots }),
   'new-tower': async () => null,
+  // (the wheels' hall behind the supper hall: what there is to do in the station is in the zone of ../first-station)
+  'first-station-wheels': async () => null,
 };
 const why = (e: unknown): string => (e instanceof Error ? `${e.message} ${/src\/[^\s)]+/.exec(e.stack?.split('\n').slice(1).join('\n') ?? '')?.[0] ?? ''}` : String(e));
 const STATES = [0, 1, 2, 3, 4, 5, 6, 20], called = (n: number): string => (n ? `after mission ${n}` : 'before mission 1');

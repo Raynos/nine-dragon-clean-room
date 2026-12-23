@@ -14,7 +14,8 @@ import { headed, Standing } from '../standing';
 import { WU_ROLE } from '../m5-folk';
 import { wuHead } from '../m5-hall';
 import { BO_BODY, OLD_WOMAN_BODY, WEN_BODY } from './folk';
-import { board, DIAL, needle, SPOTS, supper, white } from './hall';
+import { DIAL, needle } from '../../districts/first-station/dials';
+import { board, SPOTS, white } from './hall';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), P = Math.PI;
 const CAST = { yip: YIP_BODY, kit: KIT, woman: OLD_WOMAN_BODY, wen: WEN_BODY, 'mrs-au': MRS_AU, yun: YUN, fei: FEI, bo: BO_BODY, wu: WU_ROLE } satisfies Record<string, GangRole>;
@@ -48,7 +49,7 @@ export function among(game: Game, id: string, first: Who, folk?: Partial<Record<
   };
 }
 /** a talk by itself, with these people in these places */
-const scene = (id: string, first: Who, mark: string, at: Parameters<ReturnType<typeof cast>['only']>[0], more: { k?: number; second?: Who; begins?(game: Game): void } = {}): Beat => ({ game }) => { game.put(mark); game.light.reset(); white(game).put(more.k ?? 1); supper(game); cast(game).only(at); more.begins?.(game); return among(game, id, first, undefined, more.second); };
+const scene = (id: string, first: Who, mark: string, at: Parameters<ReturnType<typeof cast>['only']>[0], more: { k?: number; second?: Who; begins?(game: Game): void } = {}): Beat => ({ game }) => { game.put(mark); game.light.reset(); white(game).put(more.k ?? 1); cast(game).only(at); more.begins?.(game); return among(game, id, first, undefined, more.second); };
 /** he walks there, and then they talk */
 function goesTo(game: Game, to: Vec, near: number, then: () => Playing, o: { word?: string; pressed?(): void } = {}): Playing & { to: Vec } {
   let talk: Playing | null = null; const here = (): boolean => flat(game.hero.pos, to) < near && Math.abs(game.hero.pos.y - to.y) < 1.5, go = (): void => { if (talk) return; o.pressed?.(); talk = then(); };
@@ -57,8 +58,8 @@ function goesTo(game: Game, to: Vec, near: number, then: () => Playing, o: { wor
 
 /** Through the doors. Nobody makes a sound, until he takes a step or ten seconds have gone; then the old woman nearest to him gets up */
 export const doors: Beat = ({ game }) => {
-  game.put('doors'); game.light.reset(); white(game).put(0); const c = cast(game), crowd = supper(game), from = { ...game.hero.pos }; c.only({ yip: [-62.9, -53.4, P], woman: [TABLE.rows[1] + 1.5, -42.6, P], kit: [-64.6, -57.4, 0] });
-  c.yip.st.mode = 'down'; c.yip.st.down = { t: 1 }; crowd.sees = V(from.x, F + 1.4, from.z); let t = 0, up = false, talk: Playing | null = null;
+  game.put('doors'); game.light.reset(); white(game).put(0); const c = cast(game), from = { ...game.hero.pos }; c.only({ yip: [-62.9, -53.4, P], woman: [TABLE.rows[1] + 1.5, -42.6, P], kit: [-64.6, -57.4, 0] });
+  c.yip.st.mode = 'down'; c.yip.st.down = { t: 1 }; let t = 0, up = false, talk: Playing | null = null;
   return {
     get hands() { return talk || t < 5 ? 'none' as const : 'walk' as const; }, skip() { if (talk) talk.skip?.(); else { t = Math.max(t, 15); } }, draw: (dt, k) => talk?.draw?.(dt, k),
     tick(dt) {
@@ -66,15 +67,15 @@ export const doors: Beat = ({ game }) => {
       if (up) { const w = c.woman, s = Math.sin(w.facing), k = Math.cos(w.facing); c.bowl.position.set(w.pos.x + s * 0.34, F + 1.02, w.pos.z + k * 0.34); if (!w.walking) { c.kit.put(h.x - 0.85, h.z - 0.75, 0); talk = among(game, 'soup', 'woman'); } } return 'on';
     },
     lens(dt) { if (talk) return talk.lens?.(dt) ?? null; if (t >= 5) return null; const k = Math.min(1, t / 4.2), e = k * k * (3 - 2 * k); /* (out between the piers, and up over the first tables) */ return shot(V(-64.5 - 3 * e, F + 1.8 + 2.7 * e, -58 + 11.5 * e), V(-66 - 1.5 * e, F + 1.2, -40 + 12 * e), 50 + 8 * e); },
-    stop() { talk?.stop(); crowd.sees = null; c.bowl.visible = false; },
+    stop() { talk?.stop(); c.bowl.visible = false; },
   };
 };
 /** the wires of this beat, s: when Wen lifts it, how long Shing listens, and how long the hand has to stay on her mouth */
 export const LINE = { rings: 1.9, hear: 2.6, five: 5, top: 5.2, held: 3 } as const;
 /** "Wen! Let me hear them." Nobody has told Kit. The line stays open for as long as he does not hold his hand over her mouth */
 export const telephone: Beat = ({ game }) => {
-  game.put('phone'); game.light.reset(); white(game).put(0); const c = cast(game), crowd = supper(game), h = game.hero.pos; c.only({ yip: [h.x - 0.6, h.z - 2, 0.3], kit: [h.x + 0.62, h.z + 0.35, -2.1], wen: [-56.6, -48.4, P / 2], woman: [-57.4, -47.4, P / 2] });
-  c.yip.st.stance = 'yip_points' as never; c.yip.looks = () => h; crowd.sees = V(SPOTS.phone.x, F + 1.4, SPOTS.phone.z); const kit = c.kit.pos; let t = 0, ring = 0, part: 'rings' | 'hear' | 'five' | 'top' | 'hand' | 'dead' = 'rings', k = 0, end: (() => void) | null = null, breath = false; c.wen.goes(SPOTS.phone.x, SPOTS.phone.z, 0, 1.25);
+  game.put('phone'); game.light.reset(); white(game).put(0); const c = cast(game), h = game.hero.pos; c.only({ yip: [h.x - 0.6, h.z - 2, 0.3], kit: [h.x + 0.62, h.z + 0.35, -2.1], wen: [-56.6, -48.4, P / 2], woman: [-57.4, -47.4, P / 2] });
+  c.yip.st.stance = 'yip_points' as never; c.yip.looks = () => h; const kit = c.kit.pos; let t = 0, ring = 0, part: 'rings' | 'hear' | 'five' | 'top' | 'hand' | 'dead' = 'rings', k = 0, end: (() => void) | null = null, breath = false; c.wen.goes(SPOTS.phone.x, SPOTS.phone.z, 0, 1.25);
   const to = (p: typeof part): void => { part = p; t = 0; };
   return {
     hands: 'none', skip() { to('dead'); t = 9; }, get prompt() { return part === 'hand' ? { press: 'interact' as const, text: 'Cover her mouth', hold: LINE.held, far: k } : null; },
@@ -89,7 +90,7 @@ export const telephone: Beat = ({ game }) => {
       if (part === 'rings') return shot(V(-57.6, F + 1.8, -52.6), V(-51.6, F + 1.35, -46.8), 46); if (part === 'hear' || part === 'top') return shot(V(-51.9, F + 1.55, -49.1), V(SPOTS.phone.x, F + 1.5, SPOTS.phone.z), 38);
       if (part === 'five') { const q = Math.min(1, t / 5); return shot(V(-63.6 - 1.6 * q, F + 2.2, -47.6 + 1.2 * q), V(-67.4, F + 0.95, -36 + 3 * q), 50); } return shot(V(kit.x + 1.15, F + 1.42, kit.z + 1.35), V((kit.x * 2 + h.x) / 3, F + 1.2, (kit.z * 2 + h.z) / 3), 36);
     },
-    stop() { end?.(); crowd.sees = null; },
+    stop() { end?.(); },
   };
 };
 export const oneMan = scene('one-man', 'yip', 'talk', { yip: [-55.9, -49.4, -P / 2], kit: [-58.3, -50.3, 0.6], 'mrs-au': [-58.6, -48.1, 1.5], woman: [-57.2, -47.6, P], wen: [-56.2, -47.9, -2.4] }, { k: 0 });
@@ -97,7 +98,7 @@ export const oneMan = scene('one-man', 'yip', 'talk', { yip: [-55.9, -49.4, -P /
 /** C9, the two shots that belong here. The white light comes, pier by pier, over the tables; and somewhere else a needle that has always lain at nothing goes round and stops at ten */
 export const LIGHT = { dial: 4.4, lifts: 5.1, ten: 7, turns: 6.2, over: 8.6 } as const;
 export const light: Beat = ({ game }) => {
-  game.put('doors'); game.light.reset(); const w = white(game), c = cast(game), crowd = supper(game); w.put(0); c.only({ wu: [DIAL.wu.x, DIAL.wu.z, P] }); needle(game, 0); let t = 0, left = false, heard = 0; void crowd;
+  game.put('doors'); game.light.reset(); const w = white(game), c = cast(game); w.put(0); c.only({ wu: [DIAL.wu.x, DIAL.wu.z, P] }); needle(game, 0); let t = 0, left = false, heard = 0;
   return {
     hands: 'none', skip() { left = true; }, stop() { w.put(1); c.wu.hide(true); needle(game, 0); },
     tick(dt) {
@@ -112,7 +113,7 @@ export const light: Beat = ({ game }) => {
 export const running = scene('running', 'wen', 'doors', { wen: [-64.55, -54.5, P] });
 /** Right at the top one small lamp is on. She has climbed everything in this city, and she isn't climbing this */
 export const bunks: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('bunks'); game.light.reset(); white(game).put(1); supper(game); const c = cast(game), { ladder, top } = SPOTS; c.only({ yun: [ladder.x, ladder.z, -P / 2], bo: [ladder.x - 1.25, ladder.z + 0.35, P / 2, top] }); c.yun.looks = () => V(ladder.x - 0.7, F + top, ladder.z); c.bo.st.mode = 'sit'; c.bo.st.seat = 0.1; let climbs = -1;
+  if (fresh) game.put('bunks'); game.light.reset(); white(game).put(1); const c = cast(game), { ladder, top } = SPOTS; c.only({ yun: [ladder.x, ladder.z, -P / 2], bo: [ladder.x - 1.25, ladder.z + 0.35, P / 2, top] }); c.yun.looks = () => V(ladder.x - 0.7, F + top, ladder.z); c.bo.st.mode = 'sit'; c.bo.st.seat = 0.1; let climbs = -1;
   const near = (): boolean => flat(game.hero.pos, ladder) < 2.6;
   return {
     get hands() { return climbs < 0 ? 'walk' as const : 'none' as const; }, to: ladder, skip() { climbs = 9; }, use: () => (climbs < 0 && near() ? { at: V(ladder.x, F + 1.1, ladder.z), word: 'Give her a step', press() { climbs = 0; game.put('ladder'); game.sound('step_wood', ladder); } } : null),
@@ -123,11 +124,11 @@ export const bunks: Beat = ({ game, fresh }) => {
 export const tookAges = scene('took-ages', 'bo', 'ladder', { yun: [SPOTS.ladder.x - 0.5, SPOTS.ladder.z, -P / 2, SPOTS.top - 0.75], bo: [SPOTS.ladder.x - 1.25, SPOTS.ladder.z + 0.35, P / 2, SPOTS.top], fei: [SPOTS.ladder.x + 0.7, SPOTS.ladder.z + 1.1, P] }, { second: 'yun', begins(game) { const { bo } = cast(game); bo.st.mode = 'sit'; bo.st.seat = 0.1; } });
 
 const WEN = [SPOTS.handle.x - 1.15, SPOTS.handle.z - 1.35, 0.6] as const;
-export const wen: Beat = ({ game, fresh }) => { if (fresh) game.put('ladder'); game.light.reset(); white(game).put(1); supper(game); const b = board(game); b.lamps = 1; b.down = b.pilot = 0; cast(game).only({ wen: WEN }); return goesTo(game, V(SPOTS.handle.x - 2, F, SPOTS.handle.z), 2.2, () => among(game, 'one-ward', 'wen')); };
+export const wen: Beat = ({ game, fresh }) => { if (fresh) game.put('ladder'); game.light.reset(); white(game).put(1); const b = board(game); b.lamps = 1; b.down = b.pilot = 0; cast(game).only({ wen: WEN }); return goesTo(game, V(SPOTS.handle.x - 2, F, SPOTS.handle.z), 2.2, () => among(game, 'one-ward', 'wen')); };
 /** The handle is his, and nobody explains. First with all forty on it: she throws it back at him. Then with nothing on it, held down till she has leant into it */
 export const HOLDS = 5;
 export const lamps: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('board'); game.light.reset(); white(game).put(1); supper(game); const b = board(game), c = cast(game), at = SPOTS.handle; c.only({ wen: WEN }); c.wen.looks = () => at; b.lamps = 1; b.down = b.pilot = 0; let part: 'all' | 'throws' | 'cord' | 'hold' | 'pilot' | 'lit' = 'all', t = 0, held = 0, tick = 0, end: (() => void) | null = null;
+  if (fresh) game.put('board'); game.light.reset(); white(game).put(1); const b = board(game), c = cast(game), at = SPOTS.handle; c.only({ wen: WEN }); c.wen.looks = () => at; b.lamps = 1; b.down = b.pilot = 0; let part: 'all' | 'throws' | 'cord' | 'hold' | 'pilot' | 'lit' = 'all', t = 0, held = 0, tick = 0, end: (() => void) | null = null;
   const to = (p: typeof part): void => { part = p; t = 0; }, near = (): boolean => flat(game.hero.pos, at) < 2.6;
   return {
     get hands() { return part === 'all' || part === 'cord' || part === 'pilot' ? 'walk' as const : 'none' as const; }, to: V(at.x, F, at.z), skip() { b.lamps = b.pilot = b.down = 1; to('lit'); t = 9; },
@@ -145,7 +146,7 @@ export const lamps: Beat = ({ game, fresh }) => {
 };
 export const fiveSeconds = scene('five-seconds', 'wen', 'board', { wen: WEN }, { begins(game) { const b = board(game); b.lamps = b.pilot = b.down = 1; } });
 /** the foot of the cable, and the chair */
-export const cable: Beat = ({ game, fresh }) => { if (fresh) game.put('board'); game.light.reset(); white(game).put(1); supper(game); const { chair } = SPOTS; cast(game).only({ wen: [chair.x + 0.9, chair.z + 0.5, 0.2], fei: [chair.x + 2.4, chair.z + 1.9, -2.2], yun: [chair.x + 3.3, chair.z + 0.5, -1.8] }); return goesTo(game, V(chair.x + 0.8, F, chair.z + 2), 2, () => {
+export const cable: Beat = ({ game, fresh }) => { if (fresh) game.put('board'); game.light.reset(); white(game).put(1); const { chair } = SPOTS; cast(game).only({ wen: [chair.x + 0.9, chair.z + 0.5, 0.2], fei: [chair.x + 2.4, chair.z + 1.9, -2.2], yun: [chair.x + 3.3, chair.z + 0.5, -1.8] }); return goesTo(game, V(chair.x + 0.8, F, chair.z + 2), 2, () => {
   // (what he speaks of is in the picture: the chair and the dial, and then the cable, up until the light stops)
   game.put('cable'); const talk = among(game, 'cable', 'wen'), { x, z } = chair, show: Readonly<Record<string, Lens>> = { bowls: shot(V(x + 2.7, F + 1.45, z + 1.8), V(x - 1.9, F + 1.1, z - 0.3), 44), switch: shot(V(x + 1.4, F + 1.5, z + 1.2), V(x - 1.6, F + 13, z - 2.4), 62) };
   return { ...talk, skip: () => talk.skip?.(), lens: (dt) => show[game.line ?? ''] ?? talk.lens?.(dt) ?? null };

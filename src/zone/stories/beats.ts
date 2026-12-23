@@ -8,8 +8,8 @@ import type { Playing } from '../../../pages/one/types';
 export interface BeatPart { id: string; /** this step of the quest is done with it */ step?: string; /** come back to, it begins at that earlier one */ back?: string; /** nothing is to be seen until it is there: he is put to another place, or people are made */ dark?: true; /** `fresh`: he comes in here and not from the one before */ start(fresh: boolean): Playing | Promise<Playing> }
 export interface BeatsOf { /** the beat to begin with; left out or unknown: the first */ at?: string; on?(id: string): void; done?(step: string): void; /** he has fallen to his death, and is not beaten: that loses no beat, unless it says so itself (`fallLoses`) */ fell?(): boolean; /** he has walked away from it: it ends as if lost, and whoever plays it says how he comes back */ left?(): boolean }
 
-/** what the page asks of what is played: always of the one that is on */
-const ASKED = ['to', 'film', 'speaks', 'count', 'prompt', 'fallLoses', 'shot', 'draw', 'lens', 'body', 'black', 'asks', 'use', 'duel', 'offer', 'skip', 'scenes'] as const;
+/** what the page asks of what is played, always of the one that is on; and `fight`: the rules of a duel, for whoever plays it in a test */
+const ASKED = ['to', 'film', 'speaks', 'count', 'prompt', 'fallLoses', 'shot', 'draw', 'lens', 'body', 'black', 'asks', 'use', 'duel', 'offer', 'skip', 'scenes', 'fight'] as const;
 export class Beats {
   private i: number; private now: Playing | null = null; private over = false; private broke: unknown = null; /** what lay over the picture as the last one ended: it stays until the next is there */ private held: Playing['black']; readonly playing: Playing;
   constructor(private readonly parts: readonly BeatPart[], private readonly o: BeatsOf = {}) {

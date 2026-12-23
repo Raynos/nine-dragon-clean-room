@@ -154,7 +154,9 @@ describe('the words on a page', () => {
     const ends = words.say('m6/kang.late'); await until(() => false, 0.5, true); expect(words.saying).toBe('m6/kang.late'); ends(); expect(words.saying).toBeNull(); ends();
     // (and one of a side story, by its full name: a lens of its own is on there too)
     words.say('whos-on-the-stairs/listening.lei'); await until(() => words.saying !== null, 1, true); expect(words.saying).toBe('whos-on-the-stairs/listening.lei'); await until(() => words.said('whos-on-the-stairs/listening', 'lei'), 9, true); expect(words.said('whos-on-the-stairs/listening', 'lei')).toBe(true);
-    expect(() => words.say('m6/kang.nobody')).toThrow(/no line/); expect(() => words.say('m2/wall.legs')).toThrow(/no line/);
+    expect(() => words.say('m6/kang.nobody')).toThrow(/no line/); expect(() => words.say('m2/wall.nobody')).toThrow(/no line/);
+    // (a main mission plays in the city like a side story, on a page that was opened for no mission or for another)
+    words.say('m2/wall.legs')(); expect(words.saying).toBeNull();
   });
   it('a scene is over when nothing of it is left to say, however long the voices take', async () => {
     const took: number[] = [];
