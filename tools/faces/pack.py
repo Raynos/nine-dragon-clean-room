@@ -448,7 +448,7 @@ for k, (t, at, strands) in {'hair': (hair['tri'], hair['pos'], strip), 'hair pla
         fit_forehead(at, normals_, along, strands, hair['many'], layout, P[got[skin_part]], skin_part)
     head['parts'][k], u = part(at, normals_, None, t, {}, {'strip': strands, 'along': along * .999 - 1e-6})
     if short_cards or bearded:
-        assert len(t) <= {'hair': 45000, 'hair play': 6500, 'hair far': 1800}[k], (k, len(t))
+        assert len(t) <= {'hair': 45000, 'hair play': 6600, 'hair far': 1800}[k], (k, len(t))
         assert len(u) <= 55000
     elif cards:
         assert len(t) <= {'hair': 61000, 'hair play': 7500, 'hair far': 2000}[k], (k, len(t))

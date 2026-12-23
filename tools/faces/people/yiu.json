@@ -1,0 +1,149 @@
+{
+ "macro": {
+  "gender": 0.05,
+  "age": 0.6,
+  "muscle": 0.45,
+  "weight": 0.2,
+  "height": 0.55,
+  "proportions": 0.75
+ },
+ "race": {
+  "asian": 1.0,
+  "caucasian": 0.0,
+  "african": 0.0
+ },
+ "skin": "young_asian_female",
+ "keep": 0.36,
+ "moves": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "browInnerUp",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "browDownLeft",
+  "browDownRight",
+  "mouthPressLeft",
+  "mouthPressRight"
+ ],
+ "skin_file": "young_lightskinned_female_diffuse3.png",
+ "views": {
+  "front": [
+   35,
+   0,
+   555,
+   720
+  ],
+  "quarter": [
+   600,
+   0,
+   1148,
+   720
+  ],
+  "side": [
+   1165,
+   0,
+   1836,
+   720
+  ]
+ },
+ "profile": [
+  -112,
+  68
+ ],
+ "marks": {
+  "cornea": [
+   1736,
+   363
+  ],
+  "wing": [
+   1747,
+   482
+  ],
+  "ear top": [
+   1452,
+   350
+  ],
+  "ear low": [
+   1487,
+   548
+  ],
+  "ear back": [
+   1391,
+   412
+  ],
+  "ear front": [
+   1495,
+   447
+  ]
+ },
+ "style": "back",
+ "hairline": 70,
+ "hairs": {
+  "brows": 1.5,
+  "brow length": 1.0,
+  "lash": 2.4
+ },
+ "neck": 54,
+ "ease": 14.0,
+ "nearer": {
+  "ears": 0.6
+ },
+ "mirror": "whole",
+ "cards": true,
+ "knot": {
+  "centre": [
+   0,
+   -44,
+   -150
+  ],
+  "width": 44,
+  "depth": 40,
+  "begin": 7,
+  "ears": 0
+ },
+ "hair_height": 6,
+ "hair_seed": 111,
+ "ground": [
+  -3,
+  12
+ ],
+ "forehead": [
+  15,
+  88
+ ],
+ "look": {
+  "grain": 0.85,
+  "dirt": 0.06,
+  "wet": 0.1,
+  "sun": 0.2,
+  "tired": 0.3,
+  "round": "collar",
+  "light": "lamp",
+  "hair": {
+   "root": [
+    0.1,
+    0.098,
+    0.094
+   ],
+   "tip": [
+    0.3,
+    0.295,
+    0.285
+   ]
+  },
+  "rest": {
+   "mouthPressLeft": 0.25,
+   "mouthPressRight": 0.25,
+   "eyeBlinkLeft": 0.12,
+   "eyeBlinkRight": 0.12
+  }
+ },
+ "root": [
+  0.05,
+  0.048,
+  0.045
+ ]
+}

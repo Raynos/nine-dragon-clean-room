@@ -115,7 +115,7 @@ def grow(strips, person, skin, used, tree):
     locks.append(base+n*(loft(base)*.46+.55)[...,None], n, np.clip((d-3)/(20 if bald else 9),0,1), FILL, 2, 3, shade=.87)
 
     seeds = MID+90*unit(rng.normal(size=(12000,3)))
-    seeds = seeds[inset(seeds)>1][:2680]
+    seeds = seeds[inset(seeds)>1][:person.get('hair_many', 2680)]
     # Densely sample the hairline and the two banks of the part.
     edge_seeds = unroll(boundary(rng.random(440)))
     if not parted:

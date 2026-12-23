@@ -1,0 +1,139 @@
+{
+ "macro": {
+  "gender": 1.0,
+  "age": 0.62,
+  "muscle": 0.5,
+  "weight": 0.75,
+  "height": 0.55,
+  "proportions": 0.75
+ },
+ "race": {
+  "asian": 1.0,
+  "caucasian": 0.0,
+  "african": 0.0
+ },
+ "skin": "old_asian_male",
+ "keep": 0.36,
+ "moves": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "browInnerUp",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "browDownLeft",
+  "browDownRight",
+  "mouthPressLeft",
+  "mouthPressRight"
+ ],
+ "skin_file": "old_lightskinned_male_diffuse2.png",
+ "views": {
+  "front": [
+   55,
+   0,
+   655,
+   724
+  ],
+  "quarter": [
+   795,
+   0,
+   1365,
+   724
+  ],
+  "side": [
+   1505,
+   0,
+   2172,
+   724
+  ]
+ },
+ "profile": [
+  -112,
+  68
+ ],
+ "marks": {
+  "cornea": [
+   2036,
+   290
+  ],
+  "wing": [
+   2055,
+   417
+  ],
+  "ear top": [
+   1731,
+   287
+  ],
+  "ear low": [
+   1776,
+   541
+  ],
+  "ear back": [
+   1675,
+   355
+  ],
+  "ear front": [
+   1797,
+   355
+  ]
+ },
+ "style": "short",
+ "hairline": 66,
+ "hairs": {
+  "brows": 2.4,
+  "brow length": 1.5,
+  "brow width": 1.25,
+  "beard": 0.8,
+  "lash": 2.4
+ },
+ "neck": 54,
+ "ease": 18.0,
+ "nearer": {
+  "top": 11,
+  "back": 13,
+  "ears": 1.5
+ },
+ "hair_crop": 0.6,
+ "cards": true,
+ "hair_seed": 113,
+ "forehead": [
+  15,
+  88
+ ],
+ "mirror": "whole",
+ "root": [
+  0.16,
+  0.157,
+  0.15
+ ],
+ "look": {
+  "grain": 0.85,
+  "dirt": 0.06,
+  "wet": 0.1,
+  "sun": 0.12,
+  "tired": 0.3,
+  "round": "collar",
+  "light": "lamp",
+  "hair": {
+   "root": [
+    0.28,
+    0.275,
+    0.265
+   ],
+   "tip": [
+    0.55,
+    0.54,
+    0.52
+   ]
+  },
+  "cap": true,
+  "rest": {
+   "browInnerUp": 0.3,
+   "eyeSquintLeft": 0.2,
+   "eyeSquintRight": 0.2
+  }
+ },
+ "hair_many": 2540
+}
