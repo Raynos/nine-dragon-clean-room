@@ -34,6 +34,13 @@ describe('whoever stands before the lens', () => {
     g.hero.pos.z = -3; g.camera.position.set(1.45, 1.8, -2.6); expect(drew()).toBeLessThan(p.people.length);
   });
 });
+describe('the market', () => {
+  it('has nobody right before his own lens, and everybody in a scene', async () => {
+    const g = { ...stage(), filmed: false }, m = await marketCrowd(g), drew = (): unknown[] => { m.draw(T); return (views.at(-2) as { drew: unknown[] }).drew; }, one = m.people[0]!;
+    g.hero.pos = { x: one.pos.x + 2.5, y: one.pos.y, z: one.pos.z }; g.camera.position.set(one.pos.x - .5, one.pos.y + 1.7, one.pos.z); expect(drew()).not.toContain(one); g.filmed = true; expect(drew()).toContain(one);
+    g.filmed = false; g.camera.position.set(one.pos.x + 5.5, one.pos.y + 1.7, one.pos.z); expect(drew()).toContain(one);
+  });
+});
 describe('the forty', () => {
   it('stand where they are put, walk as fast as their places move, and are there once those stop', async () => {
     const m = await marketCrowd(stage()), at = (z: number) => Array.from({ length: 40 }, (_, i) => ({ x: 14 + (i % 3) * 0.78, y: 0, z: z + Math.floor(i / 3) * 0.95, facing: 0 })), view = (): number => { m.draw(T); return 0; };

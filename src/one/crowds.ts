@@ -20,7 +20,7 @@ import { CANVAS } from './folk';
 import { Startle, type Place } from './startle';
 
 /** what these need of the page's game (pages/one/types.ts, Game) */
-export interface Stage { readonly scene: THREE.Scene; readonly camera: THREE.PerspectiveCamera; readonly hero: { readonly pos: Vec }; readonly marks?: Readonly<Record<string, { at: Vec; facing: number }>> }
+export interface Stage { readonly scene: THREE.Scene; readonly camera: THREE.PerspectiveCamera; readonly hero: { readonly pos: Vec }; /** the last picture was a scene's, not his own lens's */ readonly filmed?: boolean; readonly marks?: Readonly<Record<string, { at: Vec; facing: number }>> }
 export interface People { readonly people: readonly Live[]; tick(dt: number): void; draw(dt: number): void; stop(): void; /** from him to the nearest of them (m) */ nearest(): number | null }
 export interface Passengers extends People { /** back to the walls, with a clear way from his seat to the hatch. `now`: they stand there already */ back(now?: boolean): void; /** they all look there; null: where they like */ watch(at: Vec | null): void }
 export interface Forty { /** down the stair in step until the front rank stands at `at`; `now`: they stand there already. `steep`: how much the stair rises for each metre */ come(at: Vec, facing: number, now?: boolean, steep?: number): void; /** or each at a place of his own, once a tick for as long as they move: how fast they go is what lies between two calls. Whoever has no place is not seen */ stands(places: readonly { x: number; y: number; z: number; facing: number }[]): void; readonly there: boolean; gone(): void }
@@ -115,6 +115,8 @@ export async function marketCrowd(game: Stage): Promise<Market> {
   // (figures only: bodies would each have a step of their own, and nobody comes nearer to them than the grille)
   const ranks = new CrowdView(game.scene, game.camera, { bodies: 0, roster: nightRoster(24).filter((o) => o.key !== HER), most: 40, dye: nightDye, night: true, things: new Things(64), layer: 1 });
   await Promise.all([view.make(), ranks.make(1)]);
+  // (in his fight a bystander's bare forearm stood before the lens, half the picture high. A scene has its own places for lens and people)
+  const out = new Set<Live>(), seenNow = (all: readonly Live[]): readonly Live[] => { if (game.filmed) { out.clear(); return all; } return all.filter((p) => { const hit = inWay(game.camera.position, game.hero.pos, p.pos, out.has(p)); if (hit) out.add(p); else out.delete(p); return !hit; }); };
   const hose = coil(); game.scene.add(hose); hose.visible = false;
   let clock = 0, hosing = false, own: One[] | null = null, still = 0, told = false, march: { at: Vec; facing: number; left: number; steep: number } | null = null;
   const place = (): void => {
@@ -138,7 +140,7 @@ export async function marketCrowd(game: Stage): Promise<Market> {
       if (own && !told) { still++; for (const p of own) p.vel.x = p.vel.z = 0; } told = false;
       if (march && march.left > 0) march.left = Math.max(0, march.left - MARCH * dt); place();
     },
-    draw(dt) { mirrored.value = 0; ownLight(0.35); view.draw(dt, clock, game.camera.position, hosing ? [...crowd, ...four] : crowd, null); ranks.draw(dt, clock, game.camera.position, own ?? (march ? forty : []), null); },
+    draw(dt) { mirrored.value = 0; ownLight(0.35); view.draw(dt, clock, game.camera.position, seenNow(hosing ? [...crowd, ...four] : crowd), null); ranks.draw(dt, clock, game.camera.position, own ?? (march ? forty : []), null); },
     stop() { view.stop(); ranks.stop(); game.scene.remove(hose); hose.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); },
   };
 }
