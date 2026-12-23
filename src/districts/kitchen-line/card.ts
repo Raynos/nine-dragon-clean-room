@@ -18,10 +18,10 @@ export const FOOT = 250.12;
 const roof = (x: number, z: number, facing: number): Mark => ({ at: { x, y: 269.46, z }, facing });
 const spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: FOOT + 0.04, z }, facing });
 export const card: Card = {
-  id: 'kitchen-line', number: 3, name: 'Kitchen Line',
+  open: true, id: 'kitchen-line', number: 3, name: 'Kitchen Line',
   box: { min: { x: -200, y: 248, z: -71 }, max: { x: -136, y: 290, z: 28 } },
   // the street with its roofs, from the cliff's edge in the north to the long tables
-  walk: [{ min: { x: -198, y: 247, z: -52 }, max: { x: -137, y: 284, z: 23.8 } }, { min: { x: -162, y: 247, z: -70 }, max: { x: -137, y: 284, z: -52 } }], /* a sign of the plain city across the passage by the noodle shops, at the height of his head: not drawn, and he ran into it */ unpainted: [{ min: { x: -175, y: 250.9, z: 5 }, max: { x: -173, y: 256.8, z: 7.3 } }], stops: { stop: 'Kitchen Line' },
+  walk: [{ min: { x: -198, y: 247, z: -52 }, max: { x: -137, y: 284, z: 23.8 } }, { min: { x: -162, y: 247, z: -70 }, max: { x: -137, y: 284, z: -52 } }], /* the plain city's signs and awnings over the passage by the noodle shops, at the height of his head: not drawn, and he ran into them */ unpainted: [{ min: { x: -175.7, y: 250.2, z: 4.6 }, max: { x: -173, y: 257, z: 17 } }], stops: { stop: 'Kitchen Line' },
   // the city's plain blocks and what it hangs on them: all four are built anew here, side by side, and so is the gate's middle
   covers: [
     { min: { x: -166, y: 249, z: -22 }, max: { x: -150, y: 276, z: -2 } }, { min: { x: -178, y: 249, z: -22 }, max: { x: -160, y: 276, z: -2 } }, { min: { x: -177.2, y: 249, z: 1 }, max: { x: -160, y: 276, z: 20 } },
