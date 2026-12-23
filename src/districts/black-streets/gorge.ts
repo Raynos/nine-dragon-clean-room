@@ -7,7 +7,7 @@ import { hash2 } from '../../core/rng';
 import { arch } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import gorge from './gorge.json';
-import { BAYS, FLOOR, GORGE, WATER } from './where';
+import { ABOVE, BAYS, FLOOR, GORGE, WATER } from './where';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -24,8 +24,8 @@ const put = ([x, z, t]: Frame, a: number, out: number, y: number): V3 => { const
 interface Bank { frames: readonly Frame[]; on: 1 | -1; first: number; east: boolean }
 const BANKS: readonly Bank[] = [{ frames: gorge.east as unknown as Frame[], on: 1, first: gorge.first.east, east: true }, { frames: (gorge.west as unknown as Frame[]).map(([x, z, t]): Frame => [x, z, t + 180]), on: -1, first: gorge.first.west, east: false }];
 const tops = gorge.rows, ceiling = (j: number): number => (tops[j + 1] ?? SPRING + SLAB) - SLAB;
-/** is that bay part of the first street, which has fronts of its own? */
-const ours = (b: Bank, i: number, j: number): boolean => b.east && Math.abs(tops[j]! - FLOOR) < 0.1 && (BAYS as readonly number[]).includes(b.first + i);
+/** is that bay part of the first street or the one above it, which have fronts of their own? */
+const ours = (b: Bank, i: number, j: number): boolean => b.east && (j === 1 || (ABOVE && j === 2)) && (BAYS as readonly number[]).includes(b.first + i);
 /** four corners of the bay after a frame, edge and back, from left to right as one sees it from the river */
 function corners(b: Bank, i: number, y: number): { e0: V3; e1: V3; b0: V3; b1: V3 } { const [f, g] = b.east ? [b.frames[i]!, b.frames[i + 1]!] : [b.frames[i + 1]!, b.frames[i]!], o = 2; return { e0: put(f, -o, 1, y), e1: put(g, -o, 1, y), b0: put(f, -o, BACK, y), b1: put(g, -o, BACK, y) }; }
 const by = (v: V3, y: number): V3 => [v[0], y, v[2]];
@@ -36,10 +36,10 @@ export function banks(s: Shape): void {
     const f = b.frames[i]!, seed = b.first + i + (b.east ? 0 : 100), r = (k: number): number => hash2(seed + 700, k);
     s.at([f[0], 0, f[1]], f[2], () => s.box([-2, WATER - 2, BACK], [2, SPRING, -1], PIER, { bevel: 0.06, skip: 'yY' }));
     // (the city's rock comes forward beside its piers, in the plain city's light: a buttress before it, but not in the first street, whose fronts hide it)
-    const own = b.east && (BAYS as readonly number[]).some((n) => n === b.first + i || n + 1 === b.first + i); s.at([f[0], 0, f[1]], f[2], () => { for (const [y0, y1] of own ? [[WATER - 2, FLOOR - SLAB], [tops[2]!, SPRING + 1]] as const : [[WATER - 2, SPRING + 1]] as const) s.box([-3.5, y0, BACK], [3.5, y1, -2.2], WALL, { skip: 'yYz' }); });
+    const own = b.east && (BAYS as readonly number[]).some((n) => n === b.first + i || n + 1 === b.first + i); s.at([f[0], 0, f[1]], f[2], () => { for (const [y0, y1] of own ? [[WATER - 2, FLOOR - SLAB], [tops[ABOVE ? 3 : 2]!, SPRING + 1]] as const : [[WATER - 2, SPRING + 1]] as const) s.box([-3.5, y0, BACK], [3.5, y1, -2.2], WALL, { skip: 'yYz' }); });
     if (i + 1 >= b.frames.length) continue;
     // (behind the first street's homes there is none: where the street bends it stood before their walls and hid their windows)
-    { const { b0, b1 } = corners(b, i, 0); for (const [y0, y1] of b.east && (BAYS as readonly number[]).includes(b.first + i) ? [[WATER - 2, FLOOR - SLAB], [tops[2]!, SPRING + 1]] as const : [[WATER - 2, SPRING + 1]] as const) face(s, b0, b1, y0, y1, WALL); }
+    { const { b0, b1 } = corners(b, i, 0); for (const [y0, y1] of b.east && (BAYS as readonly number[]).includes(b.first + i) ? [[WATER - 2, FLOOR - SLAB], [tops[ABOVE ? 3 : 2]!, SPRING + 1]] as const : [[WATER - 2, SPRING + 1]] as const) face(s, b0, b1, y0, y1, WALL); }
     for (let j = 0; j < tops.length; j++) {
       const y = tops[j]!, { e0, e1, b0, b1 } = corners(b, i, y), mine = ours(b, i, j), down: V3 = [0, -1, 0];
       if (!mine) { s.quad(e0, e1, b1, b0, STONE, { normal: [0, 1, 0] }); face(s, e0, e1, y - SLAB, y, PIER); s.quad(by(e0, y - SLAB), by(e1, y - SLAB), by(b1, y - SLAB), by(b0, y - SLAB), UNDER, { normal: down }); }

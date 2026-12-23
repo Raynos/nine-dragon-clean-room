@@ -4,11 +4,11 @@ import { Green } from '../../look/green/green';
 import { Shape } from '../../look/parts/shape';
 import type { Shapes } from '../../zone/city/shapes';
 import { banks, bars, gorgeSolids, mouth, wells } from './gorge';
-import { homes, mural } from './homes';
-import { crate, decks, gates, ground, notices, railings, solidsOf, washing } from './street';
-import { city, turnOf } from './where';
+import { homes, mural, upstairs } from './homes';
+import { boarded, crate, decks, gates, ground, kitchen, notices, railings, solidsOf, washing } from './street';
+import { ABOVE, UPPER, city, turnOf } from './where';
 
 export const shapes: Shapes = () => {
-  const walls = new Shape(), floor = new Shape(), wet = new Shape(), cloth = new Green(); homes(walls); ground(floor, wet); decks(floor); railings(floor); gates(floor); crate(floor); notices(floor); mural(walls); lid(floor, city(12, 4.4, -1.3, 0.012), turnOf(12)); washing(cloth, floor); const far = new Shape(); banks(far); wells(far); mouth(far); bars(far); const { ground: solids, light } = solidsOf();
+  const walls = new Shape(), floor = new Shape(), wet = new Shape(), cloth = new Green(); homes(walls); ground(floor, wet); if (ABOVE) { upstairs(walls); ground(floor, wet, UPPER); boarded(floor); } decks(floor); railings(floor); gates(floor); crate(floor); notices(floor); kitchen(floor); mural(walls); lid(floor, city(12, 4.4, -1.3, 0.012), turnOf(12)); washing(cloth, floor); const far = new Shape(); banks(far); wells(far); mouth(far); bars(far); const { ground: solids, light } = solidsOf();
   return { look: { shapes: { homes: walls, street: floor, gorge: far }, wet, cloth }, lamps: [], prints: [], solids: [...light, ...gorgeSolids()], ground: { solids } };
 };

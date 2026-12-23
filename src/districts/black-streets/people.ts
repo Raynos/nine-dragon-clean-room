@@ -17,7 +17,7 @@ export const people: People = {
   stands: [
     // whom one speaks to: the trader behind his table, and who gives work
     { id: 'trader-keeper', ...card.spots['shop-keeper']!, does: 'sell', role: 'vendor', dry: true, voice: 'shop' }, stand('work', 11, 1.95, 2.75, 200, { does: 'talk', voice: 'tiles' }),
-    { id: 'noodles-keeper', ...card.spots['noodles-keeper']!, does: 'sell', role: 'vendor', dry: true, voice: 'porter' },
+    { id: 'noodles-keeper', ...card.spots['noodles-keeper']!, does: 'pot', role: 'vendor', dry: true, voice: 'skewer' },
     // at the tables that were laid: two over the river, one inside, one alone
     sits('table-host', 10, 2.25, 2.8, 90, 'chats', { voice: 'tiles' }), sits('table-guest', 10, 4.18, 2.65, -84, 'cup', { voice: 'granny' }),
     sits('eats', 9, 3.75, -2.2, 86, 'eat', { voice: 'porter' }), sits('opposite', 9, 5.68, -2.35, -84, 'hears', { voice: 'shop' }), sits('alone', 11, 3.65, -2.1, 90, 'cup', { voice: 'granny' }),

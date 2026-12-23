@@ -8,10 +8,11 @@ import { DOWN, THEIRS } from '../../src/districts/black-streets/left';
 import { CARRY, people } from '../../src/districts/black-streets/people';
 import { shapes } from '../../src/districts/black-streets/shapes';
 import { floors } from '../../src/districts/black-streets/floors';
-import { BOX, CEILING, DECKS, FLOOR, FRONTS, GORGE, RAILS, WAYS_IN, before, city, windows as panes } from '../../src/districts/black-streets/where';
+import { ABOVE, BOX, CEILING, DECKS, FLOOR, FRONTS, GORGE, RAILS, UPPER, UP_RAILS, WAYS_IN, before, city, windows as panes } from '../../src/districts/black-streets/where';
 import { windows } from '../../src/districts/black-streets/windows';
 import { zone } from '../../src/districts/black-streets/zone';
 import { Lit } from '../../src/life/windows';
+import { quietOf } from '../../src/zone/grounds';
 import save from '../../src/zone/parts/windows';
 
 test('forty doors, numbered downstream, none in another one\'s way', () => {
@@ -34,8 +35,8 @@ test('forty windows that can be reached and lit, the thieves and the living apar
   const [camp] = zone.camps, { min, max } = camp!.box, inside = (p: { x: number; z: number }, m = 0): boolean => p.x > min.x - m && p.x < max.x + m && p.z > min.z - m && p.z < max.z + m;
   for (const b of camp!.bands) for (const f of b) { expect(f.own, 'a kind there is').toBeTruthy(); expect(inside(f.at)).toBe(true); for (const g of b) if (g !== f) expect(Math.hypot(f.at.x - g.at.x, f.at.z - g.at.z)).toBeGreaterThan(1.1); }
   const all = [...people.stands.map((p) => p.at), ...people.rounds.flatMap((r) => r.along)]; expect(people.stands.length + people.rounds.length).toBeGreaterThanOrEqual(12); for (const p of all) expect(inside(p, 4), `${p.x} ${p.z}`).toBe(false);
-  for (const s of ['stop', 'shop', 'contract', 'view'] as const) expect(inside(card.spots[s]!.at, 6), s).toBe(false); expect(1 + DOWN.length + CARRY.length).toBeLessThanOrEqual(MOST); for (const n of THEIRS) { const [a, x, z] = DOWN[n - 1]!, [px, , pz] = city(a, x, z); expect(inside({ x: px, z: pz })).toBe(true); }
-  for (const j of zone.jobs) if (!j.work) expect(j.counts({ den: camp!.id, rank: 'elite' } as never)).toBe(true); expect(ACROSS).toHaveLength(7); for (const { at } of ACROSS) expect(at[1]).toBeGreaterThan(FLOOR);
+  for (const s of ['stop', 'shop', 'contract', 'view'] as const) expect(inside(card.spots[s]!.at, 6), s).toBe(false); /* (his own, and the lookouts') */ expect(2 + DOWN.length + CARRY.length).toBeLessThanOrEqual(MOST); for (const n of THEIRS) { const [a, x, z] = DOWN[n - 1]!, [px, , pz] = city(a, x, z); expect(inside({ x: px, z: pz })).toBe(true); }
+  for (const j of zone.jobs) if (!j.work) expect(zone.camps.filter((c) => j.counts({ den: c.id, rank: 'elite' } as never)), j.id).toHaveLength(1); expect(ACROSS).toHaveLength(7); for (const { at } of ACROSS) expect(at[1]).toBeGreaterThan(FLOOR);
 });
 test('a window he lit stays lit, is shown again as soon as the street is there, and the last one brings the answer once', () => {
   const kept: string[] = ['door-3'], said: string[] = []; let there = false; const show = (name: string, how: string): boolean => { if (there) said.push(`${name} ${how}`); return there; }, lit = new Lit(windows, kept, show);
@@ -45,6 +46,14 @@ test('a window he lit stays lit, is shown again as soon as the street is there, 
 test('nowhere along the street is its edge open: a railing, a deck with one, or a landing', () => {
   const along = (n: number, x: number): number => n * 9.3 + x, runs = [...RAILS.map(([[n, x], [m, y]]) => [along(n, x), along(m, y)]), ...DECKS.map(({ from: [n, x], to: [m, y] }) => [along(n, x), along(m, y)]), ...WAYS_IN.map(([n, a, b]) => [along(n, a), along(n, b)])].sort((a, b) => a[0]! - b[0]!);
   expect(runs[0]![0]).toBeLessThanOrEqual(along(4, 3)); for (let i = 1; i < runs.length; i++) expect(runs[i]![0]! - runs[i - 1]![1]!, `after ${runs[i - 1]![1]}`).toBeLessThan(0.05); expect(runs.at(-1)![1]).toBeGreaterThanOrEqual(along(13, 2)); expect(floors().filter((q) => q.tone === 'floor').length).toBeGreaterThan(3);
+});
+test.runIf(ABOVE)('in the street above nobody walks over the edge either, the lookouts keep to the paving, and no gang stands on ground that is quiet', () => {
+  const along = (n: number, x: number): number => n * 9.3 + x, open = [[8, -0.95, 1], [12, -0.8, 0.75]] as const, runs = [...UP_RAILS.map(([[n, x], [m, y]]) => [along(n, x), along(m, y)]), ...open.map(([n, a, b]) => [along(n, a), along(n, b)])].sort((a, b) => a[0]! - b[0]!);
+  expect(runs[0]![0]).toBeLessThanOrEqual(along(4, 3)); for (let i = 1; i < runs.length; i++) expect(runs[i]![0]! - runs[i - 1]![1]!).toBeLessThan(0.05); expect(runs.at(-1)![1]).toBeGreaterThanOrEqual(along(13, 2));
+  const [, breakers, round] = zone.camps, by = round!.walks!.by, lane = [5, 6].flatMap((n) => Array.from({ length: 21 }, (_, i) => city(n, i * 0.45, 0))).concat([city(7, 0, 0)]);
+  for (const { at } of round!.bands.flat()) for (const k of [0, 0.25, 0.5, 0.75, 1]) expect(Math.min(...lane.map((q) => Math.hypot(q[0] - at.x - by.x * k, q[2] - at.z - by.z * k))), String(k)).toBeLessThan(0.95);
+  const quiet = quietOf(zone); expect(quiet.map((q) => q.name)).toContain('stop'); for (const q of quiet) for (const c of [breakers!, round!]) for (const { at } of c.bands.flat()) for (const k of c.walks ? [0, 0.5, 1] : [0]) expect(Math.hypot(at.x + (c.walks?.by.x ?? 0) * k - q.at.x, at.y - q.at.y, at.z + (c.walks?.by.z ?? 0) * k - q.at.z), c.id + ' by ' + q.name).toBeGreaterThan(q.r + 2);
+  for (const id of ['find 4', 'find 5', 'find 6', 'up', 'wash-house'] as const) expect(Math.abs(card.spots[id]!.at.y - FLOOR - UPPER.up), id).toBeLessThan(0.1);
 });
 test('a lamp that is struck out goes dark for the street too, and burns again once it has been tended', () => {
   const l = new Lights(), hands = { carry: vi.fn(), putDown: vi.fn(), level: vi.fn() }, [, one] = l.lanterns, wide = (): number[] => hands.level.mock.calls.filter(([n, , grids]) => n === 1 && grids).map(([, much]) => much as number);

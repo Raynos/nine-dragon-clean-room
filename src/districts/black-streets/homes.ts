@@ -5,25 +5,26 @@ import { cage, creeper, leanTo } from '../../look/doors/hanging';
 import { pipes, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
-import { CEILING, DOOR, FLOOR, FRONTS, PROUD, windows, type Front } from './where';
+import { DOOR, FRONTS, LOWER, PROUD, UPPER, windows, type Front, type Row } from './where';
 
 const p = (scan: string, tint: V3, wet = 0.2, grime = 0.7): Paint => ({ scan, tint, wet, grime });
 /** old blue paint over lime, peeling: under a warm lamp it goes to a dark blue-grey and stands back, so that the pale floor, the doors and the faces are what one sees */
 const LIME: readonly Paint[] = [p('plaster-teal', [0.62, 0.78, 1.15]), p('plaster-mossy', [0.55, 0.72, 1.05]), p('plaster-pink', [0.75, 0.68, 0.8]), p('plaster-teal', [0.5, 0.7, 1])];
 const LOW: readonly Paint[] = [p('tile-worn', [1.1, 1.35, 1.3], 0.7), p('tile-white', [1.1, 1.1, 1], 0.7), p('tile-brown', [1.4, 1, 0.8], 0.7)];
 const HIGH = p('concrete-stained', [0.55, 0.64, 0.82], 0.4, 1), BLACK: Paint = { scan: 'plain', tint: [0.012, 0.012, 0.014], wet: 0.2 }, IRON = p('metal-flaking', [0.7, 0.66, 0.62], 0.5);
-const HIGH_AT = 5.5, TOP = CEILING - FLOOR;
 
-function front(s: Shape, f: Front, seed: number): void {
+/** `looted`: the back doors are torn out of their frames, the holes boarded up, and one looks between the boards into an empty room */
+function front(s: Shape, f: Front, seed: number, { high: TOP }: Row = LOWER, looted = false): void {
+  const HIGH_AT = Math.min(5.5, TOP - 0.3);
   const r = (k: number): number => hash2(seed + 40, k), w = f.wide / 2, holes: Hole[] = [], lime = LIME[Math.floor(r(1) * LIME.length)]!, low = LOW[Math.floor(r(2) * LOW.length)]!;
   for (const d of f.doors) { holes.push([d.x - DOOR.wide / 2, 0, d.x + DOOR.wide / 2, DOOR.high]); for (const q of windows(d)) holes.push([q.x - q.wide / 2, q.y, q.x + q.wide / 2, q.y + q.tall]); }
   const upTo = (a: number, b: number): Hole[] => holes.map((h): Hole => [h[0], Math.max(a, h[1]), h[2], Math.min(b, h[3])]).filter((h) => h[3] - h[1] > 0.01);
   wallWith(s, [-w, 0, w, 0.95], upTo(0, 0.95), low, PROUD - 0.01); wallWith(s, [-w, 0.95, w, HIGH_AT], upTo(0.95, HIGH_AT), lime, PROUD - 0.01); wallWith(s, [-w, HIGH_AT, w, TOP], [], HIGH, PROUD - 0.01);
   s.box([-w, 0.93, 0], [w, 0.985, 0.025], p('tile-brown', [0.7, 0.6, 0.5]), { skip: 'z' }); s.box([-w, HIGH_AT - 0.1, 0], [w, HIGH_AT + 0.06, 0.07], HIGH, { bevel: 0.015, skip: 'z' });
-  s.quad([-w, 0, -PROUD + 0.012], [w, 0, -PROUD + 0.012], [w, HIGH_AT, -PROUD + 0.012], [-w, HIGH_AT, -PROUD + 0.012], BLACK);
+  const torn = (d: Front['doors'][number]): boolean => looted && f.doors.length > 1 && d.n % 5 !== 2; s.at([0, 0, -PROUD + 0.012], 0, () => wallWith(s, [-w, 0, w, HIGH_AT], f.doors.filter(torn).map((d): Hole => [d.x - DOOR.wide / 2, 0, d.x + DOOR.wide / 2, DOOR.high]), BLACK, 0.01));
   for (const d of f.doors) {
     const [beside, above] = windows(d) as [ReturnType<typeof windows>[0], ReturnType<typeof windows>[0]];
-    s.at([d.x, 0, 0], 0, () => doorway(s, { seed: d.n, open: false, lamp: false, wide: DOOR.wide, high: DOOR.high, thick: PROUD, clear: f.wide < 3.6, plan: { number: d.n, hood: d.n % 3 ? 'none' : 'slab', frame: d.n % 8 === 5 ? 'timber' : undefined, bar: d.n % 5 === 0 ? 'chain' : 'gate' } as never }));
+    if (torn(d)) s.at([d.x, 0, 0], 0, () => gutted(s, d.n)); else s.at([d.x, 0, 0], 0, () => doorway(s, { seed: d.n, open: false, lamp: false, wide: DOOR.wide, high: DOOR.high, thick: PROUD, clear: f.wide < 3.6, plan: { number: d.n, hood: d.n % 3 ? 'none' : 'slab', frame: d.n % 8 === 5 ? 'timber' : undefined, bar: d.n % 5 === 0 ? 'chain' : 'gate' } as never }));
     for (const q of [beside, above]) window(s, { at: [q.x - q.wide / 2, q.y], wide: q.wide, tall: q.tall, lit: 0, room: d.n % 4, tint: [[1.5, 1.6, 1.4], [1.1, 1.6, 1.5], [1.9, 1.6, 1.2]][d.n % 3] as unknown as V3 });
     if (r(d.n + 20) < 0.4) s.at([above.x, above.y - 0.1, 0], 0, () => cage(s, { seed: d.n, wide: above.wide + 0.15, tall: above.tall + 0.15 }));
     else s.at([above.x, above.y + above.tall + 0.35, 0], 0, () => leanTo(s, { seed: d.n, wide: above.wide + 0.4, out: 0.45 }));
@@ -33,7 +34,7 @@ function front(s: Shape, f: Front, seed: number): void {
   s.at([w - 0.12, 0, 0.02], 0, () => pipes(s, { from: 0, to: TOP, count: 2, radius: 0.045 })); if (r(9) < 0.5) creeper(s, dice(seed + 9), -w + 0.2, w - 0.4, HIGH_AT, 0.05, 1.1);
 }
 /** A flat picture on a wall out of corners in its own metres, round its middle */
-function patch(s: Shape, x: number, y: number, z: number, line: readonly (readonly [number, number])[], paint: Paint): void {
+export function patch(s: Shape, x: number, y: number, z: number, line: readonly (readonly [number, number])[], paint: Paint): void {
   line.forEach(([a, b], i) => { const [c, d] = line[(i + 1) % line.length]!; s.quad([x, y, z], [x + a, y + b, z], [x + c, y + d, z], [x + c, y + d, z], paint, { normal: [0, 0, 1], uv: [[x, y], [x + a, y + b], [x + c, y + d], [x + c, y + d]] }); });
 }
 /** What the yard was before the lights went out: somebody painted a tub, its suds and a shirt over the windows by which they washed. It peels, and the wall round it too */
@@ -53,3 +54,13 @@ export function mural(s: Shape): void {
   });
 }
 export function homes(s: Shape): void { FRONTS.forEach((f, i) => s.at(f.at, f.turn, () => front(s, f, i))); }
+/** a hole where a door was: a bare room behind it, 1.7 m deep, splinters of the frame, and boards nailed across it by somebody who came too late */
+function gutted(s: Shape, n: number): void {
+  const w = DOOR.wide / 2, h = DOOR.high, z = -PROUD - 1.7, r = (k: number): number => hash2(n + 300, k), lime = LIME[n % LIME.length]!, wood = (k: number): Paint => p('wood-planks', [0.95 - (k % 3) * 0.14, 0.78 - (k % 3) * 0.12, 0.6 - (k % 3) * 0.1], 0.3, 0.6);
+  s.quad([-w - 0.5, 0, z], [w + 0.5, 0, z], [w + 0.5, h + 0.3, z], [-w - 0.5, h + 0.3, z], lime); s.quad([-w - 0.5, 0, -PROUD], [-w - 0.5, 0, z], [-w - 0.5, h + 0.3, z], [-w - 0.5, h + 0.3, -PROUD], lime); s.quad([w + 0.5, 0, z], [w + 0.5, 0, -PROUD], [w + 0.5, h + 0.3, -PROUD], [w + 0.5, h + 0.3, z], lime);
+  s.quad([-w - 0.5, 0.005, -PROUD], [w + 0.5, 0.005, -PROUD], [w + 0.5, 0.005, z], [-w - 0.5, 0.005, z], p('concrete-dark', [0.8, 0.8, 0.8], 0.4, 1), { normal: [0, 1, 0] }); s.quad([-w - 0.5, h + 0.3, z], [w + 0.5, h + 0.3, z], [w + 0.5, h + 0.3, -PROUD], [-w - 0.5, h + 0.3, -PROUD], BLACK, { normal: [0, -1, 0] });
+  for (const q of [-1, 1]) { const top = 0.7 + r(q + 3) * 1.4; s.box([q * w - 0.05, 0, -0.12], [q * w + 0.05, top, 0.03], wood(1), { bevel: 0.006 }); s.quad([q * w - 0.05, top, 0.031], [q * w + 0.05, top, 0.031], [q * w + 0.02 * q, top + 0.24, 0.031], [q * w + 0.02 * q, top + 0.24, 0.031], wood(1)); }
+  for (let i = 0; i < 4; i++) { const y = 0.42 + i * 0.47 + (r(i + 10) - 0.5) * 0.12, a = (r(i + 20) - 0.5) * 0.34, l = w + 0.16 + r(i + 30) * 0.12, dy = Math.sin(a) * l, dx = Math.cos(a) * l, hy = 0.075, o = 0.035 + i * 0.004; const c = (u: number, v: number, z1: number): V3 => [u * dx, y + u * dy + v * hy, z1]; s.quad(c(-1, -1, o), c(1, -1, o), c(1, 1, o), c(-1, 1, o), wood(i)); s.quad(c(-1, -1, 0), c(1, -1, 0), c(1, -1, o), c(-1, -1, o), wood(i), { normal: [0, -1, 0] }); s.quad(c(-1, 1, o), c(1, 1, o), c(1, 1, 0), c(-1, 1, 0), wood(i), { normal: [0, 1, 0] }); }
+}
+/** and the forty over them: their numbers run on */
+export function upstairs(s: Shape): void { FRONTS.forEach((f, i) => s.at([f.at[0], f.at[1] + UPPER.up, f.at[2]], f.turn, () => front(s, { ...f, doors: f.doors.map((d) => ({ ...d, n: d.n + 40 })) }, i + 50, UPPER, true))); }

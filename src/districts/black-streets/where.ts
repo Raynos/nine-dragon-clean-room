@@ -3,6 +3,11 @@
 // the bay between it and the next at 2 to 7.3; what is built by the city ends at z 1, and the wooden decks beyond it are ours.
 export type V3 = readonly [number, number, number];
 export const FLOOR = 18, /** under the next street */ CEILING = 25.4, /** the river's surface */ WATER = 11.75;
+/** The two streets there are: how much higher than the first, and how high its rooms are (m) */
+export interface Row { up: number; high: number }
+/** The street above is built, but nobody gets up to it yet: false leaves it as the gorge draws it, its gate locked and nobody in it. True once its floors have been felt */
+export const ABOVE: boolean = false;
+export const LOWER: Row = { up: 0, high: CEILING - FLOOR }, UPPER: Row = { up: 8, high: 5.4 };
 /** the middle of the lane before each pier, and how it is turned (city pieces d.black.<n>.-1.1.lane) */
 export const ARCHES: Readonly<Record<number, readonly [x: number, z: number, turn: number]>> = {
   4: [-63.072, 76.425, -73.44], 5: [-60.457, 83.572, -71.16], 6: [-57.665, 91.266, -72.24], 7: [-54.728, 99.516, -76.68], 8: [-52.266, 108.239, -83.34], 9: [-52.2, 117.471, -90.56], 10: [-52.304, 126.797, -98.34], 11: [-54.04, 135.871, -106.68], 12: [-57.739, 144.017, -112.24], 13: [-61.361, 151.804, -115.68],
@@ -29,14 +34,23 @@ export function sections({ from, to, out }: (typeof DECKS)[number]): { a: V3; b:
 /** where the street has its open edge, and a railing: from an arch and x to an arch and x. Along a stairwell too: its wall stands 0.7 m off, and he would fall between them. Only the landings (WAYS_IN) are open */
 /** a wooden box between the trader's table and the door to its right: arch, x, z */
 export const CRATE = [10, 5.72, -3.35] as const;
-export const RAILS = [[[4, 3], [5, 3]], [[7, 5], [8, -0.95]], [[8, 0.7], [9, 0.5]], [[11, 3], [12, -0.8]], [[12, 0.75], [13, 2]]] as const, WAYS_IN = [[8, -0.95, 0.7], [12, -0.8, 0.75]] as const;
+/** the shelf behind the cook on the deck, on the ninth bay: x of its middle, z, and how high its board lies */
+export const SHELF = { n: 9, x: 5.2, z: 4.2, high: 1.02 } as const;
+export const RAILS = [[[4, 3], [5, 3]], [[7, 5], [8, -0.95]], [[8, 1], [9, 0.5]], [[11, 3], [12, -0.8]], [[12, 0.75], [13, 2]]] as const, WAYS_IN = [[8, -0.95, 1], [12, -0.8, 0.75]] as const;
 /** Iron gates, locked: across both ends of this first street, from its back wall to its edge, and before the two landings. The streets behind them are not
  *  made yet. Each a line, from and to: arch, x, z */
-export const GATES = [[[4, 3.2, BACK], [4, 3.2, EDGE]], [[13, 1.9, BACK], [13, 1.9, EDGE]], ...WAYS_IN.map(([n, a, b]) => [[n, a, EDGE - 0.06], [n, b, EDGE - 0.06]] as const)] as const;
+export const GATES = [[[4, 3.2, BACK], [4, 3.2, EDGE]], [[13, 1.9, BACK], [13, 1.9, EDGE]], ...WAYS_IN.slice(ABOVE ? 1 : 0).map(([n, a, b]) => [[n, a, EDGE - 0.06], [n, b, EDGE - 0.06]] as const)] as const;
+/** The same for the street above: at both its ends, before the second well, and in the wells: the way down from the first street, and the way on up from the second */
+export const UP_RAILS = [[[4, 3], [8, -0.95]], [[8, 1], [12, -0.8]], [[12, 0.75], [13, 2]]] as const;
+export const SHUT: readonly (readonly [V3, V3])[] = [
+  ...GATES.map(([[n, x, z], [m, u, w]]) => [city(n, x, z), city(m, u, w)] as const),
+  ...(!ABOVE ? [] : [[[4, 3.2, BACK], [4, 3.2, EDGE]], [[13, 1.9, BACK], [13, 1.9, EDGE]], [[12, -0.8, EDGE - 0.06], [12, 0.75, EDGE - 0.06]]] as const).map(([[n, x, z], [m, u, w]]) => [city(n!, x!, z!, UPPER.up), city(m!, u!, w!, UPPER.up)] as const),
+  ...(!ABOVE ? [] : [[[-56.72, FLOOR, 109.32], [-55.3, FLOOR, 109.32]], [[-55.25, FLOOR + UPPER.up, 109.32], [-53.85, FLOOR + UPPER.up, 109.32]]] as const),
+];
 /** all that is drawn and stands here */
 /** the whole gorge under the lid: the city's plain pieces that lie wholly in here are not drawn, gorge.ts draws them (the same numbers in tools/zone/gorge.py). It begins just over the water, which stays the city's to swim in; what stands in the water lies in the boxes of covers.json, between the middles of the waters */
 export const GORGE = { min: { x: -128, y: 11.45, z: 41 }, max: { x: -40, y: 63.9, z: 247 } };
-export const BOX = { min: { x: -66, y: 10.5, z: 77 }, max: { x: -40, y: 27, z: 158 } };
+export const BOX = { min: { x: -66, y: 10.5, z: 77 }, max: { x: -40, y: ABOVE ? 31.6 : 27, z: 158 } };
 
 /** Forty doors: two at the back of each bay, one in each of its sides, one in the pier's front. Their numbers run downstream */
 export interface Front { /** the lower middle of its wall */ at: V3; turn: number; wide: number; doors: readonly { n: number; /** along the wall */ x: number; /** which side its window is on */ side: 1 | -1; /** the window beside it: m */ pane: number }[] }
