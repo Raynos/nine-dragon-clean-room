@@ -4,7 +4,7 @@
 //   node tools/ship/found.mjs     about a second. tools/ship.mjs does it before each commit
 //
 // What a loader asks for stands in its own line: `import: 'load'`, or the names in glob<{ story: Story }>. A name with a ? and a type `X | undefined` may be missing.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseSync } from 'vite';
@@ -31,7 +31,7 @@ export function exportsOf(path, text) { const all = parseSync(path, text).module
 
 /** What is wrong in this folder. `only`: just what these files have to do with */
 export function look(folder, only = null) {
-  const code = ['src', 'pages'].flatMap((top) => readdirSync(join(folder, top), { recursive: true }).filter((n) => n.endsWith('.ts')).map((n) => `${top}/${n.replaceAll('\\', '/')}`)), wrong = [], texts = new Map(), read = (path) => { if (!texts.has(path)) texts.set(path, readFileSync(join(folder, path), 'utf8')); return texts.get(path); }, has = new Map();
+  const code = ['src', 'pages'].filter((top) => existsSync(join(folder, top))).flatMap((top) => readdirSync(join(folder, top), { recursive: true }).filter((n) => n.endsWith('.ts')).map((n) => `${top}/${n.replaceAll('\\', '/')}`)), wrong = [], texts = new Map(), read = (path) => { if (!texts.has(path)) texts.set(path, readFileSync(join(folder, path), 'utf8')); return texts.get(path); }, has = new Map();
   for (const loader of code) for (const { names, fits } of read(loader).includes('import.meta.glob') ? asksOf(loader, read(loader)) : []) for (const path of code) {
     if ((only && !only.has(path) && !only.has(loader)) || !fits(path)) continue; if (!has.has(path)) has.set(path, exportsOf(path, read(path))); const mine = has.get(path), gone = mine ? names.filter((n) => !mine.has(n)) : [];
     if (gone.length) wrong.push(`${path}: ${loader} loads every file of ${dirname(path)} that is called so, and asks it for \`${gone.join('`, `')}\`, which it does not export. If it is something else, put it into another folder.`);
