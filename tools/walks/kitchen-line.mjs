@@ -19,6 +19,7 @@ const names = (w) => w.p.evaluate(() => [...new Set(document.body.innerText.matc
 export default [
   ['open', 150, (w) => w.open()],
   ['mender', 60, async (w) => { await w.counter([-149.93, FOOT + 0.05, -42.66], -2.34, 'mender'); }],
+  ['sacks', 110, (w) => w.gang('kitchen-line.sack-cutters', [-150, FOOT + 0.05, -54.5], w.NORTH, { men: 3, pays: false })],
   ['bowls', 150, async (w) => {
     const was = await w.is(), says = await round(w, (l) => HOLDS[l]), v = await w.is(), n = Number(/(\d+) bowls? at the window/.exec(says)?.[1] ?? 0);
     w.check('a steady hand gets a medal, and is paid', n >= 6 && /medal/.test(says) && v.coins > was.coins, `${n} bowls, ${was.coins} to ${v.coins} coins. ${says.slice(0, 500)}`); await w.press('Leave'); await w.wait(800);
