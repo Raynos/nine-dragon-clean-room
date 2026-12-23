@@ -13,12 +13,12 @@ const inside = (id: string, house: number, by: number, deep: number, turn: numbe
 const walk = (id: string, way: readonly (readonly [q: number, s: number])[], pace: number, more: Partial<Goes> = {}): Goes => ({ id, along: way.map(([q, s]) => at(q, s)), pace, dry: true, ...more });
 const DAY = [7, 19] as const, LATE = [16, 2] as const;
 
-/** More of them for the middle distance: before the shops, at the rail, on their way. Nobody where the robbers are (s 27.6 to 36.2), at the trader's counter or
+/** More of them for the middle distance: before the shops, at the rail, on their way. Nobody where the robbers are (their box lies across the hollow: between the columns it reaches from s 23.5 to 39.5), at the trader's counter or
  *  at the stop (s 5 to 8 and 10 to 16, there the lens stands behind him), and the way between the columns stays free. Few, for it is a quiet street */
 const crowd: Gathering = { most: 10, phone: 5, places: [
-  { does: 'stands', along: [at(-2.3, 38.4), at(-2.3, 41.6)], facing: (TURN + ROCK) * RAD, many: 3 },
+  { does: 'stands', along: [at(-2.3, 40.3), at(-2.3, 42.4)], facing: (TURN + ROCK) * RAD, many: 2 },
   { does: 'stands', along: [at(5.6, 6), at(5.6, 7.6)], facing: (TURN + GORGE) * RAD, many: 2 }, { does: 'stands', along: [at(1.75, 39), at(1.35, 43)], facing: (TURN + GORGE) * RAD, many: 2 }, { does: 'stands', along: [at(-2.5, 46), at(-2.5, 47.2)], facing: (TURN + ROCK) * RAD, many: 1 },
-  { does: 'walks', along: [at(2.2, 19.4), at(2.1, 25.4)], many: 1 }, { does: 'walks', along: [at(-1.95, 37.6), at(-1.95, 43), at(-2.05, 49.2)], many: 2 },
+  { does: 'walks', along: [at(2.2, 19.4), at(2.1, 25.4)], many: 1 }, { does: 'walks', along: [at(-1.95, 40.4), at(-1.95, 44), at(-2.05, 49.2)], many: 1 },
 ] };
 
 export const people: People = {
