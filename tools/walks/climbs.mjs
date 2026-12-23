@@ -10,7 +10,7 @@ const ONE = [
   { id: 'drowned-market', what: 'the roof across the hall', from: [103.5, 103.1, 160.09], iron: [100.5, 162.99], floor: 113.5, view: [100.76, 165.6], chest: [98.81, 167.42] },
   { id: 'red-door', what: 'the small house', from: [151.54, 192.1, 30.49], iron: [147.9, 26.3], floor: 197.9, view: [143.4, 26.7], chest: [145.46, 25.86], gang: 'red-door.tower' },
   { id: 'the-well', what: 'the terrace', from: [-7.6, 211.1, 39.7], iron: [-11.9, 40], floor: 216.41, view: [-11.4, 37.4], chest: [-12.4, 38.4] },
-  { id: 'riverside', what: 'the end of the row', from: [-73.49, 64.1, -67.67], iron: [-72.66, -70.93], floor: 77, view: [-72, -79.6], chest: [-76.4, -76.4] },
+  { id: 'riverside', what: 'the end of the row', from: [-73.49, 64.1, -67.67], iron: [-72.66, -70.93], floor: 77, view: [-72.32, -77.40], chest: [-76.4, -76.4] },
   { id: 'coffin-row', what: "the last rack's roof", from: [-89.9, 158.15, -70], iron: [-91.48, -74.27], floor: 166.37, view: [-90.75, -76.55], chest: [-91.95, -76.7] },
   { id: 'foundry', what: 'the tin roof', from: [-52.4, 65.1, 134.6], iron: [-51.48, 130.85], floor: 73.6, view: [-53.4, 129.1], chest: [-49.6, 125.9] },
 ];
