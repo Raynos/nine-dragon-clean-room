@@ -25,6 +25,8 @@ export interface Attack {
   recover: number;
   cd: number;
   mul: number;
+  /** It is meant to be the end of him, from full health too, and what announces it says so. Any other leaves him a tenth if he was above 60 % (combat/ease.ts) */
+  kills?: true;
   /** arc and ring: how far it hits; leap: the spot's radius; dash and shots: the line's half width */
   reach: number;
   /** arc and ring: it passes over a hero nearer than this */

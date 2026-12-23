@@ -40,5 +40,9 @@ export const outranks = (foe: number, hero: number): boolean => overLevelHits(fo
 export const fullFor = (maxHp: number, foe: number, hero: number): number => (outranks(foe, hero) ?Math.max(maxHp, heroHp(foe) * overLevelHits(foe, hero)) : maxHp);
 /** what a blow takes, of what it was made to take */
 export const eased = (e: Ease, amount: number, full: number): number => Math.max(1, Math.min(Math.round(amount * e.hurts), Math.floor(full * MOST)));
+/** Above this share of his own full health no single blow of anybody's is the end of him, however far above him that one stands: so much of it is left him, and the next may kill.
+ *  A blow that is meant to kill, and is announced as such, says so itself (`Attack.kills`) */
+export const WHOLE = 0.6, LEAVES = 0.1;
+export const spared = (amount: number, hp: number, maxHp: number): number => (hp > maxHp * WHOLE ? Math.min(amount, Math.max(1, Math.floor(hp - maxHp * LEAVES))) : amount);
 /** how long it is shown first */
 export const warned = (e: Ease, wind: number): number => Math.max(LEAST, wind * e.warns);

@@ -14,7 +14,7 @@ import type { Foe } from '../foes/foe';
 import { M } from '../metrics';
 import { bite, foeHit, heroHit, heroHp } from './balance';
 import { COUNTER, FINISHER, isRanged, MELEE_IDS, RANGED_IDS, RULES, WEAPONS, weaponLevel, type Melee, type MeleeId, type Move, type Ranged, type RangedId, type WeaponId } from './data';
-import { eased, fullFor } from './ease';
+import { eased, fullFor, spared } from './ease';
 import { tellLive, type Hit, type Tell } from './events';
 import type { Fight } from './fight';
 import { fallWay, HURT, reactionTo, type Reaction } from './hurt';
@@ -835,7 +835,7 @@ export class Fighter {
   take(tell: Tell, mul: number, d: Vec, knock: number, how?: Reaction): void {
     const { element } = tell.attack, h = this.hero, near = tell.attack.strike !== 'shot' && Math.hypot(tell.foe.pos.x - h.pos.x, tell.foe.pos.z - h.pos.z) < 6;
     const resist = element === 'heat' && this.hasPerk('blue-rupture') ? PERKS['blue-rupture'].damage : element === 'shock' && this.hasPerk('switch-house') ? PERKS['switch-house'].damage : 1;
-    const made = foeHit(tell.foe.level, this.level, mul * resist), amount = this.fight.costs(tell, made, fullFor(this.maxHp, tell.foe.level, this.level)), o = this.suffer(amount, d, knock, how ?? reactionTo(made / bite(tell.foe.level), this.maxHp));
+    const made = foeHit(tell.foe.level, this.level, mul * resist), costs = this.fight.costs(tell, made, fullFor(this.maxHp, tell.foe.level, this.level)), amount = tell.attack.kills ? costs : spared(costs, this.hp, this.maxHp), o = this.suffer(amount, d, knock, how ?? reactionTo(made / bite(tell.foe.level), this.maxHp));
     this.fight.freeze(HURT.stop[o.how], near ? tell.foe : undefined);
     this.fight.emit({ type: 'hurt', tell, amount, hp: Math.max(0, this.hp), ...o });
     this.falls(tell);
