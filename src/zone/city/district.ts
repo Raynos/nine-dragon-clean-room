@@ -30,6 +30,7 @@ export interface Card {
    *  railing have boxes that overlap. Whoever stands on it is here, however small the other box is, and where his own box ends too early (`whose`) */ floor?: readonly (readonly [x: number, z: number])[];
   /** The city's plain pieces that lie wholly inside one of these are not drawn while the district is; they stay solid. Boxes and not
    *  numbers of pieces: every new city numbers them anew */ covers?: readonly Box[];
+  /** now and then its power fails for a minute (open/happens.ts) */ fails?: true;
   /** city pieces that lie wholly inside one of these are not there at all, neither seen nor solid. After a change here the enemies' floors
    *  are felt anew (tools/zone/ways.mjs) */ gone?: readonly Box[];
   /** What is painted on the city (stalls, signs, crates) with its middle in one of these is not there at all, neither seen nor solid. Under

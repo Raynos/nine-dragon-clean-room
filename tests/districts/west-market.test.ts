@@ -9,7 +9,7 @@ import { Block } from '../../src/look/kit/block';
 import { people } from '../../src/districts/west-market/people';
 import { heightAt } from '../../src/districts/west-market/moving';
 import { FROM, PLAN, TO } from '../../src/districts/west-market/plan';
-import { ROAD, outOf, road, spot } from '../../src/districts/west-market/where';
+import { ROAD, outOf, road, spot, SHUT, inRoom } from '../../src/districts/west-market/where';
 import { streetLook } from '../../src/look/street/look';
 import { faults } from '../../src/look/street/plan';
 
@@ -24,7 +24,7 @@ test('a place is where its s and q say, there and back', () => { for (const s of
 test('the way through is free, 1.8 m to each side, from end to end', () => {
   const all = solidsOf(); for (let s = FROM; s <= TO; s += .5) { const r = road(s), near = Math.min(...all.map((b) => gap(b, r.x, ROAD, r.z))); expect(near, `${s} m from the bridge`).toBeGreaterThan(1.8); }
 });
-test('nobody is put into something solid at a named place', () => { const all = solidsOf(); for (const [name, { at }] of Object.entries(card.spots)) expect(Math.min(...all.map((b) => gap(b, at.x, at.y, at.z))), name).toBeGreaterThan(.45); });
+test('nobody is put into something solid at a named place', () => { const all = solidsOf(); for (const [name, { at }] of Object.entries(card.spots)) /* (the foot of the radio on its desk: nobody stands there) */ if (name !== 'radio-set') expect(Math.min(...all.map((b) => gap(b, at.x, at.y, at.z))), name).toBeGreaterThan(.45); });
 test('everybody has room where they stand and walk, and a name of their own', () => {
   const all = solidsOf(), { stands, rounds } = people, ids = [...stands, ...rounds].map((p) => p.id), clear = (p: { x: number; y: number; z: number }): number => Math.min(...all.map((b) => gap(b, p.x, p.y, p.z)));
   expect(new Set(ids).size).toBe(ids.length); expect(stands.length + rounds.length).toBeLessThanOrEqual(66);
@@ -48,4 +48,8 @@ test('it costs no more than a street may', () => {
 test('the poles of a stall\'s awning reach down to its floor, and not up into the sky', () => {
   const b = new Block({ ground: 250.15 }); b.at([0, 250, 0], 0, () => roofedStall(b, { seed: 307, wide: 2.4, cloth: 'teal', sells: 'tea', ground: 250.15 })); const g = b.walls.build(); g.computeBoundingBox(); const { min, max } = g.boundingBox!;
   expect(min.y).toBeGreaterThan(249.9); expect(max.y).toBeLessThan(253.2);
+});
+test("the radio mender's room: shut on every side with nothing to do in it, or open on every side", () => {
+  const all = solidsOf(), closed = ([x, y, z]: readonly [number, number, number]): boolean => all.some((b) => gap(b, x, y, z) < .06), ways = [inRoom(-1.6, 2.22, 1.2), inRoom(-3.22, .45, 1.5), /* (gap looks from .3 m over that place) */ inRoom(.5, .1, 2.6)];
+  for (const at of ways) expect(closed(at)).toBe(SHUT); expect(!!card.spots.radio).toBe(!SHUT); expect(people.stands.some((x) => x.id === 'mender')).toBe(!SHUT);
 });

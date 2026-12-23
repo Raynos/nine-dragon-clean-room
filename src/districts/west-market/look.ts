@@ -7,14 +7,15 @@ import { card } from './card';
 import { hands } from './hands';
 import { hoist } from './moving';
 import { PLAN } from './plan';
+import { roomThings } from './room';
 import { ROAD, SHELF } from './where';
 import { zone } from './zone';
 
 export { solidsOf } from './shapes';
 /** what is sold, and where he and the seller stand (src/zone/open/food.ts, shops.ts) */
-const counters = Object.fromEntries((['noodles', 'noodles-keeper', 'trader', 'trader-keeper'] as const).map((k) => [k, card.spots[k]!]));
+const counters = Object.fromEntries((['noodles', 'noodles-keeper', 'trader', 'trader-keeper', 'radio', 'radio-set'] as const).flatMap((k) => (card.spots[k] ? [[k, card.spots[k]]] : [])));
 export async function load({ phone }: { readonly phone: boolean }) {
-  const { prints, ...drawn } = await shapesOf(card.id, { phone }), [high, work, put] = await Promise.all([above(), hoist(), hands()]), things: THREE.Object3D[] = [...streetThings(PLAN, prints), ...high, ...put, work.group];
+  const { prints, ...drawn } = await shapesOf(card.id, { phone }), [high, work, put, room] = await Promise.all([above(), hoist(), hands(), roomThings()]), things: THREE.Object3D[] = [...streetThings(PLAN, prints), ...high, ...put, ...room, work.group];
   return { ...drawn, things, zone: { ...zone, spots: { ...zone.spots, ...counters } }, draw: (dt: number) => work.draw(dt), end: () => work.end() };
 }
 /** the shelf's height, for tests */ export const FLOOR = { road: ROAD, shelf: SHELF };

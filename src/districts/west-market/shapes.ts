@@ -9,6 +9,7 @@ import { endStops } from './end';
 import { handStops } from './hands';
 import { TOWER } from './made';
 import { PLAN } from './plan';
+import { room, roomBoxes } from './room';
 import { HOUSES } from './stalls';
 import { GATE, HOIST, ROAD, east, spot } from './where';
 
@@ -22,6 +23,7 @@ export function solidsOf(): Flat[] {
   for (const [s, q, along, high] of SHOPS) out.push(boxAt(spot(s, q), along, high, 1.5, east(s)));
   for (const h of HOUSES) { const s = (h.from + h.to) / 2; out.push(boxAt(spot(s, h.q - h.deep / 2 + .1), (h.to - h.from) / 2, h.top / 2, h.deep / 2 - .1, east(s))); }
   for (const { at, half, turn } of handStops()) out.push(boxAt(at, half[0], half[1], half[2], turn));
+  out.push(...roomBoxes());
   const h = TOWER.half; for (const x of [-h, h]) for (const z of [-h, h]) tower(x, 0, z, .08, TOWER.top / 2, .08);
   TOWER.decks.forEach((y, i) => { const last = i === TOWER.decks.length - 1; tower(last ? 0 : i % 2 ? h / 2 : -h / 2, y - .1, 0, last ? h : h / 2 + .1, .045, h + .1); });
   const t = GATE.turn * Math.PI / 180; for (const k of [-1, 1]) out.push(boxAt([GATE.at[0] + Math.cos(t) * 3.72 * k, GATE.at[1], GATE.at[2] - Math.sin(t) * 3.72 * k], .26, 2.6, .26, GATE.turn));
@@ -31,6 +33,6 @@ export function solidsOf(): Flat[] {
   return out;
 }
 export const shapes: Shapes = () => {
-  const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); paving(look.wet);
+  const { look, lamps, prints, solids } = streetShapes(PLAN, (b) => { byHand(b); room(b); }), own = solidsOf(); paving(look.wet);
   return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hx * q.hz > .2)], ground: { solids: own.map(stops) } };
 };

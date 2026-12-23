@@ -11,7 +11,7 @@ export type Side = 'n' | 's' | 'e' | 'w';
 /** in that wall, `at` metres from its middle (towards +x or +z), from `low` to `high` over the floor */
 export interface Opening { side: Side; at: number; wide: number; high: number; low?: number }
 export interface Hut {
-  /** the middle of its floor */ at: V3;
+  /** the middle of its floor */ at: V3; /** degrees, as the kit turns things (Shape.at): its sides are named as if it were not turned */ turn?: number;
   /** outside: along x, along z, and the height of its ceiling */ size: readonly [number, number, number];
   openings: readonly Opening[]; /** in the roof: its middle from the middle of the room, and its size */ hatch?: { at: readonly [number, number]; size: readonly [number, number] };
   outer: Paint; inner: Paint; floor: Paint; roof: Paint; frame: Paint;
@@ -34,7 +34,7 @@ function lid({ size: [w, d, h], hatch }: Hut): Six[] {
 }
 export function hut(b: Block, o: Hut): void {
   const s = b.walls, { size: [w, d, h], hatch } = o, X = w / 2, Z = d / 2;
-  s.at(o.at, 0, () => {
+  s.at(o.at, o.turn ?? 0, () => {
     // each wall twice: its outside, and a thin skin in the room's own colour
     for (const { side, box: [x0, x1, y0, y1, z0, z1] } of pieces(o)) {
       const t = .02, [a, c]: [Six, Six] = side === 'n' ? [[x0, x1, y0, y1, z0, z1 - t], [x0, x1, y0, y1, z1 - t, z1]] : side === 's' ? [[x0, x1, y0, y1, z0 + t, z1], [x0, x1, y0, y1, z0, z0 + t]] : side === 'w' ? [[x0, x1 - t, y0, y1, z0, z1], [x1 - t, x1, y0, y1, z0, z1]] : [[x0 + t, x1, y0, y1, z0, z1], [x0, x0 + t, y0, y1, z0, z1]];
@@ -51,4 +51,8 @@ export function hut(b: Block, o: Hut): void {
     }
   });
 }
-export const hutSolids = (o: Hut): Solid[] => [...pieces(o).map((p) => p.box), ...lid(o)].map(([x0, x1, y0, y1, z0, z1]): Solid => ({ tone: 'wall', x: o.at[0] + (x0 + x1) / 2, y: o.at[1] + (y0 + y1) / 2, z: o.at[2] + (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 }));
+type Flat = { x: number; y: number; z: number; hx: number; hy: number; hz: number; /** rad */ yaw: number };
+/** a box in its room, given from the middle of its floor, as it stands in the city */
+export function inHut({ at, turn = 0 }: Hut, x: number, y: number, z: number, hx: number, hy: number, hz: number): Flat { const yaw = turn * Math.PI / 180, c = Math.cos(yaw), s = Math.sin(yaw); return { x: at[0] + c * x + s * z, y: at[1] + y, z: at[2] - s * x + c * z, hx, hy, hz, yaw }; }
+export const hutBoxes = (o: Hut): Flat[] => [...pieces(o).map((p) => p.box), ...lid(o)].map(([x0, x1, y0, y1, z0, z1]) => inHut(o, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2));
+export const hutSolids = (o: Hut): Solid[] => hutBoxes(o).map(({ yaw, ...b }): Solid => ({ tone: 'wall', ...b, ...(yaw && { rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }) }));

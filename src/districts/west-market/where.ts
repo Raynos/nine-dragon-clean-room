@@ -31,5 +31,11 @@ export function sOf(z: number): number { let a = -112, b = 118; for (let i = 0; 
 export function outOf(x: number, z: number): { s: number; q: number } { let s = sOf(z); for (let i = 0; i < 4; i++) { const r = road(s); s += (x - r.x) * r.ax + (z - r.z) * r.az; } const r = road(s); return { s, q: -(x - r.x) * r.az + (z - r.z) * r.ax }; }
 /** the hoist tower stands where the bridge points */
 export const HOIST = { s: 3.6, q: -10.3 } as const;
+/** the radio mender's room on the tea lodging's roof: the middle of its floor, metres over the shelf */
+/** Shut: door, window and hatch are boarded up, nobody is at home and nothing lies there. False opens it, once somebody has been through it by keys */
+export const SHUT: boolean = true;
+export const MENDER = { s: 76.85, q: -13.75, up: 9.6 } as const;
+/** a place in that room: `x` metres north of its middle, `z` out to the gorge */
+export function inRoom(x: number, z: number, up = 0): V3 { const t = east(MENDER.s) * Math.PI / 180, [cx, , cz] = spot(MENDER.s, MENDER.q); return [cx + Math.cos(t) * x + Math.sin(t) * z, SHELF + MENDER.up + up, cz - Math.sin(t) * x + Math.cos(t) * z]; }
 /** the end of the bridge: its middle in the city, and the way he comes from the square */
 export const GATE = { at: [-211.2, ROAD - .13, 138.95] as V3, turn: 77.4 } as const;

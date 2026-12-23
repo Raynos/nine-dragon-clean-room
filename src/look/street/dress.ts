@@ -50,7 +50,7 @@ function houses(plan: StreetPlan, f: Front): House[] {
   return cuts.slice(1).map((x1, i): House => {
     const x0 = cuts[i]!, wide = x1 - x0, own = seed + i * 101, d = dice(own), feet = [footAt(f, x0), footAt(f, x1)], at: V3 = [f.left[0] + Math.cos(t) * x0, 0, f.left[1] - Math.sin(t) * x0], doors = f.doors.filter((q) => q.at > x0 && q.at < x1).map((q) => ({ ...q, at: q.at - x0 })).sort((a, b) => a.at - b.at);
     let room = Infinity, over = Infinity; for (let x = 0; x <= wide + .01; x += wide / 6) { const q = onWay(plan.way, at[0] + Math.cos(t) * x, at[2] - Math.sin(t) * x); room = Math.min(room, q.off - q.free / 2); over = Math.min(over, q.off + q.free / 2); }
-    const ground = Math.max(...feet, ...doors.map((q) => q.y + q.high - GROUND + .5)) + GROUND, top = Math.max(ground + .4, f.top - d() * Math.min(1.4, (f.top - ground) * .15)), storey = 2.75 + d() * .4, floors = Math.max(0, Math.round((top - ground) / storey)), h: House = { front: f, at, turn, wide, low: Math.min(...feet) - .4, ground, top, deep: Math.max(2.6, f.deep) /* (or its shops look out at its back) */, storey: floors ? (top - ground) / floors : 0, floors, bays: [], room, over, seed: own };
+    const ground = Math.max(...feet, ...doors.map((q) => q.y + q.high - GROUND + .5)) + GROUND, sinks = d() * Math.min(1.4, (f.top - ground) * .15), top = Math.max(ground + .4, f.walked ? f.top : f.top - sinks), storey = 2.75 + d() * .4, floors = Math.max(0, Math.round((top - ground) / storey)), h: House = { front: f, at, turn, wide, low: Math.min(...feet) - .4, ground, top, deep: Math.max(2.6, f.deep) /* (or its shops look out at its back) */, storey: floors ? (top - ground) / floors : 0, floors, bays: [], room, over, seed: own };
     const bay = (a: number, b: number, kind: Bay['kind'], door?: FrontDoor): void => { const g = [footAt(f, x0 + a), footAt(f, x0 + b)]; h.bays.push({ x0: a, x1: b, low: Math.min(...g) - .4, base: door ? door.y : Math.max(...g) + .04, kind, door, seed: own + h.bays.length * 7 }); };
     const fill = (a: number, b: number): void => {
       const w = b - a; if (w < .02) return; const shops = (f.ground ?? 'shops') === 'shops', n = shops ? Math.max(1, Math.round(w / 3.9)) : Math.max(1, Math.round(w / 3));
@@ -84,7 +84,7 @@ function upper(h: House, hung: Hung[]): Upper {
     }
     out.storeys.push(row);
   }
-  if (r() < .5) put(r() < .5 ? 'cistern' : 'aerial', h.wide * (.25 + r() * .5), h.top, -1.6);
+  if (r() < .5 && !h.front.walked) put(r() < .5 ? 'cistern' : 'aerial', h.wide * (.25 + r() * .5), h.top, -1.6);
   return out;
 }
 
@@ -160,7 +160,7 @@ function drawHouse(s: Shape, h: House, u: Upper): Roof {
     // pipes and wires from the roof to the shops, and the edge of the roof
     for (let i = 0, n = 1 + Math.floor(r() * 2.5); i < n; i++) { const x = r() < .5 ? .14 + i * .15 : W - .14 - i * .15; s.tube([[x, h.ground + .1, .08], [x, h.top - r() * 1.5, .08]], .035 + r() * .035, IRON, 5); }
     for (let i = 0; i < 3; i++) { const sag = .06 + r() * .16; s.tube(Array.from({ length: 5 }, (_, j): V3 => [W * j / 4, h.ground - .22 - i * .06 - Math.sin(j / 4 * Math.PI) * sag, .05 + i * .015]), .012, { scan: 'plain', tint: [.025, .025, .028] }, 3); }
-    roof.edge = .45 + r() * .5; s.box([-.02, h.top, -.22], [W + .02, h.top + roof.edge, .06], u.paint, { skip: 'y' }); if (r() < .5 && !h.front.corner) { const x = r() * W * .4, scan = pick(r, ['metal-sheet', 'roof-tin', 'concrete-dark']); /* (4 m behind the front ends on the far side of a shallow house, over the way there) */ if (h.deep >= 4) { roof.shed = [x, x + W * .45, 2.2]; s.box([x, h.top, -4], [x + W * .45, h.top + 2.2, -1.2], { scan, tint: [.9, .9, .9], wet: .9, grime: .8 }, { skip: 'y' }); } }
+    roof.edge = .45 + r() * .5; s.box([-.02, h.top, -.22], [W + .02, h.top + roof.edge, .06], u.paint, { skip: 'y' }); if (r() < .5 && !h.front.corner && !h.front.walked) { const x = r() * W * .4, scan = pick(r, ['metal-sheet', 'roof-tin', 'concrete-dark']); /* (4 m behind the front ends on the far side of a shallow house, over the way there) */ if (h.deep >= 4) { roof.shed = [x, x + W * .45, 2.2]; s.box([x, h.top, -4], [x + W * .45, h.top + 2.2, -1.2], { scan, tint: [.9, .9, .9], wet: .9, grime: .8 }, { skip: 'y' }); } }
     for (const b of h.bays) if (b.kind === 'shop') s.lamp({ at: [(b.x0 + b.x1) / 2, b.base + 2.45, 1.15], colour: b.seed % 5 === 0 ? PINK : WARM, power: 32, reach: 8, kind: 'room' });
     // where nothing is open, somebody has hung a lamp: no stretch of a street is black from end to end
     for (const b of h.bays) if (b.kind !== 'shop' && b.kind !== 'door' && b.x1 - b.x0 > 1.6) { const x = (b.x0 + b.x1) / 2, y = b.base + 2.82; s.tube([[x, y + .12, 0], [x, y + .2, .3], [x, y + .05, .48]], .014, IRON, 5); s.tube([[x, y - .06, .48], [x, y + .06, .48]], .11, { scan: 'metal-green', tint: [.8, .9, .85], grime: .7 }, 8, true); s.tube([[x, y - .1, .48], [x, y - .05, .48]], .05, { scan: 'plain', tint: [1, .72, .4], glow: .8 }, 6, true); s.lamp({ at: [x, y - .25, .55], colour: b.seed % 4 === 0 ? [.75, .95, 1] : WARM, power: 20, reach: 7, kind: 'lamp' }); }

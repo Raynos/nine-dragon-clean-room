@@ -2,14 +2,15 @@
 // list is left out. Data only; an id never changes once it is out. What reads it is the street life's (row O12).
 import type { Gathering } from '../../zone/gather';
 import { NORTH_STALLS, RAIL_STALLS, YARD_STALLS } from './stalls';
-import { HALF, HOIST, ROAD, SHELF, east, spot } from './where';
+import { HALF, HOIST, MENDER, ROAD, SHELF, SHUT, east, inRoom, spot } from './where';
 
 interface At { x: number; y: number; z: number }
-export interface Stands { id: string; at: At; /** 0 looks along +z, a quarter turn along +x */ facing: number; does: string; role: 'vendor' | 'customer' | 'sitter' | 'watcher'; wears?: readonly string[]; /** only while that camp is beaten, which comes back after so many seconds */ beaten?: readonly [camp: string, secs: number] }
+export interface Stands { id: string; at: At; /** 0 looks along +z, a quarter turn along +x */ facing: number; does: string; role: 'vendor' | 'customer' | 'sitter' | 'watcher'; /** the height of their seat (m) */ seat?: number; wears?: readonly string[]; /** only while that camp is beaten, which comes back after so many seconds */ beaten?: readonly [camp: string, secs: number] }
 export interface Round { id: string; along: readonly At[]; carries?: string; /** m a second */ pace: number; /** `at`: number of the point he stops at */ stops: readonly { at: number; secs: number }[]; wears?: readonly string[] }
 export const PORTER = ['rubber shoes', 'towel'] as const, OUT = 0, ROCK = 180, NORTH = 90, SOUTH = -90;
 export const at = (s: number, q: number): At => { const [x, , z] = spot(s, q); return { x, y: q < -HALF ? SHELF + .03 : ROAD + .015, z }; };
 /** `turn`: degrees off the view over the gorge (OUT, ROCK, NORTH, SOUTH) */
+const roof = (x: number, z: number): At => { const [a, y, b] = inRoom(x, z, .03); return { x: a, y, z: b }; };
 export const stand = (id: string, s: number, q: number, turn: number, does: string, role: Stands['role'], wears?: readonly string[]): Stands => ({ id, at: at(s, q), facing: (east(s) + turn) * Math.PI / 180, does, role, ...(wears ? { wears } : {}) });
 /** a way along the road: from s to s, q metres out, a point every 6 m or so */
 export const way = (from: number, to: number, q: number): At[] => { const n = Math.max(1, Math.round(Math.abs(to - from) / 6)); return Array.from({ length: n + 1 }, (_, i) => at(from + (to - from) * i / n, q)); };
@@ -41,6 +42,8 @@ const crowd: Gathering = { most: 20, phone: 7, places: [
 export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crowd: Gathering } = {
   crowd,
   stands: [
+    // he who mends radios on the lodging's roof, on his stool at the bench (room.ts)
+    ...(SHUT ? [] : [{ id: 'mender', at: roof(.75, -1.02), facing: (east(MENDER.s) + ROCK) * Math.PI / 180, does: 'winds', role: 'sitter' as const, seat: .558 }]),
     // the scale, where the day's loads are weighed: one reads the beam, one waits for his money
     stand('weigher', -3.9, -7.1, ROCK, 'tells', 'vendor'), stand('weighed', -2.7, -6.9, ROCK + 40, 'hears', 'customer', PORTER),
     // the hoist: they take a net off when it rests at the bottom (6 s, moving.ts)
