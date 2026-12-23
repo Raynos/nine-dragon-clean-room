@@ -16,7 +16,7 @@ export type Hand = readonly [name: string, x: number, q: number, turn: number, u
 const N = 180, E = 90, W = -90;
 export const HANDS: readonly Hand[] = [
   // the gap: what has to be tied down stands at the kerbs in the lee, seats look at the drop
-  ['market-bench', -47.4, 8.7, 0], ['market-bench', -37.2, -8.6, N], ['spotlight', -41.9, -4, 75], ['mask-red', -33.74, -7.1, W, 1], ['mask-pale', -33.74, -6.15, W, 1.04], ['mask-jade', -33.74, -5.2, W, 1.02], ['rope-coils', -36.4, 7.9, 10],
+  ['market-bench', -47.4, 8.7, 0], ['market-bench', -37.2, -8.6, N], ['spotlight', -43.5, -6.2, 65], ['mask-red', -33.74, -7.1, W, 1], ['mask-pale', -33.74, -6.15, W, 1.04], ['mask-jade', -33.74, -5.2, W, 1.02], ['rope-coils', -36.4, 7.9, 10],
   // the stage hands' corner of it: the cloth is being touched up, a flat is being mended, and the wind machine has a rest up here
   ['paint-pots', -41.35, -1.1, W], ['stage-weights', -41.1, -3.2, W], ['joiner-trestles', -46.6, -7.5, 24], ['wind-machine', -45.7, 8.7, 200], ['net-bundle', -47, -9.1, 12], ['wig-heads', -13.85, -3.3, 0],
   // under the first frames: the show's bill, clothes on the way to the actors, a drum

@@ -1,8 +1,8 @@
 // What the wind has hold of on Goodnight Bridge: strips of the show's old backcloths tied to poles along the gap, and washing. The wind blows through the
 // gap from the square's side to the White Wards' and never quite stops; in the lee of the houses the same cloth hangs down.
 import * as THREE from 'three/webgpu';
-import { Shape, type Paint, type V3 } from '../../look/parts/shape';
-import { dyed, p } from '../../look/things/make';
+import { Shape, type Paint } from '../../look/parts/shape';
+import { cloth, dyed, p } from '../../look/things/make';
 import { DECK, MID } from './where';
 
 const POLE: Paint = p('wood-planks', [1.1, .8, .5], { grime: .6 }), IRON: Paint = p('metal-flaking', [.4, .45, .42], { grime: .7 });
@@ -16,10 +16,10 @@ export const BANNERS: readonly Flag[] = [
   { x: -34.7, q: -4.2, up: 5.8, long: 3.5, wide: .78, hue: [.7, .1, .06] }, { x: -35, q: -5, up: 4.9, long: 3, wide: .7, hue: [.06, .36, .36] },
 ];
 export function poles(s: Shape): void { for (const { x, q, up } of BANNERS) s.tube([[-33.7, DECK + up - .1, MID + q], [x - .12, DECK + up - .1, MID + q]], .026, IRON, 6, true); for (const { x, q, up } of FLAGS) { const z = MID + q; s.tube([[x, DECK, z], [x, DECK + up, z]], .042, POLE, 7, true); s.box([x - .08, DECK + .9, z - .08], [x + .08, DECK + .98, z + .08], IRON); s.box([x - .08, DECK + .2, z - .08], [x + .08, DECK + .28, z + .08], IRON); } }
-/** the cloth from its pole along +z, waves in it, torn at the end */
+/** the cloth from its pole along +z: long soft waves in it, narrower towards its end, one colour. `cloth` gives it a round shade and a back */
 function strip({ long, wide, hue }: Flag, seed: number): Shape {
-  const s = new Shape(), n = 12, at = (i: number, k: number): V3 => { const t = i / n; return [Math.sin(t * 7.4 + seed) * .17 * t, -wide * k - t * t * .5 + Math.sin(t * 5 + seed) * .05, .04 + t * long * (1 - .07 * k * (i === n ? 2 : 0))]; };
-  for (let i = 0; i < n; i++) { const shade = .8 + .3 * Math.abs(Math.cos(i / n * 7.4 + seed)), paint = dyed([hue[0] * shade, hue[1] * shade, hue[2] * shade], { grime: .45 }); s.quad(at(i, 1), at(i + 1, 1), at(i + 1, 0), at(i, 0), paint); s.quad(at(i + 1, 1), at(i, 1), at(i, 0), at(i + 1, 0), paint); }
+  const s = new Shape(), paint = dyed([hue[0], hue[1], hue[2]], { grime: .3 });
+  cloth(s, (t, k) => [Math.sin(t * 6.2 + seed) * .2 * t + Math.sin(t * 13 + seed * 2 + k) * .035 * t, -(k - .5) * wide * (1 - .55 * t * t) - .5 * wide - t * t * .5 + Math.sin(t * 5 + seed) * .06 * t, .04 + t * long], 26, 3, paint, { wide: long, tall: wide });
   return s;
 }
 const euler = new THREE.Euler();

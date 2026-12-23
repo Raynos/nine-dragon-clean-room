@@ -24,11 +24,18 @@ export function plates(wet: Shape): void {
       const k = .82 + r() * .32, worn = Math.abs(q0 + q1) < .5; flat(a + .012, b - .012, q0, q1, .014, { ...PLATE, tint: [.5 * k * (worn ? 1.25 : 1), .52 * k * (worn ? 1.2 : 1), .52 * k * (worn ? 1.12 : 1)], wet: worn ? .85 : .4 + r() * .3, grime: worn ? .35 : .75 });
     }
     // the hollow under the strips: dark, with the show's blue in it
-    for (const q of GRATES) flat(a, b, q - .36, q + .36, .01, { scan: 'plain', tint: [.05, .16, .24], glow: .1 + .16 * fromBelow((a + b) / 2) });
+    for (const q of GRATES) flat(a, b, q - .36, q + .36, .01, { scan: 'plain', tint: [.06, .27, .38], glow: .14 + .22 * fromBelow((a + b) / 2) });
+  }
+  // the light that comes up through them lies on the plates to each side, and fades within .8 m
+  for (const q of GRATES) for (const k of [-1, 1]) for (let x = DRAWN; x < TO; x += 2.4) {
+    const x1 = Math.min(TO + .4, x + 2.4), ids = [.38, .62, 1.16].map((o, i) => [x, x1].map((at) => { const l = fromBelow(at) * [.3, .11, 0][i]!; return wet.point(spot(at, q + k * o, .0165), [0, 1, 0], at, q + k * o, { ...PLATE, tint: [.5 - .3 * [1, .5, 0][i]!, .52 + .12 * [1, .5, 0][i]!, .52 + .42 * [1, .5, 0][i]!], wet: .6, grime: .5, glow: l }); }));
+    for (let i = 0; i < 2; i++) { const [a, b] = ids[i]!, [c, d] = ids[i + 1]!; if (k > 0) { wet.tri(a!, c!, d!); wet.tri(a!, d!, b!); } else { wet.tri(a!, d!, c!); wet.tri(a!, b!, d!); } }
   }
 }
 /** the bars of the strips, a kerb at each edge, and the plates' bolts beside the way */
 export function bars(s: Shape): void {
+  // and on whatever stands beside them: the furniture in the gap, and where the blades have settled
+  for (const [x, q] of [[-46.4, 3.05], [-43.2, 3.05], [-39.6, 3.05], [-46, -3.05], [19, 3.05], [22, -3.05], [26, 3.05]] as const) s.lamp({ at: spot(x, q, .3), colour: [.2, .72, 1], power: 13, reach: 3.4, kind: 'sign' });
   for (const q of GRATES) { for (const e of [-.36, .36]) s.box(spot(DRAWN, q + e - .02, .008), spot(TO + .4, q + e + .02, .03), BAR); for (let x = DRAWN; x < TO + .3; x += .14) s.box(spot(x, q - .35, .008), spot(x + .03, q + .35, .028), BAR, { skip: 'y' }); }
 }
 /** down to the net, .33 m each. (With three the last was .41 m, and he did not always get up it) */

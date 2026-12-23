@@ -37,6 +37,8 @@ export async function cloths(): Promise<THREE.Object3D[]> {
 }
 /** the frame and the feet of the board with the plan */
 export function planBoard(b: Block): void {
+  // somebody is touching the great cloth up, by the light of a work lamp on the floor
+  b.walls.box([-41.75, DECK + .02, MID - .24], [-41.6, DECK + .17, MID - .08], plain([1, .86, .64], { glow: .75 }), { bevel: .03 }); b.walls.lamp({ at: [-41.75, DECK + .5, MID - .5], colour: [1, .86, .66], power: 9, reach: 3, kind: 'lamp' });
   const { x, q, turn, wide, high, foot } = PLAN_BOARD, w = wide / 2, wood = p('wood-planks', [1.05, .62, .32], { grime: .45, wet: .15 }); b.at([x, DECK, MID + q], turn, () => {
     const s = b.walls; s.box([-w, foot, .02], [w, foot + high, .05], p('wood-dark', [.7, .7, .75]), { bevel: .004 });
     for (const [a, c, d, e] of [[-w - .06, foot - .06, -w, foot + high + .06], [w, foot - .06, w + .06, foot + high + .06], [-w, foot - .06, w, foot], [-w, foot + high, w, foot + high + .06]] as const) s.box([a, c, 0], [d, e, .085], wood, { bevel: .008 });
