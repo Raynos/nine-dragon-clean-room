@@ -23,8 +23,15 @@ const plays = (key, what) => async (w) => {
     const { quests: q, won, looked } = window.one.visit, s = q.save; looked.save.at = looked.save.at.filter((x) => x !== 'packed-bag'); window.one.visit.rode.clear(); for (let i = 1; i <= 15; i++) { if (!q.done(`m${i}`)) s.over.push({ id: `m${i}`, how: 'done' }); delete s.on[`m${i}`]; } s.on.m16 = 'gardens'; s.past.m16 = ['ridge'];
     s.over = s.over.filter((x) => x.id !== id && !/^m(1[6-9]|20)$/.test(x.id)); s.flags = s.flags.filter((f) => !f.startsWith(id)); for (const k of Object.keys(s.chose)) if (k.startsWith(`${id}.`)) delete s.chose[k]; delete s.on[id]; delete s.past[id]; won.camps = won.camps.filter((x) => x !== 'laundry-guards');
   }, ID);
-  await w.put([133.2, Y, -157], w.EAST, 2500); await heals(w); const was = await now(w);
-  for (const [i, h] of irons.entries()) { let v = {}; for (let k = 0; k < 3; k++) { await w.p.evaluate(([x, z]) => { const { hero, cam } = window.one.game; cam.yaw = Math.atan2(x - hero.pos.x, z - hero.pos.z) + Math.PI; }, [h.at[0], h.at[2]]); await w.wait(200); await w.key('KeyQ'); v = await w.until((q) => Math.abs(q.y - h.floor) < .4 && q.st === 'move', 4); if (Math.abs(v.y - h.floor) < .4) break; w.say('   the hook did not take him up:', w.text(v)); } if (!w.check(`his hook takes him up to cradle ${i + 1}`, Math.abs(v.y - h.floor) < .4, w.text(v))) return; }
+  await w.put([130.4, Y, -157], w.EAST, 2500); await heals(w); const was = await now(w);
+  for (const [i, h] of irons.entries()) {
+    let v = {}, takes = null; for (let k = 0; k < 4; k++) {
+      // (he turns to the ring and looks up at it: a short step that way, for the hook takes what lies before him or before the lens)
+      await w.p.evaluate(([x, y, z]) => { const { hero, cam } = window.one.game, dx = x - hero.pos.x, dz = z - hero.pos.z; cam.yaw = Math.atan2(dx, dz) + Math.PI; cam.pitch = Math.min(.95, Math.atan2(y - hero.pos.y - 1.5, Math.hypot(dx, dz))); }, h.at); await w.key('KeyW', 50); await w.wait(250); takes = await w.p.evaluate(() => window.one.game.hero.hook?.id ?? null);
+      await w.key('KeyQ'); v = await w.until((q) => Math.abs(q.y - h.floor) < .4 && q.st === 'move', 4); if (Math.abs(v.y - h.floor) < .4) break; w.say('   the hook did not take him up, it would take', takes, w.text(v));
+    }
+    if (!w.check(`his hook takes him up to cradle ${i + 1}`, Math.abs(v.y - h.floor) < .4, w.text(v))) return; await w.wait(500);
+  }
   if (!(await goes(w, 'along the cradle to the small window', [[135.35, -163.3]], .35))) return; if (!(await uses(w, 'Talk'))) return; let v = await hears(w, (q) => q.step === 'flat'); if (!w.check('she asks him in', v.step === 'flat', said(v))) return;
   if (!(await goes(w, 'to the kitchen\'s door', [[135.35, -160.4]], .35)) || !(await uses(w, 'Climb in'))) return; v = await until(w, (q) => q.at[1] > O.y - 1, 10); await w.wait(1500); if (!w.check('he stands in the flat', v.at[1] > O.y - 1, said(v))) return;
   if (!(await goes(w, 'behind the two of them, past the loud boards, to her door', flat([[3, .8], [3, -2.6], [0, -3.4], [-.05, -5.4], [1.7, -6.6], [2.1, -9.4], [4.3, -14.6], [4.4, -15.2]])))) return; if (!(await uses(w, 'Turn the key'))) return;
