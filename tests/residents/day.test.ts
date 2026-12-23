@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import cook from '../../pages/day/cook.json';
-import { NET, PLACES } from '../../pages/day/ground';
+import cook from './cook.json';
+import { NET, PLACES } from './ground';
 import { Days, since, type Resident, type Where } from '../../src/residents/day';
 import { LIVES, passersBy } from '../../src/residents/lives';
 import { Residents, type Person } from '../../src/residents/residents';

@@ -18,7 +18,7 @@ import { Director } from '../../src/foes/director';
 import { newGear } from '../../src/game/items';
 import type { Shelf } from '../../src/zone/saves';
 import { City, Visit } from '../../src/zone/visit';
-import { sample } from '../../pages/menus/sample';
+import { sample } from './sample';
 import { NOTHING } from '../../src/talk/talk';
 
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); }, removeItem: (k) => { m.delete(k); } }; };

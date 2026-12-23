@@ -1,1 +1,0 @@
-import '../../src/film/main';

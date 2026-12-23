@@ -1,9 +1,0 @@
-/* the words of pages/walk/page.css stay as they are; here only what this page has besides */
-#unfinished { position: fixed; top: max(10px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); margin: 0; max-width: calc(100vw - 260px); z-index: 4; text-shadow: 0 1px 3px #000c, 0 0 8px #0008; pointer-events: none; }
-#map { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); width: 160px; height: 160px; border-radius: 8px; background: #14181dc0; z-index: 4; pointer-events: none; }
-body #keys { max-width: calc(100vw - 210px); }
-body #live { top: 60px; }
-@media (max-width: 700px) { #unfinished { top: calc(max(10px, env(safe-area-inset-top)) + 42px); max-width: none; right: 12px; font-size: 13px; } }
-/* on a phone the thumb's buttons lie at the bottom */
-.touch #map { bottom: auto; top: calc(max(10px, env(safe-area-inset-top)) + 44px); width: 104px; height: 104px; }
-@media (max-width: 700px) { .touch #map { top: calc(max(10px, env(safe-area-inset-top)) + 84px); } body #hud .bars, body.touch #hud .bars, .touch body #hud .bars { top: calc(env(safe-area-inset-top, 0px) + 112px); width: 120px; } }

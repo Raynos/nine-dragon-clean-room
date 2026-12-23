@@ -1,6 +1,6 @@
 // Row R6: what he did is known where he did it at once, next door after ten minutes, everywhere after half an hour.
 import { describe, expect, it } from 'vitest';
-import { NET, PLACES } from '../../pages/day/ground';
+import { NET, PLACES } from '../residents/ground';
 import type { Live } from '../../src/crowd/view';
 import { House } from '../../src/enter/house';
 import { homeNews, Watch, type Kept } from '../../src/news/deeds';

@@ -1,7 +1,7 @@
 // Closing the page anywhere, and opening it again.
 import { describe, expect, it } from 'vitest';
-import { Yard } from '../../pages/zone/yard';
-import line from '../../pages/zone/line.json';
+import { Yard } from './yard';
+import line from './line.json';
 import { roll } from '../../src/game/items';
 import { Rng } from '../../src/core/rng';
 import { comeBack, type Ground } from '../../src/zone/comeback';

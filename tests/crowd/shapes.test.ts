@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { shapeGeometry } from '../../src/crowd/shapes';
-import { people, shapes, LONG } from '../../pages/crowd/street';
+import { people, shapes, LONG } from './street';
 import { Crowd } from '../../src/town/crowd';
 import type { TownPlan } from '../../src/town/plan';
 

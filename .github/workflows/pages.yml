@@ -1,5 +1,5 @@
 # Publish to GitHub Pages on every push to main that changes the site.
-# The front page is the game, from this commit. The old game comes from the tag dead-drop: tools/site.mjs.
+# The site is the game and nothing else: tools/site.mjs.
 name: Deploy to GitHub Pages
 
 on:
@@ -10,7 +10,6 @@ on:
       - 'tools/**'
       - 'pages/**'
       - 'story/**'
-      - 'project/looks/**'
       - 'vite.pages.config.ts'
       - 'vite.config.ts'
       - 'tsconfig.json'
@@ -31,8 +30,6 @@ concurrency:
 
 jobs:
   build:
-    # This machine and this Node built the public Dead Drop. Others round its baked heads differently,
-    # and tools/site.mjs then refuses to publish.
     runs-on: ubuntu-26.04
     permissions:
       contents: read
@@ -54,11 +51,6 @@ jobs:
           node-version: 24.24.0
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # The old game is the same every time. site.mjs still compares it with its fingerprints.
-      - uses: actions/cache@v4
-        with:
-          path: .vite/frozen
-          key: dead-drop-${{ hashFiles('tools/dead-drop.ts') }}
       - run: node tools/site.mjs dist-site
       - run: node tools/films.mjs dist-site/next/films
       # Whoever plays while a new version goes out still needs the files of his own.
@@ -75,17 +67,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-site
-      # The game itself holds back publishing until it has been opened. Every other page is a test page: test-pages.yml opens those afterwards.
+      # The game itself holds back publishing until it has been opened.
       - id: changed
         run: |
           online=https://raynos.github.io/nine-dragon-clean-room/
           echo "pages=$(node tools/open-pages.mjs dist-site . next/one --list 1 --unless-online $online)" >> "$GITHUB_OUTPUT"
-          node tools/open-pages.mjs dist-site 'next/*' --list 16 --unless-online $online > changed-pages.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: changed-pages
-          path: changed-pages.json
-          retention-days: 3
 
   # The game is opened in Chrome, from the very files that will be published.
   open:

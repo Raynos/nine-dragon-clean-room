@@ -1,1 +1,0 @@
-import '../../src/yard/main';
