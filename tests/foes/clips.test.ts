@@ -16,7 +16,7 @@ import { aimOf, jumps, lowest, offMan, Stand, type Frame } from '../hero/clip-ch
 Object.assign(BLOWS, FOE_BLOWS);
 const RADIUS = 0.4;
 /** how long what he holds is, from the fist (m; less than 0: out of the bottom of it); and what lands, where that is not it */
-const HELD_LONG: Readonly<Record<string, number>> = { cleaver: 0.42, baton: 0.56, sergeant: 0.94, shield: 0.56, grenade: 0.08, docker: 0.08, runner: 0.08, shek: 0.08, student: 0.8, senior: 0.8, dashsword: 0.8, knives: -0.28, hookman: 0.42, torch: 0.08, dropper: 0.24, slinger: 0.08, tollgun: 0.75, rifle: 0.62, marksman: 0.95, spear: 1.55, yip: 1.55, lampbreaker: 1.35, toll_club: -0.35, rifle_butt: -0.3, spear_shaft: -0.72, yip_shaft: -0.72 };
+const HELD_LONG: Readonly<Record<string, number>> = { cleaver: 0.42, baton: 0.56, sergeant: 0.94, shield: 0.56, grenade: 0.08, docker: 0.08, runner: 0.08, shek: 0.08, lo: 0.845, student: 0.8, senior: 0.8, dashsword: 0.8, knives: -0.28, hookman: 0.42, torch: 0.08, dropper: 0.24, slinger: 0.08, tollgun: 0.75, rifle: 0.62, marksman: 0.95, spear: 1.55, yip: 1.55, lampbreaker: 1.35, toll_club: -0.35, rifle_butt: -0.3, spear_shaft: -0.72, yip_shaft: -0.72 };
 /** 'aim': nothing of his touches the man; it has to point at him */
 const LANDS: Readonly<Record<string, 'left' | 'none' | 'aim'>> = { hook_throw: 'none', winch_left: 'none', winch_right: 'none', winch_haul: 'none', winch_irons: 'none', toll_shot: 'aim', shek_high: 'none', shek_low: 'none', shek_shoulder: 'none', rifle_burst: 'aim', marksman_shot: 'aim', torch_flame: 'aim', pole_lamp: 'none', docker_heave: 'left', shield_shove: 'left', docker_charge: 'none', grenade_lob: 'none', grenade_feet: 'none', runner_whistle: 'none', slinger_bolts: 'none', torch_shove: 'left' };
 /** what a man 20 m off is read by; his legs are already stepping in */
@@ -24,7 +24,7 @@ const READ = ['hips', 'chest', 'head', 'foreL', 'handL', 'foreR', 'handR'] as co
 const SMALL = GANG.runner[1], BIG = GANG.red_pole[0], STOUT = GANG.cleaver_boy[2];
 
 interface Move { kind: string; id: string; clip: string; wind: number; recover: number; reach: number; lunge: number }
-const MOVES: Move[] = Object.entries(FOE_CLIPS).flatMap(([kind, c]) => Object.entries(c.blows).map(([id, clip]) => {
+const MOVES: Move[] = Object.entries(FOE_CLIPS).flatMap(([kind, c]) => [...Object.entries(c.blows), ...Object.entries(c.again ?? {})].map(([id, clip]) => {
   const a = (OWN[kind]?.attacks ?? THEIRS[kind])?.find((x) => x.id === id);
   if (!a) throw new Error(`${kind} has no blow called ${id}`);
   return { kind, id, clip, wind: a.wind, recover: a.recover, reach: a.reach, lunge: a.lunge ?? 0 };
@@ -115,7 +115,7 @@ function faults(m: Move, body: GangRole, name = m.clip): string[] {
 }
 
 describe('the foes\' own clips', () => {
-  for (const m of MOVES) it.each([['a stout man', STOUT], ['a small one', SMALL], ['a very big one', BIG]] as const)(`${m.kind}, ${m.id}: %s`, (_, who) => {
+  for (const m of MOVES) it.each([['a stout man', STOUT], ['a small one', SMALL], ['a very big one', BIG]] as const)(`${m.kind}, ${m.id}${m.clip === FOE_CLIPS[m.kind].blows[m.id] ? '' : ' again'}: %s`, (_, who) => {
     expect(faults(m, who)).toEqual([]);
   });
 });

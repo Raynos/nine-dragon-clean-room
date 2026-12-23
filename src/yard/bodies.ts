@@ -125,6 +125,7 @@ export class FoeBody {
     this.thing = own?.bare ? thingOf(foe.kind.id, this.body) : null;
   }
   /** the next man in the same body: of the same kind, somewhere else, and with nothing of what was done to the last one (foes/m1.ts makes its bodies beforehand) */
+  /** the blow he was last seen at, when, and how often running he has struck it */ private acted: Foe['act'] = null; private actedAt = -9; private turns = 0;
   takes(foe: Foe): this { this.foe = foe; this.last = foe.struck; this.touched = foe.hurtAt; this.lit = 0; this.blow.t = 9; this.kneels = 0; this.st.leads = undefined; return this; }
   private readonly life = { phase: 0, heat: 0 };
   /** what one of the newer kinds holds */
@@ -196,7 +197,8 @@ export class FoeBody {
     else if (f.st === 'stagger') { st.action = { name: 'stagger', t: Math.min(0.999, f.stT / FOES.stagger), from: b.t < 1 ? b.from : undefined }; st.face = FACES.hurt; }
     else if (f.broken) { st.action = { name: 'broken', t: Math.min(0.88, f.stT / FOES.broken[f.rank]) }; st.face = FACES.hurt; }
     else if (act) {
-      const a = act.a, told = !act.tell.struck, clip = own?.blows[a.id], wind = act.tell.strikeAt - act.tell.t0;
+      if (act !== this.acted) { this.turns = this.acted?.a.id === act.a.id && f.fight.time - this.actedAt < 0.8 ? this.turns + 1 : 0; this.acted = act; } this.actedAt = f.fight.time;
+      const a = act.a, told = !act.tell.struck, clip = (this.turns % 2 && own?.again?.[a.id]) || own?.blows[a.id], wind = act.tell.strikeAt - act.tell.t0;
       if (clip) st.clip = { name: clip, u: clockOf(told ? Math.min(wind - 1e-3, f.fight.time - act.tell.t0) : wind + Math.max(0, act.t), wind, a.recover) };
       else st.action = { name: CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : 'shove'), t: told ? coming(tellProgress(act.tell, f.fight.time), act.tell.strikeAt - f.fight.time, act.tell.strikeAt - act.tell.t0) : act.t < 0.17 ? 1.08 + Math.max(0, act.t) : 1.25 + Math.min(0.999, (act.t - 0.17) / Math.max(0.1, a.recover - 0.15)) * 0.75 };
       st.hookTarget = act.tell.to ?? { x: hero.x, y: hero.y + 1.2, z: hero.z };

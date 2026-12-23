@@ -12,17 +12,18 @@ import { LONG } from './long';
 import { LUK_CLIPS } from './luk';
 import { TSANG_CLIPS } from './tsang';
 import { SHEK_CLIPS } from './shek';
+import { LO_CLIPS } from './lo';
 import { STREET } from './street';
 import { WAITS } from './waits';
 import { WORKS } from './works';
 import { YIP_CLIPS } from './yip';
 
-const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS, ...SHEK_CLIPS, ...YIP_CLIPS };
+const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS, ...SHEK_CLIPS, ...YIP_CLIPS, ...LO_CLIPS };
 /** Whoever waits holds his blade with a straight wrist. Guns have an upper side, and what is round or nothing needs no easing */
 const GUNS = /^(toll|rifle|marksman|slinger|torch|grenade)_/;
 export const FOE_BLOWS: Readonly<Record<string, Blow>> = Object.fromEntries(Object.entries(ALL).map(([k, b]) => [k, b.loop && !GUNS.test(k) && !b.round && !b.empty ? { ...b, eases: true } : b]));
 
-export interface FoeClips { /** the first key of this clip is how he carries himself between blows */ rest: string; /** by the blow's own id (foes/kinds) */ blows: Readonly<Record<string, string>>; /** the same for a stance of its own mind's (mind.ts, Shown) */ stances?: Readonly<Record<string, string>>; /** while it is somebody else's turn: each man of a crew one of these */ calm?: readonly string[]; /** (calm: only while he has seen nobody, or it is not his turn; without it, as `waits`) */ waits?: readonly string[] }
+export interface FoeClips { /** the first key of this clip is how he carries himself between blows */ rest: string; /** by the blow's own id (foes/kinds) */ blows: Readonly<Record<string, string>>; /** the same for a stance of its own mind's (mind.ts, Shown) */ stances?: Readonly<Record<string, string>>; /** the second, the fourth time running that he strikes the same blow: the way back */ again?: Readonly<Record<string, string>>; /** while it is somebody else's turn: each man of a crew one of these */ calm?: readonly string[]; /** (calm: only while he has seen nobody, or it is not his turn; without it, as `waits`) */ waits?: readonly string[] }
 export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   cleaver: { rest: 'cleaver_chop', waits: ['cleaver_itch', 'cleaver_dares', 'cleaver_itch'], blows: { chop: 'cleaver_chop', again: 'cleaver_again', bury: 'cleaver_bury' } },
   docker: { rest: 'docker_heave', waits: ['docker_rolls'], blows: { heave: 'docker_heave', charge: 'docker_charge' } },
@@ -34,6 +35,8 @@ export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   shek: { rest: 'shek_rest', blows: { high: 'shek_high', low: 'shek_low', shoulder: 'shek_shoulder' }, stances: { taut: 'shek_taut', hands: 'shek_hands', soaks: 'shek_soaks', caught: 'shek_caught', walks: 'shek_rest', sweeps: 'shek_sweeps', sits: 'shek_sits' } },
   // (her rules: src/one/m12/yip.ts)
   yip: { rest: 'yip_points', blows: { thrust: 'spear_thrust', long: 'spear_thrust', shaft: 'yip_shaft' }, stances: { points: 'yip_points', gives: 'yip_gives', open: 'yip_open', pushes: 'yip_pushes', turned: 'yip_turned', knee: 'yip_knee', ball: 'yip_points' } },
+  // (her rules: src/one/m10/lo.ts)
+  lo: { rest: 'lo_holds', blows: { one: 'lo_one', two: 'lo_two', three: 'lo_three', edge: 'lo_edge', black: 'lo_black', flick: 'lo_flick', push: 'lo_push' }, again: { flick: 'lo_flick_back' }, stances: { lo_holds: 'lo_holds', lo_open: 'lo_open', lo_walks: 'lo_walks', lo_picks: 'lo_picks', lo_dips: 'lo_dips', lo_looks: 'lo_looks', lo_listens: 'lo_listens' } },
   tollgun: { rest: 'toll_shot', calm: ['toll_leans'], blows: { toll: 'toll_shot', club: 'toll_club' } },
   rifle: { rest: 'rifle_burst', blows: { burst: 'rifle_burst', butt: 'rifle_butt' } },
   marksman: { rest: 'marksman_shot', blows: { shot: 'marksman_shot' } },
@@ -64,6 +67,7 @@ export const STANDS: Readonly<Record<string, Pick<FoeClips, 'rest' | 'waits' | '
 export const THEIRS: Readonly<Record<string, readonly { id: string; wind: number; recover: number; reach: number; lunge?: number; then?: string }[]>> = {
   sergeant: [{ id: 'over', wind: 1.1, recover: 1, reach: 2.7, lunge: 0.9 }, { id: 'flat', wind: 0.9, recover: 0.8, reach: 2.6, lunge: 0.7 }],
   yip: [{ id: 'thrust', wind: 0.8, recover: 0.6, reach: 4 }, { id: 'long', wind: 1, recover: 0.9, reach: 4.4, lunge: 1.4 }, { id: 'shaft', wind: 0.8, recover: 0.8, reach: 2.6 }],
+  lo: [{ id: 'one', wind: 0.62, recover: 0.2, reach: 2.4, lunge: 1.5 }, { id: 'two', wind: 0.4, recover: 0.2, reach: 2.4, lunge: 1 }, { id: 'three', wind: 0.46, recover: 0.4, reach: 2.4, lunge: 1 }, { id: 'edge', wind: 0.95, recover: 0.5, reach: 3, lunge: 2 }, { id: 'black', wind: 0.95, recover: 0.6, reach: 2.6, lunge: 3 }, { id: 'flick', wind: 0.4, recover: 0.12, reach: 2.5, lunge: 0.9 }, { id: 'push', wind: 0.85, recover: 0.7, reach: 2.6, lunge: 1.4 }],
   shek: [{ id: 'high', wind: 1.15, recover: 0.35, reach: 5 }, { id: 'low', wind: 1.15, recover: 0.35, reach: 5 }, { id: 'shoulder', wind: 0.75, recover: 0.6, reach: 1.9 }],
 };
 
