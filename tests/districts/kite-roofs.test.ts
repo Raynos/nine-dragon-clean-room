@@ -7,6 +7,7 @@ import { Place, type Solid } from '../../src/core/place';
 import { GUSTS, blows, gustOf } from '../../src/districts/kite-roofs/air';
 import { BRIDGE, ENGINE, HALF, HOUSES, LINE, NET, STAIR, STREET, middle } from '../../src/districts/kite-roofs/where';
 import { hooks } from '../../src/districts/kite-roofs/hooks';
+import { people } from '../../src/districts/kite-roofs/people';
 import { LOFTS, NETS, softsOf, solidsOf } from '../../src/districts/kite-roofs/solid';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
@@ -15,7 +16,7 @@ import { Climber } from '../../src/move/climber';
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => ({ tone: 'wall', x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
 interface Piece { shape: string; c: number[]; size: number[]; yaw: number }
 function city(): Solid[] {
-  const file = process.env.KITE_CITY; if (file) return (JSON.parse(readFileSync(file, 'utf8')) as Piece[]).filter((p) => p.shape !== 'bar').map((p) => { const a = p.yaw * Math.PI / 360; return { tone: 'wall', x: p.c[0]!, y: p.c[1]!, z: p.c[2]!, hx: p.size[0]! / 2, hy: p.size[1]! / 2, hz: p.size[2]! / 2, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; });
+  const file = process.env.KITE_CITY; /* (the city's land is no piece: under all the lanes it lies at 395) */ if (file) return [box(173.5, 206, 394, 395, -178, -98), ...(JSON.parse(readFileSync(file, 'utf8')) as Piece[]).filter((p) => p.shape !== 'bar').map((p) => { const a = p.yaw * Math.PI / 360; return { tone: 'wall', x: p.c[0]!, y: p.c[1]!, z: p.c[2]!, hx: p.size[0]! / 2, hy: p.size[1]! / 2, hz: p.size[2]! / 2, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } } as Solid; })];
   return [
     ...LINE.slice(1).map(([x1, z1], i) => { const [x0, z0] = LINE[i]!, m = (x0 + x1) / 2; return box(m - HALF, m + HALF, STREET - .75, STREET, z0, z1); }), box(173.5, 206, 394, 395, -178, -98),
     ...HOUSES.map((h) => box(h.x - h.hx, h.x + h.hx, 395, h.top, h.z - h.hz, h.z + h.hz)), box(ENGINE.x - ENGINE.hx, ENGINE.x + ENGINE.hx, 395, ENGINE.top, ENGINE.z - ENGINE.hz, ENGINE.z + ENGINE.hz),
@@ -50,10 +51,11 @@ describe('the Kite Roofs', () => {
     for (const id of ['lip', 'bend', 'engine']) { const g = gustOf(id), f = await flies({ x: Math.min(g.x, 164.9), y: NET + .1, z: g.z + 1 }, [id], { x: middle(g.z), z: g.z }); expect(f.at.length, `${id}\n${f.log.join('\n')}`).toBe(1); expect(f.h.pos.y, `${id}\n${f.log.join('\n')}`).toBeGreaterThan(STREET - .2); }
   });
 });
+const inside = (b: Pick<Solid, 'x' | 'y' | 'z' | 'hx' | 'hy' | 'hz' | 'rot'>, x: number, y: number, z: number, by = 0): boolean => {
+  const a = 2 * Math.atan2(b.rot?.y ?? 0, b.rot?.w ?? 1), dx = x - b.x, dz = z - b.z; return Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) < b.hx + by && Math.abs(y - b.y) < b.hy && Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) < b.hz + by;
+};
 describe('the irons of the Kite Roofs', () => {
-  const inside = (b: Pick<Solid, 'x' | 'y' | 'z' | 'hx' | 'hy' | 'hz' | 'rot'>, x: number, y: number, z: number, by = 0): boolean => {
-    const a = 2 * Math.atan2(b.rot?.y ?? 0, b.rot?.w ?? 1), dx = x - b.x, dz = z - b.z; return Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) < b.hx + by && Math.abs(y - b.y) < b.hy && Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) < b.hz + by;
-  }, all = [...city(), ...solidsOf(), ...softsOf()];
+  const all = [...city(), ...solidsOf(), ...softsOf()];
   it('hang free, and set him down on a floor with room for a man', () => {
     for (const h of hooks) {
       const a = h.turn * Math.PI / 180, x = h.at[0] + Math.sin(a) * h.in!, z = h.at[2] + Math.cos(a) * h.in!;
@@ -86,5 +88,15 @@ describe('the net of the Kite Roofs', () => {
     h.catches.add('kite-roofs', softsOf()); h.catches.add('kite-roofs', softsOf()); expect(h.catches.softs).toHaveLength(NETS.length);
     runs(3); expect(h.grounded).toBe(true); expect(h.pos.y).toBeCloseTo(NET, 0);
     h.catches.drop('kite-roofs'); runs(1); expect(h.pos.y).toBeLessThan(NET - 3);
+  });
+});
+describe('the people of the Kite Roofs', () => {
+  const all = [...city(), ...solidsOf()], floor = (p: { x: number; y: number; z: number }): boolean => all.some((b) => inside(b, p.x, p.y - .12, p.z)), free = (p: { x: number; y: number; z: number }): boolean => !all.some((b) => inside(b, p.x, p.y + 1, p.z, .25));
+  it('are a dozen or more, each on a floor with room, and never in a rising wind', () => {
+    expect(people.stands.length + people.rounds.length).toBeGreaterThanOrEqual(12);
+    for (const s of people.stands) expect([s.id, floor(s.at), free(s.at), GUSTS.some((g) => Math.hypot(g.x - s.at.x, g.z - s.at.z) < g.r)]).toEqual([s.id, true, true, false]);
+  });
+  it('have their way free from end to end', () => {
+    for (const r of people.rounds) for (let i = 1; i < r.along.length; i++) for (let t = 0; t <= 1; t += .05) { const a = r.along[i - 1]!, b = r.along[i]!, p = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }; expect([r.id, i, +t.toFixed(2), floor(p), free(p)]).toEqual([r.id, i, +t.toFixed(2), true, true]); }
   });
 });
