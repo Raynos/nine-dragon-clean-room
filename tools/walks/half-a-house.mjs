@@ -33,7 +33,8 @@ const ends = (option, n) => async (w) => {
   if (await talks(w, `the story ends: ${option}`, (q) => q.done, n)) { const q = await now(w); w.check('his answer is kept', q.chose === option, String(q.chose)); } await w.wait(14000); const v = await w.is(); w.check('it is paid', v.coins >= was.coins, `${was.coins} to ${v.coins}`); w.say('   it says:', await w.words(400));
 };
 const week = async (w) => {
-  await w.again('a week later'); await w.put(DOOR, 0, 1500); await goes(w, 'in by the door', [[-53.7, -57], [-52.6, -55.9]], 0.5); let heard = ''; await till(w, () => heard.includes("Tell her it doesn't"), 25, (q) => { heard += ` ${q.text}`; });
+  // (he goes out first: whoever comes back into the page at the mat hears them at once, while the page still opens)
+  await w.put(DOOR, 0, 1500); await w.again('a week later'); await goes(w, 'in by the door', [[-53.7, -57], [-52.6, -55.9]], 0.5); let heard = ''; await till(w, () => heard.includes("Tell her it doesn't"), 25, (q) => { heard += ` ${q.text}`; });
   for (const line of ["Tell her that's thirteen", 'Ask him if it wobbles', "Tell her it doesn't"]) w.check(`it is said: ${line}`, heard.includes(line)); await w.wait(6000); await goes(w, 'to the bed', [[-50.4, -56.2]], 0.5);
   const v0 = await w.until((q) => q.use === 'Lie down', 6); if (!w.check('"Lie down" is offered', v0.use === 'Lie down', w.text(v0))) return; await w.p.evaluate(() => { window.one.game.fight.fighter.hp = 5; }); await w.key('KeyE'); let slept = false, v = {};
   for (let i = 0; i < 60 && !slept; i++) { const was = v.hp ?? 5; v = await w.is(); slept = v.hp - was > 150; await w.wait(60); } w.check('he lies down, and is well again at once', slept, w.text(v));
