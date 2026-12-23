@@ -9,7 +9,7 @@ import { people } from '../../src/districts/coffin-row/people';
 import { zone } from '../../src/districts/coffin-row/zone';
 import { card } from '../../src/districts/coffin-row/card';
 import { ACROSS, BEDS, BOARD, BOXES, ROWS } from '../../src/districts/coffin-row/letters';
-import { guards, railLines, railSolids } from '../../src/districts/coffin-row/way';
+import { balconyGuard, guards, railLines, railSolids } from '../../src/districts/coffin-row/way';
 import { Shape } from '../../src/look/parts/shape';
 import { rockAt } from '../../src/districts/coffin-row/face';
 import { HIGH as TALL, linings, MOUTHS, WIDE } from '../../src/districts/coffin-row/mouths';
@@ -63,7 +63,18 @@ it('the railing runs along each road without a hole but the climb\'s, corners to
     expect(free, `counter at ${c.z.toFixed(1)}`).toBeGreaterThan(.9); }
 });
 it('an unseen edge stands over every piece of railing, its drop to the gorge, and none cuts the climb', () => {
-  const all = guards(); expect(all).toHaveLength(railSolids().length); for (const g of all) { expect(g.edge).toBe(-1); if (g.y < 155 && Math.abs(g.z + 91.65) < 3) expect(g.y + g.hy).toBeLessThan(LOWER + 2.65); }
+  const all = guards(); for (const g of all) expect(g.edge).toBe(-1);
+  // every hand's breadth of railing has one over it: as high as everywhere, or right up to what hangs out over it in the bay, so that no leap fits between
+  for (const r of railSolids()) for (let k = -r.hx + .05; k < r.hx; k += .1) {
+    const turn = 2 * Math.atan2(r.rot!.y, r.rot!.w), p = { x: r.x + k * Math.cos(turn), y: r.y, z: r.z - k * Math.sin(turn) }, foot = r.y + r.hy;
+    const over = all.filter((g) => g.rot === r.rot || (g.rot!.y === r.rot!.y && Math.abs(g.y - g.hy - foot) < .01)).filter((g) => Math.hypot(g.x - p.x, g.z - p.z) <= g.hx + .02), top = Math.max(...over.map((g) => g.y + g.hy));
+    const x = into(p).x, low = foot < 155; expect(top, `${p.x.toFixed(1)} ${foot.toFixed(1)} ${p.z.toFixed(1)}`).toBeGreaterThan(low && x > -1.05 && x < 1.8 ? LOWER + 2.45 : low && x > -1.65 && x <= -1.05 ? LOWER + 5.1 : foot + 5.9);
+    if (low && x > -.95 && x < 1.7) expect(top).toBeLessThan(LOWER + 2.54); if (low && x > -1.6 && x < 1.6) expect(top).toBeLessThan(LOWER + 5.24);
+  }
+});
+it('the balcony over the lower road holds him at its outer rail: from the road he leaps up through its floor', () => {
+  const g = balconyGuard(), turn = 2 * Math.atan2(g.rot!.y, g.rot!.w), p = into(g), drop = { x: g.x + Math.sin(turn) * g.edge!, y: g.y, z: g.z + Math.cos(turn) * g.edge! };
+  expect(into(drop).z).toBeGreaterThan(p.z + .9); expect(p.y + g.hy).toBeLessThan(5.24); expect(p.y - g.hy).toBeLessThan(2.7); expect(p.z).toBeGreaterThan(5.2);
 });
 it('each stair comes out through an opening in the painted rock, free of racks, and no piece of rock hangs in it', () => {
   expect(MOUTHS).toHaveLength(4); const g = rock(142.5, 173, -126.5, -49.5).build(), at = g.getAttribute('position'), index = g.getIndex()!;

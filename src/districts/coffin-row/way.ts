@@ -2,8 +2,9 @@
 import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { STANDS } from './climb';
 import { boards, DEEP, HIGH, LOW, onPlate, type Plate } from './roads';
-import { on } from './where';
+import { into, LOWER, on, solidOf } from './where';
 
 type RGB = readonly [number, number, number];
 const PLANKS: readonly RGB[] = [[1.02, .8, .62], [1.18, .95, .76], [.86, .7, .58], [1.3, 1.08, .86]], LOG: Paint = { scan: 'wood-dark', tint: [1.35, 1.02, .78], wet: .3, grime: .5 }, HAND: Paint = { scan: 'wood-planks', tint: [1.3, .98, .7], wet: .25, grime: .3 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .54, .5], wet: .4, grime: .5 };
@@ -56,9 +57,22 @@ export function workLamps(s: Shape): void {
     });
   }
 }
-/** Over the railing an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): one jump took him over. Rope and umbrella pass. Where the climb
- *  hangs out over the lower road's railing (its first balcony 2.65 m up) it ends below it, and at the climb's gap in the upper railing there is none */
-export const guards = (): Solid[] => railSolids().map((q) => { const foot = q.y + q.hy, half = foot < 155 && q.z > -96 && q.z < -88 ? .7 : 3.6; return { ...q, y: foot + half, hy: half, edge: -1 }; });
+/** Over the railing an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): one jump took him over. Rope and umbrella pass. At the climb's gap
+ *  in the upper railing there is none. In the bay it reaches up to what hangs out over the lower road's railing: the first balcony (its floor 2.54 m up) and beside it the
+ *  third home (5.24 m up). Beside those it is as high as everywhere: it was low in the whole bay once, and a second jump took him over it */
+const BAY_TOPS = [[-99, 7.2], [-1.65, 5.2], [-1.05, 2.5], [1.8, 7.2], [99, 0]] as const;
+export const guards = (): Solid[] => railSolids().flatMap((q) => {
+  const foot = q.y + q.hy, whole: Solid = { ...q, y: foot + 3.6, hy: 3.6, edge: -1 }; if (foot > 155) return [whole];
+  // (`k`: along the piece, metres from its middle, to x in the bay)
+  const c = Math.cos(2 * Math.atan2(q.rot!.y, q.rot!.w)), n = Math.sin(2 * Math.atan2(q.rot!.y, q.rot!.w)), at = (k: number): number => into({ x: q.x + k * c, y: q.y, z: q.z - k * n }).x, x0 = at(-q.hx), x1 = at(q.hx); if (Math.max(x0, x1) < -1.65 || Math.min(x0, x1) > 1.8) return [whole];
+  return BAY_TOPS.slice(0, -1).flatMap(([from, top], i): Solid[] => {
+    const cut = (x: number): number => Math.min(1, Math.max(0, (x - x0) / (x1 - x0))), u = cut(from), v = cut(BAY_TOPS[i + 1]![0]), half = Math.abs(v - u) * q.hx, k = ((u + v) / 2 - .5) * 2 * q.hx, high = (LOWER + top - foot) / 2; if (half < .02) return [];
+    return [{ ...q, x: q.x + k * c, y: foot + high, z: q.z - k * n, hx: half, hy: high, edge: -1 }];
+  });
+});
+/** The iron rail at the first balcony's outer side (homes-look.ts draws it) holds as well, up to the home that hangs over it: one comes up through the balcony's floor with two leaps
+ *  from the road. (Off its other sides one lands on the road.) Its drop lies the other way than the railings': `edge` counts along its own z, and that looks over the gorge */
+export const balconyGuard = (): Solid => { const { x: [x0, x1], y: [, y], z: [, z] } = STANDS.find((q) => q.what === 'balcony')!; return { ...solidOf({ x: [x0 - .1, x1 + .1], y: [y - .1, 5.2], z: [z - .05, z + .05] }), edge: 1 }; };
 export function roads(s: Shape): void {
   [LOW, HIGH].forEach((road, k) => road.forEach((p, i) => deck(s, p, i + k * 20))); for (const line of railLines()) rail(s, line);
   boards().forEach(({ at, long, thick, turn }, j) => s.at(at, turn, () => { const n = Math.max(2, Math.round(long / .17)); for (let i = 0; i < n; i++) s.box([-long / 2 + long * i / n + .006, -thick + .024, -HALF + .02 * (i % 3)], [-long / 2 + long * (i + 1) / n - .006, .024, HALF - .03 * (i % 2)], plank(i + j * 7 + 900), { bevel: .006, shift: i }); }));
