@@ -2,7 +2,9 @@
 // tests/zone/rails-hold.test.ts leaps at them; with BAKE=1 (node tools/zone/rails.mjs) it writes the unseen edges that hold him there (src/zone/city/edges.ts).
 import { G_PLATFORM, G_WORLD } from '../../src/core/physics';
 import type { Place, Solid } from '../../src/core/place';
+import { DIRS } from '../../src/ground/flat-nav';
 import type { TileNav } from '../../src/ways/nav';
+import type { Vec } from '../../src/core/hook';
 import type { Box, Card } from '../../src/zone/city/district';
 import type { Row } from '../../src/zone/city/edges';
 
@@ -11,6 +13,8 @@ const DROP = 6, /** m so high over a railing he is held, if nothing is over it *
 type V = readonly [number, number, number];
 export interface Rail { x: number; /** the floor he runs on */ foot: number; z: number; /** which way the drop lies */ out: readonly [number, number]; /** m he can run at it */ run: number; /** a district's own edge stands there already */ held: boolean; edge: Row }
 const within = (p: { x: number; y: number; z: number }, { min, max }: Box): boolean => p.x > min.x && p.x < max.x && p.y > min.y && p.y < max.y && p.z > min.z && p.z < max.z;
+/** all that is the district's: its box, and the ways it lets him walk beyond that */
+export const areasOf = (card: Card): readonly Box[] => [card.box, ...(card.walk ?? [])];
 /** the box's own x (0) or z (2) in the world */
 function axis({ rot: q = { x: 0, y: 0, z: 0, w: 1 } }: Solid, k: 0 | 2): V {
   return k ? [2 * (q.x * q.z + q.w * q.y), 2 * (q.y * q.z - q.w * q.x), 1 - 2 * (q.x * q.x + q.y * q.y)] : [1 - 2 * (q.y * q.y + q.z * q.z), 2 * (q.x * q.y + q.w * q.z), 2 * (q.x * q.z - q.w * q.y)];
@@ -18,7 +22,7 @@ function axis({ rot: q = { x: 0, y: 0, z: 0, w: 1 } }: Solid, k: 0 | 2): V {
 const round = (v: number): number => Math.round(v * 100) / 100;
 
 export function railsIn(card: Card, all: readonly Solid[], { phys }: Place, nav: TileNav): Rail[] {
-  const out: Rail[] = [], seen = new Set<string>(), edges = all.filter((b) => b.edge);
+  const areas = areasOf(card), out: Rail[] = [], seen = new Set<string>(), edges = all.filter((b) => b.edge);
   const ray = (x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number): number => phys.cast(x, y, z, dx, dy, dz, max, G_WORLD | G_PLATFORM)?.t ?? Infinity;
   const held = (x: number, y: number, z: number, ox: number, oz: number): boolean => edges.some((e) => { const u = axis(e, 0), v = axis(e, 2), dx = x - e.x, dz = z - e.z; return Math.abs(y - e.y) < e.hy && Math.abs(dx * u[0] + dz * u[2]) < e.hx + .1 && Math.abs(dx * v[0] + dz * v[2]) < .8 && (v[0] * ox + v[2] * oz) * e.edge! > .7; });
   for (const b of all) {
@@ -26,7 +30,7 @@ export function railsIn(card: Card, all: readonly Solid[], { phys }: Place, nav:
     const [ax, ay, az] = axis(b, b.hx >= b.hz ? 0 : 2), flat = Math.hypot(ax, az); if (flat < .7) continue;
     const nx = az / flat, nz = -ax / flat, n = Math.max(1, Math.round(long * 2 / 2.5)), half = long / n;
     for (let i = 0; i < n; i++) {
-      const t = ((i + .5) / n * 2 - 1) * long, x = b.x + ax * t, y = b.y + ay * t + b.hy / flat, z = b.z + az * t; if (!within({ x, y, z }, card.box)) continue;
+      const t = ((i + .5) / n * 2 - 1) * long, x = b.x + ax * t, y = b.y + ay * t + b.hy / flat, z = b.z + az * t; if (!areas.some((q) => within({ x, y, z }, q))) continue;
       for (const s of [1, -1]) {
         const ox = nx * s, oz = nz * s, foot = y + .3 - ray(x - ox * .6, y + .3, z - oz * .6, 0, -1, 0, 2.2); if (!(y - foot > .6 && y - foot < 1.5)) continue;
         if ([.6, 1.4].some((d) => ray(x + ox * d, y + .3, z + oz * d, 0, -1, 0, y + .3 - foot + DROP) < Infinity)) continue;
@@ -42,4 +46,25 @@ export function railsIn(card: Card, all: readonly Solid[], { phys }: Place, nav:
     }
   }
   return out.sort((a, b) => a.foot - b.foot || a.x - b.x || a.z - b.z);
+}
+
+export interface Bare { /** on the floor, near its end */ p: Vec; /** the way over it */ out: readonly [number, number]; drop: number }
+/** Every place where a floor that he gets to on foot ends over a drop, and nothing stands there: no railing, no wall, no unseen edge. `from`: places he is known to stand at */
+export function bareIn(card: Card, all: readonly Solid[], { phys }: Place, nav: TileNav, from: readonly Vec[]): Bare[] {
+  const boxes = card.walk ?? [card.box], ray = (x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number): number => phys.cast(x, y, z, dx, dy, dz, max, G_WORLD | G_PLATFORM)?.t ?? Infinity;
+  const turned = (which: (b: Solid) => boolean): { e: Solid; u: V; v: V }[] => all.filter(which).map((e) => ({ e, u: axis(e, 0), v: axis(e, 2) })), edges = turned((b) => !!b.edge), rails = turned((b) => !b.edge && Math.min(b.hx, b.hz) <= .16 && Math.max(b.hx, b.hz) > .3 && b.hy < .8), found: Bare[] = [];
+  const by = (these: typeof edges, p: Vec, up: number, ox: number, oz: number, far: readonly number[]): boolean => these.some(({ e, u, v }) => Math.abs(p.y + up - e.y) < e.hy + .5 && Math.abs(p.x - e.x) + Math.abs(p.z - e.z) < e.hx + e.hz + 5 && far.some((d) => { const dx = p.x + ox * d - e.x, dz = p.z + oz * d - e.z; return Math.abs(dx * u[0] + dz * u[2]) < e.hx + .1 && Math.abs(dx * v[0] + dz * v[2]) < e.hz + .2; }));
+  // (a railing close behind him: he went round its end, and stands outside it by his own will)
+  const outside = (p: Vec, ox: number, oz: number): boolean => by(rails, p, .8, -ox, -oz, [.3, .6, .9, 1.2, 1.5, 1.8, 2.1, 2.4]);
+  const seen = new Set<number>(), todo = from.map((p) => nav.nearestId(p, 2)).filter((f) => f >= 0); for (const f of todo) seen.add(f);
+  while (todo.length) {
+    const f = todo.pop()!, p = nav.point(f); if (!boxes.some((b) => within({ ...p, y: p.y + .5 }, b))) continue;
+    const beside = [...nav.beside(f)]; for (const g of beside) if (g >= 0 && !seen.has(g)) { seen.add(g); todo.push(g); }
+    DIRS.slice(0, 4).forEach(([ox, oz], side) => {
+      // (the floors were felt up to a hand's width from their end. A kerb of a foot's height holds nobody)
+      if (beside[side]! >= 0 || [.35, .7, 1.1].some((up) => ray(p.x, p.y + up, p.z, ox, 0, oz, 1.6) < Infinity) || by(edges, p, 1.5, ox, oz, [.2, .6, 1, 1.4])) return;
+      const drop = Math.min(...[1.2, 1.8].map((d) => ray(p.x + ox * d, p.y + .3, p.z + oz * d, 0, -1, 0, 260) - .3)); if (drop > DROP && !outside(p, ox, oz)) found.push({ p, out: [ox, oz], drop });
+    });
+  }
+  return found;
 }
