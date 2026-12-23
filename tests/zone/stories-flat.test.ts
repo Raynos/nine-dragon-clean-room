@@ -21,7 +21,7 @@ async function opens(step: string, past: string[], done: readonly string[]) {
   const base = { place: 'x', game, visit, fight: r.fight, input: {}, clock: visit.city.clock, mmo: new Mmo(), haul, ground: { name: 'Kitchen Line' }, soon: () => visit.keep() } as unknown as Base; let run: Run | null = null;
   const zone = await Open.begin(base, [{ id: 'one', async begin(o) { const q = (run = new Run(o, { ...is, roles: Object.fromEntries(Object.entries(is.roles).map(([who, role]) => [who, { ...role, face: undefined }])) })); await q.begin(); return { tick: (dt) => { q.tick(dt); o.offers(q.offers()); }, end: () => q.end() }; } }]);
   const tick = (n = 1): void => { for (let i = 0; i < n; i++) { zone.tick(1 / 60); r.tick(); for (const e of [...extras]) { e.tick?.(1 / 60); e.draw?.(1 / 60); } } };
-  return { visit, hero, talks, tick, step: () => quests.step(ID)?.id, word: () => zone.playing.use?.()?.word, press: () => zone.playing.use?.()?.press(), run: () => run! };
+  return { visit, hero, talks, tick, step: () => quests.step(ID)?.id, word: () => zone.playing.use?.()?.word, press: () => zone.playing.use?.()?.press(), run: () => run!, plays: () => zone.playing.hands };
 }
 const settles = async (): Promise<void> => { for (let i = 0; i < 6; i++) await Promise.resolve(); };
 
@@ -29,7 +29,7 @@ it('goes up, finds the line and the slip, and Kam comes in with his buckets', as
   const q = await opens('line', ['kettle', 'tank', 'page'], ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']); q.tick(20);
   // (the mark stands at his door, and he is not in the street)
   expect(q.word()).toBe('Go up'); expect(q.run().mark?.at).toMatchObject({ x: DOOR.x, z: DOOR.z }); q.press(); await settles(); q.tick(20); expect(q.hero.pos.y).toBeGreaterThan(270);
-  const at = q.run().mark!.at; expect(at.y).toBeGreaterThan(270); for (let i = 0; i < 2; i++) { const to = q.run().mark!.at; q.hero.teleport({ x: to.x + (i ? 0.3 : 1), y: 276.05, z: to.z + (i ? 0.75 : 0.2) }); q.tick(5); expect(q.word()).toBe('Look'); q.press(); q.tick(i ? 225 : 240); }
+  const at = q.run().mark!.at; expect(at.y).toBeGreaterThan(270); for (let i = 0; i < 2; i++) { const to = q.run().mark!.at; q.hero.teleport({ x: to.x + (i ? 0.3 : 1), y: 276.05, z: to.z + (i ? 0.75 : 0.2) }); q.tick(5); expect(q.word()).toBe('Look'); q.press(); q.tick(60); /* (it stays before his eyes for as long as it takes to read) */ expect(q.plays()).toBe('none'); q.tick(i ? 165 : 180); }
   q.tick(260); expect(q.talks).toEqual([`${ID}/third-floor`]); expect(q.step()).toBe('register'); expect(q.run().mark).toBeNull();
   // (and he gets out again)
   q.hero.teleport({ x: -183, y: 276.05, z: -20.6 }); q.tick(5); expect(q.word()).toBe('Go down'); q.press(); await settles(); q.tick(20); expect(q.hero.pos.y).toBeLessThan(251); expect(q.word()).not.toBe('Go up');
