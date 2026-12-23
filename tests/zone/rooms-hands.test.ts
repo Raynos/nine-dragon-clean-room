@@ -1,9 +1,9 @@
 // What his hands can do in a room (src/zone/rooms/things-to-do.ts): each can be done, each can be left at any moment, and none goes on by itself for good.
 import { describe, expect, it } from 'vitest';
-import { Object3D } from 'three/webgpu';
+import { Object3D, PerspectiveCamera, Vector3 } from 'three/webgpu';
 import { dice } from '../../src/look/stand/street';
 import { Shape } from '../../src/look/parts/shape';
-import { plays, STILL, type Hands, type Now } from '../../src/zone/rooms/hands';
+import { fits, plays, STILL, type Hands, type Now } from '../../src/zone/rooms/hands';
 import * as things from '../../src/zone/rooms/things-to-do';
 
 const all = Object.entries(things) as [string, Hands][], DT = 1 / 60;
@@ -24,6 +24,10 @@ describe.each(all)('%s', (_, h) => {
   it('is left by the stick back, or by the button, and by doing nothing', () => {
     const left = (does: (g: ReturnType<typeof page>, t: number) => void): number => { const g = page(h); let t = 0; for (; t < 30; t += DT) { does(g, t); if (g.p.tick(DT) === 'done') break; } expect(g.ends).toBe(0); return t; };
     if (h.back) expect(left((g, t) => { if (t > 1) g.press(); })).toBeLessThan(1.2); else expect(left((g) => { Object.assign(g.now, { y: -1 }); })).toBeLessThan(1.5); expect(left(() => {})).toBeLessThan(20);
+  });
+  it.each([390 / 844, 844 / 390, 16 / 9])('has every piece in the picture all the time, in a window of %f', (aspect) => {
+    const { back, fov } = fits(h, aspect), to = new Vector3(...h.to), eye = new PerspectiveCamera(fov, aspect, 0.01, 20); eye.position.set(...h.from).sub(to).multiplyScalar(back).add(to); eye.lookAt(to); eye.updateMatrixWorld(); expect(fov).toBeLessThan(81); expect(eye.position.z).toBeLessThan(2.2);
+    const q = h.begins(dice(4)), parts = new Map(Object.keys(h.parts).map((k) => [k, new Object3D()])); for (let t = 0; t < 60 && !q.done; t += DT) { q.tick(DT, q.wise()); q.shows((n) => parts.get(n)!, t); for (const [n, o] of parts) if (o.visible) expect(Math.abs(o.position.clone().project(eye).x), `${n} at ${t.toFixed(1)} s`).toBeLessThan(0.97); }
   });
   it('says how in one line of a phone', () => { for (const w of [h.keys, h.glass]) expect(w.length).toBeLessThan(48); });
 });

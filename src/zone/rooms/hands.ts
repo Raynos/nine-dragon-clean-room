@@ -24,7 +24,7 @@ export interface Round {
 }
 export interface Hands {
   /** its pieces, each round its own middle: x to the right and z towards him, y 0 what it stands on */ parts: Readonly<Record<string, (s: Shape) => void>>;
-  /** from where to where the lens looks */ from: V3; to: V3; fov: number;
+  /** from where to where the lens looks */ from: V3; to: V3; fov: number; /** half of what has to be in the picture there, across (m): on an upright phone the lens opens, and goes back, until it is */ half: number;
   /** how it is done, by keys and by finger. Short: it stands on one line of a phone */ keys: string; glass: string;
   /** the button is to be held */ holds?: true;
   /** the stick back is a part of it, and is no way out */ back?: true;
@@ -46,6 +46,14 @@ export function finger(on: EventTarget | null): { readonly x: number; readonly y
 export interface Place { at: { x: number; y: number; z: number }; turn: number }
 const there = ({ at, turn }: Place, [x, y, z]: V3): { x: number; y: number; z: number } => ({ x: at.x + x * Math.cos(turn) + z * Math.sin(turn), y: at.y + y, z: at.z - x * Math.sin(turn) + z * Math.cos(turn) });
 
+/** how far open the lens gets for that before it goes back instead: the tangent of half its angle, 80 degrees up and down */
+const OPEN = Math.tan(40 * Math.PI / 180);
+/** for a window of this shape: how many times as far off the lens stands, and how far open it is (degrees) */
+export function fits(h: Pick<Hands, 'from' | 'to' | 'fov' | 'half'>, aspect: number): { back: number; fov: number } {
+  const far = Math.hypot(...h.from.map((v, i) => v - h.to[i]!)), own = Math.tan(h.fov * Math.PI / 360) * Math.max(1, Math.min(16 / 9 / aspect, 1.9)), need = h.half / (far * aspect), open = Math.max(own, Math.min(OPEN, need));
+  return { back: Math.max(1, need / open), fov: Math.atan(open) * 360 / Math.PI };
+}
+
 /** `ends`: he has done it. `shows` is asked by the room itself in every picture (Table.draw), so that it also stands there while nobody plays */
 export function plays(h: Hands, q: Round, place: Place, o: { input: Pick<Input, 'move' | 'isHeld' | 'consume' | 'device'>; sound(id: string): void; aspect(): number; ends(q: Round): void; stops(): void }): Playing {
   const slid = finger(typeof window === 'undefined' ? null : window); let t = 0, back = 0, idle = 0, last = 0, over = false, moved = false, zoom = 0;
@@ -59,7 +67,7 @@ export function plays(h: Hands, q: Round, place: Place, o: { input: Pick<Input, 
       if (back > BACK || idle > IDLE || (press && !q.word)) { over = true; return 'done'; }
       const s = q.tick(dt, n); if (s) o.sound(s); if (q.done) o.ends(q); return 'on';
     },
-    lens(dt): Lens { zoom = Math.min(1, zoom + dt / 0.7); const k = (1 - zoom) ** 3, from = there(place, [h.from[0], h.from[1] + k * 0.25, h.from[2] + k * 0.5]); return { ...shot(from, there(place, h.to), h.fov, o.aspect()), near: 0.05, hero: false }; },
+    lens(dt): Lens { zoom = Math.min(1, zoom + dt / 0.7); const k = (1 - zoom) ** 3, { back, fov } = fits(h, o.aspect()), way = (i: number): number => h.to[i]! + (h.from[i]! - h.to[i]!) * back, from = there(place, [way(0), way(1) + k * 0.25, way(2) + k * 0.5]); return { ...shot(from, there(place, h.to), fov), near: 0.05, hero: false }; },
     skip() { over = true; }, stop() { slid.stop(); o.input.consume('interact', 9); o.stops(); },
   };
 }

@@ -13,7 +13,7 @@ class Steps { private was = 0; private t = 0; constructor(private readonly again
 // ---- a steelyard: the weight goes out along the beam until it lies level
 const LONG = 0.34, HIGH = 0.4;
 export const weighs: Hands = {
-  from: [0.14, 0.42, 1.22], to: [0.09, 0.28, 0], fov: 36, keys: 'Move the weight until the beam lies level', glass: 'Slide a finger to move the weight',
+  from: [0.14, 0.42, 1.22], to: [0.09, 0.28, 0], fov: 36, half: 0.4, keys: 'Move the weight until the beam lies level', glass: 'Slide a finger to move the weight',
   parts: {
     stand: (s) => { s.box([-0.12, 0, -0.08], [0.12, 0.025, 0.08], WOOD, { bevel: 0.006 }); turned(s, [0, 0.025, 0], [[0.03, 0], [0.028, 0.02], [0.012, 0.04], [0.011, 0.36], [0.02, 0.375], [0.012, 0.4], [0, 0.402]], BRASS, 20); s.box([-0.014, 0.35, 0.012], [0.014, 0.44, 0.016], BRASS); /* (level is where the needle meets this) */ s.box([-0.002, 0.44, 0.0165], [0.002, 0.475, 0.0175], plain([0.5, 0.04, 0.03])); },
     beam: (s) => { s.tube([[-0.1, 0, 0.022], [LONG + 0.03, 0, 0.022]], 0.006, BRASS, 12, true); for (let i = 0; i <= 10; i++) s.box([0.04 + i * 0.03 - 0.0008, 0.004, 0.024], [0.04 + i * 0.03 + 0.0008, i % 5 ? 0.01 : 0.016, 0.028], BLACK); s.box([-0.0015, 0, 0.02], [0.0015, 0.07, 0.024], STEEL); s.tube([[-0.095, 0, 0.022], [-0.095, -0.02, 0.022]], 0.002, STEEL, 6); },
@@ -41,7 +41,7 @@ export const weighs: Hands = {
 // ---- tea: a full cup, and not a drop beside it
 const CUP = 0.05, LOW = 0.72, FULL = 0.95, TEA = plain([0.3, 0.1, 0.015], { wet: 1 });
 export const pours: Hands = {
-  from: [0.02, 0.38, 0.6], to: [0, 0.12, 0], fov: 40, keys: 'Fill each cup up to the red line', glass: 'Hold to pour, up to the red line', holds: true,
+  from: [0.02, 0.38, 0.6], to: [0, 0.12, 0], fov: 40, half: 0.27, keys: 'Fill each cup up to the red line', glass: 'Hold to pour, up to the red line', holds: true,
   parts: {
     tray: (s) => { s.box([-0.24, 0, -0.1], [0.24, 0.014, 0.1], RED_WOOD, { bevel: 0.005 }); for (const z of [-0.1, 0.092]) s.box([-0.24, 0.014, z], [0.24, 0.026, z + 0.008], RED_WOOD, { bevel: 0.003 }); for (const x of [-0.24, 0.232]) s.box([x, 0.014, -0.1], [x + 0.008, 0.026, 0.1], RED_WOOD, { bevel: 0.003 }); for (const x of [-0.14, 0, 0.14]) { turned(s, [x, 0.014, 0], [[0.018, 0], [0.02, 0.006], [0.034, 0.03], [0.04, CUP + 0.008], [0.038, CUP + 0.008], [0.031, 0.03], [0.016, 0.01], [0, 0.009]], CHINA, 28); turned(s, [x, 0.014, 0], [[0.0352, 0.0415], [0.0358, 0.0435]], plain([0.55, 0.03, 0.02]), 28); } },
     pot: (s) => { const clay = dyed([0.2, 0.07, 0.035], { wet: 0.4 }); turned(s, [0.02, -0.035, 0], [[0.03, 0], [0.045, 0.01], [0.055, 0.03], [0.048, 0.055], [0.03, 0.066], [0.026, 0.07], [0.008, 0.078], [0.009, 0.088], [0, 0.09]], clay, 28); s.tube([[-0.025, -0.012, 0], [-0.05, 0.004, 0], [-0.066, 0.03, 0]], 0.0075, clay, 12, true); s.tube(Array.from({ length: 9 }, (_, i) => { const a = -1.2 + i / 8 * 2.4; return [0.068 + Math.cos(a) * 0.026, Math.sin(a) * 0.026, 0] as V3; }), 0.005, clay, 10); },
@@ -70,7 +70,7 @@ export const pours: Hands = {
 const COLS = 6, ROWS = 4, CW = 0.16, CH = 0.13, NTH = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth'], cell = (c: number, r: number): [number, number] => [(c - (COLS - 1) / 2) * CW, (ROWS - 1 - r) * CH + CH / 2 + 0.03];
 const front = (s: Shape, x: number, y: number, z: number, d: number): void => { s.box([x - CW / 2 + 0.005, y - CH / 2 + 0.005, z - d], [x + CW / 2 - 0.005, y + CH / 2 - 0.005, z], WOOD, { bevel: 0.006 }); turned(s, [x, y - 0.012, z + 0.012], [[0, -0.012], [0.009, -0.008], [0.012, 0], [0.009, 0.008], [0, 0.012]], BRASS, 16); s.box([x - 0.03, y + 0.014, z], [x + 0.03, y + 0.036, z + 0.002], dye(PAPER, 0.8)); };
 export const drawers: Hands = {
-  from: [0.1, 0.62, 1.3], to: [0, 0.37, 0], fov: 38, keys: 'Find the drawer she names, and open it', glass: 'Slide to the drawer she names',
+  from: [0.1, 0.62, 1.3], to: [0, 0.37, 0], fov: 38, half: 0.55, keys: 'Find the drawer she names, and open it', glass: 'Slide to the drawer she names',
   parts: {
     chest: (s) => { const w = COLS * CW / 2 + 0.03, h = ROWS * CH + 0.06; s.box([-w, 0, -0.3], [w, h, -0.03], RED_WOOD, { bevel: 0.008 }); s.box([-w - 0.015, h, -0.31], [w + 0.015, h + 0.025, 0.02], RED_WOOD, { bevel: 0.006 }); for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) { const [x, y] = cell(c, r); front(s, x, y, 0, 0.03); } },
     drawer: (s) => { front(s, 0, 0, 0.004, 0.012); for (const x of [-1, 1]) s.box([x * (CW / 2 - 0.012) - 0.004, -CH / 2 + 0.012, -0.2], [x * (CW / 2 - 0.012) + 0.004, CH / 2 - 0.02, -0.008], BARE); s.box([-CW / 2 + 0.01, -CH / 2 + 0.01, -0.2], [CW / 2 - 0.01, -CH / 2 + 0.018, -0.008], BARE); s.quad([-CW / 2 + 0.008, CH / 2 - 0.03, -0.012], [CW / 2 - 0.008, CH / 2 - 0.03, -0.012], [CW / 2 - 0.008, CH / 2 - 0.03, -0.2], [-CW / 2 + 0.008, CH / 2 - 0.03, -0.2], dyed([0.16, 0.12, 0.05], { grime: 0.9 })); },
@@ -101,7 +101,7 @@ function picture(s: Shape, k: number): void {
   for (const [x, tall, v] of [[0.41, 0.36, 0.06], [0.5, 0.26, 0.75], [0.59, 0.4, 0.1]] as const) { box(x - 0.032, 0.1, x + 0.032, 0.1 + tall * 0.75, v, 0.0016); box(x - 0.02, 0.1 + tall * 0.77, x + 0.02, 0.1 + tall, 0.82, 0.0016); }
 }
 export const bath: Hands = {
-  from: [0, 0.42, 0.3], to: [0, 0, 0], fov: 36, keys: 'Rock the tray: left, right', glass: 'Rock the tray with a finger',
+  from: [0, 0.42, 0.3], to: [0, 0, 0], fov: 36, half: 0.17, keys: 'Rock the tray: left, right', glass: 'Rock the tray with a finger',
   parts: {
     tray: (s) => { const w = 0.15, d = 0.115, e = plain([0.5, 0.48, 0.42], { wet: 0.7 }); s.box([-w, 0, -d], [w, 0.006, d], e); for (const [x0, z0, x1, z1] of [[-w, -d, w, -d + 0.008], [-w, d - 0.008, w, d], [-w, -d, -w + 0.008, d], [w - 0.008, -d, w, d]] as const) s.box([x0, 0, z0], [x1, 0.036, z1], e, { bevel: 0.003 }); },
     ...Object.fromEntries(Array.from({ length: STEPS }, (_, i) => [`print ${i}`, (s: Shape): void => { picture(s, i / (STEPS - 1)); }])),
@@ -122,7 +122,7 @@ export const bath: Hands = {
 // ---- crickets: only one of them sings, and its cage trembles
 const CAGES = 5, apart = 0.17;
 export const crickets: Hands = {
-  from: [0, 0.4, 0.95], to: [0, 0.1, 0], fov: 38, keys: 'Which one is singing?', glass: 'Slide to the one that sings',
+  from: [0, 0.4, 0.95], to: [0, 0.1, 0], fov: 38, half: 0.43, keys: 'Which one is singing?', glass: 'Slide to the one that sings',
   parts: Object.fromEntries(Array.from({ length: CAGES }, (_, i) => [`cage ${i}`, (s: Shape): void => {
     const c = dyed([[0.34, 0.24, 0.1], [0.28, 0.2, 0.09], [0.38, 0.29, 0.13], [0.24, 0.16, 0.07], [0.33, 0.22, 0.1]][i] as unknown as RGB, { wet: 0.2 }), w = 0.05, h = 0.1 + (i * 7 % 3) * 0.018; can(s, [0, 0, 0], w + 0.004, 0.01, c, 24); can(s, [0, h, 0], w + 0.004, 0.008, c, 24); for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2, x = Math.cos(a) * w, z = Math.sin(a) * w; s.tube([[x, 0.01, z], [x * 1.08, h * 0.5, z * 1.08], [x, h, z]], 0.0018, c, 6); } s.tube(Array.from({ length: 9 }, (_, k) => { const a = k / 8 * Math.PI; return [Math.cos(a) * 0.02, h + 0.008 + Math.sin(a) * 0.03, 0] as V3; }), 0.002, BRASS, 6);
     s.tube([[-0.014, 0.017, 0.01], [0.004, 0.019, 0.006], [0.012, 0.018, 0.004]], 0.0055, plain([0.05, 0.03, 0.012], { wet: 0.7 }), 10, true); for (const k of [-1, 1]) { s.tube([[-0.004, 0.017, 0.006], [-0.012, 0.03, 0.006 + k * 0.012], [-0.022, 0.011, 0.006 + k * 0.016]], 0.0011, BLACK, 5); s.tube([[0.013, 0.02, 0.004], [0.03, 0.034, 0.004 + k * 0.01]], 0.0005, BLACK, 4); }
@@ -148,7 +148,7 @@ const flat = (s: Shape, z: number, ...line: readonly (readonly [number, number])
 const bird = (d: number) => (s: Shape): void => { const q = (x: number, y: number): readonly [number, number] => [x * d, y], l = (...a: (readonly [number, number])[]): void => { flat(s, 0, ...(d > 0 ? a : a.reverse())); }; l(q(-0.075, -0.004), q(-0.02, -0.03), q(0.035, -0.012), q(0.04, 0.012), q(-0.01, 0.016)); l(q(0.028, -0.008), q(0.044, -0.002), q(0.068, 0.062), q(0.058, 0.064), q(0.03, 0.014)); l(q(0.054, 0.058), q(0.07, 0.056), q(0.1, 0.06), q(0.074, 0.074), q(0.058, 0.072)); l(q(-0.012, -0.024), q(-0.006, -0.024), q(-0.016, -0.085), q(-0.02, -0.085)); l(q(0.004, -0.022), q(0.01, -0.02), q(0.012, -0.085), q(0.008, -0.085)); for (let i = 0; i < 4; i++) l(q(-0.06, -0.006 + i * 0.004), q(-0.05, 0.004 + i * 0.003), q(-0.11, 0.016 + i * 0.012), q(-0.115, 0.01 + i * 0.012)); };
 const wing = (d: number) => (s: Shape): void => { for (let i = 0; i < 6; i++) { const a = 1.0 + i * 0.2, b = a + 0.13, r = 0.092 - i * 0.005, l: [number, number][] = [[0.012 * d, 0], [Math.cos(a) * r * d, Math.sin(a) * r], [Math.cos(b) * r * 0.96 * d, Math.sin(b) * r * 0.96]]; flat(s, 0, ...(d > 0 ? l : l.reverse())); } };
 export const shadows: Hands = {
-  from: [0.02, 0.36, 1.05], to: [0, 0.3, 0], fov: 40, keys: 'Keep your bird across from hers', glass: 'Slide a finger: keep across from her bird', back: true,
+  from: [0.02, 0.36, 1.05], to: [0, 0.3, 0], fov: 40, half: 0.64, keys: 'Keep your bird across from hers', glass: 'Slide a finger: keep across from her bird', back: true,
   parts: {
     screen: (s) => { const N = 14, id: number[] = []; for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const u = i / N * 2 - 1, v = j / N * 2 - 1, k = 0.1 + 0.9 * Math.exp(-(u * u * 1.1 + (v + 0.15) ** 2 * 1.2)), weave = 1 - (i + j) % 2 * 0.03; id.push(s.point([u * SW, 0.3 + v * SH / 1.45, 0], [0, 0, 1], u, v, plain([1 * k * weave, 0.62 * k * weave, 0.26 * k * weave], { glow: 0.34 }))); } for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i; s.tri(id[a]!, id[a + 1]!, id[a + N + 2]!); s.tri(id[a]!, id[a + N + 2]!, id[a + N + 1]!); } const y0 = 0.3 - SH / 1.45, y1 = 0.3 + SH / 1.45; for (const y of [y0 - 0.03, y1]) s.box([-SW - 0.03, y, -0.02], [SW + 0.03, y + 0.03, 0.025], RED_WOOD, { bevel: 0.006 }); for (const x of [-SW - 0.03, SW]) s.box([x, y0, -0.02], [x + 0.03, y1, 0.025], RED_WOOD, { bevel: 0.006 }); for (let i = 0; i < 5; i++) { const x = -0.5 + i * 0.25; flat(s, 0.002, [x - 0.12, y0], [x + 0.13, y0], [x + 0.05, y0 + 0.03 + i % 2 * 0.025], [x - 0.04, y0 + 0.035]); } },
     hers: bird(1), 'her wing': wing(1), his: bird(-1), 'his wing': wing(-1),
@@ -166,7 +166,7 @@ export const shadows: Hands = {
 
 // ---- a wooden mould for cakes: she knocks it out, left and right, and he does it after her
 export const knocks: Hands = {
-  from: [0.02, 0.5, 0.62], to: [0, 0.05, 0], fov: 38, keys: 'Watch her knock, then do the same: left, right', glass: 'Watch, then slide left and right as she did',
+  from: [0.02, 0.5, 0.62], to: [0, 0.05, 0], fov: 38, half: 0.32, keys: 'Watch her knock, then do the same: left, right', glass: 'Watch, then slide left and right as she did',
   parts: {
     board: (s) => { s.box([-0.3, 0, -0.15], [0.3, 0.02, 0.15], p('wood-planks', [2.1, 1.8, 1.45], { grime: 0.2 }), { bevel: 0.006 }); turned(s, [0, 0.0202, 0.01], [[0.15, 0], [0.11, 0.0006], [0, 0.0008]], plain([0.6, 0.57, 0.5]), 28); },
     mould: (s) => { s.box([-0.045, 0, -0.05], [0.045, 0.035, 0.05], WOOD, { bevel: 0.01 }); s.tube([[0, 0.018, 0.05], [0, 0.018, 0.12], [0, 0.02, 0.19]], 0.013, WOOD, 16, true); turned(s, [0, 0.0352, 0], [[0.034, 0], [0.033, -0.003], [0, -0.004]], plain([0.4, 0.26, 0.09]), 28); },
