@@ -6,7 +6,7 @@ import { DOOR, FLOOR, STEPS, Y } from './plan';
 
 const spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: Y + .05, z }, facing: facing * Math.PI / 180 });
 export const card: Card = {
-  id: 'river-bank', partOf: 'riverside', number: 10, name: 'Riverside',
+  id: 'river-bank', partOf: 'riverside', number: 10, name: 'Riverside', open: true,
   stops: {},
   box: { min: { x: -74, y: Y - 1.5, z: OUT.at.z }, max: { x: -38.5, y: Y + 8, z: 112.4 } }, floor: FLOOR,
   walk: [{ min: { x: -74, y: Y - 1.5, z: OUT.at.z - .2 }, max: { x: -38.5, y: Y + 8, z: 78 } }, { min: { x: -56, y: Y - 1.5, z: 77 }, max: { x: -38.5, y: Y + 8, z: 112.4 } }],
