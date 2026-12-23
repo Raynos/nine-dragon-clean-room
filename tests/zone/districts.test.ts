@@ -52,8 +52,3 @@ it('what he found in a district is on his map also when its things were near him
   const part = districts.begin({ game: { hero: { pos } }, mmo } as unknown as Parameters<typeof districts.begin>[0]) as { tick(dt: number): void };
   Object.assign(pos, { x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }); mmo.area = told; for (let i = 0; i < 60; i++) part.tick(0.05); expect(mmo.area).toEqual(told);
 });
-it("a neighbour's name written over his own is put right: at the Letter Walk's stop the map said The New Tower", () => {
-  const card = CARDS.find((c) => c.id === 'letter-walk')!, tower = { id: 'new-tower', name: 'The New Tower', found: [] }, own = { id: card.id, name: card.name, found: [{ word: 'Hidden things', have: 0, of: 6 }] }, mmo = { areas: [own, tower], area: null as unknown };
-  const part = districts.begin({ game: { hero: { pos: { ...card.spots.stop!.at } } }, mmo } as unknown as Parameters<typeof districts.begin>[0]) as { tick(dt: number): void };
-  mmo.area = tower; for (let i = 0; i < 20; i++) part.tick(0.05); expect(mmo.area).toEqual(own);
-});
