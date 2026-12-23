@@ -14,7 +14,8 @@ import { slabs, wayPieces } from './slabs';
 
 /** cool slate; and what single slabs are (slabs.ts) */
 const BRASS: Paint = { scan: 'plain', tint: [.95, .6, .2], metal: .6, wet: .2, grime: .2 };
-const SLABS: Paint = { scan: 'paving-slabs', tint: [1, 1.1, 1.42], wet: .3, grime: .28 }, WAY: Paint = { ...SLABS, tint: [1.9, 1.64, 1.34], wet: .22, grime: .12 }, CLAY: Paint = { ...SLABS, tint: [1.9, 1.1, .86], grime: .3 }, KERB: Paint = { scan: 'paving-granite', tint: [.86, .8, .72], wet: .85, grime: .45 }, FELT: Paint = { scan: 'concrete-dark', tint: [.8, .8, .82], wet: .8, grime: .9 }, IRON: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
+/** the paving of the deck is this many times lighter while the lamps burn (look.ts), or it is black under them */ export const STONE = 3;
+const NECKS: Paint = { scan: 'paving-slabs', tint: [1, 1.1, 1.42], wet: .3, grime: .28 }, SLABS: Paint = { ...NECKS, tint: [.83, .99, 1.61] }, WAY: Paint = { ...SLABS, tint: [1.67, 1.46, 1.36], wet: .18, grime: .12 }, CLAY: Paint = { ...SLABS, tint: [1.58, .99, .97], grime: .3 }, KERB: Paint = { scan: 'paving-granite', tint: [.52, .5, .47], wet: .3, grime: .45 }, FELT: Paint = { scan: 'concrete-dark', tint: [.8, .8, .82], wet: .8, grime: .9 }, IRON: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
 const RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .9, grime: .5 }, WARM = [1, .62, .3] as const;
 
 /** the deck in fields of about 4 m, round its two holes, with a band of granite along each edge */
@@ -38,7 +39,7 @@ export function edges(b: Block): void {
 }
 /** the lookout before the gate: its paving, a rail all round it, a lamp at its tip */
 export function neck(b: Block): void {
-  const s = b.walls; NECK.forEach(([x0, x1, z0, z1, y], i) => { s.box([x0, y - .5, z0], [x1, y + .015, z1], SLABS, { bevel: .02 });
+  const s = b.walls; NECK.forEach(([x0, x1, z0, z1, y], i) => { s.box([x0, y - .5, z0], [x1, y + .015, z1], NECKS, { bevel: .02 });
     for (const [x, to] of [[x0 + .06, 0], [x1 - .06, 0]] as const) { s.tube([[x, y + 1.05, z0 + to], [x, y + 1.05, z1]], .024, IRON, 6); s.tube([[x, y + .55, z0], [x, y + .55, z1]], .016, IRON, 5); for (const z of [z0 + .05, z1 - .05]) s.tube([[x, y, z], [x, y + 1.05, z]], .022, IRON, 5); }
     const next = NECK[i + 1], ends = next ? [[x0, next[0]], [next[1], x1]] as const : [[x0, x1]] as const; for (const [a, c] of ends) if (c - a > .08) for (const up of [.55, 1.05]) s.tube([[a + .06, y + up, z0 + .05], [c - .06, y + up, z0 + .05]], .02, IRON, 5); });
   s.tube([[-9.6, 248.95, 73.5], [-9.6, 251.4, 73.5]], .04, IRON, 8); s.tube([[-9.6, 251.4, 73.5], [-9.6, 251.65, 73.5]], .13, { scan: 'plain', tint: [1, .74, .42], glow: .75 }, 10, true); s.lamp({ at: [-9.4, 251.3, 73.7], colour: WARM, power: 30, reach: 8, kind: 'lamp' });
@@ -74,6 +75,8 @@ function stairHouse(b: Block): void {
 export function middle(b: Block): void { stairHouse(b); stairway(b); b.draw('rail', [10.2, FLOOR, 103.9], 0, { seed: 7, wide: 1.8 });
   // plain rails along the back alleys, which end where the bridges begin
   ALLEYS.forEach(({ x, z0, z1 }) => { const wide = (z1 - z0) / 6; for (let i = 0; i < 6; i++) b.draw('rail', [x, FLOOR, z0 + wide * (i + .5)], 90, { seed: 11 + i, wide }); });
+  // a lamp on the houses' backs every twenty metres, or one walks there in the dark
+  for (const [x, out] of [[30.4, 1], [-28.4, -1]] as const) for (const z of [99, 119, 138.6]) { const at = x + out * .42, h = FLOOR + 2.9; b.walls.tube([[x, h + .22, z], [at, h + .22, z], [at, h, z]], .016, IRON, 4); b.walls.tube([[at, h - .16, z], [at, h, z]], .075, { scan: 'plain', tint: [1, .72, .4], glow: .85 }, 8, true); b.walls.lamp({ at: [at, h - .3, z], colour: WARM, power: 26, reach: 8, kind: 'lamp' }); }
   const s = b.walls, up = FLOOR + 5.6; for (const [x, z] of POSTS) post(s, x, z, 5.8, 45);
   // lanterns from house to post and over the opening from post to post
   const [nw, ne, sw, se] = POSTS.map(([x, z]): V3 => [x, up, z]) as [V3, V3, V3, V3]; for (const [a, c, count] of [[nw, ne, 11], [sw, se, 11], [nw, sw, 11], [ne, se, 10], [[-18.6, up + .9, 108], nw, 5], [[-18.6, up + 1.1, 120], sw, 5], [[20.6, up + .9, 109], ne, 5], [[20.6, up + 1.1, 120], se, 5], [[-10.4, up - .4, 95], [12.6, up + .2, 97], 11]] as const) lanterns(s, a as V3, c as V3, { seed: Math.round(a[0] * 7 + c[2]), count });

@@ -22,13 +22,14 @@ const GREEN = [['tea', 'e', 6.1, 7.2, 1.5, 1.6], ['tea', 'e', 2.9, 4.2, 1.6, 1.2
 /** and for windows with a curtain drawn and a lamp behind it: which cloth */
 const CURTAINS = [['tea', 'e', 1.75, 4.9, [.95, .1, .24]], ['w3', 'e', 7.4, 8.2, [.8, .05, .035]], ['w4', 'e', 5.8, 7.7, [.95, .13, .2]]] as const;
 /** bulbs on the house fronts, over the washing, so that cloth and leaves are seen by evening: house, side, along, up, how strong */
-const BULBS = [['tea', 'e', 4.2, 6.7, 24], ['tea', 'e', .9, 5.9, 20], ['tea', 'n', 1.6, 5.9, 20], ['w3', 'e', 5.4, 11, 52], ['w3', 'e', 4, 6.8, 40], ['w4', 'e', 4.6, 11.8, 52], ['w5', 'e', 1.7, 9.5, 46], ['w1', 'e', 5.9, 6.4, 26]] as const;
+const BULBS = [['tea', 'e', 4.2, 6.7, 14], ['tea', 'e', .9, 5.9, 8], ['tea', 'n', 1.6, 5.9, 8], ['w3', 'e', 5.4, 11, 34], ['w3', 'e', 4, 6.8, 26], ['w4', 'e', 4.6, 11.8, 34], ['w5', 'e', 1.7, 9.5, 30], ['w1', 'e', 5.9, 6.4, 17]] as const;
 
+/** its leaves are dark green, or a bulb a metre off turns them to lime */ const LEAF: V3 = [.4, .5, .36];
 const CLAY_BOX: Paint = { scan: 'plain', tint: [.42, .17, .1], wet: .3, grime: .5 }, FRAME: Paint = { scan: 'wood-dark', tint: [1.1, .7, .5], wet: .4, grime: .4 }, BULB: Paint = { scan: 'plain', tint: [1, .74, .42], glow: 1 };
 export function lives(b: Block): void {
   const s = b.walls; b.distant = true;
-  WASHING.forEach(([id, side, along, up, wide], i) => { const q = on(id, side, along, up); b.at(q.at, q.turn, () => poles(b.washing, s, { seed: 90 + i * 3, near: 0, wide, out: .9, rows: 1, only: 'faded' })); });
-  GREEN.forEach(([id, side, along, up, wide, high], i) => { const q = on(id, side, along, up); b.at(q.at, q.turn, () => { s.box([-wide * .42, -.2, 0], [wide * .42, .04, .34], CLAY_BOX, { skip: 'z' }); b.leaves.at([0, 0, .1], 0, () => climber(b.leaves, { seed: 61 + i * 5, wide, drop: high, near: 0, coarse: 1.7, out: .5, own: [1.15, 1.45, .8] })); }); });
+  WASHING.forEach(([id, side, along, up, wide], i) => { const q = on(id, side, along, up); b.at(q.at, q.turn, () => poles(b.washing, s, { seed: 90 + i * 3, near: 0, wide, out: .9, rows: 1, only: 'faded', size: 1.75 })); });
+  GREEN.forEach(([id, side, along, up, wide, high], i) => { const q = on(id, side, along, up); b.at(q.at, q.turn, () => { s.box([-wide * .42, -.2, 0], [wide * .42, .04, .34], CLAY_BOX, { skip: 'z' }); b.leaves.at([0, 0, .1], 0, () => climber(b.leaves, { seed: 61 + i * 5, wide, drop: high, near: 0, coarse: 1.7, out: .5, own: LEAF })); }); });
   for (const [id, side, along, up, cloth] of CURTAINS) { const q = on(id, side, along, up, .02); b.at(q.at, q.turn, () => curtain(s, cloth)); }
   for (const [id, side, along, up, power] of BULBS) { const q = on(id, side, along, up); b.at(q.at, q.turn, () => { s.tube([[0, .1, 0], [0, .16, .7], [0, .02, .95]], .014, FRAME, 4); s.tube([[0, .02, .95], [0, -.12, .95]], .055, BULB, 7, true); s.lamp({ at: [0, -.1, 1.25], colour: [1, .7, .42], power, reach: 7, kind: 'lamp' }); }); }
   b.distant = false;
