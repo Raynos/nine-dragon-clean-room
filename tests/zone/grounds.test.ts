@@ -105,6 +105,13 @@ describe('the street once its mission is over', () => {
     const { r, haul, run, visit } = await open(); run(0.5); let prizes = 0; haul.prize = () => { prizes++; }; const kill = (den: string, rank: string): void => { r.fight.emit({ type: 'kill', foe: { den, rank, place: -1, level: 3, pos: { ...r.hero.pos }, kind: { name: 'x', family: 'gang' } } as never, cause: 'hero', credited: true, xp: 0 }); };
     kill('g.camp', 'common'); expect(prizes).toBe(0); kill('g.camp', 'elite'); expect(prizes).toBe(1); kill('g.camp', 'elite'); expect(prizes).toBe(1); kill('g.other', 'elite'); expect(prizes).toBe(2); expect(visit.file.hero.get(jobsPart).bands['g.camp.strong']).toBe(1);
   });
+  it.each([1, 4, 11])('sends the leader with the first gang at level %i, if his contract is on him alone', async (level) => {
+    // (three bands, he is in the last: from level 4 on one had to beat two gangs and wait twice before he came)
+    for (const [asks, comes] of [['elite', true], ['common', false]] as const) {
+      const one = await open(shelf(), { ...(() => { const g = at({ x: 0, y: 50, z: 0 }), c = g.camps[0]!, [a, b] = c.bands as [typeof c.bands[0], typeof c.bands[0]]; return { camps: [{ ...c, level, bands: [a, b, [{ ...b[0]!, own: { ...OWN.cleaver!, elite: true } }, b[1]!]] }], rares: [], jobs: [{ id: 'g.led', name: 'Led', text: 'Beat', of: 1, counts: (f: Foe) => f.den === 'g.camp' && f.rank === asks, at: c.mark }] }; })() } as never);
+      Object.assign(one.visit.earner.person, { level, told: level }); Object.assign(one.haul, { shown: level }); one.visit.file.hero.get(jobsPart).on.g = { id: 'g.led', have: 0 }; one.g.tick(1); /* (he comes from afar: nobody stands there yet) */ one.run(0.5); const men = one.camp(); expect(men.length).toBeGreaterThan(0); expect(men.some((f) => f.rank === 'elite'), asks).toBe(comes); one.g.end();
+    }
+  });
   it('takes nothing on in a place of peace, and keeps what he has elsewhere', async () => {
     const one = await open(); one.run(0.5); one.falls(one.camp()[0]); one.run(0.1); one.visit.keep(); const visit = new Visit(new City(one.s), one.s), r = await ring({ level: 3 }), mmo = new Mmo(), notes: Note[] = []; mmo.on((n) => notes.push(n));
     const g = new Grounds({ id: 'peace', name: 'Peace', levels: [1, 1], camps: [], rares: [], jobs: [] }, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), mmo); for (let i = 0; i < 60; i++) g.tick(1 / 60);

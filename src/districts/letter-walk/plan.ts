@@ -54,7 +54,7 @@ export function solids(): Solid[] {
     if (n > FIRST && n < LAST) add(n, 'wall', -.1, .1, 0, 3.4, POSTS - .1, POSTS + .1);
   }
   // the letter room's back wall and its counter; the counters of the two shops, and the wall behind each
-  add(ROOM, 'wall', -bay(-DEEP), bay(-DEEP), 0, 4.9, -DEEP - .2, -DEEP); add(ROOM, 'wall', -bay(-2.2), bay(-2.2) - .95, 0, 1.05, ...COUNTER);
+  add(ROOM, 'wall', -bay(-DEEP), bay(-DEEP), 0, 4.9, -DEEP - .2, -DEEP); add(ROOM, 'wall', -bay(-2.2), bay(-2.2) - .95, 0, 1.05, ...COUNTER); /* (the cabinet with the pigeonholes on it) */ add(ROOM, 'wall', -bay(-DEEP), bay(-DEEP), 0, 3.1, -DEEP, -DEEP + .46);
   for (const n of [TEA, PAPER]) { add(n, 'wall', -bay(TEA_AT), bay(TEA_AT), 0, 1, TEA_AT - .5, TEA_AT + .08); add(n, 'wall', -bay(-2), bay(-2), 0, 4.9, TEA_AT - 1.75, TEA_AT - 1.55); }
   for (const [n, x] of BENCHES) add(n, 'wall', x - BENCH.half, x + BENCH.half, 0, BENCH.high, ...BENCH.z);
   for (const [n, a, b, c, d, high] of HEAPS) add(n, 'wall', a, b, 0, high, c, d);

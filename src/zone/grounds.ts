@@ -26,6 +26,7 @@ import type { BreathAt } from '../life/breaths';
 import type { HoistAt } from '../life/hoist';
 import type { ChaseAt } from '../life/chase';
 import type { LampsAt } from '../life/lamps';
+import type { SortingAt } from '../life/sorting';
 import type { HomeAt } from '../life/home-kept';
 import type { Gambling } from '../life/table-look';
 import type { Visit } from './visit';
@@ -65,7 +66,7 @@ export interface Ground {
   /** Middles of more quiet ground: within ten metres nobody waits for him, and nobody follows him in. Its stops and counters are quiet by themselves (`quietOf`) */ quiet?: readonly Vec[]; /** where its smith buys and sells */ smith?: Vec;
   rares: readonly Rare[]; /** room for somebody in trouble (src/zone/open/trouble.ts) */ trouble?: TroubleAt; /** its ways out to other places, on foot (src/zone/open/ways.ts) */ ways?: readonly WayOut[];
   /** what there is to be found here (src/zone/open/explore.ts) */ finds?: Finds;
-  /** its races over the roofs (src/zone/open/races.ts) */ races?: readonly RaceAt[]; /** its rounds: a row of rivets, the bad one found by ear (src/zone/open/rounds.ts) */ rounds?: readonly RoundAt[]; /** trays on a rope, pulled up to somebody's window (src/zone/open/hoists.ts) */ hoists?: readonly HoistAt[]; /** a bed whose machine has stopped: he breathes for whoever lies there, by hand and on the beat (src/zone/open/breaths.ts) */ breaths?: readonly BreathAt[]; /** lamps he lights against the clock, in any order (src/zone/open/lamps.ts) */ lamps?: readonly LampsAt[]; /** races against a rival who goes beside him (src/zone/open/chases.ts) */ chases?: readonly ChaseAt[]; /** where they fight for money (src/zone/open/arena.ts) */ arena?: ArenaAt; /** where they play for coins (src/zone/open/tables.ts) */ tables?: readonly Gambling[];
+  /** its races over the roofs (src/zone/open/races.ts) */ races?: readonly RaceAt[]; /** its rounds: a row of rivets, the bad one found by ear (src/zone/open/rounds.ts) */ rounds?: readonly RoundAt[]; /** trays on a rope, pulled up to somebody's window (src/zone/open/hoists.ts) */ hoists?: readonly HoistAt[]; /** a bed whose machine has stopped: he breathes for whoever lies there, by hand and on the beat (src/zone/open/breaths.ts) */ breaths?: readonly BreathAt[]; /** lamps he lights against the clock, in any order (src/zone/open/lamps.ts) */ lamps?: readonly LampsAt[]; /** post that he sorts into nine boxes against the clock (src/zone/open/sorting.ts) */ sorting?: readonly SortingAt[]; /** races against a rival who goes beside him (src/zone/open/chases.ts) */ chases?: readonly ChaseAt[]; /** where they fight for money (src/zone/open/arena.ts) */ arena?: ArenaAt; /** where they play for coins (src/zone/open/tables.ts) */ tables?: readonly Gambling[];
   /** what he pulls and lets go again, by a hold (src/zone/open/levers.ts); `show`: the name its own look knows it by, `on` and `off` */ levers?: readonly { id: string; at: Vec; /** m */ reach?: number; /** s */ hold?: number; /** the word that pulls it */ on: string; /** the word that lets it go */ off: string; show: string }[];
   /** who lives there (src/zone/open/people.ts) */ people?: People; /** a room of his own, with a shelf for what he has found (src/zone/open/home.ts) */ home?: HomeAt;
 }
@@ -182,11 +183,11 @@ export class Grounds {
   /** His contract still needs men of this gang: the next ones come to him too, or he would stand there with three of four. One he has not begun yet brings them only to
    *  whoever stands in their camp, and to a beginner only after a rest */
   private called(c: Camp): boolean { const job = this.ground.jobs.find((j) => this.on(j)), { min, max } = c.box, { x, y, z } = this.fight.hero.pos, within = x > min.x && x < max.x && y > min.y && y < max.y && z > min.z && z < max.z; return !!job && (this.on(job)!.have > 0 || (within && (!this.fresh || this.calm > IDLE))) && !job.work && !job.in && !job.deed && !(c.hard && this.fresh) && c.bands.some((b) => b.some((f) => job.counts({ den: c.id, rank: eliteOf(f) ? 'elite' : 'common' } as unknown as Foe))); }
-  /** his contract is on this gang's leader and nobody else: then he comes, to a beginner too, with one plain man. (Every district is open from the first minute: whoever took this one at level 1 waited for him in vain) */
+  /** his contract is on this gang's leader and nobody else: then he comes with the very next of them, at every level: from level 4 on one had to beat two gangs without him first. To a beginner he comes with one plain man. (Every district is open from the first minute: whoever took this one at level 1 waited for him in vain) */
   private led(c: Camp): boolean { const job = this.ground.jobs.find((j) => this.on(j)), counts = (rank: string): boolean => !!job!.counts({ den: c.id, rank } as unknown as Foe); return !!job && !job.work && !job.in && !job.deed && counts('elite') && !counts('common'); }
   private band(c: Camp, level: number): DenFoe[] {
-    const { bands, hard } = c, n = this.save.bands[c.id] ?? 0, led = !hard && this.haul.level <= EASY.none && this.led(c); if (this.fresh && !hard && !led) return this.half(c).men.map((f) => grown(f, level));
-    const hero = this.haul.level, ease = !hard && !this.ground.fixed, turn = bands.map((_, i) => bands[(n + i) % bands.length]), hers = ease && hero <= EASY.none ? turn.find((b) => b.some(eliteOf) === led) ?? turn[0] : turn[0], strong = hers.find(eliteOf);
+    const { bands, hard } = c, n = this.save.bands[c.id] ?? 0, led = !hard && this.led(c); if (this.fresh && !hard && !led) return this.half(c).men.map((f) => grown(f, level));
+    const hero = this.haul.level, ease = !hard && !this.ground.fixed, turn = bands.map((_, i) => bands[(n + i) % bands.length]), hers = (led || (ease && hero <= EASY.none) ? turn.find((b) => b.some(eliteOf) === led) : null) ?? turn[0], strong = hers.find(eliteOf);
     const early = !!c.fewer && level < c.level, plain = early ? hers.map(eliteOf).lastIndexOf(false) : -1;
     return (ease && strong && hero <= EASY.one ? [strong, ...hers.filter((f) => f !== strong).slice(0, 1)] : hers.filter((_, i) => i !== plain)).map((f) => grown(f, level));
   }
