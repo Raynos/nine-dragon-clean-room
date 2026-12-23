@@ -91,9 +91,11 @@ export class Grounds {
   private get fresh(): boolean { return !this.ground.fixed && this.haul.level < NEW.below; }
   /** Two gangs on one ground take turns, and a rare takes his: who is there holds it. He doesn't see the next ones come */
   private readonly held = new Set<string>();
-  private busy(id: string, mark: Vec): boolean {
-    const { out, ground: { camps }, fight: { dens } } = this, there = (x: string, ...m: Vec[]): boolean => x !== id && m.some((p) => far(p, mark) < TURNS) && dens.of(x).some((f) => f.alive && !f.yielded);
-    return camps.some(({ id: c, mark: m, walks: w }) => there(c, m, ...(w ? [{ x: m.x + w.by.x, y: m.y + w.by.y, z: m.z + w.by.z }] : []))) || [...out.values()].some((o) => there(o.den, o.at));
+  private busy(id: string, mark: Vec): boolean { return this.holder(id, mark) !== null; }
+  /** the name of whoever stands on that ground now */
+  private holder(id: string, mark: Vec): string | null {
+    const { out, ground: { camps, rares }, fight: { dens } } = this, there = (x: string, ...m: Vec[]): boolean => x !== id && m.some((p) => far(p, mark) < TURNS) && dens.of(x).some((f) => f.alive && !f.yielded);
+    return camps.find(({ id: c, mark: m, walks: w }) => there(c, m, ...(w ? [{ x: m.x + w.by.x, y: m.y + w.by.y, z: m.z + w.by.z }] : [])))?.name ?? rares.find((r) => { const o = out.get(r.id); return !!o && there(o.den, o.at); })?.name ?? null;
   }
   private later(id: string, mark: Vec, hard: boolean): boolean { return !this.fight.dens.of(id).length && ((hard && this.fresh) || this.busy(id, mark)); }
   private waits(id: string, mark: Vec, hard: boolean): boolean {
@@ -145,7 +147,7 @@ export class Grounds {
   take(id: string): void { const { save: { on }, ground } = this, job = ground.jobs.find((j) => j.id === id); if (!job || !this.idle) return; on[job.in ?? ground.id] = { id, have: 0 }; this.t = 0; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
   /** where a camp is now: a patrol is where it walks */
   private where(c: Camp): Vec { const one = c.walks && this.fight.dens.of(c.id).find((f) => f.alive); return one ? { ...one.pos } : c.mark; }
-  private about({ c, back }: { c: Camp; back: number }): string { if (back === Infinity) return 'Not here at the moment'; const n = this.save.bands[c.id] ?? 0, half = this.fresh && !c.hard ? this.half(c) : null, now = half?.men.length ?? 0;
+  private about({ c, back }: { c: Camp; back: number }): string { if (back === Infinity) { const who = this.holder(c.id, c.mark); return who ? `First beat: ${who}` : 'They wait until you move on'; } const n = this.save.bands[c.id] ?? 0, half = this.fresh && !c.hard ? this.half(c) : null, now = half?.men.length ?? 0;
     if (back > 0) return half && !half.after && n % 2 ? `${now} more ${now > 1 ? 'come' : 'comes'} in ${clock(back)}` : `They come back in ${clock(back)}`; if (half?.after) return `Level ${this.level(c.level, c.hard)}, ${now} now and ${half.after} after ${now > 1 ? 'them' : 'him'}`; const men = this.dens.find((d) => d.id === c.id)!.foes; return `Level ${this.level(c.level, c.hard)}, ${men.length} of them${men.some(eliteOf) ? ', one of them hard' : ''}`; }
   private takes(): void { const { save: { on }, job, ground: { id } } = this; if (!job || this.on(job) || this.hurt || this.idle) return; on[id] = { id: job.id, have: 0 }; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
   private fell(f: Foe): void {
