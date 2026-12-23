@@ -13,6 +13,7 @@ import { Carrier } from '../../src/kit/carry';
 import { KitPad } from '../../src/kit/pad';
 import { Ways } from '../../src/kit/ways';
 import { M } from '../../src/metrics';
+import { ROOFS } from '../../src/one/m7/roofs';
 import { mission } from '../../src/one/m7';
 import { M7 } from '../../src/one/m7/beats';
 import { heapIn } from '../../src/one/m7/inside';
@@ -104,4 +105,28 @@ it('stands still when the winchman gets to the brake, brings two more, and goes 
   }
   if (process.env.SAY) process.stdout.write(`RIDE brake: pulled at ${held.toFixed(1)} s, car stood ${stood.toFixed(1)} s, ${came.size} came, over at ${t.toFixed(1)} s, ${state}\n`);
   expect(held).toBeGreaterThan(0); expect(came.size).toBe(3); expect(state).toBe('done'); expect(car.up).toBeCloseTo(STOPS[3], 0);
+});
+
+it('reads the log in the changing room, talks to the old man, and gets out by the hoist, on foot and without a gap in the floor', { timeout: 60_000 }, async () => {
+  const g = await open('room'), { hero, fight } = g, p = (await (mission.starts.forty as Beat)({ game: g, fresh: true, tries: 0 } as unknown as Cue)) as Playing & { to: Vec | null; todo: { text: string } | null }, says: string[] = [], NONE = new KitPad(); let t = 0, state = 'on', least = 9;
+  for (; t < 60 && state === 'on'; t += M.tick) {
+    const { hand, look } = g, { to } = p, a = p.use?.() ?? null; if (p.todo && says.at(-1) !== p.todo.text) says.push(p.todo.text); hand.now += M.tick; hand.move.x = hand.move.y = 0;
+    if (a) a.press(); else if (to && (p.hands ?? 'all') !== 'none') hand.to(hero.pos, to.x, to.z, look, 1);
+    fight.tick((p.hands ?? 'all') === 'none' ? NONE : hand, look); for (const e of [...g.extras] as { tick?(dt: number): void }[]) e.tick?.(M.tick); state = p.tick(M.tick); least = Math.min(least, hero.pos.y);
+  }
+  if (process.env.SAY) process.stdout.write(`RIDE room: ${says.join(', ')}; out after ${t.toFixed(1)} s, lowest ${least.toFixed(2)}\n`);
+  expect(state).toBe('done'); expect(says).toEqual(["Read the lifts' log", 'Talk to the old man', 'Get out by the hoist']); expect(least).toBeGreaterThan(-0.1); expect(hero.pos.y, 'he stands on the floor').toBeLessThan(0.1);
+});
+
+it('comes down over the three roofs under the umbrella, one after the other, and to the door with the hat', { timeout: 60_000 }, async () => {
+  const g = await open('roofs'), { hero, fight, hand, look } = g, p = (await (mission.starts.glide as Beat)({ game: g, fresh: true, tries: 0 } as unknown as Cue)) as Playing & { to: Vec }, down: string[] = []; let t = 0, state = 'on', back = 0, was = hero.pos.y, hit = 0, still = 0;
+  for (; t < 90 && state === 'on'; t += M.tick) {
+    const { to } = p, edge = hero.grounded && ROOFS.findIndex((r) => Math.abs(hero.pos.y - r.y) < 0.5 && Math.hypot(hero.pos.x - r.x, hero.pos.z - r.z) < 9); hand.now += M.tick; hand.move.x = hand.move.y = 0; hand.to(hero.pos, to.x, to.z, look, 1);
+    if (typeof edge === 'number' && edge >= 0) { const say = `${edge + 1} at ${t.toFixed(1)}`; if (down.length <= edge) { down.push(say); hit = Math.max(hit, Math.abs(was)); } }
+    // (at an edge he stops: from there it takes a jump, and in the air the same key, held)
+    still = hero.grounded && Math.hypot(hero.vel.x, hero.vel.z) < 1 ? still + M.tick : 0; if (hero.st === 'move' && (!hero.grounded ? hero.vel.y < 1 : still > 0.3)) hand.press('jump'); else hand.release('jump');
+    was = hero.vel.y; const y = hero.pos.y; fight.tick(hand, look); state = p.tick(M.tick); if (hero.pos.y > y + 5) back++;
+  }
+  if (process.env.SAY) process.stdout.write(`RIDE glide: roofs ${down.join(', ')}; done after ${t.toFixed(1)} s, ${back} times back, hardest landing ${hit.toFixed(1)} m/s, health ${(fight.fighter.hp / fight.fighter.maxHp).toFixed(2)}, he is at ${[hero.pos.x, hero.pos.y, hero.pos.z].map((v) => v.toFixed(1)).join(' ')}\n`);
+  expect(state).toBe('done'); expect(down).toHaveLength(3); expect(fight.fighter.hp).toBe(fight.fighter.maxHp);
 });

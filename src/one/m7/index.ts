@@ -4,10 +4,14 @@ import type { Beat, Mission } from '../../../pages/one/types';
 import { expectedTier } from '../../combat/balance';
 import { black, type Goes, walks } from '../plain';
 import { M7, type M7Beat } from './beats';
+import { forty } from './forty';
 import { gap, ground, IN, WALL } from './gap';
 import { down, inside } from './inside';
 import { lift } from './lift';
 import { drone, faces, guards, winchman } from './ride';
+import { glide } from './glide';
+import { roofs } from './roofs';
+import { room } from './room';
 import { lifts, slabs, there } from './slabs';
 import { chat } from './talk';
 import { wait } from './waiting';
@@ -33,14 +37,14 @@ const wayIn: Beat = (c) => {
 };
 
 const STARTS: Record<M7Beat, Beat> = {
-  book, slabs: lifts, 'way-in': wayIn, 'way-down': down(false), sill: down(true), 'roll-call': black(), 'good-news': black(), faces, drone, guards, winchman, forty: black(), glide: black(), frame: black(),
+  book, slabs: lifts, 'way-in': wayIn, 'way-down': down(false), sill: down(true), 'roll-call': black(), 'good-news': black(), faces, drone, guards, winchman, forty, glide, frame: black(),
 };
 /** the story's level for it (story/quests/m7.json) */
 const LEVEL = 7;
 
 export const mission: Mission = {
-  id: 'm7', beats: M7, starts: STARTS, places: { gap: { build: gap }, heap: { build: inside }, lift: { build: lift } },
+  id: 'm7', beats: M7, starts: STARTS, places: { gap: { build: gap }, heap: { build: inside }, lift: { build: lift }, room: { build: room }, roofs: { build: roofs } },
   async opened(game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'gap') { ground(game); wait(game, WALL); } },
-  scenes: { sill: 'bottom', 'roll-call': null, faces: 'lift', drone: 'lift', guards: 'lift', winchman: 'lift', forty: null },
-  plain: ['roll-call', 'good-news', 'forty', 'glide', 'frame'] satisfies M7Beat[],
+  scenes: { sill: 'bottom', 'roll-call': null, faces: 'lift', drone: 'lift', guards: 'lift', winchman: 'lift', forty: null, glide: null },
+  plain: ['roll-call', 'good-news', 'frame'] satisfies M7Beat[],
 };
