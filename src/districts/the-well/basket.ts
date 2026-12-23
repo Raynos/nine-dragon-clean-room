@@ -18,7 +18,7 @@ export const WAY: readonly Vec[] = [...there, ...back];
 export const chase: ChaseAt = {
   id: 'the-well-basket', name: 'Faster than the basket', word: 'Race the basket', rival: 'The basket', each: true, prize: 'step-boots', way: WAY,
   start: at(-8.4, .05, 35.9), facing: (-8.4 - 90) * RAD, medals: { gold: 18, silver: 23, bronze: 30 },
-  goals: [{ id: 'terrace', name: 'Terrace', at: at(-31, TERRACE.y + .05, 34.4), r: 1.9, on: first }, { id: 'shop', name: 'Repair shop', at: at(shop, .05, 36.6), r: 1.9, on: there.length - 1 }, { id: 'deck', name: "Porters' deck", at: toCity(4.4, .05, 69.5), r: 2.1, on: WAY.length - 1 }],
+  goals: [{ id: 'terrace', iron: 'the-well/terrace', name: 'Terrace', at: at(-31, TERRACE.y + .05, 34.4), r: 1.9, on: first }, { id: 'shop', name: 'Repair shop', at: at(shop, .05, 36.6), r: 1.9, on: there.length - 1 }, { id: 'deck', name: "Porters' deck", at: toCity(4.4, .05, 69.5), r: 2.1, on: WAY.length - 1 }],
   // (its queues stand along the houses behind the repair shop)
   shut: ({ event }) => event === 'one-tap',
   look: async () => (await import('./basket-look')).basketLook(WAY),

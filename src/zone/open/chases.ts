@@ -18,13 +18,15 @@ async function run(o: Zone, c: ChaseAt, shows: () => void): Promise<{ offer(): O
   const taken = (): boolean => game.hero.people.length > 0 || shut(), state = (): string => `${taken()} ${now?.next ?? ''}`;
   o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
   const off = (why: string): 'lost' => { mmo.note({ type: 'say', text: why }); return 'lost'; };
+  /** the irons of its goals: only the next one's goes before the others */
+  const irons = (next: number | null): void => { if (c.goals.some((g) => g.iron)) for (const a of game.hero.moreHooks(game.hero.pos)) { const i = c.goals.findIndex((g) => g.iron === a.id); if (i >= 0) a.first = i === next; } };
   const begins = (): void => {
     const q = new Chase(c, saved, visit.earner, o.clock), shown = { get t() { return q.t; }, get going() { return q.going; }, get next() { return q.next; }, behind: null, data: { medals: c.medals, gates: c.goals } }; let rest = 0, still = 0, stops = false, again = false, before = { ...c.start };
     const playing: Playing = {
-      hands: 'all', stop() { now = null; clock.hide(); shows(); },
+      hands: 'all', stop() { now = null; irons(null); clock.hide(); shows(); },
       tick(dt) {
         if (stops) return 'lost'; if (q.left) return off('You went another way. The race is off.'); if (blows && !q.ended) return off('You are in a fight. The race is off.'); if (q.ended) return (rest += dt) > REST ? 'done' : 'on';
-        const at = game.hero.pos; still = Math.hypot(at.x - before.x, at.y - before.y, at.z - before.z) < 0.4 ? still + dt : 0; if (!still) before = { ...at };
+        irons(q.next); const at = game.hero.pos; still = Math.hypot(at.x - before.x, at.y - before.y, at.z - before.z) < 0.4 ? still + dt : 0; if (!still) before = { ...at };
         const came = q.tick(dt, at); if (came) { game.sound(q.over ? 'gong' : 'bell'); if (q.over) o.soon(); shows(); } else if (q.lost) game.sound('ui_deny'); return 'on';
       },
       use: () => (still > STILL && !q.ended ? { at: game.hero.pos, word: q.going ? 'Stop or start again' : 'Leave the race', press: () => {

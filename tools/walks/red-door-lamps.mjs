@@ -3,7 +3,6 @@
 import { freeGround } from '../zone/free-ground.mjs';
 export const save = 'red-door';
 // (the round is in the district's list for this walk, also before its builder has put it there)
-export const reads = [['src/districts/red-door/zone.ts', "import { people } from './people';", "import { people } from './people';\nimport { lampsNow as lampsOf } from './lamps';"], ['src/districts/red-door/zone.ts', "  finds: findsNow('heap-top' in spots),", "  finds: findsNow('heap-top' in spots), lamps: lampsOf('heap-top' in spots),"]];
 
 const Y = 192.05, W = (s, q, y = Y) => [160.05 + 0.6795 * s - 0.7337 * q, y, 35.56 + 0.7337 * s + 0.6795 * q];
 const OUT = Math.atan2(-0.7337, 0.6795), IN = OUT + Math.PI, NORTH = Math.atan2(-0.6795, -0.7337);

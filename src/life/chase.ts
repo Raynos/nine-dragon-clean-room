@@ -13,7 +13,7 @@ import { settles } from './lamps';
 /** the rival in the picture: where it is now, which way it goes (rad) and how fast (m/s); `runs`: false before the start and after the end */
 export interface RivalLook { readonly group: Object3D; put(at: Vec, facing: number, speed: number, dt: number, runs: boolean): void; stop(): void }
 /** where he has to be: `on` is the place of it on the rival's way (which point of `way`) */
-export interface Goal { id: string; name: string; at: Vec; r: number; on: number }
+export interface Goal { /** the iron that leads there (its anchor's id): while this is next, it goes before others at hand */ iron?: string; id: string; name: string; at: Vec; r: number; on: number }
 export interface ChaseAt {
   id: string; name: string; word: string; start: Vec; facing: number;
   /** what the rival is called in a sentence: 'The basket' */ rival: string;
