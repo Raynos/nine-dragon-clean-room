@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { Scene } from 'three/webgpu';
 import { describe, expect, it, vi } from 'vitest';
 import type { Game, Playing as Played } from '../../pages/one/types';
@@ -62,6 +63,9 @@ describe('a small game on real ground', () => {
     const p = played as unknown as Played; let time = 0; for (; time < 120 && !how.length; time += M.tick) { if (r.side.game.wise(r.side.local(r.hero.pos)).press && p.prompt) p.use!()!.press(); const is = p.tick(M.tick); if (is !== 'on') { p.stop(); how.push(is); then?.(is); } }
     expect([name, how, r.done()]).toEqual([name, ['done'], 1]); vi.unstubAllGlobals();
   }, 60_000);
+  it('is heard on the page while it has the lens: a story\'s game waits for its own words, and nobody could leave it', () => {
+    expect(readFileSync('pages/one/page.ts', 'utf8')).toMatch(/words\.tick\(dt, \{[^\n]*busy: film && !p\?\.speaks\b/);
+  });
   it('nothing of it stays when he goes', async () => {
     const r = await plays('put-out-that-light/lamps', {}, 1); expect(r.scene.children.some((x) => x.visible)).toBe(true); (r.hero as { wade?: number }).wade = 0.4; r.act.end!(); r.side.stop(); expect(r.scene.children).toEqual([]); expect((r.hero as { wade?: number }).wade).toBe(1); expect(r.hero.umbrella).toBe(true);
   }, 60_000);
