@@ -1,0 +1,67 @@
+# A walk by keys (tools/walks/) in the built game of any commit, without a picture: tools/walk.mjs. Started by hand, and it says its answer here:
+#   node tools/walk-there.mjs kite-roofs [commit] [part,part]
+name: Walk
+run-name: Walk ${{ inputs.walk }}, ${{ inputs.commit }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      walk:
+        description: The name of a walk in tools/walks. It and the tool are the newest ones on main
+        required: true
+      commit:
+        description: The game of this commit, its full number
+        default: main
+      parts:
+        description: Only these parts and the first one, with a comma between them
+        default: ''
+      real:
+        description: 1 lets the time run as it likes, to compare
+        default: ''
+      webgl:
+        description: 1 plays it with WebGL, to compare
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      WALK: ${{ inputs.walk }}
+      PARTS: ${{ inputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tool
+          sparse-checkout: tools
+      - uses: actions/checkout@v4
+        with:
+          path: game
+          ref: ${{ inputs.commit }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --silent --prefix "$RUNNER_TEMP/pw" playwright-core@1.66.1
+      - run: node tool/tools/walk.mjs --opens "$WALK" game
+        env:
+          PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
+      - run: pnpm install --frozen-lockfile
+        working-directory: game
+      - run: npx vite build --config vite.pages.config.ts --outDir "$GITHUB_WORKSPACE/site/next" --logLevel warn
+        working-directory: game
+      - run: node tools/films.mjs "$GITHUB_WORKSPACE/site/next/films"
+        working-directory: game
+      - name: The front page is the game
+        run: node --input-type=module -e "import { readFileSync, writeFileSync } from 'node:fs'; import { atTheRoot } from './game/tools/front-door.ts'; writeFileSync('site/index.html', atTheRoot(readFileSync('site/next/one/index.html', 'utf8')).html)"
+      - name: The walk
+        run: node tool/tools/walk.mjs "$WALK" site "$PARTS"
+        env:
+          PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
+          REAL: ${{ inputs.real }}
+          WEBGL: ${{ inputs.webgl }}

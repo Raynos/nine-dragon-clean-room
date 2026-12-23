@@ -118,6 +118,7 @@ jobs:
         with:
           sparse-checkout: |
             tools/open-saves.mjs
+            tools/built-page.mjs
             tools/saves
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
@@ -149,6 +150,7 @@ jobs:
         with:
           sparse-checkout: |
             tools/open-saves.mjs
+            tools/built-page.mjs
             tools/saves
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4

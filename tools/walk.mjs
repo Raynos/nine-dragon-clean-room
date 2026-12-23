@@ -1,0 +1,161 @@
+// Plays a walk (tools/walks/<name>.mjs) in the built game with the browser's real keys, and says what held and what did not. No picture is drawn.
+// Builders start it on GitHub's machines, eight at once, without waiting here:   node tools/walk-there.mjs kite-roofs [commit] [part,part]
+//
+//   node tools/walk.mjs kite-roofs site [part,part]           here, from the folder with the built game (walk.yml does this)
+//   node tools/walk.mjs --opens kite-roofs game               opens the districts the walk names in that checkout, before it is built. Never in a shared one
+//
+// TIME. Without a graphics chip a machine makes 20 to 50 pictures a second, not evenly, and the game slows down under 10. So the page's time is held here:
+// each picture is a sixtieth of a second, and the page goes on by as many as the player waits for. Between two waits the game stands still. So he is as
+// quick, and his enemies too, as on a machine that keeps up. `Date.now()` in a walk is that time as well; REAL=1 lets both run as they like.
+// What a page does by the wall clock (it loads, a voice speaks, a film runs) is not held, and the walk never goes faster than that clock.
+//
+// A WALK exports its parts, [name, most seconds, async (w) => ...], as default. Part one opens the page; one that fails or takes too long doesn't stop the next.
+//   export const save = 'after-mission-6'     a save of tools/saves (without it he is new), with   export const as = { level: 17, coins: 600 }
+//   export const opens = ['kite-roofs']       districts that are still shut and are opened for this walk alone
+//   export const url = '?m=10&at=gate'        another page than the city; export const size = { width, height }
+// What `w` has is below, from `const w`. `w.p` is the Playwright page (its waits and key presses go by the page's time), `w.e` the player of tools/zone/by-keys.mjs.
+// The repo and the log are public: no names, no paths of your own machine.
+// It needs playwright-core (PLAYWRIGHT_PATH) and Chrome (CHROME).
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { homedir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { NO_PICTURE, WEBGPU, serve } from './built-page.mjs';
+import { eyes } from './zone/by-keys.mjs';
+
+const HERE = import.meta.dirname, words = process.argv.slice(2), opening = words[0] === '--opens'; if (opening) words.shift();
+const [name, where, only] = words, file = join(HERE, 'walks', `${name}.mjs`);
+if (!name || !where || !existsSync(file)) { console.error(`usage: node tools/walk.mjs <walk> <folder of the built game> [part,part]\nwalks: ${existsSync(join(HERE, 'walks')) ? readdirSync(join(HERE, 'walks')).map((f) => f.replace(/\.mjs$/, '')).join(', ') : 'none'}`); process.exit(2); }
+const walk = await import(pathToFileURL(file).href), PARTS = walk.default;
+
+if (opening) {
+  for (const id of walk.opens ?? []) {
+    const card = join(resolve(where), 'src/districts', id, 'card.ts'), text = readFileSync(card, 'utf8');
+    if (/^\s*open: true/m.test(text)) { console.log(`${id} is open already`); continue; }
+    const now = text.replace(/\bstops: \{/, 'open: true, stops: {'); if (now === text) { console.error(`${id}: no "stops: {" in its card.ts, so it can't be opened`); process.exit(1); }
+    writeFileSync(card, now); console.log(`${id} is opened for this walk`);
+  }
+  process.exit(0);
+}
+
+const REAL = !!process.env.REAL, STEP = 1000 / 60, clock = Date.now.bind(Date), T0 = clock(), rest = (ms) => new Promise((done) => { setTimeout(done, ms); });
+/** ms of the page's time since the walk began */ let gone = 0;
+if (!REAL) Date.now = () => T0 + gone;
+let bad = 0; const fails = [];
+const say = (...all) => console.log(`${((Date.now() - T0) / 1000).toFixed(1).padStart(6)} ${all.join(' ')}`);
+const check = (what, ok, more = '') => { if (!ok) { bad++; fails.push(`${what}${more ? `: ${more}` : ''}`); } say(ok ? 'ok ' : 'NOT', what, more); return !!ok; };
+
+/** Runs in the page before its own scripts: its pictures come when they are asked for */
+const HELD = () => {
+  let now = performance.now(), last = 0; const asked = new Map(), { port1, port2 } = new MessageChannel(); let goes = null; port1.onmessage = () => goes?.();
+  window.requestAnimationFrame = (f) => { asked.set(++last, f); return last; }; window.cancelAnimationFrame = (id) => { asked.delete(id); };
+  window.__held = async (n) => { for (; n > 0; n--) { now += 1000 / 60; for (const [id, f] of [...asked]) { if (!asked.delete(id)) continue; try { f(now); } catch (e) { reportError(e); } } await new Promise((r) => { goes = r; port2.postMessage(0); }); } return true; };
+};
+
+const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core'));
+const server = await serve(where), ORIGIN = `http://127.0.0.1:${server.address().port}`, size = walk.size ?? { width: 1280, height: 720 };
+const executablePath = [process.env.CHROME, '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((path) => path && existsSync(path));
+const browser = await pw.chromium.launch({ executablePath, args: ['--use-mock-keychain', '--password-store=basic', '--mute-audio', '--enable-unsafe-swiftshader', '--disable-gpu-rasterization', '--disable-accelerated-2d-canvas', ...(process.env.WEBGL ? [] : WEBGPU)] });
+
+/** the save he begins with */
+let row = null, kept = { cookies: [], origins: [] };
+if (walk.save) {
+  const file = JSON.parse(readFileSync(join(HERE, 'saves', `${walk.save}.json`), 'utf8')), all = structuredClone(file.kept), { level, coins } = walk.as ?? {}; ({ row } = file);
+  for (const [k, v] of Object.entries(all)) if (/\.hero\.1(\.was)?$/.test(k)) { const { person, gear } = v.parts; if (level) { Object.assign(person, { level, told: level, xp: 0 }); for (const g of Object.values(gear?.worn ?? {})) g.level = level; } if (coins !== undefined) person.coins = coins; }
+  kept.origins = [{ origin: ORIGIN, localStorage: Object.entries(all).map(([name, v]) => ({ name, value: typeof v === 'string' ? v : JSON.stringify(v) })) }];
+}
+
+const errors = new Set(); let ctx = null, page = null, ends = Infinity, part = '', made = 0, spent = 0, waited = 0;
+class Late extends Error {}
+/** the page's time goes on by so many ms. Every wait of a walk ends here */
+const wait = async (ms) => {
+  if (Date.now() > ends) throw new Late('its time is over'); if (REAL) { await rest(ms); return; }
+  const n = Math.max(1, Math.round(ms / STEP)), from = clock(); let here = false;
+  try { here = await Promise.race([page?.evaluate((k) => (window.__held ? window.__held(k) : false), n) ?? false, rest(180_000).then(() => { throw new Error(`the page is stuck: ${n} pictures are not there after 180 s`); })]); } catch (e) { if (!/context|navigat|closed/i.test(String(e))) throw e; }
+  gone += n * STEP; if (here) { made += n; spent += clock() - from; } const early = n * STEP - (clock() - from); if (early > 1) { waited += early; await rest(early); }
+};
+/** Playwright's page, whose own waits go by the page's time */
+const held = (p) => {
+  const press = async (key, { delay = 50 } = {}) => { await p.keyboard.down(key); await wait(delay); await p.keyboard.up(key); }, own = (o, more) => new Proxy(o, { get: (t, k) => { if (k in more) return more[k]; const v = t[k]; return typeof v === 'function' ? v.bind(t) : v; } });
+  return own(p, { waitForTimeout: wait, keyboard: own(p.keyboard, { press }), mouse: own(p.mouse, { click: async (x, y, { delay = 50, button = 'left' } = {}) => { await p.mouse.move(x, y); await p.mouse.down({ button }); await wait(delay); await p.mouse.up({ button }); } }) });
+};
+
+/** Runs in the page: how it is with him. `den`: a gang, whose men are counted */
+const IS = (den) => {
+  const o = window.one, h = o?.game?.hero, who = o?.visit?.earner?.person, use = o?.playing?.use?.(), rows = document.body?.classList.contains('titled') ? [...document.querySelectorAll('button')].filter((b) => b.getBoundingClientRect().width) : [];
+  return { ready: !!h && !o.veiled && !document.body.classList.contains('loading'), city: document.body.classList.contains('mmo-on'), x: h?.pos.x, y: h?.pos.y, z: h?.pos.z, st: h?.st, use: use?.word ?? null, level: o?.haul?.level, coins: who?.coins, xp: who?.xp, hp: Math.round(o?.game?.fight?.fighter?.hp ?? 0),
+    men: den ? (o?.game?.fight?.dens?.of?.(den) ?? []).filter((m) => m.alive && !m.yielded).length : 0, beat: o?.run?.beat?.id, phase: o?.run?.phase, says: document.getElementById('wait')?.textContent ?? '',
+    title: rows.map((b) => { const c = b.getBoundingClientRect(); return { text: b.textContent.trim(), x: c.x + c.width / 2, y: c.y + c.height / 2 }; }) };
+};
+const near = (v, at, far) => Math.hypot(v.x - at.x, v.y - at.y, v.z - at.z) <= far, xyz = (at) => (Array.isArray(at) ? { x: at[0], y: at[1], z: at[2] } : at);
+
+const w = {
+  /** Playwright's page, and the player who sees only the screen: see, fight, walk, free, tap, hold, turn */ p: null, e: null,
+  NORTH: Math.PI, SOUTH: 0, EAST: Math.PI / 2, WEST: -Math.PI / 2,
+  say, check, wait,
+  /** s that this part still has */ left: () => (ends - Date.now()) / 1000,
+  /** where he is and how: { ready, x, y, z, st, use, level, coins, xp, hp, men, beat, phase } */
+  is: async (den) => (await page?.evaluate(IS, den).catch(() => null)) ?? {},
+  text: (v) => (v.x === undefined ? `no hero. The page says: ${v.says}` : `${v.x.toFixed(1)}, ${v.z.toFixed(1)}, y ${v.y.toFixed(2)} ${v.st}, level ${v.level}, coins ${v.coins}, hp ${v.hp}, men ${v.men}${v.use ? ` [${v.use}]` : ''}`),
+  /** what stands on the screen, in words */ words: async (most = 700) => (await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '))).slice(0, most),
+  /** waits until `yes(await w.is(den))`, at most so many seconds; gives back how he is then */
+  until: async (yes, secs = 10, den = undefined) => { const end = Date.now() + secs * 1000; let v = await w.is(den); while (!(await yes(v)) && Date.now() < end) { await wait(120); v = await w.is(den); } return v; },
+  key: (code, ms = 70) => w.p.keyboard.press(code, { delay: ms }),
+  /** presses a button by its words, with the mouse; false if there is none */
+  press: async (text) => { const at = await page.evaluate((t) => { const b = [...document.querySelectorAll('button, [role=button]')].find((q) => q.getBoundingClientRect().width && q.textContent.trim().startsWith(t)), c = b?.getBoundingClientRect(); return c ? [c.x + c.width / 2, c.y + c.height / 2] : null; }, text); if (at) await w.p.mouse.click(...at); return !!at; },
+  /** puts him there, looking that way (radians: w.NORTH ...) */
+  put: async (at, facing = 0, ms = 800) => { await page.evaluate(([to, f]) => { window.one.game.put({ at: to, facing: f }); window.one.game.cam.yaw = f + Math.PI; }, [xyz(at), facing]); await wait(ms); },
+  /** opens the page and presses the save's row at the title, until he stands there. The first part does this by itself, if it doesn't */
+  open: async (query = walk.url ?? '?city=city', secs = 90) => {
+    if (ctx) await ctx.close(); ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, storageState: kept }); await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); page = await ctx.newPage(); w.p = REAL ? page : held(page); w.e = eyes(w.p, say);
+    const wrong = (t) => { const one = String(t).split('\n').slice(0, 3).join(' | ').replaceAll(`${ORIGIN}/`, '').slice(0, 500); if (!errors.has(one)) { errors.add(one); say('   error in the page:', one); } };
+    page.on('pageerror', (e) => wrong(e.stack ?? e)); page.on('console', (m) => { if (m.type() === 'error' || /^the city goes on without/.test(m.text())) wrong(m.text()); });
+    const cd = await ctx.newCDPSession(page); await cd.send('Emulation.setFocusEmulationEnabled', { enabled: true }); const from = clock();
+    await page.goto(`${ORIGIN}/${query}${query.includes('mute') ? '' : `${query.includes('?') ? '&' : '?'}mute=1`}`); let pressed = -1e9;
+    const v = await w.until(async (q) => { const it = q.title?.find((r) => row && r.text.startsWith(row)) ?? q.title?.[0]; if (it && Date.now() - pressed > 2500) { pressed = Date.now(); say(`the title: ${q.title.map((r) => r.text).join(' | ')}. He presses "${it.text}"`); await w.p.mouse.click(it.x, it.y); } return q.ready && !q.title.length && (q.city || !/[?&]city=/.test(query)); }, secs);
+    say('the page stands,', w.text(v), `(${((clock() - from) / 1000).toFixed(0)} s by the wall clock)`); return check('the page opens', v.ready, v.ready ? '' : `its last word: ${v.says}`);
+  },
+  /** he travels to that stop by the map: 'kite-roofs/stop' */
+  arrives: async (stop, secs = 60) => {
+    if (!page) await w.open(); const at = await page.evaluate((id) => { const o = window.one, to = o.mmo.city?.stops.find((s) => s.id === id || s.id.endsWith(id)); if (!to) return null; o.mmo.city.go(to.id); return true; }, stop); if (!check(`there is a stop ${stop}`, at)) return false;
+    const spot = () => page.evaluate((id) => { const m = window.one?.game?.marks?.[id]?.at; return m ? { x: m.x, y: m.y, z: m.z } : null; }, stop).catch(() => null); let to = null; const v = await w.until(async (q) => { to = q.ready ? await spot() : null; return !!to && near(q, to, 5); }, secs); return check('he comes by the travel stop', !!to && near(v, to, 5), w.text(v));
+  },
+  /** at a counter there is something to do; he does it, and the log has what it says */
+  counter: async (at, facing, what = 'counter') => { await w.put(at, facing, 1000); const v = await w.until((q) => q.use, 5); if (!check(`there is something to do at the ${what}`, !!v.use, w.text(v))) return false; await w.key('KeyE'); await wait(1500); say('   it says:', await w.words()); await w.key('Escape'); await wait(600); return true; },
+  /** a gang, beaten by the player who sees only the screen, and its contract, paid. `men`: so many should stand there */
+  gang: async (den, at, facing, { men = 0, pays = true, most = 70 } = {}) => {
+    await w.put(at, facing); const start = await w.until((q) => q.men >= Math.max(1, men), 12, den); if (!check(`the gang stands there${men ? `, ${men} men` : ''}`, men ? start.men === men : start.men > 0, w.text(start))) return false;
+    const next = () => page.evaluate((id) => { const h = window.one.game.hero.pos, d = (m) => Math.hypot(m.pos.x - h.x, m.pos.z - h.z), m = window.one.game.fight.dens.of(id).filter((q) => q.alive && !q.yielded).sort((a, b) => d(a) - d(b))[0]; return m && { x: m.pos.x, z: m.pos.z, awake: m.awake, d: d(m) }; }, den);
+    let felled = false; for (let i = 0; i < 6 && !felled; i++) { const m = await next(); if (!m) break; if (!m.awake || m.d > 6) await w.e.walk(m.x, m.z, 1.8, 6, { until: async () => (await w.e.see())?.men.length > 0 }); const r = await w.e.fight(most); felled = r.down; say('   a fight', JSON.stringify({ won: r.won, down: r.down, secs: r.secs, blows: r.blows, answers: r.answers, low: r.low, max: r.max, by: r.by })); }
+    let v = await w.is(den); check('he beats them all', !v.men && !felled, w.text(v)); if (!pays) return !v.men && !felled;
+    v = await w.until((q) => q.coins > start.coins, 8, den); await wait(1500); v = await w.is(den); say('   it says:', await w.words()); return check('the contract is paid', v.coins > start.coins && (v.xp > start.xp || v.level > start.level), `${start.coins} to ${v.coins} coins, xp ${start.xp} to ${v.xp}, level ${start.level} to ${v.level}`);
+  },
+  /** the page is closed where he is, and opened again out of its own save */
+  again: async (what = 'there') => {
+    const was = await w.is(); await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await rest(300); kept = await ctx.storageState(); row = 'Continue'; if (!(await w.open())) return false;
+    let v = {}, low = Infinity, far = 0; for (let i = 0; i < 40; i++) { v = await w.is(); if (v.x !== undefined) { low = Math.min(low, v.y); far = Math.max(far, Math.hypot(v.x - was.x, v.y - was.y, v.z - was.z)); } await wait(80); }
+    const stands = check(`${what}: he stands where he was`, far < 1.5 && v.hp > 0, `was ${w.text(was)}; is ${w.text(v)}; lowest ${low.toFixed(2)}, farthest ${far.toFixed(2)} m`); return check(`${what}: level, coins and experience are his`, v.level === was.level && v.coins === was.coins && v.xp === was.xp, `${was.level} ${was.coins} ${was.xp}, now ${v.level} ${v.coins} ${v.xp}`) && stands;
+  },
+  /** a hidden thing: it can be taken, and gives something */
+  find: async (at, facing, what = 'find') => { const was = await w.is(); await w.put(at, facing, 1000); let v = await w.until((q) => q.use, 4); if (!check(`the ${what} can be opened`, !!v.use, w.text(v))) return false; await w.key('KeyE'); v = await w.until((q) => q.coins > was.coins || q.xp > was.xp || q.level > was.level, 6); return check(`the ${what} gives something`, v.coins > was.coins || v.xp > was.xp || v.level > was.level, `${was.coins} to ${v.coins} coins, xp ${was.xp} to ${v.xp}`); },
+  /** he sprints and leaps twice over an edge, and comes down on something higher than `low`, alive */
+  leaps: async (what, at, facing, low) => {
+    await w.put(at, facing, 500); await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await wait(140); await w.key('Space', 60); await wait(350); await w.key('Space', 60); let deep = Infinity; for (let i = 0; i < 16; i++) { await wait(90); deep = Math.min(deep, (await w.is()).y ?? Infinity); }
+    await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft'); await wait(700); const v = await w.is(); return check(`two leaps over ${what} end on something`, deep > low && v.hp > 0, `${w.text(v)}, lowest ${deep.toFixed(1)}`);
+  },
+};
+
+process.on('unhandledRejection', (e) => say('   (', String(e).slice(0, 200), ')'));
+const asked = only?.split(',').filter(Boolean), strange = asked?.filter((a) => !PARTS.some(([is]) => is === a)) ?? [];
+console.log(`WALK ${name}${asked?.length ? `, only ${asked.join(', ')}` : ''}, ${REAL ? 'in real time' : 'its time held at 60 pictures a second'}`); if (strange.length) check(`there is a part ${strange.join(', ')}`, false, `there are ${PARTS.map(([is]) => is).join(', ')}`);
+for (const [i, [is, secs, run]] of PARTS.entries()) {
+  if (asked?.length && i && !asked.includes(is)) continue; const from = Date.now(), wall = clock(), pictures = made, busy = spent, before = bad; part = is; ends = from + secs * 1000; say(`-- ${is}`);
+  try { await run(w); } catch (e) { check(is, false, e instanceof Late ? `its ${secs} s are over` : String(e.stack ?? e).split('\n').slice(0, 3).join(' | ').slice(0, 400)); }
+  ends = Infinity; await w.e?.free().catch(() => {}); for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'Space']) await page?.keyboard.up(k).catch(() => {});
+  say(`   ${part}: ${bad === before ? 'held' : 'DID NOT HOLD'}, ${((Date.now() - from) / 1000).toFixed(0)} s, by the wall clock ${((clock() - wall) / 1000).toFixed(0)} s${REAL || spent === busy ? '' : `, ${(1000 * (made - pictures) / (spent - busy)).toFixed(0)} pictures a second`}`);
+}
+check('no error in the page', !errors.size, errors.size ? `${errors.size}: ${[...errors].join(' || ').slice(0, 1200)}` : '');
+const secs = (clock() - T0) / 1000; for (const line of fails) console.log(`${process.env.CI ? '::error::' : ''}${line.slice(0, 400)}`);
+console.log(`${bad ? `NOT RIGHT: ${bad}` : 'ALL RIGHT'} (${gone ? `${(gone / 1000).toFixed(0)} s of the page's time in ` : ''}${secs.toFixed(0)} s)`);
+await browser.close().catch(() => {}); server.close(); process.exit(bad ? 1 : 0);

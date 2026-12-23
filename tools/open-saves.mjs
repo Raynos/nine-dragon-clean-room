@@ -14,17 +14,15 @@
 // PROFILE=1 says where each opening's time goes: the page's steps, and the functions that took longest.
 // It needs Chrome, and nothing else (CHROME=/path/to/chrome). ANGLE=metal uses a Mac's graphics chip.
 import { spawn } from 'node:child_process';
-import { createReadStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
-import { createServer } from 'node:http';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, extname, join, normalize, resolve } from 'node:path';
+import { join } from 'node:path';
+import { NO_PICTURE, WEBGPU, serve } from './built-page.mjs';
 
 const PATIENCE = Number(process.env.PATIENCE ?? 120_000), TABS = Number(process.env.TABS ?? 3);
 /** m, along the ground and up: he comes in at the nearest good place to stand */ const FAR = 40, HIGH = 10;
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.wasm': 'application/wasm', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 /** SHADERS=1: with WebGPU, worked out by the processor. Every shader is really made, and still nothing is drawn. Then the page can count those that were refused */
-const SHADERS = !!process.env.SHADERS, CHIP = SHADERS ? ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-vulkan=swiftshader', '--use-webgpu-adapter=swiftshader'] : [];
+const SHADERS = !!process.env.SHADERS, CHIP = SHADERS ? WEBGPU : [];
 const rest = (ms) => new Promise((done) => setTimeout(done, ms));
 
 const SAVES = join(import.meta.dirname, 'saves'), [where, ...only] = process.argv.slice(2);
@@ -33,17 +31,6 @@ const saves = (only.length ? only : readdirSync(SAVES).filter((file) => file.end
 
 /** LOST=2: on his journey the server refuses the script of each district so many times (src/zone/city/again.ts has to ask again) */
 const LOST = Number(process.env.LOST ?? 0), lost = { on: false, times: new Map() }, refuses = (name) => { if (!lost.on || !/^look-.*\.js$/.test(name)) return false; const n = (lost.times.get(name) ?? 0) + 1; lost.times.set(name, n); return n <= LOST; };
-function serve(folder) {
-  const root = resolve(folder), server = createServer((ask, answer) => {
-    let file = join(root, normalize(decodeURIComponent(new URL(ask.url, 'http://x').pathname)));
-    if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
-    if (refuses(basename(file))) { answer.writeHead(503).end(); return; }
-    if (!file.startsWith(root) || !existsSync(file)) { answer.writeHead(404).end(); return; }
-    answer.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'content-length': statSync(file).size }); createReadStream(file).pipe(answer);
-  });
-  return new Promise((done) => server.listen(0, '127.0.0.1', () => done(server)));
-}
-
 async function launch() {
   const chrome = [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((path) => path && existsSync(path));
   if (!chrome) throw new Error('No Chrome on this machine. Say where it is with CHROME=...');
@@ -59,19 +46,6 @@ async function launch() {
     close: async () => { const gone = new Promise((done) => child.on('close', done)); guard.kill(); child.kill(); await gone; rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); } };
 }
 
-/** Runs in the page before its own scripts: the graphics card gets no work. No shader is made, nothing is copied to it and nothing drawn, and it says that all is well */
-const NO_PICTURE = () => {
-  for (const C of [globalThis.GPURenderPassEncoder, globalThis.GPURenderBundleEncoder, globalThis.GPUComputePassEncoder]) for (const k of C ? Object.getOwnPropertyNames(C.prototype) : []) if (/^(draw|dispatchWorkgroups)/.test(k)) C.prototype[k] = () => {};
-  // (to try this check itself: REFUSE=once or always has the chip refuse a few)
-  const D = globalThis.GPUDevice?.prototype, how = 'REFUSE'; if (D && how) { let n = 0; const bad = new Set(), { createRenderPipelineAsync: makes } = D; D.createRenderPipelineAsync = function (o) { if (++n % 40 === 0) bad.add(o.label); if (how === 'once' ? n % 40 === 0 : bad.has(o.label)) return Promise.reject(new TypeError('refused on purpose')); return makes.call(this, o); }; }
-  const P = globalThis.WebGL2RenderingContext?.prototype; if (!P) return;
-  const real = /^(create|getParameter|getExtension|getSupported|getContextAttributes|getShaderPrecisionFormat|getInternalformatParameter|isContextLost|constructor)/;
-  const { getExtension } = P, says = { getShaderInfoLog: '', getProgramInfoLog: '', checkFramebufferStatus: P.FRAMEBUFFER_COMPLETE, getError: 0, getUniformBlockIndex: P.INVALID_INDEX, getUniformLocation: null, getAttribLocation: -1,
-    clientWaitSync: P.ALREADY_SIGNALED, getSyncParameter: P.SIGNALED, getQueryParameter: true };
-  for (const k of Object.getOwnPropertyNames(P)) if (!real.test(k) && typeof Object.getOwnPropertyDescriptor(P, k).value === 'function') { const word = says[k]; P[k] = () => word; }
-  P.getShaderParameter = P.getProgramParameter = (_, what) => (what === P.ACTIVE_UNIFORMS || what === P.ACTIVE_ATTRIBUTES || what === P.ACTIVE_UNIFORM_BLOCKS ? 0 : true); P.fenceSync = () => ({});
-  P.getExtension = function (name) { const e = getExtension.call(this, name); if (e && /multi_draw/i.test(name)) for (const k in e) if (typeof e[k] === 'function') e[k] = () => {}; return e; };
-};
 /** Runs in the page, again and again: presses his row as soon as it stands there, and says how far the city is */
 const look = (row) => {
   if (!document.body) return {};
@@ -118,7 +92,7 @@ async function open({ send, listeners }, address, { name: save, row, kept, journ
     await tab('Emulation.setFocusEmulationEnabled', { enabled: true });
     // (once: what the page itself writes stays)
     const store = Object.fromEntries(Object.entries(kept).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]));
-    await tab('Page.addScriptToEvaluateOnNewDocument', { source: `(${String(NO_PICTURE).replace("'REFUSE'", `'${process.env.REFUSE ?? ''}'`)})(); if (location.protocol !== 'about:' && !sessionStorage.getItem('open-saves')) { sessionStorage.setItem('open-saves', '1'); for (const [k, v] of Object.entries(${JSON.stringify(store)})) localStorage.setItem(k, v); }` });
+    await tab('Page.addScriptToEvaluateOnNewDocument', { source: `(${NO_PICTURE})(${JSON.stringify(process.env.REFUSE ?? '')}); if (location.protocol !== 'about:' && !sessionStorage.getItem('open-saves')) { sessionStorage.setItem('open-saves', '1'); for (const [k, v] of Object.entries(${JSON.stringify(store)})) localStorage.setItem(k, v); }` });
     if (process.env.PROFILE) { await tab('Profiler.enable'); await tab('Profiler.setSamplingInterval', { interval: 1000 }); await tab('Profiler.start'); }
     await tab('Page.navigate', { url: address });
     while (!wrong.length && Date.now() - started < PATIENCE) {
@@ -164,7 +138,7 @@ async function goesTo(run, to, wrong) {
   }
 }
 
-const online = /^https?:/.test(where), server = online ? null : await serve(where), base = online ? where.replace(/\/?$/, '/') : `http://127.0.0.1:${server.address().port}/`;
+const online = /^https?:/.test(where), server = online ? null : await serve(where, refuses), base = online ? where.replace(/\/?$/, '/') : `http://127.0.0.1:${server.address().port}/`;
 /** Which file a fault is about, by its words */
 const ABOUT = [[/without \.\/(open\/\S+?\.ts)/, 'src/zone/'], [/without (?:\.\.\/)+(one\/stories\/\S+?\.ts)/, 'src/'], [/(?:without the .+? of|^district) ([\w-]+):/, 'src/districts/'], [/without ([\w-]+):/, 'src/zone/open/', '.ts']];
 const fileOf = (line) => { for (const [is, folder, end = ''] of ABOUT) { const name = is.exec(line)?.[1]; if (name) return `${folder}${name}${end}`; } return null; };
