@@ -5,10 +5,11 @@ import { shapesOf } from '../../zone/city/shapes';
 import { card } from './card';
 import { moving } from './moving';
 import { PLAN } from './plan';
+import { zone } from './zone';
 
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const { prints, ...drawn } = await shapesOf(card.id, { phone }), works = moving();
-  return { ...drawn, look: { ...drawn.look, movers: works.movers }, things: [...streetThings(PLAN, prints), ...works.things], draw: (dt) => works.draw(dt), begin: (game) => works.begin(game), end: () => works.end(),
-    // the brake of engine five (src/zone/open/brakes.ts)
-    shows: (name, how) => name === 'brake' && works.brakes(how === 'on') };
+  return { ...drawn, look: { ...drawn.look, movers: works.movers }, things: [...streetThings(PLAN, prints), ...works.things], zone, draw: (dt) => works.draw(dt), begin: (game) => works.begin(game), end: () => works.end(),
+    // engine five's brake; whoever pulls its lever asks for it by this name
+    shows: (name, how) => name === 'engine-row.brake' && works.brakes(how === 'on') };
 }

@@ -7,6 +7,7 @@ import { people } from '../../src/districts/engine-row/people';
 import { PLAN } from '../../src/districts/engine-row/plan';
 import { shapes, solidsOf } from '../../src/districts/engine-row/shapes';
 import { BEFORE, DECK, GUST, HUB, LIP, RADIUS, ROAD, WAY } from '../../src/districts/engine-row/where';
+import { zone } from '../../src/districts/engine-row/zone';
 import { faults } from '../../src/look/street/plan';
 
 const all = solidsOf(), gap = (x: number, z: number): number => Math.min(...all.map((b) => { if (b.y - b.hy > ROAD + 1.8 || b.y + b.hy < ROAD + .2) return 99; const dx = x - b.x, dz = z - b.z, c = Math.cos(b.yaw), s = Math.sin(b.yaw); return Math.hypot(Math.max(0, Math.abs(dx * c - dz * s) - b.hx), Math.max(0, Math.abs(dx * s + dz * c) - b.hz)); }));
@@ -27,4 +28,9 @@ test('it costs no more than it may', () => {
 test('everybody has room, and nobody stands where the gust runs', () => {
   for (const { id, at } of people.stands) { expect(gap(at.x, at.z), id).toBeGreaterThan(.2); expect(at.z > GUST.from[1] && at.z < GUST.to[1] && Math.abs(at.x - GUST.from[0]) < GUST.half, id).toBe(false); }
   for (const { id, along } of people.rounds) along.slice(1).forEach((b, i) => { const a = along[i]!; for (let t = 0; t <= 1; t += .05) expect(gap(a.x + (b.x - a.x) * t, a.z + (b.z - a.z) * t), `${id} ${i}`).toBeGreaterThan(.3); });
+});
+test('the camp and the finds lie on free ground, off the gust, and the camp is well away from who stands about', () => {
+  const [camp] = zone.camps, { min, max } = camp!.box; for (const b of camp!.bands) for (const f of b) expect(gap(f.at.x, f.at.z)).toBeGreaterThan(.4);
+  for (const { id, at } of people.stands) expect(at.x > min.x && at.x < max.x && at.z > min.z && at.z < max.z, id).toBe(false); expect(max.x).toBeLessThan(GUST.from[0] - GUST.half);
+  for (const h of zone.finds!.hidden ?? []) if ('on' in h && h.on!.at.y < ROAD + 1) expect(gap(h.on!.at.x, h.on!.at.z), h.id).toBeGreaterThan(.25);
 });

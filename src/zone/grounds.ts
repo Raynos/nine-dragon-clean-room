@@ -42,6 +42,7 @@ export interface Ground {
   rares: readonly Rare[]; /** room for somebody in trouble (src/zone/open/trouble.ts) */ trouble?: TroubleAt; /** its ways out to other places, on foot (src/zone/open/ways.ts) */ ways?: readonly WayOut[];
   /** what there is to be found here (src/zone/open/explore.ts) */ finds?: Finds;
   /** its races over the roofs (src/zone/open/races.ts) */ races?: readonly RaceAt[]; /** its rounds: a row of rivets, the bad one found by ear (src/zone/open/rounds.ts) */ rounds?: readonly RoundAt[]; /** where they play for coins (src/zone/open/tables.ts) */ tables?: readonly Gambling[];
+  /** what he pulls and lets go again, by a hold (src/zone/open/levers.ts); `show`: the name its own look knows it by, `on` and `off` */ levers?: readonly { id: string; at: Vec; /** m */ reach?: number; /** s */ hold?: number; /** the word that pulls it */ on: string; /** the word that lets it go */ off: string; show: string }[];
   /** who lives there (src/zone/open/people.ts) */ people?: People;
 }
 export interface Rare extends Round { name: string; level: number; foe: Omit<DenFoe, 'at'>; /** by the names in `at` */ spots: Readonly<Record<string, Vec>> }

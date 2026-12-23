@@ -1,0 +1,22 @@
+// Engine Row as a place of its own in his save. The company's men stand before the bolted gate behind the sheds and check names against a list, for they may not
+// go in either. That corner is out of the gust and off the way. Behind the gate nothing is offered: it stays shut.
+import type { DenFoe } from '../../foes/dens';
+import type { Foe } from '../../foes/foe';
+import { OWN } from '../../foes/kinds';
+import type { Ground } from '../../zone/grounds';
+import { card } from './card';
+import { finds } from './finds';
+import { BRAKE, ROAD } from './where';
+
+export const CAMP = 'engine-row.gate', MID = { x: -238.4, z: -103 } as const;
+const at = (x: number, z: number) => ({ x: MID.x + x, y: ROAD + .05, z: MID.z + z }), man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(x, z), facing: Math.PI }), from = (f: Foe): boolean => f.den === CAMP;
+export const zone: Ground = {
+  id: 'engine-row', name: 'Engine Row', levels: [19, 20], spots: card.spots, finds, rares: [],
+  // engine five's: the wheel runs down, and with it the gust and the lift
+  levers: [{ id: 'five', at: { x: BRAKE.x, y: ROAD, z: BRAKE.z }, on: 'Pull the brake', off: 'Let the brake go', show: 'engine-row.brake' }],
+  camps: [{ id: CAMP, name: 'Company gate', level: 19, respawn: 60, mark: at(0, 0), box: { min: { x: MID.x - 2.9, y: ROAD - 1, z: MID.z - 4.4 }, max: { x: MID.x + 2.7, y: ROAD + 2.5, z: MID.z + 3 } }, bands: [
+    [man('shield', 0, -1.6), man('baton', -1.4, -.4), man('baton', 1.3, -.2)],
+    [man('baton', -1.2, -1), man('shield', 1, -1.2), man('rifle', 0, 1.6)],
+  ] }],
+  jobs: [{ id: 'engine-row.gate-list', name: 'No list for this street', text: 'Beat the men at the company gate', of: 3, counts: from, at: at(0, 0) }],
+};
