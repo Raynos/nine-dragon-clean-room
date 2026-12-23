@@ -339,7 +339,6 @@ going, while he stands still.
 | Point                    | Drawing | In play | Draws | Triangles |
 |--------------------------|--------:|--------:|------:|----------:|
 | Four Towers, road        |     9.5 |    18.3 |   166 |   730,000 |
-| Four Towers, lane        |     3.1 |     6.0 |    75 |   315,000 |
 | Black Streets, stop      |    10.4 |    10.1 |   148 |   740,000 |
 | Black Streets, upstream  |     6.1 |     6.4 |   129 |   647,000 |
 | Black Streets, shop      |     9.5 |    13.5 |   157 |   735,000 |
@@ -348,6 +347,7 @@ going, while he stands still.
 | Engine Row, south        |     6.3 |     7.5 |   128 |   496,000 |
 
 The Four Towers' road is the only one that fell below 59 pictures a second: 48.
+Their lane is missing: he fell through there, so that run saw nothing of it.
 
 ### The hero, the camera, sound and words
 
