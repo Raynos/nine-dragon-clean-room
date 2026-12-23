@@ -10,7 +10,7 @@ import { Haul, type HaulEvent } from '../../src/zone/haul';
 import storyPart from '../../src/zone/parts/story';
 import { City, Visit } from '../../src/zone/visit';
 import { Bare, rains } from './m4-bare';
-import { masher, ordinary, player, type Plays } from './m4-player';
+import { masher, ordinary, player, to as goesTo, type Plays } from './m4-player';
 
 const DT = M.tick;
 interface Story { log: { beat: string; t: number; lost: number }[]; over: boolean; games: Map<string, Bare>; visit: Visit; stuck: string | null; /** what his fights brought him: in which beat, and what */ haul: { beat: string; e: HaulEvent }[] }
@@ -64,5 +64,13 @@ async function fly(jump: 'steps off' | 'jumps' | 'jumps twice' | 'holds it all t
 describe('the glide', () => {
   it('sets him down on each of the three bridges and then in the ward, however he left the edge', async () => {
     for (const how of ['steps off', 'jumps', 'jumps twice', 'holds it all the way'] as const) { const downs = await fly(how); expect(downs.length, `${how}: ${downs.join()}`).toBe(4); for (const [i, { z }] of BRIDGES.entries()) expect(Math.abs(downs[i] - z), `${how}: ${downs.join()}`).toBeLessThan(DEEP); expect(downs[3], how).toBeGreaterThan(WARD.from); }
+  }, 60_000);
+});
+describe('the way to the grille', () => {
+  it('is found by whoever goes straight at the mark, from the mat, from the street and from inside the house', async () => {
+    for (const [x, y, z] of [[-1.5, 0, 0.8], [4, -0.5, 7], [-6, -0.5, 9], [5, 0, -2], [7.6, 0, -2.6]] as const) {
+      const g = await Bare.open('door'); g.put({ at: { x, y, z }, facing: 0 }); const p = (await mission.starts.passage({ game: g, fresh: false } as unknown as Cue)) as Playing & { to: { x: number; z: number } }; let t = 0;
+      for (; t < 20 && !p.use?.(); t += DT) { goesTo(g, p.to, 0.1); g.tick(p); } expect(p.use?.()?.word, `from ${x}, ${z} he stands at ${JSON.stringify(g.hero.pos)}`).toBe('Go in by the grille');
+    }
   }, 60_000);
 });

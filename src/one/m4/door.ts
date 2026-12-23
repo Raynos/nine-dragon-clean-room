@@ -11,7 +11,7 @@ import { hash2 } from '../../core/rng';
 import { CREW } from '../../foes/clips/crew';
 import type { GangRole } from '../../hero/gang';
 import { Stand } from '../../kit/stand';
-import { walks } from '../plain';
+import { walks, type Goes } from '../plain';
 import { TAKEN } from './stock';
 import { shot } from '../standing';
 import { Cast, atHim, far, pictured, speaks, type Views } from './cast';
@@ -127,7 +127,12 @@ export const squad: Beat = ({ game, fresh }) => {
   return playing;
 };
 /** Yun is on the mat already */
-export const passage: Beat = (c) => { const k = Cast.in(c.game); if (c.fresh) c.game.put('beside'); k.put('yun', YUN, { x: 0, z: 0.75, facing: 0 }).looks = atHim(c.game); return walks('grille', 'Go in by the grille', { within: 1.9 })(c); };
+/** The way to the grille has corners, and the mark goes over them: straight at it he walked in at the open door, and stood before the house's side wall. Up the steps, out at the
+ *  door, along the front to where the passage opens */
+const BY = { steps: { x: 0, y: 0, z: 1.6 }, out: { x: 0, y: 0, z: 1.1 }, corner: { x: 9.6, y: 0, z: 0.9 } } as const;
+export const byGrille = ({ x, y, z }: Vec): keyof typeof BY | 'there' => (y < -0.25 ? 'steps' : x > 8.4 && z < 1.7 ? 'there' : z < -0.05 ? 'out' : 'corner');
+export const passage: Beat = (c) => { const k = Cast.in(c.game); if (c.fresh) c.game.put('beside'); k.put('yun', YUN, { x: 0, z: 0.75, facing: 0 }).looks = atHim(c.game);
+  const goes = walks('grille', 'Go in by the grille', { within: 1.9 })(c) as Goes, { hero } = c.game, end = goes.to!; return Object.defineProperty(goes, 'to', { get: () => { const by = byGrille(hero.pos); return by === 'there' ? end : BY[by]; } }); };
 
 // ---------------------------------------------------------------- the coat
 /** the grey-brown coat on the rail, until he takes it down for her */
