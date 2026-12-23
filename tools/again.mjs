@@ -32,7 +32,7 @@ let bad = 0;
 for (const kind of process.argv.length > 2 ? process.argv.slice(2) : ['webkit', 'firefox', 'chromium']) {
   const browser = await kinds[kind].launch(), tab = await browser.newPage(); console.log(`${kind} ${browser.version()}`); await tab.goto(`http://127.0.0.1:${server.address().port}/`);
   for (const [i, [name, times, links, more]] of CASES.entries()) {
-    left.set(`/${i}/${name}`, times); const { said, ran } = await tab.evaluate(tries, { i, links, more, times }), good = said.at(-1) === 'came' && ran === 'shared own look'; known = KEEPS(kind, name, times, links); if (good === known) bad++;
+    left.set(`/${i}/${name}`, times); const { said, ran } = await tab.evaluate(tries, { i, links, more, times }), good = said.at(-1) === 'came' && ran === 'shared own look'; const known = KEEPS(kind, name, times, links); if (good === known) bad++;
     console.log(`  ${good && known ? 'NEW ' : good ? 'good' : known ? 'no  ' : 'BAD '} ${name} fails ${times} times${links ? ', links before it' : ''}${more ? `, then asked for with ${more}` : ''}: ${said.join(', ')}. Ran: ${ran}`);
   }
   await browser.close();
