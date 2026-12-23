@@ -32,7 +32,9 @@ async function plays(seed: number, how: { aside: boolean; stops: number }, secs 
 
 describe('the drains of The Count', () => {
   it('have a floor for every foot in the box the page is given', async () => {
-    const { s, parts } = await foot(1), nav = new GridNav(s.place.phys, parts.box); for (const at of [...THIEVES.dark, ...SHELVES.flatMap((p) => [p.at, p.foot]), ...PERCHES.map((p) => p.at), V(56, BOTTOM, 50.5), V(49.5, BOTTOM, 46.6), V(83, STAIR.y, STAIR.z)]) expect(nav.nearest(at, 0.9), JSON.stringify(at)).toBeTruthy(); expect(RINGS).toHaveLength(4);
+    const { s, parts } = await foot(1), nav = new GridNav(s.place.phys, parts.box); for (const at of [...THIEVES.dark, ...SHELVES.map((p) => p.foot), ...PERCHES.map((p) => p.at), V(56, BOTTOM, 50.5), V(49.5, BOTTOM, 46.6), V(83, STAIR.y, STAIR.z)]) expect(nav.nearest(at, 0.9), JSON.stringify(at)).toBeTruthy(); expect(RINGS).toHaveLength(4);
+    // (a dropper sits on her pipe and never walks on it: it only has to carry her)
+    for (const { at } of SHELVES) expect(parts.ground.solids.some((b) => Math.abs(b.y + b.hy - at.y) < 0.02 && Math.abs(b.x - at.x) < b.hx && Math.abs(b.z - at.z) < b.hz), JSON.stringify(at)).toBe(true);
   });
   it('count everybody through when nobody is in their way, one click for each, and stop at one short', async () => {
     const { s } = await foot(1), clicks: number[] = [], f = new DoorFight(s.fight, { click: (n) => clicks.push(n) }); (f as unknown as { wait: number }).wait = 1e9; let t = 0; for (; t < 200 && !f.over; t += M.tick) f.tick(M.tick);
