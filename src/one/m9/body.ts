@@ -7,6 +7,7 @@ import type { Vec } from '../../core/hook';
 import { SUNG_BODY, sungThings, type SungThings } from '../../foes/bosses/sung-body';
 import type { Hero } from '../../hero/hero';
 import { FoeBody } from '../../yard/bodies';
+import { headed } from '../standing';
 import { SUNG, type SungFight, type SungMind } from './sung';
 
 // ---------------------------------------------------------------- what catches the light
@@ -30,7 +31,7 @@ export class SungBody {
   readonly body: FoeBody; readonly group = new THREE.Group(); readonly things: SungThings; /** out of the picture: somebody else is drawn for her */ away = false;
   private readonly flashes: { mesh: THREE.Mesh; on: THREE.Object3D; big: number }[] = []; private since = Infinity; private pays = 0; private name = 'sung_lie'; private readonly p = new THREE.Vector3();
   constructor(private readonly w: SungFight, private readonly game: Game) {
-    this.body = new FoeBody(w.foe, 'npc', { ...SUNG_BODY, holds: true }); const hero: Hero = this.body.body; this.things = sungThings(hero); this.things.bracelets.visible = w.o.bet === 1; const shines = (on: THREE.Object3D, big: number): void => { const mesh = flash(); this.group.add(mesh); this.flashes.push({ mesh, on, big }); };
+    this.body = new FoeBody(w.foe, 'npc', { ...SUNG_BODY, holds: true }); const hero: Hero = this.body.body; this.things = sungThings(hero, 'head'); if (typeof document !== 'undefined') void headed(hero, 'sung'); this.things.bracelets.visible = w.o.bet === 1; const shines = (on: THREE.Object3D, big: number): void => { const mesh = flash(); this.group.add(mesh); this.flashes.push({ mesh, on, big }); };
     shines(this.things.lenses[0], 0.27); if (w.o.bet === 1) for (const o of this.things.wrists) shines(o.children[1], 0.42);
     this.group.add(hero.group); const { update } = hero;
     hero.update = (dt, st = null): void => { if (st) this.poses(dt, st); update.call(hero, dt, st); };

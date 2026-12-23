@@ -48,7 +48,7 @@ class One implements Live {
     if (this.pos.y > -9 && this.pos.y < 2) this.pos.y = groundAt(this.pos.z); const off = Math.atan2(Math.sin(want - this.facing), Math.cos(want - this.facing)); this.facing += Math.sign(off) * Math.min(Math.abs(off), 4 * dt);
   }
 }
-const SEATS: readonly [id: string, at: Vec, voice: StreetVoiceId, child: boolean][] = [['father', V(-1.75, 0, 7.1), 'porter', false], ['grandmother', V(-2.2, 0, 6.9), 'granny', false], ['mother', V(-3, 0, 6.4), 'bun', false], ['boy', V(-2, 0, 8), 'shop', true], ['girl', V(-2.9, 0, 8.2), 'shop', true]];
+const SEATS: readonly [id: string, at: Vec, voice: StreetVoiceId, child: boolean][] = [['father', V(-1.75, 0, 7.1), 'porter', false], ['grandmother', V(-2.2, 0, 5.7), 'granny', false], ['mother', V(-3, 0, 6.4), 'bun', false], ['boy', V(-2, 0, 8), 'shop', true], ['girl', V(-2.9, 0, 8.2), 'shop', true]];
 /** Everybody of the street who does not fight */
 export class People implements Extra {
   readonly family = SEATS.map(([id, at, voice, child], i) => new One(`family ${id}`, 2040 + i * 17, voice, at, 1.2, { child, ...(i && !child ? { seat: 0.42 } : {}), ...(i ? {} : { pose: 'talk' as Pose, holds: ['bag'] as const }) }));
@@ -111,7 +111,7 @@ export const stair: Beat = ({ game, fresh, tries }) => {
       return stage === 'wins' && t > 1 && flat(hero.pos, V(STREET.door.x + 0.6, 0, 11)) < 1.5 ? 'done' : 'on';
     },
     get prompt() { return null; },
-    lens(): Lens | null { if (!talk) return null; const his = last === 'tao', p = hero.pos, at = his ? p : last === 'm9-grandmother' ? V(-2.2, 0, 6.9) : father, sits = last === 'm9-grandmother', b = his ? father : p, d = Math.max(0.8, flat(at, b)), x = (b.x - at.x) / d, z = (b.z - at.z) / d, y = sits ? 1.12 : 1.5; return framed(V(at.x + x * 1.7 + z * 0.5, y + 0.05, at.z + z * 1.7 - x * 0.5), V(at.x, y - 0.06, at.z), 40, game.camera.aspect); },
+    lens(): Lens | null { if (!talk) return null; const his = last === 'tao', p = hero.pos, at = his ? p : last === 'm9-grandmother' ? SEATS[1]![1] : father, sits = last === 'm9-grandmother', b = his ? father : p, d = Math.max(0.8, flat(at, b)), x = (b.x - at.x) / d, z = (b.z - at.z) / d, y = sits ? 1.12 : 1.5; return framed(V(at.x + x * 1.7 + z * 0.5, y + 0.05, at.z + z * 1.7 - x * 0.5), V(at.x, y - 0.06, at.z), 40, game.camera.aspect); },
     stop() { talk?.stop(); all?.stop(); for (const s of said) s(); },
   } as Playing;
 };

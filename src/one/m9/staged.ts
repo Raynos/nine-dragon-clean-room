@@ -5,7 +5,7 @@ import type { Vec } from '../../core/hook';
 import { angDiff, Rng } from '../../core/rng';
 import { says } from '../cabin';
 import { flat, once, shot } from '../m2/talks';
-import { shot as framed, Standing } from '../standing';
+import { headed, shot as framed, Standing } from '../standing';
 import { SUNG_BODY, sungThings } from '../../foes/bosses/sung-body';
 import { Folk } from './folk';
 import { ROOM } from './room';
@@ -13,7 +13,7 @@ import type { SungFight } from './sung';
 
 /** she herself outside her fight */
 export const lady = once((game: Game) => {
-  const s = new Standing(game.scene, SUNG_BODY, { x: ROOM.sits.x, z: ROOM.sits.z, facing: 0 }, { parts: { fittings: SUNG_BODY.fittings } as never }), things = sungThings(s.body); things.sword.visible = false; game.extras.add(s); game.light.edge?.on(s.body.group);
+  const s = new Standing(game.scene, SUNG_BODY, { x: ROOM.sits.x, z: ROOM.sits.z, facing: 0 }, { parts: { fittings: SUNG_BODY.fittings } as never }), things = sungThings(s.body, 'head'); if (typeof document !== 'undefined') void headed(s.body, 'sung'); things.sword.visible = false; game.extras.add(s); game.light.edge?.on(s.body.group);
   return { s, things, away(): void { s.hide(true); }, stands(at: Vec, facing: number): void { s.hide(false); s.put(at.x, at.z, facing); s.pos.y = 0; } };
 });
 /** what is kept from beat to beat: did he count right (null: he was not asked), and her people */
