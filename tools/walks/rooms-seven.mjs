@@ -46,7 +46,7 @@ async function plays(w, touch, most = 45) {
   for (const k of [...held]) await key(k, false); if (slid) await w.finger.up(3); if (holds) await w.finger.up(4); return q;
 }
 const part = (r, touch) => [r.id, 150, async (w) => {
-  await w.put(r.door, r.faces, 1200); await w.until(async (q) => /Go in/.test(q.use ?? ''), 8); const d = await w.is(); if (!w.check('the door can be opened', /Go in/.test(d.use ?? ''), w.text(d))) return;
+  await w.put(r.door, r.faces, 1200); let d = await w.until((q) => /Go in/.test(q.use ?? ''), 8); /* (the street's patrol may come by: no door opens for whoever is followed) */ if (/they're after you/.test(d.use ?? '') && !touch) { await w.e.fight(40); await w.put(r.door, r.faces, 800); d = await w.until((q) => /Go in/.test(q.use ?? ''), 8); } if (!w.check('the door can be opened', /Go in/.test(d.use ?? ''), w.text(d))) return;
   if (!w.check('he can press it', await presses(w, '^Go in', touch))) return; await w.until(async () => (await now(w)).room, 8); await w.wait(1600); let v = await now(w); if (!w.check('he stands in the room', v.room && v.riding && Math.abs(v.y - FLOOR) < 0.3, JSON.stringify(v))) return;
   let at = await goes(w, r, r.at, touch); if (!w.check(`on his feet to it: ${r.word}`, at.use === r.word, w.text(at))) return;
   /* (half way, and up again) */ await presses(w, r.word, touch); await w.wait(700); let q = await hand(w); w.check('his hands are at it', !!q?.at, JSON.stringify(q)); await plays(w, touch, 2);
