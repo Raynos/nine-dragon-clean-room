@@ -17,7 +17,8 @@ import type { Box } from './city/district';
 /** With their hands: a pose (src/crowd/poses.ts), or a job (src/town/jobs.ts) */
 export type Does = Pose | Job;
 interface Somebody {
-  /** never changes once it is out */ id: string; /** how they look and speak; left out: by their place in the list */ voice?: StreetVoiceId; child?: boolean;
+  /** never changes once it is out */ id: string; /** one person with a day: whoever has the same `is` in a place is the same one at another hour, and looks it (same body, same voice). Their `hours` must not
+   *  overlap, or they are there twice. Give each of them the same `dye` */ is?: string; /** how they look and speak; left out: by their place in the list */ voice?: StreetVoiceId; child?: boolean;
   /** only between these hours of the city's day, over midnight too. They come and go where he does not see it */ hours?: readonly [from: number, to: number];
   /** only while that camp is beaten, which comes back after so many seconds. They too come and go where he does not see it */ beaten?: readonly [camp: string, secs: number];
   /** what somebody else would have to sew first */ wears?: readonly string[]; /** they are dry here, or carry something: no umbrella */ dry?: boolean;
@@ -49,7 +50,7 @@ export interface Own { at: readonly Hands[]; way: Hands; hours: Somebody['hours'
 export function planOf(people: People, place: string, o: { rain?: boolean; /** fewer in the crowd */ phone?: boolean } = {}): { plan: TownPlan; own: Map<string, Own> } {
   const residents: Resident[] = [], own = new Map<string, Own>();
   const adds = (p: Somebody, role: Role, i: number, stops: Resident['stops'], walks: Walk[], pace: number, at: readonly Hands[], way: Hands): void => {
-    const id = `${place}/${p.id}`, seed = 1 + Math.floor(hash2(i, place.length, 71) * 9000) + i * 17, voice = p.voice ?? VOICES[i % VOICES.length]!; if (own.has(id)) throw new Error(`${id} is there twice`);
+    const id = `${place}/${p.id}`, seed = p.is ? 1 + [...p.is].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, place.length) : 1 + Math.floor(hash2(i, place.length, 71) * 9000) + i * 17, voice = p.voice ?? VOICES[(p.is ? seed : i) % VOICES.length]!; if (own.has(id)) throw new Error(`${id} is there twice`);
     residents.push({ id, role, voice, kind: p.child ? 'child' : undefined, seed, /* (the old take small steps: faster than this, they slide) */ pace: (voice === 'granny' ? Math.min(pace, 0.64) : pace) * (0.92 + 0.16 * hash2(seed, 5)), stops, walks }); own.set(id, { at, way, hours: p.hours, beaten: p.beaten, lamp: p.lamp, ...(p.dye && { wears: p.dye }), ...(p.crowd && { crowd: p.crowd }) });
   };
   const wet = (p: Somebody, does: Does | undefined, i: number): Hands => (p.lamp && !does ? LAMP : o.rain && !p.dry && !p.child && !does && hash2(i, 13) < 0.67 ? UNDER : handsOf(does));
