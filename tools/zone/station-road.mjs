@@ -1,5 +1,5 @@
 // Dresses the houses along Station Road once, so that no page has to (src/districts/station-road/bake.ts). After every new city and every change there:
-//   node tools/zone/station-road.mjs <the city's .city.gz>          the file that the page gets, as in .vite/films
+//   node tools/zone/station-road.mjs <the city's .city.gz> [<folder>]    the file that the page gets, as in .vite/films; a folder: only that one
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
@@ -9,7 +9,7 @@ const file = process.argv[2]; if (!file) throw new Error('which city? node tools
 const root = fileURLToPath(new URL('../..', import.meta.url)), server = await createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true, include: [] } });
 try {
   const told = JSON.parse(gunzipSync(readFileSync(file))), city = { pieces: told.city.pieces, rows: told.drawn.rows, bars: told.drawn.bars, palette: told.palette };
-  for (const part of ['station-road', 'station-road-north']) {
+  for (const part of process.argv[3] ? [process.argv[3]] : ['station-road', 'station-road-north', 'hum-stair']) {
   const { bake } = await server.ssrLoadModule(`/src/districts/${part}/bake.ts`), { bytes, list, covers, stair, blocks, houses } = bake(city), zipped = gzipSync(bytes, { level: 9 });
   const put = (name, what) => { const to = `${root}/src/districts/${part}/${name}`; writeFileSync(`${to}.new`, what); renameSync(`${to}.new`, to); };
   put('towers.bin', zipped); put('towers.json', JSON.stringify(list)); put('stair.json', JSON.stringify(stair).replaceAll('],[', '],\n[')); put('covers.json', JSON.stringify(covers).replaceAll('{"min"', '\n{"min"'));
