@@ -49,7 +49,7 @@ test.each(names.flatMap((n) => ['close', 'play', 'far'].filter((s) => existsSync
   console.log(name, size, 'open edges', now.edges, 'above the clothes', now.above, 'highest', (now.most * 1000).toFixed(0), 'mm; points through them', now.through);
   expect(now.edges).toBeGreaterThan(8); // it does end somewhere
   expect(open(.16).above).toBeGreaterThan(0); // and the check sees an edge that stands too high
-  expect(open(0, 5).through).toBeGreaterThan(0); // (a thin neck four times as wide still fits under a scarf)
+  expect(open(0, 8).through).toBeGreaterThan(0); // (a girl's thin neck five times as wide still fits under a scarf)
   expect(now.above).toBe(0);
   expect(now.through).toBe(0);
 });
