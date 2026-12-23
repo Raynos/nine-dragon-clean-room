@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-23, 04:45. This is the plan being built. It replaces the
+> **State:** open, 2026-12-23, 05:20. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -40,16 +40,17 @@ public game's own address. Nothing else counts as delivered.
 |                            | Hanging Village, The Well, Kite Roofs, Sparrow  |
 |                            | Town, Black Streets, The Four Towers, Goodnight |
 |                            | Bridge, Coffin Row, Riverside, The Foundry      |
-|                            | (known only after mission 9 as yet). First      |
+|                            | (all high ones known after mission 6). First    |
 |                            | Station waits for mission 12, whose secret it   |
 |                            | holds. Only the square has the whole "open"     |
 |                            | list; the others opened early and lack ways on  |
 |                            | foot, gangs, shops or finds. The count:         |
 |                            | `node tools/zone/bar.mjs`                       |
-| Main quest                 | Missions 1 to 6 live; 1, 2 and 6 played whole   |
-|                            | by the checker, 3 to 5 still to come. 7 has its |
-|                            | last walks, 8 waits for it and the owner, 8, 9  |
-|                            | and 15 go through by real keys, all shut        |
+| Main quest                 | Missions 1 to 7 live. The checker has played 1, |
+|                            | 2, 3 and 6 whole, and won every scene of 4 and  |
+|                            | 5. 8 waits for the owner. 9, 10, 11, 14, 15 and |
+|                            | 16 go through by real keys, 18 in two runs, 17  |
+|                            | by script; all shut and hardly looked at        |
 | Missions begun in a street | 3, 4, 5 and 6 begin in the stair street. After  |
 |                            | 6 the way out of the fallen street works by     |
 |                            | real keys                                       |
@@ -135,7 +136,8 @@ worst thing gets mended first.
   one way, the warm wall. It's meant to be hard to find, and its second, mission 11's path,
   isn't cut into the city yet and comes with the next join.
 - Two camps that refill, one patrol and one elite or rare.
-- One side story, two contracts, one shop and one place to eat.
+- One side story, two contracts, one shop and one place to eat. One exception: the script
+  has no side story for the Night Market, so it gets a small evening happening instead.
 - One thing to do without fighting.
 - One viewpoint and six finds.
 - People who live there by the hour, all with proper heads.
@@ -253,8 +255,8 @@ the player standing in the street. "Live" in the state means playable today, sti
 | M4   | The Show                  | The theatre table  | O4, D4    | Built  |
 | M5   | Nine O'Clock              | The theatre table  | M4        | Built  |
 | M6   | One More Cut              | Red Door's steps   | M5        | Done   |
-| M7   | Six Hundred and Eleven    | The heap           | M6        | Open   |
-| M8   | The Burying               | Temple Street      | M7, D9    | Open   |
+| M7   | Six Hundred and Eleven    | The heap           | M6        | Built  |
+| M8   | The Burying               | Temple Street      | M7, D9    | Waits  |
 | M9   | Goodnight                 | The burial stair   | M8, D10   | Open   |
 | M10  | The Gate                  | The foundry gate   | M9, D11   | Open   |
 | M11  | The Count                 | Behind the gate    | M10, D12  | Open   |
