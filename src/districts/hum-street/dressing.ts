@@ -1,5 +1,6 @@
 // Hum Street's first street, built along +x from the bridge with +z out over the drop (where.ts turns it into the city): the deck and
 // its needles, twelve open workshops, the homes over them, the cables under the next rib, and the railing with all that stands at it.
+import { climber } from '../../look/green/plants';
 import type { Block } from '../../look/kit/block';
 import { wallWith } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
@@ -188,7 +189,7 @@ function railing(b: Block): void {
   // heaps that wait: sets nobody fetched, motors, cartons of parts
   for (const [x0, n] of [[6.6, 5], [16.2, 4], [36, 6]] as const) for (let i = 0; i < n; i++) s.at([x0 + (i % 3) * .5 + r() * .08, Math.floor(i / 3) * .42, 3.32], between(r, 160, 200), () => { if (i % 3 === 1) set(s, r, .5, false); else if (i < 3) { s.box([-.21, 0, -.17], [.21, .4, .17], dyed([.24, .16, .09], { grime: .8 }), { bevel: .008 }); if (n < 6) s.at([0, .4, 0], 20, () => BROKEN(s, r)); } else BROKEN(s, r); });
   thing(s, 'oil drum', [10.6, 0, 3.3], 0, 5); thing(s, 'plastic stool', [11.3, 0, 3.2], 20, 6); thing(s, 'tool rack', [30, 0, 3.42], 180, 7); thing(s, 'mender’s bench', [33.9, 0, 3.24], 180, 8); s.at([33.9, .85, 3.24], 180, () => { motor(s, r, .15, true); s.at([.5, 0, 0], 0, () => work(s, r, .5, 0, 0)); }); thing(s, 'wooden stool', [34.6, 0, 2.95], 10, 9); thing(s, 'bottle crate', [19, 0, 3.35], 90, 3); thing(s, 'plastic stool', [18.2, 0, 3.2], 0, 8); thing(s, 'plastic stool', [17.9, 0, 3.4], 40, 2);
-  for (const [x, h, seed] of [[8.9, .6, 4], [9.4, .45, 7], [24.2, .7, 5], [24.6, .5, 9], [39.2, .6, 12], [41.55, .75, 6], [45.08, .4, 3]] as const) b.draw('pot', [x, 0, 3.38], seed * 50, { seed, high: h }); for (const [x, y, seed] of [[15, 1.1, 4], [38.6, 1.1, 8]] as const) b.draw('climber', [x, y, EDGE], 0, { seed, wide: 2.4, high: 1.6 });
+  for (const [x, h, seed] of [[8.9, .6, 4], [9.4, .45, 7], [24.2, .7, 5], [24.6, .5, 9], [39.2, .6, 12], [41.55, .75, 6], [45.08, .4, 3]] as const) b.draw('pot', [x, 0, 3.38], seed * 50, { seed, high: h }); for (const [x, y, seed] of [[15, 1.1, 4], [38.6, 1.1, 8]] as const) b.leaves.at([x, y, EDGE], 0, () => climber(b.leaves, { seed, wide: 2.4, drop: 1.6, near: b.distant ? 0 : 1, /* (with the usual green they shone like neon at noon) */ own: [.5, .5, .62] }));
   // the way in from the bridge: a steel frame with the bolt of light over it
   for (const z of [.02, EDGE - .06]) s.box([.25, 0, z - .08], [.45, 5.3, z + .08], RUST, { bevel: .015 }); for (const y of [3.55, 5.24]) s.box([.27, y, 0], [.43, y + .12, EDGE], RUST, { bevel: .01 }); s.lamp({ at: [-.5, 4.3, 1.9], colour: [.5, .8, 1], power: 26, reach: 8, kind: 'sign' }); s.lamp({ at: [1.2, 4.3, 1.9], colour: [.6, .82, 1], power: 18, reach: 7, kind: 'sign' }); s.lamp({ at: [12.5, 4, .9], colour: [1, .5, .8], power: 16, reach: 6, kind: 'sign' });
 }

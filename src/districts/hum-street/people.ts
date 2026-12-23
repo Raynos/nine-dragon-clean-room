@@ -44,7 +44,7 @@ export const people: { stands: readonly (Stands & Known)[]; rounds: readonly (Ro
     { ...stand('lamp-dawn', 13.3, .6, SHOP, 'up', 'watcher'), ...LAMPS, hours: [5, 9] }, { ...stand('lamp-evening', 17.36, .42, SHOP, 'eat', 'sitter'), ...LAMPS, hours: [18, 20] },
     { ...stand('meter-noon', 18.3, 1.35, SHOP, 'talk', 'watcher'), ...METERS, hours: [12, 14] }, { ...stand('meter-afternoon', 21.6, 2.45, DROP, 'point', 'watcher'), ...METERS, hours: [14, 20] }, { ...waits('meter-night', -9.15, 7.2, BRIDGE, 'point', 'watcher'), ...METERS, hours: [20, 6] },
     // and on the bridge, well before the gate: two who look over the rail and wait until somebody gets the contractors off it
-    onBridge('over-1', -17.4, -1.6, -90, 'over'), onBridge('over-2', -16.3, -1.6, -75, 'pockets'), onBridge('loads', -13.9, .75, 100, 'hip'),
+    onBridge('over-1', -17.4, -1.6, -108, 'hip'), onBridge('over-2', -16.3, -1.6, -72, 'pockets'), onBridge('loads', -13.9, .75, 100, 'points'),
   ],
   rounds: [
     { id: 'fetches', along: way(2, 43.5, 1.9), carries: 'crate', pace: 1.1, stops: [{ at: 0, secs: 6 }, { at: 8, secs: 9 }], wears: MENDER },

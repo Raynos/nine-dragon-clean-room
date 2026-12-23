@@ -45,7 +45,7 @@ export const card: Card = {
   spots: {
     /** where he gets up, and where he comes in by the map */ rise: mark(-7.4, 3.4, 0), stop: mark(-5.8, 4.6, 0), landing: mark(-7.4, 7.2, -90),
     /** Auntie Kiu, 13 m and more from the nearest fight: before her bench, the free seat by the dark house door, and that door */ kiu: mark(-8.6, -.35, -90), 'kiu-seat': mark(-6.86, -.7, -90), 'kiu-stair': mark(-5.9, -.2, 90),
-    bridge: mark(1, 2, 0), stair: mark(44.4, 2, 180), /** the switch hall's street door */ hall: mark(43.9, 1.85, 0), /** the radio he tunes himself: where he stands, and its foot on the counter */ radio: mark(5, .72, 90), 'radio-set': { at: { x: spot(4.66, -.22)[0], y: FLOOR + .95, z: spot(4.66, 0)[2] }, facing: -90 * RAD }, meter: mark(20.9, 1.1, 90), shop: mark(37, 1.1, 90), food: mark(16.7, 1.4, 90), wu: mark(43.6, 1.3, 90),
+    bridge: mark(1, 2, 0), stair: mark(44.4, 2, 180), /** the switch hall's street door */ hall: mark(43.9, 1.85, 0), /** the radio he tunes himself: where he stands, and its foot on the counter */ radio: mark(5, .72, 90), 'radio-set': { at: { x: spot(4.66, -.22)[0], y: FLOOR + .95, z: spot(4.66, 0)[2] }, facing: -90 * RAD }, meter: mark(20.9, 1.1, 90), shop: mark(37, 1.1, 90), food: mark(16.7, 1.4, 90), /** her own door: she looks at whoever comes along the street; and where he comes out of the hall again */ wu: mark(43.6, 1.3, 180), 'wu-in': mark(39.4, 1.75, 0),
     // who sells, and where he stands for it (src/zone/open/food.ts, shops.ts)
     bench: mark(3.9, 1.1, 90), 'bench-keeper': mark(3.6, -.95, -90), noodles: mark(16.7, 1.4, 90), 'noodles-keeper': mark(16.4, -1, -90),
     camp: mark(35.4, 1.9, 180), patrol: mark(12, 1.9, 0), gap: mark(26.8, 1.8, 0), overlook: mark(20, EDGE - .8, -90),
