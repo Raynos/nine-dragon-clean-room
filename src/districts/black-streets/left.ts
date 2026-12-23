@@ -16,21 +16,25 @@ export const TABLES = [[10, 3.2, 2.7], [6, 3.4, 2.1], [9, 4.7, -2.3], [11, 4.6, 
 const HIGH = 0.82;
 const HOMES: readonly Put<HomesName>[] = [
   ...TABLES.flatMap(([n, x, z], i): Put<HomesName>[] => [['square-table', n, x, z, i * 3 - 4], ['wood-stool', n, x - 0.95, z + 0.1, 80], ['wood-stool', n, x + 0.98, z - 0.05, 96], ...(i % 2 ? [] : [['wood-stool', n, x + 0.05, z - 0.86, 12] as const])]),
-  ['house-chest', 7, 3.2, -2.9, 6], ['camp-bed', 8, 4.8, -2.9, 2], ['quilt', 8, 4.4, -2.9, 8, 0.43], ['cabinet', 10, 4.6, -3.5, 0], ['stove', 10, 4.4, -3.5, 0, 1.07], ['radio', 12, 3.4, -3.2, 20], ['newspapers', 9, 2.7, -3.2, 30], ['bird-cages', 11, 2.9, -3.3, 30], ['rice-cooker', 6, 5.4, -3.3, 10], ['wood-stool', 5, 3.2, -2.8, 40],
+  // (the trader's table)
+  ['square-table', 10, 4.6, -2, 0], ['house-chest', 7, 3.2, -2.9, 6], ['camp-bed', 8, 4.8, -2.9, 2], ['quilt', 8, 4.4, -2.9, 8, 0.43], ['cabinet', 10, 4.6, -3.5, 0], ['stove', 10, 4.4, -3.5, 0, 1.07], ['radio', 12, 3.4, -3.2, 20], ['newspapers', 9, 2.7, -3.2, 30], ['bird-cages', 11, 2.9, -3.3, 30], ['rice-cooker', 6, 5.4, -3.3, 10], ['wood-stool', 5, 3.2, -2.8, 40],
 ];
 const HOME: readonly Put<HomeName>[] = [...TABLES.flatMap(([n, x, z], i): Put<HomeName>[] => [['kettle', n, x + 0.28, z + 0.22, 40 + i * 30, HIGH], ['teacups', n, x - 0.3, z + 0.28, i * 50, HIGH]]), ['alarm-clock', 8, 3.4, -3.1, 20, 0], ['bird-cage', 7, 5.2, -3.2, 0], ['cane-chair', 7, 4.4, 1.7, 170], ['cane-chair', 10, 0.2, 3.4, 200]];
 /** slippers before every third door, side by side */
 const SLIPPERS = FRONTS.flatMap((f) => f.doors.filter((d) => d.n % 3 === 1).map((d) => ({ at: before(f, d.x + d.side * 0.28, 0.42), turn: f.turn + 180 })));
 const TOWER: readonly Put<NewTowerName>[] = [['umbrella-stand', 9, 2.55, -1.35, 0], ['umbrella-stand', 12, 2.55, -1.35, 0]];
 /** what was packed and then stood in the way: one bag each, they said */
-const BAGS: readonly (readonly [LaidPiece['name'], number, number, number, number])[] = [['bundle', 9, 1.6, -0.35, 20], ['suitcase', 9, 5.9, -3.3, 80], ['bundle', 8, 2.7, -1.4, 140], ['cane-case', 10, 6, -3, 100], ['sack', 11, 1.5, -0.35, 0], ['parcels', 6, 1.5, -0.4, 60], ['valise', 7, 2.9, -1.3, 20], ['kitbag', 12, 5.6, -3.2, 40]];
+const BAGS: readonly (readonly [LaidPiece['name'], number, number, number, number])[] = [['bundle', 9, 1.6, -0.35, 20], ['suitcase', 9, 5.9, -3.3, 80], ['bundle', 8, 2.7, -1.4, 140], ['cane-case', 10, 6.2, -3.1, 100], ['sack', 11, 1.5, -0.35, 0], ['parcels', 6, 1.5, -0.4, 60], ['valise', 7, 2.9, -1.3, 20], ['kitbag', 12, 5.6, -3.2, 40]];
+
+/** the lanterns that stand somewhere, from number 1 on: arch, x, z, height. `THEIRS`: those the thieves work by, which their lamp breaker puts out if he is there */
+export const DOWN: readonly (readonly [n: number, x: number, z: number, up: number])[] = [[6, 3.3, 2, HIGH], [6, 5.2, -2.9, 0], [10, 5.05, -1.85, HIGH], [10, 3.1, 2.6, HIGH], [9, 4.6, -2.45, HIGH], [11, 4.5, -2.1, HIGH], [8, 3.1, -3, 0], [12, 3.2, -1.2, 0]], THEIRS = [1, 2] as const;
 
 export async function left(lights: Lights): Promise<THREE.Object3D[]> {
   const [homes, home, tower, lane, bags] = await Promise.all([openHomes(), openHome(), openNewTower(), openLane(), layLuggage(BAGS.map(([name, n, x, z, turn]) => ({ name, at: city(n, x, z, 0.012), turn: turnOf(n) + turn })))]), sets = [new Green(), new Green(), new Green(), new Green()] as const, [a, b, c, d] = sets;
   const put = <K extends string>(g: Green, props: { put(g: Green, name: K): number }, all: readonly Put<K>[]): void => { for (const [name, n, x, z, turn, up = 0] of all) g.at(city(n, x, z, up + 0.012), turnOf(n) + turn, () => { props.put(g, name); }); };
   put(a, homes, HOMES); put(b, home, HOME); put(c, tower, TOWER); for (const q of SLIPPERS) c.at([q.at[0], q.at[1] + 0.012, q.at[2]] as V3, q.turn, () => { tower.put(c, 'slippers'); }); put(d, lane, [['bicycle', 8, 5.6, -1.6, 80], ['baskets', 10, 2.7, -1.4, 10], ['letter-boxes', 9, 1.45, -0.78, 0, 1.25], ['letter-boxes', 6, 1.45, -0.78, 0, 1.25], ['letter-boxes', 11, 1.45, -0.78, 0, 1.25]]);
-  // (until the people are here: the lamps where they will put them down)
+  // (who sits has put a lamp down: on the tables, by the bed, at a door. The first four of them are the trader's and theirs who strip the pipes)
   const at = (i: number, n: number, x: number, z: number, up = 0): void => { const [px, py, pz] = city(n, x, z, up + 0.012); lights.lanterns[i]!.stands(px, py, pz); };
-  at(1, 10, 3.1, 2.6, HIGH); at(2, 9, 2.7, -2.2); at(3, 11, 4.5, -2.1, HIGH); at(4, 6, 3.3, 2, HIGH); at(5, 8, 3.1, -3); at(6, 12, 3.2, -1.2);
+  DOWN.forEach(([n, x, z, up], i) => { at(i + 1, n, x, z, up); });
   return [homes.mesh(a), home.mesh(b), tower.mesh(c), lane.mesh(d), bags.mesh];
 }

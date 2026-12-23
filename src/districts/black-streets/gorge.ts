@@ -87,3 +87,8 @@ export function river(): THREE.Mesh {
   const off: N = cameraPosition.sub(positionWorld), far: N = smoothstep(80, 8, off.length()), k: N = lean.mul(far.mul(0.75).add(0.25)); m.normalNode = normalize(transformNormalToView(normalize(vec3(k.y, 1, k.x)))); m.colorNode = mix(vec3(0.012, 0.018, 0.02), vec3(0.03, 0.04, 0.042), float(1).sub(normalize(off).y.abs())); m.name = 'Black river';
   const mesh = new THREE.Mesh(g, m); mesh.name = 'black river'; mesh.receiveShadow = true; void GORGE; return mesh;
 }
+
+/** Seven windows in the piers of the other bank, where `banks` draws dark ones, from upstream down: they light when all forty burn on this side */
+export const ACROSS: readonly { at: V3; turn: number }[] = (() => {
+  const b = BANKS[1]!, out: { at: V3; turn: number }[] = []; for (let i = 0; i < b.frames.length && out.length < 7; i++) for (const j of [1, 2]) { const seed = b.first + i + 100 + 700; if (out.length < 7 && b.first + i > 5 && hash2(seed, j * 9 + 5) < 0.75) out.push({ at: put(b.frames[i]!, hash2(seed, j * 9 + 6) < 0.5 ? 0.7 : -0.7, -0.95, tops[j]! + 1.5), turn: b.frames[i]![2] * RAD }); } return out;
+})();
