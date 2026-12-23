@@ -93,13 +93,14 @@ const COMPANY = { ...SLATE_MAN, seed: 1511 };
 const shakes = (at: Vec, t: number, late = 0): Vec => { const k = t - OFFER.no[0] - late; return { x: at.x, y: at.y, z: at.z + (k > 0 && t < OFFER.no[1] ? 1.1 * Math.sin(k * 7.5) : 0) }; };
 function tickets(): THREE.Group {
   const g = new THREE.Group(), card = new THREE.MeshStandardNodeMaterial({ color: 0xb08a4a, roughness: 0.9 }), box = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.2, 0.28), card); g.add(box);
-  const face = written(0.34, 0.13, [0, 0, 0.142], 0, (c, w, h) => { c.fillStyle = '#efe3c4'; c.fillRect(0, 0, w, h); c.fillStyle = '#8f1d14'; c.font = `bold ${h * 0.62}px ${SERIF}`; c.fillText('611', w / 2, h * 0.54); }); g.add(face); box.castShadow = true; return g;
+  // (on three sides: the two of them read it, and so does the lens, from beside him)
+  const label = (w0: number, at: [number, number, number], yaw: number): THREE.Mesh => written(w0, 0.13, at, yaw, (c, w, h) => { c.fillStyle = '#efe3c4'; c.fillRect(0, 0, w, h); c.fillStyle = '#8f1d14'; c.font = `bold ${h * 0.62}px ${SERIF}`; c.fillText('611', w / 2, h * 0.54); }); g.add(label(0.34, [0, 0, 0.142], 0), label(0.23, [-0.212, 0, 0], -Math.PI / 2), label(0.23, [0.212, 0, 0], Math.PI / 2)); box.castShadow = true; return g;
 }
 
 export const goodNews: Beat = ({ game, fresh }) => {
   const { c, people } = called(game), { hero, marks } = game, yun = c.put('yun', YUN, { x: -3.5, y: 0, z: 24.9, facing: -1.2 }), fei = c.put('fei', FEI, { ...marks.fei.at, y: 0, facing: marks.fei.facing }); if (fresh) game.put({ at: { x: BOOK.x + 0.1, y: 0.05, z: BOOK.z + 1.6 }, facing: Math.PI / 2 });
   const talk = chat(game, 'good-news', { who: { fei, yun } }), front: Vec = { x: fei.pos.x + 1.1, y: 0, z: fei.pos.z + 0.3 }; let on = false, over = false, lit: Extra | null = null; people.up = 9;
-  const cook = c.has('cook') ?? c.put('cook', BAREHEADED, { x: 1.55, y: 0, z: 20.2, facing: Math.PI / 2 }), father = c.put('father', ROLES.father, { x: 1.35, y: 0, z: 21, facing: Math.PI / 2 }), man = c.put('company', COMPANY, { ...OFFER.comes, y: 0, facing: -Math.PI / 2 }), crate = painted() ? tickets() : null; let offers = -1; man.bears = 'load';
+  const cook = c.has('cook') ?? c.put('cook', BAREHEADED, { x: 1.55, y: 0, z: 20.2, facing: Math.PI / 2 }), father = c.put('father', ROLES.father, { x: 1.9, y: 0, z: 21.35, facing: Math.PI / 2 }), man = c.put('company', COMPANY, { ...OFFER.comes, y: 0, facing: -Math.PI / 2 }), crate = painted() ? tickets() : null; let offers = -1; man.bears = 'load';
   if (crate) { man.body.group.add(crate); crate.position.set(0, 1.02, 0.36); void headed(father.body, 'father'); if (fresh) { cap(cook.body)?.cut(); void headed(cook.body, HEAD); } }
   const goes = (): void => { talk.stop(); on = false; offers = 0; people.seen = { x: 2.2, y: 0, z: 20.6 }; cook.put(1.55, 20.2, Math.PI / 2); cook.bears = 'folded'; father.bears = 'loose'; man.goes(OFFER.stands.x, OFFER.stands.z, -Math.PI / 2, 1.5); cook.looks = () => shakes(man.pos, offers); father.looks = () => shakes(man.pos, offers, 0.35); man.looks = () => (offers < OFFER.leaves ? cook.pos : null); };
   const three = (): ReturnType<typeof shot> => shot({ x: 2.9, y: 1.62, z: 17.3 }, { x: 2.3, y: 1.2, z: 20.7 }, 36, game.camera.aspect);
