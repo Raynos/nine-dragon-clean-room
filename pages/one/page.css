@@ -42,6 +42,8 @@ body.titled #first, #first[data-place] { background-image: url(./first/city.webp
 /* (a district without a picture of its own shows its name on the dark, never another street. The title keeps the city's) */ :where(body:not(.titled)) #first[data-place]:not([data-place="stair-street"]) { background: #0a0c0f center / cover no-repeat; }
 /* (in the middle of a mission: only its name on the dark) */ #first[data-amid] { background: #0a0c0f; }
 body #first[data-place="night-market"]#first { background-image: url(./first/night-market.webp); }
+body #first[data-place="red-door"]#first { background-image: url(./first/red-door.webp); }
+body #first[data-place="station-road"]#first { background-image: url(./first/station-road.webp); }
 body #first[data-place="temple-street"]#first { background-image: url(./first/temple-street.webp); }
 body #first[data-place="cloud-gardens"]#first { background-image: url(./first/cloud-gardens.webp); }
 body #first[data-place="first-station"]#first { background-image: url(./first/first-station.webp); }
