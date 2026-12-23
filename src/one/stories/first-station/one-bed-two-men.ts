@@ -20,7 +20,7 @@ const JOBS = 2, OTHER = 'put-out-that-light';
 
 // ---------------------------------------------------------------- where (the hall's builder has kept both places free: src/districts/first-station/where.ts)
 /** the seat for one, its back to the wheels' wall; how high one sits; the clock over it */
-const SEAT = on(-53.5, -57.8), HIGH = 0.44, /* (the planks end at -58.3, with the rail) */ CLOCK: Vec = { x: -53.5, y: F + 2.78, z: -58.18 };
+const SEAT = on(-53.5, -57.8), HIGH = 0.44, /* (the planks end at -58.3, with the rail) */ CLOCK: Vec = { x: -53.5, y: F + 3.25, z: -58.18 };
 /** the table for four, along x, and whoever stands at its eastern end with his cup */
 const TABLE = on(-53.9, -54.7), END: Vec = on(-52.55, -55), WAITS: Vec = on(-53.95, -56.55);
 const FRONT: Vec = on(SEAT.x, SEAT.z + 0.36);
@@ -156,9 +156,11 @@ function looks(t: Tools): Act {
 }
 /** He pulls the bag out of the blanket; a small hand comes over the edge of the bed above and down, takes it, and goes the same way back */
 function reaches(it: Things, dt: number): void {
-  if (it.takes === null) return; const t = (it.takes += dt), z = CHILDS + 0.35, out = EDGE + 0.045, bag = top(1, CHILDS) + 0.32, high = floorOf(2) + 0.92, soft = (k: number): number => { const q = Math.min(1, Math.max(0, k)); return q * q * (3 - 2 * q); };
-  const over = soft((t - 0.9) / 0.35) - soft((t - 3) / 0.35), down = soft((t - 1.2) / 0.6) - soft((t - 2.2) / 0.7), y = high + (bag + REACH - high) * down, x = out - 0.42 * (1 - over); it.arm.visible = it.sweets.visible = false;
-  if (t > 0.9 && t < 3.35) shows(it.arm, { x, y, z }); if (t < 3.35) shows(it.sweets, t < 2.2 ? { x: WALL + 0.55 + (out - WALL - 0.55) * soft(t / 0.7), y: bag, z } : { x, y: y - REACH, z }, PI / 2); if (t > 3.4) it.takes = null;
+  if (it.takes === null) return; const t = (it.takes += dt), z = CHILDS + 0.35, high = floorOf(2) + 0.94, bag = high - REACH, soft = (k: number): number => { const q = Math.min(1, Math.max(0, k)); return q * q * (3 - 2 * q); };
+  // (the hand comes out flat over the edge, then the arm drops round it: `lies` is how far it is turned up from hanging)
+  const over = soft((t - 0.9) / 0.4) - soft((t - 3) / 0.4), down = soft((t - 1.25) / 0.6) - soft((t - 2.3) / 0.65), lies = 1.75 * (1 - down), x = EDGE + 0.045 - 0.24 * (1 - down) - 0.7 * (1 - over); it.arm.visible = it.sweets.visible = false;
+  if (t > 0.9 && t < 3.4) { shows(it.arm, { x, y: high, z }); it.arm.rotation.z = lies; }
+  if (t < 3.4) shows(it.sweets, t < 2.25 ? { x: WALL + 0.55 + (EDGE + 0.045 - WALL - 0.55) * soft(t / 0.7), y: bag, z } : { x: x + Math.sin(lies) * REACH, y: high - Math.cos(lies) * REACH, z }, PI / 2); if (t > 3.5) it.takes = null;
 }
 /** the tin, in the hand of whoever has it */
 function held(t: Tools): void {
