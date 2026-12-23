@@ -27,9 +27,8 @@ const zones = import.meta.glob<{ zone?: Ground; zoneNow?: () => Ground }>('../..
 const sheets = import.meta.glob<{ known?: Readonly<Record<string, string | true>> }>('../../src/districts/*/chart.json', { eager: true, import: 'default' }), { book } = new Visit(new City(null), null).quests;
 const least = (id: string): number => { const all = Object.values(sheets[`../../src/districts/${id}/chart.json`]?.known ?? {}); return all.length ? Math.min(...all.map((m) => (m === true ? 1 : book.get(m)!.level))) : 1; };
 const levelsOf = (id: string): number[] => process.env.LEVELS?.split(',').map(Number) ?? [...new Set([least(id), least(id) + 1, 8])];
-/** Known, and being mended (Engine Row's practice yard: in its middle one comes out of the air 1.2 m from him, D23). This list only gets shorter: as long as a district stands here
- *  although it is right, its test is red */
-const KNOWN: readonly string[] = ['engine-row'];
+/** Known, and being mended: district ids, with the reason and the row. This list only gets shorter: as long as a district stands here although it is right, its test is red */
+const KNOWN: readonly string[] = [];
 for (const card of open) (KNOWN.includes(card.id) ? test.fails : test)(`${card.id}: everybody comes, and the contract pays`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = (made.zone ?? made.zoneNow?.())!, faults: string[] = []; let seen = 0; const r = await ring({ level: 8, nav }), { fight } = r;
   for (const c of zone.camps) for (const job of zone.jobs) {
