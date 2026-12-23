@@ -8,10 +8,10 @@ export const save = 'after-mission-6', brings = [KEYS], url = '?m=7&at=book';
 
 /** he plays until `to` begins, or the mission is over ('end') */
 const plays = async (w, to) => {
-  await w.p.evaluate(async (at) => { window.him = (await import(at)).plays(); }, w.brings[KEYS]); let was = '', t = {}, last = 0, n = 0; const there = () => (to === 'end' ? t.over : t.beat === to && t.phase === 'on');
+  await w.p.evaluate(async (at) => { window.him = (await import(at)).plays(); }, w.brings[KEYS]); let was = '', t = {}, last = 0, n = 0, said = ''; const there = () => (to === 'end' ? t.over : t.beat === to && t.phase === 'on');
   for (;;) {
     await w.wait(500); t = (await w.p.evaluate(() => window.him?.told()).catch(() => null)) ?? { gone: true }; if (t.gone) break; const now = `${t.mission} ${t.beat}`;
-    if (now !== was || n - last >= 20) { was = now; last = n; w.say(`   ${now} (${t.phase}): at ${t.at}, health ${t.hp}${t.foes ? `, ${t.foes}` : ''}${t.events.length ? `, ${t.events.join(', ')}` : ''}`); } n++;
+    if (now !== was || n - last >= 20) { was = now; last = n; w.say(`   ${now} (${t.phase}): at ${t.at}, health ${t.hp}${t.foes ? `, ${t.foes}` : ''}${t.events.length ? `, ${t.events.join(', ')}` : ''}`); } if (t.said && t.said !== said) { said = t.said; w.say(`      ${said}`); } n++;
     if (t.broke || t.phase === 'broken' || there()) break; if (w.left() < 25) { w.say('   he is stuck; it says:', await w.words(500)); break; }
   }
   await w.p.evaluate(() => window.him?.stop()).catch(() => {}); return w.check(`by keys to ${to === 'end' ? 'the end' : to}`, there() && !t.broke, `${JSON.stringify(t.took)} ${t.broke ?? ''}`);

@@ -12,7 +12,7 @@ import type { Game, Playing } from '../../pages/one/types';
 interface Look { yaw: number; pitch: number }
 interface Hands { move: { x: number; y: number }; pressed: ReadonlyMap<Action, number>; isHeld(a: Action): boolean }
 interface Page { game: Game | null; playing: Playing | null; veiled: boolean; words: { talking: boolean }; events: { type: string; id?: string }[]; input: { update(t: number): void }; run: { phase: string; beat: { id: string } | null }; mission: { id: string } }
-export interface Told { mission: string; beat: string; phase: string; over: boolean; city: boolean; at: string; hp: number; foes: string; took: Record<string, number>; events: string[]; broke: string | null }
+export interface Told { mission: string; beat: string; phase: string; over: boolean; city: boolean; at: string; hp: number; foes: string; took: Record<string, number>; events: string[]; said: string; broke: string | null }
 
 const KEY: Partial<Record<Action, string>> = { attack: 'KeyC', parry: 'KeyX', jump: 'Space', grapple: 'KeyQ', dodge: 'ShiftLeft', heavy: 'KeyV', interact: 'KeyE' }, ACTS = Object.keys(KEY) as Action[], DT = 1 / 60;
 
@@ -37,7 +37,7 @@ export function plays(): { told(): Told; stop(): void } {
     if (o.words.talking) {
       steer(0, 0); const real = performance.now() / 1000; // (an answer is held by the wall clock)
       if ([...document.querySelectorAll('button')].some((b) => b.getClientRects().length && /Hold/.test(b.innerText))) { picks ||= real; const q = (real - picks) % 5; send('Digit1', q > 1 && q < 4.6); key = t; return; }
-      picks = 0; send('Digit1', false); if (t - key > .7) { key = t; tap('KeyE', t); } return;
+      picks = 0; send('Digit1', false); /* (he reads each line) */ if (t - key > 2.4) { key = t; tap('KeyE', t); } return;
     }
     send('Digit1', false); const { hero, fight } = g, at = hero.pos, to = (p as { to?: { x: number; z: number } | null }).to, use = p.use?.(), own = pad, free = (p.hands ?? 'all') !== 'none', press = (gap = .5): void => { if (t - key > gap) { key = t; tap('KeyE', t); } };
     const go = (x: number, z: number, near = .5): void => { look.yaw = Math.atan2(x - at.x, z - at.z) + Math.PI; look.pitch = -.15; own.to(at, x, z, look, near); }, heap = heapIn(g), ride = rideIn(g);
@@ -57,7 +57,7 @@ export function plays(): { told(): Told; stop(): void } {
     requestAnimationFrame(loop);
   }; loop();
   return {
-    told() { const { run, game: g, mission, events } = one(), p = g?.hero.pos; return { mission: mission.id, beat: run.beat?.id ?? '', phase: run.phase, over: events.some((e) => e.type === 'over'), city: document.body.classList.contains('mmo-on'), at: p ? [p.x, p.y, p.z].map((v) => v.toFixed(1)).join(' ') : '', hp: g ? Math.round(g.fight.fighter.hp) : 0, foes: g?.fight.foes.filter((f) => f.alive).map((f) => `${f.kind.id} ${Math.round(f.hp)}`).join() ?? '', took: Object.fromEntries(Object.entries(took).map(([k, v]) => [k, Math.round(v)])), events: events.filter((e) => ['lost', 'again', 'broken', 'over'].includes(e.type)).map((e) => `${e.type} ${e.id ?? ''}`), broke }; },
+    told() { const { run, game: g, mission, events } = one(), p = g?.hero.pos; return { mission: mission.id, beat: run.beat?.id ?? '', phase: run.phase, /* (then the city has the page, and its own events) */ over: mission.id !== 'm7' || events.some((e) => e.type === 'over'), city: document.body.classList.contains('mmo-on'), at: p ? [p.x, p.y, p.z].map((v) => v.toFixed(1)).join(' ') : '', hp: g ? Math.round(g.fight.fighter.hp) : 0, foes: g?.fight.foes.filter((f) => f.alive).map((f) => `${f.kind.id} ${Math.round(f.hp)}`).join() ?? '', took: Object.fromEntries(Object.entries(took).map(([k, v]) => [k, Math.round(v)])), events: events.filter((e) => ['lost', 'again', 'broken', 'over'].includes(e.type)).map((e) => `${e.type} ${e.id ?? ''}`), said: String((g as unknown as { line?: string | null } | null)?.line ?? ''), broke }; },
     stop() { going = false; letGo(); },
   };
 }
