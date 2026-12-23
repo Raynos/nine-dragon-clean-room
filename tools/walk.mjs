@@ -2,7 +2,7 @@
 // Builders start it on GitHub's machines, eight at once, without waiting here:   node tools/walk-there.mjs kite-roofs [commit] [part,part]
 //
 //   node tools/walk.mjs kite-roofs site [part,part]           here, from the folder with the built game (walk.yml does this)
-//   node tools/walk.mjs --opens kite-roofs game               opens the districts the walk names in that checkout, before it is built. Never in a shared one
+//   node tools/walk.mjs --prepare kite-roofs game             before it is built: opens the walk's districts in that checkout and writes vite.walk.config.ts. Never in a shared one
 //
 // TIME. Without a graphics chip a machine makes 20 to 50 pictures a second, not evenly, and the game slows down under 10. So the page's time is held here:
 // each picture is a sixtieth of a second, and the page goes on by as many as the player waits for. Between two waits the game stands still. So he is as
@@ -12,6 +12,8 @@
 // A WALK exports its parts, [name, most seconds, async (w) => ...], as default. Part one opens the page; one that fails or takes too long doesn't stop the next.
 //   export const save = 'after-mission-6'     a save of tools/saves (without it he is new), with   export const as = { level: 17, coins: 600 }
 //   export const opens = ['kite-roofs']       districts that are still shut and are opened for this walk alone
+//   export const brings = ['tests/one/m14-player.ts']   modules that go into the page with the game, and share its own ones: in a part,
+//                                             await w.p.evaluate(async (at) => { const { player } = await import(at); ... }, w.brings['tests/one/m14-player.ts'])
 //   export const url = '?m=10&at=gate'        another page than the city; export const size = { width, height }
 // What `w` has is below, from `const w`. `w.p` is the Playwright page (its waits and key presses go by the page's time), `w.e` the player of tools/zone/by-keys.mjs.
 // The repo and the log are public: no names, no paths of your own machine.
@@ -25,18 +27,27 @@ import { pathToFileURL } from 'node:url';
 import { NO_PICTURE, WEBGPU, serve } from './built-page.mjs';
 import { eyes } from './zone/by-keys.mjs';
 
-const HERE = import.meta.dirname, words = process.argv.slice(2), opening = words[0] === '--opens'; if (opening) words.shift();
+const HERE = import.meta.dirname, words = process.argv.slice(2), prepares = words[0] === '--prepare'; if (prepares) words.shift();
 const [name, where, only] = words, file = join(HERE, 'walks', `${name}.mjs`);
 if (!name || !where || !existsSync(file)) { console.error(`usage: node tools/walk.mjs <walk> <folder of the built game> [part,part]\nwalks: ${existsSync(join(HERE, 'walks')) ? readdirSync(join(HERE, 'walks')).map((f) => f.replace(/\.mjs$/, '')).join(', ') : 'none'}`); process.exit(2); }
 const walk = await import(pathToFileURL(file).href), PARTS = walk.default;
 
-if (opening) {
+/** the modules it brings, and where they lie in the built game */ const BRINGS = Object.fromEntries((walk.brings ?? []).map((path, i) => [path, `/next/assets/walk-${i}.js`]));
+if (prepares) {
   for (const id of walk.opens ?? []) {
     const card = join(resolve(where), 'src/districts', id, 'card.ts'), text = readFileSync(card, 'utf8');
     if (/^\s*open: true/m.test(text)) { console.log(`${id} is open already`); continue; }
     const now = text.replace(/\bstops: \{/, 'open: true, stops: {'); if (now === text) { console.error(`${id}: no "stops: {" in its card.ts, so it can't be opened`); process.exit(1); }
     writeFileSync(card, now); console.log(`${id} is opened for this walk`);
   }
+  for (const path of Object.keys(BRINGS)) if (!existsSync(join(where, path))) { console.error(`this commit has no ${path}, which the walk brings`); process.exit(1); }
+  // (as parts of the same build they get the page's own modules, not copies of them)
+  writeFileSync(join(where, 'vite.walk.config.ts'), `import config from './vite.pages.config';
+const its = config.build!.rolldownOptions! as { input: Record<string, string>; output: object; preserveEntrySignatures?: string };
+Object.assign(its.input, ${JSON.stringify(Object.fromEntries(Object.keys(BRINGS).map((path, i) => [`walk-${i}`, resolve(where, path)])))});
+${Object.keys(BRINGS).length ? `its.preserveEntrySignatures = 'strict'; Object.assign(its.output, { entryFileNames: (c: { name: string }) => (c.name.startsWith('walk-') ? 'assets/[name].js' : 'assets/[name]-[hash].js') });` : ''}
+export default config;
+`);
   process.exit(0);
 }
 
@@ -95,6 +106,7 @@ const w = {
   /** Playwright's page, and the player who sees only the screen: see, fight, walk, free, tap, hold, turn */ p: null, e: null,
   NORTH: Math.PI, SOUTH: 0, EAST: Math.PI / 2, WEST: -Math.PI / 2,
   say, check, wait,
+  /** the modules of `brings`: the address each has in the page */ brings: BRINGS,
   /** s that this part still has */ left: () => (ends - Date.now()) / 1000,
   /** where he is and how: { ready, x, y, z, st, use, level, coins, xp, hp, men, beat, phase } */
   is: async (den) => (await page?.evaluate(IS, den).catch(() => null)) ?? {},

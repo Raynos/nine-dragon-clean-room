@@ -48,12 +48,12 @@ jobs:
         with:
           node-version: 24
       - run: npm install --silent --prefix "$RUNNER_TEMP/pw" playwright-core@1.66.1
-      - run: node tool/tools/walk.mjs --opens "$WALK" game
+      - run: node tool/tools/walk.mjs --prepare "$WALK" game
         env:
           PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
       - run: pnpm install --frozen-lockfile
         working-directory: game
-      - run: npx vite build --config vite.pages.config.ts --outDir "$GITHUB_WORKSPACE/site/next" --logLevel warn
+      - run: npx vite build --config vite.walk.config.ts --outDir "$GITHUB_WORKSPACE/site/next" --logLevel warn
         working-directory: game
       - run: node tools/films.mjs "$GITHUB_WORKSPACE/site/next/films"
         working-directory: game
