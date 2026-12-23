@@ -26,14 +26,22 @@ function muddy(W: Wardrobe): void {
   const { gear: g, B } = W, s = B.s; for (let v = 0; v < g.verts; v++) { if (g.mat[v] !== MAT.leather && g.mat[v] !== MAT.polish) continue; const y = g.pos[v * 3 + 1] / s; if (y > 0.36) continue; const k = 0.75 * ss(0.13, 0.03, y + 0.025 * Math.sin(g.pos[v * 3] * 90 + g.pos[v * 3 + 2] * 70)); for (let j = 0; j < 3; j++) g.col[v * 4 + j] += (MUD[j] - g.col[v * 4 + j]) * k; }
 }
 
+function dressed(W: Wardrobe): void { madeOf(W, MAT.wool, WOOL, EDGE); watchman(W); muddy(W); }
+/** The cap is cut for the head a body brings. A finished head is slimmer, above all behind: cap, peak and badge are drawn in to its measures, and the crown is a finger lower */
+function drawnIn(W: Wardrobe): void {
+  const { gear: g, B } = W, M = B.rig.m, k = M.hk; for (let v = 0; v < g.verts; v++) { const i = v * 3, y = (g.pos[i + 1] - M.headY) / k; if (y < 0.075) continue; g.pos[i] *= 0.078 / 0.0865; g.pos[i + 2] = (0.0055 + (g.pos[i + 2] / k + 0.006) * (0.0955 / 0.105)) * k; if (y > 0.13) g.pos[i + 1] = M.headY + (0.13 + (y - 0.13) * 0.8) * k; }
+}
+
 export const FOK_BODY: Boss = {
   seed: 1218, params: { sex: 0, age: 66, neck: 0.01, height: 1.72, build: 0.25, muscle: 0.35, shoulders: 0.95, belly: 0.055, skin: 0.4, legRatio: 0, hands: 1.05 },
   outfit: {
     coat: { col: WOOL, trim: EDGE, hem: 0.56, flare: 0.045, sleeve: 1.88, wide: 1.12, collar: 0.012, cuffs: EDGE, sash: null, belt: HIDE }, trousers: LEGS, boots: { col: RUBBER, top: 1.22, sole: 0.026, soleCol: dim(RUBBER, 0.8) },
     bracers: null, scarf: null, hat: null, sword: false, hook: false, cap: { col: INK, band: EDGE, peak: dim(INK, 0.6) }, hair: { col: HAIR, style: 'short', under: true, grey: 0.9 }, buttons: BRASS, held: null,
   },
-  fittings: (W) => { madeOf(W, MAT.wool, WOOL, EDGE); watchman(W); muddy(W); },
+  fittings: dressed,
 };
+/** the same with his cap drawn in to his finished head */
+export const FOK_HEAD_BODY: Boss = { ...FOK_BODY, fittings: (W) => { dressed(W); drawnIn(W); } };
 
 export interface FokThings {
   /** right hand, along y, a third of it below the fist */ stave: THREE.Group;
