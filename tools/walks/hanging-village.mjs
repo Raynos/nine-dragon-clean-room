@@ -11,7 +11,7 @@ const goes = async (w, x, z, near = 0.6, secs = 7) => { const r = await w.e.walk
 /** his line to an iron over him: he looks at it and presses once, and once more if nothing took it */
 const line = async (w, [x, z], floor) => { let v = {}; for (let i = 0; i < 3; i++) { await w.p.evaluate(([a, b]) => { const { hero, cam } = window.one.game; cam.yaw = Math.atan2(a - hero.pos.x, b - hero.pos.z) + Math.PI; }, [x, z]); await w.wait(150); await w.key('KeyQ'); v = await w.until((q) => Math.abs(q.y - floor) < 0.4 && q.st === 'move', 3); if (Math.abs(v.y - floor) < 0.4) return true; w.say('   the line did not take him up:', w.text(v)); } return false; };
 /** up from the third row to the planks at the stair's head: flight after flight, the even ones north */
-const HEAD = [[-175, -123.9], [-174.36, -124.9], [-174.36, -129.6], [-175.99, -129.6], [-175.99, -124], [-174.74, -124], [-174.74, -129.6], [-176.36, -129.6], [-176.36, -124], [-175.5, -122.8], [-175.6, -118.8]];
+const HEAD = [[-175, -123.9], [-174.36, -124.9], [-174.36, -129.6], [-175.99, -129.6], [-175.99, -124], [-174.74, -124], [-174.74, -129.6], [-176.36, -129.6], [-176.36, -124], [-176.1, -123.3], [-176, -122], [-175.7, -118.8]];
 
 export default [
   ['arrive', 170, (w) => w.arrives(`${D}/stop`)],
