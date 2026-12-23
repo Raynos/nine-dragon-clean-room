@@ -22,8 +22,9 @@ const WET = 0.6, DARK: Paint = { scan: 'concrete-dark', tint: [1.1, 1.05, 1], gr
 const WOOD: Paint = { scan: 'wood-planks', tint: [0.8, 0.62, 0.46], grime: 0.7, wet: 0.4 }, TIN: Paint = { scan: 'metal-sheet', tint: [0.42, 0.12, 0.09], wet: 0.8, grime: 0.8 }, RED: Paint = { scan: 'wood-planks', tint: [1.5, 0.09, 0.06], wet: 0.4, grime: 0.4 }, LIT: Paint = { scan: 'plain', tint: [1, 0.86, 0.62], glow: 1 }, SHEET: Paint = { scan: 'plaster-mossy', tint: [0.36, 0.42, 0.34], wet: 0.35, grime: 0.8 };
 const PAPERS: readonly Paint[] = ([['plaster-pink', 1.15, 0.86, 0.76], ['plaster-teal', 0.8, 1.05, 0.95], ['plaster-mossy', 1.1, 1.05, 0.8], ['concrete-plain', 1.25, 1.1, 0.82], ['tile-white', 0.85, 0.95, 0.95], ['plaster-pink', 1, 0.62, 0.5], ['plaster-teal', 0.62, 0.8, 1.05]] as const).map(([scan, a, b, c]) => ({ scan, tint: [a, b, c], grime: 0.6 }));
 
-/** Where they cleared it away: from this x to that one everything beyond z. The rail steps inwards towards the north, and so does the cut: about 2 m stay free before it */
-const CUTS = [{ x0: 3.75, x1: 11.75, z: 14.75 }, { x0: -4.25, x1: 3.75, z: 12.75 }, { x0: -12.25, x1: -4.25, z: 11.75 }, { x0: -26, x1: -12.25, z: 9.75 }] as const;
+/** Where they cleared it away: from this x to that one everything beyond z. The rail steps inwards towards the north, and so does the cut, 2 m before each step of the rail, or he
+ *  could not get round its corners: about 2 m stay free before it */
+const CUTS = [{ x0: 5.75, x1: 11.75, z: 14.75 }, { x0: -2.25, x1: 5.75, z: 12.75 }, { x0: -10.25, x1: -2.25, z: 11.75 }, { x0: -26, x1: -10.25, z: 9.75 }] as const;
 const till = (x: number): number => CUTS.find((c) => x > c.x0 && x < c.x1)?.z ?? Infinity;
 /** The way they cleared to the lane, which has no other way out: from the rail along the next house's slanting wall (from x -19.05, z 4.57 to x -16, z -9.39), and the
  *  lane itself, that begins behind the theatre and runs off to the north. How far a place is from it (m), below 0 in it */
@@ -162,7 +163,9 @@ export const fallen = (): { draw(b: Block): void; solids: Solid[]; begin(game: G
       treads.forEach((t, i) => { s.at([t.x, t.y, t.z], 0, () => s.box([-t.hx, -t.hy, -t.hz], [t.hx, t.hy, t.hz], i % 4 === 1 ? OLD : WOOD, { bevel: 0.015, shift: i }), new Quaternion(t.q.x, t.q.y, t.q.z, t.q.w)); });
       lamps = s.lamps.slice(from);
     },
-    solids: [...treads.map(({ q, ...t }): Solid => ({ ...t, rot: q, tone: 'floor' })), ...BOARDS.map(({ x, y, z, wide, deep }) => box(x - wide / 2, x + wide / 2, y - 0.12, y, z - deep / 2, z + deep / 2, 'floor')), ...inside()],
+    solids: [...treads.map(({ q, ...t }): Solid => ({ ...t, rot: q, tone: 'floor' })), ...BOARDS.map(({ x, y, z, wide, deep }) => box(x - wide / 2, x + wide / 2, y - 0.12, y, z - deep / 2, z + deep / 2, 'floor')), ...inside(),
+      // (the theatre's raft was the floor of the way to the lane too, and it is gone with the theatre)
+      box(-20, 12, -0.5, 0, -12.6, 9.6, 'floor')],
     begin(game) {
       const { phys } = game.fight, body = phys.addStatic([], ground()), { mesh, time } = steamMesh(DUST, lamps, (noise ??= bakeNoise())); game.scene.add(mesh);
       return { draw(dt) { time.value += dt * 0.6; }, stop() { phys.world.removeRigidBody(body); game.scene.remove(mesh); mesh.geometry.dispose(); (mesh.material as { dispose(): void }).dispose(); } };

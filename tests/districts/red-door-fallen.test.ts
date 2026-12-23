@@ -14,7 +14,7 @@ const under = (x: number, z: number, up = 14): number => { const [a, y, b] = spo
 beforeAll(async () => { phys = await Physics.create(); const [x, y, z] = spot(11, 0); phys.addStatic([{ x, y: y - 0.5, z, hx: 60, hy: 0.5, hz: 60 }]); phys.addStatic(solids, ground()); phys.step(); });
 
 it('leaves two metres free along the rail, from the south to the north', () => {
-  for (const [x, z] of [[20, 16], [14, 16.8], [8, 16.6], [8, 15.2], [0, 15], [0, 13.2], [-8, 13.2], [-8, 12.1], [-14, 11.8], [-14, 10.1], [-17, 10.4]] as const) expect(Math.abs(under(x, z)), `${x} ${z}`).toBeLessThan(0.12);
+  for (const [x, z] of [[20, 16], [14, 16.8], [8, 16.6], [8, 15.2], [0, 15], [0, 13.2], [-8, 13.2], [-8, 12.1], [-14, 11.8], [-14, 10.1], [-17, 10.4], /* and at the rail's corners, where it steps inwards */ [5.2, 13.8], [4.3, 13.8], [-2.8, 12.9], [-3.7, 12.9], [-10.8, 11], [-11.7, 11]] as const) expect(Math.abs(under(x, z)), `${x} ${z}`).toBeLessThan(0.12);
 });
 it('goes up by the treads, never higher than a step at once, to the boards on the top', () => {
   let was = 0; for (let z = 16.6; z > -0.2; z -= 0.1) { const y = under(13.5, z); expect(y - was, `at ${z.toFixed(1)}`).toBeLessThan(0.5); was = Math.max(y, was - 0.5); } expect(was).toBeGreaterThan(8);
