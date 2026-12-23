@@ -15,6 +15,7 @@ import type { Input } from '../core/input';
 import type { Page } from '../menu/data';
 import type { Mark, Mmo, Task } from '../mmo/state';
 import type { Clock } from './clock';
+import { comes } from './comes';
 import type { Ground } from './grounds';
 import type { Haul } from './haul';
 import type { Visit } from './visit';
@@ -60,7 +61,7 @@ export interface Part { id: string; /** left out: everywhere */ places?: readonl
 const FOOT = { walks: 3, step: 2 } as const;
 const files = import.meta.glob<{ default: Part | undefined }>('./open/*.ts');
 export const partsOf = async (): Promise<Part[]> => (await Promise.all(Object.entries(files).sort(([a], [b]) => a.localeCompare(b)).map(async ([path, get]) => {
-  try { const { default: p } = await get(); if (p?.begin) return p; throw new Error('no part is its default export'); } catch (e) { console.warn(`the city goes on without ${path}:`, e); return null; }
+  try { const { default: p } = await comes(get); if (p?.begin) return p; throw new Error('no part is its default export'); } catch (e) { console.warn(`the city goes on without ${path}:`, e); return null; }
 }))).filter((p) => p !== null);
 
 interface One { part: Part; run: Running; marks: readonly Mark[]; tasks: readonly Task[]; offers: readonly Offer[]; middle: Vec | null; out: boolean; /** the district it runs for; null: the place itself */ of: Ground | null }

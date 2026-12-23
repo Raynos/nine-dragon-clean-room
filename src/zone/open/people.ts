@@ -11,6 +11,7 @@ import { Crowd, type Ball } from '../../town/crowd';
 import type { Part, Zone } from '../open';
 import { away, CARDS, NEAR, type Card } from '../city/district';
 import { onPhone, stands, weather } from '../city/now';
+import { comes as again } from '../comes';
 import { folkOf, guestsIn, LampsHeld, planOf, sharedOf, type Own, type People, poseAt, street } from '../people';
 
 /** a fighter is run from as if he were so wide (m); who comes or goes by the hour does it so far off (m), or where he does not look; feet are set on the steps up to here (m) */
@@ -57,7 +58,7 @@ export default {
     };
     if (o.ground.people) await live(o.ground.people, o.place);
     /** a district whose list cannot be read stays empty, and the rest goes on */
-    const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) if (away(game.hero.pos, coming[i]!.c.box) < NEAR) { const [{ c, get }] = coming.splice(i, 1) as [(typeof coming)[number]]; void get().then((p) => live(p, c.id, c)).catch((e: unknown) => { console.warn(`nobody lives in ${c.id}:`, e); }); } };
+    const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) if (away(game.hero.pos, coming[i]!.c.box) < NEAR) { const [{ c, get }] = coming.splice(i, 1) as [(typeof coming)[number]]; void again(get).then((p) => live(p, c.id, c)).catch((e: unknown) => { console.warn(`nobody lives in ${c.id}:`, e); }); } };
     /** by the hour, and never before his eyes */
     const isHere = (p: Live, h: Own): boolean => {
       const { id } = p.who, now = here.get(id), due = (!h.hours || clock.between(h.hours[0], h.hours[1])) && (!h.beaten || o.visit.city.campBack(...h.beaten) > 0) && !h.off?.some((e) => e === street.event || e === street.soon); if (now === undefined) { here.set(id, due); return due; }

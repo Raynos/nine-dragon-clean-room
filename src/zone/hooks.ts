@@ -3,6 +3,7 @@
 // rule's away (`without`: no iron whose ring is in one of these boxes). src/zone/open/hooks.ts draws them and lets his line take them.
 import type { Anchor } from '../core/hook';
 import type { Box } from './city/district';
+import { comes } from './comes';
 
 /** the ring, the way he is carried on over it (degrees, 0 to +z, 90 to +x), and the floor he lands on */
 export interface Hook { id: string; at: readonly [x: number, y: number, z: number]; turn: number; floor: number; /** m from the ring to where he stands */ in?: number; /** it hangs on a chain from what is over it (a rib, a bridge, a beam), and is not bolted to an edge: how long the chain is (m), `true`: 1.6 */ hangs?: number | true; /** what it hangs on falls in this mission (`after` on the district's card): whoever has done it finds none */ until?: string }
@@ -19,7 +20,7 @@ export async function ownHooks(files: Readonly<Record<string, () => Promise<OwnH
   const without = (what: string, e: unknown): void => console.warn(`the city goes on without the ${what}:`, e);
   return (await Promise.all(Object.entries(files).map(async ([path, get]) => {
     const id = path.split('/').at(-2)!; try {
-      const { hooks = [], without: off } = await get(); return [[id, { ...(off ? { without: off } : {}), hooks: hooks.filter((h) => { try { const { x, y, z, land } = anchorOf(h, id); if (![x, y, z, land.x, land.y, land.z].every(Number.isFinite)) throw new Error('its place is no number'); return true; } catch (e) { without(`iron ${h?.id} of ${id}`, e); return false; } }) }] as const];
+      const { hooks = [], without: off } = await comes(get); return [[id, { ...(off ? { without: off } : {}), hooks: hooks.filter((h) => { try { const { x, y, z, land } = anchorOf(h, id); if (![x, y, z, land.x, land.y, land.z].every(Number.isFinite)) throw new Error('its place is no number'); return true; } catch (e) { without(`iron ${h?.id} of ${id}`, e); return false; } }) }] as const];
     } catch (e) { without(`irons of ${id}`, e); return []; }
   }))).flat();
 }

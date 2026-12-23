@@ -2,6 +2,7 @@
 // over their heads have them to give; he takes as many as he likes and follows one, and each goes on where he left it.
 import type { Mark, Quest } from '../../mmo/state';
 import type { Vec } from '../../core/hook';
+import { comes } from '../comes';
 import type { Part } from '../open';
 import { street } from '../people';
 import { Run } from '../stories/run';
@@ -19,7 +20,7 @@ export default {
     const next = async (): Promise<void> => {
       if (makes) return; makes = true; for (const run of [...later]) if (run.wanted && !over) { later.splice(later.indexOf(run), 1); try { await run.begin(); if (over) run.end(); else runs.push(run); } catch (e) { run.end(); /* (he has gone while its people were made: there is nobody to miss it) */ if (!over) without(run.quest.id, e); } } makes = false;
     };
-    void (async () => { for (const [path, get] of mine) try { const { story } = await get(); /* (he may have left while it was loading: whoever is made now, nobody ends) */ if (over) return; if ((story.untried && !ALL) || (story.inside !== undefined && story.inside !== !!o.inside)) continue; later.push(new Run(o, story)); } catch (e) { without(path, e); } await next(); })();
+    void (async () => { for (const [path, get] of mine) try { const { story } = await comes(get); /* (he may have left while it was loading: whoever is made now, nobody ends) */ if (over) return; if ((story.untried && !ALL) || (story.inside !== undefined && story.inside !== !!o.inside)) continue; later.push(new Run(o, story)); } catch (e) { without(path, e); } await next(); })();
     // (in the big city it stands over the head of whoever says it: open/news.ts. Elsewhere whoever is nearest says it, if they are near enough to be heard: src/talk/mission.ts, Street)
     let near = Infinity, asks = 0; const passes = { draw() {}, stop() {}, nearest: () => near }, { game } = o; game.extras.add(passes);
     // (a district's own part runs beside the city's: each takes back only what it has written itself)

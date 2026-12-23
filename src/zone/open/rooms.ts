@@ -18,6 +18,7 @@ import { plain } from '../../look/things/make';
 import type { Shape } from '../../look/parts/shape';
 import { away, CARDS, NEAR } from '../city/district';
 import { indoors, stands } from '../city/now';
+import { comes as again } from '../comes';
 import type { Offer, Part, Running, Zone } from '../open';
 import type { Anchor } from '../../core/hook';
 import { brings } from '../people';
@@ -135,7 +136,7 @@ export default {
       o.offers([{ id: 'out of the room', at: placeIn(c, 0, c.size[1] / 2 - 0.3), reach: 1.2, word: 'Go out', always: true, press: () => { out(c); } }, ...left.map((d): Offer => ({ id: `room ${d.id}`, at: placeIn(c, ...d.at), reach: 1.2, word: d.word, press: () => { does(w, d); } }))]);
     };
     /** the rooms of a district he comes near to */
-    const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) { const c = coming[i]!; if (away(hero.pos, c.box) > NEAR) continue; coming.splice(i, 1); void files[`../../districts/${c.id}/indoors.ts`]!().then((all) => { if (over) return; for (const card of all) { if (card.shut && !BUILDERS) continue; const { at: [x, y, z], out: turn } = card.door; doors.push({ of: c.id, card, sign: signs.add(sign, { x: x + Math.sin(turn) * 0.05 + Math.cos(turn) * BESIDE, y: y + 1.35, z: z + Math.cos(turn) * 0.05 - Math.sin(turn) * BESIDE }, turn) }); } if (!room) offers(); }).catch((e: unknown) => { console.warn(`no rooms in ${c.id}:`, e); }); } };
+    const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) { const c = coming[i]!; if (away(hero.pos, c.box) > NEAR) continue; coming.splice(i, 1); void again(files[`../../districts/${c.id}/indoors.ts`]!).then((all) => { if (over) return; for (const card of all) { if (card.shut && !BUILDERS) continue; const { at: [x, y, z], out: turn } = card.door; doors.push({ of: c.id, card, sign: signs.add(sign, { x: x + Math.sin(turn) * 0.05 + Math.cos(turn) * BESIDE, y: y + 1.35, z: z + Math.cos(turn) * 0.05 - Math.sin(turn) * BESIDE }, turn) }); } if (!room) offers(); }).catch((e: unknown) => { console.warn(`no rooms in ${c.id}:`, e); }); } };
     const run: Running = {
       tick(dt) {
         /* (he fell, stood up elsewhere, or a journey has taken him) */ if (room && !busy && !holds(room.card, hero.pos, 0.6)) { leaves(); offers(); }

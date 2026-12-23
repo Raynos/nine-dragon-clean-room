@@ -7,9 +7,7 @@ import { FAR, NEAR } from './district';
 
 /** s after the last try */
 const AFTER = [2, 5, 15];
-/** what Chrome, Firefox, Safari and the build's own loader say when a script or its style does not come */
-const GONE = /dynamically imported module|importing a module|unable to preload/i;
-export const didNotCome = (e: unknown): boolean => GONE.test(e instanceof Error ? e.message : String(e));
+export { didNotCome } from '../comes';
 
 export class Again {
   private readonly all = new Map<string, { tries: number; at: number; /** he has been far from it since the last of the three */ away: boolean }>();
