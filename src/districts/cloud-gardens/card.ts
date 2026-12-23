@@ -16,7 +16,10 @@ import { BRIDGE, GARDEN, Y } from './where';
 const spot = (x: number, z: number, degrees: number, y: number = Y): { at: { x: number; y: number; z: number }; facing: number } => ({ at: { x, y: y + .05, z }, facing: degrees * Math.PI / 180 });
 export const card: Card = {
   id: 'cloud-gardens', number: 20, name: 'Cloud Gardens',
-  box: { min: { x: 205, y: 394, z: -146 }, max: { x: 246, y: 432, z: -113 } },
+  // (from under the garden's slab up: the street below the bridge is Kite Roofs')
+  box: { min: { x: 205, y: 410.5, z: -146 }, max: { x: 246, y: 432, z: -113 } },
+  // the red bridge, which lies in Kite Roofs' box: whoever stands on it is here already
+  floor: [[168.4, -127], [206, -127], [206, -120.6], [168.4, -120.6]],
   // the city's plain paving, tea house, stair and landing under what is drawn here. They stay solid
   covers: [{ min: { x: 205.8, y: 411.35, z: -144 }, max: { x: 236.2, y: 423, z: -115 } }],
   // its painted lawns lie a hand higher than the floor, and its lanterns stand where the round gate is

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, vi } from 'vitest';
 import { card } from '../../src/districts/cloud-gardens/card';
-import { settle } from '../../src/zone/city/district';
+import { settle, whose } from '../../src/zone/city/district';
 import { grown, shapes, solidsOf } from '../../src/districts/cloud-gardens/shapes';
 import { FLOORS, GARDEN, RILL, TEA, TOP, Y, within } from '../../src/districts/cloud-gardens/where';
 import { people } from '../../src/districts/cloud-gardens/people';
@@ -75,6 +75,9 @@ test('every railing up on the landings is solid, and the stair and the footbridg
 });
 test('the water of the channel lies over the city\'s own slab, between its stone lips', () => {
   expect(RILL.y).toBeGreaterThan(Y + .015); expect(RILL.y).toBeLessThan(Y + .05);
+});
+test('the red bridge has this district\'s name, and the street under it has not', () => {
+  for (const x of [169, 180, 200, 205.8, 212]) expect(whose({ x, y: 412.1, z: -123.8 }, null)?.id, `${x}`).toBe('cloud-gardens'); expect(whose({ x: 180, y: 395.2, z: -123.8 }, 'cloud-gardens')?.id).toBe('kite-roofs');
 });
 test('he can come in at all: the gate is shut, so the map knows the stop from a mission on', () => {
   expect(Object.keys(chart.known)).toEqual(Object.keys(card.stops ?? {})); for (const name of Object.keys(card.stops ?? {})) expect(card.spots[name], name).toBeDefined();
