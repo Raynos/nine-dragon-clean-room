@@ -16,9 +16,9 @@ const rim = (z: number): (readonly [number, number])[] => SLICES.flatMap((n) => 
 export const card: Card = {
   id: 'letter-walk', partOf: 'new-tower', number: 21, name: 'The New Tower',
   box: { min: { x: Math.min(...walk.map((b) => b.min.x)), y: UP - 6, z: Math.min(...walk.map((b) => b.min.z)) }, max: { x: Math.max(...walk.map((b) => b.max.x)), y: UP + 12, z: Math.max(...walk.map((b) => b.max.z)) } },
-  walk, floor: [...rim(WIDE + .2), ...rim(-5).reverse()], ways: [],
+  walk, floor: [...rim(WIDE + .2), ...rim(-5).reverse()], ways: [], stops: { stop: 'The letter walk' },
   spots: {
-    rise: spot(17, 1, 3, -90), stop: spot(17, -2.2, 2.6, -90), view: spot(21, -.6, 5.2, 0), yard: spot(LAST, 1, 3, 90),
+    rise: spot(17, 1, 3, -90), stop: spot(17, -2.2, 3.3, -90), view: spot(21, -.6, 5.2, 0), yard: spot(LAST, 1, 3, 90),
     tea: spot(TEA, .4, TEA_AT + .75, 180), 'tea-keeper': spot(TEA, .4, TEA_AT - .95, 0), letters: spot(ROOM, -.35, -1.25, 180), 'letters-keeper': spot(ROOM, -.35, -3.1, 0),
   },
 };
