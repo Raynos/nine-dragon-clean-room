@@ -18,6 +18,7 @@ export class Few extends THREE.BufferAttribute {
   override getX(i: number): number { return this.of(i, 0); }
   override getY(i: number): number { return this.of(i, 1); }
   override getZ(i: number): number { return this.of(i, 2); }
+  /** the points that move, one after the other */ each(f: (i: number, x: number, y: number, z: number) => void): void { const { at, array: a } = this; for (let k = 0; k < at.length; k++) f(at[k]!, a[k * 3]!, a[k * 3 + 1]!, a[k * 3 + 2]!); }
   /** nobody changes it, so a copy is the same one */
   override clone(): this { return this; }
 }
