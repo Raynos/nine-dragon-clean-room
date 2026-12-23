@@ -8,7 +8,7 @@ import { BRIDGE, Y } from './where';
 export const SPAN = { x0: 166.7, x1: 205.9, first: 169.6, step: 4.567, frames: 8 } as const;
 /** the stair from the roofs below comes up at the bridge's lower z, between these two */
 export const STAIR_HEAD = { from: 170.5, to: 172.3 } as const;
-const RED = painted([.36, .035, .02], { wet: .5 }), DEEP = painted([.2, .02, .014], { wet: .5 }), PLANKS: Paint = { scan: 'wood-planks', tint: [1.15, .82, .62], wet: .35, grime: .4 }, PAPER = plain([1, .8, .52], { glow: .24 }), CAP = plain([.62, .43, .16], { metal: 1, wet: .7 });
+const RED = painted([.66, .06, .035], { wet: .5, grime: .25 }), DEEP = painted([.36, .035, .022], { wet: .5, grime: .3 }), PLANKS: Paint = { scan: 'wood-planks', tint: [1.15, .82, .62], wet: .35, grime: .4 }, PAPER = plain([1, .6, .28], { glow: .6 }), CAP = plain([.62, .43, .16], { metal: 1, wet: .7 });
 export function redBridge(s: Shape): void {
   const { x0, x1, first, step, frames } = SPAN, half = BRIDGE.wide / 2, long = x1 - x0;
   s.at([x0, Y, BRIDGE.z], 0, () => {
