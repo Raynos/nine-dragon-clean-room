@@ -51,7 +51,7 @@ describe('a save that is on the disk', () => {
   });
   it('nobody goes round it: browser() is the one way to the plain store, and it waits first', () => {
     // (settings and the log of a talk are no saves; the last is the old game's)
-    const may = ['src/zone/saves.ts', 'src/ui/settings.ts', 'pages/talk/page.ts', 'src/game/save.ts'];
+    const may = ['src/zone/saves.ts', 'src/ui/settings.ts', 'src/game/save.ts'];
     const round = (files: Record<string, string>): string[] => Object.entries(files).filter(([f, text]) => !may.includes(f) && /\blocalStorage\b/.test(text)).map(([f]) => f);
     expect(round({ 'pages/bad/page.ts': 'new Visit(new City(localStorage), localStorage)', 'src/zone/saves.ts': 'globalThis.localStorage' })).toEqual(['pages/bad/page.ts']);
     const files = ['src', 'pages'].flatMap((d) => readdirSync(d, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts')).map((f) => `${d}/${f}`));

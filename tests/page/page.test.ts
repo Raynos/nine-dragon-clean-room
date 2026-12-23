@@ -22,9 +22,9 @@ async function stand(b: Built): Promise<Place> {
 }
 
 describe('the page', () => {
-  it('has none of the old city or story in it', () => { expect(oldOnes('pages/walk/page.ts')).toEqual([]); });
+  it('has none of the old city or story in it', () => { expect(oldOnes('pages/one/page.ts')).toEqual([]); });
   it('and the check follows every import; the old folders are gone, and stay so', () => {
-    expect(pulledIn('pages/walk/page.ts').size).toBeGreaterThan(40);
+    expect(pulledIn('pages/one/page.ts').size).toBeGreaterThan(40);
     expect(Object.keys(import.meta.glob('../../src/{city,world,cityscape,places,chapter}/**/*.ts'))).toEqual([]);
   });
 });

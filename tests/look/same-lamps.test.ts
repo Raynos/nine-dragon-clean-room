@@ -9,25 +9,19 @@ const ROOT = resolve(import.meta.dirname, '../..');
  *  first picture, with intensity 0, and is never added, removed or made invisible later. Only when that is so, it goes into this list. `late`: comes in later, still to be mended */
 const LAMPS: Readonly<Record<string, number | { late: number }>> = {
   'src/drains/flame.ts': 1,
-  'src/drains/page.ts': 4,
   'src/dungeons/wash-house/lanterns.ts': 1, // four, one for each quarter of the room: there from the first picture, dark until somebody sets a lantern down
   'src/dungeons/drains/air.ts': 1, // one for each of two gangs, at a man's belt: dark from the first picture until he comes
   'src/dungeons/drains/water.ts': 1, // red, before the water comes: dark from the first picture
   'src/faces/light.ts': 2,
-  'src/film/first-frame.ts': 1,
-  'src/film/main.ts': 2,
-  'src/foes/plain/page.ts': 3,
   'src/kit/apart-view.ts': 1,
   'src/kit/bouts/heap.ts': 1,
   'src/kit/box-view.ts': 1,
   'src/kit/hush-view.ts': 1,
   'src/kit/stand-view.ts': 1,
-  'src/life/stage.ts': 2,
   'src/look/lamps.ts': 1,
   'src/look/light/hour-light.ts': 1,
   'src/look/light/one.ts': 1,
   'src/look/stand/light.ts': 4,
-  'src/move/grey.ts': 2,
   'src/one/m10/gate.ts': 1, // dark: from the first picture
   'src/one/m10/lo-view.ts': 1,
   'src/one/m11/drains.ts': 1, // dark: from the first picture
@@ -53,15 +47,9 @@ const LAMPS: Readonly<Record<string, number | { late: number }>> = {
   'src/one/m9/room.ts': 1,
   'src/page/draw.ts': 2,
   'src/rides/cable-look.ts': 2,
-  'src/rides/page.ts': 5,
-  'src/rides/six-page.ts': 4,
-  'src/rides/six-view.ts': 4,
-  'src/rides/stage.ts': 4,
   'src/rides/train-view.ts': 1,
   'src/screens/one.ts': 1,
-  'src/side/draw.ts': 1,
   'src/yard/contact.ts': 1,
-  'src/yard/stage.ts': 3,
 };
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? files(join(dir, f.name)) : f.name.endsWith('.ts') ? [join(dir, f.name)] : []));
 

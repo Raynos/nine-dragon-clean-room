@@ -33,7 +33,7 @@ it('a storey comes in by itself, its plain block goes, and all is as before when
 
 it('he walks in from the lane, up the stairs to a back room on the top storey and out again, and nothing ever waits', async () => {
   const built = await ground.make(), cells = new Cells(built), place = new Place(await Physics.create()); for (const id of cells.ids) place.addCell(id, cells.solid(id)); place.phys.step(); place.phys.refreshQueries();
-  const f = readFileSync('pages/walk/ways/houses.ways'), ways = new Ways(f.buffer.slice(f.byteOffset, f.byteOffset + f.length) as ArrayBuffer), nav = new TileNav(); for (const id of ways.ids) nav.put(id, ways.tile(id)!);
+  const f = readFileSync('tests/page/houses.ways'), ways = new Ways(f.buffer.slice(f.byteOffset, f.byteOffset + f.length) as ArrayBuffer), nav = new TileNav(); for (const id of ways.ids) nav.put(id, ways.tile(id)!);
   const s = new RoomStream(place.phys, built.rooms!), lane = { x: 0, y: 200, z: 0 }, top = { x: 4, y: 200 + 7 * 3.6, z: -19 }, bot = new Bot(place, { ...lane, y: 200.05 }); let late = 0; for (let n = 0; n < 40; n++) s.tick(bot.hero.pos);
   for (const [from, to] of [[lane, top], [top, lane]]) {
     const way = nav.path(from, to, Infinity)!; expect(way).not.toBeNull(); let i = 0;

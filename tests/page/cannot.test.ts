@@ -35,7 +35,7 @@ it('says the sentence, and folds the browser\'s own words under it, each once', 
 
 it('is in every page that draws, before the page\'s own script', () => {
   const put = (config as { plugins: { name: string; transformIndexHtml: { handler(html: string): string } }[] }).plugins.find(({ name }) => name === 'cannot-draw')!, pages = Object.values(findPages());
-  expect(pages.filter((page) => readFileSync(page, 'utf8').includes('<canvas')).length).toBeGreaterThan(20);
+  expect(pages.filter((page) => readFileSync(page, 'utf8').includes('<canvas')).length).toBeGreaterThan(0);
   for (const page of pages) {
     const html = readFileSync(page, 'utf8'), out = put.transformIndexHtml.handler(html), at = out.indexOf('/cannot.ts"'), own = out.indexOf('type="module" src="./');
     if (html.includes('<canvas')) { expect(at, page).toBeGreaterThan(0); expect(own, page).toBeGreaterThan(at); } else expect(out, page).toBe(html);

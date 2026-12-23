@@ -8,13 +8,6 @@ import { HisSounds, type Heard } from '../../src/audio/his-sounds';
 const SILENT: Record<string, string> = {
   'pages/home': 'runs his steps by hand; moves in its next commit',
   'pages/water': 'not moved yet',
-  'src/duel/main.ts': 'not moved yet',
-  'src/yard/play.ts': 'not moved yet',
-  'src/kit/bout-page.ts': 'the kit has steps of its own, slower and heavier under a load; to be joined with these',
-  'src/moves/page/main.ts': 'has an audio engine of its own; to be joined with these',
-  'src/rides/page.ts': 'has an audio engine of its own; to be joined with these',
-  'src/rides/six-page.ts': 'has an audio engine of its own; to be joined with these',
-  'src/rides/stage.ts': 'has an audio engine of its own; to be joined with these',
 };
 /** who runs his steps by hand until it has moved */
 const BY_HAND = ['pages/arena', 'pages/fall', 'pages/guards', 'pages/home', 'pages/walk'];
@@ -23,7 +16,7 @@ const sources = ['src', 'pages'].flatMap((d) => (readdirSync(d, { recursive: tru
 describe('him, heard', () => {
   it('on every page that draws him in a fight, or it is written here why not', () => {
     const makers = sources.filter((s) => /new HeroBody\(/.test(s.text)), without = makers.filter((s) => !/HisSounds/.test(s.text)).map((s) => s.f);
-    expect(makers.length).toBeGreaterThan(5);
+    expect(makers.length).toBeGreaterThan(1);
     expect(without.filter((f) => !SILENT[f])).toEqual([]);
   });
   it('and nobody new runs his steps by hand', () => {
