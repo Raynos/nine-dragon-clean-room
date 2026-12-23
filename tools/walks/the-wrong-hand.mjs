@@ -1,6 +1,6 @@
 // The Wrong Hand, in the Hanging Village, by the keys and whole, once with each answer: the three lessons on the training deck, the bout with the left hand or
 // the last talk, the pay, and who is there a week later. By script: the missions before it are done, where a part begins, and what the lessons' own rules
-// call wise (src/side/games/lesson.ts: a person sees the same from Jun's lean, his white knuckles and his eyes). All that he does is done by the keys.
+// call wise (the tap is the street's own button, E; src/side/games/lesson.ts: a person sees the same from Jun's lean, his white knuckles and his eyes). All that he does is done by the keys.
 export const save = 'after-mission-6', as = { level: 15, coins: 400 }, url = '?city=city&stories=all', brings = ['src/side/games/lesson.ts'];
 const ID = 'the-wrong-hand', DECK = { x: -169.86, y: 362.53, z: -137.4 }, KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
 const now = (w) => w.p.evaluate((id) => {
@@ -22,7 +22,7 @@ const lesson = async (w, step, secs = 75) => {
   let last = null, struck = 0; for (const end = Date.now() + secs * 1000; Date.now() < end;) {
     const v = await now(w); if (v.step !== step) break; const k = await wise(w); if (!k) { await holds(new Set()); await w.wait(100); continue; } last = k; const want = new Set();
     if (k.to && Math.hypot(k.to.x - k.x, k.to.z - k.z) > 0.25) { const a = Math.atan2(k.to.x - k.x, k.to.z - k.z) - k.yaw, f = Math.cos(a), r = -Math.sin(a); if (f > 0.38) want.add('KeyW'); if (f < -0.38) want.add('KeyS'); if (r > 0.38) want.add('KeyD'); if (r < -0.38) want.add('KeyA'); }
-    await holds(want); if (k.press && Date.now() - struck > 500) { struck = Date.now(); await w.key('KeyC', 50); } else await w.wait(40);
+    await holds(want); if (k.press && Date.now() - struck > 500) { struck = Date.now(); await w.key('KeyE', 50); } else await w.wait(40);
   }
   await holds(new Set()); const v = await until(w, (x) => x.step !== step, 4); return w.check(`the lesson "${step}" goes on to its end`, v.step !== step, `${last ? `${last.n} times right, ${last.tries} wrong; ` : 'it never began; '}${said(v)}`);
 };
