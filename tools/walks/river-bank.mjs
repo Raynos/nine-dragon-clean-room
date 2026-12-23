@@ -3,7 +3,7 @@
 export const save = 'after-mission-6', as = { level: 10, coins: 100 }, opens = ['river-bank'];
 const Y = 64.1;
 /** the middle of the way (WAY in src/districts/river-bank/plan.ts), every other corner */
-const WAY = [[-43.8, -64], [-47.8, -56], [-51.8, -46], [-51.6, -36], [-54.6, -28.4], [-54.2, -21], [-50.4, -15], [-49.9, -4], [-50.4, 8], [-49.8, 19], [-49.2, 28], [-51, 35], [-55.2, 40.4], [-55, 47], [-53.4, 54], [-52.6, 63], [-51.7, 71], [-51.4, 78.5], [-48.6, 88], [-45.7, 98], [-43.6, 104.4]];
+const WAY = [[-43.8, -64], [-47.8, -56], [-51.8, -46], [-51.6, -36], [-52, -33.3, .5], [-53.6, -32.2, .5], [-55.4, -28], [-54.2, -21], [-50.4, -15], [-49.9, -4], [-50.4, 8], [-49.8, 19], [-49.2, 28], [-51, 35], [-55.2, 40.4], [-55, 47], [-53.4, 54], [-52.6, 63], [-51.7, 71], [-51.4, 78.5], [-48.6, 88], [-45.7, 98], [-43.6, 104.4]];
 const go = async (w, what, way, y) => { for (const [i, [x, z, near = .7]] of way.entries()) { await w.e.walk(x, z, near, 14, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .6 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; ${w.text(v)}`); } const v = await w.is(); return w.check(what, y === undefined || Math.abs(v.y - y) < .4, w.text(v)); };
 /** through the workshop: from the foot of its steps up to its deck, and out into the street */
 const PASSAGE = [[-43.2, 107.3], [-46.4, 107.6], [-51, 108.2], [-56.5, 108.8]];

@@ -15,7 +15,7 @@ export const people: People = {
     { id: 'rests', at: at(...SEATS[2]!), facing: WEST - .2, does: 'fan', role: 'sitter', seat: .42, voice: 'porter' },
   ],
   rounds: [
-    { id: 'fish', along: [at(-44.4, -62), at(-48.6, -54), at(-52.3, -45), at(-51.8, -36.5), at(-54.9, -28), at(-54.2, -21), at(-49.9, -14)], pace: 1, carries: 'crate', stops: [{ at: 0, secs: 8 }, { at: 6, secs: 6 }] },
+    { id: 'fish', along: [at(-44.4, -62), at(-48.6, -54), at(-52.3, -45), at(-51.7, -36), at(-52, -33.3), at(-53.6, -32.2), at(-55.5, -28), at(-54.2, -21), at(-49.9, -14)], pace: 1, carries: 'crate', stops: [{ at: 0, secs: 8 }, { at: 8, secs: 6 }] },
     { id: 'bars', along: [at(-50, 0), at(-50.6, 8), at(-49.8, 19), at(-49.2, 28), at(-51.4, 35.6), at(-55.3, 41)], pace: .9, carries: 'crate', stops: [{ at: 0, secs: 7 }, { at: 5, secs: 9, does: 'hip' }] },
     { id: 'night', along: [at(-54.6, 48), at(-53, 56), at(-52.2, 66), at(-51.6, 78), at(-48.8, 87.4), at(-46, 97)], pace: .8, lamp: true, stops: [{ at: 0, secs: 10, does: 'watch', facing: WEST }, { at: 5, secs: 8 }] },
   ],
