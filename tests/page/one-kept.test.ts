@@ -23,11 +23,11 @@ it('keeps two, and lets the one go that he left longest ago', () => {
 it('keeps none where there is little memory', () => {
   expect([most(true, 8), most(false, 4), most(false, 8), most(false, undefined)]).toEqual([0, 0, 2, 2]); const log: string[] = [], kept = new KeptPlaces(0); kept.puts('street', place('street', log)); expect(kept.size).toBe(0); expect(log).toEqual(['street rests', 'street: people go', 'street: walls go']);
 });
-it('gives a place up after five minutes, but not in a fight, and not if he has been back', () => {
+it('gives a place up after 90 seconds, but not in a fight, and not if he has been back', () => {
   vi.useFakeTimers(); try {
-    const log: string[] = [], kept = new KeptPlaces(2, () => calm); let calm = true; kept.puts('street', place('street', log)); vi.advanceTimersByTime(299e3); expect(kept.size).toBe(1); calm = false; vi.advanceTimersByTime(20e3); expect(kept.size).toBe(1);
+    const log: string[] = [], kept = new KeptPlaces(2, () => calm); let calm = true; kept.puts('street', place('street', log)); vi.advanceTimersByTime(89e3); expect(kept.size).toBe(1); calm = false; vi.advanceTimersByTime(20e3); expect(kept.size).toBe(1);
     calm = true; vi.advanceTimersByTime(5e3); expect(kept.size).toBe(0); expect(log).toEqual(['street rests', 'street: people go', 'street: walls go']);
-    log.length = 0; kept.puts('market', place('market', log)); vi.advanceTimersByTime(200e3); kept.takes('market'); kept.puts('market', place('market', log)); vi.advanceTimersByTime(200e3); expect(kept.size).toBe(1); expect(log).toEqual(['market rests', 'market rests']);
+    log.length = 0; kept.puts('market', place('market', log)); vi.advanceTimersByTime(60e3); kept.takes('market'); kept.puts('market', place('market', log)); vi.advanceTimersByTime(60e3); expect(kept.size).toBe(1); expect(log).toEqual(['market rests', 'market rests']);
   } finally { vi.useRealTimers(); }
 });
 it('stands in for whichever game is played there now, for asking, telling and calling', () => {

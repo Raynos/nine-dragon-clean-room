@@ -24,8 +24,8 @@ export interface Kept { readonly key: string; readonly id: string; readonly star
 const MOST = 2;
 /** none where there is little memory: on a phone, and where the browser says that the computer is small (it says nothing on a Mac with Safari) */
 export const most = (phone: boolean, memory = (navigator as { deviceMemory?: number }).deviceMemory ?? 8): number => (phone || memory < 8 ? 0 : MOST);
-/** ms. So long one waits for him, for it holds a good 1 GB of the computer's memory; and so long until it is asked again whether he is fighting: giving a place up stops the picture for a moment */
-const WAITS = 3e5, AGAIN = 5e3;
+/** ms. So long one waits for him: whoever only looked round the corner is back within a second, and for longer it is not worth a good 1 GB of the computer's memory; and so long until it is asked again whether he is fighting: giving a place up stops the picture for a moment */
+const WAITS = 9e4, AGAIN = 5e3;
 const goes = (k: Kept): void => { for (const p of k.people) p.stop(); k.view.stop(); };
 
 const ALONE = 'one.alone';
