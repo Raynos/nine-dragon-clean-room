@@ -16,10 +16,11 @@ interface Data {
   /** where he has to get to; without it, all of them have to be out of it */
   to?: readonly [number, number];
   say?: string; cue?: string; /** when the first of them is out of it */ first?: string; light?: number;
+  /** whoever is out of it stays standing where he is, without his lamp: he sees nothing any more */ stays?: true;
 }
 interface Guard { d: Data['men'][number]; at: Vec; facing: number; n: number; rest: number; sure: number; down: boolean; dress: string }
 const N = guess('unseen'), FAR = N.far, WIDE = N.wide, PACE = N.pace, SURE = N.sure, REACH = N.reach, HALF = 24;
-class Unseen extends Game {
+export class Unseen extends Game {
   private readonly men: Guard[]; private t = 0; private safe: Vec; private begun = false; private readonly ask: Ask; private taking: Guard | null = null;
   constructor(private readonly d: Data) {
     super();
@@ -50,6 +51,7 @@ class Unseen extends Game {
     }
     // (a car that comes along pushes him off its track)
     for (const c of cars) if (Math.abs(w.him.x - c.x) < c.hx + 0.3 && Math.abs(w.him.z - c.z) < c.hz + 0.2 && w.him.y < 1.5) { w.put(at(c.x + Math.sign(w.him.x - c.x || 1) * (c.hx + 0.45), w.him.z)); break; }
+    for (const g of this.men) if (this.struck.delete(g) && !g.down) this.outs(g, w);
     let seen = false;
     for (const g of this.men) {
       const him = this.sees(g, w.him, high);
@@ -58,14 +60,18 @@ class Unseen extends Game {
       if (g.sure >= 1) { w.sound('whistle', g.at); return this.again(w); }
     }
     const near = this.men.find((g) => !g.down && off(g.at, w.him) < REACH && Math.cos(face(g.at, w.him) - g.facing) < 0.2);
-    if (near) { this.taking = near; this.light(this.ask); if (this.heard(w) === 'done') { this.taking = null; if (this.d.first && !this.men.some((g) => g.down)) w.cue(this.d.first); near.down = true; near.sure = 0; this.dark(); w.sound('thud', near.at, 0.5); this.safe = { ...w.him, y: 0 }; } } else { this.taking = null; this.dark(); }
+    if (near) { this.taking = near; this.light(this.ask); if (this.heard(w) === 'done') { this.taking = null; this.dark(); this.outs(near, w); w.sound('thud', near.at, 0.5); this.safe = { ...w.him, y: 0 }; } } else { this.taking = null; this.dark(); }
     if (!seen && !cars.length && this.d.to && off(w.him, this.start) > off(this.safe, this.start) + 5) this.safe = { ...w.him, y: 0 };
     if (this.d.to ? off(w.him, at(this.d.to[0], this.d.to[1])) < 1.5 : this.men.every((g) => g.down)) { this.over = true; this.dark(); }
   }
+  private readonly struck = new Set<Guard>();
+  /** That man (by his id in `show`) is out of it with the next tick, as if his lamp had been taken: something else has put it out */
+  blind(id: string): void { const g = this.men[Number(/^guard (\d+)$/.exec(id)?.[1] ?? -1)]; if (g) this.struck.add(g); }
+  private outs(g: Guard, w: World): void { if (this.d.first && !this.men.some((q) => q.down)) w.cue(this.d.first); g.down = true; g.sure = 0; }
   private again(w: World): void { this.tries++; for (const g of this.men) if (!g.down) { g.sure = 0; g.at = at(g.d.walk[0][0], g.d.walk[0][1]); g.n = 1; g.rest = 0; } this.dark(); w.put(this.safe); }
   show(): Show {
     return show({
-      men: this.men.map((g, i) => ({ id: `guard ${i}`, at: g.at, facing: g.facing, dress: g.dress, ahead: g.down || g.rest > 0 ? 0 : PACE, lie: g.down ? 1 : 0, ...(!g.down && { lamp: { far: FAR, wide: WIDE, sure: g.sure } }) })),
+      men: this.men.map((g, i) => ({ id: `guard ${i}`, at: g.at, facing: g.facing, dress: g.dress, ahead: g.down || g.rest > 0 ? 0 : PACE, lie: g.down && !this.d.stays ? 1 : 0, ...(!g.down && { lamp: { far: FAR, wide: WIDE, sure: g.sure } }) })),
       things: [...this.solids.map((s) => ({ at: { x: s.x, y: s.y, z: s.z }, size: [s.hx * 2, s.hy * 2, s.hz * 2] as const, hue: 0x5f564a })), ...this.cars().map((c) => ({ at: at(c.x, c.z, 1.5), size: [c.hx * 2, 2.4, c.hz * 2] as const, hue: 0x3f4a55 }))],
       light: this.d.light ?? 0.35, mark: this.d.to ? at(this.d.to[0], this.d.to[1]) : null,
     });

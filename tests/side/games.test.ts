@@ -4,6 +4,8 @@ import { alike, gameFaults, gameOf, GAMES, KINDS, make, nameOf, playsAs } from '
 import type { Quest } from '../../src/zone/quest';
 import type { LinesData } from '../../src/talk/lines';
 import { M } from '../../src/metrics';
+import type { World } from '../../src/side/game';
+import type { Unseen } from '../../src/side/games/unseen';
 import { rng, stand } from './stand';
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
@@ -55,6 +57,15 @@ describe('each of them, played on bare ground', () => {
     // (one only has to sit and hear that one out. At the door he would fall)
     expect(idle.sort()).toEqual(['whos-on-the-stairs-listening']);
   }, 120_000);
+  it('unseen: a man may be put out of it by name, and lies down or stays standing without his lamp', () => {
+    const name = 'put-out-that-light/lamps', cues: string[] = [], w = { dt: 1 / 60, him: { x: 0, y: 0, z: 60 }, cue: (n: string) => cues.push(n), sound() {}, put() {}, hands: { held: () => false, hit: () => false } } as unknown as World;
+    for (const stays of [undefined, true] as const) {
+      const game = make({ ...GAMES[name]!.parts[0]!, ...(stays && { stays }) }, rng(name)) as Unseen; cues.length = 0; game.blind('guard 1'); game.blind('nobody'); game.tick(w);
+      const [a, b, c] = game.show().men; expect([a!.lie, b!.lie, c!.lie]).toEqual([0, stays ? 0 : 1, 0]); expect([!!a!.lamp, !!b!.lamp, b!.ahead]).toEqual([true, false, 0]); expect(cues).toEqual(['first-lamp-out']);
+      const at = { ...b!.at }; for (let i = 0; i < 60; i++) game.tick(w); expect(game.show().men[1]!.at).toEqual(at); expect(game.over).toBe(false);
+      game.blind('guard 0'); game.blind('guard 2'); game.tick(w); expect([game.over, cues.length]).toEqual([true, 1]);
+    }
+  });
   /** presses the button over and over, whatever happens */
   const hammer = async (name: string, secs: number, every = 0.3) => {
     const game = make(GAMES[name].parts[0], rng(name)), s = await stand(game, 6); let n = 0, fresh = false;
