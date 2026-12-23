@@ -54,7 +54,7 @@ export interface Extra {
    *  What a level wet face mirrors, already blurred by its roughness: added by the mirror's strength (Fresnel) */
   mirror?: (rough: N, slope: N) => N;
   /** Ground that people keep wet, whatever the weather and the roof over it: damp all over, without black standing water, so that lamps draw long soft lines in it (a paint's `wet` says how dark it is: .6 and more all soaked, .2 trodden nearly dry): what it throws back of those too far for the real lights (light/lines.ts), added */
-  damp?: ((rough: N, slope: N) => N) & { /** darker and wetter still, for painted lines (`streaks`); how bright its stone is there, 0 to 1 */ soaked?: () => N; /** how many times lighter the whole ground is made while its lamps burn: by day it is a quarter darker than its paints say */ stone?: number };
+  damp?: ((rough: N, slope: N) => N) & { /** darker and wetter still, for painted lines (`streaks`); how bright its stone is there, 0 to 1 */ soaked?: () => N; /** how many times lighter the whole ground is made while its lamps burn: by day, whatever lamps burn then, it is darker than its paints say, or sun and shade on it are both white */ stone?: number };
   /** For cloth in the sun: the light that falls on its other side, and shines through in the cloth's own colour */
   through?: () => N;
 }
@@ -155,7 +155,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   // (soaked stone is dark, and gives back lamps rather than the air's pale light: that comes from every side and made it look dry)
   // how soaked it is: soaked stone is dark, glossy, and gets little of the sky's light; hardly damp stone is stone (only for ground that asks for it by `stone`: other streets were looked at with little of the sky)
   const wetness: N = smoothstep(.15, .6, paint.a), soak: N = extra.damp?.stone ? wetness : float(1);
-  if (kept) base = base.mul(soaked ? soaked().mul(.34) : mix(float(.95), float(.42), wetness)).mul(extra.damp!.stone ? mix(float(.75), float(extra.damp!.stone), clamp(sky.power, 0, 1)) : float(1));
+  if (kept) base = base.mul(soaked ? soaked().mul(.34) : mix(float(.95), float(.42), wetness)).mul(extra.damp!.stone ? mix(float(.6), float(extra.damp!.stone), clamp(sky.power, 0, 1).mul(sky.day ? sky.day.oneMinus() : float(1))) : float(1));
   const ribs: N = ribbed.mul(rust.oneMinus());
   // (wet stone glitters: its film follows the grain, finer than the scan holds)
   const grain: N = vec2(n3.r, n3.g).sub(.5).mul(film).mul(level).mul(.22);

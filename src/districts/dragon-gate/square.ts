@@ -87,6 +87,10 @@ export function middle(b: Block): void { stairHouse(b); stairway(b); b.draw('rai
     for (const [px, pz] of [[-1.42, 0], [1.42, 0]] as const) s.tube([[px, 0, pz], [px, 3, pz]], .035, IRON, 7); s.tube([[-1.5, 3, 0], [1.5, 3, 0]], .03, IRON, 6);
     s.tube([[0, 2.72, 0], [0, 3, 0]], .008, IRON, 4); s.tube([[0, 2.6, 0], [0, 2.72, 0]], .07, { scan: 'plain', tint: [1, .72, .4], glow: .85 }, 10, true); s.lamp({ at: [0, 2.45, 0], colour: WARM, power: 48, reach: 7, kind: 'lamp' }); if (i % 2) b.draw('crates', [1.05, 0, .55], i * 20, { seed: i }); else b.draw('basket', [-1.1, 0, .65], i, { seed: i });
   }); });
+  // a lantern on a thin pole at the near end of the two benches: the stalls' light comes from behind, and whoever sits there was a black shape
+  for (const [px, pz, dx, dz] of [[-6.55, 95.55, .89, -.45], [3.1, 96.1, -.84, -.54]] as const) s.at([px, FLOOR, pz], 0, () => {
+    s.tube([[0, 0, 0], [0, .1, 0]], .13, IRON, 10, true); s.tube([[0, .1, 0], [0, 2.7, 0], [dx * .3, 2.86, dz * .3], [dx * .9, 2.84, dz * .9]], .025, IRON, 7); lanterns(s, [dx * .4, 2.84, dz * .4], [dx * .9, 2.84, dz * .9], { seed: 4, count: 1 }); s.lamp({ at: [dx * .8, 2.2, dz * .8], colour: WARM, power: 30, reach: 7.5, kind: 'lamp' });
+  });
   // the kerb along the north edge, and the arch at the head of the stair: the city has both, solid
   for (const [x0, x1] of [[-30.2, -11.7], [-6.2, 32.2]] as const) s.box([x0, FLOOR, 82.74], [x1, FLOOR + .48, 83.16], KERB, { skip: 'y', bevel: .04 });
   for (const z of [85.6, 92.4]) { s.box([11.05, FLOOR, z - .2], [11.45, FLOOR + 4.4, z + .2], RED, { bevel: .03 }); s.box([10.95, FLOOR, z - .3], [11.55, FLOOR + .4, z + .3], KERB, { skip: 'y', bevel: .04 }); } s.box([11.08, FLOOR + 3.85, 85], [11.42, FLOOR + 4.2, 93], RED); s.box([11, FLOOR + 4.4, 84.8], [11.5, FLOOR + 4.55, 93.2], IRON); lanterns(s, [11.25, FLOOR + 3.8, 86], [11.25, FLOOR + 3.8, 92], { seed: 8, count: 5 });
