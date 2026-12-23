@@ -181,6 +181,8 @@ export class Grounds {
     const { visit, job } = this;
     for (const [id, { den }] of this.out) if (f.den === den) { visit.city.takeRare(id); if (!visit.won.rares.includes(id)) visit.won.rares.push(id); this.out.delete(id); this.soon(); }
     if (job && !job.in && !job.deed && job.counts(f)) this.counts(job, f.rank === 'common' ? 1 : 3);
+    // (the first time that he beats the strong one of a gang something falls for certain; after that it is as the dice say)
+    const { bands } = this.save; if (f.rank === 'elite' && f.den && !bands[`${f.den}.strong`]) { bands[`${f.den}.strong`] = 1; this.haul.prize(); this.soon(); }
   }
   private counts(job: Job, n: number): void {
     const { visit, save: s } = this, on = this.on(job); if (!on) return; on.have = Math.min(job.of, on.have + n); this.soon(); if (on.have < job.of) return;
