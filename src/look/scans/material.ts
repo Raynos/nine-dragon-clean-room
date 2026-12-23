@@ -155,7 +155,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   // (soaked stone is dark, and gives back lamps rather than the air's pale light: that comes from every side and made it look dry)
   // how soaked it is: soaked stone is dark, glossy, and gets little of the sky's light; hardly damp stone is stone (only for ground that asks for it by `stone`: other streets were looked at with little of the sky)
   const wetness: N = smoothstep(.15, .6, paint.a), soak: N = extra.damp?.stone ? wetness : float(1);
-  if (kept) base = base.mul(soaked ? soaked().mul(.34) : mix(float(.95), float(.42), wetness)).mul(extra.damp!.stone ? mix(float(.6), float(extra.damp!.stone), clamp(sky.power, 0, 1).mul(sky.day ? sky.day.oneMinus() : float(1))) : float(1));
+  if (kept) base = base.mul(soaked ? soaked().mul(.34) : mix(float(.95), float(.42), wetness)).mul(extra.damp!.stone ? mix(float(.6), float(extra.damp!.stone), clamp(sky.power, 0, 1).mul(sky.day ? sky.day.oneMinus() : float(1))) : /* (paints are tuned by lamplight: in the noon sun they were plain white, joints and all) */ sky.day ? mix(float(1), float(.7), sky.day) : float(1));
   const ribs: N = ribbed.mul(rust.oneMinus());
   // (wet stone glitters: its film follows the grain, finer than the scan holds)
   const grain: N = vec2(n3.r, n3.g).sub(.5).mul(film).mul(level).mul(.22);
