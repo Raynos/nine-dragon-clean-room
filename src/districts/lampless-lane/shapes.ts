@@ -12,7 +12,7 @@ import type { Shapes } from '../../zone/city/shapes';
 import { OUT } from '../sparrow-town/where';
 import { BRACKETS, CEILING, END, GAP, GREEN, HOMES, PAINTED, PLANKS, spot, TIN } from './where';
 
-const TURN = OUT * Math.PI / 180, NORTH = -.6, IRON: Paint = p('metal-flaking', [.34, .33, .34], { grime: .8, wet: .3 }), BOARD: Paint = p('wood-planks', [.4, .34, .28], { grime: .7, wet: .3 }), SOOT: Paint = p('concrete-dark', [.5, .48, .46], { grime: .9, wet: .3 });
+const TURN = OUT * Math.PI / 180, NORTH = -.9, IRON: Paint = p('metal-flaking', [.34, .33, .34], { grime: .8, wet: .3 }), BOARD: Paint = p('wood-planks', [.4, .34, .28], { grime: .7, wet: .3 }), SOOT: Paint = p('concrete-dark', [.5, .48, .46], { grime: .9, wet: .3 });
 const WALLS: readonly Paint[] = [p('concrete-stained', [.62, .6, .55], { grime: .8, wet: .35 }), p('plaster-mossy', [.56, .58, .5], { grime: .8, wet: .3 }), p('tile-white', [.5, .52, .48], { grime: .9, wet: .4 }), p('concrete-cast', [.55, .52, .5], { grime: .8, wet: .3 })];
 const TINS: readonly Paint[] = [p('roof-tin', [.42, .4, .4], { grime: .8, wet: .4 }), p('metal-sheet', [.36, .4, .42], { grime: .8, wet: .4 }), p('roof-tin', [.5, .36, .28], { grime: .8, wet: .4 }), p('metal-flaking', [.36, .42, .38], { grime: .7, wet: .4 })];
 const LIME: Paint = plain([.62, .6, .52], { grime: .35 }), CROSS: Paint = plain([.5, .05, .03], { grime: .3 }), WATER: Paint = plain([.012, .016, .013], { wet: 1 });
@@ -66,6 +66,8 @@ function tin(s: Shape): void {
 }
 /** paving with the drain down its middle, a hand deep in the picture and level underfoot; water stands in it and over the slabs beside it */
 function floor(s: Shape): void {
+  // (what shows between the slabs: the city's own floor is not drawn here)
+  s.box([NORTH, -.1, HOMES - .3], [END + .3, -.03, TIN + .3], SOOT, { skip: 'xXyzZ' });
   for (let x = NORTH, n = 0; x < END; x += 1.25, n++) for (const side of [-1, 1]) for (const [k, [a, b]] of ([[.2, 1.3], [1.3, 2.46]] as const).entries()) { const g = .5 + .22 * hash2(n, k + (side + 1) * 3), lo = side < 0 ? -b : a, hi = side < 0 ? -a : b, off = (k + (side > 0 ? 1 : 0)) % 2 * .5; s.box([Math.max(NORTH, x + off + .012), -.03, lo + .01], [Math.min(END, x + off + 1.238), .012, hi - .01], p('paving-slabs', [g, g * .98, g * .94], { grime: .8, wet: .6 }), { skip: 'y', bevel: .005 }); }
   s.quad([NORTH, .006, .2], [END, .006, .2], [END, .006, -.2], [NORTH, .006, -.2], WATER); for (const [x, q, l, w] of [[5, -.5, 1.6, .5], [11.6, .7, 2.2, .7], [17.5, -.75, 1.9, .6], [22.4, .6, 1.4, .45], [27, -.4, 2.6, .8], [32, .8, 1.7, .6], [37, -.6, 2, .7]] as const) { const N = 12, at = (i: number): [number, number, number] => { const a = i / N * Math.PI * 2, r = 1 + .16 * Math.sin(a * 3 + x); return [x + Math.cos(a) * l / 2 * r, .0145, q - Math.sin(a) * w / 2 * r]; }; for (let i = 0; i < N; i += 2) s.quad([x, .0145, q], at(i), at(i + 1), at(i + 2), WATER, { normal: [0, 1, 0] }); }
 }
@@ -91,7 +93,7 @@ function crates(s: Shape): void {
   can(s, [12.4, .012, 1.9], .16, .3, IRON, 12); can(s, [25.3, .012, -2.05], .15, .28, IRON, 12);
 }
 function draws(s: Shape): void {
-  floor(s); homes(s); tin(s); ledges(s); wall(s); crates(s);
+  s.box([NORTH, CEILING - .06, HOMES - .3], [END + .3, CEILING - .02, TIN + .6], SOOT, { skip: 'xXYzZ' }); floor(s); homes(s); tin(s); ledges(s); wall(s); crates(s);
   for (const [i, x] of BRACKETS.entries()) { const side = i % 2; s.at([x, 0, side ? TIN + .02 : HOMES + .012], side ? 180 : 0, () => bracket(s, i)); const other = side ? HOMES + .012 : TIN + .02; if (x + 1 < END) s.at([x + 1, 0, other], side ? 0 : 180, () => bracket(s, i + 20)); }
   s.at([PAINTED[0], 1.62, HOMES + .016], 0, () => painted(s, .34)); s.at([PAINTED[1] + .1, 1.75, HOMES + .016], 0, () => painted(s, .85));
   // what one sees by: the stairwell behind him, the gap, and a grey breath between the sheets
