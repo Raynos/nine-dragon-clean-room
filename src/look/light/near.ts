@@ -15,6 +15,8 @@ type N = any;
 export const NEAREST = 128;
 const ACROSS = 16;
 /** cells of the list, m, and how many lamps one can name */
+/** m a carried lamp goes before what it sees is worked out again */
+const STEP = 0.2;
 const CELL = 4, NX = 28, NY = 18, NZ = 28, NAMES = 24, WIDE = 224;
 
 export class Near {
@@ -34,14 +36,24 @@ export class Near {
   dropped = 0;
   /** lamps whose colour changes as they burn, such as a screen's: linear colour times power, as in the list */
   private readonly live = new Map<number, [number, number, number]>();
+  /** lamps that somebody carries: where each was when its place was last told to the worker, and when the nearest were last picked */
+  private readonly carried = new Map<number, { told: THREE.Vector3; picked: THREE.Vector3 }>(); private stir = false;
   constructor(private lamps: Float32Array, private readonly ask: (lamps: number[]) => void, readonly most = NEAREST) {
     this.slots = Array.from({ length: most }, () => null);
     for (const t of [this.list]) { t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; }
     this.round.minFilter = this.round.magFilter = THREE.LinearFilter; this.round.needsUpdate = true; this.list.name = 'Light • who is where'; this.round.name = 'Light • what they see';
   }
-  set(lamps: Float32Array): void { this.lamps = lamps; this.live.clear(); this.slots.fill(null); this.place.clear(); this.from.setScalar(1e9); }
+  set(lamps: Float32Array): void { this.lamps = lamps; this.live.clear(); this.carried.clear(); this.slots.fill(null); this.place.clear(); this.from.setScalar(1e9); }
   /** The colour a lamp burns with from now on. Its place in the list still goes by the colour it was listed with, and so do the grids: list it with its usual one. */
   tint(lamp: number, r: number, g: number, b: number): void { const c = this.live.get(lamp); if (c) { c[0] = r; c[1] = g; c[2] = b; } else this.live.set(lamp, [r, g, b]); }
+  /** where a lamp is now */
+  at(lamp: number): [number, number, number] { const o = lamp * LAMP; return [this.lamps[o], this.lamps[o + 1], this.lamps[o + 2]]; }
+  /** A lamp in somebody's hand is here now. Its light is there at once; its shade follows in steps of `STEP`. The grids don't know where it went: put it out in them (`CityLight.level`) */
+  move(lamp: number, x: number, y: number, z: number): void {
+    const l = this.lamps, o = lamp * LAMP; let c = this.carried.get(lamp); if (!c) this.carried.set(lamp, (c = { told: new THREE.Vector3(1e9, 0, 0), picked: new THREE.Vector3(l[o], l[o + 1], l[o + 2]) })); l[o] = x; l[o + 1] = y; l[o + 2] = z;
+    if (Math.hypot(x - c.picked.x, y - c.picked.y, z - c.picked.z) > 1) this.stir = true;
+    if (this.place.has(lamp) && Math.hypot(x - c.told.x, y - c.told.y, z - c.told.z) > STEP) { c.told.set(x, y, z); this.ask([lamp]); }
+  }
   /** forget what these see: something near them moved */
   forget(where: readonly number[]): void { const l = this.lamps, again: number[] = []; for (const s of this.slots) if (s) { const o = s.lamp * LAMP, r = l[o + 3]; if ([0, 1, 2].every((a) => l[o + a] + r >= where[a] && l[o + a] - r <= where[a + 3])) again.push(s.lamp); } if (again.length) this.ask(again); }
 
@@ -56,8 +68,8 @@ export class Near {
   follow(eye: THREE.Vector3, dt: number, power: Float32Array, flicker?: (lamp: number) => number): void {
     const l = this.lamps, { slots, place, data } = this; (this.eye.value as THREE.Vector3).copy(eye);
     let moved = false; const first = this.from.x === 1e9;
-    if (eye.distanceToSquared(this.from) > 1) {
-      moved = true; this.from.copy(eye); this.order.length = 0;
+    if (this.stir || eye.distanceToSquared(this.from) > 1) {
+      moved = true; this.stir = false; for (const [n, c] of this.carried) c.picked.fromArray(l, n * LAMP); this.from.copy(eye); this.order.length = 0;
       for (let n = 0; n < l.length / LAMP; n++) { const o = n * LAMP, d = Math.hypot(l[o] - eye.x, l[o + 1] - eye.y, l[o + 2] - eye.z); if (d < 72) this.order.push({ n, d }); }
       this.order.sort((a, b) => a.d - b.d);
       this.radius = Math.min(56, this.order[this.most]?.d ?? 56); this.order.length = Math.min(this.order.length, this.most);

@@ -42,6 +42,7 @@ export interface Card {
 export interface Asked { readonly phone: boolean;
   /** has he finished that mission? It cannot change while he is in the city: a mission is another place, and the city opens anew after it.
    *  A look that asks needs an `end`, or it is kept as it was. Left out (tests): no */ done?(mission: string): boolean }
+export interface Hands { carry(lamp: number, x: number, y: number, z: number): void; level(lamp: number, much: number, grids?: boolean): void }
 /** what a mission's place is made of (pages/one/types.ts), as streetLook and nightMarket give it */
 export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | 'lamps'> {
   /** `lens`: what only the lens keeps out of, or it stands inside awnings and roofs. streetLook puts it there; a street drawn otherwise asks overWay (src/look/street/over-way.ts) */ look?: PlaceParts['look'] & { lens?: readonly Veil[] };
@@ -51,6 +52,9 @@ export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | '
   /** once a picture, while he is near */ draw?(dt: number, eye: THREE.Vector3): void;
   /** Lamps that change as they burn (melt, sparks), asked once a picture: `tint(lamp, r, g, b)` with the lamp's place in its own `lamps`, and linear colour times
    *  power. List each with its usual one: which are the nearest, and the wide light, keep to that */ burns?(tint: (lamp: number, r: number, g: number, b: number) => void): void;
+  /** Once a picture as well, for lamps that somebody carries, lights or puts out; `lamp` is its place in `lamps`. `carry` says where one is now, in the city's metres: it is
+   *  then in no baked light, and near the lens it throws real shade. `level`: how much of its power it has; with `grids`, said once when that stays, it lights from afar too */
+  carries?(hands: Hands): void;
   /** Its camps, jobs, rares, finds and spots, in the city's metres, with the same `id` as where it is a free place of its own: then it is
    *  the same place in his save. It plays while he is in the district's box (Open.enters) */
   zone?: Ground;

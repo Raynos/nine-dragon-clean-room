@@ -24,3 +24,12 @@ test('a late answer about the lamps before does not touch the lamps of now', () 
   const second = bakes()[1]!; expect(second.burns!.length).toBe(8); expect([...second.burns!].every(Number.isFinite)).toBe(true);
   slow.onmessage!({ data: answer(second, 8, opens()[1]!.age) }); expect(light.burns.length).toBe(8); expect([...light.burns].every(Number.isFinite)).toBe(true); expect(Math.max(...light.burns), 'under the open noon sky they go out').toBeLessThan(.5);
 });
+
+test('a carried lamp is where its hand is, asks for its shade there, and is in no grid; a lit one is', () => {
+  const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer;
+  const light = new CityLight(renderer, [], lamps(3), { phone: true }), [slow, quick] = Still.all as [Still, Still], eye = new THREE.Vector3(), rounds = (): { lamps: number[]; at: number[] }[] => quick.asked.filter((q) => q.do === 'round') as never;
+  light.follow(eye, .016); expect(rounds()).toHaveLength(1); expect(rounds()[0]!.at).toHaveLength(9);
+  light.carry(1, 3, 1.5, 4); expect(rounds().at(-1)).toMatchObject({ lamps: [1], at: [3, 1.5, 4] }); const asked = rounds().length; light.carry(1, 3.1, 1.5, 4); expect(rounds(), 'not for every centimetre').toHaveLength(asked);
+  light.level(2, .5, true); light.level(0, 0); light.again(); light.carry(1, 3, 1.5, 4); const first = slow.asked.find((q) => q.do === 'bake')!; expect(first).toBeDefined();
+  (light as unknown as { busy: boolean }).busy = false; light.follow(eye, .016); const bake = slow.asked.filter((q) => q.do === 'bake').at(-1)!; expect([...bake.burns!]).toEqual([0, 0, .5]);
+});

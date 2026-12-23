@@ -57,6 +57,12 @@ export class CityLight extends THREE.Light {
   power: Float32Array = new Float32Array(256).fill(1);
   /** by lamp, 0 to 1: put out where the day is bright (hours.ts). `daylight` settles it by the hour */
   burns: Float32Array; private open: Float32Array | null = null; readonly day = uniform(0);
+  /** By lamp, 0 to 1 and more: what somebody has made of it. Lit or put out by hand (`level`), or carried and so not in the grids at all (`carry`) */
+  private levels: Float32Array; private held: Uint8Array;
+  /** Somebody lights this lamp or puts it out. `grids`: they are made again with it, half a second later; not for what only flickers */
+  level(lamp: number, much: number, grids = false): void { this.levels[lamp] = much; if (grids && !this.held[lamp]) this.again(); }
+  /** Somebody carries this lamp and is here now */
+  carry(lamp: number, x: number, y: number, z: number): void { this.held[lamp] = 1; this.near.move(lamp, x, y, z); }
   daylight(day: number): void { this.day.value = day; this.settle(); }
   private settle(): void {
     if (!this.open) return; let most = 0; const now = this.open.map((o) => burning(o, this.day.value as number)); for (let i = 0; i < now.length; i++) most = Math.max(most, Math.abs(now[i] - this.burns[i]));
@@ -72,8 +78,8 @@ export class CityLight extends THREE.Light {
   constructor(renderer: THREE.WebGPURenderer, public solids: readonly Turned[], public lamps: readonly Source[], o: LightOpts = {}) {
     super(0xffffff, 1);
     this.parts = { grid: true, near: true, ...o.parts };
-    const size = o.phone ? PHONE : { fine: FINE, coarse: COARSE }, list = pack(lamps); this.burns = new Float32Array(lamps.length).fill(1); this.grids = new Grids(renderer, size.fine, size.coarse);
-    this.mid = Math.round((o.middle ?? 0) / size.coarse.cell); this.near = new Near(list, (l) => this.send({ do: 'round', lamps: l }), o.most ?? (o.phone ? 12 : NEAREST));
+    const size = o.phone ? PHONE : { fine: FINE, coarse: COARSE }, list = pack(lamps); this.burns = new Float32Array(lamps.length).fill(1); this.levels = new Float32Array(lamps.length).fill(1); this.held = new Uint8Array(lamps.length); this.grids = new Grids(renderer, size.fine, size.coarse);
+    this.mid = Math.round((o.middle ?? 0) / size.coarse.cell); this.near = new Near(list, (l) => this.send({ do: 'round', lamps: l, at: l.flatMap((n) => this.near.at(n)) }), o.most ?? (o.phone ? 12 : NEAREST));
     this.worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     this.quick = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     this.worker.onmessage = this.quick.onmessage = ({ data }) => {
@@ -92,14 +98,14 @@ export class CityLight extends THREE.Light {
   /** the hour, the power or the walls changed: both grids are made again, one after the other */
   again(): void { this.stale = { fine: true, coarse: true }; }
   /** other lamps, and other things in their way: a part of the city has come in or gone. Both grids are made again */
-  relit(solids: readonly Turned[], lamps: readonly Source[]): void { const list = pack(lamps), boxes = upright(solids), { fine: { block: fine }, coarse: { block: coarse } } = this.grids; this.solids = solids; this.lamps = lamps; this.burns = new Float32Array(lamps.length).fill(1); this.open = null; this.age++; this.near.set(list); this.worker.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list, quick: true } satisfies Ask); this.again(); }
+  relit(solids: readonly Turned[], lamps: readonly Source[]): void { const list = pack(lamps), boxes = upright(solids), { fine: { block: fine }, coarse: { block: coarse } } = this.grids; this.solids = solids; this.lamps = lamps; this.burns = new Float32Array(lamps.length).fill(1); this.levels = new Float32Array(lamps.length).fill(1); this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.near.set(list); this.worker.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list, quick: true } satisfies Ask); this.again(); }
   /** boxes went or came inside `where` (low x, y, z, high x, y, z) */
   rebuilt(solids: readonly Turned[], where: readonly number[]): void { this.solids = solids; this.send({ do: 'boxes', boxes: upright(solids), where }); this.near.forget(where); this.again(); }
 
   /** Once a frame, before it is drawn. */
   follow(eye: THREE.Vector3, dt: number, flicker?: (lamp: number) => number): void {
     const { fine, coarse } = this.grids, f = fine.block, c = coarse.block, t = performance.now();
-    this.near.follow(eye, dt, this.power, (l) => this.burns[l] * (flicker?.(l) ?? 1)); fine.follow(eye, dt);
+    this.near.follow(eye, dt, this.power, (l) => this.burns[l] * this.levels[l] * (flicker?.(l) ?? 1)); fine.follow(eye, dt);
     for (const g of [fine, coarse]) if (g.busy) { if (g.step() && !this.stale.fine && !this.stale.coarse && !this.busy) for (const w of this.waiting.splice(0)) w(); break; }
     this.took.write = Math.max(this.took.write * 0.995, performance.now() - t);
     // the fine grid's middle, in whole steps of six cells
@@ -108,7 +114,7 @@ export class CityLight extends THREE.Light {
     if (this.busy) return;
     const which = this.stale.coarse && !coarse.busy && (!coarse.low || !this.stale.fine || this.took.bakes % 2) ? 'coarse' : this.stale.fine && coarse.low !== null && !fine.busy ? 'fine' : null; if (!which) return;
     this.stale[which] = false; this.busy = true;
-    this.send({ do: 'bake', which, low: which === 'fine' ? this.want : [-c.nx / 2, this.mid - c.ny / 2, -c.nz / 2], power: this.power.slice(), sun: this.sun, burns: this.burns });
+    this.send({ do: 'bake', which, low: which === 'fine' ? this.want : [-c.nx / 2, this.mid - c.ny / 2, -c.nz / 2], power: this.power.slice(), sun: this.sun, burns: this.burns.map((b, i) => (this.held[i] ? 0 : b * this.levels[i])) });
   }
   private airy: { sky: Uint8Array; low: readonly number[] } | null = null;
   /** how much sky stands open round a place, 0 to 1 (`Baker.airy`): 0.6 in a sunny street, 0.2 in a covered walk high over a drop, 0.07 at its bottom. 0 before the grids are in */
