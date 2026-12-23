@@ -18,6 +18,12 @@ export async function ferry(): Promise<THREE.Object3D[]> {
 /** its back wall, and its light: two lamps over the water and the red of the fish on the bricks */
 export function farBank(s: Shape): void {
   s.at(AT, TURN, () => { s.box([-4.85, FERRY_FLOOR, -3.2], [4.85, FERRY_FLOOR + 5.2, -3.05], { scan: 'tile-brown', tint: [0.6, 0.45, 0.38], grime: 0.8, wet: 0.4 }, { bevel: 0.01 });
+    // a shed on either side, of what the river brought: planks, a tin roof, and somebody still up. The rest of the pit's bare wall is behind them
+    for (const [x0, x1, high, lit] of [[4.95, 9.3, 3.75, 1], [-10.4, -4.95, 3.75, 0]] as const) { const F = FERRY_FLOOR, z = 0.55, wide = Math.round((x1 - x0) / 0.36), step = (x1 - x0) / wide;
+      for (let i = 0; i < wide; i++) { const a = x0 + i * step, k = 0.7 + 0.5 * Math.abs(Math.sin(i * 12.9 + x0)); s.box([a + 0.008, F - 0.1, z - 0.05], [a + step - 0.008, F + high + 0.12 * Math.sin(i * 2.3), z + 0.012 * (i % 3)], { scan: 'wood-planks', tint: [0.92 * k, 0.72 * k, 0.54 * k], grime: 0.6, wet: 0.35 }, { bevel: 0.006 }); }
+      s.box([x0, F - 0.22, -0.5], [x1, F - 0.08, z + 0.75], { scan: 'wood-dark', grime: 0.7, wet: 0.5 }, { bevel: 0.01 }); for (let x = x0 + 0.3; x < x1; x += 1.9) s.tube([[x, F - 3.2, z + 0.4], [x, F - 0.2, z + 0.4]], 0.09, { scan: 'wood-dark', grime: 0.8, wet: 0.8 }, 7);
+      s.quad([x0 - 0.15, F + high - 0.35, z + 0.8], [x1 + 0.15, F + high - 0.35, z + 0.8], [x1 + 0.15, F + high + 0.25, -0.6], [x0 - 0.15, F + high + 0.25, -0.6], { scan: 'roof-tin', tint: [0.8, 0.62, 0.52], grime: 0.8, wet: 1 }); s.quad([x1 + 0.15, F + high - 0.37, z + 0.8], [x0 - 0.15, F + high - 0.37, z + 0.8], [x0 - 0.15, F + high + 0.23, -0.6], [x1 + 0.15, F + high + 0.23, -0.6], { scan: 'roof-tin', tint: [0.4, 0.3, 0.26], grime: 0.8 });
+      const m = (x0 + x1) / 2, w = lit ? { scan: 'plain', tint: [1, 0.56, 0.22] as const, glow: 0.2 } : { scan: 'plain', tint: [0.03, 0.05, 0.06] as const }; s.box([m - 0.62, F + 1.05, z], [m + 0.62, F + 2.15, z + 0.05], { scan: 'wood-dark', grime: 0.4 }, { bevel: 0.01 }); for (const k of [-1, 1]) s.box([m + k * 0.3 - 0.25, F + 1.13, z + 0.04], [m + k * 0.3 + 0.25, F + 2.07, z + 0.056], w); }
     // (old bricks are nearly black: they want more light than plaster)
     for (const x of [-3, 1.6]) s.lamp({ at: [x, FERRY_FLOOR + 3.1, FERRY_FRONT + 2.1], colour: [1, 0.66, 0.38], power: 130, reach: 11, kind: 'lamp' }); s.lamp({ at: [FISH[0] - 0.4, FISH[1] + 1.3, FERRY_FRONT + 1.3], colour: [1, 0.16, 0.26], power: 90, reach: 8, kind: 'lamp' }); });
 }

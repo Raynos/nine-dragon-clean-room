@@ -22,5 +22,5 @@ export function stall(b: Block, o: { seed: number; wide: number; cloth: Cloth; h
   for (const x of [-W, W]) { s.tube([[x, 0, 0.02], [x, h + 0.06, 0.02]], 0.04, POLE, 7); s.tube([[x, 0, out - 0.02], [x, h - drop - 0.02, out - 0.02]], 0.034, POLE, 7); s.tube([[x, h - 0.03, 0.02], [x, h - drop - 0.03, out]], 0.022, POLE, 6); }
   for (const [y, z] of [[h - 0.03, 0.02], [h - drop - 0.03, out]] as const) s.tube([[-W - 0.1, y, z], [W + 0.1, y, z]], 0.026, POLE, 6);
   // a bulb on its wire over the goods, low enough not to burn out the cloth
-  s.tube([[0.2, h - 0.12, 0.7], [0.2, 1.98, 0.75]], 0.006, IRON, 4); s.tube([[0.2, 1.88, 0.75], [0.2, 1.98, 0.75]], 0.035, { scan: 'plain', tint: [1, 0.72, 0.4], glow: 0.7 }, 8, true); s.lamp({ at: [0.2, 1.8, 0.8], colour: WARM, power: 15, reach: 6, kind: 'lamp' });
+  s.tube([[0.2, h - 0.12, 0.7], [0.2, 1.72, 0.75]], 0.006, IRON, 4); s.tube([[0.2, 1.62, 0.75], [0.2, 1.72, 0.75]], 0.035, { scan: 'plain', tint: [1, 0.72, 0.4], glow: 0.7 }, 8, true); s.lamp({ at: [0.2, 1.55, 0.8], colour: WARM, power: 11, reach: 6, kind: 'lamp' });
 }
