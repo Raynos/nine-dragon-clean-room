@@ -33,7 +33,7 @@ export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   // (his rules: src/kit/sergeant.ts)
   sergeant: { rest: 'sergeant_over', calm: ['sergeant_waits'], blows: { over: 'sergeant_over', flat: 'sergeant_flat' }, stances: { spread: 'sergeant_spread' } },
   // (his rules: src/one/m8/shek.ts)
-  shek: { rest: 'shek_rest', blows: { high: 'shek_high', low: 'shek_low', shoulder: 'shek_shoulder' }, stances: { taut: 'shek_taut', hands: 'shek_hands', soaks: 'shek_soaks', caught: 'shek_caught', walks: 'shek_rest', sweeps: 'shek_sweeps', sits: 'shek_sits' } },
+  shek: { rest: 'shek_rest', blows: { high: 'shek_high', low: 'shek_low', shoulder: 'shek_shoulder' }, stances: { taut: 'shek_taut', hands: 'shek_hands', soaks: 'shek_soaks', caught: 'shek_caught', walks: 'shek_rest', sweeps: 'shek_sweeps', sits: 'shek_sits', pushes: 'shek_pushes' } },
   // (her rules: src/one/m12/yip.ts)
   yip: { rest: 'yip_points', blows: { thrust: 'spear_thrust', long: 'yip_long', shaft: 'yip_shaft' }, stances: { points: 'yip_points', gives: 'yip_gives', open: 'yip_open', pushes: 'yip_pushes', turned: 'yip_turned', knee: 'yip_knee', ball: 'yip_points' } },
   // (her rules: src/one/m10/lo.ts)

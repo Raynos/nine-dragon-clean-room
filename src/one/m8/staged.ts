@@ -10,7 +10,7 @@ import { flat, once, shot } from '../m2/talks';
 import { headed, Standing } from '../standing';
 import type { Hero } from '../../hero/hero';
 import type { ShekFight } from './shek';
-import { YARD } from './yard';
+import { DOOR, FIRE, YARD } from './yard';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 /** where he sweeps, where the broom leans afterwards, and where he sits in the end */
@@ -33,7 +33,7 @@ export const keeper = once((game: Game) => {
   const at = STANDS.sweeps, s = new Standing(game.scene, BODY, { ...at, facing: 0 }, { parts: { fittings: BODY.fittings } as never }), b = broom(), head = hisHead(s.body); game.extras.add(s); game.light.edge?.on(s.body.group);
   const away = (): void => { b.removeFromParent(); s.hide(true); };
   return {
-    s, away, /** his head is on */ head,
+    s, away, broom: b, /** his head is on */ head,
     sweeps(): void { s.hide(false); s.st.mode = 'move'; s.st.stance = 'shek_sweeps' as never; s.put(at.x, at.z, 0); s.pos.y = 0; b.position.set(0, 0, 0); b.rotation.set(0, 0, 0); s.body.sockets.gripR.add(b); },
     /** `folds`: what lies on his knees */
     sits(folds?: THREE.Object3D): void { s.hide(false); if (folds) { folds.position.set(0, 0.04, 0.05); s.body.sockets.gripL.add(folds); } s.st.stance = null; s.st.mode = 'sit'; s.st.seat = 0.62; s.put(STANDS.sits.x, STANDS.sits.z - 0.25, 0.12); leans(b); game.scene.add(b); },
@@ -108,7 +108,33 @@ export class Ends {
     const x = (h.x + foe.pos.x) / 2, z = (h.z + foe.pos.z) / 2, d = flat(h, foe.pos) || 1, nx = (foe.pos.z - h.z) / d, nz = -(foe.pos.x - h.x) / d, s = Math.abs(x + nx * 3.4) < 7.6 && Math.abs(z + nz * 3.4) < 8.4 ? 1 : -1; return shot(V(x + nx * 3.4 * s, 1.35, z + nz * 3.4 * s), V(x, 1.15, z), 44);
   }
 }
-/** The lamp of the bier. Its wall and its stair are not built yet, so he stays where he sat down */
-export const lamp: Beat = ({ game, fresh }) => { if (fresh) game.put('after'); game.light.reset(); const k = keeper(game); k.sits(); const p = between(game, 'lamp', k.s, true); return { ...p, stop() { p.stop(); k.away(); } }; };
+/** the lamp from the foot of the bier: brass, a little flame. (It is the one that hangs from his belt in mission 10. Its light is the yard's own: FIRE) */
+function bierLamp(): THREE.Group {
+  const g = new THREE.Group(), brass = new THREE.MeshStandardNodeMaterial({ color: 0x9a6a2c, roughness: 0.35, metalness: 0.9 }), glass = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.14, 16), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(2.4, 1.1, 0.3) })), ring = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.006, 8, 20), brass);
+  for (const y of [-0.075, 0.075]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.02, 18), brass); c.position.y = y; c.castShadow = true; g.add(c); } ring.position.y = 0.13; g.add(glass, ring); g.name = 'the lamp of the bier'; return g;
+}
+/** s after the beginning: he leans into the wall, it gives, it slides aside, and the talk */
+export const OPENS = { leans: 0.9, gives: 1.7, slides: 2.6, open: 4.3, talk: 5.2 } as const;
+/** The old stair. He puts his shoulder to the blank wall, and it was never a wall; then he gives him the lamp, and Ren Tao goes to the opening with it */
+export const lamp: Beat = ({ game }) => {
+  const D = DOOR, k = keeper(game), { s } = k, { scene, hero } = game, slab = scene.getObjectByName(D.slab)!, cold = scene.getObjectByName(D.cold) as THREE.PointLight, fire = scene.getObjectByName(FIRE) as THREE.PointLight, light = bierLamp(), w = new THREE.Vector3(), home = slab.position.clone(), ease = (a: number, b: number, t: number): number => { const e = Math.min(1, Math.max(0, (t - a) / (b - a))); return e * e * (3 - 2 * e); };
+  let t = 0, talk: Playing | null = null, talked = false; game.light.reset(); game.put({ at: { x: 1.9, y: D.y, z: D.z + 1.1 }, facing: -2.2 }); s.hide(false); s.pos.y = D.y; s.st.mode = 'move'; s.st.stance = null; s.put(-0.25, D.z + 0.62, Math.PI); s.looks = null; leans(k.broom); scene.add(k.broom); light.position.set(D.foot.x, D.y + 0.085, D.foot.z); scene.add(light);
+  const heard = new Set<number>(), once_ = (at: number, id: string): void => { if (t >= at && !heard.has(at)) { heard.add(at); game.sound(id, { x: 0, y: 1, z: D.z }); } };
+  const stands = (): void => { t = Math.max(t, OPENS.talk); s.st.stance = null; game.put('wall'); s.put(-0.75, D.z + 0.75, Math.PI / 2); s.body.sockets.gripR.add(light); light.position.set(0, -0.16, 0.02); };
+  return {
+    get hands() { return talked ? 'walk' as const : 'none' as const; }, get to() { return talked ? { x: 0, y: D.y, z: D.z } : null; }, skip() { if (talk) talk.skip?.(); else if (!talked) t = OPENS.talk; }, 
+    lens(dt) { if (talk && game.line === 'feet') return shot(V(0.3, 1.5, D.z + 1.95), V(-0.6, 1.22, D.z + 0.95), 40); if (talk) return talk.lens?.(dt) ?? null; if (talked) return null; const e = ease(0, OPENS.talk, t); return shot(V(1.75 - 0.25 * e, 1.8, D.z + 2.5 - 0.15 * e), V(-0.3 + 0.15 * e, 1.4, D.z), 46); },
+    draw(dt, b) { talk?.draw?.(dt, b); light.getWorldPosition(w); fire.position.copy(w); fire.intensity = 3.2 + 0.35 * Math.sin(t * 17) * Math.sin(t * 5.3); const back = ease(OPENS.gives, OPENS.slides, t), side = ease(OPENS.slides, OPENS.open, t); slab.position.set(home.x - 2.3 * side, home.y, home.z - 0.36 * back); cold.intensity = 16 * ease(OPENS.gives, OPENS.open, t); },
+    tick(dt) {
+      t += dt; once_(OPENS.leans, 'thud'); once_(OPENS.gives, 'drag'); once_(OPENS.slides, 'scrape'); once_(OPENS.open - 0.5, 'wind');
+      if (!talk && !talked) {
+        s.st.stance = t > OPENS.leans && t < OPENS.open ? ('shek_pushes' as never) : null; if (t < OPENS.open) s.pos.z = D.z + 0.62 - 0.3 * ease(OPENS.gives, OPENS.slides, t); if (t < OPENS.talk) return 'on'; stands(); talk = between(game, 'lamp', s);
+      }
+      if (talk) { if (talk.tick(dt) !== 'done') return 'on'; talk.stop(); talk = null; talked = true; game.him.sockets.gripL.add(light); light.position.set(0, -0.16, 0.02); game.sound('pickup', hero.pos); return 'on'; }
+      return hero.pos.z < D.z + 0.75 && Math.abs(hero.pos.x) < 0.8 ? 'done' : 'on';
+    },
+    stop() { talk?.stop(); light.removeFromParent(); fire.intensity = cold.intensity = 0; slab.position.copy(home); s.pos.y = 0; k.away(); },
+  } as Playing;
+};
 /** a part that is still being built: it says so, and goes on */
 export const unbuilt = (what: string): Beat => () => { let t = 0; return { hands: 'none', black: `${what} That part is still being built.`, skip() { t = 9; }, tick: (dt) => ((t += dt) > 2.6 ? 'done' : 'on'), stop() { /* nothing to leave */ } }; };

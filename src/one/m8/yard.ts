@@ -7,6 +7,7 @@ import type { BuildPlace, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { steamMesh, type Steam } from '../../look/parts/steam';
 import { dice } from '../../look/stand/street';
+import { float, mx_noise_float, positionWorld } from 'three/tsl';
 import { uniform, vec3 } from '../../look/tsl';
 import { Set4 } from '../m4/build';
 import { signShape } from '../../look/doors/fronts';
@@ -57,6 +58,26 @@ function coils(): THREE.Object3D[] {
   const big = new THREE.Mesh(geo, mat); big.name = FALLS; big.scale.setScalar(1.9); big.position.set(-2.6, 5.4, 1.6); big.castShadow = true; return [all, ends, cords, big];
 }
 
+/** The blank wall behind the altars. It was never a wall: a slab stands in it, and behind the slab the old stair goes down to the river. `half`: of the opening; `y`: the hall's floor; `z`: its face */
+export const DOOR = { half: 1.05, y: 0.48, high: 2.75, z: -YARD.hz - 3, slab: 'the slab before the stair', cold: 'the light on the stair', bier: V(3.05, 0.48, -YARD.hz - 2.45), foot: V(1.85, 0.48, -YARD.hz - 2.4) } as const;
+function stairWall(s: Set4): void {
+  const { half: h, y, high, z } = DOOR, { shape } = s, ROCK: Paint = { ...P.stone, tint: [0.3, 0.34, 0.36], wet: 0.9 };
+  s.box(-6, -h, y, 4.6, z - 0.4, z, P.dark); s.box(h, 6, y, 4.6, z - 0.4, z, P.dark); s.box(-h, h, high, 4.6, z - 0.4, z, P.dark); s.box(-h, h, y, high, z - 0.3, z - 0.02, P.dark, { unseen: true, clear: true });
+  for (const x of [-0.36, 0.36]) shape.box([x - 0.035, y, z], [x + 0.035, y + 0.004, z + 3.2], { ...P.stone, tint: [0.1, 0.1, 0.1] });
+  // the stair: cut out of the rock, worn hollow, and wet
+  for (let i = 0; i < 9; i++) shape.box([-h, y - 4, z - 0.4 - (i + 1) * 0.36], [h, y - 0.24 * i, z - 0.4 - i * 0.36], ROCK, { bevel: 0.04 }); for (const k of [-1, 1]) shape.box([Math.min(k * h, k * (h + 0.4)), y - 4, z - 4.4], [Math.max(k * h, k * (h + 0.4)), 3.2, z - 0.4], ROCK); for (let i = 0; i < 5; i++) shape.box([-h, high + 0.02 - i * 0.42, z - 0.4 - (i + 1) * 0.8], [h, 3.3, z - 0.4 - i * 0.8], ROCK, { bevel: 0.05 }); shape.box([-h, y - 4, z - 4.4], [h, 3, z - 4], flat3([0.004, 0.006, 0.008]));
+  // the empty bier: two trestles and a board
+  { const { x, z: b } = DOOR.bier; shape.box([x - 1, y + 0.5, b - 0.3], [x + 1, y + 0.56, b + 0.3], P.planks, { bevel: 0.01 }); for (const e of [-0.75, 0.75]) { shape.box([x + e - 0.04, y + 0.42, b - 0.28], [x + e + 0.04, y + 0.5, b + 0.28], P.wood); for (const k of [-0.22, 0.22]) shape.box([x + e - 0.035, y, b + k - 0.035], [x + e + 0.035, y + 0.42, b + k + 0.035], P.wood); } s.box(x - 1, x + 1, y, y + 0.6, b - 0.3, b + 0.3, P.wood, { unseen: true, clear: true }); }
+}
+const flat3 = (tint: [number, number, number]): Paint => ({ scan: 'plain', tint, wet: 0 });
+/** the slab itself, and the light that comes up from the river when it is gone: there from the first picture, and dark */
+function behind(): THREE.Object3D[] {
+  const { half: h, y, high, z } = DOOR, stone = new THREE.MeshStandardNodeMaterial({ roughness: 0.92 }), p: any = positionWorld, slab = new THREE.Mesh(new THREE.BoxGeometry(2 * h, high - y, 0.3), stone), cold = new THREE.PointLight(0x86b4cc, 0, 9, 1.5);
+  // (the wall's own grey, with its stains: nobody sees a door before it moves)
+  (stone as any).colorNode = vec3(0.105, 0.098, 0.088).mul(float(0.95).add(mx_noise_float(p.mul(1.7) as any).mul(0.45)).add(mx_noise_float(p.mul(9) as any).mul(0.16)));
+  slab.position.set(0, (y + high) / 2, z - 0.17); slab.castShadow = slab.receiveShadow = true; slab.name = DOOR.slab; cold.position.set(0, 1.7, z - 1.7); cold.castShadow = false; cold.name = DOOR.cold; return [slab, cold];
+}
+
 export const yard: BuildPlace = async () => {
   const s = new Set4(), { shape } = s, r = dice(88), { hx, hz } = YARD, RED: Paint = { scan: 'plaster-mossy', tint: [0.62, 0.17, 0.12], wet: 0.25, grime: 0.7 }, GOLD: Paint = { scan: 'plain', tint: [0.62, 0.38, 0.1], metal: 1, wet: 0.6 }, WARM = [1, 0.6, 0.28] as const;
   // the stones, falling to a gutter that he can only see; walls all round, tiles along their tops
@@ -68,14 +89,16 @@ export const yard: BuildPlace = async () => {
   shape.tube([[-0.35, 1.45, hz], [-0.12, 1.2, hz - 0.06], [0.12, 1.2, hz - 0.06], [0.35, 1.45, hz]], 0.025, P.iron, 6); cap(-hx - 0.8, hx + 0.8, 3.9, hz - 0.35, hz + 0.85);
   // the hall behind the trough: three steps, red posts, a deep dark porch, a gold board, and its roof
   for (let i = 0; i < 3; i++) s.box(-6.2 + i * 0.3, 6.2 - i * 0.3, 0, 0.16 * (i + 1), -hz - 3, -hz + 0.9 - i * 0.32, P.stone, { tone: 'floor' });
-  s.box(-hx - 0.5, -6, 0, 4.6, -hz - 0.5, -hz, RED); s.box(6, hx + 0.5, 0, 4.6, -hz - 0.5, -hz, RED); s.box(-6, 6, 0.48, 4.6, -hz - 3.4, -hz - 3, P.dark);
+  s.box(-hx - 0.5, -6, 0, 4.6, -hz - 0.5, -hz, RED); s.box(6, hx + 0.5, 0, 4.6, -hz - 0.5, -hz, RED); stairWall(s);
   for (const x of [-5, -1.75, 1.75, 5]) { shape.tube([[x, 0.45, -hz - 0.1], [x, 4.4, -hz - 0.1]], 0.2, P.red, 14); shape.tube([[x, 0.42, -hz - 0.1], [x, 0.62, -hz - 0.1]], 0.29, P.stone, 14, true); s.box(x - 0.2, x + 0.2, 0.45, 4.4, -hz - 0.3, -hz + 0.1, P.red, { unseen: true }); }
   shape.box([-6.4, 4.2, -hz - 0.35], [6.4, 4.6, -hz + 0.15], P.red); 
   // its board, dark in a gold frame, and a couplet down the two middle posts: words from src/look/signs.ts, set in type
   { const tall = 0.92, wide = tall * signShape('incense-coils'), y = 3.42; shape.box([-wide / 2 - 0.09, y - 0.09, -hz - 0.05], [wide / 2 + 0.09, y + tall + 0.09, -hz + 0.12], GOLD, { bevel: 0.03 }); shape.board({ id: 'incense-coils', at: [-wide / 2, y, -hz + 0.13], wide, tall, glow: 0.2 }); }
   for (const [id, x] of [['couplet-a', 1.75], ['couplet-b', -1.75]] as const) { shape.box([x - 0.2, 1.25, -hz + 0.08], [x + 0.2, 3.55, -hz + 0.13], P.wood); shape.board({ id, at: [x - 0.18, 1.3, -hz + 0.14], wide: 0.36, tall: 2.2, glow: 0.12 }); }
   shape.sweep([[-7.6, 0], [7.6, 0], [7.6, 0.14], [-7.6, 0.14]], [[0, 4.6, -hz + 1.1], [0, 5.5, -hz - 0.7], [0, 7, -hz - 2.6]], P.tiles, { ends: true });
-  for (const x of [-3.4, 0, 3.4]) { shape.box([x - 0.7, 0.48, -hz - 2.9], [x + 0.7, 1.35, -hz - 2.3], P.wood); for (let i = 0; i < 5; i++) shape.tube([[x - 0.4 + i * 0.2, 1.35, -hz - 2.5], [x - 0.4 + i * 0.2, 1.55 + 0.08 * (i % 2), -hz - 2.5]], 0.025, { scan: 'plain', tint: [1, 0.5, 0.2], glow: 0.5 }, 6, true); s.lamp([x, 3.1, -hz - 2.1], WARM, 9, 8); }
+  // (the altars on their legs: there is room to walk behind them, and two grooves run through under the middle one)
+  for (const x of [-3.4, 0, 3.4]) { shape.box([x - 0.75, 1.24, -hz - 1.75], [x + 0.75, 1.35, -hz - 1.15], P.wood, { bevel: 0.02 }); shape.box([x - 0.66, 1.08, -hz - 1.68], [x + 0.66, 1.24, -hz - 1.22], P.red); for (const a of [-0.62, 0.62]) for (const b of [-1.66, -1.24]) shape.box([x + a - 0.05, 0.48, -hz + b - 0.05], [x + a + 0.05, 1.24, -hz + b + 0.05], P.wood); s.box(x - 0.75, x + 0.75, 0.48, 1.4, -hz - 1.75, -hz - 1.15, P.wood, { unseen: true, clear: true });
+    for (let i = 0; i < 5; i++) shape.tube([[x - 0.4 + i * 0.2, 1.35, -hz - 1.4], [x - 0.4 + i * 0.2, 1.55 + 0.08 * (i % 2), -hz - 1.4]], 0.025, { scan: 'plain', tint: [1, 0.5, 0.2], glow: 0.5 }, 6, true); s.lamp([x, 3.1, -hz - 2.1], WARM, 9, 8); }
   // the trough: a block of granite hollowed out, its water, and the pipe that fills it
   const { trough: t } = YARD, z0 = t.z - 1.15, z1 = t.z - 0.45, STONE: Paint = { ...P.stone, tint: [0.5, 0.52, 0.52], wet: 0.6 }; s.box(-1.7, 1.7, 0, 0.6, z0, z1, STONE, { unseen: true, clear: true });
   for (const [a, b, c, d] of [[-1.7, 1.7, z0, z0 + 0.14], [-1.7, 1.7, z1 - 0.14, z1], [-1.7, -1.5, z0, z1], [1.5, 1.7, z0, z1]]) shape.box([a, 0, c], [b, 0.6, d], STONE, { bevel: 0.025 });
@@ -114,7 +137,7 @@ export const yard: BuildPlace = async () => {
   // (without light it would be black and still stand there: it has to thin out as well)
   { const m = smoke.mesh.material as any; m.opacityNode = m.opacityNode.mul(light); }
   return {
-    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [...coils(), water, wisps.mesh, smoke.mesh, fire()], wet: 0.012, lights: { clock: 18.35, bearing: 292, open: 1, faces: 1.1 },
-    marks: { start: mark(0, 0, 5.6), after: mark(0.7, 0, -4.7), shek: { at: YARD.at, facing: 0 }, trough: { at: YARD.trough, facing: Math.PI } }, box: { min: V(-hx, -0.5, -hz), max: V(hx, 2, hz) },
+    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [...coils(), water, wisps.mesh, smoke.mesh, fire(), ...behind()], wet: 0.012, lights: { clock: 18.35, bearing: 292, open: 1, faces: 1.1 },
+    marks: { start: mark(0, 0, 5.6), after: mark(0.7, 0, -4.7), wall: { at: V(1.15, DOOR.y, DOOR.z + 0.75), facing: -Math.PI / 2 }, shek: { at: YARD.at, facing: 0 }, trough: { at: YARD.trough, facing: Math.PI } }, box: { min: V(-hx, -0.5, -hz), max: V(hx, 2, hz) },
   };
 };

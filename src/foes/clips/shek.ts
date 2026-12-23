@@ -54,6 +54,8 @@ export const SHEK_CLIPS = {
       { t: 1, hand: [-0.15, 0.1, 0.46], to: SIDE, trunk: [6, 6, 20, 0], hips: [0.24, 0.16, 0] }, { t: 1.6, hand: [-0.15, 0.07, 0.44], to: SIDE, trunk: [5, 5, 18, 0], hips: [0.2, 0.16, 0] }, rest(3)]),
     steps: [{ foot: 'R', from: 0.7, to: 1, at: [-0.18, 0.4, 0], lift: 0.05 }, { foot: 'R', from: 2.3, to: 2.7, at: 'home', lift: 0.05 }],
   },
+  /** his shoulder against a wall that gives: all his weight in it, a foot far behind him */
+  shek_pushes: { both: 0.3, keys: keys([{ t: 0, hand: [-0.15, 0.1, 0.4], to: SIDE, trunk: [12, 12, 24, 0], hips: [0.2, 0.18, 0] }, { t: 0.7, hand: [-0.15, 0.08, 0.42], to: SIDE, trunk: [16, 15, 26, 0], hips: [0.25, 0.21, 0] }, { t: 1.4, hand: [-0.15, 0.1, 0.4], to: SIDE, trunk: [12, 12, 24, 0], hips: [0.2, 0.18, 0] }]), steps: [], loop: 0.7 },
   /** at full stretch: he sits back against it */
   shek_taut: { both: 0.26, keys: keys([{ t: 0, hand: [-0.18, -0.06, 0.4], to: [0.75, 0, -0.65], trunk: [-24, -20, -7, 0], hips: [-0.15, 0.24, 0] }, { t: 1.5, hand: [-0.18, -0.05, 0.38], to: [0.75, 0, -0.65], trunk: [-26, -22, -9, -1], hips: [-0.18, 0.26, 0] }, { t: 3, hand: [-0.18, -0.06, 0.4], to: [0.75, 0, -0.65], trunk: [-24, -20, -7, 0], hips: [-0.15, 0.24, 0] }]), steps: [], loop: 0.9 },
   /** he looks at what he has in his hands */
