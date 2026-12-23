@@ -1,6 +1,6 @@
 // WAITS FOR THE OWNER. Mission 8, steps 2 and 3 (missions/m06-m10.md): the wall, and the show. Staged once, as plainly as the script allows, so that he can
 // decide by something he sees; the mission stays shut until he has said yes. Nobody speaks here: the script's words come in when he has decided.
-// Open: which flowers, and who stands nearest: one line each in `ANSWERS`. Whether the show plays on (`noon` and `sit`) is not one line yet.
+// Open: which flowers, who stands nearest, and whether the show plays on (show.ts): all three in one line, `ANSWERS`.
 import * as THREE from 'three/webgpu';
 import type { Beat, BuildPlace, Game, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
@@ -25,6 +25,7 @@ import type { Goes } from '../plain';
 import { headed, shot } from '../standing';
 import { boxOf } from './carry';
 import { THROWS, TOP, UP } from './lane';
+import { free, parts, show } from './show';
 import { hisHead } from './staged';
 import './still.css';
 
@@ -42,8 +43,8 @@ export const FLOWERS = {
 interface One { name: string; role: GangRole; x: number; z: number; how: Bearing }
 export const MOURNERS = { yun: { role: YUN, how: 'before' }, king: { role: RAIL_KING, how: 'before' }, cook: { role: NOODLE_MAN, how: 'before' }, shek: { role: SHEK, how: 'before' }, fong: { role: FONG, how: 'before' }, fei: { role: FEI, how: 'loose' }, rain: { role: RAIN_TALKS, how: 'before' }, wu: { role: WU_ROLE, how: 'before' } } as const satisfies Record<string, { role: GangRole; how: Bearing }>;
 type Who = keyof typeof MOURNERS;
-/** What the owner decides. `flower`: a name from `FLOWERS`. `nearest`: who stands at the coffin itself, one to four of `MOURNERS`; the others stand a step behind them */
-export const ANSWERS: { readonly flower: keyof typeof FLOWERS; readonly nearest: readonly Who[] } = { flower: 'aster', nearest: ['yun', 'king', 'cook', 'shek'] };
+/** What the owner decides. `flower`: a name from `FLOWERS`. `nearest`: who stands at the coffin itself, one to four of `MOURNERS`; the others stand a step behind them. `plays`: the last scene is played as the script has it; false: the stage stays empty */
+export const ANSWERS: { flower: keyof typeof FLOWERS; nearest: readonly Who[]; plays: boolean } = { flower: 'aster', nearest: ['yun', 'king', 'cook', 'shek'], plays: false };
 const AT = [[31.5, -12.45], [32.3, -10.15], [31.3, -10.1], [32.6, -12.4]] as const, STEP = [[30.4, -12.75], [29.7, -12.55], [30.3, -9.85], [29.6, -10], [28.9, -12.75], [28.8, -9.85], [28.1, -12.6]] as const;
 const stands = (who: readonly Who[], at: readonly (readonly [number, number])[]): One[] => who.map((name, i) => ({ name, ...MOURNERS[name], x: at[i]![0], z: at[i]![1] }));
 /** who stands at the coffin, and who a step behind it */
@@ -83,10 +84,10 @@ const shut = once((game: Game) => game.fight.phys.addStatic([block(BIER.x - 1.62
 export const wall: Beat = ({ game }) => {
   const c = Cast.in(game), scene = set(game), { hero } = game, foot = V(BIER.x - 2, TOP, BIER.z), was = game.armed, { near, behind } = placed(); let stood = 0; game.light.reset(); game.armed = false; crowd(game).here = Infinity; shut(game); scene.lit(true); game.put({ at: V(23.6, UP, BIER.z), facing: PI / 2 });
   for (const { name, role, x, z, how } of [...near, ...behind]) { const is = c.has(name), s = c.put(name, role, { x, y: TOP, z, facing: Math.atan2(BIER.x - x, BIER.z - z) }, (name === 'shek' ? { parts: { fittings: SHEK.fittings } } : {}) as object); s.bears = how; s.looks = () => V(BIER.x, TOP - 0.75, BIER.z); if (!is && typeof document !== 'undefined') { game.light.edge?.on(s.body.group); if (name === 'shek') void hisHead(s.body); if (name === 'cook') void headed(s.body, HEAD); if (name === 'wu') void wuHead(s.body); } }
-  quiet(true); const playing: Goes = {
+  const last = { ...hero.pos }; quiet(true); const playing: Goes = {
     hands: 'walk',
     skip() { stood = 99; }, shot: { boom: 0.8, tilt: 0.06 },
-    tick(dt) { if (flat(hero.pos, foot) < 1.1 && Math.hypot(hero.vel.x, hero.vel.z) < 0.4) stood += dt; return stood > 9 ? 'done' : 'on'; },
+    /* (by how far he comes, not by his keys: whoever leans on against the lane's end stands there too) */ tick(dt) { if (flat(hero.pos, foot) < 1.1 && flat(hero.pos, last) < 0.4 * dt) stood += dt; last.x = hero.pos.x; last.z = hero.pos.z; return stood > 9 ? 'done' : 'on'; },
     stop() { quiet(false); game.armed = was; scene.lit(false); c.clear(); },
   };
   return playing;
@@ -122,31 +123,32 @@ export const noon: BuildPlace = async () => {
   shape.box([-3.98, y - 0.16, -6.3], [3.98, y - 0.07, -2.6], { scan: 'plain', tint: [0.012, 0.01, 0.008], wet: 0 });
   // on it: a table, a lamp and a chair. Nobody is there
   const chair = (x: number, b: number, z: number, way: 1 | -1): void => { shape.box([x - 0.21, b + 0.42, z - 0.21], [x + 0.21, b + 0.46, z + 0.21], P.wood, { bevel: 0.01 }); for (const u of [-0.18, 0.18]) { shape.box([x + u - 0.018, b, z - way * 0.18 - 0.018], [x + u + 0.018, b + 0.95, z - way * 0.18 + 0.018], P.wood); shape.box([x + u - 0.018, b, z + way * 0.18 - 0.018], [x + u + 0.018, b + 0.42, z + way * 0.18 + 0.018], P.wood); } for (const h of [0.66, 0.84]) shape.box([x - 0.17, b + h, z - way * 0.18 - 0.01], [x + 0.17, b + h + 0.07, z - way * 0.18 + 0.01], P.wood); };
-  shape.box([-0.5, y + 0.72, -4.9], [0.5, y + 0.76, -4.3], P.wood, { bevel: 0.01 }); for (const x of [-0.44, 0.44]) for (const z of [-4.84, -4.36]) shape.box([x - 0.025, y, z - 0.025], [x + 0.025, y + 0.72, z + 0.025], P.wood); chair(0.95, y, -4.6, 1);
-  shape.tube([[-0.12, y + 0.76, -4.6], [-0.12, y + 0.8, -4.6]], 0.06, P.brass, 14, true); shape.tube([[-0.12, y + 0.8, -4.6], [-0.12, y + 0.95, -4.6]], 0.04, { scan: 'plain', tint: [1, 0.62, 0.28], glow: 0.8 }, 14, true); shape.lamp({ at: [-0.12, y + 1.1, -4.6], colour: [1, 0.66, 0.36], power: 9, reach: 5, kind: 'lamp' });
+  shape.box([-0.5, y + 0.72, -4.9], [0.5, y + 0.76, -4.3], P.wood, { bevel: 0.01 }); for (const x of [-0.44, 0.44]) for (const z of [-4.84, -4.36]) shape.box([x - 0.025, y, z - 0.025], [x + 0.025, y + 0.72, z + 0.025], P.wood); chair(0.95, y, -4.6, 1); if (ANSWERS.plays) chair(-0.95, y, -4.6, 1);
+  shape.tube([[-0.12, y + 0.76, -4.6], [-0.12, y + 0.8, -4.6]], 0.06, P.brass, 14, true); if (!ANSWERS.plays) shape.tube([[-0.12, y + 0.8, -4.6], [-0.12, y + 0.95, -4.6]], 0.04, { scan: 'plain', tint: [1, 0.62, 0.28], glow: 0.8 }, 14, true); shape.lamp({ at: [-0.12, y + 1.1, -4.6], colour: [1, 0.66, 0.36], power: 9, reach: 5, kind: 'lamp' });
   // the front row: his chair, and one beside it. A white cloth lies over his
   chair(SEAT.his.x, 0, SEAT.his.z, -1); chair(SEAT.mine.x, 0, SEAT.mine.z, -1); for (const p of rows()) shape.box([p.at.x - 0.17, 0.36, p.at.z - 0.15], [p.at.x + 0.17, 0.4, p.at.z + 0.15], P.planks, { bevel: 0.01 }), [-0.13, 0.13].forEach((u) => shape.box([p.at.x + u - 0.02, 0, p.at.z - 0.12], [p.at.x + u + 0.02, 0.36, p.at.z + 0.12], P.wood));
   // his door in its frame: the house behind it is gone
-  { const { z } = SEAT.door; for (const k of [-1, 1]) s.box(k > 0 ? 0.52 : -0.64, k > 0 ? 0.64 : -0.52, 0, 2.2, z - 0.09, z + 0.09, P.wood); s.box(-0.7, 0.7, 2.2, 2.34, z - 0.1, z + 0.1, P.wood); s.box(-0.52, 0.52, 0, 2.2, z - 0.03, z + 0.03, P.red); shape.box([-0.5, 0, z - 0.8], [0.5, 0.02, z - 0.12], { scan: 'plain', tint: [0.2, 0.15, 0.1], wet: 0 }); shape.tube([[0.4, 1.02, z - 0.03], [0.4, 1.02, z - 0.08]], 0.025, P.brass, 10, true); }
+  { const { z } = SEAT.door; for (const k of [-1, 1]) s.box(k > 0 ? 0.52 : -0.64, k > 0 ? 0.64 : -0.52, 0, 2.2, z - 0.09, z + 0.09, P.wood); s.box(-0.7, 0.7, 2.2, 2.34, z - 0.1, z + 0.1, P.wood); if (!ANSWERS.plays) s.box(-0.52, 0.52, 0, 2.2, z - 0.03, z + 0.03, P.red); const mat = ANSWERS.plays ? 0.98 : 0; /* (his mat lies on the street's side; as long as nobody goes there, on this one) */ shape.box([-0.5, 0, z - 0.8 + mat], [0.5, 0.02, z - 0.12 + mat], { scan: 'plain', tint: [0.2, 0.15, 0.1], wet: 0 }); if (!ANSWERS.plays) shape.tube([[0.4, 1.02, z - 0.03], [0.4, 1.02, z - 0.08]], 0.025, P.brass, 10, true); }
   const worn = (p: Paint, k: number): Paint => { const [a, b, c] = p.tint ?? [1, 1, 1]; return { ...p, tint: [a * k, b * k, c * k * 0.97], grime: 0.9 }; };
   shape.box([-190, -37, -230], [190, -36, 130], worn(P.stone, 0.4));
   // (down in the gap, roofs under roofs)
   for (let i = 0; i < 44; i++) { const x = -48 + r() * 96, z = -13 - r() * 21, h = -24 + r() * 9, w = 2 + r() * 3; shape.box([x - w, -36, z - w], [x + w, h, z + w], worn(i % 2 ? P.cast : P.plaster, 0.5)); shape.box([x - w - 0.3, h, z - w - 0.3], [x + w + 0.3, h + 0.25, z + w + 0.3], i % 3 ? P.roof : P.tiles); }
   const far = await across(shape, r, worn(P.cast, 0.45));
-  return { look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [draped(), ...far], wet: 0.01, lights: { clock: 15.2, bearing: 215, open: 14 }, marks: { start: mark(-3.4, 1.2, PI), seat: mark(SEAT.mine.x, 0.75, PI) }, box: { min: V(-9, -0.5, -7), max: V(9, 3, 12) } };
+  return { look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [draped(), ...far, ...(ANSWERS.plays ? parts(SEAT.stage) : [])], wet: 0.01, lights: { clock: 15.2, bearing: 215, open: 14 }, marks: { start: mark(-3.4, 1.2, PI), seat: mark(SEAT.mine.x, 0.75, PI) }, box: { min: V(-9, -0.5, -7), max: V(9, 3, 12) } };
 };
 /** the street, on its own stools, behind the two chairs */
-function rows(): Sits[] { const r = dice(77), all: Sits[] = []; for (let row = 0; row < 4; row++) for (let i = 0; i < 9; i++) { const x = (i - 4) * 0.92 + (row % 2) * 0.4; if (row === 0 && Math.abs(x) < 0.5) continue; all.push({ at: V(x + r() * 0.1, 0, 1.7 + row * 1.25 + r() * 0.12), facing: PI, seat: 0.4, holds: [], child: (row * 9 + i) % 13 === 6 }); } return all; }
+function rows(): Sits[] { const r = dice(77), all: Sits[] = []; for (let row = 0; row < 4; row++) for (let i = 0; i < 9; i++) { const x = (i - 4) * 0.92 + (row % 2) * 0.4; if (ANSWERS.plays ? !free(x) : row === 0 && Math.abs(x) < 0.5) continue; all.push({ at: V(x + r() * 0.1, 0, 1.7 + row * 1.25 + r() * 0.12), facing: PI, seat: 0.4, holds: [], child: (row * 9 + i) % 13 === 6 }); } return all; }
 const street = once((game: Game) => { const c = new Crowd4(game, rows(), true); c.sees = V(0, 1.6, -4.6); game.extras.add(c); return c; });
 /** The haze over the gap takes a warm colour: the hour's own is blue. Whenever the light has set its own again, it is warmed anew */
 const warms = (game: Game): (() => void) => {
   let mine = -1; return () => { const c = (game as unknown as { view?: { light?: { air?: { haze: { sky: { value: THREE.Color } } | null } } } }).view?.light?.air?.haze?.sky.value; if (!c || c.r === mine) return; const l = (c.r + c.g + c.b) / 3; c.setRGB(l * 1.13, l * 1.0, l * 0.85); mine = c.r; };
 };
 /** "Sit down": beside the empty chair. The stage stays empty, and nobody says anything */
-export const sit: Beat = ({ game }) => {
-  const { hero } = game, was = game.armed; let sat = 0; game.light.reset(); game.armed = false; street(game); game.put('start'); const warm = warms(game);
+export const sit: Beat = (o) => {
+  const { game } = o, { hero } = game, was = game.armed; let sat = 0; game.light.reset(); game.armed = false; street(game); game.put('start'); const warm = warms(game);
   const c = Cast.in(game); for (const [name, role, x] of [['yun', YUN, -1.7], ['fong', FONG, 1.6], ['fei', FEI, 2.5]] as const) { const s = c.put(name, role, { x, y: 0, z: 0.55, facing: PI }); s.st.mode = 'sit'; s.st.seat = 0.44; s.looks = () => V(0, 0.4, -4.6); }
-  quiet(true); const playing: Goes = {
+  quiet(true); if (ANSWERS.plays) { const on = show(o, street(game), { mine: SEAT.mine, stage: SEAT.stage }, () => { quiet(false); game.armed = was; c.clear(); }), tick = on.tick.bind(on); return Object.assign(on, { tick: (dt: number) => { warm(); return tick(dt); } }); }
+  const playing: Goes = {
     get hands() { return sat ? 'none' as const : 'walk' as const; }, skip() { sat = 99; },
     use: () => (!sat && flat(hero.pos, SEAT.mine) < 1.7 ? { at: SEAT.mine, word: 'Sit down', press: () => { sat = 0.01; game.sound('step_wood', SEAT.mine); } } : null),
     body: () => (sat ? { pos: V(SEAT.mine.x, 0, SEAT.mine.z + 0.02), facing: PI, vel: V(0, 0, 0), grounded: true, mode: 'sit', seat: 0.46, armed: false } : null),

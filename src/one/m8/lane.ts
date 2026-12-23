@@ -35,7 +35,7 @@ export const lane: BuildPlace = async () => {
   // the wall: small stone doors, row over row, each with its two characters worn off and a cup for a stick
   s.box(35, 36, 0, 9, -14, -8.4, P.stone); for (let y = 0; y < 6; y++) for (let i = 0; i < 6; i++) { const z = -12.95 + i * 0.66, v = TOP + 0.25 + y * 0.78; shape.box([34.95, v, z], [35.02, v + 0.64, z + 0.54], { ...P.stone, tint: r() < 0.2 ? [0.3, 0.29, 0.28] : [0.52, 0.52, 0.5] }, { bevel: 0.015 }); shape.box([34.9, v + 0.04, z + 0.22], [34.96, v + 0.1, z + 0.32], P.iron); }
   // white cloth over the lane: nobody has washing out today
-  for (const [x0, y0, z0, x1, y1, z1] of [[-1.7, 4.6, 9, 1.7, 4.8, 8.7], [-1.7, 4.9, 3.5, 1.7, 4.7, 3.8], [8.5, 5.4, -13.2, 8.8, 5.6, -9.4], [17, 5.5, -13.2, 16.7, 5.3, -9.4], [23, 5.4, -13.2, 23.2, 5.7, -9.4]] as const) {
+  for (const [x0, y0, z0, x1, y1, z1] of [[-1.7, 4.6, 9, 1.7, 4.8, 8.7], [-1.7, 4.9, 3.5, 1.7, 4.7, 3.8], [8.5, 5.4, -13.2, 8.8, 5.6, -9.4], /* (these two over the lens, that passes here as they stop for nobody) */ [17, 7.2, -13.2, 16.7, 7, -9.4], [23, 7.1, -13.2, 23.2, 7.4, -9.4]] as const) {
     shape.tube([[x0, y0, z0], [(x0 + x1) / 2, (y0 + y1) / 2 - 0.22, (z0 + z1) / 2], [x1, y1, z1]], 0.012, P.iron, 4); for (let i = 1; i < 6; i++) { const k = i / 6, x = x0 + (x1 - x0) * k, z = z0 + (z1 - z0) * k, y = y0 + (y1 - y0) * k - 0.88 * k * (1 - k), wide = Math.abs(x1 - x0) > 1 ? [0.17, 0.008] : [0.008, 0.2]; shape.box([x - wide[0], y - 0.75 - 0.25 * r(), z - wide[1]], [x + wide[0], y, z + wide[1]], { scan: 'plain', tint: [0.72, 0.7, 0.65], wet: 0 }); }
   }
   return {

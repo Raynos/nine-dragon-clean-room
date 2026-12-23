@@ -50,7 +50,7 @@ export const carry: Beat = ({ game, fresh }) => {
   const under = (): boolean => Math.abs(coffin.x - (LANE.beam - 1.2)) < 2.6 && coffin.x < LANE.beam + 0.2 && coffin.z < -8;
   return {
     /** for whoever looks at one place of the way (stills) */ coffin, line,
-    hands: 'all', /* (upright, whoever speaks stands behind his own words: the lens looks up, till the line is behind them) */ get shot() { return { boom: COFFIN_SHOT.boom, tilt: COFFIN_SHOT.tilt + 0.22 * up, rise: COFFIN_SHOT.rise }; },
+    hands: 'all', /* (upright, whoever speaks stands behind his own words: the lens looks up, till the line is behind them) */ get shot() { return { boom: COFFIN_SHOT.boom, tilt: COFFIN_SHOT.tilt + 0.3 * up, rise: COFFIN_SHOT.rise }; },
     get prompt() { return coffin.wait ? { press: 'interact' as const, text: 'Lift together' } : under() ? { press: 'interact' as const, text: 'Let it down', hold: 1, far: coffin.low } : null; },
     tick(dt) {
       up += Math.max(-dt / 1.4, Math.min(dt / 1.4, (line.t >= 0 && coffin.x < LANE.guards && game.camera.aspect < 1 ? 1 : 0) - up)); if (!slipped && coffin.x > LANE.slip) { slipped = true; coffin.slipNow(3); }
