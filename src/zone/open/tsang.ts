@@ -32,7 +32,7 @@ class Fists extends Less {
 
 class Hall {
   private foe: Foe | null = null; private tsang: Tsang | null = null; private parts: Parts | undefined; private ropes: Ropes | null = null; private fists: Fists | null = null; private drawn: (() => void) | null = null;
-  private asked = false; private over = false; private tries = 0; private spoke = false; private fights = false; private done = false; private says = 0; /** he is on the floor, and so far they have counted */ private counted = 0; /** he can be drawn; and s until his ground is asked for again */ private came = false; private late = 0;
+  private asked = false; private over = false; private tries = 0; private spoke = false; /** he has beaten him before this */ private won = false; private fights = false; private done = false; private says = 0; /** he is on the floor, and so far they have counted */ private counted = 0; /** he can be drawn; and s until his ground is asked for again */ private came = false; private late = 0;
   constructor(private readonly o: Zone, private readonly mark: Mark, private readonly rope: Vec) {}
   /** Beaten by him one gets up at his way in, to go again at once: nearer than the district's own place for it, which is for everything else */
   private fetches(): void { const { game } = this.o, way = game.marks['tsang-in']; if (this.fights && way) game.put(way); }
@@ -41,6 +41,7 @@ class Hall {
     makesRoom(o.game, at, o.game.marks['tsang-in']);
     const nav = floorRound(fight.phys, at, 4); this.foe = null; if (!nav) return; this.ropes = new Ropes(fight.phys, at, facing); this.ropes.end();
     const { foe, tsang } = tsangIn(fight, LEVEL, { ...at }, facing, { ropes: this.ropes, tries: this.tries, clean: o.visit.won.camps.includes(crews.tsang.clean), on: (e) => { if (e.type === 'beaten') this.beaten(); else if (e.type === 'bell') game.sound('bell', at); else if (e.type === 'count') this.counted = e.n; else if (e.type === 'up') this.counted = 0; } }, { nav });
+    this.won = o.visit.won.heads.includes(ID); if (this.won) { this.spoke = true; o.haul.again.add(foe); }
     this.foe = foe; this.tsang = tsang; this.fights = false; foe.hold(1e9); headFight(fight, o.visit, foe, ID);
     const body = new FoeBody(foe, 'npc', { ...BODY, holds: true }, this.parts); void headed(body.body, ID); game.wears(foe, { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); } }); game.light.edge?.on(body.body.group); this.offers();
   }
@@ -73,13 +74,15 @@ class Hall {
     const { o } = this; this.done = true; this.fights = false; this.offers();
     const all = foePay('boss', LEVEL, o.visit.earner.person.level), had = foePay('elite', LEVEL, o.visit.earner.person.level); const more = { xp: all.xp - had.xp, coins: all.coins - had.coins };
     // (into his purse, and then told: `gives` only tells it)
-    o.visit.earner.take(more); o.haul.gives(more, 'Tsang'); this.says = 1.8;
+    o.visit.earner.take(more); o.haul.gives(more, 'Tsang'); if (!this.won) o.haul.prize(); this.says = 1.8;
   }
   tick(dt: number): void {
     const { o, mark: { at }, foe } = this;
     if (!this.asked && o.near(at, NEAR)) { this.asked = true; void partsOf(BODY, 'npc').then((p) => { if (this.over) return; this.parts = p; this.came = true; }).catch((e: unknown) => { console.warn('Tsang does not come:', e); }); }
     if (!foe) { if (this.came && (this.late -= dt) <= 0) this.stands(); return; }
-    if (this.says > 0 && (this.says -= dt) <= 0) { if (o.plays(o.game.talk('tsang/after'), () => { this.back(); })) return; this.says = 0.5; }
+    if (this.says > 0 && (this.says -= dt) <= 0) { if (this.won) { this.back(); return; } if (o.plays(o.game.talk('tsang/after'), () => { this.back(); })) return; this.says = 0.5; }
+    // (half an hour later he is there again, also for somebody who never left the district; but nobody sees him come)
+    if (this.done && this.says <= 0 && !this.fists && !o.near(at, NEAR) && o.visit.headBack(ID) <= 0) { this.done = false; this.tries = 0; o.fight.remove(foe); this.stands(); return; }
     if (!this.done && !o.fight.foes.includes(foe)) { this.back(); this.tries++; this.fetches(); this.stands(); }
   }
   end(): void { this.over = true; this.back(); if (this.foe) this.o.fight.remove(this.foe); }
@@ -88,7 +91,7 @@ class Hall {
 export default {
   id: ID,
   begin(o) {
-    const mark = markOf(o, ID); if (!mark || o.visit.won.heads.includes(ID)) return;
+    const mark = markOf(o, ID); if (!mark || o.visit.headBack(ID) > 0) return;
     // (as high as the top rope: out of reach of who only walks by, kit/less.ts)
     const by = markOf(o, 'tsang-rope')?.at ?? mark.at, rope = { x: by.x, y: mark.at.y + 1.25, z: by.z }, h = new Hall(o, mark, rope); return { tick: (dt) => { h.tick(dt); }, end: () => { h.end(); } };
   },

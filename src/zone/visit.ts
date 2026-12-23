@@ -19,6 +19,7 @@ import spotPart, { type Spot } from './parts/spot';
 import storyPart from './parts/story';
 import timePart from './parts/time';
 import wheelsPart, { type Wheels } from './parts/wheels';
+import bossesPart from './parts/bosses';
 import wonPart, { type Won } from './parts/won';
 import type { Vec } from '../core/hook';
 import type { Gear } from '../game/items';
@@ -64,6 +65,8 @@ export class City {
   tick(dt: number): void { this.clock.tick(dt); }
 }
 
+/** a head of a district is there again after so many seconds of play */
+export const HEAD_BACK = 30 * 60;
 export class Visit {
   readonly file: HeroFile;
   readonly quests: Quests;
@@ -115,10 +118,13 @@ export class Visit {
   beatHead(id: string): boolean {
     const first = !this.won.heads.includes(id);
     if (first) this.won.heads.push(id);
+    this.file.mine.get(bossesPart).beaten[id] = this.earner.person.played;
     for (const f of [...this.headEars]) f(id);
     this.keep();
     return first;
   }
+  /** Seconds of play until a head he has beaten stands there again; 0: he is there. (A win from before this was counted is long ago) */
+  headBack(id: string): number { const { beaten } = this.file.mine.get(bossesPart); return this.won.heads.includes(id) ? Math.max(0, Math.min(HEAD_BACK, (beaten[id] ?? -Infinity) + HEAD_BACK - this.earner.person.played)) : 0; }
   /** calm ground, or a calm moment on something that moves. In a fight it is not told, so he comes back to where he stood before it */
   stands(on: string | null, at: Vec, shape: string, ride: Spot['ride'] = null): void { Object.assign(this.spot, { on, at: { ...at }, shape, ride }); }
   /** one of the foes a quest sent is down, and stays down */

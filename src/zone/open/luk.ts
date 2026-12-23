@@ -27,7 +27,7 @@ const markOf = (o: Zone): Mark | undefined => o.game.marks[ID];
 
 class Yard {
   private foe: Foe | null = null; private luk: Luk | null = null; private view: LukView | null = null; private rice: Rice | null = null; private sacks: RiceView | null = null;
-  private asked = false; private over = false; private parts: Parts | undefined; private tries = 0; private level: number = LEVELS[0]; private spoke = false; private fights = false; private away = 0; private done = false;
+  private asked = false; private over = false; private parts: Parts | undefined; private tries = 0; private level: number = LEVELS[0]; private spoke = false; /** he has beaten him before this */ private won = false; private fights = false; private away = 0; private done = false;
   constructor(private readonly o: Zone, private readonly mark: Mark) {}
   /** Beaten by him one gets up at his way in, to go again at once: nearer than the district's own place for it, which is for everything else */
   private fetches(): void { const { game } = this.o, way = game.marks['luk-in']; if (this.fights && way) game.put(way); }
@@ -40,6 +40,7 @@ class Yard {
     // (the yard's long side lies across the way he looks, and nothing stands right before him)
     const beaten = (id: string): boolean => o.visit.won.camps.includes(id), rice = this.rice = new Rice(fight.phys, at, facing - Math.PI / 2);
     const { foe, luk } = lukIn(fight, this.level = Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level + 1)), { ...at }, facing, { rice, tries: this.tries, ...(beaten(CREWS.rope) ? { rope: 1 } : {}), half: beaten(CREWS.water), on: (e) => { if (e.type === 'can') this.view?.cut(e.side); if (e.type === 'beaten') this.beaten(); } }, { nav });
+    this.won = o.visit.won.heads.includes(ID); if (this.won) o.haul.again.add(foe);
     this.foe = foe; this.luk = luk; this.fights = false; this.away = 0; foe.hold(1e9); headFight(fight, o.visit, foe, ID);
     const view = this.view = new LukView(foe, luk, this.parts); void headed(view.body.body, ID); game.wears(foe, view); game.light.edge?.on(view.group);
     void RiceView.of(rice).then((v) => { if (this.over || this.rice !== rice) { v.end(); return; } this.sacks = v; game.scene.add(v.mesh); }).catch((e: unknown) => { console.warn('no rice in the yard:', e); });
@@ -48,7 +49,7 @@ class Yard {
   private offers(): void {
     const { o, mark } = this;
     o.marks(this.done ? [] : [{ id: ID, kind: 'elite', at: mark.at, name: 'Luk', level: this.level }]);
-    o.offers(this.done || this.fights || !this.foe ? [] : [{ id: ID, at: mark.at, reach: 3.4, word: this.spoke ? 'Fight Luk' : 'Talk to Luk', press: () => { o.plays(o.game.talk(this.spoke ? 'luk/again' : 'luk/before'), () => { this.begins(); }); } }]);
+    o.offers(this.done || this.fights || !this.foe ? [] : [{ id: ID, at: mark.at, reach: 3.4, word: this.spoke || this.won ? 'Fight Luk' : 'Talk to Luk', press: () => { if (this.won && !this.tries) this.begins(); else o.plays(o.game.talk(this.spoke ? 'luk/again' : 'luk/before'), () => { this.begins(); }); } }]);
   }
   private begins(): void {
     const { foe } = this; if (!foe || foe.gone || this.fights) return; this.spoke = true; this.fights = true; foe.hold(0); foe.wake(); this.offers();
@@ -61,7 +62,7 @@ class Yard {
     const all = foePay('boss', this.level, o.visit.earner.person.level), had = foePay('elite', this.level, o.visit.earner.person.level); const more = { xp: all.xp - had.xp, coins: all.coins - had.coins };
     // (into his purse, and then told: `gives` only tells it)
     o.visit.earner.take(more); o.haul.gives(more, 'Luk');
-    this.says = 1.6;
+    if (!this.won) { o.haul.prize(); this.says = 1.6; }
   }
   /** he can be drawn; and s until his ground is asked for again */ private came = false; private late = 0;
   /** s until he says the last of it */ private says = 0;
@@ -70,7 +71,8 @@ class Yard {
     if (!this.asked && o.near(at, NEAR)) { this.asked = true; void Promise.all([partsOf(LUK, 'npc'), layLuggage([{ name: 'sack', at: [0, 0, 0] }])]).then(([p]) => { if (this.over) return; this.parts = p; this.came = true; }).catch((e: unknown) => { console.warn('Luk does not come:', e); }); }
     if (!foe) { if (this.came && (this.late -= dt) <= 0) this.stands(); return; }
     if (this.says > 0 && (this.says -= dt) <= 0 && !o.plays(o.game.talk('luk/after'))) this.says = 0.5;
-    if (this.done) return;
+    // (half an hour later he is there again, also for somebody who never left the district; but nobody sees him come)
+    if (this.done) { if (this.says <= 0 && !o.near(at, GONE) && o.visit.headBack(ID) <= 0) { this.done = this.spoke = false; this.tries = 0; o.fight.remove(foe); this.stands(); } return; }
     // beaten by him: everybody was taken off the floor, and he stands there again, a little kinder
     if (!o.fight.foes.includes(foe)) { this.tries++; this.fetches(); this.stands(); return; }
     this.away = this.fights && !o.near(at, LEFT.m) ? this.away + dt : 0; if (this.away > LEFT.s) { o.fight.remove(foe); this.stands(); }
@@ -81,5 +83,5 @@ class Yard {
 
 export default {
   id: ID,
-  begin(o) { const mark = markOf(o); if (!mark || o.visit.won.heads.includes(ID)) return; const y = new Yard(o, mark); return { tick: (dt) => { y.tick(dt); }, draw: (dt) => { y.draw(dt); }, end: () => { y.end(); } }; },
+  begin(o) { const mark = markOf(o); if (!mark || o.visit.headBack(ID) > 0) return; const y = new Yard(o, mark); return { tick: (dt) => { y.tick(dt); }, draw: (dt) => { y.draw(dt); }, end: () => { y.end(); } }; },
 } satisfies Part;

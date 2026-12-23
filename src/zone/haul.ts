@@ -47,7 +47,7 @@ const NOT_YET: readonly Slot[] = ['bow'];
 const lands = (f: Foe, to: Vec): Vec => { const { x, y, z } = f.pos; if (!f.yielded) return { x, y, z }; const d = Math.hypot(to.x - x, to.z - z) || 1, k = Math.min(1, d / 2) / d; return { x: x + (to.x - x) * k, y, z: z + (to.z - z) * k }; };
 export class Haul {
   readonly fallen: Fallen[] = [];
-  private readonly ears: ((e: HaulEvent) => void)[] = []; private readonly known = new WeakSet<Fight>(); private readonly paid = new WeakSet<Foe>(); private readonly rng: Rng;
+  private readonly ears: ((e: HaulEvent) => void)[] = []; private readonly known = new WeakSet<Fight>(); private readonly paid = new WeakSet<Foe>(); /** heads he has beaten before: they leave something as seldom as a plain man */ readonly again = new WeakSet<Foe>(); private readonly rng: Rng;
   private fight: Fight | null = null; private shown: number; private quiet = 0; private ids = 0; private beaten = 0;
   /** he has left this stay for good: from now on it hears nothing of the quests any more. (Not when the page is only being saved) */
   readonly ends: () => void;
@@ -104,7 +104,7 @@ export class Haul {
   private pays(f: Foe): void {
     if (this.paid.has(f) || !this.fight || (f.kind.family as string) === 'zhen') return; this.paid.add(f); this.beaten++; const { earner, gear } = this.visit, at = lands(f, this.fight.hero.pos), purse = this.free ? earner.foe(f.rank, f.level) : earner.missionFoe(this.quest, f.rank), p = purse.xp ? purse : earner.take(this.little(f)); this.counts();
     if (p.xp || p.coins) this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: f.kind.name, at });
-    const got = drop(this.rng, gear, { level: Math.max(this.quest.level, f.level), rank: f.rank }, this.shown, false, NOT_YET, gear.next === 1 && this.beaten >= RULES.first); gear.parts += got.parts;
+    const got = drop(this.rng, gear, { level: Math.max(this.quest.level, f.level), rank: this.again.has(f) ? 'common' : f.rank }, this.shown, false, NOT_YET, gear.next === 1 && this.beaten >= RULES.first); gear.parts += got.parts;
     // (a rare in the street leaves what he is known for, the first time; after that he leaves what the dice say)
     const named = this.free && f.rare && f.variant ? reward(gear, f.variant.replaceAll('_', '-'), NOT_YET) : null, item = named ?? got.item; if (item) this.finds(item, at);
     this.soon();
