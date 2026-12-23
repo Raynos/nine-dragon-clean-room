@@ -5,9 +5,11 @@ import type { Shapes } from '../../zone/city/shapes';
 import { ALLEYS, BARRELS, SAILS, byHand, paving } from './dressing';
 import { guards } from './edge';
 import { RAILS } from './engine';
+import { FORGE, HARD } from './forge';
 import { END, KEPT, STAND } from './keepers';
+import { BARRELS_NORTH, HUT, JAR, POSTS, RACK, pavingNorth } from './north';
 import { PLAN } from './plan';
-import { BACK, BRAKE, DECK, DRUM, FIVE, GATE, LIP, MOUTH, ROAD, SHELF, by, type V2 } from './where';
+import { BACK, BRAKE, DECK, DRUM, FIVE, GATE, LIP, MOUTH, ROAD, SHELF, STAIR, by, type V2 } from './where';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
 const RAD = Math.PI / 180;
@@ -19,19 +21,23 @@ export function solidsOf(): Flat[] {
   for (const line of LIP) line.slice(1).forEach((b, i) => out.push(wall(line[i]!, b, ROAD, 1.1, .1)));
   for (const line of BACK) line.slice(1).forEach((b, i) => out.push(wall(line[i]!, b, SHELF, 1.3, .36)));
   out.push(wall([MOUTH.x, MOUTH.north], [MOUTH.x, MOUTH.south], ROAD, MOUTH.high, .1));
+  // the north: the stair's gate, the hut, the posts and the rack of the students, and what stands before the grease shed
+  out.push(wall([STAIR.x, STAIR.north], [STAIR.x, STAIR.south], ROAD, STAIR.high, .12), { x: HUT.x, y: ROAD + 1.4, z: HUT.z, hx: HUT.half, hy: 1.4, hz: HUT.deep, yaw: HUT.turn * RAD }, { x: RACK.x, y: ROAD + .58, z: RACK.z, hx: .88, hy: .58, hz: .22, yaw: 0 }, { x: JAR.x, y: ROAD + .3, z: JAR.z, hx: .27, hy: .3, hz: .27, yaw: 0 }, { x: -229.9, y: ROAD + .25, z: -192.8, hx: .9, hy: .25, hz: .3, yaw: 0 });
+  for (const [x, z] of POSTS) out.push({ x, y: ROAD + .86, z, hx: .16, hy: .86, hz: .16, yaw: 0 }); for (const [x, z] of BARRELS_NORTH) out.push({ x, y: ROAD + .45, z, hx: .28, hy: .45, hz: .28, yaw: 0 });
   for (const a of ALLEYS) out.push(wall([a.x, a.z - a.half], [a.x, a.z + a.half], SHELF, 3.5, .3));
   out.push(wall([GATE.x, GATE.z - GATE.wide / 2], [GATE.x, GATE.z + GATE.wide / 2], SHELF, 2.6, .2), { x: BRAKE.x, y: ROAD + .4, z: BRAKE.z, hx: .3, hy: .4, hz: .25, yaw: 0 });
   for (const [x, z] of BARRELS) out.push({ x, y: ROAD + .45, z, hx: .28, hy: .45, hz: .28, yaw: 0 }); for (const [x, z] of SAILS) out.push({ x, y: ROAD + 1, z, hx: .2, hy: 1, hz: 1, yaw: 0 });
   for (const z of [-156, -150.4, -136.4]) out.push({ x: -224, y: ROAD + .5, z, hx: .4, hy: .5, hz: 1.15, yaw: 0 });
   out.push({ x: DRUM.x, y: ROAD + .45, z: DRUM.z, hx: .28, hy: .45, hz: .28, yaw: 0 });
   out.push({ x: END.x, y: ROAD + END.high / 2, z: END.z, hx: END.half, hy: END.high / 2, hz: END.deep, yaw: 0 });
+  for (const q of HARD) out.push({ x: FORGE.x + q.x, y: ROAD + q.high / 2, z: FORGE.z + q.z, hx: q.hx, hy: q.high / 2, hz: q.hz, yaw: 0 });
   for (const { x, z, turn, solid: q } of KEPT) if (q) out.push({ x, y: ROAD + q[1], z, hx: q[0], hy: q[1], hz: q[2], yaw: turn * RAD });
   const m = at((DECK.u0 + DECK.u1) / 2, (DECK.v0 + DECK.v1) / 2); out.push({ x: m[0], y: DECK.y - .1, z: m[1], hx: (DECK.u1 - DECK.u0) / 2, hy: .1, hz: (DECK.v1 - DECK.v0) / 2, yaw: FIVE.turn * RAD });
   for (const [a, b] of RAILS) out.push(wall(at(...a), at(...b), DECK.y, 1.1, .08)); return out;
 }
 const solid = ({ yaw, ...b }: Flat): Solid => ({ tone: 'wall', ...b, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
 export const shapes: Shapes = () => {
-  const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); paving(look.wet);
+  const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); paving(look.wet); pavingNorth(look.wet);
   // (the kit's shop lamps are made for a narrow street: under this open sky they burn the walls white)
   for (const l of lamps) if (l.kind !== 'lamp') l.power *= .25;
   // (and the dead shop's own cold ones, a hand's breadth over the tea stand's awning, only glow: the stand has two lanterns)

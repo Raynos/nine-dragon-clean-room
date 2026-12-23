@@ -7,9 +7,10 @@ import { moving } from '../../src/districts/engine-row/moving';
 import { people } from '../../src/districts/engine-row/people';
 import { PLAN } from '../../src/districts/engine-row/plan';
 import { shapes, solidsOf } from '../../src/districts/engine-row/shapes';
+import { BUYS, HARD, PIN, SMITH, lifted } from '../../src/districts/engine-row/forge';
 import { KEPT } from '../../src/districts/engine-row/keepers';
-import { BEFORE, DECK, ENGINES, GUST, HUB, LIP, RADIUS, ROAD, WAY, by } from '../../src/districts/engine-row/where';
-import { zone } from '../../src/districts/engine-row/zone';
+import { BEFORE, DECK, ENGINES, GUST, HUB, LIP, RADIUS, ROAD, SHEDS, WAY, by } from '../../src/districts/engine-row/where';
+import { PINS, PRACTICE, zone } from '../../src/districts/engine-row/zone';
 import { faults } from '../../src/look/street/plan';
 import { QUIET } from '../../src/zone/grounds';
 
@@ -63,4 +64,26 @@ test('what the keepers work with stands clear of the engines, of everything else
 
 test('whoever runs from the gang is out of it at the travel stop, and from there to the north end', () => {
   const quiet = (x: number, z: number): boolean => zone.quiet!.some((q) => Math.hypot(q.x - x, q.z - z) < QUIET - 1); for (let z = -134; z > -162; z -= 1) expect(quiet(-225.6, z), `z ${z}`).toBe(true); expect(quiet(zone.camps[0]!.mark.x, zone.camps[0]!.mark.z)).toBe(false); expect(quiet(-226.6, -112)).toBe(false);
+});
+
+test('engine five lifts the forge\'s hammer: once for every blade, slowly up and down at once, and not at all with the brake on', () => {
+  const w = new Wheel('x'); let top = 0, falls = 0, was = 0; for (let t = 0; t < BEAT * 5; t += 1 / 60) { w.tick(1 / 60); const is = lifted(w.beat, w.pace); top = Math.max(top, is); if (was > .2 && is < .05) falls++; was = is < .05 ? 0 : Math.max(was, is); } expect(falls).toBe(5); expect(top).toBeGreaterThan(.35);
+  w.braked = true; for (let t = 0; t < 6; t += 1 / 60) w.tick(1 / 60); expect(lifted(w.beat, w.pace)).toBe(0);
+});
+test('he has room at the forge\'s counter and at the shelf with the pin, and the two buttons do not lie on one another', () => {
+  for (const [x, , z] of [BUYS, SMITH, PIN]) expect(gap(x, z)).toBeGreaterThan(.3); expect(Math.hypot(PIN[0] - BUYS[0], PIN[2] - BUYS[2])).toBeGreaterThan(2.2); for (const [i, a] of HARD.entries()) for (const b of HARD.slice(i + 1)) expect(Math.abs(a.x - b.x) > a.hx + b.hx || Math.abs(a.z - b.z) > a.hz + b.hz, `${i}`).toBe(true);
+});
+
+test('in the north everybody has room: the students on their ground, the fitter on every metre of his walk, and nobody stands in a shed', () => {
+  const free = (x: number, z: number): number => Math.min(gap(x, z), ...SHEDS.map((s) => Math.hypot(Math.max(0, s.x0 - x, x - s.x1), Math.max(0, s.z0 - z, z - s.z1)))), of = (id: string) => zone.camps.find((c) => c.id === id)!, yard = of(PRACTICE), pins = of(PINS), { by: to } = pins.walks!;
+  for (const c of [yard, pins]) for (const b of c.bands) for (const [i, f] of b.entries()) { expect(free(f.at.x, f.at.z), c.name).toBeGreaterThan(.4); for (const o of b.slice(i + 1)) expect(Math.hypot(o.at.x - f.at.x, o.at.z - f.at.z)).toBeGreaterThan(1.1); expect(f.at.x > c.box.min.x && f.at.x < c.box.max.x && f.at.z > c.box.min.z && f.at.z < c.box.max.z).toBe(true); }
+  for (const f of pins.bands[0]!) for (let k = 0; k <= 1; k += .04) { const x = f.at.x + to.x * k, z = f.at.z + to.z * k; expect(free(x, z), `${x.toFixed(1)} ${z.toFixed(1)}`).toBeGreaterThan(.6); expect(z < pins.box.max.z && z > pins.box.min.z).toBe(true); expect(Math.hypot(x - yard.mark.x, z - yard.mark.z)).toBeGreaterThan(14); }
+  for (const p of people.stands) { expect(free(p.at.x, p.at.z), p.id).toBeGreaterThan(.2); for (const c of [yard, pins]) expect(p.at.x > c.box.min.x && p.at.x < c.box.max.x && p.at.z > c.box.min.z && p.at.z < c.box.max.z, `${p.id} among ${c.name}`).toBe(false); }
+  for (const h of zone.finds!.hidden ?? []) if ('on' in h && h.on!.at.y < ROAD + 1) expect(free(h.on!.at.x, h.on!.at.z), h.id).toBeGreaterThan(.25);
+});
+test('three of them have a day of their own: somewhere at every hour, never at two places, and in one coat', () => {
+  for (const [who, ids] of [['the sailmaker', ['sews', 'sews-noon', 'sews-late', 'sews-night']], ['the greaser', ['grease', 'grease-noon', 'grease-late', 'grease-night']], ['the old woman', ['sun-early', 'sun-noon', 'looks-out', 'sun-night']]] as const) {
+    const all = ids.map((id) => people.stands.find((p) => p.id === id)!); expect(new Set(all.map((p) => JSON.stringify([p.dye, p.voice]))).size, who).toBe(1);
+    for (let h = .5; h < 24; h++) expect(all.filter(({ hours: q }) => (q![0] < q![1] ? h >= q![0] && h < q![1] : h >= q![0] || h < q![1])).length, `${who} at ${h}`).toBe(1);
+  }
 });

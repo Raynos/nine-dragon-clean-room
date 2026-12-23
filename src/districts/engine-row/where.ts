@@ -16,16 +16,22 @@ export const HUB = 475, RADIUS = 10.4, /** how far before the mast its wheel tur
 export function by(e: Engine, u: number, v: number, y = ROAD): V3 { const t = e.turn * Math.PI / 180; return [e.x + Math.cos(t) * u + Math.sin(t) * v, y, e.z - Math.sin(t) * u + Math.cos(t) * v]; }
 export const FIVE = ENGINES[3]!, SIX = ENGINES[4]!;
 
-/** the street: from the head of the cliff's stair past the three houses, between engine five and the rail, and along the keepers' shed to the sixth engine */
-export const WAY: readonly (readonly [x: number, z: number, free: number])[] = [[-226, -163, 4], [-225.9, -153, 4], [-225.7, -140, 4], [-225.6, -128, 4], [-225.6, -121, 3.6], [-224.45, -115.5, 2.2], [-224.6, -108.5, 2.2], [-226.4, -103.5, 3.2], [-227.1, -97.4, 3], [-228.2, -92.8, 2.4]];
-/** the open edge over the gorge, from north to south; between two lists one goes over the gangway to the Last Stair */
+/** the street: from the end of the rock past the wheels that stand, the two sheds and the three houses, between engine five and the rail, and along the keepers' shed to the sixth engine */
+export const WAY: readonly (readonly [x: number, z: number, free: number])[] = [[-234.6, -218.6, 3], [-232.6, -214.6, 2.2], [-230.6, -211, 2], [-228.4, -204, 2.4], [-227.4, -198, 3], [-227.2, -190, 3], [-227, -180, 3], [-226.8, -170, 3], [-226, -163, 4], [-225.9, -153, 4], [-225.7, -140, 4], [-225.6, -128, 4], [-225.6, -121, 3.6], [-224.45, -115.5, 2.2], [-224.6, -108.5, 2.2], [-226.4, -103.5, 3.2], [-227.1, -97.4, 3], [-228.2, -92.8, 2.4]];
 /** a drum at the rail across from the fruit, and the rope beside it */
 export const DRUM = { x: -223.62, z: -129.05 } as const;
 /** the mouth of the gangway to the Last Stair. Barred until that stair is open: then the bars go, and it becomes a way of the card */
 export const MOUTH = { x: -223, north: -126.4, south: -124.6, high: 2.1 } as const;
-export const LIP: readonly (readonly V2[])[] = [[[-223.4, -163.4], [-223.3, -150], [-223.1, -138], [-223, -126.4]], [[-223, -124.6], [-223.1, -114], [-223.3, -108], [-223.9, -103], [-224.7, -97.6], [-225.9, -92.2], [-226.6, -90.8]]];
-/** the parapet round the yard of engine five and behind the shed, and what ends the row in the south */
-export const BACK: readonly (readonly V2[])[] = [[[-239, -121.2], [-241.5, -119.6], [-241.5, -108.2]], [[-241.5, -104.6], [-241.5, -88.1], [-229.6, -88.1], [-226.6, -90.8]]];
+/** the head of the stair that comes up out of the gorge, behind the grease shed. Barred until that stair is dressed: then the bars go, and it is the way in on foot */
+export const STAIR = { x: -225.25, north: -187.3, south: -183.5, high: 2.2 } as const;
+/** the middle of the students' ground, past the last wheel */
+export const YARD = { x: -236.9, z: -219.6 } as const;
+/** The open edge over the gorge, each list from north to south. The first two are the houses' and the sheds', with the gangway to the Last Stair between them; the others are the
+ *  north's: round the end of the rock to the wind reader's hut, from there to the stair, and from the stair to the houses */
+export const LIP: readonly (readonly V2[])[] = [[[-223.4, -163.4], [-223.3, -150], [-223.1, -138], [-223, -126.4]], [[-223, -124.6], [-223.1, -114], [-223.3, -108], [-223.9, -103], [-224.7, -97.6], [-225.9, -92.2], [-226.6, -90.8]],
+  [[-234.5, -226.5], [-232.4, -221], [-230.3, -216.4]], [[-229.3, -213.6], [-228, -210], [-226.3, -204.6], [-225.9, -200.5], [-225.4, -193], [-225.25, -187.3]], [[-225.25, -183.5], [-225, -179], [-224.7, -172], [-224.4, -165.5], [-223.4, -163.4]]];
+/** the parapet round the yard of engine five and behind the shed, what ends the row in the south, and the same in the north */
+export const BACK: readonly (readonly V2[])[] = [[[-239, -121.2], [-241.5, -119.6], [-241.5, -108.2]], [[-241.5, -104.6], [-241.5, -88.1], [-229.6, -88.1], [-226.6, -90.8]], [[-234.5, -226.5], [-241.5, -226.5], [-241.5, -204], [-241.5, -182], [-241.5, -160.6], [-239.9, -159.6]]];
 /** the bolted gate to the deck behind the sixth engine, between them */
 export const GATE = { x: -241.5, z: -106.4, wide: 3.6 } as const;
 
@@ -36,3 +42,6 @@ export const DECK = { u0: -3.75, u1: 1.6, v0: -1.25, v1: 3.2, y: LIFT.top } as c
 export const BRAKE = { x: -226.7, z: -114.8, turn: 180 } as const;
 /** Where engine five's gust runs along the street: from under the wheel to the end of its shed. It blows south, along the rail and never across it */
 export const GUST = { from: [-227.2, -108.4] as V2, to: [-226.9, -96.4] as V2, half: 2.6 } as const;
+/** the city's two sheds, which are drawn here anew: a finger's breadth round its walls */
+export interface Shed { id: 'meters' | 'grease'; x0: number; x1: number; z0: number; z1: number; top: number }
+export const SHEDS: readonly Shed[] = [{ id: 'meters', x0: -235.47, x1: -229.72, z0: -170.93, z1: -164.17, top: 453.75 }, { id: 'grease', x0: -236.75, x1: -230.8, z0: -191.3, z1: -184.35, top: 456.75 }];

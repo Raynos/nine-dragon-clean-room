@@ -7,10 +7,10 @@ import { card } from '../../src/districts/engine-row/card';
 import { GANGWAY } from '../../src/districts/engine-row/edge';
 import { HOUSES } from '../../src/districts/engine-row/plan';
 import { shapes } from '../../src/districts/engine-row/shapes';
-import { BACK, ENGINES, LIP, ROAD, by, type V2 } from '../../src/districts/engine-row/where';
+import { BACK, ENGINES, LIP, ROAD, SHEDS, STAIR, by, type V2 } from '../../src/districts/engine-row/where';
 import { M } from '../../src/metrics';
 import { CARDS, settle } from '../../src/zone/city/district';
-import { Edge, closed, gateSolid } from '../../src/zone/city/edge';
+import { Edge, closed } from '../../src/zone/city/edge';
 import { zone } from '../../src/districts/engine-row/zone';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
@@ -20,17 +20,17 @@ const turned = (b: Solid, x: number, z = 0): Solid => ({ ...b, rot: z ? { x: 0, 
 /** where the drawn edge is at this z, and nothing beyond it: here every step past the line is a fall */
 function rim(z: number): [number, number] {
   const cross = (lines: readonly (readonly V2[])[], most: boolean): number => { const all = lines.flatMap((l) => l.slice(1).flatMap((b, i) => { const a = l[i]!; if ((a[1] - z) * (b[1] - z) > 0 || a[1] === b[1]) return []; return [a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1])]; })); return all.length ? (most ? Math.max(...all) : Math.min(...all)) : NaN; };
-  const east = cross([...LIP.slice(0, 2), [BACK[1]![2]!, BACK[1]![3]!]], true), west = cross(BACK, false); return [Number.isNaN(west) ? -241.6 : west - .1, Number.isNaN(east) ? -222.95 : east + .1];
+  /* (between two lists stand the hut and the stair's gate) */ const east = cross([...LIP, [LIP[2]!.at(-1)!, LIP[3]![0]!], [[STAIR.x, STAIR.north], [STAIR.x, STAIR.south]], [BACK[1]![2]!, BACK[1]![3]!]], true), west = cross(BACK, false); return [Number.isNaN(west) ? -241.6 : west - .1, Number.isNaN(east) ? -222.95 : east + .1];
 }
 /** the city's own ground, houses, engine feet and gangway, as they stand there */
 function city(): Solid[] {
-  const out: Solid[] = [], step = .5; for (let z = -176; z < -88.1; z += step) { const [w, e] = rim(z + step / 2); out.push(box(w, e, 446, ROAD, z, z + step)); }
+  const out: Solid[] = [], step = .5; for (let z = -226.6; z < -88.1; z += step) { const [w, e] = rim(z + step / 2); out.push(box(w, e, 446, ROAD, z, z + step)); }
   for (const h of HOUSES) out.push(box(h.x - h.deep, h.x, ROAD, h.top, h.north, h.south));
+  for (const h of SHEDS) out.push(box(h.x0, h.x1, ROAD, h.top, h.z0, h.z1)); out.push(box(-224.9, -213.6, 449.4, 450, -187.2, -183.6));
   for (const e of ENGINES) for (const u of [-1, 1]) for (const v of [-1, 1]) { const [x, , z] = by(e, u * 3.2, v * 3.2); out.push(turned(box(x - 1.55, x + 1.55, 449, 450.4, z - 1.55, z + 1.55), e.turn * Math.PI / 180)); }
   out.push(turned(box(-223.47, -215.16, 451.25, 451.45, -126.15, -124.75), 0, Math.atan2(3, 8.3))); out.push(box(-215.6, -212, 452.5, 453, -131.9, -123.3));
   for (const [z] of GANGWAY.sides) for (const [x, y, half] of GANGWAY.pieces) out.push(turned(box(x - half, x + half, y - .557, y + .557, z - .05, z + .05), 0, Math.atan2(3, 8.3)));
-  // (the shutter the city sets at the north end while nothing is open behind it. The gangway's is left out: there he is tried without)
-  out.push(gateSolid(card.ways!.find((w) => w.to === 'engine-row-north')!)); return out;
+  return out;
 }
 let place: Place; const from = { x: -225.6, y: ROAD + .1, z: -146 };
 beforeAll(async () => { const s = shapes({ phone: false }); place = new Place(await Physics.create(), { solids: [...city(), ...(process.env.NO_EDGES ? s.ground!.solids.filter((q) => !(q as Solid).edge) : s.ground!.solids)], anchors: [], updrafts: [], labels: [], spawn: from }); place.phys.step(); place.phys.refreshQueries(); }, 60_000);
@@ -55,7 +55,7 @@ describe('the edge of Engine Row', () => {
     expect(fell).toEqual([]);
   }, 240_000);
   it('holds him at the parapets and the gate', () => {
-    fell.length = 0; for (const [x, z, a] of [[-240, -112, -90], [-240, -114, -60], [-239.6, -118.6, -130], [-240, -106.4, -90], [-240, -100, -90], [-240, -90, -135], [-235, -89.6, 0], [-229.8, -89.8, 40], [-228.4, -91, 45]] as const) for (const how of HOWS) tell(`${x}, ${z}, ${a} deg, ${how}`, tries({ x, y: ROAD + .1, z }, a * Math.PI / 180, how));
+    fell.length = 0; for (const [x, z, a] of [[-240, -112, -90], [-240, -114, -60], [-239.6, -118.6, -130], [-240, -106.4, -90], [-240, -100, -90], [-240, -90, -135], [-235, -89.6, 0], [-229.8, -89.8, 40], [-228.4, -91, 45], [-240, -162, -90], [-240, -200, -90], [-240.2, -224.4, -135], [-237.2, -225, 180], [-233.6, -222.6, 60], [-231.4, -214.6, 90], [-231.2, -216.6, 60], [-226.6, -185.4, 90], [-226.4, -187.2, 70]] as const) for (const how of HOWS) tell(`${x}, ${z}, ${a} deg, ${how}`, tries({ x, y: ROAD + .1, z }, a * Math.PI / 180, how));
     expect(fell).toEqual([]);
   }, 120_000);
   it('holds him at the barred mouth of the gangway, and beside it on both sides of its bars', () => {
@@ -67,8 +67,8 @@ describe('the edge of Engine Row', () => {
 });
 
 afterEach(() => settle(() => false));
-it('opens after mission 6 and not before: every spot of it is inside, and its only way out is shut', () => {
+it('opens after mission 6 and not before: every spot of it is inside, and nothing leads out of it on foot yet', () => {
   const mine = () => CARDS.find((c) => c.id === card.id)!; settle((id) => /^m[1-5]$/.test(id)); expect(mine().open).toBeFalsy();
   settle((id) => /^m[1-6]$/.test(id)); expect(mine().open).toBe(true); const e = new Edge([mine()]);
-  for (const [k, { at }] of Object.entries({ ...mine().spots, ...zone.spots })) expect(e.inside(at), k).toBe(true); expect(closed([mine()], () => true).length).toBe(1);
+  for (const [k, { at }] of Object.entries({ ...mine().spots, ...zone.spots })) expect(e.inside(at), k).toBe(true); expect(closed([mine()], () => true).length).toBe(0);
 });

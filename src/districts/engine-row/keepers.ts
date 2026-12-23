@@ -10,8 +10,9 @@ export const STAND = { x: -228.22, z: -124.2 } as const;
 export const END = { x: -228.2, z: -126.12, half: .62, deep: .24, high: .96 } as const;
 export const KEPT: readonly Stands[] = [
   { name: 'tea-stand', x: STAND.x, z: STAND.z, turn: 90, solid: [1.2, .55, .5] }, { name: 'kettle-stove', x: -228.45, z: -121.75, turn: 70, solid: [.22, .38, .22] },
-  // along the wall of the third house, to the yard: belts, a bench to wait on, the gear that broke last winter
-  { name: 'harness-rack', x: -231.2, z: -120.9, turn: 0, solid: [.78, .9, .2] }, { name: 'lash-bench', x: -235.2, z: -120.85, turn: 0, solid: [.76, .3, .22] }, { name: 'big-gear', x: -233.2, z: -120.72, turn: 0, solid: [.8, .86, .4] }, { name: 'grease-barrel', x: -229.72, z: -120.6, turn: 0, solid: [.6, .5, .3] },
+  // along the wall of the third house, to the yard: belts, the gear that broke last winter
+  { name: 'harness-rack', x: -231.2, z: -120.9, turn: 0, solid: [.78, .9, .2] }, { name: 'big-gear', x: -233.2, z: -120.72, turn: 0, solid: [.8, .86, .4] }, { name: 'grease-barrel', x: -229.72, z: -120.6, turn: 0, solid: [.6, .5, .3] },
+  // (west of them stands the forge: forge.ts)
   // the sailmaker's corner of the yard, and a blade that waits for its wheel
   { name: 'sail-bench', x: -240.55, z: -111.9, turn: 90, solid: [.96, .4, .4] }, { name: 'spare-blade', x: -238.2, z: -108.3, turn: 0, solid: [2.8, .45, .45] },
   { name: 'tripod-hoist', x: -232.1, z: -113.1, turn: 20, solid: [.7, 1.2, .6] },

@@ -13,7 +13,7 @@ export const halfAt = (y: number): number => FOOT + (HEAD - FOOT) * Math.min(1, 
 
 /** strokes of the numbers 0 to 9 on a field of 2 x 3 */
 const STROKES: Record<string, readonly (readonly [number, number])[]> = { 0: [[0, 0], [2, 0], [2, 3], [0, 3], [0, 0]], 1: [[.4, 2.3], [1.2, 3], [1.2, 0]], 3: [[0, 3], [2, 3], [2, 0], [0, 0]], 5: [[2, 3], [0, 3], [0, 1.6], [2, 1.6], [2, 0], [0, 0]], 6: [[2, 3], [0, 3], [0, 0], [2, 0], [2, 1.6], [0, 1.6]] };
-function number(s: Shape, n: string, x: number, z0: number, y: number, size: number): void {
+export function number(s: Shape, n: string, x: number, z0: number, y: number, size: number): void {
   const wide = 2 * size + .32, from = z0 - ((n.length - 1) * wide) / 2 - size;
   // (on both sides of the tail, and to be read from each)
   for (const side of [-1, 1]) [...n].forEach((c, i) => {
