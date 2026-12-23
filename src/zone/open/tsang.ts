@@ -34,6 +34,8 @@ class Hall {
   private foe: Foe | null = null; private tsang: Tsang | null = null; private parts: Parts | undefined; private ropes: Ropes | null = null; private fists: Fists | null = null; private drawn: (() => void) | null = null;
   private asked = false; private over = false; private tries = 0; private spoke = false; private fights = false; private done = false; private says = 0; /** he is on the floor, and so far they have counted */ private counted = 0; /** he can be drawn; and s until his ground is asked for again */ private came = false; private late = 0;
   constructor(private readonly o: Zone, private readonly mark: Mark, private readonly rope: Vec) {}
+  /** Beaten by him one gets up at his way in, to go again at once: nearer than the district's own place for it, which is for everything else */
+  private fetches(): void { const { game } = this.o, way = game.marks['tsang-in']; if (this.fights && way) game.put(way); }
   private stands(): void {
     const { o, mark: { at, facing } } = this, { game, fight } = o; this.late = 0.25;
     makesRoom(o.game, at, o.game.marks['tsang-in']);
@@ -78,7 +80,7 @@ class Hall {
     if (!this.asked && o.near(at, NEAR)) { this.asked = true; void partsOf(BODY, 'npc').then((p) => { if (this.over) return; this.parts = p; this.came = true; }).catch((e: unknown) => { console.warn('Tsang does not come:', e); }); }
     if (!foe) { if (this.came && (this.late -= dt) <= 0) this.stands(); return; }
     if (this.says > 0 && (this.says -= dt) <= 0) { if (o.plays(o.game.talk('tsang/after'), () => { this.back(); })) return; this.says = 0.5; }
-    if (!this.done && !o.fight.foes.includes(foe)) { this.back(); this.tries++; this.stands(); }
+    if (!this.done && !o.fight.foes.includes(foe)) { this.back(); this.tries++; this.fetches(); this.stands(); }
   }
   end(): void { this.over = true; this.back(); if (this.foe) this.o.fight.remove(this.foe); }
 }

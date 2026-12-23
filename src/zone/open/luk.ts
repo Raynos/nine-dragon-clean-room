@@ -29,6 +29,8 @@ class Yard {
   private foe: Foe | null = null; private luk: Luk | null = null; private view: LukView | null = null; private rice: Rice | null = null; private sacks: RiceView | null = null;
   private asked = false; private over = false; private parts: Parts | undefined; private tries = 0; private level: number = LEVELS[0]; private spoke = false; private fights = false; private away = 0; private done = false;
   constructor(private readonly o: Zone, private readonly mark: Mark) {}
+  /** Beaten by him one gets up at his way in, to go again at once: nearer than the district's own place for it, which is for everything else */
+  private fetches(): void { const { game } = this.o, way = game.marks['luk-in']; if (this.fights && way) game.put(way); }
   /** he, and his rice, as they are before anything has happened */
   private stands(): void {
     const { o, mark: { at, facing } } = this, { game, fight } = o; this.sacks?.end(); this.rice?.end(); this.sacks = this.rice = null; this.late = 0.25;
@@ -70,7 +72,7 @@ class Yard {
     if (this.says > 0 && (this.says -= dt) <= 0 && !o.plays(o.game.talk('luk/after'))) this.says = 0.5;
     if (this.done) return;
     // beaten by him: everybody was taken off the floor, and he stands there again, a little kinder
-    if (!o.fight.foes.includes(foe)) { this.tries++; this.stands(); return; }
+    if (!o.fight.foes.includes(foe)) { this.tries++; this.fetches(); this.stands(); return; }
     this.away = this.fights && !o.near(at, LEFT.m) ? this.away + dt : 0; if (this.away > LEFT.s) { o.fight.remove(foe); this.stands(); }
   }
   draw(dt: number): void { this.sacks?.draw(dt); if (this.sacks) this.sacks.mesh.visible = this.o.near(this.mark.at, GONE); }
