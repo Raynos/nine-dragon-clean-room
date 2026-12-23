@@ -8,7 +8,7 @@ import type { Soft } from '../../move/catches';
 import { coveredWay } from './covered';
 import { edges, flatStops, flatsAway } from './edges';
 import { lampStall, lampStops } from './lamps';
-import { planBoard, planStop } from './cloths';
+import { cloth, planBoard, planStop } from './cloths';
 import { bars, deckStops, netFloors, nets, plates, railings } from './deck';
 import { balsa, oak } from './furniture';
 import { poles } from './blown';
@@ -22,7 +22,7 @@ import { WEST_GATE } from './where';
 import { p } from '../../look/things/make';
 
 interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw?: number; edge?: 1 | -1 }
-export function byHand(b: Block): void { bars(b.walls); railings(b); nets(b.walls); poles(b.walls); gateHouse(b); gateHouse(b, WEST_GATE, 401, p('wood-planks', [.3, .62, .5], { grime: .6, wet: .35 })); homesAround(b); west(b); stairFoot(b); studio(b); coveredWay(b); flatsAway(b); lampStall(b); planBoard(b); }
+export function byHand(b: Block): void { bars(b.walls); railings(b); nets(b.walls); poles(b.walls); gateHouse(b); gateHouse(b, WEST_GATE, 401, p('wood-planks', [.3, .62, .5], { grime: .6, wet: .35 })); homesAround(b); west(b); stairFoot(b); studio(b); coveredWay(b); flatsAway(b); lampStall(b); planBoard(b); cloth(b); }
 /** what gives way: the nets, and furniture of balsa */
 export const softsOf = (): Soft[] => [...netFloors().map((b, i): Soft => ({ ...b, id: `goodnight-bridge net ${i}`, kind: 'net' })), ...balsa()];
 /** what of ours one bumps into, stands on or hides behind */

@@ -6,6 +6,7 @@ import { cloth, dyed, p } from '../../look/things/make';
 import { DECK, MID } from './where';
 
 const POLE: Paint = p('wood-planks', [1.1, .8, .5], { grime: .6 }), IRON: Paint = p('metal-flaking', [.4, .45, .42], { grime: .7 });
+const ROPE: Paint = p('wood-planks', [1.4, 1.05, .62], { grime: .5 });
 export interface Flag { x: number; q: number; up: number; long: number; wide: number; hue: readonly [number, number, number] }
 const HUES = [[.62, .06, .04], [.72, .5, .1], [.05, .3, .32], [.6, .16, .26], [.1, .16, .36]] as const;
 /** a pole at the kerb with its strip: along both sides of the gap, one before each mouth of the hall, and two at the yard in the west */
@@ -15,7 +16,7 @@ export const BANNERS: readonly Flag[] = [
   { x: -34.7, q: 8.5, up: 5.9, long: 3.6, wide: .8, hue: [.7, .1, .06] }, { x: -35, q: 7.9, up: 4.9, long: 3.1, wide: .72, hue: [.06, .36, .36] }, { x: -34.6, q: 8.8, up: 6.8, long: 3, wide: .66, hue: [.76, .55, .16] },
   { x: -34.7, q: -4.2, up: 5.8, long: 3.5, wide: .78, hue: [.7, .1, .06] }, { x: -35, q: -5, up: 4.9, long: 3, wide: .7, hue: [.06, .36, .36] },
 ];
-export function poles(s: Shape): void { for (const { x, q, up } of BANNERS) s.tube([[-33.7, DECK + up - .1, MID + q], [x - .12, DECK + up - .1, MID + q]], .026, IRON, 6, true); for (const { x, q, up } of FLAGS) { const z = MID + q; s.tube([[x, DECK, z], [x, DECK + up, z]], .042, POLE, 7, true); s.box([x - .08, DECK + .9, z - .08], [x + .08, DECK + .98, z + .08], IRON); s.box([x - .08, DECK + .2, z - .08], [x + .08, DECK + .28, z + .08], IRON); } }
+export function poles(s: Shape): void { for (const k of [1, -1]) { const mine = BANNERS.filter((f) => f.q * k > 0), out = k > 0 ? 9.2 : -9.2, near = k > 0 ? 4 : -3.9; for (const { x, q, up } of mine) { s.tube([[-33.7, DECK + up + .5, MID + near], [(x - 33.7) / 2 - .1, DECK + up + .1, MID + (near + q) / 2], [x, DECK + up - .06, MID + q], [-33.8, DECK + up + .35, MID + out]], .014, ROPE, 5); } } for (const { x, q, up } of FLAGS) { const z = MID + q; s.tube([[x, DECK, z], [x, DECK + up, z]], .042, POLE, 7, true); s.box([x - .08, DECK + .9, z - .08], [x + .08, DECK + .98, z + .08], IRON); s.box([x - .08, DECK + .2, z - .08], [x + .08, DECK + .28, z + .08], IRON); } }
 /** the cloth from its pole along +z: long soft waves in it, narrower towards its end, one colour. `cloth` gives it a round shade and a back */
 function strip({ long, wide, hue }: Flag, seed: number): Shape {
   const s = new Shape(), paint = dyed([hue[0], hue[1], hue[2]], { grime: .3 });
