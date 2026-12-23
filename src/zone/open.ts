@@ -71,7 +71,7 @@ export class Open {
     for (const part of this.parts.filter((p) => !p.places || p.places.includes(base.place))) {
       const one: One = { part, run: {}, marks: [], tasks: [], offers: [], middle: null, out: false, of }; this.all.push(one);
       try { const run = await part.begin(this.zone(one, base)) ?? {}; if (one.out) run.end?.(); else one.run = run; } catch (e) { this.puts(one, e); }
-      if (of !== this.inner) return;
+      if (this.over || of !== this.inner) return;
     }
   }
   private inner: Ground | null = null; private want: Ground | null = null;
@@ -128,5 +128,8 @@ export class Open {
   draw(dt: number): void { this.each((r) => r.draw?.(dt)); }
   /** he is beaten: what was played is over */
   falls(): void { const { now } = this; if (!now) return; this.now = null; now.p.stop(); now.then?.('lost'); }
-  end(): void { this.falls(); this.each((r) => r.end?.()); }
+  private over = false;
+  /** He leaves the place. A part of a district that is only just starting ends as soon as it has begun, and the ones after it don't begin at all: else they would
+   *  stay for good, and with them the whole city he has left (155 MB of heap and over 340 of buffers a visit, 22 December 2026) */
+  end(): void { this.falls(); this.each((r) => r.end?.()); this.over = true; for (const one of this.all) one.out = true; }
 }
