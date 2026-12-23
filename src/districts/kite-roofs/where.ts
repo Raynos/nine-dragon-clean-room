@@ -1,0 +1,27 @@
+// Where everything on the Kite Roofs' first piece stands, in the city's metres: the street on the cliff's lip, the fourteen small houses behind it with
+// their roofs at three heights, and round them what one flies past. Measured on the city's own pieces, which stay solid.
+import type { Vec } from '../../core/hook';
+
+export const STREET = 395.07, /** the net along the cliff, a storey under the street */ NET = 390.45;
+/** A house: the middle of its roof, how far it reaches along x and z from there, and how high the roof is. All stand on 395 and square to the city's axes */
+export interface House { id: string; x: number; z: number; hx: number; hz: number; top: number }
+const house = (id: string, x: number, z: number, hx: number, hz: number, top: number): House => ({ id, x, z, hx, hz, top });
+export const HOUSES: readonly House[] = [
+  // along the street, from the engine house to the south
+  house('w1', 179, -154.5, 4, 4, 404.2), house('w2', 179.6, -145.5, 4, 5, 401.3), house('w3', 180.5, -135.5, 4, 3.5, 404.2), house('w4', 181.7, -126.5, 4, 4.5, 401.3), house('w5', 183.2, -118, 4, 4, 401.3), house('w6', 186.3, -102.8, 4, 3.5, 404.2),
+  // the row behind them
+  house('m1', 189.1, -164.5, 4.5, 3.5, 410), house('m2', 189.3, -154.5, 4.5, 4.5, 404.2), house('m3', 190.8, -135.5, 4.5, 5, 404.2), house('m4', 193.5, -118.1, 4.5, 4.5, 404.2), house('m5', 196.6, -103.3, 4.5, 3.5, 404.2),
+  // and the last one, before the gardens
+  house('e1', 199.7, -164.5, 4.3, 5, 404.2), house('e2', 199.9, -154.5, 4.3, 4.5, 404.2), house('e3', 200.5, -145.5, 4.3, 4, 410),
+];
+export const houseOf = (id: string): House => { const h = HOUSES.find((q) => q.id === id); if (!h) throw new Error(`no house ${id}`); return h; };
+/** the engine house at the street's north end, with the great wind engine on its roof */
+export const ENGINE = { x: 179.8, z: -174.2, hx: 5.6, hz: 5.2, top: 419.7 } as const;
+/** The street's middle line, 7 m wide: it bends inland towards the south */
+export const LINE: readonly (readonly [x: number, z: number])[] = [[170.3, -178], [170.2, -167.9], [170.3, -160.3], [170.6, -152.2], [171.1, -144.2], [172.2, -136.2], [173.2, -128.3], [174.1, -121], [175.9, -114.3], [177.2, -107.7], [178.3, -101.4]];
+export const HALF = 3.5;
+/** the street's middle at that z */
+export function middle(z: number): number { const i = Math.min(LINE.length - 2, Math.max(0, LINE.findIndex(([, b]) => b >= z) - 1)), [x0, z0] = LINE[i]!, [x1, z1] = LINE[i + 1]!; return x0 + (x1 - x0) * Math.min(1, Math.max(0, (z - z0) / (z1 - z0))); }
+/** the red bridge over it all, and the folding stair up to it: nobody flies through those */
+export const BRIDGE = { z: -123.8, half: 2.2, from: 166.6, to: 213.7, low: 407.6, top: 412 } as const, STAIR = { x: 171.4, z: -130.7, hx: 1.9, hz: 4.4, top: 413.1 } as const;
+export const on = (x: number, y: number, z: number, degrees = 0): { at: Vec; facing: number } => ({ at: { x, y: y + .05, z }, facing: degrees * Math.PI / 180 });
