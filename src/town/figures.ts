@@ -80,7 +80,7 @@ export class Figures {
 
 /** one shader for all of them: whose frames are read is asked for anew for every mesh drawn. `press`: nothing but where a point falls on the ground (crowd/sun-shade.ts) */
 export function material(first: THREE.DataTexture, press?: (p: any) => any): THREE.Material {
-  const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.9 });
+  const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.9 }); m.name = 'crowd, figures';
   const at: any = attribute('iAt', 'vec4'), how: any = attribute('iHow', 'vec4'), bone: any = attribute('aBone', 'vec3'), dye: any = attribute('aDye', 'vec3'), row = int(how.x.add(0.5));
   const cell = (b: any, k: number): any => (textureLoad(first, ivec2(int(b.add(0.5)).mul(3).add(k), row)) as any).onObjectUpdate(({ object }: { object: THREE.Object3D }) => object.userData.pic ?? first);
   const r = (k: number): any => mix(cell(bone.y, k), cell(bone.x, k), bone.z), r0 = r(0), r1 = r(1), r2 = r(2), p = vec4(attribute('position', 'vec3'), 1), n: any = attribute('normal', 'vec3');

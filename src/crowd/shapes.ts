@@ -44,7 +44,7 @@ export class Shapes {
     const g = shapeGeometry() as THREE.InstancedBufferGeometry, one = (name: string, size: number, f: (s: Shape) => number[]): void => { g.setAttribute(name, new THREE.InstancedBufferAttribute(new Float32Array(all.flatMap(f)), size)); };
     one('iAt', 4, (s) => [s.x, s.y, s.z, s.facing]); one('iWalk', 4, (s) => [s.span, s.pace, s.phase, s.size]); one('iCoat', 4, (s) => [...s.coat, s.light]); one('iLegs', 3, (s) => s.legs);
     g.instanceCount = all.length;
-    const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, side: THREE.DoubleSide });
+    const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, side: THREE.DoubleSide }); m.name = 'crowd, shapes';
     const at: any = attribute('iAt', 'vec4'), walk: any = attribute('iWalk', 'vec4'), how: any = attribute('aHow', 'vec3'), p: any = attribute('position', 'vec3'), n: any = attribute('normal', 'vec3'), t: any = this.time;
     const walks: any = smoothstep(0, 0.1, walk.x), span = walk.x.max(0.1);
     // there and back: 0 to 1 is there, 1 to 2 is back; near either end they turn round

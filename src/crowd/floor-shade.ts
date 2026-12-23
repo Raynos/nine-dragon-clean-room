@@ -24,6 +24,7 @@ export class FloorShade {
     this.geo.setAttribute('iAt', new THREE.InterleavedBufferAttribute(this.buf, 4, 0)); this.geo.setAttribute('iHow', new THREE.InterleavedBufferAttribute(this.buf, 4, 4)); this.geo.instanceCount = 0;
     /* eslint-disable @typescript-eslint/no-explicit-any */
     const m = (this.material = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false })), at: any = attribute('iAt', 'vec4'), how: any = attribute('iHow', 'vec4'), p: any = attribute('position', 'vec3'), long: any = how.z.abs(), blob: any = float(1).sub(smoothstep(-0.01, 0.01, how.z)), wide: any = mix(float(0.95), how.w, blob);
+    m.name = 'crowd, floor shade';
     // iAt: x, y, z, how dark. iHow: which way (x, z), how long, or less than 0 for the dark place under them
     const a: any = p.x.mul(wide), b: any = p.z.mul(long.add(0.3)).sub(mix(float(0.15), long.mul(0.5).add(0.15), blob));
     m.positionNode = (vec3 as any)(at.x.add(how.y.mul(a)).add(how.x.mul(b)), at.y, at.z.sub(how.x.mul(a)).add(how.y.mul(b)));

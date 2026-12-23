@@ -143,7 +143,7 @@ export class Things {
     // (a sunshade, `glow` below nothing, lets some of the sun through: that is all the light its underside has. The normal is its top's on both sides)
     const glow = how.y.toVarying(); m.emissiveNode = colour.mul(glow.max(0)); m.colorNode = colour.mul(mix(1, select(frontFacing, 1, this.through), glow.negate().clamp(0, 1)));
     /* eslint-enable @typescript-eslint/no-explicit-any */
-    this.material = steady(m); this.mesh.name = 'things';
+    m.name = 'crowd, things'; this.material = steady(m); this.mesh.name = 'things';
     this.meshes = this.kinds.map(({ geo }, i) => { const own = new THREE.Mesh(geo, this.material); own.name = THINGS[i]; own.frustumCulled = false; own.visible = false; own.receiveShadow = true; return own; });
     this.mesh.add(...this.meshes);
   }
