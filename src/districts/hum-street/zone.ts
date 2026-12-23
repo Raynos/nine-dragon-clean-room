@@ -11,7 +11,7 @@ import { card } from './card';
 import { finds } from './finds';
 import { EDGE, FLOOR, spot } from './where';
 
-const CAMP = 'hum-street.contractors', GANG = { from: 30.5, to: 41, middle: 35.5 } as const;
+const CAMP = 'hum-street.contractors', /* (12 m and more from the small gate in the rail, where one comes up the Hum stair) */ GANG = { from: 29.2, to: 38, middle: 31.7 } as const;
 const at = (s: number, out: number): { x: number; y: number; z: number } => { const [x, y, z] = spot(s, out, 0.05); return { x, y, z }; };
 /** he comes from the bridge, so that is where they look */
 const man = (id: string, s: number, out: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(s, out), facing: Math.PI });
@@ -29,10 +29,10 @@ export const zone: Ground = {
   id: 'hum-street', name: 'Hum Street', levels: [4, 6], spots: card.spots, finds,
   // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
   camps: [{ id: CAMP, name: 'Gate contractors', level: 6, respawn: 60, mark: at(GANG.middle, 1.8), box: { min: { x: Math.min(a.x, b.x), y: FLOOR - 1.5, z: Math.min(a.z, b.z) }, max: { x: Math.max(a.x, b.x), y: FLOOR + 2.5, z: Math.max(a.z, b.z) } }, bands: [
-    [man('shield', 34.4, 1.8), man('baton', 36, 0.9), man('baton', 36.6, 2.6)],
-    [man('baton', 34.4, 1.2), man('baton', 35.2, 2.6), man('rifle', 38.6, 1.9)],
+    [man('shield', 31, 1.8), man('baton', 32.1, 0.9), man('baton', 32.15, 2.5)],
+    [man('baton', 30.9, 1.1), man('baton', 31.5, 2.4), man('rifle', 32.3, 1.5)],
     // (he fills the gallery, so there are two)
-    [{ ...man('baton', 35.4, 1.8), own: Object.assign(sergeant(), { elite: true, /* (2.6 is mission 1's: here he comes with guards) */ hp: 2, name: 'Contractors\' sergeant' }) }, man('baton', 37.4, 1.2)],
+    [{ ...man('baton', 31.2, 1.8), own: Object.assign(sergeant(), { elite: true, /* (2.6 is mission 1's: here he comes with guards) */ hp: 2, name: 'Contractors\' sergeant' }) }, man('baton', 32.3, 1.1)],
   ] }, { id: CREW, name: 'Gate crew', level: 5, respawn: 75, mark: on(GATE + 1.2, .4), box: part(GATE - 7, GATE + 8), roof: part(-19, 26.5), bands: [
     [fits('docker', GATE + 1, .9), fits('baton', GATE - 2.9, .5), fits('docker', GATE + 2.4, -.2)],
     [fits('docker', GATE + 2, .2), hand('shield', GATE - .8, 1.1), fits('baton', GATE + 3.8, .9)],
@@ -40,8 +40,8 @@ export const zone: Ground = {
     [hand('shield', BEAT.from - .6, -.3), hand('rifle', BEAT.from + 1.5, .4)],
     [hand('shield', BEAT.from - .6, -.8), hand('shield', BEAT.from - .6, .8)],
   ] }],
-  // (beyond the gap: he once stood before the noodles, and from five in the afternoon on nobody could eat)
-  rares: [{ id: 'bell-runner', name: 'Bell Runner', from: 17, to: 3, days: 6, at: ['shops'], level: 6, foe: { kind: 'painted_knife', variant: 'bell_runner', facing: Math.PI }, spots: { shops: at(28.6, 1.9) } }],
+  // (on the bridge, between the trolley and the gate: before the noodles, where he stood first, nobody could eat from five in the afternoon on)
+  rares: [{ id: 'bell-runner', name: 'Bell Runner', from: 17, to: 3, days: 6, at: ['bridge'], level: 6, roof: part(-19, 26.5), foe: { kind: 'painted_knife', variant: 'bell_runner', facing: BACK }, spots: { bridge: on(-9.4, .4) } }],
   jobs: [
     { id: 'hum-street.open-benches', name: 'The benches stay open', text: 'Beat the gate contractors', of: 3, counts: from, at: at(GANG.middle, 1.8) },
     { id: 'hum-street.no-numbers', name: 'Nobody gets a number', text: 'Beat them and those who come after', of: 6, counts: from, at: at(GANG.middle, 1.8) },

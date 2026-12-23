@@ -9,7 +9,7 @@ const put = (w, t, o, dir, ms) => { const [x, z] = on(t, o); return w.put([x, Y,
 
 export default [
   ['arrive', 170, async (w) => { if (await w.open('?city=city&clock=18')) await w.arrives(`${D}/stop`); }],
-  ['landing', 60, async (w) => { await walk(w, -18, 0, 12); await walk(w, -10, 0.5, 9); const h = await his(w); w.say('   he stands at', JSON.stringify(h)); w.check('he walks from the stop on to the bridge', h.t > -13 && Math.abs(h.o) < 2.4 && Math.abs(h.y - 215.11) < 0.3, JSON.stringify(h)); w.say('   the crew:', JSON.stringify(await men(w, `${D}.gate-crew`))); }],
+  ['landing', 60, async (w) => { await walk(w, -18, 0, 12); await walk(w, -14, -1.8, 6); await walk(w, -10.4, -1, 6); const h = await his(w); w.say('   he stands at', JSON.stringify(h)); w.check('he walks from the stop on to the bridge', h.t > -13 && Math.abs(h.o) < 2.4 && Math.abs(h.y - 215.11) < 0.3, JSON.stringify(h)); w.say('   the crew:', JSON.stringify(await men(w, `${D}.gate-crew`))); }],
   ['round', 60, async (w) => {
     await put(w, -9, 0, w.WEST, 2500); const a = await men(w, `${D}.patrol`); await w.wait(6000); const b = await men(w, `${D}.patrol`); w.say('   the patrol:', JSON.stringify(a), JSON.stringify(b));
     w.check('the patrol walks', a.length === 2 && b.some((m, i) => Math.abs(m.t - a[i].t) > 2), `${a.length} men`);
@@ -19,7 +19,7 @@ export default [
   ['end', 90, async (w) => {
     await put(w, 20, 0, w.WEST, 1200); await walk(w, 29, 0, 7); const far = await his(w); w.check('the shutter before the arch holds him', far.t > 25 && far.t < 27.3, JSON.stringify(far));
     // at a run and with a leap against both rails, where nothing stands before them
-    for (const [t, o] of [[-14, 6], [-14, -6], [10, 6], [16, -6]]) { await put(w, t, 0, w.WEST, 500); const [x, z] = on(t, o); await Promise.all([w.e.walk(x, z, 0.4, 2.5), (async () => { for (let i = 0; i < 4; i++) { await w.wait(450); await w.p.keyboard.press('Space'); } })()]); await w.wait(900); const h = await his(w); w.check(`the rail holds him at ${t}, ${o}`, Math.abs(h.o) < 2.5 && h.y > 214.9, JSON.stringify(h)); }
+    for (const [t, side] of [[-18, 1], [-10.6, -1], [10, 1], [16, -1]]) { const [x, z] = on(t); await w.leaps(`the rail at ${t}, ${side}`, [x, Y, z], side > 0 ? Math.atan2(-0.388, -0.9217) : Math.atan2(0.388, 0.9217), 214.8); const h = await his(w); w.check('and he is still on the bridge', Math.abs(h.o) < 2.5, JSON.stringify(h)); }
   }],
-  ['back', 60, async (w) => { await put(w, -12, 0, w.EAST, 800); await walk(w, -19, 0, 8); await walk(w, -24, -0.5, 8); const h = await his(w); w.check('and he comes back to the landing', h.t < -20.6 && h.y > 214.9, JSON.stringify(h)); }],
+  ['back', 60, async (w) => { await put(w, -10.2, -1.2, w.EAST, 800); await walk(w, -14, -1.8, 6); await walk(w, -19, 0, 8); await walk(w, -24, -0.5, 8); const h = await his(w); w.check('and he comes back to the landing', h.t < -20.6 && h.y > 214.9, JSON.stringify(h)); }],
 ];

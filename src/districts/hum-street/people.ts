@@ -3,6 +3,7 @@
 import type { Gathering } from '../../zone/gather';
 import type { Stands as Somebody } from '../../zone/people';
 import type { Round, Stands } from '../west-market/people';
+import { UP, over } from './bridge-where';
 import { LANDING, spot } from './where';
 
 /** `turn` 90 looks at the workshops, -90 over the drop, 0 on towards the stair, 180 back to the bridge */
@@ -14,6 +15,8 @@ const waits = (id: string, s: number, out: number, turn: number, does: string, r
 /** a way along the street, a point every 5 m or so. Between 25 and 28.7 it keeps to the grating */
 const way = (from: number, to: number, out: number) => { const n = Math.max(1, Math.round(Math.abs(to - from) / 5)); return Array.from({ length: n + 1 }, (_, i) => at(from + (to - from) * i / n, out)); };
 
+/** on the Gauge's bridge: `t` metres along it, `o` to the side; `turn` 0 looks away from the landing, -90 over the rail on the trolley's free side */
+const bridge = (t: number, o: number) => { const [x, y, z] = over(t, o, UP); return { x, y, z }; }, onBridge = (id: string, t: number, o: number, turn: number, does: string): Stands => ({ id, at: bridge(t, o), facing: Math.atan2(over(1, 0)[0] - over(0, 0)[0], over(1, 0)[2] - over(0, 0)[2]) - turn * Math.PI / 180, does, role: 'watcher' });
 type Known = Pick<Somebody, 'is' | 'voice' | 'dye' | 'name' | 'hours' | 'lamp' | 'dry'>;
 /** Three whom one meets again and again, each with a day: an entry for each part of it, whose hours join up. They change places where he does not see it.
  *  The fan mender works, eats late, works on, and leans at the rail all night, for on this street nobody sleeps */
@@ -40,6 +43,8 @@ export const people: { stands: readonly (Stands & Known)[]; rounds: readonly (Ro
     { ...stand('fan-noon', 17.36, .42, SHOP, 'bowl', 'sitter', MENDER), ...FANS, hours: [13, 14] }, { ...stand('fan-afternoon', 8.6, -.95, DROP, 'sell', 'vendor', MENDER), ...FANS, hours: [14, 21] }, { ...stand('fan-night', 12.2, 2.8, DROP, 'rail', 'watcher', MENDER), ...FANS, hours: [21, 6] },
     { ...stand('lamp-dawn', 13.3, .6, SHOP, 'up', 'watcher'), ...LAMPS, hours: [5, 9] }, { ...stand('lamp-evening', 17.36, .42, SHOP, 'eat', 'sitter'), ...LAMPS, hours: [18, 20] },
     { ...stand('meter-noon', 18.3, 1.35, SHOP, 'talk', 'watcher'), ...METERS, hours: [12, 14] }, { ...stand('meter-afternoon', 21.6, 2.45, DROP, 'point', 'watcher'), ...METERS, hours: [14, 20] }, { ...waits('meter-night', -9.15, 7.2, BRIDGE, 'point', 'watcher'), ...METERS, hours: [20, 6] },
+    // and on the bridge, well before the gate: two who look over the rail and wait until somebody gets the contractors off it
+    onBridge('over-1', -17.4, -1.6, -90, 'over'), onBridge('over-2', -16.3, -1.6, -75, 'pockets'), onBridge('loads', -13.9, .75, 100, 'hip'),
   ],
   rounds: [
     { id: 'fetches', along: way(2, 43.5, 1.9), carries: 'crate', pace: 1.1, stops: [{ at: 0, secs: 6 }, { at: 8, secs: 9 }], wears: MENDER },
@@ -47,6 +52,8 @@ export const people: { stands: readonly (Stands & Known)[]; rounds: readonly (Ro
     { id: 'shopper', along: way(1.5, 22.8, 2.2), carries: 'bag', pace: .9, stops: [{ at: 0, secs: 7 }, { at: 2, secs: 9 }, { at: 4, secs: 10 }] },
     { id: 'lamp-night', along: way(22.6, 1.6, 2.35), carries: '', pace: .8, stops: [{ at: 0, secs: 11 }, { at: 2, secs: 8 }, { at: 4, secs: 11 }], ...LAMPS, lamp: true, hours: [20, 5] },
     { id: 'meter-morning', along: way(1.3, 23.4, 1.6), carries: 'bag', pace: .85, stops: [{ at: 0, secs: 9 }, { at: 1, secs: 9 }, { at: 2, secs: 9 }, { at: 3, secs: 9 }, { at: 4, secs: 9 }], ...METERS, hours: [6, 12] },
+    // he brings crates to the trolley, which goes no further than the gate
+    { id: 'carter', along: [bridge(-13.6, -.3), bridge(-16, -.2), bridge(-19.2, -.1)], carries: 'crate', pace: .95, stops: [{ at: 0, secs: 7 }, { at: 2, secs: 9 }] },
   ],
   // whoever only looks: before the lit counters of the near half. (The far half is the gang's, and the street is 3.7 m wide)
   crowd: { phone: 2, places: [{ does: 'stands', along: [at(5.6, .62), at(23.6, .62)], facing: SHOP * Math.PI / 180, many: 4 }] },

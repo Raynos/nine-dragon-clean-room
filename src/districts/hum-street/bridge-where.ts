@@ -5,5 +5,7 @@ const A = BRIDGE.turn * Math.PI / 180, C = Math.cos(A), N = Math.sin(A);
 export const TURNED = { x: 0, y: Math.sin(A / 2), z: 0, w: Math.cos(A / 2) } as const;
 /** a place on it in the city's metres */
 export const over = (t: number, o: number, up = 0): [number, number, number] => [BRIDGE.at[0] + C * t + N * o, BRIDGE.at[1] + up, BRIDGE.at[2] - N * t + C * o];
+/** the flat trolley on the track, and the crates under their tarpaulin beside it: from, to, and to the side from, to */
+export const TROLLEY = [-12.8, -11.1, -.86, .5] as const, CRATES = [-9.7, -8.1, -2.3, -1.45] as const;
 /** he looks along it, away from the landing, or back to it */
 export const AWAY = Math.atan2(C, -N), BACK = AWAY + Math.PI;
