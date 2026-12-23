@@ -26,7 +26,7 @@ export const card: Card = {
   stops: { travel: 'White Wards' },
   spots: {
     /* he gets up here when he was beaten: before the ward's window, eight doors below the yard */ rise: mark(4, -1.2, 2.2, 90),
-    travel: mark(-1, -0.6, 2.5, 90), street: mark(-1, -1.5, 2.4, 90), tea: mark(2, -0.6, -0.5, 180), 'tea-keeper': mark(2, -0.6, -2.3, 0), ward: mark(4, -1.2, 2.2, 180), 'ward-door': mark(5, -1, -4.6, 180), bench: mark(5, -1.6, 1.3, 0), rack: mark(3, -2.1, 1.05, 180), bag: mark(5, -0.95, -2.9, -90),
+    travel: mark(-1, -0.6, 2.5, 90), street: mark(-1, -1.5, 2.4, 90), tea: mark(2, -0.6, 0.45, 180), cable: mark(-8, -1.6, 0.75, -90), 'tea-keeper': mark(2, -0.6, -1.3, 0), ward: mark(4, -1.2, 2.2, 180), 'ward-door': mark(5, -1, -4.6, 180), bench: mark(5, -1.6, 1.3, 0), rack: mark(3, -2.1, 1.05, 180), bag: mark(5, -0.95, -2.9, -90),
     midwife: mark(1, -1.2, 1.1, 180), eyes: mark(7, -1.2, 1.1, 180), 'bone-setter': mark(8, -1.1, 1.1, 180), dentist: mark(9, -1.1, 1.1, 180), sister: mark(5, 1.1, -2.6, 0), feet: mark(10, -1.2, 1.1, 180), 'white-door': mark(13, -1.1, 1.1, 180),
     below: mark(-3, -1.5, 2.4, -90), pumps: mark(-9, -0.4, 1.6, 180), limbs: mark(-7, -0.6, 1.6, 180), view: mark(6, -1.4, 3.8, 0), camp: mark(12, -0.4, -1.8, 0), top: mark(13, -1.4, 2.4, -90), 'find 1': mark(5, 1.4, -4.7, 180), 'find 2': mark(12, 1.35, -4.4, 90),
   },

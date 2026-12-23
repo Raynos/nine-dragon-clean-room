@@ -12,6 +12,8 @@ const LIST = 'white-wards.list', M = mark(12, -0.4, -1.8, 0).at, ROUND = 5;
 const FLOOR = { min: { x: M.x - 4.8, y: M.y - 2.6, z: M.z - 9 }, max: { x: M.x + 9, y: M.y + 2.6, z: M.z + 9 } };
 /** they look out of the yard at whoever comes up the steps */
 const man = (id: string, x: number, z: number, turn = -30): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], ...mark(12, x, z, turn) });
+/** he has the list in his pocket */
+const KEEPER = { ...OWN.baton!, elite: true, name: 'List keeper', hp: OWN.baton!.hp * 2.5 };
 const PUMPS = 'white-wards.pumps', N = mark(-10, -0.4, -1.8, 0).at, UNDER = { min: { x: N.x - 9, y: N.y - 2.6, z: N.z - 9 }, max: { x: N.x + 9, y: N.y + 2.6, z: N.z + 9 } };
 const works = (id: string, x: number, z: number, turn = 20): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], ...mark(-10, x, z, turn) });
 const out = (turnOf(6) + 0) * RAD;
@@ -20,6 +22,7 @@ export const zone: Ground = {
   camps: [{ id: LIST, name: 'Names on a list', level: 14, respawn: 75, mark: M, /* (the city's own ways know neither the yard nor the ring: without a floor of their own they are gone in the first tick) */ roof: FLOOR, box: { min: { x: M.x - ROUND, y: M.y - 1.5, z: M.z - ROUND }, max: { x: M.x + ROUND, y: M.y + 2.6, z: M.z + ROUND } }, bands: [
     [man('baton', -1.4, -1.2), man('shield', 0.5, -1.0), man('baton', -0.6, -2.7), man('baton', 1.2, -4.2)],
     [man('shield', -0.9, -1.0), man('baton', 0.9, -1.8), man('baton', -1.6, -3.0), man('grenade', 0.6, -4.4)],
+    [{ ...man('baton', -0.4, -2.6), own: KEEPER }, man('shield', -1.2, -1.1), man('baton', 1.0, -1.7)],
   ] }, { id: PUMPS, name: 'The crew at the pumps', level: 14, respawn: 75, mark: N, roof: UNDER, box: { min: { x: N.x - ROUND, y: N.y - 1.5, z: N.z - ROUND }, max: { x: N.x + ROUND, y: N.y + 2.6, z: N.z + ROUND } }, bands: [
     [works('docker', -0.9, -1.4), works('hookman', 1.0, -2.1), works('docker', 0.7, -0.9)],
     [works('torch', 1.0, -2.0), works('docker', -0.8, -1.2), works('docker', 0.4, -1.2)],

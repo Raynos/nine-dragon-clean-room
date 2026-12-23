@@ -83,10 +83,10 @@ const INSIDE: Readonly<Record<number, (k: Kit) => void>> = {
   [-1]: ({ s }) => { s.at([0, 4.75, 0.16], 0, () => signBoard(s, 'clinic', { wide: 0.8, tall: 1.6, glow: 0.7, light: L.cold })); },
   // the chemist: a counter of enamel, two walls of bottles
   2: ({ s, glow }) => {
-    bare(s, glow.cold, { deep: 4.2 }); s.box([-2.05, 0.03, -1.55], [1.2, 0.94, -1.05], W.jade, { bevel: 0.02 }); s.box([-2.1, 0.94, -1.62], [1.25, 0.99, -0.98], W.chrome, { bevel: 0.012 });
+    bare(s, glow.cold, { deep: 4.2 }); /* (at the very front, so that he drinks out in the street: inside, a wall fills half the picture) */ s.box([-2.05, 0.03, -0.6], [0.5, 0.94, -0.1], W.jade, { bevel: 0.02 }); s.box([-2.07, 0.94, -0.67], [0.53, 0.99, -0.03], W.chrome, { bevel: 0.012 });
     // two brass kettles on a low stove
-    s.box([-1.95, 0.99, -1.5], [-0.75, 1.07, -1.1], W.black, { bevel: 0.012 });
-    for (const x of [-1.65, -1.05]) { s.tube([[x, 1.07, -1.3], [x, 1.1, -1.3]], 0.15, W.iron, 14, true); s.tube([[x, 1.1, -1.3], [x, 1.32, -1.3]], 0.14, KETTLE, 16, true); s.tube([[x, 1.32, -1.3], [x, 1.36, -1.3]], 0.09, KETTLE, 14, true); s.tube([[x, 1.36, -1.3], [x, 1.4, -1.3]], 0.022, W.black, 8, true); s.tube([[x + 0.12, 1.16, -1.3], [x + 0.21, 1.24, -1.3], [x + 0.25, 1.33, -1.3]], 0.02, KETTLE, 7); s.tube([[x - 0.12, 1.3, -1.3], [x - 0.09, 1.47, -1.3], [x + 0.09, 1.47, -1.3], [x + 0.12, 1.3, -1.3]], 0.011, W.black, 6); }
+    s.box([-1.95, 0.99, -0.55], [-0.75, 1.07, -0.15], W.black, { bevel: 0.012 });
+    for (const x of [-1.65, -1.05]) { s.tube([[x, 1.07, -0.35], [x, 1.1, -0.35]], 0.15, W.iron, 14, true); s.tube([[x, 1.1, -0.35], [x, 1.32, -0.35]], 0.14, KETTLE, 16, true); s.tube([[x, 1.32, -0.35], [x, 1.36, -0.35]], 0.09, KETTLE, 14, true); s.tube([[x, 1.36, -0.35], [x, 1.4, -0.35]], 0.022, W.black, 8, true); s.tube([[x + 0.12, 1.16, -0.35], [x + 0.21, 1.24, -0.35], [x + 0.25, 1.33, -0.35]], 0.02, KETTLE, 7); s.tube([[x - 0.12, 1.3, -0.35], [x - 0.09, 1.47, -0.35], [x + 0.09, 1.47, -0.35], [x + 0.12, 1.3, -0.35]], 0.011, W.black, 6); }
     s.at([1.75, 5.0, 0.24], 0, () => neonSign(s, '藥', { size: 0.8, colour: [0.25, 1, 0.55], power: 9, round: true, board: W.enamel }));
   },
   // the ward: beds along the wall between the bays, at the head of each a machine. One looks in and nobody looks out
