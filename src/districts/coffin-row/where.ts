@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import type { Solid } from '../../core/place';
 import type { V3 } from '../../look/parts/shape';
 import type { Box } from './climb';
+import { HIGH, LOW, onPlate } from './roads';
 
 /** the lower road and the upper one */
 export const LOWER = 150, UPPER = 158.54;
@@ -18,3 +19,9 @@ export const into = (p: { x: number; y: number; z: number }): { x: number; y: nu
 export const solidOf = (b: Box, tone: Solid['tone'] = 'wall'): Solid => ({ ...out((b.x[0] + b.x[1]) / 2, (b.y[0] + b.y[1]) / 2, (b.z[0] + b.z[1]) / 2), hx: (b.x[1] - b.x[0]) / 2, hy: (b.y[1] - b.y[0]) / 2, hz: (b.z[1] - b.z[0]) / 2, tone, rot: { ...QUARTER }, floor: 'wood' });
 /** for a thing that moves: from a place in the bay, turned about the upright by `turn` (rad), to the city */
 export const INTO_CITY = new THREE.Matrix4().compose(new THREE.Vector3(...BAY.at), new THREE.Quaternion(QUARTER.x, QUARTER.y, QUARTER.z, QUARTER.w), new THREE.Vector3(1, 1, 1));
+
+export type Road = 'low' | 'high';
+/** A place on a road: which, at what z of the city, how far from its middle towards the gorge (the homes end at 0.3, the railing stands at 2.24), and how high over the planks */
+export function on(road: Road, z: number, away: number, up = 0): { x: number; y: number; z: number } {
+  const all = road === 'low' ? LOW : HIGH, p = all.reduce((a, b) => (Math.abs(b[1] - z) < Math.abs(a[1] - z) ? b : a)), [x, y, at] = onPlate(p, z - p[1], away, up); return { x, y, z: at };
+}

@@ -6,11 +6,11 @@ import { type Face, HOMES, LADDER, RISE, shells, STANDS } from './climb';
 
 type RGB = readonly [number, number, number];
 const plain = (tint: RGB, more: Partial<Paint> = {}): Paint => ({ scan: 'plain', tint, wet: 0, grime: .35, ...more }), wood = (tint: RGB, more: Partial<Paint> = {}): Paint => ({ scan: 'wood-planks', tint, wet: 0, grime: .4, ...more });
-const DARK: Paint = { scan: 'wood-dark', tint: [1.1, .84, .66], wet: 0, grime: .45 }, IRON: Paint = { scan: 'metal-flaking', tint: [.55, .5, .48], wet: 0, grime: .5 }, TIN: Paint = { scan: 'roof-tin', tint: [.95, .62, .48], wet: .5, grime: .5 };
+const DARK: Paint = { scan: 'wood-dark', tint: [1.8, 1.4, 1.05], wet: 0, grime: .45 }, IRON: Paint = { scan: 'metal-flaking', tint: [.55, .5, .48], wet: 0, grime: .5 }, TIN: Paint = { scan: 'roof-tin', tint: [.95, .62, .48], wet: .5, grime: .5 };
 /** what each home is papered or painted with inside: old newspaper yellow, sea green, faded rose; and its boards outside */
-const INSIDE: readonly Paint[] = [{ scan: 'plaster-pink', tint: [1.35, 1.12, .72], wet: 0, grime: .5 }, { scan: 'plaster-teal', tint: [1.1, 1.25, 1.1], wet: 0, grime: .45 }, { scan: 'plaster-pink', tint: [1.15, .8, .78], wet: 0, grime: .5 }];
-const OUTSIDE: readonly Paint[] = [wood([1.15, .78, .55], { wet: .3 }), wood([.62, .86, .78], { wet: .3 }), { scan: 'metal-sheet', tint: [.8, .92, .95], wet: .5, grime: .6 }];
-const FLOOR = wood([1.05, .8, .6]);
+const INSIDE: readonly Paint[] = [{ scan: 'plaster-pink', tint: [1.9, 1.6, 1.1], wet: 0, grime: .3 }, { scan: 'plaster-teal', tint: [1.6, 1.85, 1.6], wet: 0, grime: .3 }, { scan: 'plaster-pink', tint: [1.8, 1.35, 1.25], wet: 0, grime: .3 }];
+const OUTSIDE: readonly Paint[] = [wood([1.8, 1.3, .95], { wet: .2 }), wood([1.05, 1.5, 1.35], { wet: .2 }), { scan: 'metal-sheet', tint: [.8, .92, .95], wet: .5, grime: .6 }];
+const FLOOR = wood([1.6, 1.25, .95]);
 export const WARM: RGB = [1, .68, .38];
 
 function panel(s: Shape, f: Face): void {
@@ -27,7 +27,7 @@ function bed(s: Shape, x: number, X: number, y: number, z: number, Z: number, bl
 /** a bulb on its wire under the ceiling, with the light it throws */
 function bulb(s: Shape, at: V3, up: number, power: number, reach = 4.2): void {
   s.tube([[at[0], at[1] + up, at[2]], [at[0] + .01, at[1] + .1, at[2]]], .006, plain([.06, .05, .05]), 4); s.tube([[at[0], at[1] + .1, at[2]], [at[0], at[1] + .04, at[2]]], .02, IRON, 6, true);
-  s.box([at[0] - .035, at[1] - .04, at[2] - .035], [at[0] + .035, at[1] + .045, at[2] + .035], plain(WARM, { glow: .8 }), { bevel: .03 }); s.lamp({ at: [at[0], at[1] - .06, at[2]], colour: WARM, power, reach, kind: 'lamp' });
+  s.box([at[0] - .035, at[1] - .04, at[2] - .035], [at[0] + .035, at[1] + .045, at[2] + .035], plain(WARM, { glow: .8 }), { bevel: .03 }); /* (its light sits lower than the bulb and further out: right under a ceiling it burns a hole into it) */ s.lamp({ at: [at[0], at[1] - .45, at[2] + .35], colour: WARM, power, reach, kind: 'lamp' });
 }
 const bowl = (s: Shape, x: number, y: number, z: number, tint: RGB = [.75, .8, .82], r = .06): void => { s.tube([[x, y, z], [x, y + .05, z]], r, plain(tint, { wet: .6, grime: .1 }), 10, true); s.tube([[x, y + .046, z], [x, y + .056, z]], r * .82, plain([.82, .76, .62]), 10, true); };
 function tins(s: Shape, x: number, X: number, y: number, z: number, deep: number, seed: number): void {
@@ -59,19 +59,19 @@ export function insides(s: Shape): void {
     s.box([t.x[0], t.y[1] - .04, t.z[0]], [t.x[1], t.y[1], t.z[1]], wood([1.3, .75, .5], { wet: .3 }), { bevel: .015 }); for (const x of [t.x[0] + .04, t.x[1] - .09]) for (const z of [t.z[0] + .04, t.z[1] - .09]) s.box([x, .08, z], [x + .05, t.y[1] - .04, z + .05], DARK);
     for (const [x, z] of [[.36, .86], [.84, .9], [.4, 1.25]] as const) bowl(s, x, t.y[1], z); bowl(s, .62, t.y[1], 1.04, [.5, .18, .12], .11); bowl(s, .82, t.y[1], 1.22, [.3, .42, .3], .08); for (const x of [.47, .49]) s.tube([[x, t.y[1] + .012, 1.12], [x + .02, t.y[1] + .012, 1.33]], .005, plain([.6, .2, .1]), 4);
     s.tube([[1.02, .08, 1.75], [1.02, .3, 1.75]], .13, plain([.78, .76, .7], { wet: .7, grime: .2 }), 14, true); s.tube([[1.02, .3, 1.75], [1.02, .34, 1.75]], .1, plain([.6, .16, .12]), 12, true);
-    papers(s, -.2, 1.1, 1.1, 2.1, .64, 9, 21); s.box([.1, 1.95, .63], [1.1, 1.98, .83], FLOOR); tins(s, .1, 1.1, 1.98, .63, .18, 31); bulb(s, [.55, 1.95, 1.3], .58, 26); }
+    papers(s, -.2, 1.1, 1.1, 2.1, .64, 9, 21); s.box([.1, 1.95, .63], [1.1, 1.98, .83], FLOOR); tins(s, .1, 1.1, 1.98, .63, .18, 31); bulb(s, [.55, 1.95, 1.3], .58, 15, 5); }
   // 2: she mends for the whole row. Bolts of cloth, a machine on a table, thread; her bed under it all
   { const b = of(1, 'bunk'); s.box([b.x[0], b.y[0], b.z[0]], [b.x[1], b.y[1], b.z[1]], FLOOR, { bevel: .012 }); bed(s, b.x[0], b.x[0] + 1.42, b.y[1], b.z[0], b.z[1], [.2, .3, .42]);
     for (let i = 0; i < 6; i++) { const y = 3.72 + (i > 2 ? .2 : 0), x = .22 + (i % 3) * .42, t = ([[.6, .16, .14], [.16, .36, .4], [.66, .5, .2], [.4, .2, .4], [.24, .4, .24], [.7, .64, .54]] as const)[i]!; s.tube([[x, y, .75], [x + .4, y, .75]], .085, plain(t), 9, true); }
     s.box([.12, 3.6, .63], [1.5, 3.63, .9], FLOOR); s.box([.95, 3.38, 1.32], [1.5, 3.41, 1.75], wood([1.2, .8, .55]), { bevel: .01 }); for (const z of [1.36, 1.68]) s.box([1.44, 2.7, z], [1.49, 3.38, z + .05], DARK); s.box([.97, 2.7, 1.68], [1.02, 3.38, 1.73], DARK);
     s.box([1.05, 3.41, 1.44], [1.42, 3.46, 1.6], plain([.05, .05, .06], { wet: .7 }), { bevel: .012 }); s.box([1.33, 3.46, 1.47], [1.42, 3.68, 1.57], plain([.05, .05, .06], { wet: .7 }), { bevel: .02 }); s.box([1.06, 3.6, 1.48], [1.42, 3.68, 1.56], plain([.05, .05, .06], { wet: .7 }), { bevel: .02 }); s.tube([[1.43, 3.58, 1.52], [1.47, 3.58, 1.52]], .07, IRON, 12, true);
-    papers(s, -1.35, -.05, 3.6, 4.7, .64, 8, 41); bulb(s, [.3, 4.55, 1.9], .57, 26); s.tube([[-1.4, 4.85, 2.2], [1.5, 4.8, 2.2]], .005, IRON, 4); for (let i = 0; i < 5; i++) { const x = -1.2 + i * .33, t = ([[.7, .68, .62], [.22, .3, .44], [.6, .22, .2], [.7, .62, .4], [.3, .42, .36]] as const)[i]!; s.box([x, 4.25 - .12 * (i % 2), 2.19], [x + .26, 4.83, 2.205], plain(t), { bevel: .003 }); } }
+    papers(s, -1.35, -.05, 3.6, 4.7, .64, 8, 41); bulb(s, [.3, 4.55, 1.9], .57, 17, 5); s.tube([[-1.4, 4.85, 2.2], [1.5, 4.8, 2.2]], .005, IRON, 4); for (let i = 0; i < 5; i++) { const x = -1.2 + i * .33, t = ([[.7, .68, .62], [.22, .3, .44], [.6, .22, .2], [.7, .62, .4], [.3, .42, .36]] as const)[i]!; s.box([x, 4.25 - .12 * (i % 2), 2.19], [x + .26, 4.83, 2.205], plain(t), { bevel: .003 }); } }
   // 3: out over the gorge. A night worker's: a chest to climb on, a mattress on the floor, a clock, boots side by side
   { const c = of(2, 'chest'), k = of(2, 'cupboard'); s.box([c.x[0], c.y[0] + .05, c.z[0]], [c.x[1], c.y[1] - .14, c.z[1]], wood([.95, .62, .4]), { bevel: .02 }); s.box([c.x[0] - .02, c.y[1] - .13, c.z[0]], [c.x[1] + .02, c.y[1], c.z[1] + .02], wood([1.1, .72, .46]), { bevel: .03 });
     for (const z of [c.z[0] + .25, c.z[1] - .32]) s.box([c.x[1] - .01, c.y[0] + .1, z], [c.x[1] + .025, c.y[1] - .02, z + .07], IRON); s.box([c.x[1] + .005, c.y[1] - .24, (c.z[0] + c.z[1]) / 2 - .06], [c.x[1] + .035, c.y[1] - .08, (c.z[0] + c.z[1]) / 2 + .06], IRON, { bevel: .01 });
     cupboard(s, k.x, k.y, k.z, [.8, .92, .84], 51); bed(s, -.2, 1.5, 5.32, 3.2, 4.02, [.5, .3, .16]); s.box([1.2, 5.32, 5.5], [1.5, 5.78, 5.95], wood([1.2, .85, .6]), { bevel: .015 }); s.tube([[1.35, 5.86, 5.66], [1.35, 5.86, 5.73]], .075, plain([.66, .5, .16], { wet: .7 }), 12, true); s.box([1.29, 5.78, 5.66], [1.41, 5.8, 5.73], IRON);
     for (const x of [.25, .4]) { s.box([x, 5.32, 5.72], [x + .11, 5.4, 6], plain([.09, .07, .06], { wet: .4 }), { bevel: .03 }); s.box([x + .005, 5.38, 5.72], [x + .105, 5.58, 5.84], plain([.09, .07, .06], { wet: .4 }), { bevel: .03 }); }
-    papers(s, .1, 1.45, 6, 7.1, 3.19, 7, 61); s.box([.9, 6.15, 3.19], [1.5, 6.18, 3.36], FLOOR); tins(s, .9, 1.5, 6.18, 3.19, .16, 71); bulb(s, [.75, 6.95, 4.75], .47, 24); }
+    papers(s, .1, 1.45, 6, 7.1, 3.19, 7, 61); s.box([.9, 6.15, 3.19], [1.5, 6.18, 3.36], FLOOR); tins(s, .9, 1.5, 6.18, 3.19, .16, 71); bulb(s, [.75, 6.95, 4.75], .47, 26, 5.5); }
 }
 /** what is seen of them from the road and from over the gorge, and goes while he is inside: walls, tin roofs, a sill with pots, sockets of light in the doors */
 export function outsides(s: Shape): void {
@@ -79,6 +79,13 @@ export function outsides(s: Shape): void {
   for (const { box: b, cuts } of HOMES) { for (const x of b.x) for (const z of b.z) s.box([x - .04, b.y[0], z - .04], [x + .04, b.y[1], z + .04], DARK, { bevel: .01 }); for (const c of cuts) if (c.y[1] - c.y[0] > 1) { const Z = b.z[1]; for (const x of [c.x[0] - .06, c.x[1]]) s.box([x, c.y[0], Z - .02], [x + .06, c.y[1] + .06, Z + .05], DARK, { bevel: .01 }); s.box([c.x[0], c.y[1], Z - .02], [c.x[1], c.y[1] + .06, Z + .05], DARK); } }
   // the third hangs from the road over it by four irons, and has a window to the gorge with washing under it
   s.box([-1.3, 6.1, 6.2], [1.3, 6.15, 6.32], DARK); for (let i = 0; i < 4; i++) { const x = -1.1 + i * .62; s.tube([[x, 6.15, 6.27], [x, 6.29, 6.27]], .06, plain([.52, .26, .16]), 9, true); s.box([x - .09, 6.29, 6.19], [x + .09, 6.47, 6.35], plain([.12, .3, .12]), { bevel: .06 }); }
+}
+/** three lamps on the outside, one over each way in: they burn whether he is inside or not, and show from afar where one can climb */
+export function doorLamps(s: Shape): void {
+  for (const [x, y, z, power] of [[-.32, 2.3, 3.12, 20], [1.5, 4.72, 3.12, 16], [-.2, 7.2, 6.28, 18]] as const) {
+    s.tube([[x, y + .16, z - .06], [x, y + .2, z + .2], [x, y + .12, z + .24]], .012, IRON, 5); s.tube([[x, y + .12, z + .24], [x, y, z + .24]], .1, IRON, 10); s.box([x - .04, y - .06, z + .2], [x + .04, y + .02, z + .28], plain(WARM, { glow: .9 }), { bevel: .03 });
+    s.lamp({ at: [x, y - .25, z + .55], colour: WARM, power, reach: 6, kind: 'lamp' });
+  }
 }
 /** the balcony of the second home and the ladder on it */
 export function balcony(s: Shape): void {
@@ -92,7 +99,3 @@ export function curtain(s: Shape, wide: number, long: number, tint: RGB, seed: n
   s.tube([[-.05, .02, 0], [wide + .05, .02, 0]], .008, IRON, 5); for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) { const a = at(i, (k + 1) / 4), b = at(i + 1, (k + 1) / 4), c = at(i + 1, k / 4), d = at(i, k / 4); s.quad(a, b, c, d, by); s.quad(b, a, d, c, back); }
 }
 export const RAIL_GAP = { x: [-1.75, -.1], y: RISE, z: 4.56 } as const;
-/** the upper road's railing in this bay, new: posts, two bars and boards, with the gap where he comes up over the edge */
-export function railing(s: Shape): void {
-  for (const [a, b] of [[-2.9, RAIL_GAP.x[0]], [RAIL_GAP.x[1], 2.9]] as const) { const n = Math.max(1, Math.round((b - a) / 1)); for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n; s.box([x - .04, RISE, RAIL_GAP.z - .04], [x + .04, RISE + 1.05, RAIL_GAP.z + .04], DARK, { bevel: .01 }); } for (const y of [.45, .98]) s.box([a, RISE + y, RAIL_GAP.z - .025], [b, RISE + y + .07, RAIL_GAP.z + .025], wood([1.1, .8, .58], { wet: .4 }), { bevel: .01 }); }
-}

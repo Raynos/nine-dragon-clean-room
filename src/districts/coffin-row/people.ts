@@ -1,0 +1,31 @@
+// Who lives on Coffin Row, the most important first: on a phone the end of each list is left out. Whoever works nights sleeps by day, so the roads are
+// busiest at dusk and at dawn, when one shift gets up and the other goes to bed. Data only; an id never changes once it is out (src/zone/people.ts).
+import type { Goes, People, Stands } from '../../zone/people';
+import { on, type Road } from './where';
+
+/** looks: out over the gorge, at the homes, down the road to the south, up it to the north */
+const OUT = 90, HOME = -90, SOUTH = 0, NORTH = 180;
+const one = (id: string, road: Road, z: number, out: number, turn: number, does: Stands['does'], more: Partial<Stands> = {}): Stands => ({ id, at: on(road, z, out, .015), facing: turn * Math.PI / 180, does, dry: true, role: 'watcher', ...more });
+/** along a road from z to z, a point every 5 m */
+const way = (road: Road, from: number, to: number, out: number): Goes['along'] => { const n = Math.max(1, Math.round(Math.abs(to - from) / 5)); return Array.from({ length: n + 1 }, (_, i) => on(road, from + (to - from) * i / n, out, .015)); };
+/** the evening shift and the morning one */
+const DUSK = [16, 23] as const, DAWN = [4, 11] as const;
+
+export const people: People = {
+  stands: [
+    // round the way up through the homes: she says who goes through and who takes his boots off
+    one('minds-the-climb', 'low', -88.6, 1.5, HOME, 'fan', { voice: 'granny' }), one('leans-low', 'low', -98.2, 1.95, OUT, 'rail', { voice: 'porter' }),
+    // supper on the upper road, bowls in hand, before their own curtains
+    one('eats-1', 'high', -100.6, 1.0, SOUTH, 'eat', { voice: 'porter', hours: DUSK }), one('eats-2', 'high', -99.4, 1.0, NORTH, 'bowl', { voice: 'tiles', hours: DUSK }),
+    one('tells', 'high', -112.4, 1.3, SOUTH, 'tells', { voice: 'tiles' }), one('hears', 'high', -111.4, 1.3, NORTH, 'hears', { voice: 'shop' }), one('washes', 'low', -106.5, .75, HOME, 'wash', { voice: 'granny' }),
+    one('looks-out', 'high', -84.4, 1.95, OUT, 'rail', { voice: 'shop' }), one('morning-tea', 'high', -95, 1.9, OUT, 'bowl', { voice: 'porter', hours: DAWN }), one('birds', 'low', -83.2, 1.9, OUT, 'cage', { voice: 'granny' }),
+    one('drinks', 'high', -76.9, 1.3, HOME, 'bowl', { voice: 'tiles' }), one('counts', 'low', -117.6, 1.1, HOME, 'phone', { voice: 'shop' }), one('child', 'high', -106.7, 1.9, OUT, 'rail', { child: true }),
+  ],
+  rounds: [
+    // water and rice from end to end; the shift that comes home; and somebody who only carries her bag
+    { id: 'carries', along: way('high', -118, -78, 1.35), carries: 'pole', pace: 1.05, stops: [{ at: 0, secs: 7 }, { at: 4, secs: 6 }, { at: 8, secs: 10 }] },
+    { id: 'home-late', along: way('low', -84, -119, 1.55), pace: .85, carries: 'bag', stops: [{ at: 0, secs: 9 }, { at: 7, secs: 14 }], hours: DAWN },
+    { id: 'off-to-work', along: way('low', -119, -72, 1.2), pace: 1.25, stops: [{ at: 0, secs: 12 }, { at: 9, secs: 8 }], hours: DUSK },
+    { id: 'laundry', along: way('high', -84, -112, 1.75), pace: .95, carries: 'sack', stops: [{ at: 0, secs: 8 }, { at: 6, secs: 9 }] },
+  ],
+};
