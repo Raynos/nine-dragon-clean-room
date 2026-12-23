@@ -83,7 +83,7 @@ export default {
     const out = (c: RoomCard, to = goesOut(c)): void => { under(() => { leaves(); game.put(to); }); };
     const sits = (c: RoomCard, d: Does): void => {
       const { sit } = d; if (!sit) return; let t = 0; const at = placeIn(c, d.at[0], d.at[1]), facing = c.door.out + sit.turn * Math.PI / 180;
-      o.plays({ hands: 'none', use: () => null, tick(dt) { t += dt; const { x, y } = o.input.move; return t > 0.4 && (Math.hypot(x, y) > 0.3 || o.input.consume('interact')) ? 'done' : 'on'; }, body: () => ({ pos: { ...at }, facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'sit', seat: sit.up, armed: false, action: null, clip: null, blow: null }), stop() { o.input.letGo(); o.input.consume('interact', 9); } });
+      o.plays({ hands: 'none', use: () => null, /* (the press that sat him down is not the one that gets him up) */ get prompt() { return t > 0.4 ? { press: 'interact' as const, text: 'Get up' } : null; }, tick(dt) { t += dt; const { x, y } = o.input.move; return t > 0.4 && (Math.hypot(x, y) > 0.3 || o.input.consume('interact')) ? 'done' : 'on'; }, body: () => ({ pos: { ...at }, facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'sit', seat: sit.up, armed: false, action: null, clip: null, blow: null }), stop() { o.input.letGo(); o.input.consume('interact', 9); } });
     };
     const does = (w: Within, d: Does): void => {
       const key = `${w.of}/${w.card.id}.${d.id}`; if (d.says?.length) { const n = said.get(key) ?? 0; said.set(key, n + 1); mmo.note({ type: 'say', text: d.says[n % d.says.length]! }); }
