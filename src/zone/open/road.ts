@@ -7,7 +7,7 @@ import type { Part } from '../open';
 import { Way } from '../stories/way';
 
 /** s between two looks; m: a gate so near is passed; m: he has turned round at a gate and gone back so far; m: he has left the corners he was given; m: over floors further away than this nobody asks */
-const EVERY = 0.25, PASSED = 2.5, BEHIND = 25, OFF = 7, FAR = 170, /** s without a metre's headway */ HANGS = 2;
+const EVERY = 0.25, PASSED = 2.5, BEHIND = 25, OFF = 7, FAR = 170, /** s without a metre's headway */ HANGS = 2, /** m: to a gate further off he is led by a place between, no nearer to him than that, and rather not further than that; and m of height the two may lie apart */ LONG = 150, /** m into the district he has come from: then he is in it again */ BACK = 8, HOP = [25, 110], /** m that it must bring him nearer to the gate: more than the 6 at which he is there, so that he is never sent to and fro */ BRINGS = 12, LEVEL = 6;
 const gap = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 export default {
   id: 'road', places: ['city'],
@@ -27,11 +27,19 @@ export default {
       return !a || nav.lineClear(a, c) ? c : w.over(p, 0.35) ? at : w.next(p, 0.35);
     };
     /** where on its corners he is */ const on = (w: Way, p: Vec): Vec => { const s = w.along(p), i = Math.max(1, w.at.findIndex((l) => l >= s)), a = w.corners[i - 1]!, b = w.corners[i] ?? a, k = (s - w.at[i - 1]!) / (gap(a, b) || 1); return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k }; };
-    /** The gate he has just come to: from there on he is on the way behind it, though the ground is still the district's before it. (Without this the arrow turned back to the gate as soon as he was a step past it) */ let past: { at: Vec; to: string; from: string | undefined } | null = null; /** (between two boxes he is nowhere for some steps: then he is where he was last) */ let last: string | undefined;
+    /** The gate he has just come to: from there on he is on the way behind it, though the ground is still the district's before it. (Without this the arrow turned back to the gate as soon as he was a step past it) */ let past: { at: Vec; to: string; from: string | undefined; /** where the way goes from it */ next: Vec } | null = null; /** (between two boxes he is nowhere for some steps: then he is where he was last) */ let last: string | undefined; /** (and along a crooked border he is back in the one before only when he is some metres into it: or the arrow turned at every tooth of it) */ let before: string | undefined, stood: Vec | null = null;
+    /** A district longer than the floors that are in: to the gate at its other end nobody finds corners, and the arrow pointed through the houses (the river's bank, 180 m). Then first to that one of its own
+     *  places that lies least out of the way, till he is there or near enough to the gate */
+    let between: { to: Vec; at: Vec } | null = null;
+    const over = (at: Vec, of: string | undefined): Vec => {
+      const p = hero.pos, d = gap(p, at); if (d < LONG) { between = null; return at; } if (between && gap(between.to, at) < 1 && gap(p, between.at) > 6) return between.at;
+      const low = Math.min(p.y, at.y) - LEVEL, high = Math.max(p.y, at.y) + LEVEL, [best] = Object.values(CARDS.find((c) => c.id === of)?.spots ?? {}).map((s) => s.at).filter((s) => { const a = gap(p, s); return a > HOP[0]! && a < FAR - 10 && s.y > low && s.y < high && gap(s, at) < d - BRINGS; }).sort((a, b) => Number(gap(p, a) > HOP[1]!) - Number(gap(p, b) > HOP[1]!) || gap(p, a) + gap(a, at) - gap(p, b) - gap(b, at));
+      between = best ? { to: { ...at }, at: { ...best } } : null; return best ?? at;
+    };
     const to = (goal: Vec): Road | null => {
-      const is = whose(hero.pos, null)?.id ?? last; last = is; if (past && (is !== past.from || gap(hero.pos, past.at) > BEHIND)) past = null;
-      let all = road(hero.pos, goal, CARDS, gates, past?.to ?? is); if (!all) return null; if (all.length && gap(hero.pos, all[0]!.at) < PASSED) { past = { ...all[0]!, from: is }; all = all.slice(1); }
-      const [first] = all, at = corner(first?.at ?? goal), name = first && CARDS.find((c) => c.id === first.to)?.name, here = CARDS.find((c) => c.id === is)?.name;
+      const on = whose(hero.pos, null)?.id; if (on && on !== last && !(on === before && stood && gap(hero.pos, stood) < BACK)) { before = last; last = on; } if (on === last) stood = { ...hero.pos }; const is = last; /* (on a long stair between two he is in neither, however far down, and a terrace may go on beside the next one's road: he has turned round only if he is further from where the way goes than the gate) */ if (past && (is !== past.from || (on && gap(hero.pos, past.at) > BEHIND && gap(hero.pos, past.next) > gap(past.at, past.next)))) past = null;
+      let all = road(hero.pos, goal, CARDS, gates, past?.to ?? is); if (!all) return null; if (all.length && gap(hero.pos, all[0]!.at) < PASSED) { past = { ...all[0]!, from: is, next: all[1]?.at ?? goal }; all = all.slice(1); }
+      const [first] = all, at = corner(over(first?.at ?? goal, past?.to ?? is)), name = first && CARDS.find((c) => c.id === first.to)?.name, here = CARDS.find((c) => c.id === is)?.name;
       return { goal, at, long: long(hero.pos, all, goal), ...(name && name !== here ? { name } : {}) };
     };
     return { tick(dt) { clock += dt; if ((t += dt) < EVERY) return; t = 0; mmo.roads = tracked(mmo).flatMap((q) => (q.at ? to(q.at) ?? [] : [])); }, end() { mmo.roads = []; } };

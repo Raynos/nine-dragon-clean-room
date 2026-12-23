@@ -8,7 +8,7 @@ import { plain } from '../../look/things/make';
 import type { Shapes } from '../../zone/city/shapes';
 import { TALL, boards } from '../riverside/crossing';
 import { shade } from '../station-road/road';
-import { BACKS, FENCES, KERB, LAMPS, LEDGE, LINE, RAIL, RISE, STEPS, WIDE, Y, down, pairs, solids } from './plan';
+import { BACKS, FENCES, KERB, LAMPS, LEDGE, LINE, RAIL, RISE, STEPS, UNDER, WIDE, Y, down, pairs, solids } from './plan';
 
 const DEG = 180 / Math.PI, STONE: Paint = { scan: 'concrete-stained', tint: [.7, .66, .58], grime: .9, wet: .6 }, EARTH: Paint = { scan: 'concrete-dark', tint: [1.05, .88, .66], grime: .9, wet: .25 };
 const IRON: Paint = { scan: 'metal-flaking', tint: [.42, .4, .38], grime: .8, wet: .5 }, BLACK = plain([.01, .01, .01]);
@@ -35,7 +35,7 @@ export const shapes: Shapes = () => {
   for (const [[ax, az], [bx, bz]] of pairs(KERB)) { const l = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(l / 1.45)); s.at([ax, Y, az], Math.atan2(bx - ax, bz - az) * DEG, () => { for (let i = 0; i < n; i++) s.box([-.28, -.6, i * l / n + .01], [.28, .1 + r() * .06, (i + 1) * l / n - .01], STONE, { bevel: .03, skip: 'y' }); }); }
   rail(s, RAIL.map(up(0)), { paint: IRON, every: 1.7 }); rail(s, LEDGE.map(up(1)), { paint: IRON, every: 1.7 });
   for (const f of FENCES) boards(s, f, r); s.at([0, 1, 0], 0, () => { for (const f of pairs(BACKS)) boards(s, f, r); });
-  const [fx, fz] = down(0); s.at([fx, Y, fz], STEPS.turn * DEG, () => { for (let i = 0; i < STEPS.n - 1; i++) s.box([-STEPS.half, -.05, i * STEPS.run], [STEPS.half, (STEPS.n - 1 - i) * RISE, (i + 1) * STEPS.run + .02], STONE, { bevel: .02, skip: 'z' }); });
+  const [fx, fz] = down(0); s.at([fx, Y, fz], STEPS.turn * DEG, () => { for (let i = 0; i < STEPS.n - 1; i++) s.box([-STEPS.half, -.05, i ? i * STEPS.run : -UNDER], [STEPS.half, (STEPS.n - 1 - i) * RISE, (i + 1) * STEPS.run + .02], STONE, { bevel: .02, skip: 'z' }); });
   for (const [x, z, turn] of LAMPS) lamp(s, x, z, turn);
   return { look: { shapes: { 'the bank': s }, wet }, prints: [], lamps: s.lamps, solids: [], ground: { solids: bankSolids() } };
 };

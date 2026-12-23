@@ -41,6 +41,7 @@ const run = ([ax, az]: P, [bx, bz]: P, y0: number, y1: number, thick: number): S
 export const pairs = (l: readonly P[]): (readonly [P, P])[] => l.slice(1).map((b, i) => [l[i]!, b] as const);
 /** the steps down from the workshop's deck: how many, how deep each, half as wide, and the way they go down (radians) */ export const STEPS = { n: 6, run: .3, half: 1.7, turn: 96.7 * Math.PI / 180 } as const;
 export const RISE = (DOOR.deck - Y) / STEPS.n;
+/** m that the top step reaches in under the deck: between the two was a crack of 20 cm. He stepped over it, but the felt floor ended there, and with it every arrow along the bank */ export const UNDER = .45;
 /** `out` metres down from the deck's end */ export const down = (out: number): P => [DOOR.x + Math.sin(STEPS.turn) * out, DOOR.z + Math.cos(STEPS.turn) * out];
 /** over the rail at the gorge, end to end, what nobody sees: it holds him on foot, and him alone (src/core/physics.ts, `edge`). The sampled ones (tools/zone/rails.mjs) had gaps, and he leapt through one */
 export const guards = (): Solid[] => pairs(RAIL).map(([a, b]) => { const s = run(a, b, Y + 1.12, Y + 6, .1), yaw = 2 * Math.atan2(s.rot!.y, s.rot!.w), [x, z]: P = a[1] < 10.5 ? [-67, 6] : [-60, 30]; return { ...s, edge: (s.x - x) * Math.sin(yaw) + (s.z - z) * Math.cos(yaw) > 0 ? 1 : -1 }; });
@@ -50,7 +51,7 @@ export const solids = (tall: number): Solid[] => [
   ...verge(),
   ...guards(),
   ...pairs(RAIL).map(([a, b]) => run(a, b, Y - .1, Y + 1.12, .12)), ...pairs(LEDGE).map(([a, b]) => run(a, b, Y + .9, Y + 2.12, .12)), ...pairs(BACKS).map(([a, b]) => run(a, b, Y + .9, Y + 1 + tall, .12)), ...FENCES.map(([a, b]) => run(a, b, Y - .1, Y + tall, .12)),
-  ...Array.from({ length: STEPS.n - 1 }, (_, i): Solid => { const [x, z] = down((i + .5) * STEPS.run), a = STEPS.turn / 2, high = (STEPS.n - 1 - i) * RISE; return { tone: 'floor', x, y: Y + high / 2, z, hx: STEPS.half, hy: high / 2, hz: STEPS.run / 2, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; }),
+  ...Array.from({ length: STEPS.n - 1 }, (_, i): Solid => { const back = i ? 0 : UNDER, [x, z] = down((i + .5) * STEPS.run - back / 2), a = STEPS.turn / 2, high = (STEPS.n - 1 - i) * RISE; return { tone: 'floor', x, y: Y + high / 2, z, hx: STEPS.half, hy: high / 2, hz: (STEPS.run + back) / 2, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; }),
 ];
 /** the bank seen from above: along the water and the deck's edge, and back along the houses and fences */
 export const FLOOR: readonly P[] = [...KERB.map(([x, z]): P => [x - .6, z]), ...RAIL.slice(1), ...LEDGE.slice(1), ...BACKS.slice(1), [-45.9, 105.6], [-45.9, 109.8], [-47.6, 112.3], [-40.6, 111.6], [-41, 100], [-42.7, 90], [-44.4, 78], [-48.8, 76.5], [-48.5, 64], [-41, 60], [-41, 40], [-40, 30], [-46, 10], [-45, -10], [-40.4, -23], [-41.8, -34], [-41.8, -44], [-39, -56], [-39.4, -64.6], [-39.6, -72]];
