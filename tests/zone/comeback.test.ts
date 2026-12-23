@@ -62,10 +62,15 @@ describe.each(['her', 'him'])('the mission that ends with %s', (option) => {
 describe('the city was changed under a save', () => {
   const ground = (o: Partial<Ground>): Ground => ({ start: { x: 0, y: 0, z: 0 }, place: () => ({ x: 50, y: 9, z: 0 }), shape: () => 'new', floor: (p) => p, ride: () => null, ...o });
   const spot = { on: 'lane', at: { x: 40, y: 9, z: 2 }, shape: 'old', ride: null };
-  it('built differently: the same street, not the point', () => { expect(comeBack(spot, ground({}))).toEqual({ at: { x: 50, y: 9, z: 0 }, how: 'street' }); });
+  it('built differently: the very point all the same, if its floor is still good', () => { expect(comeBack(spot, ground({}))).toEqual({ at: spot.at, how: 'there' }); });
+  it('something stands there now: beside it, and with no good floor within 15 m the same street', () => {
+    const by = { x: 44, y: 9, z: 2 }; expect(comeBack(spot, ground({ floor: (_, r) => (r > 5 ? by : null) }))).toEqual({ at: by, how: 'beside' });
+    expect(comeBack(spot, ground({ floor: (p, r) => (p === spot.at && r <= 15 ? null : p) }))).toEqual({ at: { x: 50, y: 9, z: 0 }, how: 'street' });
+    expect(comeBack(spot, ground({ floor: (p) => (p === spot.at ? { ...p, y: 5 } : p) })).how).toBe('street');
+  });
   it('unchanged: the very point, unless the floor there is another storey', () => {
     expect(comeBack({ ...spot, shape: 'new' }, ground({})).how).toBe('there');
-    expect(comeBack({ ...spot, shape: 'new' }, ground({ floor: (p, r) => (r < 2 ? { ...p, y: p.y - 1.4 } : p) })).how).toBe('street');
+    expect(comeBack({ ...spot, shape: 'new' }, ground({ floor: (p, r) => (r < 2 ? { ...p, y: p.y - 1.4 } : p) })).how).toBe('beside');
   });
   it('gone: the start', () => { expect(comeBack(spot, ground({ place: () => null })).how).toBe('start'); });
   it('the ride no longer runs: the street below it', () => { expect(comeBack({ ...spot, ride: { id: 'car', at: { x: 0, y: 0, z: 0 }, along: 9 } }, ground({})).how).toBe('street'); });
