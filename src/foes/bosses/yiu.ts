@@ -46,6 +46,7 @@ export class Yiu implements Mind {
   readonly look: Shown = { stance: 'lever', k: 0 };
   readonly dogged = true; readonly swivel = 6; readonly looms = 12;
   round: 1 | 2 | 3 = 1; phase: Phase = 'light'; /** s she is open */ open = 0;
+  /** her hand is on the lever */ get held(): boolean { const { stance } = this.look, { pos } = this.f, l = this.o.ropes.world(this.lever.x, this.lever.z); return (stance === 'lever' || stance === 'falls' || stance === 'done') && Math.hypot(l.x - pos.x, l.z - pos.z) < YIU.hand + 0.05; }
   /** how heavy the floor is, as the chains show it: -1 slack, 1 tight */ chains = -1;
   /** the counterweight on its way past: 0 to 1; -1 when there is none */ passing = -1;
   private t = 0; private struck_ = false; private butted = false; private sat = false; private weigh = false; private drops = false; private jumps = 0; private saw: Act | null = null; private met = false; private begun = false; private grace = 0; private readonly lever: { x: number; z: number };

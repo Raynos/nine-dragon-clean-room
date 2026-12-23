@@ -2,8 +2,6 @@
 // (tools/zone/by-keys.mjs, `eyes`). In the middle of the first fight the page is closed and opened again. She may beat him three times; then he has to win, is
 // paid once, and her name is in the save.
 export const save = 'after-mission-6', as = { level: 6, coins: 300 };
-// (she and her gangway stay shut in the public game until this walk holds)
-export const sets = [['src/zone/open/yiu.ts', 'closed: true, ', ''], ['src/districts/the-well/guards.ts', 'GANGWAY = { shut: true,', 'GANGWAY = { shut: false as boolean,']];
 
 /** how it is with her and with him */
 const hers = (w) => w.p.evaluate(() => { const o = window.one, f = o.game.fight.foes.find((q) => q.kind.id === 'yiu'), h = o.game.hero.pos, m = f?.mind; return {

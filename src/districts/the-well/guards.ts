@@ -24,9 +24,9 @@ export function guards(s: Set4, open: readonly (readonly [deg: number, half: num
   s.solids.push(edge(-30.3, 0.4, 90, 1.9, RAIL, HIGH), edge(-31.6, -1.33, 180, 1.4, RAIL, HIGH)); { const [x, z] = round(-86.2, 31.6); s.solids.push(edge(x, z, 3.8, 1.5, 2.2, HIGH)); }
   crooked(s);
 }
-/** Where the gangway to Mrs Yiu's platform (lift.ts) leaves the crooked bridge, a gate as wide as this stands in the rope: shut, until her fight is there.
- *  Then `shut: false` takes away gate, bars and edge at once. `at`: the gate's foot, `turn`: it looks to the bridge */
-export const GANGWAY = { shut: true, half: 1.2, high: 2.3, at: [-6 + 0.806, 12 - 0.806] as const, turn: -45 } as const;
+/** Where the gangway to Mrs Yiu's platform (lift.ts) leaves the crooked bridge, a gate as wide as this stands in the rope: `shut: true` puts
+ *  gate, bars and edge there at once. `at`: the gate's foot, `turn`: it looks to the bridge */
+export const GANGWAY = { shut: false as boolean, half: 1.2, high: 2.3, at: [-6 + 0.806, 12 - 0.806] as const, turn: -45 } as const;
 /** The city gives the crooked bridge no rail. Here porters tied one: posts of odd lengths, two ropes that sag between them, a rag here and there */
 function crooked(s: Set4): void {
   const { shape } = s, wide = 1.14, pts = CROOKED, dirs = pts.slice(1).map(([x, z], i) => { const [a, b] = pts[i]!, l = Math.hypot(x - a, z - b); return [(x - a) / l, (z - b) / l] as const; });
