@@ -18,6 +18,8 @@ export const FOOT = 250.12;
 const roof = (x: number, z: number, facing: number): Mark => ({ at: { x, y: 269.46, z }, facing });
 const spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: FOOT + 0.04, z }, facing });
 export const card: Card = {
+  // past the kitchens and on under the railway, to the row nobody cooks on
+  climb: { name: 'under the rails', sign: { at: [-173.18, 262.9, -13], turn: -90 }, from: [-181, FOOT, -11.9], steps: [{ line: 'gate-ledge' }, { line: 'to-the-roofs' }, { goes: [-171.5, 269.45, -6.2] }, { line: 'across-south' }, { goes: [-153.6, 269.45, 15.2] }], view: 'roofs', prize: 'south-roof' },
   open: true, id: 'kitchen-line', number: 3, name: 'Kitchen Line',
   box: { min: { x: -200, y: 248, z: -71 }, max: { x: -136, y: 290, z: 28 } },
   // the street with its roofs, from the cliff's edge in the north to the long tables
