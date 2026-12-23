@@ -12,14 +12,14 @@ export const LINE_RACE: RaceAt = {
   course: {
     id: 'hanging-village-line', name: 'A new line', start: { x: -175.6, y: floorOf(0) + .05, z: -95 }, facing: NORTH,
     gates: [
-      gate(-174.9, floorOf(0), -104.2, NORTH), gate(-174.45, floorOf(0), -117.4, NORTH), gate(-174.4, floorOf(1), -119.6, NORTH), gate(-174.8, floorOf(2), -119.6, NORTH),
+      gate(-174.9, floorOf(0), -104.2, NORTH), gate(-174.45, floorOf(0), -117.4, NORTH), gate(-174.4, floorOf(1), -119.6, NORTH), gate(-174.9, floorOf(2), -123.4, NORTH),
       // the stair's landing over the third row, and the planks at its head
       gate(LANDINGS[5]!.x + .7, LANDINGS[5]!.y, LANDINGS[5]!.z, NORTH), gate(-175.6, floorOf(4), -118.8, SOUTH, 1.7),
     ],
     medals: { gold: 26, silver: 34, bronze: 50 },
   },
-  // (both beside the stair: along the rows a tin roof hangs over the planks, and no line goes up past it. Each hangs ahead of whoever runs north: one straight over him is not offered. He comes down a metre before the counters and beside them, for he slides on: nearer to the edge he stood on the rail)
-  stands: STANDS, posts: [post('second', 1, -173.85, -122.6, [-174.4, -119.2]), post('third', 2, -174.2, -123, [-174.75, -119.2])], by: [null, null, 'line-second', 'line-third', null, null], ahead: 2, prize: 'roof-boots',
+  // (both beside the stair: along the rows a tin roof hangs over the planks, and no line goes up past it. Each hangs ahead of whoever runs north: one straight over him is not offered. He comes down a metre before the counters and beside them, for he slides on: nearer to the edge he stood on the rail; and in the third row where there is none, at the stair's foot: over it he comes in too low, and hung outside)
+  stands: STANDS, posts: [post('second', 1, -173.85, -122.6, [-174.4, -119.2]), post('third', 2, -174.2, -123, [-174.9, -123.7])], by: [null, null, 'line-second', 'line-third', null, null], ahead: 2, prize: 'roof-boots',
 };
 /** false: nobody has run it by the keys yet, and it is offered to nobody (tools/walks/hanging-village.mjs turns it on for itself) */
 export const TRIED: boolean = false;
