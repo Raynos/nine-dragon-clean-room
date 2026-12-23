@@ -27,6 +27,7 @@ import type { LampsAt } from '../life/lamps';
 import type { HomeAt } from '../life/home-kept';
 import type { Gambling } from '../life/table-look';
 import type { Visit } from './visit';
+import { metAt } from './reach';
 import { stepsOf, type Doing, type Work } from './works';
 
 export interface Camp extends Omit<Den, 'wounds' | 'once' | 'foes'> {
@@ -53,7 +54,7 @@ export interface Ground {
   /** where the next mission begins, if it names no door of its own */ missions?: Vec;
   /** the places in it that missions and travel call by name: where he stands, and how he faces */ spots?: Readonly<Record<string, { at: Vec; facing: number }>>;
   /** counters where nobody of the place stands: the shops bring a keeper of their own to `<id>-keeper` (src/zone/shops/stand.ts) */ keepers?: readonly string[];
-  /** its camps keep the levels that are written here, however weak he is who comes: for a place behind a gate that warns of them */ fixed?: true;
+  /** its camps keep the levels that are written here, however weak he is who comes: for a place behind a gate that warns of them (while the story doesn't lead that high: reach.ts) */ fixed?: true;
   /** A dungeon: each gang keeps to its own part and hears nothing of the next one's fight, and whoever is beaten stays away until he comes another time */ closed?: true;
   /** the name his contract here is kept under, for a place that shares its id with another one that has work of its own */ keeps?: string;
   id: string; name: string; levels: readonly [number, number]; camps: readonly Camp[]; /** none: a place of peace, and what he has taken on elsewhere waits for him there */ jobs: readonly Job[]; /** where work hangs out: after the first contract, which comes by itself, he chooses the next one here. Left out: they all come by themselves */ board?: Vec;
@@ -131,7 +132,7 @@ export class Grounds {
   /** he leaves it, and stays in the same game: its camps and rares go with it, and the save knows them */
   end(): void { if (this.over) return; this.over = true; this.haul.deeds.delete(this.deed); this.lets(); this.fight.dens.quiet = this.fight.dens.holds = this.fight.dens.most = this.fight.dens.steps = null; this.fight.director.apart = null; this.fight.most = 1; for (const { den } of this.out.values()) this.fight.dens.remove(den); this.out.clear(); }
   /** Whoever comes here early finds them no stronger than he is, the hard ones a level above him: the place is open from the first evening on */
-  private level(of: number, hard = false): number { return this.ground.fixed ? of : Math.min(of, this.haul.level + (hard ? 1 : 0)); }
+  private level(of: number, hard = false): number { return this.ground.fixed ? metAt(of, this.haul.level) : Math.min(of, this.haul.level + (hard ? 1 : 0)); }
   private get fresh(): boolean { return !this.ground.fixed && this.haul.level < NEW.below; }
   /** Two gangs on one ground take turns, and a rare takes his: who is there holds it. He doesn't see the next ones come */
   private readonly held = new Set<string>();
@@ -218,7 +219,7 @@ export class Grounds {
     const { ground: { jobs }, save: { on, done } } = this, all = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !this.rests(j) && (!j.in || !on[j.in]) && (j.when?.(this.haul.level) ?? true)).map((job) => ({ job, to: this.camp(job) })).filter(({ to }) => !(this.fresh && (to?.c.roof || to?.c.hard))); return all.sort((a, b) => Number(!!b.job.chain) - Number(!!a.job.chain) || (a.to?.back ?? 0) - (b.to?.back ?? 0)).slice(0, 3).map(({ job, to }) => ({ job, says: to ? this.about(to) : job.way ?? '' }));
   }
   /** the level of a contract that is still too much for him, or 0. (Without a camp it is as hard as the way there: a place that keeps its levels has them all round) */
-  private above(j: Job): number { const to = this.camp(j), { ground, haul } = this, level = to ? this.level(to.c.level, to.c.hard) : ground.fixed ? ground.levels[0] : 0; return level > haul.level + ABOVE ? level : 0; }
+  private above(j: Job): number { const to = this.camp(j), { ground, haul } = this, level = to ? this.level(to.c.level, to.c.hard) : ground.fixed ? metAt(ground.levels[0], haul.level) : 0; return level > haul.level + ABOVE ? level : 0; }
   /** the large sign over a new one, or none yet */
   private signs(j: Job): void { if (this.above(j)) this.unsaid = j.id; else { this.unsaid = null; this.mmo.note({ type: 'task', name: j.name, what: 'new' }); } }
   private unsaid: string | null = null;
