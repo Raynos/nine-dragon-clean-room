@@ -25,6 +25,6 @@
   {"name": "black-pot-lid", "pack": "things", "file": "black_pot_lid.glb", "triangles": [172], "most": 128, "sharp": "^q_", "mosts": {"q_(x^)": 256, "q_": 128}},
   {"name": "soup-ladle", "pack": "things", "file": "soup_ladle.glb", "triangles": [156], "most": 128, "sharp": "^q_", "mosts": {"q_(x^)": 256, "q_": 128}},
   {"name": "flour-tin", "pack": "things", "file": "flour_tin.glb", "triangles": [396], "most": 128, "sharp": "^q_", "mosts": {"q_(x^)": 256, "q_": 128}},
-  {"name": "flour-paper", "pack": "things", "file": "flour_paper.glb", "triangles": [24], "most": 128, "sharp": "^q_", "mosts": {"q_(x^)": 256, "q_": 128}},
+  {"name": "flour-paper", "pack": "things", "file": "flour_paper.glb", "triangles": [24], "most": 128, "sharp": "^q_", "mosts": {"q_(x^)": 256, "q_": 128}, "rise": 0.004},
   {"name": "bell-board", "pack": "things", "file": "bell_board.glb", "triangles": [1068], "most": 128, "sharp": "^q_", "mosts": {"q_(x^)": 256, "q_": 128}, "wall": true}
 ] }
