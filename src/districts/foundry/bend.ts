@@ -7,7 +7,7 @@ import { DEEP, FLOOR, OPEN, SHOPS, south, spot } from './where';
 import { BRICK, IRON, RUST, STEEL } from './works';
 
 /** the same bricks with old paint on them, and the hoist's yellow, chipped */
-const IVORY: Paint = { ...BRICK, tint: [1.5, 1.3, 1], grime: .75 }, RED: Paint = { ...BRICK, tint: [.95, .13, .09], grime: .7 }, SOOTY: Paint = { ...BRICK, tint: [.5, .34, .28] }, YELLOW: Paint = { scan: 'metal-flaking', tint: [1.1, .5, .07], grime: .6, wet: .2 };
+const IVORY: Paint = { ...BRICK, tint: [1.5, 1.3, 1], grime: .75 }, RED: Paint = { ...BRICK, tint: [.95, .13, .09], grime: .7 }, SOOTY: Paint = { ...BRICK, tint: [.5, .34, .28] }, YELLOW: Paint = { scan: 'metal-flaking', tint: [1.7, .8, .1], grime: .6, wet: .2 };
 /** The rack before it: its middle to the side, half as wide, how far out, how high. Solid as well */
 export const RACK = { x: -1.95, half: .85, out: .42, high: 1.05 } as const;
 

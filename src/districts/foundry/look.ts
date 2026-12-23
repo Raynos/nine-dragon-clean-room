@@ -15,7 +15,7 @@ import { GLOWS } from './where';
 import { zone } from './zone';
 
 export async function load({ phone, done }: Asked): Promise<Looks> {
-  const { prints: _, ...drawn } = await shapesOf(card.id, { phone }), put = typeof document === 'undefined' ? null : await gear(), melt = new Melt(phone ? 24 : 60), fume = new Fume(), after = done?.(WHOLE.until) ? scars() : null;
+  const { prints: _, ...drawn } = await shapesOf(card.id, { phone }), put = typeof document === 'undefined' ? null : await gear(), melt = new Melt(phone ? 30 : 120), fume = new Fume(), after = done?.(WHOLE.until) ? scars() : null;
   return {
     ...drawn, zone, look: { ...drawn.look, /* (the melt's own at half: at full they laid one yellow glare before him) */ damp: lines(strongest(drawn.lamps ?? [], phone ? 6 : 14).map((l) => ({ ...l, power: l.power * .5, wide: l.wide * .6 }))) }, things: [melt.group, fume.mesh, ...(put?.things ?? []), ...(after ? [after.group] : [])], draw(dt) { passes(dt); melt.draw(dt); fume.draw(dt); put?.draw(); },
     shows(name, how) { if (name !== 'foundry.tap') return false; tap(how === 'on'); return true; },

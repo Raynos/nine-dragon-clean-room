@@ -14,6 +14,14 @@ const at = (s: number, q: number) => { const [x, y, z] = spot(s, q, .015); retur
 const stand = (id: string, s: number, q: number, turn: number, does: NonNullable<Stands['does']>, role: Stands['role'], wears?: readonly string[]): Stands => ({ id, at: at(s, q), facing: (south(s) + turn) * Math.PI / 180, does, role, ...(wears ? { wears } : {}) });
 const way = (from: number, to: number, q: number) => { const n = Math.max(1, Math.round(Math.abs(to - from) / 5)); return Array.from({ length: n + 1 }, (_, i) => at(from + (to - from) * i / n, q)); };
 
+/** Three whom one meets again and again, each with a day, whose hours join up. She makes the moulds: beside the bed in the morning, at the ladles after noon, and at night she stands over the grille, where it is cool */
+const MOULDS: Partial<Stands> = { name: 'Mould maker', is: 'mould-maker', voice: 'bun', dry: true, wears: FOUNDER, dye: { coat: hex(0x4f6670), trim: hex(0x67371f), legs: hex(0x2f2c30) } };
+/** he carries coke to the furnace, all day but for his meal, and at night he warms himself at the bed */
+const COKE = { name: 'Coke carrier', is: 'coke-carrier', voice: 'porter', dry: true, wears: CARRIER, dye: { coat: hex(0x5b4a3c), trim: hex(0x8a3a30), legs: hex(0x33303a) } } as const;
+/** and she picks what iron is left out of the slag, eats at the bend, and carries it up the street to sell */
+const SLAG: Partial<Stands> = { name: 'Slag picker', is: 'slag-picker', voice: 'granny', dry: true, dye: { coat: hex(0x7a4436), trim: hex(0x4a3a30), legs: hex(0x2c2a30) } };
+const day = (who: Partial<Stands>, from: number, to: number, p: Stands): Stands => ({ ...p, ...who, hours: [from, to] });
+
 export const people: { stands: readonly Stands[]; rounds: readonly Goes[]; work: true } = {
   work: true,
   stands: [
@@ -24,12 +32,17 @@ export const people: { stands: readonly Stands[]; rounds: readonly Goes[]; work:
     stand('waits-for-bars', 47.4, 5.2, EAST, 'haggles', 'customer', CARRIER), stand('sells-bars', 47.6, 6.4, WEST, 'tells', 'vendor', FOUNDER), { ...stand('west-smith', 38.4, -5.6, EAST, 'calls', 'vendor', FOUNDER), ...smelts(3) },
     // (the noon meal, on what lies about)
     stand('eats', 41.6, 4.9, GATE, 'eat', 'watcher', FOUNDER), stand('eats-too', 40.6, 4.7, SOUTH, 'bowl', 'watcher', CARRIER),
+    // two at the end of the bed, with their rods in it
+    { ...stand('bed-one', 55.45, -4, GATE, 'rakes', 'watcher', FOUNDER), ...smelts(2) }, { ...stand('bed-two', 55.35, -2.1, GATE, 'rakes', 'watcher', FOUNDER), ...smelts(0) },
+    day(MOULDS, 5, 11, stand('moulds-morning', 49.5, .75, WEST, 'over', 'watcher')), day(MOULDS, 11, 13, stand('moulds-noon', 44.7, 5.2, GATE, 'bowl', 'watcher')), day(MOULDS, 13, 20, stand('moulds-evening', 35.7, -6.3, SOUTH, 'over', 'watcher')), day(MOULDS, 20, 5, stand('moulds-night', 38, 2.35, WEST, 'over', 'watcher')),
+    day(COKE, 12, 14, stand('coke-noon', 49.9, -6, EAST, 'eat', 'watcher')), day(COKE, 21, 5, stand('coke-night', 53.2, .35, WEST, 'hip', 'watcher')),
+    day(SLAG, 5, 11, stand('slag-morning', 60, 12.2, GATE, 'over', 'watcher')), day(SLAG, 11, 14, stand('slag-noon', 58.6, 7.3, EAST, 'bowl', 'watcher')), day(SLAG, 14, 20, stand('slag-evening', 49.3, 5.3, SOUTH, 'strap', 'watcher')), day(SLAG, 20, 5, stand('slag-night', 57.6, 1.2, GATE, 'hears', 'watcher')),
     // at the slag's railing, and where the castings cool
     stand('looks-down', 63.6, 12.6, EAST, 'rail', 'watcher', FOUNDER), { ...stand('turns-bars', 60.5, -3.2, WEST, 'over', 'watcher', FOUNDER), ...smelts(2) },
   ],
   rounds: [
     { id: 'brings-moulds', voice: 'porter', along: way(28, 57, 3), carries: 'parcel', pace: 1.05, stops: [{ at: 0, secs: 7 }, { at: 4, secs: 8 }], wears: FOUNDER },
-    { id: 'brings-coke', voice: 'porter', along: way(54, 31, -5.1), carries: 'sack', pace: .95, stops: [{ at: 0, secs: 8 }, { at: 4, secs: 9 }], wears: CARRIER },
+    { ...COKE, id: 'brings-coke', along: way(54, 31, -5.1), carries: 'sack', pace: .95, stops: [{ at: 0, secs: 8 }, { at: 4, secs: 9 }], hours: [5, 12] }, { ...COKE, id: 'brings-coke-late', along: way(54, 31, -5.1), carries: 'sack', pace: .9, stops: [{ at: 0, secs: 9 }, { at: 4, secs: 10 }], hours: [14, 21] },
     // one more with empty moulds between the bed and the middle: that side only stood about
     { id: 'brings-crates', along: way(56, 43, 1.9), /* (not 'crate': that one is full of greens and oranges) */ carries: 'parcel', pace: 1, stops: [{ at: 0, secs: 5 }, { at: 3, secs: 6 }], wears: FOUNDER, ...smelts(1) },
     { id: 'brings-bars', voice: 'porter', /* (1.3 m clear of where a stair is to come up, x -57.3) */ along: way(29, 54, 3.9), carries: 'parcel', pace: 1.15, stops: [{ at: 0, secs: 9 }, { at: 5, secs: 6 }], wears: CARRIER },

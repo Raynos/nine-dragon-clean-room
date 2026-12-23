@@ -41,7 +41,7 @@ export class Melt {
     // every spark flies its own short bow from under the spout, again and again while it runs
     const [x, , z] = spot(CHANNEL.from - .2, CHANNEL.q); this.sparks.visible = runs; if (!runs) return;
     for (let i = 0; i < this.sparks.count; i++) {
-      const life = .5 + (i * 37 % 11) * .06, k = (this.clock / life + i * .618) % 1, turn = i * 2.399 + Math.floor(this.clock / life + i * .618) * 1.7, out = .5 + (i * 53 % 17) * .11, rise = 1.6 + (i * 29 % 13) * .16, s = k * life, y = rise * s - 4.9 * s * s;
+      const life = .5 + (i * 37 % 11) * .06, k = (this.clock / life + i * .618) % 1, turn = i * 2.399 + Math.floor(this.clock / life + i * .618) * 1.7, out = .5 + (i * 53 % 17) * .15, rise = 1.6 + (i * 29 % 13) * .24, s = k * life, y = rise * s - 4.9 * s * s;
       this.a.set(x + Math.sin(turn) * out * s, FLOOR + .3 + Math.max(-.25, y), z + Math.cos(turn) * out * s); this.b.set(Math.sin(turn) * out, rise - 9.8 * s, Math.cos(turn) * out).normalize(); this.q.setFromUnitVectors(this.z, this.b); this.sparks.setMatrixAt(i, this.m.compose(this.a, this.q, this.one.setScalar(1 - k * .7)));
     }
     this.sparks.instanceMatrix.needsUpdate = true;
