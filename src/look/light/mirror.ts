@@ -31,10 +31,8 @@ export class Mirror {
   /** This and all that hangs on it is seen in the mirror and nowhere else: whoever looks up finds nothing there. It throws no shadow. On phones, which have no mirror, it is not seen at all. */
   onlyHere(o: THREE.Object3D): void { o.traverse((x) => { x.layers.set(ONLY_HERE); x.castShadow = false; }); }
   /** Lay it on a height, or put it away. Away it costs nothing. */
-  lay(y: number | null): void { const t = this.node.target as THREE.Object3D; this.on.value = y === null ? 0 : this.shown; t.visible = y !== null; this.node.reflector.forceUpdate = false; if (y !== null) { this.y.value = y; t.position.y = y; t.updateMatrixWorld(); } this.height = y; }
+  lay(y: number | null): void { const t = this.node.target as THREE.Object3D; this.on.value = y === null ? 0 : 1; t.visible = y !== null; this.node.reflector.forceUpdate = false; if (y !== null) { this.y.value = y; t.position.y = y; t.updateMatrixWorld(); } this.height = y; }
   height: number | null = null;
-  /** How much of it is seen, 0 to 1: a new place's comes only when everything in it has its shader (look/later.ts). Until then the floor has its soft shine */
-  private shown = 1; shows(k: number): void { this.shown = k; this.on.value = this.height === null ? 0 : k; }
   dispose(): void { const t = this.node.target as THREE.Object3D; t.removeFromParent(); this.node.dispose(); }
 
   /** TSL: the air between a face and what it mirrors (Haze.veil): its light, and what it lets through */

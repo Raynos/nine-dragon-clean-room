@@ -15,14 +15,13 @@
 // while (a sun's shadow, a meter's first reading) has to be drawn again after it. WebGL2 is left as it is.
 import type * as THREE from 'three/webgpu';
 import { works } from '../core/works';
-import { Later, type Drawing, type Item } from './later';
 import { OnceMore, type Wants } from './once-more';
 
 type Promises = Promise<unknown>[];
 /** three counts who needs it, and throws a finished shader away with the last one. One more is counted here: what the graphics chip has made once stays for as long as the page, and the next place finds it */
 interface Used { usedTimes: number }
 /** what three asks before it draws a thing */
-interface Pipelines { isReady(item: Item): boolean }
+interface Pipelines { isReady(item: { object: THREE.Object3D }): boolean }
 interface Backend { isWebGPUBackend?: boolean; get(pipeline: object): { pipeline?: unknown; error?: boolean }; createRenderPipeline(item: unknown, promises: Promises | null): void }
 export interface Ready {
   /** shaders asked for, and those of them that are there */ readonly asked: number; readonly here: number;
@@ -30,13 +29,9 @@ export interface Ready {
   /** whose shaders the chip has refused, each time it did (once-more.ts); and how many of them are missing now. Both are for whoever checks a page */ readonly failed: readonly string[]; readonly missing: number;
   /** ends when nothing is on its way and two pictures in a row have asked for nothing. `pictures`: how many were drawn so far */
   all(pictures: () => number): Promise<void>;
-  /** what comes only after the cover has lifted (later.ts); null: WebGL2, there all is written at once */ readonly later: Later | null;
   /** ends when no part of whoever this is has been missing for two pictures */ stands(person: THREE.Object3D, pictures: () => number): Promise<void>;
 }
 
-/** Off since 22 December 2026, 23:15: with it, now and then, nobody with a body was drawn (himself, guards, a boss: a name plate over an empty ring), a wall stayed black, or a buffer was missing. All shaders are
- *  written at once again, and the cover waits for them. Not on again before the cause is found and shown by a run that fails without the mend */
-const LATER = false;
 /** ms: whoever is still held back after so long, with nothing coming in any more, is drawn as he is. A boss once stayed a name plate over an empty ring for his whole fight */
 const STUCK = 3000;
 
@@ -65,9 +60,8 @@ export function inBackground(renderer: THREE.WebGPURenderer): Ready {
     whose.set(o, null); return false;
   };
   const more = new OnceMore((p) => backend.get(p), (item) => backend.createRenderPipeline(item, null));
-  const { _pipelines: lines } = renderer as unknown as { _pipelines?: Pipelines }; const late = (o: THREE.Object3D, yes: boolean): void => { const n = (coming.get(o) ?? 0) + (yes ? 1 : -1); if (n > 0) coming.set(o, n); else coming.delete(o); };
-  const later = LATER && backend.isWebGPUBackend && lines && '_nodes' in renderer ? new Later(renderer as unknown as Drawing, late, undefined, (o) => !!personOf(o)) : null;
-  if (backend.isWebGPUBackend && lines) { const is = lines.isReady; lines.isReady = function (item) { more.drawn(item as unknown as Wants); return !later?.leaves(item) && !waits(item.object) && is.call(this, item); }; }
+  const { _pipelines: lines } = renderer as unknown as { _pipelines?: Pipelines };
+  if (backend.isWebGPUBackend && lines) { const is = lines.isReady; lines.isReady = function (item) { more.drawn(item as unknown as Wants); return !waits(item.object) && is.call(this, item); }; }
   if (backend.isWebGPUBackend) backend.createRenderPipeline = function (item, promises) {
     const mine: Promises = promises ?? []; const from = mine.length;
     was.call(this, item, mine); asked++; works(); const { pipeline: p } = item as { pipeline?: Used & { vertexProgram?: Used; fragmentProgram?: Used } }; for (const x of [p, p?.vertexProgram, p?.fragmentProgram]) if (x) x.usedTimes++;
@@ -77,7 +71,7 @@ export function inBackground(renderer: THREE.WebGPURenderer): Ready {
       .then(() => { more.answered(p, name); here++; moved = performance.now(); if (thing) { const n = coming.get(thing)! - 1; if (n) coming.set(thing, n); else coming.delete(thing); } works(); });
   };
   return {
-    get asked() { return asked; }, get here() { return here; }, names, failed: more.failed, get missing() { return more.missing; }, later,
+    get asked() { return asked; }, get here() { return here; }, names, failed: more.failed, get missing() { return more.missing; },
     async stands(person, pictures) { for (let from = pictures(); pictures() < from + 2 || misses(person);) { if (misses(person)) from = pictures(); await new Promise((done) => setTimeout(done, 8)); } },
     async all(pictures) {
       for (let seen = -1, since = 0; ;) {
