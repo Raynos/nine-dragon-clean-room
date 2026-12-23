@@ -1,6 +1,6 @@
 // The Man in the Tank, its first part. A stair's water tastes of boots. In the round iron tank on the roof over the gate floats a clerk of the company,
 // a page of sums in his shoe, and three guards drop into the water for the same page. In it nobody is quick, and its waves tell who moves. Then the stair
-// stands on the roof with a blanket. (Who had washing line to spare comes after mission 7: until then the story rests.)
+// stands on the roof with a blanket. (Who had washing line to spare, in Kam's room, is not built yet: until it is, the quest's step waits for mission 8. When the room is there, give it back to mission 7.)
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../../core/hook';
 import { type BoxCol, turn } from '../../../core/physics';
