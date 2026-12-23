@@ -85,7 +85,8 @@ export class Run implements Tools {
   private follows(s: Step): boolean { return s.shown === false || !!this.story.follows?.includes(s.id); }
   private says(s: Step, talk: string): void { this.talks(talk, () => { if (this.quests.step(this.quest.id)?.id === s.id) this.done(); }); }
   private readonly offered = new Map<string, Offer>();
-  offers(): readonly Offer[] {
+  offers(): readonly Offer[] { const more = this.talking || !this.on ? [] : this.story.beside?.(this) ?? []; return more.length ? [...this.main(), ...more] : this.main(); }
+  private main(): readonly Offer[] {
     const { quests, quest, story, cast, act } = this, s = quests.on(quest.id) ? quests.step(quest.id) : null;
     if (this.later) return []; if (act?.offers) return (s ? before(act.offers()) : act.offers()); if (this.talking) return [];
     const talk = s ? talkOf(s) : talkOf(quest.steps[0]), who = s ? talk && whom(talk) : this.open ? story.giver : null; if (!talk || !who || !cast.has(who)) return [];

@@ -13,9 +13,11 @@ import { Sounds } from '../../../side/sounds';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
 import { chair, stool } from '../../../zone/stories/things';
 import games from '../../../../story/games.json';
+import lines from '../../../../story/lines/whos-on-the-stairs.json';
 import { shot } from '../../standing';
 
 const PI = Math.PI, ID = 'whos-on-the-stairs', G = 215.08;
+/** what the notice says: nobody says it aloud, so it stands on the screen */ const SIGN = lines.scenes[0].lines[0].text!;
 /** at her shop: she behind her bench, he before it, his seat beside the house door, and that door (the middle of its sill) */
 const KIU: Vec = { x: 78.55, y: G + 0.1, z: -168.8 }, ASKS: Vec = { x: 77, y: G + 0.1, z: -168.7 }, SEAT: Vec = { x: 76.42, y: G, z: -166.76 }, DOOR: Vec = { x: 76.5, y: G, z: -165.8 };
 const TO_ROCK = PI / 2, TO_DROP = -PI / 2;
@@ -135,8 +137,8 @@ function pairs(s: Shape): void {
 const veil = (s: Shape): void => { cloth(s, (u, v) => [Math.sin(u * 17 + v * 2) * 0.022 * (0.3 + v), 2.3 - v * 1.78, (u - 0.5) * 1.12], 26, 14, dyed([0.08, 0.1, 0.13], { grime: 0.5 }), { wide: 1.12, tall: 1.78 }); s.tube([[0, 2.31, -0.58], [0, 2.31, 0.58]], 0.012, BRASS, 6); };
 const paper = (s: Shape): void => { s.box([-0.2, -0.28, 0], [0.2, 0.28, 0.004], PALE); s.box([-0.15, 0.17, 0.004], [0.15, 0.22, 0.005], plain([0.3, 0.02, 0.015])); for (let i = 0; i < 7; i++) s.box([-0.15, 0.1 - i * 0.045, 0.004], [0.15 - (i % 3) * 0.05, 0.112 - i * 0.045, 0.005], plain([0.03, 0.03, 0.035])); s.box([0.05, -0.24, 0.004], [0.14, -0.16, 0.005], plain([0.4, 0.03, 0.02])); };
 
-interface Things { well: THREE.Group; left: THREE.Group; pairs: THREE.Group; veil: THREE.Group; feet: Map<string, [THREE.Group, THREE.Group]>; bulbs: THREE.Group[]; glows: THREE.Group[]; notice: THREE.Group; papers: THREE.Group; shoes: THREE.Group; solid: ReturnType<Tools['o']['fight']['phys']['addStatic']> | null; /** s the bulb still burns */ lit: number; busy: boolean; own: Sounds | null; stop(): void }
-const things = new WeakMap<Tools, Things>();
+interface Things { well: THREE.Group; left: THREE.Group; pairs: THREE.Group; veil: THREE.Group; feet: Map<string, [THREE.Group, THREE.Group]>; bulbs: THREE.Group[]; glows: THREE.Group[]; notice: THREE.Group; papers: THREE.Group; shoes: THREE.Group; solid: ReturnType<Tools['o']['fight']['phys']['addStatic']> | null; /** s the bulb still burns */ lit: number; /** the caretaker goes down in the dark: only the glow of the buttons on him */ dim: boolean; busy: boolean; own: Sounds | null; stop(): void }
+const things = new WeakMap<Tools, Things>(), /** on the house door's leaf, which stands open 8 degrees off the wall; and where one stands to read it */ NOTICE: Vec = { x: 76.65, y: G + 1.72, z: -164.9 }, READS: Vec = { x: 76.1, y: G, z: -164.9 };
 /** a sound of the side games, where it is heard */
 function hear(t: Tools, name: string, at: Vec, loud = 1): void { const it = things.get(t)!, { game, audio } = t.o; if (!it.own) { const e = audio?.into('sfx'); if (!e) return; it.own = new Sounds(e.ctx, e.to); } it.own.play(name, at, loud, game.camera.position, game.cam.yaw); }
 
@@ -150,14 +152,14 @@ function lamps(t: Tools): () => void {
   let shown = 1;
   const { scene, hero } = t.o.game, it = (): Things => things.get(t)!, lamp = scene.children.find((o): o is THREE.PointLight => (o as THREE.PointLight).isPointLight === true), was = scene.onBeforeRender, reach = lamp?.distance ?? 0;
   if (!lamp) return () => undefined;
-  scene.onBeforeRender = (...a) => { was.apply(scene, a); const { lit, solid } = it(); if (!solid) return; const n = level(hero.pos.y); shown += ((lit > 0 ? 1 : 0.62) - shown) * 0.2; dims(t, shown); lamp.distance = 8; lamp.position.set(DEEP + 82.1, floorAt(n) + 2, -164.8); lamp.intensity = lit > 0 ? 20 : n === 1 ? 0.9 : 0; if (lit <= 0 && n === 1) lamp.position.set(DEEP + 81.1, floorAt(1) + 1.5, Z1 + 0.6); };
+  scene.onBeforeRender = (...a) => { was.apply(scene, a); const { lit, solid } = it(); if (!solid) return; const n = level(hero.pos.y); shown += ((lit > 0 ? 1 : 0.62) - shown) * 0.2; dims(t, shown); lamp.distance = 8; lamp.position.set(DEEP + 82.1, floorAt(n) + 2, -164.8); lamp.intensity = lit > 0 ? 20 : n === 1 ? 0.9 : 0; if (lit <= 0 && n === 1) lamp.position.set(DEEP + 81.1, floorAt(1) + 1.5, Z1 + 0.6); if (lit <= 0 && it().dim) { lamp.position.set(THIRD.x + 0.7, floorAt(TOP) + 1.1, LAND + 0.5); lamp.intensity = 3.2; } };
   return () => { scene.onBeforeRender = was; lamp.distance = reach; };
 }
 /** into the well, up to that landing, or out of it again to `to`: under the dark */
 function moves(t: Tools, n: number | null, to: { at: Vec; facing: number }, then?: () => void): void {
   const it = things.get(t)!, { o } = t, { phys } = o.fight; if (it.busy) return; it.busy = true;
   const work = (): void => {
-    const on = n !== null; if (on && !it.solid) it.solid = phys.addStatic(solids()); if (!on && it.solid) { phys.world.removeRigidBody(it.solid); it.solid = null; } it.well.visible = it.left.visible = it.pairs.visible = on; it.lit = on ? 10 : 0; (o.game.light as unknown as Lit).indoors = on ? 1 : 0;
+    const on = n !== null; if (on && !it.solid) it.solid = phys.addStatic(solids()); if (!on && it.solid) { phys.world.removeRigidBody(it.solid); it.solid = null; } it.well.visible = it.left.visible = it.pairs.visible = on; it.lit = on ? 10 : 0; it.dim = false; (o.game.light as unknown as Lit).indoors = on ? 1 : 0;
     dims(t, 1); o.game.put(to); for (const g of it.glows) g.visible = on;
   };
   void (o.covered?.(work) ?? Promise.resolve(work())).finally(() => { it.busy = false; then?.(); });
@@ -222,10 +224,14 @@ function up(t: Tools): Act {
 const ends = (t: Tools, step: string): void => { if (t.o.visit.quests.step(ID)?.id === step) t.done(); };
 /** with the caretaker: first where the light found him, then down to the third stair */
 const withWah = (what: 'wah' | 'third-stair') => (t: Tools): Act => {
-  const { o } = t, it = things.get(t)!, in_ = goesUp(t, TOP); let on = false, leg = 0, wait = 0;
+  const { o } = t, it = things.get(t)!, in_ = goesUp(t, TOP); let on = false, leg = 0, wait = 0, burns = 1.3, ticks = 0;
   return {
     tick(dt) {
-      if (!it.solid || it.busy) return; it.lit = 1e9; if (on) return; if (what === 'wah') { if ((wait += dt) > 0.7) on = t.talks(`${ID}/wah`, () => ends(t, 'wah')); return; }
+      if (!it.solid || it.busy) return; const bulb = { x: DEEP + 82.1, y: floorAt(TOP) + 2, z: -164.8 };
+      // (it ticks for as long as they talk under it; then it goes out, and only then he starts down)
+      if (what === 'wah' || burns > 0) { it.lit = 1e9; if ((ticks += dt) > 1) { ticks = 0; hear(t, 'tap', bulb, 0.35); } }
+      if (what === 'third-stair' && burns > 0) { if ((burns -= dt) > 0) return; it.lit = 0; it.dim = true; hear(t, 'click', bulb, 0.6); }
+      if (on) return; if (what === 'wah') { if ((wait += dt) > 0.7) on = t.talks(`${ID}/wah`, () => ends(t, 'wah')); return; }
       const w = t.cast.get('wah'); if (leg === 0) { leg = 1; w.looks = null; w.goes(THIRD.x, LAND + 0.35, PI, 1); } else if (leg === 1 && !w.walking) { leg = 2; w.goes(THIRD.x, THIRD.z, -0.1, 0.7); /* (and turns round to him) */ w.looks = () => o.game.hero.pos; } else if (leg === 2 && !w.walking && o.near(THIRD, 2.6)) { if ((wait += dt) > 0.8) on = t.talks(`${ID}/third-stair`, () => ends(t, 'kiu')); }
     },
     draw: () => below(it),
@@ -238,7 +244,7 @@ const back = (talk: 'told' | 'nobody') => (t: Tools): Act => {
   const says = (): void => { on ||= t.talks(`${ID}/${talk}`, () => ends(t, talk)); }, word = { id: `${ID} ${talk}`, at: KIU, reach: 2.4, word: 'Talk', press: says };
   return { tick() { if (on || it.busy || !o.calm) return; if (it.solid) moves(t, null, { at: ASKS, facing: TO_ROCK }); else if (fresh.has(t)) { fresh.delete(t); says(); } }, draw: () => below(it), offers: () => (on || it.solid ? [] : [word]), to: () => KIU };
 };
-/** (until the dark has fallen over it, the well is as it was) */ const below = (it: Things): void => { for (const [n, g] of it.glows.entries()) g.visible = !!it.solid && n !== DEAD; for (const [n, g] of it.bulbs.entries()) g.visible = !!it.solid && n === TOP; };
+/** (until the dark has fallen over it, the well is as it was) */ const below = (it: Things): void => { for (const [n, g] of it.glows.entries()) g.visible = !!it.solid && n !== DEAD; for (const [n, g] of it.bulbs.entries()) g.visible = !!it.solid && n === TOP && it.lit > 0; };
 /** he has just come down with it */ const fresh = new WeakSet<Tools>();
 
 export const story: Story = {
@@ -252,8 +258,8 @@ export const story: Story = {
       well: props.add(well, { x: DEEP, y: 0, z: 0 }), left: props.add(left, { x: DEEP, y: 0, z: 0 }), pairs: props.add(pairs, { x: DEEP, y: 0, z: 0 }), veil: props.add(veil, { x: 76.86, y: G, z: -165.8 }), feet: new Map(Object.keys(SHOES).map((c) => [c, foot(c)])),
       bulbs: Array.from({ length: TOP + 1 }, (_, n) => props.add((s) => turned(s, [0, 0, 0], [[0, 0], [0.03, 0.012], [0.042, 0.045], [0.03, 0.08], [0.015, 0.1]], plain([1, 0.8, 0.45], { glow: 1 }), 12), { x: DEEP + 82.1, y: floorAt(n) + 2.06, z: -164.8 })),
       glows: Array.from({ length: TOP + 1 }, (_, n) => props.add((s) => s.box([-0.024, -0.02, -0.02], [-0.01, 0.02, 0.02], plain([1, 0.3, 0.04], { glow: 0.9 }), { bevel: 0.004 }), button(n))),
-      notice: props.add(paper, { x: 76.79, y: G + 1.6, z: -164.85 }, TO_DROP), papers: props.add((s) => { for (const [x, y, r] of [[-0.24, 1.7, 3], [0.22, 1.62, -4], [0, 1.02, 2]] as const) s.at([x, y, 0], 0, () => s.at([0, 0, 0], 0, () => paper(s), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), r * PI / 180))); }, { x: 76.78, y: G, z: -165.8 }, TO_DROP),
-      shoes: props.add((s) => { for (const e of [-1, 1]) s.at([e * 0.06, 0, 0], e * 3, () => shoe(s, { col: [0.02, 0.017, 0.015], long: 0.27, wide: 0.095, kind: 'lace' }, e, false)); }, { x: 76.6, y: G, z: -165 }, TO_ROCK), solid: null, lit: 0, busy: false, own: null, stop() { put(); extras.delete(keep); },
+      notice: props.add(paper, NOTICE, TO_DROP - 8 * PI / 180), papers: props.add((s) => { for (const [x, y, r] of [[-0.24, 1.7, 3], [0.22, 1.62, -4], [0, 1.02, 2]] as const) s.at([x, y, 0], 0, () => s.at([0, 0, 0], 0, () => paper(s), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), r * PI / 180))); }, { x: 76.78, y: G, z: -165.8 }, TO_DROP),
+      shoes: props.add((s) => { for (const e of [-1, 1]) s.at([e * 0.06, 0, 0], e * 3, () => shoe(s, { col: [0.02, 0.017, 0.015], long: 0.27, wide: 0.095, kind: 'lace' }, e, false)); }, { x: 76.6, y: G, z: -165 }, TO_ROCK), solid: null, lit: 0, dim: false, busy: false, own: null, stop() { put(); extras.delete(keep); },
     });
   },
   sets(t, step) {
@@ -265,6 +271,8 @@ export const story: Story = {
     if (step === 'wah') cast.put('wah', { x: DEEP + 82.2, y: floorAt(TOP), z: -165.05, facing: 1 }).bears = 'folded'; if (step === 'kiu') cast.put('wah', { x: DEEP + 82.2, y: floorAt(TOP), z: -165.05, facing: PI }).bears = 'before';
     if (step === 'told') { const w = cast.put('wah', { x: 77.35, y: KIU.y, z: -167.35, facing: 1.9 }); w.bears = 'before'; } if (step === 'told' || step === 'nobody') { if (it.solid) fresh.add(t); }
   },
+  // the paper by the street door, for anyone who stops to read
+  beside(t) { const it = things.get(t); return it?.notice.visible && !it.solid ? [{ id: `${ID} notice`, at: READS, reach: 1.1, word: 'Read', press: () => t.o.mmo.note({ type: 'say', text: SIGN }) }] : []; },
   after(t, now) {
     const it = things.get(t)!, { cast, o } = t, told = o.visit.quests.chose(ID, 'kiu') === 'tell'; let clock = 0, n = 0;
     // she moves over on the bench. When he comes by the next time, both are gone and the door is papered over
