@@ -11,18 +11,18 @@ type N = any;
 /** how bright she is in the water: with the lamps on, and when they are out */
 export const SHINES = { lit: 1, dark: 0.3 } as const;
 /** the water she lies in (m), and how much higher than it she is drawn: what is nearer to the eye a little higher, so that her arm lies before her coat */
-const LEVEL = 0.02, OVER = 0.03, DEEP = 0.05, /** looked down on, a reflection is shorter than who stands beside it: so much longer she is as tall as he sees her */ LONGER = 1.3;
+const ABOVE = 0.02, OVER = 0.03, DEEP = 0.05, /** looked down on, a reflection is shorter than who stands beside it: so much longer she is as tall as he sees her */ LONGER = 1.3;
 export class Reflection {
   /** how bright */ readonly much = uniform(SHINES.lit); /** seconds, and how much the water moves where she is, 0 to 1 */ readonly time = uniform(0); readonly stir = uniform(0); /** where she stands */ readonly stands = uniform(new THREE.Vector3()); private readonly own: { m: THREE.Mesh; coat: THREE.Mesh }[] = [];
-  constructor(body: THREE.Object3D, private readonly wears: (m: THREE.Material) => void) {
-    const eye: N = cameraPosition, dress = (of: THREE.Material | THREE.Material[], g: THREE.BufferGeometry): THREE.Material => {
+  constructor(body: THREE.Object3D, private readonly wears: (m: THREE.Material) => void, /** how high the hall's floor lies */ floor = 0) {
+    const LEVEL = floor + ABOVE, eye: N = cameraPosition, dress = (of: THREE.Material | THREE.Material[], g: THREE.BufferGeometry): THREE.Material => {
       const its = (Array.isArray(of) ? of[0] : of) as N, m = new THREE.MeshBasicNodeMaterial(), hair = !!(g.attributes.strip || g.attributes.kind); m.name = 'her reflection'; m.fog = false; m.side = THREE.DoubleSide; m.transparent = true;
       // (her skirts are cloth, and hang where their own material puts them)
       const here: N = (modelWorldMatrix as N).mul(vec4(its.positionNode ?? positionLocal, 1)).xyz, /* (written before her place is moved into the surface: read afterwards, it would be that one) */ at: N = varyingProperty('vec3', 'herPlace');
       (m as N).positionNode = Fn(() => {
         const p: N = here.toVar(); at.assign(p); const right: N = normalize(vec3(eye.z.sub(p.z), 0, p.x.sub(eye.x))), high: N = p.y.sub(LEVEL).max(0), t: N = this.time;
         const wave: N = sin(p.y.mul(17).add(t.mul(3.1))).mul(0.006).add(sin(p.y.mul(7.3).sub(t.mul(2.2))).mul(0.011)).mul(high).mul((this.stir as N).mul(1.6).add(0.7));
-        const down: N = vec3(p.x, float(2 * LEVEL).sub(p.y.mul(LONGER)), p.z).add(right.mul(wave)), way: N = down.sub(eye), long: N = way.length(), top: N = float(LEVEL + OVER).add(float(DEEP).mul(clamp(float(0.5).sub(long.sub((this.stands as N).sub(eye).length()).div(5)), 0, 1)));
+        const down: N = vec3(p.x, float(LEVEL).sub(p.y.sub(LEVEL).mul(LONGER)), p.z).add(right.mul(wave)), way: N = down.sub(eye), long: N = way.length(), top: N = float(LEVEL + OVER).add(float(DEEP).mul(clamp(float(0.5).sub(long.sub((this.stands as N).sub(eye).length()).div(5)), 0, 1)));
         return (modelWorldMatrixInverse as N).mul(vec4(eye.add(way.mul(eye.y.sub(top).div(eye.y.sub(down.y).max(0.01)))), 1)).xyz;
       })();
       (m as N).colorNode = Fn(() => {
@@ -35,7 +35,7 @@ export class Reflection {
         return own.mul(mix(float(0.075), float(0.42), skin)).mul(lit).add(sign.mul(pow(edge, 2.6)).mul(mix(float(0.5), float(0.16), skin))).add(sign.mul(own).mul(abs(beside)).mul(0.07)).mul(this.much);
       })();
       // (her feet meet the water where she stands: there she goes over into it)
-      (m as N).opacityNode = smoothstep(0, 0.16, at.y).mul(0.94);
+      (m as N).opacityNode = smoothstep(floor, floor + 0.16, at.y).mul(0.94);
       if (its.maskNode) (m as N).maskNode = its.maskNode; if (its.alphaTest) m.alphaTest = its.alphaTest; this.wears(m); return m;
     };
     const all: THREE.Mesh[] = []; body.traverse((o) => { if ((o as THREE.Mesh).isMesh) all.push(o as THREE.Mesh); });

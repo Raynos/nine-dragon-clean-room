@@ -23,7 +23,7 @@ export const BEDS: Readonly<Record<string, Readonly<Record<string, Bed>>>> = {
   // (when the new door hangs, the rain has eased, and the audience goes in past him)
   m3: { stair: at(RAIN), gate: at({ drips: 0.55, below: 0.22, wind: 0.12, rain: 0.12 }), queue: door(0.15, 0.5), uniform: door(0.2, 0.4), hang: door(0.25, 0.35), knock: door(0.1, 0.35) },
   m4: {
-    roofs: at({ ...HIGH, wet: 0.5 }), queue: at({ rain: 0.5, market: 0.3, drips: 0.2, below: 0.12 }),
+    roof: at({ ...HIGH, wet: 0.5 }), queue: at({ rain: 0.5, market: 0.3, drips: 0.2, below: 0.12 }),
     // (she is found by ear: the drip, his breath and hers, and nothing else that could be a step)
     hall: at({ drips: 0.6, below: 0.2 }), rain: at({ drips: 0.7, below: 0.16 }, 1),
     // (they come in, the hall fills; then eighty-eight people hold their breath, and it is quiet in there until they clap)

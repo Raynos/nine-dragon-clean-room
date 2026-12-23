@@ -9,12 +9,11 @@ import { open, type Bout } from '../../src/kit/bout';
 import { block } from '../../src/kit/grey';
 import { HANDS } from '../../src/kit/less';
 import { M } from '../../src/metrics';
-import { mission } from '../../src/one/m4';
 import { WuFight } from '../../src/one/m5-wu';
 import { ShekFight } from '../../src/one/m8/shek';
 import { Rider, Run } from '../../src/rides/run';
 import { fights as kangs } from '../one/kang-stair';
-import { Bare } from '../one/m4-bare';
+import { Bare, meets } from '../one/m4-bare';
 import type { Plays } from '../one/m4-player';
 import { AFTER, Answers, LIGHT, plays } from './answering';
 import { yard } from './yard';
@@ -46,7 +45,7 @@ describe('what the sign says is true', () => {
   });
   it('of Madam Rain, seen and unseen', LONG, async () => {
     for (const [stage, id] of [[0, 'slash'], [1, 'slash'], [2, 'long']] as const) {
-      const g = await Bare.open('hall'), p = (await mission.starts.rain!({ game: g, place: g, fresh: true, tries: 0, other: () => null } as unknown as Cue)) as unknown as Plays & Playing; for (let i = 0; i < 60; i++) { g.tick(p as never); p.tick(M.tick); }
+      const g = await Bare.hall(), p = await meets(g); for (let i = 0; i < 60; i++) { g.tick(p as never); p.tick(M.tick); }
       const r = p.rain!()!; plays({ fight: g.fight, foe: () => r.f, hand: g.hand, look: g.cam as never, tick: () => { g.tick(p as never); p.tick(M.tick); r.f.hp = Math.round(r.f.maxHp * [1, 0.6, 0.3][stage]!); r.listens = 0; }, far: [2.2] }, 110, [id], 3); p.stop();
     }
   });

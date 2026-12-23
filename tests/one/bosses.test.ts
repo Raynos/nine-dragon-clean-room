@@ -18,11 +18,10 @@ import { block } from '../../src/kit/grey';
 import { M } from '../../src/metrics';
 import { CABLE_CAR } from '../../src/move/cars';
 import { Deck } from '../../src/move/deck';
-import { mission } from '../../src/one/m4';
 import { HALL, WuFight } from '../../src/one/m5-wu';
 import { Rider, Run } from '../../src/rides/run';
 import { fights, isNew, learns, stands, WAYS } from './kang-stair';
-import { Bare } from './m4-bare';
+import { Bare, meets } from './m4-bare';
 import { masher, ordinary, type Hands, type Plays } from './m4-player';
 
 interface One { won: boolean; tries: number; t: number[]; hp: number }
@@ -71,8 +70,8 @@ const king = (skill: Skill, forgets: number, seed: number): Try => {
 const rain = (hands: () => Hands, seed: number): Try => {
   let g: Bare | null = null; const rng = new Rng(seed);
   return async (n) => {
-    if (!g) { g = await Bare.open('hall'); for (let i = 0; i < seed * 7; i++) g.fight.rng.next(); } else g.clean();
-    const p = (await mission.starts.rain({ game: g, place: g, fresh: true, tries: n, other: () => null } as unknown as Cue)) as unknown as Plays & Playing, does = hands(); let t = 0, is: string = 'on';
+    if (!g) { g = await Bare.hall(); for (let i = 0; i < seed * 7; i++) g.fight.rng.next(); } else g.clean();
+    const p = await meets(g, n), does = hands(); let t = 0, is: string = 'on';
     for (; t < LONG && is === 'on'; t += M.tick) { const r = p.rain!(); if (r && !r.beaten) does(g, r, p, rng); else { g.hand.move.y = 0; g.hand.release('parry'); } g.tick(p); is = p.tick(M.tick); if (g.lost) is = 'lost'; }
     const hp = share(g.fight); p.stop(); return { won: is === 'done', t, hp };
   };

@@ -1,77 +1,99 @@
-// The fourth mission, by day: the table on the theatre's roof, Fei and her lamp, the glide over three footbridges, and the queue on the hall's stair.
+// The fourth mission's beginning: the table on the roof beside the theatre, Fei and her lamp, the glide down the gorge into the Drowned Market, and the queue on the hall's stair.
+import { Euler, Quaternion } from 'three/webgpu';
 import type { Beat, Game, Playing } from '../../../pages/one/types';
 import addresses from '../../../story/talks/m4/addresses.json';
+import type { Vec } from '../../core/hook';
 import { hash2 } from '../../core/rng';
+import type { BoxCol } from '../../core/physics';
+import cut from '../../look/hall/drum.json';
+import type { Paint, Shape } from '../../look/hall/paints';
 import { CREW } from '../../foes/clips/crew';
-import { Cast, atHim, far, pictured, speaks, type Views } from './cast';
+import { Cast, atHim, pictured, speaks, type Views } from './cast';
 import type { Goes } from '../plain';
 import { Crowd4, type Sits } from './crowd';
 import { Party } from './fights';
 import { FEI, FONG, YUN } from './folk';
-import { ROOF, STAIR } from './places';
-import { SEATS } from './roof';
-import { BRIDGES, DEEP, WARD } from '../../look/hall/ward';
+import { BOARDS, DOWN, HALL_DOOR, onBridge, OUT, SEATS, STAIR, TABLE } from './where';
 
-const PI = Math.PI;
+const PI = Math.PI, BOARD: Paint = { scan: 'wood-planks', tint: [0.6, 0.48, 0.34], wet: 0.5, grime: 0.6 }, RUN = BOARDS.from - BOARDS.to, LONG = Math.hypot(RUN, BOARDS.high), LEAN = Math.atan2(BOARDS.high, RUN);
+/** three boards from the roof's floor up to the rail of its wall, and two blocks under them (the table's metres; drawn along +x, and turned) */
+export function boards(s: Shape): void {
+  const { x, from, high: up, half } = BOARDS, w = half * 2 / 3; s.at([x, 0, from], 90, () => {
+    for (let i = 0; i < 3; i++) { const a = -half + i * w; for (let k = 0; k < 8; k++) { const u = k / 8, v = (k + 1) / 8, shift = 0.03 * ((i * 3) % 4); s.box([RUN * u - shift, up * u - 0.05 + up / 16, a + 0.01], [RUN * v + 0.02 - shift, up * u + up / 16, a + w - 0.01], BOARD, { shift: i }); } }
+    for (const u of [0.45, 0.85]) s.box([RUN * u - 0.1, 0, -half + 0.08], [RUN * u + 0.1, up * u - 0.06, half - 0.08], { ...BOARD, tint: [0.3, 0.23, 0.17] }, { bevel: 0.01 });
+  });
+}
+/** in the city: one slope, without a step in it */
+export const boardSolids = (): BoxCol[] => { const { x, from, to, high: up, half } = BOARDS, m = TABLE.to(x, up / 2 - 0.05, (from + to) / 2), q = new Quaternion().setFromEuler(new Euler(0, TABLE.out + PI / 2, LEAN, 'YXZ')); return [{ ...m, hx: LONG / 2, hy: 0.05, hz: half, rot: { x: q.x, y: q.y, z: q.z, w: q.w } }]; };
 /** which lines of a talk are whose */
 export const linesOf = (talk: { steps: readonly object[] }): Record<string, string[]> => { const out: Record<string, string[]> = {}; for (const s of talk.steps as { who?: string; id?: string }[]) if (s.who && s.id) (out[s.who] ??= []).push(s.id); return out; };
 
-/** round the table over the theatre, each on a stool (roof.ts) */
-function table(game: Game): Cast {
+/** round the table in the yard, each on a stool */
+export function table(game: Game, /** nobody speaks: they sit there and wait for him */ waits = false): Cast {
   const c = Cast.in(game), lines = linesOf(addresses);
-  for (const [name, role] of [['fong', FONG], ['fei', FEI], ['yun', YUN]] as const) { const q = SEATS[name], s = c.has(name) ?? c.put(name, role, { x: q.x, y: ROOF, z: q.z, facing: q.facing }); s.st.mode = 'sit'; s.st.seat = q.seat; s.looks = atHim(game); s.speaks = speaks(game, lines, name); }
+  for (const [name, role] of [['fong', FONG], ['fei', FEI], ['yun', YUN]] as const) { const q = SEATS[name], s = c.has(name) ?? c.put(name, role, { x: q.x, y: 0, z: q.z, facing: q.facing }); s.st.mode = 'sit'; s.st.seat = q.seat; s.looks = atHim(game); s.speaks = waits ? null : speaks(game, lines, name); }
   return c;
 }
 /** all four first, then whoever speaks, across the bowls. (From behind his back the hat stood before old Mrs Fong, who speaks first) */
-const VIEWS: Views = { all: [-1.25, ROOF + 2.35, -17.4, 0.5, ROOF + 0.95, -12.9, 34], fong: [-0.6, ROOF + 1.5, -13.85, 0.2, ROOF + 1.08, -11.98, 32], fei: [-0.5, ROOF + 1.42, -13.75, 1.55, ROOF + 1.05, -12.9, 32], yun: [0.5, ROOF + 1.42, -13.85, -1.55, ROOF + 1.05, -13.1, 32], tao: [0.5, ROOF + 1.2, -12.75, 0, ROOF + 1.45, -14.4, 36] };
+const VIEWS: Views = { all: [-1.25, 2.35, -4.4, 0.5, 0.95, 0.1, 34], fong: [-0.6, 1.5, -0.85, 0.2, 1.08, 1.02, 32], fei: [-0.5, 1.42, -0.75, 1.55, 1.05, 0.1, 32], yun: [0.5, 1.42, -0.85, -1.55, 1.05, -0.1, 32], tao: [0.5, 1.2, 0.25, 0, 1.45, -1.4, 36] };
 export const talkAtTable: Beat = ({ game }) => { game.hero.umbrella = true; game.put('table'); table(game); return pictured(game, 'addresses', linesOf(addresses), VIEWS); };
 
-/** where the wind sets him down: the middle of each bridge, then the ward's open street. Past `past` it carries him on to the next one */
-const DOWN = [...BRIDGES.map(({ y, z }) => ({ y, z, past: z + DEEP - 0.8 })), { y: 0, z: 121, past: 126 }];
-/** The wind won't hold all the way: over each street it lets go of him, so that he comes down on the next bridge, whether he only stepped off the last
- *  one or jumped twice. (By the umbrella alone, whoever jumped flew over all three.) He falls at most as fast as when it opens */
-function wind(hero: Game['hero'], dt: number): void {
-  const { pos, vel } = hero; if (hero.st !== 'glide' || vel.z < 4) return; const to = DOWN.find((d) => pos.z < d.past && pos.y > d.y - 0.3); if (!to) return;
-  const sink = Math.min(6, Math.max(1.2, ((pos.y - to.y) * vel.z) / Math.max(1.5, to.z - pos.z))), most = 26 * dt; vel.y += Math.max(-most, Math.min(most, -sink - vel.y));
+/** The air between the walls is cold and falls. It draws him down faster than the umbrella alone would let him, or he would hang over the market for a minute: from the roof to it
+ *  it is 120 m down and as far across. `long`: so far (m) he still has to fly */
+const FALLS = 9;
+function wind(hero: Game['hero'], y: number, long: number, dt: number): void {
+  const { pos, vel } = hero, v = Math.max(4, Math.hypot(vel.x, vel.z)), drop = pos.y - y; if (hero.st !== 'glide' || drop < 0.3) return; const sink = Math.min(FALLS, Math.max(1.2, drop * v / Math.max(2, long))), most = 26 * dt; vel.y += Math.max(-most, Math.min(most, -sink - vel.y));
 }
-/** off the roof with a run, three times down on to a footbridge, and on foot whoever misses one */
-export const glide: Beat = ({ game, fresh }) => {
-  const { hero } = game, c = table(game), fei = c.has('fei')!; hero.umbrella = true; if (fresh) game.put('start');
+const level = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
+/** From the boards at the roof's rim, under the umbrella: down on the bare end of a street over the gorge, and from there on to the market's bridge. `city`: he is in the
+ *  city's metres from the first step over the rim on */
+export const glide = (city: Game): Beat => ({ game, fresh }) => {
+  const { hero } = city, c = table(game), fei = c.has('fei')!; hero.umbrella = true; if (fresh) game.put('start'); const [first, last] = DOWN as [typeof DOWN[0], typeof DOWN[0]];
   // (she is at the window with the lamp before him)
-  fei.speaks = null; fei.st.mode = 'move'; const L = game.marks.lamp.at; if (fresh) fei.put(L.x, L.z, PI / 2); else fei.goes(L.x, L.z, PI / 2, 4.6);
-  let air = 0; const playing: Goes = {
-    get to() { const d = DOWN.find((n) => hero.pos.z < n.past && hero.pos.y > n.y - 0.3); return d ? { x: 0, y: d.y, z: d.z } : game.marks.ward.at; },
-    hands: 'walk', tick(dt) { wind(hero, dt); air = hero.grounded || hero.st === 'glide' ? 0 : air + dt; return hero.grounded && hero.pos.z > 113 && hero.pos.y < 5 ? 'done' : 'on'; },
-    get prompt() { return air > 0.25 ? { press: 'jump' as const, text: 'Hold: the umbrella' } : null; }, stop() {},
+  fei.speaks = null; fei.st.mode = 'move'; const L = game.marks.lamp!.at; if (fresh) fei.put(L.x, L.z, -PI / 2); else fei.goes(L.x, L.z, -PI / 2, 4.6);
+  const rides = city.aboard; /* (over the gorge no district's edge sends him back) */ city.aboard = () => true; let air = 0, off = false, past = false, out = false; const roof = (p: Vec): boolean => p.y > TABLE.at.y - 3, over = (p: Vec): boolean => level(p, first.at) < first.r + 5 && Math.abs(p.y - first.at.y) < 1.5, high = (p: Vec): boolean => TABLE.from(p).y > BOARDS.high - 0.35, next = (): Vec => (past ? last.at : out ? first.at : OUT);
+  const playing: Goes = {
+    /** (in the city's own metres: this beat is not told in the roof's) */
+    get to() { const p = hero.pos; if (roof(p) && hero.grounded && !high(p)) { const q = TABLE.from(p); return Math.abs(q.x - BOARDS.x) < BOARDS.half && q.z < BOARDS.from + 1 ? TABLE.to(BOARDS.x, BOARDS.high, BOARDS.to + 0.3) : TABLE.to(BOARDS.x, 0, BOARDS.from + 0.7); } return { ...next() }; },
+    hands: 'walk', tick(dt) {
+      const p = hero.pos; if (!out && p.z > OUT.z - 9 && p.y < TABLE.at.y + 4) out = true; if (!past && ((hero.grounded && over(p)) || p.y < first.at.y - 1.5)) past = out = true; const to = past ? last : first;
+      wind(hero, to.at.y, Math.max(0, (out ? level(p, to.at) : level(p, OUT) + level(OUT, to.at)) - to.r * 0.5), dt); air = hero.grounded || hero.st === 'glide' ? 0 : air + dt; if (hero.st === 'glide') off = true; return hero.grounded && onBridge(p) ? 'done' : 'on';
+    },
+    get prompt() { const p = hero.pos; return air > 0.25 ? { press: 'jump' as const, text: 'Hold: the umbrella' } : !off && hero.grounded && roof(p) && high(p) ? { press: 'jump' as const, text: 'Jump, and hold: the umbrella' } : null; }, stop() { city.aboard = rides; },
   };
   return playing;
 };
 
-/** who sits on the stair: one to a step on their luggage, to one side and the other, and a way between them; and whoever stands about in the ward */
-const queues = new WeakSet<Game>();
-function queue(game: Game): void {
-  if (queues.has(game)) return; queues.add(game);
-  const sits = Array.from({ length: STAIR.n * 2 }, (_, i): Sits => { const n = i >> 1, side = i % 2 ? 1 : -1; return { at: { x: side * (1.72 + 0.3 * hash2(i, 1)), y: STAIR.rise * (n + 1), z: STAIR.z + (n + 0.5) * STAIR.run }, facing: PI - side * (0.35 + 0.5 * hash2(i, 2)), seat: 0.4, holds: i % 3 ? [] : ['bag'] }; });
-  const stands = Array.from({ length: 12 }, (_, i): Sits => { const side = i % 2 ? 1 : -1; return { at: { x: side * (WARD.half - 0.95 + 0.35 * hash2(i, 5)), y: 0, z: 119.8 + 1.1 * i }, facing: -side * PI / 2 + (hash2(i, 6) - 0.5), pose: (['fold', 'bag', 'talk', 'pockets', 'listen', 'hip'] as const)[i % 6], holds: i % 6 === 1 ? ['bag'] : i % 4 === 0 ? ['pack'] : [], child: i % 7 === 5 }; });
-  game.extras.add(new Crowd4(game, [...sits, ...stands], true));
+/** the flights of the stair from the ring down to the hall, from the top one to the foot: where each begins below and ends above (the hall's metres) */
+export const FLIGHTS: readonly { from: Vec; to: Vec }[] = (cut.flights as unknown as number[][]).slice(17, 34).map(([ax, ay, az, bx, by, bz]) => ({ from: { x: ax!, y: ay!, z: az! }, to: { x: bx!, y: by!, z: bz! } })).reverse();
+/** who sits on the stair: one to a step on their luggage, on its outer side, and a way beside them; and whoever stands about on the ring at its head */
+const queues = new WeakMap<Game, Crowd4>();
+export function queue(game: Game): Crowd4 {
+  const was = queues.get(game); if (was) return was;
+  const sits = Array.from({ length: 20 }, (_, i): Sits => { const f = FLIGHTS[Math.floor(i / 5)]!, k = 0.9 - (i % 5) * 0.2, dx = f.to.x - f.from.x, dz = f.to.z - f.from.z, l = Math.hypot(dx, dz) || 1, m = { x: f.from.x + dx * k, z: f.from.z + dz * k }, r = Math.hypot(m.x, m.z), out = 0.86; return { at: { x: m.x + m.x / r * out, y: f.from.y + Math.round((f.to.y - f.from.y) * k / 0.16) * 0.16, z: m.z + m.z / r * out }, facing: Math.atan2(-dx / l, -dz / l) - 0.5 + hash2(i, 2), seat: 0.36, holds: i % 3 ? [] : ['bag'] }; });
+  const stands = Array.from({ length: 9 }, (_, i): Sits => { const a = -0.62 + 0.085 * i + 0.03 * hash2(i, 3), r = 29.3 - 0.5 * (i % 2); return { at: { x: Math.sin(a) * r, y: STAIR.head.y, z: Math.cos(a) * r }, facing: a + PI + (hash2(i, 6) - 0.5), pose: (['fold', 'bag', 'talk', 'pockets', 'listen', 'hip'] as const)[i % 6], holds: i % 6 === 1 ? ['bag'] : i % 4 === 0 ? ['pack'] : [], child: i % 7 === 5 }; });
+  const q = new Crowd4(game, [...sits, ...stands], false); queues.set(game, q); game.extras.add(q); return q;
 }
-/** on the stair, or right at its foot, a fight treads off the chalk; so long of it, and the queue has lost its places (s) */
+export function noQueueThere(game: Game): void { const q = queues.get(game); if (!q) return; q.stop(); game.extras.delete(q); queues.delete(game); }
+/** on the stair, or right at its head, a fight treads off the chalk; so long of it, and the queue has lost its places (s) */
 const TRODDEN = 5;
+/** at the head of the stair, or on it (the hall's metres) */
+const on = (p: Vec): boolean => p.y < STAIR.head.y - 0.5 || (Math.hypot(p.x - STAIR.head.x, p.z - STAIR.head.z) < 2.4);
+/** Four of them come along the ring. Then down the stair, past the queue, into the hall's middle */
 export const stairs: Beat = ({ game, fresh }) => {
-  const { hero } = game; if (fresh) game.put('ward'); queue(game); for (const n of ['fong', 'yun', 'fei']) Cast.in(game).away(n);
-  const party = new Party(game), on = (p: { x: number; z: number }): boolean => Math.abs(p.x) < STAIR.half + 0.6 && p.z > STAIR.z - 1.5; let came = false, trod = 0, done = false, t = 0;
+  const { hero } = game; if (fresh) game.put('ward'); queue(game);
+  const party = new Party(game, HALL_DOOR), { head, foot } = STAIR; let came = false, trod = 0, done = false, t = 0;
   const playing: Goes = {
-    get to() { return party.up.length ? null : game.marks.in.at; },
+    get to() { const p = hero.pos; return party.up.length ? null : /* (in at the gap of the ring's railing, and round on to the first step) */ !came || (p.y > head.y - 0.6 && p.z > 23.2) ? { ...STAIR.gap } : p.y > 1.2 ? { .../* (from landing to landing: seventeen flights) */ (FLIGHTS.find((f) => f.from.y < p.y - 0.45)?.from ?? foot) } : /* (round the noodle bar) */ p.z < -11.6 ? (p.x > 3.7 ? { x: 4.3, y: 0, z: -10.8 } : { x: 4.3, y: 0, z: -15 }) : game.marks.mid!.at; },
     tick(dt) {
-      t += dt; if (game.fight.fighter.down || hero.dead) return 'lost';
-      if (!came && (hero.pos.z > STAIR.z - 9 || t > 25)) { came = true; for (const [i, k] of ['shield', 'baton', 'shield', 'baton'].entries()) party.comes(k, { x: -2.7 + 1.8 * i, y: 0, z: 111 + (i % 2) }, 0, k === 'baton' ? CREW[i] : undefined); }
-      party.tick(dt); const { up } = party;
-      if (up.some((f) => far(game, f.pos) < 4) && (on(hero.pos) || up.some((f) => on(f.pos)))) trod += dt;
+      t += dt; if (game.fight.fighter.down || hero.dead) return 'lost'; const h = hero.pos;
+      if (!came && h.y > head.y - 2 && (Math.hypot(h.x - head.x, h.z - head.z) < 8 || t > 40)) { came = true; for (const [i, k] of ['shield', 'baton', 'shield', 'baton'].entries()) { const a = -0.86 - 0.05 * i, r = 26 + 1.2 * (i % 2); party.comes(k, { x: Math.sin(a) * r, y: head.y, z: Math.cos(a) * r }, a + PI / 2, k === 'baton' ? CREW[i] : undefined); } }
+      party.tick(dt); const { up } = party, at = up.map((f) => HALL_DOOR.from(f.pos));
+      if (at.some((p) => Math.hypot(p.x - h.x, p.z - h.z) < 4) && (on(h) || at.some(on))) trod += dt;
       if (came && !done && !up.length) { done = true; game.mark('stair', trod > TRODDEN ? 'lost' : 'kept'); }
-      return done && far(game, game.marks.in.at) < 1.6 ? 'done' : 'on';
+      return done && h.y < 1 && Math.hypot(h.x, h.z - 9.4) < 4 ? 'done' : 'on';
     },
     get count() { return came && !done ? `${4 - party.up.length} of 4` : null; },
-    // (the door is held shut from inside while there are guards about)
     stop() { party.clear(); },
   };
   return Object.assign(playing, { party, trod: () => trod });

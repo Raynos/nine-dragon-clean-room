@@ -1,18 +1,37 @@
-// Missions 4 and 5 in the running page, by real key events: for the walks tools/walks/mission-4.mjs and mission-5.mjs, which bring this module into it. He thinks
+// Missions 4 and 5 in the running page, by real key events: for the walks tools/walks/the-show.mjs and mission-5.mjs, which bring this module into it. He thinks
 // as in their tests (m4-player.ts, m5-desk.ts). No test is in here.
-import { player, type Plays as P4, type Seen } from './m4-player';
-import type { M4Beat } from '../../src/one/m4';
+import type { Playing } from '../../pages/one/types';
+import type { Vec } from '../../src/core/hook';
+import { Rng } from '../../src/core/rng';
+import type { Rain } from '../../src/one/m4/rain';
+import { ordinary, type Seen } from './m4-player';
 import { LEDGE, LOCK, TERRACE, TUNNEL } from '../../src/one/m5-places';
 import { HALL, type WuFight } from '../../src/one/m5-wu';
-import { byKeys, type Now, type Plays } from './by-keys';
-import { fights } from './m12-hands';
+import { byKeys, type Now, type Plays, type Where } from './by-keys';
+import { fights, plain } from './m12-hands';
 
 const DT = 1 / 60;
-let press = (): void => {}; const four = player({ press: () => press() });
-export const hands4: Plays = {
-  begins() {},
-  acts(n) { n.hand.now += DT; press = () => { n.hand.tap('interact'); }; const g = n.g, seen: Seen = { fight: g.fight, hero: g.hero, hand: n.hand, cam: n.look, marks: g.marks }; four(n.id as M4Beat, seen, n.p as unknown as P4, n.t); },
-};
+const flat = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
+const looks = (n: Now, at: Vec): void => { const h = n.g.hero.pos; n.look.yaw = Math.atan2(h.x - at.x, h.z - at.z); n.look.pitch = -0.1; };
+/** up the boards, over the rim with the umbrella held, and down to where he is led; off the street's end again, and on to the bridge */
+function glides(n: Now): () => void {
+  let next = 0; return () => {
+    const { hero } = n.g, { hand } = n, h = hero.pos, to = (n.p as { to?: Vec | null }).to; hand.now += DT; hand.move.x = hand.move.y = 0; if (!to) return; /* (round the huts to the foot of the boards) */ if (hero.grounded && Math.abs(to.y - h.y) < 0.6 && flat(h, to) > 0.5) { hand.now -= DT; plain(n, true); return; } looks(n, to); if (flat(h, to) > 0.4) hand.move.y = 1;
+    if (!hero.grounded) { if (hero.st === 'glide') return; if (n.t > next) { if (hand.isHeld('jump')) hand.release('jump'); else hand.press('jump'); next = n.t + 0.35; } return; }
+    if (hand.isHeld('jump')) hand.release('jump'); if (h.y > to.y + 1.5 && n.t > next && (n.p.prompt || h.y < 200)) { next = n.t + 0.5; hand.press('jump'); }
+  };
+}
+/** fights whoever stands near him, and goes on where he is led */
+function brawls(n: Now): () => void { const blow = fights(n, `m4 ${n.id}`); return () => { const h = n.g.hero.pos; if (n.g.fight.foes.some((f) => f.alive && f.awake && !f.gone && !f.yielded && flat(f.pos, h) < 9 && Math.abs(f.pos.y - h.y) < 2.5)) blow(); else plain(n); }; }
+/** in the hall, against her */
+function rains(n: Now): () => void {
+  const mind = ordinary(), rng = new Rng(`rain ${n.tries}`); return () => { const r = (n.p as Playing & { fight?: Rain | null }).fight; n.hand.now += DT; if (!r || r.beaten) { n.hand.move.x = n.hand.move.y = 0; if (n.hand.isHeld('parry')) n.hand.release('parry'); return; } mind({ fight: n.g.fight, hero: n.g.hero, hand: n.hand, cam: n.look, marks: {} } as unknown as Seen, r, {}, rng); };
+}
+const OWN: Readonly<Record<string, (n: Now) => () => void>> = { glide: glides, queue: brawls, rain: rains, squad: brawls, backstage: brawls };
+export const hands4: Plays = { begins(n) { const own = OWN[n.id]; if (own) n.think = own(n); }, acts(n) { if (n.think && n.p.hands !== 'none') n.think(); else plain(n); } };
+interface City { visit: { quests: { done(id: string): boolean }; file: { mine: { live: Map<string, { at: Record<string, string> }> } } }; playing?: unknown }
+const where: Where = () => { const one = (window as unknown as { one: City }).one, { visit } = one, id = visit.file.mine.live.get('beat')?.at.m4 ?? '', over = visit.quests.done('m4'); return { id, on: !!id && !over && !!one.playing, over }; };
+/** in the page: mission 4, in the city */ export const plays4 = () => byKeys(hands4, where);
 const way = new WeakMap<Now, number>(), bots = new WeakMap<Now, () => void>();
 export const hands5: Plays = {
   begins() {},
@@ -35,5 +54,5 @@ export const hands5: Plays = {
     } else if (id === 'collar') tap('attack', 0.7); else if (p.use?.()) tap('interact', 0.6);
   },
 };
-/** in the page: the mission that is open */
-export const plays = () => byKeys(new URLSearchParams(location.search).get('m') === '5' ? hands5 : hands4);
+/** in the page: mission 5, on a page of its own */
+export const plays = () => byKeys(hands5);

@@ -7,7 +7,7 @@ for (const [path, get] of Object.entries(import.meta.glob<{ mission: Mission }>(
 const nth = (id: string): number => Number(id.slice(1));
 export const HERE: readonly string[] = Object.keys(files).sort((a, b) => nth(a) - nth(b));
 /** the missions the end of the one before leads into: those that have been played on this page from start to end. The others are there with ?m=N */
-export const SEEN: readonly string[] = ['m2', 'm3', 'm4', 'm5', 'm6', 'm7'];
+export const SEEN: readonly string[] = ['m2', 'm3', 'm5', 'm6', 'm7'];
 /** The missions that play inside the city, on its own floors. Only these are offered there: the others still open a small level of their own, and the owner wants one world (23 December 2026).
  *  One is put in here in the same commit that brings it into the city and takes its old level away */
 export const INSIDE: readonly string[] = ['m1'];

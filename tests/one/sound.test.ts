@@ -4,7 +4,7 @@ import { BEDS } from '../../src/one/beds';
 import { M1 as ALL } from './m1-beats';
 import { M2 } from '../../src/one/m2';
 import { M3 } from '../../src/one/m3';
-import { M4 } from '../../src/one/m4';
+import { M4 } from '../../src/one/m4/beats';
 import { M5 } from '../../src/one/m5';
 import { M6 } from '../../src/one/m6/beats';
 import { MADE, RATE } from '../../src/one/made';

@@ -1,13 +1,11 @@
-// The hands that play the fourth mission by themselves: in the test (m4.test.ts), and on its page for whoever looks or listens (they load this file).
-// They walk where the goal says, press the one button there is, and fight as an ordinary player does. No picture is needed, and no test is in here.
-import { Bot, Hand, ORDINARY } from '../../src/combat/bot';
+// The hands that fight Madam Rain (src/one/m4/rain.ts) as an ordinary player does, and those that know only one button: for the tests that measure her, and for whoever plays
+// mission 4 in the running page (m4-hands.ts). No picture is needed, and no test is in here.
+import type { Hand } from '../../src/combat/bot';
 import type { Fight } from '../../src/combat/fight';
 import type { Vec } from '../../src/core/hook';
-import { Rng } from '../../src/core/rng';
+import type { Rng } from '../../src/core/rng';
 import type { Carrier } from '../../src/kit/carry';
 import { M } from '../../src/metrics';
-import type { M4Beat } from '../../src/one/m4';
-import { STAIR } from '../../src/one/m4/places';
 import type { Rain } from '../../src/one/m4/rain';
 
 const DT = M.tick;
@@ -16,25 +14,6 @@ export interface Seen { fight: Fight; hero: Carrier; hand: Hand; cam: { yaw: num
 /** towards there with the stick; true: he is there */
 export function to(g: Seen, at: { x: number; z: number }, near = 0.5): boolean { const p = g.hero.pos, dx = at.x - p.x, dz = at.z - p.z, d = Math.hypot(dx, dz), m = g.hand.move; m.x = m.y = 0; if (d < near) return true; g.cam.yaw = Math.atan2(-dx, -dz); m.y = 1; return false; }
 export interface Plays { [k: string]: unknown; use?(): { word: string; press(): void } | null; rain?(): Rain | null }
-
-/** Goes, presses and fights; where he goes is what a player sees: the goal of each beat */
-export function player(o: { stair?: 'kept' | 'lost'; /** how he presses the one button there is: by the key, or straight away as in the test */ press?(): void } = {}): (beat: M4Beat, g: Seen, p: Plays, t: number) => void {
-  let bot: Bot | null = null, of: Seen | null = null, way: Vec[] = [], was = '', wait = 0, listens: Hands | null = null; const rng = new Rng(44);
-  return (beat, g, p) => {
-    const { hand, hero } = g; if (beat !== was) { was = beat; way = []; hand.move.x = hand.move.y = 0; for (const a of ['jump', 'parry', 'attack'] as const) hand.release(a); if (beat === 'seat') way = [{ x: 0.2, y: 0, z: 0.6 }, { ...g.marks.aisle.at }, { ...g.marks.seat.at }]; if (beat === 'passage') way = [{ x: 9.6, y: 0, z: 1 }, { ...g.marks.grille.at }]; if (beat === 'home') way = [{ x: 0, y: 0, z: 5 }, { ...g.marks.steps.at }]; }
-    if ((p as { hands?: string }).hands === 'none') return; const u = p.use?.(); if (u && (wait += DT) > 0.35) { wait = 0; if (o.press) o.press(); else u.press(); if (beat === 'seat') way = [{ ...g.marks.aisle.at }, { x: 0, y: 0, z: 0.8 }]; return; }
-    if (beat === 'glide') { to(g, hero.pos.z < -11.8 ? { x: hero.pos.x > 1.6 ? 2 : 2.4, z: hero.pos.x > 1.6 ? 0 : -14.4 } : { x: 0, z: 140 }, 0.3); if (hero.grounded) hand.release('jump'); if (hero.grounded && (hero.pos.z > -1.2 && hero.pos.z < 0 || [37, 71, 105].some((z) => hero.pos.y > 2 && hero.pos.z > z - 0.6 && hero.pos.z < z + 1))) hand.press('jump'); if (!hero.grounded && !hand.isHeld('jump')) hand.press('jump'); return; }
-    if (beat === 'rain') { const r = p.rain?.() ?? null; if (r && !r.beaten) (listens ??= ordinary())(g, r, p, rng); else { hand.move.y = 0; hand.release('parry'); } return; }
-    if (g.fight.foes.some((f) => f.alive && f.awake && !f.yielded)) {
-      if (beat === 'queue' && o.stair === 'kept' && hero.pos.z > STAIR.z - 12 && !g.fight.foes.some((f) => Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z) < 5)) { to(g, { x: 0, z: STAIR.z - 14 }); return; }
-      if (beat === 'queue' && o.stair === 'lost' && hero.pos.z < STAIR.z + 0.6 && !g.fight.foes.some((f) => Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z) < 2.5)) { to(g, { x: 0, z: STAIR.z + 1.4 }); return; }
-      if (of !== g) { of = g; bot = new Bot(g.fight, ORDINARY, `m4 ${beat}`, { ranged: false, hook: false, heavy: true }, hand); } bot!.think(); hand.now -= DT; g.cam.yaw = bot!.look.yaw; g.cam.pitch = bot!.look.pitch; return;
-    }
-    if (beat === 'queue') { to(g, (p.party as { men: unknown[] }).men.length ? { x: 0, z: 146 } : { x: 0, z: STAIR.z - 4 }); return; }
-    if (beat === 'leaves') { to(g, g.marks.out.at); return; }
-    if (way.length) { if (to(g, way[0], 0.6)) way.shift(); } else hand.move.x = hand.move.y = 0;
-  };
-}
 
 // ---------------------------------------------------------------- Madam Rain by herself
 export type Hands = (g: Seen, r: Rain, p: Plays, rng: Rng) => void;

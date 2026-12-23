@@ -1,4 +1,4 @@
-// Losing, and coming back: every beat of missions 2 to 6, begun, lost, begun again, left and opened again. He is at the same beat (or the one it goes
+// Losing, and coming back: every beat of missions 2 to 6 that still have places of their own, begun, lost, begun again, left and opened again. He is at the same beat (or the one it goes
 // back to), well, with a floor under him, the same goal before him and the same foes as the first time.
 // One to three minutes a mission, so only when asked for: MISSION=m3 npx vitest run tests/one/again.test.ts --maxWorkers 1 --reporter=verbose
 // (or MISSION=all). TELL=1 prints where he stands in each.
@@ -17,7 +17,7 @@ vi.mock('../../src/one/m2/heads', () => ({ head: async () => {} }));
 vi.mock('../../src/faces/worn', () => ({ Worn: { on: async () => null } }));
 vi.mock('../../pages/one/market', async (all) => { const at = (x: number, z: number) => ({ at: { x, y: 0.05, z }, facing: 0 }); return { ...(await all<object>()), market: async () => ({ ground: { solids: [{ tone: 'floor', x: 0, y: -0.5, z: 0, hx: 12, hy: 0.5, hz: 12 }] }, solids: [], lamps: [], marks: { lies: at(0, 0), stair: at(9, 0), pillar: at(-3, 2), lamp: at(2, 2) }, box: { min: { x: -9, y: -1, z: -9 }, max: { x: 9, y: 2, z: 9 } } }) }; });
 
-const ALL: Record<string, () => Promise<{ mission: Mission }>> = { m2: () => import('../../src/one/m2-play'), m3: () => import('../../src/one/m3'), m4: () => import('../../src/one/m4'), m5: () => import('../../src/one/m5-play'), m6: () => import('../../src/one/m6') };
+const ALL: Record<string, () => Promise<{ mission: Mission }>> = { m2: () => import('../../src/one/m2-play'), m3: () => import('../../src/one/m3'), m5: () => import('../../src/one/m5-play'), m6: () => import('../../src/one/m6') };
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); } } as unknown as Shelf; };
 const r1 = (v: number): number => Math.round(v * 10) / 10;
 interface Seen { beat: string; at: number[]; y: number; foes: string; now: string | null; stands: boolean; well: boolean }

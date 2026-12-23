@@ -6,8 +6,8 @@ import { film } from '../../pages/one/film';
 import { mayFall, mayLose } from '../../pages/one/rules';
 import type { Beat, Cue, Playing } from '../../pages/one/types';
 
-/** every film of the six missions, by the name its list of beats gives it */
-const FILES = ['src/one/stories/city/one-hand.ts', ...readdirSync('src/one', { recursive: true }).map(String).filter((f) => /^m\d+(-play|\/index)\.ts$/.test(f)).map((f) => `src/one/${f}`)];
+/** every film of the missions, those that play in the city too, by the name its list of beats gives it */
+const FILES = [...readdirSync('src/one/stories/city').map((f) => `src/one/stories/city/${f}`), ...readdirSync('src/one', { recursive: true }).map(String).filter((f) => /^m\d+(-play|\/index)\.ts$/.test(f)).map((f) => `src/one/${f}`)];
 const FILMS = FILES.flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/(?:film|plays|filmed)\('([\w-]+)'/g)].map((m) => [f, m[1]] as const));
 
 /** 28 s in which he is pushed off the roof after 18, as in C3, with a man left on it. `hands`: what a film's maker forgot to take away */
