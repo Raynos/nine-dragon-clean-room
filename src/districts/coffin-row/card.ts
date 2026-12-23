@@ -19,7 +19,10 @@ const spot = (x: number, y: number, z: number, facing = 0): { at: { x: number; y
 const road = (which: Road, z: number, away: number, degrees: number): ReturnType<typeof spot> => ({ at: on(which, z, away, .05), facing: degrees * Math.PI / 180 });
 /** what is not built yet: the roads go on north and south, the stairs up and down. Nobody's folder has these names */
 const end = (which: Road, z: number, facing: number, to: string): Way => ({ at: on(which, z, -1), facing, wide: 7.6, high: 3.2, /* (he runs up a wall and pulls himself over it: under the upper road there is no more room, on it there is) */ over: which === 'low' ? 5 : 8, to }), flight = (x: number, y: number, z: number, to: string, facing = 0, over = 0): Way => ({ at: { x, y, z }, facing, wide: 1.7, high: 2.3, over, to });
+/** in the bay, as [x, y, z] */ const bay = (x: number, y: number, z: number): readonly [number, number, number] => { const p = out(x, y, z); return [p.x, p.y, p.z]; };
 export const card: Card = {
+  // in at the first curtain, up through the hatch, up the ladder into the third home, and out of its roof on to the upper road. The red cloth hangs beside that curtain, clear of it and of the race's first hoop
+  climb: { name: 'three people’s homes', sign: { at: bay(-1.1, 2.85, 3.22), turn: 88.3 }, from: bay(.45, 0, 3.7), steps: [{ goes: bay(.45, .08, 2) }, { holds: bay(-.2, 2.7, 2.1) }, { goes: bay(.7, 2.7, 3.6) }, { holds: bay(-.3, 5.32, 4.7) }, { holds: bay(-.95, 8.54, 3.6) }], view: 'row', prize: 'night-worker' },
   open: true, id: 'coffin-row', number: 8, name: 'Coffin Row',
   box: { min: { x: -112, y: LOWER - 3, z: -126 }, max: { x: -78, y: UPPER + 8, z: -48 } },
   // both roads with all that stands on them, a plate each: drawn anew, and as firm as they were

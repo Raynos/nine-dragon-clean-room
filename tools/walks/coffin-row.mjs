@@ -12,15 +12,15 @@ const CLIMB = [[-85.06, -92.12, 150], [-86.86, -92.12, 150], [-86.97, -91.58, 15
 /** A hand on W, A, S and D, which goes by the picture: in the homes the lens looks in from the gorge, and he does not turn it. False: he did not get there */
 const steers = async (w, way, secs) => {
   const down = new Set(), hold = async (keys) => { for (const k of [...down]) if (!keys.has(k)) { down.delete(k); await w.p.keyboard.up(k); } for (const k of keys) if (!down.has(k)) { down.add(k); await w.p.keyboard.down(k); } };
-  const end = Date.now() + secs * 1000; let at = 0, turns = 0;
+  const end = Date.now() + secs * 1000; let at = 0, turns = 0, from = Date.now(); const took = [];
   while (at < way.length && Date.now() < end) {
     const p = await w.p.evaluate(() => { const { hero: h, cam } = window.one.game; return { x: h.pos.x, y: h.pos.y, z: h.pos.z, on: h.grounded, yaw: cam.look?.yaw ?? cam.yaw }; }), [x, z, y, jump] = way[at], dx = x - p.x, dz = z - p.z, far = Math.hypot(dx, dz); turns++;
-    if (p.on && p.y > y - .12 && far < (jump ? .75 : .4)) { at++; turns = 0; continue; }
+    if (p.on && p.y > y - .12 && far < (jump ? .75 : .4)) { at++; turns = 0; took.push(((Date.now() - from) / 1000).toFixed(1)); from = Date.now(); continue; }
     const ahead = -(dx * Math.sin(p.yaw) + dz * Math.cos(p.yaw)) / (far || 1), right = (dx * Math.cos(p.yaw) - dz * Math.sin(p.yaw)) / (far || 1), keys = new Set();
     if (far > .15) { if (ahead > .38) keys.add('KeyW'); if (ahead < -.38) keys.add('KeyS'); if (right > .38) keys.add('KeyD'); if (right < -.38) keys.add('KeyA'); } await hold(keys);
     if (jump && p.on && p.y < y - .1 && turns % 7 === 3) await w.key('Space', 60); await w.wait(100);
   }
-  await hold(new Set()); if (at < way.length) w.say(`   he is stuck before point ${at + 1} of ${way.length}:`, w.text(await w.is())); return at === way.length;
+  await hold(new Set()); w.say('   seconds from point to point:', took.join(' ')); if (at < way.length) w.say(`   he is stuck before point ${at + 1} of ${way.length}:`, w.text(await w.is())); return at === way.length;
 };
 
 export default [
@@ -32,7 +32,7 @@ export default [
   ['race', 90, async (w) => {
     await well(w); const was = await w.is(); await w.put([-87.02, LOW, -82.62], w.NORTH, 1000); const v = await w.until((q) => q.use === 'Supper upstairs', 6); if (!w.check('he can start the race', v.use === 'Supper upstairs', w.text(v))) return; await w.key('KeyE'); await w.wait(900);
     const t0 = Date.now(); w.check('he gets up through the homes and along to the tea', await steers(w, [[-85, -90, 150], ...CLIMB, [-86.51, -84.95, 158.44], [-87.51, -79.51, 158.44]], 60), w.text(await w.is())); w.say('   by the page\'s clock', ((Date.now() - t0) / 1000).toFixed(1), 's');
-    await w.wait(2500); const words = await w.words(1200); w.say('   it says:', words); w.check('it has his time, and a medal', /seconds\. (Gold|Silver|Bronze) medal/.test(words)); await w.key('Escape'); await w.wait(600); const is = await w.is(); w.check('the medal is paid', is.coins > was.coins, `${was.coins} to ${is.coins}`);
+    await w.wait(2500); const words = await w.words(3000); w.say('   it says:', words.slice(-700)); w.check('it has his time, and a medal', /seconds\. (Gold|Silver|Bronze) medal/.test(words)); /* (never Escape: with no board there it opens the pause menu, and then the whole walk stands still) */ await w.press('Leave'); await w.wait(600); const is = await w.is(); w.check('the medal is paid', is.coins > was.coins, `${was.coins} to ${is.coins}`);
   }],
   // down the stair in the rock to its mouth, south to the cable crew, and back to the mouth in the middle of the fight: the other crew must sleep on
   ['retreat', 60, async (w) => {
