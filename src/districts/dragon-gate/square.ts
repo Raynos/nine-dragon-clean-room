@@ -12,7 +12,7 @@ import { DECK, FLOOR, HOUSES, KIOSKS, NECK, PLAIN_SIDES, PLAN, RING, STAIR, WELL
 import { slabs } from './slabs';
 
 /** cool slate; and what single slabs are (slabs.ts) */
-const SLABS: Paint = { scan: 'paving-slabs', tint: [.5, .56, .74], wet: .85, grime: .5 }, WAY: Paint = { ...SLABS, tint: [1.02, .9, .76], grime: .3 }, CLAY: Paint = { ...SLABS, tint: [1.12, .5, .34], grime: .35 }, KERB: Paint = { scan: 'paving-granite', tint: [.86, .8, .72], wet: .85, grime: .45 }, FELT: Paint = { scan: 'concrete-dark', tint: [.8, .8, .82], wet: .8, grime: .9 }, IRON: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
+const SLABS: Paint = { scan: 'paving-slabs', tint: [.78, .98, 1.55], wet: .85, grime: .36 }, WAY: Paint = { ...SLABS, tint: [1.9, 1.74, 1.55], grime: .3 }, CLAY: Paint = { ...SLABS, tint: [1.45, .64, .46], grime: .35 }, KERB: Paint = { scan: 'paving-granite', tint: [.86, .8, .72], wet: .85, grime: .45 }, FELT: Paint = { scan: 'concrete-dark', tint: [.8, .8, .82], wet: .8, grime: .9 }, IRON: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
 const RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .9, grime: .5 }, WARM = [1, .62, .3] as const;
 
 /** the deck in fields of about 4 m, round its two holes, with a band of granite along each edge */
@@ -60,7 +60,7 @@ function post(s: Shape, x: number, z: number, high: number, turn = 0): void {
   s.at([x, FLOOR, z], turn, () => { s.tube([[0, 0, 0], [0, .3, 0]], .2, IRON, 10, true); s.tube([[0, .3, 0], [0, 1, 0]], .115, IRON, 10); s.tube([[0, 1, 0], [0, high, 0]], .07, IRON, 10, true); for (const e of [-1, 1]) { s.tube([[0, high - .5, 0], [e * .35, high - .12, 0], [e * .7, high - .15, 0], [e * .75, high - .35, 0]], .026, IRON, 6); s.tube([[e * .75, high - .47, 0], [e * .75, high - .35, 0]], .2, IRON, 12, true); s.tube([[e * .75, high - .62, 0], [e * .75, high - .47, 0]], .11, { scan: 'plain', tint: [1, .74, .42], glow: .75 }, 10, true); s.lamp({ at: [e * .75, high - .85, 0], colour: WARM, power: 42, reach: 11, kind: 'lamp' }); } });
 }
 export const POSTS: readonly (readonly [number, number])[] = [[-9.5, 103.5], [11.5, 103.5], [-9.5, 124.5], [11.5, 124.5]];
-const CARTS = [[23.4, 93.9, 200, 2], [-17.6, 128.8, 75, 6], [18.9, 134, 290, 9]] as const;
+const CARTS = [[23.4, 93.9, 200, 2], [-17.6, 128.8, 75, 6], [18.9, 134, 290, 5]] as const;
 /** the little house over the stair down: the city has two walls and its rails there, both solid */
 function stairHouse(b: Block): void {
   const s = b.walls, [x0, x1, z0, z1] = STAIR, y = FLOOR, tile: Paint = { scan: 'tile-white', tint: [.72, .82, .76], wet: .7, grime: .7 }, tin: Paint = { scan: 'roof-tin', tint: [.75, .9, .85], wet: 1, grime: .7 };
@@ -76,7 +76,7 @@ export function middle(b: Block): void { stairHouse(b); stairway(b); b.draw('rai
   const [nw, ne, sw, se] = POSTS.map(([x, z]): V3 => [x, up, z]) as [V3, V3, V3, V3]; for (const [a, c, count] of [[nw, ne, 11], [sw, se, 11], [nw, sw, 11], [ne, se, 10], [[-18.6, up + .9, 108], nw, 5], [[-18.6, up + 1.1, 120], sw, 5], [[20.6, up + .9, 109], ne, 5], [[20.6, up + 1.1, 120], se, 5], [[-10.4, up - .4, 95], [12.6, up + .2, 97], 11]] as const) lanterns(s, a as V3, c as V3, { seed: Math.round(a[0] * 7 + c[2]), count });
   // the market: at each of the city's kiosks two tables back to back under two cloths, with a lamp between them
   // (awnings by the city's own height: inside `at` the kit would take the ground to be 250 m farther down)
-  KIOSKS.forEach(([x, z, turn], i) => { for (const k of [0, 180]) { b.draw('stall', [x, FLOOR, z], turn + k, { seed: 5 + i * 11 + k / 20, wide: 2.8, out: 1.05 }); b.draw('awning', [x, FLOOR + 3, z], turn + k, { seed: 5 + i * 7, wide: 3.3, reach: 1.7 }); }
+  KIOSKS.forEach(([x, z, turn], i) => { for (const k of [0, 180]) { b.draw('stall', [x, FLOOR, z], turn + k, { seed: /* (the two farthest from the way sell the plain goods: half the triangles) */ i === 5 || i === 8 ? 22 + k / 60 : 5 + i * 11 + k / 20, wide: 2.8, out: 1.05 }); b.draw('awning', [x, FLOOR + 3, z], turn + k, { seed: 5 + i * 7, wide: 3.3, reach: 1.7 }); }
   b.at([x, FLOOR, z], turn, () => {
     for (const [px, pz] of [[-1.42, 0], [1.42, 0]] as const) s.tube([[px, 0, pz], [px, 3, pz]], .035, IRON, 7); s.tube([[-1.5, 3, 0], [1.5, 3, 0]], .03, IRON, 6);
     s.tube([[0, 2.72, 0], [0, 3, 0]], .008, IRON, 4); s.tube([[0, 2.6, 0], [0, 2.72, 0]], .07, { scan: 'plain', tint: [1, .72, .4], glow: .85 }, 10, true); s.lamp({ at: [0, 2.45, 0], colour: WARM, power: 48, reach: 7, kind: 'lamp' }); if (i % 2) b.draw('crates', [1.05, 0, .55], i * 20, { seed: i }); else b.draw('basket', [-1.1, 0, .65], i, { seed: i });
