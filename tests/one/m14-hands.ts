@@ -35,7 +35,7 @@ export const hands14: Plays = {
     if (id === 'lin') n.think = player({ rng: new Rng(20 + tries), w: (p as unknown as { lin: LinFight }).lin, hand, hero: g.hero, look: n.look, fight: g.fight, get t() { return n.t; } } as Fences, WHO.knows);
     if (id === 'hound' || id === 'round') bots.set(p, new Bot(g.fight, ORDINARY, `m14 ${id} ${tries}`, { ranged: false, hook: false }, hand));
     if (id === 'trail') { const { trail } = p as unknown as { trail: Trail }, own = rooms[0].bot(trail as never, g.hero, 'well'), { pad } = own; n.hand = pad as unknown as Hand; n.think = () => {
-      const taken = trail.hush.watches.filter((w) => w !== trail.man).every((w) => !w.up); if (!taken || trail.hush.held) { pad.now -= 1 / 60; own.think(n.look as never); return; } const h = g.hero.pos; pad.release('sprint'); pad.move.x = pad.move.y = 0; if (trail.there && Math.abs(h.z - WARD.last.z) < 0.3) return;
+      const taken = trail.hush.watches.filter((w) => w !== trail.man).every((w) => !w.up); if (!taken || trail.hush.held) { own.think(n.look as never); return; } const h = g.hero.pos; pad.release('sprint'); pad.move.x = pad.move.y = 0; if (trail.there && Math.abs(h.z - WARD.last.z) < 0.3) return;
       const edge = WARD.glass.z + WARD.glass.hz, left = HUSH.every - trail.hush.t; if (h.z > edge && h.z < edge + 0.3 && (left > 0.24 || left < 0.12)) return; pad.to(h, Math.abs(h.z - WARD.last.z) < 2 ? WARD.last.x : -2.6, WARD.last.z, n.look as never);
     }; }
   },

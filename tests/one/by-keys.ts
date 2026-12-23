@@ -32,6 +32,8 @@ export function byKeys(who: Plays): { told(): Told; stop(): void } {
     t += DT; const o = one(), g = o?.game, p = o?.playing; if (!g || !p || o.veiled || o.run.phase !== 'on') { free(); return; }
     if (p !== was) { was = p; free(); const id = o.run.beat!.id; tries[id] = (tries[id] ?? 0) + 1; n = now(id, g, p, tries[id]! - 1, { yaw: g.cam.yaw, pitch: g.cam.pitch }); who.begins(n); }
     const m = n!; m.t += DT; took[m.id] = (took[m.id] ?? 0) + DT;
+    // (a choice: the first answer, and he holds it, for some want that)
+    if (document.querySelector('.asks .talk-reply')) { if ((talk += DT) > 0.6) key('Digit1', talk < 2.4); if (talk > 2.8) talk = 0; return; }
     if (o.words.talking) { free(); if ((talk += DT) > 0.8) { talk = 0; key('KeyE', true); } return; }
     who.acts(m); flush(m.hand, m.look);
   }

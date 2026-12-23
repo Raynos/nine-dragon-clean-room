@@ -32,6 +32,10 @@ describe('Old Sze', () => {
     const b = await played(3, WHO.knows, 0, 40), stops = b.told.filter((x) => x.e === 'quiet').map((x) => x.t), lands = b.told.filter((x) => x.e === 'lands').map((x) => x.t); expect(stops.length).toBeGreaterThan(3);
     for (const q of stops) { const l = lands.find((x) => x > q); if (l) expect(l - q).toBeGreaterThan(0.38); }
   });
+  it('lets go of him where he hangs: he falls from there, and holds on to nothing', { timeout: 40_000 }, async () => {
+    const b = await bout(4); b.w.ends(); for (let i = 0; i < 60 * 12 && b.w.state === 'on'; i++) b.step(); expect(b.w.state).toBe('won'); expect(b.hero.st).toBe('hang');
+    b.w.stop(); const y = b.hero.pos.y; for (let i = 0; i < 20; i++) { b.hand.now += M.tick; b.fight.tick(b.hand, b.look); } expect(b.hero.st).toBe('move'); expect(b.hero.pos.y).toBeLessThan(y);
+  });
   it('beats whoever stands there, and does not end for one who always climbs back', { timeout: 80_000 }, async () => {
     expect((await played(1, WHO.idle)).w.state).toBe('lost'); expect((await played(2, WHO.climbs, 0, 150)).w.state).not.toBe('won');
   });

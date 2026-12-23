@@ -268,5 +268,6 @@ export class Shared extends Ears implements Tied {
       else if (Math.abs(ds) > 2.2) h.drive(path.along.x * Math.sign(ds) * 1.5, path.along.z * Math.sign(ds) * 1.5);
     }
   }
-  end(): void { if (this.hero.tied === this) this.hero.tied = null; }
+  /** The line comes off him. Whoever still hangs on it has no ledge in his hands: he falls from there as from any other place */
+  end(): void { const { hero: h } = this; if (h.tied !== this) return; h.tied = null; if (this.has) { this.has = false; h.teleport(h.pos, h.facing); h.grounded = false; } }
 }
