@@ -30,7 +30,7 @@ export const card: Card = {
   ],
   // from then on the round gate stands open, for everybody
   after: { mission: states.gate, card: {} },
-  stops: { stop: 'Cloud Gardens' },
+  open: true, stops: { stop: 'Cloud Gardens' },
   spots: {
     /** on the way in, with the tea house before him */ stop: spot(213, -122.7, 90),
     rise: spot(212.5, BRIDGE.z, 90), gate: spot(209.6, BRIDGE.z, -90), lawn: spot(217, -133, 90), view: spot(207.9, -135, -90), tea: spot(225.4, -127.1, 90),

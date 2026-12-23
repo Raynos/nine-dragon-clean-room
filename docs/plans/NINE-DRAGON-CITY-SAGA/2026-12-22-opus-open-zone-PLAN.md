@@ -211,7 +211,7 @@ Boss names are the locked story's. Art names in the
 | D17  | Sparrow Town (Szeto)                | 13–15  | D8–D10    | Open   |
 | D18  | Kite Roofs (Siu)                    | 16–18  | D5–D7     | Open   |
 | D19  | The Four Towers (Yeung)             | 16–18  | D5–D7     | Open   |
-| D20  | Cloud Gardens (General Mok)         | 16–18  | D5–D7     | Open   |
+| D20  | Cloud Gardens (General Mok)         | 16–18  | D5–D7     | Built  |
 | D21  | The New Tower (Mak)                 | 16–18  | D1, D4    | Open   |
 | D22  | Goodnight Bridge (Tsui)             | 19–20  | D8–D10    | Open   |
 | D23  | Engine Row (Fung)                   | 19–20  | D8–D10    | Built  |
