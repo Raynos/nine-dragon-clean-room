@@ -49,9 +49,10 @@ public game's own address. Nothing else counts as delivered.
 | Missions begun in a street | 3, 4, 5 and 6 begin in the stair street. After  |
 |                            | 6 the way out of the fallen street works by     |
 |                            | real keys                                       |
-| Side stories               | 5 of 30 live: Seven Doors, A Place in the       |
+| Side stories               | 6 of 30 live: Seven Doors, A Place in the       |
 |                            | Queue, The Windows Still Dark, The Goddess      |
-|                            | Wants Duck, Who's on the Stairs                 |
+|                            | Wants Duck, Who's on the Stairs, The Man in the |
+|                            | Tank. The rest is being handed out              |
 | Shops and food             | Live: two smiths, tailor, noodles, tea, trader  |
 | Activities                 | Live: the roof race (finished by keys and by    |
 |                            | touch) and the bead table. Cards, dice and a    |
@@ -202,13 +203,13 @@ Boss names are the locked story's. Art names in the
 
 | Row  | District and boss                   | Levels | Needs     | State  |
 |------|-------------------------------------|--------|-----------|--------|
-| D1   | Dragon Gate Square, home, no boss   | 1–3    | O4        | Built  |
+| D1   | Dragon Gate Square, home, no boss   | 1–3    | O4        | Done   |
 | D2   | West Market (Luk)                   | 1–3    | O4        | Done   |
 | D3   | Kitchen Line (Rail King)            | 1–3    | O4        | Done   |
 | D4   | Red Door (Kang)                     | 1–3    | O1        | Done   |
 | D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Done   |
 | D6   | Hum Street (Foreman Wu)             | 4–6    | D1, D4    | Done   |
-| D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Built  |
+| D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Done   |
 | D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Open   |
 | D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Done   |
 | D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Open   |
@@ -217,11 +218,11 @@ Boss names are the locked story's. Art names in the
 | D13  | First Station (Captain Yip)         | 10–12  | D8–D10    | Built  |
 | D14  | Night Market (Pui's fire watch)     | 19–20  | O4        | Done   |
 | D15  | White Wards (Doctor Lin)            | 13–15  | D1, D4    | Open   |
-| D16  | Hanging Village (Old Sze)           | 13–15  | D1, D4    | Built  |
+| D16  | Hanging Village (Old Sze)           | 13–15  | D1, D4    | Done   |
 | D17  | Sparrow Town (Szeto)                | 13–15  | D8–D10    | Built  |
-| D18  | Kite Roofs (Siu)                    | 16–18  | D5–D7     | Built  |
+| D18  | Kite Roofs (Siu)                    | 16–18  | D5–D7     | Done   |
 | D19  | The Four Towers (Yeung)             | 16–18  | D5–D7     | Open   |
-| D20  | Cloud Gardens (General Mok)         | 16–18  | D5–D7     | Built  |
+| D20  | Cloud Gardens (General Mok)         | 16–18  | D5–D7     | Done   |
 | D21  | The New Tower (Mak)                 | 16–18  | D1, D4    | Open   |
 | D22  | Goodnight Bridge (Tsui)             | 19–20  | D8–D10    | Open   |
 | D23  | Engine Row (Fung)                   | 19–20  | D8–D10    | Done   |
