@@ -11,7 +11,7 @@ import { SIGNS, STOPS, street } from './dressing';
 import { running } from './moving';
 import { printed } from './prints';
 import { SET } from './ends';
-import { BAYS, EDGE, FLOOR, FROM, FRONT, HALVES, LINK, TURN, boxAt } from './where';
+import { BAYS, EDGE, FLOOR, FROM, FRONT, HALVES, IN, LINK, TURN, boxAt } from './where';
 import { zone } from './zone';
 
 const ORIGIN: V3 = [FRONT, FLOOR, FROM], RAD = Math.PI / 180;
@@ -51,5 +51,5 @@ export async function load(_: Asked): Promise<Looks> {
     ...HALVES.flatMap((h) => [boxAt(h.from, h.to, -.6, 0, -4.2, EDGE), boxAt(h.from, h.to, h.over, h.over + .6, -4.2, 3.3), boxAt(h.from, h.to, 0, h.over, -4.2, -3.3), boxAt(h.from, h.to, 3.25, h.over, -3.3, -.1)]), ...BAYS.map((q) => boxAt(q.from - .05, q.from + .05, 0, 3.25, -3.3, -.05)),
   ];
   const feet = [...STOPS, ...TAKES].map(([x0, x1, high, z0, z1]) => ({ tone: 'wall' as const, ...boxAt(x0, x1, 0, high, z0, z1) }));
-  return { look: { shapes: { 'hum-street': b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet }, things, lamps: b.walls.lamps, solids, ground: { solids: [...feet, { tone: 'wall', ...boxAt(LINK.from - .1, LINK.to + .1, -.3, 0, LINK.near, LINK.far) }] }, zone, draw, end: () => { for (const f of ends) f(); } };
+  return { look: { shapes: { 'hum-street': b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet }, things, lamps: b.walls.lamps, solids, ground: { solids: [...feet, /* the two gratings carry him: there is nothing of the city under them */ ...[LINK, IN].map((g) => ({ tone: 'wall' as const, ...boxAt(g.from - .1, g.to + .1, -.3, 0, g.near, g.far) }))] }, zone, draw, end: () => { for (const f of ends) f(); } };
 }
