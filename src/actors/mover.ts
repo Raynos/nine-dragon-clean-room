@@ -5,6 +5,7 @@ import { pickAnchor, type Anchor, type Vec } from '../core/hook';
 import { G_PLATFORM, G_PLAYER, G_WORLD, type Capsule } from '../core/physics';
 import type { Place } from '../core/place';
 import { angDiff, clamp, damp } from '../core/rng';
+import type { LoadPose } from '../hero/anim/loads';
 import { BODY_C, M } from '../metrics';
 
 /** sprint: the stick pushed past its rim (touch). Keys and pads sprint out of a dodge; so can a thumb. */
@@ -41,6 +42,8 @@ export class Mover {
   grounded = true;
   st: MoveState = 'move';
   sprinting = false;
+  /** how his body stands under what he carries, for whoever draws him; null: he carries nothing. Who can carry says so (src/kit/carry.ts) */
+  get pose(): LoadPose | null { return null; }
   stamina: number = M.staminaMax;
   dodgeCost: number = M.dodgeCost;
   /** has he an umbrella at all? */

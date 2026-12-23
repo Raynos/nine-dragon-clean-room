@@ -66,7 +66,7 @@ export class HeroBody {
     // beaten he sinks to a knee and stays down; floored by a blow he lies the way it threw him, and is up again when his time on the ground ends
     const floored = fighter.down ? null : fighter.floored;
     st.mode = fighter.down || floored ? 'down' : h.st; st.down = fighter.down ? { t: this.lain, up: Infinity, knee: true } : floored ? { t: floored.t, up: HURT.down - HURT.rise, way: floored.way } : null;
-    st.travelling = !fighter.down && !floored && h.st === 'move';
+    st.travelling = !fighter.down && !floored && h.st === 'move'; st.load = h.pose;
     st.action = null; st.clip = null;
     if (a?.kill) { const name = finisherOf(a.kill.id).hero; st.action = { name, t: setPiece(name, a.t, a.move.wind, a.move.end) }; }
     else if (a) {

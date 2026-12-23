@@ -23,6 +23,10 @@ export interface LoadPose {
   brace?: number;
   /** corner: 0 on the shoulder, 1 let down to the hip */
   low?: number;
+  /** back: a thing that lies flat against it, a door or a board: he bends less, and has it by its edges beside his shoulders */
+  flat?: boolean;
+  /** corner: he has the pole alone. It lies on top of his shoulder, askew, and his hand goes up to it, farther out */
+  alone?: boolean;
   /** corner: the pole is on the left shoulder: whoever has the other side */
   left?: boolean;
   /** carried: how far whoever carries them leans (rad), and what their free right hand does: it reaches out for something, 0 to 1 */
@@ -44,7 +48,7 @@ const ON_FOOT: ReadonlySet<string> = new Set(['move', 'stun', 'dodge', 'vault'])
 export class Loads {
   private w = 0; private arms = 0;
   private how: LoadHow | 'limp' = 'back';
-  private heavy = 0; private tired = 0; private brace = 0; private low = 0; private left = false;
+  private heavy = 0; private tired = 0; private brace = 0; private low = 0; private left = false; private flat = false; private alone = false;
   private breath = 0;
 
   constructor(private readonly S: Solver, private readonly rig: Rig, private readonly s: number) {}
@@ -55,7 +59,7 @@ export class Loads {
     const l = st.load ?? null, foot = ON_FOOT.has(st.mode);
     this.w = damp(this.w, l ? 1 : 0, l ? 7 : 5, dt);
     if (!l && this.w < 0.004) { this.w = 0; this.arms = 0; return; }
-    if (l) { this.how = l.how as LoadHow | 'limp'; this.left = !!l.left; }
+    if (l) { this.how = l.how as LoadHow | 'limp'; this.left = !!l.left; this.flat = !!l.flat; this.alone = !!l.alone; }
     this.arms = damp(this.arms, l && foot ? 1 : 0, 10, dt);
     this.heavy = damp(this.heavy, l?.heavy ?? 0, 8, dt); this.tired = damp(this.tired, l?.tired ?? 0, 2.5, dt);
     this.brace = damp(this.brace, l?.brace ?? 0, l?.brace ? 16 : 5, dt); this.low = damp(this.low, l?.low ?? 0, 9, dt);
@@ -80,7 +84,7 @@ export class Loads {
       // a spread stance when he plants
       for (const sd of SIDES) p.foot(sd).pole.x += (sd === 'L' ? 1 : -1) * 0.5 * set;
     }
-    const lean = this.how === 'limp' ? 0 : this.how === 'back' ? 0.13 + 0.25 * this.heavy : this.how === 'corner' ? 0.05 + 0.06 * this.heavy : -0.05 - 0.09 * this.heavy;
+    const lean = this.how === 'limp' ? 0 : this.how === 'back' ? (this.flat ? 0.08 + 0.14 * this.heavy : 0.13 + 0.25 * this.heavy) : this.how === 'corner' ? 0.05 + 0.06 * this.heavy : -0.05 - 0.09 * this.heavy;
     if (foot) {
       const down = lean * w + 0.16 * set;
       p.hipsRot.x += down * 0.42; p.spine.x += down * 0.36; p.chest.x += down * 0.22; p.neck.x -= down * 0.5; p.head.x -= down * 0.32;
@@ -107,7 +111,7 @@ export class Loads {
     };
     switch (this.how) {
       // hands under the knees that go round him
-      case 'back': for (const sd of SIDES) put(sd, 0.23, -0.2, 0.17, 0.8, -0.35, -0.6, 0.62); break;
+      case 'back': if (this.flat) { for (const sd of SIDES) put(sd, 0.37, 0.08, 0, 0.75, -0.75, 0.1, 0.8); break; } for (const sd of SIDES) put(sd, 0.23, -0.2, 0.17, 0.8, -0.35, -0.6, 0.62); break;
       // a seat of the forearm, the hand round the far knee
       case 'arm': put('L', 0.1, -0.24, 0.25, 0.85, -0.6, -0.1, 0.55); break;
       case 'arms': for (const sd of SIDES) put(sd, 0.13, -0.25, 0.24, 0.9, -0.5, -0.1, 0.55); break;
@@ -117,7 +121,7 @@ export class Loads {
       case 'corner': {
         const l0 = clamp(this.low, 0, 1);
         const on: Side = this.left ? 'L' : 'R', off: Side = this.left ? 'R' : 'L';
-        put(on, lerp(0.2, 0.25, l0), lerp(0.12, -0.46, l0), lerp(0.17, 0.08, l0), 0.8, -0.7, lerp(0.35, -0.5, l0), 0.85);
+        put(on, lerp(this.alone ? 0.36 : 0.2, 0.25, l0), lerp(this.alone ? 0.27 : 0.12, -0.46, l0), lerp(0.17, 0.08, l0), 0.8, -0.7, lerp(0.35, -0.5, l0), 0.85);
         // the free arm out for balance, or both hands to it when he must hold
         put(off, lerp(0.34, 0.02, set), lerp(-0.3, 0.02, set), lerp(0.12, 0.24, set), 0.8, -0.5, -0.3, lerp(0.3, 0.85, set));
         break;

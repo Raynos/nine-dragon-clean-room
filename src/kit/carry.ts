@@ -23,7 +23,7 @@ import { K } from './numbers';
 
 /** how somebody is carried. 'arm' twice is a child on each */
 export type Hold = 'back' | 'arm' | 'front';
-export interface Person { id: string; kilos: number; how: Hold }
+export interface Person { id: string; kilos: number; how: Hold; /** it is a thing, flat on his back: a door, a board */ flat?: boolean }
 /** whose legs they are */
 export interface Trade { id: string; /** kilos on the back that weigh a full load */ bear: number; up: number; side: number; /** stamina a second on holds */ cost: number; /** from one set of holds to the next, by itself (m) */ leap: number; slow: number }
 export const TAO: Trade = { id: 'tao', bear: K.bearBack, up: N.climbSpeed, side: N.climbSide, cost: N.climbCost, leap: 0, slow: K.loadSlow };
@@ -132,11 +132,11 @@ export class Carrier extends Climber {
   }
 
   /** for the drawn body: hero/anim/loads.ts */
-  get pose(): LoadPose | null {
+  override get pose(): LoadPose | null {
     if (this.corner) return this.corner;
     const how = this.how, k = this.busyT / this.busyFor, bend = this.busy ? Math.sin(Math.PI * 1 - k) : 0;
     if (!how && !this.busy) return null;
-    return { how: how ?? 'front', heavy: this.heavy * (this.busy && this.lifting ? 1 - k * 0.6 : 1), tired: this.trade.cost ? clamp((85 - this.stamina) / 85, 0, 1) : 0, brace: Math.max(bend, this.kneeT > 0 ? 0.9 : 0) };
+    return { how: how ?? 'front', flat: this.people[0]?.flat, heavy: this.heavy * (this.busy && this.lifting ? 1 - k * 0.6 : 1), tired: this.trade.cost ? clamp((85 - this.stamina) / 85, 0, 1) : 0, brace: Math.max(bend, this.kneeT > 0 ? 0.9 : 0) };
   }
 
   // ---------------------------------------------------------------- what it does to him
