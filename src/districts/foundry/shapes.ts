@@ -10,7 +10,7 @@ import { KITCHEN, RACK, bricked, kitchen, overhead, slag } from './bend';
 import { rail } from '../../look/parts/parts';
 import { hall, hallShade, hallSolids, inHall } from './hall';
 import { CUT, STAIR, around, east, rails, stairHead, west } from './stair';
-import { BED, CHANNEL, COOLING, DEEP, FLOOR, FURNACE, GLOWS, GRATE, GRILLE, HAMMER, OPEN, PIECE, PLATE, PLATES, SHOPS, TAP, south, spot } from './where';
+import { BED, CHANNEL, COOLING, DEEP, FLOOR, FURNACE, GLOWS, GRATE, GRILLE, HAMMER, OPEN, PASSAGE, PIECE, PLATE, PLATES, SHOPS, TAP, inPassage, south, spot } from './where';
 import { BRICK, EMBER, IRON, RUST, SAND, SOOT, TIN, WHITE, WOOD, works } from './works';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
@@ -82,7 +82,7 @@ function grille(s: Shape): void {
 }
 const STEELY: Paint = { scan: 'metal-flaking', tint: [.7, .66, .62], grime: .5, wet: .4 };
 /** what stands about before the shops: along, out, a turn, and what. `ingots`, `coke` and `frames` are drawn here, all others in gear.ts; here those are only solid */
-const ABOUT = [[33.4, -6.9, 8, 'ingots'], [40.6, -6.7, 0, 'art'], [47.6, -6.8, 4, 'ingots'], [26.6, 6.7, 0, 'coke'], [32, 6.95, 0, 'frames'], [57.6, -6.6, 0, 'art'], [70.8, -6.8, -4, 'ingots'], [58.6, 12.2, 0, 'heap'], [69.6, 12.4, 0, 'art'], [84.6, -6.2, 0, 'pot'], [51.2, 6.4, -8, 'ingots'], [37.2, -6.9, 0, 'pot'], [HAMMER.s, HAMMER.q, 0, 'hammer'], [53.2, -6.1, -12, 'coke'], [56.4, -3.4, 0, 'stack'], [66.5, 12, 0, 'slag-pot'], [72.6, 12.1, 0, 'lump'], [75.8, 11.8, 0, 'lump'], [27.1, -2.7, 0, 'tools'], [56.3, -.7, 0, 'tools'], [49.5, -.45, 3, 'flasks'], [46.5, -4.5, -5, 'flasks'], [33.2, -4.35, 4, 'flasks'], [62.9, 5.9, 12, 'flasks']] as const;
+const ABOUT = [[33.4, -6.9, 8, 'ingots'], [40.6, -6.7, 0, 'art'], [47.6, -6.8, 4, 'ingots'], [26.6, 6.7, 0, 'coke'], [44.2, -6.9, 0, 'frames'], [57.6, -6.6, 0, 'art'], [70.8, -6.8, -4, 'ingots'], [58.6, 12.2, 0, 'heap'], [69.6, 12.4, 0, 'art'], [84.6, -6.2, 0, 'pot'], [51.2, 6.4, -8, 'ingots'], [37.2, -6.9, 0, 'pot'], [HAMMER.s, HAMMER.q, 0, 'hammer'], [53.2, -6.1, -12, 'coke'], [56.4, -3.4, 0, 'stack'], [66.5, 12, 0, 'slag-pot'], [72.6, 12.1, 0, 'lump'], [75.8, 11.8, 0, 'lump'], [27.1, -2.7, 0, 'tools'], [56.3, -.7, 0, 'tools'], [49.5, -.45, 3, 'flasks'], [46.5, -4.5, -5, 'flasks'], [33.2, -4.35, 4, 'flasks'], [62.9, 5.9, 12, 'flasks']] as const;
 /** half as long along the street, half as wide, and how high */
 const SIZE = { ingots: [.5, .5, .5], coke: [.6, .6, .5], art: [1, .5, 1.15], pot: [.75, .75, 1.2], heap: [.8, .7, .7], hammer: [.8, .7, 3.4], frames: [.95, .5, .92], stack: [.6, .32, .88], 'slag-pot': [.7, .7, 1.2], lump: [.45, .32, .5], tools: [.4, .4, 1.4], flasks: [.42, .3, .66] } as const;
 function about(s: Shape): void {
@@ -124,6 +124,9 @@ export function solidsOf(): Flat[] {
   out.push(flat(GRATE.s, q, GRATE.half, GRATE.over, high, high + GRATE.thick), flat(TAP.s, TAP.q, .1, .1, 0, 1));
   out.push(flat(KITCHEN.s, KITCHEN.q, KITCHEN.half, KITCHEN.deep, 0, KITCHEN.high));
   for (const o of SHOPS) if (o.kind === 'bricked') { const a = o.turn * Math.PI / 180, d = DEEP / 2 + RACK.out / 2 + .02; out.push({ x: o.x + Math.sin(a) * d + Math.cos(a) * RACK.x, y: FLOOR + RACK.high / 2, z: o.z + Math.cos(a) * d - Math.sin(a) * RACK.x, hx: RACK.half + .1, hy: RACK.high / 2, hz: RACK.out / 2 + .04, yaw: a }); }
+  // the workshop one walks through: its two sides, what is over the passage, and the screens behind it
+  { const o = SHOPS[PASSAGE.shop]!, { half: w, high, out: far } = PASSAGE, yaw = o.turn * Math.PI / 180, h = o.wide / 2, part = (x0: number, x1: number, z0: number, z1: number, low: number, top: number): void => { const [x, , z] = inPassage((x0 + x1) / 2, (z0 + z1) / 2); out.push({ x, y: FLOOR + (low + top) / 2, z, hx: (x1 - x0) / 2, hy: (top - low) / 2, hz: (z1 - z0) / 2, yaw }); };
+    part(-h, -w, -DEEP, 0, 0, o.high); part(w, h, -DEEP, 0, 0, o.high); part(-w, w, -DEEP, 0, high, o.high); for (const k of [-1, 1]) part(k * (w + .05) - .05, k * (w + .05) + .05, -DEEP - far, -DEEP, 0, 2.9); }
   out.push(...hallSolids(), ...GAPS.map((g) => ({ x: g.x, y: FLOOR + g.high / 2, z: g.z, hx: g.half, hy: g.high / 2, hz: .1, yaw: g.turn * Math.PI / 180 })));
   for (const [u, k, turn] of COOLING) { const b = flat(u, k, 1.25, 1.05, 0, .27); out.push({ ...b, yaw: b.yaw + turn * Math.PI / 180 }); }
   for (let i = 1; i < EDGE.length; i++) { const [ax, , az] = spot(EDGE[i - 1]!, OPEN.q), [bx, , bz] = spot(EDGE[i]!, OPEN.q); out.push({ x: (ax + bx) / 2, y: FLOOR + HOLDS / 2, z: (az + bz) / 2, hx: .06, hy: HOLDS / 2, hz: Math.hypot(bx - ax, bz - az) / 2 + .1, yaw: Math.atan2(bx - ax, bz - az) }); }
@@ -133,7 +136,7 @@ export function solidsOf(): Flat[] {
 /** one of them as the feet know it */
 export const stops = ({ yaw, ...q }: Flat): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
 /** the shops' bodies, for the light: open in front, so that the hearth gets out */
-const bodies = (): Flat[] => SHOPS.map((o) => { const a = o.turn * Math.PI / 180, back = o.kind === 'shut' ? 0 : 1.4; return { x: o.x - Math.sin(a) * back, y: FLOOR + o.high / 2, z: o.z - Math.cos(a) * back, hx: o.wide / 2, hy: o.high / 2, hz: DEEP / 2 - back, yaw: a }; });
+const bodies = (): Flat[] => SHOPS.filter((o) => o.kind !== 'through').map((o) => { const a = o.turn * Math.PI / 180, back = o.kind === 'shut' ? 0 : 1.4; return { x: o.x - Math.sin(a) * back, y: FLOOR + o.high / 2, z: o.z - Math.cos(a) * back, hx: o.wide / 2, hy: o.high / 2, hz: DEEP / 2 - back, yaw: a }; });
 /** The evening over the bend, where neither rock nor roofs stand: broad, weak, violet, from high up. No lamp one sees; without it all was the one yellow of the fire */
 const DUSK = [[42, 3, 130], [58, 4, 170], [76, 2, 160]] as const;
 function dusk(s: Shape): void { for (const [u, q, power] of DUSK) s.lamp({ at: spot(u, q, 11), colour: [.42, .4, .86], power, reach: 26, kind: 'room' }); }
@@ -144,7 +147,7 @@ function doors(s: Shape): void {
 }
 export const shapes: Shapes = () => {
   const b = new Block({ ground: FLOOR }), s = b.walls, wet = new Shape(); for (const g of GLOWS) s.lamp({ at: spot(g.s, g.q, 1.5), colour: colour(.6), power: g.power * USUAL, reach: 9, kind: 'lamp' });
-  floor(wet); patches(wet); channel(s); furnace(s); tapLever(s); bed(s); grille(s); about(s); cooling(s); hall(s, wet); gaps(s); rail(s, EDGE.map((u) => spot(u, OPEN.q)), { paint: RUST });
+  floor(wet); patches(wet); { const { half: w, out } = PASSAGE, z = -DEEP - out; wet.quad(inPassage(-w, .5), inPassage(w, .5), inPassage(w, z), inPassage(-w, z), SLAB, { normal: [0, 1, 0], uv: [[-w, .5], [w, .5], [w, z], [-w, z]] }); } channel(s); furnace(s); tapLever(s); bed(s); grille(s); about(s); cooling(s); hall(s, wet); gaps(s); rail(s, EDGE.map((u) => spot(u, OPEN.q)), { paint: RUST });
   SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => works(s, o, i + 3, bricked)); }); overhead(s); slag(s); kitchen(s); doors(s); dusk(s); if (STAIR.open) stairHead(s);
   const own = solidsOf(), shade = [...own.filter((q) => q.hx * q.hz > .4), ...bodies(), ...hallShade()];
   const lens = overWay([s], shade, [...[2.5, 8, 14, 20].map((z) => inHall(3.8, z)), ...[27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 86].map((u) => spot(u, 1))].map((at) => ({ at, free: 6 })));

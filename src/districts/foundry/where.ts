@@ -27,7 +27,7 @@ export const south = (s: number): number => { const r = road(s); return Math.ata
 export function sOf(z: number): number { let a = 0, b = LONG; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (road(m).z < z) a = m; else b = m; } return (a + b) / 2; }
 
 export interface Shop { /** middle of the city's shell */ x: number; z: number; /** degrees its front is turned */ turn: number; wide: number; high: number; kind: Kind; /** a counter stands before its hearth */ sells?: true }
-export type Kind = 'forge' | 'bars' | 'shut' | 'moulds' | 'bricked';
+export type Kind = 'forge' | 'bars' | 'shut' | 'moulds' | 'bricked' | 'through';
 /** the shells are as deep as this; their fronts stand half of it before the middle */
 export const DEEP = 6.2;
 /** The workshops, west and then east: the city's shells 5 to 15, which stay solid; the first three of the west and two of the east stand in the hall. In the east there are none at the bend: there the slag bank lies */
@@ -36,9 +36,13 @@ export const SHOPS: readonly Shop[] = [
   { x: -56.3, z: 90.94, turn: -72.2, wide: 7.2, high: 8.6, kind: 'bars' }, { x: -53.35, z: 99.25, turn: -76.7, wide: 7.2, high: 8.6, kind: 'moulds' },
   { x: -73.13, z: 110.67, turn: 96.7, wide: 5.6, high: 5.8, kind: 'bars' }, { x: -73.2, z: 117.23, turn: 89.4, wide: 5.73, high: 5.8, kind: 'forge' }, { x: -73.07, z: 123.69, turn: 81.7, wide: 5.44, high: 8.6, kind: 'moulds' }, { x: -74.23, z: 130.08, turn: 73.3, wide: 5.6, high: 8.6, kind: 'forge' },
   { x: -77.24, z: 136.22, turn: 67.8, wide: 6.49, high: 5.8, kind: 'bricked' }, { x: -80.36, z: 142.85, turn: 64.3, wide: 7.12, high: 8.6, kind: 'moulds' }, { x: -83.53, z: 149.68, turn: 63, wide: 7.2, high: 8.6, kind: 'bars' }, { x: -86.99, z: 156.56, turn: 61, wide: 7.2, high: 5.8, kind: 'forge' },
-  { x: -50.87, z: 108.12, turn: -83.3, wide: 7.2, high: 5.8, kind: 'shut' }, { x: -50.8, z: 117.5, turn: -90.6, wide: 7.2, high: 5.8, kind: 'forge', sells: true }, { x: -50.92, z: 126.99, turn: -98.3, wide: 7.2, high: 8.6, kind: 'bars' },
+  { x: -50.87, z: 108.12, turn: -83.3, wide: 7.2, high: 5.8, kind: 'through' }, { x: -50.8, z: 117.5, turn: -90.6, wide: 7.2, high: 5.8, kind: 'forge', sells: true }, { x: -50.92, z: 126.99, turn: -98.3, wide: 7.2, high: 8.6, kind: 'bars' },
   { x: -63.61, z: 159.91, turn: -117, wide: 7.2, high: 8.6, kind: 'forge' }, { x: -67.36, z: 167.36, turn: -119, wide: 7.2, high: 5.8, kind: 'shut' },
 ];
+/** The one that is open to its back: there one goes out to the river bank. Half as wide as the passage, how high, and how far the deck goes on behind it */
+export const PASSAGE = { shop: 13, half: 2, high: 3.6, out: 2 } as const;
+/** a place in it, in the shop's own metres: +x along the front, +z out into the street, 0 at the front */
+export function inPassage(x: number, z: number, up = 0): V3 { const o = SHOPS[PASSAGE.shop]!, a = o.turn * Math.PI / 180, d = DEEP / 2 + z; return [o.x + Math.cos(a) * x + Math.sin(a) * d, FLOOR + up, o.z - Math.sin(a) * x + Math.cos(a) * d]; }
 /** what is built so far, along the street */
 export const PIECE = { from: 25, to: 88 } as const;
 /** the drop hammer before the shut workshop; and the crucible's hook under the hall's roof, in the hall's own metres */

@@ -27,5 +27,5 @@ export default [
   }],
   ['back', 60, async (w) => { await w.put([-79.6, 65.08, 166.6], Math.PI - .5, 800); await w.e.walk(-74, 154.5, 1, 9); await w.wait(600); const p = await at(w); w.check('he walks back into the first piece', p[2] < 157, p.map((v) => v.toFixed(1)).join(', ')); }],
   ['end', 60, async (w) => { const [p] = await spot(w, 'foundry-rolls/end'); await w.leaps('the south end', p, -.42, 64.4); const v = await w.is(); w.check('the street ends there for him', v.z < 217 && v.y > 64.5, w.text(v)); }],
-  ['again', 110, async (w) => { await w.put([-79.6, 65.08, 166.6], -.5, 1500); await w.again('in the rolling street'); }],
+  ['again', 110, async (w) => { await w.put([-79.6, 65.08, 166.6], -.5, 6000); await w.again('in the rolling street'); }],
 ];
