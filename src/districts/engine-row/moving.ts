@@ -29,8 +29,10 @@ export function moving(late = false): Moving {
   const flat = new THREE.PlaneGeometry(2.3, 16).rotateX(-Math.PI / 2), shade = new THREE.Mesh(flat, dark); shade.renderOrder = 2; shade.name = 'the shadow of a blade';
   // chaff and paper that only the gust shows
   const N = 26, bit = new THREE.PlaneGeometry(.075, .05), pale = new THREE.MeshBasicNodeMaterial({ color: 0xcdb98c, side: THREE.DoubleSide }), chaff = new THREE.InstancedMesh(bit, pale, N), at = new THREE.Matrix4(), flown = Array.from({ length: N }, (_, i) => (i * .618) % 1); chaff.frustumCulled = false; chaff.name = 'chaff';
+  // sparks: a burst from the anvil at every blow, and now and then one that rises out of the coals
+  const S = 18, bead = new THREE.BoxGeometry(.011, .011, .05), hot = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(6, 2, .3) }), sparks = new THREE.InstancedMesh(bead, hot, S), way = new THREE.Vector3(), size = new THREE.Vector3(); sparks.frustumCulled = false; sparks.name = 'sparks of the forge'; let since = 9, blows = 0, had = 0, coals = 0;
   return {
-    wheels, things: [shade, chaff],
+    wheels, things: [shade, chaff, sparks],
     movers: [
       ...ENGINES.map((e, i) => ({ shape: wheel(), at: (_: number, m: THREE.Matrix4): void => { q.setFromAxisAngle(UP, e.turn * RAD).multiply(r.setFromAxisAngle(OUT, -wheels[i]!.turned)); m.compose(p.set(...by(e, 0, BEFORE, HUB)), q, one); } })),
       { shape: lever, at: (_, m) => { q.setFromAxisAngle(UP, BRAKE.turn * RAD).multiply(r.setFromAxisAngle(new THREE.Vector3(1, 0, 0), (pulled - .5) * .9)); m.compose(p.set(BRAKE.x, ROAD + .55, BRAKE.z), q, one); } },
@@ -40,6 +42,11 @@ export function moving(late = false): Moving {
       { shape: board, at: (_, m) => { const c = ride ? drawn(ride.cars[0]!, 1) : { x: foot[0], y: foot[1], z: foot[2] }; m.compose(p.set(c.x, c.y, c.z), q.setFromAxisAngle(UP, FIVE.turn * RAD), one); } },
     ],
     draw(dt) {
+      const beats = five.beat; since += dt; coals += dt; if (five.pace > .35 && passed(had, beats, FALLS)) { since = 0; blows++; } had = beats;
+      for (let i = 0; i < S; i++) {
+        const rises = i >= S - 4, life = rises ? 1.1 + (i % 3) * .3 : .32 + (i * 37 % 11) * .03, s = rises ? (coals + i * .77) % (life * 2.6) : since, a = i * 2.399 + (rises ? Math.floor((coals + i * .77) / (life * 2.6)) : blows) * 1.7, out = rises ? .12 : .6 + (i * 53 % 17) * .1, up = rises ? .75 : 1.1 + (i * 29 % 13) * .13, fall = rises ? .1 : 4.9, is = s < life;
+        p.set(BEAM_AT[0] + (rises ? -.9 : 0) + Math.sin(a) * out * s, (rises ? ROAD + 1.02 : ROAD + .87) + up * s - fall * s * s, BEAM_AT[2] + (rises ? .24 : .9) + Math.cos(a) * out * s); way.set(Math.sin(a) * out, up - 2 * fall * s, Math.cos(a) * out).normalize(); sparks.setMatrixAt(i, at.compose(p, q.setFromUnitVectors(OUT, way), size.setScalar(is ? 1 - s / life * .7 : 0)));
+      } sparks.instanceMatrix.needsUpdate = true;
       for (const w of wheels) w.tick(dt); pulled += ((five.braked ? 1 : 0) - pulled) * Math.min(1, dt * 6); sunk += ((ride?.at === 1 ? 1 : 0) - sunk) * Math.min(1, dt * 8);
       const k = five.shadow, wind = five.gust; shade.visible = k !== null; if (k !== null) { shade.position.set(-231 + k * 9, ROAD + .035, -105); shade.rotation.y = (.5 - k) * .5; }
       for (let i = 0; i < N; i++) { flown[i] = (flown[i]! + dt * (.03 * five.pace + wind * .16 * (.7 + (i % 5) * .12))) % 1; const f = flown[i]!, up = .05 + (wind > .4 ? Math.abs(Math.sin(f * 19 + i)) * .8 : 0); q.setFromEuler(new THREE.Euler(f * 23 + i, i, f * 17)); chaff.setMatrixAt(i, at.compose(p.set(-224.6 - (i % 7) * .72, ROAD + up, -111 + f * 16), q, one)); } chaff.instanceMatrix.needsUpdate = true;
@@ -56,6 +63,6 @@ export function moving(late = false): Moving {
         if (braked !== five.braked) { braked = five.braked; game.sound('lever', brake); if (braked) game.sound('squeal', blade); }
         shut.collider(0).setEnabled(own.at !== 1); }, stop() { belts.splice(belts.indexOf(belt), 1); game.rides.rides.splice(game.rides.rides.indexOf(own), 1); phys.world.removeRigidBody(shut); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; } };
     },
-    end() { dark.dispose(); pale.dispose(); bit.dispose(); flat.dispose(); chaff.dispose(); },
+    end() { dark.dispose(); pale.dispose(); bit.dispose(); flat.dispose(); chaff.dispose(); bead.dispose(); hot.dispose(); sparks.dispose(); },
   };
 }

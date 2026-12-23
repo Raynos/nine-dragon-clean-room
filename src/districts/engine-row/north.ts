@@ -14,7 +14,7 @@ const RAD = Math.PI / 180, PLANK: Paint = { scan: 'wood-planks', tint: [.86, .66
 export const HUT = { x: -228.6, z: -215.4, half: 1.5, deep: 1.35, high: 2.35, turn: -70 } as const;
 /** posts, a rack and a jar round the students' ground */
 export const POSTS: readonly (readonly [number, number])[] = [[-240.2, -217.6], [-240.2, -219.6], [-240.2, -221.6]];
-export const RACK = { x: -238.2, z: -225.6 } as const, JAR = { x: -235.6, z: -225.4 } as const;
+export const RACK = { x: -238.2, z: -225.6 } as const, JAR = { x: -239.7, z: -225.5 } as const;
 
 const flat = (s: Shape, x0: number, z0: number, x1: number, z1: number, y: number, by: Paint): void => s.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], by);
 /** boards along the rail as in the south, and rock behind them; past the last wheel only rock */
@@ -57,6 +57,8 @@ function meters(s: Shape, x: number, from: number): void {
     for (let t = 0; t <= 6; t++) { const a = (-120 + t * 40) * RAD; s.tube([[x + .17, y + Math.cos(a) * .15, z - Math.sin(a) * .15], [x + .17, y + Math.cos(a) * .185, z - Math.sin(a) * .185]], .007, t > 4 ? { scan: 'plain', tint: [.5, .05, .03] } : DARK, 4); }
     const a = (-120 + k * 240) * RAD; s.tube([[x + .178, y - Math.cos(a) * .03, z + Math.sin(a) * .03], [x + .178, y + Math.cos(a) * .15, z - Math.sin(a) * .15]], .009, { scan: 'plain', tint: [.35, .03, .02] }, 4); s.box([x + .1, SHELF + 1.15, z - .17], [x + .125, SHELF + 1.52, z + .17], OCHRE, { bevel: .008 }); number(s, n, x + .04, z, SHELF + 1.21, n.length > 1 ? .055 : .075);
   }
+  // a lamp of their own on an arm, so that one can read them after dark
+  { const z = from + 1.15; s.tube([[x, SHELF + 2.72, z], [x + .75, SHELF + 2.86, z]], .022, IRON, 5); s.tube([[x + .75, SHELF + 2.66, z], [x + .75, SHELF + 2.84, z]], .16, RED, 10, true); s.tube([[x + .75, SHELF + 2.62, z], [x + .75, SHELF + 2.67, z]], .05, { scan: 'plain', tint: [1, .7, .36], glow: .6 }, 8, true); s.lamp({ at: [x + .85, SHELF + 2.5, z], colour: [1, .7, .4], power: 13, reach: 4.5, kind: 'lamp' }); }
   // the cable that comes in, and a shelf where the figures are written down
   s.tube([[x + .08, SHELF + 2.28, from + .4], [x + .08, SHELF + 2.9, from + .4]], .04, IRON, 6); s.box([x + .05, SHELF + .8, from + .2], [x + .42, SHELF + .86, from + 1.1], WOOD); s.box([x + .12, SHELF + .86, from + .42], [x + .36, SHELF + .885, from + .82], { scan: 'plain', tint: [.55, .5, .4] });
 }
@@ -84,9 +86,11 @@ function hut(s: Shape): void {
 /** the students' ground: two rings and a line of chalk on swept stone, three posts wound with rope, and wooden swords on a rack */
 function practice(s: Shape): void {
   const ring = (x: number, z: number, r: number): void => { for (let i = 0; i < 30; i++) { if (i % 11 === 7) continue; const a = i / 30 * 2 * Math.PI, b = (i + .92) / 30 * 2 * Math.PI, p = (q: number, k: number): V3 => [x + Math.cos(q) * k, ROAD + .028, z + Math.sin(q) * k]; s.quad(p(a, r - .035), p(b, r - .035), p(b, r + .03), p(a, r + .03), CHALK, { normal: [0, 1, 0] }); } };
-  ring(YARD.x - .7, YARD.z + 3.25, 1.45); ring(YARD.x - .2, YARD.z - 3.15, 1.45); flat(s, YARD.x - 2.2, YARD.z + .02, YARD.x + 2.8, YARD.z + .09, ROAD + .028, CHALK);
-  for (const [i, [x, z]] of POSTS.entries()) { s.tube([[x, ROAD, z], [x, ROAD + 1.72, z]], .11, WOOD, 9, true); for (let y = .75; y < 1.4; y += .055) s.tube(Array.from({ length: 9 }, (_, k): V3 => [x + Math.cos(k / 8 * 2 * Math.PI) * .125, ROAD + y + Math.sin(k + i) * .006, z + Math.sin(k / 8 * 2 * Math.PI) * .125]), .026, { scan: 'wood-planks', tint: [1.9, 1.4, .82], grime: .3 }, 5); s.box([x - .3, ROAD, z - .3], [x + .3, ROAD + .1, z + .3], STONE, { bevel: .03 }); }
-  s.at([RACK.x, ROAD, RACK.z], 0, () => { for (const x of [-.8, .8]) s.box([x - .05, 0, -.2], [x + .05, 1.15, .2], RED, { bevel: .01 }); for (const y of [.45, 1.02]) s.box([-.85, y, -.05], [.85, y + .07, .05], RED); for (let i = 0; i < 6; i++) { const x = -.62 + i * .25; if (i === 3) continue; s.box([x - .02, .06, .06], [x + .02, 1.05, .085], WOOD, { bevel: .005 }); s.box([x - .06, .82, .05], [x + .06, .85, .1], IRON); } });
+  ring(YARD.x - .5, YARD.z + 2.7, 2); ring(YARD.x - .5, YARD.z + 2.7, 1.84);
+  // two mats of straw at its edge
+  for (const [x, z, t] of [[YARD.x - 2.6, YARD.z - .5, 12], [YARD.x + 1.9, YARD.z - .3, -20]] as const) s.at([x, ROAD, z], t, () => { for (let i = 0; i < 9; i++) s.box([-.75, .01, -.45 + i * .1], [.75, .04, -.36 + i * .1], { scan: 'wood-planks', tint: [2.5 - (i % 3) * .2, 2 - (i % 3) * .16, 1.15], grime: .15 }); for (const e of [-.6, .6]) s.box([e - .02, .035, -.46], [e + .02, .05, .45], WOOD); });
+  for (const [i, [x, z]] of POSTS.entries()) { s.tube([[x, ROAD, z], [x, ROAD + 1.72, z]], .11, WOOD, 9, true); for (let y = .75; y < 1.4; y += .055) s.tube(Array.from({ length: 9 }, (_, k): V3 => [x + Math.cos(k / 8 * 2 * Math.PI) * .125, ROAD + y + Math.sin(k + i) * .006, z + Math.sin(k / 8 * 2 * Math.PI) * .125]), .026, { scan: 'wood-planks', tint: [1.9, 1.4, .82], grime: .3 }, 5); s.box([x - .3, ROAD, z - .3], [x + .3, ROAD + .1, z + .3], STONE, { bevel: .03 }); s.tube([[x, ROAD + 1.52, z], [x + .5, ROAD + 1.5, z + (i - 1) * .12]], .045, WOOD, 7, true); for (const q of [1.42, 1.48, 1.54, 1.6]) s.tube(Array.from({ length: 9 }, (_, k): V3 => [x + Math.cos(k / 8 * 2 * Math.PI) * .14, ROAD + q, z + Math.sin(k / 8 * 2 * Math.PI) * .14]), .032, { scan: 'wood-planks', tint: [1.9, 1.4, .82], grime: .3 }, 5); }
+  s.at([RACK.x, ROAD, RACK.z], 0, () => { for (const x of [-.8, .8]) s.box([x - .05, 0, -.2], [x + .05, 1.15, .2], RED, { bevel: .01 }); for (const y of [.45, 1.02]) s.box([-.85, y, -.05], [.85, y + .07, .05], RED); for (let i = 0; i < 6; i++) { const x = -.62 + i * .25; s.tube([[x, .04, .09], [x + (i % 2 ? .03 : -.02), 1.85, .07]], .021, i % 3 ? WOOD : { scan: 'wood-planks', tint: [1.5, 1.05, .6], grime: .4 }, 6, true); } });
   s.at([JAR.x, ROAD, JAR.z], 0, () => { s.tube([[0, 0, 0], [0, .12, 0], [0, .4, 0], [0, .56, 0]], .27, { scan: 'plain', tint: [.16, .07, .035], wet: .7, grime: .3 }, 14, true); s.tube([[0, .56, 0], [0, .6, 0]], .29, WOOD, 14, true); });
 }
 /** the shut gate at the head of the stair that comes up out of the gorge */

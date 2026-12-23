@@ -2,7 +2,7 @@
 // wait for the shadow to pass. The most important first (src/zone/people.ts says how it is read).
 import type { Dye } from '../../town/clothes';
 import type { People, Stands } from '../../zone/people';
-import { DECK, FIVE, ROAD, by } from './where';
+import { CRATES, DECK, FIVE, ROAD, TEA, by } from './where';
 
 /** a coat dyed ochre, teal, brick or linen, over dark legs: the few one sees from near by. All others wear what `work` gives them */
 const dyed = (coat: Dye['coat']): { dye: Dye } => ({ dye: { coat, trim: [coat[0] * .45, coat[1] * .45, coat[2] * .45], legs: [.022, .018, .015] } }), OCHRE = dyed([.22, .12, .045]), TEAL = dyed([.022, .11, .105]), BRICK = dyed([.25, .045, .025]), LINEN = dyed([.4, .32, .19]), SAIL = dyed([.3, .29, .2]), RUST = dyed([.17, .07, .03]);
@@ -31,6 +31,9 @@ export const people: People = {
     // past the last wheel: two at a game under the engine and one who knows better, and two at the students' fire
     one('game-1', -236.79, -206.96, -152, 'over', 'customer', { voice: 'porter', ...OCHRE }), one('game-2', -237.73, -208.72, 28, 'chats', 'customer', { voice: 'tiles', ...TEAL }), one('game-3', -238.14, -207.15, 118, 'hip', 'watcher', { voice: 'granny', ...BRICK }),
     one('fire-1', -239.3, -213.9, W - 30, 'chats', 'watcher', { voice: 'shop', ...LINEN }), one('fire-2', -240.3, -213.5, S + 170, 'behind', 'watcher', { voice: 'porter', ...RUST }),
+    one('eats-1', CRATES[0].x, CRATES[0].z, E, 'bowl', 'sitter', { voice: 'tiles', seat: .42, ...dyed([.035, .07, .17]) }), one('eats-2', CRATES[1].x, CRATES[1].z, E + 12, 'eat', 'sitter', { voice: 'shop', seat: .42, ...BRICK }),
+    // she sells them their tea
+    one('sells-tea', TEA.x + .1, TEA.z - .66, TEA.turn, 'sell', 'vendor', { voice: 'granny', ...OCHRE }),
     one('tells', -227.6, -142.2, 60, 'tells', 'watcher', { voice: 'skewer' }), one('hears', -226.7, -141.6, W - 30, 'hears', 'watcher', { voice: 'shop' }),
     // Three who have a day of their own, and the same coat all day long. The sailmaker sews while the sun is on her bench, eats by the tea stand, brings the rags in from the
     // line behind the grease shed, and stands at the rail when it is dark

@@ -6,9 +6,9 @@ import { line } from '../../look/green/washing';
 import { dice } from '../../look/stand/street';
 import type { Paint, V3 } from '../../look/parts/shape';
 import type { Shape } from '../../look/parts/shape';
-import { IRON, OCHRE, RED, WOOD, number } from './engine';
-import { EMBER, FIREBRICK, SHEET } from './forge';
-import { ROAD, SHELF, YARD } from './where';
+import { IRON, OCHRE, RED, WOOD } from './engine';
+import { EMBER, FIREBRICK, SHEET, STEEL } from './forge';
+import { CRATES, ENGINES, ROAD, SHELF, TEA, YARD, by } from './where';
 
 const STONE: Paint = { scan: 'concrete-stained', tint: [.92, .82, .7], wet: .15, grime: .8 }, TIN: Paint = { scan: 'metal-sheet', tint: [.8, .7, .6], grime: .75, wet: .2 }, OLD: Paint = { scan: 'metal-sheet', tint: [.6, .36, .25], grime: .7, wet: .15 }, WINDOW: Paint = { scan: 'plain', tint: [1, .7, .36], glow: .34 }, DARK: Paint = { scan: 'plain', tint: [.02, .018, .016] }, GREEN: Paint = { scan: 'metal-green', tint: [.7, .85, .78], grime: .7 };
 /** The city's walls run out from the cliff, a little askew: each by the middle, half its length and that of the breast wall on it. North to south; the landing lies between the first two */
@@ -55,7 +55,11 @@ function tower(s: Shape): void {
     s.box([-1.6, 2.8, -.14], [1.6, 2.95, .14], IRON); s.box([-.14, 2.8, -1.4], [.14, 2.95, 1.4], IRON); s.tube([[0, 5.5, 0], [0, 5.75, 0]], 1.15, OLD, 26, true); s.tube([[0, 5.75, 0], [0, 6, 0]], .5, OLD, 18, true);
     // its ladder, a gauge with a float on a cord, and the engine's number, which looks at the yard
     for (const x of [.72, 1.1]) s.tube([[x, -.2, 1.62], [x, 5.9, 1.62]], .03, IRON, 6); for (let y = .1; y < 5.8; y += .32) s.tube([[.72, y, 1.62], [1.1, y, 1.62]], .02, IRON, 5); s.box([-1.12, 3.1, 1.38], [-.98, 5.3, 1.5], { scan: 'plain', tint: [.5, .44, .34], grime: .5 }); s.box([-1.2, 4.2, 1.49], [-.9, 4.3, 1.56], RED);
-    s.box([-.62, 3.75, 1.46], [.38, 5.05, 1.55], OCHRE, { bevel: .02 }); s.at([-.12, 0, 1.48], -90, () => number(s, '1', 0, 0, 3.96, .29));
+    // the painted wheel on it, white on teal, and worn
+    const m: V3 = [-.14, 4.22, 0], TEAL: Paint = { scan: 'plain', tint: [.035, .125, .11], grime: .5, wet: .1 }, PALE: Paint = { scan: 'plain', tint: [.8, .75, .62], grime: .45, glow: .05 }; s.tube([[m[0], m[1], 1.3], [m[0], m[1], 1.54]], .98, PALE, 28, true); s.tube([[m[0], m[1], 1.54], [m[0], m[1], 1.56]], .92, TEAL, 28, true);
+    for (let k = 0; k < 8; k++) { const a = k / 8 * 2 * Math.PI, c = Math.cos(a), d = Math.sin(a); s.tube([[m[0] + c * .1, m[1] + d * .1, 1.56], [m[0] + c * .78, m[1] + d * .78, 1.56]], .05, PALE, 4); s.tube([[m[0] + c * .56 - d * .13, m[1] + d * .56 + c * .13, 1.56], [m[0] + c * .56 + d * .13, m[1] + d * .56 - c * .13, 1.56]], .03, PALE, 4, true); } s.tube([[m[0], m[1], 1.56], [m[0], m[1], 1.575]], .15, PALE, 14, true);
+    // a pipe that drips, and the bucket under it
+    s.tube([[-1.35, 2.9, 1.3], [-1.35, 2.75, 1.75], [-1.35, 1.1, 1.75]], .05, IRON, 7); s.tube([[-1.35, -.05, 1.8], [-1.35, .3, 1.8]], .16, OLD, 12, true);
     s.box([-1.1, -.1, 1.5], [-.2, 1.9, 1.55], WOOD); s.tube([[.1, 2.2, 1.5], [.1, 2.3, 1.95]], .025, IRON, 5); s.tube([[.1, 2.1, 1.95], [.1, 2.28, 1.95]], .15, RED, 10, true); s.lamp({ at: [.1, 2, 2.05], colour: [1, .64, .32], power: 26, reach: 8, kind: 'lamp' });
   });
 }
@@ -64,13 +68,28 @@ function end(b: Block): void {
   const s = b.walls, r = dice(17);
   b.at([FIRE.x, SHELF, FIRE.z], 0, () => {
     s.tube([[0, .12, 0], [0, .78, 0]], .31, { scan: 'metal-flaking', tint: [.5, .2, .12], grime: .9 }, 14, true); for (const y of [.16, .46, .74]) s.tube([[0, y, 0], [0, y + .04, 0]], .33, IRON, 14, true); for (const [x, z] of [[.2, .2], [-.2, .2], [0, -.27]] as const) s.box([x - .07, 0, z - .1], [x + .07, .12, z + .1], STONE);
-    s.tube([[0, .74, 0], [0, .8, 0]], .27, EMBER, 12, true); for (let k = 0; k < 7; k++) { const a = k * 2.4, d = .05 + r() * .12, x = Math.cos(a) * d, z = Math.sin(a) * d, h = .3 + r() * .28; s.tube([[x, .78, z], [x * 1.3, .78 + h * .55, z * 1.3], [x * .7 + .03, .78 + h, z * .7]], .045, { scan: 'plain', tint: k % 3 ? [1, .4, .06] : [1, .66, .2], glow: .9 }, 5); } for (const [x, z, t] of [[-.2, .1, 20], [.15, -.12, -35]] as const) s.at([x, .84, z], t, () => s.box([-.34, -.03, -.03], [.34, .03, .03], WOOD));
+    s.tube([[0, .74, 0], [0, .8, 0]], .27, EMBER, 12, true); for (let k = 0; k < 7; k++) { const a = k * 2.4, d = .05 + r() * .12, x = Math.cos(a) * d, z = Math.sin(a) * d, h = .3 + r() * .28; s.tube([[x, .78, z], [x * 1.3, .78 + h * .55, z * 1.3], [x * .7 + .03, .78 + h, z * .7]], .045, { scan: 'plain', tint: k % 3 ? [1, .22, .02] : [1, .5, .12], glow: k % 3 ? .5 : .75 }, 5); } for (const [x, z, t] of [[-.2, .1, 20], [.15, -.12, -35]] as const) s.at([x, .84, z], t, () => s.box([-.34, -.03, -.03], [.34, .03, .03], WOOD));
     s.lamp({ at: [0, 1.3, 0], colour: [1, .46, .14], power: 34, reach: 9, kind: 'lamp' });
   });
-  for (const [x, z, n] of [[-240.8, -223.6, 6], [-240.75, -224.55, 4], [-233.1, -219.9, 5]] as const) for (let k = 0; k < n; k++) { const q = .3 - (k % 2) * .03; s.tube(Array.from({ length: 15 }, (_, i): V3 => [x + Math.cos(i / 14 * 2 * Math.PI) * q, SHELF + .06 + k * .075, z + Math.sin(i / 14 * 2 * Math.PI) * q]), .042, { scan: 'wood-planks', tint: [1.5, 1.15, .7], grime: .4 }, 6); }
+  for (const [x, z, n] of [[-240.8, -223.6, 6], [-240.75, -224.55, 4], [-231.9, -217.6, 5]] as const) for (let k = 0; k < n; k++) { const q = .3 - (k % 2) * .03; s.tube(Array.from({ length: 15 }, (_, i): V3 => [x + Math.cos(i / 14 * 2 * Math.PI) * q, SHELF + .06 + k * .075, z + Math.sin(i / 14 * 2 * Math.PI) * q]), .042, { scan: 'wood-planks', tint: [1.5, 1.15, .7], grime: .4 }, 6); }
   b.at([TABLE.x, SHELF, TABLE.z], 28, () => {
     s.tube([[0, 0, 0], [0, .68, 0]], .34, { scan: 'wood-planks', tint: [.8, .55, .36], grime: .5 }, 12, true); s.box([-.52, .68, -.52], [.52, .74, .52], WOOD, { bevel: .015 }); for (let k = 0; k < 15; k++) { const x = -.36 + (k % 5) * .17 + r() * .04, z = -.3 + Math.floor(k / 5) * .27 + r() * .05; s.tube([[x, .74, z], [x, .765, z]], .04, k % 2 ? { scan: 'plain', tint: [.4, .05, .03] } : { scan: 'plain', tint: [.62, .54, .4] }, 9, true); } s.tube([[.4, .74, .4], [.4, .82, .4]], .045, { scan: 'plain', tint: [.62, .58, .5], wet: .5 }, 9, true);
   });
+  // two workers' crates by the fire, and more of them, coils and plants along the end's wall
+  for (const { x, z } of CRATES) s.at([x, SHELF, z], (x * 40) % 14, () => { s.box([-.26, 0, -.26], [.26, .42, .26], WOOD, { bevel: .012 }); for (const y of [.03, .33]) s.box([-.275, y, -.275], [.275, y + .07, .275], { scan: 'wood-dark', tint: [1.1, .8, .62], grime: .6 }); });
+  for (const [x, z, seed] of [[-237, -226, 4]] as const) b.draw('crate', [x, SHELF, z], seed * 7, { seed }); for (const [i, x] of [-239.6, -238.8, -235.9].entries()) b.draw('pot', [x, SHELF + 1.32, -226.5], i * 50, { seed: 17 + i * 6 });
+  // a woman who sells tea: her board, the small stove with its kettle, and cups
+  b.at([TEA.x, SHELF, TEA.z], TEA.turn, () => {
+    s.box([-.7, .7, -.3], [.7, .76, .3], WOOD, { bevel: .012 }); for (const x of [-.62, .62]) for (const z of [-.22, .22]) s.box([x - .03, 0, z - .03], [x + .03, .7, z + .03], WOOD); s.box([-.66, .2, -.26], [.66, .24, .26], WOOD);
+    s.tube([[-.3, .76, 0], [-.3, .93, 0]], .15, { scan: 'paving-blocks', tint: [.7, .3, .2], grime: .7 }, 12, true); s.box([-.36, .8, .13], [-.24, .88, .155], EMBER); s.tube([[-.3, .94, 0], [-.3, 1.02, 0], [-.3, 1.12, 0]], .12, STEEL, 12, true); s.tube([[-.3, 1.12, 0], [-.3, 1.15, 0]], .06, STEEL, 9, true); s.tube([[-.2, 1, 0], [-.1, 1.08, 0], [-.06, 1.12, 0]], .018, STEEL, 6); s.tube([[-.4, 1.1, 0], [-.38, 1.24, 0], [-.22, 1.24, 0], [-.2, 1.1, 0]], .011, IRON, 5);
+    for (let k = 0; k < 6; k++) { const x = .1 + (k % 3) * .16, z = -.08 + Math.floor(k / 3) * .17; s.tube([[x, .76, z], [x, .815, z]], .036, { scan: 'plain', tint: [.62, .58, .5], wet: .5 }, 9, true); } s.lamp({ at: [.1, 1.7, .2], colour: [1, .6, .28], power: 11, reach: 4.5, kind: 'lamp' });
+  });
+  // on the machine's box under the shaft somebody has left his things: a can with a long spout, a mug, a cloth
+  { const [x, , z] = by(ENGINES[0]!, -.42, -.3), y = ROAD + 1.52; s.at([x, y, z], 28, () => { s.tube([[0, 0, 0], [0, .11, 0], [0, .16, 0]], .055, OCHRE, 10, true); s.tube([[0, .15, 0], [.05, .23, 0], [.2, .27, 0]], .007, OCHRE, 5); s.tube([[0, 0, .3], [0, .1, .3]], .04, STEEL, 10, true); s.box([-.02, 0, .44], [.2, .018, .6], { scan: 'plain', tint: [.42, .07, .055] }, { bevel: .006 }); }); }
+  // a work lamp on the pillar to the left, a second string of lanterns from there to the tower, and pennants on it
+  { const x = -237.85, z = -211, a: V3 = [-238.6, ROAD + 4.3, -211.2], c: V3 = [-240.4, SHELF + 4.3, -229.6], sag = 1.5; s.tube([[x - .6, ROAD + 2.6, z + .3], [x - .3, ROAD + 2.95, z + .1], [x, ROAD + 2.95, z - .1], [x, ROAD + 2.84, z - .1]], .025, IRON, 5); s.tube([[x, ROAD + 2.62, z - .1], [x, ROAD + 2.84, z - .1]], .15, GREEN, 12, true); s.tube([[x, ROAD + 2.48, z - .1], [x, ROAD + 2.62, z - .1]], .07, { scan: 'plain', tint: [1, .7, .36], glow: .6 }, 10, true); s.lamp({ at: [x - .05, ROAD + 2.4, z - .2], colour: [1, .68, .36], power: 20, reach: 6, kind: 'lamp' });
+    b.draw('lanterns', a, 0, { seed: 31, to: [c[0] - a[0], c[1] - a[1], c[2] - a[2]], open: true }); const p = (k: number): V3 => [a[0] + (c[0] - a[0]) * k, a[1] + (c[1] - a[1]) * k - Math.sin(k * Math.PI) * sag * .5, a[2] + (c[2] - a[2]) * k];
+    for (let k = 0; k < 9; k++) { const m = p(.08 + k * .1), u: V3 = [m[0] - .13, m[1], m[2] + .07], v: V3 = [m[0] + .13, m[1], m[2] - .07], t: V3 = [m[0] + .05, m[1] - .42, m[2] + .05], q: Paint = { scan: 'plain', tint: k % 2 ? [.06, .2, .19] : [.38, .055, .04] }, all = [u, v, t].map((o) => s.point(o, [.47, 0, .88], o[0], o[1], q)), back = [u, v, t].map((o) => s.point(o, [-.47, 0, -.88], o[0], o[1], q)); s.tri(all[0]!, all[2]!, all[1]!); s.tri(back[1]!, back[2]!, back[0]!); } }
   // the table's lamp hangs from the engine's lowest beam, and a string of lanterns goes from the engine over the ground to the corner
   s.tube([[TABLE.x, ROAD + 4.55, TABLE.z], [TABLE.x, ROAD + 2.72, TABLE.z]], .012, IRON, 4); s.tube([[TABLE.x, ROAD + 2.5, TABLE.z], [TABLE.x, ROAD + 2.72, TABLE.z]], .2, RED, 12, true); s.lamp({ at: [TABLE.x, ROAD + 2.4, TABLE.z], colour: [1, .7, .38], power: 30, reach: 8, kind: 'lamp' });
   const post: V3 = [-241.2, SHELF, -225.9]; s.tube([post, [post[0], SHELF + 3.9, post[2]]], .06, RED, 8, true); b.draw('lanterns', [-236.4, ROAD + 4.6, -212.4], 0, { seed: 27, to: [post[0] + 236.4, -.8, post[2] + 212.4], open: true }); s.lamp({ at: [YARD.x - 1, ROAD + 3.4, YARD.z - .4], colour: [1, .66, .36], power: 34, reach: 11, kind: 'lamp' });

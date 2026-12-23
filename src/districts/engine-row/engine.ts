@@ -25,6 +25,20 @@ export function number(s: Shape, n: string, x: number, z0: number, y: number, si
   });
 }
 
+/** The box the shaft ends in: riveted plates of worn green, a gauge and a hand wheel on the side that looks west, and stripes along its foot */
+function housing(s: Shape): void {
+  const PLATE: Paint = { scan: 'metal-green', tint: [.33, .66, .56], grime: .45, wet: .25 }, EDGE: Paint = { scan: 'metal-flaking', tint: [.3, .27, .2], grime: .8, wet: .1 }, FACE: Paint = { scan: 'plain', tint: [.62, .56, .43], grime: .35 };
+  s.box([-.7, 0, -.6], [.7, 1.5, .6], PLATE, { bevel: .03 }); s.box([-.74, 1.44, -.64], [.74, 1.52, .64], PLATE, { bevel: .02 }); for (const x of [-.7, .7]) for (const z of [-.6, .6]) s.box([x - .035, 0, z - .035], [x + .035, 1.45, z + .035], EDGE, { bevel: .008 });
+  for (const [half, out, side] of [[.7, .6, 0], [.6, .7, 90]] as const) for (const back of [0, 180]) s.at([0, 0, 0], side + back, () => {
+    // (each face as one looks at it: +z towards him)
+    const n = side ? 5 : 6; for (let i = 0; i < n; i++) for (const y of [.42, 1.36]) { const x = -half + .1 + (2 * half - .2) * i / (n - 1); s.tube([[x, y, out], [x, y, out + .012]], .013, EDGE, 6, true); } s.box([-.008, .36, out], [.008, 1.44, out + .006], EDGE);
+    const w = .13; for (let i = 0, x = -half; x < half - .02; i++, x += w) { const c = Math.min(half, x + w), at = (u: number, y: number): V3 => [Math.max(-half, Math.min(half, u)), y, out + .007]; s.quad(at(x - .1, .05), at(c - .1, .05), at(c + .1, .3), at(x + .1, .3), i % 2 ? BLACK : { ...OCHRE, grime: .6 }); }
+  });
+  s.at([-.7, 0, 0], -90, () => {
+    s.tube([[-.3, 1.1, 0], [-.3, 1.1, .07]], .19, IRON, 18, true); s.tube([[-.3, 1.1, .07], [-.3, 1.1, .075]], .16, FACE, 18, true); for (let i = 0; i < 7; i++) { const a = -2.1 + i * .7; s.tube([[-.3 + Math.sin(a) * .115, 1.1 + Math.cos(a) * .115, .078], [-.3 + Math.sin(a) * .145, 1.1 + Math.cos(a) * .145, .078]], .005, BLACK, 4); } s.tube([[-.27, .95, .082], [-.4, 1.05, .082]], .007, { scan: 'plain', tint: [.4, .03, .02] }, 4); s.tube([[-.3, .8, .03], [-.3, .66, .03], [-.3, .62, -.02]], .022, OCHRE, 6);
+    const RIM: Paint = { scan: 'metal-flaking', tint: [1.1, .12, .08], grime: .4, wet: .2 }, r = .23; s.tube([[.27, .9, 0], [.27, .9, .13]], .03, IRON, 8, true); s.tube(Array.from({ length: 19 }, (_, i): V3 => [.27 + Math.cos(i / 18 * 2 * Math.PI) * r, .9 + Math.sin(i / 18 * 2 * Math.PI) * r, .12]), .022, RIM, 6); for (let i = 0; i < 6; i++) { const a = i / 6 * 2 * Math.PI + .3; s.tube([[.27, .9, .12], [.27 + Math.cos(a) * r, .9 + Math.sin(a) * r, .12]], .013, RIM, 5); } s.tube([[.27, .9, .1], [.27, .9, .15]], .05, RIM, 8, true);
+  });
+}
 /** all of it that stands still. `deck`: engine five's, with the lift beside it */
 export function mast(s: Shape, n: string, deck: boolean): void {
   const legs = [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const, at = (k: number, y: number): V3 => { const w = halfAt(y); return [legs[k % 4]![0] * w, y, legs[k % 4]![1] * w]; };
@@ -36,7 +50,7 @@ export function mast(s: Shape, n: string, deck: boolean): void {
   s.box([-.09, H - 1.7, 5.4], [.09, H + 2.1, 10.2], OCHRE, { bevel: .02 }); for (const y of [H - 1.7, H + 2.1]) s.tube([[0, y, 5.3], [0, y, 10.3]], .11, RED, 6, true); number(s, n, 0, 7.8, H - .95, .78);
   s.tube([[0, H + 1.3, 0], [0, H + 2.5, 0]], .05, IRON, 6); s.tube([[0, H + 2.5, 0], [0, H + 2.85, 0]], .16, { scan: 'plain', tint: [1, .1, .05], glow: .9 }, 10, true); s.lamp({ at: [0, H + 2.7, 0], colour: [1, .16, .08], power: 60, reach: 14, kind: 'lamp' });
   // the shaft that brings its strength down, and the box from which the cable goes
-  s.tube([[0, .6, 0], [0, H - 1, 0]], .14, IRON, 8); s.box([-.7, 0, -.6], [.7, 1.5, .6], { scan: 'metal-green', tint: [.85, 1, .9], grime: .6 }, { bevel: .04 });
+  s.tube([[0, .6, 0], [0, H - 1, 0]], .14, IRON, 8); housing(s);
   if (!deck) return;
   const y = DECK.y - ROAD, { u0, u1, v0, v1 } = DECK; s.box([u0, y - .12, v0], [u1, y, v1], WOOD); for (const v of [v0 + .1, (v0 + v1) / 2, v1 - .1]) s.box([u0, y - .34, v - .07], [u1, y - .12, v + .07], IRON);
   const post = (u: number, v: number): void => s.tube([[u, y, v], [u, y + 1.1, v]], .035, OCHRE, 6), rail = (a: V2, b: V2): void => { for (const h of [.55, 1.1]) s.tube([[a[0], y + h, a[1]], [b[0], y + h, b[1]]], .03, OCHRE, 6); };

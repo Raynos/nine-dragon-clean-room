@@ -10,7 +10,7 @@ import { FIRE, ROOF, TABLE } from './head';
 import { END, KEPT, STAND } from './keepers';
 import { BARRELS_NORTH, HUT, JAR, POSTS, RACK, pavingNorth } from './north';
 import { PLAN } from './plan';
-import { BACK, BRAKE, DECK, DRUM, FIVE, GATE, LIP, MOUTH, ROAD, SHELF, STAIR, by, type V2 } from './where';
+import { BACK, BRAKE, DECK, DRUM, FIVE, GATE, LIP, MOUTH, ROAD, SHELF, STAIR, TEA, by, type V2 } from './where';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
 const RAD = Math.PI / 180;
@@ -26,6 +26,7 @@ export function solidsOf(): Flat[] {
   out.push(wall([STAIR.x, STAIR.north], [STAIR.x, STAIR.south], ROAD, STAIR.high, .12), { x: HUT.x, y: ROAD + 1.4, z: HUT.z, hx: HUT.half, hy: 1.4, hz: HUT.deep, yaw: HUT.turn * RAD }, { x: RACK.x, y: ROAD + .58, z: RACK.z, hx: .88, hy: .58, hz: .22, yaw: 0 }, { x: JAR.x, y: ROAD + .3, z: JAR.z, hx: .27, hy: .3, hz: .27, yaw: 0 }, { x: -229.9, y: ROAD + .25, z: -192.8, hx: .9, hy: .25, hz: .3, yaw: 0 });
   // the fire, the table under the engine, and the roof beyond the rail
   out.push({ x: FIRE.x, y: SHELF + .4, z: FIRE.z, hx: .24, hy: .4, hz: .24, yaw: 0 }, { x: TABLE.x, y: SHELF + .37, z: TABLE.z, hx: .5, hy: .37, hz: .5, yaw: 28 * RAD }, { x: (ROOF.x0 + ROOF.x1) / 2, y: ROOF.y - .1, z: (ROOF.z0 + ROOF.z1) / 2, hx: (ROOF.x1 - ROOF.x0) / 2, hy: .12, hz: (ROOF.z1 - ROOF.z0) / 2, yaw: 0 });
+  out.push({ x: TEA.x, y: SHELF + .38, z: TEA.z, hx: .7, hy: .38, hz: .3, yaw: TEA.turn * RAD });
   for (const [x, z] of POSTS) out.push({ x, y: ROAD + .86, z, hx: .16, hy: .86, hz: .16, yaw: 0 }); for (const [x, z] of BARRELS_NORTH) out.push({ x, y: ROAD + .45, z, hx: .28, hy: .45, hz: .28, yaw: 0 });
   for (const a of ALLEYS) out.push(wall([a.x, a.z - a.half], [a.x, a.z + a.half], SHELF, 3.5, .3));
   out.push(wall([GATE.x, GATE.z - GATE.wide / 2], [GATE.x, GATE.z + GATE.wide / 2], SHELF, 2.6, .2), { x: BRAKE.x, y: ROAD + .4, z: BRAKE.z, hx: .3, hy: .4, hz: .25, yaw: 0 });

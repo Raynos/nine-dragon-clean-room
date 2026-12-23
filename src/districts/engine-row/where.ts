@@ -26,6 +26,10 @@ export const MOUTH = { x: -223, north: -126.4, south: -124.6, high: 2.1 } as con
 export const STAIR = { x: -225.25, north: -187.3, south: -183.5, high: 2.2 } as const;
 /** the middle of the students' ground, past the last wheel */
 export const YARD = { x: -236.9, z: -219.6 } as const;
+/** two who eat by the fire sit on these */
+export const CRATES = [{ x: -240.8, z: -212.75 }, { x: -240.8, z: -211.85 }] as const;
+/** the tea board before the wall at the end, and which way whoever sells there looks */
+export const TEA = { x: -235.6, z: -225, turn: 0 } as const;
 /** The open edge over the gorge, each list from north to south. The first two are the houses' and the sheds', with the gangway to the Last Stair between them; the others are the
  *  north's: round the end of the rock to the wind reader's hut, from there to the stair, and from the stair to the houses */
 export const LIP: readonly (readonly V2[])[] = [[[-223.4, -163.4], [-223.3, -150], [-223.1, -138], [-223, -126.4]], [[-223, -124.6], [-223.1, -114], [-223.3, -108], [-223.9, -103], [-224.7, -97.6], [-225.9, -92.2], [-226.6, -90.8]],
