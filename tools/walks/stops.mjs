@@ -8,7 +8,9 @@ const part = (n) => async (w) => {
   for (const s of mine) {
     if (!(await w.arrives(s.id))) continue; let most = 0, low = Infinity, v = {};
     for (let i = 0; i < 25; i++) { await w.wait(200); v = await w.is(); if (v.x === undefined) continue; most = Math.max(most, far(v, s)); low = Math.min(low, v.y); }
-    const says = await w.p.evaluate(() => window.one.mmo.area?.name ?? null); w.check(`${s.name}: he stays there for 5 s`, most < 1.5 && low > s.y - 1, `farthest ${most.toFixed(2)} m, the map says ${says}, ${w.text(v)}`);
+    const { says, of, names } = await w.p.evaluate(() => { const { mmo: { area }, game } = window.one, here = window.__city?.dress.zoneAt(game.hero.pos) ?? null, f = here?.finds; return { says: area?.name ?? null, of: area && area.id === here?.id ? area.found.map((x) => x.of) : [], names: f ? [f.views.length, f.hidden.length] : [] }; });
+    w.check(`${s.name}: what is to be found there is on his map`, names.every((n, i) => of[i] >= n), `views and finds: the district names ${names.join(' and ') || 'none'}, his map has ${of.join(' and ') || 'none'}`);
+    w.check(`${s.name}: he stays there for 5 s`, most < 1.5 && low > s.y - 1, `farthest ${most.toFixed(2)} m, the map says ${says}, ${w.text(v)}`);
     await w.again(s.name);
   }
 };
