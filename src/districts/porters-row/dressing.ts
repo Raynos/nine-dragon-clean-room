@@ -33,6 +33,10 @@ export function byHand(b: Block): void {
   for (const [a, q, turn, cans] of [[-72.2, 2.5, 8, 0], [-79.8, 2.7, 4, 1], [-66.6, -5.3, 12, 1]] as const) b.at(spot(a, q, .03), east(a) + turn, () => yoke(b, { seed: Math.round(a * 5 + 990), cans: !!cans }));
   b.at(spot(-74.3, 3.35, .02), east(-74.3) + 180, () => poleRack(s, 1741, 11)); b.at(spot(-70.9, -5.2, .03), east(-70.9), () => sacks(b, { wide: 3, high: 5, seed: 1467 }));
   for (const o of BOARDS) b.at(spot(o.s, -8.35, .03), east(o.s), () => board(s, o));
+  // over the road and at the fronts hangs what they wore yesterday, and green from the sills
+  for (const [a0, up, a1, to, seed] of [[-57.4, 9.2, -61.4, 4.55, 811], [-78, 8.4, -80.6, 4.55, 824], [-97, 9, -92.4, 4.55, 838]] as const) { const p = spot(a0, -8.3, up), q = spot(a1, 3.72, to); b.draw('line', p, 0, { seed, to: [q[0] - p[0], q[1] - p[1], q[2] - p[2]] }); }
+  for (const [a0, up, wide, seed] of [[-52.2, 7.4, 2.8, 841], [-68.6, 6.6, 2.4, 846], [-85.4, 7, 3, 853], [-94.6, 6.4, 2.6, 859]] as const) b.draw('washing', spot(a0, -8.3, up), east(a0), { seed, wide });
+  for (const [a0, up, wide, high, seed] of [[-55.6, 6.2, 1.8, 1.7, 861], [-63.8, 7.8, 1.4, 2.2, 866], [-72.6, 6, 2.2, 1.5, 871], [-76.8, 8.6, 1.6, 2, 877], [-81.6, 6.3, 1.5, 1.8, 882], [-90.4, 8.2, 2.2, 2.4, 888], [-98.2, 6.6, 1.7, 1.6, 893]] as const) b.draw('climber', spot(a0, -8.3, up), east(a0), { seed, wide, high });
   // two corners where they rest: a large one on the bench at the railing, a small one behind those who eat
   b.at(spot(-83.6, 3.05, .02), east(-83.6) + 180, () => rests(s, 1811, 7, 1)); b.at(spot(-84.9, 3.62, .02), east(-84.9) + 180, () => poleRack(s, 1822, 7));
   b.at(spot(-65.9, -7.6, .03), east(-65.9), () => rests(s, 1833, 5, 2));
