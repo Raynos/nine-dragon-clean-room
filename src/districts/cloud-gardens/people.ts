@@ -16,7 +16,7 @@ export const people: People = {
     // under the tea house's eave: two who talk, one with his bird
     one('guest-1', 226.05, -130.7, W, 'cup', { voice: 'granny', hours: [10, 22] }), one('guest-2', 226.0, -131.75, 0, 'hears', { voice: 'shop' }), one('bird', 225.2, -120.4, W, 'cage', { voice: 'tiles', hours: [11, 21] }),
     // where the same three are at other hours: her exercises on the lawn before the students come, his bird in the first sun, and the tools laid out by lamplight
-    one('guest-1-early', 212.6, -119, E, 'behind', { voice: 'granny', hours: [5, 10] }), one('bird-early', 207.5, -129.6, W, 'cage', { voice: 'tiles', hours: [5, 11] }), one('bird-late', 226.05, -129.4, W, 'cup', { voice: 'tiles', hours: [21, 1] }),
+    one('guest-1-early', 212.6, -119, E, 'behind', { voice: 'granny', hours: [5, 10] }), one('bird-early', 207.2, -133.4, W, 'cage', { voice: 'tiles', hours: [5, 11] }), one('bird-late', 226.05, -129.4, W, 'cup', { voice: 'tiles', hours: [21, 1] }),
     // at the balustrade over the valley
     one('looks-out', 207.0, -140.5, W, 'rail', { voice: 'granny' }), one('looks-far', 207.05, -117.4, W, 'behind', { voice: 'shop', hours: [16, 23] }),
     // by the water

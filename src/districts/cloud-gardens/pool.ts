@@ -5,12 +5,12 @@ import { ringWater, type Pool } from '../../look/ringwater';
 import { MIDDLE, POOL, inCity } from './last';
 
 /** the sky's colours over the hills where the sun goes down, overhead, and at its edge behind him; and where the sun is (degrees), at the hour the city keeps (linear) */
-const LOW = [.95, .5, .3] as const, HIGH = [.17, .15, .3] as const, AWAY = [.36, .26, .44] as const, SUN = 268;
+const LOW = [.95, .5, .3] as const, HIGH = [.17, .15, .3] as const, AWAY = [.36, .26, .44] as const, SUN = 268, /** the streak of light under it */ GLOW = [2.2, 1, .4] as const;
 const [X, Z] = inCity((POOL.x0 + POOL.x1) / 2, (POOL.z0 + POOL.z1) / 2);
 /** m: a step is so long, and with a foot this high over the water nobody touches it */
 const STEP = .8, TOUCHES = .3;
 export function pool(o: { lamps?: readonly Lamp[]; phone: boolean }): Pool {
-  const p = ringWater({ x: X, z: Z, wide: POOL.x1 - POOL.x0, deep: POOL.z1 - POOL.z0, turn: MIDDLE.turn, y: MIDDLE.y + POOL.y, ...(o.lamps ? { lamps: o.lamps.filter(({ at: [x, , z] }) => Math.hypot(x - X, z - Z) < 22) } : {}), phone: o.phone }); p.sky(LOW, HIGH, AWAY, SUN); return p;
+  const p = ringWater({ x: X, z: Z, wide: POOL.x1 - POOL.x0, deep: POOL.z1 - POOL.z0, turn: MIDDLE.turn, y: MIDDLE.y + POOL.y, ...(o.lamps ? { lamps: o.lamps.filter(({ at: [x, , z] }) => Math.hypot(x - X, z - Z) < 22) } : {}), phone: o.phone }); p.sky(LOW, HIGH, AWAY, SUN, GLOW); return p;
 }
 /** is that place in the water? */
 export function wades({ x, y, z }: { x: number; y: number; z: number }): boolean {

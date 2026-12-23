@@ -2,6 +2,7 @@
 // the upper landing, the water in its channel, and lanterns at knee height. Only drawn here; what is solid is in shapes.ts.
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { painted, plain, turned } from '../../look/things/make';
+import { WICKET } from './climb';
 import { DOOR, BRIDGE, END, GARDEN, GATE, LAWNS, PATH, PIER, RILL, STAIR, TEA, TOP, Y, type Rect } from './where';
 
 const WHITE: Paint = { scan: 'concrete-cast', tint: [2, 1.98, 1.9], wet: .2, grime: .35 }, /** lime wash, done again every spring */ WALL = plain([.8, .79, .73], { wet: .12, grime: .3 }), SLAB: Paint = { scan: 'paving-slabs', tint: [1.5, 1.48, 1.42], wet: .3, grime: .5 }, GRAVEL: Paint = { scan: 'concrete-stained', tint: [1.45, 1.38, 1.22], wet: .2, grime: .5 },
@@ -130,7 +131,7 @@ export function stairs(s: Shape): void {
 export const UPPER: readonly { from: readonly [number, number]; to: readonly [number, number]; y: number }[] = [
   { from: [STAIR.rail[1] + .02, STAIR.landing.z1 + .1], to: [STAIR.rail[1] + .02, STAIR.landing.z0 - .1], y: STAIR.landing.y }, { from: [227.9, -122.65], to: [227.9, -117.9], y: TOP }, { from: [227.9, -122.65], to: [233.05, -122.65], y: TOP }, { from: [235.75, -122.65], to: [235.75, -117.9], y: TOP }, { from: [230.9, -117.9], to: [235.75, -117.9], y: TOP },
 ];
-export const RAILS: readonly (readonly [readonly [number, number], readonly [number, number]])[] = [[[206.3, -143.2], [206.3, GATE.z0 - .1]], [[206.3, GATE.z1 + .1], [206.3, -116.1]], [[206.3, -143.2], [235.2, -143.2]], [[235.2, -143.2], [235.2, -140.1]]];
+export const RAILS: readonly (readonly [readonly [number, number], readonly [number, number]])[] = [[[206.3, -143.2], [206.3, /* (up to the wicket of the gardeners' stair) */ WICKET.z0 - .1]], [[206.3, GATE.z1 + .1], [206.3, -116.1]], [[206.3, -143.2], [235.2, -143.2]], [[235.2, -143.2], [235.2, -140.1]]];
 export const WALLS: readonly { from: readonly [number, number]; to: readonly [number, number]; high: number }[] = [{ from: [206.1, -115.8], to: [228.1, -115.8], high: 2.9 }];
 /** six plain boards, two battens and a latch, in a frame of stone, with a worn step before it */
 function gardenersDoor(s: Shape): void {

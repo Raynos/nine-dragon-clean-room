@@ -6,6 +6,7 @@ import { climber } from '../../look/green/plants';
 import { Shape } from '../../look/parts/shape';
 import type { Shapes } from '../../zone/city/shapes';
 import { redBridge } from './bridge';
+import { climb, climbSolids } from './climb';
 import { shut } from './gate';
 import { bamboo, blades, cloudPine, fallen, hedge } from './plants';
 import { STOPS } from './puts';
@@ -41,6 +42,6 @@ export function grown(s: Shape): Green {
   for (const [i, x] of [209.6, 214.8, 220.4, 225.6].entries()) g.at([x, Y + 2.95, -115.98], 180, () => climber(g, { seed: 20 + i, near: 0, wide: 2.4, drop: 1.3 + (i % 2) * .5, flowers: i % 2 ? .45 : 0, out: .4 })); return g;
 }
 export const shapes: Shapes = () => {
-  const s = new Shape(), wet = new Shape(), far = new Shape(), foot = new Shape(), last = new Shape(); floor(wet, s); gate(s, shut()); edges(s); teaHouse(s); sweptRoof(far, HOUSE, HOUSE.y + .02, 1.5, [.7, .7, .7, .7]); stairs(s); whet(s); redBridge(far); for (const [x, z] of LANTERNS) stoneLantern(s, x, z); const green = grown(s); footbridge(foot, green); lastLawn(last, wet, green); const solids = solidsOf(shut());
-  return { look: { shapes: { 'cloud-gardens': s, 'red-bridge': far, footbridge: foot, 'last-lawn': last }, wet, green }, lamps: [...s.lamps, ...far.lamps, ...foot.lamps, ...last.lamps], prints: [], solids: solids.filter((q) => q.hy > .8 && q.hx * q.hz > .1), ground: { solids: [...solids.map((q): Solid => ({ ...q, tone: 'wall' })), ...FLOORS.map((q): Solid => ({ ...box(q.x0, q.x1, Y - .58, Y, q.z0, q.z1), tone: 'floor' })), ...guards(), ...footSolids(), ...lastSolids()] } };
+  const s = new Shape(), wet = new Shape(), far = new Shape(), foot = new Shape(), last = new Shape(), up = new Shape(); floor(wet, s); gate(s, shut()); edges(s); teaHouse(s); sweptRoof(far, HOUSE, HOUSE.y + .02, 1.5, [.7, .7, .7, .7]); stairs(s); whet(s); redBridge(far); for (const [x, z] of LANTERNS) stoneLantern(s, x, z); const green = grown(s); footbridge(foot, green); lastLawn(last, wet, green); climb(up, green); const solids = solidsOf(shut());
+  return { look: { shapes: { 'cloud-gardens': s, 'red-bridge': far, footbridge: foot, 'last-lawn': last, 'gardeners-stair': up }, wet, green }, lamps: [...s.lamps, ...far.lamps, ...foot.lamps, ...last.lamps, ...up.lamps], prints: [], solids: solids.filter((q) => q.hy > .8 && q.hx * q.hz > .1), ground: { solids: [...solids.map((q): Solid => ({ ...q, tone: 'wall' })), ...FLOORS.map((q): Solid => ({ ...box(q.x0, q.x1, Y - .58, Y, q.z0, q.z1), tone: 'floor' })), ...guards(), ...footSolids(), ...lastSolids(), ...climbSolids()] } };
 };
