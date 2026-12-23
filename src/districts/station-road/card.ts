@@ -9,7 +9,7 @@ const ROAD: Box = { min: { x: 138, y: 249.8, z: -49 }, max: { x: 216, y: 262.6, 
 export const card: Card = {
   id: 'station-road', number: 24, name: 'Station Road', box: { min: { x: 138, y: 240, z: -52 }, max: { x: 216, y: 300, z: 64 } },
   // (the plain paving, for the street's own lies there, and the houses that towers.bin has dressed)
-  covers: [{ min: { x: 130, y: 249.1, z: -56 }, max: { x: 204, y: 250.4, z: 66 } }, ...houses],
+  covers: [{ min: { x: 130, y: 249.1, z: -56 }, max: { x: 204, y: 250.4, z: 66 } }, /* (and the hut and the tank on the roof under the railing: roof.ts) */ { min: { x: 167.9, y: 241.7, z: 30.9 }, max: { x: 177.4, y: 245.6, z: 43.6 } }, ...houses],
   // (a bicycle rack of the city that `covers` hides all but one bar of)
   unpainted: [{ min: { x: 172.2, y: 250.5, z: -34 }, max: { x: 173.2, y: 251.25, z: -33 } }],
   // (behind both ends the road goes on, not dressed yet: names of districts that do not exist keep them closed)
@@ -18,7 +18,7 @@ export const card: Card = {
     { at: { x: 197.99, y: 251.4, z: 12.55 }, facing: 0, wide: 1.9, high: 2.7, over: 4, to: 'station-road-platform' },
     // (the outside stair to the upper gallery beside the shops, which is bare too)
     { at: { x: 197.15, y: 250.12, z: 42.1 }, facing: -0.855, wide: 1.6, high: 2.7, over: 1.1, to: 'station-road-gallery' }],
-  spots: { /** before the ticket office */ travel: spot(186.6, 250.22, 17.2, 1.3), /** he gets up here when he was beaten: on the open road before the station, 4 m free all round, 30 m from the nearest gang */ rise: spot(180.18, 250.12, 14.58, -2.69), road: spot(186, 250.12, 31, Math.PI), 'under-the-line': spot(171, 250.12, -2, 0), 'arch-end': spot(144, 250.12, -44, 0.8), 'south-end': spot(195, 250.12, 57, Math.PI),
+  spots: { /** before the station's doorway: whoever comes by train stands here, the travel post at his right hand */ travel: spot(186, 250.22, 12.9, 1.57), /** he gets up here when he was beaten: on the open road before the station, 4 m free all round, 30 m from the nearest gang */ rise: spot(180.18, 250.12, 14.58, -2.69), road: spot(186, 250.12, 31, Math.PI), 'under-the-line': spot(171, 250.12, -2, 0), 'arch-end': spot(144, 250.12, -44, 0.8), 'south-end': spot(195, 250.12, 57, Math.PI),
     // Tsang's hall under the road (hall.ts): he in the ring, who comes in, the rope where the sword hangs, his brother by the door
     'tsang': spot(185.5, 244.1, 26.2, -2.75), 'tsang-in': spot(184.67, 243.8, 22.31, 0.29), 'tsang-rope': spot(186.6, 244.1, 23.62, -2.75), 'tsang-brother': spot(188.25, 243.8, 24.29, -1.18),
   },

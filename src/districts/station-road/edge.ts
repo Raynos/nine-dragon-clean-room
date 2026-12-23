@@ -12,7 +12,7 @@ import { CUT, RAILS, turned, Y } from './plan';
 const FINE = 26, STEP = 2, HIGH = 1.15;
 const KERB: Paint = { scan: 'paving-granite', tint: [.8, .8, .8], wet: .8, grime: .9 }, UNDER: Paint = { scan: 'concrete-stained', tint: [.7, .7, .7], wet: .9, grime: 1 };
 /** the middles of the gaps (z), and half their width: where a jump down or over leads somewhere */
-export const GAPS = [[36.5, 1.9], [11.5, 1.9], [-15.5, 1.9], [-38, 1.9]] as const;
+export const GAPS = [[11.5, 1.9], [-15.5, 1.9], [-38, 1.9]] as const;
 
 interface Run { at: V3; turn: number; long: number }
 /** the edge, one straight run after the other */
@@ -26,7 +26,9 @@ export const PIECES: readonly Post[] = RUNS.flatMap((q) => { const n = Math.max(
 const ALL: readonly Post[] = [...PIECES.map((q): Post => ({ ...q, at: [q.at[0], q.at[1] + .1, q.at[2]] })), ...(CUT ? STAIR_RAIL : [])];
 /** the kerb, all along, also in the gaps: there it is the edge he jumps from */
 export function kerb(s: Shape): void {
-  for (const q of RUNS) s.at(q.at, q.turn, () => { s.box([-.02, -.45, -.26], [q.long + .02, .1, .04], KERB, { bevel: .015 }); s.box([-.02, -.9, -.2], [q.long + .02, -.45, -.02], UNDER, {}); });
+  for (const q of RUNS) s.at(q.at, q.turn, () => { s.box([-.02, -.45, -.26], [q.long + .02, .1, .04], KERB, { bevel: .015 }); s.box([-.02, -.9, -.2], [q.long + .02, -.45, -.02], UNDER, {});
+    // a ledge outside it, over the strip of plain ground the city has there
+    s.box([-.02, -.45, -.78], [q.long + .02, .035, -.24], UNDER, { bevel: .015 }); });
 }
 export const solids = (): Solid[] => ALL.map(({ at, turn, wide }) => ({ x: at[0], y: at[1] + HIGH / 2 - .05, z: at[2], hx: wide / 2, hy: HIGH / 2 + .05, hz: .06, rot: turned(turn), tone: 'wall' }));
 

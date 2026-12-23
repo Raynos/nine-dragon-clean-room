@@ -36,6 +36,13 @@ test('people have room: 0.7 m from one another, and nobody walks through what st
   const all = people.stands; all.forEach((a, i) => all.slice(i + 1).forEach((b) => expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id}`).toBeGreaterThan(.7)));
   for (const r of people.rounds) { for (const s of r.stops) expect(r.along[s.at], `${r.id} stops`).toBeDefined(); for (const p of r.along) for (const q of stands()) expect(Math.hypot(p.x - q.at[0], p.z - q.at[2]), `${r.id} and ${q.name}`).toBeGreaterThan(.95); }
 });
+test('whoever comes by train has 2 m of room, and so has the travel post at his right hand', () => {
+  const { at, facing } = card.spots.travel!, post = { x: at.x - Math.cos(facing) * 1.2, z: at.z + Math.sin(facing) * 1.2 };
+  for (const [p, room] of [[at, 2], [post, 1.5]] as const) {
+    for (const q of people.stands) expect(Math.hypot(q.at.x - p.x, q.at.z - p.z), q.id).toBeGreaterThan(room);
+    for (const q of stands()) expect(Math.hypot(q.at[0] - p.x, q.at[2] - p.z) - q.half, q.name).toBeGreaterThan(room - .5);
+  }
+});
 test("Tsang's marks lie where the ring and the hall are", () => {
   const near = (name: string, x: number, y: number, z: number): void => { const a = card.spots[name]!.at, b = inHall(x, y, z); expect(Math.hypot(a.x - b.x, a.y - b.y - .05, a.z - b.z), name).toBeLessThan(.02); };
   near('tsang', RING.x, RING.up, RING.z); near('tsang-in', -4.4, 0, -1.9); near('tsang-rope', RING.x - RING.half + .54, RING.up, RING.z - RING.half + .5); near('tsang-brother', -1.2, 0, HALL.z0 + .45);

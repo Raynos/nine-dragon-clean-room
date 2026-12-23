@@ -2,7 +2,7 @@
 import type { Solid } from '../../core/place';
 import { streetLook } from '../../look/street/look';
 import { behind } from '../../look/towers/behind';
-import type { Looks } from '../../zone/city/district';
+import { CARDS, type Looks } from '../../zone/city/district';
 import { Rock } from '../../look/green/cliff';
 import { rockface, rockLens } from './cliff';
 import { kerb, railing, solids as edges } from './edge';
@@ -12,6 +12,7 @@ import { faces } from './signs';
 import { bareWall, kerbside, landings, lines, pools } from './road';
 import { bays, portal, station } from './station';
 import { furniture, lamps as posts, lorriesOf, paving, POSTERS, verge } from './things';
+import { roof, stands } from './roof';
 import { stair } from './stair';
 import { coaches, train } from './train';
 import { wallSolids, walls } from './walls';
@@ -24,7 +25,7 @@ const CLOCK = 18.64;
 export const load = async (): Promise<Looks> => {
   const [rails, props, painted, houses] = await Promise.all([railing(), furniture(), faces(POSTERS), behind(towers, list as unknown as Parameters<typeof behind<'awake' | 'asleep'>>[1], { awake: [.75, 1], asleep: [.12, .5] }, CLOCK, 1.6)]);
   let cars: Solid[] = [];
-  const { look, things, solids, lamps } = streetLook(PLAN, (b) => { kerb(b.walls); posts(b.walls); cars = lorriesOf(b.walls); station(b.walls); portal(b.walls); kerbside(b); landings(b.walls); stair(b.walls); walls(b.walls); bareWall(b.walls); if (CUT) cars.push(...hall(b.walls)); }), lamp = CUT ? bigLamp() : null;
+  const { look, things, solids, lamps } = streetLook(PLAN, (b) => { kerb(b.walls); posts(b.walls); cars = lorriesOf(b.walls); station(b.walls); portal(b.walls); kerbside(b); landings(b.walls); stair(b.walls); walls(b.walls); bareWall(b.walls); if (stands(CARDS)) roof(b.walls); if (CUT) cars.push(...hall(b.walls)); }), lamp = CUT ? bigLamp() : null;
   // (the kit gives each shop two or three lamps close to its wall: too much for this pale plaster)
   for (const l of lamps) if (l.kind !== 'lamp' && !(l.at[0] < 197 && l.at[2] > 4 && l.at[2] < 19)) l.power *= .38;
   paving(look.wet); verge(look.wet, look.shapes[PLAN.id]!); lines(look.wet, look.shapes[PLAN.id]!);
