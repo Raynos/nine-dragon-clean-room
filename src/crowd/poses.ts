@@ -5,7 +5,7 @@ import type { Doll } from '../town/jobs';
 
 /** proud: the cage, the chin up and the eyes on what goes on at the side. over: far across a counter for the thing at the back. leads, led: a woman's left hand and a child's right.
  * pole: two baskets on a shoulder pole. tells, hears: two who talk as they walk, she on his right. eat: at a table, sitting. bowl: the same, standing. umbrella: over the head, in the right hand. fan: the left hand on the hip. behind: the hands clasped behind the back. shades: a hand over the eyes. points: at something on the counter. listen and talk: two who have stopped */
-export type Pose = /** both hands on a long iron that points down before him: pushes it out and draws it back (thing `rod`) */ 'rakes' | /** in a quarrel: leans in, one hand on the hip, and tells it to the other's face with a finger */ 'scolds' | /** throws up both hands: who would believe it */ 'flings' | /** as 'scolds', with the left hand, under an umbrella */ 'scolds under' | /** sits and talks: leans on the knees, tells it with a hand, sits back and hears */ 'chats' | /** a sack on the right shoulder, standing or walking */ 'sack' | /** calls out what is on the stall */ 'calls' | /** a price: so many fingers, no, that is the last word */ 'haggles' | /** one hand on the small of an old back, the other for the balance */ 'old' | 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points' | 'pressed' | 'winds' | 'startled' | 'gasps' | 'stares' | 'grips' | 'shields' | 'flees' | 'plays' | 'sill' | 'cup' | 'rail';
+export type Pose = /** laughs: throws the head back, a hand on the belly, and bends over it */ 'laughs' | /** both hands on a long iron that points down before him: pushes it out and draws it back (thing `rod`) */ 'rakes' | /** in a quarrel: leans in, one hand on the hip, and tells it to the other's face with a finger */ 'scolds' | /** throws up both hands: who would believe it */ 'flings' | /** as 'scolds', with the left hand, under an umbrella */ 'scolds under' | /** sits and talks: leans on the knees, tells it with a hand, sits back and hears */ 'chats' | /** a sack on the right shoulder, standing or walking */ 'sack' | /** calls out what is on the stall */ 'calls' | /** a price: so many fingers, no, that is the last word */ 'haggles' | /** one hand on the small of an old back, the other for the balance */ 'old' | 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points' | 'pressed' | 'winds' | 'startled' | 'gasps' | 'stares' | 'grips' | 'shields' | 'flees' | 'plays' | 'sill' | 'cup' | 'rail';
 
 const _r = new Quaternion(), _w = new Quaternion(), _p = new Vector3(), _b = new Vector3(), X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1);
 /** turns one bone, and all that hangs on it: over 0 is down and forward, and to their left */
@@ -47,7 +47,7 @@ function roll(d: Doll, bone: string, by: number): void {
 }
 /** Whoever stands has their weight on one leg, and now and then changes it; between the two they stand on both for a moment. Before carry().
  * Some poses have a stance of their own */
-const STANDS: ReadonlySet<Pose> = new Set<Pose>(['pot', 'listen', 'up', 'fold', 'eat', 'wash', 'push', 'over', 'points', 'pressed', 'winds', 'startled', 'grips', 'shields', 'plays', 'sill', 'chats', 'sack', 'scolds', 'flings', 'scolds under', 'rakes']);
+const STANDS: ReadonlySet<Pose> = new Set<Pose>(['pot', 'listen', 'up', 'fold', 'eat', 'wash', 'push', 'over', 'points', 'pressed', 'winds', 'startled', 'grips', 'shields', 'plays', 'sill', 'chats', 'sack', 'scolds', 'flings', 'scolds under', 'rakes', 'laughs']);
 export function stance(d: Doll, habit: number, t: number, pose: Pose | Bend | null): void {
   if (typeof pose === 'function' || (pose && STANDS.has(pose))) return;
   const w = Math.max(-1, Math.min(1, 2.6 * Math.sin(t * (0.19 + 0.1 * habit) + habit * 40))), much = 0.7 + 0.45 * ((habit * 5.1) % 1);
@@ -191,12 +191,11 @@ export function bend(d: Doll, pose: Pose, t: number): void {
     case 'proud':
       roll(d, 'spine', 0.07); d.solve(); tip(d, 'spine', -0.05); d.solve(); tip(d, 'chest', -0.05, 0.1); d.solve(); tip(d, 'neck', -0.12, 0.22); d.solve(); tip(d, 'head', -0.12, 0.42 + 0.08 * s(t * 0.4)); d.solve();
       d.arm('L', [0.4, -1, 0.05 + 0.02 * s(t * 1.9)], [0.3, -1, 0.3 + 0.02 * s(t * 1.9)]); hand(d, 'R', -0.03, 0.96 * tall, -0.17, 0.9, 1); return;
-    // across the counter: the belly against its edge, one hand down on it, the other arm out as far as it goes, one heel off the ground
+    // at the counter, choosing: a gentle lean from the hips (14 degrees), eyes on the goods, one hand near them that turns over this and that, the other on the edge
     case 'over': {
-      const far = 0.5 + 0.5 * s(t * 0.9);
-      d.hips.z += 0.1; d.hips.y -= 0.03; d.solve(); roll(d, 'hips', 0.12); d.solve(); feet(d, { L: [0.1, 0, 0.1, 0], R: [-0.16, 0.06, -0.2 * tall, 0.6] });
-      tip(d, 'spine', 0.5, 0.12); d.solve(); tip(d, 'chest', 0.32, 0.1); d.solve(); tip(d, 'neck', -0.22); d.solve(); tip(d, 'head', -0.08, 0.1 * s(t * 0.4)); d.solve();
-      hand(d, 'L', 0.26, 0.92 * tall, 0.5, 0.9); hand(d, 'R', -0.12, 0.98 * tall, 0.78 + 0.08 * far, 0.5); return;
+      const u = t % 6.7, pick = ease((u - 0.8) / 0.7) * (1 - ease((u - 4.6) / 0.8)), side = 0.07 * s(t * 0.9) * pick;
+      lean(d, 'L', 0.7, 0.14); d.hips.z += 0.03; d.solve(); tip(d, 'spine', 0.13 + 0.03 * pick, 0.06); d.solve(); tip(d, 'chest', 0.09 + 0.02 * pick, 0.06); d.solve(); tip(d, 'neck', 0.16); d.solve(); tip(d, 'head', 0.14 - 0.05 * pick, 0.12 * s(t * 0.4)); d.solve();
+      hand(d, 'L', 0.21, 0.93 * tall, 0.3, 0.8); hand(d, 'R', -0.15 + side, (0.98 + 0.05 * pick) * tall, 0.26 + 0.17 * pick, 0.6); return;
     }
     case 'leads': roll(d, 'spine', -0.07); d.solve(); tip(d, 'chest', 0.07, 0.1); d.solve(); tip(d, 'neck', 0.06, 0.2); d.solve(); tip(d, 'head', 0.16, 0.35 + 0.1 * s(t * 0.6)); d.solve(); hand(d, 'L', 0.26, 0.66 * tall, 0.07 + 0.03 * s(t * 3), 0.4); return;
     case 'led': roll(d, 'spine', 0.08); d.solve(); tip(d, 'neck', -0.14, -0.25); d.solve(); tip(d, 'head', -0.2, -0.4 + 0.2 * s(t * 0.5)); d.solve(); hand(d, 'R', -0.21, 0.66, 0.07 + 0.03 * s(t * 3), 0.6); return;
@@ -284,6 +283,12 @@ export function bend(d: Doll, pose: Pose, t: number): void {
       d.hips.y -= 0.05 * tall; d.hips.z += 0.02 + 0.09 * out; d.solve(); feet(d, { L: [0.12, 0, 0.3 * tall, 0], R: [-0.14, 0.02, -0.24 * tall, 0.2 + 0.15 * out] });
       tip(d, 'spine', 0.2 + 0.1 * out, -0.16); d.solve(); tip(d, 'chest', 0.12, -0.1); d.solve(); tip(d, 'neck', 0.05, 0.1); d.solve(); tip(d, 'head', 0.03, 0.14 + side); d.solve();
       hand(d, 'R', -0.17, (1.03 - 0.4 * go) * tall, 0.05 + go, 0.8, 0.8); hand(d, 'L', 0.0 + side, (0.86 - 0.4 * go) * tall, 0.44 + go, 0.5); return;
+    }
+    case 'laughs': {
+      // (back with the head, then down over the hand, and the shoulders shake all the time; once in a while he gets his breath)
+      const u = t % 4.6, on = ease(u / 0.3) * (1 - ease((u - 3.5) / 0.5)), back = on * (1 - ease((u - 1.1) / 0.6)), bent = on * ease((u - 1.1) / 0.6), shake = 0.035 * on * s(t * 23);
+      lean(d, 'R', 0.6, 0.12); tip(d, 'spine', 0.03 - 0.12 * back + 0.24 * bent + shake); d.solve(); tip(d, 'chest', 0.02 - 0.1 * back + 0.16 * bent + shake); d.solve(); tip(d, 'neck', 0.03 - 0.1 * back); d.solve(); tip(d, 'head', -0.05 - 0.3 * back + 0.1 * bent, 0.16 * s(t * 0.9)); d.solve();
+      hand(d, 'R', 0.02, (1.02 - 0.05 * bent) * tall, 0.17 + 0.05 * bent, 0.7); hand(d, 'L', 0.24 - 0.05 * bent, (0.95 - 0.2 * bent) * tall, 0.03 + 0.2 * bent, 0.9, 0.5); return;
     }
     case 'scolds under': {
       const u = t % 3.4, on = ease(u / 0.2) * (1 - ease((u - 2.2) / 0.4)), jab = Math.max(0, s(u * 9.1)) * on, open = 1 - on;
