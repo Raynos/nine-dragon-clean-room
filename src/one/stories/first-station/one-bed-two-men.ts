@@ -29,7 +29,7 @@ const WALL = -78.8, EDGE = WALL + 0.95, floorOf = (row: number): number => F + 0
 /** the top of a mattress, by the hall's own sum (hall.ts, `bunks`) */
 const top = (row: number, z: number): number => floorOf(row) + 0.14 + 0.1 * hash2(row, Math.round(z - 1));
 const GUARDS = -18, CHILDS = -14, KAUS = -10, /** the one they share afterwards, down where one can sit on its edge */ THEIRS = -12, NEXT = -8;
-/** how far his feet lie from the bed's middle, towards its foot */ const LIES = 0.1;
+/** how far his feet lie from the bed's middle, towards its foot */ const LIES = 0.5;
 /** From the end of the table to the foot of the bunks: round the pier by the wheels' doors, along the head of the long tables, down between them and the piers, and
  *  through the first gap to the wall's side. The same way back; and from the hall's own stop up its middle */
 const TO_BUNKS = [on(-52.6, -53.6), on(-56.5, -48.2), on(-67.5, -44.2), on(-71, -43.4), on(-71, -37), on(-76.2, -37), on(-76.3, -22)] as const, UP_THE_HALL = [on(-67.5, -7.6), on(-67.5, -44.2), on(-56.5, -48.2)] as const;
@@ -194,6 +194,7 @@ function atOnce(t: Tools, told: boolean): Act {
   ]);
   return { tick: (dt) => all.tick(dt), offers: () => [], draw: () => { if (!gone) holds(t); } };
 }
+const STRAIGHT = new THREE.Quaternion();
 const BUNK_GANG = 'first-station.tags';
 /** a week later. Told: eight in the morning at the one bed they have again. Not told: as ever, and he may be asked as one goes by */
 function week(t: Tools, told: boolean): Act {
@@ -208,6 +209,8 @@ function week(t: Tools, told: boolean): Act {
   /** on his back along the bed, his head on the pillow; nobody else moves him now, for the floor under him is the bunk's own box */
   const sleeps = (dt: number): void => {
     if (asleep === null) return; const s = shum(); asleep += dt; if (asleep > 15) rests.delete(BUNK_GANG); s.body.group.visible = true; s.looks = null; s.bears = null; s.st.mode = 'down'; s.st.down = { t: 30 + asleep, up: Infinity, lies: 0 }; s.pos.x = WALL + 0.46; s.pos.y = top(0, THEIRS) + 0.02; s.pos.z = THEIRS + LIES; s.facing = 0; s.draw(dt); it.cover.visible = true;
+    // (whoever is thrown on his back draws his knees up; under a blanket he lies straight)
+    const { bones, rig: { id } } = s.body; for (const bone of [id.thighL, id.thighR, id.shinL, id.shinR]) { bones[bone].quaternion.slerp(STRAIGHT, 0.9); bones[bone].updateMatrixWorld(true); }
   };
   const bends = (): void => { if (!ties || !cast.has('kau')) return; const { bones, rig: { id } } = kau().body; for (const [bone, by] of [[id.spine, 0.45], [id.chest, 0.4], [id.neck, 0.2]] as const) { bones[bone].quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), by)); bones[bone].updateMatrixWorld(true); } };
   return {
