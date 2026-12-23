@@ -13,6 +13,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { holds } from '../../src/zone/when.ts';
 
 const HOME = join(import.meta.dirname, '../..');
 export const NOT = 'Not counted: bare or grey things in view, proper heads, frame time, the save, street trouble, and whether anybody has played it.';
@@ -23,6 +24,8 @@ const HOMELY = 1, PEACE = new Set([HOMELY, 14]);
 
 /** Of these the plan asks less, as decided on 23 December 2026: so much is enough, and why. It is printed with the district, so that nobody takes it for forgotten */
 export const AGREED = {
+  5: { stories: 0, why: 'no side story is asked. The script gives it none, and none of the others fits' },
+  12: { stories: 0, why: 'no side story is asked. The script gives it none. (If one is found for it after all, this line goes)' },
   13: { ways: 1, why: 'one way on foot is enough. The station is a secret, behind the warm wall; its second way, mission 11\'s path, comes with the next join of the city' },
   14: { stories: 0, why: 'no side story is asked. The script gives it none; it gets a small evening happening of its own instead, which is not counted here' },
 };
@@ -44,6 +47,22 @@ export function lacks(d) {
   }
   return [open, end];
 }
+/** Can somebody who is led on as far as mission `last` meet this side story? `quest`: its file in story/quests; `reach`: the mission after which one can get to its place, null: never.
+ *  Asked of every moment up to there: between two missions, and in one before its first step and after its last */
+export function met(quest, reach, last) {
+  const num = (m) => Number(/^m(\d+)$/.exec(m)?.[1] ?? 99); if (reach === null) return false;
+  for (let k = reach; k <= last; k++) for (const [on, past] of [[0, 0], [k + 1, 0], [k + 1, k + 1]]) {
+    if (on > last) continue; const now = { done: (m) => num(m) <= k, on: (m) => num(m) === on, past: (m) => num(m) <= Math.max(k, past), chose: () => null, late: () => false, level: () => 20, flag: () => false };
+    if (holds(quest.opens, now) && !(quest.until && quest.until !== 'never' && holds(quest.until, now))) return true;
+  }
+  return false;
+}
+/** the last lines: how many side stories there are, and how many of them a player can meet */
+export function tales(stories, last) {
+  const name = (all) => all.map((x) => x.quest.id).join(', ') || 'none', open = stories.filter((x) => x.built && !x.untried), today = open.filter((x) => met(x.quest, x.reach, last)), not = open.filter((x) => !today.includes(x)), shut = stories.filter((x) => x.untried);
+  return [`Side stories: ${stories.length} written, ${open.length} open to players. Players are led on as far as mission ${last}, and can meet ${today.length} of them today: ${name(today)}.`,
+    ...(not.length ? [`  Open, but nobody can meet them yet: ${name(not)}.`] : []), ...(shut.length ? [`  In the game, but still shut (untried): ${name(shut)}.`] : [])].join('\n');
+}
 /** An open district that nobody can get to. `reach`: the mission after which he first can, by a stop he has been told of or on foot from a place he can get to; null: never */
 export const cutOff = (d) => (d.open && !d.reached ? `REACH: nobody can get here${d.reach === null ? ' (no stop that `known` in its chart.json tells of, no open way from a neighbour)' : ` before mission ${d.reach} is done`}` : null);
 export function sheet(d) {
@@ -59,13 +78,13 @@ export function sheet(d) {
 const READER = `
 const at = (p) => p.split('/').at(-2), byId = (all) => Object.fromEntries(Object.entries(all).map(([p, get]) => [at(p), get]));
 const zones = byId(import.meta.glob('/src/districts/*/zone.ts')), peoples = byId(import.meta.glob('/src/districts/*/people.ts')), windows = byId(import.meta.glob('/src/districts/*/windows.ts'));
-const charts = byId(import.meta.glob('/src/districts/*/chart.json', { eager: true, import: 'default' })), errands = byId(import.meta.glob('/districts/*/errands.json', { eager: true, import: 'default' })), stories = import.meta.glob('/src/one/stories/*/*.ts'), missions = import.meta.glob(['/src/one/m*/zone.ts', '/src/one/m*-zone.ts']);
+const charts = byId(import.meta.glob('/src/districts/*/chart.json', { eager: true, import: 'default' })), errands = byId(import.meta.glob('/districts/*/errands.json', { eager: true, import: 'default' })), stories = import.meta.glob('/src/one/stories/*/*.ts'), quests = import.meta.glob('/story/quests/*.json', { eager: true, import: 'default' }), missions = import.meta.glob(['/src/one/m*/zone.ts', '/src/one/m*-zone.ts']);
 import { EVERY, settle } from '/src/zone/city/district.ts';
 import { locked } from '/src/zone/city/edge.ts';
 import { eliteOf } from '/src/zone/grounds.ts';
 async function read(n, last, text, bare) {
   const by = (k) => (m) => Number(m.slice(1)) <= k, done = by(n); settle(done); const wrong = {}, tell = (id, e) => { (wrong[id] ??= []).push(String(e?.message ?? e).split('\\n')[0].slice(0, 160)); };
-  const cards = EVERY.filter((c) => c.number > 0), whole = (id) => { const c = cards.find((x) => x.id === id); return c ? c.partOf ?? c.id : id; }, of = Object.fromEntries(cards.map((c) => [c.id, c])), grounds = {};
+  const cards = EVERY.filter((c) => c.number > 0), whole = (id) => { const c = cards.find((x) => x.id === id); return c ? c.partOf ?? c.id : id; }, of = Object.fromEntries(EVERY.map((c) => [c.id, c])), grounds = {};
   await Promise.allSettled((bare ? [zones] : [zones, peoples, stories, missions]).flatMap((all) => Object.values(all).map((get) => get())));
   for (const c of cards) try {
     if (zones[c.id]) { const m = await zones[c.id](); grounds[c.id] = m.zoneNow?.() ?? m.zone; }
@@ -80,7 +99,7 @@ async function read(n, last, text, bare) {
   const walks = (done) => {
   const joins = {}, join = (a, b, how = '') => { const x = whole(a), y = whole(b); if (x !== y) { (joins[x] ??= {})[y + how] = 1; (joins[y] ??= {})[x + how] = 1; } };
   const boxes = (c) => c.walk ?? [c.box], meet = (a, b) => boxes(a).some((p) => boxes(b).some((q) => ['x', 'y', 'z'].every((k) => Math.min(p.max[k], q.max[k]) - Math.max(p.min[k], q.min[k]) > .3)));
-  const ends = cards.filter((c) => c.open);
+  const ends = EVERY.filter((c) => c.open); // (the ground of a side story too, though it is no district)
   for (const c of ends) {
     for (const w of c.ways ?? []) if (of[w.to]?.open && !locked(w, done) && !(of[w.to].ways ?? []).some((q) => q.to === c.id && locked(q, done))) join(c.id, w.to);
     for (const w of grounds[c.id]?.ways ?? []) if (w.to === 'stair-street' || (of[w.to]?.open && w.to !== c.id)) join(c.id, w.to, ' (a door)');
@@ -97,12 +116,12 @@ async function read(n, last, text, bare) {
   // (a way that a mission opens counts once players are led to that mission, whatever state is asked for; until then it is named beside the others)
   settle(done); const free = by(Math.min(n, last)), joins = walks(free), later = {};
   for (const c of cards.filter((x) => x.open)) for (const w of c.ways ?? []) if (locked(w, free) && of[w.to]?.open) for (const [a, b] of [[whole(c.id), whole(w.to)], [whole(w.to), whole(c.id)]]) if (a !== b && !joins[a]?.[b]) (later[a] ??= {})[b + ' (after mission ' + w.until.slice(1) + ')'] = 1;
-  const told = {}, soon = {}, count = {};
-  if (!bare) for (const [p, get] of Object.entries(stories)) try { const { story: s } = await get(); ((s.untried ? soon : told)[whole(at(p))] ??= []).push(s.quest); } catch (e) { tell(whole(at(p)), e); }
+  const told = {}, soon = {}, count = {}, tales = Object.values(quests).filter((q) => q.kind === 'side').map((quest) => ({ quest: { id: quest.id, opens: quest.opens, until: quest.until }, built: false, untried: false, reach: null }));
+  if (!bare) for (const [p, get] of Object.entries(stories)) try { const { story: s } = await get(), tale = tales.find((x) => x.quest.id === s.quest); if (tale) Object.assign(tale, { built: true, untried: !!s.untried, reach: reach[whole(at(p))] ?? null }); ((s.untried ? soon : told)[whole(at(p))] ??= []).push(s.quest); } catch (e) { tell(whole(at(p)), e); }
   if (!bare) for (const [p, get] of Object.entries(missions)) try { const { zone: z } = await get(), m = /m\\d+/.exec(p)[0]; for (const [how, q] of [['begins', z.begins], ['ends', z.ends]]) if (q) { const spot = q.at ?? q.spot, id = whole(q.place === 'city' ? spot.split('/')[0] : q.place); (count[id] ??= []).push(m + ' ' + how); } } catch (e) { tell('missions', e); }
   const out = [];
   for (const c of cards.filter((x) => !x.partOf)) {
-    const parts = cards.filter((x) => whole(x.id) === c.id), use = c.open ? parts.filter((x) => x.open) : parts, d = { id: c.id, number: c.number, name: c.name, open: !!c.open, reach: reach[c.id] ?? null, reached: now.has(c.id), stops: 0, camps: 0, patrols: 0, elites: 0, rares: [], jobs: 0, quiet: 0, stories: told[c.id] ?? [], soon: soon[c.id] ?? [], shops: [], food: [], plays: [], views: 0, finds: 0, ways: Object.keys(joins[c.id] ?? {}).filter((w, _, all) => !all.some((q) => w === q + ' (a door)')).sort(), later: Object.keys(later[c.id] ?? {}).sort(), people: 0, hours: 0, missions: count[c.id] ?? [], marks: [], wrong: wrong[c.id] ?? [] };
+    const parts = cards.filter((x) => whole(x.id) === c.id), use = c.open ? parts.filter((x) => x.open) : parts, d = { id: c.id, number: c.number, name: c.name, open: !!c.open, reach: reach[c.id] ?? null, reached: now.has(c.id), stops: 0, camps: 0, patrols: 0, elites: 0, rares: [], jobs: 0, quiet: 0, stories: told[c.id] ?? [], soon: soon[c.id] ?? [], shops: [], food: [], plays: [], views: 0, finds: 0, ways: Object.keys(joins[c.id] ?? {}).filter((w, _, all) => of[w.replace(' (a door)', '')]?.number !== 0 && !all.some((q) => w === q + ' (a door)')).sort(), later: Object.keys(later[c.id] ?? {}).sort(), people: 0, hours: 0, missions: count[c.id] ?? [], marks: [], wrong: wrong[c.id] ?? [] };
     for (const x of use) {
       const z = grounds[x.id], names = new Set([...Object.keys(x.spots), ...Object.keys(z?.spots ?? {})]), has = (i, always) => names.has(i) && (always || names.has(i + '-keeper') || (z.keepers ?? []).includes(i));
       d.stops += stopsOf(x).length; d.marks.push(...names); if (windows[x.id]) d.plays.push('windows'); if (errands[x.id]?.length) d.plays.push('errand');
@@ -117,7 +136,7 @@ async function read(n, last, text, bare) {
     }
     out.push(d);
   }
-  return { cards: out.sort((a, b) => a.number - b.number), wrong: wrong.missions ?? [] };
+  return { cards: out.sort((a, b) => a.number - b.number), wrong: wrong.missions ?? [], tales };
 }`;
 
 /** `bare`: only what stands on the cards, charts and zones, in half the time */
@@ -125,7 +144,7 @@ export async function count(asked, bare = false) {
   const { runnerImport } = await import('vite'), has = (path) => existsSync(join(HOME, path)), text = (path) => (has(path) ? readFileSync(join(HOME, path), 'utf8') : '');
   const seen = /\bSEEN\b[^=]*=\s*\[([^\]]*)\]/.exec(text('pages/one/missions.ts'))?.[1].match(/\d+/g); if (!seen) throw new Error('pages/one/missions.ts no longer says in SEEN how far players are led'); const last = Math.max(...seen.map(Number)), after = asked ?? last;
   const mine = { name: 'bar', enforce: 'pre', /* (some of a story's files bring a style sheet, which only a page can read) */ resolveId: (id) => (id === 'virtual:bar' ? '\0bar.js' : /\.css(\?|$)/.test(id) ? '\0none.js' : undefined), load: (id) => (id === '\0none.js' ? 'export default "";' : id === '\0bar.js' ? `${READER}\nexport const answer = await read(${Number(after)}, ${last}, ${JSON.stringify(text('src/districts/dragon-gate/look.ts'))}, ${!!bare});` : undefined) };
-  const { module } = await runnerImport('virtual:bar', { root: HOME, configFile: false, logLevel: 'silent', plugins: [mine] }), { cards, wrong } = module.answer;
+  const { module } = await runnerImport('virtual:bar', { root: HOME, configFile: false, logLevel: 'silent', plugins: [mine] }), { cards, wrong, tales: stories } = module.answer;
   let share = null;
   for (const d of cards) {
     // a play that is a part of its own and asks for this district by name (src/zone/open/props.ts)
@@ -133,16 +152,17 @@ export async function count(asked, bare = false) {
     const head = HEADS[d.number], part = text(`src/zone/open/${head}.ts`); d.head = !head ? null : part && !/\bclosed: true\b/.test(part) && d.marks.includes(head) ? 'open' : part ? 'closed' : has(`src/foes/bosses/${head}.ts`) ? 'rules' : has(`src/foes/bosses/${head}-body.ts`) ? 'body' : 'none'; delete d.marks;
     if (has(`districts/${d.id}/share.json`)) { share ??= { ...await import('../shares.mjs'), ...await import('../../src/zone/share.ts') }; const { shares, known } = await share.look(), s = shares.find((x) => x.id === d.id); if (s) d.share = Object.values(share.missing(s, known)).flat(); }
   }
-  return { cards, wrong, after };
+  return { cards, wrong, after, stories, last };
 }
 
 if (import.meta.main) {
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { json: { type: 'boolean' }, after: { type: 'string' } } }), { cards, wrong, after } = await count(values.after && Number(values.after)), strange = positionals.filter((id) => !cards.some((d) => d.id === id));
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { json: { type: 'boolean' }, after: { type: 'string' } } }), { cards, wrong, after, stories, last } = await count(values.after && Number(values.after)), strange = positionals.filter((id) => !cards.some((d) => d.id === id));
   const some = cards.filter((d) => !positionals.length || positionals.includes(d.id));
   if (values.json) console.log(JSON.stringify(some, null, 1)); else {
     if (some.length) console.log(`After mission ${after}, with the open edits of this folder.\n\n${some.map(sheet).join('\n\n')}\n\n${NOT}`);
     if (some.length > 1) console.log(`Open, and nobody can get there: ${some.filter(cutOff).map((d) => (d.reach === null ? d.name : `${d.name} (before mission ${d.reach})`)).join(', ') || 'none'}.`);
     if (some.length > 1) console.log(`Nothing countable missing for "open": ${some.filter((d) => !lacks(d)[0].length).map((d) => d.name).join(', ') || 'none'}.`);
+    if (some.length > 1) console.log(tales(stories, last));
     for (const w of wrong) console.log(`! missions: ${w}`);
   }
   if (strange.length) console.error(`No district is called ${strange.join(', ')}. There are: ${cards.map((d) => d.id).join(', ')}`);

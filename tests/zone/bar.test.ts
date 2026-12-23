@@ -2,9 +2,9 @@
 // district also says how one gets there. (On 23 December 2026 Riverside was open for half an hour, with no way on foot and a stop that nobody was told of.)
 import { expect, it } from 'vitest';
 // @ts-expect-error: a tool, without types
-import { count, cutOff, lacks, sheet } from '../../tools/zone/bar.mjs';
+import { count, cutOff, lacks, met, sheet, tales } from '../../tools/zone/bar.mjs';
 
-const full = { id: 'made-up', number: 5, name: 'Made Up', open: true, stops: 1, camps: 2, patrols: 1, elites: 1, rares: [], jobs: 2, quiet: 1, stories: ['one'], soon: [], shops: ['trader'], food: ['tea'], plays: ['race'], views: 1, finds: 6, ways: ['a', 'b'], later: [], people: 12, hours: 3, missions: [], head: 'closed', reach: 0, reached: true, wrong: [] };
+const full = { id: 'made-up', number: 6, name: 'Made Up', open: true, stops: 1, camps: 2, patrols: 1, elites: 1, rares: [], jobs: 2, quiet: 1, stories: ['one'], soon: [], shops: ['trader'], food: ['tea'], plays: ['race'], views: 1, finds: 6, ways: ['a', 'b'], later: [], people: 12, hours: 3, missions: [], head: 'closed', reach: 0, reached: true, wrong: [] };
 
 it('finds nothing missing for "open" where the plan\'s whole list is there', () => { expect(lacks(full)[0]).toEqual([]); });
 it('says how many are missing, and which story is only still shut', () => {
@@ -16,13 +16,22 @@ it('asks no gangs of the square and the Night Market, and no head of the square'
   for (const number of [1, 14]) expect(lacks({ ...bare, number })[0]).toEqual([]);
   expect(lacks({ ...bare, number: 1, head: null })[1].join()).not.toMatch(/head|camp/); expect(lacks({ ...bare, number: 14 })[1].join()).toMatch(/its head/);
 });
-it('asks one way of First Station and no story of the Night Market, and says why', () => {
+it('asks one way of First Station and no story of three districts, and says why', () => {
   const one = { ...full, number: 13, ways: ['a'] }, none = { ...full, number: 14, stories: [] };
-  for (const d of [one, none]) { expect(lacks(d)[0]).toEqual([]); expect(lacks({ ...d, number: 5 })[0]).toHaveLength(1); }
+  for (const d of [one, none]) { expect(lacks(d)[0]).toEqual([]); expect(lacks({ ...d, number: 6 })[0]).toHaveLength(1); }
+  for (const number of [5, 12]) expect(lacks({ ...none, number })[0]).toEqual([]);
   expect(lacks({ ...one, ways: [] })[0]).toEqual(['way in on foot']); expect(sheet(one)).toMatch(/agreed .*one way/); expect(sheet(none)).toMatch(/agreed .*no side story/);
 });
 it('names a way that a later mission opens, and does not count it', () => {
   const d = { ...full, ways: ['a'], later: ['b (after mission 17)'] }; expect(lacks(d)[0]).toEqual(['1 way in on foot']); expect(sheet(d)).toMatch(/not counted yet: b \(after mission 17\)/);
+});
+it('knows which side stories somebody can meet who is led on to mission 7', () => {
+  const can = (opens: object, until: object | string = 'never', reach: number | null = 0) => met({ id: 'x', opens, until }, reach, 7);
+  expect(can({ done: 'm7' })).toBe(true); expect(can({ done: 'm8' })).toBe(false); expect(can({ done: 'm2' }, { done: 'm9' })).toBe(true); expect(can({ on: 'm6' }, { past: ['m6', 'roof'] })).toBe(true); expect(can({ past: ['m6', 'roof'] }, { done: 'm6' })).toBe(true);
+  // (its place cannot be got to, or only once it is too late)
+  expect(can({ done: 'm2' }, 'never', null)).toBe(false); expect(can({ done: 'm2' }, { done: 'm4' }, 5)).toBe(false);
+  const all = [{ quest: { id: 'one', opens: { done: 'm2' } }, built: true, untried: false, reach: 0 }, { quest: { id: 'two', opens: { done: 'm9' } }, built: true, untried: false, reach: 0 }, { quest: { id: 'three', opens: { done: 'm1' } }, built: true, untried: true, reach: 0 }, { quest: { id: 'four', opens: { done: 'm1' } }, built: false, untried: false, reach: null }];
+  expect(tales(all, 7)).toMatch(/4 written, 2 open to players.*mission 7, and can meet 1 of them today: one\.\n.*yet: two\.\n.*three/);
 });
 it('says when a district could not be read whole', () => { expect(sheet({ ...full, wrong: ['no such file'] })).toMatch(/could not be read.*no such file/); });
 it('says when nobody can get to an open district, or not yet', () => {
