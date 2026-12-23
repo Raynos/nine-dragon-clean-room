@@ -26,7 +26,7 @@ const speaks = async (w, who, step) => {
 /** Where each part begins if the one before it did not hold: the step of the story, the beat he is in the middle of, and where he stands. So one stop hides nothing of the rest */
 const STEPS = ['climb', 'tea', 'footbridge', 'train', 'king', 'bag', 'carried-home'], BEGINS = {
   'carried to view': ['climb', 'carried', [8.2, 226.03, 88.55]], tea: ['tea', null, [159.4, 250.15, -19.8]], footbridge: ['footbridge', null, [203.1, 251.02, 16.6]], 'the drop': ['train', null, [187, 285.05, -3.4]],
-  'thieves to king': ['king', 'thieves', [187, 285.05, -3.4]], again: ['king', 'king', [187, 285.05, -3.4]], 'king to six-forty': ['king', 'king', [187, 285.05, -3.4]], 'six-forty to off': ['bag', 'six-forty', [192.5, 279.18, 8]], 'the rent': ['carried-home', null, [192.5, 279.18, 8]],
+  'thieves to king': ['king', 'thieves', [187, 285.05, -3.4]], again: ['king', 'king', [187, 285.05, -3.4]], 'beaten by the King': ['king', 'king', [187, 285.05, -3.4]], 'king to six-forty': ['king', 'king', [187, 285.05, -3.4]], 'six-forty to off': ['bag', 'six-forty', [192.5, 279.18, 8]], 'the rent': ['carried-home', null, [192.5, 279.18, 8]],
 };
 /** the save is written anew, on a page of the same address where no game runs (a script, shown as its text), and the game is opened out of it */
 const begins = async (w, name) => {
@@ -75,6 +75,13 @@ export default [
   ['again', 120, async (w) => {
     await w.wait(3000); if (!(await w.open(PAGE))) return; await lets(w); let s = await story(w); for (const end = Date.now() + 70_000; Date.now() < end && !(s.plays === false && s.black !== true && s.beat === 'king' && Math.abs((await w.is()).y - 282.1) < .6);) { await w.wait(500); s = await story(w); }
     const v = await w.is(); w.check('opened again, he is on the roof before the King', s.beat === 'king' && s.step === 'king' && Math.abs(v.y - 282.1) < .6, `${JSON.stringify(s)} ${w.text(v)}`);
+  }],
+  ['beaten by the King', 90, async (w) => {
+    /* (one blow from the end, and he doesn't defend himself) */ const is = () => w.p.evaluate(() => { const { fight, hero } = window.one.game, king = fight.foes.find((f) => /king/i.test(f.name ?? '')); return { hp: Math.round(fight.fighter.hp), down: fight.fighter.down, dead: hero.dead, king: king ? { awake: king.awake, hp: Math.round(king.hp) } : null }; });
+    let v = await is(); for (const end = Date.now() + 20_000; Date.now() < end && !v.king?.awake;) { await w.wait(300); v = await is(); } await w.p.evaluate(() => { window.one.game.fight.fighter.hp = 1; });
+    for (const end = Date.now() + 30_000; Date.now() < end && !v.down && !v.dead;) { await w.wait(60); v = await is(); } if (!w.check('the King strikes him down', v.down || v.dead, JSON.stringify(v))) return;
+    const from = Date.now(); await w.wait(1500); v = await is(); for (; Date.now() - from < 20_000 && !(v.king?.awake && !v.down && !v.dead);) { await w.wait(200); v = await is(); }
+    const s = await story(w), at = await w.is(); w.check('he is up again before him, and the King fights on', !!v.king?.awake && !v.down && !v.dead && s.beat === 'king' && Math.abs(at.y - 282.1) < .6, `after ${((Date.now() - from) / 1000).toFixed(1)} s, ${JSON.stringify(v)} ${JSON.stringify(s)} ${w.text(at)}`);
   }],
   plays('king', 'six-forty', 420),
   plays('six-forty', 'off', 90),
