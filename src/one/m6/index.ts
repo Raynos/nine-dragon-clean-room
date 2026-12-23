@@ -5,12 +5,12 @@ import type { Beat, Mission } from '../../../pages/one/types';
 import { expectedTier } from '../../combat/balance';
 import { M6, type M6Beat } from './beats';
 import { below, Cast, type Who } from './cast';
-import { fall } from './fall';
+import { fall, houseLamps } from './fall';
 import { cartThings, painted } from './furnish';
 import { house, red, street, theatre } from './ground';
 import { herBody } from './her';
 import { Laden } from './laden';
-import { cart, exchange, free } from './roof';
+import { cart, doorLamp, exchange, free } from './roof';
 import { neighbours, terrace } from './terrace';
 import { across } from './across';
 import { awaited } from './after';
@@ -33,6 +33,8 @@ export const mission: Mission = {
     const who: Partial<Record<string, readonly Who[]>> = { terrace: ['kang', 'yun', 'fei'], block: ['yun', 'ho'], theatre: ['kang'] };
     await Promise.all([game.id === 'terrace' && neighbours(game), painted() && Cast.of(game).peopled(who[game.id] ?? []), game.id === 'block' && cartThings().catch(() => null), painted() && game.id === 'street' && awaited(game).catch(() => null), painted() && game.id === 'theatre' && across(game)]);
     if (game.id === 'block' || game.id === 'fall' || game.id === 'theatre' || game.id === 'street') { game.zhen = await herBody(); below(game, game.zhen); }
+    if (painted() && game.id === 'block') doorLamp(game);
+    if (painted() && game.id === 'fall') houseLamps(game);
     if (painted() && (game.id === 'fall' || game.id === 'theatre')) Laden.ready(game, game.id === 'fall' ? ['peng', 'lok', 'sister'] : ['lok', 'sister']);
   },
   /** as short as they can be for now: the ride down the hoist, the two films, and the last lines of the show */

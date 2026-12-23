@@ -156,14 +156,13 @@ export class Fall implements Extra {
     if (later(this.house.part, 'well') || (this.trickle -= dt) > 0) return; this.trickle = 0.25 + 0.5 * Math.random(); const flat = this.house.apart.section('flat'), back = Math.random() < 0.35, u = Math.random() * 2 - 1;
     (this.view as unknown as { cloud(at: Vec, wide: number, up: number): void }).cloud(flat.world(back ? { x: -6.8, y: 2.6, z: u * 4.6 } : { x: u * 6.6, y: 2.6, z: Math.random() < 0.5 ? -4.8 : 4.8 }), 0.12, 0.15);
   }
-  private readonly beside: Beside; readonly homes: Homes; private lights: { swings: THREE.PointLight; way: THREE.PointLight } | null = null;
+  private readonly beside: Beside; readonly homes: Homes;
   draw(dt: number): void {
     const { game, house } = this;
     // (floors, walls, furniture and lamps are dress.ts's: the view gets a house without lamps, without its plain people and without the block of light that shows the way)
     this.view ??= new ApartView(Object.create(house, { lamps: { value: [] }, light: { value: null }, people: { value: [] } }) as House, this.group(), { bare: true, shards: new THREE.Color(0.3, 0.22, 0.15) });
     worn.eye = game.cam.eye; this.view.draw(dt, game.hero.pos, game.camera); this.trickles(dt); swing.tick(house, dt, game.hero.pos); this.homes.draw(house, dt, this.beside.draw(dt)); worn.papers?.(house);
-    if (!this.lights) { this.lights = { swings: new THREE.PointLight(0xffb060, 16, 9, 1.7), way: new THREE.PointLight(0xff7a22, 13, 7, 1.6) }; this.own?.add(this.lights.swings, this.lights.way); }
-    const { swings, way } = this.lights; swings.position.copy(swing.near); swings.intensity = swing.lit ? 16 : 0; way.position.copy(swing.way);
+    const l = lamps.get(game); if (l) { l.swings.position.copy(swing.near); l.swings.intensity = swing.lit ? 16 : 0; l.way.position.copy(swing.way); l.way.intensity = 13; }
   }
   /** all that the view draws hangs together, so that it goes together; the fog it turns is the real scene's */
   private own: THREE.Group | null = null; private fog: THREE.Scene['fog'] = null;
@@ -177,7 +176,7 @@ export class Fall implements Extra {
     for (const s of house.apart.sections) { for (const p of [...s.pieces, ...s.loads]) world.removeRigidBody(p.body); if (s.frame) world.removeRigidBody(s.frame); }
     world.removeRigidBody((house as unknown as Inside).bar); for (const r of house.rings) scene.place.anchors.removeBuilding(r.a.id);
     game.hero.empty(); game.hero.soft = null; game.cam.riding = false; cutaway.z = 0; game.fight.moves = this.moves as typeof game.fight.moves; game.extras.delete(this); falls.delete(game); worn.papers?.(null); this.homes.stop();
-    this.own?.removeFromParent(); game.scene.fog = this.fog;
+    this.own?.removeFromParent(); game.scene.fog = this.fog; { const l = lamps.get(game); if (l) l.swings.intensity = l.way.intensity = 0; }
   }
 }
 /** a storey of the house, and how far from him the lens stands in its corridors (m) */
@@ -185,13 +184,18 @@ const STOREY = 3.2, OUT = 3.1;
 /** the live cable: the most it takes of him in all, and what it always leaves him (shares of his health) */
 const CABLE = { most: 0.25, left: 0.15 } as const;
 const falls = new WeakMap<Game, Fall>();
+/** The lamp that swings nearest to him, and the light on the way out. They hang in the place from the start, dark: one that comes later has every shader of the place made anew */
+const lamps = new WeakMap<Game, { swings: THREE.PointLight; way: THREE.PointLight }>();
+export function houseLamps(game: Game): void { const l = { swings: new THREE.PointLight(0xffb060, 0, 9, 1.7), way: new THREE.PointLight(0xff7a22, 0, 7, 1.6) }; lamps.set(game, l); game.scene.add(l.swings, l.way); }
 
 
 export const fall = (beat: FallBeat): Beat => async ({ game, fresh }) => {
   const f = Fall.of(game, beat, fresh), until = UNTIL[beat]; // (nobody sees the table without the four: it is dark until they are there, but not for ever)
   await Promise.race([f.homes.come, new Promise<void>((r) => { setTimeout(r, 9000); })]);
   // (and black, with the house at a standstill, until they can be drawn: at most six seconds)
-  let still = !f.homes.made; const from = Date.now(), dark = (): boolean => (still &&= !f.homes.made && Date.now() - from < 6000); let told = beat !== 'open-room';
+  // (the squad's bodies are made in that dark too: made as they came in, they stopped the picture for 0.7 s. Whoever has fallen lends his to the next, so these last down to the street)
+  let squad = !game.readies; void game.readies?.({ baton: 3, shield: 3 }).catch((e: unknown) => { console.warn('not made beforehand:', e); }).then(() => { squad = true; });
+  const made = (): boolean => f.homes.made && squad; let still = !made(); const from = Date.now(), dark = (): boolean => (still &&= !made() && Date.now() - from < 6000); let told = beat !== 'open-room';
   return {
     get black() { return dark() ? true as const : undefined; }, get hands() { return dark() ? 'none' as const : 'all' as const; }, /* (the house has stops of its own, and what he fell off is often gone by then) */ fallLoses: true, get count() { return String(f.tally.now); }, get prompt() { return f.prompt; }, get shot() { return f.shot; }, /** the round map shows which way, and the goal how far */ get to() { return dark() ? null : f.house.light; }, body: () => Laden.of(game)?.body() ?? null,
     tick() { if (dark()) return 'on'; if (!told) { told = true; game.cue('open-room'); } const is = f.play(), { house } = f; if (is === 'lost') return is; if (house.ended === 'done') { f.tally.settle(COUNT.all - COUNT.short); return 'done'; } return until && later(house.part, until) ? 'done' : 'on'; },

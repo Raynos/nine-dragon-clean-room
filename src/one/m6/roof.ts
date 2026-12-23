@@ -158,12 +158,16 @@ export class Roof implements Extra {
   }
 }
 const roofs = new WeakMap<Game, Roof>();
+/** The warm lamp over the doorway, there from the start and dark until she comes: a lamp that is put into a place while he plays has every shader of it made anew, and the picture stood for 1.4 s */
+const warm = new WeakMap<Game, THREE.PointLight>();
+export function doorLamp(game: Game): void { const l = new THREE.PointLight(0xffc68a, 0, 9, 2); l.position.set(0, 2.7, -1.5); warm.set(game, l); game.scene.add(l); }
 
 // ---------------------------------------------------------------- the three beats
 /** Step 6. Compulsory: nothing he does shortens it, and it can't be left */
 export const exchange: Beat = ({ game, fresh, tries }) => {
   const { fight, scene } = game, was = fight.moves; let t = tries ? ROOF.asks - 0.6 : 0, step: Step | null = null, seen = 0, view: StandView | null = null, her: { draw(dt: number, him: Vec): void } | null = null, lost = 0; const own = new THREE.Group();
   if (fresh || flat(game.hero.pos, V(0, 0, 0)) > 0.02) game.put('doorway'); game.cam.pitch = -0.12; game.cam.cut(); scene.add(own); if (game.zhen) scene.add(game.zhen.group);
+  /* (the four who come up later: their bodies are made now, while she speaks) */ void game.readies?.({ shield: 1, baton: 3 }).catch((e: unknown) => { console.warn('not made beforehand:', e); });
   return {
     /** the kit's own, for a bot */ get step() { return step; },
     get hands() { return step ? 'all' as const : 'none' as const; }, get duel() { return step ? true as const : undefined; },
@@ -175,9 +179,14 @@ export const exchange: Beat = ({ game, fresh, tries }) => {
     },
     draw(dt: number) {
       if (!step) { if (game.zhen) (her ??= new AtWork(game.zhen, { pos: V(0.3, 0, 4.2), facing: 0.2 })).draw(dt, game.hero.pos); return; }
-      (view ??= new StandView(step, own as unknown as THREE.Scene)).draw(dt);
+      if (!view) {
+        view = new StandView(step, own as unknown as THREE.Scene); const lamp = warm.get(game), its = own.children.find((o) => (o as THREE.PointLight).isPointLight) as THREE.PointLight | undefined; if (lamp && its) { lamp.position.copy(its.position); lamp.intensity = its.intensity; its.removeFromParent(); }
+        // (what else the kit shows here is made between the pictures, and is there as soon as it can be drawn)
+        const v = (game as unknown as { view?: { makes?(o: THREE.Object3D): Promise<void> } }).view; if (v?.makes) { own.visible = false; void v.makes(own).then(() => { own.visible = true; }); }
+      }
+      view.draw(dt);
     },
-    stop() { if (step) { step.stand.end(); if (fight.foes.includes(step.her.foe)) fight.remove(step.her.foe); if (step.ended === 'done') game.cue('exchange-over'); } fight.moves = was; own.removeFromParent(); game.zhen?.group.removeFromParent(); },
+    stop() { if (step) { step.stand.end(); if (fight.foes.includes(step.her.foe)) fight.remove(step.her.foe); if (step.ended === 'done') game.cue('exchange-over'); } fight.moves = was; own.removeFromParent(); { const l = warm.get(game); if (l) l.intensity = 0; } game.zhen?.group.removeFromParent(); },
   } as Playing;
 };
 
