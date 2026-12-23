@@ -3,12 +3,16 @@
 import { describe, expect, it } from 'vitest';
 import type { Game } from '../../pages/one/types';
 import { ORDINARY } from '../../src/combat/bot';
+import { card } from '../../src/districts/black-streets/card';
+import { zone } from '../../src/districts/black-streets/zone';
 import { ground, LEVEL } from '../../src/dungeons/drains';
 import { Flood, FLOOD } from '../../src/dungeons/drains/flood';
-import { build, SPOTS, water } from '../../src/dungeons/drains/look';
+import { lid, OVER } from '../../src/dungeons/drains/lid';
+import { BRIM, build, SPOTS, water } from '../../src/dungeons/drains/look';
 import { DEEP, GAPS, v, wet, Z } from '../../src/dungeons/drains/where';
 import { GridNav } from '../../src/foes/nav';
 import { open, type Bout } from '../../src/kit/bout';
+import { Shape } from '../../src/look/parts/shape';
 import { M } from '../../src/metrics';
 import { Ring } from '../combat/ring';
 
@@ -28,6 +32,10 @@ describe('the main drain', () => {
     for (let t = 0; t < FLOOD.first + 5; t += M.tick) { f.tick(M.tick); if (f.warns > 0) warned += M.tick; took ||= f.takes(low); for (const p of dry) if (f.takes(p)) wetted.push(p); }
     expect(warned).toBeGreaterThan(FLOOD.warns - 0.2); expect(took).toBe(true); expect(wetted).toEqual([]); expect(wet(v(0, 0.05, 20))).toBe(false);
   });
+  it('is seen from the walkways as a wave with a crest, and never runs over them', () => {
+    const f = new Flood(); while (f.front === null) f.tick(M.tick); while (f.front !== null && f.front > 20) f.tick(M.tick); const z = f.front!, high = Array.from({ length: 60 }, (_, i) => f.over(z - 1 + i * 0.1));
+    expect(DEEP + Math.max(...high)).toBeGreaterThan(0.2); expect(f.over(z - 1)).toBeLessThan(0.05); expect(f.over(z + 5)).toBeLessThan(-DEEP); expect(DEEP + BRIM).toBeLessThan(-0.05);
+  });
   it('comes again and again, at the same pace', () => { const f = new Flood(), at: number[] = []; for (let t = 0; t < 60; t += M.tick) if (f.tick(M.tick)) at.push(t); expect(at.length).toBe(4); expect(at[2]! - at[1]!).toBeCloseTo(FLOOD.every, 0); });
   it('is won by an ordinary player of its level, with the water running', async () => {
     const out: string[] = []; let won = 0, swept = 0, n = 0;
@@ -39,5 +47,10 @@ describe('the main drain', () => {
     }
     if (process.env.SAYS) console.log(`${out.join('\n')}\nthrown ${swept}`); expect(won, out.join('\n')).toBeGreaterThanOrEqual(n - 2); expect(swept).toBeGreaterThan(n / 2);
   }, 120_000);
+  it('is entered by a lid as flat as the street, where the way down is and nothing hidden is in reach', () => {
+    const s = new Shape(), hatch = card.spots.hatch!.at; lid(s, [hatch.x, hatch.y, hatch.z], 0); expect(s.triangles).toBeGreaterThan(100); expect(OVER).toBeLessThan(0.05);
+    expect(zone.ways).toEqual([expect.objectContaining({ from: 'hatch', to: 'the-drains', after: 'm6' })]); expect(ground.ways![0]!.spot).toBe(`${card.id}/hatch`);
+    for (const h of zone.finds!.hidden) expect(flat(h.on!.at, hatch), h.id).toBeGreaterThan(1.5);
+  });
   it('runs nowhere else', () => { expect(wet(v(0, DEEP, Z.drain - 1))).toBe(false); });
 });

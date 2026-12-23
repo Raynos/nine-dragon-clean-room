@@ -32,7 +32,7 @@ export const ground: Ground = {
     { id: 'drains.sluice', name: 'Shut the sluice', text: 'Beat the crew at the sluice', of: 2, counts: from(SLUICE), at: v(0, 0.05, 38.8) },
   ],
   finds: { views: [], hidden: [{ id: 'mouth', look: 'cash-box', holds: { base: 'plate-coat', grade: 2 } }] },
-  ways: [{ id: 'hatch', from: 'hatch', name: 'the street', to: 'city' }],
+  ways: [{ id: 'hatch', from: 'hatch', name: 'the street', to: 'city', spot: 'black-streets/hatch' }],
 };
 const open = async (host: Host): Promise<OneGame> => OneGame.open('drains', host.screen as unknown as Screen, build(), host.drift, host.input, host.told, 'start');
 export const free: Free = {

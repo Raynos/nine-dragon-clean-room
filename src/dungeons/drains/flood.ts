@@ -10,6 +10,8 @@ const REACH = 1.4;
 /** what it does to him: a share of his health, and how fast he goes */
 export const SWEEPS = { share: 0.08, knock: 9, foe: 8.5, lift: 3 } as const;
 
+/** m over the channel's floor: higher than the walkways, so that it is seen from them */
+const CREST = 0.95;
 export class Flood {
   /** s until the water is let go; below 0 it runs */
   private left: number = FLOOD.first;
@@ -27,5 +29,5 @@ export class Flood {
   /** does it take somebody along who stands there now? */
   takes(p: Vec): boolean { const z = this.front; return z !== null && wet(p) && Math.abs(p.z - z) < REACH; }
   /** the height of the water over the channel's floor at z (m), for the eye */
-  over(z: number): number { const f = this.front; if (f === null) return this.level * (0 - DEEP) * 0.85; return z < f - 0.4 ? 0.04 : this.level * (0 - DEEP) * 0.85; }
+  over(z: number): number { const f = this.front; if (f === null) return this.level * (0 - DEEP) * 0.85; const d = z - f; /* (a steep face, a crest a step behind it, and then the drain runs full) */ const full = 0.5; return d < 0 ? 0.03 : d < 0.7 ? 0.03 + (CREST - 0.03) * Math.sin((d / 0.7) * Math.PI / 2) ** 1.6 : full + (CREST - full) * Math.exp(-(d - 0.7) / 1.1); }
 }

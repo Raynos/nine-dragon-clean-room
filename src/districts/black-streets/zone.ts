@@ -1,5 +1,6 @@
 // What there is to do in the first black street: the men who take the pipes out of people's kitchens and put out whoever's lamp comes near, two
 // contracts, a trader who buys what nobody comes back for, three things to find and a place on the deck to look over the river from.
+import place from '../../../districts/black-streets/place.json';
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
@@ -30,6 +31,8 @@ export const zone: Ground = {
     [man('hookman', 6, 5.6, 0.2), man('lampbreaker', 6, 2.7, -1.2), man('hookman', 6, 4.3, -1.9)],
     [{ ...man('hookman', 6, 4.6, -0.9), own: HEAD }, man('lampbreaker', 6, 2.8, -0.2), man('cleaver', 6, 5.8, 0.3)],
   ] }],
+  // (under the lid: the first dungeon, for whoever has been through the Red Door's fall)
+  ways: place.ways,
   jobs: each<Job>(card.id, 'contract', {
     'black-streets.pipes': (id) => ({ id, name: 'Somebody\'s pipes', text: 'Beat the pipe strippers', of: 3, counts: from, at: middle }),
     // (among those who live here, from the ninth arch to the eleventh: nobody has to pass the thieves for it)
