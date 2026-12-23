@@ -20,13 +20,17 @@ const { city } = JSON.parse(readFileSync('pages/city/now.json', 'utf8')) as { ci
 const ways = new Ways(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/ways/${city}.ways`))).buffer), nav = new TileNav();
 for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
 const zones = import.meta.glob<{ zone?: Ground; zoneNow?: () => Ground }>('../../src/districts/*/zone.ts'), open = CARDS.filter((c) => c.open && `../../src/districts/${c.id}/zone.ts` in zones);
-const LEVELS = process.env.LEVELS?.split(',').map(Number) ?? [1, 2, 8];
+/** The least level anybody has who comes there: a finished mission leaves him its own (src/zone/haul.ts), and before the one in `known` of its chart nothing names the district. Lower down
+ *  his gangs come without their leader (grounds.ts, EASY), so a contract on a leader would never pay */
+const sheets = import.meta.glob<{ known?: Readonly<Record<string, string | true>> }>('../../src/districts/*/chart.json', { eager: true, import: 'default' }), { book } = new Visit(new City(null), null).quests;
+const least = (id: string): number => { const all = Object.values(sheets[`../../src/districts/${id}/chart.json`]?.known ?? {}); return all.length ? Math.min(...all.map((m) => (m === true ? 1 : book.get(m)!.level))) : 1; };
+const levelsOf = (id: string): number[] => process.env.LEVELS?.split(',').map(Number) ?? [...new Set([least(id), least(id) + 1, 8])];
 for (const card of open) test(`${card.id}: everybody comes, and the contract pays`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = (made.zone ?? made.zoneNow?.())!, faults: string[] = []; let seen = 0; const r = await ring({ level: 8, nav }), { fight } = r;
   for (const c of zone.camps) for (const job of zone.jobs) {
     if (job.work || job.deed || job.in || !c.bands.some((b) => b.some((f) => job.counts({ den: c.id, rank: eliteOf(f) ? 'elite' : 'common' } as never)))) continue;
     const { min, max } = c.box, mid = { x: (min.x + max.x) / 2, y: c.mark.y, z: (min.z + max.z) / 2 }, places: [string, Vec][] = [['its middle', mid], ...([[min.x + 1, min.z + 1], [min.x + 1, max.z - 1], [max.x - 1, min.z + 1], [max.x - 1, max.z - 1]] as const).map(([x, z], i): [string, Vec] => [`corner ${i + 1}`, { x, y: c.mark.y, z }])];
-    for (const level of LEVELS) { if (level < 2 && (c.hard || c.roof)) continue; /* (not for whoever has just begun: grounds.ts, choices) */
+    for (const level of levelsOf(card.id)) { if (level < 2 && (c.hard || c.roof)) continue; /* (not for whoever has just begun: grounds.ts, choices) */
       for (const [name, p] of places) {
         const at = c.roof ? p : nav.nearest(p, 2.5); if (!at) continue; const who = `${job.id}, ${c.name}, level ${level}, ${name}`;
         const visit = new Visit(new City(null), null), haul = new Haul(visit, visit.quests.book.get('m1')!); Object.assign(visit.earner.person, { level, told: level }); Object.assign(haul, { shown: level }); fight.fighter.level = level;

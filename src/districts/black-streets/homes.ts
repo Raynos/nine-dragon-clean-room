@@ -32,4 +32,24 @@ function front(s: Shape, f: Front, seed: number): void {
   }
   s.at([w - 0.12, 0, 0.02], 0, () => pipes(s, { from: 0, to: TOP, count: 2, radius: 0.045 })); if (r(9) < 0.5) creeper(s, dice(seed + 9), -w + 0.2, w - 0.4, HIGH_AT, 0.05, 1.1);
 }
+/** A flat picture on a wall out of corners in its own metres, round its middle */
+function patch(s: Shape, x: number, y: number, z: number, line: readonly (readonly [number, number])[], paint: Paint): void {
+  line.forEach(([a, b], i) => { const [c, d] = line[(i + 1) % line.length]!; s.quad([x, y, z], [x + a, y + b, z], [x + c, y + d, z], [x + c, y + d, z], paint, { normal: [0, 0, 1], uv: [[x, y], [x + a, y + b], [x + c, y + d], [x + c, y + d]] }); });
+}
+/** What the yard was before the lights went out: somebody painted a tub, its suds and a shirt over the windows by which they washed. It peels, and the wall round it too */
+export function mural(s: Shape): void {
+  const f = FRONTS[(10 - 5) * 4 + 2]!, X = 0.05, Y = 2.86, RED = p('concrete-plain', [0.62, 0.17, 0.11], 0.25, 0.9), DARK = p('concrete-plain', [0.4, 0.1, 0.07], 0.25, 0.9), CREAM = p('concrete-plain', [1.15, 0.86, 0.5], 0.25, 0.8), BARE = p('concrete-stained', [0.62, 0.6, 0.55], 0.3, 0.8);
+  const round = (r: number, n: number, seed: number, rough: number): [number, number][] => Array.from({ length: n }, (_, i): [number, number] => { const a = (i / n) * Math.PI * 2, q = r * (1 - rough * hash2(seed, i)); return [Math.cos(a) * q, Math.sin(a) * q]; });
+  s.at(f.at, f.turn, () => {
+    // (lime and paint gone, down to the plaster)
+    [[-1.15, 3.1, 0.2], [-0.85, 2.45, 0.12], [-1.5, 3.6, 0.26], [0.95, 2.42, 0.17], [1.2, 3.25, 0.22], [0.8, 3.7, 0.13], [-0.35, 3.85, 0.18], [1.75, 3.75, 0.15], [-0.62, 3.42, 0.09], [0.45, 4.1, 0.2], [-1.9, 3.15, 0.12], [2, 3.05, 0.1]].forEach(([x, y, r], i) => patch(s, x!, y!, 0.004, round(r!, 9, i + 70, 0.55).map(([a, b]) => [a * (i % 2 ? 0.7 : 1), b * (i % 2 ? 1.3 : 0.9)]), BARE));
+    patch(s, X, Y - 0.24, 0.007, [[-0.4, -0.2], [0.4, -0.2], [0.5, 0.2], [-0.5, 0.2]], RED); patch(s, X, Y - 0.02, 0.008, [[-0.55, -0.045], [0.55, -0.045], [0.57, 0.045], [-0.57, 0.045]], DARK); for (const y of [-0.3, -0.19]) patch(s, X, Y + y, 0.009, [[-0.44, -0.012], [0.44, -0.012], [0.45, 0.012], [-0.45, 0.012]], DARK);
+    [[-0.36, 0.1, 0.13], [-0.13, 0.16, 0.17], [0.13, 0.13, 0.15], [0.36, 0.09, 0.11], [0, 0.34, 0.1], [-0.27, 0.36, 0.07], [0.2, 0.42, 0.055], [-0.5, 0.33, 0.045]].forEach(([x, y, r], i) => patch(s, X + x!, Y + y!, 0.0095 + i * 0.0004, round(r!, 14, i, 0.04), i % 3 === 1 ? { ...CREAM, tint: [0.95, 0.74, 0.46] } : CREAM));
+    // the shirt flies off to the right, and two strokes after it
+    const lean = -0.35, turn = ([a, b]: readonly [number, number]): [number, number] => [a * Math.cos(lean) - b * Math.sin(lean), a * Math.sin(lean) + b * Math.cos(lean)]; patch(s, X + 0.78, Y + 0.56, 0.008, ([[-0.13, -0.2], [0.13, -0.2], [0.13, 0.06], [0.23, 0.0], [0.28, 0.1], [0.12, 0.21], [0.05, 0.17], [-0.05, 0.17], [-0.12, 0.21], [-0.28, 0.1], [-0.23, 0.0], [-0.13, 0.06]] as const).map(turn), CREAM);
+    for (const [r, a0, a1] of [[0.62, 0.25, 0.9], [0.5, -0.5, 0.05]] as const) for (let i = 0; i < 6; i++) { const at = (k: number, q: number): V3 => { const a = a0 + ((a1 - a0) * k) / 6; return [X + 0.3 + Math.cos(a) * q, Y + 0.1 + Math.sin(a) * q, 0.008]; }; s.quad(at(i, r - 0.014), at(i, r + 0.014), at(i + 1, r + 0.014), at(i + 1, r - 0.014), CREAM, { normal: [0, 0, 1] }); }
+    // and where it has come off
+    [[-0.3, -0.28, 0.09], [0.22, -0.12, 0.07], [0.42, -0.34, 0.06], [-0.08, 0.13, 0.045], [0.8, 0.5, 0.05], [-0.45, -0.02, 0.05]].forEach(([x, y, r], i) => patch(s, X + x!, Y + y!, 0.0135, round(r!, 7, i + 90, 0.6), i % 2 ? BARE : LIME[0]!));
+  });
+}
 export function homes(s: Shape): void { FRONTS.forEach((f, i) => s.at(f.at, f.turn, () => front(s, f, i))); }

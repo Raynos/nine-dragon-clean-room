@@ -2,6 +2,7 @@
 // and the windows in lamps.ts, what was left behind in left.ts.
 import type * as THREE from 'three/webgpu';
 import type { Extra, Game } from '../../../pages/one/types';
+import { lines } from '../../look/light/lines';
 import { fieldOf, type Lamp } from '../../foes/field';
 import { away, type Asked, type Looks } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
@@ -14,18 +15,21 @@ import { CARRY, WATCHMAN } from './people';
 import { zone } from './zone';
 
 /** the lamp at his belt: so far out to his left, forward, and so high (m) */
-const HIP = { aside: 0.3, ahead: 0.12, up: 1.02 } as const;
+const HIP = { aside: 0.3, ahead: 0.12, up: 1.02 } as const, /** beside somebody's lamp he shades his own to this much; so near it, and so far off it has all its light (m) */ SHADED = { much: 0.35, near: 3, far: 7 } as const;
 /** the lanterns from this one on are the walkers' (people.ts, CARRY); so long a lamp of the thieves stays out once their breaker has struck it, unless he stands by it himself (src/foes/field.ts) */
-const WALKERS = DOWN.length + 1, /** the one on the ground in the eighth bay */ BAY = DOWN.findIndex(([n]) => n === 8) + 1;
+const OTHERS = DOWN.map((_, i) => i + 1).filter((k) => !(THEIRS as readonly number[]).includes(k)), WALKERS = DOWN.length + 1, /** the one on the ground in the eighth bay */ BAY = DOWN.findIndex(([n]) => n === 8) + 1;
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const { prints: _, ...drawn } = await shapesOf(card.id, { phone }); if (typeof document === 'undefined') return { ...drawn, zone };
-  const lights = new Lights(), things: THREE.Object3D[] = [lights.group, river(), ...await left(lights)]; let him: Game | null = null, theirs: Lamp[] = [], where: 'hand' | 'down' | 'out' = 'hand'; const [his] = lights.lanterns; lights.lanterns[WALKERS + CARRY.indexOf(WATCHMAN)]!.bare = true;
+  const lights = new Lights(), things: THREE.Object3D[] = [lights.group, river(), ...await left(lights)]; let him: Game | null = null, theirs: Lamp[] = [], where: 'hand' | 'down' | 'out' = 'hand', shade = 1; const [his] = lights.lanterns; lights.lanterns[WALKERS + CARRY.indexOf(WATCHMAN)]!.bare = true;
   const carried = (game: Game): void => { const at = lampsOf(game.scene); CARRY.forEach((id, i) => { const l = lights.lanterns[WALKERS + i], p = at.get(`${card.id}/${id}`); if (!l) return; if (p) l.hold(p.x, p.y, p.z); else if (l.way !== 'out') l.out(); }); };
   return {
-    ...drawn, things, zone, lamps: lights.lamps,
+    ...drawn, look: { ...drawn.look, damp: lines(lights.lamps.slice(1, WALKERS).map((l) => ({ ...l, power: l.power * 2.2, wide: 0.22 }))) }, things, zone, lamps: lights.lamps,
     draw(dt) { if (him && his) { const { pos, facing } = him.hero, s = Math.sin(facing), c = Math.cos(facing);
       // (picked up again it goes out for one picture, or the wide light would stay where it stood)
-      if (where === 'out' || (where === 'hand' && his.told === 'ground')) his.out(); else if (where === 'down') his.stands(pos.x + c * HIP.aside + s * 0.35, pos.y, pos.z - s * HIP.aside + c * 0.35); else his.hold(pos.x + c * HIP.aside + s * HIP.ahead, pos.y + HIP.up, pos.z - s * HIP.aside + c * HIP.ahead); carried(him); } lights.draw(dt); },
+      if (where === 'out' || (where === 'hand' && his.told === 'ground')) his.out(); else if (where === 'down') his.stands(pos.x + c * HIP.aside + s * 0.35, pos.y, pos.z - s * HIP.aside + c * 0.35); else {
+        const d = Math.min(...OTHERS.map((k) => { const { x, y, z } = lights.lanterns[k]!.at; return Math.hypot(x - pos.x, (y - pos.y) * 2, z - pos.z); })), to = Math.min(1, Math.max(SHADED.much, SHADED.much + ((1 - SHADED.much) * (d - SHADED.near)) / (SHADED.far - SHADED.near)));
+        shade += (to - shade) * Math.min(1, dt * 2); his.hold(pos.x + c * HIP.aside + s * HIP.ahead, pos.y + HIP.up, pos.z - s * HIP.aside + c * HIP.ahead, shade);
+      } carried(him); } lights.draw(dt); },
     carries(hands) { lights.carries(hands); },
     begin(game): Extra {
       him = game; const field = fieldOf(game.fight); theirs = THEIRS.map((n): Lamp => { const { x, y, z } = lights.lanterns[n]!.at; return { at: { x, y, z }, r: 6, lit: true }; }); let inside = false;

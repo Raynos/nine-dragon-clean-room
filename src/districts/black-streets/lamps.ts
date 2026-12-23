@@ -12,9 +12,9 @@ import { FRONTS, before, windows, type V3 } from './where';
 type N = any;
 export const WARM: V3 = [1, 0.6, 0.31];
 /** how many lamps there can be in hands or on the ground at once, and how many doors */
-export const MOST = 15, DOORS = 40;
+export const MOST = 16, DOORS = 40;
 /** what one throws: enough to read a face at 3 m and the edge of the way at 6. And a window, on the street before it */
-const POWER = 15, REACH = 11, ROOM = 7, ROOM_REACH = 7.5;
+export const POWER = 15, REACH = 11; const ROOM = 7, ROOM_REACH = 7.5;
 /** m from the handle down to the middle of the flame, and to its foot */
 const FLAME = 0.2, FOOT = 0.33;
 /** it trembles a little, each in its own time */
@@ -32,7 +32,7 @@ function tin(): Shape {
 const OVER = [...ACROSS, ...HOME_LIGHTS];
 
 export class Lantern {
-  readonly at = new THREE.Vector3(0, -50, 0); much = 0; way: 'hand' | 'ground' | 'out' = 'out'; /** only its light is ours: who holds it brings his own lantern */ bare = false; /** what the light has been told of it */ told: 'hand' | 'ground' | 'out' = 'out'; /** and how bright, for the wide light */ wide = 1;
+  readonly at = new THREE.Vector3(0, -50, 0); much = 0; way: 'hand' | 'ground' | 'out' = 'out'; /** only its light is ours: who holds it brings his own lantern */ bare = false; /** burns gas of its own, cold and blue */ cold = false; /** what the light has been told of it */ told: 'hand' | 'ground' | 'out' = 'out'; /** and how bright, for the wide light */ wide = 1;
   /** it is in somebody's hand, which is here (the city's metres) */
   hold(x: number, y: number, z: number, much = 1): void { this.at.set(x, y, z); this.much = much; this.way = 'hand'; }
   /** somebody put it down: its foot is here */
@@ -42,13 +42,13 @@ export class Lantern {
 
 export class Lights {
   readonly group = new THREE.Group(); readonly lamps: Lamp[] = []; readonly lanterns: readonly Lantern[] = Array.from({ length: MOST }, () => new Lantern());
-  private readonly glass: THREE.InstancedMesh; private readonly body: THREE.InstancedMesh; private readonly panes: THREE.InstancedMesh; private readonly level: THREE.InstancedBufferAttribute; private readonly lit: THREE.InstancedBufferAttribute;
+  private readonly glass: THREE.InstancedMesh; private readonly body: THREE.InstancedMesh; private readonly panes: THREE.InstancedMesh; private readonly level: THREE.InstancedBufferAttribute; private readonly cold: THREE.InstancedBufferAttribute; private readonly lit: THREE.InstancedBufferAttribute;
   /** by door, 0 to 1: how it burns, and what it is on the way to; and those on the way */
   private readonly now = new Float32Array(DOORS); private readonly to = new Float32Array(DOORS); private readonly fresh = new Set<number>(); private t = 0; private readonly m = new THREE.Matrix4();
   constructor() {
     const { group } = this, many = (n: number): THREE.InstancedBufferAttribute => { const a = new THREE.InstancedBufferAttribute(new Float32Array(n), 1); a.setUsage(THREE.DynamicDrawUsage); return a; }, on: N = attribute('level', 'float');
-    const look = new THREE.CylinderGeometry(0.036, 0.04, 0.115, 10, 1, true); look.translate(0, -FLAME, 0); look.setAttribute('level', (this.level = many(MOST)));
-    const glow = new THREE.MeshBasicNodeMaterial(); glow.colorNode = vec3(1, 0.56, 0.2).mul(on.mul(8)); glow.name = 'Lantern glass'; this.glass = new THREE.InstancedMesh(look, glow, MOST);
+    const look = new THREE.CylinderGeometry(0.036, 0.04, 0.115, 10, 1, true); look.translate(0, -FLAME, 0); look.setAttribute('level', (this.level = many(MOST))); look.setAttribute('cold', (this.cold = many(MOST)));
+    const glow = new THREE.MeshBasicNodeMaterial(); glow.colorNode = mix(vec3(1, 0.56, 0.2), vec3(0.24, 0.72, 0.9), attribute('cold', 'float') as N).mul(on.mul(8)); glow.name = 'Lantern glass'; this.glass = new THREE.InstancedMesh(look, glow, MOST);
     // (it is lit from within itself, which no lamp in it can do: a little glow of its own)
     const metal = new THREE.MeshStandardNodeMaterial({ roughness: 0.5, metalness: 0.4 }); metal.color.setRGB(0.2, 0.15, 0.09); metal.emissive.setRGB(0.02, 0.01, 0.004); metal.name = 'Lantern tin'; this.body = new THREE.InstancedMesh(tin().build(), metal, MOST);
     for (const m of [this.glass, this.body]) { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); group.add(m); }
@@ -74,7 +74,7 @@ export class Lights {
   private window(i: number): number { return this.now[i]! * (0.96 + 0.04 * Math.sin(this.t * 5.1 + i * 1.7)); }
   draw(dt: number): void {
     this.t += dt; const { m, lanterns, level, lit } = this;
-    lanterns.forEach((l, i) => { const k = l.way === 'out' || l.bare ? 0 : 1; level.array[i] = k * l.much * flame(this.t, i); m.makeScale(k, k, k).setPosition(l.at); this.glass.setMatrixAt(i, m); this.body.setMatrixAt(i, m); }); level.needsUpdate = this.glass.instanceMatrix.needsUpdate = this.body.instanceMatrix.needsUpdate = true;
+    lanterns.forEach((l, i) => { const k = l.way === 'out' || l.bare ? 0 : 1; level.array[i] = k * l.much * flame(this.t, i); this.cold.array[i] = l.cold ? 1 : 0; m.makeScale(k, k, k).setPosition(l.at); this.glass.setMatrixAt(i, m); this.body.setMatrixAt(i, m); }); level.needsUpdate = this.cold.needsUpdate = this.glass.instanceMatrix.needsUpdate = this.body.instanceMatrix.needsUpdate = true;
     for (const i of this.fresh) { const a = this.now[i]!, b = this.to[i]!; this.now[i] = b > a ? Math.min(b, a + dt / 0.9) : Math.max(b, a - dt / 0.3); }
     for (let i = 0; i < DOORS; i++) { const v = this.window(i); lit.array[i * 2] = v; lit.array[i * 2 + 1] = v * 0.62; } lit.needsUpdate = true;
     if (this.reply >= 0) { this.reply += dt; for (let i = 0; i < ACROSS.length; i++) this.far.array[i] = Math.min(1, Math.max(0, this.reply - 2.5 - i * 1.4)) * (0.95 + 0.05 * Math.sin(this.t * 4.7 + i * 2.3)); this.far.needsUpdate = true; }

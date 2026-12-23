@@ -21,6 +21,11 @@ export default [
     await w.again('among the homes'); await lights(w, [-48.66, 123.6], 4);
   }],
   ['finds', 60, async (w) => { for (const [what, x, z, facing] of [['satchel', -49.14, 114.32, 1.69], ['cane case', -58.09, 150.68, 1.18], ['iron chest', -56.32, 87.65, 1.9]]) await w.find([x, Y, z], facing, what); }],
+  // (the back corner at the end of every bay: paving was drawn there and no floor lay under it)
+  ['corners', 60, async (w) => {
+    let held = true; for (const [i, [x, z]] of [[-56.15, 89.08], [-53.46, 96.85], [-50.97, 105.41], [-49.22, 114.53], [-49.96, 124.09], [-50.99, 133.66], [-53.73, 142.85], [-58.11, 151]].entries()) { await w.put([x, Y, z], 0, 1200); const v = await w.is(); held = w.check(`he stands at the end of bay ${i + 5}`, Math.abs(v.y - Y) < .3, w.text(v)) && held; }
+    return held;
+  }],
   ['leaps', 60, async (w) => {
     for (const [what, x, z, facing] of [['the first deck', -58.27, 94.61, -1.26], ['the landing at the eighth arch', -52.28, 108.14, -1.45], ['the railing of the eighth bay', -51.34, 112.76, -1.45], ['the second deck', -55.94, 130.91, -1.72], ['the landing at the twelfth arch', -57.74, 144.02, -1.96], ['the upper end', -56.2, 87, w.NORTH], ['the lower end', -60.6, 149.6, -0.4]]) await w.leaps(what, [x, Y, z], facing, 17.4);
   }],

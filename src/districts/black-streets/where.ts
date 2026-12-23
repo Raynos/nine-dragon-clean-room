@@ -27,6 +27,8 @@ export function sections({ from, to, out }: (typeof DECKS)[number]): { a: V3; b:
   return cuts.slice(1).map(([b, c], i) => ({ a: cuts[i]![0]!, b: b!, c: c!, d: cuts[i]![1]! }));
 }
 /** where the street has its open edge, and a railing: from an arch and x to an arch and x. Along a stairwell too: its wall stands 0.7 m off, and he would fall between them. Only the landings (WAYS_IN) are open */
+/** a wooden box between the trader's table and the door to its right: arch, x, z */
+export const CRATE = [10, 5.72, -3.35] as const;
 export const RAILS = [[[4, 3], [5, 3]], [[7, 5], [8, -0.95]], [[8, 0.7], [9, 0.5]], [[11, 3], [12, -0.8]], [[12, 0.75], [13, 2]]] as const, WAYS_IN = [[8, -0.95, 0.7], [12, -0.8, 0.75]] as const;
 /** Iron gates, locked: across both ends of this first street, from its back wall to its edge, and before the two landings. The streets behind them are not
  *  made yet. Each a line, from and to: arch, x, z */
