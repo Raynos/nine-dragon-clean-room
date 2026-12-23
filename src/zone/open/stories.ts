@@ -12,7 +12,7 @@ const files = import.meta.glob<{ story: Story }>('../../one/stories/*/*.ts');
 /** also those that nobody has played through yet (Story.untried) */ const ALL = /[?&]stories=all\b/.test(globalThis.location?.search ?? '');
 /** people speak of a story while he is so near one of its places (m); and so often it is asked who passes and what they say (s) */ const TALKED = 45, ASKS = 0.25;
 export default {
-  id: 'stories',
+  id: 'stories', beside: 'whole',
   async begin(o) {
     const mine = Object.entries(files).filter(([path]) => path.split('/').at(-2) === o.place), runs: Run[] = [], { quests } = o.visit; let said = '', over = false;
     const later: Run[] = []; let makes = false, wait = 0; const without = (path: string, e: unknown): void => console.warn(`the city goes on without ${path}:`, e);

@@ -59,8 +59,9 @@ for (const n of [7, 20]) test(`after mission ${n}, everything to be had in an op
     open.enters(zone); open.tick(1 / 60); for (let i = 0; i < 20; i++) await breath(); open.tick(1 / 60); for (const m of mmo.marks) if ((m.kind === 'shop' || m.kind === 'food') && !m.id.includes('/')) things.push([m.id, { ...m.at }]);
     for (const [name, p, word] of things) { asked++; const is = await offered(p); if (is === null || (word && is !== word)) silent.push(`${card.id}: ${name} says ${is ?? 'nothing'} at ${p.x}, ${p.y}, ${p.z}, in ${whose(p, null, cards)?.id ?? 'no box'}`); }
   }
-  // (a story runs in its own district only: whoever has it to give stands there, or nobody could speak to him)
-  let givers = 0; for (const [path, get] of Object.entries(stories)) { const id = path.split('/').at(-2)!, c = CARDS.find((x) => x.id === id), { story } = await get(); if (!c?.open || !story || story.untried || /* (a street of its own, and none is left) */ story.inside === false) continue; const p = await giverOf(story); if (!p) continue; givers++; const is = whose(p, null, cards)?.id; if (is !== id) silent.push(`${id}: whoever gives ${story.quest} stands at ${p.x}, ${p.y}, ${p.z}, in ${is ?? 'no box'}`); }
+  // (a story runs in its own district and in the other parts of that one, as long as something of it is near: whoever has it to give stands there, or nobody could speak to him)
+  const whole = (id?: string): string | undefined => CARDS.find((c) => c.id === id)?.partOf ?? id;
+  let givers = 0; for (const [path, get] of Object.entries(stories)) { const id = path.split('/').at(-2)!, c = CARDS.find((x) => x.id === id), { story } = await get(); if (!c?.open || !story || story.untried || /* (a street of its own, and none is left) */ story.inside === false) continue; const p = await giverOf(story); if (!p) continue; givers++; const is = whose(p, null, cards)?.id; if (is !== id && !(whole(is) === whole(id) && new Beside().at(p, all).some((g) => g.id === id))) silent.push(`${id}: whoever gives ${story.quest} stands at ${p.x}, ${p.y}, ${p.z}, in ${is ?? 'no box'}`); }
   open.end(); console.info(`after mission ${n}: ${asked} places asked, ${givers} givers`); expect(silent).toEqual([]); expect(asked).toBeGreaterThan(60); expect(givers).toBeGreaterThan(4);
 }, 120_000);
 
@@ -76,4 +77,12 @@ test('a part that may runs for the neighbour too, keeps running over the border,
   await goes(a, [a, b]); expect(log).toEqual(['+finds b']); expect([...says]).toEqual([['a', false], ['b', true]]); expect(mmo.marks.map((m) => m.id)).toEqual(['cook', 'cook', 'b/cook']);
   await goes(b, [a, b]); expect(log).toEqual(['-gangs a', '+gangs b']); expect([...says]).toEqual([['a', true], ['b', false]]);
   await goes(null, [b]); expect(log).toEqual(['-finds a', '-gangs b']); await goes(null, []); expect(log).toEqual(['-finds b']); open.end();
+});
+
+test('a part that asks for the whole goes on in another part of the same district, and nowhere else', async () => {
+  const log: string[] = [], tales: Part = { id: 'tales', beside: 'whole', begin(o) { if (!o.inside) return; log.push(`+${o.place}`); return { end() { log.push(`-${o.place}`); } }; } };
+  const { begin } = await world(), open = await begin({}, [tales]), ground = (id: string): Ground => ({ id, name: id, levels: [1, 1], camps: [], jobs: [], rares: [] }), [door, stair, road] = [ground('red-door'), ground('stair-below-red-door'), ground('station-road')];
+  const goes = async (g: Ground, near: readonly Ground[]): Promise<void> => { log.length = 0; for (let i = 0; i < 5; i++) { open.enters(g, near); open.tick(1 / 60); await breath(); } };
+  await goes(door, [door, stair, road]); expect(log).toEqual(['+red-door', '+stair-below-red-door']); await goes(stair, [door, stair, road]); expect(log).toEqual([]);
+  await goes(road, [door, stair, road]); expect(log.sort()).toEqual(['+station-road', '-red-door', '-stair-below-red-door']); open.end();
 });

@@ -55,7 +55,7 @@ export interface Zone extends Base {
   /** places by the names the quests' goals use ({ do: 'go', at: 'red-door-steps' }): he is there when he is near */ knows(places: Readonly<Record<string, Vec>>): void;
 }
 export interface Running { /** once a tick of the game, not under a menu */ tick?(dt: number): void; /** once a picture */ draw?(dt: number): void; /** his own lens a little otherwise, while nothing is played (Playing.shot) */ readonly shot?: Playing['shot']; /** he leaves the place: what it put into the scene goes */ end?(): void }
-export interface Part { id: string; /** left out: everywhere */ places?: readonly string[]; /** It also runs for a district he is not in, once something of that one is near him (city/beside.ts): for what lies at a place and is his who stands there. Such a part keeps nothing that there is but one of, or asks `Zone.beside` */ beside?: true; begin(o: Zone): Running | void | Promise<Running | void> }
+export interface Part { id: string; /** left out: everywhere */ places?: readonly string[]; /** It also runs for a district he is not in, once something of that one is near him (city/beside.ts): for what lies at a place and is his who stands there. Such a part keeps nothing that there is but one of, or asks `Zone.beside`. `whole`: only while he is in another part of the same district (Card.partOf): it is one place to him, and a stair of it may have a card of its own */ beside?: true | 'whole'; begin(o: Zone): Running | void | Promise<Running | void> }
 
 /** who has gone so far (m) without a leap of so far (m) in one tick has come on foot. (By the time alone it was also he who stood still after a journey, until the district's files were there) */
 const FOOT = { walks: 3, step: 2 } as const;
@@ -72,7 +72,7 @@ const within = (game: Game, id: string): Game => { const marks = { ...game.marks
 export class Open {
   private readonly all: One[] = []; private now: { p: Playing; then?: (how: 'done' | 'lost') => void; /** whose offers can be pressed in it */ of: One | null; /** who asked for it */ by: One } | null = null; private changed = true; private readonly known = new Map<string, Vec>(); private held = 0; private holds: Offer | null = null;
   private constructor(private readonly base: Base) {}
-  static async begin(base: Base, parts?: readonly Part[]): Promise<Open> { /* (the city's cards as his save has them, before any part reads one) */ const { quests } = base.visit ?? {}; if (quests) (await import('./city/district')).settle((id) => quests.done(id)); const open = new Open(base); open.parts = parts ?? await partsOf(); await open.adds(base, null); return open; }
+  static async begin(base: Base, parts?: readonly Part[]): Promise<Open> { /* (the city's cards as his save has them, before any part reads one) */ const { quests } = base.visit ?? {}, { CARDS, settle } = await import('./city/district'); if (quests) settle((id) => quests.done(id)); const open = new Open(base); open.whole = (id) => CARDS.find((c) => c.id === id)?.partOf ?? id; open.parts = parts ?? await partsOf(); await open.adds(base, null); return open; }
   private parts: readonly Part[] = []; /** ms until each part had begun: the cover waits for all of them */ readonly took: Record<string, number> = {};
   private async adds(base: Base, of: Ground | null): Promise<void> {
     for (const part of this.parts.filter((p) => !p.places || p.places.includes(base.place))) {
@@ -82,7 +82,8 @@ export class Open {
     }
   }
   private inner: Ground | null = null; private want: Ground | null = null; /** those he is only near */ private next: readonly Ground[] = []; private near: readonly Ground[] = []; private ran = '';
-  private runs(part: Part, of: Ground | null): boolean { return !of || of.id === this.inner?.id || (!!part.beside && this.next.some((g) => g.id === of.id)); }
+  private runs(part: Part, of: Ground | null): boolean { return !of || of.id === this.inner?.id || (!!part.beside && this.next.some((g) => g.id === of.id) && (part.beside === true || (!!this.inner && this.whole(of.id) === this.whole(this.inner.id)))); }
+  /** the district that one is a part of (Card.partOf) */ private whole = (id: string): string => id;
   /** He has crossed into a district of the city, which has a ground of its own (its camps, contracts, finds and spots); null: he is in none. The parts begin
    *  for it with `place` = its id, beside those of the city, and end when he leaves. The same one again does nothing. While somebody fights him, or
    *  something is played, it waits: whoever he fights does not vanish at a border.

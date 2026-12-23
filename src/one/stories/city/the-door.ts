@@ -24,7 +24,7 @@ import * as L from '../../m3/landing';
 import { matAt } from '../../m3/mat';
 import { AtDoor, Doorway, onTerrace } from '../../m3/where';
 
-const ID = 'm3', PI = Math.PI, /** kept while it is played */ AMID = 'm3 amid', /** m: so far from the door he has walked away */ AWAY = 45, /** m: so near he comes before anybody is made for it */ MAKES = 60;
+const { AMID } = L, ID = 'm3', PI = Math.PI, /** m: so far from the door he has walked away */ AWAY = 45, /** m: so near he comes before anybody is made for it */ MAKES = 60;
 /** told on the stair under the terrace */ const UNDER: readonly string[] = ['one-stair', 'wardrobe', 'climb'];
 /** told at the old stair's foot, and not at the door */ const BELOW: readonly string[] = ['old-stair', 'family', 'blue-door', 'slip', 'slit', 'roar'];
 const mark = (x: number, z: number, facing: number, y = onTerrace(z)): Mark => ({ at: { x, y: y + 0.05, z }, facing });

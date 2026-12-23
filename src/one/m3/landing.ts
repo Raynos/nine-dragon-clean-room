@@ -6,6 +6,8 @@ import type { Foe } from '../../foes/foe';
 import { send } from '../../foes/kinds';
 import { Brought, Cart } from '../../kit/brought';
 import { LinesView } from '../../kit/lines-view';
+import beatPart from '../../zone/parts/beat';
+import type { Zone } from '../../zone/open';
 import { CHEST } from '../../look/terrace/stair';
 import { told, under } from './beats';
 import { beside, Folk } from './folk';
@@ -18,6 +20,12 @@ export const LANDING = new Doorway({ x: 141.14, y: 189.165, z: 19.88 }, Math.ata
 export const FLIGHT = { half: 2.71, deep: 6.58, run: 4.2, rise: 2.835, up: -1.32, down: 1.32 } as const;
 /** the ground there: the landing, the two flights, and the next landing below (the terrace above it nobody of ours walks on) */
 export const onFlight = (z: number, x: number = FLIGHT.down): number => (z <= 0 ? 0 : z > FLIGHT.run ? -FLIGHT.rise : (x < 0 ? 1 : -1) * FLIGHT.rise * z / FLIGHT.run);
+/** The flight up as one climbs it, for the two side stories told here: zero lies on the terrace, 4.8 m before its head, and +z runs down it and over the landing to the rock */
+const HEAD = 4.8; export const RUN = new Doorway(LANDING.to(FLIGHT.up, FLIGHT.rise, FLIGHT.run + HEAD), LANDING.out + PI);
+/** how high the ground is there; the landing's own is `-FLIGHT.rise` */
+export const onRun = (z: number): number => -FLIGHT.rise * Math.min(1, Math.max(0, (z - HEAD) / FLIGHT.run));
+/** in the save as long as mission 3 is being played; `amid`: it is, and those who are here for something else step aside */
+export const AMID = 'm3 amid'; export const amid = (o: Zone): boolean => !!o.visit.file.mine.get(beatPart).at[AMID];
 /** where it stands against the rock, and where she sets it down */
 export const WARDROBE = { x: -1.3, z: -6.1, yaw: 0, to: 1.5 } as const;
 const PENG = [WARDROBE.x + 1.15, -5.9, 0] as const;
