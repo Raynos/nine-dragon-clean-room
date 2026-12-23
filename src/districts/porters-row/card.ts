@@ -7,7 +7,7 @@ import { DOWN } from './plan';
 const RAD = Math.PI / 180;
 const mark = (s: number, q: number, turn: number) => { const [x, y, z] = spot(s, q); return { at: { x, y: y + .05, z }, facing: turn * RAD }; };
 export const card: Card = {
-  id: 'porters-row', partOf: 'west-market', number: 2, name: 'West Market',
+  open: true, id: 'porters-row', partOf: 'west-market', number: 2, name: 'West Market',
   box: { min: { x: -250.4, y: 240, z: 174.4 }, max: { x: -212, y: 310, z: 250.4 } },
   walk: [{ min: { x: -250, y: 247, z: 172 }, max: { x: -219.6, y: 296, z: 192 } }, { min: { x: -237, y: 247, z: 190 }, max: { x: -221.2, y: 296, z: 250.4 } }],
   ways: [
