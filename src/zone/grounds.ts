@@ -19,6 +19,7 @@ import { camp, his, holdCamps } from './street-camps';
 import type { TroubleAt } from './open/trouble';
 import type { WayOut } from './open/ways';
 import { CARDS } from './city/district';
+import { knows } from './city/known';
 import type { RaceAt } from '../life/race-posts';
 import type { RoundAt } from '../life/rivets';
 import type { BreathAt } from '../life/breaths';
@@ -39,7 +40,7 @@ export interface Job { /** once for all grounds */ id: string; name: string; tex
   /** it is something else than beating somebody: how it is done (src/zone/works.ts) */ work?: Work;
   /** One link of a chain through several districts: each is done once in a life, and offered first. `after`: the link before it, without which nobody offers it. `next`: the
    *  one after it, and `says` where that one waits: it stands on the right until he has taken it. `reward`: the last one pays a thing with a name (src/game/items.ts). `through`:
-   *  the districts it leads through: nobody begins it before all of them are open. Several in `next`: they all want the same
+   *  the districts it leads through: nobody begins it before all of them are open and he has been told of them. Several in `next`: they all want the same
    *  thing, and he decides who gets it: each names the others in `or`, and once one is done nobody offers those */ chain?: { after?: string; through?: readonly string[]; next?: string | readonly string[]; or?: readonly string[]; says?: string; reward?: string } }
 /** a contract of another kind than fighting: `of`, `counts` and `at` follow from what is to be done */
 export const workOf = (id: string, name: string, text: string, work: Work, chain?: Job['chain']): Job => ({ id, name, text, work, ...(chain ? { chain } : {}), of: stepsOf(work), counts: () => false, at: work.kind === 'bring' ? work.take.at : work.kind === 'find' ? work.at[0]! : work.kind === 'run' ? work.through[0]! : work.at });
@@ -54,7 +55,7 @@ export interface Ground {
   /** its camps keep the levels that are written here, however weak he is who comes: for a place behind a gate that warns of them */ fixed?: true;
   /** the name his contract here is kept under, for a place that shares its id with another one that has work of its own */ keeps?: string;
   id: string; name: string; levels: readonly [number, number]; camps: readonly Camp[]; /** none: a place of peace, and what he has taken on elsewhere waits for him there */ jobs: readonly Job[]; /** where work hangs out: after the first contract, which comes by itself, he chooses the next one here. Left out: they all come by themselves */ board?: Vec;
-  /** Middles of quiet ground, as round a town's shops: within ten metres nobody waits for him, and nobody follows him in */ quiet?: readonly Vec[]; /** where its smith buys and sells */ smith?: Vec;
+  /** Middles of more quiet ground: within ten metres nobody waits for him, and nobody follows him in. Its stops and counters are quiet by themselves (`quietOf`) */ quiet?: readonly Vec[]; /** where its smith buys and sells */ smith?: Vec;
   rares: readonly Rare[]; /** room for somebody in trouble (src/zone/open/trouble.ts) */ trouble?: TroubleAt; /** its ways out to other places, on foot (src/zone/open/ways.ts) */ ways?: readonly WayOut[];
   /** what there is to be found here (src/zone/open/explore.ts) */ finds?: Finds;
   /** its races over the roofs (src/zone/open/races.ts) */ races?: readonly RaceAt[]; /** its rounds: a row of rivets, the bad one found by ear (src/zone/open/rounds.ts) */ rounds?: readonly RoundAt[]; /** a bed whose machine has stopped: he breathes for whoever lies there, by hand and on the beat (src/zone/open/breaths.ts) */ breaths?: readonly BreathAt[]; /** where they play for coins (src/zone/open/tables.ts) */ tables?: readonly Gambling[];
@@ -103,6 +104,16 @@ const NEW = { below: 2, pair: 2, next: 8, apart: 1.5, most: [2, 3], steps: 12 } 
 const SOON = { level: 2, secs: 25 } as const;
 /** m: how far quiet ground goes, and how much further in he has to be before they let him go; and camps nearer to each other than that take turns */
 export const QUIET = 10; const EDGE = 1, TURNS = 7;
+/** the counters a place can have (src/zone/shops, open/food.ts), and how far from a quiet place's edge a man of a gang still stands at least */
+const COUNTERS = ['smith', 'trader', 'bench', 'cook', 'noodles', 'tea', 'tailor'] as const, CLEAR = 2.5;
+/** Where nobody follows him: what the place says itself, and by itself every travel stop and every counter. That circle is smaller where a gang, a rare, or work that is a fight has its
+ *  place near by, for on quiet ground none of them would come at him */
+export function quietOf(g: Ground): { name: string; at: Vec; r: number }[] {
+  const card = CARDS.find((c) => c.id === (g.keeps ?? g.id)), all = { ...card?.spots, ...g.spots }, t = g.trouble, way = t?.from ?? { x: 0, z: 0, yaw: 0 };
+  const theirs = [...g.camps.flatMap((c) => c.bands.flat().flatMap(({ at }) => [at, ...(c.walks ? [0.25, 0.5, 0.75, 1].map((k) => ({ x: at.x + c.walks!.by.x * k, y: at.y + c.walks!.by.y * k, z: at.z + c.walks!.by.z * k })) : [])])), ...g.rares.flatMap((x) => Object.values(x.spots)),
+    ...g.jobs.flatMap(({ work: w }) => (w?.kind === 'hold' ? [w.at, ...w.from] : [])), ...(t?.spots ?? []).map((z) => ({ x: way.x + z * Math.sin(way.yaw), y: t!.floor(z), z: way.z + z * Math.cos(way.yaw) }))];
+  return [...(g.quiet ?? []).map((at) => ({ name: 'its own', at, r: QUIET - EDGE })), ...[...Object.keys(card?.stops ?? {}), ...COUNTERS.flatMap((n) => [n, `${n}-keeper`])].flatMap((name) => { const at = all[name]?.at; if (!at) return []; const r = Math.min(QUIET - EDGE, ...theirs.map((p) => far(p, at) - CLEAR)); return r > 1 ? [{ name, at, r }] : []; })];
+}
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
 export class Grounds {
@@ -110,7 +121,7 @@ export class Grounds {
   private readonly deed = (what: string): void => { const { job } = this; if (!this.over && job?.deed === what && this.on(job)) this.counts(job, 1); };
   constructor(readonly ground: Ground, private readonly fight: Fight, private readonly visit: Visit, private readonly haul: Haul, private readonly mmo: Pick<Mmo, 'zone' | 'area' | 'marks' | 'tasks' | 'note'>, private readonly soon: () => void = () => {}) {
     haul.free = true; haul.deeds.add(this.deed); this.dens = ground.camps.map((c) => { const level = this.level(c.level, c.hard); return camp({ ...c, level, foes: this.band(c, level), unseen: true, waits: () => this.waits(c.id, c.mark, !!c.hard), ...(c.roof ? { nav: new GridNav(fight.phys, c.roof) } : {}) }); }); for (const c of ground.camps) this.empty.set(c.id, visit.city.campBack(c.id, c.respawn) > 0); for (const d of this.dens) fight.dens.add(d);
-    this.lets = holdCamps(fight, visit, this.dens, soon); this.rounds(); const { quiet } = ground; if (quiet) fight.dens.quiet = (p) => quiet.some((q) => far(p, q) < QUIET - EDGE); fight.director.apart = () => (this.fresh ? NEW.apart : 0);
+    this.lets = holdCamps(fight, visit, this.dens, soon); this.rounds(); const quiet = quietOf(ground); if (quiet.length) fight.dens.quiet = (p) => quiet.some((q) => far(p, q.at) < q.r); fight.director.apart = () => (this.fresh ? NEW.apart : 0);
     fight.dens.holds = (id) => this.fresh && fight.foes.some((f) => f.awake && f.alive && !f.yielded && f.den !== id); fight.dens.most = () => (this.fresh ? NEW.most[visit.won.camps.length ? 1 : 0] : Infinity); fight.most = PLAIN; fight.dens.steps = () => (this.fresh && !visit.won.camps.length ? NEW.steps : 0);
     fight.on((e) => { if (this.over) return; if (e.type === 'kill' && e.cause === 'lost') this.bares(e.foe); if (e.type === 'kill' && his(e)) { this.beats(e.foe); this.fell(e.foe); } if (e.type === 'hero_down') this.felled = e.tell?.foe.den ?? fight.foes.find((f) => f.awake && f.alive)?.den ?? null; });
   }
@@ -191,7 +202,7 @@ export class Grounds {
   }
   /** s until this contract hangs there again (one that would take longer than any can is from another city's clock) */
   /** a link of a chain that is behind him, or that nobody offers yet */
-  private shut({ id, chain }: Job): boolean { const { paid } = this.save; return !!chain && (id in paid || !!chain.or?.some((x) => x in paid) || !!chain.through?.some((d) => !CARDS.find((c) => c.id === d)?.open) || (!!chain.after && !(chain.after in paid))); }
+  private shut({ id, chain }: Job): boolean { const { paid } = this.save; return !!chain && (id in paid || !!chain.or?.some((x) => x in paid) || !!chain.through?.some((d) => !CARDS.find((c) => c.id === d)?.open || !knows(d, (m) => this.visit.quests.done(m))) || (!!chain.after && !(chain.after in paid))); }
   private rests(j: Job): number { if (this.shut(j)) return Infinity; const left = (this.save.paid[j.id] ?? 0) - this.visit.city.clock.now; return left > 0 && left <= AGAIN ? left : 0; }
   /** what is said where nothing is left to take. Null: there is work */
   get none(): string | null { const { ground: { jobs } } = this; if (!jobs.length || jobs.some((j) => this.on(j)) || (this.idle ? this.choices().length : jobs.some((j) => !this.rests(j)))) return null; const next = Math.min(...jobs.map((j) => this.rests(j)).filter((s) => s > 0 && s < Infinity)); return next < Infinity ? `New work in ${Math.ceil(next / 60)} min` : 'No work just now'; }
