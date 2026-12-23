@@ -16,7 +16,7 @@ export const people: People = {
     stand('heats', FORGE.x - .35, FORGE.z, SOUTH, 'pot', 'vendor', { at: at(FORGE.x - .35, FORGE.z, FORGE.y) }), stand('catches', CATCH.x - .3, CATCH.z, NORTH, 'up', 'vendor', { at: at(CATCH.x - .3, CATCH.z, CATCH.y) }),
     stand('trader-keeper', 10.3, -4.3, OUT, 'sell', 'vendor'), stand('noodles-keeper', 14.5, -4.3, OUT, 'pot', 'vendor'), stand('soup-buys', 15.2, -2.1, ROCK, 'bowl', 'customer'),
     stand('gives-work', 6.2, -1.7, OUT, 'tells', 'watcher'), stand('looks-out', 9.6, 1.95, OUT, 'rail', 'watcher'), stand('mends', 18.3, -4.5, ROCK, 'fold', 'vendor'),
-    stand('counts', 23.8, -3.9, ROCK, 'points', 'vendor'), stand('talk-1', 26.6, -1.7, SOUTH, 'tells', 'watcher'), stand('talk-2', 27.7, -1.7, NORTH, 'hears', 'watcher'), stand('old-one', 25.2, 1.9, OUT, 'behind', 'watcher'),
+    stand('counts', 23.8, -3.9, ROCK, 'points', 'vendor'), stand('talk-1', 36.4, -1.5, SOUTH, 'tells', 'watcher'), stand('talk-2', 37.5, -1.5, NORTH, 'hears', 'watcher'), stand('old-one', 25.2, 1.9, OUT, 'behind', 'watcher'),
   ],
   rounds: [
     { id: 'kegs', along: [at(33.6, .6), at(26, .7), at(19, .6), at(9, .7)] as Goes['along'], carries: 'sack', pace: .9, dry: true, stops: [{ at: 0, secs: 8 }, { at: 3, secs: 9 }] },
