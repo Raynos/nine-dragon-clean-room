@@ -31,6 +31,14 @@ export default [
       w.check(`from ${x}, ${z} into the river, and ${own ? 'left alone' : 'by keys'} he is out again`, wet.y < 63.8 && v.st === 'move' && v.y > 63.9, `${JSON.stringify(was)} wet ${JSON.stringify(wet)} after ${t.toFixed(1)} s ${JSON.stringify(v)}`);
     }
   }],
+  ['crossing', 110, async (w) => {
+    // up the steps on the quay, over the southern bridge, down on the far bank as far as its shutter, and the same way back
+    await well(w); const goes = async (what, way, y) => { let r = { d: 0 }; for (const [x, z] of way) { r = await w.e.walk(x, z, 0.6, 14, { flat: true }); if (r.d > 1.3) break; } const v = await w.is(); w.check(what, r.d < 1.3 && Math.abs(v.y - y) < 0.4, w.text(v)); };
+    await w.put([-61.4, 64.1, -70.6], w.NORTH, 1200); await goes('up the steps on to the bridge', [[-61, -73], [-59.2, -80.6]], 67.8); await goes('over it', [[-50, -82], [-41.2, -82]], 67.8); await goes('down to the far bank', [[-41.15, -80], [-41.15, -73.6]], 64);
+    const p = await w.is(); await w.e.walk(-41.6, -66, 0.6, 4, { flat: true }); const q = await w.is(); w.check('the shutter there holds him', q.z < -71.3, `${w.text(p)} then ${w.text(q)}`);
+    await goes('up again and over', [[-41.15, -73.2], [-41.15, -80.6], [-50, -82], [-59, -82]], 67.8); await goes('and down to the quay', [[-59.2, -80.4], [-61.2, -72.2]], 64);
+    for (const [what, at, to] of [['the southern parapet', [-50, 67.9, -81], w.SOUTH], ['the northern parapet', [-50, 67.9, -83], w.NORTH], ['the far end', [-40.8, 67.9, -82], w.EAST]]) await w.leaps(what, at, to, 63);
+  }],
   ['dice', 110, async (w) => {
     // (he sits down, plays once and gets up; then he sits down again and opens the pause menu first. Both times he has to walk away by himself)
     const table = () => w.p.evaluate(() => document.body.innerText.includes('Get up')), walks = async (how) => { const a = await w.is(); await w.p.keyboard.down('KeyS'); await w.wait(1200); await w.p.keyboard.up('KeyS'); const b = await w.is(); w.check(`${how} he walks away from the table`, Math.hypot(a.x - b.x, a.z - b.z) > 1, `${w.text(a)}, then ${w.text(b)}`); };

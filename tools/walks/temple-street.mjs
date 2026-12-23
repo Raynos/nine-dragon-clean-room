@@ -10,6 +10,8 @@ const own = (v) => ({ q: (v.x + 119) * C - v.z * S, s: (v.x + 119) * S + v.z * C
 /** on foot, by the keys, from one place to the next */
 const goes = async (w, way) => { for (const [q, s] of way) { const [x, , z] = at(q, s); await w.e.walk(x, z, 0.8, 14); const v = await w.is(); if (!w.check(`on foot to q ${q}, s ${s}`, Math.hypot(v.x - x, v.z - z) < 1.3 && v.hp > 0, say(v))) return false; } return true; };
 
+/** away from everybody, until he has got his health back (as a player waits, or eats) */
+const rests = async (w) => { await w.put(at(-2, 9), face(180), 1000); const v = await w.until((q) => q.hp >= 250, 45); w.say('   he has rested:', w.text(v)); };
 /** who stands there of a gang, each with his place in the street and how he is; and who fell, and of what */
 const tells = async (w, den, when) => {
   const all = await w.p.evaluate((den) => {
@@ -21,10 +23,10 @@ const tells = async (w, den, when) => {
 export default [
   ['arrive', 150, async (w) => { await w.open(); await tells(w, 'temple-street.robbers', 'before he leaves'); await w.arrives('temple-street/stop'); for (let i = 0; i < 3; i++) { await tells(w, 'temple-street.robbers', 'at the stop'); await w.wait(700); } }],
   ['trade', 25, (w) => w.counter(at(-2.85, 6.5), face(-90), 'gold beater\'s')],
-  ['gang', 120, async (w) => { const den = 'temple-street.robbers'; await tells(w, den, 'from the trader'); await w.put(at(-3, 25.4), face(0), 300); for (let i = 0; i < 4; i++) { await tells(w, den, `after ${i} s`); await w.wait(1000); } await w.gang(den, at(-3, 25.4), face(0), { men: 3 }); }],
+  ['gang', 120, async (w) => { const den = 'temple-street.robbers'; await tells(w, den, 'from the trader'); await w.put(at(-3, 25.4), face(0), 300); for (let i = 0; i < 4; i++) { await tells(w, den, `after ${i} s`); await w.wait(1000); } await w.gang(den, at(-3, 25.4), face(0), { men: 3 }); /* (while they lie there: nobody opens it with one of them after him) */ await w.find(at(-8.9, 31.2), face(-90), 'satchel behind the burner'); }],
   ['tea', 25, (w) => w.counter(at(-6.05, 3.4), face(0), 'tea table')],
-  ['thieves', 120, (w) => w.gang('temple-street.coffins', at(-2.6, 42.6), face(0), { men: 3, pays: false })],
-  ['patrol', 120, async (w) => { await w.put(at(2, -4), face(180)); await goes(w, [[2.8, -8]]); await w.gang('temple-street.papers', at(2.6, -8.4), face(180), { men: 3, pays: false }); }],
+  ['thieves', 170, async (w) => { await rests(w); await w.gang('temple-street.coffins', at(-2.6, 42.6), face(0), { men: 3, pays: false }); }],
+  ['patrol', 170, async (w) => { await rests(w); await w.put(at(2, -4), face(180)); await goes(w, [[2.8, -8]]); await w.gang('temple-street.papers', at(2.6, -8.4), face(180), { men: 3, pays: false }); await w.find(at(-2, -12.4), face(-90), 'satchel by the bamboo'); }],
   ['ledge', 90, async (w) => {
     await w.put(at(-2.6, 7), face(180)); await goes(w, [[-3.6, 3], [2.8, -1.5], [3, -9], [2.4, -14], [2.4, -27.6]]);
     // (nobody comes through the shutter)
@@ -37,7 +39,7 @@ export default [
     await w.key('KeyE'); await w.wait(2500); w.say('   it says:', await w.words(400)); await w.wait(9000); v = await w.is(); w.check('he has looked out, and it counts', v.xp > v0.xp || v.level > v0.level, `xp ${v0.xp} to ${v.xp}`);
   }],
   ['finds', 110, async (w) => {
-    for (const [q, s, turn, what] of [[-8.9, 31.2, -90, 'satchel behind the burner'], [-2, -12.4, -90, 'satchel by the bamboo'], [-9.3, 12.9, -90, 'box in the ash'], [-7.3, 10.9, 180, 'parcels behind the gifts'], [-7.2, 44.4, -90, 'case between the shops']]) await w.find(at(q, s), face(turn), what);
+    for (const [q, s, turn, what] of [[-9.3, 12.9, -90, 'box in the ash'], [-7.3, 10.9, 180, 'parcels behind the gifts'], [-7.2, 44.4, -90, 'case between the shops']]) await w.find(at(q, s), face(turn), what);
   }],
   ['loft', 60, async (w) => {
     const up = async (from, run) => { await w.put(at(from, -12), face(-90), 700); await w.p.keyboard.down('KeyW'); await w.wait(run); await w.p.keyboard.down('Space'); await w.wait(400); await w.p.keyboard.up('Space'); await w.wait(1100); await w.p.keyboard.up('KeyW'); await w.wait(900); return w.is(); };
