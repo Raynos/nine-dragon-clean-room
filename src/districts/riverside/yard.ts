@@ -1,6 +1,7 @@
 // The yard at the southern end of the quay, under the end wall (end-wall.ts): between two bare house walls and the river, where nobody sells anything. The stair to
 // the homes over the arcade begins here, a noodle cart stands under its boards, somebody has hung out sheets. From its corner the way goes on along the bank to the public stair.
 import type { BoxCol } from '../../core/physics';
+import type { Solid } from '../../core/place';
 import { doorway } from '../../look/doors/doors';
 import { WARM, lantern } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
@@ -14,7 +15,7 @@ const RAD = 180 / Math.PI, Y = STREET + 0.03;
 /** where the quay's own paving ends, the southern wall, and the end of the lane: from there on the ground belongs to the public stair */
 const FROM = -71.4, WALL = -61.2, END = -45;
 /** the western edge of the ground at `z`: the rock's foot, and past the southern wall's end the lane */
-const west = (z: number): number => (z < WALL ? -82.4 + (z - FROM) * 0.12 : -74.2), east = (z: number): number => by(z, BANK + 0.12).x;
+const west = (z: number): number => (z < WALL ? -82.4 + (z - FROM) * 0.12 : -74.2), /* (the river slants: `by` goes across it and so along z as well. Sought is the bank at this very z) */ east = (z: number): number => { let at = z; for (let i = 0; i < 6; i++) at += z - by(at, BANK + 0.12).z; return by(at, BANK + 0.12).x; };
 const IRON: Paint = { scan: 'metal-flaking', tint: [0.42, 0.4, 0.38], grime: 0.8, wet: 0.5 }, WOOD: Paint = { scan: 'wood-dark', tint: [1.1, 0.78, 0.52], grime: 0.6, wet: 0.2 }, BOARD: Paint = { scan: 'wood-planks', tint: [1.05, 0.72, 0.48], grime: 0.6, wet: 0.2 }, STONE: Paint = { scan: 'concrete-stained', tint: [0.95, 0.88, 0.76], grime: 0.8, wet: 0.5 }, STEEL: Paint = { scan: 'plain', tint: [0.4, 0.41, 0.42], metal: 1, wet: 0.6, grime: 0.4 };
 const plain = (r: number, g: number, b: number, wet = 0.2): Paint => ({ scan: 'plain', tint: [r, g, b], wet, grime: 0.5 });
 
@@ -63,6 +64,10 @@ export function yard(s: Shape): void {
   for (let z = -68.5; z < END; z += 3) { const a = by(z, BANK + 0.2), b = by(z + 3, BANK + 0.2); s.tube([[a.x, STREET + 0.1, a.z], [a.x, STREET + 0.78, a.z]], 0.075, IRON, 9, true); if (z + 3 < END) s.tube(Array.from({ length: 8 }, (_, i): V3 => { const t = i / 7; return [a.x + (b.x - a.x) * t, STREET + 0.7 - 0.8 * t * (1 - t), a.z + (b.z - a.z) * t]; }), 0.02, IRON, 5); }
   // one more lamp half way down the lane
   { const p = by(-53, BANK + 1), f = over(-53) * RAD + 180; s.at([p.x, STREET, p.z], f, () => { s.tube([[0, 0, 0], [0, 3.4, 0], [0, 3.65, 0.25], [0, 3.65, 1]], 0.045, IRON, 8); s.at([0, 3.5, 0.95], 0, () => lantern(s, { size: 0.2, colour: WARM })); s.lamp({ at: [0, 3.05, 0.95], colour: WARM, power: 34, reach: 14, kind: 'lamp' }); }); }
+}
+/** The paving's last metre to the river and the kerb: the city's own ground ends short of them, and he would fall through what is drawn */
+export function yardFloor(): Solid[] {
+  return Array.from({ length: Math.ceil((END - FROM + 4.5) / 1.5) }, (_, i): Solid => { const z = FROM - 0.5 + i * 1.5, p = by(z, BANK + 0.7), a = over(z) / 2; return { tone: 'floor', x: p.x, y: STREET - 0.4, z: p.z, hx: 0.86, hy: 0.4, hz: 1, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; });
 }
 /** the cart, the trough and the two masts; the kerb is low enough to step on */
 export const yardBlocks = (): (Omit<BoxCol, 'rot'> & { yaw: number })[] => { const p = by(-53, BANK + 1); return [{ x: CART.x, y: STREET + 0.75, z: CART.z, hx: 1, hy: 0.75, hz: 0.45, yaw: TURN / RAD }, { x: WATER.x, y: STREET + 0.27, z: WATER.z, hx: 0.6, hy: 0.27, hz: 0.3, yaw: 82 / RAD }, { x: MAST.x, y: STREET + 1.5, z: MAST.z, hx: 0.13, hy: 1.5, hz: 0.13, yaw: 0 }, { x: p.x, y: STREET + 1.5, z: p.z, hx: 0.08, hy: 1.5, hz: 0.08, yaw: 0 }]; };

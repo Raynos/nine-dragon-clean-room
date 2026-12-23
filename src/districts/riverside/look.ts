@@ -22,7 +22,7 @@ import { trade, tradeBlocks } from './trade';
 import { Heard, siren, type Siren } from './siren';
 import { level, warns } from './tide';
 import { BANK, by, over } from './where';
-import { yard, yardBlocks, yardPaving } from './yard';
+import { yard, yardBlocks, yardFloor, yardPaving } from './yard';
 import { zone } from './zone';
 
 /** s of play in an hour of the city */
@@ -40,7 +40,7 @@ export async function load({ phone }: Asked): Promise<Looks> {
   // (the boatman goes up and down with his boat, which nobody of the crowd can)
   const man: Live = { who: { id: 'riverside/boatman', role: 'sitter', voice: 'tiles', seed: 611, pace: 0, stops: [], walks: [] }, pos: at.man, vel: { x: 0, y: 0, z: 0 }, facing: over(-93.2) + 2.5, doing: 'sit', seat: 0.3, look: null, far: 0, idle: true, act: null, job: null, pose: null, holds: [], wears: { coat: [0.16, 0.09, 0.05], trim: [0.08, 0.05, 0.03], legs: [0.03, 0.035, 0.045] } };
   const draw = (dt: number): void => { t += dt; hour = (hour + dt / HOUR) % 24; const y = level(held ?? hour); river.set(y); at.draw(t, y); dial.set(held ?? hour); }; draw(0);
-  return { look: { ...street.look, shapes, movers: at.strings, damp }, things: [...street.things, ...put, ...far, river.mesh, at.group, dial.group], lamps, solids: [...street.solids, ...own], ground: { solids: [...solids(), ...flight(), ...endSolids().map((b): Solid => ({ tone: 'wall', ...b })), ...own.map(({ yaw, ...b }): Solid => ({ tone: 'wall', ...b, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }))] }, zone: { ...zone, spots: { ...card.spots } }, draw, end: () => river.end(),
+  return { look: { ...street.look, shapes, movers: at.strings, damp }, things: [...street.things, ...put, ...far, river.mesh, at.group, dial.group], lamps, solids: [...street.solids, ...own], ground: { solids: [...solids(), ...yardFloor(), ...flight(), ...endSolids().map((b): Solid => ({ tone: 'wall', ...b })), ...own.map(({ yaw, ...b }): Solid => ({ tone: 'wall', ...b, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }))] }, zone: { ...zone, spots: { ...card.spots } }, draw, end: () => river.end(),
     // (there is no sound before his first tap or key, so it is asked for when it is needed)
     begin(game) { let horn: Siren | null = null; const heard = new Heard(), gone = brings(game.scene, { on: card.id, box: card.box, now: () => [man] }); return { draw() { const times = heard.next(warns(held ?? hour)); if (!times) return; const to = Sounds.now?.audio.into('ambience'); if (to) (horn ??= siren(to.ctx, to.to)).calls(times, game.hero.pos); }, stop() { gone(); horn?.stop(); horn = null; } }; },
     // for whoever builds here: the river as it stands at an hour, or let go again
