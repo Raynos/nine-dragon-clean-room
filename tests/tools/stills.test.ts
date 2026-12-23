@@ -51,7 +51,8 @@ test('serves whoever has waited longest, and at every second opening those the l
   expect([order(0), order(1)]).toEqual(['yzx', 'xyz']);
 });
 test('calls a second browser at four wishes, and more only while there is memory', () => {
-  expect([helps(0, 1, 0, 9), helps(1, 3, 100, 0), helps(1, 4, 0, 9), helps(2, 7, 90, 1), helps(2, 8, 90, 1), helps(2, 8, 50, 1), helps(2, 8, 90, 9), helps(3, 15, 90, 11), helps(3, 15, 90, 13), helps(3, 15, 90, 13, true), helps(3, 15, 90, 17, true), helps(2, 15, 60, 7), helps(2, 15, 60, 7, true), helps(2, 15, 57, 7, true)]).toEqual([true, false, true, false, true, false, false, true, false, true, false, false, true, false]);
+  expect([helps(0, 1, 0, 9), helps(1, 3, 100, 0), helps(1, 4, 0, 9), helps(2, 7, 90, 1), helps(2, 8, 90, 1), helps(2, 8, 50, 1), helps(2, 8, 90, 11), helps(2, 8, 90, 13), helps(3, 15, 90, 11), helps(3, 15, 90, 13), helps(3, 15, 90, 13, true), helps(3, 15, 90, 17, true)]).toEqual([true, false, true, false, true, false, true, false, true, false, true, false]);
+  expect([helps(2, 15, 59, 7), helps(2, 15, 60, 7), helps(2, 15, 57, 7, true), helps(2, 15, 55, 7, true), helps(3, 15, 63, 7), helps(3, 15, 64, 7), helps(3, 15, 60, 7, true), helps(3, 15, 58, 7, true)], 'the third begins at 60 % free, the fourth at 64').toEqual([false, true, true, false, false, true, true, false]);
 });
 test('goes on in the open page only for the same helper and city page, and only if the wish says where he stands', () => {
   const of = (page: string, ...more: string[]) => wish('a', `page=${page}`, ...more, 'shot=/x/scratchpad/hum/a.png'), last = { ok: true, who: 'hum', view: '1280x720', url: addressOf('/one/?city=city') }, put = "js=one.game.put('a/b')";
