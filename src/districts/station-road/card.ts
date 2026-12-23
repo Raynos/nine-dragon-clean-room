@@ -20,7 +20,7 @@ export const card: Card = {
     { at: { x: 199.99, y: 254.17, z: 17.05 }, facing: 0, wide: 1.9, high: 2.7, over: 4, to: 'station-road-platform' },
     // (the outside stair to the upper gallery beside the shops, which is bare too)
     { at: { x: 197.15, y: 250.12, z: 42.1 }, facing: -0.855, wide: 1.6, high: 2.7, over: 1.1, to: 'station-road-gallery' }],
-  spots: { /** before the station's doorway: whoever comes by train stands here, the travel post at his right hand */ travel: spot(186, 250.22, 12.9, 1.57), /** he gets up here when he was beaten: on the open road before the station, 4 m free all round, 30 m from the nearest gang */ rise: spot(180.18, 250.12, 14.58, -2.69), road: spot(186, 250.12, 31, Math.PI), 'under-the-line': spot(171, 250.12, -2, 0), 'arch-end': spot(144, 250.12, -44, 0.8), 'south-end': spot(195, 250.12, 57, Math.PI),
+  spots: { /** before the station's doorway: whoever comes by train stands here, the travel post at his right hand, and looks over the road to the towers */ travel: spot(186, 250.22, 12.9, -.785), /** he gets up here when he was beaten: on the open road before the station, 4 m free all round, 30 m from the nearest gang */ rise: spot(180.18, 250.12, 14.58, -2.69), road: spot(186, 250.12, 31, Math.PI), 'under-the-line': spot(171, 250.12, -2, 0), 'arch-end': spot(144, 250.12, -44, 0.8), 'south-end': spot(195, 250.12, 57, Math.PI),
     // Tsang's hall under the road (hall.ts): he in the ring, who comes in, the rope where the sword hangs, his brother by the door
     'tsang': spot(185.5, 244.1, 26.2, -2.75), 'tsang-in': spot(184.67, 243.8, 22.31, 0.29), 'tsang-rope': spot(186.6, 244.1, 23.62, -2.75), 'tsang-brother': spot(188.25, 243.8, 24.29, -1.18),
   },

@@ -34,7 +34,7 @@ export function plates(wet: Shape, from = DRAWN, to = TO + .4): void {
   }
   // the light that comes up through them lies on the plates to each side, and fades within 1.1 m
   for (const q of GRATES) for (const k of [-1, 1]) for (let x = from; x < to - .4; x += 2.4) {
-    const x1 = Math.min(to, x + 2.4), ids = [.38, .74, 1.5].map((o, i) => [x, x1].map((at) => { const l = fromBelow(at) * dim(x) * [.34, .13, 0][i]!; return wet.point(spot(at, q + k * o, .0165), [0, 1, 0], at, q + k * o, { ...PLATE, tint: paint(x, i), wet: .6, grime: .5, glow: l }); }));
+    const x1 = Math.min(to, x + 2.4), ids = [.38, .74, 1.5].map((o, i) => [x, x1].map((at) => { const l = fromBelow(at) * dim(x) * [.22, .08, 0][i]!; return wet.point(spot(at, q + k * o, .0165), [0, 1, 0], at, q + k * o, { ...PLATE, tint: paint(x, i), wet: .6, grime: .5, glow: l }); }));
     for (let i = 0; i < 2; i++) { const [a, b] = ids[i]!, [c, d] = ids[i + 1]!; if (k > 0) { wet.tri(a!, c!, d!); wet.tri(a!, d!, b!); } else { wet.tri(a!, d!, c!); wet.tri(a!, b!, d!); } }
   }
 }
@@ -42,7 +42,7 @@ export function plates(wet: Shape, from = DRAWN, to = TO + .4): void {
 const BLUE = [[-46.4, 3.05], [-43.2, 3.05], [-39.6, 3.05], [-46, -3.05], [19, 3.05], [22, -3.05], [26, 3.05]] as const;
 export function bars(s: Shape, from = DRAWN, to = TO + .4, blue: readonly (readonly [number, number])[] = BLUE): void {
   // and on whatever stands beside them: the furniture in the gap, and where the blades have settled
-  for (const [x, q] of blue) s.lamp({ at: spot(x, q, .3), colour: [.2, .72, 1], power: 13, reach: 3.4, kind: 'sign' });
+  for (const [x, q] of blue) s.lamp({ at: spot(x, q, .3), colour: [.2, .72, 1], power: 8, reach: 3.2, kind: 'sign' });
   for (const q of GRATES) { for (const e of [-.36, .36]) s.box(spot(from, q + e - .02, .008), spot(to, q + e + .02, .03), BAR); for (let x = from; x < to - .1; x += .14) s.box(spot(x, q - .35, .008), spot(x + .03, q + .35, .028), BAR, { skip: 'y' }); }
 }
 /** down to the net, .33 m each. (With three the last was .41 m, and he did not always get up it) */
