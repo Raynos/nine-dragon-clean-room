@@ -1,7 +1,7 @@
 // The Dark Tour. The rich pay for ten minutes in the dark, and old people live on what they drop. Guards come for it and break arms: he takes them from the beams
 // over the stair, the last one first, one lamp at a time. Then one of the guests won't run. She is looking for the man who held the car's door for her for eleven
 // years, and he stands three metres behind her and shakes his head. (The ground, the beams and the dark are the district's: src/districts/sparrow-town-below.)
-import type * as THREE from 'three/webgpu';
+import * as THREE from 'three/webgpu';
 import type { Extra } from '../../../../pages/one/types';
 import type { Vec } from '../../../core/hook';
 import { NORTH, OUT, ROCK, SOUTH } from '../../../districts/sparrow-town/where';
@@ -63,8 +63,8 @@ const cart = (s: Shape): void => {
   for (const [x, z] of [[-.12, -.24], [.13, -.27], [.02, -.1]] as const) for (let i = 0; i < 3; i++) s.tube([[x, .392 + i * .045, z], [x, .43 + i * .045, z]], .062 + i * .003, PALE, 12, true);
 };
 
-interface Things { /** the step before this one; it has just ended with those two on the stair: they stay as they stand until he is away */ was: string | null; /** the two who run, while they run */ run: Extra | null; cart: THREE.Group; cord: THREE.Group; photo: THREE.Group; match: THREE.Group; pot: THREE.Group; litter: THREE.Group[]; still: THREE.Group[]; hunt: Side | null }
-const things = new WeakMap<Tools, Things>();
+interface Things { /** the step before this one; it has just ended with those two on the stair: they stay as they stand until he is away */ was: string | null; /** the two who run, while they run */ run: Extra | null; /** the match in her right hand and the picture in her left, wherever her hands are */ hands: Extra | null; cart: THREE.Group; cord: THREE.Group; photo: THREE.Group; match: THREE.Group; pot: THREE.Group; litter: THREE.Group[]; still: THREE.Group[]; hunt: Side | null }
+const things = new WeakMap<Tools, Things>(), P = new THREE.Vector3();
 const shows = (g: THREE.Group, p: Vec, yaw = 0): void => { g.visible = true; g.position.set(p.x, p.y, p.z); g.rotation.set(0, yaw, 0); };
 
 /** The lamps are out: the two guests come running down past him, and what they had falls off them */
@@ -90,19 +90,19 @@ function tour(t: Tools): Act {
   };
 }
 export const story: Story = {
-  untried: true, /* the guards of the hunt are the story's: the district's own would stand among them */ rests: ['sparrow-town-below.patrol', 'sparrow-town-below.night'], quest: ID, giver: 'guide-ting', before, roles: ROLES,
+  /* the guards of the hunt are the story's: the district's own would stand among them */ rests: ['sparrow-town-below.patrol', 'sparrow-town-below.night'], quest: ID, giver: 'guide-ting', before, roles: ROLES,
   places: { 'sparrow-dark-stair': HIS },
   stands: { [`${ID}/door`]: { at: at(43, -.6), facing: SOUTH * RAD - .4 }, [`${ID}/visitor`]: { at: at(24.9, .1), facing: SOUTH * RAD }, [`${ID}/door-under-stair`]: { at: at(24.9, .5), facing: SOUTH * RAD } },
   follows: ['door', 'visitor', 'found'], ways: { giver: DOWN },
   acts: { cord: tour, hunt: (t) => { t.scene('hunt'); return things.get(t)!.hunt!.act(); } },
   async begin(t) {
     const { props } = t, still = [props.add(table, TABLE, OUT * RAD), props.add(door, DOOR, OUT * RAD), ...OLD.flatMap(([, s]) => [props.add(step, at(s, -2.15), OUT * RAD), props.add(bag, at(s + .55, -2.1), .3)])], litter = [props.add(glove, at(17.4, .5), .7), props.add(bun, at(23.2, .2), .2)];
-    const it: Things = { cord: props.add(cord, at(CORD, 0, 0), OUT * RAD), photo: props.add(photo), match: props.add(match), pot: props.add(pot), cart: props.add(cart), was: null, run: null, litter, still, hunt: null }; things.set(t, it);
+    const it: Things = { cord: props.add(cord, at(CORD, 0, 0), OUT * RAD), photo: props.add(photo), match: props.add(match), pot: props.add(pot), cart: props.add(cart), was: null, run: null, hands: null, litter, still, hunt: null }; things.set(t, it);
     if (!t.o.visit.quests.past(ID, 'hunt')) it.hunt = await Side.make(t, { game: 'one-lamp-at-a-time', at: at(ZERO, 0, -rise(ZERO)), turn: AHEAD, rises: (_, z) => rise(ZERO - z), wears: (m) => guard(m.id), near: 3 });
   },
   sets(t, step) {
     const it = things.get(t)!, { cast, o: { visit: { quests } } } = t, stays = quests.chose(ID, 'visitor') === 'behind', over = step === null && quests.done(ID), late = step === null && quests.late(ID), face = (deg: number): number => deg * RAD, { was } = it; it.was = step;
-    if (over && stays && was === 'found') return; it.run?.stop(); cast.hide(...Object.keys(ROLES)); it.photo.visible = it.match.visible = it.pot.visible = it.cart.visible = false; for (const g of it.litter) g.visible = false;
+    if (over && stays && was === 'found') return; if (it.hands) { t.o.game.extras.delete(it.hands); it.hands = null; } it.run?.stop(); cast.hide(...Object.keys(ROLES)); it.photo.visible = it.match.visible = it.pot.visible = it.cart.visible = false; for (const g of it.litter) g.visible = false;
     for (const g of it.still) g.visible = true; it.cord.visible = step === null && !(over && stays);
     // (he comes too late: the cord is across, and nobody sits on the steps any more)
     if (late) { for (const g of it.still.slice(2)) g.visible = false; return; }
@@ -111,7 +111,8 @@ export const story: Story = {
     if (step === 'door') { cast.put('grey-driver', { ...HIS, facing: face(NORTH) }); return; }
     if (step === 'visitor' || step === 'found') {
       cast.put('lone-visitor', { ...HERS, facing: face(step === 'found' ? SOUTH : NORTH) }).bears = 'before'; cast.put('grey-driver', { ...(step === 'found' ? at(28.6, -.5) : WALL), facing: face(NORTH) }); cast.put('guide-ting', { ...at(23.4, -1.9), facing: face(SOUTH + 30) });
-      shows(it.match, at(26.45, .1, 1.18)); shows(it.photo, at(26.42, -.04, 1.1)); if (step === 'visitor' && was === 'hunt') runs(t); return;
+      it.match.visible = it.photo.visible = true; const { sockets } = cast.get('lone-visitor').body, turn = cast.get('lone-visitor');
+      it.hands = { draw() { sockets.gripR.getWorldPosition(P); it.match.position.set(P.x, P.y + .06, P.z); sockets.gripL.getWorldPosition(P); it.photo.position.set(P.x + Math.sin(turn.facing) * .03, P.y + .05, P.z + Math.cos(turn.facing) * .03); it.photo.rotation.set(-1.1, turn.facing + Math.PI, 0, 'YXZ'); }, stop() {} }; t.o.game.extras.add(it.hands); if (step === 'visitor' && was === 'hunt') runs(t); return;
     }
     if (!over) return;
     if (stays) { cast.put('lone-visitor', { ...SOUP, facing: face(ROCK - 35) }); shows(it.cart, at(17.6, -1.55), face(SOUTH)); shows(it.pot, at(17.75, -1.55, .39)); cast.put('guide-ting', { ...at(7.45, -1.62), facing: face(OUT), sits: .74 }); } else { cast.put('grey-driver', { ...HIS, facing: face(NORTH) }); cast.put('guide-ting', { ...at(CORD + .8, .2), facing: face(NORTH) }); for (const [i, who] of GUESTS.entries()) cast.put(who, { ...at(CORD - 1.4, i * 1.1 - .3), facing: face(SOUTH) }); }
@@ -123,5 +124,5 @@ export const story: Story = {
     it.cord.visible = false; cast.hide('guide-ting', ...GUESTS); cast.put('lone-visitor', { ...HERS, facing: NORTH * RAD }); cast.put('grey-driver', { ...WALL, facing: NORTH * RAD }); shows(it.photo, at(26.6, .1, .01)); t.scene('coat');
     return { tick(dt) { time += dt; if (time > 1.4 && !off) { off = true; /* (past the crates at the foot, not through them) */ const p = at(2, -.3); cast.get('lone-visitor').goes(p.x, p.z, NORTH * RAD, 1); const g = at(27, -.1); cast.get('grey-driver').goes(g.x, g.z, NORTH * RAD, .8); } if (off && time > 5 && !cast.get('grey-driver').walking) { it.photo.visible = false; t.cue('picks-it-up'); } if (off && !cast.get('lone-visitor').walking) cast.hide('lone-visitor'); }, offers: () => [] };
   },
-  end(t) { const it = things.get(t); it?.run?.stop(); it?.hunt?.stop(); },
+  end(t) { const it = things.get(t); if (it?.hands) t.o.game.extras.delete(it.hands); it?.run?.stop(); it?.hunt?.stop(); },
 };
