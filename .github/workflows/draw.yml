@@ -1,4 +1,4 @@
-# Pictures of the built game of any commit, worked out without a graphics chip: tools/draw.mjs. Started by hand. The pictures are kept for a day under the run's address.
+# Pictures of the built game of any commit, worked out without a graphics chip: tools/draw.mjs. Started by tools/draw-there.mjs, which looks through the wish first: what comes from elsewhere is refused. The pictures are kept for a day under the run's address.
 name: Draw
 run-name: Draw ${{ inputs.commit }}
 
@@ -6,22 +6,22 @@ on:
   workflow_dispatch:
     inputs:
       wish:
-        description: What is wanted, as tools/draw.mjs reads it
+        description: Written by tools/draw-there.mjs, not by hand
         required: true
+      checked:
+        description: The mark of tools/draw-there.mjs
+        default: ''
       commit:
         description: The game of this commit, its full number
         default: main
 
 permissions:
   contents: read
-  actions: read
 
 jobs:
   draw:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      WISH: ${{ inputs.wish }}
     steps:
       # GitHub gives us 20 machines for everything. Publishing and the tests go first, and three of them draw at most.
       - name: Is there room
@@ -37,16 +37,21 @@ jobs:
         with:
           path: tool
           sparse-checkout: tools
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # The wish comes out of the file GitHub lays down: never through a line of the shell, and never into the log.
+      - name: Is the wish fit to be read by everybody
+        run: node tool/tools/draw-there.mjs --takes wish.json
       - uses: actions/checkout@v4
         with:
           path: game
           ref: ${{ inputs.commit }}
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
         with:
           version: 10
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
       - run: npm install --silent --prefix "$RUNNER_TEMP/pw" playwright-core@1.66.1
       - run: pnpm install --frozen-lockfile
         working-directory: game
@@ -57,7 +62,7 @@ jobs:
       - name: The front page is the game
         run: node --input-type=module -e "import { readFileSync, writeFileSync } from 'node:fs'; import { atTheRoot } from './game/tools/front-door.ts'; writeFileSync('site/index.html', atTheRoot(readFileSync('site/next/one/index.html', 'utf8')).html)"
       - name: The pictures
-        run: node tool/tools/draw.mjs site "$WISH" out
+        run: node tool/tools/draw.mjs site wish.json out
         env:
           PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
       - uses: actions/upload-artifact@v4

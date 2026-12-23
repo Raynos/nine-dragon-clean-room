@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { thereOf } from '../../tools/draw-there.mjs';
+import { refusedThere, sealed, thereOf } from '../../tools/draw-there.mjs';
 // @ts-expect-error a tool in plain JavaScript
 import { addressOf, advice, ahead, answered, beatFor, clean, counted, follows, heavy, helps, home, matters, most, old, partsOf, placeOf, portOf, queue, refused, roomy, rounds, saved, saveOf, scriptOf, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
@@ -138,4 +138,11 @@ test('says for which picture GitHub will do, with the line to copy', () => {
   const words = ['page=/one/?city=city&hud=0', 'at=west-market/stop', 'at=west-market/tea', 'shot=/x/a.png'], parts = partsOf(wishOf(words)); expect(parts).toEqual(['src/districts/west-market']);
   expect(partsOf(wishOf(['page=/one/?m=16&at=ridge', 'shot=/x/a.png']))).toContain('src/one/m16'); expect(partsOf(wishOf(['page=/one/?city=city', 'at=1,2,3,0', 'shot=/x/a.png']))).toBeNull();
   expect(advice(words, parts, [], 25)).toContain("node tools/stills.mjs 'page=/one/?city=city&hud=0' at=west-market/stop at=west-market/tea shot=/x/a.png main=1"); const no = advice(words, parts, ['src/districts/west-market/zone.ts'], 25); expect(no).toContain('west-market/zone.ts'); expect(no).not.toContain('main=1');
+});
+
+test('lets a script go to GitHub only when it is asked for there, looked through, and takes there only what was looked through', () => {
+  const of = (js: string, own?: boolean) => { const w = wishOf(['page=/one/?m=16&at=ridge', `js=${js}`, 'shot=/mine/a.png']); return thereOf(w, addressOf(w.page, 47353), 47353, own); }, home = ['', 'Users', 'somebody', 'x.js'].join('/');
+  expect(of('one.run.beat.id').no).toContain('js='); expect(of('one.run.beat.id', true).wish.steps).toEqual([['js', 'one.run.beat.id'], ['shot', '1']]); expect(of(`import('${home}')`, true).no).toContain('a machine path');
+  const good = sealed(of('one.run.beat.id', true).wish); expect(refusedThere(good)).toBe(''); expect(refusedThere({ wish: good.wish })).toContain('draw-there.mjs'); expect(refusedThere({ ...good, wish: good.wish.replace('ridge', 'siu') })).not.toBe('');
+  expect(refusedThere(sealed({ page: '/one/', steps: [['js', home]] }))).toContain('a machine path');
 });

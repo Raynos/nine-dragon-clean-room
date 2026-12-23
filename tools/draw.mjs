@@ -1,16 +1,16 @@
 // Takes pictures of the built game on a machine without a graphics chip: Chrome's own software works WebGPU out. For GitHub's machines (.github/workflows/draw.yml).
-//   node tools/draw.mjs site '{"page":"/one/?city=city","view":"1280x720","steps":[["at","west-market/stop"],["go",2],["shot","a"]]}' out
+//   node tools/draw.mjs site wish.json out        wish.json: {"page":"/one/?city=city","view":"1280x720","steps":[["at","west-market/stop"],["go",2],["shot","a"]]}
 // A picture in full size takes long there. So everything is drawn small until one is wanted: nothing is left out, light and shadows are made as ever, only the picture is small.
 // The repo and the log are public: no names, no paths of your own machine.
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { WEBGPU, serve } from './built-page.mjs';
 import { placeOf } from './stills.mjs';
 
-const [where, text, out = 'out'] = process.argv.slice(2); if (!where || !text) { console.error("usage: node tools/draw.mjs <folder of the built game> '<wish>' <folder for the pictures>"); process.exit(2); }
-const wish = JSON.parse(text), [width, height] = (wish.view ?? '1280x720').split('x').map(Number), SMALL = { width: Math.round(width / 8), height: Math.round(height / 8) }, T0 = Date.now(), rest = (ms) => new Promise((done) => { setTimeout(done, ms); });
+const [where, file, out = 'out'] = process.argv.slice(2); if (!where || !file) { console.error('usage: node tools/draw.mjs <folder of the built game> <wish.json> <folder for the pictures>'); process.exit(2); }
+const wish = JSON.parse(readFileSync(file, 'utf8')), [width, height] = (wish.view ?? '1280x720').split('x').map(Number), SMALL = { width: Math.round(width / 8), height: Math.round(height / 8) }, T0 = Date.now(), rest = (ms) => new Promise((done) => { setTimeout(done, ms); });
 const say = (...all) => console.log(`${((Date.now() - T0) / 1000).toFixed(1).padStart(6)} ${all.join(' ')}`);
 mkdirSync(out, { recursive: true });
 const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core')), server = await serve(where), ORIGIN = `http://127.0.0.1:${server.address().port}`;
@@ -26,7 +26,7 @@ page.on('pageerror', (e) => hears(e.stack ?? e)); page.on('console', (m) => { if
 /** so many pictures, one after the other, and how long each took */
 const frames = (n, dt = 1 / 60) => page.evaluate(async ([k, d]) => { const o = window.one, t = performance.now(), dev = o.screen?.renderer?.backend?.device; for (let i = 0; i < k; i++) { o.frame(d); await dev?.queue.onSubmittedWorkDone(); await new Promise((r) => { setTimeout(r, 0); }); } return Math.round((performance.now() - t) / k); }, [n, dt]);
 try {
-  const url = new URL(wish.page, ORIGIN); for (const [k, v] of [['new', '1'], ['mute', '1'], ['still', '1'], ['ratio', '1']]) if (!url.searchParams.has(k)) url.searchParams.set(k, v); if (url.pathname.startsWith('/one')) url.pathname = '/';
+  const url = new URL(wish.page, ORIGIN); if (url.origin !== ORIGIN) throw new Error('only a page of the game'); for (const [k, v] of [['new', '1'], ['mute', '1'], ['still', '1'], ['ratio', '1']]) if (!url.searchParams.has(k)) url.searchParams.set(k, v); if (url.pathname.startsWith('/one')) url.pathname = '/';
   await page.goto(String(url)); say('the page is asked for'); let was = '';
   for (let i = 0; ; i++) {
     const is = await page.evaluate(() => { const o = window.one; if (o?.game && !o.veiled && !document.body.classList.contains('loading')) return ''; o?.frame?.(1 / 60); return document.getElementById('wait')?.textContent || document.body.innerText.slice(0, 120) || 'nothing yet'; });
@@ -40,7 +40,7 @@ try {
       const on = () => r.phase === 'on' && r.beat.id === beat && !o.veiled && !document.body.classList.contains('loading'); let n = 0; do { o.frame(1 / 60); n++; await new Promise((done) => { setTimeout(done, 30); }); } while (!on() && performance.now() - t < 240_000); if (!on()) throw new Error(`the beat ${beat} did not begin: ${r.phase}`); return `${Math.round((performance.now() - t) / 1000)} s, ${n} pictures`; }, how)); }
     else if (what === 'go') { say(`${how} s of the game, a picture`, await frames(Math.max(1, Math.round(how * 10)), 0.1), 'ms'); }
     else if (what === 'wait') await rest(Math.min(how, 60) * 1000); else if (what === 'js') say('  ', JSON.stringify(await page.evaluate(how)));
-    else if (what === 'shot') { const from = Date.now(); await page.setViewportSize({ width, height }); await rest(300); /* (a talk's lens lifts the faces over its box, and in the small picture the box is all there is: half a second to come down again) */ const talks = await page.evaluate(() => !!window.one.words?.talking), ms = talks ? await frames(5, 0.1) : await frames(wish.full ?? 3); const file = join(out, `${how}.png`); writeFileSync(file, await page.screenshot({ timeout: 300_000 })); say(`${how}.png: a picture in full size takes ${ms} ms, all of it ${((Date.now() - from) / 1000).toFixed(0)} s`); await page.setViewportSize(SMALL); }
+    else if (what === 'shot') { const from = Date.now(); await page.setViewportSize({ width, height }); await rest(300); /* (a talk's lens lifts the faces over its box, and in the small picture the box is all there is: half a second to come down again) */ const talks = await page.evaluate(() => !!window.one.words?.talking), ms = talks ? await frames(5, 0.1) : await frames(wish.full ?? 3); writeFileSync(join(out, `${String(how).replace(/[^\w-]/g, '')}.png`), await page.screenshot({ timeout: 300_000 })); say(`${how}.png: a picture in full size takes ${ms} ms, all of it ${((Date.now() - from) / 1000).toFixed(0)} s`); await page.setViewportSize(SMALL); }
     else throw new Error(`unknown step ${what}`);
   }
 } catch (e) { bad = 1; say('NOT RIGHT:', String(e.stack ?? e).split('\n').slice(0, 4).join(' | ').slice(0, 600)); try { writeFileSync(join(out, 'as-it-was.png'), await page.screenshot({ timeout: 60_000 })); } catch { /* no picture then */ } }
