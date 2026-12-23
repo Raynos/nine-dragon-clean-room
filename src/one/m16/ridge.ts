@@ -69,7 +69,10 @@ function town(): (readonly [number, number, number, number, number, number, numb
   const r = dice(1616), out: ReturnType<typeof town> = []; for (let i = 0; out.length < 190 && i < 6000; i++) {
     const x = 160 - r() * 330, z = -330 + r() * 330, w = 10 + r() * 9, d = 10 + r() * 9, k = Math.max(0, Math.min(1, (173.6 - x) / 351)), wire = onCable(k), near = Math.abs(z - wire.z) < 16, tall = Math.abs(z + 192) < 40 + 0.1 * (170 - x); if (x > 150 && z > -290 && z < -150) continue; if (Math.hypot(x - TALL.x, z - TALL.z) < 62 || (x > 171 && z < -140)) continue;
     const slope = 385 - 60 * Math.sin(Math.PI * k), y = Math.min(slope + 18 + r() * 44, near ? wire.y - 13 : 999, tall ? WALK - 34 - r() * 16 : 999), c = 0.26 + 0.14 * hash2(i, 7); out.push([x, y - 45, z, w, 90, d, 24 * (hash2(i, 8) - 0.5), c, c * 0.88, c * 0.8, hash2(i, 9) < 0.6 ? 'h' : 'p', 30]);
-  } return out;
+  }
+  // the near ones, east of the three roofs and south past the engine: she and he aren't alone up here
+  for (let i = 0; i < 30; i++) { const east = i < 19, x = east ? 224 + 34 * hash2(i, 21) : 150 + 90 * hash2(i, 21), z = east ? -306 + i * 9.6 : -116 + 50 * hash2(i, 22), y = WALK + (east ? -9 + 24 * hash2(i, 23) : -26 + 20 * hash2(i, 23)), c = 0.3 + 0.14 * hash2(i, 24); out.push([x, y - 45, z, 11 + 6 * hash2(i, 25), 90, 9 + 4 * hash2(i, 26), 16 * (hash2(i, 27) - 0.5), c * 1.08, c * 0.9, c * 0.76, i % 3 ? 'h' : 'p', 30]); }
+  return out;
 }
 /** the tower of the place he is in, for whoever turns its windows off */ export const towers = new WeakMap<object, Tower>(); export const TOWER_NAME = 'the New Tower at nine';
 

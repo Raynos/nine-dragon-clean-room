@@ -30,7 +30,7 @@ export const SIU_BLOWS: Readonly<Record<'snap' | 'back' | 'fall' | 'string', Att
 };
 export type SiuEvent = { type: 'caught' | 'fooled' | 'bounces' | 'crossed' | 'shows' | 'drop' | 'beaten' } | /** off to that post */ { type: 'driven'; post: number } | /** he is up on it; his shadow has stopped */ { type: 'up' | 'stops' } | /** the red kite leans: from which side the string comes (1: from the right of the way he goes) */ { type: 'leans' | 'string'; side: 1 | -1 };
 export interface SiuSetup {
-  /** where he stands at each post, the last one first, and how high the posts are over the boards (m) */ posts: readonly Vec[]; high: number;
+  /** where he stands at each post, the last one first, and how high the posts are over the boards (m) */ posts: readonly Vec[]; high: number; /** the tops themselves: he takes the nearest, if one is near */ tops?: readonly Vec[];
   /** the way across the ridge there (a unit): he tugs to the open side */ across(at: Vec): { x: number; z: number };
   tries?: number; on?: (e: SiuEvent) => void;
 }
@@ -93,8 +93,8 @@ export class Siu implements Mind {
     const { b, f, from } = this, step = this.t / SIU.leap;
     if (this.mood === 'leaps' && from) { const to = this.at, k = Math.min(1, step); b.put({ x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k + 4 * SIU.high * k * (1 - k), z: from.z + (to.z - from.z) * k }); if (k >= 1) { this.from = null; this.to('waits'); } return true; }
     if (this.mood === 'up' && from) {
-      const { act } = f, left = act?.a.id === 'fall' ? act.tell.strikeAt - f.fight.time : 9, top = { x: from.x, y: from.y + this.o.high, z: from.z }, k = Math.min(1, this.t / SIU.up), s = act?.tell.spot;
-      if (left < 0.24 && s) { const q = Math.max(0, Math.min(1, 1 - left / 0.24)); b.put({ x: top.x + (s.x - top.x) * q, y: top.y + (s.y - top.y) * q, z: top.z + (s.z - top.z) * q }); } else b.put({ x: top.x, y: from.y + this.o.high * k, z: top.z }); return true;
+      const { act } = f, left = act?.a.id === 'fall' ? act.tell.strikeAt - f.fight.time : 9, near = (this.o.tops ?? []).map((p) => ({ p, d: Math.hypot(p.x - from.x, p.z - from.z) })).sort((a, b) => a.d - b.d)[0], on = near && near.d < 5 ? near.p : null, k = Math.min(1, this.t / SIU.up), top = { x: from.x + ((on?.x ?? from.x) - from.x) * k, y: on?.y ?? from.y + this.o.high, z: from.z + ((on?.z ?? from.z) - from.z) * k }, s = act?.tell.spot;
+      if (left < 0.24 && s) { const q = Math.max(0, Math.min(1, 1 - left / 0.24)); b.put({ x: top.x + (s.x - top.x) * q, y: top.y + (s.y - top.y) * q, z: top.z + (s.z - top.z) * q }); } else b.put({ x: top.x, y: from.y + (top.y - from.y) * k, z: top.z }); return true;
     }
     return false;
   }

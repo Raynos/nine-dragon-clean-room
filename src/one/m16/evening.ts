@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import type { Beat, Game, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
-import { ridge as middle, WALK } from '../../districts/kite-roofs/ridge';
+import { POSTS, ridge as middle, WALK } from '../../districts/kite-roofs/ridge';
 import { ridgeLamps } from '../../districts/kite-roofs/ridge-lights';
 import { SIU_BODY, siuThings } from '../../foes/bosses/siu-body';
 import type { Foe } from '../../foes/foe';
@@ -48,7 +48,7 @@ const hired = once((game: Game) => { const s = new Standing(game.scene, CREW[2]!
 export const siu: Beat = ({ game, fresh, tries }) => { ridgeLamps(true);
   const { fight, scene, hero } = game, he = boy(game), other = hired(game); if (fresh || tries || hero.pos.z > -224) game.put('ridge'); he.hide(true); other.hide(true);
   const was = fight.moves, kite = new KiteLine(); fight.moves = new Moves(fight, { does: (id) => KNOWS.includes(id) }); scene.add(kite.group); let said = 0, t = 0, over = -1, shows = -1, after = 9, hint = 0; const says: (() => void)[] = [];
-  const { foe, siu: him } = siuIn(fight, fight.fighter.level, V(middle(-224), WALK, -217.6), Math.PI, { posts: KEEPS, high: PERCH.y - WALK, across, tries, on(e) {
+  const { foe, siu: him } = siuIn(fight, fight.fighter.level, V(middle(-224), WALK, -217.6), Math.PI, { posts: KEEPS, high: PERCH.y - WALK, tops: POSTS.map((p) => V(p.x, p.top, p.z)), across, tries, on(e) {
     if (e.type === 'driven') game.sound('boots', foe.pos); else if (e.type === 'caught') game.sound('duel_touch', foe.pos); else if (e.type === 'bounces') game.sound('hit_metal', foe.chest); else if (e.type === 'fooled') game.sound('clack', foe.chest);
     else if (e.type === 'leans') game.sound('rustle', V(hero.pos.x + 5 * e.side, hero.pos.y + 6, hero.pos.z)); else if (e.type === 'string') { after = 0; game.sound('sleeve_cut', hero.pos); } else if (e.type === 'shows') { shows = 0; hint++; } else if (e.type === 'crossed') game.sound('duel_point', foe.chest); else if (e.type === 'beaten') { over = 0; game.sound('land_heavy', foe.pos); }
   } }); foe.wake(); /* (six hired men are behind him: with what they have left him of his health nobody begins this) */ { const { fighter } = fight; fighter.hp = Math.max(fighter.hp, Math.round(fighter.maxHp * 0.8)); }
@@ -80,10 +80,16 @@ export const lamps: Beat = ({ game }) => {
   return { ...p, tick(dt) { if (out >= 0) out += dt; const r = p.tick(dt); if (r === 'done' && out < 0) dark(); return r; }, stop() { p.stop(); } };
 };
 
-/** s that the ride takes, and how far under the line he hangs (m) */ export const RIDE = { secs: 30, hangs: 2.05 } as const;
+/** what runs on the cable: two wheels in a cheek of iron, a strap, and a bar for two hands. Its middle is the cable's */
+function trolley(): THREE.Group {
+  const g = new THREE.Group(), iron = new THREE.MeshStandardNodeMaterial({ color: 0x6b6257, roughness: 0.5, metalness: 0.7 }), rust = new THREE.MeshStandardNodeMaterial({ color: 0xa8481c, roughness: 0.8 }), add = (o: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number): void => { const q = new THREE.Mesh(o, m); q.position.set(x, y, z); q.castShadow = true; g.add(q); };
+  for (const z of [-0.24, 0.24]) { add(new THREE.CylinderGeometry(0.13, 0.13, 0.16, 18).rotateZ(Math.PI / 2), iron, 0, 0.3, z); add(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 18).rotateZ(Math.PI / 2), rust, 0.1, 0.3, z); add(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 18).rotateZ(Math.PI / 2), rust, -0.1, 0.3, z); }
+  for (const x of [-0.26, 0.26]) { add(new THREE.BoxGeometry(0.03, 0.5, 0.62), rust, x, 0.12, 0); add(new THREE.BoxGeometry(0.025, 0.4, 0.05), iron, x, -0.3, 0); } add(new THREE.BoxGeometry(0.56, 0.04, 0.12), iron, 0, 0.37, 0); add(new THREE.CylinderGeometry(0.024, 0.024, 0.74, 10).rotateZ(Math.PI / 2), iron, 0, -0.48, 0); g.name = 'the wheel on the cable'; return g;
+}
+/** s that the ride takes, and how far under the line he hangs (m) */ export const RIDE = { secs: 30, hangs: 2.3 } as const;
 /** The lift is there and empty, its wire drawn in, and they are coming up the tiles behind him. One cable leaves here, and stops at one bare cliff */
 export const cable: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('end'); const { fight, hero } = game, he = boy(game), men: Foe[] = []; he.hide(false); Object.assign(he.pos, KEEPS[0]!); he.put(KEEPS[0]!.x, KEEPS[0]!.z, 0); he.st.mode = 'down'; he.st.down = { t: 5 } as never; ridgeLamps(false); if (fresh) game.light.blackout(); let seen = false, on = -1, sent = 0;
+  if (fresh) game.put('end'); const { fight, hero } = game, he = boy(game), men: Foe[] = []; he.hide(false); Object.assign(he.pos, KEEPS[0]!); he.put(KEEPS[0]!.x, KEEPS[0]!.z, 0); he.st.mode = 'down'; he.st.down = { t: 5 } as never; ridgeLamps(false); if (fresh) game.light.blackout(); let seen = false, on = -1, sent = 0; const runs = trolley(); game.scene.add(runs);
   const at = (k: number): Vec => onCable(Math.min(1, Math.max(0, k))), far = (): number => { const k = Math.max(0, on) / RIDE.secs; return Math.min(1, k * k * (1.6 - 0.6 * k)); };
   return {
     get hands() { return on < 0 ? 'all' as const : 'none' as const; }, get to() { return on >= 0 ? null : seen ? HOOKS : V(LIFT.x + 0.2, LIFT.y, LIFT.z - 1.8); }, skip() { on = RIDE.secs; },
@@ -94,8 +100,9 @@ export const cable: Beat = ({ game, fresh }) => {
       if (seen && sent < 3) { const z = -205 - sent * 3; const f = send(fight, (['dashsword', 'spear', 'knives'] as const)[sent]!, fight.fighter.level, V(middle(z), WALK, z), { facing: 0 }); f.wake(); men.push(f); sent++; }
       return fight.fighter.down || !fight.fighter.alive ? 'lost' : 'on';
     },
-    body(): HeroState | null { if (on < 0) return null; const k = far(), p = at(k), q = at(k + 0.01), n = Math.sin(on * 1.7) * 0.12; return { pos: V(p.x, p.y - RIDE.hangs - 0.2, p.z + n), facing: Math.atan2(q.x - p.x, q.z - p.z), vel: V((q.x - p.x) * 3, (q.y - p.y) * 3, 0), grounded: false, mode: 'zip', hookTarget: V(q.x, q.y, q.z), armed: false } as HeroState; },
+    body(): HeroState | null { if (on < 0) return null; const k = far(), p = at(k), q = at(k + 0.01), n = Math.sin(on * 1.7) * 0.12; return { pos: V(p.x, p.y - RIDE.hangs - 0.2, p.z + n), facing: Math.atan2(q.x - p.x, q.z - p.z), vel: V((q.x - p.x) * 3, (q.y - p.y) * 3, 0), grounded: false, mode: 'zip', hookTarget: V(p.x, p.y + 6, p.z + n), armed: false } as HeroState; },
+    draw() { const k = Math.max(far(), 0.004), p = at(k), q = at(k + 0.01); runs.position.set(p.x, p.y, p.z); runs.rotation.y = Math.atan2(q.x - p.x, q.z - p.z); },
     lens() { if (on < 0) return null; const k = far(), p = at(k), e = ease((on - 1) / 5), side = 2.4 + 2.2 * Math.sin(on * 0.16); return shot(V(p.x + 5.6 - e, p.y + 0.6 + e * 0.9, p.z - side), V(p.x - 7, p.y - 4.4, p.z + 0.8), game.camera.aspect < 1 ? 70 : 62); },
-    stop() { for (const f of men) if (!f.gone) fight.remove(f); },
+    stop() { game.scene.remove(runs); for (const f of men) if (!f.gone) fight.remove(f); },
   } as Playing;
 };
