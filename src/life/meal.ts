@@ -16,7 +16,7 @@ const { bowl: [plain, each] } = guesses.food, BOWLS: Readonly<Record<string, num
 /** a plain bowl: about what one foe carries */
 export const bowl = (level: number): number => plain + each * level;
 /** (a dish nobody has put a price on costs one bowl) */
-export const priceOf = (dish: string, level: number): number => Math.max(1, Math.round(bowl(level) * (BOWLS[dish] ?? 1)));
+export const priceOf = (dish: string, level: number): number => (BOWLS[dish] === 0 ? 0 : Math.max(1, Math.round(bowl(level) * (BOWLS[dish] ?? 1))));
 
 /** False: he cannot pay, or there is no such dish. A second meal takes the place of the first */
 export function eat(id: string, meal: Meal, earner: Earner): boolean {

@@ -75,11 +75,12 @@ export default {
 
     const near = (a: Vec, b: Vec, r: number): boolean => Math.hypot(a.x - b.x, a.z - b.z) <= r;
     const count = (what: 'view' | 'find'): { have: number; of: number } => { const l = what === 'view' ? views : hidden; return { have: l.filter((x) => has(what, x.id)).length, of: l.length }; };
+    /** he wears the lamp that shows them */ let lamp = false;
     const tells = (): void => {
-      const open = posts.filter((p) => has('view', p.v.id));
+      lamp = o.fight.fighter.hasPerk('sealed-lamp'); const open = posts.filter((p) => has('view', p.v.id));
       const pins: Mark[] = [
         ...posts.map(({ v, at }) => ({ id: `view ${v.id}`, kind: 'view' as const, at, name: v.name, done: has('view', v.id) })),
-        ...all.filter((x) => !has('find', x.h.id) && open.some((p) => near(p.at, x.at, p.v.shows))).map((x) => ({ id: `find ${x.h.id}`, kind: 'loot' as const, at: x.at, name: 'Hidden thing', over: null })),
+        ...all.filter((x) => !has('find', x.h.id) && (lamp || open.some((p) => near(p.at, x.at, p.v.shows)))).map((x) => ({ id: `find ${x.h.id}`, kind: 'loot' as const, at: x.at, name: 'Hidden thing', over: null })),
       ];
       mmo.pin('explore', pins);
       const area = { id: place, name: o.ground.name, levels: o.ground.levels, found: [{ word: 'Viewpoints', ...count('view') }, { word: 'Hidden things', ...count('find') }] }; /* (in a district its name stands, not the city's) */ if (o.inside || !mmo.area || mmo.area.id === place) mmo.area = area; mmo.areas = [...mmo.areas.filter((a) => a.id !== place), area];
@@ -101,6 +102,6 @@ export default {
       });
     };
     tells();
-    return { tick: (dt) => laid?.tick(dt), draw: (dt) => lights.draw(dt, game.camera), end() { lights.end(); laid?.end(); mesh.removeFromParent(); mesh.geometry.dispose(); mmo.pin('explore', []); if (mmo.area?.id === place) mmo.area = null; } };
+    return { tick: (dt) => { laid?.tick(dt); if (lamp !== o.fight.fighter.hasPerk('sealed-lamp')) tells(); }, draw: (dt) => lights.draw(dt, game.camera), end() { lights.end(); laid?.end(); mesh.removeFromParent(); mesh.geometry.dispose(); mmo.pin('explore', []); if (mmo.area?.id === place) mmo.area = null; } };
   },
 } satisfies Part;

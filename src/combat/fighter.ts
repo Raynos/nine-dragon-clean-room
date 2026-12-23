@@ -701,7 +701,7 @@ export class Fighter {
       this.fight.emit({ type: 'reload', weapon: w.id, done: true });
     }
     const was = this.charge;
-    this.charge = this.aiming && this.ammo > 0 && this.cool <= 0 ? Math.min(1, this.charge + DT / w.charge) : 0;
+    this.charge = this.aiming && this.ammo > 0 && this.cool <= 0 ? Math.min(1, this.charge + DT * (this.hasPerk('crossbow-string') ? PERKS['crossbow-string'].charge : 1) / w.charge) : 0;
     if (was < 1 && this.charge >= 1) this.fight.emit({ type: 'charged', weapon: w.id });
     this.spread = w.spread * (this.aiming ? 0.2 : 1) * (1 + Math.hypot(h.vel.x, h.vel.z) * 0.25);
     if (this.fp < RULES.drawn || this.cool > 0) return;
@@ -910,6 +910,7 @@ export class Fighter {
   set worn(w: Readonly<Worn>) {
     this.bonuses = w;
     this.hero.dodgeCost = M.dodgeCost - (this.hasPerk('bell-runner') ? PERKS['bell-runner'].dodge : 0);
+    this.hero.climbs = this.hasPerk('riggers-gloves') ? PERKS['riggers-gloves'].climb : 1; this.hero.falls = this.hasPerk('signalmans-coat') ? PERKS['signalmans-coat'].falls : 1;
   }
   hasPerk(id: RewardId): boolean { return this.bonuses.perks?.includes(id) ?? false; }
   grow(level: number, tier: number, extra = this.extra): void {

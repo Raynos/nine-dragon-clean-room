@@ -1,6 +1,7 @@
 // What a blow does to the picture: the world holds (Fight.freeze), the lens is knocked the way the blade went, the picture
 // closes in, and time drags for a moment when something has been won. One place for it, so the arena and the city feel alike.
 import type { SpringCamera } from '../actors/camera';
+import { PERKS } from '../game/items';
 import { isRanged, RULES } from './data';
 import type { Hit } from './events';
 import type { Fight } from './fight';
@@ -31,7 +32,7 @@ export function feel(fight: Fight, cam: SpringCamera): void {
         break;
       }
       // (a blow slipped at the last moment: a breath in which to use it)
-      case 'evade': if (e.slip) fight.slow(...RULES.slow.slip); break;
+      case 'evade': if (e.slip) { const [k, secs] = RULES.slow.slip; fight.slow(k, secs * (fight.fighter.hasPerk('slow-watch') ? PERKS['slow-watch'].slip : 1)); } break;
       // (by how he took it: one that puts him down shakes twice as hard as one he only flinches at, and closes the picture in)
       case 'hurt': case 'scathed': cam.shake({ flinch: 0.3, stagger: 0.42, down: 0.6 }[e.how]); knock(e.dx, e.dz, { flinch: 0.006, stagger: 0.014, down: 0.024 }[e.how]); if (e.how !== 'flinch') cam.punch(e.how === 'down' ? -2.5 : -1.2); break;
       case 'parry': {

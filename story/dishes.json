@@ -10,5 +10,6 @@
   "stinky-tofu": { "name": "Stinky tofu", "gives": { "hits": 0.03 }, "minutes": 10 },
   "egg-tart": { "name": "Egg tart", "gives": { "found": 0.05 }, "minutes": 10 },
   "herbal-tea": { "name": "Bitter herbal tea", "gives": { "breath": 0.12 }, "minutes": 10 },
-  "snake-soup": { "name": "Snake soup", "gives": { "health": 0.1, "hits": 0.05 }, "minutes": 20 }
+  "snake-soup": { "name": "Snake soup", "gives": { "health": 0.1, "hits": 0.05 }, "minutes": 20 },
+  "bik-has-broth": { "name": "Bik-ha’s broth", "gives": { "health": 0.12, "breath": 0.12, "hits": 0.05 }, "minutes": 30 }
 }

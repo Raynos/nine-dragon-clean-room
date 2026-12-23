@@ -59,8 +59,20 @@ const CHAPTER_BASES = {
   'soft-shoes': { slot: 'boots', name: 'Soft shoes', what: 'Cloth soles. Somebody climbed a net in them, and nobody heard.', picture: 'step-boots', look: { colour: '#24262b', accent: '#8f8a7c' } },
   'oiled-umbrella': { slot: 'module', name: 'Oiled umbrella', what: 'Oiled paper on bamboo, mended by somebody who works by touch.', picture: 'umbrella', look: { colour: '#7a5a2e', accent: '#d9b25e' } },
   'nine-pocket-coat': { slot: 'coat', name: 'Nine-pocket coat', what: 'A postman’s wool coat, with a pocket for every street he had.', picture: 'post-coat', look: { colour: '#3d5a4a', accent: '#c9a24b' } },
+  'slow-watch': { slot: 'module', name: 'Slow watch', what: 'It loses four minutes a day, and nobody has ever minded.', picture: 'parts', look: { colour: '#6d6a5e', accent: '#d8c27a' } },
+  'army-coat': { slot: 'coat', name: 'Army coat', what: 'Somebody’s husband wore it home. The moths have been kept out.', picture: 'post-coat', look: { colour: '#5a5f3c', accent: '#b59a5a' } },
+  'crossbow-string': { slot: 'bow', name: 'Crossbow string', what: 'New hemp, waxed twice. It wants to go.', picture: 'tram-bow', look: { colour: '#8a6a3a', accent: '#f0d9a0' } },
+  'cheuks-jacket-coat': { slot: 'coat', name: 'Cheuk’s jacket', what: 'A guard’s jacket with the badge taken off.', picture: 'post-coat', look: { colour: '#2f3e55', accent: '#8fa3b8' } },
+  'grooms-coat': { slot: 'coat', name: 'Groom’s armoured coat', what: 'Red outside, for the day. Steel inside, for his work.', picture: 'plate-coat', look: { colour: '#8f2323', accent: '#f0c060' } },
+  'chors-sword': { slot: 'blade', name: 'Chor’s sword', what: 'He paid eight for it.', picture: 'rail-jian', look: { colour: '#7b7468', accent: '#a8a090' } },
+  'sealed-lamp': { slot: 'module', name: 'Sealed lamp', what: 'No rain gets in and no light is wasted.', picture: 'parts', look: { colour: '#4a5a50', accent: '#ffd27a' } },
+  'riggers-gloves': { slot: 'module', name: 'Rigger’s gloves', what: 'Palms of old belt leather, sewn double.', picture: 'parts', look: { colour: '#7a5230', accent: '#d9a45a' } },
+  'grey-hood': { slot: 'module', name: 'Grey hood', what: 'Everybody on that tour wore one.', picture: 'reed-hat', look: { colour: '#777a7c', accent: '#c4c7c8' } },
+  'signalmans-coat': { slot: 'coat', name: 'Signalman’s coat', what: 'Quilted thick, for a man who has to jump off things.', picture: 'post-coat', look: { colour: '#2c4a58', accent: '#e8a03c' } },
   // (what a chain of contracts ends with)
   'parachute-silk': { slot: 'module', name: 'Parachute silk', what: 'Eight gores of it, patched. It has robbed a good many balconies.', picture: 'umbrella', look: { colour: '#eee3c8', accent: '#b23422' } },
+  'rope-soles': { slot: 'boots', name: 'Rope soles', what: 'Plaited hemp. They hold where a house hangs by the same stuff.', picture: 'step-boots', look: { colour: '#8d744c', accent: '#d9c08a' } },
+  'wound-cuff': { slot: 'module', name: 'Wound cuff', what: 'What was left of the cable, wound as tight as the motor.', picture: 'parts', look: { colour: '#8a4f2c', accent: '#e59a5c' } },
   'pipe-jian': { slot: 'blade', name: 'Pipe jian', what: 'Drawn out of a kitchen pipe that went home the long way.', picture: 'rail-jian', look: { colour: '#8a5a3c', accent: '#e0a06a' } },
 } as const satisfies Record<string, ChapterBase>;
 
@@ -82,7 +94,19 @@ export const UNIQUE_REWARDS = {
   'soft-shoes': { base: 'soft-shoes', grade: 2, level: 5 },
   'oiled-umbrella': { base: 'oiled-umbrella', grade: 2, level: 4 },
   'nine-pocket-coat': { base: 'nine-pocket-coat', grade: 2, level: 8 },
+  'slow-watch': { base: 'slow-watch', grade: 2, level: 3 },
+  'army-coat': { base: 'army-coat', grade: 2, level: 6 },
+  'crossbow-string': { base: 'crossbow-string', grade: 2, level: 7 },
+  'cheuks-jacket-coat': { base: 'cheuks-jacket-coat', grade: 2, level: 7 },
+  'grooms-coat': { base: 'grooms-coat', grade: 2, level: 9 },
+  'chors-sword': { base: 'chors-sword', grade: 1, level: 10 },
+  'sealed-lamp': { base: 'sealed-lamp', grade: 2, level: 12 },
+  'riggers-gloves': { base: 'riggers-gloves', grade: 2, level: 14 },
+  'grey-hood': { base: 'grey-hood', grade: 2, level: 14 },
+  'signalmans-coat': { base: 'signalmans-coat', grade: 2, level: 16 },
   'parachute-silk': { base: 'parachute-silk', grade: 2, level: 17 },
+  'rope-soles': { base: 'rope-soles', grade: 3, level: 15 },
+  'wound-cuff': { base: 'wound-cuff', grade: 3, level: 15 },
   'pipe-jian': { base: 'pipe-jian', grade: 3, level: 12 },
 } as const satisfies Record<string, { base: BaseId; grade: Grade; level: number }>;
 export type RewardId = keyof typeof UNIQUE_REWARDS;
@@ -101,7 +125,12 @@ export const PERKS = {
   'blue-rupture': { damage: .7, shove: .45, text: 'Take 30% less heat damage and 55% less sideways shove from Hawk’s vents.' },
   'switch-house': { damage: .7, text: 'Take 30% less electrical damage.' },
   'flood-archive': { recovery: .65, text: 'Your hook is ready for another foe 35% sooner.' },
-} as const satisfies Partial<Record<RewardId, { text: string } & Record<string, string | number>>>;
+  'slow-watch': { slip: 1.6, text: 'Time drags 60% longer after a perfect dodge.' },
+  'crossbow-string': { charge: 1.25, text: 'A charged bolt is ready 20% sooner.' },
+  'sealed-lamp': { shows: true, text: 'Hidden things of a district stand on your map.' },
+  'riggers-gloves': { climb: 1.25, text: 'You climb 25% faster.' },
+  'signalmans-coat': { falls: .7, text: 'Falls take 30% less.' },
+} as const satisfies Partial<Record<RewardId, { text: string } & Record<string, string | number | boolean>>>;
 
 export function perkOf(i: Item): string {
   const id = rewardOf(i), all: Partial<Record<RewardId, { text: string }>> = PERKS;

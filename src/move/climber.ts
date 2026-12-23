@@ -337,7 +337,7 @@ export class Climber extends Mover {
     if (what === 'dead') return this.die(drop);
     if (what === 'hurt') {
       const was = this.vital.hp;
-      this.vital.hp = healthAfter(was, this.vital.max, drop);
+      this.vital.hp = was - (was - healthAfter(was, this.vital.max, drop)) * this.falls;
       this.setVel(0, -2, 0); this.enter('stun');
       this.tell({ type: 'land', drop, hurt: was - this.vital.hp, on: 'ground' });
       return;
@@ -790,7 +790,7 @@ export class Climber extends Mover {
     this.tell({ type: 'grab' });
   }
   private tickClimb(c: Controls, look: Look, wx: number, wz: number, wl: number): void {
-    const h = this.hold!, p = this.pos, phys = this.place.phys, tx = h.nz, tz = -h.nx, pace = this.climbPace;
+    const h = this.hold!, p = this.pos, phys = this.place.phys, tx = h.nz, tz = -h.nx, its = this.climbPace, pace = { up: its.up * this.climbs, side: its.side * this.climbs, cost: its.cost };
     if (c.consume('jump')) return this.leapOff(h.nx, h.nz, wx, wz);
     if (c.consume('dodge')) return this.letGo(h.nx, h.nz);
     if (this.stamina <= 0) { this.letGo(h.nx, h.nz); this.tell({ type: 'slip' }); return; }

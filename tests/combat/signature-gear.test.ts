@@ -83,3 +83,11 @@ it('insulates shock and heat separately and visibly reduces shoves in the Conduc
   expect(coat.damage).toBe(bare.damage);
   expect(coat.shoved).toBeLessThan(bare.shoved * .85);
 });
+
+it('gives each thing of a side story what its card says: slower time, a quicker bolt, a quicker climb, a softer fall', async () => {
+  const bolt = async (perk: boolean): Promise<number> => { const r = await ring({ level: 7 }); wearReward(r, 'crossbow-string', perk); r.hand.tap('nextRanged'); r.run(0.6); r.hand.press('aim'); let t = 0; r.run(3, () => { t = r.fight.time; return r.fighter.charge >= 1; }); return t; };
+  expect(await bolt(true)).toBeLessThan(await bolt(false));
+  const r = await ring({ level: 16 }); wearReward(r, 'riggers-gloves'); expect(r.hero.climbs).toBe(PERKS['riggers-gloves'].climb); expect(r.hero.falls).toBe(1);
+  wearReward(r, 'signalmans-coat'); expect(r.hero.climbs).toBe(1); expect(r.hero.falls).toBe(PERKS['signalmans-coat'].falls);
+  wearReward(r, 'slow-watch', false); expect(r.hero.falls).toBe(1);
+});

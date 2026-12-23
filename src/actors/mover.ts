@@ -46,6 +46,7 @@ export class Mover {
   get pose(): LoadPose | null { return null; }
   stamina: number = M.staminaMax;
   dodgeCost: number = M.dodgeCost;
+  /** what he wears: so much faster up a wall, and so much of what a fall takes. 1 without it */ climbs = 1; falls = 1;
   /** has he an umbrella at all? */
   umbrella = true;
   /** stamina a second under it */

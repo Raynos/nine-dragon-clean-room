@@ -36,7 +36,7 @@
     "bowl": [4, 1],
     "dishes": {
       "rice-porridge": 0.4, "fried-dough": 0.3, "beef-noodles": 1, "wonton-soup": 0.8, "roast-goose-rice": 1.5, "fish-balls": 0.5,
-      "steamed-buns": 0.5, "clay-pot-rice": 1.4, "stinky-tofu": 0.6, "egg-tart": 0.3, "herbal-tea": 0.4, "snake-soup": 2
+      "steamed-buns": 0.5, "clay-pot-rice": 1.4, "stinky-tofu": 0.6, "egg-tart": 0.3, "herbal-tea": 0.4, "snake-soup": 2, "bik-has-broth": 0
     }
   }
 }
