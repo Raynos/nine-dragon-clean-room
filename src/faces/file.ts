@@ -132,12 +132,20 @@ function* shape(head: Head, name: string, turn: boolean, slim: boolean): Generat
   if (!p) throw new Error(`This head has no part named ${name}`);
   const data = head.data[p.file];
   const place = places(data, p.place), index = new Uint16Array(data, p.index[0], p.index[1]), same = p.same ? new Uint16Array(data, p.same[0], p.same[1]) : null;
-  if (slim) straight(place, head.file.lips.chin[1] / 1000);
+  const before = slim ? place.slice() : null; if (slim) straight(place, head.file.lips.chin[1] / 1000);
   g.setIndex(new THREE.BufferAttribute(index, 1));
   g.setAttribute('position', new THREE.BufferAttribute(place, 3));
   const small = new Int8Array(data, p.normal[0], p.normal[1]), n = new Float32Array(small.length);
   for (let i = 0; i < n.length; i++) n[i] = small[i] / 127;
-  g.setAttribute('normal', new THREE.BufferAttribute(slim && same ? normals(place, index, same) : n, 3));
+  // the packed normals come from the fine shape. Where the neck was moved they are reckoned anew; anywhere else that would draw the coarse triangles, on the brow as a hard edge
+  if (before && same) {
+    const anew = normals(place, index, same);
+    for (let i = 0; i < n.length; i += 3) {
+      const k = Math.min(1, Math.hypot(place[i] - before[i], place[i + 1] - before[i + 1], place[i + 2] - before[i + 2]) / .001); if (!k) continue;
+      const x = n[i] + (anew[i] - n[i]) * k, y = n[i + 1] + (anew[i + 1] - n[i + 1]) * k, z = n[i + 2] + (anew[i + 2] - n[i + 2]) * k, l = Math.hypot(x, y, z) || 1; n[i] = x / l; n[i + 1] = y / l; n[i + 2] = z / l;
+    }
+  }
+  g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
   if (p.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(data, p.uv[0], p.uv[1]), 2, true));
   const whole = (run: Run, each: number, signed: boolean): THREE.BufferAttribute => {
     const from = signed ? new Int8Array(data, run[0], run[1]) : new Uint8Array(data, run[0], run[1]);
