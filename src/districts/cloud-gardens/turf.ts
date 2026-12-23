@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { dice } from '../../look/stand/street';
 import { between } from '../../look/things/make';
-import { float, mix, positionWorld, sin, smoothstep, texture, vec3 } from '../../look/tsl';
+import { dot, float, mix, positionWorld, sin, smoothstep, texture, vec3 } from '../../look/tsl';
 import type { Rect } from './where';
 
 /** drawn once, for all lawns */ let drawn: THREE.CanvasTexture | null = null;
@@ -22,6 +22,6 @@ export function turf(lawns: readonly Rect[], y: number): THREE.Mesh {
   const at: number[] = [], uv: number[] = [], index: number[] = [];
   for (const { x0, x1, z0, z1 } of lawns) { const n = at.length / 3; for (const [x, z] of [[x0, z0], [x0, z1], [x1, z1], [x1, z0]] as const) { at.push(x, y, z); uv.push(x / METRES, z / METRES); } index.push(n, n + 1, n + 2, n, n + 2, n + 3); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(at.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(index);
-  const m = new THREE.MeshStandardNodeMaterial({ roughness: .95, metalness: 0 }), stripe = smoothstep(-.25, .25, sin(positionWorld.x.mul(Math.PI / 1.1))), patch = sin(positionWorld.x.mul(.9).add(sin(positionWorld.z.mul(.7)))).mul(sin(positionWorld.z.mul(1.1).add(1.3))).mul(.09);
-  m.colorNode = texture(drawn ??= sheet()).rgb.mul(mix(vec3(2, 2.1, 1.5), vec3(2.6, 2.65, 1.9), stripe)).mul(float(1).add(patch)); const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.name = 'lawn'; return mesh;
+  const m = new THREE.MeshStandardNodeMaterial({ roughness: .95, metalness: 0 }), stripe = smoothstep(-.25, .25, sin(positionWorld.x.mul(Math.PI / 1.1))), patch = sin(positionWorld.x.mul(.9).add(sin(positionWorld.z.mul(.7)))).mul(sin(positionWorld.z.mul(1.1).add(1.3))).mul(.09), /* (held back towards grey: at noon it was a neon sheet that everything else stood on) */ blade = texture(drawn ??= sheet()).rgb;
+  m.colorNode = mix(blade, vec3(dot(blade, vec3(.3, .6, .1))).mul(vec3(1.05, 1.05, .7)), .4).mul(mix(vec3(1.6, 1.45, 1.4), vec3(2, 1.85, 1.75), stripe)).mul(float(1).add(patch)); const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.name = 'lawn'; return mesh;
 }
