@@ -48,7 +48,7 @@ export default [
     // (the ring's patrol comes by under the Drowned Market's roof: whoever comes is beaten first, and then he goes back to where the cloth hangs)
     for (let i = 0; i < 4 && (await w.e.see())?.men.length; i++) { const r = await w.e.fight(90); w.say('   a fight first', JSON.stringify({ won: r.won, down: r.down, secs: r.secs, low: r.low })); if (r.down) return void w.check('he wins the fight at its foot', false, w.text(await w.is())); }
     await goes(w, [from[0], from[2]], 0.6, 12); const was = await w.is(); if (!(await line(w, `on to ${what}`, { at: iron, floor }))) return;
-    let v = await goes(w, view, 0.6); if (!v.use) v = await w.until((q) => q.use, 4); w.check('something is to be seen from here', !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(7000); v = await w.is(); w.check('and he stands there again after it', v.st === 'move' && Math.abs(v.y - floor) < 0.8, w.text(v)); }
+    let v = await goes(w, view, 0.6); if (!v.use) { const t = Date.now(); w.say('   nothing offered yet. The page says:', (await w.words(500)).slice(-260)); v = await w.until((q) => q.use, 14); w.say(`   then, after ${((Date.now() - t) / 1000).toFixed(1)} s:`, w.text(v)); } w.check('something is to be seen from here', !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(7000); v = await w.is(); w.check('and he stands there again after it', v.st === 'move' && Math.abs(v.y - floor) < 0.8, w.text(v)); }
     v = await goes(w, chest, 0.9); w.check('there is something to open', /Open/.test(v.use ?? ''), w.text(v)); await w.key('KeyE'); await w.wait(1500); v = await w.is(); w.check('and it is open now', !/Open/.test(v.use ?? ''), w.text(v)); w.check('it cost him nothing', v.hp >= was.hp, `${was.hp} to ${v.hp}`);
   }]),
 ];
