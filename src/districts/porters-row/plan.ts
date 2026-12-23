@@ -15,13 +15,13 @@ export const TOWERS: readonly Tower[] = [{ id: 'row 1', x: -237.9, z: 196.4, hx:
 export const SLITS = TOWERS.slice(1).map((b, i) => { const a = TOWERS[i]!, from = a.z + a.hx, to = b.z - b.hx; return { x: (a.x + b.x) / 2 + a.hz - 1.7, z: (from + to) / 2, half: (to - from) / 2 + .35, turn: (a.yaw + b.yaw) / 2 + 180 }; });
 /** the free sides of the first and the last */
 export const SIDES = [sideOf(TOWERS[0]!, true), sideOf(TOWERS[3]!, false)];
-/** real doors, for the rooms one can enter (metres from the left end of its front): which house */
-const DOORS: Readonly<Record<string, readonly number[]>> = { 'row 2': [6.94] };
+/** Real doors, for the rooms one can enter, by house: metres from the left end of its front, and the room it leads into, once that is open. Then it shows light; without a room it hangs in padlocks */
+const DOORS: Readonly<Record<string, readonly { at: number; to?: string }[]>> = { 'row 2': [{ at: 6.94 }] };
 const SELLS: readonly Front['sells'][] = [['noodles', 'cakes'], ['tailor'], ['herbs', 'hardware'], ['tea', 'roast', 'noodles']];
 export const PLAN: StreetPlan = {
   id: 'porters-row-1', seed: 2208, bare: true, way: [FROM + 1, -100, -90, -80, -70, -60, -48, TO].map(line),
   fronts: [
-    ...TOWERS.map((t, i): Front => ({ id: t.id, ...wallOf(t), foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: (DOORS[t.id] ?? []).map((at, k) => ({ id: `${t.id} door ${k}`, at, y: SHELF + .03, wide: 1.2, high: 2.3, open: false })), sells: SELLS[i]! })),
+    ...TOWERS.map((t, i): Front => ({ id: t.id, ...wallOf(t), foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: (DOORS[t.id] ?? []).map(({ at, to }, k) => ({ id: `${t.id} door ${k}`, at, y: SHELF + .03, wide: 1.2, high: 2.3, open: !!to, to })), sells: SELLS[i]! })),
     // the cliff beside the hall, as real rock before the city's plain one
     { id: 'rock south', kind: 'rock', left: [-241.1, 193], right: [-240.9, 186.1], foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] }, { id: 'rock north', kind: 'rock', left: [-240.7, 171.5], right: [-240.1, 161.6], foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] },
     { id: 'rock end', kind: 'rock', left: [-236.7, 251.2], right: [-236.1, 239.7], foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] },
