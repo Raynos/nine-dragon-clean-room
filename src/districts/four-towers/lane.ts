@@ -4,15 +4,18 @@ import type { Block } from '../../look/kit/block';
 import type { Shape } from '../../look/parts/shape';
 import { DICE, DOOR, HATCH, LANE, LIFT, ROCK } from './plan';
 import { shop } from './shop';
-import { BRONZE, BULB, COVE, DOORGREEN, PLASTER, TILES, WALL, YARD, shaded } from './stone';
+import { BRONZE, BULB, COVE, DOORGREEN, PALE, PLASTER, TILES, WALL, WARM, YARD, shaded } from './stone';
 
 const { x0, x1, z0, z1, high } = LANE;
 export function laneFloor(wet: Shape): void { for (let x = x0 - .3; x < x1; x += 2.2) wet.quad([x, ROCK + .016, z1], [Math.min(x1, x + 2.2), ROCK + .016, z1], [Math.min(x1, x + 2.2), ROCK + .016, z0], [x, ROCK + .016, z0], { ...YARD, wet: Math.round(x) % 3 ? .45 : .9 }, { u0: x, v0: 0 }); }
 
+/** to the road it is fine render that has seen rain, over a foot of pale stone; smooth and bare it was one flat brown sheet as large as the picture */
+const RENDER = { scan: 'concrete-plain', tint: [.98, .88, .72], wet: .3, grime: .38 } as const;
 /** the wall to the road: smooth on that side, bare brickwork on this one */
 function gardenWall(s: Shape): void {
   const { x, z, wide, high: h } = DOOR, a = z - wide / 2, b = z + wide / 2, far = x + .3, y = ROCK;
-  for (const [c, d] of [[z0 - .3, a], [b, z1 + .3]] as const) s.box([x, y, c], [far, y + high, d], WALL, { skip: 'y' }); s.box([x, y + h, a], [far, y + high, b], WALL); s.box([x - .06, y + high, z0 - .3], [far + .06, y + high + .12, z1 + .3], WALL, { bevel: .02 });
+  for (const [c, d] of [[z0 - .3, a], [b, z1 + .3]] as const) { s.box([x, y, c], [far, y + high, d], RENDER, { skip: 'y' }); /* (its foot, the course over the door, and joints between slabs as wide as a man is tall) */ s.box([x - .04, y, c], [x, y + .56, d], PALE, { skip: 'yX', bevel: .012 }); s.box([x - .03, y + h + .2, c], [x, y + h + .32, d], PALE, { skip: 'X', bevel: .01 }); } s.box([x, y + h, a], [far, y + high, b], RENDER); s.box([x - .03, y + h + .2, a], [x, y + h + .32, b], PALE, { skip: 'zZX' }); /* the stone round the door */ for (const [c, d] of [[a - .24, a - .04], [b + .04, b + .24]] as const) s.box([x - .05, y, c], [x, y + h + .2, d], PALE, { skip: 'yX', bevel: .012 }); s.box([x - .05, y + h, a - .24], [x, y + h + .2, b + .24], PALE, { skip: 'X', bevel: .012 });
+  /* a line of light under the course, as the towers have it, and what it throws on the door */ s.box([x - .028, y + h + .18, a - .9], [x - .006, y + h + .2, b + .9], { ...COVE, glow: .35 }); s.lamp({ at: [x - .5, y + h + .1, z], colour: WARM, power: 13, reach: 5, kind: 'lamp' }); s.box([x - .06, y + high, z0 - .3], [far + .06, y + high + .12, z1 + .3], WALL, { bevel: .02 });
   for (const q of [a, b]) s.box([x - .02, y, q - .04], [far + .02, y + h, q + .04], DOORGREEN, { skip: 'y' }); s.box([x - .02, y + h - .06, a], [far + .02, y + h, b], DOORGREEN);
   // the leaf stands open, against the wall inside; a brass plate for the hand
   s.at([far + .02, y, a + .02], -8, () => { s.box([0, .03, -.045], [wide - .08, h - .08, 0], DOORGREEN, { bevel: .008 }); s.box([wide - .3, .95, 0], [wide - .18, 1.25, .008], BRONZE); });

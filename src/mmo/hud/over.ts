@@ -23,6 +23,8 @@ const POINTERS = 4;
 const SMALL = [26, 26, 118, 92] as const, LARGE = [54, 54, 140, 150] as const;
 /** An arrow at the edge of a phone's picture, off both thumbs: it lay on the blade's button, and he tapped blind there. Upright it stays over them all; on its side it stands between the round map and the bow at the right, and over the stick at the left */
 export const offThumbs = (x: number, y: number, w: number, h: number, /** the buttons are at his left */ left = false): number => { const off = left ? x : w - x; return Math.min(w, h) >= 500 ? y : h > w ? Math.min(y, h - 256) : off < 205 ? Math.min(y, 128) : w - off < 170 ? Math.min(y, h - 194) : y; };
+/** and on a desk off the box with his tasks, under the round map: it lay behind it, and only its metres looked out. It stands under it */
+export const offTasks = (x: number, y: number, box: { left: number; right: number; top: number; bottom: number } | null): number => { if (!box || x < box.left - 24 || x > box.right + 24 || y < box.top - 34 || y > box.bottom + 22) return y; return box.bottom + 24; };
 /** over the head of whoever strikes: what to do against it, in a shape and a colour of its own, and it fills up until the blow lands */
 interface Sign { el: HTMLElement; fill: HTMLElement; key: HTMLElement; word: HTMLElement; under: HTMLElement }
 const SIGNS = 5;
@@ -48,7 +50,7 @@ export class Over {
     else if (e.type === 'parry') this.number(e.at, e.precise ? 'Perfect parry' : 'Parried', 'word good'); else if (e.type === 'evade' && e.slip) this.number({ x: g.hero.pos.x, y: g.hero.pos.y + 1.7, z: g.hero.pos.z }, 'Dodged', 'word good'); else if (e.type === 'broken') this.number(over(e.foe), 'Staggered', 'word big');
   }
 
-  /** the boxes of what is being said and of what he can press (its words were under the arrow's metres), and how far (px) each of the goal's marks stands from its place because of it: it slides there, and back when nobody speaks */ private said: Frame[] = []; private readonly off = new Map<string, { x: number; y: number; way: -1 | 0 | 1 }>(); private dt = 0;
+  /** the boxes of what is being said and of what he can press (its words were under the arrow's metres), and how far (px) each of the goal's marks stands from its place because of it: it slides there, and back when nobody speaks */ private said: Frame[] = []; /** the box with his tasks */ private tasks: DOMRect | null = null; private readonly off = new Map<string, { x: number; y: number; way: -1 | 0 | 1 }>(); private dt = 0;
   private yields(s: { x: number; y: number }, cls: string): void {
     const w = innerWidth, h = innerHeight, [l, r, t, b] = Math.min(w, h) < 500 ? SMALL : LARGE, o = this.off.get(cls) ?? { x: 0, y: 0, way: 0 as const }, ways = this.said.map((box) => aside(s.x, s.y, box, { x: w / 2, y: (t + h - b) / 2 }, { left: l, right: w - r, top: t * 0.7, bottom: h - b * 0.6 }, o.way)), to = ways.find((q) => q.way) ?? { x: s.x, y: s.y, way: 0 as const }, k = Math.min(1, this.dt * 14);
     this.off.set(cls, { x: o.x + (to.x - s.x - o.x) * k, y: o.y + (to.y - s.y - o.y) * k, way: to.way }); const n = this.off.get(cls)!; s.x += n.x; s.y += n.y;
@@ -59,7 +61,7 @@ export class Over {
     const edge = Math.min(w, h) < 500 ? SMALL : LARGE, x = (nx * 0.5 + 0.5) * w, y = (ny * 0.5 + 0.5) * h; if (!behind && x > edge[0] && x < w - edge[1] && y > edge[2] * 0.7 && y < h - edge[3] * 0.6) return { x, y, out: false, turn: 0 };
     // (behind him is down, and to the side he would turn to)
     let dx = behind ? v.x : nx * camera.aspect, dy = behind ? d : ny; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; const cx = w / 2, cy = (edge[2] + h - edge[3]) / 2, k = Math.min((dx > 0 ? w - edge[1] - cx : cx - edge[0]) / Math.max(1e-3, Math.abs(dx)), (h - edge[3] - cy) / Math.max(1e-3, Math.abs(dy)));
-    return { x: cx + dx * k, y: offThumbs(cx + dx * k, cy + dy * k, w, h, settings.left), out: true, turn: Math.atan2(dx, -dy) };
+    return { x: cx + dx * k, y: offTasks(cx + dx * k, offThumbs(cx + dx * k, cy + dy * k, w, h, settings.left), Math.min(w, h) < 500 ? null : this.tasks), out: true, turn: Math.atan2(dx, -dy) };
   }
   /** `to`: where he has to go; `comes`: where the next ones come from, before they are there; `learned`: what he knows of the bosses' blows; `key`: what he presses for it, '' on glass */
   points(g: Seen, to: Vec | null, comes: Vec | null, side: Vec | null = null, learned: Learned | null = null, key: (does: 'parry' | 'dodge' | 'jump') => string = () => ''): void {
@@ -109,7 +111,7 @@ export class Over {
   /** `under`: what lies on top of the picture and has to be read, such as the frame of whom he fights. No name stands on it or behind it, nor on a prompt */
   draw(dt: number, g: Seen, under: readonly HTMLElement[] = []): void {
     // (at once when a frame or a prompt comes, or says something else: it is often there for a moment only. The strip under the big bar, with a boss's blow on it, is one of them, and so is what is said)
-    this.dt = dt; const asks = [...document.querySelectorAll('.hint-box:not([hidden]), .mmo-cast.on, .caption.on, #count:not([hidden])')], is = `${under.filter((e) => !e.hidden).length}|${asks.map((e) => e.textContent).join('|')}`; if ((this.framed -= dt) <= 0 || is !== this.asked) { this.framed = 0.15; this.asked = is; this.said = [...document.querySelectorAll('.caption.on, .hint-box:not([hidden])')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); this.frames = [...under, ...asks].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); }
+    this.dt = dt; const asks = [...document.querySelectorAll('.hint-box:not([hidden]), .mmo-cast.on, .caption.on, #count:not([hidden])')], is = `${under.filter((e) => !e.hidden).length}|${asks.map((e) => e.textContent).join('|')}`; if ((this.framed -= dt) <= 0 || is !== this.asked) { this.framed = 0.15; this.asked = is; const box = document.querySelector('.mmo-track')?.getBoundingClientRect(); this.tasks = box && box.height > 4 ? box : null; this.said = [...document.querySelectorAll('.caption.on, .hint-box:not([hidden])')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); this.frames = [...under, ...asks].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); }
     // (as the camera stands now, not as it stood in the last picture)
     g.camera.updateMatrixWorld();
     const { camera, fight, hero } = g, w = innerWidth, height = innerHeight, v = this.v, at = (x: number, y: number, z: number): boolean => { v.set(x, y, z).project(camera); v.x = (v.x * 0.5 + 0.5) * w; v.y = (0.5 - v.y * 0.5) * height; return v.z < 1 && v.z > -1; };

@@ -1,6 +1,6 @@
 // An arrow at the edge of a phone's picture lies on none of the buttons, and not on the stick: it lay on the blade, upright (23 December 2026).
 import { expect, it } from 'vitest';
-import { offThumbs } from '../../src/mmo/hud/over';
+import { offTasks, offThumbs } from '../../src/mmo/hud/over';
 import { thumbLayout } from '../../src/ui/thumbs';
 
 const safe = { top: 0, right: 0, bottom: 0, left: 0 }, EDGE = 26, TOP = 118, LOW = 92;
@@ -12,4 +12,9 @@ for (const [w, h] of [[390, 844], [375, 667], [844, 390], [667, 375]] as const) 
     for (const [id, d] of [...['jump', 'dodge', 'parry', 'grapple', 'attack'].map((id) => [id, buttons[id as 'jump']] as const), ['stick', rest] as const]) { const px = Math.max(x - 18, Math.min(x + 18, d.x)), py = Math.max(y - 18, Math.min(y + 30, d.y)); if (Math.hypot(px - d.x, py - d.y) < d.r - 4) on.push(`${a}° on ${id}`); }
   }
   expect(on).toEqual([]);
+});
+
+it('stands under the box with his tasks, not behind it', () => {
+  const box = { left: 1036, right: 1260, top: 206, bottom: 375 };
+  expect(offTasks(1226, 350, box)).toBeGreaterThan(box.bottom + 20); expect(offTasks(1226, 520, box)).toBe(520); expect(offTasks(600, 300, box)).toBe(300); expect(offTasks(1226, 350, null)).toBe(350);
 });
