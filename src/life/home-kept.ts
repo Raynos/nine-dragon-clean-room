@@ -14,7 +14,7 @@ export function medalsOf(paid: Readonly<Record<string, number>>): { race: string
 }
 
 /** What a room of his has for that (`home` of its Ground). A shelf and a wall are said by their left end as he looks at them, and by the way they face (degrees: 0 looks to +z) */
-export interface HomeAt { /** where he stands to look through it all */ look: Vec; word: string; shelf: { at: V3; turn: number; long: number; boards: readonly Board[] }; /** for the pictures of what he has looked out over: its lower left corner */ wall: { at: V3; turn: number; across: number; up: number }; /** for the medals */ hooks: { at: V3; turn: number; many: number } }
+export interface HomeAt { /** once that mission is done this room is no more, and his things are in that place: whoever wakes up here all the same (he may have stood here last, by his save) is there at once */ moved?: { after: string; to: string }; /** where he stands to look through it all */ look: Vec; word: string; shelf: { at: V3; turn: number; long: number; boards: readonly Board[] }; /** for the pictures of what he has looked out over: its lower left corner */ wall: { at: V3; turn: number; across: number; up: number }; /** for the medals */ hooks: { at: V3; turn: number; many: number } }
 
 /** a thing to be put away: its size (wide, high, deep), and whether another may lie on it */
 export interface Thing { size: V3; flat: boolean }

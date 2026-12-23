@@ -12,7 +12,8 @@ const NAMES = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze' } as const;
 export default {
   id: 'home',
   async begin(o) {
-    const { home } = o.ground; if (!home) return; const all = await hiddenAll(), { won } = o.visit, races = o.visit.file.hero.get(racesPart), kept = keptOf(won.finds), medals = medalsOf(races.paid).sort((a, b) => MEDALS.indexOf(b.medal) - MEDALS.indexOf(a.medal));
+    const { home } = o.ground; if (!home) return; const { moved } = home; if (moved && o.visit.quests.done(moved.after)) { let went = false; return { tick() { if (!went) { went = true; o.goes(moved.to, 'in'); } } }; }
+    const all = await hiddenAll(), { won } = o.visit, races = o.visit.file.hero.get(racesPart), kept = keptOf(won.finds), medals = medalsOf(races.paid).sort((a, b) => MEDALS.indexOf(b.medal) - MEDALS.indexOf(a.medal));
     const found = kept.filter((k) => !k.view).map((k): Found => { const h = all.hidden.get(`${k.place}.${k.id}`); return h ? { look: h.look, paint: h.paint } : { look: 'parcels' }; });
     const look = await homeLook(home, found, kept.filter((k) => k.view).map((k) => `${k.place}.${k.id}`), medals.map((m) => m.medal)); o.game.scene.add(look.group);
     const rows = (shut: () => void): Row[] => {
