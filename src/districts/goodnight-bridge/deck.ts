@@ -31,6 +31,8 @@ export function plates(wet: Shape): void {
 export function bars(s: Shape): void {
   for (const q of GRATES) { for (const e of [-.36, .36]) s.box(spot(FROM, q + e - .02, .008), spot(TO + .4, q + e + .02, .03), BAR); for (let x = FROM; x < TO + .3; x += .14) s.box(spot(x, q - .35, .008), spot(x + .03, q + .35, .028), BAR, { skip: 'y' }); }
 }
+/** down to the net, .33 m each. (With three the last was .41 m, and he did not always get up it) */
+const STEPS = 4;
 const LEAN = .16;
 /** One length of railing: posts that lean out over the drop, a worn wooden grip, four ropes of wire. Its own foot is at 0, +z is outward */
 function rail(s: Shape, long: number, seed: number): void {
@@ -44,10 +46,10 @@ export function railings(b: Block): void {
   const s = b.walls;
   RAIL_PIECES.forEach((q, i) => { const { x, long, z } = railAt(q); b.at([x, DECK, z], q.side > 0 ? 0 : 180, () => rail(s, long, 40 + i)); });
   for (const { side, x } of HATCHES) b.at([x, DECK, MID + side * 10], side > 0 ? 0 : 180, () => {
-    // a chain hangs open beside it, three steps go down
+    // a chain hangs open beside it, the steps go down
     for (const e of [-HATCH, HATCH]) s.tube([[e, .1, -.18], [e, RAIL_HIGH + .3, 0]], .045, KERB, 8, true);
     s.tube(Array.from({ length: 6 }, (_, i): V3 => [-HATCH + .04, .95 - i * .15, .02 + Math.sin(i) * .02]), .014, WIRE, 5);
-    for (let k = 0; k < 3; k++) { const y = -.33 * (k + 1), z = .16 + k * .32; s.box([-HATCH, y - .04, z], [HATCH, y, z + .32], PLATE, { bevel: .01 }); s.box([-HATCH, y - .05, z + .29], [HATCH, y + .004, z + .325], KERB); }
+    for (let k = 0; k < STEPS; k++) { const y = -.33 * (k + 1), z = .16 + k * .32; s.box([-HATCH, y - .04, z], [HATCH, y, z + .32], PLATE, { bevel: .01 }); s.box([-HATCH, y - .05, z + .29], [HATCH, y + .004, z + .325], KERB); }
     for (const e of [-HATCH, HATCH]) s.tube([[e, -.1, .1], [e, -NET.down, 1.3]], .035, GREEN, 6);
   });
 }
@@ -72,7 +74,7 @@ export const netFloors = (): Stop[] => NETS.map(({ side, x0, x1 }) => ({ x: (x0 
 export function deckStops(): Stop[] {
   const out: Stop[] = [];
   for (const q of RAIL_PIECES) { const { x, z, long } = railAt(q); out.push({ x, y: DECK + RAIL_HIGH / 2, z: z + q.side * .09, hx: long / 2, hy: RAIL_HIGH / 2, hz: .1 }); }
-  for (const { side, x } of HATCHES) for (let k = 0; k < 3; k++) { const top = DECK - .33 * (k + 1); out.push({ x, y: top - .06, z: MID + side * (10.16 + k * .32 + .16), hx: HATCH, hy: .06, hz: .17 }); }
+  for (const { side, x } of HATCHES) for (let k = 0; k < STEPS; k++) { const top = DECK - .33 * (k + 1); out.push({ x, y: top - .06, z: MID + side * (10.16 + k * .32 + .16), hx: HATCH, hy: .06, hz: .17 }); }
   for (const { side, x0, x1 } of NETS) { const x = (x0 + x1) / 2, hx = (x1 - x0) / 2, y = DECK - NET.down;
     out.push({ x, y: y + NET.rim / 2, z: MID + side * (NET.out + .16), hx, hy: NET.rim / 2, hz: .12 });
     for (const e of [x0, x1]) out.push({ x: e, y: y + .55, z: MID + side * (NET.from + NET.out) / 2, hx: .08, hy: .65, hz: (NET.out - NET.from) / 2 + .2 }); }

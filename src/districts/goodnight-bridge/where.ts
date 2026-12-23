@@ -41,7 +41,7 @@ export const RAIL_HIGH = 1.16;
  *  the edge to `out` metres off the middle line, and its rim is as high as a railing. Not where the screen hangs, nor under the way to the White Wards */
 export const NET = { down: 1.3, from: HALF, out: 12.5, rim: 1.1 } as const;
 export const NETS: readonly Rail[] = [{ side: 1, x0: GAP.x0 - .2, x1: 15.4 }, { side: -1, x0: HOMES[1]!.x1 - .2, x1: -6.6 }];
-/** the openings in the railing, each with three steps down to the net: the middle of each, and half its width */
+/** the openings in the railing, each with four steps down to the net: the middle of each, and half its width */
 export const HATCH = 0.7;
 export const HATCHES: readonly { side: 1 | -1; x: number }[] = [{ side: 1, x: -39 }, { side: -1, x: -45 }, { side: 1, x: 9.8 }, { side: -1, x: -11.4 }];
 /** the railing in its pieces, without the openings */

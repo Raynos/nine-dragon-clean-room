@@ -33,7 +33,7 @@ test('nobody walks off the deck: at every edge a house, a railing, the way to th
   }
 });
 test('whoever steps through an opening goes down by steps he can climb again, into a net with a rim and two ends', () => {
-  for (const { side, x } of HATCHES) { const floor = (q: number): number => Math.max(-9, ...all.filter((b) => gap({ ...b, y: 0, hy: 99 }, x, 0, MID + side * q) === 0 && b.y + b.hy < DECK + .1).map((b) => b.y + b.hy - DECK)); let was = 0; for (let q = 10.2; q < NET.out - .1; q += .05) { const y = floor(q); expect(Math.abs(y - was), `${x}, ${q.toFixed(2)} m out`).toBeLessThan(.5); was = y; } expect(clear(x, DECK - NET.down, MID + side * (NET.out + .1))).toBe(0); }
+  for (const { side, x } of HATCHES) { const floor = (q: number): number => Math.max(-9, ...all.filter((b) => gap({ ...b, y: 0, hy: 99 }, x, 0, MID + side * q) === 0 && b.y + b.hy < DECK + .1).map((b) => b.y + b.hy - DECK)); let was = 0; for (let q = 10.2; q < NET.out - .1; q += .05) { const y = floor(q); expect(Math.abs(y - was), `${x}, ${q.toFixed(2)} m out`).toBeLessThan(.36); was = y; } expect(clear(x, DECK - NET.down, MID + side * (NET.out + .1))).toBe(0); }
 });
 test('the way through is free, 1.4 m to each side: down the middle, and past the studio stair on the side of the square', () => {
   const by = (x: number): number => (x > STAIR.x0 - 2.6 && x < STAIR.x1 + 1.5 ? 1.8 : 0); for (let x = -66; x <= TO; x += .2) expect(clear(x, DECK, MID + by(x)), `middle, ${x.toFixed(1)}`).toBeGreaterThan(1.4);
