@@ -1,7 +1,7 @@
 // What stands and hangs in Sparrow Town's first street, by hand, in the street's own metres (steel.ts): x south along it, y up, z out to the drop.
 import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { p, painted, plain, turned } from '../../look/things/make';
+import { dyed, p, painted, plain, turned } from '../../look/things/make';
 import { BACK, BAYS, CEILING, FLOOR, HALF, LONG, OUT, spot } from './where';
 import { DARK, FIRE, IRON, PLANK, RED, ROPE, beam, hangs, planks, post, rod, tin } from './steel';
 
@@ -26,9 +26,9 @@ export function paving(s: Shape): void {
     let i = 0; for (let x = .12; x < LONG - .5; i++) {
       const w = Math.min([1.9, 1.5, 2.4, 1.7][i % 4]!, LONG - .3 - x), wood = i % 5 === 3, k = .8 + (i * 29 % 11) / 28; for (const [a, b, off] of [[-HALF, .2, 0], [.2, HALF, .35]] as const) s.quad([x, .014, b], [x + w - .03, .014, b], [x + w - .03, .014, a], [x, .014, a], wood ? { ...PLANK, tint: [.7 * k, .58 * k, .44 * k], wet: .3 } : { scan: i % 3 ? 'metal-sheet' : 'metal-flaking', tint: [.52 * k, .5 * k, .48 * k], wet: .55, grime: .7 }, { u0: x + off, v0: a });
       if (!wood) for (const [a, b, in_] of [[-HALF, -.95, 1], [1, HALF, -1]] as const) {
-        s.quad([x, .02, b], [x + w - .03, .02, b], [x + w - .03, .02, a], [x, .02, a], painted([.03 * k, .105 * k, .222 * k], { wet: .4, grime: .4 }), { u0: x, v0: a });
+        s.quad([x, .02, b], [x + w - .03, .02, b], [x + w - .03, .02, a], [x, .02, a], dyed([.05 * k, .094 * k, .134 * k], { wet: .35, grime: .8 }), { u0: x, v0: a });
         // where feet have worn it: chips along the edge towards the middle, the steel showing
-        for (let c = 0; c < w * 5; c++) { const l = .06 + (c * 37 + i * 11) % 9 * .02, d = .03 + (c * 23 + i * 7) % 7 * .025, X = x + .02 + c / 5, z = in_ > 0 ? b : a; if (X + l < x + w - .03) s.quad(...([[X, 0], [X + l, .01], [X + l * .8, d], [X + l * .2, d * .8]].map(([u, v]): V3 => [u!, .023, z - in_ * v!]) as [V3, V3, V3, V3]), { scan: 'metal-sheet', tint: [.6, .57, .53], wet: .5, grime: .8 }, { normal: [0, 1, 0], u0: X }); }
+        for (let c = 0; c < w * 5; c++) { const l = .06 + (c * 37 + i * 11) % 9 * .02, d = .03 + (c * 23 + i * 7) % 7 * .025, X = x + .02 + c / 5, z = in_ > 0 ? b : a; if (X + l < x + w - .03) s.quad(...([[X, 0], [X + l, .01], [X + l * .8, d], [X + l * .2, d * .8]].map(([u, v]): V3 => [u!, .023, z - in_ * v!]) as [V3, V3, V3, V3]), c % 3 ? { scan: 'metal-sheet', tint: [.6, .57, .53], wet: .5, grime: .8 } : { scan: 'metal-flaking', tint: [1, .5, .3], wet: .3, grime: .8 }, { normal: [0, 1, 0], u0: X }); }
       }
       x += w;
     }
