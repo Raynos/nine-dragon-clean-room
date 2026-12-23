@@ -2,6 +2,7 @@
 # Started by hand, because it takes a while and holds nothing back:
 #   gh workflow run engines.yml -f pages="climb yard foes race walk drains"
 #   gh workflow run engines.yml -f pages="home" -f engines='["webkit","chromium"]'     Chrome beside it, on the same kind of Mac
+#   gh workflow run engines.yml -f pages=""                                             no pages, only whether a script that failed comes again (tools/again.mjs)
 # Its last step fails when a page is not good. The pictures lie with the run for a week.
 name: Other browsers
 
@@ -23,7 +24,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # (no pictures, so it needs no Mac: GitHub has often none free)
+  again:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm install --silent --prefix "$RUNNER_TEMP/pw" playwright-core@1.66.1
+          node "$RUNNER_TEMP/pw/node_modules/playwright-core/cli.js" install --with-deps webkit firefox chromium
+      - run: PLAYWRIGHT_PATH="$RUNNER_TEMP/pw/node_modules/playwright-core" node tools/again.mjs
+
   open:
+    if: inputs.pages != ''
     runs-on: macos-15
     timeout-minutes: 60
     strategy:
@@ -45,11 +63,6 @@ jobs:
           PAGES: ${{ inputs.pages }}
           PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
           PATIENCE: 120000
-      - name: A script that failed comes when it is asked for again
-        if: ${{ !cancelled() }}
-        run: node tools/again.mjs ${{ matrix.engine }}
-        env:
-          PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
       - uses: actions/upload-artifact@v4
         if: always()
         with:

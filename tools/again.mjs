@@ -2,7 +2,7 @@
 // district does not come (src/zone/city/dress.ts). Asked of each engine: a script that fails itself, one whose own part fails, and both with the
 // links a build puts before them. What they share with the rest of the game must run only once, or there are two of it.
 //
-//   node tools/again.mjs [webkit firefox chromium]     .github/workflows/engines.yml does it on GitHub's Mac. PLAYWRIGHT_PATH names the folder of playwright-core
+//   node tools/again.mjs [webkit firefox chromium]     .github/workflows/engines.yml does it on GitHub. PLAYWRIGHT_PATH names the folder of playwright-core
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
