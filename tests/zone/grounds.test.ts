@@ -52,6 +52,11 @@ describe('the street once its mission is over', () => {
     expect(one.visit.won.rares).toEqual(['g-rare']); const two = await open(one.s); two.run(0.5);
     expect(two.camp().length).toBe(1); expect(two.mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ have: 1, of: 2 }, { text: 'Level 3, 2 of them' }] }); expect(two.r.fight.foes.some((f) => f.rare)).toBe(false); expect(two.mmo.marks.map((m) => m.kind)).toEqual(['camp']);
   });
+  it('leaves a gang away that has no floor to stand on, and says so once', async () => {
+    const { r, run, camp, mmo, visit } = await open(), warn = console.warn, said: string[] = []; console.warn = (x: string) => { said.push(x); };
+    try { run(0.5); r.fight.seesAt = () => false; for (let i = 0; i < 6; i++) { for (const f of [...camp()]) (f as unknown as { die(c: string): void }).die('lost'); run(1); } } finally { console.warn = warn; }
+    expect(said.filter((x) => x.includes('g.camp')).length).toBe(1); run(3); expect(camp().length).toBe(0); expect(mmo.marks.some((m) => m.id === 'g.camp')).toBe(false); expect(visit.won.camps).toEqual([]);
+  });
   it('lets something fall for certain the first time that he beats the strong one of a gang, and not every time', async () => {
     const { r, haul, run, visit } = await open(); run(0.5); let prizes = 0; haul.prize = () => { prizes++; }; const kill = (den: string, rank: string): void => { r.fight.emit({ type: 'kill', foe: { den, rank, place: -1, level: 3, pos: { ...r.hero.pos }, kind: { name: 'x', family: 'gang' } } as never, cause: 'hero', credited: true, xp: 0 }); };
     kill('g.camp', 'common'); expect(prizes).toBe(0); kill('g.camp', 'elite'); expect(prizes).toBe(1); kill('g.camp', 'elite'); expect(prizes).toBe(1); kill('g.other', 'elite'); expect(prizes).toBe(2); expect(visit.file.hero.get(jobsPart).bands['g.camp.strong']).toBe(1);
