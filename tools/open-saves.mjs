@@ -157,8 +157,8 @@ const browser = await launch(), queue = [...saves], all = [];
 await Promise.all(Array.from({ length: TABS }, async () => {
   for (let save = queue.shift(); save; save = queue.shift()) {
     let is = await open(browser, base, save);
-    // (nothing broke, but it took too long: that may be the machine, so it gets a second chance)
-    if (is.wrong.length && is.wrong.every((line) => /^(the city is not there|no row|the page is stuck)/.test(line))) { console.log(`slow   ${save.name}: ${is.wrong[0]} Once more.`); is = await open(browser, base, save); }
+    // (nothing broke, but it took too long: that may be the machine, so it gets a second chance. The chip in software gets lost at times, too)
+    if (is.wrong.length && (is.wrong.every((line) => /^(the city is not there|no row|the page is stuck)/.test(line)) || (SHADERS && is.wrong.some((line) => /WebGPU Device Lost/.test(line))))) { console.log(`slow   ${save.name}: ${is.wrong[0]} Once more.`); is = await open(browser, base, save); }
     all.push({ save, ...is });
   }
 }));

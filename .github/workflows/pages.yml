@@ -134,11 +134,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   # The same with every shader really made (WebGPU in software, nothing drawn), and once by the map from Stair Street to Temple Street: is one missing in the
-  # end? It only reports, and holds nothing back: put it into `needs` of `deploy`, and into its `if`, once five publishes in a row were right.
+  # end, so that something isn't drawn? Then nothing is published. (It only reported at first: eight publishes in a row were right, 23 December.)
   shaders:
     needs: build
     if: needs.build.outputs.pages != '[]'
-    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 6
     strategy:
@@ -167,11 +166,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   deploy:
-    needs: [build, open, returning]
-    # `open` and `returning` are left out when no page changed. Whatever fails, nothing is published.
+    needs: [build, open, returning, shaders]
+    # `open`, `returning` and `shaders` are left out when no page changed. Whatever fails, nothing is published.
     if: >-
       ${{ !cancelled() && needs.build.result == 'success' && (needs.open.result == 'success' || (needs.open.result == 'skipped' && needs.build.outputs.pages == '[]'))
-      && (needs.returning.result == 'success' || (needs.returning.result == 'skipped' && needs.build.outputs.pages == '[]')) }}
+      && (needs.returning.result == 'success' || (needs.returning.result == 'skipped' && needs.build.outputs.pages == '[]'))
+      && (needs.shaders.result == 'success' || (needs.shaders.result == 'skipped' && needs.build.outputs.pages == '[]')) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
