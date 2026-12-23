@@ -1,0 +1,28 @@
+// D9, Temple Street, levels 7 to 9: Brother Shek, and what the living make for the dead.
+//
+//   Shape      a hollow in the rock, 46 m long, with a roof of concrete 27 m up. One long side is open to the gorge. No second temple square.
+//   Moving     along a ledge, under the roof between two rows of columns, out on a flat roof; by the wall stair up and down.
+//   Light      what the street makes: incense coils that hang and burn overhead. By day grey light from the gorge as well.
+//   Landmark   a hundred coils over one's head, red at their ends; seen from over the gorge as a slit of embers.
+//   Trade      incense, gold leaf, paper houses and paper money to be burnt, coffins. All of it is made here by hand.
+//   Runs it    Brother Shek, who keeps the burials. Nobody is turned away, and nobody's name is on a stone.
+//   People     coil makers, gold beaters, paper folders, whoever has somebody to bury.
+//   Trouble    they come for the gold leaf, and for what is buried with the dead.
+//   Only here  ash falls like snow. The wall of stone doors, all of them blank. Hang a coil, and it burns for an hour of real time.
+//   Sound      by day the gold beaters' hammers, two and two; by evening only a bell, and ash that makes no sound.
+import type { Card } from '../../zone/city/district';
+import { BACK, BURIAL, FRONT, HOUSES, TURN, toCity } from './where';
+
+/** `turn`: 0 looks along the hollow to the south, 90 out to the gorge, 180 north, -90 to the rock */
+const mark = (q: number, s: number, turn: number) => ({ at: toCity(q, 0.05, s), facing: ((TURN + turn) * Math.PI) / 180 });
+const about = (q: number, s: number, hx: number, hz: number, low: number, high: number) => { const { x, y, z } = toCity(q, 0, s); return { min: { x: x - hx, y: y + low, z: z - hz }, max: { x: x + hx, y: y + high, z: z + hz } }; };
+export const card: Card = {
+  id: 'temple-street', number: 9, name: 'Temple Street', box: { min: { x: -156, y: 104, z: -12 }, max: { x: -108, y: 140.2, z: 48 } },
+  covers: [
+    ...[...FRONT, ...BACK].map(([q, s]) => about(q, s, 2.35, 2.35, -0.2, 21.7)), ...HOUSES.map((h) => about(-6.8, h.s, 4.7, 4.2, -1.45, 9.7)), about(BURIAL.q, BURIAL.s, 2.6, 2.6, -0.1, 5.5),
+    // ribs, beams and ceiling over the first piece
+    { min: { x: -144.2, y: 131.5, z: -8 }, max: { x: -112, y: 140.1, z: 25.2 } },
+  ],
+  unpainted: [{ min: { x: -146, y: 108, z: -8 }, max: { x: -113, y: 131, z: 27 } }],
+  spots: { north: mark(-2.6, 1, 0), hollow: mark(-2.6, 15, 0), burial: mark(-6.4, BURIAL.s, -90), south: mark(-2.6, 26, 180), view: mark(2.6, 15.4, 90) },
+};
