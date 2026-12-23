@@ -22,6 +22,8 @@ export const finds: Finds = {
 const STORE = 'first-station.stores', { x0, x1, z0, z1 } = STORES, from = (f: Foe): boolean => f.den === STORE, at = (x: number, z: number) => ({ x, y: FLOOR + 0.05, z }), middle = at(-58, -37);
 /** he comes up the aisle from the shops, at +z */
 const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(x, z), facing: 0 });
+/** he holds the key to both stores: as strong as two */
+const HEAD = { ...OWN.docker!, elite: true, name: 'Head hoarder', hp: OWN.docker!.hp * 2 };
 /** at the end of a table, before two shops in the west wall, and by the two who talk */
 const ASKED = [at(-69.5, -25.8), at(-77.9, -30), at(-77.9, -24.6), at(-59.4, -8.4)];
 export const zone: Ground = {
@@ -30,6 +32,7 @@ export const zone: Ground = {
   camps: [{ id: STORE, name: 'Rice hoarders', level: 12, respawn: 60, mark: middle, box: { min: { x: x0, y: FLOOR - 1.5, z: z0 }, max: { x: x1, y: FLOOR + 2.5, z: z1 } }, bands: [
     [man('docker', -58.2, -34.6), man('runner', -58.8, -37.4), man('slinger', -58, -41.4)],
     [man('docker', -58.7, -35.2), man('docker', -57.9, -38), man('slinger', -58.3, -41.6)],
+    [{ ...man('docker', -58.3, -36.4), own: HEAD }, man('runner', -58.9, -34.4), man('slinger', -58.1, -41.5)],
   ] }],
   // (at the switchboard: a bad rivet in the trunk is heard before it is seen)
   rounds: [{ id: 'first-station.trunk', name: 'The bad rivet', word: 'Find the bad rivet', start: at(-57.6, TRUNK.z0 + 1), facing: PI / 2, from: { x: -56.6, y: FLOOR + TRUNK.top, z: TRUNK.z0 + 0.4 }, to: { x: -56.6, y: FLOOR + TRUNK.top, z: TRUNK.z1 - 0.4 }, heads: 12, finds: 3, medals: { bronze: 70, silver: 46, gold: 30 } }],
