@@ -2,8 +2,8 @@
 // flights of ours hang from the lid, in the gap between the eighth arch and the ninth, with nothing under them but the river. On every landing somebody left a lamp.
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 
-/** false until the Foundry has its hole and both ends have been walked: then the well stays shut above the second street */
-export const CLIMB: boolean = false;
+/** false: the well is shut above the second street, and the Foundry has no hole (its STAIR.open goes with this) */
+export const CLIMB: boolean = true;
 
 /** the rows above the second street: a landing of the city's on each, open to the river, and a gate before the street behind it. How much higher than the first (m) */
 export const ROWS = [14, 21, 27, 33] as const;

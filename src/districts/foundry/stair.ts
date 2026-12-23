@@ -6,8 +6,8 @@ import type { Flat } from './shapes';
 import { FLOOR, outOf, road } from './where';
 import { BRICK, IRON, RUST, TIN } from './works';
 
-/** Turned on in one commit with the other side's CLIMB, once both ends have been walked: until then the paving is whole */
-export const STAIR: { open: boolean } = { open: false };
+/** goes with the other side's CLIMB. False: the paving is whole */
+export const STAIR: { open: boolean } = { open: true };
 /** the hole, in the city's metres, as agreed with who builds the stair */
 export const HOLE = { x: [-57.3, -55.9], z: [111.3, 115.4] } as const;
 const [W, E] = HOLE.x, [N, S] = HOLE.z, RIM = .14, RAIL = 1.12;
