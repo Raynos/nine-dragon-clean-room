@@ -127,8 +127,9 @@ async function open({ send, listeners }, address, { name: save, row, kept, journ
     }
     if (!wrong.length && !(now.town && pressed)) wrong.push(`${pressed ? 'the city is not there' : `no row "${row}" to press`} after ${PATIENCE / 1000} s. Its last step: ${now.step}. It says: ${now.says} ${now.title ?? ''}`);
     if (!wrong.length) {
-      opened = Date.now(); if (SHADERS) await shaded(run, `${save}, opened`, wrong); if (SHADERS) for (const to of journeys) if (!wrong.length) await goesTo(run, to, wrong); const stood = kept['test-one.stood'];
+      opened = Date.now(); if (SHADERS) await shaded(run, `${save}, opened`, wrong); if (SHADERS) for (const [i, to] of journeys.entries()) if (!wrong.length) await goesTo(run, to, wrong, i < journeys.length - 1); const stood = kept['test-one.stood'];
       if (stood?.place === 'city' && kept['test-one.stay'] === 'city' && !near(now.pos, stood.at)) wrong.push(`he stood at ${said(stood.at)}, and comes back at ${said(now.pos)}`);
+      if (await run(() => !window.one?.game)) return { wrong, pos: now.pos, seconds: (opened - started) / 1000 };
       const parts = await run(begins); ({ zone } = parts); wrong.push(...parts.wrong);
       if (all) { const went = []; for (const id of await run(() => window.__city.dress.cards.filter((c) => c.open).map((c) => c.id))) { const one = await run(everywhere, id, process.env.SPOIL === id); wrong.push(...one.wrong); went.push(one.went); } console.log(`    ${save}, in every open district, views+finds: ${went.join('; ')}`); }
     }
@@ -149,16 +150,20 @@ async function shaded(run, where, wrong) {
 }
 
 /** Runs in the page: he travels to that stop by the map, as the map itself has it done. Says what is wrong */
-const travels = (to) => { const { city } = window.one.mmo, stop = city?.stops.find((x) => x.id.endsWith(to)); if (!stop) return `there is no stop ${to}, only ${city?.stops.map((x) => x.id).join(', ')}`; city.go(stop.id); return ''; };
-/** Runs in the page: is he there, and is it seen? */
-const arrived = (to) => { const { game, town, veiled } = window.one ?? {}, at = (game?.marks?.[to] ?? game?.marks?.[to.split('/')[1]])?.at, p = game?.hero?.pos; return !!town && !veiled && !!at && !!p && Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z) < 25; };
+const travels = (to) => { const { one } = window, { city } = one.mmo, stop = city?.stops.find((x) => x.id.endsWith(to)); if (!stop) return `there is no stop ${to}, only ${city?.stops.map((x) => x.id).join(', ')}`; one.left = true; city.go(stop.id); return ''; };
+/** Runs in the page: is he there, and free? In another place `one` is a new one; within the city he is near the stop */
+const arrived = (to) => { const { left, game, town, veiled } = window.one ?? {}, at = game?.marks?.[to]?.at, p = game?.hero?.pos; return !!town && !veiled && !!p && !document.body.classList.contains('loading') && (!left || (!!at && Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z) < 25)); };
+/** Runs in the page: how far it has come */
+const standing = () => ({ step: document.documentElement.dataset.step, says: document.getElementById('wait')?.textContent ?? '', things: window.one?.screen?.renderer?._objects?._renderObjects?.size, districts: Object.entries(Object.fromEntries(window.__city?.dress.all ?? [])).filter(([, is]) => is === 'comes' || is?.entering).map(([id]) => id) });
 /** Runs in the page: how the districts near him are */
 const districts = () => Object.fromEntries([...window.__city?.dress.all ?? []].map(([id, is]) => [id, typeof is === 'string' ? is : 'stands']));
 /** ms a journey may take: 6 to 17 s are usual on GitHub's machines */ const LONGEST = 60_000;
-async function goesTo(run, to, wrong) {
+async function goesTo(run, to, wrong, soon) {
   lost.on = !!LOST;
   const no = await run(travels, to); if (no) { wrong.push(no); return; } const t0 = Date.now(); let there = false; while (!there && !wrong.length && Date.now() - t0 < LONGEST) { await rest(300); there = await run(arrived, to).catch((e) => (/context|navigat/i.test(e.message) ? false : Promise.reject(e))); }
-  if (!there) { const { step, things } = await run(() => ({ step: document.documentElement.dataset.step, things: window.one?.screen?.renderer?._objects?._renderObjects?.size })).catch(() => ({})); wrong.push(`he does not come to ${to} in ${LONGEST / 1000} s: the page is at "${step}", with ${things} things to draw`); } else { console.log(`    he is at ${to} after ${((Date.now() - t0) / 1000).toFixed(0)} s`); await shaded(run, `on the way to ${to}`, wrong); }
+  const took = ((Date.now() - t0) / 1000).toFixed(0); if (!there) { const is = await run(standing).catch(() => ({})); wrong.push(`he does not come to ${to}: after ${took} s the page is at "${is.step}" and says "${is.says}", with ${is.things} things to draw`); return; }
+  // (a fault of 23 December came only when he left again while a neighbour was still coming in: `soon` leaves after 1.5 s)
+  if (soon) { await rest(1500); const { districts: come } = await run(standing); console.log(`    he is at ${to} after ${took} s, and goes on at once${come.length ? `, while ${come.join(', ')} still ${come.length > 1 ? 'come' : 'comes'} in` : ''}`); } else { console.log(`    he is at ${to} after ${took} s`); await shaded(run, `on the way to ${to}`, wrong); }
   if (LOST && there) {
     const t1 = Date.now(); let is; do { await rest(500); is = await run(districts); } while (/broken|comes/.test(JSON.stringify(is)) && Date.now() - t1 < 60_000);
     console.log(`    districts: ${JSON.stringify(is)}. Asked for: ${[...lost.times].map(([name, n]) => `${name} ${n} times`).join(', ')}`);
