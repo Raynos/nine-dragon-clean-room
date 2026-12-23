@@ -29,6 +29,7 @@ export interface Camp extends Omit<Den, 'wounds' | 'once' | 'foes'> {
 }
 export interface Job { /** once for all grounds */ id: string; name: string; text: string; of: number; counts(f: Foe): boolean; /** where to */ at: Vec;
   /** the place it is done in, if that is another one: he takes it here, and there it is that place's own job of the same `id`. `way`: how he gets there */ in?: string; way?: string;
+  /** offered only while this is so, at his level: the place it is done in may not be open yet */ when?: (level: number) => boolean;
   /** it is no fight: it counts when this has ended well (Haul.gives) */ deed?: string }
 export interface Ground {
   /** where the next mission begins, if it names no door of its own */ missions?: Vec;
@@ -136,7 +137,7 @@ export class Grounds {
   get idle(): boolean { const { save: { done }, ground: { jobs, board, camps } } = this; return !!board && (done > 0 || !camps.length) && !!jobs.length && !jobs.some((j) => this.on(j)); }
   /** what hangs there now: three at most, those first whose people are there. Up to a roof nobody is sent who has just begun */
   choices(): { job: Job; says: string }[] {
-    const { ground: { jobs }, save: { on, done } } = this, all = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !j.in || !on[j.in]).map((job) => ({ job, to: this.camp(job) })).filter(({ to }) => !(this.fresh && to?.c.roof)); return all.sort((a, b) => (a.to?.back ?? 0) - (b.to?.back ?? 0)).slice(0, 3).map(({ job, to }) => ({ job, says: to ? this.about(to) : job.way ?? '' }));
+    const { ground: { jobs }, save: { on, done } } = this, all = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => (!j.in || !on[j.in]) && (j.when?.(this.haul.level) ?? true)).map((job) => ({ job, to: this.camp(job) })).filter(({ to }) => !(this.fresh && to?.c.roof)); return all.sort((a, b) => (a.to?.back ?? 0) - (b.to?.back ?? 0)).slice(0, 3).map(({ job, to }) => ({ job, says: to ? this.about(to) : job.way ?? '' }));
   }
   take(id: string): void { const { save: { on }, ground } = this, job = ground.jobs.find((j) => j.id === id); if (!job || !this.idle) return; on[job.in ?? ground.id] = { id, have: 0 }; this.t = 0; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
   /** where a camp is now: a patrol is where it walks */

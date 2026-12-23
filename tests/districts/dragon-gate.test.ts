@@ -1,5 +1,9 @@
 // Dragon Gate Square: its plan can be dressed, its spots stand on free floor, and it stays within what a district may cost.
 import { expect, test } from 'vitest';
+import { CARDS } from '../../src/zone/city/district';
+import { GROUND } from '../../src/one/m3/ground';
+import { jobs } from '../../src/districts/dragon-gate/work';
+import { zone as station } from '../../src/districts/station-road/zone';
 import { card } from '../../src/districts/dragon-gate/card';
 import { load } from '../../src/districts/dragon-gate/look';
 import { DECK, FLOOR, HOUSES, KIOSKS, PLAN, TEMPLE, isHole } from '../../src/districts/dragon-gate/plan';
@@ -30,4 +34,10 @@ test('the way down to the Night Market is open: a flight of steps with walls rou
   expect(card.ways!.some((w) => w.to === 'night-market'), 'no shutter before it').toBe(false); expect(y).toBeCloseTo(FLOOR - 2.95);
   for (let i = 0; i <= 20; i++) expect(holds(13.2 + (x - 13.2) * i / 20, FLOOR - 3 * Math.max(0, Math.min(1, i / 16)) + 1, z), `free at ${i}`).toBe(false);
   for (const [px, pz] of [[x, 88.9], [x, 92.5], [19.6, z], [15.5, 88.9], [15.5, 92.4]] as const) expect(holds(px, FLOOR - 1.5, pz), `shut at ${px}, ${pz}`).toBe(true);
+});
+test('the work on the stand that is done elsewhere is that place\'s own, by id, name and number, and Station Road\'s waits for the road and for level 2', () => {
+  const there: Record<string, readonly { id: string; name: string; of: number }[]> = { 'stair-street': GROUND.jobs, 'station-road': station.jobs };
+  for (const j of jobs.filter((x) => x.in)) { const own = there[j.in!]!.find((x) => x.id === j.id); expect(own?.name, j.id).toBe(j.name); expect(own?.of, j.id).toBe(j.of); expect(j.way, j.id).toBeTruthy(); }
+  const road = CARDS.find((c) => c.id === 'station-road')!, was = road.open, job = jobs.find((j) => j.in === 'station-road')!;
+  try { road.open = undefined; expect(job.when!(3)).toBe(false); road.open = true; expect([job.when!(1), job.when!(2)]).toEqual([false, true]); } finally { road.open = was; }
 });

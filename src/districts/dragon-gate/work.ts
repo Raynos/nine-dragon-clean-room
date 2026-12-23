@@ -1,5 +1,6 @@
-// The work that hangs out on the square. Nobody fights here: two contracts lead down to the stair street, where its own ones of the same name go on with
-// them (src/one/m3/ground.ts), and one is for the pickpocket in the west lane.
+// The work that hangs out on the square. Nobody fights here: two contracts lead down to the stair street and one to Station Road, where their own ones of
+// the same name go on with them (src/one/m3/ground.ts, ../station-road/zone.ts), and one is for the pickpocket in the west lane.
+import { CARDS } from '../../zone/city/district';
 import type { Job } from '../../zone/grounds';
 import { card } from './card';
 import { FLOOR } from './plan';
@@ -12,5 +13,7 @@ const down = { in: 'stair-street', way: 'In the stair street, past the Night Mar
 export const jobs: readonly Job[] = [
   { id: 'dragon-gate.pickpocket', name: 'The pickpocket', text: 'Catch him in the west lane', of: 1, deed: 'thief', counts: () => false, at: { x: -11.5, y: FLOOR + .05, z: 114 } },
   { id: 'stair-street.dice', name: 'Game over', text: 'Beat the dice players', of: 3, ...down },
+  // (three men of level 2 at once: nothing for his first minutes)
+  { id: 'station-road.free-stair', name: 'The stair is free', text: 'Beat the gang at the cliff stair', of: 3, in: 'station-road', way: 'On Station Road, by train to East Cliff', at: card.spots.stop!.at, counts: () => false, when: (level) => level >= 2 && !!CARDS.find((c) => c.id === 'station-road')?.open },
   { id: 'stair-street.ten', name: 'Clear the stair', text: 'Beat anyone who fights there', of: 10, ...down },
 ];
