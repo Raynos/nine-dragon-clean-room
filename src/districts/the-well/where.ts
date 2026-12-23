@@ -1,0 +1,28 @@
+// D7: where The Well lies in the city. Everything in it is written in metres from the middle of the main tower, on the floor of its topmost
+// ring street; the axes are the city's. By angle: 0 is +z (the bridge in the south), 90 is +x. The first street runs from 0 round to -100.
+import type { Vec } from '../../core/hook';
+import type { V3 } from '../../look/parts/shape';
+
+export const RAD = Math.PI / 180;
+/** the middle of the tower on that floor, city metres */
+export const AT: Vec = { x: 2, y: 211, z: 4 };
+export const toCity = (x: number, y: number, z: number): Vec => ({ x: AT.x + x, y: AT.y + y, z: AT.z + z });
+export const round = (deg: number, r: number): readonly [x: number, z: number] => [Math.sin(deg * RAD) * r, Math.cos(deg * RAD) * r];
+/** a point by angle, metres from the middle, height, and metres aside (to the right of whoever looks in from the wall, so on to larger angles) */
+export const on = (deg: number, r: number, y = 0, by = 0): V3 => { const [x, z] = round(deg, r), a = deg * RAD; return [x + Math.cos(a) * by, y, z - Math.sin(a) * by]; };
+/** All that the city has at the top of the tower, and its bridge in the south. Its plain pieces wholly inside are not drawn: well.json has them,
+ *  clothed. The same boxes stand in tools/zone/well.py */
+export const TOP = { min: { x: -50, y: 176.5, z: -48 }, max: { x: 54, y: 223, z: 56 } } as const;
+export const SOUTH = { min: { x: 2.4, y: 205, z: 53 }, max: { x: 11.6, y: 218, z: 84 } } as const;
+/** the hall at the deck's far end and the stairwell beside it, up to the Night Market's floor at y 226: that one is the market's */
+export const THROAT = { min: { x: 0.9, y: 209.9, z: 82.5 }, max: { x: 22.4, y: 225.95, z: 95.4 } } as const;
+/** The ring street: its inner edge, the front of its houses, the wall at its rim. A bay is as wide as one house */
+export const RING = { edge: 33.1, front: 38.6, rim: 46.6, bay: 11.25 } as const;
+/** the city's own terrace over the street: its middle, half its length, from where to where, its floor */
+export const TERRACE = { deg: -31, half: 6.5, in: 29.4, out: 37.8, y: 5.36 } as const;
+/** the crooked bridge over the middle, on the street's own floor, from the west (-102) to the east (82) */
+export const CROOKED: readonly (readonly [x: number, z: number])[] = [[-32.2, -6.8], [-20, -2], [-2, 16], [18, 17], [32.6, 4.6]];
+/** where the first street ends: a wall of boards on each side, from the edge to the rim */
+export const ENDS = [12, -107] as const;
+/** Mrs Yiu's lift goes up and down here: 8 by 8 m about the middle. Nothing may ever hang or stand in it */
+export const LIFT = { half: 4.7 } as const;

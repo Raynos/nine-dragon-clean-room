@@ -1,0 +1,34 @@
+// D7, The Well, levels 4 to 6: the topmost ring street inside the main tower, 39 m under the square.
+//
+//   In the Drowned Market one lives beside still water and on Hum Street along a cliff. In The Well one lives up and down: whatever the street needs
+//   hangs on ropes and passes the window, and everybody has an ear on Mrs Yiu's lift. (All that stands or happens here has to serve that sentence.)
+//
+//   Shape      a crooked bridge, trusses, huts and sails across the inside of a tower; a street round it under a terrace.
+//   Moving     up and down: baskets, a chicken, a school bag, dinner. Along the street only from rope to rope.
+//   Light      day from above that has come past everybody's washing; warm lamps under the terrace; below it gets dark.
+//   Landmark   the lift's head: two trusses side by side and two great sheaves over the middle.
+//   Trade      rope, and whatever hangs on it.
+//   Runs it    Mrs Yiu, who has stood at the lift's lever for forty-two years.
+//   Only here  a dial in the winch house that says where her lift is.
+//   Sound      pulleys, a bell, somebody calling up a price.
+import type { Card } from '../../zone/city/district';
+import { RAD, SOUTH, THROAT, TOP, on, toCity } from './where';
+
+/** `turn`: 0 looks out to the houses, 180 in over the edge, 90 back to the south bridge, -90 on to the west */
+const mark = (deg: number, r: number, turn: number, by = 0, y = 0.05) => ({ at: toCity(...on(deg, r, y, by)), facing: (deg + turn) * RAD });
+export const card: Card = {
+  id: 'the-well', number: 7, name: 'The Well', box: { min: { x: -50, y: 176.5, z: -48 }, max: { x: 54, y: 228, z: 95.4 } }, covers: [TOP, SOUTH, THROAT], unpainted: [TOP, SOUTH, { min: { x: -1, y: 210, z: 82 }, max: { x: 33, y: 225.9, z: 104 } }],
+  walk: [{ min: { x: -50, y: 209, z: -10 }, max: { x: 40, y: 226, z: 54 } }, { min: { x: 2, y: 209, z: 50 }, max: { x: 12, y: 218, z: 84 } }, { min: { x: 1, y: 209, z: 82 }, max: { x: 20.4, y: 226, z: 94.5 } }],
+  // the head of the stair on the Night Market's floor, and the deck in the west, which nobody has dressed yet: no district has that name, so it stays shut
+  ways: [{ at: { x: 13.6, y: 226, z: 90.6 }, facing: -90 * RAD, wide: 2.4, high: 3, to: 'night-market' }, { at: { x: -49.4, y: 211, z: -0.7 }, facing: -90 * RAD, wide: 8, high: 3.4, to: 'west-slope' }],
+  spots: {
+    street: mark(3, 37, -90), 'stair-head': { at: { x: 13, y: 226.05, z: 90.6 }, facing: 90 * RAD }, hall: { at: { x: 6, y: 211.05, z: 88 }, facing: 0 }, bridge: { at: { x: 6.9, y: 211.05, z: 74 }, facing: Math.PI }, 'west-end': mark(-97, 37, 90), crooked: { at: toCity(-2, 0.05, 16), facing: Math.PI }, terrace: mark(-31, 33.2, 180, 2.2, 5.45),
+    // the noodle shop's counter; its edge is .13 m before the front
+    noodles: mark(-5.8, 37.65, 0, 0.45), 'noodles-keeper': mark(-5.8, 39.45, 180, 0.45),
+    // for the winch house's story, and for a contract under the shrine; 2 m free round each
+    story: mark(-37, 36.4, 0), contract: mark(-22.5, 37.1, 0), tap: mark(-65.4, 36.9, 0), rope: mark(-15.7, 37.4, 0),
+    // the toll men's yard, 4 m free towards the street, their pen behind them; whoever is stronger than they; a rare one on the crooked bridge
+    camp: mark(-84.4, 39, 180), elite: mark(-84.4, 42.6, 180), rare: { at: toCity(8, 0.05, 16.5), facing: Math.PI },
+    'find 1': mark(-16.6, 45.5, -90), 'find 2': mark(-31, 36.9, 0, 5.4, 5.45), view: mark(-28, 34, 180),
+  },
+};

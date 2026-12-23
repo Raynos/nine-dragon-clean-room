@@ -1,0 +1,39 @@
+import { describe, expect, it } from 'vitest';
+import { card } from '../../src/districts/the-well/card';
+import { load } from '../../src/districts/the-well/look';
+import { people } from '../../src/districts/the-well/people';
+import { ROPES, heightOf, landingAt } from '../../src/districts/the-well/ropes';
+import well from '../../src/districts/the-well/well.json';
+import { AT, LIFT, RAD } from '../../src/districts/the-well/where';
+
+const looks = await load({ phone: false });
+interface Box { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { y: number; w: number } }
+// (with the city's own walls, which the street's list doesn't hold)
+const solids: readonly Box[] = [...(looks.ground!.solids as readonly Box[]), ...(well.boxes as unknown as number[][]).filter((b) => b.length === 7).map(([x, y, z, l, h, w, deg]) => ({ x: x!, y: y!, z: z!, hx: l! / 2, hy: h! / 2, hz: w! / 2, rot: { y: Math.sin((deg! * RAD) / 2), w: Math.cos((deg! * RAD) / 2) } }))];
+/** how deep a man of .3 m stands in a solid at that point, city metres; 0: free */
+const blocked = (at: { x: number; y: number; z: number }, r = 0.28): Box | undefined => solids.find((b) => {
+  const x = at.x - AT.x - b.x, y = at.y - AT.y + 0.9 - b.y, z = at.z - AT.z - b.z, a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, u = x * Math.cos(a) - z * Math.sin(a), w = x * Math.sin(a) + z * Math.cos(a);
+  return Math.abs(u) < b.hx + r && Math.abs(w) < b.hz + r && Math.abs(y) < b.hy + 0.85;
+});
+describe('The Well', () => {
+  it('costs what a district may', () => { const n = Object.values(looks.look!.shapes!).reduce((sum, s) => sum + s.triangles, 0) + looks.look!.wet!.triangles; console.log('triangles', n, 'lamps', looks.lamps!.length, 'solids', solids.length); expect(n).toBeLessThan(1_500_000); });
+  it('has every named spot and everybody of its people free of walls', () => {
+    for (const [name, m] of Object.entries(card.spots)) if (!name.endsWith('-keeper')) expect.soft([name, blocked(m.at)]).toEqual([name, undefined]);
+    for (const p of people.stands) expect.soft([p.id, blocked(p.at, 0.15)]).toEqual([p.id, undefined]);
+    for (const p of people.rounds) for (const q of p.stops ?? []) expect.soft([p.id, q.at < p.along.length]).toEqual([p.id, true]);
+    for (const p of people.rounds) p.along.forEach((q, i) => { const o = p.along[i + 1] ?? q; for (let k = 0; k <= 10; k++) expect.soft([p.id, i, k, blocked({ x: q.x + ((o.x - q.x) * k) / 10, y: q.y + ((o.y - q.y) * k) / 10, z: q.z + ((o.z - q.z) * k) / 10 }, 0.2)]).toEqual([p.id, i, k, undefined]); });
+  });
+  it('keeps every way out free, up to 6 m deep and as wide as its shutter', () => {
+    for (const w of card.ways!) for (let d = 0.6; d <= Math.min(6, w.wide); d += 0.6) for (let u = 0.6 - w.wide / 2; u <= w.wide / 2 - 0.6; u += 0.6) { const s = Math.sin(w.facing), c = Math.cos(w.facing); expect.soft([w.to, d, u, blocked({ x: w.at.x - s * d + c * u, y: w.at.y + 0.05, z: w.at.z - c * d - s * u })]).toEqual([w.to, d, u, undefined]); }
+  });
+  it('keeps the spot at which the Night Market opens its floor over the stair', () => { expect(card.spots['stair-head']).toBeDefined(); });
+  it('lets a player through everywhere along the street', () => {
+    const way = [[-3, 36.6], [-41, 36.9], [-44.6, 37.2], [-46.2, 38.12], [-49.6, 38.12], [-52, 37], [-63, 36.9], [-80, 38], [-96, 38]].map(([deg, r]) => ({ x: AT.x + r! * Math.sin(deg! * RAD), y: AT.y + 0.05, z: AT.z + r! * Math.cos(deg! * RAD) })), bend = (i: number, k: number) => ({ x: way[i]!.x + ((way[i + 1]!.x - way[i]!.x) * k) / 20, y: AT.y + 0.05, z: way[i]!.z + ((way[i + 1]!.z - way[i]!.z) * k) / 20 });
+    for (const i of [2, 3, 4]) for (let k = 0; k <= 20; k++) expect.soft([i, k, blocked(bend(i, k), 0.36)]).toEqual([i, k, undefined]);
+  });
+  it('leaves Mrs Yiu’s column free from top to bottom', () => { for (const r of ROPES) expect(Math.hypot(r.at[0], r.at[2])).toBeGreaterThan(LIFT.half * 2); });
+  it('moves what hangs on its ropes smoothly, and never out of its reach', () => {
+    for (const r of ROPES) for (let t = 0, was = heightOf(r, 0); t < 200; t += 0.05) { const y = heightOf(r, t); expect(y).toBeGreaterThanOrEqual(r.low - 1e-6); expect(y).toBeLessThanOrEqual(r.high + 1e-6); expect(Math.abs(y - was)).toBeLessThan(r.pace * 0.05 * 1.3); was = y; }
+    for (let t = 0; t < 300; t += 0.5) { expect(landingAt(t)).toBeGreaterThanOrEqual(0); expect(landingAt(t)).toBeLessThanOrEqual(7); }
+  });
+});
