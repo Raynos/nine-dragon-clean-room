@@ -4,7 +4,7 @@ export const save = 'after-mission-6', as = { level: 8, coins: 600 }, url = '?ci
 const ID = 'the-eleventh-guard', LANDING = [-117, 180.05, -42.4];
 /** the round, in the city (ROUND and ZERO of the yard's where.ts) */ const ROUND = [[.2, 5.2], [4.6, 4.6], [4.6, -4.4], [-.4, -4.9], [-4.8, -4.4], [-4.9, 4.2], [.2, 5.2]].map(([x, z]) => [-130 + x, -61.5 + z]);
 /** from the landing down the back stair; round to the way down, and in at the gate; and the same back */
-const TO_HIM = [[-118.3, -43.3], [-124.6, -43.4], [-125.7, -43.1]], TO_YARD = [[-128.5, -46.5], [-136.7, -50.2], [-136.7, -53.6], [-130.2, -53.6], [-129.6, -55.4]], HOME = [[-129.6, -55], [-130, -53.6], [-136.7, -53.6], [-136.7, -50.2], [-128.6, -44.2]];
+const TO_HIM = [[-118.3, -43.3], [-124.6, -43.4], [-125.7, -43.1]], TO_YARD = [[-128.5, -46.5], [-136.7, -50.2], [-136.7, -53.6], [-130.2, -53.6], [-129.6, -55.4]], HOME = [[-129.6, -55], [-130, -53.6], [-136.7, -53.6], [-136.7, -50.2], [-128.6, -44.2], [-127.2, -43.1]];
 const now = (w) => w.p.evaluate((id) => {
   const o = window.one, q = o.visit.quests, h = o.game.hero.pos, r = document.querySelector('.talk-reply'), text = [...document.querySelectorAll('[class*=talk], [class*=caption]')].filter((x) => x.getBoundingClientRect().width).map((x) => x.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)[0] ?? '';
   return { step: q.save.on[id] ?? null, done: q.done(id), chose: q.save.chose[`${id}.nurse`] ?? null, talking: !!o.words?.talking, replies: !!r && r.getBoundingClientRect().width > 0, text: text.slice(0, 160), x: +h.x.toFixed(1), y: +h.y.toFixed(1), z: +h.z.toFixed(1), hp: Math.round(o.game.fight.fighter.hp), /* (those in the yard, and not a gang of the row below) */ men: o.game.fight.foes.filter((m) => m.alive && !m.yielded && Math.abs(m.pos.y - 173) < 5 && Math.hypot(m.pos.x + 130, m.pos.z + 61.5) < 16).length };
@@ -19,7 +19,7 @@ const talks = async (w, what, yes, answer = null) => {
   }); return w.check(what, yes(q), short(q));
 };
 const goes = async (w, what, way, near = .55) => { let r = { d: 0 }; for (const [i, [x, z]] of way.entries()) { r = await w.e.walk(x, z, near, 12, { flat: true }); if (r.d > near + .6) return w.check(`${what}, corner ${i + 1}`, false, `${r.d.toFixed(1)} m off, ${short(await now(w))}`); } return w.check(what, true, short(await now(w))); };
-const use = async (w, word, secs, hold = 0) => { const v = await w.until((q) => q.use === word, secs); if (!w.check(`"${word}" is offered`, v.use === word, w.text(v))) return false; await w.key('KeyE', hold || 70); await w.wait(300); return true; };
+const use = async (w, word, secs, hold = 0) => { /* (what is held is a prompt and no use) */ const says = () => w.p.evaluate(() => window.one.playing?.prompt?.text ?? window.one.playing?.use?.()?.word ?? null); let is = null; for (let i = 0; i < secs * 8 && (is = await says()) !== word; i++) await w.wait(120); if (!w.check(`"${word}" is offered`, is === word, `${is}, ${w.text(await w.is())}`)) return false; await w.key('KeyE', hold || 70); await w.wait(300); return true; };
 
 const stair = async (w) => {
   await w.put(LANDING, w.WEST, 6000); if (!(await goes(w, 'down the back stair', TO_HIM))) return; const v = await w.until((q) => q.use === 'Talk', 8); if (!w.check('Cheuk can be spoken to', v.use === 'Talk', w.text(v))) return; await w.key('KeyE');

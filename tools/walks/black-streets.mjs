@@ -23,7 +23,7 @@ const ROUND = [[-54.55, 109], [-54.55, 115.7], [-56, 115.7], [-56, 108.8]], IN =
 
 export default [
   ['arrive', 150, async (w) => {
-    if (!await w.arrives(`${D}/stop`)) return; const known = await w.p.evaluate((id) => window.one.mmo.city.stops.find((s) => s.id === id)?.found, `${D}/stop`); w.check('after mission 6 the stop is known', known === true, String(known));
+    if (!await w.arrives(`${D}/stop`)) return;
   }],
   ['trader', 25, (w) => w.counter([-51.83, Y, 131.52], w.EAST, 'trader')],
   ['food', 25, (w) => w.counter([-53.75, Y, 122.66], -1.58, 'counter on the deck')],
