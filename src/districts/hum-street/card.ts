@@ -29,6 +29,9 @@ export const card: Card = {
   // The city has its own two short bridges since 878defec, to the landing and over the gap, right where the gratings lie: a porch and rails stood in the
   // middle of the way in. The gratings carry him, so these go. (A piece counts by the circle round it, so the boxes are larger than the bridges)
   gone: [{ min: { x: 72.7, y: FLOOR - .5, z: -165.4 }, max: { x: 76.6, y: FLOOR + 3.2, z: -159.3 } }, { min: { x: 73.3, y: FLOOR - .5, z: -161 }, max: { x: 75.7, y: FLOOR + .6, z: -158.4 } }, { min: { x: 70.9, y: FLOOR - .1, z: -136.1 }, max: { x: 76.9, y: FLOOR + 1.4, z: -129.9 } }],
+  // Whatever is painted on the city along the gallery: nobody sees it under the dressed street, and it stood in his way all the same (a flat thing at 0.94 m, right
+  // across the small gate at the end)
+  unpainted: [{ min: { x: FRONT - EDGE - .4, y: FLOOR - .1, z: FROM - .5 }, max: { x: FRONT + .3, y: FLOOR + 3.6, z: FROM + END + .5 } }],
   // where he may be: the landing with Auntie Kiu's roof, the grating, the rib up to under the next one, and the well
   walk: [{ min: { x: 66, y: FLOOR - .2, z: -170.8 }, max: { x: 81, y: FLOOR + 9, z: -163.7 } }, { min: { x: FRONT - EDGE, y: FLOOR - .4, z: -164 }, max: { x: FRONT + .2, y: FLOOR + 6.8, z: FROM + END } }, WELL,
     // (and the Gauge's bridge, as far as the arch in the tower)
