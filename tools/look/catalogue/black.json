@@ -1,0 +1,12 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "laundry-spill", "pack": "things", "file": "laundry_spill.glb", "triangles": [764], "most": 128, "sharp": "^q_", "mosts": {"q_(clothes|willow|bowl|tiles|mould|pipes|fuses|meter|door|altar|cart|ticking|tin|sack)": 256, "q_": 128}},
+  {"name": "broken-bowls", "pack": "things", "file": "broken_bowls.glb", "triangles": [506], "most": 128, "sharp": "^q_", "mosts": {"q_(clothes|willow|bowl|tiles|mould|pipes|fuses|meter|door|altar|cart|ticking|tin|sack)": 256, "q_": 128}},
+  {"name": "paper-windmill", "pack": "things", "file": "paper_windmill.glb", "triangles": [74], "most": 128, "sharp": "^q_", "mosts": {"q_(clothes|willow|bowl|tiles|mould|pipes|fuses|meter|door|altar|cart|ticking|tin|sack)": 256, "q_": 128}},
+  {"name": "left-cart", "pack": "things", "file": "left_cart.glb", "triangles": [1740], "most": 128, "sharp": "^q_", "mosts": {"q_(clothes|willow|bowl|tiles|mould|pipes|fuses|meter|door|altar|cart|ticking|tin|sack)": 256, "q_": 128}},
+  {"name": "pipe-heap", "pack": "things", "file": "pipe_heap.glb", "triangles": [698], "most": 128, "sharp": "^q_", "mosts": {"q_(clothes|willow|bowl|tiles|mould|pipes|fuses|meter|door|altar|cart|ticking|tin|sack)": 256, "q_": 128}},
+  {"name": "torn-wall", "pack": "things", "file": "torn_wall.glb", "triangles": [544], "most": 128, "sharp": "^q_", "mosts": {"q_(clothes|willow|bowl|tiles|mould|pipes|fuses|meter|door|altar|cart|ticking|tin|sack)": 256, "q_": 128}, "wall": true},
+  {"name": "dead-meters", "pack": "things", "file": "dead_meters.glb", "triangles": [334], "most": 128, "sharp": "^q_", "mosts": {"q_(clothes|willow|bowl|tiles|mould|pipes|fuses|meter|door|altar|cart|ticking|tin|sack)": 256, "q_": 128}, "wall": true},
+  {"name": "cold-altar", "pack": "things", "file": "cold_altar.glb", "triangles": [556], "most": 128, "sharp": "^q_", "mosts": {"q_(clothes|willow|bowl|tiles|mould|pipes|fuses|meter|door|altar|cart|ticking|tin|sack)": 256, "q_": 128}},
+  {"name": "lamp-oil", "pack": "things", "file": "lamp_oil.glb", "triangles": [186], "most": 128, "sharp": "^q_", "mosts": {"q_(clothes|willow|bowl|tiles|mould|pipes|fuses|meter|door|altar|cart|ticking|tin|sack)": 256, "q_": 128}},
+  {"name": "slack-mattress", "pack": "things", "file": "slack_mattress.glb", "triangles": [368], "most": 128, "sharp": "^q_", "mosts": {"q_(clothes|willow|bowl|tiles|mould|pipes|fuses|meter|door|altar|cart|ticking|tin|sack)": 256, "q_": 128}}
+] }
