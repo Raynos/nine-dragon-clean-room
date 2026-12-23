@@ -38,7 +38,7 @@ export const handStops = (): { at: [number, number, number]; half: [number, numb
 /** one mesh for each list they come from */
 export async function hands(): Promise<THREE.Mesh[]> {
   const from = async (facts: object, open: () => Promise<unknown>): Promise<THREE.Mesh[]> => { const props = await open() as Props<string>, g = new Green(); for (const h of HANDS) if (h[0] in facts) { const { at, turn } = place(h); g.at(at, turn, () => { props.put(g, h[0]); }); } const whole = props.mesh(g);
-    // (in lengths of the street, as dress.ts cuts all else: what is out of view isn't drawn, on the screen or into the shadow's picture)
-    return tilesOf(whole.geometry, 32).map((q) => { const m = new THREE.Mesh(q, whole.material); m.name = whole.name; m.castShadow = m.receiveShadow = true; return m; }); };
+    // (in lengths of the street, as dress.ts cuts all else: what is out of view isn't drawn. And they throw no shadow: 260,000 triangles for spots nobody misses)
+    return tilesOf(whole.geometry, 32).map((q) => { const m = new THREE.Mesh(q, whole.material); m.name = whole.name; m.receiveShadow = true; return m; }); };
   return (await Promise.all([from(WEST_MARKET, openWestMarket), from(LANE_PROPS, openLane), from(PROPS, openProps), from(STREET, openStreet)])).flat();
 }
