@@ -19,6 +19,8 @@ export interface OwnKind extends Omit<Kind, 'family' | 'rare' | 'tint' | 'brain'
   strong?: boolean;
   /** how much harder than his kind he hits: for the strong one of a gang. 1 without it */
   dmg?: number;
+  /** the share of his full health that a finishing blow takes, when it isn't his end. Without it RULES.finishTakes: then the third one ends him, however much health he has */
+  ends?: number;
   /** a rare one in the street leaves this the first time: a thing with a name (UNIQUE_REWARDS in src/game/items.ts). A variant leaves the one that is called like him */
   leaves?: string;
   /** what an outline 20 m off says: one line, for whoever makes the finished body */

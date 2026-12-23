@@ -462,7 +462,7 @@ export class Fighter {
   /** it lands */
   private finishes(f: Foe): void {
     const p = this.hero.pos, d = Math.hypot(f.pos.x - p.x, f.pos.z - p.z) || 1, all = (f.rank === 'common' && f.level <= this.level + 2) || f.hp <= f.maxHp * RULES.finishUnder, dx = (f.pos.x - p.x) / d, dz = (f.pos.z - p.z) / d;
-    const r = f.hit({ amount: all ? f.hp : f.maxHp * RULES.finishTakes, poise: 0, knock: FINISHER.knock, heavy: true, dx, dz, finish: true }), w = this.act!.weapon;
+    const r = f.hit({ amount: all ? f.hp : f.maxHp * f.ends, poise: 0, knock: FINISHER.knock, heavy: true, dx, dz, finish: true }), w = this.act!.weapon;
     this.hp = Math.min(this.maxHp, this.hp + this.maxHp * RULES.finishHeals);
     this.hero.stamina = M.staminaMax;
     this.fight.freeze(RULES.finishStop, f);

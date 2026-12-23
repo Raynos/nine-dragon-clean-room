@@ -17,6 +17,7 @@ import { M } from '../../src/metrics';
 import { ROOFS } from '../../src/one/m7/roofs';
 import { mission } from '../../src/one/m7';
 import { M7 } from '../../src/one/m7/beats';
+import { AT, GREEN } from '../../src/one/m7/forty';
 import { heapIn } from '../../src/one/m7/inside';
 import { car, PASSING, PLANK, STOPS } from '../../src/one/m7/lift';
 import { rideIn, STAND } from '../../src/one/m7/ride';
@@ -146,3 +147,8 @@ async function onFoot(id: string, beat: string, most = 60): Promise<{ says: stri
 it('counts the street, and then one more, on a button without a word', { timeout: 60_000 }, async () => { const r = await onFoot('gap', 'roll-call'); expect(r.state).toBe('done'); expect(r.words).toEqual(['']); expect(r.counts.at(-1)).toBe('Red Door 612'); expect(r.counts).toContain('Red Door 611'); });
 it('goes to Fei by the screen, and then the box of tickets comes and goes', { timeout: 60_000 }, async () => { const r = await onFoot('gap', 'good-news'); expect(r.state).toBe('done'); expect(r.t).toBeGreaterThan(7); expect(r.says).toEqual(['Find her under the screen']); });
 it('knocks at the door without a house, opens it himself, and goes through it to the table', { timeout: 60_000 }, async () => { const r = await onFoot('evening', 'frame'); expect(r.state).toBe('done'); expect(r.words).toEqual(['Knock', 'Open']); expect(r.says).toEqual(['Go to the red door', 'Go to the table']); });
+
+it('nobody of the forty stands in Gao, in the woman in green or in one another', () => {
+  const at = [...AT.map((s) => s.at), [GREEN.x, GREEN.z] as const, [-1.6, -1.3] as const]; let least = 9;
+  at.forEach((a, i) => at.slice(i + 1).forEach((b) => { least = Math.min(least, Math.hypot(a[0] - b[0], a[1] - b[1])); })); expect(least).toBeGreaterThan(.3); for (const a of AT) expect(Math.hypot(a.at[0] - GREEN.x, a.at[1] - GREEN.z)).toBeGreaterThan(.55);
+});

@@ -15,18 +15,20 @@ import { chat } from './talk';
 
 /** s she holds the door; how near (m) he has to be to read the log, and to be spoken to */
 export const HOLDS = { door: 10, reads: 1.3, talks: 1.9 } as const;
+/** where the woman in green waits, behind Gao */
+export const GREEN = { x: -2.6, y: 0, z: -2.1, facing: 0.9 } as const;
 /** Where the other thirty-eight are: at their hooks along the wall, on the bench before it, and in twos in the room. Nobody stands between the hatch, the log and the hoist */
 export const AT: readonly Spot[] = Array.from({ length: 38 }, (_, i) => {
   const r = (k: number): number => hash2(i, k) - 0.5;
   if (i < 17) return { at: [hook(i)[0] * 1.02 + r(3) * 0.1, 2.72 + r(4) * 0.16], facing: r(5) * 0.7, busy: true };
   if (i < 25) return { at: [-4.2 + (i - 17) * 1.02 + r(3) * 0.2, 2.02 + r(4) * 0.2], facing: Math.PI + r(5), busy: i % 2 === 0 };
   if (i < 33) { const g = Math.floor((i - 25) / 2), e = (i - 25) % 2 ? 1 : -1, x = [-4.4, -2.9, 1.9, 3.2][g]!, z = [1.3, 1.0, 1.15, 0.95][g]!; return { at: [x + e * 0.34, z + r(4) * 0.1], facing: (e > 0 ? -1 : 1) * (Math.PI / 2 + r(5) * 0.4), busy: false }; }
-  const k = i - 33; return { at: [-4.45 + k * 0.62, -2.6 + 0.35 * (k % 2)], facing: Math.PI / 2 + r(5), busy: k % 2 === 0 };
+  const k = i - 33; return { at: ([[-4.45, -2.6], [-4, -2.2], [-3.45, -2.65], [-3.35, -1.75], [-2.75, -2.72]] as const)[k]!, facing: Math.PI / 2 + r(5), busy: k % 2 === 0 };
 });
 
 export const forty: Beat = ({ game, fresh }) => {
   const { marks, hero } = game, all = People.of(game, AT), c = Cast.in(game), { log } = ROOM, exit = marks.hoist.at; if (fresh) game.put('start');
-  const gao = c.has('gao') ?? c.put('gao', GAO_OPEN, { ...marks.gao.at, facing: marks.gao.facing }), green = c.has('green') ?? c.put('green', WOMAN_IN_GREEN, { x: -2.6, y: 0, z: -2.1, facing: 0.9 }); gao.bears = 'loose'; green.bears = 'before';
+  const gao = c.has('gao') ?? c.put('gao', GAO_OPEN, { ...marks.gao.at, facing: marks.gao.facing }), green = c.has('green') ?? c.put('green', WOMAN_IN_GREEN, { ...GREEN }); gao.bears = 'loose'; green.bears = 'before';
   // (the two who come up the stair; till then they are there and not seen, so that nothing of them is made while he looks)
   const guards = [0, 1].map((i) => { const g = c.put(`stair-${i}`, { ...HO, seed: 4021 + 7 * i }, { x: -ROOM.x - 0.9 - i * 0.7, y: -9, z: ROOM.stair.z, facing: Math.PI / 2 }); g.looks = () => (told ? hero.pos : null); return g; });
   if (painted() && !gao.body.sockets.gripR.getObjectByName('beard')) { gao.body.sockets.gripR.add(beard(gao.body, false)); void headed(gao.body, 'gao'); void headed(green.body, 'green-woman'); }
