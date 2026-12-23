@@ -12,7 +12,7 @@ def smear(colour, pos, on):
     """how much of each texel is such a fleck, and the colour without them: the tone of the plain skin round it"""
     y, z, x = pos[..., 1], pos[..., 2], np.abs(pos[..., 0])
     size = len(colour) / 2048
-    where = on * step(-22, -32, y) * step(-24, -36, z) * step(-108, -96, z) * step(30, 40, x) * step(-150, -140, y)
+    where = on * step(-22, -32, y) * step(-24, -36, z) * step(-108, -96, z) * step(14, 24, x) * step(-150, -140, y)
     lit = (colour @ [.3, .59, .11]).astype(np.float32)
 
     def around(values, weight, sigma):
