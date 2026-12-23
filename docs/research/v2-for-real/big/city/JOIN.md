@@ -334,7 +334,7 @@ missions, 397 with neither.
 
 Mission places still owed, by owner:
 
-- [x] skeleton: the company lift (M7), drawn in city/companylift.py, from the next city on
+- [x] skeleton: the company lift (M7), drawn in city/companylift.py, in city 878defec
 - [ ] skeleton: the station (M2, 19), no floor to stand on
 - [ ] skeleton: the storm doors (M9, 19, 20), not in the model
 - [ ] skeleton: the terminus in the rock (M2, 19), not in the model
@@ -1721,64 +1721,65 @@ no figure are missing.
 
 ## What keeps homes from the start
 
-**Newest walk: city 54ab8281 (22 December, 17:16, main at b8c36b79): 14,264 of 18,982 homes,
-75%, and 42 of 44 mission places.** The city before it, 8f597dc4 of 14:05, had 8,797, 47%,
-and 37. This is the city the open zone stands on. The tables further down are of a47db13b.
+**Newest walk: city 878defec (22 December, 22:20, main at b273b12b): 14,470 of 18,982
+homes, 76%, and 42 of 44 mission places.** The city before it, 54ab8281 of 17:16, had
+14,264. No floor, stair or wall has moved in the frozen districts, apart from
+26 pieces of the main tower's bridge feet, moved on purpose. The whole city has not
+been through the storm with these parts yet. The tables further down are of a47db13b.
 
-| District | Homes | Reached | In 8f597dc4 |
+| District | Homes | Reached | In 54ab8281 |
 |---|---|---|---|
-| The New Tower | 4,300 | 4,300 | 0 |
-| Sparrow Town | 2,023 | 966 | 895 |
-| The Four Towers | 1,945 | 1,195 | 803 |
-| The Foundry | 1,830 | 746 | 722 |
+| The New Tower | 4,300 | 4,300 | 4,300 |
+| Sparrow Town | 2,023 | 969 | 966 |
+| The Four Towers | 1,945 | 1,195 | 1,195 |
+| The Foundry | 1,830 | 752 | 746 |
 | Riverside | 1,432 | 1,409 | 1,409 |
-| Station Road | 919 | 693 | 550 |
-| Drowned Market | 898 | 898 | 900 |
-| West Market | 740 | 506 | 411 |
-| The Well | 715 | 715 | 680 |
-| Hanging Village | 694 | 559 | 415 |
-| Engine Row | 616 | 543 | 498 |
-| Hum Street | 600 | 190 | 190 |
-| Coffin Row | 587 | 551 | 393 |
+| Station Road | 919 | 693 | 693 |
+| Drowned Market | 898 | 898 | 898 |
+| West Market | 740 | 508 | 506 |
+| The Well | 715 | 715 | 715 |
+| Hanging Village | 694 | 593 | 559 |
+| Engine Row | 616 | 543 | 543 |
+| Hum Street | 600 | 211 | 190 |
+| Coffin Row | 587 | 551 | 551 |
 | Kitchen Line | 414 | 166 | 166 |
 | Red Door | 346 | 149 | 149 |
-| Temple Street | 291 | 144 | 121 |
+| Temple Street | 291 | 283 | 144 |
 | White Wards | 239 | 232 | 232 |
 | Kite Roofs | 174 | 137 | 137 |
-| Goodnight Bridge | 90 | 90 | 83 |
-| Cloud Gardens | 87 | 75 | 44 |
+| Goodnight Bridge | 90 | 90 | 90 |
+| Cloud Gardens | 87 | 75 | 75 |
 | Dragon Gate Square | 41 | 0 | 0 |
 
 - **The two mission places not reached** are no faults of the drawing: First Station's
   walkway lies behind mission 12's story door, and with the door open the walk gets
-  through. The company lift isn't drawn.
-- **Shut since c421baa1: ring 4 inside the main tower**, height -90, 45 floors. The cause is
-  proved: footings of the tower's top stood in front of its stair mouths. Five of them are
-  moved on main (fd725fe1), away from the mouths of rings 4, 5 and 6. Low Road West can only
-  be reached from ring 4, and from there the Upper Court and the temple rows: two short
-  bridges are on main for that (51fdcc64, 67c4c300). None of it is in this city yet.
-- Shut: stair u.clW33s, 91 floors, at (-139.5, 75.1, -134.5): its street end lies under the
-  shop u.goldlip15.
+  through. The other is the company lift: drawn now, but `places.py` still has no point
+  for it.
+- **New in this city:** nine short bridges, ring 4 of the main tower with Low Road West and
+  the temple rows (283 homes in Temple Street instead of 144), a plate round the shop
+  u.goldlip15 on Gold Street (84 floors of the Hanging Village), mission 7's lift, and the
+  New Tower as one pale wall. All 7 rings of the main tower are reached.
 - The walk goes over what is drawn. The 61 lattice masts under the main tower's top
   (top.b*.p*) are not drawn there, though the game's file has them: nobody has walked past
   them yet.
 - Hanging Village: 112 of 171 floors, before 25. Gold Street is open to its north end.
 - Railway: no floor of the city has less than 2.5 m under any piece of it.
-- On main since, not in this city: nine short bridges (ff60ebe9 to 1fbc5b11, 51fdcc64,
-  67c4c300) and the moved feet. In a trial walk with all of them, 7 of 7 rings of the main
-  tower are reached instead of 6, and 14,433 homes, 76%, 169 more than now. Most of them are
-  in Temple Street: 283 instead of 144. In storms of their groups nothing fell in these
+- **Tested group by group, not in the whole city:** the short bridges and the moved feet.
+  In storms of their groups nothing fell in these
   tests: 0 of 2,385, 0 of 3,535, 0 of 8,631 and 0 of 1,607 blocks (core.py 61005ddb, new
   rule for hollows, big blocks). That was group by group, not the whole city.
-- **Mission 7's lift is drawn** (`city/companylift.py`), not in this city: an open iron mast
-  with four legs in the gorge before the Red Door, from the landing at -62 to the staff room
-  at 145, held to the cliff by four footbridges and four level ties. Trial walk with it:
-  14,433 homes, no floor lost, all its bridges and decks reached. In storms of the mast with
-  the house its bridge lies on nothing falls in these tests: 0 of 1,700 blocks (core.py
-  61005ddb, new rule for hollows, big blocks, normal load and wind). The hardest joint is
-  used to 83%, over the working limit of 60%. That is the mast alone, not the whole city.
-  First versions fell for three reasons: rails in one piece acted as a fifth leg, leaning
-  props pulled a leg out of the ground, and bridges hung on one pin in soft lattice.
+- **Mission 7's lift** (`city/companylift.py`): an open iron mast with four legs in the
+  gorge before the Red Door, from the landing at -62 to the staff room at 145, held to the
+  cliff by four footbridges and four level ties. On foot only the decks at 80 and 145 with
+  their bridges are reached. The foot is shut on purpose, and the bridge at 43 ends on a
+  roof without a way. The street bridge at 0 ends 0.7 m short of Station Road, a fault for
+  the next join; this file said before that all decks are reached, which was wrong. In
+  storms of the mast with the house its bridge lies on nothing falls in these tests: 0 of
+  1,700 blocks (core.py 61005ddb, new rule for hollows, big blocks, normal load and wind).
+  The hardest joint is used to 83%, over the working limit of 60%. That is the mast alone,
+  not the whole city. First versions fell for three reasons: rails in one piece acted as a
+  fifth leg, leaning props pulled a leg out of the ground, and bridges hung on one pin in
+  soft lattice.
 - **From this city on the floors, stairs and walls of six districts are frozen**, because
   they are being dressed: Dragon Gate Square, West Market, Kitchen Line, Red Door, Night
   Market, Station Road. Ask the district's builder before you change one.
