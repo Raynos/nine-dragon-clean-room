@@ -120,7 +120,7 @@ export const kind: OwnKind = {
   id: 'winchman', family: 'works', name: 'Winchman', zh: '絞車長', levels: [7, 12], strong: true, elite: true, heavy: true,
   outline: 'The biggest of the riggers: a drum on his back as wide as he is, two cranks, and a hook as long as a forearm in either fist.',
   asks: 'Let him throw both. Cut one line while the other is out, and the other pulls him down.',
-  hp: 12, speed: 4.4, keep: 5, poise: 9, radius: 0.5, height: 1.93,
+  hp: 10.8, speed: 4.4, keep: 5, poise: 9, radius: 0.5, height: 1.93,
   attacks: [
     { id: 'left', name: 'First hook', strike: 'pull', from: [WINCH.near, 14], wind: 1.05, lock: 0.45, recover: 0.1, cd: 2.6, mul: 0.55, reach: 0.22, speed: 30, far: 16, knock: 1, sever: true },
     { id: 'right', name: 'Second hook', strike: 'pull', from: [0, 16], wind: 0.95, lock: 0.5, recover: 0.1, cd: 0, mul: 0.55, reach: 0.22, speed: 30, far: 16, knock: 1, sever: true, chained: true },

@@ -13,6 +13,7 @@
   "hound": { "family": "machines", "levels": [[9, 20]], "asks": "chases" },
   "loader": { "family": "machines", "levels": [[10, 20]], "asks": "slow, crushing" },
   "hookman": { "family": "works", "levels": [[7, 15]], "asks": "a cargo hook drags you in" },
+  "winchman": { "family": "winch", "levels": [[7, 12]], "asks": "two hooks, then both home", "most": 1 },
   "torch": { "family": "works", "levels": [[7, 15]], "asks": "a welder's flame, weak tank" },
   "dropper": { "family": "cut-off", "levels": [[8, 14]], "asks": "falls on you", "most": 2, "ledge": true },
   "slinger": { "family": "cut-off", "levels": [[8, 14]], "asks": "shoots from ledges", "most": 2, "ledge": true },
