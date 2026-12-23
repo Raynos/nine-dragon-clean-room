@@ -13,6 +13,8 @@ export const BOX = { min: { x: -80.1, y: 3.9, z: -59.6 }, max: { x: -35.5, y: 53
 export const TABLE = { rows: [-69.5, -65.5], high: 0.76, half: 0.42, bench: 0.78, seat: 0.44, lengths: [[-41.5, -35], [-33.2, -26.7], [-24.9, -18.4], [-16.6, -10.1]] } as const;
 /** along the west wall: the bunks, nine high; along the east one the old switchboard */
 export const BUNKS = { z0: -21, z1: -5, wide: 2, high: 1.02, deep: 0.95, levels: 9 } as const, BOARD = { z0: -29.6, z1: -21 } as const;
+/** beds a side story looks into (One Bed, Two Men), as [row from the floor, which from the far end]. `empty`: nobody in it, no curtain, no bag. `open`: no curtain. `kept`: somebody sleeps there, always */
+export const BUNKS_FREE: Readonly<Record<'empty' | 'open' | 'kept', readonly (readonly [row: number, i: number])[]>> = { empty: [[1, 1], [1, 3], [1, 5]], open: [[0, 3], [0, 4], [0, 6]], kept: [[2, 3]] };
 /** the one cable that goes up out of the hall */
 export const CABLE = { x: -77.2, z: -42.1, r: 1.15 } as const;
 /** shopfronts: the middle of each and its width, along the west wall and the east one */

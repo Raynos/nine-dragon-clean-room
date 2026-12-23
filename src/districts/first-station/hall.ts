@@ -6,10 +6,10 @@ import { ROOMS } from '../../look/parts/panes';
 import type { Lamp } from '../../look/parts/shape';
 import type { Set4 } from '../../one/m4/build';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
-import { BOARD, BUNKS, CABLE, DOORS, FLOOR as F, FORE, HALL, HALF, PHONE, PIERS, ROOF, ROWS, SHOPS, STORES, TABLE, TRUNK, WARM_WALL_OPEN } from './where';
+import { BOARD, BUNKS, BUNKS_FREE, CABLE, DOORS, FLOOR as F, FORE, HALL, HALF, PHONE, PIERS, ROOF, ROWS, SHOPS, STORES, TABLE, TRUNK, WARM_WALL_OPEN } from './where';
 import { mended } from './mended';
 import { stair } from './stair';
-import { dress } from './dressing';
+import { dress, lines } from './dressing';
 
 const STONE: Paint = { scan: 'concrete-cast', tint: [0.86, 0.74, 0.58], wet: 0.12, grime: 0.75 }, FOOT: Paint = { ...STONE, tint: [0.46, 0.4, 0.33], wet: 0.35, grime: 1 }, ROCK: Paint = { scan: 'concrete-dark', tint: [0.5, 0.45, 0.38], wet: 0.4, grime: 0.9 };
 const PAVING: Paint = { ...P.paving, tint: [0.72, 0.66, 0.56], wet: 0.25 }, TREAD: Paint = { ...P.paving, tint: [0.86, 0.79, 0.66], wet: 0.1 }, BRONZE: Paint = { scan: 'plain', tint: [0.36, 0.2, 0.08], metal: 1, wet: 0.5 }, RUBBER: Paint = { scan: 'plain', tint: [0.035, 0.033, 0.03], wet: 0.35 };
@@ -122,10 +122,14 @@ export function bulbs(s: Set4): void {
 }
 /** shopfronts at the foot of both long walls, and over them the homes: window over window, the higher the darker */
 /** a store with its shutter down, and what is kept from the tables stacked before it */
+/** the rice as mission 12 has it, whose hall stands without the art catalogue. In the city it is art (STORED in dressing.ts); what is solid of it is the same */
+export function sacks(s: Set4): void {
+  for (const i of STORES.shut) { const x = HALL.x1, [z, wide] = SHOPS.east[i]!; for (let i = 0; i < 12; i++) { const row = i < 6 ? 0 : i < 10 ? 1 : 2, k = i - [0, 6, 10][row]!, u = z - wide / 2 + 0.4 + row * 0.33 + k * 0.62; s.shape.at([x - 0.32, F + row * 0.27, u], 90 + (hash2(i, z) - 0.5) * 14, () => s.shape.box([-0.3, 0, -0.24], [0.3, 0.28, 0.24], SACK, { bevel: 0.1 })); } }
+  for (let i = 0; i < 11; i++) { const row = i < 5 ? 0 : i < 9 ? 1 : 2, k = i - [0, 5, 9][row]!, u = -63 + row * 0.35 + k * 0.7; s.shape.at([u + 0.3, F + row * 0.27, 4.2], (hash2(i, 3) - 0.5) * 16, () => s.shape.box([-0.33, 0, -0.24], [0.33, 0.28, 0.24], SACK, { bevel: 0.1 })); }
+}
 function store(s: Set4, x: number, z: number, wide: number): void {
   s.shape.at([x, F, z], -90, () => shutFront(s.shape, { wide, high: 3.05, tint: [0.4, 0.36, 0.3] })); s.box(x + 0.1, x + 0.3, F, F + 3.4, z - wide / 2, z + wide / 2, ROCK, { unseen: true });
-  for (let i = 0; i < 12; i++) { const row = i < 6 ? 0 : i < 10 ? 1 : 2, k = i - [0, 6, 10][row]!, u = z - wide / 2 + 0.4 + row * 0.33 + k * 0.62; s.shape.at([x - 0.32, F + row * 0.27, u], 90 + (hash2(i, z) - 0.5) * 14, () => s.shape.box([-0.3, 0, -0.24], [0.3, 0.28, 0.24], SACK, { bevel: 0.1 })); }
-  s.solids.push({ x: x - 0.3, y: F + 0.4, z, hx: 0.28, hy: 0.4, hz: wide / 2 - 0.1, tone: 'wall' }); s.shape.lamp({ at: [x - 1, F + 2.9, z], colour: WARM, power: 9, reach: 6, kind: 'lamp' }); s.shape.box([x - 0.12, F + 2.95, z - 0.05], [x - 0.02, F + 3.1, z + 0.05], BULB, { bevel: 0.03 });
+  s.solids.push({ x: x - 0.43, y: F + 0.45, z, hx: 0.43, hy: 0.45, hz: wide / 2 - 0.1, tone: 'wall' }); s.shape.lamp({ at: [x - 1, F + 2.9, z], colour: WARM, power: 9, reach: 6, kind: 'lamp' }); s.shape.box([x - 0.12, F + 2.95, z - 0.05], [x - 0.02, F + 3.1, z + 0.05], BULB, { bevel: 0.03 });
 }
 export function homes(s: Set4): void {
   const kinds = [ROOMS.noodles, ROOMS.tailor, ROOMS.herbs, ROOMS.repairs, ROOMS.tea, ROOMS.kitchen, ROOMS.goods, ROOMS.workshop];
@@ -147,9 +151,9 @@ export function bunks(s: Set4): void {
     s.shape.box([x0 + 0.08, y, z + 0.1], [x1 - 0.08, y + 0.14 + r * 0.1, z + wide - 0.12], { ...P.cloth, tint: [c[0] * 0.8, c[1] * 0.8, c[2] * 0.8] }, { bevel: 0.05 }); s.shape.box([x0 + 0.15, y + 0.1, z + 0.12], [x1 - 0.15, y + 0.26, z + 0.5], { ...P.cloth, tint: [0.55, 0.5, 0.42] }, { bevel: 0.05 });
   }
   for (let l = 0; l < levels; l++) for (let z = z0, i = 0; z < z1 - 0.1; z += wide, i++) {
-    const y = F + 0.3 + l * high, r = hash2(l * 7 + 1, i), q = hash2(i * 5 + 2, l), c = CLOTHS[(l * 3 + i) % CLOTHS.length]!, cloth: Paint = { ...P.cloth, tint: c };
-    if (r < 0.55) { s.shape.tube([[x0 + deep * 0.5, y + 0.2, z + 0.42], [x0 + deep * 0.52, y + 0.25, z + wide * 0.5], [x0 + deep * 0.46, y + 0.18, z + wide - 0.25]], 0.2, cloth, 9); s.shape.tube([[x0 + deep * 0.5, y + 0.34, z + 0.2], [x0 + deep * 0.5, y + 0.34, z + 0.36]], 0.09, RUBBER, 9); }
-    if (q < 0.4) for (let k = 0, n = q < 0.2 ? 9 : 4; k < n; k++) { const f = (k % 2 ? 0.62 : 0.4) + 0.08 * hash2(k, l + i); s.shape.box([x1 - 0.03 + 0.05 * (k % 2), y + 0.06 + 0.05 * hash2(k + i, l), z + 0.08 + k * 0.13], [x1 + 0.0 + 0.05 * (k % 2), y + high - 0.12, z + 0.22 + k * 0.13], { ...P.cloth, tint: [c[0] * f, c[1] * f, c[2] * f] }, { bevel: 0.012 }); }
+    const y = F + 0.3 + l * high, r = hash2(l * 7 + 1, i), q = hash2(i * 5 + 2, l), c = CLOTHS[(l * 3 + i) % CLOTHS.length]!, cloth: Paint = { ...P.cloth, tint: c }, is = (k: keyof typeof BUNKS_FREE): boolean => BUNKS_FREE[k].some(([a, b]) => a === l && b === i), empty = is('empty');
+    if (!empty && (r < 0.55 || is('kept'))) { s.shape.tube([[x0 + deep * 0.5, y + 0.2, z + 0.42], [x0 + deep * 0.52, y + 0.25, z + wide * 0.5], [x0 + deep * 0.46, y + 0.18, z + wide - 0.25]], 0.2, cloth, 9); s.shape.tube([[x0 + deep * 0.5, y + 0.34, z + 0.2], [x0 + deep * 0.5, y + 0.34, z + 0.36]], 0.09, RUBBER, 9); }
+    if (empty) continue; if (q < 0.4) { if (!is('open')) for (let k = 0, n = q < 0.2 ? 9 : 4; k < n; k++) { const f = (k % 2 ? 0.62 : 0.4) + 0.08 * hash2(k, l + i); s.shape.box([x1 - 0.03 + 0.05 * (k % 2), y + 0.06 + 0.05 * hash2(k + i, l), z + 0.08 + k * 0.13], [x1 + 0.0 + 0.05 * (k % 2), y + high - 0.12, z + 0.22 + k * 0.13], { ...P.cloth, tint: [c[0] * f, c[1] * f, c[2] * f] }, { bevel: 0.012 }); } }
     else if (q > 0.7) s.shape.box([x1, y + high - 0.62, z + wide - 0.5], [x1 + 0.14, y + high - 0.2, z + wide - 0.2], SACK, { bevel: 0.05 });
   }
   for (const [l, k] of [[1, 1], [1, 5], [3, 3], [5, 6], [6, 1]] as const) { const y = F + 0.3 + l * high + high - 0.2, z = z0 + (k + 0.5) * wide; s.shape.box([x1 + 0.1, y - 0.14, z - 0.045], [x1 + 0.19, y, z + 0.045], BULB, { bevel: 0.03 }); s.shape.lamp({ at: [x1 + 0.7, y, z], colour: WARM, power: 9, reach: 6, kind: 'lamp' }); }
@@ -177,7 +181,7 @@ export function cable(s: Set4): void {
 export function ends(s: Set4): void {
   const { x, z } = PHONE; s.shape.box([x - 0.35, F + 0.9, z - 0.08], [x + 0.35, F + 2, z], P.wood, { bevel: 0.03 }); s.shape.box([x - 0.17, F + 1.25, z - 0.2], [x + 0.17, F + 1.65, z - 0.08], RUBBER, { bevel: 0.04 }); s.shape.tube([[x - 0.24, F + 1.72, z - 0.2], [x + 0.24, F + 1.72, z - 0.2]], 0.035, RUBBER, 8); for (const e of [-0.1, 0.1]) s.shape.tube([[x + e, F + 1.86, z - 0.14], [x + e, F + 1.92, z - 0.14]], 0.06, P.brass, 10); s.shape.lamp({ at: [x, F + 2.7, z - 0.9], colour: WARM, power: 11, reach: 6, kind: 'lamp' });
   s.shape.tube([[-61.5, F + 1, 6.86], [-61.5, F + 1, 6.7]], 0.85, P.iron, 20); s.shape.tube([[-61.5, F + 1, 6.7], [-61.5, F + 1, 6.69]], 0.72, RUBBER, 20);
-  for (let i = 0; i < 11; i++) { const row = i < 5 ? 0 : i < 9 ? 1 : 2, k = i - [0, 5, 9][row]!, u = -63 + row * 0.35 + k * 0.7; s.shape.at([u + 0.3, F + row * 0.27, 4.2], (hash2(i, 3) - 0.5) * 16, () => s.shape.box([-0.33, 0, -0.24], [0.33, 0.28, 0.24], SACK, { bevel: 0.1 })); } s.solids.push({ x: -61.4, y: F + 0.4, z: 4.2, hx: 1.75, hy: 0.4, hz: 0.28, tone: 'wall' });
+  s.solids.push({ x: -61.4, y: F + 0.4, z: 4.2, hx: 1.75, hy: 0.45, hz: 0.42, tone: 'wall' });
   for (const [a, b] of [[-77.45, -77.3], [-72.7, -72.55]] as const) { s.shape.box([a, 10.1, 8.1], [b, 15.5, 10.5], BRONZE, { bevel: 0.03 }); for (const y of [11.4, 13, 14.6]) s.shape.box([a - 0.05, y, 8.2], [b + 0.05, y + 0.14, 10.4], P.brass); } s.shape.box([-77.5, 12.9, 11.45], [-72.5, 15.6, 11.85], { ...P.iron, tint: [0.4, 0.24, 0.16] }, { bevel: 0.03 }); s.shape.box([-77.7, 15.6, 6.8], [-72.3, 16, 12], STONE);
   // (the tablet for the station's name: its plate is in dressing.ts)
   s.shape.box([-77.7, 16.5, 6.6], [-72.3, 17.9, 6.8], { ...STONE, tint: [1, 0.88, 0.7] }, { bevel: 0.05 }); s.shape.lamp({ at: [-75, 14.4, 5.4], colour: WARM, power: 20, reach: 10, kind: 'lamp' });
@@ -188,4 +192,4 @@ export function ends(s: Set4): void {
 export const WHITE: readonly Lamp[] = [-51.75, ...PIERS].flatMap((z) => (z < HALL.z0 - 4 ? [-64, -53] : [-71.2, -63.8]).map((x): Lamp => ({ at: [x, F + 9.5, z + (z < HALL.z0 - 4 ? 0 : HALF + 0.6)], colour: [1, 0.95, 0.86], power: 90, reach: 22, kind: 'lamp' })));
 export const whiteness = (k: number, { at: [, , z] }: Lamp): number => { const [a, b] = [-51.75, PIERS[PIERS.length - 1]! + HALF + 0.6], t = (z - a) / (b - a), q = Math.min(1, Math.max(0, k * 1.25 - t) / 0.25); return q * q * (3 - 2 * q); };
 /** all of the hall, in the order of building. `shut`: the way to the wheels is boarded up */
-export const parts = (alone = false, shut = false): readonly ((s: Set4) => void)[] => [(s) => stone(s, alone), dress, tables, bulbs, homes, bunks, switchboard, cable, ends, life, mended, ...(shut ? [screen, WARM_WALL_OPEN ? stair : warmDoor] : [])];
+export const parts = (alone = false, shut = false): readonly ((s: Set4) => void)[] => [(s) => stone(s, alone), dress, tables, bulbs, homes, bunks, switchboard, cable, ends, life, mended, ...(alone ? [sacks] : []), ...(shut ? [lines, screen, WARM_WALL_OPEN ? stair : warmDoor] : [])];

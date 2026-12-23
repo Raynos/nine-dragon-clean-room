@@ -31,6 +31,8 @@ export const people: People = {
     { id: 'trader-keeper', ...card.spots['trader-keeper']!, does: 'sell', role: 'vendor', dry: true }, keeper('east', 3), stand('buys-1', -57.3, -11.3, 90, 'over', 'customer'), ...table(0, L[2], 1), ...table(1, L[2], 3), keeper('east', 4), keeper('west', 2),
     stand('talk-1', -58.3, -7.9, 200, 'tells', 'watcher'), stand('talk-2', -58.7, -9, 20, 'hears', 'watcher'),
     ...table(1, L[1], 1), ...table(0, L[1], 0), keeper('west', 1), keeper('west', 0), ...table(0, L[0], 3), ...table(1, L[0], 2),
+    // (at the bench by the third pier, with her back to the west wall)
+    stand('mender', -76.15, -33, 90, 'fold', 'vendor'),
   ],
   // (nobody has a stop within 1.5 m of where he arrives, nor on the line from the doors; and nobody walks past the switchboard, or a hat hides him while he reads what work there is)
   rounds: [

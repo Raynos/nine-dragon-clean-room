@@ -7,7 +7,8 @@ import type { Set4 } from '../../one/m4/build';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { signs, type Hung, type SignId } from '../../one/m5-signs';
 import { DIAL_AXLE, HAND_AXLE, type FirstStationName } from '../../look/catalogue/first-station';
-import { FLOOR as F, HALF, HALL, PIERS, ROOF, ROWS, TABLE } from './where';
+import type { StoreName } from '../../look/catalogue/store';
+import { FLOOR as F, HALF, HALL, PIERS, ROOF, ROWS, SHOPS, STORES, TABLE } from './where';
 
 const RAD = Math.PI / 180;
 const SOOT: Paint = { scan: 'concrete-cast', tint: [0.2, 0.165, 0.13], wet: 0.3, grime: 1 }, LINE: Paint = { ...SOOT, tint: [0.3, 0.09, 0.06] };
@@ -71,6 +72,22 @@ export const HUNG = (): readonly Standing[] => [
   ...FACES.flatMap((f): Standing[] => [['iron-band', up(f, 5.35), f.turn, 1], ['iron-band', up(f, 11), f.turn, 1]]), ...LAMPS.map((f): Standing => ['bracket-lamp', up(f, 4), f.turn]),
   ...INNER.flatMap((f): Standing[] => { const k = pierOf(f) % 3; return k === 0 ? [['long-banner', up(f, 17.4), f.turn, 1]] : k === 1 ? [['high-dial', up(f, 12), f.turn, 1], ['dial-hand', up(f, 12 + DIAL_AXLE[1] - HAND_AXLE[1], DIAL_AXLE[2]), f.turn, 1]] : [['insulators', up(f, 9.2), f.turn, 1], ['pipe-valve', up(f, 5.7), f.turn, 1], ['pipe-up', up(f, 12), f.turn, 1]]; }),
   ['crane-hook', [-67.5, F + 15.5, -21.6], 20, 1], ['key-board', [HALL.x1 - 0.01, F + 1.25, -19.95], -90], ['wall-clock', [HALL.x1 - 0.01, F + 2.3, -19.95], -90], ...FREE,
+];
+/** the wire over each row of tables, from pier to pier, and the lamp in the middle of every length: its cord is 3 m, its shade hangs a man's height over the floor */
+const WIRE = 4.8, MIDDLES = TABLE.rows.flatMap((x) => TABLE.lengths.map(([a, b]): readonly [number, number] => [x, (a + b) / 2]));
+export function lines(s: Set4): void {
+  for (const x of TABLE.rows) s.shape.tube([[x, F + WIRE + 0.05, -43.4], ...MIDDLES.filter(([a]) => a === x).map(([, z]): V3 => [x, F + WIRE, z]), [x, F + WIRE + 0.05, -8.6]], 0.01, RUST, 4);
+  for (const [x, z] of MIDDLES) s.shape.box([x - 0.05, F + WIRE - 2.99, z - 0.05], [x + 0.05, F + WIRE - 2.9, z + 0.05], { scan: 'plain', tint: [1, 0.6, 0.31], glow: 0.8 }, { bevel: 0.03 });
+  // (what is solid of the bench and the scale)
+  s.solids.push({ x: BENCH[0], y: F + 0.4, z: BENCH[1], hx: 0.25, hy: 0.4, hz: 0.75, tone: 'wall' }, { x: SCALE[0], y: F + 0.6, z: SCALE[1], hx: 0.35, hy: 0.6, hz: 0.28, tone: 'wall' });
+}
+/** the mender sits by the third pier of the west aisle, in the light of its bulb; the scale stands between the two stores */
+const BENCH = [-75.46, -33] as const, SCALE = [-56.6, -36.6] as const;
+/** out of the store's set: the rice that somebody sits on, and what is weighed and mended */
+export const STORED = (): readonly (readonly [name: StoreName, at: V3, turn: number])[] => [
+  ...STORES.shut.flatMap((i): [StoreName, V3, number][] => { const [z] = SHOPS.east[i]!, x = HALL.x1 - 0.45, e = i % 2 ? 1 : -1; return [['rice-pile-a', [x, F, z + e * 1.08], -90], ['rice-pile-b', [x, F, z - e * 1.12], -90]]; }),
+  ['rice-pile-a', [-62, F, 4.2], 180], ['rice-sack', [-60.35, F, 4.25], 172], ['mender-bench', [BENCH[0], F, BENCH[1]], -90], ['platform-scale', [SCALE[0], F, SCALE[1]], -90],
+  ...MIDDLES.map(([x, z]): [StoreName, V3, number] => ['low-lamp', [x, F + WIRE, z], 0]),
 ];
 const on = (f: Face, y: number, k: number, off = 0.06): Hung => ({ at: [f.at[0] + Math.sin(f.turn * RAD) * off, F + y, f.at[2] + Math.cos(f.turn * RAD) * off], yaw: f.turn * RAD, k });
 /** the station's own plates and warnings, from mission 5's set: the name on every second pier over the tables, and over the front door */
