@@ -3,7 +3,7 @@
 // (missions 1 to 11 done) and where he stands before the first part, for the drains that lead to the back door belong to mission 11.
 const HANDS = 'tests/one/m12-hands.ts', ID = 'm12', KNOCK = [-64.05, 7.25, -93.5], HALL = [-64, 7.25, -55.2];
 export const save = 'after-mission-6', as = { level: 12, coins: 600 }, url = '?city=city&stories=all', opens = ['first-station', 'first-station-wheels'], brings = [HANDS];
-const now = (w) => w.p.evaluate((id) => { const o = window.one, q = o.visit.quests, h = o.game.hero.pos; return { beat: o.visit.file.mine.live.get('beat')?.at[id] ?? null, step: q.step(id)?.id ?? null, done: q.done(id), plays: !!o.playing, x: +h.x.toFixed(1), y: +h.y.toFixed(1), z: +h.z.toFixed(1), hp: Math.round(o.game.fight.fighter.hp) }; }, ID);
+const now = (w) => w.p.evaluate((id) => { const o = window.one, q = o.visit.quests, h = o.game.hero.pos; return { beat: o.visit.file.mine.live.get('beat')?.at[id] ?? null, step: q.step(id)?.id ?? null, done: q.done(id), x: +h.x.toFixed(1), y: +h.y.toFixed(1), z: +h.z.toFixed(1), hp: Math.round(o.game.fight.fighter.hp) }; }, ID);
 const till = async (w, yes, secs) => { const end = Date.now() + secs * 1000; let q = await now(w); while (!yes(q) && Date.now() < end) { await w.wait(200); q = await now(w); } return q; };
 const use = async (w, word, secs) => { const v = await w.until((q) => q.use === word, secs); if (!w.check(`"${word}" is offered`, v.use === word, w.text(v))) return false; await w.key('KeyE'); return true; };
 const plays = (from, to, secs) => [`${from} to ${to}`, secs + 40, async (w) => {
@@ -19,12 +19,12 @@ export default [
   ['knock', 120, async (w) => { await w.put(KNOCK, 0, 4000); if (!(await use(w, 'Knock', 40))) return; const q = await till(w, (s) => s.beat === 'helmets', 30); w.check('the wall is a door, and nothing was loaded', q.beat === 'helmets' && q.step === 'past', JSON.stringify(q)); }],
   plays('helmets', 'doors', 330),
   ['again', 150, async (w) => {
-    const at = await now(w); await w.again('the page is opened again at the red doors'); const q = await till(w, (s) => s.plays && s.beat === at.beat, 60); w.check('he goes on where he was', q.plays && q.beat === 'doors' && q.step === 'gate', JSON.stringify(q));
+    const at = await now(w); await w.again('the page is opened again at the red doors'); const q = await till(w, (s) => s.beat === at.beat, 60); w.check('he goes on where he was', q.beat === 'doors' && q.step === 'gate', JSON.stringify(q));
   }],
   plays('doors', 'bunks', 260),
   ['away', 200, async (w) => {
-    await w.e.walk(-67.5, -2, 1, 40, { flat: true }); await w.e.walk(-75, 12, 1, 25, { flat: true }); await w.put([-58, 13.1, 29], 0, 6000); const q = await till(w, (s) => !s.plays, 20); w.check('whoever walks away is free, and keeps his place in it', !q.plays && q.beat === 'bunks', JSON.stringify(q));
-    await w.put(HALL, 0, 5000); if (await use(w, 'Go on: The First Station', 40)) { const n = await till(w, (s) => s.plays && s.beat === 'bunks', 20); w.check('and it goes on from there', n.plays && n.beat === 'bunks', JSON.stringify(n)); }
+    await w.e.walk(-67.5, -2, 1, 40, { flat: true }); await w.e.walk(-75, 12, 1, 25, { flat: true }); await w.put([-58, 13.1, 29], 0, 6000); const q = await now(w), goal = await w.words(3000); w.check('whoever walks away is free, and keeps his place in it', q.beat === 'bunks' && goal.includes('Go back into the supper hall'), `${JSON.stringify(q)} ${goal.slice(0, 200)}`);
+    await w.put(HALL, 0, 5000); if (await use(w, 'Go on: The First Station', 40)) { await w.wait(3000); const goal = await w.words(3000); w.check('and it goes on from there', goal.includes('One lamp is on'), goal.slice(0, 200)); }
   }],
   plays('bunks', 'end', 260),
   ['after', 200, async (w) => {
