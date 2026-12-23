@@ -32,10 +32,11 @@ export const MOK_BODY: Boss = {
 };
 
 export interface MokThings {
-  /** at his left hip, its mouth forward; the hilt stands out of it until he draws */ sheath: THREE.Group;
-  /** the drawn sword, right hand, the blade along +y; not seen before `draws(true)` */ sword: THREE.Group;
+  /** at his left hip until `wears('right')`, its mouth forward; the hilt stands out of it until he draws */ sheath: THREE.Group;
+  /** the drawn sword, right hand unless told, the blade along +y; not seen before `draws(true)` */ sword: THREE.Group;
   /** on the sheath's cord. He gives it away at the end */ key: THREE.Group;
-  /** sword in the hand, or home */ draws(out: boolean): void;
+  /** sword in the hand, or home; in the hand he drew it with last, unless one is named. Its hand may change while it is out */ draws(out: boolean, hand?: 'left' | 'right'): void;
+  /** turns the sheath round to the other hip, and the key goes with it: at his right hip it is the left hand that draws */ wears(at: 'left' | 'right'): void;
 }
 /** Once, after `create` */
 export function mokThings(body: Hero): MokThings {
@@ -50,8 +51,12 @@ export function mokThings(body: Hero): MokThings {
   // the key: as long as his hand, a ring, a round shank, two wards
   add(key, new THREE.CylinderGeometry(0.0024, 0.0024, 0.075, 5).translate(0, -0.037, 0), blue); add(key, new THREE.TorusGeometry(0.021, 0.0052, 6, 16).translate(0, -0.094, 0), iron); add(key, new THREE.CylinderGeometry(0.006, 0.0066, 0.125, 8).translate(0, -0.177, 0), iron); add(key, new THREE.BoxGeometry(0.036, 0.013, 0.007).translate(0.02, -0.232, 0), iron); add(key, new THREE.BoxGeometry(0.027, 0.012, 0.007).translate(0.016, -0.207, 0), iron);
   for (const o of [sword, sheath, key]) o.scale.setScalar(s * 1.05); body.sockets.gripR.add(sword); sword.visible = false;
-  // (through the sash: the mouth before his left hip, the end behind him and lower)
-  const ring = coatRing(B, beltY(B)), at = V(ring.rx + 0.022 * s, beltY(B) + 0.03 * s, ring.c.z + 0.1 * s), down = V(0.1, -0.52, -0.85).normalize(); sheath.position.copy(at); sheath.quaternion.setFromUnitVectors(V(0, -1, 0), down); hangs(body, body.rig.id.hips, sheath);
-  key.position.copy(at).addScaledVector(down, 0.158 * s).add(V(0.02 * s, -0.018 * s, 0)); key.rotation.y = 1.3; hangs(body, body.rig.id.hips, key);
-  return { sheath, sword, key, draws(out) { sword.visible = out; home.visible = !out; } };
+  // (through the sash: the mouth before his hip, the end behind him and lower)
+  const ring = coatRing(B, beltY(B)), wears = (side: 'left' | 'right'): void => {
+    const x = side === 'left' ? 1 : -1, at = V(x * (ring.rx + 0.022 * s), beltY(B) + 0.03 * s, ring.c.z + 0.1 * s), down = V(x * 0.1, -0.52, -0.85).normalize();
+    sheath.position.copy(at); sheath.quaternion.setFromUnitVectors(V(0, -1, 0), down); hangs(body, body.rig.id.hips, sheath);
+    key.position.copy(at).addScaledVector(down, 0.158 * s).add(V(x * 0.02 * s, -0.018 * s, 0)); key.rotation.set(0, x * 1.3, 0); hangs(body, body.rig.id.hips, key);
+  };
+  wears('left');
+  return { sheath, sword, key, wears, draws(out, hand) { if (hand) body.sockets[hand === 'left' ? 'gripL' : 'gripR'].add(sword); sword.visible = out; home.visible = !out; } };
 }
