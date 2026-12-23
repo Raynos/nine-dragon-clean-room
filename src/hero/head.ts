@@ -564,7 +564,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   const gathered = style === 'bun' || cropped;
   const cards = q >= 0.5 && !!opts.hair && style !== 'bald';
   if (opts.hair && style !== 'bald' && !(cards && thin > 0.5)) {
-    const m0 = g.mark(), hc = opts.hair.col, nuH = Math.max(20, Math.round((gathered ? 61 : 44) * q)), nvH = Math.max(8, Math.round(16 * q));
+    const m0 = g.mark(), hc = opts.hair.col, nuH = Math.max(20, Math.round((gathered ? 58 : 44) * q)), nvH = Math.max(8, Math.round(16 * q));
     // under cards the shell is only an undercoat, so no scalp shows between locks
     const T = cards ? (style === 'bun' ? 0.0037 : 0.003) : style === 'long' ? 0.012 : style === 'short' ? 0.0065 : 0.004, Ytop = YC + CAP * Math.PI / 2;
     sk.one(id.head);
@@ -590,7 +590,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       P.addScaledVector(N, th);
       if (style === 'bun') {
         const d = Math.hypot(P.x, P.y - 0.109, P.z + 0.093);
-        P.addScaledVector(N, (p.sex > 0.5 && p.age > 29 ? 0.014 : 0.033) * ss(0.052, 0.019, d));
+        P.addScaledVector(N, (opts.courier ? 0.033 : 0.014) * ss(0.052, 0.019, d));
       }
       const k = (0.42 + clump * 0.62) * (cards ? 0.83 : 1) * lerp(0.44, 1, ss(0, 0.32, s));
       // The short fibres at the roots travel up from the hairline. The
@@ -610,21 +610,24 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     g.smooth(m0);
     // A gathered bun has a visible return beneath the knot. Model the
     // coils around that fastening instead of inflating the whole scalp.
-    if (style === 'bun' && p.sex > 0.5 && p.age > 29) {
-      const turns = q < 0.6 ? 10 : Math.round(24 * q), loops = q < 0.6 ? 6 : Math.round(13 * q);
+    // A man or a girl has a smaller one, tied without a pin: a mere bulge of the scalp ended in a corner like an anvil. (The courier's is under his hat)
+    const pinned = p.sex > 0.5 && p.age > 29, size = pinned ? 1 : 0.68;
+    if (style === 'bun' && !opts.courier) {
+      const turns = q < 0.6 ? (pinned ? 10 : 7) : Math.round((pinned ? 24 : 18) * q), loops = q < 0.6 ? (pinned ? 6 : 3) : Math.round((pinned ? 13 : 9) * q);
       const knot = g.mark(), spin = 0.27 * Math.sin(2.35 * p.age);
       g.grid(turns, loops, (i,j) => {
         const a = j / turns * Math.PI * 2;
         const b = -Math.PI / 2 + i / loops * Math.PI;
         const coil = Math.sin(4 * a + 2.2 * b + spin);
-        const r = Math.cos(b) * (0.034 + 0.0026 * coil);
-        P.set(r * Math.sin(a), 0.122 + 0.034 * Math.sin(b) + 0.005 * Math.sin(a) * Math.cos(b), -0.114 + r * Math.cos(a) + 0.004 * Math.sin(b));
+        const r = Math.cos(b) * (0.034 + 0.0026 * coil) * size;
+        P.set(r * Math.sin(a), 0.122 + size * (0.034 * Math.sin(b) + 0.005 * Math.sin(a) * Math.cos(b)), -0.114 + r * Math.cos(a) + 0.004 * Math.sin(b));
         P.multiplyScalar(hk).add(origin);
         const shade = (0.91 + 0.17 * coil) * (0.62 + 0.38 * ss(-1, 0.14, b));
         return g.vert(P, sk, (b + 0.46 * Math.sin(a)) * 0.044, a * 0.033, MAT.hair, [hc[0] * shade, hc[1] * shade, hc[2] * shade, 0.85], -1, 0.025);
       });
       g.smooth(knot);
       // Two bronze tips of the pin. The shaft crosses inside the coil.
+      if (pinned) {
       const pin = g.mark();
       const rings = q < 0.6 ? [[-0.043,0.0001],[-0.039,0.0021],[0.041,0.0024],[0.049,0.0002]]
         : [[-0.044,0.0001],[-0.04,0.0022],[0.032,0.0023],[0.034,0.0038],[0.036,0.0024],[0.041,0.0025],[0.044,0.0047],[0.049,0.0037],[0.051,0.0002]];
@@ -635,6 +638,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         return g.vert(P,sk,x,a*radius,MAT.metal,[0.53,0.28,0.081,0.94]);
       });
       g.smooth(pin);
+      }
     }
   }
   // ---- hair as locks: cards laid like roof tiles from the nape up, each a strip that follows the way the hair is
