@@ -20,10 +20,10 @@ export default [
   ['finds', 200, async (w) => {
     await w.wait(2500); w.say('   before:', await found(w));
     for (const [what, s, q] of [['bag by the bench', 2.7, -2.2], ['satchel behind the kegs', 23.6, -4.4], ['kitbag by the hammocks', 28.5, -5.45], ['valise by the beads', 32.3, -5.45], ['parcels at the door', 38.2, -2.25], ['chest behind the drum', 58, -2.15]]) await w.find(UP(s, q), w.WEST, what);
-    await w.put(UP(2.4, 1.6), w.WEST, 1200); const v = await w.until((x) => /Look out/.test(x.use ?? ''), 5); w.check('there is a view over the supper beam', /Look out/.test(v.use ?? ''), w.text(v)); w.say('   after:', await found(w));
+    await w.put(UP(11.1, 1.2), w.WEST, 1200); const v = await w.until((x) => /Look out/.test(x.use ?? ''), 5); w.check('there is a view over the supper beam', /Look out/.test(v.use ?? ''), w.text(v)); w.say('   after:', await found(w));
   }],
   ['down', 170, async (w) => { await w.put(UP(2, 0), w.NORTH, 1500); await follows(w, 'down to the stair', LOW(2.4, 0.2)); }],
-  ['steps', 150, async (w) => { await heals(w); await follows(w, 'up the steps', LOW(43, 0.4)); await follows(w, 'and down again', LOW(2.4, 0.2)); }],
+  ['steps', 150, async (w) => { await heals(w); await w.put(LOW(2.4, 0.2), w.SOUTH, 900); await follows(w, 'up the steps', LOW(43, 0.4)); await follows(w, 'and down again', LOW(2.4, 0.2)); }],
   ['up', 170, async (w) => { await w.put(LOW(2.4, 0.2), w.NORTH, 900); await follows(w, 'back up to the first street', UP(2, 0)); }],
   ['guards', 170, async (w) => { await heals(w); await w.gang(`${B}.patrol`, LOW(26, 0.2), w.NORTH); }],
   ['carriers', 220, async (w) => { await heals(w); await w.gang(`${B}.night`, LOW(43.5, 0.2), w.SOUTH); }],

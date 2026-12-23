@@ -1,4 +1,5 @@
-// What there is to find in Sparrow Town's first street, and where one looks out from: at the rail by the arrival, on the seven at their supper over the drop.
+// What there is to find in Sparrow Town's first street, and where one looks out from: at the rail past the
+// seven at their supper, back on their faces and out over the drop. (Not by the arrival: there the telescope stands before them in the first picture he has).
 import type { Finds, Hidden } from '../../zone/finds';
 import { NORTH, OUT, ROCK, spot } from './where';
 
@@ -6,7 +7,7 @@ const RAD = Math.PI / 180;
 /** s along the street, q out to the drop, the way it faces: into the open */
 const on = (s: number, q: number, facing: number, up = .05): Pick<Hidden, 'on'> => { const [x, y, z] = spot(s, q, up); return { on: { at: { x, y, z }, facing: facing * RAD } }; };
 export const finds: Finds = {
-  views: [{ id: 'supper', name: 'The supper beam', ...on(2.4, 1.75, OUT), from: (OUT - 40) * RAD, to: (OUT + 75) * RAD, shows: 90, down: .16 }],
+  views: [{ id: 'supper', name: 'The supper beam', ...on(11.1, 1.75, OUT - 45), from: (OUT - 70) * RAD, to: (OUT + 45) * RAD, shows: 90, down: .16 }],
   hidden: [
     { id: 'kegs', look: 'satchel', ...on(23.6, -4.4, ROCK), holds: { pockets: 14 } },
     // beside the bench at the arrival: whoever sat there went to work without it
