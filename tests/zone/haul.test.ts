@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Foe } from '../../src/foes/foe';
 import { send } from '../../src/foes/kinds';
-import { SLOTS } from '../../src/game/items';
+import { BASES, canDiscard, newGear, reward, SLOTS, stow, wear, wornOf } from '../../src/game/items';
 import { Mmo, type Note } from '../../src/mmo/state';
 import { Haul, type HaulEvent } from '../../src/zone/haul';
 import { board } from '../../src/zone/haul-board';
@@ -85,6 +85,10 @@ describe('what a mission brings him', () => {
   it('lays the named thing a story pays before him, once, and it is still his after the page has closed', async () => {
     const s = shelf(), { visit, haul, run } = await open('m3', s); expect(haul.reward('no-such-thing')).toBe(false); expect(haul.reward('steel-shoulder-plate')).toBe(true); expect(haul.reward('steel-shoulder-plate')).toBe(false); run(1);
     const has = (v: Visit): number => [...Object.values(v.gear.worn), ...v.gear.bag].filter((i) => i?.base === 'steel-shoulder-plate').length; expect(has(visit)).toBe(1); visit.keep(); const again = await open('m3', s); expect(has(again.visit)).toBe(1); expect(again.haul.reward('steel-shoulder-plate')).toBe(false);
+  });
+  it('gives the soft shoes once: boots of level 5 with the breath of such boots', () => {
+    const g = newGear(), shoes = reward(g, 'soft-shoes')!; expect(BASES[shoes.base]).toMatchObject({ slot: 'boots', name: 'Soft shoes' }); expect(shoes).toMatchObject({ grade: 2, level: 5 }); expect(reward(g, 'soft-shoes')).toBeNull(); expect(canDiscard(shoes)).toBe(false);
+    stow(g, shoes); wear(g, shoes.id); expect(wornOf(g, 5).breath).toBeGreaterThan(0);
   });
   it('tells him of a level that came with the end of a mission where he stands next, and once', async () => {
     const s = shelf(), v = new Visit(new City(s), s), h = new Haul(v, v.quests.book.get('m1')!); void h; ends(v, 'm1'); v.keep(); expect(v.earner.person.level).toBe(2);
