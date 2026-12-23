@@ -17,7 +17,7 @@ export interface InsideOf {
   solids: () => readonly BoxCol[]; /** what is drawn of it */ shows: readonly THREE.Object3D[]; /** that point is in it */ holds: (at: Vec) => boolean;
   /** the one lamp in it: where, how strong and how far (m) */ lamp: () => { at: Vec; power: number; reach: number };
   /** In the city: four lamps at most that burn in here, lamp by lamp as in every room of a house (city/indoors.ts), 8 m far; the city itself isn't drawn then. The first one hangs within 15 m of every
-   *  lens in here. Asked every tick. A room of 3 by 4 m has 7 in its middle */ burns?: () => readonly Lamp[];
+   *  lens in here. Asked every tick. A room of 3 by 4 m has 7 in its middle */ burns?: () => readonly Lamp[]; /** the room lies in the open air, not in a house: the sun is put out in it, or it would shine through the walls */ sunless?: boolean;
   /** he has just come in, or gone: under the dark still */ turned?: (on: boolean) => void;
 }
 export class Inside {
@@ -36,7 +36,7 @@ export class Inside {
   }
   /** (he fell and stood up elsewhere, or a script put him there) */
   tick(): void { if (this.on && !this.busy && !this.of.holds(this.t.o.game.hero.pos)) this.sets(false); this.burn(); }
-  private burn(): void { const { burns } = this.of; if (!burns || !this.on) return; const shade = (open ??= roundOf(() => 9)); indoors(burns().map((l) => ({ ...l, shade }))); }
+  private burn(): void { const { burns } = this.of; if (!burns || !this.on) return; const shade = (open ??= roundOf(() => 9)); indoors(burns().map((l) => ({ ...l, shade })), this.of.sunless); }
   /** It is the one lamp every place has, for the flash of his steel. It is set right before the picture is taken, after the fight has had it */
   private lights(): () => void {
     const { scene } = this.t.o.game, lamp = scene.children.find((c): c is THREE.PointLight => (c as THREE.PointLight).isPointLight === true); if (!lamp) return () => undefined;
