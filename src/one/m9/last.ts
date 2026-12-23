@@ -174,7 +174,7 @@ export const goodnight: Beat = ({ game, fresh }) => {
     tick(dt) {
       t += dt; if (n === 0 && t > 0.3) { n = 1; said.push(game.says('m9/dark.riverside')); } if (n === 1 && t > 3.2) { n = 2; said.push(game.says('m9/dark.room')); } if (!out && t > 4.8) { out = true; game.light.blackout(); lights(game.scene, 'none'); game.sound('blackout_down', h); } return t > 7.6 ? 'done' : 'on';
     },
-    lens() { const k = Math.min(1, t / 6), s = l.s.pos; return framed(V(h.x + 2.7 - 0.5 * k, 1.5, h.z + 1.2), V((h.x + s.x) / 2, 1.5, (h.z + s.z) / 2 - 0.4), 46, game.camera.aspect); },
+    /* (from the side where there is room: near a wall the lens stood among those who look on, behind somebody's hat) */ lens() { const k = Math.min(1, t / 6), s = l.s.pos, side = h.x > 2 ? -1 : 1; return framed(V(h.x + side * (2.7 - 0.5 * k), 1.5, Math.max(-3.2, Math.min(3.2, h.z + 1.2))), V((h.x + s.x) / 2, 1.5, (h.z + s.z) / 2 - 0.4), 46, game.camera.aspect); },
     stop() { for (const s of said) s(); if (people) people.eyes = null; l.away(); },
   } as Playing;
 };
