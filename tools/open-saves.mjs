@@ -81,10 +81,10 @@ const everywhere = async (id, spoil) => {
     const is = dress.all.get(id), zone = is?.looks?.zone; if (typeof is === 'string') wrong.push(`${at}: it does not stand, but ${is}`);
     if (zone) {
       if (spoil) zone.finds = { ...zone.finds, hidden: zone.finds.hidden.map((h) => ({ ...h, look: 'bundle', paint: 'no such colour' })) };
-      const own = town.parts.filter((p) => !p.places || p.places.includes(zone.id)).length, begun = () => town.all.filter((x) => x.of?.id === zone.id).length, start = performance.now(); town.enters(zone);
+      const own = town.parts.filter((p) => !p.places || p.places.includes(zone.id)).length, begun = () => town.all.filter((x) => x.of?.id === zone.id).length, start = performance.now(); /* (counted anew, below) */ mmo.areas = mmo.areas.filter((a) => a.id !== zone.id); town.enters(zone);
       do { town.tick(1 / 60); await new Promise((r) => setTimeout(r, 10)); } while (begun() < own && performance.now() - start < 15000);
       await new Promise((r) => setTimeout(r, 100)); town.tick(1 / 60); if (begun() < own) wrong.push(`${at}: only ${begun()} of its ${own} parts began in 15 s`);
-      const found = mmo.area?.id === zone.id ? mmo.area.found.map((f) => f.of) : []; if (zone.finds && !(found[0] >= zone.finds.views.length && found[1] >= zone.finds.hidden.length)) wrong.push(`${at}: it names ${zone.finds.views.length} viewpoints and ${zone.finds.hidden.length} finds, and ${found.length ? `${found.join(' and ')} are there` : 'nothing of them is there'}`); went = `${id} ${found.join('+') || 'no finds'}, ${((performance.now() - from) / 1000).toFixed(1)} s`;
+      /* (from the list of all places: the round map keeps the name of the district he stands in) */ const found = mmo.areas.find((a) => a.id === zone.id)?.found.map((f) => f.of) ?? []; if (zone.finds && !(found[0] >= zone.finds.views.length && found[1] >= zone.finds.hidden.length)) wrong.push(`${at}: it names ${zone.finds.views.length} viewpoints and ${zone.finds.hidden.length} finds, and ${found.length ? `${found.join(' and ')} are there` : 'nothing of them is there'}`); went = `${id} ${found.join('+') || 'no finds'}, ${((performance.now() - from) / 1000).toFixed(1)} s`;
     }
     town.enters(null); town.tick(1 / 60); if (!had && typeof is === 'object') dress.goes(is);
   } finally { Object.assign(console, was); }
