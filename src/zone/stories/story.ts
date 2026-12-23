@@ -11,7 +11,7 @@ import type { Corner } from './way';
 /** somebody of the story, by his name in story/people.json */
 export interface Role extends GangRole { /** his finished head (src/faces/heads), once there is one of his own */ face?: string }
 /** one step that is more than a talk. Whatever it leaves out does not happen */
-export interface Act { tick?(dt: number): void; /** once a picture, when all bodies stand */ draw?(dt: number): void; offers?(): readonly Offer[]; /** where he has to go now, for the map and the tracker. `sees`: it is before his eyes, and the way there (`ways`) is behind him */ to?(): (Vec & { readonly sees?: true }) | null; /** counted in the tracker */ count?(): { have: number; of: number } | null; end?(): void }
+export interface Act { tick?(dt: number): void; /** once a picture, when all bodies stand */ draw?(dt: number): void; offers?(): readonly Offer[]; /** where he has to go now, for the map and the tracker. `sees`: it is before his eyes, and the way there (`ways`) is behind him */ to?(): (Vec & { readonly sees?: true }) | null; /** What the tracker says now in place of the step's own words: a plain way to go, where those speak of what comes only later. Null: the step's words */ says?(): string | null; /** counted in the tracker */ count?(): { have: number; of: number } | null; end?(): void }
 export interface Tools {
   readonly o: Zone; readonly quest: Quest; readonly cast: Cast; readonly props: Props;
   /** he takes it on, where no talk does it */ begins(): void;

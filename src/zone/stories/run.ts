@@ -60,7 +60,7 @@ export class Run implements Tools {
   }
   /** the step he is at now, if it is another one: who was there goes, who is there comes */
   private enters(fresh: boolean): void {
-    this.act?.end?.(); this.act = null; const s = this.quests.on(this.quest.id) ? this.quests.step(this.quest.id) : null; this.step = s?.id ?? null; this.fresh = fresh; this.story.sets(this, this.step); this.waits = this.open; this.later = !!s && !this.quests.holds(s.waits); this.alone(!!s && !this.later);
+    this.act?.end?.(); this.act = null; const s = this.quests.on(this.quest.id) ? this.quests.step(this.quest.id) : null; this.step = s?.id ?? null; this.fresh = fresh; this.story.sets(this, this.step); this.waits = this.open; this.later = !!s && !this.quests.ready(s); this.alone(!!s && !this.later);
     this.act = (this.later ? null : s ? this.story.acts?.[s.id]?.(this) : this.quests.done(this.quest.id) ? this.story.after?.(this, fresh) : this.waits ? this.story.before?.(this) : null) ?? null;
     // (its next part comes many missions later: what he has done so far is paid now)
     if (this.later && fresh) { const { haul, visit, mmo } = this.o; haul.gives(visit.earner.errand('event'), this.quest.name); mmo.note({ type: 'task', name: this.quest.name, what: 'done' }); this.counts(); this.o.soon(); }
@@ -90,7 +90,7 @@ export class Run implements Tools {
   // ---------------------------------------------------------------- once a tick
   tick(dt: number): void {
     const { quests, quest, act, o } = this, now = quests.on(quest.id) ? quests.step(quest.id) : null;
-    if ((now?.id ?? null) !== this.step || (!now && this.open !== this.waits)) { this.enters(true); return; } if (this.later) { if (quests.holds(now?.waits)) this.enters(false); return; }
+    if ((now?.id ?? null) !== this.step || (!now && this.open !== this.waits)) { this.enters(true); return; } if (this.later) { if (now && quests.ready(now)) { this.enters(false); /* (long after the part before: he is told that it goes on) */ o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); o.soon(); } return; }
     if (now && !act && this.fresh && !this.talking) { const talk = talkOf(now), who = talk && whom(talk); if (who && this.cast.has(who) && this.cast.far(who) < WITH && this.follows(now)) this.says(now, talk); else this.fresh = false; }
     act?.tick?.(dt); if (o.calm) { this.counts(); if (this.owed) this.gives(); }
   }
@@ -130,12 +130,12 @@ export class Run implements Tools {
     const h = this.o.game.hero.pos, close = person && this.o.calm && Math.hypot(at.x - h.x, at.z - h.z) < SPEAKS + 0.3;
     return { id: quest.id, kind: person ? 'giver' : 'goal', at, name: close ? '' : quest.name, level: quest.level, rim: running || quest.kind === 'main' || undefined, ...(person ? { quest: running ? 'running' as const : 'new' as const } : {}) };
   }
-  private get lines(): Logged['lines'] { const s = this.quests.step(this.quest.id), n = this.act?.count?.(), /* (one without words of its own keeps the last he had: not those of a step that his answer left out) */ text = s?.text || this.quest.steps.slice(0, s ? this.quest.steps.indexOf(s) : 0).reverse().find((x) => x.text && this.quests.past(this.quest.id, x.id))?.text; return text ? [{ text, ...(n ? { have: n.have, of: n.of } : {}) }] : []; }
+  private get lines(): Logged['lines'] { const s = this.quests.step(this.quest.id), n = this.act?.count?.(), /* (one without words of its own keeps the last he had: not those of a step that his answer left out) */ text = this.act?.says?.() ?? (s?.text || this.quest.steps.slice(0, s ? this.quest.steps.indexOf(s) : 0).reverse().find((x) => x.text && this.quests.past(this.quest.id, x.id))?.text); return text ? [{ text, ...(n ? { have: n.have, of: n.of } : {}) }] : []; }
   /** (kept back by another story: the giver is away, and the log says why) */ private get kept(): Logged | null { const { quest, story, quests } = this; return story.kept && !this.open && quests.open(quest) ? { id: quest.id, name: quest.name, kind: 'side', state: 'new', area: this.o.ground.name, lines: [{ text: story.kept }], at: null, level: quest.level } : null; }
   /** (the main quest needs nobody who gives it: it stands there from when it is his turn, with its first step and the way to it) */
   get log(): Logged | null {
     const { quest } = this, main = quest.kind === 'main'; if (this.step === null && !(main && this.open)) return this.kept; if (this.later) return null;
-    return { id: quest.id, name: quest.name, kind: main ? 'main' : 'side', state: 'running', area: this.o.ground.name, lines: this.step === null ? [{ text: quest.steps[0].text }] : this.lines, at: this.to, level: quest.level };
+    return { id: quest.id, name: quest.name, kind: main ? 'main' : 'side', state: 'running', area: this.o.ground.name, lines: this.step === null ? [{ text: this.act?.says?.() ?? quest.steps[0].text }] : this.lines, at: this.to, level: quest.level };
   }
 
   end(): void { this.off(); this.alone(false); this.act?.end?.(); this.act = null; this.on = false; this.o.game.extras.delete(this.after); this.scene(null); this.story.end?.(this); this.cast.stop(); this.props.stop(); }

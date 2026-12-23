@@ -23,6 +23,9 @@ const ID = 'm1', FIRST = 'bucket', /** those in the hall of the Night Market */ 
 const LANDING: Vec = { x: X, y: FLOOR + 0.05, z: 74.7 };
 /** m: so near he comes before anybody is made for it */ const MAKES = 60;
 
+/** plain directions for the beats whose step has no words, or whose words are done with */
+const WAYS: Readonly<Record<string, string>> = { three: 'Throw them off the roof', five: 'Throw them off the roof', over: 'Get back to your own car', ten: 'Throw them off the roof' };
+
 interface Here { line: Line; /** the hall of the Night Market, as the mission sees it */ hall: Game; /** its people for the fight, made while he talks on the roof */ folk: Promise<void> | null; beats: Beats | null; cabin: Cabin | null; made: Promise<void> | null; /** he was beaten: as soon as he is on his feet again it goes on where he was */ again: boolean }
 const all = new WeakMap<Tools, Here>();
 const films = () => import('../../../film/one');
@@ -74,12 +77,13 @@ function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID];
   /** (he left it, or the page, down in the hall: there it goes on, and not up at the lookout) */ const at = (): Vec => (BELOW.includes(beat() ?? '') ? it.hall.marks.lies!.at : LANDING);
   const offer = { id: 'one hand', get at() { return at(); }, reach: 3.2, get word() { return (beat() ?? FIRST) === FIRST ? 'Get in' : 'Go on: One Hand'; }, press: () => plays(t, it) };
-  return { offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : at()), tick() { if (o.near(LANDING, MAKES)) void makes(it); if (it.again && o.calm && !o.game.hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } } };
+  return { says: () => (it.beats ? WAYS[it.beats.beat] ?? null : BELOW.includes(beat() ?? '') ? 'Go back to where you fell, in the Night Market' : 'Get into the cable car at the lookout'), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : at()), tick() { if (o.near(LANDING, MAKES)) void makes(it); if (it.again && o.calm && !o.game.hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } } };
 }
 
 export const story: Story = {
   quest: ID, giver: 'ho', roles: {}, before: act,
-  places: { 'valley-car-roof': LANDING },
+  // (none: a step that only asks him to go somewhere is done as he stands there, and at the lookout he is not on the roof yet)
+  places: {},
   acts: { roof: act, three: act, car: act, ten: act, zhen: act, stand: act },
   begin(t) {
     const says = (id: string): void => { void t.o.voice?.say(id); }, line = new Line(t.o.game, says), it: Here = { line, hall: hallOf(t.o.game, says), folk: null, beats: null, cabin: null, made: null, again: !!t.o.visit.file.mine.get(beatPart).at[AMID] && t.o.visit.quests.on(ID) }; all.set(t, it);

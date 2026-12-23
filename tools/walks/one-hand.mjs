@@ -11,7 +11,8 @@ const plays = (from, to, secs) => [`${from} to ${to}`, secs + 40, async (w) => {
 export default [
   ['the lookout', 150, async (w) => {
     if (!(await w.open('?city=city'))) return; await w.put(LOOKOUT, w.SOUTH + Math.PI, 1500); const v = await w.until((q) => q.use === 'Get in', 30); if (!w.check('one can get in', v.use === 'Get in', w.text(v))) return;
-    await w.key('KeyE'); const end = Date.now() + 30_000; let s = await story(w); while (!s.talking && Date.now() < end) { await w.wait(200); s = await story(w); } if (!w.check('they talk in the car, and nothing was loaded', s.beat === 'bucket' && s.talking, JSON.stringify(s))) return;
+    const goal = await w.words(3000); w.check('the first goal leads him to the car', goal.includes('Get into the cable car') && !goal.includes('Zhen will come'), goal.slice(0, 200));
+    await w.key('KeyE'); const end = Date.now() + 30_000; let s = await story(w); while (!s.talking && Date.now() < end) { await w.wait(200); s = await story(w); } if (!w.check('they talk in the car, and nothing was loaded', s.beat === 'bucket' && s.talking && s.step === 'roof', JSON.stringify(s))) return;
     for (const code of ['Escape', 'KeyP']) { await w.key(code); await w.wait(600); const words = await w.words(3000); w.check(`${code} opens the menu in the middle of the talk`, /Resume|Go on|Settings/.test(words), words.slice(0, 160)); await w.key('Escape'); await w.wait(600); }
   }],
   plays('the talk', 'three', 90), plays('three', 'gap', 240), plays('gap', 'ten', 90), plays('ten', 'fight', 200), plays('fight', 'wreck', 150), plays('wreck', 'end', 260),
