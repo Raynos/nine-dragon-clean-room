@@ -5,12 +5,11 @@ import { folder, landFile, waysFile } from './files';
 
 let on: Promise<void> | null = null;
 const fetches = async (url: string): Promise<void> => { const a = await fetch(url, { priority: 'low' }); if (!a.ok) throw new Error(`${a.status} for ${url}`); await a.arrayBuffer(); };
-/** Asked twice it does it once; when something didn't come, the next one who asks tries again */
-export function ahead(): Promise<void> {
-  return (on ??= (async () => {
-    for (const url of [`${folder()}/${now.file.split('/').pop()!}`, waysFile(now.city), landFile(now.city)]) if (url) await fetches(url);
-    await import('./open'); const { CARDS, codeOf, whose } = await import('./district'); const { drawnNow, hasShapes, shapesOf } = await import('./shapes'), { MARKS } = await import('./marks'); for (const c of CARDS) if (c.open) await codeOf(c.id);
+/** Asked twice it fetches once, and draws once more what was given back since; when something didn't come, the next one who asks tries again */
+export async function ahead(): Promise<void> {
+  try {
+    await (on ??= (async () => { for (const url of [`${folder()}/${now.file.split('/').pop()!}`, waysFile(now.city), landFile(now.city)]) if (url) await fetches(url); await import('./open'); const { CARDS, codeOf } = await import('./district'); for (const c of CARDS) if (c.open) await codeOf(c.id); })());
     // (The page asks for this on a desktop only. Of one district and no more: where he was last, or else where everybody comes in. When it was all of them, 400 MB lay there before he had taken a step)
-    const on = whose((MARKS.stood ?? MARKS.start!).at, null); if (on && !drawnNow().length && hasShapes(on.id)) await shapesOf(on.id, { phone: false });
-  })().catch((e: unknown) => { on = null; console.warn('the city was not fetched ahead:', e); }));
+    const { whose } = await import('./district'), { drawnNow, hasShapes, shapesOf } = await import('./shapes'), { MARKS } = await import('./marks'), one = whose((MARKS.stood ?? MARKS.start!).at, null); if (one && !drawnNow().length && hasShapes(one.id)) await shapesOf(one.id, { phone: false });
+  } catch (e) { on = null; console.warn('the city was not fetched ahead:', e); }
 }

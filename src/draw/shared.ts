@@ -18,6 +18,9 @@ import * as THREE from 'three/webgpu';
 export interface SharedOptions {
   /** how much one set of buffers holds. A piece larger than this gets a set of its own */
   vertices?: number; indices?: number; pieces?: number;
+  /** Who knows what is still to come says how large the next set has to be, and then nothing is left empty: each piece gets exactly its room, for none comes into
+   *  another's place. Without it, a set has room for `vertices` and `indices` however little is put into it */
+  opens?(): { vertices: number; indices: number };
   /** throws and receives shadows */
   shadow?: boolean;
   /** near pieces first: saves the graphics chip work, costs the processor some */
@@ -55,7 +58,7 @@ export class SharedMeshes {
       // (WebGPU pads such data, and then sends the whole buffer again for every piece that comes in)
       if ((a.itemSize * (a.array as Float32Array).BYTES_PER_ELEMENT) % 4) throw new Error(`${id}: ${name} must be a whole number of 4 bytes a corner`);
     }
-    const vertices = roomFor(geometry.attributes.position.count), indices = roomFor(geometry.index.count);
+    const room0 = this.o.opens ? (n: number): number => n : roomFor, vertices = room0(geometry.attributes.position.count), indices = room0(geometry.index.count);
     // (three works a missing one out through the shared buffers, far more slowly)
     if (!geometry.boundingSphere) geometry.computeBoundingSphere();
     let set: Set | undefined, slot = -1, room = { vertices, indices };
@@ -107,7 +110,7 @@ export class SharedMeshes {
     return best;
   }
   private open(vertices: number, indices: number): Set {
-    const { most, o } = this, mesh = new THREE.BatchedMesh(most.pieces, Math.max(most.vertices, vertices), Math.max(most.indices, indices), this.material);
+    const { o } = this, most = { ...this.most, ...o.opens?.() }, mesh = new THREE.BatchedMesh(most.pieces, Math.max(most.vertices, vertices), Math.max(most.indices, indices), this.material);
     mesh.name = `${this.group.name} ${this.sets.length + 1}`;
     mesh.castShadow = mesh.receiveShadow = o.shadow ?? false;
     // the pieces are tested against the view one by one, so the whole is not

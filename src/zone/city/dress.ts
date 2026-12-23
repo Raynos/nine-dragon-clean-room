@@ -5,7 +5,7 @@
 // Cost: the draws of a mission's place for each district that is in. One comes in at a time, the nearest before the lens first, a shape in each frame. The painted sheets
 // (awnings, cloth, leaves, goods, rock, papers) and their materials are made once, for all districts.
 //
-// It keeps the districts that stand and the one he was in before. All that belongs to any other is given back (`tends`): kept, they were 280 MB and more.
+// It holds the districts that stand, and what the worker has drawn of the next ones and of the one he was in before. All else is given back (`tends`), and of those that stand the page's own copy: 500 MB.
 //
 // Each district stands there whole at first. A worker then puts its tiles in order, and one after the other they get thinner with the distance
 // (src/look/far/cells.ts): a square of 827,000 triangles is 239,000 from 60 m off. `over.on.value = 0` shows it without.
@@ -16,6 +16,7 @@ import type { Vec } from '../../core/hook';
 import type { Veil } from '../../core/physics';
 import type { Solid } from '../../core/place';
 import { SharedMeshes } from '../../draw/shared';
+import { Uploaded, empties } from '../../draw/uploaded';
 import { tilesOf } from '../../draw/tiles';
 import { goodsMaterial, goodsSheets } from '../../look/green/goods';
 import { rockMaterial, rockSheets } from '../../look/green/cliff';
@@ -46,13 +47,13 @@ export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; came
 
 const GATES = 'gates', gatesCard = (ways: readonly Way[]): Card => { const of = (f: (...n: number[]) => number, k: 'x' | 'y' | 'z'): number => f(...ways.map((w) => w.at[k])); return { id: GATES, number: 0, name: '', spots: {}, box: { min: { x: of(Math.min, 'x'), y: of(Math.min, 'y'), z: of(Math.min, 'z') }, max: { x: of(Math.max, 'x'), y: of(Math.max, 'y'), z: of(Math.max, 'z') } } }; };
 
-const /** m past FAR in which what is drawn already stays, so that nothing is drawn over and over for somebody who walks to and fro */ STAYS = 30, FRESH = 3, /** m: so much further off it counts when all of it lies behind the lens */ BEHIND = 40;
+const /** so much longer is the list of a tile in order; where that isn't enough a second set takes the rest */ LONGER = 2.6, /** m past FAR in which what is drawn already stays, so that nothing is drawn over and over for somebody who walks to and fro */ STAYS = 30, FRESH = 3, /** m: so much further off it counts when all of it lies behind the lens */ BEHIND = 40;
 /** the next turn of the page: a picture may come between */ const turn = (): Promise<void> => new Promise((r) => { setTimeout(r, 16); });
 export class Dress {
   readonly air: CityAir; private readonly now: Weather; private readonly holds = new THREE.Scene(); private readonly own: THREE.Node; readonly all = new Map<string, In | 'comes' | 'broken'>(); private readonly skin: THREE.Material; private busy = false; private seconds = 0; /** ms on this thread that each took to come in */ readonly took: Record<string, number> = {};
   private readonly cards: readonly Card[]; /** where the eye is, for all that gets thinner */ readonly over = new HandOver(); private readonly tiles: { q: In; tile: Tile }[] = []; private orders = false; private ended = false;
   constructor(private readonly city: City, /** closed (edge.ts) */ private readonly ways: readonly Way[] = [], cards: readonly Card[] = CARDS) {
-    this.cards = ways.length ? [...cards, gatesCard(ways)] : cards;
+    this.sent = new Uploaded(city.renderer); this.cards = ways.length ? [...cards, gatesCard(ways)] : cards;
     // (its lights stand in a scene of their own that nobody draws: in the city's they would light the plain city as well)
     this.air = new CityAir(city.renderer, this.holds, { solids: city.stands, lamps: [], clock: city.clock, phone: city.phone, middle: 250, without: new Set(['haze', 'rain', 'mirror']) }); this.air.adapts = false;
     this.now = Object.assign(weather(), this.air.weather()); this.own = lights([this.air.light, this.air.hours.sun]) as unknown as THREE.Node; this.skin = this.lit(thinning(scanMaterial(city.wear.scans, city.wear.dirt, this.now), this.over));
@@ -83,8 +84,9 @@ export class Dress {
   /** once a frame, before it is drawn */
   draw(eye: THREE.Vector3, dt: number): void {
     this.seconds += dt; this.over.look(eye, this.city.camera.fov); if (this.guests) for (const o of this.city.scene.children) this.greets(o);
+    if (this.to && (Math.hypot(eye.x - this.to.x, eye.y - this.to.y, eye.z - this.to.z) < NEAR || this.seconds > this.till)) this.to = null;
     for (const card of this.cards) {
-      const d = away(eye, card.box); if (this.all.get(card.id) === 'broken' && this.again.now(card.id, this.seconds, d)) this.all.delete(card.id); const is = this.all.get(card.id);
+      const d = this.far(eye, card); if (this.all.get(card.id) === 'broken' && this.again.now(card.id, this.seconds, d)) this.all.delete(card.id); const is = this.all.get(card.id);
       if (is && typeof is !== 'string') { if (d > FAR) this.goes(is); else { if (is.entering) this.enters(is, is.entering); else if (!is.lives && is.looks.begin && this.city.game()) void this.begins(is); for (const t of is.thin) t.part(...range(t.order, this.over.near(t.low, t.high))); for (const to of is.moves) to(this.seconds); is.looks.draw?.(dt, eye); if (is.first >= 0) { const { light } = this.air, { first } = is; is.looks.burns?.((l, r, g, b) => { light.near.tint(first + l, r, g, b); }); is.looks.carries?.({ carry: (l, x, y, z) => { light.carry(first + l, x, y, z); }, putDown: (l) => { light.putDown(first + l); }, level: (l, much, grids) => { light.level(first + l, much, grids); } }); } } }
     }
     if (this.seconds >= this.tended) { this.tended = this.seconds + 1; this.tends(eye); }
@@ -94,6 +96,9 @@ export class Dress {
     for (const q of this.all.values()) if (typeof q !== 'string' && !q.nets && q.looks.ground?.softs?.length) this.nets(q);
     for (const q of this.all.values()) if (typeof q !== 'string' && q.card.unseen) this.shows(q, eye, sun.shadow.needsUpdate);
   }
+  /** Where he is being taken, until he is there: what stands there stays, though he still looks out from where he was. (It came in, went out again with the next picture and had to come once more: 23 December 2026) */
+  private to: Vec | null = null; private till = 0;
+  private far(eye: Vec, { box }: Card): number { return Math.min(away(eye, box), this.to ? away(this.to, box) : Infinity); }
   /** who comes in next: the nearest, and before the lens rather than behind it */
   private next(eye: Vec): Card | undefined {
     const e = this.city.camera.matrixWorld.elements, far = (c: Card): number => { const { min, max } = c.box; let ahead = -Infinity; for (const x of [min.x, max.x]) for (const y of [min.y, max.y]) for (const z of [min.z, max.z]) ahead = Math.max(ahead, -(e[8]! * (x - eye.x) + e[9]! * (y - eye.y) + e[10]! * (z - eye.z))); return away(eye, c.box) + (ahead > 0 ? 0 : BEHIND); };
@@ -126,21 +131,22 @@ export class Dress {
   /** What is kept, looked through once a second: what stands, the one he was in before this one, and what he may come to next. That is drawn in the worker while he is still on his way, one after the other */
   private tends(eye: Vec): void {
     const on = whose(eye, this.on)?.id; if (on && on !== this.on) { this.before = this.on; this.on = on; }
-    const near = new Set(this.cards.filter((c) => away(eye, c.box) < FAR + STAYS).map((c) => c.id)); for (const id of new Set([...looksNow(), ...drawnNow()])) if (!near.has(id) && !this.all.has(id) && id !== this.before) this.lets(id);
-    void this.ahead(eye);
+    const near = new Set(this.cards.filter((c) => this.far(eye, c) < FAR + STAYS).map((c) => c.id)); for (const id of new Set([...looksNow(), ...drawnNow()])) if (!near.has(id) && !this.all.has(id) && id !== this.before) this.lets(id);
+    this.sent.tick(); void this.ahead(eye);
   }
-  private tended = 0; private on: string | null = null; private before: string | null = null; private asks = false; /** what was drawn ahead or could not be, until he has been far from it */ private readonly asked = new Set<string>();
-  private lets(id: string): void { forgetsShapes(id); this.asked.delete(id); const looks = forgetsLook(id); if (looks) this.undresses(looks); }
+  private readonly sent: Uploaded; private tended = 0; private on: string | null = null; private before: string | null = null; private asks = false; /** what was drawn ahead or could not be, until he has been far from it */ private readonly asked = new Set<string>();
+  private lets(id: string): void { forgetsShapes(id); this.asked.delete(id); forgetsLook(id); }
   /** its own things and their pictures; what others wear stays */
   private undresses({ things }: Looks): void { if (things) for (const m of undresses(things, this.city.scene) as (THREE.Material & { lightsNode?: unknown })[]) if (this.borrowed.delete(m)) m.lightsNode = null; }
   private async ahead(at: Vec): Promise<void> {
-    if (this.asks || this.city.phone) return; const c = CARDS.filter((x) => away(at, x.box) < FAR && !this.all.has(x.id) && !this.asked.has(x.id)).sort((a, b) => away(at, a.box) - away(at, b.box))[0]; if (!c) return;
+    if (this.asks || this.city.phone) return; const wants = (x: Card): boolean => !this.all.has(x.id) && !this.asked.has(x.id), c = CARDS.filter((x) => away(at, x.box) < FAR && wants(x)).sort((a, b) => away(at, a.box) - away(at, b.box))[0] ?? CARDS.find((x) => x.id === this.before && wants(x)); if (!c) return;
     this.asks = true; this.asked.add(c.id); try { await codeOf(c.id); if (!this.ended && hasShapes(c.id)) await shapesOf(c.id, { phone: false }); } catch (e) { console.warn(`${c.id} was not drawn ahead:`, e); } finally { this.asks = false; }
   }
   /** the one he waits for when he is put there: the district he stands in, or else the nearest */
   first(at: Vec): Card | undefined { const own = whose(at, null, CARDS); return own && this.cards.includes(own) ? own : this.cards.filter((c) => c.id !== GATES && away(at, c.box) < NEAR).sort((a, b) => away(at, a.box) - away(at, b.box))[0]; }
   /** Before he is put to a spot: the district he stands in is in, and whatever stands right beside it. The rest come once the cover has gone, as they do on foot, the nearest first: till then the city's own front stands there */
   async round(at: Vec): Promise<void> {
+    this.to = { x: at.x, y: at.y, z: at.z }; this.till = this.seconds + 60;
     const far = (c: Card): number => away(at, c.box), near = this.cards.filter((c) => far(c) < NEAR).sort((a, b) => far(a) - far(b)), first = this.first(at);
     for (const c of near) if (c === first || c.id === GATES || far(c) < FIRST) { await this.coming.get(c.id); const is = this.all.get(c.id); if (!is || (is === 'broken' && this.again.waits(c.id))) await this.comes(c, false); else if (typeof is !== 'string' && is.entering) this.enters(is, is.entering, true); }
   }
@@ -181,7 +187,7 @@ export class Dress {
   private goes({ card, looks, group, body, own, lives, nets }: In): void {
     if (nets) this.city.game()?.hero.catches.drop(card.id);
     if (lives && lives !== 'comes') { this.city.game()?.extras.delete(lives); lives.stop(); }
-    looks.end?.(); this.city.hides(card, false); forgets(this.city.renderer, group); this.city.scene.remove(group); if (looks.end) this.undresses(looks); group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const o of own) o.dispose(); body?.remove(); this.all.delete(card.id); this.relit();
+    looks.end?.(); this.city.hides(card, false); forgets(this.city.renderer, group); this.city.scene.remove(group); this.undresses(looks); /* (its shapes were given up when they came in: whoever comes back has them drawn again) */ this.lets(card.id); group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const o of own) o.dispose(); body?.remove(); this.all.delete(card.id); this.relit();
   }
   /** What of the city this district hides: it stands in the light's way no longer, or walls that nobody sees would shade its shops */
   private bareOf(card: Card): readonly Turned[] {
@@ -197,15 +203,21 @@ export class Dress {
   }
 
   private async make({ look = { shapes: {} }, things = [] }: Looks, slowly: boolean, own: In['own'], moves: In['moves'], tiles: Tile[]): Promise<THREE.Group> {
-    const g = new THREE.Group(), { wear: { dirt, rooms } } = this.city, { now } = this, one = new THREE.Matrix4(), shapes = Object.values(look.shapes), movers = look.movers ?? [], pieces = new SharedMeshes(this.skin, { shadow: true, vertices: 400_000, indices: 900_000 }); g.add(pieces.group); own.push(pieces);
-    // (in order a tile's list is twice as long and does not fit into the hole it leaves: those get buffers of their own, and the first are given back)
-    const thin = new SharedMeshes(this.skin, { shadow: true, vertices: 400_000, indices: 1_800_000 }); g.add(thin.group); own.push(thin); let left = 0;
+    const g = new THREE.Group(), { wear: { dirt, rooms } } = this.city, { now } = this, one = new THREE.Matrix4(), shapes = Object.values(look.shapes), movers = look.movers ?? [], tiled = Object.entries(look.shapes).flatMap(([name, q]) => (q.triangles ? cutIn(look.shapes, name, TILE.walls).map((part, k) => ({ id: k ? `${name} ${k}` : name, part })) : []));
+    // Each set of buffers is as large as what goes into it. (They had room for 400,000 corners each, a small district's too, and a big one took a second set for the rest: 120 MB stood empty round the square, here and on the chip.) What moves has
+    // a set of its own: the first ones are given back as soon as every tile is in order
+    const count = (all: readonly { part: THREE.BufferGeometry }[]): { vertices: number; indices: number } => ({ vertices: all.reduce((n, t) => n + t.part.attributes.position!.count, 0), indices: all.reduce((n, t) => n + t.part.index!.count, 0) }), late = new Set(tiled);
+    const pieces = new SharedMeshes(this.skin, { shadow: true, pieces: tiled.length, opens: () => count(tiled) }), /* (in order, a tile's list is two to three times as long) */ thin = new SharedMeshes(this.skin, { shadow: true, pieces: tiled.length, opens: () => { const { vertices, indices } = count([...late]); return { vertices, indices: Math.ceil(indices * LONGER) }; } });
+    for (const q of [pieces, thin]) { g.add(q.group); own.push(q); }
     let since = performance.now(); const breath = async (): Promise<void> => { if (!slowly || performance.now() - since < 4) return; await new Promise((r) => { setTimeout(r, 16); }); since = performance.now(); };
     // Leaves, washing and goods throw none: in Kitchen Line some 130,000 triangles of the sun's picture, for spots nobody misses. The walls and awnings do
     const mesh = (q: THREE.BufferGeometry[], by: THREE.Material, many?: Many | true, throws = true, name = 'rest'): void => { for (const part of q) { const x = new THREE.Mesh(many ? whole(part) : part, by); x.castShadow = throws; x.receiveShadow = true; g.add(x);
-      if (many) tiles.push({ name, geometry: part, many: many === true ? undefined : many, puts: ({ geometry }) => { x.geometry = geometry; part.dispose(); return (start, count) => { geometry.setDrawRange(start, count); }; } }); } };
-    for (const [name, s] of Object.entries(look.shapes)) if (s.triangles) for (const [i, part] of cutIn(look.shapes, name, TILE.walls).entries()) { const id = i ? `${name} ${i}` : name; pieces.add(id, whole(part), one); left++; tiles.push({ name: id, geometry: part, puts: ({ geometry }) => { thin.add(id, geometry, one); pieces.remove(id); if (!--left && !movers.length) pieces.dispose(); return (start, count) => { thin.part(id, start, count); }; } }); await breath(); }
-    for (const [i, v] of movers.entries()) { const m = new THREE.Matrix4(); v.at(0, m); pieces.add(`mover ${i}`, whole(v.shape.build()), m); shapes.push(v.shape); moves.push((s) => { v.at(s, m); pieces.move(`mover ${i}`, m); }); }
+      if (!many) this.sent.add(part); else tiles.push({ name, geometry: part, many: many === true ? undefined : many, puts: ({ geometry }) => { x.geometry = geometry; part.dispose(); empties(part); this.sent.add(geometry); return (start, count) => { geometry.setDrawRange(start, count); }; } }); } };
+    for (const t of tiled) { const { id, part } = t; pieces.add(id, whole(part), one); tiles.push({ name: id, geometry: part, puts: ({ geometry }) => { thin.add(id, geometry, one); empties(geometry); pieces.remove(id); empties(part); late.delete(t); if (!late.size) { pieces.dispose(); tiled.length = 0; /* (or `opens` keeps every shape) */ this.sent.add(...thin.group.children.map((x) => (x as THREE.BatchedMesh).geometry)); } return (start, n) => { thin.part(id, start, n); }; } }); await breath(); }
+    if (movers.length) {
+      const all = movers.map((v) => ({ v, part: whole(v.shape.build()) })), moving = new SharedMeshes(this.skin, { shadow: true, pieces: all.length, opens: () => count(all) }); g.add(moving.group); own.push(moving);
+      for (const [i, { v, part }] of all.entries()) { const m = new THREE.Matrix4(); v.at(0, m); moving.add(`mover ${i}`, part, m); shapes.push(v.shape); moves.push((s) => { v.at(s, m); moving.move(`mover ${i}`, m); }); }
+    }
     if (look.green?.triangles) { mesh(cutIn(look, 'green', TILE.rest), await this.thins('leaves', async () => this.wind(leafMaterial(await leafSheet(), { calm: 0 }))), MANY.leaves, false, 'green'); await breath(); }
     if (look.cloth?.triangles) { mesh(cutIn(look, 'cloth', TILE.rest), await this.thins('cloth', async () => this.wind(clothMaterial(await clothSheet()))), true, false, 'cloth'); await breath(); }
     if (look.awnings?.triangles) { mesh(cutIn(look, 'awnings', TILE.rest), await this.thins('awnings', async () => this.wind(awningMaterial(await awningSheets(), { plain: false }))), true, true, 'awnings'); await breath(); }
@@ -223,7 +235,7 @@ export class Dress {
     this.ended = true; this.tiles.length = 0; rest();
     for (const q of this.all.values()) if (typeof q !== 'string') { if (!q.awake && q.lives && q.lives !== 'comes') q.lives.stop(); /* (whoever is awake the game stops) */ q.looks.end?.(); for (const o of q.own) o.dispose(); }
     for (const m of this.made.values()) void m.then((x) => x.dispose()); for (const m of this.borrowed) { m.lightsNode = null; m.needsUpdate = true; } this.air.dispose();
-    /* (the city is left: only the shapes of the district he was in stay, for his way back) */ const on = this.on; for (const id of looksNow()) { const l = forgetsLook(id); if (l) this.undresses(l); } for (const id of drawnNow()) if (id !== on) forgetsShapes(id);
+    /* (the city is left; ahead.ts has one district drawn again for his way back) */ for (const q of this.all.values()) if (typeof q !== 'string') this.undresses(q.looks); for (const id of looksNow()) forgetsLook(id); for (const id of drawnNow()) forgetsShapes(id);
     this.all.clear(); this.borrowed.clear(); this.holds.clear();
   }
 }

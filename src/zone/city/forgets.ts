@@ -12,6 +12,10 @@ export function forgets(renderer: unknown, top: THREE.Object3D): void { for (con
 /** a whole scene has gone, also what was drawn in it and had left it already */
 export function forgetsScene(renderer: unknown, scene: THREE.Scene): void { for (const k of [...keptBy(renderer)]) if (k.scene === scene) k.dispose(); }
 
+/** What was drawn in that scene and hangs there no more, for a place that rests until his next visit: whoever is made anew at each visit would pile up there. What only
+ *  waits outside the scene, such as a fighter's body, gets its shaders anew when it comes back: name those in `keeps` */
+export function forgetsLoose(renderer: unknown, scene: THREE.Scene, keeps: Iterable<THREE.Object3D> = []): void { const but = [...keeps]; for (const k of [...keptBy(renderer)]) if (k.scene === scene && !under(k.object, scene) && !but.some((b) => under(k.object, b))) k.dispose(); }
+
 /** The materials of these things that nothing else in the scene wears are given back, and their pictures go with them. One that is everybody's and just isn't worn here
  *  is made anew when it comes back */
 export function undresses(things: readonly THREE.Object3D[], scene: THREE.Scene): THREE.Material[] {
