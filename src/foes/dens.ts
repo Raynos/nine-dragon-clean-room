@@ -136,6 +136,12 @@ export class Dens {
     if (!d || d.den.once || !this.cleared(id) || (!d.den.late && outside(this.fight.hero.pos, d.den.box) < 6)) return;
     d.clearedAt = Math.min(d.clearedAt, this.fight.time - (d.den.respawn ?? FOES.respawn));
   }
+  /** Whoever gave up and still stands there goes before the next ones come, once he looks away: otherwise they would wait their whole time for him.
+   *  `late`: the next ones come while the hero stays, so after a while (`DUE`) he goes in any case */
+  sweeps(id: string, late = false): void {
+    const d = this.live.get(id), f = this.fight; if (!d?.in || !this.over(d) || d.foes.some((x) => x.alive && !x.yielded)) return;
+    if (d.foes.some((x) => x.alive && f.seesAt(x.pos)) ? late && f.time - d.deadAt >= DUE : late || outside(f.hero.pos, d.den.box) > 0) this.empty(d);
+  }
   /** An interaction may trigger a fight before the next streaming tick. */
   engage(id: string): void {
     const d = this.live.get(id);

@@ -1,5 +1,6 @@
 // What the main drain looks like and what of it is solid. (Its water: water.ts. Light in the air, drops, the gangs' lamps: air.ts.)
 import type { PlaceParts } from '../../../pages/one/types';
+import type { Solid } from '../../core/place';
 import { Set4 } from '../../one/m4/build';
 import { P, type Paint } from '../../one/m4/paints';
 import { CHANNEL, DEEP, GAPS, HIGH, mark, MOUTH, STEP, STEPS, v, WALL, Z } from './where';
@@ -12,6 +13,9 @@ export const SPOTS = {
 
 /** where the red lamps hang: x and z */
 export const REDS: readonly (readonly [number, number])[] = [[0, Z.end - 0.3], [0, Z.back + 0.3], ...[7, 15, 23, 31].flatMap((z) => [[-WALL + 0.16, z], [WALL - 0.16, z + 2]] as const)];
+/** The ribs under the roof and the slanted brick along it, with the pipe that hangs there: nobody gets up to them, but the lens did, and saw the room from inside a rib */
+const over = (x0: number, x1: number, y0: number, z0: number, z1: number): Solid => ({ x: (x0 + x1) / 2, y: (y0 + HIGH) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (HIGH - y0) / 2, hz: (z1 - z0) / 2, tone: 'wall' });
+export const OVERHEAD: Solid[] = [...[-1, 1].map((x) => over(x < 0 ? -WALL : WALL - 1.1, x < 0 ? -WALL + 1.1 : WALL, HIGH - 1.4, Z.back, Z.end)), ...Array.from({ length: Math.ceil((Z.end - Z.drain - 1) / 4) }, (_, i) => over(-WALL, WALL, HIGH - 0.45, Z.drain + 1 + i * 4, Z.drain + 1.5 + i * 4))];
 /** the grates in the roof that cold light falls through, x and z: one before him when he has come down, one over the channel half way */
 export const GRATES = [[1.1, 1.7], [-0.5, 18.2]] as const;
 /** a pipe across the drain, under the ribs: at these z */
@@ -60,7 +64,7 @@ export function build(): PlaceParts {
   shape.lamp({ at: [-2.6, HIGH - 0.4, -3.6], colour: COLD, power: 24, reach: 11, kind: 'lamp' });
   for (const [x, z] of [[-4.6, 7.4], [4.6, 11.4], [-4.6, 20], [4.6, 21.5], [-4.6, 31.5], [4.6, 38.6], [-4.6, 38.6]] as const) s.lamp([x, 2.7, z], WARM, 15, 10);
   return {
-    look: { shapes: { all: shape } }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, lights: { clock: 23.5, open: 0, faces: 0.5 }, marks: SPOTS,
+    look: { shapes: { all: shape } }, ground: { solids: s.solids }, lens: OVERHEAD, solids: s.light, lamps: shape.lamps, lights: { clock: 23.5, open: 0, faces: 0.5 }, marks: SPOTS,
     // (under its lowest floor: whoever lands on that must still be over the box's foot)
     box: { min: v(-WALL, DEEP - 0.6, back), max: v(MOUTH.x1, 2.4, end) },
   };

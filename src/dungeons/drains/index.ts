@@ -16,7 +16,7 @@ export const LEVEL = 12;
 const FRONT = 'drains.front', MIDDLE = 'drains.middle', SLUICE = 'drains.sluice', HALF_AN_HOUR = 1800;
 const man = (id: string, x: number, z: number, y = 0): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: v(x, y + 0.05, z), facing: Math.PI }), from = (den: string) => (f: Foe): boolean => f.den === den;
 export const ground: Ground = {
-  id: 'the-drains', name: 'The Drains', levels: [LEVEL, LEVEL], fixed: true, rares: [], spots: SPOTS,
+  id: 'the-drains', name: 'The Drains', levels: [LEVEL, LEVEL], fixed: true, closed: true, rares: [], spots: SPOTS,
   camps: [
     // the hook men stand where their line pulls him down into the channel
     { id: FRONT, name: 'Drain thieves', level: LEVEL, respawn: HALF_AN_HOUR, mark: v(0, DEEP + 0.05, 15), box: { min: v(-5, DEEP - 1, 8), max: v(5, 2.5, 20.5) }, bands: [
@@ -27,7 +27,7 @@ export const ground: Ground = {
       [man('torch', -3.6, 26), man('hookman', 3.7, 32), man('hookman', -3.6, 32)],
       [man('docker', -3.6, 26), man('lampbreaker', 3.7, 32), man('hookman', -3.6, 32)],
     ] },
-    { id: SLUICE, name: 'Sluice crew', level: LEVEL, hard: true, respawn: HALF_AN_HOUR, mark: v(0, 0.05, 38.8), box: { min: v(-5, DEEP - 1, 32), max: v(5, 2.5, 41) }, bands: [[man('winchman', 0, 39.4), man('docker', -3.4, 38)]] },
+    { id: SLUICE, name: 'Sluice crew', level: LEVEL, hard: true, respawn: HALF_AN_HOUR, mark: v(0, 0.05, 38.8), box: { min: v(-5, DEEP - 1, 35), max: v(5, 2.5, 41) }, bands: [[man('winchman', 0, 39.4), man('docker', -3.4, 38)]] },
   ],
   jobs: [
     { id: 'drains.front', name: 'The main drain', text: 'Beat the thieves in the drain', of: 6, counts: (f) => f.den === FRONT || f.den === MIDDLE, at: v(0, 0.05, 20) },

@@ -1,18 +1,24 @@
 // The first room of the Drains: he gets everywhere on foot, the water takes along whoever stands in the channel and nobody else, and an ordinary player of
 // its level beats both gangs with the water running.
+import * as THREE from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import type { Game } from '../../pages/one/types';
+import { SpringCamera } from '../../src/actors/camera';
 import { ORDINARY } from '../../src/combat/bot';
+import { Physics } from '../../src/core/physics';
+import { Place } from '../../src/core/place';
 import { card } from '../../src/districts/black-streets/card';
 import { zone } from '../../src/districts/black-streets/zone';
 import { ground, LEVEL } from '../../src/dungeons/drains';
+import { air } from '../../src/dungeons/drains/air';
 import { Flood, FLOOD } from '../../src/dungeons/drains/flood';
 import { lid, OVER } from '../../src/dungeons/drains/lid';
-import { build, SPOTS } from '../../src/dungeons/drains/look';
+import { build, OVERHEAD, SPOTS } from '../../src/dungeons/drains/look';
 import { BRIM, water } from '../../src/dungeons/drains/water';
-import { DEEP, GAPS, v, wet, Z } from '../../src/dungeons/drains/where';
+import { DEEP, GAPS, HIGH, v, WALL, wet, Z } from '../../src/dungeons/drains/where';
 import { GridNav } from '../../src/foes/nav';
 import { open, type Bout } from '../../src/kit/bout';
+import { SameLamps } from '../../src/look/light/same-lamps';
 import { Shape } from '../../src/look/parts/shape';
 import { M } from '../../src/metrics';
 import { Ring } from '../combat/ring';
@@ -53,5 +59,17 @@ describe('the main drain', () => {
     expect(zone.ways).toEqual([expect.objectContaining({ from: 'hatch', to: 'the-drains', after: 'm6' })]); expect(ground.ways![0]!.spot).toBe(`${card.id}/hatch`);
     for (const h of zone.finds!.hidden) expect(flat(h.on!.at, hatch), h.id).toBeGreaterThan(1.5);
   });
+  it('keeps the same lights from the first picture on, whoever comes and goes: one that is switched away, and nothing lit is drawn for seconds', () => {
+    const scene = new THREE.Scene(), foes: unknown[] = [], game = { scene, fight: { foes }, camera: new THREE.PerspectiveCamera(), hero: { pos: v(0, 0, 0) }, sound() {} } as unknown as Game, all = [air(game, ['a', 'b']), water(game)], lamps = new SameLamps(() => {});
+    const looks = (): number => { for (const x of all) x.draw!(1 / 60); const lit: THREE.Light[] = []; scene.traverseVisible((o) => { if ((o as THREE.Light).isLight) lit.push(o as THREE.Light); }); lamps.look(lit); return lit.filter((l) => l.intensity > 0).length; };
+    expect(looks()).toBe(0); const man = { den: 'a', alive: true, facing: 0, pos: v(1, 0, 9) }; foes.push(man); expect(looks()).toBe(1); man.alive = false; looks(); foes.length = 0; expect(looks()).toBe(0); expect(lamps.changes).toEqual([]);
+  });
+  it('keeps the lens inside with his back to any wall, whichever way he looks, and out of the ribs under the roof', async () => {
+    const phys = await Physics.create(), place = new Place(phys, { solids: parts.ground.solids, veils: parts.lens ?? [], anchors: [], updrafts: [], labels: [], spawn: SPOTS.start.at }), out: string[] = []; expect(place).toBeTruthy(); expect(OVERHEAD.length).toBeGreaterThan(10);
+    for (const aspect of [1.6, 0.46]) for (const [x, z] of [[-4.6, -4.6], [4.6, -4.6], [0, -4.6], [-4.6, -2], [4.6, 0], [-4.6, 9], [4.6, 15], [-4.6, 22], [4.6, 33], [0, 40.6], [-4.6, 40.6], [4.6, 40.6]] as const) for (const pitch of [-0.9, -0.3, 0.2]) for (let k = 0; k < 8; k++) {
+      const cam = new SpringCamera(phys), yaw = (k * Math.PI) / 4; for (let i = 0; i < 30; i++) { cam.yaw = yaw; cam.pitch = pitch; cam.update(1 / 30, v(x, 0.05, z), aspect); }
+      const { x: a, y: b, z: c } = cam.eye; if (Math.abs(a) > WALL || c < Z.back || c > Z.end || b > HIGH || OVERHEAD.some((o) => Math.abs(a - o.x) < o.hx && Math.abs(b - o.y) < o.hy && Math.abs(c - o.z) < o.hz)) out.push(`${aspect}: he at ${x} ${z}, yaw ${yaw.toFixed(1)}, pitch ${pitch}: ${a.toFixed(1)} ${b.toFixed(1)} ${c.toFixed(1)}`);
+    } expect(out).toEqual([]);
+  }, 120_000);
   it('runs nowhere else', () => { expect(wet(v(0, DEEP, Z.drain - 1))).toBe(false); });
 });

@@ -52,6 +52,20 @@ describe('the street once its mission is over', () => {
     r.look.yaw = 0; run(30); expect(camp().length, 'he looks at the place').toBe(0); expect(mmo.tasks[0].lines[1].text, 'and is told so').toBe('They wait until you move on'); expect(mmo.marks.some((m) => m.id === 'g.camp')).toBe(false);
     r.look.yaw = Math.PI; run(1); expect(camp().map((f) => f.kind.id), 'behind his back, and others').toEqual(['cleaver', 'cleaver']); expect(mmo.marks[0].back).toBeUndefined();
   });
+  it('does not wait for a man who gave up and still stands there: he goes once nobody looks, and the next ones come when it says so', async () => {
+    const { visit, r, run, camp, falls } = await open(); r.look.yaw = 0; run(0.5); const [one, two] = [...camp()]; falls(one); quits(two); run(0.5); expect(camp().map((f) => f.yielded), 'he sees him').toEqual([true]);
+    run(4); expect(camp(), 'still in the picture').toEqual([two]); r.look.yaw = Math.PI; run(1); expect(camp(), 'he is gone').toEqual([]); run(16); expect(camp().map((f) => [f.kind.id, f.yielded])).toEqual([['cleaver', false], ['cleaver', false]]);
+  });
+  it('does not promise two seconds and then let him wait: from far away the hurried ones stand there, although one of the last gang gave up', async () => {
+    const { visit, r, run, camp, falls } = await open(shelf(), { rares: [] }); run(0.5); const [one, two] = [...camp()]; falls(one); quits(two); run(0.5); expect(visit.city.campBack('g.camp', 20)).toBeGreaterThan(15);
+    r.look.yaw = Math.PI; r.hero.pos.z += 27; visit.city.hurry('g.camp', 1, 20); run(3); expect(visit.city.campBack('g.camp', 20)).toBe(0); expect(r.fight.dens.of('g.camp').some((f) => f.yielded)).toBe(false);
+  });
+  it('in a dungeon keeps each gang to its own part, and brings nobody back while he is down there', async () => {
+    const box = (z: number) => ({ min: { x: -4, y: 49, z: z - 9 }, max: { x: 4, y: 52, z: z + 9 } }), gang = (id: string, z: number) => ({ id, name: id, level: 3, respawn: 20, mark: { x: 0, y: 50, z }, box: box(z), bands: [[{ ...man(0, z), at: { x: 0, y: 50, z } }]] });
+    const { mmo, r, run, falls, notes } = await open(shelf(), { closed: true, fixed: true, rares: [], camps: [gang('g.camp', -3), gang('g.next', 8)], jobs: [{ id: 'g.one', name: 'One', text: 'Beat him', of: 1, counts: (f) => f.den === 'g.camp', at: { x: 0, y: 50, z: -3 } }] });
+    r.hero.pos.x += 9; run(1); r.hero.pos.x -= 9; run(1); const one = (id: string): Foe => r.fight.dens.of(id)[0]!, first = one('g.camp').awake ? 'g.camp' : 'g.next', other = first === 'g.camp' ? 'g.next' : 'g.camp'; expect([one(first).awake, one(other).awake]).toEqual([true, false]);
+    falls(one(first)); run(1); expect(one(other).awake, 'then he is next').toBe(true); falls(one(other)); run(40); expect([...r.fight.dens.of('g.camp'), ...r.fight.dens.of('g.next')]).toEqual([]); expect(notes.filter((n) => n.type === 'task').map((n) => n.what)).toEqual(['new', 'done']); expect(mmo.tasks[0]?.lines[0]).toMatchObject({ text: 'No work just now' });
+  });
   it('knows on the next visit which camp is empty, how far the contract is, and that the rare is taken', async () => {
     const one = await open(); one.run(0.5); one.falls(one.camp()[0]); for (const f of [...one.r.fight.foes]) if (f.rare) one.falls(f); one.run(0.2); one.visit.keep();
     expect(one.visit.won.rares).toEqual(['g-rare']); const two = await open(one.s); two.run(0.5);
