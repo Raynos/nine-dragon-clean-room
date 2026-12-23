@@ -19,7 +19,7 @@ export const FIVE = ENGINES[3]!, SIX = ENGINES[4]!;
 /** the street: from the head of the cliff's stair past the three houses, between engine five and the rail, and along the keepers' shed to the sixth engine */
 export const WAY: readonly (readonly [x: number, z: number, free: number])[] = [[-226, -163, 4], [-225.9, -153, 4], [-225.7, -140, 4], [-225.6, -128, 4], [-225.6, -121, 3.6], [-224.45, -115.5, 2.2], [-224.6, -108.5, 2.2], [-226.4, -103.5, 3.2], [-227.1, -97.4, 3], [-228.2, -92.8, 2.4]];
 /** the open edge over the gorge, from north to south; between two lists one goes over the gangway to the Last Stair */
-export const LIP: readonly (readonly V2[])[] = [[[-223.4, -161.8], [-223.3, -150], [-223.1, -138], [-223, -126.4]], [[-223, -124.6], [-223.1, -114], [-223.3, -108], [-223.9, -103], [-224.7, -97.6], [-225.9, -92.2], [-226.6, -90.8]]];
+export const LIP: readonly (readonly V2[])[] = [[[-223.4, -163.4], [-223.3, -150], [-223.1, -138], [-223, -126.4]], [[-223, -124.6], [-223.1, -114], [-223.3, -108], [-223.9, -103], [-224.7, -97.6], [-225.9, -92.2], [-226.6, -90.8]]];
 /** the parapet round the yard of engine five and behind the shed, and what ends the row in the south */
 export const BACK: readonly (readonly V2[])[] = [[[-239, -121.2], [-241.5, -119.6], [-241.5, -108.2]], [[-241.5, -104.6], [-241.5, -88.1], [-229.6, -88.1], [-226.6, -90.8]]];
 /** the bolted gate to the deck behind the sixth engine, between them */

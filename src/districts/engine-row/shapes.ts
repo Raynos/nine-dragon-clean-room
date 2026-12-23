@@ -3,6 +3,7 @@ import type { Solid } from '../../core/place';
 import { streetShapes } from '../../look/street/look';
 import type { Shapes } from '../../zone/city/shapes';
 import { ALLEYS, BARRELS, SAILS, byHand, paving } from './dressing';
+import { guards } from './edge';
 import { RAILS } from './engine';
 import { PLAN } from './plan';
 import { BACK, BRAKE, DECK, FIVE, GATE, LIP, ROAD, SHELF, by, type V2 } from './where';
@@ -28,5 +29,5 @@ export const shapes: Shapes = () => {
   const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); paving(look.wet);
   // (the kit's shop lamps are made for a narrow street: under this open sky they burn the walls white)
   for (const l of lamps) if (l.kind !== 'lamp') l.power *= .5;
-  return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hy > .5 && q.hx * q.hz > .2)], ground: { solids: own.map(solid) } };
+  return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hy > .5 && q.hx * q.hz > .2)], ground: { solids: [...own.map(solid), ...guards()] } };
 };

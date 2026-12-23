@@ -24,7 +24,7 @@ function parapet(s: Shape, a: V2, b: V2): void {
   s.at([(a[0] + b[0]) / 2, SHELF, (a[1] + b[1]) / 2], turn, () => { s.box([-long / 2, 0, -.18], [long / 2, 1.18, .18], BRICK); s.box([-long / 2 - .05, 1.18, -.26], [long / 2 + .05, 1.32, .26], STONE, { bevel: .03 }); });
 }
 /** the alleys between the houses, each shut by a wall a little back from the fronts */
-export const ALLEYS = [{ x: -231, z: -145.15, half: 2.1 }, { x: -230.6, z: -132.45, half: .5 }] as const;
+export const ALLEYS = [/* (beside the shutter at the north end, so that nobody walks round it) */ { x: -229, z: -161.5, half: 1.85 }, { x: -231, z: -145.15, half: 2.1 }, { x: -230.6, z: -132.45, half: .5 }] as const;
 /** barrels of grease, with a stone on every lid */
 export const BARRELS: readonly V2[] = [[-228.1, -120.4], [-228.8, -120.9], [-238.2, -109.6], [-238.9, -110.3], [-238.1, -110.6], [-229.2, -99.6], [-230, -99.3], [-240.6, -118]];
 /** canvas on frames, sewn for the wheels, in the yard */

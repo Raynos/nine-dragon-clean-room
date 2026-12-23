@@ -1,0 +1,65 @@
+// Nobody dies on Engine Row by a jump at a rail: along the whole edge, at its bends, over the parapets and on the gangway, tried with the real body.
+// And whoever opens the umbrella still leaves.
+import { beforeAll, describe, expect, it } from 'vitest';
+import { Physics } from '../../src/core/physics';
+import { Place, type Solid } from '../../src/core/place';
+import { card } from '../../src/districts/engine-row/card';
+import { GANGWAY } from '../../src/districts/engine-row/edge';
+import { HOUSES } from '../../src/districts/engine-row/plan';
+import { shapes } from '../../src/districts/engine-row/shapes';
+import { BACK, ENGINES, LIP, ROAD, by, type V2 } from '../../src/districts/engine-row/where';
+import { M } from '../../src/metrics';
+import { gateSolid } from '../../src/zone/city/edge';
+import { CodePad } from '../../src/move/climb-bot';
+import { Climber } from '../../src/move/climber';
+
+const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => ({ tone: 'wall', x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
+const turned = (b: Solid, x: number, z = 0): Solid => ({ ...b, rot: z ? { x: 0, y: 0, z: Math.sin(z / 2), w: Math.cos(z / 2) } : { x: 0, y: Math.sin(x / 2), z: 0, w: Math.cos(x / 2) } });
+/** where the drawn edge is at this z, and nothing beyond it: here every step past the line is a fall */
+function rim(z: number): [number, number] {
+  const cross = (lines: readonly (readonly V2[])[], most: boolean): number => { const all = lines.flatMap((l) => l.slice(1).flatMap((b, i) => { const a = l[i]!; if ((a[1] - z) * (b[1] - z) > 0 || a[1] === b[1]) return []; return [a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1])]; })); return all.length ? (most ? Math.max(...all) : Math.min(...all)) : NaN; };
+  const east = cross([...LIP.slice(0, 2), [BACK[1]![2]!, BACK[1]![3]!]], true), west = cross(BACK, false); return [Number.isNaN(west) ? -241.6 : west - .1, Number.isNaN(east) ? -222.95 : east + .1];
+}
+/** the city's own ground, houses, engine feet and gangway, as they stand there */
+function city(): Solid[] {
+  const out: Solid[] = [], step = .5; for (let z = -176; z < -88.1; z += step) { const [w, e] = rim(z + step / 2); out.push(box(w, e, 446, ROAD, z, z + step)); }
+  for (const h of HOUSES) out.push(box(h.x - h.deep, h.x, ROAD, h.top, h.north, h.south));
+  for (const e of ENGINES) for (const u of [-1, 1]) for (const v of [-1, 1]) { const [x, , z] = by(e, u * 3.2, v * 3.2); out.push(turned(box(x - 1.55, x + 1.55, 449, 450.4, z - 1.55, z + 1.55), e.turn * Math.PI / 180)); }
+  out.push(turned(box(-223.47, -215.16, 451.25, 451.45, -126.15, -124.75), 0, Math.atan2(3, 8.3))); out.push(box(-215.6, -212, 452.5, 453, -131.9, -123.3));
+  for (const [z] of GANGWAY.sides) for (const [x, y, half] of GANGWAY.pieces) out.push(turned(box(x - half, x + half, y - .557, y + .557, z - .05, z + .05), 0, Math.atan2(3, 8.3)));
+  // (the shutter the city sets at the north end while nothing is open behind it. The gangway's is left out: there he is tried without)
+  out.push(gateSolid(card.ways!.find((w) => w.to === 'engine-row-north')!)); return out;
+}
+let place: Place; const from = { x: -225.6, y: ROAD + .1, z: -146 };
+beforeAll(async () => { const s = shapes({ phone: false }); place = new Place(await Physics.create(), { solids: [...city(), ...(process.env.NO_EDGES ? s.ground!.solids.filter((q) => !(q as Solid).edge) : s.ground!.solids)], anchors: [], updrafts: [], labels: [], spawn: from }); place.phys.step(); place.phys.refreshQueries(); }, 60_000);
+
+type How = 'runs' | 'jumps' | 'twice' | 'sprints';
+/** from a place, `secs` long the same way (rad): how deep does he fall, and where is he then */
+function tries(p: { x: number; y: number; z: number }, a: number, how: How, secs = 2.4, opens = false): { fell: number; at: string } {
+  const h = new Climber(place, p, a), pad = new CodePad(), look = { yaw: a + Math.PI, pitch: 0 }; const step = (): void => { pad.now += M.tick; h.tick(pad, look); place.phys.step(); };
+  for (let i = 0; i < 12; i++) step(); const floor = h.pos.y; let n = 0, low = floor;
+  for (let t = 0; t < secs; t += M.tick, n++) {
+    pad.world(Math.sin(a), Math.cos(a), look); const jumps = opens || how === 'jumps' || how === 'sprints' ? n % 50 === 14 : how === 'twice' && (n % 70 === 14 || n % 70 === 34);
+    if (jumps || opens && n === 30) pad.press('jump'); else if (n % 5 === 0 && !opens) pad.release('jump'); else if (opens && n === 20) pad.release('jump'); if (how === 'sprints' && n === 1) pad.press('sprint');
+    step(); low = Math.min(low, h.pos.y); if (floor - low > 7) break;
+  }
+  return { fell: floor - low, at: `${h.pos.x.toFixed(1)}, ${h.pos.y.toFixed(1)}, ${h.pos.z.toFixed(1)}` };
+}
+const HOWS: readonly How[] = ['jumps', 'twice', 'sprints'], fell: string[] = [], tell = (what: string, t: { fell: number; at: string }): void => { if (t.fell > 4) fell.push(`${what}: ${t.at}`); };
+
+describe('the edge of Engine Row', () => {
+  it('holds him along the rail, straight on, aslant and nearly along it, past every bend', () => {
+    fell.length = 0; for (const l of LIP) l.slice(1).forEach((b, i) => { const a = l[i]!, long = Math.hypot(b[0] - a[0], b[1] - a[1]), out = Math.atan2(b[1] - a[1], -(b[0] - a[0])); for (let s = .3; s < long; s += 3.1) for (const by of [0, 45, -45, 78, -78]) for (const how of HOWS) { const x = a[0] + (b[0] - a[0]) * s / long - Math.sin(out) * 1.3, z = a[1] + (b[1] - a[1]) * s / long - Math.cos(out) * 1.3; tell(`${a} + ${s.toFixed(1)} m, ${by} deg, ${how}`, tries({ x, y: ROAD + .1, z }, out + by * Math.PI / 180, how)); } });
+    expect(fell).toEqual([]);
+  }, 240_000);
+  it('holds him at the parapets and the gate', () => {
+    fell.length = 0; for (const [x, z, a] of [[-240, -112, -90], [-240, -114, -60], [-239.6, -118.6, -130], [-240, -106.4, -90], [-240, -100, -90], [-240, -90, -135], [-235, -89.6, 0], [-229.8, -89.8, 40], [-228.4, -91, 45]] as const) for (const how of HOWS) tell(`${x}, ${z}, ${a} deg, ${how}`, tries({ x, y: ROAD + .1, z }, a * Math.PI / 180, how));
+    expect(fell).toEqual([]);
+  }, 120_000);
+  it('holds him at the mouth of the gangway and on it, and lets him walk up', () => {
+    fell.length = 0; for (const z of [-126, -125.45, -124.9]) for (const a of [90, 60, 120, 30, 150]) for (const how of HOWS) tell(`from ${z}, ${a} deg, ${how}`, tries({ x: -224.4, y: ROAD + .1, z }, a * Math.PI / 180, how, 1.5));
+    /* (its top belongs to the Last Stair's landing, which is that district's) */ for (const x of [-221.5, -220, -219]) for (const a of [0, 180, 40, 140]) for (const how of HOWS) tell(`on it at ${x}, ${a} deg, ${how}`, tries({ x, y: 450 + (x + 223.5) * .361 + .25, z: -125.45 }, a * Math.PI / 180, how, 1.4));
+    expect(fell).toEqual([]); expect(Number(tries({ x: -224.4, y: ROAD + .1, z: -125.45 }, Math.PI / 2, 'runs', 2.2).at.split(', ')[1])).toBeGreaterThan(452.5);
+  }, 120_000);
+  it('lets him leave with the umbrella open', () => { expect(Number(tries({ x: -225, y: ROAD + .1, z: -140 }, Math.PI / 2, 'jumps', 3, true).at.split(',')[0])).toBeGreaterThan(-221); }, 60_000);
+});
