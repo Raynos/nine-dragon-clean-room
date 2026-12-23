@@ -23,14 +23,19 @@ export const SCREENS: readonly Screen[] = [
   { id: 'post -3', kind: 'panel', at: [-2.5, 3.34, 7.8], turn: 90, lean: 6, wide: 1.2, tall: 0.68, age: 0.55, dirt: 0.55, tint: [0.92, 1, 1], bright: 0.38 },
   { id: 'back', kind: 'panel', at: [7.8, 3.6, 11.88], turn: 180, lean: 6, wide: 2.3, tall: 1.29, age: 0.25, dirt: 0.35, bright: 0.38 },
 ];
+/** In the city: one of lamps on the tiles of East Cliff's station, over the road, which he sees as he comes; and one inside, by the back door that he goes out of */
+export const EAST_CLIFF: readonly Screen[] = [
+  { id: 'front', kind: 'lamps', at: [184.12, 256.1, 6.9], turn: -90, lean: 5, wide: 3.4, tall: 1.92, age: 0.35, dirt: 0.25, bright: 0.85 },
+  { id: 'hall', kind: 'panel', at: [196.16, 254.1, 13.85], turn: -90, lean: 6, wide: 2, tall: 1.13, age: 0.3, dirt: 0.4, tint: [1, 0.96, 0.9], bright: 0.7 },
+];
 /** the lines of the scene that have a picture, by the names of their voices; between them and after them they sing */
 const SCENE = 'm2/station.';
 
-export async function stationScreens(game: Game): Promise<Extra> {
-  const { renderer } = (game as Game & Pick<Host, 'screen'>).screen, reel = new Reel(film, parts as Record<string, Part>), channel = new Channel(), screens = new Screens(channel.picture, SCREENS, await glassPictures()), group = new THREE.Group(), shape = new Shape(); channel.put(reel);
-  for (const s of SCREENS) body(shape, s); const boxes = new THREE.Mesh(shape.build(), new THREE.MeshStandardNodeMaterial({ color: 0x14161a, roughness: 0.55, metalness: 0.3 })); boxes.receiveShadow = true;
+export async function stationScreens(game: Game, /** where they hang */ all: readonly Screen[] = SCREENS, /** the great one's own light on the floor before it. The city has its lamps in a list, so there it has none */ lights = true): Promise<Extra> {
+  const { renderer } = (game as Game & Pick<Host, 'screen'>).screen, reel = new Reel(film, parts as Record<string, Part>), channel = new Channel(), screens = new Screens(channel.picture, all, await glassPictures()), group = new THREE.Group(), shape = new Shape(); channel.put(reel);
+  for (const s of all) body(shape, s); const boxes = new THREE.Mesh(shape.build(), new THREE.MeshStandardNodeMaterial({ color: 0x14161a, roughness: 0.55, metalness: 0.3 })); boxes.receiveShadow = true;
   // (one lamp, before the great one: what is on it falls on the wall and the floor under it)
-  const wall = SCREENS[0], lamp = new THREE.PointLight(0xffffff, 0, 13, 2), power = 4 * shineOf(wall) * wall.wide * wall.tall; lamp.position.set(0, -0.3, 1.1).applyMatrix4(frameOf(wall)); group.name = 'The screens of the station'; group.add(screens.mesh, boxes, lamp); game.scene.add(group);
+  const wall = all[0]!, lamp = new THREE.PointLight(0xffffff, 0, 13, 2), power = 4 * shineOf(wall) * wall.wide * wall.tall; lamp.position.set(0, -0.3, 1.1).applyMatrix4(frameOf(wall)); group.name = 'The screens of the station'; group.add(screens.mesh, boxes); if (lights) group.add(lamp); game.scene.add(group);
   return {
     draw(dt) {
       const is = game.saying; reel.follow(is?.startsWith(SCENE) ? is.slice(SCENE.length) : null); channel.tick(renderer); screens.tick(dt);

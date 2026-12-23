@@ -1,7 +1,7 @@
 // The Rent, mission 2, in the city: Yun waits by the stair of the Night Market. In the dark she has him on her back, and there is light again on the wall under
 // Station Road (src/one/m2/cliff.ts), which she climbs with him up to the road's railing. The beats are src/one/m2, as ever; here is only where they are, what each
 // step of the quest is done with, and how he begins and goes on.
-import type { Beat, Cue, Mark, Playing } from '../../../../pages/one/types';
+import type { Beat, Cue, Extra, Mark, Playing } from '../../../../pages/one/types';
 import { film } from '../../../../pages/one/film';
 import type { Vec } from '../../../core/hook';
 import { BRIDGE } from '../../../districts/station-road/bridge';
@@ -18,6 +18,7 @@ import type { Corner } from '../../../zone/stories/way';
 import { Cliff, FRONT } from '../../m2/cliff';
 import { Aboard, ROLES } from '../../m2/aboard';
 import { head } from '../../m2/heads';
+import { EAST_CLIFF, stationScreens } from '../../m2/screens';
 import { climbOf, climbs, HANGS } from '../../m2/wall';
 import { view } from '../../m2/view';
 import { lost, meanwhile, within, words } from '../../m2/words';
@@ -116,7 +117,8 @@ function ride(t: Tools): Act {
 
 /** At the station: Shing on the screens, the soup that is his idea, and Mrs Fong, who has an answer to that. She speaks when he has said it */
 function tea(t: Tools): Act {
-  const { o, cast } = t, { game } = o, flat = (a: Vec): number => Math.hypot(a.x - game.hero.pos.x, a.z - game.hero.pos.z), level = (): boolean => Math.abs(game.hero.pos.y - TEA.floor) < 3; let here = 0, sips = -1;
+  const { o, cast } = t, { game } = o, flat = (a: Vec): number => Math.hypot(a.x - game.hero.pos.x, a.z - game.hero.pos.z), level = (): boolean => Math.abs(game.hero.pos.y - TEA.floor) < 3; let here = 0, sips = -1, over = false, screens: Extra | null = null;
+  void stationScreens(game, EAST_CLIFF, false).then((all) => { if (over) all.stop(); else game.extras.add((screens = all)); }, (e: unknown) => { console.warn('the screens of the station stay dark:', e); });
   const heard = (): boolean => here > SHING || !!game.said('m2/station', 'soup');
   return {
     /* (while she may be spoken to, the talk is the runner's own) */ get offers() { return heard() ? undefined : () => []; }, says: () => (heard() || here === 0 ? null : 'Hear what the screens say'),
@@ -124,7 +126,7 @@ function tea(t: Tools): Act {
       if (here > 0 || flat(DOOR) < HEARS) { if (here === 0) t.scene('station'); here += dt; } const soup = cast.get('soup');
       if (sips < 0 && heard() && level() && flat(SOUP_AT) < SIPS) { sips = 0; t.cue('soup'); const f = game.fight.fighter; f.hp = f.maxHp; } if (sips >= 0) { sips += dt; soup.st.action = sips < 1.6 ? { name: 'beckon', t: sips } : null; }
     },
-    end() { cast.get('soup').st.action = null; t.scene(null); },
+    end() { over = true; if (screens) { game.extras.delete(screens); screens.stop(); } cast.get('soup').st.action = null; t.scene(null); },
   };
 }
 
