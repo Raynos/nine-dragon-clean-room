@@ -5,7 +5,7 @@ import * as THREE from 'three/webgpu';
 import { expect, test } from 'vitest';
 import { collar, scarf } from '../../src/faces/cloth';
 import { geometry, type Head, type HeadFile } from '../../src/faces/file';
-import { LOOKS } from '../../src/faces/person';
+import { LOOKS, lookOf } from '../../src/faces/person';
 
 const heads = resolve(import.meta.dirname, '../../src/faces/heads'), PARTS = 48;
 const cut = (b: Buffer): ArrayBuffer => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
@@ -26,7 +26,7 @@ function rim(clothes: THREE.Object3D): { high: number[]; out: number[] } {
 function reads(name: string, size: string): (raised?: number, wider?: number) => { edges: number; above: number; most: number; through: number } {
   const read = (f: string): Buffer => readFileSync(resolve(heads, name, f)), file = JSON.parse(read('head.json').toString()) as HeadFile;
   const head = { file, data: { [size]: cut(read(`${size}.bin`)) } } as unknown as Head, g = geometry(head, size, false), at = g.attributes.position, index = g.index!, run = file.parts[size].same!;
-  const same = new Uint16Array(head.data[size], run[0], run[1]), chin = file.lips.chin[1] / 1000, { high, out } = rim((LOOKS[name].round === 'scarf' ? scarf : collar)(chin)), sides = new Set<number>();
+  const same = new Uint16Array(head.data[size], run[0], run[1]), chin = file.lips.chin[1] / 1000, { high, out } = rim((lookOf(name, file).round === 'scarf' ? scarf : collar)(chin)), sides = new Set<number>();
   const key = (a: number, b: number): number => same[a] * 65536 + same[b];
   for (let i = 0; i < index.count; i += 3) for (let k = 0; k < 3; k++) sides.add(key(index.getX(i + k), index.getX(i + (k + 1) % 3)));
   return (raised = 0, wider = 1) => {
@@ -43,7 +43,7 @@ function reads(name: string, size: string): (raised?: number, wider?: number) =>
   };
 }
 
-const names = readdirSync(heads).filter((n) => existsSync(resolve(heads, n, 'head.json')) && LOOKS[n]);
+const names = readdirSync(heads).filter((n) => existsSync(resolve(heads, n, 'head.json')) && (LOOKS[n] || (JSON.parse(readFileSync(resolve(heads, n, 'head.json')).toString()) as HeadFile).look));
 test.each(names.flatMap((n) => ['close', 'play', 'far'].filter((s) => existsSync(resolve(heads, n, `${s}.bin`))).map((s) => [n, s])))('%s, %s: the neck ends under the clothes', (name, size) => {
   const open = reads(name, size), now = open();
   console.log(name, size, 'open edges', now.edges, 'above the clothes', now.above, 'highest', (now.most * 1000).toFixed(0), 'mm; points through them', now.through);
