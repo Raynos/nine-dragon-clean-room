@@ -1,5 +1,4 @@
 // Mission 12 in the hall: nine thousand people at supper, a bowl of soup, the telephone, one lamp in the top bunk, the old board, and the foot of the cable.
-// Whoever has no body of his own yet has a stand-in's: Wen, Bo, the old woman.
 import * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
@@ -9,16 +8,16 @@ import { YIP_BODY, yipThings } from '../../foes/bosses/yip-body';
 import type { GangRole } from '../../hero/gang';
 import { says } from '../cabin';
 import { flat, once, shot } from '../m2/talks';
-import { ROLES } from '../m3/folk';
-import { FEI, LATE, MOTHER, YUN } from '../m4/folk';
+import { FEI, YUN } from '../m4/folk';
 import { KIT, MRS_AU } from '../m11/people';
 import { headed, Standing } from '../standing';
 import { WU_ROLE } from '../m5-folk';
 import { wuHead } from '../m5-hall';
+import { BO_BODY, OLD_WOMAN_BODY, WEN_BODY } from './folk';
 import { board, DIAL, needle, SPOTS, supper, white } from './hall';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), P = Math.PI;
-const CAST = { yip: YIP_BODY, kit: KIT, woman: MOTHER, wen: LATE, 'mrs-au': MRS_AU, yun: YUN, fei: FEI, bo: { ...ROLES.boy, seed: 79 }, wu: WU_ROLE } satisfies Record<string, GangRole>;
+const CAST = { yip: YIP_BODY, kit: KIT, woman: OLD_WOMAN_BODY, wen: WEN_BODY, 'mrs-au': MRS_AU, yun: YUN, fei: FEI, bo: BO_BODY, wu: WU_ROLE } satisfies Record<string, GangRole>;
 type Who = keyof typeof CAST;
 /** as the story's lines call them */
 const NAMES: Readonly<Record<string, Who>> = { yip: 'yip', kit: 'kit', 'm12-old-woman': 'woman', wen: 'wen', 'mrs-au': 'mrs-au', yun: 'yun', fei: 'fei', bo: 'bo' };
