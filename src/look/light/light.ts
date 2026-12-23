@@ -15,7 +15,9 @@ import { upright, type Turned } from './boxes';
 type N = any;
 
 /** a lamp, a sign or a lit room, as src/look/parts/shape.ts lists them. `circuit` is the street whose power it hangs on. */
-export interface Source { at: readonly [number, number, number]; colour: readonly [number, number, number]; power: number; reach: number; circuit?: number }
+export interface Source { at: readonly [number, number, number]; colour: readonly [number, number, number]; power: number; reach: number; circuit?: number; /** It hangs in a room that no daylight reaches, and burns by day too. Left out: the baker goes by the sky round it, in cells of 5 m, and takes a deep room for the street before it. Not for making a street prettier at noon */ inside?: true }
+/** how much of its power each lamp has at this hour: `open` is the sky round it (Baker.open), `day` the day's brightness */
+export const burnsAt = (lamps: readonly Source[], open: ArrayLike<number>, day: number): Float32Array => Float32Array.from(open, (o, i) => (lamps[i]?.inside ? 1 : burning(o, day)));
 export const pack = (all: readonly Source[]): Float32Array => Float32Array.from(all.flatMap((s) => [...s.at, s.reach, ...s.colour.map((c) => c * s.power), s.circuit ?? 0]));
 
 class CityLightNode extends (THREE as N).AnalyticLightNode {
@@ -67,7 +69,7 @@ export class CityLight extends THREE.Light {
   putDown(lamp: number): void { if (!this.held[lamp]) return; this.held[lamp] = 0; this.send({ do: 'set', lamp, at: this.near.at(lamp) }); this.near.putDown(lamp); this.again(); }
   daylight(day: number): void { this.day.value = day; this.settle(); }
   private settle(): void {
-    if (!this.open) return; let most = 0; const now = this.open.map((o) => burning(o, this.day.value as number)); for (let i = 0; i < now.length; i++) most = Math.max(most, Math.abs(now[i] - this.burns[i]));
+    if (!this.open) return; let most = 0; const now = burnsAt(this.lamps, this.open, this.day.value as number); for (let i = 0; i < now.length; i++) most = Math.max(most, Math.abs(now[i] - this.burns[i]));
     // (the near lamps follow at once; the grids are made again only for a change that shows)
     if (most > 0.15) { this.burns = now; this.again(); }
   }
