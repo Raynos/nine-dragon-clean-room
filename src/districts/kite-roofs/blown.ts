@@ -9,7 +9,7 @@ import { COURSE } from './race';
 import { HALF, STREET, middle } from './where';
 
 /** m: how high a mast is, and how long the ribbon that stands up from it */
-export const MAST = 1.9, LONG = 3.6;
+export const MAST = 1.9, LONG = 2.4;
 const SCRAPS = 90, MASTS = 7, /** streaks of dust in a column */ STREAKS = 16, luck = (n: number): number => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const PAPER = [0xd8431f, 0xe9b23a, 0xf0e6cf, 0x3b8f97] as const;
 /** the masts round a column, where there is something to stand on */

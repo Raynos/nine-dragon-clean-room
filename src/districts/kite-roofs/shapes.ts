@@ -51,6 +51,10 @@ function loft(s: Shape, { x, z, y, half, high }: (typeof LOFTS)[number], i: numb
     s.tube([[0, r + .03, .4], [0, r + .03, -2 * w - .4]], .09, tile, 7, true); s.lamp({ at: [0, 2.3, .7], colour: [1, .7, .42], power: 16, reach: 6, kind: 'lamp' });
   });
 }
+/** a lamp on an iron arm out of a wall, over something painted; the wall in the plane z = 0 */
+function arm(s: Shape, power: number): void {
+  const iron: Paint = { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .3, grime: .4 }; s.tube([[0, 0, 0], [0, .3, .7], [0, .1, 1.5]], .04, iron, 6); s.box([-.2, -.18, 1.3], [.2, .1, 1.7], iron, { bevel: .06 }); s.box([-.13, -.22, 1.37], [.13, -.17, 1.63], { scan: 'plain', tint: [1, .74, .46], glow: .6 }); s.lamp({ at: [0, -.4, 1.5], colour: [1, .74, .46], power, reach: 11, kind: 'lamp' });
+}
 /** The engine house: brick between iron bands, windows as tall as two floors with the light of the machines behind them, and a 4 one reads from the roofs */
 function hall(s: Shape): void {
   const brick: Paint = { scan: 'paving-blocks', tint: [1.25, .78, .6], wet: .25, grime: .5 }, iron: Paint = { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .3, grime: .4 }, light: Paint = { scan: 'plain', tint: [1, .62, .3], glow: .3 }, cream: Paint = { scan: 'plain', tint: [.86, .78, .6], grime: .35 }, high = HALL.to - HALL.from;
@@ -64,7 +68,7 @@ function hall(s: Shape): void {
     for (const c of [-half + .22, -half * .31, half * .31, half - .22]) s.box([c - .22, Math.abs(c) > half * .5 ? 0 : front ? 4.6 : 7.4, -.02], [c + .22, high, .2], brick, { bevel: .03 });
     for (const y of [4.5, 11.6, 18.6]) if (front || y > 11) { s.box([-half - .06, y - .16, -.02], [half + .06, y + .16, .27], iron, { bevel: .02 }); for (let c = -half + .5; c < half; c += .8) s.box([c - .05, y - .05, .27], [c + .05, y + .05, .31], iron, { bevel: .02 }); }
     // (over the painting on the side to the roofs, and the same on the back)
-    if (!front) { s.tube([[0, 6.6, 0], [0, 6.9, .7], [0, 6.7, 1.5]], .04, iron, 6); s.box([-.2, 6.42, 1.3], [.2, 6.7, 1.7], iron, { bevel: .06 }); s.box([-.13, 6.38, 1.37], [.13, 6.43, 1.63], { scan: 'plain', tint: [1, .74, .46], glow: .6 }); s.lamp({ at: [0, 6.2, 1.5], colour: [1, .74, .46], power: 46, reach: 11, kind: 'lamp' }); return; }
+    if (!front) { s.at([0, 6.6, 0], 0, () => arm(s, 46)); return; }
     // the door: two iron leaves on a rail, one a hand's breadth open, and light in the gap
     s.quad([-1.7, .1, -.27], [1.7, .1, -.27], [1.7, 4.1, -.27], [-1.7, 4.1, -.27], light); for (const [a, b] of [[-1.72, -.12], [.12, 1.72]] as const) { s.box([a, .1, -.2], [b, 4.1, -.12], iron); for (const y of [.5, 2.1, 3.7]) s.box([a + .05, y - .07, -.12], [b - .05, y + .07, -.07], DARK); }
     s.tube([[-2.1, 4.24, .16], [2.1, 4.24, .16]], .05, DARK, 6, true); s.lamp({ at: [0, 3.6, 1.1], colour: [1, .72, .44], power: 30, reach: 9, kind: 'lamp' });
@@ -133,7 +137,7 @@ function engineLamp(s: Shape): void {
 }
 export const shapes: Shapes = () => {
   const b = new Block({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
-  HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); hall(roofs.walls);
+  HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); hall(roofs.walls); { const w = HOUSES[0]!; roofs.walls.at([177.4, 402.3, w.z - w.hz], 180, () => arm(roofs.walls, 40)); }
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
   const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); lanterns(out); tower(out); engineLamp(out);
   // the fence to the gardens: cane, as high as two men
