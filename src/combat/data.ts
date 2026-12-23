@@ -151,6 +151,9 @@ export const FRAME = {
    *  a wall: past it there is only floor in the picture. */
   steep: -0.55,
   steepOver: -0.9,
+  /** ... and two alone are looked at from the height of their shoulders, wherever the player's hand has left it: from above it is two hats and no blow to be seen */
+  steepDuel: -0.34,
+  steepDuelOver: -0.5,
   /** up there a short boom does: a long one reaches over the top of the wall and is snatched back */
   overBoom: 0.5,
   /** and it comes out this much faster than elsewhere */
