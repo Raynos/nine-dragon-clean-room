@@ -11,8 +11,10 @@ const begins = async (w, name) => {
   for (let i = 0; i < 40; i++) { await w.wait(700); if (await w.p.evaluate((who) => window.one.game.fight.foes.some((f) => f.name === who && f.awake), name)) return true; if (await w.p.evaluate(() => !!window.one.words?.talking)) await w.key('KeyE', 60); }
   return w.check('the fight begins', false, w.text(await w.is()));
 };
+/** he is of that level, with what one has by then */
+export const whole = (w, level) => w.p.evaluate(async ([at, to]) => { const { expectedTier } = await import(at), { game: { fight }, visit } = window.one; visit.earner.person.level = to; for (const g of Object.values(visit.gear.worn)) if (g) g.level = to; fight.fighter.grow(to, expectedTier(to)); }, [w.brings[brings[1]], level]);
 /** up to three goes at the head of a district, each from his way in */
-const bout = (name, id, stop) => async (w) => {
+export const bout = (name, id, stop) => async (w) => {
   if (!await w.arrives(stop)) return; await w.wait(1500); const e = eyes(w.p, (...x) => w.say('  ', ...x), HANDS.slow), goes = [], way = `${stop.split('/')[0]}/${id}-in`; let won = false;
   for (let i = 1; i <= 3 && !won; i++) {
     const m = await w.p.evaluate((at) => { const m = window.one.game.marks[at]; return m ? { at: [m.at.x, m.at.y, m.at.z], facing: m.facing } : null; }, way); if (!w.check(`there is a way in to ${name}`, !!m, way)) return; await w.put(m.at, m.facing, 2500); const at = await w.p.evaluate((q) => { const m = window.one.game.marks[q]?.at; return m ? [m.x, m.z] : null; }, `${stop.split('/')[0]}/${id}`); if (at) await e.walk(...at, 2, 12); if (!await begins(w, name)) return;
@@ -22,11 +24,11 @@ const bout = (name, id, stop) => async (w) => {
   w.check('every fight with him had an end', goes.every((r) => r.won || r.down || won), won ? `beaten at try ${goes.length}` : 'not beaten');
 };
 /** Five fights with a gang, he whole and of that level each time. It is beaten out of the way after each, and comes again at once */
-const patrol = (den, level, near) => async (w) => {
-  await w.p.evaluate(async ([at, to]) => { const { expectedTier } = await import(at), { game: { fight }, visit } = window.one; visit.earner.person.level = to; for (const g of Object.values(visit.gear.worn)) if (g) g.level = to; fight.fighter.grow(to, expectedTier(to)); }, [w.brings[brings[1]], level]);
+const patrol = (den, level, near, stands) => async (w) => {
+  await whole(w, level);
   const e = eyes(w.p, (...x) => w.say('  ', ...x), HANDS.slow), men = () => w.p.evaluate((id) => window.one.game.fight.dens.of(id).filter((f) => f.alive && !f.yielded).length, den); let won = 0, met = 0;
-  // (to the far end of its beat, with his back to where it begins: nobody comes out while he looks)
-  const spot = () => w.p.evaluate((id) => { const d = window.one.game.fight.dens.live.get(id)?.den; if (!d) return null; const { at } = d.foes[0], by = d.walks?.by ?? { x: 0, z: 6 }; return { at: [at.x + by.x, at.y + 0.1, at.z + by.z], away: Math.atan2(by.x, by.z) }; }, den), comes = async () => { const q = await spot(); if (q) await w.put(q.at, q.away, 1500); return q; };
+  // (to the far end of its beat, with his back to where it begins: nobody comes out while he looks. `stands`: for a gang without a beat, where, and which way he looks then)
+  const spot = () => w.p.evaluate((id) => { const d = window.one.game.fight.dens.live.get(id)?.den; if (!d) return null; const { at } = d.foes[0], by = d.walks?.by ?? { x: 0, z: 6 }; return { at: [at.x + by.x, at.y + 0.1, at.z + by.z], away: Math.atan2(by.x, by.z) }; }, den), comes = async () => { const q = await spot(); /* (whoever was beaten gets up somewhere else, and then its district may not be in) */ if (!q) await w.put(near, 0, 1500); else if (stands) await w.put(...stands, 1500); else await w.put(q.at, q.away, 1500); return q; };
   /* (a gang is known only while its district is in) */ await w.put(near, 0, 1500); for (let k = 0; k < 40 && !(await spot()); k++) await w.wait(500); if (!w.check(`the city knows ${den}`, !!(await spot()))) return; await comes(); await w.wait(4000);
   for (let i = 1; i <= 5; i++) {
     await w.p.evaluate((id) => { const { fight } = window.one.game, f = fight.fighter; f.hp = f.maxHp; fight.dens.leaves(id, 0); }, den); await comes();
@@ -49,5 +51,5 @@ export default [
   ['coffin', 500, patrol('coffin-row.patrol', 8, [-84.3, 150.2, -101])],
   ['temple', 500, patrol('temple-street.papers', 8, [-111.3, 110.1, -8.7])],
   ['foundry', 500, patrol('foundry-rolls.patrol', 11, [-95, 65.2, 191.9])],
-  ['letter', 500, patrol('letter-walk.quiet', 16, [159.7, 250.2, 112.1])],
+  ['letter', 500, patrol('letter-walk.quiet', 16, [118, 250.2, 92.6], [[118, 250.2, 92.6], -Math.PI / 2])],
 ];
