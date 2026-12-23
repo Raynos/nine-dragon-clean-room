@@ -8,6 +8,7 @@ import { people } from '../../src/districts/cloud-gardens/people';
 import { zone } from '../../src/districts/cloud-gardens/zone';
 import { finds } from '../../src/districts/cloud-gardens/finds';
 import { AT } from '../../src/districts/cloud-gardens/spout';
+import { heard, LINES } from '../../src/districts/cloud-gardens/heard';
 import { hum, water } from '../../src/districts/cloud-gardens/sound';
 import { things } from '../../src/districts/cloud-gardens/things';
 import { layLuggage, LUGGAGE, type LuggageName } from '../../src/look/catalogue/luggage';
@@ -56,4 +57,7 @@ test('there is floor under all of the garden, and under every find', () => {
   const slabs = [{ x0: 213.8, x1: 235.4, z0: -143.518, z1: -117 }, { x0: 205.925, x1: 213.8, z0: -122.929, z1: -116.309 }, { x0: 205.925, x1: 213.8, z0: -136.129, z1: -129.509 }, { x0: 205.925, x1: 213.8, z0: -129.529, z1: -122.909 }, { x0: 205.925, x1: 213.8, z0: -142.729, z1: -136.109 }], top = { x0: 227.7, x1: 235.9, z0: -122.82, z1: -117.74 };
   for (let x = GARDEN.x0 + .1; x < GARDEN.x1; x += .25) for (let z = GARDEN.z0 + .1; z < GARDEN.z1; z += .25) expect([...slabs, ...FLOORS].some((q) => within(q, x, z)), `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(true);
   for (const { id, on } of [...finds.views, ...finds.hidden]) expect(on!.at.y > TOP - 1 ? within(top, on!.at.x, on!.at.z, -.3) : within(GARDEN, on!.at.x, on!.at.z, -.3), id).toBe(true);
+});
+test('the tea seller says how he got in, once a visit and only at the counter', () => {
+  const says = heard(0), at = (x: number, z: number, y = 412.03) => ({ x, y, z }); expect(says(at(211.4, -125.4), .1)).toBeNull(); expect(says(at(225.5, -127.1, 395), .1)).toBeNull(); expect(says(at(225.5, -127.1), .1)).toBe(LINES[0]); expect(says(at(225.5, -127.1), .1)).toBeNull(); expect(heard(1)(at(225.5, -127.1), .1)).toBe(LINES[1]);
 });

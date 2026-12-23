@@ -2,7 +2,7 @@
 // the upper landing, the water in its channel, and lanterns at knee height. Only drawn here; what is solid is in shapes.ts.
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { painted, plain, turned } from '../../look/things/make';
-import { BRIDGE, GARDEN, GATE, LAWNS, PIER, RILL, STAIR, TEA, TOP, Y, type Rect } from './where';
+import { DOOR, BRIDGE, GARDEN, GATE, LAWNS, PIER, RILL, STAIR, TEA, TOP, Y, type Rect } from './where';
 
 const WHITE: Paint = { scan: 'concrete-cast', tint: [2, 1.98, 1.9], wet: .2, grime: .35 }, /** lime wash, done again every spring */ WALL = plain([.8, .79, .73], { wet: .12, grime: .3 }), SLAB: Paint = { scan: 'paving-slabs', tint: [1.5, 1.48, 1.42], wet: .3, grime: .5 }, GRAVEL: Paint = { scan: 'concrete-stained', tint: [1.45, 1.38, 1.22], wet: .2, grime: .5 },
   TILE: Paint = { scan: 'roof-tiles', tint: [.62, .8, .74], wet: .4, grime: .5 }, RED = painted([.34, .035, .02], { wet: .55 }), WOOD: Paint = { scan: 'wood-dark', tint: [1.25, .82, .6], wet: .35, grime: .3 }, BRASS = plain([.62, .43, .16], { metal: 1, wet: .7 }), PAPER = plain([1, .84, .6], { glow: .22 }), WATER = plain([.02, .035, .035], { wet: 1, grime: 0 });
@@ -121,5 +121,12 @@ export function stairs(s: Shape): void {
 /** where the balustrades and the walls round the garden run */
 export const RAILS: readonly (readonly [readonly [number, number], readonly [number, number]])[] = [[[206.3, -143.2], [206.3, GATE.z0 - .1]], [[206.3, GATE.z1 + .1], [206.3, -116.1]], [[206.3, -143.2], [235.2, -143.2]], [[235.2, -143.2], [235.2, -140.1]]];
 export const WALLS: readonly { from: readonly [number, number]; to: readonly [number, number]; high: number }[] = [{ from: [206.1, -115.8], to: [228.1, -115.8], high: 2.9 }];
+/** six plain boards, two battens and a latch, in a frame of stone, with a worn step before it */
+function gardenersDoor(s: Shape): void {
+  const { x, z, half, high } = DOOR; s.at([x, Y, z], 180, () => {
+    for (const e of [-1, 1]) s.box([e * (half + .07) - .07, 0, -.02], [e * (half + .07) + .07, high + .14, .1], WHITE, { bevel: .015, skip: 'y' }); s.box([-half - .2, high, -.02], [half + .2, high + .16, .13], WHITE, { bevel: .015 }); s.box([-half - .1, 0, 0], [half + .1, .07, .42], WHITE, { bevel: .02, skip: 'y' });
+    for (let i = 0; i < 6; i++) { const w = 2 * half / 6; s.box([-half + i * w + .006, .07, 0], [-half + (i + 1) * w - .006, high, .045], WOOD, { bevel: .006 }); } for (const y of [.42, 1.6]) s.box([-half + .03, y, .045], [half - .03, y + .12, .07], WOOD, { bevel: .006 }); s.box([half - .2, 1.02, .045], [half - .06, 1.06, .1], BRASS); s.box([half - .16, .95, .045], [half - .1, 1.13, .06], BRASS);
+  });
+}
 const CORNERS: readonly (readonly [Corner, Corner])[] = [['mine', undefined], [undefined, undefined], ['theirs', 'mine'], ['theirs', undefined]];
-export function edges(s: Shape): void { RAILS.forEach(([a, b], i) => { balustrade(s, a, b, Y, CORNERS[i]); }); for (const w of WALLS) wall(s, w.from, w.to, w.high); }
+export function edges(s: Shape): void { RAILS.forEach(([a, b], i) => { balustrade(s, a, b, Y, CORNERS[i]); }); for (const w of WALLS) wall(s, w.from, w.to, w.high); gardenersDoor(s); }

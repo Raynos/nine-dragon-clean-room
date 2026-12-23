@@ -21,6 +21,8 @@ export const LAWNS: readonly Rect[] = [{ x0: 209.4, x1: 224.4, z0: -140.6, z1: -
 export const RILL = { z: -125.75, x0: 207.6, x1: 224.9, wide: .3 } as const;
 /** the pines cut into clouds: where they stand, how high, and which way they lean (degrees) */
 export const CLOUDS: readonly { at: XZ; high: number; lean: number }[] = [{ at: [212.2, -137.6], high: 4.4, lean: 20 }, { at: [221.6, -129.4], high: 3.3, lean: 200 }, { at: [218.4, -139], high: 2.6, lean: 110 }, { at: [213.4, -119.1], high: 3.6, lean: 300 }, { at: [223.2, -119.2], high: 2.7, lean: 60 }];
+/** the gardeners' door in the white wall, always shut: whoever works here comes in by it. Its middle, half its width, its height */
+export const DOOR = { x: 212, z: -115.96, half: .55, high: 2.05 } as const;
 /** clipped hedges: from, to, half thick, high */
 export const HEDGES: readonly { from: XZ; to: XZ; half: number; high: number }[] = [
   { from: [225.1, -140.4], to: [225.1, -133.2], half: .38, high: .95 }, { from: [209.8, -141.2], to: [224.2, -141.2], half: .3, high: .55 }, { from: [208.9, -139.9], to: [208.9, -130.2], half: .3, high: .55 },
