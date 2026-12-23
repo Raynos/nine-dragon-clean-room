@@ -84,11 +84,8 @@ export function switchboard(s: Shape, r: Dice, w: number, h: number, rows = 3): 
     for (let j = 0; j < rows; j++) { const y = .72 + j * (top - .95) / rows, up = r() < .75; for (const k of [-1, 1]) { s.box([x + k * .045 - .014, y, .005], [x + k * .045 + .014, y + .05, .04], COPPER); s.box([x + k * .045 - .014, y + .2, .005], [x + k * .045 + .014, y + .25, .04], COPPER); s.tube([[x + k * .045, y + .03, .03], [x + k * .045, y + (up ? .23 : .13), up ? .03 : .17]], .009, COPPER, 5, true); } const hy = y + (up ? .23 : .13), hz = up ? .045 : .185; s.tube([[x - .07, hy, hz], [x + .07, hy, hz]], .013, BLACK, 6, true); s.box([x - .03, y - .1, .005], [x + .03, y - .03, .05], CHINA, { bevel: .008 }); } }
   for (const x of [-w * .3, w * .3]) s.box([x - .1, .2, -.02], [x + .1, .4, -.012], DARK);
 }
-/** a transformer behind a yellow line: ribbed tank, three insulators, copper out of the top */
-export function transformer(s: Shape, seed: number): void {
-  const w = .42, d = .28; s.box([-w, .12, -d], [w, 1.05, d], GREEN, { bevel: .02 }); for (let i = 0; i < 9; i++) for (const k of [-1, 1]) s.box([-w + .05 + i * .093, .2, k > 0 ? d : -d - .09], [-w + .07 + i * .093, .95, k > 0 ? d + .09 : -d], GREEN, { skip: k > 0 ? 'z' : 'Z' }); s.box([-w - .03, 1.05, -d - .03], [w + .03, 1.1, d + .03], IRON, { bevel: .01 }); for (const x of [-w * .8, w * .8]) s.box([x - .05, 0, -d], [x + .05, .12, d], IRON);
-  for (let i = 0; i < 3; i++) { const x = -.26 + i * .26; insulator(s, [x, 1.1, 0], .3, seed % 2 === 0); wire(s, [x, 1.4, 0], [x * 1.6, 2.7, -.1], .02, .016, RUBBER, 5); } dial(s, [.2, .74, d + .09], .07, .7); live(s, [-w * .8, 1.1, d * .5], true);
-}
+/** the wires from a transformer's three insulators up to the trays or the frame that carry the street's cables, so high and so far in front of it (its own piece is in the art helper's set) */
+export function leads(s: Shape, high: number, front: number): void { for (const x of [-.24, .02, .28]) wire(s, [x, 1.37, .09], [x * .7, high, front], .16 + x * .2, .012, RUBBER, 9); }
 /** the tread plates over a row that is live, with a yellow line on both sides: from the origin along +x */
 export function liveRow(floor: Shape, s: Shape, long: number, wide = .42): void {
   const n = Math.round(long / 1.05), step = long / n; for (let i = 0; i < n; i++) { const x = i * step, k = .8 + (i * 7 % 5) * .08; floor.quad([x + .012, .014, wide / 2], [x + step - .012, .014, wide / 2], [x + step - .012, .014, -wide / 2], [x + .012, .014, -wide / 2], p('metal-sheet', [k, k, k * 1.04], { wet: .6, grime: .7 })); if (i % 3 === 1) for (const e of [.05, step - .05]) for (const z of [-wide / 2 + .05, wide / 2 - .05]) can(s, [x + e, .014, z], .014, .006, BRASS, 6); }

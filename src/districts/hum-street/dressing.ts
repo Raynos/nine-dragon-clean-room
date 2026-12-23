@@ -6,7 +6,8 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { facade } from '../../look/street/dress';
 import { LOOKS, sizeOf } from '../../look/things/all';
-import { BLACK, BRASS, CHINA, COLD, COPPER, DARK, ENAMEL, GREEN, GREY, INOX, IRON, LIVE, PLANK, RUBBER, RUST, STEEL, WARM, WOOD, WORN_INOX, battery, between, bulb, can, coil, dial, dyed, edgeRail, fanHead, flatIron, houseMeter, live, liveRow, motor, p, painted, pick, plain, radio, set, switchboard, tableLamp, transformer, trough, wire, work, workLamp, worn } from './made';
+import { BLACK, BRASS, CHINA, COLD, COPPER, DARK, ENAMEL, GREEN, GREY, INOX, IRON, LIVE, PLANK, RUBBER, RUST, WARM, WOOD, WORN_INOX, battery, between, bulb, can, coil, dial, dyed, edgeRail, fanHead, flatIron, houseMeter, leads, live, liveRow, motor, p, painted, pick, plain, radio, set, switchboard, tableLamp, trough, wire, work, workLamp, worn } from './made';
+import { END_STOPS, ends, grating } from './ends';
 import type { PrintName } from './prints';
 import { BAYS, EDGE, HALVES, LINK, NEEDLES, type Trade } from './where';
 
@@ -23,7 +24,7 @@ export const SIGNS: readonly Asked[] = [
   { name: 'battery', at: [1, 3.62, .1], turn: 0 }, { name: 'radio', at: [4.15, 3.62, .16], turn: 0 }, { name: 'fan', at: [7.2, 3.35, .95], turn: 90, both: true }, { name: 'lamp', at: [12.5, 4.1, .16], turn: 0 }, { name: 'bulb', at: [10.55, 3.3, .85], turn: 90, both: true }, { name: 'noodles', at: [16.7, 3.62, .16], turn: 0 },
   { name: 'meter', at: [20.9, 3.78, .16], turn: 0 }, { name: 'wire', at: [24.05, 3.5, .16], turn: 0 }, { name: 'motor', at: [32.8, 3.8, .16], turn: 0 }, { name: 'sets', at: [37, 3.62, .16], turn: 0 }, { name: 'motor', at: [30.75, 3.45, 1], turn: 90, both: true },
   { name: 'bolt', at: [.35, 4.45, 1.9], turn: 270, both: true }, { name: 'bolt', at: [41.2, 4.2, .16], turn: 0 }, { name: 'line', at: [2, 1.75, .02], turn: 0 }, { name: 'rubber', at: [43.32, 1.8, .02], turn: 0 }, { name: 'wet', at: [18.72, 1.7, .02], turn: 0 }, { name: 'line', at: [30.72, 1.75, .02], turn: 0 },
-  { name: 'live', at: [35.02, 1.7, .02], turn: 0 }, { name: 'danger', at: [39, 1.85, .02], turn: 0 }, { name: 'danger', at: [21.6, .98, 3.05], turn: 180 }, { name: 'live', at: [24.92, 1.65, .02], turn: 0 },
+  { name: 'live', at: [35.02, 1.7, .02], turn: 0 }, { name: 'danger', at: [39, 1.85, .02], turn: 0 }, { name: 'danger', at: [21.6, .98, 3.05], turn: 180 }, { name: 'live', at: [24.92, 1.65, .02], turn: 0 }, /* on the bare end wall, to be read from the landing */ { name: 'radio', at: [-.05, 2.75, -1.6], turn: 270 }, { name: 'danger', at: [-.05, 1.6, -.5], turn: 270 },
 ];
 const thing = (s: Shape, name: string, at: V3, turn: number, seed: number): void => { const l = LOOKS.find((q) => q.name === name); if (!l) throw new Error(`there is no ${name}`); s.at(at, turn, () => l.draw(s, dice(seed), sizeOf(l))); };
 
@@ -46,8 +47,7 @@ function deck(b: Block, wet: Shape): void {
     for (const [dx, dz] of [[-.3, 1.85], [.3, 1.85], [-.3, 2.45], [.3, 2.45]] as const) can(s, [x + dx, over - 1.39, dz], .035, .05, INOX, 6);
   }
   // the way over the gap: gratings on two beams, a rail on either side, and light from below between the bars
-  const g = LINK; for (const z of [g.near + .05, g.far - .05]) s.box([g.from - .3, -.34, z - .07], [g.to + .3, -.03, z + .07], RUST); for (let x = g.from; x < g.to - .01; x += .925) { s.box([x + .01, -.03, g.near], [x + .05, .015, g.far], IRON); s.box([x + .875, -.03, g.near], [x + .915, .015, g.far], IRON); for (let z = g.near + .06; z < g.far; z += .075) s.box([x + .05, -.025, z], [x + .875, .012, z + .012], WORN_INOX, { skip: 'xXy' }); }
-  for (const z of [g.near, g.far]) s.at([g.from, 0, z], 0, () => edgeRail(s, g.to - g.from, 2)); for (const x of [g.from, g.to]) { s.at([x, 0, g.far], -90, () => { s.at([0, 0, 0], 180, () => edgeRail(s, EDGE - .05 - g.far, 3)); }); }
+  grating(s, LINK, 2, [LINK.from, LINK.to]);
 }
 
 // ---- the workshops
@@ -68,7 +68,7 @@ const SHOPS: Record<Trade, (b: Block, x0: number, x1: number, r: () => number) =
   // the repair counter: radios to the ceiling, one of them always between two stations
   radio(b, x0, x1, r) {
     const s = b.walls; shelves(s, x0 + .12, x1 - .12, -DEEP + .04, [1.35, 1.82, 2.28, 2.74], .34, .42, () => radio(s, r)); counter(s, x0 + .15, x1 - .95, p('wood-dark', [1.8, 1.1, .8], { grime: .5, wet: .3 }), WOOD);
-    for (const [x, on] of [[.5, true], [1.15, false], [2.75, true]] as const) s.at([x0 + x, .95, -.3], x * 9 - 12, () => radio(s, r, on)); s.at([x0 + 1.95, .95, -.26], 0, () => work(s, r, .9, 0, 0)); s.at([x0 + .02, 0, -1.7], 90, () => shelves(s, -.9, .8, .1, [.9, 1.4, 1.9, 2.4], .3, .42, () => radio(s, r)));
+    for (const [x, on] of [[.5, true], [1.15, false]] as const) s.at([x0 + x, .95, -.3], x * 9 - 12, () => radio(s, r, on)); s.at([x0 + 1.95, .95, -.26], 0, () => work(s, r, .9, 0, 0)); s.at([x0 + .02, 0, -1.7], 90, () => shelves(s, -.9, .8, .1, [.9, 1.4, 1.9, 2.4], .3, .42, () => radio(s, r)));
     for (let i = 0; i < 6; i++) s.at([x1 - .17, 1.3 + (i % 3) * .5, -.45 - Math.floor(i / 3) * .5], -90, () => { coil(s, [0, 0, .02], .15, pick(r, [COPPER, RUBBER, plain([.4, .05, .03]), plain([.05, .12, .3])]), true); s.tube([[0, .17, -.1], [0, .15, .1]], .008, IRON, 4); }); workLamp(s, [x0 + 1.4, HIGH, -.55], 1.05, { power: 38 }); workLamp(s, [x0 + 2.6, HIGH, -2.7], 1.35, { power: 24, colour: COLD });
   },
   // fans in rows on the walls, and one that always runs (moving.ts turns it)
@@ -175,7 +175,7 @@ function cables(b: Block): void {
 function railing(b: Block): void {
   const s = b.walls, r = dice(4242); for (const h of HALVES) s.at([h.from, 0, EDGE - .06], 0, () => edgeRail(s, h.to - h.from, h.from ? 4 : 1));
   for (const x of [4.6, 13.2, 22.4, 32.4, 41.2]) { s.tube([[x, 0, EDGE - .1], [x, 3.1, EDGE - .1], [x, 3.3, EDGE - .25], [x, 3.32, EDGE - .8]], .03, IRON, 7); workLamp(s, [x, 3.34, EDGE - .8], .3, { power: 30, reach: 7.5, q: .23, colour: x === 22.4 ? COLD : WARM }); s.box([x - .09, 1.35, EDGE - .2], [x + .09, 1.65, EDGE - .06], GREY, { bevel: .01 }); }
-  for (const [x, seed] of [[21.6, 1], [42.6, 2]] as const) { s.at([x, 0, 3.25], 180, () => transformer(s, seed)); for (const [a, c] of [[[x - .72, 2.78], [x + .72, 2.78]], [[x - .72, 2.78], [x - .72, 3.6]], [[x + .72, 2.78], [x + .72, 3.6]]] as const) s.box([Math.min(a[0], c[0]) - .03, .005, Math.min(a[1], c[1]) - .03], [Math.max(a[0], c[0]) + .03, .012, Math.max(a[1], c[1]) + .03], p('concrete-plain', [2, 1.35, .16], { grime: .5 }), { skip: 'y' }); }
+  for (const x of [21.6, 42.6]) { s.at([x, 0, 3.25], 180, () => leads(s, 4.86, 1)); for (const [a, c] of [[[x - .72, 2.78], [x + .72, 2.78]], [[x - .72, 2.78], [x - .72, 3.6]], [[x + .72, 2.78], [x + .72, 3.6]]] as const) s.box([Math.min(a[0], c[0]) - .03, .005, Math.min(a[1], c[1]) - .03], [Math.max(a[0], c[0]) + .03, .012, Math.max(a[1], c[1]) + .03], p('concrete-plain', [2, 1.35, .16], { grime: .5 }), { skip: 'y' }); }
   // heaps that wait: sets nobody fetched, motors, cartons of parts
   for (const [x0, n] of [[6.6, 5], [16.2, 4], [36, 6]] as const) for (let i = 0; i < n; i++) s.at([x0 + (i % 3) * .5 + r() * .08, Math.floor(i / 3) * .42, 3.32], between(r, 160, 200), () => { if (i % 3 === 1) set(s, r, .5, false); else if (i < 3) { s.box([-.21, 0, -.17], [.21, .4, .17], dyed([.24, .16, .09], { grime: .8 }), { bevel: .008 }); if (n < 6) s.at([0, .4, 0], 20, () => BROKEN(s, r)); } else BROKEN(s, r); });
   thing(s, 'oil drum', [10.6, 0, 3.3], 0, 5); thing(s, 'plastic stool', [11.3, 0, 3.2], 20, 6); thing(s, 'tool rack', [30, 0, 3.42], 180, 7); thing(s, 'mender’s bench', [33.9, 0, 3.24], 180, 8); s.at([33.9, .85, 3.24], 180, () => { motor(s, r, .15, true); s.at([.5, 0, 0], 0, () => work(s, r, .5, 0, 0)); }); thing(s, 'wooden stool', [34.6, 0, 2.95], 10, 9); thing(s, 'bottle crate', [19, 0, 3.35], 90, 3); thing(s, 'plastic stool', [18.2, 0, 3.2], 0, 8); thing(s, 'plastic stool', [17.9, 0, 3.4], 40, 2);
@@ -184,10 +184,11 @@ function railing(b: Block): void {
   for (const z of [.02, EDGE - .06]) s.box([.25, 0, z - .08], [.45, 5.3, z + .08], RUST, { bevel: .015 }); for (const y of [3.55, 5.24]) s.box([.27, y, 0], [.43, y + .12, EDGE], RUST, { bevel: .01 }); s.lamp({ at: [-.5, 4.3, 1.9], colour: [.5, .8, 1], power: 26, reach: 8, kind: 'sign' }); s.lamp({ at: [1.2, 4.3, 1.9], colour: [.6, .82, 1], power: 18, reach: 7, kind: 'sign' }); s.lamp({ at: [12.5, 4, .9], colour: [1, .5, .8], power: 16, reach: 6, kind: 'sign' });
 }
 /** all of it, into a block and its wet floor */
-export function street(b: Block, wet: Shape): void { deck(b, wet); workshops(b); above(b); cables(b); railing(b); }
+export function street(b: Block, wet: Shape): void { deck(b, wet); workshops(b); above(b); cables(b); railing(b); ends(b, wet); }
 
 /** what stands in a walker's way: from, to, up to, out from, out to */
 export const STOPS: readonly (readonly [x0: number, x1: number, high: number, z0: number, z1: number])[] = [
   ...HALVES.map((h) => [h.from, h.to, HIGH, -1, LIP] as const), ...HALVES.map((h) => [h.from, h.to, 1.12, EDGE - .1, EDGE] as const), [LINK.from, LINK.to, 1.12, LINK.near - .05, LINK.near + .02], [LINK.from, LINK.to, 1.12, LINK.far - .02, LINK.far + .05], [LINK.from - .05, LINK.from, 1.12, LINK.far, EDGE], [LINK.to, LINK.to + .05, 1.12, LINK.far, EDGE],
   [21.1, 22.1, 1.12, 2.9, 3.6], [42.1, 43.1, 1.12, 2.9, 3.6], [6.35, 7.9, .85, 3.05, 3.6], [15.95, 17.5, .85, 3.05, 3.6], [35.75, 37.3, .85, 3.05, 3.6], [10.3, 10.9, .9, 3, 3.6], [29.4, 30.6, 1.9, 3.15, 3.65], [33.1, 34.7, .85, 2.88, 3.6], [.22, .48, 5.3, -.08, .1], [.22, .48, 5.3, EDGE - .16, EDGE],
+  ...END_STOPS,
 ];

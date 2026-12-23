@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { card } from '../../src/districts/hum-street/card';
 import { load } from '../../src/districts/hum-street/look';
+import { finds } from '../../src/districts/hum-street/finds';
+import { hooks } from '../../src/districts/hum-street/hooks';
+import { anchorOf } from '../../src/zone/hooks';
 import { people } from '../../src/districts/hum-street/people';
-import { BAYS, EDGE, FLOOR, FROM, FRONT, HALVES, LINK } from '../../src/districts/hum-street/where';
+import { BAYS, EDGE, FLOOR, FROM, FRONT, HALVES, IN, LANDING, LINK } from '../../src/districts/hum-street/where';
 
 const made = load({ phone: false });
 describe('Hum Street', () => {
@@ -13,19 +16,32 @@ describe('Hum Street', () => {
   });
   it('stands on its own rib, between the bridge and the stair', async () => {
     const at = (await made).look!.shapes['hum-street']!.build().getAttribute('position'); const off: string[] = [];
-    for (let i = 0; i < at.count; i++) { const x = at.getX(i), z = at.getZ(i); if (!(x > FRONT - EDGE - 1.2 && x < FRONT + 8.1 && z > FROM - 1.2 && z < FROM + 46.5)) off.push(`${(z - FROM).toFixed(1)} on, ${(FRONT - x).toFixed(1)} out, ${(at.getY(i) - FLOOR).toFixed(1)} up`); } expect([...new Set(off)]).toEqual([]);
+    for (let i = 0; i < at.count; i++) { const x = at.getX(i), z = at.getZ(i); if (!(x > FRONT - EDGE - 1.2 && x < FRONT + 8.1 && z > FROM + LANDING.from - 1.2 && z < FROM + 46.5) && !(z < FROM + .4 && x > 65 && x < 84)) off.push(`${(z - FROM).toFixed(1)} on, ${(FRONT - x).toFixed(1)} out, ${(at.getY(i) - FLOOR).toFixed(1)} up`); } expect([...new Set(off)]).toEqual([]);
   });
   it('leaves two metres free from end to end', async () => {
     const solids = (await made).ground!.solids!; for (let z = FROM + 1; z < FROM + 45; z += .25) { const s = z - FROM, gap = s > LINK.from - .3 && s < LINK.to + .3; let best = 0, run = 0; for (let out = 0; out < EDGE; out += .05) { const x = FRONT - out, shut = solids.some((b) => Math.abs(b.x - x) < b.hx && Math.abs(b.z - z) < b.hz && b.y + b.hy > FLOOR + .1 && b.y - b.hy < FLOOR + 1.8); run = shut ? 0 : run + .05; best = Math.max(best, run); } expect(best, `${s.toFixed(1)} m on`).toBeGreaterThan(gap ? 2.3 : 2.05); }
   });
   it('puts every spot on a floor, clear of what stands there', async () => {
-    const solids = (await made).ground!.solids!; for (const [name, { at }] of Object.entries(card.spots)) { const s = at.z - FROM, out = FRONT - at.x; expect(HALVES.some((h) => s > h.from && s < h.to) || (s > LINK.from && s < LINK.to), name).toBe(true); expect(out, name).toBeLessThan(EDGE); expect(solids.some((b) => Math.abs(b.x - at.x) < b.hx + .3 && Math.abs(b.z - at.z) < b.hz + .3 && b.y + b.hy > FLOOR + .1), name).toBe(false); }
+    const solids = (await made).ground!.solids!; for (const [name, { at }] of Object.entries(card.spots)) { const s = at.z - FROM, out = FRONT - at.x; const north = s > LANDING.from && s < LANDING.to; expect(north || HALVES.some((h) => s > h.from && s < h.to) || (s > LINK.from && s < LINK.to), name).toBe(true); expect(out, name).toBeLessThan(north ? LANDING.far : EDGE); expect(solids.some((b) => Math.abs(b.x - at.x) < b.hx + .3 && Math.abs(b.z - at.z) < b.hz + .3 && b.y + b.hy > FLOOR + .1), name).toBe(/-keeper$|-set$/.test(name)); }
   });
   it('has people who stand and walk where there is floor, clear of what stands there', async () => {
     const solids = (await made).ground!.solids!, bad: string[] = [], look = (id: string, at: { x: number; z: number }, inside: boolean) => { const s = at.z - FROM, out = FRONT - at.x, gap = s > LINK.from && s < LINK.to; if (s < 0 || s > 45.3 || out > (gap ? LINK.far : EDGE) - .2 || (gap && out < LINK.near + .2)) bad.push(`${id}: no floor at ${s.toFixed(1)}`); if (!inside && solids.some((b) => Math.abs(b.x - at.x) < b.hx + .15 && Math.abs(b.z - at.z) < b.hz + .15 && b.y + b.hy > FLOOR + .1 && b.y - b.hy < FLOOR + 1.8)) bad.push(`${id}: in something at ${s.toFixed(1)}`); };
     for (const p of people.stands) look(p.id, p.at, p.at.x > FRONT || p.role === 'sitter');
     for (const r of people.rounds) for (let i = 1; i < r.along.length; i++) for (let u = 0; u <= 1; u += .1) { const a = r.along[i - 1]!, b = r.along[i]!; look(r.id, { x: a.x + (b.x - a.x) * u, z: a.z + (b.z - a.z) * u }, false); }
     expect([...new Set(bad)]).toEqual([]); expect(new Set([...people.stands, ...people.rounds].map((p) => p.id)).size).toBe(people.stands.length + people.rounds.length);
+  });
+  it('lets him in from the bridge over the landing and the grating, and no further than the hall\u2019s door', async () => {
+    const solids = (await made).ground!.solids!, at = (s: number, out: number): boolean => solids.some((b) => Math.abs(b.x - (FRONT - out)) < b.hx + .3 && Math.abs(b.z - (FROM + s)) < b.hz + .3 && b.y + b.hy > FLOOR + .2 && b.y - b.hy < FLOOR + 1.8), shut: string[] = [];
+    for (const [a, b] of [[[-7.37, 9.6], [-7.4, 1.8]], [[-7.4, 1.8], [2, 1.8]], [[-7.4, 1.8], [-5.9, -.6]], [[-7.4, 1.8], [-8.6, -.5]]] as const) for (let u = 0; u <= 1; u += .02) { const s = a[0] + (b[0] - a[0]) * u, out = a[1] + (b[1] - a[1]) * u; if (at(s, out)) shut.push(`${s.toFixed(1)}, ${out.toFixed(1)}`); }
+    expect(shut).toEqual([]); for (let out = 0; out < EDGE; out += .2) expect(at(45.2, out), `${out}`).toBe(true); expect(IN.to).toBe(0);
+  });
+  it('lands him and lays its finds on free ground', async () => {
+    const solids = (await made).ground!.solids!, bad: string[] = [];
+    const looks = (id: string, { x, y, z }: { x: number; y: number; z: number }, wide: number): void => {
+      const s = z - FROM, street = y < FLOOR + .3 && (HALVES.some((h) => s > h.from + wide && s < h.to - wide) || (s > LANDING.from && s < LANDING.to)), top = solids.some((b) => Math.abs(b.x - x) < b.hx - .05 && Math.abs(b.z - z) < b.hz - .05 && Math.abs(b.y + b.hy - y) < .2);
+      if (!street && !top) bad.push(`${id}: no floor`); if (solids.some((b) => Math.abs(b.x - x) < b.hx + wide && Math.abs(b.z - z) < b.hz + wide && b.y + b.hy > y + .25 && b.y - b.hy < y + 1.6)) bad.push(`${id}: in something`);
+    };
+    for (const h of hooks) looks(h.id, anchorOf(h, 'x').land, .42); for (const f of [...finds.views, ...finds.hidden]) looks(f.id, f.on!.at, .2); expect(bad).toEqual([]); expect(finds.hidden.length).toBe(6);
   });
   it('has twelve fronts, side by side', () => { expect(BAYS.length).toBe(12); for (const [i, q] of BAYS.entries()) if (i && q.from !== LINK.to) expect(q.from).toBe(BAYS[i - 1]!.to); });
 });

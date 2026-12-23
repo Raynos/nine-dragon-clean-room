@@ -13,6 +13,10 @@ export const TURN = -90;
 export const HALVES = [{ from: 0, to: 25, over: 6.9 }, { from: 28.7, to: 45.3, over: 7.38 }] as const;
 /** the way over the gap: its two sides */
 export const LINK = { from: 25, to: 28.7, near: .5, far: 3.1 } as const;
+/** The landing in the north, 8 cm above the street, where the bridge from the Gauge comes in (city metres x 66 to 80.9), and the grating from it to the street */
+export const LANDING = { from: -10.87, to: -3.85, near: -5.19, far: 9.71, up: .08 } as const, IN = { from: -3.85, to: 0, near: .5, far: 3.1 } as const;
+/** the south end, where the switch hall's door is */
+export const END = 45.3;
 /** the steel needles that hold the decks; a strut comes down beside each from the rib above. The walls between the workshops stand here */
 export const NEEDLES = [2, 6.3, 10.4, 14.65, 18.8, 23.1, 30.7, 35, 39, 43.3] as const;
 

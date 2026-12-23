@@ -5,6 +5,7 @@ import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { Ground } from '../../zone/grounds';
 import { card } from './card';
+import { finds } from './finds';
 import { EDGE, FLOOR, spot } from './where';
 
 const CAMP = 'hum-street.contractors', GANG = { from: 30.5, to: 41, middle: 35.5 } as const;
@@ -14,7 +15,7 @@ const man = (id: string, s: number, out: number): DenFoe => ({ kind: 'cleaver_bo
 const a = at(GANG.from, EDGE), b = at(GANG.to, 0), from = (f: Foe): boolean => f.den === CAMP;
 
 export const zone: Ground = {
-  id: 'hum-street', name: 'Hum Street', levels: [4, 6], spots: card.spots,
+  id: 'hum-street', name: 'Hum Street', levels: [4, 6], spots: card.spots, finds,
   // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
   camps: [{ id: CAMP, name: 'Gate contractors', level: 6, respawn: 60, mark: at(GANG.middle, 1.8), box: { min: { x: Math.min(a.x, b.x), y: FLOOR - 1.5, z: Math.min(a.z, b.z) }, max: { x: Math.max(a.x, b.x), y: FLOOR + 2.5, z: Math.max(a.z, b.z) } }, bands: [
     [man('shield', 34.4, 1.8), man('baton', 36, 0.9), man('baton', 36.6, 2.6)],
