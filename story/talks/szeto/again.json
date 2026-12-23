@@ -1,0 +1,10 @@
+{
+  "id": "szeto/again",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Szeto, Sparrow Town",
+  "hears": "near",
+  "steps": [
+    { "id": "clip", "who": "szeto", "text": "Clip on. I'm not fetching you.", "tone": "dry" }
+  ],
+  "skip": ""
+}

@@ -1,0 +1,10 @@
+{
+  "id": "szeto/after",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Szeto, Sparrow Town",
+  "hears": "near",
+  "steps": [
+    { "id": "rivet", "who": "szeto", "text": "One bad rivet in four hundred. I still change it.", "tone": "out of breath" }
+  ],
+  "skip": ""
+}

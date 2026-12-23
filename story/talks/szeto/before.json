@@ -1,0 +1,12 @@
+{
+  "id": "szeto/before",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Szeto, Sparrow Town",
+  "hears": "near",
+  "steps": [
+    { "id": "lamp", "who": "szeto", "text": "Put that lamp out, or I will.", "tone": "level" },
+    { "id": "with", "who": "tao", "text": "I'm not with them.", "tone": "flat" },
+    { "id": "sword", "who": "szeto", "text": "You're standing on my work with a sword.", "tone": "dry" }
+  ],
+  "skip": ""
+}

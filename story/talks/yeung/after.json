@@ -1,0 +1,10 @@
+{
+  "id": "yeung/after",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Yeung, the Four Towers",
+  "hears": "near",
+  "steps": [
+    { "id": "twelve", "who": "yeung", "text": "I haven't spilt a cup since I was twelve, sir.", "tone": "dry" }
+  ],
+  "skip": ""
+}

@@ -1,0 +1,10 @@
+{
+  "id": "fok/again",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Fok, the Black Streets",
+  "hears": "near",
+  "steps": [
+    { "id": "nineteen", "who": "fok", "text": "Number nineteen, all quiet. Try again, son.", "tone": "dry" }
+  ],
+  "skip": ""
+}

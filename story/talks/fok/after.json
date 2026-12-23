@@ -1,0 +1,10 @@
+{
+  "id": "fok/after",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Fok, the Black Streets",
+  "hears": "near",
+  "steps": [
+    { "id": "leave", "who": "fok", "text": "Leave them on. Just while I finish the round.", "tone": "quiet" }
+  ],
+  "skip": ""
+}

@@ -1,0 +1,10 @@
+{
+  "id": "yeung/again",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Yeung, the Four Towers",
+  "hears": "near",
+  "steps": [
+    { "id": "another", "who": "yeung", "text": "Another cup, sir. Take your time.", "tone": "level" }
+  ],
+  "skip": ""
+}

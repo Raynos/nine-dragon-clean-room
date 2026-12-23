@@ -1,0 +1,12 @@
+{
+  "id": "yeung/before",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Yeung, the Four Towers",
+  "hears": "near",
+  "steps": [
+    { "id": "asleep", "who": "yeung", "text": "The house is asleep, sir. We settle things quietly here.", "tone": "level" },
+    { "id": "tea", "who": "tao", "text": "What do I do with the tea?", "tone": "flat" },
+    { "id": "nothing", "who": "yeung", "text": "Nothing at all, sir. That's the whole of it.", "tone": "dry" }
+  ],
+  "skip": ""
+}

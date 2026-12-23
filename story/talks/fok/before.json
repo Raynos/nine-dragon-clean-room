@@ -1,0 +1,12 @@
+{
+  "id": "fok/before",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Fok, the Black Streets",
+  "hears": "near",
+  "steps": [
+    { "id": "pipes", "who": "fok", "text": "Those are somebody's pipes.", "tone": "level" },
+    { "id": "touched", "who": "tao", "text": "I haven't touched them.", "tone": "flat" },
+    { "id": "bag", "who": "fok", "text": "Then you won't mind me looking in the bag.", "tone": "dry" }
+  ],
+  "skip": ""
+}
