@@ -12,7 +12,7 @@ import { rooms, Theatre } from '../../kit/rooms/seats';
 import type { View } from '../../kit/room';
 import { black, talk, waits } from '../plain';
 import { painted } from './furnish';
-import { BLOCK, HOIST } from './ground';
+import { BLOCK, CLIMB, HOIST, POLE } from './ground';
 import { AtWork } from './her';
 import { COUNT } from './more';
 import { Laden } from './laden';
@@ -38,7 +38,8 @@ const climbs = (o: { from: string; race?: boolean }): Beat => ({ game, fresh }) 
   if (fresh || game.hero.pos.y > BLOCK.down + 3) game.put(o.from); const said = new Set<string>(), yun = o.race ? new Stands(game, 'yun', game.marks.yun) : null; let t = 0;
   const cue = (c: string): void => { if (o.race && !said.has(c)) { said.add(c); game.cue(c); } };
   return {
-    hands: 'walk', to: game.marks.edge.at, offer: { press: 'grapple', text: 'Hook' },
+    // (fifty metres straight up told nobody where to begin: the marker goes from one washing pole to the next, as the hook does, and to the roof last)
+    hands: 'walk', get to() { const { y } = game.hero.pos, i = CLIMB.findIndex((c) => c.y > y + 0.8), c = CLIMB[i]; return !c ? game.marks.edge.at : i === CLIMB.length - 1 ? { x: c.x, y: 1.1, z: BLOCK.front + 0.1 } : { x: c.x, y: c.y + 1.5, z: BLOCK.front + POLE }; }, offer: { press: 'grapple', text: 'Hook' },
     tick(dt) {
       t += dt; const p = game.hero.pos; for (const [f, c] of UP) if (p.y > BLOCK.down + (f - 1) * BLOCK.floor) cue(c); if (yun && t > 4) yun.stop();
       if (p.y < -0.4 || !game.hero.grounded || p.z > BLOCK.front) return 'on'; cue('roof-edge'); return 'done';

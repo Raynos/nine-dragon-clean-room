@@ -168,8 +168,14 @@ export class Fall implements Extra {
     // (the three before her crawl out past him first)
     if (part === 'peng' && !h.peng) return { text: own.walkers.length ? 'Let them out first' : 'Pick up Mrs Peng', at: own.inHall(1.2, 3, 1.1) };
     if (part === 'cable' && floor === 4 && own.cable.state !== 'off') return { text: 'Hit the switch past the cable', at: own.inHall(3, 4, 0) };
-    if (part === 'old' && own.beam && own.beamT < 1) return { text: 'Stop the beam', at: own.beam.at };
+    if (part === 'old' && own.beam && own.beamT < 1) return { text: 'Stop the beam', at: this.turn ?? own.beam.at };
     return null;
+  }
+  /** On the old stair the beam lies two flights below him, straight under his feet: until he stands on the landing over its flight, the marker goes to the next turn of the stair (a man stood right above it for a minute) */
+  private seen = 'e-top';
+  private get turn(): Vec | null {
+    const { house: { apart }, game: { hero } } = this, on = apart.on(hero.pos)?.id; if (on && /^e(-top|\d-)/.test(on)) this.seen = on; const f = this.seen === 'e-top' ? 0 : Number(this.seen[1]) + (this.seen.endsWith('turn') ? 1 : 0);
+    return f < 2 ? apart.piece(`e${f}-turn`).top : null;
   }
   /** the next rail below him in the well that still holds */
   private get rail(): Vec | null { const { house: h, game: { hero } } = this, on = h.apart.on(hero.pos)?.id; return h.rings.find((q) => q.a.y < hero.pos.y + 0.6 && h.apart.piece(q.ledge).solid && on !== q.ledge)?.a ?? null; }
