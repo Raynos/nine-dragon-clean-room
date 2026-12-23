@@ -58,6 +58,8 @@ export const LIFT = { x: 161.4, half: 1.05, high: 2.5, z: (LANE.z0 + LANE.z1) / 
 export const DICE = { x: 155.6, z: -140.5, carts: [152, 153.9, 155.8, 157.7], long: 1.3, z0: -138.9, z1: -138.44, gap: -137.88, notices: 1.6 } as const;
 /** the kitchen's hatch in the lane's north wall: its middle, half its width */
 export const HATCH = { x: 143.4, half: 1.3, from: .98, to: 2.05 } as const;
+/** Who sells in the lane what the towers throw away: the middle of the counter, its front and its back (z), half its length, its height, and how far beside it things lean on the wall */
+export const SHOP = { x: 147, z0: LANE.z1 - 1.05, z1: LANE.z1 - .65, half: 1, high: .94, mirror: 1.55 } as const;
 /** the small door in the garden wall: the middle of its hole (z), how wide and how high; the wall's face */
 export const DOOR = { x: 135.75, z: -139.2, wide: 1.06, high: 2.12 } as const;
 /** the basin on the railing's side, right across from the house's door: the one still water of the street */

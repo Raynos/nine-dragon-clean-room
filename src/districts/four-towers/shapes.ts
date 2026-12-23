@@ -6,7 +6,7 @@ import { overWay } from '../../look/street/over-way';
 import type { Shapes } from '../../zone/city/shapes';
 import { GATES, POSTS, WALLS, court, courtFloor } from './court';
 import { lane, laneFloor } from './lane';
-import { A, B, BASIN, BENCHES, C, COLUMN, COLUMNS, COLUMNS_B, COURT, D, DICE, DOOR, HALL, HATCH, HEDGED, HOUSES, LANE, LIFT, LOBBY, OUT, RAFT, ROAD, ROCK, TERRACE, TREE, TREES, Y, east, edge, moved, onTerrace } from './plan';
+import { A, B, BASIN, BENCHES, C, COLUMN, COLUMNS, COLUMNS_B, COURT, D, DICE, DOOR, HALL, HATCH, HEDGED, HOUSES, LANE, LIFT, LOBBY, OUT, RAFT, ROAD, ROCK, SHOP, TERRACE, TREE, TREES, Y, east, edge, moved, onTerrace } from './plan';
 import { BAND, BAR, R, TABLES, party, round, seats } from './party';
 import { furniture, paving, railRuns, rails, treeAt, water } from './road';
 import { north } from './north';
@@ -60,7 +60,7 @@ export function solidsOf(): Flat[] {
     span(x, ROCK, LANE.z0 - .3, x + .3, top, z - e), span(x, ROCK, z + e, x + .3, top, LANE.z1 + .3), span(x, ROCK + high, z - e, x + .3, top, z + e), span(x + .3, ROCK, z - e - .1, x + .3 + wide - .06, ROCK + high, z - e + .02),
     span(LANE.x0, ROCK, LANE.z1, LANE.x1, top, LANE.z1 + .16), span(LANE.x0, ROCK, LANE.z0 - .16, LANE.x1, top, LANE.z0), span(LANE.x1, ROCK, LANE.z0 - .2, LANE.x1 + .2, ROCK + 9, LANE.z1 + .2), span(LIFT.x, ROCK, LANE.z0 - .2, LANE.x1, ROCK + 9, LIFT.z - LIFT.half), span(LIFT.x, ROCK, LIFT.z + LIFT.half, LANE.x1, ROCK + 9, LANE.z1 + .2), span(LIFT.x, ROCK + LIFT.high, LIFT.z - LIFT.half, LANE.x1, ROCK + 9, LIFT.z + LIFT.half), span(HATCH.x - 1.35, ROCK + HATCH.from - .06, LANE.z0, HATCH.x + 1.35, ROCK + HATCH.from, LANE.z0 + .34),
     // what stands along the lane's walls
-    span(138, ROCK, LANE.z1 - .62, 139.45, ROCK + 1.1, LANE.z1), span(145.9, ROCK, LANE.z1 - .62, 147.1, ROCK + .4, LANE.z1), span(153.2, ROCK, LANE.z0, 154, ROCK + 1.1, LANE.z0 + .55), ...DICE.carts.map((a) => span(a, ROCK, DICE.z0, a + DICE.long, ROCK + 1.2, DICE.z1)), span(DICE.x - .22, ROCK, DICE.z - .22, DICE.x + .22, ROCK + .62, DICE.z + .22),
+    span(138, ROCK, LANE.z1 - .62, 139.45, ROCK + 1.1, LANE.z1), span(SHOP.x - SHOP.half, ROCK, SHOP.z0, SHOP.x + SHOP.half, ROCK + SHOP.high, SHOP.z1), span(SHOP.x - SHOP.mirror - .42, ROCK, LANE.z1 - .32, SHOP.x - SHOP.mirror + .42, ROCK + 1, LANE.z1), span(SHOP.x + SHOP.mirror - .36, ROCK, LANE.z1 - .14, SHOP.x + SHOP.mirror + .36, ROCK + 1.72, LANE.z1), span(153.2, ROCK, LANE.z0, 154, ROCK + 1.1, LANE.z0 + .55), ...DICE.carts.map((a) => span(a, ROCK, DICE.z0, a + DICE.long, ROCK + 1.2, DICE.z1)), span(DICE.x - .22, ROCK, DICE.z - .22, DICE.x + .22, ROCK + .62, DICE.z + .22),
   ];
 }
 /** Where the dressed road ends he could leap over gate, hedge or railing, and the city would set him back: so nothing one sees goes on upwards there, for him alone */

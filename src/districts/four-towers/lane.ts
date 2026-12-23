@@ -3,6 +3,7 @@
 import type { Block } from '../../look/kit/block';
 import type { Shape } from '../../look/parts/shape';
 import { DICE, DOOR, HATCH, LANE, LIFT, ROCK } from './plan';
+import { shop } from './shop';
 import { BRONZE, BULB, COVE, DOORGREEN, PLASTER, TILES, WALL, YARD, shaded } from './stone';
 
 const { x0, x1, z0, z1, high } = LANE;
@@ -43,15 +44,16 @@ export function lane(b: Block): void {
   b.draw('roof', [HATCH.x, y + 2.6, z0 + .02], 0, { seed: 4, wide: 3 });
   // pipes up the walls, and what is delivered in the morning
   for (const [x, seed] of [[139.4, 3], [146.6, 8], [155.2, 5], [160.4, 12]] as const) b.draw('pipes', [x, y + .1, z0 + .03], 0, { seed, high: 8.5 });
-  for (const [x, seed] of [[141.6, 6], [148.2, 9], [157.6, 2]] as const) b.draw('pipes', [x, y + .1, z1 - .03], 180, { seed, high: 8.8 });
-  for (const [x, z, part, seed] of [[138.3, z1 - .35, 'crates', 4], [139.1, z1 - .35, 'crates', 7], [146.2, z1 - .4, 'carton', 3], [146.8, z1 - .42, 'carton', 8], [153.4, z0 + .35, 'gas', 2], [153.8, z0 + .35, 'gas', 5]] as const) b.draw(part, [x, y, z], seed * 7 % 11 - 5, { seed });
+  for (const [x, seed] of [[141.6, 6], [150.6, 9], [157.6, 2]] as const) b.draw('pipes', [x, y + .1, z1 - .03], 180, { seed, high: 8.8 });
+  for (const [x, z, part, seed] of [[138.3, z1 - .35, 'crates', 4], [139.1, z1 - .35, 'crates', 7], [153.4, z0 + .35, 'gas', 2], [153.8, z0 + .35, 'gas', 5]] as const) b.draw(part, [x, y, z], seed * 7 % 11 - 5, { seed });
   // by the wall a crate with a bowl on it, for dice (the carts of linen opposite are the art set's: things.ts)
   const linen = { scan: 'plain', tint: [.66, .64, .58], wet: .05, grime: .15 } as const;
   s.box([DICE.x - .22, y, DICE.z - .22], [DICE.x + .22, y + .62, DICE.z + .22], { scan: 'plain', tint: [.26, .17, .09], wet: .1, grime: .6 }, { skip: 'y' }); s.box([DICE.x - .12, y + .62, DICE.z - .1], [DICE.x + .1, y + .68, DICE.z + .12], TILES, { skip: 'y' }); for (const [a, c] of [[-.04, .02], [.03, -.03]] as const) s.box([DICE.x + a, y + .68, DICE.z + c], [DICE.x + a + .025, y + .705, DICE.z + c + .025], linen, { skip: 'y' });
+  shop(s);
   // the houses' linen, on lines from wall to wall, one behind the other
   [138.6, 142.2, 146.4, 151.8, 154.6, 158.2].forEach((x, i) => b.draw('line', [x, /* (over the lens, which rises between the walls in a fight) */ y + 6.8 + (i % 3) * .9, z0 + .1], -90, { seed: 21 + i * 4, to: [z1 - z0 - .2, .15, 0] }));
   // bare bulbs on iron arms
-  for (const x of [137.6, 144.2, 155.8, 159.9]) s.at([x, y, z1], 180, () => { s.tube([[0, 2.75, 0], [0, 2.9, .3], [0, 2.8, .45]], .014, DOORGREEN, 6); s.box([-.035, 2.68, .415], [.035, 2.78, .485], { ...COVE, glow: .6 }); s.lamp({ at: [0, 2.65, .5], colour: BULB, power: 26, reach: 7, kind: 'lamp' }); });
+  for (const x of [137.6, 144.2, 155.8, 159.9]) s.at([x, y, z1], 180, () => { s.tube([[0, 2.75, 0], [0, 2.9, .3], [0, 2.8, .45]], .014, DOORGREEN, 6); s.box([-.035, 2.68, .415], [.035, 2.78, .485], { ...COVE, glow: .6 }); /* (the second hangs between the hatch's lamps and the one that sells, who has her own) */ if (x !== 144.2) s.lamp({ at: [0, 2.65, .5], colour: BULB, power: 26, reach: 7, kind: 'lamp' }); });
   // what grows over the wall to the road
   shaded(b.leaves, () => { b.draw('climber', [DOOR.x, y + high + .1, z1 - .55], -90, { seed: 7, wide: 1.5, high: 2.4 }); b.draw('climber', [DOOR.x, y + high + .1, z0 + .55], -90, { seed: 10, wide: 1.7, high: 1.1 }); });
 }

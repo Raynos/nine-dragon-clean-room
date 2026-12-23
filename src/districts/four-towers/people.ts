@@ -1,7 +1,7 @@
 // Who is on Tower Road: two at the house's door, one who cuts the trees, one who sweeps, an old guest with his bird. And behind the green door those who do the
 // work: they eat standing, they wash, they carry. The most important first (src/zone/people.ts says how it is read).
 import type { People, Stands } from '../../zone/people';
-import { C, D, HALL, LANE, RAFT, ROCK, Y, moved, onTerrace } from './plan';
+import { C, D, HALL, LANE, RAFT, ROCK, SHOP, Y, moved, onTerrace } from './plan';
 
 const RAD = Math.PI / 180, N = 180, E = 90, S = 0, W = -90;
 const one = (id: string, x: number, z: number, turn: number, does: Stands['does'], y = Y, more: Partial<Stands> = {}): Stands => ({ id, at: { x, y: y + .03, z }, facing: turn * RAD, does, role: 'watcher', ...more });
@@ -16,6 +16,7 @@ export const people: People = {
     one('cuts-tree', 130.3, -136.1, W, 'up', Y, { ...dry, voice: 'tiles' }), one('bird', 129.1, -133.2, E, 'cage', Y, { voice: 'granny', role: 'sitter', seat: .5 }),
     one('washes', 140.8, LANE.z1 - .6, S + 180, 'wash', ROCK, { ...dry, voice: 'granny' }), one('looks-out', 128.68, -119.6, W, 'rail', Y, { voice: 'shop', hours: [16, 23] }),
     one('tells', 143.2, LANE.z1 - .5, 120, 'tells', ROCK, { ...dry, voice: 'skewer' }), one('hears', 144.2, LANE.z1 - .75, W, 'hears', ROCK, { ...dry, voice: 'bun' }),
+    one('trader-keeper', SHOP.x, LANE.z1 - .34, N, 'sell', ROCK, { ...dry, voice: 'granny', role: 'vendor' }),
     // before the third and the fourth tower: a doorman each, somebody's nurse with nobody to look after, one who has the railing's brass to do
     one('door-third', C_DOOR.x, C_DOOR.z, W, 'behind', RAFT, { ...dry, voice: 'porter' }), one('door-fourth', D_DOOR.x, D_DOOR.z, W + D.turn, 'behind', RAFT, { ...dry, voice: 'tiles' }), one('bench-north', 129.15, -190.2, E, 'cup', Y, { voice: 'bun', role: 'sitter', seat: .5 }),
     one('brass', 129, -201.6, W, 'wash', Y, { ...dry, voice: 'skewer' }), one('shutters', 134.6, -204.6, E, 'up', Y, { ...dry, voice: 'tiles' }),
@@ -32,7 +33,7 @@ export const people: People = {
     // out of one house and into the other, with the third tower's sheets
     { id: 'sheets', along: way(Y, [135.2, -169.2], [133.4, -172], [133.2, -186], [133.4, -203], [134.9, -204.9]), carries: 'parcel', pace: 1.05, voice: 'bun', dry: true, stops: [{ at: 0, secs: 9 }, { at: 4, secs: 10 }] },
     // out of the green door, along the road to the garden tower's steps, and back with the empty one
-    { id: 'carries', along: way(ROCK, [146.8, -139.0], [138.8, -139.14], [135.2, -139.14], [133.6, -141], [133.2, -148.6]), carries: 'crate', pace: 1, voice: 'porter', dry: true, stops: [{ at: 0, secs: 8 }, { at: 4, secs: 9, facing: E * RAD }] },
+    { id: 'carries', along: way(ROCK, [149.1, -138.9], [138.8, -139.14], [135.2, -139.14], [133.6, -141], [133.2, -148.6]), carries: 'crate', pace: 1, voice: 'porter', dry: true, stops: [{ at: 0, secs: 8 }, { at: 4, secs: 9, facing: E * RAD }] },
     { id: 'sweeps', along: way(Y, [131.6, -116], [131.6, -122], [131.6, -128.4]), pace: .5, voice: 'skewer', dry: true, stops: [{ at: 0, secs: 9, does: 'behind', facing: W * RAD }, { at: 2, secs: 12, does: 'hip', facing: S }] },
     { id: 'walks', along: way(Y, [133.2, -111.5], [133.1, -124], [133.2, -137], [132.9, -148]), carries: 'behind', pace: .6, voice: 'granny', stops: [{ at: 0, secs: 11, does: 'behind', facing: W * RAD }, { at: 3, secs: 12, does: 'behind', facing: N * RAD }] },
   ],

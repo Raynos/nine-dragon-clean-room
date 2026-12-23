@@ -47,6 +47,9 @@ test('nobody who lives or waits here stands in something', () => {
   for (const { id, at, role } of people.stands) if (role !== 'sitter') expect(clear(at.x, at.y, at.z), id).toBeGreaterThan(.2);
   for (const { id, along } of people.rounds) for (let i = 1; i < along.length; i++) for (let t = 0; t <= 1; t += .05) { const a = along[i - 1]!, b = along[i]!; expect(clear(a.x + (b.x - a.x) * t, a.y, a.z + (b.z - a.z) * t), `${id} ${i}`).toBeGreaterThan(.35); }
   for (const c of zone.camps) for (const f of c.bands.flat()) expect(clear(f.at.x, f.at.y, f.at.z), c.id).toBeGreaterThan(.5);
+  // the doorman's round, every half metre of it: free of all that stands there, and more than 7 m from the other two gangs, or they would take turns
+  const [guards, blades, round] = zone.camps, by = round!.walks!.by; expect(Math.hypot(by.x, by.z)).toBeGreaterThan(12);
+  for (const f of round!.bands.flat()) for (let t = 0; t <= 1; t += .02) { const p = { x: f.at.x + by.x * t, y: f.at.y, z: f.at.z + by.z * t }; expect(clear(p.x, p.y, p.z), `his round, z ${p.z.toFixed(1)}`).toBeGreaterThan(.5); for (const c of [guards!, blades!]) for (const q of c.bands.flat()) expect(Math.hypot(p.x - q.at.x, p.z - q.at.z)).toBeGreaterThan(7); }
 });
 test('it costs no more than it may', () => {
   const { b, wet } = drawn(), each = { walls: b.walls, wet, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods }, sum = Object.values(each).reduce((n, s) => n + s.triangles, 0);
