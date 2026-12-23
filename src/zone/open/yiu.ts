@@ -24,7 +24,7 @@ export default worldBoss({
   ground(o, { at, facing }) {
     // (the platform's own +x is the open side, to her right as she looks along it; its -z is the side one comes from)
     const rig = new YiuRig({ x: -0.52, z: PLACE.ahead - REACH }, PLACE.gate), has = { rig, of: null as Yiu | null }; rigs.set(o, has); rig.group.position.set(at.x + Math.sin(facing) * PLACE.ahead, at.y, at.z + Math.cos(facing) * PLACE.ahead); rig.group.rotation.y = facing + Math.PI; o.game.scene.add(rig.group); o.game.light.edge?.on(rig.group);
-    return { draw: (dt) => { if ((rig.group.visible = o.near(at, GONE))) rig.draw(dt, has.of ?? STILL); }, end: () => { rigs.delete(o); rig.end(); } };
+    return { draw: (dt) => { if ((rig.group.visible = o.near(at, GONE))) rig.draw(dt, has.of ?? STILL, o.game.camera.position); }, end: () => { rigs.delete(o); rig.end(); } };
   },
   stands({ o, mark: { at, facing }, tries, level, parts, nav, beaten }) {
     const { game, fight, input } = o, middle = { x: at.x + Math.sin(facing) * PLACE.ahead, y: at.y, z: at.z + Math.cos(facing) * PLACE.ahead }, yaw = facing + Math.PI, has = rigs.get(o)!; let ropes = new Ropes(fight.phys, middle, yaw, PLACE.half); ropes.end();

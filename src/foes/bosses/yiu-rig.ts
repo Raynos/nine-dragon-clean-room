@@ -45,7 +45,9 @@ export class YiuRig {
     }
     links.instanceMatrix.needsUpdate = true;
   }
-  draw(dt: number, s: RigState): void {
+  /** `lens`: where one looks from. Out over the open side the counterweight would come down right before it and hide the whole fight: from there it is not drawn */
+  draw(dt: number, s: RigState, lens?: THREE.Vector3): void {
+    if (lens) this.weight.visible = this.group.worldToLocal(this.p.copy(lens)).x < HALF;
     this.t += dt; this.shiver = Math.max(0, this.shiver - dt * 2.2); this.now += (s.chains - this.now) * Math.min(1, dt * 14); this.handle.rotation.z = -this.now * (this.now > 0 ? LEANS.heavy : LEANS.light) + (s.held ? Math.sin((this.t / HAUL) * Math.PI * 2) * GIVES : 0);
     // it creeps down until one sees it, drops past in no time, and is wound up again
     if (s.passing >= 0) { this.fell = true; const k = s.passing; this.y = k < 0.8 ? REST - 2.2 * (k / 0.8) ** 2 : REST - 2.2 - (REST - 3.2) * ((k - 0.8) / 0.2) ** 1.6; } else if (this.fell) { this.y -= dt * 24; if (this.y <= LOW) { this.y = LOW; this.fell = false; } } else this.y = Math.min(REST, this.y + dt * 3.4); this.weight.position.y = this.y;

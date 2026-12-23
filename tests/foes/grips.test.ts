@@ -9,6 +9,10 @@ import { YiuRig } from '../../src/foes/bosses/yiu-rig';
 import { Stand } from '../hero/clip-check';
 
 Object.assign(BLOWS, FOE_BLOWS);
+it('does not let the counterweight fall before a lens that hangs over the open side', () => {
+  const rig = new YiuRig({ x: -0.52, z: 2.6 }, [0, 2.4]), weight = rig.group.children.find((o) => o.position.x > 4)!, still = { chains: -1, passing: 0.9 };
+  rig.draw(1 / 60, still, new Vector3(1, 3, 2)); expect(weight.visible).toBe(true); rig.draw(1 / 60, still, new Vector3(6.4, 3, 2)); expect(weight.visible).toBe(false);
+});
 // (an arm may be a few centimetres short when she leans away with all her weight: the fist still covers that)
 it('holds the lever from wherever she looks at him', () => {
   const rig = new YiuRig({ x: -0.52, z: -0.11 }, [0, 2.4]), at = new Vector3(), along = new Vector3(), palm = new Vector3(), runs = new Vector3(); rig.group.rotation.y = Math.PI;

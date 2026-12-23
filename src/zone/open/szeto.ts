@@ -2,7 +2,7 @@
 // looks up the deck. The forge, the deck and the beams over it lie as her mark says; the light of what she throws is the district's (szeto-view.ts, glowsOf).
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
-import { SZETO_BODY, szetoThings } from '../../foes/bosses/szeto-body';
+import { SZETO_HEAD_BODY, szetoThings } from '../../foes/bosses/szeto-body';
 import { szetoIn } from '../../foes/bosses/szeto';
 import { RivetView } from '../../foes/bosses/szeto-view';
 import { headed } from '../../one/standing';
@@ -22,7 +22,8 @@ export function placeOf({ at, facing }: Mark): { forge: Vec; beams: Vec[]; ahead
 }
 const views = new WeakMap<object, { view: RivetView; rivets: Parameters<RivetView['draw']>[1]; fire: number }>();
 export default worldBoss({
-  id: ID, name: 'Szeto', closed: true, body: SZETO_BODY, reach: 3, greets: true, floor: [24, 0.9], near: 45, left: { m: 34, s: 4 }, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  learns: { rivet: 'One dot goes up and drops back a little: that is the throw. Slide out of its line.', high: 'Turn the high rivet aside with the blade; it flies where you lean.', low: 'Jump the rivet at your feet.', dark: 'Parry what comes out of the steel, leaning to where you heard her boots.', tongs: 'Close to her come the tongs: parry them, then cut.' },
+  id: ID, name: 'Szeto', closed: true, body: SZETO_HEAD_BODY, reach: 3, greets: true, floor: [24, 0.9], near: 45, left: { m: 34, s: 4 }, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   // her fire burns there with or without her: it has never been out
   ground(o, mark) {
     const has = { view: new RivetView(o.game.scene, placeOf(mark).forge), rivets: [] as Parameters<RivetView['draw']>[1], fire: 1 }; views.set(o, has); o.game.scene.add(has.view.group);
@@ -36,7 +37,7 @@ export default worldBoss({
       if (e.type === 'dot') game.sound('tell_mark', foe.pos); else if (e.type === 'throws') game.sound('jian_swing', foe.pos); else if (e.type === 'falls') game.sound('hit_metal', e.at); else if (e.type === 'sent') game.sound(e.found ? 'crit' : 'clang', e.at);
       else if (e.type === 'boots') game.sound('step_metal', e.at); else if (e.type === 'up') game.sound('step_metal', foe.pos); else if (e.type === 'down') game.sound('land_heavy', e.at); else if (e.type === 'lid') { game.sound('clang', place.forge); has.fire = 0; } else if (e.type === 'beaten') { has.fire = 1; beaten(); }
     } }, { nav });
-    has.rivets = szeto.rivets; has.fire = 1; const body = new FoeBody(foe, 'npc', { ...SZETO_BODY, holds: true }, parts), group = new THREE.Group(), things = szetoThings(body.body); group.add(body.body.group); void headed(body.body, ID);
+    has.rivets = szeto.rivets; has.fire = 1; const body = new FoeBody(foe, 'npc', { ...SZETO_HEAD_BODY, holds: true }, parts), group = new THREE.Group(), things = szetoThings(body.body); group.add(body.body.group); void headed(body.body, ID);
     return {
       // (the rivet in the tongs is the one that flies: the view draws it from the moment it is up)
       foe, wears: { group, draw: (dt, him) => { body.draw(dt, him, ''); things.rivet.visible = !szeto.rivets.some((r) => r.how === 'hand' || r.how === 'flies'); things.heat(szeto.round === 3 ? 0.15 : 1); } },

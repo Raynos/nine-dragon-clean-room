@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import story from '../../../story/crews.json';
 import { Hall, chowIn } from '../../foes/bosses/chow';
-import { CHOW_BODY, chowThings } from '../../foes/bosses/chow-body';
+import { CHOW_HEAD_BODY, chowThings } from '../../foes/bosses/chow-body';
 import { ChowCurtains } from '../../foes/bosses/chow-curtains';
 import type { BoxCol } from '../../core/physics';
 import type { Vec } from '../../core/hook';
@@ -25,8 +25,10 @@ class Gate {
   open(): void { if (this.body) this.o.fight.phys.world.removeRigidBody(this.body); this.body = null; }
 }
 const curtains = new WeakMap<object, ChowCurtains>();
+const FIRST = 'Parry the first iron, after the tick on the bedpost: that breaks the whole row.';
 export default worldBoss({
-  id: ID, name: 'Chow', closed: true, body: CHOW_BODY, reach: 3, greets: true, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  learns: { left: FIRST, right: FIRST, elbow: `${FIRST} In the aisle only the point goes through; wide cuts stick in the posts.`, drop: 'One curtain stirs before she drops: slide away from that bunk.' },
+  id: ID, name: 'Chow', closed: true, body: CHOW_HEAD_BODY, reach: 3, greets: true, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   // (over the bunks and down into the aisle: they end at 2.55 m and the hall at 6)
   shot: { boom: 0.95, tilt: -0.34, rise: 0.9 },
   open: (o) => o.visit.quests.done(story.chow.after),
@@ -44,7 +46,7 @@ export default worldBoss({
       if (e.type === 'tick') { game.sound('stick', foe.pos); stirs(foe.pos, 0.25); } else if (e.type === 'sticks') game.sound('hit_wood', fight.hero.pos); else if (e.type === 'sleeve') { game.sound('cloth', fight.hero.pos); stirs(fight.hero.pos, 0.6); }
       else if (e.type === 'up') { game.sound('step_wood', foe.pos); stirs(foe.pos, 0.8); } else if (e.type === 'curtain') { game.sound('cloth', e.at); stirs(e.at, 1.2); } else if (e.type === 'lands') game.sound('land_heavy', foe.pos); else if (e.type === 'beaten') { gate.open(); beaten(); }
     } }, { nav });
-    const body = new FoeBody(foe, 'npc', { ...CHOW_BODY, holds: true }, parts), group = new THREE.Group(); chowThings(body.body); group.add(body.body.group); void headed(body.body, ID);
+    const body = new FoeBody(foe, 'npc', { ...CHOW_HEAD_BODY, holds: true }, parts), group = new THREE.Group(); chowThings(body.body); group.add(body.body.group); void headed(body.body, ID);
     return {
       foe,
       // (behind a curtain nobody sees her)
