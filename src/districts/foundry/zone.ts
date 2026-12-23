@@ -9,7 +9,7 @@ import { card } from './card';
 import { people } from './people';
 import { FLOOR, TAP, south, spot } from './where';
 
-const CREW = 'foundry.cutters', MIDDLE = { s: 76, q: 1.6 } as const, ROUND = 7.6, { spots } = card, from = (f: Foe): boolean => f.den === CREW;
+const CREW = 'foundry.cutters', MIDDLE = { s: 76, q: 1.6 } as const, ROUND = 9, { spots } = card, from = (f: Foe): boolean => f.den === CREW;
 const at = (s: number, q: number) => { const [x, y, z] = spot(s, q, .05); return { x, y, z }; }, middle = at(MIDDLE.s, MIDDLE.q);
 /** he comes down the street from the north */
 const man = (id: string, s: number, q: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(s, q), facing: (south(s) + 180) * Math.PI / 180 });
