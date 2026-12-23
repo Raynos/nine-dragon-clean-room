@@ -27,9 +27,9 @@ const BOARDS = [[187.4, 189.2, -262.7, -258.8], [187.6, 189.4, -246.2, -242.2], 
 /** the six places Siu keeps, the last one first: beside the posts, on the walk's middle */ export const KEEPS: readonly Vec[] = POSTS.map((p) => V(middle(p.z) + 0.25, WALK + 0.02, p.z - 0.9));
 /** the way across the ridge at that z, to the open side in the east */ export const across = (at: Vec): { x: number; z: number } => { const dx = middle(at.z - 1) - middle(at.z + 1), l = Math.hypot(dx, 2); return { x: 2 / l, z: dx / l }; };
 /** the lift's cabin; where he hooks on; and the cable's two ends */ export const LIFT = V(176.4, DECK, -171.3), HOOKS = V(175.1, DECK, -174.6), CABLE = { from: V(173.6, 424.1, -174.4), to: V(-178, 331, -150) } as const;
-/** her tile at the end of the ridge, his beside it, and the footbridge that goes south */ export const HERS = V(179.5, WALK, -180.6), HIS = V(180.6, WALK, -180.4), BRIDGE = SPAN;
+/** her tile at the end of the ridge, his beside it, and the footbridge that goes south */ export const HERS = V(179.5, WALK, -180.6), HIS = V(179.5, WALK, -182.2), BRIDGE = SPAN;
 /** a little board on top of the last post, where kites are let off: from there one comes down on whoever stands under it */ export const PERCH = V(POSTS[0]!.x, POSTS[0]!.top + 0.1, POSTS[0]!.z);
-/** where he looks back from */ export const BACK = V(161, 429, -186);
+/** where he looks back from */ export const BACK = V(171.6, 428, -157.6);
 /** the New Tower: floor forty is as high as her eyes */ export const TALL = { x: -20, z: -196, y: WALK + 1.5 - 39.5 * 3.03, lit: 61, hers: 40, window: 23 } as const;
 export const RED: Paint = { scan: 'wood-dark', tint: [2.1, 0.42, 0.3], wet: 0.2, grime: 0.4 };
 
@@ -100,7 +100,7 @@ const build = async (night: boolean): Promise<PlaceParts> => {
     look: { shapes: { all: shape, tiles }, wet: s.wet }, ground: { solids: [...s.solids, ...ridgeSolids()], anchors: [{ id: 'last-post', x: PERCH.x, y: PERCH.y + 0.7, z: PERCH.z, land: { ...PERCH } }], catches: { softs: ridgeSofts() } }, solids: s.light, lamps: shape.lamps, draw: (dt) => lamps.draw(dt), things: [lamps.group, ...(night ? [] : [glass()]), ...(its ? [its.group] : []), ...(painted() ? [dressed(way as never, airAt(night ? 21 : 17.9, night ? 0.55 : 0.1, night ? 1 : 0.45), 0, town() as never)] : [])],
     lights: night ? { clock: 21, open: 0.6, faces: 1 } : { clock: 17.9, bearing: 262, open: 1.1, faces: 1 }, gone: 404,
     marks: night ? { start: mark(over(ROOFS[2]!, 0, 0).x, WALK, -198), beside: { at: { ...HIS, y: WALK + 0.05 }, facing: -Math.PI / 2 }, back: mark(BACK.x, BACK.y, BACK.z, Math.PI / 2) } : { start: mark(186.4, WALK, -273.4), ridge: mark(186.2, WALK, -226), end: mark(middle(-183.5), WALK, -183.5), cable: mark(178, DECK, -173.4, -Math.PI / 2) },
-    box: { min: V(173, DECK - 0.6, -277), max: V(198, WALK + 2, -150) },
+    box: { min: V(night ? 160 : 173, DECK - 0.6, -277), max: V(198, WALK + (night ? 8 : 2), -150) },
   };
 };
 export const ridge: BuildPlace = () => build(false), night: BuildPlace = () => build(true);

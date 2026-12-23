@@ -23,8 +23,8 @@ type Rgb = readonly [number, number, number];
 const TIMES: readonly { k: number; sun: Rgb; low: Rgb; high: Rgb; light: Rgb; falls: number; fill: number }[] = [
   { k: 0, sun: [14, 13, 10], low: [1.5, 1.75, 1.75], high: [0.3, 0.8, 1.45], light: [1, 0.93, 0.78], falls: 8.5, fill: 2.6 },
   { k: 0.4, sun: [8, 6.2, 2.6], low: [1.5, 1.1, 0.55], high: [0.3, 0.55, 0.9], light: [1, 0.76, 0.42], falls: 6, fill: 1.5 },
-  { k: 0.7, sun: [6.5, 2.7, 0.6], low: [0.98, 0.42, 0.12], high: [0.2, 0.17, 0.34], light: [1, 0.5, 0.17], falls: 3.6, fill: 0.7 },
-  { k: 0.92, sun: [3, 0.5, 0.1], low: [0.5, 0.09, 0.05], high: [0.05, 0.04, 0.12], light: [1, 0.2, 0.07], falls: 0.9, fill: 0.2 },
+  { k: 0.7, sun: [6.5, 2.7, 0.6], low: [1.9, 0.66, 0.14], high: [0.34, 0.2, 0.52], light: [1, 0.5, 0.17], falls: 5.2, fill: 0.85 },
+  { k: 0.92, sun: [3, 0.5, 0.1], low: [1.35, 0.2, 0.06], high: [0.13, 0.06, 0.26], light: [1, 0.24, 0.08], falls: 2.4, fill: 0.42 },
   { k: 1, sun: [0.03, 0.02, 0.02], low: [0.012, 0.014, 0.024], high: [0.005, 0.007, 0.016], light: [0.5, 0.6, 1], falls: 0, fill: 0.075 },
 ];
 /** between two of them */
@@ -65,7 +65,7 @@ export const beach: BuildPlace = async () => {
     const x = at.getX(i), z = at.getZ(i), bend = 0.9 * Math.sin(x * 0.31 + 0.7 * Math.sin(z * 0.23)) + 0.35 * Math.sin(x * 0.83 + z * 0.4), far = Math.min(1, (z - shore - 1) / 1.6), y = far * (0.012 + 0.016 * (0.5 + 0.5 * Math.sin(z * 4.6 + bend * 2.6)) * (0.45 + 0.55 * Math.sin(x * 0.17 + z * 0.29) ** 2) + 0.02 * (0.5 + 0.5 * Math.sin(x * 0.5 + 1.3) * Math.sin(z * 0.41)) + 0.005 * hash2(i, 8)), k = 0.93 + 0.12 * hash2(i, 9); at.setY(i, y + 0.004); tone.set([0.9 * k, 0.79 * k, 0.6 * k], i * 3);
   } sand.setAttribute('color', new THREE.BufferAttribute(tone, 3)); sand.computeVertexNormals(); const grains = new THREE.Mesh(sand, new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 1 })); grains.receiveShadow = true; grains.frustumCulled = false;
   // unseen walls, and one he can wade as far as; the wall with the hole he came in by is cast and painted like the sky
-  for (const [a, b, c, d] of [[-hx - 1, -hx, z0, z1 + 4], [hx, hx + 1, z0, z1 + 4], [-hx, hx, wade - 0.6, wade]] as const) s.box(a, b, -1, 6, c, d, IRON, { unseen: true, clear: true }); for (const k of [-1, 1]) s.box(Math.min(k * 1.7, k * hx), Math.max(k * 1.7, k * hx), 0, high, z1 - 0.3, z1, { scan: 'plain', tint: [0.36, 0.55, 0.66] }); s.box(-1.7, 1.7, 3.3, high, z1 - 0.3, z1, { scan: 'plain', tint: [0.36, 0.55, 0.66] }); s.box(-1.7, 1.7, 0, 3.3, z1 + 3, z1 + 3.4, P.dark);
+  for (const [a, b, c, d] of [[-hx - 1, -hx, z0, z1 + 4], [hx, hx + 1, z0, z1 + 4], [-hx, hx, wade - 0.6, wade]] as const) s.box(a, b, -1, 6, c, d, IRON, { unseen: true, clear: true }); for (const k of [-1, 1]) s.box(Math.min(k * 1.7, k * hx), Math.max(k * 1.7, k * hx), 0, high, z1 - 0.3, z1, { scan: 'plain', tint: [0.62, 0.66, 0.7] }); s.box(-1.7, 1.7, 3.3, high, z1 - 0.3, z1, { scan: 'plain', tint: [0.62, 0.66, 0.7] }); s.box(-1.7, 1.7, 0, 3.3, z1 + 3, z1 + 3.4, P.dark);
   // the steel sheet lies where it fell
   shape.at([sheet.x, 0.02, sheet.z], 4, () => { shape.box([-1.69, 0, -1.65], [1.69, 0.09, 1.65], { scan: 'metal-sheet', tint: [0.4, 0.42, 0.45], wet: 0.2, grime: 0.6 }, { bevel: 0.02 }); for (let i = -1; i < 2; i++) shape.box([-1.6, 0.09, i * 0.95 - 0.05], [1.6, 0.14, i * 0.95 + 0.05], IRON); });
   // forty beds in rows, on each a folded towel with a family's name on it

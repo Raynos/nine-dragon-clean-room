@@ -12,6 +12,7 @@ import { CREW } from '../../foes/clips/crew';
 import type { HeroState } from '../../hero/state';
 import { Moves } from '../../moves/moves';
 import { flat, once, shot } from '../m2/talks';
+import { FoeBody } from '../../yard/bodies';
 import { Standing } from '../standing';
 import { across, GLASS, HOOKS, KEEPS, LAMP, LIFT, onCable, PERCH, SWEPT } from './ridge';
 import { siuIn } from './siu';
@@ -38,6 +39,8 @@ export const ridge: Beat = ({ game, fresh, tries }) => {
 
 /** his body, and the two knives in his hands; made as the place opens */
 export const boy = once((game: Game) => { const s = new Standing(game.scene, SIU_BODY, { ...KEEPS[0]!, facing: Math.PI }); siuThings(s.body); game.light.edge?.on(s.body.group); s.hide(true); game.extras.add(s); return s; });
+/** and his body while he fights: it takes its stances and blows from the rules. Made before the fight, for whoever comes to be Siu */
+export const fighter = once((game: Game) => { const b = new FoeBody({ kind: { id: 'siu' }, id: 0, struck: null, hurtAt: -9 } as unknown as Foe, 'npc', SIU_BODY); siuThings(b.body); game.light.edge?.on(b.body.group); return b; });
 /** a hired man who shows him how it is done, off the chimney, and misses */
 const hired = once((game: Game) => { const s = new Standing(game.scene, CREW[2]!, { ...KEEPS[0]!, facing: 0 }); s.hide(true); game.extras.add(s); return s; });
 
@@ -50,8 +53,8 @@ export const siu: Beat = ({ game, fresh, tries }) => { ridgeLamps(true);
     else if (e.type === 'leans') game.sound('rustle', V(hero.pos.x + 5 * e.side, hero.pos.y + 6, hero.pos.z)); else if (e.type === 'string') { after = 0; game.sound('sleeve_cut', hero.pos); } else if (e.type === 'shows') { shows = 0; hint++; } else if (e.type === 'crossed') game.sound('duel_point', foe.chest); else if (e.type === 'beaten') { over = 0; game.sound('land_heavy', foe.pos); }
   } }); foe.wake(); /* (six hired men are behind him: with what they have left him of his health nobody begins this) */ { const { fighter } = fight; fighter.hp = Math.max(fighter.hp, Math.round(fighter.maxHp * 0.8)); }
   // his finished body on the rules' foe: how he stands comes from what he shows
-  const st: HeroState = { ...he.st, pos: { ...foe.pos } }; let grown = false, last = { ...foe.pos }; const wears = { group: new THREE.Group(), draw(dt: number) { if (!grown) { grown = true; he.hide(false); he.body.group.visible = true; } const { pos } = foe, v = dt > 0 ? V((pos.x - last.x) / dt, (pos.y - last.y) / dt, (pos.z - last.z) / dt) : V(0, 0, 0); last = { ...pos }; Object.assign(st, { pos: { ...pos }, facing: foe.facing, vel: v, grounded: him.mood !== 'leaps' && him.mood !== 'up', stance: `siu_${him.look.stance}`, armed: true, mode: over >= 0 ? 'down' : 'move', down: over >= 0 ? { t: over } : null, lookAt: V(hero.pos.x, hero.pos.y + 1.4, hero.pos.z) }); const a = foe.act; st.action = a && !a.tell.struck && a.a.id !== 'string' ? { name: 'halt', t: Math.max(0, 0.5 - (a.tell.strikeAt - fight.time)) } : null; he.body.update(dt, st); } };
-  he.draw = () => { /* the foe draws him now */ }; game.wears(foe, wears);
+  const own = fighter(game).takes(foe), frame = new THREE.Group(); own.body.group.scale.setScalar(1); frame.add(own.body.group); const wears = { group: frame, draw(dt: number, eye: Vec) { own.draw(dt, eye, ''); } };
+  game.wears(foe, wears);
   const playing: Playing = {
     hands: 'all', duel: true, /** at the last one: the board on top of the post */ get to() { return him.last_ && him.mood === 'crossed' ? { ...PERCH } : null; }, skip() { over = 9; },
     use: () => (hint && him.mood === 'crossed' && over < 0 ? { at: { ...PERCH, y: PERCH.y + 0.8 }, word: 'Up the post, and cut on the way down', mute: true as const, press() { /* it only says so */ } } : null),

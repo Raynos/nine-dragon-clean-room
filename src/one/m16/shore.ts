@@ -18,14 +18,14 @@ const GUARD: GangRole = { ...LATE, seed: 1633, params: { ...LATE.params, age: 31
 const TSE: GangRole = { ...LATE, seed: 1674, params: { ...LATE.params, age: 74, height: 1.7, build: 0.2 }, outfit: { ...LATE.outfit, coat: { ...LATE.outfit.coat!, col: [0.035, 0.032, 0.036], hem: 1.0 } } };
 /** everything that stays from beat to beat on the sand; made as the place opens */
 export const shored = once((game: Game) => {
-  const find = (name: string) => game.scene.getObjectByName(name), day = find(DAY)?.userData.day as Day, film = new SupperFilm(find(FILM) as never), guard = new Standing(game.scene, GUARD, { x: ROOM.chair.x, y: 1.5, z: ROOM.chair.z, facing: 0 }), tse = new Standing(game.scene, TSE, { ...ROOM.tse, facing: Math.PI }); for (const s of [guard, tse]) { game.extras.add(s); game.light.edge?.on(s.body.group); s.idle = game.camera; } tse.st.mode = 'sit'; tse.st.seat = 0.36; tse.hide(true);
+  const find = (name: string) => game.scene.getObjectByName(name), day = find(DAY)?.userData.day as Day, film = new SupperFilm(find(FILM) as never), guard = new Standing(game.scene, GUARD, { x: ROOM.chair.x, y: 1.5, z: ROOM.chair.z, facing: 0 }), tse = new Standing(game.scene, TSE, { ...ROOM.tse, facing: Math.PI }); for (const s of [guard, tse]) { game.extras.add(s); game.light.edge?.on(s.body.group); s.idle = game.camera; } tse.st.mode = 'sit'; tse.st.seat = 0.36; tse.hide(true); game.extras.add({ draw() { if (day?.group.parent && day.k > 0.93) game.light.film = false; }, stop() { /* it goes with the place */ } });
   const it = { day, film, guard, tse, prints: find(PRINTS), wheel: find(WHEEL), sits(): void { Object.assign(guard.pos, { ...ROOM.chair, y: 1.5 }); guard.put(ROOM.chair.x, ROOM.chair.z, 0); guard.st.mode = 'sit'; guard.st.seat = 0.03; } }; it.sits(); return it;
 });
 const SHE = V(1.9, 0, 21.7), WATCHES = V(3.4, 0, 0.6), BY = V(4.9, 0, 21.4);
 
 /** On their knees with an arm across their eyes. Then sand, white and warm, up to the wrists */
 export const beach: Beat = ({ game }) => {
-  const s = shored(game); s.day.at(0); s.film.show(false); s.sits(); if (s.prints) s.prints.visible = false; game.put('start'); const her = new Stands(game, V(-0.9, 0, 17.2), Math.PI); her.looks = () => s.day.hangs; let t = 0, talk: Playing | null = null; const at = V(ROOM.plates.x, 0, 21.5);
+  const s = shored(game); s.day.at(0); s.film.show(false); s.sits(); if (s.prints) s.prints.visible = false; game.put('start'); const her = new Stands(game, V(-0.9, 0, 17.2), Math.PI); her.sheathed = true; her.looks = () => s.day.hangs; let t = 0, talk: Playing | null = null; const at = V(ROOM.plates.x, 0, 21.5);
   const speaks = (): Playing => { s.guard.st.mode = 'move'; s.guard.pos.y = 0; s.guard.put(BY.x, BY.z, Math.atan2(SHE.x - BY.x, SHE.z - BY.z)); her.to = null; Object.assign(her.pos, SHE); return among(game, 'm16/sun', { zhen: her as unknown as Standing, lifeguard: s.guard }, 'lifeguard', 'zhen'); };
   return {
     get hands() { return talk ? 'none' as const : 'walk' as const; }, get to() { return talk || t < 6 ? null : at; }, skip() { if (talk) talk.skip?.(); else t = 99; },
@@ -38,7 +38,7 @@ export const beach: Beat = ({ game }) => {
 /** s that he winds */ export const WINDS = 20;
 /** It is heavy, and it takes twenty seconds; and if he lets go, it stops. She stands in it and lets it go down her face */
 export const wheel: Beat = ({ game, fresh }) => {
-  const s = shored(game); if (fresh) game.put('plates'); s.day.at(0); s.film.show(false); s.sits(); if (s.prints) s.prints.visible = false; const her = new Stands(game, fresh ? WATCHES : SHE, Math.PI); her.to = WATCHES; her.pace = 1.5; her.looks = () => s.day.hangs; const w = ROOM.wheel, { hero } = game; let k = 0, dark = -1, link = 0, held = false; const near = (): boolean => dark < 0 && flat(hero.pos, w) < 1.7 && hero.grounded;
+  const s = shored(game); if (fresh) game.put('plates'); s.day.at(0); s.film.show(false); s.sits(); if (s.prints) s.prints.visible = false; const her = new Stands(game, fresh ? WATCHES : SHE, Math.PI); her.to = WATCHES; her.pace = 1.5; her.sheathed = true; her.looks = () => s.day.hangs; const w = ROOM.wheel, { hero } = game; let k = 0, dark = -1, link = 0, held = false; const near = (): boolean => dark < 0 && flat(hero.pos, w) < 1.7 && hero.grounded;
   return {
     get hands() { return dark >= 0 && dark < 3.4 ? 'none' as const : 'walk' as const; }, get to() { return dark >= 0 ? null : V(w.x, 0, w.z + 0.9); }, get prompt() { return near() ? { text: 'Let it down', press: 'interact' as const, hold: WINDS, far: k } : null; }, skip() { k = 1; },
     tick(dt) {

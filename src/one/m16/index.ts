@@ -4,7 +4,7 @@ import type { Beat, Game, Mission } from '../../../pages/one/types';
 import { expectedTier } from '../../combat/balance';
 import { beach as sand } from './beach';
 import { M16, type M16Beat } from './beats';
-import { boy, cable, lamps, ridge, siu } from './evening';
+import { boy, fighter, cable, lamps, ridge, siu } from './evening';
 import { clash, door, herself, ledge } from './ledge';
 import { count, goes, nine, windows } from './nine';
 import { night, ridge as roofs } from './ridge';
@@ -15,5 +15,5 @@ const starts: Record<M16Beat, Beat> = { ridge, siu, lamps, cable, door, clash, b
 export const mission: Mission = {
   id: 'm16', beats: M16, starts, places: { ridge: { build: roofs }, ledge: { build: ledge }, beach: { build: sand }, night: { build: night } }, scenes: { ridge: null, siu: 'run', lamps: null, count: 'count-play', goes: null }, retry: { siu: 'run' }, armed: ['ridge', 'siu', 'cable', 'clash'], plain: M16.map((b) => b.id),
   // (she, the sun and all that is worn stand there before he sees anything)
-  async opened(game: Game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'ridge') { boy(game); return; } await herself(game); if (game.id === 'beach') shored(game); if (game.id === 'night') windows(game); },
+  async opened(game: Game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'ridge') { boy(game); fighter(game); return; } await herself(game); if (game.id === 'beach') shored(game); if (game.id === 'night') windows(game); },
 };
