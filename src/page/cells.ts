@@ -62,7 +62,7 @@ const FACES = ([[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]] as const).map
 /** a hull's corner on this side of its middle (each -1 or 1) */
 const corner = (hull: readonly number[], [x, y, z]: readonly number[]): readonly number[] => { const i = ((x > 0 ? 1 : 0) + (y > 0 ? 2 : 0) + (z > 0 ? 4 : 0)) * 3; return [hull[i], hull[i + 1], hull[i + 2]]; };
 
-/** A corner of a board with words on it, as the two bytes that else are its window's and its own number: four times a number of its own (0 to 63), and four times its shape,
+/** A corner of a board with words on it, or of a shop's front, as the two bytes that else are its window's and its own number: four times a number of its own (0 to 63), and four times its shape,
  *  each with 1 to 3 on top for where the corner lies from left to right and from low to high, as one sees it who stands before it. Its shape: how many sixths longer than wide, and 32 more
  *  if it is upright; 0 for its thin sides, where nothing is written */
 export function onBoard(n: readonly number[], p: readonly number[], hx: number, hy: number, hz: number, own: number): [number, number] {

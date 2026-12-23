@@ -8,7 +8,8 @@
 import * as THREE from 'three/webgpu';
 import { abs, attribute, color, float, floor, fract, fwidth, hash, luminance, max, mix, normalWorld, positionWorld, select, smoothstep, step, texture, uniformArray, vec2, vec3 } from 'three/tsl';
 import { bakeNoise } from '../../src/look/noise';
-import { letters } from './letters';
+import { bayOf, digitAt, lampOf, shopFront } from './fronts';
+import { ROWS, letters } from './letters';
 
 /** without colours in the file: floors, walls, two that only tests have, and bare rock (the order of src/page/cells.ts, TONES, and the ground after them) */
 const HEX = [0xa9a69c, 0x9f9b92, 0x7fae86, 0xb5705f, 0x8b8f7c];
@@ -53,37 +54,32 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
     // glass in bands, 3.8 m a storey; and paper walls between posts
     q = select(is(9).and(flat.not()), mix(paint, vec3(0.05, 0.07, 0.09), step(0.1, fract(p.y.div(3.8))).mul(line(along.div(1.6) as unknown as F, 0.08).oneMinus()).mul(0.85)), q) as unknown as V;
     q = select(is(11).and(flat.not()), paint.mul(line(along.div(1.5) as unknown as F, 0.08).mul(0.45).oneMinus()), q) as unknown as V;
-    // shop fronts: a dark opening under a board
-    const u = t.z as unknown as F; q = select(is(8).and(flat.not()), mix(paint, vec3(0.05, 0.04, 0.035), box(u, 0.06, 0.94, side).mul(0.8)), q) as unknown as V;
     // what shines. A home is two windows wide, and its light is its own
     const who = hash(floor(un.div(2)).add(storey.mul(29)).add(own.mul(53)).add(7)) as unknown as F, hue = hash(who.mul(911)) as unknown as F, bright = hash(who.mul(377)), warm = mix(vec3(1, 0.5, 0.2), vec3(1, 0.7, 0.4), bright), lamp = mix(warm, vec3(0.6, 0.85, 1), step(1 - COOL, hue)).mul(bright.mul(1.5).add(0.7));
     const curtain = mix(float(1), float(0.45), step(0.6, hash(dice.mul(41)))), window = lamp.mul(curtain).mul(mix(float(0.5), float(1.25), smoothstep(1, 2.4, high))).mul(glass).mul(bar.oneMinus()).mul(step(1 - HOME, who)).mul(select(flat, float(0), float(1)));
-    // a shop: its goods on shelves in warm light, one of five is shut; signs and lanterns in their own colour
-    // (closer than about 25 m one sees the shelves, and each thing on them; from further off only the light)
-    const fine = (every: number): F => smoothstep(0.7, 0.25, (max(fwidth(along), fwidth(p.y)) as unknown as F).div(every)) as unknown as F, shelf = p.y.div(0.46) as unknown as F, wares = along.div(0.27).add(hash(floor(shelf).add(500)).mul(0.9)).add(2000) as unknown as F, thing = hash(floor(wares).add(floor(shelf).mul(57))) as unknown as F, kind = hash(thing.mul(977)) as unknown as F;
-    // (jars, fruit and tins: each as high as it is, round at its ends, in one of six colours; between them the lit back wall, under them the board)
-    const tall = thing.mul(0.42).add(0.38), s0 = fract(shelf).sub(0.09).div(tall) as unknown as F, belly = max(abs(s0.mul(2).sub(1)).pow(3).oneMinus(), 0).pow(0.4).mul(0.45), body = step(abs(fract(wares).sub(0.5)), belly).mul(step(0, s0)).mul(step(s0, 1)).mul(step(0.12, kind)), board = step(fract(shelf), 0.08);
-    const dye = select(kind.lessThan(0.3), vec3(0.75, 0.16, 0.07), select(kind.lessThan(0.46), vec3(0.85, 0.42, 0.06), select(kind.lessThan(0.6), vec3(0.2, 0.42, 0.14), select(kind.lessThan(0.74), vec3(0.75, 0.62, 0.42), select(kind.lessThan(0.88), vec3(0.3, 0.13, 0.06), vec3(0.12, 0.3, 0.4))))));
-    const back = vec3(1, 0.62, 0.32), near = mix(mix(back.mul(0.95), dye.mul(abs(s0.sub(0.6)).mul(-0.7).add(1.05)), body), vec3(0.12, 0.06, 0.03), board), goods = mix(back.mul(0.62), near, fine(0.27)), shop = goods.mul(mix(vec3(1, 0.9, 0.8), vec3(1, 1.05, 1.15), hash(own))).mul(box(u, 0.06, 0.94, side)).mul(step(0.2, hash(own.mul(3.7)))).mul(1.5);
     // A board says a shop's name (letters.ts), its corners say where on it this dot lies (src/page/cells.ts, `onBoard`). Four of ten are dark with letters of glass tube, some of them dead;
     // two are boxes with a lamp inside; the rest are only painted, and shine at no hour
     const say = letters(), no = floor(t.z.div(4)) as unknown as F, U = t.z.sub(no.mul(4)).sub(1).mul(0.5) as unknown as F, form = floor(t.w.div(4)) as unknown as F, W = t.w.sub(form.mul(4)).sub(1).mul(0.5) as unknown as F, tallOne = form.greaterThan(31.5), long = form.sub(select(tallOne, float(32), float(0))).div(6).max(1) as unknown as F;
     const count = select(long.lessThan(1.45), float(1), select(long.lessThan(2.4), float(2), float(4))) as unknown as F, run = select(tallOne, W.oneMinus(), U).clamp(0, 0.999).mul(count) as unknown as F, nth = floor(run), cell = long.div(count), size = cell.min(1).mul(0.84), alongIt = fract(run).sub(0.5).mul(cell).div(size).add(0.5) as unknown as F;
     const lx = select(tallOne, U.sub(0.5).div(size).add(0.5), alongIt) as unknown as F, ly = select(tallOne, alongIt.oneMinus(), W.sub(0.5).div(size).add(0.5)) as unknown as F, onIt = step(0, lx).mul(step(lx, 1)).mul(step(0, ly)).mul(step(ly, 1)).mul(step(0.5, form));
-    const ink = texture(say, vec2(float(4).sub(count).add(nth).add(lx).div(4), float(1).sub(no.mod(8).add(ly.oneMinus()).div(8)))).r.mul(onIt) as unknown as F, chance = hash(no.mul(17).add(form)) as unknown as F, tubes = step(chance, 0.42), boxed = step(0.8, chance), dead = step(0.8, hash(no.mul(5).add(nth).add(90)));
+    // (the sheet is read once: for a board's name, or on a front for the digit painted there)
+    const front = { on: select(is(8).and(flat.not()).and(form.greaterThan(0.5)).and(form.lessThan(31.5)), float(1), float(0)), U, W, long, no }, bay = bayOf(front), digit = digitAt(bay), shop = is(8);
+    const ink = texture(say, select(shop, vec2(digit.which.mod(4).add(digit.x).div(4), float(1).sub(floor(digit.which.div(4)).add(8).add(digit.y.oneMinus()).div(ROWS))), vec2(float(4).sub(count).add(nth).add(lx).div(4), float(1).sub(no.mod(8).add(ly.oneMinus()).div(ROWS))))).r.mul(select(shop, digit.on, onIt)) as unknown as F, chance = hash(no.mul(17).add(form)) as unknown as F, tubes = step(chance, 0.42), boxed = step(0.8, chance), dead = step(0.8, hash(no.mul(5).add(nth).add(90)));
     const other = hash(no.mul(3).add(form.mul(7)).add(40)) as unknown as F, tube = select(other.lessThan(0.3), vec3(1, 0.36, 0.08), select(other.lessThan(0.5), vec3(1, 0.1, 0.05), select(other.lessThan(0.62), vec3(0.16, 0.8, 0.62), paint))) as unknown as V, rim = max(max(abs(U.sub(0.5)), abs(W.sub(0.5))).sub(0.46).mul(25), 0).min(1).mul(step(0.5, form)) as unknown as F;
     const plank = mix(mix(paint, vec3(luminance(paint)), 0.55).mul(0.22), vec3(0.055, 0.035, 0.025), hash(no.add(300))) as unknown as V, cream = mix(vec3(0.5, 0.42, 0.28), vec3(0.42, 0.2, 0.07), step(0.5, other)), written = select(tubes.greaterThan(0.5), mix(vec3(0.022, 0.022, 0.026), tube.mul(0.3).add(0.06), ink), select(boxed.greaterThan(0.5), mix(vec3(0.42, 0.36, 0.25), vec3(0.16, 0.02, 0.012), ink), mix(plank, cream, ink)));
     q = select(is(4), mix(written, vec3(0.05, 0.045, 0.04), rim.mul(0.8)), q) as unknown as V;
+    const inside = shopFront(front, bay, paint, ink, stain, mid.r.mul(0.6).add(big.g.mul(0.4)), max(fwidth(along), fwidth(p.y))), room = inside.xyz as unknown as V, lampOn = inside.w as unknown as F;
+    q = select(shop, room.mul(select(lampOn.greaterThan(0), float(0.25), float(1))), q) as unknown as V;
     const glows = select(tubes.greaterThan(0.5), tube.mul(ink).mul(dead.mul(0.95).oneMinus()).mul(4.2), mix(vec3(1, 0.7, 0.36), vec3(0.16, 0.015, 0.01), ink).mul(boxed).mul(0.55).mul(stain.mul(0.5).oneMinus()).mul(rim.oneMinus())) as unknown as V;
-    const shines = select(home, window, select(is(8).and(flat.not()), shop, select(is(4), glows, select(is(13), mix(paint, vec3(1, 0.62, 0.3), 0.4).mul(3.4), select(is(14), paint.mul(0.07), vec3(0)))))) as unknown as V;
+    const shines = select(home, window, select(shop, room.mul(lampOn).mul(lampOf(bay.id)).mul(4.2), select(is(4), glows, select(is(13), mix(paint, vec3(1, 0.62, 0.3), 0.4).mul(3.4), select(is(14), paint.mul(0.07), vec3(0)))))) as unknown as V;
     m.emissiveNode = shines.mul(select(home, iron.mul(0.8).oneMinus(), float(1))).mul(lit as F) as unknown as V;
     // metal rusts, the more the thinner its paint; lanterns and shop goods stay as they are
-    const metal = is(3).or(is(22)), rust = mix(vec3(0.17, 0.07, 0.03), vec3(0.26, 0.12, 0.05), mid.a), aged = worn(mix(q, rust, select(metal, patch.mul(0.45).add(runs.mul(0.3)), float(0))) as unknown as V), keeps = is(8).or(is(13)).or(is(14));
+    const metal = is(3).or(is(22)), rust = mix(vec3(0.17, 0.07, 0.03), vec3(0.26, 0.12, 0.05), mid.a), aged = worn(mix(q, rust, select(metal, patch.mul(0.45).add(runs.mul(0.3)), float(0))) as unknown as V), keeps = shop.or(is(13)).or(is(14));
     c = select(home, select(flat, worn(paint.mul(0.72) as unknown as V), wall), select(as.greaterThan(15.5), select(keeps, q, aged), c)) as unknown as V;
   } else { const a = select(flat, p.xz, vec2(along, p.y)); c = c.mul(max(line(a.x as unknown as F, 0.02), line(a.y as unknown as F, 0.02)).mul(0.28).oneMinus()) as unknown as V; }
   // bare rock in layers, damp where water runs; where it is not steep earth, dry grass and scrub in patches
   const layer = big.r.mul(3).add(p.y.mul(0.55)).add(mid.r.mul(0.9)) as unknown as F, stone = mix(vec3(0.115, 0.11, 0.1), vec3(0.235, 0.215, 0.18), abs(fract(layer).sub(0.5)).mul(2)).mul(mid.a.mul(0.5).add(0.7)).mul(runs.mul(0.25).oneMinus()).mul(stain.mul(0.35).oneMinus());
-  const scrub = mix(vec3(0.05, 0.08, 0.035), vec3(0.1, 0.125, 0.045), mid.r), earth = mix(vec3(0.14, 0.105, 0.065), vec3(0.2, 0.17, 0.095), mid.g), ground = mix(earth, scrub, smoothstep(0.4, 0.56, big.r.mul(0.5).add(mid.r.mul(0.5)))), moss = smoothstep(0.45, 0.78, normalWorld.y.add(mid.r.sub(0.5).mul(0.7)));
+  const scrub = mix(vec3(0.062, 0.066, 0.03), vec3(0.125, 0.115, 0.055), mid.r), earth = mix(vec3(0.115, 0.088, 0.06), vec3(0.21, 0.175, 0.125), mid.g).mul(mid.a.mul(0.7).add(0.62)), ground = mix(earth, scrub, smoothstep(0.47, 0.6, big.r.mul(0.45).add(mid.r.mul(0.55)))), moss = smoothstep(0.45, 0.78, normalWorld.y.add(mid.r.sub(0.5).mul(0.7)));
   c = select(as.equal(4), mix(stone, ground, moss), c) as unknown as V;
   m.colorNode = c;
   return m;

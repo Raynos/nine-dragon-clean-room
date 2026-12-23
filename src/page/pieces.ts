@@ -31,7 +31,7 @@ const yawed = (deg: number): Quat | undefined => { const a = (deg * RAD) / 2; re
 export const surfaceFloor = (n: number | undefined): Floor | undefined => (n === 3 || n === 9 || n === 22 ? 'metal' : n === 11 ? 'wood' : n === 0 || n === 2 || n === 5 ? 'stone' : undefined);
 /** and on a piece: what is painted on it, or else what it is made of. The file knows no tiles and no earth */
 /** The paint of a surface, by its number and its colour's (core/place.ts, Paint): 16 and the number of the surface; and the walls of homes 64 and how high their storeys of 3 m begin, in twelfths */
-export const paintOf = (surface: number, tint: number, foot?: number): Paint => (foot === undefined ? { as: 16 + surface, tint, ...(surface === 4 ? { board: true as const } : {}) } : { as: 64 + (((Math.round(foot * 4) % 12) + 12) % 12), tint, pitch: 2.9 });
+export const paintOf = (surface: number, tint: number, foot?: number): Paint => (foot === undefined ? { as: 16 + surface, tint, ...(surface === 4 || surface === 8 ? { board: true as const } : {}) } : { as: 64 + (((Math.round(foot * 4) % 12) + 12) % 12), tint, pitch: 2.9 });
 const floorOf = (p: CityPiece): Floor => surfaceFloor(p.look?.surface) ?? (p.mat === 'steel' || p.mat === 'lattice' ? 'metal' : p.mat === 'timber' ? 'wood' : 'stone');
 
 /** A slice of an arch, upright at its sides: from x0 to x1 along, its underside at b0 and b1, its top flat. All about the piece's own middle */
