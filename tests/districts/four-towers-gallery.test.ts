@@ -8,6 +8,7 @@ import { GridNav } from '../../src/foes/nav';
 import { YEUNG as RULES } from '../../src/foes/bosses/yeung';
 import { Shape } from '../../src/look/parts/shape';
 import { Place, type Solid } from '../../src/core/place';
+import { roomOf } from '../../src/zone/open/yeung';
 import { carve } from '../../src/zone/city/undress';
 import { Bot } from '../bot';
 
@@ -27,6 +28,9 @@ describe("Yeung's gallery", () => {
   it('is a room to fight in: a way from the entrance to his mark and to the table, and no way out through a door', async () => {
     const p = await stands(), nav = new GridNav(p, { min: { x: x0 - 1, y: y - 1, z: z0 - 1 }, max: { x: x1 + 2, y: y + 2.4, z: z1 + 1 } }), a = nav.nearest(YEUNG.in.at, 0.8), b = nav.nearest(YEUNG.mark.at, 0.8), t = nav.nearest({ x: x1 - TABLE.deep - 0.6, y, z: TABLE.z }, 0.8); expect(a && b && nav.path(a, b)).toBeTruthy(); expect(a && t && nav.path(a, t)).toBeTruthy();
     expect(Math.hypot(t!.x - HOUSE.table.x, t!.z - HOUSE.table.z)).toBeLessThan(RULES.table); for (const z of DOORS) { const b = new Bot(new Place(p), { x: mid, y: y + 0.05, z }); b.run(0.2); b.stick(1, 0); for (let i = 0; i < 4; i++) { b.pad.tap('jump'); b.run(0.5); } expect(b.hero.pos.x, `door ${z}`).toBeGreaterThan(x1 - 1); expect(b.hero.pos.x, `door ${z}`).toBeLessThan(x1 + 0.2); } p.world.free();
+  });
+  it("has table and doors where his part of the zone looks for them from his mark", () => {
+    const { table, ways } = roomOf(YEUNG.mark), off = (a: { x: number; y: number; z: number }, b: { x: number; y: number; z: number }): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z); expect(off(table, HOUSE.table)).toBeLessThan(0.05); expect(ways.length).toBe(HOUSE.ways.length); ways.forEach((w, i) => { expect(off(w.from, HOUSE.ways[i]!.from)).toBeLessThan(0.05); expect(off(w.to, HOUSE.ways[i]!.to)).toBeLessThan(0.05); });
   });
   it('has the table out of the way of the trays, and no door behind it', () => { for (const { from, to } of HOUSE.ways) { expect(Math.abs(from.z - TABLE.z)).toBeGreaterThan(TABLE.half + DOOR.half + 0.4); expect(from.x - to.x).toBeGreaterThan(6); } });
   it('is drawn in few enough triangles, every one with a number in it', () => { const s = new Shape(); gallery(s); if (process.env.SAY) console.log('GALLERY', s.triangles, s.lamps.length); expect(s.triangles).toBeGreaterThan(3000); expect(s.triangles).toBeLessThan(40_000); s.each((a, b, c) => { for (const q of [a, b, c]) if (!q.every(Number.isFinite)) throw new Error('a corner that is nowhere'); }); });

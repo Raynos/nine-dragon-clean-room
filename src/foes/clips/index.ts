@@ -25,8 +25,9 @@ import { SIU_CLIPS } from './siu';
 import { DROPPER_CLIPS } from './dropper';
 import { FOK_CLIPS } from './fok';
 import { CHOW_CLIPS } from './chow';
+import { YEUNG_CLIPS } from './yeung';
 
-const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS, ...SHEK_CLIPS, ...YIP_CLIPS, ...LO_CLIPS, ...SUNG_CLIPS, ...LIN_CLIPS, ...SZE_CLIPS, ...YIU_CLIPS, ...CHOW_CLIPS, ...FOK_CLIPS, ...SIU_CLIPS, ...DROPPER_CLIPS };
+const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS, ...SHEK_CLIPS, ...YIP_CLIPS, ...LO_CLIPS, ...SUNG_CLIPS, ...LIN_CLIPS, ...SZE_CLIPS, ...YIU_CLIPS, ...CHOW_CLIPS, ...FOK_CLIPS, ...SIU_CLIPS, ...DROPPER_CLIPS, ...YEUNG_CLIPS };
 /** Whoever waits holds his blade with a straight wrist. Guns have an upper side, and what is round or nothing needs no easing */
 const GUNS = /^(toll|rifle|marksman|slinger|torch|grenade)_/;
 export const FOE_BLOWS: Readonly<Record<string, Blow>> = Object.fromEntries(Object.entries(ALL).map(([k, b]) => [k, b.loop ? (GUNS.test(k) || b.round || b.empty ? b : { ...b, eases: true }) : b.runs ? b : { ...b, braces: true }]));
@@ -50,6 +51,8 @@ export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   // (her rules: src/one/m15/sze.ts)
   sze: { rest: 'sze_stands', blows: { ankles: 'sze_ankles', head: 'sze_head', knife: 'sze_knife' }, stances: { stands: 'sze_stands', open: 'sze_open', braced: 'sze_braced', winds: 'sze_winds', hauled: 'sze_hauled' } },
   // (her rules: foes/bosses/chow.ts. They name the sides as he sees them: his left is her right arm. Which elbow it is her mind says)
+  // (his rules: foes/bosses/yeung.ts. In the third round his cup stands on the table, and so he stands otherwise)
+  yeung: { rest: 'yeung_cup', blows: { long: 'yeung_long', turn: 'yeung_turn', free: 'yeung_free', first: 'yeung_first', second: 'yeung_second', third: 'yeung_third' }, stances: { cup: 'yeung_cup', puts: 'yeung_cup', both: 'yeung_both', open: 'yeung_open', spent: 'yeung_spent', done: 'yeung_done' } },
   chow: { rest: 'chow_elbows', calm: ['chow_waits'], blows: { left: 'chow_right', right: 'chow_left', elbow: 'chow_elbow_l', elbow_l: 'chow_elbow_r', elbow_r: 'chow_elbow_l', drop: 'chow_drop' }, stances: { waits: 'chow_waits', climbs: 'chow_climbs', open: 'chow_open', done: 'chow_done' }, perched: ['climbs', 'hidden'] },
   // (his rules: foes/bosses/fok.ts; `k` over 0 while he bends: it is a window)
   fok: { rest: 'fok_dark', calm: ['fok_comes'], blows: { stave: 'fok_stave', sweep: 'fok_sweep', glare: 'fok_glare' }, stances: { comes: 'fok_comes', looks: 'fok_looks', bends: 'fok_bends', glares: 'fok_glares', done: 'fok_done' }, heavy: { bends: 'fok_window' } },
@@ -93,6 +96,7 @@ export const THEIRS: Readonly<Record<string, readonly { id: string; wind: number
   sung: [...['head', 'arm', 'leg'].map((id) => ({ id, wind: 0.95, recover: 0.54, reach: 2.7, lunge: 0.5 }))],
   sze: [{ id: 'ankles', wind: 1.25, recover: 0.35, reach: 6.6 }, { id: 'head', wind: 1.25, recover: 0.35, reach: 6.6 }, { id: 'knife', wind: 0.7, recover: 0.3, reach: 2.3 }],
   lin: [{ id: 'cut', wind: 0.79, recover: 0.3, reach: 2 }],
+  yeung: [{ id: 'long', wind: 1.45, recover: 0.5, reach: 2.8, lunge: 0.7 }, { id: 'turn', wind: 1.1, recover: 0.5, reach: 2.8, lunge: 0.7 }, { id: 'free', wind: 0.72, recover: 0.5, reach: 3, lunge: 1.6 }, { id: 'first', wind: 0.85, recover: 0.15, reach: 2.8, lunge: 0.7 }, { id: 'second', wind: 0.6, recover: 0.15, reach: 2.8, lunge: 1 }, { id: 'third', wind: 0.78, recover: 0.4, reach: 2.8, lunge: 1.2 }],
   chow: [...['left', 'right'].map((id) => ({ id, wind: 0.55, recover: 0.05, reach: 1.25, lunge: 0.35 })), ...['elbow', 'elbow_l', 'elbow_r'].map((id) => ({ id, wind: 0.29, recover: 0.05, reach: 1.25, lunge: 0.35 })), { id: 'drop', wind: 1, recover: 0.2, reach: 1.45 }],
   fok: [{ id: 'stave', wind: 0.95, recover: 0.6, reach: 4.7 }, { id: 'sweep', wind: 1.1, recover: 0.6, reach: 4.7 }, { id: 'glare', wind: 1.25, recover: 0.3, reach: 8 }],
   siu: [{ id: 'snap', wind: 0.85, recover: 0.12, reach: 2.6, lunge: 0.7 }, { id: 'back', wind: 0.55, recover: 0.4, reach: 2.6, lunge: 0.7 }, { id: 'fall', wind: 1.25, recover: 0.4, reach: 1.7 }],

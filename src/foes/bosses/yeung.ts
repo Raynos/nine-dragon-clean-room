@@ -102,7 +102,7 @@ export class Yeung implements Mind {
     if (!act) this.wait = Math.max(0, this.wait - DT); if (this.open > 0 && (this.open = Math.max(0, this.open - DT)) <= 0) { this.his = 0; this.n = 0; this.wait = 0.5; } this.his = Math.max(0, this.his - 0.02 * DT);
     if (this.saw && act !== this.saw) { const was = this.saw; this.saw = null; this.done(was); } if (act && act !== this.saw) { this.saw = act; this.turned = this.hit = false; }
     const to = act?.a.id === 'turn' ? -this.side : 0; this.lean += Math.max(-DT * 5, Math.min(DT * 5, to - this.lean));
-    this.look.stance = this.open > 0 ? 'open' : this.sets ? 'puts' : act ? (this.round === 3 ? 'strikes both' : 'strikes') : this.round === 3 ? 'both' : 'cup'; this.look.k = this.his; this.look.spent = this.open > 0;
+    this.look.stance = this.open > 0 ? (this.round === 3 ? 'spent' : 'open') : this.sets ? 'puts' : act ? (this.round === 3 ? 'strikes both' : 'strikes') : this.round === 3 ? 'both' : 'cup'; this.look.k = this.his; this.look.spent = this.open > 0;
   }
   /** that blow is over: turned aside, or into the air, his own tea has moved */
   private done({ a, tell }: Act): void {
