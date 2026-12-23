@@ -9,7 +9,7 @@ import { Shape } from '../../src/look/parts/shape';
 
 const hits = (x: number, z: number, r: number): number => solidsOf().findIndex((b) => b.y + b.hy > Y + .2 && b.y - b.hy < Y + 1.8 && Math.abs(x - b.x) < b.hx + r && Math.abs(z - b.z) < b.hz + r);
 test('it costs no more than 240,000 triangles and 40 lamps', () => {
-  const { look, lamps } = shapes({ phone: false }), n = { walls: look.shapes['cloud-gardens']!.triangles, wet: look.wet!.triangles, green: grown(new Shape()).triangles }; console.log(n, lamps.length, 'lamps');
+  const { look, lamps } = shapes({ phone: false }), n = { walls: look.shapes['cloud-gardens']!.triangles + look.shapes['red-bridge']!.triangles, wet: look.wet!.triangles, green: grown(new Shape()).triangles }; console.log(n, lamps.length, 'lamps');
   expect(n.walls + n.wet + n.green).toBeLessThan(240000); expect(lamps.length).toBeLessThanOrEqual(40);
 });
 test('every spot in the garden is free, and faces open ground', () => {

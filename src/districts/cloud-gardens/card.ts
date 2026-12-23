@@ -19,7 +19,7 @@ export const card: Card = {
   // the city's plain paving, tea house, stair and landing under what is drawn here. They stay solid
   covers: [{ min: { x: 205.8, y: 411.35, z: -144 }, max: { x: 236.2, y: 423, z: -115 } }],
   // its painted lawns lie a hand higher than the floor, and its lanterns stand where the round gate is
-  unpainted: [{ min: { x: 205, y: 411.95, z: -144 }, max: { x: 233, y: 417.5, z: -115 } }],
+  unpainted: [{ min: { x: 205, y: 411.95, z: -144 }, max: { x: 233, y: 417.5, z: -115 } }, /* the red bridge's posts, tubs and stalls: bridge.ts draws it */ { min: { x: 166, y: 411.99, z: -127 }, max: { x: 205.9, y: 416, z: -120.5 } }],
   walk: [{ min: { x: GARDEN.x0, y: Y - 1, z: GARDEN.z0 }, max: { x: GARDEN.x1, y: Y + 12, z: GARDEN.z1 } }],
   ways: [
     // the round gate: its leaves are this district's own (gate.ts)
