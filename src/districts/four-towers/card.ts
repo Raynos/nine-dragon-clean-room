@@ -11,6 +11,7 @@
 //   Sound      water that hardly moves, a broom, a cup put down. Behind the door steam, trays, a radio turned low.
 //   Next to    Kite Roofs over the cliff, Cloud Gardens beyond the red bridge.
 import type { Card } from '../../zone/city/district';
+import { CLIMB, CRADLES, FRONT } from './cradles';
 import states from './states.json';
 import { A, B, BRIDGE, COURT, DOOR, EDGE, HALL, HATCH, LANE, OUT, RAFT, ROAD, ROCK, SHOP, Y, spot } from './plan';
 
@@ -20,11 +21,14 @@ const FLOOR: NonNullable<Card['floor']> = [...EDGE.filter(([, z]) => z <= -107.8
   // and the ballroom's eastern third, which lies in Kite Roofs' box: there and back over the same line
   EDGE[0]!, [156, HALL.min.z], [OUT.x + 1.95, HALL.min.z], [OUT.x + 1.95, HALL.max.z], [156, HALL.max.z], [156, HALL.min.z]];
 
+/** Free air over the ballroom's lid: the flat and the laundry of Let Him Sleep lie there, solid and drawn only while he is in them */
+export const HIGH = { min: { x: 140, y: 447, z: -140 }, max: { x: 158.4, y: 459, z: -110 } } as const;
+
 export const card: Card = {
   id: 'four-towers', number: 19, name: 'The Four Towers',
   box: { min: { x: 126, y: Y - 4, z: -238.6 }, max: { x: 168.4, y: B.top, z: COURT.z1 + 1 } },
   floor: FLOOR,
-  walk: [{ min: { x: 120, y: ROCK - .6, z: -108 }, max: { x: 131, y: ROCK + 6, z: -100.4 } }, { min: { x: Math.min(...EDGE.map(([x]) => x)) - .1, y: Y - .6, z: ROAD.from }, max: { x: /* (the fourth tower is turned: its door lies further back) */ 141.2, y: Y + 6, z: ROAD.to } }, { min: { x: 134, y: Y - .6, z: COURT.z0 }, max: { x: COURT.x1, y: Y + 6, z: COURT.z1 } }, { min: { x: 135, y: ROCK - .5, z: LANE.z0 }, max: { x: LANE.x1, y: ROCK + 6, z: LANE.z1 } }, HALL],
+  walk: [{ min: { x: 120, y: ROCK - .6, z: -108 }, max: { x: 131, y: ROCK + 6, z: -100.4 } }, { min: { x: Math.min(...EDGE.map(([x]) => x)) - .1, y: Y - .6, z: ROAD.from }, max: { x: /* (the fourth tower is turned: its door lies further back) */ 141.2, y: Y + 6, z: ROAD.to } }, { min: { x: 134, y: Y - .6, z: COURT.z0 }, max: { x: COURT.x1, y: Y + 6, z: COURT.z1 } }, { min: { x: 135, y: ROCK - .5, z: LANE.z0 }, max: { x: LANE.x1, y: ROCK + 6, z: LANE.z1 } }, HALL, /* the window cleaners' cradles, and the flat of a side story over the first tower's roof */ CLIMB, HIGH],
   // the terrace where the stair from Station Road comes up, the gap in the hedge where the high bridge does, and the ballroom's one door, onto the red bridge. The road's south end and the gap to the public lifts have
   // gates of their own (court.ts): Goodnight Bridge lies behind the one, Kite Roofs up the other
   ways: [{ at: { x: 120.5, y: ROCK, z: -104.5 }, facing: -Math.PI / 2, wide: 2.6, high: 2.7, over: 3, to: 'station-road-north' }, { at: { x: BRIDGE.at[0], y: Y - .01, z: BRIDGE.at[1] }, facing: BRIDGE.turn * Math.PI / 180, wide: 2.8, high: 3, over: 6, to: 'east-bridge' }, { at: { x: OUT.x, y: A.ball + .03, z: (OUT.z0 + OUT.z1) / 2 }, facing: Math.PI / 2, wide: OUT.z1 - OUT.z0, high: OUT.high, over: 4, to: 'cloud-gardens' }],
@@ -33,7 +37,7 @@ export const card: Card = {
   after: { mission: states.ribbon, card: {} },
   // The towers with all the city hangs on them, the road before them, and the lane behind the wall. Of the fourth only the foot and the top: a stair climbs its side to the cliff
   // huts and crates that the plain city puts where the forecourt is empty
-  unpainted: [{ min: { x: 133.5, y: Y - .6, z: -110.4 }, max: { x: 156, y: Y + 9, z: -94.6 } }, /* (a hoarding across the corner of the garden tower, and a shed behind the fourth) */ { min: { x: 137.8, y: Y, z: -170.5 }, max: { x: 138.3, y: Y + 3.2, z: -167.1 } }, { min: { x: 159, y: Y - .1, z: -237.3 }, max: { x: 163.9, y: Y + 2.95, z: -232.7 } }],
+  unpainted: [/* (the city's own balcony slabs and awnings, where the window cleaners' cradles hang now) */ ...CRADLES.map((c) => ({ min: { x: FRONT - 2.6, y: c.y - .6, z: c.z0 - 1.6 }, max: { x: FRONT + .6, y: c.y + 4.6, z: c.z1 + 1.6 } })), { min: { x: 133.5, y: Y - .6, z: -110.4 }, max: { x: 156, y: Y + 9, z: -94.6 } }, /* (a hoarding across the corner of the garden tower, and a shed behind the fourth) */ { min: { x: 137.8, y: Y, z: -170.5 }, max: { x: 138.3, y: Y + 3.2, z: -167.1 } }, { min: { x: 159, y: Y - .1, z: -237.3 }, max: { x: 163.9, y: Y + 2.95, z: -232.7 } }],
   covers: [{ min: { x: 126.4, y: Y - 1.15, z: -110 }, max: { x: 140, y: Y + 9.95, z: -95 } }, /* (not what stands east of x 154.5 and south of the first tower: the stair up the cliff to the Kite Roofs, down to its corbels and railings; nor what stands behind both towers, from x 162.9 and 164.3 on: the cliff homes' doors, windows and stairs) */ { min: { x: 126.4, y: Y - 1.15, z: -168.2 }, max: { x: 165.5, y: Y + 9.95, z: -110.1 } }, { min: { x: 126.4, y: Y - 1.15, z: -113 }, max: { x: 154.5, y: Y + 9.95, z: -107.9 } }, { min: { x: 132.8, y: Y + 9.8, z: -140.9 }, max: { x: 162.9, y: A.neck + .6, z: -110.27 } }, /* (its balconies) */ { min: { x: 161, y: Y + 9.8, z: -118 }, max: { x: 164.32, y: 396.2, z: -111.6 } }, { min: { x: 132.8, y: Y + 9.8, z: -113.5 }, max: { x: 154.5, y: A.top + .2, z: -107 } }, { min: { x: 132.8, y: 398, z: -140.9 }, max: { x: 165.5, y: A.top + .2, z: -107 } }, { min: { x: 135.6, y: Y + 9.8, z: -166.4 }, max: { x: 164.25, y: B.top, z: -140.2 } },
     { min: { x: 126.4, y: Y - 1.15, z: -238.6 }, max: { x: 138.6, y: Y + 9.95, z: -166.2 } }, { min: { x: 135.2, y: Y - 1.15, z: -200 }, max: { x: 163.6, y: 458.8, z: -166.3 } }, { min: { x: 135.2, y: Y - 1.15, z: -210.8 }, max: { x: 162, y: 390, z: -198 } },
     { min: { x: 135.2, y: Y - 1.15, z: -238.6 }, max: { x: 165.9, y: Y + 9.95, z: -207 } }, { min: { x: 135.2, y: 404.9, z: -238.6 }, max: { x: 165.9, y: 455, z: -206 } }],
