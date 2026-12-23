@@ -33,3 +33,7 @@ export const spot = (s: number, out: number, up = 0): V3 => [FRONT - out, FLOOR 
 export const boxAt = (s0: number, s1: number, y0: number, y1: number, out0: number, out1: number) => { const [x, y, z] = spot((s0 + s1) / 2, (out0 + out1) / 2, (y0 + y1) / 2); return { x, y, z, hx: Math.abs(out1 - out0) / 2, hy: (y1 - y0) / 2, hz: (s1 - s0) / 2 }; };
 /** the street's own frame in the city: turned by TURN about this */
 export const ORIGIN: readonly [number, number, number] = [FRONT, FLOOR, FROM];
+/** The small gate in the rail at the street's end, over the Hum stair down to the public way. `open`: only once the steps stand under it, in one commit with them */
+export const STEPS = { from: 43.45, to: 44.85, open: false } as const;
+/** the rail on the drop side, in lengths: `from`, `to` */
+export const RAILS = HALVES.flatMap((h): { from: number; to: number }[] => (h.to > STEPS.to ? [{ from: h.from, to: STEPS.from }, { from: STEPS.to, to: h.to }] : [{ from: h.from, to: h.to }]));

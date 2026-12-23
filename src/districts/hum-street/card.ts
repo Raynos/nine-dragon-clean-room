@@ -11,7 +11,8 @@
 //   Only here  rows that are live between yellow lines; nobody sleeps on this street, every front is open and at work
 //   Sound      one low note, a radio being tuned, a soldering iron, a fan with a bent blade
 import type { Card } from '../../zone/city/district';
-import { EDGE, END, FLOOR, FROM, FRONT, LANDING, spot } from './where';
+import { AWAY, over } from './bridge-where';
+import { EDGE, END, FLOOR, FROM, FRONT, STEPS, spot } from './where';
 
 const RAD = Math.PI / 180;
 /** `turn` as the city has it: 0 looks along +z, on towards the stair; 180 back to the bridge; 90 at the workshops; -90 over the drop */
@@ -19,20 +20,24 @@ const mark = (s: number, out: number, turn: number) => { const [x, y, z] = spot(
 /** The dark stair well of "Who's on the Stairs", inside the rock behind the umbrella shop: nothing of the city is in there, neither solid nor drawn (the rock's face ends at x 82).
  *  The story brings it and takes it away, and he comes in and goes out through the dark at `kiu-stair` */
 export const WELL = { min: { x: 82.3, y: 211, z: -170.8 }, max: { x: 86.1, y: 224, z: -163.6 } } as const;
+const [fx, fy, fz] = over(27, 0), FAR = { x: fx, y: fy, z: fz };
 export const card: Card = {
   id: 'hum-street', number: 6, name: 'Hum Street',
-  box: { min: { x: 65.5, y: FLOOR - 4, z: -171.5 }, max: { x: 87, y: FLOOR + 9, z: -110 } },
+  box: { min: { x: 20.5, y: FLOOR - 4, z: -171.5 }, max: { x: 87, y: FLOOR + 9, z: -110 } },
   // the city's plain decks, needles, struts and homes of this one rib. (The struts reach 6.92 m up, the needles of the rib above begin to count at 7.4)
   covers: [{ min: { x: 70.5, y: FLOOR - 2, z: -160.4 }, max: { x: 86, y: FLOOR + 7.1, z: -114 } }, /* the landing's plain slab; its pillar stays */ { min: { x: 65.9, y: FLOOR - .9, z: -170.9 }, max: { x: 81, y: FLOOR + .15, z: -163.6 } }],
   // The city has its own two short bridges since 878defec, to the landing and over the gap, right where the gratings lie: a porch and rails stood in the
   // middle of the way in. The gratings carry him, so these go. (A piece counts by the circle round it, so the boxes are larger than the bridges)
   gone: [{ min: { x: 72.7, y: FLOOR - .5, z: -165.4 }, max: { x: 76.6, y: FLOOR + 3.2, z: -159.3 } }, { min: { x: 73.3, y: FLOOR - .5, z: -161 }, max: { x: 75.7, y: FLOOR + .6, z: -158.4 } }, { min: { x: 70.9, y: FLOOR - .1, z: -136.1 }, max: { x: 76.9, y: FLOOR + 1.4, z: -129.9 } }],
   // where he may be: the landing with Auntie Kiu's roof, the grating, the rib up to under the next one, and the well
-  walk: [{ min: { x: 66, y: FLOOR - .2, z: -170.8 }, max: { x: 81, y: FLOOR + 9, z: -163.7 } }, { min: { x: FRONT - EDGE, y: FLOOR - .4, z: -164 }, max: { x: FRONT + .2, y: FLOOR + 6.8, z: FROM + END } }, WELL],
+  walk: [{ min: { x: 66, y: FLOOR - .2, z: -170.8 }, max: { x: 81, y: FLOOR + 9, z: -163.7 } }, { min: { x: FRONT - EDGE, y: FLOOR - .4, z: -164 }, max: { x: FRONT + .2, y: FLOOR + 6.8, z: FROM + END } }, WELL,
+    // (and the Gauge's bridge, as far as the arch in the tower)
+    { min: { x: 20.8, y: FLOOR - .4, z: -171 }, max: { x: 66.2, y: FLOOR + 9, z: -146.6 } }],
   // (the hall's door in the south is mission 5's, and shut)
-  // The bridge comes in at a slant (-67.6), but its shutter stands along the landing's edge, between the ends of the two railings: aslant it left a slot of .9 m
-  // (over it and on through a city that nobody has dressed: no district has that name, so it stays shut. The White Wards lie 116 m higher)
-  ways: [{ at: { x: 65.98, y: FLOOR + LANDING.up, z: FROM - 7.375 }, facing: -90 * RAD, wide: 5.3, high: 4, to: 'gauge-bridge' }],
+  // (at the bridge's far end, before the arch, and on through a city that nobody has dressed: no district has that name, so it stays shut. The White Wards lie 116 m higher)
+  ways: [{ at: FAR, facing: AWAY, wide: 4.84, high: 4, over: 4, to: 'gauge-bridge' },
+    // (the small gate in the rail at the street's end: down the Hum stair to the public way)
+    ...(STEPS.open ? [{ at: mark((STEPS.from + STEPS.to) / 2, EDGE - .1, 0).at, facing: -90 * RAD, wide: STEPS.to - STEPS.from, high: 2.4, to: 'hum-stair' }] : [])],
   open: true, stops: { stop: 'Hum Street' },
   spots: {
     /** where he gets up, and where he comes in by the map */ rise: mark(-7.4, 3.4, 0), stop: mark(-5.8, 4.6, 0), landing: mark(-7.4, 7.2, -90),

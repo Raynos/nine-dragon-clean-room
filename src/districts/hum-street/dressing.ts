@@ -9,7 +9,7 @@ import { LOOKS, sizeOf } from '../../look/things/all';
 import { BLACK, BRASS, CHINA, COLD, COPPER, DARK, ENAMEL, GREEN, GREY, INOX, IRON, LIVE, PLANK, RUBBER, RUST, WARM, WOOD, WORN_INOX, battery, between, bulb, can, coil, dial, dyed, edgeRail, fanHead, flatIron, houseMeter, leads, live, liveRow, motor, p, painted, pick, plain, radio, set, switchboard, tableLamp, trough, wire, work, workLamp, worn } from './made';
 import { END_STOPS, ends, grating } from './ends';
 import type { PrintName } from './prints';
-import { BAYS, EDGE, HALVES, LINK, NEEDLES, type Trade } from './where';
+import { BAYS, EDGE, HALVES, LINK, NEEDLES, RAILS, STEPS, type Trade } from './where';
 
 /** the workshops: how high they are, how deep, and where their counters end */
 const HIGH = 3.2, DEEP = 3.3, LIP = .06;
@@ -63,7 +63,9 @@ const BROKEN = (s: Shape, r: () => number): void => { const k = r(); if (k < .5)
 const SHOPS: Record<Trade, (b: Block, x0: number, x1: number, r: () => number) => void> = {
   // cells on charge, a row of red lamps, and acid jars
   battery(b, x0, x1, r) {
-    const s = b.walls; shelves(s, x0 + .1, x1 - .1, -1.55, [.55, 1.05, 1.55, 2.05], .42, .36, (i) => { battery(s, r); if (i % 2 === 0) live(s, [.09, .22, -.02]); if (i % 3 === 0) wire(s, [-.1, .25, .04], [.26, .25, .04], .06, .006, plain([.4, .03, .02]), 4); }, IRON); counter(s, x0 + .08, x1 - .5, GREEN, DARK, .9); s.at([x0 + .5, .9, -.25], 8, () => battery(s, r)); s.at([x0 + .95, .9, -.3], -12, () => battery(s, r)); dial(s, [x0 + .5, 2.55, -1.5], .13, .6, true); dial(s, [x0 + 1, 2.55, -1.5], .13, .4, true); trough(s, [(x0 + x1) / 2, 2.85, -.7], 1.1, 24, [.7, 1, .82]);
+    const s = b.walls; shelves(s, x0 + .1, x1 - .1, -1.55, [.55, 1.05, 1.55, 2.05], .42, .36, (i) => { battery(s, r); if (i % 2 === 0) live(s, [.09, .22, -.02]); if (i % 3 === 0) wire(s, [-.1, .25, .04], [.26, .25, .04], .06, .006, plain([.4, .03, .02]), 4); }, IRON); counter(s, x0 + .08, x1 - .5, GREEN, DARK, .9); s.at([x0 + .5, .9, -.25], 8, () => battery(s, r)); s.at([x0 + .95, .9, -.3], -12, () => battery(s, r));
+    // what one sees first of the whole street, from the landing: reels of wire, a small motor taken apart, pliers and a driver
+    const q = dice(66); coil(s, [x0 + .22, .905, -.2], .085, COPPER); coil(s, [x0 + 1.25, .905, -.22], .1, RUBBER); s.at([x0 + 1.24, .97, -.2], 40, () => motor(s, q, .085, true)); s.at([x0 + .72, .905, -.1], 25, () => { s.box([-.09, 0, -.008], [.03, .014, .008], INOX); s.box([.03, 0, -.014], [.12, .024, .014], plain([.45, .06, .03], { wet: .7 }), { bevel: .005 }); }); dial(s, [x0 + .5, 2.55, -1.5], .13, .6, true); dial(s, [x0 + 1, 2.55, -1.5], .13, .4, true); trough(s, [(x0 + x1) / 2, 2.85, -.7], 1.1, 24, [.7, 1, .82]);
   },
   // the repair counter: radios to the ceiling, one of them always between two stations
   radio(b, x0, x1, r) {
@@ -172,14 +174,21 @@ function cables(b: Block): void {
 // ---- the railing's side
 
 /** lamps on posts, what is under repair, what waits to be fetched. The middle 2.4 m stay free */
+/** the leaf in the rail: chained while nothing stands under it, and folded back along the rail once the steps do */
+function stepsGate(s: Shape): void {
+  const wide = STEPS.to - STEPS.from - .06; s.at([STEPS.from + .03, 0, EDGE - .06], STEPS.open ? 172 : 0, () => {
+    for (const y of [.12, .6, 1.08]) s.tube([[0, y, 0], [wide, y, 0]], .02, RUST, 6); for (const x of [0, wide]) s.tube([[x, .12, 0], [x, 1.08, 0]], .024, RUST, 6); for (let x = .14; x < wide - .05; x += .14) s.tube([[x, .12, 0], [x, 1.08, 0]], .008, IRON, 4);
+    if (!STEPS.open) { s.tube([[wide - .06, .72, -.04], [wide + .05, .66, -.07], [wide + .06, .58, 0], [wide - .05, .6, .04], [wide - .06, .72, -.04]], .012, INOX, 5); s.box([wide - .035, .5, -.085], [wide + .025, .58, -.055], BRASS, { bevel: .005 }); }
+  });
+}
 function railing(b: Block): void {
-  const s = b.walls, r = dice(4242); for (const h of HALVES) s.at([h.from, 0, EDGE - .06], 0, () => edgeRail(s, h.to - h.from, h.from ? 4 : 1));
+  const s = b.walls, r = dice(4242); for (const [i, h] of RAILS.entries()) s.at([h.from, 0, EDGE - .06], 0, () => edgeRail(s, h.to - h.from, [1, 4, 6][i]!)); stepsGate(s);
   for (const x of [4.6, 13.2, 22.4, 32.4, 41.2]) { s.tube([[x, 0, EDGE - .1], [x, 3.1, EDGE - .1], [x, 3.3, EDGE - .25], [x, 3.32, EDGE - .8]], .03, IRON, 7); workLamp(s, [x, 3.34, EDGE - .8], .3, { power: 30, reach: 7.5, q: .23, colour: x === 22.4 ? COLD : WARM }); s.box([x - .09, 1.35, EDGE - .2], [x + .09, 1.65, EDGE - .06], GREY, { bevel: .01 }); }
   for (const x of [21.6, 42.6]) { s.at([x, 0, 3.25], 180, () => leads(s, 4.86, 1)); for (const [a, c] of [[[x - .72, 2.78], [x + .72, 2.78]], [[x - .72, 2.78], [x - .72, 3.6]], [[x + .72, 2.78], [x + .72, 3.6]]] as const) s.box([Math.min(a[0], c[0]) - .03, .005, Math.min(a[1], c[1]) - .03], [Math.max(a[0], c[0]) + .03, .012, Math.max(a[1], c[1]) + .03], p('concrete-plain', [2, 1.35, .16], { grime: .5 }), { skip: 'y' }); }
   // heaps that wait: sets nobody fetched, motors, cartons of parts
   for (const [x0, n] of [[6.6, 5], [16.2, 4], [36, 6]] as const) for (let i = 0; i < n; i++) s.at([x0 + (i % 3) * .5 + r() * .08, Math.floor(i / 3) * .42, 3.32], between(r, 160, 200), () => { if (i % 3 === 1) set(s, r, .5, false); else if (i < 3) { s.box([-.21, 0, -.17], [.21, .4, .17], dyed([.24, .16, .09], { grime: .8 }), { bevel: .008 }); if (n < 6) s.at([0, .4, 0], 20, () => BROKEN(s, r)); } else BROKEN(s, r); });
   thing(s, 'oil drum', [10.6, 0, 3.3], 0, 5); thing(s, 'plastic stool', [11.3, 0, 3.2], 20, 6); thing(s, 'tool rack', [30, 0, 3.42], 180, 7); thing(s, 'mender’s bench', [33.9, 0, 3.24], 180, 8); s.at([33.9, .85, 3.24], 180, () => { motor(s, r, .15, true); s.at([.5, 0, 0], 0, () => work(s, r, .5, 0, 0)); }); thing(s, 'wooden stool', [34.6, 0, 2.95], 10, 9); thing(s, 'bottle crate', [19, 0, 3.35], 90, 3); thing(s, 'plastic stool', [18.2, 0, 3.2], 0, 8); thing(s, 'plastic stool', [17.9, 0, 3.4], 40, 2);
-  for (const [x, h, seed] of [[8.9, .6, 4], [9.4, .45, 7], [24.2, .7, 5], [24.6, .5, 9], [39.2, .6, 12], [44.5, .75, 6], [44.9, .5, 3]] as const) b.draw('pot', [x, 0, 3.38], seed * 50, { seed, high: h }); for (const [x, y, seed] of [[15, 1.1, 4], [38.6, 1.1, 8]] as const) b.draw('climber', [x, y, EDGE], 0, { seed, wide: 2.4, high: 1.6 });
+  for (const [x, h, seed] of [[8.9, .6, 4], [9.4, .45, 7], [24.2, .7, 5], [24.6, .5, 9], [39.2, .6, 12], [41.55, .75, 6], [45.08, .4, 3]] as const) b.draw('pot', [x, 0, 3.38], seed * 50, { seed, high: h }); for (const [x, y, seed] of [[15, 1.1, 4], [38.6, 1.1, 8]] as const) b.draw('climber', [x, y, EDGE], 0, { seed, wide: 2.4, high: 1.6 });
   // the way in from the bridge: a steel frame with the bolt of light over it
   for (const z of [.02, EDGE - .06]) s.box([.25, 0, z - .08], [.45, 5.3, z + .08], RUST, { bevel: .015 }); for (const y of [3.55, 5.24]) s.box([.27, y, 0], [.43, y + .12, EDGE], RUST, { bevel: .01 }); s.lamp({ at: [-.5, 4.3, 1.9], colour: [.5, .8, 1], power: 26, reach: 8, kind: 'sign' }); s.lamp({ at: [1.2, 4.3, 1.9], colour: [.6, .82, 1], power: 18, reach: 7, kind: 'sign' }); s.lamp({ at: [12.5, 4, .9], colour: [1, .5, .8], power: 16, reach: 6, kind: 'sign' });
 }
@@ -188,7 +197,7 @@ export function street(b: Block, wet: Shape): void { deck(b, wet); workshops(b);
 
 /** what stands in a walker's way: from, to, up to, out from, out to */
 export const STOPS: readonly (readonly [x0: number, x1: number, high: number, z0: number, z1: number])[] = [
-  ...HALVES.map((h) => [h.from, h.to, HIGH, -1, LIP] as const), ...HALVES.map((h) => [h.from, h.to, 1.12, EDGE - .1, EDGE] as const), [LINK.from, LINK.to, 1.12, LINK.near - .05, LINK.near + .02], [LINK.from, LINK.to, 1.12, LINK.far - .02, LINK.far + .05], [LINK.from - .05, LINK.from, 1.12, LINK.far, EDGE], [LINK.to, LINK.to + .05, 1.12, LINK.far, EDGE],
+  ...HALVES.map((h) => [h.from, h.to, HIGH, -1, LIP] as const), ...RAILS.map((h) => [h.from, h.to, 1.12, EDGE - .1, EDGE] as const), ...(STEPS.open ? [] : [[STEPS.from, STEPS.to, 1.12, EDGE - .1, EDGE] as const]), [LINK.from, LINK.to, 1.12, LINK.near - .05, LINK.near + .02], [LINK.from, LINK.to, 1.12, LINK.far - .02, LINK.far + .05], [LINK.from - .05, LINK.from, 1.12, LINK.far, EDGE], [LINK.to, LINK.to + .05, 1.12, LINK.far, EDGE],
   [21.1, 22.1, 1.12, 2.9, 3.6], [42.1, 43.1, 1.12, 2.9, 3.6], [6.35, 7.9, .85, 3.05, 3.6], [15.95, 17.5, .85, 3.05, 3.6], [35.75, 37.3, .85, 3.05, 3.6], [10.3, 10.9, .9, 3, 3.6], [29.4, 30.6, 1.9, 3.15, 3.65], [33.1, 34.7, .85, 2.88, 3.6], [.22, .48, 5.3, -.08, .1], [.22, .48, 5.3, EDGE - .16, EDGE],
   ...END_STOPS,
 ];
