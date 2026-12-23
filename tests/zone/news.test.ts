@@ -1,0 +1,35 @@
+// What people in the city say as he goes by (src/zone/open/news.ts): a deed is heard where he did it, never in a fight, a talk or beside another event, and only from
+// somebody who is seen; a mission he played elsewhere is told once he is back.
+import { afterEach, expect, it } from 'vitest';
+import type { Live } from '../../src/crowd/view';
+import type { Zone } from '../../src/zone/open';
+import part from '../../src/zone/open/news';
+import newsPart from '../../src/zone/parts/news';
+import { street } from '../../src/zone/people';
+import { City, Visit } from '../../src/zone/visit';
+import { EVERY } from '../../src/zone/city/district';
+
+const box = EVERY.find((c) => c.id === 'west-market')!.box, HIM = { x: (box.min.x + box.max.x) / 2, y: box.min.y + 1, z: (box.min.z + box.max.z) / 2 };
+afterEach(() => { Object.assign(street, { event: null, mouths: null, speaks: null }); });
+const who = (id: string, dx: number): Live => ({ who: { id, kind: 'man' }, pos: { x: HIM.x + dx, y: HIM.y, z: HIM.z }, idle: true, act: null, seat: 0 }) as unknown as Live;
+async function city(visit = new Visit(new City(null), null)) {
+  const said: string[] = [], hushed: number[] = [], o = { calm: true, place: 'city', visit, clock: visit.city.clock, missions: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'], soon() {}, game: { hero: { pos: { ...HIM } }, saying: null as string | null, line: null as string | null }, fight: { seesAt: (_: unknown): boolean => true }, mmo: { banner: false, spoken: null as { id: string; text: string } | null }, voice: { busy: false, say: (t: string) => { said.push(t); return Promise.resolve(0); }, hush: () => hushed.push(1) } };
+  street.mouths = () => [who('far', 30), who('near', 4), who('near too', -4)]; const run = (await part.begin(o as unknown as Zone))!, heard: string[] = [];
+  /** s of play; what was said in them */
+  const plays = (secs: number): string[] => { heard.length = 0; let was = o.mmo.spoken; for (let i = 0; i < secs * 60; i++) { visit.city.clock.tick(1 / 60); run.tick!(1 / 60); if (o.mmo.spoken && o.mmo.spoken !== was) heard.push(`${o.mmo.spoken.id}: ${o.mmo.spoken.text}`); was = o.mmo.spoken; } return [...heard]; };
+  return { o, visit, run, plays, said, hushed };
+}
+it('nobody has heard of him; then he clears a corner, and whoever stands near says so, one at a time', async () => {
+  const { visit, plays } = await city(); expect(plays(60)).toEqual([]); visit.beatCamp('west-market.stools'); const all = plays(100);
+  expect(all.length).toBeGreaterThanOrEqual(3); expect(new Set(all).size).toBe(all.length); expect(all).toContainEqual(expect.stringContaining('You can walk through there now. I did. Twice.')); expect(all.every((x) => x.startsWith('near'))).toBe(true); expect(visit.file.mine.get(newsPart).deeds[0]).toMatchObject({ id: 'camp', from: 'west-market' });
+});
+it.each([['a fight', (c: Awaited<ReturnType<typeof city>>) => { c.o.calm = false; }], ['a caption', (c) => { c.o.game.saying = 'm2/station.forty'; }], ['a big word over the picture', (c) => { c.o.mmo.banner = true; }], ['somebody who speaks of a side story', (c) => { c.o.voice.busy = true; }], ['a talk', (c) => { c.o.game.line = 'x'; }], ['a quarrel', () => { street.event = 'quarrel'; }], ['whoever is not seen', (c) => { c.o.fight.seesAt = () => false; }]] as [string, (c: Awaited<ReturnType<typeof city>>) => void][])('silent beside %s', async (_, what) => {
+  const c = await city(); c.visit.beatCamp('x'); what(c); expect(c.plays(60)).toEqual([]);
+});
+it('breaks off when a fight begins, and leaves nothing behind when he goes', async () => {
+  const c = await city(); c.visit.beatCamp('x'); for (let i = 0; i < 60 && !c.o.mmo.spoken; i++) c.plays(1); expect(c.o.mmo.spoken).not.toBeNull(); expect(street.speaks?.id).toMatch(/^near/); c.o.calm = false; c.plays(0.1); expect(c.o.mmo.spoken).toBeNull(); expect(street.speaks).toBeNull(); expect(c.visit.file.mine.get(newsPart).said, 'cut off: it may be said again').toEqual({}); c.run.end!();
+});
+it('a mission he has played meanwhile is told when he is back, with its voices, and then what comes before the next', async () => {
+  const visit = new Visit(new City(null), null), done = new Set(['m1', 'm2', 'm3', 'm4', 'm5']); visit.quests.done = (id) => done.has(id); (await city(visit)).run.end!(); done.add('m6'); const c = await city(visit), all = c.plays(240);
+  expect(visit.file.mine.get(newsPart).deeds.at(-1)).toMatchObject({ id: 'm6', from: 'west-market' }); expect(c.said.some((x) => x.startsWith('m6/street-after.'))).toBe(true); expect(c.said.some((x) => x.startsWith('m7/street-before.'))).toBe(true); expect(all.length).toBe(c.said.length);
+});

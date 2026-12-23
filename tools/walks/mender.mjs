@@ -1,6 +1,6 @@
 // The radio mender's room on the tea lodging in West Market (src/districts/west-market/room.ts), as long as it is boarded up: from the road up by the iron, in by the
 // door, the box in the corner, the set on the desk, out by the window, in by the hatch and out by the door. All by keys.
-export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['west-market'], reads = [['src/districts/west-market/where.ts', 'SHUT: boolean = true', 'SHUT: boolean = false']];
+export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['west-market'];
 const KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
 /** by keys to that place, as the lens stands; `jump`: he leaps so many m on */
 const goes = async (w, x, z, { near = 0.35, secs = 7, jump = Infinity } = {}) => {

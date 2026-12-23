@@ -28,17 +28,19 @@ function deeds(k: Kept): Map<string, readonly [fact: string, what?: string]> {
   return m;
 }
 export class Watch {
-  private had: Set<string>; private wait = 0;
+  private had: Set<string>; private wait = 0; private readonly save: NewsSave;
+  private keeps(all: ReadonlySet<string>): void { this.save.had = [...all]; }
   constructor(private readonly kept: Kept, private readonly news: News, save: NewsSave, clock: Pick<Clock, 'now'>, place: string) {
-    const now = deeds(kept); this.had = new Set(now.keys());
+    const now = deeds(kept); this.had = new Set(save.had ?? now.keys());
     // a save from before there was news: all he had done by then has long gone round
-    if (save.since === null) { for (const [id, what] of now.values()) if (FACTS.has(id)) news.tell(id, place, what, clock.now - N.all); save.since = clock.now; }
+    if (save.since === null) { for (const [id, what] of now.values()) if (FACTS.has(id)) news.tell(id, place, what, clock.now - N.all); save.since = clock.now; this.had = new Set(now.keys()); }
+    this.save = save; this.keeps(this.had);
   }
-  /** once a tick; `place`: the district he is in */
-  tick(dt: number, place: string): void {
-    if ((this.wait -= dt) > 0) return; this.wait = 0.5;
-    const now = deeds(this.kept); for (const [key, [id, what]] of now) if (!this.had.has(key) && FACTS.has(id)) this.news.tell(id, place, what);
-    this.had = new Set(now.keys());
+  /** once a tick; `place`: the district he is in. True: there is something new to tell */
+  tick(dt: number, place: string): boolean {
+    if ((this.wait -= dt) > 0) return false; this.wait = 0.5;
+    let news = false; const now = deeds(this.kept); for (const [key, [id, what]] of now) if (!this.had.has(key)) { news = true; if (FACTS.has(id)) this.news.tell(id, place, what); }
+    if (news || now.size !== this.had.size) { this.had = new Set(now.keys()); this.keeps(this.had); } return news;
   }
 }
 /** What happens in a home, told to the district it lies in. What the girl whispers is told to nobody */

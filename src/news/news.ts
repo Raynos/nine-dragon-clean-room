@@ -12,8 +12,9 @@ import type { Clock } from '../zone/clock';
 import { MOST, type Deed, type NewsSave } from '../zone/parts/news';
 import type { When } from '../zone/when';
 
+export interface Said { text: string; han?: string; /** its take, by the script's name: mission/scene.line */ voice?: string }
 /** one thing to say; more lines than one are an exchange between people who stand together */
-export interface Talk { key: string; lines: readonly { text: string; han?: string }[]; /** only where it happened */ here: boolean; if?: When }
+export interface Talk { key: string; lines: readonly Said[]; /** only where it happened */ here: boolean; if?: When }
 export interface Fact { id: string; /** what he did */ about: string; talks: readonly Talk[]; /** a mission: people stop talking of it some missions later */ mission?: number }
 /** [value, what it is] */
 export const N = Object.fromEntries(Object.entries(data.guesses.all).map(([k, v]) => [k, (v as [number, string])[0]])) as { readonly [K in keyof typeof data.guesses.all]: number };
@@ -22,24 +23,27 @@ const names = import.meta.glob<string>('../../story/quests/m*.json', { eager: tr
 const books = import.meta.glob<LinesData>('../../story/lines/m*.json', { eager: true, import: 'default' });
 interface Told { /** said by people anywhere */ away: readonly (string | readonly string[])[]; /** only where it happened */ here: readonly (string | readonly string[])[] }
 interface Own { about: string; says: readonly { text: string; here?: boolean }[] }
-/** the words after a mission are the mission's own: story/lines, scene street-after */
-function mission(id: string, t: Told): Fact {
-  const scene = Object.values(books).find((b) => b.quest === id)?.scenes.find((s) => s.id === 'street-after');
+/** the words before and after a mission are the mission's own: story/lines, scenes street-before and street-after */
+function mission(id: string, t: Told, of = 'street-after'): Fact {
+  const scene = Object.values(books).find((b) => b.quest === id)?.scenes.find((s) => s.id === of), own = of === 'street-after' ? id : `${id} ${of}`;
   const talk = (ids: string | readonly string[], here: boolean): Talk => {
     const all = (typeof ids === 'string' ? [ids] : ids).map((l) => { const x = scene?.lines.find((s) => 'who' in s && s.id === l) as Outside | undefined; if (!x) throw new Error(`${id} has no street line "${l}"`); return x; });
-    return { key: `${id}.${all[0].id}`, lines: all.map(({ text, han }) => ({ text, ...(han && { han }) })), here, ...(all[0].if && { if: all[0].if }) };
+    return { key: `${own}.${all[0].id}`, lines: all.map(({ id: l, text, han }) => ({ text, voice: `${id}/${of}.${l}`, ...(han && { han }) })), here, ...(all[0].if && { if: all[0].if }) };
   };
-  return { id, about: `played ${names[`../../story/quests/${id}.json`]} to its end`, mission: Number(id.slice(1)), talks: [...t.away.map((l) => talk(l, false)), ...t.here.map((l) => talk(l, true))] };
+  return { id: own, about: `played ${names[`../../story/quests/${id}.json`]} to its end`, mission: Number(id.slice(1)), talks: [...t.away.map((l) => talk(l, false)), ...t.here.map((l) => talk(l, true))] };
 }
 export const FACTS: ReadonlyMap<string, Fact> = new Map([
   ...Object.entries(data.missions as Record<string, Told>).map(([id, t]) => [id, mission(id, t)] as const),
   ...Object.entries(data.deeds as Record<string, Own>).map(([id, d]) => [id, { id, about: d.about, talks: d.says.map((s, i) => ({ key: `${id}.${i}`, lines: [{ text: s.text }], here: !!s.here })) }] as const),
 ]);
 
+/** what is said before a mission, of whose beginning no street hears (before.ts), by the mission */
+export const BEFORE: ReadonlyMap<string, Fact> = new Map(Object.entries(data.before as Record<string, Told['away']>).map(([id, away]) => [id, { ...mission(id, { away, here: [] }, 'street-before'), about: `is on his way to ${names[`../../story/quests/${id}.json`]}` }]));
+
 export interface Heard { deed: Deed; fact: Fact; /** when they heard of it there */ since: number }
 export class News {
   /** `near`: the districts next to each. `holds`: is a condition of the story met? */
-  constructor(private readonly save: NewsSave, private readonly near: Readonly<Record<string, readonly string[]>>, private readonly clock: Pick<Clock, 'now'>, private readonly holds: (w: When) => boolean = () => true) {}
+  constructor(private readonly save: NewsSave, private readonly near: Readonly<Record<string, readonly string[]>>, private readonly clock: Pick<Clock, 'now'>, private readonly holds: (w: When) => boolean = () => true, /** the mission before which they have something to say now */ private readonly soon: () => string | null = () => null) {}
   /** how many districts on: 0 the same, 1 next door, 2 any other */
   steps(from: string, to: string): 0 | 1 | 2 { return from === to ? 0 : this.near[from]?.includes(to) || this.near[to]?.includes(from) ? 1 : 2; }
   /** when they hear of it there */
@@ -58,9 +62,14 @@ export class News {
     const said = this.save.said[t.key], now = this.clock.now;
     return (said === undefined || now - said >= N.again || said > now) && (!t.here || h.deed.from === place) && (!!h.deed.what || !t.lines.some((l) => l.text.includes('{what}'))) && (!t.if || this.holds(t.if));
   }
+  /** it was broken off: somebody may begin it again */
+  unsaid(key: string): void { delete this.save.said[key]; }
   /** Something to say there: about the newest things most of the time. `dice`: 0 to 1 */
-  pick(place: string, dice = hash2(Math.floor(this.clock.now * 10), 4409)): { fact: Fact; key: string; lines: { text: string; han?: string }[] } | null {
+  pick(place: string, dice = hash2(Math.floor(this.clock.now * 10), 4409)): { fact: Fact; key: string; lines: Said[] } | null {
     const { said } = this.save, now = this.clock.now, open = this.known(place).map((h) => ({ h, talks: h.fact.talks.filter((t) => this.free(h, t, place)) })).filter((x) => x.talks.length).slice(0, 3);
+    // (what is about to happen comes in between, in the order it is written, and by itself where nobody has heard of him)
+    const next = BEFORE.get(this.soon() ?? ''), about = next && { deed: { id: next.id, at: now, from: place }, fact: next, since: now }, first = about && next.talks.find((t) => this.free(about, t, place));
+    if (first && (!open.length || (dice * 13) % 1 < 0.4)) { said[first.key] = now; return { fact: next!, key: first.key, lines: [...first.lines] }; }
     if (!open.length) return null;
     // (the newest half of the time, then the one before it)
     const { h, talks } = open[Math.min(open.length - 1, dice < 0.5 ? 0 : dice < 0.8 ? 1 : 2)], t = talks[Math.floor(dice * 997) % talks.length];

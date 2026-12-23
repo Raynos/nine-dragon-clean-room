@@ -36,11 +36,20 @@ export function mayName(all: readonly Hung[]): boolean[] {
 
 export class Signs {
   readonly root = h('div', 'mmo-signs'); private readonly all = new Map<string, Sign>(); private readonly v = new Vector3();
-  clear(): void { for (const s of this.all.values()) s.el.remove(); this.all.clear(); }
+  /** what a passer-by says, over their head */ private readonly line = h('div', 'mmo-spoken'); private words = ''; private wide = 0;
+  constructor() { this.line.setAttribute('role', 'status'); this.root.append(this.line); }
+  clear(): void { this.line.classList.remove('on'); for (const s of this.all.values()) s.el.remove(); this.all.clear(); }
+  private speaks({ camera, fight }: Seen, { spoken: s }: Mmo): void {
+    const { line, v } = this, is = s ? `${s.id} ${s.text}` : ''; if (s && !fight.fighting) v.set(s.at.x, s.at.y + s.over, s.at.z).project(camera);
+    const on = !!s && !fight.fighting && v.z < 1 && v.z > -1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1.1; line.classList.toggle('on', on); if (!s || !on) return;
+    if (is !== this.words) { this.words = is; const p = h('p'), han = h('b'); p.textContent = s.text; han.textContent = s.han ?? ''; han.lang = 'zh-Hant'; line.replaceChildren(...(s.han ? [han, p] : [p])); this.wide = line.offsetWidth / 2 + 10; }
+    // (whole in the picture, whoever says it at its edge)
+    const head = (v.x * 0.5 + 0.5) * innerWidth, x = Math.max(this.wide, Math.min(innerWidth - this.wide, head)), y = Math.max(line.offsetHeight + 8, (0.5 - v.y * 0.5) * innerHeight - 8), most = this.wide - 28; line.style.setProperty('--tail', `${Math.max(-most, Math.min(most, head - x)).toFixed(0)}px`); line.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+  }
   draw(dt: number, g: Seen, mmo: Mmo, covered: (x: number, low: number, half: number, tall: number) => boolean): void {
-    const { hero, camera, fight } = g, far = (m: Mark): number => Math.hypot(m.at.x - hero.pos.x, m.at.y - hero.pos.y, m.at.z - hero.pos.z);
+    this.speaks(g, mmo); const { hero, camera, fight } = g, far = (m: Mark): number => Math.hypot(m.at.x - hero.pos.x, m.at.y - hero.pos.y, m.at.z - hero.pos.z);
     // (while he fights only who has something to do with it: the rest is in the way of the blows)
-    const now = fight.fighting ? [] : [...mmo.named, ...mmo.pins].filter((m) => m.over !== null && !m.done && (ART[m.kind] || WORD[m.kind] || m.kind === 'friend') && (m.kind !== 'giver' || m.quest !== 'done') && far(m) < (m.kind === 'door' ? NAMED : FAR)).sort((a, b) => far(a) - far(b)).slice(0, MOST), keep = new Set(now.map((m) => m.id));
+    const now = fight.fighting ? [] : [...mmo.named, ...mmo.pins].filter((m) => m.over !== null && !m.done && m.id !== `name ${mmo.spoken?.id ?? ''}` && (ART[m.kind] || WORD[m.kind] || m.kind === 'friend') && (m.kind !== 'giver' || m.quest !== 'done') && far(m) < (m.kind === 'door' ? NAMED : FAR)).sort((a, b) => far(a) - far(b)).slice(0, MOST), keep = new Set(now.map((m) => m.id));
     for (const [id, s] of this.all) if (!keep.has(id)) { s.el.remove(); this.all.delete(id); }
     const hung: (Hung & { s: Sign })[] = [];
     for (const m of now) {

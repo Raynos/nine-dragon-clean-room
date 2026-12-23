@@ -163,6 +163,10 @@ export class Words {
   told(text: string): void { for (const [id, s] of this.scenes) for (const l of s.lines) if (isSaid(l) && l.text === text) this.heardAt(id, l.id); }
   /** Something has happened. Said a moment before its scene is entered, it waits for it */
   cue(name: string): void { if (this.on && has(this.scene(this.on.id), name)) this.on.captions.cue(name); else this.early.set(name, EARLY); }
+  /** has the street something of that scene left to say? */
+  tells(id: string): boolean { return new Street(this.scene(id), this.had.get(id), this.o.known).left > 0; }
+  /** somebody says something as he goes by */
+  get passing(): boolean { return !!this.shown; }
   street(id: string | null): void {
     if (this.people?.id === id) return;
     if (this.shown && !this.talking) this.o.voices?.stop();

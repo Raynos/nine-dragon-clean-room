@@ -103,6 +103,8 @@ export class Mmo {
   buff(who: string, buffs: readonly Buff[]): void { if (buffs.length) this.felt.set(who, buffs); else this.felt.delete(who); }
   log(who: string, quests: readonly Quest[]): void { if (quests.length) this.logged.set(who, quests); else this.logged.delete(who); }
   /** everybody's together, for whoever draws them */
+  /** what somebody in the street says to him, over whoever says it (zone/open/news.ts) */ spoken: { /** a resident's */ id: string; at: Vec; /** m */ over: number; text: string; han?: string } | null = null;
+  /** big words stand over the picture (a contract, a place, a level): written by the screen that shows them (hud/hud.ts) */ banner = false;
   /** people with a name, while he is near them: it stands over them, and no map shows them (zone/open/people.ts) */ named: readonly Mark[] = [];
   get pins(): readonly Mark[] { return this.pinned.size ? [...this.marks, ...[...this.pinned.values()].flat()] : this.marks; }
   get has(): readonly Buff[] { return this.felt.size ? [...this.buffs, ...[...this.felt.values()].flat()] : this.buffs; }
