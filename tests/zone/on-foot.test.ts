@@ -5,7 +5,7 @@ import { expect, it } from 'vitest';
 import { CARDS } from '../../src/zone/city/district';
 import { doors, long, road } from '../../src/zone/city/road';
 
-const OWED: readonly string[] = ['cloud-gardens', 'drowned-market', 'engine-row', 'kite-roofs', 'market-bank', 'sparrow-town', 'sparrow-town-below', 'sparrow-town-steps'];
+const OWED: readonly string[] = ['engine-row'];
 const open = CARDS.filter((c) => c.open), gates = doors(CARDS, () => false), spot = (id: string, name: string) => CARDS.find((c) => c.id === id)!.spots[name]!.at;
 it('from the square he can walk to every open district that isn\'t owed', () => {
   const seen = new Set(['dragon-gate']), todo = [...seen]; while (todo.length) for (const { to } of gates.get(todo.pop()!) ?? []) if (!seen.has(to)) { seen.add(to); todo.push(to); }

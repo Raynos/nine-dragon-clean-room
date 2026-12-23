@@ -17,5 +17,5 @@ export const card: Card = {
   unpainted: [{ min: { x: 140.4, y: 176.3, z: 27.4 }, max: { x: 141, y: 176.9, z: 28 } }],
   ways: [{ at: { x: HEAD.x, y: HEAD.y, z: HEAD.z }, facing: HEAD.facing, wide: HEAD.wide, high: 2.6, to: 'red-door' }, { at: { x: FOOT.x, y: FOOT.y, z: FOOT.z }, facing: FOOT.facing, wide: FOOT.wide, high: 3.4, to: 'drowned-market' }],
   spots: { /** where he gets up after he was beaten */ rise: spot(125.4, FOOT.y, 42.1, 130), middle: spot(120.8, MIDDLE, 36.8, 60), head: spot(136.3, UPPER.streets.at(-1)! + 2 * UPPER.storey, 23, 120) },
-  stops: {},
+  open: true, stops: {},
 };
