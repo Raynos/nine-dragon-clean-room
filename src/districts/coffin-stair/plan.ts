@@ -8,6 +8,8 @@ import told from './stair.json';
 const HIGH = 1.1, HOLDS = 4.6;
 export type Bar = readonly [number, number, number, number, number, number, number, number]; type Flat = readonly [number, number];
 export const STREETS = [180, 197.5, 215, 232.5, 250] as const, STOREY = 17.5 / 3;
+/** the end of its street at 180, where the lane to the stair street behind the temple begins (../hatless-street) */
+export const BEHIND = { x: -129.65, y: 180, z: -31.05, facing: -Math.PI / 4, wide: 4.6 } as const;
 /** the gates: on the ledge beside the stair from Coffin Row, at The Well's deck, and at Kitchen Line's railing. They stand where the neighbours have theirs, and look the other way */
 export const FOOT = { x: -121.65, y: 180, z: -38.95, facing: Math.PI * 3 / 4, wide: 4.7 } as const, DECK = { x: -140.2, y: 211, z: -25.8, facing: -65.3 * Math.PI / 180, wide: 4.8 } as const, HEAD = { x: -137.8, y: 250.1, z: -42.4, facing: .79 + Math.PI, wide: 7 } as const;
 
@@ -18,7 +20,7 @@ const NORTH = [-120.05, -37.2, -123.45, -40.6] as const, SOUTH = [-127.95, -29.3
 const WEST = [-134.7, -37.4, -138.75, -41.45] as const, EAST = [-132.45, -39.2, -136.7, -43.45] as const, PASSAGE = [-134.6, -39.3] as const;
 /** a landing over the gorge, half way along */ const LANDING = [-125.3, -37.3] as const;
 /** each railing of ours, and a place on his side of it */
-const MORE: readonly (readonly [Bar, Flat])[] = [...STREETS.slice(1).map((y) => [bar(y, NORTH), MID] as const), ...STREETS.filter((y) => y !== 215).map((y) => [bar(y, SOUTH), MID] as const), [bar(HEAD.y - .1, WEST), PASSAGE], [bar(HEAD.y - .1, EAST), PASSAGE],
+const MORE: readonly (readonly [Bar, Flat])[] = [...STREETS.slice(1).map((y) => [bar(y, NORTH), MID] as const), ...STREETS.filter((y) => y !== 215 && y !== 180).map((y) => [bar(y, SOUTH), MID] as const), [bar(HEAD.y - .1, WEST), PASSAGE], [bar(HEAD.y - .1, EAST), PASSAGE],
   /* and from there to the end of Kitchen Line's gate: the rock beside the passage has no railing further on */ [bar(HEAD.y - .1, [-136.75, -43.5, -134.2, -46.05]), [-138.5, -46]]];
 const all = told as unknown as Flights;
 /** the stair as it is drawn: the city's pieces and these */
