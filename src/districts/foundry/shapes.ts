@@ -76,7 +76,8 @@ function cooling(s: Shape): void {
     s.lamp({ at: [0, 1, 0], colour: [1, .26, .06], power: 58, reach: 12, kind: 'lamp' });
   }));
 }
-/** the railing over the river, at the bend */
+/** the railing over the river, at the bend. Above it, unseen, it holds whoever jumps at it: behind it is a ledge of rock where he would be stuck */
+const HOLDS = 9;
 const EDGE = steps(OPEN.from - 3.6, OPEN.to + 1.2, 3.6);
 
 /** a wall of tin between two workshops that stand next to each other: nobody gets behind them, and nobody sees through */
@@ -93,7 +94,7 @@ export function solidsOf(): Flat[] {
   out.push(flat(TAP.s, TAP.q, .1, .1, 0, 1));
   out.push(...hallSolids(), ...GAPS.map((g) => ({ x: g.x, y: FLOOR + g.high / 2, z: g.z, hx: g.half, hy: g.high / 2, hz: .1, yaw: g.turn * Math.PI / 180 })));
   for (const [u, k, turn] of COOLING) { const b = flat(u, k, 1.25, 1.05, 0, .27); out.push({ ...b, yaw: b.yaw + turn * Math.PI / 180 }); }
-  for (let i = 1; i < EDGE.length; i++) { const [ax, , az] = spot(EDGE[i - 1]!, OPEN.q), [bx, , bz] = spot(EDGE[i]!, OPEN.q); out.push({ x: (ax + bx) / 2, y: FLOOR + .57, z: (az + bz) / 2, hx: .06, hy: .57, hz: Math.hypot(bx - ax, bz - az) / 2 + .1, yaw: Math.atan2(bx - ax, bz - az) }); }
+  for (let i = 1; i < EDGE.length; i++) { const [ax, , az] = spot(EDGE[i - 1]!, OPEN.q), [bx, , bz] = spot(EDGE[i]!, OPEN.q); out.push({ x: (ax + bx) / 2, y: FLOOR + HOLDS / 2, z: (az + bz) / 2, hx: .06, hy: HOLDS / 2, hz: Math.hypot(bx - ax, bz - az) / 2 + .1, yaw: Math.atan2(bx - ax, bz - az) }); }
   for (const [u, k, , what] of ABOUT) out.push(flat(u, k, SIZE[what][0], SIZE[what][1], 0, SIZE[what][2]));
   return out;
 }

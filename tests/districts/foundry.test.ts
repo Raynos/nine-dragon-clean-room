@@ -6,7 +6,7 @@ import { people } from '../../src/districts/foundry/people';
 import { shapes, solidsOf } from '../../src/districts/foundry/shapes';
 import { card } from '../../src/districts/foundry/card';
 import { zone } from '../../src/districts/foundry/zone';
-import { CHANNEL, DEEP, FURNACE, GLOWS, GRILLE, SHOPS, outOf, spot } from '../../src/districts/foundry/where';
+import { CHANNEL, DEEP, FLOOR, FURNACE, GLOWS, GRILLE, OPEN, SHOPS, outOf, spot } from '../../src/districts/foundry/where';
 
 test('the melt comes down the channel, stays while it runs and has cooled before the next pour', () => {
   const far = CHANNEL.to - CHANNEL.from, there = far / POUR.speed;
@@ -42,4 +42,9 @@ test('from the bend nobody gets behind the workshops, past the gate or over the 
   const shut = (x: number, z: number): boolean => walls.some((b) => { const c = Math.cos(b.yaw), s = Math.sin(b.yaw), dx = x - b.x, dz = z - b.z; return Math.abs(dx * c - dz * s) < b.hx + R && Math.abs(dx * s + dz * c) < b.hz + R; });
   for (let p = queue.pop(); p; p = queue.pop()) { const [i, k] = p, key = `${i} ${k}`; if (seen.has(key)) continue; seen.add(key); const x = x0 + i * C, z = z0 + k * C; if (shut(x, z)) continue; const o = outOf(x, z); if (o.s > 87) continue; if (Math.abs(o.q) > 15 || z < 74) { out.push(`${x.toFixed(1)} ${z.toFixed(1)}`); if (out.length > 3) break; continue; } queue.push([i + 1, k], [i - 1, k], [i, k + 1], [i, k - 1]); }
   expect(out).toEqual([]); const [gx, , gz] = [card.spots.gate!.at.x, 0, card.spots.gate!.at.z]; expect([...seen].some((q) => { const [i, k] = q.split(' ').map(Number); return Math.hypot(x0 + i! * C - gx, z0 + k! * C - gz) < .5; })).toBe(true);
+});
+test('nobody jumps over the railing at the bend: behind it is a ledge he would be stuck on', () => {
+  const high = solidsOf().filter((o) => o.y - o.hy < FLOOR + .1 && o.y + o.hy > FLOOR + 6), holds = (x: number, z: number): boolean => high.some((o) => { const c = Math.cos(o.yaw), n = Math.sin(o.yaw), dx = x - o.x, dz = z - o.z; return Math.abs(dx * c - dz * n) < o.hx && Math.abs(dx * n + dz * c) < o.hz; });
+  // straight out from the street, every quarter of a metre: each way crosses something high
+  for (let s = OPEN.from; s <= OPEN.to; s += .25) { let held = false; for (let q = OPEN.q - 1; q < OPEN.q + 1 && !held; q += .04) { const [x, , z] = spot(s, q); held = holds(x, z); } expect(held, `at ${s}`).toBe(true); }
 });
