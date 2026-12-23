@@ -11,6 +11,7 @@ import { Shape, type Paint } from '../../look/parts/shape';
 import { Lit } from '../roof/lit';
 import { ROOF, roof } from '../roof/roof';
 import { hillside, type Hill } from './hill';
+import { WEATHER } from './stairs';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), HOT: Paint = { scan: 'plain', tint: [1, 1, 1], glow: 1 }, { house: H, lever: L } = ROOF;
 export const UP = {
@@ -45,7 +46,7 @@ export const onPaper = (u: number, v: number): Vec => ({ x: UP.paper.x - 0.03, y
 
 const mark = (x: number, z: number, facing: number): Mark => ({ at: V(x, 0.02, z), facing }), EAST = Math.PI / 2;
 export const top = (id: 'top' | 'dark'): BuildPlace => (drift) => {
-  const lit = id === 'top', built = roof({ clock: 23.6, water: UP.water, upper: [0.5, 0], lower: [0, 0], candles: 0, lamps: lit ? 1 : 0, open: true, lights: { rain: 1.1 }, marks: { lamp: mark(H.x0 - 0.9, H.door.z + 0.9, EAST), inside: mark(H.x1 - 1.25, H.door.z, EAST), begins: mark(3.4, 0, -EAST), hers: mark(-1.6, 0, EAST) } }, id)(drift) as Awaited<ReturnType<BuildPlace>> & { things: THREE.Object3D[]; lamps: object[]; draw?(dt: number): void };
+  const lit = id === 'top', built = roof({ clock: WEATHER.clock, water: UP.water, upper: [0.5, 0], lower: [0, 0], candles: 0, lamps: lit ? 1 : 0, open: true, lights: WEATHER, marks: { lamp: mark(H.x0 - 0.9, H.door.z + 0.9, EAST), inside: mark(H.x1 - 1.25, H.door.z, EAST), begins: mark(3.4, 0, -EAST), hers: mark(-1.6, 0, EAST) } }, id)(drift) as Awaited<ReturnType<BuildPlace>> & { things: THREE.Object3D[]; lamps: object[]; draw?(dt: number): void };
   const seen = typeof document !== 'undefined', hill = hillside(V(0, 0, 0)), far = new Lit(), sun = { power: 1, warm: 0 }, own: Top = { hill, sun, paper: null, far }; made.set(id, own); hill.lit.gone.value = 1.1; if (!lit) { for (const t of hill.towers) t.gone.value = 1.1; sun.power = 0; }
   // (its light on them: not a lamp of the house, so nothing turns it off)
   for (const z of [-7, 0, 7]) built.lamps.push({ at: [-15.5, 5.5, z], colour: [1, 0.66, 0.36], power: lit ? 26 : 46, reach: 30, kind: 'lamp' }); if (!seen) return built;

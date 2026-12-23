@@ -20,7 +20,7 @@ import { once } from '../m2/talks';
 import { PUBLIC } from '../m4/folk';
 import { ROOF, roofOf } from '../roof/roof';
 import { shot, Standing } from '../standing';
-import { bodyOf, Hers } from './her';
+import { bodyOf, Hers, swordLike } from './her';
 
 /** when each picture ends (s) */
 export const C4 = { ends: [4, 10, 16, 20, 23, 26, 30], /** in the fifth: the knock, and the cut two seconds later; in the second: the three blows, and the sword goes */ knock: 0.55, cut: 2.55, blows: [0.5, 1.9, 3.3], gone: 3.75, /** in the third: it is laid down, the comb, the clock, his back */ lays: 0.7, comb: 2.2, clock: 3.9, back: 4.9, slot: 5.2 } as const;
@@ -28,7 +28,7 @@ const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), HER = V(3.4, 
 const REN = ((): GangRole => { const r = PUBLIC[1]!; return { ...r, seed: 1881, params: { sex: 0, age: 61, height: 1.76, build: -0.05, muscle: 0.5, skin: 0.42 }, outfit: { ...r.outfit, coat: { ...r.outfit.coat, col: [0.13, 0.15, 0.2], trim: [0.3, 0.27, 0.2] }, trousers: [0.09, 0.1, 0.13], sword: true } } as GangRole; })();
 /** who is in it: made with the place, so that nothing comes new in a film */
 export const cast = once((game: Game) => {
-  const ren = new Standing(game.scene, REN, { x: HIM.x, z: HIM.z, facing: TO_HER }); game.extras.add(ren); ren.st.armed = true; const own = bodyOf(game)?.sword, blade = (name: string): THREE.Group => { const g = new THREE.Group(); if (own) { const c = own.clone(true); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.visible = true; g.add(c); } g.name = name; g.visible = false; g.traverse((o) => { o.frustumCulled = false; }); game.scene.add(g); return g; };
+  const ren = new Standing(game.scene, REN, { x: HIM.x, z: HIM.z, facing: TO_HER }); game.extras.add(ren); ren.st.armed = true; const own = bodyOf(game)?.sword, blade = (name: string): THREE.Group => { const g = new THREE.Group(); if (own) { g.add(swordLike(own)); } g.name = name; g.visible = false; g.traverse((o) => { o.frustumCulled = false; }); game.scene.add(g); return g; };
   return { ren, right: blade('the sword that goes off the roof'), left: blade('the sword in her left hand'), his: blade('his own sword'), comb: ((): THREE.Mesh => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.03, 0.008), new THREE.MeshStandardNodeMaterial({ color: 0xd8c8a4, roughness: 0.5 })); m.visible = false; m.name = 'the comb'; m.frustumCulled = false; game.scene.add(m); return m; })() };
 });
 /** which picture it is at `t`, and how far into it (s) */
@@ -61,7 +61,7 @@ export const thatNight: Beat = ({ game }) => {
     const { n, k } = pictureAt(t), a = game.camera.aspect, face = V(S.slot.x + 0.1, S.slot.y, S.slot.z);
     if (n === 1) return shot(V(-13 - k * 0.15, 6.4, 10.5), V(5, 0.4, -1.5), 58, a); if (n === 2) return k > 4.6 ? shot(V(face.x + 1.5, 0.62, face.z - 0.6), V(face.x, face.y + 0.05, face.z), 34, a) : shot(V(4.4 + 0.08 * k, 1.35, 6.9), V(4.4, 1.05, 1), 42, a);
     if (n === 3) return k > C4.slot ? shot(V(face.x + 1.5, 0.62, face.z - 0.6), V(face.x, face.y + 0.05, face.z), 34, a) : shot(V(3.1, 1.25, 4.6 - 0.05 * k), V(4.2, 0.95, 1.1), 40, a); if (n === 4) return shot(V(3.2, 1.9, 4.9), V(L.x - 0.7, 1.05, L.z - 0.5), 48, a);
-    if (n === 5) return shot(V(HER.x - 1.7, 1.72, HER.z + 0.62), V(L.x, 1.15, L.z), 44, a); if (n === 6) return shot(V(2.4, 2.4, 8.2), V(6.8, 0.8, 0.6), 50, a); /* (past his shoulder: he is in it, and she is small behind him) */ return shot(V(S.x1 - 1.3, 1.6, S.z0 - 2.3), V(3.5, 1.15, 1), 46, a);
+    if (n === 5) return shot(V(HER.x - 1.7, 1.72, HER.z + 0.62), V(L.x, 1.15, L.z), 44, a); if (n === 6) return shot(V(2.4, 2.4, 8.2), V(6.8, 0.8, 0.6), 50, a); /* (past his shoulder: he is in it, and she is small behind him) */ return shot(V(S.x1 - 1.3, 1.6, S.z0 - 2.3), V(3.5, 1.15, a < 1 ? 3.4 : 1), 46, a);
   };
   const playing: Playing & { readonly picture: number } = {
     film: true, hands: 'none', get picture() { return pictureAt(t).n; }, skip() { out = true; }, lens: lenses,

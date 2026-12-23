@@ -18,7 +18,7 @@ import type { Todo } from '../../mmo/page';
 import { Moves } from '../../moves/moves';
 import { once } from '../m2/talks';
 import { shot } from '../standing';
-import { bodyOf, Hers, rests } from './her';
+import { bodyOf, Hers, rests, swordLike } from './her';
 import { bottleThing } from './small';
 import { along, landing } from './landings';
 import { at, degOf, DOOR, doorAt, facing, RAD, RING, rOf } from './where';
@@ -98,9 +98,9 @@ export const softly = duel('softly'), bottles = duel('bottles'), edge = duel('ed
 /** Her sword is out of her hand. He catches it by the tassel, a finger off the floor, or her boot is under it */
 export const tassel: Beat = ({ game, fresh, tries }) => {
   const from = fresh || tries ? null : stood.get(game) ?? null; if (!from) game.put({ at: along(QUIET.she - 2.6), facing: facing(QUIET.she - 2.6, 'on') }); const { hero } = game, she = from?.her ?? along(QUIET.she), her = new Hers(game, she, Math.atan2(hero.pos.x - she.x, hero.pos.z - she.z)); her.looks = () => hero.pos; her.bare = true;
-  const sword = swordOf(game), mid = { x: (she.x + hero.pos.x) / 2, z: (she.z + hero.pos.z) / 2 }, d = Math.hypot(hero.pos.x - she.x, hero.pos.z - she.z) || 1, fx = (hero.pos.x - she.x) / d, fz = (hero.pos.z - she.z) / d; let t = 0, by: 'he' | 'she' | null = null, down = 0, left = false; sword.visible = true; hero.rooted = true; game.sound('duel_roll', she);
+  const sword = swordOf(game), mid = { x: (she.x + hero.pos.x) / 2, z: (she.z + hero.pos.z) / 2 }, d = Math.hypot(hero.pos.x - she.x, hero.pos.z - she.z) || 1; let t = 0, by: 'he' | 'she' | null = null, down = 0, left = false; sword.visible = true; hero.rooted = true; game.sound('duel_roll', she);
   // (how far its point is under its middle: it must stop a finger over the floor and not go through it; and its flat is turned to the lens)
-  const tip = -((sword.userData.low as number | undefined) ?? -0.75), flat = Math.atan2(mid.x, mid.z); sword.rotation.set(0, flat, 0);
+  const tip = -((sword.userData.low as number | undefined) ?? -0.75), flat = Math.atan2(mid.x, mid.z) + Math.PI / 2; sword.rotation.set(0, flat, 0);
   const playing: Playing & { readonly by: 'he' | 'she' | null } = {
     get by() { return by; }, hands: 'walk', get prompt() { return by ? null : { text: 'Catch it', press: 'interact' as const }; }, skip() { by ??= 'she'; left = true; },
     // (from inside the rail, or its bars stand across the one thing one has to see; low, and so near that the sword falls through the whole picture)
@@ -108,12 +108,12 @@ export const tassel: Beat = ({ game, fresh, tries }) => {
     body(): HeroState | null { if (!by) return null; const k = Math.min(1, down / 0.4); return { pos: { ...hero.pos, y: hero.pos.y - M.bodySkin }, facing: hero.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', /* (his own is put away: that hand catches hers) */ armed: by !== 'he', action: null, clip: null, blow: null, ...(by === 'he' ? { contact: { weight: k, right: { x: sword.position.x, y: sword.position.y + 0.1, z: sword.position.z, curl: 1 }, lean: 0.4 * k } } : {}) } as HeroState; },
     tick(dt) {
       t += dt; const k = clamp(t / QUIET.falls, 0, 1), y = tip + 0.025 + 0.8 * (1 - k * k); if (!by) { sword.position.set(mid.x, y, mid.z); if (game.hand.consume('interact')) by = 'he'; else if (k >= 1) by = 'she'; if (by) game.sound('duel_touch', sword.position); }
-      else { down += dt; const u = clamp((down - 0.5) / 0.8, 0, 1); sword.position.y = lerp(tip + 0.025, 0.03, u * u * (3 - 2 * u)); sword.rotation.set(0, flat + (Math.atan2(fx, fz) + Math.PI / 2 - flat) * u, 0); sword.rotateX(u * Math.PI / 2); } return left || down > QUIET.lies ? 'done' : 'on';
+      else { down += dt; const u = clamp((down - 0.5) / 0.8, 0, 1); sword.position.y = lerp(tip + 0.025, 0.03, u * u * (3 - 2 * u)); /* (over along the landing, and onto its flat) */ sword.rotation.set(0, flat, 0); sword.rotateX(u * Math.PI / 2); sword.rotateY(u * Math.PI / 2); } return left || down > QUIET.lies ? 'done' : 'on';
     }, stop() { hero.rooted = false; her.stop(); lays(game); },
   };
   return playing;
 };
 /** her sword when nobody holds it: blade down from its middle, the tassel up */
-export const swordOf = once((game: Game) => { const own = bodyOf(game)?.sword, g = new THREE.Group(); if (own) { const c = own.clone(true); c.position.set(0, 0.2, 0); c.rotation.set(Math.PI, 0, 0); c.visible = true; g.add(c); g.updateMatrixWorld(true); g.userData.low = new THREE.Box3().setFromObject(g).min.y; } g.visible = false; g.name = 'her sword, on its own'; game.scene.add(g); return g; });
+export const swordOf = once((game: Game) => { const own = bodyOf(game)?.sword, g = new THREE.Group(); if (own) { const c = swordLike(own); c.position.set(0, 0.2, 0); c.rotation.set(Math.PI, 0, 0); g.add(c); g.updateMatrixWorld(true); g.userData.low = new THREE.Box3().setFromObject(g).min.y; } g.visible = false; g.name = 'her sword, on its own'; game.scene.add(g); return g; });
 /** and where it lies from then on: outside the sixth door, along the wall */
 export function lays(game: Game): void { const s = swordOf(game), p = at(doorAt(DOOR.sixth) - 3.2, RING.wall - 0.75, 0.03); s.visible = true; s.position.set(p.x, p.y, p.z); s.rotation.set(0, facing(doorAt(DOOR.sixth) - 3.2, 'on') + Math.PI / 2, 0); s.rotateX(Math.PI / 2); }

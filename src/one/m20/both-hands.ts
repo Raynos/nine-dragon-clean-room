@@ -16,7 +16,7 @@ import type { Vec } from '../../core/hook';
 import { clamp, lerp } from '../../core/rng';
 import type { HeroState } from '../../hero/state';
 import { M } from '../../metrics';
-import { bodyOf, Hers } from '../m18/her';
+import { bodyOf, Hers, swordLike } from '../m18/her';
 import { once } from '../m2/talks';
 import type { Goes } from '../plain';
 import { ROOF, roofOf } from '../roof/roof';
@@ -31,7 +31,7 @@ export const C10 = { ends: [5, 9, 16, 21, 26, 30], /** in the third: it is laid 
 export const pictureAt = (t: number): { n: number; k: number } => { const n = Math.min(C10.ends.length - 1, C10.ends.filter((e) => e <= t).length); return { n: n + 1, k: t - (n ? C10.ends[n - 1]! : 0) }; };
 /** her second sword: on the hook, and then in her left hand. And her first one, for when it leans on the door post */
 export const blades = once((game: Game) => {
-  const own = bodyOf(game)?.sword, one = (name: string): THREE.Group => { const g = new THREE.Group(); if (own) { const c = own.clone(true); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.visible = true; g.add(c); } g.name = name; g.visible = false; g.traverse((o) => { o.frustumCulled = false; }); game.scene.add(g); return g; }, second = one('the second sword'), leans = one('the first sword, against the door post');
+  const own = bodyOf(game)?.sword, one = (name: string): THREE.Group => { const g = new THREE.Group(); if (own) { g.add(swordLike(own)); } g.name = name; g.visible = false; g.traverse((o) => { o.frustumCulled = false; }); game.scene.add(g); return g; }, second = one('the second sword'), leans = one('the first sword, against the door post');
   return { second, leans, hangs(): void { game.scene.attach(second); second.visible = true; second.scale.setScalar(1); second.position.set(UP.hook.x, UP.hook.y, UP.hook.z); second.rotation.set(Math.PI, EAST, 0); }, left(): void { const g = bodyOf(game)?.sockets.gripL; if (!g) return; g.add(second); second.position.set(0, 0, 0); second.rotation.set(0, 0, 0); second.visible = true; } };
 });
 const stands = (at: Vec, facing: number, more: object = {}): HeroState => ({ pos: { ...at, y: at.y - M.bodySkin }, facing, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: true, action: null, clip: null, blow: null, ...more }) as HeroState;

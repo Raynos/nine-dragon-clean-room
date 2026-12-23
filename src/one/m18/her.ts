@@ -1,5 +1,6 @@
 // Mission 18: Zhen when she is not in the fight itself: beside him on floor thirty-one, before the sixth door, in the home behind it, and from door to door
 // afterwards. One body for all of it, with her finished head; the fight (quiet.ts) borrows the same one.
+import type * as THREE from 'three/webgpu';
 import type { Extra, Game } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { angDiff, clamp } from '../../core/rng';
@@ -15,6 +16,10 @@ export const bodyOf = (game: Game): Hero | undefined => bodies.get(game);
 /** back in the place's own scene, and unseen: whoever had her last is done */
 export function rests(game: Game): void { const b = bodies.get(game); if (b) { game.scene.add(b.group); b.group.visible = false; if (b.sword) b.sword.visible = true; } }
 
+/** A sword of the same make, on its own. Its steel reads numbers from `userData.own`, and a plain clone copies those dead: then the whole blade is black */
+export function swordLike(own: THREE.Object3D): THREE.Object3D {
+  const c = own.clone(true), from: THREE.Object3D[] = [], to: THREE.Object3D[] = []; own.traverse((o) => { from.push(o); }); c.traverse((o) => { to.push(o); }); to.forEach((o, i) => { o.userData = { ...from[i]!.userData }; o.frustumCulled = false; }); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.visible = true; return c;
+}
 export class Hers implements Extra {
   readonly pos: Vec; readonly st: HeroState; private way: Vec[] = []; private pace = 1.6; private turns: number; private clip: { name: ZhenClip; t: number; secs: number } | null = null;
   /** whom she looks at; the word is hers; her sword lies somewhere else; a hand on something */
