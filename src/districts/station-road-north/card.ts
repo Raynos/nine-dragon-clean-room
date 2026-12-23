@@ -11,7 +11,7 @@ export const card: Card = {
   box: { min: { x: 100, y: 248, z: -117 }, max: { x: 146, y: 332, z: -48 } }, walk: [{ min: { x: 100, y: 246, z: -117.5 }, max: { x: 146, y: 264, z: -47 } }, { min: { x: 106, y: 260, z: -117.5 }, max: { x: 127, y: 329, z: -97 } }, { min: { x: 106, y: 328.5, z: -114 }, max: { x: 121.2, y: 336, z: -98 } }],
   // the city's plain paving, what is painted on the houses as high as they are dressed, and the stair with its homes, which are drawn here
   covers: [{ min: { x: 99, y: 249.1, z: -118 }, max: { x: 147, y: 250.15, z: -44 } }, { min: { x: 109, y: 249.9, z: -101.6 }, max: { x: 147.5, y: EAVES + .1, z: -73 } }, ...stair],
-  /* (none; tools/walk.mjs opens the card by this) */ open: true, stops: {}, ways: [{ at: { x: 141.33, y: Y, z: -48.17 }, facing: Math.PI - 2.35, wide: 8.4, high: 4, over: 4, to: 'station-road' }, { at: { x: GATE.x, y: Y, z: GATE.z }, facing: GATE.facing, wide: GATE.wide, high: 4, over: 4, to: 'station-road-north-end' },
+  /* (none; tools/walk.mjs opens the card by this) */ open: true, stops: {}, ways: [{ at: { x: 141.33, y: Y, z: -48.17 }, facing: Math.PI - 2.35, wide: 8.4, high: 4, over: 4, to: 'station-road' }, { at: { x: GATE.x, y: Y, z: GATE.z }, facing: GATE.facing, wide: GATE.wide, high: 4, over: 4, to: 'hum-stair' },
     // (at the head of the stair the terrace of Tower Road begins)
     { at: { x: 120.5, y: 330, z: -104.5 }, facing: Math.PI / 2, wide: 2.6, high: 2.7, over: 3, to: 'four-towers' }],
   spots: { /** where he gets up after he was beaten */ rise: spot(122, -75.4, -2.4), view: spot(115, -65.8, -2.6), foot: spot(112, -103, 1.7) },
