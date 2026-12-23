@@ -28,8 +28,10 @@ export interface Shop { /** middle of the city's shell */ x: number; z: number; 
 export type Kind = 'forge' | 'bars' | 'shut' | 'moulds';
 /** the shells are as deep as this; their fronts stand half of it before the middle */
 export const DEEP = 6.2;
-/** The workshops, west and then east: the city's shells 8 to 15, which stay solid. In the east there are none at the bend: there the street is open to the river */
+/** The workshops, west and then east: the city's shells 5 to 15, which stay solid; the first three of the west and two of the east stand in the hall. In the east there are none at the bend: there the street is open to the river */
 export const SHOPS: readonly Shop[] = [
+  { x: -80.38, z: 90.22, turn: 108.8, wide: 7.2, high: 5.8, kind: 'moulds' }, { x: -77.74, z: 97.43, turn: 107.8, wide: 7.03, high: 5.8, kind: 'bars' }, { x: -75.2, z: 104.18, turn: 103.3, wide: 6.1, high: 5.8, kind: 'shut' },
+  { x: -56.3, z: 90.94, turn: -72.2, wide: 7.2, high: 8.6, kind: 'bars' }, { x: -53.35, z: 99.25, turn: -76.7, wide: 7.2, high: 8.6, kind: 'moulds' },
   { x: -73.13, z: 110.67, turn: 96.7, wide: 5.6, high: 5.8, kind: 'bars' }, { x: -73.2, z: 117.23, turn: 89.4, wide: 5.73, high: 5.8, kind: 'forge' }, { x: -73.07, z: 123.69, turn: 81.7, wide: 5.44, high: 8.6, kind: 'moulds' }, { x: -74.23, z: 130.08, turn: 73.3, wide: 5.6, high: 8.6, kind: 'forge' },
   { x: -77.24, z: 136.22, turn: 67.8, wide: 6.49, high: 5.8, kind: 'shut' }, { x: -80.36, z: 142.85, turn: 64.3, wide: 7.12, high: 8.6, kind: 'moulds' }, { x: -83.53, z: 149.68, turn: 63, wide: 7.2, high: 8.6, kind: 'bars' }, { x: -86.99, z: 156.56, turn: 61, wide: 7.2, high: 5.8, kind: 'forge' },
   { x: -50.87, z: 108.12, turn: -83.3, wide: 7.2, high: 5.8, kind: 'shut' }, { x: -50.8, z: 117.5, turn: -90.6, wide: 7.2, high: 5.8, kind: 'forge', sells: true }, { x: -50.92, z: 126.99, turn: -98.3, wide: 7.2, high: 8.6, kind: 'bars' },
@@ -37,6 +39,8 @@ export const SHOPS: readonly Shop[] = [
 ];
 /** what is built so far, along the street */
 export const PIECE = { from: 25, to: 88 } as const;
+/** the drop hammer before the shut workshop; and the crucible's hook under the hall's roof, in the hall's own metres */
+export const HAMMER = { s: 29.6, q: 5.9 } as const, HOOK = { x: -1.4, z: 12.2, up: 7.7 } as const;
 /** the bend's open side: a floor out to the edge over the river, with a railing */
 export const OPEN = { from: 55.2, to: 77.4, q: 13.3 } as const;
 /** where the castings are laid out to cool: along, out, a turn. Each glows red, and the cutting crew works between them */

@@ -18,11 +18,10 @@ function hearth(s: Shape, x: number, side: number): void {
   const lo: V3[] = [[x - .85, 1.75, z + 1.15], [x + .85, 1.75, z + 1.15], [x + .85, 1.75, z], [x - .85, 1.75, z]], hi: V3[] = [[x - .22, 2.7, z + .5], [x + .22, 2.7, z + .5], [x + .22, 2.7, z], [x - .22, 2.7, z]];
   for (let i = 0; i < 3; i++) { const j = (i + 1) % 4, a = i === 2 ? 3 : i, b = i === 2 ? 0 : j; if (i < 2) s.quad(lo[i]!, lo[j]!, hi[j]!, hi[i]!, IRON); else s.quad(lo[a]!, lo[b]!, hi[b]!, hi[a]!, IRON); }
   s.box([x - .22, 2.7, z], [x + .22, HIGH, z + .5], IRON, { skip: 'yYz' }); s.lamp({ at: [x + side * .5, 1.45, z + 1.6], colour: [1, .4, .12], power: 62, reach: 11, kind: 'room' });
-  // the anvil on its block, a bar across it with a red end, a tub of water, tongs on the wall
-  const ax = x + side * 1.35, az = -.95; s.tube([[ax, 0, az], [ax, .52, az]], .24, WOOD, 10, true); s.box([ax - .16, .52, az - .1], [ax + .16, .62, az + .1], IRON, { bevel: .02 }); s.box([ax - .08, .62, az - .06], [ax + .08, .74, az + .06], IRON); s.box([ax - .28, .74, az - .09], [ax + .2, .88, az + .09], STEEL, { bevel: .015 }); s.tube([[ax - .28, .82, az], [ax - .52, .85, az]], .045, STEEL, 6, true);
+  // a bar with a red end, which lies across the anvil (gear.ts), and a tub of water
+  const ax = x + side * 1.35, az = -.95;
   s.box([ax - .1, .885, az - .02], [ax + .16, .915, az + .02], WHITE); s.box([ax + .16, .885, az - .02], [ax + .85, .915, az + .02], IRON);
   s.tube([[x + side * 2.05, 0, -1.9], [x + side * 2.05, .62, -1.9]], .3, RUST, 12); s.quad([x + side * 2.05 - .26, .55, -1.64], [x + side * 2.05 + .26, .55, -1.64], [x + side * 2.05 + .26, .55, -2.16], [x + side * 2.05 - .26, .55, -2.16], { scan: 'plain', tint: [.01, .012, .014], wet: 1 });
-  for (let i = 0; i < 5; i++) { const q = x + side * (1 + i * .16); s.tube([[q, 1.2, -ROOM + .06], [q, 1.85 + (i % 2) * .12, -ROOM + .06]], .013, i % 2 ? STEEL : RUST, 5, true); } s.box([x + side * 1.32 - .5, 1.74, -ROOM], [x + side * 1.32 + .5, 1.8, -ROOM + .05], WOOD);
 }
 /** the smith's counter, beside his hearth: a board on two trestles with what he has to sell on it. `x`: its middle */
 export const SELLS = { at: 1.95, keeper: -1.15 } as const;
