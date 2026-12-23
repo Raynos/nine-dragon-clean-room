@@ -19,7 +19,7 @@ test('the plan has no faults', () => { expect(faults(PLAN)).toEqual([]); });
 test('the way through is free, 1.3 m to each side', () => { for (let s = 1.6; s < LONG - 2; s += .5) { const [x, y, z] = spot(s, .5, .3); expect(clear(x, y, z), `${s} m`).toBeGreaterThan(1.3); } });
 test('nobody is put into something solid', () => {
   for (const [name, { at }] of Object.entries(card.spots)) expect(clear(at.x, at.y, at.z), name).toBeGreaterThan(.3);
-  expect(people.stands.filter((p) => clear(p.at.x, p.at.y, p.at.z) < .1).map((p) => p.id)).toEqual([]); for (const b of zone.camps[0]!.bands) for (const { at } of b) expect(clear(at.x, at.y, at.z)).toBeGreaterThan(.5);
+  expect(/* (whoever sits is on something solid: free from the seat up) */ people.stands.filter((p) => clear(p.at.x, p.at.y + (p.seat ? p.seat + .05 : 0), p.at.z) < .1).map((p) => p.id)).toEqual([]); for (const b of zone.camps[0]!.bands) for (const { at } of b) expect(clear(at.x, at.y, at.z)).toBeGreaterThan(.5);
   for (const { id, along } of people.rounds) for (let i = 1; i < along.length; i++) for (let k = 0; k <= 10; k++) { const a = along[i - 1]!, b = along[i]!, t = k / 10; expect(clear(a.x + (b.x - a.x) * t, a.y, a.z + (b.z - a.z) * t), `${id} ${i}`).toBeGreaterThan(.4); }
 });
 test('the rivets fly outside the rail, and their lamps flare one after another', () => {

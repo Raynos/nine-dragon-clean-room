@@ -154,4 +154,7 @@ export const STOPS: readonly (readonly [x: number, y: number, z: number, hx: num
   ...WALLS.map(([x, w]) => [x, 0, x > 8 && x < 33.5 ? (BACK - HALF) / 2 : -2.8, w / 2, 3, x > 8 && x < 33.5 ? (HALF + BACK) / -2 : .3] as const),
   ...BAYS.map((b) => [(b.from + b.to) / 2, 0, BACK - .1, 1.75, 3, .12] as const), [29.7, 0, HALF - .08, 29.8, .56, .05], [LONG - .45, 0, 0, .1, 1.6, 2.7], [.1, 0, -1, .06, .53, 1.6], [(TRIED.from + TRIED.to) / 2, 0, TRIED.z, (TRIED.to - TRIED.from) / 2 + .35, .41, .13],
   [(BAYS[3]!.from + BAYS[3]!.to) / 2, 0, -HALF - .9, 1.45, .16, .14],
+  // the beams beyond the rail, as wide as they are drawn: the one two sit on, its brackets, and the supper's
+  [(LEDGE.from + LEDGE.to) / 2, LEDGE.y - .4, LEDGE.z, (LEDGE.to - LEDGE.from) / 2, .2, .15], ...[LEDGE.from + .5, LEDGE.to - .5].map((x) => [x, LEDGE.y - .66, (HALF + LEDGE.z + .5) / 2, .1, .13, (LEDGE.z + .5 - HALF) / 2] as const),
+  [SUPPER.x, SUPPER.y - .45, (HALF + SUPPER.to) / 2, .19, .225, (SUPPER.to - HALF) / 2],
 ];
