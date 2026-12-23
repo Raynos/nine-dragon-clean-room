@@ -61,7 +61,7 @@ function coils(): THREE.Object3D[] {
 /** The blank wall behind the altars. It was never a wall: a slab stands in it, and behind the slab the old stair goes down to the river. `half`: of the opening; `y`: the hall's floor; `z`: its face */
 export const DOOR = { half: 1.05, y: 0.48, high: 2.75, z: -YARD.hz - 3, slab: 'the slab before the stair', cold: 'the light on the stair', bier: V(3.05, 0.48, -YARD.hz - 2.45), foot: V(1.85, 0.48, -YARD.hz - 2.4) } as const;
 function stairWall(s: Set4): void {
-  const { half: h, y, high, z } = DOOR, { shape } = s, ROCK: Paint = { ...P.stone, tint: [0.3, 0.34, 0.36], wet: 0.9 };
+  const { half: h, y, high, z } = DOOR, { shape } = s, ROCK: Paint = { ...P.stone, tint: [0.3, 0.34, 0.36], wet: 0.25 };
   s.box(-6, -h, y, 4.6, z - 0.4, z, P.dark); s.box(h, 6, y, 4.6, z - 0.4, z, P.dark); s.box(-h, h, high, 4.6, z - 0.4, z, P.dark); s.box(-h, h, y, high, z - 0.3, z - 0.02, P.dark, { unseen: true, clear: true });
   for (const x of [-0.36, 0.36]) shape.box([x - 0.035, y, z], [x + 0.035, y + 0.004, z + 3.2], { ...P.stone, tint: [0.1, 0.1, 0.1] });
   // the stair: cut out of the rock, worn hollow, and wet

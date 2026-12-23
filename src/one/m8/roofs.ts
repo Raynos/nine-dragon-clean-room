@@ -56,6 +56,20 @@ export function hall(s: Set4, r: Roof, tiles: Paint, far = false): void {
   for (const side of [-1, 1]) for (let u = -wl; u <= wl + 0.01; u += (2 * wl) / Math.max(2, Math.round(wl / 1.5))) { box(u - 0.13, u + 0.13, 0, low - 0.3, side * (w - 0.6) - 0.13, side * (w - 0.6) + 0.13, P.red, true); if (u + 1.4 < wl) { const f = side * wv; box(u + 0.7, u + 1.9, low - 2.4, low - 1.1, Math.min(f, f + side * 0.03), Math.max(f, f + side * 0.03), WARM, true); for (const k of [0.7, 1.1, 1.5, 1.9]) box(u + k - 0.025, u + k + 0.025, low - 2.4, low - 1.1, Math.min(f, f + side * 0.07), Math.max(f, f + side * 0.07), P.wood, true); } }
 }
 
+/** The houses of the city round a place, with their floors, their windows and what stands on their roofs. It stands `mid.y` high, less two metres. `low`: in that direction (rad, from +z to +x) they are low */
+export function skyline(shape: Set4['shape'], r: () => number, mid: Vec, low: (a: number) => boolean, WALLS: readonly Paint[] = [P.plaster, P.pink, P.teal, P.cast]): void {
+  for (let i = 0; i < 58; i++) {
+    const a = (i / 58) * 2 * PI + r() * 0.08, west = low(a), d = 54 + (i % 3) * 16 + r() * 6, x = mid.x + Math.sin(a) * d, z = mid.z + Math.cos(a) * d * 1.15, w = 3 + r() * 4, h = west ? 4 + r() * 4 : 12 + (i % 3) * 9 + r() * 14, paint = WALLS[Math.floor(r() * WALLS.length)]!, sx = -Math.sign(x - mid.x), sz = -Math.sign(z - mid.z);
+    shape.box([x - w, mid.y - 2, z - w], [x + w, h, z + w], paint); shape.box([x - w - 0.2, h, z - w - 0.2], [x + w + 0.2, h + 0.35, z + w + 0.2], P.cast); shape.box([x - w * 0.6, h, z - w * 0.5], [x + w * 0.2, h + 2.2, z + w * 0.4], paint); shape.tube([[x + w * 0.55, h + 0.3, z], [x + w * 0.55, h + 2, z]], 0.85, P.iron, 12, true); for (const m of [-0.5, 0.35]) shape.tube([[x + w * m, h, z + w * 0.7], [x + w * m, h + 3 + r() * 3, z + w * 0.7]], 0.05, P.iron, 5);
+    for (let y = mid.y < -5 ? 2.6 - 2.9 * 5 : 2.6; y < h - 1.6; y += 2.9) {
+      // a ledge at every floor, windows in rows, and here and there a cage or a balcony before one
+      shape.box([x - w - 0.09, y - 0.55, z - w - 0.09], [x + w + 0.09, y - 0.4, z + w + 0.09], P.cast);
+      const face = (u: number, out: number, y0: number, y1: number, wide: number, p: Paint, on: 'x' | 'z'): void => { if (on === 'x') shape.box([x + Math.min(sx * w, sx * (w + out)), y0, z + u], [x + Math.max(sx * w, sx * (w + out)), y1, z + u + wide], p); else shape.box([x + u, y0, z + Math.min(sz * w, sz * (w + out))], [x + u + wide, y1, z + Math.max(sz * w, sz * (w + out))], p); };
+      for (const on of ['x', 'z'] as const) for (let u = -w + 0.7; u < w - 1.3; u += 1.75) { const k = r(); face(u, 0.04, y, y + 1.35, 1.1, k < 0.4 ? WARM : P.dark, on); if (k > 0.72) face(u - 0.15, 0.6, y - 0.4, y + 0.35, 1.4, k > 0.86 ? P.iron : P.planks, on); }
+    }
+  }
+}
+
 export const tops: BuildPlace = () => {
   const s = new Set4(), { shape } = s, r = dice(881), { first, second, third, temple } = ROOFS;
   s.floor(-60, 60, 0, -110, 40, P.paving, 1); for (const h of [first, second, third]) hall(s, h, P.tiles); hall(s, temple, GLAZE);
@@ -72,18 +86,8 @@ export const tops: BuildPlace = () => {
   for (const [x, y, z] of [[0, 4.2, -14.1], [-5.8, 4, -16.2], [2.6, 7.2, -24], [2.6, 7.2, -37.6], [-1.4, 6.2, -50.2]] as const) { s.lamp([x, y, z], [1, 0.62, 0.3], 16, 8); if (y > 7) { shape.tube([[WALL.x, y + 0.42, z], [x, y + 0.42, z]], 0.025, P.iron); shape.tube([[x, y + 0.42, z], [x, y + 0.1, z]], 0.01, P.iron, 5); } }
   // more halls on both sides, and behind them the houses of the city with their windows
   for (const [x, z, along, long, n, ridge] of [[-13, -8, 'z', 14, 7, 4.8], [11.5, -4, 'z', 16, 8, 6.4], [-15, -22, 'x', 9, 6, 4.4], [14, -28, 'z', 20, 9, 10.5], [-15, -47, 'z', 15, 8, 5.4], [13, -52, 'z', 14, 8, 6.2], [-24, -30, 'z', 18, 8, 6.8], [2, 14, 'x', 16, 8, 5.2]] as const) hall(s, { x, z, along, long, n, ridge }, n === 9 ? GLAZE : P.tiles, true);
-  const WALLS = [P.plaster, P.pink, P.teal, P.cast];
   // (to the west they are low: from there the last sun comes over the roofs)
-  for (let i = 0; i < 58; i++) {
-    const a = (i / 58) * 2 * PI + r() * 0.08, west = Math.sin(a) < -0.45, d = 54 + (i % 3) * 16 + r() * 6, x = Math.sin(a) * d, z = -28 + Math.cos(a) * d * 1.15, w = 3 + r() * 4, h = west ? 4 + r() * 4 : 12 + (i % 3) * 9 + r() * 14, paint = WALLS[Math.floor(r() * 4)]!, sx = -Math.sign(x), sz = -Math.sign(z + 28);
-    shape.box([x - w, -2, z - w], [x + w, h, z + w], paint); shape.box([x - w - 0.2, h, z - w - 0.2], [x + w + 0.2, h + 0.35, z + w + 0.2], P.cast); shape.box([x - w * 0.6, h, z - w * 0.5], [x + w * 0.2, h + 2.2, z + w * 0.4], paint); shape.tube([[x + w * 0.55, h + 0.3, z], [x + w * 0.55, h + 2, z]], 0.85, P.iron, 12, true); for (const m of [-0.5, 0.35]) shape.tube([[x + w * m, h, z + w * 0.7], [x + w * m, h + 3 + r() * 3, z + w * 0.7]], 0.05, P.iron, 5);
-    for (let y = 2.6; y < h - 1.6; y += 2.9) {
-      // a ledge at every floor, windows in rows, and here and there a cage or a balcony before one
-      shape.box([x - w - 0.09, y - 0.55, z - w - 0.09], [x + w + 0.09, y - 0.4, z + w + 0.09], P.cast);
-      const face = (u: number, out: number, y0: number, y1: number, wide: number, p: Paint, on: 'x' | 'z'): void => { if (on === 'x') shape.box([x + Math.min(sx * w, sx * (w + out)), y0, z + u], [x + Math.max(sx * w, sx * (w + out)), y1, z + u + wide], p); else shape.box([x + u, y0, z + Math.min(sz * w, sz * (w + out))], [x + u + wide, y1, z + Math.max(sz * w, sz * (w + out))], p); };
-      for (const on of ['x', 'z'] as const) for (let u = -w + 0.7; u < w - 1.3; u += 1.75) { const k = r(); face(u, 0.04, y, y + 1.35, 1.1, k < 0.4 ? WARM : P.dark, on); if (k > 0.72) face(u - 0.15, 0.6, y - 0.4, y + 0.35, 1.4, k > 0.86 ? P.iron : P.planks, on); }
-    }
-  }
+  skyline(shape, r, { x: 0, y: 0, z: -28 }, (a) => Math.sin(a) < -0.45);
   const smoke: Steam[] = [{ at: [HATCH.x, HATCH.y + 0.2, HATCH.z], high: 5, wide: 1, thick: 0.8 }, { at: [-13, 4.8, -10], high: 4, wide: 0.7, thick: 0.5 }, { at: [14, 10.5, -30], high: 5, wide: 0.9, thick: 0.5 }, { at: [-15, 5.4, -46], high: 4, wide: 0.7, thick: 0.5 }], wisps = steamMesh(smoke, shape.lamps, clouds());
   return {
     look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [wisps.mesh], wet: 0.01, gone: 2.4, lights: { clock: 17.75, bearing: 292, open: 1, faces: 1.1 },

@@ -39,7 +39,7 @@ export const lane: BuildPlace = async () => {
     shape.tube([[x0, y0, z0], [(x0 + x1) / 2, (y0 + y1) / 2 - 0.22, (z0 + z1) / 2], [x1, y1, z1]], 0.012, P.iron, 4); for (let i = 1; i < 6; i++) { const k = i / 6, x = x0 + (x1 - x0) * k, z = z0 + (z1 - z0) * k, y = y0 + (y1 - y0) * k - 0.88 * k * (1 - k), wide = Math.abs(x1 - x0) > 1 ? [0.17, 0.008] : [0.008, 0.2]; shape.box([x - wide[0], y - 0.75 - 0.25 * r(), z - wide[1]], [x + wide[0], y, z + wide[1]], { scan: 'plain', tint: [0.72, 0.7, 0.65], wet: 0 }); }
   }
   return {
-    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: THROWS.map(thrown), wet: 0.25, lights: { clock: 6.4, open: 0.8 },
+    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: THROWS.map(thrown), wet: 0.25, lights: { clock: 6.4, open: 0.8, bearing: 205 },
     marks: { start: mark(0.4, 0, 11.2) }, box: { min: V(-4, -0.5, -18), max: V(36, 4, 16) },
   };
 };

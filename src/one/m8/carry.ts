@@ -14,7 +14,7 @@ type Hand = Controls & { isHeld(a: MoveAction | 'interact'): boolean };
 const QUIET = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false } as unknown as Hand;
 
 /** the box: camphor wood, a heavy lid that curves up at its head, white cloth over it, two poles under it */
-function boxOf(): THREE.Group {
+export function boxOf(): THREE.Group {
   const g = new THREE.Group(), wood = new THREE.MeshStandardNodeMaterial({ color: 0x4a1d13, roughness: 0.38 }), pole = new THREE.MeshStandardNodeMaterial({ color: 0x8a6a42, roughness: 0.8 }), cloth = new THREE.MeshStandardNodeMaterial({ color: 0xc9c3b6, roughness: 0.95, side: THREE.DoubleSide }), T = K.coffinTall, L = K.coffinLong;
   const put = (geo: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh => { const b = new THREE.Mesh(geo, m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; g.add(b); return b; };
   // (four thick boards, each round on its outside)
