@@ -331,6 +331,33 @@ Before that night it was about 5,700 on the fresh page and 8,300 on the square a
 errors, 0 shaders refused or missing. One run, on a loaded Mac: memory hardly minds that, the
 seconds of the two ways (8.0 and 4.0) do.
 
+Once more on main 23aa8402 (23 December, 07:17), after one material for all bodies and the first
+district's shapes drawn early. One run, on a loaded Mac:
+
+| Where he is            |  Page | Graphics | All processes |
+|------------------------|------:|---------:|--------------:|
+| Square, page just open | 1,786 |    2,010 |     **3,906** |
+| 1, Stair Street        | 1,807 |    1,882 |         3,790 |
+| 2, on the square again | 2,837 |    2,392 |         5,330 |
+
+### Dragon Gate Square before and after its people (23 December, about 07:35)
+
+Before is 1b894cea, now is 4d8edf4d, with people, plants, washing, curtains and the damp ground.
+Milliseconds a picture at 1920 x 1200 in the evening, graphics chip included, standing: the middle
+of five rounds of 15 pictures drawn in a row. Both pages lay open in one browser and took turns;
+the second run opened them the other way round.
+
+| Place | Build  | Run 1 a | Run 1 b | Run 2 a | Run 2 b |
+|-------|--------|--------:|--------:|--------:|--------:|
+| start | before |    12.7 |    11.3 |    11.1 |    11.3 |
+| start | now    |    12.7 |    15.1 |    18.4 |     9.5 |
+| stop  | before |    15.2 |    10.7 |    10.2 |    10.2 |
+| stop  | now    |    15.0 |     9.5 |    10.4 |     9.5 |
+
+The load was 41 to 51, so these say little: the same build differs from itself by more than the
+two differ. The mark of 9 ms at the start was not reached in any turn. Draws at the start are 266
+to 271 now and 264 to 272 before. To be measured again when the Mac is quieter.
+
 ### Hanging Village (22 December, 19:46)
 
 A picture at 1920 x 1200, graphics chip included: the middle of five rounds of 15 pictures drawn in a
