@@ -110,13 +110,17 @@ async function read(n, last, text, bare) {
         keepers: said(/keepers: \\[([^\\]]*)\\]/g).flatMap((s) => s.split(/[', ]+/).filter(Boolean)), tables: said(/game: '(\\w+)'/g).map((game) => ({ game })), ways: said(/\\bto: '([\\w-]+)'/g).map((to) => ({ to })) };
     }
   } catch (e) { tell(whole(c.id), e); }
-  // on foot: the ways that are open on both sides, what a card says it runs on into (joins), and a part without gates whose ground runs into its neighbour's
+  // on foot: the ways that are open on both sides, what a card says it runs on into (joins), and a part without gates whose ground runs into its neighbour's. Two gates to the same neighbour are
+  // two ways when they lie more than APART metres from one another on the same side, as Sparrow Town's at 104 and at 67 do
+  const APART = 30, ONLY = / [(][^)]*[)]$/;
   const walks = (done) => {
-  const joins = {}, join = (a, b, how = '') => { const x = whole(a), y = whole(b); if (x !== y) { (joins[x] ??= {})[y + how] = 1; (joins[y] ??= {})[x + how] = 1; } };
+  const joins = {}, gates = {}, join = (a, b, how = '', at = null) => {
+    const x = whole(a), y = whole(b); if (x === y) return; const had = gates[x + ' ' + y] ??= []; /* (the gates of one side: a long bridge has one at each end) */ if (at && !had.some((q) => Math.hypot(q.x - at.x, q.y - at.y, q.z - at.z) < APART)) had.push(at);
+    for (const h of at && had.length > 1 ? [how, ' (' + had.length + ' gates)'] : [how]) { (joins[x] ??= {})[y + h] = 1; (joins[y] ??= {})[x + h] = 1; } };
   const boxes = (c) => c.walk ?? [c.box], meet = (a, b) => boxes(a).some((p) => boxes(b).some((q) => ['x', 'y', 'z'].every((k) => Math.min(p.max[k], q.max[k]) - Math.max(p.min[k], q.min[k]) > .3)));
   const ends = EVERY.filter((c) => c.open); // (the ground of a side story too, though it is no district)
   for (const c of ends) {
-    for (const w of c.ways ?? []) if (of[w.to]?.open && !locked(w, done) && !(of[w.to].ways ?? []).some((q) => q.to === c.id && locked(q, done))) join(c.id, w.to);
+    for (const w of c.ways ?? []) if (of[w.to]?.open && !locked(w, done) && !(of[w.to].ways ?? []).some((q) => q.to === c.id && locked(q, done))) join(c.id, w.to, '', w.at);
     for (const w of c.joins ?? []) if (of[w.to]?.open) join(c.id, w.to);
     for (const w of grounds[c.id]?.ways ?? []) if (of[w.to]?.open && w.to !== c.id) join(c.id, w.to, ' (a door)');
     if (c.ways && !c.ways.length) for (const q of ends) if (q !== c && meet(c, q)) join(c.id, q.id);
@@ -126,7 +130,7 @@ async function read(n, last, text, bare) {
   const stopsOf = (c) => [...Object.keys(c.stops ?? {})], reach = {}; let now;
   for (let k = 0; k <= 20; k++) {
     settle(by(k)); const joins = walks(by(k)), there = new Set(['dragon-gate', ...cards.filter((c) => c.open && stopsOf(c).length).map((c) => whole(c.id))]);
-    for (const a of there) for (const b of Object.keys(joins[a] ?? {})) there.add(b.replace(' (a door)', ''));
+    for (const a of there) for (const b of Object.keys(joins[a] ?? {})) there.add(b.replace(ONLY, ''));
     for (const a of there) reach[a] ??= k; if (k === n) now = there;
   }
   // (a way that a mission opens counts once players are led to that mission, whatever state is asked for; until then it is named beside the others)
