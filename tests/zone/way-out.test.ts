@@ -15,6 +15,7 @@ const OUT: Readonly<Record<string, string>> = {
   'src/zone/open/food.ts': 'ends by itself',
   'src/zone/open/radio.ts': 'a finger turns the knob, and Let go can be tapped',
   'src/zone/stories/run.ts': 'the words\' own buttons',
+  'src/zone/stories/side.ts': 'its question is a prompt one can tap, things on a shelf are buttons, and Get up is a button of its own',
 };
 const files = (dir: string): string[] => readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts')).map((f) => join(dir, f));
 describe('a deed that takes the stick away', () => {
