@@ -8,7 +8,8 @@ import { zone } from '../../src/districts/black-streets/zone';
 import { ground, LEVEL } from '../../src/dungeons/drains';
 import { Flood, FLOOD } from '../../src/dungeons/drains/flood';
 import { lid, OVER } from '../../src/dungeons/drains/lid';
-import { BRIM, build, SPOTS, water } from '../../src/dungeons/drains/look';
+import { build, SPOTS } from '../../src/dungeons/drains/look';
+import { BRIM, water } from '../../src/dungeons/drains/water';
 import { DEEP, GAPS, v, wet, Z } from '../../src/dungeons/drains/where';
 import { GridNav } from '../../src/foes/nav';
 import { open, type Bout } from '../../src/kit/bout';
@@ -34,7 +35,7 @@ describe('the main drain', () => {
   });
   it('is seen from the walkways as a wave with a crest, and never runs over them', () => {
     const f = new Flood(); while (f.front === null) f.tick(M.tick); while (f.front !== null && f.front > 20) f.tick(M.tick); const z = f.front!, high = Array.from({ length: 60 }, (_, i) => f.over(z - 1 + i * 0.1));
-    expect(DEEP + Math.max(...high)).toBeGreaterThan(0.2); expect(f.over(z - 1)).toBeLessThan(0.05); expect(f.over(z + 5)).toBeLessThan(-DEEP); expect(DEEP + BRIM).toBeLessThan(-0.05);
+    expect(DEEP + Math.max(...high)).toBeGreaterThan(0.9); expect(f.over(z - 1)).toBeLessThan(0.05); expect(f.over(z + 5)).toBeLessThan(-DEEP); expect(DEEP + BRIM).toBeLessThan(-0.05);
   });
   it('comes again and again, at the same pace', () => { const f = new Flood(), at: number[] = []; for (let t = 0; t < 60; t += M.tick) if (f.tick(M.tick)) at.push(t); expect(at.length).toBe(4); expect(at[2]! - at[1]!).toBeCloseTo(FLOOD.every, 0); });
   it('is won by an ordinary player of its level, with the water running', async () => {

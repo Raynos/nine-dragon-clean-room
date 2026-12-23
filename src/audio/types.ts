@@ -24,7 +24,7 @@ export const SFX_IDS = [
   // Fei's little box, held towards a machine: it listens (one beat of it: play it again and again, higher as the bar fills), it has it, it lost it
   'box_listen', 'box_has', 'box_lost',
   // what comes down: a crack that runs through a wall, a wall, a tower
-  'wall_crack', 'wall_fall', 'tower_fall', 'blast', 'groan', 'steel_snap', 'block_fall', 'rubble',
+  'wall_crack', 'wall_fall', 'tower_fall', 'blast', 'water_comes', 'water_runs', 'groan', 'steel_snap', 'block_fall', 'rubble',
   // player state
   'hurt', 'death', 'heal', 'level_up', 'xp_tick', 'low_hp_beat',
   // world + ui

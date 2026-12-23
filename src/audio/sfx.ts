@@ -141,6 +141,18 @@ export const RECIPES: Record<SfxId, Recipe> = {
     debris(s, 0.25, 10, 0.12);
   } },
   // concrete and the iron in it, bending: low, uneven, a little like an animal
+  // much water, let go far up a drain: a deep rumble that grows for three seconds until it is there; and then it goes by, and thins out
+  water_comes: { g: 1.1, sp: 0.4, ref: 24, duck: 0.2, fn: (s) => {
+    s.noise({ dur: 3.6, a: 3, peak: 1, color: 'b', type: 'lowpass', f: 90, f2: 420, q: 0.8 });
+    s.noise({ dur: 3.5, a: 3.1, peak: 0.3, color: 'p', type: 'bandpass', f: 420, f2: 1500, q: 0.6 });
+    for (let i = 0; i < 9; i++) s.noise({ t: 0.5 + i * 0.32, dur: 0.22, a: 0.08, peak: 0.03 + i * 0.03, color: 'b', type: 'lowpass', f: rand(120, 260), q: 3 });
+  } },
+  water_runs: { g: 1.1, sp: 0.6, ref: 22, duck: 0.35, fn: (s) => {
+    thump(s, 0, 70, 30, 0.5, 0.8);
+    s.noise({ dur: 3.8, a: 0.12, peak: 0.9, color: 'b', type: 'lowpass', f: 1300, f2: 240, q: 0.6 });
+    s.noise({ dur: 3.2, a: 0.5, peak: 0.42, color: 'p', type: 'bandpass', f: 2600, f2: 900, q: 0.5 });
+    for (let i = 0; i < 12; i++) s.noise({ t: 0.4 + i * 0.24, dur: 0.12, a: 0.02, peak: rand(0.06, 0.2), type: 'bandpass', f: rand(700, 2400), q: 1.6 });
+  } },
   groan: { g: 0.7, sp: 1.5, ref: 12, fn: (s) => {
     s.noise({ dur: 0.9, a: 0.15, peak: 0.5, color: 'b', type: 'bandpass', f: rand(150, 210), f2: rand(90, 120), q: 9 });
     s.noise({ t: 0.12, dur: 0.7, a: 0.2, peak: 0.28, type: 'bandpass', f: rand(380, 460), f2: rand(290, 330), q: 14 });

@@ -1,27 +1,36 @@
-// What the main drain looks like and what of it is solid; and its water, drawn from flood.ts.
-import { cameraPosition, dot, float, mix, mx_noise_float, normalize, positionWorld, sin, smoothstep, time, transformNormalToView, uniform, vec2, vec3 } from 'three/tsl';
-import * as THREE from 'three/webgpu';
-import type { Extra, Game, PlaceParts } from '../../../pages/one/types';
+// What the main drain looks like and what of it is solid. (Its water: water.ts. Light in the air, drops, the gangs' lamps: air.ts.)
+import type { PlaceParts } from '../../../pages/one/types';
 import { Set4 } from '../../one/m4/build';
 import { P, type Paint } from '../../one/m4/paints';
-import { Flood, SWEEPS } from './flood';
 import { CHANNEL, DEEP, GAPS, HIGH, mark, MOUTH, STEP, STEPS, v, WALL, Z } from './where';
 
-const BRICK: Paint = { scan: 'paving-blocks', tint: [0.34, 0.29, 0.25], wet: 0.5, grime: 1 }, FLOOR: Paint = { ...P.stone, tint: [0.36, 0.37, 0.36], wet: 0.7 }, BED: Paint = { ...P.stone, tint: [0.2, 0.22, 0.22], wet: 1 };
+const BRICK: Paint = { scan: 'paving-blocks', tint: [0.5, 0.34, 0.25], wet: 0.9, grime: 0.9 }, FLOOR: Paint = { scan: 'paving-granite', tint: [0.4, 0.4, 0.38], wet: 0.95, grime: 0.8 }, SLIME: Paint = { scan: 'plaster-mossy', tint: [0.5, 0.95, 0.28], wet: 0.9, grime: 0.25 }, BED: Paint = { ...P.stone, tint: [0.2, 0.22, 0.22], wet: 1 };
 const IRON: Paint = { ...P.iron, tint: [0.28, 0.23, 0.19] }, WARM = [1, 0.62, 0.3] as const, COLD = [0.55, 0.72, 1] as const, T = 0.5;
 export const SPOTS = {
   start: mark(0, -2.4, 0), hatch: mark(-2.9, -3.9, -Math.PI / 2), sluice: mark(0, 39, Math.PI), 'find mouth': mark(8, 27.5, Math.PI / 2, MOUTH.floor),
 } as const;
 
+/** where the red lamps hang: x and z */
+export const REDS: readonly (readonly [number, number])[] = [[0, Z.end - 0.3], [0, Z.back + 0.3], ...[7, 15, 23, 31].flatMap((z) => [[-WALL + 0.16, z], [WALL - 0.16, z + 2]] as const)];
+/** the grates in the roof that cold light falls through, x and z: one before him when he has come down, one over the channel half way */
+export const GRATES = [[1.1, 1.7], [-0.5, 18.2]] as const;
+/** a pipe across the drain, under the ribs: at these z */
+const ACROSS = [12.3, 26.4], PIPE = HIGH - 1.25;
+/** where it drips, x y z: from the two long pipes and from those across */
+export const DRIPS: readonly (readonly [number, number, number])[] = [[-1.1, PIPE - 0.12, ACROSS[0]!], [0.8, PIPE - 0.12, ACROSS[0]!], [3.1, PIPE - 0.12, ACROSS[0]!], [-3.2, PIPE - 0.12, ACROSS[1]!], [0.3, PIPE - 0.12, ACROSS[1]!], ...[-1.4, 5.6, 9.6, 17.2, 21.4, 30.4, 35].map((z, i) => [(i % 2 ? 1 : -1) * (WALL - 0.42), PIPE - 0.17, z] as const)];
+const any = (n: number): number => { const s = Math.sin(n * 91.7) * 4375.5; return s - Math.floor(s); };
+
 export function build(): PlaceParts {
   const s = new Set4(), { shape } = s, { back, drain, sluice, end } = Z;
+  // green at the water's edge: a ragged band on the floor beside it, and one up the foot of a wall
+  const green = (x: number, z0: number, z1: number, way: number, wall = 0): void => { for (let z = z0, a = any(z0 + x), i = 0; z < z1; z += 0.35, i++) { const to = Math.min(z1, z + 0.35), b = any(to * 3.1 + x), p = (z: number, q: number): [number, number, number] => (wall ? [x + way * 0.006, 0.004 + q * wall, z] : [x - way * (0.05 + q * q * 0.5), 0.006, z]), foot = (z: number): [number, number, number] => (wall ? [x + way * 0.006, 0, z] : [x, 0.006, z]); if (way > 0 === !wall) shape.quad(foot(z), p(z, a), p(to, b), foot(to), SLIME, { normal: wall ? [way, 0, 0] : [0, 1, 0] }); else shape.quad(foot(to), p(to, b), p(z, a), foot(z), SLIME, { normal: wall ? [way, 0, 0] : [0, 1, 0] }); a = b; } };
   // under the hatch, and the platform over the sluice: dry floors as high as the walkways
   s.floor(-WALL, WALL, 0, back, drain, FLOOR, 1.2); s.floor(-WALL, WALL, 0, sluice, end, FLOOR, 0.22);
   // the channel's bed; two steps down to it; and a walkway on each side with its gap, where the pieces lie in the water
   s.floor(-WALL, WALL, DEEP, drain, end, BED);
   for (const side of [-1, 1]) {
     const gap = GAPS.find((g) => g.side === side)!, x = (a: number, b: number): [number, number] => (side < 0 ? [-b, -a] : [a, b]);
-    for (const [z0, z1] of [[drain, gap.z0], [gap.z1, sluice]] as const) { s.floor(...x(STEPS, WALL), 0, z0, z1, FLOOR, 0.6); s.floor(...x(CHANNEL, STEPS), STEP, z0, z1, FLOOR, 0.3); }
+    for (const [z0, z1] of [[drain, gap.z0], [gap.z1, sluice]] as const) { s.floor(...x(STEPS, WALL), 0, z0, z1, SLIME, 0.6, { top: FLOOR }); s.floor(...x(CHANNEL, STEPS), STEP, z0, z1, SLIME, 0.3); green(side * STEPS, z0, z1, -side); }
     // steps out of the channel at both ends of the gap
     s.floor(...x(STEPS, WALL), STEP, gap.z0, gap.z0 + 0.55, FLOOR, 0.3); s.floor(...x(STEPS, WALL), STEP, gap.z1 - 0.55, gap.z1, FLOOR, 0.3);
     shape.box([x(3.2, 4.4)[0], DEEP, gap.z0 + 1.5], [x(3.2, 4.4)[1], DEEP + 0.16, gap.z0 + 2.7], FLOOR, { bevel: 0.04 });
@@ -34,6 +43,12 @@ export function build(): PlaceParts {
   // ribs over the drain, the slanted brick between wall and roof, a pipe along each wall
   for (let z = drain + 1; z < end; z += 4) { shape.box([-WALL, HIGH - 0.45, z], [WALL, HIGH, z + 0.5], BRICK); for (const x of [-1, 1]) shape.box([x < 0 ? -WALL : WALL - 0.3, STEP, z], [x < 0 ? -WALL + 0.3 : WALL, HIGH, z + 0.5], BRICK, { bevel: 0.03 }); }
   for (const x of [-1, 1]) { shape.box([x < 0 ? -WALL : WALL - 1.1, HIGH - 0.9, back], [x < 0 ? -WALL + 1.1 : WALL, HIGH, end], BRICK, { bevel: 0.3 }); shape.tube([[x * (WALL - 0.42), HIGH - 1.25, back], [x * (WALL - 0.42), HIGH - 1.25, end]], 0.15, IRON, 10); }
+  for (const x of [-1, 1]) green(x * WALL, back, end, -x, 0.55);
+  // pipes across the drain that drip into it; and short ones out of the walls, each with what has run out of it for years
+  for (const z of ACROSS) { shape.tube([[-WALL, PIPE, z], [WALL, PIPE, z]], 0.11, IRON, 10); for (const x of [-2.1, 0, 2.1]) shape.tube([[x - 0.05, PIPE, z], [x + 0.05, PIPE, z]], 0.15, IRON, 10, true); }
+  for (const [side, z] of [[1, 5.9], [-1, 10.6], [1, 18.9], [-1, 25.3], [1, 34.4]] as const) { const x = side * WALL; shape.tube([[x, 1.25, z], [x - side * 0.28, 1.22, z]], 0.13, IRON, 12, true); shape.box([side < 0 ? x : x - 0.008, 0, z - 0.13], [side < 0 ? x + 0.008 : x, 1.15, z + 0.11], SLIME); green(x - side * 0.02, z - 0.7, z + 0.7, side); }
+  // the grates: evening above, a frame and bars before it
+  for (const [x, z] of GRATES) { const y = HIGH - 0.012, a = 0.6; shape.quad([x - a, y, z - a], [x + a, y, z - a], [x + a, y, z + a], [x - a, y, z + a], { scan: 'plain', tint: [0.5, 0.68, 1], glow: 0.55 }); for (let k = -4; k <= 4; k++) shape.box([x + k * 0.15 - 0.018, HIGH - 0.09, z - a], [x + k * 0.15 + 0.018, HIGH - 0.03, z + a], IRON); for (const k of [-1, 1]) { shape.box([x - a - 0.08, HIGH - 0.13, z + k * a - 0.05], [x + a + 0.08, HIGH, z + k * a + 0.05], IRON); shape.box([x + k * a - 0.05, HIGH - 0.13, z - a], [x + k * a + 0.05, HIGH, z + a], IRON); } shape.lamp({ at: [x, HIGH - 0.8, z], colour: COLD, power: 46, reach: 10, kind: 'lamp' }); }
   // the sluice: bars under the platform where the water comes from, and under the hatch's floor where it goes
   for (const z of [sluice + 0.05, drain - 0.05]) for (let x = -1.8; x <= 1.81; x += 0.36) shape.tube([[x, DEEP, z], [x, -0.05, z]], 0.03, IRON, 6);
   // the wheel that lets it go, on the end wall; and the rungs he came down by
@@ -48,53 +63,5 @@ export function build(): PlaceParts {
     look: { shapes: { all: shape } }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, lights: { clock: 23.5, open: 0, faces: 0.5 }, marks: SPOTS,
     // (under its lowest floor: whoever lands on that must still be over the box's foot)
     box: { min: v(-WALL, DEEP - 0.6, back), max: v(MOUTH.x1, 2.4, end) },
-  };
-}
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type N = any;
-/** black, and the lamps broken up on its ripples, as on the river (src/districts/black-streets/gorge.ts); it runs toward the hatch. Behind the front of a flood (`front`, z) it is white with
- *  foam, torn into streaks the further back it lies */
-function blackWater(front: N): THREE.MeshStandardNodeMaterial {
-  const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.2, metalness: 0 }), p: N = vec2(positionWorld.x, positionWorld.z), t: N = time; let lean: N = vec2(0, 0);
-  for (const [x, z, long, pace, tall] of [[0.2, 0.98, 1.3, -1.6, 1], [-0.5, 0.86, 0.7, -1.9, 0.8], [0.6, 0.8, 0.38, -2.2, 0.6]] as const) lean = lean.add(vec2(x, z).mul(sin(dot(p, vec2(x, z)).sub(t.mul(pace)).div(long).mul(6.283)).mul(tall * 0.07)));
-  m.normalNode = normalize(transformNormalToView(normalize(vec3(lean.x, 1, lean.y)))); const back: N = positionWorld.z.sub(front), band: N = smoothstep(-0.12, 0.12, back).mul(float(1).sub(smoothstep(0.7, 6, back)));
-  const torn: N = mx_noise_float(vec3(positionWorld.x.mul(5), positionWorld.z.mul(1.6).add(t.mul(3)), t.mul(1.5))).mul(0.5).add(mx_noise_float(vec3(positionWorld.x.mul(17), positionWorld.z.mul(9).add(t.mul(9)), t.mul(3))).mul(0.4));
-  const foam: N = band.mul(1.35).add(torn).sub(0.45).clamp(0, 1).mul(band.greaterThan(0.01).select(1, 0));
-  m.colorNode = mix(mix(vec3(0.012, 0.018, 0.02), vec3(0.03, 0.04, 0.042), float(1).sub(normalize(cameraPosition.sub(positionWorld)).y.abs())), vec3(0.62, 0.66, 0.64), foam); m.roughnessNode = mix(float(0.2), float(0.9), foam); return m;
-}
-/** m over the channel's floor: beside the channel, under the walkways and in their gaps, it never gets higher, and so never over a dry floor */
-export const BRIM = 0.5;
-/** foam and spray at the head of the wave */
-const DROPS = 420;
-/** where the red lamps hang: x and z */
-const REDS: readonly (readonly [number, number])[] = [[0, Z.end - 0.3], [0, Z.back + 0.3], ...[7, 15, 23, 31].flatMap((z) => [[-WALL + 0.16, z], [WALL - 0.16, z + 2]] as const)];
-/** The water: a dark sheet in the channel that rises behind a white front, red lamps along the whole drain that wake when it is let go, and what it does to them all */
-export function water(game: Game): Extra & { flood: Flood } {
-  const flood = new Flood(), g = new THREE.Group(), N = 170, long = Z.sluice - Z.drain;
-  const front = uniform(1e4), wetSkin = blackWater(front), foam = new THREE.MeshStandardNodeMaterial({ color: 0xc4cdca, roughness: 0.7 }), red = new THREE.MeshBasicNodeMaterial({ color: 0x200202 });
-  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(WALL * 2, long, WALL * 2, N).rotateX(-Math.PI / 2), wetSkin); sheet.position.set(0, DEEP, (Z.drain + Z.sluice) / 2); sheet.frustumCulled = false; g.add(sheet);
-  const head = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.024, 0), foam, DROPS), m = new THREE.Matrix4(), q = new THREE.Quaternion(), at = new THREE.Vector3(), size = new THREE.Vector3(); head.frustumCulled = false; head.visible = false; g.add(head);
-  // (whichever way he looks, and with the sound off, he sees one of them; and one red light goes along with him, so that walls, floor and men turn red round him)
-  const bulb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.085, 14, 10), red, REDS.length), light = new THREE.PointLight(new THREE.Color().setRGB(1, 0.12, 0.05), 0, 18, 1.4); REDS.forEach(([x, z], i) => bulb.setMatrixAt(i, m.makeTranslation(x, 3, z))); bulb.frustumCulled = false; g.add(bulb, light); game.scene.add(g);
-  const y = sheet.geometry.attributes.position as THREE.BufferAttribute, taken = new Set<object>(); let t = 0, heard = false;
-  return {
-    flood,
-    tick(dt) {
-      const { fight } = game, { hero, fighter } = fight, p = hero.pos, go = flood.tick(dt);
-      if (flood.warns > 0 && !heard) { heard = true; game.sound('bell', v(0, 1.5, Z.end)); } if (go) { heard = false; taken.clear(); game.sound('flame_burst', v(0, 0, Z.sluice)); }
-      if (flood.front === null) return;
-      if (!taken.has(hero) && flood.takes(p)) { taken.add(hero); const share = Math.min(SWEEPS.share, (fighter.hp - 2) / fighter.maxHp); if (share > 0) fighter.scathe('water', share, { x: 0, y: 0, z: -1 }, SWEEPS.knock, 'stagger'); }
-      for (const f of fight.foes) if (f.alive && !taken.has(f) && flood.takes(f.pos)) { taken.add(f); f.hurl(0, -SWEEPS.foe, SWEEPS.lift); }
-    },
-    draw(dt) {
-      t += dt; const f = flood.front; front.value = f ?? 1e4; for (let i = 0; i <= N; i++) { const z = -long / 2 + (long * i) / N, h = 0.03 + flood.over(z + sheet.position.z) + 0.02 * Math.sin(z * 2.1 + t * 7) * (0.3 + flood.level); for (let k = 0; k <= WALL * 2; k++) y.setY(i * (WALL * 2 + 1) + k, Math.abs(k - WALL) < CHANNEL ? h : Math.min(h, BRIM)); } y.needsUpdate = true; sheet.geometry.computeVertexNormals();
-      head.visible = f !== null; if (f !== null) { for (let i = 0; i < DROPS; i++) {
-        // one in four rides on the crest, the others are thrown ahead of it and fall; each is drawn out along its way
-        const a = i * 2.399, x = -CHANNEL + ((i * 0.618) % 1) * CHANNEL * 2, age = (t * 2.3 + i * 0.377) % 1, flies = i % 4 > 0, z = flies ? f + 0.5 - age * 1.9 : f + 0.55 + 0.5 * Math.sin(a * 5) * age;
-        at.set(x, DEEP + (flies ? 0.75 + 1.5 * age - 2.3 * age * age : flood.over(z) + 0.02), z); const s = (0.35 + 0.9 * ((i * 0.731) % 1)) * (1 - 0.6 * age); size.set(s, s * (flies ? 0.8 : 0.45), s * (flies ? 2.2 : 1.7)); head.setMatrixAt(i, m.compose(at, q, size)); } head.instanceMatrix.needsUpdate = true; }
-      const on = flood.warns > 0 ? 0.5 + 0.5 * Math.sin(t * 18) : f !== null ? 1 : 0; red.color.setRGB(0.025 + 6 * on, 0.002 + 0.35 * on, 0.002 + 0.12 * on); light.intensity = (f === null ? 55 : /* (or the foam is red) */ 5) * on; light.position.set(0, 3.2, Math.max(Z.back + 1, Math.min(Z.end - 1.1, game.hero.pos.z + 2)));
-    },
-    stop() { game.scene.remove(g); for (const o of [sheet, head, bulb]) { o.geometry.dispose(); (o.material as THREE.Material).dispose(); } },
   };
 }

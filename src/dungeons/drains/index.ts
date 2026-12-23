@@ -7,7 +7,9 @@ import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { Ground } from '../../zone/grounds';
-import { build, SPOTS, water } from './look';
+import { air } from './air';
+import { build, SPOTS } from './look';
+import { water } from './water';
 import { DEEP, v } from './where';
 
 export const LEVEL = 12;
@@ -37,5 +39,5 @@ export const ground: Ground = {
 const open = async (host: Host): Promise<OneGame> => OneGame.open('drains', host.screen as unknown as Screen, build(), host.drift, host.input, host.told, 'start');
 export const free: Free = {
   place: 'drains', mark: SPOTS.start, open, spot: (name) => SPOTS[name as keyof typeof SPOTS] ?? null, sounds: { mission: 'drains', place: 'drains' }, ground,
-  async opens(game) { game.extras.add(water(game)); }, rise: () => SPOTS.start,
+  async opens(game) { game.extras.add(water(game)); game.extras.add(air(game, [FRONT, MIDDLE])); }, rise: () => SPOTS.start,
 };
