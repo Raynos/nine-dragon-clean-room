@@ -1,17 +1,22 @@
-// Which finished body stands in for each of the newer kinds, and the plain thing in his hands, until each has a body of his
-// own: only the gangs' are made. Cost: one to three draws a man, for he is looked at on a test ground, not in the city.
+// Whose bodies each of the newer kinds has, and what is put in his hands. The toll gunner borrows the gangs' toll shooter's;
+// a kind that is not listed gets the neon gunner's.
+// Cost of what he holds: one to three draws a man.
 import * as THREE from 'three/webgpu';
 import { GANG, type GangRole } from '../../hero/gang';
 import type { CreateOptions, Hero } from '../../hero/hero';
 import { CREW, GUNNERS, SERGEANT, SHIELDS } from './crew';
+import { shortSword } from '../bosses/sung-body';
 import { DOCKERS } from './dockers';
 import { SPEARS } from './gatemen';
 import { carbine, hook, longRifle, shield, spear, tollGun, wrench } from './gear';
+import { FENCERS, KNIFERS } from './hired';
+import { BREAKERS, DROPPERS, GRENADES, SLINGERS, TORCHES } from './lampless';
 import { arcs } from './spark';
+import { SENIORS, STUDENTS } from './students';
 import { HOOKMEN, signal, WINCHMEN } from './winch';
 import type { Shown } from '../mind';
 
-const BLADED = new Set(['student', 'senior', 'dashsword', 'knives']);
+const LAST: Readonly<Record<string, readonly (GangRole & Pick<CreateOptions, 'fittings'>)[]>> = { dropper: DROPPERS, slinger: SLINGERS, lampbreaker: BREAKERS, torch: TORCHES, grenade: GRENADES };
 /** `bare`: without what that body was made holding */
 export function bodiesOf(kind: string): { roles: readonly (GangRole & Pick<CreateOptions, 'fittings'>)[]; bare: boolean } {
   if (kind === 'cleaver') return { roles: GANG.cleaver_boy, bare: false };
@@ -23,7 +28,10 @@ export function bodiesOf(kind: string): { roles: readonly (GangRole & Pick<Creat
   if (kind === 'hookman') return { roles: HOOKMEN, bare: true };
   if (kind === 'winchman') return { roles: WINCHMEN, bare: true };
   if (kind === 'spear') return { roles: SPEARS, bare: true };
-  return { roles: BLADED.has(kind) || kind === 'tollgun' ? [GANG.toll_shooter[1], GANG.toll_shooter[0]] : GANG.visor_gunner, bare: true };
+  if (kind === 'dashsword' || kind === 'knives') return { roles: kind === 'knives' ? KNIFERS : FENCERS, bare: true };
+  if (kind === 'student' || kind === 'senior') return { roles: kind === 'senior' ? SENIORS : STUDENTS, bare: true };
+  const last = LAST[kind]; if (last) return { roles: last, bare: true };
+  return { roles: kind === 'tollgun' ? [GANG.toll_shooter[1], GANG.toll_shooter[0]] : GANG.visor_gunner, bare: true };
 }
 
 const DARK = new THREE.MeshStandardNodeMaterial({ color: 0x23262b, roughness: 0.6 }), STEEL = new THREE.MeshStandardNodeMaterial({ color: 0xc9d0d4, roughness: 0.28, metalness: 0.8 });
@@ -42,17 +50,17 @@ export function thingOf(kind: string, body: Hero): Thing {
   const s = body.body.s, { gripR, gripL } = body.sockets;
   const add = (g: THREE.BufferGeometry, y: number, m = DARK, on = gripR, z = 0) => { const mesh = new THREE.Mesh(g, m); mesh.position.set(0, y * s, z * s); mesh.castShadow = true; on.add(mesh); };
   const rod = (from: number, to: number, thick: number, m = DARK, end = thick) => add(new THREE.CylinderGeometry(end * s, thick * s, (to - from) * s, 12), (from + to) / 2, m);
-  const bar = (from: number, to: number, w: number, d: number, m = DARK, on = gripR) => add(new THREE.BoxGeometry(w * s, (to - from) * s, d * s), (from + to) / 2, m, on);
   switch (kind) {
     case 'baton': rod(-0.16, 0.5, 0.019, DARK, 0.016); rod(0.5, 0.58, 0.015, LIVE, 0.011); gripR.add(arcs(0.2 * s, 0.62 * s, 0.03 * s)); break;
     case 'sergeant': rod(-0.24, 0.84, 0.021, DARK, 0.019); rod(0.84, 0.95, 0.019, LIVE, 0.013); gripR.add(arcs(0.42 * s, 1 * s, 0.034 * s)); break;
     case 'shield': rod(-0.1, 0.58, 0.019, DARK, 0.016); break;
     case 'hookman': gripR.add(wrench(s)); break;
-    case 'dropper': bar(0.02, 0.26, 0.008, 0.03); bar(0.02, 0.26, 0.008, 0.03, DARK, gripL); break;
+    case 'dropper': for (const on of [gripR, gripL]) on.add(shortSword(s, 0.2)); break;
     case 'slinger': rod(-0.5, 0, 0.008); break;
     case 'grenade': rod(-0.045, 0.085, 0.03, RED); break;
-    case 'student': case 'senior': case 'dashsword': bar(0.06, 0.82, 0.008, 0.032, STEEL); rod(-0.12, 0.08, 0.014); break;
-    case 'knives': bar(-0.305, -0.035, 0.008, 0.03, STEEL); bar(-0.305, -0.035, 0.008, 0.03, STEEL, gripL); break;
+    case 'student': case 'senior': case 'dashsword': gripR.add(shortSword(s, 0.76)); break;
+    // (the points come out below his fists)
+    case 'knives': for (const on of [gripR, gripL]) { const k = shortSword(s, 0.24); k.rotation.x = Math.PI; on.add(k); } break;
     case 'tollgun': gripR.add(tollGun(s)); break;
     case 'rifle': gripR.add(carbine(s)); break;
     case 'marksman': gripR.add(longRifle(s)); break;

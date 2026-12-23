@@ -24,7 +24,7 @@ export function knots(W: Wardrobe, col: RGB, at: readonly number[] = [0.07, 0.3,
 }
 
 /** a sash no wider than two fingers, tied at the left with short ends */
-function narrowSash(W: Wardrobe, col: RGB): void {
+export function narrowSash(W: Wardrobe, col: RGB): void {
   const { B, gear: g } = W, s = B.s, yb = beltY(B) - 0.012 * s, m = g.mark(), skin = (p: THREE.Vector3, o: Skin): void => { B.torsoSkin(p, o); };
   g.tube([[-0.024, 0.004], [-0.027, 0.013], [-0.019, 0.0175], [0, 0.0165], [0.019, 0.0175], [0.027, 0.013], [0.024, 0.004]].map(([d, e]) => ({ ...coatRing(B, yb + d * s, e * s), s: d })), 30, { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => skin(p, o), disp: (r, i, a) => (i > 1 && i < 5 ? 0.0028 * s * Math.sin(r.s! * 300 + 2 * Math.sin(a * 3)) : 0), col: (r, i, a, o) => { const k = i % 6 ? 0.9 + 0.14 * Math.sin(r.s! * 300 + 2 * Math.sin(a * 3)) : 0.5; for (let j = 0; j < 3; j++) o[j] = col[j] * k; } });
   g.smooth(m);
@@ -56,9 +56,9 @@ export function hangs(body: Hero, bone: number, o: THREE.Object3D): void {
   const { restPos, restQ } = body.rig, back = restQ[bone].clone().invert();
   o.position.sub(restPos[bone]).applyQuaternion(back); o.quaternion.premultiply(back); body.bones[bone].add(o);
 }
-/** a straight blade as long as a forearm with its hand, two edges and a ridge, a small brass guard, a dark grip */
-function shortSword(s: number): THREE.Mesh {
-  const L = 0.55, prof = [[0, 0.0165], [0.36, 0.0145], [0.49, 0.0125], [L, 0.0004]] as const, pos: number[] = [], col: number[] = [], idx: number[] = [], c = new THREE.Color();
+/** a straight blade, two edges and a ridge, a small brass guard, a dark grip; `L`: how long from the guard (m), 0.55 as long as a forearm with its hand */
+export function shortSword(s: number, L = 0.55): THREE.Mesh {
+  const prof = [[0, 0.0165], [L * 0.65, 0.0145], [L - 0.06, 0.0125], [L, 0.0004]] as const, pos: number[] = [], col: number[] = [], idx: number[] = [], c = new THREE.Color();
   const put = (p: THREE.Vector3, h: number, k = 1): void => { pos.push(p.x, p.y, p.z); c.set(h).multiplyScalar(k); col.push(c.r, c.g, c.b); };
   // (each of the four faces has corners of its own, so the ridge and the edges are sharp)
   for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
