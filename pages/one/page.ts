@@ -63,6 +63,8 @@ const ANYWAY = 'nine-dragon anyway', warned = (): Promise<void> => new Promise((
   at.append(Object.assign(document.createElement('p'), { textContent: 'Not ready for phones yet. Please play on a computer.' }), on); on.addEventListener('click', () => { try { sessionStorage.setItem(ANYWAY, 'yes'); } catch { /* then he is asked again */ } at.remove(); go(); }); document.body.append(at);
 });
 /** how far it has come: index.html watches it, and opens the page once more when nothing moves for 20 s */
+/** `work`, or after `ms` whatever `late` gives. The clock ends with the work: left running, it held on to the whole place he had left, for 40 s (23 December 2026) */
+const atMost = (work: Promise<unknown>, ms: number, late: () => unknown = () => undefined): Promise<unknown> => { let clock = 0; return Promise.race([work, new Promise((done) => { clock = window.setTimeout(() => done(late()), ms); })]).finally(() => clearTimeout(clock)); };
 const step = (name: string): void => { document.documentElement.dataset.step = name; };
 /** a file that did not come: the page opens once more, if it has not done so already. True: it does */
 /** a picture that does not come says so with a bare event, and only its element knows which */
@@ -187,7 +189,7 @@ async function boot(): Promise<void> {
   /** `to`: it is a way to another part of the same place, a journey by the map. Then that part's first picture stands there meanwhile, as at a door, and goes when what is seen of it is whole */
   let away = false; const covered = async (work: () => Promise<void> | void, to?: { place: string; spot?: string; name: string }): Promise<void> => {
     const rest = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms)); covers++; dark(true); if (to) { stands(to, false); wait.textContent = 'Loading'; document.body.classList.add('loading'); if (game) nearFirst(game); }
-    try { await rest(400); /* (nothing goes on where he leaves: its ticks called for the ground there while `work` called for the ground here, and each sent the other's away again) */ away = !!to; try { if (!gone) await work(); } finally { away = false; } const t = time; while (!gone && time === t) await rest(16); if (to && !gone) await Promise.race([screen.shaders.all(() => screen.pictures), /* (as at a door) */ rest(40000)]); }
+    try { await rest(400); /* (nothing goes on where he leaves: its ticks called for the ground there while `work` called for the ground here, and each sent the other's away again) */ away = !!to; try { if (!gone) await work(); } finally { away = false; } const t = time; while (!gone && time === t) await rest(16); if (to && !gone) await atMost(screen.shaders.all(() => screen.pictures), /* (as at a door) */ 40000); }
     finally { covers--; if (!gone && !covers) { if (to) screen.shaders.later?.lifts(); document.body.classList.remove('loading'); wait.textContent = ''; dark(false); lifts(); } }
   };
   /** Under the cover only what the first picture needs gets its shader: he, whoever stands near, and what is near of the place. The rest comes when the cover has lifted, the mirror in the floor last (src/look/later.ts) */
@@ -225,7 +227,7 @@ async function boot(): Promise<void> {
   /** black, and nothing goes on, until a place's first pictures are whole: its shaders are made beside the drawing, and what is not ready is missing from the picture */
   const cover = (): void => {
     veiled = true; dark(true); /* (not in a mission yet: its first film may look far away) */ if (free && game) nearFirst(game); const ahead = warm; warm = null; const whole = async (): Promise<void> => { await ahead; step('warm'); await firstPictures({ arrived: () => (game as OneGame | null)?.arrived?.(), shaders: screen.shaders, light: () => ((game as OneGame | null)?.light as { air?: { came: boolean } } | undefined)?.air?.came, anew: () => (game as OneGame | null)?.view?.anew(), pictures: () => screen.pictures, step }); };
-    void Promise.race([whole(), /* (only so that nobody waits for ever: what is not ready then is missing from the picture. But never he himself: when this was 15 s, he stood there twice as a hat and a face) */ new Promise((r) => setTimeout(r, 40000)).then(() => { const him = (game as OneGame | null)?.him?.group; return him && !gone ? screen.shaders.stands(him, () => screen.pictures) : undefined; })]).then(async () => {
+    void atMost(whole(), /* (only so that nobody waits for ever: what is not ready then is missing from the picture. But never he himself: when this was 15 s, he stood there twice as a hat and a face) */ 40000, () => { const him = (game as OneGame | null)?.him?.group; return him && !gone ? screen.shaders.stands(him, () => screen.pictures) : undefined; }).then(async () => {
       if (gone) return; /* (tools/open-pages.mjs counts until here) */ document.documentElement.dataset.shown = 'yes'; if (chosen) { wait.textContent = ''; input.blocked = true; if (!await chosen || gone) return; input.blocked = false; }
       veiled = false; screen.shaders.later?.lifts(); if (free) shelf?.removeItem('spot'); /* (not before he is seen standing there: who shut the page while the street was loading stood somewhere else the next time) */ if (free) await new Promise((r) => setTimeout(r, 400)); if (gone) return; /* (his camera begins in the wall behind him, and comes out of it under the cover) */ document.body.classList.remove('loading'); wait.textContent = ''; if (!behind) dark(false);
       lifts();
@@ -268,7 +270,7 @@ async function boot(): Promise<void> {
     const now = game!, p = playing, f = now.fight.fighter;
     const evening = mission.dusk?.[run.beat.id]; if (evening !== undefined) { const to = evening; dusk = !live() && Math.abs(to - dusk) > 0.25 || dusk - to > 0.2 ? to : dusk + Math.max(0, Math.min(dt * (dusk < to ? 0.03 : 0.004), to + 0.1 - dusk)); now.light.dusk(dusk); }
     // (from one film to the next its last picture stands until the next one is there: no flash of the game's own lens in between)
-    renderInfo(); if (run.phase !== 'opens' || !now.filmed) now.draw(dt, clock.between, p); one.update(dt, { eye: now.camera.position, look: now.cam.look });
+    renderInfo(); if (run.phase !== 'opens' || !now.filmed) now.draw(dt, clock.between, p); one.update(dt, { eye: now.camera.position, look: now.cam.look }, free && town && goes.place === 'city' ? { at: now.hero.pos, foes: now.fight.foes, quiet: words.talking || filmed || veiled || covers > 0, said: !!words.saying } : null);
     // (whose lens it was: a beat may bring one and use it only at its end, as the wreck does)
     // (a beat that follows in the same place opens for a picture or two: that is no film, and nobody's line is cut off by it)
     opening = run.phase === 'opens' ? opening + dt : 0; const film = live() ? now.filmed ?? !!p?.lens : run.phase === 'opens' && !veiled && !behind && run.beat.place === seen && opening < 0.3 ? filmed : run.phase !== 'over'; filmed = film;
