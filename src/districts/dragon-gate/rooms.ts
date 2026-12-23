@@ -12,8 +12,8 @@ import { HOUSES } from './plan';
 const TOP = HOUSES.e6![4], [X, Y, Z] = [25.9, TOP, 140.05] as const, WARM = [1, .72, .42] as const;
 /** the room's floor lies on the roof; 3.3 m are free before the door, where his line sets him down */
 export const HOME: Hut = {
-  at: [X, Y, Z], size: [7.4, 5.3, 3], hatch: { at: [.6, .2], size: [1.5, 1.4] },
-  openings: [{ side: 'n', at: -2.2, wide: 1.2, high: 2.25 }, { side: 'w', at: .3, wide: 1.9, low: .75, high: 2.35 }],
+  at: [X, Y, Z], size: [7.4, 5.3, 3], hatch: { at: [.6, .2], /* (long enough that he falls through it at a run) */ size: [1.7, 2] },
+  openings: [{ side: 'n', at: -2.2, wide: 1.2, high: 2.25 }, { side: 'w', at: .3, wide: 1.9, /* (two metres clear: he goes through it upright) */ low: .5, high: 2.5 }],
   outer: { scan: 'metal-green', tint: [.8, .9, .82], wet: .7, grime: .8 }, inner: { scan: 'plaster-teal', tint: [.86, .84, .74], grime: .45 }, floor: { scan: 'wood-planks', tint: [.62, .44, .3], grime: .4 }, roof: { scan: 'roof-tin', tint: [.6, .52, .46], wet: .9, grime: .8 }, frame: { scan: 'wood-dark', tint: [.5, .2, .13], grime: .4 },
 };
 /** what stands in it: from the middle of the room, its turn, and half its size where he would walk into it */
