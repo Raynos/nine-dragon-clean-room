@@ -20,11 +20,11 @@ body.over { --caption-low: max(16vh, 72px); }
 @media (max-aspect-ratio: 1/1) { .caption { bottom: 58vh; } }
 /* (with the frames over the picture: under the target's, which stands where the caption would begin) */
 @media (max-aspect-ratio: 1/1) and (max-width: 700px) { .mmo-on .caption { bottom: 55.5vh; } }
-/* Upright in a fight: down over the buttons, two lines at most (`--two`, fit.ts), for over his head stand the bar of whom he fights and the sign that says what to press */
+/* Upright in a fight, or while a sign says what to press: down over the buttons, two lines at most (`--two`, fit.ts), for over his head stand the bar of whom he fights and that sign */
 @media (max-aspect-ratio: 1/1) {
-  .mmo-on:has(.mmo.fighting, .mmo-target:not([hidden])) .caption { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); padding: 5px 14px 7px; max-width: min(40rem, calc(100vw - 32px)); } .mmo-on:has(.mmo.fighting, .mmo-target:not([hidden])) .caption p { font-size: var(--two, 17px); line-height: 1.28; }
-  .mmo-on:has(.mmo.fighting, .mmo-target:not([hidden])) .caption b { font-size: 13px; line-height: 1.2; } .mmo-on:has(.mmo.fighting, .mmo-target:not([hidden])) .caption-han { font-size: 21px; line-height: 1.2; }
-  .mmo-on.touch:has(.mmo.fighting, .mmo-target:not([hidden])) .caption { bottom: calc(282px + env(safe-area-inset-bottom, 0px)); }
+  .mmo-on:has(.mmo.fighting, .mmo-target:not([hidden]), .hint-box:not([hidden])) .caption { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); padding: 5px 14px 7px; max-width: min(40rem, calc(100vw - 32px)); } .mmo-on:has(.mmo.fighting, .mmo-target:not([hidden]), .hint-box:not([hidden])) .caption p { font-size: var(--two, 17px); line-height: 1.28; }
+  .mmo-on:has(.mmo.fighting, .mmo-target:not([hidden]), .hint-box:not([hidden])) .caption b { font-size: 13px; line-height: 1.2; } .mmo-on:has(.mmo.fighting, .mmo-target:not([hidden]), .hint-box:not([hidden])) .caption-han { font-size: 21px; line-height: 1.2; }
+  .mmo-on.touch:has(.mmo.fighting, .mmo-target:not([hidden]), .hint-box:not([hidden])) .caption { bottom: calc(282px + env(safe-area-inset-bottom, 0px)); }
 }
 /* on its side: between the thumbs */
 @media (max-height: 500px) and (min-aspect-ratio: 1/1) { .caption { bottom: calc(var(--caption-low, 10px) + env(safe-area-inset-bottom, 0px)); max-width: 46vw; font-size: 17px; padding: 5px 12px 7px; } }
