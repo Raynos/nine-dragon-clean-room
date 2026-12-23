@@ -1,6 +1,7 @@
-// What the looks (index.ts) are sewn from, over what a body can wear already: rings of something long across the chest, a holster, a short cape, a knitted cap, a net. Each lies on
+// What the looks (index.ts) are sewn from, over what a body can wear already: rings of something long across the chest, a holster, a short cape, a knitted cap, a net, goggles, a chain. Each lies on
 // the body's own surface and moves with it.
 import { Vector3 } from 'three/webgpu';
+import { band, overShoulder } from '../../hero/chest';
 import { beltY, coatRing, dressRing, neckLine, type Outfit, type RGB, type Wardrobe } from '../../hero/garments';
 import { MAT, type Ring, type Skin } from '../../hero/geo';
 import { cord, laid, pad } from '../../hero/guard';
@@ -56,4 +57,44 @@ export function net(W: Wardrobe, floats: readonly number[]): void {
   for (const a of floats) { const c = along(a, 0.098), t = way(a, 0.098); cord(g, [-0.03, -0.024, 0, 0.024, 0.03].map((d) => c.clone().addScaledVector(t, d * s)), 0.024 * s, MAT.polish, FLOAT, skin, 8); }
   // three ties
   for (const a of [-0.65, 0.62, 2.7]) { const c = along(a, 0.05), q = basis(way(a, 0.05), new Vector3(0, 1, 0)), r = 0.045 * s; cord(g, Array.from({ length: 11 }, (_, i) => new Vector3(Math.sin((i / 10) * Math.PI * 2) * r * 0.86, 0, Math.cos((i / 10) * Math.PI * 2) * r * 1.1).applyQuaternion(q).add(c)), 0.005 * s, MAT.wool, ROPE, skin, 5); }
+}
+/** goggles pushed up on the forehead */
+export function goggles(W: Wardrobe): void {
+  const { B, gear: g } = W, M = B.rig.m, k = M.hk, y0 = M.headY, id = B.rig.id.head, on = (_p: Vector3, o: Skin): void => { o.one(id); }, m = g.mark(), tip = 0.24;
+  // the strap: round the skull over the ears, higher in front
+  const at = (a: number, off: number): Vector3 => new Vector3(Math.sin(a) * (0.083 + off) * k, y0 + (0.106 + 0.022 * Math.cos(a)) * k, (-0.008 + Math.cos(a) * (0.105 + off)) * k);
+  const n = 28, rings: Ring[] = Array.from({ length: n + 1 }, (_, i) => { const a = (i / n) * Math.PI * 2, c = at(a, 0.004), t = at(a + 0.01, 0.004).sub(at(a - 0.01, 0.004)); return { c, q: basis(t, new Vector3(0, 1, 0)), rx: 0.0035 * k, rz: 0.011 * k, n: 4, v: i }; });
+  g.tube(rings, 6, { mat: MAT.leather, skin: (_r, _i, _a, p, o) => on(p, o), col: paint(HIDE) }); g.smooth(m);
+  for (const x of [-1, 1]) {
+    const c = at(x * 0.36, 0.012), out = new Vector3(Math.sin(x * 0.36), tip, Math.cos(x * 0.36)).normalize(), q = basis(out, new Vector3(0, 1, 0)), e = g.mark(), ring = (d: number, r: number): Ring => ({ c: c.clone().addScaledVector(out, d * k), q, rx: r * k, rz: r * k, v: d });
+    g.tube([ring(-0.012, 0.0262), ring(0.009, 0.025), ring(0.013, 0.024), ring(0.014, 0.0192), ring(0.01, 0.0188)], 16, { mat: MAT.metal, skin: (_r, _i, _a, p, o) => on(p, o), col: paint(BRONZE) }); g.smooth(e);
+    const glass = g.mark(); g.tube([ring(0.009, 0.019), ring(0.0112, 0.012), ring(0.012, 0.003)], 16, { mat: MAT.polish, cap1: true, skin: (_r, _i, _a, p, o) => on(p, o), col: paint(hex(0x2f5a63)) }); g.smooth(glass);
+  }
+}
+/** an apron's straps where they go over the shoulders: what is painted on the coat ends there. `straight`: down his back beside each other and not crossed, so that something can stand between them */
+export function straps(W: Wardrobe, straight = false): void {
+  const { B, gear: g } = W, tall = (B.rig.m.shY - beltY(B)) / B.s, c = W.out.apron!.col;
+  // the painted ones in front lie beside these and not under them: they go inside the coat, and with `straight` those on his back too
+  const bib = beltY(B) + (0.74 * tall + 0.003) * B.s, sh = B.rig.m.shY;
+  for (let v = 0; v < g.verts; v++) {
+    const k = v * 3, y = g.pos[k + 1]!; if (g.col[v * 4] !== c[0] || g.col[v * 4 + 1] !== c[1] || y > sh + 0.08 * B.s || y < beltY(B) - 0.03 * B.s) continue;
+    const front = g.pos[k + 2]! > coatRing(B, Math.min(sh, y)).c.z; if (front ? y > bib : straight) { g.pos[k]! *= 0.6; g.pos[k + 2]! *= 0.5; }
+  }
+  for (const x of [-1, 1]) {
+    const pts = overShoulder(B, x * 0.079, tall * 0.7, straight ? 0 : tall * 0.8, straight ? 0.026 : 0.016, 5);
+    // (in front they lie on the painted ones, which lean in towards the neck)
+    for (let i = 0; i < 5; i++) { const u = Math.min(1, Math.max(0, (pts[i]!.y - beltY(B) - 0.74 * tall * B.s) / (0.26 * tall * B.s + 0.03 * B.s))); pts[i]!.x = x * (0.095 - 0.025 * u * u * (3 - 2 * u)) * B.s; }
+    band(g, B, pts, 0.0205, 0.0055, 5, trunk(W), () => c);
+  }
+}
+/** a heavy chain hung over his right shoulder and under the arm, `x` out from his middle (m) */
+export function chain(W: Wardrobe, x: number, col: RGB): void {
+  const { B, gear: g } = W, s = B.s, over = overShoulder(B, -x, 0.05, 0.05, 0.03, 9), low = beltY(B) + 0.045 * s, r = coatRing(B, low), way = [...over, ...[2.6, 2.1, 1.6, 1.1, 0.7].map((a) => g.ringPoint(r, -a, 0.03 * s, new Vector3()))], skin = trunk(W);
+  way.push(way[0]!.clone());
+  const long = way.map((c, i) => (i ? c.distanceTo(way[i - 1]!) : 0)), all = long.reduce((n, d) => n + d, 0), count = Math.round(all / (0.062 * s)), at = (d: number): Vector3 => { let i = 1; while (i < way.length - 1 && d > long[i]!) d -= long[i++]!; return way[i - 1]!.clone().lerp(way[i]!, Math.min(1, d / long[i]!)); };
+  for (let k = 0; k < count; k++) {
+    // each link a flat ring of wire, turned a quarter against the one before
+    const d = (k / count) * all, c = at(d), t = at((d + 0.012 * s) % all).sub(at((d - 0.012 * s + all) % all)).normalize(), q = basis(t, new Vector3(c.x, 0, c.z).normalize()), side = new Vector3(k % 2 ? 0.8 : 0.6, 0, k % 2 ? 0.6 : -0.8).applyQuaternion(q);
+    cord(g, Array.from({ length: 7 }, (_, i) => { const a = (i / 6) * Math.PI * 2; return c.clone().addScaledVector(t, Math.cos(a) * 0.043 * s).addScaledVector(side, Math.sin(a) * 0.026 * s); }), 0.0098 * s, MAT.metal, dim(col, k % 2 ? 1 : 0.8), skin, 3);
+  }
 }

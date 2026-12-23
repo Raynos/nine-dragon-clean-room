@@ -5,11 +5,15 @@
 //
 // Every look says which kinds it is made for. Asked for with another one, it is not worn, and the console says so.
 import type { Mesh, Object3D } from 'three/webgpu';
+import type { FacePose } from '../../hero/anim/face';
 import type { GangRole } from '../../hero/gang';
 import type { CreateOptions } from '../../hero/hero';
 import { ELITES } from './elites';
+import { GANGS } from './gangs';
+import { KITE } from './kite';
+import { WATER } from './water';
 
-export type Wearer = GangRole & Pick<CreateOptions, 'fittings'>;
+export type Wearer = GangRole & Pick<CreateOptions, 'fittings'> & { /** his face while nothing happens to him, and between blows. None: as everybody's */ feels?: FacePose };
 /** who they are and what they wear, as one kind */
 export interface Dress {
   roles: readonly Wearer[];
@@ -20,7 +24,7 @@ export interface Look {
   /** by the kinds it is made for: their blows go with what is carried */ by: Readonly<Record<string, Dress>>;
 }
 
-export const LOOKS: Readonly<Record<string, Look>> = { ...ELITES };
+export const LOOKS: Readonly<Record<string, Look>> = { ...ELITES, ...WATER, ...KITE, ...GANGS };
 
 const told = new Set<string>();
 export function lookOf(name: string | undefined, kind: string): Dress | null {

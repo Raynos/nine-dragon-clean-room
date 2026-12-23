@@ -11,6 +11,7 @@ import { COUNTED, tsangBlow, tsangStands } from '../foes/clips/tsang';
 import { clockOf, FOE_BLOWS, FOE_CLIPS, STANDS } from '../foes/clips';
 import { worn } from '../foes/clips/crew';
 import { bodiesOf, thingOf, type Thing } from '../foes/clips/things';
+import type { Wearer } from '../foes/looks';
 import { FOES } from '../foes/data';
 import { tellProgress, type Foe } from '../foes/foe';
 import { BLOW } from '../hero/anim/animator';
@@ -18,7 +19,7 @@ import { MORE, phaseOf, type BlowName } from '../hero/anim/blows';
 import { finisherOf, setPiece } from '../hero/anim/clips';
 import { emptyHands } from '../hero/anim/pose';
 import type { FacePose } from '../hero/anim/face';
-import { COURIER_OUTFIT } from '../hero/garments';
+import { HIM } from '../hero/him';
 import { GANG, type GangKind, type GangRole } from '../hero/gang';
 import { create, type CreateOptions, type Hero } from '../hero/hero';
 import type { Tier } from '../hero/params';
@@ -50,7 +51,7 @@ export class HeroBody {
   }
   /** `parts`: his head and face, made beforehand (parts.ts) */
   constructor(private readonly fight: Fight, tier: Tier = 'hero', parts?: Parts) {
-    this.body = create({}, 1, tier, { outfit: COURIER_OUTFIT, ...parts });
+    this.body = create(HIM.params, HIM.seed, tier, { outfit: HIM.outfit, ...parts });
     fight.on((e) => {
       if (e.type !== 'hurt' && e.type !== 'scathed') return;
       const me = fight.hero.pos, p = e.type === 'hurt' ? e.tell.foe.pos : { x: me.x - e.dx, z: me.z - e.dz }, far = Math.hypot(p.x - me.x, p.z - me.z);
@@ -125,9 +126,10 @@ export class FoeBody {
     this.body = create(params, seed, tier, { outfit: { ...outfit, held: own?.bare ? null : who?.holds ? who.outfit.held : role.outfit.held }, fittings, ...parts });
     this.st.carry = this.body.anim.carry ?? undefined;
     worn(who ?? role, this.body); farForm(this.body);
-    this.thing = own?.bare ? thingOf(foe.kind.id, this.body, look) : null;
+    this.thing = own?.bare ? thingOf(foe.kind.id, this.body, look) : null; this.mien = (role as Wearer).feels ?? null;
   }
   /** the next man in the same body: of the same kind, somewhere else, and with nothing of what was done to the last one (foes/m1.ts makes its bodies beforehand) */
+  /** his own face, if his look has one */ private readonly mien: FacePose | null;
   /** the blow he was last seen at, when, and how often running he has struck it */ private acted: Foe['act'] = null; private actedAt = -9; private turns = 0;
   /** how far he is drawn turned into his run (radians) */ private into = 0;
   takes(foe: Foe): this { this.foe = foe; this.last = foe.struck; this.touched = foe.hurtAt; this.lit = 0; this.blow.t = 9; this.kneels = 0; this.st.leads = undefined; return this; }
@@ -196,7 +198,7 @@ export class FoeBody {
     // (who has not seen anybody yet has nothing to be on guard against)
     const stands = own ?? STANDS[f.kind.id], calm = !f.awake || (waits && as === 'wait'), easy = calm ? stands?.calm ?? stands?.waits : waits ? stands?.waits : null;
     st.stance = stands && (f.awake || f.st === 'idle') && !f.broken ? ((f.mind?.look?.k ?? 0) > 0 && own?.heavy?.[as]) || own?.stances?.[as] || (easy ? easy[f.id % easy.length] : stands.rest) : null; this.life.phase = f.id * 2.37; this.life.heat = calm ? 0.15 : 0.8; st.life = st.stance ? this.life : null;
-    st.blow = hit ? b : null; st.action = null; st.clip = null; st.face = f.awake ? FACES.fight : null;
+    st.blow = hit ? b : null; st.action = null; st.clip = null; st.face = this.mien ?? (f.awake ? FACES.fight : null);
     st.lookAt = f.awake && !lying ? { x: hero.x, y: hero.y + 1.5, z: hero.z } : null;
     if (fin) { const k = finisherOf(f.id); st.action = { name: k.foe, t: setPiece(k.hero, fin.t, fin.move.wind, fin.move.end) }; st.face = FACES.hurt; }
     else if (crawls) st.face = FACES.wind;
