@@ -31,7 +31,7 @@ const HOMES: readonly Put<HomesName>[] = [
 ];
 const HOME: readonly Put<HomeName>[] = [['teacups', 9, 5.25, 2.35, 15, HIGH], ...TABLES.flatMap(([n, x, z], i): Put<HomeName>[] => [['kettle', n, x + 0.28, z + 0.22, 40 + i * 30, HIGH], ['teacups', n, x - 0.3, z + 0.28, i * 50, HIGH]]), ['alarm-clock', 8, 3.4, -3.1, 20, 0], ['bird-cage', 7, 5.2, -3.2, 0], ['cane-chair', 7, 4.4, 1.7, 170], ['cane-chair', 10, 0.2, 3.4, 200],
   // (on the landings, going up: somebody's chair with a view and his tea; the birds that were too many to carry; an alarm clock; and at the top a drum)
-  ['cane-chair', 8, -0.1, 3.7, 0, ROWS[0]], ['teacups', 8, 0.35, 4, 40, ROWS[0]], ['kettle', 8, 0.42, 3.75, 100, ROWS[0]], ['bird-cage', 8, 0.05, 4.05, 10, ROWS[1]], ['bird-cage', 8, 0.4, 3.7, 60, ROWS[1]], ['alarm-clock', 8, 0.25, 3.6, 0, ROWS[2]], ['festival-drum', 8, 0.2, 3.7, 0, ROWS[3]]];
+  ['cane-chair', 8, -0.72, 3.05, 0, ROWS[0]], ['teacups', 8, -0.8, 3.6, 40, ROWS[0]], ['kettle', 8, -0.8, 3.85, 100, ROWS[0]], ['bird-cage', 8, -0.76, 3.1, 10, ROWS[1]], ['bird-cage', 8, -0.78, 3.6, 60, ROWS[1]], ['alarm-clock', 8, -0.8, 3.2, 0, ROWS[2]], ['festival-drum', 8, -0.7, 3.1, 0, ROWS[3]]];
 /** slippers before every third door, side by side */
 const SLIPPERS = FRONTS.flatMap((f) => f.doors.filter((d) => d.n % 3 === 1).map((d) => ({ at: before(f, d.x + d.side * 0.28, 0.42), turn: f.turn + 180 })));
 const TOWER: readonly Put<NewTowerName>[] = [['umbrella-stand', 9, 2.55, -1.35, 0], ['umbrella-stand', 12, 2.55, -1.35, 0], ['stacked-doors', 12, 5.4, -3.4, 0, U], ['stacked-doors', 7, 3, -3.4, 0, U], ['stacked-doors', 11, 3.1, -3.4, 0, U]];
