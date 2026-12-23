@@ -126,7 +126,7 @@ export const POURS = 46;
 export const slowly: Beat = ({ game }) => {
   game.put('start'); const w = fong(game), talk = among(game, 'm13/slowly', { fong: w }, 'fong'); let t = 0; STUDIO.cup = 0; STUDIO.pours = false; const { his, cup, pipe } = TABLE, seat: HeroState = { pos: { x: his.x, y: game.hero.pos.y - M.bodySkin, z: his.z }, facing: PI, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'sit', armed: false, action: null, clip: null, blow: null, lookAt: { x: 0, y: 1.2, z: TABLE.hers.z } } as unknown as HeroState;
   return {
-    ...talk, skip: () => talk.skip?.(), body: () => seat, tick(dt: number) { t += dt; const line = String((game.line as { id?: string } | null)?.id ?? ''); STUDIO.pours = t > 14 && STUDIO.cup < 1; if (STUDIO.pours) STUDIO.cup = Math.min(1, STUDIO.cup + dt / POURS); w.st.contact = STUDIO.pours ? { weight: 1, right: { x: cup.x + 0.02, y: TABLE.y + 0.25, z: cup.z - 0.27, curl: 0.8 }, ...(line.endsWith('water') ? { left: { ...pipe, curl: 0.2 } } : {}) } as never : undefined; return talk.tick(dt); },
+    ...talk, skip: () => talk.skip?.(), body: () => seat, tick(dt: number) { t += dt; STUDIO.pours = t > 14 && STUDIO.cup < 1; if (STUDIO.pours) STUDIO.cup = Math.min(1, STUDIO.cup + dt / POURS); w.st.contact = STUDIO.pours ? { weight: 1, right: { x: cup.x + 0.02, y: TABLE.y + 0.25, z: cup.z - 0.27, curl: 0.8 }, ...(game.line === 'water' ? { left: { ...pipe, curl: 0.2 } } : {}) } as never : undefined; return talk.tick(dt); },
     lens: (dt: number): Lens | null => { const l = talk.lens?.(dt) ?? null; return l && game.line ? l : shot(V(1.7, 1.45, 1.2), V(0, 0.95, -0.2), 40); }, stop() { talk.stop(); STUDIO.pours = false; STUDIO.cup = 1; w.st.contact = undefined; },
   } as unknown as Playing;
 };

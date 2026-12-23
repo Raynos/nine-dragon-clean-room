@@ -145,4 +145,8 @@ export const lamps: Beat = ({ game, fresh }) => {
 };
 export const fiveSeconds = scene('five-seconds', 'wen', 'board', { wen: WEN }, { begins(game) { const b = board(game); b.lamps = b.pilot = b.down = 1; } });
 /** the foot of the cable, and the chair */
-export const cable: Beat = ({ game, fresh }) => { if (fresh) game.put('board'); game.light.reset(); white(game).put(1); supper(game); const { chair } = SPOTS; cast(game).only({ wen: [chair.x + 0.9, chair.z + 0.5, 0.2], fei: [chair.x + 2.4, chair.z + 1.9, -2.2], yun: [chair.x + 3.3, chair.z + 0.5, -1.8] }); return goesTo(game, V(chair.x + 0.8, F, chair.z + 2), 2, () => { game.put('cable'); return among(game, 'cable', 'wen'); }); };
+export const cable: Beat = ({ game, fresh }) => { if (fresh) game.put('board'); game.light.reset(); white(game).put(1); supper(game); const { chair } = SPOTS; cast(game).only({ wen: [chair.x + 0.9, chair.z + 0.5, 0.2], fei: [chair.x + 2.4, chair.z + 1.9, -2.2], yun: [chair.x + 3.3, chair.z + 0.5, -1.8] }); return goesTo(game, V(chair.x + 0.8, F, chair.z + 2), 2, () => {
+  // (what he speaks of is in the picture: the chair and the dial, and then the cable, up until the light stops)
+  game.put('cable'); const talk = among(game, 'cable', 'wen'), { x, z } = chair, show: Readonly<Record<string, Lens>> = { bowls: shot(V(x + 2.7, F + 1.45, z + 1.8), V(x - 1.9, F + 1.1, z - 0.3), 44), switch: shot(V(x + 1.4, F + 1.5, z + 1.2), V(x - 1.6, F + 13, z - 2.4), 62) };
+  return { ...talk, skip: () => talk.skip?.(), lens: (dt) => show[game.line ?? ''] ?? talk.lens?.(dt) ?? null };
+}); };
