@@ -44,19 +44,23 @@ def patch(R, seed):
     """how far in a point lies from a ragged round edge: 1 in the middle, 0 at the edge; and that edge"""
     r = random.Random(seed); w = [(k, r.uniform(.03, .08), r.uniform(0, math.tau)) for k in (2, 3, 5, 9)]; edge = lambda a: R * (.84 + sum(q * math.sin(k * a + p) for k, q, p in w))
     return (lambda x, z: max(0, 1 - math.hypot(x, z) / edge(math.atan2(z, x)))), edge
-def round_field(m, mat, f, edge, rings, sides, per):
-    """ground out to a ragged edge, laid in rings, so that its rim has no steps"""
-    P = lambda k, i: (lambda a, q: (lambda x, z: (x, f(x, z) if k < rings else -.05, z))(math.cos(a) * edge(a) * q, math.sin(a) * edge(a) * q))(i / sides * math.tau, (k / rings) ** .8); e = .1; N = lambda x, z: unit((f(x - e, z) - f(x + e, z), 2 * e, f(x, z - e) - f(x, z + e)))
-    for k in range(rings):
-        for i in range(sides): c = [P(k, i), P(k, i + 1), P(k + 1, i + 1), P(k + 1, i)]; m.quad(mat, *c, [(FOLD(x / per + 5), FOLD(z / per + 5)) for x, _, z in c], W, [N(x, z) for x, _, z in c])
+def round_field(m, mat, f, edge, n, size, per):
+    """ground on a square grid, whose outermost points are drawn in to a ragged edge: no steps, and the picture never folds within a square"""
+    def P(i, j):
+        x, z = (i / n - .5) * size, (j / n - .5) * size; d = math.hypot(x, z); e = edge(math.atan2(z, x)); k = e / d if d > e else 1; return (x * k, f(x * k, z * k) if k == 1 else -.05, z * k), (FOLD(i * size / n / per), FOLD(j * size / n / per)), d < e
+    e = .1; N = lambda x, z: unit((f(x - e, z) - f(x + e, z), 2 * e, f(x, z - e) - f(x, z + e)))
+    for i in range(n):
+        for j in range(n):
+            c = [P(i, j + 1), P(i + 1, j + 1), P(i + 1, j), P(i, j)]
+            if any(q[2] for q in c): m.quad(mat, *[q[0] for q in c], [q[1] for q in c], W, [N(q[0][0], q[0][2]) for q in c])
 def lump(m, r, at, s, mat='streaks', tint=W):
     """a broken piece of wall"""
     a, l = r.uniform(0, math.tau), r.uniform(-.35, .35); d = (math.cos(a) * s, l * s, math.sin(a) * s); m.stick(mat, sub(at, by(d, .5)), add(at, by(d, .5)), s * r.uniform(.5, .8), s * r.uniform(.25, .5), unit((r.uniform(-.4, .4), 1, r.uniform(-.4, .4))), tint, size=1.6)
 def spikes(m, r, at, n, high, wide=.02, lean=.45, tint=(1.7, 1.7, 1.5)):
     """a tuft of grass: twice `n` narrow blades that bend outwards"""
     for i in range(n * 2):
-        a = i / n * math.pi + r.uniform(-.5, .5); h = high * r.uniform(.45, 1); c, s = math.cos(a), math.sin(a); w = wide * r.uniform(.8, 1.4) * (1 + high * .5); q = r.uniform(.01, .09); o = add(at, (c * q, -.03, s * q)); e = h * lean * r.uniform(.3, 1.5); t = add(o, (c * e, h, s * e)); side = (-s * w, 0, c * w); u = r.uniform(.03, .85); k = r.uniform(.75, 1.2)
-        mid = add(o, (c * e * .35, h * .6, s * e * .35)); N = [unit((c * .4, 1, s * .4))] * 4; m.quad('blades', sub(o, side), add(o, side), add(mid, by(side, .8)), sub(mid, by(side, .8)), ((u, .98), (u + .1, .98), (u + .1, .45), (u, .45)), by(tint, k * .85), N); m.quad('blades', sub(mid, by(side, .8)), add(mid, by(side, .8)), add(t, by(side, .1)), sub(t, by(side, .1)), ((u, .45), (u + .1, .45), (u + .06, .05), (u + .04, .05)), by(tint, k * 1.1), N)
+        a = i / n * math.pi + r.uniform(-.5, .5); h = high * r.uniform(.45, 1); c, s = math.cos(a), math.sin(a); w = wide * r.uniform(.8, 1.4) * (1 + high * .5); q = r.uniform(.01, .09); o = add(at, (c * q, -.03, s * q)); e = h * lean * r.uniform(.3, 1.5); t = add(o, (c * e, h, s * e)); side = (s * w, 0, -c * w); u = r.uniform(.03, .85); k = r.uniform(.75, 1.2)
+        mid = add(o, (c * e * .35, h * .6, s * e * .35)); N = [unit((c * .8, .55, s * .8))] * 4; m.quad('blades', sub(o, side), add(o, side), add(mid, by(side, .8)), sub(mid, by(side, .8)), ((u, .5), (u + .1, .5), (u + .1, .3), (u, .3)), by(tint, k * 1.15), N); m.quad('blades', sub(mid, by(side, .8)), add(mid, by(side, .8)), add(t, by(side, .1)), sub(t, by(side, .1)), ((u, .3), (u + .1, .3), (u + .06, .04), (u + .04, .04)), by(tint, k * 1.1), N)
 def pipe(m, x, y0, y1, z, r=.06, tint=W, foot=True):
     m.tube('riveted', [(x, y0, z), (x, y1, z)], r, 7, 1.0, tint, ends=True); [m.tube('riveted', [(x, y, z), (x, y + .09, z)], r * 1.35, 7, .5, by(tint, .85), ends=True) for y in [y0 + .25 + i * 1.6 for i in range(int((y1 - y0 - .2) / 1.6) + 1)]]
     if foot: m.tube('riveted', smooth([(x, y0 + .02, z), (x, y0 - .1, z + .03), (x, y0 - .14, z + .16)], 2), r, 7, .6, tint, ends=True)
@@ -65,18 +69,18 @@ def pipe(m, x, y0, y1, z, r=.06, tint=W, foot=True):
 # ---- ground: sink it 6 cm in, or its edge shows ----
 def ground_rubble(m):
     """waste ground full of rubble, 6 m across, .8 high in its middle"""
-    (I, edge), n, r = patch(3, 3), lumpy(3, 3), random.Random(3); f = lambda x, z: min(1, I(x, z) * 3.2) * (.32 + .16 * n(x, z) + .3 * I(x, z)); round_field(m, 'rubble', f, edge, 6, 24, 1.5)
+    (I, edge), n, r = patch(3, 3), lumpy(3, 3), random.Random(3); f = lambda x, z: min(1, I(x, z) * 3.2) * (.32 + .16 * n(x, z) + .3 * I(x, z)); round_field(m, 'rubble', f, edge, 12, 6, 1.5)
     for i in range(16): a, q = r.uniform(0, math.tau), r.uniform(.3, 2.3); x, z = math.cos(a) * q, math.sin(a) * q; lump(m, r, (x, f(x, z) + .05, z), r.uniform(.25, .75), r.choice(('streaks', 'fallen', 'streaks')))
     for i in range(5): a, q = r.uniform(0, math.tau), r.uniform(.4, 1.8); x, z = math.cos(a) * q, math.sin(a) * q; m.tube('pipes', smooth([(x, f(x, z) - .05, z), (x + .1, f(x, z) + .4, z + .05), (x + r.uniform(-.5, .5), f(x, z) + .65, z + r.uniform(-.5, .5))], 2), .016, 4, .8, ends=True)
     for i in range(6): a = r.uniform(0, math.tau); x, z = math.cos(a) * 2.1, math.sin(a) * 2.1; spikes(m, r, (x, f(x, z), z), 6, .5)
 def ground_earth(m):
     """trodden earth and gravel with weeds at its rim, 6 m across, .3 high"""
-    (I, edge), n, r = patch(3, 7), lumpy(8, 3.5), random.Random(7); f = lambda x, z: min(1, I(x, z) * 4) * (.16 + .1 * n(x, z)); round_field(m, 'earth', f, edge, 5, 24, 1.5)
+    (I, edge), n, r = patch(3, 7), lumpy(8, 3.5), random.Random(7); f = lambda x, z: min(1, I(x, z) * 4) * (.16 + .1 * n(x, z)); round_field(m, 'earth', f, edge, 12, 6, 1.5)
     for i in range(13): a = i / 13 * math.tau + r.uniform(-.15, .15); q = r.uniform(1.6, 2.4); x, z = math.cos(a) * q, math.sin(a) * q; spikes(m, r, (x, f(x, z), z), 7, r.uniform(.35, .8))
     for i in range(4): a, q = r.uniform(0, math.tau), r.uniform(.4, 1.8); x, z = math.cos(a) * q, math.sin(a) * q; lump(m, r, (x, f(x, z) + .03, z), r.uniform(.2, .4))
 def ground_weeds(m):
     """a patch grown over, 5 m across, .5 high, tall grass standing out of it"""
-    (I, edge), n, r = patch(2.5, 11), lumpy(12, 2.4), random.Random(11); f = lambda x, z: min(1, I(x, z) * 3) * (.3 + .16 * n(x, z)); round_field(m, 'weeds', f, edge, 5, 24, 1.0)
+    (I, edge), n, r = patch(2.5, 11), lumpy(12, 2.4), random.Random(11); f = lambda x, z: min(1, I(x, z) * 3) * (.3 + .16 * n(x, z)); round_field(m, 'weeds', f, edge, 10, 5, 1.0)
     for i in range(20): a, q = r.uniform(0, math.tau), r.uniform(.2, 2.1); x, z = math.cos(a) * q, math.sin(a) * q; spikes(m, r, (x, f(x, z), z), 7, r.uniform(.4, 1.0))
 def bank(m, mat, seed, high, grown):
     """it lies against a wall at z 0 and runs out to z 3, 6 m wide: it hides where a block meets the ground"""
