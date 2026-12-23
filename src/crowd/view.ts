@@ -35,6 +35,8 @@ const CLOSE = 22;
 const KEEP = 0.8, ANY = 12;
 /** bodies farther off than these move on every second frame, and on every third (m) */
 const HALF = 9, THIRD = 17;
+/** m: one of many has a body only this near (Live.many) */
+const MANY = 15;
 /** how many are cut finer at most: the budget's six */
 const FINEST = 6;
 const SOLES = ['footL', 'footR'] as const;
@@ -42,7 +44,7 @@ const SOLES = ['footL', 'footR'] as const;
 const HANDS = new Set<Thing>(['bowl', 'sticks', 'phone', 'crate', 'pan', 'ladle']);
 
 /** somebody of the street; and, when somebody has placed them there, what they do, hold and wear */
-export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string }
+export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string; /** one of many: farther off than MANY they are a figure, even if a body is free */ many?: boolean }
 /** Bodies past six metres have the light shader (lite.ts): five judges saw no loss (22 December). Off only to measure what it saves; set it before anybody is made */
 export const LITE = { on: true };
 export interface ViewOptions {
@@ -143,7 +145,7 @@ export class CrowdView {
       all.push({ a, key: a.who.id, ...this.is(a), far, near, seen, inSight, rank: near * (has.has(a.who.id) ? KEEP : 1) + (seen ? 0 : inSight ? CLOSE : REACH + 10) });   // (whoever is in the picture comes first)
     }
     all.sort((p, q) => p.rank - q.rank);
-    const got = this.hand(all.filter((x) => x.near < REACH || x.far < FINE));
+    const got = this.hand(all.filter((x) => (x.near < REACH || x.far < FINE) && !(x.a.many && x.near * (has.has(x.key) ? KEEP : 1) > MANY)));
 
     const { shade, things } = this.o;
     for (const f of this.figures.values()) f.begin();

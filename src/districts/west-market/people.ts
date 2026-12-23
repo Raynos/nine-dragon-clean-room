@@ -1,5 +1,6 @@
 // Who stands and walks on West Market's streets, the first street's before those north of the painted gate, and the most important first: on a phone, or where the picture gets slow, the end of each
 // list is left out. Data only; an id never changes once it is out. What reads it is the street life's (row O12).
+import type { Gathering } from '../../zone/gather';
 import { NORTH_STALLS, RAIL_STALLS, YARD_STALLS } from './stalls';
 import { HALF, HOIST, ROAD, SHELF, east, spot } from './where';
 
@@ -25,7 +26,20 @@ const yard = YARD_STALLS.map(([s, q, , , out], i) => stand(`yard-${i}`, s + (out
 
 const north = NORTH_STALLS.flatMap(([s], i) => [stand(`north-${i}`, s + .2, HALF - .72, ROCK, WORK[(i + 3) % WORK.length]!, 'vendor'), ...(i % 2 ? [stand(`north-${i}-buys`, s - .35, 1.25, OUT, i % 3 ? 'over' : 'haggles', 'customer')] : [])]);
 
-export const people: { stands: readonly Stands[]; rounds: readonly Round[] } = {
+/** more people, 8 to 30 m from him wherever he stands; the middle of the road stays free, and so do the toll, the loads and Luk's yard, where he fights */
+const face = (s: number, turn: number): number => (east(s) + turn) * Math.PI / 180;
+const crowd: Gathering = { most: 20, phone: 7, places: [
+  // north of the painted gate, where the street was empty: before the houses' shops, at the railing's stalls, on two benches, and on their way along the houses
+  { does: 'stands', along: way(57.5, 68, -7.3), facing: face(63, ROCK), many: 3 }, { does: 'stands', along: way(82, 90.5, -6.7), facing: face(86, ROCK), many: 3 },
+  { does: 'stands', along: way(77.5, 90, 1.45), facing: face(84, OUT), many: 3 }, /* (beside the patrol's lane, which goes from q -3.4 to q -1.9) */ { does: 'walks', along: way(57, 70, -5.5), many: 2 }, { does: 'walks', along: way(73, 98, .35), many: 2 },
+  // the first street: the row before the gate, the railing's stalls, the yard's north, and along the shelf
+  { does: 'stands', along: way(29.5, 38, -7.2), facing: face(34, ROCK), many: 3 }, { does: 'stands', along: way(9.5, 23, 1.45), facing: face(16, OUT), many: 3 },
+  { does: 'stands', along: way(-18.5, -9.5, 1.4), facing: face(-14, OUT), many: 2 }, { does: 'walks', along: way(6.5, 38, -4.75), many: 2 }, { does: 'stands', along: way(29, 36, 1.45), facing: face(33, OUT), many: 2 },
+  { does: 'sits', along: [at(72.2, -6.4)], facing: face(72, OUT), seat: .454, many: 1 }, { does: 'sits', along: [at(16.2, 3.1)], facing: face(16, ROCK), seat: .454, many: 1 },
+] };
+
+export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crowd: Gathering } = {
+  crowd,
   stands: [
     // the scale, where the day's loads are weighed: one reads the beam, one waits for his money
     stand('weigher', -3.9, -7.1, ROCK, 'tells', 'vendor'), stand('weighed', -2.7, -6.9, ROCK + 40, 'hears', 'customer', PORTER),
