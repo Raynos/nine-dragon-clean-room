@@ -20,5 +20,13 @@ export default [
   ['tea', 25, async (w) => { const [p, f] = await spot(w, 'tea'); await w.counter(p, f, 'tea cart'); }],
   ['collectors', 130, async (w) => { await well(w); const [p, f] = await spot(w, 'stop'); await w.gang(DEBTS, p, f, { men: 3 }); }],
   ['hook-men', 130, async (w) => { await well(w); const [p, f] = await spot(w, 'quay'); await w.gang(HOOKS, p, f, { men: 3 }); }],
+  ['dice', 110, async (w) => {
+    // (he sits down, plays once and gets up; then he sits down again and opens the pause menu first. Both times he has to walk away by himself)
+    const table = () => w.p.evaluate(() => document.body.innerText.includes('Get up')), walks = async (how) => { const a = await w.is(); await w.p.keyboard.down('KeyS'); await w.wait(1200); await w.p.keyboard.up('KeyS'); const b = await w.is(); w.check(`${how} he walks away from the table`, Math.hypot(a.x - b.x, a.z - b.z) > 1, `${w.text(a)}, then ${w.text(b)}`); };
+    const sits = async (n) => { const [p, f] = await spot(w, 'stop'); await w.put(p, f, 600); await w.e.walk(-65, -76, 0.5, 9); const v = await w.until((q) => q.use, 5); if (!w.check(`${n}: he can sit down`, /dice/.test(v.use ?? ''), w.text(v))) return false; await w.key('KeyE'); await w.wait(2500); return w.check(`${n}: he sits at the table`, await table(), await w.words(300)); };
+    if (!(await sits('first'))) return; const was = (await w.is()).coins; await w.key('Digit1'); await w.wait(5000); const v = await w.is(); w.check('the throw costs or pays', v.coins !== was, `${was} to ${v.coins}`);
+    await w.key('KeyE'); await w.wait(2500); w.check('with E he gets up', !(await table()), await w.words(300)); await walks('after E');
+    if (!(await sits('second'))) return; await w.key('Escape'); await w.wait(1200); w.say('   after Escape it says:', await w.words(400)); await w.key('Escape'); await w.wait(1200); if (await table()) { await w.key('KeyE'); await w.wait(2500); } await walks('after Escape');
+  }],
   ['again', 110, async (w) => { const [p, f] = await spot(w, 'quay'); await w.put(p, f, 1500); await w.again('on the quay'); }],
 ];
