@@ -33,19 +33,13 @@ function walls(b: Block, h: House, i: number): void {
     b.walls.lamp({ at: [a + wide / 2, 2.3, .9], colour: [1, .74, .46], power: 26, reach: 8, kind: 'room' });
   });
 }
-/** its roof: a floor to land on, a low kerb, one lamp, and the frames on which paper dries */
+/** its roof: a floor to land on, a low kerb, one lamp. What stands on it is in things.ts */
 function roof(b: Block, h: House, i: number): void {
   const s = b.walls, x0 = h.x - h.hx, x1 = h.x + h.hx, z0 = h.z - h.hz, z1 = h.z + h.hz, y = h.top;
   s.box([x0 - .1, y - .5, z0 - .1], [x1 + .1, y + .012, z1 + .1], mod(DECKS, i), { bevel: .03, skip: 'y' });
   for (const [p, q] of [[[x0, z0], [x1, z0]], [[x0, z1], [x1, z1]], [[x0, z0], [x0, z1]], [[x1, z0], [x1, z1]]] as const) s.box([p[0] - .13, y - .2, p[1] - .13], [q[0] + .13, y + .16, q[1] + .13], { scan: 'roof-tiles', tint: mod(TILES, i), wet: .3, grime: .4 }, { bevel: .04, skip: 'y' });
   // a mast at the corner, and the lamp on it
   const m: V3 = [x1 - .35, y, z1 - .35]; s.tube([m, [m[0], y + 2.5, m[2]], [m[0] - .5, y + 2.7, m[2]]], .035, DARK, 6); s.box([m[0] - .62, y + 2.3, m[2] - .12], [m[0] - .38, y + 2.62, m[2] + .12], { scan: 'plain', tint: [1, .7, .4], glow: .35 }, { bevel: .05 }); s.lamp({ at: [m[0] - .5, y + 2.1, m[2]], colour: [1, .7, .42], power: 18, reach: 7, kind: 'lamp' });
-  // two frames of cane with sheets of paper on them
-  if (LOFTS.some((l) => l.house === h.id)) return;
-  s.at([x0 + 1.2, y, h.z + (luck(h.id, 3) - .5) * h.hz], 90 + luck(h.id, 4) * 20 - 10, () => {
-    for (const e of [-1.1, 1.1]) for (const g of [-.35, .35]) s.tube([[e, 0, g], [e, 1.75, 0]], .025, CANE, 5); for (const up of [1.72, .95]) s.tube([[-1.3, up, 0], [1.3, up, 0]], .02, CANE, 5);
-    for (let k = 0; k < 4; k++) { const c = -.95 + k * .62, t = mod([[1.7, .32, .2], [1.75, 1.2, .3], [1.6, 1.55, 1.3], [.3, .85, .95]] as const, k + i); s.box([c - .25, 1, -.012], [c + .25, 1.7, .012], { scan: 'plain', tint: [t[0] * .5, t[1] * .5, t[2] * .5], grime: .2 }); }
-  });
 }
 /** a loft for kites on a roof: boards, a door, and a roof with two slopes */
 function loft(s: Shape, { x, z, y, half, high }: (typeof LOFTS)[number], i: number): void {
@@ -113,13 +107,13 @@ function lanterns(s: Shape): void {
     s.box([x - .13, y - .28, z - .13], [x + .13, y + .1, z + .13], { scan: 'plain', tint: [1, .62, .3], glow: .5 }, { bevel: .06 }); s.lamp({ at: [x - .1, y - .4, z], colour: [1, .66, .36], power: 30, reach: 9, kind: 'lamp' });
   }
 }
-/** The wind engine's slab and legs: iron, each leg on a foot with four bolts, two rings of struts with crosses between them, the head on top. As thick as the city's own, on which he stands */
+/** The wind engine's slab and legs: iron, each leg on a plate (its foot is in things.ts), rings of struts with crosses between them, the head on top. As thick as the city's own, on which he stands */
 function tower(s: Shape): void {
   const iron: Paint = { scan: 'metal-flaking', tint: [1.75, .5, .36], wet: .25, grime: .35 }, dark: Paint = { scan: 'metal-sheet', tint: [.8, .78, .75], wet: .3, grime: .5 }, slab: Paint = { scan: 'concrete-cast', tint: [1.35, 1.25, 1.1], wet: .25, grime: .5 }, turn = 239.308;
   const on = (leg: (typeof LEGS)[number], y: number): V3 => { const [a, b] = leg, k = (y - a[1]) / (b[1] - a[1]); return [a[0] + (b[0] - a[0]) * k, y, a[2] + (b[2] - a[2]) * k]; };
   s.at([ENGINE.x + .05, 0, ENGINE.z], turn, () => { s.box([-4.5, 419.7, -4.5], [4.5, 420.8, 4.5], slab, { bevel: .06 }); for (const e of [-1, 1]) { s.box([-4.56, 420.45, e * 4.5 - .06], [4.56, 420.72, e * 4.5 + .06], iron, { bevel: .02 }); s.box([e * 4.5 - .06, 420.45, -4.56], [e * 4.5 + .06, 420.72, 4.56], iron, { bevel: .02 }); } });
   for (const leg of LEGS) {
-    s.at([leg[0][0], 420.8, leg[0][2]], turn, () => { s.box([-1.1, 0, -1.1], [1.1, .4, 1.1], dark, { bevel: .05 }); s.box([-.62, .4, -.62], [.62, .62, .62], iron, { bevel: .04 }); for (const e of [-.84, .84]) for (const g of [-.84, .84]) { s.box([e - .13, .4, g - .13], [e + .13, .47, g + .13], iron); s.tube([[e, .4, g], [e, .62, g]], .055, dark, 6, true); } });
+    s.at([leg[0][0], 420.8, leg[0][2]], turn, () => { s.box([-1.1, 0, -1.1], [1.1, .4, 1.1], dark, { bevel: .05 }); });
     s.tube([on(leg, 421), on(leg, 435.7)], .4, iron, 8, true); for (const y of [424.6, 429.4, 433.4]) s.tube([on(leg, y - .22), on(leg, y + .22)], .47, dark, 8, true);
   }
   LEGS.forEach((leg, i) => { const next = LEGS[(i + 1) % 4]!; for (const y of [424.6, 429.4, 433.4]) s.tube([on(leg, y), on(next, y)], .13, iron, 6, true); for (const [low, high] of [[424.6, 429.4], [429.4, 433.4]] as const) { s.tube([on(leg, low), on(next, high)], .05, dark, 5); s.tube([on(next, low), on(leg, high)], .05, dark, 5); } });
