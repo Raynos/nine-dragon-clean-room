@@ -47,7 +47,8 @@ test('nobody stands within 5 m of where he comes up the road from the south', ()
   const { x, z } = card.spots.road!.at, { stands: more } = gather(people as unknown as Parameters<typeof gather>[0], people.crowd); for (const q of [...people.stands, ...more]) expect(Math.hypot(q.at.x - x, q.at.z - z), q.id).toBeGreaterThan(5);
 });
 test('people have room: 0.7 m from one another, and nobody walks through what stands on the road', () => {
-  const all = people.stands; all.forEach((a, i) => all.slice(i + 1).forEach((b) => expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id}`).toBeGreaterThan(.7)));
+  const all = people.stands, there = (q: { hours?: readonly [number, number] | undefined }, h: number): boolean => !q.hours || (q.hours[0] < q.hours[1] ? h >= q.hours[0] && h < q.hours[1] : h >= q.hours[0] || h < q.hours[1]), meet = (a: (typeof all)[number], b: (typeof all)[number]): boolean => Array.from({ length: 48 }, (_, h) => h / 2).some((h) => there(a, h) && there(b, h));
+  all.forEach((a, i) => all.slice(i + 1).forEach((b) => meet(a, b) && expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id}`).toBeGreaterThan(.7)));
   for (const r of people.rounds) { for (const s of r.stops) expect(r.along[s.at], `${r.id} stops`).toBeDefined(); for (const p of r.along) for (const q of stands()) expect(Math.hypot(p.x - q.at[0], p.z - q.at[2]), `${r.id} and ${q.name}`).toBeGreaterThan(.95); }
 });
 test('whoever comes by train has 2 m of room, and so has the travel post at his right hand', () => {
@@ -120,4 +121,10 @@ test('from the travel stop one comes past the noodle stall to the tea counter: n
   const all = stands(); for (const way of [[[186, 12.9], [187, 16.9], [188.6, 18.7], [189.6, 19.9], [194, 20.2]], [[184.1, 19], [184.5, 20], [186.4, 20.6], [187.7, 20.84], [188.7, 20.05], [189.6, 19.9]]] as const)
   way.slice(1).forEach(([bx, bz], i) => { const [ax, az] = way[i]!; for (let k = 0; k <= 1; k += .1) { const x = ax + (bx - ax) * k, z = az + (bz - az) * k; for (const q of all) expect(Math.hypot(q.at[0] - x, q.at[2] - z) - q.half, `${q.name} at ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeGreaterThan(.4);
     const t = STALL.turn * Math.PI / 180, dx = x - STALL.at[0], dz = z - STALL.at[2], u = Math.abs(dx * Math.cos(t) - dz * Math.sin(t)) - STALL.half[0], v = Math.abs(dx * Math.sin(t) + dz * Math.cos(t)) - STALL.half[2]; expect(Math.max(u, v), `the stall at ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeGreaterThan(.4); } });
+});
+test('three have a day of their own: morning, noon, evening and night, never twice at once, on free ground, and whom the contract asks is always there', () => {
+  const named = people.stands.filter((q) => q.name), names = [...new Set(named.map((q) => q.name))]; expect(names).toEqual(expect.arrayContaining(['Porter', 'Clock winder', 'Passenger'])); expect(names.length).toBe(3);
+  for (const n of names) { const own = named.filter((q) => q.name === n), at = (h: number): number => own.filter(({ hours: [a, b] = [0, 24] }) => (a < b ? h >= a && h < b : h >= a || h < b)).length; for (const h of [8, 13, 17, 20, 23]) expect(at(h), `${n} at ${h}`).toBe(1); for (let h = 0; h < 24; h += .5) expect(at(h), `${n} at ${h}`).toBeLessThan(2); expect(new Set(own.map((q) => q.voice)).size).toBe(1); }
+  for (const p of named.filter((q) => !q.seat)) for (const q of stands()) expect(Math.hypot(p.at.x - q.at[0], p.at.z - q.at[2]) - q.half, `${p.id} and ${q.name}`).toBeGreaterThan(.2);
+  for (const id of ['tickets-1', 'waits-1', 'looks-out', 'tally-1']) { const q = people.stands.find((p) => p.id === id); expect(q, id).toBeDefined(); expect(q!.hours, id).toBeUndefined(); }
 });

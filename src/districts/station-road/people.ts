@@ -7,7 +7,7 @@ import { byStall } from './stall';
 import { on } from './things';
 
 interface At { x: number; y: number; z: number }
-interface Stands { id: string; at: At; /** 0 looks along +z, a quarter turn along +x */ facing: number; does: string; role: 'vendor' | 'customer' | 'sitter' | 'watcher'; seat?: number; wears?: readonly string[]; dye?: Dye }
+interface Stands { id: string; at: At; /** 0 looks along +z, a quarter turn along +x */ facing: number; does: string; role: 'vendor' | 'customer' | 'sitter' | 'watcher'; seat?: number; wears?: readonly string[]; dye?: Dye; /** a trade, shown over them: all entries with it are one person */ name?: string; voice?: 'porter' | 'tiles' | 'granny'; /** when they are there, by the city's clock */ hours?: readonly [from: number, to: number] }
 interface Round { id: string; along: readonly At[]; carries?: string; /** m a second */ pace: number; stops: readonly { at: number; secs: number; does?: string }[]; wears?: readonly string[]; dye?: Dye; crowd?: true }
 const PORTER = ['rubber shoes', 'towel'] as const, ROAD = 250.13, PAVED = 250.23;
 type XZ = readonly [number, number];
@@ -40,6 +40,10 @@ const strolls: Round[] = STROLL.map(([from, to, across, up, dye, carries, pace],
 /** at the noodle stall: a place as it stands, and who looks where */
 const by = (x: number, z: number): XZ => { const [a, , b] = byStall(x, z); return [a, b]; };
 
+/** Three with a day of their own, each the same person at every hour: only the place and what they do change */
+type Self = Pick<Stands, 'name' | 'voice' | 'dye' | 'wears'>;
+const CARRIES: Self = { name: 'Porter', voice: 'porter', dye: OCHRE, wears: PORTER }, WINDS: Self = { name: 'Clock winder', voice: 'tiles', dye: GREEN }, WAITS: Self = { name: 'Passenger', voice: 'granny', dye: BRICK };
+const at = (who: Self, from: number, to: number, there: Stands): Stands => ({ ...there, ...who, hours: [from, to] });
 const LUGGAGE_MAN: XZ = (([x, , z]) => [x, z] as const)(byLuggage(.05, -.8));
 const BOARD: XZ = [185.6, 17.1], CART: XZ = [171.25, 5.05];
 export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crowd: Gathering } = {
@@ -48,16 +52,20 @@ export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crow
     // four who look for their train on the board
     stand('tickets-1', [183.5, 17.9], BOARD, 'bag', 'customer'), stand('board-1', [184.2, 17], BOARD, 'up', 'customer'), stand('board-2', [184, 16.1], BOARD, 'behind', 'customer'),
     // the noodle cart under the lamp
-    stand('cook', [170.65, 4.4], CART, 'pot', 'vendor', { y: ROAD }), stand('noodles-1', [172.6, 5.29], CART, 'bowl', 'sitter', { y: ROAD, seat: .45 }), stand('noodles-2', [172.35, 4.42], CART, 'eat', 'sitter', { y: ROAD, seat: .45, wears: PORTER }),
+    stand('cook', [170.65, 4.4], CART, 'pot', 'vendor', { y: ROAD }), stand('noodles-1', [172.6, 5.29], CART, 'bowl', 'sitter', { y: ROAD, seat: .45 }), at(CARRIES, 12, 14, stand('porter-noon', [172.35, 4.42], CART, 'eat', 'sitter', { y: ROAD, seat: .45 })), at(CARRIES, 19, 22, stand('porter-evening', [172.35, 4.42], CART, 'bowl', 'sitter', { y: ROAD, seat: .45 })),
     // at the stall past the hall's stair: she cooks, one eats at the counter's end, one waits beside it
-    stand('fries', by(-.45, -.2), by(-.45, 3), 'pot', 'vendor', { dye: GREEN }), stand('stall-1', by(-1.05, 1.15), by(-.6, .3), 'eat', 'customer', { dye: OCHRE }), stand('stall-2', by(2.2, .9), by(.4, .2), 'pockets', 'customer', { dye: BLUE }),
+    stand('fries', by(-.45, -.2), by(-.45, 3), 'pot', 'vendor', { dye: GREEN }), at(WINDS, 12, 14, stand('winder-noon', by(-1.05, 1.15), by(-.6, .3), 'eat', 'customer')), { ...stand('stall-1', by(-1.05, 1.15), by(-.6, .3), 'eat', 'customer', { dye: OCHRE }), hours: [14, 12] }, stand('stall-2', by(2.2, .9), by(.4, .2), 'pockets', 'customer', { dye: BLUE }),
     // who sells what nobody has fetched from left luggage: the shops' trader (zone.ts, `trader-keeper`)
     { ...stand('luggage-man', LUGGAGE_MAN, spot(60, -3), 'proud', 'vendor', { dye: BLUE }), facing: LOOKS_OUT },
     // on the steps, with the evening before them; one leans at the drop
-    stand('steps-1', [188.7, 15.4], [180, 15], 'phone', 'sitter', { y: 250.7, seat: .3 }), stand('steps-2', [188.7, 14.6], [180, 13], 'pockets', 'sitter', { y: 250.7, seat: .3 }), stand('looks-out', spot(50, -3.05), spot(50, -9), 'rail', 'watcher', { y: ROAD }),
+    stand('steps-1', [188.7, 15.4], [180, 15], 'phone', 'sitter', { y: 250.7, seat: .3 }), at(WAITS, 12, 15, stand('passenger-noon', [188.7, 14.6], [180, 13], 'eat', 'sitter', { y: 250.7, seat: .3 })), at(WAITS, 21, 3, stand('passenger-night', [188.7, 14.6], [180, 13], 'fold', 'sitter', { y: 250.7, seat: .3 })), stand('looks-out', spot(50, -3.05), spot(50, -9), 'rail', 'watcher', { y: ROAD }),
     // the porters' corner at the tally board
-    stand('tally-1', spot(21, 4.1), spot(21, 6), 'tells', 'vendor', { wears: PORTER }), stand('tally-2', spot(19.9, 4.1), spot(21, 5), 'hears', 'watcher', { wears: PORTER }),
-    stand('waits-1', spot(50.6, 4.3), spot(48.4, 0), 'fold', 'watcher'), stand('waits-2', spot(49.7, 4.4), spot(50.6, 4.3), 'talk', 'watcher'), stand('tickets-2', [184.8, 15.5], BOARD, 'pockets', 'customer'),
+    stand('tally-1', spot(21, 4.1), spot(21, 6), 'tells', 'vendor', { wears: PORTER }), at(CARRIES, 5, 12, stand('porter-morning', spot(19.9, 4.1), spot(21, 5), 'hears', 'watcher')), at(CARRIES, 14, 19, stand('porter-late', spot(19.9, 4.1), spot(21, 5), 'points', 'watcher')), at(CARRIES, 22, 3, stand('porter-night', spot(23.4, -3.05), spot(23.4, -9), 'rail', 'watcher', { y: ROAD })),
+    stand('waits-1', spot(50.6, 4.3), spot(48.4, 0), 'fold', 'watcher'), stand('waits-2', spot(49.7, 4.4), spot(50.6, 4.3), 'talk', 'watcher'),
+    // the one who waits for a train: before the board in the morning, at the railing in the afternoon, and at night still on the steps
+    at(WAITS, 5, 12, stand('passenger-morning', [184.8, 15.5], BOARD, 'bag', 'customer')), at(WAITS, 15, 21, stand('passenger-late', spot(53, -3.05), spot(53, -9), 'rail', 'watcher', { y: ROAD })),
+    // the one who winds the clocks: under the post clock, then at the timetable, and last at the board when the road is quiet
+    at(WINDS, 6, 12, stand('winder-morning', spot(54.1, 4.1), spot(55.2, 4.6), 'up', 'watcher')), at(WINDS, 14, 20, stand('winder-late', spot(44.5, 4.1), spot(45.7, 4.5), 'up', 'watcher')), at(WINDS, 20, 2, stand('winder-night', [184.8, 15.5], BOARD, 'up', 'watcher')),
   ],
   rounds: [
     { id: 'porter-1', along: way(16, 46, 1.75), carries: 'crate', pace: 1.05, stops: [{ at: 0, secs: 6, does: 'pockets' }, { at: 5, secs: 4 }], wears: PORTER },
