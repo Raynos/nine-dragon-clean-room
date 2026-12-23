@@ -4,6 +4,7 @@ import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { Ground } from '../../zone/grounds';
+import { chase } from './basket';
 import { card } from './card';
 import { RAD, on as round, toCity } from './where';
 
@@ -12,7 +13,7 @@ const TOLL = 'the-well.toll', at = (deg: number, r: number) => toCity(...round(d
 /** by angle and metres from the middle; they look to the pole, from where he comes */
 const man = (id: string, deg: number, r: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(deg, r), facing: (deg + 90) * RAD });
 export const zone: Ground = {
-  id: 'the-well', name: 'The Well', levels: [4, 6], spots: card.spots, keepers: ['noodles'], rares: [], board: card.spots.contract!.at,
+  id: 'the-well', name: 'The Well', levels: [4, 6], spots: card.spots, keepers: ['noodles'], rares: [], chases: [chase], board: card.spots.contract!.at,
   // (a camp's level is the highest it gets: it grows with him up to that)
   camps: [{ id: TOLL, name: 'Toll men', level: 6, respawn: 60, mark: at(-83, 38.5), box: { min: toCity(-46, -1, -5), max: toCity(-34, 3, 13) }, bands: [
     [man('docker', -80, 37.4), man('runner', -86, 37.6), man('cleaver', -83, 39.6)],
