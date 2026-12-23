@@ -6,7 +6,7 @@ import { on } from '../../src/districts/white-wards/where';
 import { solids } from '../../src/districts/white-wards/shapes';
 import { HUSH } from '../../src/kit/hush';
 import { BAGS, Squeeze } from '../../src/one/m14/bags';
-import { ground, RING14 } from '../../src/one/m14/ring';
+import { ground, RING14, ROOF } from '../../src/one/m14/ring';
 
 const all = [...ground(), ...solids()], inside = (b: Solid, x: number, z: number, r = 0): boolean => { const a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, dx = x - b.x, dz = z - b.z; return Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) < b.hx + r && Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) < b.hz + r; };
 /** the highest thing under his knees there, and whether something is in his way above them */
@@ -19,5 +19,12 @@ describe('the bags', () => {
   it('counts one squeeze a click, and none in between', () => {
     const s = new Squeeze(), dt = 1 / 60; let t = 0.6; for (let i = 0; i < 60 * 40 && !s.done; i++) { const was = t; t = (t + dt) % HUSH.every; s.tick(t, dt); if (t < was) { expect(s.press(t)).toBe(true); expect(s.press(t)).toBe(false); } } expect(s.n).toBe(BAGS.many);
     const c = new Squeeze(); for (let i = 0; i < 5; i++) { c.tick(1.2, dt); expect(c.press(1.2)).toBe(false); } expect(c.n).toBe(0);
+  });
+});
+describe('the last second', () => {
+  it('has a roof under her, and nothing but sky behind her as he sees her', () => {
+    const p = on(ROOF.bay, 0, 0, 20.9 - ROOF.r), eye = on(6, -1.4, 1.7, 3.9); expect(Math.abs(feet(p[0], ROOF.top, p[2]) - ROOF.top)).toBeLessThan(0.1);
+    // (along the line from his eye through her head and her belt, from where she stands on)
+    for (const up of [1, 1.6]) for (let k = 0.2; k < 1.8; k += 0.005) { const q = (i: 0 | 2): number => eye[i] + (p[i] - eye[i]) * k, y = eye[1] + (ROOF.top + up - eye[1]) * k; expect(all.some((b) => inside(b, q(0), q(2)) && Math.abs(b.y - y) < b.hy), `${up} at ${k.toFixed(2)}`).toBe(false); }
   });
 });

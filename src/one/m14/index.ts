@@ -61,6 +61,6 @@ const M14 = [
 export const mission: Mission = {
   id: 'm14', beats: M14, places: { ring: { build: ring }, night: { build: night }, long: { build: long }, white: { build: white } },
   starts: { counters, trail, hound, room, lin, light, round, bench, stool, bags, yes },
-  scenes: { counters: 'counters', trail: 'twelfth', hound: null, room: null, lin: 'lin-fight', light: null, round: null, bench: 'bench', stool: null, bags: null, yes: null }, retry: { lin: 'lin-fight' }, armed: ['hound', 'lin', 'round'], plain: M14.map((b) => b.id),
+  scenes: { counters: 'counters', trail: 'twelfth', hound: null, room: null, lin: 'lin-fight', light: null, round: null, bench: 'bench', stool: null, bags: null, yes: 'ping' }, streets: { counters: 'street-before' }, after: 'street-after', retry: { lin: 'lin-fight' }, armed: ['hound', 'lin', 'round'], plain: M14.map((b) => b.id),
   async opened(game: Game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'night') ward(game); else if (game.id === 'ring') folk(game); else if (game.id === 'white') { machine(game); cast(game); torchOf(game); } },
 };

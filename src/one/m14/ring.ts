@@ -7,7 +7,6 @@ import * as THREE from 'three/webgpu';
 import type { Beat, BuildPlace, Extra, Game, Lens, Mark, PlaceParts, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Solid } from '../../core/place';
-import { angDiff } from '../../core/rng';
 import { card } from '../../districts/white-wards/card';
 import { L } from '../../districts/white-wards/paint';
 import { props } from '../../districts/white-wards/props';
@@ -26,6 +25,7 @@ import type { Shape } from '../../look/parts/shape';
 import { once } from '../m2/talks';
 import { Standing, shot } from '../standing';
 import { arms } from './arms';
+import { PING } from './staged';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z), away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 /** a point of a bay, and a mark there; `turn` as in the district: 0 looks out over the hollow, 180 at the front, 90 uphill, -90 down */
@@ -44,7 +44,7 @@ type Row = readonly [number, number, number, number, number, number, number];
 export function ground(): Solid[] {
   const out: Solid[] = [], box = (x: number, y: number, z: number, l: number, h: number, w: number, turn: number, tone: Solid['tone']): void => { const a = (turn * RAD) / 2; out.push({ x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) }, tone }); };
   for (const q of tower.boxes as unknown as (readonly unknown[])[]) {
-    const [x, y, z, l, h, w, turn] = q as unknown as Row, arch = q[7] as readonly [number, number, number] | undefined; if (y - h / 2 > 24 || y + h / 2 < -3) continue;
+    const [x, y, z, l, h, w, turn] = q as unknown as Row, arch = q[7] as readonly [number, number, number] | undefined; if (y + h / 2 < -3) continue;
     if (!arch) { box(x, y, z, l, h, w, turn, w > 4 || h < 0.6 ? 'floor' : 'wall'); continue; }
     const [half, tall] = arch, c = Math.cos(turn * RAD), s = Math.sin(turn * RAD), side = l / 2 - half; for (const k of [-1, 1]) if (side > 0.02) { const m = k * (half + side / 2); box(x + c * m, y, z - s * m, side, h, w, turn, 'wall'); } if (h > tall) box(x, y - h / 2 + tall + (h - tall) / 2, z, half * 2, h - tall, w, turn, 'wall');
   }
@@ -90,7 +90,7 @@ const torch = once((game: Game) => { const l = new THREE.SpotLight(0xffe9c4, 0, 
 export const folk = once((game: Game) => {
   torch(game);
   const put = (role: GangRole, m: Mark, y = 0): Standing => { const s = new Standing(game.scene, role, { x: m.at.x, y: m.at.y - 0.05 + y, z: m.at.z, facing: m.facing }); game.extras.add(s); return s; };
-  const all = { dentist: put(WHO.dentist, mark(9, 0.35, -2.4, -100)), midwife: put(WHO.midwife, mark(1, -1.2, -0.9, 0)), 'ward-sister': put(WHO.sister, mark(5, 1.15, -4.1, 0)), officer: put(SERGEANT, mark(0, -1.7, 1.25, 0)), pupil: put(WHO.pupil, mark(5, -2.2, 0.72, 0)), coughs: put(WHO.coughs, mark(5, -1, 0.72, 0)) };
+  const all = { dentist: put(WHO.dentist, mark(9, 0.35, -2.4, -100)), midwife: put(WHO.midwife, mark(1, -1.2, -0.9, 0)), 'ward-sister': put(WHO.sister, mark(5, 1.15, -4.1, 0)), officer: put(SERGEANT, mark(0, -1.7, 1.25, 0)), pupil: put(WHO.pupil, mark(5, -2.2, 0.72, 0)), coughs: put(WHO.coughs, mark(5, -1, 0.72, 0)), ping: put(PING, mark(5, 0.9, 1.1, 20)) };
   for (const s of [all.pupil, all.coughs]) { s.st.mode = 'sit'; s.st.seat = 0.46; } all.pupil.st.tied = true; return all;
 });
 const only = (game: Game, ...names: (keyof ReturnType<typeof folk>)[]): ReturnType<typeof folk> => { const f = folk(game); for (const [k, s] of Object.entries(f)) s.hide(!names.includes(k as never)); return f; };
@@ -143,23 +143,35 @@ export const bench: Beat = ({ game, fresh }) => {
   return { hands: 'walk', get prompt() { return ready() ? { press: 'interact' as const, text: 'Go in' } : null; }, tick(dt) { t += dt; return ready() && game.hand.consume('interact') ? 'done' : 'on'; }, stop() { f.pupil.looks = f.coughs.looks = null; } };
 };
 
-/** a stick for a sword, and nobody watching. Zhen's own body, without the sash that ties her arm down */
+/** a stick for a sword, and nobody watching: on top of the wall on the other side, between two fins, with the evening behind her. Zhen's own body, without the sash that ties her arm down */
+export const ROOF = { bay: 17, /** m from the middle, and up */ r: 27.5, top: 38.3 } as const;
 const roof = once((game: Game) => {
-  const s = new Standing(game.scene, { ...ZHEN, outfit: { ...ZHEN.outfit, sword: false, held: null } } as GangRole, { ...at(17, 0, -1.5, 13.2), facing: mark(17, 0, 0, 0).facing }), stick = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.014, 0.95, 10).translate(0, 0.32, 0), new THREE.MeshStandardNodeMaterial({ color: 0x8a6a42, roughness: 0.8 }));
-  (s.body.sockets as Record<string, THREE.Object3D>).gripL?.add(stick); game.extras.add(s); return s;
+  const p = at(ROOF.bay, 0, 20.9 - ROOF.r), s = new Standing(game.scene, { ...ZHEN, outfit: { ...ZHEN.outfit, sword: false, held: null } } as GangRole, { x: p.x, y: ROOF.top, z: p.z, facing: turnOf(ROOF.bay) * RAD }), stick = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.018, 1.05, 10).translate(0, 0.36, 0), new THREE.MeshStandardNodeMaterial({ color: 0x8a6a42, roughness: 0.8 }));
+  s.body.sockets.gripL.add(stick); game.extras.add(s); return s;
 });
-/** All signs go out, teeth, eyes, feet, for one second: and in it, over the hollow on a dark roof, a woman does a sword form with her left hand */
+/** All signs go out, teeth, eyes, feet, for one second: and in it, over the hollow on a dark roof, a woman does a sword form with her left hand. The signs come back, and she is still there, until she ties the arm down again.
+ *  Then he may go. Ping stands by the bench, for whoever talks to him first */
+export const YES = { tooth: 1.2, eye: 1.7, foot: 2.2, /** the lamps too, and the look over the hollow */ dark: 2.6, back: 3.6, ties: 7.2, over: 9, /** so far he goes on (m) */ goes: 7 } as const;
 export const yes: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('out'); game.light.reset(); only(game); const her = roof(game), eye = at(6, -1.4, 3.9, 1.6); let t = 0; const OUT = { tooth: 1, eye: 1.5, foot: 2, back: 3.9 } as const;
+  if (fresh) game.put('out'); game.light.reset(); const f = only(game, 'ping'), her = roof(game), from = { ...game.hero.pos }, eye = at(6, -1.4, 3.9, 1.7), signs = ['tooth', 'eye', 'foot'] as const; let t = 0, asked = false;
+  const lit = (): void => { game.light.back(); for (const s of signs) sign(s, true); }, near = (): boolean => !asked && flat(f.ping.pos, game.hero.pos) < 1.9; f.ping.looks = () => (flat(f.ping.pos, game.hero.pos) < 5 ? game.hero.pos : null); her.st.tied = false;
   return {
-    hands: 'none',
-    tick(dt) { const was = t; t += dt; for (const s of ['tooth', 'eye', 'foot'] as const) if (was < OUT[s] && t >= OUT[s]) { sign(s, false); game.sound('xp_tick', eye); } if (was < OUT.foot + 0.3 && t >= OUT.foot + 0.3) game.light.blackout(); if (was < OUT.back && t >= OUT.back) { game.light.back(); for (const s of ['tooth', 'eye', 'foot'] as const) sign(s, true); } return t > 7 ? 'done' : 'on'; },
+    get hands() { return t < YES.over ? 'none' as const : 'walk' as const; }, skip() { if (t < YES.over) { t = YES.over; lit(); } },
+    get prompt() { return t < YES.over ? null : near() ? { press: 'interact' as const, text: 'Talk to Ping' } : { press: 'walk' as const, text: 'Go on' }; },
+    tick(dt) {
+      const was = t, now = (k: number): boolean => was < k && t >= k; t += dt; for (const s of signs) if (now(YES[s])) { sign(s, false); game.sound('xp_tick', eye); } if (now(YES.dark)) game.light.blackout(); if (now(YES.back)) lit(); if (now(YES.ties)) her.st.tied = true;
+      if (t < YES.over) return 'on'; if (near() && game.hand.consume('interact')) { asked = true; game.cue('talks-to-ping'); } return flat(from, game.hero.pos) > YES.goes ? 'done' : 'on';
+    },
     draw() {
-      // the form: slow, a cut, a turn of the wrist, a thrust; the arm that is whole is the left one
-      const u = t * 0.9, p = her.pos, s = Math.sin(her.facing), c = Math.cos(her.facing), side = 0.45 * Math.sin(u), up = 1.25 + 0.4 * Math.sin(u * 0.7 + 0.6), out = 0.42 + 0.12 * Math.cos(u * 1.4), swing = angDiff(0, 0.5 * Math.sin(u * 0.5)); her.facing = mark(17, 0, 0, 0).facing + swing;
+      // the form: slow, a cut, a turn of the wrist, a thrust; the arm that is whole is the left one. Then the arm comes down, and is tied
+      const u = t * 0.9, p = her.pos, home = turnOf(ROOF.bay) * RAD; if (t >= YES.ties) { her.st.contact = undefined; her.facing = home; return; }
+      her.facing = home + 0.7 + 0.5 * Math.sin(u * 0.5); const s = Math.sin(her.facing), c = Math.cos(her.facing), side = 0.45 * Math.sin(u), up = 1.3 + 0.42 * Math.sin(u * 0.7 + 0.6), out = 0.42 + 0.12 * Math.cos(u * 1.4);
       her.st.contact = { weight: 1, left: { x: p.x + c * (0.2 + side) + s * out, y: p.y + up, z: p.z - s * (0.2 + side) + c * out, curl: 0.95 } }; her.st.dips = 0.25 + 0.2 * Math.sin(u * 0.8);
     },
-    lens(): Lens { const k = Math.min(1, Math.max(0, (t - 0.6) / 3)), e = k * k * (3 - 2 * k); return { ...shot(eye, { ...her.pos, y: her.pos.y + 1 }, 50 - 34 * e, game.camera.aspect), hero: false }; },
-    stop() { her.st.contact = undefined; for (const s of ['tooth', 'eye', 'foot'] as const) sign(s, true); game.light.back(); },
+    lens(): Lens | null {
+      if (t >= YES.over) return null; if (t < YES.dark) return { ...shot(at(4, 0.4, 3.7, 1.9), at(8, 1.2, 1.2, 3), 44, game.camera.aspect), hero: false };
+      const k = Math.min(1, (t - YES.dark) / (YES.ties - YES.dark)); return { ...shot(eye, { ...her.pos, y: her.pos.y + 1.05 }, 9 - 3.6 * k * k * (3 - 2 * k), game.camera.aspect), hero: false };
+    },
+    stop() { her.st.contact = undefined; f.ping.looks = null; lit(); },
   };
 };
