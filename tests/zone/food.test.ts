@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Rng } from '../../src/core/rng';
-import { DISHES } from '../../src/life/meal';
+import { DISHES, priceOf } from '../../src/life/meal';
 import { foePay } from '../../src/zone/pay';
 import { atEnd, eyeOf } from '../../src/zone/open/food';
 import { GROUND } from '../../src/one/m3/ground';
@@ -9,7 +9,8 @@ import { buffs, gives, lucky, mealOf, stall } from '../../src/zone/shops/food';
 import { City, Visit } from '../../src/zone/visit';
 
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
-const ALL = Object.keys(DISHES);
+/** what somebody gives him because of a story, and nobody sells: it costs nothing */
+const GIFTS = ['bik-has-broth'], ALL = Object.keys(DISHES).filter((id) => !GIFTS.includes(id));
 function open(s = shelf()) { const visit = new Visit(new City(s), s), ate: string[] = [], opens = () => stall({ id: 'cook', name: 'Food stall' }, ALL, visit, (id) => ate.push(id)); return { s, visit, ate, opens, p: visit.earner.person, meal: mealOf(visit) }; }
 
 describe('the food stall', () => {
@@ -20,6 +21,7 @@ describe('the food stall', () => {
   it('says of every dish what it gives, and asks no more than a few foes pay', () => {
     const { opens, p } = open();
     for (const level of [1, 5, 12, 20]) { p.level = level; const foe = foePay('common', level, level).coins; for (const o of opens().stock) { expect(o.does).toMatch(/^\+\d+% \w+.* for \d+ min$/); expect(o.price).toBeGreaterThan(0); expect(o.price / foe).toBeLessThan(4); } }
+    for (const id of GIFTS) for (const level of [1, 20]) expect(priceOf(id, level), id).toBe(0);
     expect(gives(DISHES['roast-goose-rice'])).toBe('+12% health, +3% damage');
   });
   it('sells one dish at a time, for its price, and not without the coins', () => {
