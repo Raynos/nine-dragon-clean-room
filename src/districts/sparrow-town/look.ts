@@ -7,9 +7,10 @@ import { card } from './card';
 import { PLAN } from './plan';
 import { props } from './props';
 import { Rivets } from './rivets';
+import { carriesOfSzeto, lampsOfSzeto } from './szeto';
 import { BEADS, zone } from './zone';
 
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
-  /* (the rivets' lamps come last in the list: `burns` calls them by their place in it) */ const { prints, ...drawn } = await shapesOf(card.id, { phone }), put = await props(), rivets = new Rivets(), lamps = [...drawn.lamps, tableLamp(BEADS.spot)], flares = rivets.lamps();
-  return { ...drawn, lamps: [...lamps, ...flares.map(({ live: _, ...l }) => l)], burns: (tint) => { flares.forEach(({ colour: [r, g, b], live }, i) => { const k = live(); tint(lamps.length + i, r * k, g * k, b * k); }); }, things: [...streetThings(PLAN, prints), ...put, rivets.mesh], zone, begin: (game) => rivets.begin(game), draw: (dt) => rivets.draw(dt), /* the state of its lamps hangs on a mission */ end: () => { rivets.mesh.geometry.dispose(); } };
+  /* (the rivets' lamps come last in the list: `burns` calls them by their place in it) */ const { prints, ...drawn } = await shapesOf(card.id, { phone }), put = await props(), rivets = new Rivets(), lamps = [...drawn.lamps, tableLamp(BEADS.spot)], flares = rivets.lamps(), hers = drawn.lamps.length - lampsOfSzeto().length; let scene: object | null = null;
+  return { ...drawn, lamps: [...lamps, ...flares.map(({ live: _, ...l }) => l)], burns: (tint) => { flares.forEach(({ colour: [r, g, b], live }, i) => { const k = live(); tint(lamps.length + i, r * k, g * k, b * k); }); }, things: [...streetThings(PLAN, prints), ...put, rivets.mesh], zone, begin: (game) => { scene = game.scene; return rivets.begin(game); }, carries: (hands) => { if (scene) carriesOfSzeto(hands, scene, hers); }, draw: (dt) => rivets.draw(dt), /* the state of its lamps hangs on a mission */ end: () => { rivets.mesh.geometry.dispose(); } };
 }

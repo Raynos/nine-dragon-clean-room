@@ -10,6 +10,7 @@ import { BACK, CEILING, FLOOR, HALF, LONG, OUT, spot } from './where';
 import { DARK, PLAN } from './plan';
 import { propStops } from './props';
 import { guards } from './rails';
+import { gantryOfSzeto, lampsOfSzeto, shadeOfSzeto, solidsOfSzeto } from './szeto';
 import states from './states.json';
 
 const TURN = OUT * Math.PI / 180;
@@ -29,6 +30,6 @@ const tamed = (l: Lamp): Lamp => {
   return l.kind === 'sign' && s < 34 ? { ...l, colour: l.colour[1] > .5 ? [1, .6, .24] : [1, .32, .16], power: l.power * .4 } : l;
 };
 export const shapes: Shapes = () => {
-  const dark = isDark(), { look, lamps, prints, solids } = streetShapes(dark ? DARK : PLAN, byHand(dark)), own = solidsOf(); paving(look.wet);
-  return { look, lamps: lamps.map(tamed), prints, solids: [...solids, ...shade(), ...own.filter((q) => q.hx * q.hz > .2)], ground: { solids: [...own.map(solid), ...guards()] } };
+  const dark = isDark(), { look, lamps, prints, solids } = streetShapes(dark ? DARK : PLAN, (b) => { byHand(dark)(b); gantryOfSzeto(b.walls); }), own = solidsOf(); paving(look.wet);
+  return { look: { ...look, /* her cloths and tin hold the lens in with him */ lens: [...look.lens, ...shadeOfSzeto().map((b) => ({ ...b, yaw: TURN }))] }, /* (hers come last: `carries` in look.ts calls them by their place) */ lamps: [...lamps.map(tamed), ...lampsOfSzeto()], prints, solids: [...solids, ...shade(), ...own.filter((q) => q.hx * q.hz > .2), ...shadeOfSzeto()], ground: { solids: [...own.map(solid), ...guards(), ...solidsOfSzeto()] } };
 };

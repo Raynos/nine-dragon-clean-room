@@ -1,0 +1,47 @@
+// The Dark Tour, on the dark stair under Sparrow Town: the guide at the cord, the walk up behind the guests, the man at the door, the hunt from the beams, the
+// visitor, once with each answer, and what is left of it. By script: the save (mission 13 is done), where he stands at the beginning, and the story taken back
+// for the second answer. All else is by the keys. In the hunt he stands still on the beam, lets the lamps go by under him and takes the last one; the two at the
+// end he has to go to.
+export const save = 'after-mission-6', as = { level: 14, coins: 100 }, url = '?city=city&stories=all', opens = ['sparrow-town'],
+  /** (neither has a travel stop) */ sets = ['sparrow-town-steps', 'sparrow-town-below'].map((id) => [`src/districts/${id}/card.ts`, `id: '${id}',`, `open: true, id: '${id}',`]);
+const ID = 'the-dark-tour', rise = (s) => Math.min(16, Math.max(0, Math.floor((s - 10) / 2 + 1))) * 0.125;
+const LOW = (s, q, more = 0.05) => [190.95 + 0.0337 * s - 0.9994 * q, 87 + rise(s) + more, 189 + 0.9994 * s + 0.0337 * q];
+/** where he is along the stair */
+const along = (v) => (v.z - 189) * 0.9994 + (v.x - 190.95) * 0.0337;
+const now = (w) => w.p.evaluate((id) => {
+  const o = window.one, q = o.visit.quests, r = document.querySelector('.talk-reply'), text = [...document.querySelectorAll('[class*=talk], [class*=caption]')].filter((x) => x.getBoundingClientRect().width).map((x) => x.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)[0] ?? '';
+  return { step: q.save.on[id] ?? null, done: q.done(id), chose: q.save.chose[`${id}.visitor`] ?? null, talking: !!o.words?.talking, replies: !!r && r.getBoundingClientRect().width > 0, text: text.slice(0, 160), asks: o.playing?.prompt?.text ?? null, marks: o.mmo.marks.filter((m) => m.id === id).map((m) => `${m.at.x.toFixed(1)} ${m.at.y.toFixed(1)} ${m.at.z.toFixed(1)}`) };
+}, ID);
+const till = async (w, yes, secs, does = null) => { const end = Date.now() + secs * 1000; let q = await now(w), said = ''; while (!yes(q) && Date.now() < end) { if (q.text && q.text !== said) { said = q.text; w.say('   ', said); } await does?.(q); await w.wait(150); q = await now(w); } return q; };
+const answers = async (w, n) => { await w.wait(500); await w.p.keyboard.down(`Digit${n}`); for (let i = 0; i < 82; i++) await w.wait(17); await w.p.keyboard.up(`Digit${n}`); await w.wait(300); };
+/** he presses on through a talk, and gives his answer if he is asked */
+const talks = async (w, what, yes, answer = null) => { let pressed = 0; const q = await till(w, yes, 90, async (s) => { if (s.replies && answer) { await answers(w, answer); return; } if (s.talking && !s.replies && Date.now() - pressed > 1100) { pressed = Date.now(); await w.key('KeyE', 60); } }); return w.check(what, yes(q), JSON.stringify(q)); };
+const goes = async (w, s, q, near = 0.7) => { const [x, , z] = LOW(s, q); return w.e.walk(x, z, near, 14, { flat: true }); };
+
+const cord = async (w) => {
+  await w.put(LOW(1.5, 0.2), w.SOUTH, 2500); const q = await till(w, (s) => s.marks.length > 0, 30); w.check('the mark is there', q.marks.length === 1, q.marks.join());
+  await goes(w, 4.6, 0.2); const on = await till(w, (s) => s.step === 'cord', 12); if (!w.check('he comes near, and the guide begins', on.step === 'cord', JSON.stringify(on))) return;
+  for (const s of [12, 20, 28, 36, 42]) await goes(w, s, 0.2, 1); const v = await w.is(); w.check('he comes up behind them, and nobody of the gangs stands in the way', v.hp === v.max || !v.men, w.text(v)); await talks(w, 'the man at the door is heard', (s) => s.step === 'hunt');
+};
+const hunt = async (w) => {
+  const begun = await till(w, (s) => s.step === 'hunt', 10); if (!w.check('the hunt has begun', begun.step === 'hunt', JSON.stringify(begun))) return; await w.wait(1500); const up = await w.is(); w.check('he is up on the beams', up.y > 89.5, w.text(up)); const from = Date.now(); let taken = 0, q = begun, idle = 0;
+  while (q.step === 'hunt' && Date.now() - from < 280_000) {
+    if (q.asks) { await w.key('KeyE', 60); taken++; idle = 0; await w.wait(400); }
+    // (nobody has come by for so long: the two at the end stand still, and he goes along the beam to look for them)
+    else if ((idle += 1) > 220) { const v = await w.is(), s = along(v), to = s > 40 ? 14 : Math.min(42, s + 3); await w.e.walk(...((p) => [p[0], p[2]])(LOW(to, (190.95 + 0.0337 * s - v.x) / 0.9994 > 0 ? 1.2 : -1.2)), 0.6, 4, { flat: true }); idle = 190; }
+    await w.wait(100); q = await now(w);
+  }
+  const v = await w.is(); w.check('the lamps are out, and she stands there', q.step === 'visitor' || q.done, `${taken} presses, ${((Date.now() - from) / 1000).toFixed(0)} s, ${JSON.stringify(q)}, ${w.text(v)}`);
+};
+const ends = (option, n) => async (w) => {
+  const was = await w.is(); await goes(w, 25.2, 0.1); const q0 = await now(w); if (!q0.talking) { const v = await w.until((x) => x.use === 'Talk', 6); if (v.use === 'Talk') await w.key('KeyE', 70); }
+  if (await talks(w, `the story ends: ${option}`, (s) => s.done, n)) { const q = await now(w); w.check('his answer is kept', q.chose === option, String(q.chose)); } await w.wait(9000); const v = await w.is(); w.check('it is paid', v.coins > was.coins || v.xp > was.xp, `${was.coins} to ${v.coins} coins, xp ${was.xp} to ${v.xp}`); w.say('   it says:', await w.words(400));
+};
+const later = (what, s) => async (w) => { await w.again(what); await w.put(LOW(s - 7, 0.4), w.SOUTH, 2500); await goes(w, s - 2, 0.4); let heard = ''; await till(w, () => heard.length > 60, 20, (q) => { if (q.text && !heard.includes(q.text)) heard += ` ${q.text}`; }); w.check(`${what}: they still have something to say`, heard.length > 8, heard.trim().slice(0, 300)); };
+
+export default [
+  ['opens', 150, async (w) => { await w.open(); await w.put(LOW(1.5, 0.2), w.SOUTH, 9000); const q = await now(w); w.check('before mission 13 nobody waits at the cord', !q.marks.length, q.marks.join()); await w.p.evaluate(() => { window.one.visit.quests.save.over.push({ id: 'm13', how: 'done' }); }); }],
+  ['cord', 200, cord], ['hunt', 320, hunt], ['home', 200, ends('home', 1)], ['home-later', 120, later('after the door home', 44.2)],
+  ['anew', 200, async (w) => { await w.p.evaluate((id) => { const s = window.one.visit.quests.save; s.over = s.over.filter((q) => q.id !== id); delete s.chose[`${id}.visitor`]; delete s.past[id]; }, ID); await cord(w); }],
+  ['hunt-2', 320, hunt], ['behind', 200, ends('behind', 2)], ['behind-later', 120, later('after she stays', 24)],
+];

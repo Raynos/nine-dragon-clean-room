@@ -13,5 +13,7 @@ export const card: Card = {
   covers: [{ min: { x: 186.8, y: FLOOR - .1, z: 188 }, max: { x: 203, y: FLOOR + 14.9, z: 250 } }],
   // the city's own stalls, signs and tubes on this storey: here all of that is out
   unpainted: [{ min: { x: 186.8, y: FLOOR - .1, z: 187.6 }, max: { x: 197.5, y: FLOOR + 14.8, z: 249.6 } }],
+  // by the stairwell, the only way in
+  ways: [{ ...mark(.3, 1.6, NORTH), wide: 2.4, high: 3.2, to: 'sparrow-town-steps' }],
   spots: { foot: mark(4, 0, SOUTH), rise: mark(5, 0, SOUTH), cord: mark(8.8, 0, SOUTH), middle: mark(26, 0, SOUTH), top: mark(44, 0, NORTH), door: mark(45, -1.7, ROCK), view: mark(3, 1.4, OUT) },
 };
