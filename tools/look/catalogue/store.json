@@ -1,0 +1,8 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "rice-pile-a", "pack": "things", "file": "rice_pile_a.glb", "triangles": [2024], "most": 128, "sharp": "^q_", "mosts": {"q_(jute|neck|enamel|gild|spools|folds|plank|wicker)": 256, "q_": 128}, "points": 160},
+  {"name": "rice-pile-b", "pack": "things", "file": "rice_pile_b.glb", "triangles": [1472], "most": 128, "sharp": "^q_", "mosts": {"q_(jute|neck|enamel|gild|spools|folds|plank|wicker)": 256, "q_": 128}, "points": 160},
+  {"name": "rice-sack", "pack": "things", "file": "rice_sack.glb", "triangles": [202], "most": 128, "sharp": "^q_", "mosts": {"q_(jute|neck|enamel|gild|spools|folds|plank|wicker)": 256, "q_": 128}},
+  {"name": "low-lamp", "pack": "things", "file": "low_lamp.glb", "triangles": [388], "most": 128, "sharp": "^q_", "mosts": {"q_(jute|neck|enamel|gild|spools|folds|plank|wicker)": 256, "q_": 128}, "hang": true},
+  {"name": "mender-bench", "pack": "things", "file": "mender_bench.glb", "triangles": [846], "most": 128, "sharp": "^q_", "mosts": {"q_(jute|neck|enamel|gild|spools|folds|plank|wicker)": 256, "q_": 128}, "points": 128},
+  {"name": "platform-scale", "pack": "things", "file": "platform_scale.glb", "triangles": [494], "most": 128, "sharp": "^q_", "mosts": {"q_(jute|neck|enamel|gild|spools|folds|plank|wicker)": 256, "q_": 128}, "points": 128}
+] }
