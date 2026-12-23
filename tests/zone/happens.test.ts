@@ -9,7 +9,7 @@ import { planOf, street } from '../../src/zone/people';
 
 afterEach(() => { cityIs(null); street.event = null; });
 const rains = (o: Partial<Weather>): void => { cityIs({} as never, { where: () => null, round: async () => {}, stands: () => true, phone: false, indoors() {}, power: () => false, weather: { now: 0, dry: () => false, begins() {}, ...o } }); };
-const open = CARDS.find((c) => c.number > 0)!, { min, max } = open.box, zone = (calm = true, at = { x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }): Zone => ({ calm, place: 'city', game: { hero: { pos: at } } }) as never;
+const open = CARDS.find((c) => c.number > 0)!, { min, max } = open.box, zone = (calm = true, at = { x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }): Zone => ({ calm, place: 'city', /* (he is no beginner any more: open/trouble.ts) */ clock: { now: 1e4 }, visit: { file: {}, quests: {} }, game: { hero: { pos: at } } }) as never;
 const all = (log: string[], secs: number) => ['one', 'two'].map((id) => ({ id, can: () => true, begin: () => { log.push(id); let left = secs; return (dt: number) => (left -= dt) > 0; } }));
 
 test('one event at a time, in turn, and minutes between them', () => {

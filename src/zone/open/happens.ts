@@ -7,7 +7,7 @@ import type { Part, Zone } from '../open';
 import { street, type Called } from '../people';
 import { Quarrel } from '../quarrel';
 import { Thief } from '../thief';
-import { inStreet } from './trouble';
+import { inStreet, settled } from './trouble';
 
 interface Happening { id: string; /** is this the place and the time for it? */ can(o: Zone, at: Vec): boolean; /** it is on: once a tick, until it says that it is over, or that it could not come ('none'); `end`: he leaves the city meanwhile */ begin(o: Zone): ((dt: number) => boolean | 'none') & { end?(): void } }
 /** s: before the first one, and between the end of one and the next */
@@ -25,11 +25,11 @@ const shower: Happening = {
 /** Somebody runs off with a bag, along the way that people walk here. Not where a street has its own thief (open/trouble.ts) */
 let thieves = 0;
 const thief: Happening = {
-  id: 'thief', can: (o, at) => { const here = where(at); return !!here && !here.trouble && !(o.ground.trouble && inStreet(o.ground.trouble, at)); },
+  id: 'thief', can: (o, at) => { if (!settled(o)) return false; const here = where(at); return !!here && !here.trouble && !(o.ground.trouble && inStreet(o.ground.trouble, at)); },
   begin(o) { const t = new Thief(o, ++thieves * 7); return Object.assign((dt: number) => t.tick(dt), { end: () => { t.end(); } }); },
 };
 /** Two fall out with one another, and people come and look on (zone/quarrel.ts). Not in the rain: whoever would look on is under an awning */
-const quarrel: Happening = { id: 'quarrel', can: () => !!street.folk && (weather()?.now ?? 0) === 0, begin(o) { const q = new Quarrel(o); return Object.assign((dt: number) => q.tick(dt), { end: () => { q.end(); } }); } };
+const quarrel: Happening = { id: 'quarrel', can: (o) => settled(o) && !!street.folk && (weather()?.now ?? 0) === 0, begin(o) { const q = new Quarrel(o); return Object.assign((dt: number) => q.tick(dt), { end: () => { q.end(); } }); } };
 /** The power fails, in a district whose card says that it may: the lamps, signs and windows go out street after street, and candles stand in some of the windows. Not by day, when nobody would see it.
  *  In a fight, and when a story goes on, it comes back at once: whoever strikes at him has to be seen, and a story brings its own light */
 /** One of them takes it lightly: the nearest who only stands there, where he can see him. He laughs on his own spot, and goes on with his day */

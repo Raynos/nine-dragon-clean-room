@@ -8,6 +8,7 @@ import type { GangRole } from '../../hero/gang';
 import type { RGB } from '../../hero/garments';
 import { partsOf, type Parts } from '../../yard/parts';
 import type { Part, Zone } from '../open';
+import beatPart from '../parts/beat';
 import { street } from '../people';
 
 /** Where a street has room for it (Ground.trouble). The street runs along z, and x 0 is its middle; `from`: or it begins there and runs that way, and `z` is
@@ -19,6 +20,9 @@ export const STOREY = 12;
 export const inStreet = ({ from: w = { x: 0, z: 0, yaw: 0 }, ends: [a, b], half, floor }: Pick<TroubleAt, 'from' | 'ends' | 'half' | 'floor'>, p: Vec): boolean => { const s = Math.sin(w.yaw), c = Math.cos(w.yaw), x = p.x - w.x, z = p.z - w.z, on = x * s + z * c; return Math.abs(x * c - z * s) < half + 14 && on > a - 14 && on < b + 14 && Math.abs(p.y - floor(Math.max(a, Math.min(b, on)))) < STOREY; };
 /** s of quiet before the first, and between two; how long a thief is about; how fast he runs (the hero runs 6.3 m/s) */
 export const TROUBLE = { first: 15, pause: 40, thief: 45, pace: 5.1, far: 9, /** so long before he may come his head is ordered, and so much longer nobody waits for it */ heads: 6, waits: 8 } as const;
+/** s of the city's time in which a new player has one goal and not three: until then nobody runs off with a bag or needs his help. Once he has begun the main story they come too */
+export const ALONE = 180;
+export const settled = ({ clock, visit: { file, quests } }: Pick<Zone, 'clock' | 'visit'>): boolean => clock.now >= ALONE || quests.save.over.length > 0 || Object.keys(file.mine.get(beatPart).at).length > 0;
 export const /** m round it without anybody who fights: two are enough for one who has just come. (The camps' own men stand six and more from every spot) */ ROOM = 5.5, /** m: so far off somebody may come before his eyes, and further than that from the street nothing begins (inStreet) */ DISTANT = 48, /** m from whoever needs him: there he has left him to himself */ LEFT = 90;
 /** somebody from the street, for places that have nobody of their own for it: plain clothes, grey hair from 45 on */
 export const passer = (seed: number, coat: RGB, age: number): GangRole => ({ seed, params: { height: 1.7, build: age > 40 ? 0.2 : -0.3, muscle: 0.2, sex: 0, age, skin: 0.42 }, outfit: { coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem: 0.72, flare: 0.08, sleeve: 1.8, sash: null, belt: null }, trousers: [0.04, 0.045, 0.06], boots: { col: [0.04, 0.03, 0.025], top: 1.2, sole: 0.016 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: age > 44 ? [0.2, 0.2, 0.21] : [0.014, 0.012, 0.012], style: 'short' }, held: null } });
@@ -80,7 +84,7 @@ export class Trouble {
   }
   tick(dt: number): void {
     const { o, now } = this; for (const s of Object.values(this.made)) { s.tick(dt); s.pos.y += (this.t.floor(this.on(s.pos).z) - s.pos.y) * Math.min(1, dt * 14); }
-    if (!now) { if (o.calm) { this.wait -= dt; const ready = (this.wait < TROUBLE.heads && this.here && this.ready(dt)); if (this.wait <= 0 && ready) { if (street.event === null && this.begins()) { this.due = 0; street.event = 'trouble'; } else { this.wait = 1; if (this.here && street.event === null) this.due++; } } } return; }
+    if (!now) { if (o.calm && settled(o)) { this.wait -= dt; const ready = (this.wait < TROUBLE.heads && this.here && this.ready(dt)); if (this.wait <= 0 && ready) { if (street.event === null && this.begins()) { this.due = 0; street.event = 'trouble'; } else { this.wait = 1; if (this.here && street.event === null) this.due++; } } } return; }
     if (now.what === 'two') { const { fight } = o; if (fight.dens.cleared(now.den)) this.ends(true); else if (this.gone(now.spot)) this.ends(false); return; }
     if (now.what === 'thief') {
       if (!this.thief.walking) { now.to = now.to === this.t.ends[0] ? this.t.ends[1] : this.t.ends[0]; this.sends(this.thief, 0.4, now.to, TROUBLE.pace); }

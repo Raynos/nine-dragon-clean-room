@@ -7,17 +7,18 @@ import { groundAt } from '../../src/look/terrace/stair';
 import { Haul } from '../../src/zone/haul';
 import { CHASED, Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
 import camps from '../../src/zone/open/camps';
-import { inStreet, ROOM, Trouble, TROUBLE } from '../../src/zone/open/trouble';
+import { ALONE, inStreet, ROOM, Trouble, TROUBLE } from '../../src/zone/open/trouble';
 import { trouble as lane } from '../../src/districts/dragon-gate/trouble';
 import { BRIDGE } from '../../src/zone/city/bridge';
+import beatPart from '../../src/zone/parts/beat';
 import { street } from '../../src/zone/people';
 import { City, Visit } from '../../src/zone/visit';
 import { ring } from '../combat/ring';
 
 afterEach(() => { street.event = null; });
 
-async function zone(parts?: readonly Part[], { level = 1, ...more }: Partial<Base> & { level?: number } = {}) {
-  const visit = new Visit(new City(null), null); Object.assign(visit.earner.person, { level, told: level }); const haul = new Haul(visit, visit.quests.book.get('m1')!), mmo = new Mmo(), r = await ring({ level: 1 }), went: string[] = []; let held = false; haul.free = true; haul.joins(r.fight);
+async function zone(parts?: readonly Part[], { level = 1, played = ALONE, ...more }: Partial<Base> & { level?: number; /** s of the city's time that he has behind him */ played?: number } = {}) {
+  const visit = new Visit(new City(null), null); visit.city.clock.tick(played); Object.assign(visit.earner.person, { level, told: level }); const haul = new Haul(visit, visit.quests.book.get('m1')!), mmo = new Mmo(), r = await ring({ level: 1 }), went: string[] = []; let held = false; haul.free = true; haul.joins(r.fight);
   const game = { hero: r.hero, scene: new Scene(), light: {}, extras: new Set(), marks: { 'west/stall': { at: { x: 7, y: 0, z: 0 }, facing: 0 } }, hand: { isHeld: () => held } }, base = { place: 'stair-street', game, ground: GROUND, visit, fight: r.fight, input: null, clock: visit.city.clock, mmo, haul, soon() {}, menu() {}, window() {}, mission: (id: string) => went.push(id), missions: ['m1', 'm2'], goes() {}, ...more } as unknown as Base;
   const open = await Open.begin(base, parts); return { open, mmo, visit, haul, r, went, hold: (on: boolean) => { held = on; } };
 }
@@ -57,6 +58,10 @@ describe('the open zone', () => {
     let t!: Trouble; const { open, mmo, r, visit } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, GROUND.trouble!)) }], { level: 2 }), xp = () => visit.earner.person.xp; r.fight.seesAt = () => false; r.hero.pos.y = 0; const all = (): object => (t as unknown as { made: object }).made, run = (s: number, till: () => boolean): void => { for (let i = 0; i < s * 60 && !till(); i++) open.tick(1 / 60); };
     run(TROUBLE.first - 1, () => !!t.now); expect(t.now).toBe(null); expect(all(), 'nobody is made before he is needed').toEqual({}); await heads(); run(3, () => !!t.now); expect(t.now!.what).toBe('two'); expect(mmo.tasks[0].name).toBe('Two against one'); let was = xp(); r.fight.dens.cleared = () => true; open.tick(1 / 60); expect(xp()).toBeGreaterThan(was); expect(mmo.marks).toEqual([]);
     run(TROUBLE.pause + 30, () => t.now?.what === 'thief'); Object.assign(r.hero.pos, { y: groundAt(24), z: 24 }); run(5, () => t.now?.what === 'thief'); expect(t.now?.what).toBe('thief'); was = xp(); run(12, () => !!open.playing.use!()); const u = open.playing.use!()!; expect(u.word).toBe('Stop him'); u.press(); expect(xp()).toBeGreaterThan(was); expect(open.playing.use!()).toBe(null);
+  });
+  it('gives a new player one goal at a time: nobody is in trouble for three minutes, or until he has begun the main story', async () => {
+    const first = async (begun: number): Promise<number> => { let t!: Trouble; const { open, r, visit } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, lane)) }], { played: 0 }); r.fight.seesAt = () => false; Object.assign(r.hero.pos, { x: -10, y: 250, z: 120 }); let s = 0; for (; s < 400 && !t.now; s += 1 / 60) { if (s >= begun) visit.file.mine.get(beatPart).at.a = 'b'; open.tick(1 / 60); } open.end(); return s; };
+    const alone = await first(Infinity); expect(alone).toBeGreaterThan(ALONE); expect(alone, 'whoever leaves the story alone meets them too').toBeLessThan(ALONE + 60); const begun = await first(30); expect(begun).toBeGreaterThan(30); expect(begun).toBeLessThan(90);
   });
   it('knows a street that runs another way, as the bridge to the west, and begins nothing for somebody far from it', async () => {
     let t!: Trouble; const { open, mmo, r } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, BRIDGE)) }], { level: 2 }), run = (s: number): void => { for (let i = 0; i < s * 60 && !t.now; i++) open.tick(1 / 60); }; Object.defineProperty(r.fight, 'fighting', { value: false });
