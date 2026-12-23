@@ -9,7 +9,8 @@ const spot = (x: number, y: number, z: number, degrees: number): Mark => ({ at: 
 export const card: Card = {
   id: 'hum-stair', partOf: 'station-road', number: 24, name: 'Station Road',
   box: { min: { x: 64, y: LOW - 2, z: -118.4 }, max: { x: 103.4, y: Y + 7, z: -78 } },
-  walk: [{ min: { x: 82.6, y: Y - 3, z: -114 }, max: { x: 104, y: Y + 9, z: -78 } }, { min: { x: 66, y: LOW - .5, z: -111.2 }, max: { x: 84.4, y: Y + 7, z: -96 } }, { min: { x: 69.8, y: LOW - .5, z: -116.6 }, max: { x: 72.1, y: HUM.y + 5, z: -109 } }],
+  // (the road in four pieces along its bend: the rock beyond its railing is no place to stand, and under it lies the wire bridge)
+  walk: [...([[82.6, -114, -97.9], [84.6, -98, -91], [87, -91.2, -87.2], [90.5, -87.4, -78]] as const).map(([x, z0, z1]) => ({ min: { x, y: Y - 3, z: z0 }, max: { x: 104, y: Y + 9, z: z1 } })), { min: { x: 66, y: LOW - .5, z: -111.2 }, max: { x: 84.4, y: Y + 7, z: -96 } }, { min: { x: 69.8, y: LOW - .5, z: -116.6 }, max: { x: 72.1, y: HUM.y + 5, z: -109 } }],
   // the city's plain paving, and the stair with its homes, which are drawn here
   covers: [{ min: { x: 79, y: 249.1, z: -118 }, max: { x: 106, y: 250.15, z: -76 } }, ...stair],
   ways: [{ at: { x: 103.35, y: Y, z: -82.2 }, facing: Math.PI - 1.7325, wide: 8.4, high: 4, over: 4, to: 'station-road-north' }, { at: { x: HUM.out - .1, y: HUM.y, z: (HUM.z0 + HUM.z1) / 2 }, facing: Math.PI / 2, wide: 1.4, high: 2.6, over: 4, to: 'hum-street' }, { at: { x: DOWN[0], y: DOWN[1], z: DOWN[2] }, facing: Math.PI / 2, wide: 2.8, high: 3, to: 'hum-stair-below' },

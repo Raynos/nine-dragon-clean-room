@@ -13,5 +13,5 @@ export const card: Card = {
   walk: [{ min: { x: 67.6, y: Y - .6, z: START - .6 }, max: { x: 123.8, y: Y + 7, z: -38 } }],
   ways: [{ at: { x: HUM.x, y: Y, z: HUM.z }, facing: HUM.facing, wide: 2 * HALF, high: 3, to: 'hum-stair' }, { at: { x: RED.x, y: Y, z: RED.z }, facing: RED.facing, wide: 2 * HALF, high: 3, to: 'stair-to-red-door' }],
   spots: { /** where he gets up after he was beaten */ rise: mark(4, 0, 0), balcony: mark(37.4, 3.2, 90), middle: mark(30, 0, 0), end: mark(64, 0, 180) },
-  stops: {},
+  open: true, stops: {},
 };
