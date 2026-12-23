@@ -4,17 +4,20 @@ import { load } from '../../src/districts/the-well/look';
 import { people } from '../../src/districts/the-well/people';
 import { ROPES, heightOf, landingAt } from '../../src/districts/the-well/ropes';
 import well from '../../src/districts/the-well/well.json';
-import { AT, LIFT, RAD } from '../../src/districts/the-well/where';
+import { AT, LIFT, RAD, braced } from '../../src/districts/the-well/where';
 import { zone } from '../../src/districts/the-well/zone';
 
 const looks = await load({ phone: false });
 interface Box { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { y: number; w: number } }
 // (with the city's own walls, which the street's list doesn't hold)
-const solids: readonly Box[] = [...(looks.ground!.solids as readonly Box[]), ...(well.boxes as unknown as number[][]).filter((b) => b.length === 7).map(([x, y, z, l, h, w, deg]) => ({ x: x!, y: y!, z: z!, hx: l! / 2, hy: h! / 2, hz: w! / 2, rot: { y: Math.sin((deg! * RAD) / 2), w: Math.cos((deg! * RAD) / 2) } }))];
+const solids: readonly Box[] = [...(looks.ground!.solids as readonly Box[]), ...(well.boxes as unknown as number[][]).filter((b) => b.length === 7 && b[1]! + b[4]! / 2 > 0.21).map(([x, y, z, l, h, w, deg]) => ({ x: x!, y: y!, z: z!, hx: l! / 2, hy: h! / 2, hz: w! / 2, rot: { y: Math.sin((deg! * RAD) / 2), w: Math.cos((deg! * RAD) / 2) } }))];
+// and its slanting legs and struts: is a man there closer to one than `r`, anywhere between knee and head?
+const bars = (well.rails as number[][]).filter((b) => Math.min(b[6]!, b[7]!) > 0.2 && !braced(b));
+const leans = (at: { x: number; y: number; z: number }, r: number): number[] | undefined => bars.find(([ax, ay, az, bx, by, bz, t]) => { const d = [bx! - ax!, by! - ay!, bz! - az!], l = d[0]! ** 2 + d[1]! ** 2 + d[2]! ** 2; for (let h = 0.35; h < 1.5; h += 0.1) { const p = [at.x - AT.x - ax!, at.y - AT.y + h - ay!, at.z - AT.z - az!], k = Math.max(0, Math.min(1, (p[0]! * d[0]! + p[1]! * d[1]! + p[2]! * d[2]!) / l)); if (Math.hypot(p[0]! - k * d[0]!, p[1]! - k * d[1]!, p[2]! - k * d[2]!) < r + t! / 2) return true; } return false; });
 /** how deep a man of .3 m stands in a solid at that point, city metres; 0: free */
-const blocked = (at: { x: number; y: number; z: number }, r = 0.28): Box | undefined => solids.find((b) => {
+const blocked = (at: { x: number; y: number; z: number }, r = 0.28): Box | number[] | undefined => leans(at, r) ?? solids.find((b) => {
   const x = at.x - AT.x - b.x, y = at.y - AT.y + 0.9 - b.y, z = at.z - AT.z - b.z, a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, u = x * Math.cos(a) - z * Math.sin(a), w = x * Math.sin(a) + z * Math.cos(a);
-  return Math.abs(u) < b.hx + r && Math.abs(w) < b.hz + r && Math.abs(y) < b.hy + 0.85;
+  return Math.hypot(Math.max(0, Math.abs(u) - b.hx), Math.max(0, Math.abs(w) - b.hz)) < r && Math.abs(y) < b.hy + 0.85;
 });
 describe('The Well', () => {
   it('costs what a district may', () => { const n = Object.values(looks.look!.shapes!).reduce((sum, s) => sum + s.triangles, 0) + looks.look!.wet!.triangles; console.log('triangles', n, 'lamps', looks.lamps!.length, 'solids', solids.length); expect(n).toBeLessThan(1_500_000); });
@@ -30,8 +33,8 @@ describe('The Well', () => {
   });
   it('keeps the spot at which the Night Market opens its floor over the stair', () => { expect(card.spots['stair-head']).toBeDefined(); });
   it('lets a player through everywhere along the street', () => {
-    const way = [[-3, 36.6], [-41, 36.9], [-44, 38.12], [-46.2, 38.14], [-50.6, 38.1], [-52, 37], [-63, 36.9], [-80, 38], [-96, 38]].map(([deg, r]) => ({ x: AT.x + r! * Math.sin(deg! * RAD), y: AT.y + 0.05, z: AT.z + r! * Math.cos(deg! * RAD) })), bend = (i: number, k: number) => ({ x: way[i]!.x + ((way[i + 1]!.x - way[i]!.x) * k) / 20, y: AT.y + 0.05, z: way[i]!.z + ((way[i + 1]!.z - way[i]!.z) * k) / 20 });
-    for (const i of [2, 3, 4]) for (let k = 0; k <= 20; k++) expect.soft([i, k, blocked(bend(i, k), 0.36)]).toEqual([i, k, undefined]);
+    const way = [[-1, 36.6], [-12, 36.4], [-36, 36.35], [-41, 36.9], [-44.6, 37.6], [-46.1, 38.2], [-48, 38.75], [-50.2, 38.15], [-52, 37.1], [-63, 36.7], [-72, 36.4], [-80, 38], [-96, 38]].map(([deg, r]) => ({ x: AT.x + r! * Math.sin(deg! * RAD), y: AT.y + 0.05, z: AT.z + r! * Math.cos(deg! * RAD) })), bend = (i: number, k: number) => ({ x: way[i]!.x + ((way[i + 1]!.x - way[i]!.x) * k) / 20, y: AT.y + 0.05, z: way[i]!.z + ((way[i + 1]!.z - way[i]!.z) * k) / 20 });
+    for (let i = 0; i < way.length - 1; i++) for (let k = 0; k <= 20; k++) expect.soft([i, k, blocked(bend(i, k), 0.36)]).toEqual([i, k, undefined]);
   });
   it('leaves Mrs Yiu’s column free from top to bottom', () => { for (const r of ROPES) expect(Math.hypot(r.at[0], r.at[2])).toBeGreaterThan(LIFT.half * 2); });
   it('moves what hangs on its ropes smoothly, and never out of its reach', () => {

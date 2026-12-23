@@ -19,7 +19,7 @@ export const HOUSES: readonly (House & { deg: number })[] = [
   // the rope chandler; then two narrow ones behind the terrace, their upper doors onto it
   { deg: -15.7, wide: 5.8, high: 7.1, deep: 5.2, seed: 2, below: 'shop', room: ROOMS.goods, cloth: CLOTH.blue },
   { deg: -26, wide: 3.4, high: 13.2, deep: 5.2, seed: 3, below: 'shop', room: ROOMS.tea, word: '茶', upper: TERRACE.y }, { deg: -30.95, wide: 3.2, high: 10.1, deep: 5.2, seed: 4, below: 'door' },
-  { deg: -51.4, wide: 4.6, high: 10.2, deep: 4.4, seed: 6, below: 'shop', room: ROOMS.repairs, cloth: CLOTH.green }, { deg: -61.9, wide: 6.76, high: 8, deep: 7.9, seed: 7, below: 'shut', word: '酒', tint: [0.72, 0.82, 0.78] },
+  { deg: -52.75, wide: 3.3, high: 10.2, deep: 4.4, seed: 6, below: 'shop', room: ROOMS.repairs, cloth: CLOTH.green }, { deg: -61.9, wide: 6.76, high: 8, deep: 7.9, seed: 7, below: 'shut', word: '酒', tint: [0.72, 0.82, 0.78] },
 ];
 /** the winch house: open to the street, with the great wheel that everybody's ropes run over */
 export const WINCH = { deg: -39.6, wide: 5.4, deep: 3.9, high: 4.4 } as const;
@@ -130,7 +130,7 @@ function over(s: Set4): void {
 }
 /** the yard's own: a low wall of crates is art (look.ts); here the marks on its floor, its lamps and the line that says who pays */
 function yard(s: Set4): void {
-  const { shape } = s; for (const [d, r, c] of [[-70.5, 45.6, WARM], [-76.6, 45.4, COLD], [-82, 45.6, WARM], [-87.4, 45.4, COLD], [-99, 45.4, WARM], [-103.5, 38.4, COLD], [-68.6, 38.6, WARM]] as const) { const [x, z] = round(d, r); shape.at([x, 0, z], d + 180, () => { shape.box([-0.05, 0, -0.05], [0.05, 3.3, 0.05], P.iron); shape.box([-0.04, 3.25, 0], [0.04, 3.32, 0.6], P.iron); shape.at([0, 3.2, 0.55], 0, () => shade(s, c, d === -68.6 ? 7 : 20)); }); block(s, d, r, 0, 0, [0.14, 3.3, 0.14]); }
+  const { shape } = s; for (const [d, r, c] of [[-70.5, 45.6, WARM], [-76.6, 45.4, COLD], [-82, 45.6, WARM], [-87.4, 45.4, COLD], [-99, 45.4, WARM], [-103.5, 38.4, COLD], [-68.6, 38.6, WARM], [-48.2, 42.6, WARM]] as const) { const [x, z] = round(d, r); shape.at([x, 0, z], d + 180, () => { shape.box([-0.05, 0, -0.05], [0.05, 3.3, 0.05], P.iron); shape.box([-0.04, 3.25, 0], [0.04, 3.32, 0.6], P.iron); shape.at([0, 3.2, 0.55], 0, () => shade(s, c, d === -68.6 ? 7 : 20)); }); block(s, d, r, 0, 0, [0.14, 3.3, 0.14]); }
   // (a fire in an oil drum, by which they sit)
   { const [u, v] = round(-73.1, 41.6); shape.at([u, 0, v], 0, () => { shape.tube([[0, 0, 0], [0, 0.72, 0]], 0.29, { ...P.iron, tint: [0.62, 0.36, 0.24] }, 16); shape.tube([[0, 0.5, 0], [0, 0.62, 0]], 0.26, { scan: 'plain', tint: [1, 0.36, 0.06], glow: 0.7 }, 12, true); for (let k = 0; k < 5; k++) shape.tube([[Math.cos(k * 1.3) * 0.2, 0.5, Math.sin(k * 1.3) * 0.2], [Math.cos(k * 1.3 + 2.6) * 0.16, 0.86, Math.sin(k * 1.3 + 2.6) * 0.16]], 0.03, P.wood, 5); shape.lamp({ at: [0, 1.05, 0], colour: [1, 0.46, 0.14], power: 26, reach: 9, kind: 'lamp' }); }); block(s, -73.1, 41.6, 0, 0, [0.6, 0.8, 0.6]); }
   // a hut against the rim under the outer platform: tin, one window, the chair before it
@@ -165,7 +165,7 @@ function floor(s: Set4): void {
 function between(s: Set4): void {
   const { shape } = s; for (let k = 0; k < HOUSES.length; k++) { const a = HOUSES[k]!, b = HOUSES[k + 1]; if (!b || Math.abs(a.deg - b.deg) > 14) continue; for (const [h, sag] of [[4.4, 0.35], [4.75, 0.5], [5.9, 0.4]] as const) shape.tube([on(a.deg, RING.front - 0.15, h), on((a.deg + b.deg) / 2, RING.front - 0.4, h - sag), on(b.deg, RING.front - 0.15, h)], 0.014, P.black, 4); }
   for (const [deg, r] of [[-10.9, 37.9], [-35, 38.1], [-54.9, 38], [2.3, 38]] as const) for (let k = 0; k < 2; k++) { const p = on(deg, r, 0, k * 0.55 - 0.2); s.place(p, k * 70, () => s.pot(0.65 + hash2(k, deg) * 0.3, Math.round(deg) + k + 80)); }
-  for (const [deg, high] of [[-47.6, 8], [-66.4, 6]] as const) { const [x, z] = round(deg, RING.front + 0.4); shape.at([x, 0, z], deg + 180, () => pipes(shape, { from: 0, to: high, count: 3, radius: 0.06 })); }
+  for (const [deg, high] of [[-66.4, 6]] as const) { const [x, z] = round(deg, RING.front + 0.4); shape.at([x, 0, z], deg + 180, () => pipes(shape, { from: 0, to: high, count: 3, radius: 0.06 })); }
   const [x, z] = round(-21.2, RING.front + 0.2); shape.at([x, 3.1, z], -21.2 + 180, () => awning(shape, { wide: 1.2, out: 0.9, drop: 0.25, tin: true }));
 }
 export function street(s: Set4): void { floor(s); houses(s); winch(s); gate(s); terrace(s); nook(s); block(s, SHRINE, RING.front - 0.2, 0, 0, [1.1, 0.95, 0.4]); piers(s); tap(s); feet(s); toll(s); yard(s); over(s); ends(s); edge(s); between(s); }

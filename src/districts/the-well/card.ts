@@ -12,12 +12,12 @@
 //   Only here  a dial in the winch house that says where her lift is.
 //   Sound      pulleys, a bell, somebody calling up a price.
 import type { Card } from '../../zone/city/district';
-import { CLIMB, RAD, SOUTH, THROAT, TOP, on, toCity } from './where';
+import { BRACES, CLIMB, RAD, SOUTH, THROAT, TOP, on, toCity } from './where';
 
 /** `turn`: 0 looks out to the houses, 180 in over the edge, 90 back to the south bridge, -90 on to the west */
 const mark = (deg: number, r: number, turn: number, by = 0, y = 0.05) => ({ at: toCity(...on(deg, r, y, by)), facing: (deg + turn) * RAD });
 export const card: Card = {
-  id: 'the-well', number: 7, name: 'The Well', box: { min: { x: -50, y: 176.5, z: -48 }, max: { x: 54, y: 228, z: 95.4 } }, covers: [TOP, SOUTH, THROAT, CLIMB], unpainted: [TOP, SOUTH, { min: { x: -1, y: 210, z: 82 }, max: { x: 33, y: 225.9, z: 104 } }],
+  id: 'the-well', number: 7, name: 'The Well', box: { min: { x: -50, y: 176.5, z: -48 }, max: { x: 54, y: 228, z: 95.4 } }, covers: [TOP, SOUTH, THROAT, CLIMB], gone: BRACES, unpainted: [TOP, SOUTH, { min: { x: -1, y: 210, z: 82 }, max: { x: 33, y: 225.9, z: 104 } }],
   // (CLIMB is the stair's topmost flight: it ends in the Night Market's floor, and there the market's own `covers` begin)
   walk: [{ min: { x: -50, y: 209, z: -10 }, max: { x: 40, y: 226, z: 54 } }, { min: { x: 2, y: 209, z: 50 }, max: { x: 12, y: 218, z: 84 } }, { min: { x: 1, y: 209, z: 82 }, max: { x: 20.4, y: 226, z: 94.5 } }],
   // the head of the stair on the Night Market's floor, and the deck in the west, which nobody has dressed yet: no district has that name, so it stays shut

@@ -18,6 +18,11 @@ export const SOUTH = { min: { x: 2.4, y: 205, z: 53 }, max: { x: 11.6, y: 218, z
 export const THROAT = { min: { x: 0.9, y: 209, z: 82.5 }, max: { x: 22.4, y: 225.95, z: 95.4 } } as const;
 /** and its topmost flight, which ends in that floor */
 export const CLIMB = { min: { x: 11.8, y: 220.4, z: 89 }, max: { x: 20.2, y: 227.4, z: 92.2 } } as const;
+/** Two thin braces under the terrace that cross the street at a man's height; whoever came along got stuck. Each by a small box about its middle,
+ *  which is what the city asks for. The six legs stay, and carry it */
+export const BRACES = [{ min: { x: -12.06, y: 213.4, z: 35.49 }, max: { x: -11.66, y: 213.8, z: 35.89 } }, { min: { x: -19.77, y: 213.4, z: 30.83 }, max: { x: -19.37, y: 213.8, z: 31.23 } }] as const;
+/** is it one of them? `bar`: its two ends, from the middle of the tower */
+export const braced = ([ax, ay, az, bx, by, bz]: readonly number[]): boolean => BRACES.some(({ min, max }) => { const x = (ax! + bx!) / 2 + 2, y = (ay! + by!) / 2 + 211, z = (az! + bz!) / 2 + 4; return x > min.x && x < max.x && y > min.y && y < max.y && z > min.z && z < max.z; });
 /** The ring street: its inner edge, the front of its houses, the wall at its rim. A bay is as wide as one house */
 export const RING = { edge: 33.1, front: 38.6, rim: 46.6, bay: 11.25 } as const;
 /** the city's own terrace over the street: its middle, half its length, from where to where, its floor */

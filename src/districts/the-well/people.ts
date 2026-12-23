@@ -8,7 +8,7 @@ const at = (deg: number, r: number, by = 0, y = 0.03): Vec => toCity(...on(deg, 
 /** `turn`: 0 looks out to the houses, 180 in over the edge, 90 on to larger angles, back to the south bridge */
 const stand = (id: string, deg: number, r: number, turn: number, does: Does, role: Stands['role'], more: Partial<Stands> & { by?: number } = {}): Stands => { const { by = 0, ...rest } = more; return { id, at: at(deg, r, by), facing: (deg + turn) * RAD, does, role, dry: true, ...rest }; };
 /** the one narrow spot of the street, 1 m between a leg's foot and the houses */
-const PAST = [at(-45.2, 37.7), at(-46, 38.1), at(-49.7, 38.1), at(-51.5, 37)] as const;
+const PAST = [at(-44.6, 37.6), at(-46.1, 38.2), at(-48, 38.75), at(-50.2, 38.15), at(-52, 37.1)] as const;
 const arc = (from: number, to: number, r: number): Vec[] => { const n = Math.max(1, Math.round(Math.abs(to - from) / 5.5)); return Array.from({ length: n + 1 }, (_, i) => at(from + ((to - from) * i) / n, r)); };
 const goes = (id: string, along: Vec[], pace: number, more: Partial<Goes> = {}): Goes => ({ id, along, pace, dry: true, ...more });
 
@@ -19,7 +19,7 @@ export const people: People = {
     stand('rope-seller', -15.7, 37.7, 180, 'calls', 'vendor', { by: 1.5 }), stand('rope-buyer', -15.7, 37.3, 0, 'haggles', 'customer', { by: -0.3 }), stand('tea-seller', -26, 37.8, 180, 'sell', 'vendor', { by: -1.1 }),
     // at the winch: the man at the brake, one who listens for the bell; on the bench they wait for the lift
     stand('brake', -41.6, 37.7, 180, 'lean', 'watcher'), stand('hears-bell', -34, 34.6, 0, 'hears', 'watcher'), stand('waits-1', -55.7, 37.9, 180, 'tells', 'sitter'), stand('waits-2', -56.9, 37.9, 180, 'fan', 'sitter', { voice: 'granny' }),
-    stand('mends', -51.4, 37.7, 180, 'fold', 'vendor', { by: 1 }), stand('looks', -24, 33.75, 180, 'rail', 'watcher'), stand('child', -53.6, 34.4, 180, 'wave', 'watcher', { child: true }), stand('looks-2', -65, 33.75, 180, 'rail', 'watcher'), stand('bridge', -100.5, 34.6, 180, 'phone', 'watcher'),
+    stand('mends', -52.75, 37.7, 180, 'fold', 'vendor', { by: 1 }), stand('looks', -19.4, 33.75, 180, 'rail', 'watcher'), stand('child', -53.6, 34.4, 180, 'wave', 'watcher', { child: true }), stand('looks-2', -65, 33.75, 180, 'rail', 'watcher'), stand('bridge', -100.5, 34.6, 180, 'phone', 'watcher'),
     // the deck: two porters at rest, one who counts what goes over the scale
     { id: 'deck-rests', at: toCity(1.75, 0.03, 66.4), facing: 90 * RAD, does: 'fan', role: 'sitter', dry: true }, { id: 'deck-counts', at: toCity(6.9, 0.03, 60.2), facing: 90 * RAD, does: 'phone', role: 'watcher', dry: true }, { id: 'deck-ties', at: toCity(2.9, 0.03, 57), facing: -90 * RAD, does: 'strap', role: 'watcher', dry: true },
     // the hall at the deck's far end: two cooks behind their counters, a guest, a woman at the pots under the tin roof
@@ -28,8 +28,8 @@ export const people: People = {
     { id: 'terrace-cook', at: toCity(...on(-31, 34.7, 5.44, -3.6)), facing: -31 * RAD, does: 'pot', role: 'watcher', dry: true }, { id: 'terrace-pulls', at: toCity(...on(-31, 30.3, 5.44, 0.4)), facing: (-31 + 180) * RAD, does: 'up', role: 'watcher', dry: true },
   ],
   rounds: [
-    goes('up-down', [at(-5.4, 35.2), ...arc(-7, -42, 36.9), ...PAST, ...arc(-53, -63, 36.9), at(-64.4, 34.8)], 1.1, { stops: [{ at: 0, secs: 5 }, { at: 15, secs: 8, does: 'phone' }] }), goes('carries', [at(4.6, 60), at(4.6, 50), at(4, 41), ...arc(1, -36, 36.3), at(-34.7, 35.7)], 1, { carries: 'sack', stops: [{ at: 0, secs: 7 }, { at: 11, secs: 12, does: 'strap' }] }),
-    goes('pole', [at(-55.4, 35.2), at(-53, 36.6), ...[...PAST].reverse(), ...arc(-42, -13, 36.6), at(-12.3, 35.4)], 0.95, { carries: 'pole', stops: [{ at: 0, secs: 9 }, { at: 12, secs: 6 }] }),
+    goes('up-down', [at(-5.4, 35.2), ...arc(-7, -42, 36.9), ...PAST, ...arc(-53, -63, 36.9), at(-64.4, 34.8)], 1.1, { stops: [{ at: 0, secs: 5 }, { at: 16, secs: 8, does: 'phone' }] }), goes('carries', [at(4.6, 60), at(4.6, 50), at(4, 41), ...arc(1, -36, 36.3), at(-34.7, 35.7)], 1, { carries: 'sack', stops: [{ at: 0, secs: 7 }, { at: 11, secs: 12, does: 'strap' }] }),
+    goes('pole', [at(-55.4, 35.2), at(-53, 36.6), ...[...PAST].reverse(), ...arc(-42, -13, 36.6), at(-12.3, 35.4)], 0.95, { carries: 'pole', stops: [{ at: 0, secs: 9 }, { at: 13, secs: 6 }] }),
     goes('stair-porter', [toCity(10.6, 0.03, 85), toCity(4.4, 0.03, 85.2), toCity(4.6, 0.03, 78), toCity(5, 0.03, 66)], 1, { carries: 'crate', stops: [{ at: 0, secs: 5 }, { at: 3, secs: 9, does: 'strap' }] }),
     goes('crooked', [[-30.6, -6.2], [-20, -2], [-11, 7], [-2, 16], [8, 16.5], [18, 17]].map(([x, z]) => toCity(x!, 0.03, z!)), 0.9, { stops: [{ at: 0, secs: 4 }, { at: 3, secs: 12, does: 'rail' }, { at: 5, secs: 10, does: 'rail' }] }),
   ],

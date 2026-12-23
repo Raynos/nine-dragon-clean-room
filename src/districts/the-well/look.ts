@@ -36,7 +36,8 @@ const BAGS: readonly LaidPiece[] = [{ name: 'bundle', at: on(-3.4, 34.4), turn: 
 
 function lay<K extends string>(g: Green, props: { put(g: Green, name: K, o?: { dirt?: number }): number }, all: readonly Put<K>[]): void { for (const [name, deg, r, turn, y = 0, by = 0] of all) g.at([...on(deg, r, y, by)] as [number, number, number], deg + turn, () => props.put(g, name, { dirt: 0.65 })); }
 /** The lens stays in the street: out of the gaps between the houses, where a wall would stand between it and him */
-const POCKETS = Array.from({ length: 22 }, (_, i) => { const deg = -8 - i * 2.7, [x, z] = round(deg, RING.front + 4.1); return { x, y: 2.5, z, hx: 1, hy: 2.5, hz: 4, rot: { x: 0, y: Math.sin((deg * RAD) / 2), z: 0, w: Math.cos((deg * RAD) / 2) } }; });
+/** (but the one gap where he walks himself, beside the great leg, stays open) */
+const POCKETS = Array.from({ length: 22 }, (_, i) => { const deg = -8 - i * 2.7, [x, z] = round(deg, RING.front + 4.1); return { x, y: 2.5, z, hx: 1, hy: 2.5, hz: 4, rot: { x: 0, y: Math.sin((deg * RAD) / 2), z: 0, w: Math.cos((deg * RAD) / 2) }, deg }; }).filter(({ deg }) => deg > -45 || deg < -51).map(({ deg: _, ...box }) => box);
 export async function load(_: Asked): Promise<Looks> {
   const s = new Set4(); s.shape.at([0, 0, 0], 0, () => { middle(s); street(s); deck(s); hall(s); stairwell(s); booms(s.shape); });
   const things: THREE.Object3D[] = []; let draw: ((dt: number) => void) | undefined, end: (() => void) | undefined;

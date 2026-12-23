@@ -8,7 +8,7 @@ import type { Set4 } from './own';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { house } from './house';
 import { block, shade } from './street';
-import { ENDS, LIFT, RAD, RING, on, round } from './where';
+import { ENDS, LIFT, RAD, RING, on, round, braced } from './where';
 import well from './well.json';
 import { line as washing } from '../../look/green/washing';
 
@@ -43,6 +43,7 @@ export function walls(s: Set4): void {
     for (let i = 0; i < n!; i++) { const k = i / (n! - 1); shape.at([ax! + (bx! - ax!) * k, ay! + (by! - ay!) * k, az! + (bz! - az!) * k], deg, () => shape.box([-wide! / 2, -Math.max(rise, 0.1), -deep! / 2 - 0.02], [wide! / 2, 0, deep! / 2 + 0.02], P.stone)); }
   }
   for (const [ax, ay, az, bx, by, bz, high, thick] of well.rails as unknown as number[][]) {
+    if (braced([ax!, ay!, az!, bx!, by!, bz!])) continue;
     if (thick! > 1) { strut(s, [ax!, ay!, az!], [bx!, by!, bz!], thick! / 2); continue; }
     if (thick! > 0.25) { shape.tube([[ax!, ay!, az!], [bx!, by!, bz!]], thick! / 2, P.iron, 8); continue; }
     const up = high! / 2 - 0.03; for (const d of [up, 0]) shape.tube([[ax!, ay! + d, az!], [bx!, by! + d, bz!]], 0.022, P.iron, 5); for (let k = 0; k <= 4; k++) { const f = k / 4, x = ax! + (bx! - ax!) * f, y = ay! + (by! - ay!) * f, z = az! + (bz! - az!) * f; shape.tube([[x, y - up - 0.05, z], [x, y + up, z]], 0.016, P.iron, 4); }
