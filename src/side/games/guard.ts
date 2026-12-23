@@ -4,12 +4,14 @@ import { at, off, show, wall, WALK, type GameKind, type Show, type Wise, type Wo
 import { guess } from '../guesses';
 import type { Ask } from '../../play/ask';
 
-interface Data { /** the round, x and z, left to right */ round: readonly (readonly [number, number])[]; /** what moves: at which point of the walk, where, and what it was */ moves: readonly { point: number; at: readonly [number, number]; is: 'man' | 'cat' | 'nobody'; dress?: string }[]; foes: readonly { kind: string; at: readonly [number, number] }[]; say: string; cues: { round: string; call: string } }
-const WAIT = guess('guard').wait;
+interface Data { /** the round, x and z, left to right */ round: readonly (readonly [number, number])[]; /** what moves: at which point of the walk, where, and what it was */ moves: readonly { point: number; at: readonly [number, number]; is: 'man' | 'cat' | 'nobody'; dress?: string }[]; foes: readonly { kind: string; at: readonly [number, number] }[]; say: string; cues: { round: string; call: string };
+  /** what stands on this yard, where it isn't the one of the plain stage: x, z, half its width, half its depth, how high */ blocks?: readonly (readonly [number, number, number, number, number])[];
+  /** where the sergeant stands with his lamp: x, z, how high, which way he looks */ post?: readonly [number, number, number, number] }
+const WAIT = guess('guard').wait, BLOCKS: NonNullable<Data['blocks']> = [[0, -3, 3, 1.4, 2.2], [-9, -6, 1.2, 1.2, 1.4], [9, 1, 1.2, 1.2, 1.4]], POST: NonNullable<Data['post']> = [0, -13, 3.1, 0];
 class Guard extends Game {
   override readonly fights = true;
   private n = 0; private m = 0; private since = -1; private known = 0; private stood = 0; private fight = false; private begun = false; private readonly ask: Ask;
-  constructor(private readonly d: Data) { super(); this.ask = { button: 'interact', say: d.say }; this.pace = WALK * 1.35; this.start = at(d.round[0][0], d.round[0][1] + 1); this.solids.push(wall(0, -3, 3, 1.4, 2.2), wall(-9, -6, 1.2, 1.2, 1.4), wall(9, 1, 1.2, 1.2, 1.4)); }
+  constructor(private readonly d: Data) { super(); this.ask = { button: 'interact', say: d.say }; this.pace = WALK * 1.35; this.start = at(d.round[0][0], d.round[0][1] + 1); this.solids.push(...(d.blocks ?? BLOCKS).map(([x, z, hx, hz, high]) => wall(x, z, hx, hz, high))); }
   private point(n: number) { const [x, z] = this.d.round[n % this.d.round.length]; return at(x, z); }
   tick(w: World): void {
     if (this.over) return;
@@ -31,7 +33,7 @@ class Guard extends Game {
     if (move && this.n >= move.point) { this.since = 0; w.sound('rustle', at(move.at[0], move.at[1])); }
   }
   show(): Show {
-    const move = this.d.moves[this.m], things: Show['things'] = [...this.solids.map((s) => ({ at: { x: s.x, y: s.y, z: s.z }, size: [s.hx * 2, s.hy * 2, s.hz * 2] as const, hue: 0x6f6454 })), { at: at(0, -13, 3), size: [5, 0.2, 1.4], hue: 0x5a5a5e }], men: Show['men'] = [{ id: 'sergeant', at: at(0, -13, 3.1), facing: 0, dress: 'baton', lamp: { far: 0, wide: 0, sure: 0 } }];
+    const [px, pz, py, looks] = this.d.post ?? POST, move = this.d.moves[this.m], things: Show['things'] = [...this.solids.map((s) => ({ at: { x: s.x, y: s.y, z: s.z }, size: [s.hx * 2, s.hy * 2, s.hz * 2] as const, hue: 0x6f6454 })), { at: at(px, pz, py - 0.1), size: [5, 0.2, 1.4], hue: 0x5a5a5e }], men: Show['men'] = [{ id: 'sergeant', at: at(px, pz, py), facing: looks, dress: 'baton', lamp: { far: 0, wide: 0, sure: 0 } }];
     if (move && this.since >= 0) {
       const [x, z] = move.at, shake = this.known > 0 ? 0 : Math.sin(this.since * 30) * 0.05 * Math.max(0, 1 - this.since % 1.4 * 2);
       things.push({ at: at(x + shake, z, 0.55), size: [1.1, 1.1, 1.1], hue: 0x8a7a5a });
