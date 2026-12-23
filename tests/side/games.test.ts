@@ -57,6 +57,11 @@ describe('each of them, played on bare ground', () => {
     // (one only has to sit and hear that one out. At the door he would fall)
     expect(idle.sort()).toEqual(['whos-on-the-stairs-listening']);
   }, 120_000);
+  it('lesson: on a small deck he is taught as well, and never lies nearer to its railing than 1.5 m', async () => {
+    const name = 'jun-moves-too-soon', room = 3.7, game = make({ ...GAMES[name]!.parts[0]!, room }, rng(name)), s = await stand(game, 6); let far = 0;
+    for (let i = 0; i < 90 && !game.over; i++) { s.run(1); const { x, z } = game.show().men[0]!.at; far = Math.max(far, Math.abs(x), Math.abs(z)); }
+    expect(game.over).toBe(true); expect(far).toBeGreaterThan(1); expect(far).toBeLessThanOrEqual(room - 1.5 + 1e-6);
+  }, 60_000);
   it('unseen: a man may be put out of it by name, and lies down or stays standing without his lamp', () => {
     const name = 'put-out-that-light/lamps', cues: string[] = [], w = { dt: 1 / 60, him: { x: 0, y: 0, z: 60 }, cue: (n: string) => cues.push(n), sound() {}, put() {}, hands: { held: () => false, hit: () => false } } as unknown as World;
     for (const stays of [undefined, true] as const) {

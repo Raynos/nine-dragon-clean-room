@@ -5,11 +5,11 @@ import { guess } from '../guesses';
 import type { Vec } from '../../core/hook';
 import type { Ask } from '../../play/ask';
 
-interface Data { who: { id: string; dress: string }; fault: 'soon' | 'grip' | 'eyes'; times: number; say?: string; cue?: string }
+interface Data { who: { id: string; dress: string }; fault: 'soon' | 'grip' | 'eyes'; times: number; say?: string; cue?: string; /** half the ground (m), its walls round it; he comes to lie no nearer to them than 1.5 */ room?: number }
 const N = guess('lesson'), NEAR = N.near, LEAN = N.lean, WHITE = N.white, LOOK = N.look;
 class Lesson extends Game {
   private he: Vec = at(0, -2.4); private facing = 0; private t = 0; private n = 0; private side = 1; private from: Vec | null = null; private down = 0; private white = false; private wait = 1.4; private readonly ask: Ask; private him: Vec;
-  constructor(private readonly d: Data) { super(); this.start = at(0, 2); this.him = this.start; this.ask = { button: 'attack', ...(d.say && { say: d.say }) }; this.solids.push(wall(0, -7.5, 7.5, 0.3, 1), wall(0, 7.5, 7.5, 0.3, 1), wall(-7.5, 0, 0.3, 7.5, 1), wall(7.5, 0, 0.3, 7.5, 1)); }
+  constructor(private readonly d: Data) { super(); this.start = at(0, 2); this.him = this.start; this.ask = { button: 'attack', ...(d.say && { say: d.say }) }; const r = d.room ?? 7.5; this.solids.push(wall(0, -r, r, 0.3, 1), wall(0, r, r, 0.3, 1), wall(-r, 0, 0.3, r, 1), wall(r, 0, 0.3, r, 1)); }
   private aside(from: Vec, p: Vec): number { return (p.x - from.x) * Math.cos(this.facing) - (p.z - from.z) * Math.sin(this.facing); }
   tick(w: World): void {
     if (this.over) return;
@@ -33,7 +33,7 @@ class Lesson extends Game {
     if (this.t < LEAN) return;
     const went = this.aside(this.from, w.him) * -this.side;
     this.from = null; this.t = 0;
-    if (went > 0.7) { this.n++; this.down = 1.6; this.he = towards(this.he, at(this.he.x + Math.sin(this.facing) * 2.4 + Math.cos(this.facing) * this.side * 1.2, this.he.z + Math.cos(this.facing) * 2.4 - Math.sin(this.facing) * this.side * 1.2), 2.4); this.he = at(Math.max(-6, Math.min(6, this.he.x)), Math.max(-6, Math.min(6, this.he.z))); w.sound('thud', this.he); this.said(w); } else { this.tries++; w.sound('stick', w.him); }
+    if (went > 0.7) { this.n++; this.down = 1.6; this.he = towards(this.he, at(this.he.x + Math.sin(this.facing) * 2.4 + Math.cos(this.facing) * this.side * 1.2, this.he.z + Math.cos(this.facing) * 2.4 - Math.sin(this.facing) * this.side * 1.2), 2.4); const most = (this.d.room ?? 7.5) - 1.5, keep = (v: number): number => Math.max(-most, Math.min(most, v)); this.he = at(keep(this.he.x), keep(this.he.z)); w.sound('thud', this.he); this.said(w); } else { this.tries++; w.sound('stick', w.him); }
   }
   private said(w: World): void { if (this.n === 1 && this.d.cue) w.cue(this.d.cue); }
   private grip(w: World, d: number): void {
