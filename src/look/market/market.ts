@@ -124,7 +124,9 @@ function outside(s: Shape): void {
 
 /** the two that sell something else than fruit, counted from 0 */
 const GREENS = 4, FISH = 5;
-/** the cloths over the northern stalls: where, and which. The lens stays out from under them */
+/** strings of lanterns from the north posts to the shops: from x, to x, seed */
+const LANTERNS = [[-3, -1.4, 3], [1.8, 1.4, 4], [7.4, 7.9, 6], [12.2, 11.4, 8]] as const;
+/** the cloths over the northern stalls: where, and which */
 const AWNINGS = [[-3.45, 'teal'], [2.35, 'red'], [6.7, 'rose'], [11.6, 'red']] as const;
 export const market = (stair = true): MarketPlace => atOnce(building(stair));
 /** The same, some of it in every picture: while Ho talks, the market is made. `stair`: false where the city has a stair of its own behind the east wall */
@@ -163,7 +165,7 @@ function* building(stair = true): Generator<undefined, MarketPlace> {
   const over = (x: number): number => 6.1 - .5 * Math.sin((x - ROOM.x0) / (ROOM.x1 - ROOM.x0) * Math.PI); s.tube(Array.from({ length: 13 }, (_, i): V3 => { const x = ROOM.x0 + (ROOM.x1 - ROOM.x0) * i / 12; return [x, over(x), -.6]; }), .012, IRON, 4); for (const [i, x] of [-2.6, 1.9, 6.4, 10.9].entries()) { s.tube([[x, over(x), -.6], [x, 5, -.6]], .007, IRON, 4); shade(s, [x, 4.7, -.6], { size: .24, cold: i === 2, power: 95, reach: 11 }); } yield;
   used(s, put); yield;
   // light over the heads: lanterns from the north posts to the shops, and signs on the pillars
-  for (const [x, X, seed] of [[-3, -1.4, 3], [1.8, 1.4, 4], [7.4, 7.9, 6], [12.2, 11.4, 8]] as const) { s.tube([[x, 0, -6], [x, 6.45, -6]], .04, IRON, 6); put('lanterns', x, -6, 0, { seed, open: true, to: [X - x, -.1, 12.8] }, 6.4); } yield;
+  for (const [x, X, seed] of LANTERNS) { s.tube([[x, 0, -6], [x, 6.45, -6]], .04, IRON, 6); put('lanterns', x, -6, 0, { seed, open: true, to: [X - x, -.1, 12.8] }, 6.4); } yield;
   s.at([4.5, 3.4, -4.37], 0, () => hangSign(s, '冰', { size: 1, colour: [.1, .9, .85], power: 26, off: .5, turn: 0 })); s.at([5.13, 3.3, 5], 90, () => hangSign(s, '麵', { size: 1.05, colour: RED, edge: [1, .66, .16], power: 26, off: .9, turn: 90 })); yield;
 
   // the grille before the stair: up in its box, or down
@@ -180,12 +182,16 @@ function* building(stair = true): Generator<undefined, MarketPlace> {
   const P = (q: Point): Point => ({ x: q.x, y: .05, z: q.z }), mark = (at: Point, facing: number): { at: Point; facing: number } => ({ at: P(at), facing }), to = (a: Point): number => Math.atan2(-a.x, -a.z), g = HALL.guards;
   // Mrs Fong stands under the lamp post, and her board is read there: the red tubes about her are down to a third, the kitchen behind her to two
   for (const [i, q] of s.lamps.entries()) { const red = q.colour[1] < q.colour[0] * .5, near = Math.hypot(q.at[0] - POST.x, q.at[2] - POST.z); if (red && near < 4) s.lamps[i] = { ...q, power: q.power * .34 }; else if (!red && q.at[2] > 6.9 && Math.abs(q.at[0] - POST.x) < 3 && q.at[1] < 3.4) s.lamps[i] = { ...q, power: q.power * .67 }; }
+  // What hangs here and hides somebody, for the lens: each cloth in three steps down its slope to its hem, and every lantern and lamp over the aisle. (Measured on what is drawn: tests/look/market-lens.test.ts)
+  const cloth = (put2: (a: number, c: number, y0: number, y1: number) => Box): Solid[] => ([[0, 1, 2.5, 3.28], [1, 2, 2.2, 2.9], [2, 2.65, 1.82, 2.6]] as const).map(([a, c, y0, y1]) => solid('wall', put2(a, c, y0, y1)));
+  const cloths = [...AWNINGS.flatMap(([x]) => cloth((a, c, y0, y1) => box(x - 1.76, x + 1.76, y0, y1, -5.75 + a, -5.75 + c))), ...HALL.roofs.flatMap((q) => cloth((a, c, y0, y1) => (q.id === 'west' ? box(x0 + a, x0 + c, y0, y1, q.at.z - q.hz - .06, q.at.z + q.hz + .06) : box(x1 - c, x1 - a, y0, y1, q.at.z - q.hz - .06, q.at.z + q.hz + .06))))];
+  const paper = LANTERNS.flatMap(([x, X]) => Array.from({ length: 5 }, (_, i) => { const t = (i + .5) / 5, y = 6.4 - .1 * t - Math.sin(t * Math.PI) * 12.9 * .06; return solid('wall', box(x + (X - x) * t - .2, x + (X - x) * t + .2, y - .72, y, -6 + 12.8 * t - .2, -6 + 12.8 * t + .2)); }));
   return {
     look: { shapes: { market: s, far }, green: b.leaves, cloth: b.washing, awnings, goods, movers: [...states.movers, gate], wet },
     ground: { solids: [solid('floor', floor), ...first.map((q) => solid('floor', q)), ...[...sides, ...pillars, ...blocks, ...things, ...ends, ...rails, ...well].map((q) => solid('wall', q)), solid('wall', roof)] },
     solids: [floor, roof, ...pillars.map((q) => ({ ...q, hx: .33, hz: .33 })), ...sides, ...solids.map(({ rot, ...q }) => ({ ...q, yaw: rot ? 2 * Math.atan2(rot.y, rot.w) : 0 }))], lamps: [...s.lamps, ...far.lamps], wet: 0, bulb: [POST.x - .66, 2.86, POST.z],
     marks: { lies: { at: P(HALL.lies.at), facing: HALL.lies.facing }, stair: mark({ x: 12.6, y: 0, z: 0 }, -Math.PI / 2), pillar: { at: P(HALL.pillar.at), facing: HALL.pillar.facing }, lamp: mark({ x: POST.x - .75, y: 0, z: POST.z + .35 }, Math.PI / 2), sergeant: mark(HALL.sergeant, -Math.PI / 2), 'over-1': mark(g[0]!, to(g[0]!)), 'over-2': mark(g[1]!, to(g[1]!)), 'over-3': mark(g[2]!, to(g[2]!)), 'over-4': mark(g[3]!, to(g[3]!)) },
-    lens: AWNINGS.map(([x]) => solid('wall', box(x - 1.75, x + 1.75, 2.35, 3.5, -5.9, -3.9))), prints, box: { min: { x: x0, y: -1, z: z0 }, max: { x: x1, y: 3, z: z1 } }, states,
+    lens: [...cloths, ...paper], prints, box: { min: { x: x0, y: -1, z: z0 }, max: { x: x1, y: 3, z: z1 } }, states,
     grille(on, atOnce = false) { want = on ? 1 : 0; if (atOnce) down = want; }, tick(dt) { states.tick(dt); down = want > down ? Math.min(want, Math.max(down, .02) + dt * .85) : Math.max(want, down - dt * .5); },
   };
 }
