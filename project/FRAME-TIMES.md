@@ -242,6 +242,33 @@ times, but other programs went on.
 - The way back to Stair Street is missing both times: the script lost its way, not the page.
 - Load is the Mac's own number of programs that want to run.
 
+**Once the street and the market stay standing while he is away** (56df6943), the same walk twice.
+This time other test runs went on beside it:
+
+| Change of place               | 20:18, load 80 | 20:55, load 77 |
+|-------------------------------|---------------:|---------------:|
+| The page opens, Stair Street  |              - |           11.7 |
+| Stair Street to Night Market  |           10.9 |            8.7 |
+| Night Market to the square    |            9.9 |           13.0 |
+| The square to Night Market    |            3.6 |            4.4 |
+| Night Market to Stair Street  |            2.6 |            2.8 |
+| Title to square, first visit  |           22.7 |           18.2 |
+| Title to square, files cached |            9.2 |           11.1 |
+
+- The ways back are under 5 seconds now. A first visit takes as long as before.
+- At 20:18 the site answered some requests with an error, so its 22.7 says little.
+
+**Memory, not solved yet.** Street and square by turns, in megabytes, after memory nobody holds was
+freed. Whatever a visit to the square leaves behind never goes, so the page is loaded anew after six
+changes of place. Main as it was at 20:40:
+
+| After change          | Objects | Raw data |
+|-----------------------|--------:|---------:|
+| 1, on the square      |     344 |    1,290 |
+| 2, back in the street |     346 |    1,185 |
+| 3, on the square      |     575 |    1,857 |
+| 4, back in the street |     571 |    1,666 |
+
 ### Hanging Village (22 December, 19:46)
 
 A picture at 1920 x 1200, graphics chip included: the middle of five rounds of 15 pictures drawn in a
