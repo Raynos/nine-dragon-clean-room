@@ -35,7 +35,7 @@ export async function boutMenu(fight: Fight, input: Input): Promise<BoutMenu> {
   const open = (page: Page): void => {
     if (menu) return;
     input.blocked = true;
-    if (document.pointerLockElement) document.exitPointerLock();
+    input.frees();
     menu = new Menu(page, { look: 'pause', leave: shut });
   };
   const stop = (): void => open(pause({ visit, resume: shut, leave: () => { visit.keep(); location.reload(); }, watch: () => {}, kept: () => visit.keep() }));
@@ -45,7 +45,7 @@ export async function boutMenu(fight: Fight, input: Input): Promise<BoutMenu> {
   button.type = 'button'; button.textContent = 'Pause'; button.onclick = stop;
   document.querySelector('nav')?.append(button);
   let locked = false;
-  document.addEventListener('pointerlockchange', () => { const was = locked; locked = !!document.pointerLockElement; if (was && !locked && !menu) { unlocked = performance.now(); stop(); } });
+  document.addEventListener('pointerlockchange', () => { const was = locked; locked = !!document.pointerLockElement; if (was && !locked && !menu && !input.gaveBack) { unlocked = performance.now(); stop(); } });
   addEventListener('keydown', (e) => { if (e.code === 'Escape' && !e.repeat) stop(); });
 
   open({ id: 'begin', title: 'Before the fight', first: true, rows: () => [{ act: 'Begin', main: true, do: shut }, ...easeRows(() => visit.ease, (id) => { visit.ease = id; })] });

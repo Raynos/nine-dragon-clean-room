@@ -21,5 +21,5 @@ export function sitsDown(o: Zone, spot: TableAt, does: AtTable): boolean {
     stop() { does.stop(); input.letGo(); input.blocked = false; input.consume('interact', 9); if (input.device === 'desktop') input.lock(); },
   };
   if (!o.plays(playing)) return false;
-  game.put({ at: placed(spot, 0.92, M.bodySkin, 0), facing: seat.facing }); input.letGo(); input.blocked = true; if (document.pointerLockElement) document.exitPointerLock(); return true;
+  game.put({ at: placed(spot, 0.92, M.bodySkin, 0), facing: seat.facing }); input.letGo(); input.blocked = true; input.frees(); return true;
 }

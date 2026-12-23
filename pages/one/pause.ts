@@ -57,7 +57,7 @@ export class Pause {
   private menu: Menu | null = null; private free = -Infinity; private locked = false; private since = 0; private over = false; private talks = false; private apart = false;
   constructor(private readonly input: Input, private readonly page: () => Page, private readonly quiet: (on: boolean) => void) {
     // (a hold that goes again at once was never his: the browser takes it back while Escape is still down)
-    document.addEventListener('pointerlockchange', () => { const was = this.locked, now = performance.now(); this.locked = !!document.pointerLockElement; if (this.locked) { this.since = now; return; } if (was && !this.menu && now - this.since > 400) { this.free = now; this.stop(); } });
+    document.addEventListener('pointerlockchange', () => { const was = this.locked, now = performance.now(); this.locked = !!document.pointerLockElement; if (this.locked) { this.since = now; return; } if (was && !input.gaveBack && !this.menu && now - this.since > 400) { this.free = now; this.stop(); } });
   }
   get on(): boolean { return !!this.menu; }
   /** once a frame: true while everything has to stand still */
@@ -65,11 +65,11 @@ export class Pause {
   /** another page than the pause's own, over the game */
   shows(page: () => Page): void { this.stop(page); }
   stop(page: () => Page = this.page): void {
-    if (this.menu || this.apart) return; this.input.blocked = true; this.quiet(true); if (document.pointerLockElement) document.exitPointerLock();
+    if (this.menu || this.apart) return; this.input.blocked = true; this.quiet(true); this.input.frees();
     this.menu = new Menu(page(), { look: 'pause', leave: () => this.resume(false) });
   }
   /** the mouse is his, for buttons, and that is no pause */
-  private lets(): void { this.locked = false; if (document.pointerLockElement) document.exitPointerLock(); }
+  private lets(): void { this.locked = false; this.input.frees(); }
   /** a window of somebody else's over the game (his bag): everything stands still as in the pause, without this menu. That window minds its own keys */
   aside(on: boolean): void {
     if (on === this.apart || (on && (this.menu || this.over))) return; this.apart = on; const { input } = this;

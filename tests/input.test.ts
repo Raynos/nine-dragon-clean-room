@@ -25,6 +25,11 @@ describe('ownership of physical controls', () => {
     vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === '(pointer: coarse)' })); const { input, key } = harness(); expect(input.device).toBe('touch');
     key('KeyW', true); expect(input.device).toBe('desktop');
   });
+  it('knows whether the mouse was given back here or taken by Escape, and gives back none it has not got', () => {
+    const { input, doc, lock } = harness(), exits = vi.fn(() => { lock(false); }); Object.assign(doc, { exitPointerLock: exits });
+    input.frees(); expect(exits).not.toHaveBeenCalled(); lock(true); input.frees(); expect(exits).toHaveBeenCalledTimes(1); expect(input.gaveBack).toBe(true); expect(input.pointerLocked).toBe(false);
+    lock(true); expect(input.gaveBack).toBe(false); lock(false); expect(input.gaveBack).toBe(false);
+  });
   it('takes no mouse from a finger, whatever window he shuts, and takes it again from who plays with one', () => {
     const { input, canvas, key } = harness(); input.setTouchMove(0, 1, true); input.lock(); expect(canvas.requestPointerLock).not.toHaveBeenCalled();
     key('KeyW', true); input.lock(); expect(canvas.requestPointerLock).toHaveBeenCalledTimes(1);

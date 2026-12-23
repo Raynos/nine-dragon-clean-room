@@ -77,8 +77,10 @@ export class Input {
     this.onLetGo?.();
   }
 
-  /** the mouse looks again, if the browser lets it so soon; else from the first click */
-  /** It takes the mouse. Not from a finger: with the mouse caught, no touch reaches the stick any more */
+  /** the last time the mouse went, somebody here had given it back. If not, he pressed Escape, and that is the pause */ gaveBack = false;
+  /** The mouse is his, for buttons: at a table, in a window, in a talk. Only this way, never with the browser's own word: the pause can't tell that from Escape */
+  frees(): void { if (!document.pointerLockElement) return; this.gaveBack = true; document.exitPointerLock(); }
+  /** the mouse looks again, if the browser lets it so soon; else from the first click. Not from a finger: with the mouse caught, no touch reaches the stick any more */
   lock(): void { if (this.device === 'touch') return; try { void (this.el.requestPointerLock?.() as unknown as Promise<void> | undefined)?.catch?.(() => {}); } catch { /* then so */ } }
 
   constructor(private el: HTMLElement) {
@@ -131,7 +133,7 @@ export class Input {
         for (const owner of this.owners.keys()) if (owner.startsWith('mouse:')) this.release(owner, true);
         this.lookX = this.lookY = 0;
       }
-      this.pointerLocked = document.pointerLockElement === el;
+      this.pointerLocked = document.pointerLockElement === el; if (this.pointerLocked) this.gaveBack = false;
     });
     window.addEventListener('wheel', (e) => {
       if (!this.pointerLocked) return;

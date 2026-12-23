@@ -171,7 +171,7 @@ export class Side {
     };
     if (!o.plays(p, (how) => { this.on = false; t.scene(null); game.put(him); if (how === 'done') this.ends(); else this.anew(); })) { up.stop(); picks?.stop(); return; }
     // (things are chosen with the mouse itself: it is no lens then)
-    if (picks) { input.letGo(); input.blocked = true; if (document.pointerLockElement) document.exitPointerLock(); } game.armed = false; this.begins();
+    if (picks) { input.letGo(); input.blocked = true; input.frees(); } game.armed = false; this.begins();
   }
   /** he leaves the place: in the story's `end` */
   stop(): void { const { fight } = this.t.o; for (const f of this.foes) if (f.alive) fight.remove(f); this.clears(); for (const b of this.bodies) { b.lamp?.stop(); b.s.stop(); } this.bodies.length = 0; }
