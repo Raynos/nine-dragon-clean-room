@@ -24,13 +24,14 @@ class Gate {
   shut(): void { this.body ??= this.o.fight.phys.addStatic([this.box]); }
   open(): void { if (this.body) this.o.fight.phys.world.removeRigidBody(this.body); this.body = null; }
 }
+/** The lens over the bunks and down into the aisle: they end at 2.55 m and the hall at 6. On the tiles of the washroom nothing stands before it, and it is as in any duel */
+const AISLE = { boom: 0.95, tilt: -0.72, rise: 1.25 } as const, TILES = { boom: 1, tilt: -0.12, rise: 0.2 } as const, SHOT = { ...AISLE } as { boom: number; tilt: number; rise: number };
 const curtains = new WeakMap<object, ChowCurtains>();
 const FIRST = 'Parry the first iron, after the tick on the bedpost: that breaks the whole row.';
 export default worldBoss({
   learns: { left: FIRST, right: FIRST, elbow: `${FIRST} In the aisle only the point goes through; wide cuts stick in the posts.`, drop: 'One curtain stirs before she drops: slide away from that bunk.' },
   id: ID, name: 'Chow', closed: true, body: CHOW_HEAD_BODY, reach: 3, greets: true, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
-  // (over the bunks and down into the aisle: they end at 2.55 m and the hall at 6)
-  shot: { boom: 0.95, tilt: -0.34, rise: 0.9 },
+  shot: SHOT,
   open: (o) => o.visit.quests.behind(story.chow.after),
   walks(o, mark) {
     const { phys } = o.fight, hall = hallAt(mark), all = hall.boxes(), under = (p: { x: number; z: number }): boolean => !!phys.cast(p.x, mark.at.y + 1, p.z, 0, -1, 0, 1.6); if (!under(hall.desk) || !under(hall.tiles)) return null;
@@ -52,7 +53,8 @@ export default worldBoss({
       // (behind a curtain nobody sees her)
       wears: { group, draw: (dt, him) => { body.draw(dt, him, ''); body.body.group.visible = foe.mind?.look?.stance !== 'hidden' || (foe.act?.tell.strikeAt ?? Infinity) - fight.time < 0.3; } },
       begins() { gate.shut(); const p = hall.own(fight.hero.pos), desk = hall.own(mark.at); if (p.z < desk.z - 0.75) { const w = hall.world(desk.x - 1.5, desk.z); fight.hero.teleport({ x: w.x, y: mark.at.y, z: w.z }); } },
-      end() { gate.open(); },
+      tick(dt) { const to = hall.own(fight.hero.pos).z > hall.own(hall.tiles).z - 2.6 ? TILES : AISLE, k = 1 - Math.exp(-4 * dt); for (const a of ['boom', 'tilt', 'rise'] as const) SHOT[a] += (to[a] - SHOT[a]) * k; },
+      end() { gate.open(); Object.assign(SHOT, AISLE); },
     };
   },
 });

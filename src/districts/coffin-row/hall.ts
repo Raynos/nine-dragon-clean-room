@@ -78,7 +78,7 @@ function washroom(s: Shape): void {
   s.box([x0 + 0.5, 0.72, z1 - 0.34], [x1 - 0.5, 0.92, z1], { ...TILE, tint: [0.86, 0.9, 0.88] }, { bevel: 0.03 }); for (const x of [x0 + 0.8, DOOR, x1 - 0.8]) s.box([x - 0.06, 0, z1 - 0.2], [x + 0.06, 0.72, z1 - 0.04], TILE);
   s.tube([[x0 + 0.05, 1.28, z1 - 0.06], [x1 - 0.05, 1.28, z1 - 0.06]], 0.025, P.iron, 8); for (let k = 0; k < 4; k++) { const x = x0 + 1.1 + k * 1.4; s.tube([[x, 1.28, z1 - 0.06], [x, 1.24, z1 - 0.2], [x, 1.14, z1 - 0.21]], 0.016, P.iron, 6); }
   for (let k = 0; k < 6; k++) { const z = z0 + 0.8 + k * 0.75; s.tube([[x0 + 0.01, 1.7, z], [x0 + 0.08, 1.68, z], [x0 + 0.09, 1.74, z]], 0.008, P.iron, 5); if (k % 2) s.at([x0 + 0.06, 1.7, z + 0.2], 90, () => { curtain(s, 0.4, 0.7, [0.62, 0.6, 0.54], k); }); }
-  for (const z of [z0 + 1.5, z1 - 1.7]) { s.box([DOOR - 0.65, high - 0.09, z - 0.05], [DOOR + 0.65, high - 0.03, z + 0.05], plain([0.8, 0.95, 1], 0.9), { bevel: 0.02 }); s.lamp({ at: [DOOR, high - 0.25, z], colour: COLD, power: 26, reach: 8, kind: 'room' }); }
+  for (const z of [z0 + 1.5, z1 - 1.7]) { s.box([DOOR - 0.65, high - 0.09, z - 0.05], [DOOR + 0.65, high - 0.03, z + 0.05], plain([0.8, 0.95, 1], 0.9), { bevel: 0.02 }); s.lamp({ at: [DOOR, high - 0.25, z], colour: COLD, power: 95, reach: 8, kind: 'room' }); }
 }
 /** A door of old bed boards in the way in, bolted from inside: so it is until the story lets him in */
 function leaf(s: Shape): void {
@@ -98,7 +98,7 @@ export function hall(s: Shape, /** the story has come so far: one can go in */ o
     for (const [z, half] of [[-END, e], [END, d]] as const) { for (const x of [DOOR - half, DOOR + half]) s.box([x - 0.05, 0, z - 0.12], [x + 0.05, 2.35, z + 0.12], P.wood, { bevel: 0.01 }); s.box([DOOR - half - 0.05, 2.3, z - 0.12], [DOOR + half + 0.05, 2.42, z + 0.12], P.wood, { bevel: 0.01 }); }
     FACES.forEach(({ x, turn }, f) => { for (let k = 0; k < BAYS; k++) s.at([x, 0, turn > 0 ? -HALF + (k + 1) * BAY : -HALF + k * BAY], turn, () => { bunks(s, f * 10 + k + 1); }); });
     // half of the lamps over the aisles are dark: the cable crew has their cable
-    AISLES.forEach((x, i) => { for (const z of [-2.7, 2.7]) lamp(s, [x, 3.5, z], top - 0.3, WARM, (i + (z > 0 ? 1 : 0)) % 2 ? 17 : 8); }); for (const x of [-4, 4]) lamp(s, [x, 3.2, -END + 0.75], top, WARM, 13);
+    AISLES.forEach((x, i) => { for (const z of [-2.7, 2.7]) lamp(s, [x, 3.5, z], top - 0.3, WARM, (i + (z > 0 ? 1 : 0)) % 2 ? 24 : 12); }); for (const x of [-4, 4]) lamp(s, [x, 3.2, -END + 0.75], top, WARM, 13);
     // the passage: boards underfoot, boards at its sides, one small light
     const z0 = -END - 0.2 - PASSAGE.long, z1 = -END - 0.2; s.box([DOOR - e, 0, z0], [DOOR + e, 0.014, z1 + 0.2], BOARDS, { skip: 'y' }); wall(s, [DOOR - e, z1], [DOOR - e, z0], 0, PASSAGE.high, P.brick); wall(s, [DOOR + e, z0], [DOOR + e, z1], 0, PASSAGE.high, P.brick); s.quad([DOOR - e, PASSAGE.high, z0], [DOOR + e, PASSAGE.high, z0], [DOOR + e, PASSAGE.high, z1], [DOOR - e, PASSAGE.high, z1], P.brick);
     s.box([DOOR - 0.05, PASSAGE.high - 0.14, z0 + 2], [DOOR + 0.05, PASSAGE.high - 0.03, z0 + 2.1], plain([1, 0.7, 0.4], 0.9), { bevel: 0.03 }); s.lamp({ at: [DOOR, PASSAGE.high - 0.25, z0 + 2.05], colour: WARM, power: 9, reach: 5, kind: 'room' });
@@ -109,6 +109,14 @@ export function hall(s: Shape, /** the story has come so far: one can go in */ o
 export const doorwaySolids = (): Solid[] => {
   const { x, y, z, turn, wide, high } = DOORWAY, a = (turn * Math.PI) / 180, w = wide / 2, box = (x0: number, x1: number, y0: number, y1: number): Solid => { const u = (x0 + x1) / 2, v = (BACK + FRONT) / 2; return { x: x + u * Math.cos(a) + v * Math.sin(a), y: y + (y0 + y1) / 2, z: z - u * Math.sin(a) + v * Math.cos(a), hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (FRONT - BACK) / 2, rot: { x: 0, y: Math.sin(a / 2), z: 0, w: Math.cos(a / 2) }, tone: 'wall' }; };
   return [box(-w, -SIDE, 0, high), box(SIDE, w, 0, high), box(-SIDE, SIDE, PASSAGE.high, high)];
+};
+/** what keeps the day out (Looks.solids): the rock over the hall, the washroom and the passage, and round them. The light's grid knows the city's pieces, and not its rock */
+export const shadeOfHall = (): Solid[] => {
+  const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => { const p = CHOWS.world((x0 + x1) / 2, (z0 + z1) / 2), turn = CHOWS.yaw / 2; return { x: p.x, y: UPPER + (y0 + y1) / 2, z: p.z, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, rot: { x: 0, y: Math.sin(turn), z: 0, w: Math.cos(turn) }, tone: 'wall' }; };
+  const T = 1, e = HALL.entry / 2, top = HALL.tall, { x0, x1, z0, z1, high } = BATH, from = -END - 0.2 - PASSAGE.long, inner = -END - 0.2;
+  return [box(-W - T, W + T, top, top + T, inner, END + T), box(-W - T, W + T, -T, -0.1, inner, END), box(-W - T, -W, 0, top, inner, END + T), box(W, W + T, 0, top, inner, END + T), box(-W, DOOR - e, 0, top, inner - T, inner), box(DOOR + e, W, 0, top, inner - T, inner), box(DOOR - e, DOOR + e, PASSAGE.high, top, inner - T, inner),
+    box(-W, x0, 0, top, END, END + T), box(x0, x1, high, top, END, END + T), box(x0 - T, x1 + T, high, high + T, z0, z1 + T), box(x0 - T, x0, 0, high, z0, z1 + T), box(x1, x1 + T, 0, high, z0, z1 + T), box(x0, x1, 0, high, z1, z1 + T), box(x0, x1, -T, -0.1, z0, z1),
+    box(DOOR - e - T, DOOR + e + T, PASSAGE.high, PASSAGE.high + T, from + 0.4, inner), box(DOOR - e - T, DOOR - e, 0, PASSAGE.high, from + 0.4, inner), box(DOOR + e, DOOR + e + T, 0, PASSAGE.high, from + 0.4, inner)];
 };
 /** bunks, walls and floors. The rock behind them is the city's */
 export const hallSolids = (open = true): Solid[] => {

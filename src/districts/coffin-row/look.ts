@@ -7,7 +7,7 @@ import { line } from '../../look/green/washing';
 import { Shape } from '../../look/parts/shape';
 import type { Asked, Looks } from '../../zone/city/district';
 import { HOMES, RISE, STANDS } from './climb';
-import { CURTAIN, doorway, doorwaySolids, hall, hallSolids } from './hall';
+import { CURTAIN, doorway, doorwaySolids, hall, hallSolids, shadeOfHall } from './hall';
 import { balcony, curtain, doorLamps, insides, outsides, RAIL_GAP, WARM } from './homes-look';
 import { letters, letterSolids } from './letters';
 import { climbs, type Cut } from './life';
@@ -53,6 +53,6 @@ export async function load(_: Asked): Promise<Looks> {
   const drape = (t: number, m: THREE.Matrix4): void => { aside += ((cut.door ? 1 : 0) - aside) * .12; turned.setFromAxisAngle(new THREE.Vector3(1, 0, 0), .03 * Math.sin(t * .9)); wide.set(1 - .76 * aside, 1, 1 + aside); m.copy(side).multiply(place.compose(at, turned, wide)); };
   return {
     look: { rock: rock(142.5, 173, -126.5, -49.5), green: growth(), cloth: dries, shapes: { 'coffin-row-homes': inner, 'coffin-row-way': way, 'coffin-row-low': low, 'coffin-row-high': high }, movers: [{ shape: front, at: shown(() => !cut.inside) }, { shape: before, at: shown(() => !cut.under) }, { shape: chows, at: (_s, m) => { m.identity(); if (!cut.hall) m.scale(zero); } }, { shape: cloth, at: drape }, ...hung] },
-    things: typeof document === 'undefined' ? [] : await things(), lamps: [...inner.lamps, ...way.lamps, ...lamps(), ...chows.lamps], solids: [...HOMES.map((h) => solidOf(h.box)), ...STANDS.filter((q) => q.what === 'balcony').map((b) => solidOf(b))], ground: { solids: [...rails(), ...railSolids(), ...guards(), balconyGuard(), ...roofGuard(), ...boardSolids(), ...counters(), ...letterSolids(), ...doorwaySolids(), ...hallSolids()] }, zone, begin: (game) => climbs(game, cut),
+    things: typeof document === 'undefined' ? [] : await things(), lamps: [...inner.lamps, ...way.lamps, ...lamps(), ...chows.lamps], solids: [...HOMES.map((h) => solidOf(h.box)), ...STANDS.filter((q) => q.what === 'balcony').map((b) => solidOf(b)), ...doorwaySolids(), ...shadeOfHall()], ground: { solids: [...rails(), ...railSolids(), ...guards(), balconyGuard(), ...roofGuard(), ...boardSolids(), ...counters(), ...letterSolids(), ...doorwaySolids(), ...hallSolids()] }, zone, begin: (game) => climbs(game, cut),
   };
 }
