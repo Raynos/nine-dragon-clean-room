@@ -52,7 +52,7 @@ async function loads(): Promise<{ cart: THREE.Object3D[]; trunk: THREE.Object3D[
 }
 /** the stage of the little theatre behind him, and what stands on its side boxes (`up`: how high the floor lies there). Close to the walls: none of it stops him */
 const STAGE: readonly (readonly [name: TheatreName, at: V3, turn: number])[] = [
-  ['costume-rail', [-2.5, 0, 4.0], 180], ['drum', [2.9, 0, 4.1], 200], ['masks', [1.5, 0, 4.45], 180], ['make-up-mirror', [-0.6, 0, 4.4], 180], ['costume-chest', [-3.1, 0, 2.4], 90], ['ropes', [3.0, 0, 2.2], 30], ['spotlight', [3.05, 0, 0.75], 200], ['shadow-screen', [0.4, 3.1, 4.6], 180],
+  ['costume-rail', [-2.5, 0, 4.0], 180], ['drum', [2.9, 0, 4.1], 200], /* (all of it at the side walls: he comes in with the lens behind him, and a mask filled half of the first picture) */ ['masks', [3.2, 0, 3.1], 270], ['make-up-mirror', [-3.2, 0, 3.3], 90], ['costume-chest', [-3.1, 0, 2.4], 90], ['ropes', [3.0, 0, 2.2], 30], ['spotlight', [3.05, 0, 0.75], 200], ['shadow-screen', [0.4, 3.1, 4.6], 180],
 ];
 export async function theatreThings(boxes: readonly { at: V3; side: 1 | -1 }[]): Promise<THREE.Object3D[]> {
   if (!painted()) return []; const props = await openTheatre(), g = new Green(); for (const [name, at, turn] of STAGE) g.at(at, turn, () => props.put(g, name, { dirt: 0.5 }));

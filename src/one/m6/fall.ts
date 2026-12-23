@@ -188,9 +188,9 @@ export const fall = (beat: FallBeat): Beat => async ({ game, fresh }) => {
   // (and black, with the house at a standstill, until they can be drawn: at most six seconds)
   let still = !f.homes.made; const from = Date.now(), dark = (): boolean => (still &&= !f.homes.made && Date.now() - from < 6000); let told = beat !== 'open-room';
   return {
-    get black() { return dark() ? true as const : undefined; }, get hands() { return dark() ? 'none' as const : 'all' as const; }, /* (the house has stops of its own, and what he fell off is often gone by then) */ fallLoses: true, get count() { return String(f.tally.now); }, get prompt() { return f.prompt; }, get shot() { return f.shot; }, body: () => Laden.of(game)?.body() ?? null,
+    get black() { return dark() ? true as const : undefined; }, get hands() { return dark() ? 'none' as const : 'all' as const; }, /* (the house has stops of its own, and what he fell off is often gone by then) */ fallLoses: true, get count() { return String(f.tally.now); }, get prompt() { return f.prompt; }, get shot() { return f.shot; }, /** the round map shows which way, and the goal how far */ get to() { return dark() ? null : f.house.light; }, body: () => Laden.of(game)?.body() ?? null,
     tick() { if (dark()) return 'on'; if (!told) { told = true; game.cue('open-room'); } const is = f.play(), { house } = f; if (is === 'lost') return is; if (house.ended === 'done') { f.tally.settle(COUNT.all - COUNT.short); return 'done'; } return until && later(house.part, until) ? 'done' : 'on'; },
     // (the house, and who is in it, stay from beat to beat)
     stop() { if (beat === 'old-floors' && f.house.ended === 'done') f.stop(); },
-  } as Playing & { count: string; prompt: House['offer'] };
+  } as Playing & { count: string; prompt: House['offer']; to: Vec | null };
 };

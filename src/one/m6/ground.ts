@@ -172,7 +172,7 @@ export const theatre: BuildPlace = async () => {
   for (let i = 0; i < 6; i++) for (const x of [-3.4, 3.4]) { const z = 2 - i * 5.4, y = Math.max(0, -z * 0.213) + 2.5; s.at([x, y, z], 0, () => lantern(s, { size: 0.2, colour: [1, 0.42, 0.14] })); s.lamp({ at: [x * 0.9, y, z], colour: WARM, power: 5, reach: 8, kind: 'lamp' }); }
   return {
     look: { shapes: { theatre: s }, movers: steel() }, things: await theatreThings(boxes), ground: { solids: geo.solids }, solids: lights([...walls.filter((b) => b.tone !== 'pass'), block(-3.6, 3.6, STEEL.y + 3.4, STEEL.y + 3.7, STEEL.z, 5.4)]), lamps: s.lamps, lights: { clock: 18.2 },
-    marks: { start: { at: { x: 0, y: 0.03, z: 3 }, facing: Math.PI } }, box: { min: { x: -3, y: -0.5, z: 0 }, max: { x: 3, y: 2, z: 4.6 } },
+    /* (at the footlights: further back the curtain leaves the lens no room, it goes round to the side by itself, and he begins with his face to the curtain) */ marks: { start: { at: { x: 0, y: 0.03, z: 0.7 }, facing: Math.PI } }, box: { min: { x: -3, y: -0.5, z: 0 }, max: { x: 3, y: 2, z: 4.6 } },
   };
 };
 

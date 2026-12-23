@@ -5,6 +5,8 @@ import type { Beat, Game, Playing } from '../../../pages/one/types';
 import { across } from './across';
 import { survivors } from './after';
 import type { Vec } from '../../core/hook';
+import type { HeroState } from '../../hero/state';
+import { M } from '../../metrics';
 import { rooms, Theatre } from '../../kit/rooms/seats';
 import type { View } from '../../kit/room';
 import { black, talk, waits } from '../plain';
@@ -63,17 +65,37 @@ export const hisPlay = told('door', () => ({ id: 'his-play', who: [['kang', 'kan
 export const supper = told('table', () => ({ id: 'supper', who: [['kang', 'kang'], ['yun', 'supper'], ['fei', 'fei']], sits: ['tao', 'yun', 'fei'], round: 'middle', cuts: { paid: { eye: 'supper-eye', at: 'middle', up: [1.65, 0.95], fov: 44 }, warm: { eye: 'bowls-eye', at: 'bowls-at', up: [1.62, 0.84], fov: 46 } }, line: bowls() }));
 
 // ---------------------------------------------------------------- the way out
+/** She runs up the aisle before him, between the seats' lanes, and waits when he does not come: where she is, is out (step 14: "Zhen runs ahead"). m, m/s */
+const AHEAD = { x: -1.7, first: -1.6, by: 5.5, pace: 6.2 } as const;
+class RunsAhead {
+  private z: number = AHEAD.first; private v = 0; private st: HeroState | null = null;
+  constructor(private readonly game: Game) { if (game.zhen) { game.scene.add(game.zhen.group); game.zhen.group.visible = true; } }
+  draw(dt: number): void {
+    const { game: { hero, zhen } } = this; if (!zhen) return; const last = STEEL.z + 0.75, to = Math.max(last, Math.min(AHEAD.first, hero.pos.z - AHEAD.by)), gap = this.z - to; this.v = gap > 0.05 ? Math.min(AHEAD.pace, 3 + gap * 2) : 0; this.z -= Math.min(gap > 0 ? gap : 0, this.v * dt);
+    const there = this.z < last + 0.1, p = hero.pos, st = (this.st ??= { pos: { x: AHEAD.x, y: 0, z: this.z }, facing: Math.PI, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true, tied: true }); st.pos.z = this.z; st.pos.y = Math.min(STEEL.y, Math.max(0, -this.z * 0.2131)); st.vel.z = -this.v; st.sprinting = this.v > 4;
+    // (as soon as she stands she turns round to him)
+    const want = this.v > 0.2 ? Math.PI : Math.atan2(p.x - AHEAD.x, p.z - this.z), turn = Math.atan2(Math.sin(want - st.facing), Math.cos(want - st.facing)); st.facing += turn * (1 - Math.exp(-7 * dt)); st.lookAt = this.v > 0.2 ? null : { x: p.x, y: p.y + 1.4, z: p.z }; st.action = !this.v && !there && this.waits > 1.5 && this.waits % 3.2 < 1.6 ? { name: 'beckon', t: this.waits % 3.2 } : null; this.waits = this.v ? 0 : this.waits + dt; zhen.update(dt, st);
+  }
+  private waits = 0;
+  stop(): void { this.game.zhen?.group.removeFromParent(); }
+}
 /** Step 14. Lok and his sister on his arms, the sword on his back, and the shutter at his knees */
 export const out: Beat = ({ game, fresh }) => {
-  shutter.open = STEEL.knees; void children(game); if (painted()) void across(game).then((a) => a?.makes()); game.put('start'); game.hero.empty(); const g = new Theatre(game.fight.place, game.hero, 1), was = game.armed, own = new THREE.Group(); let view: View | null = null; game.armed = false; game.scene.add(own);
+  shutter.open = STEEL.knees; void children(game); if (painted()) void across(game).then((a) => a?.makes()); game.put('start'); game.hero.empty(); const g = new Theatre(game.fight.place, game.hero, 1), was = game.armed, own = new THREE.Group(); let view: View | null = null; game.armed = false; game.scene.add(own); const her = painted() ? new RunsAhead(game) : null; let began = false; game.cam.yaw = 0; game.cam.pitch = -0.1; game.cam.cut();
+  const out: Vec = { x: 0, y: STEEL.y, z: STEEL.z };
   return {
+    /** the round map and the goal say how far it is, and which way */ to: out,
     // (his arms are full: the kit's carrying keeps his sword and his hook from him)
     /** the kit's own, for a bot */ theatre: g,
-    hands: 'walk', count: String(COUNT.all - COUNT.short), offer: { press: 'dodge', text: 'Slide' }, body: () => Laden.of(game)?.body() ?? null,
-    tick() { g.tick(); if (g.ended === 'failed') return 'lost'; return g.ended === 'done' ? 'done' : 'on'; },
-    draw(dt: number) { view ??= rooms[0].view(g, game.hero, { drawing: { scene: own } } as never); view.draw(dt, game.hero.pos); },
-    stop() { game.hero.empty(); game.armed = was; own.removeFromParent(); },
-  } as Playing;
+    hands: 'walk', count: String(COUNT.all - COUNT.short), /** only where there is something to slide under */ get prompt() { return game.hero.pos.z < STEEL.z + 5 && !game.hero.low ? { press: 'dodge' as const, text: 'Slide' } : null; },
+    /** The lens comes low behind him before the steel, or it stays on the wrong side of it; and on the stage it keeps off the curtain at its back */
+    get shot() { const { rise = 0, tilt = 0, boom } = g.shot; return game.hero.pos.z > -1 ? { rise: 0, tilt: 0.04, boom: 0.72 } : { rise, tilt, ...(boom ? { boom } : {}) }; }, body: () => Laden.of(game)?.body() ?? null,
+    tick() {
+      // (nothing comes down, and the bar's time does not run, until he is on the aisle: he stood on the stage and looked for the way, three seats hit him there, and it was lost)
+      const stage = game.hero.pos.z > -1; if (stage && !began) return 'on'; began = true; if (stage) g.t = Math.max(0, g.t - M.tick); g.tick(); if (g.ended === 'failed') return 'lost'; return g.ended === 'done' ? 'done' : 'on'; },
+    draw(dt: number) { view ??= rooms[0].view(g, game.hero, { drawing: { scene: own } } as never); view.draw(dt, game.hero.pos); her?.draw(dt); },
+    stop() { game.hero.empty(); her?.stop(); game.armed = was; own.removeFromParent(); },
+  } as Playing & { to: Vec };
 };
 /** Step 15. She stands ten metres off and looks at her left hand. There is nothing to press but talk */
 export const hand: Beat = ({ game }) => {
