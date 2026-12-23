@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 import { BEAT, FORCE, Wheel } from '../../src/districts/engine-row/beat';
 import { card } from '../../src/districts/engine-row/card';
 import { wheel } from '../../src/districts/engine-row/engine';
+import { people } from '../../src/districts/engine-row/people';
 import { PLAN } from '../../src/districts/engine-row/plan';
 import { shapes, solidsOf } from '../../src/districts/engine-row/shapes';
 import { BEFORE, DECK, GUST, HUB, LIP, RADIUS, ROAD, WAY } from '../../src/districts/engine-row/where';
@@ -23,3 +24,7 @@ test('nobody on the deck is reached by a blade', () => { expect(DECK.y + 1.9 < H
 test('it costs no more than it may', () => {
   const { look, lamps } = shapes({ phone: false }), n = [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet].reduce((k, s) => k + (s?.triangles ?? 0), 0) + 5 * wheel().triangles; console.log('triangles', n, 'lamps', lamps.length); expect(n).toBeLessThan(550_000); expect(lamps.length).toBeLessThan(160);
 }, 60_000);
+test('everybody has room, and nobody stands where the gust runs', () => {
+  for (const { id, at } of people.stands) { expect(gap(at.x, at.z), id).toBeGreaterThan(.2); expect(at.z > GUST.from[1] && at.z < GUST.to[1] && Math.abs(at.x - GUST.from[0]) < GUST.half, id).toBe(false); }
+  for (const { id, along } of people.rounds) along.slice(1).forEach((b, i) => { const a = along[i]!; for (let t = 0; t <= 1; t += .05) expect(gap(a.x + (b.x - a.x) * t, a.z + (b.z - a.z) * t), `${id} ${i}`).toBeGreaterThan(.3); });
+});
