@@ -1,7 +1,7 @@
 // Pictures of what is on main, drawn on one of GitHub's machines (draw.yml, tools/draw.mjs) instead of in the line here. About 4 min, and 1 to 2 more for each picture after the first.
 //   node tools/draw-there.mjs page='/one/?city=city&hud=0' at=west-market/stop go=1 shot=/path/a.png        the steps of tools/stills.mjs, without press=, js= and save=
 //   node tools/draw-there.mjs commit=4c1d8c84 page=...                                                      the game of that commit
-// stills.mjs does the same by itself for a wish with main=1 while many wait. At most six at once, and none while GitHub lets others of ours wait: publishing and tests go first.
+// stills.mjs does the same by itself for a wish with main=1 while many wait. At most three at once, and none while GitHub lets others of ours wait: publishing and tests go first.
 // The repo is public, and so are the wish, its log and the pictures (for a day): files are only called 1, 2, 3 there.
 import { execFile } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 
-const MOST = 6, RUNS = 'repos/{owner}/{repo}/actions/runs', run = promisify(execFile), rest = (s) => new Promise((done) => { setTimeout(done, s * 1000); });
+const MOST = 3, RUNS = 'repos/{owner}/{repo}/actions/runs', run = promisify(execFile), rest = (s) => new Promise((done) => { setTimeout(done, s * 1000); });
 const gh = async (...args) => (await run('gh', args, { cwd: resolve(import.meta.dirname, '..'), maxBuffer: 1 << 28 })).stdout.trim();
 /** GitHub may not answer once: that ends nothing */ const asks = async (...args) => { for (let i = 0; ; i++) try { return await gh(...args); } catch (e) { if (i === 4) throw e; await rest(15); } };
 

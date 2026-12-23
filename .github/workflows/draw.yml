@@ -23,7 +23,7 @@ jobs:
     env:
       WISH: ${{ inputs.wish }}
     steps:
-      # GitHub gives us 20 machines for everything. Publishing and the tests go first, and six of them draw at most.
+      # GitHub gives us 20 machines for everything. Publishing and the tests go first, and three of them draw at most.
       - name: Is there room
         env:
           GH_TOKEN: ${{ github.token }}
@@ -32,7 +32,7 @@ jobs:
           before=$(awk -F'\t' -v me="$GITHUB_RUN_NUMBER" '$1 ~ /^Draw/ && $3 < me' runs.tsv | wc -l)
           others=$(awk -F'\t' '$1 !~ /^(Draw|Walk)/ && $2 == "queued"' runs.tsv | wc -l)
           echo "pictures begun before this one: $before; publishing and tests that wait for a machine: $others"
-          if [ "$before" -ge 6 ] || [ "$others" -gt 0 ]; then echo "::error::No room for this one now. Start pictures with tools/draw-there.mjs: it waits for its turn."; exit 1; fi
+          if [ "$before" -ge 3 ] || [ "$others" -gt 0 ]; then echo "::error::No room for this one now. Start pictures with tools/draw-there.mjs: it waits for its turn."; exit 1; fi
       - uses: actions/checkout@v4
         with:
           path: tool
