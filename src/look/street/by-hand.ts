@@ -6,6 +6,7 @@ import { PROPS, openProps, type PropName, type Props } from '../catalogue/catalo
 import { LANE_PROPS, openLane, type LaneName } from '../catalogue/lane';
 import { POSTERS, openPosters, type PosterName } from '../catalogue/posters';
 import { HOMES, STREET, THEATRE, openHomes, openStreet, openTheatre, type HomesName, type StreetName, type TheatreName } from '../catalogue/red-door';
+import { RUIN, openRuin, type RuinName } from '../catalogue/ruin';
 import { Green } from '../green/green';
 import type { Block } from '../kit/block';
 import type { Turned } from '../light/boxes';
@@ -15,9 +16,9 @@ import { ALONG, LANE, LANE_TURN, TERRACE, inLane, spot } from './where';
 
 type V3 = readonly [number, number, number];
 /** `turn` in degrees: 0 faces +z, 90 faces +x. `small`: it hangs, lies on something or is thin, and nothing stops at it */
-export type HandName = PosterName | LaneName | StreetName | TheatreName | HomesName | Extract<PropName, 'noodle-cart' | 'soup-boiler' | 'stool' | 'folding-chair' | 'steamer' | 'payphone' | 'tea-cart' | 'scale' | 'bin'>;
+export type HandName = RuinName | PosterName | LaneName | StreetName | TheatreName | HomesName | Extract<PropName, 'noodle-cart' | 'soup-boiler' | 'stool' | 'folding-chair' | 'steamer' | 'payphone' | 'tea-cart' | 'scale' | 'bin'>;
 /** `deck`: the piece of ground it stands on may break away (mission 6): it is in a group of that name, which can be left out or fall */
-export interface Placed { name: HandName; at: V3; turn: number; small?: boolean; deck?: string }
+export interface Placed { name: HandName; at: V3; turn: number; small?: boolean; deck?: string; /** leaned forwards and to its left (degrees), where it fell */ lean?: readonly [number, number] }
 export const sizeOf = (name: HandName): readonly [number, number, number] => ((STREET as Record<string, { size: number[] }>)[name] ?? (THEATRE as Record<string, { size: number[] }>)[name] ?? (HOMES as Record<string, { size: number[] }>)[name] ?? (LANE_PROPS as Record<string, { size: readonly number[] }>)[name] ?? (POSTERS as Record<string, { size: readonly number[] }>)[name] ?? PROPS[name as PropName]).size as [number, number, number];
 /** things along a walkway that runs in x: which, at what x, on which side, how far in from that side's rail, turned off the view inwards (degrees), how high over the boards */
 const walk = (y: number, rails: readonly [number, number], list: readonly (readonly [HandName, number, 1 | -1, number, number?, number?])[]): Placed[] => list.map(([name, x, side, off, turn = 0, up]) => ({ name, at: [x, y + (up ?? 0), side > 0 ? rails[0] - off : rails[1] + off], turn: (side > 0 ? 180 : 0) + turn, small: up !== undefined || name === 'wood-stool' || name === 'folding-chair' || name === 'stool' }));
@@ -74,6 +75,8 @@ export const BY_HAND: Readonly<Record<string, readonly Placed[]>> = {
 };
 /** The theatre's side door, on the wall's stone base: the stair up to the rooms over it. Only the city's terrace has its steps (src/districts/red-door/shapes.ts, STOOP) */
 (BY_HAND as Record<string, readonly Placed[]>)['red-door-side'] = [{ name: 'house-door', at: spot(21.2, .02, .71), turn: IN, small: true }, { name: 'door-lamp', at: spot(22.02, .02, 2.55), turn: IN, small: true },
+  // the mask painter: masks to dry, crowns to mend, and the mirror for whoever tries one on (his awning and lamp: src/districts/red-door/shapes.ts, PAINTER)
+  { name: 'masks', at: spot(5.75, .34), turn: IN + 6 }, { name: 'make-up-mirror', at: spot(7.35, .42), turn: IN }, { name: 'crowns', at: spot(8.6, .36), turn: IN - 8 }, { name: 'red-stool', at: spot(7.75, 1.35), turn: 25, small: true },
   // torn masks on the stair head's two sides, one of them beside him where he comes up, and on the bare end of the theatre's wall
   { name: 'masks-column', at: spot(19.87, 8.62, .06), turn: IN + 90, small: true }, { name: 'masks-scraps', at: spot(17.33, 8.5, .7), turn: IN - 90, small: true }, { name: 'masks-wall', at: spot(3.55, .02, .95), turn: IN, small: true }];
 /** The same street after the Red Door has fallen (src/one/m3/fallen.ts): what stood on the landing at the top lies under the hill, one of the two guardians still looks out of it, and what
@@ -108,11 +111,11 @@ export const handSolids = (plan: string): (Turned & { yaw: number })[] => (plan 
 /** All of it, one mesh for each catalogue it comes from, and those once more for each deck that may fall; null for a street without a list */
 export async function handMesh(plan: string): Promise<THREE.Group | null> {
   const list = BY_HAND[plan]; if (!list) return null; const all = new THREE.Group();
-  const from = async (facts: object, open: () => Promise<unknown>): Promise<void> => {
+  const from = async (facts: object, open: () => Promise<unknown>, dirt?: number): Promise<void> => {
     const mine = list.filter((q) => q.name in facts); if (!mine.length) return; const props = await open() as Props<string>;
-    for (const deck of new Set(mine.map((q) => q.deck ?? ''))) { const g = new Green(); for (const q of mine) if ((q.deck ?? '') === deck) g.at(q.at, q.turn, () => { props.put(g, q.name); }); const m = props.mesh(g); m.name = 'ByHand'; if (deck) { const own = new THREE.Group(); own.name = `on ${deck}`; own.add(m); all.add(own); } else all.add(m); }
+    for (const deck of new Set(mine.map((q) => q.deck ?? ''))) { const g = new Green(); for (const q of mine) if ((q.deck ?? '') === deck) g.at(q.at, q.turn, () => { props.put(g, q.name, dirt === undefined ? undefined : { dirt }); }, q.lean && new THREE.Quaternion().setFromEuler(new THREE.Euler(q.lean[0] * Math.PI / 180, 0, q.lean[1] * Math.PI / 180))); const m = props.mesh(g); m.name = 'ByHand'; if (deck) { const own = new THREE.Group(); own.name = `on ${deck}`; own.add(m); all.add(own); } else all.add(m); }
   };
-  await Promise.all([from(STREET, openStreet), from(THEATRE, openTheatre), from(HOMES, openHomes), from(LANE_PROPS, openLane), from(POSTERS, openPosters), from(PROPS, openProps)]); return all;
+  await Promise.all([from(STREET, openStreet), from(THEATRE, openTheatre), from(HOMES, openHomes), from(LANE_PROPS, openLane), from(POSTERS, openPosters), from(PROPS, openProps), from(RUIN, openRuin, 0.3)]); return all;
 }
 /** The same for whoever can't wait */
 export function byHand(plan: string): THREE.Group { const g = new THREE.Group(); g.name = 'ByHand'; void handMesh(plan).then((m) => { if (m) g.add(m); }); return g; }

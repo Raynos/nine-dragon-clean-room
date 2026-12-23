@@ -31,8 +31,8 @@ const till = (x: number): number => CUTS.find((c) => x > c.x0 && x < c.x1)?.z ??
 const LANE_WAY = 2.9, wallAt = (z: number): number => -19.05 + (Math.min(4.57, Math.max(-9.39, z)) - 4.57) * (-3.05 / 13.96);
 const room = (x: number, z: number): number => { const side = x - wallAt(z) - LANE_WAY, back = z - (-8.2 + (x + 10.2) * 0.2045), from = x + 9.5; return Math.min(side, from < 0 || back < 0 ? Math.max(from, back) : Math.hypot(from, back)); };
 const heapTop = (x: number, z: number): number | null => { const h = whole(x, z), free = room(x, z); return h === null || free < 0 ? null : Math.min(h, sloped(free)); };
-/** the treads up it, and two places where boards lie level: on the slope, and on the top */
-const TREADS = { x: 13.5, from: 16, to: 0, wide: 1.5 } as const, BOARDS = [{ x: 9, z: 9.8, y: 5.35, wide: 2.6, deep: 1.7 }, { x: 3, z: -2.5, y: 10.05, wide: 3.2, deep: 2.2 }] as const;
+/** the treads up it, and the places where boards lie level: on the slope, on the top, and behind that */
+const TREADS = { x: 13.5, from: 16, to: 0, wide: 1.5 } as const, BOARDS = [{ x: 9, z: 9.8, y: 5.35, wide: 2.6, deep: 1.7 }, { x: 3, z: -2.5, y: 10.05, wide: 3.2, deep: 2.2 }, /* whoever digs up there has his own: the lens goes round the middle one, 4 m behind the hero */ { x: -0.9, z: -5.6, y: 9.7, wide: 1.7, deep: 1.4 }] as const;
 const LANTERNS = [[4.6, 15.05], [-3.4, 13.05], [-11.2, 12.05], [12.4, 10.6], [12.4, 4.6], [-15, 10.1], [-16.9, 6.2], [-15.6, -0.4], [-14.2, -6.8]] as const;
 
 const spotOf = (x: number, z: number): { x: number; z: number } => { const [a, , b] = spot(x + 11, z - 7.01); return { x: a, z: b }; };
@@ -52,8 +52,9 @@ const top = BOARDS[1].y, low = BOARDS[0].y;
 export const searchers: People = {
   // (kept free for mission 7: x 16.5, z 14.2; a line of people from x 14 to 19.5 at z 18; a screen at x 19.6, z 15.5)
   stands: [
-    { id: 'digs-top', at: vec(2.2, top, -2.9), facing: IN, does: 'sack', voice: 'porter', dry: true },
-    { id: 'calls-top', at: vec(3.9, top, -2), facing: OUT + 0.5, does: 'point', voice: 'shop', dry: true },
+    // (nobody and no lamp within 4.5 m of the top's middle: they hid him from the lens)
+    { id: 'digs-top', at: vec(BOARDS[2].x, BOARDS[2].y, BOARDS[2].z), facing: NORTH + Math.PI, does: 'sack', voice: 'porter', dry: true },
+    { id: 'calls-top', at: vec(12.2, 0, 17.3), facing: IN + 0.5, does: 'point', voice: 'shop', dry: true },
     { id: 'digs-low', at: vec(8.4, low, 9.5), facing: IN, does: 'crate', voice: 'tiles', dry: true },
     { id: 'listens', at: vec(9.7, low, 10), facing: NORTH + 0.4, does: 'listen', voice: 'bun', dry: true },
     { id: 'foreman', at: vec(15.4, 0, 16.2), facing: IN - 0.5, does: 'point', voice: 'porter', dry: true },
@@ -96,7 +97,7 @@ function sheet(s: Shape, x: number, z: number, w: number, d: number, yaw: number
 
 /** The light they dig by, and lanterns along the cleared way and on the treads. By itself, because the dust wants to know them where nothing of the heap is drawn (the page: that is done in a worker) */
 function lights(s: Shape): void {
-  workLamp(s, 11.9, 0, 16.2, 150, [9.4, 6.9, 12.4]); workLamp(s, BOARDS[1].x + 1.2, top, BOARDS[1].z + 0.6, 200, [2, top + 2.6, -4]); s.lamp({ at: [-9, 7.6, 9], colour: [1, 0.72, 0.46], power: 34, reach: 13, kind: 'lamp' });
+  workLamp(s, 11.9, 0, 16.2, 150, [9.4, 6.9, 12.4]); workLamp(s, BOARDS[2].x - 0.6, BOARDS[2].y, BOARDS[2].z - 0.45, 238, [2, top + 2.6, -4]); s.lamp({ at: [-9, 7.6, 9], colour: [1, 0.72, 0.46], power: 34, reach: 13, kind: 'lamp' });
   for (const [x, z] of LANTERNS) {
     const h = z > till(x) || room(x, z) < 0 ? 0 : heapTop(x, z) ?? 0, y = h < 0.2 ? 0 : h + 0.12;
     s.tube([[x, y, z], [x, y + 0.3, z]], 0.09, LIT, 8, true); s.tube([[x, y + 0.3, z], [x, y + 0.36, z]], 0.11, IRON, 8, true); s.lamp({ at: [x, y + 0.75, z], colour: [1, 0.6, 0.3], power: 13, reach: 6, kind: 'lamp' });

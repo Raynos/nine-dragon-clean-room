@@ -65,7 +65,7 @@ interface Opening { /** somebody stands at it: how far to the side, 0 to 1 */ wh
 interface Upper { storeys: { y: number; tall: number; holes: Opening[]; rooms: { x0: number; x1: number; y0: number; y1: number; out: number; paint: Paint; holes: Opening[] }[] }[]; paint: Paint; lower: Paint }
 /** The floors over the shops: which windows, which rooms hung on the front, and what people have put outside. */
 function upper(h: House, hung: Hung[]): Upper {
-  const r = dice(h.seed + 5), skin = pick(r, WALLS), tone = 1.1 + r() * .4, tint = skin[1].map((c) => c * tone) as unknown as RGB, paint: Paint = { scan: skin[0], tint, wet: .85, grime: .75 }, below = pick(r, LOWER), n = Math.max(1, Math.round(h.wide / 2.3)), step = h.wide / n, frame = pick(r, FRAMES), out: Upper = { storeys: [], paint, lower: { scan: below[0], tint: below[1], wet: .8, grime: .9 } };
+  const r = dice(h.seed + 5), skin = pick(r, WALLS), tone = 1.1 + r() * .4, tint = skin[1].map((c) => c * tone) as unknown as RGB, paint: Paint = { scan: skin[0], tint, wet: .85, grime: .75 }, below = pick(r, LOWER), n = Math.max(1, Math.round(h.wide / 2.3)), step = h.wide / n, frame = pick(r, FRAMES), out: Upper = { storeys: [], paint, lower: { scan: h.front.base?.scan ?? below[0], tint: h.front.base?.tint ?? below[1], wet: .8, grime: .9 } };
   // (over a narrow way the houses may come close to each other, but daylight and a washing line must still find through)
   const most = Math.max(0, Math.min(1.25, h.over / 2 - 1)); let one = h.seed * 13;
   const put = (part: PartName, x: number, y: number, z: number, o: Partial<Ask> = {}): void => { hung.push({ part, at: from(h, x, y, z), turn: h.turn, ask: { seed: ++one, ...o } }); };

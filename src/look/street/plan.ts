@@ -59,6 +59,8 @@ export interface Front {
   doors: readonly FrontDoor[];
   /** what the ground floor is. Left out: shops wherever there is room between the doors */
   ground?: 'shops' | 'homes' | 'blank';
+  /** what its ground floor's wall is made of, and its colour. Left out: whatever the seed says */
+  base?: { scan: string; tint: readonly [number, number, number] };
   /** what its shops sell, from left to right. Left out: whatever the seed says */
   sells?: readonly Trade[];
 }

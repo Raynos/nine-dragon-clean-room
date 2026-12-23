@@ -17,6 +17,7 @@ import type { Shapes } from '../../zone/city/shapes';
 import { again } from '../kitchen-line/again';
 import bodies from './bodies.json';
 import { card } from './card';
+import { strewn } from './strewn';
 import { fallen } from './fallen';
 import lit from './lit.json';
 import { LANE_PLAN, ROOF_BRIDGE, SOUTH_STEPS } from './plans';
@@ -32,7 +33,10 @@ export const MORE: readonly StreetPlan[] = [LANE_PLAN, ROOF_BRIDGE, SOUTH_STEPS]
 /** the same without the theatre: whoever has finished mission 6 finds the heap there (fallen.ts). An id of its own, so that nothing set by hand before the theatre comes with it */
 const BARE = new Set(['15.299', 'the front goes on', 'the gap beside it']), FALLEN_PLAN: StreetPlan = { ...TERRACE_PLAN, id: '15.s90-fallen', fronts: TERRACE_PLAN.fronts.filter((f) => !BARE.has(f.id!)).map((f) => (f.id === 'kerb 1' ? /* what stands by a rail goes by its name (edges.ts): a heap of fruit by the old one, a pot by this */ { ...f, id: 'kerb 1, now' } : f)) };
 /** the stool of the old woman who waits there (people.ts) */
-(BY_HAND as Record<string, readonly Placed[]>)[FALLEN_PLAN.id] = [{ name: 'red-stool', at: spot(29.1, 6.89), turn: 20, small: true }];
+(BY_HAND as Record<string, readonly Placed[]>)[FALLEN_PLAN.id] = [{ name: 'red-stool', at: spot(29.1, 6.89), turn: 20, small: true },
+  // and what is left of the theatre, on the heap: x and z in its own frame, how high, turned and leaned
+  ...([['fallen-curtain', 11, 3.74, 11.6, 6, 41, -14], ['broken-seats', 15.3, 1.24, 13.4, 14, 34, -12], ['broken-seats', 10.4, 7.74, 4.2, -30, 26, -1], ['crushed-lantern', 11.9, 1.85, 13.6, 25, 41, 2], ['lost-mask', 15.1, 3.9, 9.6, -14, 29, -32], ['split-mask', 11.8, 7.92, 3.4, 20, 26, -21],
+    ['costume-chest', 11.2, 6.72, 7.2, 25, 12, 16], ['drum', 15.2, 5.36, 5.4, 40, 34, -20], ['red-stool', 15.4, 1.62, 11.6, -50, -98, 0], ['spotlight', 6.4, 3.8, 11.4, 30, -52, 24], ['pipa', 5.6, 9.36, -1.4, -30, -62, 20]] as const).map(([name, x, up, z, turn, fore, side]): Placed => ({ name, at: spot(x + 11, z - 7.01, up), turn: ALONG.turn + turn, lean: [fore, side], small: true }))];
 
 /** The walls that look into the two gaps beside the theatre and that no street runs along: from left to right as whoever stands before them sees them, metres
  *  along the theatre's wall and out from it; from which height to which over the terrace. As deep as one looks in, and along the passage to the lane as far as it goes */
@@ -56,6 +60,12 @@ const LINK = [[-15.4, -9.4, -2.4, 5.55, -.3, .005], [-15.2, -9.4, 5.02, 5.52, 0,
 const PIERS = [[26.92, 28.44], [29.46, 30.04], [31.96, 32.54]] as const, PIER: Paint = { scan: 'concrete-stained', tint: [.6, .52, .45], wet: .4, grime: .9 };
 const SHEETS: readonly Paint[] = [{ scan: 'roof-tin', tint: [.75, .4, .3], grime: .8, wet: .4 }, { scan: 'wood-planks', tint: [.75, .6, .45], grime: .8, wet: .4 }, { scan: 'metal-sheet', tint: [.5, .62, .6], grime: .9, wet: .4 }, { scan: 'roof-tin', tint: [.6, .62, .6], grime: .9, wet: .4 }, { scan: 'wood-planks', tint: [.55, .5, .45], grime: .9, wet: .4 }];
 const GLOWS = [[1, .5, .18], [1, .62, .3], [.55, .8, 1], [1, .38, .14]] as const, DIM: Paint = { scan: 'plain', tint: [.03, .034, .04], wet: .6 };
+/** the mask painter's awning at the theatre's bare wall: its middle, how high its upper edge; and his one lamp under it */
+const PAINTER = { s: 7.1, high: 2.85, lamp: [7.05, 2.12, .62] } as const;
+const stall = (b: Block): void => {
+  b.draw('awning', spot(PAINTER.s, .06, PAINTER.high), ALONG.turn, { seed: 12, wide: 3.6, reach: 1.45, cloth: 'teal' }); const [s, up, q] = PAINTER.lamp, w = b.walls;
+  w.at(spot(0, 0), ALONG.turn, () => { w.tube([[s, up + .5, .04], [s, up + .56, q * .6], [s, up + .3, q], [s, up + .14, q]], .014, IRON, 5); w.tube([[s, up, q], [s, up + .14, q]], .15, SHADE, 10, true); w.tube([[s, up - .06, q], [s, up + .02, q]], .045, { scan: 'plain', tint: [1, .76, .46], glow: .9 }, 8, true); w.lamp({ at: [s, up - .14, q + .05], colour: [1, .74, .46], power: 30, reach: 5, kind: 'lamp' }); });
+};
 const own = (b: Block, down: boolean): void => {
   const w = b.walls, on = (s: number, q: number, up: number): V3 => { const [x, y, z] = spot(s, q, up); return [x, y, z]; };
   for (const [k, [s0, s1, q0, q1]] of [...FLOORS, STRIP].entries()) { const up = k < FLOORS.length ? .02 : .008; w.quad(on(s0, q1, up), on(s1, q1, up), on(s1, q0, up), on(s0, q0, up), SLABS, { uv: [[s0, -q1], [s1, -q1], [s1, -q0], [s0, -q0]] }); }
@@ -138,7 +148,7 @@ export const lies = (): boolean => settledBy().includes(card.after!.mission);
 export const planNow = (): StreetPlan => (lies() ? FALLEN_PLAN : TERRACE_PLAN);
 export const shapes: Shapes = () => {
   const down = lies() ? fallen() : null, plan = planNow(); let b!: Block;
-  const theatre = down ? null : theatreOf(plan, { leaves: 'new' }), { look, lamps, prints, solids } = streetShapes(plan, (block) => { b = block; theatre?.(block); own(block, !!down); lowRoof(block); if (!down) beams(block); if (down) down.draw(block); else stairhead(block); });
+  const theatre = down ? null : theatreOf(plan, { leaves: 'new' }), { look, lamps, prints, solids } = streetShapes(plan, (block) => { b = block; theatre?.(block); own(block, !!down); lowRoof(block); if (!down) beams(block); if (down) { down.draw(block); strewn(block.walls); } else { stairhead(block); stall(block); } });
   for (const [f, rows] of down ? [[HILL, 7], [LANE_ROCK, 3]] as const : [[LANE_ROCK, 3]] as const) { rockface(look.rock, f); look.lens = [...(look.lens ?? []), ...rockLens(f, rows).map((q) => ({ ...q, yaw: 2 * Math.atan2(q.rot.y, q.rot.w) }))]; }
   if (!down) prints.push(...headSigns());
   for (const more of MORE) {
@@ -146,6 +156,6 @@ export const shapes: Shapes = () => {
     hangByHand(more.id, b); solids.push(...walls.map((q) => ({ ...q, yaw: q.rot ? 2 * Math.atan2(q.rot.y, q.rot.w) : 0 })), ...handSolids(more.id));
   }
   // (the houses, floors and rails are the city's: only what stands on the ground is added)
-  const stands = [plan, ...MORE].flatMap((p) => handSolids(p.id)).map((q): Solid => ({ x: q.x, y: q.y, z: q.z, hx: q.hx, hy: q.hy, hz: q.hz, rot: { x: 0, y: Math.sin(q.yaw / 2), z: 0, w: Math.cos(q.yaw / 2) }, tone: 'wall' }));
+  const stands = [...[plan, ...MORE].map((p) => p.id), ...(down ? [] : ['red-door-side'])].flatMap(handSolids).map((q): Solid => ({ x: q.x, y: q.y, z: q.z, hx: q.hx, hy: q.hy, hz: q.hz, rot: { x: 0, y: Math.sin(q.yaw / 2), z: 0, w: Math.cos(q.yaw / 2) }, tone: 'wall' }));
   return { look, lamps: down ? lamps : pools(lamps), prints, solids, ground: { solids: [...stands, ...roofSolids(), ...link(), ...well(), ...kerbs(), ...guards(plan), ...(down ? down.solids : [headSolid(), rail(), ...stoop()])] } };
 };

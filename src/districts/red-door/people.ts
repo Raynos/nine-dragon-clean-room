@@ -12,11 +12,13 @@ const before: People = {
     { id: 'cook', at: at(10.4, 7.72), facing: IN, does: 'pot', role: 'vendor', voice: 'bun' }, // (in the rain too, under his canvas: he sells there)
     { id: 'eats', at: at(9.9, 5.75), facing: OUT, does: 'eat', role: 'sitter', voice: 'porter', seat: 0.45, dry: true },
     { id: 'eats-too', at: at(10.8, 5.6), facing: OUT - 0.4, does: 'bowl', role: 'sitter', voice: 'tiles', seat: 0.45, dry: true, hours: [17, 2] },
+    // the mask painter by his mirror, looking at what dries
+    { id: 'painter', at: at(6.55, 1.1), facing: NORTH - 0.4, does: 'wash', role: 'vendor', voice: 'tiles' },
     // they wait for the door, an hour before it opens
     { id: 'early', at: at(13.6, 2.7), facing: OUT + 0.4, does: 'fold', voice: 'granny', hours: [17, 1] },
     { id: 'friends', at: at(18.9, 3.4), facing: SOUTH + 0.2, does: 'talk', voice: 'shop', hours: [18, 1] },
     { id: 'friends-too', at: at(19.9, 3.7), facing: NORTH - 0.1, does: 'listen', voice: 'bun', hours: [18, 1] },
-    { id: 'ticket', at: at(20, 1.8), facing: IN, does: 'bag', role: 'customer', voice: 'skewer', hours: [16, 0] },
+    { id: 'ticket', at: at(18.6, 1.7), facing: IN, does: 'bag', role: 'customer', voice: 'skewer', hours: [16, 0] },
     // at the railing, with the whole gorge before them
     { id: 'looks-out', at: at(25.3, 10.9), facing: OUT, does: 'over', voice: 'porter' },
     { id: 'rings', at: at(27, 10.6), facing: OUT - 0.5, does: 'phone', voice: 'tiles', dry: true, hours: [15, 3] },
