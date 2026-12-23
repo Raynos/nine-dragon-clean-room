@@ -6,7 +6,7 @@ import type { Ground } from '../../zone/grounds';
 import { card } from './card';
 import { BEND, mark } from './where';
 
-const man = (id: string, m: number, by: number): DenFoe => { const { at, facing } = mark(m, by, 180); return { kind: 'cleaver_boy', own: OWN[id], at, facing }; }, /* (their ground begins more than 7 m past the water carrier's, or the two gangs would take turns: grounds.ts, TURNS) */ a = mark(BEND + 38.5, 0, 0).at, b = mark(BEND + 63, 0, 0).at;
+const man = (id: string, m: number, by: number): DenFoe => { const { at, facing } = mark(m, by, 180); return { kind: 'cleaver_boy', own: OWN[id], at, facing }; }, a = mark(BEND + 36, 0, 0).at, b = mark(BEND + 63, 0, 0).at;
 /** the two under the wire: from here, so far west and back; they stay off the place where he gets up (8) and off the tea (BEND - 4.4) */
 const BEAT = { from: 20, to: BEND - 10 } as const, from = mark(BEAT.from, 0, 0).at, to = mark(BEAT.to, 0, 0).at;
 /** The water carrier: who wants to drink on the deck pays him. He stands past the bend, 16 m from the glass there */
