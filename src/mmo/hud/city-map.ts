@@ -2,7 +2,7 @@
 // all of them, so that he sees what lies over him and under him. The floor he points at opens; the others are strips on a phone. What stands
 // where is data: src/districts/<id>/chart.json, one for each district (tools/zone/charts.py works the outlines out). Who is open, where he is and
 // where the story goes on is written on the board by src/zone/open/city-chart.ts.
-import { metAt } from '../../zone/reach';
+import { bites, metAt } from '../../zone/reach';
 import type { City, Mark, Mmo } from '../state';
 import type { Paper } from './chart';
 import { crown } from './crown';
@@ -29,11 +29,11 @@ export const levelsOf = (id: string, done: (quest: string) => boolean): XZ | nul
 /** even its weakest are more than 3 levels above him, by what stands on the map */
 export const farAbove = (levels: readonly number[] | null | undefined, his: number): boolean => !!levels && threat(levels[0]!, his) === 'deadly';
 /** What he is told of such a district. `far`: its gangs keep their levels, so it is red, `above`: they would, but are held to a few above him as long as the story doesn't reach there (zone/reach.ts), red too, as a foe's own level is (target.ts, `threat`), and he may go there all the same.
- *  `meets`: they come down to his (zone/grounds.ts), so it is no warning. Null: nothing, also where only a way through is open and no gang stands */
-export const foesOf = (id: string, done: (quest: string) => boolean, his: number): Foes | null => { const s = SHEETS[id], levels = levelsOf(id, done); return !s || !levels || !farAbove(levels, his) ? null : s.fixed ? (metAt(levels[0], his) < levels[0] ? 'above' : 'far') : s.part && !done(s.part.until) ? null : 'meets'; };
-export type Foes = 'far' | 'above' | 'meets';
+ *  `bites`: they come down to one above his, `meets`: to his own (zone/reach.ts), so it is no warning. Null: nothing, also where only a way through is open and no gang stands */
+export const foesOf = (id: string, done: (quest: string) => boolean, his: number): Foes | null => { const s = SHEETS[id], levels = levelsOf(id, done); return !s || !levels || !(farAbove(levels, his) || (!s.fixed && bites(levels[0], his))) ? null : s.fixed ? (metAt(levels[0], his) < levels[0] ? 'above' : 'far') : s.part && !done(s.part.until) ? null : bites(levels[0], his) ? 'bites' : 'meets'; };
+export type Foes = 'far' | 'above' | 'bites' | 'meets';
 /** is that a warning? */ export const warns = (is: Foes | null | undefined): boolean => is === 'far' || is === 'above';
-export const SAYS: Readonly<Record<Foes, string>> = { far: 'Far above your level', above: 'Above your level', meets: 'Gangs matched to your level' };
+export const SAYS: Readonly<Record<Foes, string>> = { far: 'Far above your level', above: 'Above your level', bites: 'Gangs a level above you', meets: 'Gangs matched to your level' };
 export const middle = (s: Sheet): { x: number; z: number } => { const ring = s.outline[0] ?? [[0, 0]], xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]); return { x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2 }; };
 /** the floor of the map for whoever stands at that height, over the start square */
 export const floorAt = (up: number): number => (up > 16 ? 0 : up > -14 ? 1 : up > -165 ? 2 : 3);
@@ -144,7 +144,7 @@ export class CityMap {
   private fill(): void {
     const id = this.at, s = SHEETS[id]!, { open, goal, him, stops, go, not } = this.city, free = open.includes(id), mine = stops.filter((t) => t.district === id && t.found), lost = stops.filter((t) => t.district === id && !t.found), part = this.part(id), area = this.mmo.area, bosses = this.bosses.filter((m) => m.district === id);
     const is = JSON.stringify([id, this.mmo.level, free, goal, him?.district, mine, lost, not, area?.found, bosses.map((b) => [b.name, b.level, b.done, b.pale])]); if (is === this.cardIs) return; this.cardIs = is;
-    this.card.replaceChildren(h('strong', '', s.name), h('span', '', `${FLOORS[s.floor]![0]}, `, h('b', warns(this.foes(id)) ? 'above' : '', `level ${this.levels(id)}`)), ...((is) => (is && warns(is) ? [h('p', 'above', SAYS[is])] : is && free ? [h('p', 'dim', SAYS.meets)] : []))(this.foes(id)),
+    this.card.replaceChildren(h('strong', '', s.name), h('span', '', `${FLOORS[s.floor]![0]}, `, h('b', warns(this.foes(id)) ? 'above' : '', `level ${this.levels(id)}`)), ...((is) => (is && warns(is) ? [h('p', 'above', SAYS[is])] : is && free ? [h('p', 'dim', SAYS[is])] : []))(this.foes(id)),
       ...(him?.district === id ? [h('p', 'him', 'You are here')] : []), ...(goal?.district === id ? [h('p', 'goal', `Main quest: ${goal.name}`)] : []), ...(free ? part ? [h('p', 'dim', part)] : [] : [h('p', 'dim', 'Still closed')]),
       ...lost.map((t) => h('p', 'dim', t.far !== undefined ? `Travel post ${t.name}: walk up to it, ${t.far} m from you` : `Travel post ${t.name}: walk there once, then you can travel to it`)), ...(not && mine.some((t) => t.train && !t.here) ? [h('p', 'dim', 'By train from any stop you have found')] : []),
       ...bosses.map((b) => h('p', b.done || b.pale ? 'dim' : 'boss', tellsBoss(b))),

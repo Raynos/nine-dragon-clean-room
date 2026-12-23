@@ -49,7 +49,7 @@ describe('the street once its mission is over', () => {
     const had = visit.earner.total; for (const f of [...camp()]) falls(f); run(1.5);
     expect(notes.filter((n) => n.type === 'task').map((n) => [n.name, n.what])).toEqual([['Two', 'new'], ['Two', 'done'], ['More', 'new']]); expect(notes.some((n) => n.type === 'xp' && n.from === 'Contract: Two')).toBe(true);
     expect(visit.earner.total - had).toBeGreaterThan(2 * 20); expect(haul.free).toBe(true); expect(mmo.marks[0].back).toBeGreaterThan(15);
-    r.look.yaw = 0; run(30); expect(camp().length, 'he looks at the place').toBe(0); expect(mmo.tasks[0].lines[1].text, 'and is told so').toBe('They wait until you move on'); expect(mmo.marks.some((m) => m.id === 'g.camp')).toBe(false);
+    r.look.yaw = 0; run(25); expect(camp().length, 'he looks at the place').toBe(0); expect(mmo.tasks[0].lines[1].text, 'and is told so').toBe('They wait until you move on'); expect(mmo.marks.some((m) => m.id === 'g.camp')).toBe(false);
     r.look.yaw = Math.PI; run(1); expect(camp().map((f) => f.kind.id), 'behind his back, and others').toEqual(['cleaver', 'cleaver']); expect(mmo.marks[0].back).toBeUndefined();
   });
   it('does not wait for a man who gave up and still stands there: he goes once nobody looks, and the next ones come when it says so', async () => {
@@ -168,6 +168,15 @@ describe('the street once its mission is over', () => {
     r.hero.pos.z += 6; expect(n(1), 'farther off, and still in the picture').toBe(0); r.look.yaw = Math.PI; expect(n(1), 'he has looked away').toBe(2);
     expect(await come(true, 0).then(async (x) => { expect(x.n(1)).toBe(0); x.r.hero.pos.z += 20; return x.n(1); }), 'far enough off, though he looks').toBe(2);
     expect(await come(true, Math.PI, 4).then((x) => x.n(1)), 'behind him').toBe(2); expect(await come(true, Math.PI, -4).then((x) => x.n(1)), 'behind him, and too near').toBe(0); expect(await come(true, 0, 25).then((x) => x.n(1)), 'far off').toBe(2); expect(await come(false, 0).then((x) => x.n(1)), 'on a journey').toBe(2);
+  });
+  it('does not wait for ever until he looks away: after some 10 s they come in from the edge, on their feet', async () => {
+    for (const early of [false, true]) {
+      const visit = new Visit(new City(null), null), r = await ring({ level: 3 }), here = { ...r.hero.pos }; Object.assign(visit.earner.person, { level: 3, told: 3 }); r.look.yaw = 0; r.hero.pos.z += early ? 6 : 16;
+      const haul = new Haul(visit, visit.quests.book.get('m1')!), g = new Grounds({ ...at(here), rares: [], jobs: [] }, r.fight, visit, haul, new Mmo(), () => {}, early), men = (): readonly Foe[] => r.fight.dens.of('g.camp'), n = (secs: number): number => { r.run(secs, () => { visit.city.tick(1 / 60); g.tick(1 / 60); return false; }); return men().length; };
+      if (!early) { expect(n(1), 'the first time they stand there').toBe(2); r.fighter.hp = r.fighter.maxHp; for (const f of [...men()]) f.hit({ amount: 99999, poise: 0, knock: 0, heavy: true, dx: 0, dz: -1 } as never); r.run(21, () => { visit.city.tick(1 / 60); g.tick(1 / 60); return false; }); }
+      expect(n(7), `${early ? 'he walked in upon them' : 'beaten'}, and he looks`).toBe(0); let came = 0; const from: number[] = []; r.run(14, () => { visit.city.tick(1 / 60); g.tick(1 / 60); if (!came && men().length) { came = 1; from.push(...men().map((f) => Math.hypot(f.pos.x - here.x, f.pos.z - here.z + 9))); } return !!came; });
+      expect(came, `${early ? 'he walked in upon them' : 'beaten'}: they come all the same`).toBe(1); expect(Math.max(...from), 'and not at their posts').toBeGreaterThan(1.6);
+    }
   });
   it('leaves one plain man of a gang at home for whoever comes so early that it is held down for him, never the strong one', async () => {
     const men = async (level: number, of: number): Promise<{ n: number; elite: boolean }> => {

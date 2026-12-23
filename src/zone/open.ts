@@ -58,8 +58,8 @@ export interface Zone extends Base {
 export interface Running { /** once a tick of the game, not under a menu */ tick?(dt: number): void; /** once a picture */ draw?(dt: number): void; /** his own lens a little otherwise, while nothing is played (Playing.shot) */ readonly shot?: Playing['shot']; /** he leaves the place: what it put into the scene goes */ end?(): void }
 export interface Part { id: string; /** left out: everywhere */ places?: readonly string[]; /** It also runs for a district he is not in, once something of that one is near him (city/beside.ts): for what lies at a place and is his who stands there. Such a part keeps nothing that there is but one of, or asks `Zone.beside` */ beside?: true; begin(o: Zone): Running | void | Promise<Running | void> }
 
-/** who has gone on for so long (s) without a leap of so far (m) in one tick has come on foot */
-const FOOT = { secs: 1.5, step: 2 } as const;
+/** who has gone so far (m) without a leap of so far (m) in one tick has come on foot. (By the time alone it was also he who stood still after a journey, until the district's files were there) */
+const FOOT = { walks: 3, step: 2 } as const;
 const files = import.meta.glob<{ default: Part | undefined }>('./open/*.ts');
 export const partsOf = async (): Promise<Part[]> => (await Promise.all(Object.entries(files).sort(([a], [b]) => a.localeCompare(b)).map(async ([path, get]) => {
   try { const { default: p } = await get(); if (p?.begin) return p; throw new Error('no part is its default export'); } catch (e) { console.warn(`the city goes on without ${path}:`, e); return null; }
@@ -89,14 +89,14 @@ export class Open {
    *  something is played, it waits: whoever he fights does not vanish at a border.
    *  `near`: districts that have something near him, whichever he is in. Of these only the parts run that say so (`Part.beside`), and they go on when he crosses over */
   enters(ground: Ground | null, near: readonly Ground[] = []): void { this.want = ground; this.near = near; }
-  /** so long he has been on his own feet (s): from one tick to the next he was never set down elsewhere */
+  /** so far he has gone on his own feet (m): from one tick to the next he was never set down elsewhere */
   private goes = 0; private was: Vec | null = null;
-  private feet(dt: number): void { const { x, y, z } = this.base.game.hero.pos; this.goes = this.was && this.far(this.was) < FOOT.step ? this.goes + dt : 0; this.was = { x, y, z }; }
+  private feet(): void { const { x, y, z } = this.base.game.hero.pos, by = this.was ? this.far(this.was) : Infinity; this.goes = by < FOOT.step ? this.goes + by : 0; this.was = { x, y, z }; }
   private crosses(): void {
     const { base, all, want } = this, next = this.near.filter((g) => g.id !== want?.id), ran = [want, ...next].map((g) => g?.id ?? '').join(); if (ran === this.ran || !this.calm) return;
     this.ran = ran; this.inner = want; this.next = next; this.changed = true;
     for (const one of all.filter((x) => !this.runs(x.part, x.of))) { try { one.run.end?.(); } catch (e) { console.warn(`${one.part.id} does not end:`, e); } one.out = true; one.run = {}; all.splice(all.indexOf(one), 1); }
-    for (const g of want ? [want, ...next] : next) void this.adds(Object.assign(Object.create(base) as Base, { inside: true, foot: this.goes > FOOT.secs, place: g.id, ground: g, game: within(base.game, g.id) }), g);
+    for (const g of want ? [want, ...next] : next) void this.adds(Object.assign(Object.create(base) as Base, { inside: true, foot: this.goes > FOOT.walks, place: g.id, ground: g, game: within(base.game, g.id) }), g);
   }
   private zone(one: One, base: Base): Zone {
     const own = {
@@ -135,7 +135,7 @@ export class Open {
   get playing(): Playing { return this.now?.p ?? this.walk; }
   skip(): void { this.now?.p.skip?.(); }
   tick(dt: number): void {
-    const { base: { mmo, visit }, now } = this; this.feet(dt); this.crosses(); visit.city.tick(dt); this.hand(dt);
+    const { base: { mmo, visit }, now } = this; this.feet(); this.crosses(); visit.city.tick(dt); this.hand(dt);
     visit.tick({ dt, level: visit.earner.person.level, calm: this.calm, near: (name, r = 2) => { const at = this.known.get(name); return !!at && this.far(at) <= Math.max(r, 1); }, beaten: (x) => visit.won.camps.includes(x), aboard: () => false }); this.each((r) => r.tick?.(dt));
     if (now) { let is: ReturnType<Playing['tick']>; try { is = now.p.tick(dt); } catch (e) { console.warn('what was played here broke:', e); is = 'lost'; } if (is !== 'on') { this.now = null; now.p.stop(); now.then?.(is); } }
     if (!this.changed) return; this.changed = false; mmo.marks = [...this.all.flatMap((o) => (/* (two counters of one name, here and next door, are two signs) */ o.of && o.of.id !== this.inner?.id ? o.marks.map((m) => ({ ...m, id: `${o.of!.id}/${m.id}` })) : o.marks)), ...mmo.marks.filter((m) => m.kind === 'loot')]; mmo.tasks = this.all.flatMap((o) => o.tasks);
