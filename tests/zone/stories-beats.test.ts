@@ -19,7 +19,7 @@ it('goes on at the beat that was kept, or at the earlier one that this names', (
 it('has the hands, the lens and the buttons of the beat that is on, and nobody has them while the next one is made', async () => {
   let ready = (_: Playing): void => undefined; const log: string[] = [], lens = { eye: { x: 1, y: 2, z: 3 }, look: { yaw: 0, pitch: 0 }, fov: 40 };
   const b = new Beats([beat('a', log, 1, {}, { hands: 'walk', lens: () => lens }), { id: 'b', start: () => new Promise<Playing>((r) => { ready = r; }) }]);
-  expect(b.playing.hands).toBe('walk'); expect(b.playing.lens?.(0)).toBe(lens); b.playing.tick(0); expect(b.playing.hands).toBe('none'); expect(b.playing.lens).toBeUndefined(); expect(b.playing.tick(0)).toBe('on');
+  expect(b.playing.hands).toBe('walk'); expect(b.playing.lens?.(0)).toBe(lens); b.playing.tick(0); expect(b.playing.hands).toBe('none'); expect(b.playing.lens?.(0) ?? null, 'his own look again').toBeNull(); expect(b.playing.tick(0)).toBe('on');
   ready({ tick: () => 'done', stop() {} }); await null; expect(b.playing.hands).toBe('all'); expect(b.playing.tick(0)).toBe('done');
 });
 it('ends one that comes only after he has gone, tells who has lost, and does not swallow a fault', async () => {
