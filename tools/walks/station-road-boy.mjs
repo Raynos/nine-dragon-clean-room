@@ -2,7 +2,6 @@
 // stays when the page is opened again. Then the same round outside the hall, as the boy goes, to see which way is quicker. Then he stands still and loses.
 export const save = 'after-mission-6', as = { level: 5, coins: 300 };
 // (the race is in the district's list for this walk, also before it is there for everybody)
-export const reads = [['src/districts/station-road/zone.ts', "import { finds } from './finds';", "import { finds } from './finds';\nimport { boy } from './luggage-boy';"], ['src/districts/station-road/zone.ts', "levels: [1, 3], finds,", "levels: [1, 3], finds, chases: [boy],"]];
 
 const ID = 'station-road-boy', START = [178.3, 250.3, 8.3], FACING = 0.55;
 const clock = (w) => w.p.evaluate((id) => { const d = document.querySelector('.dash:not([hidden])'); return { on: !!d, time: Number(d?.querySelector('b')?.textContent ?? NaN), line: d?.querySelector('p')?.textContent ?? '', best: window.one.visit.file.hero.get({ id: 'races' })?.best[id] ?? null }; }, ID);

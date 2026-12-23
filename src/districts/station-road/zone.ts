@@ -8,6 +8,7 @@ import { each, workOf, type Camp, type Ground, type Job, type Rare } from '../..
 import { card } from './card';
 import { finds } from './finds';
 import { byLuggage, LOOKS_OUT } from './luggage';
+import { boy } from './luggage-boy';
 import { people } from './people';
 import { on } from './things';
 
@@ -24,7 +25,7 @@ const WALK = at(11, 2.4);
 /** who stands there, by his name in people.ts */
 const by = (id: string) => people.stands.find((p) => p.id === id)!.at;
 export const zone: Ground = {
-  id: 'station-road', name: 'Station Road', levels: [1, 3], finds,
+  id: 'station-road', name: 'Station Road', levels: [1, 3], finds, chases: [boy],
   // (before the station and at the noodle cart nobody follows him)
   quiet: [card.spots.travel!.at, NOODLES],
   // he comes through the arch at night, and stands on its far side
