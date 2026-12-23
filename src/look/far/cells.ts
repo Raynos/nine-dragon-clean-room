@@ -7,15 +7,16 @@
 //
 // Dragon Gate Square in tiles of 32 m, 827,000 triangles: 712,000 from its start, 359,000 from 30 m off, 239,000 from 60 m, 169,000 from 90 m.
 import * as THREE from 'three/webgpu';
+import { bounded, boundsOf, type Bounds } from '../../draw/bounds';
 import type { Level, Many, Ordered } from './hand-over';
 
 export interface Attr { name: string; array: THREE.TypedArray; size: number; normalized: boolean }
-export interface Plain { attrs: Attr[]; index: Uint16Array | Uint32Array }
+export interface Plain { attrs: Attr[]; index: Uint16Array | Uint32Array; /** how far it reaches: worked out where there is time for it */ bounds?: Bounds }
 export interface Order extends Plain { id: number; many?: Many }
 export interface Answer { id: number; made?: Plain & { levels: Level[]; low: number[]; high: number[] }; wrong?: string }
 
-export const plain = (g: THREE.BufferGeometry): Plain => ({ attrs: Object.entries(g.attributes).map(([name, a]) => ({ name, array: a.array as THREE.TypedArray, size: a.itemSize, normalized: a.normalized })), index: g.index!.array as Uint32Array });
-export const drawn = ({ attrs, index }: Plain): THREE.BufferGeometry => { const g = new THREE.BufferGeometry(); for (const a of attrs) g.setAttribute(a.name, new THREE.BufferAttribute(a.array, a.size, a.normalized)); g.setIndex(new THREE.BufferAttribute(index, 1)); return g; };
+export const plain = (g: THREE.BufferGeometry): Plain => ({ attrs: Object.entries(g.attributes).map(([name, a]) => ({ name, array: a.array as THREE.TypedArray, size: a.itemSize, normalized: a.normalized })), index: g.index!.array as Uint32Array, ...(g.attributes.position?.array instanceof Float32Array && g.attributes.position.itemSize === 3 && { bounds: boundsOf(g.attributes.position.array) }) });
+export const drawn = ({ attrs, index, bounds }: Plain): THREE.BufferGeometry => { const g = new THREE.BufferGeometry(); for (const a of attrs) g.setAttribute(a.name, new THREE.BufferAttribute(a.array, a.size, a.normalized)); g.setIndex(new THREE.BufferAttribute(index, 1)); return bounds ? bounded(g, bounds) : g; };
 
 /** Says of each corner that it never gets thin. A material that thins needs this on all it draws, and pieces of one SharedMeshes must be alike */
 export function whole(g: THREE.BufferGeometry): THREE.BufferGeometry {
