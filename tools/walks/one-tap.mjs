@@ -16,9 +16,11 @@ const now = (w) => w.p.evaluate(() => {
 });
 const until = async (w, yes, secs) => { const end = Date.now() + secs * 1000; let s = await now(w); while (!yes(s) && Date.now() < end) { await w.wait(150); s = await now(w); } return s; };
 /** by keys along the way the game's own men would take: a fight may end in a side yard, with a house between him and the tap */
-const back = async (w, x, z) => { const way = await w.p.evaluate(([bx, by, bz]) => { const g = window.one.game; return g.fight.nav.path({ ...g.hero.pos }, { x: bx, y: by, z: bz })?.map((q) => [q.x, q.z]) ?? null; }, [x, Y, z]); for (const [i, q] of (way ?? [[x, z]]).entries()) if (i || !way) await w.e.walk(...q, 0.7, 4); };
+const back = async (w, x, z) => { const way = await w.p.evaluate(([bx, by, bz]) => { const g = window.one.game; return g.fight.nav.path({ ...g.hero.pos }, { x: bx, y: by, z: bz })?.map((q) => [q.x, q.z]) ?? null; }, [x, Y, z]); for (const q of way?.length ? way : [[x, z]]) await w.e.walk(...q, 0.7, 4); };
+/** who stands within 6 m of him, and what he does: somebody hurt him while nobody was awake */
+const near = (w) => w.p.evaluate(() => { const g = window.one.game, h = g.hero.pos; return JSON.stringify(g.fight.foes.filter((f) => f.alive && Math.hypot(f.pos.x - h.x, f.pos.z - h.z) < 6).map((f) => [f.id, f.kind.id, f.awake ? 'awake' : 'asleep', f.yielded ? 'yields' : '', f.act?.id ?? f.act?.tell ?? '', +Math.hypot(f.pos.x - h.x, f.pos.z - h.z).toFixed(1)])); });
 const text = (s) => JSON.stringify({ phase: s.phase, filled: +s.filled.toFixed(1), stage: s.stage, been: s.been, men: s.men, lock: s.lock?.k, who: s.who, shows: s.shows });
-const sign = async (w, secs = 170) => { const s = await until(w, (q) => q.phase === 'sign', secs); return w.check('the two queues stand there', s.phase === 'sign' && s.who >= 10 && s.event === 'one-tap', text(s)); };
+const sign = async (w, secs = 170) => { const s = await until(w, (q) => q.phase === 'sign' && q.who >= 10, secs); return w.check('the two queues stand there', s.phase === 'sign' && s.who >= 10 && s.event === 'one-tap', text(s)); };
 /* (its things are made beforehand in the graphics card, and the software one of GitHub's machines takes a minute for what a real one does in three seconds) */
 /** made new, as if it had never been: only the clock and the save's word are a script's */
 const anew = async (w) => { await w.p.evaluate(() => { const { big } = window.__e; delete big.kept['one-tap']; big.wait = 0; }); return sign(w); };
@@ -30,7 +32,7 @@ const opens = async (w) => {
 const holds = async (w, secs, idle = false) => {
   const end = Date.now() + secs * 1000; let s = await now(w), locks = 0;
   while (s.phase === 'runs' && Date.now() < end) {
-    if (s.lock?.k && !idle) { locks++; if (Math.hypot(s.x - TAP[0], s.z - TAP[1]) > 2) await back(w, ...on(-65.4, 35.8)); await w.e.free(); const v = await w.is(); if (v.use === 'Pull him off the tap') await w.key('KeyE'); else w.say('   no button at the tap', w.text(v)); await w.wait(200); }
+    if (s.lock?.k && !idle) { locks++; if (Math.hypot(s.x - TAP[0], s.z - TAP[1]) > 2) await back(w, ...on(-65.4, 35.8)); await w.e.free(); const v = await w.is(); if (v.use === 'Pull him off the tap') await w.key('KeyE'); else w.say('   no button at the tap', w.text(v), await near(w)); await w.wait(200); }
     else if (s.men) await w.e.fight(3); else if (Math.hypot(s.x - TX, s.z - TZ) > 3) { await back(w, TX, TZ); await w.e.free(); } else await w.wait(200);
     s = await now(w);
   }
