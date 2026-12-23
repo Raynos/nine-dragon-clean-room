@@ -14,7 +14,7 @@ export function comb(): THREE.Group {
     if (i && j) { const q = back * (along + 1) * (across + 1) + i * (across + 1) + j, o = q - across - 1; if (back) index.push(o - 1, o, q - 1, o, q, q - 1); else index.push(o - 1, q - 1, o, o, q - 1, q); }
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(place, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(where, 2)); geo.setIndex(index); geo.computeVertexNormals();
-  const m = new THREE.MeshPhysicalNodeMaterial({ metalness: .9, side: THREE.DoubleSide }), p = uv();
+  const m = new THREE.MeshPhysicalNodeMaterial({ metalness: .9, side: THREE.DoubleSide, name: 'head: comb' }), p = uv();
   // four scrolls down the leaf, each a spiral groove; dirt stays in the cuts
   const q = vec2(p.x.sub(.5).mul(1.1), p.y.mul(5).fract().sub(.5)), turn = atan(q.y, q.x), wave = length(q).mul(30).sub(turn.mul(2)), inside = smoothstep(.40, .33, abs(p.x.sub(.5))).mul(smoothstep(.02, .07, p.y)).mul(smoothstep(.98, .9, p.y));
   const cut = smoothstep(.15, .85, sin(wave)).mul(inside), lean = cos(wave).mul(inside);

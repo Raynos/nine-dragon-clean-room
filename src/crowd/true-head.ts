@@ -1,7 +1,6 @@
 // A finished head (src/faces, row L16i) on somebody in the crowd: the size made for a figure seen whole. Their own head and hair go; neck, head, lids and eyes
 // are read from the body, as faces/worn.ts does for the hero's.
 import * as THREE from 'three/webgpu';
-import { vec3 } from 'three/tsl';
 import { Person } from '../faces/person';
 import { goes } from '../faces/worn';
 import { staysOf } from '../town/clearing';
@@ -24,8 +23,7 @@ export class TrueHead {
     body.bare();
     const tone = TONE[name], own = body.tone;
     if (tone) {
-      const half = tone.map((c, k) => Math.sqrt(c * own[k])), skin = one.group.children.find((m) => (m as THREE.Mesh).isMesh) as THREE.Mesh, m = skin.material as THREE.MeshPhysicalNodeMaterial;
-      m.colorNode = (m.colorNode as unknown as { mul(v: unknown): THREE.Node }).mul(vec3(half[0] / tone[0], half[1] / tone[1], half[2] / tone[2])) as typeof m.colorNode;
+      const half = tone.map((c, k) => Math.sqrt(c * own[k])); one.face.tint.setRGB(half[0] / tone[0], half[1] / tone[1], half[2] / tone[2]);
       body.mottle(0.09, [0.94, 1.06, 1.12]);
     }
     body.group.add(one.group); this.follow(0); one.settle();

@@ -104,6 +104,10 @@
   "sun": 0.1,
   "tired": 0.35,
   "round": "collar",
-  "light": "lamp"
+  "light": "lamp",
+  "rest": {
+   "browDownLeft": 0.2,
+   "browDownRight": 0.2
+  }
  }
 }

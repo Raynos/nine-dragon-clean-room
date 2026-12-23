@@ -15,5 +15,5 @@ export function greyTone(c: readonly number[]): number[] {
 /** `open`: how much of the light from all round reaches it (a material's aoNode); black and brown hair stays as it is */
 export function greyHair(base: any, isHair: any): { colour: any; open: any } {
   const grey: any = smoothstep(0.06, 0.2, dot(base, vec3(0.2126, 0.7152, 0.0722))).mul(isHair);
-  return { colour: base.mul(mix(vec3(1), vec3(...WARM), grey)), open: grey.mul(-0.6).add(1) };
+  return { colour: base.mul(mix(vec3(1), vec3(...WARM), grey)), open: grey.mul(-0.42).add(1) };
 }
