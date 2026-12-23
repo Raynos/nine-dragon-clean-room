@@ -45,7 +45,8 @@ export const room: Beat = ({ game, fresh }) => {
   if (fresh) game.put('start'); game.light.reset(); const c = cast(game); c.lin.hide(false); c.ping.hide(false); c.lin.put(WHITE.lin.x, WHITE.lin.z, 0); c.ping.put(WHITE.nurse.x, WHITE.nurse.z, -Math.PI / 2); machine(game).breath = null; machine(game).dead = false;
   c.lin.looks = () => (flat(game.hero.pos, c.lin.pos) < 4.4 ? game.hero.pos : HIM); c.ping.looks = () => HIM; let talk: Playing | null = null;
   return {
-    get hands() { return talk ? 'none' as const : 'walk' as const; }, skip() { talk?.skip?.(); }, draw: (dt, k) => talk?.draw?.(dt, k), lens: (dt) => talk?.lens?.(dt) ?? null,
+    get hands() { return talk ? 'none' as const : 'walk' as const; }, skip() { talk?.skip?.(); }, draw: (dt, k) => talk?.draw?.(dt, k), // (from the door, over the room: with a wall at his back his own lens would turn aside and show him a bench)
+    lens: (dt) => talk?.lens?.(dt) ?? shot({ x: 1.9, y: 1.85, z: 4.75 }, { x: -0.15, y: 1.05, z: -0.4 }, 50, game.camera.aspect),
     tick(dt) { if (talk) return talk.tick(dt); if (game.hero.grounded && game.hero.pos.z < 2.1) talk = over(game, 'white-room'); return 'on'; }, stop() { talk?.stop(); c.lin.hide(true); },
   };
 };
