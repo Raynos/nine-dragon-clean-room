@@ -18,8 +18,8 @@ let there = false;
 const plays = (key, what) => async (w) => {
   if (!there) { if (!(await w.open())) return; there = true; }
   await w.p.evaluate((id) => { const s = window.one.visit.quests.save; for (let i = 1; i <= 18; i++) { if (!s.over.some((x) => x.id === `m${i}`)) s.over.push({ id: `m${i}`, how: 'done' }); delete s.on[`m${i}`]; } s.on.m19 = 'studio'; s.past.m19 = ['studio']; s.over = s.over.filter((x) => x.id !== id && !/^m(19|20)$/.test(x.id)); s.flags = s.flags.filter((f) => !f.startsWith(id)); for (const k of Object.keys(s.chose)) if (k.startsWith(`${id}.`)) delete s.chose[k]; delete s.on[id]; delete s.past[id]; }, ID);
-  await w.put([33, Y, 143.6], w.EAST, 1500); await w.p.evaluate(() => window.one.visit.keep()); await w.again('before the bridge'); const was = await now(w);
-  if (!(await goes(w, 'up to the gold jacket', [[40, 143.6], [46, 143.5]], .7))) return; let v = await hears(w, (q) => q.step === 'crowd' && !q.talk, 60); if (!w.check('Mr Tai is heard', v.step === 'crowd', said(v))) return;
+  await w.put([37, Y, 151], w.EAST, 1500); await w.p.evaluate(() => window.one.visit.keep()); await w.again('before the bridge'); const was = await now(w);
+  if (!(await goes(w, 'up to the gold jacket', [[42, 148], [45.6, 145], [46.4, 143.7]], .7))) return; let v = await hears(w, (q) => q.step === 'crowd' && !q.talk, 60); if (!w.check('Mr Tai is heard', v.step === 'crowd', said(v))) return;
   // through them: W, and E whenever something comes
   const did = {}; let walks = false; const w8 = async (on) => { if (on === walks) return; walks = on; await (on ? w.p.keyboard.down('KeyW') : w.p.keyboard.up('KeyW')); };
   for (let i = 0; i < 900 && v.step === 'crowd'; i++) {
@@ -29,7 +29,7 @@ const plays = (key, what) => async (w) => {
   if (!(await goes(w, 'to the rail by the stair', [[66.4, 144.4], [62.6, 145.4]], .5))) return; v = await hears(w, (q) => q.asks, 60); if (!w.check('they talk at the rail', v.asks, said(v))) return;
   for (let i = 0; i < 3 && !v.chose; i++) { await w.wait(700); await holds(w, key, 1.8); v = await until(w, (q) => !!q.chose, 3); } if (!w.check(`his answer is kept: ${what}`, v.chose === what && v.step === 'porch', said(v))) return;
   v = await until(w, (q) => !q.talk, 20); await w.wait(9000); if (!(await goes(w, 'down the nine steps', [[MID, 146.2], [MID, 149], [MID, 151.5], [62.2, 151.7]], .35))) return; w.check('he stands in the water below', (await now(w)).at[1] < Y - 1.2, said(await now(w)));
-  v = await until(w, (q) => q.use === 'Take her on your back', 25); if (!w.check('she can be taken', v.use === 'Take her on your back', said(v))) return; await w.key('KeyE'); await w.wait(2500); v = await now(w); w.check('she is on his back', v.back > 0, said(v));
+  v = await until(w, (q) => q.use === 'Take her on your back', 25); if (!w.check('she can be taken', v.use === 'Take her on your back', said(v))) return; await w.key('KeyE'); await w.wait(2500); v = await now(w); w.check('she is on his back', v.back > 0, said(v)); await w.wait(1500); { const s = await w.p.evaluate(() => { const out = {}; window.one.game.scene.traverse((o) => { if (/the wall gives way|a river on the street/.test(o.name)) out[o.name] = o.visible; }); return out; }); w.check('and the wall of the court gives way', s['the wall gives way'] === true, said(s)); }
   if (!(await goes(w, 'up again, and past the cart', [[MID, 151.5], [MID, 149], [MID, 146], [64, 143.6], [71, 143.2], [76, 143.2]], .5))) return; v = await until(w, (q) => q.done, 12); if (!w.check('she sits with the others on the porch', v.done && v.shown.includes('court-old-woman'), said(v))) return;
   await w.wait(4000); v = await now(w); w.check('it is paid', v.xp > was.xp && v.coins > was.coins, `${v.xp - was.xp} xp, ${v.coins - was.coins} coins`); await w.again(`on the porch (${what})`);
   // after the last mission
