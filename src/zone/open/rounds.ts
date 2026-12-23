@@ -29,8 +29,8 @@ function runs(o: Zone, r: RoundAt, shows: () => void): { offer(): Offer | null; 
         if (q.over) return (rest += dt) > REST ? 'done' : 'on'; if (blows) return off('You are in a fight. The round is off.');
         q.tick(dt); const p = game.hero.pos, near = q.before(p), does = q.hand(dt, game.hand.isHeld('interact'), near); if (does) button(near!, does); if (near === null && Math.min(...[0, r.heads - 1, r.heads >> 1].map((i) => { const h = headAt(r, i); return Math.hypot(h.x - p.x, h.z - p.z); })) > AWAY) return off('You have left the beam. The round is off.'); return 'on';
       },
-      get count() { return `${q.found} of ${r.finds}   ${secs(q.t)} s`; },
-      get prompt() { return q.over || q.before(game.hero.pos) === null ? null : { press: 'interact' as const, text: 'Tap it. Hold: this one is bad', hold: HOLDS, far: q.far }; },
+      get count() { return `Found ${q.found} of ${r.finds}, ${Math.floor(q.t)} s`; },
+      get prompt() { return q.over || q.before(game.hero.pos) === null ? null : { press: 'interact' as const, text: 'Mark it as bad. A press only taps it', hold: HOLDS, far: q.far }; },
       draw() { look.before(q.over ? null : q.before(game.hero.pos)); },
     };
     if (!o.plays(playing, (how) => { if (how === 'done') result(q); })) return; now = q; blows = 0; game.put({ at: r.start, facing: r.facing }); shows();
