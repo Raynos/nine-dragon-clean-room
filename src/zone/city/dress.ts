@@ -2,7 +2,7 @@
 // missions, by the kits' own light (src/look/light/air.ts): each of their materials carries it, so the plain city beyond keeps its own
 // (pages/city/day.ts). Sky, haze and the picture's film are the city's for both.
 //
-// Cost: the draws of a mission's place for each district that is in. One comes in at a time, a shape in each frame. The painted sheets
+// Cost: the draws of a mission's place for each district that is in. One comes in at a time, the nearest before the lens first, a shape in each frame. The painted sheets
 // (awnings, cloth, leaves, goods, rock, papers) and their materials are made once, for all districts.
 //
 // Each district stands there whole at first. A worker then puts its tiles in order, and one after the other they get thinner with the distance
@@ -43,7 +43,7 @@ export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; came
 
 const GATES = 'gates', gatesCard = (ways: readonly Way[]): Card => { const of = (f: (...n: number[]) => number, k: 'x' | 'y' | 'z'): number => f(...ways.map((w) => w.at[k])); return { id: GATES, number: 0, name: '', spots: {}, box: { min: { x: of(Math.min, 'x'), y: of(Math.min, 'y'), z: of(Math.min, 'z') }, max: { x: of(Math.max, 'x'), y: of(Math.max, 'y'), z: of(Math.max, 'z') } } }; };
 
-const FRESH = 3;
+const FRESH = 3, /** m: so much further off it counts when all of it lies behind the lens */ BEHIND = 40;
 /** the next turn of the page: a picture may come between */ const turn = (): Promise<void> => new Promise((r) => { setTimeout(r, 16); });
 export class Dress {
   readonly air: CityAir; private readonly now: Weather; private readonly holds = new THREE.Scene(); private readonly own: THREE.Node; readonly all = new Map<string, In | 'comes' | 'broken'>(); private readonly skin: THREE.Material; private busy = false; private seconds = 0; /** ms on this thread that each took to come in */ readonly took: Record<string, number> = {};
@@ -82,12 +82,18 @@ export class Dress {
     this.seconds += dt; this.over.look(eye, this.city.camera.fov); if (this.guests) for (const o of this.city.scene.children) this.greets(o);
     for (const card of this.cards) {
       const d = away(eye, card.box); if (this.all.get(card.id) === 'broken' && this.again.now(card.id, this.seconds, d)) this.all.delete(card.id); const is = this.all.get(card.id);
-      if (!is && d < NEAR && !this.busy && !this.city.covered()) void this.comes(card); else if (is && typeof is !== 'string') { if (d > FAR) this.goes(is); else { if (is.entering) this.enters(is, is.entering); else if (!is.lives && is.looks.begin && this.city.game()) void this.begins(is); for (const t of is.thin) t.part(...range(t.order, this.over.near(t.low, t.high))); for (const to of is.moves) to(this.seconds); is.looks.draw?.(dt, eye); if (is.first >= 0) { const { light } = this.air, { first } = is; is.looks.burns?.((l, r, g, b) => { light.near.tint(first + l, r, g, b); }); is.looks.carries?.({ carry: (l, x, y, z) => { light.carry(first + l, x, y, z); }, putDown: (l) => { light.putDown(first + l); }, level: (l, much, grids) => { light.level(first + l, much, grids); } }); } } }
+      if (is && typeof is !== 'string') { if (d > FAR) this.goes(is); else { if (is.entering) this.enters(is, is.entering); else if (!is.lives && is.looks.begin && this.city.game()) void this.begins(is); for (const t of is.thin) t.part(...range(t.order, this.over.near(t.low, t.high))); for (const to of is.moves) to(this.seconds); is.looks.draw?.(dt, eye); if (is.first >= 0) { const { light } = this.air, { first } = is; is.looks.burns?.((l, r, g, b) => { light.near.tint(first + l, r, g, b); }); is.looks.carries?.({ carry: (l, x, y, z) => { light.carry(first + l, x, y, z); }, putDown: (l) => { light.putDown(first + l); }, level: (l, much, grids) => { light.level(first + l, much, grids); } }); } } }
     }
+    if (!this.busy && !this.city.covered()) { const next = this.next(eye); if (next) void this.comes(next); }
     for (const b of this.blown) b.wind(this.air.storm); this.air.follow(this.city.camera, dt); this.holds.updateMatrixWorld();
     const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) sun.shadow.needsUpdate = true;
     for (const q of this.all.values()) if (typeof q !== 'string' && !q.nets && q.looks.ground?.softs?.length) this.nets(q);
     for (const q of this.all.values()) if (typeof q !== 'string' && q.card.unseen) this.shows(q, eye, sun.shadow.needsUpdate);
+  }
+  /** who comes in next: the nearest, and before the lens rather than behind it */
+  private next(eye: Vec): Card | undefined {
+    const e = this.city.camera.matrixWorld.elements, far = (c: Card): number => { const { min, max } = c.box; let ahead = -Infinity; for (const x of [min.x, max.x]) for (const y of [min.y, max.y]) for (const z of [min.z, max.z]) ahead = Math.max(ahead, -(e[8]! * (x - eye.x) + e[9]! * (y - eye.y) + e[10]! * (z - eye.z))); return away(eye, c.box) + (ahead > 0 ? 0 : BEHIND); };
+    return this.cards.filter((c) => !this.all.has(c.id) && away(eye, c.box) < NEAR).map((c) => ({ c, d: far(c) })).sort((a, b) => a.d - b.d)[0]?.c;
   }
   /** What the lens cannot see is not drawn. (It stays solid and lit, and in the pictures in which the sun's shadow is drawn anew it is there: a deck that is away would let the sun into the hall below) */
   private shows(q: In, eye: Vec, shadow: boolean): void {
@@ -117,9 +123,11 @@ export class Dress {
   async ahead(at: Vec): Promise<void> {
     const far = this.city.phone ? NEAR : 250; for (const c of CARDS.filter((x) => away(at, x.box) < far).sort((a, b) => away(at, a.box) - away(at, b.box))) { if (this.ended) return; try { await codeOf(c.id); if (hasShapes(c.id)) await shapesOf(c.id, { phone: this.city.phone }); } catch (e) { console.warn(`${c.id} was not drawn ahead:`, e); } }
   }
-  /** Before he is put to a spot: the nearest district is in, and whatever stands right beside it. The rest come as they do on foot, or he would wait for two where he sees one */
+  /** the one he waits for when he is put there: the district he stands in, or else the nearest */
+  first(at: Vec): Card | undefined { const own = whose(at, null, CARDS); return own && this.cards.includes(own) ? own : this.cards.filter((c) => c.id !== GATES && away(at, c.box) < NEAR).sort((a, b) => away(at, a.box) - away(at, b.box))[0]; }
+  /** Before he is put to a spot: the district he stands in is in, and whatever stands right beside it. The rest come once the cover has gone, as they do on foot, the nearest first: till then the city's own front stands there */
   async round(at: Vec): Promise<void> {
-    const far = (c: Card): number => away(at, c.box), near = this.cards.filter((c) => far(c) < NEAR).sort((a, b) => far(a) - far(b)), first = near.find((c) => c.id !== GATES);
+    const far = (c: Card): number => away(at, c.box), near = this.cards.filter((c) => far(c) < NEAR).sort((a, b) => far(a) - far(b)), first = this.first(at);
     for (const c of near) if (c === first || c.id === GATES || far(c) < FIRST) { await this.coming.get(c.id); const is = this.all.get(c.id); if (!is || (is === 'broken' && this.again.waits(c.id))) await this.comes(c, false); else if (typeof is !== 'string' && is.entering) this.enters(is, is.entering, true); }
   }
   private readonly coming = new Map<string, Promise<void>>(); private readonly again = new Again();
@@ -132,7 +140,7 @@ export class Dress {
       const solid = looks.ground?.solids, body = solid?.length ? this.city.solid(solid.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))) : null;
       if (looks.look?.lens?.length) own.push(this.city.veils(looks.look.lens.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))));
       const q: In = { first: -1, card, looks, group, body, own, moves, thin: [], seen: true, awake: true, fresh: card.unseen ? FRESH : 0, culled: [], entering: slowly ? new Entering(group) : null }; this.city.scene.add(group); this.all.set(card.id, q); this.again.over(card.id); this.tiles.push(...tiles.map((tile) => ({ q, tile }))); void this.order(); if (!slowly) this.city.hides(card, true); else { this.took[card.id] = Math.round(performance.now() - t); await turn(); if (this.all.get(card.id) !== q) return; } this.relit(); this.took[card.id] = Math.round(performance.now() - t);
-    } catch (e) { console.warn(`the city goes on without the look of ${card.id}:`, e); this.all.set(card.id, 'broken'); if (didNotCome(e)) this.again.missed(card.id, this.seconds); else this.again.over(card.id); } finally { this.busy = false; }
+    } catch (e) { console.warn(`the city goes on without the look of ${card.id}:`, e); this.all.set(card.id, 'broken'); if (didNotCome(e)) this.again.missed(card.id, this.seconds); else this.again.over(card.id); /* (the city's own pieces there are drawn again) */ this.city.hides(card, false); } finally { this.busy = false; }
   }
   /** One tile after the other, as long as there are any. One that fails stays whole, and the next one comes */
   private async order(): Promise<void> {

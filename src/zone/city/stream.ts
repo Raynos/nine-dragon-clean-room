@@ -34,7 +34,7 @@ export class CityGround {
   private turns = 0; private readonly madeAt = new Map<CellId, number>();
   private fresh(id: CellId): PageCell { this.madeAt.set(id, this.turns); return this.cells.make(id, (b) => this.phys.absent(b) || this.bare(b)); }
   hides(card: Card, yes: boolean): void {
-    if (!card.covers?.length) return; this.turns++; if (yes) this.hidden.set(card.id, card.covers); else this.hidden.delete(card.id);
+    if (!card.covers?.length || yes === this.hidden.has(card.id)) return; this.turns++; if (yes) this.hidden.set(card.id, card.covers); else this.hidden.delete(card.id);
     for (const id of this.cells.ids) if (card.covers.some((b) => meets(id, b))) this.far.again(id);
     for (const id of this.cells.ids) if (this.drawing.has(id) && card.covers.some((b) => meets(id, b))) this.drawing.again(id, this.fresh(id));
   }
