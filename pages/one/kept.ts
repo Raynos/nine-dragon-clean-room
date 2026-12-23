@@ -42,7 +42,7 @@ export class KeptPlaces {
     const { game: g } = stand, k: Kept = { key, id: g.id, start: g.start, parts: g.parts, drift: g.drift, view: g.view, stand, ...g.rests() }; this.all = this.all.filter((x) => x.key !== key || (goes(x), false)); this.all.push(k); while (this.all.length > MOST) goes(this.all.shift()!);
   }
   takes(key: string): Kept | null {
-    const i = this.all.findIndex((k) => k.key === key); if (i < 0) return null; const [k] = this.all.splice(i, 1); Object.assign(k.drift, { gone: 0, speed: 2.5, to: 2.5 }); return k;
+    const i = this.all.findIndex((k) => k.key === key); if (i < 0) return null; const [k] = this.all.splice(i, 1); k.view.wakes?.(); Object.assign(k.drift, { gone: 0, speed: 2.5, to: 2.5 }); return k;
   }
   has(place: string): boolean { return this.all.some((k) => k.key.startsWith(`${place}/`)); }
   frees(): void { const k = this.all.shift(); if (k) goes(k); }
