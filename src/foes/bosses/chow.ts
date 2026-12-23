@@ -161,7 +161,7 @@ export class Chow implements Mind {
 }
 export const chowKind = (o: ChowSetup, made?: (m: Chow) => void): OwnKind => ({
   id: 'chow', family: 'gang', name: 'Chow', zh: '', levels: [1, 20], outline: 'Small, grey hair in a knot, an iron as long as her forearm in either hand.', asks: 'Elbows in. The point goes where a wide cut sticks.',
-  hp: 6, speed: CHOW.pace[0], keep: 0.9, poise: 1000, radius: 0.32, height: 1.55, elite: true, attacks: Object.values(IRONS) as Attack[],
+  hp: 7.2, speed: CHOW.pace[0], keep: 0.9, poise: 1000, radius: 0.32, height: 1.55, elite: true, attacks: Object.values(IRONS) as Attack[],
   mind: (f: Foe, b: Grip) => { const m = new Chow(f, b, o); made?.(m); return m; },
 } as unknown as OwnKind);
 /** Chow, there; `foe.wake()` begins it. The hall's `boxes()` have to stand before the ground is felt */
