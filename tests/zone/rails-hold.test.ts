@@ -30,6 +30,7 @@ import { Edge, closed, gateSolid, shuts } from '../../src/zone/city/edge';
 import { unpackLand, type Land } from '../../src/zone/city/land';
 import { undress } from '../../src/zone/city/undress';
 import { dropsIn, type Drop } from '../../tools/zone/find-drops';
+import { CORNER, D, HALF } from '../../src/districts/wire-bridge/where';
 import { drawnFloors, floorsIn, spotsOf, type Hole } from '../../tools/zone/find-floors';
 import { areasOf, bareIn, railsIn, type Bare, type Rail } from '../../tools/zone/find-rails';
 
@@ -41,6 +42,11 @@ const OWED: Readonly<Record<string, readonly [railings: number, whose: string]>>
 /** Known, being mended (23 December 2026): how many drawn floors of an open district hold nobody, and whose it is. A number may only go down: one place more than it says is red, and
  *  whoever mends the last one takes the line out. The places: node tools/zone/rails.mjs --floors <id> */
 const HOLLOW: Readonly<Record<string, readonly [places: number, whose: string]>> = { 'drowned-market': [1, 'D5'] };
+/** What is drawn level with a floor, lies outside the railing, and is no floor: where, and what it is. By its place and not by a number, so that a hole on his side of the railing is
+ *  still red. That he does not get over that railing, the leaps in the same test say */
+const OUTSIDE: Readonly<Record<string, readonly [is: (at: Hole['at']) => boolean, what: string]>> = {
+  'wire-bridge': [({ x, z }) => { const [dx, dz] = [x - CORNER[0], z - CORNER[1]]; return D[0] * dx + D[1] * dz > 0 && D[0] * dz - D[1] * dx < -(HALF + .12); }, 'the cables on their brackets, on the cliff side'],
+};
 /** Known: over how many edges of an open district a leap ends in his death, or where the floor map knows no way on, whose it is, and what about it. A number may only go down. It is
  *  tried on the server (drops-hold.test.ts), and here by: node tools/zone/rails.mjs --drops <id> */
 const FALLS: Readonly<Record<string, readonly [edges: number, whose: string, what: string]>> = {};
@@ -168,7 +174,7 @@ test.skipIf(existsSync(path) || !asked)('the city is here to be tried', () => { 
 function sinks(place: Place, { x, y, z }: Hole['at']): boolean { const h = new Climber(place, { x, y: y + .05, z }, 0), pad = new CodePad(), look = { yaw: 0, pitch: 0 }; for (let t = 0; t < 1; t += M.tick) { pad.now += M.tick; h.tick(pad, look); place.phys.step(); if (h.pos.y < y - .5) return true; } return false; }
 /** the holes in what it draws as a floor, each in words */
 function floorsOf(card: Card, place: Place): string[] {
-  const points = drawn.get(card.id) ?? new Float32Array(), { level, away, holes } = floorsIn(points, place, nav, spotsOf(card), areasOf(card)), told = holes.filter((h) => sinks(place, h.at)).map(({ size, at, wide, deep }) => `${size.toFixed(1)} m2 round ${at.x.toFixed(1)}, ${at.y.toFixed(2)}, ${at.z.toFixed(1)}, ${wide.toFixed(1)} by ${deep.toFixed(1)} m`);
+  const points = drawn.get(card.id) ?? new Float32Array(), { level, away, holes } = floorsIn(points, place, nav, spotsOf(card), areasOf(card)), told = holes.filter((h) => sinks(place, h.at) && !OUTSIDE[card.id]?.[0](h.at)).map(({ size, at, wide, deep }) => `${size.toFixed(1)} m2 round ${at.x.toFixed(1)}, ${at.y.toFixed(2)}, ${at.z.toFixed(1)}, ${wide.toFixed(1)} by ${deep.toFixed(1)} m`);
   if (env.SAYS || env.FLOORS) { console.log(`FLOORS ${card.id}: ${level ? told.length || 'none' : 'NOT JUDGED, nothing it draws lies level with a floor he walks on'} (${points.length / 3} points drawn, ${level} by a floor${away ? `, ${away.toFixed(1)} m2 more where he does not get to on foot` : ''})`); for (const t of told) console.log(`HOLE ${card.id}: ${t}`); } return told;
 }
 for (const card of tried) test.skipIf(!existsSync(path) || !!env.LIST || !!env.DROPS || !due(card))(`${card.id}: a leap at a railing does not take him over it, and there is a floor where one is drawn`, async () => {
