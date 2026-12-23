@@ -63,18 +63,18 @@ export function met(quest, reach, last, inside = null) {
   return false;
 }
 /** And can he play it to its end? For each way through its choices, the last mission that one of its steps sleeps until: 0 if none does.
- *  (Steps wait for missions done, and hang on choices; anything else would have to be asked here too) */
+ *  `unbuilt`: it comes to a step that nobody has built. (Steps wait for missions done, and hang on choices; anything else would have to be asked here too) */
 export function ends(quest) {
   let ways = [{}]; const steps = quest.steps ?? []; for (const x of steps) if (x.goal?.do === 'choose') ways = ways.flatMap((w) => x.goal.options.map((o) => ({ ...w, [x.id]: o.id })));
-  return ways.map((w) => { const now = { done: () => false, on: () => true, past: () => false, chose: (_, id) => w[id] ?? null, late: () => false, level: () => 20, flag: () => false }; return { by: Object.values(w).join(' + '), waits: Math.max(0, ...steps.filter((x) => x.waits && holds(x.only, now)).map((x) => num(x.waits.done))) }; });
+  return ways.map((w) => { const now = { done: () => false, on: () => true, past: () => false, chose: (_, id) => w[id] ?? null, late: () => false, level: () => 20, flag: () => false }; return { by: Object.values(w).join(' + '), unbuilt: steps.some((x) => x.unbuilt && holds(x.only, now)), waits: Math.max(0, ...steps.filter((x) => x.waits && holds(x.only, now)).map((x) => num(x.waits.done))) }; });
 }
 /** the last lines: how many side stories there are, how many of them a player can meet, and how many he can finish */
 export function tales(stories, last, inside = null) {
-  const comes = (w) => (inside ? !w || inside.includes(`m${w}`) : w <= last);
-  const name = (all) => all.map((x) => x.quest.id).join(', ') || 'none', open = stories.filter((x) => x.built && !x.untried), today = open.filter((x) => met(x.quest, x.reach, last, inside)), not = open.filter((x) => !today.includes(x)), shut = stories.filter((x) => x.untried), can = (x) => ends(x.quest).filter((w) => comes(w.waits)), whole = today.filter((x) => can(x).length), half = today.filter((x) => !can(x).length);
-  const but = (x) => { const late = ends(x.quest).filter((w) => !comes(w.waits)); return x.quest.id + (late.length ? ` (not with the choice ${late.map((w) => `"${w.by}", which waits for mission ${w.waits}`).join(', ')})` : ''); };
+  /* (a step that waits for a mission which is not in the city comes at that mission's level, as a story does) */ const comes = (w) => !w.unbuilt && (!!inside || w.waits <= last), why = (w) => (w.unbuilt ? "isn't built yet" : `waits for mission ${w.waits}`);
+  const name = (all) => all.map((x) => x.quest.id).join(', ') || 'none', open = stories.filter((x) => x.built && !x.untried), today = open.filter((x) => met(x.quest, x.reach, last, inside)), not = open.filter((x) => !today.includes(x)), shut = stories.filter((x) => x.untried), can = (x) => ends(x.quest).filter(comes), whole = today.filter((x) => can(x).length), half = today.filter((x) => !can(x).length);
+  const but = (x) => { const late = ends(x.quest).filter((w) => !comes(w)); return x.quest.id + (late.length ? ` (not with the choice ${late.map((w) => `"${w.by}", which ${why(w)}`).join(', ')})` : ''); };
   return [`Side stories: ${stories.length} written, ${open.length} open to players. ${inside ? `Missions in the city: ${inside.join(', ') || 'none'}. Players` : `Players are led on as far as mission ${last}, and`} can meet ${today.length} of them today; ${whole.length} can be finished today.`,
-    `  Can be finished: ${whole.map(but).join(', ') || 'none'}.`, ...(half.length ? [`  Can be met, and stop on the way: ${half.map((x) => `${x.quest.id} (its last part waits for mission ${Math.min(...ends(x.quest).map((w) => w.waits))})`).join(', ')}.`] : []),
+    `  Can be finished: ${whole.map(but).join(', ') || 'none'}.`, ...(half.length ? [`  Can be met, and stop on the way: ${half.map((x) => `${x.quest.id} (its last part ${why(ends(x.quest).reduce((a, b) => (b.waits < a.waits ? b : a)))})`).join(', ')}.`] : []),
     ...(not.length ? [`  Open, but nobody can meet them yet: ${name(not)}.`] : []), ...(shut.length ? [`  In the game, but still shut (untried): ${name(shut)}.`] : [])].join('\n');
 }
 /** An open district that nobody can get to. `reach`: the mission after which he first can, by a stop he has been told of or on foot from a place he can get to; null: never */
@@ -130,7 +130,7 @@ async function read(n, last, text, bare) {
   // (a way that a mission opens counts once players are led to that mission, whatever state is asked for; until then it is named beside the others)
   settle(done); const free = by(Math.min(n, last)), joins = walks(free), later = {};
   for (const c of cards.filter((x) => x.open)) for (const w of c.ways ?? []) if (locked(w, free) && of[w.to]?.open) for (const [a, b] of [[whole(c.id), whole(w.to)], [whole(w.to), whole(c.id)]]) if (a !== b && !joins[a]?.[b]) (later[a] ??= {})[b + ' (after mission ' + w.until.slice(1) + ')'] = 1;
-  const told = {}, soon = {}, count = {}, tales = Object.values(quests).filter((q) => q.kind === 'side').map((quest) => ({ quest: { id: quest.id, opens: quest.opens, until: quest.until, steps: quest.steps.map(({ id, goal, only, waits }) => ({ id, goal, only, waits })) }, built: false, untried: false, reach: null }));
+  const told = {}, soon = {}, count = {}, tales = Object.values(quests).filter((q) => q.kind === 'side').map((quest) => ({ quest: { id: quest.id, opens: quest.opens, until: quest.until, steps: quest.steps.map(({ id, goal, only, waits, unbuilt }) => ({ id, goal, only, waits, unbuilt })) }, built: false, untried: false, reach: null }));
   if (!bare) for (const [p, get] of Object.entries(stories)) try { const { story: s } = await get(), tale = tales.find((x) => x.quest.id === s.quest); if (tale) Object.assign(tale, { built: true, untried: !!s.untried, reach: reach[whole(at(p))] ?? null }); ((s.untried ? soon : told)[whole(at(p))] ??= []).push(s.quest); } catch (e) { tell(whole(at(p)), e); }
   if (!bare) for (const [p, get] of Object.entries(missions)) try { const { zone: z } = await get(), m = /m\\d+/.exec(p)[0]; for (const [how, q] of [['begins', z.begins], ['ends', z.ends]]) if (q) { const spot = q.at ?? q.spot, id = whole(q.place === 'city' ? spot.split('/')[0] : q.place); (count[id] ??= []).push(m + ' ' + how); } } catch (e) { tell('missions', e); }
   const out = [];

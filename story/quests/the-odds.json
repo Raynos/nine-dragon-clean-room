@@ -6,7 +6,7 @@
     { "id": "coin", "text": "Put a coin on yourself, or don't", "goal": { "do": "play", "what": "one-coin-on-himself" }, "from": "The sugar cupboard" },
     { "id": "friday", "text": "", "goal": { "do": "talk", "to": "chau-tea-counter", "talk": "the-odds/friday" }, "shown": false, "waits": { "done": "m6" }, "from": "The sugar cupboard" },
     { "id": "night", "text": "Keep the cupboard shut until morning", "goal": { "do": "beat", "foes": "cupboard-guards" }, "from": "Friday" },
-    { "id": "settle", "text": "Go back to Miss Chau's counter", "goal": { "do": "go", "at": "chau-tea-counter" }, "waits": { "done": "m18" }, "from": "Two hundred months" },
+    { "id": "settle", "text": "Go back to Miss Chau's counter", "goal": { "do": "go", "at": "chau-tea-counter" }, "waits": { "done": "m18" }, "unbuilt": true, "from": "Two hundred months" },
     { "id": "pay", "text": "", "goal": { "do": "choose", "at": "chau-tea-counter", "talk": "the-odds/settled", "options": [ { "id": "roof", "text": "It's for a roof. Pay it." }, { "id": "lid", "text": "Put the lid back on." } ] }, "shown": false, "from": "Two hundred months" },
     { "id": "count", "text": "", "goal": { "do": "talk", "to": "chau-tea-counter", "talk": "the-odds/count" }, "shown": false, "only": { "chose": [ "the-odds", "pay", "roof" ] }, "from": "Two hundred months" },
     { "id": "lid", "text": "", "goal": { "do": "talk", "to": "chau-tea-counter", "talk": "the-odds/lid" }, "shown": false, "only": { "chose": [ "the-odds", "pay", "lid" ] }, "from": "Two hundred months" }

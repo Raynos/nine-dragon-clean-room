@@ -72,6 +72,10 @@ export class Quests implements Known {
   };
   private grown(id: string): boolean { return this.elsewhere(id) && this.hero >= (this.book.get(id)?.level ?? 1); }
 
+  /** May he go on with that step now? What it waits for counts as when a story begins: a mission that is not in the city yet, by its level */
+  ready(s: Step): boolean { return (!s.unbuilt || this.whole) && holds(s.waits, this.begins); }
+  /** also the steps that nobody has built: for a test that plays the bare data to its end */ whole = false;
+
   /** may it begin now? */
   open(q: Quest): boolean { return !this.on(q.id) && !this.how(q.id) && holds(q.opens, q.kind === 'main' ? this : this.begins) && !this.tooLate(q); }
   /** the ones that wait to be found */
@@ -79,7 +83,7 @@ export class Quests implements Known {
   step(id: string): Step | null { return this.book.get(id)?.steps.find((s) => s.id === this.save.on[id]) ?? null; }
   /** begun, and not waiting for a later stage */
   live(): { quest: Quest; step: Step }[] {
-    return Object.keys(this.save.on).flatMap((id) => { const quest = this.book.get(id), step = this.step(id); return quest && step && !quest.stands && this.holds(step.waits) ? [{ quest, step }] : []; });
+    return Object.keys(this.save.on).flatMap((id) => { const quest = this.book.get(id), step = this.step(id); return quest && step && !quest.stands && this.ready(step) ? [{ quest, step }] : []; });
   }
   /** what the screen shows: the one picked, else the main line */
   tracked(): { quest: Quest; step: Step } | null {
@@ -174,10 +178,10 @@ export class Quests implements Known {
       this.memo.set(quest.id, memo);
       if (this.book.goals.get(step.goal.do)?.holds?.(step.goal, f, memo)) this.finish(quest, step);
     }
-    // not while he stands in it: a stage that has begun waits for him to go
+    // not while he stands in it: a stage that has begun waits for him to go. (And never while it rests before a part that isn't built: that is not his doing)
     for (const id of Object.keys(this.save.on)) {
       const q = this.book.get(id);
-      if (q && this.tooLate(q) && !this.decided(q) && !f.near(q.place, AWAY, AWAY)) this.end(q, 'late');
+      if (q && this.tooLate(q) && !this.decided(q) && (this.whole || !this.step(id)?.unbuilt) && !f.near(q.place, AWAY, AWAY)) this.end(q, 'late');
     }
   }
 }

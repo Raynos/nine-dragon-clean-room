@@ -12,7 +12,7 @@ export class Stage {
   at = 'nowhere'; level = 1; calm = true; beaten = new Set<string>(); riding = ''; counts: Record<string, number> = {}; looked = new Set<string>();
   readonly quests: Quests;
   readonly streets: Streets;
-  constructor(readonly book: Book, save: StorySave = newStory()) { this.quests = new Quests(book, save); this.streets = new Streets(this.quests); }
+  constructor(readonly book: Book, save: StorySave = newStory()) { this.quests = new Quests(book, save); /* (it plays what is written, built or not) */ this.quests.whole = true; this.streets = new Streets(this.quests); }
   facts(dt = 1): Facts {
     return { dt, level: this.level, calm: this.calm, near: (p) => p === this.at, beaten: (f) => this.beaten.has(f), aboard: (r) => r === this.riding, count: (l) => this.counts[l] ?? null, looked: (a) => this.looked.has(a) };
   }

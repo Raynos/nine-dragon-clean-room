@@ -22,6 +22,8 @@ export interface Step {
   only?: When;
   /** reached, but asleep until this holds: a story that runs in stages */
   waits?: When;
+  /** nobody has built it yet: here the story ends for now, paid and off his list, whatever he has finished since. Taken out by whoever builds it */
+  unbuilt?: true;
   /** flags put up for good when it ends */
   flags?: readonly string[];
   /** put into the hero's hands when it ends, or taken out of them */

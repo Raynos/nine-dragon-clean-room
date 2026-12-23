@@ -27,9 +27,11 @@ it('names a way that a later mission opens, and does not count it', () => {
   const d = { ...full, ways: ['a'], later: ['b (after mission 17)'] }; expect(lacks(d)[0]).toEqual(['1 way in on foot']); expect(sheet(d)).toMatch(/not counted yet: b \(after mission 17\)/);
 });
 it('waits for no mission that is not played in the city yet', () => {
-  const quest = { id: 'x', opens: { done: 'm13' } }, late = { quest: { id: 'late', opens: { done: 'm3' }, steps: [{ id: 'a', waits: { done: 'm9' } }] }, built: true, untried: false, reach: 0 };
+  const quest = { id: 'x', opens: { done: 'm13' } }, late = { quest: { id: 'late', opens: { done: 'm3' }, steps: [{ id: 'a', waits: { done: 'm9' }, unbuilt: true }] }, built: true, untried: false, reach: 0 };
   expect(met(quest, 0, 7)).toBe(false); expect(met(quest, 0, 7, ['m1'])).toBe(true); expect(met(quest, 0, 7, ['m1', 'm13'])).toBe(false); expect(met(quest, null, 7, [])).toBe(false); expect(met({ ...quest, until: { done: 'm14' } }, 0, 7, ['m1'])).toBe(true);
-  expect(tales([late], 7, ['m1'])).toMatch(/Missions in the city: m1\. Players can meet 1 of them today; 0 can be finished today/); expect(tales([late], 7, ['m1', 'm9'])).toMatch(/1 can be finished today/);
+  expect(tales([late], 7, ['m1'])).toMatch(/Missions in the city: m1\. Players can meet 1 of them today; 0 can be finished today/); expect(tales([late], 7, ['m1'])).toMatch(/late \(its last part isn't built yet\)/);
+  // (a part that is built comes at its mission's level)
+  expect(tales([{ ...late, quest: { ...late.quest, steps: [{ id: 'a', waits: { done: 'm9' } }] } }], 7, ['m1'])).toMatch(/1 can be finished today/);
 });
 it('knows which side stories somebody can meet who is led on to mission 7', () => {
   const can = (opens: object, until: object | string = 'never', reach: number | null = 0) => met({ id: 'x', opens, until }, reach, 7);
@@ -41,7 +43,7 @@ it('knows which side stories somebody can meet who is led on to mission 7', () =
 });
 it('knows which of them stop on the way, because a step waits for a later mission', () => {
   const goal = { do: 'choose', options: [{ id: 'tell' }, { id: 'keep' }] }, sleeps = { id: 'late', goal: { do: 'go' }, waits: { done: 'm13' } }, of = (...steps: object[]) => [{ quest: { id: 'one', opens: { done: 'm2' }, steps }, built: true, untried: false, reach: 0 }];
-  expect(ends({ id: 'none' })).toEqual([{ by: '', waits: 0 }]);
+  expect(ends({ id: 'none' })).toEqual([{ by: '', unbuilt: false, waits: 0 }]);
   expect(tales(of(sleeps), 7)).toMatch(/can meet 1 of them today; 0 can be finished today\.\n.*none\.\n.*one \(its last part waits for mission 13\)/); expect(tales(of(sleeps), 13)).toMatch(/1 can be finished today/);
   // (only one of the two answers leads on to the step that waits)
   expect(tales(of({ id: 'hui', goal }, { ...sleeps, only: { chose: ['one', 'hui', 'tell'] } }), 7)).toMatch(/1 can be finished today\.\n.*one \(not with the choice "tell", which waits for mission 13\)\.$/);
