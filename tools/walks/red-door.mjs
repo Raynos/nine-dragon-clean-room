@@ -21,8 +21,9 @@ export default [
   }],
   ['patrol', 110, (w) => w.gang('red-door.patrol', L(-2, 1.7), DEEP, { men: 3, pays: false })],
   ['thieves', 110, (w) => w.gang('red-door.lane', L(16.5, 1.7), DEEP, { men: 3, pays: false })],
-  ['tower', 130, (w) => w.gang('red-door.tower', W(-17.5, 5.5), NORTH, { men: 4 })],
-  ['view', 25, (w) => w.counter(W(24.1, 10.9), OUT, 'telescope')],
+  ['tower', 130, (w) => w.gang('red-door.tower', W(-21, 3), NORTH, { men: 4 })],
+  // (no Escape here: while he looks out it opens the menu, and the page stands)
+  ['view', 40, async (w) => { await w.put(W(24.1, 10.9), OUT, 1000); const v = await w.until((q) => /Look out/.test(q.use ?? ''), 5); if (!w.check('he can look out', /Look out/.test(v.use ?? ''), w.text(v))) return; await w.key('KeyE'); await w.wait(1500); const back = await w.until((q) => /Look out/.test(q.use ?? ''), 20); w.check('and has his hands again', /Look out/.test(back.use ?? ''), w.text(back)); }],
   ['finds', 60, async (w) => { await w.find(W(-27.4, 9.7), OUT, 'chest on the tower'); await w.find(L(28.2, 1.6), DEEP, 'bag in the lane'); await w.find(W(39.6, 6), IN, 'suitcase by the south steps'); }],
   ['street', 90, async (w) => { await w.put(W(-6.6, 4.1), NORTH, 1000); await w.again('at the north end'); }],
 ];
