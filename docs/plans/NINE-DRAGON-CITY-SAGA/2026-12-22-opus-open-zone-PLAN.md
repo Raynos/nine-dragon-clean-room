@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-22, 20:45. This is the plan being built. It replaces the
+> **State:** open, 2026-12-22, 22:05. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -201,7 +201,7 @@ Boss names are the locked story's. Art names in the
 | D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Open   |
 | D12  | Black Streets (Fok)                 | 10–12  | D8–D10    | Open   |
 | D13  | First Station (Captain Yip)         | 10–12  | D8–D10    | Open   |
-| D14  | Night Market (Pui's fire watch)     | 19–20  | O4        | Open   |
+| D14  | Night Market (Pui's fire watch)     | 19–20  | O4        | Built  |
 | D15  | White Wards (Doctor Lin)            | 13–15  | D1, D4    | Open   |
 | D16  | Hanging Village (Old Sze)           | 13–15  | D1, D4    | Open   |
 | D17  | Sparrow Town (Szeto)                | 13–15  | D8–D10    | Open   |
