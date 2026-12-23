@@ -16,8 +16,7 @@ import type { Box, Card } from '../../zone/city/district';
 const moved = Object.fromEntries(Object.entries(SPOTS).map(([name, { at, facing }]) => [name, { at: { x: at.x + LIES.x, y: at.y + LIES.y, z: at.z + LIES.z }, facing }]));
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Box => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
 export const card: Card = {
-  // The floors of the enemies have to know this card first (src/zone/city/bake.ts). When they do, this one line goes, and the market opens in the city:
-  waits: true,
+  // The enemies' floors are felt with this card (src/zone/city/bake.ts): whoever changes `box`, `covers`, `gone` or `unpainted` has them felt again
   open: true, id: 'night-market', number: 14, name: 'Night Market',
   box: box(-21, 22, 224.5, 249.8, 82, 105),
   // the hall with its passages, and the stair in its open bay up to the square: its columns and beams stay the city's
