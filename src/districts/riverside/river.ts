@@ -21,7 +21,7 @@ export function riverSheet(lamps: readonly Lamp[], phone: boolean): River {
     if (i) { const a = i * 2; idx.push(a - 2, a - 1, a, a - 1, a + 1, a); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setAttribute('stream', new THREE.Float32BufferAttribute(along, 2)); g.setIndex(idx);
-  const high: N = uniform(0), m = new THREE.MeshPhysicalNodeMaterial({ roughness: 0.16, metalness: 0, side: THREE.DoubleSide, /* (small choppy water gives back less of the sky than a pool: with all of it the river was a purple floor in the evening) */ specularIntensity: 0.4 }), s: N = attribute('stream', 'vec2'), t: N = time, r = river(-100), down = vec2(-r.wz, r.wx) as N, out = vec2(r.wx, r.wz) as N;
+  const high: N = uniform(0), m = new THREE.MeshPhysicalNodeMaterial({ roughness: 0.16, metalness: 0, side: THREE.DoubleSide, /* (small choppy water gives back less of the sky than a pool: with all of it the river was a purple floor in the evening) */ specularIntensity: 0.22 }), s: N = attribute('stream', 'vec2'), t: N = time, r = river(-100), down = vec2(-r.wz, r.wx) as N, out = vec2(r.wx, r.wz) as N;
   let lean: N = vec2(0, 0); for (const [x, z, long, pace, tall] of SWELLS) lean = lean.add(vec2(x, z).mul(sin(dot(s, vec2(x, z)).sub(t.mul(pace)).div(long).mul(6.283).add(sin(s.y.mul(0.9 / long).add(s.x.mul(0.17))).mul(1.6))).mul(tall * 0.06)));
   const off: N = cameraPosition.sub(positionWorld), far: N = smoothstep(90, 10, off.length()), k: N = lean.mul(far.mul(0.8).add(0.2)), up: N = normalize(vec3(down.x.mul(k.x).add(out.x.mul(k.y)), 1, down.y.mul(k.x).add(out.y.mul(k.y))));
   // (streaks that run with the stream; at the bank and over the bar's outer edge they thicken to foam)
@@ -29,7 +29,7 @@ export function riverSheet(lamps: readonly Lamp[], phone: boolean): River {
   const flat: N = pow(float(1).sub(normalize(off).y.clamp(0, 1)), 3); m.normalNode = normalize(transformNormalToView(up));
   m.colorNode = mix(mix(vec3(0.01, 0.02, 0.02), vec3(0.022, 0.03, 0.03), flat), vec3(0.5, 0.52, 0.5), foam); m.roughnessNode = mix(float(0.14), float(0.7), foam);
   // (the lamps on the bank lie in it as long broken bars: src/look/water.ts, by the swell as it leans in the world)
-  const lying = lampsIn(lamps, { phone }); m.emissiveNode = lying.light(vec2(up.x.div(up.y), up.z.div(up.y)).mul(0.8)).add(vec3(0.005, 0.009, 0.012).mul(flat)).mul(float(1).sub(foam));
+  const lying = lampsIn(lamps, { phone, many: phone ? 14 : 44 }); m.emissiveNode = lying.light(vec2(up.x.div(up.y), up.z.div(up.y)).mul(0.8)).add(vec3(0.005, 0.009, 0.012).mul(flat)).mul(float(1).sub(foam));
   const mesh = new THREE.Mesh(g, m); mesh.name = 'river'; mesh.onBeforeRender = lying.follow; mesh.receiveShadow = true; mesh.position.y = LOW; mesh.frustumCulled = false;
   return { mesh, set(y) { mesh.position.y = y; high.value = y - LOW; }, end() { g.dispose(); m.dispose(); } };
 }

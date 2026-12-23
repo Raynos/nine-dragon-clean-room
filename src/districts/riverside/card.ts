@@ -13,7 +13,7 @@
 import type { Card } from '../../zone/city/district';
 import { STEPS } from './bar';
 import { PLAIN } from './bridges';
-import { NORTH, SOUTH, STREET, by, over } from './where';
+import { NORTH, SOUTH, STREET, TEA, by, over } from './where';
 
 /** `turn`: 0 looks from the houses over the river, 90 to the dam, -90 downstream, 180 to the houses */
 const mark = (z: number, out: number, turn: number, y = STREET) => ({ at: { ...by(z, out), y: y + 0.05 }, facing: over(z) + turn * Math.PI / 180 });
@@ -26,5 +26,5 @@ export const card: Card = {
   // the crates, stalls and signs painted on the city, from the shops to the river
   unpainted: [{ min: { x: -80, y: 62, z: NORTH - 3 }, max: { x: -53, y: 76, z: SOUTH + 1.5 } }],
   stops: { stop: 'Riverside' },
-  spots: { quay: mark(-94.4, 15.4, 0), north: mark(-124, 13, -90), south: mark(-75, 14, 90), steps: mark(STEPS[1].z, 10, 0), bar: mark(-99, 4, 90, 63.1), stop: mark(-70, 15.6, 90), 'gives-work': mark(-72, 18, 0) },
+  spots: { quay: mark(-94.4, 15.4, 0), north: mark(-124, 13, -90), south: mark(-75, 14, 90), steps: mark(STEPS[1].z, 10, 0), bar: mark(-99, 4, 90, 63.1), stop: mark(-70, 15.6, 90), 'gives-work': mark(-72, 18, 0), tea: mark(TEA.z, TEA.out - 1.15, 180), 'tea-keeper': mark(TEA.z, TEA.out + 0.95, 0) },
 };

@@ -24,7 +24,7 @@ export function trestles(s: Shape): void {
     for (const x of [-0.85, 0.85]) s.tube([[x, y0 - dy + 0.12, -dz], [x, y0 + dy + 0.12, dz]], 0.05, pale, 6); }); }
 }
 /** out of the Drowned Market's set: the morning's fish on ice, and the crates it came in */
-const FISH: readonly (readonly [name: DrownedMarketName, z: number, out: number, turn: number, up: number])[] = [['ice-fish', -95, 12.6, 6, 0.47], ['fish-crate', -93.6, 12.2, 25, 0], ['fish-crate', -93.66, 12.24, 5, 0.28], ['buckets', -94, 13.2, 0, 0], /* before the first stall, for whoever comes from the stop */ ['fish-crate', -76.7, 13.1, 14, 0], ['fish-crate', -77.2, 12.6, -12, 0], ['fish-crate', -76.85, 12.95, 32, 0.28], ['buckets', -76, 12.6, 40, 0], ['ice-shells', -110.9, 12.5, -8, 0.47], ['fish-crate', -110, 13.4, 60, 0]];
+const FISH: readonly (readonly [name: DrownedMarketName, z: number, out: number, turn: number, up: number])[] = [['buckets', -92, 13.2, 0, 0], /* before the first stall, for whoever comes from the stop */ ['buckets', -76, 12.6, 40, 0], ['ice-shells', -110.9, 12.5, -8, 0.47], ['fish-crate', -110, 13.4, 60, 0]];
 const LEFT: readonly Put[] = [['driftwood', -112, 3.4, 20], ['broken-pen', -90, 3.6, -35], ['driftwood', -84.6, 5, 100], ['river-anchor', -98.4, 2.6, 160]];
 export async function things(): Promise<THREE.Object3D[]> {
   if (typeof document === 'undefined') return []; const set = await openRiverside(), g = new Green(), RAD = 180 / Math.PI;

@@ -19,6 +19,9 @@ export const SOUTH = -72, NORTH = -126;
 /** the city's own house on the quay (d.riv69), 17 m high: nobody and nothing of ours belongs in there */
 export const HOUSE = { x0: -67.2, x1: -59.4, z0: -121.7, z1: -114.3 } as const;
 
+/** where tea is made and sold: ten metres from either gang, so that nobody follows him to it (zone.ts, `quiet`) */
+export const TEA = { z: -94.9, out: 19.2 } as const;
+
 /** a point of the river at `z`, and the way to its west bank there */
 export function river(z: number): { x: number; z: number; wx: number; wz: number } {
   const i = Math.max(1, Math.min(RIVER.length - 1, RIVER.findIndex((p) => p[1] >= z) < 0 ? RIVER.length - 1 : RIVER.findIndex((p) => p[1] >= z))), way = (k: number): [number, number] => { const a = RIVER[Math.max(0, k - 1)]!, b = RIVER[Math.min(RIVER.length - 1, k)]!, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };

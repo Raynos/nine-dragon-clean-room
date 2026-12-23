@@ -23,7 +23,7 @@ export function paving(wet: Shape): void {
   const r = dice(17), step = 2, n = Math.round((SOUTH - NORTH + 4) / step), rows = 11, y = STREET + WALK;
   for (let i = 0; i < n; i++) for (let k = 0; k < rows; k++) {
     const at = (z: number, u: number): V3 => { const [x, q] = arcade(z, SHOPS + 0.1), b = by(z, BANK + 0.1); return [x + (b.x - x) * u, y, q + (b.z - q) * u]; }, a = NORTH - 2 + i * step, u = k / rows, v = (k + 1) / rows, t = 0.8 + r() * 0.36, far = k > 7;
-    wet.quad(at(a, u), at(a + step, u), at(a + step, v), at(a, v), { ...SLABS, tint: [0.62 * t, 0.6 * t, (far ? 0.52 : 0.56) * t], wet: far ? 1 : 0.55 + r() * 0.35, grime: 0.45 + r() * 0.4 }, { u0: a, v0: u * 14 });
+    wet.quad(at(a, u), at(a + step, u), at(a + step, v), at(a, v), { ...SLABS, tint: [0.62 * t, 0.6 * t, (far ? 0.52 : 0.56) * t], wet: far ? 0.75 : 0.35 + r() * 0.3, grime: 0.45 + r() * 0.4 }, { u0: a, v0: u * 14 });
   }
 }
 const IRON: Paint = { scan: 'metal-flaking', tint: [0.42, 0.4, 0.38], grime: 0.8, wet: 0.5 }, ROPE: Paint = { scan: 'plain', tint: [0.2, 0.15, 0.09], wet: 0.1 }, NET: Paint = { scan: 'plain', tint: [0.1, 0.16, 0.13], wet: 0.4 };
