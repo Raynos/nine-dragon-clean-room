@@ -1,5 +1,7 @@
 // The Well's first street: 60 m of the ring from the bridge in the south (0) round to the bridge in the west (-96), dressed. Goods, dinner, the
 // chicken and the school bag go up and down past it (ropes.ts). Metres and angles as in where.ts.
+import { climber } from '../../look/green/plants';
+import { hang } from '../../look/green/washing';
 import { hash2 } from '../../core/rng';
 import type { Solid } from '../../core/place';
 import { ROOMS } from '../../look/parts/panes';
@@ -101,6 +103,15 @@ function tap(s: Set4): void {
   block(s, TAP.deg, TAP.r - 0.03, 0, 0, [1.6, 1.5, 0.75]);
   for (let k = 0; k < 10; k++) { const r = (n: number): number => hash2(k + 60, n), deg = TAP.deg + 1.9 + k * 0.7, [a, b] = round(deg, 37.95 - r(1) * 0.12); shape.at([a, 0, b], deg + 180 + r(2) * 40 - 20, () => { const tint = ([[0.6, 0.2, 0.12], [0.16, 0.34, 0.4], [0.62, 0.46, 0.14], [0.5, 0.5, 0.48]] as const)[Math.floor(r(3) * 4)]!, w = 0.115; shape.box([-w, 0, -w], [w, 0.36, w], { scan: 'metal-sheet', tint: [tint[0] * 1.8, tint[1] * 1.8, tint[2] * 1.8], grime: 0.9, wet: 0.4 }, { bevel: 0.015 }); shape.tube([[-w * 0.7, 0.36, 0], [-w * 0.7, 0.43, 0], [w * 0.7, 0.43, 0], [w * 0.7, 0.36, 0]], 0.012, P.wood, 5); }); }
 }
+/** A foot's side towards the street: old painted boards, a small lamp over them, what grows on the shelf hangs down, and two towels to dry */
+function dressed(s: Set4, i: number, paint: Paint): void {
+  const { shape } = s, r = (k: number): number => hash2(i + 610, k), own = (paint as { tint: V3 }).tint;
+  for (let k = 0; k < 10; k++) { const u = -1.43 + k * 0.287, b = 0.72 + r(k) * 0.55, bare = r(k + 20) < 0.16; shape.box([u, 0.13, 1.45], [u + 0.272, 0.8 + r(k + 40) * 0.015, 1.466 + r(k + 60) * 0.012], bare ? { ...P.planks, tint: [0.85, 0.68, 0.5] } : { ...paint, tint: [own[0] * b, own[1] * b, own[2] * b] } as Paint, { bevel: 0.006 }); }
+  shape.tube([[0.35, 1.2, 1.44], [0.35, 1.27, 1.58], [0.35, 1.2, 1.66]], 0.014, P.black, 5); shape.at([0.35, 1.16, 1.66], 0, () => { shape.tube([[0, 0.02, 0], [0, -0.05, 0]], 0.1, P.black, 12, true); shape.box([-0.04, -0.09, -0.04], [0.04, -0.05, 0.04], { scan: 'plain', tint: WARM, glow: 0.5 }, { bevel: 0.015 }); shape.lamp({ at: [-0.12, -0.2, 0.1], colour: WARM, power: 2.6, reach: 2.6, kind: 'lamp' }); });
+  for (const [k, u] of [-0.62, 0.02, 0.6].entries()) s.place([u, 1.245, 1.2], r(k + 80) * 360, () => s.pot(0.3 + r(k + 83) * 0.1, i * 5 + k + 60));
+  for (const [k, u] of [-0.95, 0.98].entries()) s.leaves.at([u, 1.245, 1.47], 0, () => climber(s.leaves, { seed: i * 3 + k + 2, near: 1, wide: 0.8, drop: 0.55 + r(k + 90) * 0.25, out: 0.14, crown: 0.15, loose: 0.7 }));
+  shape.tube([[-0.75, 1.02, 1.5], [0.12, 1.02, 1.5]], 0.011, P.iron, 5); s.wash.at([0, 0, 0], 0, () => { hang(s.wash, 'towel', [-0.68, 1.02, 1.505], { seed: i + 4, near: 1, size: 0.78 }); hang(s.wash, 'towel', [-0.12, 1.02, 1.51], { seed: i + 13, near: 1, size: 0.55 }); });
+}
 /** The feet of the great struts stand in the way, so people use them: boarded round, painted, billed, with a shelf on top for whatever waits for its rope */
 export const FEET = [2, 14, -9, -43, -60, -76] as const;
 function feet(s: Set4): void {
@@ -108,6 +119,7 @@ function feet(s: Set4): void {
     const [x, z] = round(deg, 34.3), r = (k: number): number => hash2(i + 340, k), paint: Paint = [{ ...P.teal, tint: [0.42, 0.6, 0.58] as V3 }, { ...P.red, tint: [1.5, 0.5, 0.36] as V3 }, { ...P.plaster, tint: [0.9, 0.7, 0.42] as V3 }][i % 3]!;
     s.place([x, 0, z], deg, () => {
       for (const turn of [0, 90, 180, 270]) shape.at([0, 0, 0], turn, () => { shape.box([-1.45, 0, 1.41], [1.45, 0.82, 1.45], paint); shape.box([-1.47, 0.82, 1.4], [1.47, 0.9, 1.48], P.wood); shape.box([-1.45, 0, 1.45], [1.45, 0.12, 1.48], P.black); if (r(turn) < 0.75) shape.bill(Math.floor(r(turn + 1) * 12), [-1.1 + r(turn + 2), 0.2, 1.462], 0.5); if (r(turn + 3) < 0.5) shape.bill(Math.floor(r(turn + 4) * 12), [0.2 + r(turn + 5) * 0.5, 0.24, 1.463], 0.46); });
+      for (const turn of [0, 90]) s.place([0, 0, 0], turn, () => dressed(s, i + turn / 9, paint));
       shape.box([-1.5, 1.2, -1.5], [1.5, 1.245, 1.5], P.planks, { bevel: 0.01 }); for (const [u, v] of [[-1.15, 1.05], [1.1, 1.1]] as const) s.place([u, 1.245, v], r(u * 9) * 90, () => { if (r(v) < 0.5) s.pot(0.6, i + 11); else { shape.box([-0.24, 0, -0.18], [0.24, 0.26, 0.18], P.planks, { bevel: 0.012 }); shape.box([-0.18, 0.26, -0.15], [0.2, 0.46, 0.15], { ...P.planks, tint: [0.75, 0.55, 0.35] }, { bevel: 0.012 }); } });
     });
   }

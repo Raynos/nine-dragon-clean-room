@@ -6,6 +6,8 @@ import { openNightMarket, type NightMarketName } from '../../look/catalogue/nigh
 import { openWestMarket, type WestMarketName } from '../../look/catalogue/west-market';
 import { Green } from '../../look/green/green';
 import type { V3 } from '../../look/parts/shape';
+import type { Solid } from '../../core/place';
+import type { Veil } from '../../core/physics';
 import { Set4 } from './own';
 import type { Asked, Looks } from '../../zone/city/district';
 import { deck } from './deck';
@@ -35,11 +37,21 @@ const NIGHT: readonly Put<NightMarketName>[] = [['bird-cages', -27.8, 36.6, 180,
 const BAGS: readonly LaidPiece[] = [{ name: 'bundle', at: on(-3.4, 34.4), turn: 40, paint: 'red' }, { name: 'parcels', at: on(-18.6, 38), turn: 170 }, { name: 'kitbag', at: on(-98.9, 38), turn: 80, paint: 'brown' }, { name: 'sack', at: on(-39.4, 34), turn: 20 }];
 
 function lay<K extends string>(g: Green, props: { put(g: Green, name: K, o?: { dirt?: number }): number }, all: readonly Put<K>[]): void { for (const [name, deg, r, turn, y = 0, by = 0] of all) g.at([...on(deg, r, y, by)] as [number, number, number], deg + turn, () => props.put(g, name, { dirt: 0.65 })); }
+/** What he bumps into: half its width, its height, half its depth. All else is small, or lies against a wall */
+const HARD: Partial<Record<string, V3>> = { 'crate-sling': [0.5, 1, 0.45], hoist: [0.62, 1.3, 0.24], 'loading-basket': [0.5, 0.75, 0.38], 'platform-scale': [0.3, 0.95, 0.22], 'sling-stand': [0.72, 1.2, 0.28], 'tea-counter': [1.03, 1.05, 0.37], 'round-table': [0.38, 0.72, 0.38], 'rice-jar': [0.2, 0.6, 0.2] };
+/** the big things' solids; and the hook over a hanging crate, which only the lens has to keep out of */
+function hard(s: Set4): Veil[] {
+  const hooks: Veil[] = [], one = (name: string, [x, y, z]: V3, turn: number): void => {
+    const h = HARD[name]; if (!h || y > 1) return; const box = { x, y: y + h[1] / 2, z, hx: h[0], hy: h[1] / 2, hz: h[2], rot: { x: 0, y: Math.sin((turn * RAD) / 2), z: 0, w: Math.cos((turn * RAD) / 2) } };
+    s.solids.push({ ...box, tone: 'wall' } as Solid); if (name === 'crate-sling') hooks.push({ ...box, y: 1.45, hy: 0.45, hx: 0.35, hz: 0.35 });
+  };
+  for (const [name, deg, r, turn, y = 0, by = 0] of [...WEST, ...KITCHEN]) one(name, [...on(deg, r, y, by)] as V3, deg + turn); for (const [name, x, z, turn, y = 0] of LOADS) one(name, [x, y, z], turn); return hooks;
+}
 /** The lens stays in the street: out of the gaps between the houses, where a wall would stand between it and him */
 /** (but the one gap where he walks himself, beside the great leg, stays open) */
 const POCKETS = Array.from({ length: 22 }, (_, i) => { const deg = -8 - i * 2.7, [x, z] = round(deg, RING.front + 4.1); return { x, y: 2.5, z, hx: 1, hy: 2.5, hz: 4, rot: { x: 0, y: Math.sin((deg * RAD) / 2), z: 0, w: Math.cos((deg * RAD) / 2) }, deg }; }).filter(({ deg }) => deg > -45 || deg < -51).map(({ deg: _, ...box }) => box);
 export async function load(_: Asked): Promise<Looks> {
-  const s = new Set4(); s.shape.at([0, 0, 0], 0, () => { middle(s); street(s); deck(s); hall(s); stairwell(s); booms(s.shape); });
+  const s = new Set4(); s.shape.at([0, 0, 0], 0, () => { middle(s); street(s); deck(s); hall(s); stairwell(s); booms(s.shape); }); const hooks = hard(s);
   const things: THREE.Object3D[] = []; let draw: ((dt: number) => void) | undefined, end: (() => void) | undefined;
   if (typeof document !== 'undefined') try {
     const [west, kitchen, night, bags, school] = await Promise.all([openWestMarket(), openKitchenStreet(), openNightMarket(), layLuggage(BAGS), layLuggage([{ name: 'satchel', at: [0, -0.5, 0], paint: 'brown' }])]), [a, b, c] = [new Green(), new Green(), new Green()];
@@ -52,5 +64,5 @@ export async function load(_: Asked): Promise<Looks> {
     };
     const m = moving(loads); draw = m.draw; end = m.end; things.push(m.group); for (const q of [west.mesh(a), kitchen.mesh(b), night.mesh(c), bags.mesh]) { q.castShadow = false; things.push(q); }
   } catch (e) { console.warn('the ropes of The Well hang empty:', e); }
-  return { at: AT, look: { shapes: { 'the-well': s.shape }, wet: s.wet, green: s.leaves, cloth: s.wash, lens: POCKETS }, things, lamps: s.shape.lamps, solids: s.light as Looks['solids'], ground: { solids: s.solids }, zone, draw, end };
+  return { at: AT, look: { shapes: { 'the-well': s.shape }, wet: s.wet, green: s.leaves, cloth: s.wash, lens: [...POCKETS, ...hooks] }, things, lamps: s.shape.lamps, solids: s.light as Looks['solids'], ground: { solids: s.solids }, zone, draw, end };
 }
