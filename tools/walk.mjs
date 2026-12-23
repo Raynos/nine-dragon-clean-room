@@ -90,7 +90,7 @@ if (walk.save) {
   kept.origins = [{ origin: ORIGIN, localStorage: Object.entries(all).map(([name, v]) => ({ name, value: typeof v === 'string' ? v : JSON.stringify(v) })) }];
 }
 
-const errors = new Set(); let ctx = null, page = null, devtools = null, ends = Infinity, part = '', made = 0, spent = 0, waited = 0;
+const errors = new Set(); /** what w.newer began */ let after = null; let ctx = null, page = null, devtools = null, ends = Infinity, part = '', made = 0, spent = 0, waited = 0;
 class Late extends Error {}
 /** the fingers that are down, by a number each */ const fingers = new Map(), touches = (type, id, [x, y]) => devtools.send('Input.dispatchTouchEvent', { type, touchPoints: [{ id, x, y }] });
 /** the page's time goes on by so many ms. Every wait of a walk ends here */
@@ -141,13 +141,27 @@ const w = {
   /** opens the page and presses the save's row at the title, until he stands there. The next time it opens another page with the save as it is then, as '?m=9&at=cup': so
    *  each part of a mission can begin at its beat, and still has what the parts before have saved */
   open: async (query = walk.url ?? '?city=city', secs = 90) => {
-    if (ctx) { await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }).catch(() => {}); await rest(300); kept = await ctx.storageState(); await ctx.close(); } ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, hasTouch: !!walk.touch, isMobile: !!walk.touch, storageState: kept }); await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); page = await ctx.newPage(); its = { p: REAL ? page : held(page) }; its.e = eyes(its.p, say);
+    if (ctx) { await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }).catch(() => {}); await rest(300); kept = await ctx.storageState(); await ctx.close(); } ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, hasTouch: !!walk.touch, isMobile: !!walk.touch, storageState: kept }); after = null; await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); page = await ctx.newPage(); its = { p: REAL ? page : held(page) }; its.e = eyes(its.p, say);
     const wrong = (t) => { const one = String(t).split('\n').slice(0, 3).join(' | ').replaceAll(`${ORIGIN}/`, '').slice(0, 500); if (!errors.has(one)) { errors.add(one); say('   error in the page:', one); } };
-    page.on('pageerror', (e) => wrong(e.stack ?? e)); page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) wrong(`${r.status()} for ${r.url()}`); }); page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource') || /^the city goes on without/.test(m.text())) wrong(m.text()); });
+    page.on('pageerror', (e) => wrong(e.stack ?? e)); page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico') && !after?.gone.has(r.url())) wrong(`${r.status()} for ${r.url()}`); }); page.on('console', (m) => { if (after?.old && /dynamically imported module|importing a module|unable to preload/i.test(m.text())) { say('   the page says:', m.text().split('\n')[0].slice(0, 300)); return; } if (m.type() === 'error' && !m.text().startsWith('Failed to load resource') || /^the city goes on without/.test(m.text())) wrong(m.text()); });
     const cd = devtools = await ctx.newCDPSession(page); fingers.clear(); await cd.send('Emulation.setFocusEmulationEnabled', { enabled: true }); const from = clock();
     await page.goto(`${ORIGIN}/${query}${query.includes('mute') ? '' : `${query.includes('?') ? '&' : '?'}mute=1`}`); let pressed = -1e9;
     const v = await w.until(async (q) => { const it = q.title?.find((r) => row && r.text.startsWith(row)) ?? q.title?.[0]; if (it && Date.now() - pressed > 2500) { pressed = Date.now(); say(`the title: ${q.title.map((r) => r.text).join(' | ')}. He presses "${it.text}"`); await w.tap(it.x, it.y); } if (walk.touch) await w.press('Play anyway'); return q.ready && !q.title.length && (q.city || !/[?&]city=/.test(query)); }, secs);
     say('the page stands,', w.text(v), `(${((clock() - from) / 1000).toFixed(0)} s by the wall clock)`); return check('the page opens', v.ready, v.ready ? '' : `its last word: ${v.says}`);
+  },
+  /** From now on another version is public, as after a publish: the start page names its script by another name, and the files whose names match `lost` and that this page
+   *  has not fetched yet are gone (404), until the page opens again; then the new version is the game. Gives back { times: so often it has opened again, gone: the addresses that were not there } */
+  newer: async (lost = /^look-.*\.js$/) => {
+    const has = new Set(await page.evaluate(() => performance.getEntriesByType('resource').map((r) => r.name))), it = after = { old: true, times: 0, gone: new Set() }; let was = '', is = '';
+    await ctx.route('**/*', async (way) => {
+      const ask = way.request(), url = ask.url(), name = new URL(url).pathname.split('/').pop(), start = new URL(url).pathname === '/'; if (!url.startsWith(ORIGIN)) return way.continue();
+      if (start && ask.isNavigationRequest()) { it.old = false; it.times++; } else if (it.old && lost.test(name) && !has.has(url)) { it.gone.add(url); return way.fulfill({ status: 404, body: '' }); }
+      if (!start && (it.old || !name.endsWith('.js'))) return way.continue();
+      if (name === is) { const r = await fetch(url.replace(is, was)); return way.fulfill({ status: 200, contentType: 'text/javascript', body: (await r.text()).replaceAll(was, is) }); }
+      const answer = await way.fetch(), text = await answer.text(); if (start && !was) { was = /assets\/(one-[\w-]+\.js)/.exec(text)?.[1] ?? ''; if (!was) throw new Error('the start page names no script one-….js'); is = 'one-ANEWER01.js'; }
+      return way.fulfill({ response: answer, body: was ? text.replaceAll(was, is) : text });
+    });
+    return it;
   },
   /** he travels to that stop by the map: 'kite-roofs/stop' */
   arrives: async (stop, secs = 60) => {
