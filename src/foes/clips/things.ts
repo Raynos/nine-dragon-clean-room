@@ -15,10 +15,12 @@ import { arcs } from './spark';
 import { SENIORS, STUDENTS } from './students';
 import { HOOKMEN, signal, WINCHMEN } from './winch';
 import type { Shown } from '../mind';
+import { lookOf } from '../looks';
 
 const LAST: Readonly<Record<string, readonly (GangRole & Pick<CreateOptions, 'fittings'>)[]>> = { dropper: DROPPERS, slinger: SLINGERS, lampbreaker: BREAKERS, torch: TORCHES, grenade: GRENADES };
 /** `bare`: without what that body was made holding */
-export function bodiesOf(kind: string): { roles: readonly (GangRole & Pick<CreateOptions, 'fittings'>)[]; bare: boolean } {
+export function bodiesOf(kind: string, look?: string): { roles: readonly (GangRole & Pick<CreateOptions, 'fittings'>)[]; bare: boolean } {
+  const other = lookOf(look, kind); if (other) return { roles: other.roles, bare: !!other.holds || bodiesOf(kind).bare };
   if (kind === 'cleaver') return { roles: GANG.cleaver_boy, bare: false };
   if (kind === 'baton' || kind === 'sergeant') return { roles: kind === 'baton' ? CREW : [SERGEANT], bare: true };
   if (kind === 'runner') return { roles: GANG.runner, bare: false };
@@ -46,8 +48,9 @@ const OUT = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().mak
 /** the next tin is off his belt */
 const NEXT = 2.4;
 /** Puts it in his hands. It points up out of the fist, as a blade does: from so far below it to so far above (m, for somebody 1.75 m tall) */
-export function thingOf(kind: string, body: Hero): Thing {
-  const s = body.body.s, { gripR, gripL } = body.sockets;
+export function thingOf(kind: string, body: Hero, look?: string): Thing {
+  const s = body.body.s, { gripR, gripL } = body.sockets, other = lookOf(look, kind)?.holds;
+  if (other) { gripR.add(other.right(s)); if (other.left) gripL.add(other.left(s)); return { follow: null }; }
   const add = (g: THREE.BufferGeometry, y: number, m = DARK, on = gripR, z = 0) => { const mesh = new THREE.Mesh(g, m); mesh.position.set(0, y * s, z * s); mesh.castShadow = true; on.add(mesh); };
   const rod = (from: number, to: number, thick: number, m = DARK, end = thick) => add(new THREE.CylinderGeometry(end * s, thick * s, (to - from) * s, 12), (from + to) / 2, m);
   switch (kind) {

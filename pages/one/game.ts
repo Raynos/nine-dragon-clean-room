@@ -25,7 +25,7 @@ import { HisSounds } from '../../src/audio/his-sounds';
 import { fightCues } from '../../src/audio/fight-cues';
 import { Worn } from '../../src/faces/worn';
 import * as THREE from 'three/webgpu';
-import { FoeBody, HeroBody, roleOf } from '../../src/yard/bodies';
+import { FoeBody, HeroBody, lookIn, roleOf } from '../../src/yard/bodies';
 import { heroParts, partsOf, type Parts } from '../../src/yard/parts';
 import { Contact } from '../../src/yard/contact';
 import { SteelBlur } from '../../src/yard/effects';
@@ -167,7 +167,7 @@ export class OneGame implements PlayedGame {
   }
   /** While the place is still covered: the men who stand there already get their heads and faces from the workers, as those get who come later. Made in the middle of a picture, twelve of them kept the page still for 1.5 s */
   private early = true; private drawnEarly = 0; private readonly heads = new WeakMap<Foe, Parts | undefined>();
-  private async headed(f: Foe): Promise<void> { const parts = await partsOf(roleOf(f.kind.id, f.id)).catch(() => undefined); if (!this.heads.has(f)) this.heads.set(f, parts); works(); }
+  private async headed(f: Foe): Promise<void> { const parts = await partsOf(roleOf(f.kind.id, f.id, lookIn(f))).catch(() => undefined); if (!this.heads.has(f)) this.heads.set(f, parts); works(); }
   /** everybody who stands there has his head: from here on he can be drawn */
   async arrived(): Promise<void> { const bare = (): Foe[] => this.fight.foes.filter((f) => !this.worn.get(f) && !this.foes.has(f) && !this.heads.has(f)); for (let l = bare(); l.length; l = bare()) await Promise.all(l.map((f) => this.headed(f))); this.early = false; }
   private making: Promise<void> = Promise.resolve();
@@ -177,7 +177,7 @@ export class OneGame implements PlayedGame {
     for (const [id, n] of Object.entries(kinds)) for (let k = 0; k < n; k++) void partsOf(roleOf(id, k));
     return (this.making = this.making.catch(() => undefined).then(async () => {
       for (const [id, n] of Object.entries(kinds)) for (let k = 0; k < n; k++) {
-        const have = (): number => spare.filter((x) => x.foe.kind.id === id).length; if (have() >= n) break; const parts = await partsOf(roleOf(id, k)); works(); await picture();
+        const have = (): number => spare.filter((x) => x.foe.kind.id === id && !lookIn(x.foe)).length; if (have() >= n) break; const parts = await partsOf(roleOf(id, k)); works(); await picture();
         const b = new FoeBody({ kind: { id }, id: k, gone: true, struck: null } as unknown as Foe, 'npc', undefined, parts), { group } = b.body; this.light.edge?.on(group); await this.view.makes?.(group);
         group.scale.setScalar(0.001); group.position.copy(camera.getWorldDirection(at).multiplyScalar(4).add(camera.position)); scene.add(group); await picture(); await picture(); group.scale.setScalar(1); scene.remove(group); spare.push(b);
       }
@@ -191,7 +191,7 @@ export class OneGame implements PlayedGame {
     for (const f of fight.foes) {
       const own = this.worn.get(f), dt = fight.holds(f) ? 0 : world;
       if (own) { if (!shown.has(own)) { shown.add(own); scene.add(own.group); this.light.edge?.on(own.group); } own.draw(dt, feet); continue; }
-      let b = foes.get(f); if (!b) { const i = spare.findIndex((x) => x.foe.kind.id === f.kind.id); if (i >= 0) b = spare.splice(i, 1)[0].takes(f); else if (!this.heads.has(f) && (this.early || off(f))) { void this.headed(f); continue; } else if (made && off(f)) continue; else { made = true; b = new FoeBody(f, 'npc', undefined, this.heads.get(f)); this.light.edge?.on(b.body.group); } foes.set(f, b); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
+      let b = foes.get(f); if (!b) { const i = spare.findIndex((x) => x.foe.kind.id === f.kind.id && lookIn(x.foe) === lookIn(f)); if (i >= 0) b = spare.splice(i, 1)[0].takes(f); else if (!this.heads.has(f) && (this.early || off(f))) { void this.headed(f); continue; } else if (made && off(f)) continue; else { made = true; b = new FoeBody(f, 'npc', undefined, this.heads.get(f)); this.light.edge?.on(b.body.group); } foes.set(f, b); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
     }
     for (const [f, b] of foes) if (!now.has(f)) { scene.remove(b.body.group); foes.delete(f); spare.push(b); }
     for (const own of shown) if (![...now].some((f) => this.worn.get(f) === own)) { scene.remove(own.group); shown.delete(own); }

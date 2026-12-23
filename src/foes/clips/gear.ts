@@ -3,21 +3,21 @@
 import * as THREE from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-type Tint = (x: number, y: number, z: number, out: THREE.Color) => void;
-const flat = (h: number): Tint => { const c = new THREE.Color(h); return (_x, _y, _z, o) => { o.copy(c); }; };
+export type Tint = (x: number, y: number, z: number, out: THREE.Color) => void;
+export const flat = (h: number): Tint => { const c = new THREE.Color(h); return (_x, _y, _z, o) => { o.copy(c); }; };
 /** a piece of it, in its place and in its colour */
-function part(g: THREE.BufferGeometry, tint: Tint, at: readonly [number, number, number] = [0, 0, 0], turn: readonly [number, number, number] = [0, 0, 0]): THREE.BufferGeometry {
+export function part(g: THREE.BufferGeometry, tint: Tint, at: readonly [number, number, number] = [0, 0, 0], turn: readonly [number, number, number] = [0, 0, 0]): THREE.BufferGeometry {
   const o = g.index ? g.toNonIndexed() : g, p = o.attributes.position, c = new Float32Array(p.count * 3), k = new THREE.Color();
   for (let i = 0; i < p.count; i++) { tint(p.getX(i), p.getY(i), p.getZ(i), k); k.toArray(c, i * 3); }
   o.setAttribute('color', new THREE.BufferAttribute(c, 3)); for (const n of Object.keys(o.attributes)) if (n !== 'position' && n !== 'normal' && n !== 'color') o.deleteAttribute(n);
   return o.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(...at), new THREE.Quaternion().setFromEuler(new THREE.Euler(...turn)), new THREE.Vector3(1, 1, 1)));
 }
-const HARD = new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.62, metalness: 0.12 }), METAL = new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.4, metalness: 0.6 });
+export const HARD = new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.62, metalness: 0.12 }), METAL = new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.4, metalness: 0.6 });
 const PANE = new THREE.MeshStandardNodeMaterial({ color: 0x5f7a86, roughness: 0.12, metalness: 0.35 });
-const made = (parts: THREE.BufferGeometry[], m: THREE.Material): THREE.Mesh => { const mesh = new THREE.Mesh(mergeGeometries(parts), m); mesh.castShadow = mesh.receiveShadow = true; return mesh; };
+export const made = (parts: THREE.BufferGeometry[], m: THREE.Material): THREE.Mesh => { const mesh = new THREE.Mesh(mergeGeometries(parts), m); mesh.castShadow = mesh.receiveShadow = true; return mesh; };
 /** the same dents and scratches on every one of its kind */
 const noise = (x: number, y: number): number => { const v = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return v - Math.floor(v); };
-const worn = (x: number, y: number): number => { const a = Math.floor(x), b = Math.floor(y), u = x - a, v = y - b; return (noise(a, b) * (1 - u) + noise(a + 1, b) * u) * (1 - v) + (noise(a, b + 1) * (1 - u) + noise(a + 1, b + 1) * u) * v; };
+export const worn = (x: number, y: number): number => { const a = Math.floor(x), b = Math.floor(y), u = x - a, v = y - b; return (noise(a, b) * (1 - u) + noise(a + 1, b) * u) * (1 - v) + (noise(a, b + 1) * (1 - u) + noise(a + 1, b + 1) * u) * v; };
 
 /** its half width and half height (m): what the fight and the clips count with */
 export const SHIELD = { x: 0.28, y: 0.49 } as const;
@@ -65,7 +65,7 @@ export function shield(s: number): THREE.Mesh {
   return mesh;
 }
 
-const ring = (pts: readonly (readonly [number, number])[], seg = 14): THREE.BufferGeometry => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
+export const ring = (pts: readonly (readonly [number, number])[], seg = 14): THREE.BufferGeometry => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
 /** The toll men's: a wide pipe with a mouth like a horn, bound with brass, broken open at a hinge, a worn stock. It points up out of the fist (+y) */
 export function tollGun(s: number): THREE.Mesh {
   const iron = new THREE.Color(0x3a3c3f), bright = new THREE.Color(0x8e8b84), wood = new THREE.Color(0x5b3419), hand = new THREE.Color(0x8a5a30);

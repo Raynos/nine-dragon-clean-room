@@ -180,7 +180,7 @@ export function guard(W: Wardrobe): void {
 }
 
 /** the knitted tube: out of the collar, up under the jaw; or over the nose, for who does not want to be known */
-function neck(W: Wardrobe, c: Guard): void {
+export function neck(W: Wardrobe, c: Pick<Guard, 'knit' | 'up'>): void {
   const { B, gear: g } = W, M = B.rig.m, k = M.hk, y0 = M.headY, id = B.rig.id, m = g.mark();
   // [height over the head joint, half width, in front, behind, middle, tipped up in front]
   const low = (M.neckY - 0.03 * B.s - y0) / k, R: number[][] = [[low, 0.074, 0.064, 0.077, -0.036, 0.2], [low * 0.72 - 0.012, 0.072, 0.066, 0.0765, -0.032, 0.2], [low * 0.45 - 0.016, 0.0705, 0.07, 0.075, -0.026, 0.16]];

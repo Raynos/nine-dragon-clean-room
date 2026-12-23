@@ -106,9 +106,11 @@ function wayOf(f: Foe): FallWay {
   const s = Math.sin(f.facing), c = Math.cos(f.facing), l = Math.hypot(v.x, v.z) || 1, left = (v.x * c - v.z * s) / l, on = (v.x * s + v.z * c) / l;
   return on > 0.55 ? 'front' : Math.abs(left) > 0.7 ? (left > 0 ? 'left' : 'right') : 'back';
 }
-const ownOf = (kind: string) => (kind in FOE_CLIPS ? bodiesOf(kind) : null);
+const ownOf = (kind: string, look?: string) => (kind in FOE_CLIPS ? bodiesOf(kind, look) : null);
+/** the clothes of his gang, if they are not his kind's (foes/looks) */
+export const lookIn = (f: Pick<Foe, 'kind'>): string | undefined => (f.kind as { look?: string }).look;
 /** who the n-th man of a kind is: what partsOf() (parts.ts) is asked for before his body is made */
-export const roleOf = (kind: string, n: number): GangRole & Pick<CreateOptions, 'fittings'> => { const roles: readonly (GangRole & Pick<CreateOptions, 'fittings'>)[] = ownOf(kind)?.roles ?? GANG[kind as GangKind] ?? GANG.cleaver_boy; return roles[n % roles.length]; };
+export const roleOf = (kind: string, n: number, look?: string): GangRole & Pick<CreateOptions, 'fittings'> => { const roles: readonly (GangRole & Pick<CreateOptions, 'fittings'>)[] = ownOf(kind, look)?.roles ?? GANG[kind as GangKind] ?? GANG.cleaver_boy; return roles[n % roles.length]; };
 export class FoeBody {
   readonly body: Hero;
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
@@ -118,12 +120,12 @@ export class FoeBody {
   /** `who`: he was somebody before he fought, and keeps that body and those clothes. What he holds and how he stands are his kind's; `holds`: what
    *  he holds is his own as well */
   constructor(public foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'> & { holds?: boolean }, parts?: Parts) {
-    const own = ownOf(foe.kind.id), role = roleOf(foe.kind.id, foe.id);
+    const look = lookIn(foe), own = ownOf(foe.kind.id, look), role = roleOf(foe.kind.id, foe.id, look);
     const { params, seed, outfit } = who ?? role, fittings = (who ?? role).fittings;
     this.body = create(params, seed, tier, { outfit: { ...outfit, held: own?.bare ? null : who?.holds ? who.outfit.held : role.outfit.held }, fittings, ...parts });
     this.st.carry = this.body.anim.carry ?? undefined;
     worn(who ?? role, this.body); farForm(this.body);
-    this.thing = own?.bare ? thingOf(foe.kind.id, this.body) : null;
+    this.thing = own?.bare ? thingOf(foe.kind.id, this.body, look) : null;
   }
   /** the next man in the same body: of the same kind, somewhere else, and with nothing of what was done to the last one (foes/m1.ts makes its bodies beforehand) */
   /** the blow he was last seen at, when, and how often running he has struck it */ private acted: Foe['act'] = null; private actedAt = -9; private turns = 0;

@@ -23,6 +23,8 @@ export interface OwnKind extends Omit<Kind, 'family' | 'rare' | 'tint' | 'brain'
   ends?: number;
   /** a rare one in the street leaves this the first time: a thing with a name (UNIQUE_REWARDS in src/game/items.ts). A variant leaves the one that is called like him */
   leaves?: string;
+  /** he stands there in other clothes and with another thing in his hand than his kind (looks/index.ts): a second gang, or the strong one of a place. His blows and his rules stay his kind's */
+  look?: string;
   /** what an outline 20 m off says: one line, for whoever makes the finished body */
   outline: string;
   mind: (f: Foe, body: Grip) => Mind;
