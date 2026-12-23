@@ -196,7 +196,7 @@ Boss names are the locked story's. Art names in the
 | D6   | Hum Street (Foreman Wu)             | 4–6    | D1, D4    | Done   |
 | D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Open   |
 | D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Open   |
-| D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Built  |
+| D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Done   |
 | D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Open   |
 | D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Open   |
 | D12  | Black Streets (Fok)                 | 10–12  | D8–D10    | Open   |
