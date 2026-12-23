@@ -42,7 +42,7 @@ export const YIU_BODY: Boss = {
   seed: 1216, params: { sex: 1, age: 61, neck: 0.012, height: 1.6, build: 0.12, muscle: 0.4, shoulders: 1.02, skin: 0.4, legRatio: -0.03 },
   outfit: {
     coat: { col: WOOL, trim: RIB, hem: 0.89, flare: 0.004, sleeve: 1.84, wide: 1.08, sash: null, belt: null }, trousers: LEGS, boots: { col: SHOE, top: 1.8, sole: 0.018, soleCol: SOLE }, gloves: HIDE, gloveOn: 'L',
-    bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: HAIR, style: 'short', cut: 'parted', grey: 0.75 }, held: null,
+    bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: HAIR, style: 'bun', cut: 'knot', grey: 0.6 }, held: null,
   },
   fittings: (W) => { const J = opened(W, WOOL, 0.1); madeOf(W, MAT.wool, WOOL, RIB); shirt(W, BLOUSE, SEAM, 0.03); knitted(W, J); cuffed(W); },
 };
