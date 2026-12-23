@@ -13,6 +13,7 @@
 import type { Card } from '../../zone/city/district';
 import { STEPS } from './bar';
 import { PLAIN } from './bridges';
+import { after } from './m6';
 import { NORTH, SOUTH, STREET, TEA, by, over } from './where';
 
 /** `turn`: 0 looks from the houses over the river, 90 to the dam, -90 downstream, 180 to the houses */
@@ -25,6 +26,6 @@ export const card: Card = {
   covers: [{ min: { x: -74.2, y: 63.9, z: NORTH - 4 }, max: { x: -67, y: 76.4, z: SOUTH + 1.5 } }, ...PLAIN],
   // the crates, stalls and signs painted on the city, from the shops to the river
   unpainted: [{ min: { x: -80, y: 62, z: NORTH - 3 }, max: { x: -53, y: 76, z: SOUTH + 1.5 } }],
-  stops: { stop: 'Riverside' },
+  after, stops: { stop: 'Riverside' },
   spots: { quay: mark(-94.4, 15.4, 0), north: mark(-124, 13, -90), south: mark(-75, 14, 90), steps: mark(STEPS[1].z, 10, 0), bar: mark(-99, 4, 90, 63.1), stop: mark(-70, 15.6, 90), 'gives-work': mark(-72, 18, 0), tea: mark(TEA.z, TEA.out - 1.15, 180), 'tea-keeper': mark(TEA.z, TEA.out + 0.95, 0) },
 };
