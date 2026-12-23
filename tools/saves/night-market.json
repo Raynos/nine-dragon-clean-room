@@ -1,6 +1,6 @@
 {
   "what": "Mission 1 is done, and he shut the page in the Night Market",
-  "row": "Continue in the city",
+  "row": "Play",
   "everywhere": true,
   "kept": {
     "both-hands.mark": "1797995618270",
@@ -13,6 +13,7 @@
     "test-one.heard": {},
     "test-one.mission": "m1",
     "test-one.shown": ["dash","walk","hook"],
+    "test-one.world": "2",
     "test-one.stay": "city",
     "test-one.stood": {"place":"city","at":{"x":8.2,"y":226.03,"z":88.55},"facing":23.81,"name":"Night Market"}
   }

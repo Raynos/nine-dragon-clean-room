@@ -8,6 +8,9 @@ const nth = (id: string): number => Number(id.slice(1));
 export const HERE: readonly string[] = Object.keys(files).sort((a, b) => nth(a) - nth(b));
 /** the missions the end of the one before leads into: those that have been played on this page from start to end. The others are there with ?m=N */
 export const SEEN: readonly string[] = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'];
+/** The missions that play inside the city, on its own floors. Only these are offered there: the others still open a small level of their own, and the owner wants one world (23 December 2026).
+ *  One is put in here in the same commit that brings it into the city and takes its old level away */
+export const INSIDE: readonly string[] = [];
 /** those whose look is finished too. Over every other one stands "Rough version. Not finished." */
 export const FINISHED: readonly string[] = ['m1'];
 /** as the story calls them. index.html has them once more: it shows the name before any script is there */
@@ -17,9 +20,8 @@ const places = import.meta.glob<{ free: Free }>('../../src/zone/places/*.ts');
 export const HOME = 'stair-street', PLACES: Readonly<Record<string, { mission: string; get?: () => Promise<{ free: Free }> }>> = { [HOME]: { mission: 'm3' }, ...Object.fromEntries(Object.entries(places).map(([path, get]) => [/([^/]+)\.ts$/.exec(path)![1], { mission: 'm3', get }])) };
 /** the missions that begin and end in the city, by the small files they bring */
 export const ZONES: Readonly<Record<string, ZoneOf>> = Object.fromEntries(Object.entries(import.meta.glob<{ zone: ZoneOf }>(['../../src/one/m*/zone.ts', '../../src/one/m*-zone.ts'], { eager: true })).map(([path, { zone }]) => [/\/(m\d+)(?:\/|-)zone\.ts$/.exec(path)![1], zone]));
-/** Where a new player stands after "Enter the city". 'city' sets him down on Dragon Gate Square, in the one city and with no door before it. A phone begins in the street: the square holds more than twice
- *  as much there (565 MB on the card and not 220), and no real phone has tried it yet. Once one has, this is 'city' for all. index.html has the same rule for the first picture */
-export const ARRIVES: string = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? HOME : 'city';
+/** Where a new player stands after "Play": on Dragon Gate Square, in the one city, on a phone too. index.html has the same for the first picture */
+export const ARRIVES = 'city';
 /** what a place is called that no district's card names: by its id, `night-market` is Night Market. index.html has these once more, for the moment before the page's script is there, and the two districts a player comes into most */
 export const CALLED: Readonly<Record<string, string>> = { [HOME]: 'Stair street', city: 'Nine Dragon', 'dragon-gate': 'Dragon Gate Square', 'new-tower': 'The New Tower' };
 /** whose picture and name stand over the way there: in the big city those of the district his spot lies in ('<district>/<name>') */
@@ -34,8 +36,12 @@ export function inCity(place: string, spot?: string | null, cards: readonly Pick
   const card = place === 'city' ? undefined : cards.find((c) => c.id === place && c.open); if (!card) return { place, ...(spot ? { spot } : {}) };
   const name = [spot, 'in', 'stop'].find((s) => s && s in card.spots) ?? Object.keys(card.spots)[0]; return { place: 'city', ...(name ? { spot: `${place}/${name}` } : {}) };
 }
+/** Where he is set down: always in the one city. The street of mission 3 is a small place of its own, entered by a door of the Red Door, and nobody is put there: neither by Play nor by a mission's
+ *  beginning or end (23 December 2026: with an old save "Enter the city" ended in it, and the owner looked for the city) */
+const DOORS: Readonly<Record<string, string>> = { 'red-door': 'door', foot: 'foot', 'his-door': 'stair' };
+export function lands(place: string, spot?: string | null, cards: readonly Pick<Card, 'id' | 'open' | 'spots'>[] = CARDS): { place: string; spot?: string } { const at = place === HOME ? inCity('red-door', DOORS[spot ?? ''] ?? 'rise', cards) : inCity(place, spot, cards); return at.place === 'red-door' ? { place: ARRIVES } : at; }
 /** where the missions begin and end as things are now */
-export const zonesNow = (cards?: Parameters<typeof inCity>[2]): Readonly<Record<string, ZoneOf>> => Object.fromEntries(Object.entries(ZONES).map(([id, z]) => { const b = inCity(z.begins.place, z.begins.at, cards); return [id, { ...z, begins: { ...z.begins, place: b.place, at: b.spot ?? z.begins.at } }]; }));
+export const zonesNow = (cards?: Parameters<typeof inCity>[2]): Readonly<Record<string, ZoneOf>> => Object.fromEntries(Object.entries(ZONES).map(([id, z]) => { const b = lands(z.begins.place, z.begins.at, cards); return [id, { ...z, begins: { ...z.begins, place: b.place, at: b.spot ?? z.begins.at } }]; }));
 /** the one after it; null: there is none yet */
 export const after = (id: string): string | null => HERE.find((x) => nth(x) === nth(id) + 1 && SEEN.includes(x)) ?? null;
 export async function missionOf(id: string): Promise<Mission> {

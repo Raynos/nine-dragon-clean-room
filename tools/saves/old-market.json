@@ -1,6 +1,6 @@
 {
   "what": "He stood in the night market of old, which was a place of its own, and then went into the city, an older one",
-  "row": "Continue in the city",
+  "row": "Play",
   "kept": {
     "both-hands.mark": "1797982303433",
     "test-one.both-hands.city.1": {"v":1,"turn":0,"at":1797982303428,"parts":{"camps":{"beaten":{},"rares":{},"thinned":{}},"time":{"t":96.43,"seed":453506040}}},
@@ -8,6 +8,7 @@
     "test-one.both-hands.mine.1": {"v":1,"turn":21,"at":1797982303428,"parts":{"beat":{"at":{}},"counter":{"on":{},"pencil":{}},"guards":{"wanted":null,"away":0,"caught":0,"beat":0},"homes":{"own":[],"put":{}},"hour":{"held":null},"looked":{"at":[]},"neighbours":{},"news":{"deeds":[],"said":{},"since":null},"seen":{"scenes":[]},"story":{"on":{"m1":"roof"},"over":[],"past":{"m1":[]},"chose":{},"flags":[],"carry":[],"tracked":null},"wheels":{},"won":{"camps":[],"heads":[],"rares":[],"finds":["dragon-gate.view-opening","dragon-gate.tea-house","dragon-gate.temple","dragon-gate.view-south-edge","dragon-gate.net","dragon-gate.low-corner"],"fallen":{}}}},
     "test-one.heard": {},
     "test-one.shown": ["hook","walk"],
+    "test-one.world": "2",
     "test-one.stay": "city",
     "test-one.stood": {"place":"night-market","at":{"x":16.06,"y":0.03,"z":-0.4},"facing":1.58}
   }

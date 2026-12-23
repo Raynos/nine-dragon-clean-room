@@ -1,6 +1,6 @@
 {
   "what": "Missions 1 and 2 are done, and he shut the page on Dragon Gate Square",
-  "row": "Continue in the city",
+  "row": "Play",
   "kept": {
     "both-hands.mark": "1797988481856",
     "test-one.amid": "m2",
@@ -12,6 +12,7 @@
     "test-one.heard": {"wall":["kilos","legs","left","trains","back","street"],"fair":["fair"],"burnt-stair":["candles","names"],"station":["clever","forty","hat","stalls","soup"],"street-before":["hat","bags"],"car-nine":["moved-up"]},
     "test-one.mission": "m2",
     "test-one.shown": ["walk","hook","cut","block","dash"],
+    "test-one.world": "2",
     "test-one.stay": "city",
     "test-one.stood": {"place":"city","at":{"x":2.15,"y":250.03,"z":90.46},"facing":4.6,"name":"Dragon Gate Square"}
   }

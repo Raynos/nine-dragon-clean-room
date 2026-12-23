@@ -1,6 +1,6 @@
 {
   "what": "Missions 1 to 5 are done, and he shut the page at the Red Door, far from the square",
-  "row": "Continue in the city",
+  "row": "Play",
   "kept": {
     "both-hands.mark": "1797990287133",
     "test-one.both-hands.city.1": {"v":1,"turn":0,"at":1797990284314,"parts":{"camps":{"beaten":{"hum-street.contractors":65.63},"rares":{"bell-runner":55.42},"thinned":{}},"time":{"t":90.6,"seed":296769685}}},
@@ -11,6 +11,7 @@
     "test-one.heard": {"street-after":["moved","cap"],"bridge":["stoppers","drones","got"],"wu-fight":["start","lean","print"],"street-before":["boots"],"house":["fits","tears"],"nine":["all","ring","goodnight"]},
     "test-one.mission": "m5",
     "test-one.shown": ["hook","walk","block","cut","dash"],
+    "test-one.world": "2",
     "test-one.stay": "city",
     "test-one.stood": {"place":"city","at":{"x":170.13,"y":192.04,"z":56.96},"facing":3.1,"name":"Red Door"}
   }

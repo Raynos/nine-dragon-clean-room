@@ -1,6 +1,6 @@
 {
   "what": "Mission 6 is done, and he shut the page on the stair street",
-  "row": "Continue in the city",
+  "row": "Play",
   "journeys": ["temple-street/stop"],
   "kept": {
     "both-hands.mark": "1797982269335",
@@ -13,6 +13,7 @@
     "test-one.heard": {"street-after":["moved"],"bridge":["stoppers","drones","got"],"wu-fight":["start","lean","print"],"street-before":["boots"],"house":["fits","tears"],"nine":["all","ring","goodnight"],"last-scene":["who","su-wan"],"stair-head":["clear","move","nobody","gone","people","hip"],"roof-drops":["inside"],"fall":["cuffs","carry","orange","sixteen","hold","peeked","did-you","past","nobody"],"quiet-floor":["nice","told","left","open","three"],"kang":["late"]},
     "test-one.mission": "m6",
     "test-one.shown": ["hook","walk","block","cut","dash","offer Slide"],
+    "test-one.world": "2",
     "test-one.stay": "stair-street",
     "test-one.stood": {"place":"stair-street","at":{"x":0,"y":0.03,"z":2.7},"facing":0}
   }

@@ -1,4 +1,4 @@
-// What stands over the missions while they stand still: go on, another mission he has reached, how hard it is, the settings, the whole game anew.
+// What stands over the missions while they stand still: go on, his gear, out of the mission, how hard it is, the settings.
 // Escape, P or Start. The first press of Escape only gives the mouse back (the browser keeps it to itself), so that pauses too.
 import type { Input } from '../../src/core/input';
 import type { Page, Row } from '../../src/menu/data';
@@ -8,17 +8,15 @@ import { easePage, NAMES } from '../../src/menu/pages/ease';
 import { settingsPage } from '../../src/menu/pages/settings';
 import { forget } from '../../src/menu/slots';
 import { CityFile, type Shelf } from '../../src/zone/saves';
-import { HOME, placeName, PLACES, SEEN, TITLES } from './missions';
+import { SEEN } from './missions';
 
 const nth = (id: string): number => Number(id.slice(1));
-/** the missions he has been in, in order: those the game leads into, up to the furthest */
-export const reached = (shelf: Shelf | null, here: string): string[] => { const far = Math.max(1, nth(here), nth(shelf?.getItem('far') ?? 'm1')); return SEEN.filter((id) => nth(id) <= far); };
 /** he is in it now: from here on he may choose it */
 export function arrived(shelf: Shelf | null, id: string): void { if (!SEEN.includes(id)) return; shelf?.setItem('mission', id); if (nth(id) > nth(shelf?.getItem('far') ?? 'm0')) shelf?.setItem('far', id); }
 /** everything the missions keep: his hero, his city, what he heard and was shown, how far he came. The settings stay */
 /** the mission in whose middle he is. Its first picture is of its beginning, and would show him a room he has long left (index.html, title.ts) */
 export const AMID = 'amid', /** the place of the city he was in last, and where he stood in it */ STOOD = 'stood';
-export function wipe(shelf: Shelf | null): void { forget(shelf, '1'); for (const k of [new CityFile(shelf, '1', []).key, 'mission', 'far', AMID, STOOD, 'stay', 'from', 'spot', 'heard', 'shown']) shelf?.removeItem(k); }
+export function wipe(shelf: Shelf | null): void { forget(shelf, '1'); for (const k of [new CityFile(shelf, '1', []).key, 'mission', 'far', WORLD, AMID, STOOD, 'stay', 'from', 'spot', 'heard', 'shown']) shelf?.removeItem(k); }
 /** what the menu has asked for is done when the page opens again: the page that goes away writes its save once more */
 export const ANEW = 'anew';
 /** the place of the city he is in; nothing: he is in a mission */
@@ -26,32 +24,21 @@ export const STAY = 'stay';
 /** the mission he came into the city from: he stands at its door */
 export const FROM = 'from';
 
-export interface Does { shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** to that mission; `fresh`: from its first beat */ go: (id: string, fresh: boolean) => void; whole: () => void; /** into the city; `place`: where he is in it now */ enters?: (place: string) => void; place?: string | null; /** and that place's id */ at?: string | null; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void; /** he has played it to its end */ done: (id: string) => boolean }
+/** which world his save is of. An older one, or none: it is wiped once (page.ts) */
+export const WORLD = 'world', NOW = '2';
+
+export interface Does { shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** out of the mission he is in, back to where he stood in the city */ leaves?: () => void; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void }
+/** No list of missions or places, and no new game: it is one world. He travels by its map, and takes a mission up where its mark stands */
 export const paused = (o: Does): Page => ({
   id: 'pause', title: 'Paused', han: '暫停', back: () => o.resume(false),
   rows: () => [
     { act: 'Go on', main: true, do: () => o.resume() },
     ...(o.gear ? [{ go: 'Gear', note: 'What you wear and carry', open: o.gear }] : []),
-    ...(o.enters && !o.place ? [{ act: 'Enter the city', note: 'Leave the mission for now', do: () => o.enters!(HOME) }] : []),
-    ...(o.enters && Object.keys(PLACES).length > 1 ? [{ go: 'Places', note: o.place ?? undefined, open: () => places(o) }] : []),
-    { go: 'Missions', note: o.place ?? TITLES[o.here], open: () => missions(o) },
+    ...(o.leaves ? [{ act: 'Leave the mission', note: 'Go on with it later at its mark', do: o.leaves }] : []),
     { go: 'Difficulty', note: NAMES[o.ease()], open: () => easePage(o.ease, o.setEase) },
     { go: 'Settings', open: settingsPage },
   ] satisfies Row[],
 });
-const places = (o: Does): Page => ({
-  id: 'places', title: 'Places', rows: () => Object.keys(PLACES).map((id): Row => ({ act: placeName(id), note: id === o.at ? 'You are here' : undefined, do: () => (id === o.at ? o.resume() : o.enters!(id)) })),
-});
-const missions = (o: Does): Page => {
-  const can = reached(o.shelf, o.here);
-  return {
-    id: 'missions', title: 'Missions', rows: () => [
-      ...SEEN.map((id): Row => ({ act: `${nth(id)}. ${TITLES[id]}`, off: !can.includes(id), note: !can.includes(id) ? 'Not reached yet' : id === o.here ? 'From its start' : o.done(id) ? 'Once more' : 'Go on there', do: () => o.go(id, id === o.here || o.done(id)) })),
-      { act: 'Begin the whole game anew', note: 'Hold', hold: 1, do: o.whole },
-      { text: 'Everything played so far is forgotten.', quiet: true },
-    ],
-  };
-};
 
 export class Pause {
   private menu: Menu | null = null; private free = -Infinity; private locked = false; private since = 0; private over = false; private talks = false; private apart = false;
