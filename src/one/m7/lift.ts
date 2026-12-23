@@ -20,7 +20,7 @@ export const CAR = { x: 4, z: 3, high: 3 } as const;
 export const STOPS = [62, 105, 142, 207] as const;
 export const WINCH = { x: 0.55, high: 0.9, z: 0.4 } as const;
 /** what he jumps from: a beam bridge the street has pushed out from the hill, over the car while it waits at the first stop */
-export const PLANK = { x0: -1.1, x1: 1.1, z0: -15, z1: -5.6, y: 1.9 } as const;
+export const PLANK = { x0: -1.1, x1: 1.1, z0: -15.6, z1: -6.45, y: 1.9 } as const;
 
 const IRON: Paint = { scan: 'metal-flaking', tint: [1.25, 0.72, 0.5], grime: 0.6 }, DARK: Paint = { scan: 'metal-sheet', tint: [0.62, 0.6, 0.58], grime: 0.6 }, GOLD: Paint = { scan: 'plain', tint: [0.72, 0.5, 0.18], metal: 1 }, DECK: Paint = { scan: 'wood-planks', tint: [1.15, 0.86, 0.62], grime: 0.6 }, ROCK: Paint = { scan: 'rock-dark', tint: [1.5, 1.3, 1.1], grime: 0.5 }, CARPET: Paint = { scan: 'plain', tint: [0.34, 0.03, 0.03] }, ROOF: Paint = { scan: 'metal-sheet', tint: [0.9, 0.76, 0.52], grime: 0.5 }, BULB: Paint = { scan: 'plain', tint: [1, 0.78, 0.42], glow: 1 };
 const lo = (b: BoxCol): V3 => [b.x - b.hx, b.y - b.hy, b.z - b.hz], hi = (b: BoxCol): V3 => [b.x + b.hx, b.y + b.hy, b.z + b.hz];
@@ -30,10 +30,12 @@ export const car = { up: STOPS[0] as number, was: STOPS[0] as number, put(up: nu
 const down = (between = 1): number => -(car.was + (car.up - car.was) * between);
 let share = 1;
 
-/** what he can stand on that goes by: the plank, and the deck of each bridge */
+/** where the bridges end: just outside the walkway on that side, which goes past them */
+const EDGE = -6.4;
+/** what goes by and is solid: the plank, the deck of each bridge, and its gate. The gate stands higher than it is drawn, but for the first, over which the plank lies: nobody walks out on them */
 export const PASSING: readonly BoxCol[] = [
   block(PLANK.x0, PLANK.x1, STOPS[0] + PLANK.y - 0.25, STOPS[0] + PLANK.y, PLANK.z0, PLANK.z1), block(-5, 3, STOPS[0] + PLANK.y - 3, STOPS[0] + PLANK.y, PLANK.z0 - 6, PLANK.z0),
-  ...STOPS.map((y) => block(-4, 4, y - CAR.high - 0.3, y - CAR.high, -12, -3.35)),
+  ...STOPS.map((y) => block(-4, 4, y - CAR.high - 0.3, y - CAR.high, -20, EDGE)), ...STOPS.map((y, i) => block(-4.2, 4.2, y - CAR.high, y + (i ? 4 : 1.2), EDGE - 0.15, EDGE)),
 ];
 const bodies = new WeakMap<Game, ReturnType<Game['fight']['phys']['platform']>>();
 /** it goes with the city, a tick at a time */
@@ -56,10 +58,10 @@ function tower(s: Shape): void {
 }
 /** a bridge from the cliff to the car's floor, with a gate in it, rails, and bulbs along them */
 function bridge(s: Shape, y: number): void {
-  const f = y - CAR.high; s.box([-4, f - 0.3, -30], [4, f, -3.35], DECK, { shift: Math.round(y) }); for (const x of [-3.7, 3.7]) s.box([x - 0.2, f - 0.9, -30], [x + 0.2, f - 0.3, -3.6], IRON);
-  for (const x of [-3.95, 3.95]) { s.box([x - 0.04, f + 1.02, -30], [x + 0.04, f + 1.1, -3.5], IRON); for (let z = -29; z < -3; z += 1.7) { s.box([x - 0.03, f, z - 0.03], [x + 0.03, f + 1.05, z + 0.03], IRON); if (Math.round(z) % 2) s.box([x - 0.05, f + 1.1, z - 0.05], [x + 0.05, f + 1.22, z + 0.05], BULB); } }
+  const f = y - CAR.high; s.box([-4, f - 0.3, -30], [4, f, EDGE], DECK, { shift: Math.round(y) }); for (const x of [-3.7, 3.7]) s.box([x - 0.2, f - 0.9, -30], [x + 0.2, f - 0.3, EDGE - 0.2], IRON);
+  for (const x of [-3.95, 3.95]) { s.box([x - 0.04, f + 1.02, -30], [x + 0.04, f + 1.1, EDGE], IRON); for (let z = -29; z < EDGE - 0.3; z += 1.7) { s.box([x - 0.03, f, z - 0.03], [x + 0.03, f + 1.05, z + 0.03], IRON); if (Math.round(z) % 2) s.box([x - 0.05, f + 1.1, z - 0.05], [x + 0.05, f + 1.22, z + 0.05], BULB); } }
   // the gate, shut: nobody gets on (four bars and a chain, up to a man's chest)
-  for (let x = -3.9; x < 4; x += 0.3) s.box([x - 0.02, f, -3.62], [x + 0.02, f + 1.3, -3.58], DARK); for (const h of [0.15, 1.28]) s.box([-3.95, f + h, -3.64], [3.95, f + h + 0.05, -3.56], DARK);
+  for (let x = -3.9; x < 4; x += 0.3) s.box([x - 0.02, f, EDGE - 0.12], [x + 0.02, f + 1.3, EDGE - 0.08], DARK); for (const h of [0.15, 1.28]) s.box([-3.95, f + h, EDGE - 0.14], [3.95, f + h + 0.05, EDGE - 0.06], DARK);
 }
 
 /** The car: a floor with a red carpet, posts of gold, a roof of glass in an iron frame, the winch on it; and the two walkways that hang beside it */

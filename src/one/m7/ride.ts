@@ -19,19 +19,24 @@ import { LEVEL, Roof, type Side, WALK } from './roof-fight';
 
 const DT = 1 / 60;
 /** m/s between the bridges, and past one of them; how near it (m) the bell rings and the car slows; how near a face he counts it (m) */
-export const RIDE = { fast: 1.7, slow: 0.55, bell: 7, past: 3, sees: 1.35, /** s after he is up there, if he counts nobody, till they find him */ finds: 24, all: 40 } as const;
+export const RIDE = { fast: 1.7, slow: 0.55, bell: 7, past: 3, sees: 1.35, /** s after he is up there, if he counts nobody, till they find him */ finds: 26, all: 40, /** s for each one that he gets by himself, up there and looking down */ alone: 0.7 } as const;
 
-/** where the forty stand, on the car's floor: five rows of eight, nobody quite in line; those by the glass look out over it, the rest over their shoulders */
-export const STAND: readonly { at: readonly [number, number]; facing: number }[] = Array.from({ length: RIDE.all }, (_, i) => {
-  const c = i % 8, r = Math.floor(i / 8), x = -3.4 + c * 0.97 + (hash2(i, 5) - 0.5) * 0.24, z = -2.45 + r * 1.22 + (hash2(i, 6) - 0.5) * 0.22; return { at: [x, z], facing: (r < 2 || (r === 2 && c % 2) ? Math.PI : 0) + (hash2(i, 7) - 0.5) * 0.9 };
-});
+/** Where the forty stand, on the car's floor: eight threes and eight twos, turned to each other, on a loose grid of sixteen. At a bridge they all turn to the glass (`out`) */
+export const STAND: readonly { at: readonly [number, number]; facing: number; out: number }[] = Array.from({ length: 16 }, (_, g) => {
+  const n = g % 2 === Math.floor(g / 4) % 2 ? 3 : 2, x = -2.75 + (g % 4) * 1.83 + (hash2(g, 5) - 0.5) * 0.3, z = -2 + Math.floor(g / 4) * 1.33 + (hash2(g, 6) - 0.5) * 0.16, from = hash2(g, 7) * 6.28, r = n === 3 ? 0.46 : 0.37;
+  return Array.from({ length: n }, (_, i) => {
+    const k = g * 3 + i, a = from + (i * 2 * Math.PI) / n + (hash2(k, 8) - 0.5) * 0.4; return { at: [x + Math.sin(a) * r, Math.max(-2.65, Math.min(2.65, z + Math.cos(a) * r))] as const, facing: a + Math.PI + (hash2(k, 9) - 0.5) * 0.5, out: (z < 0 ? Math.PI : 0) + (hash2(k, 10) - 0.5) * 0.7 };
+  });
+}).flat();
+/** their costumes are clean and new, but no signal colours: each nearer to its own grey */
+const calm = (c: number): number => { const v = [c >> 16, (c >> 8) & 255, c & 255] as const, y = 0.3 * v[0] + 0.55 * v[1] + 0.15 * v[2]; return v.reduce<number>((n, q) => (n << 8) | Math.round((q + (y - q) * 0.5) * 0.86), 0); };
 
 /** where each side of the roof is: over the edge there he comes */
 const FROM: Record<Side, Vec> = { left: { x: 0, y: 0.05, z: -2.4 }, right: { x: 0, y: 0.05, z: 2.4 }, open: { x: -3.4, y: 0.05, z: 0 }, rails: { x: 3.4, y: 0.05, z: 0 }, 'walk-left': { x: 0, y: 0.05, z: -CAR.z - WALK.off }, 'walk-right': { x: 0, y: 0.05, z: CAR.z + WALK.off } };
 
 /** the ride as it stands: it goes on from beat to beat, as long as the place is there */
 export class Ride implements Extra {
-  /** up to which of the four bridges he has come; the first is where he gets on */ at = 0; aboard = false; t = 0; readonly seen = new Set<number>(); readonly roof = new Roof(); readonly up: Foe[] = []; private sent = false; private waved = false; /** the bell has rung for the bridge they are at (he gets on at one) */ private rang = true; private speed = 0; private boss: Winchman | null = null; private people: { view: CrowdView; all: Standing[] } | null = null; private over = false; private clock = 0;
+  /** up to which of the four bridges he has come; the first is where he gets on */ at = 0; aboard = false; t = 0; readonly seen = new Set<number>(); readonly roof = new Roof(); readonly up: Foe[] = []; private sent = false; private waved = false; private since = 0; private strays = 0; /** the bell has rung for the bridge they are at (he gets on at one) */ private rang = true; private speed = 0; private boss: Winchman | null = null; private people: { view: CrowdView; all: Standing[] } | null = null; private over = false; private clock = 0;
   constructor(readonly game: Game) { rides.set(game, this); game.extras.add(this); game.moves = () => passes(game); passes(game); if (painted()) void this.fill(); }
   static of(game: Game, fresh: boolean): Ride { const r = rides.get(game); if (r && !fresh) return r; r?.stop(); return new Ride(game); }
   /** the forty behind the glass */
@@ -50,6 +55,10 @@ export class Ride implements Extra {
     const { game, roof } = this, { hero, fight } = game, p = hero.pos; this.t += DT;
     if (!this.aboard) { this.aboard = hero.grounded && Math.abs(p.x) < CAR.x && Math.abs(p.z) < CAR.z && Math.abs(p.y) < 0.3; if (!this.aboard) { this.t = 0; car.goes(0); return; } game.sound('lever', { x: 0, y: 0, z: 0 }); }
     if (Math.abs(p.y) < 0.4) STAND.forEach(({ at: [x, z] }, i) => { if (!this.seen.has(i) && Math.hypot(p.x - x, p.z - z) < RIDE.sees) { this.seen.add(i); if (this.seen.size % 5 === 0) game.sound('table_tap', { x, y: 0, z }); } });
+    // (and slowly by himself, those next to him first, so that nobody looks for the last three while he fights)
+    if ((this.since += DT) > RIDE.alone && this.seen.size < RIDE.all) { this.since = 0; let best = -1, far = Infinity; STAND.forEach(({ at: [x, z] }, i) => { const d = Math.hypot(p.x - x, p.z - z); if (!this.seen.has(i) && d < far) { far = d; best = i; } }); if (best >= 0) this.seen.add(best); }
+    // (whoever has got onto a bridge after all is fetched back)
+    this.strays = hero.grounded && p.z < -6.3 ? this.strays + DT : 0; if (this.strays > 0.8) { this.strays = 0; game.put('roof'); }
     // they find him: when he has them all, or stood about for long enough
     const live = this.up.filter((f) => f.alive && !f.yielded); if (!this.sent && (this.seen.size >= RIDE.all || this.t > RIDE.finds)) { this.sent = true; roof.at(1); }
     if (this.sent) {
@@ -69,7 +78,12 @@ export class Ride implements Extra {
   draw(dt: number): void {
     const { people, game } = this; if (!people) return; this.clock += dt;
     // (forty faces light up when the bell rings, and go out again when the bridge has gone by)
-    for (const [i, s] of people.all.entries()) { s.pose = this.lit ? (i % 3 ? 'up' : 'shades') : i % 2 ? null : 'pockets'; }
+    const h = game.hero.pos; for (const [i, s] of people.all.entries()) {
+      const { facing, out, at: [x, z] } = STAND[i]!, to = this.lit ? out : facing; s.facing += Math.atan2(Math.sin(to - s.facing), Math.cos(to - s.facing)) * Math.min(1, dt * (2.5 + (i % 5) * 0.5));
+      s.pose = this.lit ? (i % 3 === 0 ? 'shades' : i % 3 === 1 ? 'up' : null) : i % 3 === 0 ? 'talk' : i % 3 === 1 ? 'listen' : 'pockets';
+      // (some look up when he lands, and so does whoever has him right over his head)
+      s.look = this.aboard && (this.t < 4 + (i % 4) ? i % 3 !== 2 : Math.hypot(h.x - x, h.z - z) < 0.9) ? { x: h.x, y: h.y + 0.5, z: h.z } : null;
+    }
     people.view.draw(dt, this.clock, game.camera.position, people.all, null);
   }
   stop(): void { if (this.over) return; this.over = true; const { game } = this; game.moves = null; game.extras.delete(this); rides.delete(game); this.people?.view.stop(); for (const f of this.up) if (game.fight.foes.includes(f)) game.fight.remove(f); }
@@ -82,7 +96,7 @@ export const faces: Beat = ({ game, fresh }) => {
   if (fresh) { car.put(STOPS[0]); game.put('start'); } const ride = Ride.of(game, fresh);
   const playing: Goes & { readonly todo: { text: string; at?: Vec } | null } = {
     get to() { return ride.aboard ? null : { x: 0, y: 0, z: -1.6 }; }, get count() { return ride.aboard ? `Faces ${ride.seen.size} / ${RIDE.all}` : null; },
-    get todo() { return ride.aboard ? null : { text: 'Jump on the lift' }; },
+    get todo() { return !ride.aboard ? { text: 'Jump on the lift' } : ride.seen.size < RIDE.all && !ride.up.length ? { text: 'Walk over the glass' } : null; },
     tick() { ride.play(); return ride.done ? 'done' : 'on'; }, skip() { ride.skip(); }, stop() {},
   };
   return playing;

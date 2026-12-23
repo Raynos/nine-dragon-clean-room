@@ -71,7 +71,7 @@ const SAVED: readonly Put[] = ([
 
 export const gap: BuildPlace = async () => {
   const s = new Shape(), city = new Shape(), up = steps(HILL), into = passage(HILL), all: [Solid, Paint][] = [];
-  all.push([block(-26, 26, -2, 0, -14 + WALL, 22 + WALL, 'floor'), PAVE], [block(-26, 26, 0, 1.1, 21.6 + WALL, 22 + WALL), OLD], [block(-32, -16, 0, 41, -16 + WALL, 2 + WALL), { ...OLD, tint: [0.8, 0.86, 0.84] }], [block(16, 34, 0, 57, -17 + WALL, 1 + WALL), { scan: 'concrete-boards', tint: [1.05, 0.88, 0.76], grime: 0.7 }], [block(-40, 40, 0, 74, -24 + WALL, -17 + WALL), { scan: 'rock-dark', grime: 0.8 }]);
+  all.push([block(-26, 26, -2, 0, -14 + WALL, 22 + WALL, 'floor'), PAVE], [block(-26, 26, 0, 1.1, 21.6 + WALL, 22 + WALL), OLD], [block(-32, -16, 0, 41, -16 + WALL, 2 + WALL), { ...OLD, tint: [0.8, 0.86, 0.84] }], [block(16, 34, 0, 57, -17 + WALL, 1 + WALL), { scan: 'concrete-boards', tint: [1.05, 0.88, 0.76], grime: 0.7 }], [block(-40, 40, 0, 13, -24 + WALL, -17 + WALL), { scan: 'rock-dark', tint: [1.6, 1.6, 1.7], grime: 0.6 }]);
   for (const [b, p] of all) s.box(lo(b), hi(b), p);
   // (one ground for all of it: with the two paints of the falls it lay there like a chessboard)
   drawHeap(s, { dark: EARTH, old: EARTH, brick: BRICK, iron: IRON }, 160, true); broken(s); rooms(s, 16, -10, 7.6);
@@ -89,8 +89,8 @@ export const gap: BuildPlace = async () => {
   if (painted()) {
     const a = airAt(clock, 0.16, 0.5, SUN), old = dressed(seen.map((x): P3 => [x, 1.7, 15 + BLOCK.front]), a, -BLOCK.down, held, { y: 0, x: 26, z0: BLOCK.front - 14, z1: BLOCK.front + 22 }), far = dressed(seen.map((x): P3 => [x, 1.7, 15]), a, 0, [...ACROSS]); old.position.z = WALL - BLOCK.front; far.position.z = WALL; round.add(old, far);
   } else around(city, 0, [...ACROSS]);
-  // what stops the light: the hill in steps of a metre, for its triangles are too fine for that
-  const stairs = Array.from({ length: 24 }, (_, i): Solid => { const z = 16 - i; return block(-12, 12, -1, Math.max(0.05, (heapTop(0, z - 0.5) ?? 0) - 0.5), z - 1, z); }).filter((b) => !(b.z < IN.z0 + 0.5 && b.z > IN.end - 0.5)).concat(Array.from({ length: 5 }, (_, i): Solid[] => { const z = 9 - i, h = (heapTop(0, z - 0.5) ?? 0) - 0.5; return [block(-12, 6.6, -1, h, z - 1, z), block(8.9, 12, -1, h, z - 1, z)]; }).flat());
+  // what stops the light: the hill in squares of two metres, each a little under the lowest of its corners, for its triangles are too fine for that. (By the height of its middle alone, its two sides lay inside, where no morning sun reached them)
+  const stairs = Array.from({ length: 13 * 14 }, (_, n): Solid | null => { const x = -13 + 2 * (n % 13), z = 16 - 2 * Math.floor(n / 13), h = Math.min(...[0, 1, 2].flatMap((a) => [0, 1, 2].map((b) => heapTop(x + a, z - b) ?? 0))) - 0.4; return h < 0.3 || (x + 2 > IN.x - 1.2 && x < IN.x + 1.2 && z > IN.end - 0.5 && z - 2 < IN.z0 + 0.5) ? null : block(x, x + 2, -1, h, z - 2, z); }).filter((b) => b !== null);
   const mid = (z0 + z1) / 2;
   return {
     look: { shapes: { gap: s, city }, movers: slabs.movers() }, things: [...await laid(SAVED), ...await things(), round], ground: { solids: [...all.map(([b]) => b), ledge, ...up.map((b) => slanted(b)), ...into.map((b, i) => slanted(b, i < 1 ? 'floor' : 'wall'))] }, solids: lights([...all.map(([b]) => b), ...stairs]), lamps: s.lamps, lights: { clock, open: 5, bearing: SUN },
