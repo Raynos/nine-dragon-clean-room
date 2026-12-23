@@ -157,7 +157,7 @@ const w = {
       const ask = way.request(), url = ask.url(), name = new URL(url).pathname.split('/').pop(), start = new URL(url).pathname === '/'; if (!url.startsWith(ORIGIN)) return way.continue();
       if (start && ask.isNavigationRequest()) { it.old = false; it.times++; } else if (it.old && lost.test(name) && !has.has(url)) { it.gone.add(url); return way.fulfill({ status: 404, body: '' }); }
       if (!start && (it.old || !name.endsWith('.js'))) return way.continue();
-      if (name === is) { const r = await fetch(url.replace(is, was)); return way.fulfill({ status: 200, contentType: 'text/javascript', body: (await r.text()).replaceAll(was, is) }); }
+      if (is && name === is) { const r = await fetch(url.replace(is, was)); return way.fulfill({ status: 200, contentType: 'text/javascript', body: (await r.text()).replaceAll(was, is) }); }
       const answer = await way.fetch(), text = await answer.text(); if (start && !was) { was = /assets\/(one-[\w-]+\.js)/.exec(text)?.[1] ?? ''; if (!was) throw new Error('the start page names no script one-….js'); is = 'one-ANEWER01.js'; }
       return way.fulfill({ response: answer, body: was ? text.replaceAll(was, is) : text });
     });
