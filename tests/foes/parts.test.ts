@@ -1,15 +1,14 @@
 // A head made beforehand in a worker (src/yard/parts.ts) is the one create() would have made.
 import { describe, expect, it } from 'vitest';
 import { CREW, HO } from '../../src/foes/clips/crew';
-import { COURIER_OUTFIT } from '../../src/hero/garments';
 import { create, type Hero } from '../../src/hero/hero';
+import { HIM } from '../../src/hero/him';
 import type { Tier } from '../../src/hero/params';
 import { headOf } from '../../src/town/shared';
 import { tailor } from '../../src/town/tailor';
 import { orderOf, partsOf, type Whose } from '../../src/yard/parts';
 import * as THREE from 'three/webgpu';
 
-const HIM: Whose = { params: {}, seed: 1, outfit: COURIER_OUTFIT };
 const meshes = (h: Hero): [string, number[]][] => (h.meshes as THREE.Mesh[]).filter((m) => m.name === 'head' || m.name === 'eyeShade').map((m) => [m.name, Array.from(m.geometry.attributes.position.array as Float32Array)]);
 
 describe('a head made beforehand', () => {

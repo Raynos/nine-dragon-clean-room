@@ -2,7 +2,7 @@
 // his shoulder. For a person to look at: a number cannot say that a cut looks right.
 //   ?strip=cut               one clip, or several: cut,back,thrust (each goes on from the last, as they are fought)
 //   ?at=0,0.3,0.5,1,1.5,2    the moments, as phases     ?views=side,front,play     ?gap=1.7 how far off the man stands
-import { COURIER_OUTFIT } from '../hero/garments';
+import { HIM } from '../hero/him';
 import { GANG } from '../hero/gang';
 import { create } from '../hero/hero';
 import type { HeroState } from '../hero/state';
@@ -20,7 +20,7 @@ export async function strip(stage: Stage, q: URLSearchParams, out: HTMLElement):
   const names = (q.get('strip') || 'cut').split(',') as BlowName[], views = (q.get('views') ?? 'side,front,play').split(',');
   const at = (q.get('at') ?? '0.25,0.5,0.75,0.9,1,1.25,1.6,2,2.5,3').split(',').map(Number), gap = Number(q.get('gap') ?? 1.75);
   const W = Number(q.get('w') ?? 260), H = Number(q.get('h') ?? 300);
-  const hero = create({}, 1, 'hero', { outfit: COURIER_OUTFIT }), role = GANG.cleaver_boy[0], man = create(role.params, role.seed, 'npc', { outfit: role.outfit });
+  const hero = create(HIM.params, HIM.seed, 'hero', { outfit: HIM.outfit }), role = GANG.cleaver_boy[0], man = create(role.params, role.seed, 'npc', { outfit: role.outfit });
   stage.scene.add(hero.group, man.group);
   if (q.get('man') === '0') man.group.visible = false;
   stage.size(W, H, 2);

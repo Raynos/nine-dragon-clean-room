@@ -3,8 +3,8 @@
 // Three ways to draw: `live`, once in each of the browser's own frames, as a game does; `stepped`, several in one, as a film is
 // made (render/step.ts); and `careless`, stepped without saying so, which must fail or this page sees nothing.
 import * as THREE from 'three/webgpu';
-import { COURIER_OUTFIT } from '../hero/garments';
 import { create } from '../hero/hero';
+import { HIM } from '../hero/him';
 import type { HeroState } from '../hero/state';
 import { nextPicture } from '../render/step';
 import { Person } from './people';
@@ -16,7 +16,7 @@ async function boot(): Promise<Record<string, Record<string, string>>> {
   const renderer = new THREE.WebGPURenderer({ canvas, forceWebGL: new URLSearchParams(location.search).get('gl') === '1' });
   await renderer.init(); renderer.setPixelRatio(1); renderer.setSize(SIZE, SIZE, false);
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50); camera.position.set(0, 1, 4); camera.lookAt(0, 1, 0);
-  const still = { x: 0, y: 0, z: 0 }, hero = create({}, 1, 'hero', { outfit: COURIER_OUTFIT }), grey = new Person('zhen');
+  const still = { x: 0, y: 0, z: 0 }, hero = create(HIM.params, HIM.seed, 'hero', { outfit: HIM.outfit }), grey = new Person('zhen');
   const st: HeroState = { pos: { ...still }, facing: 0, vel: { ...still }, grounded: true, mode: 'move' };
   const bodies: Body[] = [
     { name: 'the real body', group: hero.group, put: (x) => { st.pos.x = x; hero.update(1 / 60, st); } },

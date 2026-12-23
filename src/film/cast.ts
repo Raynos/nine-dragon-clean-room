@@ -5,7 +5,7 @@ import * as THREE from 'three/webgpu';
 import { ZHEN } from '../duel/body';
 import { Worn } from '../faces/worn';
 import { CREW, HO, lidOn, ringOn } from '../foes/clips/crew';
-import { COURIER_OUTFIT } from '../hero/garments';
+import { HIM } from '../hero/him';
 import { partsOf } from '../yard/parts';
 import type { GangRole } from '../hero/gang';
 import { create, type Hero } from '../hero/hero';
@@ -23,7 +23,7 @@ const RAD = Math.PI / 180, UP = V(0, 1, 0), ACROSS = V(1, 0, 0);
 
 /** who has which body, and which finished head */
 const WHO: Record<Kind, { role: Pick<GangRole, 'params' | 'seed' | 'outfit'>; head: string | null }> = {
-  tao: { role: { params: {}, seed: 1, outfit: COURIER_OUTFIT }, head: 'ren-tao' },
+  tao: { role: HIM, head: 'ren-tao' },
   zhen: { role: ZHEN, head: 'zhen' },
   ho: { role: HO, head: 'ho' },
   guard: { role: CREW[0], head: null },

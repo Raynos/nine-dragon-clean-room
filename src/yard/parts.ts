@@ -8,6 +8,7 @@ import * as THREE from 'three/webgpu';
 import { COURIER_OUTFIT } from '../hero/garments';
 import type { GangRole } from '../hero/gang';
 import type { HeadBuild } from '../hero/head';
+import { HIM } from '../hero/him';
 import type { Tier } from '../hero/params';
 import { headOf } from '../town/shared';
 import type { Made, Order } from '../town/tailor';
@@ -17,8 +18,6 @@ export type Whose = Pick<GangRole, 'params' | 'seed' | 'outfit'>;
 /** as create() takes them */
 export interface Parts { head: HeadBuild; face: THREE.Texture }
 
-/** the hero as yard/bodies.ts makes him */
-const HIM: Whose = { params: {}, seed: 1, outfit: COURIER_OUTFIT };
 /** what the worker is asked for. `covered`: he gets a finished head (src/faces) over this one, so its face is only painted in case that never comes */
 export function orderOf({ params, seed, outfit }: Whose, tier: Tier, covered = false): Order {
   const { boots, hair } = outfit, near = tier === 'hero' || tier === 'heroPhone';

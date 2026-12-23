@@ -4,6 +4,7 @@ import type { Game } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { Worn } from '../../faces/worn';
 import type { CreateOptions, Hero } from '../../hero/hero';
+import { HIM } from '../../hero/him';
 import type { Contact } from '../../hero/state';
 import type { GangRole } from '../../hero/gang';
 import type { Tier } from '../../hero/params';
@@ -21,7 +22,7 @@ export const OLD_MAN = guest(4, 0x16181c), WIFE = guest(5, 0x5c1f4a, 0xb08a3c), 
 /** one of them, where he stands; drawn from the first picture on, so that nobody comes late by a shader */
 export function stands(game: Game, role: Role, at: Stands, tier: Tier = 'npc'): Standing { const w = new Standing(game.scene, role, at, { tier }); game.extras.add(w); game.light.edge?.on(w.body.group); return w; }
 /** he himself, in somebody else's black evening coat: no hat, no sword, no scarf. His head is his own */
-export const IN_BLACK: Role = { ...guest(0, 0x121114), seed: 1, params: {} };
+export const IN_BLACK: Role = { ...guest(0, 0x121114), seed: HIM.seed, params: HIM.params };
 /** his own head on that body, and the straw hat off it: a waiter has it in a tablecloth */
 export const bareheaded = (body: Hero): Promise<void> => Worn.on(body, 'ren-tao', { close: true }).then((w) => { for (const p of (w as unknown as { people: { hat: { visible: boolean } }[] }).people) p.hat.visible = false; }, (e: unknown) => { console.warn('his head does not come:', e); });
 
