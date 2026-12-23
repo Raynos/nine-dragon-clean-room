@@ -12,7 +12,7 @@ import { LEANS, held } from '../../src/districts/temple-street/rail';
 import { shapes } from '../../src/districts/temple-street/shapes';
 import { AT, LEDGE, OVER, edge, toCity, toHollow } from '../../src/districts/temple-street/where';
 import { zone } from '../../src/districts/temple-street/zone';
-import { CARDS } from '../../src/zone/city/district';
+import { CARDS, whose } from '../../src/zone/city/district';
 import { Edge, closed, shuts } from '../../src/zone/city/edge';
 
 const feet = [...people.stands.map((s) => ({ id: s.id, p: s.at })), ...people.rounds.flatMap((r) => r.along.map((p, i) => ({ id: `${r.id} ${i}`, p })))].map(({ id, p }) => ({ id, ...toHollow(p) }));
@@ -62,4 +62,14 @@ test('every man of a gang has floor on his map, and so has the whole lane betwee
   for (const c of zone.camps) for (const f of c.bands.flat()) for (const o of by(f.at)) shut.push([c.id, toHollow(f.at), o]);
   for (let s = 6; s < 50; s += 0.5) for (const o of by(toCity(-2.6, 0.05, s))) shut.push(['lane', s, o]);
   expect(shut).toEqual([]);
+});
+
+// (a wedge at the rail was nobody's floor, so Lady Sung's street had it: the quest's road took him for through the gate already, turned him round, and he went to and fro for good)
+test('whoever comes down the stair is in Temple Street until he goes over the slab', () => {
+  const from = card.ways!.filter((w) => w.to === 'temple-stair-low').map((w) => w.at), over = card.ways!.find((w) => w.to === 'riverside-street')!.at, wrong: string[] = [];
+  for (const a of from) for (let k = 0; k <= 1; k += 0.02) for (const side of [-0.6, 0, 0.6]) {
+    const dx = over.x - a.x, dz = over.z - a.z, l = Math.hypot(dx, dz), left = (1 - k) * l; if (left < 1) continue;
+    const p = { x: a.x + dx * k - (dz / l) * side, y: a.y, z: a.z + dz * k + (dx / l) * side }, is = whose(p, null)?.id; if (is === 'riverside-street' || is === undefined) wrong.push(`${p.x.toFixed(1)}, ${p.z.toFixed(1)}: ${is}`);
+  }
+  expect(wrong).toEqual([]);
 });

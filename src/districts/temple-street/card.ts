@@ -26,7 +26,8 @@ const PART = (52 - LEDGE[0]) / 10, walk = Array.from({ length: 10 }, (_, i) => {
 export const card: Card = {
   id: 'temple-street', number: 9, name: 'Temple Street', box: { min: { x: -156, y: 104, z: -30 }, max: { x: -97, y: 140.2, z: 48 } },
   // (the stair's box and Lady Sung's street lie over its ledge and the arcade in the north)
-  floor: ([[-12, -29.4], [5.3, -29.4], [6, -26], [6.8, -17.6], [7.3, 0], [7.3, 12], [5.9, 16], [5.5, 24], [3.6, 40], [2, 53.4], [-12.5, 53.4]] as const).map(([q, s]) => { const { x, z } = toCity(q, 0, s); return [x, z] as const; }),
+  /* (and the wedge at the rail between the stair's floor and this one: Lady Sung's street claimed it, and the arrow sent whoever came down the stair to and fro there) */
+  floor: ([[-12, -29.4], [2.5, -29.4], [4.9, -30.7], [5.7, -29.4], [6, -26], [6.8, -17.6], [7.3, 0], [7.3, 12], [5.9, 16], [5.5, 24], [3.6, 40], [2, 53.4], [-12.5, 53.4]] as const).map(([q, s]) => { const { x, z } = toCity(q, 0, s); return [x, z] as const; }),
   covers: [
     ...[...FRONT, ...BACK].map(([q, s]) => about(q, s, 2.35, 2.35, -1.2, 21.7)), ...HOUSES.map((h) => about(-6.9, h.s, 5.2, 4.9, -1.45, 9.7)), about(BURIAL.q, BURIAL.s, 2.6, 2.6, -0.1, 5.5),
     // the rooms behind the arcade, whose fronts are new
@@ -35,7 +36,7 @@ export const card: Card = {
     { min: { x: -162, y: 131.5, z: -8 }, max: { x: -112, y: 140.1, z: 50 } },
   ],
   unpainted: [{ min: { x: -161, y: 108, z: -8 }, max: { x: -113, y: 131, z: 47 } }, { min: { x: -121, y: 108, z: -29 }, max: { x: -98, y: 118, z: -5 } }],
-  open: true, stops: { stop: 'Temple Street' }, walk,
+  open: true, stops: { stop: 'Temple Street' }, /* (and the closed rooms of a story, in the air over the gorge: one/stories/temple-street/dead-on-paper.ts) */ walk: [...walk, { min: { x: -116.5, y: 115.5, z: 6 }, max: { x: -99.5, y: 130, z: 33.8 } }],
   // both ends: the wall stair to the north, in the arcade and out on the shelf, and the great roof to the south. Neither is dressed yet
   ways: [
     { ...mark(-3.85, -29.4, 180), wide: 2.9, high: 4.4, over: 3.7, to: 'temple-stair-low' }, { ...mark(2.25, -29.4, 180), wide: 5, high: 4.4, over: 6, to: 'temple-stair-low' },
