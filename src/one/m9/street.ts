@@ -37,9 +37,9 @@ function handle(): THREE.Group {
 /** Three of her tables, carried out and thrown over in the dark, with the cards that lay on them. Under the ground until then */
 export const TABLES = 'her tables on their sides';
 function tables(): THREE.Group {
-  const g = new THREE.Group(), { half: X, tables: { z, to, high: h } } = STREET, r = dice(41), cloth = new THREE.MeshStandardNodeMaterial({ color: 0x1f5a3c, roughness: 0.95 }), wood = new THREE.MeshStandardNodeMaterial({ color: 0x4a2814, roughness: 0.5 }), card = new THREE.MeshStandardNodeMaterial({ color: 0xd9cfb6, roughness: 0.7 }), w = (to + X) / 3;
+  const g = new THREE.Group(), { half: X, tables: { z, to, high: h } } = STREET, r = dice(41), cloth = new THREE.MeshStandardNodeMaterial({ color: 0x4fae7c, roughness: 0.95 }), wood = new THREE.MeshStandardNodeMaterial({ color: 0x9a6236, roughness: 0.5 }), card = new THREE.MeshStandardNodeMaterial({ color: 0xf2ead4, roughness: 0.7 }), w = (to + X) / 3;
   for (let i = 0; i < 3; i++) {
-    const t = new THREE.Group(), long = w - 0.06; t.position.set(-X + w * (i + 0.5), 0, z + (r() - 0.5) * 0.16); t.rotation.y = (r() - 0.5) * 0.12;
+    const t = new THREE.Group(), long = w - 0.06; t.position.set(-X + w * (i + 0.5), 0, z + (r() - 0.5) * 0.16); t.rotation.y = (r() - 0.5) * 0.26;
     t.add(mesh(new THREE.BoxGeometry(long, h, 0.05).translate(0, h / 2, 0), wood), mesh(new THREE.BoxGeometry(long - 0.16, h - 0.16, 0.02).translate(0, h / 2, 0.031), cloth));
     for (const y of [0.03, h - 0.03]) t.add(mesh(new THREE.BoxGeometry(long, 0.06, 0.09).translate(0, y, 0.02), wood)); for (const x of [-1, 1]) t.add(mesh(new THREE.BoxGeometry(0.06, h, 0.09).translate(x * (long / 2 - 0.03), h / 2, 0.02), wood));
     for (const x of [-1, 1]) for (const y of [0.1, h - 0.1]) t.add(mesh(new THREE.CylinderGeometry(0.028, 0.02, 0.62, 10).rotateX(-Math.PI / 2).translate(x * (long / 2 - 0.14), y, -0.33), wood)); g.add(t);
@@ -59,7 +59,7 @@ function far(): THREE.Object3D {
   // (houses on the far bank, storey over storey, and under each lamp its long light on the water)
   for (let i = 0; i < n; i++) {
     const house = Math.floor(r() * 46), a = -1 + house * 0.056 + r() * 0.03, d = 120 + ((house * 37) % 90), x = 8 + Math.cos(a) * d, z = -Math.sin(a) * d + 6, y = -38 + Math.floor(r() * r() * (5 + (house * 7) % 9)) * 3.2, s = 0.4 + r() * 0.45; q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), -Math.PI / 2 + a); c.setHex(HUES[Math.floor(r() ** 2 * HUES.length)]).multiplyScalar(1.2 + r() * 1.6);
-    all.setMatrixAt(i, m.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(s, s * (1 + r() * 0.8), 1))); all.setColorAt(i, c); all.setMatrixAt(n + i, m.compose(new THREE.Vector3(x * 0.93, -40.4, z * 0.93), q, new THREE.Vector3(s * 1.3, 4 + r() * 5, 1))); all.setColorAt(n + i, c.multiplyScalar(0.1));
+    all.setMatrixAt(i, m.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(s, s * (1 + r() * 0.8), 1))); all.setColorAt(i, c); all.setMatrixAt(n + i, m.compose(new THREE.Vector3(x * 0.93, -40.4, z * 0.93), q, new THREE.Vector3(s * 1.3, 4 + r() * 5, 1))); all.setColorAt(n + i, c.multiplyScalar(0.045));
   }
   all.name = FAR; all.frustumCulled = false; return all;
 }
