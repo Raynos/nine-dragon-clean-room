@@ -88,6 +88,7 @@ describe('what a mission brings him', () => {
   });
   it('gives the oiled umbrella once, for the slot of small things he carries', () => {
     const g = newGear(), thing = reward(g, 'oiled-umbrella')!; expect(BASES[thing.base]).toMatchObject({ slot: 'module', name: 'Oiled umbrella' }); expect(thing).toMatchObject({ grade: 2, level: 4 }); expect(reward(g, 'oiled-umbrella')).toBeNull(); stow(g, thing); wear(g, thing.id); expect(wornOf(g, 4).luck).toBeGreaterThan(0);
+    const coat = reward(g, 'nine-pocket-coat')!; expect(BASES[coat.base]).toMatchObject({ slot: 'coat', name: 'Nine-pocket coat' }); expect(coat).toMatchObject({ grade: 2, level: 8 }); expect(reward(g, 'nine-pocket-coat')).toBeNull();
   });
   it('gives the soft shoes once: boots of level 5 with the breath of such boots', () => {
     const g = newGear(), shoes = reward(g, 'soft-shoes')!; expect(BASES[shoes.base]).toMatchObject({ slot: 'boots', name: 'Soft shoes' }); expect(shoes).toMatchObject({ grade: 2, level: 5 }); expect(reward(g, 'soft-shoes')).toBeNull(); expect(canDiscard(shoes)).toBe(false);
