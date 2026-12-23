@@ -187,6 +187,8 @@ async function take() {
         const mission = /\/one\/?\?/.test(round.url), from = Date.now();
         if (mission) { const is = await uncovered(ab, 60); if (is === 'no game' || is === 'covered') throw new Late(`the page had not uncovered itself after 60 s: ${await ab('eval', 'document.getElementById("wait")?.textContent||""').catch(() => '')}`); }
         shown = Date.now(); all(next ? `in the page your last wish left open (alone=1 opens it anew): ${round.url}` : `open after ${((Date.now() - from) / 1000).toFixed(0)} s: ${round.url}`);
+        // (a page that loaded itself anew stands at its start again: pictures of the wrong place were once called good. The hour it was opened tells)
+        const born = await ab('eval', 'performance.timeOrigin'), meant = round.steps.some((s) => s.what === 'js' && /reload|location/.test(s.how)), same = async () => { if (!meant && await ab('eval', 'performance.timeOrigin') !== born) throw new Error('the page loaded itself anew between two steps, so what you set up in it is gone: no picture of that. Ask again; if it happens every time, look why the page does it'); };
         for (const s of round.steps) {
           if (Date.now() - from > 100_000) throw new Error('over 100 s: others wait. Ask for one place and one look at a time');
           const most = Math.max(0, 101 - (Date.now() - from) / 1000);   // (a wait of 1500, meant as ms, once kept a browser from everybody for 25 minutes)
@@ -196,7 +198,7 @@ async function take() {
           else {
             mkdirSync(dirname(s.how), { recursive: true });
             if (mission) { const is = await uncovered(ab, 60); if (is !== 'clear') said[s.for].push(is === 'dark' ? 'black here: the beat itself holds the picture dark' : `the page was still ${is} after 60 s`); }
-            await ab('screenshot', s.how); said[s.for].push(s.how);
+            await same(); await ab('screenshot', s.how); await same().catch((e) => { rmSync(s.how, { force: true }); throw e; }); said[s.for].push(s.how);
           }
         }
       };
