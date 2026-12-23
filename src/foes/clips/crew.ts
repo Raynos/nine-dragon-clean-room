@@ -73,7 +73,7 @@ export function cutOn(body: Hero): THREE.Object3D {
 }
 /** Ho's helmet, a size too big, a little over one ear. `lid.rotation` is his to push straight */
 export function lidOn(body: Hero): THREE.Object3D {
-  const { id, m, restPos, restQ } = body.rig, k = m.hk, lid = new THREE.Group(), back = restQ[id.head].clone().invert();
+  const { id, m, restPos, restQ } = body.rig, k = m.hk, lid = new THREE.Group(), back = restQ[id.head].clone().invert(); lid.name = 'lid';
   const shell = new THREE.Mesh(new THREE.SphereGeometry(0.126 * k, 26, 14, 0, Math.PI * 2, 0, Math.PI * 0.53), SHELL), rim = new THREE.Mesh(new THREE.TorusGeometry(0.129 * k, 0.007 * k, 8, 30), SHELL), rib = new THREE.Mesh(new THREE.TorusGeometry(0.127 * k, 0.006 * k, 6, 20, Math.PI), SHELL);
   shell.scale.set(0.93, 1, 1.1); rim.rotation.x = Math.PI / 2; rim.scale.set(0.95, 1.12, 1); rib.rotation.y = Math.PI / 2; rib.scale.x = 1.1; rim.position.y = -0.008 * k;
   for (const o of [shell, rim, rib]) { o.castShadow = true; lid.add(o); }
@@ -81,9 +81,12 @@ export function lidOn(body: Hero): THREE.Object3D {
   turn.position.set(0, m.headY + 0.1 * k, -0.008 * k).sub(restPos[id.head]).applyQuaternion(back); turn.quaternion.copy(back); body.bones[id.head].add(turn);
   return lid;
 }
+/** the helmet of a body that `worn` has dressed */
+export const lidOf = (body: Hero): THREE.Object3D | undefined => body.bones[body.rig.id.head].getObjectByName('lid');
 /** What Ho's helmet has inside, seen when he takes it off and holds it out: a dark padded lining, a band with a buckle, and tucked in behind the band a slice of a straw hat's
- *  brim, as long as a hand. `lid`: what `lidOn` gave; the straw is a thing of its own, for whoever takes it out */
-export function strawIn(body: Hero, lid: THREE.Object3D): THREE.Object3D {
+ *  brim, as long as a hand. `lid`: what `lidOn` gave, or the one he has on; the straw is a thing of its own, for whoever takes it out */
+export function strawIn(body: Hero, lid: THREE.Object3D | undefined = lidOf(body)): THREE.Object3D {
+  if (!lid) throw new Error('straw: he has no helmet on');
   const k = body.rig.m.hk, add = (on: THREE.Object3D, g: THREE.BufferGeometry, color: number, side: THREE.Side = THREE.FrontSide): THREE.Mesh => { const o = new THREE.Mesh(g, new THREE.MeshStandardNodeMaterial({ color, roughness: 0.92, side })); o.receiveShadow = true; on.add(o); return o; };
   add(lid, new THREE.SphereGeometry(0.1195 * k, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.53), 0x34322f, THREE.BackSide).scale.set(0.93, 1, 1.1);
   const band = add(lid, new THREE.CylinderGeometry(0.115 * k, 0.1175 * k, 0.034 * k, 26, 1, true), 0x5b4636, THREE.DoubleSide); band.scale.set(0.93, 1, 1.1); band.position.y = 0.008 * k;

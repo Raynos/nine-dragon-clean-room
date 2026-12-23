@@ -11,6 +11,7 @@ import { emptyHands } from '../hero/anim/pose';
 import { create, type CreateOptions, type Hero } from '../hero/hero';
 import type { Parts } from '../yard/parts';
 import type { FacePose } from '../hero/anim/face';
+import type { Tier } from '../hero/params';
 import type { HeroState } from '../hero/state';
 import { bears, type Bearing } from './bearing';
 
@@ -49,8 +50,8 @@ export class Standing implements Extra {
   /** the lens, for somebody who only sits or stands there: he then moves more seldom the farther off he is. Not while he walks or speaks; whoever has a part in something takes it away */
   idle: PerspectiveCamera | null = null; private due = 0; private turn = 0;
   private readonly seed: number;
-  constructor(private readonly scene: THREE.Object3D, role: GangRole & Pick<CreateOptions, 'fittings'>, at: Stands, o: { /** the bucket for everybody's knives */ bucket?: boolean; /** keeps what his role holds */ holds?: boolean; /** his head and face, made beforehand (yard/parts.ts) */ parts?: Parts } = {}) {
-    this.seed = role.seed; this.body = create(role.params, role.seed, 'npc', { outfit: { ...role.outfit, held: o.holds ? role.outfit.held : null }, fittings: role.fittings, ...o.parts }); worn(role, this.body);
+  constructor(private readonly scene: THREE.Object3D, role: GangRole & Pick<CreateOptions, 'fittings'>, at: Stands, o: { /** the bucket for everybody's knives */ bucket?: boolean; /** keeps what his role holds */ holds?: boolean; /** his head and face, made beforehand (yard/parts.ts) */ parts?: Parts; /** how finely he is made; 'npc' for everybody who is not looked at from very near for long */ tier?: Tier } = {}) {
+    this.seed = role.seed; this.body = create(role.params, role.seed, o.tier ?? 'npc', { outfit: { ...role.outfit, held: o.holds ? role.outfit.held : null }, fittings: role.fittings, ...o.parts }); worn(role, this.body);
     this.pos = { x: at.x, y: at.y ?? 0, z: at.z }; this.facing = this.turns = at.facing; this.level = o.bucket ? bucketIn(this.body).userData.level as () => void : null;
     this.st = { pos: { ...this.pos }, facing: at.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false }; scene.add(this.body.group);
   }
