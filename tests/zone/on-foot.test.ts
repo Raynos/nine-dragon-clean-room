@@ -5,7 +5,7 @@ import { expect, it } from 'vitest';
 import { CARDS } from '../../src/zone/city/district';
 import { doors, long, road } from '../../src/zone/city/road';
 
-const OWED: readonly string[] = ['drowned-market', 'engine-row', 'market-bank', 'sparrow-town', 'sparrow-town-below', 'sparrow-town-steps'];
+const OWED: readonly string[] = ['cloud-gardens', 'drowned-market', 'engine-row', 'kite-roofs', 'market-bank', 'sparrow-town', 'sparrow-town-below', 'sparrow-town-steps'];
 const open = CARDS.filter((c) => c.open), gates = doors(CARDS, () => false), spot = (id: string, name: string) => CARDS.find((c) => c.id === id)!.spots[name]!.at;
 it('from the square he can walk to every open district that isn\'t owed', () => {
   const seen = new Set(['dragon-gate']), todo = [...seen]; while (todo.length) for (const { to } of gates.get(todo.pop()!) ?? []) if (!seen.has(to)) { seen.add(to); todo.push(to); }
@@ -22,4 +22,9 @@ it('a mission\'s lock bars a gate from both sides until it is done', () => {
   const box = (x: number) => ({ min: { x, y: 0, z: 0 }, max: { x: x + 10, y: 5, z: 10 } }), at = { x: 10, y: 0, z: 5 }, way = { at, facing: 0, wide: 3, high: 3 }, card = (id: string, x: number, more: object) => ({ id, name: id, open: true as const, box: box(x), spots: {}, ...more });
   const two = [card('one', 0, { ways: [{ ...way, to: 'two', until: 'm9' }] }), card('two', 10, { ways: [{ ...way, to: 'one' }] })] as never, p = { x: 2, y: 1, z: 5 }, q = { x: 18, y: 1, z: 5 };
   expect(road(p, q, two, doors(two, () => false))).toBe(null); expect(road(q, p, two, doors(two, () => false))).toBe(null); expect(road(p, q, two, doors(two, (id) => id === 'm9'))!.map((d) => d.to)).toEqual(['two']);
+});
+it('a lock on one end of a bridge bars the other end too, however long it is, and no other way between the two', () => {
+  const box = (x: number) => ({ min: { x, y: 0, z: 0 }, max: { x: x + 10, y: 5, z: 200 } }), way = { facing: 0, wide: 3, high: 3 }, card = (id: string, x: number, ways: object[]) => ({ id, name: id, open: true as const, box: box(x), spots: {}, ways: ways.map((w) => ({ ...way, ...w })) });
+  const cards = (more: boolean) => [card('one', 0, [{ at: { x: 10, y: 0, z: 5 }, to: 'two' }, ...(more ? [{ at: { x: 10, y: 0, z: 190 }, to: 'two' }] : [])]), card('two', 60, [{ at: { x: 60, y: 0, z: 5 }, to: 'one', until: 'm17' }, ...(more ? [{ at: { x: 60, y: 0, z: 190 }, to: 'one' }] : [])])] as never, p = { x: 2, y: 1, z: 5 }, q = { x: 68, y: 1, z: 5 };
+  for (const [a, b] of [[p, q], [q, p]] as const) { expect(road(a, b, cards(false), doors(cards(false), () => false))).toBe(null); expect(road(a, b, cards(false), doors(cards(false), (id) => id === 'm17'))).toHaveLength(1); expect(road(a, b, cards(true), doors(cards(true), () => false))!.map((d) => d.at.z)).toEqual([190]); }
 });

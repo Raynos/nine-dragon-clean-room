@@ -1,23 +1,27 @@
 // The road on foot from one place of the city to another: through which gates he comes there. It is read off the cards (`ways`, `joins`), and leads only where he may go today: never through a
 // gate that is shut or locked, and never through a district that is not open. What lies between two gates is for the enemies' floors (../open/road.ts).
 import type { Vec } from '../../core/hook';
-import { whose, type Card } from './district';
+import { whose, type Card, type Way } from './district';
 import { closed, locked } from './edge';
 
 /** a gate he goes through: where it stands, and the district behind it */
 export interface Door { at: Vec; to: string }
 /** a metre up or down is so many on foot: the stairs turn */ const CLIMBS = 4.5;
-/** m: two cards that name each other here mean one gate */ const ONE = 12;
-const on = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z) + Math.abs(a.y - b.y) * CLIMBS, near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < ONE;
+const on = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z) + Math.abs(a.y - b.y) * CLIMBS;
+type Gate = Pick<Way, 'at' | 'to'>;
+const gatesOf = (c: Card, to: string): Gate[] => [...(c.ways ?? []), ...(c.joins ?? [])].filter((w) => w.to === to), nearest = (all: readonly Gate[], at: Vec): Gate | undefined => all.reduce<Gate | undefined>((a, b) => (a && on(a.at, at) <= on(b.at, at) ? a : b), undefined);
+/** The other end of a gate: the neighbour's nearest gate back to here, if this one is its nearest too. A bridge may lie between the two, however long. None: only this card names it */
+export const otherEnd = (c: Card, gate: Gate, there: Card): Gate | undefined => { const end = nearest(gatesOf(there, c.id), gate.at); return end && nearest(gatesOf(c, there.id), end.at) === gate ? end : undefined; };
 
 /** every gate one can go through now, both ways, by the district it leads out of */
 export function doors(cards: readonly Card[], done: (mission: string) => boolean): ReadonlyMap<string, readonly Door[]> {
   const open = new Map(cards.filter((c) => c.open).map((c) => [c.id, c])), shut = new Set(closed(cards, done)), out = new Map<string, Door[]>([...open.keys()].map((id) => [id, []]));
-  const bars = (from: string, to: string, at: Vec): boolean => (open.get(from)!.ways ?? []).some((w) => w.to === to && (shut.has(w) || locked(w, done)) && near(w.at, at));
-  for (const c of open.values()) for (const { at, to } of [...(c.ways ?? []), ...(c.joins ?? [])]) {
-    if (!open.has(to) || bars(c.id, to, at) || bars(to, c.id, at)) continue;
+  const bars = (g: Gate | undefined): boolean => !!g && 'wide' in g && (shut.has(g as Way) || locked(g as Way, done));
+  for (const c of open.values()) for (const gate of [...(c.ways ?? []), ...(c.joins ?? [])]) {
+    // (a lock on either end bars the way, for whoever comes over it as well)
+    const { at, to } = gate, there = open.get(to), end = there && otherEnd(c, gate, there); if (!there || bars(gate) || bars(end)) continue;
     // (named by both: each goes to the gate as his own card has it)
-    out.get(c.id)!.push({ at, to }); if (![...(open.get(to)!.ways ?? []), ...(open.get(to)!.joins ?? [])].some((w) => w.to === c.id && near(w.at, at))) out.get(to)!.push({ at, to: c.id });
+    out.get(c.id)!.push({ at, to }); if (!end) out.get(to)!.push({ at, to: c.id });
   }
   return out;
 }
