@@ -74,10 +74,10 @@ const sweets = (s: Shape): void => {
   for (const z of [-0.0365, 0.0365]) for (const x of [-0.034, 0, 0.034]) s.box([x - 0.006, -0.145, z - 0.001], [x + 0.006, -0.066, z + 0.001], red);
 };
 /** a child's arm that hangs over the edge of the bed above: the edge is the origin, the fist REACH under it. A loose sleeve to the elbow, which is a little to one
- *  side; then the forearm, and four fingers round the bag's neck. The upper arm goes back into that bed (-x) */
-const REACH = 0.62, arm = (s: Shape): void => {
+ *  side; then the forearm, and four fingers round the bag's neck. `upper` lies on that bed (-x) and never turns */
+const REACH = 0.62, upper = (s: Shape): void => s.tube([[-0.5, 0.012, 0], [-0.07, 0.008, 0], [0.012, 0, 0]], 0.05, dyed([0.3, 0.12, 0.05]), 12, true), arm = (s: Shape): void => {
   const skin = plain([0.5, 0.31, 0.2]), sleeve = dyed([0.3, 0.12, 0.05]), low = -REACH, side = 0.05;
-  s.tube([[-0.42, 0.02, 0], [-0.07, 0.014, 0], [-0.016, -0.03, 0.004], [0.004, -0.12, 0.018]], 0.052, sleeve, 12, true); s.tube([[0.004, -0.1, 0.016], [0.012, -0.21, 0.037], [0.014, -0.29, side]], 0.047, sleeve, 12, true); s.tube([[0.014, -0.275, side - 0.002], [0.014, -0.3, side]], 0.051, sleeve, 12, true);
+  s.tube([[-0.004, 0.036, 0], [0, -0.03, 0.004], [0.004, -0.12, 0.018]], 0.052, sleeve, 12, true); s.tube([[0.004, -0.1, 0.016], [0.012, -0.21, 0.037], [0.014, -0.29, side]], 0.047, sleeve, 12, true); s.tube([[0.014, -0.275, side - 0.002], [0.014, -0.3, side]], 0.051, sleeve, 12, true);
   s.tube([[0.014, -0.27, side], [0.014, -0.35, side - 0.004], [0.01, -0.43, 0.024]], 0.031, skin, 12, true); s.tube([[0.011, -0.41, 0.03], [0.006, low + 0.1, 0.009], [0.004, low + 0.055, 0.002]], 0.0245, skin, 12, true);
   s.box([-0.014, low + 0.008, -0.031], [0.014, low + 0.078, 0.031], skin, { bevel: 0.012 }); for (const z of [-0.023, -0.008, 0.008, 0.023]) s.tube([[0.012, low + 0.03, z], [0.024, low + 0.012, z], [0.021, low - 0.008, z], [0.01, low - 0.014, z]], 0.0085, skin, 7, true);
   s.tube([[0.004, low + 0.05, 0.03], [0.018, low + 0.026, 0.041], [0.022, low + 0.004, 0.03]], 0.0095, skin, 7, true);
@@ -86,7 +86,7 @@ const board = (s: Shape): void => { s.box([-0.11, -0.016, -0.24], [0.11, 0, 0.24
 const saucer = (s: Shape): void => turned(s, [0, 0, 0], [[0.03, 0], [0.065, 0.014], [0.062, 0.016], [0.026, 0.004], [0, 0.004]], CHINA, 22), tin = (s: Shape): void => { s.tube([[0, 0, 0], [0, 0.024, 0]], 0.042, plain([0.03, 0.14, 0.08], { metal: 1, wet: 0.7 }), 22); s.tube([[0, 0.024, 0], [0, 0.032, 0]], 0.044, BRASS, 22); };
 
 interface Things {
-  bench: THREE.Group; table: THREE.Group; face: THREE.Group; hour: THREE.Group; minute: THREE.Group; mug: THREE.Group; paper: THREE.Group; biscuit: THREE.Group; beds: THREE.Group[]; band: THREE.Group; cap: THREE.Group; sweets: THREE.Group; arm: THREE.Group; shelf: THREE.Group; saucer: THREE.Group; tin: THREE.Group; more: THREE.Group; /** the blanket over whoever sleeps */ cover: THREE.Group;
+  bench: THREE.Group; table: THREE.Group; face: THREE.Group; hour: THREE.Group; minute: THREE.Group; mug: THREE.Group; paper: THREE.Group; biscuit: THREE.Group; beds: THREE.Group[]; band: THREE.Group; cap: THREE.Group; sweets: THREE.Group; arm: THREE.Group; upper: THREE.Group; shelf: THREE.Group; saucer: THREE.Group; tin: THREE.Group; more: THREE.Group; /** the blanket over whoever sleeps */ cover: THREE.Group;
   /** the tin's place on the shelf, and who has it in his hand meanwhile */ ledge: Vec; has: 'his' | 'kaus' | null; /** he has found the cap */ seen: boolean; /** s since the small hand was wanted */ takes: number | null; side: Side | null;
   /** minutes since twelve */ time: number; solid: ReturnType<Tools['o']['fight']['phys']['addStatic']> | null;
 }
@@ -156,10 +156,10 @@ function looks(t: Tools): Act {
 }
 /** He pulls the bag out of the blanket; a small hand comes over the edge of the bed above and down, takes it, and goes the same way back */
 function reaches(it: Things, dt: number): void {
-  if (it.takes === null) return; const t = (it.takes += dt), z = CHILDS + 0.35, high = floorOf(2) + 0.94, bag = high - REACH, soft = (k: number): number => { const q = Math.min(1, Math.max(0, k)); return q * q * (3 - 2 * q); };
+  if (it.takes === null) return; const t = (it.takes += dt), z = CHILDS + 0.35, high = top(2, CHILDS) + 0.06, bag = high - REACH, soft = (k: number): number => { const q = Math.min(1, Math.max(0, k)); return q * q * (3 - 2 * q); };
   // (the hand comes out flat over the edge, then the arm drops round it: `lies` is how far it is turned up from hanging)
-  const over = soft((t - 0.9) / 0.4) - soft((t - 3) / 0.4), down = soft((t - 1.25) / 0.6) - soft((t - 2.3) / 0.65), lies = 1.75 * (1 - down), x = EDGE + 0.045 - 0.24 * (1 - down) - 0.7 * (1 - over); it.arm.visible = it.sweets.visible = false;
-  if (t > 0.9 && t < 3.4) { shows(it.arm, { x, y: high, z }); it.arm.rotation.z = lies; }
+  const over = soft((t - 0.9) / 0.4) - soft((t - 3) / 0.4), down = soft((t - 1.25) / 0.6) - soft((t - 2.3) / 0.65), lies = 1.62 * (1 - down), x = EDGE + 0.045 - 0.24 * (1 - down) - 0.7 * (1 - over); it.arm.visible = it.upper.visible = it.sweets.visible = false;
+  if (t > 0.9 && t < 3.4) { shows(it.upper, { x, y: high, z }); shows(it.arm, { x, y: high, z }); it.arm.rotation.z = lies; }
   if (t < 3.4) shows(it.sweets, t < 2.25 ? { x: WALL + 0.55 + (EDGE + 0.045 - WALL - 0.55) * soft(t / 0.7), y: bag, z } : { x: x + Math.sin(lies) * REACH, y: high - Math.cos(lies) * REACH, z }, PI / 2); if (t > 3.5) it.takes = null;
 }
 /** the tin, in the hand of whoever has it */
@@ -194,10 +194,12 @@ function atOnce(t: Tools, told: boolean): Act {
   ]);
   return { tick: (dt) => all.tick(dt), offers: () => [], draw: () => { if (!gone) holds(t); } };
 }
+const BUNK_GANG = 'first-station.tags';
 /** a week later. Told: eight in the morning at the one bed they have again. Not told: as ever, and he may be asked as one goes by */
 function week(t: Tools, told: boolean): Act {
   const { cast, o } = t, shum = (): Standing => cast.get('shum'), kau = (): Standing => cast.get('kau'), high = top(0, THEIRS) - F, edge = on(EDGE - 0.12, THEIRS + 0.35), it = things.get(t)!, bunk = bed(o, 'own-bunk', before(KAUS, 0.6)); let on_ = false, all: ReturnType<typeof goes> | null = null;
-  if (told) { cast.put('kau', { ...edge, facing: PI / 2, sits: high }).looks = null; const s = cast.put('shum', { ...before(THEIRS - 1.1, 0.7), facing: PI + 2.4 }); s.bears = 'before'; it.more.visible = true; it.tin.visible = false; }
+  // (whoever walks along the bunks stays away until Shum sleeps: nobody fights beside that)
+  const { rests } = o.fight.dens; if (told) { rests.add(BUNK_GANG); cast.put('kau', { ...edge, facing: PI / 2, sits: high }).looks = null; const s = cast.put('shum', { ...before(THEIRS - 1.1, 0.7), facing: PI + 2.4 }); s.bears = 'before'; it.more.visible = true; it.tin.visible = false; }
   else evening(t);
   // (Kau has only one shoe tied yet: he goes on with the other on the next bed's edge, and by then Shum is asleep)
   const lace = on(EDGE - 0.12, CHILDS + 0.1); let ties = false, asleep: number | null = null; const change = (): ReturnType<typeof goes> => goes([
@@ -205,7 +207,7 @@ function week(t: Tools, told: boolean): Act {
   ]);
   /** on his back along the bed, his head on the pillow; nobody else moves him now, for the floor under him is the bunk's own box */
   const sleeps = (dt: number): void => {
-    if (asleep === null) return; const s = shum(); asleep += dt; s.body.group.visible = true; s.looks = null; s.bears = null; s.st.mode = 'down'; s.st.down = { t: 30 + asleep, up: Infinity, lies: 0 }; s.pos.x = WALL + 0.46; s.pos.y = top(0, THEIRS) + 0.02; s.pos.z = THEIRS + LIES; s.facing = 0; s.draw(dt); it.cover.visible = true;
+    if (asleep === null) return; const s = shum(); asleep += dt; if (asleep > 15) rests.delete(BUNK_GANG); s.body.group.visible = true; s.looks = null; s.bears = null; s.st.mode = 'down'; s.st.down = { t: 30 + asleep, up: Infinity, lies: 0 }; s.pos.x = WALL + 0.46; s.pos.y = top(0, THEIRS) + 0.02; s.pos.z = THEIRS + LIES; s.facing = 0; s.draw(dt); it.cover.visible = true;
   };
   const bends = (): void => { if (!ties || !cast.has('kau')) return; const { bones, rig: { id } } = kau().body; for (const [bone, by] of [[id.spine, 0.45], [id.chest, 0.4], [id.neck, 0.2]] as const) { bones[bone].quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), by)); bones[bone].updateMatrixWorld(true); } };
   return {
@@ -213,12 +215,12 @@ function week(t: Tools, told: boolean): Act {
       if (!on_ && o.calm && (told ? o.near(before(THEIRS), 5) : o.near(END, 5))) { on_ = true; t.scene('week-later'); t.cue(told ? 'eight-in-the-morning' : 'passing-by'); }
       if (told && on_ && !all && t.quiet) all = change(); all?.tick(dt);
     },
-    offers: () => bunk(), draw(dt) { holds(t); sleeps(dt); bends(); }, end() { if (asleep !== null) { const { st, body } = shum(); st.mode = 'move'; st.down = null; body.group.visible = false; } },
+    offers: () => bunk(), draw(dt) { holds(t); sleeps(dt); bends(); }, end() { rests.delete(BUNK_GANG); if (asleep !== null) { const { st, body } = shum(); st.mode = 'move'; st.down = null; body.group.visible = false; } },
   };
 }
 
 export const story: Story = {
-  untried: true, quest: ID, /** (two gangs near the seat and the bunks: nobody fights beside them) */ rests: ['first-station.wire', 'first-station.tags'], giver: 'shum', roles: ROLES,
+  untried: true, quest: ID, /** (two gangs near the seat and the bunks: nobody fights beside them) */ rests: ['first-station.wire', BUNK_GANG], giver: 'shum', roles: ROLES,
   places: { 'wheel-bench': SEAT, 'shum-table': END, 'kau-bench': SEAT, 'three-folds-bunk': before(CHILDS, 1.4), 'kau-bunk': before(KAUS), 'bunk-rows': before(KAUS) },
   stands: { [`${ID}/shum`]: { at: on(-51.45, -53.9), facing: PI + 0.78 }, [`${ID}/table`]: { at: on(-51.45, -53.9), facing: PI + 0.78 }, [`${ID}/told`]: { at: on(-51.45, -53.9), facing: PI + 0.5 }, [`${ID}/kau`]: { at: before(KAUS + 0.35, 0.85), facing: PI } },
   ways: { giver: UP_THE_HALL, bunks: TO_BUNKS, men: [...TO_BUNKS].reverse() },
@@ -228,7 +230,7 @@ export const story: Story = {
     const it: Things = {
       bench: props.add(seat, SEAT), table: props.add(table, TABLE), face: props.add(face, CLOCK), hour: props.add(hand(0.13, 0.012, 0.03), CLOCK), minute: props.add(hand(0.21, 0.008, 0.036), CLOCK), mug: props.add(mug), paper: props.add(paper, ARM), biscuit: props.add(biscuit, ARM),
       beds: [/* (all of the same light stuff, so that they stand out from any mattress and only the folds tell them apart) */ bedAt(1, GUARDS, 3, [0.36, 0.36, 0.31]), bedAt(1, CHILDS, 3, [0.37, 0.34, 0.27]), bedAt(1, KAUS, 3, [0.31, 0.35, 0.38]), bedAt(0, CHILDS, 2, [0.35, 0.33, 0.29]), bedAt(0, THEIRS, 2, [0.33, 0.34, 0.33])], band: props.add(band, third),
-      cap: props.add(cap, { x: WALL + 0.52, y: floorOf(1) + 0.26, z: GUARDS - 0.66 }), sweets: props.add(sweets), arm: props.add(arm), shelf: props.add(board, ledge), saucer: props.add(saucer, { ...ledge, z: ledge.z + 0.12 }), tin: props.add(tin, { ...ledge, z: ledge.z - 0.1 }), more: props.add((s) => { tin(s); s.at([0, 0, 0.13], 0, () => tin(s)); }, { x: WALL + 0.14, y: floorOf(0) + 0.52, z: THEIRS - 0.55 }),
+      cap: props.add(cap, { x: WALL + 0.52, y: floorOf(1) + 0.26, z: GUARDS - 0.66 }), sweets: props.add(sweets), arm: props.add(arm), upper: props.add(upper), shelf: props.add(board, ledge), saucer: props.add(saucer, { ...ledge, z: ledge.z + 0.12 }), tin: props.add(tin, { ...ledge, z: ledge.z - 0.1 }), more: props.add((s) => { tin(s); s.at([0, 0, 0.13], 0, () => tin(s)); }, { x: WALL + 0.14, y: floorOf(0) + 0.52, z: THEIRS - 0.55 }),
       cover: props.add((s) => { const c = dyed([0.2, 0.22, 0.24], { grime: 0.2 }); s.box([-0.34, 0, -0.62], [0.34, 0.2, 0.75], c, { bevel: 0.09 }); s.box([-0.2, 0.1, -0.55], [0.2, 0.29, 0.2], c, { bevel: 0.09 }); }, { x: WALL + 0.46, y: top(0, THEIRS), z: THEIRS + 0.1 }),
       ledge: { ...ledge, z: ledge.z - 0.1 }, has: null, seen: false, takes: null, side: null, time: 0, solid: null,
     };
