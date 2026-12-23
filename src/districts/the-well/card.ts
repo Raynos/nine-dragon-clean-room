@@ -32,6 +32,8 @@ export const card: Card = {
     story: mark(-37, 36.4, 0), contract: mark(-22.5, 37.1, 0), tap: mark(-65.4, 36.9, 0), rope: mark(-15.7, 37.4, 0),
     // the toll men's yard, 4 m free towards the street, their pen behind them; whoever is stronger than they; a rare one on the crooked bridge
     camp: mark(-84.4, 39, 180), elite: mark(-84.4, 42.6, 180), rare: { at: toCity(8, 0.05, 16.5), facing: Math.PI },
+    // Mrs Yiu on her platform, and where he gets up after he lost to her: on the gangway, looking to it (lift.ts; the gate before it is in guards.ts)
+    yiu: { at: toCity(0, 0.05, -2.7), facing: 0 }, 'yiu-in': { at: toCity(-4.6, 0.05, 9.7), facing: Math.atan2(4.8, -8) },
     'find 1': mark(-16.6, 45.5, -90), 'find 2': mark(-31, 36.9, 0, 5.4, 5.45), view: mark(-28, 34, 180),
   },
 };

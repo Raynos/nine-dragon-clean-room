@@ -5,6 +5,7 @@ import { hang } from '../../look/green/washing';
 import { hash2 } from '../../core/rng';
 import type { Solid } from '../../core/place';
 import { guards } from './guards';
+import { GAP, frame } from './hoist';
 import { behind, marks } from './marks';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, RED, TEAL, WARM, awning, lantern, neonSign, pipes, rail, stool, wallWith, window } from '../../look/parts/parts';
@@ -87,7 +88,7 @@ function gate(s: Set4): void {
 function terrace(s: Set4): void {
   const { shape } = s, { deg, half: w, in: a, out: b, y } = TERRACE, m = (a + b) / 2, d = (b - a) / 2, [x, z] = round(deg, m); shape.at([x, y, z], deg + 180, () => {
     shape.quad([-w, 0.05, d], [w, 0.05, d], [w, 0.05, -d - 0.8], [-w, 0.05, -d - 0.8], P.planks); shape.box([-w, -0.1, -d - 0.8], [w, 0.04, -d], P.planks);
-    rail(shape, [[-w + 0.05, 0.05, -d + 0.3], [-w + 0.05, 0.05, d - 0.05], [-1.1, 0.05, d - 0.05]]); rail(shape, [[1.1, 0.05, d - 0.05], [w - 0.05, 0.05, d - 0.05], [w - 0.05, 0.05, -d + 0.3]]);
+    rail(shape, [[-w + 0.05, 0.05, -d + 0.3], [-w + 0.05, 0.05, GAP.from]]); rail(shape, [[-w + 0.05, 0.05, GAP.to], [-w + 0.05, 0.05, d - 0.05], [-1.1, 0.05, d - 0.05]]); rail(shape, [[1.1, 0.05, d - 0.05], [w - 0.05, 0.05, d - 0.05], [w - 0.05, 0.05, -d + 0.3]]);
     for (const q of [-w + 0.4, w - 0.4]) shape.box([q - 0.06, 0.05, d - 0.5], [q + 0.06, 3, d - 0.38], P.wood); shape.tube([[-w + 0.4, 2.95, d - 0.44], [0, 2.6, d - 0.44], [w - 0.4, 2.95, d - 0.44]], 0.012, P.black, 4);
     for (let k = 1; k < 7; k++) shape.at([-w + 0.4 + (k * (2 * w - 0.8)) / 7, 2.42 - Math.sin((k / 7) * Math.PI) * 0.3, d - 0.44], 0, () => lantern(shape, { size: 0.17, colour: k % 3 ? [1, 0.45, 0.16] : [0.2, 0.9, 0.7] }));
     for (const [q, e] of [[-3.6, -1.2], [2.4, -2.1]] as const) shape.at([q, 0.05, e], 0, () => { shape.box([-0.55, 0.62, -0.4], [0.55, 0.68, 0.4], P.wood); for (const k of [-0.45, 0.45]) shape.box([k - 0.03, 0, -0.3], [k + 0.03, 0.62, 0.3], P.wood); for (const k of [-0.75, 0.75]) shape.at([k, 0, 0], 20 * k, () => stool(shape)); });
@@ -165,7 +166,7 @@ function edge(s: Set4): void {
   for (let k = 0; k < n; k++) {
     const a = (k * 360) / n, b = ((k + 1) * 360) / n, mid = (a + b) / 2; const [ax, az] = round(a, r), [bx, bz] = round(b, r); if (open.some(([d, w]) => Math.abs(((mid - d + 540) % 360) - 180) < w)) continue;
     for (const [h, q] of [[1.08, 0.028], [0.6, 0.015], [0.18, 0.015]] as const) shape.tube([[ax, h, az], [bx, h, bz]], q, P.iron, 6); shape.tube([[ax, 0, az], [ax, 1.08, az]], 0.024, P.iron, 6); block(s, mid, r, 0, 0, [1.66, 1.1, 0.1]);
-    if (mid > 260 && k % 3 === 0 && hash2(k, 9) < 0.7) shape.at([ax, 1.02, az], mid + 180, () => { const c = hash2(k, 10); shape.box([-0.5, -0.75, -0.05], [0.4, 0.1, -0.03], { ...P.cloth, tint: c < 0.3 ? [0.3, 0.08, 0.06] : c < 0.6 ? [0.08, 0.17, 0.22] : [0.32, 0.3, 0.26] }); });
+    if (mid > 260 && k % 3 === 0 && hash2(k, 9) < 0.7) s.wash.at([ax, 1.11, az], mid, () => { const c = hash2(k, 10); hang(s.dyed(c < 0.35 ? [0.55, 0.075, 0.068] : c < 0.65 ? [0.075, 0.24, 0.27] : [0.8, 0.72, 0.58]), 'towel', [-0.35, 0, 0.03], { seed: k + 3, near: 1, size: 1.05 }); });
   }
   // the stair down in the west is barred until the next ring is dressed
   const [x, z] = round(-86.2, 31.6); shape.at([x, 0, z], -86.2 + 90, () => { for (let k = 0; k <= 9; k++) shape.tube([[-1.3 + k * 0.29, -0.6, 0], [-1.3 + k * 0.29, 2.3, 0]], k % 9 ? 0.014 : 0.04, P.iron, 5); for (const h of [0.1, 1.2, 2.25]) shape.box([-1.33, h, -0.03], [1.34, h + 0.06, 0.03], P.iron); }); block(s, -86.2, 31.6, 0, -0.6, [2.8, 3, 0.12], false, 90);
@@ -182,4 +183,4 @@ function between(s: Set4): void {
   for (const [deg, high] of [[-66.4, 6]] as const) { const [x, z] = round(deg, RING.front + 0.4); shape.at([x, 0, z], deg + 180, () => pipes(shape, { from: 0, to: high, count: 3, radius: 0.06 })); }
   const [x, z] = round(-21.2, RING.front + 0.2); shape.at([x, 3.1, z], -21.2 + 180, () => awning(shape, { wide: 1.2, out: 0.9, drop: 0.25, tin: true }));
 }
-export function street(s: Set4): void { floor(s); houses(s); winch(s); gate(s); terrace(s); nook(s); block(s, SHRINE, RING.front - 0.2, 0, 0, [1.1, 0.95, 0.4]); piers(s); marks(s); behind(s); tap(s); feet(s); toll(s); yard(s); over(s); ends(s); edge(s); between(s); }
+export function street(s: Set4): void { floor(s); houses(s); winch(s); gate(s); terrace(s); frame(s); nook(s); block(s, SHRINE, RING.front - 0.2, 0, 0, [1.1, 0.95, 0.4]); piers(s); marks(s); behind(s); tap(s); feet(s); toll(s); yard(s); over(s); ends(s); edge(s); between(s); }

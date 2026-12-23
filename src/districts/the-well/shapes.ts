@@ -11,7 +11,7 @@ import { middle } from './middle';
 import { Set4 } from './own';
 import { booms } from './ropes';
 import { KITCHEN, LOADS, WEST } from './stands';
-import { HOUSES, street } from './street';
+import { FEET, HOUSES, street } from './street';
 import { RAD, RING, on, round } from './where';
 
 /** What he bumps into: half its width, its height, half its depth. All else is small, or lies against a wall */
@@ -31,10 +31,12 @@ const POCKETS = Array.from({ length: 22 }, (_, i) => { const deg = -8 - i * 2.7,
  *  the lane and one under the deck's roof, a box an awning: read out of the drawing (overWay) it would be 1433 boxes and 5 s */
 function overhead(): Veil[] {
   const slab = (deg: number, r: number, wide: number, deep: number, y0: number, y1: number): Veil => { const [x, z] = round(deg, r), a = (deg * RAD) / 2; return { x, y: (y0 + y1) / 2, z, hx: wide / 2, hy: (y1 - y0) / 2, hz: deep / 2, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; };
-  // (from the bridge to the open toll pole, which leans over the way as well)
-  const lane = Array.from({ length: 12 }, (_, i) => slab(7 - i * 7.6, 36.4, 5.1, 5, 3.4, 3.9)), awnings = HOUSES.map((h) => slab(h.deg, 37.95, h.wide + 0.3, 1.5, 2.7, 3.4));
+  // (from the bridge to the open toll pole, which leans over the way as well; but open over the hoist, where he goes up himself)
+  const lane = Array.from({ length: 12 }, (_, i) => (i === 2 ? slab(-7.5, 36.4, 4.2, 5, 3.4, 3.9) : i === 4 ? slab(-25.3, 36.4, 3.2, 5, 3.4, 3.9) : slab(7 - i * 7.6, 36.4, 5.1, 5, 3.4, 3.9))).filter((_, i) => i !== 3), awnings = HOUSES.map((h) => slab(h.deg, 37.95, h.wide + 0.3, 1.5, 2.7, 3.4));
   // (and the low string of lanterns from the pole into the yard)
-  return [...lane, ...awnings, slab(-71.3, 36.9, 6, 2.6, 2.7, 3.4), { x: 4.9, y: 3.6, z: 64.4, hx: 4.4, hy: 0.3, hz: 14.5 }];
+  // (and what grows on the shelves round the struts' feet, or a pot stands before him in the picture)
+  const shelves = FEET.map((deg) => slab(deg, 34.3, 2.96, 2.96, 1.25, 2.2));
+  return [...lane, ...awnings, ...shelves, slab(-71.3, 36.9, 6, 2.6, 2.7, 3.4), { x: 4.9, y: 3.6, z: 64.4, hx: 4.4, hy: 0.3, hz: 14.5 }];
 }
 export const shapes: Shapes = () => {
   const s = new Set4(); s.shape.at([0, 0, 0], 0, () => { middle(s); street(s); deck(s); lift(s); hall(s); stairwell(s); booms(s.shape); }); const lens = [...POCKETS, ...hard(s), ...overhead()];

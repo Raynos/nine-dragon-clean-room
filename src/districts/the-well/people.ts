@@ -28,7 +28,7 @@ export const people: People = {
     { id: 'terrace-cook', at: toCity(...on(-31, 34.7, 5.44, -3.6)), facing: -31 * RAD, does: 'pot', role: 'watcher', dry: true }, { id: 'terrace-pulls', at: toCity(...on(-31, 30.3, 5.44, 0.4)), facing: (-31 + 180) * RAD, does: 'up', role: 'watcher', dry: true },
   ],
   // who else is out: two pairs along the edge between the round table and the winch, one coming, one going
-  crowd: { places: [{ does: 'walks', along: arc(-16.5, -31, 35.4), many: 2 }, { does: 'walks', along: arc(-32, -16.5, 34.9), many: 2 }] },
+  crowd: { places: [{ does: 'walks', along: arc(-22.5, -36, 35.4), many: 2 }, { does: 'walks', along: arc(-37, -23, 34.9), many: 2 }] },
   rounds: [
     goes('up-down', [at(-5.4, 35.2), ...arc(-7, -42, 36.9), ...PAST, ...arc(-53, -63, 36.9), at(-64.4, 34.8)], 1.1, { stops: [{ at: 0, secs: 5 }, { at: 16, secs: 8, does: 'phone' }] }), goes('carries', [at(4.6, 60), at(4.6, 50), at(4, 41), ...arc(1, -36, 36.3), at(-34.7, 35.7)], 1, { carries: 'sack', stops: [{ at: 0, secs: 7 }, { at: 11, secs: 12, does: 'strap' }] }),
     goes('pole', [at(-55.4, 35.2), at(-53, 36.6), ...[...PAST].reverse(), ...arc(-42, -13, 36.6), at(-12.3, 35.4)], 0.95, { carries: 'pole', stops: [{ at: 0, secs: 9 }, { at: 13, secs: 6 }] }),

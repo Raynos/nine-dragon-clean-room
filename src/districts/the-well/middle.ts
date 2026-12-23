@@ -82,7 +82,7 @@ function hut(s: Set4, at: V3, turn: number, seed: number, ropes = 4.5): void {
 }
 /** a truss from wall to wall: its two ends by angle, its height. None comes near the lift's column */
 interface Truss { a: number; b: number; y: number; hut?: number; wash?: boolean }
-export const TRUSSES: readonly Truss[] = [{ a: -12, b: -118, y: 6.3, wash: true }, { a: 22, b: 118, y: 7.4, hut: 0.35 }, { a: 170, b: 70, y: 12.2, hut: 0.6, wash: true }, { a: -68, b: -172, y: 11, hut: 0.55 }, { a: -40, b: 48, y: -6.5, hut: 0.62, wash: true }, { a: -128, b: 142, y: -8.2, hut: 0.4 }];
+export const TRUSSES: readonly Truss[] = [{ a: -2, b: -118, y: 6.3, wash: true }, { a: 22, b: 118, y: 7.4, hut: 0.35 }, { a: 170, b: 70, y: 12.2, hut: 0.6, wash: true }, { a: -68, b: -172, y: 11, hut: 0.55 }, { a: -40, b: 48, y: -6.5, hut: 0.62, wash: true }, { a: -128, b: 142, y: -8.2, hut: 0.4 }];
 function trusses(s: Set4): void {
   const { shape } = s; TRUSSES.forEach(({ a, b, y, hut: at, wash }, i) => {
     const up = y > 0 ? RING.front + 0.3 : RING.edge, [ax, az] = round(a, up), [bx, bz] = round(b, up), long = Math.hypot(bx - ax, bz - az), turn = Math.atan2(-(bz - az), bx - ax) / RAD, r = (k: number): number => hash2(i + 800, k), h = long / 2;
