@@ -11,7 +11,8 @@ const till = async (w, yes, secs, does = null) => { const end = Date.now() + sec
 /** he presses through the talk that is open; at the choice he holds the answer of that number */
 const talks = async (w, what, yes, answer = null) => {
   let pressed = 0; const q = await till(w, yes, 60, async (s) => {
-    if (s.replies && answer) { await w.p.keyboard.down(`Digit${answer}`); await w.wait(1500); await w.p.keyboard.up(`Digit${answer}`); await w.wait(300); return; }
+    // (held in small steps: the talk counts no time without pictures, and one long wait is a burst of them and then none)
+    if (s.replies && answer) { await w.wait(500); await w.p.keyboard.down(`Digit${answer}`); for (let i = 0; i < 82; i++) await w.wait(17); await w.p.keyboard.up(`Digit${answer}`); await w.wait(300); return; }
     if (s.talking && !s.replies && Date.now() - pressed > 1100) { pressed = Date.now(); await w.key('KeyE', 60); }
   }); return w.check(what, yes(q), JSON.stringify(q));
 };
