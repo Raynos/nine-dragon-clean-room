@@ -8,7 +8,7 @@ import { card } from '../../src/districts/dragon-gate/card';
 import { load } from '../../src/districts/dragon-gate/look';
 import { DECK, FLOOR, HOUSES, KIOSKS, PLAN, TEMPLE, isHole } from '../../src/districts/dragon-gate/plan';
 import { redDoor, stairwayStops } from '../../src/districts/dragon-gate/stairway';
-import { TERRACE } from '../../src/districts/dragon-gate/south';
+import { CARD_TABLE, DICE, TERRACE } from '../../src/districts/dragon-gate/south';
 import { faults, onWay } from '../../src/look/street/plan';
 
 test('the kit finds no fault in the plan', () => { expect(faults(PLAN)).toEqual([]); });
@@ -45,3 +45,4 @@ test('the post at the stair names Red Door as long as he may go there, and says 
   const c = CARDS.find((q) => q.id === 'red-door')!, last = c.after!.mission;
   try { settle(() => false); expect(redDoor()).toBe(c.open ? 'red-door' : null); settle((m) => m === last); expect(redDoor()).toBe(c.open ? 'red-door' : 'closed-collapse'); } finally { settle(() => false); }
 });
+test('both tables that are drawn may be played at', async () => { const { zone } = await load(); expect(zone!.tables!.map((q) => [q.spot, q.game])).toEqual([[DICE, 'dice'], [CARD_TABLE, 'cards']]); });
