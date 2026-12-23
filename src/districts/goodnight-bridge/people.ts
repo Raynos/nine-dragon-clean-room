@@ -17,6 +17,10 @@ export const people: People = {
     one('joiner', 5.6, 3, EAST, 'over', { voice: 'porter', dry: true, role: 'vendor' }), one('strings', 14.1, -2.3, WARD, 'hears', { voice: 'granny', dry: true }),
     // out in the wind of the gap
     one('looks-far', -44.2, 9.15, SQUARE, 'rail', { voice: 'skewer' }), one('lee-1', -48.9, -8, 60, 'tells', { voice: 'porter' }), one('lee-2', -47.9, -7.4, -120, 'hears', { voice: 'tiles' }),
+    // the crew at work: one touches up the great cloth, one hangs up a lantern
+    one('painter', -41.45, -2.05, EAST, 'up', { voice: 'skewer', dry: true, role: 'vendor' }), one('lamp-maker', -36.05, -6.1, EAST, 'up', { voice: 'shop', dry: true, role: 'vendor' }),
+    // a break at the table before the steel
+    one('break-1', -35.7, 4.75, SQUARE, 'chats', { voice: 'tiles', dry: true, role: 'sitter', seat: .45 }), one('break-2', -35.7, 6.45, WARD, 'chats', { voice: 'porter', dry: true, role: 'sitter', seat: .45 }),
     // at the gate house
     one('gate-1', -58.9, 2.4, WEST, 'behind', { voice: 'granny' }),
     // the homes in the west: one at the hens, one at the pump, one looks down, two talk under the plank way

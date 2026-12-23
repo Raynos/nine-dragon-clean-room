@@ -19,6 +19,8 @@ export const HANDS: readonly Hand[] = [
   ['market-bench', -47.4, 8.7, 0], ['market-bench', -37.2, -8.6, N], ['spotlight', -43.5, -6.2, 65], ['mask-red', -33.74, -7.1, W, 1], ['mask-pale', -33.74, -6.15, W, 1.04], ['mask-jade', -33.74, -5.2, W, 1.02], ['rope-coils', -36.4, 7.9, 10],
   // the stage hands' corner of it: the cloth is being touched up, a flat is being mended, and the wind machine has a rest up here
   ['paint-pots', -41.35, -1.1, W], ['stage-weights', -41.1, -3.2, W], ['joiner-trestles', -46.6, -7.5, 24], ['wind-machine', -45.7, 8.7, 200], ['net-bundle', -47, -9.1, 12], ['wig-heads', -13.85, -3.3, 0],
+  // a break at the table, out of the way before the steel
+  ['round-table', -35.7, 5.6, 0], ['stool', -35.7, 4.75, 0], ['stool', -35.7, 6.45, 0],
   // under the first frames: the show's bill, clothes on the way to the actors, a drum
   ['costume-rail', -31, 3.05, 2], ['poster-stand', -28, 3.2, W], ['drum', -26.6, -3.1, 0], ['masks', -23.9, -3.55, 0, .7], ['costume-chest', -20.2, 3.2, N], ['costume-chest', -19.2, 3.15, 172], ['crowns', -17.4, -3.3, 0], ['red-stool', -15, 2.9, 0], ['red-stool', -14.2, 3, 30], ['make-up-mirror', -12.7, -3.2, 0],
   // the window: seats for those who look down at the square

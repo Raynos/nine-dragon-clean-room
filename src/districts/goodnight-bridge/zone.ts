@@ -1,6 +1,7 @@
 // The first piece of Goodnight Bridge as a place of fights. Hired blades have settled at the east end of the hall, among the furniture that waits for the
 // show. Between them and the gap it stays quiet: that is where the show's people work, and where one looks down at the screen. Tsui's fight is not here.
-// Nobody here is made weaker for whoever comes early: the map has warned him.
+// Nobody here is made weaker for whoever comes early: the map has warned him. At their own level four at once were too many (a careful player fell after
+// 18 s with two of them down), so they are three, one of each kind.
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
@@ -17,10 +18,10 @@ const from = (f: Foe): boolean => f.den === BLADES;
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [19, 20], fixed: true, people, rares: [], keepers: ['tea'], quiet: [at(-7, 5)],
   camps: [{ id: BLADES, name: 'Hired blades', level: 19, respawn: 120, mark: at(X, 0), box: { min: { x: X - HX, y: DECK - 1, z: MID - HQ }, max: { x: X + HX, y: DECK + 2.6, z: MID + HQ } }, bands: [
-    [man('spear', -3.4, .7), man('knives', -1.2, -1.5), man('dashsword', 1.6, .9), man('knives', 3.8, -.8)],
-    [man('dashsword', -3, -1), man('spear', -.6, 1.4), man('spear', 1.9, -1.2), man('dashsword', 4.1, .8)],
+    [man('knives', -3, .8), man('spear', -.4, -1.4), man('dashsword', 2.6, .7)],
+    [man('dashsword', -3, -1), man('knives', -.4, 1.4), man('spear', 2.6, -1.1)],
   ] }],
-  jobs: [{ id: 'goodnight-bridge.props', name: 'Out of the prop store', text: 'Beat the hired blades under the studio', of: 4, counts: from, at: at(X, 0) }],
+  jobs: [{ id: 'goodnight-bridge.props', name: 'Out of the prop store', text: 'Beat the hired blades under the studio', of: 3, counts: from, at: at(X, 0) }],
   spots: { ...card.spots, tea: { at: at(-9.6, 4.05), facing: 0 }, 'tea-keeper': { at: at(-9.6, 6), facing: 180 * RAD } },
   finds: { views: [{ id: 'low-roof', name: 'Over the gap', on: { at: at(-52.6, 8.3, HOMES[0]!.top - DECK + .05), facing: 0 }, from: -65 * RAD, to: 60 * RAD, shows: 75, down: .38 }], hidden: [
     { id: 'net-south', look: 'satchel', on: { at: at(4.5, 11.4, IN_NET), facing: 90 * RAD }, holds: { pockets: 14 } },
