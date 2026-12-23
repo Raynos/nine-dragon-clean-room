@@ -20,7 +20,8 @@ const zones = import.meta.glob<{ zone?: Ground; zoneNow?: () => Ground }>('../..
 test('there are open districts to walk', () => { expect(open.length).toBeGreaterThan(1); });
 for (const card of open) test(`${card.id}: he gets to each of its camps on foot`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), { spots } = card, from = (spots[BEHIND[card.id] ?? 'rise'] ?? spots.start ?? spots.stop ?? Object.values(spots)[0])!.at;
-  for (const { id, mark, bands } of zone?.camps ?? []) for (const [name, to] of [['its mark', mark], ...bands[0]!.map((f, i) => [`its foe ${i + 1}`, f.at] as const)] as const) {
+  // (`roof`: a gang with ways of its own, where the felt ones don't reach. That he gets there is for the district's own test)
+  for (const { id, mark, bands } of (zone?.camps ?? []).filter((c) => !c.roof)) for (const [name, to] of [['its mark', mark], ...bands[0]!.map((f, i) => [`its foe ${i + 1}`, f.at] as const)] as const) {
     const way = nav.path(from, to, 400_000), end = way?.at(-1) as { x: number; y: number; z: number } | { at: { x: number; y: number; z: number } } | undefined, p = end && 'at' in end ? end.at : end;
     expect(p ? Math.hypot(p.x - to.x, p.z - to.z) < 2 && Math.abs(p.y - to.y) < 1.2 : null, `${id}, ${name}`).toBe(true);
   }
@@ -38,8 +39,8 @@ const NEAR = 1.2;
 // (each test run looks at the open ones only, so that nobody's new camp behind a closed door stops everybody else; `POSTS=all`, which tools/zone/new-city.mjs says, at all)
 for (const card of EVERY.filter((c) => (process.env.POSTS === 'all' || (c.open && !c.waits)) && `../../src/districts/${c.id}/zone.ts` in zones)) test(`${card.id}: there is a floor felt under every post of its gangs`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), bare: string[] = [];
-  for (const { id, mark, bands } of zone?.camps ?? []) for (const [name, p] of [['its mark', mark], ...bands.flatMap((b, n) => b.map((f, i) => [`band ${n + 1}, foe ${i + 1}`, f.at] as const))] as const) {
-    const f = nav.nearest(p, NEAR); if (!f) bare.push(`${id}, ${name}: ${p.x}, ${p.y}, ${p.z}`);
+  for (const { id, mark, bands, roof } of zone?.camps ?? []) for (const [name, p] of [['its mark', mark], ...bands.flatMap((b, n) => b.map((f, i) => [`band ${n + 1}, foe ${i + 1}`, f.at] as const))] as const) {
+    const f = roof ? p.x > roof.min.x && p.x < roof.max.x && p.y > roof.min.y && p.y < roof.max.y && p.z > roof.min.z && p.z < roof.max.z : nav.nearest(p, NEAR); if (!f) bare.push(`${id}, ${name}: ${p.x}, ${p.y}, ${p.z}`);
   }
   expect(bare).toEqual([]);
 });
