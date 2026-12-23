@@ -34,6 +34,8 @@ export const TRUNK = { x0: -56.82, x1: -56.36, top: 0.72, z0: -29.3, z1: -21.3 }
 /** The way to the Black Streets, open: through the warm wall, up the stair (stair.ts) and along their quay. The city's own leaf in the doorway is gone, and he may be on the stair (card.ts) */
 export const WARM_WALL_OPEN: boolean = true;
 export const LEAF = { min: { x: -59.3, y: 7, z: 8 }, max: { x: -56.7, y: 10, z: 8.5 } } as const, STAIR = { min: { x: -61.9, y: 6.9, z: 8 }, max: { x: -54.1, y: 16, z: 42.8 } } as const, CROSSWAY = { min: { x: -66.1, y: 12.3, z: 40.1 }, max: { x: -56.6, y: 16, z: 42.8 } } as const, /** the last of the quay before it, and the beam over its mouth */ QUAY_END = { min: { x: -70.7, y: 9.7, z: 39.9 }, max: { x: -56.4, y: 16.2, z: 44.8 } } as const;
+/** its middle; and both its flights: where one begins, its height there, how many steps, 0.3 m long each */
+export const STAIR_X = -58, FLIGHTS = [{ z: 14.4, y: FLOOR, n: 16, rise: 2.8 / 16 }, { z: 21.2, y: 10, n: 15, rise: 2.7 / 15 }] as const;
 /** the drum the copper thieves wind the wire on, in the nave between two pillars: x, z */
 export const REEL = [-42, -52.4] as const;
 /** the big things on the floor, which stop him: middle x and z, half as wide, how high, half as deep. Stools, sacks, lockers, and the generator under its cover */
