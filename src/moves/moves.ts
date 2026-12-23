@@ -31,7 +31,7 @@ import { Weight } from './weight';
 export const DT = M.tick;
 
 /** What somebody with a mind of her own makes of a lesson, and whether anything moves her off her feet (src/moves/zhen.ts) */
-export interface Taught { rooted?: boolean; wrapped?(secs: number): void; /** he went under her blow, and she lost him */ under?(): void; fooled?(): void; stopped?(): void; /** sent half round, or pulled round: her back is to him for so long (s) */ turned?(secs: number): void; /** a blow with all of him in it is on its way */ drawn?(): void; /** she struck him in the middle of his own heavy blow, and it came on */ broken?(): void; /** a second form or a finisher has left nothing in front of her for so long (s) */ bared?(secs: number): void; /** his blade came up from under hers */ lifted?(): void }
+export interface Taught { rooted?: boolean; /** Asked before a Wrap or a Turn keeps all of her still. False: another blade of hers is on its way, so only the one he met is his, and the other comes on time. Without it: yes */ mayHold?(): boolean; wrapped?(secs: number): void; /** he went under her blow, and she lost him */ under?(): void; fooled?(): void; stopped?(): void; /** sent half round, or pulled round: her back is to him for so long (s) */ turned?(secs: number): void; /** a blow with all of him in it is on its way */ drawn?(): void; /** she struck him in the middle of his own heavy blow, and it came on */ broken?(): void; /** a second form or a finisher has left nothing in front of her for so long (s) */ bared?(secs: number): void; /** his blade came up from under hers */ lifted?(): void }
 export const mindOf = (f: Foe): Taught => (f.mind ?? {}) as Taught;
 
 /** what he may do; src/moves/school.ts is one */

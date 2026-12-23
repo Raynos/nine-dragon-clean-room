@@ -33,6 +33,8 @@ export class Turn implements Art {
     if (!this.m.knows.does('turn')) return;
     const side = Math.sign(angDiff(this.m.to(l.foe).yaw, p.stick)) || 1;
     this.last = null;
+    // (another blade of hers is on its way: only this one goes past, and she does not go round with it)
+    if (mindOf(l.foe).mayHold?.() === false) { this.m.did('turn', l.foe); return; }
     this.going = { foe: l.foe, from: l.foe.facing, by: side * Math.PI, t: 0 };
     l.foe.hold(TURN.secs + TURN.open);
     mindOf(l.foe).turned?.(TURN.secs + TURN.open);

@@ -22,6 +22,8 @@ export class Wrap implements Art {
   /** whose sword he has, and for how long yet */
   held: { foe: Foe; left: number } | null = null;
   private reach: Foe | null = null;
+  /** it is the only blade that is coming, so she stands still for it (`Taught.mayHold`) */
+  private whole = true;
   /** the thumb that did it is still down: one press is one blow, so it means nothing more until it lets go */
   private spent = false;
   constructor(private readonly m: Moves) {
@@ -42,14 +44,15 @@ export class Wrap implements Art {
     const to = this.m.to(foe);
     this.m.swing(WRAP, to.yaw, Math.max(0, Math.min(WRAP.lunge, to.gap - 1.1)));
     // (from the press on: a sword that is being taken is not swung)
-    foe.hold(WRAP.wind + WRAP.active + RULES.stopMax * DT);
+    this.whole = mindOf(foe).mayHold?.() ?? true;
+    if (this.whole) foe.hold(WRAP.wind + WRAP.active + RULES.stopMax * DT);
   }
   after(): void {
     const a = this.m.fight.fighter.act;
     if (this.reach && a?.move === WRAP && (a.hit.has(this.reach) || a.t >= WRAP.wind)) {
       const foe = this.reach;
       this.reach = null;
-      if (foe.open) { if (!foe.broken) foe.crack(LOCKS); foe.hold(LOCKS); mindOf(foe).wrapped?.(LOCKS); this.held = { foe, left: LOCKS }; }
+      if (foe.open && this.whole) { if (!foe.broken) foe.crack(LOCKS); foe.hold(LOCKS); mindOf(foe).wrapped?.(LOCKS); this.held = { foe, left: LOCKS }; }
       this.m.did('wrap', foe);
     } else if (this.reach && a?.move !== WRAP) this.reach = null;
     if (this.held && ((this.held.left -= DT) <= 0 || !this.held.foe.open)) this.held = null;
