@@ -17,7 +17,7 @@ import { zone } from './zone';
 export async function load({ phone, done }: Asked): Promise<Looks> {
   const { prints: _, ...drawn } = await shapesOf(card.id, { phone }), put = typeof document === 'undefined' ? null : await gear(), melt = new Melt(phone ? 24 : 60), fume = new Fume(), after = done?.(WHOLE.until) ? scars() : null;
   return {
-    ...drawn, zone, look: { ...drawn.look, damp: lines(strongest(drawn.lamps ?? [], phone ? 6 : 14)) }, things: [melt.group, fume.mesh, ...(put?.things ?? []), ...(after ? [after.group] : [])], draw(dt) { passes(dt); melt.draw(dt); fume.draw(dt); put?.draw(); },
+    ...drawn, zone, look: { ...drawn.look, /* (the melt's own at half: at full they laid one yellow glare before him) */ damp: lines(strongest(drawn.lamps ?? [], phone ? 6 : 14).map((l) => ({ ...l, power: l.power * .5, wide: l.wide * .6 }))) }, things: [melt.group, fume.mesh, ...(put?.things ?? []), ...(after ? [after.group] : [])], draw(dt) { passes(dt); melt.draw(dt); fume.draw(dt); put?.draw(); },
     shows(name, how) { if (name !== 'foundry.tap') return false; tap(how === 'on'); return true; },
     // (the melt's lamps are the first of its list)
     burns(tint) { GLOWS.forEach((g, i) => { const h = heat(g.u), k = g.power * light(h), [r, y, b] = colour(h); tint(i, r * k, y * k, b * k); }); const f = 9 + 24 * light(heat(0)); /* (and the furnace's mouth, right after them) */ tint(GLOWS.length, f, f * .42, f * .13); },

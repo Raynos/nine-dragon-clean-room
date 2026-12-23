@@ -7,7 +7,7 @@ import { CHANNEL, south, spot } from './where';
 /** which way they look: down the street, back to the gate, or across it */
 const SOUTH = 0, GATE = 180, EAST = 90, WEST = -90, FOUNDER = ['rubber shoes', 'apron'] as const, CARRIER = ['rubber shoes', 'towel'] as const;
 /** who works at the melt: a bare head or a cloth round it and an apron, in ochre and brown (no straw hat near liquid iron, and no yellow dress). One or the other, by turns */
-const hex = (h: number): [number, number, number] => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as [number, number, number];
+const hex = (h: number): [number, number, number] => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2 * .55) as [number, number, number];
 const BROWNS: readonly Dye[] = [[0x8a6a45, 0x65371f, 0x383340], [0x6b5236, 0x4a2c1c, 0x2f2c30], [0x9a7a50, 0x5a3420, 0x3b342e], [0x5e4a3a, 0x6a3a22, 0x35323a]].map(([c, m, l]) => ({ coat: hex(c!), trim: hex(m!), legs: hex(l!) }));
 const smelts = (i: number): { voice: 'skewer' | 'bun'; dye: Dye } => ({ voice: i % 4 === 2 ? 'bun' : 'skewer', dye: BROWNS[i % BROWNS.length]! });
 const at = (s: number, q: number) => { const [x, y, z] = spot(s, q, .015); return { x, y, z }; };

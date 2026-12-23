@@ -26,7 +26,9 @@ export default [
     for (const [n, what] of [[4, 'cash box by the casting pit'], [5, 'case under the painted hammer'], [6, 'red chest at the shut store']]) { const m = await w.p.evaluate((k) => { const q = window.one.game.marks[k]; return q && [[q.at.x, q.at.y, q.at.z], q.facing]; }, `foundry/find ${n}`); if (w.check(`${what}: its place is known`, !!m)) await w.find(m[0], m[1], what); } }],
   ['view', 45, async (w) => {
     const m = await w.p.evaluate(() => { const q = window.one.game.marks['foundry/view']; return [[q.at.x, q.at.y, q.at.z], q.facing]; }), was = (await w.is()).xp; await w.put(m[0], m[1], 1200); const v = await w.until((q) => q.use === 'Look out', 6); if (!w.check('he can look out over the slag', v.use === 'Look out', w.text(v))) return;
-    await w.key('KeyE'); await w.wait(9000); await w.key('Escape'); await w.wait(1500); const now = await w.is(), seen = await w.p.evaluate(() => window.one.visit.won.finds.filter((f) => f.includes('foundry'))); w.check('the view is his, and he stands there again', seen.some((f) => f.includes('slag')) && now.ready !== false, `${seen.join(', ')}; ${w.text(now)}, xp before ${was}`);
+    await w.key('KeyE'); await w.wait(2500); await w.until((q) => q.use === 'Look out', 14); const now = await w.is(), seen = await w.p.evaluate(() => window.one.visit.won.finds.filter((f) => f.includes('foundry'))); w.check('the view is his, and he stands there again', seen.some((f) => f.includes('slag')) && now.ready !== false, `${seen.join(', ')}; ${w.text(now)}, xp before ${was}`);
+    // (no Escape: after the lens has come back it opens the pause, and all that follows would stand still)
+    await w.p.evaluate((f) => { window.one.game.cam.yaw = f + Math.PI; }, 215 * Math.PI / 180); const a = await w.is(); await w.p.keyboard.down('KeyW'); await w.wait(900); await w.p.keyboard.up('KeyW'); const b = await w.is(); w.check('and he walks on', Math.hypot(a.x - b.x, a.z - b.z) > 1, w.text(b));
   }],
   ['gang', 110, async (w) => { await well(w); await w.gang(CREW, BEFORE, DOWN, { men: 3 }); }],
   ['bars', 60, async (w) => {
@@ -43,6 +45,6 @@ export default [
   }],
   ['leaps', 60, async (w) => {
     await w.p.evaluate(() => window.one.game.put('foundry/stop')); await w.wait(6000); await well(w);
-    for (const [what, at, facing] of [["the slag's railing", [-58, Y, 141.5], w.EAST], ["the slag's railing by the kitchen", [-57.5, Y, 131.5], w.EAST], ['the gate', [-70.7, Y, 86], .29 + Math.PI], ['the shutter', [-75.4, Y, 158], -.5]]) { await w.leaps(what, at, facing, 64.4); const v = await w.is(); w.check(`${what}: he is still in the street`, v.x > -92 && v.x < -46 && v.z > 79 && v.z < 164.5, w.text(v)); }
+    for (const [what, at, facing] of [["the slag's railing", [-58, Y, 141.5], w.EAST], ["the slag's railing by the kitchen", [-57.5, Y, 131.5], w.EAST], ['the gate', [-70.7, Y, 86], .29 + Math.PI], ['the shutter', [-75.4, Y, 158], -.5]]) { await w.leaps(what, at, facing, 64.4); const v = await w.is(); w.check(`${what}: he did leap`, Math.hypot(v.x - at[0], v.z - at[2]) > .5, w.text(v)); w.check(`${what}: he is still in the street`, v.x > -92 && v.x < -46 && v.z > 79 && v.z < 164.5, w.text(v)); }
   }],
 ];

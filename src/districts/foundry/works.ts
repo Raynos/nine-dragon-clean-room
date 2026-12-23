@@ -44,18 +44,20 @@ function moulds(s: Shape, w: number, r: () => number): void {
   /* (a room's: as a lamp it drew one white line over the whole street's paving) */ s.lamp({ at: [0, 2.3, -1], colour: [1, .5, .2], power: 24, reach: 8, kind: 'room' }); s.tube([[0, HIGH, -1], [0, 2.5, -1]], .008, SAND, 4); s.tube([[0, 2.52, -1], [0, 2.4, -1]], .09, IRON, 8, true); s.tube([[0, 2.4, -1], [0, 2.3, -1]], .045, WHITE, 8, true);
 }
 
+/** old paint, worn: the one cool colour among rust and soot, so that the fire beside it is orange and not everything */
+const TEAL = [.2, .46, .45] as const;
 /** `bricked`: what is drawn where the shutter was, `w` to both sides of the middle and `high` (bend.ts) */
 export function works(s: Shape, o: Shop, seed: number, bricked: (s: Shape, w: number, high: number) => void): void {
   const r = dice(seed * 31 + 5), half = o.wide / 2, w = half - .24, top = o.high, back = -DEEP, floors = Math.round((top - HIGH) / 2.7), side = seed % 2 ? 1 : -1, wall = seed % 3 === 1 ? { ...WALL, tint: [.72, .54, .44] as const } : WALL;
   const wins: [number, number, number, number][] = []; for (let f = 0; f < floors; f++) for (const x of [-half * .52, half * .42]) wins.push([x - .62, HIGH + .75 + f * 2.75, x + .62, HIGH + 1.95 + f * 2.75]);
   wallWith(s, [-half, 0, half, top], [[-w, 0, w, HIGH - .35], ...wins], wall, .3, SOOT); for (const k of [-1, 1]) s.box([k > 0 ? half - .02 : -half, 0, back], [k > 0 ? half : -half + .02, top, 0], TIN, { skip: k > 0 ? 'yYzZx' : 'yYzZX' });
   wins.forEach((h, i) => window(s, { at: [h[0], h[1]], wide: 1.24, tall: 1.2, lit: r() < .55 ? .42 : 0, room: 3 + ((seed * 5 + i) % 6), tint: [.55, .5, .46], cage: r() < .35, cool: r() < .25 }));
-  if (o.kind === 'bricked') s.at([0, 0, 0], 0, () => bricked(s, w, HIGH - .35)); else if (o.kind === 'shut') s.at([0, 0, 0], 0, () => shutFront(s, { wide: w * 2, high: HIGH - .35, tint: [.5, .42, .38] }));
+  if (o.kind === 'bricked') s.at([0, 0, 0], 0, () => bricked(s, w, HIGH - .35)); else if (o.kind === 'shut') s.at([0, 0, 0], 0, () => shutFront(s, { wide: w * 2, high: HIGH - .35, tint: TEAL }));
   else {
     s.quad([-w, 0, 0], [w, 0, 0], [w, 0, -ROOM], [-w, 0, -ROOM], { ...SOOT, tint: [.4, .36, .34] }); s.quad([-w, 0, -ROOM], [w, 0, -ROOM], [w, HIGH, -ROOM], [-w, HIGH, -ROOM], SOOT); s.quad([-w, 0, 0], [-w, 0, -ROOM], [-w, HIGH, -ROOM], [-w, HIGH, 0], SOOT); s.quad([w, 0, -ROOM], [w, 0, 0], [w, HIGH, 0], [w, HIGH, -ROOM], SOOT); s.quad([-w, HIGH, -ROOM], [w, HIGH, -ROOM], [w, HIGH, 0], [-w, HIGH, 0], SOOT);
     s.at([0, 0, 0], 0, () => { if (o.kind === 'forge') hearth(s, -side * .7, side); else if (o.kind === 'bars') bars(s, w - .1, r); else moulds(s, w - .05, r); if (o.sells) counter(s, -side * SELLS.at); });
     // the shutter, rolled up under its box
-    s.box([-w - .06, HIGH - .37, -.2], [w + .06, HIGH - .03, .16], { ...IRON, tint: [.5, .46, .44] }, { bevel: .03 });
+    s.box([-w - .06, HIGH - .37, -.2], [w + .06, HIGH - .03, .16], { ...IRON, tint: seed % 3 ? [.5, .46, .44] : TEAL }, { bevel: .03 });
   }
   // a lean-to of tin, a sill of concrete, soot over the opening, and the pipe that takes the smoke over the roof
   s.at([0, HIGH + .42, 0], 0, () => awning(s, { wide: o.wide - .1, out: 1.35, drop: .42, tin: true, tint: [.55, .42, .35] })); s.box([-half, 0, -.02], [half, .12, .1], SOOT, { bevel: .02, skip: 'yz' });

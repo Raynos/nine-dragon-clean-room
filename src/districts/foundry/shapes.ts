@@ -14,13 +14,13 @@ import { BRICK, EMBER, IRON, RUST, SAND, SOOT, TIN, WHITE, WOOD, works } from '.
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
 /** a box on the paving: its middle, how far along the street and across it */
-const flat = (s: number, q: number, along: number, across: number, low: number, high: number): Flat => { const [x, , z] = spot(s, q); return { x, y: FLOOR + (low + high) / 2, z, hx: across, hy: (high - low) / 2, hz: along, yaw: south(s) * Math.PI / 180 }; };
-const PAVING: Paint = { scan: 'paving-blocks', tint: [.56, .37, .285], grime: .9, wet: .4 }, SLAB: Paint = { scan: 'concrete-dark', tint: [.36, .32, .3], grime: 1, wet: .35 }, CHAR: Paint = { scan: 'concrete-dark', tint: [.3, .26, .25], grime: 1, wet: .1 }, DARK: Paint = { scan: 'plain', tint: [.004, .005, .006] };
+export const flat = (s: number, q: number, along: number, across: number, low: number, high: number): Flat => { const [x, , z] = spot(s, q); return { x, y: FLOOR + (low + high) / 2, z, hx: across, hy: (high - low) / 2, hz: along, yaw: south(s) * Math.PI / 180 }; };
+export const PAVING: Paint = { scan: 'paving-blocks', tint: [.76, .48, .36], grime: .85, wet: .4 }, SLAB: Paint = { scan: 'concrete-dark', tint: [.36, .32, .3], grime: 1, wet: .35 }, CHAR: Paint = { scan: 'concrete-dark', tint: [.3, .26, .25], grime: 1, wet: .1 }, DARK: Paint = { scan: 'plain', tint: [.004, .005, .006] };
 /** m along the street from one row to the next */
 const STEP = 1.4;
-const steps = (a: number, b: number, by = STEP): number[] => { const n = Math.max(1, Math.round((b - a) / by)); return Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n); };
+export const steps = (a: number, b: number, by = STEP): number[] => { const n = Math.max(1, Math.round((b - a) / by)); return Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n); };
 /** a ribbon along the street between two lines, `y` over the paving */
-function ribbon(s: Shape, a: number, b: number, q0: number, q1: number, y: number, paint: Paint): void { const at = steps(a, b); for (let i = 1; i < at.length; i++) { const u = at[i - 1]!, v = at[i]!; s.quad(spot(v, q0, y), spot(v, q1, y), spot(u, q1, y), spot(u, q0, y), paint, { normal: [0, 1, 0], uv: [[q0, v], [q1, v], [q1, u], [q0, u]] }); } }
+export function ribbon(s: Shape, a: number, b: number, q0: number, q1: number, y: number, paint: Paint): void { const at = steps(a, b); for (let i = 1; i < at.length; i++) { const u = at[i - 1]!, v = at[i]!; s.quad(spot(v, q0, y), spot(v, q1, y), spot(u, q1, y), spot(u, q0, y), paint, { normal: [0, 1, 0], uv: [[q0, v], [q1, v], [q1, u], [q0, u]] }); } }
 /** its side: from `y0` to `y1` along the line q, seen from the east if `east` */
 function side(s: Shape, a: number, b: number, q: number, y0: number, y1: number, east: boolean, paint: Paint): void { const at = steps(a, b); for (let i = 1; i < at.length; i++) { const [u, v] = east ? [at[i]!, at[i - 1]!] : [at[i - 1]!, at[i]!]; s.quad(spot(u, q, y0), spot(v, q, y0), spot(v, q, y1), spot(u, q, y1), paint, { u0: u, top: 9 }); } }
 
@@ -127,15 +127,18 @@ export function solidsOf(): Flat[] {
 export const stops = ({ yaw, ...q }: Flat): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
 /** the shops' bodies, for the light: open in front, so that the hearth gets out */
 const bodies = (): Flat[] => SHOPS.map((o) => { const a = o.turn * Math.PI / 180, back = o.kind === 'shut' ? 0 : 1.4; return { x: o.x - Math.sin(a) * back, y: FLOOR + o.high / 2, z: o.z - Math.cos(a) * back, hx: o.wide / 2, hy: o.high / 2, hz: DEEP / 2 - back, yaw: a }; });
+/** The evening over the bend, where neither rock nor roofs stand: broad, weak, violet, from high up. No lamp one sees; without it all was the one yellow of the fire */
+const DUSK = [[42, 3, 130], [58, 4, 170], [76, 2, 160]] as const;
+function dusk(s: Shape): void { for (const [u, q, power] of DUSK) s.lamp({ at: spot(u, q, 11), colour: [.42, .4, .86], power, reach: 26, kind: 'room' }); }
 /** a small caged lamp beside three doors of the east row: weak and warm, so that this side of the street is seen as well */
 const DOORS = [[13, -2.9], [15, -2.9], [15, 2.9]] as const;
 function doors(s: Shape): void {
-  for (const [i, x] of DOORS) { const o = SHOPS[i]!, a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => { s.box([x - .03, 2.62, 0], [x + .03, 2.68, .34], IRON, { bevel: .01, skip: 'z' }); s.box([x - .15, 2.56, .2], [x + .15, 2.62, .5], TIN, { bevel: .02 }); s.box([x - .07, 2.36, .28], [x + .07, 2.56, .42], { scan: 'plain', tint: [1, .5, .16], glow: .55 }, { bevel: .02 }); s.lamp({ at: [x, 2.3, .75], colour: [1, .47, .17], power: 15, reach: 7, kind: 'lamp' }); }); }
+  for (const [i, x] of DOORS) { const o = SHOPS[i]!, a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => { s.box([x - .03, 2.62, 0], [x + .03, 2.68, .34], IRON, { bevel: .01, skip: 'z' }); s.box([x - .15, 2.56, .2], [x + .15, 2.62, .5], TIN, { bevel: .02 }); s.box([x - .07, 2.36, .28], [x + .07, 2.56, .42], { scan: 'plain', tint: [1, .5, .16], glow: .55 }, { bevel: .02 }); s.lamp({ at: [x, 2.5, 1.6], colour: [1, .45, .2], power: 42, reach: 9, kind: 'room' }); }); }
 }
 export const shapes: Shapes = () => {
   const b = new Block({ ground: FLOOR }), s = b.walls, wet = new Shape(); for (const g of GLOWS) s.lamp({ at: spot(g.s, g.q, 1.5), colour: colour(.6), power: g.power * USUAL, reach: 9, kind: 'lamp' });
   floor(wet); patches(wet); channel(s); furnace(s); tapLever(s); bed(s); grille(s); about(s); cooling(s); hall(s, wet); gaps(s); rail(s, EDGE.map((u) => spot(u, OPEN.q)), { paint: RUST });
-  SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => works(s, o, i + 3, bricked)); }); overhead(s); slag(s); kitchen(s); doors(s);
+  SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => works(s, o, i + 3, bricked)); }); overhead(s); slag(s); kitchen(s); doors(s); dusk(s);
   const own = solidsOf(), shade = [...own.filter((q) => q.hx * q.hz > .4), ...bodies(), ...hallShade()];
   const lens = overWay([s], shade, [...[2.5, 8, 14, 20].map((z) => inHall(3.8, z)), ...[27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 86].map((u) => spot(u, 1))].map((at) => ({ at, free: 6 })));
   return { look: { shapes: { foundry: s }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, rock: b.rock, wet, lens }, lamps: s.lamps, prints: [], solids: shade, ground: { solids: own.map(stops) } };

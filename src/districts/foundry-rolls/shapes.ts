@@ -1,0 +1,60 @@
+// The rolling street's shapes: all of it stands still, so that a worker can draw it (src/zone/city/shapes.ts). What moves is in mill.ts.
+import { overWay } from '../../look/street/over-way';
+import { Shape, type V3 } from '../../look/parts/shape';
+import type { Shapes } from '../../zone/city/shapes';
+import { PAVING, SLAB, flat, ribbon, steps, stops, type Flat } from '../foundry/shapes';
+import { DEEP, FLOOR, south, spot } from '../foundry/where';
+import { BRICK, IRON, RUST, STEEL, TIN, works } from '../foundry/works';
+import { AT, FRAME, GLOWS, PIECE, ROLLS, SHOPS, STACKS, TABLE, TURN, WHEEL, byTable } from './where';
+
+/** m from the middle to each side that the paving is drawn, and bears him */
+const WIDE = 8.6, HOT = [1, .3, .06] as const;
+function floor(wet: Shape): void { const { from, to } = PIECE; ribbon(wet, from, to, -8.4, -6.2, 0, SLAB); ribbon(wet, from, to, 6.2, 8.4, 0, SLAB); ribbon(wet, from, to, -8.4, 8.4, -.015, SLAB); ribbon(wet, from, to, -6.2, 6.2, 0, PAVING); }
+/** the table: two beams on legs, rollers between them; in its middle the stand with two rolls, one over the other, and the wheel's shaft */
+function table(s: Shape): void {
+  s.at(AT, TURN, () => {
+    const { half, wide, high } = TABLE, r = ROLLS; for (const k of [-1, 1]) for (const [a, b] of [[-half, -r.half], [r.half, half]] as const) s.box([k * (wide - .05) - .05, high - .2, a], [k * (wide - .05) + .05, high - .02, b], IRON, { bevel: .015 });
+    for (let z = -half + .3; z < half; z += .58) if (Math.abs(z) > r.half + .15) s.tube([[-wide + .06, high - .055, z], [wide - .06, high - .055, z]], .05, STEEL, 8);
+    for (let z = -half + .2; z <= half; z += 2.24) if (Math.abs(z) > r.half) { for (const k of [-1, 1]) s.box([k * (wide - .06) - .05, 0, z - .06], [k * (wide - .06) + .05, high - .2, z + .06], RUST, { bevel: .01, skip: 'yY' }); s.box([-wide + .1, .16, z - .03], [wide - .1, .24, z + .03], RUST); }
+    // a plate at each end, where the bar stops and is turned
+    for (const k of [-1, 1]) s.box([-wide, 0, k * half - .09], [wide, high + .22, k * half + .09], RUST, { bevel: .02, skip: 'y' });
+    for (const k of [-1, 1]) { s.box([k * .78 - .17, 0, -r.half], [k * .78 + .17, 1.85, r.half], IRON, { bevel: .04, skip: 'y' }); s.tube([[k * .78, 1.85, 0], [k * .78, r.high, 0]], .06, STEEL, 8, true); s.tube([[k * .78 - .16, r.high - .1, 0], [k * .78 + .16, r.high - .1, 0]], .03, RUST, 6, true); }
+    s.box([-r.wide, 1.55, -.32], [r.wide, 1.88, .32], { ...IRON, tint: [.2, .46, .45] }, { bevel: .04 }); for (const y of [high - .23, high + .3]) s.tube([[-.62, y, 0], [.62, y, 0]], .215, STEEL, 16, true);
+    s.tube([[.9, high + .3, 0], [WHEEL.x + .3, high + .3, 0]], .07, STEEL, 8, true); s.box([WHEEL.x + .22, 0, -.3], [WHEEL.x + .5, high + .5, .3], BRICK, { bevel: .03, skip: 'y' });
+  });
+}
+/** frames of beds, one on the other: a rim, five slats, and none lies quite straight */
+function stack(s: Shape, many: number, seed: number): void {
+  const { long, wide, step } = FRAME; for (let i = 0; i < many; i++) s.at([((i * 7 + seed) % 5 - 2) * .02, i * step, ((i * 5 + seed) % 4 - 1.5) * .025], ((i * 11 + seed) % 7 - 3) * .7, () => {
+    const paint = (i + seed) % 4 ? RUST : IRON; for (const k of [-1, 1]) { s.box([k * wide - .025, .02, -long], [k * wide + .025, .075, long], paint, { skip: 'zZ' }); s.box([-wide, .02, k * long - .025], [wide, .13, k * long + .025], paint, { skip: 'xX' }); }
+    if (i === many - 1 || i % 3 === 0) for (let k = -2; k <= 2; k++) s.box([k * wide * .36 - .02, .05, -long], [k * wide * .36 + .02, .062, long], IRON, { skip: 'zZyx' });
+  });
+}
+/** cables from roof to roof, a hook on two of them */
+function over(s: Shape): void {
+  const eaves = (i: number): V3 => { const { x, z, turn, high } = SHOPS[i]!, a = turn * Math.PI / 180, d = DEEP / 2 - .2; return [x + Math.sin(a) * d, FLOOR + high + .1, z + Math.cos(a) * d]; };
+  for (const [i, j, sag] of [[0, 7, .8], [1, 8, .6], [2, 9, 1], [3, 9, .7], [4, 11, .5], [5, 12, .9]] as const) { const a = eaves(i), b = eaves(j), on = (t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; s.tube(Array.from({ length: 13 }, (_, k) => on(k / 12)), .024, IRON, 5); if (i % 2) { const [x, y, z] = on(.55); s.tube([[x, y, z], [x, y - 1.1, z]], .014, IRON, 5); s.box([x - .1, y - 1.36, z - .06], [x + .1, y - 1.1, z + .06], { scan: 'metal-flaking', tint: [1.1, .5, .07], grime: .6, wet: .2 }, { bevel: .03 }); s.tube([[x, y - 1.36, z], [x, y - 1.46, z], [x + .09, y - 1.56, z], [x, y - 1.66, z], [x - .09, y - 1.57, z]], .022, IRON, 6, true); } }
+}
+/** a wall of tin between two workshops: nobody gets behind them. And one across each end's gap to the first piece */
+const GAPS = SHOPS.flatMap((o, i) => SHOPS.slice(i + 1).filter((n) => Math.hypot(n.x - o.x, n.z - o.z) < 9.7).map((n) => ({ a: o, b: n }))), front = (q: { x: number; z: number; turn: number }): [number, number] => { const a = q.turn * Math.PI / 180; return [q.x + Math.sin(a) * (DEEP / 2 - .5), q.z + Math.cos(a) * (DEEP / 2 - .5)]; };
+const WALLS = [...GAPS, { a: { x: -86.99, z: 156.56, turn: 61, high: 5.8 }, b: SHOPS[0]! }, { a: { x: -67.36, z: 167.36, turn: -119, high: 5.8 }, b: SHOPS[7]! }].map(({ a, b }) => { const [ax, az] = front(a), [bx, bz] = front(b); return { x: (ax + bx) / 2, z: (az + bz) / 2, turn: (a.turn + b.turn) / 2, half: 1.3, high: Math.min(a.high, b.high) - .3 }; });
+function walls(s: Shape): void { for (const g of WALLS) s.at([g.x, FLOOR, g.z], g.turn, () => { s.box([-g.half, 0, -.1], [g.half, g.high, 0], TIN, { skip: 'yxX' }); for (const y of [.9, 2.4]) s.box([-g.half, y, 0], [g.half, y + .09, .06], IRON, { skip: 'z' }); }); }
+
+/** what of ours one bumps into or stands on: the shops are the city's own */
+export function solidsOf(): Flat[] {
+  const out: Flat[] = [], paved = steps(PIECE.from - 1, PIECE.to + 1, 2); for (let i = 1; i < paved.length; i++) out.push(flat((paved[i - 1]! + paved[i]!) / 2, 0, 1.35, WIDE, -.5, -.03));
+  const own = (x: number, z: number, hx: number, hz: number, high: number, low = 0): void => { const p = byTable(x, z); out.push({ x: p[0], y: FLOOR + (low + high) / 2, z: p[2], hx, hy: (high - low) / 2, hz, yaw: TURN * Math.PI / 180 }); }, { half, wide, high } = TABLE, l = (half - ROLLS.half) / 2;
+  for (const k of [-1, 1]) own(0, k * (ROLLS.half + l), wide, l, high); own(0, 0, ROLLS.wide, ROLLS.half, 1.88); own(WHEEL.x + .1, 0, .4, WHEEL.r, high + .3 + WHEEL.r);
+  for (const [u, q, turn, many] of STACKS) { const b = flat(u, q, FRAME.long + .04, FRAME.wide + .04, 0, many * FRAME.step); out.push({ ...b, yaw: b.yaw + turn * Math.PI / 180 }); }
+  out.push(...WALLS.map((g) => ({ x: g.x, y: FLOOR + g.high / 2, z: g.z, hx: g.half, hy: g.high / 2, hz: .1, yaw: g.turn * Math.PI / 180 }))); return out;
+}
+const bodies = (): Flat[] => SHOPS.map((o) => { const a = o.turn * Math.PI / 180, back = o.kind === 'shut' ? 0 : 1.4; return { x: o.x - Math.sin(a) * back, y: FLOOR + o.high / 2, z: o.z - Math.cos(a) * back, hx: o.wide / 2, hy: o.high / 2, hz: DEEP / 2 - back, yaw: a }; });
+export const shapes: Shapes = () => {
+  const s = new Shape(), wet = new Shape(); for (const z of GLOWS) s.lamp({ at: byTable(0, z, 1.35), colour: HOT, power: 26, reach: 10, kind: 'lamp' });
+  floor(wet); table(s); over(s); walls(s); STACKS.forEach(([u, q, turn, many], i) => s.at(spot(u, q), south(u) + turn, () => stack(s, many, i)));
+  SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => works(s, o, i + 24, () => {})); });
+  // the evening from above, as in the first piece: weak and violet, no lamp one sees
+  for (const u of [98, 116, 134]) s.lamp({ at: spot(u, 0, 11), colour: [.42, .4, .86], power: 160, reach: 26, kind: 'room' });
+  const own = solidsOf(), shade = [...own.filter((q) => q.hx * q.hz > .4), ...bodies()], lens = overWay([s], shade, [90, 96, 102, 108, 114, 120, 126, 132, 138, 143].map((u) => ({ at: spot(u, -2.6), free: 6 })));
+  return { look: { shapes: { rolls: s }, wet, lens }, lamps: s.lamps, prints: [], solids: shade, ground: { solids: own.map(stops) } };
+};

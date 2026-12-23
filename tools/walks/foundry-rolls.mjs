@@ -1,0 +1,31 @@
+// The rolling street, the Foundry's second piece, for somebody of level 11: he walks into it from the first by his own feet, meets the patrol that goes up and
+// down, beats both gangs and is paid, opens two hidden things, jumps over the table, is burnt by the bar and thrown back, and walks out again. No picture is drawn.
+export const save = 'after-mission-6', as = { level: 11, coins: 600 }, opens = ['foundry-rolls'];
+import { well } from './foundry.mjs';
+
+const THIEVES = 'foundry-rolls.thieves', PATROL = 'foundry-rolls.patrol';
+const spot = (w, name) => w.p.evaluate((id) => { const m = window.one.game.marks[id]; return m && [[m.at.x, m.at.y, m.at.z], m.facing]; }, name);
+const men = (w, den) => w.p.evaluate((id) => { const h = window.one.game.hero.pos; return window.one.game.fight.dens.of(id).filter((m) => m.alive && !m.yielded).map((m) => ({ name: m.name, awake: !!m.awake, x: m.pos.x, z: m.pos.z, far: Math.hypot(m.pos.x - h.x, m.pos.z - h.z) })); }, den);
+const at = async (w) => w.p.evaluate(() => { const p = window.one.game.hero.pos; return [p.x, p.y, p.z]; });
+
+export default [
+  ['arrive', 150, async (w) => {
+    if (!(await w.arrives('foundry/stop'))) return; await w.put([-75.4, 65.08, 157.6], -.5, 1500); await w.e.walk(-78.6, 165.3, 1, 9); await w.wait(800); const p = await at(w); w.check('he walks from the first piece into the second', Math.hypot(p[0] + 78.6, p[2] - 165.3) < 2, p.map((v) => v.toFixed(1)).join(', '));
+    w.check('it is the same district to him', (await w.p.evaluate(() => window.one.mmo.area?.name)) === 'The Foundry');
+  }],
+  ['patrol', 170, async (w) => {
+    await well(w); await w.put([-77.4, 65.08, 163.2], -.5, 2500); let one = []; for (let i = 0; i < 12 && !one.length; i++) { await w.wait(500); one = await men(w, PATROL); } if (!w.check('the patrol is there, 3 of them', one.length === 3, JSON.stringify(one))) return;
+    await w.wait(4000); const two = await men(w, PATROL), went = Math.hypot(two[0].x - one[0].x, two[0].z - one[0].z); w.check('and walks its round', went > 1.5 || two.some((m) => m.awake), `${went.toFixed(1)} m in 4 s`);
+    const [p, f] = [[-79.6, 65.08, 166.6], -.5]; await w.gang(PATROL, p, f, { men: 3, most: 110 });
+  }],
+  ['thieves', 150, async (w) => { await well(w); const [p, f] = await spot(w, 'foundry-rolls/rolls'); await w.put([p[0] - 3, p[1], p[2] + 5], f - Math.PI / 2, 500); await w.gang(THIEVES, [-92, 65.08, 189.4], -.55, { men: 3, most: 90 }); }],
+  ['finds', 40, async (w) => { for (const [n, what] of [[1, 'bundle behind the frames'], [2, 'iron chest behind the wheel']]) { const m = await spot(w, `foundry-rolls/find ${n}`); if (w.check(`${what}: its place is known`, !!m)) await w.find(m[0], m[1], what); } }],
+  ['bar', 60, async (w) => {
+    // on the table, in the way of the bar
+    await well(w); const [p] = await spot(w, 'foundry-rolls/rolls'), east = [p[0] + 4.2, 65.9, p[2] + 6.5], hp = (await w.is()).hp; await w.put(east, 0, 200); let v = await w.is(), low = v.hp; for (let i = 0; i < 60 && low >= hp; i++) { await w.wait(200); v = await w.is(); low = Math.min(low, v.hp); } w.say('   on the table', w.text(v)); w.check('the bar burns him once and does not kill', low < hp && low > hp * .6, `${hp} to ${low}`);
+    await w.wait(1500); v = await w.is(); w.check('and he stands beside the table', v.y < 65.4, w.text(v));
+  }],
+  ['back', 60, async (w) => { await w.put([-79.6, 65.08, 166.6], Math.PI - .5, 800); await w.e.walk(-74, 154.5, 1, 9); await w.wait(600); const p = await at(w); w.check('he walks back into the first piece', p[2] < 157, p.map((v) => v.toFixed(1)).join(', ')); }],
+  ['end', 60, async (w) => { const [p] = await spot(w, 'foundry-rolls/end'); await w.leaps('the south end', p, -.42, 64.4); const v = await w.is(); w.check('the street ends there for him', v.z < 217 && v.y > 64.5, w.text(v)); }],
+  ['again', 110, async (w) => { await w.put([-79.6, 65.08, 166.6], -.5, 1500); await w.again('in the rolling street'); }],
+];

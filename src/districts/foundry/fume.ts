@@ -18,7 +18,7 @@ export class Fume {
     const by = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide }), { x, y } = uv(), p = positionWorld, k = attribute('thick', 'float');
     const n = mx_noise_float(vec3(p.x.mul(.22).add(this.t.mul(.05)), p.y.mul(.3).sub(this.t.mul(.11)), p.z.mul(.2))).mul(.5).add(.62), rim = smoothstep(0, .16, x).mul(smoothstep(1, .84, x)).mul(smoothstep(0, .12, y)).mul(smoothstep(1, .45, y));
     // warm over the pit, violet towards the roof; and nothing of it right before the lens
-    by.colorNode = mix(vec3(.42, .19, .08), vec3(.15, .115, .16), smoothstep(0, .55, y)); by.opacityNode = n.mul(rim).mul(k).mul(smoothstep(3, 10, vec2(p.x, p.z).sub(vec2(cameraPosition.x, cameraPosition.z)).length()));
+    by.colorNode = mix(vec3(.3, .15, .1), vec3(.135, .12, .2), smoothstep(0, .4, y)); by.opacityNode = n.mul(rim).mul(k).mul(smoothstep(3, 10, vec2(p.x, p.z).sub(vec2(cameraPosition.x, cameraPosition.z)).length()));
     this.mesh = new THREE.Mesh(g, by); this.mesh.name = 'smoke of the hall'; this.mesh.position.set(GATE.x, FLOOR, GATE.z); this.mesh.rotation.y = GATE.turn * Math.PI / 180; this.mesh.renderOrder = 2;
   }
   draw(dt: number): void { this.t.value += Math.min(dt, .1); }
