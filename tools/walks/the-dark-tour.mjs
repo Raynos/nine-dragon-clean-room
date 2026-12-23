@@ -10,7 +10,7 @@ const LOW = (s, q, more = 0.05) => [190.95 + 0.0337 * s - 0.9994 * q, 87 + rise(
 const along = (v) => (v.z - 189) * 0.9994 + (v.x - 190.95) * 0.0337;
 const now = (w) => w.p.evaluate((id) => {
   const o = window.one, q = o.visit.quests, r = document.querySelector('.talk-reply'), text = [...document.querySelectorAll('[class*=talk], [class*=caption]')].filter((x) => x.getBoundingClientRect().width).map((x) => x.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)[0] ?? '';
-  return { step: q.save.on[id] ?? null, done: q.done(id), chose: q.save.chose[`${id}.visitor`] ?? null, talking: !!o.words?.talking, replies: !!r && r.getBoundingClientRect().width > 0, text: text.slice(0, 160), asks: o.playing?.prompt?.text ?? null, marks: o.mmo.marks.filter((m) => m.id === id).map((m) => `${m.at.x.toFixed(1)} ${m.at.y.toFixed(1)} ${m.at.z.toFixed(1)}`) };
+  return { step: q.save.on[id] ?? null, done: q.done(id), chose: q.save.chose[`${id}.visitor`] ?? null, talking: !!o.words?.talking, replies: !!r && r.getBoundingClientRect().width > 0, text: text.slice(0, 160), asks: o.playing?.use?.()?.word === 'Take him' ? 'Take him' : null, marks: o.mmo.marks.filter((m) => m.id === id).map((m) => `${m.at.x.toFixed(1)} ${m.at.y.toFixed(1)} ${m.at.z.toFixed(1)}`) };
 }, ID);
 const till = async (w, yes, secs, does = null) => { const end = Date.now() + secs * 1000; let q = await now(w), said = ''; while (!yes(q) && Date.now() < end) { if (q.text && q.text !== said) { said = q.text; w.say('   ', said); } await does?.(q); await w.wait(150); q = await now(w); } return q; };
 const answers = async (w, n) => { await w.wait(500); await w.p.keyboard.down(`Digit${n}`); for (let i = 0; i < 82; i++) await w.wait(17); await w.p.keyboard.up(`Digit${n}`); await w.wait(300); };
@@ -23,8 +23,17 @@ const cord = async (w) => {
   await goes(w, 4.6, 0.2); const on = await till(w, (s) => s.step === 'cord', 12); if (!w.check('he comes near, and the guide begins', on.step === 'cord', JSON.stringify(on))) return;
   for (const s of [12, 20, 28, 36, 42]) await goes(w, s, 0.2, 1); const v = await w.is(); w.check('he comes up behind them, and nobody of the gangs stands in the way', v.hp === v.max || !v.men, w.text(v)); await talks(w, 'the man at the door is heard', (s) => s.step === 'hunt');
 };
+/** up to the beams as anybody gets there: back down to the stair's foot, over the two crates by the wall, a leap each, and on to the end of the inner beam */
+const climbs = async (w) => {
+  for (let n = 0; n < 4; n++) {
+    await goes(w, 24, -0.2, 1); await goes(w, 3.2, 0, 0.6); await goes(w, 3.4, -1.7, 0.35); let last = 0; const [x, , z] = LOW(9.6, -1.2);
+    await w.e.walk(x, z, 0.4, 14, { flat: true, until: async () => { const v = await w.is(); if (v.y > 90.2 && v.st === 'move' && along(v) > 8.4) return true; if (v.st === 'move' && along(v) > 3.9 && Date.now() - last > 700) { last = Date.now(); await w.key('Space', 90); } return false; } });
+    await w.wait(700); const v = await w.is(); if (v.y > 90) return v; w.say('   not up yet:', w.text(v));
+  }
+  return w.is();
+};
 const hunt = async (w) => {
-  const begun = await till(w, (s) => s.step === 'hunt', 10); if (!w.check('the hunt has begun', begun.step === 'hunt', JSON.stringify(begun))) return; await w.wait(1500); const up = await w.is(); w.check('he is up on the beams', up.y > 89.5, w.text(up)); const from = Date.now(); let taken = 0, q = begun, idle = 0;
+  const begun = await till(w, (s) => s.step === 'hunt', 10); if (!w.check('the hunt has begun', begun.step === 'hunt', JSON.stringify(begun))) return; await w.wait(1500); const up = await climbs(w); if (!w.check('he gets up on the beams over the crates', up.y > 90, w.text(up))) return; const from = Date.now(); let taken = 0, q = begun, idle = 0;
   while (q.step === 'hunt' && Date.now() - from < 280_000) {
     if (q.asks) { await w.key('KeyE', 60); taken++; idle = 0; await w.wait(400); }
     // (nobody has come by for so long: the two at the end stand still, and he goes along the beam to look for them)
