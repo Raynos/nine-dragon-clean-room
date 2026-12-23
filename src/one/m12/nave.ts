@@ -4,7 +4,7 @@
 //
 // Metres, y up, the walkway's iron at 0. He comes from +z.
 import * as THREE from 'three/webgpu';
-import { color, mix, mx_noise_float, positionLocal, smoothstep } from 'three/tsl';
+import { color, float, mix, mx_noise_float, positionLocal, smoothstep, step, uniform, uv, vec3 } from 'three/tsl';
 import type { BuildPlace, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { dice } from '../../look/stand/street';
@@ -18,7 +18,9 @@ const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: nu
 /** the water's top, the roof, the doors' half width and height, and the back door: half its width, and its height */
 export const NAVE = { water: -1.9, roof: 34, door: 1.75, doorHigh: 3.4, back: { half: 0.75, high: 2.3 } } as const;
 /** what moves here: how far each wheel is round (rad), as the fight has it, or by itself; and how far the double doors are open, 0 to 1 */
-export const RUNS = { turns: null as readonly { readonly turn: number }[] | null, open: 0 };
+export const RUNS = { turns: null as readonly { readonly turn: number }[] | null, open: 0, /** how far the two handwheels are round, 0 to 1, and how much of the river comes down */ hands: 0, water: 0 };
+/** the grating over the wheels' tops: its middle, its floor, where his handwheel and hers are (z), and where the river comes down */
+export const GANTRY = { x: WALK.gaps[0].aside, half: 1.5, y: 19.7, near: 13.4, far: -15.6, mine: -13.8, hers: 12, falls: 12.6 } as const;
 const GOLD = [1, 0.66, 0.3] as const, BLOCK: Paint = { scan: 'concrete-cast', tint: [0.86, 0.74, 0.58], wet: 0.2, grime: 0.75 }, FOOT: Paint = { ...BLOCK, tint: [0.4, 0.36, 0.3], wet: 0.5, grime: 1 }, ROCK: Paint = { scan: 'concrete-dark', tint: [0.5, 0.45, 0.38], wet: 0.45, grime: 0.9 };
 const PLATE: Paint = { scan: 'metal-sheet', tint: [0.42, 0.4, 0.38], wet: 0.6, grime: 0.6 }, GRATE: Paint = { scan: 'metal-flaking', tint: [0.2, 0.19, 0.18], wet: 0.7, grime: 0.9 }, EDGE: Paint = { scan: 'plain', tint: [0.72, 0.42, 0.06], wet: 0.3 }, BULB: Paint = { scan: 'plain', tint: [1, 0.72, 0.38], glow: 0.8 };
 
@@ -49,7 +51,7 @@ const armIron = (): THREE.Material => {
 
 export const nave: BuildPlace = async () => {
   const s = new Set4(), { shape } = s, r = dice(1212), { hx, near, far, piers, pier, gaps } = WALK, { water, roof, door, doorHigh, back } = NAVE, h = pier / 2, WEST = hx + pier + 13, EAST = -hx - pier - 24;
-  RUNS.turns = null; RUNS.open = 0;
+  RUNS.turns = null; RUNS.open = RUNS.hands = RUNS.water = 0;
   // the walkway: iron plates on two girders, a grating with yellow edges where the arms come through, and a rail that stops nobody's eye
   const cuts = [...gaps.map((g) => g.at.z)].sort((a, b) => b - a); let from: number = near + 1.2; const slot = 0.62;
   for (const z of [...cuts, null]) {
@@ -81,12 +83,21 @@ export const nave: BuildPlace = async () => {
   for (const side of [-1, 1]) for (const y of [3.7, 8.6, 14.5]) for (let i = 0; i < piers.length - 1; i++) { const x = side * (hx + 0.45), a = piers[i] - h, b = piers[i + 1] + h, line: [number, number, number][] = []; for (let k = 0; k <= 6; k++) line.push([x, y - 2.2 * (k / 6) * (1 - k / 6), a + ((b - a) * k) / 6]); shape.tube(line, 0.012, P.black, 4); for (const [bx, by, bz] of line.slice(1, 6)) shape.box([bx - 0.05, by - 0.16, bz - 0.05], [bx + 0.05, by - 0.03, bz + 0.05], BULB, { bevel: 0.03 }); }
   for (const z of piers) for (const side of [-1, 1]) { s.lamp([side * (hx + 0.25), 2.75, z], GOLD, 17, 10); if (z > -10) shape.lamp({ at: [side * (hx + 1.2), 9, z - 4.2], colour: GOLD, power: 60, reach: 18, kind: 'lamp' }); }
   for (const [x, y, z] of [[-15, 7, 2], [-15, 7, -10], [-22, 19, -4]] as const) shape.lamp({ at: [x, y, z], colour: GOLD, power: 130, reach: 26, kind: 'lamp' });
+  // the grating over the wheels' tops, with a rail, and the two handwheels of the water gate at its ends
+  const { x: gx, half: gh, y: gy, near: gn, far: gf } = GANTRY; s.floor(gx - gh, gx + gh, gy, gf, gn, GRATE, 0.12); for (const x of [gx - gh, gx + gh]) { for (const y of [0.55, 1.05]) shape.tube([[x, gy + y, gf], [x, gy + y, gn]], 0.026, P.iron, 6, true); for (let z = gf; z <= gn + 0.01; z += (gn - gf) / 20) shape.tube([[x, gy, z], [x, gy + 1.05, z]], 0.022, P.iron, 5); s.box(Math.min(x, x + Math.sign(x - gx) * 0.3), Math.max(x, x + Math.sign(x - gx) * 0.3), gy, gy + 4, gf, gn, P.iron, { unseen: true, clear: true }); }
+  for (const z of [gf - 0.3, gn]) s.box(gx - gh, gx + gh, gy, gy + 4, z, z + 0.3, P.iron, { unseen: true, clear: true }); for (let z = gf + 1; z < gn; z += 5.4) shape.box([gx - gh, gy - 0.45, z - 0.1], [gx + gh, gy - 0.1, z + 0.1], P.iron);
+  for (const z of [GANTRY.mine, GANTRY.hers]) { s.box(gx - 0.28, gx + 0.1, gy, gy + 0.95, z - 0.2, z + 0.2, P.iron, { bevel: 0.03 }); shape.lamp({ at: [gx + 0.9, gy + 2.6, z], colour: GOLD, power: 26, reach: 10, kind: 'lamp' }); }
+  const ring = new THREE.TorusGeometry(0.42, 0.032, 10, 36).rotateY(Math.PI / 2), spoke = new THREE.CylinderGeometry(0.02, 0.02, 0.84, 8), rusty = new THREE.MeshStandardNodeMaterial({ color: 0x6d3a20, roughness: 0.75, metalness: 0.4 });
+  const hand = [GANTRY.mine, GANTRY.hers].map((z) => { const g = new THREE.Group(); g.add(new THREE.Mesh(ring, rusty), ...[0, 1, 2].map((i) => { const m = new THREE.Mesh(spoke, rusty); m.rotation.x = (i * Math.PI) / 3; return m; })); for (const m of g.children) m.castShadow = true; g.position.set(gx + 0.3, gy + 1.05, z); g.name = 'a handwheel'; return g; });
+  // the river, when the gate is open: a black curtain with white in it, down on to the first wheel
+  const time = uniform(0), fallen = uniform(0), torrent = new THREE.MeshStandardNodeMaterial({ roughness: 0.12, transparent: true, side: THREE.DoubleSide, depthWrite: false }), run = mx_noise_float(vec3(positionLocal.x.mul(4.5), positionLocal.y.mul(0.55).add(time.mul(9)), 1)), white = smoothstep(0.05, 0.65, run);
+  torrent.colorNode = mix(color(0x0a1210), color(0xb9c8c4), white); torrent.opacityNode = mix(0.72, 0.95, white).mul(step(float(1).sub(uv().y), fallen)); const river = new THREE.Mesh(new THREE.PlaneGeometry(5.2, roof - water - 6, 1, 1), torrent); river.position.set(gx, (roof - 6 + water) / 2, GANTRY.falls); river.name = 'the river'; river.visible = false;
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(WEST - EAST, near - far + 26).rotateX(-Math.PI / 2), new THREE.MeshStandardNodeMaterial({ color: 0x030404, roughness: 0.22, metalness: 0, envMapIntensity: 0.25 })); pool.position.set((WEST + EAST) / 2, water, (near + far) / 2); pool.name = 'the black water';
   const turnOf = (i: number, t: number): number => RUNS.turns?.[i]?.turn ?? (gaps[i].from + t / gaps[i].every) * ((Math.PI * 2) / gaps[i].arms), wheels = gaps.map((g, i) => ({ shape: wheel(), at: (t: number, m: THREE.Matrix4): void => { m.makeRotationZ(turnOf(i, t)); m.setPosition(g.at.x + g.aside, g.at.y + g.up, g.at.z); } }));
   const geo = arms(), iron = armIron(), spokes = gaps.map((g) => { const m = new THREE.Mesh(geo, iron); m.position.set(g.at.x + g.aside, g.at.y + g.up, g.at.z); m.castShadow = m.receiveShadow = true; m.name = 'the arms of a wheel'; return m; }); let seconds = 0;
   const doors = ([1, -1] as const).map((side) => ({ shape: leaf(side), at: (_: number, m: THREE.Matrix4): void => { m.makeRotationY(side * -RUNS.open * 1.9); m.setPosition(side * door, 0, far - 0.45); } }));
   return {
-    look: { shapes: { all: shape }, wet: s.wet, movers: [...wheels, ...doors] }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [pool, ...spokes], draw(dt) { seconds += dt; spokes.forEach((m, i) => { m.rotation.z = turnOf(i, seconds); }); }, lights: { clock: 21, open: 0.25, faces: 0.9 }, gone: water - 0.6,
-    marks: { start: mark(0, 0, near), helmets: mark(0, 0, near - 5.4), yip: { at: WALK.at, facing: 0 }, doors: mark(0, 0, far + 4.4), after: mark(0.8, 0, far + 3.4) }, box: { min: V(-hx, -0.5, far), max: V(hx, 2, near + 1) },
+    look: { shapes: { all: shape }, wet: s.wet, movers: [...wheels, ...doors] }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [pool, ...spokes, ...hand, river], draw(dt) { seconds += dt; time.value += dt; fallen.value = RUNS.water; river.visible = RUNS.water > 0; for (const h of hand) h.rotation.x = RUNS.hands * 5; spokes.forEach((m, i) => { m.rotation.z = turnOf(i, seconds); }); }, lights: { clock: 21, open: 0.25, faces: 0.9 }, gone: water - 0.6,
+    marks: { start: mark(0, 0, near), helmets: mark(0, 0, near - 5.4), yip: { at: WALK.at, facing: 0 }, doors: mark(0, 0, far + 4.4), after: { at: V(0.8, 0, far + 1.6), facing: 0 }, gantry: mark(GANTRY.x + 0.9, gy, gaps[2].at.z) }, box: { min: V(-hx, -0.5, far), max: V(hx, 2, near + 1) },
   };
 };

@@ -30,15 +30,17 @@ export const YIP = {
   /** her breath between two thrusts, by part (s); how fast she walks (m/s) */ breath: [1.4, 1, 0.8], pace: [2.6, 3.3, 4],
   /** after a thrust is stopped he may lean for so long (s); she goes round in so long (s) */ lean: 0.8, round: 0.24,
   /** Turns that end it; the thrust of part two that she drags wide; how long the ball takes (s) */ turns: 3, wide: 3, ball: 2.4,
+  /** an arm's sign lights so long (s) before it is there, as over a boss's blow; after so many arms he got away from he knows it */ sign: 0.42, learns: 2,
   /** the first Turn: the game goes at this pace for so long (s) */ lesson: { k: 0.35, secs: 0.4 },
   /** lost to her never, once, twice: so much of her blows is left, and so much longer is everything he has to read */ eases: [1, 0.7, 0.35], waits: [1, 1.12, 1.3],
 } as const;
 const THIRD = 1 / 3;
 const blow = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [YIP.inside - 0.2, 4.1], wind: 0.8, lock: 0.15, recover: 0.6, cd: 0.2, mul: 0.52, reach: 4, arc: 24, inside: 1.5, knock: 4, ...o });
+// (`does`: what the sign over her says. It helps against all three, also for whoever presses 0.25 s after it lights: tests/one/m12-yip.test.ts)
 export const BLOWS = {
-  thrust: blow('thrust', 'The pike', {}),
-  long: blow('long', 'With all her weight', { from: [YIP.inside - 0.2, 5.6], wind: 1, reach: 4.4, lunge: 1.4, mul: 0.85, knock: 7, recover: 0.9 }),
-  shaft: blow('shaft', 'The shaft', { from: [0, 2.7], wind: 0.8, recover: 0.8, reach: 2.6, arc: 130, inside: undefined, mul: 0.25, knock: 9 }),
+  thrust: blow('thrust', 'The pike', { does: 'parry' }),
+  long: blow('long', 'With all her weight', { does: 'parry', from: [YIP.inside - 0.2, 5.6], wind: 1, reach: 4.4, lunge: 1.4, mul: 0.85, knock: 7, recover: 0.9 }),
+  shaft: blow('shaft', 'The shaft', { does: 'parry', from: [0, 2.7], wind: 0.8, recover: 0.8, reach: 2.6, arc: 130, inside: undefined, mul: 0.25, knock: 9 }),
 } as const;
 
 export type YipEvent =
@@ -48,6 +50,8 @@ export type YipEvent =
   /** she pushes; it was stopped; she goes round on it, for the nth time */ | { type: 'push' | 'stopped' } | { type: 'turned'; n: number }
   | { type: 'stage'; n: 2 | 3 } | { type: 'won' };
 export interface YipSetup { tries?: number; level?: number; at: Vec; /** before the doors: there she stops the ball */ doors: Vec; /** where the wheels' arms come through the walkway: `aside` is where the hub is, + or - x */ gaps: readonly { at: Vec; aside: number; up: number; r: number; arms: number; every: number; from?: number }[]; on?: (e: YipEvent) => void }
+/** s before the middle of an arm is there that its edge is (kit/hazards.ts, Wheel) */
+const reaches = (w: Wheel): number => ((w.arm + 0.3) / Math.hypot(w.o.up - 0.9, w.o.aside)) * ((w.o.every * w.o.arms) / (Math.PI * 2));
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
 const pick = <T>(a: readonly T[], i: number): T => a[Math.min(i, a.length - 1)];
 const kindOf = (o: Partial<OwnKind>): OwnKind => ({ id: 'yip', name: 'Captain Yip', family: 'cutoff', zh: '葉隊長', levels: [1, 20], outline: '', asks: '', speed: 3, keep: YIP.keep, poise: 999, radius: 0.42, height: 1.7, elite: true, attacks: [], hp: 8, ...o }) as OwnKind;
@@ -154,7 +158,13 @@ export class YipFight {
   /** what she keeps of her health in this part, whatever is done to her */
   private floor(): void { this.foe.change(this.blows(), pick(YIP.pace, this.stage - 1), Math.max(1, Math.ceil(this.foe.maxHp * (this.stage < 3 ? 1 - this.stage * THIRD : THIRD * (1 - this.turned / YIP.turns))))); }
   /** what to press, while it would do something and he has not learned it yet, or has forgotten it */
-  get offer(): { text: string; press: 'walk' } | null { return this.leans && (this.turned === 0 || this.missed >= 2) ? { text: 'Lean back', press: 'walk' } : null; }
+  get offer(): { text: string; press: 'walk' | 'dodge' } | null { return this.leans && (this.turned === 0 || this.missed >= 2) ? { text: 'Lean back', press: 'walk' } : this.arm && this.cleared < YIP.learns ? { text: 'Dodge', press: 'dodge' } : null; }
+  /** An arm of a wheel is about to come through where he stands: the wheel, from `YIP.sign` before it is there until it has gone by. It is no blow of hers, so it has a sign of its own */
+  arm: Wheel | null = null; /** arms he has got away from after its sign */ cleared = 0; private hit = false;
+  private arms(): void {
+    const { hero } = this.fight, p = hero.pos, was = this.arm, at = this.wheels.find((w) => Math.abs(p.z - w.at.z) < 0.85 && w.next > 0 && w.next <= reaches(w) + YIP.sign) ?? null;
+    if (was && (was.state === 'off' || (at && at !== was))) { if (!this.hit) this.cleared++; this.arm = null; } if (!this.arm && at && at.next > reaches(at)) { this.arm = at; this.hit = false; }
+  }
 
   /** past her, the way he struck */
   rides(b: Blow): void {
@@ -181,8 +191,9 @@ export class YipFight {
     const { fight, foe, mind } = this;
     if (this.round) { const r = this.round; r.t += DT; const u = Math.min(1, r.t / YIP.round); foe.facing = r.from + r.by * u * u * (3 - 2 * u); if (r.t > YIP.round && mind.open <= 0) this.round = null; }
     if (this.state !== 'on') return;
+    this.arms();
     // (while he stumbles the arms let him by the first two times: he learns it before it hurts)
-    this.riding = Math.max(0, this.riding - DT); const own = heroOf(fight), me: Body = Object.create(own, { struck: { value: (s: Struck) => own.struck({ ...s, share: s.share * YIP.arm * this.ease }) } });
+    this.riding = Math.max(0, this.riding - DT); const own = heroOf(fight), me: Body = Object.create(own, { struck: { value: (s: Struck) => { const took = own.struck({ ...s, share: s.share * YIP.arm * this.ease }); if (took) this.hit = true; return took; } } });
     this.hazards.tick(DT, this.riding > 0 && this.rode < YIP.hurts ? [] : [me, ...foesOf(fight, (f) => (f === foe ? ['wheel'] : undefined))]);
     if (this.leans && (this.leans.t -= DT) <= 0) { this.leans = null; this.missed++; mind.open = 0; }
     if (this.homes > 0) this.homes -= DT; else if (this.ball > 0) { if (this.ball === YIP.ball) this.tell({ type: 'ball' }); this.ball -= DT; if (!this.kicked && this.ball < YIP.ball / 2) { this.kicked = true; this.tell({ type: 'kick' }); } }

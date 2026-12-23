@@ -53,5 +53,21 @@ describe('Captain Yip', () => {
     const b = await bout(4); for (let i = 0; i < 40; i++) { const z = WALK.far + 2 + ((i % 10) / 9) * (near - far - 4), a = (i * Math.PI) / 4 + 0.2, x = ((i % 3) - 1) * (hx - 0.7); Object.assign(b.w.foe.pos, { x, y: 0, z }); b.hero.teleport({ x: Math.max(-hx + 0.5, Math.min(hx - 0.5, x + Math.sin(a) * 1.4)), y: 0.05, z: z + Math.cos(a) * 1.4 }); b.fight.fighter.hp = b.fight.fighter.maxHp; b.step(); b.w.rides({ dx: -Math.sin(a), dz: -Math.cos(a) } as never); for (let k = 0; k < 70; k++) { b.step(); expect(Math.abs(b.hero.pos.x)).toBeLessThan(hx); expect(b.hero.pos.y).toBeGreaterThan(-0.2); expect(b.hero.pos.z).toBeGreaterThan(far); expect(b.hero.pos.z).toBeLessThan(near); } }
   }, 60_000);
   it('drags her thrust wide for the child, once', async () => { const b = await played(3, WHO.knows); expect(b.count('child')).toBe(1); expect(b.count('ball')).toBe(1); expect(b.count('kick')).toBe(1); expect(b.w.turned).toBe(YIP.turns); }, 60_000);
+  // (the sign lights 0.42 s before the blow, mmo/hud/target.ts; he presses 0.25 s after it)
+  it.each([['thrust', 1], ['shaft', 1], ['long', 3]] as const)('is answered by what the sign says, pressed late: %s', async (id, stage) => {
+    const b = await bout(5), f = b.w.foe; b.w.stage = stage; Object.assign(b.w, { kicked: true, child: true }); let pressed = false, asked = false, tell: { strikeAt: number } | null = null; const met: string[] = []; b.fight.on((e) => { if (e.type === 'parry' && e.near) met.push(e.tell.attack.id); });
+    for (let i = 0; i < 1200 && !met.length; i++) {
+      const act = f.act; b.look.yaw = Math.atan2(b.hero.pos.x - f.pos.x, b.hero.pos.z - f.pos.z); if (!act && !tell) { const d = id === 'shaft' ? 1.4 : 3; b.hero.teleport({ x: f.pos.x, y: 0.05, z: f.pos.z + d }); if (!asked && b.t > 0.5) asked = true; }
+      if (act && act.a.id === id) { tell = act.tell; if (!pressed && act.tell.strikeAt - b.fight.time <= 0.17) { pressed = true; expect(act.a.does).toBe('parry'); b.hand.tap('parry'); } } else if (act && act.a.id !== id) { tell = null; } b.step(); if (tell && b.fight.time > tell.strikeAt + 0.2) break;
+    }
+    expect(pressed).toBe(true); expect(met).toEqual([id]); expect(b.by[id]).toBeUndefined();
+  }, 60_000);
+  it('says so when an arm of a wheel comes through where he stands, and a late dodge gets him away from it', async () => {
+    for (const g of WALK.gaps) for (const side of [-0.5, 0, 0.5]) {
+      const b = await bout(6), w = b.w.wheels[WALK.gaps.indexOf(g)]; b.w.mind.acts = { stance: 'points' }; b.w.foe.pos.z = g.at.z + (g.at.z > 0 ? -6 : 6); let lit = -1, dodged = false; for (let i = 0; i < 300 && !(w.state === 'off' && w.next > 1.5); i++) { b.hero.teleport({ x: 0, y: 0.05, z: g.at.z + 3 }); b.step(); } b.hero.teleport({ x: 0, y: 0.05, z: g.at.z + side });
+      for (let i = 0; i < 500 && !(lit >= 0 && b.t > lit + 1.5); i++) { b.look.yaw = Math.atan2(b.hero.pos.x - b.w.foe.pos.x, b.hero.pos.z - b.w.foe.pos.z); if (lit < 0 && b.w.offer?.text === 'Dodge') { lit = b.t; expect(b.w.arm).toBe(w); } if (lit >= 0 && !dodged && b.t >= lit + 0.25) { dodged = true; b.hand.tap('dodge'); } b.step(); }
+      expect(dodged, `gap ${g.at.z}, ${side}`).toBe(true); expect(b.by.wheel, `gap ${g.at.z}, ${side}`).toBeUndefined(); expect(b.w.cleared).toBe(1); b.w.stop();
+    }
+  }, 60_000);
   it('leaves nothing of itself behind', async () => { const b = await bout(1), was = b.fight.moves; expect(was).not.toBeNull(); b.w.stop(); expect(b.fight.moves).toBeNull(); expect(b.fight.foes).toHaveLength(0); }, 60_000);
 });

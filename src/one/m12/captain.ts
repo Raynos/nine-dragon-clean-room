@@ -1,11 +1,10 @@
 // Mission 12 in the nave: six helmets and a sword come in by the back door, and Captain Yip stands on the walkway. What she says, her fight as it is seen and
-// heard (its rules: yip.ts), and the way out of it: through the double doors, both of them. Till she has a body of her own she wears a spear woman's.
+// heard (its rules: yip.ts), and the way out of it: through the double doors, both of them.
 import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { angDiff } from '../../core/rng';
-import { spear } from '../../foes/clips/gear';
-import { SPEARS } from '../../foes/clips/gatemen';
+import { YIP_BODY as WHO, yipThings } from '../../foes/bosses/yip-body';
 import type { Foe } from '../../foes/foe';
 import { FoeBody } from '../../yard/bodies';
 import { says } from '../cabin';
@@ -17,7 +16,7 @@ import { RUNS } from './nave';
 import { WALK } from './walkway';
 import { YipFight, type YipEvent } from './yip';
 
-const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), LEVEL = 12, WHO = { ...SPEARS[1], params: { ...SPEARS[1].params, age: 50, height: 1.7, build: 0.35 } };
+const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), LEVEL = 12;
 
 /** Lamps that say when an arm is on its way: one over each slot in the walkway, on both sides. They blink for the second before it, and burn while it is there */
 class Warns implements Extra {
@@ -32,8 +31,8 @@ class Warns implements Extra {
 }
 /** she herself while nobody fights, the child, the ball and the lamps: made as the nave opens, so that no picture waits for them */
 export const people = once((game: Game) => {
-  const yip = new Standing(game.scene, WHO, { x: WALK.at.x, z: WALK.at.z, facing: 0 }, { parts: { fittings: WHO.fittings } as never }), kit = new Standing(game.scene, ROLES.boy, { x: 0.9, z: WALK.near + 0.4, facing: Math.PI }), pike = spear(yip.body.body.s);
-  yip.body.sockets.gripR.add(pike); yip.st.stance = 'yip_points' as never; for (const s of [yip, kit]) { game.extras.add(s); game.light.edge?.on(s.body.group); }
+  const yip = new Standing(game.scene, WHO, { x: WALK.at.x, z: WALK.at.z, facing: 0 }, { parts: { fittings: WHO.fittings } as never }), kit = new Standing(game.scene, ROLES.boy, { x: 0.9, z: WALK.near + 0.4, facing: Math.PI });
+  yipThings(yip.body); yip.st.stance = 'yip_points' as never; for (const s of [yip, kit]) { game.extras.add(s); game.light.edge?.on(s.body.group); }
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 14), new THREE.MeshStandardNodeMaterial({ color: 0xb8402a, roughness: 0.55 })); ball.castShadow = true; ball.visible = false; ball.name = 'a ball'; game.scene.add(ball);
   return { yip, kit, ball, warns: new Warns(game) };
 });
@@ -59,8 +58,8 @@ export const helmets: Beat = ({ game, fresh }) => { if (fresh) game.put('helmets
 
 /** her, with the pike in her hand */
 class Body {
-  readonly body: FoeBody; readonly group = new THREE.Group();
-  constructor(foe: Foe, game: Game) { this.body = new FoeBody(foe, 'npc', { ...WHO, holds: true }); this.body.body.sockets.gripR.add(spear(this.body.body.body.s)); this.group.add(this.body.body.group); game.light.edge?.on(this.body.body.group); }
+  readonly body: FoeBody; readonly group = new THREE.Group(); /** the child's cut on her arm, from then on */ readonly cut: THREE.Object3D;
+  constructor(foe: Foe, game: Game) { this.body = new FoeBody(foe, 'npc', { ...WHO, holds: true }); this.cut = yipThings(this.body.body).cut; this.group.add(this.body.body.group); game.light.edge?.on(this.body.body.group); }
   draw(dt: number, him: Vec): void { this.body.draw(dt, him, ''); }
 }
 const HEARD: Partial<Record<YipEvent['type'], readonly [string, 'hers' | 'his' | 'doors']>> = { gives: ['rustle', 'hers'], rides: ['dodge', 'his'], falls: ['hit_metal', 'his'], stopped: ['parry', 'his'], turned: ['swing', 'hers'], ball: ['thud', 'doors'], kick: ['thud', 'hers'] };
@@ -72,19 +71,19 @@ class Child { private t = 0; private back = false;
 }
 export const yip: Beat = ({ game, fresh, tries }) => {
   if (fresh || tries) game.put('helmets'); game.light.reset(); const { yip: still, kit, ball, warns } = people(game); still.hide(true); kit.hide(true); ball.visible = false; RUNS.open = 0;
-  let child: Child | null = null, over = 0, rolls = -1, kicked = -1, word: (() => void) | null = null, said = false;
+  let /** s since she dragged it wide */ cuts = -1, child: Child | null = null, over = 0, rolls = -1, kicked = -1, word: (() => void) | null = null, said = false;
   const say = (line: string): void => { word?.(); word = game.says(`m12/walkway.${line}`); };
   const fight = new YipFight(game.fight, { at: WALK.at, doors: WALK.doors, gaps: WALK.gaps, tries, level: LEVEL, on: (e) => {
     const s = HEARD[e.type]; if (s) game.sound(s[0], s[1] === 'hers' ? fight.foe.pos : s[1] === 'his' ? game.hero.pos : V(0, 0, WALK.far));
-    if (e.type === 'rides' && !said) { said = true; say('push'); } if (e.type === 'child') child = new Child(kit, game); if (e.type === 'stage' && e.n === 3) say('away'); if (e.type === 'ball') { rolls = 0; kicked = -1; } if (e.type === 'kick') kicked = rolls;
+    if (e.type === 'rides' && !said) { said = true; say('push'); } if (e.type === 'child') { child = new Child(kit, game); cuts = 0; } if (e.type === 'stage' && e.n === 3) say('away'); if (e.type === 'ball') { rolls = 0; kicked = -1; } if (e.type === 'kick') kicked = rolls;
     if (e.type === 'won') { game.sound('wall_crack', V(0, 1.5, WALK.far)); game.sound('land_heavy', V(0, 0, WALK.far)); }
   } });
-  game.wears(fight.foe, new Body(fight.foe, game)); RUNS.turns = fight.wheels; warns.fight = fight;
+  const body = new Body(fight.foe, game); game.wears(fight.foe, body); RUNS.turns = fight.wheels; warns.fight = fight;
   const playing: Playing & { readonly fight: YipFight } = {
     fight, duel: true, get hands() { return fight.state === 'won' ? 'none' as const : 'all' as const; }, get prompt() { return fight.offer; }, get shot() { return game.camera.aspect < 1 ? { tilt: 0.06, rise: 0.3 } : {}; },
     get black() { return over > 0.75 ? (true as const) : undefined; },
     tick(dt) {
-      fight.tick(); if (child?.tick(dt)) child = null;
+      fight.tick(); if (child?.tick(dt)) child = null; if (cuts >= 0 && (cuts += dt) > 1.1) body.cut.visible = true;
       if (rolls >= 0) { rolls += dt; const f = fight.foe.pos, from = WALK.far - 0.2, to = f.z - 0.6; ball.visible = rolls < 4; const k = kicked < 0 ? Math.min(1, rolls / 1.15) : Math.max(0, 1 - (rolls - kicked) / 0.5); ball.position.set(f.x * k, 0.13, from + (to - from) * k); ball.rotation.x = (ball.position.z - from) / 0.13; if (kicked >= 0 && k <= 0) { ball.visible = false; rolls = -1; } }
       if (fight.state === 'on') return 'on'; if (fight.state === 'lost') return 'lost';
       over += dt; RUNS.open = Math.min(1, over / 0.3); fight.foe.pos.z = Math.max(WALK.far - 1.6, fight.foe.pos.z - dt * 9); return over > 1.3 ? 'done' : 'on';
