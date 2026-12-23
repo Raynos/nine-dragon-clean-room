@@ -11,12 +11,15 @@
 //   Sound      water that hardly moves, a broom, a cup put down. Behind the door steam, trays, a radio turned low.
 //   Next to    Kite Roofs over the cliff, Cloud Gardens beyond the red bridge.
 import type { Card } from '../../zone/city/district';
-import { A, B, COURT, DOOR, EDGE, HALL, HATCH, LANE, RAFT, ROAD, ROCK, Y, spot } from './plan';
+import { A, B, COURT, DOOR, EDGE, HALL, HATCH, LANE, OUT, RAFT, ROAD, ROCK, Y, spot } from './plan';
 
 export const card: Card = {
   id: 'four-towers', number: 19, name: 'The Four Towers',
   box: { min: { x: 126, y: Y - 4, z: -238.6 }, max: { x: 168.4, y: B.top, z: COURT.z1 + 1 } },
   walk: [{ min: { x: EDGE[0]![0], y: Y - .6, z: ROAD.from }, max: { x: 138.4, y: Y + 6, z: ROAD.to } }, { min: { x: 134, y: Y - .6, z: COURT.z0 }, max: { x: COURT.x1, y: Y + 6, z: COURT.z1 } }, { min: { x: 135, y: ROCK - .5, z: LANE.z0 }, max: { x: LANE.x1, y: ROCK + 6, z: LANE.z1 } }, HALL],
+  // the ballroom's one door, onto the red bridge. The road's south end and the gap to the public lifts have gates of their own (court.ts): Goodnight Bridge and Station Road
+  // lie behind the one, Kite Roofs up the other, and their streets there are not finished
+  ways: [{ at: { x: OUT.x, y: A.ball + .03, z: (OUT.z0 + OUT.z1) / 2 }, facing: Math.PI / 2, wide: OUT.z1 - OUT.z0, high: OUT.high, over: 4, to: 'cloud-gardens' }],
   stops: { stop: 'The Four Towers' },
   // The towers with all the city hangs on them, the road before them, and the lane behind the wall. Of the fourth only the foot and the top: a stair climbs its side to the cliff
   // huts and crates that the plain city puts where the forecourt is empty
