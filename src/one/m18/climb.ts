@@ -2,7 +2,7 @@
 //
 //   climb   along the landing, past the doors; where the floor above was never laid stand four crates: up over them
 //   lift    along the upper landing to the gap in its rail. The counterweight of the lift comes by out there, and waits, and goes down again. Fei makes it obey:
-//           whoever stands on it is taken up eleven floors in one go
+//           whoever stands on it is taken up eleven floors in one go. A watcher drone's light goes round up there (eye.ts): one runs through it
 //
 // A piece of the tower, sixteen floors high, in a place of its own; the New Tower's builder makes the real one, and then this moves over.
 import * as THREE from 'three/webgpu';
@@ -12,6 +12,7 @@ import type { Paint } from '../../look/parts/shape';
 import { Shape } from '../../look/parts/shape';
 import type { Goes } from '../plain';
 import { Lit } from '../roof/lit';
+import { Eye } from './eye';
 import { Round } from './tower';
 import { at, beside, DOOR, doorAt, mark, on, RAD, RING } from './where';
 
@@ -57,21 +58,21 @@ export const climb: Beat = ({ game }) => {
 };
 /** The weight comes by and waits; whoever is on it goes up */
 export const lift: Beat = ({ game, fresh, tries }) => {
-  if (fresh || tries) game.put('upper'); game.light.reset(); const { hero } = game, ride = game.rides.get('weight'), mesh = game.scene.getObjectByName('the counterweight'), stop = at(CLIMB.weight.deg, RING.mid, storey), off = at(CLIMB.weight.deg, RING.mid, top); let t = 0, up = false, out = false, was = 0; const said = new Set<string>(), cue = (n: string): void => { if (!said.has(n)) { said.add(n); game.cue(n); } };
+  if (fresh || tries) game.put('upper'); game.light.reset(); const { hero } = game, ride = game.rides.get('weight'), mesh = game.scene.getObjectByName('the counterweight'), stop = at(CLIMB.weight.deg, RING.mid, storey), off = at(CLIMB.weight.deg, RING.mid, top); let t = 0, up = false, out = false, was = 0, caught = 0; const eye = new Eye(game, storey); const said = new Set<string>(), cue = (n: string): void => { if (!said.has(n)) { said.add(n); game.cue(n); } };
   ride.load({ reached: ['low', 'landing', 'high'], shut: [], at: 'landing' });
   const deckY = (): number => ride.cars[0]!.pose.y, aboard = (): boolean => ride.aboard !== null;
-  const playing: Goes & Playing & { readonly weight: { y: number; up: boolean } } = {
-    hands: 'walk', fallLoses: true, get weight() { return { y: deckY(), up }; }, get to() { return up ? off : stop; }, skip() { out = true; },
+  const playing: Goes & Playing & { readonly weight: { y: number; up: boolean }; eye: Eye } = {
+    eye, hands: 'walk', fallLoses: true, get weight() { return { y: deckY(), up }; }, get to() { return up ? off : stop; }, skip() { out = true; },
     get prompt() { return !up && ride.at === 1 && !aboard() && flat(hero.pos, stop) < 2.6 ? { press: 'jump' as const, text: 'On to the weight' } : null; },
     draw() { if (mesh) mesh.position.y = deckY(); },
     tick(dt) {
-      t += dt; if (Math.abs(hero.pos.y - storey) < 1 && flat(hero.pos, at(CLIMB.sheet, RING.mid)) < 2.5) cue('a-landing');
+      t += dt; if (eye.found && !up) return (caught += dt) > 0.9 ? 'lost' : 'on'; if (Math.abs(hero.pos.y - storey) < 1 && flat(hero.pos, at(CLIMB.sheet, RING.mid)) < 2.5) cue('a-landing');
       if (!up && aboard() && hero.grounded && ride.at === 1) { up = true; was = t; ride.send('high'); game.sound('lever', hero.pos); cue('lower-landings'); }
       else if (!up && !aboard()) { // it goes down out of reach for a moment, and comes back
         if (ride.at === 1 && t - was > CLIMB.waits) { was = t; ride.send('low'); game.sound('lift', stop); } else if (ride.at === 0 && t - was > CLIMB.away) { was = t; ride.send('landing'); }
       }
       if (up && deckY() > storey * 7) cue('near-thirty'); if (up && ride.at === 2 && hero.grounded && hero.pos.y > top - 0.5 && !aboard()) out = true; return out ? 'done' : 'on';
-    }, stop() { /* it stays where it is */ },
+    }, stop() { /* the weight stays where it is */ eye.stop(); },
   };
   return playing;
 };

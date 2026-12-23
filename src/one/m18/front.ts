@@ -3,7 +3,7 @@
 //
 //   z 0 is the tower's front, he comes from z 17. The front is round: it falls back from the door to both sides
 import * as THREE from 'three/webgpu';
-import type { Beat, BuildPlace, Extra, Game, Playing } from '../../../pages/one/types';
+import type { Beat, BuildPlace, Extra, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { GangRole } from '../../hero/gang';
 import { Hush, Watch, type HushEvent } from '../../kit/hush';
@@ -14,16 +14,16 @@ import { once } from '../m2/talks';
 import { PUBLIC } from '../m4/folk';
 import { Set4 } from '../m4/build';
 import type { Goes } from '../plain';
-import { Standing } from '../standing';
+import { shot, Standing } from '../standing';
 import { Lit } from '../roof/lit';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), RAD = Math.PI / 180;
 export const FRONT = {
-  /** the tower's radius, its middle; so many floors are drawn, each so high */ r: 36, z: -36, floors: 34, storey: 3.805, /** the door */ door: { x: 0, wide: 1.9, high: 2.7 },
+  /** the tower's radius, its middle; so many floors are drawn, each so high */ r: 36, z: -36, floors: 47, storey: 3.805, /** the door */ door: { x: 0, wide: 1.9, high: 2.7 },
   /** the two men: from here to there, and how long they stand (s) */ men: [[V(-2, 0, 1.7), V(-8.4, 0, 2.5)], [V(2.4, 0, 1.7), V(8.8, 0, 2.5)]] as const, stands: [1.6, 2.6] as const,
   /** nobody hears a man go down while forty people call up at the windows: so far, and no farther (m) */ covered: 2,
   /** the lock: so long he holds the drone against it (s) */ lock: 1.6,
-  /** at the end: the floor that is lit as he comes out, and so long until it is the next (s) */ from: 11, every: 7, /** so far off he turns round and sees it (m) */ sees: 13,
+  /** at the end: the floor that is lit as he comes out, and so long until it is the next (s) */ from: 41, every: 7, /** so far from the door he looks back, and the last picture stands so long (s) */ sees: 13, last: 9,
 } as const;
 const STONE: Paint = { scan: 'paving-granite', tint: [0.7, 0.68, 0.64], wet: 0.55, grime: 0.25 }, PALE: Paint = { scan: 'concrete-plain', tint: [0.62, 0.59, 0.53], wet: 0.2, grime: 0.12 }, BRONZE: Paint = { scan: 'plain', tint: [0.27, 0.19, 0.11], metal: 0.85, wet: 0.45, grime: 0.3 }, DARK: Paint = { scan: 'plain', tint: [0.05, 0.055, 0.06], wet: 0.8 }, HOT: Paint = { scan: 'plain', tint: [1, 0.66, 0.34], glow: 1 };
 /** what of the front can change: every window in it, and the one floor by itself */
@@ -91,8 +91,11 @@ export const door: Beat = ({ game }) => {
 };
 /** He comes out into the dark. Behind him the tower is black, with one lit floor in it, and that goes up by one */
 export const street: Beat = ({ game }) => {
-  game.put('out'); game.light.reset(); const { now } = made, waves = new Waves(game, false), { men } = folk(game), goal = V(0, 0, 20.5); let t = 0, floor: number = FRONT.from, seen = false; for (const m of men) m.hide(true);
+  game.put('out'); game.light.reset(); const { now } = made, waves = new Waves(game, false), { men } = folk(game), goal = V(0, 0, 20.5); let t = 0, floor: number = FRONT.from, seen = -1; for (const m of men) m.hide(true);
   const show = (): void => { if (now) { now.lit.power.value = 0; if (now.one) { now.one.visible = true; now.one.position.y = 1.5 + floor * FRONT.storey; } } }; show();
-  const playing: Goes & { readonly floor: number } = { hands: 'walk', to: goal, get floor() { return floor; }, skip() { seen = true; t = 99; }, tick(dt) { t += dt; const n = FRONT.from + Math.floor(t / FRONT.every); if (n !== floor) { floor = n; show(); game.sound('blackout_up', V(0, 20, 0)); } const { x, z } = game.hero.pos; if (z > FRONT.sees && floor > FRONT.from) seen = true; return seen && Math.hypot(x - goal.x, z - goal.z) < 2.2 || t >= 99 ? 'done' : 'on'; }, stop() { waves.stop(); } };
+  const playing: Goes & { readonly floor: number } = { get hands() { return seen < 0 ? 'walk' as const : 'none' as const; }, to: goal, get floor() { return floor; }, skip() { seen = 99; },
+    // (the last picture: from down the street, the whole black tower with him small before it, and the one floor goes up by one)
+    lens(): Lens | null { return seen < 0 ? null : shot(V(-20, 7.5, 66), V(0, 78, -20), 68, game.camera.aspect); },
+    tick(dt) { t += dt; if (seen >= 0) seen += dt; const n = FRONT.from + Math.floor(t / FRONT.every); if (n !== floor) { floor = n; show(); game.sound('blackout_up', V(0, 20, 0)); } const { x, z } = game.hero.pos; if (seen < 0 && z > FRONT.sees && Math.hypot(x - goal.x, z - goal.z) < 2.2) seen = 0; return seen > FRONT.last ? 'done' : 'on'; }, stop() { waves.stop(); } };
   return playing;
 };

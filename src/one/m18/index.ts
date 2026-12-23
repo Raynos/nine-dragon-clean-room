@@ -7,6 +7,7 @@ import { roof } from '../roof/roof';
 import type { Beat as Listed } from '../run';
 import { climb, lift, well } from './climb';
 import { door, folk, front, street } from './front';
+import { lampOf } from './eye';
 import { herself } from './her';
 import { bag, doorTalk, knock, next, table } from './knock';
 import { forty, thirtyOne } from './landings';
@@ -29,6 +30,6 @@ export const mission: Mission = {
   scenes: { door: null, climb: 'stair', lift: 'stair', loud: null, 'loud-talk': null, 'door-talk': null, softly: 'fight', bottles: 'fight', edge: 'fight', tassel: null, knock: 'knock', 'that-night': null, next: 'next-one', street: null }, streets: { door: 'street-before', street: 'street-after' },
   retry: { softly: 'fight', bottles: 'fight', edge: 'fight' }, armed: ['loud', 'softly', 'bottles', 'edge'], plain: M18.map((b) => b.id),
   async opened(game: Game) {
-    game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'gate') folk(game); if (['thirty-one', 'forty', 'roof'].includes(game.id)) await herself(game); if (game.id === 'forty') { milk(game); bag(game); table(game); swordOf(game); } if (game.id === 'roof') cast(game);
+    game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'gate') folk(game); if (game.id === 'well') lampOf(game); if (['thirty-one', 'forty', 'roof'].includes(game.id)) await herself(game); if (game.id === 'forty') { milk(game); bag(game); table(game); swordOf(game); } if (game.id === 'roof') cast(game);
   },
 };
