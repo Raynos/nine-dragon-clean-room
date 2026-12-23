@@ -42,8 +42,6 @@ function screen(s: Set4): void {
   const { x: d, half: o } = DOORS, z = -58.95; s.box(d - o, d + o, F, 10.6, z - 0.15, z + 0.15, P.planks, { unseen: true });
   for (const e of [-1, 1]) { const a = Math.min(d, d + e * o) + 0.015, b = Math.max(d, d + e * o) - 0.015; s.shape.box([a, F + 0.02, z - 0.07], [b, 10.55, z + 0.07], P.red, { bevel: 0.02 }); for (const y of [F + 0.5, F + 2.6]) s.shape.box([a + 0.08, y, z + 0.07], [b - 0.08, y + 0.2, z + 0.12], P.wood, { bevel: 0.015 }); s.shape.box([d + e * 0.2 - 0.05, F + 1, z + 0.07], [d + e * 0.2 + 0.05, F + 1.35, z + 0.15], P.brass, { bevel: 0.02 }); }
   s.shape.box([d - 1.5, F + 1.65, z + 0.12], [d + 1.5, F + 1.82, z + 0.26], P.wood, { bevel: 0.02 }); s.lamp([d, F + 3.9, z + 1.2], WARM, 16, 9);
-  // (the city's floor has a slot of 1.2 m here, right across the way to the doors)
-  s.box(-71.7, -63.3, F - 0.5, F, -45.1, -43.7, STONE, { unseen: true });
   // (over the wooden wall one would see the empty nave)
   s.box(FORE.x0 - 0.1, FORE.x1 + 0.1, 24, ROOF, z - 0.5, z - 0.1, ROCK, { ghost: true });
   const at = 12.02, low = 12.7; s.box(-77.6, -72.4, low, 15.7, at, at + 0.2, P.planks, { unseen: true });

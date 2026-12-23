@@ -21,7 +21,7 @@ test('without the city the hall carries him: floor, steps, piers and walls are s
 test('the white light runs from the doors to the front steps, all dark at 0 and all bright at 1', () => { for (const l of WHITE) { expect(whiteness(0, l)).toBe(0); expect(whiteness(1, l)).toBe(1); } expect(whiteness(0.5, WHITE[0]!)).toBe(1); expect(whiteness(0.5, WHITE[WHITE.length - 1]!)).toBe(0); });
 test('everybody has room where they stand and walk', () => {
   // (who keeps a shop stands in the wall, where only the shop is drawn; who sits touches the bench)
-  const free = (p: { x: number; z: number }, r: number): boolean => !ROWS.some((a) => PIERS.some((b) => Math.abs(p.x - a) < HALF + r && Math.abs(p.z - b) < HALF + r)) && !solids.some((b) => Math.abs(p.x - b.x) < b.hx + r && Math.abs(p.z - b.z) < b.hz + r && b.y - b.hy < FLOOR + 1.6);
+  const free = (p: { x: number; z: number }, r: number): boolean => !ROWS.some((a) => PIERS.some((b) => Math.abs(p.x - a) < HALF + r && Math.abs(p.z - b) < HALF + r)) && !solids.some((b) => Math.abs(p.x - b.x) < b.hx + r && Math.abs(p.z - b.z) < b.hz + r && b.y - b.hy < FLOOR + 1.6 && b.y + b.hy > FLOOR + 0.05 /* a plate flush with the floor is floor */);
   const { stands, rounds } = people; expect(new Set([...stands, ...rounds].map((p) => p.id)).size).toBe(stands.length + rounds.length); console.log('people', stands.length, rounds.length);
   expect(stands.filter((p) => p.role !== 'sitter' && !p.id.startsWith('shop-') && p.id !== 'trader-keeper' && !free(p.at, 0.2)).map((p) => p.id)).toEqual([]);
   for (const [i, a] of stands.entries()) for (const b of stands.slice(i + 1)) expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id}`).toBeGreaterThan(0.7);
