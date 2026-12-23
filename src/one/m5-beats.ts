@@ -194,7 +194,7 @@ const housemates = once((game: Game) => { const peng = put(game, 'peng', PENG, '
 export const house: Beat = ({ game, fresh }) => {
   if (fresh || game.hero.pos.z < 20) game.put('start'); const { peng, glue } = housemates(game), { cast } = nineOf(game);
   // (whoever runs up hears the house out: the next beat's words would cut it off. For so long at the most)
-  let up = false, t = 0; const p: Marked = { hands: 'walk', /** out on to the roof */ get to() { return up ? null : V(0, 0.9, ROOF.mouth - 1.4); }, tick: (dt) => { up ||= game.hero.pos.z < ROOF.mouth - 0.8 && game.hero.pos.y > -0.5; if (up) t += dt; return up && (t > 12 || (game.said?.('house') ?? true)) ? 'done' : 'on'; }, stop() {} };
+  let up = false, t = 0; const p: Marked = { hands: 'walk', /** out on to the roof, and there to her, where the next beat sends him too */ get to() { return up ? game.marks.talk.at : V(0, 0.9, ROOF.mouth - 1.4); }, tick: (dt) => { up ||= game.hero.pos.z < ROOF.mouth - 0.8 && game.hero.pos.y > -0.5; if (up) t += dt; return up && (t > 12 || (game.said?.('house') ?? true)) ? 'done' : 'on'; }, stop() {} };
   return drawnFirst(game, p, cast.has('yun')!, cast.has('fei')!, peng, glue);
 };
 /** Shing's last words come from every window. She sits there already; he goes to her. She can be spoken to when the block has said goodnight */

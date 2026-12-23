@@ -110,12 +110,15 @@ export const nineOf = (game: Game): Nine => Nine.of(game);
 
 /** The talk on the parapet. Tapped through or skipped, the tower goes dark all the same, and the one window comes back */
 export const nine: Beat = ({ game, fresh }) => {
-  const n = Nine.of(game); game.put(fresh ? 'talk' : { at: game.marks.tao.at, facing: game.marks.tao.facing }); if (fresh) game.put('tao'); const talk = game.talk('sixth-window'); let over = false;
+  const n = Nine.of(game); game.put(fresh ? 'talk' : { at: game.marks.tao.at, facing: game.marks.tao.facing }); if (fresh) game.put('tao'); const talk = game.talk('sixth-window'); let over = false, his = false, yaw = 0, pitch = 0;
   // (no `skip` of its own: the talk has its button, and the film's ring would stand behind it)
   const p: Playing = {
     get hands() { return over ? 'walk' as const : 'none' as const; },
-    tick(dt) { if (!over && talk.tick(dt) !== 'on') { over = true; /* (the picture is his again, and it still looks up at the window) */ n.looksUp(); } const was = n.show.lit; n.show.tick(dt, over ? null : game.line, over); if (was < 0 && n.show.lit >= 0) game.sound('lantern_pop', n.window); return over && n.show.over ? 'done' : 'on'; },
-    draw(dt, between) { if (!over) talk.draw?.(dt, between); }, lens: () => (over ? null : n.lens(game.line)),
+    tick(dt) { if (!over && talk.tick(dt) !== 'on') { over = true; /* (as soon as he moves or looks round the picture is his again, and it still looks up at the window) */ n.looksUp(); yaw = game.cam.yaw; pitch = game.cam.pitch; }
+      if (over && !his) his = Math.hypot(game.hero.vel.x, game.hero.vel.z) > 0.5 || Math.abs(game.cam.yaw - yaw) > 0.03 || Math.abs(game.cam.pitch - pitch) > 0.03; const was = n.show.lit; n.show.tick(dt, over ? null : game.line, over); if (was < 0 && n.show.lit >= 0) game.sound('lantern_pop', n.window); return over && n.show.over ? 'done' : 'on'; },
+    draw(dt, between) { if (!over) talk.draw?.(dt, between); }, 
+    // (Skipped, the talk is over before the tower is dark: the film goes on till he takes the picture himself. The lens behind his back had Fei right before it)
+    lens: () => (his ? null : n.lens(over ? null : game.line)),
     // (he looks up at it as well, but for his own line, which is said to her)
     body() { const p = game.hero.pos, yun = game.marks.yun.at; return over ? null : { pos: { x: p.x, y: p.y - M.bodySkin, z: p.z }, facing: game.marks.tao.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false, action: null, clip: null, blow: null, lookAt: game.line === 'tell' ? { x: yun.x, y: yun.y + 1.1, z: yun.z } : n.window }; }, stop() { talk.stop(); },
   };

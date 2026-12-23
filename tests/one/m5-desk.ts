@@ -49,6 +49,7 @@ export class Desk {
     g.tick(p, run.phase !== 'on'); const u = p?.use?.(); if (u) u.press(); const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && run.phase !== 'on') this.playing = null;
     if (Math.round(this.t * 60) % 15 === 0) { if (run.phase === 'on' && this.playing && this.game) this.draws(this.game, this.playing); }
   }
+  /** the lens stayed with the tower after the last word */ stayed = false;
   /** the talk that is going on */ private talk: string | null = null;
   /** Foreman Wu sat there without a head once, and nothing had said so: whoever has the word and is in the picture stands above the floor, is drawn, and his finished head is not left out by the lens */
   private looks(g: PlayedGame, lens: Lens, talk: string, who: string): void {
@@ -60,7 +61,11 @@ export class Desk {
   }
   /** what a picture asks of a beat: nothing of it may break */
   private draws(g: PlayedGame, p: Playing): void {
-    p.draw?.(0.25, 1); const lens = p.lens?.(0.25); if (lens) for (const v of [lens.eye.x, lens.eye.y, lens.eye.z, lens.look.yaw, lens.look.pitch, lens.fov]) expect(Number.isFinite(v)).toBe(true); const own = p.body?.(0.25); if (own) g.him.update(0.25, own); for (const e of g.extras) e.draw?.(0.25); const { talk } = this, who = talk && says(`m5/${talk}`, g.line); if (talk && who && lens) this.looks(g, lens, talk, who); void p.black; void p.offer; void p.prompt; void p.count;
+    p.draw?.(0.25, 1); const lens = p.lens?.(0.25); if (lens) for (const v of [lens.eye.x, lens.eye.y, lens.eye.z, lens.look.yaw, lens.look.pitch, lens.fov]) expect(Number.isFinite(v)).toBe(true); const own = p.body?.(0.25); if (own) g.him.update(0.25, own); for (const e of g.extras) e.draw?.(0.25); const now = p as { todo?: { at: { z: number } } | null; to?: unknown };
+    // (the mark leads him to where he has to stand, before the live row and not over it; and on the roof on to her, without a pause)
+    if (this.run.beat.id === 'wu' && now.todo) { const w = (g.fight.moves as unknown as { w?: WuFight } | null)?.w; if (w) { expect(now.todo.at.z).toBeGreaterThan(w.frontZ + HALL.hz + 0.6); expect(now.todo.at.z).toBeLessThan(w.frontZ + 2.2); } } if (this.run.beat.id === 'house') expect(now.to).toBeTruthy();
+    // (when the talk on the parapet is over, the film goes on until he moves)
+    if (this.run.beat.id === 'nine' && p.hands === 'walk' && Math.hypot(g.hero.vel.x, g.hero.vel.z) < 0.1) { expect(lens).toBeTruthy(); this.stayed = true; } const { talk } = this, who = talk && says(`m5/${talk}`, g.line); if (talk && who && lens) this.looks(g, lens, talk, who); void p.black; void p.offer; void p.prompt; void p.count;
   }
   private thinks(g: PlayedGame, p: Playing): void {
     const id = this.run.beat.id, { cam } = g; if (p !== this.of) { this.of = p; this.way = 0; this.hand = new Hand(); this.hand.now = this.t; this.next = 0; }

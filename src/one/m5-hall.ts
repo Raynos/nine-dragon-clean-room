@@ -85,6 +85,8 @@ export const fighterOf = once((game: Game) => {
   game.extras.add(waits); return { wu, /** she is wanted now */ takes(fight: WuFight): WuBody { taken = true; return wu.takes(fight); } };
 });
 
+/** m: so far before the live row he stands right for the handle, and for her */
+export const STANDS = 1;
 export const wu: Beat = ({ game, fresh, tries }) => {
   if (fresh) { rowsOf(game).dark = false; game.put('row'); game.light.reset(); fights.get(game)?.stop(); }
   const cast = Cast.in(game), stood = cast.has('wu'), from = !fresh && stood ? { ...stood.pos } : undefined; (stood ?? cast.put('wu', WU_ROLE, { x: 0, z: -20, facing: 0 })).hide(true); cast.away('yun');
@@ -99,8 +101,9 @@ export const wu: Beat = ({ game, fresh, tries }) => {
       const far = game.hero.pos.z - fight.frontZ, still = fight.state === 'on' && !fight.moving && far > HALL.hz - 0.2 && far < WU.line - 0.5; if (fight.stage === 1) return still ? { press: 'attack' as const, text: 'Stand still, and strike' } : null;
       return still && fight.taken < 2 && fight.open ? { press: 'attack' as const, text: 'Stand still, and strike' } : null;
     },
-    // (till the handle is down she is not to be got at)
-    get todo() { return fight.stage === 1 && !fight.moving ? { text: 'Pull the lever', at: fight.handle.pos } : null; },
+    // (Till the handle is down she is not to be got at. The mark lies where he has to stand for it, a metre before the row: the handle itself is beyond it, and whoever went by a mark
+    //  there walked into the live row, and lost three tries of three)
+    get todo() { return fight.stage === 1 && !fight.moving ? { text: 'Pull the lever', at: { x: fight.handle.pos.x, y: fight.handle.pos.y, z: fight.frontZ + HALL.hz + STANDS } } : null; },
     get offer() { return fight.stage === 1 ? { press: 'attack' as const, text: 'Up to the yellow line. Stand still, and strike' } : null; },
     tick(dt) { if (fight.state === 'on') fight.tick(); else { won += dt; fight.hazards.tick(dt, []); } return fight.state === 'lost' ? 'lost' : won > 0.45 ? 'done' : 'on'; },
     // (she stays for what comes now)

@@ -18,7 +18,7 @@ describe('mission 5, played', () => {
     const d = new Desk(), took: string[] = []; d.run.begin();
     for (const id of order) { const t = d.t; expect(d.run.beat.id).toBe(id); const on = await d.until(() => d.run.over || d.run.beat.id !== id && d.run.phase === 'on', LONGEST[id] ?? 60), p = d.game?.hero.pos; took.push(`${id} ${(d.t - t).toFixed(0)} s`); expect(on, `${took.join(', ')}; he stands at ${p && [p.x, p.y, p.z].map((v) => v.toFixed(1)).join(', ')}, ${d.run.phase}, lost ${d.events.filter((e) => e.type === 'lost').length}`).toBe(true); }
     console.log(took.join(', '), 'lost:', d.events.filter((e) => e.type === 'lost').map((e) => (e as { id: string }).id).join() || 'never');
-    expect(d.run.over).toBe(true); expect(d.visit.quests.done('m5')).toBe(true); expect(d.talks).toBe(5); expect([...d.heard].filter(([, how]) => how !== 'seen').map((x) => x.join(', '))).toEqual([/* (her line is spoken over the picture of the window) */ 'sixth-window: fei, never in the picture']); expect(new Set([...d.heard.keys()].map((k) => k.split(':')[0])).size).toBe(5); d.visit.quests.start('m6'); expect(d.visit.quests.step('m6')).toBeTruthy();
+    expect(d.run.over).toBe(true); expect(d.visit.quests.done('m5')).toBe(true); expect(d.talks).toBe(5); expect(d.stayed).toBe(true); expect([...d.heard].filter(([, how]) => how !== 'seen').map((x) => x.join(', '))).toEqual([/* (her line is spoken over the picture of the window) */ 'sixth-window: fei, never in the picture']); expect(new Set([...d.heard.keys()].map((k) => k.split(':')[0])).size).toBe(5); d.visit.quests.start('m6'); expect(d.visit.quests.step('m6')).toBeTruthy();
   }, 150_000);
   it('puts him back at the same step when he is beaten', async () => {
     for (const id of ['gate', 'wu']) {
