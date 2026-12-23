@@ -1,0 +1,112 @@
+// Opens the built game as players who come back: with each save of tools/saves/ it presses the title's first row, and asks whether the city
+// comes, whether he stands where he stood, and whether every part of the city works. The publish job runs this before anything goes out.
+// (22 December 2026: twice a change of the opening was tried only as a new player, and whoever had a save got a black screen, or no bosses.)
+//
+//   node tools/open-saves.mjs site                    every save, from the folder that is published
+//   node tools/open-saves.mjs site night-market       only that one
+//   node tools/open-saves.mjs https://raynos.github.io/nine-dragon-clean-room/       the public game
+//
+// It is over when the city is made and its parts have begun. It does not wait for the shaders, which take minutes without a graphics chip: how it
+// looks, whether he can walk, and phones are not seen here. A save: `what` it is, the `row` he presses, and all that the browser `kept`.
+// It needs Chrome, and nothing else (CHROME=/path/to/chrome). ANGLE=metal uses a Mac's graphics chip.
+import { spawn } from 'node:child_process';
+import { createReadStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, join, normalize, resolve } from 'node:path';
+
+const PATIENCE = Number(process.env.PATIENCE ?? 150_000), TABS = Number(process.env.TABS ?? 3);
+/** m, along the ground and up: he comes in at the nearest good place to stand */ const FAR = 40, HIGH = 10;
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.wasm': 'application/wasm', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
+const rest = (ms) => new Promise((done) => setTimeout(done, ms));
+
+const SAVES = join(import.meta.dirname, 'saves'), [where, ...only] = process.argv.slice(2);
+if (!where) { console.error('usage: node tools/open-saves.mjs <folder or address> [save ...]'); process.exit(2); }
+const saves = (only.length ? only : readdirSync(SAVES).filter((file) => file.endsWith('.json')).map((file) => file.slice(0, -5))).map((name) => ({ name, ...JSON.parse(readFileSync(join(SAVES, `${name}.json`), 'utf8')) }));
+
+function serve(folder) {
+  const root = resolve(folder), server = createServer((ask, answer) => {
+    let file = join(root, normalize(decodeURIComponent(new URL(ask.url, 'http://x').pathname)));
+    if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
+    if (!file.startsWith(root) || !existsSync(file)) { answer.writeHead(404).end(); return; }
+    answer.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'content-length': statSync(file).size }); createReadStream(file).pipe(answer);
+  });
+  return new Promise((done) => server.listen(0, '127.0.0.1', () => done(server)));
+}
+
+async function launch() {
+  const chrome = [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((path) => path && existsSync(path));
+  if (!chrome) throw new Error('No Chrome on this machine. Say where it is with CHROME=...');
+  const profile = mkdtempSync(join(tmpdir(), 'open-saves-')), child = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--mute-audio', '--use-mock-keychain',
+    '--password-store=basic', '--window-size=480,270', `--use-angle=${process.env.ANGLE ?? 'swiftshader'}`, '--enable-unsafe-swiftshader', '--disable-dev-shm-usage', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  // (if this tool is killed, its Chrome goes too)
+  const guard = spawn('/bin/sh', ['-c', 'while kill -0 $1 2>/dev/null; do sleep 2; done; kill $2; sleep 2; rm -rf "$3"', 'guard', process.pid, child.pid, profile], { detached: true, stdio: 'ignore' }); guard.unref();
+  const address = await new Promise((done, fail) => { let said = ''; child.stderr.on('data', (data) => { said += data; const at = said.match(/listening on (ws:\S+)/); if (at) done(at[1]); }); child.on('close', () => fail(new Error(`Chrome did not start.\n${said.slice(-800)}`))); });
+  const line = new WebSocket(address), waiting = new Map(), listeners = new Set(); let next = 0;
+  await new Promise((done, fail) => { line.onopen = done; line.onerror = fail; });
+  line.onmessage = ({ data }) => { const m = JSON.parse(data); if (!m.id) { for (const listener of listeners) listener(m); return; } const { done, fail } = waiting.get(m.id); waiting.delete(m.id); if (m.error) fail(new Error(m.error.message)); else done(m.result); };
+  return { listeners, send: (method, params = {}, sessionId = undefined) => new Promise((done, fail) => { waiting.set(++next, { done, fail }); line.send(JSON.stringify({ id: next, method, params, sessionId })); }),
+    close: async () => { const gone = new Promise((done) => child.on('close', done)); guard.kill(); child.kill(); await gone; rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); } };
+}
+
+/** Runs in the page, again and again: presses his row as soon as it stands there, and says how far the city is */
+const look = (row) => {
+  const one = window.one, pos = one?.game?.hero?.pos, rows = [...document.querySelectorAll('button')], mine = document.body?.classList.contains('titled') && rows.find((b) => b.textContent.trim().startsWith(row));
+  if (mine) mine.click();
+  return { pressed: !!mine, title: document.body?.classList.contains('titled') ? rows.map((b) => b.textContent.trim()).join(' | ') : '', says: document.getElementById('wait')?.textContent ?? '', step: document.documentElement.dataset.step ?? '',
+    town: !!one?.town, pos: pos && { x: pos.x, y: pos.y, z: pos.z } };
+};
+/** Runs in the page: the first ticks of the city, in which the parts of the district he is in begin. The page itself waits for its shaders with them */
+const begins = async () => {
+  const { town, game } = window.one, city = window.__city, here = city?.dress.zoneAt(game.hero.pos) ?? null; if (here) town.enters(here);
+  for (let i = 0; i < 20; i++) { town.tick(1 / 60); await new Promise((r) => setTimeout(r, 50)); }
+  return here?.id ?? '';
+};
+const near = (a, b) => Math.hypot(a.x - b.x, a.z - b.z) <= FAR && Math.abs(a.y - b.y) <= HIGH, said = (p) => `${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}`;
+
+async function open({ send, listeners }, address, { row, kept }) {
+  // (a context of its own: a browser where nobody else has been)
+  const { browserContextId } = await send('Target.createBrowserContext'), { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId }), { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
+  const tab = (method, params) => { let bell; return Promise.race([send(method, params, sessionId), new Promise((_, fail) => { bell = setTimeout(() => fail(new Error(`the page is stuck: no answer to ${method} in 60 s`)), 60_000); })]).finally(() => clearTimeout(bell)); };
+  const run = async (code, ...given) => { const { result, exceptionDetails } = await tab('Runtime.evaluate', { expression: `(${code})(${given.map((x) => JSON.stringify(x)).join()})`, returnByValue: true, awaitPromise: true }); if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text); return result.value; };
+  const wrong = [], started = Date.now(), listen = ({ method, params, sessionId: from }) => {
+    if (from !== sessionId) return;
+    if (method === 'Runtime.exceptionThrown') wrong.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
+    if (method === 'Runtime.consoleAPICalled') { const words = params.args.map((arg) => arg.value ?? arg.description).join(' '); if (params.type === 'error' || /^the city goes on without/.test(words)) wrong.push(words); }
+  };
+  listeners.add(listen); let now = {}, pressed = false, zone = '', opened = 0;
+  try {
+    for (const domain of ['Page', 'Runtime']) await tab(`${domain}.enable`);
+    await tab('Emulation.setFocusEmulationEnabled', { enabled: true });
+    // (once: what the page itself writes stays)
+    const store = Object.fromEntries(Object.entries(kept).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]));
+    await tab('Page.addScriptToEvaluateOnNewDocument', { source: `if (location.protocol !== 'about:' && !sessionStorage.getItem('open-saves')) { sessionStorage.setItem('open-saves', '1'); for (const [k, v] of Object.entries(${JSON.stringify(store)})) localStorage.setItem(k, v); }` });
+    await tab('Page.navigate', { url: address });
+    while (!wrong.length && Date.now() - started < PATIENCE) {
+      await rest(300); now = await run(look, row).catch((error) => (/context|navigat/i.test(error.message) ? {} : Promise.reject(error)));
+      pressed ||= !!now.pressed; if (now.town && pressed) break;
+      if (/does not load|could not start|takes longer/.test(now.says)) wrong.push(`the page says: ${now.says}`);
+    }
+    if (!wrong.length && !(now.town && pressed)) wrong.push(`${pressed ? 'the city is not there' : `no row "${row}" to press`} after ${PATIENCE / 1000} s. Its last step: ${now.step}. It says: ${now.says} ${now.title ?? ''}`);
+    if (!wrong.length) {
+      opened = Date.now(); const stood = kept['test-one.stood'];
+      if (stood?.place === 'city' && kept['test-one.stay'] === 'city' && !near(now.pos, stood.at)) wrong.push(`he stood at ${said(stood.at)}, and comes back at ${said(now.pos)}`);
+      zone = await run(begins);
+    }
+  } catch (error) { wrong.push(error.message); } finally { listeners.delete(listen); await send('Target.closeTarget', { targetId }); await send('Target.disposeBrowserContext', { browserContextId }).catch(() => {}); }
+  return { wrong, zone, pos: now.pos, seconds: ((opened || Date.now()) - started) / 1000 };
+}
+
+const online = /^https?:/.test(where), server = online ? null : await serve(where), base = online ? where.replace(/\/?$/, '/') : `http://127.0.0.1:${server.address().port}/`;
+const browser = await launch(), queue = [...saves]; let broken = 0;
+await Promise.all(Array.from({ length: TABS }, async () => {
+  for (let save = queue.shift(); save; save = queue.shift()) {
+    const { wrong, zone, pos, seconds } = await open(browser, base, save); if (wrong.length) broken++;
+    console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${save.name}, ${seconds.toFixed(1)} s${pos ? `, at ${said(pos)}` : ''}${zone ? `, ${zone}` : ''}. ${save.what}.`);
+    for (const line of new Set(wrong.slice(0, 6))) console.log(`    ${String(line).slice(0, 500).replaceAll('\n', '\n    ')}`);
+  }
+}));
+await browser.close(); server?.close(); server?.closeAllConnections();
+console.log(broken ? `${broken} of ${saves.length} saves do not open the city.` : `All ${saves.length} saves open the city.`);
+process.exitCode = broken || !saves.length ? 1 : 0;

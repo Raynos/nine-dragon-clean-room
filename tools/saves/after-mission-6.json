@@ -1,0 +1,18 @@
+{
+  "what": "Mission 6 is done, and he shut the page on the stair street",
+  "row": "Continue in the city",
+  "kept": {
+    "both-hands.mark": "1797982269335",
+    "test-one.amid": "m6",
+    "test-one.both-hands.city.1": {"v":1,"turn":0,"at":1797982269331,"parts":{"camps":{"beaten":{},"rares":{},"thinned":{}},"time":{"t":9.0,"seed":296769685}}},
+    "test-one.both-hands.hero.1": {"v":1,"turn":107,"at":1797982269330,"parts":{"arena":{"best":{},"paid":{},"purse":null},"ease":{"level":"normal"},"gear":{"worn":{"blade":{"id":3,"base":"carp-jian","grade":0,"level":7},"boots":{"id":1,"base":"roof-boots","grade":0,"level":7},"module":{"id":2,"base":"reed-hat","grade":0,"level":7},"coat":{"id":4,"base":"post-coat","grade":2,"level":7}},"bag":[],"claimBox":[],"rewards":[],"purchases":[],"restock":{},"parts":11,"next":5,"dry":1},"jobs":{"on":{"stair-street":{"id":"stair-street.sergeant","have":0}},"done":0,"bands":{},"sells":false},"meal":{"dish":null,"until":0},"moves":{"learned":["slide","stop","listen","inch"],"worn":{},"shown":[]},"night":{"day":-1,"came":0,"net":0,"dealt":0,"dice":112010238,"hand":null},"person":{"level":7,"xp":0,"extra":0,"coins":995,"purse":{"xp":{},"coins":{}},"lent":{"xp":0,"level":1},"told":7,"played":769.15},"races":{"best":{},"paid":{},"splits":{}},"shops":{"sold":[]},"spot":{"on":null,"at":{"x":0,"y":0,"z":0},"shape":"","ride":null},"clothes":{"has":[],"on":null}}},
+    "test-one.both-hands.mine.1": {"v":1,"turn":107,"at":1797982269330,"parts":{"beat":{"at":{"m1":"","m2":""}},"counter":{"on":{"all":611,"out":0},"pencil":{}},"guards":{"wanted":null,"away":0,"caught":0,"beat":0},"homes":{"own":[],"put":{}},"hour":{"held":null},"looked":{"at":["gate-slit"]},"neighbours":{},"news":{"deeds":[],"said":{},"since":null},"seen":{"scenes":[]},"story":{"on":{"use-both-hands":"goal","m7":"lift"},"over":[{"id":"m1","how":"done"},{"id":"m2","how":"done"},{"id":"m3","how":"done"},{"id":"m4","how":"done"},{"id":"m5","how":"done"},{"id":"m6","how":"done"}],"past":{"m1":["roof","three","car","ten","zhen","stand"],"m2":["climb","tea","footbridge","train","king","bag","carried-home"],"use-both-hands":[],"m3":["climb","one-step","stair","slit","back","door","knock"],"m4":["glide","hall","rain","home","in","stage","out"],"m5":["meter","gate","strip","tunnel","roof"],"m6":["home","race","platform","eat","roof","exchange","one-try","one-more-cut","open-room","well","corridor","one-stair","old-floors","theatre","another-hand"],"m7":[]},"chose":{"m6.stair":"blocked","m6.cart":"cut"},"flags":["stalls-broken","zhen-sleeve-cut","zhen-sash-torn","tao-sword-cracked"],"carry":["kang-umbrella"],"tracked":null},"wheels":{},"won":{"camps":[],"heads":[],"rares":[],"finds":[],"fallen":{}}}},
+    "test-one.far": "m6",
+    "test-one.from": "m6",
+    "test-one.heard": {"street-after":["moved"],"bridge":["stoppers","drones","got"],"wu-fight":["start","lean","print"],"street-before":["boots"],"house":["fits","tears"],"nine":["all","ring","goodnight"],"last-scene":["who","su-wan"],"stair-head":["clear","move","nobody","gone","people","hip"],"roof-drops":["inside"],"fall":["cuffs","carry","orange","sixteen","hold","peeked","did-you","past","nobody"],"quiet-floor":["nice","told","left","open","three"],"kang":["late"]},
+    "test-one.mission": "m6",
+    "test-one.shown": ["hook","walk","block","cut","dash","offer Slide"],
+    "test-one.stay": "stair-street",
+    "test-one.stood": {"place":"stair-street","at":{"x":0,"y":0.03,"z":2.7},"facing":0}
+  }
+}
