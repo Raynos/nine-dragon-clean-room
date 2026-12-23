@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-22, 18:20. This is the plan being built. It replaces the
+> **State:** open, 2026-12-22, 19:20. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -15,31 +15,41 @@ public game's own address. Nothing else counts as delivered.
 
 | Part                       | State                                           |
 |----------------------------|-------------------------------------------------|
-| Free places                | Live: the stair street, the Night Market and    |
-|                            | Dragon Gate Square, joined by doors both ways   |
+| Free places                | Live: the stair street, the Night Market,       |
+|                            | Dragon Gate Square and West Market              |
 | Way in from the title      | Live. "Continue" goes back to where he stood    |
-| Newcomer's test            | Clean 585 s: never dull, 0% idle, 3 defeats,    |
-|                            | level 3 not reached. A gentler start is live    |
-|                            | since, not tested again yet                     |
-| The city as one world      | Its first part, the square, is open. 75% of its |
-|                            | homes reached on foot. Next join 20:00 today.   |
-|                            | Market to square takes 21 s, goal under 6       |
-| Districts open             | 1 of 24: Dragon Gate Square, not yet played by  |
-|                            | anyone but its builders. Then Red Door, West    |
-|                            | Market, Station Road, Kitchen Line              |
-| Main quest                 | Missions 1 to 6 live. 6 was finished by a bot   |
-|                            | frame by frame, not yet played in real time     |
-| Missions begun in a street | 3, 4, 5 and 6 begin in the stair street; 2 is   |
-|                            | being played whole by the checker               |
-| Side stories               | 1 of 30 live: Seven Doors                       |
+| Newcomer's test            | 312 s: never dull by its count, but 100 of 156  |
+|                            | s with nobody to fight near, level 2 just       |
+|                            | missed. Gangs come back sooner since; not       |
+|                            | tested again. Defeats are not known: the test   |
+|                            | player reads the blows from inside the game. A  |
+|                            | fairer one is being built                       |
+| The city as one world      | Square, bridge and West Market are open. 75% of |
+|                            | its homes reached on foot. Next join 20:00      |
+|                            | today. Five changes of place took 56 s in all,  |
+|                            | at a load of 67 to 81; goal under 3 s each      |
+| Districts open             | 2 of 24: Dragon Gate Square (walked and used by |
+|                            | the checker) and West Market (its play on the   |
+|                            | public page is next). Then Red Door and Station |
+|                            | Road                                            |
+| Main quest                 | Missions 1 to 6 live. 6 ran from start to end   |
+|                            | by its own bot; whether a person wins its       |
+|                            | fights is open                                  |
+| Missions begun in a street | 3, 4, 5 and 6 begin in the stair street. After  |
+|                            | 6 the way out of the fallen street works by     |
+|                            | real keys                                       |
+| Side stories               | 2 of 30 live: Seven Doors, A Place in the       |
+|                            | Queue. Also a tea run against the clock         |
 | Shops and food             | Live: two smiths, tailor, noodles, tea, trader  |
-| Activities                 | Live: the roof race. Bead table on main. Dice   |
-|                            | are not public yet                              |
-| Bosses of the open city    | Luk beaten once by a bot with real keys, 68 s,  |
-|                            | in West Market, not open                        |
-| Finds and viewpoints       | Live in the stair street and the Night Market   |
+| Activities                 | Live: the roof race (finished by keys and by    |
+|                            | touch) and the bead table. Cards, dice and a    |
+|                            | porters' race are not public                    |
+| Bosses of the open city    | Luk live in West Market: won once and lost once |
+|                            | by keys, by a player who reads the blows        |
+| Finds and viewpoints       | Live in the open places                         |
 | Screen                     | Live: bars, maps, loot, levels, log, shop, what |
-|                            | to do against a blow. City map begun            |
+|                            | to do against a blow, the map of the whole city |
+|                            | and travel stops                                |
 
 ## What the player gets
 
@@ -158,7 +168,7 @@ State is Open, Built, Waits or Done. Built means it is there but not yet proven 
 | O3   | Parts found by folder, so all can build     | O1        | Built  |
 | O4   | The real city as ground in the game         | O3        | Built  |
 | O5   | Streets, camps and people load as he goes   | O4        | Open   |
-| O6   | Travel stops and a map with every place     | O4        | Open   |
+| O6   | Travel stops and a map with every place     | O4        | Built  |
 | O7   | Mobs: 98 camps, 55 patrols, elites, 14 rares| O3        | Open   |
 | O8   | Side stories: 30, from talk to pay          | O3        | Open   |
 | O9   | Shops, food, tailor, dealer, mending        | O3        | Open   |
@@ -179,7 +189,7 @@ Boss names are the locked story's. Art names in the
 | Row  | District and boss                   | Levels | Needs     | State  |
 |------|-------------------------------------|--------|-----------|--------|
 | D1   | Dragon Gate Square, home, no boss   | 1–3    | O4        | Built  |
-| D2   | West Market (Luk)                   | 1–3    | O4        | Open   |
+| D2   | West Market (Luk)                   | 1–3    | O4        | Built  |
 | D3   | Kitchen Line (Rail King)            | 1–3    | O4        | Open   |
 | D4   | Red Door (Kang)                     | 1–3    | O1        | Open   |
 | D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Waits  |
