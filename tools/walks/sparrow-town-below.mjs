@@ -1,7 +1,6 @@
 // Sparrow Town's second street, the dark stair, and what there is to find in the first. By keys: the six finds and the view; down the city's stairwell to the
 // stair, up its steps and back to the first street; the three guards on their beat and the night carriers, both contracts; and what lies on the beams.
-export const save = 'after-mission-6', as = { level: 14, coins: 100 }, brings = ['src/zone/parts/jobs.ts'], opens = ['sparrow-town'],
-  /** (neither has a travel stop) */ sets = ['sparrow-town-steps', 'sparrow-town-below'].map((id) => [`src/districts/${id}/card.ts`, `id: '${id}',`, `open: true, id: '${id}',`]);
+export const save = 'after-mission-6', as = { level: 14, coins: 100 }, brings = ['src/zone/parts/jobs.ts'], opens = ['sparrow-town', 'sparrow-town-steps', 'sparrow-town-below'];
 /** both streets' own frame: s along it, q out from the homes to the drop */
 const at = (s, q, y) => [190.95 + 0.0337 * s - 0.9994 * q, y, 189 + 0.9994 * s + 0.0337 * q], rise = (s) => Math.min(16, Math.max(0, Math.floor((s - 10) / 2 + 1))) * 0.125;
 const UP = (s, q) => at(s, q, 103.05), LOW = (s, q, more = 0.05) => at(s, q, 87 + rise(s) + more), D = 'sparrow-town', B = 'sparrow-town-below';

@@ -23,6 +23,8 @@ export const HEAD = { min: { x: 182, y: 101.5, z: 142 }, max: { x: 204, y: 108, 
 export const CLIMB = { min: { x: 184.6, y: 62, z: 144 }, max: { x: 206, y: 112, z: 190 } } as const;
 /** the way on the gorge's floor to the Drum, and the strip from the Drum to the wall stair (lane.ts). In tools/zone/drum.py too */
 export const LANE = [{ min: { x: 104, y: 61, z: 38 }, max: { x: 178, y: 126.1, z: 94 } }, { min: { x: 166, y: 60.5, z: 150 }, max: { x: 184.6, y: 126.1, z: 194 } }] as const;
+/** where he may be on that floor, from the foot of the stairs in the north to the bank's gate: its two ends and the strip between them along the Drum's wall */
+export const OUTSIDE = [{ min: { x: 104, y: 62.5, z: 42 }, max: { x: 178, y: 72, z: 96 } }, { min: { x: 144, y: 62.5, z: 92 }, max: { x: 178, y: 72, z: 152 } }, { min: { x: 164, y: 62.5, z: 150 }, max: { x: 188.4, y: 72, z: 188.4 } }] as const;
 /** The two duckboards that mission 4 does without: where the noodle bar stands, and in the way from the stair. They are taken out of the city */
 export const BOARDS = [-14, 14].map((z) => ({ min: { x: AT.x + z - 3.6, y: 63.5, z: AT.z - 3.6 }, max: { x: AT.x + z + 3.6, y: 66, z: AT.z + 3.6 } }));
 /** the hall within its walls, up to under ring 1: the plain stalls that were painted here go, ours stand in their place */

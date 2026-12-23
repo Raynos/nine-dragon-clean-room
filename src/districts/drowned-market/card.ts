@@ -9,7 +9,7 @@
 //   Only here  a boat that never bumps the piers, and the boatwoman who poles it.
 //   Sound      single drops, a pole on brick, a voice from no direction.
 import type { Card } from '../../zone/city/district';
-import { BOARDS, BRIDGE, CLIMB, EAST, FOOT, GHOSTS, HALL_AIR, HEAD, LANE, facing, round, toCity } from './where';
+import { BOARDS, BRIDGE, CLIMB, EAST, FOOT, GHOSTS, HALL_AIR, HEAD, LANE, OUTSIDE, facing, round, toCity } from './where';
 
 const mark = (x: number, y: number, z: number, deg: number) => ({ at: toCity(x, y + 0.05, z), facing: facing(deg) });
 /** by hall degrees and metres from the middle; `turn` 0 looks out from the middle, 180 in */
@@ -17,10 +17,11 @@ const at = (y: number, deg: number, r: number, turn: number) => { const [x, z] =
 export const card: Card = {
   id: 'drowned-market', number: 5, name: 'Drowned Market', box: { min: { ...FOOT.min, z: LANE[0].min.z }, max: { x: CLIMB.max.x, y: FOOT.max.y, z: LANE[1].max.z } }, covers: [FOOT, EAST, CLIMB, ...LANE], gone: BOARDS, unpainted: [HALL_AIR, ...GHOSTS],
   open: true,
-  // Hall, ring 1 and the bridge. The stairs up to ring 2 and the hall's arches are barred by the look itself
-  walk: [{ min: { x: 74, y: 63, z: 94 }, max: { x: 166, y: 119, z: 186 } }, EAST, HEAD], stops: { stop: 'Drowned Market' },
-  // over the bridge and the wall stair's head to Sparrow Town's stairs: shut by itself until they are open
-  ways: [{ at: { x: 190.2, y: 104, z: 175.9 }, facing: 0, wide: 5, high: 3.4, to: 'sparrow-town-steps' }],
+  // Hall, ring 1 and the bridge; and the lane outside on the gorge's floor, from the bank round the Drum to the foot of the stairs in the north. The stairs up to ring 2 and the hall's arches are barred by the look itself
+  walk: [{ min: { x: 74, y: 63, z: 94 }, max: { x: 166, y: 119, z: 186 } }, EAST, HEAD, ...OUTSIDE], stops: { stop: 'Drowned Market' },
+  // over the bridge and the wall stair's head to Sparrow Town's stairs; from the lane to the bank at their foot; and the lane's northern end, where the stair up to Red Door isn't built
+  ways: [{ at: { x: 190.2, y: 104, z: 175.9 }, facing: 0, wide: 5, high: 3.4, to: 'sparrow-town-steps' }, { at: { x: 188, y: 64, z: 181 }, facing: Math.PI / 2, wide: 5, high: 3.2, over: 5, to: 'market-bank' },
+    { at: { x: 127.5, y: 64, z: 44.55 }, facing: Math.atan2(-3.3, -3.8), wide: 5.1, high: 3.4, over: 5, to: 'stair-below-red-door' }],
   // Hall degrees and metres from the middle. Ring 1 is walked at 25 to 29 m; whoever looks out from the middle has the shops before him
   spots: {
     // where one arrives; the shop, the place to eat, the givers of a story and of two contracts, each with 2 m round it

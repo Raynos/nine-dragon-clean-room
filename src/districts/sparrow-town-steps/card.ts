@@ -8,7 +8,8 @@ const way = (x: number, y: number, z: number, facing: number, wide: number, to: 
 export const JOINS = ['sparrow-town', 'sparrow-town-below'] as const;
 export const card: Card = {
   id: 'sparrow-town-steps', partOf: 'sparrow-town', number: 17, name: 'Sparrow Town',
-  box: { min: { x: 187, y: 63, z: 176 }, max: { x: 203, y: 107, z: 188 } },
+  // (from its first landing up: under that is the bank, and before the bank's gate the market's lane)
+  box: { min: { x: 187, y: 66.5, z: 176 }, max: { x: 203, y: 107, z: 188 } },
   // (not down to its foot at y 64: that floor is open on three sides, and what lies behind it is still bare city)
   walk: [{ min: { x: 187, y: 67, z: 176 }, max: { x: 203, y: 107, z: 189.6 } }],
   ways: [

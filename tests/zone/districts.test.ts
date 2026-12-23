@@ -29,8 +29,8 @@ it('on the way out of an open district into the next open one no third name is r
   settle(() => true); /* (those that open only after a mission as well) */ const whole = (c: Card): string => c.partOf ?? c.id, open = CARDS.filter((c) => c.open); let ways = 0;
   for (const c of open) for (const w of c.ways ?? []) {
     const to = open.find((o) => o.id === w.to); if (!to) continue; let is: Card = c; ways++;
-    // (as far as he can go: a shutter of the next one ends it)
-    const shut = (to.ways ?? []).filter((x) => !open.some((o) => o.id === x.to)), past = (p: { x: number; y: number; z: number }): boolean => shut.some(({ at, facing: f, wide, high }) => { const x = p.x - at.x, z = p.z - at.z, out = x * Math.sin(f) + z * Math.cos(f); return out > 0 && out < 3 && Math.abs(x * Math.cos(f) - z * Math.sin(f)) < wide / 2 + 1 && p.y > at.y - 4 && p.y < at.y + high; });
+    // (until he is out of the next one again, by another of its gates)
+    const others = (to.ways ?? []).filter((x) => x.to !== c.id), past = (p: { x: number; y: number; z: number }): boolean => others.some(({ at, facing: f, wide, high }) => { const x = p.x - at.x, z = p.z - at.z, out = x * Math.sin(f) + z * Math.cos(f); return out > 0 && out < 3 && Math.abs(x * Math.cos(f) - z * Math.sin(f)) < wide / 2 + 1 && p.y > at.y - 4 && p.y < at.y + high; });
     for (let m = -4; m <= 60; m++) { const p = { x: w.at.x + Math.sin(w.facing) * m, y: w.at.y + 0.1, z: w.at.z + Math.cos(w.facing) * m }; if (past(p)) break; is = districtAt(p, is) ?? is; expect([whole(c), whole(to)], `${c.id} to ${to.id}, ${m} m out`).toContain(whole(is)); }
   }
   settle(() => false); expect(ways).toBeGreaterThan(3);
