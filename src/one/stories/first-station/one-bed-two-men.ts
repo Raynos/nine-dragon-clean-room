@@ -20,7 +20,7 @@ const JOBS = 2, OTHER = 'put-out-that-light';
 
 // ---------------------------------------------------------------- where (the hall's builder has kept both places free: src/districts/first-station/where.ts)
 /** the seat for one, its back to the wheels' wall; how high one sits; the clock over it */
-const SEAT = on(-53.5, -57.8), HIGH = 0.44, CLOCK: Vec = { x: -53.5, y: F + 2.78, z: -58.42 };
+const SEAT = on(-53.5, -57.8), HIGH = 0.44, /* (the planks end at -58.3, with the rail) */ CLOCK: Vec = { x: -53.5, y: F + 2.78, z: -58.18 };
 /** the table for four, along x, and whoever stands at its eastern end with his cup */
 const TABLE = on(-53.9, -54.7), END: Vec = on(-52.55, -55), WAITS: Vec = on(-53.95, -56.55);
 const FRONT: Vec = on(SEAT.x, SEAT.z + 0.36);
@@ -60,7 +60,7 @@ function table(s: Shape): void {
   // (tin plates, stacked: supper is over)
   for (let i = 0; i < 7; i++) turned(s, [-0.42 + (i % 3) * 0.006, 0.75 + i * 0.012, 0.05], [[0.06, 0], [0.115, 0.014], [0.11, 0.016], [0.055, 0.004], [0, 0.004]], INOX, 18);
 }
-const face = (s: Shape): void => { s.tube([[0, 0, -0.1], [0, 0, 0.02]], 0.3, BRASS, 26); s.tube([[0, 0, 0.02], [0, 0, 0.026]], 0.265, CHINA, 26); for (let i = 0; i < 12; i++) { const a = (i * PI) / 6, x = Math.sin(a) * 0.225, y = Math.cos(a) * 0.225, h = i % 3 ? 0.008 : 0.016; s.box([x - h, y - h, 0.026], [x + h, y + h, 0.029], plain([0.02, 0.02, 0.02])); } };
+const face = (s: Shape): void => { s.tube([[0, 0, -0.12], [0, 0, 0.02]], 0.3, BRASS, 26, true); s.tube([[0, 0, 0.02], [0, 0, 0.026]], 0.265, plain([0.95, 0.8, 0.55], { glow: 0.22 }), 26, true); for (let i = 0; i < 12; i++) { const a = (i * PI) / 6, x = Math.sin(a) * 0.225, y = Math.cos(a) * 0.225, h = i % 3 ? 0.008 : 0.016; s.box([x - h, y - h, 0.026], [x + h, y + h, 0.029], plain([0.02, 0.02, 0.02])); } };
 const hand = (long: number, wide: number, out: number) => (s: Shape): void => s.box([-wide, -0.04, out], [wide, long, out + 0.004], plain([0.015, 0.015, 0.015]));
 const mug = (s: Shape): void => { turned(s, [0, -0.045, 0], [[0.034, 0], [0.038, 0.09], [0.034, 0.09], [0.031, 0.006], [0, 0.006]], INOX, 18); s.tube([[0.037, 0.025, 0], [0.062, 0.015, 0], [0.062, -0.02, 0], [0.036, -0.028, 0]], 0.005, INOX, 6); };
 const paper = (s: Shape): void => s.box([-0.055, 0, -0.07], [0.055, 0.003, 0.07], PAPER), biscuit = (s: Shape): void => s.box([-0.032, 0.003, -0.02], [0.032, 0.014, 0.025], plain([0.36, 0.2, 0.08]), { bevel: 0.004 });
@@ -69,11 +69,18 @@ const folded = (n: number, tint: RGB) => (s: Shape): void => { const c = dyed(ti
 const band = (s: Shape): void => { s.box([-0.045, -0.002, -0.216], [0.045, 0.152, 0.216], PAPER, { bevel: 0.003 }); s.box([-0.022, 0.152, -0.03], [0.022, 0.1535, 0.03], plain([0.4, 0.03, 0.02])); };
 const cap = (s: Shape): void => { s.tube([[0, 0.012, 0], [0, 0.055, 0]], 0.1, dyed([0.03, 0.05, 0.045]), 18); s.tube([[0, 0.05, 0], [0, 0.075, 0]], 0.12, dyed([0.03, 0.05, 0.045]), 18); s.box([0.05, 0.008, -0.075], [0.16, 0.018, 0.075], plain([0.012, 0.012, 0.012], { wet: 0.95 }), { bevel: 0.006 }); s.box([0.098, 0.028, -0.015], [0.106, 0.055, 0.015], BRASS); };
 /** a paper bag of striped sweets, held by its neck: that is the origin */
-const sweets = (s: Shape): void => { s.box([-0.055, -0.15, -0.035], [0.055, -0.02, 0.035], PALE, { bevel: 0.02 }); s.box([-0.025, -0.03, -0.015], [0.025, 0.015, 0.015], PALE, { bevel: 0.006 }); for (const [x, y] of [[-0.03, -0.05], [0.01, -0.08], [0.03, -0.045], [-0.02, -0.11]] as const) s.box([x - 0.012, y - 0.012, 0.03], [x + 0.012, y + 0.012, 0.042], plain([0.5, 0.05, 0.05], { wet: 0.7 }), { bevel: 0.006 }); };
-/** a child's arm that hangs over the edge of the bed above: the elbow is the origin, the fist 0.72 m under it, and the upper arm goes back into that bed (-x) */
-const REACH = 0.72, arm = (s: Shape): void => {
-  const skin = plain([0.42, 0.26, 0.17]), sleeve = dyed([0.3, 0.12, 0.05]); s.tube([[0, -REACH + 0.03, 0], [0.012, -0.5, 0], [0, -0.3, 0]], 0.021, skin, 10, true); s.box([-0.022, -REACH - 0.025, -0.024], [0.022, -REACH + 0.032, 0.024], skin, { bevel: 0.011 });
-  s.tube([[0, -0.36, 0], [0, -0.05, 0], [-0.05, 0, 0], [-0.4, 0.01, 0]], 0.036, sleeve, 10, true);
+const sweets = (s: Shape): void => {
+  const bag = plain([0.72, 0.56, 0.36]), red = plain([0.6, 0.05, 0.05], { wet: 0.6 }); s.box([-0.058, -0.165, -0.036], [0.058, -0.045, 0.036], bag, { bevel: 0.022 }); s.box([-0.034, -0.055, -0.02], [0.034, -0.012, 0.02], bag, { bevel: 0.012 }); s.box([-0.02, -0.02, -0.012], [0.02, 0.022, 0.012], bag, { bevel: 0.005 });
+  for (const z of [-0.0365, 0.0365]) for (const x of [-0.034, 0, 0.034]) s.box([x - 0.006, -0.145, z - 0.001], [x + 0.006, -0.066, z + 0.001], red);
+};
+/** a child's arm that hangs over the edge of the bed above: the edge is the origin, the fist REACH under it. A loose sleeve to the elbow, which is a little to one
+ *  side; then the forearm, and four fingers round the bag's neck. The upper arm goes back into that bed (-x) */
+const REACH = 0.62, arm = (s: Shape): void => {
+  const skin = plain([0.5, 0.31, 0.2]), sleeve = dyed([0.3, 0.12, 0.05]), low = -REACH, side = 0.05;
+  s.tube([[-0.42, 0.02, 0], [-0.07, 0.014, 0], [-0.016, -0.03, 0.004], [0.004, -0.12, 0.018]], 0.052, sleeve, 12, true); s.tube([[0.004, -0.1, 0.016], [0.012, -0.21, 0.037], [0.014, -0.29, side]], 0.047, sleeve, 12, true); s.tube([[0.014, -0.275, side - 0.002], [0.014, -0.3, side]], 0.051, sleeve, 12, true);
+  s.tube([[0.014, -0.27, side], [0.014, -0.35, side - 0.004], [0.01, -0.43, 0.024]], 0.031, skin, 12, true); s.tube([[0.011, -0.41, 0.03], [0.006, low + 0.1, 0.009], [0.004, low + 0.055, 0.002]], 0.0245, skin, 12, true);
+  s.box([-0.014, low + 0.008, -0.031], [0.014, low + 0.078, 0.031], skin, { bevel: 0.012 }); for (const z of [-0.023, -0.008, 0.008, 0.023]) s.tube([[0.012, low + 0.03, z], [0.024, low + 0.012, z], [0.021, low - 0.008, z], [0.01, low - 0.014, z]], 0.0085, skin, 7, true);
+  s.tube([[0.004, low + 0.05, 0.03], [0.018, low + 0.026, 0.041], [0.022, low + 0.004, 0.03]], 0.0095, skin, 7, true);
 };
 const board = (s: Shape): void => { s.box([-0.11, -0.016, -0.24], [0.11, 0, 0.24], PALE, { bevel: 0.004 }); for (const z of [-0.18, 0.18]) s.box([-0.11, -0.07, z - 0.008], [0.05, -0.016, z + 0.008], WOOD); };
 const saucer = (s: Shape): void => turned(s, [0, 0, 0], [[0.03, 0], [0.065, 0.014], [0.062, 0.016], [0.026, 0.004], [0, 0.004]], CHINA, 22), tin = (s: Shape): void => { s.tube([[0, 0, 0], [0, 0.024, 0]], 0.042, plain([0.03, 0.14, 0.08], { metal: 1, wet: 0.7 }), 22); s.tube([[0, 0.024, 0], [0, 0.032, 0]], 0.044, BRASS, 22); };
@@ -149,7 +156,7 @@ function looks(t: Tools): Act {
 }
 /** He pulls the bag out of the blanket; a small hand comes over the edge of the bed above and down, takes it, and goes the same way back */
 function reaches(it: Things, dt: number): void {
-  if (it.takes === null) return; const t = (it.takes += dt), z = CHILDS + 0.35, out = EDGE + 0.045, bag = top(1, CHILDS) + 0.26, high = floorOf(2) + 0.92, soft = (k: number): number => { const q = Math.min(1, Math.max(0, k)); return q * q * (3 - 2 * q); };
+  if (it.takes === null) return; const t = (it.takes += dt), z = CHILDS + 0.35, out = EDGE + 0.045, bag = top(1, CHILDS) + 0.32, high = floorOf(2) + 0.92, soft = (k: number): number => { const q = Math.min(1, Math.max(0, k)); return q * q * (3 - 2 * q); };
   const over = soft((t - 0.9) / 0.35) - soft((t - 3) / 0.35), down = soft((t - 1.2) / 0.6) - soft((t - 2.2) / 0.7), y = high + (bag + REACH - high) * down, x = out - 0.42 * (1 - over); it.arm.visible = it.sweets.visible = false;
   if (t > 0.9 && t < 3.35) shows(it.arm, { x, y, z }); if (t < 3.35) shows(it.sweets, t < 2.2 ? { x: WALL + 0.55 + (out - WALL - 0.55) * soft(t / 0.7), y: bag, z } : { x, y: y - REACH, z }, PI / 2); if (t > 3.4) it.takes = null;
 }
@@ -209,7 +216,7 @@ function week(t: Tools, told: boolean): Act {
 }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'shum', roles: ROLES,
+  untried: true, quest: ID, /** (two gangs near the seat and the bunks: nobody fights beside them) */ rests: ['first-station.wire', 'first-station.tags'], giver: 'shum', roles: ROLES,
   places: { 'wheel-bench': SEAT, 'shum-table': END, 'kau-bench': SEAT, 'three-folds-bunk': before(CHILDS, 1.4), 'kau-bunk': before(KAUS), 'bunk-rows': before(KAUS) },
   stands: { [`${ID}/shum`]: { at: on(-51.45, -53.9), facing: PI + 0.78 }, [`${ID}/table`]: { at: on(-51.45, -53.9), facing: PI + 0.78 }, [`${ID}/told`]: { at: on(-51.45, -53.9), facing: PI + 0.5 }, [`${ID}/kau`]: { at: before(KAUS + 0.35, 0.85), facing: PI } },
   ways: { giver: UP_THE_HALL, bunks: TO_BUNKS, men: [...TO_BUNKS].reverse() },
