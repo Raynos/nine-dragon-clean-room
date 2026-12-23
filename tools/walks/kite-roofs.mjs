@@ -19,7 +19,7 @@ export default [
   ['cutters', 150, async (w) => { await well(w); await w.gang('kite-roofs.glass', [188, 395.1, -126.8], w.EAST, { men: 3 }); }],
   ['warning', 70, async (w) => {
     await w.put([185, 423.3, -218.7], w.SOUTH, 1500); let v = await w.until((q) => q.use, 8); if (!w.check('he can start the run', v.use === 'Start running', `${w.text(v)}; ${await tasks(w)}`)) return; const was = v.coins; await w.key('KeyE'); await w.p.keyboard.down('ShiftLeft');
-    for (const [x, z] of [[182.3, -210], [180.7, -199], [180.3, -191], [180, -184], [180.8, -180], [180.8, -176.6], [182.9, -171.6], [184.75, -169.5], [188.1, -164.2], [191.4, -159], [194.8, -153.7], [198.3, -148]]) await w.e.walk(x, z, 1, 7, { flat: true });
+    for (const [x, z] of [[182.3, -210], [180.7, -199], [180.3, -191], [180, -184], [180.4, -180.4], [180.7, -178.7], [181.9, -174.7], [182.9, -171.6], [184.75, -169.5], [188.1, -164.2], [191.4, -159], [194.8, -153.7], [198.3, -148]]) await w.e.walk(x, z, 1, 7, { flat: true });
     await w.p.keyboard.up('ShiftLeft'); v = await w.until((q) => q.coins > was, 6); w.check('the warning is there in time, and paid', v.coins > was, `${w.text(v)}; ${was} to ${v.coins}; ${await tasks(w)}`);
   }],
   ['watch', 60, async (w) => { await well(w); await w.gang('kite-roofs.watch', [179.9, 423.3, -182.3], w.NORTH, { men: 2, pays: false }); }],
@@ -49,7 +49,7 @@ export default [
   ['gardens', 90, async (w) => {
     const go = async (what, way, y) => { for (const [i, [x, z]] of way.entries()) { await w.e.walk(x, z, 0.5, 9, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 1.2 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; is ${w.text(v)}`); } const v = await w.is(); w.check(what, Math.abs(v.y - y) < 0.5, w.text(v)); };
     const up = [[203.55, -141.2], [203.55, -130], [204.95, -129.8], [204.95, -140.3], [203.55, -140.4], [203.55, -129.9], [208.3, -129.8]];
-    await w.put([202, 395.1, -143], w.EAST, 1000); await go('up the gardeners\' stair into the Cloud Gardens', up, 412); await w.wait(1500); await go('and down it again', [...up].reverse(), 395); await go('and away from its foot', [[202, -143]], 395);
+    await w.put([202, 395.1, -143], w.EAST, 1000); await go('up the gardeners\' stair into the Cloud Gardens', up, 412); await w.wait(1500); await go('and down it again', [...up].reverse(), 395); await go('and away from its foot, back to the street', [[199, -141.2], [188, -141], [178, -141]], 395);
   }],
   // the ridge: up from the engine house, along it to the north end, off it into a net and up the boards again; the footbridge down and up; opened again up there
   ['ridge', 110, async (w) => {

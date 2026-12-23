@@ -24,7 +24,7 @@ const BOARDS = { min: { x: 178.5, y: WALK - 1, z: -205 }, max: { x: 182.1, y: WA
 const spot = (m: { x: number; z: number }, y: number) => (x: number, z: number) => ({ x: m.x + x, y, z: m.z + z }), at = spot(FOOT, STREET + .05), yard = spot(YARD, 395.05), beat = spot(BEAT.from, BEAT.from.y), from = (den: string) => (f: Foe): boolean => f.den === den;
 const man = (id: string, x: number, z: number, turn: number, on = at): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: on(x, z), facing: turn * RAD });
 /** He flies a kite whose line is dressed with ground glass, and cuts down everybody else's */
-const cutter = (x: number, z: number, turn: number): DenFoe => { const own = OWN.knives!; return { ...man('knives', x, z, turn, yard), own: { ...own, elite: true, name: 'Kite cutter', hp: own.hp * 5, dmg: 2.5 } }; };
+const cutter = (x: number, z: number, turn: number): DenFoe => { const own = OWN.knives!; return { ...man('knives', x, z, turn, yard), own: { ...own, elite: true, name: 'Kite cutter', hp: own.hp * 5, dmg: 2 } }; };
 /** the seller on the street, by the first houses (people.ts) */
 const SELLER = people.stands.find((p) => p.id === 'seller')!.at;
 export const zone: Ground = {
@@ -42,6 +42,6 @@ export const zone: Ground = {
     workOf('kite-roofs.kite', 'A kite for the engine', 'Fetch the kite from the seller', { kind: 'bring', take: { at: { x: SELLER.x - 1.3, y: STREET + .05, z: SELLER.z }, word: 'Take the kite' }, give: { at: card.spots.top!.at, word: 'Tie it on' }, to: 'Bring it up to the wind engine' }),
     { id: 'kite-roofs.cut-kites', name: 'Cut kites', text: 'Beat whoever cuts the kites down', of: 1, counts: (f) => f.den === GLASS && f.rank === 'elite', at: yard(0, 0) },
     // (from the last post along the ridge, off it on to the wind engine's slab and across, down the footbridge)
-    workOf('kite-roofs.warning', 'Wind from the north', 'Run the storm warning down the ridge', { kind: 'run', word: 'Start running', secs: 20, through: [...[...POSTS].reverse().map((p) => ({ x: p.x + 1.25, y: WALK + .05, z: p.z })), { ...SPAN[0]!, y: SPAN[0]!.y + .05 }, { ...SPAN.at(-1)!, y: SPAN.at(-1)!.y + .05 }] }),
+    workOf('kite-roofs.warning', 'Wind from the north', 'Run the storm warning down the ridge', { kind: 'run', word: 'Start running', secs: 24, through: [...[...POSTS].reverse().map((p) => ({ x: p.x + 1.25, y: WALK + .05, z: p.z })), { ...SPAN[0]!, y: SPAN[0]!.y + .05 }, { ...SPAN.at(-1)!, y: SPAN.at(-1)!.y + .05 }] }),
   ],
 };

@@ -40,6 +40,8 @@ export const ridgeSofts = (): Soft[] => RIDGE_NETS.map((n, i) => ({ tone: 'wall'
 /** what one walks on and bumps into: to each house the boards, a slab of tiles on either side, and the room under them */
 /** Boards with cleats out of the nets up on to the tiles, for under the eaves he can't leap: where they begin in the net, and end on the tiles */
 export const GANGWAYS = ([[0, -1.5, 1], [3, 0, 1], [5, .5, 1], [2, 0, -1], [5, -.5, -1], [6, 1.6, 1]] as const).map(([i, along, side]) => { const r = ROOFS[i]!; return { foot: { ...over(r, along, side * 8.1), y: NETTED - .02 }, head: { ...over(r, along, side * (REACH - .5)), y: EAVES + .45 }, wide: 1.1 }; });
+/** From the walk's south end down on to the wind engine's slab, in under the ring of struts between its legs: whoever ran over the end took hold of that ring in his fall and hung there */
+export const RAMP = { foot: { x: 181.9, y: 420.82, z: -174.7 }, head: { x: 180.6, y: WALK - .01, z: -179 }, wide: 1.4 };
 /** a board from one place to another, as a solid */
 const board = ({ foot, head, wide }: (typeof GANGWAYS)[number]): Solid => { const dx = head.x - foot.x, dy = head.y - foot.y, dz = head.z - foot.z, flat = Math.hypot(dx, dz), a = Math.atan2(-dz, dx) / 2, b = Math.atan2(dy, flat) / 2; return { tone: 'floor', x: (foot.x + head.x) / 2, y: (foot.y + head.y) / 2 - .04, z: (foot.z + head.z) / 2, hx: Math.hypot(flat, dy) / 2, hy: .04, hz: wide / 2, rot: { x: Math.sin(a) * Math.sin(b), y: Math.sin(a) * Math.cos(b), z: Math.cos(a) * Math.sin(b), w: Math.cos(a) * Math.cos(b) } }; };
 /** The footbridge, from the engine house south-east over the roofs to the high one before the gardens, clear of every wind and hoop: where its middle line runs, piece by piece, and how wide it is */
@@ -50,7 +52,7 @@ const railings = (): Solid[] => SPAN.slice(1).flatMap((b, i) => { const a = SPAN
 /** the clamp of the thick cable that leaves for the valley in mission 16: on an arm out of the engine's north-west leg, over the roof's edge */
 export const CLAMP = { x: 173.6, y: 424.1, z: -174.4 } as const;
 export const ridgeSolids = (): Solid[] => [
-  ...GANGWAYS.map(board), ...SPAN.slice(1).map((b, i) => board({ foot: b, head: SPAN[i]!, wide: FOOTBRIDGE.wide })),
+  ...[...GANGWAYS, RAMP].map(board), ...SPAN.slice(1).map((b, i) => board({ foot: b, head: SPAN[i]!, wide: FOOTBRIDGE.wide })),
   ...ROOFS.flatMap((r): Solid[] => {
     const t = r.yaw * RAD / 2, turn = { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, hx = r.long / 2 + .12, thick = .15, mid = (WALK + EAVES) / 2;
     const slab = (side: 1 | -1): Solid => { const a = STEEP * side / 2, across = side * ((TOP + REACH) / 2 - Math.sin(STEEP) * thick), at = over(r, 0, across); return { tone: 'floor', x: at.x, y: mid - Math.cos(STEEP) * thick, z: at.z, hx, hy: thick, hz: DOWN / 2, rot: { x: Math.cos(t) * Math.sin(a), y: Math.sin(t) * Math.cos(a), z: -Math.sin(t) * Math.sin(a), w: Math.cos(t) * Math.cos(a) } }; };

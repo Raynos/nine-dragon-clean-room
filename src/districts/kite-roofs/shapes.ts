@@ -26,7 +26,7 @@ function walls(b: Block, h: House, i: number): void {
   const side = (left: readonly [number, number], right: readonly [number, number], from: number, reach: number, k: number): void => { if (top - from > 1.6) facade(b, { left, right, from, top, seed: 1811 + i * 13 + k, reach, bare: true }); else if (top - from > 0) b.walls.box([Math.min(left[0], right[0]) - .05, from, Math.min(left[1], right[1]) - .05], [Math.max(left[0], right[0]) + .05, h.top, Math.max(left[1], right[1]) + .05], mod(PLASTER, i)); };
   side([x0, z0], [x0, z1], shop ? STREET + FLOOR : GROUND, .9, 0); side([x1, z1], [x1, z0], GROUND, .5, 1); side([x0, z1], [x1, z1], next(1), .5, 2); { const from = b.walls.points; side([x1, z0], [x0, z0], next(-1), .5, 3);
     // (the first house's bare side, which one sees from the stop: plaster black with the weather, for the painted swallow, great.ts)
-    if (h.id === 'w1') b.walls.repaint(from, (scan, _t, [x, y, z]) => { if (!/plaster|concrete/.test(scan) || Math.abs(z - z0) > .3) return null; const k = .8 + luck('worn', Math.round(x * 2) + Math.round(y * 2) * 31) * .45; return { tint: [.62 * k, .53 * k, .46 * k], grime: .7, wet: .15 }; }); }
+    if (h.id === 'w1') b.walls.repaint(from, (scan, _t, [x, y, z]) => { if (!/plaster|concrete/.test(scan) || Math.abs(z - z0) > .3) return null; const k = .8 + luck('worn', Math.round(x * 2) + Math.round(y * 2) * 31) * .45; return { tint: [.98 * k, .86 * k, .82 * k], grime: .5, wet: .12 }; }); }
   if (!shop) return;
   // the street's side below: a workshop that is open, and a door
   const w = h.hz, open = i !== 4, wide = Math.min(4.4, w * 2 - 2.9), a = -w + .5;

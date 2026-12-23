@@ -2,7 +2,7 @@
 // lantern each and flags of paper between them, two chimneys, and the nets on canes under the eaves with boards back up. Every row is drawn, for he walks on them.
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { luck, slack } from '../hanging-village/houses';
-import { CHIMNEYS, CLAMP, DOWN, EAVES, FOOTBRIDGE, GANGWAYS, NETTED, POSTS, REACH, RIDGE_NETS, RIM, ROOFS, SPAN, STEEP, TOP, WALK, type Roof } from './ridge';
+import { CHIMNEYS, CLAMP, DOWN, EAVES, FOOTBRIDGE, GANGWAYS, NETTED, POSTS, RAMP, REACH, RIDGE_NETS, RIM, ROOFS, SPAN, STEEP, TOP, WALK, type Roof } from './ridge';
 import { LEGS } from './where';
 import * as THREE from 'three/webgpu';
 
@@ -46,7 +46,7 @@ function nets(s: Shape): void {
   RIM.forEach(([x, z], i) => { const n = RIM[i + 1], long = n ? Math.hypot(n[0] - x, n[1] - z) : 0; if (long > .02 && n) for (const up of [.4, .75, 1.08]) slack(s, [x, NETTED + up, z], [n[0], NETTED + up, n[1]], long > 1 ? .07 : 0, .016, ROPE, 3); s.tube([[x, NETTED, z], [x, NETTED + 1.15, z]], .05, CANE, 6, true); });
   // (the arms that carry them stand out of the houses' walls)
   for (const r of ROOFS) for (const along of [-r.long / 2 + .5, r.long / 2 - .5]) s.at([r.x, 0, r.z], r.yaw, () => { for (const e of [-1, 1]) s.tube([[along, NETTED - 2.7, e * 4.95], [along, NETTED - .1, e * 8.6]], .08, CANE, 6, true); });
-  for (const { foot, head, wide } of GANGWAYS) {
+  for (const { foot, head, wide } of [...GANGWAYS, RAMP]) {
     const dx = head.x - foot.x, dy = head.y - foot.y, dz = head.z - foot.z, l = Math.hypot(dx, dz), nx = -dz / l * wide / 2, nz = dx / l * wide / 2, at = (t: number, e: number, up = 0): V3 => [foot.x + dx * t + nx * e, foot.y + dy * t + up, foot.z + dz * t + nz * e];
     for (let i = 0; i < 4; i++) { const e = -1 + i * .5, f = e + .46; s.quad(at(0, e), at(0, f), at(1, f), at(1, e), CANE, { normal: [0, 1, 0] }); s.quad(at(0, f, -.06), at(0, e, -.06), at(1, e, -.06), at(1, f, -.06), DARK); } for (let k = 1; k < 8; k++) s.tube([at(k / 8, -1, .015), at(k / 8, 1, .015)], .022, DARK, 5);
   }
