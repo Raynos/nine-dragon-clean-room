@@ -31,6 +31,8 @@ it('a patrol walks there and back until he comes near, then all of it fights', a
   const men = fight.dens.of('walk'); expect(men.length).toBe(2); let far = -8, back = false;
   r.run(30, () => { set(-12, 0); const { z } = men[0].pos; far = Math.max(far, z); if (far > 4.5 && z < -5) back = true; return back; });
   expect(far).toBeGreaterThan(4.5); expect(back, 'and back').toBe(true); expect(men.some((m) => m.awake)).toBe(false);
+  // (one that lets him by, for he has the paper it asks for)
+  fight.dens.passes.add('walk'); set(men[0].pos.x - 4, men[0].pos.z); r.run(1); expect(men.some((m) => m.awake)).toBe(false); fight.dens.passes.delete('walk');
   set(men[0].pos.x - 4, men[0].pos.z); r.run(0.5); expect(men.every((m) => m.awake)).toBe(true);
 });
 it('a patrol goes on within seconds though there was no way at first: the floor at its far end comes later than its men', async () => {

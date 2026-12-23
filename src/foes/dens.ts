@@ -79,7 +79,7 @@ export class Dens {
   /** Until his first win a gang does not come at him together: one steps up, and the next when that one is down or after so many seconds. 0: all at once */
   steps: (() => number) | null = null; private readonly next = new Map<string, number>();
   /** A story has their ground for itself now: these camps don't come and don't wake, and whoever stands there goes once nobody looks */
-  readonly rests = new Set<string>(); /** those who kept off, until he has left their ground: they don't stand there all at once as the story ends */ private readonly away = new Set<string>();
+  readonly rests = new Set<string>(); /** Patrols that let him by, for as long as he leaves them alone */ readonly passes = new Set<string>(); /** those who kept off, until he has left their ground: they don't stand there all at once as the story ends */ private readonly away = new Set<string>();
   private live = new Map<string, Camp>();
   constructor(private fight: Fight, dens: readonly Den[]) { for (const den of dens) this.add(den); }
   add(den: Den): void { if (!this.live.has(den.id)) this.live.set(den.id, { den, foes: [], clearedAt: -Infinity, in: false, dead: new Set(), deadAt: 0, left: new Map(), first: true, engage: !!den.coming, retryAt: 0, tries: 0 }); }
@@ -177,7 +177,7 @@ export class Dens {
       if (!rests && !d.den.passive && far === 0 && !f.fighter.down && this.noticed(d, h) && !this.quiet?.(h) && !this.holds?.(d.den.id)) this.comes(d, h);
     }
   }
-  private noticed({ den: { walks }, foes }: Camp, h: Vec): boolean { return !walks || foes.some((x) => x.awake || Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < walks.notices); }
+  private noticed({ den: { id, walks }, foes }: Camp, h: Vec): boolean { return !walks || foes.some((x) => x.awake || !this.passes.has(id) && Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < walks.notices); }
   private ready(d: Camp, far: number): boolean {
     const { den, clearedAt, first } = d, f = this.fight;
     if (d.retryAt > f.time || den.waits?.()) return false;

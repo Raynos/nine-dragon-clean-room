@@ -223,8 +223,9 @@ const WARM: RGB = [1, 0.78, 0.5], COOL: RGB = [0.5, 0.68, 1], FIRE: RGB = [1, 0.
 const HANGS: readonly Burn[] = [...HUNG.map(([x, z]) => (z === DESK.z ? burn(hall(x, z + 0.1, 1.9), 13, WARM) : burn(hall(x, z, 2.62), 26, WARM))), burn(hall(LADDER.x + 0.7, LADDER.z - 0.2, 2.7), 14, COOL)];
 const burnsNear = (h: Vec): Burn[] => { const off = ({ at: [x, , z] }: Burn): number => Math.hypot(x - h.x, z - h.z); return [...HANGS].sort((a, b) => off(a) - off(b)).slice(0, 4); };
 
+const PAPERS = 'temple-street.papers';
 export const story: Story = {
-  untried: true, /* (the paper patrol walks the only ledge between her steps and the rungs) */ rests: ['temple-street.papers'], quest: ID, giver: HER, roles: ROLES, places: { 'dead-stair': at(0, 1.6), 'records-hall': RUNGS, 'cellar-fan': at((LAND + END) / 2, 1.3) }, apart: ['the-red-scarf'],
+  untried: true, /* (the paper patrol walks the only ledge between her steps and the rungs) */ rests: [PAPERS], quest: ID, giver: HER, roles: ROLES, places: { 'dead-stair': at(0, 1.6), 'records-hall': RUNGS, 'cellar-fan': at((LAND + END) / 2, 1.3) }, apart: ['the-red-scarf'],
   stands: { [`${ID}/stair`]: { at: at(0.05, 2.45), facing: face(PI) }, [`${ID}/cards`]: { at: at(0.05, 2.45), facing: face(PI) } }, acts: { hall: sorting, out: fights, fan: turning },
   async begin(t) {
     const { props, o } = t, { extras, scene } = o.game, add = (draw: (s: Shape) => void, where: Vec = FRONT, yaw = OUT): THREE.Group => props.add(draw, where, yaw), inside = (draw: (s: Shape) => void, where: Vec): THREE.Group => props.add(draw, where), laid = new Laid(ONCE); scene.add(laid.group);
@@ -255,6 +256,7 @@ export const story: Story = {
     if (dead) cast.put(HER, { ...at((LAND + END) / 2 - 0.75, 1.45), facing: face(0.5), sits: 0.12 }).bears = null; else cast.put(HER, { x: HERS.x, z: HERS.z, y: HERS.y, facing: OUT, sits: HERS.sits });
   },
   after(t, fresh) {
+    /* (he has his own death certificate now: who asks for papers in this street lets him by, until he strikes) */ t.o.fight.dens.passes.add(PAPERS);
     const it = things.get(t)!, { cast, o } = t, back = chose(t) === 'back', rise = up(t), fall = down(t), out = rises(t); let time = 0, leg = fresh ? 0 : 9, n = 0; if (!fresh) t.scene('week-later'); else if (back) { t.scene('stamped'); it.cards.visible = it.stamp.visible = true; }
     return {
       tick(dt) {
@@ -269,7 +271,7 @@ export const story: Story = {
       offers: () => (it.room.on ? [fall] : it.cellar.on ? [out] : [rise]), to: () => null,
     };
   },
-  end(t) { stops.get(t)?.(); },
+  end(t) { t.o.fight.dens.passes.delete(PAPERS); stops.get(t)?.(); },
 };
 /** on her knees among the cards, before the open hall */
 const at2 = (v: number): Vec => V(RUNGS.x + Math.sin(OUT) * v, RUNGS.y, RUNGS.z + Math.cos(OUT) * v);
