@@ -10,6 +10,7 @@ import type { Beat as Plays, Mission } from '../../../pages/one/types';
 import { film } from '../../../pages/one/film';
 import type { Beat } from '../run';
 import { backstage } from './backstage';
+import { Cast } from './cast';
 import * as red from './door';
 import { leaves, leftBoot as boot, theList } from './hall';
 import { door, hall, roofs, store } from './places';
@@ -49,6 +50,7 @@ const starts: Record<M4Beat, Plays> = {
 export const mission: Mission = {
   id: 'm4', beats: M4, starts, places: { roofs: { build: roofs, mark: 'table' }, hall: { build: hall }, door: { build: door }, store: { build: store } },
   scenes: { glide: 'landing', queue: 'queue', 'left-boot': null, rain: 'hall-fight', list: null, home: null, 'coat-off': 'coat-off', regulars: 'regulars', stream: 'lift', late: null, squad: 'squad', backstage: null, coat: null, knock: 'coat', seat: 'coat', last: null },
+  /* (opened in the middle, a beat showed her for a moment with the body's own head) */ before: () => Cast.ready(),
   streets: { queue: 'street-before' }, after: 'street-after', ends: 'steps',
   retry: { rain: 'hall-fight' },
   plain: ['stream', 'coat', 'seat'] satisfies M4Beat[],
