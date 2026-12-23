@@ -15,7 +15,7 @@ import { P, type Paint } from '../m4/paints';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, z: number, facing = Math.PI): Mark => ({ at: V(x, 0, z), facing });
 /** half its width, its two ends, how high; the trench across it and how deep; the ladles he crosses on, and how wide each is */
-export const HOT = { hx: 7, z0: -11, z1: 24, high: 12, trench: [2, 11.5], deep: 3.2, ladles: [V(-1.4, 0, 9.4), V(1.3, 0.15, 6.7), V(-0.9, 0, 4.1)], r: 1.05, men: [V(1.5, 0, 14.5), V(-1, 0, -3)], door: V(0, 0, -10.2) } as const;
+export const HOT = { hx: 7, z0: -11, z1: 27.5, high: 12, trench: [2, 11.5], deep: 3.2, ladles: [V(-1.4, 0, 9.4), V(1.3, 0.15, 6.7), V(-0.9, 0, 4.1)], r: 1.05, men: [V(1.5, 0, 14.5), V(-1, 0, -3)], door: V(0, 0, -10.2) } as const;
 /** what a heavy blow still does to him through a perfect Stop, for his sword is cracked: so much of his full health */
 export const CRACKED = 0.08;
 

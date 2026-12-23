@@ -7,11 +7,13 @@ import type { Vec } from '../../core/hook';
 import { angDiff } from '../../core/rng';
 import { OneOnOne } from '../../duel/one';
 import type { DuelEvent, OneHand } from '../../duel/zhen';
-import type { Hero } from '../../hero/hero';
+import { create, type Hero } from '../../hero/hero';
 import type { HeroState } from '../../hero/state';
 import { Moves } from '../../moves/moves';
 import type { Todo } from '../../mmo/page';
 import { herBody } from '../m6/her';
+import { ZHEN } from '../../duel/body';
+import { Worn } from '../../faces/worn';
 import { flat, once, shot } from '../m2/talks';
 import { YARD } from './gate';
 import { cutOn, Shown } from './shown';
@@ -25,7 +27,9 @@ const KNOWS = ['stop', 'listen', 'slide', 'wrap', 'false-cut', 'break'];
 const bodies = new WeakMap<Game, Hero>(), cuts = new WeakMap<Game, (on: boolean) => void>();
 /** her left cheek: whole, or cut, as it is from the last part of the fight on */
 export const cheekOf = (game: Game, cut: boolean): void => cuts.get(game)?.(cut);
-export async function herself(game: Game): Promise<void> { if (typeof document !== 'undefined' && !bodies.has(game)) { const b = await herBody(); b.group.visible = false; game.scene.add(b.group); game.light.edge?.on(b.group); bodies.set(game, b); learn(); cuts.set(game, cutOn(b)); } }
+/** her robe under a noon sky: the same plum, dyed darker, or the daylight makes it pink */
+async function atNoon(): Promise<Hero> { const { outfit } = ZHEN, b = create(ZHEN.params, ZHEN.seed, 'hero', { outfit: { ...outfit, coat: { ...outfit!.coat!, col: [0.03, 0.0045, 0.0085], trim: [0.24, 0.23, 0.22] } } }); await Worn.on(b, 'zhen').catch((e: unknown) => { console.warn('Zhen has no finished head:', e); }); return b; }
+export async function herself(game: Game): Promise<void> { if (typeof document !== 'undefined' && !bodies.has(game)) { const b = game.id === 'gate' ? await atNoon() : await herBody(); b.group.visible = false; game.scene.add(b.group); game.light.edge?.on(b.group); bodies.set(game, b); learn(); cuts.set(game, cutOn(b)); } }
 export const works = once((game: Game) => { const w = new Works(game); game.extras.add(w); return w; });
 
 /** two blades that hold each other, his and hers in the same time `t` (s). Whoever goes while they hold has it as his stance, or his feet slide */

@@ -81,6 +81,6 @@ export const room: BuildPlace = async () => {
   const noise = bakeNoise(), light = uniform(0), few = steamMesh(wisps, shape.lamps, noise), full = steamMesh(much, shape.lamps, noise, () => vec3(0.055, 0.05, 0.046)); { const mat = full.mesh.material as unknown as { opacityNode: { mul(x: unknown): unknown } }; mat.opacityNode = mat.opacityNode.mul(light) as never; } STEAM.light = light; STEAM.time = full.time; STEAM.mesh = full.mesh; full.mesh.name = 'the steam of her trough';
   return {
     look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [blades, water, good, few.mesh, full.mesh, ...(await tools(s))], lights: { clock: 11.6, bearing: 172, open: 0.5, faces: 1 }, draw: (dt) => { few.time.value += dt; full.time.value += dt; },
-    marks: { start: mark(0, 5.4), bench: { at: V(-3.35, 0, 1.75), facing: -Math.PI / 2 }, fight: mark(0, 3.6), lo: { at: ROOM.at, facing: 0 }, after: mark(0.4, -0.2) }, box: { min: V(-hx, -0.5, z0), max: V(hx, 2, z1) },
+    marks: { start: mark(0.6, 2.9), bench: { at: V(-3.35, 0, 1.75), facing: -Math.PI / 2 }, fight: mark(0, 3.6), lo: { at: ROOM.at, facing: 0 }, after: mark(0.4, -0.2) }, box: { min: V(-hx, -0.5, z0), max: V(hx, 2, z1) },
   };
 };
