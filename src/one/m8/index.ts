@@ -16,7 +16,7 @@ import { ShekFight, type ShekEvent } from './shek';
 import { carry } from './carry';
 import { hats } from './hats';
 import { lane } from './lane';
-import { Ends, Enters, keeper, lamp, temple, unbuilt } from './staged';
+import { Ends, Enters, hisHead, keeper, lamp, temple, unbuilt } from './staged';
 import { StrapView } from './strap';
 import { street } from './street';
 import { FALLS, FIRE, SMOKE, WATER, YARD, yard } from './yard';
@@ -65,7 +65,7 @@ class Pipe implements Extra {
 /** him, with his strap, and all that is heard of it */
 class ShekBody {
   readonly body: FoeBody; readonly group = new THREE.Group(); readonly strap: StrapView; /** he has it in his hands: not while he sweeps, and not when it is folded */ holds = true; /** he sits already, and somebody else is drawn for him */ away = false;
-  constructor(private readonly fight: ShekFight, game: Game) { this.body = new FoeBody(fight.foe, 'npc', { ...BODY, holds: true }); this.strap = new StrapView(this.body.body, game.him); this.group.add(this.body.body.group, this.strap.group); }
+  constructor(private readonly fight: ShekFight, game: Game) { this.body = new FoeBody(fight.foe, 'npc', { ...BODY, holds: true }); this.strap = new StrapView(this.body.body, game.him); this.group.add(this.body.body.group, this.strap.group); void hisHead(this.body.body); }
   draw(dt: number, him: Vec): void { this.body.draw(dt, him, ''); this.body.body.group.visible = !this.away; this.strap.group.visible = this.holds; if (this.holds) this.strap.draw(dt, this.fight, 0); }
   end(): void { this.strap.end(); }
 }
@@ -106,5 +106,5 @@ const M8 = [
 ] as const satisfies readonly Listed[];
 export const mission: Mission = {
   id: 'm8', beats: M8, starts: { carry, flowers: unbuilt('The white flowers.'), sit: unbuilt('The last scene of the show.'), hats, temple, shek, lamp }, places: { lane: { build: lane }, yard: { build: yard }, street: { build: street } }, scenes: { shek: 'entrance', lamp: null }, retry: { shek: 'again' }, armed: ['shek'], plain: ['carry', 'flowers', 'sit', 'hats', 'temple', 'shek', 'lamp'],
-  async opened(game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); /* (made and drawn before anybody sees the yard: made as he comes to it, he would stop the picture) */ if (game.id === 'yard') keeper(game).away(); },
+  async opened(game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); /* (made and drawn before anybody sees the yard: made as he comes to it, he would stop the picture) */ if (game.id === 'yard') { const k = keeper(game); k.away(); await k.head; } },
 };

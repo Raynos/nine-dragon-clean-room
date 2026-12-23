@@ -7,7 +7,8 @@ import { angDiff } from '../../core/rng';
 import { SHEK as BODY } from '../../foes/bosses/shek-body';
 import { says } from '../cabin';
 import { flat, once, shot } from '../m2/talks';
-import { Standing } from '../standing';
+import { headed, Standing } from '../standing';
+import type { Hero } from '../../hero/hero';
 import type { ShekFight } from './shek';
 import { YARD } from './yard';
 
@@ -25,12 +26,14 @@ export function broom(): THREE.Group {
 /** against the end of the trough, its twigs on the stones */
 export function leans(b: THREE.Group): void { b.position.set(STANDS.broom.x - 0.12, 1.12, STANDS.broom.z - 0.62); b.rotation.set(Math.PI + 0.12, 0, 0.2); }
 
+/** his own head: shaved, the nose once broken (src/faces, `shek`). Not in a test, where there are no pictures */
+export const hisHead = (body: Hero): Promise<void> => (typeof document === 'undefined' ? Promise.resolve() : headed(body, 'shek'));
 /** he himself outside the fight, with his broom */
 export const keeper = once((game: Game) => {
-  const at = STANDS.sweeps, s = new Standing(game.scene, BODY, { ...at, facing: 0 }, { parts: { fittings: BODY.fittings } as never }), b = broom(); game.extras.add(s); game.light.edge?.on(s.body.group);
+  const at = STANDS.sweeps, s = new Standing(game.scene, BODY, { ...at, facing: 0 }, { parts: { fittings: BODY.fittings } as never }), b = broom(), head = hisHead(s.body); game.extras.add(s); game.light.edge?.on(s.body.group);
   const away = (): void => { b.removeFromParent(); s.hide(true); };
   return {
-    s, away,
+    s, away, /** his head is on */ head,
     sweeps(): void { s.hide(false); s.st.mode = 'move'; s.st.stance = 'shek_sweeps' as never; s.put(at.x, at.z, 0); s.pos.y = 0; b.position.set(0, 0, 0); b.rotation.set(0, 0, 0); s.body.sockets.gripR.add(b); },
     /** `folds`: what lies on his knees */
     sits(folds?: THREE.Object3D): void { s.hide(false); if (folds) { folds.position.set(0, 0.04, 0.05); s.body.sockets.gripL.add(folds); } s.st.stance = null; s.st.mode = 'sit'; s.st.seat = 0.62; s.put(STANDS.sits.x, STANDS.sits.z - 0.25, 0.12); leans(b); game.scene.add(b); },
