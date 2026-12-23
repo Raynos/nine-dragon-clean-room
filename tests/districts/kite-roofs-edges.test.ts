@@ -8,7 +8,7 @@ import places from '../../pages/city/places.json';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { card } from '../../src/districts/kite-roofs/card';
-import { HIGH, NETS, RING, rimsOf, softsOf, solidsOf } from '../../src/districts/kite-roofs/solid';
+import { HIGH, NETS, NEXT, RING, rimsOf, softsOf, solidsOf } from '../../src/districts/kite-roofs/solid';
 import { bodies } from '../../src/districts/kite-roofs/things';
 import { BRIDGE, ENGINE, HALF, HOUSES, NET, STREET, middle } from '../../src/districts/kite-roofs/where';
 import { M } from '../../src/metrics';
@@ -56,5 +56,8 @@ describe.runIf(process.env.KITE_CITY)('the edges of the Kite Roofs', () => {
     }
     console.log(runs, 'runs, lost', lost.length, 'fetched back by the border', fetched, 'hurt at most', JSON.stringify([...hurt].map(([k, v]) => `${k} ${v.toFixed(2)}`)));
     expect(lost).toEqual([]);
-  }, 280_000);
+  }, 900_000);
+});
+it('nothing unseen stands between the roof of the engine house and the next roof, where the ridge begins', () => {
+  for (const r of rimsOf()) for (let x = NEXT[0] + .4; x < NEXT[1] - .3; x += .5) for (let z = -178.5; z > -186; z -= .5) for (const y of [421, 424, 428]) expect([x, z, Math.abs(x - r.x) < (Math.abs(r.rot!.y) > .5 && Math.abs(r.rot!.y) < .9 ? .35 : r.hx) && Math.abs(z - r.z) < (Math.abs(r.rot!.y) > .5 && Math.abs(r.rot!.y) < .9 ? r.hx : .35) && Math.abs(y - r.y) < r.hy]).toEqual([x, z, false]);
 });

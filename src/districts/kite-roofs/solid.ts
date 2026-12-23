@@ -18,11 +18,12 @@ export const PLANKS = [{ x0: 182.7, x1: 185.1, y: 404.22, z: -152.6 }, { x0: 184
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => ({ tone: 'wall', x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
 /** the same nets as what catches him: they take any fall */
 export const softsOf = (): Soft[] => [...NETS.map((n) => [n, NET] as const), ...RING.map((n) => [n, HIGH] as const)].map(([{ x0, x1, z0, z1 }, y], i) => ({ ...box(x0, x1, y - .12, y, z0, z1), id: `kite-net-${i}`, kind: 'net' }));
-/** The net round the engine house, just under its roof: from up there it is further down than anybody's legs bear. So far out from the roof's edge it reaches */
-const WIDE = 3; export const HIGH = 418, AROUND = { x0: ENGINE.x - ENGINE.hx - WIDE, x1: ENGINE.x + ENGINE.hx + WIDE, z0: ENGINE.z - ENGINE.hz - WIDE, z1: ENGINE.z + ENGINE.hz + WIDE } as const;
+/** The net round the engine house, just under its roof: from up there it is further down than anybody's legs bear. So far out from the roof's edge it reaches. In the north
+ *  the roof of the next house adjoins, where the ridge begins: there it is open, but for the two corners beside that house (`NEXT`: from x to x) */
+const WIDE = 3; export const NEXT = [175.8, 183.8] as const, HIGH = 418, AROUND = { x0: ENGINE.x - ENGINE.hx - WIDE, x1: ENGINE.x + ENGINE.hx + WIDE, z0: ENGINE.z - ENGINE.hz - WIDE, z1: ENGINE.z + ENGINE.hz + WIDE } as const;
 export const RING = [
   { x0: AROUND.x0, x1: AROUND.x0 + WIDE + .1, z0: AROUND.z0, z1: AROUND.z1 }, { x0: AROUND.x1 - WIDE - .1, x1: AROUND.x1, z0: AROUND.z0, z1: AROUND.z1 },
-  { x0: AROUND.x0 + WIDE + .1, x1: AROUND.x1 - WIDE - .1, z0: AROUND.z0, z1: AROUND.z0 + WIDE + .1 }, { x0: AROUND.x0 + WIDE + .1, x1: AROUND.x1 - WIDE - .1, z0: AROUND.z1 - WIDE - .1, z1: AROUND.z1 },
+  { x0: AROUND.x0 + WIDE + .1, x1: AROUND.x1 - WIDE - .1, z0: AROUND.z1 - WIDE - .1, z1: AROUND.z1 },
 ] as const;
 /** The street's south end stands over the drop, with a rope across it: from its west side to where the gardens' road goes on */
 export const END = { x0: 174.75, x1: 196.5, z: -98.25 } as const;
@@ -34,7 +35,8 @@ const UNDER = STREET - .85, OVER = STREET + 9;
 export const rimsOf = (): Solid[] => [
   rim(161.7, -145.8, 65.2, NET - .1, OVER, 270), rim(164.2, -178.3, 5.2, NET - .1, OVER, 180), rim(165.5, -113.3, 7.8, NET - .1, UNDER, 0), rim(169.3, -123.2, 20, NET - .1, UNDER, 90), rim(168.4, -139.9, 2.2, NET - .1, UNDER, 180),
   rim((END.x0 + END.x1) / 2, END.z, END.x1 - END.x0 + .1, STREET - .3, STREET + 18, 0), rim(END.x0, -100.7, 5, STREET - .3, OVER, 270),
-  ...([[AROUND.x0 + .1, ENGINE.z, 270], [AROUND.x1 - .1, ENGINE.z, 90], [ENGINE.x, AROUND.z0 + .1, 180], [ENGINE.x, AROUND.z1 - .1, 0]] as const).map(([x, z, out]) => rim(x, z, out % 180 ? AROUND.z1 - AROUND.z0 : AROUND.x1 - AROUND.x0, HIGH - .1, HIGH + 13, out)),
+  ...([[AROUND.x0 + .1, ENGINE.z, 270], [AROUND.x1 - .1, ENGINE.z, 90], [ENGINE.x, AROUND.z1 - .1, 0]] as const).map(([x, z, out]) => rim(x, z, out ? AROUND.z1 - AROUND.z0 : AROUND.x1 - AROUND.x0, HIGH - .1, HIGH + 13, out)),
+  ...([[AROUND.x0, NEXT[0]], [NEXT[1], AROUND.x1]] as const).map(([a, b]) => rim((a + b) / 2, AROUND.z0 + .1, b - a, HIGH - .1, HIGH + 13, 180)),
 ];
 export const solidsOf = (): Solid[] => [
   ...PLANKS.map((p) => box(p.x0, p.x1, p.y - .08, p.y, p.z - .52, p.z + .52)),
