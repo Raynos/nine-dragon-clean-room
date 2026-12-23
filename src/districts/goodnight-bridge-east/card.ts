@@ -22,4 +22,5 @@ export const card: Card = {
   // two bare beams over the street. (Measured by half their diagonal: with tighter boxes they are unseen and still solid)
   gone: [{ min: { x: 41.5, y: 344.2, z: -65.6 }, max: { x: 51, y: 345.2, z: -56.1 } }, { min: { x: 70.6, y: 347.2, z: -65.5 }, max: { x: 79.9, y: 348.2, z: -56.2 } }],
   spots: { rise: mark(37, 0, EAST), slot: mark((SLOT.x0 + SLOT.x1) / 2, 4, SQUARE), street: mark(84, 0, EAST) },
+  stops: {},
 };

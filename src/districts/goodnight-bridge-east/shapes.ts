@@ -35,7 +35,7 @@ export function byHand(b: Block): void {
   for (const [q, up] of ROWS) b.at([ROW_X, DECK, MID + q], 0, () => { s.box([-LONG, up - .05, -.15], [LONG, up, .15], PLANK, { bevel: .01 }); for (const e of [-1, 1]) s.box([e * (LONG - .3) - .2, 0, -.14], [e * (LONG - .3) + .2, up - .05, .14], OCHRE, { bevel: .015 }); s.box([-.7, up, -.16], [-.25, up + .035, .16], CLOTH, { bevel: .012 }); });
   s.lamp({ at: [SLOT.x1 - .5, DECK + 2.4, MID + 4.2], colour: [1, .66, .34], power: 22, reach: 6, kind: 'lamp' });
   // the light on the step
-  s.lamp({ at: [STEP.x + 1.6, DECK + 2.9, MID + STEP.q + 1.7], colour: [1, .8, .52], power: 70, reach: 9, kind: 'lamp' });
+  s.lamp({ at: [STEP.x + 1.6, DECK + 2.9, MID + STEP.q + 1.7], colour: [1, .8, .52], power: 105, reach: 10, kind: 'lamp' });
   for (const [q, up, seed] of [[-4.4, 6.3, 21], [-6.2, 7.6, 27]] as const) b.draw('line', [NOOK.x0 + .1, DECK + up, MID + q], 0, { seed, to: [NOOK.x1 - NOOK.x0 - .2, .15, 0] });
   const cord = cords(s); for (const [a, c, y] of [[36, 38, 5.6], [47.5, 45.4, 5.4], [55.6, 57.8, 5.5], [74, 76.4, 5.6], [87, 84.6, 5.4], [98, 100, 5.4]] as const) cord([a, DECK + y, MID + 3.1], [c, DECK + y, MID - 3.1], 4, .6, 2);
 }
@@ -46,5 +46,5 @@ export const solidsOf = (): Flat[] => [
   ...ROWS.map(([q, up]) => ({ x: ROW_X, y: DECK + up / 2, z: MID + q, hx: LONG, hy: up / 2, hz: .15 })),
 ];
 export const edges = (): Edge[] => overRails(RAILS, []);
-const solid = ({ yaw = 0, ...q }: Flat): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
+export const solid = ({ yaw = 0, ...q }: Flat): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
 export const shapes: Shapes = () => { const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); plates(look.wet, FROM, TO); return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hx * q.hz > .2 && q.hy > .2).map((q) => ({ ...q, yaw: q.yaw ?? 0 }))], ground: { solids: [...own.map(solid), ...edges().map(solid)] } }; };

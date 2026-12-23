@@ -4,6 +4,7 @@ import type { Block } from '../../look/kit/block';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { turned } from '../../look/things/make';
 import { cloudPine } from '../cloud-gardens/plants';
+import { bridgeEnd } from '../goodnight-bridge-end/open';
 import { kiteStair } from '../kite-stair/open';
 import { COURT, Y, east } from './plan';
 import { ALABASTER, BAND, BRONZE, COVE, PALE, WALL, WARM, dense } from './stone';
@@ -13,8 +14,8 @@ const { x1, z0, z1, pine: [px, pz], ring, gap } = COURT, FROM = 137.4;
 export const WALLS: readonly (readonly [number, number, number, number])[] = [[FROM, z0 - .22, x1, z0 - .22], [x1, z0, x1, gap[0]], [x1, gap[1], x1, z1 + .3], [140.6, z1 + .3, x1, z1 + .3]];
 /** the two posts where the road goes on, and two at the gap */
 export const POSTS: readonly (readonly [x: number, z: number, high: number])[] = [[132.95, z1 - .2, 2.7], [140.2, z1 + .3, 2.7], [x1, gap[0], 1.7], [x1, gap[1], 1.7]];
-/** Gates of bronze, shut: where the road leaves the rich behind, and, as long as the stair behind it is shut, before the stair that everybody else uses. From post to post, x and z, and how high */
-export const GATES: readonly (readonly [x0: number, z0: number, x1: number, z1: number, high: number])[] = [[133.22, z1 - .06, 139.93, z1 + .16, 2.15], ...(kiteStair() ? [] : [[x1 - .06, gap[0] + .27, x1 + .06, gap[1] - .27, 1.6] as const])];
+/** Gates of bronze, each only as long as what lies behind it is shut: where the road leaves the rich behind, and before the stair that everybody else uses. From post to post, x and z, and how high */
+export const GATES: readonly (readonly [x0: number, z0: number, x1: number, z1: number, high: number])[] = [...(bridgeEnd() ? [] : [[133.22, z1 - .06, 139.93, z1 + .16, 2.15] as const]), ...(kiteStair() ? [] : [[x1 - .06, gap[0] + .27, x1 + .06, gap[1] - .27, 1.6] as const])];
 
 /** Behind the gate to the lifts: the sill over to the stair that climbs the cliff to the Kite Roofs, whose lowest landing begins at x 156.4. A low wall on each side of it, with a rail */
 export const SILL = { x0: x1 - .2, x1: 156.6, z0: gap[0], z1: gap[1], high: 1.05 } as const;

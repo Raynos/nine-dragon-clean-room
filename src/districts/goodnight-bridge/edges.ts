@@ -1,9 +1,10 @@
 // Where a jump ends on Goodnight Bridge. A leap over the railing into the net is meant; past the net it is 88 m down to the square. So the unseen edge (core/physics.ts,
 // `edge`) stands over the net's outer rim, and over the railing itself only where no net hangs: over the giant screen and beside the way to the White Wards.
 // It holds him on foot. With the rope or the umbrella he gets through, and from outside he always comes in.
-// And what shuts the hall in the east until the homes there are built: the show's painted flats, put away side by side between the last frame's fins.
+// And what shuts the hall in the east as long as the street behind it is shut: the show's painted flats, put away side by side between the last frame's fins.
 import type { Block } from '../../look/kit/block';
 import { p, plain } from '../../look/things/make';
+import { bridgeEast } from '../goodnight-bridge-east/open';
 import { flat } from './stair';
 import { COVERED, DECK, FIN, FRAMES, MID, NET, NETS, RAILS, RAIL_HIGH, WARDS, type Rail } from './where';
 
@@ -26,12 +27,12 @@ export function edges(): Edge[] {
   ];
 }
 /** where the flats stand, off the middle line: between the last frame's fins, and on the walks outside them */
-const FLATS = [[-9.75, -8.2], [-3.86, -1.3], [-1.26, 1.28], [1.32, 3.86], [8.2, 9.75]] as const, X = FRAMES.at(-1)! - .1, TALL = FIN.beam - DECK - .06;
+const FLATS: readonly (readonly [number, number])[] = [[-9.75, -8.2], ...(bridgeEast() ? [] : [[-3.86, -1.3], [-1.26, 1.28], [1.32, 3.86]] as const), [8.2, 9.75]], X = FRAMES.at(-1)! - .1, TALL = FIN.beam - DECK - .06;
 export const EASTERN = FLATS.map(([q0, q1], i) => ({ x: X - (i % 2) * .07, q0, q1, high: TALL }));
 export function flatsAway(b: Block): void {
   EASTERN.forEach(({ x, q0, q1, high }, i) => { b.at([x, DECK, MID + q0], -90, () => { flat(b.walls, 0, q1 - q0, high, 60 + i * 5); }); });
   // a rail across them, so that the wind does not take them, and a work lamp on it
-  b.walls.box([X - .22, DECK + 2.62, MID - 3.88], [X - .15, DECK + 2.76, MID + 3.88], p('wood-planks', [1.1, .8, .5], { grime: .6 }), { bevel: .01 });
+  if (!bridgeEast()) b.walls.box([X - .22, DECK + 2.62, MID - 3.88], [X - .15, DECK + 2.76, MID + 3.88], p('wood-planks', [1.1, .8, .5], { grime: .6 }), { bevel: .01 });
   b.walls.box([X - .5, DECK + 4.5, MID - .16], [X - .24, DECK + 4.68, MID + .16], plain([1, .76, .42], { glow: .85 }), { bevel: .05 }); b.walls.lamp({ at: [X - .8, DECK + 4.3, MID], colour: [1, .74, .44], power: 80, reach: 10, kind: 'lamp' });
 }
-export const flatStops = (): Omit<Edge, 'edge'>[] => [[-9.75, -8.2], [-3.9, 3.9], [8.2, 9.75]].map(([a, b]) => ({ x: X, y: DECK + TALL / 2, z: MID + (a! + b!) / 2, hx: .16, hy: TALL / 2, hz: (b! - a!) / 2 }));
+export const flatStops = (): Omit<Edge, 'edge'>[] => [[-9.75, -8.2], ...(bridgeEast() ? [] : [[-3.9, 3.9]]), [8.2, 9.75]].map(([a, b]) => ({ x: X, y: DECK + TALL / 2, z: MID + (a! + b!) / 2, hx: .16, hy: TALL / 2, hz: (b! - a!) / 2 }));

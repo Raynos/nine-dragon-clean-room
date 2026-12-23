@@ -6,6 +6,7 @@ import { overWay } from '../../look/street/over-way';
 import { settledBy } from '../../zone/city/district';
 import type { Shapes } from '../../zone/city/shapes';
 import { cradles, cradleSolids } from './cradles';
+import { bridgeEnd } from '../goodnight-bridge-end/open';
 import { kiteStair } from '../kite-stair/open';
 import { GATES, POSTS, SILL, WALLS, court, courtFloor } from './court';
 import { lane, laneFloor } from './lane';
@@ -68,7 +69,7 @@ export function solidsOf(): Flat[] {
   ];
 }
 /** Where the dressed road ends he could leap over gate, hedge or railing, and the city would set him back: so nothing one sees goes on upwards there, for him alone */
-export const UNSEEN: readonly Flat[] = [span(132.2, Y, COURT.z1 + .3, COURT.x1 + .3, Y + 9, COURT.z1 + .4), ...(kiteStair() ? [[COURT.z0 - .5, COURT.gap[0] + .27], [COURT.gap[1] - .27, COURT.z1 + .4]] as const : [[COURT.z0 - .5, COURT.z1 + .4]] as const).map(([a, b]) => span(COURT.x1, Y, a, COURT.x1 + .1, Y + 9, b)), span(130.4, Y, ROAD.from - .1, 139.6, Y + 9, ROAD.from)];
+export const UNSEEN: readonly Flat[] = [span(bridgeEnd() ? 140.2 : 132.2, Y, COURT.z1 + .3, COURT.x1 + .3, Y + 9, COURT.z1 + .4), ...(kiteStair() ? [[COURT.z0 - .5, COURT.gap[0] + .27], [COURT.gap[1] - .27, COURT.z1 + .4]] as const : [[COURT.z0 - .5, COURT.z1 + .4]] as const).map(([a, b]) => span(COURT.x1, Y, a, COURT.x1 + .1, Y + 9, b)), span(130.4, Y, ROAD.from - .1, 139.6, Y + 9, ROAD.from)];
 /** Over every railing at the drop, and over the hedge: what holds him, and him alone, when he leaps at it at a run (`edge`, src/core/physics.ts). It lets him back in from outside.
  *  tools/zone/rails.mjs lays none on the road: there the city's slab goes on for a foot behind the railing, and it takes that for no drop */
 export const edges = (): Solid[] => [...railRuns().map((r) => ({ ...r, more: .1, inside: (z: number) => [edge(z) + 4, z] as const })), ...TERRACE_RUNS.map((r, i) => ({ ...r, more: [2, 6].includes(i) ? .3 : .1, inside: () => onTerrace([2, 6].includes(i) ? 7.4 : 4.6, 0) })), /* (and both sides of the sill to the cliff's stair) */ ...[SILL.z0 - .12, SILL.z1 + .12].map((z) => ({ at: [COURT.x1, Y, z] as const, turn: 0, long: SILL.x1 - COURT.x1, more: 0, inside: () => [155.7, -105] as const }))].map(({ at: [x, foot, z], turn, long, more, inside }): Solid => {

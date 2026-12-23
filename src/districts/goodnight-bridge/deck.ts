@@ -14,10 +14,12 @@ export const fromBelow = (x: number): number => Math.max(.16, 1 - Math.max(0, Ma
 
 /** the plates, into the street's wet floor */
 /** under the hall's own lamps the same light went nearly white on both sides of a fight, so in there it is a third of that out in the gap */
-const inHall = (x: number): boolean => x > FRAMES[0]! && x < TO + .4, dim = (x: number): number => (inHall(x) ? .32 : x > TO ? Math.max(.08, .34 - (x - TO) / 110) : 1);
+/** east of the hall the screen falls behind: none of its light is left 60 m on */
+const far = (x: number): number => Math.max(0, 1 - Math.max(0, x - TO) / 60);
+const inHall = (x: number): boolean => x > FRAMES[0]! && x < TO + .4, dim = (x: number): number => (inHall(x) ? .32 : x > TO ? .34 * far(x) : 1);
 /** the deck's paint beside a grating, for its three rows of points, from blue to the deck's own grey. What glows there glows in this colour, so in the hall it is
  *  as blue but darker: its lamps light the paint as well, and a pale blue went white under them */
-const paint = (x: number, row: number): [number, number, number] => { const k = [1, .5, 0][row]!, to = x > FRAMES[0]! ? [.05, .2, .32] : [.2, .64, .94]; return [.5, .52, .52].map((own, i) => own + (to[i]! - own) * k) as [number, number, number]; };
+const paint = (x: number, row: number): [number, number, number] => { const k = [1, .5, 0][row]! * far(x), to = x > FRAMES[0]! ? [.05, .2, .32] : [.2, .64, .94]; return [.5, .52, .52].map((own, i) => own + (to[i]! - own) * k) as [number, number, number]; };
 /** (the east lays its own part of it: ../goodnight-bridge-east) */
 export function plates(wet: Shape, from = DRAWN, to = TO + .4): void {
   const r = dice(907), step = 2.8, n = Math.round((to - from) / step), long = (to - from) / n;
@@ -30,7 +32,7 @@ export function plates(wet: Shape, from = DRAWN, to = TO + .4): void {
       const k = .82 + r() * .32, worn = Math.abs(q0 + q1) < .5; flat(a + .012, b - .012, q0, q1, .014, { ...PLATE, tint: [.5 * k * (worn ? 1.25 : 1), .52 * k * (worn ? 1.2 : 1), .52 * k * (worn ? 1.12 : 1)], wet: worn ? .85 : .4 + r() * .3, grime: worn ? .35 : .75 });
     }
     // the hollow under the strips: dark, with the show's blue in it
-    for (const q of GRATES) flat(a, b, q - .36, q + .36, .01, { scan: 'plain', tint: a > TO ? [.03, .14, .2] : [.06, .27, .38], glow: (.22 + .34 * fromBelow((a + b) / 2)) * dim((a + b) / 2) });
+    for (const q of GRATES) flat(a, b, q - .36, q + .36, .01, { scan: 'plain', tint: a > TO ? [.02 + .01 * far(a), .025 + .115 * far(a), .03 + .17 * far(a)] : [.06, .27, .38], glow: (.22 + .34 * fromBelow((a + b) / 2)) * dim((a + b) / 2) });
   }
   // the light that comes up through them lies on the plates to each side, and fades within 1.1 m
   for (const q of GRATES) for (const k of [-1, 1]) for (let x = from; x < to - .4; x += 2.4) {
@@ -49,7 +51,7 @@ export function bars(s: Shape, from = DRAWN, to = TO + .4, blue: readonly (reado
 const STEPS = 4;
 const LEAN = .16;
 /** One length of railing: posts that lean out over the drop, a worn wooden grip, four ropes of wire. Its own foot is at 0, +z is outward */
-function rail(s: Shape, long: number, seed: number): void {
+export function rail(s: Shape, long: number, seed: number): void {
   const r = dice(seed), n = Math.max(1, Math.round(long / 2.1)), H = RAIL_HIGH, out = (y: number): number => y * LEAN;
   s.box([-long / 2, 0, -.1], [long / 2, .14, .1], KERB, { bevel: .02, skip: 'y' });
   for (let i = 0; i <= n; i++) { const x = -long / 2 + .04 + (long - .08) * i / n; s.box([x - .09, .1, -.09], [x + .09, .22, .09], GREEN, { bevel: .015 }); s.tube([[x, .1, 0], [x, H - .02, out(H)]], .036, GREEN, 8, true); s.tube([[x, .16, .02], [x, -.34, .19]], .03, GREEN, 6); }

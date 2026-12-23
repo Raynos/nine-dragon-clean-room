@@ -20,7 +20,7 @@ export const card: Card = {
   box: { min: { x: DRAWN - .4, y: 300, z: COVERED.z0 }, max: { x: 56, y: 392, z: -46 } },
   walk: [{ min: { x: DRAWN + .5, y: DECK - 2, z: MID - NET.out - .3 }, max: { x: TO + .4, y: 362, z: MID + NET.out + .3 } }, { min: { x: COVERED.x0, y: DECK - 1, z: -109.2 }, max: { x: COVERED.x1, y: DECK + 3.4, z: -70 } }],
   ways: [
-    // past the plain gate house, and past the painted flats, the bridge is bare: no folder has these names
+    // past the plain gate house the bridge is bare: no folder has that name. In the east, past the painted flats, it goes on
     { ...mark(DRAWN + .8, 0, WEST), wide: 6.7, high: 6.4, to: 'goodnight-bridge-west' }, { ...mark(TO + .1, 0, EAST), wide: 20, high: 5.2, over: 8, to: 'goodnight-bridge-east' },
     { ...mark(-3.7, -109 - MID, WARD), wide: 6, high: 3.6, to: 'white-wards' },
   ],
