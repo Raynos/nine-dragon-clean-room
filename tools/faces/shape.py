@@ -475,6 +475,8 @@ def warp(person, sheet, body, out):
         before, P = P, brow(P, H.T, *person['forehead'], person['profile'][1])
     if 'burnt' in person:
         P = burnt(P, H.T, *person['burnt'])
+    if person.get('lids'):
+        P, eyes = lids_home(P, eyes, H.radius, H.slit(P, eyes))
     keep = {'pos': P, 'pos_before': before if 'forehead' in person else P, 'tri': H.T, 'uv': H.U, 'eyes': eyes, 'radius': H.radius, 'origin': H.O, 'cams': C.v, 'scale': C.v[0],
             'pin_tri': t.pins[0], 'pin_bary': t.pins[1], 'sheet_front': t.got['front'], 'sheet_quarter': t.got['quarter'],
             'raw_front': t.raw['front'], 'raw_quarter': t.raw['quarter'],
@@ -526,6 +528,31 @@ def burnt(P, T, side, deep, top=0):
     print(f'burnt ear: {(dent > .2).sum()} points, {np.linalg.norm(step, axis=1).max():.1f} mm at most')
     P = P + step[w]
     return burnt(P, T, side, top, -1) if top > 0 else P
+
+
+def lids_home(P, eyes, radius, slits):
+    """Lids that stand too far before their eyeballs go back onto them, and the eyeballs come forward to the outer corners.
+
+    Where only the front view was painted well the inner corner of a small face can end as far ahead as the bridge of the nose: then the red
+    inside of the lids shows from the side, and the game, which puts a head on by its eyes, sets the whole head too far ahead over the collar."""
+    q = np.concatenate([(P[t] * b[..., None]).sum(1) for t, b in slits])
+    eyes = np.array(eyes, float)
+    own = np.argmin(np.linalg.norm(q[:, None] - eyes[None], axis=2), 1)
+    side = np.abs(q[:, 0])
+    u = (side - side.min()) / (side.max() - side.min())  # 0 at the nose, 1 at the temple
+    want = radius + np.interp(u, [0, .15, .5, .85, 1], [4.6, 4.2, 3.4, 2, 1.5])
+    outer, ahead = u > .82, 0.
+    while ahead < 12 and np.linalg.norm(q[outer] - eyes[own[outer]] - [0, 0, ahead], axis=1).mean() > want[outer].mean():
+        ahead += .1
+    eyes = eyes + [0, 0, ahead]
+    d = q - eyes[own]
+    go = (np.sqrt((want ** 2 - d[:, 0] ** 2 - d[:, 1] ** 2).clip(1)) - d[:, 2]).clip(-10, 0)
+    far = np.min(np.linalg.norm(P[:, None] - q[None, ::3], axis=2), 1)
+    calm = np.unique(np.round(P[(far > 12) & (far < 45) & (P[:, 2] > -40)] / 5), axis=0) * 5
+    f = Rbf(np.concatenate([q, calm]), np.concatenate([go, np.zeros(len(calm))])[:, None], core=3., ease=1.5)
+    near = np.clip((26 - far) / 10, 0, 1)
+    print(f'lids home: eyes {ahead:.1f} mm forward, lids {-go.min():.1f} mm back at most, {-go.mean():.1f} on average')
+    return P + np.stack([far * 0, far * 0, f(P)[:, 0].clip(-10, 2) * near], 1), eyes
 
 
 def brow(P, T, low, high, profile):

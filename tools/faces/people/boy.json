@@ -81,7 +81,7 @@
   "beard": 0,
   "lash": 4.0
  },
- "neck": 54,
+ "neck": 46,
  "ease": 14.0,
  "nearer": {
   "top": 5,
@@ -92,5 +92,6 @@
  "mirror": true,
  "cards": true,
  "hair_seed": 71,
- "hair_crop": 0.75
+ "hair_crop": 0.75,
+ "lids": true
 }
