@@ -144,6 +144,13 @@ describe('One More Cut', () => {
     let said: unknown = null; await plays({}, { at: 'well', until: 'corridor', secs: 60, enough: () => said !== null, each: (g, id, p) => { const q = p as Playing & { prompt?: { press: string; text: string } | null; todo?: { text: string } | null }; if (q.todo?.text !== 'Drop to the corridor') return; const { st } = g.hero; Object.defineProperty(g.hero, 'st', { value: 'hang', configurable: true, writable: true }); const { prompt } = q; Object.defineProperty(g.hero, 'st', { value: st, configurable: true, writable: true }); said = prompt; void id; } });
     expect(said).toEqual({ press: 'dodge', text: 'Let go' });
   });
+  it('a blow close to a boarded door goes against the boards, though he looks away from it', { timeout: 100_000 }, async () => {
+    let open = 0, away = 0; await plays({}, { at: 'corridor', until: 'one-stair', secs: 60, enough: () => open > 0, each: (g, id, p) => {
+      const { todo } = p as Playing & { todo?: { text: string; at?: Vec } | null }, h = Fall.of(g as unknown as Game, id as 'corridor', false).house, { pos } = g.hero; open = h.jams.filter((j) => j.section === 'hall' && j.open).length;
+      if (todo?.text === 'Cut the boards off the door' && Math.hypot(todo.at!.x - pos.x, todo.at!.z - pos.z) < 2.2) { g.hero.facing = Math.atan2(pos.x - todo.at!.x, pos.z - todo.at!.z); away++; }
+    } });
+    expect(away).toBeGreaterThan(0); expect(open).toBe(1);
+  });
   it('in the theatre the goal counts the seconds and the blows, and the black says which of them it was', { timeout: 60_000 }, async () => {
     // (whoever stands on the aisle is hit three times; whoever nothing hits runs out of time)
     for (const [spared, says] of [[false, 'The seats hit him three times'], [true, 'The bar gave way']] as const) {

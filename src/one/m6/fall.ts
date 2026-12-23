@@ -92,6 +92,11 @@ export class Fall implements Extra {
     const { game, house: { part } } = this, { hero } = game, p = hero.pos; if (!later(part, 'seam') || part === 'out' || !hero.grounded || p.y < 15.5 || p.z < 23.5) { this.lid = 0; return; }
     if ((this.lid += M.tick) < 0.4) return; this.lid = 0; const { stop } = this.house as unknown as Inside; game.sound('land_heavy'); game.put({ at: part === 'seam' || part === 'quiet' ? { x: 11.1, y: 13.1, z: 25 } : { ...stop }, facing: 0 });
   }
+  /** A blow struck close to a boarded door goes against its boards, wherever he looked: a player cut the air beside one for 83 seconds, and nothing told him that he stood turned away. Not while a guard is at him */
+  private strikes(): void {
+    const { house: { part }, game: { hero, fight } } = this, a = fight.fighter.act; if (!a || /* (it counts on the first tick after its wind-up) */ a.t > a.move.wind + 0.05 || (part !== 'doors' && part !== 'table')) return; const at = this.first?.at, p = hero.pos;
+    if (!at || (part === 'table' && !this.house.tabled) || Math.hypot(at.x - p.x, at.z - p.z) > 2.3 || Math.abs(at.y - p.y) > 1.2 || fight.foes.some((f) => f.alive && !f.yielded && Math.hypot(f.pos.x - p.x, f.pos.z - p.z) < 3)) return; hero.facing = Math.atan2(at.x - p.x, at.z - p.z);
+  }
   /** Where the orange lamp stands ("Follow the orange! Light the door."): it used to stand on the floor that was still shut. Beside the thing, and never in his way to it */
   get lamp(): Vec {
     const { house: h } = this, own = h as unknown as Inside, { first } = this, flat = h.apart.section('flat'); if (h.part === 'fight' || (h.part === 'table' && !h.tabled)) return flat.world({ x: 5.7, y: 0, z: 0 });
@@ -110,7 +115,7 @@ export class Fall implements Extra {
   get why(): string | null { const { house: h } = this; return h.ended === 'failed' && h.part === 'table' && !h.tabled ? 'The table slid over the edge' : null; }
   /** once a tick, by the beat that is on, after the fight's own */
   play(): 'on' | 'lost' {
-    const { house: h, game, tally } = this; this.catches(); this.shocks(() => h.tick(game.hand)); this.through(); this.rid(); this.shouts();
+    const { house: h, game, tally } = this; this.catches(); this.strikes(); this.shocks(() => h.tick(game.hand)); this.through(); this.rid(); this.shouts();
     if (h.part !== this.was) { this.heard(h.part); this.was = h.part; }
     if (tally.tick(Tally.goal(h, tally.stair), M.tick)) game.sound('table_tap');
     return h.ended === 'failed' ? 'lost' : 'on';
