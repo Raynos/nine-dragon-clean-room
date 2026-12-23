@@ -37,6 +37,11 @@ test('the west: every home as wide as the city built it, the yard open from the 
   for (let q = -1; q > -9.3; q -= .2) expect(clear(-85.2, DECK, MID + q), `yard, ${q.toFixed(1)}`).toBeGreaterThan(.45); expect(YARD.x1 - YARD.x0).toBeGreaterThan(10);
   for (const [x, q] of [ROOFWAY.from, ROOFWAY.to]) { const h = WESTERN.find((w) => w.side === Math.sign(q) && x > w.x0 + .6 && x < w.x1 - .6)!; expect(h, `${x}`).toBeTruthy(); expect(Math.abs(q)).toBeGreaterThan(h.from); expect(ROOFWAY.up - h.top).toBeLessThan(.3); }
 });
+test('what the card takes out of the city is really out, and not only unseen: the yard\'s house, the beam over the street, the low house at the gap', () => {
+  // (as src/zone/city/undress.ts measures them: round, by half the diagonal. Pieces 19489, 30672 and 19471 of 878defec: their middle and their size)
+  for (const [x, y, z, wide, high, deep] of [[-85.95, 341, -67.4, 9.75, 6.5, 6.3], [-79.63, 344.67, -61, 8.57, .8, 2.2], [-53.45, 341, -54.6, 9.75, 6.5, 6.3]] as const) { const r = Math.hypot(wide, deep) / 2;
+    expect(card.gone!.some(({ min, max }) => x - r > min.x && x + r < max.x && z - r > min.z && z + r < max.z && y - high / 2 > min.y && y + high / 2 < max.y), `${x}`).toBe(true); }
+});
 test('the plan has no faults', () => { expect(faults(PLAN)).toEqual([]); });
 test('nobody walks off the deck: at every edge a house, a railing, the way to the White Wards, or an opening with the net under it', () => {
   for (const side of [-1, 1] as const) for (let x = DRAWN + .7; x <= TO - .4; x += .1) {

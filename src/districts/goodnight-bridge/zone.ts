@@ -16,11 +16,11 @@ const at = (x: number, q: number, up = .05): { x: number; y: number; z: number }
 /** he comes from the west, so that is where they look */
 const man = (id: string, x: number, q: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(X + x, q), facing: -90 * RAD });
 const from = (f: Foe): boolean => f.den === BLADES;
-/** The net crew in the yard: the man with the long pole looks to the street, his back to the net. (His own body comes from the art side; until then he looks like any spear) */
+/** The net crew in the yard: the man with the long pole looks to the street, his back to the net. */
 const CREW = 'goodnight-bridge.crew', GUARDS = 'goodnight-bridge.guards', YX = (YARD.x0 + YARD.x1) / 2, YQ = -6.2;
-const NET_MAN = { ...OWN.spear!, elite: true, name: 'Net man', hp: OWN.spear!.hp * 4, dmg: 1.6 };
+const NET_MAN = { ...OWN.spear!, look: 'net-man', elite: true, name: 'Net man', hp: OWN.spear!.hp * 4, dmg: 1.6 }, HOOK = { ...OWN.hookman!, look: 'smocks' }, STRONG = { ...OWN.docker!, look: 'smocks' };
 const crew = (own: DenFoe['own'], x: number, q: number): DenFoe => ({ kind: 'cleaver_boy', own, at: at(YX + x, YQ + q), facing: 0 });
-/** the yard and the street before it. The city has a house where the yard is, so its felt floors end there: they keep to this ground */
+/** the yard and the street before it. They keep to this ground until the floors are felt without the city's house in the yard */
 const GROUND = { min: { x: YARD.x0, y: DECK - 1, z: MID - 9.8 }, max: { x: YARD.x1, y: DECK + 2.6, z: MID + 2.4 } };
 /** the guards' street: from here to the east, and back */
 const BEAT = { x: -77, q: .6, long: 15 } as const, guard = (id: string, x: number, q: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(BEAT.x + x, BEAT.q + q), facing: 90 * RAD });
@@ -31,8 +31,8 @@ export const zone: Ground = {
     [man('dashsword', -3, -1), man('spear', -.4, 1.4), man('spear', 2.6, -1.1)],
   ] },
   { id: CREW, name: 'Net crew', level: 20, respawn: 90, mark: at(YX, YQ), box: GROUND, roof: GROUND, bands: [
-    [crew(NET_MAN, 0, -.6), crew(OWN.hookman, -1.9, .9), crew(OWN.docker, 1.7, 1)],
-    [crew(NET_MAN, 0, -.6), crew(OWN.docker, -1.8, 1), crew(OWN.hookman, 1.8, .8)],
+    [crew(NET_MAN, 0, -.6), crew(HOOK, -1.9, .9), crew(STRONG, 1.7, 1)],
+    [crew(NET_MAN, 0, -.6), crew(STRONG, -1.8, 1), crew(HOOK, 1.8, .8)],
   ] },
   { id: GUARDS, name: 'Set guards', level: 19, hard: true, respawn: 90, mark: at(BEAT.x, BEAT.q), walks: { by: { x: BEAT.long, y: 0, z: 0 }, pace: 1.15, notices: 6 }, box: { min: { x: BEAT.x - 2.2, y: DECK - 1, z: MID - 3 }, max: { x: BEAT.x + BEAT.long + 2.2, y: DECK + 2.6, z: MID + 3 } }, bands: [[guard('baton', 0, 0), guard('marksman', -1.5, -1.3)]] }],
   jobs: [{ id: 'goodnight-bridge.props', name: 'Out of the prop store', text: 'Beat the hired blades under the studio', of: 3, counts: from, at: at(X, 0) },
