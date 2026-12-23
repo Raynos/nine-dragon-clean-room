@@ -34,6 +34,7 @@ export interface Attack {
   arc?: number;
   /** steps in this far as it lands */
   lunge?: number;
+  /** The step in ends where the two bodies touch. For whoever strikes in rows, or she walks through him. (For all of them it made Tsang harder, and on a phone hid them behind the hero) */ stops?: true;
   knock?: number;
   /** knocks the hero off their stroke for longer */
   heavy?: boolean;

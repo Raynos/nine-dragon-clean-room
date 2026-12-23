@@ -35,7 +35,7 @@ export const CHOW = {
   eases: [1, 0.72, 0.42], /** with her nephews home */ home: 0.75,
 } as const;
 const STUCK: Weak = { word: 'Stuck', line: 'Wide cuts stick in the bedposts here. Parry her first iron, and cut while she stands open.' }, CLOSE: Weak = { word: 'Too close', line: 'She is inside your sword. A heavy blow makes room again.' };
-const iron = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', does: 'parry', from: [0, 1.75], wind: 0.29, recover: 0.05, cd: 0.02, mul: 0.15, reach: 1.25, arc: 110, lunge: 0.35, knock: 0.3, lock: 0.06, ...o });
+const iron = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', does: 'parry', from: [0, 1.75], wind: 0.29, recover: 0.05, cd: 0.02, mul: 0.15, reach: 1.25, arc: 110, lunge: 0.35, stops: true, knock: 0.3, lock: 0.06, ...o });
 export const IRONS: Readonly<Record<'left' | 'right' | 'elbow' | 'drop', Attack>> = {
   left: iron('left', 'Iron from the left', { wind: CHOW.tick, mul: 0.24 }), right: iron('right', 'Iron from the right', { wind: CHOW.tick, mul: 0.2 }), elbow: iron('elbow', 'Elbows and irons', {}),
   drop: iron('drop', 'Out of the top bunk', { does: 'dodge', from: [0, 60], wind: CHOW.swings, recover: 0.2, mul: 0.75, reach: 1.45, arc: 360, lunge: 0, knock: 4, heavy: true, lock: 0.2 }),

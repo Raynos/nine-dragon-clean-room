@@ -806,8 +806,8 @@ export class Foe {
         }
       }
       if (a.strike === 'mark' && !this.sees()) return this.cancel('fight');
-      // the step in, inside what the telegraph drew
-      if (a.lunge && left > 0) { const pace = strideIn(a.lunge, left, a.wind); if (pace) this.push(Math.sin(this.facing) * pace, Math.cos(this.facing) * pace); }
+      // the step in, inside what the telegraph drew; with `stops` it ends where their bodies touch
+      if (a.lunge && left > 0 && !(a.stops && this.touches())) { const pace = strideIn(a.lunge, left, a.wind); if (pace) this.push(Math.sin(this.facing) * pace, Math.cos(this.facing) * pace); }
       if (left > 1e-6) return;
       tell.struck = true;
       f.emit({ type: 'strike', tell });
@@ -1189,6 +1189,11 @@ export class Foe {
     } else { if (!f.beatNow) this.hopped = false; v.x *= 0.75; v.z *= 0.75; }
   }
 
+  /** he stands right before this one, no further than their two bodies are wide */
+  private touches(): boolean {
+    const { pos } = this.fight.hero, dx = pos.x - this.pos.x, dz = pos.z - this.pos.z;
+    return Math.hypot(dx, dz) < this.kind.radius + M.bodyRadius + 0.12 && Math.abs(pos.y - this.pos.y) < 1.8 && dx * Math.sin(this.facing) + dz * Math.cos(this.facing) > 0;
+  }
   /** elbow room from the others and from the hero */
   private crowd(): void {
     const apart = (p: Vec, r: number, k: number) => {
