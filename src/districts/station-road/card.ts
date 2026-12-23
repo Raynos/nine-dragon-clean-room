@@ -9,13 +9,15 @@ const ROAD: Box = { min: { x: 138, y: 249.8, z: -49 }, max: { x: 216, y: 262.6, 
 /** the porters' stair behind the hall's back door, ten flights up to the platform; and that, with the track before it and the footbridge over the track (bridge.ts) */
 const STAIR: Box = { min: { x: 196.4, y: 251, z: 10.8 }, max: { x: 201.3, y: 283, z: 19 } }, PLATFORM: Box = { min: { x: 185.4, y: 277, z: -7.6 }, max: { x: 199.6, y: 289, z: 19 } };
 const LANDING: Box = { min: { x: 200.25, y: 251.2, z: 10.95 }, max: { x: 201.1, y: 252.75, z: 12.85 } };
+/** the city's railing along the platform's edge, with its posts: ours has a gap for the footbridge's stair (bridge.ts) */
+const RAIL: Box = { min: { x: 190.3, y: 279, z: 5.2 }, max: { x: 190.6, y: 280.3, z: 18.6 } };
 export const card: Card = {
   id: 'station-road', number: 24, name: 'Station Road', box: { min: { x: 138, y: 240, z: -52 }, max: { x: 216, y: 300, z: 64 } },
   // (the plain paving, for the street's own lies there, and the houses that towers.bin has dressed)
   covers: [{ min: { x: 130, y: 249.1, z: -56 }, max: { x: 204, y: 250.4, z: 66 } }, /* (and the hut and the tank on the roof under the railing: roof.ts) */ { min: { x: 167.9, y: 241.7, z: 30.9 }, max: { x: 177.4, y: 245.6, z: 43.6 } }, ...houses],
   // (a bicycle rack of the city that `covers` hides all but one bar of)
   // (and, with the railing itself, the low wall between the hall's landing and the tea counter: one steps down there, tea.ts)
-  unpainted: [{ min: { x: 172.2, y: 250.5, z: -34 }, max: { x: 173.2, y: 251.25, z: -33 } }, LANDING], gone: [LANDING],
+  unpainted: [{ min: { x: 172.2, y: 250.5, z: -34 }, max: { x: 173.2, y: 251.25, z: -33 } }, LANDING], gone: [LANDING, RAIL],
   // (behind both ends the road goes on, not dressed yet: names of districts that do not exist keep them closed)
   open: true, stops: { travel: 'East Cliff' }, walk: [ROAD, UNDER, STAIR, PLATFORM], ways: [{ at: { x: 198.1, y: 250.12, z: 57 }, facing: 0.29, wide: 13.8, high: 4, over: 4, to: 'station-road-south' }, { at: { x: 141.33, y: 250.12, z: -48.17 }, facing: -2.35, wide: 8.4, high: 4, over: 4, to: 'station-road-north' }, { at: { x: 188.05, y: 260.1, z: -18.24 }, facing: -1.32, wide: 3, high: 2.7, over: 4, to: 'station-road-above' },
     // (the outside stair to the upper gallery beside the shops, which is bare too)

@@ -1,7 +1,7 @@
 // Mission 2, The Rent, in the city by real keys, from the stair of the Night Market to the envelope in car nine, and then the last talk; the page is closed and opened again before the King. Each part goes on where the one before it ended, so the whole of it is one walk; where one does not hold, the next begins from a save of its own.
 // tests/one/m2-keys.ts plays. The mission is still shut to players: `stories=all`. No picture is drawn.
-const HANDS = 'tests/one/m2-keys.ts', URL = '?city=city&stories=all';
-export const save = 'night-market', url = URL, brings = [HANDS];
+const HANDS = 'tests/one/m2-keys.ts', PAGE = '?city=city&stories=all';
+export const save = 'night-market', url = PAGE, brings = [HANDS];
 const story = (w) => w.p.evaluate(() => { const o = window.one, q = o?.visit?.quests; return { beat: o?.visit?.file.mine.live.get('beat')?.at.m2 ?? null, step: q?.step('m2')?.id ?? null, done: !!q?.done('m2'), talking: !!o?.words?.talking, /* (in the free city something is always `playing`: what counts is whether he has his hands) */ plays: o?.playing?.hands === 'none', black: o?.playing?.black ?? null }; });
 /** (until it opens, a mission that isn't in the city yet is refused there) */ const lets = (w) => w.p.evaluate(() => { window.one.visit.quests.elsewhere = () => false; });
 const plays = (from, to, secs) => [`${from} to ${to}`, secs + 40, async (w) => {
@@ -30,8 +30,8 @@ const STEPS = ['climb', 'tea', 'footbridge', 'train', 'king', 'bag', 'carried-ho
 };
 /** the save is written anew, on a page of the same address where no game runs, and the game is opened out of it */
 const begins = async (w, name) => {
-  const [step, beat, [x, y, z]] = BEGINS[name]; w.say(`   begins from a save of its own: step ${step}, beat ${beat ?? 'none'}`); let open = true; try { void w.p; } catch { open = false; } if (!open && !(await w.open(URL))) return false;
-  await w.p.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await w.p.goto(new URL('/favicon.ico', w.p.url()).href);
+  const [step, beat, [x, y, z]] = BEGINS[name]; w.say(`   begins from a save of its own: step ${step}, beat ${beat ?? 'none'}`); let open = true; try { void w.p; } catch { open = false; } if (!open && !(await w.open(PAGE))) return false;
+  await w.p.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await w.p.goto(new globalThis.URL('/favicon.ico', w.p.url()).href);
   const kept = await w.p.evaluate(({ step, beat, at, past }) => {
     let n = 0; for (const k of Object.keys(localStorage)) {
       const who = /\.(mine|hero)\.1(\.was)?$/.exec(k)?.[1]; if (!who) continue; const v = JSON.parse(localStorage.getItem(k)), { parts } = v; n++;
@@ -41,7 +41,7 @@ const begins = async (w, name) => {
     }
     for (const k of Object.keys(localStorage)) if (/\.stood$/.test(k)) localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)), place: 'city', at })); return n;
   }, { step, beat, at: { x, y, z }, past: STEPS.slice(0, STEPS.indexOf(step)) });
-  if (!w.check('its save is written', kept > 1, `${kept} parts`) || !(await w.open(URL))) return false; await lets(w); const s = await story(w); return w.check(`the story is at ${step}`, s.step === step, JSON.stringify(s));
+  if (!w.check('its save is written', kept > 1, `${kept} parts`) || !(await w.open(PAGE))) return false; await lets(w); const s = await story(w); return w.check(`the story is at ${step}`, s.step === step, JSON.stringify(s));
 };
 /** the last part that held: only the one right after it goes on from there. Asked for by itself, a part begins from its own save as well */
 let held = null;
@@ -51,19 +51,19 @@ const inTurn = ([name, secs, plays], i, all) => [name, secs + (BEGINS[name] ? 90
 }];
 export default [
   ['Yun', 180, async (w) => {
-    if (!(await w.open(URL))) return; await lets(w); const v = await w.until((q) => /The Rent|Yun/.test(q.use ?? ''), 40); if (!w.check('Yun waits by the stair', /The Rent|Yun/.test(v.use ?? ''), w.text(v))) return;
+    if (!(await w.open(PAGE))) return; await lets(w); const v = await w.until((q) => /The Rent|Yun/.test(q.use ?? ''), 40); if (!w.check('Yun waits by the stair', /The Rent|Yun/.test(v.use ?? ''), w.text(v))) return;
     await w.key('KeyE'); const from = Date.now(); let s = await story(w); while (s.beat !== 'carried' && Date.now() - from < 90_000) { await w.wait(200); s = await story(w); if (typeof s.black === 'string') w.black = s.black; } w.check('her words stand on the black', !!w.black, w.black); w.check('she has him on her back at the foot of the wall', s.beat === 'carried' && s.step === 'climb', `${((Date.now() - from) / 1000).toFixed(1)} s, ${JSON.stringify(s)}`);
   }],
   plays('carried', 'view', 200),
   ['tea', 170, async (w) => {
     let s = await story(w); for (const end = Date.now() + 60_000; Date.now() < end && (s.step !== 'tea' || s.plays);) { await w.wait(500); s = await story(w); } if (!w.check('after the view he has his hands again, by the railing', s.step === 'tea' && !s.plays, `${JSON.stringify(s)} ${w.text(await w.is())}`)) return;
-    if (!(await along(w, 'he walks through the hall to the tea counter', [[160, 250.2, -19], [171, 250.1, -2], [177, 250.1, 9], [180, 250.1, 12], [188.5, 250.2, 12], [193, 251.4, 11.9], [198.9, 251.4, 11.9], [201.6, 251, 12.2], [202.1, 251, 13.4], [202.2, 251, 14.6], [203.1, 251, 16.6]]))) return;
+    if (!(await along(w, 'he walks through the hall to the tea counter', [[160, 250.2, -19], [171, 250.1, -2], [177, 250.1, 9], [180, 250.1, 12], [188.5, 250.2, 12], [191.2, 251.4, 12], [192.4, 251.4, 13], [194.8, 251.4, 13], [196, 251.4, 11.9], [198.9, 251.4, 11.9], [201.6, 251, 12.2], [202.1, 251, 13.4], [202.2, 251, 14.6], [203.1, 251, 16.6]]))) return;
     const v = await w.until((q) => /Talk/.test(q.use ?? ''), 40); if (w.check('she can be spoken to when Shing has said his', /Talk/.test(v.use ?? ''), w.text(v))) await speaks(w, 'Mrs Fong', 'footbridge');
   }],
   ['footbridge', 170, async (w) => {
     const up = [0, 1, 2, 3, 4].flatMap((n) => { const y = 251.4 + n * 5.54; return [[198, y, 11.9], [198, y + 2.77, 17.8], [200, y + 2.77, 17.8], [200, y + 5.54, 11.9]]; });
     if (!(await along(w, "he climbs the porters' stair to the platform", [[202.2, 251, 14.6], [202.1, 251, 13.4], [201.6, 251, 12.2], [200, 251.4, 11.9], ...up, [198, 279.1, 11.9], [192.5, 279.1, 11.9]]))) return;
-    if (!(await along(w, 'and by the iron stair on to the footbridge', [[192.5, 279.1, 16.2], [187, 279.1, 16.2], [187, 285, 5.2], [187, 285, -3.4]]))) return;
+    if (!(await along(w, 'and by the iron stair on to the footbridge', [[192.5, 279.1, 16.9], [189.4, 279.1, 16.9], [187, 279.1, 16.2], [187, 285, 5.2], [187, 285, -3.4]]))) return;
     const v = await w.until((q) => /Talk/.test(q.use ?? ''), 10); if (w.check('Fei can be spoken to', /Talk/.test(v.use ?? ''), w.text(v))) await speaks(w, 'Fei', 'train');
   }],
   ['the drop', 90, async (w) => {
@@ -73,7 +73,7 @@ export default [
   }],
   plays('thieves', 'king', 240),
   ['again', 120, async (w) => {
-    await w.wait(3000); if (!(await w.open(URL))) return; await lets(w); let s = await story(w); for (const end = Date.now() + 70_000; Date.now() < end && !(s.plays === false && s.black !== true && s.beat === 'king' && (await w.is()).y > 281.5);) { await w.wait(500); s = await story(w); }
+    await w.wait(3000); if (!(await w.open(PAGE))) return; await lets(w); let s = await story(w); for (const end = Date.now() + 70_000; Date.now() < end && !(s.plays === false && s.black !== true && s.beat === 'king' && (await w.is()).y > 281.5);) { await w.wait(500); s = await story(w); }
     const v = await w.is(); w.check('opened again, he is on the roof before the King', s.beat === 'king' && s.step === 'king' && v.y > 281.5, `${JSON.stringify(s)} ${w.text(v)}`);
   }],
   plays('king', 'six-forty', 420),

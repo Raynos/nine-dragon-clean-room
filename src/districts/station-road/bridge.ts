@@ -12,6 +12,8 @@ export const BRIDGE = { x: 187, half: .75, foot: 279.12, deck: 285, z0: -7.1, z1
 export const GAP = { x: BRIDGE.x - BRIDGE.half, z: -.7, half: .85 } as const;
 /** the landing at the stair's foot, out from between the last two pillars */
 const LAND = { x0: 186.2, x1: 190.35, z0: 15.2, z1: 17.35 } as const, STEPS = 33, HIGH = 1.02;
+/** The platform's own railing between its tiled pillars (x, and from where to where in z). The city's ran past the stair's landing, too: hidden, but firm, and nobody came on to it (card.ts, `gone`) */
+const EDGE = { x: 190.5, runs: [[5.9, 9.45], [10.35, 13.85], [14.75, LAND.z0], [LAND.z1, 18.3]] } as const;
 /** two posts that carry its lamps, by the ends of the deck. One can stand half behind them */
 export const POSTS: readonly number[] = [-4.6, 4.7];
 const { x: X, half: W, foot: F, deck: D, z0: Z0, z1: Z1, stair: S } = BRIDGE, RUN = (S - Z1) / STEPS, RISE = (D - F) / (STEPS + 1), POST = { x: X + W - .16, half: .13, high: 2.9 } as const;
@@ -37,6 +39,7 @@ export function bridge(s: Shape): void {
   for (const x of [X - W + .1, X + W - .1]) s.box([x - .06, D - .36, Z0], [x + .06, D - .06, Z1], IRON); const n = Math.floor((Z1 - Z0) / .2); for (let i = 0; i < n; i++) s.box([X - W - .03 + (i * 7 % 5) * .008, D - .055, Z0 + i * .2 + .008], [X + W + .03 - (i * 5 % 7) * .006, D, Z0 + (i + 1) * .2 - .006], BARE);
   leg(s, 6.2, 271.5, D - .5); leg(s, -6.9, 271.5, D - .1); leg(s, LAND.z1 - .2, 277.4, F - .1);
   // railings, and the gap with a yellow edge
+  for (const [a, b] of EDGE.runs) railing(s, [EDGE.x, F, a], [EDGE.x, F, b]);
   const w = X - W, e = X + W; railing(s, [e, D, Z0], [e, D, Z1]); railing(s, [w, D, Z0], [w, D, GAP.z - GAP.half]); railing(s, [w, D, GAP.z + GAP.half], [w, D, Z1]); railing(s, [w, D, Z0], [e, D, Z0]); for (const x of [w, e]) railing(s, [x, F + RISE, S], [x, D, Z1]);
   railing(s, [LAND.x0, F, LAND.z0], [LAND.x0, F, LAND.z1]); railing(s, [LAND.x0, F, LAND.z1], [LAND.x1, F, LAND.z1]); railing(s, [e, F, LAND.z0], [LAND.x1, F, LAND.z0]);
   s.box([w - .04, D - .002, GAP.z - GAP.half], [w + .12, D + .006, GAP.z + GAP.half], STRIPE);
@@ -55,5 +58,10 @@ export function bridgeSolids(): Solid[] {
   const lean = Math.atan2(D - F, S - Z1), rot: BoxCol['rot'] = { x: Math.sin(lean / 2), y: 0, z: 0, w: Math.cos(lean / 2) }; for (const x of [w - T, e + T]) all.push({ x, y: (F + D) / 2 + UP / 2 + .1, z: (S + Z1) / 2, hx: T, hy: UP / 2 * Math.cos(lean), hz: Math.hypot(D - F, S - Z1) / 2, rot, tone: 'wall' });
   wall(e, e + 2 * T, D, Z0, Z1); wall(w - 2 * T, w, D, Z0, GAP.z - GAP.half); wall(w - 2 * T, w, D, GAP.z + GAP.half, Z1); wall(w, e, D, Z0 - 2 * T, Z0);
   wall(LAND.x0 - 2 * T, LAND.x0, F, LAND.z0, LAND.z1); wall(LAND.x0, LAND.x1, F, LAND.z1, LAND.z1 + 2 * T); wall(e, LAND.x1, F, LAND.z0 - 2 * T, LAND.z0);
+  for (const [a, b] of EDGE.runs) wall(EDGE.x - T, EDGE.x + T, F, a, b);
+  // (and over them what no leap gets past: along the line, at the landing's two sides, east of the stair and of the planks, and at the platform's edge)
+  const edge = (x: number, z: number, half: number, y: number, out: 'east' | 'west' | 'north' | 'south'): number => { const t = out === 'east' || out === 'west' ? Math.PI / 4 : 0; return all.push({ tone: 'wall', x, y: y + UP + 4, z, hx: half, hy: 4, hz: T, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, edge: out === 'east' || out === 'south' ? 1 : -1 }); }, mid = (LAND.x0 + LAND.x1) / 2;
+  edge(mid, LAND.z1 + T, (LAND.x1 - LAND.x0) / 2, F, 'south'); edge((e + LAND.x1) / 2, LAND.z0 - T, (LAND.x1 - e) / 2, F, 'north'); edge(e + T, (Z0 + Z1) / 2, (Z1 - Z0) / 2, D, 'east'); for (const [a, b] of EDGE.runs) edge(EDGE.x, (a + b) / 2, (b - a) / 2, F, 'west');
+  for (let i = 0; i < 6; i++) { const z = S - (S - Z1) * (i + .5) / 6; edge(e + T, z, (S - Z1) / 12, F + (D - F) * i / 6, 'east'); }
   for (const z of POSTS) all.push({ ...between(POST.x - POST.half, POST.x + POST.half, D, D + POST.high, z - POST.half, z + POST.half), tone: 'wall' }); return all;
 }
