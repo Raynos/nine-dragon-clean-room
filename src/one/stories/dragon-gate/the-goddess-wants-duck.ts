@@ -17,6 +17,8 @@ import { BRASS, cloth, dyed, INOX, PALE, PLANK, plain, RED_WOOD, turned, WOOD, w
 import { floorRound } from '../../../zone/floor';
 import { Band } from '../../../zone/stories/band';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
+import { partsOf } from '../../../yard/parts';
+import { FoeBody } from '../../../yard/bodies';
 import { stool } from '../../../zone/stories/things';
 
 const PI = Math.PI, ID = 'the-goddess-wants-duck', G = 250;
@@ -34,6 +36,15 @@ const CAGES: readonly Vec[] = [{ x: -8.7, y: G + 2.35, z: 150.5 }, { x: -6.3, y:
 const HAIR: RGB = [0.014, 0.012, 0.012], GREY: RGB = [0.22, 0.215, 0.205], INK: RGB = [0.028, 0.03, 0.036], SHOE: RGB = [0.02, 0.017, 0.015];
 const wears = (coat: RGB, hem: number, sleeve: number, hair: Outfit['hair'], more: Partial<Outfit> = {}): Outfit => ({ coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem, flare: 0.06, sleeve, sash: null, belt: null }, trousers: INK, boots: { col: SHOE, top: 1.1, sole: 0.014 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair, held: null, ...more });
 const COAT: GangRole = { seed: 6104, params: { sex: 0, age: 50, height: 1.79, build: 0.05, muscle: 0.3, skin: 0.36, face: { cheek: -0.1, jawWidth: 0.2, brow: 0.3 } }, outfit: wears([0.03, 0.028, 0.034], 0.3, 1.85, { col: [0.06, 0.058, 0.06], style: 'short', cut: 'brushed' }, { coat: { col: [0.2, 0.19, 0.18], trim: [0.1, 0.095, 0.09], hem: 0.25, flare: 0.03, sleeve: 1.8, sash: null, belt: [0.03, 0.028, 0.026] } }) };
+/** his six: what each of them came in, in the queue and up in the net alike */
+const man = (seed: number, age: number, height: number, coat: RGB, more: Partial<Outfit> = {}, params: GangRole['params'] = {}): GangRole => ({ seed, params: { sex: 0, age, height, build: 0.3, muscle: 0.5, skin: 0.42, ...params }, outfit: wears(coat, 0.5, 1.75, { col: HAIR, style: 'short' }, more) });
+const MEN: readonly GangRole[] = [
+  man(6125, 33, 1.8, [0.085, 0.05, 0.03]), man(6146, 41, 1.74, [0.035, 0.05, 0.065], { cap: { col: [0.045, 0.045, 0.05], band: INK } }, { build: 0.6, skin: 0.5 }), man(6167, 26, 1.77, [0.05, 0.055, 0.035], { scarf: { col: [0.13, 0.05, 0.03], tail: 0.12 } }, { build: -0.2, skin: 0.36 }),
+  man(6188, 48, 1.83, [0.075, 0.07, 0.065], { hair: { col: HAIR, style: 'bald' } }, { muscle: 0.8 }), man(6209, 37, 1.71, [0.1, 0.085, 0.05], { hair: { col: [0.05, 0.047, 0.045], style: 'short', cut: 'brushed' } }, { build: 0.7, skin: 0.46 }), man(6230, 24, 1.79, [0.04, 0.035, 0.05], { hair: { col: HAIR, style: 'short', cut: 'parted' } }, { build: -0.35, skin: 0.39 }),
+];
+/** at the back of the queue since noon, close together, with not one stick lit: from the keeper */
+const BACK: readonly (readonly [string, number, number, number, 'folded' | 'behind'])[] = [['man-1', -7.1, 0.1, 0.9, 'folded'], ['man-2', -7.3, 1.05, 1.5, 'behind'], ['man-3', -8.1, -0.35, 0.7, 'folded'], ['man-4', -8.35, 0.6, 1.3, 'folded'], ['man-5', -9.1, 0.05, 1.1, 'behind'], ['man-6', -9.3, 1, 1.6, 'folded']];
+const SEVEN = ['good-coat', ...BACK.map(([who]) => who)] as const;
 const ROLES: Readonly<Record<string, Role>> = {
   'keeper-yee': { seed: 6011, params: { sex: 1, age: 66, height: 1.57, build: 0.25, muscle: 0.1, skin: 0.44, headScale: 1.04, face: { jawWidth: -0.5, fat: 0.6, brow: -0.6, browTilt: -0.3, eyeSize: 0.3, lips: 0.35, chin: -0.4 } }, outfit: wears([0.19, 0.045, 0.03], 0.62, 0.85, { col: GREY, style: 'bun' }, { coat: { col: [0.19, 0.045, 0.03], trim: [0.3, 0.2, 0.07], hem: 0.62, flare: 0.06, sleeve: 0.85, sash: null, belt: [0.05, 0.035, 0.02] } }) },
   choi: { seed: 6032, params: { sex: 0, age: 40, height: 1.68, build: -0.7, muscle: -0.1, skin: 0.3, headScale: 1.02, face: { cheek: -0.5, jawWidth: -0.3, fat: -0.4, brow: 0.2, noseLen: 0.2 } }, outfit: wears([0.035, 0.04, 0.05], 0.2, 1.85, { col: HAIR, style: 'short', cut: 'parted' }) },
@@ -96,7 +107,7 @@ function cage(s: Shape, n: number): void {
 }
 const lantern = (s: Shape): void => { s.tube([[0, 0, 0], [0, -0.12, 0]], 0.004, STEEL, 4); turned(s, [0, -0.42, 0], [[0.05, 0], [0.13, 0.06], [0.15, 0.15], [0.13, 0.24], [0.05, 0.3]], plain([1, 0.2, 0.06], { glow: 0.75 }), 12); };
 
-interface Things { quarters: THREE.Group[]; litter: THREE.Group; lair: THREE.Group; box: THREE.Group; funnel: THREE.Group; cages: THREE.Group; lanterns: THREE.Group; keys: THREE.Group[]; coat: THREE.Group; stool: THREE.Group; splint: THREE.Group; solid: ReturnType<Tools['o']['fight']['phys']['addStatic']> | null; nav: GridNav | null; cut: number; /** s since the keys began to fall */ rain: number; extra: Extra }
+interface Things { quarters: THREE.Group[]; litter: THREE.Group; lair: THREE.Group; box: THREE.Group; funnel: THREE.Group; cages: THREE.Group; lanterns: THREE.Group; keys: THREE.Group[]; coat: THREE.Group; stool: THREE.Group; splint: THREE.Group; solid: ReturnType<Tools['o']['fight']['phys']['addStatic']> | null; nav: GridNav | null; cut: number; men: FoeBody[]; /** 1 when somebody pulls at the box, and less again */ pulled: number; /** s since the keys began to fall */ rain: number; extra: Extra }
 const things = new WeakMap<Tools, Things>();
 /** the floor of the net without its torn places, its edge, the two cages and the door: solid while the net hangs */
 function solids(): BoxCol[] {
@@ -122,7 +133,7 @@ function climb(t: Tools): Act {
   return {
     tick(dt) {
       const p = hero.pos, up = p.y > C.y - 0.3 && Math.abs(p.x - C.x) < HX && Math.abs(p.z - C.z) < HZ; rest -= dt; if (!up && Math.hypot(p.x - KEEPER.x, p.z - KEEPER.z) < 7) t.cue('walking-past-the-queue');
-      const loud = up && hero.grounded && TALKS.some((f) => over(p, f)) && Math.hypot(hero.vel.x, hero.vel.z) > 0.6; if (loud && !was && rest <= 0) { rest = 1.6; heard++; o.game.sound('plank', p); o.game.sound('hit_metal', p); t.scene('noise'); if (heard === 1) t.cue('first-noise'); if (heard === 3) over_('heard'); } was = loud;
+      const loud = up && hero.grounded && TALKS.some((f) => over(p, f)) && Math.hypot(hero.vel.x, hero.vel.z) > 0.6; if (loud && !was && rest <= 0) { rest = 1.6; heard++; o.game.sound('plank', p); o.game.sound('hit_metal', p); t.scene('noise'); if (heard === 1) t.cue('first-noise'); if (heard === 2) for (const who of SEVEN) if (t.cast.has(who)) t.cast.get(who).looks = () => hero.pos; if (heard === 3) over_('heard'); } was = loud;
     },
     offers: () => (hero.pos.y > C.y - 0.3 ? [look] : []), to: () => (hero.pos.y > C.y - 0.3 ? CHOI : hero.pos.y > CAGES[1].y - 0.3 ? IN : hero.pos.y > CAGES[0].y - 0.3 ? CAGES[1] : CAGES[0]),
   };
@@ -133,20 +144,30 @@ const cutter = (it: () => Things, cut: (i: number) => void): OwnKind['mind'] => 
   m.fight = () => { const n = it().cut; if (n > 3 || f.hp < f.maxHp * 0.6) return fights?.() ?? false; const to = corner(n), w = way(to, f.pos); if (w.d > 0.7) { busy = 0; b.face(to, 8); if (!b.go(to, 2.4)) it().cut++; return true; } b.face(on(Math.sign(to.x - C.x) * HX, Math.sign(to.z - C.z) * HZ), 8); if ((busy += 1 / 60) > 4.5) { busy = 0; cut(n); } return true; };
   return m;
 };
+/** He walks past whoever is not in his way, to Choi, and pulls at the box in his arms. He fights who stands between them, and for a while who has struck him */
+const wants = (pulls: () => void): OwnKind['mind'] => (f, b) => {
+  const m: Mind = OWN.dashsword.mind(f, b), fights = m.fight?.bind(m), struck = m.struck?.bind(m), BY = on(4.05, 1.35); let angry = 0, pull = 0;
+  m.struck = (blow, blocked) => { angry = 4.5; struck?.(blow, blocked); };
+  m.fight = () => {
+    angry -= 1 / 60; const h = f.fight.hero.pos, left = way(BY, f.pos).d; if (angry > 0 || (way(BY, h).d < left + 0.4 && way(h, f.pos).d < 4.5 && h.y > C.y - 1)) { pull = 0; return fights?.() ?? false; }
+    if (left > 0.7) { b.face(BY, 6); b.go(BY, 1.7); return true; } b.face(CHOI, 8); if ((pull += 1 / 60) > 1.3) { pull = 0; pulls(); } return true;
+  };
+  return m;
+};
 function fight(t: Tools): Act {
   const { o } = t, { fight: f, game } = o, it = things.get(t)!, quiet = o.visit.quests.chose(ID, 'noise') !== 'heard'; let clock = 0, over = 0, told = false; it.cut = 0;
   const cut = (i: number): void => { it.cut = i + 1; game.sound('line-tight', on(0, 0)); game.cam.kick(0, 0.02); t.cue('a-corner-is-cut'); };
-  const kinds: readonly OwnKind[] = [OWN.cleaver, OWN.hookman, OWN.cleaver, OWN.cleaver, OWN.cleaver, { ...OWN.cleaver, mind: cutter(() => it, cut) }, { ...OWN.dashsword, hp: 1.7 }];
+  const kinds: readonly OwnKind[] = [OWN.cleaver, OWN.hookman, OWN.cleaver, OWN.cleaver, OWN.cleaver, { ...OWN.cleaver, mind: cutter(() => it, cut) }, { ...OWN.dashsword, hp: 1.7, mind: wants(() => { game.sound('hit_metal', CHOI); it.pulled = 1; }) }];
   const band = new Band(t, {
     foes: 'good-coat-seven', den: ID, groups: [2, 2, 2, 1], near: 14, turns: true, out: (h) => h.y < C.y - 2,
-    sends(i, as) { const p = i === 6 ? on(-4.2, 0.2, 0.1) : on(i % 2 ? HX - 1.1 : 1.1 - HX, i % 2 ? -HZ + 0.9 : HZ - 0.9, 1.6); return f.spawn('cleaver_boy', f.fighter.level, p, { own: { ...kinds[i], name: i === 6 ? 'Good coat' : 'Good coat’s man' }, facing: i % 2 ? -PI / 2 : PI / 2, ...as, nav: it.nav ?? undefined }); },
+    sends(i, as) { const p = i === 6 ? on(-4.2, 0.2, 0.1) : on(i % 2 ? HX - 1.1 : 1.1 - HX, i % 2 ? -HZ + 0.9 : HZ - 0.9, 1.6); const foe = f.spawn('cleaver_boy', f.fighter.level, p, { own: { ...kinds[i], name: i === 6 ? 'Good coat' : 'Good coat’s man' }, facing: i % 2 ? -PI / 2 : PI / 2, ...as, nav: it.nav ?? undefined }), body = it.men[i]?.takes(foe); if (body) game.wears(foe, { group: body.body.group, draw: (dt, him) => body.draw(dt, him, '') }); return foe; },
   });
   t.scene(quiet && !band.fallen.length ? 'good-coat' : 'corner');
   return {
     tick(dt) {
       clock += dt; it.nav ??= floorRound(f.phys, on(0, 0), HX);
       // (first the talk with the man below; he takes his coat off, and then they come)
-      if (!told) { if (quiet && !band.fallen.length) { t.cue('the-queue-opens'); if (clock > 9) t.cue('the-funnel'); if (clock > 11.5) t.cue('coat-folded'); if (clock < 13.5 && !(t.quiet && clock > 12)) return; } told = true; t.scene('corner'); t.cast.hide('good-coat'); }
+      if (!told) { if (quiet && !band.fallen.length) { t.cue('the-queue-opens'); if (clock > 9) t.cue('the-funnel'); if (clock > 11.5) t.cue('coat-folded'); if (clock < 13.5 && !(t.quiet && clock > 12)) return; } told = true; t.scene('corner'); t.cast.hide(...SEVEN.filter((w) => t.cast.has(w))); }
       if (!it.nav) return; band.tick();
       // (through a hole, or over the edge: he stays down there)
       for (const m of band.men) if (m?.alive && !m.yielded && m.pos.y < C.y - 1.6) quits(m);
@@ -171,6 +192,19 @@ function each(t: Tools, dt: number): void {
   if (it.rain >= 0) { it.rain += dt; for (const [i, k] of it.keys.entries()) { const s = it.rain - 0.3 - i * 0.16, y = C.y - 4.9 * s * s; k.visible = s > 0 && y > G; k.position.set(C.x + Math.sin(i * 2.4) * 3.4, y, C.z + Math.cos(i * 1.7) * 2.4); k.rotation.set(s * 7 + i, s * 3, i); } } else for (const k of it.keys) k.visible = false;
   if (visit.quests.step(ID)?.id === 'keeper' && game.hero.pos.y < G + 1) t.cue('the-net-from-below');
 }
+/** The seven are made while the queue stands there already, and only for somebody who hasn't beaten them yet: whoever is ready joins it at the back */
+async function seven(t: Tools): Promise<void> {
+  const it = things.get(t)!, { cast, props, o } = t, { quests } = o.visit, gone = (): boolean => things.get(t) !== it; if (quests.past(ID, 'fight') || quests.done(ID) || quests.late(ID)) return;
+  try {
+    for (const [i, [who]] of BACK.entries()) { if (gone() || quests.past(ID, 'climb')) break; await cast.makes(who, MEN[i], (g) => props.makes(g)); if (gone()) return cast.stop(); waiting(t, quests.on(ID) ? quests.step(ID)?.id ?? null : null); }
+    for (const role of [...MEN, COAT]) { if (gone()) return; const b = new FoeBody({ kind: OWN.cleaver, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); (o.game.light as { edge?: { on(x: THREE.Object3D): void } }).edge?.on(b.body.group); await props.makes(b.body.group); it.men.push(b); }
+  } catch (e) { console.warn('the seven come in plain clothes:', e); }
+}
+/** his six at the back of the queue, until they go up */
+function waiting(t: Tools, step: string | null): void {
+  const { cast, o: { visit: { quests } } } = t; if (!(step === null ? quests.open(t.quest) : step === 'queue' || step === 'climb' || step === 'choi' || (step === 'fight' && quests.chose(ID, 'noise') !== 'heard'))) return;
+  for (const [who, dx, dz, turn, bears] of BACK) if (cast.made(who)) { const m = cast.put(who, { x: KEEPER.x + dx, y: KEEPER.y, z: KEEPER.z + dz, facing: turn }); m.looks = null; m.bears = bears; }
+}
 export const story: Story = {
   quest: ID, giver: 'keeper-yee', roles: ROLES,
   places: { 'net-temple': KEEPER, 'temple-net': SEEN },
@@ -180,17 +214,17 @@ export const story: Story = {
     const { props } = t; things.set(t, {
       quarters: ([[1, -1], [-1, -1], [-1, 1], [1, 1]] as const).map(([a, b]) => props.add((s) => quarter(s, a, b), C)), litter: props.add(litter, C), lair: props.add(lair, C), box: props.add(box), funnel: props.add(funnel), cages: props.add((s) => { for (const [i, c] of CAGES.entries()) s.at([c.x, c.y, c.z], 0, () => cage(s, i)); }),
       lanterns: props.add((s) => { for (let i = 0; i < 9; i++) s.at([-HX + 0.6 + i * 1.1, -0.02, (i % 3 - 1) * 2.6], 0, () => lantern(s)); }, C), keys: Array.from({ length: 14 }, () => props.add(key)), coat: props.add((s) => { cloth(s, (u, v) => [(u - 0.5) * 0.56, -v * 1.05, 0.06 + Math.sin(u * PI) * 0.07 + Math.sin(u * 14) * 0.012], 14, 14, dyed([0.055, 0.05, 0.06]), { wide: 0.56, tall: 1.05 }); s.tube([[0, 0.02, 0], [0, 0.02, 0.08]], 0.008, STEEL, 5); }),
-      stool: props.add((s) => stool(s)), splint: props.add((s) => { s.tube([[0, 0, 0], [0, -0.62, 0]], 0.014, PLANK, 6, true); for (const y of [-0.1, -0.3, -0.5]) s.tube([[-0.05, y, 0.03], [0.05, y, 0.03]], 0.022, PALE, 6, true); }), solid: null, nav: null, cut: 0, rain: -1, extra: { draw: (dt) => each(t, dt), stop() {} },
-    }); t.o.game.extras.add(things.get(t)!.extra);
+      stool: props.add((s) => stool(s)), splint: props.add((s) => { s.tube([[0, 0, 0], [0, -0.62, 0]], 0.014, PLANK, 6, true); for (const y of [-0.1, -0.3, -0.5]) s.tube([[-0.05, y, 0.03], [0.05, y, 0.03]], 0.022, PALE, 6, true); }), solid: null, nav: null, cut: 0, men: [], pulled: 0, rain: -1, extra: { draw: (dt) => each(t, dt), stop() {} },
+    }); t.o.game.extras.add(things.get(t)!.extra); void seven(t);
   },
   sets(t, step) {
     const it = things.get(t)!, { cast, o, props } = t, { quests, streets } = o.visit, looks = streets.at('net-temple'), waits = quests.open(t.quest) || quests.on(ID), done = quests.done(ID), up = done && looks.includes('net-mended'), locks = done && looks.includes('choi-fits-locks'), late = quests.late(ID);
-    for (const g of [it.lair, it.box, it.funnel, it.lanterns, it.coat, it.stool, it.splint, ...it.keys]) g.visible = false; for (const who of Object.keys(ROLES)) cast.hide(who); hangs(t, (waits && step !== 'down') || up); it.lanterns.visible = up; if (step !== 'fight') it.cut = 0;
+    for (const g of [it.lair, it.box, it.funnel, it.lanterns, it.coat, it.stool, it.splint, ...it.keys]) g.visible = false; for (const who of [...Object.keys(ROLES), ...SEVEN]) if (cast.has(who)) cast.hide(who); hangs(t, (waits && step !== 'down') || up); it.lanterns.visible = up; if (step !== 'fight') it.cut = 0;
     if (!waits && !done && !late) return; const sky = { x: C.x, y: C.y - 1, z: 141 };
     const keeper = cast.put('keeper-yee', { ...KEEPER, facing: PI }); keeper.bears = step === 'keeper' || done ? 'before' : 'folded';
     // the queue, to the west, faces turned up: until somebody has said who the goddess is
     if (waits && step !== 'down') for (const [i, who] of QUEUE.entries()) { const s = cast.put(who, { x: KEEPER.x - 1.3 - i * 1.05, y: KEEPER.y, z: KEEPER.z + 0.35 + (i % 2) * 0.25, facing: 0.5 + i * 0.1 }); s.looks = () => sky; s.bears = 'before'; }
-    if (step === null && waits || step === 'climb' || step === 'choi' || step === 'fight') { const s = cast.put('good-coat', { x: KEEPER.x - 6, y: KEEPER.y, z: KEEPER.z + 0.7, facing: 0.7 }); s.looks = () => sky; s.bears = 'behind'; }
+    if (step === null && waits || step === 'queue' || step === 'climb' || step === 'choi' || step === 'fight') { const s = cast.put('good-coat', { x: KEEPER.x - 6, y: KEEPER.y, z: KEEPER.z + 0.7, facing: 0.7 }); s.looks = () => sky; s.bears = 'behind'; } waiting(t, step);
     // Choi, up there; then below, on a stool with his leg out
     const leg = (who: string): void => { const b = cast.get(who).body; b.bones[b.rig.id.shinL].add(it.splint); it.splint.visible = true; it.splint.position.set(0.055, 0.2, 0.02); };
     if ((waits && step !== 'down') || up) { cast.put('choi', { x: CHOI.x + 0.15, y: C.y + 0.06, z: CHOI.z - 0.15, facing: up ? PI : 0.15, sits: 0.12 }); leg('choi'); it.lair.visible = true; it.box.visible = waits && step !== 'thief' && step !== 'keeper'; const b = on(3.62, 0.45, 0.05); props.group.add(it.box); it.box.position.set(b.x, b.y, b.z); it.box.rotation.y = 0.5; it.funnel.visible = true; const q = on(3.7, -0.35, 0.09); it.funnel.position.set(q.x, q.y, q.z); it.funnel.rotation.y = 1.9; }
@@ -201,5 +235,5 @@ export const story: Story = {
     it.rain = step === 'thief' || step === 'choi-after' ? Math.max(0, it.rain) : -1; if (step === 'keeper') t.scene('net-stays');
   },
   after: () => ({ offers: () => [] }),
-  end(t) { /* (he may leave before it is all there) */ const it = things.get(t); if (!it) return; t.o.game.extras.delete(it.extra); if (it.solid) { t.o.fight.phys.world.removeRigidBody(it.solid); it.solid = null; } },
+  end(t) { /* (he may leave before it is all there) */ const it = things.get(t); if (!it) return; t.o.game.extras.delete(it.extra); things.delete(t); if (it.solid) { t.o.fight.phys.world.removeRigidBody(it.solid); it.solid = null; } },
 };

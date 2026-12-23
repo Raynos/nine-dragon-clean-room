@@ -25,7 +25,10 @@ export class Cast implements Extra {
     (this.game.light as { edge?: { on(o: unknown): void } }).edge?.on(s.body.group); if (role.face) void headed(s.body, role.face); await makes(s.body.group);
   }
   get(who: string): Standing { const s = this.all.get(who); if (!s) throw new Error(`nobody has made ${who}`); return s; }
+  /** he stands there now */
   has(who: string): boolean { return this.shown.has(who); }
+  /** he has a body, shown or not */
+  made(who: string): boolean { return this.all.has(who); }
   /** the floor under a point, no more than a step over it */
   floor(x: number, z: number, near: number): number { const hit = this.game.fight.phys.cast(x, near + 1.2, z, 0, -1, 0, 4, G_WORLD | G_PLATFORM); return hit ? near + 1.2 - hit.t : near; }
   put(who: string, at: Spot): Standing {
