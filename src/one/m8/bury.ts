@@ -69,11 +69,10 @@ const crowd = once((game: Game) => { const c = new Crowd4(game, mourners(), true
 /** Step 2, "Say goodbye": he goes up through all of them to the coffin, and stands there. Nothing is asked of him; when he has stood a while, it is over */
 export const wall: Beat = ({ game }) => {
   const c = Cast.in(game), scene = set(game), { hero } = game, foot = V(BIER.x - 2, TOP, BIER.z), was = game.armed; let stood = 0; game.light.reset(); game.armed = false; crowd(game); scene.lit(true); game.put({ at: V(23.6, UP, BIER.z), facing: PI / 2 });
-  for (const { name, role, x, z, how } of [...NEAREST, ...BEHIND]) { const is = c.has(name), s = c.put(name, role, { x, y: TOP, z, facing: Math.atan2(BIER.x - x, BIER.z - z) }); s.bears = how; s.looks = () => V(BIER.x, TOP - 0.75, BIER.z); if (!is && typeof document !== 'undefined') { game.light.edge?.on(s.body.group); if (name === 'shek') void hisHead(s.body); if (name === 'cook') void headed(s.body, HEAD); if (name === 'wu') void wuHead(s.body); } }
+  for (const { name, role, x, z, how } of [...NEAREST, ...BEHIND]) { const is = c.has(name), s = c.put(name, role, { x, y: TOP, z, facing: Math.atan2(BIER.x - x, BIER.z - z) }, (name === 'shek' ? { parts: { fittings: SHEK.fittings } } : {}) as object); s.bears = how; s.looks = () => V(BIER.x, TOP - 0.75, BIER.z); if (!is && typeof document !== 'undefined') { game.light.edge?.on(s.body.group); if (name === 'shek') void hisHead(s.body); if (name === 'cook') void headed(s.body, HEAD); if (name === 'wu') void wuHead(s.body); } }
   quiet(true); const playing: Goes = {
     hands: 'walk',
-    // (once he stands there: from the wall, over the flowers, at him and all who have come)
-    lens: () => { if (stood < 1.6) return null; const k = Math.min(1, (stood - 1.6) / 7.4), e = k * k * (3 - 2 * k); return shot(V(34.55, TOP + 1.75 + 0.12 * e, -11.95 + 0.3 * e), V(BIER.x - 2.4, TOP + 0.75, BIER.z + 0.05), 48, game.camera.aspect); }, skip() { stood = 99; }, shot: { boom: 0.8, tilt: 0.06 },
+    skip() { stood = 99; }, shot: { boom: 0.8, tilt: 0.06 },
     tick(dt) { if (flat(hero.pos, foot) < 1.1 && Math.hypot(hero.vel.x, hero.vel.z) < 0.4) stood += dt; return stood > 9 ? 'done' : 'on'; },
     stop() { quiet(false); game.armed = was; scene.lit(false); c.clear(); },
   };
