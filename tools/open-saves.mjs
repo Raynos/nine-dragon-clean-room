@@ -68,7 +68,7 @@ const look = (row) => {
   const one = window.one, pos = one?.game?.hero?.pos, rows = [...document.querySelectorAll('button')], mine = document.body.classList.contains('titled') && rows.find((b) => b.textContent.trim().startsWith(row));
   if (mine) mine.click();
   return { pressed: !!mine, title: document.body.classList.contains('titled') ? rows.map((b) => b.textContent.trim()).join(' | ') : '', says: document.getElementById('wait')?.textContent ?? '', step: document.documentElement.dataset.step ?? '',
-    town: !!one?.town, city: performance.getEntriesByType('resource').map((e) => /([0-9a-f]{8})-[0-9a-f]+\.city/.exec(e.name)?.[1]).find(Boolean) ?? '', pos: pos && { x: pos.x, y: pos.y, z: pos.z } };
+    town: !!one?.town, pos: pos && { x: pos.x, y: pos.y, z: pos.z } };
 };
 /** Runs in the page: the first ticks of the city, until every part of the district he is in has begun. The page itself waits for its shaders with them.
  *  And a district's places have to be there by name: most parts (bosses, shops, camps) say nothing when theirs is missing, they just don't come */
@@ -98,12 +98,13 @@ async function open({ send, listeners }, address, { name: save, row, kept }) {
   const run = async (code, ...given) => { const { result, exceptionDetails } = await tab('Runtime.evaluate', { expression: `(${code})(${given.map((x) => JSON.stringify(x)).join()})`, returnByValue: true, awaitPromise: true }); if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text); return result.value; };
   const wrong = [], started = Date.now(), listen = ({ method, params, sessionId: from }) => {
     if (from !== sessionId) return;
+    if (method === 'Network.requestWillBeSent') city = /([0-9a-f]{8})-[0-9a-f]+\.city/.exec(params.request.url)?.[1] ?? city;
     if (method === 'Runtime.exceptionThrown') wrong.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
     if (method === 'Runtime.consoleAPICalled') { const words = params.args.map((arg) => arg.value ?? arg.description).join(' '); if (params.type === 'error' || /^the city goes on without/.test(words)) wrong.push(words); }
   };
-  listeners.add(listen); let now = {}, step = '', pressed = false, zone = '', other = false, opened = 0;
+  let city = ''; listeners.add(listen); let now = {}, step = '', pressed = false, zone = '', other = false, opened = 0;
   try {
-    for (const domain of ['Page', 'Runtime']) await tab(`${domain}.enable`);
+    for (const domain of ['Page', 'Runtime', 'Network']) await tab(`${domain}.enable`);
     await tab('Emulation.setFocusEmulationEnabled', { enabled: true });
     // (once: what the page itself writes stays)
     const store = Object.fromEntries(Object.entries(kept).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]));
@@ -120,7 +121,7 @@ async function open({ send, listeners }, address, { name: save, row, kept }) {
     if (!wrong.length) {
       opened = Date.now(); const stood = kept['test-one.stood'];
       // (in another build of the city he stands at the nearest place with a name, however far: src/zone/comeback.ts)
-      const { spot } = kept['test-one.both-hands.hero.1']?.parts ?? {}; other = !!spot?.shape && spot.shape !== now.city;
+      const { spot } = kept['test-one.both-hands.hero.1']?.parts ?? {}; other = !!spot?.shape && spot.shape !== city;
       if (!other && stood?.place === 'city' && kept['test-one.stay'] === 'city' && !near(now.pos, stood.at)) wrong.push(`he stood at ${said(stood.at)}, and comes back at ${said(now.pos)}`);
       const parts = await run(begins); ({ zone } = parts); wrong.push(...parts.wrong);
     }
