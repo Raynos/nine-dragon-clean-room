@@ -13,6 +13,8 @@ const heavy = (t: number, d = 0): At => at(t, [-0.31, -0.12 + d, 0.32], UP, [-4,
 /** away from it: the hook level at her hip, both hands on it */
 const level = (t: number, d = 0): At => at(t, [-0.27, -0.38 + d, 0.14], [0.62, 0.03, 0.78], [-16, -10, 9, 0], [-0.01, 0.07 - d, 0], [0.12, -0.36, 0.42]);
 const spent = (t: number, d = 0): At => at(t, [-0.05, -0.1 + d, 0.44], [0.02, -0.86, 0.5], [4, 2, 32, 3], [-0.05, 0.13 - d, 0.03], [0.02, 0.0 + d, 0.4]);
+const down = (t: number, d = 0): At => at(t, [-0.2, 0.06 + d, 0.42], [0.04, 0.98, 0.1], [-6, -4, 38, -4], [-0.1, 0.46 - d, -0.02], [-0.1, -0.1 + d, 0.44]);
+const rests = (t: number, d = 0): At => at(t, [-0.29, -0.2 + d, 0.28], UP, [6, 4, 13, 2], [-0.02, 0.05 - d, 0.02], [0.27, 0.02, 0.17]);
 const loop = (keys: readonly At[], secs: number, more: Partial<Blow> = {}): Blow & { loop: number } => ({ keys: inChest(keys), steps: [], free: 'fist', loop: secs, ...more });
 const ROOTED = { rooted: true } as const;
 
@@ -50,6 +52,31 @@ export const YIU_CLIPS = {
       at(2.8, [0.256, -0.003, 0.14], [-0.3, 0.88, 0.36], [-3, -3, 17, 2], [-0.02, 0.17, -0.01], [0.321, 0.084, 0.103]),
       at(3, [0.278, -0.019, 0.143], [-0.3, 0.88, 0.36], [-4, -4, 16, 3], [-0.02, 0.16, -0.02], [0.346, 0.089, 0.065]),
     ], 3, ROOTED),
+  /** the butt of the hook: the iron goes up and back over her shoulder, and the other end is pushed at you out of her hip. A shove, not a stab: she wants you off her */
+  yiu_butt: {
+    free: 'fist', eases: true,
+    keys: inChest([
+      at(0, [-0.27, -0.3, 0.2], [0.2, 0.75, 0.6], [-10, -8, 9, 0], [-0.01, 0.07, 0], [0.12, -0.3, 0.4], 90), at(0.25, [-0.34, -0.14, 0.14], [-0.2, 1, -0.1], [-20, -18, 10, -1], [-0.05, 0.12, -0.03], [0.14, -0.12, 0.44], 90),
+      at(0.45, [-0.36, -0.22, -0.02], [-0.3, 0.72, -0.68], [-26, -26, 12, -2], [-0.09, 0.15, -0.04], [0.14, -0.06, 0.46], 90), at(0.8, [-0.36, -0.23, -0.06], [-0.3, 0.7, -0.7], [-29, -29, 13, -2], [-0.11, 0.17, -0.04], [0.14, -0.05, 0.46], 90),
+      at(0.88, [-0.3, -0.08, 0.16], [-0.34, 0.93, -0.36], [-2, -4, 17, 0], [0.08, 0.17, 0], [0.18, -0.12, 0.34], 90), at(1, [-0.1, 0.06, 0.55], [-0.4, 0.6, -0.75], [16, 14, 23, 0], [0.25, 0.17, 0.02], [0.22, -0.16, 0.2], 90),
+      at(1.4, [-0.08, 0.05, 0.54], [-0.4, 0.62, -0.74], [20, 17, 24, 0], [0.24, 0.18, 0.02], [0.22, -0.18, 0.18], 90), at(2, [-0.18, -0.08, 0.38], [-0.3, 0.88, -0.45], [8, 6, 18, 0], [0.12, 0.14, 0.01], [0.18, -0.2, 0.28], 90), at(3, [-0.27, -0.3, 0.2], [0.2, 0.75, 0.6], [-10, -8, 9, 0], [-0.01, 0.07, 0], [0.12, -0.3, 0.4], 90),
+    ]),
+    steps: [{ foot: 'R', from: 0.6, to: 0.94, at: [-0.13, 0.42, -0.06], lift: 0.05 }, { foot: 'L', from: 0.66, to: 1, at: [0.16, -0.22, 0.45], near: 0.34, drag: true }, { foot: 'R', from: 2.3, to: 2.65, at: 'home', lift: 0.04 }, { foot: 'L', from: 2.6, to: 2.95, at: 'home', lift: 0.04 }],
+  },
+  /** four tonnes of iron on their way: she draws in from that side, looks up the shaft, and her free hand says "stay where you are" */
+  yiu_weight: {
+    free: 'open',
+    keys: inChest([
+      at(0, [-0.28, -0.24, 0.24], [0.1, 0.92, 0.36], [-4, -2, 7, 0], [0, 0.05, 0], [0.24, -0.24, 0.26]), at(0.3, [-0.26, -0.14, 0.26], UP, [6, 6, -2, 4], [-0.04, 0.06, 0.02], [0.3, 0.3, 0.36]),
+      at(0.8, [-0.24, -0.12, 0.26], UP, [8, 8, -4, 6], [-0.07, 0.09, 0.03], [0.3, 0.4, 0.38]), at(1, [-0.22, -0.16, 0.26], UP, [4, 2, 14, 8], [-0.1, 0.18, 0.04], [0.24, 0.22, 0.34]),
+      at(1.5, [-0.22, -0.18, 0.26], UP, [2, 0, 17, 8], [-0.1, 0.2, 0.04], [0.24, 0.12, 0.34]), at(2, [-0.24, -0.2, 0.26], UP, [0, 0, 12, 4], [-0.05, 0.13, 0.02], [0.24, -0.08, 0.32]), at(3, [-0.28, -0.24, 0.24], [0.1, 0.92, 0.36], [-4, -2, 7, 0], [0, 0.05, 0], [0.24, -0.24, 0.26]),
+    ]),
+    steps: [],
+  },
+  /** struck when everything weighs double: her knees go, and she hangs on the hook she has stood on the floor */
+  yiu_sits: loop([down(0), down(1.5, -0.02), down(3)], 1.2, ROOTED),
+  /** beaten: her hand on the lever and nothing more done with it */
+  yiu_done: loop([rests(0), rests(1.5, -0.012), rests(3)], 3.6, ROOTED),
   /** her hand off the lever, the hook out wide to her right, and then all of her comes round like the lift: one speed, and at the end the floor is heavy and she goes down into it */
   yiu_hook: {
     free: 'open',

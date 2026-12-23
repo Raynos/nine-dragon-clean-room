@@ -9,8 +9,8 @@ const closed = (t: number, d = 0): At => pair(t, [-0.06, -0.17 + d, 0.42], [0.07
 const wide = (t: number, d = 0): At => pair(t, [-0.72, 0.17 + d, 0.1], [0.72, 0.17 + d, 0.1], [0, 0, -9, 0], [0.04, 0.02 - d, 0]);
 const gate = (t: number, d = 0): At => pair(t, [0.2, 0.3 + d, 0.3], [-0.2, 0.33 + d, 0.24], [0, 0, 7, 0], [0, 0.17 - d, 0]);
 const spent = (t: number, x: number, d = 0): At => pair(t, [0.02 + x, -0.4 + d, 0.3], [0.3 + x, -0.3 + d, 0.2], [20, 16, 36, 7], [0.05, 0.17 - d, 0.05 + x]);
-const tucked = (t: number, d = 0): At => pair(t, [-0.44, -0.16 + d, 0.24], [0.44, -0.14 + d, 0.24], [0, 0, 24, 0], [0, 0.16, 0]);
-const perched = (t: number, d = 0): At => pair(t, [-0.26, -0.34 + d, 0.4], [0.26, -0.34 + d, 0.4], [0, 0, 50, 0], [0, 0.52 - d, 0]);
+const tucked = (t: number, d = 0): At => pair(t, [-0.56, 0.42 + d, 0.2], [0.54, -0.04 - d, 0.26], [14, 12, 40, 5], [0.04, 0.46 - d, 0.02]);
+const perched = (t: number, d = 0): At => pair(t, [-0.52, -0.1 + d, 0.12], [0.52, -0.1 + d, 0.12], [0, 0, 32, 0], [0, 0.52 - d, 0]);
 const FISTS = { empty: true, free: 'fist' } as const;
 const loop = (keys: readonly At[], secs: number, more: Partial<Blow> = {}): Blow & { loop: number } => ({ ...FISTS, rooted: true, keys: inChest(keys), steps: [], loop: secs, ...more });
 
@@ -23,9 +23,10 @@ export const SIU_CLIPS = {
   siu_crossed: loop([gate(0), gate(1.5, -0.01), gate(3)], 2.6, { elbows: [0.9, -0.35, 0.25] }),
   /** his own swing has taken him along */
   siu_opened: loop([spent(0, 0), spent(0.9, 0.05, -0.02), spent(1.9, -0.05, -0.01), spent(3, 0)], 0.95),
-  siu_leaps: loop([tucked(0), tucked(1.5, 0.05), tucked(3)], 0.85, { rooted: undefined, elbows: [0.45, -0.75, -0.5] }),
-  /** both feet on the top of a post, folded up small, and he looks down */
-  siu_perches: loop([perched(0), perched(1.5, -0.012), perched(3)], 1.8),
+  /** over your head: his knees drawn up under him, his chest tipped towards you, and one hook reaching up */
+  siu_leaps: loop([tucked(0), tucked(1.5, 0.04), tucked(3)], 0.85, { elbows: [0.3, -0.9, -0.2] }),
+  /** both feet on the top of a post, folded up small, his arms over his knees and a hook standing up on either side, and he looks down */
+  siu_perches: loop([perched(0), perched(1.5, -0.012), perched(3)], 1.8, { elbows: [0.2, -1, -0.2] }),
   /** from wide on his right the edge comes shut on you, and he goes with it into the next */
   siu_snap: {
     free: 'fist',

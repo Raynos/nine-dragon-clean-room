@@ -145,7 +145,7 @@ export class Hero {
     const t0 = performance.now();
     const s = this.body.s, src = state ?? this.rest, st = this.st;
     // stairs arrive as jumps in height; the eye gets a ramp
-    this.visY = Number.isNaN(this.visY) || !src.grounded || Math.abs(src.pos.y - this.visY) > 0.6 ? src.pos.y : this.visY + (src.pos.y - this.visY) * (1 - Math.exp(-16 * dt));
+    this.visY = Number.isNaN(this.visY) || !src.grounded || src.carried || Math.abs(src.pos.y - this.visY) > 0.6 ? src.pos.y : this.visY + (src.pos.y - this.visY) * (1 - Math.exp(-16 * dt));
     Object.assign(st, src); st.pos = { x: src.pos.x, y: this.visY, z: src.pos.z };
     // (what is left out of a state stays as it last was; these are for now only)
     // The rack authors two-handed constraints only while wielding a pole.
