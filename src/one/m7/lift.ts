@@ -2,7 +2,7 @@
 // the one the fights were tried on (tests/one/m7-roof.test.ts), and nobody on it is ever carried along by the ground.
 // The frame is the car's: y 0 is its roof, +x the side of the rails, -z the cliff, +z the gorge. Where it stands in the city, and how the tower is built, is the
 // drawing's (docs/research/v2-for-real/big/tools/city/companylift.py); what stands round it is cut out of the city's file (lift-city.json).
-import { Group, type Matrix4, Mesh, MeshStandardNodeMaterial, BoxGeometry } from 'three/webgpu';
+import { Euler, Group, type Matrix4, Mesh, MeshStandardNodeMaterial, BoxGeometry } from 'three/webgpu';
 import type { BuildPlace, Game, Mark } from '../../../pages/one/types';
 import type { BoxCol } from '../../core/physics';
 import type { Solid } from '../../core/place';
@@ -12,6 +12,7 @@ import { Shape } from '../../look/parts/shape';
 import type { P3 } from '../../look/towers/clothe';
 import { airAt, carried, dressed, sloping, around } from '../m6/city';
 import { painted } from '../m6/furnish';
+import { JIB, jib } from './jib';
 import { WALK } from './roof-fight';
 
 /** the roof, half of it each way; how high the car is under it (m) */
@@ -89,11 +90,17 @@ function glass(): Mesh[] {
   return [pane([0, -0.03, 0], [CAR.x * 2 - 0.1, 0.03, CAR.z * 2 - 0.1], 0.13), ...[-1, 1].flatMap((e) => [pane([0, -1.55, e * CAR.z], [CAR.x * 2 - 0.1, 2.5, 0.02], 0.09), pane([e * CAR.x, -1.55, 0], [0.02, 2.5, CAR.z * 2 - 0.1], 0.09)])];
 }
 
+/** the lift's jib (jib.ts), pointing to +z from its post: a riveted beam with a stay over it, the hook drawn up under its end, and yellow bands at the end one must not stand before */
+function drawJib(s: Shape): void {
+  const { long: l, thick: t } = JIB; s.box([-0.09, -t, -0.5], [0.09, t, l], IRON, { bevel: 0.02 }); for (const y of [-t, t - 0.04]) s.box([-0.15, y, -0.5], [0.15, y + 0.04, l], IRON); s.box([-0.2, -0.26, -1.1], [0.2, 0.2, -0.5], DARK, { bevel: 0.03 });
+  s.tube([[0, t, l * 0.72], [0, 0.95, 0], [0, 0.18, -0.9]], 0.022, DARK, 6); s.box([-0.06, t, -0.06], [0.06, 1, 0.06], IRON); for (const z of [l - 0.35, l - 1.15, l - 1.95]) s.box([-0.155, -t - 0.005, z - 0.2], [0.155, t + 0.005, z + 0.2], GOLD); s.tube([[0, -t, l - 0.7], [0, -0.3, l - 0.7]], 0.05, DARK, 8);
+}
 const mark = (x: number, y: number, z: number, facing: number): Mark => ({ at: { x, y: y + 0.05, z }, facing });
 /** a sunset over the gorge: the last of it on the houses, the lamps coming on */
 const HOUR = 19, SUN = 212;
 export const lift: BuildPlace = async () => {
   const s = new Shape(), city = new Shape(), { default: cut } = await import('./lift-city.json'), rows = cut.rows as unknown as Parameters<typeof carried>[1] & object; car.put(STOPS[0]); share = 1;
+  const leans = new Euler(), arm = new Shape(); drawJib(arm); s.tube([[JIB.x, 0, JIB.z], [JIB.x, JIB.low, JIB.z]], 0.09, IRON, 10); s.box([JIB.x - 0.2, 0, JIB.z - 0.2], [JIB.x + 0.2, 0.06, JIB.z + 0.2], DARK);
   drawCar(s); tower(city); for (const y of STOPS) bridge(city, y); for (const b of PASSING.slice(0, 2)) city.box(lo(b), hi(b), DECK); for (const x of [-0.9, 0.9]) city.box([x - 0.09, STOPS[0] + PLANK.y - 0.6, PLANK.z0], [x + 0.09, STOPS[0] + PLANK.y - 0.25, PLANK.z1 - 0.3], IRON);
   // the ground of the city, on its coarse grid
   const { step, n, heights } = cut.ground, half = (n - 1) / 2, at = (i: number, j: number): V3 => [(i - half) * step, heights[j * n + i]!, (j - half) * step]; for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const a = at(i, j + 1), b = at(i + 1, j + 1), c = at(i + 1, j), d = at(i, j); city.quad(a, b, c, d, ROCK, { u0: a[0], v0: a[2] }); }
@@ -106,7 +113,7 @@ export const lift: BuildPlace = async () => {
   // (the forty stand in gold light, from the bulbs under the roof's edge)
   const lamps: Lamp[] = [...[-2, 2].map((x): Lamp => ({ at: [x, -0.5, 0], colour: [1, 0.76, 0.42], power: 16, reach: 6, kind: 'lamp' })), ...[-1, 1].flatMap((e) => [-2.6, 2.6].map((x): Lamp => ({ at: [x, 1.1, e * 3.5], colour: [1, 0.74, 0.42], power: 24, reach: 7, kind: 'lamp' })))];
   return {
-    look: { shapes: { lift: s }, movers: [{ shape: city, at: (_t: number, m: Matrix4) => { m.makeTranslation(0, down(share), 0); } }] }, things: [...(painted() ? glass() : []), round],
+    look: { shapes: { lift: s }, movers: [{ shape: city, at: (_t: number, m: Matrix4) => { m.makeTranslation(0, down(share), 0); } }, { shape: arm, at: (_t: number, m: Matrix4) => { m.makeRotationFromEuler(leans.set(-(jib.leant + (jib.lean - jib.leant) * share), -(jib.was + (jib.turn - jib.was) * share), 0, 'YXZ')).setPosition(JIB.x, JIB.low, JIB.z); } }] }, things: [...(painted() ? glass() : []), round],
     ground: { solids: own }, solids: own.map(({ x, y, z, hx, hy, hz }) => ({ x, y, z, hx, hy, hz })), lamps, lights: { clock: HOUR, open: 1, bearing: SUN },
     marks: { start: mark(0, PLANK.y, PLANK.z0 + 1.5, 0), roof: mark(2.4, 0, 1, -Math.PI / 2) }, box: { min: { x: -4, y: -2, z: -7 }, max: { x: 4, y: 5, z: 7 } },
     // (the two rails beside the car: they go by, but always stand there, and he was hidden behind one)

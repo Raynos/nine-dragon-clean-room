@@ -1,5 +1,6 @@
 // Mission 7, "Count the faces in the lift": from the plank over the first bridge onto the roof, and up. First he counts, through the glass; then they find him.
 // Who comes at which bridge is roof-fight.ts's; the car and what goes by are lift.ts's; here is what happens in between, one stop after the other.
+import { Color, Mesh, MeshBasicNodeMaterial, SphereGeometry } from 'three/webgpu';
 import type { Beat, Extra, Game } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { nightDye, nightRoster } from '../../crowd/wardrobe';
@@ -16,6 +17,7 @@ import { PASSENGERS } from '../../hero/lift';
 import { hash2 } from '../../core/rng';
 import type { Goes } from '../plain';
 import { painted } from '../m6/furnish';
+import { at, Jib, JIB, jib } from './jib';
 import { CAR, car, passes, STOPS } from './lift';
 import { Named, NAMED } from './named';
 import { LEVEL, Roof, type Side, WALK } from './roof-fight';
@@ -50,7 +52,7 @@ const FROM: Record<Side, Vec> = { left: { x: 0, y: 0.05, z: -2.4 }, right: { x: 
 /** the ride as it stands: it goes on from beat to beat, as long as the place is there */
 export class Ride implements Extra {
   /** up to which of the four bridges he has come; the first is where he gets on */ at = 0; aboard = false; t = 0; readonly seen = new Set<number>(); readonly roof = new Roof(); readonly up: Foe[] = []; private sent = false; private waved = false; private named: Named | null = null; private since = 0; private watched = 0; private strays = 0; /** the bell has rung for the bridge they are at (he gets on at one) */ private rang = true; private speed = 0; private boss: Winchman | null = null; private people: { view: CrowdView; all: Standing[] } | null = null; private over = false; private clock = 0; /** whose turn it is: who comes at bridge 1, 2, … */ wave: 1 | 2 | 3 | 4 = 1;
-  constructor(readonly game: Game) { rides.set(game, this); game.extras.add(this); game.moves = () => passes(game); passes(game); if (painted()) { void this.fill(); this.named = new Named(game); void this.named.fill(); } }
+  constructor(readonly game: Game) { rides.set(game, this); game.extras.add(this); game.scene.add(this.lamp); jib.rest(); game.moves = () => passes(game); passes(game); if (painted()) { void this.fill(); this.named = new Named(game); void this.named.fill(); } }
   static of(game: Game, fresh: boolean): Ride { const r = rides.get(game); if (r && !fresh) return r; r?.stop(); return new Ride(game); }
   /** the forty behind the glass */
   private async fill(): Promise<void> {
@@ -93,12 +95,23 @@ export class Ride implements Extra {
     const left = this.next - car.up, busy = !this.sent || !roof.out || live.length > 0, bridge = this.wave !== 3, want = left < 0.05 || (this.boss?.braked && live.length) ? 0 : left < (bridge ? RIDE.bell : 1) ? (busy && left < 1 ? 0.04 : RIDE.slow) : RIDE.fast; this.speed += Math.max(-0.8 * DT, Math.min(0.8 * DT, want - this.speed)); car.goes(Math.min(this.speed * DT, Math.max(0, left)));
     if (this.rang && (!bridge || left > RIDE.bell) && car.up > LEGS[this.wave - 1]![0] + RIDE.past) this.rang = false;
     if (bridge && left < RIDE.bell && !this.rang) { this.rang = true; game.sound('duel_point', { x: 0, y: -1, z: 0 }); game.cue('every-bell'); }
+    this.beam(busy);
     if (left < 2 && !this.waved) { this.waved = true; if (this.wave === 1) game.cue('bridge'); }
     if (left < 0.06 && !busy && this.at < this.wave) { this.at = this.wave; this.waved = false; }
+  }
+  /** the jib at the third bridge: it comes round low, and whoever does not slide under it is knocked down; the guards as well */
+  readonly arm = new Jib(); private readonly lamp = new Mesh(new SphereGeometry(0.075, 12, 8), new MeshBasicNodeMaterial({ color: 0xffffff })); private readonly glow = new Color();
+  private beam(busy: boolean): void {
+    const { arm, game } = this, { hero, fight } = game, me = fight.fighter, says = arm.tick(DT, busy && this.wave === 3 && this.sent), end = at(arm, 4);
+    if (says === 'bell') { game.sound('duel_point', end); game.sound('lever', { x: JIB.x, y: 1, z: JIB.z }); } else if (says) game.sound('lever', end);
+    const him = arm.touches(hero.pos, me.floored ? 0.5 : 1.7, 'him'); if (him && !me.safe) { if (me.scathe('beam', JIB.share, { x: him.x, y: 0, z: him.z }, JIB.knock, 'down')) game.sound('table_tap', hero.pos); arm.took('him'); }
+    for (const f of this.up) { if (!f.alive || f.yielded || f.gone) continue; const d = arm.touches(f.pos, f.st === 'down' || f.st === 'fallen' ? 0.5 : 1.7, f); if (!d) continue; arm.took(f); f.hit({ amount: Math.max(1, Math.round(f.maxHp * JIB.share)), poise: 4, knock: JIB.knock, heavy: true, dx: d.x, dz: d.z }); }
+    /* (upright it turns back in one tick: nobody sees that, and half way is no place to be drawn at) */ jib.was = Math.abs(arm.turn - jib.turn) > 1 ? arm.turn : jib.turn; jib.leant = jib.lean; jib.turn = arm.turn; jib.lean = arm.lean; jib.lit = arm.lit;
   }
   /** the stretch is left out: he stands on the roof at the next bridge */
   skip(): void { this.clear(); for (let i = 0; i < RIDE.all; i++) this.seen.add(i); this.aboard = this.sent = true; this.at = this.wave; this.speed = 0; this.waved = false; this.rang = this.wave !== 3; car.put(LEGS[this.wave - 1]![1]); this.game.put('roof'); }
   draw(dt: number): void {
+    const tip = at(jib, JIB.long + 0.06); this.lamp.position.set(tip.x, tip.y, tip.z); (this.lamp.material as MeshBasicNodeMaterial).color.copy(this.glow.setRGB(0.12 + 5 * jib.lit, 0.05 + 1.5 * jib.lit, 0.03));
     this.named?.draw(dt, this.lit); const { people, game } = this; if (!people) return; this.clock += dt;
     // (forty faces light up when the bell rings, and go out again when the bridge has gone by)
     const h = game.hero.pos; for (const [i, s] of people.all.entries()) {
@@ -130,7 +143,9 @@ const stretch = (n: 2 | 3 | 4, kind: string, text: string): Beat => ({ game, fre
   const had = rideIn(game), ride = had && !fresh ? had : Ride.of(game, true); ride.begins(n, fresh);
   const eye = (): Foe | undefined => ride.up.find((f) => (f.kind.id as string) === kind && f.alive && !f.yielded);
   const playing: Goes & { readonly todo: { text: string; at?: Vec } | null } = {
-    get todo() { const f = eye(); return f ? { text, at: f.pos } : null; },
+    // (the drone hangs 3.9 m up and 5.5 m off: just over the upper edge of the picture, unless the lens looks up a little)
+    get shot() { return n === 2 && eye() ? { tilt: 0.12 } : undefined; },
+    get todo() { if (n === 3 && ride.arm.danger) return { text: 'Slide under the beam' }; const f = eye(); return f ? { text, at: f.pos } : null; },
     tick() { ride.play(); return ride.done ? 'done' : 'on'; }, skip() { ride.skip(); }, stop() {},
   };
   return playing;

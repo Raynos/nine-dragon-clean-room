@@ -1,4 +1,5 @@
 // Mission 7 with nobody looking, as far as it is built: from Mrs Fong's book over the two slabs and down to drone seven, on the page's own runner.
+import { Jib, JIB } from '../../src/one/m7/jib';
 import { offTheEdge } from '../../pages/one/edge';
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
@@ -151,4 +152,16 @@ it('knocks at the door without a house, opens it himself, and goes through it to
 it('nobody of the forty stands in Gao, in the woman in green or in one another', () => {
   const at = [...AT.map((s) => s.at), [GREEN.x, GREEN.z] as const, [-1.6, -1.3] as const]; let least = 9;
   at.forEach((a, i) => at.slice(i + 1).forEach((b) => { least = Math.min(least, Math.hypot(a[0] - b[0], a[1] - b[1])); })); expect(least).toBeGreaterThan(.3); for (const a of AT) expect(Math.hypot(a.at[0] - GREEN.x, a.at[1] - GREEN.z)).toBeGreaterThan(.55);
+});
+
+it('swings the jib low over the roof only after a bell, takes whoever stands there once, and folds away upright', () => {
+  const arm = new Jib(), DT = 1 / 60, men = [[-2, 1.5], [0, -2.5], [2, 2], [-3.8, -2.8], [3, 0]].map(([x, z]) => ({ x: x!, y: 0, z: z! })), hits = men.map(() => 0); let bell = -1, first = -1, t = 0;
+  for (; t < JIB.first + 12; t += DT) {
+    const says = arm.tick(DT, true); if (says === 'bell' && bell < 0) bell = t;
+    men.forEach((p, i) => { const d = arm.touches(p, 1.7, i); if (!d) return; if (first < 0) first = t; hits[i]!++; arm.took(i); expect(Math.hypot(d.x, d.z)).toBeCloseTo(1, 5); });
+  }
+  expect(bell).toBeGreaterThan(4); expect(first - bell).toBeGreaterThan(JIB.warns); expect(hits).toEqual([1, 1, 1, 1, 1]);
+  // (lying flat or over it nobody is hit, and nobody once the fight is over)
+  const low = new Jib(); let any = 0; for (let k = 0; k < 900; k++) { low.tick(DT, true); if (low.touches({ x: -2, y: 0, z: 1 }, 0.5, 'low') || low.touches({ x: -2, y: 1.4, z: 1 }, 1.7, 'over')) any++; } expect(any).toBe(0);
+  const calm = new Jib(); for (let k = 0; k < 900; k++) { calm.tick(DT, false); expect(calm.does).toBe('rests'); }
 });
