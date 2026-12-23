@@ -35,6 +35,7 @@ export interface Story {
   /** What there is to see and to press while it waits for him, if it does not begin with a talk: `begins` of the tools is what starts it */ before?(t: Tools): Act;
   /** by step */ acts?: Readonly<Record<string, (t: Tools) => Act>>;
   /** Camps of the district (Ground.camps) that stay away as long as it runs, for they stand on its ground. Whoever is there already goes once he looks away */ rests?: readonly string[];
+  /** how near his own lens stands while he walks and fights in a room of this story (Running.shot of the open zone); nothing: as everywhere */ shot?(t: Tools): { readonly boom?: number; readonly rise?: number } | undefined;
   /** Two places may have the same name: a district of the big city, and a place of its own with numbers round zero. True: this story is at home in the city only; false: in the other one only */ inside?: boolean;
   /** not to be begun while one of these is running: both need the same ground */ apart?: readonly string[]; /** what the quest log says of it meanwhile */ kept?: string;
   /** it is over, and he is there: what they say and do now */ after?(t: Tools, /** it ended a moment ago */ fresh: boolean): Act;

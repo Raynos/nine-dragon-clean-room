@@ -3,11 +3,13 @@
 import type { Mark, Quest } from '../../mmo/state';
 import type { Vec } from '../../core/hook';
 import type { Part } from '../open';
+import { street } from '../people';
 import { Run } from '../stories/run';
 import type { Story } from '../stories/story';
 
 const files = import.meta.glob<{ story: Story }>('../../one/stories/*/*.ts');
 /** also those that nobody has played through yet (Story.untried) */ const ALL = /[?&]stories=all\b/.test(globalThis.location?.search ?? '');
+/** people speak of a story while he is so near one of its places (m); and so often it is asked who passes and what they say (s) */ const TALKED = 45, ASKS = 0.25;
 export default {
   id: 'stories',
   async begin(o) {
@@ -18,9 +20,17 @@ export default {
       if (makes) return; makes = true; for (const run of [...later]) if (run.wanted && !over) { later.splice(later.indexOf(run), 1); try { await run.begin(); if (over) run.end(); else runs.push(run); } catch (e) { run.end(); /* (he has gone while its people were made: there is nobody to miss it) */ if (!over) without(run.quest.id, e); } } makes = false;
     };
     void (async () => { for (const [path, get] of mine) try { const { story } = await get(); /* (he may have left while it was loading: whoever is made now, nobody ends) */ if (over) return; if ((story.untried && !ALL) || (story.inside !== undefined && story.inside !== !!o.inside)) continue; later.push(new Run(o, story)); } catch (e) { without(path, e); } await next(); })();
+    // (whoever is nearest says it, if they are near enough to be heard: src/talk/mission.ts, Street)
+    let near = Infinity, asks = 0; const passes = { draw() {}, stop() {}, nearest: () => near }, { game } = o; game.extras.add(passes);
+    const speaks = (): void => {
+      const h = game.hero.pos, about = runs.filter((r) => r.street).map((r) => ({ r, d: r.away })).sort((a, b) => a.d - b.d)[0]; game.street?.(about && about.d < TALKED ? about.r.street : null);
+      near = Infinity; for (const f of street.folk?.() ?? []) near = Math.min(near, Math.hypot(f.pos.x - h.x, (f.pos.y - h.y) * 2, f.pos.z - h.z));
+    };
     o.mmo.follows = (id) => { quests.track(id); said = ''; o.soon(); };
     return {
+      get shot() { for (const r of runs) { const s = r.shot; if (s) return s; } return undefined; },
       tick(dt) {
+        if ((asks -= dt) <= 0) { asks = ASKS; speaks(); }
         if (later.length && (wait -= dt) <= 0) { wait = 1; void next(); }
         for (const r of runs) r.tick(dt); o.offers(runs.flatMap((r) => r.offers()));
         // (of all he has begun, the step that is nearest: while it is near no mission offers to begin)
@@ -29,7 +39,7 @@ export default {
         const is = JSON.stringify([marks, logs, followed]); if (is === said) return; said = is;
         o.marks(marks); o.mmo.log('stories', logs); o.mmo.followed = followed;
       },
-      end() { over = true; for (const r of [...runs, ...later]) r.end(); o.mmo.log('stories', []); o.mmo.followed = null; o.mmo.follows = null; },
+      end() { over = true; game.extras.delete(passes); game.street?.(null); for (const r of [...runs, ...later]) r.end(); o.mmo.log('stories', []); o.mmo.followed = null; o.mmo.follows = null; },
     };
   },
 } satisfies Part;

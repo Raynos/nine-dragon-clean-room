@@ -36,8 +36,8 @@ it('the round goes on without a jump, four boxes long, and he is slower than who
   let l = 0; for (const [i, w] of way.entries()) { if (i) l += Math.hypot(w.at.x - way[i - 1].at.x, w.at.y - way[i - 1].at.y, w.at.z - way[i - 1].at.z); expect(along(w.at)).toBeCloseTo(l, 0); }
 });
 it('whoever keeps up speaks to him at the fourth box, and then stands on her mat with him', async () => {
-  const g = await begins('round'); await g.tick(0.5); await g.runs(); expect(g.puts()).toBe(0); await g.tick(16); expect(g.scenes).toContain(`${ID}/round`); expect(g.talks[0]).toBe(`${ID}/thumb`); await g.tick(3);
-  expect(g.talks[1]).toBe(`${ID}/tell`); expect(g.hero.pos.y).toBeGreaterThan(158); await g.tick(1); expect(g.quests.step(ID)?.id).toBe('boy');
+  const g = await begins('round'); await g.tick(0.5); expect(g.run().street).toBe(`${ID}/street-before`); expect(g.run().away).toBeLessThan(5); await g.runs(); expect(g.puts()).toBe(0); await g.tick(16); expect(g.scenes).toContain(`${ID}/round`); expect(g.talks[0]).toBe(`${ID}/thumb`); await g.tick(3);
+  expect(g.talks[1]).toBe(`${ID}/tell`); expect(g.hero.pos.y).toBeGreaterThan(158); await g.tick(1); expect(g.quests.step(ID)?.id).toBe('boy'); expect(g.run().street).toBe(`${ID}/street-after`);
   // (her son is asked for after a later mission: until then neither the log nor the screen speaks of a step nobody can take)
   expect(g.run().log).toBeNull(); expect(g.quests.live().map((l) => l.quest.id)).not.toContain(ID); expect(g.quests.tracked()?.quest.id).not.toBe(ID); g.zone.end();
 }, 60000);

@@ -57,6 +57,7 @@ export interface Story {
   /** what he chose in this mission, in a talk or by a mark; null: nothing yet, as after ?at= */ chose(name: string): string | null;
   /** the counter he is given: what it says on that line, and a click on it */ count(line: string): number | null; click(line: string, by?: number): number;
   /** the scene of story/lines/mN.json whose lines may be said now; null: nobody says anything. Mission.scenes says it for whole beats */ enter(scene: string | null): void;
+  /** in the free street: people say these as he passes, 'the-odds/street-before', one by one, each once; null: what the place itself has for them to say */ street?(scene: string | null): void;
 }
 /** the one game of a place. There is no other */
 export interface Game extends Place, Story {

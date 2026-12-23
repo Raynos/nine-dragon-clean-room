@@ -50,6 +50,12 @@ describe('what is said in mission 1, when', () => {
     go(60, 3); expect(all.map((x) => x[0])).toEqual(['cleaver', 'nine', 'gate', 'company']);
     expect(all[2][1]).toBeLessThan(GAP); expect(all[0][1]).toBeGreaterThan(GAP); expect(s.left).toBe(0);
   });
+  it('after a side story they say only what fits the way he chose', () => {
+    const after = read<LinesData>('story/lines/he-never-used-to-write.json').scenes.find((x) => x.id === 'street-after')!, says = (how: string | null): string[] => {
+      const s = new Street(after, new Set(), { ...NOTHING, chose: (q: string, step: string) => (q === 'he-never-used-to-write' && step === 'hui' ? how : null) }), all: string[] = []; for (let t = 0; t < 60; t += DT) { s.tick(DT, 3, true); if (s.now && all.at(-1) !== s.now.id) all.push(s.now.id); } return all;
+    };
+    expect(says('tell')).toEqual(['missing', 'he']); expect(says('write')).toEqual(['suitcase', 'lovely']); expect(says(null)).toEqual([]);
+  });
   it('a passer-by who is cut off by a fight says it again', () => {
     const s = new Street(scene('street-after')); for (let i = 0; i < 200 && !s.now; i++) s.tick(DT, 3, true);
     const id = s.now!.id; s.lasts(6); let up = 0; const t = new Street(scene('street-after')); for (let i = 0; i < 900 && !up; i++) { t.tick(DT, 3, true); if (t.now) { t.lasts(6); while (t.now) { t.tick(DT, 3, true); up += DT; } } }

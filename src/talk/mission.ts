@@ -39,8 +39,9 @@ export class Street {
   cut = false;
   private readonly todo: Outside[];
   private t = 0; private long = 0; private wait = 1.5; private calm = CALM;
-  constructor(scene: Scene, heard: ReadonlySet<string> = new Set()) { this.todo = scene.lines.filter(isSaid).filter((l) => l.how === 'street' && !heard.has(l.id)); }
-  get left(): number { return this.todo.length; }
+  constructor(scene: Scene, heard: ReadonlySet<string> = new Set(), /** what he has done: a line with `if` is said only where that is so */ private readonly known?: Known) { this.todo = scene.lines.filter(isSaid).filter((l) => l.how === 'street' && !heard.has(l.id)); }
+  get left(): number { return this.todo.filter((l) => this.fits(l)).length; }
+  private fits(l: Outside): boolean { return !this.known || holds(l.if, this.known); }
   /** how long the voice takes (s) */
   lasts(secs: number): void { this.long = Math.max(this.long, secs + 0.25); }
   /** `near`: how far the nearest of them is (m), null for nobody; `still`: nothing else is being said */
@@ -55,7 +56,7 @@ export class Street {
     }
     this.wait -= dt;
     if (this.wait > 0 || !still || this.calm < CALM || near === null || near > PASSER) return;
-    this.now = this.todo.shift() ?? null; this.t = 0; this.long = this.now ? readFor(this.now.text) : 0;
+    const i = this.todo.findIndex((l) => this.fits(l)); this.now = i < 0 ? null : this.todo.splice(i, 1)[0]!; this.t = 0; this.long = this.now ? readFor(this.now.text) : 0;
   }
 }
 
@@ -166,7 +167,7 @@ export class Words {
     if (this.people?.id === id) return;
     if (this.shown && !this.talking) this.o.voices?.stop();
     if (id) this.o.voices?.warm(this.scene(id).lines.flatMap((l) => ('who' in l ? [`${this.voice(id)}.${l.id}`] : [])));
-    this.people = id === null ? null : { id, street: new Street(this.scene(id), this.had.get(id)) };
+    this.people = id === null ? null : { id, street: new Street(this.scene(id), this.had.get(id), this.o.known) };
   }
   tick(dt: number, now: Now): void {
     for (const [name, left] of this.early) if (left <= dt) this.early.delete(name); else this.early.set(name, left - dt);

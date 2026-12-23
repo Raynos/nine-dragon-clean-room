@@ -6,8 +6,9 @@
 import type { Extra, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Mark, Quest as Logged } from '../../mmo/state';
-import { TALKS } from '../../talk/book';
+import { LINES, TALKS } from '../../talk/book';
 import { isLine } from '../../talk/data';
+import { isSaid } from '../../talk/lines';
 import type { Offer, Zone } from '../open';
 import type { Quest, Step } from '../quest';
 import { Cast } from './cast';
@@ -41,6 +42,14 @@ export class Run implements Tools {
     const { story, cast, props, o } = this; o.knows(story.places); for (const [who, role] of Object.entries(story.roles)) await cast.makes(who, role, (g) => props.makes(g));
     await story.begin?.(this); await props.readies(); this.on = true; this.owed = this.quests.done(this.quest.id); o.game.extras.add(this.after); this.counts(); this.enters(false);
   }
+  get shot() { return this.on ? this.story.shot?.(this) : undefined; }
+  /** What people who pass near its places say of it: what they always say, until something he has done in it has words of its own (`if` in story/lines). Null: nothing */
+  get street(): string | null {
+    const { quests, quest: { id }, open } = this, scenes = LINES[id]?.scenes, after = scenes?.find((s) => s.id === 'street-after'); if (!this.on || !scenes) return null;
+    if (after?.lines.some((l) => isSaid(l) && l.if && quests.holds(l.if))) return `${id}/street-after`; return (open || quests.on(id)) && scenes.some((s) => s.id === 'street-before') ? `${id}/street-before` : null;
+  }
+  /** m from him to the nearest place of it, whoever gives it included; on another floor it is further */
+  get away(): number { const h = this.o.game.hero.pos, { story: { giver, places }, cast } = this; return Math.min(...[...Object.values(places), ...(cast.has(giver) ? [cast.get(giver).pos] : [])].map((p) => Math.hypot(p.x - h.x, (p.y - h.y) * 3, p.z - h.z))); }
   private counts(): void { const { earner } = this.o.visit; this.had = { xp: earner.total, coins: earner.person.coins }; }
   /** the thing it pays by name; the gear knows whether he has had it. `owed`: the story was over before that thing was made */
   private owed = false; private gives(): void { this.owed = false; if (this.quest.pays) this.o.haul.reward(this.quest.pays); }
