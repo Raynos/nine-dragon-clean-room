@@ -18,6 +18,8 @@ export interface Climb {
 }
 /** m he may fall from it at most: over 25 it kills (docs/research/v2-for-real/plan/zone.md, "Climbs and falls") */
 export const DEEP = 24;
+/** m that the view's telescope and the prize keep from where an iron sets him down; the telescope stands so far to his left (src/zone/laid.ts) */
+const CLEAR = .8, ASIDE = .85;
 const flat = (a: At, b: At): number => Math.hypot(a[0] - b[0], a[2] - b[2]);
 /** where he stands after each step; null: there is no such iron */
 export const places = (c: Climb, hooks: readonly Hook[]): (At | null)[] => c.steps.map((s) => {
@@ -32,6 +34,8 @@ export function faults(c: Climb, own: { hooks: readonly Hook[]; finds: Finds }, 
     if ('goes' in s && to[1] - was[1] > high) out.push(`step ${i + 1} is ${(to[1] - was[1]).toFixed(1)} m high`);
     if (to[1] - c.from[1] > DEEP) out.push(`step ${i + 1} is ${(to[1] - c.from[1]).toFixed(1)} m over where he began`); was = to;
   });
-  const near = (what: 'view' | 'prize'): void => { const f = (what === 'view' ? own.finds.views : own.finds.hidden).find((x) => x.id === c[what]); if (!f?.on) { out.push(`there is no ${what} ${c[what]}`); return; } const p: At = [f.on.at.x, f.on.at.y, f.on.at.z]; if (!at.some((q) => q && flat(p, q) < 14 && Math.abs(p[1] - q[1]) < 1.5)) out.push(`the ${what} does not lie on the way`); }; near('view'); near('prize');
+  const near = (what: 'view' | 'prize'): void => { const f = (what === 'view' ? own.finds.views : own.finds.hidden).find((x) => x.id === c[what]); if (!f?.on) { out.push(`there is no ${what} ${c[what]}`); return; } const p: At = [f.on.at.x, f.on.at.y, f.on.at.z]; if (!at.some((q) => q && flat(p, q) < 14 && Math.abs(p[1] - q[1]) < 1.5)) out.push(`the ${what} does not lie on the way`);
+    /* (an iron with something on its landing is not offered to him: src/zone/open/hooks.ts, `free`) */ const out0 = 'from' in f ? (f.from + f.to) / 2 : null, thing: At = out0 === null ? p : [p[0] + Math.cos(out0) * ASIDE, p[1], p[2] - Math.sin(out0) * ASIDE];
+    c.steps.forEach((s, i) => { const q = at[i]; if ('line' in s && q && flat(thing, q) < CLEAR && Math.abs(p[1] - q[1]) < 1.5) out.push(`the ${what} stands where the iron ${s.line} sets him down`); }); }; near('view'); near('prize');
   if (was[1] - c.from[1] < 5) out.push('it goes less than 5 m up'); return out;
 }

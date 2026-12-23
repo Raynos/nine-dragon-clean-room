@@ -24,7 +24,9 @@ export const zone: Ground = {
     { id: 'the-well.six', name: 'Nobody pays twice', text: 'Beat them and those who come after', of: 6, counts: from, at: at(-83, 38.5) },
   ],
   finds: {
-    views: [{ id: 'rail', name: 'Over the edge', ...on('view'), from: (-28 + 110) * RAD, to: (-28 + 250) * RAD, shows: 60, down: 0.35 }],
+    views: [{ id: 'rail', name: 'Over the edge', ...on('view'), from: (-28 + 110) * RAD, to: (-28 + 250) * RAD, shows: 60, down: 0.35 },
+      // from the terrace's edge over the pipes and the trusses, at the end of the hidden climb
+      { id: 'terrace', name: 'From the terrace', on: { at: { x: -11.4, y: 216.5, z: 37.4 }, facing: 100 * RAD }, from: 40 * RAD, to: 160 * RAD, shows: 60, down: 0.25 }],
     // behind the chandler's house, where nobody but he goes; and what a basket has brought up to the terrace
     hidden: [{ id: 'behind-chandler', look: 'kitbag', paint: 'olive', ...on('find 1'), holds: { pockets: 5 } }, { id: 'terrace', look: 'parcels', ...on('find 2'), holds: { base: 'step-boots', grade: 2 } },
       // the school bag that came off its rope, where the crooked bridge ends at the boards; what a porter put down half way up the stair; the toll men's box, behind their table; and what nobody has fetched from the deck

@@ -9,7 +9,9 @@ import { markOn } from './roof-homes';
 const ROOF = { at: { x: 145.46, y: ALONG.foot + 5.95, z: 25.86 }, facing: SOUTH };
 const all: Finds = {
   views: [{ id: 'terrace-rail', name: 'Red Door terrace', on: card.spots.view!, from: OUT + .9, to: OUT - .9, shows: 60, down: .12 },
-    { id: 'terrace-homes', name: 'Over the roof homes', on: markOn(-9.2, .4, -20, .4), from: markOn(-9.2, .4, -20, 9).facing, to: markOn(-9.2, .4, -14, -14).facing, shows: 60, down: .22 }],
+    { id: 'terrace-homes', name: 'Over the roof homes', on: markOn(-9.2, .4, -20, .4), from: markOn(-9.2, .4, -20, 9).facing, to: markOn(-9.2, .4, -14, -14).facing, shows: 60, down: .22 },
+    // on that roof, at the end of the hidden climb: back along the whole terrace, with the chest between him and where his line sets him down
+    { id: 'terrace-house', name: 'All of the terrace', on: { at: { x: 143.4, y: ALONG.foot + 5.95, z: 26.7 }, facing: SOUTH }, from: SOUTH - 1, to: SOUTH + 1, shows: 60, down: .2 }],
   hidden: [
     { id: 'terrace-tower', look: 'red-chest', on: at(-27.4, 10.7, SOUTH), holds: { base: 'reed-hat', grade: 2 } }, { id: 'terrace-roof', look: 'iron-chest', on: ROOF, holds: { base: 'step-boots', grade: 2 } },
     { id: 'terrace-slit', look: 'bundle', paint: 'red', on: at(-2.2, -14.8, NORTH), holds: { pockets: 5 } }, { id: 'terrace-gap', look: 'keepsake-box', on: at(24.95, -4.4, OUT), holds: { pockets: 6 } },

@@ -18,10 +18,11 @@ export const CART_SPOTS = { noodles: at(CART.s, CART.q - 1.75, OUT), 'noodles-ke
 
 /** the lists' names in by-hand.ts */
 export const TAILOR = 'red-door-tailor', CARTS = 'red-door-cart';
+// (behind his table one walks through: rail and chest stood so close to its northern end that whoever went in there was caught)
 export const tailorThings = (): Placed[] => [
   { name: 'square-table', at: spot(TABLE.s, TABLE.q), turn: FACES_OUT }, { name: 'quilt', at: spot(TABLE.s + .02, TABLE.q - .04, .82), turn: FACES_OUT + 8, small: true },
-  { name: 'coat-rail', at: spot(TABLE.s - 1.65, WALL + .42), turn: FACES_OUT + 4 }, { name: 'folding-screen', at: spot(TABLE.s + 1.2, WALL + .2), turn: FACES_OUT, small: true },
-  { name: 'costume-chest', at: spot(TABLE.s - 1.05, TABLE.q - .1), turn: FACES_OUT - 14 }, { name: 'red-robe', at: spot(TABLE.s + 1.18, WALL + .36, .52), turn: FACES_OUT, small: true },
+  { name: 'coat-rail', at: spot(TABLE.s - 2.05, WALL + .42), turn: FACES_OUT }, { name: 'folding-screen', at: spot(TABLE.s + 1.2, WALL + .2), turn: FACES_OUT, small: true },
+  { name: 'costume-chest', at: spot(TABLE.s - 3.35, WALL + .4), turn: FACES_OUT + 5 }, { name: 'red-robe', at: spot(TABLE.s + 1.18, WALL + .36, .52), turn: FACES_OUT, small: true },
 ];
 export const cartThings = (): Placed[] => [
   { name: 'noodle-cart', at: spot(CART.s, CART.q), turn: FACES_IN }, { name: 'soup-boiler', at: spot(CART.s + .65, CART.q + .02, 1), turn: FACES_IN + 10, small: true },

@@ -1,5 +1,5 @@
 // The hidden climbs (`climb` on a district's card, src/zone/city/climb.ts) by keys: up from the street with his line, iron after iron, to the view and the prize at the end.
-export const save = 'after-mission-6', as = { level: 9, coins: 100 }, opens = ['west-market', 'kitchen-line', 'hum-street', 'drowned-market'];
+export const save = 'after-mission-6', as = { level: 9, coins: 100 }, opens = ['west-market', 'kitchen-line', 'hum-street', 'drowned-market', 'red-door', 'the-well', 'riverside'];
 /** West Market's: where he begins, each iron with the floor it brings him to and the way he looks at it, the view and the chest (card.ts and finds.ts there) */
 const FROM = [-200.9, 250.2, 64.3], LODGING = { at: [-206.86, 62.67], floor: 259.6 }, SCALE = { at: [-205.28, 54.22], floor: 266.6 }, VIEW = [-206.63, 52.16], CHEST = [-208.88, 47], KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
 /** Kitchen Line's: up to the ledge by the gate, on to the roof kitchens, under the railway to the southern row */
@@ -7,7 +7,10 @@ const LINE = { from: [-181, 250.2, -11.9], ledge: { at: [-175.8, -13.5], floor: 
 /** those of one iron each: where he begins, the iron, the floor up there, the view and what is to be opened */
 const ONE = [
   { id: 'hum-street', what: 'the umbrella roof', from: [71.12, 215.1, -165.7], iron: [76.52, -166.4], floor: 221.72, view: [77.52, -166.1], chest: [79.22, -169.5] },
-  { id: 'drowned-market', what: 'the roof across the hall', from: [103.5, 103.1, 160.09], iron: [100.5, 162.99], floor: 113.5, view: [99.33, 163.7], chest: [99.79, 166.15] },
+  { id: 'drowned-market', what: 'the roof across the hall', from: [103.5, 103.1, 160.09], iron: [100.5, 162.99], floor: 113.5, view: [100.76, 165.6], chest: [98.81, 167.42] },
+  { id: 'red-door', what: 'the small house', from: [151.54, 192.1, 30.49], iron: [147.9, 26.3], floor: 197.9, view: [143.4, 26.7], chest: [145.46, 25.86] },
+  { id: 'the-well', what: 'the terrace', from: [-7.6, 211.1, 39.7], iron: [-11.9, 40], floor: 216.41, view: [-11.4, 37.4], chest: [-12.4, 38.4] },
+  { id: 'riverside', what: 'the end of the row', from: [-73.49, 64.1, -67.67], iron: [-72.66, -70.93], floor: 77, view: [-72, -79.6], chest: [-76.4, -76.4] },
 ];
 const looks = (w, x, z) => w.p.evaluate(([x, z]) => { const { hero, cam } = window.one.game; cam.yaw = Math.atan2(x - hero.pos.x, z - hero.pos.z) + Math.PI; }, [x, z]);
 /** by keys to a place on the floor he stands on */

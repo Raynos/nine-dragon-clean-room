@@ -18,6 +18,8 @@ import { BRACES, CLIMB, RAD, SOUTH, THROAT, TOP, on, toCity } from './where';
 const mark = (deg: number, r: number, turn: number, by = 0, y = 0.05) => ({ at: toCity(...on(deg, r, y, by)), facing: (deg + turn) * RAD });
 export const card: Card = {
   // The enemies' floors are felt with this card (src/zone/city/bake.ts): whoever changes `box`, `covers`, `gone` or `unpainted` has them felt again
+  // beside the porters' hoist up on the terrace
+  climb: { name: 'the terrace', sign: { at: [-11.35, 216.1, 39.05], turn: 59 }, from: [-7.6, 211.05, 39.7], steps: [{ line: 'terrace' }], view: 'terrace', prize: 'terrace' },
   open: true, stops: { stop: 'The Well' }, id: 'the-well', number: 7, name: 'The Well', box: { min: { x: -50, y: 176.5, z: -48 }, max: { x: 54, y: 228, z: 95.4 } }, covers: [TOP, SOUTH, THROAT, CLIMB], gone: BRACES, unpainted: [TOP, SOUTH, { min: { x: -1, y: 210, z: 82 }, max: { x: 33, y: 225.9, z: 104 } }],
   // (CLIMB is the stair's topmost flight: it ends in the Night Market's floor, and there the market's own `covers` begin)
   walk: [{ min: { x: -50, y: 209, z: -10 }, max: { x: 40, y: 226, z: 54 } }, { min: { x: 2, y: 209, z: 50 }, max: { x: 12, y: 218, z: 84 } }, { min: { x: 1, y: 209, z: 82 }, max: { x: 20.4, y: 226, z: 94.5 } }],

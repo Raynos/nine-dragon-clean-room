@@ -121,6 +121,7 @@ export const endSolids = (): BoxCol[] => [
   end(CAGE.u1 - 0.02, BACK, CAGE.out, 90), end(SHELF.u0 - 0.03, FACE, SHELF.out, -90),
   // the sheet of tin over half the cage: one comes down on it, and through the open half beside it
   box(TOP.u0, TOP.u1, CAGE.top + 0.03, CAGE.top + 0.05, TOP.v0, TOP.v1),
+  /* the city's own water tank on the first roof: it is drawn there and had nothing in it */ { x: -73.3, y: ROOF + 0.75, z: -76.35, hx: 0.55, hy: 0.75, hz: 0.55 },
   ...AERIALS.map(({ at }): BoxCol => ({ x: at.x, y: ROOF + 0.08, z: at.z, hx: 0.2, hy: 0.08, hz: 0.2 })),
 ];
 /** Up from the yard to the roof, beside the balcony: over the last pillar's head, which stands out from the edge */
