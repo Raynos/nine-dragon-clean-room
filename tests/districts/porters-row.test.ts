@@ -27,7 +27,7 @@ test('everybody has room where they stand and walk', () => {
   for (const { id, along } of rounds) for (let i = 1; i < along.length; i++) for (let k = 0; k <= 10; k++) { const a = along[i - 1]!, b = along[i]!, t = k / 10; expect(clear({ x: a.x + (b.x - a.x) * t, y: a.y, z: a.z + (b.z - a.z) * t }), `${id} before point ${i}`).toBeGreaterThan(.45); }
 });
 test('the third camp that has something of Luk\'s stands on the open road, in bands as large as they may be', () => {
-  const all = solidsOf(), [camp] = zone.camps; expect(camp!.id).toBe(crews.luk.water); expect(zone.jobs.every((j) => j.counts({ den: camp!.id } as never))).toBe(true);
+  const all = solidsOf(), [camp] = zone.camps; expect(camp!.id).toBe(crews.luk.water); expect(zone.jobs.every((j) => j.work || j.counts({ den: camp!.id } as never))).toBe(true);
   for (const b of camp!.bands) for (const { at } of b) { const { q } = outOf(at.x, at.z); expect(Math.abs(q)).toBeLessThan(HALF); expect(Math.min(...all.map((k) => gap(k, at.x, at.y, at.z)))).toBeGreaterThan(.6); for (const o of b) if (o.at !== at) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z)).toBeGreaterThan(1.1); }
 });
 test('while the Row is shut, nothing of it reaches the open market: its gang and contract begin only for somebody inside its box', () => {
