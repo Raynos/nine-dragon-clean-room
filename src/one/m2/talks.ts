@@ -29,10 +29,10 @@ export function talkWith(game: Game, id: string, them: Standing, who: string, o:
   };
 }
 /** He walks to somebody, and has to say so: the use key, or a step nearer still */
-export function walkTo(game: Game, them: Standing, word: string, o: { near?: number; /** may he speak to them yet? */ ready?(): boolean; tick?(dt: number): void; draw?(dt: number): void; stop?(): void } = {}): Playing {
+export function walkTo(game: Game, them: Standing, word: string, o: { near?: number; /** may he speak to them yet? */ ready?(): boolean; tick?(dt: number): void; draw?(dt: number): void; stop?(): void } = {}): Playing & { readonly to: Vec } {
   const near = o.near ?? 2.4, ready = (): boolean => o.ready?.() ?? true; let on = false; them.looks = () => (flat(game.hero.pos, them.pos) < 9 ? game.hero.pos : null);
   return {
-    hands: 'walk', use: () => (ready() && flat(game.hero.pos, them.pos) < near + 0.8 && Math.abs(game.hero.pos.y - them.pos.y) < 1.5 ? { at: { ...them.pos, y: them.pos.y + 1.6 }, word, press() { on = true; } } : null),
+    hands: 'walk', /** whoever he is to speak to, from the first moment on */ get to() { return them.pos; }, use: () => (ready() && flat(game.hero.pos, them.pos) < near + 0.8 && Math.abs(game.hero.pos.y - them.pos.y) < 1.5 ? { at: { ...them.pos, y: them.pos.y + 1.6 }, word, press() { on = true; } } : null),
     tick(dt) { o.tick?.(dt); return on || (ready() && flat(game.hero.pos, them.pos) < near * 0.7 && game.hero.grounded && Math.abs(game.hero.pos.y - them.pos.y) < 1) ? 'done' : 'on'; }, draw: (dt) => o.draw?.(dt), stop: () => o.stop?.(),
   };
 }

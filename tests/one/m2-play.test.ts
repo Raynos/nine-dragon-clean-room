@@ -65,6 +65,8 @@ class Desk {
     g.tick(p, run.phase !== 'on'); const u = p?.use?.(); if (u) u.press(); const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && run.phase !== 'on') this.playing = null;
     if (Math.round(this.t * 60) % 15 === 0) { if (run.phase === 'on' && this.playing && this.game) this.draws(this.game, this.playing); }
   }
+  /** where the screen's mark stands, as src/mmo/page.ts asks for it */
+  get marked(): { x: number; y: number; z: number } | null { type At = { x: number; y: number; z: number } | null; const p = this.playing as (Playing & { to?: At; todo?: { at?: At } }) | null; return p?.to ?? p?.todo?.at ?? p?.use?.()?.at ?? null; }
   /** what a picture asks of a beat: nothing of it may break */
   private draws(g: PlayedGame, p: Playing): void {
     if (g.id === 'roof') return g.draw(0.25, 1, p); p.draw?.(0.25, 1); const lens = p.lens?.(0.25); if (lens) for (const v of [lens.eye.x, lens.eye.y, lens.eye.z, lens.look.yaw, lens.look.pitch, lens.fov]) expect(Number.isFinite(v)).toBe(true); const own = p.body?.(0.25); if (own) g.him.update(0.25, own); for (const e of g.extras) e.draw?.(0.25); void p.black; void p.offer;
@@ -109,7 +111,12 @@ describe('mission 2, played', () => {
       expect(await d.until(() => d.events.some((e) => e.type === 'again'), 8), `${id} is lost`).toBe(true); expect(await d.until(() => d.run.phase === 'on', 5)).toBe(true); expect(d.run.beat.id).toBe(id); expect(d.visit.quests.step('m2')?.id).toBe(step); expect(d.game!.lost).toBe(false); expect(f.hp).toBeGreaterThan(0);
     }
   });
-  it('can be gone on with from every beat, as after a reload', async () => {
-    for (const id of order) { const d = new Desk(); d.run.begin(id); expect(await d.until(() => d.run.phase === 'on', 5), id).toBe(true); await d.until(() => false, 0.6); expect(d.run.phase, id).not.toBe('broken'); d.run.stop(); }
+  // (in two halves: on a busy machine all of them in one took longer than a test may)
+  it.each([['the wall and the station', 0, 7], ['the train and what follows', 7, order.length]] as const)('can be gone on with from every beat, as after a reload: %s', async (_, from, to) => {
+    for (const id of order.slice(from, to)) { const d = new Desk(); d.run.begin(id); expect(await d.until(() => d.run.phase === 'on', 5), id).toBe(true); 
+      // (whoever has to walk sees where: a mark that is a real place, and not where he stands already. Asked at once: whoever begins beside the bag has it open a tick later)
+      if (['carried', 'burnt', 'fair', 'alone', 'platform', 'bridge', 'drop', 'bag', 'home'].includes(id)) { const to = d.marked, h = d.game!.hero.pos; expect(to && [to.x, to.y, to.z].every(Number.isFinite), `${id} has a mark`).toBe(true); expect(Math.hypot(to!.x - h.x, to!.y - h.y, to!.z - h.z), `${id}: how far`).toBeGreaterThan(0.5); }
+      await d.until(() => false, 0.6); expect(d.run.phase, id).not.toBe('broken');
+      d.run.stop(); }
   }, 240000);
 });

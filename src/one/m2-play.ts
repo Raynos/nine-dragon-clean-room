@@ -51,7 +51,7 @@ const drop: Beat = ({ game, fresh }) => {
   if (fresh) game.put('bridge'); const { hero } = game; let off = false, t = 0;
   const near = (): boolean => { const p = hero.pos; return p.y > BRIDGE - 0.4 && Math.hypot(p.x - 6.2, p.z - TRACK) < 1.7; };
   return {
-    hands: 'walk', use: () => (!off && near() && roofUnder(clock.t, GAP + 0.6, 0.8) ? { at: { x: GAP, y: BRIDGE + 1, z: TRACK }, word: 'Jump', press() { off = true; hero.walk = { to: { x: GAP + 2, y: hero.pos.y, z: TRACK }, pace: 1, facing: Math.PI / 2 }; } } : null),
+    hands: 'walk', /** the gap in the rail */ to: { x: GAP, y: BRIDGE + 1, z: TRACK }, use: () => (!off && near() && roofUnder(clock.t, GAP + 0.6, 0.8) ? { at: { x: GAP, y: BRIDGE + 1, z: TRACK }, word: 'Jump', press() { off = true; hero.walk = { to: { x: GAP + 2, y: hero.pos.y, z: TRACK }, pace: 1, facing: Math.PI / 2 }; } } : null),
     tick(dt) { const { pos } = hero; if (off && (t += dt) > 2) { off = false; t = 0; hero.walk = null; } if (Math.abs(pos.z - TRACK) < 1.7 && pos.x > GAP - 0.4 && pos.y < ROOF + 0.45 && roofUnder(clock.t, pos.x)) return 'done'; if (pos.y < -0.45) { hero.walk = null; off = false; game.put('bridge'); } return 'on'; },
     stop() { hero.walk = null; },
   };
@@ -102,7 +102,7 @@ const sixForty: Beat = ({ game }) => {
 // ---------------------------------------------------------------- the bag, and home
 const bag: Beat = ({ game }) => {
   gone(game); const him = king(game), { marks } = game; him.hide(false); seen(him.body); him.put(marks.by.at.x, marks.by.at.z, marks.by.facing); him.looks = () => game.hero.pos; game.put('bag'); opened.on = false; let t = -1; const at = { x: -1.4, y: 1, z: marks.bag.at.z + 0.9 };
-  return { hands: 'walk', /* (the lens rests on the bag: nobody sees the market being built, and it was in the middle of the talk after this) */ get early() { return t > 0.3 ? 'market' : undefined; }, use: () => (t < 0 && flat(game.hero.pos, at) < 1.9 ? { at, word: 'Open', press() { t = 0; opened.on = true; } } : null), tick: (dt) => (t >= 0 && (t += dt) > 4.2 ? 'done' : 'on'), skip() { if (t >= 0) t = 9; }, lens: () => (t < 0 ? null : shot({ x: -0.55, y: 1.62, z: at.z - 0.25 }, { x: at.x, y: 0.98, z: at.z }, 44)), stop() {} };
+  return { hands: 'walk', get to() { return t < 0 ? at : null; }, /* (the lens rests on the bag: nobody sees the market being built, and it was in the middle of the talk after this) */ get early() { return t > 0.3 ? 'market' : undefined; }, use: () => (t < 0 && flat(game.hero.pos, at) < 1.9 ? { at, word: 'Open', press() { t = 0; opened.on = true; } } : null), tick: (dt) => (t >= 0 && (t += dt) > 4.2 ? 'done' : 'on'), skip() { if (t >= 0) t = 9; }, lens: () => (t < 0 ? null : shot({ x: -0.55, y: 1.62, z: at.z - 0.25 }, { x: at.x, y: 0.98, z: at.z }, 44)), stop() {} };
 };
 const envelope: Beat = ({ game }) => { gone(game); const him = king(game), { marks } = game; opened.on = true; him.hide(false); seen(him.body); him.put(marks.by.at.x, marks.by.at.z, marks.by.facing); game.put('bag'); const p = talkWith(game, 'envelope', him, 'rail-king', { high: 1.8, face: 1.1 }), stop = p.stop.bind(p); p.stop = () => { opened.on = false; stop(); }; return p; };
 const seat = once((game: Game) => stand(game, FONG, 'lamp'));

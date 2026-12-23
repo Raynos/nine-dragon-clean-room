@@ -168,7 +168,7 @@ export const countOut: Beat = ({ game, fresh }) => {
 export const seat: Beat = ({ game, fresh }) => {
   const c = Cast.in(game), walk = walkers(game), at = DOOR.seat; if (fresh) { game.put('beside'); c.put('guest', GUEST, { x: -0.35, z: 0.35, facing: 0 }); game.cue('eighty-seven'); } { const s = c.put('sleeper', LATE, { x: at.x, z: at.z, facing: PI }); s.st.mode = 'sit'; s.st.seat = 0.46; } let up = false, step = 0;
   const path = [{ x: 0.2, z: at.z - 0.25 }, { x: 0.2, z: -0.9 }, { x: 0.8, z: 1.1 }];
-  return { hands: 'walk', use: () => (!up && far(game, game.marks.seat.at) < 1.5 ? { at, word: 'Wake him', press: () => { up = true; c.has('sleeper')!.st.mode = 'move'; walk.goes('sleeper', LATE, at, path[0], PI, 1.2); } } : null), stop() {},
+  return { hands: 'walk', /** the sleeper; and then the mat by the door, where he counts him out */ get to() { return up ? { ...DOOR.mat } : game.marks.seat.at; }, use: () => (!up && far(game, game.marks.seat.at) < 1.5 ? { at, word: 'Wake him', press: () => { up = true; c.has('sleeper')!.st.mode = 'move'; walk.goes('sleeper', LATE, at, path[0], PI, 1.2); } } : null), stop() {},
     tick() { const s = c.has('sleeper')!; if (up && !s.walking && step < path.length - 1) { step++; walk.goes('sleeper', LATE, path[step - 1], path[step], 0, 1.7); } walk.tick(); return up && step === path.length - 1 && !s.walking && game.hero.pos.z > -1.2 ? 'done' : 'on'; } };
 };
 export const talk88: Beat = ({ game }) => {

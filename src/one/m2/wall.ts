@@ -19,7 +19,7 @@ import { TOWER } from './valley';
 import { beam, washing } from './wall-look';
 
 /** where each piece begins again, and how high he has to stand for the next (m) */
-const FROM = { carried: 'foot', burnt: 'first', fair: 'second', alone: 'ledge' } as const, UP = { carried: 19.5, burnt: 30.5 } as const;
+const FROM = { carried: 'foot', burnt: 'first', fair: 'second', alone: 'ledge' } as const, UP = { carried: 19.5, burnt: 30.5 } as const, /** and where it leads */ TO = { carried: 'first', burnt: 'second', fair: 'ledge', alone: 'top' } as const;
 
 /** She talks as she climbs: at the kit's 3.5 m/s they would be up before she has said a third of it. Still faster than he is (2.2) */
 const PACE = { up: 2.5, side: 2.2 };
@@ -80,7 +80,7 @@ export const climbs = (id: keyof typeof FROM): Beat => ({ game, fresh }) => {
   let far = false, hangs = 0;
   return {
     // (a deadly fall: from the highest ledge again, with Yun and her load, and not where he lies)
-    hands: 'walk', fallLoses: true, get offer() { return climb.pair.offer ? { press: 'attack' as const, text: 'Cut the washing line' } : null; },
+    hands: 'walk', fallLoses: true, /** the next floor over him, and the roof last */ to: game.marks[TO[id]].at, get offer() { return climb.pair.offer ? { press: 'attack' as const, text: 'Cut the washing line' } : null; },
     // (the first holds end where the next are to the right of them: whoever only pushes up hangs there)
     get prompt() { return hangs > 1.5 ? { press: 'walk' as const, text: 'Climb right' } : null; }, body: (dt) => climb.carried(dt),
     tick(dt) {
