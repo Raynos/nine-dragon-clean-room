@@ -41,7 +41,7 @@ export function decks(s: Shape): void {
 }
 /** the railings: iron along the street, and round both decks */
 export function railings(s: Shape): V3[][] {
-  const lines: V3[][] = RAILS.map(([[n, x], [m, y]]) => [city(n, x, EDGE - 0.06), ...(m > n ? [city(n, 6, EDGE - 0.06)].filter(() => x < 6) : []), city(m, y, EDGE - 0.06)]);
+  const lines: V3[][] = RAILS.map(([[n, x], [m, y]]) => [city(n, x, EDGE - 0.06), ...(m > n ? [...(x < 6 ? [city(n, 6, EDGE - 0.06)] : []), /* (round the corner of the paving, or it cuts the lane before the pier to 1.1 m) */ city(m, -PIER, EDGE - 0.06)] : []), city(m, y, EDGE - 0.06)]);
   for (const deck of DECKS) { const q = sections(deck), first = q[0]!, last = q[q.length - 1]!; lines.push([first.a, mix(first.d, first.a, 0.02), ...q.slice(1).map((v) => mix(v.d, v.a, 0.02)), mix(last.c, last.b, 0.02), last.b]); }
   for (const l of lines) rail(s, l, { high: 1.05, every: 1.6, paint: { scan: 'metal-flaking', tint: [1.7, 0.75, 0.55], wet: 0.9, grime: 0.3 } }); return lines;
 }

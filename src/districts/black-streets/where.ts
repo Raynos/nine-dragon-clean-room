@@ -50,6 +50,8 @@ export const SHUT: readonly (readonly [V3, V3])[] = [
 /** all that is drawn and stands here */
 /** the whole gorge under the lid: the city's plain pieces that lie wholly in here are not drawn, gorge.ts draws them (the same numbers in tools/zone/gorge.py). It begins just over the water, which stays the city's to swim in; what stands in the water lies in the boxes of covers.json, between the middles of the waters */
 export const GORGE = { min: { x: -128, y: 11.45, z: 41 }, max: { x: -40, y: 63.9, z: 247 } };
+/** The city's boards over the joints between two bays, 14 cm high: hidden here with everything of the city's, but solid, so that he walked on air. The floor under them is ours (street.ts, `solidsOf`) */
+export const BUMPS = [FLOOR, FLOOR + UPPER.up].map((y) => ({ min: { x: -68, y: y - 0.05, z: 82 }, max: { x: -44, y: y + 0.25, z: 153 } }));
 export const BOX = { min: { x: -66, y: 10.5, z: 77 }, max: { x: -40, y: ABOVE ? 31.6 : 27, z: 158 } };
 
 /** Forty doors: two at the back of each bay, one in each of its sides, one in the pier's front. Their numbers run downstream */
