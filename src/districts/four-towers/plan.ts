@@ -47,6 +47,9 @@ export const COURT = { x1: 154.8, z0: -109.6, z1: -96, pine: [147.2, -102.6], ri
 export const LANE = { x0: 136, x1: 163.2, z0: -140.98, z1: -137.32, high: 3.4 } as const;
 /** the goods lift at the lane's end: its front, half its width, its height; the car reaches back to the cliff. And the middle of the lane */
 export const LIFT = { x: 161.4, half: 1.05, high: 2.5, z: (LANE.z0 + LANE.z1) / 2 } as const;
+/** Before the lift three of them play dice on a crate by the north wall, their backs to the lane. Along it stand the laundry's carts, and between those and the south
+ *  wall one gets by unseen: carts from x to x, their two sides (z), the middle of that gap, and how near one must come before they notice (m) */
+export const DICE = { x: 155.6, z: -140.5, carts: [152, 153.9, 155.8, 157.7], long: 1.3, z0: -138.9, z1: -138.44, gap: -137.88, notices: 1.6 } as const;
 /** the kitchen's hatch in the lane's north wall: its middle, half its width */
 export const HATCH = { x: 143.4, half: 1.3, from: .98, to: 2.05 } as const;
 /** the small door in the garden wall: the middle of its hole (z), how wide and how high; the wall's face */

@@ -17,6 +17,8 @@ export const GATES: readonly (readonly [x0: number, z0: number, x1: number, z1: 
 
 export function courtFloor(wet: Shape): void {
   const y = Y + .018, step = 2.4, flat = (a: number, b: number, c: number, d: number, A: number, by: typeof PALE, up = 0): void => wet.quad([a, y + up, d], [b, y + up, d], [b, y + up, c], [A, y + up, c], by, { uv: [[a, -d], [b, -d], [b, -c], [A, -c]] });
+  // behind the bare wall, up to the first tower's foot
+  flat(FROM - .6, x1 + .3, z0 - 1.9, z0 - .2, FROM - .6, PALE, -.012);
   const n = Math.round((z1 - z0) / 1.7);
   for (let i = 0; i < n; i++) { const c = z0 + (z1 - z0) * i / n, d = z0 + (z1 - z0) * (i + 1) / n; let a = east(d), top = east(c); for (let b = Math.ceil((a + .4) / step) * step; a < x1; b += step) { const e = Math.min(b, x1); flat(a, e, c, d, top, (i + Math.round(b / step)) % 2 ? PALE : { ...PALE, tint: [1.16, 1.1, 1] }); a = top = e; } }
   for (let x = 141.6; x < x1; x += 4.8) wet.quad([x, y + .003, z1], [x + .04, y + .003, z1], [x + .04, y + .003, z0], [x, y + .003, z0], BRONZE);

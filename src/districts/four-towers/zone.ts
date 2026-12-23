@@ -1,5 +1,5 @@
-// The first street as a place of fights: before the garden tower the house's own guards check names, and at the far end of the servants' lane hired blades wait
-// for a word from upstairs. Between them it stays quiet, or Yeung would hear of it. His fight and his gallery are not here.
+// The first street as a place of fights: before the garden tower the house's own guards check names, and at the far end of the servants' lane hired blades play
+// dice until they hear a word from upstairs; the weak slip by behind the laundry's carts, the strong needn't. Between them it stays quiet, or Yeung would hear of it. His fight and his gallery are not here.
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
@@ -7,11 +7,11 @@ import type { Gambling } from '../../life/table-look';
 import type { Camp, Ground } from '../../zone/grounds';
 import { card } from './card';
 import { LEVERS } from './lift';
-import { LANE, ROCK, Y, spot } from './plan';
+import { DICE, LANE, ROCK, Y, spot } from './plan';
 
 const NAMES = 'four-towers.names', BLADES = 'four-towers.blades', RAD = Math.PI / 180;
 interface Mid { x: number; y: number; z: number }
-const names: Mid = { x: 133, y: Y, z: -159.4 }, blades: Mid = { x: 157.3, y: ROCK, z: -139.15 };
+const names: Mid = { x: 133, y: Y, z: -159.4 }, blades: Mid = { x: DICE.x, y: ROCK, z: DICE.z };
 const at = (m: Mid, x: number, z: number) => ({ x: m.x + x, y: m.y + .05, z: m.z + z }), man = (m: Mid, id: string, x: number, z: number, turn: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(m, x, z), facing: turn * RAD });
 const camp = (id: string, name: string, m: Mid, hx: number, hz: number, more: Pick<Camp, 'level' | 'respawn' | 'bands'>): Camp => ({ id, name, mark: at(m, 0, 0), box: { min: { x: m.x - hx, y: m.y - 1, z: m.z - hz }, max: { x: m.x + hx, y: m.y + 2.5, z: m.z + hz } }, ...more });
 const from = (den: string) => (f: Foe): boolean => f.den === den;
@@ -24,10 +24,11 @@ export const zone: Ground = {
       [man(names, 'shield', -.9, 1.6, 10), man(names, 'shield', .9, 1.7, -10), man(names, 'baton', .3, -2.6, 0)],
       [man(names, 'baton', -.8, 1.4, 15), man(names, 'shield', 1, 1.2, -15), man(names, 'dashsword', 0, -2.8, 0)],
     ] }),
-    camp(BLADES, 'Hired blades', blades, 3.7, 1.6, { level: 18, respawn: 120, bands: [
-      [man(blades, 'knives', -2.2, .3, -90), man(blades, 'spear', .6, -.4, -90), man(blades, 'dashsword', 3, .4, -90)],
-      [man(blades, 'spear', -1.8, -.3, -90), man(blades, 'knives', .9, .5, -90), man(blades, 'knives', 2.9, -.4, -90)],
-    ] }),
+    // They play dice, their backs to the lane, and hear nobody who keeps behind the laundry's carts: a patrol that walks nowhere, and notices whoever comes too near
+    { ...camp(BLADES, 'Hired blades', blades, 4.2, 3.2, { level: 18, respawn: 120, bands: [
+      [man(blades, 'knives', -.95, .1, 90), man(blades, 'spear', 0, .75, 180), man(blades, 'dashsword', .95, .1, -90)],
+      [man(blades, 'spear', -.95, .1, 90), man(blades, 'knives', 0, .75, 180), man(blades, 'knives', .95, .1, -90)],
+    ] }), walks: { by: { x: 0, y: 0, z: 0 }, pace: 1, notices: DICE.notices } },
   ],
   jobs: [
     { id: 'four-towers.the-names', name: 'Not on the list', text: 'Beat the guards before the garden tower', of: 3, counts: from(NAMES), at: at(names, 0, 0) },
