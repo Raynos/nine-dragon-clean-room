@@ -12,6 +12,7 @@ import type { BodyParams } from '../../hero/params';
 import { lerp, ss } from '../../hero/rng';
 import { tied } from '../../foes/bosses/lo-body';
 import { hangs } from '../../foes/bosses/sung-body';
+import type { Bearing } from '../bearing';
 import { collarOf, elbow, type Dressed } from '../m12/folk';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB, dim = (c: RGB, k: number): RGB => c.map((v) => v * k) as RGB;
@@ -39,7 +40,7 @@ function string(W: Wardrobe): void {
   const on = laid(W).waist(-0.42, yb, 0.02 * s); for (const [x, y] of [[0.028, 0.017], [-0.03, 0.014], [0.012, -0.085], [-0.014, -0.07]] as const) cord(g, [0, 0.35, 0.7, 1].map((u) => on(x * s * u, y * s * u - 0.006 * s * u * u, 0.004 * s * Math.sin(u * 3), V())), 0.004 * s, MAT.cloth, CORD, skin, 5);
 }
 const cook = (up: boolean): Dressed => ({
-  seed: 1759, params: { sex: 1, age: 54, neck: 0.012, height: 1.57, build: -0.6, muscle: 0.3, shoulders: 1, skin: 0.32, pallor: 0.35, legRatio: -0.03, hands: 1.05 },
+  seed: 1759, params: { sex: 1, age: 54, neck: 0.018, height: 1.57, build: -0.6, muscle: 0.3, shoulders: 1, skin: 0.32, pallor: 0.35, legRatio: -0.03, hands: 1.05 },
   outfit: {
     ...base, coat: { col: SMOCK, trim: SMOCK_EDGE, hem: 0.74, flare: 0.022, sleeve: up ? 1.02 : 1.8, wide: 1.15, sash: null, belt: null }, trousers: TROUSERS, legs: { end: 1.68, wide: 0.012 }, boots: BARE,
     hair: hairOf('knot', 0.35), apron: { col: APRON, edge: HEM },
@@ -76,25 +77,26 @@ export function cookThings(body: Hero): CookThings {
 
 // ---------------------------------------------------------------- the ten
 type Kind = 'shirt' | 'jacket' | 'jumper' | 'vest';
-interface One { kind: Kind; p: Partial<BodyParams>; col: number; under?: number; legs: number; end: number; wide?: number; sleeve: number; hem?: number; cut: CutName; grey: number; patch?: 'L' | 'R' | 'both'; worn: number }
+interface One { kind: Kind; /** how he stands while nobody speaks to him */ stands: Bearing | null; p: Partial<BodyParams>; col: number; under?: number; legs: number; end: number; wide?: number; sleeve: number; hem?: number; cut: CutName; grey: number; patch?: 'L' | 'R' | 'both'; worn: number }
+// (no two backs alike: two are bent, two are drawn out thin, three had shoulders once and still have the bones, one keeps hold of a bad arm)
 // (work blue, rust, bottle green, plum, mustard: what the riverside wears, and what ten months have left of it)
 const TEN: readonly One[] = [
-  { kind: 'jacket', p: { sex: 0, age: 61, height: 1.7, build: -0.6, muscle: 0.25, skin: 0.36 }, col: 0x5a6672, under: 0x8c8878, legs: 0x3d3f42, end: 1.8, sleeve: 1.76, cut: 'thin', grey: 0.9, patch: 'both', worn: 0.8 },
-  { kind: 'shirt', p: { sex: 0, age: 33, height: 1.76, build: -0.7, muscle: 0.45, skin: 0.4 }, col: 0x7d776a, legs: 0x4a4640, end: 1.55, wide: 0.012, sleeve: 0.95, cut: 'back', grey: 0, worn: 0.9 },
-  { kind: 'jumper', p: { sex: 1, age: 28, height: 1.6, build: -0.6, muscle: 0.2, skin: 0.3 }, col: 0x6e4f45, legs: 0x3f4650, end: 1.7, sleeve: 1.84, cut: 'tail', grey: 0, patch: 'R', worn: 0.7 },
-  { kind: 'vest', p: { sex: 0, age: 47, height: 1.68, build: -0.45, muscle: 0.4, skin: 0.44 }, col: 0x4c5a4d, under: 0x969081, legs: 0x46433c, end: 1.62, wide: 0.01, sleeve: 1.4, cut: 'side', grey: 0.3, worn: 0.8 },
-  { kind: 'shirt', p: { sex: 1, age: 66, height: 1.52, build: -0.5, muscle: 0.15, skin: 0.4 }, col: 0x5d4d5a, legs: 0x38383c, end: 1.74, sleeve: 1.6, hem: 0.74, cut: 'knot', grey: 0.95, patch: 'L', worn: 0.6 },
-  { kind: 'jacket', p: { sex: 0, age: 24, height: 1.81, build: -0.75, muscle: 0.3, skin: 0.34 }, col: 0x6d6a5c, under: 0x4d5458, legs: 0x4b5058, end: 1.72, sleeve: 1.62, cut: 'back', grey: 0, worn: 0.9 },
-  { kind: 'jumper', p: { sex: 0, age: 55, height: 1.66, build: -0.4, muscle: 0.3, skin: 0.42 }, col: 0x7a6a45, legs: 0x413d37, end: 1.8, sleeve: 1.5, cut: 'side', grey: 0.7, patch: 'both', worn: 0.8 },
-  { kind: 'vest', p: { sex: 1, age: 41, height: 1.63, build: -0.6, muscle: 0.3, skin: 0.35 }, col: 0x565266, under: 0x8a877c, legs: 0x4a463f, end: 1.58, wide: 0.014, sleeve: 1.1, cut: 'bob', grey: 0.15, worn: 0.7 },
-  { kind: 'shirt', p: { sex: 0, age: 19, height: 1.71, build: -0.8, muscle: 0.2, skin: 0.38 }, col: 0x66757c, legs: 0x54504a, end: 1.66, sleeve: 1.72, cut: 'side', grey: 0, patch: 'L', worn: 1 },
-  { kind: 'jacket', p: { sex: 1, age: 36, height: 1.67, build: -0.55, muscle: 0.35, skin: 0.42 }, col: 0x50574a, under: 0x7e6a62, legs: 0x3c3b40, end: 1.68, sleeve: 1.8, cut: 'plait', grey: 0.05, worn: 0.8 },
+  { kind: 'jacket', stands: 'before', p: { sex: 0, age: 61, height: 1.7, build: -0.5, muscle: 0.25, skin: 0.36, stoop: 0.85, shoulders: 0.97 }, col: 0x5a6672, under: 0x8c8878, legs: 0x3d3f42, end: 1.8, sleeve: 1.76, cut: 'thin', grey: 0.9, patch: 'both', worn: 0.8 },
+  { kind: 'shirt', stands: 'loose', p: { sex: 0, age: 33, height: 1.79, build: -0.3, muscle: 0.6, skin: 0.4, shoulders: 1.1, legRatio: 0.1 }, col: 0x7d776a, legs: 0x4a4640, end: 1.55, wide: 0.012, sleeve: 0.95, cut: 'back', grey: 0, worn: 0.9 },
+  { kind: 'jumper', stands: 'nurses', p: { sex: 1, age: 28, height: 1.6, build: -0.65, muscle: 0.2, skin: 0.3 }, col: 0x6e4f45, legs: 0x3f4650, end: 1.7, sleeve: 1.84, cut: 'tail', grey: 0, patch: 'R', worn: 0.7 },
+  { kind: 'vest', stands: 'folded', p: { sex: 0, age: 47, height: 1.64, build: -0.1, muscle: 0.55, skin: 0.44, shoulders: 1.08, legRatio: -0.3 }, col: 0x4c5a4d, under: 0x969081, legs: 0x46433c, end: 1.62, wide: 0.01, sleeve: 1.4, cut: 'side', grey: 0.3, worn: 0.8 },
+  { kind: 'shirt', stands: null, p: { sex: 1, age: 66, height: 1.52, build: -0.3, muscle: 0.15, skin: 0.4, stoop: 1, legRatio: -0.15 }, col: 0x5d4d5a, legs: 0x38383c, end: 1.74, sleeve: 1.6, hem: 0.74, cut: 'knot', grey: 0.95, patch: 'L', worn: 0.6 },
+  { kind: 'jacket', stands: null, p: { sex: 0, age: 24, height: 1.84, build: -0.95, muscle: 0.2, skin: 0.34, stoop: 0.35, shoulders: 0.95, legRatio: 0.35 }, col: 0x6d6a5c, under: 0x4d5458, legs: 0x4b5058, end: 1.72, sleeve: 1.62, cut: 'back', grey: 0, worn: 0.9 },
+  { kind: 'jumper', stands: 'behind', p: { sex: 0, age: 55, height: 1.68, build: -0.05, muscle: 0.4, skin: 0.42, stoop: 0.3, shoulders: 1.09, legRatio: -0.2 }, col: 0x7a6a45, legs: 0x413d37, end: 1.8, sleeve: 1.5, cut: 'side', grey: 0.7, patch: 'both', worn: 0.8 },
+  { kind: 'vest', stands: 'before', p: { sex: 1, age: 41, height: 1.61, build: -0.2, muscle: 0.35, skin: 0.35, shoulders: 1.03, legRatio: -0.25 }, col: 0x565266, under: 0x8a877c, legs: 0x4a463f, end: 1.58, wide: 0.014, sleeve: 1.1, cut: 'bob', grey: 0.15, worn: 0.7 },
+  { kind: 'shirt', stands: 'folded', p: { sex: 0, age: 19, height: 1.71, build: -0.9, muscle: 0.15, skin: 0.38, stoop: 0.5, shoulders: 0.94, legRatio: 0.15 }, col: 0x66757c, legs: 0x54504a, end: 1.66, sleeve: 1.72, cut: 'side', grey: 0, patch: 'L', worn: 1 },
+  { kind: 'jacket', stands: 'hip', p: { sex: 1, age: 36, height: 1.69, build: -0.55, muscle: 0.4, skin: 0.42, shoulders: 1.04, legRatio: 0.3 }, col: 0x50574a, under: 0x7e6a62, legs: 0x3c3b40, end: 1.68, sleeve: 1.8, cut: 'plait', grey: 0.05, worn: 0.8 },
 ];
 const grey = (h: number): RGB => { const c = hex(h), l = 0.3 * c[0] + 0.55 * c[1] + 0.15 * c[2]; return c.map((v) => lerp(v, l, 0.45) * 1.15 + 0.008) as RGB; };
 const dressed = (o: One, i: number): Dressed => {
   const col = grey(o.col), trim = dim(col, 0.75), under = o.under === undefined ? null : grey(o.under), knit = o.kind === 'jumper', vest = o.kind === 'vest';
   return {
-    seed: 1760 + i * 7, params: { neck: 0.012, legRatio: 0.02 * Math.sin(i * 2.3), pallor: 0.35, hands: 1.03, face: { fat: -0.6, cheek: 0.3 }, ...o.p },
+    seed: 1760 + i * 7, params: { neck: 0.018, legRatio: 0.02 * Math.sin(i * 2.3), pallor: 0.35, hands: 1.03, face: { fat: -0.6, cheek: 0.3 }, ...o.p },
     outfit: {
       ...base, coat: { col, trim, ...(vest ? { sleeves: under!, cuffs: dim(under!, 0.9) } : {}), hem: o.hem ?? (knit ? 0.84 : 0.8), flare: 0.014, sleeve: o.sleeve, wide: 1.12, sash: null, belt: null },
       trousers: grey(o.legs), legs: { end: o.end, wide: o.wide ?? 0.008, ...(o.wide ? { roll: true } : {}) }, boots: BARE, hair: hairOf(o.cut, o.grey), ...(o.kind === 'jacket' ? { buttons: HORN } : {}),
@@ -107,3 +109,5 @@ const dressed = (o: One, i: number): Dressed => {
 };
 /** the other ten, oldest and youngest among each other: `LONG_CELL[0]` stands beside the cook */
 export const LONG_CELL: readonly Dressed[] = TEN.map(dressed);
+/** how each of them stands, for `Standing.bears`: `LONG_BEARS[i]` belongs to `LONG_CELL[i]` */
+export const LONG_BEARS: readonly (Bearing | null)[] = TEN.map((o) => o.stands);
