@@ -26,8 +26,22 @@ function sail(s: Set4, a: V3, b: V3, c: V3, d: V3, paint: Paint, sag: number): v
   const at = (u: number, v: number): V3 => { const m = (k: 0 | 1 | 2): number => (a[k] * (1 - u) + b[k] * u) * (1 - v) + (d[k] * (1 - u) + c[k] * u) * v; return [m(0), m(1) - Math.sin(u * Math.PI) * Math.sin(v * Math.PI) * sag, m(2)]; }, n = 6;
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const q = [at(i / n, j / n), at((i + 1) / n, j / n), at((i + 1) / n, (j + 1) / n), at(i / n, (j + 1) / n)] as const; s.shape.quad(q[0], q[1], q[2], q[3], paint); s.shape.quad(q[3], q[2], q[1], q[0], paint); }
 }
+/** Two old water mains, each crooked from wall to wall and over the middle, so that whoever looks up from the hall sees no round hole. Their ends
+ *  are where the stairs are 11 m and more away from them. `houses`: the knees a shed hangs under */
+const MAINS: readonly { y: number; wide: number; knees: readonly (readonly [number, number])[]; houses: readonly number[] }[] = [
+  { y: 33, wide: 0.95, knees: [[24.6, -4.3], [10, 5.5], [-3, -4.5], [-12, 3], [-23.5, 8.5]], houses: [1, 3] },
+  { y: 21, wide: 0.75, knees: [[8.5, 23.4], [-7.5, 9], [5.5, -3], [-3, -13], [-10.5, -22.4]], houses: [1, 2] },
+];
+function main(s: Set4, n: number): void {
+  const { shape } = s, { y, wide, knees, houses } = MAINS[n]!, skin: Paint = { ...P.iron, tint: n ? [0.34, 0.42, 0.38] : [0.55, 0.32, 0.2], grime: 1 };
+  shape.tube(knees.map(([x, z], i): V3 => [x, y + (i % 2) * 0.5, z]), wide, skin, 12);
+  for (const [i, [x, z]] of knees.entries()) {
+    const to = knees[i + 1]; if (to) for (const f of [0.12, 0.5, 0.88]) { const dx = to[0] - x, dz = to[1] - z, l = Math.hypot(dx, dz), at = (q: number): V3 => [x + dx * (f + q / l), y + ((i % 2) + ((i + 1) % 2 - (i % 2)) * f) * 0.5, z + dz * (f + q / l)]; shape.tube([at(-0.12), at(0.12)], wide + 0.12, P.iron, 12); }
+    if (houses.includes(i)) shape.at([x, y - wide - 3.1, z], i * 50 + n * 30, () => shed(s, i * 2 + n + 1));
+  }
+}
 export function hung(s: Set4): void {
-  const { shape } = s;
+  const { shape } = s; for (const n of MAINS.keys()) main(s, n);
   for (const [i, { y, deg, off, shed: at }] of BEAMS.entries()) {
     const half = Math.sqrt(REACH * REACH - off * off), r = (k: number): number => hash2(i + 800, k);
     shape.at([0, y, 0], deg, () => {

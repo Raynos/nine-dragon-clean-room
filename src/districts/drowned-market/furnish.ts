@@ -127,6 +127,10 @@ function sold(): Load[] {
  *  and flat boats, tied up between the pillars. `open`: the market is held, and a paper lantern burns under every awning. In mission 4 it is not */
 export function market(s: Set4, open = false): void {
   const { shape } = s; signs(s); hanging(s, open);
+  if (open) shape.at([-1.4, 2.1, -Z - 0.01], 180, () => {
+    for (let k = 0; k < 4; k++) shape.box([-0.9 + k * 0.45, 0, 0], [-0.47 + k * 0.45, 1.8, 0.05], { ...P.planks, tint: [0.62, 0.42, 0.28] }, { bevel: 0.015 });
+    shape.at([0, 0.95, 0.07], 0, () => neonSign(shape, '麵', { size: 1.1, colour: GOLD, upright: true, power: 9, glow: 0.5, board: P.black }));
+  });
   for (let k = 0; k < 32; k++) {
     // (free: where he comes in from the two stairs and through the three arches)
     const deg = k * 11.25 + 5.6; if (!kept(k)) continue;

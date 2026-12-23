@@ -56,7 +56,7 @@ export function hanging(s: Set4, open: boolean): void {
         const y = l.y - l.cable; shape.tube([[l.x, l.y, l.z], [l.x, y, l.z]], 0.008, P.black, 5); if (!open) continue;
         // (it burns: the bulb, and its shine on the cream inside of the shade)
         turned(shape, [l.x, y, l.z], [[-0.1, 0.012], [-0.14, 0.034], [-0.185, 0.045], [-0.225, 0.032], [-0.24, 0.004]], { scan: 'plain', tint: WARM, glow: 0.9 }, 10);
-        if (l.light) shape.lamp({ at: [l.x, y - 0.32, l.z], colour: WARM, power: 13, reach: 7.5, kind: 'lamp' });
+        if (l.light) shape.lamp({ at: [l.x, y - 0.32, l.z], colour: WARM, power: 17, reach: 11, kind: 'lamp' });
       }
     });
   }

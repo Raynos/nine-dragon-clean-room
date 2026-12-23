@@ -15,6 +15,8 @@ export const facing = (deg: number): number => (deg + TURN) * RAD;
 export const FOOT = { min: { x: 72, y: 60, z: 92 }, max: { x: 168, y: 126.1, z: 188 } } as const;
 /** the bridge in the east, outside the Drum's wall: the way in on foot (bridge.ts). In tools/zone/drum.py too */
 export const EAST = { min: { x: 163.5, y: 98, z: 141 }, max: { x: 185, y: 107.5, z: 150.5 } } as const;
+/** the wall stair from the gorge's floor up to the street at the bridge (climb.ts). In tools/zone/drum.py too */
+export const CLIMB = { min: { x: 184.6, y: 62, z: 144 }, max: { x: 206, y: 112, z: 190 } } as const;
 /** The two duckboards that mission 4 does without: where the noodle bar stands, and in the way from the stair. They are taken out of the city */
 export const BOARDS = [-14, 14].map((z) => ({ min: { x: AT.x + z - 3.6, y: 63.5, z: AT.z - 3.6 }, max: { x: AT.x + z + 3.6, y: 66, z: AT.z + 3.6 } }));
 /** the hall within its walls, up to under ring 1: the plain stalls that were painted here go, ours stand in their place */
