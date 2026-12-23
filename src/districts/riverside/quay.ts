@@ -46,7 +46,7 @@ function drying(s: Shape, z: number, out: number, wide: number, seed: number): v
 }
 /** the arcade's pillars: where the city has its own, which are hidden (card.ts) and stay solid */
 const PIERS: readonly (readonly [x: number, z: number])[] = [[-72.5, -72], [-71.5, -78.5], [-70.8, -85.1], [-70.4, -91.6], [-70, -98], [-69.9, -100.7], [-69.7, -109.2], [-69.5, -117.6], [-69.5, -126.1]];
-const WALL: Paint = { scan: 'concrete-stained', tint: [0.74, 0.66, 0.54], grime: 0.9, wet: 0.5 }, TIDE: Paint = { scan: 'concrete-stained', tint: [0.36, 0.38, 0.28], grime: 1, wet: 0.8 }, BOARDS: Paint = { scan: 'wood-planks', tint: [0.42, 0.32, 0.24], grime: 0.8, wet: 0 };
+const WALL: Paint = { scan: 'concrete-stained', tint: [1.45, 1.28, 1.02], grime: 0.7, wet: 0.4 }, TIDE: Paint = { scan: 'concrete-stained', tint: [0.62, 0.66, 0.46], grime: 0.9, wet: 0.8 }, BOARDS: Paint = { scan: 'wood-planks', tint: [0.42, 0.32, 0.24], grime: 0.8, wet: 0 };
 /** round arches from pillar to pillar, dark at the foot from floods of long ago, and over the arcade a ceiling of boards on beams */
 function vault(s: Shape): void {
   for (let i = 1; i < PIERS.length; i++) {
@@ -56,6 +56,8 @@ function vault(s: Shape): void {
       for (let k = 0; k < 3; k++) s.bill((i * 5 + k * 3) % 12, [long / 2 - 0.62 + k * 0.05, 1.5 + k * 0.42, 0.56 + k * 0.003], 0.42);
     });
   }
+  // a lantern before every pillar, over the arches: without them the houses' front is a black wall at night
+  PIERS.forEach(([x, z], i) => { const f = over(z), dx = Math.sin(f), dz = Math.cos(f), at = (out: number, y: number): V3 => [x + dx * out, STREET + y, z + dz * out]; s.tube([at(0.5, 6.7), at(1.25, 6.75)], 0.03, P.dark); s.at(at(1.2, 6.25), 0, () => lantern(s, { size: 0.26, colour: i % 3 === 1 ? [1, 0.3, 0.3] : WARM })); s.lamp({ at: at(2.3, 6.3), colour: i % 3 === 1 ? [1, 0.42, 0.34] : WARM, power: 34, reach: 11, kind: 'lamp' }); });
   for (let z = SOUTH - 1; z > NORTH - 1; z -= 1.5) { const at = (a: number, q: number, y: number): V3 => { const [x, w] = arcade(a, q); return [x, STREET + y, w]; }, b = z - 1.5; s.quad(at(z, HOMES + 0.4, 5.2), at(b, HOMES + 0.4, 5.2), at(b, SHOPS + 0.2, 5.2), at(z, SHOPS + 0.2, 5.2), BOARDS, { u0: z });
     const [x, w] = arcade(z, 0.4); s.at([x, STREET, w], over(z) * RAD, () => s.box([-0.09, 4.94, -1.95], [0.09, 5.2, 1.95], P.wood, { bevel: 0.015, skip: 'Y' })); }
 }
