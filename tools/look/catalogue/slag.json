@@ -1,0 +1,9 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "melt-lip", "pack": "things", "file": "melt_lip.glb", "triangles": [314], "most": 128, "sharp": "^q_", "mosts": {"q_(cast|slag|embers|riveted|sand|forged|burnt|crust)": 256, "q_": 128}},
+  {"name": "melt-grate", "pack": "things", "file": "melt_grate.glb", "triangles": [284], "most": 128, "sharp": "^q_", "mosts": {"q_(cast|slag|embers|riveted|sand|forged|burnt|crust)": 256, "q_": 128}, "points": 128},
+  {"name": "soot-hood", "pack": "things", "file": "soot_hood.glb", "triangles": [110], "most": 128, "sharp": "^q_", "mosts": {"q_": 256}, "wall": true},
+  {"name": "mould-stack", "pack": "things", "file": "mould_stack.glb", "triangles": [574], "most": 128, "sharp": "^q_", "mosts": {"q_(cast|slag|embers|riveted|sand|forged|burnt|crust)": 256, "q_": 128}},
+  {"name": "slag-pot", "pack": "things", "file": "slag_pot.glb", "triangles": [1258], "most": 128, "sharp": "^q_", "mosts": {"q_(cast|slag|embers|riveted|sand|forged|burnt|crust)": 256, "q_": 128}},
+  {"name": "slag-lump", "pack": "things", "file": "slag_lump.glb", "triangles": [494], "most": 128, "sharp": "^q_", "mosts": {"q_(cast|slag|embers|riveted|sand|forged|burnt|crust)": 256, "q_": 128}},
+  {"name": "founder-tools", "pack": "things", "file": "founder_tools.glb", "triangles": [732], "most": 128, "sharp": "^q_", "mosts": {"q_(cast|slag|embers|riveted|sand|forged|burnt|crust)": 256, "q_": 128}}
+] }
