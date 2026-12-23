@@ -15,7 +15,7 @@ import { waterSheet } from '../../page/water';
 import { M } from '../../metrics';
 import { TIERS } from '../../render/tier';
 import { Ways } from '../../ways/bundle';
-import { CARDS, settle } from './district';
+import { CARDS, away, settle } from './district';
 import { nearest } from './marks';
 import { Dress } from './dress';
 import { Edge, closed, shuts } from './edge';
@@ -53,7 +53,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   await dress.round(MARKS[at].at); took('dress');
   const view: Scenery = {
     scene, light, ready: true, makes: () => Promise.resolve(), anew: () => { day.set(day.now); },
-    draw(dt) { dress.draw(camera.position, dt); ground.far.look(camera.position); ground.drawing.light(game?.feet ?? MARKS[at].at); ground.drawing.draw(); screen.pictures++; },
+    draw(dt) { dress.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? MARKS[at].at; day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); screen.pictures++; },
     stop() { dress.dispose(); day.dispose(); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
   };
   const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks: MARKS, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };

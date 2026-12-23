@@ -84,10 +84,13 @@ export class Day {
     (this.way.value as THREE.Vector3).set(...SUNS[name].dir); this.which.value = name === 'noon' ? 1 : 0; this.cloud.value = h.cloud; this.thrown.value = h.thrown; this.lit.value = h.lit; this.far.value = h.far; this.least.value = h.least; this.own.value = h.own; (this.haze.value as THREE.Vector2).set(...h.haze); this.at.setScalar(1e9);
     const { dark } = this; if (!dark) return; ['exposure', 'saturation', 'contrast', 'eye'].forEach((k, i) => { dark.tone[k].value = this.lens[k]! * [...h.lens, h.eye][i]!; }); if (dark.tone.glowFrom) dark.tone.glowFrom.value = h.glowFrom; dark.anew();
   }
-  /** Once a frame. Where the sun gets to him his shadow is drawn anew; in the shade only when he has gone 4 m */
+  /** He is in a district that is dressed. Its floor, its walls and everybody in it stand in the districts' own light (src/zone/city/dress.ts), and this sun's shadow
+   *  falls only on the plain city behind: then it isn't drawn anew in every frame */
+  dressed = false;
+  /** Once a frame. Where the sun gets to him his shadow is drawn anew; in the shade, and in a dressed district, only when he has gone 4 m */
   private follow(feet: { x: number; y: number; z: number }): void {
     const { file: { low, n, cell }, sun: s, at } = this, [i, j, k] = [feet.x, feet.y + 1.2, feet.z].map((v, a) => Math.min(n[a]! - 1, Math.max(0, Math.floor((v - low[a]!) / cell)))) as [number, number, number], here = this.gets[((k * n[1] + j) * n[0] + i) * 2 + (this.now === 'noon' ? 1 : 0)]!;
-    const gone = Math.hypot(at.x - feet.x, at.y - feet.y, at.z - feet.z) >= 4; if (here < 12 && !gone) return; s.shadow.needsUpdate = true;
+    const gone = Math.hypot(at.x - feet.x, at.y - feet.y, at.z - feet.z) >= 4; if ((here < 12 || this.dressed) && !gone) return; s.shadow.needsUpdate = true;
     if (!gone) return; at.set(feet.x, feet.y, feet.z);
     // whole steps of the map's own grid, seen from the sun, so that edges do not crawl
     const w = this.way.value as THREE.Vector3, step = (NEAR * 2) / s.shadow.mapSize.x, right = new THREE.Vector3(0, 1, 0).cross(w).normalize(), up = w.clone().cross(right), a = at.dot(right), b = at.dot(up);
