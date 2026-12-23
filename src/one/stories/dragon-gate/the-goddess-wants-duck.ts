@@ -172,7 +172,7 @@ function each(t: Tools, dt: number): void {
   if (visit.quests.step(ID)?.id === 'keeper' && game.hero.pos.y < G + 1) t.cue('the-net-from-below');
 }
 export const story: Story = {
-  untried: true, quest: ID, giver: 'keeper-yee', roles: ROLES,
+  quest: ID, giver: 'keeper-yee', roles: ROLES,
   places: { 'net-temple': KEEPER, 'temple-net': SEEN },
   stands: { [`${ID}/queue`]: { at: ASKS, facing: 0 }, [`${ID}/keeper`]: { at: ASKS, facing: 0 }, [`${ID}/choi`]: { at: on(4, 1.45), facing: PI }, [`${ID}/quiet`]: { at: on(4, 1.45), facing: PI }, [`${ID}/down`]: { at: { x: -2.6, y: G + 0.05, z: 127 }, facing: 0.35 } },
   follows: ['choi', 'choi-after', 'thief'], acts: { climb, fight, down },
