@@ -137,7 +137,7 @@ export class Side {
     for (const m of men) {
       if (this.of.without?.includes(m.id)) continue; const b = this.takes(m, men); if (!b) continue; seen.add(b); const { s } = b, p = this.world(m.at), y = m.at.y > 0.3 || this.of.rises ? p.y : cast.floor(p.x, p.z, s.body.group.visible ? s.pos.y : p.y), f = this.facing(m.facing), go = m.ahead ?? 0;
       s.put(p.x, p.z, s.facing + angDiff(s.facing, f) * Math.min(1, dt * 9)); s.pos.y = Math.abs(s.pos.y - y) > 1.2 ? y : s.pos.y + (y - s.pos.y) * Math.min(1, dt * 14); s.st.vel = { x: Math.sin(f) * go, y: 0, z: Math.cos(f) * go };
-      const lies = (m.lie ?? 0) > 0.5; b.lain = lies ? b.lain + dt : 0; s.st.mode = lies ? 'down' : m.stance === 'sit' ? 'sit' : 'move'; s.st.down = lies ? { t: b.lain, up: Infinity, crumples: true } : null; s.body.group.visible = true; s.draw(dt);
+      const lies = (m.lie ?? 0) > 0.5; b.lain = lies ? b.lain + dt : 0; if (b.own) s.bears = m.bears ?? null; s.st.mode = lies ? 'down' : m.stance === 'sit' ? 'sit' : 'move'; s.st.down = lies ? { t: b.lain, up: Infinity, crumples: true } : null; s.body.group.visible = true; s.draw(dt);
       if (m.lamp?.far) { if (!b.lamp) props.group.add((b.lamp = new Lamp(m.lamp.far, m.lamp.wide)).group); b.lamp.group.visible = true; b.lamp.draw(s.pos, f, m.lamp.sure, s.body.sockets.gripR); } else if (b.lamp) b.lamp.group.visible = false;
     }
     for (const b of this.bodies) if (!seen.has(b)) this.rests(b); this.of.shows?.(show, this, dt);

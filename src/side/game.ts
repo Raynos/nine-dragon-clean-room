@@ -10,7 +10,7 @@ import type { Rng } from '../core/rng';
 import { Asking, type Ask, type Hands, type Heard } from '../play/ask';
 
 /** somebody who is not in a fight */
-export interface Man { id: string; at: Vec; facing: number; dress: string; stance?: string; /** m/s the way he faces */ ahead?: number; /** 0 to 1, how far he lies down */ lie?: number; /** a lamp in his hand: how far he sees by it (m), and how sure he is that he sees somebody, 0 to 1 */ lamp?: { far: number; wide: number; sure: number } }
+export interface Man { id: string; at: Vec; facing: number; dress: string; stance?: string; /** how he holds his arms (src/one/bearing.ts); left out: as he would by himself */ bears?: 'calls'; /** m/s the way he faces */ ahead?: number; /** 0 to 1, how far he lies down */ lie?: number; /** a lamp in his hand: how far he sees by it (m), and how sure he is that he sees somebody, 0 to 1 */ lamp?: { far: number; wide: number; sure: number } }
 export interface Thing { at: Vec; size: readonly [number, number, number]; hue: number; glow?: boolean; turn?: number }
 export interface Line { from: Vec; to: Vec; hue: number; thick?: number }
 export interface Show { men: Man[]; things: Thing[]; lines: Line[]; /** how much light there is: 1 a day, 0 none */ light: number; /** where to go, if he has to go anywhere */ mark: Vec | null }
