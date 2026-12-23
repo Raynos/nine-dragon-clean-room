@@ -7,7 +7,7 @@ const NOW = () => { const o = window.one, h = o.game.hero.pos, t = document.quer
 /** W held and the lens turned to each point in turn; every change of what the screen says is written down */
 async function goes(w, points, names) {
   const maps = [], titles = []; let was = '', v = null, near = Infinity, stood = 0, longest = 0; await w.p.keyboard.down('KeyW'); const from = Date.now();
-  for (const [x, z] of points) for (near = Infinity; near > 1.6 && Date.now() - from < 30_000;) {
+  for (const [i, [x, z]] of points.entries()) for (near = Infinity; near > (i === points.length - 1 ? 1.6 : 0.7) && Date.now() - from < 30_000;) {
     await w.p.evaluate(([a, b]) => { const g = window.one.game, h = g.hero.pos; g.cam.yaw = Math.atan2(h.x - a, h.z - b); }, [x, z]); await w.wait(100); const n = await w.p.evaluate(NOW); near = Math.hypot(n.x - x, n.z - z);
     stood = v && Math.hypot(n.x - v.x, n.z - v.z) < 0.1 ? stood + 0.1 : 0; longest = Math.max(longest, stood); v = n; if (maps.at(-1) !== n.map) maps.push(n.map); if (n.title && titles.at(-1) !== n.title) titles.push(n.title);
     const is = [n.map, n.title, n.track.replace(/\d+ m\b/g, '')].join(' | '); if (is !== was) { was = is; w.say(`   ${((Date.now() - from) / 1000).toFixed(1)} s at ${n.x.toFixed(1)}, ${n.z.toFixed(1)}: ${n.map} | ${n.title} | ${n.track}`); }
@@ -15,7 +15,7 @@ async function goes(w, points, names) {
   await w.p.keyboard.up('KeyW'); w.check('he comes to the other end', near <= 1.6, `${near.toFixed(1)} m from it, ${v.x.toFixed(1)}, ${v.z.toFixed(1)}`); w.check('nothing stops him on the way', longest < 0.8, `he stood ${longest.toFixed(1)} s`);
   w.check('the round map names the two districts, once each', JSON.stringify(maps) === JSON.stringify(names), maps.join(', ')); w.check('the large title names the new district, and only that', /* (that of the district he was put into may still stand there as he sets out) */ titles.filter((t, i) => i || !t.startsWith(names[0])).length === 1 && titles.at(-1).startsWith(names[1]), titles.join(', ') || 'none came');
 }
-const TOWER = 'The New Tower', SQUARE = 'Dragon Gate Square', /* (past the corner of the slanted house, which stands south of the way) */ WAY = [[60, 143.6], [50, 143.6], [43, 146], [34, 145.6], [26, 146.2]];
+const TOWER = 'The New Tower', SQUARE = 'Dragon Gate Square', /* (along the slab, and between the end of its railing and the slanted house, where 1.3 m are left) */ WAY = [[60, 143.6], [52, 143.6], [46, 145.6], [42, 148], [38, 150.4], [35.2, 151.2], [32.4, 149.6], [30.6, 147], [26, 146.2]];
 
 export default [
   ['open', 120, (w) => w.open()],
