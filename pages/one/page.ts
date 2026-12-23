@@ -202,7 +202,7 @@ async function boot(): Promise<void> {
   /** `to`: it is a way to another part of the same place, a journey by the map. Then that part's first picture stands there meanwhile, as at a door, and goes when what is seen of it is whole */
   let away = false; const covered = async (work: () => Promise<void> | void, to?: { place: string; spot?: string; name: string }): Promise<void> => {
     const rest = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms)); covers++; dark(true); if (to) { stands(to, false); wait.textContent = 'Loading'; document.body.classList.add('loading'); }
-    try { await rest(400); /* (nothing goes on where he leaves: its ticks called for the ground there while `work` called for the ground here, and each sent the other's away again) */ away = !!to; try { if (!gone) await work(); } finally { away = false; } const t = time; while (!gone && time === t) await rest(16); if (to && !gone) await atMost(screen.shaders.all(() => screen.pictures), /* (as at a door) */ 40000); }
+    try { await rest(400); /* (nothing goes on where he leaves: its ticks called for the ground there while `work` called for the ground here, and each sent the other's away again) */ away = !!to; try { if (!gone) await work(); } finally { away = false; } const t = time; while (!gone && time === t) await rest(16); if (to && !gone) { (game as OneGame | null)?.view?.anew(); await atMost(screen.shaders.all(() => screen.pictures), /* (as at a door) */ 40000); await looks(); } }
     finally { covers--; if (!gone && !covers) { document.body.classList.remove('loading'); wait.textContent = ''; dark(false); lifts(); } }
   };
   const roam = async (f: NonNullable<typeof free>): Promise<void> => {
@@ -230,12 +230,17 @@ async function boot(): Promise<void> {
   /** he hangs from the car's edge, or stands on the platform behind it: after two seconds the page says how he gets up */
   const belows = new WeakMap<PlayedGame, Below>(), belowOf = (g: PlayedGame): Below | null => { const own = g.deck && g.rides.get('roof'); if (!own) return null; let b = belows.get(g); if (!b) belows.set(g, (b = new Below(g.hero, own))); return b; };
   const events: { type: string; id?: string; t: number }[] = []; let time = 0, offer = 0, dusk = 0, seen: string | null = null, veiled = false, behind = false, onBlack = '';
+  /** has the lamps' light come in? undefined: there is none to wait for */ const shines = (): boolean | undefined => ((game as OneGame | null)?.light as { air?: { came: boolean } } | undefined)?.air?.came;
+  /** The eye measures once more, and the sun's shade is drawn once more, just before he sees: under the cover his lens began in the wall behind him, and some of what throws shade had no shader yet */
+  const looks = async (): Promise<void> => { (game as OneGame | null)?.view?.anew(); const n = screen.pictures, by = performance.now() + 1000; while (!gone && screen.pictures < n + 3 && performance.now() < by) await new Promise((r) => setTimeout(r, 8)); };
   /** black, and nothing goes on, until a place's first pictures are whole: its shaders are made beside the drawing, and what is not ready is missing from the picture */
   const cover = (): void => {
-    veiled = true; dark(true); const ahead = warm; warm = null; const whole = async (): Promise<void> => { await ahead; step('warm'); await firstPictures({ arrived: () => (game as OneGame | null)?.arrived?.(), shaders: screen.shaders, light: () => ((game as OneGame | null)?.light as { air?: { came: boolean } } | undefined)?.air?.came, anew: () => (game as OneGame | null)?.view?.anew(), pictures: () => screen.pictures, step }); };
+    veiled = true; dark(true); const ahead = warm; warm = null; const whole = async (): Promise<void> => { await ahead; step('warm'); await firstPictures({ arrived: () => (game as OneGame | null)?.arrived?.(), shaders: screen.shaders, light: shines, anew: () => (game as OneGame | null)?.view?.anew(), pictures: () => screen.pictures, step }); };
     void atMost(whole(), /* (only so that nobody waits for ever: what is not ready then is missing from the picture. But never he himself: when this was 15 s, he stood there twice as a hat and a face) */ 40000, () => { const him = (game as OneGame | null)?.him?.group; return him && !gone ? screen.shaders.stands(him, () => screen.pictures) : undefined; }).then(async () => {
       if (gone) return; /* (tools/open-pages.mjs counts until here) */ document.documentElement.dataset.shown = 'yes'; if (chosen) { wait.textContent = ''; input.blocked = true; if (!await chosen || gone) return; input.blocked = false; }
-      veiled = false; if (free) shelf?.removeItem('spot'); /* (not before he is seen standing there: who shut the page while the street was loading stood somewhere else the next time) */ if (free) await new Promise((r) => setTimeout(r, 400)); if (gone) return; /* (his camera begins in the wall behind him, and comes out of it under the cover) */ document.body.classList.remove('loading'); wait.textContent = ''; if (!behind) dark(false);
+      veiled = false; if (free) shelf?.removeItem('spot'); /* (not before he is seen standing there: who shut the page while the street was loading stood somewhere else the next time) */ if (free) await new Promise((r) => setTimeout(r, 400)); if (gone) return;
+      /* (and the first ticks have asked for more: a shader of his own, whoever is near. Without them he was missing from the first two pictures) */ { const him = (game as OneGame | null)?.him?.group; if (free && him) { (game as OneGame | null)?.view?.anew(); await atMost(Promise.all([screen.shaders.stands(him, () => screen.pictures), screen.shaders.all(() => screen.pictures)]), 2500); await looks(); } if (gone) return; }
+      /* (his camera begins in the wall behind him, and comes out of it under the cover) */ document.body.classList.remove('loading'); wait.textContent = ''; if (!behind) dark(false);
       lifts();
     });
   };
@@ -272,6 +277,7 @@ async function boot(): Promise<void> {
     if (away) return;
     pause.talking(words.talking);
     const g = game; if (!g) { for (let n = clock.advance(dt); n > 0; n--) tick(); return; }
+    if (veiled) town?.early();
     for (let n = clock.advance(veiled ? 0 : g.fight.pace(dt * g.hero.pace)); n > 0; n--) tick();
     const now = game!, p = playing, f = now.fight.fighter;
     const evening = mission.dusk?.[run.beat.id]; if (evening !== undefined) { const to = evening; dusk = !live() && Math.abs(to - dusk) > 0.25 || dusk - to > 0.2 ? to : dusk + Math.max(0, Math.min(dt * (dusk < to ? 0.03 : 0.004), to + 0.1 - dusk)); now.light.dusk(dusk); }

@@ -69,8 +69,8 @@ export default {
     const view = await crowdOf(o, () => list, () => roofs.find((r) => away(game.hero.pos, r.box) === 0)?.sky ?? OPEN_SKY), held = new LampsHeld(game.scene); street.turns = (at, secs) => { crowd.notice(at, secs); };
     street.folk = () => (list as Somebody[]).flatMap((a) => { const h = own.get(a.who.id); if (a.scared || a.haven) return []; return [(h && folkOf(a, !!a.walk, h, h.at[a.i])) || { id: a.who.id, pos: a.pos, free: false, stays: true as const }]; });
     street.mouths = () => (list as Somebody[]).filter((a) => !a.scared && !a.haven && a.who.kind !== 'child');
-    return {
-      tick(dt) {
+    const all = {
+      tick(dt: number) {
         comes(); const { hero } = game, rain = weather(); danger.length = 0; if (!o.ground.people?.brave) for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
         crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: rain?.now ?? 0, ...(rain && { dry: (p: Vec) => rain.dry(p), covered }), danger, keep: none, runs: street.runs, posts: street.posts, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
         for (const a of crowd.awake as Iterable<Somebody>) {
@@ -85,7 +85,9 @@ export default {
         // (not over somebody who runs from a fight)
         const names = next.flatMap((a) => { const name = own.get(a.who.id)?.name; return name && a.far < KNOWN && !(a as Somebody).scared ? [{ id: `name ${a.who.id}`, kind: 'friend' as const, at: a.pos, name, over: a.seat ? SITS + a.seat : a.who.kind === 'child' ? 1.5 : 1.95 }] : []; }); if (names.length || told) o.mmo.named = names; told = names.length > 0;
       },
-      draw(dt) { view.draw(dt); }, end() { list = []; if (told) o.mmo.named = []; street.turns = null; street.folk = null; street.mouths = null; street.posts.clear(); held.told(); view.end(); },
+      draw(dt: number) { view.draw(dt); }, end() { list = []; if (told) o.mmo.named = []; street.turns = null; street.folk = null; street.mouths = null; street.posts.clear(); held.told(); view.end(); },
     };
+    /* (they came in with the first tick, and that comes after the cover has gone: the square stood empty for a second, and then all of them were there at once) */
+    return { ...all, early() { /* (never 0: how fast somebody goes is a way through that) */ all.tick(1e-3); } };
   },
 } satisfies Part;

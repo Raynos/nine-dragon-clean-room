@@ -150,6 +150,8 @@ export class CityLight extends THREE.Light {
     const { airy } = this, { cell, nx, ny, nz } = this.grids.coarse.block; if (!airy) return 0;
     const at = (v: number, low: number, n: number): number => Math.min(n - 1, Math.max(0, Math.floor(v / cell) - low)); return airy.sky[(at(p.z, airy.low[2], nz) * ny + at(p.y, airy.low[1], ny)) * nx + at(p.x, airy.low[0], nx)] / 255;
   }
+  /** nothing is being worked out, and nothing waits to be: every lamp that is there shines */
+  get still(): boolean { const { fine, coarse } = this.grids; return !this.next && !this.busy && !this.stale.fine && !this.stale.coarse && !fine.busy && !coarse.busy; }
   /** when all that was asked for is in */
   settled(): Promise<void> { return new Promise((r) => this.waiting.push(r)); }
   override dispose(): void { this.worker.terminate(); this.quick.terminate(); for (const g of [this.grids.fine, this.grids.coarse]) for (const t of Object.values(g.picture)) t.dispose(); this.near.dispose(); super.dispose(); }

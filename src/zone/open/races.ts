@@ -30,7 +30,7 @@ export const hoopsOf = ({ course, stands }: Pick<RaceAt, 'course' | 'stands'>): 
 /** the line under the clock before he starts: the way up, if there is a post for it */
 export const before = (r: Pick<RaceAt, 'load' | 'posts'>, device: string): string => (r.load ? 'There and back. Go easy round the turns' : !r.posts.length ? 'The clock starts when you move' : device === 'touch' ? 'Press the hook button to reach the green lantern' : `Hook up to the green lantern: ${press('grapple', device === 'gamepad' ? 'gamepad' : 'desktop', settings.keys).caps.join(' ')}`);
 /** `shows`: its pins, each time they change */
-function runs(o: Zone, r: RaceAt, shows: (id: string, pins: readonly Mark[]) => void): Required<Omit<Running, 'tick' | 'shot'>> & { offer: Offer } {
+function runs(o: Zone, r: RaceAt, shows: (id: string, pins: readonly Mark[]) => void): Required<Omit<Running, 'tick' | 'shot' | 'early'>> & { offer: Offer } {
   const { course: COURSE, stands: STANDS, prize } = r, ID = `race ${COURSE.id}`;
   const { game, visit, mmo, haul } = o, saved = visit.file.hero.get(racesPart), clock = new DashClock(), start = COURSE.start, place = o.fight.place as Place, look = raceLook(r); putUp(place, r); game.scene.add(look.group);
   const hoops = new Hoops(hoopsOf(r), r.ahead ?? (r.load ? 2 : Infinity)); game.scene.add(hoops.group); hoops.show(null);

@@ -21,6 +21,11 @@ test('they run from a fight and are back at their places when it is over', () =>
   const crowd = new Crowd(); crowd.add(planOf(two, 'here').plan); run(crowd, 2); const eats = [...crowd.awake].find((a) => a.who.id === 'here/eats')!; expect(eats.pos.x).toBeCloseTo(-3, 1);
   run(crowd, 5, { ...world, danger: [{ x: 0, y: 0, z: 0, r: 1 }] }); expect(eats.pos.x).toBeLessThan(-10); run(crowd, 60); expect(eats.pos.x).toBeCloseTo(-3, 1);
 });
+test('whoever is near him when a place opens stands there before anything ticks, under the cover', async () => {
+  const scene = {}, { at } = SPOTS['west-market/bridge']!; let more: () => readonly Live[] = () => []; shares(scene, { joins(m) { more = m; } });
+  const o = { place: 'city', ground: { id: 'city' }, game: { scene, marks: SPOTS, hero: { pos: at, vel: { x: 0, y: 0, z: 0 } } }, clock: { between: () => true }, fight: { foes: [], place: { phys: { below: () => null } }, seesAt: () => false }, visit: { city: { campBack: () => 0 } }, mmo: { named: [] } } as unknown as Zone;
+  const run = (await part.begin(o))!; for (let i = 0; i < 9; i++) { run.early!(); await new Promise((r) => setTimeout(r, 40)); } expect(more().length).toBeGreaterThan(15); for (const a of more()) expect(Number.isFinite(a.pos.x + a.pos.y + a.pos.z + a.vel.x + a.vel.z + a.facing), a.who.id).toBe(true); run.end!();
+});
 test('the districts\' people come once, with the city, and not again for the district he is in, whatever its ground is called', async () => {
   const scene = {}, at = SPOTS['west-market/bridge']!.at; let more: () => readonly Live[] = () => []; shares(scene, { joins(m) { more = m; } });
   const zone = (o: object): Zone => ({ place: 'city', ground: { id: 'city' }, game: { scene, marks: SPOTS, hero: { pos: at, vel: { x: 0, y: 0, z: 0 } } }, clock: { between: () => true }, fight: { foes: [], seesAt: () => false, place: { phys: { cast: () => null, below: () => null } } }, ...o }) as unknown as Zone;

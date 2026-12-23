@@ -55,7 +55,7 @@ export interface Zone extends Base {
   near(at: Vec, r: number): boolean;
   /** places by the names the quests' goals use ({ do: 'go', at: 'red-door-steps' }): he is there when he is near */ knows(places: Readonly<Record<string, Vec>>): void;
 }
-export interface Running { /** once a tick of the game, not under a menu */ tick?(dt: number): void; /** once a picture */ draw?(dt: number): void; /** his own lens a little otherwise, while nothing is played (Playing.shot) */ readonly shot?: Playing['shot']; /** he leaves the place: what it put into the scene goes */ end?(): void }
+export interface Running { /** once a tick of the game, not under a menu */ tick?(dt: number): void; /** once a picture while the place is still covered and nothing ticks: puts there what has to stand in the first picture he sees */ early?(): void; /** once a picture */ draw?(dt: number): void; /** his own lens a little otherwise, while nothing is played (Playing.shot) */ readonly shot?: Playing['shot']; /** he leaves the place: what it put into the scene goes */ end?(): void }
 export interface Part { id: string; /** left out: everywhere */ places?: readonly string[]; /** It also runs for a district he is not in, once something of that one is near him (city/beside.ts): for what lies at a place and is his who stands there. Such a part keeps nothing that there is but one of, or asks `Zone.beside`. `whole`: only while he is in another part of the same district (Card.partOf): it is one place to him, and a stair of it may have a card of its own */ beside?: true | 'whole'; begin(o: Zone): Running | void | Promise<Running | void> }
 
 /** who has gone so far (m) without a leap of so far (m) in one tick has come on foot. (By the time alone it was also he who stood still after a journey, until the district's files were there) */
@@ -143,6 +143,7 @@ export class Open {
     if (!this.changed) return; this.changed = false; mmo.marks = [...this.all.flatMap((o) => (/* (two counters of one name, here and next door, are two signs) */ o.of && o.of.id !== this.inner?.id ? o.marks.map((m) => ({ ...m, id: `${o.of!.id}/${m.id}` })) : o.marks)), ...mmo.marks.filter((m) => m.kind === 'loot')]; /* (while something is played: nobody is sent to look for work in the middle of it) */ const on = this.now; mmo.tasks = this.all.flatMap((o) => (on && !on.of && on.by !== o ? [] : o.tasks));
   }
   draw(dt: number): void { this.each((r) => r.draw?.(dt)); }
+  /** once a picture while the place is still covered (Running.early) */ early(): void { this.each((r) => r.early?.()); }
   /** he is beaten: what was played is over */
   falls(): void { const { now } = this; if (!now) return; this.now = null; this.changed = true; now.p.stop(); now.then?.('lost'); }
   private over = false;
