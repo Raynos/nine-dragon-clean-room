@@ -38,5 +38,5 @@ test('nobody who fights stands where he comes in, and no contract asks for a gan
 });
 test('whoever still lives there stands and walks below the hill, and the race and the way to the terrace are gone with the theatre', () => {
   const { people, ways } = fallen.ground, at = [...people!.stands.map((s) => s.at), ...people!.rounds!.flatMap((r) => r.along)]; expect(people!.stands.length).toBeGreaterThan(6); for (const p of at) expect(p.z).toBeGreaterThan(HEAP.out + 1);
-  expect('races' in fallen.ground).toBe(false); expect(ways!.map((w) => w.to)).toEqual(['night-market']);
+  expect('races' in fallen.ground).toBe(false); expect(ways!.map((w) => w.to)).toEqual(['night-market', 'room-on-the-stair']);
 });

@@ -12,7 +12,7 @@ export const BOARDS: readonly Board[] = [{ y: 0.12, room: 0.7 }, { y: 0.88, room
 /** in his door's own wall: from here to here */
 export const DOOR = { from: 1.2, to: 2.3 } as const, WINDOW = { from: 3, to: 6 } as const;
 export const SPOTS: Readonly<Record<string, Mark>> = {
-  /** where he comes in: the door behind him */ in: at(1.75, 5.05, N),
+  /** where he comes in: two steps from the door, looking down the room to his shelf (here the lens may stay behind him: with less than 2.2 m of arm it goes round and looks at the door, src/move/fall-cam.ts, ROOM) */ in: at(3.2, 4.4, E * 7 / 6),
   /** before what he has found */ shelf: at(7.75, 3.8, E),
   /** at the window */ window: at(4.5, 0.75, N),
 };

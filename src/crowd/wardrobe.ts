@@ -65,7 +65,8 @@ const WEAR: Readonly<Record<LookId, readonly Wear[]>> = {
     { coat: { hem: 0.74, sleeve: 0.85, belt: null }, boots: boots(1.4), apron: { col: INK, edge: OCHRE } },
     { coat: { hem: 0.8, sleeve: 1.7, belt: HIDE }, boots: boots(1.2), apron: null },
   ],
-  child: [{ coat: { hem: 0.7, sleeve: 1.7 }, boots: boots(1.4), hood: RUST }, { coat: { hem: 0.78, sleeve: 1.7 }, boots: boots(1.4) }],
+  // (no hood: from behind, on so small a body, it was a smooth red ball in place of a head)
+  child: [{ coat: { hem: 0.7, sleeve: 1.7 }, boots: boots(1.4), cap: { col: ASH, band: INK, peak: INK } }, { coat: { hem: 0.78, sleeve: 1.7 }, boots: boots(1.4) }],
 };
 /** the one everybody's eye goes to */
 export const HER = 'her';
