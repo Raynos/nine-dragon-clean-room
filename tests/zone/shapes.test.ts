@@ -1,7 +1,7 @@
 // A district's shapes are the same whether a worker drew them or the page: for each district that is split (src/districts/<id>/shapes.ts).
 import type * as THREE from 'three/webgpu';
 import { expect, test } from 'vitest';
-import { CARDS, settle, settledBy } from '../../src/zone/city/district';
+import { CARDS, laters, settle, settledBy } from '../../src/zone/city/district';
 import { TILE, asThere, buffers, cut, pack, unpack, type Shapes } from '../../src/zone/city/shapes';
 
 const all = import.meta.glob<Shapes>('../../src/districts/*/shapes.ts', { import: 'shapes', eager: true });
@@ -19,6 +19,6 @@ for (const [path, shapes] of Object.entries(all)) test(`${path.split('/').at(-2)
   for (const [k, s] of Object.entries(a.look.shapes)) for (const w of ['panes', 'boards', 'bills'] as const) expect(json(b.look.shapes[k]![w]), `${k} ${w}`).toBe(json(s[w]));
 }, 60_000);
 test('the worker has the same cards as the page, whatever he has finished', () => {
-  const state = (): string => JSON.stringify(CARDS.map((c) => [c.id, !!c.open, c.walk, Object.keys(c.spots)])), all = [...new Set(CARDS.flatMap((c) => (c.after ? [c.after.mission] : [])))];
+  const state = (): string => JSON.stringify(CARDS.map((c) => [c.id, !!c.open, c.walk, Object.keys(c.spots)])), all = [...new Set(CARDS.flatMap((c) => laters(c).map((l) => l.mission)))];
   try { for (const done of [[], all]) { settle((m) => done.includes(m)); const page = state(), sent = settledBy(); expect([...sent]).toEqual([...done].sort()); settle(() => done.length === 0); asThere({ done: sent, fence: true }); expect(state()).toBe(page); } } finally { settle(() => false); }
 });

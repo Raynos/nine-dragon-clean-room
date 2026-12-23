@@ -50,8 +50,12 @@ export interface Card {
   /** places by name, for camps, givers, shops, finds, travel: `game.marks['<id>/<name>']` */ spots: Readonly<Record<string, Mark>>;
   /** Travel stops: a spot's name, and the name on the sign that stands there: `{ stop: 'West Market' }`. Whoever has walked up to it can come back from any other */ stops?: Readonly<Record<string, string>>;
   /** Once he has finished that mission, this lies over the card (`settle`): another `walk`, other `spots`, pieces that are `gone` from then on, or, with
-   *  `open: undefined`, a district that is shut for him. The enemies' floors stay those of the card without it */ after?: { mission: string; card: Partial<Omit<Card, 'id' | 'after'>> };
+   *  `open: undefined`, a district that is shut for him. The enemies' floors stay those of the card without it.
+   *  `then`: what lies over it after later missions, in their order. The last one he has finished counts, alone: each is written whole, as it differs from the card itself */ after?: Later & { then?: readonly Later[] };
 }
+export interface Later { readonly mission: string; readonly card: Partial<Omit<Card, 'id' | 'after'>> }
+/** all that a card is after its missions, in their order */
+export const laters = ({ after }: Pick<Card, 'after'>): readonly Later[] => (after ? [after, ...(after.then ?? [])] : []);
 export interface Asked { readonly phone: boolean;
   /** has he finished that mission? It cannot change while he is in the city: a mission is another place, and the city opens anew after it.
    *  A look that asks needs an `end`, or it is kept as it was. Left out (tests): no */ done?(mission: string): boolean }
@@ -96,7 +100,8 @@ const cards = import.meta.glob<Card>('../../districts/*/card.ts', { eager: true,
 export const FENCE = !(import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).get('fence') === '0');
 /** every card, those that wait too: the floors of the enemies and the hook points are felt for all of them, before their district is let in */
 export const EVERY: readonly Card[] = Object.values(cards);
-export const CARDS: readonly Card[] = Object.values(cards).filter((c) => !c.waits).map((c) => (FENCE ? c : { ...c, open: undefined, ...(c.after && { after: { ...c.after, card: { ...c.after.card, open: undefined } } }) }));
+const shutOff = <T extends Later>(l: T): T => ({ ...l, card: { ...l.card, open: undefined } });
+export const CARDS: readonly Card[] = Object.values(cards).filter((c) => !c.waits).map((c) => (FENCE ? c : { ...c, open: undefined, ...(c.after && { after: { ...shutOff(c.after), ...(c.after.then && { then: c.after.then.map(shutOff) }) } }) }));
 /** only its code is fetched, nothing made of it */
 export const codeOf = async (id: string): Promise<void> => { await looks[`../../districts/${id}/look.ts`]?.(); };
 /** m he may be out of a box and still be there, so that nothing flickers at an edge */
@@ -138,10 +143,11 @@ export const settledBy = (): readonly string[] => known;
 /** The cards as they are for whoever has finished these missions (`after`). Asked as soon as his save is known and whenever a place opens; twice does no
  *  harm, and with another save it goes back */
 export function settle(done: (mission: string) => boolean, cards: readonly Card[] = CARDS): void {
-  known = [...new Set(cards.flatMap((c) => (c.after && done(c.after.mission) ? [c.after.mission] : [])))].sort();
+  known = [...new Set(cards.flatMap((c) => laters(c).filter((l) => done(l.mission)).map((l) => l.mission)))].sort();
   for (const c of cards) {
-    if (!c.after) continue; const first = was.get(c) ?? { ...c }, { mission, card } = c.after, is: Partial<Card> = done(mission) ? card : first; was.set(c, first);
-    Object.assign(c, Object.fromEntries(Object.keys(card).map((k) => [k, is[k as keyof typeof card]])));
+    const all = laters(c); if (!all.length) continue; const first = was.get(c) ?? { ...c }, now: Partial<Card> = all.filter((l) => done(l.mission)).at(-1)?.card ?? {}; was.set(c, first);
+    // (whatever one of its missions changes is as the last of them has it, and else as the card itself does: nothing of an earlier one stays)
+    Object.assign(c, Object.fromEntries([...new Set(all.flatMap((l) => Object.keys(l.card)))].map((k) => [k, (k in now ? now : first)[k as keyof Card]])));
   }
   for (const f of hears) f();
 }

@@ -22,7 +22,7 @@ import { Climber } from '../../src/move/climber';
 import { builtCity, type Packed } from '../../src/page/city-file';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
-import { CARDS, looksOf, spread, type Box, type Card } from '../../src/zone/city/district';
+import { CARDS, laters, looksOf, spread, type Box, type Card } from '../../src/zone/city/district';
 import { edge, type Row } from '../../src/zone/city/edges';
 import { shuts } from '../../src/zone/city/edge';
 import { unpackLand, type Land } from '../../src/zone/city/land';
@@ -44,7 +44,7 @@ const ROUND = 25, { env } = process, path = env.CITY ?? `.vite/films/${now.file.
 const rows: Record<string, readonly Row[]> = Object.fromEntries((existsSync(DIR) ? readdirSync(DIR) : []).map((f) => [f.replace('.json', ''), JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as Row[]]));
 const zipped = (file: string): ArrayBuffer => new Uint8Array(gunzipSync(readFileSync(file))).buffer;
 /** (a district that opens after a mission is open for whoever has finished it) */
-const isOpen = (c: Card): boolean => !!(c.open || c.after?.card.open), tried = CARDS.filter((c) => (only ? only.includes(c.id) : isOpen(c)));
+const isOpen = (c: Card): boolean => !!(c.open || laters(c).some((l) => l.card.open)), tried = CARDS.filter((c) => (only ? only.includes(c.id) : isOpen(c)));
 const meet = (a: Box, b: Box): boolean => (['x', 'y', 'z'] as const).every((k) => a.min[k] - ROUND < b.max[k] && b.min[k] < a.max[k] + ROUND);
 const round = (card: Card): Card[] => CARDS.filter((c) => c === card || (isOpen(c) && areasOf(card).some((a) => areasOf(c).some((b) => meet(a, b)))));
 /** Here a district is tried again only when its own files, its edges, or those of an open neighbour have changed since it last passed on this machine: to load them all takes two minutes. On the server all are, every time */

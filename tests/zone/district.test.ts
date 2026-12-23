@@ -1,6 +1,6 @@
 // What a district covers and how far off it is (src/zone/city/district.ts), and that the cards which exist name themselves rightly.
 import { expect, test } from 'vitest';
-import { CARDS, FAR, NEAR, SPOTS, away, inside, seen, settle, settles, whose, type Box, type Card } from '../../src/zone/city/district';
+import { CARDS, FAR, NEAR, SPOTS, away, inside, seen, settle, settledBy, settles, whose, type Box, type Card } from '../../src/zone/city/district';
 import { closed } from '../../src/zone/city/edge';
 import { spot as street } from '../../src/districts/west-market/where';
 import { FIRST, spot } from '../../src/zone/city/marks';
@@ -28,6 +28,12 @@ const two = (): Card[] => {
 test('a card that changes with a mission does so for whoever has finished it, twice does no harm, and with another save it is as before', () => {
   const cards = two(), [a] = cards; settle(() => false, cards); expect([a!.open, a!.spots.rise!.at.x]).toEqual([true, 1]);
   for (let i = 0; i < 2; i++) settle((id) => id === 'over', cards); expect([a!.open, a!.spots.rise!.at.x]).toEqual([undefined, 2]); settle(() => false, cards); expect([a!.open, a!.spots.rise!.at.x]).toEqual([true, 1]);
+});
+test('a card may change more than once: the last mission he has finished counts alone, however the others stand, and nothing of an earlier one stays', () => {
+  const cards = two(), [a] = cards, b = cards[1]!, is = (...done: string[]): unknown[] => { settle((id) => done.includes(id), cards); return [a!.open, a!.spots.rise!.at.x, a!.walk, settledBy()]; }, walk = [box];
+  a!.after = { ...a!.after!, then: [{ mission: 'again', card: { walk } }, { mission: 'last', card: { spots: { rise: mark(3) } } }] }; const first = b.spots;
+  expect(is()).toEqual([true, 1, undefined, []]); expect(is('over')).toEqual([undefined, 2, undefined, ['over']]); expect(is('over', 'again')).toEqual([true, 1, walk, ['again', 'over']]);
+  expect(is('over', 'again', 'last')).toEqual([true, 3, undefined, ['again', 'last', 'over']]); expect(is('last')).toEqual([true, 3, undefined, ['last']]); expect(is('over')).toEqual([undefined, 2, undefined, ['over']]); expect(is()).toEqual([true, 1, undefined, []]); expect(b.spots).toBe(first);
 });
 test('a district that is shut for him then has its shutter at the others\' ways', () => {
   const cards = two(), done = (): boolean => false; expect(closed(cards, done)).toEqual([]); settle(() => true, cards); expect(closed(cards, done).map((w) => w.to)).toEqual(['a']);
