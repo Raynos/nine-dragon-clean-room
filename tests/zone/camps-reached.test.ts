@@ -7,6 +7,7 @@ import { CARDS, EVERY } from '../../src/zone/city/district';
 import type { Ground } from '../../src/zone/grounds';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
+import { pointsOf } from '../../src/zone/works';
 
 const { city } = JSON.parse(readFileSync('pages/city/now.json', 'utf8')) as { city: string };
 const ways = new Ways(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/ways/${city}.ways`))).buffer), nav = new TileNav();
@@ -22,6 +23,13 @@ for (const card of open) test(`${card.id}: he gets to each of its camps on foot`
   for (const { id, mark, bands } of zone?.camps ?? []) for (const [name, to] of [['its mark', mark], ...bands[0]!.map((f, i) => [`its foe ${i + 1}`, f.at] as const)] as const) {
     const way = nav.path(from, to, 400_000), end = way?.at(-1) as { x: number; y: number; z: number } | { at: { x: number; y: number; z: number } } | undefined, p = end && 'at' in end ? end.at : end;
     expect(p ? Math.hypot(p.x - to.x, p.z - to.z) < 2 && Math.abs(p.y - to.y) < 1.2 : null, `${id}, ${name}`).toBe(true);
+  }
+}, 60_000);
+/** the districts he can be in: each place of a contract that is no fight is on the way too, and near enough to use */
+for (const card of open) test(`${card.id}: he gets to every place of its other contracts`, async () => {
+  const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), { spots } = card, from = (spots[BEHIND[card.id] ?? 'rise'] ?? spots.start ?? spots.stop ?? Object.values(spots)[0])!.at;
+  for (const { id, work } of zone?.jobs ?? []) for (const [i, to] of (work ? [...pointsOf(work), ...(work.kind === 'hold' ? work.from : [])] : []).entries()) {
+    const end = nav.path(from, to, 400_000)?.at(-1) as { x: number; y: number; z: number } | undefined; expect(end ? Math.hypot(end.x - to.x, end.z - to.z) < 1.4 && Math.abs(end.y - to.y) < 1.2 : null, `${id}, place ${i + 1}`).toBe(true);
   }
 }, 60_000);
 /** the floor under a foot, felt or not: at most this far off, up or down as well */

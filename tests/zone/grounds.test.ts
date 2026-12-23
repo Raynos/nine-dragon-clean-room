@@ -44,7 +44,7 @@ describe('the street once its mission is over', () => {
     const had = visit.earner.total; for (const f of [...camp()]) falls(f); run(1.5);
     expect(notes.filter((n) => n.type === 'task').map((n) => [n.name, n.what])).toEqual([['Two', 'new'], ['Two', 'done'], ['More', 'new']]); expect(notes.some((n) => n.type === 'xp' && n.from === 'Contract: Two')).toBe(true);
     expect(visit.earner.total - had).toBeGreaterThan(2 * 20); expect(haul.free).toBe(true); expect(mmo.marks[0].back).toBeGreaterThan(15);
-    r.look.yaw = 0; run(30); expect(camp().length, 'he looks at the place').toBe(0);
+    r.look.yaw = 0; run(30); expect(camp().length, 'he looks at the place').toBe(0); expect(mmo.tasks[0].lines[1].text, 'and is told so').toBe('They wait until you move on'); expect(mmo.marks.some((m) => m.id === 'g.camp')).toBe(false);
     r.look.yaw = Math.PI; run(1); expect(camp().map((f) => f.kind.id), 'behind his back, and others').toEqual(['cleaver', 'cleaver']); expect(mmo.marks[0].back).toBeUndefined();
   });
   it('knows on the next visit which camp is empty, how far the contract is, and that the rare is taken', async () => {

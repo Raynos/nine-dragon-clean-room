@@ -18,7 +18,7 @@ export const AGAIN = 600;
 const clock = (s: number): string => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, '0')}`;
 
 /** a pot in a quilted warmer, tied up in a red cloth, its lower middle at the origin */
-function parcel(s: Shape): void {
+export function parcel(s: Shape): void {
   const red = dyed([0.34, 0.035, 0.026], { grime: 0.2 }), dark = dyed([0.2, 0.02, 0.018], { grime: 0.2 }), brass = plain([0.5, 0.33, 0.12]);
   s.box([-0.14, 0, -0.12], [0.14, 0.24, 0.12], red, { bevel: 0.06 }); s.box([-0.1, 0.22, -0.085], [0.1, 0.28, 0.085], red, { bevel: 0.03 });
   s.box([-0.145, 0.1, -0.02], [0.145, 0.13, 0.125], dark, { bevel: 0.01 }); s.tube([[-0.09, 0.27, 0], [-0.03, 0.34, 0.01], [0.03, 0.34, -0.01], [0.09, 0.27, 0]], 0.016, dark); s.box([-0.03, 0.27, -0.025], [0.03, 0.32, 0.025], dark, { bevel: 0.012 });
