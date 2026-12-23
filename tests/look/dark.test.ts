@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { EYE, KEY, eyeRates, stops } from '../../src/look/dark';
+import * as THREE from 'three/webgpu';
+import { vec3 } from 'three/tsl';
+import { EYE, KEY, darkPicture, eyeRates, stops } from '../../src/look/dark';
 // @ts-expect-error plain JavaScript
 import { places } from '../../tools/look/judge/stand.mjs';
 // @ts-expect-error plain JavaScript
@@ -11,6 +13,15 @@ describe('the eye', () => {
   it('does nothing in the light it likes', () => expect(stops(KEY)).toBeCloseTo(0));
   it('opens in the dark and closes in the bright, never by more than 1.5 stops', () => { expect(stops(1e-6)).toBe(EYE); expect(stops(50)).toBe(-EYE); expect(EYE).toBe(1.5); });
   it('does not lift the deep to the brightness of the street: two stops darker stays darker', () => expect(stops(KEY / 4)).toBeLessThan(2));
+});
+describe('the eye has a picture to read', () => {
+  const renderer = { reversedDepthBuffer: false, getMRT: () => null } as unknown as THREE.WebGPURenderer;
+  /** (it calls sample() on it while three writes the shader. An expression has none: on a phone without haze the whole city was drawn without an eye) */
+  const reads = (o: Parameters<typeof darkPicture>[3]): unknown => darkPicture(renderer, new THREE.Scene(), new THREE.PerspectiveCamera(), o).reads;
+  const either = [false, true];
+  for (const phone of either) for (const haze of either) for (const glow of either) for (const steady of either)
+    it([phone ? 'phone' : 'computer', haze && 'haze', glow && 'glow', steady && 'steady'].filter(Boolean).join(', '), () => expect(typeof (reads({ phone, glow, steady, ...(haze ? { haze: () => vec3(1) as never } : {}) }) as { sample?: unknown }).sample).toBe('function'));
+  it('and none where there is no eye', () => expect(reads({ phone: true, grade: false })).toBeNull());
 });
 describe('the eye, held while a light goes out', () => {
   /** its opening after so many seconds before a picture that wants `want`, as the shader steps it: one share when it opens, one when it closes */

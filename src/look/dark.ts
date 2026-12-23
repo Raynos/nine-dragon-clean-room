@@ -112,7 +112,7 @@ export interface DarkOpts { phone?: boolean; shade?: boolean; glow?: boolean; gr
   /** haze over the scene: given the light so far and the depth picture, gives the light behind the haze */
   haze?: (light: N, depth: N) => N }
 
-export interface Dark { pipeline: THREE.RenderPipeline; tone: Record<string, N>; scenePass: N; clear(m: THREE.Material): void; render(): void;
+export interface Dark { pipeline: THREE.RenderPipeline; tone: Record<string, N>; scenePass: N; /** the picture the eye measures by how bright it is; null: it has no eye */ reads: N | null; clear(m: THREE.Material): void; render(): void;
   /** Keeps the eye as open as it is, when a light goes out: else it opens and gives the light back. 1 holds it, 0 lets it go, and
    *  between them it follows slowly, as eyes get used to the dark. Whoever holds it lets it go. Not before the place is
    *  loaded and has been looked at: held on a half-made, dark picture it stays wide open and all burns out. */
@@ -157,7 +157,7 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
   tone.cap!.value = steady ? 176 : 64; light = vec4(min(max(light.rgb, 0), tone.cap), 1);
   let still: N = light;
   if (steady) { /* (three would make this picture itself, with a depth nobody reads, and keep it on the card when the place is gone) */ const now: N = rtt(light, null as never, null as never, { depthBuffer: false, type: THREE.HalfFloatType } as never); made.push(now); const over: N = traa(now, depth, scenePass.getTextureNode('velocity'), camera as THREE.PerspectiveCamera); made.push(over); still = over.getTextureNode(); }
-  else if (o.haze) made.push(still = rtt(light));
+  /* (the eye reads its brightness out of a picture. Without haze there was none on a phone: nothing was read, and nobody saw it but in the console) */ else if (o.haze || o.grade !== false) made.push(still = rtt(light, null as never, null as never, { depthBuffer: false, type: THREE.HalfFloatType } as never));
   const halo: N = o.glow === false ? null : bloom(still, DARK.glow, .72, DARK.glowFrom);
   // (in the sun every wall is brighter than `glowFrom`, and the glow of all of them is a veil: such a place starts it higher)
   if (halo) { made.push(halo); tone.glow = halo.strength; tone.glowFrom = halo.threshold; }
@@ -175,7 +175,7 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
     if (!steady) { const last: N = rtt(vec4(seen, 1), null as never, null as never, { depthBuffer: false } as never); made.push(last); seen = grained((fxaa(last) as N).rgb); }
   }
   pipeline.outputNode = vec4(seen, 1);
-  return { pipeline, tone, scenePass, hold(much) { if (eye) eye.held = much; }, anew() { eye?.anew(); }, tick(dt) { if (eye) eye.past = (eye.past ?? 0) + dt; }, dispose() { for (const n of made) n.dispose(); pipeline.dispose(); }, clear(m) { if (!nothing) return;
+  return { pipeline, tone, scenePass, reads: eye && still, hold(much) { if (eye) eye.held = much; }, anew() { eye?.anew(); }, tick(dt) { if (eye) eye.past = (eye.past ?? 0) + dt; }, dispose() { for (const n of made) n.dispose(); pipeline.dispose(); }, clear(m) { if (!nothing) return;
       // only while the picture is drawn: a mirror or a sky box has no slopes and speeds to leave alone
       Object.defineProperty(m, 'mrtNode', { configurable: true, get: () => (renderer.getMRT() ? nothing : null) }); }, render() { tone.time.value = (tone.time.value + .37) % 97; pipeline.render(); } };
 }
