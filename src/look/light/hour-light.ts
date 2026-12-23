@@ -12,10 +12,12 @@ import { filmAt, shadeAt, hourAt, lift, sunOf, another, type Hour } from './hour
 import { WEATHER, under, type Weather } from './storm';
 import type { CityLight } from './light';
 import type { Haze } from './haze';
+import { softShade } from './soft-shade';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 const NEAR = 64;
+/** how much of a full day it is, 0 to 1: nothing at the hours of dusk and dawn (a day of 1), all of it from ten to three */ export const clear = (day: number): number => Math.min(1, Math.max(0, (day - 1) / 2.5));
 /** The day's film, against the deep's (dark.ts DARK): times its exposure, saturation, contrast, glow and dark corners, and from where the glow begins. Found by the look rows on the sunny street: open shade, honest colours, no veil. */
 export const DAY = { exposure: 1.044, saturation: 1.22, contrast: 0.638, corners: 0.35, glow: 0.75, glowFrom: 6, shadow: new THREE.Vector3(0.92, 1, 1.19), light: new THREE.Vector3(1.02, 0.995, 1.02) };
 /** and on top of it for an eye that stands in the shade beside the sun (hours.ts `shadeAt`): times the exposure and the contrast, which else presses a tenth of the sun's light down to a sixtieth */
@@ -35,10 +37,10 @@ export class HourLight {
   tone?: { node: { value: unknown }; own: number }[];
   /** the picture step's other numbers, if the day may lean them (`DAY`) */
   film?: Film; private lean = 0;
-  private readonly colour = common(new THREE.Color()); private readonly eye = common(new THREE.Vector3()); private readonly at = new THREE.Vector3(1e9, 0, 0); private readonly drawn = new THREE.Vector3();
+  /** the sun, on every face: a room that no sunbeam reaches holds it at 0 (src/zone/city/indoors.ts) */ readonly colour = common(new THREE.Color()); private readonly eye = common(new THREE.Vector3()); private readonly at = new THREE.Vector3(1e9, 0, 0); private readonly drawn = new THREE.Vector3();
   private readonly zenith = common(new THREE.Color()); private readonly skyline = common(new THREE.Color()); private readonly glow = common(new THREE.Color()); private readonly way = common(new THREE.Vector3(0, 1, 0));
   constructor(scene: THREE.Scene, private readonly light: CityLight, private readonly haze: Haze | null, shadow = 2048) {
-    const s = this.sun, c = s.shadow.camera; s.castShadow = shadow > 0; s.shadow.mapSize.setScalar(shadow || 1); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 420 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; s.shadow.autoUpdate = false; s.shadow.radius = 2;
+    const s = this.sun, c = s.shadow.camera; s.castShadow = shadow > 0; s.shadow.mapSize.setScalar(shadow || 1); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 420 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; s.shadow.autoUpdate = false; (s.shadow as N).filterNode = softShade(shadow > 1024);
     const far: N = shadow ? smoothstep(NEAR * 0.72, NEAR * 0.92, length(positionWorld.sub(this.eye))) : 1;
     // (the colour is asked once a face, so the grid's answer rides in it)
     (s as N).colorNode = Fn(() => this.colour.mul(mix(1, light.grids.air(positionWorld).sun, far)))();
@@ -62,7 +64,7 @@ export class HourLight {
   set(clock: number, weather: Weather = WEATHER.dry): void {
     this.clock = clock; const h = (this.hour = { ...under(hourAt(clock), weather), ...(this.bearing === null ? {} : { bearing: this.bearing }) }), sun = sunOf(h), { light, haze } = this, put = (u: N, c: readonly number[]): void => { (u.value as THREE.Color).setRGB(c[0], c[1], c[2]); };
     put(this.colour, h.sun); put(this.zenith, h.zenith); put(this.skyline, h.skyline); put(this.glow, h.glow); put(this.strip, [0, 0, 0]); this.sunk.value = 0; this.cloud.value = 0.6 * Math.min(1, weather.rain); (this.way.value as THREE.Vector3).set(...sun.dir);
-    const k = lift(h); light.thrown.value = h.thrown / k; put(light.round, h.round.map((v) => v / k)); light.grids.lift.value = k; light.daylight(h.day); put(light.sky, h.sky); put(light.ground, h.ground); this.sun.visible = true;
+    const k = lift(h); light.thrown.value = h.thrown / k; put(light.round, h.round.map((v) => v / k)); light.grids.lift.value = k; light.daylight(h.day); light.fill.value = clear(h.day); put(light.sky, h.sky); put(light.ground, h.ground); this.sun.visible = true;
     if (haze) { put(haze.sky, h.sky.map((v, i) => v * h.air[i])); put(haze.tint, h.tint); put(haze.sunLight, h.sun); (haze.sunWay.value as THREE.Vector3).set(...sun.dir); haze.thick.value = 0.0011 * h.haze; (haze.clear.value as THREE.Vector2).set(...h.clear); haze.over.value = h.over; haze.seen.value = h.seen; (haze.deep.value as THREE.Vector3).y = h.mist; } this.home.value = h.home;
     this.lens();
     if (another(light.sun, sun)) { light.sun = sun; light.again(); }

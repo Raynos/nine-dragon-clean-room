@@ -10,6 +10,7 @@ import { bytesOf } from '../../src/core/base64';
 import { mx_noise_float, normalWorld as faces } from 'three/tsl';
 import { Fn, cameraPosition, clamp, dot, exp, float, length, max, mix, normalize, output, positionWorld, positionWorldDirection, pow, smoothstep, texture3D, vec2, vec3, vec4 } from '../../src/look/tsl';
 import { darkPicture, type Dark } from '../../src/look/dark';
+import { softShade } from '../../src/look/light/soft-shade';
 import { lowCity, withHills } from '../../src/look/light/hills';
 import type { Look } from '../../src/page/draw';
 import type { Tier } from '../../src/render/tier';
@@ -62,7 +63,7 @@ export class Day {
   readonly look = (material: THREE.Material) => (renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, tier: Tier): Look => {
     renderer.toneMapping = THREE.NoToneMapping; scene.background = null; scene.fog = null;
     const phone = tier.name === 'phone', all = new THREE.AmbientLight(0xffffff, 1), s = this.sun, c = s.shadow.camera;
-    s.castShadow = !this.without.has('sun'); s.shadow.mapSize.setScalar(tier.shadowMap); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 320 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; s.shadow.radius = 2; s.shadow.autoUpdate = false;
+    s.castShadow = !this.without.has('sun'); s.shadow.mapSize.setScalar(tier.shadowMap); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 320 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; (s.shadow as N).filterNode = softShade(!phone); s.shadow.autoUpdate = false;
     // (a place is read half a cell off the wall, so that no wall reads its own inside)
     const off: N = positionWorld.add(normalWorld.mul(this.file.cell * 0.6));
     (all as N).colorNode = Fn(() => { const { lamps, open } = this.air(off), to: N = positionWorld.sub(this.he), d: N = length(to);

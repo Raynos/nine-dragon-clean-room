@@ -37,6 +37,8 @@ export interface Weather {
   cut?: N;
   /** the share of homes with a light in the window, by the hour (light/hours.ts) */
   home?: N;
+  /** 0 by evening and night, 1 in full day (light/light.ts `fill`) */
+  day?: N;
 }
 export const weather = (): Weather => ({ wet: common(1), dirt: common(1), power: common(1) });
 
@@ -175,7 +177,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   mat.colorNode = mix(base, tint.mul(float(1).sub(step(.01, surf.z).mul(.85))), plain);
   mat.roughnessNode = mix(rough, mix(float(.75), float(.2), paint.a), plain);
   mat.metalnessNode = max(surf.w, ribs.mul(.28).mul(grime.mul(.7).oneMinus()));
-  mat.aoNode = mix(kept ? flat.mul(mix(float(1), float(.16), soak)) : flat, float(1), plain);
+  mat.aoNode = mix(kept ? flat.mul(mix(float(1), sky.day ? mix(float(.16), float(1), sky.day) : float(.16), soak)) : flat, float(1), plain);
   mat.normalNode = normalMap(vec3(slope.mul(.5).add(.5), sqrt(clamp(float(1).sub(dot(slope, slope)), .05, 1)).mul(.5).add(.5)) as N);
   const { through } = extra;
   if (through) { mat.emissiveNode = Fn(() => own.add(skin.mul(tint).mul(cloud).mul(grime.mul(.5).oneMinus()).mul(through())))(); return mat; }

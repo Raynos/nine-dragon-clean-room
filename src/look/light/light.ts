@@ -2,11 +2,12 @@
 // the sky and the nearest 128 lamps. It adds no draws. What it knows about the hour and the power comes from uniforms.
 import { common } from '../common';
 import * as THREE from 'three/webgpu';
-import { cameraPosition, clamp, dot, float, max, mix, normalize, positionWorld, smoothstep, vec3 } from '../tsl';
+import { cameraPosition, clamp, dot, float, max, mix, normalize, positionWorld, smoothstep, sqrt, vec3 } from '../tsl';
 import { normalWorld, roughness } from 'three/tsl';
 import { LAMP, type Sun } from './bake';
 import { burning } from './hours';
 import { Grids, PHONE, FINE, COARSE } from './grids';
+import { linesBurn, linesFollow } from './lines';
 import { Near, NEAREST } from './near';
 import type { Ask } from './worker';
 import type { Roofs } from './roofs';
@@ -24,10 +25,10 @@ export const pack = (all: readonly Source[]): Float32Array => Float32Array.from(
 class CityLightNode extends (THREE as N).AnalyticLightNode {
   static get type(): string { return 'CityLightNode'; }
   setup(builder: N): void {
-    const { grids, near, sky, ground, gain, thrown, round, shine, lift, wide, parts, mirrored } = (this as N).light as CityLight, { context } = builder, n: N = normalWorld, p: N = positionWorld;
+    const { grids, near, sky, ground, gain, thrown, round, shine, lift, fill, wide, parts, mirrored } = (this as N).light as CityLight, { context } = builder, n: N = normalWorld, p: N = positionWorld;
     context.reflectedLight.directDiffuse.toStack(); context.reflectedLight.directSpecular.toStack();
     if (parts.grid) {
-      const g = grids.read(p, n), up: N = n.y.mul(0.5).add(0.5), all: N = mix(ground, sky, up).mul(g.sky.mul((lift as N).x).add((lift as N).y));
+      const g = grids.read(p, n), up: N = n.y.mul(0.5).add(0.5), all: N = mix(ground, sky, up).mul(mix(g.sky, sqrt(max(g.sky, 0)), (fill as N).mul(.5)).mul((lift as N).x).add((lift as N).y).add((fill as N).mul(.05)));
       context.irradiance.addAssign(g.lamps.mul(near.rest(p)).mul(gain).add(g.bounce.mul(thrown)).add(g.back.mul(round)).add(all));
       // what a wet face mirrors when no true mirror is there: the light of the air along the way it looks, soft
       const eye: N = normalize(p.sub(cameraPosition)), r: N = eye.sub(n.mul(dot(eye, n).mul(2))), one = grids.air(p.add(r.mul(2.6))), two = grids.air(p.add(r.mul(7.5)));
@@ -50,6 +51,10 @@ export class CityLight extends THREE.Light {
   readonly sky = common(new THREE.Color(0.1, 0.16, 0.26)); readonly ground = common(new THREE.Color(0.02, 0.03, 0.04)); readonly gain = common(0.4); /** the same for light that walls throw back, from one side and from all round: more by day (hours.ts) */ readonly thrown = common(0.4); readonly round = common(new THREE.Color(0, 0, 0)); readonly shine = common(0.4);
   /** the open sky's part on every face: times this, and at least so much of it, so that no wall sinks to black */
   readonly lift = common(new THREE.Vector2(1, 0));
+  /** 0 by evening and night, 1 in full day: more sky gets in where only a little of it is seen, as under an awning or in the front of a shop. The open ground gains nothing.
+   *  And a twentieth of the sky everywhere, since an open shop lies inside its house, where these grids know of no sky at all (a room he is in holds the sky at 0, zone/city/indoors.ts).
+   *  Damp ground gives back its whole share of the sky too (material.ts `day`) */
+  readonly fill = common(0);
   /** the sky in a wet sheen: times this, and how far below level a face may look and still mirror some (0.25: a little) */
   readonly wide = common(new THREE.Vector2(1, 0.25));
   readonly parts: Record<'grid' | 'near', boolean>;
@@ -71,6 +76,7 @@ export class CityLight extends THREE.Light {
   daylight(day: number): void { this.day.value = day; this.settle(); }
   private settle(): void {
     if (!this.open) return; let most = 0; const now = burnsAt(this.lamps, this.open, this.day.value as number); for (let i = 0; i < now.length; i++) most = Math.max(most, Math.abs(now[i] - this.burns[i]));
+    linesBurn((at) => { const i = this.lamps.findIndex((l) => Math.abs(l.at[0] - at[0]) + Math.abs(l.at[1] - at[1]) + Math.abs(l.at[2] - at[2]) < .02); return i < 0 ? burning(this.opens({ x: at[0], y: at[1], z: at[2] }), this.day.value as number) : now[i]!; });
     // (the near lamps follow at once; the grids are made again only for a change that shows)
     if (most > 0.15) { this.burns = now; this.again(); }
   }
@@ -110,7 +116,7 @@ export class CityLight extends THREE.Light {
   /** Once a frame, before it is drawn. */
   follow(eye: THREE.Vector3, dt: number, flicker?: (lamp: number) => number): void {
     const { fine, coarse } = this.grids, f = fine.block, c = coarse.block, t = performance.now();
-    this.near.follow(eye, dt, this.power, (l) => this.burns[l] * this.levels[l] * (flicker?.(l) ?? 1)); fine.follow(eye, dt);
+    this.near.follow(eye, dt, this.power, (l) => this.burns[l] * this.levels[l] * (flicker?.(l) ?? 1)); linesFollow(eye); fine.follow(eye, dt);
     for (const g of [fine, coarse]) if (g.busy) { if (g.step() && !this.stale.fine && !this.stale.coarse && !this.busy) for (const w of this.waiting.splice(0)) w(); break; }
     this.took.write = Math.max(this.took.write * 0.995, performance.now() - t);
     // the fine grid's middle, in whole steps of six cells

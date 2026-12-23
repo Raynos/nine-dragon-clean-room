@@ -3,19 +3,45 @@
 // The real lights (near.ts) end where they give less than 1, which is right for what they light. But the shine of a lamp eight metres off lies halfway to
 // it, past that end, so damp ground stayed dull. These few lamps go on shining there: what the real light already gives is left out, so that none counts twice.
 import { cameraPosition, clamp, dot, float, floor, fract, fwidth, max, min, mix, normalize, positionWorld, sin, smoothstep, vec2, vec3 } from '../tsl';
-import { Loop, uniformArray } from 'three/tsl';
+import { Loop, uniform, uniformArray } from 'three/tsl';
 import * as THREE from 'three/webgpu';
 import type { Lamp } from '../parts/shape';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 
+type Lying = Pick<Lamp, 'at' | 'colour' | 'power'> & { wide?: number };
+interface Drawn { lamps: readonly Lying[]; /** by lamp, in full: where, and its colour */ spots: THREE.Vector4[]; full: THREE.Vector4[]; /** by lamp, how much of it burns */ burns: number[]; /** what the shader reads: only those that draw a line now, `count` of them */ where: THREE.Vector4[]; what: THREE.Vector4[]; count: N }
+/** all that anybody has drawn, as long as its material lives */
+const DRAWN = new Set<WeakRef<Drawn>>();
+/** m from the eye to the lamp: past the second its line is too thin and dim to be seen, and is left out */
+const SEEN = [34, 46] as const;
+const eye = new THREE.Vector3(1e9, 0, 0);
+function remembered(lamps: readonly Lying[], spot: (l: Lying, i: number) => number, /** what a line's colour is multiplied by */ much = (l: Lying): number => l.power): Drawn {
+  const full = lamps.map((l) => { const k = much(l); return new THREE.Vector4(l.colour[0] * k, l.colour[1] * k, l.colour[2] * k, l.wide ?? .2); }), spots = lamps.map((l, i) => new THREE.Vector4(...l.at, spot(l, i)));
+  const own: Drawn = { lamps, full, spots, burns: lamps.map(() => 1), where: spots.map((v) => v.clone()), what: full.map((v) => v.clone()), count: uniform(lamps.length, 'int') }; DRAWN.add(new WeakRef(own)); return own;
+}
+const drawn = (): Drawn[] => [...DRAWN].flatMap((ref) => { const d = ref.deref(); if (!d) DRAWN.delete(ref); return d ?? []; });
+function settle(d: Drawn): void {
+  let n = 0; d.lamps.forEach((l, i) => { const far = Math.hypot(l.at[0] - eye.x, l.at[1] - eye.y, l.at[2] - eye.z), k = d.burns[i]! * (eye.x > 1e8 ? 1 : Math.min(1, Math.max(0, (SEEN[1] - far) / (SEEN[1] - SEEN[0]))));
+    if (k > .02) { const { x, y, z, w } = d.full[i]!; d.where[n]!.copy(d.spots[i]!); d.what[n++]!.set(x * k, y * k, z * k, w); } }); d.count.value = n;
+}
+/** The hour is another one: a lamp that is out by day draws no line either (light.ts says how much of each burns) */
+export function linesBurn(much: (at: readonly [number, number, number]) => number): void { for (const d of drawn()) { d.lamps.forEach((l, i) => { d.burns[i] = much(l.at); }); settle(d); } }
+/** Once a frame: every pixel of damp ground asks each lamp in turn, so only those near the eye are asked */
+export function linesFollow(at: THREE.Vector3): void { if (at.distanceToSquared(eye) < 1) return; eye.copy(at); for (const d of drawn()) settle(d); }
+
+const OWN = new WeakMap<object, Drawn>();
+/** the lamps that the shader of these `lines` asks now (for a test) */
+export const drawnLines = (of: object): { at: number[]; colour: number[] }[] => { const d = OWN.get(of); return d ? d.where.slice(0, d.count.value as number).map((v, i) => ({ at: v.toArray(), colour: d.what[i]!.toArray() })) : []; };
+
 /** `lamps` in the world's metres; `wide`: how big a thing shines, m, a tube of neon more than a bulb. For `damp` of a scan material */
 export function lines(lamps: readonly (Pick<Lamp, 'at' | 'colour' | 'power' | 'reach'> & { wide?: number })[]): (rough: N, slope: N) => N {
-  const where: N = uniformArray(lamps.map((l) => new THREE.Vector4(...l.at, l.reach)), 'vec4'), what: N = uniformArray(lamps.map((l) => new THREE.Vector4(l.colour[0] * l.power, l.colour[1] * l.power, l.colour[2] * l.power, l.wide ?? .2)), 'vec4');
-  return (rough, slope) => {
+  const own = remembered(lamps, (_, i) => lamps[i]!.reach), where: N = uniformArray(own.where, 'vec4'), what: N = uniformArray(own.what, 'vec4'), { count } = own;
+  /* (held by the material, so that it is forgotten with it) */ what.of = own;
+  const draws = (rough: N, slope: N): N => {
     const P: N = positionWorld, view: N = normalize(cameraPosition.sub(P)).toVar(), up: N = normalize(vec3(slope.x, 1, slope.y)).toVar(), nv: N = max(dot(up, view), .04).toVar(), own: N = rough.mul(rough).toVar(), sum: N = vec3(0).toVar();
-    Loop(lamps.length, ({ i }: { i: N }) => {
+    Loop(count, ({ i }: { i: N }) => {
       const at: N = where.element(i).toVar(), c: N = what.element(i).toVar(), to: N = at.xyz.sub(P).toVar(), dd: N = max(dot(to, to), .2).toVar(), way: N = to.div(dd.sqrt()).toVar(), half: N = normalize(way.add(view)).toVar();
       const nl: N = clamp(dot(up, way), 0, 1), nh: N = clamp(dot(up, half), 0, 1), vh: N = clamp(dot(view, half), 0, 1);
       // (a big thing shines as if the ground were rougher, and no brighter in all)
@@ -26,6 +52,7 @@ export function lines(lamps: readonly (Pick<Lamp, 'at' | 'colour' | 'power' | 'r
     });
     return sum.min(vec3(1.2));
   };
+  OWN.set(draws, own); return draws;
 }
 /** The `most` strongest of a street's lamps and signs, for `lines` (what lights a room lies in no paving) */
 export const strongest = (lamps: readonly Lamp[], most = 16): (Lamp & { wide: number })[] => lamps.filter((l) => l.kind !== 'room').sort((a, b) => b.power - a.power).slice(0, most).map((l) => ({ ...l, wide: l.kind === 'sign' ? .7 : .22 }));
@@ -46,15 +73,15 @@ const stone = (): N => { const { at, to } = slab(), wide: N = max(fwidth(positio
  *  `rough`: how much the stone's own grain breaks a line up, 1 at most; the coarser the picture, the more it marbles.
  *  `thin`: how narrow a line is, 1 as on a desktop */
 export function streaks(lamps: readonly (Pick<Lamp, 'at' | 'colour' | 'power'> & { wide?: number })[], { rough: grains = .55, thin: slim = 1 }: { rough?: number; thin?: number } = {}): ((rough: N, slope: N) => N) & { soaked: () => N } {
-  const where: N = uniformArray(lamps.map((l) => new THREE.Vector4(...l.at, (l.wide ?? .2) / 2)), 'vec4'), what: N = uniformArray(lamps.map((l) => { const much = Math.min(1, l.power / FULL) / Math.max(...l.colour, .01); return new THREE.Vector3(...l.colour.map((c) => c * much)); }), 'vec3');
+  const own = remembered(lamps, (l) => (l.wide ?? .2) / 2, (l) => Math.min(1, l.power / FULL) / Math.max(...l.colour, .01)), where: N = uniformArray(own.where, 'vec4'), what: N = uniformArray(own.what, 'vec4'), { count } = own; what.of = own;
   return Object.assign((rough: N, grain: N): N => {
     const { at: which } = slab(), slope: N = grain.mul(1.5 * grains).add(vec2(fract(sin(dot(which, vec2(41.3, 28.9))).mul(2371.3)), fract(sin(dot(which, vec2(17.7, 63.1))).mul(3517.9))).sub(.5).mul(LEVEL)).toVar();
     const P: N = positionWorld, view: N = normalize(cameraPosition.sub(P)).toVar(), to: N = normalize(view.xz.add(1e-4)).toVar(), off: N = vec2(to.y.negate(), to.x).toVar(), sum: N = vec3(0).toVar(), soft: N = rough.mul(2.2).toVar();
-    Loop(lamps.length, ({ i }: { i: N }) => {
+    Loop(count, ({ i }: { i: N }) => {
       const at: N = where.element(i).toVar(), way: N = at.xyz.sub(P).toVar(), far: N = max(way.length(), .5).toVar(), half: N = way.div(far).add(view).toVar();
       // how a face there would have to lean, against how it leans: across the line, and along it
       const lean: N = half.xz.div(max(half.y, .02)).sub(slope).toVar(), a: N = dot(lean, off).div(soft.mul(ACROSS * slim).add(at.w.div(far))), b: N = dot(lean, to).div(soft.mul(ALONG).add(.06)), k: N = a.mul(a).add(b.mul(b)).add(1);
-      sum.addAssign(what.element(i).mul(smoothstep(26, 12, far)).div(k.mul(k)));
+      sum.addAssign(what.element(i).xyz.mul(smoothstep(26, 12, far)).div(k.mul(k)));
     });
     // (looked at from straight above, damp stone throws back little)
     const flat: N = clamp(view.y, 0, 1).oneMinus(); return sum.mul(stone()).mul(mix(.5, 2.6, flat.mul(flat)));
