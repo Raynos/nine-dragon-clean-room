@@ -74,7 +74,7 @@ function dress(t: Tools): void {
   if (step === 'jars' || (over && cook)) { put(COOK, 2.75, -1.3, -PI / 2 - .5); put(BOY, -1.95, -1.55, PI / 2 + .6); return; }
   if (over) { if (!it.fresh) return; const s = put(DEPUTY, TABLE.x + .72, TABLE.z - .25, -PI / 2); s.looks = null; return; }
   if (step === 'bell') { put(COOK, 2.2, -1.5, PI - .3); put(BOY, .9, -1.1, PI / 2); return; }
-  if (step === 'bodyguard') { put(COOK, STOVE.x, STOVE.z, PI - .15); if (cook) put(BOY, 2.95, -1.75, -1.2); return; }
+  if (step === 'bodyguard') { if (it.pot === 'sink') put(COOK, 2.6, SINK.z - .1, PI / 2).looks = null; else put(COOK, STOVE.x, STOVE.z, PI - .15); if (cook) put(BOY, 2.95, -1.75, -1.2); return; }
   if (step !== null && step !== 'bins') { const s = put(COOK, STOVE.x, STOVE.z, PI); s.looks = null; }
 }
 
@@ -111,7 +111,7 @@ function bell(t: Tools): Act {
 // ---------------------------------------------------------------- the bodyguard
 /** Hot oil on the floor stops both of them, the oven's door opens at the height of a knee, and whoever gets as far as the cook is hit with a ladle */
 function bodyguard(t: Tools): Act {
-  const it = things.get(t)!, { room } = it, { fight, game } = t.o, { hero } = game, in_ = goesIn(t), REST = { oven: 5, ladle: 2.4, oil: 2.2 }; let f: Foe | null = null, wait = 1.6, oven = 0, ladle = 0, slips = 0, spilt = false;
+  const it = things.get(t)!, { room } = it, { fight, game } = t.o, { hero } = game, in_ = goesIn(t), REST = { oven: 5, ladle: 2.4, oil: 2.2 }; let f: Foe | null = null, pours = it.pot === 'sink', wait = pours ? 5 : 1.6, oven = 0, ladle = 0, slips = 0, spilt = false;
   const near = (x: number, z: number, r: number, p: Vec): boolean => { const q = spot(x, z); return Math.hypot(p.x - q.x, p.z - q.z) < r; }, gone = (): void => { if (f?.alive && fight.foes.includes(f)) fight.remove(f); f = null; wait = 1.6; spilt = false; room.moves.oil.visible = false; it.wants = 0; hero.wade = 1; };
   const comes = (): void => {
     it.nav = new GridNav(fight.phys, { min: spot(ROOM.size[0] / 2, ROOM.size[1] / 2, -.3), max: spot(-ROOM.size[0] / 2, -ROOM.size[1] / 2, 1.8) }); f = fight.spawn('cleaver_boy', fight.fighter.level, spot(-3.05, SWING.z, .05), { own: HARD, facing: way(PI / 2), den: ID, committed: true, nav: it.nav }); f.wake();
@@ -122,6 +122,7 @@ function bodyguard(t: Tools): Act {
   return {
     tick(dt) {
       if (!room.on || hero.dead || fight.fighter.down) { if (f || spilt) gone(); return; } if (room.busy) return;
+      if (pours && it.pot !== 'sink') { pours = false; const q = spot(STOVE.x, STOVE.z); t.cast.get(COOK).goes(q.x, q.z, way(PI - .15), 1.5); }
       if (!f) { if ((wait -= dt) < .5 && it.wants !== 1) { it.wants = 1; game.sound('door', spot(-3.6, SWING.z, 1)); } if (wait <= 0) comes(); return; }
       if (!f.alive || f.yielded) { hero.wade = 1; t.done(); return; }
       oven -= dt; ladle -= dt; slips -= dt; if (it.heats && oven < REST.oven - 1.4) it.heats = 0; if (it.wants && !near(-3.4, SWING.z, 1.2, f.pos)) it.wants = 0;
@@ -142,7 +143,7 @@ function moves(t: Tools, dt: number): void {
   // four minutes to eight, and three once she has tasted it
   const mins = it.pot === 'range' && !t.o.visit.quests.done(ID) ? 56 : 57; m.hands[0].rotation.x = (7 + mins / 60) / 12 * PI * 2; m.hands[1].rotation.x = mins / 60 * PI * 2;
   const { blue: b } = m; b.visible = it.pot !== 'gone'; b.rotation.set(0, 0, 0); if (it.pot === 'range') b.position.set(...BLUE_POT); else if (it.pot === 'lift') b.position.set(3.55, LIFT.y0 + .01, LIFT.z);
-  else if (it.pot === 'sink') { it.since += dt; const s = it.since, k = Math.min(1, s / 1.4); b.position.set(BLUE_POT[0] + (SINK.x + .22 - BLUE_POT[0]) * k, 1.2, BLUE_POT[2] + (SINK.z - BLUE_POT[2]) * k); if (s > 1.4) b.rotation.z = -Math.min(1, (s - 1.4) / .8) * 1.9; if (s > 4) it.pot = 'gone'; }
+  else if (it.pot === 'sink') { it.since += dt; const s = it.since, k = Math.max(0, Math.min(1, s / 1.4)); if (s > 1.7 && s - dt <= 1.7) t.o.game.sound('splash', spot(SINK.x, SINK.z, 1)); b.position.set(BLUE_POT[0] + (SINK.x + .22 - BLUE_POT[0]) * k, 1.2, BLUE_POT[2] + (SINK.z - BLUE_POT[2]) * k); if (s > 1.4) b.rotation.z = -Math.min(1, (s - 1.4) / .8) * 1.9; if (s > 4) it.pot = 'gone'; }
 }
 /** (his signature: he leans over the table to reach the pen) */
 function leans(t: Tools): void { if (!t.cast.has(DEPUTY)) return; const { bones, rig: { id } } = t.cast.get(DEPUTY).body; for (const [bone, by] of [[id.spine, .5], [id.chest, .35]] as const) { bones[bone]!.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), by)); bones[bone]!.updateMatrixWorld(true); } }
@@ -157,8 +158,9 @@ export const story: Story = {
     it.side = await Side.make(t, {
       game: 'three-jars-of-twenty', at: spot(SHELF.x, -1.9), turn: ROOM.door.out, press: 'Take a pan', without: [BOY, COOK],
       pins: { lens: () => shelf(t), body: stands, picks: Object.fromEntries([...Object.entries(JARS).map(([id, q]) => [id, { at: spot(q[0], q[2] + .07, q[1] + .12), says: 'A jar' }] as const), ['black-pot', { at: spot(BLACK_POT[0], BLACK_POT[2] + .2, BLACK_POT[1] + .17), says: 'The black pot' }] as const]) },
-      // (she tastes it: that is a scene of its own. And then she pours the other one away)
-      cue(name) { if (name !== 'right-soup') return; t.scene('right-jars'); t.cue(name); it.pot = 'sink'; it.since = -2.2; const q = spot(2.72, SINK.z - .1), cook = t.cast.get(COOK); cook.looks = null; cook.goes(q.x, q.z, way(PI / 2), 1); t.o.game.sound('splash', spot(SINK.x, SINK.z, 1)); },
+      // (Before the shelf the lens is the story's, and a scene's lines wait until he has his own again, while the jars wait for the scene: so each line is said by itself.
+      //  She tastes it, and then she pours the other one away: `bodyguard`)
+      cue(name) { t.scene(null); if (name === 'wrong-soup') t.o.game.says(`${ID}/wrong-jars.anything`); if (name === 'right-soup') { t.o.game.says(`${ID}/right-jars.measure`); it.pot = 'sink'; it.since = -.9; } },
     });
     if (!t.o.visit.quests.done(ID)) { const b = new FoeBody({ kind: HARD, id: 0, struck: null } as unknown as Foe, 'npc', GUARD, await partsOf(GUARD)); await props.makes(b.body.group); it.body = b; }
     const keep = { tick(dt: number) {
