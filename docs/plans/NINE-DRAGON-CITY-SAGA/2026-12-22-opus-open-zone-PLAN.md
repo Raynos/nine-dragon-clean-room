@@ -58,7 +58,7 @@ public game's own address. Nothing else counts as delivered.
 |                            | owner                                           |
 | Missions begun in a street | None. Mission 1 in the city is written and      |
 |                            | being played through, not on main yet           |
-| Side stories               | 21 of 30 can be met, 16 of them finished. Each  |
+| Side stories               | 20 of 30 can be met, 15 of them finished. Each  |
 |                            | begins at its level while its mission is not in |
 |                            | the city. Five stop on the way until their last |
 |                            | part is built: The Wall, The Man in the Tank,   |
