@@ -1,7 +1,7 @@
 {
   "id": "m1", "kind": "main", "name": "One Hand", "level": 1, "place": "valley-car", "foes": 16,
   "steps": [
-    { "id": "roof", "text": "Get up to the roof. Zhen will come", "goal": { "do": "go", "at": "valley-car-roof" }, "from": "1. The bucket" },
+    { "id": "roof", "text": "Get up to the roof. Zhen will come", "goal": { "do": "play", "what": "m1-up-to-the-roof" }, "from": "1. The bucket" },
     { "id": "three", "text": "", "shown": false, "goal": { "do": "play", "what": "m1-line-stops" }, "from": "2. Three on the roof" },
     { "id": "car", "text": "Get the car moving", "goal": { "do": "use", "at": "far-car-brake", "verb": "Pull the handle" }, "from": "4. The gap" },
     { "id": "ten", "text": "", "shown": false, "goal": { "do": "talk", "to": "zhen-on-the-car", "talk": "m1/both-hands" }, "from": "5. Ten" },

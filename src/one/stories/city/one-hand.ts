@@ -9,7 +9,9 @@ import { fightOne } from '../../../duel/beat';
 import * as roof from '../../../foes/m1';
 import { gap, hatch, over } from '../../../move/m1';
 import { comesTo } from '../../../zone/city/now';
+import { LINES } from '../../../talk/book';
 import beatPart from '../../../zone/parts/beat';
+import type { Quests } from '../../../zone/quests';
 import { Beats, type BeatPart } from '../../../zone/stories/beats';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { readies as crew, wreck } from '../../../kit/one-wreck';
@@ -26,7 +28,7 @@ const LANDING: Vec = { x: X, y: FLOOR + 0.05, z: 74.7 };
 /** plain directions for the beats whose step has no words, or whose words are done with */
 const WAYS: Readonly<Record<string, string>> = { three: 'Throw them off the roof', five: 'Throw them off the roof', over: 'Get back to your own car', ten: 'Throw them off the roof' };
 
-interface Here { line: Line; /** the hall of the Night Market, as the mission sees it */ hall: Game; /** its people for the fight, made while he talks on the roof */ folk: Promise<void> | null; beats: Beats | null; cabin: Cabin | null; made: Promise<void> | null; /** he was beaten: as soon as he is on his feet again it goes on where he was */ again: boolean }
+export interface Here { line: Line; /** the hall of the Night Market, as the mission sees it */ hall: Game; /** its people for the fight, made while he talks on the roof */ folk: Promise<void> | null; beats: Beats | null; cabin: Cabin | null; made: Promise<void> | null; /** he was beaten: as soon as he is on his feet again it goes on where he was */ again: boolean }
 const all = new WeakMap<Tools, Here>();
 const films = () => import('../../../film/one');
 const filmed = (id: 'c2' | 'c3'): Beat => film(id, async (c) => { await zhen(c.game); return (await films())[id](c); }, 1);
@@ -41,7 +43,7 @@ const face: Beat = async (c) => {
 const duel: Beat = async (c) => { await zhen(c.game); return fightOne(c); };
 
 /** the beats in their order. `where`: how his car hangs when he comes in there; `scene`: whose lines may be said */
-function parts(t: Tools, it: Here): BeatPart[] {
+export function parts(t: Tools, it: Here): BeatPart[] {
   const { line, hall } = it, city = t.o.game, cue = (game: Game, fresh: boolean): Cue => ({ game, place: game, other: () => null, tries: 0, fresh });
   const on = (id: string, beat: Beat, o: { step?: string; back?: string; scene?: string | null; where?: keyof typeof STOPS; goes?: keyof typeof STOPS } = {}): BeatPart => ({ id, ...(o.step ? { step: o.step } : {}), ...(o.back ? { back: o.back } : {}), start(fresh) { if (fresh) line.stands(o.where ?? 'out'); if (o.goes) line.goes(o.goes); if (o.scene !== undefined) t.scene(o.scene); return beat(cue(line.game, fresh)); } });
   /** told in the car's own frame: the people in the cabin */
@@ -67,10 +69,16 @@ const peoples = (it: Here): Promise<void> => (it.folk ??= (async () => { await m
 const ends = async (t: Tools, it: Here): Promise<void> => { const g = t.o.game, m = await marketOf(it.hall); m.stop(); fights(g, false); g.hat?.(true); g.put(AFTER); };
 
 /** (the square lies right over the hall: up its stair he has left it too) */ const out = (p: Vec, hall: Vec): boolean => Math.abs(p.y - hall.y) > 9 || Math.hypot(p.x - hall.x, p.z - hall.z) > AWAY;
+/** what is left of its steps, one after the other: he has played it to its end, wherever he came in */
+export function finishes(quests: Quests): void { for (let s = quests.step(ID); s && quests.on(ID); s = quests.step(ID)) if (!quests.did(ID, s.id)) { console.warn(`One Hand is over, and its step ${s.id} can't be done`); return; } }
+/** Whoever played it through while the roof's step could not be done (23 December, for an hour) stands at the first step with no beat kept, and has heard what is said on the way. For him it is over.
+ *  (a beat is kept from the first moment to the last, so whoever only began has one) */
+export const was = (quests: Quests, beat: string | undefined, heard: (scene: string, line: string) => boolean): boolean => !!quests.on(ID) && !beat && quests.step(ID)?.id === 'roof' && LINES[ID]!.scenes.some((s) => (s.id === 'ho' || s.id === 'fight') && s.lines.some((l) => 'id' in l && heard(`${ID}/${s.id}`, l.id)));
 function plays(t: Tools, it: Here): void {
   const { quests, file } = t.o.visit; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at; let away = false; it.line.on(true);
-  const beats: Beats = new Beats(parts(t, it), { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id }); t.o.soon(); }, done: (step) => { quests.did(ID, step); }, fell: () => t.o.game.hero.dead, left: () => !t.o.game.hero.dead && (away = BELOW.includes(kept[ID]!) ? out(t.o.game.hero.pos, it.hall.marks.lies!.at) : it.line.away > AWAY) });
-  if (t.o.plays(beats.playing, (how) => { it.beats = null; it.line.on(false); t.scene(null); t.o.hears?.(null); if (how !== 'done') { it.again = !away; if (away) { delete kept[AMID]; fights(t.o.game, false); t.o.game.hat?.(true); t.o.soon(); } return; } delete kept[ID]; delete kept[AMID]; /* (nothing of it is left to do, wherever he came in) */ for (let s = quests.step(ID); s && quests.on(ID); s = quests.step(ID)) { quests.did(ID, s.id); if (quests.step(ID)?.id === s.id) break; } t.o.soon(); void t.o.covered?.(() => ends(t, it)); })) it.beats = beats; else { beats.playing.stop(); it.line.on(false); return; }
+  /* (the steps before the beat he goes on with are behind him) */ const all_ = parts(t, it); for (const p of all_.slice(0, Math.max(0, all_.findIndex((x) => x.id === kept[ID])))) if (p.step) quests.did(ID, p.step);
+  const beats: Beats = new Beats(all_, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id }); t.o.soon(); }, done: (step) => { quests.did(ID, step); }, fell: () => t.o.game.hero.dead, left: () => !t.o.game.hero.dead && (away = BELOW.includes(kept[ID]!) ? out(t.o.game.hero.pos, it.hall.marks.lies!.at) : it.line.away > AWAY) });
+  if (t.o.plays(beats.playing, (how) => { it.beats = null; it.line.on(false); t.scene(null); t.o.hears?.(null); if (how !== 'done') { it.again = !away; if (away) { delete kept[AMID]; fights(t.o.game, false); t.o.game.hat?.(true); t.o.soon(); } return; } delete kept[ID]; delete kept[AMID]; finishes(quests); t.o.soon(); void t.o.covered?.(() => ends(t, it)); })) it.beats = beats; else { beats.playing.stop(); it.line.on(false); return; }
   kept[AMID] = 'yes';
 }
 function act(t: Tools): Act {
@@ -87,6 +95,7 @@ export const story: Story = {
   acts: { roof: act, three: act, car: act, ten: act, zhen: act, stand: act },
   begin(t) {
     const says = (id: string): void => { void t.o.voice?.say(id); }, line = new Line(t.o.game, says), it: Here = { line, hall: hallOf(t.o.game, says), folk: null, beats: null, cabin: null, made: null, again: !!t.o.visit.file.mine.get(beatPart).at[AMID] && t.o.visit.quests.on(ID) }; all.set(t, it);
+    { const { visit: { quests, file }, game } = t.o; if (was(quests, file.mine.get(beatPart).at[ID], (s, l) => game.said(s, l))) { finishes(quests); t.o.soon(); } }
     t.o.game.extras.add({ draw: (dt) => line.draw(dt), stop: () => undefined });
   },
   sets() { /* (nobody stands about for it: they are in the car) */ },
