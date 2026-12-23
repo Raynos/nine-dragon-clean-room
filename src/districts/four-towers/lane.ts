@@ -45,9 +45,8 @@ export function lane(b: Block): void {
   for (const [x, seed] of [[139.4, 3], [146.6, 8], [155.2, 5], [160.4, 12]] as const) b.draw('pipes', [x, y + .1, z0 + .03], 0, { seed, high: 8.5 });
   for (const [x, seed] of [[141.6, 6], [148.2, 9], [157.6, 2]] as const) b.draw('pipes', [x, y + .1, z1 - .03], 180, { seed, high: 8.8 });
   for (const [x, z, part, seed] of [[138.3, z1 - .35, 'crates', 4], [139.1, z1 - .35, 'crates', 7], [146.2, z1 - .4, 'carton', 3], [146.8, z1 - .42, 'carton', 8], [153.4, z0 + .35, 'gas', 2], [153.8, z0 + .35, 'gas', 5]] as const) b.draw(part, [x, y, z], seed * 7 % 11 - 5, { seed });
-  // four carts of linen in a row, heaped higher than a man who ducks; and by the other wall a crate with a bowl on it, for dice
-  const canvas = { scan: 'plain', tint: [.3, .33, .28], wet: .05, grime: .5 } as const, linen = { scan: 'plain', tint: [.66, .64, .58], wet: .05, grime: .15 } as const;
-  DICE.carts.forEach((x, i) => { const l = DICE.long, c = DICE.z0, d = DICE.z1; s.box([x, y + .2, c], [x + l, y + .98, d], canvas, { skip: 'y' }); s.box([x + .06, y + .98, c + .05], [x + l * (.55 + i % 2 * .2), y + 1.2 + i % 3 * .05, d - .05], linen, { skip: 'y' }); s.box([x + l * .5, y + .98, c + .04], [x + l - .05, y + 1.1 + i % 2 * .08, d - .06], linen, { skip: 'y' }); for (const q of [x + .1, x + l - .22]) s.box([q, y, c + .06], [q + .12, y + .2, d - .06], DOORGREEN, { skip: 'yY' }); });
+  // by the wall a crate with a bowl on it, for dice (the carts of linen opposite are the art set's: things.ts)
+  const linen = { scan: 'plain', tint: [.66, .64, .58], wet: .05, grime: .15 } as const;
   s.box([DICE.x - .22, y, DICE.z - .22], [DICE.x + .22, y + .62, DICE.z + .22], { scan: 'plain', tint: [.26, .17, .09], wet: .1, grime: .6 }, { skip: 'y' }); s.box([DICE.x - .12, y + .62, DICE.z - .1], [DICE.x + .1, y + .68, DICE.z + .12], TILES, { skip: 'y' }); for (const [a, c] of [[-.04, .02], [.03, -.03]] as const) s.box([DICE.x + a, y + .68, DICE.z + c], [DICE.x + a + .025, y + .705, DICE.z + c + .025], linen, { skip: 'y' });
   // the houses' linen, on lines from wall to wall, one behind the other
   [138.6, 142.2, 146.4, 151.8, 154.6, 158.2].forEach((x, i) => b.draw('line', [x, y + 4.5 + (i % 3) * .9, z0 + .1], -90, { seed: 21 + i * 4, to: [z1 - z0 - .2, .15, 0] }));
