@@ -72,7 +72,7 @@ export class YipMind implements Mind {
     if (this.acts) { look.stance = this.acts.stance; look.gives += -look.gives * Math.min(1, DT * 8); return; }
     if (f.st === 'broken' || f.st === 'down' || (f.st === 'stagger' && !this.open)) this.b.enter('fight');
     this.open = Math.max(0, this.open - DT); this.crowd = this.far < YIP.keep - 0.4 && !this.open ? this.crowd + (this.far < YIP.inside ? DT : 0) : 0;
-    if (act !== this.saw) { const was = this.saw; this.saw = act; this.told = false; if (was?.tell.struck && !w.leans) { this.wait = pick(YIP.breath, w.stage - 1) * w.waits; if (!was.hit) this.open = Math.max(this.open, YIP.open.spent); } }
+    if (act !== this.saw) { const was = this.saw; this.saw = act; this.told = false; if (was?.tell.struck && !w.leans) { this.wait = pick(YIP.breath, w.stage - 1); if (!was.hit) this.open = Math.max(this.open, YIP.open.spent); } }
     // (between two thrusts she waits for his weight. While he puts it into a blow, or has only one light cut left in his row, all of it is there to be seen)
     const row = this.row >= YIP.row - 1 && f.fight.time - this.cutAt < YIP.apart, weight = (row || (!!his?.move.heavy && his.t < his.move.wind + his.move.active)) && this.far < 5, ready = this.rides && !act && w.ball <= 0, to = ready ? (weight ? 1 : 0.55) : 0;
     if (weight && ready && !this.sign) { this.sign = true; w.tell({ type: 'gives' }); } else if (!weight) this.sign = false;
@@ -91,11 +91,11 @@ export class YipMind implements Mind {
     } return true; }
     if (this.open > 0) { b.face(h, 1); return true; }
     b.face(h, 7);
-    if (w.riding > 0) return true;
+    // (her breath goes on while he stumbles: else whoever strikes without a pause never sees the thrust he is to turn)
+    this.wait -= DT; if (w.riding > 0) return true;
     if (this.crowd > YIP.crowd && b.ask('shaft')) { this.crowd = 0; return true; }
     // she holds him at the pike's end; from the second part on she comes after him
     const pace = pick(YIP.pace, w.stage - 1), keep = w.stage === 1 ? YIP.keep : YIP.keep - 0.4;
-    this.wait -= DT;
     if (this.wait <= 0 && d < (w.stage === 3 ? 5.4 : 3.9) && d > YIP.inside && b.ask(w.stage === 3 ? 'long' : 'thrust', { far: true })) { this.n++; return true; }
     if (d > keep + 0.4) b.step(x, z, pace); else if (d < keep - 0.5 && !b.step(-x, -z, pace * 0.8)) b.step(z * this.side, -x * this.side, pace * 0.6) || (this.side = -this.side);
     // (a wall behind her, and he does not go: the shaft, sooner)
@@ -113,7 +113,8 @@ export class YipMind implements Mind {
   turned(): void { this.w.turns(); }
   blow(b: Blow) {
     const { w, f } = this, now = f.fight.time; this.row = now - this.cutAt < YIP.apart ? this.row + 1 : 1; this.cutAt = now;
-    if (this.rides && w.ball <= 0 && !b.bolt && (b.heavy || b.drop || this.row >= YIP.row)) { this.row = 0; w.rides(b); return { amount: 0, poise: 0, knock: 0, blocked: true }; }
+    if (this.rides && w.ball <= 0 && !b.bolt && (b.heavy || b.drop || (this.row >= YIP.row && !f.act))) { // (light cuts not while she thrusts: he would be past it before he could stop it)
+      this.row = 0; w.rides(b); return { amount: 0, poise: 0, knock: 0, blocked: true }; }
     const share = this.open > 0 || w.round ? YIP.soft : this.far < YIP.inside ? YIP.near : YIP.held, k = w.stage === 3 && !w.round && this.open <= 0 ? YIP.held : share;
     return { amount: b.amount * k * (b.bolt ? 0.5 : 1), poise: 0, knock: 0, blocked: k <= YIP.held };
   }
