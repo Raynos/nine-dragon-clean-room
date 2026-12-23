@@ -149,7 +149,7 @@ function moves(t: Tools, dt: number): void {
 function leans(t: Tools): void { if (!t.cast.has(DEPUTY)) return; const { bones, rig: { id } } = t.cast.get(DEPUTY).body; for (const [bone, by] of [[id.spine, .5], [id.chest, .35]] as const) { bones[bone]!.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), by)); bones[bone]!.updateMatrixWorld(true); } }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: BOY, roles: ROLES, places: { 'three-kitchen-flat': AT_DOOR, 'blue-pot': spot(BLUE_POT[0], BLUE_POT[2], 1), 'bik-ha-stove': spot(STOVE.x, STOVE.z) },
+  quest: ID, giver: BOY, roles: ROLES, places: { 'three-kitchen-flat': AT_DOOR, 'blue-pot': spot(BLUE_POT[0], BLUE_POT[2], 1), 'bik-ha-stove': spot(STOVE.x, STOVE.z) },
   stands: { [`${ID}/bins`]: { at: BEFORE, facing: 0 }, [`${ID}/kitchen`]: { at: spot(.75, -.75, .02), facing: way(PI - .7) }, [`${ID}/shelf`]: { at: spot(.75, -.75, .02), facing: way(PI - .7) }, [`${ID}/bell`]: { at: spot(-.3, -.2, .02), facing: way(PI - .9) } },
   acts: { blue, kitchen: (t) => speaks(t, 'kitchen', 'kitchen', COOK), pot: (t) => speaks(t, 'pot', 'shelf', COOK), jars, bell, bodyguard },
   async begin(t) {
