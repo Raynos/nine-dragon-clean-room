@@ -1,5 +1,5 @@
 // Plays a walk (tools/walks/<name>.mjs) in the built game with the browser's real keys, and says what held and what did not. No picture is drawn.
-// Builders start it on GitHub's machines, eight at once, without waiting here:   node tools/walk-there.mjs kite-roofs [commit] [part,part]
+// Builders start it on GitHub's machines, four at once, without waiting here:   node tools/walk-there.mjs kite-roofs [commit] [part,part]
 //
 //   node tools/walk.mjs kite-roofs site [part,part]           here, from the folder with the built game (walk.yml does this)
 //   node tools/walk.mjs --prepare kite-roofs game             before it is built: opens the walk's districts in that checkout and writes vite.walk.config.ts. Never in a shared one

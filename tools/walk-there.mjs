@@ -3,14 +3,14 @@
 //   node tools/walk-there.mjs kite-roofs                        tools/walks/kite-roofs.mjs, in the newest game on main
 //   node tools/walk-there.mjs kite-roofs 4c1d8c84 gang,net      in the game of that commit; only these parts, and the first one, which opens the page
 //   ... --real   lets the page's time run as it likes, --webgpu has all shaders made, which is slow: both only to compare
-// Walk and commit have to be on GitHub: the walk is the newest one on main. At most six run at once; one more waits here for its turn.
-// (GitHub gives us 20 machines: publishing needs up to 7 at a time, the tests and test pages 7)
+// Walk and commit have to be on GitHub: the walk is the newest one on main. At most four run at once; one more waits here for its turn.
+// (GitHub gives us 20 machines: publishing needs up to 7 at a time, the tests and test pages 7, drawings 3)
 // It ends with 0 if all held. Keep the log: it is on GitHub too, under the address it prints, for everybody to read.
 import { spawnSync } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-const MOST = 6, flags = process.argv.slice(2).filter((x) => x.startsWith('--')), [walk, commit = 'main', parts = ''] = process.argv.slice(2).filter((x) => !x.startsWith('--')), rest = (s) => new Promise((done) => { setTimeout(done, s * 1000); });
+const MOST = 4, flags = process.argv.slice(2).filter((x) => x.startsWith('--')), [walk, commit = 'main', parts = ''] = process.argv.slice(2).filter((x) => !x.startsWith('--')), rest = (s) => new Promise((done) => { setTimeout(done, s * 1000); });
 if (!walk) { console.log(`usage: node tools/walk-there.mjs <walk> [commit] [part,part]\nwalks here: ${readdirSync(join(import.meta.dirname, 'walks')).map((f) => f.replace(/\.mjs$/, '')).join(', ')}`); process.exit(2); }
 const gh = (...args) => { const { status, stdout, stderr } = spawnSync('gh', args, { cwd: resolve(import.meta.dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 28 }); if (status !== 0) throw new Error(stderr.trim() || `gh ${args[0]} did not work`); return stdout.trim(); };
 /** GitHub may not answer once: that ends no walk */ const asks = async (...args) => { for (let i = 0; ; i++) try { return gh(...args); } catch (e) { if (i === 4) throw e; await rest(15); } };
