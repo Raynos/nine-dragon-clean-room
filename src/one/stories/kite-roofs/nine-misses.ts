@@ -147,7 +147,7 @@ function week(t: Tools): Act { const keep = chose(t) === 'keep'; let said = fals
 // ---------------------------------------------------------------- the way
 const HOOK: Corner = { ...at(middle(-155.5) + 1.9, STREET, -155.5), hook: 'Hook' }, UPWARD: readonly Corner[] = [HOOK, at(177.6, ROOF, -155.5), BEHIND];
 export const story: Story = {
-  untried: true, quest: ID, giver: SHE, roles: ROLES, places: { 'clock-tower-roof': at(179.4, ROOF, -156.2), 'grey-blanket': HOLDS },
+  quest: ID, giver: SHE, roles: ROLES, places: { 'clock-tower-roof': at(179.4, ROOF, -156.2), 'grey-blanket': HOLDS },
   stands: { [`${ID}/tank`]: { at: BEHIND, facing: SOUTH }, [`${ID}/blanket`]: { at: WITH, facing: Math.atan2(HIS.x - WITH.x, HIS.z - WITH.z) } },
   ways: { rings: UPWARD, tank: UPWARD, blanket: UPWARD }, before: shoots, acts: { blanket: crosses, teacher: old, barrel: holdsIt },
   async begin(t) {
