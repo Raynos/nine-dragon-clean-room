@@ -104,11 +104,13 @@ function net(s: Shape): void {
     if (x1 - x0 > 3) for (let z = z0 + 1; z < z1; z += 5) s.tube([[x1 + 1, NET - 2.6, z], [x0 + .1, NET - .1, z]], .08, CANE, 6, true); for (const x of [x0 + .05, x1 - .05]) s.tube([[x, NET, z0], [x, NET, z1]], .06, CANE, 6);
   }
 }
-/** lanterns on cane arms under the street's edge, closer together towards the stair up the cliff: they show whoever lies in the net the way out */
+/** where the cliff's face stands at the lanterns' height: it bulges out from under the street */
+const LANTERNS = [[165.95, -165.2], [166.45, -149.6], [167.05, -142], [167.6, -136.2], [169.25, -124], [170.05, -119.6]] as const;
+/** lanterns on cane arms out of the cliff, closer together towards the stair: they show whoever lies in the net the way out */
 function lanterns(s: Shape): void {
-  for (const z of [-165.2, -149.6, -142, -136.2, -124, -119.6]) {
-    const x = middle(z) - HALF, y = 393.9; s.tube([[x + .5, y + .5, z], [x - .75, y + .3, z]], .035, CANE, 5); s.tube([[x - .7, y + .3, z], [x - .7, y + .1, z]], .01, ROPE, 3);
-    s.box([x - .83, y - .28, z - .13], [x - .57, y + .1, z + .13], { scan: 'plain', tint: [1, .62, .3], glow: .5 }, { bevel: .06 }); s.lamp({ at: [x - .7, y - .4, z], colour: [1, .66, .36], power: 24, reach: 9, kind: 'lamp' });
+  for (const [face, z] of LANTERNS) {
+    const x = face - .62, y = 393.5; s.tube([[face + .3, y + .5, z], [x - .08, y + .32, z]], .035, CANE, 5); s.tube([[x, y + .32, z], [x, y + .1, z]], .01, ROPE, 3);
+    s.box([x - .13, y - .28, z - .13], [x + .13, y + .1, z + .13], { scan: 'plain', tint: [1, .62, .3], glow: .5 }, { bevel: .06 }); s.lamp({ at: [x - .1, y - .4, z], colour: [1, .66, .36], power: 30, reach: 9, kind: 'lamp' });
   }
 }
 export const shapes: Shapes = () => {
