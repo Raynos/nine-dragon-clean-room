@@ -2,7 +2,7 @@
 // trousers, boots, bracers, scarf, straw hat, scabbard and sword. Each piece
 // is a shell with a turned hem, so edges show thickness.
 import type { CutName } from './cuts';
-import { Quaternion, Vector3 } from 'three/webgpu';
+import { Quaternion, Triangle, Vector3 } from 'three/webgpu';
 import { Geo, MAT, Skin, type Ring } from './geo';
 import { stations, type Body } from './body';
 import { ClothGeo, type SheetOpts } from './cloth';
@@ -437,6 +437,28 @@ export function coatUpper(W: Wardrobe) {
 }
 
 export const FULL = 0.1;
+/** Coat and sleeve are two pieces that run into one another at a flat angle, so with few triangles the line where they meet is a zigzag. Round it both take the
+ *  middle of their light, their colour and their bones: nothing shows the line, and with the arm raised neither leaves the other. `near`: how far from the other piece (m) */
+function sewn(W: Wardrobe, sleeve: { v: number; i: number }, side: 1 | -1, near = 0.024): void {
+  const { gear: g, coat } = W, s = W.B.s, M = W.B.rig.m; if (!coat) return;
+  const old = { pos: g.pos.slice(), nrm: g.nrm.slice(), col: g.col.slice(), si: g.si.slice(), sw: g.sw.slice() }, coatEnd = coat.base + (coat.nu + 1) * coat.rows, coatIdx = [coat.base, coatEnd] as const;
+  const at = (v: number, out: Vector3): Vector3 => out.fromArray(old.pos, v * 3), here = (v: number): boolean => old.pos[v * 3] * side > M.sw - 0.09 * s && old.pos[v * 3 + 1] > M.shY - 0.2 * s;
+  const tris = (from: number, to: number): number[] => { const out: number[] = []; for (let i = 0; i < g.idx.length; i += 3) { const a = g.idx[i]; if (a >= from && a < to && (here(a) || here(g.idx[i + 1]) || here(g.idx[i + 2]))) out.push(i); } return out; };
+  const T = new Triangle(), P = new Vector3(), Q = new Vector3(), best = new Vector3(), bary = new Vector3(), N1 = new Vector3(), N2 = new Vector3();
+  const meet = (from: number, to: number, other: readonly number[]): void => {
+    for (let v = from; v < to; v++) {
+      if (!here(v)) continue; at(v, P); let d = 1e9, hit = -1;
+      for (const i of other) { at(g.idx[i], T.a); at(g.idx[i + 1], T.b); at(g.idx[i + 2], T.c); T.closestPointToPoint(P, Q); const e = Q.distanceTo(P); if (e < d) { d = e; hit = i; best.copy(Q); T.getBarycoord(Q, bary); } }
+      if (hit < 0 || d > 3 * near * s) continue;
+      const c = [g.idx[hit], g.idx[hit + 1], g.idx[hit + 2]], b = [bary.x, bary.y, bary.z]; N2.set(0, 0, 0); for (let j = 0; j < 3; j++) N2.addScaledVector(Q.fromArray(old.nrm, c[j] * 3), b[j]);
+      N2.normalize(); N1.fromArray(old.nrm, v * 3); /* (under the arm they face one another: there each keeps its own) */ const k = 0.5 * Math.exp(-((d / (near * s)) ** 2)) * ss(0.25, 0.7, N1.dot(N2)); if (k < 0.02) continue; g.setNormal(v, N1.lerp(N2, k).normalize());
+      for (let j = 0; j < 4; j++) g.col[v * 4 + j] = lerp(old.col[v * 4 + j], b[0] * old.col[c[0] * 4 + j] + b[1] * old.col[c[1] * 4 + j] + b[2] * old.col[c[2] * 4 + j], k);
+      const w = new Map<number, number>(); const add = (u: number, much: number): void => { for (let j = 0; j < 4; j++) w.set(old.si[u * 4 + j], (w.get(old.si[u * 4 + j]) ?? 0) + old.sw[u * 4 + j] * much); }; add(v, 1 - k); c.forEach((u, j) => add(u, k * b[j]));
+      const four = [...w].sort((x, y) => y[1] - x[1]).slice(0, 4), sum = four.reduce((x, y) => x + y[1], 0); for (let j = 0; j < 4; j++) { g.si[v * 4 + j] = four[j]?.[0] ?? 0; g.sw[v * 4 + j] = (four[j]?.[1] ?? 0) / sum; }
+    }
+  };
+  const arm = tris(sleeve.v, g.verts), body = tris(...coatIdx); meet(sleeve.v, g.verts, body); meet(coatIdx[0], coatIdx[1], arm);
+}
 /** a sleeve's head is round from over the joint down to where it is as wide as the sleeve, and has these rings: all in shares of the upper arm */
 const CROWN = -0.058, HEAD = [-0.0575, -0.05, -0.034, -0.008, 0.028, 0.065], FEW = [-0.0575, -0.04, 0.015];
 /** how much of its width a sleeve has at a place on its head */
@@ -504,6 +526,7 @@ export function sleeves(W: Wardrobe) {
       });
       g.smooth(mark);
     }
+    if (!W.courier && end >= 0.6) sewn(W, m0, sd === 'L' ? 1 : -1);
   }
 }
 
