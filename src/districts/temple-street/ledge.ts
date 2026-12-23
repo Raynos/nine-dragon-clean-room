@@ -34,11 +34,12 @@ function fans(s: Shape): void {
     if (hash2(k, 2150) < 0.1) continue; fan(s, q - hq + ((j + 0.5) * 2 * hq) / cols + (hash2(k, 2151) - 0.5) * 0.12 + (i % 2 ? 0.1 : -0.1), z - hz + ((i + 0.5) * 2 * hz) / rows + (hash2(k, 2152) - 0.5) * 0.14, 0.95 + hash2(k, 2153) * 0.16, k);
   } }
 }
+const MOSS: Paint = { scan: 'plain', tint: [0.085, 0.1, 0.04], grime: 0.6, wet: 0.05 };
 /** flags like the hollow's, but rained on and swept: no ash here, moss in the joints by the rock */
 function floor(s: Shape): void {
   for (let i = 0, z = LEDGE[0]; z < LEDGE[1]; i++, z += 0.92) {
     const mid = z + 0.46, a = back(mid), b = Math.min(edge(z), edge(z + 0.92)); s.quad([a, 0.008, z + 0.92], [b, 0.008, z + 0.92], [b, 0.008, z], [a, 0.008, z], BLACK); s.quad([edge(z + 0.92) - 0.35, 0.011, z + 0.92], [edge(z + 0.92) + 0.4, 0.011, z + 0.92], [edge(z) + 0.4, 0.011, z], [edge(z) - 0.35, 0.011, z], STONE);
-    for (let q = a - (i % 2) * 0.62, k = 0; q < b - 0.4; k++, q += 1.24) { const x = Math.max(a, q + 0.012), X = Math.min(b - 0.3, q + 1.228), v = 0.5 + hash2(i + 400, k) * 0.2, moss = hash2(i + 401, k) < 0.3 * Math.max(0, 1 - (q - a) / 3) + 0.05 ? 1 : 0; if (X - x > 0.08) s.box([x, 0.003, z + 0.012], [X, 0.021 + hash2(i + 402, k) * 0.011, z + 0.908], { scan: 'paving-granite', tint: [v * (1.12 - moss * 0.35), v * (1.04 - moss * 0.08), v * (0.9 - moss * 0.35)], grime: 0.5, wet: 0.12 }, { bevel: 0.007, skip: 'y' }); }
+    for (let q = a - (i % 2) * 0.62, k = 0; q < b - 0.4; k++, q += 1.24) { const x = Math.max(a, q + 0.012), X = Math.min(b - 0.3, q + 1.228), v = 0.5 + hash2(i + 400, k) * 0.2, moss = hash2(i + 401, k) < 0.3 * Math.max(0, 1 - (q - a) / 3) + 0.05 ? 0.3 : 0; /* (it fills the joint before such a slab and only tinges the slab: whole green ones lay there like a chessboard) */ if (moss && X - x > 0.5) s.quad([x + 0.06, 0.03, z + 0.05], [X - 0.1, 0.03, z + 0.035], [X - 0.04, 0.03, z - 0.03], [x + 0.02, 0.03, z - 0.045], MOSS); if (X - x > 0.08) s.box([x, 0.003, z + 0.012], [X, 0.021 + hash2(i + 402, k) * 0.011, z + 0.908], { scan: 'paving-granite', tint: [v * (1.12 - moss * 0.35), v * (1.04 - moss * 0.08), v * (0.9 - moss * 0.35)], grime: 0.5, wet: 0.12 }, { bevel: 0.007, skip: 'y' }); }
   }
 }
 /** The rock's sides are masonry up to twice his height; over the way hang long dyed cloths, and at its foot whoever passes has left a paper and a light */
