@@ -6,29 +6,22 @@ import { openStation, STATION, type StationName } from '../../look/catalogue/sta
 import type { Solid } from '../../core/place';
 import { Green } from '../../look/green/green';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { painted, plain, turned } from '../../look/things/make';
 import type * as THREE from 'three/webgpu';
 import { LORRY, lorry, type Load } from './lorry';
+import { measure, pave, yardLamp } from './along';
 import { BARE, CUT, PLAN, turned as boxTurn, Y } from './plan';
 import type { Put } from './signs';
 
-const RAD = Math.PI / 180, WAY = PLAN.way.map((w) => w.at);
-/** a place on the road, and the turn that lets a thing there look across it to the drop */
-export function on(along: number, across: number, up = 0): { at: V3; turn: number } {
-  let run = 0; for (let i = 0; i + 1 < WAY.length; i++) {
-    const a = WAY[i]!, b = WAY[i + 1]!, dx = b[0] - a[0], dz = b[2] - a[2], long = Math.hypot(dx, dz); if (along > run + long && i + 2 < WAY.length) { run += long; continue; }
-    const t = (along - run) / long, nx = -dz / long, nz = dx / long; return { at: [a[0] + dx * t + nx * across, Y + up, a[2] + dz * t + nz * across], turn: Math.atan2(-nx, -nz) / RAD };
-  } throw new Error('off the road');
-}
-export const LONG = WAY.slice(1).reduce((n, b, i) => n + Math.hypot(b[0] - WAY[i]![0], b[2] - WAY[i]![2]), 0);
+const RAD = Math.PI / 180;
+/** places on the road: metres along it and across, + to the cliff */
+export const { on, LONG } = measure(PLAN.way.map((w) => w.at));
 
 const SLABS: Paint = { scan: 'concrete-stained', tint: [.62, .6, .57], wet: .9, grime: 1 }, KERB: Paint = { scan: 'paving-granite', tint: [.85, .85, .85], wet: .8, grime: .9 };
 /** the hall's open stair, as the road runs: along it, and across */
 const STAIR = { from: 23.1, to: 36.7, near: 5.28, far: 7.32 } as const;
-const STONE: Paint = { scan: 'paving-slabs', tint: [.62, .6, .6], wet: .8, grime: .55 };
 /** the paving, from the edge over the drop to the kerb before the cliff */
 export const EDGE = -3.98;
-export function paving(wet: Shape): void { const N = Math.ceil(LONG / 3); for (let i = 0; i < N; i++) { const [p, q] = [LONG * i / N, LONG * (i + 1) / N], a = on(p, EDGE).at, b = on(q, EDGE).at, c = on(q, 3.8).at, d = on(p, 3.8).at; wet.quad(a, d, c, b, STONE, { normal: [0, 1, 0], uv: [[p, -EDGE], [p, -3.8], [q, -3.8], [q, -EDGE]] }); } }
+export const paving = (wet: Shape): void => pave(wet, { on, LONG }, EDGE, 3.8);
 /** from the paving's edge to the foot of the cliff, a hand higher than the road, with a kerb */
 export function verge(wet: Shape, s: Shape): void {
   const N = Math.ceil(LONG / 4), rim: V3[] = [];
@@ -38,17 +31,11 @@ export function verge(wet: Shape, s: Shape): void {
   for (let i = 0; i <= N; i++) rim.push(on(LONG * i / N, 3.7).at); s.sweep([[-.11, -.2], [.11, -.2], [.11, .11], [-.09, .11], [-.11, .09]], rim, KERB);
 }
 
-const IRON = painted([.03, .07, .055], { wet: .6 }), SHADE = plain([.03, .1, .07], { wet: .9, grime: .8 }), INNER = plain([.95, .74, .48], { glow: .02 }), BULB = plain([1, .74, .42], { glow: .7 });
 /** where a lamp stands: metres along the road */
 export const LAMPS = [6, 19, 33, 46, 60, 74, 88, 102, 114] as const, /** two more by the cliff, where the railway takes the evening light */ INNER_LAMPS = [83, 110.5] as const;
 /** a yard lamp on a tall iron post at the drop, its enamel shade out over the road */
 export function lamps(s: Shape): void {
-  for (const [a, across, more] of [...LAMPS.map((q) => [q, -3.62, 180] as const), ...INNER_LAMPS.map((q) => [q, 4.4, 0] as const)]) { const { at, turn } = on(a, across, across > 0 ? .1 : 0); s.at(at, turn + more, () => {
-    turned(s, [0, 0, 0], [[.16, 0], [.16, .06], [.12, .1], [.1, .42], [.06, .5], [.05, 4.4], [.07, 4.44], [.03, 4.7], [0, 4.74]], IRON, 10);
-    s.tube([[0, 4.3, 0], [0, 4.62, .5], [0, 4.7, 1.1], [0, 4.55, 1.5]], .024, IRON, 6, true); s.tube([[0, 3.7, 0], [0, 4.2, .3], [0, 4.63, .7]], .014, IRON, 5);
-    turned(s, [0, 4.2, 1.5], [[.34, 0], [.35, .012], [.27, .1], [.09, .22], [.06, .34], [0, .35]], SHADE, 16); turned(s, [0, 4.2, 1.5], [[0, .2], [.09, .19], [.265, .085], [.335, .006]], INNER, 16); turned(s, [0, 4.17, 1.5], [[0, 0], [.04, .01], [.06, .06], [.04, .12], [.02, .16]], BULB, 8);
-    s.lamp({ at: [0, 4.05, 1.5], colour: [1, .72, .42], power: 60, reach: 13, kind: 'lamp' });
-  }); }
+  for (const [a, across, more] of [...LAMPS.map((q) => [q, -3.62, 180] as const), ...INNER_LAMPS.map((q) => [q, 4.4, 0] as const)]) { const { at, turn } = on(a, across, across > 0 ? .1 : 0); s.at(at, turn + more, () => yardLamp(s)); }
 }
 
 /** lorries that stand on the verge, their right wheels to the road; `turn` 90 looks south, -90 north */
