@@ -3,13 +3,13 @@ import * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { angDiff } from '../../core/rng';
-import { LIN_BODY, linThings } from '../../foes/bosses/lin-body';
+import { LIN_HEAD_BODY, linThings } from '../../foes/bosses/lin-body';
 import type { GangRole } from '../../hero/gang';
 import type { RGB } from '../../hero/garments';
 import { M } from '../../metrics';
 import { says } from '../cabin';
 import { once } from '../m2/talks';
-import { Standing, shot } from '../standing';
+import { headed, Standing, shot } from '../standing';
 import { bound } from './grip';
 import { machine, WHITE } from './white';
 
@@ -22,7 +22,8 @@ const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z), to = 
 export interface Cast { readonly lin: Standing; readonly ping: Standing }
 /** She behind the table, he at the sleeping man's head. Made and drawn once before anybody sees the room */
 export const cast = once((game: Game): Cast => {
-  const lin = new Standing(game.scene, LIN_BODY, { ...WHITE.lin, facing: 0 }, { parts: { fittings: LIN_BODY.fittings } as never }), hers = linThings(lin.body), ping = new Standing(game.scene, PING, { ...WHITE.nurse, facing: -Math.PI / 2 });
+  const lin = new Standing(game.scene, LIN_HEAD_BODY, { ...WHITE.lin, facing: 0 }, { parts: { fittings: LIN_HEAD_BODY.fittings } as never }), hers = linThings(lin.body), ping = new Standing(game.scene, PING, { ...WHITE.nurse, facing: -Math.PI / 2 });
+  if (typeof document !== 'undefined') void headed(lin.body, 'lin');
   hers.blade.visible = hers.syringe.visible = false; // (in the talks her hands are for him on the table)
   for (const s of [lin, ping]) { game.extras.add(s); game.light.edge?.on(s.body.group); } return { lin, ping };
 });

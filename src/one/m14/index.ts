@@ -4,11 +4,11 @@ import type * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Mission, Playing } from '../../../pages/one/types';
 import { expectedTier } from '../../combat/balance';
 import type { Vec } from '../../core/hook';
-import { LIN_BODY, linThings, PRESSED, type LinThings } from '../../foes/bosses/lin-body';
+import { LIN_HEAD_BODY, linThings, PRESSED, type LinThings } from '../../foes/bosses/lin-body';
 import type { Foe } from '../../foes/foe';
 import { FoeBody } from '../../yard/bodies';
 import type { Beat as Listed } from '../run';
-import { shot } from '../standing';
+import { headed, shot } from '../standing';
 import { arms } from './arms';
 import { bags, crew, rubber } from './bags';
 import { bound, hand } from './grip';
@@ -23,7 +23,7 @@ import { machine, WHITE, white } from './white';
 const LEVEL = 14;
 class LinBody {
   readonly body: FoeBody; readonly group: THREE.Group; readonly things: LinThings; /** the needle has been in him: 0 to 1, how far it is pressed */ pressed = 0; needle = false;
-  constructor(fight: LinFight) { this.body = new FoeBody(fight.foe, 'npc', LIN_BODY); this.group = this.body.body.group as THREE.Group; this.things = linThings(this.body.body); }
+  constructor(fight: LinFight) { this.body = new FoeBody(fight.foe, 'npc', LIN_HEAD_BODY); this.group = this.body.body.group as THREE.Group; this.things = linThings(this.body.body); if (typeof document !== 'undefined') void headed(this.body.body, 'lin'); }
   draw(dt: number, him: Vec): void { this.body.draw(dt, him, ''); this.pressed = this.needle ? Math.min(1, this.pressed + dt / 0.18) : Math.max(0, this.pressed - dt / 1.5); this.things.plunger.position.y = PRESSED * this.pressed; if (this.pressed >= 1) this.needle = false; }
 }
 const HEARD: Partial<Record<LinEvent['type'], readonly [string, 'hers' | 'mine' | 'his']>> = { comes: ['rustle', 'hers'], pulled: ['block', 'mine'], jab: ['hit_metal', 'mine'], other: ['grapple_zip', 'mine'], click: ['xp_tick', 'his'] };
