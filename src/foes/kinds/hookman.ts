@@ -7,18 +7,33 @@ import type { Act, Grip, Mind, OwnKind, Shown } from '../mind';
 
 const RAG = 0.55;
 
-class HookMan implements Mind {
+export class HookMan implements Mind {
   readonly look: Shown = { stance: 'coil', spent: false };
   swivel = 3;
+  /** He stands on a walkway of his own, with a gap before him: he throws over it and stays there. When the winch pulls him it pulls him across,
+   *  and when his line is cut while he leans on it he reels against his rail: the second time it does not hold him */
+  across = false;
+  private leans = false;
+  private cut = 0;
   private rag = 0;
-  private hauled: { x: number; z: number; left: number } | null = null;
+  private hauled: { x: number; z: number; left: number; up?: number } | null = null;
   get winded(): boolean { return this.rag > 0 && this.rag < RAG + 0.1; }
   constructor(private f: Foe, private b: Grip) {}
-  tick(): void { if (this.f.st !== 'fight' && this.f.st !== 'attack') { this.rag = 0; this.hauled = null; } }
+  tick(): void {
+    const { f } = this; if (f.st === 'fight' || f.st === 'attack') { this.leans = this.across && f.act?.a.id === 'hook' && !this.hauled; return; }
+    this.rag = 0; this.hauled = null; this.look.line = null;
+    if (this.leans && f.st === 'stagger' && f.soft > 1 && ++this.cut === 1) this.b.rest('hook', 1.2);
+    else if (this.leans && f.st === 'stagger' && f.soft > 1) { const w = way(f.fight.hero.pos, f.pos); f.hit({ amount: 1, poise: 0, knock: 0, heavy: false, dx: w.x, dz: w.z }); this.b.shove(w.x * 6, w.z * 6, 3); }
+    this.leans = false;
+  }
   fight(): boolean {
     const { f, b } = this, h = f.fight.hero.pos, w = way(h, f.pos);
     b.face(h, 5);
     this.look.spent = false; this.look.line = null;
+    if (this.across && f.pos.y - f.fight.heroGround.y < 1 && !f.nav.lineClear(f.pos, f.fight.heroGround)) {
+      if (w.d < 14 && b.ready('hook')) { this.look.stance = 'rag'; if ((this.rag += 1 / 60) >= RAG) b.ask('hook', { far: true }); } else { this.rag = 0; this.look.stance = 'coil'; }
+      return true;
+    }
     if (w.d < 2.2) { this.rag = 0; this.look.stance = 'coil'; if (!b.ask('wrench')) b.step(w.x, w.z, 2.4); return true; }
     if (w.d > 4.5 && w.d < 13 && b.ready('hook') && f.nav.lineClear(f.pos, f.fight.heroGround)) {
       // the rag first: he stands still and you see it
@@ -31,6 +46,13 @@ class HookMan implements Mind {
     else b.step(w.z, -w.x, 1.6);
     return true;
   }
+  /** over a gap he throws low, at the deck a step behind the hero: there is no wall up there for it to bite */
+  aim(act: Act): boolean {
+    const { f, b } = this; if (!this.across || act.a.id !== 'hook') return false;
+    const h = f.fight.hero.pos, w = way(f.pos, h), far = w.d + 1.2, x = f.pos.x + w.x * 0.45, z = f.pos.z + w.z * 0.45, y = f.pos.y + 1.35, l = Math.hypot(w.d - 0.45, h.y + 0.45 - y), dir = act.dir;
+    b.face(h, 12); dir.x = w.x * (w.d - 0.45) / l; dir.y = (h.y + 0.45 - y) / l; dir.z = w.z * (w.d - 0.45) / l;
+    const k = (far - 0.45) / (w.d - 0.45); act.tell.at = { x, y, z }; act.tell.to = { x: x + dir.x * l * k, y: Math.max(h.y + 0.1, y + dir.y * l * k), z: z + dir.z * l * k }; act.tell.yaw = f.facing; return true;
+  }
   during(act: Act): void { this.look.line = act.a.id === 'hook' ? act.tell.to : null; this.look.stance = 'coil'; }
   strike(act: Act): boolean {
     const { f, b } = this, { a, tell, dir } = act;
@@ -42,14 +64,14 @@ class HookMan implements Mind {
       f.fight.shots.fire({ by: f, tell, p: from, d: { ...dir }, speed: a.speed!, far, r: a.reach,
         onHero: () => { act.hit = true; if (f.fight.fighter.hurt(tell, f.damageMul(a), dir, 0, false)) f.fight.fighter.drag(f); },
         // it went into something solid: and now the winch turns
-        onEnd: (at) => { if (!act.hit && flat(from, at) < a.far! - 0.6 && f.alive) this.hauled = { x: dir.x, z: dir.z, left: Math.max(0, flat(f.pos, at) - 1) }; } });
+        onEnd: (at) => { if (!act.hit && (this.across || flat(from, at) < a.far! - 0.6) && f.alive) this.hauled = { x: dir.x, z: dir.z, left: Math.max(0, flat(f.pos, at) - 1), ...(this.across && { up: 4.5 }) }; } });
       return true;
     }
     if (tell.flying > 0) return true;
     this.look.line = null;
     if (this.hauled) {
       const v = 11, l = this.hauled;
-      b.shove(l.x * v, l.z * v);
+      b.shove(l.x * v, l.z * v, l.up); l.up = undefined; // (off his feet first, where there is a gap to get over)
       if ((l.left -= v / 60) > 0) return true;
       this.hauled = null; act.over = true;
       f.crack(2.4);
