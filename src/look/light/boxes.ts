@@ -4,6 +4,8 @@ export interface Turned { x: number; y: number; z: number; hx: number; hy: numbe
 
 /** m: the side of one square of the index */
 const STEP = 8;
+/** no cell: a key has 30 bits */
+const NONE = 0xffffffff;
 /** m: a turned box is cut this short */
 const CUT = 1;
 
@@ -11,26 +13,43 @@ export class Boxes {
   /** six numbers a box: low x, y, z and high x, y, z */
   readonly at: Float32Array;
   readonly count: number;
-  private readonly index = new Map<number, number[]>();
+  /** Which boxes touch a cell, without a list for each: a city has some hundred thousand cells, and their lists left 67 MB of garbage in each of the light's two threads.
+   *  `keys` is a table of cells (its slot is looked for from `Boxes.slot` on), a slot's boxes are `items[from[slot]]` up to `from[slot] + many[slot]`, the first ones first */
+  private keys = new Uint32Array(1 << 12).fill(NONE); private many = new Uint32Array(1 << 12); private readonly from: Uint32Array; private readonly items: Uint32Array; private cells = 0;
   private readonly seen: Uint32Array;
   private turn = 0;
 
   constructor(at: Float32Array | readonly number[]) {
     this.at = at instanceof Float32Array ? at : Float32Array.from(at); this.count = this.at.length / 6; this.seen = new Uint32Array(this.count);
-    for (let n = 0; n < this.count; n++) {
-      const o = n * 6, a = this.at, [i0, j0, k0, i1, j1, k1] = [0, 1, 2, 3, 4, 5].map((q) => Math.floor(a[o + q] / STEP));
-      for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) for (let k = k0; k <= k1; k++) { const key = Boxes.key(i, j, k), l = this.index.get(key); if (l) l.push(n); else this.index.set(key, [n]); }
-    }
+    let all = 0; this.each((key) => { const k = this.slot(key, true); /* (only now: the table may have grown) */ this.many[k]!++; all++; });
+    this.from = new Uint32Array(this.keys.length); this.items = new Uint32Array(all); let to = 0; for (let k = 0; k < this.keys.length; k++) { this.from[k] = to; to += this.many[k]!; }
+    this.many.fill(0); this.each((key, n) => { const k = this.slot(key, false); this.items[this.from[k]! + this.many[k]!++] = n; });
   }
-  private static key(i: number, j: number, k: number): number { return ((i + 512) * 1024 + j + 512) * 1024 + k + 512; }
+  /** every cell of every box, the first box first */
+  private each(f: (key: number, n: number) => void): void {
+    const a = this.at, q = (v: number): number => Math.floor(v / STEP);
+    for (let n = 0, o = 0; n < this.count; n++, o += 6) { const i1 = q(a[o + 3]!), j0 = q(a[o + 1]!), j1 = q(a[o + 4]!), k0 = q(a[o + 2]!), k1 = q(a[o + 5]!); for (let i = q(a[o]!); i <= i1; i++) for (let j = j0; j <= j1; j++) for (let k = k0; k <= k1; k++) f(Boxes.key(i, j, k), n); }
+  }
+  /** where this cell lies in the table; -1 if it has no box, unless `makes` */
+  private slot(key: number, makes: boolean): number {
+    const { keys } = this, most = keys.length - 1; let k = Math.imul(key, 0x9e3779b1) >>> 7 & most; while (keys[k] !== key && keys[k] !== NONE) k = (k + 1) & most;
+    if (keys[k] === key) return k; if (!makes) return -1; if ((this.cells + 1) * 2 > keys.length) { this.grows(); return this.slot(key, true); }
+    keys[k] = key; this.cells++; return k;
+  }
+  private grows(): void {
+    const { keys, many } = this; this.keys = new Uint32Array(keys.length * 2).fill(NONE); this.many = new Uint32Array(keys.length * 2); this.cells = 0;
+    for (let k = 0; k < keys.length; k++) if (keys[k] !== NONE) this.many[this.slot(keys[k]!, true)] = many[k]!;
+  }
+  /** (what lies more than 4 km out shares a cell with something else: `near` looks at every box itself anyway) */
+  private static key(i: number, j: number, k: number): number { return (((i + 512) * 1024 + j + 512) * 1024 + k + 512) & 0x3fffffff; }
 
   /** every box that touches this space, once each */
   near(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): number[] {
     const out: number[] = [], a = this.at, turn = ++this.turn, f = (v: number): number => Math.floor(v / STEP);
-    for (let i = f(x0); i <= f(x1); i++) for (let j = f(y0); j <= f(y1); j++) for (let k = f(z0); k <= f(z1); k++) for (const n of this.index.get(Boxes.key(i, j, k)) ?? []) {
-      if (this.seen[n] === turn) continue; this.seen[n] = turn;
+    for (let i = f(x0); i <= f(x1); i++) for (let j = f(y0); j <= f(y1); j++) for (let k = f(z0); k <= f(z1); k++) { const s = this.slot(Boxes.key(i, j, k), false); if (s >= 0) for (let q = this.from[s]!, end = q + this.many[s]!; q < end; q++) {
+      const n = this.items[q]!; if (this.seen[n] === turn) continue; this.seen[n] = turn;
       const o = n * 6; if (a[o] <= x1 && a[o + 3] >= x0 && a[o + 1] <= y1 && a[o + 4] >= y0 && a[o + 2] <= z1 && a[o + 5] >= z0) out.push(n);
-    }
+    } }
     return out;
   }
 
