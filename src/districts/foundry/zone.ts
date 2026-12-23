@@ -9,7 +9,7 @@ import { card } from './card';
 import { people } from './people';
 import { FLOOR, TAP, south, spot } from './where';
 
-const CREW = 'foundry.cutters', MIDDLE = { s: 70, q: 2 } as const, ROUND = 7.6, { spots } = card, from = (f: Foe): boolean => f.den === CREW;
+const CREW = 'foundry.cutters', MIDDLE = { s: 76, q: 1.6 } as const, ROUND = 7.6, { spots } = card, from = (f: Foe): boolean => f.den === CREW;
 const at = (s: number, q: number) => { const [x, y, z] = spot(s, q, .05); return { x, y, z }; }, middle = at(MIDDLE.s, MIDDLE.q);
 /** he comes down the street from the north */
 const man = (id: string, s: number, q: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(s, q), facing: (south(s) + 180) * Math.PI / 180 });
@@ -31,11 +31,12 @@ export const zone: Ground = {
   // he may tap the furnace himself: then the street has light when he wants it
   levers: [{ id: 'tap', at: at(TAP.s + .1, TAP.q + .6), on: 'Open the tap', off: 'Close the tap', show: 'foundry.tap' }],
   smith: spots.smith!.at,
+  // (their middle lies 20 m from the kitchen: at 15 m a dodge to the north ended the fight, since nobody follows him to a counter)
   camps: [{ id: CREW, name: 'Cutting crew', level: 12, respawn: 60, mark: middle, box: { min: { x: middle.x - ROUND, y: FLOOR - 1.5, z: middle.z - ROUND }, max: { x: middle.x + ROUND, y: FLOOR + 2.5, z: middle.z + ROUND } }, bands: [
-    [man('torch', 70, .4), man('hookman', 71.4, 4.4), man('hookman', 67.6, 3.4)],
+    [man('torch', 76, .4), man('hookman', 77.4, 4.4), man('hookman', 73.6, 3.4)],
     // (the winchman is worth two: with a second torch an ordinary man lost one fight in three)
-    [{ ...man('torch', 72.4, .6), own: WINCH }, man('torch', 67.8, -.6)],
-    [{ ...man('torch', 70, 1.2), own: HEAD }, man('docker', 71.8, 4.6), man('hookman', 67.4, 3.6)],
+    [{ ...man('torch', 78.4, .6), own: WINCH }, man('torch', 73.8, -.6)],
+    [{ ...man('torch', 76, 1.2), own: HEAD }, man('docker', 77.8, 4.6), man('hookman', 73.4, 3.6)],
   ] }],
   jobs: each<Job>(card.id, 'contract', {
     'foundry.crew': (id) => ({ id, name: 'Room to pour', text: 'Beat the cutting crew', of: 3, counts: from, at: middle }),
