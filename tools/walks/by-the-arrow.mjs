@@ -15,7 +15,7 @@ const sees = (w) => w.p.evaluate(() => {
 });
 /** `step(w, at, until)`: he goes straight at it, some seconds at most, or until that */
 export const parts = (step) => {
-  let been = '', stuck = null;
+  let been = '', stuck = null, there = false;
   const on = async (w, secs) => {
     const end = Date.now() + secs * 1000; let l = await lead(w), still = Date.now(), was = await w.is(), lost = 0; if (!w.check('the main quest leads to Red Door', !!l, l ? JSON.stringify(l) : await w.words(300))) return false;
     while (l && l.left > 4 && Date.now() < end) {
@@ -24,13 +24,15 @@ export const parts = (step) => {
       const v = await w.is(); if (Math.hypot(v.x - was.x, v.y - was.y, v.z - was.z) > 1.5) { was = v; still = Date.now(); } else if (Date.now() - still > 12_000) { stuck = `${w.text(v)}; the arrow points at ${to.x.toFixed(1)}, ${to.y.toFixed(1)}, ${to.z.toFixed(1)}`; break; }
       l = await lead(w);
     }
-    if (lost) w.say(`   ${lost} times there was no way on foot to go by`); w.check('the arrow never leaves him standing', !stuck, stuck ?? w.text(await w.is())); return !!l && l.left <= 4;
+    if (lost) w.say(`   ${lost} times there was no way on foot to go by`); w.check('the arrow never leaves him standing', !stuck, stuck ?? w.text(await w.is()));
+    // (the quest is done with as soon as he is in Red Door: then nothing leads him any more)
+    if (!l) there = (await w.until(async () => (await w.p.evaluate(() => window.one.mmo.area?.name)) === 'Red Door', 5), await w.p.evaluate(() => window.one.mmo.area?.name)) === 'Red Door'; else there = l.left <= 4; return there;
   };
   return [
     ['opens', 200, async (w) => { if (!(await w.open())) return; await w.wait(3000); const l = await lead(w); w.check('there is a way on foot from where he stands', !!l?.road, JSON.stringify(l)); await w.wait(600); const s = await sees(w); w.say('   he sees', JSON.stringify(s)); w.check('the arrow stands inside the picture', s.inside); }],
     ['first', 290, async (w) => { await on(w, 270); }],
-    ['second', 290, async (w) => { if (stuck) return void w.check('he goes on', false, stuck); await on(w, 270); w.say('   he sees', JSON.stringify(await sees(w))); }],
-    ['third', 290, async (w) => { if (stuck) return void w.check('he comes to Red Door', false, stuck); const there = await on(w, 270), v = await w.is(); w.check('he comes to Red Door by the arrow alone', there, w.text(v)); }],
+    ['second', 290, async (w) => { if (there) return; if (stuck) return void w.check('he goes on', false, stuck); await on(w, 270); w.say('   he sees', JSON.stringify(await sees(w))); }],
+    ['third', 290, async (w) => { if (stuck) return void w.check('he comes to Red Door', false, stuck); if (!there) await on(w, 270); w.check('he comes to Red Door by the arrow alone', there, w.text(await w.is())); }],
     ['square', 120, async (w) => { if (!(await w.arrives('dragon-gate/stop'))) return; await w.wait(2500); const l = await lead(w); w.say('   on the square:', JSON.stringify(l), JSON.stringify(await sees(w))); w.check('on the square the arrow shows a way on foot, not the straight line through the rock', !!l && (l.road && Math.abs(l.at.y - 250) < 3), JSON.stringify(l)); }],
   ];
 };
