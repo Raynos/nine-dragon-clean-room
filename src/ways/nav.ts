@@ -28,7 +28,7 @@ export class TileNav implements Nav {
   private readonly side = new Int32Array(8);
   private readonly now = new Search(this, 0);
   private readonly slow = new Search(this, 1);
-  private readonly queue: { a: Vec; b: Vec; done: (way: Found) => void }[] = [];
+  private readonly queue: { a: Vec; b: Vec; done: (way: Found) => void; walks: boolean }[] = [];
   /** counts whatever changes the ground: a search that goes on over frames begins again */
   changes = 0;
   readonly trips = new Trips();
@@ -126,13 +126,13 @@ export class TileNav implements Nav {
   /** At once. `most`: floors looked at before it gives up, so that a wish can never hold a frame. For the long way, `ask` */
   path(a: Vec, b: Vec, most = 20_000): Found { this.now.begin(a, b, most); return this.now.step(Infinity) as Found; }
   /** The same, but a few floors a tick, one asking after another. `done` is called from work() */
-  ask(a: Vec, b: Vec, done: (way: Found) => void): void { this.queue.push({ a: { ...a }, b: { ...b }, done }); }
+  ask(a: Vec, b: Vec, done: (way: Found) => void, /** on his feet all the way: never down off an edge */ walks = false): void { this.queue.push({ a: { ...a }, b: { ...b }, done, walks }); }
   get waiting(): number { return this.queue.length; }
   private asked = -1;
   /** once a tick: 300 floors take about 0.5 ms (measured on a fast Mac while others worked) */
   work(floors = 300): void {
     const q = this.queue[0]; if (!q) return;
-    if (this.asked !== this.changes) { this.slow.begin(q.a, q.b, Infinity); this.asked = this.changes; }
+    if (this.asked !== this.changes) { this.slow.begin(q.a, q.b, Infinity, q.walks); this.asked = this.changes; }
     const way = this.slow.step(floors); if (way === undefined) return;
     this.queue.shift(); this.asked = -1; q.done(way);
   }
@@ -167,11 +167,11 @@ export class TileNav implements Nav {
 class Search {
   looked = 0;
   private readonly heap = new FloorHeap();
-  private run = 0; private s = -1; private e = -1; private most = 0;
+  private run = 0; private s = -1; private e = -1; private most = 0; private walks = false;
   private gx = 0; private gy = 0; private gz = 0;
   constructor(private readonly nav: TileNav, private readonly lane: 0 | 1) {}
-  begin(a: Vec, b: Vec, most: number): void {
-    const { nav, heap } = this; this.looked = 0; this.most = most; heap.size = 0; this.run++;
+  begin(a: Vec, b: Vec, most: number, walks = false): void {
+    const { nav, heap } = this; this.looked = 0; this.walks = walks; this.most = most; heap.size = 0; this.run++;
     this.s = nav.nearestId(a, 2.5); this.e = nav.nearestId(b, 2.5); if (this.s < 0 || this.e < 0) return;
     const g = nav.point(this.e); this.gx = g.x; this.gy = g.y; this.gz = g.z;
     this.reach(this.s, -1, 0, 0);
@@ -195,7 +195,7 @@ class Search {
       if (++this.looked > this.most) return null;
       const side = nav.beside(f), y = nav.high(f); let dear = 1; for (let k = 0; k < 8; k++) if (side[k] < 0) { dear = 1.6; break; } // (a little off walls and edges)
       for (let k = 0; k < 8; k++) { const to = side[k]; if (to < 0) continue; const across = k < 4 ? PITCH : PITCH * Math.SQRT2, rise = nav.high(to) - y; this.reach(to, f, cost + (rise === 0 ? across : Math.sqrt(across * across + rise * rise)) * dear, 0); }
-      const t = nav.at(f), drops = t.dropAt.get(n);
+      const t = nav.at(f), drops = this.walks ? undefined : t.dropAt.get(n);
       if (drops) for (const d of drops) { const c = t.t.drops[d + 1], down = t.t.drops[d + 2] / 100, to = nav.floor(c % LINE, Math.floor(c / LINE), down, 0.1); if (to >= 0) this.reach(to, f, cost + 2 + y - down, 1); }
       if (--left <= 0) return undefined;
     }

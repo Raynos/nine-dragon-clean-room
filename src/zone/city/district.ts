@@ -45,6 +45,7 @@ export interface Card {
   /** Where the lens may be without seeing anything of it, such as the deck over a hall: there it is in, but not drawn, and its people rest. Boxes that
    *  touch have to overlap by more than 2 m */ unseen?: readonly Box[];
   /** Where a leap over a railing at a drop is meant, the railing inside these boxes: tests/zone/rails-hold.test.ts lets it be. Everywhere else an unseen edge holds him (`edge`) */ leaps?: readonly Box[];
+  /** Where it runs on into another one without a gate between them, for the way on foot (road.ts) */ joins?: readonly { at: Vec; to: string }[];
   /** its hidden climb: every district has one (climb.ts) */ climb?: Climb;
   /** Not in the city yet, as if there were no card: finished, but it waits for something. Take the line out and it is there */ waits?: true;
   /** places by name, for camps, givers, shops, finds, travel: `game.marks['<id>/<name>']` */ spots: Readonly<Record<string, Mark>>;

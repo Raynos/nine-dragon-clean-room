@@ -82,7 +82,12 @@ export interface City {
   stops: readonly Stop[]; /** takes him to that stop. Left out: nobody travels yet */ go?(stop: string): void; /** why he can't now: 'Not in a fight' */ not?: string | null;
 }
 
+/** The way on foot to a goal: `at` is the next gate or corner on it, `long` about how far it is (m), `name` the next district by its name */
+export interface Road { goal: Vec; at: Vec; long: number; name?: string }
 export class Mmo {
+  /** the ways to what the tracker shows (zone/open/road.ts); none for what lies before him or can't be reached on foot */ roads: readonly Road[] = [];
+  road(goal: Vec | null | undefined): Road | null { return (goal && this.roads.find((r) => Math.hypot(r.goal.x - goal.x, r.goal.y - goal.y, r.goal.z - goal.z) < 0.5)) || null; }
+  /** where he has to go for that now: the next corner of the way there, or the thing itself */ lead(goal: Vec | null): Vec | null { return this.road(goal)?.at ?? goal; }
   /** who he is by now: written by whoever pays him, from the save (visit.earner) */
   level = 1; xp = 0; /** experience from this level to the next; 0: there is none above it */ next = 0; coins = 0;
   /** the level he fights at here: in an earlier mission lower than his own, and what he can do is that level's. Null: his own */ fights: number | null = null;

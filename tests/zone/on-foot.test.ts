@@ -2,15 +2,24 @@
 // shutter), unless a mission still locks it. The cards say it, not a body: that a way can really be walked is for tools/walks.
 // OWED lists those he can't walk to yet. It only shrinks: whoever opens a way takes its lines out.
 import { expect, it } from 'vitest';
-import { CARDS, type Card } from '../../src/zone/city/district';
+import { CARDS } from '../../src/zone/city/district';
+import { doors, long, road } from '../../src/zone/city/road';
 
 const OWED: readonly string[] = ['black-streets', 'drowned-market', 'engine-row', 'first-station', 'foundry', 'foundry-rolls', 'market-bank', 'riverside', 'riverside-street', 'sparrow-town', 'sparrow-town-below', 'sparrow-town-steps'];
-const open = CARDS.filter((c) => c.open), to = (a: Card, b: Card) => (a.ways ?? []).filter((w) => w.to === b.id);
-/** the two walks round the New Tower's foot name no way: they run on into the bridges at both ends without a gate */
-const ROUND = ['letter-walk', 'tower-walk'], ENDS = ['new-tower', 'station-road-bridge'], runsOn = (a: Card, b: Card): boolean => (ROUND.includes(a.id) && ENDS.includes(b.id)) || (ROUND.includes(b.id) && ENDS.includes(a.id));
-const leads = (a: Card, b: Card): boolean => { if (runsOn(a, b)) return true; const all = [...to(a, b), ...to(b, a)]; return all.some((w) => !w.until && !all.some((v) => v.until && Math.hypot(v.at.x - w.at.x, v.at.y - w.at.y, v.at.z - w.at.z) < 12)); };
+const open = CARDS.filter((c) => c.open), gates = doors(CARDS, () => false), spot = (id: string, name: string) => CARDS.find((c) => c.id === id)!.spots[name]!.at;
 it('from the square he can walk to every open district that isn\'t owed', () => {
-  const seen = new Set(['dragon-gate']), todo = [...seen]; while (todo.length) { const id = todo.pop()!, a = open.find((c) => c.id === id)!; for (const b of open) if (!seen.has(b.id) && leads(a, b)) { seen.add(b.id); todo.push(b.id); } }
+  const seen = new Set(['dragon-gate']), todo = [...seen]; while (todo.length) for (const { to } of gates.get(todo.pop()!) ?? []) if (!seen.has(to)) { seen.add(to); todo.push(to); }
   const not = open.map((c) => c.id).filter((id) => !seen.has(id)).sort(), locked = open.flatMap((c) => (c.ways ?? []).filter((w) => w.until).map((w) => `${c.id} to ${w.to} after ${w.until}`));
   console.log(`ON FOOT ${seen.size} of ${open.length} open cards; not: ${not.join(', ')}\nlocked: ${locked.join('; ')}`); expect(not).toEqual([...OWED].sort());
+});
+it('the way to Red Door goes round the locked tower and down the public stair, and back the same way', () => {
+  const a = spot('dragon-gate', Object.keys(CARDS.find((c) => c.id === 'dragon-gate')!.stops!)[0]!), b = spot('red-door', 'stop'), there = road(a, b, CARDS, gates)!, ids = there.map((d) => d.to);
+  expect(ids.slice(-3)).toEqual(['station-road-north', 'stair-to-red-door', 'red-door']); expect(ids).not.toContain('goodnight-bridge'); expect(ids.some((id) => id === 'letter-walk' || id === 'tower-walk'), ids.join()).toBe(true);
+  expect(road(b, a, CARDS, gates)!.map((d) => d.to).reverse().slice(0, 1)).toEqual(['dragon-gate']); expect(long(a, there, b)).toBeGreaterThan(400);
+  expect(road(a, a, CARDS, gates)).toEqual([]); expect(road(a, spot('engine-row', 'stop'), CARDS, gates), 'nobody can walk there yet').toBe(null);
+});
+it('a mission\'s lock bars a gate from both sides until it is done', () => {
+  const box = (x: number) => ({ min: { x, y: 0, z: 0 }, max: { x: x + 10, y: 5, z: 10 } }), at = { x: 10, y: 0, z: 5 }, way = { at, facing: 0, wide: 3, high: 3 }, card = (id: string, x: number, more: object) => ({ id, name: id, open: true as const, box: box(x), spots: {}, ...more });
+  const two = [card('one', 0, { ways: [{ ...way, to: 'two', until: 'm9' }] }), card('two', 10, { ways: [{ ...way, to: 'one' }] })] as never, p = { x: 2, y: 1, z: 5 }, q = { x: 18, y: 1, z: 5 };
+  expect(road(p, q, two, doors(two, () => false))).toBe(null); expect(road(q, p, two, doors(two, () => false))).toBe(null); expect(road(p, q, two, doors(two, (id) => id === 'm9'))!.map((d) => d.to)).toEqual(['two']);
 });

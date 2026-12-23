@@ -1,7 +1,7 @@
 // Top right: the round map, turned the way he looks, with the streets he can walk, foes, pins, the goal and north on its rim; the place's name
 // under it; then the quest with its goal and how far that is, and what else he has taken on.
 import type { Vec } from '../../core/hook';
-import type { Mmo } from '../state';
+import type { Mmo, Task } from '../state';
 import { asTask, tracked } from './quests';
 import { chart, sized, type Ground } from './chart';
 import { foesOf, warns } from './city-map';
@@ -37,7 +37,7 @@ export class Compass {
   }
   private drawTasks(p: Vec): void {
     const tasks = [...tracked(this.mmo).map(asTask), ...this.mmo.tasks].slice(0, 3);
-    const far = (at?: Vec | null): string => (at ? `${Math.round(Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z))} m` : ''), is = JSON.stringify(tasks.map((t) => [t, far(t.at)])); if (is === this.tasksAre) return; this.tasksAre = is;
-    this.tasks.replaceChildren(...tasks.map((t) => h('section', `${t.kind}${t.id === 'board' ? ' idle' : ''}`, h('div', 'mmo-main', h('strong', 'mmo-quest', t.name), h('span', 'mmo-far', far(t.at))), ...t.lines.map((l) => h('p', l.done ? 'done' : l.above ? 'above' : '', h('span', '', l.text), ...(l.of !== undefined ? [h('b', '', `${l.have ?? 0}/${l.of}`)] : []))))));
+    const { mmo } = this, /* (further off on foot than he sees it: that way counts, in tens) */ far = (at?: Vec | null): string => { const w = mmo.road(at), d = at ? Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z) : 0; return !at ? '' : w && w.long > 60 ? `${Math.round(w.long / 10) * 10} m on foot` : `${Math.round(d)} m`; }, by = (t: Task): string => mmo.road(t.at)?.name ?? '', is = JSON.stringify(tasks.map((t) => [t, far(t.at), by(t)])); if (is === this.tasksAre) return; this.tasksAre = is;
+    this.tasks.replaceChildren(...tasks.map((t) => h('section', `${t.kind}${t.id === 'board' ? ' idle' : ''}`, h('div', 'mmo-main', h('strong', 'mmo-quest', t.name), h('span', 'mmo-far', far(t.at))), ...(by(t) ? [h('p', 'mmo-by', `By way of ${by(t)}`)] : []), ...t.lines.map((l) => h('p', l.done ? 'done' : l.above ? 'above' : '', h('span', '', l.text), ...(l.of !== undefined ? [h('b', '', `${l.have ?? 0}/${l.of}`)] : []))))));
   }
 }

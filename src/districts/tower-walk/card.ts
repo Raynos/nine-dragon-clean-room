@@ -14,5 +14,5 @@ export const card: Card = {
   open: true, id: 'tower-walk', partOf: 'station-road', number: 24, name: 'Station Road',
   // (the first metres of it, beside the two bridges, lie in the boxes of those)
   box: { min: { x: 72, y: UP - 3, z: 147.8 }, max: { x: 170, y: UP + 8, z: 194 } }, walk, floor: [...SLICES.map((n) => rim(n, -.3)), ...[...SLICES].reverse().map((n) => rim(n, OUT.to + .3))].flat(),
-  ways: [], spots: { /** where he gets up after he was beaten, and the middle of the walk */ rise: spot(2, 0, 1.3, 20), middle: spot(7, 0, 1.3, 0) },
+  ways: [], joins: [{ at: { x: 74, y: UP, z: 143 }, to: 'new-tower' }, { at: { x: 166.5, y: UP, z: 141 }, to: 'station-road-bridge' }], spots: { /** where he gets up after he was beaten, and the middle of the walk */ rise: spot(2, 0, 1.3, 20), middle: spot(7, 0, 1.3, 0) },
 };
