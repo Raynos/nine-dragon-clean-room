@@ -4,7 +4,7 @@
 // painted.webp: the cloth on the left, 1536 x 1024, the chalk from 1536 on, 512 x 896. Both made on 22 December 2026 with GPT Astra 6.3 from words alone.
 import * as THREE from 'three/webgpu';
 import type { Block } from '../../look/kit/block';
-import { p } from '../../look/things/make';
+import { p, plain } from '../../look/things/make';
 import { EASTERN } from './edges';
 import sheetUrl from './painted.webp?url';
 import { DECK, HOMES, MID, STAIR } from './where';
@@ -41,6 +41,8 @@ export function planBoard(b: Block): void {
     const s = b.walls; s.box([-w, foot, .02], [w, foot + high, .05], p('wood-dark', [.7, .7, .75]), { bevel: .004 });
     for (const [a, c, d, e] of [[-w - .06, foot - .06, -w, foot + high + .06], [w, foot - .06, w + .06, foot + high + .06], [-w, foot - .06, w, foot], [-w, foot + high, w, foot + high + .06]] as const) s.box([a, c, 0], [d, e, .085], wood, { bevel: .008 });
     for (const k of [-1, 1]) { s.tube([[k * (w + .03), foot + high * .8, .02], [k * (w + .05), 0, .3]], .024, wood, 6, true); s.tube([[k * (w + .03), foot + high * .8, .02], [k * (w - .05), 0, -.42]], .024, wood, 6, true); }
+    // a clip lamp on its top edge
+    s.tube([[0, foot + high + .04, .05], [0, foot + high + .26, .16], [0, foot + high + .24, .42]], .012, wood, 5); s.box([-.09, foot + high + .15, .36], [.09, foot + high + .24, .54], plain([1, .84, .6], { glow: .8 }), { bevel: .03 }); s.lamp({ at: [0, foot + high + .05, .75], colour: [1, .84, .62], power: 16, reach: 6, kind: 'lamp' });
     s.box([-w, foot - .09, .05], [w, foot - .05, .16], wood, { bevel: .006 }); for (let i = 0; i < 3; i++) s.box([-.3 + i * .17, foot - .05, .09], [-.22 + i * .17, foot - .03, .11], p('plain', i === 1 ? [.6, .12, .1] : [.7, .7, .68]));
   });
 }

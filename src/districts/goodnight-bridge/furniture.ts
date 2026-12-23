@@ -6,14 +6,15 @@ import type { Extra, Game } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Solid } from '../../core/place';
 import { Smash } from '../../kit/smash';
-import { Shape, type Paint } from '../../look/parts/shape';
-import { p } from '../../look/things/make';
+import { openBridge, type BridgeName } from '../../look/catalogue/bridge';
+import { Green } from '../../look/green/green';
 import type { Soft } from '../../move/catches';
 import { wind } from './blown';
 import { row } from './sort';
 import { DECK, MID } from './where';
 
-type Kind = 'chair' | 'table' | 'crate' | 'chest';
+const KINDS = ['chair', 'table', 'crate', 'chest'] as const;
+type Kind = (typeof KINDS)[number];
 export interface Piece { id: string; kind: Kind; wood: 'balsa' | 'oak'; x: number; q: number; turn: number }
 /** width, height, depth (m) */
 export const SIZE: Readonly<Record<Kind, readonly [number, number, number]>> = { chair: [.52, 1.02, .52], table: [1.25, .82, .8], crate: [.86, .86, .86], chest: [1.02, .62, .6] };
@@ -30,25 +31,6 @@ export const FURNITURE: readonly Piece[] = [
   // where the blades have settled, against the stalls on both sides
   one('c1', 'table', 'balsa', 18.6, 2.75, 4), one('c2', 'chair', 'oak', 19.8, 2.6, -30), one('c3', 'crate', 'oak', 21.4, -2.8, 12), one('c4', 'crate', 'balsa', 22.5, -2.95, -5), one('c5', 'table', 'oak', 26.6, -2.8, 88), one('c6', 'chair', 'balsa', 21.2, 2.85, 200), one('c7', 'chest', 'balsa', 26.45, 2.95, 4),
 ];
-const LACQUER: Paint = p('wood-planks', [1, .16, .08], { grime: .4, wet: .45 }), DARK: Paint = p('wood-dark', [1.1, .4, .26], { grime: .4, wet: .4 }), GILT: Paint = p('metal-flaking', [1.25, .88, .36], { grime: .3 });
-/** its foot at 0; nothing in it says of what wood it is */
-export function drawn(kind: Kind): Shape {
-  const s = new Shape(), [w, h, d] = SIZE[kind], x = w / 2, z = d / 2;
-  if (kind === 'chair') {
-    for (const a of [-1, 1]) for (const b of [-1, 1]) s.box([a * (x - .03) - .025, 0, b * (z - .03) - .025], [a * (x - .03) + .025, b < 0 ? h : .46, b * (z - .03) + .025], DARK, { bevel: .008 });
-    s.box([-x, .44, -z], [x, .49, z], LACQUER, { bevel: .012 }); s.box([-x + .04, h - .16, -z + .005], [x - .04, h, -z + .05], LACQUER, { bevel: .015 }); s.box([-.09, .49, -z + .015], [.09, h - .16, -z + .04], LACQUER, { bevel: .006 }); s.box([-.055, .66, -z + .036], [.055, .78, -z + .048], GILT, { bevel: .004 });
-    for (const a of [-1, 1]) s.box([a * (x - .03) - .016, .16, -z + .03], [a * (x - .03) + .016, .2, z - .03], DARK);
-  } else if (kind === 'table') {
-    s.box([-x, h - .055, -z], [x, h, z], LACQUER, { bevel: .014 }); s.box([-x + .05, h - .16, -z + .05], [x - .05, h - .055, z - .05], DARK, { bevel: .008 });
-    for (const a of [-1, 1]) for (const b of [-1, 1]) s.box([a * (x - .08) - .035, 0, b * (z - .08) - .035], [a * (x - .08) + .035, h - .055, b * (z - .08) + .035], LACQUER, { bevel: .01 });
-    for (const b of [-1, 1]) for (let i = -2; i <= 2; i++) s.box([i * .2 - .06, h - .135, b * (z - .046) - .008], [i * .2 + .06, h - .085, b * (z - .046) + .008], GILT, { bevel: .004 });
-  } else {
-    const n = kind === 'crate' ? 5 : 3; for (let i = 0; i < n; i++) s.box([-x + .015, h * i / n + .006, -z + .015], [x - .015, h * (i + 1) / n - .006, z - .015], LACQUER, { bevel: .008 });
-    for (const a of [-1, 1]) for (const b of [-1, 1]) s.box([a * (x - .04) - .045, 0, b * (z - .04) - .045], [a * (x - .04) + .045, h, b * (z - .04) + .045], DARK, { bevel: .01 });
-    s.box([-x + .02, h - .03, -z + .02], [x - .02, h, z - .02], DARK, { bevel: .01 }); for (const b of [-1, 1]) s.box([-.1, h * .52, b * z - .012], [.1, h * .74, b * z + .012], GILT, { bevel: .006 });
-  }
-  return s;
-}
 const RAD = Math.PI / 180, box = ({ kind, x, q, turn }: Piece): Omit<Solid, 'tone'> => { const [w, h, d] = SIZE[kind], a = turn * RAD; return { x, y: DECK + h / 2, z: MID + q, hx: w / 2, hy: h / 2, hz: d / 2, rot: { x: 0, y: Math.sin(a / 2), z: 0, w: Math.cos(a / 2) } }; };
 const nameOf = (f: Piece): string => `goodnight-bridge ${f.id}`;
 const ours = new Set(ROW.map((f) => f.id));
@@ -67,18 +49,28 @@ export const struck = (at: Vec, dx: number, dz: number, all: readonly Piece[] = 
 export const under = ({ x: X, y, z }: Vec, all: readonly Piece[] = FURNITURE): Piece | null => all.find(({ kind, x, q, turn }) => { const [w, h, d] = SIZE[kind], a = turn * RAD, dx = X - x, dz = z - MID - q; return Math.abs(y - DECK - h) < .14 && Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) < w / 2 + .2 && Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) < d / 2 + .2; }) ?? null;
 
 interface State { broken: number; shaken: number }
-export interface Set { movers: { shape: Shape; at(s: number, m: THREE.Matrix4): void }[]; draw(dt: number): void; begin(game: Game): Extra; readonly states: ReadonlyMap<string, State> }
+export interface Set { /** one mesh for each kind, and one for what is left of the broken ones */ things(): Promise<THREE.Object3D[]>; draw(dt: number): void; begin(game: Game): Extra; readonly states: ReadonlyMap<string, State> }
 export function furniture(): Set {
-  const states = new Map(FURNITURE.map((f) => [f.id, { broken: 0, shaken: 0 } as State])), turn = new THREE.Euler(); let smash: Smash | null = null;
+  const states = new Map(FURNITURE.map((f) => [f.id, { broken: 0, shaken: 0 } as State])), turn = new THREE.Euler(), m = new THREE.Matrix4(), drawn: { mine: Piece[]; mesh: THREE.InstancedMesh }[] = []; let smash: Smash | null = null, heap: THREE.InstancedMesh | null = null, clock = 0;
+  /** where each stands now. A broken one is shrunk to nothing, and its heap lies there in its place */
+  const set = (whole = false): void => {
+    for (const { mine, mesh } of drawn) { mine.forEach((f, i) => {
+      const is = states.get(f.id)!; if (is.broken > 0 && !whole) { mesh.setMatrixAt(i, m.makeScale(0, 0, 0)); return; }
+      // balsa: a gust gets under it, and it knocks from one foot to the other. Oak only shivers when it is struck
+      const gust = woodOf(f) === 'balsa' ? Math.max(0, wind(clock, f.x) - .5) * 2.2 : 0, rock = gust * (ours.has(f.id) ? .05 : .028) * Math.sin(clock * 9 + f.x * 2) + is.shaken * .03 * Math.sin(clock * 70), half = SIZE[f.kind][0] / 2;
+      mesh.setMatrixAt(i, m.makeRotationFromEuler(turn.set(0, f.turn * RAD, rock, 'YXZ')).setPosition(f.x, DECK + .015 + Math.abs(rock) * half, MID + f.q));
+    }); mesh.instanceMatrix.needsUpdate = true; }
+    if (heap) { FURNITURE.forEach((f, i) => { heap!.setMatrixAt(i, states.get(f.id)!.broken > 0 ? m.makeRotationY(f.turn * RAD + f.x).setPosition(f.x, DECK + .015, MID + f.q) : m.makeScale(0, 0, 0)); }); heap.instanceMatrix.needsUpdate = true; }
+  };
   return {
     states,
-    movers: FURNITURE.map((f, i) => ({ shape: drawn(f.kind), at: (s, m) => {
-      const is = states.get(f.id)!; if (is.broken > 0) { m.makeTranslation(f.x, DECK - 400, MID + f.q); return; }
-      // balsa: a gust gets under it, and it knocks from one foot to the other. Oak only shivers when it is struck
-      const gust = woodOf(f) === 'balsa' ? Math.max(0, wind(s, f.x) - .5) * 2.2 : 0, rock = gust * (ours.has(f.id) ? .05 : .028) * Math.sin(s * 9 + i * 2) + is.shaken * .03 * Math.sin(s * 70), half = SIZE[f.kind][0] / 2;
-      m.makeRotationFromEuler(turn.set(0, f.turn * RAD, rock, 'YXZ')).setPosition(f.x, DECK + .015 + Math.abs(rock) * half, MID + f.q);
-    } })),
-    draw(dt) { smash?.draw(dt); },
+    async things() {
+      if (typeof document === 'undefined') return [];
+      const props = await openBridge(), one = (name: BridgeName, many: number): THREE.InstancedMesh => { const g = new Green(); props.put(g, name, { dirt: .06 }); const { geometry, material } = props.mesh(g), m = new THREE.InstancedMesh(geometry, material, many); m.name = `goodnight-bridge ${name}`; m.receiveShadow = true; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); return m; };
+      heap = one('lacquer-heap', FURNITURE.length); for (const kind of KINDS) { const mine = FURNITURE.filter((f) => f.kind === kind); drawn.push({ mine, mesh: one(`lacquer-${kind}`, mine.length) }); }
+      set(true); for (const { mesh } of drawn) mesh.computeBoundingSphere(); FURNITURE.forEach((f, i) => { heap!.setMatrixAt(i, m.makeTranslation(f.x, DECK, MID + f.q)); }); heap.computeBoundingSphere(); set(); return [...drawn.map((d) => d.mesh), heap];
+    },
+    draw(dt) { clock += dt; set(); smash?.draw(dt); },
     begin(game) {
       const { fight, hero } = game, dust = smash = new Smash(); game.scene.add(dust.group); let over = false, stood = 0, on: string | null = null;
       const soft = (f: Piece) => hero.catches.softs.find((x) => x.s.id === nameOf(f)), at = (f: Piece): Vec => ({ x: f.x, y: DECK + .02, z: MID + f.q });
