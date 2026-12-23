@@ -5,7 +5,7 @@ import { BEAM, KIU, ROOF } from './ends';
 import { FLOOR, spot } from './where';
 
 export const hooks: readonly Hook[] = [
-  { id: 'gap-south', at: spot(BEAM.south, BEAM.out, BEAM.ring), turn: 21, floor: FLOOR, in: 4.5 },
-  { id: 'gap-north', at: spot(BEAM.north, BEAM.out, BEAM.ring), turn: 159, floor: FLOOR, in: 4.5 },
+  { id: 'gap-south', at: spot(BEAM.south, BEAM.out, BEAM.ring), turn: 21, floor: FLOOR, in: 4.5, hangs: .6 },
+  { id: 'gap-north', at: spot(BEAM.north, BEAM.out, BEAM.ring), turn: 159, floor: FLOOR, in: 4.5, hangs: .6 },
   { id: 'kiu-roof', at: spot((KIU.from + KIU.shop) / 2 + 2.3, KIU.front + .3, ROOF + 1.35), turn: 90, floor: FLOOR + ROOF, in: 1.6 },
 ];
