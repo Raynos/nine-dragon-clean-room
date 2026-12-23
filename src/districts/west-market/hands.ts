@@ -5,7 +5,6 @@ import { PROPS, openProps, type PropName, type Props } from '../../look/catalogu
 import { LANE_PROPS, openLane, type LaneName } from '../../look/catalogue/lane';
 import { openStreet, STREET, type StreetName } from '../../look/catalogue/red-door';
 import { WEST_MARKET, openWestMarket, type WestMarketName } from '../../look/catalogue/west-market';
-import { tilesOf } from '../../draw/tiles';
 import { Green } from '../../look/green/green';
 import { NORTH_GATE } from './stalls';
 import { GATE, HALF, east, spot } from './where';
@@ -13,7 +12,7 @@ import { GATE, HALF, east, spot } from './where';
 type Name = WestMarketName | LaneName | PropName | StreetName;
 export type Hand = readonly [name: Name, s: number, q: number, turn: number, up?: number];
 /** a table with tea on it and stools round it */
-const table = (s: number, q: number, seats: readonly number[], pot = true): Hand[] => [['round-table', s, q, seats[0]! * 1.3], ...(pot ? [['teapot', s + .1, q - .08, 40, .8] as Hand] : []), ...seats.map((a): Hand => ['stool', s + Math.cos(a) * .78, q + Math.sin(a) * .78, a * 57])];
+export const table = (s: number, q: number, seats: readonly number[], pot = true): Hand[] => [['round-table', s, q, seats[0]! * 1.3], ...(pot ? [['teapot', s + .1, q - .08, 40, .8] as Hand] : []), ...seats.map((a): Hand => ['stool', s + Math.cos(a) * .78, q + Math.sin(a) * .78, a * 57])];
 export const HANDS: readonly Hand[] = [
   // the gate's two stone guardians look at who comes over the bridge
   ['guardian', -4.75, 2.9, 0], ['guardian', 4.95, 2.9, 0],
@@ -34,11 +33,20 @@ const SOFT = new Set<string>(['stool', 'teapot', 'folding-chair', 'tied-parcel',
 const SIZES = { ...PROPS, ...WEST_MARKET, ...LANE_PROPS, ...STREET } as unknown as Readonly<Record<string, { size: readonly number[] }>>;
 const place = ([name, s, q, turn, up = 0]: Hand): { at: [number, number, number]; turn: number } => ({ at: spot(s, q, (q < -HALF ? .03 : .015) + up), turn: name === 'guardian' ? GATE.turn : east(s) + turn });
 /** those that stop feet: middle of the foot, half its sizes, turn in degrees */
-export const handStops = (): { at: [number, number, number]; half: [number, number, number]; turn: number }[] => HANDS.filter(([n]) => !SOFT.has(n)).map((h) => { const [w = 1, t = 1, d = 1] = SIZES[h[0]]!.size; return { ...place(h), half: [w / 2, t / 2, d / 2] }; });
-/** one mesh for each list they come from */
-export async function hands(): Promise<THREE.Mesh[]> {
-  const from = async (facts: object, open: () => Promise<unknown>): Promise<THREE.Mesh[]> => { const props = await open() as Props<string>, g = new Green(); for (const h of HANDS) if (h[0] in facts) { const { at, turn } = place(h); g.at(at, turn, () => { props.put(g, h[0]); }); } const whole = props.mesh(g);
-    // (in lengths of the street, as dress.ts cuts all else: what is out of view isn't drawn. And they throw no shadow: 260,000 triangles for spots nobody misses)
-    return tilesOf(whole.geometry, 32).map((q) => { const m = new THREE.Mesh(q, whole.material); m.name = whole.name; m.receiveShadow = true; return m; }); };
-  return (await Promise.all([from(WEST_MARKET, openWestMarket), from(LANE_PROPS, openLane), from(PROPS, openProps), from(STREET, openStreet)])).flat();
+export const handStops = (all: readonly Hand[] = HANDS): { at: [number, number, number]; half: [number, number, number]; turn: number }[] => all.filter(([n]) => !SOFT.has(n)).map((h) => { const [w = 1, t = 1, d = 1] = SIZES[h[0]]!.size; return { ...place(h), half: [w / 2, t / 2, d / 2] }; });
+/** m, the lengths of road that are one mesh each: what is out of view isn't drawn */
+const TILE = 32;
+/** ms at a time, and then the next picture first */
+const AT_ONCE = 5;
+/** Meshes, one for each length of road and each set the pieces come from. They are made while he walks: a pause after every few pieces, and none of the
+ *  builds is large. They throw no shadow: 260,000 triangles for spots nobody misses */
+export async function hands(all: readonly Hand[] = HANDS): Promise<THREE.Mesh[]> {
+  const out: THREE.Mesh[] = []; let since = performance.now();
+  const breath = async (): Promise<void> => { if (performance.now() - since < AT_ONCE) return; await new Promise((r) => { setTimeout(r, 16); }); since = performance.now(); };
+  const from = async (facts: object, open: () => Promise<unknown>): Promise<void> => {
+    const tiles = new Map<string, Hand[]>(); for (const h of all) if (h[0] in facts) { const [x, , z] = place(h).at, key = `${Math.floor(x / TILE)} ${Math.floor(z / TILE)}`, mine = tiles.get(key); if (mine) mine.push(h); else tiles.set(key, [h]); }
+    if (!tiles.size) return; const props = await open() as Props<string>; since = performance.now();
+    for (const mine of tiles.values()) { const g = new Green(); for (const h of mine) { const { at, turn } = place(h); g.at(at, turn, () => { props.put(g, h[0]); }); await breath(); } const m = props.mesh(g); m.castShadow = false; m.receiveShadow = true; out.push(m); await breath(); }
+  };
+  await from(WEST_MARKET, openWestMarket); await from(LANE_PROPS, openLane); await from(PROPS, openProps); await from(STREET, openStreet); return out;
 }
