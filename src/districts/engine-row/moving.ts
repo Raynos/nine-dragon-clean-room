@@ -1,6 +1,7 @@
 // What moves on Engine Row, and what it does to him: the wheels, the shadow of their blades, the gust behind it, the board lift that engine five pulls,
 // and the brake that stops all of that. The wind is a belt under his feet (src/move/catches.ts), the lift a ride (src/core/rides.ts).
 import * as THREE from 'three/webgpu';
+import { smoothstep, uv } from 'three/tsl';
 import type { Extra, Game } from '../../../pages/one/types';
 import { Ride, drawn } from '../../core/rides';
 import { Shape } from '../../look/parts/shape';
@@ -21,8 +22,9 @@ export function moving(): Moving {
   const board = new Shape(), h = LIFT.half; board.box([-h, -.12, -h], [h, 0, h], WOOD); board.box([-h - .02, -.2, -h - .02], [h + .02, -.12, h + .02], IRON); for (const x of [-h + .04, h - .04]) board.tube([[x, 0, -h + .04], [x, 1.05, -h + .04]], .03, OCHRE, 6); for (const y of [.55, 1.05]) board.tube([[-h + .04, y, -h + .04], [h - .04, y, -h + .04]], .03, OCHRE, 6); board.tube([[0, 0, h + .05], [0, 2.5, h + .05]], .035, IRON, 6);
   // the deck's gate: it stands in the gap while the lift is away, and sinks under the boards when the lift is there
   const gate = new Shape(), gap = LIFT.half + .15, gateAt = by(FIVE, DECK.u0, LIFT.v, LIFT.top); let sunk = 0; for (const y of [.55, 1.1]) gate.tube([[0, y, -gap], [0, y, gap]], .035, RED, 6, true); for (const z of [-gap + .05, 0, gap - .05]) gate.tube([[0, .1, z], [0, 1.1, z]], .025, RED, 6);
-  // a blade's shadow: three strips in one another, soft at the edges
-  const dark = new THREE.MeshBasicNodeMaterial({ color: 0x05070c, transparent: true, opacity: .34, depthWrite: false }), shade = new THREE.Group(), strips = [1.7, 1.25, .8].map((w) => new THREE.PlaneGeometry(w, 15).rotateX(-Math.PI / 2)); strips.forEach((g, i) => { const m = new THREE.Mesh(g, dark); m.position.y = i * .004; m.renderOrder = 2 + i; shade.add(m); }); shade.name = 'the shadow of a blade';
+  // a blade's shadow: soft at both sides and both ends, so that it lies on the boards and is no strip of paint
+  const dark = new THREE.MeshBasicNodeMaterial({ color: 0x05070c, transparent: true, depthWrite: false }), soft = (x: ReturnType<typeof uv>['x'], by: number) => smoothstep(0, by, x).mul(smoothstep(0, by, x.oneMinus())); dark.opacityNode = soft(uv().x, .42).mul(soft(uv().y, .16)).mul(.72);
+  const flat = new THREE.PlaneGeometry(2.3, 16).rotateX(-Math.PI / 2), shade = new THREE.Mesh(flat, dark); shade.renderOrder = 2; shade.name = 'the shadow of a blade';
   // chaff and paper that only the gust shows
   const N = 26, bit = new THREE.PlaneGeometry(.075, .05), pale = new THREE.MeshBasicNodeMaterial({ color: 0xcdb98c, side: THREE.DoubleSide }), chaff = new THREE.InstancedMesh(bit, pale, N), at = new THREE.Matrix4(), flown = Array.from({ length: N }, (_, i) => (i * .618) % 1); chaff.frustumCulled = false; chaff.name = 'chaff';
   return {
@@ -46,6 +48,6 @@ export function moving(): Moving {
       const shut = phys.addStatic([{ x: gateAt[0], y: gateAt[1] + .55, z: gateAt[2], hx: .05, hy: .55, hz: gap, rot: { x: 0, y: Math.sin(FIVE.turn * RAD / 2), z: 0, w: Math.cos(FIVE.turn * RAD / 2) } }]);
       return { tick() { belt.speed = five.gust; const now = five.gust > .2; if (now && !blows) game.sound('wind_rush', middle); blows = now; shut.collider(0).setEnabled(own.at !== 1); }, stop() { belts.splice(belts.indexOf(belt), 1); game.rides.rides.splice(game.rides.rides.indexOf(own), 1); phys.world.removeRigidBody(shut); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; } };
     },
-    end() { dark.dispose(); pale.dispose(); bit.dispose(); for (const g of strips) g.dispose(); chaff.dispose(); },
+    end() { dark.dispose(); pale.dispose(); bit.dispose(); flat.dispose(); chaff.dispose(); },
   };
 }
