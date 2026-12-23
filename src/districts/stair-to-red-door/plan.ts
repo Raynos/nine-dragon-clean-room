@@ -56,6 +56,7 @@ const bar = (y: number, [a, b, c, d]: readonly [number, number, number, number])
 /** the ends of the stair's streets, where the city has no railing */ const ENDS = [[132.6, -34.69, 129.29, -30.94], [123.37, -42.83, 120.06, -39.08]] as const, MID = [126.2, -37] as const;
 /** the way from the road to the stair's head: along the drop to the roof house, and along the open well to its wall; and a place between them */
 const WEST = [[131.75, -51.1, 129.85, -48.65]] as const, EAST = [[135.85, -50.45, 135.37, -48.25], [135.37, -48.25, 130.95, -43.25]] as const, HEADMID = [132, -48.4] as const;
+/** a strip of the city's ground outside the road's railing, at the drop: whoever gets on it is held there */ const STRIP = [129.5, -52.3, 129.5, -49.7] as const, ONSTRIP = [130.2, -51] as const;
 /** low walls of the city's round the well, which he could leap over: an edge stands on each */ const PARAPETS = [[[136.2, -39.52, 132.2, -35.02], [131, -39.6]], [[125.5, -44.4, 123.7, -42.5], MID]] as const;
 /** the head's paving, over the rock */ export const HEAD: readonly (readonly Flat[])[] = [[[131.75, -51.15], [135.85, -50.5], [135.37, -48.25], [129.85, -48.65]], [[130.5, -48.1], [135.37, -48.25], [130.95, -43.25], [128.6, -44.7]]];
 
@@ -69,7 +70,7 @@ const upright = ([ax, ay, az, bx, by, bz]: Bar, low: number, high: number, more:
 const guard = (q: Bar, [x, z]: Flat): Solid => { const s = upright(q, HIGH, HIGH + HOLDS, .08), yaw = 2 * Math.atan2(s.rot.y, s.rot.w); return { ...s, edge: (s.x - x) * Math.sin(yaw) + (s.z - z) * Math.cos(yaw) > 0 ? 1 : -1 }; };
 const spin = (deg: number): NonNullable<Solid['rot']> => ({ x: 0, y: Math.sin(deg * RAD / 2), z: 0, w: Math.cos(deg * RAD / 2) });
 export const solids = (): Solid[] => [
-  ...MORE.flatMap(([q, inside]) => [upright(q, -.1, HIGH, .04), guard(q, inside)]), ...PARAPETS.map(([q, inside]) => guard(bar(TOP, q), inside)), ...RAILS.map((q) => guard(q, q[1] > STREETS[0] && Math.max(q[0], q[3]) < 129.4 ? MID : WELL)),
+  ...MORE.flatMap(([q, inside]) => [upright(q, -.1, HIGH, .04), guard(q, inside)]), ...PARAPETS.map(([q, inside]) => guard(bar(TOP, q), inside)), { ...guard(bar(TOP, STRIP), ONSTRIP), y: TOP + 2.5, hy: 2.6 }, ...RAILS.map((q) => guard(q, q[1] > STREETS[0] && Math.max(q[0], q[3]) < 129.4 ? MID : WELL)),
   ...BEHIND.map((q): Solid => ({ tone: 'wall', x: q.x, y: (q.y0 + q.y1) / 2, z: q.z, hx: q.half, hy: (q.y1 - q.y0) / 2, hz: .15, rot: spin(WALL_TURN) })),
   { tone: 'wall', x: PIER.x, y: (Y - 1 + PIER.footTop) / 2, z: PIER.z, hx: PIER.foot, hy: (PIER.footTop - Y + 1) / 2, hz: PIER.foot },
 ];

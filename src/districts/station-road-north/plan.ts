@@ -27,8 +27,8 @@ const lineAt = (points: readonly XZ[]) => (z: number): number => { let i = 0; wh
 /** what closes it in the west, beside the shutter over the street: a wall from the railing to the house north of the stair. And two short ones behind the stair, over holes in the rock */
 export const GATE = { x: 103.35, z: -82.2, facing: -1.7325, wide: 8.4 } as const;
 export const WALLS: readonly Wall[] = [{ from: [101.2, -69], to: [102.67, -78.05] }, { from: [104.03, -86.35], to: [108.95, -116.8] }, { from: [122.3, -100], to: [122.3, -97.3] }, { from: [120.6, -112.8], to: [120.6, -116.4] }];
-/** the railing over the drop, from its left to its right end: beside the arch's foot, then along the terrace */
-export const EDGES = drop([[138.5, -45.12, 137.4, -47.8], [137.05, -50.3, 130.6, -51.3], [130.6, -51.3, 126.6, -53.6], [126.6, -53.6, 120.8, -58], [120.8, -58, 112, -64], [112, -64, 101.7, -70.1]]);
+/** the railing over the drop, from its left to its right end: beside the arch's foot, then along the terrace. Its gap is the head of the stair down to Red Door (../stair-to-red-door) */
+export const EDGES = drop([[138.5, -45.12, 137.4, -47.8], [137.05, -50.3, 135.78, -50.5], [131.82, -51.1, 130.6, -51.3], [130.6, -51.3, 126.6, -53.6], [126.6, -53.6, 120.8, -58], [120.8, -58, 112, -64], [112, -64, 101.7, -70.1]]);
 const side = (across: number): XZ[] => Array.from({ length: 26 }, (_, i) => { const { at } = on(LONG * i / 25, across); return [at[0], at[2]]; });
 const kerb = lineAt(side(KERB)), left = lineAt(side(EDGE));
 /** the raised ground: x of its edges at a z, the terrace in the west and the yard with the stair's forecourt in the east */
