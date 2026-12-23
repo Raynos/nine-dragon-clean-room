@@ -7,7 +7,7 @@ import type { Shapes } from '../../zone/city/shapes';
 import { yardLamp } from '../station-road/along';
 import { lampOver } from '../station-road/road';
 import { stair } from '../station-road/stair';
-import { BRINK, CRATES, FENCE, FENCE_HIGH, FLIGHTS, HIGH, LANDINGS, MORE, POSTS, SLIT, solids } from './plan';
+import { BRINK, CORNER, CRATES, FENCE, FENCE_HIGH, FLIGHTS, HIGH, LANDINGS, MORE, POSTS, SLIT, solids } from './plan';
 import { TOP } from './where';
 
 export const PLAN: StreetPlan = { id: 'cliff-stair', seed: 1602, bare: true, way: [{ at: [-177, TOP, -58], free: 3 }, { at: [-178.4, TOP, -66], free: 3 }], fronts: [] };
@@ -39,7 +39,7 @@ function fence(s: Shape): void {
 }
 export const shapes: Shapes = () => {
   const climb = new Shape(); stair(climb, FLIGHTS); for (const [x, y, z, top] of LANDINGS) lampOver(climb, [x, y, z], top); for (const [y, way] of MORE) rail(climb, way, y);
-  const { look, solids: more, lamps, prints } = streetShapes(PLAN, ({ walls: s }) => { ledge(s); rail(s, BRINK); rail(s, SLIT); fence(s); for (const [x, y, z, turn] of POSTS) s.at([x, y, z], turn, () => yardLamp(s)); });
+  const { look, solids: more, lamps, prints } = streetShapes(PLAN, ({ walls: s }) => { ledge(s); rail(s, BRINK); rail(s, SLIT); rail(s, CORNER); fence(s); for (const [x, y, z, turn] of POSTS) s.at([x, y, z], turn, () => yardLamp(s)); });
   look.shapes['the public stair to the village'] = climb;
   return { look, prints, solids: more, lamps: [...lamps, ...climb.lamps], ground: { solids: [...more.map((q) => ({ ...q, tone: 'wall' as const })), ...solids()] } };
 };
