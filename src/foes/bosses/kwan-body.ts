@@ -12,9 +12,9 @@ import { ss } from '../../hero/rng';
 import type { Boss } from './bodies';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
-const SILK = hex(0x646b75), EDGE = hex(0x5e656f), BAND = hex(0x535a65), WHITE = hex(0xe9e6de), SEAM = hex(0xc9c5ba), THREAD = hex(0xf6f3ea), OLD = hex(0xd8d0bd), LEGS = hex(0xb59a86), SHOE = hex(0x4c525b), SOLE = hex(0x33363c), HAIR = hex(0x161314);
+const SILK = hex(0x646b75), EDGE = hex(0x5e656f), BAND = hex(0x535a65), WHITE = hex(0xd9d6ce), SEAM = hex(0xb5b1a6), THREAD = hex(0xf6f3ea), OLD = hex(0xd8d0bd), LEGS = hex(0xb59a86), SHOE = hex(0x4c525b), SOLE = hex(0x33363c), HAIR = hex(0x161314);
 
-/** long gloves of thin white kid, of one piece with the hand: close to the arm, a turned edge over the elbow, small folds where it bends and at the wrist; and a cuff round each short sleeve */
+/** long gloves of white silk, of one piece with the hand: close to the arm, a turned edge over the elbow, small folds where it bends and at the wrist; and a cuff round each short sleeve */
 function gloves(W: Wardrobe): void {
   const { B, gear: g } = W, s = B.s, near = B.q > 0.6;
   for (const sd of ['L', 'R'] as const) {
@@ -23,7 +23,7 @@ function gloves(W: Wardrobe): void {
     // (the last two lie on the heel of the hand, whose first rings are these (body.ts): a seam, and nothing of her wrist between)
     const heel = [[0.0045, 0.0013], [0.0052, -0.0015]].map(([y, e]) => ({ ...wr, c: new THREE.Vector3(0, y * hs, 0).applyQuaternion(q).add(B.rig.restPos[id]), q, rx: wr.rx * 1.01 + e * hs, rz: wr.rz * 1.012 + e * hs, rzb: wr.rz * 1.022 + e * hs, s: 2 + y * 0.01 }));
     g.tube([...T.map((t, i) => ({ ...B.limbRing('arm', sd, t, E[i] * s), s: t })), ...heel], near ? 20 : 12, {
-      mat: MAT.leather, skin: (r, _i, _a, _p, o) => { B.limbSkin('arm', sd, Math.min(2, r.s!), o); if (r.s! > 2) o.mix(id, 0.16); }, disp: (r, i, a) => { const t = r.s!, k = Math.exp(-(((t - 1) / 0.1) ** 2)) + 0.7 * Math.exp(-(((t - 1.86) / 0.07) ** 2)); return i > 2 && i < 14 ? 0.0016 * s * k * Math.sin(t * 68 + 1.4 * Math.sin(a)) : 0; },
+      mat: MAT.silk, skin: (r, _i, _a, _p, o) => { B.limbSkin('arm', sd, Math.min(2, r.s!), o); if (r.s! > 2) o.mix(id, 0.16); }, disp: (r, i, a) => { const t = r.s!, k = Math.exp(-(((t - 1) / 0.1) ** 2)) + 0.7 * Math.exp(-(((t - 1.86) / 0.07) ** 2)); return i > 2 && i < 14 ? 0.0016 * s * k * Math.sin(t * 68 + 1.4 * Math.sin(a)) : 0; },
       col: (_r, i, _a, o) => { const c = i < 1 ? SEAM : WHITE, k = i === 3 ? 0.82 : 1; for (let j = 0; j < 3; j++) o[j] = c[j] * k; },
     }); g.smooth(m);
     const c = g.mark(); g.tube([[0.262, 0.009], [0.264, 0.0132], [0.3, 0.0138], [0.304, 0.0105], [0.29, 0.007]].map(([t, e]) => ({ ...B.limbRing('arm', sd, t, e * s), s: t })), near ? 18 : 12, { mat: MAT.silk, skin: (r, _i, _a, _p, o) => { B.limbSkin('arm', sd, r.s!, o); }, col: (_r, i, _a, o) => { for (let j = 0; j < 3; j++) o[j] = BAND[j] * (i > 3 ? 0.5 : 1); } }); g.smooth(c);
@@ -61,7 +61,7 @@ function waist(W: Wardrobe): void {
 export const KWAN_BODY: Boss = {
   seed: 1229, params: { sex: 1, age: 40, neck: 0.016, height: 1.7, build: -0.25, muscle: 0.35, shoulders: 0.98, skin: 0.3, legRatio: 0.03 },
   outfit: {
-    coat: { col: SILK, trim: EDGE, hem: 0.085, flare: 0.21, pressed: true, silk: true, sleeve: 0.3, wide: 0.9, collar: 0.012, sash: null, belt: null }, trousers: LEGS, legs: { end: 0.7 }, boots: { col: SHOE, top: 1.96, sole: 0.03, soleCol: SOLE }, gloves: WHITE,
+    coat: { col: SILK, trim: EDGE, hem: 0.085, flare: 0.21, pressed: true, silk: true, sleeve: 0.3, wide: 0.9, collar: 0.012, sash: null, belt: null }, trousers: LEGS, legs: { end: 0.7 }, boots: { col: SHOE, top: 1.96, sole: 0.03, soleCol: SOLE }, gloves: WHITE, silkGloves: true,
     bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: HAIR, style: 'bun', cut: 'knot' }, held: null,
   },
   fittings: (W) => { silken(W, SILK, EDGE); fitted(W); waist(W); gloves(W); mended(W); },

@@ -268,7 +268,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   for (const sd of ['L', 'R'] as const) {
     const from = skin.verts;
     const glove = opts.bare || (out.gloveOn && out.gloveOn !== sd) ? null : out.gloves ?? null;
-    if (opts.bare || !out.mitts) buildHand(skin, body, sd, metal(sd) ? MAT.metal : glove ? MAT.leather : MAT.skin);
+    if (opts.bare || !out.mitts) buildHand(skin, body, sd, metal(sd) ? MAT.metal : glove ? (out.silkGloves ? MAT.silk : MAT.leather) : MAT.skin);
     if (glove && !metal(sd)) for (let v = from; v < skin.verts; v++) { const k = (skin.col[v * 4 + 1] / body.skinTone[1]) * 1.3; for (let i = 0; i < 3; i++) skin.col[v * 4 + i] = glove[i] * k; }
     if (metal(sd)) for (let v = from; v < skin.verts; v++) for (let i = 0; i < 3; i++) skin.col[v * 4 + i] = chrome!.col[i];
   }

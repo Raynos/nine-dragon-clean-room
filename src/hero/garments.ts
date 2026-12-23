@@ -56,6 +56,8 @@ export interface Outfit {
   legs?: { end: number; wide?: number; roll?: boolean };
   /** Gloves of this leather, to the wrist. */
   gloves?: RGB | null;
+  /** They are silk, not leather. */
+  silkGloves?: boolean;
   /** Only this hand has one. */
   gloveOn?: Side;
   /** A padded vest over the coat, belt to armpit, in ribs; a line of light round its foot. */
