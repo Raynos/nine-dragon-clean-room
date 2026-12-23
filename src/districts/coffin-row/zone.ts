@@ -28,7 +28,8 @@ export const zone: Ground = {
     ] }),
     camp(CABLE, 'Cable crew', 'high', -63, -50.5, { level: 9, respawn: 60, bands: [
       [c('torch', -59.2, 1.1), c('hookman', -57.2, .2), c('hookman', -56.8, 1.7)],
-      [c('hookman', -59.6, 1.4), c('torch', -58, .1), c('winchman', -54.6, 1.3)],
+      // (the winchman is worth two)
+      [c('torch', -58, .1), c('winchman', -54.6, 1.3)],
     ] }),
     camp(PATROL, 'Bed counters', 'low', -121, -98, { level: 9, hard: true, respawn: 90, mark: beat, walks: { by: { x: end.x - beat.x, y: 0, z: end.z - beat.z }, pace: 1.15, notices: 7 },
       bands: [[{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, name: 'Bed counter' }), at: beat, facing: SOUTH }, p('shield', -120.6, .5), p('baton', -120.8, 1.7)]] }),

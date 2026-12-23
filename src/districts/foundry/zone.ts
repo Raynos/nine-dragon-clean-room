@@ -27,7 +27,8 @@ export const zone: Ground = {
   smith: spots.smith!.at,
   camps: [{ id: CREW, name: 'Cutting crew', level: 12, respawn: 60, mark: middle, box: { min: { x: middle.x - ROUND, y: FLOOR - 1.5, z: middle.z - ROUND }, max: { x: middle.x + ROUND, y: FLOOR + 2.5, z: middle.z + ROUND } }, bands: [
     [man('torch', 70, .4), man('hookman', 71.4, 4.4), man('hookman', 67.6, 3.4)],
-    [man('torch', 69, 4.6), man('winchman', 72.4, .6), man('torch', 67.8, -.6)],
+    // (the winchman is worth two: with a second torch an ordinary man lost one fight in three)
+    [man('winchman', 72.4, .6), man('torch', 67.8, -.6)],
   ] }],
   jobs: [
     { id: 'foundry.crew', name: 'Room to pour', text: 'Beat the cutting crew', of: 3, counts: from, at: middle },

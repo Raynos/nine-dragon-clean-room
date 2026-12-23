@@ -13,7 +13,7 @@ const out = (turnOf(6) + 0) * RAD;
 export const zone: Ground = {
   id: 'white-wards', name: 'White Wards', levels: [13, 15], spots: card.spots, keepers: ['tea'], rares: [],
   camps: [{ id: LIST, name: 'Names on a list', level: 14, respawn: 75, mark: M, box: { min: { x: M.x - ROUND, y: M.y - 1.5, z: M.z - ROUND }, max: { x: M.x + ROUND, y: M.y + 2.6, z: M.z + ROUND } }, bands: [
-    [man('baton', -1.4, -1.2), man('shield', 0.5, -1.0), man('baton', -0.6, -2.7), man('rifle', 1.2, -4.2)],
+    [man('baton', -1.4, -1.2), man('shield', 0.5, -1.0), man('baton', -0.6, -2.7), man('baton', 1.2, -4.2)],
     [man('shield', -0.9, -1.0), man('baton', 0.9, -1.8), man('baton', -1.6, -3.0), man('grenade', 0.6, -4.4)],
   ] }],
   jobs: [{ id: 'white-wards.list', name: 'Names on a list', text: 'Beat the company\'s men in the yard', of: 4, counts: (f) => f.den === LIST, at: M }],
