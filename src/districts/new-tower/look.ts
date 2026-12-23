@@ -17,5 +17,5 @@ export const load = async ({ done }: Partial<Asked> = {}): Promise<Looks> => {
   const movers = LEAVES.map((l, i) => ({ shape: leaf(l.wide, l.side, BEHIND[i]), at: (_: number, m: THREE.Matrix4): void => { m.makeRotationY(leafTurn(l, turned[i]!) * Math.PI / 180).setPosition(...l.hinge); } }));
   const shadows = typeof document === 'undefined' ? null : new Shadows();
   // (with an `end` it is built anew at each coming, so the leaves are never the ones of before the mission)
-  return { look: { shapes: { 'new-tower': s, 'mak-room': mak }, wet, movers }, lamps: [...s.lamps, ...mak.lamps], solids: [], ground: { solids: [...solids(shut), ...makSolids(), lidSolid()] }, ...(shadows ? { things: [shadows.group], draw: (dt: number, eye: THREE.Vector3): void => shadows.see(dt, eye) } : {}), end: () => {} };
+  return { look: { shapes: { 'new-tower': s, 'mak-room': mak }, wet, movers }, lamps: [...s.lamps, ...mak.lamps], solids: [], ground: { solids: [...solids(shut, walk), ...makSolids(), lidSolid()] }, ...(shadows ? { things: [shadows.group], draw: (dt: number, eye: THREE.Vector3): void => shadows.see(dt, eye) } : {}), end: () => {} };
 };

@@ -6,6 +6,7 @@ import { makSolids } from '../../src/districts/new-tower/mak';
 import { load } from '../../src/districts/new-tower/look';
 import { people } from '../../src/districts/new-tower/people';
 import { BRIDGE, OUT, RAILS, TOWER } from '../../src/districts/new-tower/plan';
+import { CARDS, type Card } from '../../src/zone/city/district';
 
 test('the bridge stays free from its middle to 3 m on both sides, and no spot stands in a solid thing', () => {
   const mid = (BRIDGE.z[0] + BRIDGE.z[1]) / 2; for (const q of solids(false)) if (q.x > 51 && q.x < 73 && q.y > 250) expect(Math.abs(q.z - mid) - q.hz).toBeGreaterThan(3);
@@ -26,6 +27,11 @@ test('the gate is shut until mission 18 is done, and what he bumps into says the
 test('the way out on to the ledge is closed by a rail until the walk round the foot is open, and then he fits through', () => {
   const free = (walk: boolean): boolean => [OUT.x[0] + .4, (OUT.x[0] + OUT.x[1]) / 2, OUT.x[1] - .4].every((x) => solids(true, walk).every((q) => q.y < 250 || q.rot && Math.abs(Math.abs(2 * Math.atan2(q.rot.y ?? 0, q.rot.w ?? 1)) % Math.PI) > .01 || Math.abs(x - q.x) > q.hx + .3 || Math.abs(OUT.z - q.z) > q.hz + .3));
   expect([free(false), free(true)]).toEqual([false, true]);
+});
+test('what is drawn and what he bumps into open together, as the game loads them', async () => {
+  const walk = { id: 'tower-walk', open: undefined as true | undefined } as unknown as Card, cards = CARDS as Card[], at = cards.findIndex((c) => c.id === walk.id), was = cards[at];
+  const built = async (open: boolean): Promise<[number, boolean]> => { walk.open = open || undefined; const l = await load(); return [l.look!.shapes['new-tower']!.triangles, l.ground!.solids.some((q) => q.y > 250 && Math.abs(q.z - OUT.z) < .01 && Math.abs(q.x - 74.9) < .1)]; };
+  if (at < 0) cards.push(walk); else cards[at] = walk; try { const shut = await built(false), open = await built(true); expect([shut[1], open[1]]).toEqual([true, false]); expect(open[0]).toBeLessThan(shut[0]); } finally { if (at < 0) cards.pop(); else cards[at] = was!; }
 });
 test('he may walk the whole bridge and the slab, up to the gate', () => {
   const inWalk = (x: number, z: number): boolean => card.walk!.some(({ min, max }) => x >= min.x && x <= max.x && z >= min.z && z <= max.z);
