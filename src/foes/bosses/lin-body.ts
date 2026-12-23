@@ -27,22 +27,44 @@ function neckAndGloves(W: Wardrobe): void {
     const m2 = g.mark(); g.tube([[1.8, 0.001], [1.8, 0.0045], [1.815, 0.0062], [1.83, 0.004], [1.9, 0.0032], [1.98, 0.003]].map(([t, e]) => at(t, e)), 12, { mat: MAT.leather, skin: (r, _i, _a, _p, o) => { B.limbSkin('arm', sd, r.s!, o); }, col: (_r, _i, _a, o) => { for (let j = 0; j < 3; j++) o[j] = GLOVE[j]; } }); g.smooth(m2);
   }
 }
+const HEAD: Record<'half' | 'front' | 'back', [number, number][]> = {
+  half: [[-0.05, 0.058], [-0.01, 0.07], [0.03, 0.077], [0.05, 0.0765], [0.07, 0.0705], [0.09, 0.0665], [0.11, 0.0605], [0.125, 0.0525], [0.14, 0.036], [0.149, 0.016], [0.152, 0.0002]],
+  front: [[-0.05, 0.097], [0.05, 0.099], [0.07, 0.097], [0.09, 0.096], [0.11, 0.085], [0.125, 0.0735], [0.14, 0.0505], [0.149, 0.027], [0.152, 0.0112]],
+  back: [[-0.05, -0.04], [-0.01, -0.053], [0.03, -0.069], [0.05, -0.0755], [0.07, -0.077], [0.09, -0.073], [0.11, -0.0605], [0.125, -0.046], [0.14, -0.0235], [0.149, -0.003], [0.152, 0.0108]],
+};
+/** The cap by height over the head's joint: half its width, how far it reaches forward and back (z), and where its edge runs at an angle from the front.
+ *  `built` goes over the head the body brings; `head` over her finished one, whose skull is smaller, with her hair gathered low behind */
+export const CAPS = {
+  built: {
+    top: 0.188, nape: -0.016,
+    at: (y: number): [number, number, number] => { const r = spl([[-0.05, 0.074], [0, 0.082], [0.05, 0.0875], [0.09, 0.0875], [0.12, 0.081], [0.15, 0.066], [0.172, 0.044], [0.184, 0.022], [0.188, 0.0002]], y), bun = 0.03 * gauss(y, 0.075, 0.05); return [r, r * 1.21 - 0.01, -r * 1.17 - 0.01 - bun]; },
+    rim: (f: number): number => lerp(lerp(0.104, 0.058, ss(0.7, 1.35, f)), -0.02, ss(2.1, 2.65, f)),
+  },
+  head: {
+    top: 0.152, nape: -0.022,
+    at: (y: number): [number, number, number] => [spl(HEAD.half, y), spl(HEAD.front, y), spl(HEAD.back, y)],
+    rim: (f: number): number => lerp(lerp(0.1, 0.064, ss(0.75, 1.3, f)), -0.026, ss(1.78, 2.3, f)),
+  },
+} as const;
+/** where the cloth lies at a height and an angle from the front, `off` outside the cap's own shape: x and z */
+export function capAt(fit: keyof typeof CAPS, y: number, a: number, off = 0): [number, number] {
+  const [half, front, back] = CAPS[fit].at(y), mid = fit === 'built' ? -0.01 : (front + back) / 2, c = Math.cos(a); return [(half + off) * Math.sin(a), mid + (c > 0 ? front - mid + off * 1.21 : mid - back + off * 1.17) * c];
+}
 /** gauze wound over her hair, from the brow to the nape, fuller behind where the hair is gathered; and tied there */
-function gauze(W: Wardrobe): void {
-  const { B, gear: g } = W, M = B.rig.m, k = M.hk, head = B.rig.id.head, m = g.mark(), nu = 26, nv = 9, p = V(0, 0, 0);
-  const R: [number, number][] = [[-0.05, 0.074], [0, 0.082], [0.05, 0.0875], [0.09, 0.0875], [0.12, 0.081], [0.15, 0.066], [0.172, 0.044], [0.184, 0.022], [0.188, 0.0002]];
-  const at = (y: number, a: number, off: number, o: THREE.Vector3): THREE.Vector3 => { const c = Math.cos(a), r = spl(R, y) + off, bun = 0.03 * gauss(y, 0.075, 0.05) * ss(-0.35, -1, c); return o.set(r * Math.sin(a) * k, M.headY + y * k, (-0.01 + (r * (c > 0 ? 1.21 : 1.17) + bun) * c) * k); };
-  const rim = (a: number): number => { const f = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))); return lerp(lerp(0.104, 0.058, ss(0.7, 1.35, f)), -0.02, ss(2.1, 2.65, f)); };
+function gauze(W: Wardrobe, fit: keyof typeof CAPS): void {
+  const { B, gear: g } = W, M = B.rig.m, k = M.hk, head = B.rig.id.head, m = g.mark(), nu = 26, nv = 9, p = V(0, 0, 0), F = CAPS[fit], top = F.top;
+  const at = (y: number, a: number, off: number, o: THREE.Vector3): THREE.Vector3 => { const [x, z] = capAt(fit, y, a, off); return o.set(x * k, M.headY + y * k, z * k); };
+  const rim = (a: number): number => F.rim(Math.abs(Math.atan2(Math.sin(a), Math.cos(a))));
   const skn = new Skin().one(head);
   g.grid(nu, nv + 1, (i, j) => {
-    const a = (j / nu) * Math.PI * 2, y0 = rim(a), t = Math.max(0, i - 1) / nv, y = i === 0 ? y0 + 0.012 : lerp(y0, 0.188, 1 - (1 - t) ** 1.5), turn = Math.sin(y * 210 + 2.4 * Math.sin(a) + 1.1 * Math.sin(a * 2 + 1)), shade = i === 0 ? 0.35 : 0.9 + 0.1 * turn;
+    const a = (j / nu) * Math.PI * 2, y0 = rim(a), t = Math.max(0, i - 1) / nv, y = i === 0 ? y0 + 0.012 : lerp(y0, top, 1 - (1 - t) ** 1.5), turn = Math.sin(y * 210 + 2.4 * Math.sin(a) + 1.1 * Math.sin(a * 2 + 1)), shade = i === 0 ? 0.35 : 0.9 + 0.1 * turn;
     at(y, a, i === 0 ? -0.004 : 0.0055 + 0.0022 * turn, p); return g.vert(p, skn, a * 0.09, y, MAT.cloth, [GAUZE[0] * shade, GAUZE[1] * shade, GAUZE[2] * shade, i === 0 ? 0.4 : 1]);
   });
   g.smooth(m);
   // the edge is a twisted roll, and its ends hang from a knot at the nape
   const edge: THREE.Vector3[] = []; for (let j = 0; j <= nu; j++) { const a = (j / nu) * Math.PI * 2; edge.push(at(rim(a) + 0.002, a, 0.006, V(0, 0, 0))); }
   cord(g, edge, 0.0036 * k, MAT.cloth, GAUZE.map((c) => c * 0.9) as RGB, (_p, o) => { o.one(head); }, 6);
-  const nape = at(-0.016, Math.PI, 0.006, V(0, 0, 0)); cord(g, [V(-0.014 * k, 0, 0), V(0, 0.004 * k, -0.007 * k), V(0.014 * k, 0, 0)].map((d) => d.add(nape)), 0.009 * k, MAT.wool, GAUZE, (_p, o) => { o.one(head); }, 7);
+  const nape = at(F.nape, Math.PI, 0.006, V(0, 0, 0)); cord(g, [V(-0.014 * k, 0, 0), V(0, 0.004 * k, -0.007 * k), V(0.014 * k, 0, 0)].map((d) => d.add(nape)), 0.009 * k, MAT.wool, GAUZE, (_p, o) => { o.one(head); }, 7);
   for (const sx of [-1, 1]) cord(g, [0, 0.4, 1].map((u) => V(sx * (0.006 + 0.016 * u) * k, -0.068 * u * k, -(0.004 + 0.006 * Math.sin(u * 3)) * k).add(nape)), 0.0046 * k, MAT.wool, GAUZE, (_p, o) => { o.one(head); }, 5);
 }
 /** the mask, pulled down: a pleated strip in a soft bow under the chin, its two tapes round the neck */
@@ -61,8 +83,10 @@ export const LIN_BODY: Boss = {
     coat: { col: GREEN, trim: GREEN, hem: 0.86, flare: 0.012, sleeve: 0.68, wide: 1.2, pressed: true, sash: null, belt: null }, trousers: GREEN, legs: { end: 1.86, wide: 0.02 }, boots: { col: SHOE, top: 1.96, sole: 0.022, soleCol: GUM },
     bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: HAIR, style: 'bald' }, gloves: GLOVE, held: null,
   },
-  fittings: (W) => { neckAndGloves(W); gauze(W); mask(W); },
+  fittings: (W) => { neckAndGloves(W); gauze(W, 'built'); mask(W); },
 };
+/** the same for whoever puts her finished head on (Worn.on(body, 'lin')): the cap sits close on it */
+export const LIN_HEAD_BODY: Boss = { ...LIN_BODY, fittings: (W) => { neckAndGloves(W); gauze(W, 'head'); mask(W); } };
 
 export interface LinThings { /** right hand, its edge along +y */ blade: THREE.Mesh; /** left hand, its needle along +y */ syringe: THREE.Group; /** `position.y` from 0 (drawn) to PRESSED (empty) */ plunger: THREE.Object3D }
 /** how far the plunger goes in (m) */ export const PRESSED = 0.034;
