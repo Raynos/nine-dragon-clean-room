@@ -5,6 +5,7 @@ import { OWN } from '../../foes/kinds';
 import { ALONG, spot } from '../../look/street/where';
 import type { Ground } from '../../zone/grounds';
 import { card } from './card';
+import { findsNow } from './finds';
 
 const TOWER = 'red-door.tower';
 /** the roof of the stair tower, 8 m past the terrace's north end: whoever climbs up to the theatre comes by here, and pays */
@@ -20,6 +21,7 @@ export const zoneNow = ({ spots } = card): Ground => ({
       [own('docker', -17.7, -2.9, LOOKOUT), own('runner', -20.8, 11, BACK), own('cleaver', -22.6, 11.9, BACK), own('tollgun', -25.4, 10.6, BACK)],
       [own('cleaver', -17.7, -2.9, LOOKOUT), own('docker', -20.6, 11.2, BACK), own('docker', -23, 11.6, BACK), own('cleaver', -25, 10.4, BACK)],
     ] }],
+  finds: findsNow('heap-top' in spots),
   missions: spots.door!.at, /* (all of them: the noodle cart's among them, or nobody could eat there) */ spots: { ...spots, 'red-door': spots.door! },
   ways: [{ id: 'to-stair-street', from: spots.stair!.at, name: 'Stair street', to: 'stair-street', spot: 'red-door' }],
 });
