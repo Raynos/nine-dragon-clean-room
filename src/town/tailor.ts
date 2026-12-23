@@ -1,6 +1,7 @@
 // Makes the parts of a person that take long: the head, the painted face, and the same person as a figure for far off with
 // every clip it can play. All of it is numbers, so it is done in a worker (tailor-worker.ts) while the city loads, or, where
 // there is none, here. A head takes 20 to 40 ms, a face map 60 and a figure 30 on a good computer; a phone has none to spare.
+import { hairUnder } from '../hero/cuts';
 import * as THREE from 'three/webgpu';
 import { Animator } from '../hero/anim/animator';
 import { makeBody } from '../hero/body';
@@ -28,7 +29,7 @@ export interface Made { key: string; head: { geo: Cut; shade: Cut | null; morphs
 type Cut = Record<'pos' | 'nrm' | 'uv' | 'uv1' | 'col' | 'si' | 'sw' | 'mat' | 'idx', number[]>;
 
 export function tailor(o: Order): Made {
-  const p = resolveParams(o.params, o.seed), T = TIERS[o.tier], rig = buildRig(p, o.outfit.boots.sole, T.fingers), kept = headFor(o as Who), h = kept ?? buildHead(makeBody(rig, p, T.q), { normals: T.fingers, hair: o.outfit.hair, courier: o.courier });
+  const p = resolveParams(o.params, o.seed), T = TIERS[o.tier], rig = buildRig(p, o.outfit.boots.sole, T.fingers), kept = headFor(o as Who), h = kept ?? buildHead(makeBody(rig, p, T.q), { normals: T.fingers, hair: hairUnder(o.outfit), courier: o.courier });
   const tex = faceTexture(kept || (T.fingers && !o.covered) ? h.marks : quick(h.marks), p, o.outfit.hair, o.covered ? 256 : T.faceTex, o.seed, o.courier), cv = tex?.image as OffscreenCanvas | undefined;
   const marks = Object.fromEntries(Object.entries(h.marks).filter(([, v]) => typeof v !== 'function')) as Partial<HeadMarks>;
   return { key: o.key, head: { geo: cutOf(h.geo), shade: h.shade && cutOf(h.shade), morphs: h.morphs, normals: h.morphNormals, marks, verts: h.verts }, face: cv?.transferToImageBitmap?.() ?? null, figure: o.figure ? cutFigure(p, rig, o, h.marks.lidClose) : null };

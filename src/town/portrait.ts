@@ -1,6 +1,7 @@
 // A few workers share a voice and occupation. Their brows, cheeks, cut
 // and ornaments come from the slot that owns the head, never from a frame
 // number or a second random choice when the body is lent again.
+import { isCut } from '../hero/cuts';
 import { Quaternion, Vector3 } from 'three/webgpu';
 import type { Outfit, Wardrobe } from '../hero/garments';
 import type { FaceParams } from '../hero/params';
@@ -107,7 +108,7 @@ export function portrait(tier: keyof typeof BODIES, slot: number) {
  * and camera fade of their owner and do not cost another draw. */
 export function ornaments(w: Wardrobe, id: LookId, i: number) {
   const p = new Forge(w, 'head');
-  if (id === 'shop' || id === 'porter' || id === 'bun' || id === 'child') forelock(w, i, id === 'shop');
+  if (!isCut(w.out.hair.cut) && (id === 'shop' || id === 'porter' || id === 'bun' || id === 'child')) forelock(w, i, id === 'shop');
   if (id === 'shop' || id === 'granny' || id === 'bun') {
     const metal = id === 'granny' ? STEEL : BRASS,
       drop = id === 'bun' ? RED : i === 1 ? BONE : JADE;

@@ -2,13 +2,14 @@
 // draw and not four. It is the hero kit's own body and tailoring (hero/, town/portrait.ts), with a second, shorter list of
 // triangles over the same points for whoever is past ten metres. The skirt is no simulated cloth here: it is cut in its hanging shape and turns with the thighs under it.
 // All of it is numbers, made in a worker (worker.ts). No drawing here.
+import { isCut } from '../hero/cuts';
 import { MeshoptSimplifier as fewer } from 'meshoptimizer/simplifier';
 import { ClothGeo } from '../hero/cloth';
 import { ClothSim } from '../hero/clothsim';
 import { buildHand, buildLimb, makeBody } from '../hero/body';
 import { gangPieces } from '../hero/gang';
 import * as wear from '../hero/garments';
-import { Geo } from '../hero/geo';
+import { MAT, Geo } from '../hero/geo';
 import { resolveParams, TIERS } from '../hero/params';
 import { buildRig, type Rig } from '../hero/skeleton';
 import { tradePieces } from '../hero/trades';
@@ -166,7 +167,8 @@ export async function make(o: Wanted): Promise<Cast> {
   const from = performance.now(), m = tailor(o), p = resolveParams(o.params, o.seed), rig = buildRig(p, o.outfit.boots.sole, false);
   const body = whole(rig, o, Object.assign(new Geo(), m.head.geo)), { figure } = m, mats = body.mat.map((v) => v * 0.1);
   const how = [[body.nrm, 3, 0.3], [body.col, 4, 0.5], [mats, 1, 2]] as const, all = body.idx;
-  body.idx = thin(all, body.pos, how, o.hers ? MOST.hers : MOST.near); body.far = thin(all.filter((_, i) => body.uv1[all[i - (i % 3)] * 2] !== INNER), body.pos, how, MOST.far); body.small = thin(body.far, body.pos, how, MOST.small);
+  body.idx = thin(all, body.pos, how, o.hers ? MOST.hers : MOST.near); /* (single locks go whole: thinned out they are torn, and the mass under them is all that is seen from there) */ const locks = isCut(o.outfit.hair.cut), stays = (v: number): boolean => body.uv1[v * 2] !== INNER && !(locks && body.mat[v] === MAT.hair && body.uv1[v * 2] >= 64);
+  body.far = thin(all.filter((_, i) => stays(all[i - (i % 3)])), body.pos, how, MOST.far); body.small = thin(body.far, body.pos, how, MOST.small);
   if (figure) {
     // (how it moves stays the tailor's; its shape is cut for far off)
     Object.assign(figure, farFigure(rig, o));

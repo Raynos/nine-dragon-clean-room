@@ -1,5 +1,6 @@
 // Puts a person together: skeleton, body, clothes, materials, cloth and the
 // animator, behind create() and update().
+import { hairUnder } from './cuts';
 import * as THREE from 'three/webgpu';
 import { roadKit } from './road-kit';
 import { Geo, MAT } from './geo';
@@ -251,7 +252,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   const rig = buildRig(p, opts.bare ? 0 : out.boots.sole, T.fingers);
   const body = makeBody(rig, p, T.q);
   const courier = !opts.bare && out === COURIER_OUTFIT && (tier === 'hero' || tier === 'heroPhone');
-  const head = opts.head ?? buildHead(body, { normals: tier === 'hero' || tier === 'heroPhone', hair: opts.bare ? undefined : out.hair, courier });
+  const head = opts.head ?? buildHead(body, { normals: tier === 'hero' || tier === 'heroPhone', hair: opts.bare ? undefined : hairUnder(out), courier });
   if (!opts.face && typeof head.marks.uvOf !== 'function') throw new Error('a head built elsewhere has lost the functions the face is painted with: give `face` too');
   const hero = new Hero(rig, body, tier, seed, head.marks);
   hero.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26));

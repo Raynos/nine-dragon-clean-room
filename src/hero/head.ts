@@ -7,6 +7,7 @@
 //
 // Head space: metres for a head of scale 1, origin at the head bone, +Z the
 // face, +X the person's left.
+import { growHair, isCut, rootsOf } from './cuts';
 import { Vector3 } from 'three/webgpu';
 import { Geo, MAT, Skin } from './geo';
 import type { Body } from './body';
@@ -541,9 +542,10 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   const headVerts = g.verts;
 
   // ---- hair: a shell cast over the scalp, thin at the hairline
-  const style = opts.hair?.style ?? 'bald', cut = opts.hair?.cut;
+  const style = opts.hair?.style ?? 'bald', own = isCut(opts.hair?.cut) && style !== 'bald' ? opts.hair.cut : null, cut = own ? undefined : opts.hair?.cut as 'parted' | 'brushed' | undefined;
   const G = (d: number, s: number) => Math.exp(-(d * d) / (s * s));
   const hairline = (theta: number) => {
+    if (own) return rootsOf(own, theta);
     const a = Math.abs(theta), rec = 0.012 * ss(40, 70, p.age) * (1 - p.sex);
     // long hair on a girl or woman falls in a fringe over the brow
     const fringe = style === 'long' ? 0.03 * p.sex * (1 - 0.35 * ss(0.35, 0.75, a)) : 0;
@@ -563,7 +565,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   const cropped = style === 'short' && !cut && thin <= 0.5;
   const gathered = style === 'bun' || cropped;
   const cards = q >= 0.5 && !!opts.hair && style !== 'bald';
-  if (opts.hair && style !== 'bald' && !(cards && thin > 0.5)) {
+  if (own && opts.hair) growHair({ g, sk, name: own, col: opts.hair.col, hk, origin, head: id.head, neck: id.neck, q, seed: Math.round(p.height * 1000) + Math.round(p.age) * 131 + Math.round(p.skin * 97) + 7, grey: opts.hair.grey ?? 0, under: !!opts.hair.under, cast, card: 64 });
+  if (opts.hair && !own && style !== 'bald' && !(cards && thin > 0.5)) {
     const m0 = g.mark(), hc = opts.hair.col, nuH = Math.max(20, Math.round((gathered ? 58 : 44) * q)), nvH = Math.max(8, Math.round(16 * q));
     // under cards the shell is only an undercoat, so no scalp shows between locks
     const T = cards ? (style === 'bun' ? 0.0037 : 0.003) : style === 'long' ? 0.012 : style === 'short' ? 0.0065 : 0.004, Ytop = YC + CAP * Math.PI / 2;
@@ -644,7 +647,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   // ---- hair as locks: cards laid like roof tiles from the nape up, each a strip that follows the way the hair is
   // combed, lifts off the scalp and hangs when it is long. The shader cuts every card into strands of uneven length
   // (uv1: the card's number plus the place across it, and the place along it), so the hairline is ragged, not drawn.
-  if (opts.hair && style !== 'bald') {
+  if (opts.hair && !own && style !== 'bald') {
     const hc = opts.hair.col, r = rng(Math.round(p.height * 1000) + Math.round(p.age) * 131 + Math.round(p.skin * 97) + 7);
     const Ytop = YC + CAP * Math.PI / 2, na = q >= 0.6 ? 2 : 1;
     const BUN = new Vector3(0, 0.109, -0.093), WHORL = new Vector3(0.012, 0.178, -0.05);

@@ -1,6 +1,7 @@
 // Clothes cut from the body's own measures: coat, sleeves, sash and belt,
 // trousers, boots, bracers, scarf, straw hat, scabbard and sword. Each piece
 // is a shell with a turned hem, so edges show thickness.
+import type { CutName } from './cuts';
 import { Quaternion, Vector3 } from 'three/webgpu';
 import { Geo, MAT, Skin, type Ring } from './geo';
 import { stations, type Body } from './body';
@@ -21,7 +22,7 @@ export interface Outfit {
   scarf: { col: RGB; tail: number } | null;
   hat: { col: RGB; radius: number; height: number; tilt?: number } | null;
   sword: boolean; hook: boolean;
-  hair: { col: RGB; style: 'bun' | 'short' | 'bald' | 'long'; cut?: 'parted' | 'brushed' };
+  hair: { col: RGB; style: 'bun' | 'short' | 'bald' | 'long'; cut?: 'parted' | 'brushed' | CutName; /** grey among it, 0 to 1 (cuts.ts) */ grey?: number; /** pressed flat by a hat or a cap */ under?: boolean };
   /** A hood worn up, in this colour. */
   hood?: RGB | null;
   // ---- a gang's own (gang.ts)

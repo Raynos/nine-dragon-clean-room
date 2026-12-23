@@ -1,5 +1,6 @@
 // What people wear down here at night: jackets, aprons, long wet coats, boots; dark and worn, and one warm piece here and there.
 // The cut belongs to a body (WEAR), the colours to whoever has it (nightDye), as in the street by day (town/clothes.ts).
+import { hairOf, type CutName } from '../hero/cuts';
 import type { Outfit } from '../hero/garments';
 import { hash2 } from '../core/rng';
 import type { Dye, RGB } from '../town/clothes';
@@ -88,13 +89,19 @@ function shaped(o: Wanted, slot: number): Wanted {
   const { hair, cut, wear, ...body } = SHAPE[slot] ?? {}, { coat, ...rest } = wear ?? {};
   return { ...o, params: { ...o.params, ...body }, outfit: { ...o.outfit, ...rest, coat: { ...o.outfit.coat, ...coat }, hair: { ...o.outfit.hair, ...(hair && { style: hair }), ...(cut && { cut }) } } };
 }
+/** by slot: whose hair is cut how, how grey it is, and how brown. Whatever sits on the head presses it flat */
+const HAIR: Readonly<Record<number, readonly [CutName, grey?: number, brown?: number]>> = {
+  0: ['crop'], 1: ['knot', 0, 0.4], 2: ['knot', 0.95], 3: ['thin', 0.7], 4: ['perm', 0.3], 5: ['crop', 0.1], 6: ['bowl', 0, 0.5], 7: ['bob'], 8: ['side', 0, 0.3], 9: ['bowl'], 10: ['perm', 0.8], 11: ['thin', 0.85],
+  12: ['fringe', 0, 0.6], 13: ['side'], 14: ['plait', 0, 0.3], 15: ['back', 0.2], 16: ['plait'], 17: ['crop', 0, 0.3], 18: ['back', 0.6], 19: ['bob', 0, 0.5], 20: ['crop'], 21: ['perm', 0.45], 22: ['knot', 0.9], 23: ['side', 0.12],
+};
+const combed = (o: Wanted, slot: number): Wanted => { const h = HAIR[slot], w = o.outfit; return h ? { ...o, outfit: { ...w, hair: hairOf(h[0], h[1], h[2]) } } : o; };
 /** (a street coat hangs straight: a wide hem is a dancer's) */
 const dress = (o: Wanted, w: Wear): Wanted => ({ ...o, arms: 0.45, pleats: 0.55, loose: 0.8 + 0.5 * hash2(o.seed, 31), outfit: { ...o.outfit, towel: null, scarf: null, satchel: null, buttons: null, apron: null, ...w, coat: { ...o.outfit.coat, sleeves: undefined, ...w.coat, flare: 0.022 + 0.3 * (w.coat?.flare ?? 0.03) } } });
 /** `n` bodies: the same faces as by day (cut.ts, ROSTER), in these clothes, and she in place of one of the children */
 export function nightRoster(n = 24): Wanted[] {
   return Array.from({ length: n }, (_, i) => {
     const o = wanted(i), all = WEAR[NIGHT[i]];
-    if (i !== 14) return shaped(dress(o, all[o.variation % all.length]), i);
+    if (i !== 14) return combed(shaped(dress(o, all[o.variation % all.length]), i), i);
     const her = wanted(1);
     return { ...dress({ ...her, params: { ...her.params, age: 27, height: 1.73, build: -0.55, legRatio: 0.35 } }, HER_WEAR), key: HER, look: 'shop', variation: 9, hers: true, loose: undefined, pleats: 1 };
   });
@@ -107,7 +114,7 @@ const SHOE = hex(0x3a342e), SANDAL = hex(0x8f7050), WHITE = hex(0xdedacf), PEARL
 /** `at`: his the open shirt and the bird; hers the sunshade; the carter's bare arms */
 export const OLD_MAN = 'old man', CARTER = 'carter', COOK = 'cook', MOTHER = 'mother', BOY = 'boy', GIRL = 'girl', GRANNY = 'granny', BEARER = 'bearer';
 export function sunRoster(n = 24): Wanted[] {
-  return Array.from({ length: n }, (_, i) => {
+  return Array.from({ length: n }, (_, i): Wanted => {
     const look = NIGHT[i], o = wanted(i), child = look === 'child', cook = look === 'bun' || look === 'skewer', k = hash2(i, 41);
     const w: Wear = { coat: { hem: look === 'granny' ? 0.74 : child ? 0.82 : 0.8 + 0.04 * k, sleeve: k < 0.75 ? 0.62 + 0.3 * k : 1.5, belt: null, sash: null }, boots: { col: SHOE, top: 1.8, sole: 0.016 }, wraps: null, buttons: PEARL,
       ...(look === 'granny' && { satchel: hex(0x8a6a42) }), hat: null, cap: null, band: null };
@@ -123,5 +130,5 @@ export function sunRoster(n = 24): Wanted[] {
     if (i === 9) return { ...out, key: GIRL, plain: { cut: 'blouse', sleeve: 0.4, hem: 0.42, print: 'flowers', legs: 0.4 }, params: { ...out.params, sex: 1 }, outfit: { ...out.outfit, boots: { ...out.outfit.boots, col: SANDAL }, satchel: null, hat: null, hair: { ...out.outfit.hair, style: 'bun' } } };
     if (i === 17) return { ...out, key: BEARER, plain: { cut: 'shirt', sleeve: 0.6, hem: 0.2, print: 'check' }, params: { ...out.params, age: 41, height: 1.68, build: -0.1, muscle: 0.6 }, outfit: { ...out.outfit, satchel: null, hat: SUN_HAT } };
     return out;
-  });
+  }).map((o, i) => (o.key === OLD_MAN ? { ...o, outfit: { ...o.outfit, hair: hairOf('thin', 0.8) } } : combed(o, i)));
 }
