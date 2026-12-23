@@ -7,9 +7,9 @@ import type { Other } from '../../game/talk-lens';
 import { says } from '../cabin';
 import type { Standing } from '../standing';
 
-export interface Chat { /** by the name the script calls them */ who: Readonly<Record<string, Standing>>; /** whoever else stands near */ others?: () => readonly Other[]; /** how high somebody's eyes are, if not 1.5 m */ eyes?: Readonly<Record<string, number>>; line?(line: string | null): void }
+export interface Chat { /** the mission it belongs to, if not this one */ in?: string; /** by the name the script calls them */ who: Readonly<Record<string, Standing>>; /** whoever else stands near */ others?: () => readonly Other[]; /** how high somebody's eyes are, if not 1.5 m */ eyes?: Readonly<Record<string, number>>; line?(line: string | null): void }
 export function chat(game: Game, id: string, o: Chat): Playing {
-  const talk = game.talk(id), view = new TalkView(game), names = Object.keys(o.who), quest = `m7/${id}`; let last = names[0], other = names[0], line: string | null = null;
+  const talk = game.talk(id), view = new TalkView(game), names = Object.keys(o.who), quest = `${o.in ?? 'm7'}/${id}`; let last = names[0], other = names[0], line: string | null = null;
   const pos = (n: string): InTalk => ({ pos: o.who[n].pos, eyes: o.eyes?.[n] ?? 1.5 });
   for (const n of names) { const s = o.who[n]; s.looks = () => (last === n ? game.hero.pos : last === 'tao' ? game.hero.pos : o.who[last]?.pos ?? game.hero.pos); s.speaks = () => last === n && !!game.line; }
   return {

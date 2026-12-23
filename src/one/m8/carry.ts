@@ -6,9 +6,8 @@ import type { Playing } from '../run';
 import { Coffin, COFFIN_SHOT } from '../../kit/coffin';
 import { K } from '../../kit/numbers';
 import type { Controls, MoveAction } from '../../actors/mover';
-import { YUN } from '../m4/folk';
-import { ROLES } from '../m3/folk';
-import { Standing } from '../standing';
+import { headed, Standing } from '../standing';
+import { BEARERS, HEADS, MOURNERS } from './answers';
 import { Line } from './guards';
 import { LAMPS, LANE, THROWS } from './lane';
 
@@ -42,8 +41,8 @@ class Lights implements Extra {
 
 export const carry: Beat = ({ game, fresh }) => {
   void fresh; game.put('start'); game.light.reset(); const { hero, scene } = game, coffin = new Coffin(game.fight.place, { x: 0, y: 0, z: 11 }, Math.PI), box = boxOf(), lights = new Lights(game, () => coffin); scene.add(box);
-  // (who carries with him: Yun, the Rail King, the noodle man. The King and he have stand-ins till the burying is staged)
-  const others = [YUN, ROLES.big, ROLES.right].map((role, i) => { const b = coffin.bearers[i + 1], s = new Standing(scene, role, { ...b.at, facing: b.facing }); game.extras.add(s); game.light.edge?.on(s.body.group); return s; });
+  // (who carries with him: Yun, the Rail King, the noodle man)
+  const others = BEARERS.map((name, i) => { const b = coffin.bearers[i + 1], s = new Standing(scene, MOURNERS[name].role, { ...b.at, facing: b.facing }); game.extras.add(s); game.light.edge?.on(s.body.group); const head = HEADS[name]; if (head && typeof document !== 'undefined') void headed(s.body, head); return s; });
   const line = new Line(game, () => coffin); game.extras.add(line);
   hero.corner = { how: 'corner', heavy: 0.35, tired: 0 }; let slipped = false, lifted = false, up = 0; const was = game.armed; game.armed = false;
   coffin.onEvent = (e) => { if (e.type === 'slip') game.sound('step_wood', coffin.bearers[3].at); else if (e.type === 'planted') game.sound('block', hero.pos); else if (e.type === 'knock') game.sound('hit_wood', hero.pos); else if (e.type === 'down') game.sound('block_fall', hero.pos); };

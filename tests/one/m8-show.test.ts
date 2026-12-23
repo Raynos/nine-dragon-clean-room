@@ -3,7 +3,8 @@ import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import type { Game } from '../../pages/one/types';
 import type { Crowd4 } from '../../src/one/m4/crowd';
-import { ANSWERS, SEAT } from '../../src/one/m8/bury';
+import { ANSWERS } from '../../src/one/m8/answers';
+import { SEAT } from '../../src/one/m8/bury';
 import { DOOR, high, parts, SHOW, show, way } from '../../src/one/m8/show';
 
 function opens() {

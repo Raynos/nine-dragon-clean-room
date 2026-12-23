@@ -1,7 +1,8 @@
-// What the owner decides about the burying is one line each (src/one/m8/bury.ts, ANSWERS): whoever he names, all eight are there, and nobody stands in the
+// What the owner decides about the burying is one line each (src/one/m8/answers.ts): whoever he names, all eight are there, and nobody stands in the
 // coffin, in another or in the way.
 import { expect, it } from 'vitest';
-import { ANSWERS, BIER, MOURNERS, placed } from '../../src/one/m8/bury';
+import { ANSWERS, MOURNERS } from '../../src/one/m8/answers';
+import { BIER, placed } from '../../src/one/m8/bury';
 
 const all = Object.keys(MOURNERS) as (keyof typeof MOURNERS)[];
 it.each([[ANSWERS.nearest], [['yun']], [['fong', 'fei']], [['wu', 'rain', 'fei', 'fong']], [['shek', 'yun', 'king']]] as [typeof ANSWERS.nearest][])('%s nearest: everybody has a place of his own', (nearest) => {

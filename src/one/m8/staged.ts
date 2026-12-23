@@ -115,6 +115,8 @@ function bierLamp(): THREE.Group {
 }
 /** s after the beginning: he leans into the wall, it gives, it slides aside, and the talk */
 export const OPENS = { leans: 0.9, gives: 1.7, slides: 2.6, open: 4.3, talk: 5.2 } as const;
+/** the picture that stays when all is over, wherever the player looked last: from the side, him before the opening and Shek beside it */
+const last = (game: Game): void => { game.put({ at: { ...game.hero.pos }, facing: Math.PI }); game.cam.yaw = 1.15; game.cam.cut(); };
 /** The old stair. He puts his shoulder to the blank wall, and it was never a wall; then he gives him the lamp, and Ren Tao goes to the opening with it */
 export const lamp: Beat = ({ game }) => {
   const D = DOOR, k = keeper(game), { s } = k, { scene, hero } = game, slab = scene.getObjectByName(D.slab)!, cold = scene.getObjectByName(D.cold) as THREE.PointLight, fire = scene.getObjectByName(FIRE) as THREE.PointLight, light = bierLamp(), w = new THREE.Vector3(), home = ((slab.userData.home as THREE.Vector3 | undefined) ?? (slab.userData.home = slab.position.clone())) as THREE.Vector3, ease = (a: number, b: number, t: number): number => { const e = Math.min(1, Math.max(0, (t - a) / (b - a))); return e * e * (3 - 2 * e); };
@@ -131,14 +133,15 @@ export const lamp: Beat = ({ game }) => {
         s.st.stance = t > OPENS.leans && t < OPENS.open ? ('shek_pushes' as never) : null; if (t < OPENS.open) s.pos.z = D.z + 0.62 - 0.3 * ease(OPENS.gives, OPENS.slides, t); if (t < OPENS.talk) return 'on'; stands(); talk = between(game, 'lamp', s);
       }
       if (talk) { if (talk.tick(dt) !== 'done') return 'on'; talk.stop(); talk = null; talked = true; game.him.sockets.gripL.add(light); light.position.set(0, -0.16, 0.02); game.sound('pickup', hero.pos); return 'on'; }
-      return (through = hero.pos.z < D.z + 0.75 && Math.abs(hero.pos.x) < 0.8) ? 'done' : 'on';
+      if (!(through = hero.pos.z < D.z + 0.75 && Math.abs(hero.pos.x) < 0.8)) return 'on'; last(game); return 'done';
     },
     // (at its end the last picture stays: the stair open, and the lamp in his hand)
     stop() { if (through) return; talk?.stop(); light.removeFromParent(); fire.intensity = cold.intensity = 0; slab.position.copy(home); s.pos.y = 0; k.away(); },
   } as Playing;
 };
 /** the page opened again when all is over: he stands at the open stair, the lamp in his hand, as the last beat left him */
-export const stairStands = ({ scene, him }: Game): void => {
+export const stairStands = (game: Game): void => {
+  const { scene, him } = game; last(game);
   const slab = scene.getObjectByName(DOOR.slab)!, home = (slab.userData.home ??= slab.position.clone()) as THREE.Vector3, light = bierLamp(), fire = scene.getObjectByName(FIRE) as THREE.PointLight; slab.position.set(home.x - 2.3, home.y, home.z - 0.36); (scene.getObjectByName(DOOR.cold) as THREE.PointLight).intensity = 16;
   him.sockets.gripL.add(light); light.position.set(0, -0.16, 0.02); fire.position.set(0.35, DOOR.y + 0.8, DOOR.z + 1); fire.intensity = 3.2;
 };
