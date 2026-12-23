@@ -16,7 +16,7 @@ import { finds } from './finds';
 import { props } from './props';
 import { board, jobs } from './work';
 import { STONE } from './square';
-import { LEFTOVER, shines } from './slabs';
+import { shines } from './slabs';
 
 /** a place of peace: no camps, no head. Its work leads elsewhere (work.ts). Shops, food and contracts begin where there is a zone (src/zone/open) */
 const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], jobs, board, rares: [], spots: card.spots, finds, keepers: ['smith', 'noodles', 'tea', 'tailor'],
@@ -28,5 +28,5 @@ const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], 
 export const load = async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): Promise<Looks> => {
   // (all five at once: none needs another, and whoever comes for the first time waits for the slowest only)
   const [{ prints, ...drawn }, { things: pieces, draw }, roofs, rooms, art] = await Promise.all([shapesOf(card.id, { phone }), props(), roofThings(), roomThings(), artThings()]);
-  return { ...drawn, look: { ...drawn.look, damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE, left: LEFTOVER }) }, things: [...streetThings(PLAN, prints), ...roofs, ...rooms, ...pieces, ...art], zone: ZONE, draw: (_, eye) => { draw(eye); } };
+  return { ...drawn, look: { ...drawn.look, damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) }, things: [...streetThings(PLAN, prints), ...roofs, ...rooms, ...pieces, ...art], zone: ZONE, draw: (_, eye) => { draw(eye); } };
 };
