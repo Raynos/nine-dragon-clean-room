@@ -36,7 +36,7 @@ export function stone(s: Set4, alone = false): void {
   for (const y of [9.2, 14, 19]) for (const [a, b] of [[-69, d - o - 0.05], [d + o + 0.05, -37]] as const) s.shape.box([a, y, -58.55], [b, y + 0.3, -58.3], P.wood, { bevel: 0.02 });
   for (const e of [-1, 1]) { const x = d + e * (o + 0.03); s.box(x - 0.06, x + 0.06, F, 10.5, -58.4, -56.7, P.red, { bevel: 0.02 }); s.shape.box([x - 0.09, F + 1, -57], [x + 0.09, F + 1.3, -56.9], P.brass); }
 }
-/** For the city as it is now: its rock has a skin between this hall and the wheels' nave, z -45. Boards with shut doors stand before it until it is cut */
+/** For the city as it is now: its rock has a skin between this hall and the wheels' nave, z -45, and one across the front steps, z 8. Boards with shut doors stand before the one, the bronze leaves are shut before the other, until both are cut */
 function screen(s: Set4): void {
   const a = FORE.x0, b = HALL.x1, z = HALL.z0 - 1, { x: d, half: o } = DOORS, LEVELS = [[0, 7.4], [7.4, 15], [15, 24], [24, ROOF - F]] as const;
   for (let x = a, i = 0; x < b - 0.01; x += 0.62, i++) for (const [y0, y1] of LEVELS) { const r = hash2(i, y1); s.box(x, Math.min(b, x + 0.605), F + y0, F + y1, z, z + 0.16 + 0.05 * hash2(i, y0), { ...P.planks, tint: [0.66 - 0.16 * r, 0.46 - 0.1 * r, 0.29] }, { ghost: true }); }
@@ -46,6 +46,11 @@ function screen(s: Set4): void {
     s.shape.box([d + e * (o + 0.12) - 0.12, F, z + 0.18], [d + e * (o + 0.12) + 0.12, F + 3.6, z + 0.45], P.wood, { bevel: 0.02 });
   }
   s.shape.box([d - 1.7, F + 1.7, z + 0.33], [d + 1.7, F + 1.86, z + 0.46], P.wood, { bevel: 0.02 }); s.lamp([d, F + 3.9, z + 0.8], WARM, 16, 9);
+  const at = 7.7, low = 10.6; s.box(-77.5, -72.5, low - 0.6, 15.6, at, at + 0.2, BRONZE, { unseen: true });
+  for (const [p, q] of [[-77.5, -75.02], [-74.98, -72.5]] as const) {
+    s.shape.box([p, low - 0.6, at], [q, 15.6, at + 0.2], { scan: 'plain', tint: [0.1, 0.055, 0.026], metal: 0.6, wet: 0.2 }, { bevel: 0.03 }); for (const y of [low + 0.5, low + 2.1, low + 3.7]) s.shape.box([p + 0.12, y, at - 0.06], [q - 0.12, y + 0.14, at], P.brass, { bevel: 0.02 });
+    for (let i = 0; i < 6; i++) for (const y of [low + 0.57, low + 2.17, low + 3.77]) s.shape.tube([[p + 0.3 + i * 0.376, y, at - 0.12], [p + 0.3 + i * 0.376, y, at - 0.06]], 0.045, BRONZE, 8);
+  }
 }
 /** washing from pier to pier, high over the tables, and the board with a tag for every table, red for who has eaten */
 export function life(s: Set4): void {
@@ -115,6 +120,13 @@ export function bunks(s: Set4): void {
     const y = F + 0.3 + l * high, r = hash2(l, Math.round(z)), c = CLOTHS[Math.floor(r * 5)]!; s.shape.box([x0, y - 0.05, z], [x1, y, z + wide], P.planks); s.shape.box([x1 - 0.05, y, z + 0.1], [x1 - 0.02, y + 0.16, z + wide - 0.1], P.wood);
     s.shape.box([x0 + 0.08, y, z + 0.1], [x1 - 0.08, y + 0.14 + r * 0.1, z + wide - 0.12], { ...P.cloth, tint: [c[0] * 0.8, c[1] * 0.8, c[2] * 0.8] }, { bevel: 0.05 }); s.shape.box([x0 + 0.15, y + 0.1, z + 0.12], [x1 - 0.15, y + 0.26, z + 0.5], { ...P.cloth, tint: [0.55, 0.5, 0.42] }, { bevel: 0.05 });
   }
+  for (let l = 0; l < levels; l++) for (let z = z0, i = 0; z < z1 - 0.1; z += wide, i++) {
+    const y = F + 0.3 + l * high, r = hash2(l * 7 + 1, i), q = hash2(i * 5 + 2, l), c = CLOTHS[(l * 3 + i) % CLOTHS.length]!, cloth: Paint = { ...P.cloth, tint: c };
+    if (r < 0.55) { s.shape.tube([[x0 + deep * 0.5, y + 0.2, z + 0.42], [x0 + deep * 0.52, y + 0.25, z + wide * 0.5], [x0 + deep * 0.46, y + 0.18, z + wide - 0.25]], 0.2, cloth, 9); s.shape.tube([[x0 + deep * 0.5, y + 0.34, z + 0.2], [x0 + deep * 0.5, y + 0.34, z + 0.36]], 0.09, RUBBER, 9); }
+    if (q < 0.4) for (let k = 0, n = q < 0.2 ? 9 : 4; k < n; k++) s.shape.box([x1 - 0.02 + 0.03 * (k % 2), y + 0.08, z + 0.08 + k * 0.13], [x1 + 0.0 + 0.03 * (k % 2), y + high - 0.12, z + 0.22 + k * 0.13], { ...P.cloth, tint: [c[0] * 0.9, c[1] * 0.9, c[2] * 0.9] });
+    else if (q > 0.7) s.shape.box([x1, y + high - 0.62, z + wide - 0.5], [x1 + 0.14, y + high - 0.2, z + wide - 0.2], SACK, { bevel: 0.05 });
+  }
+  for (const [l, k] of [[1, 1], [1, 5], [3, 3], [5, 6], [6, 1]] as const) { const y = F + 0.3 + l * high + high - 0.2, z = z0 + (k + 0.5) * wide; s.shape.box([x1 + 0.1, y - 0.14, z - 0.045], [x1 + 0.19, y, z + 0.045], BULB, { bevel: 0.03 }); s.shape.lamp({ at: [x1 + 0.7, y, z], colour: WARM, power: 9, reach: 6, kind: 'lamp' }); }
   for (const z of [z0 + wide, z0 + 3 * wide, z0 + 6 * wide]) { for (const e of [-0.2, 0.2]) s.shape.tube([[x1 + 0.28, F, z + e], [x1 + 0.05, F + levels * high + 0.4, z + e]], 0.022, P.wood, 5); for (let y = 0.3; y < levels * high; y += 0.32) { const t = y / (levels * high), x = x1 + 0.28 - 0.23 * t; s.shape.tube([[x, F + y, z - 0.2], [x, F + y, z + 0.2]], 0.016, P.wood, 4); } }
   const top = F + 0.3 + (levels - 1) * high, z = z0 + 3 * wide + 0.35; s.shape.box([x1 - 0.2, top + 0.3, z - 0.05], [x1 - 0.1, top + 0.42, z + 0.05], BULB, { bevel: 0.02 }); s.shape.lamp({ at: [x1 + 0.15, top + 0.4, z], colour: WARM, power: 7, reach: 5, kind: 'lamp' });
 }
@@ -125,7 +137,7 @@ export function switchboard(s: Set4): void {
     const z = BOARD.z0 + 0.45 + (i % 12) * 0.46, y = F + (i < 12 ? 2.35 : 1.2), down = i === 23; s.shape.box([x - 0.03, y - 0.28, z - 0.1], [x, y + 0.28, z + 0.1], BRONZE, { bevel: 0.01 }); s.shape.tube([[x - 0.03, y, z], [x - 0.24, y + (down ? -0.2 : 0.2), z]], 0.018, P.brass, 6); s.shape.box([x - 0.28, y + (down ? -0.24 : 0.16), z - 0.07], [x - 0.22, y + (down ? -0.16 : 0.24), z + 0.07], P.wood, { bevel: 0.02 });
     for (let k = 0; k < 5; k++) s.shape.box([x - 0.05, y - 0.46, z - 0.13 + k * 0.06], [x, y - 0.38, z - 0.1 + k * 0.06], P.brass);
   }
-  const z0 = BOARD.z1 - 2.4; s.shape.box([x - 0.08, F + 0.95, z0], [x, F + 2.75, BOARD.z1 - 0.2], P.wood, { bevel: 0.02 }); for (let i = 0; i < 40; i++) { const z = z0 + 0.2 + (i % 8) * 0.255, y = F + 1.15 + Math.floor(i / 8) * 0.34; s.shape.box([x - 0.16, y - 0.05, z - 0.045], [x - 0.08, y + 0.06, z + 0.045], { ...BULB, glow: 0.45 }, { bevel: 0.025 }); }
+  const z0 = BOARD.z1 - 2.4; s.shape.box([x - 0.08, F + 0.95, z0], [x, F + 2.75, BOARD.z1 - 0.2], P.wood, { bevel: 0.02 }); for (let i = 0; i < 40; i++) { const z = z0 + 0.2 + (i % 8) * 0.255, y = F + 1.15 + Math.floor(i / 8) * 0.34; s.shape.tube([[x - 0.12, y, z], [x - 0.08, y, z]], 0.045, P.brass, 10); s.shape.tube([[x - 0.145, y, z], [x - 0.12, y, z]], 0.04, { scan: 'plain', tint: [0.9, 0.36, 0.08], glow: i % 11 === 4 ? 0 : 0.24 }, 10); }
   s.shape.lamp({ at: [x - 1.1, F + 2.5, m], colour: WARM, power: 12, reach: 6, kind: 'lamp' });
 }
 /** the cable, as thick as a bus, that goes up until the light stops; the chair at its foot, and the dial that was read there */
