@@ -53,6 +53,8 @@ export function solidsOf(): Flat[] {
     span(138, ROCK, LANE.z1 - .62, 139.45, ROCK + 1.1, LANE.z1), span(145.9, ROCK, LANE.z1 - .62, 147.1, ROCK + .4, LANE.z1), span(153.2, ROCK, LANE.z0, 154, ROCK + 1.1, LANE.z0 + .55), ...DICE.carts.map((a) => span(a, ROCK, DICE.z0, a + DICE.long, ROCK + 1.2, DICE.z1)), span(DICE.x - .22, ROCK, DICE.z - .22, DICE.x + .22, ROCK + .62, DICE.z + .22),
   ];
 }
+/** Where the dressed road ends he could leap over gate, hedge or railing, and the city would set him back: so nothing one sees goes on upwards there, for him alone */
+export const UNSEEN: readonly Flat[] = [span(132.2, Y, COURT.z1 + .3, COURT.x1 + .3, Y + 9, COURT.z1 + .4), span(COURT.x1, Y, COURT.z0 - .5, COURT.x1 + .1, Y + 9, COURT.z1 + .4), span(130.4, Y, ROAD.from - .1, 139.6, Y + 9, ROAD.from)];
 /** the tower itself, for the light alone: the city keeps its body */
 const BODY: readonly Flat[] = [span(LOBBY.back, RAFT, -132.8, 158.2, A.sill, -114.8), span(136.2, A.sill, -136.8, 162.2, 368, -110.8), span(139.6, 368, -133.4, 158.8, 373.2, -114.2), span(137.2, 373.2, -135.8, 161.2, A.neck, -111.8), span(134, 406, -139, 164.4, A.top, -108.6),
   span(LOBBY.back, RAFT, -161.6, 157.8, A.sill, -145.4), ...B.bodies.map(([x, deep, wide, y0, y1]) => span(x - deep, y0, B.z - wide, x + deep, y1, B.z + wide)),
@@ -63,5 +65,5 @@ export const shapes: Shapes = () => {
   const { b, wet } = drawn(), own = solidsOf(), shade = [...own.filter((q) => q.hx * q.hz > .2 && q.y < A.ball), ...BODY];
   const way = [ROAD.from + .5, -222, -213, -204, -195, -186, -177, -168, -157, -145, -137, -129, -121, -113, -105, ROAD.to - .5].map((z) => ({ at: [(edge(z) + east(z)) / 2 + .7, Y, z] as const, free: 4 })), open = [139, 143, 147.2, 151, 154].map((x) => ({ at: [x, Y, -106.6] as const, free: 4 })), back = [LANE.x0 + .6, 145, 154, LIFT.x - .4].map((x) => ({ at: [x, ROCK, (LANE.z0 + LANE.z1) / 2] as const, free: 2.2 }));
   const lens = [way, open, back].flatMap((w) => overWay([b.walls, b.awnings], shade, w));
-  return { look: { shapes: { 'four-towers': b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, rock: b.rock, wet, lens }, lamps: b.walls.lamps, prints: [], solids: shade, ground: { solids: own.map(stops) } };
+  return { look: { shapes: { 'four-towers': b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, rock: b.rock, wet, lens }, lamps: b.walls.lamps, prints: [], solids: shade, ground: { solids: [...own, ...UNSEEN].map(stops) } };
 };
