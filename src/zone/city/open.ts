@@ -59,7 +59,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
     draw(dt) { dress.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? MARKS[at].at; day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); screen.pictures++; },
     stop() { dress.dispose(); day.dispose(); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
   };
-  const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks: MARKS, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
+  const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks: MARKS, states: { show: (name, how) => dress.show(name, how) }, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
   await ground.round(MARKS[at].at); took('round');
   dress.settled(); game = await OneGame.over('city', screen, view, parts, { place: ground.place, nav: ground.nav, ready: (p) => ground.ready(p), tick: (h) => { const back = edge.tick(h, M.tick); if (back) game?.put(back); return ground.tick(h); } }, host.drift, host.input, host.told, at); took('hero');
   cityIs(ground, (p) => dress.zoneAt(p), (p) => dress.round(p)); Object.assign(window, { __city: { ground, day, built, dress, took: TOOK } });

@@ -33,7 +33,7 @@ export default {
     const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) if (away(game.hero.pos, coming[i]!.c.box) < NEAR) { const [{ c, get }] = coming.splice(i, 1) as [(typeof coming)[number]]; void get().then((p) => live(p, c.id)).catch((e: unknown) => { console.warn(`nobody lives in ${c.id}:`, e); }); } };
     /** by the hour, and never before his eyes */
     const isHere = (p: Live, h: Own): boolean => {
-      const { id } = p.who, now = here.get(id), due = !h.hours || clock.between(h.hours[0], h.hours[1]); if (now === undefined) { here.set(id, due); return due; }
+      const { id } = p.who, now = here.get(id), due = (!h.hours || clock.between(h.hours[0], h.hours[1])) && (!h.beaten || o.visit.city.campBack(...h.beaten) > 0); if (now === undefined) { here.set(id, due); return due; }
       if (now !== due && (p.far > FAR || !o.fight.seesAt(p.pos))) { here.set(id, due); return due; } return now;
     };
     const feel = (from: Vec, x: number, z: number): number | null => {

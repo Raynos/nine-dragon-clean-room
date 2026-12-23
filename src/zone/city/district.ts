@@ -46,6 +46,7 @@ export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | '
   /** `lens`: what only the lens keeps out of, or it stands inside awnings and roofs. streetLook puts it there; a street drawn otherwise asks overWay (src/look/street/over-way.ts) */ look?: PlaceParts['look'] & { lens?: readonly Veil[] };
   /** where its zero lies in the city; left out: 0, 0, 0 */ at?: Vec;
   /** solid things of its own, such as stalls */ ground?: Pick<PlaceParts['ground'], 'solids'>;
+  /** Something of it shall look another way (`game.show`): false if it has nothing of that name */ shows?(name: string, how: string): boolean;
   /** once a picture, while he is near */ draw?(dt: number, eye: THREE.Vector3): void;
   /** Its camps, jobs, rares, finds and spots, in the city's metres, with the same `id` as where it is a free place of its own: then it is
    *  the same place in his save. It plays while he is in the district's box (Open.enters) */

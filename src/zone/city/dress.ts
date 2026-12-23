@@ -93,6 +93,8 @@ export class Dress {
     q.awake = on; lives.sleeps(!on); const all = this.city.game()?.extras; if (on) all?.add(lives); else all?.delete(lives);
   }
   private readonly stale = new Stale();
+  /** Whichever district near by has something of that name lets it look so (`game.show`) */
+  show(name: string, how: string): boolean { let any = false; for (const q of this.all.values()) if (typeof q !== 'string' && q.looks.shows?.(name, how)) any = true; return any; }
   /** The ground of the district he is in */
   zoneAt(p: Vec): Ground | null {
     const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string' && !!q.looks.zone), on = whose(p, this.zone, all.map((q) => q.card));
