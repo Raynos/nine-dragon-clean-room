@@ -24,7 +24,7 @@ function tied(W: Wardrobe): void {
     // (across the back it lies on the cloth from under this arm to the top of the other shoulder)
     for (let i = 1; i <= 8; i++) { const t = i / 8; pts.push(at(lerp(pit + 0.01 * s, top, t), sd * lerp(X * 1.05, -X, t), true, 0.011 + (sd > 0 ? 0.006 * Math.exp(-(((t - 0.5) / 0.14) ** 2)) : 0))); }
     const end = pts[pts.length - 1].clone(), over = at(top, -sd * X, false); pts.push(end.lerp(over, 0.5).add(new Vector3(0, 0.008 * s, 0)), over);
-    cord(g, new CatmullRomCurve3(pts, false, 'centripetal').getSpacedPoints(30), 0.0062 * s, MAT.wool, HEMP, skin, 5);
+    cord(g, new CatmullRomCurve3(pts, false, 'centripetal').getSpacedPoints(24), 0.0062 * s, MAT.wool, HEMP, skin, 4);
   }
 }
 
