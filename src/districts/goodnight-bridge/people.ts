@@ -23,14 +23,15 @@ export const people: People = {
     one('hens', -88.9, -8.1, WEST, 'over', { voice: 'granny' }), one('pump', -82.75, -4.3, EAST, 'over', { voice: 'tiles' }), one('yard-rail', -83.4, -9.1, WARD, 'rail', { voice: 'porter' }), one('home-1', -78.4, 2.3, 70, 'tells', { voice: 'bun' }), one('home-2', -77.2, 1.9, -110, 'hears', { voice: 'shop' }),
   ],
   // those who have time: before the stalls on both sides, and up and down the hall as far as the furniture. Nobody in the gang's end
-  crowd: { most: 16, places: [
-    { does: 'stands', along: way([-31, -2.2], [-17, -2.2]), facing: WARD * RAD, many: 4 }, { does: 'stands', along: way([-25, 2.4], [-11, 2.4]), facing: SQUARE * RAD, many: 3 },
+  crowd: { most: 20, places: [
+    { does: 'stands', along: way([-36.5, -7.4], [-36.5, -5.2]), facing: EAST * RAD, many: 2 }, { does: 'walks', along: way([-47, 2.6], [-38, 2.2], [-32, 1.4]), many: 2 },
+    { does: 'stands', along: way([-31, -2.2], [-17, -2.2]), facing: WARD * RAD, many: 4 }, { does: 'stands', along: way([-25, 2.4], [-13.5, 2.4]), facing: SQUARE * RAD, many: 3 },
     { does: 'walks', along: way([-32, -.7], [-18, -.6], [-2, -.7], [9, -.6]), many: 4 }, { does: 'walks', along: way([-64, .8], [-54, 1], [-46, 1.6]), many: 2 }, { does: 'stands', along: way([-3.4, 8.9], [-1.6, 8.9]), facing: SQUARE * RAD, many: 2 },
   ] },
   rounds: [
     { id: 'prop-hand', along: way([-46, 1.8], [-40, 2.2], [-33, .6], [-24, .6], [-14, 1.1], [-3, .9], [8, 1]), carries: 'crate', pace: 1.05, voice: 'porter', stops: [{ at: 0, secs: 7 }, { at: 6, secs: 9 }] },
     { id: 'water', along: way([10, -1.2], [-2, -1], [-14, -1.1], [-26, -1.2], [-33, 1], [-40.5, 1.9], [-47, .6], [-58, -.8]), carries: 'pole', pace: 1.1, voice: 'skewer', stops: [{ at: 0, secs: 8 }, { at: 7, secs: 8 }] },
-    { id: 'stroller', along: way([-52, .8], [-46, 1.9], [-40, 1.9], [-35, 1.6], [-32.6, 1], [-28, .9], [-22, 1.8], [-9, 1.9]), pace: .8, voice: 'bun', stops: [{ at: 1, secs: 9 }, { at: 7, secs: 12 }] },
+    { id: 'stroller', along: way([-52, .8], [-46, 1.9], [-40, 1.9], [-35, 1.6], [-32.6, 1], [-28, .9], [-22, 1.8], [-14, 1.5]), pace: .8, voice: 'bun', stops: [{ at: 1, secs: 9 }, { at: 7, secs: 12 }] },
     { id: 'home-walk', along: way([-97, 1], [-88, .7], [-79, -.6], [-69, .5]), pace: .85, voice: 'granny', stops: [{ at: 0, secs: 10 }, { at: 3, secs: 8 }] },
   ],
 };

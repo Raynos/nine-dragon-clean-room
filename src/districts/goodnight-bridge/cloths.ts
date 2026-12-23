@@ -1,0 +1,47 @@
+// What is painted on Goodnight Bridge: the show's old stage cloth, cut up and nailed on the flats round the studio's stair, on the low home's end wall and
+// on the flats that shut the hall in the east; and Tsui's plan for the next fight in chalk, on a board where one arrives. Both are on one sheet (painted.webp):
+// one texture, one mesh, one draw. The canvas and the laths behind them are in stair.ts, `flat`.
+// painted.webp: the cloth on the left, 1536 x 1024, the chalk from 1536 on, 512 x 896. Both made on 22 December 2026 with GPT Astra 6.3 from words alone.
+import * as THREE from 'three/webgpu';
+import type { Block } from '../../look/kit/block';
+import { p } from '../../look/things/make';
+import { EASTERN } from './edges';
+import sheetUrl from './painted.webp?url';
+import { DECK, HOMES, MID, STAIR } from './where';
+
+/** `at` is the left foot as one looks at it, `cut` the part of the sheet: from x to x, and down to y (points; from the top) */
+export interface Picture { at: readonly [number, number, number]; turn: number; wide: number; high: number; cut: readonly [x0: number, x1: number, y1: number] }
+const SHEET = [2048, 1024] as const, OFF = .012;
+export const PLAN_BOARD = { x: -44.7, q: -5.1, turn: -55, wide: .92, high: 1.61, foot: .42 } as const;
+const spin = (turn: number): readonly [number, number] => [Math.cos(turn * Math.PI / 180), Math.sin(turn * Math.PI / 180)];
+export function pictures(): Picture[] {
+  const { x0, x1, z0, z1, top } = STAIR, high = top - DECK, half = (x1 - x0) / 2, side = Math.round(half / high * 1024), { x1: end, from, to } = HOMES[0]!, wall = to - from - .25, over = Math.round(wall / 4.9 * 1024), at = 130, B = PLAN_BOARD, [c, s] = spin(B.turn);
+  return [
+    { at: [x0, DECK, z0], turn: -90, wide: z1 - z0, high, cut: [at, at + Math.round((z1 - z0) / high * 1024), 1024] },
+    { at: [x0, DECK, z1], turn: 0, wide: half - .02, high, cut: [0, side, 1024] }, { at: [x0 + half + .02, DECK, z1], turn: 0, wide: half - .02, high, cut: [1536 - side, 1536, 1024] },
+    { at: [x1, DECK, z0], turn: 180, wide: half - .02, high, cut: [1536 - side, 1536, 1024] }, { at: [x1 - half - .02, DECK, z0], turn: 180, wide: half - .02, high, cut: [360, 360 + side, 1024] },
+    { at: [end + .1, DECK + .55, MID + to - .1], turn: 90, wide: wall / 2 - .02, high: 4.9, cut: [at, at + over / 2, 1024] }, { at: [end + .1, DECK + .55, MID + to - .1 - wall / 2 - .02], turn: 90, wide: wall / 2 - .02, high: 4.9, cut: [at + over / 2, at + over, 1024] },
+    ...EASTERN.map(({ x, q0, q1, high: h }, i): Picture => ({ at: [x, DECK, MID + q0], turn: -90, wide: q1 - q0, high: h, cut: ([[1230, 1536, 1024], [0, 512, 1024], [512, 1024, 1024], [1024, 1536, 1024], [0, 306, 1024]] as const)[i]! })),
+    { at: [B.x - c * B.wide / 2, DECK + B.foot, MID + B.q + s * B.wide / 2], turn: B.turn, wide: B.wide, high: B.high, cut: [1536, 2048, 896] },
+  ];
+}
+export function painted(list: readonly Picture[] = pictures()): THREE.BufferGeometry {
+  const pos: number[] = [], nor: number[] = [], uv: number[] = [], index: number[] = [];
+  for (const { at, turn, wide, high, cut: [u0, u1, v1] } of list) { const [c, s] = spin(turn), k = pos.length / 3, z = .05 + OFF; for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 1]] as const) { pos.push(at[0] + c * a * wide + s * z, at[1] + b * high, at[2] - s * a * wide + c * z); nor.push(s, 0, c); uv.push((u0 + 1.5 + a * (u1 - u0 - 3)) / SHEET[0], 1 - (v1 - 1.5 - b * (v1 - 3)) / SHEET[1]); } index.push(k, k + 1, k + 2, k, k + 2, k + 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(index); return g;
+}
+export async function cloths(): Promise<THREE.Object3D[]> {
+  if (typeof document === 'undefined') return [];
+  const map = await new THREE.TextureLoader().loadAsync(sheetUrl); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+  const paint = new THREE.MeshStandardNodeMaterial({ map, metalness: 0, roughness: .93 }); paint.name = 'painted cloths'; const mesh = new THREE.Mesh(painted(), paint); mesh.name = 'painted cloths'; mesh.receiveShadow = true; return [mesh];
+}
+/** the frame and the feet of the board with the plan */
+export function planBoard(b: Block): void {
+  const { x, q, turn, wide, high, foot } = PLAN_BOARD, w = wide / 2, wood = p('wood-planks', [1.05, .62, .32], { grime: .45, wet: .15 }); b.at([x, DECK, MID + q], turn, () => {
+    const s = b.walls; s.box([-w, foot, .02], [w, foot + high, .05], p('wood-dark', [.7, .7, .75]), { bevel: .004 });
+    for (const [a, c, d, e] of [[-w - .06, foot - .06, -w, foot + high + .06], [w, foot - .06, w + .06, foot + high + .06], [-w, foot - .06, w, foot], [-w, foot + high, w, foot + high + .06]] as const) s.box([a, c, 0], [d, e, .085], wood, { bevel: .008 });
+    for (const k of [-1, 1]) { s.tube([[k * (w + .03), foot + high * .8, .02], [k * (w + .05), 0, .3]], .024, wood, 6, true); s.tube([[k * (w + .03), foot + high * .8, .02], [k * (w - .05), 0, -.42]], .024, wood, 6, true); }
+    s.box([-w, foot - .09, .05], [w, foot - .05, .16], wood, { bevel: .006 }); for (let i = 0; i < 3; i++) s.box([-.3 + i * .17, foot - .05, .09], [-.22 + i * .17, foot - .03, .11], p('plain', i === 1 ? [.6, .12, .1] : [.7, .7, .68]));
+  });
+}
+export const planStop = (): { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }[] => [{ x: PLAN_BOARD.x, y: DECK + 1, z: MID + PLAN_BOARD.q, hx: PLAN_BOARD.wide / 2 + .06, hy: 1, hz: .16, yaw: PLAN_BOARD.turn * Math.PI / 180 }];

@@ -25,8 +25,9 @@ export function edges(): Edge[] {
 }
 /** where the flats stand, off the middle line: between the last frame's fins, and on the walks outside them */
 const FLATS = [[-9.75, -8.2], [-3.86, -1.3], [-1.26, 1.28], [1.32, 3.86], [8.2, 9.75]] as const, X = FRAMES.at(-1)! - .1, TALL = FIN.beam - DECK - .06;
+export const EASTERN = FLATS.map(([q0, q1], i) => ({ x: X - (i % 2) * .07, q0, q1, high: TALL }));
 export function flatsAway(b: Block): void {
-  FLATS.forEach(([q0, q1], i) => { b.at([X - (i % 2) * .07, DECK, MID + q0], -90, () => { flat(b.walls, 0, q1 - q0, TALL - (i % 3) * .11, 60 + i * 5); }); });
+  EASTERN.forEach(({ x, q0, q1, high }, i) => { b.at([x, DECK, MID + q0], -90, () => { flat(b.walls, 0, q1 - q0, high, 60 + i * 5); }); });
   // a rail across them, so that the wind does not take them, and a work lamp on it
   b.walls.box([X - .22, DECK + 2.62, MID - 3.88], [X - .15, DECK + 2.76, MID + 3.88], p('wood-planks', [1.1, .8, .5], { grime: .6 }), { bevel: .01 });
   b.walls.box([X - .5, DECK + 4.5, MID - .16], [X - .24, DECK + 4.68, MID + .16], plain([1, .76, .42], { glow: .85 }), { bevel: .05 }); b.walls.lamp({ at: [X - .8, DECK + 4.3, MID], colour: [1, .74, .44], power: 80, reach: 10, kind: 'lamp' });
