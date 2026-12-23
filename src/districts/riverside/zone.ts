@@ -7,6 +7,7 @@ import type { Camp, Ground } from '../../zone/grounds';
 import { card } from './card';
 import { finds } from './finds';
 import { people } from './people';
+import { GAME } from './trade';
 import { STREET, by, over } from './where';
 
 const DEBTS = 'riverside.collectors', HOOKS = 'riverside.hook-men', Y = STREET + 0.05;
@@ -19,7 +20,7 @@ const camp = (id: string, name: string, [z, out]: Mid, round: number, more: Pick
 const from = (den: string) => (f: Foe): boolean => f.den === den, at = ([z, out]: Mid) => by(z, out, Y);
 
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [7, 9], rares: [], finds, people, keepers: ['tea'], quiet: [card.spots.stop!.at, card.spots.tea!.at],
+  id: card.id, name: card.name, levels: [7, 9], rares: [], finds, people, keepers: ['tea'], quiet: [card.spots.stop!.at, card.spots.tea!.at, card.spots.trader!.at, GAME.spot.at], tables: [GAME],
   camps: [
     camp(DEBTS, 'Collectors', debts, 5, { level: 8, respawn: 75, bands: [[d('spear', -1.4, -0.4), d('dashsword', 0.9, 1.2), d('dashsword', 1.2, -1.4)], [d('spear', -0.6, 1.3), d('spear', 0.4, -1.8), d('dashsword', 1.8, 0.2)]] }),
     camp(HOOKS, 'Hook men', hooks, 4.6, { level: 9, respawn: 75, bands: [[h('hookman', -0.8, 0.4), h('docker', 1, -1.3), h('docker', 1.3, 1.3)], [h('hookman', -0.6, -1), h('hookman', 0.9, 1.2), h('docker', 1.7, -0.4)]] }),

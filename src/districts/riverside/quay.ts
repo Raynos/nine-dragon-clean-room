@@ -17,13 +17,14 @@ export const PLAN: StreetPlan = {
   id: 'riverside-quay', seed: 1009, bare: true, way: [SOUTH - 1.5, -82, -88.5, -95, -105, -113.4, NORTH + 1].map(line), yard: 14,
   fronts: HOUSES.map(([a, b, sells], i): Front => ({ id: `quay ${i}`, left: arcade(a, SHOPS), right: arcade(b, SHOPS), foot: [STREET, STREET], top: STREET + 5.1, deep: 5.8, doors: [], lid: false, corner: true, sells })),
 };
-const SLABS: Paint = { scan: 'paving-granite', tint: [0.62, 0.6, 0.56], wet: 0.8, grime: 0.6 };
-/** from the shops to the bank, in stones 2 m wide, each a little other than the next: a hair over the bare ground */
+const SLABS: Paint = { scan: 'paving-granite', tint: [1.85, 1.36, 0.98], wet: 0.8, grime: 0.6 }, JOINT: Paint = { scan: 'plain', tint: [0.012, 0.01, 0.009], wet: 0.5 };
+/** from the shops to the bank, in worn brown stones of 0.9 by 0.7 m, each a little other than the next, over the dark earth of their joints: a hair over the bare ground */
 export function paving(wet: Shape): void {
-  const r = dice(17), step = 2, n = Math.round((SOUTH - NORTH + 4) / step), rows = 11, y = STREET + WALK;
+  const r = dice(17), step = 0.9, n = Math.round((SOUTH - NORTH + 4) / step), rows = 20, y = STREET + WALK, gap = 0.006;
   for (let i = 0; i < n; i++) for (let k = 0; k < rows; k++) {
-    const at = (z: number, u: number): V3 => { const [x, q] = arcade(z, SHOPS + 0.1), b = by(z, BANK + 0.1); return [x + (b.x - x) * u, y, q + (b.z - q) * u]; }, a = NORTH - 2 + i * step, u = k / rows, v = (k + 1) / rows, t = 0.8 + r() * 0.36, far = k > 7;
-    wet.quad(at(a, u), at(a + step, u), at(a + step, v), at(a, v), { ...SLABS, tint: [0.62 * t, 0.6 * t, (far ? 0.52 : 0.56) * t], wet: far ? 0.75 : 0.35 + r() * 0.3, grime: 0.45 + r() * 0.4 }, { u0: a, v0: u * 14 });
+    const at = (z: number, u: number): V3 => { const [x, q] = arcade(z, SHOPS + 0.1), b = by(z, BANK + 0.1); return [x + (b.x - x) * u, y, q + (b.z - q) * u]; }, row = NORTH - 2 + (i + (k % 2) * 0.5) * step, a = row + gap * (0.6 + r()), e = row + step - gap * (0.6 + r()), u = k / rows + 0.0009, v = (k + 1) / rows - 0.0009, t = 0.72 + r() * 0.5, far = k > 14, warm = 0.92 + r() * 0.16;
+    if (!k && i % 4 === 0) { const b = Math.min(row + step * 4, SOUTH + 2.4), low = (p: V3): V3 => [p[0], p[1] - 0.012, p[2]]; wet.quad(low(at(row, 0)), low(at(b, 0)), low(at(b, 1)), low(at(row, 1)), JOINT); }
+    wet.quad(at(a, u), at(e, u), at(e, v), at(a, v), { ...SLABS, tint: [Math.min(2, 1.85 * t * warm), 1.36 * t, 0.98 * t], wet: (far ? 0.3 : 0.1) + r() * 0.16, grime: 0.4 + r() * 0.4 }, { u0: a + r() * 3, v0: u * 14 });
   }
 }
 const IRON: Paint = { scan: 'metal-flaking', tint: [0.42, 0.4, 0.38], grime: 0.8, wet: 0.5 }, ROPE: Paint = { scan: 'plain', tint: [0.2, 0.15, 0.09], wet: 0.1 }, NET: Paint = { scan: 'plain', tint: [0.1, 0.16, 0.13], wet: 0.4 };

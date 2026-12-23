@@ -21,6 +21,8 @@ export const HOUSE = { x0: -67.2, x1: -59.4, z0: -121.7, z1: -114.3 } as const;
 
 /** where tea is made and sold: ten metres from either gang, so that nobody follows him to it (zone.ts, `quiet`) */
 export const TEA = { z: -94.9, out: 19.2 } as const;
+/** the counter of whoever sells what the river leaves (trade.ts) */
+export const TRADER = { z: -75.3, out: 18.7 } as const;
 
 /** a point of the river at `z`, and the way to its west bank there */
 export function river(z: number): { x: number; z: number; wx: number; wz: number } {

@@ -27,9 +27,11 @@ export function riverSheet(lamps: readonly Lamp[], phone: boolean): River {
   // (streaks that run with the stream; at the bank and over the bar's outer edge they thicken to foam)
   const streak: N = sin(s.y.mul(4.1).add(sin(s.x.mul(0.35).sub(t.mul(0.5))).mul(1.4))).mul(sin(s.x.mul(1.3).sub(t.mul(2.1)).add(s.y.mul(2.2)))).mul(0.5).add(0.5), edge: N = smoothstep(BANK - 1.6, BANK - 0.2, s.y.abs()), shoal: N = smoothstep(1.6, 0, s.y.sub(1.4).abs()).mul(float(1).sub(high.clamp(0, 1))), foam: N = pow(streak, 5).mul(edge.max(shoal).mul(0.6).add(0.05));
   const flat: N = pow(float(1).sub(normalize(off).y.clamp(0, 1)), 3); m.normalNode = normalize(transformNormalToView(up));
-  m.colorNode = mix(mix(vec3(0.01, 0.02, 0.02), vec3(0.022, 0.03, 0.03), flat), vec3(0.5, 0.52, 0.5), foam); m.roughnessNode = mix(float(0.14), float(0.7), foam);
+  m.colorNode = mix(mix(vec3(0.007, 0.011, 0.011), vec3(0.014, 0.017, 0.018), flat), vec3(0.5, 0.52, 0.5), foam); m.roughnessNode = mix(float(0.14), float(0.7), foam);
   // (the lamps on the bank lie in it as long broken bars: src/look/water.ts, by the swell as it leans in the world)
-  const lying = lampsIn(lamps, { phone, many: phone ? 14 : 44 }); m.emissiveNode = lying.light(vec2(up.x.div(up.y), up.z.div(up.y)).mul(0.8)).add(vec3(0.005, 0.009, 0.012).mul(flat)).mul(float(1).sub(foam));
+  const lying = lampsIn(lamps, { phone, many: phone ? 14 : 44, big: 0.42 }),
+    // (small waves break every bar into thin strokes that wander: whole, they ran together into one bright band)
+    stroke: N = sin(s.y.mul(11).add(sin(s.x.mul(0.9).add(t.mul(0.35))).mul(2.2)).sub(t.mul(0.9))).add(sin(s.x.mul(5.3).sub(t.mul(1.1)).add(s.y.mul(3.1))).mul(0.55)), broken: N = mix(float(0.55), smoothstep(-0.1, 0.75, stroke).mul(1.05).add(0.04), smoothstep(60, 14, off.length())); m.emissiveNode = lying.light(vec2(up.x.div(up.y), up.z.div(up.y)).mul(0.95)).mul(broken).add(vec3(0.005, 0.009, 0.012).mul(flat)).mul(float(1).sub(foam));
   const mesh = new THREE.Mesh(g, m); mesh.name = 'river'; mesh.onBeforeRender = lying.follow; mesh.receiveShadow = true; mesh.position.y = LOW; mesh.frustumCulled = false;
   return { mesh, set(y) { mesh.position.y = y; high.value = y - LOW; }, end() { g.dispose(); m.dispose(); } };
 }

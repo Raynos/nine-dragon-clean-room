@@ -31,7 +31,7 @@ function crate(s: Shape, seed: number): void {
   for (const x of [-w + 0.03, w - 0.03]) for (const z of [-d + 0.03, d - 0.03]) s.box([x - 0.02, 0, z - 0.02], [x + 0.02, 0.25, z + 0.02], SLAT); bed(s, 2 * w - 0.03, 2 * d - 0.03, 0.19, 8, 1, seed);
 }
 /** along the quay, m from the river's middle, turned by, and which it is */
-const LIES = [['table', -95.55, 12.75, 0], ['crate', -93.9, 12.1, 8], ['crate', -92.75, 12.75, -14], /* before the first stall, for whoever comes from the stop */ ['crate', -76.6, 13.3, 24]] as const, TOP = 0.74;
+const LIES = [['table', -95.55, 12.75, 0], ['crate', -92.95, 13.3, -14], /* before the first stall, for whoever comes from the stop */ ['crate', -76.6, 13.3, 24]] as const, TOP = 0.74;
 /** they lean towards the houses, for whoever comes from there */
 const LEAN = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.2);
 export function caught(s: Shape): void {

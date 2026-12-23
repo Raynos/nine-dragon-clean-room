@@ -2,7 +2,7 @@
 // phone, or where the picture gets slow, the end of each list is left out.
 import type { Does, Goes, People, Stands } from '../../zone/people';
 import type { Dye } from '../../town/clothes';
-import { BANK, SHOPS, STREET, arcade, by, over } from './where';
+import { BANK, SHOPS, STREET, TRADER, arcade, by, over } from './where';
 import { STALLS } from './quay';
 
 const RAD = Math.PI / 180, Y = STREET + 0.03, RIVER = 0, SOUTHWARD = -90, HOUSES = 180, NORTHWARD = 90;
@@ -18,6 +18,8 @@ const arc = (q: number) => (z: number) => { const [x, w] = arcade(z, q); return 
 export const people: People = {
   stands: [
     ...STALLS.flatMap(([z, out], i) => [open(`stall-${i}`, z + 0.2, out + 0.42, RIVER, WORK[i % WORK.length], 'vendor'), open(`stall-${i}-buys`, z - 0.4, out - 1.75, HOUSES, i % 2 ? 'over' : 'haggles', 'customer')]),
+    // he sells what the river leaves
+    open('trader-keeper', TRADER.z, TRADER.out + 0.75, RIVER, 'sell', 'vendor', { voice: 'shop', dye: coat(0.07, 0.12, 0.14) }),
     // the crane, and whoever waits for what hangs on it
     open('crane', -98.6, BANK + 1.9, NORTHWARD, 'up', 'vendor'), open('waits-1', -104.9, BANK + 1.3, RIVER, 'tells', 'watcher'), open('waits-2', -105.9, BANK + 1.4, SOUTHWARD, 'hears', 'watcher'),
     // by their bags: they do not know for what day

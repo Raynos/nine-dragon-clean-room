@@ -6,11 +6,11 @@ import { Green } from '../../look/green/green';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { BANK, STREET, TEA, by, over } from './where';
 
-const RAD = 180 / Math.PI, Z = -99, FLOOR = STREET + 0.95, AT: V3 = [-39.7, FLOOR - FERRY_FLOOR, Z], TURN = over(Z) * RAD + 180, FISH: V3 = [4.42, FERRY_FLOOR + 1.9, FERRY_FRONT + 0.06];
+const RAD = 180 / Math.PI, Z = -99, FLOOR = STREET + 0.95, AT: V3 = [-39.7, FLOOR - FERRY_FLOOR, Z], TURN = over(Z) * RAD + 180, FISH: V3 = [8.7, FERRY_FLOOR + 3.95, 0.5];
 /** out of the house's own frame */
 const on = ([x, y, z]: V3): V3 => { const a = TURN / RAD, c = Math.cos(a), s = Math.sin(a); return [AT[0] + x * c + z * s, AT[1] + y, AT[2] - x * s + z * c]; };
 type Put = readonly [name: FerryName, z: number, out: number, turn: number];
-const QUAY: readonly Put[] = [['rope-coil', -94.6, BANK + 1.3, 20], ['rope-thrown', -108.4, BANK + 1.5, 70], ['rope-coil', -81.7, BANK + 1.4, 200], ['fish-cart', -88, 19.3, 8], ['fish-rack', -76.4, 10.4, 80], ['tea-corner', TEA.z, TEA.out, 0], ['water-jars', -91.4, 19.4, 10], ['river-shrine', -114.4, BANK + 1, 180]];
+const QUAY: readonly Put[] = [['rope-coil', -93.9, BANK + 1.35, 20], ['rope-thrown', -108.4, BANK + 1.5, 70], ['rope-coil', -81.7, BANK + 1.4, 200], ['fish-cart', -88, 19.3, 8], ['fish-rack', -76.4, 10.4, 80], ['tea-corner', TEA.z, TEA.out, 0], ['water-jars', -91.4, 19.4, 10], ['river-shrine', -114.4, BANK + 1, 180]];
 export async function ferry(): Promise<THREE.Object3D[]> {
   if (typeof document === 'undefined') return []; const set = await openFerry(), g = new Green(); g.at(AT, TURN, () => set.put(g, 'ferry-house', { near: 2, dirt: 0.3 })); for (const part of ['fish-bracket', 'fish-glass', 'fish-scales'] as const) g.at(on(FISH), TURN, () => set.put(g, part, { near: 2, dirt: 0.3 }));
   for (const [name, z, out, turn] of QUAY) { const p = by(z, out); g.at([p.x, STREET + 0.03, p.z], over(z) * RAD + turn, () => set.put(g, name, { dirt: 0.3 })); } return [set.mesh(g)];
@@ -25,10 +25,12 @@ export function farBank(s: Shape): void {
       s.quad([x0 - 0.15, F + high - 0.35, z + 0.8], [x1 + 0.15, F + high - 0.35, z + 0.8], [x1 + 0.15, F + high + 0.25, -0.6], [x0 - 0.15, F + high + 0.25, -0.6], { scan: 'roof-tin', tint: [0.8, 0.62, 0.52], grime: 0.8, wet: 1 }); s.quad([x1 + 0.15, F + high - 0.37, z + 0.8], [x0 - 0.15, F + high - 0.37, z + 0.8], [x0 - 0.15, F + high + 0.23, -0.6], [x1 + 0.15, F + high + 0.23, -0.6], { scan: 'roof-tin', tint: [0.4, 0.3, 0.26], grime: 0.8 });
       const m = (x0 + x1) / 2, w = lit ? { scan: 'plain', tint: [1, 0.56, 0.22] as const, glow: 0.2 } : { scan: 'plain', tint: [0.03, 0.05, 0.06] as const }; s.box([m - 0.62, F + 1.05, z], [m + 0.62, F + 2.15, z + 0.05], { scan: 'wood-dark', grime: 0.4 }, { bevel: 0.01 }); for (const k of [-1, 1]) s.box([m + k * 0.3 - 0.25, F + 1.13, z + 0.04], [m + k * 0.3 + 0.25, F + 2.07, z + 0.056], w); }
     // (old bricks are nearly black: they want more light than plaster)
-    for (const x of [-3, 1.6]) s.lamp({ at: [x, FERRY_FLOOR + 3.1, FERRY_FRONT + 2.1], colour: [1, 0.66, 0.38], power: 70, reach: 9, kind: 'lamp' }); s.lamp({ at: [FISH[0] - 0.4, FISH[1] + 1.3, FERRY_FRONT + 1.3], colour: [1, 0.1, 0.3], power: 170, reach: 8, kind: 'lamp' }); });
+    for (const x of [-3, 1.6]) s.lamp({ at: [x, FERRY_FLOOR + 3.1, FERRY_FRONT + 2.1], colour: [1, 0.66, 0.38], power: 70, reach: 9, kind: 'lamp' }); // (the fish stands on the right shed's roof, on two pipes)
+    for (const k of [-0.3, 0.3]) s.tube([[FISH[0] + k, FERRY_FLOOR + 3.4, 0.42], [FISH[0] + k, FISH[1] + 2.2, 0.42]], 0.035, { scan: 'metal-flaking', grime: 0.7 }, 6);
+    s.lamp({ at: [FISH[0] - 0.4, FISH[1] + 1.1, 1.9], colour: [1, 0.1, 0.3], power: 170, reach: 8, kind: 'lamp' }); });
 }
 /** what of it lies in the water */
-export const FAR: readonly { at: V3; hue: V3 }[] = [{ at: on([FISH[0], FISH[1] + 1.3, FERRY_FRONT + 0.3]), hue: [3, 0.26, 0.7] }, { at: on([1.6, FERRY_FLOOR + 1.6, FERRY_FRONT + 0.3]), hue: [1.2, 0.7, 0.26] }, { at: on([-1.4, FERRY_FLOOR + 1.6, FERRY_FRONT + 0.3]), hue: [1, 0.6, 0.28] },
+export const FAR: readonly { at: V3; hue: V3 }[] = [{ at: on([FISH[0], FISH[1] + 1.3, 0.8]), hue: [3, 0.26, 0.7] }, { at: on([1.6, FERRY_FLOOR + 1.6, FERRY_FRONT + 0.3]), hue: [1.2, 0.7, 0.26] }, { at: on([-1.4, FERRY_FLOOR + 1.6, FERRY_FRONT + 0.3]), hue: [1, 0.6, 0.28] },
   // (windows and doors along the far bank, low over the water: their true pictures would lie under the quay's edge)
   ...([[-79, 0], [-85, 1], [-106, 0], [-119, 1]] as const).map(([z, rose]): { at: V3; hue: V3 } => { const p = by(z, -BANK); return { at: [p.x, STREET + 0.5, p.z], hue: rose ? [1, 0.14, 0.3] : [1, 0.55, 0.2] }; }), ...[-3.4, 1.6].map((x, i): { at: V3; hue: V3 } => { const p = on([x, 0, FERRY_FRONT]); return { at: [p[0], STREET + 0.5, p[2]], hue: i ? [1, 0.58, 0.22] : [0.5, 0.75, 1] }; })];
 /** what of it stands in his way */
