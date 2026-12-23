@@ -32,7 +32,8 @@ import { scanMaterial, weather, type Weather } from '../../look/scans/material';
 import type { District } from '../../look/light/power';
 import { circuitAt, slot, streetsOf } from './streets';
 import { candleLamps, candles, type Candles } from '../../look/things/candles';
-import { CARDS, FAR, NEAR, FIRST, away, codeOf, forgetsLook, inside, looksNow, looksOf, seen, spread, whose, type Asked, type Card, type Looks, type Way } from './district';
+import { Beside } from './beside';
+import { CARDS, FAR, FENCE, NEAR, FIRST, away, codeOf, forgetsLook, inside, looksNow, looksOf, seen, spread, whose, type Asked, type Card, type Looks, type Way } from './district';
 import { gatesOf } from './gates';
 import { TILE, cutIn, drawnNow, forgetsShapes, hasShapes, shapesOf } from './shapes';
 import { forgets, undresses } from './forgets';
@@ -130,7 +131,9 @@ export class Dress {
     const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string' && !!q.looks.zone), on = whose(p, this.zone, all.map((q) => q.card));
     this.zone = on?.id ?? null; return all.find((q) => q.card === on)?.looks.zone ?? null;
   }
-  private zone: string | null = null;
+  private zone: string | null = null; private readonly near = new Beside();
+  /** the grounds of all that have something near him, whichever he is in */
+  besides(p: Vec): Ground[] { return this.near.at(p, [...this.all.values()].flatMap((q) => (typeof q !== 'string' && q.looks.zone ? [{ card: q.card, zone: q.looks.zone }] : [])), FENCE ? undefined : () => false); }
   /** One thing with a new material in each picture, and of the others as many as fit */
   private enters(q: In, e: Entering, all = false): void {
     if (all) e.all(); else if (!e.next(this.met)) return;

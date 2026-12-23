@@ -23,7 +23,7 @@ function looks({ game }: Zone): Playing {
 }
 
 export default {
-  id: 'clothes',
+  id: 'clothes', beside: true,
   begin(o) {
     const { visit, mmo, game } = o, on = clothesOf(visit), c = counter(o, TAILOR.id, ours(o, TAILOR.id, TAILOR)); let seen = false; dye(game.him, on.on);
     if (!c) return;

@@ -95,7 +95,7 @@ export function atEnd(c: Counter): Counter[] {
   const { end, by } = c; if (!end) return []; const x = by.x - end.x, z = by.z - end.z, l = Math.hypot(x, z) || 1, k = Math.min(1, 1.2 / l); return [{ id: c.id, at: end, reach: c.reach, by: { x: end.x + x * k, y: end.y, z: end.z + z * k }, stand: null }];
 }
 export default {
-  id: 'food',
+  id: 'food', beside: true,
   begin(o) {
     const { visit, mmo, fight, haul } = o, meal = mealOf(visit), rng = new Rng(`food/${visit.earner.person.played}`), here = STALLS.flatMap((s) => { const c = counter(o, s.id, s.keeper ?? ours(o, s.id, s.ours)); return c ? [{ s, c }] : []; }); let ate: { id: string; c: Counter } | null = null, wait = 0;
     const his = !FED.has(fight); let over = false;

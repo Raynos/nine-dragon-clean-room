@@ -16,7 +16,7 @@ const TRADES: readonly Trades[] = [
   { id: 'bench', name: 'Mender', word: 'Repairs', opens: (who, t) => smith({ ...who, word: 'Improves gear, and buys what you find' }, t, { gear: false }) },
 ];
 export default {
-  id: 'shops',
+  id: 'shops', beside: true,
   begin(o) {
     const { visit, haul, mmo } = o, here = TRADES.flatMap((k) => { const c = counter(o, k.id, ours(o, k.id, k.ours) ?? k.keeper); return c ? [{ k, c }] : []; }); if (!here.length) return;
     o.marks(here.map(({ k, c }) => ({ id: k.id, kind: 'shop', at: c.at, name: k.name })));

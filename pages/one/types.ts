@@ -104,6 +104,7 @@ export interface Free {
   /** once, before he sees it */ opens?(game: Game): Promise<void>; /** what its people say in passing: a scene of the script, `m1/street-after` */ street?: string; /** whose sounds and music it has (src/one/sound.ts), if not those of the mission it comes with. Then that mission's street lines are not said there either */ sounds?: { mission: string; place: string };
   /** beaten there: where he gets up, if not at `mark` */ rise?(at: Vec): Mark; /** where he stands when he has travelled to that spot of it (Base.goes) */ spot?(name: string): Mark | null;
   /** the big city: the ground of the district he is in, which then plays as a place of its own (Open.enters). Null: none. Asked once a tick */ where?(at: Vec): Ground | null;
+  /** and the grounds of those that have something near him, whichever he is in */ beside?(at: Vec): readonly Ground[];
 }
 /** Where a mission begins and ends in the open city. It stands in a file of its own beside the mission, `zone.ts` or `mN-zone.ts`, so that the street knows its door without loading it (missions.ts, ZONES) */
 export interface ZoneOf { /** a named spot of that place, and the word on the button */ begins: { place: string; at: string; word: string }; /** where he stands when it is over: no end screen then */ ends?: { place: string; spot: string } }

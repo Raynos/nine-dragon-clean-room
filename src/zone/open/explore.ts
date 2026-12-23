@@ -78,7 +78,7 @@ export async function makes(place: string, { views, hidden }: Finds, marks: Read
 }
 
 export default {
-  id: 'explore',
+  id: 'explore', beside: true,
   async begin(o) {
     if (!o.ground.finds) return;
     const { place, game, visit, mmo, haul } = o, marks = game.marks as Readonly<Record<string, { at: Vec; facing: number } | undefined>>;
@@ -93,11 +93,11 @@ export default {
     const tells = (): void => {
       const open = posts.filter((p) => has('view', p.v.id));
       const pins: Mark[] = [
-        ...posts.map(({ v, at }) => ({ id: `view ${v.id}`, kind: 'view' as const, at, name: v.name, done: has('view', v.id) })),
-        ...all.filter((x) => !has('find', x.h.id) && open.some((p) => near(p.at, x.at, p.v.shows))).map((x) => ({ id: `find ${x.h.id}`, kind: 'loot' as const, at: x.at, name: 'Hidden thing', over: null })),
+        ...posts.map(({ v, at }) => ({ id: `${place} view ${v.id}`, kind: 'view' as const, at, name: v.name, done: has('view', v.id) })),
+        ...all.filter((x) => !has('find', x.h.id) && open.some((p) => near(p.at, x.at, p.v.shows))).map((x) => ({ id: `${place} find ${x.h.id}`, kind: 'loot' as const, at: x.at, name: 'Hidden thing', over: null })),
       ];
-      mmo.pin('explore', pins);
-      const area = { id: place, name: o.ground.name, levels: /* (a place for itself says what he meets in it) */ o.ground.closed && o.ground.fixed ? o.ground.levels.map((l) => metAt(l, o.haul.level)) as [number, number] : o.ground.levels, found: [{ word: 'Viewpoints', ...count('view') }, { word: 'Hidden things', ...count('find') }] }; /* (in a district its name stands, not the city's) */ if (o.inside || !mmo.area || mmo.area.id === place) mmo.area = area; mmo.areas = [...mmo.areas.filter((a) => a.id !== place), area];
+      mmo.pin(`explore ${place}`, pins);
+      const area = { id: place, name: o.ground.name, levels: /* (a place for itself says what he meets in it) */ o.ground.closed && o.ground.fixed ? o.ground.levels.map((l) => metAt(l, o.haul.level)) as [number, number] : o.ground.levels, found: [{ word: 'Viewpoints', ...count('view') }, { word: 'Hidden things', ...count('find') }] }; /* (in a district its name stands, not the city's) */ if (o.inside ? !o.beside : !mmo.area || mmo.area.id === place) mmo.area = area; mmo.areas = [...mmo.areas.filter((a) => a.id !== place), area];
       lights.show((i) => (i < all.length ? !has('find', all[i]!.h.id) : !has('view', posts[i - all.length]!.v.id)));
       o.offers([
         ...all.filter((x) => !has('find', x.h.id)).map((x): Offer => ({ id: `find ${x.h.id}`, at: x.at, reach: 1.5, word: 'Open', press: () => opens(x.h, x.at) })),
@@ -115,7 +115,7 @@ export default {
         if (!keeps('view', v.id)) return; const level = haul.level, pay = { xp: errand('job', level).xp, coins: 0 }; visit.earner.take(pay); mmo.note({ type: 'found', name: v.name, word: 'Viewpoint', ...count('view') }); haul.gives(pay, v.name); tells();
       });
     };
-    tells();
-    return { tick: (dt) => laid?.tick(dt), draw: (dt) => lights.draw(dt, game.camera), end() { lights.end(); laid?.end(); bags?.removeFromParent(); bags?.geometry.dispose(); mmo.pin('explore', []); if (mmo.area?.id === place) mmo.area = null; } };
+    tells(); let next = o.beside;
+    return { /* (he has gone over the border: its name comes, or goes) */ tick(dt) { laid?.tick(dt); if (next === o.beside) return; next = o.beside; if (!next) tells(); else if (mmo.area?.id === place) mmo.area = null; }, draw: (dt) => lights.draw(dt, game.camera), end() { lights.end(); laid?.end(); bags?.removeFromParent(); bags?.geometry.dispose(); mmo.pin(`explore ${place}`, []); if (mmo.area?.id === place) mmo.area = null; } };
   },
 } satisfies Part;

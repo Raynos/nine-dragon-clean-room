@@ -27,6 +27,7 @@ export interface Base {
   /** the place he is in: a part that moves to another one asks for this and for nothing else */ readonly place: string;
   /** its scene, his body, marks, sounds, talks: game.scene, game.hero.pos, game.sound('coin'), game.talk('m3/knock'), game.extras */ readonly game: Game;
   /** he is in a district of the city, and this part runs for it beside the city's own ones: what belongs to the whole city is theirs. Its `place` may be called otherwise than the district */ readonly inside?: true;
+  /** He is not in that district, only near something of it: what there is but one of (the name on the map) is not its to say. It may change while the part runs */ readonly beside?: boolean;
   /** he has walked in over its border, with his eyes open: nobody may step out of the air before him (grounds.ts). Not so on a journey, or when the page opens */ readonly foot?: boolean;
   readonly ground: Ground; readonly visit: Visit; readonly fight: Fight; readonly input: Input; readonly clock: Clock; readonly mmo: Mmo; readonly haul: Haul;
   /** for a part that makes a tone of its own; everything else is game.sound */ readonly audio?: AudioEngine;
@@ -55,7 +56,7 @@ export interface Zone extends Base {
   /** places by the names the quests' goals use ({ do: 'go', at: 'red-door-steps' }): he is there when he is near */ knows(places: Readonly<Record<string, Vec>>): void;
 }
 export interface Running { /** once a tick of the game, not under a menu */ tick?(dt: number): void; /** once a picture */ draw?(dt: number): void; /** his own lens a little otherwise, while nothing is played (Playing.shot) */ readonly shot?: Playing['shot']; /** he leaves the place: what it put into the scene goes */ end?(): void }
-export interface Part { id: string; /** left out: everywhere */ places?: readonly string[]; begin(o: Zone): Running | void | Promise<Running | void> }
+export interface Part { id: string; /** left out: everywhere */ places?: readonly string[]; /** It also runs for a district he is not in, once something of that one is near him (city/beside.ts): for what lies at a place and is his who stands there. Such a part keeps nothing that there is but one of, or asks `Zone.beside` */ beside?: true; begin(o: Zone): Running | void | Promise<Running | void> }
 
 /** who has gone on for so long (s) without a leap of so far (m) in one tick has come on foot */
 const FOOT = { secs: 1.5, step: 2 } as const;
@@ -76,23 +77,26 @@ export class Open {
   private parts: readonly Part[] = []; /** ms until each part had begun: the cover waits for all of them */ readonly took: Record<string, number> = {};
   private async adds(base: Base, of: Ground | null): Promise<void> {
     for (const part of this.parts.filter((p) => !p.places || p.places.includes(base.place))) {
+      if (this.over) return; if (!this.runs(part, of) || (of && this.all.some((x) => x.part === part && x.of?.id === of.id))) continue;
       const one: One = { part, run: {}, marks: [], tasks: [], offers: [], middle: null, out: false, of }; this.all.push(one);
       const t = performance.now(); try { const run = await part.begin(this.zone(one, base)) ?? {}; if (one.out) run.end?.(); else one.run = run; } catch (e) { this.puts(one, e); } this.took[part.id] = Math.round(performance.now() - t);
-      if (this.over || of !== this.inner) return;
     }
   }
-  private inner: Ground | null = null; private want: Ground | null = null;
+  private inner: Ground | null = null; private want: Ground | null = null; /** those he is only near */ private next: readonly Ground[] = []; private near: readonly Ground[] = []; private ran = '';
+  private runs(part: Part, of: Ground | null): boolean { return !of || of.id === this.inner?.id || (!!part.beside && this.next.some((g) => g.id === of.id)); }
   /** He has crossed into a district of the city, which has a ground of its own (its camps, contracts, finds and spots); null: he is in none. The parts begin
    *  for it with `place` = its id, beside those of the city, and end when he leaves. The same one again does nothing. While somebody fights him, or
-   *  something is played, it waits: whoever he fights does not vanish at a border */
-  enters(ground: Ground | null): void { this.want = ground; }
+   *  something is played, it waits: whoever he fights does not vanish at a border.
+   *  `near`: districts that have something near him, whichever he is in. Of these only the parts run that say so (`Part.beside`), and they go on when he crosses over */
+  enters(ground: Ground | null, near: readonly Ground[] = []): void { this.want = ground; this.near = near; }
   /** so long he has been on his own feet (s): from one tick to the next he was never set down elsewhere */
   private goes = 0; private was: Vec | null = null;
   private feet(dt: number): void { const { x, y, z } = this.base.game.hero.pos; this.goes = this.was && this.far(this.was) < FOOT.step ? this.goes + dt : 0; this.was = { x, y, z }; }
   private crosses(): void {
-    if (this.want?.id === this.inner?.id || !this.calm) return; const { base, all, want } = this;
-    for (const one of all.filter((x) => x.of)) { try { one.run.end?.(); } catch (e) { console.warn(`${one.part.id} does not end:`, e); } one.out = true; one.run = {}; all.splice(all.indexOf(one), 1); }
-    this.inner = want; this.changed = true; if (want) void this.adds(Object.assign(Object.create(base) as Base, { inside: true, foot: this.goes > FOOT.secs, place: want.id, ground: want, game: within(base.game, want.id) }), want);
+    const { base, all, want } = this, next = this.near.filter((g) => g.id !== want?.id), ran = [want, ...next].map((g) => g?.id ?? '').join(); if (ran === this.ran || !this.calm) return;
+    this.ran = ran; this.inner = want; this.next = next; this.changed = true;
+    for (const one of all.filter((x) => !this.runs(x.part, x.of))) { try { one.run.end?.(); } catch (e) { console.warn(`${one.part.id} does not end:`, e); } one.out = true; one.run = {}; all.splice(all.indexOf(one), 1); }
+    for (const g of want ? [want, ...next] : next) void this.adds(Object.assign(Object.create(base) as Base, { inside: true, foot: this.goes > FOOT.secs, place: g.id, ground: g, game: within(base.game, g.id) }), g);
   }
   private zone(one: One, base: Base): Zone {
     const own = {
@@ -100,7 +104,7 @@ export class Open {
       plays: (p: Playing, then?: (how: 'done' | 'lost') => void, offers?: 'offers') => { if (this.now || one.out) return false; if (offers) for (const k of ['use', 'prompt'] as const) Object.defineProperty(p, k, { ...Object.getOwnPropertyDescriptor(this.walk, k), configurable: true }); this.now = { p, then, of: offers ? one : null }; return true; }, near: (at: Vec, r: number) => this.far(at) <= r,
       knows: (places: Readonly<Record<string, Vec>>) => { for (const [n, p] of Object.entries(places)) this.known.set(n, p); },
     };
-    return Object.defineProperties(Object.assign(Object.create(base) as Base, own), { calm: { get: () => this.calm }, busy: { get: () => this.all.some((x) => x.middle) }, step: { get: () => Math.min(Infinity, ...this.all.flatMap((x) => (x.middle ? [this.far(x.middle)] : []))) } }) as Zone;
+    return Object.defineProperties(Object.assign(Object.create(base) as Base, own), { beside: { get: () => !!one.of && one.of.id !== this.inner?.id }, calm: { get: () => this.calm }, busy: { get: () => this.all.some((x) => x.middle) }, step: { get: () => Math.min(Infinity, ...this.all.flatMap((x) => (x.middle ? [this.far(x.middle)] : []))) } }) as Zone;
   }
   /** it broke: out with it, and nobody else notices */
   private puts(one: One, e: unknown): void { if (one.out) return; one.out = true; one.marks = []; one.tasks = []; one.offers = []; one.middle = null; this.changed = true; console.warn(`the city goes on without ${one.part.id}:`, e); try { one.run.end?.(); } catch { /* (it is out already) */ } }
@@ -134,7 +138,7 @@ export class Open {
     const { base: { mmo, visit }, now } = this; this.feet(dt); this.crosses(); visit.city.tick(dt); this.hand(dt);
     visit.tick({ dt, level: visit.earner.person.level, calm: this.calm, near: (name, r = 2) => { const at = this.known.get(name); return !!at && this.far(at) <= Math.max(r, 1); }, beaten: (x) => visit.won.camps.includes(x), aboard: () => false }); this.each((r) => r.tick?.(dt));
     if (now) { let is: ReturnType<Playing['tick']>; try { is = now.p.tick(dt); } catch (e) { console.warn('what was played here broke:', e); is = 'lost'; } if (is !== 'on') { this.now = null; now.p.stop(); now.then?.(is); } }
-    if (!this.changed) return; this.changed = false; mmo.marks = [...this.all.flatMap((o) => o.marks), ...mmo.marks.filter((m) => m.kind === 'loot')]; mmo.tasks = this.all.flatMap((o) => o.tasks);
+    if (!this.changed) return; this.changed = false; mmo.marks = [...this.all.flatMap((o) => (/* (two counters of one name, here and next door, are two signs) */ o.of && o.of.id !== this.inner?.id ? o.marks.map((m) => ({ ...m, id: `${o.of!.id}/${m.id}` })) : o.marks)), ...mmo.marks.filter((m) => m.kind === 'loot')]; mmo.tasks = this.all.flatMap((o) => o.tasks);
   }
   draw(dt: number): void { this.each((r) => r.draw?.(dt)); }
   /** he is beaten: what was played is over */

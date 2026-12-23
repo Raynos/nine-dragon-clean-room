@@ -70,6 +70,6 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks, states: { show: (name, how) => dress.show(name, how) }, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
   await near; took('round');
   dress.settled(); game = await OneGame.over('city', screen, view, parts, { place: ground.place, nav: ground.nav, ready: (p) => ground.ready(p), tick: (h) => { const back = dress.indoors.room ? null : edge.tick(h, M.tick); if (back) game?.put(back); return ground.tick(h); } }, host.drift, host.input, host.told, mark); took('hero');
-  cityIs(ground, { where: (p) => dress.zoneAt(p), round: (p) => dress.round(p), stands: (id) => dress.stands(id), phone: host.told.phone, weather: shower, power: (id, on) => dress.power(id, on), indoors: (lamps) => { dress.indoors.room = lamps; } }); Object.assign(window, { __city: { ground, day, built, dress, took: TOOK } });
+  cityIs(ground, { where: (p) => dress.zoneAt(p), beside: (p) => dress.besides(p), round: (p) => dress.round(p), stands: (id) => dress.stands(id), phone: host.told.phone, weather: shower, power: (id, on) => dress.power(id, on), indoors: (lamps) => { dress.indoors.room = lamps; } }); Object.assign(window, { __city: { ground, day, built, dress, took: TOOK } });
   return game;
 }
