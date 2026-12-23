@@ -3,6 +3,7 @@ import * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { angDiff } from '../../core/rng';
+import { LIN_BODY, linThings } from '../../foes/bosses/lin-body';
 import type { GangRole } from '../../hero/gang';
 import type { RGB } from '../../hero/garments';
 import { says } from '../cabin';
@@ -10,10 +11,8 @@ import { once } from '../m2/talks';
 import { Standing, shot } from '../standing';
 import { machine, WHITE } from './white';
 
-const INK: RGB = [0.014, 0.012, 0.012], GREEN: RGB = [0.055, 0.2, 0.135], PALE: RGB = [0.24, 0.36, 0.4], CLOG: RGB = [0.5, 0.52, 0.48];
+const INK: RGB = [0.014, 0.012, 0.012], PALE: RGB = [0.24, 0.36, 0.4], CLOG: RGB = [0.5, 0.52, 0.48];
 const scrubs = (col: RGB, hair: GangRole['outfit']['hair']): GangRole['outfit'] => ({ coat: { col, trim: col.map((v) => v * 0.7) as RGB, hem: 0.76, flare: 0.02, sleeve: 0.55, sash: null, belt: null }, trousers: col, boots: { col: CLOG, top: 1.96, sole: 0.016 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair, held: null });
-/** Doctor Lin until her own body is there (src/foes/bosses/lin-body.ts, by whoever makes the bodies): 45, theatre green, her hair up */
-export const LIN_BODY: GangRole = { seed: 1445, params: { sex: 1, age: 45, height: 1.66, build: -0.15, muscle: 0.15, skin: 0.4 }, outfit: scrubs(GREEN, { col: INK, style: 'bun' }) };
 /** Ping, the twelfth climber: a nurse */
 const PING: GangRole = { seed: 1412, params: { sex: 0, age: 27, height: 1.71, build: -0.35, muscle: 0.3, skin: 0.44 }, outfit: scrubs(PALE, { col: INK, style: 'short' }) };
 
@@ -21,7 +20,8 @@ const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z), to = 
 export interface Cast { readonly lin: Standing; readonly ping: Standing }
 /** She behind the table, he at the sleeping man's head. Made and drawn once before anybody sees the room */
 export const cast = once((game: Game): Cast => {
-  const lin = new Standing(game.scene, LIN_BODY, { ...WHITE.lin, facing: 0 }), ping = new Standing(game.scene, PING, { ...WHITE.nurse, facing: -Math.PI / 2 });
+  const lin = new Standing(game.scene, LIN_BODY, { ...WHITE.lin, facing: 0 }, { parts: { fittings: LIN_BODY.fittings } as never }), hers = linThings(lin.body), ping = new Standing(game.scene, PING, { ...WHITE.nurse, facing: -Math.PI / 2 });
+  hers.blade.visible = hers.syringe.visible = false; // (in the talks her hands are for him on the table)
   for (const s of [lin, ping]) { game.extras.add(s); game.light.edge?.on(s.body.group); } return { lin, ping };
 });
 /** the sleeping man, whom everybody here is quiet for */

@@ -62,6 +62,7 @@ export const night: BuildPlace = async () => {
   return { look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things, lights: { clock: 1, faces: 0.45 }, marks: { start: mark(-3, sill, 2.8), last: mark(-1.2, 0, -21.6) }, box: { min: V(-hx, -0.5, far), max: V(hx, 2.5, near) } };
 };
 
+/** the drop beside the last bed that her slipper goes on */ const LAST = DROPS.reduce((a, b) => (Math.hypot(b.x - WARD.drop.x, b.z - WARD.drop.z) < Math.hypot(a.x - WARD.drop.x, a.z - WARD.drop.z) ? b : a));
 const HAIR = [0.014, 0.012, 0.012] as const, GOWN = [0.42, 0.5, 0.5] as const;
 /** the old woman in the last bed: she lies the other way round from everybody, so as to see who comes */
 const OLD: GangRole = { seed: 1477, params: { sex: 1, age: 81, height: 1.5, build: -0.4, muscle: 0.05, skin: 0.44 }, outfit: { coat: { col: [...GOWN], trim: [...GOWN], hem: 0.7, flare: 0, sleeve: 0.7, sash: null, belt: null }, trousers: [...GOWN], boots: { col: [0.4, 0.26, 0.18], top: 1.96, sole: 0.002 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: [0.42, 0.42, 0.4], style: 'bun' }, held: null } };
@@ -71,7 +72,7 @@ const LINEN = [0x5f8f83, 0x8fa39b, 0x54786f, 0xa9b0a4], SKINS = [0xb98a68, 0xa87
 class Ward implements Extra {
   trail: Trail | null = null; private readonly guards: Standing[]; private readonly old: Standing; private readonly bed = new THREE.Group(); private readonly back = new THREE.Matrix4(); private readonly hound = new Crowd(['hound']);
   private readonly beams: { light: THREE.SpotLight; cone: THREE.Mesh; lamp: THREE.Mesh }[]; private readonly lamps: Many; private readonly rings: Many; private readonly live: { at: Vec; far: number; covered: boolean; t: number }[] = []; private readonly air: THREE.MeshStandardNodeMaterial; private readonly covers: THREE.Object3D[] = []; private readonly shoe: THREE.Group; private readonly group = new THREE.Group(); private readonly bellows: THREE.Object3D | null;
-  private t = 0; private readonly m = new THREE.Matrix4(); private readonly c = new THREE.Color(); private readonly laid: number[] = [];
+  /** what the green lamps of the machines throw on the floor there, a little more than they would */ private readonly low = new THREE.PointLight(0xbfeee0, 0, 3.4, 1.6); private t = 0; private readonly m = new THREE.Matrix4(); private readonly c = new THREE.Color(); private readonly laid: number[] = [];
   constructor(private readonly game: Game) {
     const { group } = this, std = (color: number, roughness: number, more: object = {}): THREE.MeshStandardNodeMaterial => new THREE.MeshStandardNodeMaterial({ color, roughness, ...more }); game.scene.add(group); this.bellows = game.scene.getObjectByName('the bellows of the ward') ?? null;
     // ---- who lies here: a cover over each, a head on the pillow, and a hand that lies open on top, waiting to be looked at
@@ -92,6 +93,7 @@ class Ward implements Extra {
     this.shoe = slipper(); group.add(this.shoe);
     // ---- somebody has let a tray of glasses fall, right across the aisle and under the beds
     { const n = 90, { x, z, hx, hz } = WARD.glass, shard = new THREE.TetrahedronGeometry(0.045).scale(1, 0.12, 0.6), bits = new THREE.InstancedMesh(shard, std(0xdff3f0, 0.04, { metalness: 0.1, emissive: 0x9fd8d0, emissiveIntensity: 0.1 }), n); for (let i = 0; i < n; i++) { const k = 0.45 + noise(i, 11) * 1.1; bits.setMatrixAt(i, at.compose(new THREE.Vector3(x + (noise(i, 8) * 2 - 1) * hx * 0.96, 0.008, z + (noise(i, 9) * 2 - 1) * hz), q.setFromEuler(e.set(0.12 * noise(i, 12), noise(i, 10) * 6.3, 0)), one.clone().multiplyScalar(k))); } bits.frustumCulled = false; bits.receiveShadow = true; group.add(bits); const tray = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.18, 0.022, 32), std(0x8c9698, 0.35, { metalness: 0.9 })); tray.position.set(0.55, 0.013, z + 0.2); tray.receiveShadow = true; group.add(tray); }
+    this.low.position.set(WARD.drop.x + 0.75, 0.85, WARD.drop.z + 0.75); group.add(this.low);
     // ---- the air's pipe along both walls, and the small lamps of the machines
     this.air = std(0x0f3a2c, 0.2, { emissive: 0x3dffa6, emissiveIntensity: 0.1 }); for (const k of [-1, 1]) { const long = -WARD.far, p = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, long, 10).rotateX(Math.PI / 2), this.air); p.position.set(k * (WARD.hx - 0.05), NIGHT.pipe, WARD.far + long / 2); group.add(p); }
     this.lamps = new Many(new THREE.SphereGeometry(0.028, 12, 8), new THREE.MeshBasicNodeMaterial(), MACHINES.length); this.rings = new Many(new THREE.RingGeometry(0.965, 1, 64).rotateX(-Math.PI / 2), new THREE.MeshBasicNodeMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), 24); group.add(this.lamps.mesh, this.rings.mesh, this.hound.group);
@@ -108,8 +110,9 @@ class Ward implements Extra {
     this.lamps.begin(); for (const a of MACHINES) this.lamps.add(m.makeScale(click ? 1.35 : 1, click ? 1.35 : 1, click ? 1.35 : 1).setPosition(a.x - Math.sign(a.x) * 0.31, 1.06, a.z + 0.2), click ? c.setRGB(0.15, 2.6, 0.8) : c.setRGB(0.03, 0.12, 0.2)); this.lamps.end();
     this.rings.begin(); for (let i = this.live.length - 1; i >= 0; i--) { const r = this.live[i]; if ((r.t += dt) > 0.8) { this.live.splice(i, 1); continue; } const u = r.t / 0.8, size = r.far * (1 - (1 - u) ** 2.2); this.rings.add(m.makeScale(size, 1, size).setPosition(r.at.x, Math.max(0, r.at.y) + 0.03, r.at.z), (r.covered || r.far < HUSH.walk ? c.setRGB(0.16, 0.22, 0.24) : c.setRGB(1.5, 0.22, 0.08)).multiplyScalar((1 - u) * (r.covered ? 0.6 : 1))); } this.rings.end();
     // her hand, down over the side of the bed, and the slipper under it: from beside the bed's foot on to the drop
-    const s = w?.slipper ?? 0, ease = s * s * (3 - 2 * s), d = WARD.drop, sx = d.x + 0.04 - 0.02 * ease, sz = d.z + 0.34 * (1 - ease); this.shoe.position.set(sx, 0.005, sz); this.shoe.rotation.y = 1.35 + 0.5 * (1 - ease); const st = this.old.st, on = w && w.hound.st !== 'away' ? 1 : 0, p = new THREE.Vector3(sx - 0.06, 0.24 + 0.16 * (1 - on), sz + 0.02).applyMatrix4(this.back);
+    const s = w?.slipper ?? 0, ease = s * s * (3 - 2 * s), d = LAST, sx = d.x + 0.01, sz = d.z + 0.03 + 0.34 * (1 - ease); this.shoe.position.set(sx, 0.005, sz); this.shoe.rotation.y = 1.35 + 0.5 * (1 - ease); const st = this.old.st, on = w && w.hound.st !== 'away' ? 1 : 0, p = new THREE.Vector3(sx - 0.06, 0.24 + 0.16 * (1 - on), sz + 0.02).applyMatrix4(this.back);
     st.contact = { weight: Math.min(1, (st.contact?.weight ?? 0) + (on ? dt * 2.2 : -dt * 2.2)) }; if (st.contact.weight < 0) st.contact.weight = 0; if (st.contact.weight > 0) st.contact.right = { x: p.x, y: p.y, z: p.z, curl: 0.4 }; this.old.draw(dt);
+    this.low.intensity += ((on ? 3.2 : 0) - this.low.intensity) * Math.min(1, dt * 3);
     if (!w) { this.hound.draw([], dt); for (const b of this.beams) { b.light.intensity = 0; b.cone.visible = b.lamp.visible = false; } for (const g of this.guards) g.body.group.visible = false; return; }
     const h = w.hound, away = h.st === 'away'; this.hound.draw([{ x: h.pos.x, y: 0, z: h.pos.z, facing: h.facing, stance: h.st === 'stands' ? 'crouch' : 'ready', hidden: away }], dt);
     w.hush.watches.forEach((o, i) => {
@@ -148,7 +151,7 @@ export const trail: Beat = ({ game, fresh, tries }) => {
   let low = 0;
   return Object.assign({
     // (at the last bed the lens lies on the floor beside him, as he does: the drop, her slipper, and the hound's nose over it)
-    lens(dt: number) { low = t.there && t.hound.st !== 'away' ? low + dt : 0; if (!low) return null; const { last, drop } = WARD, k = Math.min(1, low / 6); return shot({ x: last.x + 0.2 + 0.15 * k, y: 0.33, z: last.z + 1.42 - 0.12 * k }, { x: drop.x + 0.08, y: 0.3, z: drop.z - 0.2 }, 52, game.camera.aspect); },
+    lens(dt: number) { low = t.there && t.hound.st !== 'away' ? low + dt : 0; if (!low) return null; const { last, drop } = WARD, k = Math.min(1, low / 6); void last; return shot({ x: drop.x + 0.42 - 0.1 * k, y: 0.3, z: drop.z + 1.4 - 0.16 * k }, { x: drop.x + 0.02, y: 0.27, z: drop.z - 0.25 }, 50, game.camera.aspect); },
     hands: 'walk' as const, get prompt() { return t.offer; }, get shot() { return t.hush.under ? { boom: 0.8, rise: -0.35, most: { rise: 0 } } : { boom: 0.85 }; },
     tick(): 'on' | 'done' | 'lost' { t.tick(game.hand); return t.ended === 'done' ? 'done' : t.ended === 'failed' ? 'lost' : 'on'; },
     body(): HeroState | null {

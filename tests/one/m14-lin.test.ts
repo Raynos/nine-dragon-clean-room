@@ -76,5 +76,17 @@ describe('Doctor Lin', () => {
     for (const a of await table('cuts', 1)) expect(a.won).toBe(false);
     const all = await table('square', 2); expect(all.filter((a) => a.won && a.n === 1).length).toBeLessThanOrEqual(1);
   }, 240_000);
+  // The sign over her lights .42 s before the blow (src/mmo/hud): whoever presses what it says a quarter of a second later is not hurt, with both arms and with one
+  it.each([['both arms', null, false], ['the left one dead, standing square', 'left', false], ['the left one dead, side on', 'left', true], ['the right one dead, side on', 'right', true]] as const)('has a sign that is true: %s', async (_n, dead, turns) => {
+    const b = await bout(7), { hand, hero, fight, w } = b; let hurts = 0, cuts = 0, was: object | null = null, says: string | null = null, did = false; const said = new Set<string>(); fight.on((e) => { if (e.type === 'hurt') hurts++; });
+    if (dead) { w.stage = 2; w.less.numbs(dead); }
+    while (cuts < 13 && b.t < 90) {
+      fight.fighter.hp = fight.fighter.maxHp; w.foe.hp = w.foe.maxHp; const p = hero.pos, f = w.foe.pos, { act } = w.foe, to = Math.atan2(f.x - p.x, f.z - p.z); b.look.yaw = Math.atan2(p.x - f.x, p.z - f.z); hand.move.x = hand.move.y = 0;
+      if (act && act !== was) { was = act; cuts++; says = null; did = false; if (cuts === 2) hurts = 0; }
+      if (act && !act.tell.struck) { const left = act.tell.strikeAt - fight.time; if (turns && left < 0.75) { const a = to + (dead === 'left' ? 0.5 : -0.5); world(b, Math.sin(a), Math.cos(a)); } if (left <= 0.42 && !says) { says = act.a.does ?? 'none'; if (cuts > 1) said.add(says); } if (left <= 0.17 && !did) { did = true; if (says === 'dodge') { hand.move.x = 1; hand.move.y = 0; } hand.tap(says as 'parry' | 'dodge'); } }
+      b.step();
+    }
+    console.log(`SIGN ${_n}: ${[...said].join(' ')}, hurt ${hurts} of ${cuts - 1}`); expect(cuts).toBe(13); expect(hurts).toBeLessThanOrEqual(1); if (!dead || turns) expect(said).toContain('parry'); else expect(said).toContain('dodge');
+  }, 60_000);
   it('leaves nothing of itself behind', async () => { const b = await bout(1); b.w.less.numbs('left'); for (let i = 0; i < 200; i++) b.step(); b.w.stop(); expect(b.fight.moves).toBeNull(); expect(b.fight.foes).toHaveLength(0); expect(b.fight.fighter.instead).toBeNull(); }, 60_000);
 });

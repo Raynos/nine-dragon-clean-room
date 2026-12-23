@@ -23,6 +23,7 @@ export const WARD = {
   glass: { x: 0, z: -13.6, hx: 4.6, hz: 0.42 } as Patch,
   /** the last bed, and where on the floor beside it the drop is */ last: { x: -2.95, z: BED_Z(10) }, drop: V(-1.72, 0, BED_Z(10) + 0.1),
   /** the hound: how fast it comes and goes (m/s), how fast it turns (rad/s), and for how many breaths it stands over the slipper */ comes: 1.7, goes: 2.6, turns: 3.2, breaths: 3,
+  /** it stands so far short of the drop (m), its nose over it */ nose: 0.92,
   /** nearer than this (m) it needs no trail to find him, unless he is under the bed */ smells: 3.2, /** its man walks so far behind it (m) */ behind: 1.7,
 } as const;
 /** the drops, three tiles from one to the next: from the sill down the middle, and then to the last bed on the left */
@@ -52,7 +53,7 @@ export class Trail {
   tick(c: Buttons): void {
     if (this.ended) return; const { hush, hound: h, man } = this; hush.tick(c); if (this.ended) return; this.t += DT;
     if (h.st === 'away') { if (this.gone > 0) { if ((this.gone += DT) > 1.2) this.ended = 'done'; } else if (this.there && !hush.held) { h.st = 'comes'; h.facing = Math.atan2(WARD.drop.x - h.pos.x, WARD.drop.z - h.pos.z); man.st = 'walks'; man.pos.x = WARD.door.x; man.pos.z = WARD.door.z - 0.4; this.o.on?.({ type: 'hound' }); } return; }
-    if (h.st === 'comes') { if (flat(h.pos, WARD.drop) < 1.5 && this.slipper === 0) { this.slipper = 0.001; this.o.on?.({ type: 'slipper' }); } if (this.walks(WARD.drop, WARD.comes)) { h.st = 'stands'; this.t = 0; this.o.on?.({ type: 'stands' }); } }
+    if (h.st === 'comes') { if (flat(h.pos, WARD.drop) < 1.5 && this.slipper === 0) { this.slipper = 0.001; this.o.on?.({ type: 'slipper' }); } if (this.walks(WARD.drop, WARD.comes) || (flat(h.pos, WARD.drop) < WARD.nose && Math.abs(angDiff(h.facing, Math.atan2(WARD.drop.x - h.pos.x, WARD.drop.z - h.pos.z))) < 0.1)) { h.st = 'stands'; this.t = 0; this.o.on?.({ type: 'stands' }); } }
     else if (h.st === 'stands') { h.speed = 0; if (this.t > WARD.breaths * EVERY) { h.st = 'goes'; this.o.on?.({ type: 'leaves' }); } }
     else if (this.walks({ ...WARD.door, z: WARD.door.z - 0.5 }, WARD.goes)) { h.st = 'away'; man.st = 'down'; this.gone = 0.001; return; }
     if (this.slipper > 0) this.slipper = Math.min(1, this.slipper + DT / 0.7);

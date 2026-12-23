@@ -15,7 +15,7 @@ import type { Attack } from '../../foes/data';
 import type { Blow, Foe } from '../../foes/foe';
 import type { Act, Grip, Mind, OwnKind, Shown } from '../../foes/mind';
 import { EVERY } from '../../kit/breath';
-import { Less } from '../../kit/less';
+import { LESS, Less } from '../../kit/less';
 import { M } from '../../metrics';
 import { Sleeper } from './breath';
 
@@ -51,7 +51,7 @@ export function over(t: Table, a: Vec, b: Vec, more = 0): boolean {
   return lo < hi;
 }
 type Cut = { -readonly [K in keyof Attack]: Attack[K] };
-const cut = (ease: number): Cut => ({ id: 'cut', name: 'One short cut', strike: 'arc', from: [0, 9], wind: 1, recover: 0.25, cd: 0.05, mul: 0.56 * ease, reach: 2, arc: 80, lock: 0.16, knock: 2 });
+const cut = (ease: number): Cut => ({ id: 'cut', name: 'One short cut', does: 'parry', strike: 'arc', from: [0, 9], wind: 1, recover: 0.25, cd: 0.05, mul: 0.56 * ease, reach: 2, arc: 80, lock: 0.16, knock: 2 });
 
 export class LinMind implements Mind {
   readonly look: Shown & { /** 1: she looks at him and is about to come */ sees: number } = { stance: 'stands', k: 0, sees: 0 };
@@ -151,6 +151,8 @@ export class LinFight {
   tick(): void {
     if (this.state !== 'on') return; const { fight, foe, breath, less } = this, { fighter } = fight; this.t += DT; this.rests = Math.max(0, this.rests - DT);
     if (this.pull) { this.pull = false; fighter.act = null; this.pulls++; this.tell({ type: 'pulled' }); }
+    // (what the sign over her says, and it has to be true: with the dead side towards her nothing he holds is in the way, so he gets out of hers; turned side on he wards)
+    if (less.open) { const round = less.round(foe.pos); this.cut.does = round > LESS.past || round < -LESS.round ? 'dodge' : 'parry'; } else this.cut.does = 'parry';
     breath.goes(); this.cut.wind = Math.max(LIN.least, LIN.lands * breath.lasts); if (breath.clicks) this.tell({ type: 'click' });
     if (this.stage === 1 && foe.hp <= this.floor()) this.next(2); else if (this.stage === 2 && foe.hp <= this.floor()) this.next(3);
     // in the middle of his own cut, once the left has begun to wake

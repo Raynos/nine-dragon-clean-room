@@ -19,7 +19,7 @@ import { P, type Paint } from '../m4/paints';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), DT = M.tick;
 export const LONG = {
-  /** half the corridor's width, its two ends, its height; the ledge outside, from the wall to the edge */ hx: 1.8, near: 5, far: -66, high: 3.4, ledge: [2.1, 7.1] as const,
+  /** half the corridor's width, its two ends, its height; the ledge outside, from the wall to the edge */ hx: 1.8, near: 10, far: -66, high: 3.4, ledge: [2.1, 7.1] as const,
   /** every so far a window as high as a door (m), and half how wide it is */ every: 6, half: 1.25,
   /** the hound: where it is as he comes in, how fast it runs (m/s; less after each time it got there first), and never nearer ahead of him than this (m) */ from: -9, runs: [5.2, 4.4, 3.6] as const, ahead: 7,
   /** he has seen that he can't catch it (s); so long his hand is shut (s); so long it takes to turn round (s) */ sees: 1.6, shuts: 0.7, turns: 0.9,
@@ -68,7 +68,7 @@ export const long: BuildPlace = async () => {
   // the ledge: wet concrete, a kerb too low to hold anybody
   s.floor(e0, e1, 0, far - 4, near + 4, { ...P.plaster, tint: [0.5, 0.55, 0.58], wet: 0.85, grime: 0.6 }, 0.5, { wet: true }); shape.box([e1 - 0.22, 0, far - 4], [e1, 0.14, near + 4], { ...P.plaster, tint: [0.62, 0.66, 0.66], wet: 0.7 }, { bevel: 0.02 }); for (const z of [far - 4.3, near + 4]) s.box(e0, e1, 0, 3, z, z + 0.3, STEEL); s.box(e0 - 0.3, e0, high, 14, far - 4, near + 4, TILE);
   // over the hollow the other side of the ring: homes, and the signs of three trades
-  for (let i = 0; i < 70; i++) { const y = -24 + Math.floor(noise(i, 1) * 18) * 3, z = -78 + Math.floor(noise(i, 2) * 46) * 2, warm = noise(i, 3) < 0.6; shape.box([33.7, y, z], [33.9, y + 1.3, z + 1.1], { scan: 'plain', tint: warm ? [1, 0.62, 0.33] : [0.7, 0.92, 1], glow: 0.12 + 0.2 * noise(i, 4) }); } shape.box([34, -60, -95], [36, 40, 30], { ...P.plaster, tint: [0.09, 0.11, 0.13] });
+  for (let i = 0; i < 260; i++) { const y = -30 + Math.floor(noise(i, 1) * 26) * 3, z = -130 + Math.floor(noise(i, 2) * 96) * 2, warm = noise(i, 3) < 0.6; shape.box([33.7, y, z], [33.9, y + 1.3, z + 1.1], { scan: 'plain', tint: warm ? [1, 0.62, 0.33] : [0.7, 0.92, 1], glow: 0.12 + 0.2 * noise(i, 4) }); } shape.box([34, -60, -150], [36, 90, 90], { ...P.plaster, tint: [0.3, 0.36, 0.4] }); for (let y = -30; y < 50; y += 3) shape.box([33.4, y - 0.35, -150], [34, y - 0.2, 90], { ...P.plaster, tint: [0.42, 0.48, 0.5] }); for (const z of [-100, -64, -28, 8, 44]) shape.lamp({ at: [31, 2, z], colour: [0.55, 0.75, 1], power: 60, reach: 26, kind: 'sign' });
   for (const [y, z, c] of [[3, -14, [1, 0.36, 0.42]], [7, -34, [0.25, 0.66, 1]], [-4, -52, [0.3, 1, 0.55]], [-9, -4, [0.25, 0.66, 1]]] as const) shape.tube(Array.from({ length: 25 }, (_, i): [number, number, number] => { const a = (i / 24) * Math.PI * 2; return [33.5, y + Math.sin(a) * 1.5, z + Math.cos(a) * 2.2]; }), 0.09, { scan: 'plain', tint: c, glow: 0.8 }, 8);
   // tubes under the ceiling, every second one out, and at the far end the light under a door
   for (let i = 0; i < 12; i++) { const z = 1.5 - i * 5.8, on = i % 2 === 0; shape.box([-0.08, high - 0.09, z - 0.7], [0.08, high, z + 0.7], CREAM); shape.tube([[0, high - 0.115, z - 0.62], [0, high - 0.115, z + 0.62]], 0.02, { scan: 'plain', tint: [0.8, 0.96, 0.9], glow: on ? 0.55 : 0.03 }, 10, true); if (on) shape.lamp({ at: [0, high - 0.4, z], colour: [0.72, 0.95, 0.9], power: 13, reach: 8, kind: 'lamp' }); }

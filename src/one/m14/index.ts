@@ -4,6 +4,7 @@ import type * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Mission, Playing } from '../../../pages/one/types';
 import { expectedTier } from '../../combat/balance';
 import type { Vec } from '../../core/hook';
+import { LIN_BODY, linThings, PRESSED, type LinThings } from '../../foes/bosses/lin-body';
 import type { Foe } from '../../foes/foe';
 import { LessBody } from '../../kit/less-body';
 import { FoeBody, type HeroBody } from '../../yard/bodies';
@@ -12,15 +13,15 @@ import { shot } from '../standing';
 import { LinFight, type LinEvent } from './lin';
 import { hound, long } from './long';
 import { night, trail, ward } from './night';
-import { cast, LIN_BODY, light, room, torchOf, unbuilt } from './staged';
+import { cast, light, room, torchOf, unbuilt } from './staged';
 import { machine, WHITE, white } from './white';
 
 /** the story's level for it (story/quests/m14.json) */
 const LEVEL = 14;
 class LinBody {
-  readonly body: FoeBody; readonly group: THREE.Group;
-  constructor(fight: LinFight) { this.body = new FoeBody(fight.foe, 'npc', LIN_BODY); this.group = this.body.body.group as THREE.Group; }
-  draw(dt: number, him: Vec): void { this.body.draw(dt, him, ''); }
+  readonly body: FoeBody; readonly group: THREE.Group; readonly things: LinThings; /** the needle has been in him: 0 to 1, how far it is pressed */ pressed = 0; needle = false;
+  constructor(fight: LinFight) { this.body = new FoeBody(fight.foe, 'npc', LIN_BODY); this.group = this.body.body.group as THREE.Group; this.things = linThings(this.body.body); }
+  draw(dt: number, him: Vec): void { this.body.draw(dt, him, ''); this.pressed = this.needle ? Math.min(1, this.pressed + dt / 0.18) : Math.max(0, this.pressed - dt / 1.5); this.things.plunger.position.y = PRESSED * this.pressed; if (this.pressed >= 1) this.needle = false; }
 }
 const HEARD: Partial<Record<LinEvent['type'], readonly [string, 'hers' | 'mine' | 'his']>> = { comes: ['rustle', 'hers'], pulled: ['block', 'mine'], jab: ['hit_metal', 'mine'], other: ['grapple_zip', 'mine'], click: ['xp_tick', 'his'] };
 /** s after which she says it anyway, if he has given her no reason to */
@@ -31,7 +32,7 @@ const lin: Beat = ({ game, fresh, tries }) => {
   let since = 0, end = -1; const said = new Set<string>(), cue = (n: 1 | 2 | 3): void => { const name = `stage-${n}`; if (!said.has(name)) { said.add(name); game.cue(name); } };
   const fight: LinFight = new LinFight(game.fight, { at: WHITE.lin, table: WHITE.table, tries, level: LEVEL, on: (e) => {
     const s = HEARD[e.type]; if (s) game.sound(s[0], s[1] === 'hers' ? fight.foe.pos : s[1] === 'mine' ? game.hero.pos : { x: 1, y: 2.4, z: 0 });
-    if (e.type === 'pulled') cue(1); if (e.type === 'jab') since = 0; if (e.type === 'sideOn') cue(2); if (e.type === 'other') cue(3); if (e.type === 'dropped') said.has('down') || (said.add('down'), game.says('m14/lin-fight.down'));
+    if (e.type === 'pulled') cue(1); if (e.type === 'jab') since = 0; if (e.type === 'jab' || e.type === 'other') body.needle = true; if (e.type === 'sideOn') cue(2); if (e.type === 'other') cue(3); if (e.type === 'dropped') said.has('down') || (said.add('down'), game.says('m14/lin-fight.down'));
   } });
   m.breath = fight.breath; const body = new LinBody(fight); game.wears(fight.foe as Foe, body); game.light.edge?.on(body.group);
   // (his arms as they hang, and the sword in the other hand: on top of his body for this fight, and off again after it)
