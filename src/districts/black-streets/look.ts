@@ -10,32 +10,36 @@ import { card } from './card';
 import { river } from './gorge';
 import { DOORS, Lights } from './lamps';
 import { DOWN, THEIRS, left } from './left';
-import { CARRY } from './people';
+import { CARRY, WATCHMAN } from './people';
 import { zone } from './zone';
 
 /** the lamp at his belt: so far out to his left, forward, and so high (m) */
 const HIP = { aside: 0.3, ahead: 0.12, up: 1.02 } as const;
 /** the lanterns from this one on are the walkers' (people.ts, CARRY); so long a lamp of the thieves stays out once their breaker has struck it, unless he stands by it himself (src/foes/field.ts) */
-const WALKERS = DOWN.length + 1;
+const WALKERS = DOWN.length + 1, /** the one on the ground in the eighth bay */ BAY = DOWN.findIndex(([n]) => n === 8) + 1;
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const { prints: _, ...drawn } = await shapesOf(card.id, { phone }); if (typeof document === 'undefined') return { ...drawn, zone };
-  const lights = new Lights(), things: THREE.Object3D[] = [lights.group, river(), ...await left(lights)]; let him: Game | null = null, theirs: Lamp[] = []; const [his] = lights.lanterns;
+  const lights = new Lights(), things: THREE.Object3D[] = [lights.group, river(), ...await left(lights)]; let him: Game | null = null, theirs: Lamp[] = [], where: 'hand' | 'down' | 'out' = 'hand'; const [his] = lights.lanterns; lights.lanterns[WALKERS + CARRY.indexOf(WATCHMAN)]!.bare = true;
   const carried = (game: Game): void => { const at = lampsOf(game.scene); CARRY.forEach((id, i) => { const l = lights.lanterns[WALKERS + i], p = at.get(`${card.id}/${id}`); if (!l) return; if (p) l.hold(p.x, p.y, p.z); else if (l.way !== 'out') l.out(); }); };
   return {
     ...drawn, things, zone, lamps: lights.lamps,
-    draw(dt) { if (him && his) { const { pos, facing } = him.hero, s = Math.sin(facing), c = Math.cos(facing); his.hold(pos.x + c * HIP.aside + s * HIP.ahead, pos.y + HIP.up, pos.z - s * HIP.aside + c * HIP.ahead); carried(him); } lights.draw(dt); },
+    draw(dt) { if (him && his) { const { pos, facing } = him.hero, s = Math.sin(facing), c = Math.cos(facing);
+      // (picked up again it goes out for one picture, or the wide light would stay where it stood)
+      if (where === 'out' || (where === 'hand' && his.told === 'ground')) his.out(); else if (where === 'down') his.stands(pos.x + c * HIP.aside + s * 0.35, pos.y, pos.z - s * HIP.aside + c * 0.35); else his.hold(pos.x + c * HIP.aside + s * HIP.ahead, pos.y + HIP.up, pos.z - s * HIP.aside + c * HIP.ahead); carried(him); } lights.draw(dt); },
     carries(hands) { lights.carries(hands); },
     begin(game): Extra {
       him = game; const field = fieldOf(game.fight); theirs = THEIRS.map((n): Lamp => { const { x, y, z } = lights.lanterns[n]!.at; return { at: { x, y, z }, r: 6, lit: true }; }); let inside = false;
       return {
         // (the field is the whole fight's: it knows of these only while he is near them)
         tick() { const near = away(game.hero.pos, zone.camps[0]!.box) < 6; if (near !== inside) { inside = near; field.lamps = near ? theirs : []; } if (near) field.tend(); theirs.forEach((l, i) => { lights.lanterns[THEIRS[i]!]!.much = l.lit ? 1 : 0.12 * field.mended(l); }); },
-        stop() { if (inside) field.lamps = []; him = null; his?.out(); },
+        stop() { if (inside) field.lamps = []; him = null; where = 'hand'; his?.out(); lights.lanterns[BAY]!.much = 1; },
       };
     },
-    // for what plays here: window 12 lit by hand, or burning as he left it; and the windows across the river
+    // for what plays here: window 12 lit by hand, or burning as he left it; the windows across the river; his own lamp set down before him, out, or
+    // back in his hand; and the one that stands in the eighth bay
     shows(name, how) {
-      if (name === 'other bank') { lights.answers(); return true; } const n = /^window (\d+|all)$/.exec(name)?.[1]; if (!n) return false;
+      if (name === 'other bank') { lights.answers(); return true; } if (name === 'his lamp') { where = how === 'down' || how === 'out' ? how : 'hand'; return true; } if (name === 'bay lamp') { lights.lanterns[BAY]!.much = how === 'dark' ? 0 : 1; return true; }
+      const n = /^window (\d+|all)$/.exec(name)?.[1]; if (!n) return false;
       for (let k = 1; k <= DOORS; k++) if (n === 'all' || Number(n) === k) lights.light(k, how !== 'dark', how === 'burning'); return true;
     },
     end() { lights.dispose(); },

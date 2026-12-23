@@ -24,10 +24,10 @@ export const people: People = {
     stand('folds', 9, 1.8, 3.1, 10, { does: 'fold', voice: 'bun' }), stand('looks', 10, 6.4, 3.9, 0, { does: 'rail', voice: 'skewer' }), stand('packs', 12, 4.6, -2.75, 200, { does: 'over', voice: 'porter' }),
   ],
   rounds: [
-    goes('fetches', lane(8, 12, 0.35), 0.95, { voice: 'porter', carries: 'sack', stops: [{ at: 0, secs: 6 }, { at: 8, secs: 8, does: 'over' }] }), goes('reads-names', lane(9, 12, -0.15), 0.6, { voice: 'granny', stops: [{ at: 1, secs: 9 }, { at: 3, secs: 9 }, { at: 6, secs: 12 }] }),
-    goes('porter', lane(8, 11, -0.4), 1.1, { voice: 'porter', carries: 'crate', stops: [{ at: 0, secs: 4 }, { at: 6, secs: 5 }] }), goes('searches', [at(11, 3.2, 0.3), at(11, 5.6, -0.6), at(12, 0, 0.1), at(12, 4.6, -0.4)], 0.8, { voice: 'shop', stops: [{ at: 1, secs: 7 }, { at: 3, secs: 7 }] }),
-    goes('strolls', lane(8, 10, 0.6), 0.8, { voice: 'tiles', stops: [{ at: 0, secs: 5 }, { at: 4, secs: 10 }] }),
+    goes('fetches', lane(9, 12, 0.35), 0.95, { voice: 'porter', carries: 'sack', stops: [{ at: 0, secs: 6 }, { at: 6, secs: 8, does: 'over' }] }), goes('reads-names', lane(9, 12, -0.15), 0.6, { voice: 'granny', stops: [{ at: 1, secs: 9 }, { at: 3, secs: 9 }, { at: 6, secs: 12 }] }),
+    goes('porter', lane(9, 12, -0.4), 1.1, { voice: 'porter', carries: 'crate', stops: [{ at: 0, secs: 4 }, { at: 6, secs: 5 }] }), goes('searches', [at(11, 3.2, 0.3), at(11, 5.6, -0.6), at(12, 0, 0.1), at(12, 4.6, -0.4)], 0.8, { voice: 'shop', stops: [{ at: 1, secs: 7 }, { at: 3, secs: 7 }] }),
+    goes('strolls', lane(9, 11, 0.6), 0.8, { voice: 'tiles', stops: [{ at: 0, secs: 5 }, { at: 4, secs: 10 }] }),
   ],
 };
-/** the walkers' lamps, in the order of the lanterns that are theirs */
-export const CARRY = people.rounds.map((p) => p.id);
+/** the walkers' lamps, in the order of the lanterns that are theirs; and last the night watchman's (src/zone/open/fok.ts), who brings his own tin */
+export const WATCHMAN = 'fok', CARRY = [...people.rounds.map((p) => p.id), WATCHMAN];

@@ -30,7 +30,7 @@ const TOWER: readonly Put<NewTowerName>[] = [['umbrella-stand', 9, 2.55, -1.35, 
 const BAGS: readonly (readonly [LaidPiece['name'], number, number, number, number])[] = [['bundle', 9, 1.6, -0.35, 20], ['suitcase', 9, 5.9, -3.3, 80], ['bundle', 8, 2.7, -1.4, 140], ['cane-case', 10, 6.2, -3.1, 100], ['sack', 11, 1.5, -0.35, 0], ['parcels', 6, 1.5, -0.4, 60], ['valise', 7, 2.9, -1.3, 20], ['kitbag', 12, 5.6, -3.2, 40]];
 
 /** What fell in that night, and what thieves have pulled out since. The bowls and the laundry lie where the trader's lamp and every passing one finds them */
-const BLACK: readonly Put<BlackName>[] = [['laundry-spill', 10, 2.85, -1.55, 15], ['broken-bowls', 10, 3.45, -0.8, 25], ['lamp-oil', 10, 5.8, -2.15, 20], ['left-cart', 7, 5.7, -1, 95], ['pipe-heap', 6, 3.85, -2.8, 6], ['cold-altar', 11, 4, -3.65, 0], ['slack-mattress', 13, 1.62, -2.9, -90]];
+const BLACK: readonly Put<BlackName>[] = [['laundry-spill', 10, 2.85, -1.55, 15], ['broken-bowls', 10, 3.45, -0.8, 25], ['lamp-oil', 10, 5.8, -2.15, 20], ['left-cart', 7, 6.1, -2.7, 95], ['pipe-heap', 6, 3.85, -2.8, 6], ['cold-altar', 11, 4, -3.65, 0], ['slack-mattress', 13, 1.62, -2.9, -90]];
 /** on walls, by the wall's number in FRONTS: along it, out of it, up */
 const HUNG: readonly (readonly [BlackName, front: number, x: number, out: number, up: number])[] = [['torn-wall', 6, 0, 0.02, 2.35], ['dead-meters', 14, 0, 0.02, 2.5], ['paper-windmill', 24, -0.6, 0.1, 1.2]];
 /** the lanterns that stand somewhere, from number 1 on: arch, x, z, height. `THEIRS`: those the thieves work by, which their lamp breaker puts out if he is there */

@@ -12,7 +12,7 @@ import { FRONTS, before, windows, type V3 } from './where';
 type N = any;
 export const WARM: V3 = [1, 0.6, 0.31];
 /** how many lamps there can be in hands or on the ground at once, and how many doors */
-export const MOST = 14, DOORS = 40;
+export const MOST = 15, DOORS = 40;
 /** what one throws: enough to read a face at 3 m and the edge of the way at 6. And a window, on the street before it */
 const POWER = 15, REACH = 11, ROOM = 7, ROOM_REACH = 7.5;
 /** m from the handle down to the middle of the flame, and to its foot */
@@ -32,7 +32,7 @@ function tin(): Shape {
 const OVER = [...ACROSS, ...HOME_LIGHTS];
 
 export class Lantern {
-  readonly at = new THREE.Vector3(0, -50, 0); much = 0; way: 'hand' | 'ground' | 'out' = 'out'; /** what the light has been told of it */ told: 'hand' | 'ground' | 'out' = 'out'; /** and how bright, for the wide light */ wide = 1;
+  readonly at = new THREE.Vector3(0, -50, 0); much = 0; way: 'hand' | 'ground' | 'out' = 'out'; /** only its light is ours: who holds it brings his own lantern */ bare = false; /** what the light has been told of it */ told: 'hand' | 'ground' | 'out' = 'out'; /** and how bright, for the wide light */ wide = 1;
   /** it is in somebody's hand, which is here (the city's metres) */
   hold(x: number, y: number, z: number, much = 1): void { this.at.set(x, y, z); this.much = much; this.way = 'hand'; }
   /** somebody put it down: its foot is here */
@@ -74,7 +74,7 @@ export class Lights {
   private window(i: number): number { return this.now[i]! * (0.96 + 0.04 * Math.sin(this.t * 5.1 + i * 1.7)); }
   draw(dt: number): void {
     this.t += dt; const { m, lanterns, level, lit } = this;
-    lanterns.forEach((l, i) => { const k = l.way === 'out' ? 0 : 1; level.array[i] = k * l.much * flame(this.t, i); m.makeScale(k, k, k).setPosition(l.at); this.glass.setMatrixAt(i, m); this.body.setMatrixAt(i, m); }); level.needsUpdate = this.glass.instanceMatrix.needsUpdate = this.body.instanceMatrix.needsUpdate = true;
+    lanterns.forEach((l, i) => { const k = l.way === 'out' || l.bare ? 0 : 1; level.array[i] = k * l.much * flame(this.t, i); m.makeScale(k, k, k).setPosition(l.at); this.glass.setMatrixAt(i, m); this.body.setMatrixAt(i, m); }); level.needsUpdate = this.glass.instanceMatrix.needsUpdate = this.body.instanceMatrix.needsUpdate = true;
     for (const i of this.fresh) { const a = this.now[i]!, b = this.to[i]!; this.now[i] = b > a ? Math.min(b, a + dt / 0.9) : Math.max(b, a - dt / 0.3); }
     for (let i = 0; i < DOORS; i++) { const v = this.window(i); lit.array[i * 2] = v; lit.array[i * 2 + 1] = v * 0.62; } lit.needsUpdate = true;
     if (this.reply >= 0) { this.reply += dt; for (let i = 0; i < ACROSS.length; i++) this.far.array[i] = Math.min(1, Math.max(0, this.reply - 2.5 - i * 1.4)) * (0.95 + 0.05 * Math.sin(this.t * 4.7 + i * 2.3)); this.far.needsUpdate = true; }
