@@ -296,6 +296,24 @@ page is still loaded anew:
 | 3, on the square      |     345 |    1,799 |
 | 4, back in the street |     345 |    1,632 |
 
+What the whole browser holds, in megabytes, main 4e72e35c (23 December, 00:50), 1440 x 900. "Page"
+and "graphics" are the two processes that count; an empty browser has 13 and 19:
+
+| Where he is             |  Page | Graphics | Raw data | Objects |
+|-------------------------|------:|---------:|---------:|--------:|
+| Square, page just open  | 3,037 |    2,570 |    1,479 |     276 |
+| 1, Stair Street         | 2,456 |    2,602 |    1,178 |     262 |
+| 2, on the square again  | 4,288 |    3,955 |    1,881 |     412 |
+| 3, Stair Street again   | 3,181 |    3,147 |    1,750 |     415 |
+| Phone size, square only | 2,616 |    2,112 |    1,199 |     265 |
+
+- Phone size is 390 x 844 with touch, on this Mac, not a phone. Its journeys are not measured.
+- Three.js keeps every thing it has drawn, and with it the scene, until that is let go by hand. The
+  city does not do so yet when he leaves it.
+- A second run, by the browser's own report: from the first to the second visit the graphics process
+  grows by 1,315. Ordinary memory in pieces of about 80 KB makes up 684 of that, the chip's own
+  memory 428. What the pieces are is not known yet.
+
 ### Hanging Village (22 December, 19:46)
 
 A picture at 1920 x 1200, graphics chip included: the middle of five rounds of 15 pictures drawn in a
@@ -345,6 +363,8 @@ going, while he stands still.
 | Black Streets, view      |     7.7 |    10.8 |   141 |   614,000 |
 | Engine Row, row          |     8.1 |     9.3 |   132 |   546,000 |
 | Engine Row, south        |     6.3 |     7.5 |   128 |   496,000 |
+| Engine Row, row, noon    |     6.4 |     8.4 |   128 |   536,000 |
+| Engine Row, south, noon  |     6.2 |     7.2 |   125 |   492,000 |
 
 The Four Towers' road is the only one that fell below 59 pictures a second: 48.
 Their lane is missing: he fell through there, so that run saw nothing of it.
