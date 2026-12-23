@@ -29,17 +29,25 @@ it('on the way out of an open district into the next open one no third name is r
   settle(() => true); /* (those that open only after a mission as well) */ const whole = (c: Card): string => c.partOf ?? c.id, open = CARDS.filter((c) => c.open); let ways = 0;
   for (const c of open) for (const w of c.ways ?? []) {
     const to = open.find((o) => o.id === w.to); if (!to) continue; let is: Card = c; ways++;
-    for (let m = -4; m <= 60; m++) { is = districtAt({ x: w.at.x + Math.sin(w.facing) * m, y: w.at.y + 0.1, z: w.at.z + Math.cos(w.facing) * m }, is) ?? is; expect([whole(c), whole(to)], `${c.id} to ${to.id}, ${m} m out`).toContain(whole(is)); }
+    // (as far as he can go: a shutter of the next one ends it)
+    const shut = (to.ways ?? []).filter((x) => !open.some((o) => o.id === x.to)), past = (p: { x: number; y: number; z: number }): boolean => shut.some(({ at, facing: f, wide, high }) => { const x = p.x - at.x, z = p.z - at.z, out = x * Math.sin(f) + z * Math.cos(f); return out > 0 && out < 3 && Math.abs(x * Math.cos(f) - z * Math.sin(f)) < wide / 2 + 1 && p.y > at.y - 4 && p.y < at.y + high; });
+    for (let m = -4; m <= 60; m++) { const p = { x: w.at.x + Math.sin(w.facing) * m, y: w.at.y + 0.1, z: w.at.z + Math.cos(w.facing) * m }; if (past(p)) break; is = districtAt(p, is) ?? is; expect([whole(c), whole(to)], `${c.id} to ${to.id}, ${m} m out`).toContain(whole(is)); }
   }
   settle(() => false); expect(ways).toBeGreaterThan(3);
 });
 it('on the bridge the last name stands until the next district begins', () => {
-  const pos = { x: -216, y: 250.2, z: 138 }, mmo = { area: null as { name: string } | null }, part = districts.begin({ game: { hero: { pos } }, mmo } as unknown as Parameters<typeof districts.begin>[0]) as { tick(dt: number): void }, at = (x: number, z = 141): string | undefined => { pos.x = x; pos.z = z; part.tick(1); return mmo.area?.name; };
+  const pos = { x: -216, y: 250.2, z: 138 }, mmo = { areas: [], area: null as { name: string } | null }, part = districts.begin({ game: { hero: { pos } }, mmo } as unknown as Parameters<typeof districts.begin>[0]) as { tick(dt: number): void }, at = (x: number, z = 141): string | undefined => { pos.x = x; pos.z = z; part.tick(1); return mmo.area?.name; };
   expect(mmo.area?.name).toBe('West Market'); expect(at(-150)).toBe('West Market'); expect(at(-60)).toBe('West Market'); expect(at(-10, 110)).toBe('Dragon Gate Square'); expect(at(-60)).toBe('Dragon Gate Square'); expect(at(-150)).toBe('Dragon Gate Square'); expect(at(-200)).toBe('West Market');
 });
 it('the name stays when the parts of a district end with it and take it along', () => {
-  const card = CARDS.find((c) => c.open && !c.partOf)!, { min, max } = card.box, pos = { x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }, mmo = { area: null as { id: string; name: string } | null };
+  const card = CARDS.find((c) => c.open && !c.partOf)!, { min, max } = card.box, pos = { x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }, mmo = { areas: [], area: null as { id: string; name: string } | null };
   const part = districts.begin({ game: { hero: { pos } }, mmo } as unknown as Parameters<typeof districts.begin>[0]) as { tick(dt: number): void }, was = mmo.area!.name;
   part.tick(0.02); mmo.area = null; Object.assign(pos, { x: 9000, z: 9000 }); part.tick(0.02); expect(mmo.area!.name).toBe(was);
   mmo.area = { id: 'city', name: 'the whole city' }; part.tick(0.02); expect(mmo.area.name).toBe(was);
+});
+// (23 December 2026: whoever walked or travelled from one district into the next read no "Hidden things 2/7" on his map there)
+it('what he found in a district is on his map also when its things were near him before he crossed over', () => {
+  const card = CARDS.find((c) => c.open && !c.partOf)!, { min, max } = card.box, pos = { x: 9000, y: 0, z: 9000 }, told = { id: card.id, name: card.name, found: [{ word: 'Hidden things', have: 2, of: 7 }] }, mmo = { areas: [told], area: null as unknown };
+  const part = districts.begin({ game: { hero: { pos } }, mmo } as unknown as Parameters<typeof districts.begin>[0]) as { tick(dt: number): void };
+  Object.assign(pos, { x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }); mmo.area = told; for (let i = 0; i < 60; i++) part.tick(0.05); expect(mmo.area).toEqual(told);
 });

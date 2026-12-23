@@ -16,7 +16,8 @@ export default {
     const looks = (): void => {
       const now = districtAt(game.hero.pos, is) ?? is; if (now === is) return;
       const whole = now?.partOf ?? now?.id, was = is?.partOf ?? is?.id; is = now; if (whole === was) return;
-      mmo.area = now ? { id: now.partOf ?? now.id, name: now.name, found: [] } : null;
+      // (his finds are counted there already when that district had something near him before he crossed over: explore.ts says it once, and an empty list over it stayed for good)
+      mmo.area = now ? mmo.areas.find((a) => a.id === whole) ?? { id: whole!, name: now.name, found: [] } : null;
     };
     looks(); // (at once: the first name he reads is that of the district he comes up in, not the city's)
     return {
