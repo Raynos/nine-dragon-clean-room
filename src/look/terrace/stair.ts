@@ -48,7 +48,7 @@ const shut = (id: string, at: number, y: number) => ({ id, at, y, wide: 1.2, hig
 /** a hole for one of the catalogue's whole shop fronts, which has its own room behind the glass (by-hand.ts puts it there) */
 const whole = (id: string, at: number, wide: number, high: number) => ({ id, at, y: foot.y, wide, high, open: false, through: true });
 export const PLAN: StreetPlan = {
-  id: 'stair-street', seed: 31,
+  id: 'steep-stair', seed: 31,
   way: [{ at: [0, foot.y, 45.6], free: 2 }, { at: [0, foot.y, 43.4], free: 7.6 }, { at: [0, foot.y, foot.z], free: 7.6, steps: lower.n }, { at: [0, middle.y, middle.to], free: 7.6 }, { at: [0, middle.y, middle.z], free: 7.6, steps: upper.n }, { at: [0, 0, shelf], free: 7.6 }, { at: [0, 0, 1], free: 1.8 }],
   fronts: [
     // (a front over 9.5 m long is drawn as several houses, and the wall between two of them stood in the hall. So the theatre is one, as wide as its hall, with a wing on either side)

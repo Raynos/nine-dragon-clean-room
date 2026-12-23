@@ -28,7 +28,7 @@ const IN = ALONG.turn, OUT = IN + 180;
 const FOOT = -7.82, WALL = 4.4;
 export const BY_HAND: Readonly<Record<string, readonly Placed[]>> = {
   // mission 3's stair, from its foot: he starts at z 41 and looks up towards z 0
-  'stair-street': [
+  'steep-stair': [
     // the barber's, on the left
     { name: 'barber-pole', at: [-WALL + .02, FOOT + 1.5, 34.95], turn: 90, small: true },
     // tonight's plays: a stand at the foot of the steps, and bills beside the doors
@@ -82,7 +82,7 @@ export const BY_HAND: Readonly<Record<string, readonly Placed[]>> = {
 /** what the kit has itself, hung by hand: paper lanterns along the shops on the right */
 const rows = (b: Block): void => { b.draw('lanterns', [WALL - .34, FOOT + 3.7, 42.2], 0, { seed: 4, open: true, to: [0, .1, -3.6] }); b.draw('lanterns', [WALL - .34, FOOT + 3.75, 38.5], 0, { seed: 7, open: true, to: [0, 0, -3.2] }); };
 const FROM_KIT: Readonly<Record<string, (b: Block) => void>> = {
-  'stair-street': rows,
+  'steep-stair': rows,
   [DARK_STREET.id]: darkThings,
   '15.s127': (b) => greens(b, 211, [3.5, -4.7], [[56.6, 1, 6], [62.8, -1, 5], [69.4, 1, 3], [70, -1, 7], [86.8, 1, 5], [84, -1, 6]]),
   '15.s135': (b) => greens(b, 140, [2.6, -4.2], [[54.4, -1, 5], [67, 1, 6], [74.8, -1, 6], [81.4, 1, 3]]),
