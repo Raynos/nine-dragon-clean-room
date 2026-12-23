@@ -41,8 +41,8 @@ const SEAT = { x: LIES.x + POST.x - .75, y: LIES.y, z: LIES.z + POST.z + .35 };
 const faces = (from: Vec, to: Vec): number => Math.atan2(to.x - from.x, to.z - from.z);
 /** Shing talks from the screens first, for the soup is his idea and Mrs Fong answers him. But nobody waits for him longer than so (s); and so near one is in his hearing, and at the soup (m) */
 const SHING = 32, HEARS = 34, SIPS = 3.2;
-/** from the railing to the counter: over the road, up into the hall, and out by its back */
-const DOOR = { x: OPENING.x, y: 251.4, z: (OPENING.z0 + OPENING.z1) / 2 }, TO_TEA: readonly Corner[] = [{ x: 160, y: 250.15, z: -19 }, { x: 171, y: 250.2, z: -2 }, { x: 186, y: 250.2, z: 12.9 }, { x: 193, y: 251.4, z: 11.9 }, { x: 198.9, y: 251.4, z: 11.9 }, DOOR];
+/** from the railing to the counter: over the road, round the high foot of the station's tower (straight on he hung at its corner), up into the hall, out by its back and past the first stools */
+const DOOR = { x: OPENING.x, y: 251.4, z: (OPENING.z0 + OPENING.z1) / 2 }, TO_TEA: readonly Corner[] = [{ x: 160, y: 250.15, z: -19 }, { x: 171, y: 250.1, z: -2 }, { x: 177, y: 250.1, z: 9 }, { x: 180, y: 250.1, z: 12 }, { x: 188.5, y: 250.2, z: 12 }, { x: 193, y: 251.4, z: 11.9 }, { x: 198.9, y: 251.4, z: 11.9 }, DOOR, { x: 202.1, y: TEA.floor, z: 13.4 }];
 /** and up the porters' stair to the platform (five times there and back), out to its south end, and up on to the footbridge */
 const TO_FEI: readonly Corner[] = [DOOR, ...[0, 1, 2, 3, 4].flatMap((n) => { const y = 251.4 + n * 5.54; return [{ x: 198, y, z: 11.9 }, { x: 198, y: y + 2.77, z: 17.8 }, { x: 200, y: y + 2.77, z: 17.8 }, { x: 200, y: y + 5.54, z: 11.9 }]; }), { x: 192.5, y: 279.13, z: 11.9 }, { x: 192.5, y: 279.13, z: 16.2 }, { x: 187.5, y: BRIDGE.foot, z: 16.2 }, { x: BRIDGE.x, y: BRIDGE.deck, z: 5.2 }];
 /** so far under the wall's foot he has fallen off its yard (m) */
