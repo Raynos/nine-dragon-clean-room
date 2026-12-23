@@ -6,7 +6,8 @@ import { Green } from '../../look/green/green';
 import { Set4 } from '../../one/m4/build';
 import type { V3 } from '../../one/m4/paints';
 import type { Asked, Looks } from '../../zone/city/district';
-import { plates } from './dressing';
+import { openFirstStation } from '../../look/catalogue/first-station';
+import { HUNG, plates } from './dressing';
 import { parts } from './hall';
 import { FLOOR as F } from './where';
 import { zone } from './zone';
@@ -18,6 +19,7 @@ const pause = (): Promise<void> => new Promise((done) => { setTimeout(done, 16);
 export async function load(_: Asked): Promise<Looks> {
   const sets: Set4[] = [], things: THREE.Object3D[] = []; for (const part of parts(false, true)) { const s = new Set4(); part(s); sets.push(s); await pause(); }
   things.push(...plates());
+  if (typeof document !== 'undefined') try { const kit = await openFirstStation(), g = new Green(); for (const [name, at, turn, near] of HUNG()) g.at(at, turn, () => kit.put(g, name, { dirt: 0.75, ...(near === undefined ? {} : { near }) })); const m = kit.mesh(g); m.castShadow = false; things.push(m); await pause(); } catch (e) { console.warn('the station has no set:', e); }
   if (typeof document !== 'undefined') try { const kit = await openKitchenStreet(), g = new Green(); for (const [name, at, turn] of GEAR) g.at(at, turn, () => kit.put(g, name, { dirt: 0.6 })); const m = kit.mesh(g); m.castShadow = false; things.push(m); } catch (e) { console.warn('the station has no kitchen:', e); }
   return { look: { shapes: Object.fromEntries(sets.map((s, i) => [`part ${i}`, s.shape])) }, things, lamps: sets.flatMap((s) => s.shape.lamps), solids: sets.flatMap((s) => s.light), ground: { solids: [...sets.flatMap((s) => s.solids), /* the kitchen */ { x: -65.6, y: F + 0.5, z: -1.3, hx: 2.1, hy: 0.5, hz: 0.45, tone: 'wall' }] }, zone };
 }
