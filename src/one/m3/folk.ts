@@ -23,6 +23,7 @@ import { groundAt } from './stair';
 import { downTo } from './gate';
 import { sign } from './signs';
 import { beforeTalk } from '../../game/talk-view';
+import { BAREHEADED } from '../../zone/shops/noodle-man';
 
 const DARK: RGB = [0.014, 0.012, 0.012], GREY: RGB = [0.2, 0.2, 0.21], LEGS: RGB = [0.04, 0.045, 0.06], BOOT: RGB = [0.04, 0.03, 0.025];
 const plain = (coat: RGB, hem: number, legs: RGB, hair: Outfit['hair'], more: Partial<Outfit> = {}): Outfit => ({ coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem, flare: 0.08, sleeve: 1.8, sash: null, belt: null }, trousers: legs, boots: { col: BOOT, top: 1.2, sole: 0.016 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair, held: null, ...more });
@@ -36,7 +37,7 @@ export const ROLES = {
   /** the last one who tried, and the two who bring him down (the climb) */
   big: { seed: 88, params: { height: 1.98, build: 1, muscle: 1, sex: 0, age: 38, skin: 0.47 }, outfit: plain([0.1, 0.05, 0.035], 0.7, LEGS, { col: DARK, style: 'short' }, { wraps: [0.4, 0.36, 0.28] }) },
   left: { seed: 91, params: { height: 1.7, build: 0.2, muscle: 0.7, sex: 0, age: 30, skin: 0.55 }, outfit: plain([0.05, 0.07, 0.08], 0.72, LEGS, { col: DARK, style: 'short' }) },
-  right: { seed: 95, params: { height: 1.74, build: 0.1, muscle: 0.6, sex: 0, age: 44, skin: 0.32 }, outfit: plain([0.12, 0.1, 0.06], 0.72, LEGS, { col: GREY, style: 'short' }) },
+  /** the noodle man: one man wherever one meets him, here without his cap */ right: BAREHEADED,
   kang: KANG,
 } satisfies Record<string, GangRole>;
 export type Who = keyof typeof ROLES;
