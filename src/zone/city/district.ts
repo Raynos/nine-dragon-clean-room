@@ -33,6 +33,7 @@ export interface Card {
    *  `covers` it is not seen but still in his way */ unpainted?: readonly Box[];
   /** Where the lens may be without seeing anything of it, such as the deck over a hall: there it is in, but not drawn, and its people rest. Boxes that
    *  touch have to overlap by more than 2 m */ unseen?: readonly Box[];
+  /** Not in the city yet, as if there were no card: finished, but it waits for something. Take the line out and it is there */ waits?: true;
   /** places by name, for camps, givers, shops, finds, travel: `game.marks['<id>/<name>']` */ spots: Readonly<Record<string, Mark>>;
   /** Travel stops: a spot's name, and the name on the sign that stands there: `{ stop: 'West Market' }`. Whoever has walked up to it can come back from any other */ stops?: Readonly<Record<string, string>>;
   /** Once he has finished that mission, this lies over the card (`settle`): another `walk`, other `spots`, pieces that are `gone` from then on, or, with
@@ -73,7 +74,7 @@ export const seen = ({ unseen = [] }: Pick<Card, 'unseen'>, { x, y, z }: Vec, wa
 const cards = import.meta.glob<Card>('../../districts/*/card.ts', { eager: true, import: 'card' }), looks = import.meta.glob<(o: Asked) => Promise<Looks>>('../../districts/*/look.ts', { import: 'load' });
 /** `?fence=0`, on a development server only: no district counts as open, nor after a mission (`after`). Then there is no border (edge.ts) and every spot is known, for whoever builds */
 export const FENCE = !(import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).get('fence') === '0');
-export const CARDS: readonly Card[] = Object.values(cards).map((c) => (FENCE ? c : { ...c, open: undefined, ...(c.after && { after: { ...c.after, card: { ...c.after.card, open: undefined } } }) }));
+export const CARDS: readonly Card[] = Object.values(cards).filter((c) => !c.waits).map((c) => (FENCE ? c : { ...c, open: undefined, ...(c.after && { after: { ...c.after, card: { ...c.after.card, open: undefined } } }) }));
 /** only its code is fetched, nothing made of it */
 export const codeOf = async (id: string): Promise<void> => { await looks[`../../districts/${id}/look.ts`]?.(); };
 /** m he may be out of a box and still be there, so that nothing flickers at an edge */
