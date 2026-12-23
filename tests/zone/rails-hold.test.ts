@@ -123,7 +123,7 @@ function leapsAt(place: Place, { p, out: [ox, oz], run }: Drop, hard: boolean, n
 /** every edge with a drop in the districts asked for: a table, and each place where he comes down more than 6 m below */
 for (const card of tried) test.skipIf(!existsSync(path) || !env.DROPS)(`${card.id}: leaps at every edge of a floor`, async () => {
   const { place, all } = await placeOf(card), laid = Object.values(rows).flat().map(edge).filter((b) => near(b, areasOf(card))); place.phys.addStatic(laid); place.phys.step(); place.phys.refreshQueries();
-  const by = `drops ${card.id}`; for (const b of await solidsOf(card)) { if (b.edge) continue; const { min, max } = shuts(b); if (max.y > min.y) nav.close(min, max, by); }
+  const by = `drops ${card.id}`; for (const b of await solidsOf(card)) { if (b.edge) continue; const { min, max, on } = shuts(b); if (max.y > min.y) nav.close(min, max, by, on); }
   const { all: edges, edges: many, skipped } = dropsIn(card, place, nav, spotsOf(card)), nets = [...softs.values()].flat(), over: (Drop & { fell: number })[] = [], stuck: Drop[] = []; nav.open(by); let some = 0, caught = 0; const t0 = Date.now();
   for (const d of edges) { let fell = 0, moved = 0; for (const hard of [false, true]) { const r = leapsAt(place, d, hard, nets); if (r.net) caught++; else fell = Math.max(fell, r.fell); moved = Math.max(moved, r.moved); if (fell > 6) break; } if (fell > 6) over.push({ ...d, fell }); else if (moved < .5) stuck.push(d); else if (fell > 2) some++; }
   console.log(`DROPS ${card.id} | edges ${many} | leapt at ${edges.length} | over ${over.length} | comes down 2 to 6 m ${some} | did not move ${stuck.length} | in a net ${caught} | not tried: house wall ${skipped.wall}, less than 2 m down ${skipped.shallow}, meant ${skipped.meant} | ${all.length} solids, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
@@ -170,7 +170,7 @@ function walksOff(place: Place, { p, out: [ox, oz] }: Bare): boolean {
   for (let t = 0; t < 1.5; t += M.tick) { pad.now += M.tick; pad.world(ox, oz, look); h.tick(pad, look); place.phys.step(); if (h.pos.y < p.y - 3) return true; } return false;
 }
 for (const card of tried) test.skipIf(!existsSync(path) || !env.LIST)(`${card.id}: where a floor ends over a drop and nothing stands there`, async () => {
-  const { place, all } = await placeOf(card), by = `list ${card.id}`; for (const b of await solidsOf(card)) { if (b.edge) continue; const { min, max } = shuts(b); if (max.y > min.y) nav.close(min, max, by); }
+  const { place, all } = await placeOf(card), by = `list ${card.id}`; for (const b of await solidsOf(card)) { if (b.edge) continue; const { min, max, on } = shuts(b); if (max.y > min.y) nav.close(min, max, by, on); }
   const left = new Set(bareIn(card, all, place, nav, Object.values(card.spots).map((q) => q.at)).filter((b) => walksOff(place, b))); nav.open(by);
   // (side by side, and facing the same way, they are one)
   const runs: Bare[][] = []; for (const first of left) { left.delete(first); const run = [first]; for (const r of run) for (const q of left) if (q.out[0] === r.out[0] && q.out[1] === r.out[1] && Math.hypot(q.p.x - r.p.x, q.p.z - r.p.z) < 1.2 && Math.abs(q.p.y - r.p.y) < .7) { left.delete(q); run.push(q); } runs.push(run); }

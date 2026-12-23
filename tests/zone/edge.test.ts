@@ -35,6 +35,17 @@ test('a stall shuts the floor it stands on, a paving stone does not, and a roof 
   // (turned by a quarter it is as wide as it was deep)
   const turned = { ...box, y: 0.5, hy: 0.5, rot: { x: 0, y: Math.SQRT1_2, z: 0, w: Math.SQRT1_2 } }; expect(on(turned, 0, 1.5)).toBe(false); expect(on(turned, 0, 0.7)).toBe(true);
 });
+// (Temple Street's wall of stone doors, 52 m long: two of three grave robbers had no floor within 4 m on their map, and were gone before he saw them)
+test('what stands askew shuts the floor under it, and not the whole box round it', () => {
+  const a = -31.34 * Math.PI / 180, wall = { tone: 'wall' as const, x: 0, y: 9, z: 0, hx: 0.74, hy: 9, hz: 26, rot: { x: 0, y: Math.sin(a / 2), z: 0, w: Math.cos(a / 2) } }, { min, max, on } = shuts(wall);
+  const at = (u: number, v: number) => [u * Math.cos(a) + v * Math.sin(a), -u * Math.sin(a) + v * Math.cos(a)] as const, shut = (u: number, v: number): boolean => { const [x, z] = at(u, v); return x >= min.x && x <= max.x && z >= min.z && z <= max.z && on!(x, 0, z); };
+  for (const v of [-25, 0, 25]) { expect(shut(0, v)).toBe(true); expect(shut(0.95, v)).toBe(true); expect(shut(1.3, v)).toBe(false); expect(shut(-8, v)).toBe(false); } expect(shuts({ ...wall, rot: undefined }).on).toBeUndefined();
+});
+test('a ramp shuts the floor under it while a man is taller than the room there, and never the one on it', () => {
+  const a = 30 * Math.PI / 180, ramp = { tone: 'floor' as const, x: 0, y: 3, z: 0, hx: 6, hy: .1, hz: 1, rot: { x: 0, y: 0, z: Math.sin(a / 2), w: Math.cos(a / 2) } }, { min, max, on } = shuts(ramp), top = (x: number): number => 3 + x * Math.tan(a) + .1 / Math.cos(a);
+  const shut = (x: number, y: number, z = 0): boolean => y >= min.y && y <= max.y && z >= min.z && z <= max.z && on!(x, y, z);
+  for (const x of [-4.8, -2, 0, 2, 4.8]) { expect(shut(x, top(x))).toBe(false); expect(shut(x, top(x) - 1)).toBe(true); expect(shut(x, top(x) - 1, 1.2)).toBe(true); expect(shut(x, top(x) - 1, 1.4)).toBe(false); expect(shut(x, top(x) - 2.5)).toBe(false); }
+});
 test('a long wall counts as it stands, turned by a quarter', () => {
   const { hx, hz } = spread({ x: 0, y: 0, z: 0, hx: 4.5, hy: 1, hz: 0.2, yaw: Math.PI / 2 }); expect(hx).toBeCloseTo(0.2); expect(hz).toBeCloseTo(4.5);
 });

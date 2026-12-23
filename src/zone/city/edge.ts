@@ -34,6 +34,12 @@ export class Edge {
 const STEP = 0.45, TALL = 1.7, WIDE = 0.3;
 /** The heights and places where nobody can stand for this solid thing: floors less than a man under it, or more than a step below its top.
  *  The enemies' floors were felt in the city alone; what a district adds shuts them here (open.ts) */
-export function shuts(b: Solid): { min: Vec; max: Vec } {
-  const { x, y, z, hx, hy, hz } = spread(b); return { min: { x: x - hx - WIDE, y: y - hy - TALL, z: z - hz - WIDE }, max: { x: x + hx + WIDE, y: y + hy - STEP, z: z + hz + WIDE } };
+export function shuts(b: Solid): { min: Vec; max: Vec; /** What stands askew or leans shuts only where a man on that floor would be inside it, and not all of the upright box round it: a wall of 52 m took its whole street from them */ on?: (x: number, y: number, z: number) => boolean } {
+  const { x, y, z, hx, hy, hz } = spread(b), box = { min: { x: x - hx - WIDE, y: y - hy - TALL, z: z - hz - WIDE }, max: { x: x + hx + WIDE, y: y + hy - STEP, z: z + hz + WIDE } }; if (!b.rot) return box;
+  // (its three own ways, in the city's; does each lie along one of the city's, its box is the thing itself)
+  const { x: i, y: j, z: k, w } = b.rot, own = [[1 - 2 * (j * j + k * k), 2 * (i * j + k * w), 2 * (i * k - j * w), b.hx], [2 * (i * j - k * w), 1 - 2 * (i * i + k * k), 2 * (j * k + i * w), b.hy], [2 * (i * k + j * w), 2 * (j * k - i * w), 1 - 2 * (i * i + j * j), b.hz]] as const;
+  if (own.every(([p, q, r]) => Math.max(Math.abs(p), Math.abs(q), Math.abs(r)) > 1 - 1e-6)) return box;
+  const wide = own.map(([, q, , h]) => h + WIDE * Math.sqrt(Math.max(0, 1 - q * q)));
+  // (he is a line from a step over the floor up to his head: which part of it lies between each pair of its sides, and is anything left?)
+  return { ...box, on: (px, py, pz) => { let from = STEP, to = TALL; for (let n = 0; n < 3; n++) { const [p, q, r] = own[n]!, e = wide[n]!, d = (px - x) * p + (py - y) * q + (pz - z) * r; if (Math.abs(q) < 1e-6) { if (Math.abs(d) > e) return false; continue; } const a = (-e - d) / q, c = (e - d) / q; from = Math.max(from, Math.min(a, c)); to = Math.min(to, Math.max(a, c)); if (from > to) return false; } return true; } };
 }
