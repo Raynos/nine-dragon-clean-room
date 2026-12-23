@@ -5,8 +5,9 @@ import type { Shapes } from '../../zone/city/shapes';
 import { ALLEYS, BARRELS, SAILS, byHand, paving } from './dressing';
 import { guards } from './edge';
 import { RAILS } from './engine';
+import { KEPT, STAND } from './keepers';
 import { PLAN } from './plan';
-import { BACK, BRAKE, DECK, FIVE, GATE, LIP, ROAD, SHELF, by, type V2 } from './where';
+import { BACK, BRAKE, DECK, DRUM, FIVE, GATE, LIP, MOUTH, ROAD, SHELF, by, type V2 } from './where';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
 const RAD = Math.PI / 180;
@@ -17,10 +18,13 @@ export function solidsOf(): Flat[] {
   const out: Flat[] = [], at = (u: number, v: number): V2 => { const p = by(FIVE, u, v); return [p[0], p[2]]; };
   for (const line of LIP) line.slice(1).forEach((b, i) => out.push(wall(line[i]!, b, ROAD, 1.1, .1)));
   for (const line of BACK) line.slice(1).forEach((b, i) => out.push(wall(line[i]!, b, SHELF, 1.3, .36)));
+  out.push(wall([MOUTH.x, MOUTH.north], [MOUTH.x, MOUTH.south], ROAD, MOUTH.high, .1));
   for (const a of ALLEYS) out.push(wall([a.x, a.z - a.half], [a.x, a.z + a.half], SHELF, 3.5, .3));
   out.push(wall([GATE.x, GATE.z - GATE.wide / 2], [GATE.x, GATE.z + GATE.wide / 2], SHELF, 2.6, .2), { x: BRAKE.x, y: ROAD + .4, z: BRAKE.z, hx: .3, hy: .4, hz: .25, yaw: 0 });
   for (const [x, z] of BARRELS) out.push({ x, y: ROAD + .45, z, hx: .28, hy: .45, hz: .28, yaw: 0 }); for (const [x, z] of SAILS) out.push({ x, y: ROAD + 1, z, hx: .2, hy: 1, hz: 1, yaw: 0 });
   for (const z of [-156, -150.4, -136.4]) out.push({ x: -224, y: ROAD + .5, z, hx: .4, hy: .5, hz: 1.15, yaw: 0 });
+  out.push({ x: DRUM.x, y: ROAD + .45, z: DRUM.z, hx: .28, hy: .45, hz: .28, yaw: 0 });
+  for (const { x, z, turn, solid: q } of KEPT) if (q) out.push({ x, y: ROAD + q[1], z, hx: q[0], hy: q[1], hz: q[2], yaw: turn * RAD });
   const m = at((DECK.u0 + DECK.u1) / 2, (DECK.v0 + DECK.v1) / 2); out.push({ x: m[0], y: DECK.y - .1, z: m[1], hx: (DECK.u1 - DECK.u0) / 2, hy: .1, hz: (DECK.v1 - DECK.v0) / 2, yaw: FIVE.turn * RAD });
   for (const [a, b] of RAILS) out.push(wall(at(...a), at(...b), DECK.y, 1.1, .08)); return out;
 }
@@ -29,5 +33,7 @@ export const shapes: Shapes = () => {
   const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); paving(look.wet);
   // (the kit's shop lamps are made for a narrow street: under this open sky they burn the walls white)
   for (const l of lamps) if (l.kind !== 'lamp') l.power *= .25;
+  // (and the one that hangs a hand's breadth over the tea stand's awning only glows)
+  for (const l of lamps) if (l.kind !== 'lamp' && Math.abs(l.at[0] - STAND.x) < 1.6 && Math.abs(l.at[2] - STAND.z) < 1.8) { l.power *= .1; l.colour = [1, .46, .1]; }
   return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hy > .5 && q.hx * q.hz > .2)], ground: { solids: [...own.map(solid), ...guards()] } };
 };

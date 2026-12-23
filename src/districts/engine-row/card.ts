@@ -13,7 +13,7 @@
 import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
 import { after } from './m6';
-import { BRAKE, LIP, ROAD } from './where';
+import { BRAKE, ROAD } from './where';
 
 const RAD = Math.PI / 180, mark = (x: number, z: number, degrees: number, y: number = ROAD): Mark => ({ at: { x, y: y + .05, z }, facing: degrees * RAD });
 /** Engine five may be braked until he has finished that mission. From then on the story counts on each of the last three that run, and engine three stands. What
@@ -23,7 +23,8 @@ export const card: Card = {
   id: 'engine-row', number: 23, name: 'Engine Row',
   box: { min: { x: -250.4, y: 440, z: -222 }, max: { x: -217, y: 490, z: -84 } },
   walk: [{ min: { x: -242, y: 447, z: -164 }, max: { x: -221.5, y: 470, z: -86 } }],
-  ways: [{ at: { x: -225.6, y: ROAD, z: -163.2 }, facing: Math.PI, wide: 6, high: 4, over: 4, to: 'engine-row-north' }, { at: { x: LIP[0]!.at(-1)![0], y: ROAD, z: -125.5 }, facing: 90 * RAD, wide: 1.9, high: 3, over: 4, to: 'last-stair' }],
+  // (the gangway to the Last Stair is barred by the row itself: where.ts, MOUTH)
+  ways: [{ at: { x: -225.6, y: ROAD, z: -163.2 }, facing: Math.PI, wide: 6, high: 4, over: 4, to: 'engine-row-north' }],
   // the city's houses, sheds and engines, which are drawn here anew. Its gangway and the feet of the engines stay as they are
   covers: [{ min: { x: -250.4, y: 449, z: -164 }, max: { x: -217, y: 490, z: -127 } }, { min: { x: -250.4, y: 449, z: -127.1 }, max: { x: -223.2, y: 490, z: -123.9 } }, { min: { x: -250.4, y: 449, z: -132.4 }, max: { x: -223.2, y: 490, z: -120 } }, { min: { x: -250.4, y: 449, z: -124 }, max: { x: -217, y: 490, z: -84 } }, { min: { x: -250.4, y: 457, z: -222 }, max: { x: -217, y: 490, z: -164 } }],
   after, stops: { stop: 'Engine Row' },

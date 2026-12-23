@@ -58,17 +58,17 @@ describe('the edge of Engine Row', () => {
     fell.length = 0; for (const [x, z, a] of [[-240, -112, -90], [-240, -114, -60], [-239.6, -118.6, -130], [-240, -106.4, -90], [-240, -100, -90], [-240, -90, -135], [-235, -89.6, 0], [-229.8, -89.8, 40], [-228.4, -91, 45]] as const) for (const how of HOWS) tell(`${x}, ${z}, ${a} deg, ${how}`, tries({ x, y: ROAD + .1, z }, a * Math.PI / 180, how));
     expect(fell).toEqual([]);
   }, 120_000);
-  it('holds him at the mouth of the gangway and on it, and lets him walk up', () => {
+  it('holds him at the barred mouth of the gangway, and beside it on both sides of its bars', () => {
     fell.length = 0; for (const z of [-126, -125.45, -124.9]) for (const a of [90, 60, 120, 30, 150]) for (const how of HOWS) tell(`from ${z}, ${a} deg, ${how}`, tries({ x: -224.4, y: ROAD + .1, z }, a * Math.PI / 180, how, 1.5));
     /* (its top belongs to the Last Stair's landing, which is that district's) */ for (const x of [-221.5, -220, -219]) for (const a of [0, 180, 40, 140]) for (const how of HOWS) tell(`on it at ${x}, ${a} deg, ${how}`, tries({ x, y: 450 + (x + 223.5) * .361 + .25, z: -125.45 }, a * Math.PI / 180, how, 1.4));
-    expect(fell).toEqual([]); expect(Number(tries({ x: -224.4, y: ROAD + .1, z: -125.45 }, Math.PI / 2, 'runs', 2.2).at.split(', ')[1])).toBeGreaterThan(452.5);
+    expect(fell).toEqual([]); expect(Number(tries({ x: -224.4, y: ROAD + .1, z: -125.45 }, Math.PI / 2, 'runs', 2.2).at.split(',')[0])).toBeLessThan(-223);
   }, 120_000);
   it('lets him leave with the umbrella open', () => { expect(Number(tries({ x: -225, y: ROAD + .1, z: -140 }, Math.PI / 2, 'jumps', 3, true).at.split(',')[0])).toBeGreaterThan(-221); }, 60_000);
 });
 
 afterEach(() => settle(() => false));
-it('opens after mission 6 and not before: every spot of it is inside, and both ways out are shut', () => {
+it('opens after mission 6 and not before: every spot of it is inside, and its only way out is shut', () => {
   const mine = () => CARDS.find((c) => c.id === card.id)!; settle((id) => /^m[1-5]$/.test(id)); expect(mine().open).toBeFalsy();
   settle((id) => /^m[1-6]$/.test(id)); expect(mine().open).toBe(true); const e = new Edge([mine()]);
-  for (const [k, { at }] of Object.entries({ ...mine().spots, ...zone.spots })) expect(e.inside(at), k).toBe(true); expect(closed([mine()], () => true).length).toBe(2);
+  for (const [k, { at }] of Object.entries({ ...mine().spots, ...zone.spots })) expect(e.inside(at), k).toBe(true); expect(closed([mine()], () => true).length).toBe(1);
 });
