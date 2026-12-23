@@ -21,8 +21,9 @@ const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: num
 /** the same nets as what catches him: they take any fall */
 export const softsOf = (): Soft[] => [...NETS.map((n) => [n, NET] as const), ...RING.map((n) => [n, HIGH] as const)].map(([{ x0, x1, z0, z1 }, y], i) => ({ ...box(x0, x1, y - .12, y, z0, z1), id: `kite-net-${i}`, kind: 'net' }));
 /** The net round the engine house, just under its roof: from up there it is further down than anybody's legs bear. So far out from the roof's edge it reaches. In the north
- *  the roof of the next house adjoins, where the ridge begins: there it is open, but for the two corners beside that house (`NEXT`: from x to x) */
-const WIDE = 3; export const NEXT = [175.8, 183.8] as const, HIGH = 418, AROUND = { x0: ENGINE.x - ENGINE.hx - WIDE, x1: ENGINE.x + ENGINE.hx + WIDE, z0: ENGINE.z - ENGINE.hz - WIDE, z1: ENGINE.z + ENGINE.hz + WIDE } as const;
+ *  the ridge begins, whose nets carry it on (ridge.ts): there it is open */
+const WIDE = 3; export const HIGH = 418, AROUND = { x0: ENGINE.x - ENGINE.hx - WIDE, x1: ENGINE.x + ENGINE.hx + WIDE, z0: ENGINE.z - ENGINE.hz - WIDE, z1: ENGINE.z + ENGINE.hz + WIDE } as const;
+/** where the footbridge (ridge.ts) crosses its south rim, from x to x */ export const GAP = [185.95, 187.75] as const;
 export const RING = [
   { x0: AROUND.x0, x1: AROUND.x0 + WIDE + .1, z0: AROUND.z0, z1: AROUND.z1 }, { x0: AROUND.x1 - WIDE - .1, x1: AROUND.x1, z0: AROUND.z0, z1: AROUND.z1 },
   { x0: AROUND.x0 + WIDE + .1, x1: AROUND.x1 - WIDE - .1, z0: AROUND.z1 - WIDE - .1, z1: AROUND.z1 },
@@ -41,8 +42,9 @@ export const rimsOf = (): Solid[] => [
   // and on both sides of the narrow piece from its top to the bridge
   rim(170.56, -126.45, 1, BRIDGE.top - .1, STAIR.top + 10, 270), rim(172.24, -126.45, 1, BRIDGE.top - .1, STAIR.top + 10, 90),
   rim((END.x0 + END.x1) / 2, END.z, END.x1 - END.x0 + .1, STREET - .3, STREET + 18, 0), rim(END.x0, -100.7, 5, STREET - .3, OVER, 270),
-  ...([[AROUND.x0 + .1, ENGINE.z, 270], [AROUND.x1 - .1, ENGINE.z, 90], [ENGINE.x, AROUND.z1 - .1, 0]] as const).map(([x, z, out]) => rim(x, z, out ? AROUND.z1 - AROUND.z0 : AROUND.x1 - AROUND.x0, HIGH - .1, HIGH + 13, out)),
-  ...([[AROUND.x0, NEXT[0]], [NEXT[1], AROUND.x1]] as const).map(([a, b]) => rim((a + b) / 2, AROUND.z0 + .1, b - a, HIGH - .1, HIGH + 13, 180)),
+  ...([[AROUND.x0 + .1, ENGINE.z, 270], [AROUND.x1 - .1, ENGINE.z, 90]] as const).map(([x, z, out]) => rim(x, z, AROUND.z1 - AROUND.z0, HIGH - .1, HIGH + 13, out)),
+  // (open where the footbridge passes over it)
+  ...([[AROUND.x0, GAP[0]], [GAP[1], AROUND.x1]] as const).map(([a, b]) => rim((a + b) / 2, AROUND.z1 - .1, b - a, HIGH - .1, HIGH + 13, 0)),
 ];
 export const solidsOf = (): Solid[] => [
   ...PLANKS.map((p) => box(p.x0, p.x1, p.y - .08, p.y, p.z - .52, p.z + .52)),

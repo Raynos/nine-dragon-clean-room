@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import places from '../../pages/city/places.json';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
+import { ridgeRims, ridgeSolids } from '../../src/districts/kite-roofs/ridge';
 import { GUSTS, blows, gustOf } from '../../src/districts/kite-roofs/air';
 import { BRIDGE, ENGINE, HALF, HOUSES, LINE, NET, STAIR, STREET, middle } from '../../src/districts/kite-roofs/where';
 import { hooks } from '../../src/districts/kite-roofs/hooks';
@@ -41,8 +42,8 @@ function city(): Solid[] {
   ];
 }
 /** what the district itself puts there */
-const ours = (): Solid[] => [...solidsOf(), ...bodies()];
-const held = (): Solid[] => [...ours(), ...rimsOf()];
+const ours = (): Solid[] => [...solidsOf(), ...bodies(), ...ridgeSolids()];
+const held = (): Solid[] => [...ours(), ...rimsOf(), ...ridgeRims()];
 interface Flown { /** his feet, tick by tick */ path: { x: number; y: number; z: number }[]; log: string[]; at: string[]; h: Climber; grounds: number; low: number }
 /** `by`: from gust to gust, with the stick alone once he is in the air */
 async function flies(from: { x: number; y: number; z: number }, by: readonly string[], end: { x: number; z: number }, secs = 60): Promise<Flown> {

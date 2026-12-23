@@ -9,15 +9,18 @@
 //   only here  one crosses the whole place without touching the ground
 //   sounds     paper, string humming, the engine's blades
 //   not here   neon, crowds, traffic
-//   next to    The Four Towers, Cloud Gardens (from x 205 on), and the kite ridge north of the engine house, which is its second piece
+//   next to    The Four Towers, Cloud Gardens (from x 205 on), and the street under the kite ridge
 import type { Card } from '../../zone/city/district';
+import { ROOFTOPS } from './ridge';
 import { CLIMB, ENGINE, FOLDS, GABLES, HALL, PAINTED, STREET, TEA, TOWER, middle, on } from './where';
 
 const street = (z: number, turn: number, off = 0) => on(middle(z) + off, STREET, z, turn), SOUTH = 0, EAST = 90, NORTH = 180, WEST = 270;
+/** the lamps on the ridge burn until that mission is done, and never after it (ridge-lights.ts) */
+export const RIDGE_LAMPS = { until: 'm16' } as const;
 export const card: Card = {
   id: 'kite-roofs', number: 18, name: 'Kite Roofs',
-  box: { min: { x: 161, y: 388, z: -180 }, max: { x: 205.5, y: 446, z: -97.5 } },
-  walk: [{ min: { x: 161, y: 389.5, z: -179.4 }, max: { x: 205, y: 446, z: -98 } }],
+  box: { min: { x: 161, y: 388, z: -228 }, max: { x: 205.5, y: 446, z: -97.5 } },
+  walk: [{ min: { x: 161, y: 389.5, z: -179.4 }, max: { x: 205, y: 446, z: -98 } }, /* (the ridge: only up there, over its nets) */ { min: { x: 169.5, y: 416, z: -227.5 }, max: { x: 196, y: 446, z: -179 } }],
   ways: [
     // the street goes on along the lip in the north; the stair to the red bridge; and the lanes between the houses into the gardens
     { ...street(-178.6, NORTH), wide: 8, high: 4, over: 8, to: 'kite-ridge' },
@@ -26,10 +29,10 @@ export const card: Card = {
   ],
   // the fourteen houses with their plain roofs, the street's slabs and what is painted on both, and the stair to the red bridge
   covers: [FOLDS, CLIMB, TOWER, { min: { x: HALL.x - 5.7, y: 394.9, z: HALL.z - 5.2 }, max: { x: HALL.x + 5.7, y: 419.35, z: HALL.z + 5.3 } }, { min: { x: 174.6, y: 391, z: -170.2 }, max: { x: 205, y: 416.5, z: -98.2 } }, { min: { x: 163, y: 394.2, z: -180 }, max: { x: 186, y: 397.4, z: -96.8 } }],
-  gone: GABLES, unpainted: PAINTED,
+  gone: [...GABLES, ROOFTOPS], unpainted: PAINTED,
   // here one is meant to leap: off the lip into the net and the wind, from roof to roof, off the engine's slab and the bridge. Where that would be the end of him,
   // solid.ts holds him itself. Only the folding stair is left out: over its railings there is nothing but the street
-  leaps: [{ min: { x: 160, y: 387, z: -183 }, max: { x: 206, y: 447, z: FOLDS.min.z } }, { min: { x: 160, y: 387, z: FOLDS.max.z }, max: { x: 206, y: 447, z: -97 } }, { min: { x: 160, y: 387, z: FOLDS.min.z }, max: { x: FOLDS.min.x, y: 447, z: FOLDS.max.z } }, { min: { x: FOLDS.max.x, y: 387, z: FOLDS.min.z }, max: { x: 206, y: 447, z: FOLDS.max.z } }],
+  leaps: [{ min: { x: 160, y: 387, z: -229 }, max: { x: 206, y: 447, z: FOLDS.min.z } }, { min: { x: 160, y: 387, z: FOLDS.max.z }, max: { x: 206, y: 447, z: -97 } }, { min: { x: 160, y: 387, z: FOLDS.min.z }, max: { x: FOLDS.min.x, y: 447, z: FOLDS.max.z } }, { min: { x: FOLDS.max.x, y: 387, z: FOLDS.min.z }, max: { x: 206, y: 447, z: FOLDS.max.z } }],
   open: true, stops: { stop: 'Kite Roofs' },
   spots: {
     rise: street(-150, NORTH, .6), stop: street(-163.6, SOUTH, 2.1), lip: street(-157, WEST, -1.6), court: on(188, 395, -147, EAST), lane: on(184, 395, -110.2, EAST), top: on(ENGINE.x, ENGINE.deck, ENGINE.z + 1.6, SOUTH),

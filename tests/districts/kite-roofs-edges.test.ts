@@ -8,8 +8,8 @@ import places from '../../pages/city/places.json';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { card } from '../../src/districts/kite-roofs/card';
-import { GANGWAYS, ROOFS, ROOFTOPS, ridge, ridgeRims, ridgeSofts, ridgeSolids } from '../../src/districts/kite-roofs/ridge';
-import { HIGH, NETS, NEXT, RING, rimsOf, softsOf, solidsOf } from '../../src/districts/kite-roofs/solid';
+import { GANGWAYS, SPAN, ROOFS, ROOFTOPS, ridge, ridgeRims, ridgeSofts, ridgeSolids } from '../../src/districts/kite-roofs/ridge';
+import { HIGH, NETS, RING, rimsOf, softsOf, solidsOf } from '../../src/districts/kite-roofs/solid';
 import { bodies } from '../../src/districts/kite-roofs/things';
 import { BRIDGE, ENGINE, HALF, HOUSES, NET, STREET, middle } from '../../src/districts/kite-roofs/where';
 import { M } from '../../src/metrics';
@@ -55,6 +55,11 @@ describe.runIf(process.env.KITE_CITY)('the kite ridge', () => {
     for (const r of ROOFS) for (const s of [-1, 1]) for (const d of [-2, 0, 2]) for (const from of [0, 4.6]) for (const j of [0, 10, 22]) { const h = hero(r.x + s * from, from ? 420.6 : 423.3, r.z + d); go(h, [[r.x + s * 20, r.z + d]], 4, j); if (h.dead || h.pos.y < HIGH - 2) wrong.push(`off ${s} at ${r.z + d} from ${from}, leap ${j}: ${at(h)}`); }
     for (const x of [183, 186, 189]) for (const j of [0, 10, 22]) { const h = hero(x, x === 186 ? 423.3 : 421.6, -221); go(h, [[x, -240]], 4, j); if (h.dead || h.pos.y < HIGH - 2) wrong.push(`north ${x}, leap ${j}: ${at(h)}`); }
     for (const g of GANGWAYS) { const h = hero(g.foot.x + (g.foot.x - g.head.x) * .15, HIGH + .2, g.foot.z + (g.foot.z - g.head.z) * .15); if (go(h, [[g.head.x, g.head.z], [ridge(g.head.z), g.head.z]], 7) < 2) wrong.push(`boards at ${g.head.z.toFixed(0)}: ${at(h)}`); }
+    // the footbridge: down it, up it, and against its railings from the middle of each piece
+    const line = SPAN.map((p) => [p.x, p.z] as const), a = SPAN[0]!, b = SPAN.at(-1)!;
+    { const h = hero(a.x - 1.2, ENGINE.top + .1, a.z - 1.6); if (go(h, [...line, [b.x + 1.4, b.z + 2]], 14) < line.length + 1) wrong.push(`down the footbridge: ${at(h)}`); }
+    { const h = hero(b.x + 1.4, b.y + .1, b.z + 2); if (go(h, [...[...line].reverse(), [a.x - 1.2, a.z - 1.6]], 16) < line.length + 1) wrong.push(`up the footbridge: ${at(h)}`); }
+    SPAN.slice(1).forEach((q, i) => { const p = SPAN[i]!, m = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, z: (p.z + q.z) / 2 }, l = Math.hypot(q.x - p.x, q.z - p.z); for (const s of [-1, 1]) for (const j of [0, 10]) { const h = hero(m.x, m.y + .15, m.z); go(h, [[m.x - (q.z - p.z) / l * s * 9, m.z + (q.x - p.x) / l * s * 9]], 2.5, j); if (Math.abs(h.pos.y - m.y) > 1.6) wrong.push(`over the footbridge's railing ${s} at piece ${i}, leap ${j}: ${at(h)}`); } });
     expect(wrong).toEqual([]);
   }, 900_000);
 });
@@ -64,10 +69,10 @@ describe.runIf(process.env.KITE_CITY)('the edges of the Kite Roofs', () => {
     const city = builtCity(file, places as never).geo.solids.filter((b: Solid) => b.x > 125 && b.x < 235 && b.z > -262 && b.z < -60 && b.y + b.hy > 300);
     // the rock, as the same triangles that the page draws
     const { land } = file.city, verts: number[] = [], idx: number[] = []; new RockLand(land.rock, land.rooms).mesh((t) => { if (t.some(([x, , z]) => x! > 135 && x! < 230 && z! > -215 && z! < -70)) for (const v of t) { idx.push(idx.length); verts.push(...v); } });
-    const place = new Place(await Physics.create(), { solids: [...city, ...solidsOf(), ...bodies(), ...rimsOf()], anchors: [], updrafts: [], labels: [], spawn: { x: 171, y: STREET, z: -157 } }); place.phys.addStatic([], { verts, idx }); place.phys.step(); place.phys.refreshQueries();
+    const place = new Place(await Physics.create(), { solids: [...city, ...solidsOf(), ...bodies(), ...rimsOf(), ...ridgeSolids(), ...ridgeRims()], anchors: [], updrafts: [], labels: [], spawn: { x: 171, y: STREET, z: -157 } }); place.phys.addStatic([], { verts, idx }); place.phys.step(); place.phys.refreshQueries();
     const lost: string[] = [], hurt = new Map<string, number>(); let runs = 0, fetched = 0;
     for (const { what, x, y, z, out } of TRIES) for (const leaps of [0, 1, 2]) {
-      runs++; const h = new Climber(place, { x, y: y + .1, z }, 0), pad = new CodePad(), look = { yaw: Math.atan2(out[0], out[1]) + Math.PI, pitch: 0 }; h.catches.add('kite-roofs', softsOf()); place.phys.refreshQueries();
+      runs++; const h = new Climber(place, { x, y: y + .1, z }, 0), pad = new CodePad(), look = { yaw: Math.atan2(out[0], out[1]) + Math.PI, pitch: 0 }; h.catches.add('kite-roofs', [...softsOf(), ...ridgeSofts()]); place.phys.refreshQueries();
       const border = what === 'terrace' ? new Edge([{ ...card, open: true }]) : null; let back = false;
       let n = 0, still = 0; for (let t = 0; t < 7 && still < .5; t += M.tick, n++) {
         pad.now += M.tick; if (t > .1 && t < 2.2) pad.world(out[0], out[1], look); else pad.world(0, 0, look); if (leaps && (n === 44 || (leaps > 1 && n === 66))) pad.press('jump'); else if (n % 5 === 0) pad.release('jump');
@@ -80,6 +85,6 @@ describe.runIf(process.env.KITE_CITY)('the edges of the Kite Roofs', () => {
     expect(lost).toEqual([]);
   }, 900_000);
 });
-it('nothing unseen stands between the roof of the engine house and the next roof, where the ridge begins', () => {
-  for (const r of rimsOf()) for (let x = NEXT[0] + .4; x < NEXT[1] - .3; x += .5) for (let z = -178.5; z > -186; z -= .5) for (const y of [421, 424, 428]) expect([x, z, Math.abs(x - r.x) < (Math.abs(r.rot!.y) > .5 && Math.abs(r.rot!.y) < .9 ? .35 : r.hx) && Math.abs(z - r.z) < (Math.abs(r.rot!.y) > .5 && Math.abs(r.rot!.y) < .9 ? r.hx : .35) && Math.abs(y - r.y) < r.hy]).toEqual([x, z, false]);
+it('nothing unseen stands between the engine house and the next roof, nor between their nets, where the ridge begins', () => {
+  for (const r of [...rimsOf(), ...ridgeRims()]) for (let x = 172; x < 187.8; x += .5) for (let z = -178.5; z > -186; z -= .5) for (const y of [418.5, 421, 424, 428]) expect([x, z, Math.abs(x - r.x) < (Math.abs(r.rot!.y) > .5 && Math.abs(r.rot!.y) < .9 ? .35 : r.hx) && Math.abs(z - r.z) < (Math.abs(r.rot!.y) > .5 && Math.abs(r.rot!.y) < .9 ? r.hx : .35) && Math.abs(y - r.y) < r.hy]).toEqual([x, z, false]);
 });
