@@ -27,6 +27,6 @@ export const people: People = {
   // before the spare forge, at the rail over the supper, on the bench at the arrival, and up and down the street: none near the strip crew or the round
   crowd: { most: 7, phone: 4, places: [
     { does: 'stands', along: [at(17.7, -2.1), at(20.4, -2.1)], facing: ROCK * RAD, many: 2 }, { does: 'stands', along: [at(19.4, 1.85), at(22.8, 1.85)], facing: OUT * RAD, many: 2 },
-    { does: 'sits', along: [at(4.1, -2.1)], facing: OUT * RAD, seat: .45, many: 1 }, { does: 'walks', along: [at(7, -1.05), at(23, -1.05)], many: 2 },
+    { does: 'sits', along: [at(4.1, -2.1)], facing: OUT * RAD, seat: .45, many: 1 }, { does: 'walks', along: [at(8.6, -1.05), at(23, -1.05)], many: 2 },
   ] },
 };
