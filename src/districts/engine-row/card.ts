@@ -12,6 +12,7 @@
 //   Sound      the wheels, very low; canvas; iron that hums underfoot
 import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
+import { ROW } from '../last-stair/where';
 import { BRAKE, ROAD, SHEDS, YARD } from './where';
 
 const RAD = Math.PI / 180, mark = (x: number, z: number, degrees: number, y: number = ROAD): Mark => ({ at: { x, y: y + .05, z }, facing: degrees * RAD });
@@ -22,7 +23,9 @@ export const card: Card = {
   id: 'engine-row', number: 23, name: 'Engine Row',
   box: { min: { x: -250.4, y: 440, z: -243.6 }, max: { x: -217, y: 490, z: -84 } },
   walk: [{ min: { x: -242, y: 447, z: -227.2 }, max: { x: -221.5, y: 470, z: -86 } }],
-  // (the gangway to the Last Stair and the head of the gorge's stair are barred by the row itself: where.ts, MOUTH and STAIR)
+  // (the gangway to the Last Stair is barred by the row itself: where.ts, MOUTH)
+  // the head of the stair that comes up out of the gorge, behind the grease shed: the way in on foot
+  ways: [{ at: { x: ROW.x, y: ROW.y, z: ROW.z }, facing: ROW.facing + Math.PI, wide: ROW.wide, high: 2.6, over: 5, to: 'last-stair' }],
   // the city's houses, sheds and engines, which are drawn here anew. Its gangway and the feet of the engines stay as they are
   covers: [{ min: { x: -250.4, y: 449, z: -164 }, max: { x: -217, y: 490, z: -127 } }, { min: { x: -250.4, y: 449, z: -127.1 }, max: { x: -223.2, y: 490, z: -123.9 } }, { min: { x: -250.4, y: 449, z: -132.4 }, max: { x: -223.2, y: 490, z: -120 } }, { min: { x: -250.4, y: 449, z: -124 }, max: { x: -217, y: 490, z: -84 } }, { min: { x: -250.4, y: 457, z: -229 }, max: { x: -217, y: 490, z: -164 } }, /* the two sheds in the north */ ...SHEDS.map((s) => ({ min: { x: s.x0 - 1, y: 448, z: s.z0 - 1 }, max: { x: s.x1 + 1, y: s.top + 2, z: s.z1 + 1 } }))],
   // what the city has painted on the roofs, sheds and tanks: nothing of ours stands in their place, and he would run into nothing. In the north all of it, and the block behind the end of the rock, where the water tower is

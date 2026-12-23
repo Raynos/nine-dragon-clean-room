@@ -2,6 +2,7 @@
 import type { Solid } from '../../core/place';
 import { streetShapes } from '../../look/street/look';
 import type { Shapes } from '../../zone/city/shapes';
+import { lastStair } from '../last-stair/open';
 import { ALLEYS, BARRELS, SAILS, byHand, paving } from './dressing';
 import { guards } from './edge';
 import { RAILS } from './engine';
@@ -23,7 +24,8 @@ export function solidsOf(): Flat[] {
   for (const line of BACK) line.slice(1).forEach((b, i) => out.push(wall(line[i]!, b, SHELF, 1.3, .36)));
   out.push(wall([MOUTH.x, MOUTH.north], [MOUTH.x, MOUTH.south], ROAD, MOUTH.high, .1));
   // the north: the stair's gate, the hut, the posts and the rack of the students, and what stands before the grease shed
-  out.push(wall([STAIR.x, STAIR.north], [STAIR.x, STAIR.south], ROAD, STAIR.high, .12), { x: HUT.x, y: ROAD + 1.4, z: HUT.z, hx: HUT.half, hy: 1.4, hz: HUT.deep, yaw: HUT.turn * RAD }, { x: RACK.x, y: ROAD + .58, z: RACK.z, hx: .88, hy: .58, hz: .22, yaw: 0 }, { x: JAR.x, y: ROAD + .3, z: JAR.z, hx: .27, hy: .3, hz: .27, yaw: 0 }, { x: -229.9, y: ROAD + .25, z: -192.8, hx: .9, hy: .25, hz: .3, yaw: 0 });
+  if (!lastStair()) out.push(wall([STAIR.x, STAIR.north], [STAIR.x, STAIR.south], ROAD, STAIR.high, .12));
+  out.push({ x: HUT.x, y: ROAD + 1.4, z: HUT.z, hx: HUT.half, hy: 1.4, hz: HUT.deep, yaw: HUT.turn * RAD }, { x: RACK.x, y: ROAD + .58, z: RACK.z, hx: .88, hy: .58, hz: .22, yaw: 0 }, { x: JAR.x, y: ROAD + .3, z: JAR.z, hx: .27, hy: .3, hz: .27, yaw: 0 }, { x: -229.9, y: ROAD + .25, z: -192.8, hx: .9, hy: .25, hz: .3, yaw: 0 });
   // the fire, the table under the engine, and the roof beyond the rail
   out.push({ x: FIRE.x, y: SHELF + .4, z: FIRE.z, hx: .24, hy: .4, hz: .24, yaw: 0 }, { x: TABLE.x, y: SHELF + .37, z: TABLE.z, hx: .5, hy: .37, hz: .5, yaw: 28 * RAD }, { x: (ROOF.x0 + ROOF.x1) / 2, y: ROOF.y - .1, z: (ROOF.z0 + ROOF.z1) / 2, hx: (ROOF.x1 - ROOF.x0) / 2, hy: .12, hz: (ROOF.z1 - ROOF.z0) / 2, yaw: 0 });
   out.push({ x: TEA.x, y: SHELF + .38, z: TEA.z, hx: .7, hy: .38, hz: .3, yaw: TEA.turn * RAD });

@@ -1,6 +1,7 @@
 // Nobody falls off Engine Row by a jump: over every rail and parapet stands an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`).
 // With the umbrella open, or on a rope, he leaves as he likes: that is how one goes down from up here.
 import type { Solid } from '../../core/place';
+import { lastStair } from '../last-stair/open';
 import { BACK, GATE, LIP, MOUTH, ROAD, SHELF, STAIR, type V2 } from './where';
 
 /** m over the street: so high it holds him, two jumps and a stall under his feet */ const HIGH = 8, /** m that neighbours overlap */ OVER = .06;
@@ -13,7 +14,7 @@ export const guards = (): Solid[] => [
   ...BACK.flatMap((l) => l.slice(1).map((b, i) => over(l[i]!, b, SHELF + 1.32, 1))), over([GATE.x, GATE.z - GATE.wide / 2], [GATE.x, GATE.z + GATE.wide / 2], SHELF + 2.6, 1),
   over([MOUTH.x, MOUTH.north], [MOUTH.x, MOUTH.south], ROAD + MOUTH.high, -1),
   // over the gate at the stair's head, over the wind reader's hut, and on the stair's landing to the north
-  over([STAIR.x, STAIR.north], [STAIR.x, STAIR.south], ROAD + STAIR.high, -1), over([-230.3, -216.4], [-229.3, -213.6], ROAD + 2.2, -1), over([-219.3, -188.1], [-213.4, -188.4], SHELF + 1.4, -1),
+  ...(lastStair() ? [] : [over([STAIR.x, STAIR.north], [STAIR.x, STAIR.south], ROAD + STAIR.high, -1)]), over([-230.3, -216.4], [-229.3, -213.6], ROAD + 2.2, -1), over([-219.3, -188.1], [-213.4, -188.4], SHELF + 1.4, -1),
   // from the row's own rail to the gangway's, and up along it
   over([-223, -126.4], [-223, -126.1], ROAD + 1.1, -1), over([-223, -124.8], [-223, -124.6], ROAD + 1.1, -1),
   ...GANGWAY.sides.flatMap(([z, side]) => GANGWAY.pieces.map(([x, y, half]) => over([x - half, z], [x + half, z], y - half * .36, side, y + 7))),

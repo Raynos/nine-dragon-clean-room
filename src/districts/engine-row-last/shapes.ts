@@ -4,8 +4,8 @@ import { streetShapes } from '../../look/street/look';
 import type { Shapes } from '../../zone/city/shapes';
 import { byHand, paving } from './dressing';
 import { guards } from './edge';
-import { PLAN, RAILS } from './plan';
-import { BENCH, DEEP, FRONTS, ROAD, SOUTH, WEST, edgeAt, type V2 } from './where';
+import { PLAN, RAILS, WEST } from './plan';
+import { BENCH, DEEP, FRONTS, ROAD, SOUTH, edgeAt, type V2 } from './where';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
 const wall = (a: V2, b: V2, high: number, thick: number, to = 0): Flat => { const yaw = Math.atan2(-(b[1] - a[1]), b[0] - a[0]); return { x: (a[0] + b[0]) / 2 + to, y: ROAD + high / 2, z: (a[1] + b[1]) / 2, hx: Math.hypot(b[0] - a[0], b[1] - a[1]) / 2, hy: high / 2, hz: thick / 2, yaw }; };

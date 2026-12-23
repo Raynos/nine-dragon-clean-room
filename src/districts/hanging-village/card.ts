@@ -1,6 +1,7 @@
 // D16, the Hanging Village: wooden houses on a bare cliff, held by four ropes as thick as a man. There is no street here, only a path of planks before the
 // doors, and under the floors a second village for whoever dares to hang there. Bright, windy and quiet; the trade is rope, and Old Sze makes it.
 import type { Card } from '../../zone/city/district';
+import { HANGS } from '../last-stair/where';
 import { BELOW } from './below';
 import { SECOND, before } from './second';
 import { KITCHEN, MENDER } from './stall';
@@ -13,6 +14,8 @@ export const card: Card = {
   id: 'hanging-village', number: 16, name: 'Hanging Village',
   // after mission 6 the station knows it, and the map says how hard it is there
   open: true, stops: { stop: 'Hanging Village' },
+  // from the topmost gallery over the bridge of planks, up to Engine Row
+  ways: [{ at: { x: HANGS.x, y: HANGS.y, z: HANGS.z }, facing: HANGS.facing, wide: HANGS.wide, high: 2.6, over: 2.4, to: 'last-stair' }],
   // the three rows, their stair and the boards under them; and the second street, from its terrace to its stair. The yards below it wait (stall.ts)
   walk: [{ min: { x: -181.5, y: BELOW - .6, z: -133.2 }, max: { x: -172.6, y: 367, z: -88.6 } }, { min: { x: -181.5, y: 330.6, z: -163 }, max: { x: -172, y: 367, z: -133 } }],
   box: { min: { x: -182, y: GOLD - 2, z: -172 }, max: { x: -165.4, y: 371, z: -86 } },

@@ -22,7 +22,7 @@ export const WAY: readonly (readonly [x: number, z: number, free: number])[] = [
 export const DRUM = { x: -223.62, z: -129.05 } as const;
 /** the mouth of the gangway to the Last Stair. Barred until that stair is open: then the bars go, and it becomes a way of the card */
 export const MOUTH = { x: -223, north: -126.4, south: -124.6, high: 2.1 } as const;
-/** the head of the stair that comes up out of the gorge, behind the grease shed. Barred until that stair is dressed: then the bars go, and it is the way in on foot */
+/** the head of the stair that comes up out of the gorge, behind the grease shed: the way in on foot (../last-stair). Barred as long as that is shut */
 export const STAIR = { x: -225.25, north: -187.3, south: -183.5, high: 2.2 } as const;
 /** the middle of the students' ground, past the last wheel */
 export const YARD = { x: -236.9, z: -219.6 } as const;

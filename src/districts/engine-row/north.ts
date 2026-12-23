@@ -5,6 +5,7 @@ import { hang } from '../../look/green/washing';
 import { dice } from '../../look/stand/street';
 import type { Paint, V3 } from '../../look/parts/shape';
 import { Shape } from '../../look/parts/shape';
+import { lastStair } from '../last-stair/open';
 import { IRON, OCHRE, RED, WOOD, number } from './engine';
 import { FIREBRICK, SHEET, STEEL } from './forge';
 import { LIP, ROAD, SHEDS, SHELF, STAIR, YARD, type Shed } from './where';
@@ -99,7 +100,7 @@ function stairGate(s: Shape): void {
 }
 export function north(b: Block): void {
   const s = b.walls, [house, grease] = SHEDS as [Shed, Shed];
-  shed(s, house, { at: -169.4, wide: 1.5, open: 0 }, []); meters(s, house.x1, -167.6); shed(s, grease, { at: -188.7, wide: 2.6, open: 1.5 }, [-185.4]); hut(s); practice(s); stairGate(s);
+  shed(s, house, { at: -169.4, wide: 1.5, open: 0 }, []); meters(s, house.x1, -167.6); shed(s, grease, { at: -188.7, wide: 2.6, open: 1.5 }, [-185.4]); hut(s); practice(s); if (!lastStair()) stairGate(s);
   // spare feet of rope and iron by the grease shed's door, a line of rags, and a leaf's shape of rust where a pin was taken out
   for (const [i, [x, z]] of BARRELS_NORTH.entries()) b.at([x, ROAD, z], i * 61, () => { s.tube([[0, 0, 0], [0, .86, 0]], .3, i % 2 ? RED : { scan: 'metal-green', tint: [.8, 1, .9], grime: .7 }, 14, true); for (const h of [.06, .43, .8]) s.tube([[0, h - .02, 0], [0, h + .02, 0]], .32, IRON, 14, true); });
   s.at([-229.9, ROAD, -192.8], 0, () => { s.box([-.9, 0, -.3], [.9, .42, .3], WOOD, { bevel: .015 }); for (const [x, z, t] of [[-.5, 0, 8], [.1, .08, -5], [.55, -.05, 14]] as const) s.at([x, .47, z], t, () => { s.tube([[-.26, 0, 0], [.24, 0, 0]], .045, STEEL, 8, true); s.tube([[-.3, 0, 0], [-.26, 0, 0]], .075, STEEL, 8, true); }); });

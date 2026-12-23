@@ -3,6 +3,8 @@
 import type { Solid } from '../../core/place';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { edge } from '../../zone/city/edges';
+import { lastStair } from '../last-stair/open';
+import { BRIDGE } from '../last-stair/where';
 import { luck } from './houses';
 import { rockAt } from './rock';
 import { SECOND, STAIR } from './second';
@@ -24,8 +26,8 @@ export type Rim = readonly [a: readonly [number, number], b: readonly [number, n
 export const RIMS: readonly Rim[] = [
   ...UPPER.flatMap(({ x, from, to, y }): Rim[] => [-1, 1].map((e): Rim => [[x + e * (HALF + .03), from], [x + e * (HALF + .03), to], y, y + RISE, e < 0 ? 270 : 90])),
   ...TURNINGS.flatMap(({ x0, x1, z0, z1, y }, i): Rim[] => { const back = i % 2 ? z1 : z0; return [[[x1, z0], [x1, z1], y, y, 90], ...(i < 3 ? [[[x0, back], [x1, back], y, y, i % 2 ? 0 : 180] as Rim] : [[[TO.x + 3.15, z1], [x1, z1], y, y, 0] as Rim]), ...(i ? [[[x0, z0], [x0, z1], y, y, 270] as Rim] : [])]; }),
-  // the last landing's open side, beside the flight that comes up to it
-  [[-176.45, SOUTH], [OUTER - HALF, SOUTH], TO.y!, TO.y!, 180],
+  // the last landing's open side, beside the flight that comes up to it: with a gap for the bridge to the way up to Engine Row, once that is open
+  [[lastStair() ? BRIDGE.from[0] + BRIDGE.wide / 2 + .02 : -176.45, SOUTH], [OUTER - HALF, SOUTH], TO.y!, TO.y!, 180],
 ];
 const wood = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.35 * k, 1.08 * k, .82 * k], wet: .35, grime: .45 }), OLD: Paint = { scan: 'wood-dark', tint: [1.15, .9, .7], wet: .3, grime: .45 }, ROPE: Paint = { scan: 'plain', tint: [.46, .33, .17], wet: 0, grime: .5 };
 

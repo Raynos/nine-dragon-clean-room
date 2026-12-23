@@ -66,7 +66,7 @@ describe('the edge of Engine Row', () => {
   it('lets him leave with the umbrella open', () => { expect(Number(tries({ x: -225, y: ROAD + .1, z: -140 }, Math.PI / 2, 'jumps', 3, true).at.split(',')[0])).toBeGreaterThan(-221); }, 60_000);
 });
 
-it('is open: every spot of it is inside, and nothing leads out of it on foot yet', () => {
+it('is open: every spot of it is inside, and one way leads out of it on foot, the stair out of the gorge', () => {
   const mine = () => CARDS.find((c) => c.id === card.id)!; expect(mine().open).toBe(true); const e = new Edge([mine()]);
-  for (const [k, { at }] of Object.entries({ ...mine().spots, ...zone.spots })) expect(e.inside(at), k).toBe(true); expect(closed([mine()], () => true).length).toBe(0);
+  for (const [k, { at }] of Object.entries({ ...mine().spots, ...zone.spots })) expect(e.inside(at), k).toBe(true); expect(closed([mine()], () => true).map((w) => w.to), 'shut without the stair').toEqual(['last-stair']);
 });
