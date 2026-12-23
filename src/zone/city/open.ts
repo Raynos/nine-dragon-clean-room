@@ -3,14 +3,16 @@
 import { bytesOf } from '../../core/base64';
 import * as THREE from 'three/webgpu';
 import now from '../../../pages/city/now.json';
-import places from '../../../pages/city/places.json';
 import { Day } from '../../../pages/city/day';
 import { cityWalls } from '../../../pages/city/look';
 import { OneGame } from '../../../pages/one/game';
+import { awningSheets, clothSheet, leafSheet } from '../../look/green/leaf-material';
+import { goodsSheets } from '../../look/green/goods';
+import { rockSheets } from '../../look/green/cliff';
 import type { Scenery, Screen } from '../../../pages/one/stage';
 import type { Game, Host, OneLight, PlaceParts } from '../../../pages/one/types';
 import { Seen } from '../../far/seen';
-import { builtCity, fetchCity, waterOf } from '../../page/city-file';
+import { waterOf } from '../../page/city-file';
 import { waterSheet } from '../../page/water';
 import { M } from '../../metrics';
 import { TIERS } from '../../render/tier';
@@ -23,10 +25,10 @@ import { Edge, closed, shuts } from './edge';
 import { came, marksFor, nearest } from './marks';
 import { cityIs } from './now';
 import { CityGround } from './stream';
-import { folder, waysFile } from './files';
+import { waysFile } from './files';
+import { takes } from './early';
 import { heroParts } from '../../yard/parts';
 import { landOf } from './land';
-import { undress } from './undress';
 
 const says = (text: string): void => { const e = document.getElementById('wait'); if (e && document.body.classList.contains('loading')) e.textContent = text; };
 const rest = (): Promise<void> => new Promise((r) => setTimeout(r));
@@ -39,13 +41,14 @@ async function waysOf(city: string): Promise<Ways | null> {
 
 /** what each step of the opening took (ms), for whoever measures */
 export const TOOK: Record<string, number> = {};
+/** the painted sheets every district wears, asked for with the city's file: each was asked for only when the first thing in it was made, one after the other */
+const sheetsAhead = (): void => { for (const f of [leafSheet, clothSheet, awningSheets, goodsSheets, rockSheets]) void f().catch(() => undefined); /* (whoever needs it asks again, and hears of it) */ };
 export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const screen = host.screen as unknown as Screen, { renderer, camera } = screen, tier = TIERS[host.told.phone ? 'phone' : 'desktop']; let t = performance.now(); const took = (what: string): void => { const n = performance.now(); TOOK[what] = Math.round(n - t); t = n; };
   // (he comes back to where he was: that place is built, and not the square first)
   const stood = at === 'start' && !came.byName ? host.told.stood?.() ?? null : null, done = (id: string): boolean => host.told.done?.(id) ?? false;
-  /* (first the cards: the marks are made anew by it) */ settle(done); const { marks, mark } = marksFor(at, stood), from = marks[mark]!.at; begins(from, { phone: host.told.phone, done }); void heroParts();
-  const floors = waysOf(now.city), land = landOf(now.city), file = await fetchCity(now, folder(), (k) => says(`Loading the city: ${Math.min(99, Math.round(100 * k))}%`)); took('file'); undress(file); says('Building the city'); await rest();
-  const built = builtCity(file, places); took('pieces'); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
+  /* (first the cards: the marks are made anew by it) */ settle(done); const { marks, mark } = marksFor(at, stood), from = marks[mark]!.at; begins(from, { phone: host.told.phone, done }); void heroParts(); sheetsAhead();
+  const floors = waysOf(now.city), land = landOf(now.city), { file, built } = await takes((k) => says(k < 1 ? `Loading the city: ${Math.min(99, Math.round(100 * k))}%` : 'Building the city')); took('file'); says('Building the city'); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
   const day = new Day(file.light), clock = Number(new URLSearchParams(location.search).get('clock') ?? 18.64), seen = file.seen ? new Seen(bytesOf(file.seen)) : null;
   // (the plain city knows two hours, its evening and noon; the districts' lamps and sky know every one: `?clock=12`)
   if (clock > 8 && clock < 16) day.now = 'noon';

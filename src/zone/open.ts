@@ -66,11 +66,11 @@ export class Open {
   private readonly all: One[] = []; private now: { p: Playing; then?: (how: 'done' | 'lost') => void } | null = null; private changed = true; private readonly known = new Map<string, Vec>(); private held = 0; private holds: Offer | null = null;
   private constructor(private readonly base: Base) {}
   static async begin(base: Base, parts?: readonly Part[]): Promise<Open> { /* (the city's cards as his save has them, before any part reads one) */ const { quests } = base.visit ?? {}; if (quests) (await import('./city/district')).settle((id) => quests.done(id)); const open = new Open(base); open.parts = parts ?? await partsOf(); await open.adds(base, null); return open; }
-  private parts: readonly Part[] = [];
+  private parts: readonly Part[] = []; /** ms until each part had begun: the cover waits for all of them */ readonly took: Record<string, number> = {};
   private async adds(base: Base, of: Ground | null): Promise<void> {
     for (const part of this.parts.filter((p) => !p.places || p.places.includes(base.place))) {
       const one: One = { part, run: {}, marks: [], tasks: [], offers: [], middle: null, out: false, of }; this.all.push(one);
-      try { const run = await part.begin(this.zone(one, base)) ?? {}; if (one.out) run.end?.(); else one.run = run; } catch (e) { this.puts(one, e); }
+      const t = performance.now(); try { const run = await part.begin(this.zone(one, base)) ?? {}; if (one.out) run.end?.(); else one.run = run; } catch (e) { this.puts(one, e); } this.took[part.id] = Math.round(performance.now() - t);
       if (this.over || of !== this.inner) return;
     }
   }

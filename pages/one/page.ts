@@ -102,7 +102,8 @@ async function boot(): Promise<void> {
   const bare = !ask && !q.has('at') && !q.has('new') && !q.has('m'), asked = q.has('city') ? q.get('city') || (shelf?.getItem(STAY) ?? HOME) : bare ? (titled() ? was.inCity ? was.place : null : shelf?.getItem(STAY) ?? null) : null;
   const first: Goes = asked !== null ? { place: asked in PLACES ? asked : HOME } : { mission: q.has('m') ? `m${Number(q.get('m'))}` : q.has('at') || q.has('new') ? 'm1' : shelf?.getItem('mission') ?? 'm1', at: q.get('at') ?? undefined, fresh: q.has('new') || !!ask };
   if (titled() && first.place) { const at = $('first'); at.dataset.place = partOf(first.place, shelf?.getItem('spot')); at.firstElementChild!.textContent = was.called; document.title = `Nine Dragon: ${was.called}`; }
-  // (both at once: the one waits for the graphics chip and the surfaces, the other for its files)
+  // (both at once: the one waits for the graphics chip and the surfaces, the other for its files. The city's own file meanwhile as well)
+  if (first.place === 'city') void import('../../src/zone/city/early').then((m) => m.early()).catch(() => undefined);
   const missionAt = (g: Goes): Promise<Mission> => missionOf(g.place !== undefined ? PLACES[g.place].mission : g.mission!), [screen] = await Promise.all([Screen.open(canvas, q), missionAt(first)]); step('screen');
   let now: Stay | null = null; const kept = new KeptPlaces();
   const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), spoken = ctx?.createGain(), voices = ctx && new Voices(ctx, takesOf, spoken); if (spoken) { spoken.connect(ctx!.destination); onSettings((v) => { spoken.gain.value = v.speech * v.master; }); } if (silent) audio.setMuted(true); else { listenToPage(audio, document, window); for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => { if (!pause.on) void ctx!.resume(); }); }
