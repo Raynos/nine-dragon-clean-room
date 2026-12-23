@@ -17,7 +17,7 @@ import { quits, type Act, type Grip, type Mind, type OwnKind, type Shown } from 
 const DT = M.tick, THIRD = 1 / 3;
 export const TSANG = {
   /** punches into the air until his gloves sink, and for how long they do (s) */
-  tires: 3, sinks: 1.5,
+  tires: 3, sinks: 2.2,
   /** a punch counts as a miss when he was no further away than this (m): nobody tires him from across the ring */
   near: 3,
   /** what gets through his gloves from the front; from the side; and while they are down */
@@ -26,10 +26,12 @@ export const TSANG = {
   pace: [2.2, 2.6, 2.9],
   /** s between two of his rows of punches, in each round; between the rounds */
   rests: [0.9, 0.8, 0.7], bell: 3,
+  /** s between two punches of one row, and once more after one that has hit: a slow hand has to see that there is another (tests/foes/tsang.test.ts) */
+  gap: 0.4,
   /** so near a rope (m) his back is on it; how long he leans (s); at the latest he goes there by himself after so long (s) */
   rope: 0.55, leans: 0.55, goes: 7,
   /** how long the whole of him is open after the big one has met air (s) */
-  whole: 2,
+  whole: 2.6,
   /** he lies until nine (s), and gets up with so much of his health */
   count: 9, again: 0.24,
   eases: [1, 0.8, 0.6],
@@ -76,9 +78,9 @@ export class Tsang implements Mind {
   readonly dogged = true; readonly swivel = 9;
   /** in a ring this small nobody overlooks him: he strikes whichever way the lens is turned */ readonly looms = 3;
   round: 1 | 2 | 3 = 1; /** punches into the air since his gloves last sank */ misses = 0; /** s his gloves are down */ open = 0; /** s on the floor */ down = 0; private fell = false;
-  private rest = 0.6; private bell = 0; private lean = 0; private since = 0; private row: readonly (keyof typeof PUNCHES)[] = []; private turn = 0; private saw: Act | null = null; private met = false; private near = false; private begun = false;
+  private rest = 0.6; /** s until the next punch of a row */ private gap = 0; private bell = 0; private lean = 0; private since = 0; private row: readonly (keyof typeof PUNCHES)[] = []; private turn = 0; private saw: Act | null = null; private met = false; private near = false; private begun = false;
   constructor(readonly f: Foe, private readonly b: Grip, readonly o: TsangSetup) {
-    f.fight.on((e) => { if ((e.type === 'hurt' || e.type === 'parry') && e.tell.foe === f) this.met = true; });
+    f.fight.on((e) => { if ((e.type !== 'hurt' && e.type !== 'parry') || e.tell.foe !== f) return; this.met = true; if (e.type === 'hurt') this.gap = TSANG.gap; });
   }
   private get far(): number { const h = this.f.fight.hero.pos; return Math.hypot(h.x - this.f.pos.x, h.z - this.f.pos.z); }
   private get floor(): number { return this.round === 3 ? (this.fell ? 0 : 1) : Math.ceil(this.f.maxHp * (1 - this.round * THIRD)); }
@@ -116,9 +118,10 @@ export class Tsang implements Mind {
       if (this.since > TSANG.goes) { b.step(rope.x, rope.z, TSANG.pace[1] * 1.2); return true; }
     }
     if (this.rest > 0) { this.rest -= DT; this.circles(d); return true; }
+    if ((this.gap -= DT) > 0) { this.circles(d); return true; }
     if (!this.row.length) { const all = ROWS[this.round - 1]; this.row = all[this.turn++ % all.length]; }
     const id = this.row[0];
-    if (d <= PUNCHES[id].from[1] - 0.15) { b.rest(id, 0); if (b.ask(id)) { this.row = this.row.slice(1); if (!this.row.length) this.rest = TSANG.rests[this.round - 1]; } return true; }
+    if (d <= PUNCHES[id].from[1] - 0.15) { b.rest(id, 0); if (b.ask(id)) { this.row = this.row.slice(1); if (this.row.length) this.gap = TSANG.gap; else this.rest = TSANG.rests[this.round - 1]; } return true; }
     b.go(f.fight.heroGround, TSANG.pace[this.round - 1]); return true;
   }
   /** round him, at arm's length */

@@ -4,6 +4,7 @@ import { CARELESS, ORDINARY, type Skill } from '../../src/combat/bot';
 import { Ropes, TSANG, tsangIn, type TsangEvent } from '../../src/foes/bosses/tsang';
 import { HANDS } from '../../src/kit/less';
 import { M } from '../../src/metrics';
+import { SLOW, byKeys, type Keys } from './by-keys';
 import { yard } from './yard';
 
 const Y = 50;
@@ -12,10 +13,11 @@ async function ringOf(o: { tries?: number; seed?: number } = {}) {
   const { foe, tsang } = tsangIn(r.fight, 3, { x: 0, y: Y, z: -2.6 }, 0, { ropes, tries: o.tries, on: (e) => said.push({ ...e, t: r.fight.time }) }); foe.wake();
   return { r, ropes, foe, tsang, said, whole: () => { r.fighter.hp = r.fighter.maxHp; } };
 }
-async function fights(skill: Skill, seed: number, tries = 0): Promise<{ won: boolean; t: number; hp: number; round: number; sinks: number; out: number }> {
-  const y = await ringOf({ seed, tries }), t0 = y.r.fight.time; y.r.play(skill, seed, { ranged: false, hook: false, heavy: true }); let out = 0;
-  y.r.run(200, () => { const o = y.ropes.own(y.r.hero.pos); out = Math.max(out, Math.abs(o.x), Math.abs(o.z)); return y.foe.yielded || y.r.fighter.down; });
-  return { won: y.foe.yielded, t: y.r.fight.time - t0, hp: y.r.fighter.hp / y.r.fighter.maxHp, round: y.tsang.round, sinks: y.said.filter((e) => e.type === 'sinks').length, out };
+async function fights(skill: Skill | Keys, seed: number, tries = 0): Promise<{ won: boolean; t: number; hp: number; round: number; sinks: number; out: number; by: Record<string, number> }> {
+  const y = await ringOf({ seed, tries }), t0 = y.r.fight.time; const keys = 'miss' in skill ? byKeys(y.r, y.foe, skill, seed) : null; if ('heed' in skill) y.r.play(skill, seed, { ranged: false, hook: false, heavy: true }); let out = 0; const by: Record<string, number> = {};
+  y.r.fight.on((e) => { if (e.type === 'hurt') by[e.tell.attack.id] = Math.round((by[e.tell.attack.id] ?? 0) + e.amount); });
+  keys?.(); y.r.run(200, () => { keys?.(); const o = y.ropes.own(y.r.hero.pos); out = Math.max(out, Math.abs(o.x), Math.abs(o.z)); return y.foe.yielded || y.r.fighter.down; });
+  return { won: y.foe.yielded, t: y.r.fight.time - t0, hp: y.r.fighter.hp / y.r.fighter.maxHp, round: y.tsang.round, sinks: y.said.filter((e) => e.type === 'sinks').length, out, by };
 }
 
 describe('Tsang', () => {
@@ -42,5 +44,12 @@ describe('Tsang', () => {
     if (process.env.SAY) for (const [who, all] of Object.entries(out)) console.log('TSANG', who, all.map((x) => `${x.won ? 'won' : `lost in ${x.round}`} ${x.t.toFixed(0)}s hp ${(x.hp * 100).toFixed(0)} sinks ${x.sinks} out ${x.out.toFixed(1)}`).join(' | '));
     expect(out['ordinary, try 1'].filter((x) => x.won).length).toBeGreaterThanOrEqual(2); expect(out['ordinary, try 3'].filter((x) => x.won).length).toBeGreaterThanOrEqual(3);
     for (const x of Object.values(out).flat()) { expect(x.t).toBeLessThan(180); expect(x.out).toBeLessThan(2.6); }
+  });
+  // (his street is open from the first hour on. Tries follow each other, and he goes easier on whoever has lost to him)
+  it('is beaten within three tries by a slow hand that misses one sign in three', { timeout: 110_000 }, async () => {
+    const goes: Awaited<ReturnType<typeof fights>>[][] = [];
+    for (let go = 1; go <= 9; go++) { const all: Awaited<ReturnType<typeof fights>>[] = []; for (let tries = 0; tries < 3 && !all.at(-1)?.won; tries++) all.push(await fights(SLOW, 100 * go + tries, tries)); goes.push(all); }
+    if (process.env.SAY) for (const all of goes) console.log('TSANG misses one in three', all.map((x) => `${x.won ? 'won' : `lost in ${x.round}`} ${x.t.toFixed(0)}s hp ${(x.hp * 100).toFixed(0)} by ${JSON.stringify(x.by)}`).join(' | '));
+    expect(goes.filter((all) => all.at(-1)!.won).length).toBeGreaterThanOrEqual(6);
   });
 });
