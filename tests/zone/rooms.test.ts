@@ -1,7 +1,9 @@
 // The rooms one can go into (src/zone/rooms/card.ts): what can be told of a card without the city.
+import { Color } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { IN, freeTo } from '../../src/zone/rooms/lens';
-import { before, behind, faults, shadeOf, solids, stands } from '../../src/zone/rooms/shell';
+import { Shape } from '../../src/look/parts/shape';
+import { alone, before, behind, draws, faults, shadeOf, SIDES, solids, stands, thing } from '../../src/zone/rooms/shell';
 import { comesIn, goesOut, holds, hull, into, placeIn, type RoomCard } from '../../src/zone/rooms/card';
 import { Indoors, SPARE } from '../../src/zone/city/indoors';
 import { TOWERS as ROW } from '../../src/districts/porters-row/plan';
@@ -17,6 +19,14 @@ describe.each(all)('$of/$id', ({ c }) => {
   });
   it('takes out of the way what stands between the lens and him, and only that', () => {
     for (const p of c.pieces.filter(stands)) { const [x, z] = p.at, tall = 0.3, a = { x: x - 3, y: tall, z }, b = { x: x + 3, y: tall, z }; expect(before(p, a, b)).toBe(true); expect(before(p, { ...a, z: z + 3 }, { ...b, z: z + 3 })).toBe(false); }
+  });
+  it('takes a deep shelf on the wall out of the way too, when the lens is in it, and not when he only stands under it', () => {
+    for (const p of c.pieces.filter((q) => alone(q) && !stands(q))) { const [x, z] = p.at, y = p.up! + 0.2; expect(before(p, { x, y, z }, { x: 0, y: 1.1, z: 0 })).toBe(true); expect(before(p, { x: 0, y: 1.7, z: 1.4 }, { x, y: 1.1, z })).toBe(false); }
+  });
+  it('costs next to nothing: few draws, and far less than the 30 MB it may hold', () => {
+    const shapes = [...(['middle', ...SIDES] as const).map((side) => { const s = new Shape(); draws(c, s, side); return s; }), ...c.pieces.flatMap((p, i) => { if (!alone(p)) return []; const s = new Shape(); thing(c, s, i); return [s]; })]; let bytes = 0, triangles = 0;
+    for (const s of shapes) { const g = s.build(); triangles += s.triangles; for (const a of [...Object.values(g.attributes), g.index]) if (a) bytes += (a.array as Float32Array).byteLength; }
+    expect(shapes.length).toBeLessThan(24); expect(bytes / 1e6).toBeLessThan(12); expect(triangles).toBeLessThan(80_000);
   });
   it('lights every wall with a lamp that is thrown back, and is stopped by its own things only', () => {
     for (const b of c.lamps) { const shade = shadeOf(c, b); expect(shade.every((v) => v > 0)).toBe(true); if (b.bare) expect(Math.min(...shade)).toBe(9); }
@@ -49,11 +59,13 @@ it('has no two rooms with one name, or with the same one thing that is true of t
 
 it('keeps the city out of the picture while he is in, but for the sun, and gives back only what it took', () => {
   const thing = (visible = true, isLight = false) => ({ visible, traverse(f: (o: object) => void) { f({ isLight }); } }), walls = thing(), sun = thing(true, true), away = thing(false), street = thing(), told: number[][] = [];
-  const light = { carry: (l: number, ...at: number[]) => { told.push([l, ...at]); }, near: { tint() {}, shade() {} } }, i = new Indoors(), eye = { x: 1, y: 2, z: 6 }, draw = (shadow: boolean): void => { i.draw(eye, light as never, 7, [street] as never, shadow); }, now = (): boolean[] => [walls, sun, away, street].map((x) => x.visible);
+  const light = { carry: (l: number, ...at: number[]) => { told.push([l, ...at]); }, near: { tint() {}, shade() {} }, sky: { value: new Color(1, 2, 3) }, ground: { value: new Color(1, 1, 1) }, round: { value: new Color(0, 0, 0) }, thrown: { value: 0.4 } }, open = (): number[] => [light.sky.value.g, light.ground.value.r, light.thrown.value], i = new Indoors(), eye = { x: 1, y: 2, z: 6 }, draw = (shadow: boolean): void => { i.draw(eye, light as never, 7, [street] as never, shadow); }, now = (): boolean[] => [walls, sun, away, street].map((x) => x.visible);
   i.settles({ children: [walls, sun, away] } as never); draw(false); expect(told).toEqual([]);
-  i.room = [{ at: [1, 2, 3], colour: [1, 1, 1], power: 5, shade: new Float32Array(1) }]; draw(false); expect(told).toHaveLength(SPARE.length); expect(told[0]).toEqual([7, 1, 2, 3]); expect(told[1]![2]).toBeLessThan(-500); expect(now()).toEqual([false, true, false, false]);
+  i.room = [{ at: [1, 2, 3], colour: [1, 1, 1], power: 5, shade: new Float32Array(1) }]; draw(false); expect(told).toHaveLength(SPARE.length); expect(told[0]).toEqual([7, 1, 2, 3]); expect(told[1]![2]).toBeLessThan(-500); expect(now()).toEqual([false, true, false, false]); expect(open()).toEqual([0, 0, 0]);
+  // (the hour has changed while he was in)
+  light.sky.value.setRGB(1, 5, 3); draw(false); expect(open()).toEqual([0, 0, 0]);
   draw(true); expect(now()).toEqual([true, true, false, true]); draw(false); expect(now()).toEqual([false, true, false, false]);
-  i.room = null; told.length = 0; draw(false); expect(now()).toEqual([true, true, false, true]); expect(told.every((t) => t[2]! < -500)).toBe(true); told.length = 0; draw(false); expect(told).toEqual([]);
+  i.room = null; told.length = 0; draw(false); expect(open()).toEqual([5, 1, 0.4]); expect(now()).toEqual([true, true, false, true]); expect(told.every((t) => t[2]! < -500)).toBe(true); told.length = 0; draw(false); expect(told).toEqual([]);
   // (nobody said that he has left, but he looks from 40 m off)
   i.room = [{ at: [1, 2, 3], colour: [1, 1, 1], power: 5, shade: new Float32Array(1) }]; draw(false); expect(now()).toEqual([false, true, false, false]); eye.x = 41; draw(false); expect(i.room).toBeNull(); expect(now()).toEqual([true, true, false, true]);
 });

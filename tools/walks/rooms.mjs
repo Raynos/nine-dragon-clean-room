@@ -1,6 +1,6 @@
 // The first room one can go into (src/districts/porters-row/indoors.ts), and everything that could go wrong with any of them: in and out by keys, to all there is to do, the lens all the
 // way round, a gang behind him at the door, a journey, a defeat and a closed page while he is inside. Each part leaves the city as it was: its walls solid, its lens and his pace his own.
-export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['west-market'], sets = [['src/districts/porters-row/indoors.ts', "shut: true, id: 'suits'", "id: 'suits'"]];
+export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['west-market'];
 /** before its door, on the street; and the tower's wall over it, as a ray from the road finds it */
 const DOOR = { x: -231.7, y: 250.1, z: 204.8 }, FLOOR = 253.6, GANG = 'west-market.cans';
 const KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];

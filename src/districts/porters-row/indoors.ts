@@ -13,7 +13,7 @@ const PINK = [1, 0.2, 0.5] as const, WARM = [1, 0.66, 0.36] as const, WALLS = [0
 
 export const indoors: readonly RoomCard[] = [
   {
-    shut: true, id: 'suits', name: 'Over the tailor', only: 'Suits hang here that were paid for and never fetched, each with its ticket. He airs them every week.',
+    id: 'suits', name: 'Over the tailor', only: 'Suits hang here that were paid for and never fetched, each with its ticket. He airs them every week.',
     door: doorIn('row 2', -67.7), up: 3.6, aside: -2.7, size: [4, 3.4, 2.7], taste: 'old', finish: 0,
     lamps: [{ at: [0.35, 1.95, 0.1], colour: WARM, power: 7 }, { at: [0, 2.35, 0], colour: WALLS, power: 3.2, bare: true }, { at: [1.1, 1.45, 1.15], colour: PINK, power: 1.3, bare: true }, { at: [-1.0, 1.5, -1.5], colour: WALLS, power: 1.8, bare: true }],
     pieces: [
@@ -22,7 +22,7 @@ export const indoors: readonly RoomCard[] = [
       { it: boltShelf(3.9), at: [0, -1.48], up: 1.98 }, { it: patterns(1.5), at: [1.97, 0.05], turn: -90, up: 1.22 }, { it: windowOf(PINK), at: [1.15, 1.64], turn: 180, up: 1.05 },
       { it: 'teapot and cups', at: [1.36, -1.36], up: 0.9 }, { it: 'sewing basket', at: [1.72, -1.4], up: 0.9 }, { it: 'tear-off calendar', at: [-1.97, 0.6], turn: 90, up: 1.3 },
     ],
-    lives: [{ at: [1.0, 0.1], turn: 90, does: 'sit', seat: 0.45, seed: 733 }],
+    lives: [{ at: [1.0, 0.1], turn: 90, does: 'sit', seat: 0.45, pose: 'winds', seed: 733 }],
     does: [
       { id: 'tickets', at: [-1.1, -0.5], word: 'Read a ticket', says: ['A grey suit, two fittings, paid in full. The ink has gone brown.', 'A wedding suit. Someone wrote on the back: he will come on Friday.', 'A child’s jacket with room left in the hems.'] },
       { id: 'talk', at: [0.9, 0.55], word: 'Talk', says: ['“They paid. So they are not mine to sell.”', '“That one would fit you. It is not yours either.”', '“Every week I brush them. Shoulders first.”'] },

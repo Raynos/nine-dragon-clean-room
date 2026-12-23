@@ -7,7 +7,7 @@ import { dice } from '../../look/stand/street';
 import { LOOKS, seedOf, sizeOf } from '../../look/things/all';
 import { Boxes } from '../../look/light/boxes';
 import { roundOf } from '../../look/light/round';
-import { BLACK, BRASS, ball, plain } from '../../look/things/make';
+import { BLACK, BRASS, ball, plain, turned } from '../../look/things/make';
 import { FINISHES, type Finish } from '../../look/things/room';
 import type { Look } from '../../look/things/thing';
 import { DOORWAY, THICK, hull, into, middle, type Bulb, type Piece, type RoomCard, type Side } from './card';
@@ -34,32 +34,35 @@ export function solids(c: RoomCard): BoxCol[] {
   ];
 }
 
+/** a bulb, from its foot to its cap */ const GLASS: readonly (readonly [number, number])[] = [...Array.from({ length: 9 }, (_, i) => { const a = -Math.PI / 2 + i / 8 * 2.35; return [Math.max(0, Math.cos(a)) * 0.036, Math.sin(a) * 0.036] as const; }), [0.018, 0.052]];
 const DOOR: Paint = { scan: 'wood-dark', tint: [1.5, 1, 0.75], grime: 0.6 }, FRAME: Paint = { scan: 'wood-dark', tint: [1, 0.72, 0.55], grime: 0.7 };
 /** M that walls, floor and ceiling go on past the room's corners. Nobody sees it while the wall across stands there; when that is gone because the lens is behind it, there is no black gap beside it */
 const ON = 2.4;
 /** a wall from its left end as one sees it from inside, in the plane z = 0 */
-function wall(s: Shape, f: Finish, long: number, high: number): void {
-  const a = -ON, b = long + ON; s.quad([a, 0, 0], [b, 0, 0], [b, f.rise, 0], [a, f.rise, 0], f.low, { base: 0 }); s.quad([a, f.rise, 0], [b, f.rise, 0], [b, high, 0], [a, high, 0], f.wall, { v0: f.rise, top: high });
+function wall(s: Shape, f: Finish, long: number, high: number, on: number): void {
+  const a = -on, b = long + on; s.quad([a, 0, 0], [b, 0, 0], [b, f.rise, 0], [a, f.rise, 0], f.low, { base: 0 }); s.quad([a, f.rise, 0], [b, f.rise, 0], [b, high, 0], [a, high, 0], f.wall, { v0: f.rise, top: high });
   s.box([a, f.rise - 0.025, 0], [b, f.rise + 0.025, 0.022], f.band, { skip: 'zxX' }); s.box([a, 0, 0], [b, 0.09, 0.016], f.band, { skip: 'zyxX' });
 }
-/** draws one part of it, in the room's own metres: the walls with what hangs on them. What stands on the floor comes one by one (`thing`) */
-export function draws(c: RoomCard, s: Shape, part: Side | 'middle'): void {
+/** draws one part of it, in the room's own metres: the walls with what lies flat on them. `on`: 0 for a room with a hole in a wall, through which one would see them go on. What else is in it comes one by one (`thing`) */
+export function draws(c: RoomCard, s: Shape, part: Side | 'middle', on = ON): void {
   const f = finishOf(c), [w, d, h] = c.size, walls: Readonly<Record<Side, readonly [V3, number, number]>> = { back: [[-w / 2, 0, -d / 2], 0, w], right: [[w / 2, 0, -d / 2], -90, d], door: [[w / 2, 0, d / 2], 180, w], left: [[-w / 2, 0, d / 2], 90, d] };
   if (part === 'middle') {
-    const X = w / 2 + ON, Z = d / 2 + ON; s.quad([-X, 0, Z], [X, 0, Z], [X, 0, -Z], [-X, 0, -Z], f.floor); s.quad([-X, h, -Z], [X, h, -Z], [X, h, Z], [-X, h, Z], f.ceiling);
-    for (const b of c.lamps) if (!b.bare) { const [x, y, z] = b.at; s.tube([[x, h, z], [x, y + 0.14, z]], 0.006, BLACK, 4); s.box([x - 0.03, y + 0.05, z - 0.03], [x + 0.03, y + 0.14, z + 0.03], BLACK); s.box([x - 0.035, y - 0.03, z - 0.035], [x + 0.035, y + 0.05, z + 0.035], plain(b.colour, { glow: 1 }), { bevel: 0.02 }); }
+    const X = w / 2 + on, Z = d / 2 + on; s.quad([-X, 0, Z], [X, 0, Z], [X, 0, -Z], [-X, 0, -Z], f.floor); s.quad([-X, h, -Z], [X, h, -Z], [X, h, Z], [-X, h, Z], f.ceiling);
+    for (const b of c.lamps) if (!b.bare) { const [x, y, z] = b.at; s.tube([[x, h, z], [x, y + 0.14, z]], 0.006, BLACK, 4); turned(s, [x, y, z], [[0.02, 0.05], [0.024, 0.06], [0.024, 0.13], [0.008, 0.145]], BLACK, 16); turned(s, [x, y, z], GLASS, plain(b.colour, { glow: 1 }), 16); }
   } else {
-    const [at, turn, long] = walls[part]; s.at(at, turn, () => { wall(s, f, long, h); });
+    const [at, turn, long] = walls[part]; s.at(at, turn, () => { wall(s, f, long, h, on); });
     if (part === 'door') s.at([0, 0, d / 2], 180, () => { const e = DOORWAY / 2; s.box([-e, 0, 0], [e, 2.1, 0.03], DOOR, { skip: 'z' }); for (const x of [-e - 0.08, e]) s.box([x, 0, 0], [x + 0.08, 2.18, 0.06], FRAME, { skip: 'z' }); s.box([-e - 0.08, 2.1, 0], [e + 0.08, 2.18, 0.06], FRAME, { skip: 'z' }); ball(s, [e - 0.11, 1.0, 0.06], 0.026, BRASS); });
   }
-  c.pieces.forEach((p, i) => { if (!stands(p) && (sideOf(c, p) ?? 'middle') === part) thing(c, s, i); });
+  c.pieces.forEach((p, i) => { if (!alone(p) && (sideOf(c, p) ?? 'middle') === part) thing(c, s, i); });
 }
 /** it stands on the floor, and he walks round it */
 export const stands = (p: Piece): boolean => !p.thin && !p.up;
+/** it is drawn by itself, so that it can go out of the lens's way: what stands, and a shelf that comes 0.3 m out of the wall */
+export const alone = (p: Piece): boolean => stands(p) || sizeOf(lookOf(p.it))[1] > 0.3;
 export function thing(c: RoomCard, s: Shape, i: number): void { const p = c.pieces[i]!, l = lookOf(p.it); s.at([p.at[0], p.up ?? 0, p.at[1]], p.turn ?? 0, () => { l.draw(s, dice(p.seed ?? seedOf(`${c.id} ${i}`)), sizeOf(l)); }); }
 /** is that thing in the lens's face, or between it and him? Both in the room's own metres */
 export function before(p: Piece, eye: Vec, him: Vec): boolean {
-  const [hx, hz] = halves(p), h = sizeOf(lookOf(p.it))[2], lo = [p.at[0] - hx - 0.12, 0, p.at[1] - hz - 0.12], hi = [p.at[0] + hx + 0.12, h + 0.1, p.at[1] + hz + 0.12], a = [eye.x, eye.y, eye.z], d = [him.x - eye.x, him.y - eye.y, him.z - eye.z]; let t0 = 0, t1 = 0.85;
+  const [hx, hz] = halves(p), up = p.up ?? 0, h = up + sizeOf(lookOf(p.it))[2], lo = [p.at[0] - hx - 0.12, up && up - 0.1, p.at[1] - hz - 0.12], hi = [p.at[0] + hx + 0.12, h + 0.1, p.at[1] + hz + 0.12], a = [eye.x, eye.y, eye.z], d = [him.x - eye.x, him.y - eye.y, him.z - eye.z]; let t0 = 0, t1 = 0.85;
   for (let k = 0; k < 3; k++) { const v = Math.abs(d[k]!) < 1e-6 ? 1e-6 : d[k]!, u = (lo[k]! - a[k]!) / v, w = (hi[k]! - a[k]!) / v; t0 = Math.max(t0, Math.min(u, w)); t1 = Math.min(t1, Math.max(u, w)); } return t0 < t1;
 }
 /** How far the light of this lamp gets every way (Near.shade). The city's own sum cannot say it: the room lies inside a solid. What stands in the room stops it, by the upper half of

@@ -25,7 +25,7 @@ import './rooms.css';
 import roomsPart from '../parts/rooms';
 import { comesIn, goesOut, holds, hull, into, placeIn, type Does, type Lives, type Piece, type RoomCard, type Side } from '../rooms/card';
 import { RoomLens } from '../rooms/lens';
-import { before, behind, draws, shadeOf, sideOf, SIDES, solids, stands as onFloor, thing } from '../rooms/shell';
+import { alone, before, behind, draws, shadeOf, sideOf, SIDES, solids, thing } from '../rooms/shell';
 import { Props } from '../stories/props';
 
 const files = import.meta.glob<readonly RoomCard[]>('../../districts/*/indoors.ts', { import: 'indoors' }) as Readonly<Record<string, (() => Promise<readonly RoomCard[]>) | undefined>>;
@@ -52,14 +52,14 @@ class Within {
     const { phys } = o.fight, m = hull(card), at = placeIn(card, 0, 0);
     this.body = phys.platform(solids(card)); phys.movePlatform(this.body, 0, 0, 0); this.clears(); /* (or he would stand on nothing for a tick) */ phys.step();
     this.parts = (['middle', ...SIDES] as const).map((side) => { const g = props.add((s) => { draws(card, s, side); }, at, card.door.out); return [side, seen(g)]; });
-    card.pieces.forEach((p, i) => { if (onFloor(p)) this.things.push([p, sideOf(card, p), seen(props.add((s) => { thing(card, s, i); }, at, card.door.out))]); });
-    const dark = new THREE.MeshBasicNodeMaterial({ color: 0, side: THREE.BackSide, fog: false }); this.black = new THREE.Mesh(new THREE.BoxGeometry((m.hx + ROUND) * 2, m.hy * 2 + ROUND, (m.hz + ROUND) * 2), dark); this.black.name = 'round the room'; /* (it begins right under the floor: whoever walks in the street below is behind it) */ this.black.position.set(m.x, m.y + ROUND / 2, m.z); this.black.rotation.y = card.door.out; o.game.scene.add(this.black);
+    card.pieces.forEach((p, i) => { if (alone(p)) this.things.push([p, sideOf(card, p), seen(props.add((s) => { thing(card, s, i); }, at, card.door.out))]); });
+    const dark = new THREE.MeshBasicNodeMaterial({ color: 0, side: THREE.BackSide, fog: false }); this.black = new THREE.Mesh(new THREE.BoxGeometry((m.hx + ROUND) * 2, m.hy * 2 + ROUND, (m.hz + ROUND) * 2), dark); this.black.name = 'round the room'; /* (and keeps the sun out: the towers are drawn without the walls nobody sees from the street) */ this.black.castShadow = true; /* (it begins right under the floor: whoever walks in the street below is behind it) */ this.black.position.set(m.x, m.y + ROUND / 2, m.z); this.black.rotation.y = card.door.out; o.game.scene.add(this.black); sunAgain(o.game.scene);
     indoors(card.lamps.map((l) => { const p = placeIn(card, l.at[0], l.at[2], l.at[1]); return { at: [p.x, p.y, p.z] as const, colour: l.colour, power: l.power, shade: shadeOf(card, l) }; }));
     const all = (card.lives ?? []).filter((l) => !l.hours || o.clock.between(l.hours[0], l.hours[1])).map((l, i) => this.man(l, i)), r = Math.hypot(m.hx, m.hz); this.gone = brings(o.game.scene, { on: of, box: { min: { x: m.x - r, y: m.y - m.hy, z: m.z - r }, max: { x: m.x + r, y: m.y + m.hy, z: m.z + r } }, now: () => all });
     this.irons = o.game.hero.moreHooks; o.game.hero.moreHooks = this.none; this.was = o.fight.dens.quiet; o.fight.dens.quiet = this.quiet; o.game.hero.wade = PACE;
   }
   private man(l: Lives, i: number): Live {
-    return { who: { id: `${this.of}/${this.card.id}/${i}`, role: 'sitter', voice: 'tiles', seed: l.seed, pace: 0, stops: [], walks: [] }, pos: placeIn(this.card, l.at[0], l.at[1]), vel: { x: 0, y: 0, z: 0 }, facing: this.card.door.out + l.turn * Math.PI / 180, doing: l.does, seat: l.seat ?? 0.45, look: null, far: 0, idle: true, act: null, job: null, pose: l.pose ?? null, holds: [], own: [0.02, 0.022, 0.026].map((v) => v * (0.7 + hash2(l.seed, 3))) as unknown as Live['own'] };
+    return { who: { id: `${this.of}/${this.card.id}/${i}`, role: 'sitter', voice: 'tiles', seed: l.seed, pace: 0, stops: [], walks: [] }, pos: placeIn(this.card, l.at[0], l.at[1]), vel: { x: 0, y: 0, z: 0 }, facing: this.card.door.out + l.turn * Math.PI / 180, doing: l.does, seat: l.seat ?? 0.45, look: null, far: 0, idle: true, act: null, /* (without this he would stand on his stool's place, whatever `doing` says) */ job: l.does === 'sit' ? 'sit' : null, pose: l.pose ?? null, holds: [], own: [0.02, 0.022, 0.026].map((v) => v * (0.7 + hash2(l.seed, 3))) as unknown as Live['own'] };
   }
   /** What of the city is solid in here is off. Asked again and again, for a cell may come in anew: a handle is good for this moment only */
   private clears(): void {
@@ -75,10 +75,12 @@ class Within {
   tick(dt: number): void { if ((this.wait -= dt) <= 0) { this.wait = AGAIN; this.clears(); } }
   end(): void {
     const { phys, dens } = this.o.fight, { world } = phys; for (const h of this.off) { const c = world.getCollider(h); if (c?.isValid()) c.setEnabled(true); }
-    world.removeRigidBody(this.body); phys.platforms.delete(this.body); this.props.stop(); this.black.removeFromParent(); this.black.geometry.dispose(); (this.black.material as THREE.Material).dispose(); indoors(null); this.gone(); this.o.game.hero.wade = 1; if (dens.quiet === this.quiet) dens.quiet = this.was; const { hero } = this.o.game; if (hero.moreHooks === this.none) hero.moreHooks = this.irons;
+    world.removeRigidBody(this.body); phys.platforms.delete(this.body); this.props.stop(); this.black.removeFromParent(); sunAgain(this.o.game.scene); this.black.geometry.dispose(); (this.black.material as THREE.Material).dispose(); indoors(null); this.gone(); this.o.game.hero.wade = 1; if (dens.quiet === this.quiet) dens.quiet = this.was; const { hero } = this.o.game; if (hero.moreHooks === this.none) hero.moreHooks = this.irons;
   }
 }
 
+/** the sun's shadow is drawn anew with the next picture */
+const sunAgain = (scene: THREE.Scene): void => { for (const o of scene.children) if ((o as THREE.DirectionalLight).isDirectionalLight && o.castShadow) (o as THREE.DirectionalLight).shadow.needsUpdate = true; };
 /** what is drawn of it casts nothing: its lamps have their own shade (shadeOf) */
 const seen = (g: THREE.Group): THREE.Group => { g.visible = true; g.traverse((x) => { x.castShadow = false; }); return g; };
 

@@ -5,16 +5,27 @@ import { BRASS, CLOTHS, PAPER, STEEL, WOOD, between, dye, dyed, plain, turned, t
 import type { Look } from '../../look/things/thing';
 
 const own = (name: string, size: readonly [number, number, number], draw: Look['draw']): Look => ({ kind: 'own', name, taste: [], use: 'none', size, draw });
-/** A window on a wall, its foot at `up`: panes of old glass that glow in the colour of the signs outside, brighter below, where they hang. Put a `bare` lamp of that colour before it */
-export const windowOf = (colour: RGB, wide = 0.9, high = 1): Look => own('window on the street', [wide, 0.1, high], (s) => {
-  const w = wide / 2, rows = 3, f = 0.05; s.box([-w, 0, -0.05], [w, high, -0.045], plain([0.01, 0.01, 0.012]));
-  for (let r = 0; r < rows; r++) for (const k of [-1, 1]) { const y0 = f + (high - f) / rows * r, y1 = f + (high - f) / rows * (r + 1) - 0.03, x0 = k < 0 ? -w + f : 0.015, x1 = k < 0 ? -0.015 : w - f, by = [0.62, 0.3, 0.12][r]! * (k < 0 ? 1 : 0.7); s.quad([x0, y0, -0.035], [x1, y0, -0.035], [x1, y1, -0.035], [x0, y1, -0.035], plain([colour[0] * by, colour[1] * by, colour[2] * by], { glow: 0.22 })); }
-  for (const x of [-w, w - f]) s.box([x, 0, -0.05], [x + f, high, 0.02], WOOD); s.box([-0.015, 0, -0.045], [0.015, high, 0], WOOD); for (let r = 0; r <= rows; r++) { const y = (high - f) / rows * r; s.box([-w, y, -0.045], [w, y + (r % rows ? 0.03 : f), r % rows ? 0 : 0.02], WOOD); } s.box([-w - 0.05, -0.03, -0.05], [w + 0.05, 0, 0.09], WOOD);
+/** What hangs across the street, as old glass shows it: a tall sign of that colour with dark strokes in it, its light on the wet wall round it, a warm window and a cold one farther off. x from -1 to 1, y from 0 to 1 */
+function across(x: number, y: number, c: RGB): RGB {
+  const far = (px: number, py: number, w: number, h: number, soft: number): number => { const d = Math.hypot(Math.max(0, Math.abs(x - px) - w), Math.max(0, Math.abs(y - py) - h) * 1.1) / soft; return Math.exp(-d * d); };
+  const strokes = 1 - 0.55 * (far(0.3, 0.72, 0.16, 0.012, 0.07) + far(0.3, 0.56, 0.12, 0.012, 0.07) + far(0.32, 0.36, 0.17, 0.012, 0.07) + far(0.24, 0.24, 0.02, 0.07, 0.06)), sign = far(0.3, 0.48, 0.17, 0.3, 0.1) * Math.max(0.3, strokes), round = far(0.3, 0.48, 0.2, 0.3, 0.55), warm = far(-0.62, 0.7, 0.07, 0.06, 0.09), cold = far(-0.5, 0.22, 0.1, 0.03, 0.12);
+  return [0, 1, 2].map((k) => [0.012, 0.014, 0.03][k]! + (c[k]! * 0.8 + 0.12) * sign * 0.4 + c[k]! * round * 0.09 + [0.75, 0.42, 0.14][k]! * warm * 0.3 + [0.08, 0.42, 0.45][k]! * cold * 0.26) as unknown as RGB;
+}
+/** A window on a wall, its foot at `up`: small panes of old glass set deep between their bars, each a little askew, and behind them a sign of the street, blurred. Put a `bare` lamp of its colour before it */
+export const windowOf = (colour: RGB, wide = 0.9, high = 1): Look => own('window on the street', [wide, 0.1, high], (s, r: () => number) => {
+  const w = wide / 2, rows = 3, f = 0.05, bar = 0.028, tall = (high - f * 2 - bar * (rows - 1)) / rows, broad = w - f - bar / 2, N = 12;
+  for (let row = 0; row < rows; row++) for (const k of [-1, 1]) {
+    const x0 = k < 0 ? -w + f : bar / 2, y0 = f + row * (tall + bar), ax = between(r, -0.07, 0.07), ay = between(r, -0.04, 0.04), old = between(r, 0.75, 1.1), ids: number[] = [];
+    /* (darker along its edges: the bars stand before it) */ for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const u = i / N, v = j / N, edge = Math.min(1, 0.35 + 5 * Math.min(u, 1 - u, v, (1 - v) * 0.7)), x = x0 + broad * u, y = y0 + tall * v, c = across(x / w + ax, y / high + ay, colour), by = old * edge; ids.push(s.point([x, y, -0.05], [0, 0, 1], x, y, plain([c[0] * by, c[1] * by, c[2] * by], { glow: 0.22 }))); }
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = ids[j * (N + 1) + i]!, b = ids[j * (N + 1) + i + 1]!, c = ids[(j + 1) * (N + 1) + i + 1]!, d = ids[(j + 1) * (N + 1) + i]!; s.tri(a, b, c); s.tri(a, c, d); }
+  }
+  for (const x of [-w, w - f]) s.box([x, 0, -0.06], [x + f, high, 0.045], WOOD, { bevel: 0.006 }); for (const y of [0, high - f]) s.box([-w, y, -0.06], [w, y + f, 0.045], WOOD, { bevel: 0.006 });
+  s.box([-bar / 2, f, -0.055], [bar / 2, high - f, 0.012], WOOD, { bevel: 0.006 }); for (let row = 1; row < rows; row++) { const y = f + row * (tall + bar) - bar; s.box([-w + f, y, -0.055], [w - f, y + bar, 0.008], WOOD, { bevel: 0.006 }); } s.box([-w - 0.05, -0.03, -0.06], [w + 0.05, 0.005, 0.11], WOOD, { bevel: 0.006 });
 });
 /** a board along a wall, full of bolts of cloth with their ends to the room, two and three high */
 export const boltShelf = (wide: number): Look => own('shelf of cloth', [wide, 0.42, 0.5], (s, r) => {
   const w = wide / 2; s.box([-w, 0, -0.21], [w, 0.03, 0.2], WOOD); for (let x = -w + 0.2; x < w; x += 0.85) s.box([x, -0.2, -0.21], [x + 0.03, 0, 0.1], WOOD);
-  for (let row = 0; row < 3; row++) for (let x = -w + 0.08 + row * 0.07; x < w - 0.06 - row * 0.07; x += 0.142) { if (row === 2 && r() < 0.35) continue; const c = CLOTHS[Math.floor(r() * CLOTHS.length)]!, z = between(r, 0.13, 0.2), y = 0.1 + row * 0.122; s.tube([[x, y, -0.19], [x, y, z]], 0.066, dye(dyed(c, { wet: 0.1 }), 1.5), 10, true); s.tube([[x, y, z], [x, y, z + 0.012]], 0.017, WOOD, 6, true); }
+  for (let row = 0; row < 3; row++) for (let x = -w + 0.08 + row * 0.07; x < w - 0.06 - row * 0.07; x += 0.142) { if (row === 2 && r() < 0.35) continue; const c = CLOTHS[Math.floor(r() * CLOTHS.length)]!, z = between(r, 0.13, 0.2), y = 0.1 + row * 0.122; s.tube([[x, y, -0.19], [x, y, z]], 0.066, dye(dyed(c, { wet: 0.1 }), 1.5), 16, true); s.tube([[x, y, z], [x, y, z + 0.012]], 0.017, WOOD, 12, true); }
 });
 /** paper patterns on nails: a back, a sleeve, a front, with the chalk lines on them */
 export const patterns = (wide: number): Look => own('paper patterns', [wide, 0.05, 0.9], (s, r: () => number) => {
