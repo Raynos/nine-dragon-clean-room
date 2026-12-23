@@ -11,7 +11,7 @@ const WALLS = [[-.1, 1.05], [4, .69], [8.1, 1.05], [12.4, .69], [16.5, 1.05], [2
 /** how far out the new steel stands before the rail, and its two levels */
 export const GANTRY = { z: 6.4, low: .55, high: 6.2, from: 9.4, to: 55 } as const;
 /** The supper beam: the first one across the drop, so that whoever arrives sees all seven on it from the front. They sit on its upper side, `every` m */
-export const SUPPER = { x: GANTRY.from, from: 2.95, every: .5, y: GANTRY.low } as const;
+export const SUPPER = { x: 8.55, from: 3, every: .66, y: GANTRY.low, to: 7.5 } as const;
 /** another one along the street, a step outside the rail, for two who want to look out */
 export const LEDGE = { from: 12.6, to: 23.4, z: 3.45, y: .5 } as const;
 /** the forge's plank, and the stand of the one who catches */
@@ -24,14 +24,16 @@ export const TRIED = { from: 27, to: 36, z: 2.04, y: .82, heads: 14 } as const;
 export function paving(s: Shape): void {
   s.at(spot(0, 0), OUT, () => {
     let i = 0; for (let x = .12; x < LONG - .5; i++) {
-      const w = Math.min([1.9, 1.5, 2.4, 1.7][i % 4]!, LONG - .3 - x), wood = i % 5 === 3, k = .8 + (i * 29 % 11) / 28; for (const [a, b, off] of [[-HALF, .2, 0], [.2, HALF, .35]] as const) s.quad([x, .014, b], [x + w - .03, .014, b], [x + w - .03, .014, a], [x, .014, a], wood ? { ...PLANK, tint: [.7 * k, .58 * k, .44 * k], wet: .3 } : { scan: i % 3 ? 'metal-sheet' : 'metal-flaking', tint: [.52 * k, .5 * k, .48 * k], wet: .55, grime: .7 }, { u0: x + off, v0: a });
-      if (!wood) for (const [a, b, in_] of [[-HALF, -.95, 1], [1, HALF, -1]] as const) {
-        s.quad([x, .02, b], [x + w - .03, .02, b], [x + w - .03, .02, a], [x, .02, a], dyed([.05 * k, .094 * k, .134 * k], { wet: .35, grime: .8 }), { u0: x, v0: a });
+      const w = Math.min([1.9, 1.5, 2.4, 1.7][i % 4]!, LONG - .3 - x), wood = i % 5 === 3, k = .8 + (i * 29 % 11) / 28; for (const [a, b, off] of [[-HALF, .2, 0], [.2, HALF, .35]] as const) s.quad([x, .014, b], [x + w - .03, .014, b], [x + w - .03, .014, a], [x, .014, a], wood ? { ...PLANK, tint: [.7 * k, .58 * k, .44 * k], wet: .3 } : { scan: 'metal-sheet', tint: [.86 * k, .77 * k, .66 * k], wet: .45, grime: .6 }, { u0: x + off, v0: a });
+      if (!wood) for (const [a, b, in_] of [[-HALF, -.55 + (i * 7 % 5) * .03, 1], [.9 - (i * 11 % 5) * .03, HALF, -1]] as const) {
+        s.quad([x, .02, b], [x + w - .03, .02, b], [x + w - .03, .02, a], [x, .02, a], { scan: 'metal-sheet', tint: [.33 * k, .53 * k, .7 * k], wet: .4, grime: .6 }, { u0: x, v0: a });
         // where feet have worn it: chips along the edge towards the middle, the steel showing
-        for (let c = 0; c < w * 5; c++) { const l = .06 + (c * 37 + i * 11) % 9 * .02, d = .03 + (c * 23 + i * 7) % 7 * .025, X = x + .02 + c / 5, z = in_ > 0 ? b : a; if (X + l < x + w - .03) s.quad(...([[X, 0], [X + l, .01], [X + l * .8, d], [X + l * .2, d * .8]].map(([u, v]): V3 => [u!, .023, z - in_ * v!]) as [V3, V3, V3, V3]), c % 3 ? { scan: 'metal-sheet', tint: [.6, .57, .53], wet: .5, grime: .8 } : { scan: 'metal-flaking', tint: [1, .5, .3], wet: .3, grime: .8 }, { normal: [0, 1, 0], u0: X }); }
+        for (let c = 0; c < w * 5; c++) { const l = .06 + (c * 37 + i * 11) % 9 * .02, d = .03 + (c * 23 + i * 7) % 7 * .025, X = x + .02 + c / 5, z = in_ > 0 ? b : a; if (X + l < x + w - .03) s.quad(...([[X, 0], [X + l, .01], [X + l * .8, d], [X + l * .2, d * .8]].map(([u, v]): V3 => [u!, .023, z - in_ * v!]) as [V3, V3, V3, V3]), c % 3 ? { scan: 'metal-sheet', tint: [.86, .77, .66], wet: .45, grime: .6 } : { scan: 'metal-flaking', tint: [1, .5, .3], wet: .3, grime: .8 }, { normal: [0, 1, 0], u0: X }); }
       }
       x += w;
     }
+    // where they go every day: soles and heels, dark on the bare steel
+    for (let n = 0; n < 64; n++) { const X = 1 + n * .88, side = n % 2 ? 1 : -1, Z = .18 + side * .13 + Math.sin(n * 1.7) * .16, lean = Math.sin(n * 2.3) * .05, MARK_: Paint = { scan: 'metal-sheet', tint: [.4, .35, .3], wet: .3, grime: .9 }; for (const [a, b, w] of [[0, .16, .048], [.19, .26, .036]] as const) s.quad([X + a, .0245, Z + w + lean * a], [X + b, .0245, Z + w + lean * b], [X + b, .0245, Z - w + lean * b], [X + a, .0245, Z - w + lean * a], MARK_, { normal: [0, 1, 0], u0: X }); }
     for (let q = .4, n = 0; q < LONG - 2.4; q += 2.1, n++) s.quad([q, .026, 2.24], [q + 1.6 - n % 3 * .12, .026, 2.24], [q + 1.6 - n % 3 * .12, .026, 2.12], [q, .026, 2.12], painted([.72, .37, .047], { wet: .3, grime: .45 }), { u0: q });
     s.quad([0, .004, HALF], [LONG, .004, HALF], [LONG, .004, -HALF - .2], [0, .004, -HALF - .2], SLAB); for (const b of BAYS) s.quad([b.from - .1, .012, -HALF], [b.to + .1, .012, -HALF], [b.to + .1, .012, BACK - .1], [b.from - .1, .012, BACK - .1], { scan: 'concrete-stained', tint: [.6, .56, .52], wet: .35, grime: .9 });
   });
@@ -54,7 +56,11 @@ function gantry(s: Shape): void {
 }
 /** the beams on which they eat with their feet over the drop, and what they see by: two tins of coals on wires before the seven */
 function supper(s: Shape): void {
-  const { x: X, y: Y } = SUPPER; beam(s, [X, Y, HALF], [X, Y, GANTRY.z], .36, .34, RED, .4); for (const q of [3.7, 5.2]) { rod(s, X - .85, q, Y + 1.5, TOP - .1, .008); tin(s, [X - .85, Y + 1.38, q], 24); }
+  const { x: X, y: Y, to: END, from: first, every } = SUPPER, WORN: Paint = p('metal-flaking', [.95, .42, .28], { grime: .7, wet: .3 }); beam(s, [X, Y, HALF - .02], [X, Y, END], .45, .38, WORN, .36);
+  for (const q of [4.95, END - .2]) for (const e of [-1, 1]) s.tube([[X + e * .2, Y - .44, q], [X + e * .2, Y + .02, q], [X, Y + 2.3, q], [X, TOP - .3, q]], .014, ROPE, 5); beam(s, [X, TOP - .3, HALF - .4], [X, TOP - .3, END + .3], .36, .2, RED, .5);
+  // rivets out of the fire, heaped between them to warm the bowls: they light the faces from below
+  for (const k of [0, 2, 3, 5]) { const q = first + (k + .5) * every; for (let i = 0; i < 9; i++) { const g = i * 2.4, d = .012 + i * .007, y = Y + (i < 6 ? .02 : .05); s.tube([[X + Math.cos(g) * d - .03, y, q + Math.sin(g) * d], [X + Math.cos(g) * d + .03, y + .012, q + Math.sin(g) * d]], .013, { scan: 'plain', tint: [1, .42 + i % 3 * .06, .08], glow: .95 }, 5, true); } }
+  for (const k of [1, 4]) s.lamp({ at: [X - .35, Y + .35, first + (k + .5) * every], colour: FIRE, power: 11, reach: 3.2, kind: 'lamp' });
   const { from, to, z, y } = LEDGE; beam(s, [from, y, z], [to, y, z], .4, .3, RED, .4); for (const x of [from + .5, to - .5]) { beam(s, [x, y - .4, HALF], [x, y - .4, z + .5], .26, .16, IRON); rod(s, x, z + .3, y - .4, TOP - .1); }
   // what stands between them: tins to see by, a pot, a stack of bowls
   for (const [x, w] of [[from + 1.9, 10], [18.6, 13], [to - 1.6, 10]] as const) tin(s, [x, y, z], w);
@@ -70,7 +76,7 @@ function line(s: Shape): void {
 /** The trader's front, before the two pillars of his bay: an awning in red and cream stretched over a bar on two iron arms, its hem hanging; under it a line
  *  with yellow work gloves, and a lamp over the kegs */
 function tradersFront(s: Shape, from: number, to: number): void {
-  const wall = -HALF + .06, front = -1.22, up = 3.5, low = 2.86, n = 14, w = (to - from) / n, cloth = (i: number, k = 1): Paint => plain(i % 2 ? [.68 * k, .58 * k, .41 * k] : [.4 * k, .045 * k, .025 * k], { wet: .1, grime: .55 });
+  const wall = -HALF + .06, front = -.98, up = 3.5, low = 2.86, n = 14, w = (to - from) / n, cloth = (i: number, k = 1): Paint => plain(i % 2 ? [.68 * k, .58 * k, .41 * k] : [.4 * k, .045 * k, .025 * k], { wet: .1, grime: .55 });
   const y = (k: number): number => up + (low - up) * k - Math.sin(k * Math.PI) * .07, z = (k: number): number => wall + (front - wall) * k;
   for (let i = 0; i < n; i++) {
     const a = from + i * w, b = a + w; for (let j = 0; j < 5; j++) { const k = j / 5, q = (j + 1) / 5; s.quad([a, y(q), z(q)], [b, y(q), z(q)], [b, y(k), z(k)], [a, y(k), z(k)], cloth(i), { u0: a, v0: j * .3 }); s.quad([b, y(q) - .012, z(q)], [a, y(q) - .012, z(q)], [a, y(k) - .012, z(k)], [b, y(k) - .012, z(k)], cloth(i, .5), { u0: a, v0: j * .3 }); }
@@ -82,11 +88,11 @@ function tradersFront(s: Shape, from: number, to: number): void {
   // the gloves, each on its peg of wire
   const line = 2.32, at = -2.42, HIDE = plain([.56, .31, .07], { grime: .5, wet: .1 }); s.tube([[from + .35, line, at], [from + 1.1, line - .03, at], [from + 1.95, line, at]], .006, ROPE, 4);
   for (let i = 0; i < 6; i++) { const x = from + .48 + i * .26, d = i % 2 ? -1 : 1; s.tube([[x, line, at], [x, line - .13, at]], .042, HIDE, 8, true); s.box([x - .05, line - .24, at - .02], [x + .05, line - .11, at + .02], HIDE, { bevel: .016 }); for (let k = 0; k < 4; k++) s.tube([[x - .038 + k * .025, line - .22, at], [x - .042 + k * .028, line - .31 - (k === 1 || k === 2 ? .025 : 0), at + .012]], .0125, HIDE, 6, true); s.tube([[x + d * .04, line - .16, at], [x + d * .085, line - .23, at + .01]], .014, HIDE, 6, true); }
-  hangs(s, 11.5, 2.42, -1.95, low + .2, 26);
+  hangs(s, 11.3, 2.42, -1.45, low + .1, 38);
 }
 /** a cage of angle iron on two cables, out before the houses across the drop: the crane's load, rivets just out of the fire */
 function load(s: Shape): void {
-  const [x, y, z] = [10.2, .95, 8.8], w = .5, d = .8, h = .95, jib = TOP - .7; beam(s, [x, jib, HALF + .2], [x, jib, z + 1.3], .4, .22, RED, .5);
+  const [x, y, z] = [11.6, .95, 10.3], w = .5, d = .8, h = .95, jib = TOP - .7; beam(s, [x, jib, HALF + .2], [x, jib, z + 1.3], .4, .22, RED, .5);
   planks(s, x, y, z, w * 2, d * 2); for (const a of [-w, w]) for (const c of [-d, d]) s.box([x + a - .03, y - .04, z + c - .03], [x + a + .03, y + h, z + c + .03], RED);
   for (const u of [.06, h * .5, h]) { for (const a of [-w, w]) s.box([x + a - .025, y + u - .035, z - d], [x + a + .025, y + u + .035, z + d], RED); for (const c of [-d, d]) s.box([x - w, y + u - .035, z + c - .025], [x + w, y + u + .035, z + c + .025], RED); }
   for (const a of [-w, w]) for (const c of [-1, 1]) s.tube([[x + a, y + .06, z + c * d], [x + a, y + h * .5, z]], .014, RED, 5);
@@ -103,7 +109,7 @@ function bays(b: Block): void {
   for (const y of [1, 1.55, 2.1]) shelf(0, y); for (let i = 0; i < 6; i++) for (const y of [1.04, 1.59]) { const x = BAYS[0]!.from + .35 + i * .48; s.box([x - .14, y, BACK + .16], [x + .14, y + .2 + (i % 3) * .06, BACK + .48], i % 2 ? DARK : { ...PLANK, tint: [.6, .4, .28] }, { bevel: .015 }); }
   for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) s.tube(Array.from({ length: 13 }, (_, j): V3 => [BAYS[0]!.from + .5 + i * .7 + Math.cos(j / 6 * Math.PI) * (.2 - k * .02), 2.4 + Math.sin(j / 6 * Math.PI) * (.24 - k * .02), BACK + .24 + k * .05]), .024, ROPE, 5);
   tradersFront(s, 8.45, 12.05);
-  for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) s.tube(Array.from({ length: 13 }, (_, j): V3 => [12.03 - k * .03, 1.75 + Math.sin(j / 6 * Math.PI) * (.27 - k * .025), -2.95 - i * .68 + Math.cos(j / 6 * Math.PI) * (.22 - k * .02)]), .025, ROPE, 5);
+  for (let i = 0; i < 3; i++) for (let k = 0; k < 5; k++) s.tube(Array.from({ length: 17 }, (_, j): V3 => [12.02 - (k % 3) * .055, 1.72 - k * .012 + Math.sin(j / 8 * Math.PI) * (.31 - k * .022), -2.98 - i * .72 + Math.cos(j / 8 * Math.PI) * (.27 - k * .018)]), .032, ROPE, 6);
   tin(s, [mid(0) + 1.1, 1.02, BACK + .9], 26); tin(s, [mid(1) - .9, 1.02, -HALF - 1.4], 22);
   s.lamp({ at: [mid(2) + .3, 1.1, -HALF - 1.1], colour: FIRE, power: 80, reach: 13, kind: 'lamp' }); shelf(2, 1.5);
   for (let i = 0; i < 7; i++) s.box([BAYS[3]!.from + .2 + i * .07, .02, BACK + .15 + i * .05], [BAYS[3]!.from + 1.7 + i * .05, 1.9 - i * .12, BACK + .17 + i * .05], i % 2 ? RED : IRON, { bevel: .004 }); beam(s, [mid(3) - 1.4, .3, -HALF - .9], [mid(3) + 1.4, .3, -HALF - .9], .3, .2, RED, .3); tin(s, [mid(3) + .9, .3, -HALF - .9], 14);

@@ -25,7 +25,7 @@ const solid = ({ yaw, ...b }: Yawed): Solid => ({ tone: 'wall', ...b, rot: { x: 
  *  wall, and the signs over the bays no more than a small pool of brick red or amber each */
 const tamed = (l: Lamp): Lamp => {
   const [ox, , oz] = spot(0, 0), [ax, , az] = spot(1, 0), [qx, , qz] = spot(0, 1), x = l.at[0] - ox, z = l.at[2] - oz, s = x * (ax - ox) + z * (az - oz), q = x * (qx - ox) + z * (qz - oz);
-  if (l.kind === 'lamp' && s < 8 && q < -1.9) return { ...l, at: spot(s, q + .3, l.at[1] - FLOOR), colour: [1, .7, .36], power: l.power * .35 };
+  if (l.kind === 'lamp' && s < 8 && q < -1.9) return { ...l, at: spot(s, q + .3, l.at[1] - FLOOR), colour: [1, .7, .4], power: l.power * .21 };
   return l.kind === 'sign' && s < 34 ? { ...l, colour: l.colour[1] > .5 ? [1, .6, .24] : [1, .32, .16], power: l.power * .4 } : l;
 };
 export const shapes: Shapes = () => {

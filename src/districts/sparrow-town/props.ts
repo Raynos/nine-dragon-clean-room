@@ -22,7 +22,7 @@ export const PROPS: readonly Put[] = [
   ['catcher-cone', CATCH.x - .58, CATCH.z, 0, CATCH.y + .72], ['rivet-keg-shut', CATCH.x + .9, CATCH.z - .4, 0, CATCH.y], ['sledge', CATCH.x + .5, CATCH.z + .5, 15, CATCH.y],
   ['hoist', 22, GANTRY.z, 0, GANTRY.high - .5], ['hoist', 51, GANTRY.z - .1, 0, 9.3], ['dinner-tins', 18.6 + .5, LEDGE.z, 0, LEDGE.y], ['dinner-open', 20.4, LEDGE.z, 0, LEDGE.y],
   // what the trader sells, open to the street
-  ['rivet-keg', 11.8, -2.25, 20], ['rivet-keg-shut', 12.32, -2.28, 0], ['rivet-keg', 12.1, -1.82, -15], ['tongs-flat', 10.6, -3.4, 8, 1.1],
+  ['rivet-keg', 11.62, -2.3, 200], ['rivet-keg', 12.15, -2.32, 170], ['rivet-keg', 11.5, -1.78, 190], ['rivet-keg', 12.04, -1.8, 215], ['tongs-flat', 10.6, -3.4, 8, 1.1],
   // the spare forge, the kegs and plates, the hammocks
   ['rivet-forge', 19, -4, 20], ['foot-bellows', 18.35, -3.75, 20], ['rivet-keg', 17.35, -5.3, 0], ['rivet-keg-shut', 17.4, -4.8, 0], ['plate-stack', 22.4, -5.4, 0], ['rivet-keg-shut', 23.8, -5.5, 0], ['rivet-keg-shut', 23.8, -5.5, 40, .46], ['tap-hammer', 22.2, -3.4, 10, .3],
   ['beam-hammock', 27.1, -5.2, 0, .1], ['beam-hammock', 27.1, -5.15, 0, 1.2], ['beam-hammock', 27.1, -3.6, 0, .15], ['tool-bag', 36.9, 1.95, 200],
