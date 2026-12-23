@@ -8,10 +8,9 @@
 //   only here  the ground is grass; it is so quiet that one hears shears and water, and the pool shows a step before it is taken
 //   sounds     the city's hum, which dies away as one steps on to the grass; shears; the water in its channel
 //   next to    The Four Towers (over the red bridge), Kite Roofs (below)
-//   comes in by its travel stop, known after mission 6 (chart.json), and on foot by the gardeners' stair. The round gate is shut until mission 17 is done
+//   comes in by its travel stop, known after mission 6 (chart.json), and on foot by the gardeners' stair, or over the red bridge and through the round gate
 import type { Card } from '../../zone/city/district';
 import { FOOT } from './climb';
-import states from './states.json';
 import { BRIDGE, GARDEN, Y } from './where';
 
 const spot = (x: number, z: number, degrees: number, y: number = Y): { at: { x: number; y: number; z: number }; facing: number } => ({ at: { x, y: y + .05, z }, facing: degrees * Math.PI / 180 });
@@ -27,15 +26,13 @@ export const card: Card = {
   unpainted: [{ min: { x: 205, y: 411.95, z: -144 }, max: { x: 233, y: 417.5, z: -115 } }, /* the red bridge's posts, tubs and stalls: bridge.ts draws it */ { min: { x: 166, y: 411.99, z: -127 }, max: { x: 205.9, y: 416, z: -120.5 } }, /* the footbridge and the last lawn */ { min: { x: 222, y: 421.5, z: -115 }, max: { x: 248.4, y: 426, z: -26 } }, /* an empty frame, 25 m high, whose middle posts stand on the footbridge */ { min: { x: 224, y: 421.5, z: -106.5 }, max: { x: 234.5, y: 450, z: -96 } }],
   walk: [{ min: { x: GARDEN.x0, y: Y - 1, z: GARDEN.z0 }, max: { x: GARDEN.x1, y: Y + 12, z: GARDEN.z1 } }, { min: { x: 222, y: 420.5, z: GARDEN.z1 }, max: { x: 248, y: 431, z: -27 } }],
   ways: [
-    // the round gate: its leaves are this district's own (gate.ts)
-    { at: { x: 206.75, y: Y, z: BRIDGE.z }, facing: -Math.PI / 2, wide: 4.2, high: 4.2, to: 'four-towers', until: states.gate },
+    // the round gate, open to everybody: no mission shuts a way between two districts
+    { at: { x: 206.75, y: Y, z: BRIDGE.z }, facing: -Math.PI / 2, wide: 4.2, high: 4.2, to: 'four-towers' },
     // the foot of the gardeners' stair, in the lane among the kite houses
     { at: FOOT, facing: Math.PI, wide: 1.2, high: 2.4, to: 'kite-roofs' },
   ],
   // from the upper landing he may jump down into the garden, over its west side and its south
   leaps: [{ min: { x: 227.6, y: 421.4, z: -122.9 }, max: { x: 228.2, y: 423, z: -117.6 } }, { min: { x: 227.6, y: 421.4, z: -122.9 }, max: { x: 233.2, y: 423, z: -122.4 } }],
-  // from then on the round gate stands open, for everybody
-  after: { mission: states.gate, card: {} },
   open: true, stops: { stop: 'Cloud Gardens' },
   spots: {
     /** on the way in, with the tea house before him */ stop: spot(213, -122.7, 90),

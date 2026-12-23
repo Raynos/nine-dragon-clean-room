@@ -2,14 +2,13 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, vi } from 'vitest';
 import { card } from '../../src/districts/cloud-gardens/card';
-import { settle, whose } from '../../src/zone/city/district';
+import { whose } from '../../src/zone/city/district';
 import { grown, shapes, solidsOf } from '../../src/districts/cloud-gardens/shapes';
 import { FLOORS, GARDEN, RILL, TEA, TOP, Y, within } from '../../src/districts/cloud-gardens/where';
 import { people } from '../../src/districts/cloud-gardens/people';
 import { zone } from '../../src/districts/cloud-gardens/zone';
 import { finds } from '../../src/districts/cloud-gardens/finds';
 import { AT } from '../../src/districts/cloud-gardens/spout';
-import { heard, LINES } from '../../src/districts/cloud-gardens/heard';
 import { hum, water } from '../../src/districts/cloud-gardens/sound';
 import { inCity } from '../../src/districts/cloud-gardens/last';
 import { UPPER } from '../../src/districts/cloud-gardens/stone';
@@ -65,12 +64,9 @@ test('there is floor under all of the garden, and under every find', () => {
   for (let x = GARDEN.x0 + .1; x < GARDEN.x1; x += .25) for (let z = GARDEN.z0 + .1; z < GARDEN.z1; z += .25) expect([...slabs, ...FLOORS].some((q) => within(q, x, z)), `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(true);
   for (const { id, on } of [...finds.views, ...finds.hidden]) expect(on!.at.y > TOP + .2 ? within({ x0: -17.8, x1: 17.8, z0: -6.2, z1: 5.8 }, ...onLawn(on!.at), -.3) : on!.at.y > TOP - 1 ? within(top, on!.at.x, on!.at.z, -.3) || /* the footbridge's pillar */ Math.hypot(on!.at.x - 227.3, on!.at.z + 90.1) < .9 : within(GARDEN, on!.at.x, on!.at.z, -.3), id).toBe(true);
 });
-test('the tea seller says how he got in, once a visit and only at the counter', () => {
-  const says = heard(0), at = (x: number, z: number, y = 412.03) => ({ x, y, z }); expect(says(at(211.4, -125.4), .1)).toBeNull(); expect(says(at(225.5, -127.1, 395), .1)).toBeNull(); expect(says(at(225.5, -127.1), .1)).toBe(LINES[0]); expect(says(at(225.5, -127.1), .1)).toBeNull(); expect(heard(1)(at(225.5, -127.1), .1)).toBe(LINES[1]);
-});
-test('once the round gate stands open one can walk through it, and the tea seller says nothing of it', () => {
-  const inGate = (all: ReturnType<typeof solidsOf>): number => all.filter((q) => Math.abs(q.x - 206.75) <= q.hx && Math.abs(q.z + 123.77) <= q.hz && q.y - q.hy < 413 && q.hy > .5).length, made = () => shapes({ phone: false }).ground.solids as ReturnType<typeof solidsOf>;
-  expect(inGate(made())).toBe(1); settle((id) => id === card.after!.mission); try { expect(inGate(made())).toBe(0); expect(heard(0)({ x: 225.5, y: 412.03, z: -127.1 }, .1)).toBeNull(); } finally { settle(() => false); } expect(inGate(made())).toBe(1);
+test('the round gate is open to everybody, whatever he has done', () => {
+  const inGate = (): number => (shapes({ phone: false }).ground.solids as ReturnType<typeof solidsOf>).filter((q) => Math.abs(q.x - 206.75) <= q.hx && Math.abs(q.z + 123.77) <= q.hz && q.y - q.hy < 413 && q.hy > .5).length;
+  expect(inGate()).toBe(0); expect((card.ways ?? []).filter((w) => w.until)).toEqual([]);
 });
 test('every railing up on the landings is solid, and the stair and the footbridge stay open', () => {
   const all = solidsOf(), at = (x: number, z: number, y: number): boolean => all.some((q) => Math.abs(q.x - x) <= q.hx + .2 && Math.abs(q.z - z) <= q.hz + .2 && Math.abs(q.y - y) <= q.hy);

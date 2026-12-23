@@ -1,6 +1,6 @@
 // From Station Road to the Kite Roofs on foot, by keys, for a player before mission 17: up the open stair to Tower Road, through the small door and behind the carts to the goods lift, out of the
 // ballroom, over the red bridge, through the round gate, down the gardeners' stair and along the street to the stop. And all of it back. Then leaps at the bridge's rails and at the gate.
-export const save = 'after-mission-6', as = { level: 18, coins: 100 }, reads = [['src/districts/cloud-gardens/states.json', '"m17"', '"m3"']];
+export const save = 'after-mission-6', as = { level: 18, coins: 100 };
 const Y = 330.1, ROCK = 330.03, HALL = 412;
 const heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; }), says = (w) => w.p.evaluate(() => window.one.mmo.area?.name ?? null);
 const mark = (w, name) => w.p.evaluate((id) => { const { x, y, z } = window.one.game.marks[id].at; return [x, y, z]; }, name);

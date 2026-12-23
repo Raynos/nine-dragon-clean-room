@@ -55,8 +55,8 @@ export function wall(s: Shape, [ax, az]: readonly [number, number], [bx, bz]: re
   const long = Math.hypot(bx - ax, bz - az), turn = Math.atan2(-(bz - az), bx - ax) * 180 / Math.PI;
   s.at([ax, Y, az], turn, () => { s.box([0, 0, -half - .04], [long, .4, half + .04], WHITE, { bevel: .015, skip: 'y' }); s.box([0, .4, -half], [long, high, half], WALL, { skip: 'yY' }); coping(s, long, high, half); });
 }
-/** the wall with the round gate. `shut`: its two red leaves stand closed in it */
-export function gate(s: Shape, shut: boolean): void {
+/** the wall with the round gate, a hole without leaves: whoever comes over the bridge walks in */
+export function gate(s: Shape): void {
   const { x, thick, z0, z1, high, up, r } = GATE, h = thick / 2, mid = BRIDGE.z, N = 40;
   s.at([x, Y, mid], 90, () => { // here x runs to the north's other side: x = mid - z, and +z looks into the garden
     const a = mid - z1, b = mid - z0, y = (u: number): number => Math.sqrt(Math.max(0, r * r - u * u));
@@ -66,12 +66,6 @@ export function gate(s: Shape, shut: boolean): void {
     const from = Math.asin(-up / r), ring = Array.from({ length: 49 }, (_, i): V3 => { const t = from + (Math.PI - 2 * from) * i / 48; return [Math.cos(t) * r, up + Math.sin(t) * r, 0]; }); s.sweep([[-.14, -h - .07], [.06, -h - .07], [.06, h + .07], [-.14, h + .07]], ring, WHITE);
     s.box([a - .06, 0, -h - .08], [-r - .1, .42, h + .08], WHITE, { bevel: .015, skip: 'y' }); s.box([r + .1, 0, -h - .08], [b + .06, .42, h + .08], WHITE, { bevel: .015, skip: 'y' }); s.box([-1.3, 0, -h - .12], [1.3, .05, h + .12], WHITE, { bevel: .015, skip: 'y' });
     s.at([a, 0, 0], 0, () => { coping(s, b - a, high, h); });
-    if (shut) for (const e of [-1, 1]) {
-      const n = 18, d = .05, R = r - .07; for (let i = 0; i < n; i++) { const p = e * (.012 + (R - .012) * i / n), q = e * (.012 + (R - .012) * (i + 1) / n), yy = (u: number): readonly [number, number] => { const k = Math.sqrt(Math.max(0, R * R - u * u)); return [Math.max(.05, up - k), up + k]; }, [pl, ph] = yy(p), [ql, qh] = yy(q), [l, m] = e > 0 ? [[p, pl, ph], [q, ql, qh]] as const : [[q, ql, qh], [p, pl, ph]] as const; s.quad([l[0], l[1], d], [m[0], m[1], d], [m[0], m[2], d], [l[0], l[2], d], RED); s.quad([m[0], m[1], -d], [l[0], l[1], -d], [l[0], l[2], -d], [m[0], m[2], -d], RED); }
-      // five rows of brass studs, and a ring in a plate where the leaves meet
-      for (let i = 0; i < 6; i++) for (let j = 0; j < 9; j++) { const px = e * (.24 + i * .32), py = .35 + j * .36; if (Math.hypot(px, py - up) < R - .16 && (i || Math.abs(py - 1.4) > .3)) turned(s, [px, py, d], [[.034, 0], [.03, .012]], BRASS, 6); }
-      s.at([e * .24, 1.4, d], 0, () => { s.box([-.09, -.12, 0], [.09, .12, .02], BRASS, { bevel: .008 }); s.tube(Array.from({ length: 13 }, (_, i): V3 => [Math.sin(i * Math.PI / 6) * .1, -.09 + Math.cos(i * Math.PI / 6) * .1, .035]), .012, BRASS, 6); });
-    }
   });
 }
 /** a roof of green tiles whose eaves sweep up at the corners. `e`: how far its four sides stand out from the walls, west, east, south, north */

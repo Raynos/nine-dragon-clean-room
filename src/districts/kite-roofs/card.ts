@@ -26,12 +26,12 @@ export const card: Card = {
     // the street goes on along the lip in the north; and the gardeners' stair climbs from the back lane into the gardens (theirs: cloud-gardens/climb.ts)
     { ...street(-178.6, NORTH), wide: 8, high: 4, over: 8, to: 'kite-ridge' },
     // (the street's south end is none: it stops over the drop, behind a rope)
-    // (nor is the red bridge, before whose end a gate stands shut, nor the lanes, which end at a cane fence)
+    // (nor is the red bridge, which is the gardens', nor the lanes, which end at a cane fence)
     { at: FOOT, facing: 0, wide: 1.2, high: 2.4, to: 'cloud-gardens' },
   ],
   // the fourteen houses with their plain roofs, the street's slabs and what is painted on both, and the stair to the red bridge
   covers: [FOLDS, CLIMB, TOWER, VANE, { min: { x: HALL.x - 5.7, y: 394.9, z: HALL.z - 5.2 }, max: { x: HALL.x + 5.7, y: 419.35, z: HALL.z + 5.3 } }, { min: { x: 174.6, y: 391, z: -170.2 }, max: { x: 205, y: 416.5, z: -98.2 } }, { min: { x: 163, y: 394.2, z: -180 }, max: { x: 186, y: 397.4, z: -96.8 } }],
-  gone: [...GABLES, ROOFTOPS], unpainted: PAINTED,
+  gone: [...GABLES, ROOFTOPS], unpainted: [...PAINTED, /* (seven thin walls of the city's under the engine hall that nobody sees) */ { min: { x: 175.6, y: 396.4, z: -179.4 }, max: { x: 177, y: 396.8, z: -171 } }],
   // here one is meant to leap: off the lip into the net and the wind, from roof to roof, off the engine's slab and the bridge. Where that would be the end of him,
   // solid.ts holds him itself. Only the folding stair is left out: over its railings there is nothing but the street
   leaps: [{ min: { x: 160, y: 387, z: -229 }, max: { x: 206, y: 447, z: FOLDS.min.z } }, { min: { x: 160, y: 387, z: FOLDS.max.z }, max: { x: 206, y: 447, z: -97 } }, { min: { x: 160, y: 387, z: FOLDS.min.z }, max: { x: FOLDS.min.x, y: 447, z: FOLDS.max.z } }, { min: { x: FOLDS.max.x, y: 387, z: FOLDS.min.z }, max: { x: 206, y: 447, z: FOLDS.max.z } }],
