@@ -5,7 +5,7 @@
 import type { Block } from '../../look/kit/block';
 import { p, plain } from '../../look/things/make';
 import { flat } from './stair';
-import { COVERED, DECK, FIN, FRAMES, MID, NET, NETS, RAILS, RAIL_HIGH, WARDS } from './where';
+import { COVERED, DECK, FIN, FRAMES, MID, NET, NETS, RAILS, RAIL_HIGH, WARDS, type Rail } from './where';
 
 export interface Edge { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw?: number; edge: 1 | -1 }
 /** m over the deck: higher than anything he gets onto here, and a leap from there */
@@ -13,12 +13,14 @@ const HIGH = 24, OUT = NET.out + .3;
 /** upright from `low` to HIGH over the deck; `edge` is the side of its z, or with `end` of its x, where the drop is */
 const over = (x: number, q: number, half: number, low: number, edge: 1 | -1, end = false): Edge => ({ x, y: DECK + (low + HIGH) / 2, z: MID + q, hx: half, hy: (HIGH - low) / 2, hz: .06, ...(end ? { yaw: Math.PI / 2 } : {}), edge });
 /** the railing where no net hangs under it: [side, from x, to x] */
-export const bare = (): (readonly [side: 1 | -1, x0: number, x1: number])[] => RAILS.flatMap(({ side, x0, x1 }) => { let left: [number, number][] = [[x0, x1]]; for (const n of NETS) if (n.side === side) left = left.flatMap(([a, b]): [number, number][] => (n.x1 <= a || n.x0 >= b ? [[a, b]] : [[a, n.x0], [n.x1, b]])).filter(([a, b]) => b - a > .05); return left.map(([a, b]) => [side, a, b] as const); });
+export const bare = (rails: readonly Rail[] = RAILS, nets: readonly Rail[] = NETS): (readonly [side: 1 | -1, x0: number, x1: number])[] => rails.flatMap(({ side, x0, x1 }) => { let left: [number, number][] = [[x0, x1]]; for (const n of nets) if (n.side === side) left = left.flatMap(([a, b]): [number, number][] => (n.x1 <= a || n.x0 >= b ? [[a, b]] : [[a, n.x0], [n.x1, b]])).filter(([a, b]) => b - a > .05); return left.map(([a, b]) => [side, a, b] as const); });
+/** over railings with no net under them */
+export const overRails = (rails?: readonly Rail[], nets?: readonly Rail[]): Edge[] => bare(rails, nets).map(([side, x0, x1]) => over((x0 + x1) / 2, side * 9.95, (x1 - x0) / 2 + .1, RAIL_HIGH, side));
 export function edges(): Edge[] {
   const rim = NET.rim - NET.down, mid = (NET.from + OUT) / 2;
   return [
     ...NETS.flatMap(({ side, x0, x1 }) => [over((x0 + x1) / 2, side * OUT, (x1 - x0) / 2 + .1, rim, side), over(x0, side * mid, (OUT - NET.from) / 2 + .1, rim, -1, true), over(x1, side * mid, (OUT - NET.from) / 2 + .1, rim, 1, true)]),
-    ...bare().map(([side, x0, x1]) => over((x0 + x1) / 2, side * 9.95, (x1 - x0) / 2 + .1, RAIL_HIGH, side)),
+    ...overRails(),
     // over the mouth of the covered way: its roof is no place to walk
     over(WARDS.x, WARDS.q + .2, WARDS.half + .3, COVERED.high, -1),
   ];

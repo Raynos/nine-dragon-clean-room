@@ -30,7 +30,7 @@ export const zone: Ground = {
     [man('knives', -3, .8), man('spear', -.4, -1.4), man('dashsword', 2.6, .7)],
     [man('dashsword', -3, -1), man('spear', -.4, 1.4), man('spear', 2.6, -1.1)],
   ] },
-  { id: CREW, name: 'Net crew', level: 20, respawn: 90, mark: at(YX, YQ), box: GROUND, roof: GROUND, bands: [
+  { id: CREW, name: 'Net crew', level: 20, respawn: 90, mark: at(YX, YQ), box: GROUND, bands: [
     [crew(NET_MAN, 0, -.6), crew(HOOK, -1.9, .9), crew(STRONG, 1.7, 1)],
     [crew(NET_MAN, 0, -.6), crew(STRONG, -1.8, 1), crew(HOOK, 1.8, .8)],
   ] },

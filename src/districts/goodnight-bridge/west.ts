@@ -6,17 +6,21 @@ import type { Paint, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import { p } from '../../look/things/make';
 import { cords } from '../west-market/dressing';
-import { DECK, MID, ROOFWAY, WESTERN, YARD } from './where';
+import { DECK, MID, ROOFWAY, WESTERN, YARD, type Home } from './where';
 
 const STONE: Paint = p('concrete-stained', [.9, .85, .78], { grime: .8, wet: .3 }), PLANK: Paint = p('wood-planks', [.95, .7, .46], { grime: .65, wet: .3 }), ROPE: Paint = p('wood-planks', [.8, .62, .4], { grime: .5 }), IRON: Paint = p('metal-flaking', [.36, .4, .38], { grime: .7 });
 const by = (id: string) => WESTERN.find((h) => h.id === id)!;
 
-export function west(b: Block): void {
+/** what is seen of a row of homes from outside the street, and their roofs */
+export function backs(b: Block, homes: readonly Home[], seeds: number): void {
   const s = b.walls;
-  WESTERN.forEach((h, i) => { const near = MID + h.side * h.from, far = MID + h.side * h.to, seed = 611 + i * 7;
+  homes.forEach((h, i) => { const near = MID + h.side * h.from, far = MID + h.side * h.to, seed = seeds + i * 7;
     // what is seen of it from the gorge, and its roof, which one can stand on
     facade(b, h.side > 0 ? { left: [h.x0, far], right: [h.x1, far], from: DECK + .1, top: h.top, seed, reach: .3, bare: true } : { left: [h.x1, far], right: [h.x0, far], from: DECK + .1, top: h.top, seed, reach: .3, bare: true });
     s.box([h.x0, h.top - .14, Math.min(near, far)], [h.x1, h.top + .015, Math.max(near, far)], STONE, { bevel: .02, skip: 'y' }); });
+}
+export function west(b: Block): void {
+  const s = b.walls; backs(b, WESTERN, 611);
   // sides that no neighbour covers: both walls of the yard, and the tall houses beside the low roof in the south
   const side = (id: string, east: boolean, from: number, seed: number): void => { const h = by(id), a = MID + h.side * h.from, c = MID + h.side * h.to, lo = Math.min(a, c), hi = Math.max(a, c), x = east ? h.x1 + .02 : h.x0 - .02; facade(b, { left: [x, east ? hi : lo], right: [x, east ? lo : hi], from, top: h.top, seed, reach: .4, bare: true }); };
   side('west n1', true, DECK + .1, 671); side('west n3', false, DECK + .1, 673); side('west s2', true, by('west s3').top, 677); side('west s4', false, by('west s3').top, 679);

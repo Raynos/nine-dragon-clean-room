@@ -32,17 +32,19 @@ const ends = (option, n) => async (w) => {
   if (!(await goes(w, 'back up and in', [...OUT].reverse()))) return; await goes(w, 'to the mat', [[-53.8, -53.6]], 0.5); if (!(await use(w, 'Talk', 10))) return; const was = await w.is();
   if (await talks(w, `the story ends: ${option}`, (q) => q.done, n)) { const q = await now(w); w.check('his answer is kept', q.chose === option, String(q.chose)); } await w.wait(14000); const v = await w.is(); w.check('it is paid', v.coins >= was.coins, `${was.coins} to ${v.coins}`); w.say('   it says:', await w.words(400));
 };
-const week = async (w) => {
+/** what they say a week later belongs to the answer he gave */
+const LATER = { told: ["Tell her that's thirteen"], kept: ['Ask him if it wobbles', "Tell her it doesn't"] };
+const week = (option) => async (w) => {
   // (he goes out first: whoever comes back into the page at the mat hears them at once, while the page still opens)
-  await w.put(DOOR, 0, 1500); await w.again('a week later'); await goes(w, 'in by the door', [[-53.7, -57], [-52.6, -55.9]], 0.5); let heard = ''; await till(w, () => heard.includes("Tell her it doesn't"), 25, (q) => { heard += ` ${q.text}`; });
-  for (const line of ["Tell her that's thirteen", 'Ask him if it wobbles', "Tell her it doesn't"]) w.check(`it is said: ${line}`, heard.includes(line)); await w.wait(6000); await goes(w, 'to the bed', [[-50.4, -56.2]], 0.5);
+  await w.put(DOOR, 0, 1500); await w.again('a week later'); await goes(w, 'in by the door', [[-53.7, -57], [-52.6, -55.9]], 0.5); let heard = ''; await till(w, () => heard.includes(LATER[option].at(-1)), 25, (q) => { heard += ` ${q.text}`; });
+  for (const line of LATER[option]) w.check(`it is said: ${line}`, heard.includes(line)); await w.wait(6000); await goes(w, 'to the bed', [[-50.4, -56.2]], 0.5);
   const v0 = await w.until((q) => q.use === 'Lie down', 6); if (!w.check('"Lie down" is offered', v0.use === 'Lie down', w.text(v0))) return; await w.p.evaluate(() => { window.one.game.fight.fighter.hp = 5; }); await w.key('KeyE'); let slept = false, v = {};
   for (let i = 0; i < 60 && !slept; i++) { const was = v.hp ?? 5; v = await w.is(); slept = v.hp - was > 150; await w.wait(60); } w.check('he lies down, and is well again at once', slept, w.text(v));
 };
 
 export default [
   ['house', 150, async (w) => { await w.open(); await w.put(DOOR, 0, 9000); const q = await now(w); w.check('before mission 12 nobody has anything to ask', !q.marks.length, q.marks.join()); await w.p.evaluate(() => { window.one.visit.quests.save.over.push({ id: 'm12', how: 'done' }); }); }],
-  ['asks', 150, asks], ['wire', 200, wire], ['told', 170, ends('told', 1)], ['week', 150, week],
+  ['asks', 150, asks], ['wire', 200, wire], ['told', 170, ends('told', 1)], ['week', 150, week('told')],
   ['anew', 150, async (w) => { await w.p.evaluate((id) => { const s = window.one.visit.quests.save; s.over = s.over.filter((q) => q.id !== id); delete s.chose[`${id}.tongs`]; delete s.past[id]; }, ID); await asks(w); }],
-  ['wire-2', 200, wire], ['kept', 170, ends('kept', 2)], ['week-2', 150, week],
+  ['wire-2', 200, wire], ['kept', 170, ends('kept', 2)], ['week-2', 150, week('kept')],
 ];
