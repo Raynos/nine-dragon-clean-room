@@ -68,9 +68,10 @@ export class Dress {
   private wind(l: Leaves): THREE.Material { this.blown.push(l); return l.material; }
   private lit<M extends THREE.Material>(m: M): M { (m as unknown as { lightsNode: THREE.Node }).lightsNode = this.own; return m; }
 
-  /** The catalogue's materials are everybody's, missions too: they have the districts' light only while he is in the city */
+  /** The catalogue's materials are everybody's, missions too: they have the districts' light only while he is in the city. A city he has left lends no more: a district that
+   *  was still coming in would leave its dead light on them, the next city takes them for lit, and no picture can be drawn with a light that has gone */
   private readonly borrowed = new Set<THREE.Material & { lightsNode?: unknown }>();
-  private borrows(m: THREE.Material & { isMeshStandardNodeMaterial?: boolean; lightsNode?: unknown }): void { if (!m.isMeshStandardNodeMaterial || m.lightsNode) return; this.lit(m); m.needsUpdate = true; this.borrowed.add(m); }
+  private borrows(m: THREE.Material & { isMeshStandardNodeMaterial?: boolean; lightsNode?: unknown }): void { if (this.ended || !m.isMeshStandardNodeMaterial || m.lightsNode) return; this.lit(m); m.needsUpdate = true; this.borrowed.add(m); }
 
   /** Whoever comes into the city stands in the districts' lamps like the walls round him: the hero, the people, who fights, what they carry and what lies about. They all
    *  go straight into its scene, where those lamps are not. `settled` is said once, before the first of them: what is there by then is the plain city's. They are looked
@@ -158,7 +159,7 @@ export class Dress {
   private async brings(card: Card, slowly: boolean): Promise<void> {
     this.all.set(card.id, 'comes'); this.busy = true;
     try {
-      const looks = card.id === GATES ? gatesOf(this.ways) : await looksOf(card.id, { phone: this.city.phone, done: this.city.done }), t = performance.now(), own: In['own'] = [], moves: In['moves'] = [], tiles: Tile[] = [], group = await this.make(looks, slowly, own, moves, tiles), at = looks.at ?? { x: 0, y: 0, z: 0 }; group.position.set(at.x, at.y, at.z); group.name = card.id;
+      const looks = card.id === GATES ? gatesOf(this.ways) : await looksOf(card.id, { phone: this.city.phone, done: this.city.done }), t = performance.now(), own: In['own'] = [], moves: In['moves'] = [], tiles: Tile[] = [], group = await this.make(looks, slowly, own, moves, tiles), at = looks.at ?? { x: 0, y: 0, z: 0 }; if (this.ended) { /* (he left meanwhile) */ for (const o of own) o.dispose(); return; } group.position.set(at.x, at.y, at.z); group.name = card.id;
       const solid = looks.ground?.solids, body = solid?.length ? this.city.solid(solid.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))) : null;
       if (looks.look?.lens?.length) own.push(this.city.veils(looks.look.lens.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))));
       const q: In = { first: -1, card, looks, group, body, own, moves, thin: [], seen: true, awake: true, fresh: card.unseen ? FRESH : 0, culled: [], entering: slowly ? new Entering(group) : null }; this.city.scene.add(group); this.all.set(card.id, q); this.again.over(card.id); this.tiles.push(...tiles.map((tile) => ({ q, tile }))); void this.order(); if (!slowly) this.city.hides(card, true); else { this.took[card.id] = Math.round(performance.now() - t); await turn(); if (this.all.get(card.id) !== q) return; } this.relit(); this.took[card.id] = Math.round(performance.now() - t);

@@ -29,3 +29,15 @@ test('a tile that can\'t be put in order stays whole by itself, and those after 
   const dress = Object.assign(Object.create(Dress.prototype) as object, { all: new Map([['here', q]]), tiles, orders: false, ended: false }) as unknown as { order(): Promise<void>; orders: boolean };
   await dress.order(); expect(q.thin).toHaveLength(2); expect(dress.orders).toBe(false); expect(said).toHaveBeenCalledTimes(1); expect(String(said.mock.calls[0]![0])).toContain('here'); vi.unstubAllGlobals(); said.mockRestore();
 });
+
+test('a district that is still coming in when he leaves the city lends its dead light to nobody, and the next city lights what everybody wears', async () => {
+  type Lit = THREE.MeshStandardNodeMaterial & { lightsNode: unknown }; const prop = new THREE.MeshStandardNodeMaterial() as unknown as Lit, given: string[] = [], scene = new THREE.Scene();
+  const city = (own: object): Dress => Object.assign(Object.create(Dress.prototype) as object, { city: { scene, wear: {}, renderer: {} }, own, borrowed: new Set(), tiles: [], all: new Map(), made: new Map(), holds: new THREE.Scene(), air: { dispose() {} }, ended: false }) as unknown as Dress;
+  const first = city({ first: true }), next = { next: true }, second = city(next), lends = (d: Dress): void => { (d as unknown as { borrows(m: Lit): void }).borrows(prop); };
+  let comes = (): void => {}; const waits = new Promise<void>((r) => { comes = r; });
+  Object.assign(first, { make: async (_: object, __: boolean, own: { dispose(): void }[]) => { own.push({ dispose: () => { given.push('its buffers'); } }); await waits; lends(first); return new THREE.Group(); } });
+  const brings = (first as unknown as { brings(card: object, slowly: boolean): Promise<void> }).brings.call(Object.assign(first, { ways: [], again: { over() {}, missed() {} } }), { id: 'gates' }, true);
+  await Promise.resolve(); first.dispose(); comes(); await brings;
+  expect(prop.lightsNode ?? null).toBe(null); expect(scene.children).toHaveLength(0); expect(first.all.size).toBe(0); expect(given).toEqual(['its buffers']);
+  lends(second); expect(prop.lightsNode).toBe(next);
+});
