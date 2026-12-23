@@ -23,7 +23,7 @@ export const card: Card = {
   unpainted: ([[197.55, 245.46], [197.33, 241.38], [196.67, 224.45], [198.78, 210.09], [198.76, 209.27], [199.51, 199.3], [198.39, 197.77], [195.84, 195.05]] as const).map(([x, z]) => ({ min: { x: x - .1, y: FLOOR + .3, z: z - .1 }, max: { x: x + .1, y: FLOOR + 2.5, z: z + .1 } })),
   // the same street, but its lamps are out from then on (shapes.ts)
   after: { mission: states.dark, card: {} },
-  walk: [{ min: { x: 187.6, y: FLOOR - 1, z: 187.4 }, max: { x: 199.5, y: FLOOR + 7, z: 249 } }, { min: { x: 178.5, y: FLOOR - 10, z: 195 }, max: { x: 186, y: FLOOR - .5, z: 224 } }],
+  walk: [{ min: { x: 187.6, y: FLOOR - 1, z: 187.4 }, max: { x: 199.5, y: FLOOR + 7, z: 249 } }, { min: { x: 178.5, y: FLOOR - 10, z: 195 }, max: { x: 186, y: FLOOR - .5, z: 224 } }, /* the stair down to her gantry (way-down.ts) */ { min: { x: 185.5, y: FLOOR - 7, z: 189.4 }, max: { x: 188.8, y: FLOOR + 7, z: 201.5 } }],
   // the few steps up to the stair street at the north end; behind it the way to the Drowned Market's bridge
   ways: [{ ...mark(0.4, 1.6, NORTH), wide: 2.4, high: 3.2, to: 'sparrow-town-steps' }], open: true, stops: { stop: 'Sparrow Town' },
   spots: {
