@@ -34,8 +34,10 @@ public game's own address. Nothing else counts as delivered.
 |                            | Drowned Market, Hum Street, Night Market,       |
 |                            | Temple Street, Engine Row                       |
 | Main quest                 | Missions 1 to 6 live. The checker has passed    |
-|                            | all of 6 by real keys but the well. 7 to 14 are |
-|                            | built in first versions and shut                |
+|                            | six parts of 6 by real keys; its first part and |
+|                            | its end are still to be seen, and fresh passes  |
+|                            | of 1, 3, 4 and 5. 7 to 14 are built in first    |
+|                            | versions and shut                               |
 | Missions begun in a street | 3, 4, 5 and 6 begin in the stair street. After  |
 |                            | 6 the way out of the fallen street works by     |
 |                            | real keys                                       |
