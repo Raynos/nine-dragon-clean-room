@@ -52,3 +52,7 @@ it('what he found in a district is on his map also when its things were near him
   const part = districts.begin({ game: { hero: { pos } }, mmo } as unknown as Parameters<typeof districts.begin>[0]) as { tick(dt: number): void };
   Object.assign(pos, { x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }); mmo.area = told; for (let i = 0; i < 60; i++) part.tick(0.05); expect(mmo.area).toEqual(told);
 });
+it('a part of a district with finds of its own shows those, also after a journey: the Letter Walk is part of The New Tower', () => {
+  const card = CARDS.find((c) => c.id === 'letter-walk')!, own = { id: card.id, name: card.name, found: [{ word: 'Hidden things', have: 0, of: 6 }] }, whole = { id: card.partOf!, name: card.name, found: [] }, pos = { x: 9000, y: 0, z: 9000 }, mmo = { areas: [whole, own], area: null as unknown };
+  const part = districts.begin({ game: { hero: { pos } }, mmo } as unknown as Parameters<typeof districts.begin>[0]) as { tick(dt: number): void }; Object.assign(pos, card.spots.stop!.at); mmo.area = own; for (let i = 0; i < 20; i++) part.tick(0.05); expect(mmo.area).toEqual(own);
+});
