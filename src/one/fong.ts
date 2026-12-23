@@ -9,7 +9,8 @@ import { angDiff } from '../core/rng';
 import { KNEE } from '../hero/anim/animator';
 import type { HeroState } from '../hero/state';
 import { limps } from '../kit/limp';
-import { stairPlaces } from '../kit/wreck-hall';
+import { lay, stairPlaces } from '../kit/wreck-hall';
+import { Frame } from '../zone/stories/as';
 import { NOTHING } from '../look/light/one';
 import { says } from './cabin';
 import { marketCrowd, type Market } from './crowds';
@@ -26,8 +27,13 @@ const LIT = 1.2;
 const flat = (a: Vec, b: Vec) => { const x = b.x - a.x, z = b.z - a.z, d = Math.hypot(x, z) || 1; return { x: x / d, z: z / d, d }; };
 
 const markets = new WeakMap<Game, Promise<Market>>();
+/** they live in the hall's own metres, wherever it lies */
+async function crowd(game: Game): Promise<Market> {
+  const at = lay(game.marks), frame = new Frame(game, () => at); frame.group.position.set(at.x, at.y, at.z); game.scene.add(frame.group); const all = await marketCrowd(frame.game), draw = all.draw.bind(all), stop = all.stop.bind(all), four = all.four.bind(all);
+  const own = Object.assign(all, { draw: (dt: number) => { frame.follow(); draw(dt); }, four: (to: Vec | null, facing?: number) => { four(to && { x: to.x - at.x, y: to.y - at.y, z: to.z - at.z }, facing); }, stop: () => { stop(); frame.group.removeFromParent(); game.extras.delete(all); markets.delete(game); } }); game.extras.add(own); return own;
+}
 /** The market's people, and after them Mrs Fong, who waits under the floor: she takes a moment to make, and between the wreck and the dark there is none. Once for the place: whoever asks first brings them (the page as it opens it; the wreck, for the forty) */
-export function marketOf(game: Game): Promise<Market> { let m = markets.get(game); if (!m) markets.set(game, (m = marketCrowd(game).then((all) => { game.extras.add(all); setTimeout(() => { void End.of(game, false); }); return all; }))); return m; }
+export function marketOf(game: Game): Promise<Market> { let m = markets.get(game); if (!m) markets.set(game, (m = crowd(game).then((all) => { setTimeout(() => { void End.of(game, false); }); return all; }))); return m; }
 
 /** what happens to him and the market, whatever is on the screen. Pure time: `tick` is told how far she is */
 export class Turns {

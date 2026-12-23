@@ -2,30 +2,32 @@
 // brings it. Nobody else has his hands or the lens between two of them, and nothing is loaded. Whoever is beaten, or leaves, begins again at `at`.
 //
 //   const all = new Beats(parts, { at: 'five', on: (id) => kept(id), done: (step) => t.done() });   t.o.plays(all.playing, (how) => ...);
+import { mayFall } from '../../../pages/one/rules';
 import type { Playing } from '../../../pages/one/types';
 
-export interface BeatPart { id: string; /** this step of the quest is done with it */ step?: string; /** come back to, it begins at that earlier one */ back?: string; /** `fresh`: he comes in here and not from the one before */ start(fresh: boolean): Playing | Promise<Playing> }
-export interface BeatsOf { /** the beat to begin with; left out or unknown: the first */ at?: string; on?(id: string): void; done?(step: string): void }
+export interface BeatPart { id: string; /** this step of the quest is done with it */ step?: string; /** come back to, it begins at that earlier one */ back?: string; /** nothing is to be seen until it is there: he is put to another place, or people are made */ dark?: true; /** `fresh`: he comes in here and not from the one before */ start(fresh: boolean): Playing | Promise<Playing> }
+export interface BeatsOf { /** the beat to begin with; left out or unknown: the first */ at?: string; on?(id: string): void; done?(step: string): void; /** he has fallen to his death, and is not beaten: that loses no beat, unless it says so itself (`fallLoses`) */ fell?(): boolean; /** he has walked away from it: it ends as if lost, and whoever plays it says how he comes back */ left?(): boolean }
 
 /** what the page asks of what is played: always of the one that is on */
-const ASKED = ['film', 'speaks', 'count', 'prompt', 'fallLoses', 'shot', 'draw', 'lens', 'body', 'black', 'asks', 'use', 'duel', 'offer', 'skip', 'scenes'] as const;
+const ASKED = ['to', 'film', 'speaks', 'count', 'prompt', 'fallLoses', 'shot', 'draw', 'lens', 'body', 'black', 'asks', 'use', 'duel', 'offer', 'skip', 'scenes'] as const;
 export class Beats {
-  private i: number; private now: Playing | null = null; private over = false; private broke: unknown = null; readonly playing: Playing;
+  private i: number; private now: Playing | null = null; private over = false; private broke: unknown = null; /** what lay over the picture as the last one ended: it stays until the next is there */ private held: Playing['black']; readonly playing: Playing;
   constructor(private readonly parts: readonly BeatPart[], private readonly o: BeatsOf = {}) {
     const k = Math.max(0, parts.findIndex((p) => p.id === o.at)), back = parts[k]!.back; this.i = back === undefined ? k : Math.max(0, parts.findIndex((p) => p.id === back));
     const own = { tick: (dt: number) => this.tick(dt), stop: () => this.stop() } as Playing; Object.defineProperty(own, 'hands', { get: () => (this.now ? this.now.hands ?? 'all' : 'none') });
-    for (const k of ASKED) Object.defineProperty(own, k, { get: () => { const v = (this.now as unknown as Record<string, unknown> | null)?.[k]; return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(this.now) : v; } });
-    this.playing = own; this.begins(true);
+    for (const k of ASKED) Object.defineProperty(own, k, { get: () => { if (k === 'black' && !this.now) return this.held; const v = (this.now as unknown as Record<string, unknown> | null)?.[k]; return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(this.now) : v; } });
+    Object.defineProperty(own, 'comesBack', { get: () => this.backs }); this.playing = own; this.begins(true);
   }
+  private get backs(): boolean { return !!this.o.fell && !this.now?.fallLoses && mayFall(this.now); }
   get beat(): string { return this.parts[this.i]!.id; }
   private begins(fresh: boolean): void {
-    const part = this.parts[this.i]!; this.now = null; this.o.on?.(part.id);
+    const part = this.parts[this.i]!; this.now = null; if (part.dark) this.held = true; this.o.on?.(part.id);
     const is = (p: Playing): void => { if (this.over || this.parts[this.i] !== part) p.stop(); else this.now = p; };
     try { const p = part.start(fresh); if (p instanceof Promise) p.then(is, (e: unknown) => { this.broke = e ?? new Error(part.id); }); else is(p); } catch (e) { this.broke = e; }
   }
   private tick(dt: number): 'on' | 'done' | 'lost' {
-    if (this.broke) throw this.broke; if (!this.now) return 'on'; const is = this.now.tick(dt); if (is !== 'done') return is;
-    const { step } = this.parts[this.i]!; this.now.stop(); this.now = null; if (step) this.o.done?.(step); if (this.i === this.parts.length - 1) { this.over = true; return 'done'; }
+    if (this.broke) throw this.broke; if (!this.now) return 'on'; if (mayFall(this.now) && this.o.left?.()) return 'lost'; const is = this.now.tick(dt); if (is === 'lost' && this.backs && this.o.fell!()) return 'on'; if (is !== 'done') return is;
+    const { step } = this.parts[this.i]!; this.held = this.now.black; this.now.stop(); this.now = null; if (step) this.o.done?.(step); if (this.i === this.parts.length - 1) { this.over = true; return 'done'; }
     this.i++; this.begins(false); return 'on';
   }
   private stop(): void { this.over = true; this.now?.stop(); this.now = null; }

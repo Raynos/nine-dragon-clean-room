@@ -20,7 +20,8 @@ export const card: Card = {
   id: 'dragon-gate', number: 1, name: 'Dragon Gate Square',
   box: { min: { x: DECK[0], y: 236, z: 73 }, max: { x: DECK[1], y: FLOOR + 24, z: 158 } },
   // he may go down to the net and up to every roof
-  walk: [{ min: { x: -34.6, y: 236, z: 73 }, max: { x: 35, y: FLOOR + 30, z: 157 } }],
+  // (the second: over the gorge, where the cable cars hang before the lookout, src/one/m1/line.ts)
+  walk: [{ min: { x: -34.6, y: 236, z: 73 }, max: { x: 35, y: FLOOR + 30, z: 157 } }, { min: { x: -22, y: 212, z: 12 }, max: { x: 15, y: FLOOR + 14, z: 76 } }],
   // the kiosk before the head of the iron stair
   gone: [{ min: { x: 7, y: FLOOR - .05, z: 99.8 }, max: { x: 11, y: FLOOR + 3.2, z: 103.8 } }],
   // sheds, tanks, balconies and parapets above 3 m, which are not drawn here and would still stand in his way: the roofs are flat and free

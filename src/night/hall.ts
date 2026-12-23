@@ -35,9 +35,11 @@ function pillars(s: Shape): void {
   }); }
 }
 
+/** what stands in his way in peace, for a hall whose stalls can change */
+export const stands = (): Solid[] => [...HALL.stalls.flatMap((q, i) => (i + 1 === GAP ? [] : [box(q.at.x, q.at.z, q.hx, i + 1 === HEAP ? 0.6 : 1, q.hz)])), box(COUNTER.x, COUNTER.z, COUNTER.hx, 1, COUNTER.hz)];
 /** `city`: in the great city, where the hall has the city over it: no slab of its own under the square's opening. `down`: the flights to the district below it
  *  are open. `up`: the way to the square is open, and this draws it. All is drawn into `m`, which it changes */
-export function hall(m: MarketPlace, { city = false, down = false, up = null }: { city?: boolean; down?: boolean; up?: ((s: Shape) => void) | null } = {}): void {
+export function hall(m: MarketPlace, { city = false, down = false, up = null, breaks = false }: { city?: boolean; down?: boolean; up?: ((s: Shape) => void) | null; /** a mission is fought here yet: the stalls, and what stands here in peace only (`peace`: there, gone), can change, and whoever asks for it makes them solid (`stands`) */ breaks?: boolean } = {}): void {
   const { look, states, ground, solids, lamps } = m, b = Object.assign(new Block(), { goods: look.goods, awnings: look.awnings, leaves: look.green, washing: look.cloth }), s = b.walls;
   const put = (part: PartName, x: number, z: number, turn = 0, o: Partial<Ask> = {}, y = 0): void => b.draw(part, [x, y, z], turn, { seed: Math.round(Math.abs(x * 31 + z * 57)) + 1, ...o });
   if (city) {
@@ -51,14 +53,17 @@ export function hall(m: MarketPlace, { city = false, down = false, up = null }: 
     return [[x0, a, z0, z1], [d, x1, z0, z1], [a, d, z0, c], [a, d, e, z1]].filter(([u, v, w, t]) => v! > u! && t! > w!).map(([u, v, w, t]) => ({ ...q, x: (u! + v!) / 2, z: (w! + t!) / 2, hx: (v! - u!) / 2, hz: (t! - w!) / 2 }));
   }));
   // the stalls are whole again, but for the heap; two are gone altogether
-  for (const [i, q] of HALL.stalls.entries()) { const n = i + 1; if (n === GAP || n === TRADER) { states.add(`stall ${n}`, 'gone', () => {}); states.show(`stall ${n}`, 'gone'); if (n === GAP) continue; } else states.show(`stall ${n}`, n === HEAP ? 'broken' : 'whole'); ground.solids.push(box(q.at.x, q.at.z, q.hx, n === HEAP ? 0.6 : 1, q.hz)); }
+  for (const [i, q] of HALL.stalls.entries()) { const n = i + 1; if (n === GAP || n === TRADER) { states.add(`stall ${n}`, 'gone', () => {}); states.show(`stall ${n}`, 'gone'); if (n === GAP || breaks) continue; } else states.show(`stall ${n}`, n === HEAP ? 'broken' : 'whole'); if (!breaks) ground.solids.push(box(q.at.x, q.at.z, q.hx, n === HEAP ? 0.6 : 1, q.hz)); }
   states.show('roof west', 'up', true); states.show('roof east', 'up', true); states.show('tank', 'whole'); if (city) { stairHouse(b, down); lightWell(b); }
   // The stair to the square: once that is open the grille is up, with its sign and light, and he may go as far as its first steps. Until then it is shut, for him and for the lens
   m.grille(!city && !up, true); if (!city) ground.solids.push(up ? box(17.75, 0, 0.1, 4.6, 3.3) : box(14.35, 0, 0.06, 4.6, 1.75));
   // the trader's table: its back is on the south side
-  const { at: his } = HALL.stalls[TRADER - 1], back = his.z + TABLE.deep / 2; put('stall', his.x, back, 180, { seed: 96, wide: TABLE.wide, out: TABLE.deep + 0.1, bare: true });
-  put('stall', COUNTER.x, COUNTER.z + TABLE.deep / 2, 180, { seed: 131, wide: TABLE.wide, out: TABLE.deep + 0.1, pieces: true }); ground.solids.push(box(COUNTER.x, COUNTER.z, COUNTER.hx, 1, COUNTER.hz));
-  for (const [i, [x, z]] of ([[5.98, 2.3], [6.3, 2.42], [6.22, 2.1], [6.6, 2.24], [6.92, 2.4]] as const).entries()) look.goods.at([x, 0.83, z], 25 + i * 47, () => melon(look.goods, { seed: 40 + i, long: 0.34 + (i % 3) * 0.03, near: 1 }));
+  const { at: his } = HALL.stalls[TRADER - 1], back = his.z + TABLE.deep / 2, tables = (put: (part: PartName, x: number, z: number, turn?: number, o?: Partial<Ask>) => void): void => {
+    put('stall', his.x, back, 180, { seed: 96, wide: TABLE.wide, out: TABLE.deep + 0.1, bare: true });
+    put('stall', COUNTER.x, COUNTER.z + TABLE.deep / 2, 180, { seed: 131, wide: TABLE.wide, out: TABLE.deep + 0.1, pieces: true });
+    for (const [i, [x, z]] of ([[5.98, 2.3], [6.3, 2.42], [6.22, 2.1], [6.6, 2.24], [6.92, 2.4]] as const).entries()) look.goods.at([x, 0.83, z], 25 + i * 47, () => melon(look.goods, { seed: 40 + i, long: 0.34 + (i % 3) * 0.03, near: 1 }));
+  };
+  if (breaks) { states.add('peace', 'there', (into) => tables((part, x, z, turn = 0, o = {}) => Object.assign(new Block(), { goods: look.goods, awnings: look.awnings, walls: into }).draw(part, [x, 0, z], turn, { seed: 1, ...o }))); states.add('peace', 'gone', () => {}); } else { tables(put); ground.solids.push(box(COUNTER.x, COUNTER.z, COUNTER.hx, 1, COUNTER.hz)); }
   // the corner to play in: a wire over the table; and lamps on brackets along the walk, for whoever goes there
   s.tube([[-4.9, 3.5, 13.3], [-3.5, 3.38, 13.3], [-2.1, 3.5, 13.3]], 0.014, IRON, 5); lamps.push({ at: [-3.55, 1.75, 13.3], colour: WARM, power: 26, reach: 5, kind: 'lamp' });
   for (const [x, cold] of [[1.5, 0], [8.8, 0], [12.4, 1]] as const) { s.tube([[x, 3.1, 13.1], [x, 3.25, 13.35], [x, 3.2, 13.75], [x, 3.02, 13.8]], 0.018, IRON, 6); s.box([x - 0.16, 2.92, 13.64], [x + 0.16, 3.02, 13.96], { scan: 'plain', tint: [0.03, 0.1, 0.07], wet: 0.9 }, { bevel: 0.03 }); s.box([x - 0.05, 2.86, 13.75], [x + 0.05, 2.92, 13.85], { scan: 'plain', tint: cold ? [0.8, 0.95, 1] : [1, 0.74, 0.42], glow: 0.8 }); lamps.push({ at: [x, 2.7, 13.8], colour: cold ? COLD : WARM, power: 30, reach: 8, kind: 'lamp' }); }

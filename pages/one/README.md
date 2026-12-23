@@ -2,7 +2,8 @@
 
 Owner of this folder: the page helper. Nobody else edits here. You write a file
 of your own where you always work, export one function, and send its name.
-Types: `pages/one/types.ts`. Order of beats: `src/one/m1.ts`.
+Types: `pages/one/types.ts`. A mission that plays
+inside the city is a story there, `src/one/stories/city/one-hand.ts` the first.
 
 **One of everything, and it is the page's:** renderer, loop, camera, keys, hero
 (`Carrier`), sound, save, black. A part never makes its own, never calls
@@ -12,9 +13,9 @@ Types: `pages/one/types.ts`. Order of beats: `src/one/m1.ts`.
 
 `src/one/mN-play.ts` or `src/one/mN/index.ts`, with `export const mission` in
 the shape of `Mission` (`types.ts`). The page finds it by its name: `?m=N`, and
-`?m=N&at=<beat>&new=1` to begin at a beat. Mission 1 is `pages/one/m1.ts`.
+`?m=N&at=<beat>&new=1` to begin at a beat.
 
-- `beats`: the list for the runner, as `src/one/m1.ts`. `starts`: by beat, what
+- `beats`: the list for the runner (`src/one/run.ts`). `starts`: by beat, what
   is played. Steps must be those of `story/quests/mN.json`, in their order.
 - `places`: by name, `{ build, mark? }` (he stands at `start` unless `mark` says
   otherwise), or `{ open(host) }` for a place that brings its own game.
@@ -23,20 +24,6 @@ the shape of `Mission` (`types.ts`). The page finds it by its name: `?m=N`, and
 - Light: the market's (night, inside), unless the place's `lights` say more:
   `{ place: 'car' }` is out in the evening, `{ clock: 14 }` another hour.
 - At the end of the last beat "Next mission" stands there, if there is one.
-
-## Mission 1's two places, both standing still
-
-| Place    | Zero point                                        | He is      |
-|----------|---------------------------------------------------|------------|
-| `car`    | floor of his car, in its middle. Roof at y 2.9    | inside, on |
-| `market` | the floor where he lies after the fall            | in wreck   |
-
-Metres, y up. **His car stands still and the gorge goes by it**, towards -z:
-`drift.gone` is how far (m), `drift.speed` how fast (2.5; 0 when it stops).
-+z is ahead, +x the side of the far car. That car hangs 12 m off, middle at
-x 17.2. Pylon n stands at z = 60 n - `drift.gone`, its beam at y 8. Rides are
-named `roof` (his) and `far`. The river is at y -250; nothing is drawn beyond
-400 m.
 
 ## A place gives (`PlaceParts`)
 

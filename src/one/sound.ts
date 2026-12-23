@@ -12,7 +12,7 @@ import { loopNames, openLoop, takes } from '../sound/book';
 import { CityMusic, type Street } from '../sound/city';
 import { Sounds } from '../sound/play';
 import { onSettings } from '../ui/settings';
-import type { M1Beat } from './m1';
+
 import { BEDS, LIFT } from './beds';
 import { CityBed, SPEAKS, stepsBack } from './city-bed';
 import { MADE, RATE, type MadeId } from './made';
@@ -36,9 +36,11 @@ export type Layer = keyof typeof LAYERS;
 export type Mix = Partial<Record<Layer, number>>;
 const INSIDE: Mix = { wind: 0.08, inside: 0.29, below: 0.05 }, ROOF: Mix = { wind: 0.15, wet: 0.14, hum: 0.04, below: 0.04 }, /** nobody says a word at first; `TALK` seconds later they do again (startle.ts) */ TALK = 18, MARKET: Mix = { hum: 0.4, market: 0.03, hush: 0.9, after: 0.8, below: 0.14 };
 /** Everybody talking again. A spoken line comes out at -21 LUFS; a bed people talk over is meant to lie 12 under that, all its layers together (the roof's wind and wet once came to -18.6, louder than they), drums and violin nearer */ const TALKS = 0.9;
+/** the beats of mission 1, as its story in the city has them */
+type M1Beat = 'bucket' | 'hatch' | 'three' | 'five' | 'gap' | 'over' | 'ten' | 'ho' | 'c2' | 'both-hands' | 'fight' | 'c3' | 'wreck' | 'dark' | 'fong';
 /** what each beat sounds like when it begins, and how long it takes to get there (s) */
 export const BEATS: Readonly<Record<M1Beat, readonly [Mix, secs: number]>> = {
-  c1: [INSIDE, 0.6], bucket: [INSIDE, 0.6], hatch: [INSIDE, 0.6], three: [ROOF, 0.8], five: [ROOF, 0.8], gap: [ROOF, 0.8], over: [ROOF, 0.8],
+  bucket: [INSIDE, 0.6], hatch: [INSIDE, 0.6], three: [ROOF, 0.8], five: [ROOF, 0.8], gap: [ROOF, 0.8], over: [ROOF, 0.8],
   ten: [{ ...ROOF, wind: 0.1, drums: 0.35 }, 0.05], ho: [{ ...ROOF, wind: 0.17 }, 1.2],
   // (the drums have stopped before she lands: wind, and one violin)
   c2: [{ ...ROOF, wind: 0.12, violin: 0.1 }, 3], 'both-hands': [{ ...ROOF, wind: 0.1, violin: 0.13 }, 1.5], fight: [{ ...ROOF, wind: 0.09, violin: 0.32 }, 1.5],

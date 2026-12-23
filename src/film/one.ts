@@ -39,7 +39,7 @@ const PYLONS = 60, BETWEEN = 32;
 const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
   const g = c.game; await readies(g);
   const cast = await people(), nums: Record<string, number> = { helmet: 0, dip: 0, drums: 1, sign1: 1, sign2: 1, sign3: 1 }, scene = data(g), can = bucket(), third = scene.id === 'c03', props = third ? new Defeat(cast.get('hero')!.body, cast.get('hero')!.head, cast.get('ho')?.body ?? null) : null;
-  if (c.fresh) g.put({ at: { x: 0.8, y: CABLE_CAR.roof + 0.03, z: 2.9 }, facing: Math.PI / 2 });
+  if (c.fresh) { const at = g.deck!.point(0.8, 2.9); g.put({ at: { ...at, y: at.y + 0.03 }, facing: Math.PI / 2 }); }
   const scenes = new ScenePlayer({ hero: g.hero, cam: g.cam, phys: g.fight.phys, rides: g.rides, stage: {
     do: (e) => g.cue(e), get: (n) => nums[n] ?? 0, set: (n, v) => { nums[n] = v; }, sound: (id: string, at) => g.sound(id, at),
   } });
@@ -68,7 +68,7 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
       const k = at(between), acting: Map<string, ActorPose> = scenes.actors(k), shot = scenes.staged(k)?.i ?? -1, fresh = shot !== lately; lately = shot;
       const air = { x: 0.8, y: 0, z: -g.drift.speed * 1.2 };
       for (const [who, p] of here) { const a = acting.get(who); p.mesh.visible = !!a; if (!a) continue; if (who === 'ho') p.askew = nums.helmet; p.drawn = third; p.show(a, dt * scenes.pace, air, fresh); }
-      if (props) { if (acting.get('hero')?.strike?.clip === 'c3 push' && acting.get('zhen')?.strike?.clip === 'c3 holds') meet(cast.get('hero')!.body, cast.get('zhen')!.body); props.draw(scenes.main.t, { x: 0, y: CABLE_CAR.roof, z: 0 }, [nums.sign1, nums.sign2, nums.sign3]); }
+      if (props) { if (acting.get('hero')?.strike?.clip === 'c3 push' && acting.get('zhen')?.strike?.clip === 'c3 holds') meet(cast.get('hero')!.body, cast.get('zhen')!.body); props.draw(scenes.main.t, g.deck!.point(0, 0), [nums.sign1, nums.sign2, nums.sign3]); }
       const b = acting.get('bucket'); can.visible = !!b; if (b) { can.position.set(b.pos.x, b.pos.y + 0.16, b.pos.z); can.rotation.z = -b.pos.x / 0.16; }
     },
     lens(dt): Lens | null {
@@ -80,8 +80,6 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
   };
 };
 
-/** the valley (12 s), in his car and out of its window */
-export { c1 } from './opening';
 /** Zhen lands (14 s), on the roof of his car */
 export const c2: Beat = film(() => c02(CABLE_CAR.hx, CABLE_CAR.roof));
 /** the first defeat (28 s, and as long again as he waits with his answer): it begins as their blades lock, wherever that was, and ends in black */

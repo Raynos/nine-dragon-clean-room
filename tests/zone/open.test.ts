@@ -7,7 +7,6 @@ import { groundAt } from '../../src/look/terrace/stair';
 import { Haul } from '../../src/zone/haul';
 import { CHASED, Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
 import camps from '../../src/zone/open/camps';
-import missions from '../../src/zone/open/missions';
 import { inStreet, ROOM, Trouble, TROUBLE } from '../../src/zone/open/trouble';
 import { trouble as lane } from '../../src/districts/dragon-gate/trouble';
 import { BRIDGE } from '../../src/zone/city/bridge';
@@ -27,9 +26,9 @@ async function zone(parts?: readonly Part[], { level = 1, ...more }: Partial<Bas
 const heads = (): Promise<void> => new Promise((done) => setTimeout(done, 20));
 describe('the open zone', () => {
   it('finds its parts by folder, and holds the camps to a new hero\'s level', async () => {
-    expect((await partsOf()).map((p) => p.id)).toEqual(expect.arrayContaining(['camps', 'missions'])); const { open, mmo, haul, visit } = await zone(); open.tick(1 / 60);
+    expect((await partsOf()).map((p) => p.id)).toEqual(expect.arrayContaining(['camps', 'stories'])); const { open, mmo, haul } = await zone(); open.tick(1 / 60);
     expect(haul.level).toBe(1); expect(mmo.marks.filter((m) => m.kind === 'camp').map((m) => m.level)).toEqual([1, 1, 1]); expect(mmo.marks.some((m) => m.kind === 'elite'), 'the hard ones stay away yet').toBe(false);
-    expect(mmo.marks.find((m) => m.id === 'mission')!.name).toBe(visit.quests.book.get('m1')!.name); expect(mmo.tasks.length).toBe(1); expect(mmo.zone).toBe('Stair street');
+    expect(mmo.tasks.length).toBe(1); expect(mmo.zone).toBe('Stair street');
   });
   it('shows the nearest offer, lets it be held, and plays what a part asks for until that is over', async () => {
     const done: string[] = []; let o!: Zone, left = 3; const { open, r, hold } = await zone([{ id: 'a', begin(z) { o = z; } }]), at = { ...r.hero.pos }, p: Playing = { hands: 'none', tick: () => (--left ? 'on' : 'done'), stop: () => { done.push('stop'); } };
@@ -79,19 +78,10 @@ describe('the open zone', () => {
     const { open } = await zone([{ id: 'first', places, begin: () => ({ end: () => { said.push('first ends'); } }) }, { id: 'slow', places, async begin() { await slow; said.push('slow begins'); return { end: () => { said.push('slow ends'); } }; } }, { id: 'next', places, begin() { said.push('next begins'); } }]);
     open.enters(hall); open.tick(1 / 60); await breath(); open.end(); expect(said).toEqual(['first ends']); goesOn(); await breath(); expect(said).toEqual(['first ends', 'slow begins', 'slow ends']);
   });
-  it('says at a mission\'s door why it is shut while somebody is after him', async () => {
-    const { open, r, went } = await zone([missions]); open.tick(1 / 60); let fights = true; Object.defineProperty(r.fight, 'fighting', { get: () => fights }); Object.assign(r.hero.pos, GROUND.missions); const u = open.playing.use!()!; expect(u.word).toBe('Not while they\'re after you'); expect(u.mute, 'no key before a word that does nothing').toBe(true); u.press(); expect(went).toEqual([]);
-    Object.assign(r.hero.pos, { z: 20 }); expect(open.playing.use!()).toBe(null); Object.assign(r.hero.pos, GROUND.missions); fights = false; expect(open.playing.use!()!.word).toContain('Begin');
-  });
   it('says the same at everything he could use, and nothing at what is there in a fight or wants to be silent', async () => {
     let press = 0; const at = { x: 0, y: 0, z: 0, ...GROUND.missions }, all = (more: object) => zone([{ id: 'one', begin: (o) => { o.offers([{ id: 'x', at, word: 'Open', press: () => { press++; }, ...more }]); } }]), use = async (more: object) => { const { open, r } = await all(more); Object.defineProperty(r.fight, 'fighting', { value: true }); Object.assign(r.hero.pos, at); return open.playing.use!(); };
     for (const more of [{}, { hold: 1.2 }, { shut: 'Something else' }]) { const u = (await use(more))!; expect([u.word, u.mute]).toEqual([CHASED, true]); u.press(); } expect(press).toBe(0);
     expect(await use({ shut: false })).toBe(null); expect(await use({ by: 'grapple' })).toBe(null); expect((await use({ always: true }))!.word).toBe('Open');
-  });
-  it('begins a mission at the door it names, and where the place says so if that door is elsewhere or unknown', async () => {
-    for (const [b, own] of [[{ place: 'stair-street', at: 'red-door', word: 'Go in' }, true], [{ place: 'stair-street', at: 'nowhere', word: 'Go in' }, false], [{ place: 'far-away', at: 'red-door', word: 'Go in' }, false]] as const) {
-      const { open, mmo } = await zone([missions], { zones: { m1: { begins: b } } }); open.tick(1 / 60); expect(mmo.marks[0].at).toEqual(own ? GROUND.spots!['red-door'].at : GROUND.missions);
-    }
   });
   it('runs a district of the city for as long as he is in it, and not before a fight is over', async () => {
     const log: string[] = [], { open, mmo, r, visit } = await zone([{ id: 'a', begin: (o) => { log.push(`+${o.place}`); expect(!!o.inside).toBe(o.place !== 'city'); o.marks([{ id: `a ${o.place}`, kind: 'shop', at: o.game.marks.stall?.at ?? { x: 0, y: 0, z: 0 } }]); return { end: () => { log.push(`-${o.place}`); } }; } }, camps, { id: 'b', places: ['city'], begin: (o) => { log.push(`b ${o.place}`); } }],

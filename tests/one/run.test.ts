@@ -1,6 +1,6 @@
 // The runner that plays a mission (src/one/run.ts), with the first one: its real story file, places and beats that only count.
 import { describe, expect, it } from 'vitest';
-import { M1 } from '../../src/one/m1';
+import { M1 } from './m1-beats';
 import { Run, type Beat, type Place, type Playing, type RunEvent, type Start, type Starts } from '../../src/one/run';
 import type { Shelf } from '../../src/zone/saves';
 import { City, Visit } from '../../src/zone/visit';

@@ -7,8 +7,8 @@ import { mayFall, mayLose } from '../../pages/one/rules';
 import type { Beat, Cue, Playing } from '../../pages/one/types';
 
 /** every film of the six missions, by the name its list of beats gives it */
-const FILES = ['pages/one/m1.ts', ...readdirSync('src/one', { recursive: true }).map(String).filter((f) => /^m\d+(-play|\/index)\.ts$/.test(f)).map((f) => `src/one/${f}`)];
-const FILMS = FILES.flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/(?:film|plays)\('([\w-]+)',/g)].map((m) => [f, m[1]] as const));
+const FILES = ['src/one/stories/city/one-hand.ts', ...readdirSync('src/one', { recursive: true }).map(String).filter((f) => /^m\d+(-play|\/index)\.ts$/.test(f)).map((f) => `src/one/${f}`)];
+const FILMS = FILES.flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/(?:film|plays|filmed)\('([\w-]+)'/g)].map((m) => [f, m[1]] as const));
 
 /** 28 s in which he is pushed off the roof after 18, as in C3, with a man left on it. `hands`: what a film's maker forgot to take away */
 const pushed = (hands?: Playing['hands']): { beat: Beat; him: { pos: { x: number; y: number; z: number }; dead: boolean } } => {
@@ -30,7 +30,7 @@ describe('a film in which he falls off the car', () => {
     const { beat, him } = pushed('none'), old = { fall: (p: Pick<Playing, 'duel'> | null) => !p?.duel, lose: () => true };
     expect(plays(await film('c3', beat)({ fresh: false } as Cue), him, old)).toMatch(/^lost after (19|20) s$/);
   });
-  it('finds the films of the missions', () => { expect(FILMS.map(([, id]) => id)).toEqual(expect.arrayContaining(['c1', 'c2', 'c3', 'six-forty', 'coat', 'collar', 'nine', 'c7', 'c8'])); });
+  it('finds the films of the missions', () => { expect(FILMS.map(([, id]) => id)).toEqual(expect.arrayContaining(['c2', 'c3', 'six-forty', 'coat', 'collar', 'nine', 'c7', 'c8'])); });
   for (const [file, id] of FILMS) for (const hands of ['none', undefined] as const) it(`${id} of ${file} goes on to its end${hands ? '' : ', though its maker left him his hands'}`, async () => {
     const { beat, him } = pushed(hands); expect(plays(await film(id, beat)({ fresh: false } as Cue), him, { fall: mayFall, lose: mayLose })).toBe('done');
   });

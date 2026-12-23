@@ -32,12 +32,11 @@ export interface Base {
   readonly ground: Ground; readonly visit: Visit; readonly fight: Fight; readonly input: Input; readonly clock: Clock; readonly mmo: Mmo; readonly haul: Haul;
   /** for a part that makes a tone of its own; everything else is game.sound */ readonly audio?: AudioEngine;
   /** The voice of whoever says something in passing: how long it takes (s), 0 if there is none. Only while nobody else speaks. `busy`: a passer-by does, under a caption (Game.street). Left out: nobody is heard */ readonly voice?: { say(take: string): Promise<number>; hush(): void; readonly busy?: boolean };
+  /** What a beat of a mission sounds like, its music and its bed (src/one/sound.ts), as long as it is played here; null: the city's own again */ readonly hears?: (beat: { mission: string; beat: string } | null) => void;
   /** something worth keeping has happened: the save is written at the end of this tick */ soon(): void;
   /** a menu over the game, which stands still under it. Its page's `back` is `shut` */ menu(page: (shut: () => void) => Page): void;
   /** a window of the part's own: the game stands still while it is on, and the mouse is free */ window(on: boolean): void;
   /** the missions there are to begin, in order */ readonly missions: readonly string[];
-  /** which door of the city a mission begins at, if it says so (pages/one/missions.ts, ZONES); `at`: a spot of that place (Ground.spots) */ readonly zones?: Readonly<Record<string, { begins?: { place: string; at: string; word: string } }>>;
-  /** into that mission ('m2'). He comes back to the city from its end */ mission(id: string): void;
   /** to another place of the city, by its name, and there to that spot (Free.spot) */ goes(place: string, spot?: string): void;
   /** Does that under the dark, as a way inside a big place: it gets dark, his hands and the fight rest, the work is done, and after one tick it is light again. Also when the work fails: then the promise does too */ covered?(work: () => Promise<void> | void, /** a journey: where to, by its spot, and what its sign says. Then the picture of that part stands there meanwhile and not the plain dark */ to?: { place: string; spot?: string; name: string }): Promise<void>;
 }
@@ -70,7 +69,7 @@ interface One { part: Part; run: Running; marks: readonly Mark[]; tasks: readonl
 const within = (game: Game, id: string): Game => { const marks = { ...game.marks, ...Object.fromEntries(Object.entries(game.marks).filter(([n]) => n.startsWith(`${id}/`)).map(([n, m]) => [n.slice(id.length + 1), m])) }; return new Proxy(game, { get: (g, k) => { if (k === 'marks') return marks; const x: unknown = Reflect.get(g, k, g); return typeof x === 'function' ? x.bind(g) as unknown : x; }, set: (g, k, x) => Reflect.set(g, k, x, g) }); };
 
 export class Open {
-  private readonly all: One[] = []; private now: { p: Playing; then?: (how: 'done' | 'lost') => void; /** whose offers can be pressed in it */ of: One | null } | null = null; private changed = true; private readonly known = new Map<string, Vec>(); private held = 0; private holds: Offer | null = null;
+  private readonly all: One[] = []; private now: { p: Playing; then?: (how: 'done' | 'lost') => void; /** whose offers can be pressed in it */ of: One | null; /** who asked for it */ by: One } | null = null; private changed = true; private readonly known = new Map<string, Vec>(); private held = 0; private holds: Offer | null = null;
   private constructor(private readonly base: Base) {}
   static async begin(base: Base, parts?: readonly Part[]): Promise<Open> { /* (the city's cards as his save has them, before any part reads one) */ const { quests } = base.visit ?? {}; if (quests) (await import('./city/district')).settle((id) => quests.done(id)); const open = new Open(base); open.parts = parts ?? await partsOf(); await open.adds(base, null); return open; }
   private parts: readonly Part[] = []; /** ms until each part had begun: the cover waits for all of them */ readonly took: Record<string, number> = {};
@@ -100,7 +99,7 @@ export class Open {
   private zone(one: One, base: Base): Zone {
     const own = {
       marks: (all: readonly Mark[]) => { one.marks = all; this.changed = true; }, tasks: (all: readonly Task[]) => { one.tasks = all; this.changed = true; }, offers: (all: readonly Offer[]) => { one.offers = all; }, middle: (at: Vec | null) => { one.middle = at; },
-      plays: (p: Playing, then?: (how: 'done' | 'lost') => void, offers?: 'offers') => { if (this.now || one.out) return false; if (offers) for (const k of ['use', 'prompt'] as const) Object.defineProperty(p, k, { ...Object.getOwnPropertyDescriptor(this.walk, k), configurable: true }); this.now = { p, then, of: offers ? one : null }; return true; }, near: (at: Vec, r: number) => this.far(at) <= r,
+      plays: (p: Playing, then?: (how: 'done' | 'lost') => void, offers?: 'offers') => { if (this.now || one.out) return false; if (offers) for (const k of ['use', 'prompt'] as const) Object.defineProperty(p, k, { ...Object.getOwnPropertyDescriptor(this.walk, k), configurable: true }); this.now = { p, then, of: offers ? one : null, by: one }; this.changed = true; return true; }, near: (at: Vec, r: number) => this.far(at) <= r,
       knows: (places: Readonly<Record<string, Vec>>) => { for (const [n, p] of Object.entries(places)) this.known.set(n, p); },
     };
     return Object.defineProperties(Object.assign(Object.create(base) as Base, own), { beside: { get: () => !!one.of && one.of.id !== this.inner?.id }, calm: { get: () => this.calm }, busy: { get: () => this.all.some((x) => x.middle) }, step: { get: () => Math.min(Infinity, ...this.all.flatMap((x) => (x.middle ? [this.far(x.middle)] : []))) } }) as Zone;
@@ -136,12 +135,12 @@ export class Open {
   tick(dt: number): void {
     const { base: { mmo, visit }, now } = this; this.feet(); this.crosses(); visit.city.tick(dt); this.hand(dt);
     visit.tick({ dt, level: visit.earner.person.level, calm: this.calm, near: (name, r = 2) => { const at = this.known.get(name); return !!at && this.far(at) <= Math.max(r, 1); }, beaten: (x) => visit.won.camps.includes(x), aboard: () => false }); this.each((r) => r.tick?.(dt));
-    if (now) { let is: ReturnType<Playing['tick']>; try { is = now.p.tick(dt); } catch (e) { console.warn('what was played here broke:', e); is = 'lost'; } if (is !== 'on') { this.now = null; now.p.stop(); now.then?.(is); } }
-    if (!this.changed) return; this.changed = false; mmo.marks = [...this.all.flatMap((o) => (/* (two counters of one name, here and next door, are two signs) */ o.of && o.of.id !== this.inner?.id ? o.marks.map((m) => ({ ...m, id: `${o.of!.id}/${m.id}` })) : o.marks)), ...mmo.marks.filter((m) => m.kind === 'loot')]; mmo.tasks = this.all.flatMap((o) => o.tasks);
+    if (now) { let is: ReturnType<Playing['tick']>; try { is = now.p.tick(dt); } catch (e) { console.warn('what was played here broke:', e); is = 'lost'; } if (is !== 'on') { this.now = null; this.changed = true; now.p.stop(); now.then?.(is); } }
+    if (!this.changed) return; this.changed = false; mmo.marks = [...this.all.flatMap((o) => (/* (two counters of one name, here and next door, are two signs) */ o.of && o.of.id !== this.inner?.id ? o.marks.map((m) => ({ ...m, id: `${o.of!.id}/${m.id}` })) : o.marks)), ...mmo.marks.filter((m) => m.kind === 'loot')]; /* (while something is played: nobody is sent to look for work in the middle of it) */ const on = this.now; mmo.tasks = this.all.flatMap((o) => (on && !on.of && on.by !== o ? [] : o.tasks));
   }
   draw(dt: number): void { this.each((r) => r.draw?.(dt)); }
   /** he is beaten: what was played is over */
-  falls(): void { const { now } = this; if (!now) return; this.now = null; now.p.stop(); now.then?.('lost'); }
+  falls(): void { const { now } = this; if (!now) return; this.now = null; this.changed = true; now.p.stop(); now.then?.('lost'); }
   private over = false;
   /** He leaves the place. A part of a district that is only just starting ends as soon as it has begun, and the ones after it don't begin at all: else they would
    *  stay for good, and with them the whole city he has left (155 MB of heap and over 340 of buffers a visit, 22 December 2026) */

@@ -104,7 +104,7 @@ export class TwoCars {
   private v = 0;
   readonly hooks = new CarHooks();
 
-  constructor(readonly o: { fight: Fight; hero: Climber; own: Ride; far: Ride; drift: Drifts; level: number; /** his kind */ kind?: string }) {
+  constructor(readonly o: { fight: Fight; hero: Climber; own: Ride; far: Ride; drift: Drifts; level: number; /** his kind */ kind?: string; /** m: the other car comes from so far; left out: out of the haze */ lead?: number }) {
     const { own, far, fight, hero } = o, { hooks } = this;
     this.own = new Deck(own, 0, roof); this.far = new Deck(far, 0, roof); this.farFight = new DeckFight(fight, this.far);
     this.bridge = new Bridge(this.own, this.far, () => this.plank !== null);
@@ -134,7 +134,7 @@ export class TwoCars {
   brake(): void {
     if (this.state !== 'runs') return;
     const { far } = this.o;
-    this.state = 'brakes'; this.v = COMES; far.place(LINE - LEAD, 1); far.v = COMES; this.own.ride.lidKept = far.lidKept = true; this.man();
+    this.state = 'brakes'; this.v = COMES; far.place(LINE - (this.o.lead ?? LEAD), 1); far.v = COMES; this.own.ride.lidKept = far.lidKept = true; this.man();
   }
   /** For the beat with the five: the line stops now, or, `fresh`, has already stopped and the plank lies. They come as soon as `plank` is not null, and it goes when `down` says so */
   five(fresh: boolean, down: () => boolean): void {
@@ -230,11 +230,11 @@ export class TwoCars {
 }
 
 /** what of a game the two cars need: `pages/one`'s has it all */
-export interface CarGame { fight: Fight; hero: Climber; rides: Rides; drift: Drifts; level?: number }
+export interface CarGame { fight: Fight; hero: Climber; rides: Rides; drift: Drifts; level?: number; /** TwoCars.o.lead */ lead?: number }
 const pairs = new WeakMap<Fight, TwoCars>();
 /** the two cars of this game: the ride `roof` is his own, `far` the other */
 export function twoCars(g: CarGame): TwoCars {
   let two = pairs.get(g.fight);
-  if (!two) pairs.set(g.fight, (two = new TwoCars({ fight: g.fight, hero: g.hero, own: g.rides.get('roof'), far: g.rides.get('far'), drift: g.drift, level: Math.max(1, (g.level ?? 4) - 1) })));
+  if (!two) pairs.set(g.fight, (two = new TwoCars({ fight: g.fight, hero: g.hero, own: g.rides.get('roof'), far: g.rides.get('far'), drift: g.drift, level: Math.max(1, (g.level ?? 4) - 1), lead: g.lead })));
   return two;
 }

@@ -1,0 +1,90 @@
+// One Hand, the first mission, in the city: a cable car hangs at the lookout before the gate of Dragon Gate Square. He gets in, is asked for his knives, and
+// rides out over the gorge; on its roof the guards come, and Zhen. The beats are src/move/m1.ts, src/foes/m1.ts, src/duel/beat.ts and the films, as ever;
+// here is only where they are, what each step of the quest is done with, and how he begins and goes on.
+import type { Beat, Cue, Game, Playing } from '../../../../pages/one/types';
+import { film } from '../../../../pages/one/film';
+import type { Vec } from '../../../core/hook';
+import { fromCar } from '../../../core/rides';
+import { fightOne } from '../../../duel/beat';
+import * as roof from '../../../foes/m1';
+import { gap, hatch, over } from '../../../move/m1';
+import { comesTo } from '../../../zone/city/now';
+import beatPart from '../../../zone/parts/beat';
+import { Beats, type BeatPart } from '../../../zone/stories/beats';
+import type { Act, Story, Tools } from '../../../zone/stories/story';
+import { readies as crew, wreck } from '../../../kit/one-wreck';
+import { bucket, Cabin, cabinOf, leaves } from '../../cabin';
+import { dark, fong, marketOf } from '../../fong';
+import { AFTER, fights, hallOf } from '../../m1/hall';
+import { FLOOR, Line, STOPS, X } from '../../m1/line';
+
+const ID = 'm1', FIRST = 'bucket', /** those in the hall of the Night Market */ BELOW: readonly string[] = ['wreck', 'dark', 'fong'], /** kept while it is played: whoever opens the page again in the middle of it is in the middle of it again */ AMID = 'm1 amid', /** m: so far from the car, or from the hall, he has walked away */ AWAY = 45;
+/** the last step of the lookout: there the car's end hangs */
+const LANDING: Vec = { x: X, y: FLOOR + 0.05, z: 74.7 };
+/** m: so near he comes before anybody is made for it */ const MAKES = 60;
+
+interface Here { line: Line; /** the hall of the Night Market, as the mission sees it */ hall: Game; /** its people for the fight, made while he talks on the roof */ folk: Promise<void> | null; beats: Beats | null; cabin: Cabin | null; made: Promise<void> | null; /** he was beaten: as soon as he is on his feet again it goes on where he was */ again: boolean }
+const all = new WeakMap<Tools, Here>();
+const films = () => import('../../../film/one');
+const filmed = (id: 'c2' | 'c3'): Beat => film(id, async (c) => { await zhen(c.game); return (await films())[id](c); }, 1);
+const zhen = async (g: Game): Promise<void> => { if (g.zhen) return; const her = (await (await films()).people()).get('zhen'); if (her && !g.zhen) { g.light.edge?.on(her.body.group); g.zhen = her.body; } };
+
+/** The talk before the duel: she stands there as she will in it, and the lens sees them both */
+const face: Beat = async (c) => {
+  const { game } = c; await zhen(game); const stands = await fightOne({ ...c, fresh: true }), says = game.talk('both-hands'), him = game.marks.duel!.at, her = game.marks.zhen!.at;
+  const eye = { x: him.x - 2.1, y: him.y + 1.62, z: him.z + 1.9 }, way = (to: Vec): number => Math.atan2(eye.x - to.x, eye.z - to.z), look = { yaw: (way(him) + way(her)) / 2, pitch: -0.11 };
+  return { hands: 'none', tick: (dt) => says.tick(dt), draw: (dt, k) => stands.draw?.(dt, k), stop() { says.stop(); stands.stop(); }, lens: () => ({ eye, look, fov: Math.max(40, Math.atan(0.4 / game.camera.aspect) * 360 / Math.PI) }) };
+};
+const duel: Beat = async (c) => { await zhen(c.game); return fightOne(c); };
+
+/** the beats in their order. `where`: how his car hangs when he comes in there; `scene`: whose lines may be said */
+function parts(t: Tools, it: Here): BeatPart[] {
+  const { line, hall } = it, city = t.o.game, cue = (game: Game, fresh: boolean): Cue => ({ game, place: game, other: () => null, tries: 0, fresh });
+  const on = (id: string, beat: Beat, o: { step?: string; back?: string; scene?: string | null; where?: keyof typeof STOPS; goes?: keyof typeof STOPS } = {}): BeatPart => ({ id, ...(o.step ? { step: o.step } : {}), ...(o.back ? { back: o.back } : {}), start(fresh) { if (fresh) line.stands(o.where ?? 'out'); if (o.goes) line.goes(o.goes); if (o.scene !== undefined) t.scene(o.scene); return beat(cue(line.game, fresh)); } });
+  /** told in the car's own frame: the people in the cabin */
+  const inside = (beat: Beat): Beat => async (c) => { const p = await beat({ ...c, game: line.car, place: line.car }), { lens } = p; return lens ? Object.assign(p, { lens: (dt: number) => line.shows(lens.call(p, dt)) }) : p; };
+  const out: Beat = async (c) => { const climbs = await hatch(c), { to } = climbs as { to?: Vec }, leave = await inside(leaves(() => climbs))(c); /* (the car goes, and the mark with it) */ return Object.defineProperty(leave, 'to', { get: () => to && fromCar(line.pose, to) }); };
+  /** (nobody fights now: the hall's people are made meanwhile) */ const talks: Beat = (c) => { void peoples(it); return face(c); };
+  /** down in the hall: the line is done with, and the stalls can break */
+  const below = (id: string, beat: Beat, o: { step?: string; back?: string; scene?: string | null } = {}): BeatPart => ({ id, ...(id === 'wreck' ? { dark: true as const } : {}), ...(o.step ? { step: o.step } : {}), ...(o.back ? { back: o.back } : {}), async start(fresh) {
+    if (o.scene !== undefined) t.scene(o.scene); line.on(false); line.stands('home'); city.hat?.(false); if (id === 'wreck') { await comesTo(hall.marks.lies!.at); hall.put('lies'); fights(city, true); } await peoples(it); return beat(cue(hall, fresh));
+  } });
+  return [
+    on(FIRST, inside(bucket), { where: 'home', goes: 'out', scene: null }), on('hatch', out, { step: 'roof', goes: 'out' }), on('three', roof.three, { scene: 'roof' }), on('five', roof.five, { step: 'three' }),
+    on('gap', gap, { step: 'car', scene: 'gap' }), on('over', over), on('ten', roof.ten, { goes: 'home' }), on('ho', roof.ho, { scene: 'ho', where: 'home' }), on('c2', filmed('c2'), { back: 'ho', scene: null, where: 'home' }),
+    on('both-hands', talks, { step: 'ten', where: 'home' }), on('fight', duel, { step: 'zhen', scene: 'fight', where: 'home' }), on('c3', filmed('c3'), { scene: null, where: 'home' }),
+    below('wreck', wreck, { scene: null }), below('dark', dark, { back: 'wreck' }), below('fong', fong, { step: 'stand', back: 'wreck' }),
+  ];
+}
+/** the bodies, made while he is still on his way there */
+const makes = (it: Here): Promise<void> => (it.made ??= (async () => { it.cabin = await cabinOf(it.line.car); await roof.readies(it.line.game); await zhen(it.line.game); await (await import('../../../film/ready')).readies(it.line.game); })().catch((e: unknown) => { console.warn('not made beforehand:', e); }));
+
+const peoples = (it: Here): Promise<void> => (it.folk ??= (async () => { await marketOf(it.hall); await crew(it.hall); })());
+/** the hall is whole again, and he is on his feet in it */
+const ends = async (t: Tools, it: Here): Promise<void> => { const g = t.o.game, m = await marketOf(it.hall); m.stop(); fights(g, false); g.hat?.(true); g.put(AFTER); };
+
+/** (the square lies right over the hall: up its stair he has left it too) */ const out = (p: Vec, hall: Vec): boolean => Math.abs(p.y - hall.y) > 9 || Math.hypot(p.x - hall.x, p.z - hall.z) > AWAY;
+function plays(t: Tools, it: Here): void {
+  const { quests, file } = t.o.visit; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at; let away = false; it.line.on(true);
+  const beats: Beats = new Beats(parts(t, it), { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id }); t.o.soon(); }, done: (step) => { quests.did(ID, step); }, fell: () => t.o.game.hero.dead, left: () => !t.o.game.hero.dead && (away = BELOW.includes(kept[ID]!) ? out(t.o.game.hero.pos, it.hall.marks.lies!.at) : it.line.away > AWAY) });
+  if (t.o.plays(beats.playing, (how) => { it.beats = null; it.line.on(false); t.scene(null); t.o.hears?.(null); if (how !== 'done') { it.again = !away; if (away) { delete kept[AMID]; fights(t.o.game, false); t.o.game.hat?.(true); t.o.soon(); } return; } delete kept[ID]; delete kept[AMID]; /* (nothing of it is left to do, wherever he came in) */ for (let s = quests.step(ID); s && quests.on(ID); s = quests.step(ID)) { quests.did(ID, s.id); if (quests.step(ID)?.id === s.id) break; } t.o.soon(); void t.o.covered?.(() => ends(t, it)); })) it.beats = beats; else { beats.playing.stop(); it.line.on(false); return; }
+  kept[AMID] = 'yes';
+}
+function act(t: Tools): Act {
+  const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID];
+  /** (he left it, or the page, down in the hall: there it goes on, and not up at the lookout) */ const at = (): Vec => (BELOW.includes(beat() ?? '') ? it.hall.marks.lies!.at : LANDING);
+  const offer = { id: 'one hand', get at() { return at(); }, reach: 3.2, get word() { return (beat() ?? FIRST) === FIRST ? 'Get in' : 'Go on: One Hand'; }, press: () => plays(t, it) };
+  return { offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : at()), tick() { if (o.near(LANDING, MAKES)) void makes(it); if (it.again && o.calm && !o.game.hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } } };
+}
+
+export const story: Story = {
+  quest: ID, giver: 'ho', roles: {}, before: act,
+  places: { 'valley-car-roof': LANDING },
+  acts: { roof: act, three: act, car: act, ten: act, zhen: act, stand: act },
+  begin(t) {
+    const says = (id: string): void => { void t.o.voice?.say(id); }, line = new Line(t.o.game, says), it: Here = { line, hall: hallOf(t.o.game, says), folk: null, beats: null, cabin: null, made: null, again: !!t.o.visit.file.mine.get(beatPart).at[AMID] && t.o.visit.quests.on(ID) }; all.set(t, it);
+    t.o.game.extras.add({ draw: (dt) => line.draw(dt), stop: () => undefined });
+  },
+  sets() { /* (nobody stands about for it: they are in the car) */ },
+  end(t) { const it = all.get(t); it?.cabin?.stop(); it?.line.stop(); },
+};

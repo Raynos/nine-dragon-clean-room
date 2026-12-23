@@ -211,17 +211,17 @@ export class Dress {
   }
   private readonly bare = new Map<string, readonly Turned[]>();
   /** The power of one district goes, street after street, or comes back. False while the day is so bright in it that a third of its lamps are out anyway (in the deep streets they burn at noon) */
-  power(id: string, on: boolean): boolean {
-    const q = this.all.get(id), { light, power } = this.air; if (!q || typeof q === 'string' || !q.streets) return false; const { min, max } = q.card.box; const n = q.looks.lamps.length; if (!on && (q.first < 0 || !n || light.burns.subarray(q.first, q.first + n).reduce((a, b) => a + b, 0) < n * 0.67)) return false;
+  power(id: string, on: boolean, secs?: number): boolean {
+    const q = this.all.get(id), { light, power } = this.air; if (!q || typeof q === 'string' || !q.streets) return false; const { min, max } = q.card.box; const n = q.looks.lamps.length; if (!on && secs === undefined && (q.first < 0 || !n || light.burns.subarray(q.first, q.first + n).reduce((a, b) => a + b, 0) < n * 0.67)) return false;
     // (a neighbour that reaches into the same street hangs on the same wires: or its yard would shine in the middle of the dark)
-    for (const x of this.all.values()) if (typeof x !== 'string' && x.streets && (x === q || (['x', 'y', 'z'] as const).every((k) => Math.min(max[k], x.card.box.max[k]) - Math.max(min[k], x.card.box.min[k]) > 1))) power.turn(x.card.id, on, on ? 1.5 : 5);
+    for (const x of this.all.values()) if (typeof x !== 'string' && x.streets && (x === q || (['x', 'y', 'z'] as const).every((k) => Math.min(max[k], x.card.box.max[k]) - Math.max(min[k], x.card.box.min[k]) > 1))) power.turn(x.card.id, on, secs ?? (on ? 1.5 : 5));
     if (!on) this.air.adapts = true; return true;
   }
   private relit(): void {
     const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string'), of = (l: Looks): Vec => l.at ?? { x: 0, y: 0, z: 0 }; let first = 0;
     for (const q of all) { q.first = first; first += q.looks.lamps.length + (q.looks.candles?.length ?? 0); }
     for (const q of all) if (!q.streets) this.air.power.joins(q.streets = streetsOf(q.card, slot(all.flatMap((x) => x.streets?.streets[0]?.circuit ?? []))));
-    /* (a district's candles come after its own lamps, whose places it knows) */ const lamps = all.flatMap(({ looks, streets }) => [...looks.lamps, ...candleLamps(looks.candles ?? [])].map((l, i) => { const a = of(looks), at = [l.at[0] + a.x, l.at[1] + a.y, l.at[2] + a.z] as const; return { at, circuit: i < looks.lamps.length ? circuitAt(streets!, at) : streets!.candles, colour: l.colour, power: l.power, reach: l.reach, inside: l.inside }; })), solids = all.flatMap(({ looks }) => looks.solids.map((q) => { const a = of(looks); return { ...q, x: q.x + a.x, y: q.y + a.y, z: q.z + a.z }; }));
+    /* (a district's candles come after its own lamps, whose places it knows) */ const lamps = all.flatMap(({ looks, streets }) => [...looks.lamps, ...candleLamps(looks.candles ?? [])].map((l, i) => { const a = of(looks), at = [l.at[0] + a.x, l.at[1] + a.y, l.at[2] + a.z] as const; return { at, circuit: i < looks.lamps.length && !l.spare ? circuitAt(streets!, at) : streets!.candles, colour: l.colour, power: l.power, reach: l.reach, inside: l.inside }; })), solids = all.flatMap(({ looks }) => looks.solids.map((q) => { const a = of(looks); return { ...q, x: q.x + a.x, y: q.y + a.y, z: q.z + a.z }; }));
     const bare = new Set(all.flatMap(({ card }) => this.bareOf(card))); this.air.light.relit([...(bare.size ? this.city.stands.filter((b) => !bare.has(b)) : this.city.stands), ...solids], [...lamps, ...SPARE]); this.spare = lamps.length; this.stale.now();
   }
 
@@ -251,8 +251,8 @@ export class Dress {
     if (boards.length) { const atlas = await boardAtlas(boards); const by = this.lit(boardMaterial(atlas, dirt.noise, now)); own.push(by, atlas.texture); mesh(tilesOf(boardMesh(boards, atlas), TILE.rest), by); await breath(); }
     if (bills.length) mesh(tilesOf(billMesh(bills), TILE.rest), await this.kit('papers', () => billMaterial(dirt.noise, now))); await breath();
     if (look.wet?.triangles) { const { damp } = look, by = damp ? this.lit(thinning(scanMaterial(this.city.wear.scans, dirt, now, { damp }), this.over)) : this.skin; if (damp) { by.name = 'Damp ground'; own.push(by); } mesh(cutIn(look, 'wet', TILE.rest).map(whole), by); }
-    const props = new Set<THREE.BufferGeometry>(); /* (what stands about: nobody asks for its corners, and whoever comes back has it made anew) */
-    for (const t of things) { t.traverse((o) => { const { material, geometry } = o as THREE.Mesh; for (const m of [material ?? []].flat()) this.borrows(m); if (material && !Array.isArray(material) && material.name === 'props') props.add(geometry); }); g.add(t); }
+    const props = new Set<THREE.BufferGeometry>(); /* (what stands about: nobody asks for its corners, and whoever comes back has it made anew. `changes`: something of it still breaks, and is written again then) */
+    for (const t of things) { t.traverse((o) => { const { material, geometry } = o as THREE.Mesh; for (const m of [material ?? []].flat()) this.borrows(m); if (material && !Array.isArray(material) && material.name === 'props' && !geometry.userData.changes) props.add(geometry); }); g.add(t); }
     this.sent.add(...props);
     return g;
   }

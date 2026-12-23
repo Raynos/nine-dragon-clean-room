@@ -22,5 +22,12 @@ export const HALL: WreckPlan = {
   // the pillar in the middle: he stands on the side of it that looks at the stair
   pillar: { at: P(2, 94), facing: Math.PI / 2 }, ground: { min: P(-8.4, 82.8, 225), max: P(10.4, 104, 229) },
 };
+/** how far the hall's zero lies from the zero of the place it is played in: his mark there says it. In the city that is `LIES`, in a place of its own 0 */
+export const lay = (marks: Readonly<Record<string, { at: Vec }>>): Vec => { const at = marks.lies?.at, { x, z } = HALL.lies.at; return at ? { x: at.x - x, y: Math.round(at.y * 2) / 2, z: at.z - z } : { x: 0, y: 0, z: 0 }; };
+/** the same plan so far away */
+export function hallAt(by: Vec): WreckPlan {
+  const p = ({ x, y, z }: Vec): Vec => ({ x: x + by.x, y: y + by.y, z: z + by.z }), { lies, stalls, roofs, guards, sergeant, stair, pillar, ground } = HALL;
+  return { lies: { ...lies, at: p(lies.at) }, stalls: stalls.map((s) => ({ ...s, at: p(s.at) })), roofs: roofs.map((r) => ({ ...r, at: p(r.at), pole: p(r.pole) })), guards: guards.map(p), sergeant: p(sergeant), stair: { ...stair, way: stair.way.map(p) }, pillar: { ...pillar, at: p(pillar.at) }, ground: { min: p(ground.min), max: p(ground.max) } };
+}
 /** where the forty stand when the wreck is over, for whoever begins later */
 export const stairPlaces = (): ReturnType<typeof ranks> => ranks(HALL.stair);

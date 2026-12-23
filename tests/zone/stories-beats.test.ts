@@ -28,6 +28,16 @@ it('ends one that comes only after he has gone, tells who has lost, and does not
   expect(new Beats([beat('a', log, 1, {}, {}, 'lost')]).playing.tick(0)).toBe('lost');
   const bad = new Beats([{ id: 'a', start: () => { throw new Error('no car'); } }]); expect(() => bad.playing.tick(0)).toThrow('no car');
 });
+it('loses no beat for a deadly fall, unless that beat says so; and is over for whoever walks away from it, but never in a film', () => {
+  let fell = true, left = false; const o = { fell: () => fell, left: () => left }, log: string[] = [], on = (says: Partial<Playing> = {}, how: 'done' | 'lost' = 'lost', ticks = 1): Playing => new Beats([beat('a', log, ticks, {}, says, how)], o).playing;
+  const falls = on(); expect(falls.comesBack).toBe(true); expect(falls.tick(0)).toBe('on'); fell = false; expect(falls.tick(0)).toBe('lost'); fell = true;
+  const chase = on({ fallLoses: true }); expect(chase.comesBack).toBe(false); expect(chase.tick(0)).toBe('lost'); expect(on({ duel: true }).comesBack).toBe(false); expect(new Beats([beat('a', log)]).playing.comesBack).toBe(false);
+  left = true; expect(on({}, 'done', 9).tick(0)).toBe('lost'); expect(on({ film: true }, 'done', 9).tick(0)).toBe('on'); expect(on({ hands: 'none' }, 'done', 9).tick(0)).toBe('on');
+});
+it('keeps the picture black from the end of a dark beat until the next one is there', async () => {
+  let ready = (_: Playing): void => undefined; const log: string[] = [], b = new Beats([beat('a', log), { id: 'b', dark: true, start: () => new Promise<Playing>((r) => { ready = r; }) }]);
+  expect(!!b.playing.black).toBe(false); b.playing.tick(0); expect(b.playing.black).toBe(true); ready({ tick: () => 'on', stop() {} }); await null; expect(!!b.playing.black).toBe(false);
+});
 it('the game as a story sees it: its own marks, and everything else is the game itself', () => {
   const game = { armed: true, marks: { a: 1 }, name(this: { armed: boolean }) { return this.armed; } } as unknown as Game & { armed: boolean; name(): boolean }, own = as(game, { marks: { b: 2 } as unknown as Game['marks'] }) as typeof game;
   own.armed = false; expect(game.armed).toBe(false); expect(own.name()).toBe(false); expect(own.marks).toEqual({ b: 2 }); expect(game.marks).toEqual({ a: 1 });

@@ -1,8 +1,8 @@
-// The beats of the first mission, One Hand, in the order they are played (missions/m01-m05.md, M1). What each of them is, the page brings.
+// The beats the first mission had while it was played on a page of its own: the longest list the runner (src/one/run.ts) is tried with. It plays in the city now (src/one/stories/city).
 import bothHands from '../../story/talks/m1/both-hands.json';
 import bucket from '../../story/talks/m1/bucket.json';
 import wreck from '../../story/talks/m1/wreck.json';
-import type { Beat } from './run';
+import type { Beat } from '../../src/one/run';
 
 export const M1 = [
   /** the film over the valley, 12 s */

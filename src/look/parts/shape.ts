@@ -22,7 +22,7 @@ export interface Paint {
   /** turn the picture a quarter, for boards and ribs that run the other way */
   turn?: boolean;
 }
-export interface Lamp { at: V3; colour: readonly [number, number, number]; power: number; reach: number; kind: 'sign' | 'lamp' | 'room'; /** no daylight reaches it: it burns by day too (src/look/light/light.ts, Source) */ inside?: true }
+export interface Lamp { at: V3; colour: readonly [number, number, number]; power: number; reach: number; kind: 'sign' | 'lamp' | 'room'; /** no daylight reaches it: it burns by day too (src/look/light/light.ts, Source) */ inside?: true; /** it burns only while its street has no power */ spare?: true }
 export interface Pane { at: V3; right: V3; up: V3; wide: number; tall: number; room: number; lit: number; colour?: readonly [number, number, number] }
 
 /** metres to the edge above and below that mean "no edge near" */

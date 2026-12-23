@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { SFX_IDS } from '../../src/audio/engine';
 import { BEDS } from '../../src/one/beds';
-import { M1 } from '../../src/one/m1';
+import { M1 as ALL } from './m1-beats';
 import { M2 } from '../../src/one/m2';
 import { M3 } from '../../src/one/m3';
 import { M4 } from '../../src/one/m4';
@@ -12,6 +12,7 @@ import { MadeAhead } from '../../src/one/made-ahead';
 import { loopNames, takes } from '../../src/sound/book';
 import { BEATS, LAYERS, MOMENTS, NAMES, OneSound } from '../../src/one/sound';
 
+/** (the first film went with the page of its own) */ const M1 = ALL.filter((b) => b.id !== 'c1');
 const quiet = () => ({ play: vi.fn(), into: () => null });
 describe('what one hears in the first mission', () => {
   it('knows every beat, and every beat of the list only', () => { expect(Object.keys(BEATS).sort()).toEqual(M1.map((b) => b.id).sort()); });

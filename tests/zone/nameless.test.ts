@@ -16,6 +16,7 @@ const PLACE = /^districts\//;
 const opens = (file: string, code: string): string => (/^districts\/[\w-]+\/card\.ts$/.test(file) ? code.replace(/\buntil: '(m\d+)'/g, "until: ''") : code);
 /** Tables and plans that only list by name what is there. Whoever is new here gives the reason. */
 const LISTS: Record<string, { why: string; names: string[] }> = {
+  'districts/night-market/look.ts': { why: 'the one mission that is fought in its hall: until it is over the stalls there must be able to break', names: ['m1'] },
   'faces/person.ts': { why: 'how each person of the story looks: a row for each head', names: ['madam-rain', 'foreman-wu'] },
   'film/noise.ts': { why: 'two recorded lines of a scene, which the tryout leaves silent', names: ['m1'] },
   'look/market/hall.ts': { why: 'the plan of one market, by its name', names: ['m1'] },

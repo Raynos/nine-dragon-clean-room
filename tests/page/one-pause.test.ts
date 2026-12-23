@@ -14,7 +14,7 @@ it('is one world: no list of missions or places, no new game, and out of a missi
   const rows = (leaves?: () => void): string[] => paused({ shelf: null, here: 'm2', resume: () => {}, ease: () => 'normal', setEase: () => {}, leaves }).rows().map((r) => ('act' in r ? r.act : 'go' in r ? r.go : ''));
   expect(rows()).toEqual(['Go on', 'Difficulty', 'Settings']); expect(rows(() => {})).toEqual(['Go on', 'Leave the mission', 'Difficulty', 'Settings']);
 });
-it('keeps no mission that is only being tried', () => { const s = shelfOf(); arrived(s, 'm1'); arrived(s, 'm99'); expect(s.getItem('mission')).toBe('m1'); });
+it('keeps no mission that is only being tried', () => { const s = shelfOf(); arrived(s, 'm2'); arrived(s, 'm99'); expect(s.getItem('mission')).toBe('m2'); });
 it('how hard it is: chosen in the pause, there again on the next visit, and at once in the fight he is in', () => {
   const s = shelfOf(), visit = new Visit(new City(s), s), fight = { ease: EASE[visit.ease] }; visit.onEase((id) => { fight.ease = EASE[id]; }); expect(fight.ease.id).toBe('normal');
   const page = paused({ shelf: s, here: 'm1', resume: () => {}, ease: () => visit.ease, setEase: (id) => { visit.ease = id; visit.keep(); } }), row = (): Go => page.rows().find((r) => 'go' in r && r.go === 'Difficulty') as Go;

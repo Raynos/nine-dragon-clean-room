@@ -11,12 +11,13 @@ export interface Plays { /** a beat has begun */ begins(n: Now): void; /** one t
 export const now = (id: string, g: Bare, p: Playing, tries: number, look: Now['look']): Now => ({ id, g, p, t: 0, tries, hand: new Hand(), look, pressed: -9, think: null });
 
 const CODE: Partial<Record<Action, string>> = { attack: 'KeyC', heavy: 'KeyV', parry: 'KeyX', dodge: 'ShiftLeft', sprint: 'ShiftLeft', jump: 'Space', interact: 'KeyE', grapple: 'KeyQ' }, DT = 1 / 60;
+/** which beat he is in, for a mission that plays inside the city and not on a page of its own */ export type Where = () => { id: string; on: boolean; over: boolean };
 interface Page { game: Bare & { line: string | null }; playing: Playing | null; veiled: boolean; words: { talking: boolean }; run: { phase: string; over: boolean; beat: { id: string } | null } }
 export interface Told { beat: string; phase: string; over: boolean; at: string; hp: number; foes: number; tries: Record<string, number>; took: Record<string, number>; keys: number; broke: string | null }
 
 /** From now on he plays, picture by picture. Gives back how to ask him, and how to make him stop */
-export function byKeys(who: Plays): { told(): Told; stop(): void } {
-  const one = (): Page => (window as unknown as { one: Page }).one, down = new Set<string>(), had = new Map<string, number>(), since = new Map<string, number>(), tries: Record<string, number> = {}, took: Record<string, number> = {}; let n: Now | null = null, was: unknown = null, talk = 0, keys = 0, t = 0, broke: string | null = null, going = true;
+export function byKeys(who: Plays, where: Where = () => { const { run } = (window as unknown as { one: Page }).one; return { id: run.beat?.id ?? '', on: run.phase === 'on', over: run.over || run.phase === 'over' }; }): { told(): Told; stop(): void } {
+  const one = (): Page => (window as unknown as { one: Page }).one, down = new Set<string>(), had = new Map<string, number>(), since = new Map<string, number>(), tries: Record<string, number> = {}, took: Record<string, number> = {}; let n: Now | null = null, was: unknown = null, wasIn = '', talk = 0, keys = 0, t = 0, broke: string | null = null, going = true;
   const key = (c: string, on: boolean): void => { if (on === down.has(c)) return; if (on) down.add(c); else down.delete(c); window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c, bubbles: true })); keys++; };
   const free = (): void => { for (const c of [...down]) key(c, false); had.clear(); since.clear(); };
   /** his stick is said for where he looks; the keys go by where the lens looks, and that comes round after him */
@@ -29,8 +30,8 @@ export function byKeys(who: Plays): { told(): Told; stop(): void } {
     }
   };
   function step(): void {
-    t += DT; const o = one(), g = o?.game, p = o?.playing; if (!g || !p || o.veiled || o.run.phase !== 'on') { free(); return; }
-    if (p !== was) { was = p; free(); const id = o.run.beat!.id; tries[id] = (tries[id] ?? 0) + 1; n = now(id, g, p, tries[id]! - 1, { yaw: g.cam.yaw, pitch: g.cam.pitch }); who.begins(n); }
+    t += DT; const o = one(), g = o?.game, p = o?.playing; if (!g || !p || o.veiled || !where().on) { free(); return; }
+    const { id } = where(); if (p !== was || id !== wasIn) { was = p; wasIn = id; free(); tries[id] = (tries[id] ?? 0) + 1; n = now(id, g, p, tries[id]! - 1, { yaw: g.cam.yaw, pitch: g.cam.pitch }); who.begins(n); }
     const m = n!; m.t += DT; took[m.id] = (took[m.id] ?? 0) + DT;
     // (a choice: the first answer, and he holds it, for some want that)
     if (document.querySelector('.asks .talk-reply')) { if ((talk += DT) > 0.6) key('Digit1', talk < 2.4); if (talk > 2.8) talk = 0; return; }
@@ -39,7 +40,7 @@ export function byKeys(who: Plays): { told(): Told; stop(): void } {
   }
   const loop = (): void => { if (!going) return; try { step(); } catch (e) { broke = String((e as Error).stack ?? e).slice(0, 500); going = false; free(); return; } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
   return {
-    told() { const { run, game } = one(), p = game?.hero?.pos, f = game?.fight; return { beat: run.beat?.id ?? '', phase: run.phase, over: run.over || run.phase === 'over', at: p ? [p.x, p.y, p.z].map((v) => v.toFixed(1)).join(' ') : '', hp: f ? Math.round((100 * f.fighter.hp) / f.fighter.maxHp) : 0, foes: f?.foes.filter((q) => q.alive).length ?? 0, tries, took: Object.fromEntries(Object.entries(took).map(([k, v]) => [k, +v.toFixed(1)])), keys, broke }; },
+    told() { const { game } = one(), is = where(), p = game?.hero?.pos, f = game?.fight; return { beat: is.id, phase: is.on ? 'on' : is.over ? 'over' : 'off', over: is.over, at: p ? [p.x, p.y, p.z].map((v) => v.toFixed(1)).join(' ') : '', hp: f ? Math.round((100 * f.fighter.hp) / f.fighter.maxHp) : 0, foes: f?.foes.filter((q) => q.alive).length ?? 0, tries, took: Object.fromEntries(Object.entries(took).map(([k, v]) => [k, +v.toFixed(1)])), keys, broke }; },
     stop() { going = false; free(); },
   };
 }
