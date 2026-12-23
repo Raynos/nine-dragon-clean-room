@@ -24,7 +24,7 @@ export default [
   ['bar', 60, async (w) => {
     // on the table, in the way of the bar
     await well(w); const [p] = await spot(w, 'foundry-rolls/table'), hp = (await w.is()).hp; await w.put([p[0], p[1] + .75, p[2]], 0, 200); let v = await w.is(), low = v.hp; for (let i = 0; i < 60 && low >= hp; i++) { await w.wait(200); v = await w.is(); low = Math.min(low, v.hp); } w.say('   on the table', w.text(v)); w.check('the bar burns him once and does not kill', low < hp && low > hp * .6, `${hp} to ${low}`);
-    await w.wait(1500); v = await w.is(); w.check('and he stands beside the table', v.y < 65.4, w.text(v));
+    /* (whoever is still landing isn't thrown at the first pass, but at the next) */ v = await w.until((q) => q.y < 65.4, 14); await w.wait(600); v = await w.is(); w.check('and he is thrown off it, and lives', v.y < 65.4 && v.hp > hp * .6, w.text(v));
   }],
   ['back', 60, async (w) => { await w.put([-79.6, 65.08, 166.6], Math.PI - .5, 800); await w.e.walk(-74, 154.5, 1, 9); await w.wait(600); const p = await at(w); w.check('he walks back into the first piece', p[2] < 157, p.map((v) => v.toFixed(1)).join(', ')); }],
   ['end', 60, async (w) => { const [p] = await spot(w, 'foundry-rolls/end'); await w.leaps('the south end', p, -.42, 64.4); const v = await w.is(); w.check('the street ends there for him', v.z < 217 && v.y > 64.5, w.text(v)); }],
