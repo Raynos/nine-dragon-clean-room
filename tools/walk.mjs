@@ -15,6 +15,7 @@
 //   export const brings = ['tests/one/m14-player.ts']   modules that go into the page with the game, and share its own ones: in a part,
 //                                             await w.p.evaluate(async (at) => { const { player } = await import(at); ... }, w.brings['tests/one/m14-player.ts'])
 //   export const url = '?m=9'                 another page than the city (a mission that is still shut opens too); export const size = { width, height }
+//   export const touch = true                 a phone: fingers instead of keys (w.finger, w.tap, w.thumb), 844 by 390 unless `size` says otherwise
 // What `w` has is below, from `const w`. `w.p` is the Playwright page (its waits and key presses go by the page's time), `w.e` the player of tools/zone/by-keys.mjs.
 // The repo and the log are public: no names, no paths of your own machine.
 // Nothing is drawn, and with WebGL not even shaders are made: so the city stands in half a minute. WEBGPU=1 makes them, which takes minutes, and the software chip gets lost at times.
@@ -66,7 +67,7 @@ const HELD = () => {
 };
 
 const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core'));
-const server = await serve(where), ORIGIN = `http://127.0.0.1:${server.address().port}`, size = walk.size ?? { width: 1280, height: 720 };
+const server = await serve(where), ORIGIN = `http://127.0.0.1:${server.address().port}`, size = walk.size ?? (walk.touch ? { width: 844, height: 390 } : { width: 1280, height: 720 });
 const executablePath = [process.env.CHROME, '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((path) => path && existsSync(path));
 const browser = await pw.chromium.launch({ executablePath, args: ['--use-mock-keychain', '--password-store=basic', '--mute-audio', '--enable-unsafe-swiftshader', '--disable-gpu-rasterization', '--disable-accelerated-2d-canvas', ...(process.env.WEBGPU ? WEBGPU : [])] });
 
@@ -78,8 +79,9 @@ if (walk.save) {
   kept.origins = [{ origin: ORIGIN, localStorage: Object.entries(all).map(([name, v]) => ({ name, value: typeof v === 'string' ? v : JSON.stringify(v) })) }];
 }
 
-const errors = new Set(); let ctx = null, page = null, ends = Infinity, part = '', made = 0, spent = 0, waited = 0;
+const errors = new Set(); let ctx = null, page = null, devtools = null, ends = Infinity, part = '', made = 0, spent = 0, waited = 0;
 class Late extends Error {}
+/** the fingers that are down, by a number each */ const fingers = new Map(), touches = (type) => devtools.send('Input.dispatchTouchEvent', { type, touchPoints: [...fingers].map(([id, [x, y]]) => ({ id, x, y })) });
 /** the page's time goes on by so many ms. Every wait of a walk ends here */
 const wait = async (ms) => {
   if (Date.now() > ends) throw new Late('its time is over'); if (REAL) { await rest(ms); return; }
@@ -116,18 +118,23 @@ const w = {
   until: async (yes, secs = 10, den = undefined) => { const end = Date.now() + secs * 1000; let v = await w.is(den); while (!(await yes(v)) && Date.now() < end) { await wait(120); v = await w.is(den); } return v; },
   key: (code, ms = 70) => w.p.keyboard.press(code, { delay: ms }),
   /** presses a button by its words, with the mouse; false if there is none */
-  press: async (text) => { const at = await page.evaluate((t) => { const b = [...document.querySelectorAll('button, [role=button]')].find((q) => q.getBoundingClientRect().width && q.textContent.trim().startsWith(t)), c = b?.getBoundingClientRect(); return c ? [c.x + c.width / 2, c.y + c.height / 2] : null; }, text); if (at) await w.p.mouse.click(...at); return !!at; },
+  press: async (text) => { const at = await page.evaluate((t) => { const b = [...document.querySelectorAll('button, [role=button]')].find((q) => q.getBoundingClientRect().width && q.textContent.trim().startsWith(t)), c = b?.getBoundingClientRect(); return c ? [c.x + c.width / 2, c.y + c.height / 2] : null; }, text); if (at) await w.tap(...at); return !!at; },
+  /** a click there, or with `touch` a finger */ tap: async (x, y, ms = 60) => { if (!walk.touch) { await w.p.mouse.click(x, y, { delay: ms }); return; } await w.finger.down(9, x, y); await wait(ms); await w.finger.up(9); },
+  /** fingers, each with a number of its own: the left one on the stick, down(1, x, y), move(1, x, y), up(1), and another one on a button */
+  finger: { down: async (id, x, y) => { fingers.set(id, [x, y]); await touches('touchStart'); }, move: async (id, x, y) => { fingers.set(id, [x, y]); await touches('touchMove'); }, up: async (id) => { if (fingers.delete(id)) await touches(fingers.size ? 'touchMove' : 'touchEnd'); /* (DevTools lifts whichever finger is no longer named) */ } },
+  /** the thumb button for that ('jump', 'attack' ...), pressed; false if it isn't shown */
+  thumb: async (does, ms = 80) => { const at = await page.evaluate((a) => { const c = document.querySelector(`#touch .button.${a}`)?.getBoundingClientRect(); return c?.width ? [c.x + c.width / 2, c.y + c.height / 2] : null; }, does); if (at) await w.tap(...at, ms); return !!at; },
   /** puts him there, looking that way (radians: w.NORTH ...) */
   put: async (at, facing = 0, ms = 800) => { await page.evaluate(([to, f]) => { window.one.game.put({ at: to, facing: f }); window.one.game.cam.yaw = f + Math.PI; }, [xyz(at), facing]); await wait(ms); },
   /** opens the page and presses the save's row at the title, until he stands there. The next time it opens another page with the save as it is then, as '?m=9&at=cup': so
    *  each part of a mission can begin at its beat, and still has what the parts before have saved */
   open: async (query = walk.url ?? '?city=city', secs = 90) => {
-    if (ctx) { await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }).catch(() => {}); await rest(300); kept = await ctx.storageState(); await ctx.close(); } ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, storageState: kept }); await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); page = await ctx.newPage(); w.p = REAL ? page : held(page); w.e = eyes(w.p, say);
+    if (ctx) { await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }).catch(() => {}); await rest(300); kept = await ctx.storageState(); await ctx.close(); } ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, hasTouch: !!walk.touch, isMobile: !!walk.touch, storageState: kept }); await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); page = await ctx.newPage(); w.p = REAL ? page : held(page); w.e = eyes(w.p, say);
     const wrong = (t) => { const one = String(t).split('\n').slice(0, 3).join(' | ').replaceAll(`${ORIGIN}/`, '').slice(0, 500); if (!errors.has(one)) { errors.add(one); say('   error in the page:', one); } };
     page.on('pageerror', (e) => wrong(e.stack ?? e)); page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) wrong(`${r.status()} for ${r.url()}`); }); page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource') || /^the city goes on without/.test(m.text())) wrong(m.text()); });
-    const cd = await ctx.newCDPSession(page); await cd.send('Emulation.setFocusEmulationEnabled', { enabled: true }); const from = clock();
+    const cd = devtools = await ctx.newCDPSession(page); fingers.clear(); await cd.send('Emulation.setFocusEmulationEnabled', { enabled: true }); const from = clock();
     await page.goto(`${ORIGIN}/${query}${query.includes('mute') ? '' : `${query.includes('?') ? '&' : '?'}mute=1`}`); let pressed = -1e9;
-    const v = await w.until(async (q) => { const it = q.title?.find((r) => row && r.text.startsWith(row)) ?? q.title?.[0]; if (it && Date.now() - pressed > 2500) { pressed = Date.now(); say(`the title: ${q.title.map((r) => r.text).join(' | ')}. He presses "${it.text}"`); await w.p.mouse.click(it.x, it.y); } return q.ready && !q.title.length && (q.city || !/[?&]city=/.test(query)); }, secs);
+    const v = await w.until(async (q) => { const it = q.title?.find((r) => row && r.text.startsWith(row)) ?? q.title?.[0]; if (it && Date.now() - pressed > 2500) { pressed = Date.now(); say(`the title: ${q.title.map((r) => r.text).join(' | ')}. He presses "${it.text}"`); await w.tap(it.x, it.y); } if (walk.touch) await w.press('Play anyway'); return q.ready && !q.title.length && (q.city || !/[?&]city=/.test(query)); }, secs);
     say('the page stands,', w.text(v), `(${((clock() - from) / 1000).toFixed(0)} s by the wall clock)`); return check('the page opens', v.ready, v.ready ? '' : `its last word: ${v.says}`);
   },
   /** he travels to that stop by the map: 'kite-roofs/stop' */
@@ -166,7 +173,7 @@ console.log(`WALK ${name}${asked?.length ? `, only ${asked.join(', ')}` : ''}, $
 for (const [i, [is, secs, run]] of PARTS.entries()) {
   if (asked?.length && i && !asked.includes(is)) continue; const from = Date.now(), wall = clock(), pictures = made, busy = spent, before = bad; part = is; ends = from + secs * 1000; say(`-- ${is}`);
   try { await run(w); } catch (e) { check(is, false, e instanceof Late ? `its ${secs} s are over` : String(e.stack ?? e).split('\n').slice(0, 3).join(' | ').slice(0, 400)); }
-  ends = Infinity; await w.e?.free().catch(() => {}); for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'Space']) await page?.keyboard.up(k).catch(() => {});
+  ends = Infinity; for (const id of [...fingers.keys()]) await w.finger.up(id).catch(() => {}); await w.e?.free().catch(() => {}); for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'Space']) await page?.keyboard.up(k).catch(() => {});
   say(`   ${part}: ${bad === before ? 'held' : 'DID NOT HOLD'}, ${((Date.now() - from) / 1000).toFixed(0)} s, by the wall clock ${((clock() - wall) / 1000).toFixed(0)} s${REAL || spent === busy ? '' : `, ${(1000 * (made - pictures) / (spent - busy)).toFixed(0)} pictures a second`}`);
 }
 check('no error in the page', !errors.size, errors.size ? `${errors.size}: ${[...errors].join(' || ').slice(0, 1200)}` : '');
