@@ -192,7 +192,7 @@ Boss names are the locked story's. Art names in the
 | D2   | West Market (Luk)                   | 1–3    | O4        | Done   |
 | D3   | Kitchen Line (Rail King)            | 1–3    | O4        | Open   |
 | D4   | Red Door (Kang)                     | 1–3    | O1        | Done   |
-| D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Open   |
+| D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Built  |
 | D6   | Hum Street (Foreman Wu)             | 4–6    | D1, D4    | Done   |
 | D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Open   |
 | D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Open   |
