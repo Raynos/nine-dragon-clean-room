@@ -22,10 +22,10 @@ class Row {
   /** the angle at which it is so far to the side, in front */
   edge(x: number): number { const p = V(); let lo = 0, hi = 1.2; for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (this.at(m, p).x < x) lo = m; else hi = m; } return lo; }
 }
-interface Jacket { /** its two front edges, from the hem up: his left, his right */ edges: [Vector3[], Vector3[]]; /** the vertices of trunk and sleeves */ trunk: [number, number][]; sleeves: [number, number]; hem: number }
+export interface Jacket { /** its two front edges, from the hem up: his left, his right */ edges: [Vector3[], Vector3[]]; /** the vertices of trunk and sleeves */ trunk: [number, number][]; sleeves: [number, number]; hem: number }
 
 /** The coat, cut open down the front and hung straight from the chest to the hip */
-function opened(W: Wardrobe): Jacket {
+export function opened(W: Wardrobe, stuff: RGB = CLOTH, long = 0.065): Jacket {
   const { B, gear: g, cloth } = W, s = B.s, M = B.rig.m, coat = W.coat!, w = coat.nu + 1, end = g.verts, yb = beltY(B), p = V(), q = V(), r = V(), sk = new Skin();
   const old = { pos: g.pos.slice(), col: g.col.slice() }, collar = coat.base + coat.rows * w, cn = Math.round(B.q * 36), band = B.q >= 0.6 ? 9 : 0, placket = collar + band * (cn + 1), edges: [Vector3[], Vector3[]] = [[], []];
   // the coat's own front edge goes: everything that hangs together with its first point
@@ -49,7 +49,7 @@ function opened(W: Wardrobe): Jacket {
   cut(coat.base, coat.nu, coat.rows, true, (i) => i < coat.rows - 3); if (band) cut(collar, cn, band, false, (i) => i > 0 && i < 6);
   const kept: number[] = []; for (let i = 0; i < g.idx.length; i += 3) { const t = [g.idx[i], g.idx[i + 1], g.idx[i + 2]]; if (!t.some((v) => gone.has(v))) kept.push(...t); } g.idx.length = 0; for (const v of kept) g.idx.push(v);
   // below the belt it goes on: the first row is the coat's last
-  const hem = M.hipY - 0.065 * s, n = Math.max(4, Math.round(9 * B.q)), step = (PI * 2) / coat.nu, k = Math.max(1, Math.round(0.36 / step)), cols = coat.nu - 2 * k, top = g.pos[(coat.base + k) * 3 + 1], m = g.mark(), low: [Vector3[], Vector3[]] = [[], []];
+  const hem = M.hipY - long * s, n = Math.max(4, Math.round(9 * B.q)), step = (PI * 2) / coat.nu, k = Math.max(1, Math.round(0.36 / step)), cols = coat.nu - 2 * k, top = g.pos[(coat.base + k) * 3 + 1], m = g.mark(), low: [Vector3[], Vector3[]] = [[], []];
   g.grid(cols, n, (i, j) => {
     const y = lerp(top, hem, i / n), u = coat.base + k + j;
     if (i === 0) p.fromArray(g.pos, u * 3); else {
@@ -57,7 +57,7 @@ function opened(W: Wardrobe): Jacket {
       g.ringPoint(ring, at, 0.004 * s * Math.sin(at * 5 + 1) * (i / n) * ss(0.3, 0.8, a), p);
     }
     B.torsoSkin(p, sk.clear()); if (i && j === 0) low[0].push(p.clone()); if (i && j === cols) low[1].push(p.clone());
-    const shade = 0.93 + 0.06 * Math.sin(j * 1.9); return g.vert(p, sk, (j / cols) * 1.05, y, MAT.cloth, [CLOTH[0] * shade, CLOTH[1] * shade, CLOTH[2] * shade, i === n ? 0.7 : 1]);
+    const shade = 0.93 + 0.06 * Math.sin(j * 1.9); return g.vert(p, sk, (j / cols) * 1.05, y, MAT.cloth, [stuff[0] * shade, stuff[1] * shade, stuff[2] * shade, i === n ? 0.7 : 1]);
   }, true);
   // (one light over both, coat and what hangs from it)
   g.smooth(m);
@@ -70,16 +70,16 @@ function opened(W: Wardrobe): Jacket {
 }
 
 /** the black shirt in the opening, its own low collar, a row of hidden buttons, tucked in; and the belt */
-function shirt(W: Wardrobe): void {
+export function shirt(W: Wardrobe, stuff: RGB = SHIRT, seam: RGB = stuff.map((c) => c * 2) as RGB, /** so much narrower at the collar (m): a pale one shows where it comes through the edge */ tuck = 0): void {
   const { B, gear: g } = W, s = B.s, M = B.rig.m, top = neckLine(W), waist = M.hipY + 0.125 * s, low = waist - 0.02 * s, p = V(), sk = new Skin(), m = g.mark(), rows = 12, nu = 10;
-  const ring = (y: number, off = 0): Ring => dressRing(W, y, (off - lerp(0.0125, 0.009, ss(0.12 * s, 0, top - y)) + 0.0065 * ss(waist + 0.05 * s, waist, y)) * s), wide = (y: number, r: Ring): number => Math.asin(clamp((gap(W, y) + 0.034 * s) / r.rx, 0, 0.95));
+  const ring = (y: number, off = 0): Ring => dressRing(W, y, (off - lerp(0.0125, 0.009, ss(0.12 * s, 0, top - y)) + 0.0065 * ss(waist + 0.05 * s, waist, y)) * s), wide = (y: number, r: Ring): number => Math.asin(clamp((gap(W, y) + (0.034 - tuck * ss(0.09 * s, 0.02 * s, top - y)) * s) / r.rx, 0, 0.95));
   g.grid(nu, rows + 2, (i, j) => {
     const over = Math.max(0, i - rows), y = lerp(low, top, Math.min(1, i / rows)), r = ring(y, over ? -0.004 : 0); r.c.y += [0, 0.006, 0.011][over] * s;
-    g.ringPoint(r, (j / nu * 2 - 1) * wide(y, r), 0, p); B.torsoSkin(p, sk.clear()); const k = 0.95 + 0.14 * Math.sin(y * 34 / s + j * 0.7); return g.vert(p, sk, p.x, y, MAT.cloth, [SHIRT[0] * k, SHIRT[1] * k, SHIRT[2] * k, 1]);
+    g.ringPoint(r, (j / nu * 2 - 1) * wide(y, r), 0, p); B.torsoSkin(p, sk.clear()); const k = 0.95 + 0.14 * Math.sin(y * 34 / s + j * 0.7); return g.vert(p, sk, p.x, y, MAT.cloth, [stuff[0] * k, stuff[1] * k, stuff[2] * k, 1]);
   });
   g.smooth(m);
   const at = (y: number, x: number): Vector3 => { const r = ring(y, 0.0005); return g.ringPoint(r, Math.asin(clamp(x / r.rx, -1, 1)), 0, V()); };
-  cord(g, Array.from({ length: 9 }, (_, i) => at(lerp(top - 0.004 * s, waist, i / 8), 0.011 * s)), 0.0014 * s, MAT.cloth, SHIRT.map((c) => c * 2) as RGB, (q, o) => { B.torsoSkin(q, o); }, 4);
+  cord(g, Array.from({ length: 9 }, (_, i) => at(lerp(top - 0.004 * s, waist, i / 8), 0.011 * s)), 0.0014 * s, MAT.cloth, seam, (q, o) => { B.torsoSkin(q, o); }, 4);
   const b = g.mark(), belt = [[-0.017, 0.004], [-0.016, 0.0135], [0.016, 0.0135], [0.017, 0.004]].map(([d, e]): Ring => { const T = B.torso(waist + d * s); return { c: V(0, waist + d * s, T.cz), q: LEVEL, rx: T.w + e * s, rz: T.f + e * s, rzb: T.b + e * s, n: T.n, v: d }; });
   g.tube(belt, 22, { mat: MAT.leather, skin: (_r, _i, _a, q, o) => { B.torsoSkin(q, o); }, col: (_r, _i, _a, o) => { for (let j = 0; j < 3; j++) o[j] = BELT[j]; } }); g.smooth(b);
   const F = B.torso(waist), z = F.cz + F.f + 0.016 * s, f = (x: number, y: number): Vector3 => V(x * s, waist + y * s, z);

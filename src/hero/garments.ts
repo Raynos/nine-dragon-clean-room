@@ -55,6 +55,8 @@ export interface Outfit {
   legs?: { end: number; wide?: number; roll?: boolean };
   /** Gloves of this leather, to the wrist. */
   gloves?: RGB | null;
+  /** Only this hand has one. */
+  gloveOn?: Side;
   /** A padded vest over the coat, belt to armpit, in ribs; a line of light round its foot. */
   vest?: { col: RGB; rib: RGB; glow: RGB } | null;
   /** Rings of light round both upper arms and both thighs. */
