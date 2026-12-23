@@ -35,7 +35,7 @@ function knitted(W: Wardrobe, J: Jacket): void {
 /** the glove's cuff goes over the wool, rubbed pale where the lever's guard runs along it */
 function cuffed(W: Wardrobe): void {
   const { B, gear: g } = W, s = B.s, m = g.mark();
-  g.tube([[1.46, 0.014], [1.465, 0.027], [1.5, 0.0275], [1.66, 0.0225], [1.82, 0.0145], [1.93, 0.0095], [1.98, 0.0055]].map(([t, e]) => ({ ...B.limbRing('arm', 'L', t, e * s), s: t })), 16, { mat: MAT.leather, skin: (r, _i, _a, _p, o) => { B.limbSkin('arm', 'L', r.s!, o); }, col: (r, i, a, o) => { const k = i < 3 ? 1 : 0.5 + 0.5 * Math.sin(a * 2 + 1); for (let j = 0; j < 3; j++) o[j] = i < 3 ? WORN[j] : HIDE[j] + (WORN[j] - HIDE[j]) * 0.4 * k * (r.s! < 1.9 ? 1 : 0); } }); g.smooth(m);
+  g.tube([[1.46, 0.014], [1.465, 0.027], [1.5, 0.0275], [1.66, 0.0205], [1.82, 0.0108], [1.93, 0.0042], [1.985, 0.0014]].map(([t, e]) => ({ ...B.limbRing('arm', 'L', t, e * s), s: t })), 16, { mat: MAT.leather, skin: (r, _i, _a, _p, o) => { B.limbSkin('arm', 'L', r.s!, o); }, col: (r, i, a, o) => { const k = i < 3 ? 1 : 0.5 + 0.5 * Math.sin(a * 2 + 1); for (let j = 0; j < 3; j++) o[j] = i < 3 ? WORN[j] : HIDE[j] + (WORN[j] - HIDE[j]) * 0.4 * k * (r.s! < 1.9 ? 1 : 0); } }); g.smooth(m);
 }
 
 export const YIU_BODY: Boss = {
