@@ -1,7 +1,9 @@
 // The Kite Roofs' rising air, flown with the real body: from the street to the roof of the engine house without touching the ground, and back up from
-// the net under the street. With KITE_CITY=<file of the city's pieces round it> the same is flown between all that stands there.
+// the net under the street. With KITE_CITY=<the city's file, .city.gz> the same is flown between all that stands there.
 import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
+import places from '../../pages/city/places.json';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { GUSTS, blows, gustOf } from '../../src/districts/kite-roofs/air';
@@ -11,26 +13,33 @@ import { FLIGHTS, STEPS, landingOf, stepOf } from '../../src/districts/kite-roof
 import { people } from '../../src/districts/kite-roofs/people';
 import { LOFTS, NETS, softsOf, solidsOf } from '../../src/districts/kite-roofs/solid';
 import { M } from '../../src/metrics';
+import { builtCity, type Packed } from '../../src/page/city-file';
+import { undress } from '../../src/zone/city/undress';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
 
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => ({ tone: 'wall', x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
-interface Piece { shape: string; c: number[]; size: number[]; yaw: number }
+/** what the game itself builds of the city round here, small things too (railings aside: a glider's way does not touch them) */
+let real: Solid[] | null = null;
+function built(path: string): Solid[] {
+  if (real) return real; const file = JSON.parse(gunzipSync(readFileSync(path)).toString()) as Packed; undress(file);
+  return (real = [box(173.5, 206, 394, 395, -178, -98), ...builtCity(file, places as never).geo.solids.filter((b) => b.x > 125 && b.x < 235 && b.z > -262 && b.z < -80 && b.y + b.hy > 300)]);
+}
 function city(): Solid[] {
-  const file = process.env.KITE_CITY; /* (the city's land is no piece: under all the lanes it lies at 395) */ if (file) return [box(173.5, 206, 394, 395, -178, -98), ...(JSON.parse(readFileSync(file, 'utf8')) as Piece[]).filter((p) => p.shape !== 'bar').map((p) => { const a = p.yaw * Math.PI / 360; return { tone: 'wall', x: p.c[0]!, y: p.c[1]!, z: p.c[2]!, hx: p.size[0]! / 2, hy: p.size[1]! / 2, hz: p.size[2]! / 2, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } } as Solid; })];
+  if (process.env.KITE_CITY) return built(process.env.KITE_CITY);
   return [
     ...LINE.slice(1).map(([x1, z1], i) => { const [x0, z0] = LINE[i]!, m = (x0 + x1) / 2; return box(m - HALF, m + HALF, STREET - .75, STREET, z0, z1); }), box(173.5, 206, 394, 395, -178, -98),
-    ...HOUSES.map((h) => box(h.x - h.hx, h.x + h.hx, 395, h.top, h.z - h.hz, h.z + h.hz)), box(ENGINE.x - ENGINE.hx, ENGINE.x + ENGINE.hx, 395, ENGINE.top, ENGINE.z - ENGINE.hz, ENGINE.z + ENGINE.hz),
+    ...HOUSES.map((h) => box(h.x - h.hx, h.x + h.hx, 395, h.top, h.z - h.hz, h.z + h.hz)), box(ENGINE.x - ENGINE.hx, ENGINE.x + ENGINE.hx, 395, ENGINE.top, ENGINE.z - ENGINE.hz, ENGINE.z + ENGINE.hz), box(ENGINE.x - 4.5, ENGINE.x + 4.5, ENGINE.top, ENGINE.deck, ENGINE.z - 4.5, ENGINE.z + 4.5),
     box(BRIDGE.from, BRIDGE.to, BRIDGE.low, BRIDGE.top, BRIDGE.z - BRIDGE.half, BRIDGE.z + BRIDGE.half), box(STAIR.x - STAIR.hx, STAIR.x + STAIR.hx, 395, STAIR.top, STAIR.z - STAIR.hz, STAIR.z + STAIR.hz),
     // the towers on the other side of the gap
     box(142, 162, 300, 455, -166, -144), box(136, 164, 300, 412, -136, -112), box(136, 170.1, 300, 457, -189, -179),
   ];
 }
-interface Flown { log: string[]; at: string[]; h: Climber; grounds: number; low: number }
+interface Flown { /** his feet, tick by tick */ path: { x: number; y: number; z: number }[]; log: string[]; at: string[]; h: Climber; grounds: number; low: number }
 /** `by`: from gust to gust, with the stick alone once he is in the air */
 async function flies(from: { x: number; y: number; z: number }, by: readonly string[], end: { x: number; z: number }, secs = 60): Promise<Flown> {
   const place = new Place(await Physics.create(), { solids: [...city(), ...solidsOf()], anchors: [], updrafts: [], labels: [], spawn: from }); blows(place); place.phys.step(); place.phys.refreshQueries();
-  const h = new Climber(place, from, 0); h.catches.add('kite-roofs', softsOf()); const pad = new CodePad(), look = { yaw: 0, pitch: 0 }, log: string[] = [], at: string[] = []; let n = 0, grounds = 0, flew = false, low = Infinity; h.umbrella = true;
+  const h = new Climber(place, from, 0); h.catches.add('kite-roofs', softsOf()); const pad = new CodePad(), look = { yaw: 0, pitch: 0 }, log: string[] = [], at: string[] = [], path: Flown['path'] = []; let n = 0, grounds = 0, flew = false, low = Infinity; h.umbrella = true;
   const step = (): void => { pad.now += M.tick; const st = h.st; h.tick(pad, look); place.phys.step(); if (h.st !== st) log.push(`${pad.now.toFixed(1)} ${st} to ${h.st} at ${h.pos.x.toFixed(1)} ${h.pos.y.toFixed(1)} ${h.pos.z.toFixed(1)}`); };
   for (let i = 0; i < 60; i++) step();
   for (let t = 0; t < secs; t += M.tick) {
@@ -38,9 +47,9 @@ async function flies(from: { x: number; y: number; z: number }, by: readonly str
     look.yaw = Math.atan2(-dx, -dz); if (held && h.st === 'glide') pad.world(0, 0, look); else pad.world(dx / d, dz / d, look);
     if (h.grounded && flew) { grounds++; if (n >= by.length || h.pos.y < STREET - 20) break; flew = false; }
     if (h.grounded && g && d < 3) pad.press('jump'); else if (h.st === 'glide') { pad.release('jump'); flew = true; low = Math.min(low, h.pos.y); if (n >= by.length && d < 1.5) pad.press('jump'); }
-    step(); if (g && d < g.r && h.pos.y > g.y1 - g.keeps!) { at.push(`${g.id} ${h.pos.y.toFixed(1)}`); log.push(`${pad.now.toFixed(1)} top of ${g.id}, breath ${h.stamina.toFixed(0)}`); n++; }
+    step(); path.push({ ...h.pos }); if (g && d < g.r && h.pos.y > g.y1 - g.keeps!) { at.push(`${g.id} ${h.pos.y.toFixed(1)}`); log.push(`${pad.now.toFixed(1)} top of ${g.id}, breath ${h.stamina.toFixed(0)}`); n++; }
   }
-  log.push(`ends ${h.pos.x.toFixed(1)} ${h.pos.y.toFixed(1)} ${h.pos.z.toFixed(1)} ${h.st}`); if (process.env.KITE_LOG) console.log(log.join('\n')); return { log, at, h, grounds, low };
+  log.push(`ends ${h.pos.x.toFixed(1)} ${h.pos.y.toFixed(1)} ${h.pos.z.toFixed(1)} ${h.st}`); if (process.env.KITE_LOG) console.log(log.join('\n')); return { path, log, at, h, grounds, low };
 }
 
 describe('the Kite Roofs', () => {
@@ -106,5 +115,16 @@ describe('the stair to the red bridge', () => {
     const tops = [STREET]; for (let f = 0; f < FLIGHTS; f++) { for (let n = 0; n < STEPS; n++) tops.push(stepOf(f, n)[1]); tops.push(landingOf(f)[1]); }
     for (let i = 1; i < tops.length; i++) { expect(tops[i]! - tops[i - 1]!).toBeGreaterThan(.15); expect(tops[i]! - tops[i - 1]!).toBeLessThan(.2); }
     expect(tops.at(-1)!).toBeCloseTo(BRIDGE.top, 1);
+  });
+});
+describe('the street of the Kite Roofs', () => {
+  it('has nothing in the way that nobody sees, from the edge to the house fronts', () => {
+    // (first only what reaches the height of his chest)
+    const all = city().filter((b) => Math.abs(b.y - STREET - 1) < b.hy), stair = (x: number, z: number): boolean => x > 169 && x < 173.8 && z > -135.6 && z < -125;
+    expect(middle(-99)).toBeCloseTo(178.3, 1); expect(middle(-180)).toBeCloseTo(170.3, 1);
+    for (let z = -168; z < -99; z += .5) for (let off = -3.1; off <= 3.1; off += .31) { const x = middle(z) + off; if (stair(x, z)) continue; expect([x.toFixed(1), z, all.filter((b) => inside(b, x, STREET + 1, z, .2)).length]).toEqual([x.toFixed(1), z, 0]); }
+  });
+  it('and nothing stands on the roofs but what is drawn there', () => {
+    for (const h of HOUSES) { const all = city().filter((b) => Math.abs(b.y - h.top - 1.2) < b.hy); for (let u = -.9; u <= .9; u += .3) for (let v = -.9; v <= .9; v += .3) { const x = h.x + h.hx * u, z = h.z + h.hz * v; expect([h.id, u, v, all.filter((b) => inside(b, x, h.top + 1.2, z, .1)).length]).toEqual([h.id, u, v, 0]); } }
   });
 });
