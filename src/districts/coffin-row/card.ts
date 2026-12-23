@@ -37,7 +37,7 @@ export const card: Card = {
     'letter-landing': road('high', -84.4, .3, -90), 'landing-curtain': road('high', -83.1, -.6, 90), 'letterbox-1': road('high', -97.6, 1.3, 90), 'letterbox-2': road('high', -114, 1.3, 90), 'letterbox-3': road('low', -112.4, 1.3, 90), 'letterbox-4': road('low', -84.4, 1.3, 90) },
   stops: { stop: 'Coffin Row' },
   ways: [
-    end('low', -123.9, Math.PI, 'coffin-north'), end('high', -123.9, Math.PI, 'coffin-north'), end('low', -50.5, -.17, 'coffin-south'), end('high', -50.5, -.17, 'coffin-south'),
+    end('low', -123.9, Math.PI, 'coffin-north'), end('high', -123.9, Math.PI, 'coffin-north'), end('low', -50.5, -.17, 'coffin-south'), end('high', -50.5, -.17, 'temple-stair'),
     flight(-100.9, LOWER, -121.9, 'coffin-river'), flight(-99.5, UPPER, -121.9, 'coffin-wall', 0, 2), flight(-97.75, UPPER, -124, 'coffin-north', Math.PI), flight(-109.1, LOWER, -60.3, 'coffin-river'), flight(-107.8, 158.09, -60.1, 'coffin-wall', 0, 2),
   ],
 };

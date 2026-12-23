@@ -56,10 +56,10 @@ it('each road is shut at both ends over its whole width, and so are the stairs i
     const p = on(road, z, away); expect(card.ways!.some((w) => Math.abs(w.at.y - p.y) < .1 && Math.hypot(w.at.x - p.x, w.at.z - p.z) <= w.wide / 2 + .05), `${road} ${z} ${away}`).toBe(true);
   }
 });
-it('the railing runs along each road without a hole but the climb\'s, corners too, and leaves a way past every counter', () => {
+it('the railing runs along each road without a hole but the climb\'s and the bridge\'s, corners too, and leaves a way past every counter', () => {
   const lines = railLines(); for (const road of [LOW, HIGH]) {
     const own = lines.filter(([a]) => Math.abs(a[1] - road[0]![2]) < 1), holes = own.slice(1).map(([a], i) => Math.hypot(a[0] - own[i]![1][0], a[2] - own[i]![1][2])).filter((d) => d > .02);
-    expect(holes.map((d) => +d.toFixed(1))).toEqual(road === HIGH ? [1.8] : []); expect(own[0]![0][2]).toBeLessThan(-124); expect(own.at(-1)![1][2]).toBeGreaterThan(-50);
+    expect(holes.map((d) => +d.toFixed(1))).toEqual(road === HIGH ? [1.8, 2.4] : []); expect(own[0]![0][2]).toBeLessThan(-124); expect(Math.max(...own.map((q) => q[1][2]))).toBeGreaterThan(-50);
   }
   // (his body is 0.7 m wide; the narrowest place is at the noodles, 0.94 m, and he walked it both ways in the city's own solids)
   for (const c of counters()) { const yaw = 2 * Math.atan2(c.rot!.y, c.rot!.w); let free = 9;

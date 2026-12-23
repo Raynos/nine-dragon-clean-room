@@ -35,28 +35,26 @@ export const cells = (r: Rack): Cell[] => Array.from({ length: 6 }, (_, i): Cell
   return { rack: r, side, row, at: [(side ? 1 : -1) * HOME.wide / 2, row * HOME.high + .03, HOME.front - HOME.deep / 2], kind, paint: p < .45 ? 'own' : p < .65 ? 'ochre' : p < .83 ? 'blue' : 'grey', lit: kind !== 'shut' && hash2(seed, 41) < .5, seed, cloth: clothOf(seed, kind) };
 });
 
-const POST: Paint = { scan: 'wood-dark', tint: [2, 1.55, 1.15], wet: .15, grime: .4 }, TIN: Paint = { scan: 'roof-tin', tint: [1.1, .78, .6], wet: .5, grime: .45 }, GREY_TIN: Paint = { scan: 'metal-sheet', tint: [.85, .95, .95], wet: .5, grime: .5 };
+const POST: Paint = { scan: 'wood-dark', tint: [1.55, 1.14, .8], wet: .15, grime: .4 }, TIN: Paint = { scan: 'roof-tin', tint: [1.1, .78, .6], wet: .5, grime: .45 }, GREY_TIN: Paint = { scan: 'metal-sheet', tint: [.85, .95, .95], wet: .5, grime: .5 };
 const RUNG: Paint = { scan: 'wood-planks', tint: [.95, .74, .56], wet: .1, grime: .7 };
 const plain = (tint: readonly [number, number, number]): Paint => ({ scan: 'plain', tint, wet: 0, grime: .4 });
 const BUNDLES = [[.5, .18, .14], [.2, .3, .44], [.62, .5, .26], [.3, .4, .3], [.55, .5, .44]] as const;
-/** the racks before which he stands at the foot of the climb: there every home is full */
-export const FULL: readonly number[] = [7, 8];
+/** the racks before which he stands at the foot of the climb: there every home is somebody's in particular */
+export const FULL: readonly number[] = [7, 8]; // (their homes: lived.ts)
 /** what the people in it have hung up themselves: curtains in the colours they had, and a towel over the ladder */
 export function hung(s: Shape, r: Rack): void {
-  for (const c of cells(r)) if (c.cloth) {
+  if (!FULL.includes(r.id)) for (const c of cells(r)) if (c.cloth) {
     const { tint, from, to } = c.cloth, y = c.at[1] + .8, k = .75 + .5 * hash2(c.seed, 89), own: Tint = [tint[0] * k, tint[1] * k, tint[2] * k], other = CLOTHS[Math.floor(hash2(c.seed, 91) * CLOTHS.length)]!, z = HOME.front + .03;
     s.tube([[c.at[0] - HOME.wide / 2 + .02, y + .01, z], [c.at[0] + HOME.wide / 2 - .02, y + .01, z]], .006, POST, 4);
     cloth(s, { at: [c.at[0] + from, y, z], wide: to - from, long: .68 + .07 * hash2(c.seed, 79), tint: own, seed: c.seed, far: r.up > 0, ...(hash2(c.seed, 93) < .35 ? { stripe: { every: 3, tint: [other[0] * .6 + own[0] * .4, other[1] * .6 + own[1] * .4, other[2] * .6 + own[2] * .4] as Tint } } : {}) });
   }
   if (r.up) return;
-  if (FULL.includes(r.id)) for (const c of cells(r)) { // the two racks at the foot of the climb, which everybody looks into: tins and a jar on the bed's foot, a calendar on the wall
-    const x = c.at[0] + (c.side ? .12 : -.3), y = c.at[1] + .1, z = HOME.front - .22; for (let i = 0; i < 3; i++) { const h = .1 + .07 * hash2(c.seed, 101 + i), u = x + i * .13, t = BUNDLES[Math.floor(hash2(c.seed, 105 + i) * 5)]!; s.tube([[u, y, z - .06 * (i % 2)], [u, y + h, z - .06 * (i % 2)]], .05, plain([t[0] * .4, t[1] * .4, t[2] * .4]), 10, true); s.tube([[u, y + h, z - .06 * (i % 2)], [u, y + h + .012, z - .06 * (i % 2)]], .052, GREY_TIN, 10, true); }
-    if (hash2(c.seed, 109) < .6) { const back = HOME.front - HOME.deep + .1, u = c.at[0] + .1; s.box([u, c.at[1] + .36, back], [u + .24, c.at[1] + .7, back + .012], plain([.3, .27, .21])); s.box([u + .02, c.at[1] + .53, back + .012], [u + .22, c.at[1] + .68, back + .016], plain([.05, .1, .13])); s.box([u + .02, c.at[1] + .4, back + .012], [u + .22, c.at[1] + .43, back + .016], plain([.2, .03, .02])); }
-  }
   const x = hash2(r.id, 66) < .5 ? -.02 : .62; // the ladder, of the same wood as the frame, hung over the second rail
   for (const q of [-.165, .165]) { s.box([x + q - .018, 0, HOME.front + .09], [x + q + .018, 1.68, HOME.front + .13], RUNG, { bevel: .006, shift: r.id + q }); s.tube([[x + q, 1.6, HOME.front + .1], [x + q, 1.74, HOME.front + .1], [x + q, 1.74, HOME.front], [x + q, 1.69, HOME.front]], .008, GREY_TIN, 5); }
   for (let k = 0; k < 5; k++) s.tube([[x - .16, .28 + k * .3, HOME.front + .11], [x + .16, .28 + k * .3, HOME.front + .11]], .014, RUNG, 6);
-  if (FULL.includes(r.id) || hash2(r.id, 81) > .6) return; const tint = CLOTHS[Math.floor(hash2(r.id, 83) * CLOTHS.length)]!, y = .95 + .5 * hash2(r.id, 85), z = HOME.front + .19;
+  // three towels where everybody climbs past them, elsewhere one or none
+  if (FULL.includes(r.id)) { for (const [k, at] of [[0, .58], [1, .3], [2, 1.2]] as const) cloth(s, { at: [x - .15, at + .02 * k, HOME.front + .15], wide: .28, long: .24 + .05 * k, folds: 2, tint: [.4, .36, .28], seed: r.id * 7 + k, stripe: { every: 4, tint: CLOTHS[(r.id + k * 2) % 4]! } }); return; }
+  if (hash2(r.id, 81) > .6) return; const tint = CLOTHS[Math.floor(hash2(r.id, 83) * CLOTHS.length)]!, y = .95 + .5 * hash2(r.id, 85), z = HOME.front + .19;
   cloth(s, { at: [x - .15, y, z], wide: .3, long: .4, folds: 2, tint: [tint[0] * .5 + .06, tint[1] * .5 + .058, tint[2] * .5 + .05], seed: r.id + 900, stripe: { every: 4, tint } });
 }
 /** The frame of one rack, in its own frame: four posts, a rail under each row, boards behind, a tin lid with what does not fit into a bed. `top`: nothing stands on it */

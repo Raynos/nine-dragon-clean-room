@@ -15,13 +15,17 @@ const HALF = DEEP / 2;
 function deck(s: Shape, p: Plate, seed: number): void {
   const [x, z, top, long, turn] = p, n = Math.round(long / .21);
   s.at([x, top, z], turn, () => {
-    for (let i = 0; i < n; i++) { const a = -long / 2 + long * i / n, e = .05 * hash2(i, seed), up = .006 + .01 * hash2(i, seed + 9); s.box([a + .006, -.055, -HALF - e], [a + long / n - .006, up, HALF], plank(i + seed * 31), { bevel: .008, shift: i * .37 + seed }); }
+    for (let i = 0; i < n; i++) { const a = -long / 2 + long * i / n, e = .05 * hash2(i, seed), up = .006 + .01 * hash2(i, seed + 9); s.box([a + .006, -.055, -HALF - e], [a + long / n - .006, up, HALF], plank(i + seed * 31), { bevel: .008, shift: i * .37 + seed });
+      // where everybody walks the boards are scuffed pale, on no two of them quite alike
+      const pale = plank(i + seed * 31), [q, g, b] = pale.tint!, k = 1.32 + .22 * hash2(i, seed + 17), m = -.18 + .09 * Math.sin((i + seed * 28) * .21), w = .4 + .1 * hash2(i, seed + 23), y = up + .0025; s.quad([a + .016, y, m + w], [a + long / n - .016, y, m + w * (.9 + .12 * hash2(i, seed + 5))], [a + long / n - .016, y, m - w], [a + .016, y, m - w * (.88 + .14 * hash2(i, seed + 6))], { ...pale, tint: [q * k, g * k * .97, b * k * .93], grime: .25, wet: .2 }); }
     for (const k of [-2.1, 2.1]) { s.tube([[k, -.24, HALF + .3], [k, -.24, -HALF - .22]], .185, LOG, 9, true); s.tube([[k, -4.3, HALF + .1], [k, -.42, -HALF + .75]], .15, LOG, 8, true); s.tube([[k, -.1, -HALF + .7], [k, -.5, -HALF + .7]], .21, IRON, 9); }
     for (const q of [-1.4, .2, 1.7]) s.box([-long / 2, -.15, q], [long / 2, -.055, q + .12], LOG);
   });
 }
 /** (the climb comes up between 0.1 and 1.75 south of the middle of the plate at z -91.67) */
 export const GAP = [0.05, 1.85] as const;
+/** Where the footbridge to the public stair leaves the upper road, at its south edge: so far out from the plate's middle, 2.4 m clear */
+export const BRIDGE = [-.66, 1.77] as const;
 /** The railing's line along both roads, piece by piece. In the south each plate lies about two metres nearer to the rock than the one before it: there the railing turns in at the
  *  plate's end and goes across to the next one (no sooner: the counters stand close to two of these corners), or whoever walks along it would go off the open corner */
 export function railLines(): (readonly [V3, V3])[] {
@@ -29,11 +33,13 @@ export function railLines(): (readonly [V3, V3])[] {
   for (const road of [LOW, HIGH]) {
     const at = (p: Plate, q: number): V3 => onPlate(p, q, OUT); let from = at(road[0]!, -road[0]![3] / 2 - .08);
     road.forEach((p, i) => {
-      const next = road[i + 1], end = p[3] / 2, q = next && at(next, -next[3] / 2 + .05), e = at(p, end), aside = q ? Math.max(0, Math.hypot(q[0] - e[0], q[2] - e[2]) - .35) : 0, till = at(p, next ? end - Math.min(.35, aside) : end + .08);
+      const next = road[i + 1], end = p[3] / 2, q = next && at(next, -next[3] / 2 + .05), e = at(p, end), aside = q ? Math.max(0, Math.hypot(q[0] - e[0], q[2] - e[2]) - .35) : 0, till = at(p, next ? end - Math.min(.35, aside) : end + (road === HIGH ? -.06 : .08));
       if (p[2] > 155 && p[1] === -91.67) { all.push([from, at(p, GAP[0])], [at(p, GAP[1]), till]); } else all.push([from, till]);
       if (q) { all.push([till, q]); from = q; }
     });
   }
+  // round the upper road's south edge, up to the bridge on either side
+  const last = HIGH.at(-1)!, edge = last[3] / 2 - .06, end = (out: number): V3 => onPlate(last, edge, out); all.push([end(OUT), end(BRIDGE[1])], [end(BRIDGE[0]), end(-HALF)]);
   return all.filter(([a, b]) => Math.hypot(b[0] - a[0], b[2] - a[2]) > .04);
 }
 /** posts, two bars, and boards at the foot so that no shoe goes over */

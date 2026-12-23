@@ -21,7 +21,9 @@ export const people: People = {
     one('eats-1', 'high', -100.6, 1.0, SOUTH, 'eat', { voice: 'porter', hours: DUSK }), one('eats-2', 'high', -99.4, 1.0, NORTH, 'bowl', { voice: 'tiles', hours: DUSK }),
     one('tells', 'high', -112.4, 1.3, SOUTH, 'tells', { voice: 'tiles' }), one('hears', 'high', -111.4, 1.3, NORTH, 'hears', { voice: 'shop' }), one('washes', 'low', -106.5, .75, HOME, 'wash', { voice: 'granny' }),
     one('looks-out', 'high', -88.4, 1.95, OUT, 'rail', { voice: 'shop' }), one('morning-tea', 'high', -95, 1.9, OUT, 'bowl', { voice: 'porter', hours: DAWN }), one('birds', 'low', -81.2, 1.9, OUT, 'cage', { voice: 'granny' }),
-    one('drinks', 'high', -76.9, 1.3, HOME, 'bowl', { voice: 'tiles' }), one('counts', 'low', -117.6, 1.1, HOME, 'phone', { voice: 'shop' }), one('child', 'high', -102.8, 1.95, OUT, 'rail', { child: true }),
+    one('drinks', 'high', -76.9, 1.3, HOME, 'bowl', { voice: 'tiles' }), one('counts', 'low', -117.6, 1.1, HOME, 'phone', { voice: 'shop' }), 
+    // at the foot of the climb a woman sits on the edge of her bunk, the middle one, her feet over the road
+    { ...one('on-her-bunk', 'low', -95.55, 0, OUT, 'eat', { voice: 'granny' }), at: { x: -85.5, y: 150.49, z: -95.53 }, role: 'sitter', seat: .47 }, one('child', 'high', -102.8, 1.95, OUT, 'rail', { child: true }),
   ],
   rounds: [
     // water and rice from end to end; the shift that comes home; and somebody who only carries her bag
