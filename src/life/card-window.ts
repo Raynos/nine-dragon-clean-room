@@ -3,7 +3,7 @@
 import './dice-table.css';
 import { called } from './card-look';
 import { strength, type CardTable } from './cards';
-import { why } from './dice-table';
+import { coins, why } from './dice-table';
 import { LEAST, type House } from './house';
 
 const STAKES = [1, 2, 5, 10, 20, 50, 100, 200];
@@ -41,7 +41,7 @@ export class CardWindow {
     this.label(this.less, 'Less'); this.label(this.more, 'More'); this.label(this.up, 'Get up'); this.less.disabled = off || this.stake <= STAKES[0]!; this.more.disabled = off || !STAKES.some((s) => s > this.stake && s <= most);
     if (free) this.label(this.first, 'Deal', `if he raises, it can cost ${2 * this.stake}`); else if (now === 'raised') this.label(this.first, 'Meet it', `${stake} more`); else this.label(this.first, 'Turn the cards');
     this.label(this.fold, 'Fold', `lose ${stake}`); this.first.disabled = free ? off : now !== 'raised' && now !== 'stays'; this.fold.hidden = now !== 'raised'; this.up.disabled = !free;
-    this.line.textContent = d && (now === 'raised' || now === 'stays') ? `You hold ${called(d.mine, strength(d.mine))}.` : `You have ${this.coins()} coins.${no ? (free && this.says.textContent !== why(no, 2) ? ` ${why(no, 2)}` : '') : ` Tonight you can lose ${this.house.left} more at most.`}`;
+    this.line.textContent = d && (now === 'raised' || now === 'stays') ? `You hold ${called(d.mine, strength(d.mine))}.` : `You have ${coins(this.coins())}.${no ? (free && this.says.textContent !== why(no, 2) ? ` ${why(no, 2)}` : '') : ` Tonight you can lose ${this.house.left} more at most.`}`;
   }
   /** a key, by its place on the board. True: it was for the table */
   key(code: string): boolean {

@@ -18,8 +18,9 @@ export const SPECS: Readonly<Record<Spec['id'], Spec>> = {
   },
 };
 const WHY: Readonly<Record<Exclude<No, 'short'>, string>> = { 'lost enough': 'The dealer shakes his head. Enough for tonight.', 'won enough': 'You have won all this table pays in one night.', 'too much': 'That is too much for this table.', 'a hand is open': 'Another game of yours is still open.' };
+export const coins = (n: number): string => `${n} ${n === 1 ? 'coin' : 'coins'}`;
 /** `times`: how many times the least stake a round here can cost */
-export const why = (no: No, times = 1): string => (no === 'short' ? `You need ${LEAST * times} ${LEAST * times === 1 ? 'coin' : 'coins'} to play here.` : WHY[no]);
+export const why = (no: No, times = 1): string => (no === 'short' ? `You need ${coins(LEAST * times)} to play here.` : WHY[no]);
 export interface Round { pick: string; stake: number; thrown: Thrown; net: number }
 
 export class DiceTable {
@@ -51,7 +52,7 @@ export class DiceTable {
   stop(): void { this.shuts(); this.root.remove(); }
   shows(): void {
     // (while the cup is shaken the purse must not say how it ends)
-    const most = this.can; if (!this.busy) { if (most >= LEAST) this.stake = Math.min(this.stake, STAKES.filter((s) => s <= most).at(-1) ?? LEAST); const no = this.house.no(), says = no && why(no); this.line.textContent = `You have ${this.coins()} coins. ${says ? (this.says.textContent === says ? '' : says) : `Tonight you can lose ${this.loses()} more at most.`}`; }
+    const most = this.can; if (!this.busy) { if (most >= LEAST) this.stake = Math.min(this.stake, STAKES.filter((s) => s <= most).at(-1) ?? LEAST); const no = this.house.no(), says = no && why(no); this.line.textContent = `You have ${coins(this.coins())}. ${says ? (this.says.textContent === says ? '' : says) : `Tonight you can lose ${this.loses()} more at most.`}`; }
     this.stakes.textContent = `Stake ${this.stake}`; const off = this.busy || most < LEAST; this.less.disabled = off || this.stake <= STAKES[0]!; this.more.disabled = off || !STAKES.some((s) => s > this.stake && s <= most);
     this.picks.forEach((b, i) => {
       const [id, name, pays] = this.spec.picks[i]!, top = this.house.most(this.game.best(id)), over = !off && this.stake > top, says = !over ? pays : top >= LEAST ? `stake ${top} at most` : 'more than he can pay tonight'; b.disabled = off || over;
