@@ -1,8 +1,9 @@
 // Engine Row: the plan holds, the way is free, the shadow always comes before the gust, and the gust never blows over the open edge.
 import { expect, test } from 'vitest';
-import { BEAT, FORCE, Wheel } from '../../src/districts/engine-row/beat';
+import { BEAT, FORCE, HEARD, SHADOW, WIND, Wheel, passed } from '../../src/districts/engine-row/beat';
 import { card } from '../../src/districts/engine-row/card';
 import { wheel } from '../../src/districts/engine-row/engine';
+import { moving } from '../../src/districts/engine-row/moving';
 import { people } from '../../src/districts/engine-row/people';
 import { PLAN } from '../../src/districts/engine-row/plan';
 import { shapes, solidsOf } from '../../src/districts/engine-row/shapes';
@@ -37,4 +38,12 @@ test('the camp and the finds lie on free ground, off the gust, and the camp is w
 test('every rivet of the round sits on the rail', () => {
   const [r] = zone.rounds!, line = LIP[1]!; for (let i = 0; i < r!.heads; i++) { const k = i / (r!.heads - 1), x = r!.from.x + (r!.to.x - r!.from.x) * k, z = r!.from.z + (r!.to.z - r!.from.z) * k, n = line.findIndex((p) => p[1] >= z), a = line[n - 1]!, b = line[n]!; expect(Math.abs(a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) - x)).toBeLessThan(.12); }
   expect(gap(r!.start.x, r!.start.z)).toBeGreaterThan(.4);
+});
+test('the blade is heard once a beat, before its shadow, and the gust after it', () => {
+  const w = new Wheel('x'), log: string[] = []; let was = w.beat, dark = false; for (let t = 0; t < BEAT * 5; t += 1 / 60) { w.tick(1 / 60); const is = w.beat; if (passed(was, is, HEARD)) log.push('blade'); if (passed(was, is, WIND[0])) log.push('gust'); if (w.shadow !== null && !dark) log.push('shadow'); dark = w.shadow !== null; was = is; }
+  expect(log.slice(log.indexOf('blade'), log.indexOf('blade') + 9)).toEqual(['blade', 'shadow', 'gust', 'blade', 'shadow', 'gust', 'blade', 'shadow', 'gust']); expect((1 - HEARD + SHADOW[0]) * BEAT).toBeGreaterThan(.3);
+});
+test('from mission 19 on engine three stands and five still turns', () => {
+  const pace = (late: boolean): Record<string, number> => { const m = moving(late); for (let i = 0; i < 600; i++) m.draw(1 / 60); const all = Object.fromEntries(m.wheels.map((w) => [w.id, w.pace])); m.end(); return all; };
+  expect(pace(false)).toEqual({ one: 0, ten: 0, three: 1, five: 1, six: 1 }); expect(pace(true)).toEqual({ one: 0, ten: 0, three: 0, five: 1, six: 1 });
 });

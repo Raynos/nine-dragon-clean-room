@@ -2,14 +2,14 @@
 import { streetThings } from '../../look/street/look';
 import type { Asked, Looks } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
-import { card } from './card';
+import { BRAKES, card } from './card';
 import { moving } from './moving';
 import { PLAN } from './plan';
 import { zone } from './zone';
 
-export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
-  const { prints, ...drawn } = await shapesOf(card.id, { phone }), works = moving();
-  return { ...drawn, look: { ...drawn.look, movers: works.movers }, things: [...streetThings(PLAN, prints), ...works.things], zone, draw: (dt) => works.draw(dt), begin: (game) => works.begin(game), end: () => works.end(),
+export async function load({ phone, done }: Pick<Asked, 'phone' | 'done'>): Promise<Looks> {
+  const { prints, ...drawn } = await shapesOf(card.id, { phone }), late = done?.(BRAKES.until) ?? false, works = moving(late), { levers: _, ...unbraked } = zone;
+  return { ...drawn, look: { ...drawn.look, movers: works.movers }, things: [...streetThings(PLAN, prints), ...works.things], zone: late ? unbraked : zone, draw: (dt) => works.draw(dt), begin: (game) => works.begin(game), end: () => works.end(),
     // engine five's brake; whoever pulls its lever asks for it by this name
-    shows: (name, how) => name === 'engine-row.brake' && works.brakes(how === 'on') };
+    shows: (name, how) => name === 'engine-row.brake' && !late && works.brakes(how === 'on') };
 }

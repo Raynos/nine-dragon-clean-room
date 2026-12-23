@@ -15,6 +15,9 @@ import type { Card } from '../../zone/city/district';
 import { BRAKE, LIP, ROAD } from './where';
 
 const RAD = Math.PI / 180, mark = (x: number, z: number, degrees: number, y: number = ROAD): Mark => ({ at: { x, y: y + .05, z }, facing: degrees * RAD });
+/** Engine five may be braked until he has finished that mission. From then on the story counts on each of the last three that run, and engine three stands. What
+ *  the row is like after the end of the story isn't decided */
+export const BRAKES = { until: 'm18' } as const;
 export const card: Card = {
   id: 'engine-row', number: 23, name: 'Engine Row',
   box: { min: { x: -250.4, y: 440, z: -222 }, max: { x: -217, y: 490, z: -84 } },

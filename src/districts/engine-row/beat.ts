@@ -5,6 +5,10 @@ export const BLADES = 10, STEP = 2 * Math.PI / BLADES;
 export const BEAT = 2.4;
 /** of one beat: the shadow lies on the street, then nothing, then the gust */
 export const SHADOW = [.02, .36] as const, WIND = [.52, .84] as const;
+/** where in the beat before it one hears the blade come: a third of a second before its shadow lies there */
+export const HEARD = .88;
+/** has the beat gone past `at` between these two ticks? */
+export const passed = (was: number, is: number, at: number): boolean => (was <= is ? was < at && is >= at : was < at || is >= at);
 /** m/s at which the middle of a gust takes along whoever stands in it */
 export const FORCE = 3.4;
 /** s in which a wheel runs down once its brake is on, and in which it comes up again */

@@ -6,17 +6,18 @@ import type { Extra, Game } from '../../../pages/one/types';
 import { Ride, drawn } from '../../core/rides';
 import { Shape } from '../../look/parts/shape';
 import type { Belt } from '../../move/catches';
-import { Wheel } from './beat';
+import { HEARD, WIND, Wheel, passed } from './beat';
 import { IRON, OCHRE, RED, WOOD, wheel } from './engine';
-import { BEFORE, BRAKE, DECK, ENGINES, FIVE, GUST, HUB, LIFT, ROAD, by } from './where';
+import { BEFORE, BRAKE, DECK, ENGINES, FIVE, GUST, HUB, LIFT, RADIUS, ROAD, by } from './where';
 
 const RAD = Math.PI / 180, UP = new THREE.Vector3(0, 1, 0), OUT = new THREE.Vector3(0, 0, 1);
 /** m/s of the board while its wheel turns freely */
 const CLIMBS = 1.7;
 export interface Moving { movers: { shape: Shape; at(s: number, m: THREE.Matrix4): void }[]; things: THREE.Object3D[]; draw(dt: number): void; begin(game: Game): Extra; brakes(on: boolean): boolean; readonly wheels: readonly Wheel[]; end(): void }
 
-export function moving(): Moving {
-  const wheels = ENGINES.map((e, i) => new Wheel(e.id, e.stands ? 0 : 1, i * 1.7)), five = wheels[ENGINES.indexOf(FIVE)]!, foot = by(FIVE, LIFT.u, LIFT.v, ROAD + .12), q = new THREE.Quaternion(), r = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
+/** `late`: mission 18 is done, and engine three has stopped for good */
+export function moving(late = false): Moving {
+  const wheels = ENGINES.map((e, i) => new Wheel(e.id, e.stands || (late && e.id === 'three') ? 0 : 1, i * 1.7)), five = wheels[ENGINES.indexOf(FIVE)]!, foot = by(FIVE, LIFT.u, LIFT.v, ROAD + .12), q = new THREE.Quaternion(), r = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
   let ride: Ride | null = null, pulled = 0;
   const lever = new Shape(); lever.box([-.05, 0, -.05], [.05, 1.35, .05], IRON, { bevel: .01 }); lever.tube([[0, 1.3, 0], [0, 1.66, 0]], .055, RED, 10, true); lever.box([-.16, -.12, -.12], [.16, .12, .12], IRON, { bevel: .02 });
   const board = new Shape(), h = LIFT.half; board.box([-h, -.12, -h], [h, 0, h], WOOD); board.box([-h - .02, -.2, -h - .02], [h + .02, -.12, h + .02], IRON); for (const x of [-h + .04, h - .04]) board.tube([[x, 0, -h + .04], [x, 1.05, -h + .04]], .03, OCHRE, 6); for (const y of [.55, 1.05]) board.tube([[-h + .04, y, -h + .04], [h - .04, y, -h + .04]], .03, OCHRE, 6); board.tube([[0, 0, h + .05], [0, 2.5, h + .05]], .035, IRON, 6);
@@ -42,11 +43,15 @@ export function moving(): Moving {
     },
     brakes(on) { five.braked = on; return true; },
     begin(game) {
-      const { phys } = game.fight, belts = game.hero.catches.belts as Belt[], belt: Belt = { id: 'gust', a: { x: GUST.from[0], y: ROAD + .03, z: GUST.from[1] }, b: { x: GUST.to[0], y: ROAD + .03, z: GUST.to[1] }, half: GUST.half, speed: 0 }; belts.push(belt); const middle = { x: GUST.from[0], y: ROAD + 1.5, z: (GUST.from[1] + GUST.to[1]) / 2 }; let blows = false;
+      const { phys } = game.fight, belts = game.hero.catches.belts as Belt[], belt: Belt = { id: 'gust', a: { x: GUST.from[0], y: ROAD + .03, z: GUST.from[1] }, b: { x: GUST.to[0], y: ROAD + .03, z: GUST.to[1] }, half: GUST.half, speed: 0 }; belts.push(belt); const middle = { x: GUST.from[0], y: ROAD + 1.5, z: (GUST.from[1] + GUST.to[1]) / 2 }; let beat = five.beat, braked = five.braked; const tip = by(FIVE, 0, BEFORE, HUB - RADIUS), blade = { x: tip[0], y: tip[1], z: tip[2] }, brake = { x: BRAKE.x, y: ROAD + 1, z: BRAKE.z };
       const top = by(FIVE, LIFT.u, LIFT.v, LIFT.top), low = { x: foot[0], y: foot[1], z: foot[2] }, high = { x: top[0], y: top[1], z: top[2] }, own = ride = new Ride(phys, { id: 'engine lift', kind: 'lift', corners: [low, high], stops: [{ id: 'foot', at: low }, { id: 'deck', at: high }], yaw: FIVE.turn * RAD, speed: () => CLIMBS * five.pace, car: { boxes: [{ x: 0, y: -.1, z: 0, hx: h, hy: .1, hz: h }, { x: 0, y: .55, z: -h + .04, hx: h, hy: .55, hz: .04 }], doors: [], hx: h, hz: h } }); game.rides.rides.push(own);
       // (a stop's own gates are never taken out of the world again, so the deck has one of its own)
       const shut = phys.addStatic([{ x: gateAt[0], y: gateAt[1] + .55, z: gateAt[2], hx: .05, hy: .55, hz: gap, rot: { x: 0, y: Math.sin(FIVE.turn * RAD / 2), z: 0, w: Math.cos(FIVE.turn * RAD / 2) } }]);
-      return { tick() { belt.speed = five.gust; const now = five.gust > .2; if (now && !blows) game.sound('wind_rush', middle); blows = now; shut.collider(0).setEnabled(own.at !== 1); }, stop() { belts.splice(belts.indexOf(belt), 1); game.rides.rides.splice(game.rides.rides.indexOf(own), 1); phys.world.removeRigidBody(shut); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; } };
+      return { tick() { belt.speed = five.gust; 
+        // first the blade is heard, then its shadow lies on the boards, then the gust comes. A wheel that hardly turns makes neither
+        const now = five.beat; if (five.pace > .35) { if (passed(beat, now, HEARD)) game.sound('guandao_swing', blade); if (passed(beat, now, WIND[0])) game.sound('wind_rush', middle); } beat = now;
+        if (braked !== five.braked) { braked = five.braked; game.sound('lever', brake); if (braked) game.sound('squeal', blade); }
+        shut.collider(0).setEnabled(own.at !== 1); }, stop() { belts.splice(belts.indexOf(belt), 1); game.rides.rides.splice(game.rides.rides.indexOf(own), 1); phys.world.removeRigidBody(shut); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; } };
     },
     end() { dark.dispose(); pale.dispose(); bit.dispose(); flat.dispose(); chaff.dispose(); },
   };
