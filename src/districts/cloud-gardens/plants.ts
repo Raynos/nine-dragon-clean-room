@@ -65,11 +65,14 @@ export function cloudPine(g: Green, s: Shape, seed: number, [x, z]: XZ, y: numbe
 /** the pinks of a bed: which petal, and its tone */
 const PINKS: readonly (readonly ['bract' | 'pale', RGB])[] = [['bract', [1.8, 1.35, .95]], ['pale', [1.5, .72, .85]], ['pale', [1.7, 1.3, 1.3]]];
 /** An airy bed of azaleas, `wide` m long and half as deep: pointed leaves in a low heap, and over them single flowers of five petals, each turned its own way. One brushes through it */
-export function flowerbed(g: Green, seed: number, [x, z]: XZ, y: number, turn: number, wide: number, high = .42): void {
+export function flowerbed(g: Green, seed: number, [x, z]: XZ, y: number, turn: number, wide: number, high = .56): void {
   const r = dice(seed * 73 + 21), a = wide / 2, b = a * .56, heap = (q: number, k: number): number => high * (1 - q ** 2.2) * (.72 + .28 * Math.sin(k * 3 + seed)) + .04;
   g.at([x, y, z], turn, () => {
-    for (let i = 0, n = Math.round(wide * 105); i < n; i++) { const k = r() * 6.2832, q = Math.sqrt(r()), h = heap(q, k) * between(r, .45, 1), N = unit(Math.cos(k) * q, .7, Math.sin(k) * q), m = between(r, .65, 1.25); g.leaf({ at: [Math.cos(k) * q * a, h, Math.sin(k) * q * b], long: between(r, .09, .15), kind: 'small', near: 0, yaw: k + between(r, -1.1, 1.1), rise: between(r, .1, 1), droop: between(r, .3, .9), roll: between(r, -.4, .4), fold: .3, wide: .8, tint: [.62 * m, .85 * m, .36 * m], open: .3 + .7 * h / high, sway: .3, beat: r(), out: N, round: .6 }); }
-    for (let i = 0, n = Math.round(wide * 28); i < n; i++) {
+    // (dark leaf inside: without it one saw the lawn through the bush, and the blossoms lay on the grass)
+    const ROUND = 14, RINGS = 5, [pu, pv] = [.00390625, .9947916666666666], ring = Array.from({ length: RINGS + 1 }, (_, j) => { const q = j / RINGS * .93; return Array.from({ length: ROUND }, (_, i) => { const k = i / ROUND * 6.2832; return g.point([Math.cos(k) * q * a, Math.max(0, heap(q, k) - .09 - (j === RINGS ? .2 : 0)), Math.sin(k) * q * b], unit(Math.cos(k) * q, .7, Math.sin(k) * q), pu, pv, [.13, .26, .07], .6, 0, 0); }); });
+    for (let j = 0; j < RINGS; j++) for (let i = 0; i < ROUND; i++) { const k = (i + 1) % ROUND, [p0, p1, q0, q1] = [ring[j]![i]!, ring[j]![k]!, ring[j + 1]![i]!, ring[j + 1]![k]!]; g.tri(p0, p1, q1); g.tri(p0, q1, q0); }
+    for (let i = 0, n = Math.round(wide * 160); i < n; i++) { const k = r() * 6.2832, q = Math.sqrt(r()), h = Math.max(.03, heap(q, k) - between(r, -.02, .1)), N = unit(Math.cos(k) * q, .7, Math.sin(k) * q), m = between(r, .65, 1.25); g.leaf({ at: [Math.cos(k) * q * a, h, Math.sin(k) * q * b], long: between(r, .13, .2), kind: 'small', near: 0, yaw: k + between(r, -1.1, 1.1), rise: between(r, .1, 1), droop: between(r, .3, .9), roll: between(r, -.4, .4), fold: .3, wide: .8, tint: [1.05 * m, 1.45 * m, .55 * m], open: .3 + .7 * h / high, sway: .3, beat: r(), out: N, round: .6 }); }
+    for (let i = 0, n = Math.round(wide * 32); i < n; i++) {
       const k = r() * 6.2832, q = Math.sqrt(r()) * .97, spin = r() * 6.2832, tilt = between(r, .15, .6), size = between(r, .05, .072), at: V3 = [Math.cos(k) * q * a, heap(q, k) + between(r, .02, .07), Math.sin(k) * q * b], [kind, tone] = PINKS[Math.floor(r() ** 1.3 * 3)]!, m = between(r, .82, 1.15), beat = r(), N = unit(Math.cos(k) * q * tilt * 2, 1, Math.sin(k) * q * tilt * 2);
       for (let j = 0; j < 5; j++) { const w = spin + j * 1.2566; g.leaf({ at, long: size * between(r, .9, 1.1), kind, near: 0, yaw: w, rise: .5 - (Math.cos(w) * N[0] + Math.sin(w) * N[2]) * 1.1, droop: .55, roll: 0, fold: .12, wide: 1.3, tint: [tone[0] * m, tone[1] * m, tone[2] * m], open: 1, sway: .5, beat, out: N, round: .6 }); }
     }
@@ -79,6 +82,11 @@ export function flowerbed(g: Green, seed: number, [x, z]: XZ, y: number, turn: n
 export function fallen(g: Green, seed: number, { x0, x1, z0, z1 }: Rect, y: number, count: number): void {
   const r = dice(seed * 71 + 9), tints: readonly RGB[] = [[1.9, .95, .38], [1.6, .7, .28], [2, 1.35, .5], [1.3, .8, .42]];
   for (let i = 0; i < count; i++) { const heap = Math.floor(r() * 9) / 9 + between(r, 0, .07), off = r() ** 2.2 * .75, x = x0 + (x1 - x0) * heap, z = r() < .5 ? z0 + off : z1 - off; g.leaf({ at: [x, y + .008, z], long: between(r, .07, .125), kind: r() < .75 ? 'dry' : 'yellow', near: 0, yaw: r() * 6.28, rise: between(r, .02, .3), droop: between(r, .1, .5), roll: between(r, -.3, .3), fold: .3, tint: tints[i % 4]!, open: .9, sway: 0, beat: r() }); }
+}
+/** petals blown down from above, lying where they fell: `floor` says how high it is there */
+export function petals(g: Green, seed: number, { x0, x1, z0, z1 }: Rect, floor: (x: number, z: number) => number, count: number): void {
+  const r = dice(seed * 83 + 7);
+  for (let i = 0; i < count; i++) { const x = between(r, x0, x1), z = between(r, z0, z1), [kind, tone] = PINKS[Math.floor(r() * 3)]!, m = between(r, .75, 1.1); g.leaf({ at: [x, floor(x, z) + .012, z], long: between(r, .035, .06), kind, near: 0, yaw: r() * 6.28, rise: between(r, .05, .5), droop: between(r, .2, .8), roll: between(r, -.4, .4), fold: .2, wide: 1.3, tint: [tone[0] * m, tone[1] * m, tone[2] * m], open: .9, sway: 0, beat: r() }); }
 }
 /** a hedge from one place to another, cut square with its edges a little rounded */
 export function hedge(g: Green, s: Shape, seed: number, from: XZ, to: XZ, y: number, half: number, high: number, /** its leaves' tone. In the open, under a bright sky, they need a darker one than between walls */ tint: RGB = [.7, .95, .5]): void {
@@ -96,7 +104,12 @@ export function bamboo(g: Green, seed: number, { x0, x1, z0, z1 }: Rect, y: numb
   for (let i = 0; i < count; i++) {
     const x = between(r, x0, x1), z = between(r, z0, z1), h = high * between(r, .72, 1.08), a = r() * 6.28, bow = h * between(r, .05, .16), tint = kinds[i % 3]!, beat = r(), at = (t: number): V3 => [x + Math.cos(a) * bow * t ** 2.6, y + h * t * (1 - .05 * t * t), z + Math.sin(a) * bow * t ** 2.6];
     g.stem([0, .35, .6, .8, .92, 1].map(at), .045, r() < .3 ? [.42, .42, .12] : [.2, .36, .1], { sides: 4, sway: .7, beat });
-    for (let k = 0; k < 46; k++) { const t = .42 + .58 * ((k + r()) / 46) ** .8, c = at(t), b = r() * 6.28, d = h * .055 * (1.25 - t) * between(r, .3, 1.6), m = between(r, .75, 1.25); g.leaf({ at: [c[0] + Math.cos(b) * d, c[1] + between(r, -.25, .2), c[2] + Math.sin(b) * d], long: between(r, .4, .68), kind: 'long', near: 0, yaw: b + between(r, -.7, .7), rise: between(r, -.5, .35), droop: between(r, .4, 1.1), roll: between(r, -.5, .5), fold: .2, wide: 1.1, tint: [tint[0] * m, tint[1] * m, tint[2] * m], open: .4 + .6 * t, sway: .9, beat }); }
+    // (each leaf hangs on a twig, and each twig on the stalk as it is drawn: loose in the air they looked like birds)
+    const NODES = [0, .35, .6, .8, .92, 1], on = (t: number): V3 => { const n = Math.max(1, NODES.findIndex((q) => q >= t)), k = (t - NODES[n - 1]!) / (NODES[n]! - NODES[n - 1]!), p0 = at(NODES[n - 1]!), p1 = at(NODES[n]!); return [p0[0] + (p1[0] - p0[0]) * k, p0[1] + (p1[1] - p0[1]) * k, p0[2] + (p1[2] - p0[2]) * k]; };
+    for (let w = 0; w < 8; w++) {
+      const t = Math.min(1, .44 + .56 * ((w + r()) / 8) ** .8), c = on(t), b = r() * 6.28, long = between(r, .35, .75) * (1.25 - t * .5), up = between(r, .1, .45), tip: V3 = [c[0] + Math.cos(b) * long, c[1] + long * up, c[2] + Math.sin(b) * long]; g.leaf({ at: c, long: long * Math.hypot(1, up), kind: 'long', near: 0, yaw: b, rise: Math.atan(up), droop: 0, roll: 1.2, fold: .1, wide: .25, tint: [.3, .5, .15], open: .6, sway: .8, beat });
+      for (let k = 0; k < 5; k++) { const e = .35 + .65 * k / 4, m = between(r, .75, 1.25); g.leaf({ at: [c[0] + (tip[0] - c[0]) * e, c[1] + (tip[1] - c[1]) * e, c[2] + (tip[2] - c[2]) * e], long: between(r, .36, .6), kind: 'long', near: 0, yaw: b + (k === 4 ? 0 : k % 2 ? .8 : -.8) + between(r, -.3, .3), rise: between(r, -.5, .2), droop: between(r, .4, 1.1), roll: between(r, -.5, .5), fold: .2, wide: 1.1, tint: [tint[0] * m, tint[1] * m, tint[2] * m], open: .4 + .6 * t, sway: .9, beat }); }
+    }
   }
 }
 /** The blades that stand up out of the turf (turf.ts), one triangle each, more of them at the edges where one sees them from the side. `free` says where none may grow */

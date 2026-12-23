@@ -5,6 +5,7 @@ import type { Green } from '../../look/green/green';
 import { climber } from '../../look/green/plants';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { BARE, painted, plain, turned } from '../../look/things/make';
+import { petals } from './plants';
 import { Y } from './where';
 
 /** the lane's floor below */
@@ -20,6 +21,8 @@ const X0 = OUTER - HALF - .08, X1 = INNER + HALF + .08;
 export const LANDINGS: readonly { x0: number; x1: number; z0: number; z1: number; y: number }[] = [
   { x0: X0, x1: X1, z0: NORTH, z1: NORTH + DEEP, y: LANE + RISE }, { x0: X0, x1: X1, z0: SOUTH - DEEP, z1: SOUTH, y: LANE + RISE * 2 }, { x0: X0, x1: 206.1, z0: NORTH, z1: NORTH + DEEP, y: Y },
 ];
+/** the arcades' face beside it, and the ledge between their two storeys */
+const WALL = { x: 205.88, shelf: 403 } as const;
 /** where one steps off it on to the lane */
 export const FOOT = { x: OUTER, y: LANE, z: SOUTH - .2 } as const;
 const HIGH = 1.05, /** so high over a railing he is held */ HOLDS = 5, WOOD: Paint = { scan: 'wood-planks', tint: [1.35, 1.2, 1], wet: .3, grime: .35 }, CANE = plain([.5, .4, .17], { wet: .35, grime: .4 }), TIE = plain([.2, .13, .06], { wet: .1 }), LIME = painted([.72, .7, .62], { wet: .3, grime: .35 });
@@ -72,9 +75,14 @@ export function climb(s: Shape, g: Green): void {
   const MID = (OUTER + INNER) / 2, zs = [SOUTH - DEEP + .08, SOUTH, (SOUTH + NORTH) / 2, NORTH, NORTH + DEEP - .08];
   for (const z of zs) for (const x of [X0 - .07, MID, X1 + .07]) { pole(s, [x, LANE - .05, z], [x, x === MID ? Y - .2 : Y + 1.35, z], .06); for (const { y } of LANDINGS) tie(s, [x, y - .1, z]); }
   for (let i = 0; i < 3; i++) { const a = LANE + RISE * i, b = a + RISE; pole(s, [X0 - .13, a, i % 2 ? NORTH : SOUTH], [X0 - .13, b, i % 2 ? SOUTH : NORTH], .042); }
-  // at the lane two white stones, at the top a lantern under a small hood
+  // at the lane two white stones; and a lantern under a small hood at the foot, on each landing and at the top, so that from below one sees the light climb to the garden
   for (const e of [-1, 1]) s.box([OUTER + e * .8 - .14, LANE - .1, SOUTH - .5], [OUTER + e * .8 + .14, LANE + .62, SOUTH - .2], LIME, { bevel: .03, skip: 'y' });
-  for (const [x, y, z] of [[X0 - .07, Y + 1.35, NORTH + DEEP - .08], [X0 - .07, LANE + 2.6, SOUTH]] as const) { pole(s, [x, y - .3, z], [x + .5, y + .12, z], .03); s.tube([[x + .46, y + .08, z], [x + .46, y - .08, z]], .006, TIE, 4); turned(s, [x + .46, y - .46, z], [[.07, 0], [.13, .06], [.16, .18], [.13, .32], [.07, .38]], plain([1, .84, .6], { glow: .55 }), 12); turned(s, [x + .46, y - .08, z], [[.2, 0], [.03, .1], [0, .11]], BARE, 10); s.lamp({ at: [x + .46, y - .3, z], colour: [1, .74, .46], power: 20, reach: 8, kind: 'lamp' }); }
+  for (const [x, y, z] of [[X0 - .07, LANE + 2.6, SOUTH], [X0 - .07, LANE + RISE + 2.75, NORTH + DEEP - .08], [X0 - .07, LANE + RISE * 2 + 2.75, SOUTH - DEEP + .08], [X0 - .07, Y + 1.35, NORTH + DEEP - .08]] as const) { pole(s, [x, y - .3, z], [x + .5, y + .12, z], .03); s.tube([[x + .46, y + .08, z], [x + .46, y - .08, z]], .006, TIE, 4); turned(s, [x + .46, y - .46, z], [[.07, 0], [.13, .06], [.16, .18], [.13, .32], [.07, .38]], plain([1, .84, .6], { glow: .55 }), 12); turned(s, [x + .46, y - .08, z], [[.2, 0], [.03, .1], [0, .11]], BARE, 10); s.lamp({ at: [x + .46, y - .3, z], colour: [1, .74, .46], power: 28, reach: 9, kind: 'lamp' }); }
   // green has climbed up the outer side
   for (const [z, y, wide, drop, flowers] of [[-131.4, Y - 5.6, 2.2, 2.4, .5], [-137.6, LANE + RISE * 2 + .5, 2.6, 3, .3], [-134.6, Y - 1.9, 1.8, 1.6, .65]] as const) g.at([X0 - .1, y, z], -90, () => climber(g, { seed: Math.round(100 - z), near: 0, wide, drop, flowers, out: .35 }));
+  // and from the garden's edge it hangs down the arcades, over the upper flight and over the bare wall beside it (not where the red bridge goes through)
+  for (const [z, y, wide, drop, flowers, coarse] of [[-133.7, Y, 3.6, 2.7, .6, 1], [-140.4, Y, 2.4, 3.6, .3, 1.4], [-127.5, Y, 1.9, 4.2, .45, 1.2], [-118.6, Y, 3.8, 4.6, .35, 1.7], [-126.3, WALL.shelf, 4.2, 2.6, .2, 1.7], [-119.7, WALL.shelf, 4.4, 3.2, .4, 1.7]] as const) g.at([WALL.x, y - .04, z], -90, () => climber(g, { seed: Math.round(200 - z + y), near: 0, wide, drop, flowers, out: .3, crown: .16, loose: .55, coarse }));
+  // petals on the lowest steps, and before them on the lane: whoever stands below shall know what is up there
+  petals(g, 1, { x0: OUTER - HALF, x1: OUTER + HALF, z0: SOUTH, z1: SOUTH + 3.6 }, (_, z) => LANE + (Math.floor((z - SOUTH) / (NORTH - SOUTH) * STEPS) + 1) * RISE / STEPS, 90);
+  petals(g, 2, { x0: OUTER - 1.5, x1: OUTER + 1, z0: SOUTH - 1.9, z1: SOUTH }, () => LANE + .01, 60);
 }
