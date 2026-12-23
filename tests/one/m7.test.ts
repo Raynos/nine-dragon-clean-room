@@ -154,7 +154,7 @@ it('nobody of the forty stands in Gao, in the woman in green or in one another',
   at.forEach((a, i) => at.slice(i + 1).forEach((b) => { least = Math.min(least, Math.hypot(a[0] - b[0], a[1] - b[1])); })); expect(least).toBeGreaterThan(.3); for (const a of AT) expect(Math.hypot(a.at[0] - GREEN.x, a.at[1] - GREEN.z)).toBeGreaterThan(.55);
 });
 
-it('swings the jib low over the roof only after a bell, takes whoever stands there once, and folds away upright', () => {
+it('swings the jib low over the roof only after a bell, takes whoever stands there once, and sinks away beside the car', () => {
   const arm = new Jib(), DT = 1 / 60, men = [[-2, 1.5], [0, -2.5], [2, 2], [-3.8, -2.8], [3, 0]].map(([x, z]) => ({ x: x!, y: 0, z: z! })), hits = men.map(() => 0); let bell = -1, first = -1, t = 0;
   for (; t < JIB.first + 12; t += DT) {
     const says = arm.tick(DT, true); if (says === 'bell' && bell < 0) bell = t;

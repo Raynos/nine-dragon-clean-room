@@ -12,6 +12,7 @@ import { eyeBody } from '../../foes/eye-body';
 import { send } from '../../foes/kinds';
 import type { OwnKind } from '../../foes/mind';
 import type { HookMan } from '../../foes/kinds/hookman';
+import type { Watcher } from '../../foes/kinds/watcher';
 import { kind as WINCHMAN, type Winchman } from '../../foes/kinds/winchman';
 import { PASSENGERS } from '../../hero/lift';
 import { hash2 } from '../../core/rng';
@@ -86,7 +87,7 @@ export class Ride implements Extra {
     const live = this.up.filter((f) => f.alive && !f.yielded); if (!this.sent && (this.wave > 1 || this.seen.size >= RIDE.all || this.t > RIDE.finds)) { this.sent = true; roof.at(this.wave); }
     if (this.sent) {
       if (fight.markedBy) roof.marked = true; const drones = live.filter((f) => (f.kind.id as string) === 'watcher').length;
-      for (const c of roof.tick(DT, { men: live.length - drones, drones, braked: !!this.boss?.braked })) { const f = c.kind === 'winchman' ? fight.spawn('cleaver_boy', LEVEL, { ...FROM[c.from] }, { own: FOREMAN }) : send(fight, c.kind, LEVEL, { ...FROM[c.from] }); f.wake(); this.up.push(f); if (c.kind === 'watcher' && painted()) game.wears(f, eyeBody(f)); if (c.from.startsWith('walk-')) (f.mind as HookMan).across = true; if (c.kind === 'winchman') { this.boss = f.mind as Winchman; this.boss.brake = { x: 3.4, y: 0, z: 0 }; } }
+      for (const c of roof.tick(DT, { men: live.length - drones, drones, braked: !!this.boss?.braked })) { const f = c.kind === 'winchman' ? fight.spawn('cleaver_boy', LEVEL, { ...FROM[c.from] }, { own: FOREMAN }) : send(fight, c.kind, LEVEL, { ...FROM[c.from] }); f.wake(); this.up.push(f); if (c.kind === 'watcher') { (f.mind as Watcher).ahead = () => (game.camera.aspect < 1 ? game.cam.yaw + Math.PI : null); if (painted()) game.wears(f, eyeBody(f)); } if (c.from.startsWith('walk-')) (f.mind as HookMan).across = true; if (c.kind === 'winchman') { this.boss = f.mind as Winchman; this.boss.brake = { x: 3.4, y: 0, z: 0 }; } }
       for (const f of this.up) if (f.alive && f.pos.y < -3) f.overboard();
       // (who can't get the drone down is not held up by it for ever: it has seen enough, and is gone the next time it is well away from him)
       this.watched = drones ? this.watched + DT : 0; if (this.watched > RIDE.eye) { const f = live.find((o) => (o.kind.id as string) === 'watcher')!; if (Math.hypot(f.pos.x - p.x, f.pos.z - p.z) > 7) { roof.marked = true; fight.remove(f); this.up.splice(this.up.indexOf(f), 1); } }
@@ -106,7 +107,7 @@ export class Ride implements Extra {
     if (says === 'bell') { game.sound('duel_point', end); game.sound('lever', { x: JIB.x, y: 1, z: JIB.z }); } else if (says) game.sound('lever', end);
     const him = arm.touches(hero.pos, me.floored ? 0.5 : 1.7, 'him'); if (him && !me.safe) { if (me.scathe('beam', JIB.share, { x: him.x, y: 0, z: him.z }, JIB.knock, 'down')) game.sound('table_tap', hero.pos); arm.took('him'); }
     for (const f of this.up) { if (!f.alive || f.yielded || f.gone) continue; const d = arm.touches(f.pos, f.st === 'down' || f.st === 'fallen' ? 0.5 : 1.7, f); if (!d) continue; arm.took(f); f.hit({ amount: Math.max(1, Math.round(f.maxHp * JIB.share)), poise: 4, knock: JIB.knock, heavy: true, dx: d.x, dz: d.z }); }
-    /* (upright it turns back in one tick: nobody sees that, and half way is no place to be drawn at) */ jib.was = Math.abs(arm.turn - jib.turn) > 1 ? arm.turn : jib.turn; jib.leant = jib.lean; jib.turn = arm.turn; jib.lean = arm.lean; jib.lit = arm.lit;
+    /* (hanging down it turns back in one tick: nobody sees that, and half way is no place to be drawn at) */ jib.was = Math.abs(arm.turn - jib.turn) > 1 ? arm.turn : jib.turn; jib.leant = jib.lean; jib.turn = arm.turn; jib.lean = arm.lean; jib.lit = arm.lit;
   }
   /** the stretch is left out: he stands on the roof at the next bridge */
   skip(): void { this.clear(); for (let i = 0; i < RIDE.all; i++) this.seen.add(i); this.aboard = this.sent = true; this.at = this.wave; this.speed = 0; this.waved = false; this.rang = this.wave !== 3; car.put(LEGS[this.wave - 1]![1]); this.game.put('roof'); }
@@ -144,7 +145,7 @@ const stretch = (n: 2 | 3 | 4, kind: string, text: string): Beat => ({ game, fre
   const eye = (): Foe | undefined => ride.up.find((f) => (f.kind.id as string) === kind && f.alive && !f.yielded);
   const playing: Goes & { readonly todo: { text: string; at?: Vec } | null } = {
     // (the drone hangs 3.9 m up and 5.5 m off: just over the upper edge of the picture, unless the lens looks up a little)
-    get shot() { return n === 2 && eye() ? { tilt: 0.12 } : undefined; },
+    get shot() { return n === 2 && eye() ? (ride.game.camera.aspect < 1 ? { tilt: 0.16, boom: 1.35 } : { tilt: 0.12 }) : undefined; },
     get todo() { if (n === 3 && ride.arm.danger) return { text: 'Slide under the beam' }; const f = eye(); return f ? { text, at: f.pos } : null; },
     tick() { ride.play(); return ride.done ? 'done' : 'on'; }, skip() { ride.skip(); }, stop() {},
   };

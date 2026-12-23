@@ -8,13 +8,15 @@ import type { Blow, Foe } from '../foe';
 import type { Grip, Mind, OwnKind, Shown } from '../mind';
 
 /** how high it hangs (m); how fast its light goes (m/s), how wide it is, and how long it takes (s) */
-const HIGH = 3.9, LIGHT = 4.3, WIDE = 1.5, SURE = 1.1, DT = 1 / 60;
+const HIGH = 3.9, /** before a narrow picture, whose upper third is the screen's own */ LOW = 2.8, LIGHT = 4.3, WIDE = 1.5, SURE = 1.1, DT = 1 / 60;
 
-class Watcher implements Mind {
+export class Watcher implements Mind {
   readonly look: Shown = { stance: 'hover', spot: null, hot: 0 };
   readonly dogged = true;
   readonly flight: Flight;
   private round = 0;
+  /** where a narrow picture looks (the way round him, rad): it hangs there and sways, for going all round him it would be out of the picture most of the time */
+  ahead: (() => number | null) | null = null;
   private told = -9;
   readonly stays = true;
   constructor(private f: Foe, private b: Grip) { this.flight = new Flight(f, b, 6.5); this.round = f.id * 2.4; }
@@ -27,7 +29,8 @@ class Watcher implements Mind {
     const { f, b, look, flight } = this, { fight } = f, h = fight.hero.pos;
     // round you, never over you: from straight above there would be no light to run out of
     this.round += DT * 0.45;
-    flight.want(over(f, h.x + Math.sin(this.round) * 5.5, h.z + Math.cos(this.round) * 5.5, HIGH));
+    const front = this.ahead?.() ?? null, at = front === null ? this.round : front + Math.sin(this.round * 2) * 0.28;
+    flight.want(over(f, h.x + Math.sin(at) * 5.5, h.z + Math.cos(at) * 5.5, front === null ? HIGH : LOW));
     b.face(h, 3);
     if (fight.markedBy) { look.spot = null; look.hot = 0; return true; }
     const g = fight.heroGround, near = flat(f.pos, h) < 13;
