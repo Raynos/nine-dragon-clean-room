@@ -30,7 +30,7 @@ export const card: Card = {
   // here one is meant to leap: off the lip into the net and the wind, from roof to roof, off the engine's slab and the bridge. Where that would be the end of him,
   // solid.ts holds him itself. Only the folding stair is left out: over its railings there is nothing but the street
   leaps: [{ min: { x: 160, y: 387, z: -183 }, max: { x: 206, y: 447, z: FOLDS.min.z } }, { min: { x: 160, y: 387, z: FOLDS.max.z }, max: { x: 206, y: 447, z: -97 } }, { min: { x: 160, y: 387, z: FOLDS.min.z }, max: { x: FOLDS.min.x, y: 447, z: FOLDS.max.z } }, { min: { x: FOLDS.max.x, y: 387, z: FOLDS.min.z }, max: { x: 206, y: 447, z: FOLDS.max.z } }],
-  stops: { stop: 'Kite Roofs' },
+  open: true, stops: { stop: 'Kite Roofs' },
   spots: {
     rise: street(-150, NORTH, .6), stop: street(-163.6, SOUTH, 2.1), lip: street(-157, WEST, -1.6), court: on(188, 395, -147, EAST), lane: on(184, 395, -110.2, EAST), top: on(ENGINE.x, ENGINE.deck, ENGINE.z + 1.6, SOUTH),
     /** he drinks here, and she who makes it stands behind the counter (src/zone/open/food.ts) */ tea: on(TEA.x - 1.1, STREET, TEA.z, EAST), 'tea-keeper': on(TEA.x + .5, STREET, TEA.z, WEST), end: street(-104, NORTH), yard: on(188.4, 395, -128.4, SOUTH),
