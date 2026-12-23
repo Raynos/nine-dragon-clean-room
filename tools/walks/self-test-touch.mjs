@@ -1,5 +1,5 @@
 // The way of playing on a phone: do fingers arrive, the left one on the stick and another on a button at the same time?
-export const touch = true, url = '?m=9&at=cup';
+export const touch = true, save = 'after-mission-6';
 
 export default [
   ['opens', 120, (w) => w.open()],
