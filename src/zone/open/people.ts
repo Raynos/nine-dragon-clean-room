@@ -33,6 +33,7 @@ export function footing(phys: Pick<Physics, 'cast' | 'below'>, from: Vec, x: num
   const hit = phys.below(x, y, z, 1.7); return hit && y - hit.t - from.y <= RISE ? y - hit.t : null;
 }
 
+/** m: from there on one sees who somebody is; and how high a name hangs over the seat of whoever sits */ const KNOWN = 6, SITS = 1.05;
 /** whoever lives here in a body */ const BODIES = 12;
 /** Their crowd takes longest of all that a place begins with (1.5 s): so the people are cut while it is still being built */
 export const peopleAhead = async (): Promise<void> => { const [{ HER, nightRoster }, { castAhead }] = await Promise.all([import('../../crowd/wardrobe'), import('../../crowd/making')]); castAhead(nightRoster(24).filter((x) => x.key !== HER).slice(0, BODIES)); };
@@ -49,7 +50,7 @@ export default {
   async begin(o) {
     /* (a district's own part runs beside the city's, which has them all already: a second one would put everybody there twice, `people` in its Ground or not) */ if (o.inside) return; const { game, clock } = o, coming = CARDS.flatMap((c) => { const get = files[`../../districts/${c.id}/people.ts`]; return get && Object.keys(c.spots).some((k) => game.marks[`${c.id}/${k}`]) ? [{ c, get }] : []; });
     if (!o.ground.people && !coming.length) return;
-    const own = new Map<string, Own & { /** the district whose look has to stand first */ on?: string; wears?: Dye }>(), roofs: { box: Card['box']; sky: number }[] = [], crowd = new Crowd(), here = new Map<string, boolean>(), danger: Ball[] = [], none: Ball[] = []; let list: Live[] = [];
+    const own = new Map<string, Own & { /** the district whose look has to stand first */ on?: string; wears?: Dye }>(), roofs: { box: Card['box']; sky: number }[] = [], crowd = new Crowd(), here = new Map<string, boolean>(), danger: Ball[] = [], none: Ball[] = []; let list: Live[] = [], /** names are up */ told = false;
     const live = async (p: People, id: string, card?: Card): Promise<void> => {
       const dye = p.work ? (await import('../../crowd/wardrobe')).workDye : null, made = planOf(p, id, { rain: true, phone: onPhone() }), seeds = new Map(made.plan.residents.map((r) => [r.id, r.seed])); if (card && p.sky !== undefined) roofs.push(...(typeof p.sky === 'number' ? [{ box: card.box, sky: p.sky }] : p.sky));
       for (const [k, h] of made.own) own.set(k, { ...h, on: card?.id, ...(dye && !h.wears && { wears: dye(seeds.get(k)!) }) }); crowd.add(made.plan);
@@ -78,8 +79,10 @@ export default {
         }
         for (const g of guestsIn(game.scene)) if (stands(g.on) && away(hero.pos, g.box) < (g.wakes ?? GUESTS)) next.push(...g.now(dt));
         list = next; held.told();
+        // (not over somebody who runs from a fight)
+        const names = next.flatMap((a) => { const name = own.get(a.who.id)?.name; return name && a.far < KNOWN && !(a as Somebody).scared ? [{ id: `name ${a.who.id}`, kind: 'friend' as const, at: a.pos, name, over: a.seat ? SITS + a.seat : a.who.kind === 'child' ? 1.5 : 1.95 }] : []; }); if (names.length || told) o.mmo.named = names; told = names.length > 0;
       },
-      draw(dt) { view.draw(dt); }, end() { list = []; street.turns = null; street.folk = null; street.posts.clear(); held.told(); view.end(); },
+      draw(dt) { view.draw(dt); }, end() { list = []; if (told) o.mmo.named = []; street.turns = null; street.folk = null; street.posts.clear(); held.told(); view.end(); },
     };
   },
 } satisfies Part;

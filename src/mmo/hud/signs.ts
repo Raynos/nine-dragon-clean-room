@@ -40,7 +40,7 @@ export class Signs {
   draw(dt: number, g: Seen, mmo: Mmo, covered: (x: number, low: number, half: number, tall: number) => boolean): void {
     const { hero, camera, fight } = g, far = (m: Mark): number => Math.hypot(m.at.x - hero.pos.x, m.at.y - hero.pos.y, m.at.z - hero.pos.z);
     // (while he fights only who has something to do with it: the rest is in the way of the blows)
-    const now = fight.fighting ? [] : mmo.pins.filter((m) => m.over !== null && !m.done && (ART[m.kind] || WORD[m.kind]) && (m.kind !== 'giver' || m.quest !== 'done') && far(m) < (m.kind === 'door' ? NAMED : FAR)).sort((a, b) => far(a) - far(b)).slice(0, MOST), keep = new Set(now.map((m) => m.id));
+    const now = fight.fighting ? [] : [...mmo.named, ...mmo.pins].filter((m) => m.over !== null && !m.done && (ART[m.kind] || WORD[m.kind] || m.kind === 'friend') && (m.kind !== 'giver' || m.quest !== 'done') && far(m) < (m.kind === 'door' ? NAMED : FAR)).sort((a, b) => far(a) - far(b)).slice(0, MOST), keep = new Set(now.map((m) => m.id));
     for (const [id, s] of this.all) if (!keep.has(id)) { s.el.remove(); this.all.delete(id); }
     const hung: (Hung & { s: Sign })[] = [];
     for (const m of now) {
@@ -50,7 +50,7 @@ export class Signs {
       if ((s.look -= dt) <= 0) { s.look = 0.25; const c = camera.position, dx = m.at.x - c.x, dy = y - c.y, dz = m.at.z - c.z, l = Math.hypot(dx, dy, dz); s.seen = l < 0.6 || !fight.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l - 0.6); }
       const x = (v.x * 0.5 + 0.5) * innerWidth, low = (0.5 - v.y * 0.5) * innerHeight, scale = Math.max(0.6, Math.min(1, 1.12 - d / 60)), name = d < NAMED ? m.name ?? '' : '';
       s.el.classList.toggle('hid', !s.seen); s.el.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${low.toFixed(1)}px) scale(${scale.toFixed(2)})`;
-      if (s.seen) hung.push({ s, x, y: low, scale, name, art: m.kind === 'giver' ? 48 : m.kind === 'mission' ? 42 : 34, had: !!s.name.textContent });
+      if (s.seen) hung.push({ s, x, y: low, scale, name, art: m.kind === 'friend' ? 0 : m.kind === 'giver' ? 48 : m.kind === 'mission' ? 42 : 34, had: !!s.name.textContent });
     }
     mayName(hung).forEach((may, i) => say(hung[i]!.s.name, may ? hung[i]!.name : ''));
   }

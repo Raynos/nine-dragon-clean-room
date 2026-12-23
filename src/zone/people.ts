@@ -21,6 +21,7 @@ interface Somebody {
    *  overlap, or they are there twice. Give each of them the same `dye` */ is?: string; /** how they look and speak; left out: by their place in the list */ voice?: StreetVoiceId; child?: boolean;
   /** only between these hours of the city's day, over midnight too. They come and go where he does not see it */ hours?: readonly [from: number, to: number];
   /** only while that camp is beaten, which comes back after so many seconds. They too come and go where he does not see it */ beaten?: readonly [camp: string, secs: number];
+  /** who they are, shown over them when he is near. It says too that all entries with this name are one person, as `is` does: the same `voice` in all, and hours that do not overlap */ name?: string;
   /** what somebody else would have to sew first */ wears?: readonly string[]; /** they are dry here, or carry something: no umbrella */ dry?: boolean;
   /** a lamp in their left hand, or at their belt if both hands are full. Its light is the district's to make: `lampsOf` says where it hangs */ lamp?: true;
   /** the colours they wear; left out: by their place in the list */ dye?: Dye; /** one of the many: a figure as soon as they are 15 m off */ crowd?: true;
@@ -45,13 +46,13 @@ const handsOf = (d: Does | undefined): Hands => { if (!d || JOBS.has(d)) return 
 const STOOL = 0.42, VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', 'bun', 'skewer'];
 
 /** what the crowd does not know of somebody: their hands at each stop and on the way, and their hours */
-export interface Own { at: readonly Hands[]; way: Hands; hours: Somebody['hours']; beaten?: Somebody['beaten']; lamp?: true; wears?: Dye; crowd?: true }
+export interface Own { at: readonly Hands[]; way: Hands; hours: Somebody['hours']; beaten?: Somebody['beaten']; lamp?: true; wears?: Dye; crowd?: true; name?: string }
 /** `rain`: whoever has a hand free and is not in the dry has an umbrella up, two of three */
 export function planOf(people: People, place: string, o: { rain?: boolean; /** fewer in the crowd */ phone?: boolean } = {}): { plan: TownPlan; own: Map<string, Own> } {
   const residents: Resident[] = [], own = new Map<string, Own>();
   const adds = (p: Somebody, role: Role, i: number, stops: Resident['stops'], walks: Walk[], pace: number, at: readonly Hands[], way: Hands): void => {
-    const id = `${place}/${p.id}`, seed = p.is ? 1 + [...p.is].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, place.length) : 1 + Math.floor(hash2(i, place.length, 71) * 9000) + i * 17, voice = p.voice ?? VOICES[(p.is ? seed : i) % VOICES.length]!; if (own.has(id)) throw new Error(`${id} is there twice`);
-    residents.push({ id, role, voice, kind: p.child ? 'child' : undefined, seed, /* (the old take small steps: faster than this, they slide) */ pace: (voice === 'granny' ? Math.min(pace, 0.64) : pace) * (0.92 + 0.16 * hash2(seed, 5)), stops, walks }); own.set(id, { at, way, hours: p.hours, beaten: p.beaten, lamp: p.lamp, ...(p.dye && { wears: p.dye }), ...(p.crowd && { crowd: p.crowd }) });
+    const id = `${place}/${p.id}`, is = p.is ?? p.name, seed = is ? 1 + [...is].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, place.length) : 1 + Math.floor(hash2(i, place.length, 71) * 9000) + i * 17, voice = p.voice ?? VOICES[(is ? seed : i) % VOICES.length]!; if (own.has(id)) throw new Error(`${id} is there twice`);
+    residents.push({ id, role, voice, kind: p.child ? 'child' : undefined, seed, /* (the old take small steps: faster than this, they slide) */ pace: (voice === 'granny' ? Math.min(pace, 0.64) : pace) * (0.92 + 0.16 * hash2(seed, 5)), stops, walks }); own.set(id, { at, way, hours: p.hours, beaten: p.beaten, lamp: p.lamp, ...(p.name && { name: p.name }), ...(p.dye && { wears: p.dye }), ...(p.crowd && { crowd: p.crowd }) });
   };
   const wet = (p: Somebody, does: Does | undefined, i: number): Hands => (p.lamp && !does ? LAMP : o.rain && !p.dry && !p.child && !does && hash2(i, 13) < 0.67 ? UNDER : handsOf(does));
   const spot = (at: Vec, face: number, does: Does | undefined, seat: number | undefined, kind: Spot['kind']): Spot => ({ ...at, face, kind: seat !== undefined ? 'sit' : kind, ...(seat !== undefined ? { seat } : {}), dry: true, job: jobOf(does) });

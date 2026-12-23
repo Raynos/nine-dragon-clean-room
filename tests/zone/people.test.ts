@@ -80,3 +80,13 @@ test('who carries a lamp has it in the left hand, no umbrella up, and it is told
   const scene = {}, held = new LampsHeld(scene), there = lampsOf(scene); held.holds('here/waits', at(0, 4), 0); held.told(); const p = there.get('here/waits')!; expect(p.x).toBeGreaterThan(0.2); expect(p.z).toBeCloseTo(4);
   held.holds('here/waits', at(0, 4), Math.PI / 2); held.told(); expect(there.get('here/waits'), 'the same point').toBe(p); expect(p.z).toBeLessThan(3.8); held.told(); expect(there.size).toBe(0); held.holds('here/waits', at(1, 4), 0); held.told(); expect(there.size).toBe(1);
 });
+
+test('who has a name looks the same at each of their places, and is never at two of them at once', async () => {
+  const one = { at: { x: 0, y: 0, z: 0 }, facing: 0, voice: 'granny', name: 'Soup seller' } as const, { residents } = planOf({ stands: [{ ...one, id: 'a', hours: [6, 12] }, { id: 'b', at: one.at, facing: 0, voice: 'granny' }, { ...one, id: 'c', hours: [12, 6] }], rounds: [] }, 'x').plan;
+  expect(residents[2]!.seed).toBe(residents[0]!.seed); expect(residents[1]!.seed).not.toBe(residents[0]!.seed);
+  const at = (h: readonly [number, number] | undefined, t: number): boolean => !h || (h[0] <= h[1] ? t >= h[0] && t < h[1] : t >= h[0] || t < h[1]);
+  for (const [path, get] of Object.entries(import.meta.glob<People>('../../src/districts/*/people.ts', { import: 'people' }))) {
+    const p = await get(), all = [...(p?.stands ?? []), ...(p?.rounds ?? [])].filter((x) => x.name);
+    for (const name of new Set(all.map((x) => x.name))) { const his = all.filter((x) => x.name === name); expect(new Set(his.map((x) => x.voice)).size, `${path}: ${name} has one voice`).toBe(1); for (let t = 0; t < 24; t += 0.25) expect(his.filter((x) => at(x.hours, t)).length, `${path}: ${name} at ${t}`).toBeLessThanOrEqual(1); }
+  }
+});

@@ -102,6 +102,7 @@ export class Mmo {
   buff(who: string, buffs: readonly Buff[]): void { if (buffs.length) this.felt.set(who, buffs); else this.felt.delete(who); }
   log(who: string, quests: readonly Quest[]): void { if (quests.length) this.logged.set(who, quests); else this.logged.delete(who); }
   /** everybody's together, for whoever draws them */
+  /** people with a name, while he is near them: it stands over them, and no map shows them (zone/open/people.ts) */ named: readonly Mark[] = [];
   get pins(): readonly Mark[] { return this.pinned.size ? [...this.marks, ...[...this.pinned.values()].flat()] : this.marks; }
   get has(): readonly Buff[] { return this.felt.size ? [...this.buffs, ...[...this.felt.values()].flat()] : this.buffs; }
   get quests(): readonly Quest[] { return [...this.logged.values()].flat(); }
