@@ -18,8 +18,8 @@ export interface Drop { /** where each piece of railing stands; none in a gap */
 
 /** `rails`: where the paving ends, from its left to its right end as seen from the street. `gaps`: their middles (z) and half their width. `more`: railing
  *  that stands somewhere else, and goes into the same two draws */
-export function drop(rails: readonly (readonly [number, number, number, number])[], gaps: readonly (readonly [number, number])[] = [], more: readonly Post[] = []): Drop {
-  const RUNS: readonly Run[] = rails.map(([a, b, c, d]) => ({ at: [a, Y, b], turn: Math.atan2(-(d - b), c - a) * 180 / Math.PI, long: Math.hypot(c - a, d - b) }));
+export function drop(rails: readonly (readonly [number, number, number, number])[], gaps: readonly (readonly [number, number])[] = [], more: readonly Post[] = [], /** the paving's height */ up = Y): Drop {
+  const RUNS: readonly Run[] = rails.map(([a, b, c, d]) => ({ at: [a, up, b], turn: Math.atan2(-(d - b), c - a) * 180 / Math.PI, long: Math.hypot(c - a, d - b) }));
   const PIECES: readonly Post[] = RUNS.flatMap((q) => { const n = Math.max(1, Math.round(q.long / STEP)), wide = q.long / n; return Array.from({ length: n }, (_, i) => ({ at: along(q, wide * (i + .5), -.12), turn: q.turn, wide })); }).filter(({ at }) => !gaps.some(([z, half]) => Math.abs(at[2] - z) < half));
   const ALL: readonly Post[] = [...PIECES.map((q): Post => ({ ...q, at: [q.at[0], q.at[1] + .1, q.at[2]] })), ...more];
   /** the kerb, all along, also in the gaps: there it is the edge he jumps from */
@@ -40,7 +40,7 @@ export function drop(rails: readonly (readonly [number, number, number, number])
       ALL.forEach(({ at }, i) => { if (Math.hypot(at[0] - eye.x, at[1] - eye.y, at[2] - eye.z) < FINE) fine.setMatrixAt(a++, mats[i]!); else flat.setMatrixAt(b++, mats[i]!); });
       fine.count = a; flat.count = b; fine.visible = a > 0; flat.visible = b > 0; fine.instanceMatrix.needsUpdate = flat.instanceMatrix.needsUpdate = true;
     };
-    draw(new THREE.Vector3(RUNS[0]!.at[0], Y, RUNS[0]!.at[2])); return { things: [fine, flat], draw };
+    draw(new THREE.Vector3(RUNS[0]!.at[0], up, RUNS[0]!.at[2])); return { things: [fine, flat], draw };
   }
   return { PIECES, kerb, solids, railing };
 }

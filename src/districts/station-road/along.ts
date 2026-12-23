@@ -2,6 +2,7 @@
 // by that measure: the paving, and the yard lamp. For Station Road (things.ts) and the street to the south of it (../station-road-south).
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { painted, plain, turned } from '../../look/things/make';
+import type { Solid } from '../../core/place';
 
 const RAD = Math.PI / 180;
 export interface Measure { /** a place on the street, and the turn that lets a thing there look across it to the other side, from + to - */ on(along: number, across: number, up?: number): { at: V3; turn: number }; LONG: number }
@@ -19,6 +20,17 @@ const STONE: Paint = { scan: 'paving-slabs', tint: [.62, .6, .6], wet: .8, grime
 /** the paving, from one side of the street (metres across) to the other */
 export function pave(wet: Shape, { on, LONG }: Measure, from: number, to: number): void {
   const N = Math.ceil(LONG / 3); for (let i = 0; i < N; i++) { const [p, q] = [LONG * i / N, LONG * (i + 1) / N], a = on(p, from).at, b = on(q, from).at, c = on(q, to).at, d = on(p, to).at; wet.quad(a, d, c, b, STONE, { normal: [0, 1, 0], uv: [[p, -from], [p, -to], [q, -to], [q, -from]] }); }
+}
+
+const YARD: Paint = { scan: 'concrete-stained', tint: [.62, .6, .57], wet: .9, grime: 1 }, RIM: Paint = { scan: 'paving-granite', tint: [.85, .85, .85], wet: .8, grime: .9 };
+/** the ground beside the street, a hand (HAND, m) higher than the paving: from its granite kerb (metres across) to where it ends. With a floor of its own, for the city's lies lower */
+const HAND = .1;
+export function terrace(wet: Shape, s: Shape, { on, LONG }: Measure, from: number, to: number): Solid[] {
+  const N = Math.ceil(LONG / 4), out: Solid[] = [], wide = Math.max(1, Math.round((to - from) / 7)); for (let i = 0; i < N; i++) {
+    const a = LONG * i / N, b = LONG * (i + 1) / N; for (let k = 0; k < wide; k++) { const m = from + .02 + (to - from) * k / wide, n = from + .02 + (to - from) * (k + 1) / wide, [p, q, r, t] = [on(a, m, HAND).at, on(b, m, HAND).at, on(b, n, HAND).at, on(a, n, HAND).at]; wet.quad(p, t, r, q, YARD, { normal: [0, 1, 0], uv: [[p[0], p[2]], [t[0], t[2]], [r[0], r[2]], [q[0], q[2]]] }); }
+    const { at: [x, y, z], turn } = on((a + b) / 2, (from + to) / 2), t = turn * RAD / 2, far = on(b, to).at, there = on(a, to).at; out.push({ tone: 'floor', x, y: y + HAND - .2, z, hx: Math.max((b - a) / 2, Math.hypot(far[0] - there[0], far[2] - there[2]) / 2) + .4, hy: .2, hz: (to - from) / 2, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) } });
+  }
+  s.sweep([[-.11, -.2], [.11, -.2], [.11, .11], [-.09, .11], [-.11, .09]], Array.from({ length: N + 1 }, (_, i) => on(LONG * i / N, from).at), RIM); return out;
 }
 
 const IRON = painted([.03, .07, .055], { wet: .6 }), SHADE = plain([.03, .1, .07], { wet: .9, grime: .8 }), INNER = plain([.95, .74, .48], { glow: .02 }), BULB = plain([1, .74, .42], { glow: .7 });
