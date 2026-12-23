@@ -21,6 +21,16 @@ export default [
   ['collectors', 130, async (w) => { await well(w); const [p, f] = await spot(w, 'stop'); await w.gang(DEBTS, p, f, { men: 3 }); }],
   ['hook-men', 130, async (w) => { await well(w); const [p, f] = await spot(w, 'quay'); await w.gang(HOOKS, p, f, { men: 3 }); }],
   ['ferryman', 130, async (w) => { await well(w); const [p, f] = await spot(w, 'north'); await w.gang('riverside.ferryman', p, f, { men: 2, most: 90 }); }],
+  ['river', 170, async (w) => {
+    // (he runs off the bank into the river: along the yard, where a chain is all there is, and from the quay. Twice he does nothing and has to get out by himself, else he swims back by keys)
+    const stands = () => w.p.evaluate(() => { const { hero } = window.one.game; return { st: hero.st, y: hero.pos.y, x: hero.pos.x, z: hero.pos.z, hp: Math.round(window.one.game.fight.fighter.hp) }; });
+    for (const [i, [x, z]] of [[-63.4, -69.1], [-64.4, -66.1], [-67.2, -58.1], [-69.7, -50.6], [-71.2, -47.1], [-61.2, -92.2]].entries()) {
+      const to = 1.25, own = i % 3 === 0; await well(w); await w.put([x, 64.1, z], to, 700); const was = await stands(); await w.p.evaluate((f) => { window.one.game.cam.yaw = f + Math.PI; }, to); await w.wait(150);
+      await w.p.keyboard.down('KeyW'); await w.wait(700); await w.key('Space'); await w.wait(900); await w.p.keyboard.up('KeyW'); await w.wait(300); const wet = await stands(); let v = wet, t = 0; if (!own) await w.p.keyboard.down('KeyS');
+      for (; t < 14 && !(v.st === 'move' && v.y > 63.9); t += 0.25) { await w.wait(250); v = await stands(); } if (!own) await w.p.keyboard.up('KeyS');
+      w.check(`from ${x}, ${z} into the river, and ${own ? 'left alone' : 'by keys'} he is out again`, wet.y < 63.8 && v.st === 'move' && v.y > 63.9, `${JSON.stringify(was)} wet ${JSON.stringify(wet)} after ${t.toFixed(1)} s ${JSON.stringify(v)}`);
+    }
+  }],
   ['dice', 110, async (w) => {
     // (he sits down, plays once and gets up; then he sits down again and opens the pause menu first. Both times he has to walk away by himself)
     const table = () => w.p.evaluate(() => document.body.innerText.includes('Get up')), walks = async (how) => { const a = await w.is(); await w.p.keyboard.down('KeyS'); await w.wait(1200); await w.p.keyboard.up('KeyS'); const b = await w.is(); w.check(`${how} he walks away from the table`, Math.hypot(a.x - b.x, a.z - b.z) > 1, `${w.text(a)}, then ${w.text(b)}`); };
