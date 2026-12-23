@@ -30,3 +30,7 @@ test('everybody has room where they stand and walk', () => {
 test('the hoarders stand free, in their box and away from who eats', () => {
   const [camp] = zone.camps; for (const f of camp!.bands.flat()) { expect(f.own, 'its kind').toBeDefined(); expect(solids.some((b) => Math.abs(f.at.x - b.x) < b.hx + 0.35 && Math.abs(f.at.z - b.z) < b.hz + 0.35 && Math.abs(f.at.y + 0.95 - b.y) < b.hy + 0.85)).toBe(false); expect(f.at.x > camp!.box!.min.x && f.at.x < camp!.box!.max.x && f.at.z > camp!.box!.min.z && f.at.z < camp!.box!.max.z).toBe(true); for (const p of people.stands) expect(Math.hypot(p.at.x - f.at.x, p.at.z - f.at.z), p.id).toBeGreaterThan(5); }
 });
+test('nobody stands where he arrives', () => {
+  const { at } = card.spots.stop!, far = (p: { x: number; z: number }): number => Math.hypot(p.x - at.x, p.z - at.z); for (const s of people.stands) expect(far(s.at), s.id).toBeGreaterThan(1.5); for (const g of people.rounds) for (const s of g.stops ?? [{ at: 0 }]) expect(far(g.along[s.at]!), g.id).toBeGreaterThan(1.5);
+});
+test('there is a plate over the slot in the city\'s floor, on the way to the doors', () => { for (const x of [-71, -67.5, -64]) for (const z of [-45, -44.4, -43.8]) expect(solids.some((b) => Math.abs(x - b.x) <= b.hx && Math.abs(z - b.z) <= b.hz && Math.abs(b.y + b.hy - FLOOR) < 0.01), `${x} ${z}`).toBe(true); });
