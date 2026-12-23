@@ -40,7 +40,7 @@ const ends = (option) => async (w) => {
   else { await w.wait(9000); w.say('   ', (await now(w)).text); }
   await goes(w, 'out at the gate, up, and to him', [[-134.6, -65.4], [-134.6, -57.6], ...HOME]); const v = await w.until((q) => q.use === 'Talk', 6); if (v.use === 'Talk') await w.key('KeyE'); await talks(w, 'the last words', (s) => s.done); await w.wait(5000); const q = await now(w); w.check('it is done, and paid', q.done && q.chose === option, short(q)); w.say('   it says:', await w.words(400));
 };
-const week = (option) => async (w) => { await w.again('a week later'); let heard = ''; await goes(w, 'to him', option === 'back' ? [[-128.6, -46.5], ...TO_YARD.slice(1, 4)] : [[-132, -45]], .8); await till(w, () => false, 9, (q) => { if (q.text && !heard.includes(q.text)) heard += ` ${q.text}`; }); w.say('   heard:', heard); w.check('he has something to say', heard.length > 10); };
+const week = (option) => async (w) => { await w.again('a week later'); let heard = ''; await goes(w, 'to him', option === 'back' ? [[-128.6, -46.5], ...TO_YARD.slice(1, 4)] : [[-131, -44.6], [-133.4, -43.4]], .6); await till(w, () => false, 9, (q) => { if (q.text && !heard.includes(q.text)) heard += ` ${q.text}`; }); w.say('   heard:', heard); w.check('he has something to say', heard.length > 10); };
 const ready = async (w) => { await w.p.evaluate((id) => { const v = window.one.visit, s = v.quests.save; if (!s.over.some((q) => q.id === 'm7')) s.over.push({ id: 'm7', how: 'done' }); s.over = s.over.filter((q) => q.id !== id); delete s.on[id]; delete s.chose[`${id}.nurse`]; delete s.past[id]; }, ID); };
 
 export default [
