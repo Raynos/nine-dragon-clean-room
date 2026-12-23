@@ -372,8 +372,38 @@ def fewer(at=None):
     except (OSError, ValueError, KeyError, TypeError): return None
 
 
-def places(some=()):
+def rush(some, at=None):
+    """Do the walks come before the pictures? While three or more runs with "the opening walk" or "ZONE checker:" in their names, or a name of front.txt, wait, and always until the hour in `rush.txt`
+    ({"until": s}): then up to four page runs, and two browsers for the stills instead of four (the lead, 23 December 00:20). It turns back by itself"""
+    names = ['the opening walk', 'ZONE checker:', *front(at)[0]]
+    if sum(1 for o in some if o['state'] == 'waits' and of(o) == 'pages' and not warm(o) and any(name in o['what'] for name in names)) >= 3: return True
+    try:
+        with open(os.path.join(at or folder(), 'rush.txt')) as f: return time.time() < json.load(f)['until']
+    except (OSError, ValueError, KeyError, TypeError): return False
+
+
+def for_stills(at, some):
+    """how many browsers the stills may have, for tools/stills.mjs, which reads it while it is fresh"""
+    path, now = os.path.join(at, 'browsers.txt'), 2 if rush(some, at) else 4
+    try:
+        with open(path) as f: when, was = json.load(f)
+        if was == now and time.time() - when < 4: return
+    except (OSError, ValueError, TypeError): pass
+    with open(f'{path}.{os.getpid()}', 'w') as f: json.dump([time.time(), now], f)
+    os.replace(f'{path}.{os.getpid()}', path)
+
+
+def tight():
+    """is less than 45 % of the memory free, by the Mac itself? Then one page run less (the lead, 23 December 00:20)"""
+    level = os.environ.get('ROOM_LEVEL') or ('ROOM_OTHERS' not in os.environ and re.sub(r'\D', '', look('level'))); return bool(level) and float(level) < 45
+
+
+def places(some=()): return max(1, usual(some) - tight())
+
+
+def usual(some):
     """page runs in at once: PAGES (or what the lead's word allows for a while), and one more while the Mac has little to do (load under ROOM_CALM, 45; the lead, 22 December 17:08), but not beside one whose frame times count"""
+    if rush(some): return min(PAGES, 4)
     few = fewer()
     if few: return min(PAGES, few)
     if any(name in o['what'] for name in front()[1] for o in some): return PAGES
@@ -694,7 +724,7 @@ def take(pid, *how, **more):
 
 
 OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
-RULES = 11                              # one more with every change to who goes in: copies of the repository then hand over to the newest
+RULES = 12                              # one more with every change to who goes in: copies of the repository then hand over to the newest
 
 
 def newest():
@@ -770,7 +800,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
             if one['state'] == 'follows': return one['whom']
             known, mine = mem, not city and lane(some, one)
             gb = min(gb, one['gb'])                                                        # (less() may have changed it)
-            ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); lead = line[0] if line else one
+            ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); lead = line[0] if line else one; for_stills(at, some)
             if left < LEAST: why = f'nobody new gets in: {left:.1f} GB of disk free, under {LEAST}'
             elif held(one) and (word := still(at)): why, mem, mine = f'nobody new goes in for now: {word}', None, False
             elif held(one) and drawing(some): why, mem, mine = "the join draws the city the zone stands on, and until that is done only two page runs at a time and no other strength run go in", None, False

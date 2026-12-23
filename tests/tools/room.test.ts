@@ -15,7 +15,7 @@ afterEach(() => { for (const run of runs) run.kill('SIGKILL'); rmSync(folder, { 
 
 /** a stand-in that says its name once it is in, and then sleeps */
 const start = (name: string, kind: string, gb: number, more = {}, small = false) => {
-  const run = spawn('python3', ['-I', ROOM, 'run', ...(small ? ['--small'] : []), '--gb', String(gb), '--kind', kind, '--what', name, '--', '/bin/sh', '-c', `echo "in ${name}"; exec sleep 150`], { env: env(more) });
+  const run = spawn('python3', ['-I', ROOM, 'run', ...(small ? ['--small'] : []), '--gb', String(gb), '--kind', kind, '--what', name, '--', '/bin/sh', '-c', `echo "in ${name}"; exec sleep 150`], { env: env(more), cwd: folder });   // (in a copy of the repository the place itself would name a helper, and nobody has more than two page runs waiting)
   for (const out of [run.stdout, run.stderr]) out.on('data', (some) => log.push(...String(some).trim().split('\n')));
   runs.push(run); return run;
 };
@@ -245,6 +245,19 @@ it('lets fewer page runs in for as long as the lead\'s note says, and as many as
   const calm = { ROOM_PAGES: '3', ROOM_CALM: '9999' }; writeFileSync(join(folder, 'pages.txt'), JSON.stringify({ most: 1, until: Date.now() / 1000 + 30, why: 'the stills need the memory' }));
   for (const name of ['a', 'b', 'c']) { start(name, 'pages', 1, calm); await wait(.4); }
   expect(await until(() => isIn().length === 1)).toBe(true); await wait(4); expect(isIn().length).toBe(1); writeFileSync(join(folder, 'pages.txt'), JSON.stringify({ most: 1, until: Date.now() / 1000 - 1 })); expect(await until(() => isIn().length > 1)).toBe(true);
+}, 60_000);
+
+it('lets the walks come before the pictures while three of them wait, or until the hour the lead set, and turns back by itself', async () => {
+  const more = { ROOM_PAGES: '4', ROOM_CALM: '0', ROOM_PASS: '1' }, browsers = () => { try { return JSON.parse(readFileSync(join(folder, 'browsers.txt'), 'utf8'))[1]; } catch { return 0; } };
+  writeFileSync(join(folder, 'pages.txt'), JSON.stringify({ most: 1, until: Date.now() / 1000 + 300 }));
+  start('a', 'pages', 1, more); expect(await until(() => isIn().length === 1)).toBe(true); start('b', 'pages', 1, more); expect(await until(() => browsers() === 4)).toBe(true); expect(isIn()).toEqual(['a']);
+  for (const n of [1, 2]) start(`ZONE x, the opening walk, ${n}`, 'pages', 11, more); start('ZONE checker: y', 'pages', 11, more);   // (none of them ever fits)
+  expect(await until(() => browsers() === 2, 40)).toBe(true); expect(await until(() => isIn().includes('b'), 40)).toBe(true); runs[4].kill('SIGKILL'); expect(await until(() => browsers() === 4, 40)).toBe(true);
+  writeFileSync(join(folder, 'rush.txt'), JSON.stringify({ until: Date.now() / 1000 + 60 })); expect(await until(() => browsers() === 2, 40)).toBe(true);
+}, 90_000);
+
+it('lets one page run less in while under 45 % of the memory is free', async () => {
+  const short = { ROOM_PAGES: '2', ROOM_CALM: '0', ROOM_LEVEL: '44' }; start('a', 'pages', 1, short); await wait(.4); start('b', 'pages', 1, short); expect(await until(() => isIn().length === 1)).toBe(true); await wait(5); expect(isIn().length).toBe(1);
 }, 60_000);
 
 it('puts the names the lead has written down before all others, also those put first by hand, and lets no extra page in beside them', async () => {
