@@ -51,6 +51,8 @@ export const TERRACE = { x: 121.63, z: -103.31, turn: 8.28, side: 3.1, from: -.3
 export const onTerrace = (a: number, b: number): readonly [x: number, z: number] => { const t = TERRACE.turn * Math.PI / 180; return [TERRACE.x + Math.cos(t) * a - Math.sin(t) * b, TERRACE.z - Math.sin(t) * a - Math.cos(t) * b]; };
 /** the servants' lane: from the garden wall to the cliff, and its two side walls */
 export const LANE = { x0: 136, x1: 163.2, z0: -140.98, z1: -137.32, high: 3.4 } as const;
+/** The house's own lift in the garden tower, in the southern bay of its lobby: its mouth in the glass, its back wall, its middle, half its width. It goes to the long gallery (gallery.ts) */
+export const LIFT_B = { x: LOBBY.x, back: 140.02, z: -146.4, half: 1, high: 2.5 } as const;
 /** the goods lift at the lane's end: its front, half its width, its height; the car reaches back to the cliff. And the middle of the lane */
 export const LIFT = { x: 161.4, half: 1.05, high: 2.5, z: (LANE.z0 + LANE.z1) / 2 } as const;
 /** Before the lift three of them play dice on a crate by the north wall, their backs to the lane. Along it stand the laundry's carts, and between those and the south

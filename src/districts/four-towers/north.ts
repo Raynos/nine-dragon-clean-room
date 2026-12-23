@@ -21,7 +21,7 @@ const roof = (s: Shape, x: number, z: number, hx: number, hz: number, y: number)
 
 function third(s: Shape): void {
   at(s, C, () => {
-    foot(s, A, COLUMNS, 13); const y = A.sill, high = (C.podium - y) / 3;
+    foot(s, A, COLUMNS, 13, { lamps: 1 }); const y = A.sill, high = (C.podium - y) / 3;
     for (const k of SIDES) face(s, k, 13, y, () => { (k === 2 ? plainWall : windows)(s, 13, 3, high, 9, k + 51); s.box([-13.3, -.35, -.3], [13.3, .3, .3], BRONZE, { bevel: .03 }); s.box([-13.4, C.podium - y - .3, -.4], [13.4, C.podium - y + .9, .3], WALL, { bevel: .04 }); });
     roof(s, A.x, A.z, 13, 13, C.podium + .04);
     for (const [n, [off, top]] of C.slabs.entries()) {
@@ -39,7 +39,7 @@ function third(s: Shape): void {
 }
 function fourth(s: Shape): void {
   at(s, D, () => {
-    foot(s, A, COLUMNS, 13);
+    foot(s, A, COLUMNS, 13, { lamps: 1 });
     // (the two lower bodies are the city's own and stay, since a stair climbs one side of them: ours hang before them)
     for (const [n, [q, y0, y1]] of D.bodies.entries()) { const half = q + .42, floors = Math.round((y1 - y0) / 4.75), high = y1 - y0;
       for (const k of n < 2 ? ([0, 1, 3] as const) : SIDES) face(s, k, half, y0, () => {

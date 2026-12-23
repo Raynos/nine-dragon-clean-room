@@ -1,6 +1,7 @@
 // What the districts do without: the city's water under what they cover, the pieces that are `gone`, and every painted thing they hide. Done to the
 // city's file before it is built, in the game (open.ts) and where the enemies' floors are felt (bake.ts), so that both know the same city.
 import type { Packed } from '../../page/city-file';
+import type { CityPiece } from '../../page/pieces';
 import { drawnOf } from '../../page/drawn';
 import type { Room } from '../../page/rock';
 import type { CityWater } from '../../page/water';
@@ -63,12 +64,28 @@ export function bodiless({ rows, bars }: { rows: readonly Row[]; bars: readonly 
   return out;
 }
 
+/** A room cut out of an upright block that stands square to the city: what is left of it, in up to six pieces. Null: the room does not lie in this one. (A front that the room
+ *  reaches stays open; and what is left of a block of homes has windows only where a storey still fits) */
+export function carve(p: CityPiece, { min, max }: Box): CityPiece[] | null {
+  const q = Math.round(p.yaw / 90), over = q % 2 !== 0; if (Math.abs(p.yaw / 90 - q) > 1e-6 || (p.shape !== 'box' && p.shape !== 'homes') || p.steps || p.ends) return null;
+  const [x, y, z] = p.c, hx = p.size[over ? 2 : 0] / 2, hy = p.size[1] / 2, hz = p.size[over ? 0 : 2] / 2, E = .05, a = [x - hx, y - hy, z - hz], b = [x + hx, y + hy, z + hz], lo = [min.x, min.y, min.z], hi = [max.x, max.y, max.z];
+  if ([0, 1, 2].some((i) => lo[i]! < a[i]! - E || hi[i]! > b[i]! + E)) return null;
+  const c = [0, 1, 2].map((i) => Math.max(lo[i]!, a[i]!)), d = [0, 1, 2].map((i) => Math.min(hi[i]!, b[i]!)), out: CityPiece[] = [], mm = (v: number): number => Math.round(v * 1000) / 1000;
+  const piece = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): void => {
+    const [w, h, l] = [mm(x1 - x0), mm(y1 - y0), mm(z1 - z0)] as [number, number, number]; if (Math.min(w, h, l) < E) return;
+    out.push({ ...p, id: `${p.id}.${out.length}`, c: [mm((x0 + x1) / 2), mm((y0 + y1) / 2), mm((z0 + z1) / 2)], size: over ? [l, h, w] : [w, h, l], shape: Math.min(w, h, l) < 3 ? 'box' : p.shape });
+  };
+  piece(a[0]!, b[0]!, a[1]!, c[1]!, a[2]!, b[2]!); piece(a[0]!, b[0]!, d[1]!, b[1]!, a[2]!, b[2]!); piece(a[0]!, c[0]!, c[1]!, d[1]!, a[2]!, b[2]!); piece(d[0]!, b[0]!, c[1]!, d[1]!, a[2]!, b[2]!);
+  piece(c[0]!, d[0]!, c[1]!, d[1]!, a[2]!, c[2]!); piece(c[0]!, d[0]!, c[1]!, d[1]!, d[2]!, b[2]!); return out;
+}
+
 export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS): void {
   const land = city.land as { water?: CityWater[]; rooms?: Room[] }, cut = cards.flatMap((k) => k.rooms ?? []), gone = cards.flatMap((k) => k.gone ?? []), goes = finder(gone), plain = finder([...gone, ...cards.flatMap((k) => k.unpainted ?? [])]), bare = bodiless(drawn, cards);
   land.water = land.water?.filter(({ c }) => !cards.some((k) => k.covers?.some((b) => inside(point(...c), b))));
   if (cut.length) land.rooms = [...(land.rooms ?? []), ...cut];
   // (a piece takes the room it really has as it is turned: measured by its half diagonal, a long bridge or wall never fitted into the box drawn round it, and stood there unseen)
   if (gone.length) city.pieces = city.pieces.filter(({ c, size, yaw }) => { const q = goes.within(c[0], c[1], c[2]); if (!q) return true; const a = yaw * Math.PI / 180, u = Math.abs(Math.cos(a)), v = Math.abs(Math.sin(a)); return !q.boxes.some((b) => inside({ x: c[0], y: c[1], z: c[2], hx: (size[0] * u + size[2] * v) / 2, hy: size[1] / 2, hz: (size[0] * v + size[2] * u) / 2 }, b)); });
+  for (const b of cards.flatMap((k) => k.carved ?? [])) city.pieces = city.pieces.flatMap((p) => carve(p, b) ?? [p]);
   const off = (x: number, y: number, z: number): boolean => !!plain.within(x, y, z);
   drawn.rows = drawn.rows.filter((r, i) => !bare.rows.has(i) && !off(r[0]!, r[1]!, r[2]!)); drawn.bars = drawn.bars.filter((r, i) => !bare.bars.has(i) && !off((r[0]! + r[3]!) / 2, (r[1]! + r[4]!) / 2, (r[2]! + r[5]!) / 2));
   // (both files say how many they hold, and the city does not open if that is wrong)

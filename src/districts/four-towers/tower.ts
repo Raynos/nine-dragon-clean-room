@@ -5,7 +5,8 @@ import type { Green } from '../../look/green/green';
 import { dice } from '../../look/stand/street';
 import { between, turned } from '../../look/things/make';
 import { hedge } from '../cloud-gardens/plants';
-import { A, B, COLUMN, COLUMNS, COLUMNS_B, LOBBY, OUT, RAFT, Y } from './plan';
+import { gallery } from './gallery';
+import { A, B, COLUMN, COLUMNS, COLUMNS_B, LIFT_B, LOBBY, OUT, RAFT, Y } from './plan';
 import { ALABASTER, BAND, BRONZE, COVE, CRYSTAL, GLASS, GOLD, JADE, PALE, WALL, WARM } from './stone';
 
 /** where a face of a square house stands: 0 west to the road, 1 south, 2 east, 3 north; `out` from the middle. +x runs along it, +z looks out of it */
@@ -14,11 +15,11 @@ type Side = 0 | 1 | 2 | 3; type Mid = { x: number; z: number };
 export function face(s: Shape, side: Side, out: number, y: number, draw: () => void, m: Mid = A): void { const t = TURN[side] * Math.PI / 180; s.at([m.x + Math.sin(t) * out, y, m.z + Math.cos(t) * out], TURN[side], draw); }
 
 /** a wall of windows: `half` its half width, `floors` storeys of `high` m; the glass lies .35 m deep between fins of pale stone */
-export function windows(s: Shape, half: number, floors: number, high: number, bays: number, seed: number, fine = 5): void {
+export function windows(s: Shape, half: number, floors: number, high: number, bays: number, seed: number, fine = 5, /** the first storey it draws: under it something else stands */ from = 0): void {
   const r = dice(seed * 37 + 11), w = 2 * half / bays, top = floors * high;
-  for (let i = 0; i <= bays; i++) { const x = -half + i * w, wide = i % bays ? .13 : .3; s.box([Math.max(-half, x - wide), 0, -.36], [Math.min(half, x + wide), top, .12], WALL, { skip: 'zyY' }); if (i % bays) s.box([x - .02, 0, .12], [x + .02, top, .17], BRONZE, { skip: 'zyY' }); }
-  for (let f = 0; f <= floors; f++) s.box([-half, Math.max(0, f * high - .3), -.36], [half, Math.min(top, f * high + .22), .04], WALL, { skip: 'zxX' });
-  for (let f = 0; f < floors; f++) for (let i = 0; i < bays; i++) {
+  for (let i = 0; i <= bays; i++) { const x = -half + i * w, wide = i % bays ? .13 : .3; s.box([Math.max(-half, x - wide), from * high, -.36], [Math.min(half, x + wide), top, .12], WALL, { skip: 'zyY' }); if (i % bays) s.box([x - .02, from * high, .12], [x + .02, top, .17], BRONZE, { skip: 'zyY' }); }
+  for (let f = from; f <= floors; f++) s.box([-half, Math.max(0, f * high - .3), -.36], [half, Math.min(top, f * high + .22), .04], WALL, { skip: 'zxX' });
+  for (let f = from; f < floors; f++) for (let i = 0; i < bays; i++) {
     // a home is two or three windows wide: what is lit is lit together
     const lit = Math.sin(seed * 7.3 + f * 3.7 + Math.floor((i + f) / 3) * 5.1) > .28, a = -half + i * w + .13, b = a + w - .26, y0 = f * high + .22, y1 = (f + 1) * high - .3, k = between(r, .8, 1.15);
     s.quad([a, y0, -.35], [b, y0, -.35], [b, y1, -.35], [a, y1, -.35], lit ? { scan: 'plain', tint: [k, .64 * k, .36 * k], glow: .02, wet: .8 } : GLASS);
@@ -38,22 +39,36 @@ function chandelier(s: Shape, x: number, y: number, z: number): void {
   s.box([x - .01, y, z - .01], [x + .01, 9.1, z + .01], BRONZE, { skip: 'yY' });
   for (const [q, h] of [[.78, 0], [.58, -.5], [.36, -1]] as const) { s.tube(Array.from({ length: 25 }, (_, i): V3 => [x + Math.cos(i / 24 * 6.2832) * q, y + h, z + Math.sin(i / 24 * 6.2832) * q]), .02, GOLD, 5); for (let i = 0; i < 16; i++) { const t = i / 16 * 6.2832, a = x + Math.cos(t) * q, b = z + Math.sin(t) * q; s.box([a - .016, y + h - .34, b - .016], [a + .016, y + h - .02, b + .016], CRYSTAL, { skip: 'Y' }); } }
 }
+/** The house's lift in one bay of a lobby: a wall of green stone as high as the first rail of bronze, its mouth in a frame of gold, and the car, all pale stone and light. Its two
+ *  leaves move (lift.ts). `a` to `b`: the bay; `mid`: the mouth's middle */
+function liftBay(s: Shape, a: number, b: number, mid: number): void {
+  const w = LIFT_B.half, h = LIFT_B.high, back = LOBBY.x - LIFT_B.back, l = mid - w, r = mid + w;
+  for (const [c, d] of [[a, l - .1], [r + .1, b]] as const) { s.box([c, .012, -.06], [d, 3, .05], JADE, { skip: 'yz', bevel: .01 }); s.box([(c + d) / 2 - .3, .5, .05], [(c + d) / 2 + .3, 2.5, .07], { ...ALABASTER, glow: .03 }, { skip: 'z' }); }
+  s.box([l - .1, h, -.06], [r + .1, 3, .05], JADE, { skip: 'xXz', bevel: .01 }); for (const x of [l - .05, r + .05]) s.box([x - .05, .012, -.2], [x + .05, h, .09], GOLD, { skip: 'y', bevel: .01 }); s.box([l - .1, h, -.2], [r + .1, h + .1, .09], GOLD, { bevel: .01 }); s.box([l, h + .24, .05], [r, h + .28, .06], { ...COVE, glow: .5 }, { skip: 'z' });
+  // the car
+  s.quad([l, 0, back], [r, 0, back], [r, h, back], [l, h, back], WALL); s.quad([l, 0, -.06], [l, 0, back], [l, h, back], [l, h, -.06], WALL); s.quad([r, 0, back], [r, 0, -.06], [r, h, -.06], [r, h, back], WALL); s.quad([l, h, back], [r, h, back], [r, h, -.06], [l, h, -.06], WALL);
+  for (const x of [mid - .62, mid, mid + .62]) s.box([x - .24, .3, back], [x + .24, 2.2, back + .02], x === mid ? { ...ALABASTER, glow: .04 } : JADE, { skip: 'z' }); s.tube([[l + .1, .98, back + .07], [r - .1, .98, back + .07]], .018, GOLD, 8); s.box([mid - .5, h - .03, back / 2 - .3], [mid + .5, h - .005, back / 2 + .3], { ...COVE, glow: .5 }, { skip: 'Y' });
+  s.box([l, h + .1, back], [r, h + .16, -.06], BRONZE, { skip: 'yz' }); s.lamp({ at: [mid, h - .35, back / 2], colour: WARM, power: 30, reach: 6, kind: 'lamp' });
+}
+/** `lift`: in the lobby's southern bay is the way up to the gallery. `lamps`: how many hang under the roof over the door; one is as bright as two */
+export interface Foot { lift?: true; lamps?: 1 | 2 }
 /** the lobby: 1.8 m of it can be seen into, and that is enough. Its back wall is green stone and lit alabaster by turns. `at`: the columns before it; `half` its width */
-function lobby(s: Shape, at: readonly number[], half: number): void {
+function lobby(s: Shape, at: readonly number[], half: number, { lift, lamps = 2 }: Foot): void {
   const deep = LOBBY.x - LOBBY.back + .02, h = 9.4, bays = [0, 1, 2].map((i) => [at[i]! + 1.05, at[i + 1]! - 1.05] as const), mid = (bays[1]![0] + bays[1]![1]) / 2;
   s.quad([-half, .012, 0], [half, .012, 0], [half, .012, deep], [-half, .012, deep], JADE); s.quad([-half, 9.1, deep], [half, 9.1, deep], [half, 9.1, 0], [-half, 9.1, 0], COVE); s.quad([-half, 0, deep], [half, 0, deep], [half, h, deep], [-half, h, deep], WALL);
   bays.forEach(([a, b], n) => {
+    const up = lift && n === 2; if (up) liftBay(s, a, b, (a + b) / 2);
     const w = (b - a) / 6; for (let i = 0; i < 6; i++) { const x = a + i * w, bright = n === 1 ? i === 2 || i === 3 : i === 1 || i === 4; s.box([x + .04, .3, deep], [x + w - .04, 8.6, deep + (bright ? .03 : .06)], bright ? ALABASTER : JADE, { skip: 'zy' }); s.box([x - .02, .3, deep], [x + .02, 8.6, deep + .1], BRONZE, { skip: 'zy' }); }
-    chandelier(s, (a + b) / 2, 6.9, deep / 2); s.lamp({ at: [(a + b) / 2, 5.6, .5], colour: WARM, power: 90, reach: 13, kind: 'room' });
-    if (n !== 1) for (const e of [-1, 1]) vase(s, (a + b) / 2 + e * 1.4, deep * .55, n * 10 + e);
+    if (!up) chandelier(s, (a + b) / 2, 6.9, deep / 2); s.lamp({ at: [(a + b) / 2, 5.6, .5], colour: WARM, power: 90, reach: 13, kind: 'room' });
+    if (n !== 1 && !up) for (const e of [-1, 1]) vase(s, (a + b) / 2 + e * 1.4, deep * .55, n * 10 + e);
     // the front itself: posts and rails of bronze, 9 m of glass so clean that one doesn't see it
-    for (let i = 0; i <= 4; i++) { const x = a + (b - a) * i / 4; if (n === 1 && (i === 2)) { s.box([x - .035, 3.1, -.05], [x + .035, 9.1, .06], BRONZE, { skip: 'yY' }); continue; } s.box([x - .035, 0, -.05], [x + .035, 9.1, .06], BRONZE, { skip: 'yY' }); }
-    for (const y of [3.05, 6.1, 9.02]) s.box([a, y - .05, -.05], [b, y + .05, .07], BRONZE, { skip: 'xX' }); s.box([a, 0, -.05], [b, .22, .08], BRONZE, { skip: 'yxX' });
+    for (let i = 0; i <= 4; i++) { const x = a + (b - a) * i / 4; if (up || (n === 1 && i === 2)) { s.box([x - .035, 3.1, -.05], [x + .035, 9.1, .06], BRONZE, { skip: 'yY' }); continue; } s.box([x - .035, 0, -.05], [x + .035, 9.1, .06], BRONZE, { skip: 'yY' }); }
+    for (const y of [3.05, 6.1, 9.02]) s.box([a, y - .05, -.05], [b, y + .05, .07], BRONZE, { skip: 'xX' }); if (!up) s.box([a, 0, -.05], [b, .22, .08], BRONZE, { skip: 'yxX' });
   });
   // the house's door: two leaves of bronze, each with a long handle, and its roof of bronze with light under it
   for (const e of [-1, 1]) { const m = mid + e * .62; s.box([m - .58, .22, .02], [m + .58, 3, .09], { ...BRONZE, tint: [.3, .2, .1] }, { bevel: .012 }); for (let k = 0; k < 5; k++) s.box([m - .5 + k * .2, .4, .09], [m - .4 + k * .2, 2.84, .11], GOLD, { skip: 'z' }); s.tube([[mid + e * .13, .8, .19], [mid + e * .13, 2.2, .19]], .024, GOLD, 8, true); }
   s.box([mid - 4.6, 4.55, .05], [mid + 4.6, 4.95, 4.3], BRONZE, { bevel: .03, skip: 'z' }); under(s, mid - 4.4, mid + 4.4, .1, 4.1, 4.54, ALABASTER);
-  for (const x of [-2.3, 2.3]) s.lamp({ at: [mid + x, 4.3, 2.6], colour: WARM, power: 46, reach: 9, kind: 'lamp' });
+  for (const x of lamps > 1 ? [-2.3, 2.3] : [0]) s.lamp({ at: [mid + x, 4.3, 2.6], colour: WARM, power: x ? 46 : 86, reach: x ? 9 : 10, kind: 'lamp' });
 }
 /** a face that looks down */
 export const under = (s: Shape, x0: number, x1: number, z0: number, z1: number, y: number, by: typeof PALE): void => s.quad([x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], by);
@@ -100,18 +115,18 @@ export function ballroom(s: Shape, alone = false): void {
   drum(s, A.r + .3, A.ball - .35, A.r + .3, A.ball, COVE); drum(s, g, A.lid, A.r + .9, A.lid + .02, COVE); drum(s, A.r + .9, A.lid + .02, A.r + .9, A.top, GOLD); drum(s, A.r + .9, A.top, 9, A.top + .05, WALL);
 }
 /** what a tower stands on: the lobby and the columns round it */
-export function foot(s: Shape, m: Mid, at: readonly number[], half: number): void {
-  face(s, 0, m.x - LOBBY.x, RAFT, () => lobby(s, at.map((z) => z - m.z), half), m); columns(s, at);
+export function foot(s: Shape, m: Mid, at: readonly number[], half: number, own: Foot = {}): void {
+  face(s, 0, m.x - LOBBY.x, RAFT, () => lobby(s, at.map((z) => z - m.z), half, own), m); columns(s, at);
   // the lobby's other three walls, plain pale stone behind the columns, and the ceiling between it and the edge of the house
   for (const side of [1, 2, 3] as const) face(s, side, side === 2 ? 9 : half - 4, RAFT, () => { const w = side === 2 ? half - 3.8 : 9.2; s.quad([-w, 0, 0], [w, 0, 0], [w, 9.4, 0], [-w, 9.4, 0], WALL); s.box([-w, 0, 0], [w, .5, .05], JADE, { skip: 'zy' }); }, m);
   under(s, m.x - 13, m.x + 13, m.z - half, m.z + half, A.sill - .02, WALL); for (const side of [0, 1, 3] as const) face(s, side, 0, A.sill - .04, () => { const o = side ? half : 13, w = side ? 13 : half; under(s, -w + .6, w - .6, o - .72, o - .6, 0, COVE); }, m);
 }
 /** the garden tower: three houses, each set back from the one below, and a clipped hedge along each step. Its windows stand further apart */
 export function gardenTower(s: Shape, g: Green): void {
-  foot(s, B, COLUMNS_B, 12);
+  foot(s, B, COLUMNS_B, 12, { lift: true, lamps: 1 }); gallery(s);
   for (const [n, [x, deep, wide, y0, y1]] of B.bodies.entries()) {
     const m = { x, z: B.z }, floors = Math.round((y1 - y0) / 4.7);
-    for (const side of [0, 1, 2, 3] as const) face(s, side, side % 2 ? wide : deep, y0, () => { const w = side % 2 ? deep : wide; windows(s, w, floors, (y1 - y0) / floors, Math.round(w / 1.7), side + 20 + n * 5); s.box([-w - .3, -.3, -.3], [w + .3, .3, .3], BRONZE, { bevel: .03 }); s.box([-w - .35, y1 - y0 - .3, -.4], [w + .35, y1 - y0 + .6, .35], WALL, { bevel: .04 }); }, m);
+    for (const side of [0, 1, 2, 3] as const) face(s, side, side % 2 ? wide : deep, y0, () => { const w = side % 2 ? deep : wide; windows(s, w, floors, (y1 - y0) / floors, Math.round(w / 1.7), side + 20 + n * 5, 5, /* (the long gallery's glass) */ !n && !side ? 1 : 0); s.box([-w - .3, -.3, -.3], [w + .3, .3, .3], BRONZE, { bevel: .03 }); s.box([-w - .35, y1 - y0 - .3, -.4], [w + .35, y1 - y0 + .6, .35], WALL, { bevel: .04 }); }, m);
     s.quad([x - deep, y1 + .05, B.z + wide], [x + deep, y1 + .05, B.z + wide], [x + deep, y1 + .05, B.z - wide], [x - deep, y1 + .05, B.z - wide], PALE);
     // (52 and 86 m over the road: leaves as many as those below would cost ten thousand triangles that nobody sees. The upper one is its shape alone)
     if (!n) hedge(g, s, 40, [x - deep + .7, B.z - wide + .6], [x - deep + .7, B.z + wide - .6], y1 + .4, .2, .62); else if (n < 2) s.box([x - deep + .45, y1 + .3, B.z - wide + .6], [x - deep + .95, y1 + 1, B.z + wide - .6], { scan: 'plain', tint: [.03, .055, .02], wet: 0, grime: .4 }, { skip: 'y' });
