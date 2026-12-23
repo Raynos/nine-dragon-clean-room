@@ -5,6 +5,7 @@ import type { Chosen, TalkData } from './data';
 import { Log } from './log';
 import { NOTHING, Talk, type Said, type Spot } from './talk';
 import type { Known } from '../zone/when';
+import { talkBox } from '../game/above-box';
 import type { Voices } from './voice';
 import './talk.css';
 
@@ -51,6 +52,8 @@ export class TalkBox {
     low.append(this.faces.them, this.replies, box, this.faces.hero);
     top.append(this.logButton, this.skipButton);
     this.root.append(low, top);
+    // (the lens keeps the faces above it: game/above-box.ts)
+    if (typeof ResizeObserver !== 'undefined') { const size = new ResizeObserver(() => { if (low.isConnected) talkBox.top = low.getBoundingClientRect().top / innerHeight; }); size.observe(low); size.observe(document.documentElement); this.off.signal.addEventListener('abort', () => { size.disconnect(); talkBox.top = 1; }); }
     for (const b of [this.skipButton, this.logButton]) b.type = 'button';
     home.append(this.root);
     this.talk = new Talk(data, o.known ?? NOTHING, seconds(), {

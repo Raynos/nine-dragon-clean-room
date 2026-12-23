@@ -1,4 +1,5 @@
 // What is played in the fifth mission, beat by beat, but for Foreman Wu's fight and her collar (m5-hall.ts) and nine o'clock (m5-nine.ts).
+import { AboveBox } from '../game/above-box';
 import { abs, dot, normalView, normalize, positionView, pow, smoothstep, uv } from 'three/tsl';
 import * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Playing } from '../../pages/one/types';
@@ -27,7 +28,7 @@ export const turns = (game: Game, to: Vec, dt: number, rate = 5): void => { cons
 
 /** A talk with some of them round him: whoever has the word is in the picture. `cuts`: other pictures, by the id of the line */
 export function round(game: Game, id: string, who: Readonly<Record<string, Standing>>, o: { faces?: string; cuts?: Readonly<Record<string, () => Lens>>; tick?(dt: number, line: string | null): void; over?(): void; side?: number; /** he stands there with his hands empty, and looks at whoever has the word */ calm?: boolean } = {}): Playing {
-  const talk = game.talk(id), quest = `m5/${id}`, first = Object.keys(who)[0], him = () => game.hero.pos; let last = o.faces ?? first, cut: string | null = null; const soft = game.scene.getObjectByName(FACE_LIGHT) as THREE.PointLight | undefined;
+  const above = new AboveBox(), talk = game.talk(id), quest = `m5/${id}`, first = Object.keys(who)[0], him = () => game.hero.pos; let last = o.faces ?? first, cut: string | null = null; const soft = game.scene.getObjectByName(FACE_LIGHT) as THREE.PointLight | undefined;
   for (const [name, s] of Object.entries(who)) { s.speaks = () => says(quest, game.line) === name; s.looks = () => { const w = says(quest, game.line) ?? last; return w === name || !who[w] ? him() : who[w].pos; }; }
   return {
     ...(o.calm && { body: () => { const p = him(), at = (who[last] ?? who[first]).pos, sits = (who[last] ?? who[first]).st.mode === 'sit'; return { pos: { x: p.x, y: p.y - M.bodySkin, z: p.z }, facing: game.hero.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' as const, armed: false, action: null, clip: null, blow: null, lookAt: { x: at.x, y: at.y + (sits ? 0.9 : 1.5), z: at.z } }; } }),
@@ -37,7 +38,7 @@ export function round(game: Game, id: string, who: Readonly<Record<string, Stand
       const other = cut && o.cuts?.[cut]; if (other) { if (soft) soft.intensity = 0; return other(); } const his = says(quest, game.line) === 'tao', p = him(), them = (who[last] ?? who[first]), a = his ? p : them.pos, b = his ? them.pos : p, d = Math.max(0.8, flat(a, b)), x = (b.x - a.x) / d, z = (b.z - a.z) / d, sits = !his && them.st.mode === 'sit', high = (his ? 1.52 : them.body.body.rig.m.H * 0.88) - (sits ? 0.62 : 0), far = Math.min(1.75, d * 0.8), side = (o.side ?? 1) * 0.5;
       // (from the other side than the lens and a little above, so that the face has a light and a dark half)
       if (soft) { soft.position.set(a.x + x * 0.95 - z * side * 1.3, a.y + high + 0.32, a.z + z * 0.95 + x * side * 1.3); soft.intensity = FACE.power; }
-      return shot({ x: a.x + x * far + z * side, y: a.y + high + 0.05, z: a.z + z * far - x * side }, { x: a.x, y: a.y + high - 0.17, z: a.z }, 38);
+      return above.over(1 / 60, shot({ x: a.x + x * far + z * side, y: a.y + high + 0.05, z: a.z + z * far - x * side }, { x: a.x, y: a.y + high - 0.17, z: a.z }, 38), [{ x: a.x, y: a.y + high, z: a.z }]);
     },
   };
 }

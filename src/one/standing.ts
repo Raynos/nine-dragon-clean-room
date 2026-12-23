@@ -1,4 +1,5 @@
 // Somebody with a part in the first mission who does not fight just now: stands, turns, walks a few steps and looks at someone.
+import { Vector3 } from 'three/webgpu';
 import type * as THREE from 'three/webgpu';
 import type { Extra, Lens } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
@@ -13,7 +14,7 @@ import type { HeroState } from '../hero/state';
 import { bears, type Bearing } from './bearing';
 
 export interface Stands { x: number; z: number; y?: number; /** (sin, cos) */ facing: number }
-const TURN = 5, PACE = 1.35;
+const TURN = 5, PACE = 1.35, AT = new Vector3();
 
 /** A picture from here to there. `fov` is for a wide screen; a narrower one opens until the same width is in it, as far as it still looks right */
 export function shot(eye: Vec, at: Vec, fov: number, aspect = 16 / 9): Lens {
@@ -45,6 +46,8 @@ export class Standing implements Extra {
   /** is there already */
   put(x: number, z: number, facing: number): void { this.to = null; this.pos.x = x; this.pos.z = z; this.facing = this.turns = facing; this.st.vel = { x: 0, y: 0, z: 0 }; }
   get walking(): boolean { return !!this.to; }
+  /** how high his eyes are over his feet just now (m), sitting, bent or upright: the crown of the skull, less the forehead. As long as nobody has drawn him: as if he stood */
+  get eyes(): number { const y = this.body.sockets.head.getWorldPosition(AT).y - this.pos.y - 0.115; return y > 0.4 && y < 2.2 ? y : 1.55; }
   tick(dt: number): void {
     const { pos, to, st } = this; let want = this.turns; st.vel.x = st.vel.z = 0;
     if (to) { const dx = to.x - pos.x, dz = to.z - pos.z, d = Math.hypot(dx, dz), s = this.speed * dt; if (d <= s) { pos.x = to.x; pos.z = to.z; this.to = null; } else { pos.x += dx / d * s; pos.z += dz / d * s; st.vel.x = dx / d * this.speed; st.vel.z = dz / d * this.speed; if (d > 0.6) want = Math.atan2(dx, dz); } }

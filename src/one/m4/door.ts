@@ -17,6 +17,7 @@ import { shot } from '../standing';
 import { Cast, atHim, far, pictured, speaks, type Views } from './cast';
 import { Crowd4, type Sits } from './crowd';
 import { Party } from './fights';
+import { AboveBox } from '../../game/above-box';
 import { COATED, COLD_LADY, GUEST, HO, KANG, LATE, MOTHER, PUBLIC, SERGEANT, YUN } from './folk';
 import { DOOR } from './places';
 import { linesOf } from './roofs';
@@ -101,7 +102,7 @@ export const stream: Beat = ({ game, fresh }) => {
 };
 /** beside the mat: both of them, then a face each. He has the lit street behind him, Tao the wall and the coats, Kang the red door */
 const BESIDE = { all: [0.5, 1.55, 4.2, -0.35, 1.2, 0.95, 38], 'm4-late-man': [-0.7, 1.5, 0.75, 0.75, 1.42, 1.35, 32], tao: [0.15, 1.5, 1.9, -1.5, 1.46, 0.8, 32] } as const satisfies Views, AFTER: Views = { all: [0.7, 1.6, 4, -0.3, 1.2, 0.7, 40], 'm4-late-man': [-0.6, 1.5, 1.45, 0.85, 1.42, 1.1, 32], tao: BESIDE.tao, kang: [-1.3, 1.5, 1.4, -0.1, 1.46, 0.1, 32] };
-export const late: Beat = ({ game, fresh }) => { noQueue(game); if (fresh) game.put('beside'); const s = Cast.in(game).put('late', LATE, { x: 0.75, z: 1.35, facing: PI }); s.looks = atHim(game); s.speaks = () => game.line === 'late'; return pictured(game, 'late', linesOf(lateTalk), BESIDE); };
+export const late: Beat = ({ game, fresh }) => { noQueue(game); if (fresh) game.put('beside'); const s = Cast.in(game).put('late', LATE, { x: 0.75, z: 1.35, facing: PI }); s.looks = atHim(game); s.speaks = () => game.line === 'late'; const talk = pictured(game, 'late', linesOf(lateTalk), BESIDE), above = new AboveBox(); return { ...talk, lens: (dt) => { const l = talk.lens!(dt); return l && above.over(dt, l, [{ x: s.pos.x, y: s.pos.y + s.eyes, z: s.pos.z }]); } }; };
 
 /** eight in the rain, one of them comes, and one is stopped */
 export const squad: Beat = ({ game, fresh }) => {

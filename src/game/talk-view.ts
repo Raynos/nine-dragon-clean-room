@@ -5,6 +5,7 @@
 import type { Game, Lens } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import { clearWay } from '../town/clearing';
+import { AboveBox } from './above-box';
 import { between, type Other, type Seen, TalkLens } from './talk-lens';
 
 /** somebody in the talk: their feet, and how high their eyes are over them (m): 1.55 if it is left out, about 1.2 on a chair */
@@ -28,17 +29,21 @@ export function beforeTalk(p: Vec, umbrella = false): boolean {
 }
 
 export class TalkView {
-  readonly talk: TalkLens;
+  readonly talk: TalkLens; private readonly above = new AboveBox(); private pose: unknown = null; private high = 0;
+  private him: InTalk | null = null;
   constructor(private readonly game: Pick<Game, 'hero' | 'cam' | 'camera'>) { this.talk = new TalkLens(game.hero.place.phys); }
   /** once a picture. Null: they stand in each other, and his own lens has it */
   lens(dt: number, { who, speaks = 'who', choices = false, others = [] }: Now): Lens | null {
     const { talk, game: { hero, cam, camera } } = this, h = hero.pos, a = who.pos, foot: Seen = { eye: { ...cam.eye }, look: { ...cam.look }, yaw: cam.yaw, fov: cam.fov, roll: 0 };
-    const now = { id: who, who: { feet: a, eyes: eyes(a, h, who.eyes ?? EYES) }, hero: { feet: h, eyes: eyes(h, a, HIS) }, speaks, choices, brief: false, others: others.filter((o) => Math.hypot(o.x - h.x, o.z - h.z) < REACH) };
+    // (a head that nods is no reason for the picture to nod)
+    const up = who.eyes ?? EYES; this.high = this.him === who ? this.high + (up - this.high) * (1 - Math.exp(-3 * dt)) : up; this.him = who;
+    const now = { id: who, who: { feet: a, eyes: eyes(a, h, this.high) }, hero: { feet: h, eyes: eyes(h, a, HIS) }, speaks, choices, brief: false, others: others.filter((o) => Math.hypot(o.x - h.x, o.z - h.z) < REACH) };
     talk.update(dt, now, foot, camera.aspect); cam.yaw = foot.yaw; if (!talk.pose) { shown = null; return null; }
     shown = { eye: foot.eye, faces: talk.view === 'hero' ? [now.hero.eyes] : talk.view === 'who' ? [now.who.eyes] : [now.who.eyes, now.hero.eyes] };
     // (whoever of the crowd walks between all the same goes out in a fine grain)
     clearWay(foot.eye, talk.view === 'hero' ? now.hero.eyes : now.who.eyes);
-    return { eye: foot.eye, look: foot.look, fov: foot.fov, near: NEAR, hero: !talk.pose.own };
+    const cut = this.pose !== talk.pose; this.pose = talk.pose;
+    return this.above.over(dt, { eye: foot.eye, look: foot.look, fov: foot.fov, near: NEAR, hero: !talk.pose.own }, talk.view === 'hero' ? [now.hero.eyes] : [now.who.eyes], cut && talk.cuts > 0);
   }
   stop(): void { shown = null; clearWay({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }); }
 }
