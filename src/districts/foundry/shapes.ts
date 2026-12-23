@@ -103,11 +103,13 @@ const EDGE = steps(OPEN.from - 3.6, OPEN.to + 1.2, 3.6);
 const GAPS = SHOPS.flatMap((o, i) => SHOPS.slice(i + 1).filter((n) => Math.hypot(n.x - o.x, n.z - o.z) < 9.7).map((n) => { const front = (q: typeof o): [number, number] => { const a = q.turn * Math.PI / 180; return [q.x + Math.sin(a) * (DEEP / 2 - .5), q.z + Math.cos(a) * (DEEP / 2 - .5)]; }, [ax, az] = front(o), [bx, bz] = front(n); return { x: (ax + bx) / 2, z: (az + bz) / 2, turn: (o.turn + n.turn) / 2, half: 1.3, high: Math.min(o.high, n.high) - .3 }; }));
 function gaps(s: Shape): void { for (const g of GAPS) s.at([g.x, FLOOR, g.z], g.turn, () => { s.box([-g.half, 0, -.1], [g.half, g.high, 0], TIN, { skip: 'yxX' }); for (const y of [.9, 2.4]) s.box([-g.half, y, 0], [g.half, y + .09, .06], IRON, { skip: 'z' }); }); }
 
+/** m from the middle to each side: as far as paving is drawn. (With 7 he sank in at four fronts in the west) */
+const WIDE = 8.6;
 /** what of ours one bumps into or stands on: the shops are the city's own */
 export function solidsOf(): Flat[] {
   const { q, half, kerb, high, from, to } = CHANNEL, out: Flat[] = [], at = steps(from, to, 2.8);
   // (The city's decks turn with the street and leave slits between them, wedges up to half a metre wide. What is paved bears him everywhere: a floor of short pieces, level with theirs)
-  const paved = steps(1, PIECE.to + 1, 2); for (let i = 1; i < paved.length; i++) { const m = (paved[i - 1]! + paved[i]!) / 2, e = m > OPEN.from - 1.3 && m < OPEN.to ? OPEN.q + .3 : 7; out.push(flat(m, (e - 7) / 2, 1.35, (e + 7) / 2, -.5, -.03)); }
+  const paved = steps(1, PIECE.to + 1, 2); for (let i = 1; i < paved.length; i++) { const m = (paved[i - 1]! + paved[i]!) / 2, e = m > OPEN.from - 1.3 && m < OPEN.to ? OPEN.q + .3 : WIDE; out.push(flat(m, (e - WIDE) / 2, 1.35, (e + WIDE) / 2, -.5, -.03)); }
   // (the kerbs lie in short pieces, since the street bends)
   for (let i = 1; i < at.length; i++) { const m = (at[i - 1]! + at[i]!) / 2, l = (at[i]! - at[i - 1]!) / 2 + .03; for (const k of [-1, 1]) out.push(flat(m, q + k * (half + kerb / 2), l, kerb / 2, 0, high)); }
   for (const u of PLATES) out.push(flat(u, q, PLATE.half, PLATE.over - .5, PLATE.high - .06, PLATE.high), flat(u, q - PLATE.over + .25, PLATE.half, .25, 0, .2), flat(u, q + PLATE.over - .25, PLATE.half, .25, 0, .2));
