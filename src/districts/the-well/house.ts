@@ -27,6 +27,12 @@ export function jib(s: Shape, x: number, y: number, out: number): void {
   s.box([x - 0.06, y, -0.8], [x + 0.06, y + 0.12, out + 0.12], P.wood); s.tube([[x, y, 0.05], [x, y - 0.75, 0.02]], 0.03, P.iron, 5); s.tube([[x, y - 0.7, 0.03], [x, y - 0.02, out * 0.8]], 0.025, P.iron, 5);
   s.tube([[x - 0.05, y - 0.16, out], [x + 0.05, y - 0.16, out]], 0.14, P.iron, 14, true); s.tube([[x, y, out], [x, y - 0.16, out]], 0.02, P.iron, 5);
 }
+/** Windows in a wall that only the rest of the city sees, from across the gap: a pane each, three of five lit. `x`, `y`: from where to where; stands before the wall, which has no holes */
+export function outlook(s: Shape, [x0, x1]: readonly [number, number], [y0, y1]: readonly [number, number], seed: number): void {
+  const n = Math.max(1, Math.floor((x1 - x0) / 1.65)), cell = (x1 - x0) / n, rooms = Object.values(ROOMS); for (let y = y0, k = 0; y + 1.3 < y1; y += UP, k++) for (let i = 0; i < n; i++) {
+    const r = (q: number): number => hash2(seed + 900 + k * 13 + i, q); if (r(1) < 0.24) continue; const wide = r(2) < 0.3 ? 1.25 : 0.85; s.pane({ at: [x0 + cell * (i + 0.5) - wide / 2 + (r(3) - 0.5) * 0.2, y, 0.02], wide, tall: r(4) < 0.25 ? 0.8 : 1.2, room: rooms[Math.floor(r(5) * 4)]!, lit: r(6) < 0.6 ? 0.55 + r(7) * 0.45 : 0 });
+  }
+}
 export function house(s: Shape, h: House): void {
   const { wide, high, deep, seed, below = 'shut', far = false } = h, r = (k: number): number => hash2(seed + 700, k), w = wide / 2, wall: Paint = h.tint ? { ...WALLS[Math.floor(r(1) * WALLS.length)]!, tint: h.tint } : WALLS[Math.floor(r(1) * WALLS.length)]!;
   const open = below === 'shop' || below === 'serves' || below === 'rope', across = below === 'door' ? 1.05 : openOf(wide), tall = below === 'door' ? 2.2 : 2.75, mid = below === 'door' ? -w + 1.3 : 0, holes: Hole[] = [[mid - across / 2, 0, mid + across / 2, tall]];
@@ -51,8 +57,8 @@ export function house(s: Shape, h: House): void {
   if (open || r(8) < 0.4) s.at([0, 3.18, 0.02], 0, () => awning(s, { wide: across + 0.5, out: far ? 1.4 : 1.15, drop: 0.4, tin: !h.cloth, tint: h.cloth }));
   if (h.word) s.at([w - 0.12, 3.7, 0.3], 0, () => hangSign(s, h.word!, { size: 0.85, colour: r(9) < 0.6 ? WARM : TEAL, power: 9 }));
   // its sides and back, and the roof: a low wall, a tank or a hut of tin, a lamp
-  const side: Paint = { ...P.cast, tint: [0.62, 0.6, 0.56], grime: 0.8 };
-  for (const x of [-w, w]) s.box([x - 0.06, 0, -deep], [x + 0.06, high, -0.02], side, { skip: 'zZ' }); s.box([-w, 0, -deep - 0.1], [w, high, -deep], side);
+  const side: Paint = { scan: 'concrete-stained', tint: [0.6, 0.57, 0.52], grime: 0.8, wet: 0.25 };
+  for (const x of [-w, w]) s.box([x - 0.06, 0, -deep], [x + 0.06, high, -0.02], side, { skip: 'zZ' }); s.box([-w, 0, -deep - 0.1], [w, high, -deep], side); s.at([0, 0, -deep - 0.1], 180, () => outlook(s, [-w + 0.3, w - 0.3], [far ? 1.1 : FLOOR + 0.7, high], seed));
   if (h.under) { pipes(s, { from: 0, to: high, count: 2, radius: 0.05 }); return; }
   s.box([-w - 0.12, high, -deep - 0.15], [w + 0.12, high + 0.14, 0.18], P.cast); for (const x of [-w, w - 0.12]) s.box([x, high + 0.14, -deep], [x + 0.12, high + 0.7, 0], side); s.box([-w, high + 0.14, 0], [w, high + 0.6, 0.12], wall);
   if (r(30) < 0.6) { const x = (r(31) - 0.5) * (wide - 2.6), z = -deep * 0.55; s.tube([[x, high + 0.5, z], [x, high + 1.75, z]], 0.62, { ...P.iron, tint: [0.62, 0.6, 0.58] }, 14, true); for (const q of [-0.4, 0.4]) s.box([x + q - 0.05, high + 0.1, z - 0.5], [x + q + 0.05, high + 0.5, z + 0.5], P.iron); }

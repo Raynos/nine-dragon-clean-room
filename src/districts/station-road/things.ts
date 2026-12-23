@@ -16,7 +16,7 @@ const RAD = Math.PI / 180;
 /** places on the road: metres along it and across, + to the cliff */
 export const { on, LONG } = measure(PLAN.way.map((w) => w.at));
 
-const SLABS: Paint = { scan: 'concrete-stained', tint: [.78, .81, .88], wet: .3, grime: 1 }, KERB: Paint = { scan: 'paving-granite', tint: [.85, .85, .85], wet: .8, grime: .9 };
+const ARM: Paint = { scan: 'plain', tint: [.03, .07, .055], wet: .5 }, SLABS: Paint = { scan: 'concrete-stained', tint: [.78, .81, .88], wet: .3, grime: 1 }, KERB: Paint = { scan: 'paving-granite', tint: [.85, .85, .85], wet: .8, grime: .9 };
 /** the hall's open stair, as the road runs: along it, and across */
 const STAIR = { from: 23.1, to: 36.7, near: 5.28, far: 7.32 } as const;
 /** the paving, from the edge over the drop to the kerb before the cliff */
@@ -36,6 +36,8 @@ export const LAMPS = [6, 19, 33, 46, 60, 74, 88, 102, 114] as const, /** two mor
 /** a yard lamp on a tall iron post at the drop, its enamel shade out over the road */
 export function lamps(s: Shape): void {
   for (const [a, across, more] of [...LAMPS.map((q) => [q, -3.62, 180] as const), ...INNER_LAMPS.map((q) => [q, 4.4, 0] as const)]) { const { at, turn } = on(a, across, across > 0 ? .1 : 0); s.at(at, turn + more, () => yardLamp(s)); }
+  // over the departures, or nobody could read them after dark: a tin shade on two arms
+  const { along, across, turn: own = 0 } = ROAD[0]!, { at, turn } = on(along, across, .1); s.at(at, turn + own, () => { for (const x of [-.7, .7]) s.tube([[x, 2.3, 0], [x, 2.62, .12], [x, 2.6, .52]], .018, ARM, 5); s.box([-.95, 2.55, .44], [.95, 2.59, .66], ARM); s.tube([[-.8, 2.53, .55], [.8, 2.53, .55]], .022, { scan: 'plain', tint: [1, .86, .62], glow: .75, wet: 0 }, 6); s.lamp({ at: [0, 2.42, .8], colour: [1, .84, .6], power: 9, reach: 5, kind: 'lamp' }); });
 }
 
 /** lorries that stand on the verge, their right wheels to the road; `turn` 90 looks south, -90 north */
@@ -60,7 +62,7 @@ export const POSTERS: readonly Put[] = [
 interface Stands<K> { name: K; along: number; across: number; /** degrees more than looking across the road to the drop */ turn?: number; /** nothing solid: one walks over or round it */ soft?: true }
 /** the forecourt is from 44 to 56 m; freight waits by the south end, where lorries load */
 const ROAD: readonly Stands<StationRoadName>[] = [
-  { name: 'departures-board', along: 41.5, across: 4.9, turn: 14 }, { name: 'timetable-pole', along: 45.7, across: 4.5 }, { name: 'drinks-cabinet', along: 49.86, across: 5.2, turn: -26 }, { name: 'scroll-bench', along: 53.92, across: 7.16, turn: -26 }, { name: 'scroll-bench', along: 63.6, across: 7.2 },
+  { name: 'departures-board', along: 41.5, across: 4.9, turn: 194 }, { name: 'timetable-pole', along: 45.7, across: 4.5 }, { name: 'drinks-cabinet', along: 49.86, across: 5.2, turn: -26 }, { name: 'scroll-bench', along: 53.92, across: 7.16, turn: -26 }, { name: 'scroll-bench', along: 63.6, across: 7.2 },
   { name: 'case-stack', along: 55.19, across: 9.06, turn: 12 }, { name: 'dock-truck', along: 56.22, across: 7.8, turn: -35 },
   { name: 'tally-board', along: 21, across: 5.2, turn: -8 }, { name: 'case-stack', along: 17.6, across: 5.2, turn: -6 }, { name: 'case-stack', along: 15.9, across: 5.5, turn: 84 }, { name: 'dock-truck', along: 14.2, across: 4.9, turn: 40 }, { name: 'case-stack', along: 26, across: -3.1, turn: 6 }, { name: 'case-stack', along: 63.6, across: -3.1, turn: -5 }, { name: 'dock-truck', along: 96, across: -3, turn: 95 }, { name: 'tied-parcel', along: 18.9, across: 4.7, turn: 25, soft: true }, { name: 'tied-parcel', along: 19.5, across: 5, turn: -50, soft: true },
 ];

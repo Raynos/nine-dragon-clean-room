@@ -6,7 +6,7 @@ import { ROOMS } from '../../look/parts/panes';
 import { COLD, TEAL, WARM, lantern, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Set4 } from './own';
 import { P, type Paint, type V3 } from '../../look/hall/paints';
-import { house } from './house';
+import { house, outlook } from './house';
 import { block, shade } from './street';
 import { ENDS, LIFT, RAD, RING, on, round, braced } from './where';
 import well from './well.json';
@@ -33,7 +33,7 @@ export function walls(s: Set4): void {
     const r = Math.hypot(x, z), top = y + h / 2, slab = l > 9 && l < 9.4 && w > 13, bridge = r < 45 && Math.abs(h - 1.1) < 0.01 && w === 2.4, low = y < -2, roof = h < 0.2 && w > 8;
     const paint: Paint = roof ? TIN : bridge ? DECK : slab ? { ...P.cast, tint: [0.66, 0.64, 0.6], wet: 0.3 } : { scan: low ? 'concrete-stained' : 'concrete-dark', tint: low ? [0.66, 0.63, 0.57] : [0.78, 0.75, 0.69], grime: 0.85, wet: 0.25 };
     shape.at([x, y, z], deg, () => {
-      if (!arch) { shape.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], paint, h > 1 && r < 40 && y > -4 ? { bevel: 0.03 } : undefined); if (l > 9.8 && h < 2.7 && h > 2.5) rim(s, l, w); return; }
+      if (!arch) { shape.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], paint, h > 1 && r < 40 && y > -4 ? { bevel: 0.03 } : undefined); if (l > 9.8 && h < 2.7 && h > 2.5) rim(s, l, w); /* (the outer walls of the rings below: blank, they were one black drum from every street across) */ if (r > 46 && l > 9.8 && h > 4) shape.at([0, 0, w / 2], 0, () => outlook(shape, [-l / 2 + 0.4, l / 2 - 0.4], [-h / 2 + 1.1, h / 2 - 0.4], Math.round(deg * 3 + y))); return; }
       const [half, tall] = arch as readonly [number, number]; shape.box([-l / 2, -h / 2, -w / 2], [-half, h / 2, w / 2], paint); shape.box([half, -h / 2, -w / 2], [l / 2, h / 2, w / 2], paint); shape.box([-half, -h / 2 + tall, -w / 2], [half, h / 2, w / 2], paint);
     });
     if (l * w > 12 && (h > 2 || top < 8)) s.light.push({ x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, yaw: deg * RAD });
