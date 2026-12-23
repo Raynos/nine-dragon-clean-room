@@ -74,7 +74,7 @@ export class Run implements Tools {
   done(): void {
     const s = this.quests.step(this.quest.id); if (!s || s.id !== this.step) return;
     // (a goal that holds by itself is not told that it is done: what it looks at is made true)
-    if (s.goal.do === 'beat' && typeof s.goal.foes === 'string') this.o.visit.beatCamp(s.goal.foes); else if (s.goal.do === 'look' && typeof s.goal.at === 'string') this.o.visit.looked.add(s.goal.at); else this.quests.did(this.quest.id, s.id); this.o.soon();
+    if (s.goal.do === 'beat' && typeof s.goal.foes === 'string') this.o.visit.beatCamp(s.goal.foes); else if (s.goal.do === 'look' && typeof s.goal.at === 'string') this.o.visit.looked.add(s.goal.at); else if (s.goal.do === 'ride' && typeof s.goal.on === 'string') this.o.visit.rode.add(s.goal.on); else this.quests.did(this.quest.id, s.id); this.o.soon();
   }
   talks(id: string, then?: () => void): boolean {
     const { o, cast, story } = this, who = whom(id); if (this.talking || !o.calm || !who || !cast.has(who)) return false;

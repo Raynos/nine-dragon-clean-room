@@ -134,7 +134,7 @@ export class Open {
   skip(): void { this.now?.p.skip?.(); }
   tick(dt: number): void {
     const { base: { mmo, visit }, now } = this; this.feet(); this.crosses(); visit.city.tick(dt); this.hand(dt);
-    visit.tick({ dt, level: visit.earner.person.level, calm: this.calm, near: (name, r = 2) => { const at = this.known.get(name); return !!at && this.far(at) <= Math.max(r, 1); }, beaten: (x) => visit.won.camps.includes(x), aboard: () => false }); this.each((r) => r.tick?.(dt));
+    visit.tick({ dt, level: visit.earner.person.level, calm: this.calm, near: (name, r = 2) => { const at = this.known.get(name); return !!at && this.far(at) <= Math.max(r, 1); }, beaten: (x) => visit.won.camps.includes(x), aboard: (x) => visit.rode.has(x) }); this.each((r) => r.tick?.(dt));
     if (now) { let is: ReturnType<Playing['tick']>; try { is = now.p.tick(dt); } catch (e) { console.warn('what was played here broke:', e); is = 'lost'; } if (is !== 'on') { this.now = null; this.changed = true; now.p.stop(); now.then?.(is); } }
     if (!this.changed) return; this.changed = false; mmo.marks = [...this.all.flatMap((o) => (/* (two counters of one name, here and next door, are two signs) */ o.of && o.of.id !== this.inner?.id ? o.marks.map((m) => ({ ...m, id: `${o.of!.id}/${m.id}` })) : o.marks)), ...mmo.marks.filter((m) => m.kind === 'loot')]; /* (while something is played: nobody is sent to look for work in the middle of it) */ const on = this.now; mmo.tasks = this.all.flatMap((o) => (on && !on.of && on.by !== o ? [] : o.tasks));
   }

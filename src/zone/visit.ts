@@ -79,6 +79,8 @@ export class Visit {
   readonly counter: Counter;
   /** what he has looked at for a full second, by name */
   readonly looked: Looked;
+  /** the lifts and cars a side story has just carried him with (stories/run.ts, `done`) */
+  readonly rode = new Set<string>();
   /** wheels half wound (play/wheel.ts) */
   readonly wheels: Wheels;
   /** whoever has something to tell the save just before it is written */
