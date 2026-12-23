@@ -20,7 +20,8 @@ const man = ([z, out]: Mid) => (id: string, along: number, back: number): DenFoe
 const camp = (id: string, name: string, [z, out]: Mid, round: number, more: Pick<Camp, 'level' | 'respawn' | 'bands'>): Camp => { const m = by(z, out, Y); return { id, name, mark: m, box: { min: { x: m.x - round, y: Y - 1.5, z: m.z - round }, max: { x: m.x + round, y: Y + 2.5, z: m.z + round } }, ...more }; };
 /** the ferryman's walk along the bank, from the steps of the roofed bridge to the quay's end and back; his man goes behind him. (The guide's twelve metres are not there: 10.7) */
 export const BEAT = [by(-115.3, 9.1, Y), by(-126, 9.1, Y)] as const;
-const ferryman = { ...OWN.spear!, elite: true, name: 'Ferryman', hp: OWN.spear!.hp * 3, dmg: 1.25 };
+/** (measured at level 9, with his man beside him: a fair player wins 10 of 12) */
+const ferryman = { ...OWN.spear!, look: 'ferryman', elite: true, name: 'Ferryman', hp: OWN.spear!.hp * 4.5, dmg: 2 };
 const from = (den: string) => (f: Foe): boolean => f.den === den, at = ([z, out]: Mid) => by(z, out, Y);
 
 export const zone: Ground = {
