@@ -1,5 +1,5 @@
 // Mission 14, Left Arm (missions/m11-m15.md, M14), for the page that plays missions (?m=14). So far the white room: the talk before, Doctor Lin's fight, and the
-// talk by torchlight after it. The counters, the ward, the corridor, the run round the ring and the stool are not built: a line says so, and it goes on.
+// talk by torchlight after it. Before it the ward at night (night.ts) and the corridor with the hound (long.ts). The counters, the run round the ring and the stool are not built: a line says so, and it goes on.
 import type * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Mission, Playing } from '../../../pages/one/types';
 import { expectedTier } from '../../combat/balance';
@@ -10,6 +10,8 @@ import { FoeBody, type HeroBody } from '../../yard/bodies';
 import type { Beat as Listed } from '../run';
 import { shot } from '../standing';
 import { LinFight, type LinEvent } from './lin';
+import { hound, long } from './long';
+import { night, trail, ward } from './night';
 import { cast, LIN_BODY, light, room, torchOf, unbuilt } from './staged';
 import { machine, WHITE, white } from './white';
 
@@ -48,13 +50,13 @@ const lin: Beat = ({ game, fresh, tries }) => {
 };
 
 const M14 = [
-  { id: 'counters', place: 'white', goal: true, step: 'ring' }, { id: 'trail', place: 'white', goal: true, step: 'blood' },
+  { id: 'counters', place: 'white', goal: true, step: 'ring' }, { id: 'trail', place: 'night', goal: true }, { id: 'hound', place: 'long', goal: true, step: 'blood' },
   { id: 'room', place: 'white', goal: false }, { id: 'lin', place: 'white', goal: true, step: 'lin' }, { id: 'light', place: 'white', goal: false },
   { id: 'round', place: 'white', goal: true, step: 'breaker' }, { id: 'stool', place: 'white', goal: true, step: 'hand' }, { id: 'ward', place: 'white', goal: true, step: 'ward' },
 ] as const satisfies readonly Listed[];
 export const mission: Mission = {
-  id: 'm14', beats: M14, places: { white: { build: white } },
-  starts: { counters: unbuilt('The three counters.'), trail: unbuilt('The ward and the trail of blood.'), room, lin, light, round: unbuilt('The way round the ring to the breaker.'), stool: unbuilt('Doctor Lin’s stool.'), ward: unbuilt('The ward, and forty rubber bags.') },
-  scenes: { counters: null, lin: 'lin-fight', light: null }, retry: { lin: 'lin-fight' }, armed: ['lin'], plain: ['counters', 'trail', 'room', 'lin', 'light', 'round', 'stool', 'ward'],
-  async opened(game: Game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); machine(game); cast(game); torchOf(game); },
+  id: 'm14', beats: M14, places: { white: { build: white }, night: { build: night }, long: { build: long } },
+  starts: { counters: unbuilt('The three counters.'), trail, hound, room, lin, light, round: unbuilt('The way round the ring to the breaker.'), stool: unbuilt('Doctor Lin’s stool.'), ward: unbuilt('The ward, and forty rubber bags.') },
+  scenes: { counters: null, trail: 'twelfth', hound: null, room: null, lin: 'lin-fight', light: null }, retry: { lin: 'lin-fight' }, armed: ['hound', 'lin'], plain: ['counters', 'trail', 'hound', 'room', 'lin', 'light', 'round', 'stool', 'ward'],
+  async opened(game: Game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'night') ward(game); else if (game.id === 'white') { machine(game); cast(game); torchOf(game); } },
 };
