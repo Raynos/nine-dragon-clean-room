@@ -382,14 +382,20 @@ def rush(some, at=None):
     except (OSError, ValueError, KeyError, TypeError): return False
 
 
+STARVED = float(os.environ.get('ROOM_STARVED', 180))      # s after which the first page run gets a stills browser's memory, if none is in
+
+
 def for_stills(at, some):
-    """how many browsers the stills may have, for tools/stills.mjs, which reads it while it is fresh"""
-    path, now = os.path.join(at, 'browsers.txt'), 2 if rush(some, at) else 4
+    """how many browsers the stills may have, for tools/stills.mjs, which reads it while it is fresh; and 1 if one is to end at once: no page run is in, and the first has
+    waited over three minutes (the lead, 23 December 00:38: thirty walks waited and none was in)"""
+    walks = [o for o in some if of(o) == 'pages' and not warm(o)]
+    starve = not any(o['state'] == 'in' for o in walks) and any(o['state'] == 'waits' and time.time() - o.get('began', o['came']) > STARVED for o in walks)
+    path, now = os.path.join(at, 'browsers.txt'), [1 if starve else 2 if rush(some, at) else 4, int(starve)]
     try:
-        with open(path) as f: when, was = json.load(f)
+        with open(path) as f: when, *was = json.load(f)
         if was == now and time.time() - when < 4: return
     except (OSError, ValueError, TypeError): pass
-    with open(f'{path}.{os.getpid()}', 'w') as f: json.dump([time.time(), now], f)
+    with open(f'{path}.{os.getpid()}', 'w') as f: json.dump([time.time(), *now], f)
     os.replace(f'{path}.{os.getpid()}', path)
 
 
@@ -749,7 +755,7 @@ def take(pid, *how, **more):
 
 
 OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
-RULES = 13                              # one more with every change to who goes in: copies of the repository then hand over to the newest
+RULES = 14                              # one more with every change to who goes in: copies of the repository then hand over to the newest
 
 
 def newest():

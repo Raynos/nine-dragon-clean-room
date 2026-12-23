@@ -263,6 +263,12 @@ it('keeps less memory free for as long as the lead\'s note says, and more again 
   start('c', 'types', 1.5, { ...more, ROOM_SWAP: '1.2', ROOM_PASS: '1' }); expect(await until(() => isIn().includes('c'))).toBe(true); expect(isIn()).not.toContain('b');
 }, 90_000);
 
+it('asks the stills for a browser at once when no page run is in and the first has waited long', async () => {
+  const more = { ROOM_STARVED: '6', ROOM_PASS: '1' }, says = () => { try { return JSON.parse(readFileSync(join(folder, 'browsers.txt'), 'utf8')).slice(1); } catch { return []; } };
+  start('a', 'pages', 11, more); expect(await until(() => says()[0] === 4)).toBe(true); expect(says()).toEqual([4, 0]); expect(await until(() => says()[1] === 1)).toBe(true); expect(says()).toEqual([1, 1]);
+  start('b', 'pages', 1, more); expect(await until(() => isIn().includes('b'))).toBe(true); expect(await until(() => says()[1] === 0)).toBe(true); expect(says()).toEqual([4, 0]);
+}, 90_000);
+
 it('lets one page run less in while under 45 % of the memory is free', async () => {
   const short = { ROOM_PAGES: '2', ROOM_CALM: '0', ROOM_LEVEL: '44' }; start('a', 'pages', 1, short); await wait(.4); start('b', 'pages', 1, short); expect(await until(() => isIn().length === 1)).toBe(true); await wait(5); expect(isIn().length).toBe(1);
 }, 60_000);
