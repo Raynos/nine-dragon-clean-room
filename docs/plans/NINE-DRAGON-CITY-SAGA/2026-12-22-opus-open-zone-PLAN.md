@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-23, 01:36. This is the plan being built. It replaces the
+> **State:** open, 2026-12-23, 04:15. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -28,10 +28,10 @@ public game's own address. Nothing else counts as delivered.
 |                            | on foot, every gang has a floor. A cold opening |
 |                            | in the square takes about 10 s (it was 12 to    |
 |                            | 17), the first journey 6.6 s (9.5); goal under  |
-|                            | 10 each time, then 7. It holds far too much     |
+|                            | 10 each time, then 7. It held far too much      |
 |                            | memory: 5.7 GB in the square, more after each   |
-|                            | journey, before tonight's four mends; a new     |
-|                            | count is owed                                   |
+|                            | journey. After tonight's mends 4.0 GB, and 5.3  |
+|                            | the second time; goal 2.5                       |
 | Districts open             | 20 of 24: Dragon Gate Square, West Market with  |
 |                            | Porters' Row, Red Door (as it was, and as ruins |
 |                            | after mission 6), Kitchen Line, Station Road,   |
@@ -41,13 +41,13 @@ public game's own address. Nothing else counts as delivered.
 |                            | Town, Black Streets, The Four Towers, Goodnight |
 |                            | Bridge, Coffin Row, Riverside. First Station is |
 |                            | finished and waits for mission 12, whose secret |
-|                            | it holds                                        |
-| Main quest                 | Missions 1 to 6 live. The checker has played 6  |
-|                            | to its end screen by real keys; a few scenes in |
-|                            | its middle, and fresh passes of 1, 3, 4 and 5,  |
-|                            | are still to be seen. 7 has its last walks, 8   |
-|                            | waits for them and the owner, 9 to 15 go        |
-|                            | through by script or nearly, all shut           |
+|                            | it holds. Only the square and West Market have  |
+|                            | the whole "open" list; the others opened early  |
+|                            | and lack ways on foot, gangs, shops or finds    |
+| Main quest                 | Missions 1 to 6 live; 1, 2 and 6 played whole   |
+|                            | by the checker, 3 to 5 still to come. 7 has its |
+|                            | last walks, 8 waits for it and the owner, 8, 9  |
+|                            | and 15 go through by real keys, all shut        |
 | Missions begun in a street | 3, 4, 5 and 6 begin in the stair street. After  |
 |                            | 6 the way out of the fallen street works by     |
 |                            | real keys                                       |
@@ -176,15 +176,17 @@ stranger's hour in each district, a review by someone who didn't build it, then 
 
 ## The world and what is in it
 
-State is Open, Built, Waits or Done. Built means it is there but not yet proven live.
+State is Open, Built, Live, Waits or Done. Built means it is there but not yet proven live.
+Live, for a district, means it is open and was played on the public game by someone who
+didn't build it, but lacks something from the ["open" list](#when-a-district-is-open).
 
 | Row  | Work                                        | Needs     | State  |
 |------|---------------------------------------------|-----------|--------|
-| O1   | Free street with camps, elite, contracts    | –         | Built  |
+| O1   | Free street with camps, elite, contracts    | –         | Done   |
 | O2   | "Enter the city" from the title             | O1        | Done   |
-| O3   | Parts found by folder, so all can build     | O1        | Built  |
+| O3   | Parts found by folder, so all can build     | O1        | Done   |
 | O4   | The real city as ground in the game         | O3        | Built  |
-| O5   | Streets, camps and people load as he goes   | O4        | Open   |
+| O5   | Streets, camps and people load as he goes   | O4        | Built  |
 | O6   | Travel stops and a map with every place     | O4        | Done   |
 | O7   | Mobs: 98 camps, 55 patrols, elites, 14 rares| O3        | Open   |
 | O8   | Side stories: 30, from talk to pay          | O3        | Open   |
@@ -192,8 +194,8 @@ State is Open, Built, Waits or Done. Built means it is there but not yet proven 
 | O10  | Activities: races, tables, games, arenas    | O3        | Open   |
 | O11  | Finds, viewpoints, hidden climbs, rooms     | O3        | Open   |
 | O12  | People who live by the hour, and crowds     | O3        | Open   |
-| O13  | Screen: signs, quest log, shop, place names | –         | Open   |
-| O14  | Talk lens that works anywhere in a street   | O3        | Open   |
+| O13  | Screen: signs, quest log, shop, place names | –         | Built  |
+| O14  | Talk lens that works anywhere in a street   | O3        | Built  |
 | O15  | Events that change a street                 | O5, O8    | Open   |
 | O16  | Three dungeons                              | O5, O7    | Open   |
 | O17  | After level 20: rematches, hard camps       | D1        | Waits  |
@@ -207,28 +209,28 @@ Boss names are the locked story's. Art names in the
 |------|-------------------------------------|--------|-----------|--------|
 | D1   | Dragon Gate Square, home, no boss   | 1–3    | O4        | Done   |
 | D2   | West Market (Luk)                   | 1–3    | O4        | Done   |
-| D3   | Kitchen Line (Rail King)            | 1–3    | O4        | Done   |
-| D4   | Red Door (Kang)                     | 1–3    | O1        | Done   |
-| D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Done   |
-| D6   | Hum Street (Foreman Wu)             | 4–6    | D1, D4    | Done   |
-| D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Done   |
+| D3   | Kitchen Line (Rail King)            | 1–3    | O4        | Live   |
+| D4   | Red Door (Kang)                     | 1–3    | O1        | Live   |
+| D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Live   |
+| D6   | Hum Street (Foreman Wu)             | 4–6    | D1, D4    | Live   |
+| D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Live   |
 | D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Built  |
-| D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Done   |
+| D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Live   |
 | D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Built  |
 | D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Open   |
-| D12  | Black Streets (Fok)                 | 10–12  | D8–D10    | Done   |
+| D12  | Black Streets (Fok)                 | 10–12  | D8–D10    | Live   |
 | D13  | First Station (Captain Yip)         | 10–12  | D8–D10    | Built  |
-| D14  | Night Market (Pui's fire watch)     | 19–20  | O4        | Done   |
+| D14  | Night Market (Pui's fire watch)     | 19–20  | O4        | Live   |
 | D15  | White Wards (Doctor Lin)            | 13–15  | D1, D4    | Open   |
-| D16  | Hanging Village (Old Sze)           | 13–15  | D1, D4    | Done   |
-| D17  | Sparrow Town (Szeto)                | 13–15  | D8–D10    | Done   |
-| D18  | Kite Roofs (Siu)                    | 16–18  | D5–D7     | Done   |
-| D19  | The Four Towers (Yeung)             | 16–18  | D5–D7     | Done   |
-| D20  | Cloud Gardens (General Mok)         | 16–18  | D5–D7     | Done   |
+| D16  | Hanging Village (Old Sze)           | 13–15  | D1, D4    | Live   |
+| D17  | Sparrow Town (Szeto)                | 13–15  | D8–D10    | Live   |
+| D18  | Kite Roofs (Siu)                    | 16–18  | D5–D7     | Live   |
+| D19  | The Four Towers (Yeung)             | 16–18  | D5–D7     | Live   |
+| D20  | Cloud Gardens (General Mok)         | 16–18  | D5–D7     | Live   |
 | D21  | The New Tower (Mak)                 | 16–18  | D1, D4    | Open   |
-| D22  | Goodnight Bridge (Tsui)             | 19–20  | D8–D10    | Done   |
-| D23  | Engine Row (Fung)                   | 19–20  | D8–D10    | Done   |
-| D24  | Station Road (Tsang)                | 1–3    | O4        | Done   |
+| D22  | Goodnight Bridge (Tsui)             | 19–20  | D8–D10    | Live   |
+| D23  | Engine Row (Fung)                   | 19–20  | D8–D10    | Live   |
+| D24  | Station Road (Tsang)                | 1–3    | O4        | Live   |
 
 The needs keep the waves apart. A helper with free hands may prepare the next wave: its
 card, its art and its places on the city's own floors.
@@ -272,13 +274,13 @@ game's own form already, in `src/look/catalogue/`.
 
 | Row  | Work                                        | Needs     | State  |
 |------|---------------------------------------------|-----------|--------|
-| A1   | Bring in the art for wave 1, set by set     | –         | Open   |
-| A2   | Bring in the art for waves 2 to 4           | A1        | Waits  |
+| A1   | Bring in the art for wave 1, set by set     | –         | Built  |
+| A2   | Bring in the art for waves 2 to 4           | A1        | Open   |
 | A3   | Far city: towers and houses for every view  | –         | Open   |
 | A4   | Enemy bodies, armour and motion, all kinds  | –         | Open   |
 | A5   | Heads for everyone who speaks               | –         | Open   |
 | A6   | Light: faces readable, day, evening, night  | –         | Open   |
-| A7   | Sound and music for each district           | D1        | Waits  |
+| A7   | Sound and music for each district           | D1        | Open   |
 
 - Their maker calls every thing a prototype. Look at it in the game's light before using it,
   and read its notes for what it was made from. No clear source, no use.
