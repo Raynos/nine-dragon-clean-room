@@ -16,7 +16,7 @@ import { M } from '../../src/metrics';
 import { mission } from '../../src/one/m7';
 import { M7 } from '../../src/one/m7/beats';
 import { heapIn } from '../../src/one/m7/inside';
-import { car, PLANK, STOPS } from '../../src/one/m7/lift';
+import { car, PASSING, PLANK, STOPS } from '../../src/one/m7/lift';
 import { rideIn, STAND } from '../../src/one/m7/ride';
 import { NOD, slabs } from '../../src/one/m7/slabs';
 import { Run } from '../../src/one/run';
@@ -68,4 +68,15 @@ it('goes from the plank onto the roof, counts the forty, holds the two with the 
   }
   if (process.env.SAY) process.stdout.write(`RIDE aboard ${on.toFixed(1)} s, counted ${got}, ${ride.up.length} came, over at ${t.toFixed(1)} s, car at ${car.up.toFixed(1)}, hp ${(fight.fighter.hp / fight.fighter.maxHp).toFixed(2)}, lowest ${least.toFixed(1)}\n`);
   expect(state).toBe('done'); expect(on).toBeGreaterThan(0); expect(got).toBeGreaterThan(20); expect(ride.up.length).toBe(2); expect(car.up).toBeCloseTo(STOPS[1], 0);
+});
+
+it.each([true, false])('holds the drone and the third hook man between the second bridge and the third, behind a shut gate, whether he can throw or not (%s)', { timeout: 60_000 }, async (throws) => {
+  const g = await open('lift'), { hero, fight } = g, p = await (mission.starts.drone as Beat)({ game: g, fresh: true, tries: 0 } as unknown as Cue), ride = rideIn(g as unknown as Game)!, bot = new Bot(fight, ORDINARY, 11, { ranged: throws, hook: throws, heavy: true }); let t = 0, state = 'on', least = 9; const came = new Set<string>();
+  expect(car.up).toBeCloseTo(STOPS[1], 1); const wall = PASSING.filter((b) => b.y - b.hy < STOPS[1] && b.y + b.hy > STOPS[1] + 2 && b.hz < 0.2); expect(wall.length, 'a gate as wide as the bridge').toBe(1); expect(wall[0]!.hx).toBeGreaterThanOrEqual(4);
+  for (; t < 150 && state === 'on'; t += M.tick) {
+    bot.think(); fight.tick(bot.hand, bot.look); for (const e of [...g.extras] as { tick?(dt: number): void }[]) e.tick?.(M.tick); state = p.tick(M.tick); least = Math.min(least, hero.pos.y); for (const f of ride.up) came.add(f.kind.id as string);
+    if (hero.pos.y < -8) hero.teleport({ x: 2.4, y: 0.05, z: 1 });
+  }
+  if (process.env.SAY) process.stdout.write(`RIDE 2: ${[...came].join(' and ')}, over at ${t.toFixed(1)} s, marked ${ride.roof.marked}, car at ${car.up.toFixed(1)}, hp ${(fight.fighter.hp / fight.fighter.maxHp).toFixed(2)}, lowest ${least.toFixed(1)}\n`);
+  expect(state).toBe('done'); expect([...came].sort()).toEqual(['hookman', 'watcher']); expect(car.up).toBeCloseTo(STOPS[2], 0);
 });

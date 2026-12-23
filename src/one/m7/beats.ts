@@ -18,6 +18,8 @@ export const M7 = [
   { id: 'good-news', place: 'gap', step: 'fei', goal: true, after: goodNews.skip, loads: 'lift' },
   /** over from the plank onto the company's lift, the forty under the glass, and the first two who find him there */
   { id: 'faces', place: 'lift', step: 'faces', goal: true },
+  /** the drone at the second bridge. (No words of the story stand for it: its own line does) */
+  { id: 'drone', place: 'lift', goal: false },
   { id: 'forty', place: 'gap', step: 'forty', goal: true, after: forty.skip },
   { id: 'glide', place: 'gap', step: 'glide', goal: true },
   { id: 'frame', place: 'gap', step: 'knock', goal: true, after: frame.skip },
