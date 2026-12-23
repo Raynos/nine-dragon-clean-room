@@ -13,13 +13,13 @@ const WALLS: readonly Paint[] = [P.teal, P.plaster, P.cast, P.brick, { ...P.teal
 /** what the shops say: noodles, tea, ice, wine, medicine, pawn */
 const WORDS = ['麵', '茶', '冰', '酒', '藥', '押'] as const;
 
-/** one home from the gallery's floor to its top: a shop or a shutter below, windows over it */
-export function home(s: Set4, deg: number, high: number, seed: number): void {
+/** One home from the gallery's floor to its top: a shop or a shutter below, windows over it. `stand`: metres of real floor behind its counter, for whoever serves there */
+export function home(s: Set4, deg: number, high: number, seed: number, stand?: number): void {
   const { shape } = s, r = (k: number): number => hash2(seed + 300, k), w = WIDE / 2 - 0.06, wall = WALLS[Math.floor(r(1) * WALLS.length)]!, open = seed >= HOMES.length || isOpen(seed), holes: Hole[] = [[-1.55, 0, 1.55, 2.75]], rooms = Object.values(ROOMS);
   const storeys = Math.max(0, Math.floor((high - FLOOR) / UP)); for (let k = 0; k < storeys; k++) { const y = FLOOR + k * UP + 0.75; if (r(k * 9 + 10) < 0.75) holes.push([-1.6, y, -0.2, y + 1.5]); if (r(k * 9 + 11) < 0.75) holes.push([0.35, y, 1.55, y + 1.5]); }
-  wallWith(shape, [-w, 0, w, high], holes, wall, 0.3);
+  wallWith(shape, [-w, 0, w, high], holes, wall, stand ? stand + 0.52 : 0.3);
   shape.at([0, 0, 0], 0, () => {
-    if (open) shop(shape, { wide: 3.1, high: 2.75, room: [ROOMS.noodleShop, ROOMS.goods, ROOMS.herbs, ROOMS.repairs][Math.floor(r(3) * 4)]!, lit: 0.8, tube: r(4) < 0.4 ? TEAL : undefined, stools: r(5) < 0.4 ? 3 : 0 }); else shutFront(shape, { wide: 3.1, high: 2.75, tint: r(6) < 0.5 ? [0.42, 0.56, 0.54] : [0.6, 0.5, 0.42] });
+    if (open) shop(shape, { wide: 3.1, high: 2.75, room: [ROOMS.noodleShop, ROOMS.goods, ROOMS.herbs, ROOMS.repairs][Math.floor(r(3) * 4)]!, lit: 0.8, tube: r(4) < 0.4 ? TEAL : undefined, stools: r(5) < 0.4 ? 3 : 0, stand }); else shutFront(shape, { wide: 3.1, high: 2.75, tint: r(6) < 0.5 ? [0.42, 0.56, 0.54] : [0.6, 0.5, 0.42] });
     if (open || r(7) < 0.3) shape.at([0, 3.25, 0.02], 0, () => awning(shape, { wide: 3.7, out: 1.2, drop: 0.4, tin: r(8) < 0.5, tint: r(8) < 0.5 ? undefined : [0.16, 0.36, 0.36] }));
   });
   for (const [i, [x0, y0, x1, y1]] of holes.slice(1).entries()) window(shape, { at: [x0, y0], wide: x1 - x0, tall: y1 - y0, lit: r(i + 40) < 0.45 ? 0.5 + r(i + 50) * 0.5 : 0, room: rooms[Math.floor(r(i + 60) * 4)]!, cage: r(i + 70) < 0.25, cool: r(i + 80) < 0.3 });
@@ -44,7 +44,10 @@ function bays(s: Set4): void {
     const [x, z] = round(deg, r); shape.at([x, y, z], deg + 180, () => { shape.box([side * 1.9 - 0.16, 2.9, -0.16], [side * 1.9 + 0.16, 2.96, 0.16], P.black); shape.box([side * 1.9 - 0.07, 2.76, -0.07], [side * 1.9 + 0.07, 2.9, 0.07], { scan: 'plain', tint: colour, glow: 0.7 }, { bevel: 0.03 }); shape.tube([[side * 1.9, 2.96, 0], [side * 2.7, 3.2, 0]], 0.02, P.iron); shape.lamp({ at: [side * 1.9, 2.66, 0], colour, power: 9, reach: 8, kind: 'lamp' }); });
   };
   for (const [i, deg] of YARDS.entries()) {
-    const [x, z] = round(deg, 41.3); shape.at([x, y, z], deg + 180, () => home(s, deg, 13.2, 40 + i)); lamp(deg, 37.5, i ? 1 : -1, WARM); lamp(deg, 33, i ? -1 : 1, i ? TEAL : WARM); net(s, deg - RING.bay / 2, y + 5.2, 60 + i);
+    // (The city's own wall stands at 41.4 m. The noodle cook and the trader have room before it, so their fronts are further in, with a counter and piers of their own to run against)
+    const served = i < 2, [x, z] = round(deg, served ? 40 : 41.3), half = (deg * Math.PI) / 360, rot = { x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) }; shape.at([x, y, z], deg + 180, () => home(s, deg, 13.2, 40 + i, served ? 0.7 : undefined));
+    if (served) for (const [u, wide, high] of [[0, 1.55, 0.49], [-1.85, 0.3, 2], [1.85, 0.3, 2]] as const) { const [px, pz] = round(deg, 40.2), a = (deg * Math.PI) / 180; s.solids.push({ x: px + Math.cos(a) * u, y: y + high, z: pz - Math.sin(a) * u, hx: wide, hy: high, hz: 0.28, rot, tone: 'wall' }); }
+    lamp(deg, 37.5, i ? 1 : -1, WARM); lamp(deg, 33, i ? -1 : 1, i ? TEAL : WARM); net(s, deg - RING.bay / 2, y + 5.2, 60 + i);
   }
   lamp(THROUGH, 33.5, 1, WARM); lamp(THROUGH, 39.5, -1, COLD);
   const [x, z] = round(THROUGH, 41.5); shape.at([x, y, z], THROUGH + 180, () => { shape.at([0, 3.7, 0.16], 0, () => neonSign(shape, '茶', { size: 0.9, colour: TEAL, power: 10 })); for (const side of [-1, 1]) shape.at([side * 2.5, 0, 0.05], 0, () => pipes(shape, { from: 0, to: 9, count: 3, radius: 0.05 })); });

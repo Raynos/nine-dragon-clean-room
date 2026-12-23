@@ -3,13 +3,13 @@
 // solid, and nothing hangs lower than 14 m over the hall or in the way of the four stairs (18 to 24 m from the middle there).
 import { hash2 } from '../../core/rng';
 import { ROOMS } from '../../look/parts/panes';
-import { COLD, TEAL, WARM, lantern, wallWith, window, type Hole } from '../../look/parts/parts';
+import { COLD, TEAL, WARM, balcony, cooler, lantern, pipes, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Set4 } from '../../one/m4/build';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
 
 /** `y` over the hall's floor, `deg` the way it runs, `off` how far it passes the middle, `shed` where along it one stands (m from its own middle) */
 interface Beam { y: number; deg: number; off: number; shed?: number }
-const BEAMS: readonly Beam[] = [{ y: 17, deg: 24, off: 9, shed: 5 }, { y: 24, deg: 118, off: -11, shed: -4 }, { y: 31, deg: 70, off: 7 }, { y: 44, deg: 152, off: 12, shed: 3 }, { y: 49, deg: 40, off: -8, shed: -6 }, { y: 53, deg: 96, off: 4 }];
+const BEAMS: readonly Beam[] = [{ y: 17, deg: 24, off: 9, shed: 5 }, { y: 24, deg: 118, off: -11, shed: 9 }, { y: 31, deg: 70, off: 7 }, { y: 44, deg: 152, off: 12, shed: 3 }, { y: 49, deg: 40, off: -8, shed: -6 }, { y: 53, deg: 96, off: 4 }];
 const REACH = 24.2, TIN: Paint = { ...P.roof, tint: [0.5, 0.42, 0.38] };
 
 /** a shed of tin and boards hung under and over its beam, somebody at home or not */
@@ -40,8 +40,46 @@ function main(s: Set4, n: number): void {
     if (houses.includes(i)) shape.at([x, y - wide - 3.1, z], i * 50 + n * 30, () => shed(s, i * 2 + n + 1));
   }
 }
+/** The long house: somebody built between the walls because there was no floor left. Three parts, each a little askew to the one before it, over the middle and
+ *  from side to side, on steel ropes from ring 1's rim. It stays within 20 m of the middle: the stairs begin at 21. `along`: m from its own middle */
+const HOUSE = { x: -1.5, z: -0.75, y: 25.6, deg: 57 } as const;
+const ROOMS3: readonly { along: number; aside: number; askew: number; long: number; wide: number; storeys: number; wall: Paint; lit: number }[] = [
+  { along: -11.4, aside: 0.5, askew: 7, long: 11.4, wide: 5.6, storeys: 1, wall: P.roof, lit: 0.55 }, { along: 0, aside: -0.4, askew: -5, long: 10.6, wide: 5, storeys: 2, wall: { ...P.teal, tint: [0.7, 0.78, 0.74] }, lit: 0.7 }, { along: 11.2, aside: 0.7, askew: 6, long: 11, wide: 6, storeys: 1, wall: P.brick, lit: 0.5 }];
+function longHouse(s: Set4): void {
+  const { shape } = s, c = Math.cos((HOUSE.deg * Math.PI) / 180), n = Math.sin((HOUSE.deg * Math.PI) / 180), kinds = [ROOMS.living, ROOMS.workshop, ROOMS.herbs, ROOMS.living];
+  shape.at([HOUSE.x, HOUSE.y, HOUSE.z], HOUSE.deg, () => {
+    // two girders under all of it, and between them what every house here has: pipes
+    for (const z of [-1.7, 1.7]) { shape.box([-17, -0.75, z - 0.14], [17, -0.62, z + 0.14], P.iron); shape.box([-17, -0.3, z - 0.14], [17, -0.17, z + 0.14], P.iron); shape.box([-17, -0.62, z - 0.03], [17, -0.3, z + 0.03], P.iron); }
+    shape.tube([[-15, -0.95, 0.3], [-4, -1.05, 0.5], [6, -0.95, -0.4], [15.5, -1.05, 0]], 0.13, { ...P.iron, tint: [0.5, 0.3, 0.2] }, 8);
+    for (const [i, { along, aside, askew, long, wide, storeys, wall, lit }] of ROOMS3.entries()) shape.at([along, 0, aside], askew, () => {
+      const r = (k: number): number => hash2(i * 100 + 950, k), l = long / 2, w = wide / 2, high = storeys * 2.6; shape.box([-l - 0.3, -0.16, -w - 0.35], [l + 0.3, 0, w + 0.35], P.planks); for (let k = 0; k < 6; k++) shape.box([-l + 0.6 + (k * (long - 1.2)) / 5 - 0.07, -0.34, -w - 0.3], [-l + 0.6 + (k * (long - 1.2)) / 5 + 0.07, -0.16, w + 0.3], P.wood);
+      for (const [side, deg] of [0, 180].entries()) shape.at([0, 0, 0], deg, () => shape.at([0, 0, w], 0, () => {
+        const holes: Hole[] = [], far = Math.floor(long / 2.6); for (let f = 0; f < storeys; f++) for (let k = 0; k < far; k++) if (r(side * 40 + f * 9 + k) < 0.8) { const x = -l + 0.7 + k * 2.6; holes.push([x, f * 2.6 + 0.85, x + 1.5, f * 2.6 + 2.05]); }
+        wallWith(shape, [-l, 0, l, high], holes, wall, 0.12); for (const [k, [x0, y0, x1, y1]] of holes.entries()) window(shape, { at: [x0, y0], wide: x1 - x0, tall: y1 - y0, lit: r(side * 40 + k + 20) < lit ? 0.8 : 0, room: kinds[(k + i) % 4]!, cage: r(k + 30) < 0.2 });
+        if (storeys > 1) shape.at([side ? 1.4 : -1.2, 2.7, 0.02], 0, () => balcony(shape, { wide: 3.6, out: 0.8, kind: 'rail', plants: 2, seed: 950 + side })); shape.at([l - 0.35, 0, 0.02], 0, () => pipes(shape, { from: -0.6, to: high, count: 2, radius: 0.05 }));
+      }));
+      for (const x of [-l, l]) shape.box([x - 0.06, 0, -w], [x + 0.06, high, w], wall); shape.box([-l - 0.35, high, -w - 0.5], [l + 0.35, high + 0.09, w + 0.5], TIN); shape.at([-l + 1.4, high + 0.09, -0.6], 90, () => cooler(shape)); if (i !== 1) shape.tube([[l - 1.7, high + 0.1, 0.4], [l - 1.7, high + 1.5, 0.4]], 0.6, P.iron, 14, true);
+      // under its floor a lantern and a bare bulb, so that the boards are seen from the water; at a window the room's own light
+      shape.at([l * 0.6, -0.9, w * 0.5], 0, () => lantern(shape, { size: 0.3, colour: i === 1 ? [0.2, 0.9, 0.8] : [1, 0.42, 0.15] })); shape.lamp({ at: [-l * 0.35, -1.7, -w * 0.3], colour: i === 1 ? TEAL : WARM, power: 15, reach: 9, kind: 'lamp' }); shape.lamp({ at: [0, 1.6, w + 0.9], colour: WARM, power: 9, reach: 6, kind: 'room' });
+    });
+  });
+  // the ropes, from the girders' ends and the high part's corners to the rim over them
+  for (const [along, aside] of [[-16.8, -1.7], [-16.8, 1.7], [-6, -2.6], [-6, 2.6], [6, -2.6], [6, 2.6], [16.8, -1.7], [16.8, 1.7]] as const) { const x = HOUSE.x + along * c + aside * n, z = HOUSE.z - along * n + aside * c, far = Math.abs(along) > 10, a = Math.atan2(x, z) + (far ? Math.sign(along * aside) * 0.12 : 0), to: V3 = far ? [Math.sin(a) * 24.2, 37, Math.cos(a) * 24.2] : [x * 0.9, 48, z * 0.9]; shape.tube([[x, HOUSE.y + (far ? -0.2 : 0), z], to], 0.03, P.iron, 5); }
+}
+/** Washing on long lines that part like a fan, across the way the long house runs: three from poles on the pillars' beam (its top at 16.6), and three from
+ *  poles at ring 1's rail, so that whoever stands there does not look over an empty round hole. Clear of the four stairs' heads */
+const LINES: readonly (readonly [from: number, to: number, y: number, y1: number, r: number, foot: number])[] = [[62, -78, 19.4, 20, 17.6, 16.6], [62, -100, 20, 19, 17.6, 16.6], [118, -100, 19.2, 19.6, 17.6, 16.6], [25, -165, 43.4, 43, 24.6, 38.8], [25, 179, 42.9, 43.3, 24.6, 38.8], [-2, -165, 43.2, 42.6, 24.6, 38.8]];
+function washing(s: Set4): void {
+  const { shape } = s, on = (deg: number, far: number): readonly [number, number] => [Math.sin((deg * Math.PI) / 180) * far, Math.cos((deg * Math.PI) / 180) * far];
+  for (const [i, [a, b, y0, y1, far, foot]] of LINES.entries()) {
+    const [ax, az] = on(a, far), [bx, bz] = on(b, far), long = Math.hypot(bx - ax, bz - az), at = (t: number): V3 => [ax + (bx - ax) * t, y0 + (y1 - y0) * t - Math.sin(t * Math.PI) * 1, az + (bz - az) * t], r = (k: number): number => hash2(i + 980, k), n = 40; shape.tube([[ax, foot, az], [ax, y0 + 0.15, az]], 0.06, P.iron, 7); shape.tube([[bx, foot, bz], [bx, y1 + 0.15, bz]], 0.06, P.iron, 7);
+    shape.tube(Array.from({ length: 13 }, (_, k) => at(k / 12)), 0.014, P.black, 4); let t = 1.2 / long;
+    for (let k = 0; t < 1 - 2.4 / long; k++) { const wide = 0.5 + r(k) * 1.5, drop = 0.6 + r(k + n) * (wide > 1.2 ? 1.3 : 0.6), [x, y, z] = at(t + wide / 2 / long); if (r(k + 2 * n) < 0.86) shape.at([x, y, z], (Math.atan2(-(bz - az), bx - ax) * 180) / Math.PI, () => shape.box([-wide / 2, -drop, -0.012], [wide / 2, 0, 0.012], { ...P.cloth, tint: ([[0.5, 0.47, 0.4], [0.14, 0.27, 0.32], [0.46, 0.13, 0.09], [0.42, 0.42, 0.38], [0.5, 0.36, 0.14], [0.2, 0.32, 0.24]] as const)[Math.floor(r(k + 3 * n) * 6)]! })); t += (wide + 0.12 + r(k + 4 * n) * 0.35) / long; }
+    const [x, y, z] = at(0.45); shape.at([x, y - 0.5, z], 0, () => lantern(shape, { size: 0.24, colour: [1, 0.42, 0.15] })); shape.lamp({ at: [x, y - 0.9, z], colour: i % 3 === 1 ? COLD : WARM, power: 12, reach: 9, kind: 'lamp' });
+  }
+}
 export function hung(s: Set4): void {
-  const { shape } = s; for (const n of MAINS.keys()) main(s, n);
+  const { shape } = s; longHouse(s); washing(s); for (const n of MAINS.keys()) main(s, n);
   for (const [i, { y, deg, off, shed: at }] of BEAMS.entries()) {
     const half = Math.sqrt(REACH * REACH - off * off), r = (k: number): number => hash2(i + 800, k);
     shape.at([0, y, 0], deg, () => {
