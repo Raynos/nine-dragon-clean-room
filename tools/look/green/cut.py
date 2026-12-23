@@ -3,6 +3,7 @@
 #   uv run --with numpy==2.5.5 --with pillow==13.0.0 --with scipy tools/look/green/cut.py <leaves.png> src/look/green
 # leaves.webp: 1,024 x 768, each leaf upright in a cell of 256, its colour bled out past its edge, so that no blue shows and no
 # see-through picture is needed. leaves.json: where each lies, and its outline from stem to tip, for the mesh.
+# The game loads leaves.ktx2: after a change, tools/look/catalogue/compress.py <basisu> flip src/look/green/leaves.webp makes it anew.
 import json, sys
 import numpy as np
 from PIL import Image

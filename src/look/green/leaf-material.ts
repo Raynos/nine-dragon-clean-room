@@ -9,11 +9,11 @@ import { sheet } from '../sheet';
 import { frontFacing, positionLocal } from 'three/tsl';
 import { attribute, clamp, dFdx, dFdy, dot, float, fract, length, cameraPosition, max, mix, normalGeometry, normalView, normalize, positionView, positionWorld, pow, screenCoordinate, sin, smoothstep, step, texture, transformNormalToView, uniform, uv, vec2, vec3 } from '../tsl';
 import type { Storm } from '../light/storm';
-import awningUrl from './awnings.webp';
-import clothUrl from './cloth.webp';
+import awningUrl from './awnings.ktx2?url';
+import clothUrl from './cloth.ktx2?url';
 import creaseUrl from './creases.webp';
 import wearUrl from './wear.webp';
-import sheetUrl from './leaves.webp';
+import sheetUrl from './leaves.ktx2?url';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;

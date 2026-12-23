@@ -13,7 +13,7 @@ import { between } from '../things/make';
 import type { Green, Near, RGB } from './green';
 import form from './goods.json';
 import formUrl from './goods-form.webp';
-import paintUrl from './goods.webp';
+import paintUrl from './goods.ktx2?url';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;

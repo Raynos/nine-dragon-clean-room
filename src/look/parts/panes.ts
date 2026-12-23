@@ -6,8 +6,9 @@ import { Fn, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, ha
 import { grad } from './grad';
 import type { Pane } from './shape';
 import type { Weather } from '../scans/material';
-import roomsUrl from '../painted/rooms.webp?url';
-import shopsUrl from '../painted/shops.webp?url';
+import { pictureAt } from '../pictures';
+import roomsUrl from '../painted/rooms.ktx2?url';
+import shopsUrl from '../painted/shops.ktx2?url';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -16,7 +17,7 @@ type N = any;
 export const ROOMS = { kitchen: 0, living: 1, workshop: 2, bedroom: 3, noodles: 4, herbs: 5, corridor: 6, mahjong: 7, roast: 8, goods: 9, tea: 10, repairs: 11, tailor: 12, noodleShop: 13 } as const;
 
 export async function roomPictures(): Promise<{ rooms: THREE.Texture; shops: THREE.Texture }> {
-  const load = new THREE.TextureLoader(), [rooms, shops] = await Promise.all([load.loadAsync(roomsUrl), load.loadAsync(shopsUrl)]);
+  const [rooms, shops] = await Promise.all([pictureAt(roomsUrl), pictureAt(shopsUrl)]);
   for (const t of [rooms, shops]) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; }
   rooms.name = 'Painted • rooms'; shops.name = 'Painted • shops';
   return { rooms, shops };

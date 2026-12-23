@@ -1,4 +1,6 @@
 import { expect, it, vi } from 'vitest';
+import type * as THREE from 'three/webgpu';
+import { compressed } from '../../src/look/pictures';
 import { picturesCome, plainOf } from '../../src/look/plain';
 
 const image = (name: string) => ({ name }) as unknown as HTMLImageElement;
@@ -11,3 +13,9 @@ it('asks again for a picture that fails, and takes a plain one when it never com
   expect(await asked(0)).toEqual({ got: { name: 'a.webp' }, times: 1 }); expect(await asked(3)).toEqual({ got: { name: 'a.webp' }, times: 4 }); expect(await asked(99)).toEqual({ got: { name: 'plain a.webp' }, times: 4 });
 });
 it('does not hang grey boards where leaves or hair were', () => { expect(plainOf('/x/leaf-3.webp')).toBe('#0000'); expect(plainOf('/x/brick.webp')).toBe('#77736c'); expect(plainOf('/x/brick-normal.webp')).toBe('#8080ff'); });
+it('does the same for a compressed picture, whatever its decoder says', async () => {
+  vi.stubGlobal('navigator', { onLine: true }); const warn = vi.spyOn(console, 'warn').mockImplementation(() => {}), named = (name: string) => ({ name }) as unknown as THREE.Texture;
+  const come = async (fails: number): Promise<unknown> => { let n = 0; const got = await compressed('a.ktx2', async (url) => { if (n++ < fails) throw new Error('no'); return named(url); }, [1, 1, 1], (url) => named(`plain ${url}`)); return [got.name, n]; };
+  expect(await come(0)).toEqual(['a.ktx2', 1]); expect(await come(3)).toEqual(['a.ktx2', 4]); expect(await come(99)).toEqual(['plain a.ktx2', 4]); warn.mockRestore(); vi.unstubAllGlobals();
+});
+it('leaves no black awnings, which have no holes', () => { expect(plainOf('/x/awnings-Ab1.ktx2')).toBe('#77736c'); expect(plainOf('/x/hair-Ab1.ktx2')).toBe('#0000'); });

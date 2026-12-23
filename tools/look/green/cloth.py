@@ -3,6 +3,7 @@
 #   uv run --with numpy==2.5.5 --with pillow==13.0.0 --with scipy tools/look/green/cloth.py <cloth.png> src/look/green
 # cloth.webp: 1,024 x 768, each piece in a cell of 256, its colour bled out past its edge. cloth.json: where each lies, how wide it
 # is for its height, and two meshes inside its own outline, a fine one that can fold and a coarse one for far away.
+# The game loads cloth.ktx2: after a change, tools/look/catalogue/compress.py <basisu> flip src/look/green/cloth.webp makes it anew.
 import json, sys
 import numpy as np
 from PIL import Image

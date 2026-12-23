@@ -2,6 +2,7 @@
 #   uv run --with numpy==2.5.5 --with pillow==13.0.0 --with scipy tools/look/green/awnings.py <folder with red, teal, rose, side .png> src/look/green
 # awnings.webp: 2048 x 1536, four cloths of 1024 x 768: red | teal over rose | side. Each has its seam over the bar at 85% of its height.
 # creases.webp: 512 x 512, repeats every 2 m: how the cloth's small creases slope, along (red) and down (green), 128 is level, and how far they stand out from what is within 3 cm (blue).
+# The game loads awnings.ktx2: after a change, tools/look/catalogue/compress.py <basisu> flip src/look/green/awnings.webp makes it anew.
 import sys
 from pathlib import Path
 import numpy as np

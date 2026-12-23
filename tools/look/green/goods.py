@@ -3,6 +3,7 @@
 # Each of the 8 painted cells becomes a square of half a metre at life size that repeats on all sides. Round fruit is cut out
 # whole, one by one, and piled up in three layers. Leaves and fish are laid from many turned pieces of their cell: the higher covers the lower.
 # goods-form.webp: slopes to the right (red) and up (green), 128 is level; blue is the height. goods.json: the same height for the shape.
+# The game loads goods.ktx2: after a change, tools/look/catalogue/compress.py <basisu> flip src/look/green/goods.webp makes it anew.
 import base64, json, sys
 from pathlib import Path
 import numpy as np
