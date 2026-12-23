@@ -33,6 +33,6 @@ it('the whole game anew: nothing the missions keep is left', () => {
   wipe(shelf); expect([...m.keys()]).toEqual([]);
 });
 it('index.html calls every mission as the list does', () => {
-  const html = readFileSync(new URL('../../pages/one/index.html', import.meta.url), 'utf8'), is = [...html.matchAll(/(\d): '([^']+)'/g)].map((m) => [`m${m[1]}`, m[2].replace('\\u2019', '’')]); expect(Object.fromEntries(is)).toEqual(TITLES);
+  const html = readFileSync(new URL('../../pages/one/index.html', import.meta.url), 'utf8'), is = [...html.matchAll(/(\d+): '([^']+)'/g)].map((m) => [`m${m[1]}`, m[2].replace('\\u2019', '’')]); expect(Object.fromEntries(is)).toEqual(TITLES);
   for (const id of Object.keys(TITLES)) { const q = JSON.parse(readFileSync(new URL(`../../story/quests/${id}.json`, import.meta.url), 'utf8')) as { name: string }; expect(TITLES[id].replace('’', "'")).toBe(q.name.replace('’', "'")); }
 });

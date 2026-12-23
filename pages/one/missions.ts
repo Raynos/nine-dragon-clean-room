@@ -11,7 +11,7 @@ export const SEEN: readonly string[] = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
 /** those whose look is finished too. Over every other one stands "Rough version. Not finished." */
 export const FINISHED: readonly string[] = ['m1'];
 /** as the story calls them. index.html has them once more: it shows the name before any script is there */
-export const TITLES: Readonly<Record<string, string>> = { m1: 'One Hand', m2: 'The Rent', m3: 'The Door', m4: 'The Show', m5: 'Nine O’Clock', m6: 'One More Cut' };
+export const TITLES: Readonly<Record<string, string>> = { m1: 'One Hand', m2: 'The Rent', m3: 'The Door', m4: 'The Show', m5: 'Nine O’Clock', m6: 'One More Cut', m7: 'Six Hundred and Eleven', m8: 'The Burying', m9: 'Goodnight', m10: 'The Gate', m11: 'The Count', m12: 'The First Station', m13: 'Nobody Believes a Screen', m14: 'Left Arm' };
 /** the places of the open city: each comes with the mission that is played there (Mission.free), or is a file of its own (src/zone/places). `HOME`: where he enters it the first time */
 const places = import.meta.glob<{ free: Free }>('../../src/zone/places/*.ts');
 export const HOME = 'stair-street', PLACES: Readonly<Record<string, { mission: string; get?: () => Promise<{ free: Free }> }>> = { [HOME]: { mission: 'm3' }, ...Object.fromEntries(Object.entries(places).map(([path, get]) => [/([^/]+)\.ts$/.exec(path)![1], { mission: 'm3', get }])) };
