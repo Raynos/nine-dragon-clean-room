@@ -139,7 +139,7 @@ export const FRAME = {
   /** ways it may stand: off the line to the foe, to either side; and tilts down from where the player points it */
   off: [0, 0.18, 0.34, 0.52],
   /** with a wall at their back, from the side as well */
-  round: [0.9, 1.3, 1.7],
+  round: [0.8, 1.05, 1.3, 1.7],
   /** and this one on level ground */
   level: -0.26,
   tilt: [0.25, 0.05, -0.12, -0.26, -0.4, -0.55],
@@ -188,7 +188,7 @@ export const FRAME = {
   turnFar: 3.4,
   /** A wall at his back and less boom than `stuck` (m; `enough`: done with it): the lens goes round so far (rad) to one side, at this rate (`turnLost`: he is out of the picture already), even while the player walks or turns it.
    *  Nearer to the upright line over him than `beside` (m) it sees the ground and not him, and that costs */
-  stuck: 1.5, enough: 2.2, /* (s) */ lost: 0.04, aside: [0.4, 0.8, 1.2, 1.6, 2, 2.4], turnStuck: 5.5, turnLost: 10, /* (m/s: no faster round him than this at the end of a long arm, or the first wall stops it dead. Only for a man who is about to strike it may) */ sweep: 14, beside: 1.2, aboveCost: 0.7,
+  stuck: 1.5, enough: 2.2, /* (s) */ lost: 0.04, aside: [0.4, 0.8, 1.2, 1.6, 2, 2.4], turnStuck: 5.5, turnLost: 10, /* (m/s: no faster round him than this at the end of a long arm, or the first wall stops it dead. Only for a man who is about to strike it may) */ sweep: 14, beside: 1.2, aboveCost: 1,
   /** ... and this much faster on an upright phone, which sees half as far to the side */
   tallFar: 1.5,
   ease: 3.6,

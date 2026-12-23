@@ -9,6 +9,7 @@ import { Climber } from '../../src/move/climber';
 import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
 import { groundAt, stair } from '../../src/one/m3/stair';
+import { block } from '../../src/kit/grey';
 import { yard } from '../move/hands';
 import { Hand } from '../../src/combat/bot';
 import { Fight } from '../../src/combat/fight';
@@ -99,3 +100,11 @@ it.each([[45, 5], [135, 4]] as const)('comes round to them out of a corner, thou
   for (let i = 0; i < 150; i++) { hand.now += 1 / 60; look.yaw = cam.yaw; fight.tick(hand, look); framing.update(1 / 60, hero.pos, 1.6); cam.update(1 / 60, hero.pos, 1.6); }
   expect(cam.heroShown).toBe(true); expect(Math.abs(angDiff(cam.look.yaw, Math.atan2(cam.eye.x - foe.pos.x, cam.eye.z - foe.pos.z))), 'the foe is in the picture').toBeLessThan(fight.halfView);
 }, 30_000);
+
+it.each([['wide', 16 / 9], ['upright', 0.462]] as const)('with a corner at his back it does not hang straight over his hat (%s)', { timeout: 60_000 }, async (_, aspect) => {
+  const phys = await Physics.create(), at = { x: -8.3, y: 0.05, z: -8.3 }, place = new Place(phys, { solids: [block(-9, 9, -1, 0, -9, 9, 'floor'), block(-9.3, -9, 0, 5, -9, 9), block(-9, 9, 0, 5, -9.3, -9)], anchors: [], updrafts: [], labels: [], spawn: at });
+  const hero = new Climber(place, at, Math.PI / 4), fight = new Fight({ level: 8, seed: 3, hero, place, nav: new GridNav(phys, { min: { x: -9, y: -1, z: -9 }, max: { x: 9, y: 4, z: 9 } }) }), foe = fight.spawn('cleaver_boy', 3, { x: -7.1, y: 0.05, z: -7.1 }), cam = new SpringCamera(phys), framing = new Framing(cam, fight), hand = new Hand(); foe.begin = () => {}; foe.hold(Infinity); cam.yaw = -2.36;
+  for (let i = 0; i < 300; i++) { hand.now += 1 / 60; hero.teleport({ ...at }); Object.assign(foe.pos, { x: -7.1, z: -7.1 }); fight.tick(hand, { yaw: cam.yaw, pitch: cam.pitch }); fight.fighter.hp = fight.fighter.maxHp; framing.update(1 / 60, hero.pos, aspect); cam.update(1 / 60, hero.pos, aspect); }
+  // (0.8 m beside him and 75 degrees down, before)
+  const out = Math.hypot(cam.eye.x - at.x, cam.eye.z - at.z); expect(out).toBeGreaterThan(1.5); expect(Math.atan2(cam.eye.y - 1.1, out) * 57.3).toBeLessThan(68);
+});
