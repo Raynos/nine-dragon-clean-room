@@ -33,7 +33,7 @@ export const before = (r: Pick<RaceAt, 'load' | 'posts'>, device: string): strin
 function runs(o: Zone, r: RaceAt, shows: (id: string, pins: readonly Mark[]) => void): Required<Omit<Running, 'tick'>> & { offer: Offer } {
   const { course: COURSE, stands: STANDS, prize } = r, ID = `race ${COURSE.id}`;
   const { game, visit, mmo, haul } = o, saved = visit.file.hero.get(racesPart), clock = new DashClock(), start = COURSE.start, place = o.fight.place as Place, look = raceLook(r); putUp(place, r); game.scene.add(look.group);
-  const hoops = new Hoops(hoopsOf(r), r.load ? 2 : Infinity); game.scene.add(hoops.group); hoops.show(null);
+  const hoops = new Hoops(hoopsOf(r), r.ahead ?? (r.load ? 2 : Infinity)); game.scene.add(hoops.group); hoops.show(null);
   let dash: Dash | null = null, shown = -1, blows = 0, /** s that a missed hoop is still said, or what fell out */ miss = 0, said = '', carried: Carried | null = null;
   // (a fight and a race don't go together: he needs his enemies' names and health in the picture)
   o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });

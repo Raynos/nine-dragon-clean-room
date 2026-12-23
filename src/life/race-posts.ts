@@ -23,6 +23,7 @@ export interface RaceAt {
   /** a net on a scaffold, from x to x and from one height to another, across the way */ net?: { x: readonly [number, number]; low: number; high: number; z: number };
   /** air that rises while the race is on, and holds him up */ air?: { x: number; z: number; r: number; y0: number; y1: number; lift: number };
   /** he has a pole with two full baskets on his shoulder, and what falls out costs time (porter.ts) */ load?: Load;
+  /** only so many hoops are up at a time, the next one and those after it, and without a race just the last. Left out: all of them, all day (with a load: two) */ ahead?: number;
   /** falls before his feet at the first gold */ prize: BaseId;
 }
 /** how far up the lantern hangs (m) */
