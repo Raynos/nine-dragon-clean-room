@@ -17,7 +17,7 @@ export const card: Card = {
   // (facing: 0 looks along +z, to the front door; 180 to the far wall)
   spots: {
     stop: mark(-67.5, -7.6, 180), trader: mark(-57.6, -16.6, 90), 'trader-keeper': mark(HALL.x1 + 0.95, -16.6, -90), noodles: mark(-65.6, -4, 0), 'noodles-keeper': mark(-65.6, -2.15, 180),
-    view: mark(-75, 11, 180, 12.9), 'find 1': mark(-75.6, -43.1, 230), 'find 2': mark(-62.6, 5.5, 0), 'find 3': mark(-77, 10.95, -60, 12.9), story: mark(-67.5, -34.1, 0), contract: mark(-58.2, -25.3, 90),
+    view: mark(-75, 11, 180, 12.9), 'find 1': mark(-75.6, -43.1, 230), 'find 2': mark(-62.6, 5.5, 0), 'find 3': mark(-77, 10.95, -60, 12.9), 'find 4': mark(-77.9, -3.6, -90), 'find 5': mark(-69, -55.2, -90), 'find 6': mark(-37.6, -56.4, 135), story: mark(-67.5, -34.1, 0), contract: mark(-58.2, -25.3, 90),
     telephone: mark(-50.4, -47.6, 0), doors: mark(DOORS.x, -56, 0), board: mark(-58.2, -25.3, 90), bunks: mark(-76, -13.2, -90), cable: mark(-76.9, -38.6, 180), front: mark(-75, 5.6, 0, 10), 'warm-wall': mark(-58, 5.6, 0),
   },
 };
