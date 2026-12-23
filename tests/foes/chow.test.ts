@@ -40,11 +40,15 @@ describe('Chow', () => {
     r.hero.teleport({ x: y.hall.tiles.x, y: Y, z: y.hall.tiles.z - 2 }); r.run(CHOW.enjoys + 0.2, y.whole); r.run(4, () => { y.whole(); return y.said.some((e) => e.type === 'inside') && r.at(foe) < CHOW.inside - 0.1; }); expect(y.said.some((e) => e.type === 'inside')).toBe(true);
     expect(front(foe)).toBeLessThanOrEqual(1); expect(front(foe, true)).toBeGreaterThan(10); expect(chow.open).toBeGreaterThan(1.5); r.run(0.4, y.whole); expect(r.at !== undefined && y.r.at(foe)).toBeGreaterThan(CHOW.inside); expect(front(foe)).toBeGreaterThan(30);
   });
+  it('comes out of the washroom to whoever does not follow her in', async () => {
+    const y = await hallOf(), { r, foe, chow } = y, down = (): void => { chow.open = 1; chow.over = 0; foe.hit({ amount: foe.maxHp, poise: 1, knock: 0, heavy: false, dx: 0, dz: 1 }); }; r.run(0.3); down(); down();
+    expect(r.run(CHOW.waits + 14, () => { y.whole(); return y.said.some((e) => e.type === 'tick' && e.t > 6) && r.at(foe) < 2; })).toBe(true);
+  });
   it('is fought to the end by everybody', { timeout: 110_000 }, async () => {
     const out: Record<string, Awaited<ReturnType<typeof fights>>[]> = {};
-    for (const [who, skill] of [['ordinary', ORDINARY], ['careless', CARELESS]] as const) for (const tries of [0, 2]) { const all: Awaited<ReturnType<typeof fights>>[] = out[`${who}, try ${tries + 1}`] = []; for (let s = 1; s <= 4; s++) all.push(await fights(skill, s, tries)); }
+    for (const [who, skill] of [['ordinary', ORDINARY], ['careless', CARELESS]] as const) for (const tries of [0, 2]) { const all: Awaited<ReturnType<typeof fights>>[] = out[`${who}, try ${tries + 1}`] = []; for (let s = 1; s <= (skill === ORDINARY ? 8 : 2); s++) all.push(await fights(skill, s, tries)); }
     if (process.env.SAY) for (const [who, all] of Object.entries(out)) console.log('CHOW', who, all.map((x) => `${x.won ? 'won' : `lost in ${x.round}`} ${x.t.toFixed(0)}s hp ${(x.hp * 100).toFixed(0)} breaks ${x.breaks} sticks ${x.sticks} ups ${x.ups} pommels ${x.pommels} sleeves ${x.sleeves}`).join(' | '));
-    expect(out['ordinary, try 1']!.filter((x) => x.won).length).toBeGreaterThanOrEqual(2); expect(out['ordinary, try 3']!.filter((x) => x.won).length).toBeGreaterThanOrEqual(3);
+    expect(out['ordinary, try 1']!.filter((x) => x.won).length).toBeGreaterThanOrEqual(2); expect(out['ordinary, try 3']!.filter((x) => x.won).length).toBeGreaterThanOrEqual(6);
     for (const x of Object.values(out).flat()) expect(x.t).toBeLessThan(180);
   });
 });

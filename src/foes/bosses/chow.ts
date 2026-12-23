@@ -29,7 +29,7 @@ export const CHOW = {
   /** round two: up in so long, the curtain swings so long, and she is open so long after she came down on nobody; rows between two climbs */
   climbs: 0.6, swings: 1, lands: 1.7, rows: 1, bunk: 1.75,
   /** round three: she stands still so long; nearer than this (m) his sword does nothing; the pommel sends her so fast (m/s) and leaves her open so long (s) */
-  enjoys: 1, inside: 1.45, shoved: 7, room: 1.9, /** and out of his arm her irons turn nearly all of it */ outside: 0.25,
+  enjoys: 1, /** and if he does not come in after her for so long, she comes out to him (s) */ waits: 12, inside: 1.45, shoved: 7, room: 1.9, /** and out of his arm her irons turn nearly all of it */ outside: 0.25,
   /** hands hold on to his sleeve when he has stood in one place so long (s), at most so often, and for so long */
   still: 3, hands: 7, sleeve: 0.45,
   eases: [1, 0.72, 0.42], /** with her nephews home */ home: 0.75,
@@ -37,7 +37,7 @@ export const CHOW = {
 const STUCK: Weak = { word: 'Stuck', line: 'Wide cuts stick in the bedposts here. Parry her first iron, and cut while she stands open.' }, CLOSE: Weak = { word: 'Too close', line: 'She is inside your sword. A heavy blow makes room again.' };
 const iron = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', does: 'parry', from: [0, 1.75], wind: 0.29, recover: 0.05, cd: 0.02, mul: 0.15, reach: 1.25, arc: 110, lunge: 0.35, stops: true, knock: 0.3, lock: 0.06, ...o });
 export const IRONS: Readonly<Record<'left' | 'right' | 'elbow' | 'drop', Attack>> = {
-  left: iron('left', 'Iron from the left', { wind: CHOW.tick, mul: 0.24 }), right: iron('right', 'Iron from the right', { wind: CHOW.tick, mul: 0.2 }), elbow: iron('elbow', 'Elbows and irons', {}),
+  left: iron('left', 'Iron from the left', { wind: CHOW.tick, mul: 0.24 }), right: iron('right', 'Iron from the right', { wind: CHOW.tick, mul: 0.2 }), elbow: iron('elbow', 'Elbows and irons', { row: true, mul: 0.09 }),
   drop: iron('drop', 'Out of the top bunk', { does: 'dodge', from: [0, 60], wind: CHOW.swings, recover: 0.2, mul: 0.75, reach: 1.45, arc: 360, lunge: 0, knock: 4, heavy: true, lock: 0.2 }),
 };
 
@@ -84,7 +84,7 @@ export class Chow implements Mind {
   round: 1 | 2 | 3 = 1; /** s she is open */ open = 0;
   /** round two: 0 on the floor, 1 on her way up, 2 behind a curtain */ over: 0 | 1 | 2 = 0;
   private rest = 0.9; private left = 0; private side: 'left' | 'right' = 'left'; private rows = 0; private t = 0; private foot = 0; private spot: Vec | null = null; private saw: Act | null = null; private met = false; private bit = -9; private begun = false;
-  private stood = 0; private stands: Vec | null = null; private hands = 4; private enjoys = 0; private there = false; private turn = 0; private close = false; private at = 0;
+  private stood = 0; private stands: Vec | null = null; private hands = 4; private enjoys = 0; private there = false; private alone = 0; private turn = 0; private close = false; private at = 0;
   constructor(readonly f: Foe, private readonly b: Grip, readonly o: ChowSetup) {
     f.fight.on((e) => {
       if (e.type === 'parry' && e.tell.foe === f) this.breaks();
@@ -125,7 +125,7 @@ export class Chow implements Mind {
     const { f, b, o: { hall } } = this, h = this.hero, d = this.far;
     if (this.over === 1) { this.t += DT; b.put({ x: f.pos.x, y: this.foot + CHOW.bunk * Math.min(1, this.t / CHOW.climbs), z: f.pos.z }); if (this.t >= CHOW.climbs) this.hides(); return true; }
     if (this.over === 2) { if (!f.act && !b.ask('drop', { blind: true, far: true })) { this.t += DT; if (this.t > 1.5) this.falls(); } return true; }
-    if (this.round === 3 && !this.there) { const p = hall.tiles; if (Math.hypot(p.x - f.pos.x, p.z - f.pos.z) > 0.4) b.go({ x: p.x, y: this.foot, z: p.z }, 3); else b.face(h, 5); return true; }
+    if (this.round === 3 && !this.there) { const p = hall.tiles; if (Math.hypot(p.x - f.pos.x, p.z - f.pos.z) > 0.4) b.go({ x: p.x, y: this.foot, z: p.z }, 3); else { b.face(h, 5); if ((this.alone += DT) > CHOW.waits) this.there = true; } return true; }
     if (this.enjoys > 0) { this.enjoys -= DT; b.face(h, 5); return true; }
     b.face(h, this.open > 0 ? 1.5 : 10); if (this.open > 0) return true;
     if (this.rest > 0) { this.rest -= DT; if (d > 1.15) b.go(f.fight.heroGround, CHOW.pace[this.round - 1]! * (this.round === 3 ? 1 : 0.7)); return true; }

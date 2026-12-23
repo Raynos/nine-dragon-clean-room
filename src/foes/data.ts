@@ -35,6 +35,7 @@ export interface Attack {
   /** steps in this far as it lands */
   lunge?: number;
   /** The step in ends where the two bodies touch. For whoever strikes in rows, or she walks through him. (For all of them it made Tsang harder, and on a phone hid them behind the hero) */ stops?: true;
+  /** One of a row, never its first: the first blow's sign warned of all of them, and met in time it ends the row. So its own wind-up stays as short as it is written, while he sees who strikes */ row?: true;
   knock?: number;
   /** knocks the hero off their stroke for longer */
   heavy?: boolean;

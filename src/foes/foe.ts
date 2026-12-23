@@ -674,6 +674,7 @@ export class Foe {
     const { warning } = FOES, seen = this.fight.inView(this);
     // A player can turn after a visible wind-up begins. The shortest tell
     // must still carry its full blind-side warning by the time it can hit.
+    if (a.row && seen) return a.wind;
     const wind = Math.max(seen ? a.wind : a.wind + FOES.unseen, warning.unseen, !seen && this.bound ? IDLE.warn : 0);
     return this.damageOf(a) > this.fight.fighter.maxHp * warning.share ? Math.max(wind, warning.costly) : wind;
   }
