@@ -15,7 +15,7 @@ export default [
   // (the district ends in the south at z 58: who comes from there should not see them step out of the air)
   ['border', 60, async (w) => {
     await w.put([197, Y, 74], w.NORTH, 1500); const men = () => w.p.evaluate((id) => { const { game } = window.one, h = game.hero.pos, all = game.fight.dens.of(id); return { z: h.z, n: all.length, far: Math.min(...all.map((m) => Math.hypot(m.pos.x - h.x, m.pos.z - h.z))) }; }, `${D}.patrol`);
-    let v = await men(); for (let z = 72; z >= 57 && !v.n; z--) { await w.e.walk(196.5, z, 0.5, 4); v = await men(); } w.say('   the patrol is there when he stands at', JSON.stringify(v));
+    let v = await men(); for (let z = 72; z >= 50 && !v.n; z--) { await w.e.walk(196.5, z, 0.5, 4); v = await men(); } w.say('   the patrol is there when he stands at', JSON.stringify(v));
   }],
   ['sergeant', 150, async (w) => {
     await w.p.evaluate(async ([at, d]) => { const { default: jobs } = await import(at); window.one.visit.file.hero.get(jobs).on = { [d]: { id: `${d}.badge`, have: 0 } }; }, [w.brings[brings[0]], D]);
@@ -24,7 +24,7 @@ export default [
   ['porter', 200, async (w) => {
     await heals(w); await w.put([152, Y, -37], w.WEST, 1500);
     // (he is out from nine in the evening to five, on six days in ten: from one evening to the next until it is one of them)
-    const den = () => w.p.evaluate(() => { const m = window.one.game.fight.foes.find((q) => q.alive && q.rare); return m ? m.den : null; }); let is = null; for (let i = 0; i < 12 && !is; i++) { await w.wait(2000); is = await den(); if (!is) await w.p.evaluate(() => { const { clock } = window.one.visit; clock.tick(clock.until(clock.hour() - 0.05)); }); }
+    const den = () => w.p.evaluate(() => { const m = window.one.game.fight.foes.find((q) => q.alive && q.rare); return m ? m.den : null; }); let is = null; for (let i = 0; i < 12 && !is; i++) { await w.wait(2000); is = await den(); if (!is) await w.p.evaluate(() => { const { clock } = window.one.visit.city; clock.tick(clock.until(clock.hour() - 0.05)); }); }
     if (!is) { w.say('   he is not out at this hour'); return; }
     const was = await has(w), won = await w.gang(is, [152, Y, -37], w.WEST, { pays: false }); await w.wait(2500); const now = await has(w); if (won) w.check('he leaves a thing of his own', now.rewards > was.rewards, `${JSON.stringify(was)} to ${JSON.stringify(now)}`); w.say('   it says:', await w.words());
   }],
