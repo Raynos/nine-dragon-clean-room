@@ -1,0 +1,8 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "wrapped-bed", "pack": "things", "file": "wrapped_bed.glb", "triangles": [1004], "most": 128, "sharp": "^q_", "mosts": {"q_(sheet|creased|tick|tickside|felt|bedwood|letters|enamel|writing|mailbag)": 256, "q_": 128}},
+  {"name": "sheeted-wardrobe", "pack": "things", "file": "sheeted_wardrobe.glb", "triangles": [460], "most": 128, "sharp": "^q_", "mosts": {"q_(sheet|creased|tick|tickside|felt|bedwood|letters|enamel|writing|mailbag)": 256, "q_": 128}},
+  {"name": "mattresses", "pack": "things", "file": "mattresses.glb", "triangles": [592], "most": 128, "sharp": "^q_", "mosts": {"q_(sheet|creased|tick|tickside|felt|bedwood|letters|enamel|writing|mailbag)": 256, "q_": 128}},
+  {"name": "post-trolley", "pack": "things", "file": "post_trolley.glb", "triangles": [1148], "most": 128, "sharp": "^q_", "mosts": {"q_(sheet|creased|tick|tickside|felt|bedwood|letters|enamel|writing|mailbag)": 256, "q_": 128}},
+  {"name": "letter-table", "pack": "things", "file": "letter_table.glb", "triangles": [548], "most": 128, "sharp": "^q_", "mosts": {"q_(sheet|creased|tick|tickside|felt|bedwood|letters|enamel|writing|mailbag)": 256, "q_": 128}},
+  {"name": "letter-stool", "pack": "things", "file": "letter_stool.glb", "triangles": [68], "most": 128, "sharp": "^q_", "mosts": {"q_(sheet|creased|tick|tickside|felt|bedwood|letters|enamel|writing|mailbag)": 256, "q_": 128}}
+] }

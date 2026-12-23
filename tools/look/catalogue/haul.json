@@ -1,0 +1,9 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "beam-cart", "pack": "things", "file": "beam_cart.glb", "triangles": [1188], "most": 128, "sharp": "^q_", "mosts": {"q_(face|rust|rivets|chequer|green|sack|leather|scorch|ochre|slate)": 256, "q_": 128}},
+  {"name": "railing-pile", "pack": "things", "file": "railing_pile.glb", "triangles": [550], "most": 128, "sharp": "^q_", "mosts": {"q_(face|rust|rivets|chequer|green|sack|leather|scorch|ochre|slate)": 256, "q_": 128}},
+  {"name": "cutting-torch", "pack": "things", "file": "cutting_torch.glb", "triangles": [1860], "most": 128, "sharp": "^q_", "mosts": {"q_(face|rust|rivets|chequer|green|sack|leather|scorch|ochre|slate)": 256, "q_": 128}},
+  {"name": "belt-peg", "pack": "things", "file": "belt_peg.glb", "triangles": [490], "most": 128, "sharp": "^q_", "mosts": {"q_(face|rust|rivets|chequer|green|sack|leather|scorch|ochre|slate)": 256, "q_": 128}, "wall": true},
+  {"name": "belt-clipped", "pack": "things", "file": "belt_clipped.glb", "triangles": [442], "most": 128, "sharp": "^q_", "mosts": {"q_(face|rust|rivets|chequer|green|sack|leather|scorch|ochre|slate)": 256, "q_": 128}, "hang": true},
+  {"name": "beam-sling", "pack": "things", "file": "beam_sling.glb", "triangles": [392], "most": 128, "sharp": "^q_", "mosts": {"q_(face|rust|rivets|chequer|green|sack|leather|scorch|ochre|slate)": 256, "q_": 128}, "hang": true},
+  {"name": "carry-frame", "pack": "things", "file": "carry_frame.glb", "triangles": [740], "most": 128, "sharp": "^q_", "mosts": {"q_(face|rust|rivets|chequer|green|sack|leather|scorch|ochre|slate)": 256, "q_": 128}}
+] }

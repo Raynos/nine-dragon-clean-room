@@ -25,7 +25,7 @@ station's name on signs, clocks and a bench is our own, written with Nine
 Dragon Song (src/look/letters).
 
 lane.*, station-road.*, night-market.*, kitchen-street.*, workshop.*, west-market.*
-square.*, games.*, finds.*, hum-street.*, drowned-market.*, new-tower.*, hanging-village.*, temple-street.*, coffin-row.*, riverside.*, white-wards.*, foundry.*, backs.*, posters.*, first-station.*, kite-roofs.*, ballroom.*, garden.*, rivet.*, bridge.*, black.*, ferry.*, keeper.*, pump.*, well.*, slag.*, pond.*, quay.*, ruin.*, hall.*, lift.*, store.*, stage.*, left.*, jars.*, yard.* and home.* come
+square.*, games.*, finds.*, hum-street.*, drowned-market.*, new-tower.*, hanging-village.*, temple-street.*, coffin-row.*, riverside.*, white-wards.*, foundry.*, backs.*, posters.*, first-station.*, kite-roofs.*, ballroom.*, garden.*, rivet.*, bridge.*, black.*, ferry.*, keeper.*, pump.*, well.*, slag.*, pond.*, quay.*, ruin.*, hall.*, lift.*, store.*, stage.*, left.*, jars.*, yard.*, haul.*, moving.* and home.* come
 from the same branch and folder, by the same converter; the lists of the same names are in
 tools/look/catalogue. Each pack's notes were read on 22 December 2026: shapes and pictures are made by the scripts
 in the packs, nothing is somebody else's model, scan or photograph. Names of
@@ -69,6 +69,8 @@ out of hall.py all of hall.* and out of stage.py all of stage.* (sixteen surface
 out of left.py all of left.* (its paper is computed in the script, no picture),
 out of jars.py all of jars.* (sixteen dried goods painted with an image model; salt, enamel and cork are computed),
 out of yard.py all of yard.* (its one sheet painted with an image model),
+out of haul.py all of haul.* (its one sheet painted with an image model),
+out of moving.py all of moving.* (its one sheet painted with an image model),
 out of gate.py the tree, the dragon board, the flower tiers and the performer's place in square.* (four sheets, a wall and a board of
 their own, painted with an image model too),
 the boat, pole, trap, net, crate and diving gear in drowned-market.*,
