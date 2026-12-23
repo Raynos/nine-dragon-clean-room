@@ -66,7 +66,7 @@ export type Note =
   | { type: 'coins'; amount: number; from?: string }
   | { type: 'loot'; name: string; count?: number; quality: Quality; picture?: PictureId }
   | { type: 'level'; level: number; /** what he can do now that he could not before: 'Rising Cut' */ gives: readonly string[] }
-  | { type: 'zone'; name: string; under?: string; /** the levels of its foes */ levels?: readonly [number, number]; /** far above him, or cut down to his own level (hud/city-map.ts, `foesOf`) */ foes?: 'far' | 'meets' | null }
+  | { type: 'zone'; name: string; under?: string; /** the levels of its foes */ levels?: readonly [number, number]; /** far above him, a few levels above him, or cut down to his own level (hud/city-map.ts, `foesOf`) */ foes?: 'far' | 'above' | 'meets' | null }
   | { type: 'task'; name: string; what: 'new' | 'done' | 'failed' }
   | { type: 'found'; name: string; /** 'Viewpoint', and how many of them he has now */ word: string; have?: number; of?: number }
   | { type: 'say'; text: string };

@@ -25,7 +25,7 @@ import { Bag } from './bag';
 import { BigMap } from './bigmap';
 import { blows } from './blows';
 import type { Ground } from './chart';
-import { foesOf, levelsOf, SAYS } from './city-map';
+import { foesOf, levelsOf, SAYS, warns } from './city-map';
 import { Compass } from './compass';
 import { h, Meter, put, say } from './dom';
 import { Over } from './over';
@@ -170,7 +170,7 @@ export class Hud {
     // (and what had to wait long is no news any more, but a new level)
     let n = this.toasts.shift(); while (n && n.type !== 'level' && this.clock - (this.since.get(n) ?? this.clock) > STALE) n = this.toasts.shift(); if (!n) return;
     const rows = n.type === 'level' ? [h('small', '', 'Level up'), h('strong', '', `Level ${n.level}`), ...n.gives.map((x) => h('span', '', `New: ${x}`))]
-      : n.type === 'zone' ? [h('strong', '', n.name), ...(n.under ? [h('span', '', n.under)] : []), ...(n.levels ? [h('small', n.foes === 'far' ? 'above' : '', n.levels[0] === n.levels[1] ? `Level ${n.levels[0]}` : `Levels ${n.levels[0]} to ${n.levels[1]}`), ...(n.foes ? [h('small', n.foes === 'far' ? 'above' : '', SAYS[n.foes])] : [])] : [])]
+      : n.type === 'zone' ? [h('strong', '', n.name), ...(n.under ? [h('span', '', n.under)] : []), ...(n.levels ? [h('small', warns(n.foes) ? 'above' : '', n.levels[0] === n.levels[1] ? `Level ${n.levels[0]}` : `Levels ${n.levels[0]} to ${n.levels[1]}`), ...(n.foes ? [h('small', warns(n.foes) ? 'above' : '', SAYS[n.foes])] : [])] : [])]
         : n.type === 'found' ? [h('small', '', n.word), h('strong', '', n.name), ...(n.of ? [h('span', '', `${n.have ?? 0} of ${n.of} found`)] : [])]
           : n.type === 'task' ? [h('small', '', n.what === 'new' ? 'New contract' : n.what === 'done' ? 'Contract done' : 'Contract failed'), h('strong', '', n.name)] : [];
     this.toast.className = `mmo-toast on ${n.type}`; this.toast.replaceChildren(...rows); this.toastLeft = n.type === 'level' ? 3.4 : 2.8;

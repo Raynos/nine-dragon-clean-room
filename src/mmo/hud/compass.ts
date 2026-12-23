@@ -4,7 +4,7 @@ import type { Vec } from '../../core/hook';
 import type { Mmo } from '../state';
 import { asTask, followed } from './quests';
 import { chart, sized, type Ground } from './chart';
-import { foesOf } from './city-map';
+import { foesOf, warns } from './city-map';
 import { h, put, say } from './dom';
 import type { Seen } from './hud';
 import { Plan } from './plan';
@@ -24,7 +24,7 @@ export class Compass {
   draw(dt: number, now: Seen, to: Vec | null, comes: Vec | null = null, todo: string | null = null, only = false, share: number | null = null): void {
     const p = now.hero.pos, { mmo } = this; this.beat += dt; this.plan.follow(now.fight.phys, p, dt, MORE - 4, !!now.deck);
     chart(this.g, sized(this.canvas), { ground: now.deck ? this.ground : null, reach: now.deck && this.ground ? this.ground.reach : REACH, yaw: now.cam.look.yaw, round: true, plan: this.plan, now, mmo, to, beat: this.beat });
-    say(this.zone, mmo.area?.name ?? mmo.zone ?? ''); this.zone.classList.toggle('above', !!mmo.area && foesOf(mmo.area.id, (q) => !!mmo.city?.done(q), mmo.level) === 'far'); const d = to ? Math.hypot(to.x - p.x, to.y - p.y, to.z - p.z) : 0; say(this.far, to ? `${Math.round(d)} m${to.y - p.y > 2.6 ? ' up' : to.y - p.y < -2.6 ? ' down' : ''}` : ''); say(this.todo, todo ?? ''); this.todo.hidden = !todo; this.share.hidden = !todo || share === null; if (share !== null) { put(this.left, 'transform', `scaleX(${Math.max(0, Math.min(1, share)).toFixed(3)})`); this.share.classList.toggle('ends', share < 0.25); } this.track.classList.toggle('now', !!todo); this.track.classList.toggle('only', only); this.drawFight(now, comes, todo); this.drawTasks(p); this.track.hidden = !this.quest.textContent && !todo && (this.goal.hidden || !this.goal.textContent) && this.fight.hidden && !this.tasks.childElementCount;
+    say(this.zone, mmo.area?.name ?? mmo.zone ?? ''); this.zone.classList.toggle('above', !!mmo.area && warns(foesOf(mmo.area.id, (q) => !!mmo.city?.done(q), mmo.level))); const d = to ? Math.hypot(to.x - p.x, to.y - p.y, to.z - p.z) : 0; say(this.far, to ? `${Math.round(d)} m${to.y - p.y > 2.6 ? ' up' : to.y - p.y < -2.6 ? ' down' : ''}` : ''); say(this.todo, todo ?? ''); this.todo.hidden = !todo; this.share.hidden = !todo || share === null; if (share !== null) { put(this.left, 'transform', `scaleX(${Math.max(0, Math.min(1, share)).toFixed(3)})`); this.share.classList.toggle('ends', share < 0.25); } this.track.classList.toggle('now', !!todo); this.track.classList.toggle('only', only); this.drawFight(now, comes, todo); this.drawTasks(p); this.track.hidden = !this.quest.textContent && !todo && (this.goal.hidden || !this.goal.textContent) && this.fight.hidden && !this.tasks.childElementCount;
   }
   /** what a fight asks of him, counted: how many are left here, or how many are on their way and how far off */
   private drawFight(now: Seen, comes: Vec | null, todo: string | null): void {
