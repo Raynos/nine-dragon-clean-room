@@ -782,14 +782,16 @@ export class Climber extends Mover {
   /** on marked holds: how fast up and across (m/s), and what it costs him (stamina a second) */
   protected get climbPace(): { up: number; side: number; cost: number } { return { up: N.climbSpeed, side: N.climbSide, cost: N.climbCost }; }
   private startClimb(h: HoldFace): void {
-    this.hold = h; this.wall = null; this.grounded = false; this.sprinting = false;
+    this.slid = h.slides ?? 0; this.hold = h; this.wall = null; this.grounded = false; this.sprinting = false;
     this.facing = Math.atan2(-h.nx, -h.nz);
     this.setVel(0, 0, 0);
     this.rested(this.pos.y);
     this.enter('climb');
     this.tell({ type: 'grab' });
   }
+  /** m a wet rope still gives under him */ private slid = 0;
   private tickClimb(c: Controls, look: Look, wx: number, wz: number, wl: number): void {
+    if (!this.catches.holds.includes(this.hold!)) return this.letGo(this.hold!.nx, this.hold!.nz);
     const h = this.hold!, p = this.pos, phys = this.place.phys, tx = h.nz, tz = -h.nx, its = this.climbPace, pace = { up: its.up * this.climbs, side: its.side * this.climbs, cost: its.cost };
     if (c.consume('jump')) return this.leapOff(h.nx, h.nz, wx, wz);
     if (c.consume('dodge')) return this.letGo(h.nx, h.nz);
@@ -799,7 +801,7 @@ export class Climber extends Mover {
     let up = c.move.y, across = c.move.x * (right < 0 ? -1 : 1);
     const l = Math.hypot(up, across);
     if (l > 1) { up /= l; across /= l; }
-    if (wl < 0.15) up = across = 0;
+    if (wl < 0.15 || this.slid > 0) up = across = 0;
     const side = (p.x - h.x) * tx + (p.z - h.z) * tz, room = Math.max(0, h.half - 0.3);
     let dy = up * pace.up * DT;
     const ds = clamp(side + across * pace.side * DT, -room, room);
@@ -812,6 +814,7 @@ export class Climber extends Mover {
       const foot = phys.sweepBall(M.bodyRadius - 0.05, p.x, p.y + M.bodyRadius, p.z, 0, -1, 0, -dy + 0.1);
       if (foot < -dy + 0.08 || p.y + dy < h.y0 - 0.3) { this.letGo(); this.noHands = 0.1; this.vel.y = -1; return; }
     }
+    if (this.slid > 0) { const by = Math.min(this.slid, h.slides! / 0.2 * DT); this.slid -= by; dy = p.y - by > h.y0 && phys.sweepBall(M.bodyRadius - 0.05, p.x, p.y + M.bodyRadius, p.z, 0, -1, 0, by + 0.1) > by + 0.08 ? -by : 0; }
     const k = Math.min(1, this.stT / 0.12), x = h.x + tx * ds + h.nx * OFF_WALL, z = h.z + tz * ds + h.nz * OFF_WALL;
     const was = { ...p };
     this.put(lerp(p.x, x, k), p.y + dy, lerp(p.z, z, k));

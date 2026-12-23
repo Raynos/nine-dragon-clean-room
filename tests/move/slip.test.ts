@@ -45,3 +45,24 @@ it('every marked climb of the climbing page keeps it', async () => {
   const y = buildClimbYard(), place = new Place(await Physics.create(), y.geo), h = new Hands(place, y.stations[0].at, y.catches);
   for (const f of y.catches.holds!) expect(h.hero.catches.badSlips(f), f.id).toEqual([]);
 });
+
+describe('holds that come with a district or a story', () => {
+  const bare = (): ReturnType<typeof wall> => { const w = wall(face(0, 20), []); return { ...w, geo: { holds: [], softs: [] } }; };
+  const up = async (h: Hands, y: number): Promise<boolean> => { h.hero.teleport({ x: 0, y, z: -0.6 }); h.stick(0, -1); return h.run(1, () => h.hero.st === 'climb'); };
+  it('are there from `grips` on, once under each name, and gone after `loose`', async () => {
+    const c = bare(), h = new Hands(await yard(c.boxes), { x: 20, y: 0, z: 20 }, c.geo), { catches } = h.hero, own = face(0, 20);
+    expect(await up(h, 4)).toBe(false); catches.grips('rope', [own]); catches.grips('rope', [own]); expect(catches.holds.length).toBe(1); expect(catches.badSlips(own)).toEqual([]); expect(await up(h, 4)).toBe(true);
+    // (he hangs on it when it goes: he falls, and doesn't climb on in the air)
+    h.stick(0, 0); h.run(.5); catches.loose('rope'); h.run(.1); expect(h.hero.st).not.toBe('climb'); h.run(4, () => h.hero.grounded); expect(h.hero.grounded).toBe(true); expect(h.hero.dead).toBe(false); expect(catches.holds.length).toBe(0); expect(await up(h, 4)).toBe(false);
+  });
+  it('a wet rope gives a hand\'s width under him, then it holds, and he climbs on', async () => {
+    const slides = 0.12, c = bare(), h = new Hands(await yard(c.boxes), { x: 20, y: 0, z: 20 }, c.geo); h.hero.catches.grips('rope', [{ ...face(0, 20), slides }]);
+    expect(await up(h, 6)).toBe(true); const from = h.hero.pos.y; h.run(.3); const low = h.hero.pos.y; h.stick(0, 0); h.run(.6); expect(h.hero.st).toBe('climb'); const still = h.hero.pos.y; h.run(1); expect(h.hero.pos.y).toBeCloseTo(still, 2);
+    h.hero.teleport({ x: 0, y: 6, z: -0.6 }); h.stick(0, -1); h.run(1, () => h.hero.st === 'climb'); const taken = h.hero.pos.y; h.stick(0, 0); h.run(.6); expect(taken - h.hero.pos.y).toBeCloseTo(slides, 1); expect(low).toBeGreaterThan(from - slides - .02);
+    const was = h.hero.pos.y; h.stick(0, -1); h.run(1.5); expect(h.hero.pos.y).toBeGreaterThan(was + .5);
+  });
+  it('and none under him where a floor is in the way', async () => {
+    const c = wall(face(0, 20), [ledge(6, 2)]), h = new Hands(await yard(c.boxes), { x: 20, y: 0, z: 20 }, { holds: [], softs: [] }); h.hero.catches.grips('rope', [{ ...face(0, 20), slides: 0.12 }]);
+    expect(await up(h, 6.02)).toBe(true); let low = 9; h.stick(0, 0); h.run(.6, () => { low = Math.min(low, h.hero.pos.y); return false; }); expect(low).toBeGreaterThan(5.97);
+  });
+});

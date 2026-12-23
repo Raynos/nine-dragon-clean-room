@@ -8,7 +8,7 @@ import { landing, throughAwning, type Landing } from './falls';
 import { N } from './numbers';
 
 /** an upright face with holds on it: its middle on the wall, the way out of the wall, half its width, and from where to where */
-export interface HoldFace { id: string; x: number; z: number; nx: number; nz: number; half: number; y0: number; y1: number }
+export interface HoldFace { id: string; x: number; z: number; nx: number; nz: number; half: number; y0: number; y1: number; /** m: a wet rope. It gives so much under him each time he takes hold, and then it holds */ slides?: number }
 /** awning: also a stall roof. sign: a big one. Both break under a long fall and carry him else. net: takes any fall and holds */
 export interface Soft extends BoxCol { id: string; kind: 'awning' | 'sign' | 'net' }
 /** Deep enough (N.waterDeep) it takes any fall; else it is ground with water on it. `yaw`: the box is turned so far about its own
@@ -52,14 +52,14 @@ const ball = new RAPIER.Ball(BALL);
 const TOE = 0.04, toe = new RAPIER.Ball(TOE);
 
 export class Catches {
-  readonly holds: readonly HoldFace[];
+  readonly holds: HoldFace[];
   readonly waters: readonly Water[];
   readonly belts: readonly Belt[];
   readonly softs: { s: Soft; body: RAPIER.RigidBody; broken: boolean }[];
   private readonly byBody = new Map<number, { s: Soft; body: RAPIER.RigidBody; broken: boolean }>();
 
   constructor(readonly phys: Physics, geo: CatchGeo = {}) {
-    this.holds = geo.holds ?? [];
+    this.holds = [...(geo.holds ?? [])];
     this.waters = geo.waters ?? [];
     this.belts = geo.belts ?? [];
     this.softs = (geo.softs ?? []).map((s) => ({ s, body: phys.addStatic([s]), broken: false }));
@@ -67,7 +67,10 @@ export class Catches {
     phys.refreshQueries();
   }
 
-  private readonly named = new Map<string, { s: Soft; body: RAPIER.RigidBody; broken: boolean }[]>();
+  private readonly named = new Map<string, { s: Soft; body: RAPIER.RigidBody; broken: boolean }[]>(); private readonly gripped = new Map<string, readonly HoldFace[]>();
+  /** Marked holds that come with a district or a story, by a name of their own: `loose` takes them out again. Whoever hangs on one then falls (Climber) */
+  grips(name: string, faces: readonly HoldFace[]): void { this.loose(name); this.gripped.set(name, faces); this.holds.push(...faces); }
+  loose(name: string): void { for (const h of this.gripped.get(name) ?? []) this.holds.splice(this.holds.indexOf(h), 1); this.gripped.delete(name); }
   /** What a district brings with it catches him too, as long as that is there; `drop` takes it out again by the same name */
   add(name: string, softs: readonly Soft[]): void {
     this.drop(name); const all = softs.map((s) => ({ s, body: this.phys.addStatic([s]), broken: false }));
