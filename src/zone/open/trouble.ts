@@ -1,6 +1,7 @@
 // Somebody in trouble, now and then, so that the street is never empty between two camps: one man against two, or a thief who runs with what isn't his.
 // They come where he does not look, and whoever has been helped, or has got away, goes the same way.
 import type { Vec } from '../../core/hook';
+import { DUE } from '../../foes/dens';
 import { OWN } from '../../foes/kinds';
 import { Standing } from '../../one/standing';
 import type { GangRole } from '../../hero/gang';
@@ -55,8 +56,12 @@ export class Trouble {
     this.now = { what: 'two', den, spot }; this.tells('Two against one', 'Help the man', spot); return true;
   }
   private sends(s: Standing, x: number, z: number, pace?: number): void { const p = this.at(x, z); s.goes(p.x, p.z, 0, pace); }
+  /** s since somebody should have come and found no place he doesn't look at */
+  private due = 0;
+  /** 12 m from him, else from an end of the street, where he doesn't look; and after a while from its farther end, before his eyes: whoever waits for a thief sees one */
   private runs(): boolean {
-    const { o } = this, h = this.on(o.game.hero.pos), z = [h.z - 12, h.z + 12].find((s) => s > this.t.ends[0] && s < this.t.ends[1] && this.unseen(this.at(0, s))); if (z === undefined) return false;
+    const { o } = this, h = this.on(o.game.hero.pos), [a, b] = this.t.ends, end = Math.abs(a - h.z) > Math.abs(b - h.z) ? a : b;
+    const z = [h.z - 12, h.z + 12].find((s) => s > a && s < b && this.unseen(this.at(0, s))) ?? (this.unseen(this.at(0, end)) || this.due >= DUE ? end : undefined); if (z === undefined) return false;
     // (past him, not away from him: he is to be seen)
     this.shows(this.thief, this.at(0.4, z), z < h.z ? 0 : Math.PI); const to = z < h.z ? this.t.ends[1] : this.t.ends[0]; this.sends(this.thief, 0.4, to, TROUBLE.pace); this.now = { what: 'thief', left: TROUBLE.thief, to };
     o.offers([{ id: 'stop-him', at: this.thief.pos, reach: 2.4, word: 'Stop him', always: true, press: () => this.ends(true) }]); this.tells('Stop, thief', 'Catch him', this.thief.pos); return true;
@@ -68,7 +73,7 @@ export class Trouble {
   }
   tick(dt: number): void {
     const { o, now } = this; for (const s of Object.values(this.made)) { s.tick(dt); s.pos.y += (this.t.floor(this.on(s.pos).z) - s.pos.y) * Math.min(1, dt * 14); }
-    if (!now) { if (o.calm) { this.wait -= dt; const ready = (this.wait < TROUBLE.heads && this.here && this.ready(dt)); if (this.wait <= 0 && ready && !this.begins()) this.wait = 1; } return; }
+    if (!now) { if (o.calm) { this.wait -= dt; const ready = (this.wait < TROUBLE.heads && this.here && this.ready(dt)); if (this.wait <= 0 && ready) { if (this.begins()) this.due = 0; else { this.wait = 1; if (this.here) this.due++; } } } return; }
     if (now.what === 'two') { const { fight } = o; if (fight.dens.cleared(now.den)) this.ends(true); return; }
     if (now.what === 'thief') {
       if (!this.thief.walking) { now.to = now.to === this.t.ends[0] ? this.t.ends[1] : this.t.ends[0]; this.sends(this.thief, 0.4, now.to, TROUBLE.pace); }

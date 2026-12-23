@@ -7,7 +7,7 @@ import { FOES, KINDS, type KindId } from './data';
 import type { Foe } from './foe';
 import type { VariantId } from './variants';
 import type { OwnKind } from './mind';
-import type { Box3, Nav } from './nav';
+import { pathLength, type Box3, type Nav } from './nav';
 
 export interface DenFoe { kind: KindId; /** one of kinds/, in place of `kind` */ own?: OwnKind; variant?: VariantId; at: Vec; facing?: number; /** stays up here: a sniper, or one who drops */ perch?: boolean; rare?: boolean; /** he is somebody, with an entrance, a bar and an end (combat/boss.ts) */ boss?: boolean; /** the first time it comes running to its place from here */ from?: Vec }
 export interface Den {
@@ -34,7 +34,7 @@ export interface Den {
   respawn?: number;
   /** They come back only while he cannot see it: nobody stands there from one picture to the next. From `SEEN` m on he may: a place he walks towards is not empty when he gets there. */
   unseen?: boolean;
-  /** The rest of a gang whose first men have just fallen: they come although he stands there and looks, running in from the edge of the box that is farthest from him */
+  /** He waits for them: the rest of a gang whose first men have just fallen, or the next gang while his contract still needs men of it. They come although he stands there and looks (`entry`) */
   late?: boolean;
   /** Wait for an entrance that can dispatch the whole party. */
   reinforce?: boolean;
@@ -55,10 +55,12 @@ interface Camp {
   /** Which members were defeated, and how much health each survivor still has. */
   dead: Set<number>; deadAt: number; left: Map<number, number>;
   first: boolean; engage: boolean; retryAt: number;
+  /** since when the late ones look for a way in, and how many places they have tried */
+  due?: number; tries: number;
 }
 
-/** m: nobody comes in nearer to him than that */
-const EDGE = 7;
+/** m: nobody comes in nearer to him than that, if there is any other place; and never nearer than `NEAREST`. s: so late, and they come in any case */
+const EDGE = 7, NEAREST = 4.5; export const DUE = 12;
 /** m: a man who appears farther off than this is a few dots in the picture */
 const SEEN = 45;
 
@@ -71,7 +73,7 @@ export class Dens {
   steps: (() => number) | null = null; private readonly next = new Map<string, number>();
   private live = new Map<string, Camp>();
   constructor(private fight: Fight, dens: readonly Den[]) { for (const den of dens) this.add(den); }
-  add(den: Den): void { if (!this.live.has(den.id)) this.live.set(den.id, { den, foes: [], clearedAt: -Infinity, in: false, dead: new Set(), deadAt: 0, left: new Map(), first: true, engage: !!den.coming, retryAt: 0 }); }
+  add(den: Den): void { if (!this.live.has(den.id)) this.live.set(den.id, { den, foes: [], clearedAt: -Infinity, in: false, dead: new Set(), deadAt: 0, left: new Map(), first: true, engage: !!den.coming, retryAt: 0, tries: 0 }); }
   has(id: string): boolean { return this.live.has(id); }
   remove(id: string): void {
     const d = this.live.get(id);
@@ -149,7 +151,7 @@ export class Dens {
       // (in a street camp who gave up is out of it like the dead: he goes with the others, and they come back without him)
       if (d.in && d.den.wounds) for (const x of d.foes) if (x.yielded && x.place >= 0) this.remember(d, x.place);
       // the hero is well away, or the ground under one of them has gone with its cell: all of them, till next time
-      if (d.in && this.over(d) && far > 0 && f.time - d.deadAt >= (d.den.respawn ?? FOES.respawn)) this.empty(d);
+      if (d.in && this.over(d) && (far > 0 || d.den.late) && f.time - d.deadAt >= (d.den.respawn ?? FOES.respawn)) { this.empty(d); /* (whoever keeps them says first who is next) */ if (d.den.late) d.retryAt = f.time + .5; }
       else if (d.in && (d.den.wounds || !d.foes.some((x) => x.yielded)) &&
           ((far > FOES.spawnTo && !d.foes.some((x) => x.awake)) || !d.foes.every((x) => f.ready(x.pos)))) this.empty(d);
       if (!d.in) continue;
@@ -165,11 +167,13 @@ export class Dens {
     if (clearedAt !== -Infinity) {
       if (den.once || (far === 0 && !den.late) || f.time - clearedAt < (den.respawn ?? FOES.respawn)) return false;
       const h = f.hero.pos, near = (p: Vec) => Math.hypot(h.x - p.x, h.y - p.y, h.z - p.z) <= 3;
-      if (den.callAt && (near(den.callAt) || !f.ready(den.callAt))) return false;
-      if (!den.late && (den.foes.some((x) => near(x.at)) || (den.unseen && den.foes.some((x) => Math.hypot(h.x - x.at.x, h.y - x.at.y, h.z - x.at.z) < SEEN && f.seesAt(x.at))))) return false;
+      if (!den.late && den.callAt && (near(den.callAt) || !f.ready(den.callAt))) return false;
+      if (!den.late && (den.foes.some((x) => near(x.at)) || (den.unseen && this.watched(den)))) return false;
     }
     return den.foes.every((x) => f.ready(x.at) && (!first || !x.from || f.ready(x.from)));
   }
+  /** he sees one of their places from near by */
+  private watched(den: Den): boolean { const f = this.fight, h = f.hero.pos; return den.foes.some(({ at }) => Math.hypot(h.x - at.x, h.y - at.y, h.z - at.z) < SEEN && f.seesAt(at)); }
   /** Reinforcements file in through the call point when they can walk back to their posts.
    *  Give each a separate patch of solid floor even in a crowded doorway. */
   private arrival(d: Camp, at: Vec, to: Vec, reserved: readonly Vec[] = []): Vec | undefined {
@@ -183,12 +187,24 @@ export class Dens {
       if (nav.lineClear(p, to) || nav.path(p, to)) return p;
     }
   }
-  /** where one of the late ones comes in: on the edge of the box, out of his sight if there is such a place, else as far from him as it goes */
-  private edge(d: Camp, to: Vec): Vec | undefined {
-    const { min, max } = d.den.box, h = this.fight.hero.pos, all: Vec[] = []; for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, x = Math.sin(a), z = Math.cos(a), k = 1 / Math.max(Math.abs(x), Math.abs(z)); all.push({ x: (min.x + max.x) / 2 + (x * k * (max.x - min.x)) / 2, y: to.y, z: (min.z + max.z) / 2 + (z * k * (max.z - min.z)) / 2 }); }
-    const off = (p: Vec): number => Math.hypot(p.x - h.x, p.z - h.z), worth = (p: Vec): number => off(p) + (this.fight.seesAt(p) ? 0 : 100);
-    for (const p of all.filter((q) => off(q) > EDGE + 2).sort((a, b) => worth(b) - worth(a)).slice(0, 8)) { const at = this.arrival(d, p, to); if (at && off(at) > EDGE) return at; }
+  /** Where the late ones come in: from the edge of the box, else from round him, out of his sight if there is such a place. Too near on every side: the farthest that he doesn't
+   *  look at. Two places a try, for a way that isn't there takes longest to find; and once they are `DUE` late they stand at their posts, whatever he sees */
+  private entry(d: Camp, foes: readonly DenFoe[]): Vec[] | null {
+    const f = this.fight, h = f.hero.pos, nav = d.den.nav ?? f.nav, { min, max } = d.den.box, to = foes[0]!.at, off = (p: Vec): number => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z);
+    d.due ??= f.time; if (f.time - d.due >= DUE) return foes.map(({ at }) => (off(at) > 3 ? at : this.aside(nav, at, off) ?? at));
+    const all: { p: Vec; worth: number }[] = [], adds = (p: Vec, edge: boolean): void => { const m = off(p), far = m > EDGE + 2; if (m >= NEAREST) all.push({ p, worth: Math.min(m, 18) - Math.max(0, m - 18) + (f.seesAt(p) ? 0 : 100) + (far ? (edge ? 200 : 40) : 0) }); };
+    for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, x = Math.sin(a), z = Math.cos(a), k = 1 / Math.max(Math.abs(x), Math.abs(z)); adds({ x: (min.x + max.x) / 2 + (x * k * (max.x - min.x)) / 2, y: to.y, z: (min.z + max.z) / 2 + (z * k * (max.z - min.z)) / 2 }, true); if (i % 2) for (const m of [12, 9.5, 7.5, 5.5]) adds({ x: h.x + x * m, y: h.y, z: h.z + z * m }, false); }
+    all.sort((a, b) => b.worth - a.worth); const n = d.tries; d.tries += 2;
+    for (const { p } of all.slice(n % all.length, (n % all.length) + 2)) {
+      const at = nav.nearest(p, 2.5); if (!at || off(at) < NEAREST || !f.ready(at)) continue; const way = nav.lineClear(at, to) ? [to] : nav.path(at, to, 4000); if (!way || pathLength(at, way) > 45) continue;
+      const in_ = [at]; for (const x of foes.slice(1)) in_.push(this.beside(nav, at, in_) ?? x.at); return in_;
+    }
+    return null;
   }
+  /** room for the next one, next to where the first comes in */
+  private beside(nav: Nav, at: Vec, taken: readonly Vec[]): Vec | null { for (const m of [1.3, 2.4]) for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2, p = nav.nearest({ x: at.x + Math.sin(a) * m, y: at.y, z: at.z + Math.cos(a) * m }, 0.5); if (p && this.fight.ready(p) && !taken.some((q) => crowds(q, p, 1.05)) && nav.lineClear(p, at)) return p; } return null; }
+  /** he stands on that very post: a few steps from it */
+  private aside(nav: Nav, at: Vec, off: (p: Vec) => number): Vec | null { for (const m of [5, 4]) for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2, p = nav.nearest({ x: at.x + Math.sin(a) * m, y: at.y, z: at.z + Math.cos(a) * m }, 1); if (p && off(p) > 3 && this.fight.ready(p) && nav.lineClear(p, at)) return p; } return null; }
   private empty(d: Camp): void {
     const whole = this.whole(d);
     for (const x of d.foes) { if (!whole && x.alive && !x.yielded && x.place >= 0) d.left.set(x.place, x.hp / x.maxHp); this.fight.remove(x); }
@@ -200,8 +216,8 @@ export class Dens {
   private fill(d: Camp): void {
     const entrance = d.clearedAt !== -Infinity ? d.den.callAt : undefined;
     const arrivals: Vec[] = [];
-    // (no way in from any side: they wait until he goes, like everybody)
-    if (d.den.late && d.clearedAt !== -Infinity) for (const x of d.den.foes) { const at = this.edge(d, x.at); if (!at) { d.retryAt = this.fight.time + .5; return; } arrivals.push(at); }
+    if (d.den.late && d.clearedAt !== -Infinity && (outside(this.fight.hero.pos, d.den.box) < 6 || this.watched(d.den))) { const at = this.entry(d, d.den.foes); if (!at) { d.retryAt = this.fight.time + .5; return; } arrivals.push(...at); }
+    d.due = undefined; d.tries = 0;
     if (entrance && d.den.reinforce) for (const x of d.den.foes) {
       const at = this.arrival(d, entrance, x.at, arrivals);
       if (!at) { d.retryAt = this.fight.time + .5; return; }

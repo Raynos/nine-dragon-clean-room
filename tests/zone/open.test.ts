@@ -53,6 +53,9 @@ describe('the open zone', () => {
     let t!: Trouble; const { open, r } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, lane)) }]); r.fight.seesAt = () => false; Object.assign(r.hero.pos, { x: -10, y: 250, z: 120 }); for (let i = 0; i < 40 * 60 && !t.now; i++) open.tick(1 / 60);
     expect(t.now!.what).toBe('thief'); const { pos } = (t as unknown as { thief: { pos: { x: number; z: number } } }).thief; for (let i = 0; i < 20 * 60; i++) { open.tick(1 / 60); expect(pos.x).toBeGreaterThan(-11.9); expect(pos.x).toBeLessThan(-10.7); expect(pos.z).toBeGreaterThan(99); expect(pos.z).toBeLessThan(147.5); }
   });
+  it('lets the thief come although he stands at the end of the lane and looks down it', async () => {
+    for (const z of [101.5, 145, 111]) { let t!: Trouble; const { open, r } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, lane)) }]); r.fight.seesAt = () => true; Object.assign(r.hero.pos, { x: -10, y: 250, z }); let s = 0; for (; s < 60 && !t.now; s += 1 / 60) open.tick(1 / 60); expect(t.now?.what, `from ${z}`).toBe('thief'); expect(s).toBeLessThan(TROUBLE.first + 22); const { pos } = (t as unknown as { thief: { pos: { z: number } } }).thief; expect(Math.abs(pos.z - z)).toBeGreaterThan(15); open.end(); }
+  });
   it('has room for the two while every camp stands, and none beside a man who fights', () => {
     const men = GROUND.camps.flatMap((c) => c.bands.flat()).map((f) => f.at); for (const z of GROUND.trouble!.spots) expect(Math.min(...men.map((m) => Math.hypot(m.x, m.y - groundAt(z), m.z - z))) > ROOM, `z ${z}`).toBe(true);
   });
