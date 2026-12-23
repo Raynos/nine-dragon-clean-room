@@ -17,6 +17,7 @@ interface Somebody {
   /** only between these hours of the city's day, over midnight too. They come and go where he does not see it */ hours?: readonly [from: number, to: number];
   /** only while that camp is beaten, which comes back after so many seconds. They too come and go where he does not see it */ beaten?: readonly [camp: string, secs: number];
   /** what somebody else would have to sew first */ wears?: readonly string[]; /** they are dry here, or carry something: no umbrella */ dry?: boolean;
+  /** a lamp in their left hand, or at their belt if both hands are full. Its light is the district's to make: `lampsOf` says where it hangs */ lamp?: true;
 }
 export interface Stands extends Somebody { at: Vec; /** 0 looks along +z, a quarter turn along +x (rad) */ facing: number; does?: Does; role?: 'vendor' | 'customer' | 'sitter' | 'watcher'; /** the height of their seat (m); a sitter's is a stool's */ seat?: number; /** where they run to from a fight, there and back; left out: they crouch where they are */ away?: readonly Vec[] }
 export interface Stop { /** the number of the point where they stop */ at: number; secs: number; does?: Does; facing?: number; seat?: number }
@@ -27,20 +28,20 @@ export interface People { stands: readonly Stands[]; rounds: readonly Goes[] }
 export interface Hands { pose: Pose | null; holds: readonly Thing[] }
 const JOBS: ReadonlySet<string> = new Set<Job>(['sit', 'carry', 'cook', 'sell', 'watch', 'drum', 'parcel', 'lean', 'kite', 'cheer', 'point', 'duck', 'wave', 'ride', 'astride']);
 const NEEDS: Partial<Record<Pose, readonly Thing[]>> = { umbrella: ['umbrella'], bowl: ['bowl', 'sticks'], eat: ['bowl', 'sticks'], crate: ['crate'], sack: ['sack'], pole: ['pole'], phone: ['phone'], bag: ['bag'], fan: ['fan'], cage: ['cage'], pot: ['pan', 'ladle'], wash: ['tub'], strap: ['pack'] };
-const NONE: Hands = { pose: null, holds: [] }, UNDER: Hands = { pose: 'umbrella', holds: ['umbrella'] };
+const NONE: Hands = { pose: null, holds: [] }, /** (a lamp hangs from the hand as a bag does) */ LAMP: Hands = { pose: 'bag', holds: [] }, UNDER: Hands = { pose: 'umbrella', holds: ['umbrella'] };
 const handsOf = (d: Does | undefined): Hands => { if (!d || JOBS.has(d)) return NONE; const pose = d as Pose; return { pose, holds: NEEDS[pose] ?? [] }; }, jobOf = (d: Does | undefined): Job | undefined => (d && JOBS.has(d) ? (d as Job) : undefined);
 const STOOL = 0.42, VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', 'bun', 'skewer'];
 
 /** what the crowd does not know of somebody: their hands at each stop and on the way, and their hours */
-export interface Own { at: readonly Hands[]; way: Hands; hours: Somebody['hours']; beaten?: Somebody['beaten'] }
+export interface Own { at: readonly Hands[]; way: Hands; hours: Somebody['hours']; beaten?: Somebody['beaten']; lamp?: true }
 /** `rain`: whoever has a hand free and is not in the dry has an umbrella up, two of three */
 export function planOf(people: People, place: string, o: { rain?: boolean } = {}): { plan: TownPlan; own: Map<string, Own> } {
   const residents: Resident[] = [], own = new Map<string, Own>();
   const adds = (p: Somebody, role: Role, i: number, stops: Resident['stops'], walks: Walk[], pace: number, at: readonly Hands[], way: Hands): void => {
     const id = `${place}/${p.id}`, seed = 1 + Math.floor(hash2(i, place.length, 71) * 9000) + i * 17, voice = p.voice ?? VOICES[i % VOICES.length]!; if (own.has(id)) throw new Error(`${id} is there twice`);
-    residents.push({ id, role, voice, kind: p.child ? 'child' : undefined, seed, /* (the old take small steps: faster than this, they slide) */ pace: (voice === 'granny' ? Math.min(pace, 0.64) : pace) * (0.92 + 0.16 * hash2(seed, 5)), stops, walks }); own.set(id, { at, way, hours: p.hours, beaten: p.beaten });
+    residents.push({ id, role, voice, kind: p.child ? 'child' : undefined, seed, /* (the old take small steps: faster than this, they slide) */ pace: (voice === 'granny' ? Math.min(pace, 0.64) : pace) * (0.92 + 0.16 * hash2(seed, 5)), stops, walks }); own.set(id, { at, way, hours: p.hours, beaten: p.beaten, lamp: p.lamp });
   };
-  const wet = (p: Somebody, does: Does | undefined, i: number): Hands => (o.rain && !p.dry && !p.child && !does && hash2(i, 13) < 0.67 ? UNDER : handsOf(does));
+  const wet = (p: Somebody, does: Does | undefined, i: number): Hands => (p.lamp && !does ? LAMP : o.rain && !p.dry && !p.child && !does && hash2(i, 13) < 0.67 ? UNDER : handsOf(does));
   const spot = (at: Vec, face: number, does: Does | undefined, seat: number | undefined, kind: Spot['kind']): Spot => ({ ...at, face, kind: seat !== undefined ? 'sit' : kind, ...(seat !== undefined ? { seat } : {}), dry: true, job: jobOf(does) });
   people.stands.forEach((s, i) => {
     const p = s.role === 'sitter' && s.seat === undefined ? { ...s, seat: STOOL } : s;
@@ -60,6 +61,18 @@ export function planOf(people: People, place: string, o: { rain?: boolean } = {}
   return { plan: { lion: null, sounds: [], district: place, stalls: [], residents, heart: null } as unknown as TownPlan, own };
 }
 function walk(pts: readonly Vec[]): Walk { const out = new Float32Array(pts.length * 4); let s = 0; pts.forEach((p, i) => { const q = pts[i - 1]; if (q) s += Math.hypot(p.x - q.x, p.z - q.z); out.set([p.x, p.y, p.z, s], i * 4); }); return { pts: out, length: s }; }
+
+/** where each lamp hangs that somebody drawn carries (the city's metres), by their id; `HAND`: m aside and up from their feet */
+const lamps = new WeakMap<object, Map<string, Vec>>(), HAND = { aside: 0.24, up: 0.78 } as const;
+const lampsIn = (scene: object): Map<string, Vec> => { let m = lamps.get(scene); if (!m) lamps.set(scene, (m = new Map())); return m; };
+export const lampsOf = (scene: object): ReadonlyMap<string, Vec> => lampsIn(scene);
+/** Who draws the people tells it once a tick: `holds` for each of them, then `told`. The map and its points are always the same ones */
+export class LampsHeld {
+  private readonly here: Map<string, Vec>; private readonly kept = new Map<string, Vec>(); private readonly now = new Set<string>();
+  constructor(scene: object) { this.here = lampsIn(scene); }
+  holds(id: string, { x, y, z }: Vec, facing: number): void { let p = this.kept.get(id); if (!p) this.kept.set(id, (p = { x, y, z })); p.x = x + Math.cos(facing) * HAND.aside; p.y = y + HAND.up; p.z = z - Math.sin(facing) * HAND.aside; this.here.set(id, p); this.now.add(id); }
+  told(): void { for (const id of this.kept.keys()) if (!this.now.has(id)) this.here.delete(id); this.now.clear(); }
+}
 
 /** Somebody else's crowd that is drawn here already (a mission's row of people): these are drawn with it, out of the same bodies, so that a street has one crowd to pay for */
 export interface Joins { joins(more: () => readonly Live[]): void }

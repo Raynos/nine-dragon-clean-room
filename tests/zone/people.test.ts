@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { Crowd } from '../../src/town/crowd';
-import { planOf, shares, type People } from '../../src/zone/people';
+import { LampsHeld, lampsOf, planOf, shares, type People } from '../../src/zone/people';
 import { SPOTS } from '../../src/zone/city/district';
 import part, { footing } from '../../src/zone/open/people';
 import type { Zone } from '../../src/zone/open';
@@ -44,4 +44,10 @@ test('with a wide load on his back they give him more room', () => {
   const gap = (berth?: number): number => { const c = new Crowd(); c.add(planOf({ stands: [{ id: 'cook', at: at(0, 0), facing: 0, does: 'calls' }], rounds: [] }, 'x', { rain: false }).plan); let to = { x: 0, y: 0, z: 0 };
     for (let i = 0; i < 240; i++) c.tick(1 / 30, { hero: at(0.5, 0), vel: at(0, 0), rain: 0, danger: [], keep: [], ready: () => true, feel: () => 0, ...(berth && { berth }) }); for (const a of c.awake) to = a.pos; return Math.hypot(to.x - 0.5, to.z); };
   const usual = gap(); expect(usual).toBeGreaterThan(1.1); expect(gap(1.7)).toBeGreaterThan(usual + 0.3);
+});
+test('who carries a lamp has it in the left hand, no umbrella up, and it is told where it hangs until they are gone', () => {
+  const lit: People = { stands: [{ id: 'waits', at: at(0, 4), facing: 0, lamp: true }, { id: 'cooks', at: at(9, 4), facing: 0, does: 'pot', lamp: true }, { id: 'none', at: at(5, 4), facing: 0 }], rounds: [] }, { own } = planOf(lit, 'here', { rain: true });
+  expect(own.get('here/waits')!.at[0]).toEqual({ pose: 'bag', holds: [] }); expect(own.get('here/cooks')!.at[0]!.pose).toBe('pot'); expect([...own.values()].map((h) => !!h.lamp)).toEqual([true, true, false]);
+  const scene = {}, held = new LampsHeld(scene), there = lampsOf(scene); held.holds('here/waits', at(0, 4), 0); held.told(); const p = there.get('here/waits')!; expect(p.x).toBeGreaterThan(0.2); expect(p.z).toBeCloseTo(4);
+  held.holds('here/waits', at(0, 4), Math.PI / 2); held.told(); expect(there.get('here/waits'), 'the same point').toBe(p); expect(p.z).toBeLessThan(3.8); held.told(); expect(there.size).toBe(0); held.holds('here/waits', at(1, 4), 0); held.told(); expect(there.size).toBe(1);
 });

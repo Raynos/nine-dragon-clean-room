@@ -8,7 +8,7 @@ import type { Live } from '../../crowd/view';
 import { Crowd, type Ball } from '../../town/crowd';
 import type { Part, Zone } from '../open';
 import { away, CARDS, NEAR } from '../city/district';
-import { planOf, sharedOf, type Own, type People } from '../people';
+import { LampsHeld, planOf, sharedOf, type Own, type People } from '../people';
 
 /** a fighter is run from as if he were so wide (m); who comes or goes by the hour does it so far off (m), or where he does not look; feet are set on the steps up to here (m) */
 const WIDE = 1.2, FAR = 32, STEPS = 28, LIGHT = [0.02, 0.022, 0.026] as const, /** the evening sky over a square on whoever turns their back on the lamps: a street at night has 0.4 of it (one/m3/folk.ts) */ OPEN_SKY = 1;
@@ -48,7 +48,7 @@ export default {
       if (now !== due && (p.far > FAR || !o.fight.seesAt(p.pos))) { here.set(id, due); return due; } return now;
     };
     const feel = (from: Vec, x: number, z: number): number | null => footing(o.fight.place.phys, from, x, z);
-    const view = await crowdOf(o, () => list);
+    const view = await crowdOf(o, () => list), held = new LampsHeld(game.scene);
     return {
       tick(dt) {
         comes(); const { hero } = game; danger.length = 0; for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
@@ -57,11 +57,11 @@ export default {
           const h = own.get(a.who.id)!; if (!isHere(a, h)) continue; const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', hands = flees ? null : a.walk ? h.way : h.at[a.i] ?? h.way;
           a.pose = hands?.pose ?? null; a.holds = hands?.holds ?? []; a.own ??= LIGHT.map((v) => v * (0.7 + hash2(a.who.seed, 3))) as unknown as Live['own'];
           if (a.walk && a.far < STEPS) { const hit = o.fight.place.phys.below(a.pos.x, a.pos.y + 0.8, a.pos.z, 1.5); if (hit && 0.8 - hit.t <= RISE) a.pos.y += 0.8 - hit.t; }
-          next.push(a);
+          if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a);
         }
-        list = next;
+        list = next; held.told();
       },
-      draw(dt) { view.draw(dt); }, end() { list = []; view.end(); },
+      draw(dt) { view.draw(dt); }, end() { list = []; held.told(); view.end(); },
     };
   },
 } satisfies Part;
