@@ -70,19 +70,26 @@ export function shortSword(s: number, L = 0.55): THREE.Mesh {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
   const mesh = new THREE.Mesh(g, new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.75 })); mesh.scale.setScalar(s); mesh.name = 'sword'; mesh.castShadow = mesh.receiveShadow = true; return mesh;
 }
-/** Once, after `create` */
-export function sungThings(body: Hero): SungThings {
+/** how her glasses sit (m, times the head's own scale): the lenses' middle `x`, over the head's joint `y`, `z` and how big `r`; the wire between them in its middle, and where it starts, from the lens; each arm from the hinge over the ear, `y` from the lens */
+interface Fit { x: number; y: number; z: number; r: number; bridge: readonly [number, number]; from: readonly [number, number, number]; arm: readonly (readonly [number, number, number])[] }
+const FITS: Readonly<Record<'built' | 'head', Fit>> = {
+  built: { x: 0.0325, y: 0.043, z: 0.108, r: 0.0222, bridge: [0.0085, 0.004], from: [0.0095, 0.004, 0.001], arm: [[0.0555, 0.004, 0.1055], [0.068, 0.008, 0.094], [0.0765, 0.011, 0.05], [0.0795, 0.011, 0.002], [0.079, 0.002, -0.014], [0.0765, -0.016, -0.021]] },
+  // (her finished head has closer eyes and a longer nose than the built-in one; measured on its shape)
+  head: { x: 0.028, y: 0.041, z: 0.105, r: 0.019, bridge: [0.008, -0.001], from: [0.0078, 0.0045, 0], arm: [[0.0478, 0.004, 0.103], [0.0525, 0.008, 0.075], [0.056, 0.011, 0.045], [0.0725, 0.016, 0.017], [0.0768, 0.017, -0.001], [0.0775, 0.007, -0.013], [0.075, -0.012, -0.02]] },
+};
+/** Once, after `create`. `fit`: 'head' as soon as she wears her finished head, 'built' on the face the body brings */
+export function sungThings(body: Hero, fit: keyof typeof FITS = 'built'): SungThings {
   const { rig } = body, { id, m } = rig, s = body.body.s, k = m.hk, gold = new THREE.MeshStandardNodeMaterial({ color: 0xc9983c, roughness: 0.24, metalness: 0.95, emissive: 0xffd890, emissiveIntensity: 0 });
   const glass = new THREE.MeshStandardNodeMaterial({ color: 0xd6e2e4, roughness: 0.06, transparent: true, opacity: 0.16, depthWrite: false, emissive: 0xfff2d8, emissiveIntensity: 0 });
-  const glasses = new THREE.Group(); glasses.name = 'glasses'; const y = m.headY + 0.043 * k, z = 0.108 * k, X = 0.0325 * k;
+  const glasses = new THREE.Group(); glasses.name = 'glasses'; const F = FITS[fit], y = m.headY + F.y * k, z = F.z * k, X = F.x * k;
   const add = (g: THREE.BufferGeometry, mat: THREE.Material): void => { const o = new THREE.Mesh(g, mat); o.castShadow = false; glasses.add(o); }, wire = (at: THREE.Vector3[], r = 0.0011): void => { add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(at), at.length * 3, r * k, 4), gold); };
   const lens = (side: 1 | -1): THREE.Object3D => {
     const o = new THREE.Object3D(); o.position.set(side * X, y, z); o.rotation.y = side * 0.1; o.updateMatrix(); glasses.add(o);
-    add(new THREE.TorusGeometry(0.0222 * k, 0.00125 * k, 5, 22).scale(1.06, 0.84, 1).applyMatrix4(o.matrix), gold); add(new THREE.CircleGeometry(0.022 * k, 20).scale(1.06, 0.84, 1).applyMatrix4(o.matrix), glass);
+    add(new THREE.TorusGeometry(F.r * k, 0.00125 * k, 5, 22).scale(1.06, 0.84, 1).applyMatrix4(o.matrix), gold); add(new THREE.CircleGeometry((F.r - 0.0002) * k, 20).scale(1.06, 0.84, 1).applyMatrix4(o.matrix), glass);
     // (from the hinge back over the ear, and down behind it)
-    wire([[0.0555, 0.004, 0.1055], [0.068, 0.008, 0.094], [0.0765, 0.011, 0.05], [0.0795, 0.011, 0.002], [0.079, 0.002, -0.014], [0.0765, -0.016, -0.021]].map(([x, h, d]) => V(side * x * k, y + h * k, d * k))); return o;
+    wire(F.arm.map(([x, h, d]) => V(side * x * k, y + h * k, d * k))); return o;
   };
-  const lenses = [lens(1), lens(-1)] as const; wire([V(-0.0095 * k, y + 0.004 * k, z + 0.001 * k), V(0, y + 0.0085 * k, z + 0.004 * k), V(0.0095 * k, y + 0.004 * k, z + 0.001 * k)]);
+  const lenses = [lens(1), lens(-1)] as const; const [bx, by, bz] = F.from; wire([V(-bx * k, y + by * k, z + bz * k), V(0, y + F.bridge[0] * k, z + F.bridge[1] * k), V(bx * k, y + by * k, z + bz * k)]);
   hangs(body, id.head, glasses);
   // two thin rings and a broader one on each wrist, loose, no two at the same slant
   const wrist = (sd: 'L' | 'R'): THREE.Group => {
