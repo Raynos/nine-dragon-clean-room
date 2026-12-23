@@ -39,7 +39,7 @@ export const slip = async (w) => {
 };
 
 export default [
-  ['way', 150, async (w) => { if (!(await w.arrives('station-road/travel'))) return; await by(w, [[185.9, 16.9], [188.2, 18.3], [189.6, 19.9], [202.4, 20.9], [202.4, 18.6], [202.2, 16.3]]); const v = await w.is(); w.check('he walks from the road up the steps to the counter', Math.hypot(v.x - 202.2, v.z - 16.3) < 1.6 && Math.abs(v.y - 250.96) < 0.4, w.text(v)); }],
+  ['way', 150, async (w) => { if (!(await w.arrives('station-road/travel'))) return; await by(w, [[187, 16.9], [188.6, 18.7], [189.6, 19.9], [202.4, 20.9], [202.4, 18.6], [202.2, 16.3]]); const v = await w.is(); w.check('he walks from the road up the steps to the counter', Math.hypot(v.x - 202.2, v.z - 16.3) < 1.6 && Math.abs(v.y - 250.96) < 0.4, w.text(v)); }],
   ['talk', 120, async (w) => { await w.put(COUNTER, w.WEST); if (!(await press(w, 'Talk'))) return; const s = await hears(w); w.check('she tells what is in the cupboard', s.step === 'coin' && s.said.length >= 4, JSON.stringify(s)); }],
   ['coin', 90, async (w) => { const was = await story(w); if (!(await press(w, 'Put it in'))) return; const v = await w.until(async () => (await story(w)).bet === 'coin', 6), s = await story(w); w.check('one coin of his is in the tin', s.bet === 'coin' && s.coins === was.coins - 1, `${was.coins} to ${s.coins}, ${w.text(v)}`); await w.wait(4500); const t = await hears(w); w.check('it is Friday, and she says who comes', t.step === 'night' && t.said.length >= 1, JSON.stringify(t)); }],
   ['night', 260, (w) => night(w)],

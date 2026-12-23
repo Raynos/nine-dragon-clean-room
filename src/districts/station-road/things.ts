@@ -65,7 +65,7 @@ const ROAD: readonly Stands<StationRoadName>[] = [
   { name: 'tally-board', along: 21, across: 5.2, turn: -8 }, { name: 'case-stack', along: 17.6, across: 5.2, turn: -6 }, { name: 'case-stack', along: 15.9, across: 5.5, turn: 84 }, { name: 'dock-truck', along: 14.2, across: 4.9, turn: 40 }, { name: 'case-stack', along: 26, across: -3.1, turn: 6 }, { name: 'case-stack', along: 63.6, across: -3.1, turn: -5 }, { name: 'dock-truck', along: 96, across: -3, turn: 95 }, { name: 'tied-parcel', along: 18.9, across: 4.7, turn: 25, soft: true }, { name: 'tied-parcel', along: 19.5, across: 5, turn: -50, soft: true },
 ];
 const OLD: readonly Stands<StationName>[] = [
-  { name: 'ticket-office', along: 39.7, across: 7.26, turn: -24 }, { name: 'post-clock', along: 55.2, across: 4.6, turn: 90 }, { name: 'platform-cart', along: 16.6, across: 7.4, turn: 20 }, { name: 'litter-bin', along: 48.58, across: 4.69, turn: -26 }, { name: 'sack-truck', along: 19.9, across: 6.4, turn: 60 },
+  { name: 'post-clock', along: 55.2, across: 4.6, turn: 90 }, { name: 'platform-cart', along: 16.6, across: 7.4, turn: 20 }, { name: 'litter-bin', along: 48.58, across: 4.69, turn: -26 }, { name: 'sack-truck', along: 19.9, across: 6.4, turn: 60 },
   { name: 'stone-bench', along: 66, across: -2.9, turn: 180 }, { name: 'stone-bench', along: 80, across: -2.9, turn: 180 }, { name: 'fuchsia', along: 40.96, across: 7.13, soft: true }, { name: 'fuchsia', along: 46.61, across: 9.58, soft: true },
 ];
 /** a noodle cart under the lamp at the drop, and where its guests sit */

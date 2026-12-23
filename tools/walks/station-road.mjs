@@ -31,7 +31,7 @@ export default [
     w.check('he buys a thing and pays for it', is.coins < v.coins, `${v.coins} to ${is.coins} coins, the button ${there ? 'was' : 'was not'} there`); await w.key('Escape'); await w.wait(600);
   }],
   // through the hall one comes out at the tea counter, and by its steps to the road again
-  ['through', 60, async (w) => { await w.put([184.5, 250.3, 12.05], w.EAST, 900); let lost = 0; for (const [x, z] of [[191.4, 12.05], [192, 14], [195.4, 14], [196.4, 11.9], [199.5, 11.9], [202.4, 12.4], [202.45, 18.8], [202.4, 21.2], [196, 20.3], [189.4, 19.8], [186.4, 16.8]]) if (await goes(w, x, z, .7, 7) > 1.4) lost++; w.check('through the hall, past the tea counter and round to the road', !lost, w.text(await w.is())); }],
+  ['through', 60, async (w) => { await w.put([184.5, 250.3, 12.05], w.EAST, 900); let lost = 0; for (const [x, z] of [[191.4, 12.05], [192, 14], [195.4, 14], [196.4, 11.9], [199.5, 11.9], [202.4, 12.4], [202.45, 18.8], [202.4, 21.2], [196, 20.3], [189.6, 19.9], [188.6, 18.7], [187, 16.8]]) if (await goes(w, x, z, .7, 7) > 1.4) lost++; w.check('through the hall, past the tea counter and round to the road', !lost, w.text(await w.is())); }],
   // where the railing over the drop had three gaps until 23 December
   ['rail', 60, async (w) => {
     for (const [x, z, ox, oz] of [[175.44, 10.35, 162.36, 16.83], [162.61, -16.74, 149.79, -9.76], [148.51, -39.69, 137.42, -30.19]]) await leap(w, `the railing over the drop at ${z}`, [x, 250.4, z], [ox, oz], 249);

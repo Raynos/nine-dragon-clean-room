@@ -41,12 +41,12 @@ const strolls: Round[] = STROLL.map(([from, to, across, up, dye, carries, pace],
 const by = (x: number, z: number): XZ => { const [a, , b] = byStall(x, z); return [a, b]; };
 
 const LUGGAGE_MAN: XZ = (([x, , z]) => [x, z] as const)(byLuggage(.05, -.8));
-const TICKETS: XZ = [188.5, 17.75], BOARD: XZ = [185.6, 17.1], CART: XZ = [171.25, 5.05];
+const BOARD: XZ = [185.6, 17.1], CART: XZ = [171.25, 5.05];
 export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crowd: Gathering } = {
   crowd,
   stands: [
-    // the queue for tickets, and two who look for their train on the board
-    stand('tickets-1', [187, 17.7], TICKETS, 'bag', 'customer'), stand('board-1', [184.2, 17], BOARD, 'up', 'customer'), stand('board-2', [184, 16.1], BOARD, 'behind', 'customer'),
+    // four who look for their train on the board
+    stand('tickets-1', [183.5, 17.9], BOARD, 'bag', 'customer'), stand('board-1', [184.2, 17], BOARD, 'up', 'customer'), stand('board-2', [184, 16.1], BOARD, 'behind', 'customer'),
     // the noodle cart under the lamp
     stand('cook', [170.65, 4.4], CART, 'pot', 'vendor', { y: ROAD }), stand('noodles-1', [172.6, 5.29], CART, 'bowl', 'sitter', { y: ROAD, seat: .45 }), stand('noodles-2', [172.35, 4.42], CART, 'eat', 'sitter', { y: ROAD, seat: .45, wears: PORTER }),
     // at the stall past the hall's stair: she cooks, one eats at the counter's end, one waits beside it
@@ -57,7 +57,7 @@ export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crow
     stand('steps-1', [188.7, 15.4], [180, 15], 'phone', 'sitter', { y: 250.7, seat: .3 }), stand('steps-2', [188.7, 14.6], [180, 13], 'pockets', 'sitter', { y: 250.7, seat: .3 }), stand('looks-out', spot(50, -3.05), spot(50, -9), 'rail', 'watcher', { y: ROAD }),
     // the porters' corner at the tally board
     stand('tally-1', spot(21, 4.1), spot(21, 6), 'tells', 'vendor', { wears: PORTER }), stand('tally-2', spot(19.9, 4.1), spot(21, 5), 'hears', 'watcher', { wears: PORTER }),
-    stand('waits-1', spot(50.6, 4.3), spot(48.4, 0), 'fold', 'watcher'), stand('waits-2', spot(49.7, 4.4), spot(50.6, 4.3), 'talk', 'watcher'), stand('tickets-2', [187.2, 16.75], TICKETS, 'pockets', 'customer'),
+    stand('waits-1', spot(50.6, 4.3), spot(48.4, 0), 'fold', 'watcher'), stand('waits-2', spot(49.7, 4.4), spot(50.6, 4.3), 'talk', 'watcher'), stand('tickets-2', [184.8, 15.5], BOARD, 'pockets', 'customer'),
   ],
   rounds: [
     { id: 'porter-1', along: way(16, 46, 1.75), carries: 'crate', pace: 1.05, stops: [{ at: 0, secs: 6, does: 'pockets' }, { at: 5, secs: 4 }], wears: PORTER },

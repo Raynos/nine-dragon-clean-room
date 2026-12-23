@@ -114,3 +114,9 @@ test('the railing between the hall\'s landing and the tea counter is out of the 
   // (a piece goes only when the circle round it lies in a `gone` box: src/zone/city/undress.ts)
   for (const z of [11.5, 12.3]) { const r = Math.hypot(.78, .1) / 2; expect((card.gone ?? []).some(({ min, max }) => 200.67 - r >= min.x && 200.67 + r <= max.x && 251.4 >= min.y && 252.5 <= max.y && z - r >= min.z && z + r <= max.z), `the rail at ${z}`).toBe(true); }
 });
+test('from the travel stop one comes past the noodle stall to the tea counter: nothing stands in the passage', () => {
+  // (the ticket office stood so near the stall that nobody came through)
+  const way = [[186, 12.9], [187, 16.9], [188.6, 18.7], [189.6, 19.9], [194, 20.2]] as const, all = stands();
+  way.slice(1).forEach(([bx, bz], i) => { const [ax, az] = way[i]!; for (let k = 0; k <= 1; k += .1) { const x = ax + (bx - ax) * k, z = az + (bz - az) * k; for (const q of all) expect(Math.hypot(q.at[0] - x, q.at[2] - z) - q.half, `${q.name} at ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeGreaterThan(.4);
+    const t = STALL.turn * Math.PI / 180, dx = x - STALL.at[0], dz = z - STALL.at[2], u = Math.abs(dx * Math.cos(t) - dz * Math.sin(t)) - STALL.half[0], v = Math.abs(dx * Math.sin(t) + dz * Math.cos(t)) - STALL.half[2]; expect(Math.max(u, v), `the stall at ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeGreaterThan(.4); } });
+});
