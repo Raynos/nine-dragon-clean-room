@@ -1,0 +1,89 @@
+// The gorge that the seven black streets lie in, both banks of it, under the arches of the river street: the city's own pieces (gorge.json, taken out by
+// tools/zone/gorge.py) in this district's surfaces and light, since the plain city's own light knows no place where none gets in. Seen across the river
+// or from a stair; only the first street has rooms and things (homes.ts, left.ts).
+import * as THREE from 'three/webgpu';
+import { attribute, cameraPosition, dot, float, mix, normalize, positionWorld, sin, smoothstep, time, transformNormalToView, vec2, vec3 } from 'three/tsl';
+import { hash2 } from '../../core/rng';
+import { arch } from '../../look/parts/parts';
+import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import gorge from './gorge.json';
+import { BAYS, FLOOR, GORGE, WATER } from './where';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type N = any;
+type Frame = readonly [x: number, z: number, turn: number];
+const RAD = Math.PI / 180, BACK = -4.2, SLAB = 0.6, SPRING = 53, p = (scan: string, tint: V3, wet: number, grime: number): Paint => ({ scan, tint, wet, grime });
+const PIER = p('concrete-stained', [0.8, 0.78, 0.74], 0.5, 1), STONE = p('paving-granite', [1, 0.97, 0.92], 0.9, 0.6), UNDER = p('concrete-dark', [0.8, 0.8, 0.8], 0.5, 1), WALL = p('concrete-cast', [0.85, 0.83, 0.78], 0.35, 0.9), IRON = p('metal-flaking', [1.4, 0.7, 0.55], 0.8, 0.4), HOLE: Paint = { scan: 'plain', tint: [0.016, 0.017, 0.02], wet: 0.35 };
+const LIME: readonly Paint[] = [p('plaster-mossy', [1.2, 1.15, 1.05], 0.2, 0.8), p('plaster-teal', [1.05, 1.2, 1.1], 0.2, 0.8), p('plaster-pink', [1.15, 1, 0.95], 0.2, 0.8), p('concrete-boards', [1, 0.95, 0.9], 0.2, 0.9)], DOORS: readonly Paint[] = [p('wood-planks', [0.6, 0.45, 0.35], 0.2, 0.7), p('metal-green', [0.8, 0.9, 0.8], 0.3, 0.7), p('wood-dark', [0.9, 0.5, 0.4], 0.2, 0.7)];
+/** in a frame of a bank, whose +z looks over the river: x along the street, `on` the way in which the arches are counted */
+const put = ([x, z, t]: Frame, a: number, out: number, y: number): V3 => { const c = Math.cos(t * RAD), s = Math.sin(t * RAD); return [x + a * c + out * s, y, z - a * s + out * c]; };
+interface Bank { frames: readonly Frame[]; on: 1 | -1; first: number; east: boolean }
+const BANKS: readonly Bank[] = [{ frames: gorge.east as unknown as Frame[], on: 1, first: gorge.first.east, east: true }, { frames: (gorge.west as unknown as Frame[]).map(([x, z, t]): Frame => [x, z, t + 180]), on: -1, first: gorge.first.west, east: false }];
+const tops = gorge.rows, ceiling = (j: number): number => (tops[j + 1] ?? SPRING + SLAB) - SLAB;
+/** is that bay part of the first street, which has fronts of its own? */
+const ours = (b: Bank, i: number, j: number): boolean => b.east && Math.abs(tops[j]! - FLOOR) < 0.1 && (BAYS as readonly number[]).includes(b.first + i);
+/** four corners of the bay after a frame, edge and back, from left to right as one sees it from the river */
+function corners(b: Bank, i: number, y: number): { e0: V3; e1: V3; b0: V3; b1: V3 } { const [f, g] = b.east ? [b.frames[i]!, b.frames[i + 1]!] : [b.frames[i + 1]!, b.frames[i]!], o = 2; return { e0: put(f, -o, 1, y), e1: put(g, -o, 1, y), b0: put(f, -o, BACK, y), b1: put(g, -o, BACK, y) }; }
+const by = (v: V3, y: number): V3 => [v[0], y, v[2]];
+const face = (s: Shape, a: V3, c: V3, y0: number, y1: number, paint: Paint): void => s.quad(by(a, y0), by(c, y0), by(c, y1), by(a, y1), paint);
+
+export function banks(s: Shape): void {
+  for (const b of BANKS) for (let i = 0; i < b.frames.length; i++) {
+    const f = b.frames[i]!, seed = b.first + i + (b.east ? 0 : 100), r = (k: number): number => hash2(seed + 700, k);
+    s.at([f[0], 0, f[1]], f[2], () => s.box([-2, WATER - 2, BACK], [2, SPRING, -1], PIER, { bevel: 0.06, skip: 'yY' }));
+    if (i + 1 >= b.frames.length) continue;
+    { const { b0, b1 } = corners(b, i, 0); face(s, b0, b1, WATER - 2, SPRING + 1, WALL); }
+    for (let j = 0; j < tops.length; j++) {
+      const y = tops[j]!, { e0, e1, b0, b1 } = corners(b, i, y), mine = ours(b, i, j), down: V3 = [0, -1, 0];
+      if (!mine) { s.quad(e0, e1, b1, b0, STONE, { normal: [0, 1, 0] }); face(s, e0, e1, y - SLAB, y, PIER); s.quad(by(e0, y - SLAB), by(e1, y - SLAB), by(b1, y - SLAB), by(b0, y - SLAB), UNDER, { normal: down }); }
+      if (mine) continue;
+      // two homes at the back, a door in the pier: what one sees of a street from the other bank
+      const top = ceiling(j), dir = b.on, at: V3 = put(f, dir * 2, BACK + 0.06, y), g = b.frames[i + 1]!, to: V3 = put(g, -dir * 2, BACK + 0.06, y), l = dir > 0 ? at : to, q = dir > 0 ? to : at, turn = Math.atan2(-(q[2] - l[2]), q[0] - l[0]) / RAD, wide = Math.hypot(q[0] - l[0], q[2] - l[2]);
+      s.at([(l[0] + q[0]) / 2, y, (l[2] + q[2]) / 2], turn, () => {
+        const w = wide / 2, lime = LIME[Math.floor(r(j * 9) * LIME.length)]!, high = Math.min(5.4, top - y - 0.4); s.quad([-w, 0, 0], [w, 0, 0], [w, high, 0], [-w, high, 0], lime);
+        for (const e of [-1, 1]) { const x = e * w * 0.5, door = DOORS[Math.floor(r(j * 9 + e + 2) * DOORS.length)]!; s.box([x - 0.5, 0, 0], [x + 0.5, 2.1, 0.05], door, { skip: 'zy' }); s.quad([x - e * 1.15 - 0.4, 1, 0.03], [x - e * 1.15 + 0.4, 1, 0.03], [x - e * 1.15 + 0.4, 2, 0.03], [x - e * 1.15 - 0.4, 2, 0.03], HOLE); if (high > 4.6) s.quad([x - 0.6, 3.3, 0.03], [x + 0.6, 3.3, 0.03], [x + 0.6, 4.4, 0.03], [x - 0.6, 4.4, 0.03], HOLE); }
+        s.box([-w, Math.min(2.55, high), 0], [w, Math.min(2.62, high), 0.7], IRON, { skip: 'z' });
+      });
+      if (r(j * 9 + 5) < 0.75) s.at(put(f, 0, -1, y), f[2], () => { const x = r(j * 9 + 6) < 0.5 ? -0.7 : 0.7; s.box([x - 0.5, 0, 0], [x + 0.5, 2.1, 0.06], DOORS[Math.floor(r(j * 9 + 7) * DOORS.length)]!, { skip: 'zy' }); s.quad([-x - 0.45, 1, 0.02], [-x + 0.45, 1, 0.02], [-x + 0.45, 2, 0.02], [-x - 0.45, 2, 0.02], HOLE); });
+    }
+  }
+  // the arches, and between them the dark underside of the river street
+  const over = [...gorge.arches as unknown as number[][]].sort((a, b) => a[2]! - b[2]!);
+  over.forEach(([x, y, z, wide, high, deep, turn, half, , rise], i) => {
+    s.at([x!, y! - high! / 2, z!], turn!, () => arch(s, { span: half! * 2, rise: rise!, deep: deep! - 0.4, over: high! - rise! - 0.25, foot: wide! / 2 - half!, paint: PIER, steps: 14 }));
+    const n = over[i + 1]; if (!n) return; const c = (q: readonly number[], e: number): V3 => { const t = q[6]! * RAD; return [q[0]! + e * 19 * Math.cos(t), 63.7, q[2]! - e * 19 * Math.sin(t)]; }, a = over[i]!; s.quad(c(a, -1), c(a, 1), c(n, 1), c(n, -1), UNDER, { normal: [0, -1, 0] }); s.quad(c(a, -1), c(n, -1), c(n, 1), c(a, 1), UNDER, { normal: [0, -1, 0] });
+  });
+}
+/** the stairwells, the ford and the stair from the gate, with their railings */
+export function wells(s: Shape): void {
+  for (const [x, y, z, l, h, w, t] of gorge.walls as unknown as number[][]) s.at([x!, y!, z!], t!, () => s.box([-l! / 2, -h! / 2, -w! / 2], [l! / 2, h! / 2, w! / 2], h! > 2 ? WALL : PIER, { top: STONE }));
+  for (const [ax, ay, az, bx, by_, bz, n, deep, wide] of gorge.flights as unknown as number[][]) {
+    const turn = Math.atan2(bx! - ax!, bz! - az!) / RAD, rise = (by_! - ay!) / (n! - 1); for (let i = 0; i < n!; i++) { const k = i / (n! - 1); s.at([ax! + (bx! - ax!) * k, ay! + (by_! - ay!) * k, az! + (bz! - az!) * k], turn, () => s.box([-wide! / 2, -Math.abs(rise) - 0.06, -deep! / 2 - 0.02], [wide! / 2, 0, deep! / 2 + 0.02], STONE)); }
+  }
+  for (const [ax, ay, az, bx, by_, bz, high] of gorge.rails as unknown as number[][]) {
+    const up = high! / 2 - 0.03, near = Math.abs(ay! - FLOOR) < 7 && az! < 160, a = (d: number): V3 => [ax!, ay! + d, az!], b = (d: number): V3 => [bx!, by_! + d, bz!]; for (const d of near ? [up, 0] : [up]) s.tube([a(d), b(d)], 0.024, IRON, near ? 6 : 3);
+    for (const k of near ? [0, 0.5, 1] : [0, 1]) { const x = ax! + (bx! - ax!) * k, y = ay! + (by_! - ay!) * k, z = az! + (bz! - az!) * k; s.tube([[x, y - up - 0.05, z], [x, y + up, z]], 0.018, IRON, near ? 5 : 3); }
+  }
+}
+interface Yawed { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
+/** the same as boxes, for the light: hidden pieces of the city are out of its way, so what is drawn here has to be told anew */
+export function gorgeSolids(): Yawed[] {
+  const out: Yawed[] = [], add = ([x, , z]: V3, y0: number, y1: number, hx: number, hz: number, turn: number): void => { out.push({ x, y: (y0 + y1) / 2, z, hx, hy: (y1 - y0) / 2, hz, yaw: turn * RAD }); };
+  for (const b of BANKS) b.frames.forEach((f, i) => {
+    add(put(f, 0, (BACK - 1) / 2, 0), WATER - 2, SPRING, 2, (-1 - BACK) / 2, f[2]); const g = b.frames[i + 1]; if (!g) return;
+    const t = (f[2] + g[2]) / 2, m: V3 = [(f[0] + g[0]) / 2, 0, (f[1] + g[1]) / 2], c: Frame = [m[0], m[2], t], half = Math.hypot(g[0] - f[0], g[1] - f[1]) / 2; add(put(c, 0, BACK - 1.6, 0), WATER - 2, SPRING + 11, half + 1, 1.5, t); for (const y of tops) add(put(c, 0, (BACK + 1) / 2, 0), y - SLAB, y, half + 0.1, (1 - BACK) / 2, t);
+  });
+  for (const [x, y, z, l, h, w, t] of gorge.walls as unknown as number[][]) if (l! * h! * w! > 1) out.push({ x: x!, y: y!, z: z!, hx: l! / 2, hy: h! / 2, hz: w! / 2, yaw: t! * RAD });
+  return out;
+}
+
+/** The river between the banks: black, and wherever a lamp stands over it a long broken streak of its light. One draw, no picture */
+export function river(): THREE.Mesh {
+  const pos: number[] = [], along: number[] = [], idx: number[] = [], [east, west] = BANKS as [Bank, Bank]; let run = 0; const n = Math.min(east.first + east.frames.length, west.first + west.frames.length);
+  for (let k = west.first; k < n; k++) { const a = put(west.frames[k - west.first]!, 0, 0, 0), b = put(east.frames[k - east.first]!, 0, 0, 0), i = k - west.first; if (i) run += 9.3; pos.push(a[0], WATER, a[2], b[0], WATER, b[2]); along.push(run, 0, run, 20); if (i) { const q = i * 2; idx.push(q - 2, q, q - 1, q - 1, q, q + 1); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setAttribute('stream', new THREE.Float32BufferAttribute(along, 2)); g.setIndex(idx);
+  const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.2, metalness: 0, side: THREE.DoubleSide }), s: N = attribute('stream', 'vec2'), t: N = time; let lean: N = vec2(0, 0);
+  for (const [x, z, long, pace, tall] of [[0.94, 0.34, 2.9, 0.9, 1], [0.8, -0.6, 1.5, 1.2, 0.8], [0.99, 0.12, 0.74, 1.5, 0.55], [0.5, 0.86, 0.41, 1.1, 0.4]] as const) lean = lean.add(vec2(x, z).mul(sin(dot(s, vec2(x, z)).sub(t.mul(pace)).div(long).mul(6.283).add(sin(s.y.mul(0.9 / long).add(s.x.mul(0.17))).mul(1.6))).mul(tall * 0.06)));
+  const off: N = cameraPosition.sub(positionWorld), far: N = smoothstep(80, 8, off.length()), k: N = lean.mul(far.mul(0.75).add(0.25)); m.normalNode = normalize(transformNormalToView(normalize(vec3(k.y, 1, k.x)))); m.colorNode = mix(vec3(0.012, 0.018, 0.02), vec3(0.03, 0.04, 0.042), float(1).sub(normalize(off).y.abs())); m.name = 'Black river';
+  const mesh = new THREE.Mesh(g, m); mesh.name = 'black river'; mesh.receiveShadow = true; void GORGE; return mesh;
+}

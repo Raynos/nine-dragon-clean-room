@@ -1,0 +1,12 @@
+// What is drawn of the street without a picture, so that a worker can do it while he is still elsewhere (src/zone/city/shapes.ts).
+import { Green } from '../../look/green/green';
+import { Shape } from '../../look/parts/shape';
+import type { Shapes } from '../../zone/city/shapes';
+import { banks, gorgeSolids, wells } from './gorge';
+import { homes } from './homes';
+import { decks, ground, railings, solidsOf, washing } from './street';
+
+export const shapes: Shapes = () => {
+  const walls = new Shape(), floor = new Shape(), wet = new Shape(), cloth = new Green(); homes(walls); ground(floor, wet); decks(floor); railings(floor); washing(cloth, floor); const far = new Shape(); banks(far); wells(far); const { ground: solids, light } = solidsOf();
+  return { look: { shapes: { homes: walls, street: floor, gorge: far }, cloth }, lamps: [], prints: [], solids: [...light, ...gorgeSolids()], ground: { solids } };
+};

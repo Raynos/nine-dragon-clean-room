@@ -1,0 +1,20 @@
+// D12, Black Streets, levels 10 to 12: seven dark streets one over the other under the river street, left in one night a year ago.
+//
+//   Shape      seven rows of arches over a river, homes in the piers and in the rock behind them.
+//   Moving     along the edge, over drying decks, up and down four stairwells.
+//   Light      none that hangs. Every lamp is in somebody's hand or was set down by somebody. A window he lights stays lit.
+//   Landmark   the white line along the edge, and the washing that nobody took in.
+//   Trade      what people come back to fetch.
+//   Runs it    Fok, watchman: one street, forty doors, two lamps.
+//   Only here  forty dark windows to be lit, one after the other.
+//   Sound      the river, steps that come back from the other bank, one's own flame.
+import type { Card } from '../../zone/city/district';
+import river from './covers.json';
+import { BOX, GORGE, spot } from './where';
+
+export const card: Card = {
+  id: 'black-streets', number: 12, name: 'Black Streets', box: BOX,
+  covers: [GORGE, ...river.boxes.map(([x0, z0, x1, z1]) => ({ min: { x: x0!, y: river.from_, z: z0! }, max: { x: x1!, y: GORGE.max.y, z: z1! } }))],
+  walk: [BOX], stops: { stop: 'Black Streets' },
+  spots: { stop: spot(9, 2.6, -0.2, 90), deck: spot(9, 3.4, 2.2, 90), edge: spot(10, 3, 3.6, -90), bay: spot(9, 4.6, 0.6, 180), upstream: spot(7, 4, 2, -90), downstream: spot(11, 0, 0.2, 90) },
+};
