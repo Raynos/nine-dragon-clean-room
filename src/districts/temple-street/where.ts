@@ -26,5 +26,7 @@ export const PIECE = [1.8, 53.4] as const;
 /** where the floor ends at the gorge, along the hollow */
 const EDGE = [[-3, 6.9], [12, 6.9], [16, 5.5], [24, 5.1], [28, 4.3], [32, 3.6], [40, 3], [44, 2.3], [48, 1.6], [56, 1.4]] as const;
 export const edge = (s: number): number => { const i = Math.max(1, EDGE.findIndex(([z]) => z >= s)), [z0, q0] = EDGE[i - 1]!, [z1, q1] = EDGE[i]!; return q0 + ((q1 - q0) * (s - z0)) / (z1 - z0); };
+/** the table with paper gifts, against the gold beater's side: its middle, front to the south */
+export const GIFTS = { q: -5, s: 10.8 } as const;
 /** The urn for whoever has no wall to put a stick at: bronze, full of ash, between two columns with the gorge behind it */
 export const URN = { q: -0.2, s: 15.5, r: 0.78 } as const;

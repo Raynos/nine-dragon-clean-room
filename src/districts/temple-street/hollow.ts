@@ -6,14 +6,17 @@ import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
 import { BACK, BURIAL, CEILING, COLUMN, FRONT, HOUSES, PIECE, RIB, URN, edge } from './where';
 import { pipes, rail } from '../../look/parts/parts';
 import { EMBER_LIGHT } from './coils';
+import { strings, votives } from './paper';
 
 const STONE: Paint = { scan: 'concrete-cast', tint: [0.6, 0.62, 0.65], grime: 0.8, wet: 0 }, SOOT: Paint = { scan: 'concrete-dark', tint: [0.52, 0.55, 0.6], grime: 1, wet: 0 }, HIGH: Paint = { scan: 'concrete-boards', tint: [0.25, 0.27, 0.32], grime: 1, wet: 0 }, ROCK: Paint = { scan: 'rock-dark', tint: [0.6, 0.55, 0.5], grime: 0.9, wet: 0 };
 const ASH: Paint = { scan: 'plain', tint: [0.36, 0.38, 0.41], wet: 0 }, BRONZE: Paint = { scan: 'metal-flaking', tint: [0.75, 0.56, 0.3], grime: 0.6, wet: 0.2 }, STICK: Paint = { scan: 'plain', tint: [0.35, 0.03, 0.02], wet: 0 }, TIP: Paint = { scan: 'plain', tint: [1, 0.3, 0.06], glow: 1, wet: 0 };
 
+/** ash on the floor, warmer and darker than on the ledges: from its rim, where the stone shows through, to its middle */
+const DRIFT: readonly Paint[] = [[0.105, 0.09, 0.074], [0.15, 0.13, 0.108], [0.21, 0.18, 0.15]].map(([r, g, b]) => ({ scan: 'plain', tint: [r!, g!, b!], wet: 0 }));
 /** ash that has gathered: a low heap, flat at its rim */
 function heap(s: Shape, x: number, z: number, wide: number, deep: number, high: number, seed: number): void {
   const n = 14, m = 4, at = (k: number, j: number): V3 => { const a = (k / n) * Math.PI * 2, u = j / m, w = 1 + (hash2(seed, k % n) - 0.5) * 0.4; return [x + Math.cos(a) * wide * u * w, 0.018 + high * (1 - u * u) ** 1.5, z + Math.sin(a) * deep * u * w]; };
-  for (let j = 0; j < m; j++) for (let k = 0; k < n; k++) s.quad(at(k + 1, j + 1), at(k, j + 1), at(k, j), at(k + 1, j), ASH);
+  for (let j = 0; j < m; j++) for (let k = 0; k < n; k++) s.quad(at(k + 1, j + 1), at(k, j + 1), at(k, j), at(k + 1, j), DRIFT[Math.min(2, m - 1 - j)]!);
 }
 /** three sticks of incense, or more, in a tin on the floor or on a sill */
 export function sticks(s: Shape, x: number, y: number, z: number, n: number, seed: number, tin = true): void {
@@ -38,8 +41,8 @@ const WOODEN: Paint = { ...P.wood, tint: [0.42, 0.33, 0.26] };
 /** One side of a column, 3.2 m wide, front at z = 0: a niche, long strips of red paper beside and over it, a pipe */
 function panel(s: Shape, seed: number, holds: boolean): void {
   const r = (k: number): number => hash2(seed + 700, k), l = COLUMN.half - 0.3; if (holds) niche(s, (r(90) - 0.5) * 0.5, 0.98, seed);
-  for (const k of [-1, 1]) if (r(k + 2) < 0.85) { const x = k * (1.12 + r(k + 4) * 0.08), y = holds ? 1.2 : 1.5, h = 1.35 + r(k + 8) * 0.3; for (let i = 0; i < 4; i++) { const a = y + (h * i) / 4, b = y + (h * (i + 1)) / 4, d = (i: number): number => 0.012 + (i === 0 ? 0.05 : 0) + 0.01 * (i % 2); s.quad([x - 0.12, a, d(i)], [x + 0.12, a, d(i)], [x + 0.12, b, d(i + 1)], [x - 0.12, b, d(i + 1)], PAPERS[0]!); } }
-  if (!holds) for (let i = 0; i < 9; i++) { const x = (r(i + 20) - 0.5) * 1.7, y = 1.3 + r(i + 30) * 0.95, w = 0.05 + r(i + 40) * 0.045, h = w * 1.7; if (i < 4) s.bill(Math.floor(r(i + 50) * 12), [x, y, 0.012 + i * 0.002], 0.34 + r(i + 60) * 0.2); else s.quad([x - w, y - h, 0.006 + i * 0.002], [x + w, y - h + 0.02, 0.006 + i * 0.002], [x + w, y + h, 0.006 + i * 0.002], [x - w, y + h - 0.02, 0.03], PAPERS[i % 4]!); }
+  for (const k of [-1, 1]) if (holds && r(k + 2) < 0.85) { const x = k * (1.12 + r(k + 4) * 0.08), y = 1.2, h = 1.35 + r(k + 8) * 0.3; for (let i = 0; i < 4; i++) { const a = y + (h * i) / 4, b = y + (h * (i + 1)) / 4, d = (i: number): number => 0.012 + (i === 0 ? 0.05 : 0) + 0.01 * (i % 2); s.quad([x - 0.12, a, d(i)], [x + 0.12, a, d(i)], [x + 0.12, b, d(i + 1)], [x - 0.12, b, d(i + 1)], PAPERS[0]!); } }
+  if (!holds) votives(s, seed);
   if (r(70) < 0.4) s.at([l + 0.14, 0, 0], 0, () => pipes(s, { from: 0.5, to: 21, count: 2, radius: 0.045, paint: P.iron }));
 }
 function columns(s: Shape): void {
@@ -94,7 +97,7 @@ function burial(s: Shape): void {
   s.at([BURIAL.q, 0, BURIAL.s], 90, () => {
     const w = BURIAL.wide / 2, h = BURIAL.high; for (const k of [-1, 1]) { s.box([k > 0 ? w : -w - 1.1, 0, -0.42], [k > 0 ? w + 1.1 : -w, 5.4, 0.36], STONE, { bevel: 0.05, skip: 'yz' }); s.box([k > 0 ? 0.012 : -w, 0.02, -0.16], [k > 0 ? w : -0.012, h, 0], { ...STONE, tint: [0.44, 0.42, 0.39] }, { bevel: 0.03, skip: 'yz' }); s.tube([[k * 0.22, 1.32, 0.02], [k * 0.22, 1.24, 0.09], [k * 0.22, 1.1, 0.09], [k * 0.22, 1.02, 0.02]], 0.018, P.iron, 6); }
     s.box([-w - 0.001, h, -0.42], [w + 0.001, 5.4, 0.36], STONE, { bevel: 0.03, skip: 'xXz' }); s.box([-w - 1.3, 5.4, -0.42], [w + 1.3, 5.72, 0.55], STONE, { bevel: 0.05, skip: 'z' }); s.box([-w - 0.3, 0, 0], [w + 0.3, 0.1, 0.75], STONE, { bevel: 0.03, skip: 'y' });
-    for (const k of [-1, 1]) sticks(s, k * (w + 0.35), 0.1, 0.62, 7, 700 + k); s.lamp({ at: [0, 1.1, 1.5], colour: EMBER_LIGHT, power: 7, reach: 5, kind: 'lamp' });
+    for (const k of [-1, 1]) sticks(s, k * (w + 0.35), 0.1, 0.62, 7, 700 + k); s.lamp({ at: [0, 1.1, 1.5], colour: EMBER_LIGHT, power: 4, reach: 4, kind: 'lamp' });
   });
 }
 function urn(s: Shape): void {
@@ -102,18 +105,26 @@ function urn(s: Shape): void {
   for (let i = 0; i + 1 < rows.length; i++) for (let k = 0; k < n; k++) s.quad(at(i + 1, k), at(i + 1, k + 1), at(i, k + 1), at(i, k), BRONZE);
   s.at([URN.q, 0.97, URN.s], 0, () => heap(s, 0, 0, 0.62, 0.62, 0.07, 990)); for (const k of [-1, 1]) s.tube([[URN.q, 0.82, URN.s + k * 0.7], [URN.q, 0.98, URN.s + k * 0.98], [URN.q, 1.24, URN.s + k * 0.98], [URN.q, 1.3, URN.s + k * 0.84]], 0.045, BRONZE, 8, true);
   for (let i = 0; i < 26; i++) { const a = hash2(i, 991) * 6.28, r = Math.sqrt(hash2(i, 992)) * 0.5; sticks(s, URN.q + Math.cos(a) * r, 0.95, URN.s + Math.sin(a) * r, 1, 993 + i, false); }
-  s.lamp({ at: [URN.q, 1.6, URN.s], colour: EMBER_LIGHT, power: 4, reach: 5, kind: 'lamp' });
+  heap(s, URN.q, URN.s, 1.45, 1.3, 0.07, 996); heap(s, URN.q - 1.1, URN.s + 1.0, 0.8, 0.45, 0.04, 997);
+  // embers under the ash, along the rim
+  s.tube(Array.from({ length: 25 }, (_, k): V3 => { const a = (k / 24) * Math.PI * 2; return [URN.q + Math.cos(a) * 0.63, 1.0, URN.s + Math.sin(a) * 0.63]; }), 0.014, { ...TIP, glow: 0.7 }, 5);
+  s.lamp({ at: [URN.q, 1.42, URN.s], colour: [1, 0.24, 0.05], power: 11, reach: 4.2, kind: 'lamp' });
 }
 /** a rail where the floor ends, the gorge under it */
 const RAIL = Array.from({ length: 18 }, (_, i): V3 => { const z = PIECE[0] - 1.4 + i * 3.2; return [edge(z) - 0.42, 0.16, z]; });
 /** the evening comes in between the columns, blue */
-function evening(s: Shape): void { for (let i = 0; i + 1 < FRONT.length; i++) { const z = (FRONT[i]![1] + FRONT[i + 1]![1]) / 2; s.lamp({ at: [edge(z) - 0.2, 5.2, z], colour: [0.3, 0.5, 1], power: 13, reach: 9, kind: 'lamp' }); } }
+function evening(s: Shape): void {
+  // and a little of it high up at the back, on ribs and doors
+  for (let i = 0; i + 1 < BACK.length; i++) s.lamp({ at: [-8.4, 11.5, (BACK[i]![1] + BACK[i + 1]![1]) / 2], colour: [0.25, 0.46, 1], power: 12, reach: 9, kind: 'lamp' });
+  for (let i = 0; i + 1 < FRONT.length; i++) { const z = (FRONT[i]![1] + FRONT[i + 1]![1]) / 2; s.lamp({ at: [edge(z) - 0.2, 5.2, z], colour: [0.3, 0.5, 1], power: 13, reach: 9, kind: 'lamp' }); } }
 export function hollow(s: Shape): void {
-  evening(s);
+  evening(s); for (const i of [1, 3]) { const [q, a] = BACK[i]!, [, b] = BACK[i + 1]!; s.at([q + 0.9, 0, (a + b) / 2], 90, () => strings(s, i * 7, (b - a) / 2 - COLUMN.half)); }
   rail(s, RAIL, { high: 0.95, paint: P.iron, every: 1.6 }); s.sweep([[-0.2, -0.5], [0.22, -0.5], [0.22, 0], [-0.2, 0]], RAIL, STONE);
   floor(s); columns(s); roof(s); doors(s); burial(s); urn(s); }
 /** in the hollow's metres, x across and z along it. The burial door stays shut: its stair is a mission's */
 export const SOLID: readonly Solid[] = [
   ...RAIL.slice(1).map(([x, y, z], i): Solid => { const [a, , c] = RAIL[i]!, h = Math.atan2(x - a, z - c) / 2; return { x: (x + a) / 2, y: y + 0.45, z: (z + c) / 2, hx: 0.1, hy: 0.6, hz: Math.hypot(x - a, z - c) / 2, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' }; }),
   { x: URN.q, y: 0.55, z: URN.s, hx: 0.62, hy: 0.55, hz: 0.62, tone: 'wall' }, { x: BURIAL.q, y: BURIAL.high / 2, z: BURIAL.s, hx: 0.3, hy: BURIAL.high / 2, hz: BURIAL.wide / 2, tone: 'wall' },
+  // the wall of stone doors stands before the city's rock: without this he walks into it up to his hat
+  { x: BURIAL.q - 0.92, y: 9, z: (PIECE[0] + PIECE[1]) / 2, hx: 0.74, hy: 9, hz: (PIECE[1] - PIECE[0]) / 2 + 0.5, tone: 'wall' },
 ];

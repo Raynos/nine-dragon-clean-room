@@ -1,9 +1,10 @@
 // Who works and who mourns in Temple Street. By day there is work behind every door; from the evening on most of them are gone, and those who are left come to the
 // urn and to the wall. The nearest to the hollow's middle first: on a phone the end of each list is left out. Data only; an id never changes once it is out.
 import type { Vec } from '../../core/hook';
+import type { Gathering } from '../../zone/gather';
 import type { Does, Goes, People, Stands } from '../../zone/people';
 import { card } from './card';
-import { BURIAL, HOUSES, TURN, URN, toCity } from './where';
+import { BURIAL, GIFTS, HOUSES, TURN, URN, toCity } from './where';
 
 const RAD = Math.PI / 180, SOUTH = 0, GORGE = 90, NORTH = 180, ROCK = -90, at = (q: number, s: number): Vec => toCity(q, 0.03, s);
 const stand = (id: string, q: number, s: number, turn: number, does: Does, role: Stands['role'], more: Partial<Stands> = {}): Stands => ({ id, at: at(q, s), facing: (TURN + turn) * RAD, does, role, dry: true, ...more });
@@ -12,7 +13,16 @@ const inside = (id: string, house: number, by: number, deep: number, turn: numbe
 const walk = (id: string, way: readonly (readonly [q: number, s: number])[], pace: number, more: Partial<Goes> = {}): Goes => ({ id, along: way.map(([q, s]) => at(q, s)), pace, dry: true, ...more });
 const DAY = [7, 19] as const, LATE = [16, 2] as const;
 
+/** More of them for the middle distance: before the shops, at the rail, on their way. Nobody where the robbers are (s 27.6 to 36.2), at the trader's counter or
+ *  at the stop (s 5 to 8 and 10 to 16, there the lens stands behind him), and the way between the columns stays free. Few, for it is a quiet street */
+const crowd: Gathering = { most: 10, phone: 5, places: [
+  { does: 'stands', along: [at(-2.3, 38.4), at(-2.3, 41.6)], facing: (TURN + ROCK) * RAD, many: 3 },
+  { does: 'stands', along: [at(5.6, 6), at(5.6, 7.6)], facing: (TURN + GORGE) * RAD, many: 2 }, { does: 'stands', along: [at(1.75, 39), at(1.35, 43)], facing: (TURN + GORGE) * RAD, many: 2 }, { does: 'stands', along: [at(-2.5, 46), at(-2.5, 47.2)], facing: (TURN + ROCK) * RAD, many: 1 },
+  { does: 'walks', along: [at(2.2, 19.4), at(2.1, 25.4)], many: 1 }, { does: 'walks', along: [at(-1.95, 37.6), at(-1.95, 43), at(-2.05, 49.2)], many: 2 },
+] };
+
 export const people: People = {
+  crowd,
   stands: [
     // before the wall, at the urn
     stand('mourns-1', -8.7, BURIAL.s - 0.5, ROCK, 'hears', 'watcher'), stand('mourns-2', -8.5, BURIAL.s + 0.45, ROCK - 8, 'old', 'watcher', { voice: 'granny' }), stand('urn-1', URN.q - 1.35, URN.s + 0.2, GORGE, 'cup', 'customer', { hours: LATE }), stand('urn-2', URN.q + 0.3, URN.s - 1.4, SOUTH, 'over', 'customer'),
@@ -21,12 +31,12 @@ export const people: People = {
     stand('coils-buys', -2.75, HOUSES[1].s - 0.5, ROCK, 'haggles', 'customer'), stand('coils-sells', -3.05, HOUSES[1].s + 0.75, GORGE, 'sell', 'vendor', { hours: DAY }), stand('paper-buys', -2.55, HOUSES[2].s + 0.3, ROCK, 'over', 'customer', { hours: LATE }),
     // two who talk by the brazier, one at the rail
     stand('warm-1', 1.6, 22.5, GORGE, 'tells', 'watcher'), stand('warm-2', 2.7, 24, NORTH, 'hears', 'watcher', { voice: 'porter' }), stand('looks-out', 4.1, 19.4, GORGE, 'rail', 'watcher'),
-    stand('altar', -8.75, 35.9, ROCK, 'hears', 'watcher', { hours: LATE, voice: 'granny' }), inside('paper-boy', 2, -0.9, 1.1, GORGE, 'fold', DAY), { id: 'trader-keeper', ...card.spots['trader-keeper']!, does: 'sell', role: 'vendor', dry: true }, stand('gives-work', -6.5, 17.3, GORGE, 'tells', 'watcher', { voice: 'porter' }), stand('coffin-asks', -2.6, HOUSES[3].s - 0.4, ROCK, 'hears', 'customer', { hours: DAY }),
+    stand('altar', -8.75, 35.9, ROCK, 'hears', 'watcher', { hours: LATE, voice: 'granny' }), inside('paper-boy', 2, -0.9, 1.1, GORGE, 'fold', DAY), { id: 'trader-keeper', ...card.spots['trader-keeper']!, does: 'sell', role: 'vendor', dry: true }, stand('gives-work', -6.5, 17.3, GORGE, 'tells', 'watcher', { voice: 'porter' }), stand('gifts-sells', GIFTS.q - 0.1, GIFTS.s - 0.62, SOUTH, 'sell', 'vendor'), stand('gifts-buys', GIFTS.q + 0.45, GIFTS.s + 0.75, NORTH, 'haggles', 'customer', { hours: LATE }), stand('coffin-asks', -2.6, HOUSES[3].s - 0.4, ROCK, 'hears', 'customer', { hours: DAY }),
   ],
   rounds: [
-    walk('brings-coils', [[-2.6, 5], [-2.6, 13], [-2.6, 19], [-2.5, 25.4]], 1, { carries: 'crate', stops: [{ at: 0, secs: 7 }, { at: 3, secs: 9 }] }),
-    walk('comes-to-mourn', [[-2.3, 5.2], [-2.6, 8.4], [-4.4, 13.2], [-6.4, 14.4]], 0.8, { carries: 'bag', stops: [{ at: 0, secs: 6 }, { at: 3, secs: 24, does: 'hears', facing: (TURN + ROCK) * RAD }] }),
-    walk('along-the-rail', [[2.6, 6], [2.9, 13], [2.6, 20], [2.4, 25.6]], 0.75, { stops: [{ at: 0, secs: 10 }, { at: 2, secs: 14, does: 'rail', facing: (TURN + GORGE) * RAD }, { at: 3, secs: 8 }] }),
+    walk('brings-coils', [[-2.5, 10.4], [-2.6, 13], [-2.6, 19], [-2.5, 25.4]], 1, { carries: 'crate', stops: [{ at: 0, secs: 7 }, { at: 3, secs: 9 }] }),
+    walk('comes-to-mourn', [[-2.4, 20.6], [-3.2, 17.4], [-5, 15.2], [-6.4, 14.4]], 0.8, { carries: 'bag', stops: [{ at: 0, secs: 6 }, { at: 3, secs: 24, does: 'hears', facing: (TURN + ROCK) * RAD }] }),
+    /* (away from the stop) */ walk('along-the-rail', [[2.6, 17.6], [3.6, 20.8], [2.4, 25.6]], 0.75, { stops: [{ at: 0, secs: 10 }, { at: 1, secs: 14, does: 'rail', facing: (TURN + GORGE) * RAD }, { at: 2, secs: 8 }] }),
     walk('planks', [[-2.4, 49.6], [-2.3, 45], [-2.2, 39.5]], 1.05, { carries: 'pole', hours: DAY, stops: [{ at: 0, secs: 8 }, { at: 2, secs: 8 }] }),
   ],
 };
