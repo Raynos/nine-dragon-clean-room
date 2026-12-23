@@ -31,6 +31,7 @@ import { h, Meter, put, say } from './dom';
 import { Over } from './over';
 import { Target } from './target';
 import { Entering } from './entering';
+import { News } from './news';
 import './hud.css';
 
 /** what it needs of a place's game (pages/one/types.ts, PlayedGame) */
@@ -56,7 +57,7 @@ export class Hud {
   private readonly over: Over; private readonly target: Target; private readonly learned: Learned;
   private readonly hp = new Meter('hp'); private readonly breath = new Meter('breath'); private readonly level = h('b', 'mmo-level'); private readonly frame: HTMLElement; private readonly buffs = h('div', 'mmo-buffs');
   private readonly slots: Slot[] = []; private readonly bar = h('div', 'mmo-bar'); private readonly xp = h('div', 'mmo-xp'); private readonly xpFill = h('i'); private readonly xpText = h('span');
-  private readonly log = h('div', 'mmo-log'); private readonly logRows = h('div', 'mmo-log-rows'); private readonly lines: { el: HTMLElement; left: number }[] = []; private readonly toast = h('div', 'mmo-toast'); private toasts: Note[] = []; /** when each was put in line */ private readonly since = new WeakMap<Note, number>(); private clock = 0; /** the better things he has been told of (null: not looked yet) */ private told: Set<number> | null = null; private toastLeft = 0;
+  private readonly log = h('div', 'mmo-log'); private readonly logRows = h('div', 'mmo-log-rows'); private readonly lines: { el: HTMLElement; left: number }[] = []; private readonly toast = h('div', 'mmo-toast'); private toasts: Note[] = []; /** the one that stands there now */ private stands: Note | null = null; private readonly news = new News(); /** when each was put in line */ private readonly since = new WeakMap<Note, number>(); private clock = 0; /** the better things he has been told of (null: not looked yet) */ private told: Set<number> | null = null; private toastLeft = 0;
   private readonly heard = new WeakSet<Fight>(); private fight: Fight | null = null; private shown = false; private buffsAre = ''; private readonly keys = h('div', 'mmo-keys'); private keysAre = ''; private readonly entering = new Entering(); private readonly has: readonly ('bag' | 'log' | 'map' | 'menu')[];
 
   /** `goal`: the page's own goal line, which moves in under the round map */
@@ -160,19 +161,19 @@ export class Hud {
     else { /* (a contract is told once: large, or in a fight, where nothing large comes, here) */ const small = n.type === 'task' && this.calm < 2; if (small) line('task', `${n.what === 'new' ? 'Accepted' : n.what === 'done' ? 'Done' : 'Failed'}: ${n.name}`); if (n.type === 'level') line('level', `You are level ${n.level} now`); if (n.type === 'found') line('task', `${n.word}: ${n.name}`); 
       // (what a later one overtakes is dropped: a contract that is done is not new any more)
       if (n.type === 'task') for (let i = this.toasts.length; i--; ) { const t = this.toasts[i]!; if (t.type === 'task' && t.name === n.name) this.toasts.splice(i, 1); }
-      if (small) return; this.since.set(n, this.clock); this.toasts.push(n); }
+      if (small) return; this.since.set(n, this.clock); this.news.tells(n, this.clock, this.mmo.area?.id ?? null); this.toasts.push(n); }
   }
   private drawLog(dt: number): void {
-    this.clock += dt;
+    this.clock += dt; const old = (n: Note): boolean => this.news.gone(n, this.clock, this.mmo.area?.id ?? null, this.mmo.tasks); this.toasts = this.toasts.filter((n) => !old(n)); if (this.stands && old(this.stands)) this.toastLeft = Math.min(this.toastLeft, 0);
     // (on glass there is no room for it to stay)
     const glass = this.input.device === 'touch'; this.log.classList.toggle('has', !glass && this.lines.length > 0); for (const l of [...this.lines]) { l.left -= dt; l.el.classList.toggle('old', l.left < 0); l.el.classList.toggle('goes', glass && l.left < 1); if (glass && l.left <= 0) { l.el.remove(); this.lines.splice(this.lines.indexOf(l), 1); } }
-    if (this.calm === 0) this.toastLeft = Math.min(this.toastLeft, 0); /* (one that stands there goes as somebody comes at him) */ if ((this.toastLeft -= dt) > 0) return; if (this.toastLeft > -0.5) { this.toast.classList.remove('on'); return; } /* (nothing large while somebody is after him, and for two seconds after: the log has it at once) */ if (this.calm < 2) return;
+    if (this.calm === 0) this.toastLeft = Math.min(this.toastLeft, 0); /* (one that stands there goes as somebody comes at him) */ if ((this.toastLeft -= dt) > 0) return; if (this.toastLeft > -0.5) { this.toast.classList.remove('on'); this.stands = null; return; } /* (nothing large while somebody is after him, and for two seconds after: the log has it at once) */ if (this.calm < 2) return;
     // (and what had to wait long is no news any more, but a new level)
     let n = this.toasts.shift(); while (n && n.type !== 'level' && this.clock - (this.since.get(n) ?? this.clock) > STALE) n = this.toasts.shift(); if (!n) return;
     const rows = n.type === 'level' ? [h('small', '', 'Level up'), h('strong', '', `Level ${n.level}`), ...n.gives.map((x) => h('span', '', `New: ${x}`))]
       : n.type === 'zone' ? [h('strong', '', n.name), ...(n.under ? [h('span', '', n.under)] : []), ...(n.levels ? [h('small', warns(n.foes) ? 'above' : '', n.levels[0] === n.levels[1] ? `Level ${n.levels[0]}` : `Levels ${n.levels[0]} to ${n.levels[1]}`), ...(n.foes ? [h('small', warns(n.foes) ? 'above' : '', SAYS[n.foes])] : [])] : [])]
         : n.type === 'found' ? [h('small', '', n.word), h('strong', '', n.name), ...(n.of ? [h('span', '', `${n.have ?? 0} of ${n.of} found`)] : [])]
           : n.type === 'task' ? [h('small', '', n.what === 'new' ? 'New contract' : n.what === 'done' ? 'Contract done' : 'Contract failed'), h('strong', '', n.name)] : [];
-    this.toast.className = `mmo-toast on ${n.type}`; this.toast.replaceChildren(...rows); this.toastLeft = n.type === 'level' ? 3.4 : 2.8;
+    this.stands = n; this.toast.className = `mmo-toast on ${n.type}`; this.toast.replaceChildren(...rows); this.toastLeft = n.type === 'level' ? 3.4 : 2.8;
   }
 }
