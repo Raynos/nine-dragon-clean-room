@@ -14,7 +14,10 @@ import { STREET } from './street';
 import { WAITS } from './waits';
 import { WORKS } from './works';
 
-export const FOE_BLOWS: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS };
+const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS };
+/** Whoever waits holds his blade with a straight wrist. Guns have an upper side, and what is round or nothing needs no easing */
+const GUNS = /^(toll|rifle|marksman|slinger|torch|grenade)_/;
+export const FOE_BLOWS: Readonly<Record<string, Blow>> = Object.fromEntries(Object.entries(ALL).map(([k, b]) => [k, b.loop && !GUNS.test(k) && !b.round && !b.empty ? { ...b, eases: true } : b]));
 
 export interface FoeClips { /** the first key of this clip is how he carries himself between blows */ rest: string; /** by the blow's own id (foes/kinds) */ blows: Readonly<Record<string, string>>; /** the same for a stance of its own mind's (mind.ts, Shown) */ stances?: Readonly<Record<string, string>>; /** while it is somebody else's turn: each man of a crew one of these */ calm?: readonly string[]; /** (calm: only while he has seen nobody, or it is not his turn; without it, as `waits`) */ waits?: readonly string[] }
 export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {

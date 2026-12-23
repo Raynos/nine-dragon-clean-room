@@ -29,7 +29,7 @@ export interface BlowKey {
 }
 /** One foot goes from the floor to a new place: between these two phases, to there from the body [left, forward, turned out], or home, to where it stands when nothing is going on. */
 export interface Step { foot: 'L' | 'R'; from: number; to: number; at: readonly [number, number, number] | 'home'; lift?: number; /** its toe stays on the floor: drawn after him */ drag?: boolean; /** not taken at all by a foot that stands this near there already (m) */ near?: number }
-export interface Blow { keys: readonly BlowKey[]; steps: readonly Step[]; /** the left hand: two fingers out as a sword's twin, or a fist, or open */ free?: 'sword' | 'fist' | 'open'; /** with `both`: what he holds is round and has no edge, so either hand turns about it as its forearm comes; 'in': with both thumbs towards his neck */ round?: true | 'in'; /** with `both`: drawn to the line through his right wrist, 8 cm beside the shaft (the two blows with a gun's butt, whose left wrist turns over on the true one) */ wrist?: boolean; /** where the elbows point, the right one (out to its side, up, forward); left out: down and behind */ elbows?: readonly [number, number, number]; /** nothing in his right hand either: it hangs open, and `blade` says nothing */ empty?: boolean; /** both hands on it: the left one so far along from the right (m; less than 0 is behind it), and `off` says nothing */ both?: number; /** no blow but a way to stand: it goes round in so many seconds, its last key its first */ loop?: number }
+export interface Blow { keys: readonly BlowKey[]; steps: readonly Step[]; /** the left hand: two fingers out as a sword's twin, or a fist, or open */ free?: 'sword' | 'fist' | 'open'; /** with `both`: what he holds is round and has no edge, so either hand turns about it as its forearm comes; 'in': with both thumbs towards his neck */ round?: true | 'in'; /** his right wrist folds no further than a wrist does: what he holds is turned about its own length for it. For a stance: in a blow the edge has to lead. Not for a gun, which has an upper side */ eases?: boolean; /** with `both`: drawn to the line through his right wrist, 8 cm beside the shaft (the two blows with a gun's butt, whose left wrist turns over on the true one) */ wrist?: boolean; /** where the elbows point, the right one (out to its side, up, forward); left out: down and behind */ elbows?: readonly [number, number, number]; /** nothing in his right hand either: it hangs open, and `blade` says nothing */ empty?: boolean; /** both hands on it: the left one so far along from the right (m; less than 0 is behind it), and `off` says nothing */ both?: number; /** no blow but a way to stand: it goes round in so many seconds, its last key its first */ loop?: number }
 
 const key = (t: number, hand: BlowKey['hand'], blade: BlowKey['blade'], roll: number, trunk: BlowKey['trunk'], hips: BlowKey['hips'], off: BlowKey['off']): BlowKey => ({ t, hand, blade, roll, trunk, hips, off });
 
@@ -187,7 +187,10 @@ function edgeOf(az: number, el: number, roll: number, out: Vector3): Vector3 {
   return out.set(c * Math.cos(a) + s * Math.sin(e) * Math.sin(a), -s * Math.cos(e), -c * Math.sin(a) + s * Math.sin(e) * Math.cos(a));
 }
 
-const v: number[] = new Array(W).fill(0), _at = new Vector3(), _dir = new Vector3(), _edge = new Vector3(), _pole = new Vector3(), _reach = new Vector3(), _side = new Vector3();
+/** how far his right hand turns about what it holds from where the forearm would have it (rad) */
+const EASY = 1.1;
+const soft = (x: number): number => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
+const _free = new Vector3(), _turn = new Vector3(), v: number[] = new Array(W).fill(0), _at = new Vector3(), _dir = new Vector3(), _edge = new Vector3(), _pole = new Vector3(), _reach = new Vector3(), _side = new Vector3();
 const FREE = { sword: { curl: 0.42, shape: [-0.42, -0.42, 0.5, 0.5], thumb: 0.95 }, fist: { curl: 1, shape: [-0.07, 0, 0.07, 0.15], thumb: 0.9 }, open: { curl: 0.15, shape: [-0.07, 0, 0.07, 0.15], thumb: 0.3 } } as const;
 
 /** where the pelvis is at phase `u`: how far forward, how far down (m, for somebody 1.75 m tall) */
@@ -228,8 +231,15 @@ export function poseBlow(b: Blow, u: number, p: Pose, S: Solver, walks = false, 
   S.trunk(p);
   toward(az, el, _at).multiplyScalar(reach * s).add(S.wp[S.rig.id.chest]);
   _at.y += 0.14 * s;
-  S.grip(p, 'R', _at, toward(baz, bel, _dir), edgeOf(baz, bel, roll, _edge));
-  p.handR.pole.copy(S.dirFromChest(_pole.set(-0.6, -0.55, -0.5)));
+  toward(baz, bel, _dir); edgeOf(baz, bel, roll, _edge); p.handR.pole.copy(S.dirFromChest(_pole.set(-0.6, -0.55, -0.5)));
+  if (b.eases) {
+    // (over the limit the turn goes down again, to nothing where it would be the wrong way round altogether: so it never jumps from one side to the
+    // other. And where the arm runs along the blade no turn is better than another)
+    const free = knuckles(_at, _dir, p.handR.pole, S, _free, true), far = Math.atan2(_turn.crossVectors(free, _edge).dot(_dir), free.dot(_edge)), by = Math.abs(far);
+    const across = Math.sqrt(Math.max(0, 1 - _turn.subVectors(_at, S.wp[S.rig.id.armR]).normalize().dot(_dir) ** 2));
+    if (by > EASY) _edge.applyAxisAngle(_dir, (Math.sign(far) * EASY * (Math.PI - by) / (Math.PI - EASY) - far) * soft((across - 0.15) / 0.4));
+  }
+  S.grip(p, 'R', _at, _dir, _edge);
   p.handR.curl = 1; p.handR.thumb = 0.9; p.handR.spread = 0; p.handR.pinch = 0;
   if (b.empty) { p.handR.pos.copy(_at); p.handR.rotW = 0; p.handR.curl = b.free === 'fist' ? 1 : 0.3; p.handR.thumb = b.free === 'fist' ? 0.9 : 0.35; }
   S.fromChest(ox * s, oy * s, oz * s, p.handL.pos);
