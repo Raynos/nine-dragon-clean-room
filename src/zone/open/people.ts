@@ -32,10 +32,14 @@ export function footing(phys: Pick<Physics, 'cast' | 'below'>, from: Vec, x: num
   const hit = phys.below(x, y, z, 1.7); return hit && y - hit.t - from.y <= RISE ? y - hit.t : null;
 }
 
+/** whoever lives here in a body */ const BODIES = 12;
+/** Their crowd takes longest of all that a place begins with (1.5 s): so the people are cut while it is still being built */
+export const peopleAhead = async (): Promise<void> => { const [{ HER, nightRoster }, { castAhead }] = await Promise.all([import('../../crowd/wardrobe'), import('../../crowd/making')]); castAhead(nightRoster(24).filter((x) => x.key !== HER).slice(0, BODIES)); };
+
 async function crowdOf(o: Zone, more: () => readonly Live[], /** how much of the sky reaches them where he is, 0 to 1 */ skyAt: () => number): Promise<{ draw(dt: number): void; end(): void }> {
   const { game } = o, there = sharedOf(game.scene); if (there) { there.joins(more); return { draw() {}, end() { there.joins(() => []); } }; }
   const [{ SHOPS, SKY }, { CrowdView }, { Things }, { FloorShade }, { HER, nightDye, nightRoster }] = await Promise.all([import('../../crowd/sky'), import('../../crowd/view'), import('../../crowd/things'), import('../../crowd/floor-shade'), import('../../crowd/wardrobe')]);
-  const view = new CrowdView(game.scene, game.camera, { bodies: 12, roster: nightRoster(24).filter((x) => x.key !== HER), most: 32, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(56) }); view.group.name = 'people'; await view.make(); SHOPS.much.value = 0; let t = 0, sky = SKY.much.value = skyAt();
+  const view = new CrowdView(game.scene, game.camera, { bodies: BODIES, roster: nightRoster(24).filter((x) => x.key !== HER), most: 32, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(56) }); view.group.name = 'people'; await view.make(); SHOPS.much.value = 0; let t = 0, sky = SKY.much.value = skyAt();
   return { draw(dt) { t += dt; /* (only while it changes: a mission's own crowd sets it too) */ const to = skyAt(); if (sky !== to) { sky += (to - sky) * Math.min(1, dt / DIMS); if (Math.abs(to - sky) < 0.004) sky = to; SKY.much.value = sky; } view.draw(dt, t, game.camera.position, more(), null); }, end() { game.scene.remove(view.group); } };
 }
 
