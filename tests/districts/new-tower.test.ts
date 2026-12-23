@@ -2,6 +2,7 @@
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/new-tower/card';
 import { solids } from '../../src/districts/new-tower/foot';
+import { makSolids } from '../../src/districts/new-tower/mak';
 import { load } from '../../src/districts/new-tower/look';
 import { people } from '../../src/districts/new-tower/people';
 import { BRIDGE, GATE, RAILS, TOWER } from '../../src/districts/new-tower/plan';
@@ -20,7 +21,7 @@ test('shut, nobody gets past the gate or through the bays beside it; open, the p
 });
 test('the gate is shut until mission 18 is done, and what he bumps into says the same', async () => {
   const at = async (done: boolean) => { const l = await load({ done: () => done }); return { n: l.look!.shapes['new-tower']!.triangles, stops: l.ground!.solids.some((q) => q.x > 76 && q.x < 77 && q.hx > 6) }; }, shut = await at(false), open = await at(true);
-  expect([shut.stops, open.stops]).toEqual([true, false]); expect(shut.n).not.toBe(open.n); expect((await load()).ground!.solids.length).toBe(solids(true).length); expect(card.ways!.find((w) => w.until === 'm18')!.to).toBe(card.id);
+  expect([shut.stops, open.stops]).toEqual([true, false]); expect(shut.n).not.toBe(open.n); expect((await load()).ground!.solids.length).toBe(solids(true).length + makSolids().length); expect(card.ways!.find((w) => w.until === 'm18')!.to).toBe(card.id);
 });
 test('he may walk the whole bridge and the slab, up to the gate', () => {
   const inWalk = (x: number, z: number): boolean => card.walk!.some(({ min, max }) => x >= min.x && x <= max.x && z >= min.z && z <= max.z);

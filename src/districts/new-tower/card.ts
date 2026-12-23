@@ -9,7 +9,7 @@
 //   sounds     hush; a cough that comes again after forty seconds; three taps of a mallet
 //   next to    Dragon Gate Square, Station Road
 //   opens with mission 18. Until then one stands on the bridge before a clean, silent tower and a lock
-// So far there is its foot: the bridge and the west gate.
+// So far there is its foot: the bridge, the west gate, and Mak's round room in the east gate.
 import type { Card } from '../../zone/city/district';
 import { BRIDGE, SEEN, TOP, TOWER, Y, face } from './plan';
 
