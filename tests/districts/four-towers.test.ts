@@ -4,15 +4,16 @@ import { card } from '../../src/districts/four-towers/card';
 import { Ball } from '../../src/districts/four-towers/guests';
 import { people } from '../../src/districts/four-towers/people';
 import { zone } from '../../src/districts/four-towers/zone';
-import { A, DOOR, LANE, OUT, ROAD, ROCK, Y } from '../../src/districts/four-towers/plan';
+import { A, C, D, DOOR, LANE, OUT, ROAD, ROCK, TREE, Y, east, edge, moved } from '../../src/districts/four-towers/plan';
 import { type Flat, drawn, shapes, solidsOf } from '../../src/districts/four-towers/shapes';
 
 const gap = (b: Flat, x: number, y: number, z: number): number => { if (y + 1.8 < b.y - b.hy || y + .2 > b.y + b.hy) return 99; const dx = x - b.x, dz = z - b.z, c = Math.cos(b.yaw), s = Math.sin(b.yaw); return Math.hypot(Math.max(0, Math.abs(dx * c - dz * s) - b.hx), Math.max(0, Math.abs(dx * s + dz * c) - b.hz)); };
 const all = solidsOf(), clear = (x: number, y: number, z: number): number => Math.min(...all.map((b) => gap(b, x, y, z)));
-test('the road is free from end to end, 1.4 m to each side', () => { for (let z: number = ROAD.from + 1; z < ROAD.to; z += .5) expect(clear(132.5, Y, z), `z ${z}`).toBeGreaterThan(1.4); });
+test('the road is free from end to end, 1.4 m to each side', () => { for (let z: number = ROAD.from + 2; z < ROAD.to; z += .5) { const x = z < -152 && z > -162.5 ? 132.5 : (edge(z) + TREE.out + TREE.half + east(z)) / 2; expect(clear(x, Y, z), `z ${z}`).toBeGreaterThan(1.4); } });
+test('the third and the fourth tower stand where the city has them', () => { for (const [t, x, z] of [[C, 137.8, -196.5], [C, 160.6, -172.5], [D, 140.8, -235.4], [D, 160.5, -208.9]] as const) { const near = Math.min(...[-1, 1].flatMap((a) => [-1, 1].map((b) => { const p = moved(t, A.x + a * 11.7, A.z + b * 11.7); return Math.hypot(p.x - x, p.z - z); }))); expect(near, `${x} ${z}`).toBeLessThan(.25); } });
 test('one gets through the small door and to the end of the lane', () => {
   for (let x: number = DOOR.x - 1.5; x < DOOR.x + 1.2; x += .1) expect(clear(x, ROCK, DOOR.z + .06), `x ${x.toFixed(1)}`).toBeGreaterThan(.42);
-  for (let x: number = LANE.x0 + 2; x < LANE.x1 - .9; x += .25) expect(clear(x, ROCK, -139.2), `x ${x}`).toBeGreaterThan(.8);
+  for (let x: number = LANE.x0 + 2; x < LANE.x1 - .8; x += .25) expect(clear(x, ROCK, -139.2), `x ${x}`).toBeGreaterThan(.8);
 });
 test('nobody falls out of the ballroom: its glass is closed all round but for the door to the bridge, and that is free', () => {
   for (let i = 0; i < 720; i++) { const t = i / 360 * Math.PI, z = A.z + Math.cos(t) * 17.2, x = A.x + Math.sin(t) * 17.2; if (x > A.x && z > OUT.z0 - .1 && z < OUT.z1 + .1) continue; expect(clear(x, A.ball, z), `at ${i / 2} degrees`).toBeLessThan(.3); }

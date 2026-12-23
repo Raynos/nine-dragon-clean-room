@@ -2,7 +2,7 @@
 // lane where a hundred and forty people work: pipes, sheets on lines, crates, a hatch out of the kitchen. Nothing here can be seen from the road but the door.
 import type { Block } from '../../look/kit/block';
 import type { Shape } from '../../look/parts/shape';
-import { DOOR, HATCH, LANE, ROCK } from './plan';
+import { DOOR, HATCH, LANE, LIFT, ROCK } from './plan';
 import { BRONZE, BULB, COVE, DOORGREEN, PLASTER, TILES, WALL, YARD } from './stone';
 
 const { x0, x1, z0, z1, high } = LANE;
@@ -24,12 +24,16 @@ export function lane(b: Block): void {
     if (Number.isNaN(hole)) part(-l, l); else { part(-l, hole - HATCH.half); part(hole + HATCH.half, l); part(hole - HATCH.half, hole + HATCH.half, 0, HATCH.from); part(hole - HATCH.half, hole + HATCH.half, HATCH.to); }
     s.box([-l, high, -.24], [l, high + .08, .06], WALL, { skip: 'xX' });
   });
-  // the lane ends at the cliff: a wall of tiles, and in it the goods lift, whose shutter is down
-  s.at([x1, y, (z0 + z1) / 2], -90, () => {
-    const l = (z1 - z0) / 2 + .02, steel = { scan: 'metal-shutter', tint: [.62, .64, .6], wet: .3, grime: .7 } as const, w = 1.05, h = 2.5;
+  // the lane ends at the cliff: a wall of tiles, and in it the goods lift (its shutter moves: lift.ts)
+  s.at([LIFT.x, y, LIFT.z], -90, () => {
+    const l = (z1 - z0) / 2 + .02, steel = { scan: 'metal-shutter', tint: [.62, .64, .6], wet: .3, grime: .7 } as const, w: number = LIFT.half, h: number = LIFT.high, back = LIFT.x - x1;
     s.box([-l, 0, -.1], [-w - .12, 1.5, .02], TILES, { skip: 'zxy' }); s.box([w + .12, 0, -.1], [l, 1.5, .02], TILES, { skip: 'zXy' }); s.box([-l, 1.5, -.1], [-w - .12, high, 0], PLASTER, { skip: 'zxy' }); s.box([w + .12, 1.5, -.1], [l, high, 0], PLASTER, { skip: 'zXy' });
     s.box([-w - .12, h, -.1], [w + .12, high, 0], PLASTER, { skip: 'zxX' }); s.box([-l, high, -.24], [l, high + .08, .06], WALL, { skip: 'xX' }); s.box([-l, high + .08, -.2], [l, 9, -.1], PLASTER, { skip: 'zy' });
-    for (const e of [-1, 1]) s.box([e * (w + .06) - .06, 0, -.16], [e * (w + .06) + .06, h + .12, .08], DOORGREEN, { skip: 'y', bevel: .01 }); s.box([-w, h, -.16], [w, h + .12, .08], DOORGREEN, { bevel: .01 }); s.box([-w, 0, -.18], [w, h, -.12], steel, { skip: 'zxXyY' });
+    for (const e of [-1, 1]) s.box([e * (w + .06) - .06, 0, -.16], [e * (w + .06) + .06, h + .12, .08], DOORGREEN, { skip: 'y', bevel: .01 }); s.box([-w, h, -.16], [w, h + .12, .08], DOORGREEN, { bevel: .01 });
+    // the car: sheet steel, a rail all round it at the height of a trolley, a mat of ribbed iron, a plate with two buttons
+    for (const e of [-1, 1]) { s.quad([e * w, 0, e > 0 ? back : -.16], [e * w, 0, e > 0 ? -.16 : back], [e * w, h, e > 0 ? -.16 : back], [e * w, h, e > 0 ? back : -.16], steel); s.box([Math.min(e * w, e * (w - .05)), .86, back + .05], [Math.max(e * w, e * (w - .05)), .98, -.2], DOORGREEN, { bevel: .01 }); }
+    s.quad([-w, 0, back], [w, 0, back], [w, h, back], [-w, h, back], steel); s.box([-w, .86, back], [w, .98, back + .05], DOORGREEN, { skip: 'zxX' }); s.quad([-w, h, back], [w, h, back], [w, h, -.16], [-w, h, -.16], steel); s.quad([-w, .03, -.1], [w, .03, -.1], [w, .03, back], [-w, .03, back], { scan: 'metal-flaking', tint: [.3, .3, .29], wet: .4, grime: .6 });
+    s.box([-.2, h - .06, back / 2 - .3], [.2, h - .01, back / 2 + .3], { ...COVE, glow: .5 }); s.lamp({ at: [0, h - .3, back / 2], colour: BULB, power: 24, reach: 5, kind: 'lamp' }); s.box([w - .04, 1.15, -.62], [w, 1.5, -.42], { scan: 'plain', tint: [.42, .43, .44], metal: 1, wet: .5, grime: .4 }); for (const q of [1.22, 1.36]) s.box([w - .05, q, -.55], [w - .04, q + .06, -.49], { ...COVE, glow: .3 });
     // the two that call it, and over the shutter the lamp that says where it is: upstairs, as ever
     s.box([w + .2, 1.05, .02], [w + .36, 1.36, .05], { scan: 'plain', tint: [.42, .43, .44], metal: 1, wet: .5, grime: .4 }, { bevel: .006 }); for (const q of [1.13, 1.25]) s.box([w + .255, q, .05], [w + .305, q + .05, .06], { ...COVE, glow: .15 }); s.box([-.16, h + .2, 0], [.16, h + .34, .05], { ...DOORGREEN }); s.box([.04, h + .23, .05], [.13, h + .31, .056], { ...COVE, glow: .5 });
     s.lamp({ at: [0, h + .1, .7], colour: BULB, power: 22, reach: 6, kind: 'lamp' });
@@ -44,7 +48,7 @@ export function lane(b: Block): void {
   // the houses' linen, on lines from wall to wall, one behind the other
   [138.6, 142.2, 146.4, 151.8, 154.6, 158.2].forEach((x, i) => b.draw('line', [x, y + 4.5 + (i % 3) * .9, z0 + .1], -90, { seed: 21 + i * 4, to: [z1 - z0 - .2, .15, 0] }));
   // bare bulbs on iron arms
-  for (const x of [137.6, 144.2, 155.8, 161.2]) s.at([x, y, z1], 180, () => { s.tube([[0, 2.75, 0], [0, 2.9, .3], [0, 2.8, .45]], .014, DOORGREEN, 6); s.box([-.035, 2.68, .415], [.035, 2.78, .485], { ...COVE, glow: .6 }); s.lamp({ at: [0, 2.65, .5], colour: BULB, power: 26, reach: 7, kind: 'lamp' }); });
+  for (const x of [137.6, 144.2, 155.8, 159.9]) s.at([x, y, z1], 180, () => { s.tube([[0, 2.75, 0], [0, 2.9, .3], [0, 2.8, .45]], .014, DOORGREEN, 6); s.box([-.035, 2.68, .415], [.035, 2.78, .485], { ...COVE, glow: .6 }); s.lamp({ at: [0, 2.65, .5], colour: BULB, power: 26, reach: 7, kind: 'lamp' }); });
   // what grows over the wall to the road
   b.draw('climber', [DOOR.x, y + high + .1, z1 - .55], -90, { seed: 7, wide: 1.5, high: 2.4 }); b.draw('climber', [DOOR.x, y + high + .1, z0 + .55], -90, { seed: 10, wide: 1.7, high: 1.1 });
 }

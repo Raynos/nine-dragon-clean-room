@@ -11,10 +11,10 @@ import { ALABASTER, BAND, BRONZE, COVE, CRYSTAL, GLASS, GOLD, JADE, PALE, WALL, 
 /** where a face of a square house stands: 0 west to the road, 1 south, 2 east, 3 north; `out` from the middle. +x runs along it, +z looks out of it */
 const TURN = [-90, 0, 90, 180] as const;
 type Side = 0 | 1 | 2 | 3; type Mid = { x: number; z: number };
-function face(s: Shape, side: Side, out: number, y: number, draw: () => void, m: Mid = A): void { const t = TURN[side] * Math.PI / 180; s.at([m.x + Math.sin(t) * out, y, m.z + Math.cos(t) * out], TURN[side], draw); }
+export function face(s: Shape, side: Side, out: number, y: number, draw: () => void, m: Mid = A): void { const t = TURN[side] * Math.PI / 180; s.at([m.x + Math.sin(t) * out, y, m.z + Math.cos(t) * out], TURN[side], draw); }
 
 /** a wall of windows: `half` its half width, `floors` storeys of `high` m; the glass lies .35 m deep between fins of pale stone */
-function windows(s: Shape, half: number, floors: number, high: number, bays: number, seed: number): void {
+export function windows(s: Shape, half: number, floors: number, high: number, bays: number, seed: number, fine = 5): void {
   const r = dice(seed * 37 + 11), w = 2 * half / bays, top = floors * high;
   for (let i = 0; i <= bays; i++) { const x = -half + i * w, wide = i % bays ? .13 : .3; s.box([Math.max(-half, x - wide), 0, -.36], [Math.min(half, x + wide), top, .12], WALL, { skip: 'zyY' }); if (i % bays) s.box([x - .02, 0, .12], [x + .02, top, .17], BRONZE, { skip: 'zyY' }); }
   for (let f = 0; f <= floors; f++) s.box([-half, Math.max(0, f * high - .3), -.36], [half, Math.min(top, f * high + .22), .04], WALL, { skip: 'zxX' });
@@ -23,7 +23,8 @@ function windows(s: Shape, half: number, floors: number, high: number, bays: num
     const lit = Math.sin(seed * 7.3 + f * 3.7 + Math.floor((i + f) / 3) * 5.1) > .28, a = -half + i * w + .13, b = a + w - .26, y0 = f * high + .22, y1 = (f + 1) * high - .3, k = between(r, .8, 1.15);
     s.quad([a, y0, -.35], [b, y0, -.35], [b, y1, -.35], [a, y1, -.35], lit ? { scan: 'plain', tint: [k, .64 * k, .36 * k], glow: .02, wet: .8 } : GLASS);
     if (lit) { const c = a + (b - a) * between(r, .12, .3); s.quad([a, y0, -.3], [c, y0, -.3], [c, y1, -.3], [a, y1, -.3], { scan: 'plain', tint: [.5, .42, .32] }); }
-    s.box([a, y0 + .92, -.3], [b, y0 + .97, -.24], BRONZE, { skip: 'zxX' });
+    // (a rail inside each: from the road nobody sees it past the fifth floor)
+    if (f < fine) s.box([a, y0 + .92, -.3], [b, y0 + .97, -.24], BRONZE, { skip: 'zxX' });
   }
 }
 /** a vase as tall as a child with one bare branch in it, on a block of green stone */
@@ -55,7 +56,7 @@ function lobby(s: Shape, at: readonly number[], half: number): void {
   for (const x of [-2.3, 2.3]) s.lamp({ at: [mid + x, 4.3, 2.6], colour: WARM, power: 46, reach: 9, kind: 'lamp' });
 }
 /** a face that looks down */
-const under = (s: Shape, x0: number, x1: number, z0: number, z1: number, y: number, by: typeof PALE): void => s.quad([x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], by);
+export const under = (s: Shape, x0: number, x1: number, z0: number, z1: number, y: number, by: typeof PALE): void => s.quad([x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], by);
 function columns(s: Shape, front: readonly number[]): void {
   const h = COLUMN.half, high = A.sill - RAFT;
   const one = (x: number, z: number): void => { s.box([x - h, RAFT, z - h], [x + h, A.sill, z + h], JADE, { skip: 'yY', bevel: .05 }); s.box([x - h - .05, RAFT, z - h - .05], [x + h + .05, RAFT + .35, z + h + .05], BRONZE, { skip: 'y', bevel: .02 }); s.box([x - h - .05, RAFT + high - .5, z - h - .05], [x + h + .05, RAFT + high - .3, z + h + .05], GOLD, { bevel: .02 }); };
@@ -97,7 +98,7 @@ function ballroom(s: Shape): void {
   drum(s, A.r + .3, A.ball - .35, A.r + .3, A.ball, COVE); drum(s, g, A.lid, A.r + .9, A.lid + .02, COVE); drum(s, A.r + .9, A.lid + .02, A.r + .9, A.top, GOLD); drum(s, A.r + .9, A.top, 9, A.top + .05, WALL);
 }
 /** what a tower stands on: the lobby and the columns round it */
-function foot(s: Shape, m: Mid, at: readonly number[], half: number): void {
+export function foot(s: Shape, m: Mid, at: readonly number[], half: number): void {
   face(s, 0, m.x - LOBBY.x, RAFT, () => lobby(s, at.map((z) => z - m.z), half), m); columns(s, at);
   // the lobby's other three walls, plain pale stone behind the columns, and the ceiling between it and the edge of the house
   for (const side of [1, 2, 3] as const) face(s, side, side === 2 ? 9 : half - 4, RAFT, () => { const w = side === 2 ? half - 3.8 : 9.2; s.quad([-w, 0, 0], [w, 0, 0], [w, 9.4, 0], [-w, 9.4, 0], WALL); s.box([-w, 0, 0], [w, .5, .05], JADE, { skip: 'zy' }); }, m);

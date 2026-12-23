@@ -11,7 +11,7 @@ import { hairOf, type CutName } from '../../hero/cuts';
 import type { Outfit } from '../../hero/garments';
 import type { Extra, Game } from '../../../pages/one/types';
 import type { Ball } from './guests';
-import { HALL } from './plan';
+import { HALL, LANE, ROCK } from './plan';
 
 const SHOE: Outfit['boots']['col'] = [.012, .01, .01], GILT: Outfit['boots']['col'] = [.42, .27, .08], PEARL: [number, number, number] = [.55, .5, .4];
 const NOTHING = { towel: null, scarf: null, satchel: null, buttons: null, apron: null, bracers: null, wraps: null, hat: null, cap: null, band: null, hood: null, pigtail: null } as const;
@@ -27,17 +27,17 @@ export const evening = (): Wanted[] => WHO.map(([slot, height, build, age, hair,
       coat: { ...coat, sleeves: undefined, sash: null, belt: null, pressed: true, ...(she ? { hem: .13, flare: .055, sleeve, wide: .55, collar: .012 } : { hem: .83, flare: .008, sleeve: 1.9, wide: .6 }) } } };
 });
 
-/** he is so near that they are cut, and so near that they dance (m) */
-const MADE = 45, AWAKE = 28;
+/** he is so near that they are cut, and so near that they dance (m). In the servants' lane he is on his way up already */
+const MADE = 45, AWAKE = 28, below = (p: Vec): boolean => p.y < ROCK + 6 && p.x > LANE.x0 + 8 && p.z > LANE.z0 && p.z < LANE.z1;
 const off = (p: Vec): number => Math.hypot(...(['x', 'y', 'z'] as const).map((k) => Math.max(HALL.min[k] - p[k], 0, p[k] - HALL.max[k])));
-export function dances(game: Game, ball: Ball, phone: boolean): Extra {
+export function dances(game: Game, ball: Ball, phone: boolean): Extra & { /** may he come in? */ there(): boolean } {
   let view: CrowdView | null = null, ready = false, over = false, t = 0, still = false;
   return {
     draw(dt) {
       const far = off(game.hero.pos); if (over) return;
-      if (!view) { if (far > MADE) return; view = new CrowdView(game.scene, game.camera, { bodies: phone ? 8 : WHO.length, roster: evening(), most: 44, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(48) }); view.group.name = 'ball'; const v = view; void v.make().then(() => { ready = true; if (over) v.stop(); }); return; }
+      if (!view) { if (far > MADE && !below(game.hero.pos)) return; view = new CrowdView(game.scene, game.camera, { bodies: phone ? 8 : WHO.length, roster: evening(), most: 44, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(48) }); view.group.name = 'ball'; const v = view; void v.make().then(() => { ready = true; if (over) v.stop(); }); return; }
       const awake = ready && !still && far < AWAKE; view.group.visible = awake; if (!awake) return; t += dt; view.draw(dt, t, game.camera.position, ball.now(dt, game.hero.pos), null);
     },
-    sleeps(yes) { still = yes; if (view) view.group.visible = !yes; }, stop() { over = true; if (ready) view?.stop(); },
+    there: () => ready, sleeps(yes) { still = yes; if (view) view.group.visible = !yes; }, stop() { over = true; if (ready) view?.stop(); },
   };
 }

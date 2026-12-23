@@ -5,7 +5,7 @@ import type { Shape, V3 } from '../../look/parts/shape';
 import { hedge } from '../cloud-gardens/plants';
 import { dice } from '../../look/stand/street';
 import { between, plain } from '../../look/things/make';
-import { A, BASIN, BENCHES, DOOR, EDGE, HEDGED, RAFT, ROAD, STAIR, STAIR_B, STEPS, TREE, TREES, Y, edge, kerb } from './plan';
+import { A, BASIN, BENCHES, C, COURT, D, DOOR, EDGE, HEDGED, RAFT, ROAD, STAIR, STAIR_B, STEPS, TREE, TREES, Y, east, edge, kerb } from './plan';
 import { BAND, BRONZE, COVE, JADE, PALE, WALL, WARM } from './stone';
 
 /** Slabs 1.6 m long from the railing to the steps, a dark band along either side, and a fine line of bronze beside each */
@@ -15,20 +15,26 @@ export function paving(wet: Shape): void {
   const cuts: number[] = [ROAD.from]; for (const e of ends) { const a = cuts.at(-1)!, n = Math.max(1, Math.round((e - a) / 1.6)); for (let i = 1; i <= n; i++) cuts.push(a + (e - a) * i / n); }
   const flat = (x0: number, x1: number, z0: number, z1: number, X0: number, X1: number, by: typeof PALE, up = 0): void => wet.quad([x0, y + up, z1], [x1, y + up, z1], [X1, y + up, z0], [X0, y + up, z0], by, { uv: [[x0, -z1], [x1, -z1], [X1, -z0], [X0, -z0]] });
   for (let i = 0; i + 1 < cuts.length; i++) {
-    const z0 = cuts[i]!, z1 = cuts[i + 1]!, a = kerb(z0), b = kerb(z1);
+    const z0 = cuts[i]!, z1 = cuts[i + 1]!, a = kerb(z0), b = kerb(z1), e = east(z0), E = east(z1);
     // (x0 and x1 at the southern end of the slab, X0 and X1 at its northern one)
     flat(b - .2, b + 1.86, z0, z1, a - .2, a + 1.86, PALE); flat(b + 1.86, b + 2.16, z0, z1, a + 1.86, a + 2.16, BAND); flat(b + 2.16, b + 2.2, z0, z1, a + 2.16, a + 2.2, BRONZE);
-    for (let k = 0; k < 2; k++) { const m = between(r, .93, 1.06), u = (q: number, t: number): number => q + 2.2 + (ROAD.east - .34 - q - 2.2) * t; flat(u(b, k / 2), u(b, (k + 1) / 2), z0, z1, u(a, k / 2), u(a, (k + 1) / 2), { ...PALE, tint: [1.35 * m, 1.3 * m, 1.2 * m] }); }
-    flat(ROAD.east - .34, ROAD.east - .3, z0, z1, ROAD.east - .34, ROAD.east - .3, BRONZE); flat(ROAD.east - .3, ROAD.east, z0, z1, ROAD.east - .3, ROAD.east, BAND);
+    for (let k = 0; k < 2; k++) { const m = between(r, .93, 1.06), u = (q: number, e: number, t: number): number => q + 2.2 + (e - .34 - q - 2.2) * t; flat(u(b, E, k / 2), u(b, E, (k + 1) / 2), z0, z1, u(a, e, k / 2), u(a, e, (k + 1) / 2), { ...PALE, tint: [1.35 * m, 1.3 * m, 1.2 * m] }); }
+    flat(E - .34, E - .3, z0, z1, e - .34, e - .3, BRONZE); flat(E - .3, E, z0, z1, e - .3, e, BAND);
   }
-  // (between the last band and the first step, and in the gap up to the garden wall)
-  wet.quad([ROAD.east, y, ROAD.to], [STEPS[1][0], y, ROAD.to], [STEPS[1][0], y, ROAD.from], [ROAD.east, y, ROAD.from], PALE, { u0: ROAD.east, v0: 0 });
-  wet.quad([STEPS[1][0], y, STAIR.from], [DOOR.x + .04, y, STAIR.from], [DOOR.x + .04, y, STAIR_B.to], [STEPS[1][0], y, STAIR_B.to], PALE, { u0: ROAD.east, v0: 0 });
-  // the three steps and the platform before the lobby, with a line of light under each nosing
-  for (const S of [STAIR, STAIR_B]) for (const [i, [x, top]] of STEPS.entries()) { if (!i) continue; const next = STEPS[i + 1]?.[0] ?? 140.1, was = STEPS[i - 1]![1];
+  // (between the last band and the first step, and in the gaps up to the walls between the towers)
+  const floor = (x0: number, x1: number, z0: number, z1: number): void => wet.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], PALE, { u0: ROAD.east, v0: 0 });
+  floor(ROAD.east, STEPS[1][0], -209.4, COURT.z0); floor(STEPS[1][0], DOOR.x + .04, STAIR.from, STAIR_B.to); floor(STEPS[1][0], 136.4, -171, STAIR_B.from); floor(STEPS[1][0], 139, -212, -198);
+  steps(wet, STAIR); steps(wet, STAIR_B); for (const t of [C, D]) at(wet, t, () => steps(wet, STAIR));
+}
+/** drawn as if at the first tower, and put to another one */
+export const at = (s: Shape, t: { x: number; z: number; turn: number }, draw: () => void): void => s.at([t.x, 0, t.z], t.turn, () => s.at([-A.x, 0, -A.z], 0, draw));
+/** the three steps and the platform before a lobby, with a line of light under each nosing */
+function steps(wet: Shape, S: { from: number; to: number }): void {
+  wet.quad([133.7, Y + .013, S.to], [STEPS[1][0], Y + .013, S.to], [STEPS[1][0], Y + .013, S.from], [133.7, Y + .013, S.from], PALE, { u0: 133.7, v0: 0 });
+  for (const [i, [x, top]] of STEPS.entries()) { if (!i) continue; const next = STEPS[i + 1]?.[0] ?? 140.1, was = STEPS[i - 1]![1];
     wet.quad([x, top + .012, S.to], [next, top + .012, S.to], [next, top + .012, S.from], [x, top + .012, S.from], PALE, { u0: x, v0: 0 });
     wet.quad([x - .012, was, S.from], [x - .012, was, S.to], [x - .012, top + .012, S.to], [x - .012, top + .012, S.from], PALE); wet.quad([x - .016, top - .04, S.from], [x - .016, top - .04, S.to], [x - .016, top - .024, S.to], [x - .016, top - .024, S.from], COVE); }
-  for (const [z, e] of [[STAIR.from, -1], [STAIR.to, 1], [STAIR_B.from, -1], [STAIR_B.to, 1]] as const) wet.box([134.86, Y - .1, Math.min(z, z + e * .16)], [136.1, RAFT + .2, Math.max(z, z + e * .16)], WALL, { skip: 'y', bevel: .02 });
+  for (const [z, e] of [[S.from, -1], [S.to, 1]] as const) wet.box([134.86, Y - .1, Math.min(z, z + e * .16)], [139.4, RAFT + .2, Math.max(z, z + e * .16)], WALL, { skip: 'y', bevel: .02 });
 }
 
 /** one straight run of the railing, along +x: piers of pale stone, and bronze between them, three rings to a bay */
@@ -40,8 +46,9 @@ function railing(s: Shape, long: number, first: boolean): void {
     for (const k of [-1, 0, 1]) s.tube(Array.from({ length: 21 }, (_, j): V3 => { const t = j / 20 * Math.PI * 2; return [m + k * .78 + Math.cos(t) * .345, .63 + Math.sin(t) * .345, 0]; }), .014, BRONZE, 4);
     for (const k of [-1.17, -.39, .39, 1.17]) s.box([m + k - .012, .28, -.012], [m + k + .012, .98, .012], BRONZE, { skip: 'yY' }); }
 }
-export const railRuns = (): { at: V3; turn: number; long: number }[] => EDGE.slice(1).map(([x, z], i) => { const [a, b] = EDGE[i]!; return { at: [a, Y, b], turn: Math.atan2(-(z - b), x - a) * 180 / Math.PI, long: Math.hypot(x - a, z - b) }; });
-export function rails(s: Shape): void { for (const [i, { at, turn, long }] of railRuns().entries()) s.at(at, turn, () => (i === 2 ? hedged(s, long) : railing(s, long, !i || i === 3))); }
+/** along the drop, and across the road where it ends; `hedge`: there it is a wall with a hedge on it */
+export const railRuns = (): { at: V3; turn: number; long: number; hedge: boolean }[] => [[east(ROAD.from) + 1.2, ROAD.from] as const, ...EDGE].map(([a, b], i, all) => { const [x, z] = all[i + 1] ?? [a, b]; return { at: [a, Y, b] as V3, turn: Math.atan2(-(z - b), x - a) * 180 / Math.PI, long: Math.hypot(x - a, z - b), hedge: a === HEDGED.x && x === a }; }).slice(0, -1);
+export function rails(s: Shape): void { for (const [i, { at, turn, long, hedge }] of railRuns().entries()) s.at(at, turn, () => (hedge ? hedged(s, long) : railing(s, long, !i || railRuns()[i - 1]!.hedge))); }
 /** the wall under the hedge, with a line of light at its foot */
 function hedged(s: Shape, long: number): void { s.box([-.2, 0, -.3], [long + .2, 1, .3], WALL, { skip: 'y', bevel: .02 }); s.box([-.2, .06, -.31], [long + .2, .1, .31], BRONZE, { skip: 'yY' }); }
 
@@ -52,7 +59,7 @@ function tree(b: Block, x: number, z: number, seed: number): void {
   s.box([x - h, Y, z - h], [x + h, Y + .6, z + h], WALL, { skip: 'y', bevel: .03 }); s.box([x - h - .01, Y + .06, z - h - .01], [x + h + .01, Y + .1, z + h + .01], BRONZE, { skip: 'yY' }); s.box([x - h + .09, Y + .6, z - h + .09], [x + h - .09, Y + .604, z + h - .09], DARK, { skip: 'yxXzZ' });
   g.stem([[x, foot, z], [x + .01, foot + .7, z], [x, low + .3, z]], .045, BARK, { sides: 7 }); s.box([x - H + .13, low + .12, z - H + .13], [x + H - .13, top - .12, z + H - .13], CORE, { bevel: .12 });
   const leaf = (at: V3, N: V3, long: number, open: number): void => { const k = between(r, .74, 1.25); g.leaf({ at, long: long * between(r, .75, 1.2), kind: 'small', near: 0, yaw: Math.atan2(N[2], N[0]) + between(r, -1.2, 1.2), rise: N[1] * .8 + between(r, -.3, .6), droop: between(r, .1, .7), roll: between(r, -.6, .6), fold: .25, tint: [tint[0] * k, tint[1] * k, tint[2] * k], open, sway: .1, beat: r(), out: N, round: .7 }); };
-  for (let i = 0; i < 1900; i++) {
+  for (let i = 0; i < 1800; i++) {
     const f = i % 6, a = between(r, -1, 1), c = between(r, -1, 1), soft = (v: number): number => v * (1 - .06 * Math.max(0, Math.abs(a) + Math.abs(c) - 1.2)), e = f % 2 ? 1 : -1, q = H + between(r, -.05, .025);
     const [px, py, pz]: V3 = f < 2 ? [e * soft(q), a * H, c * H] : f < 4 ? [a * H, c * H, e * soft(q)] : [a * H, e * soft(q), c * H], N: V3 = f < 2 ? [e, .25, 0] : f < 4 ? [0, .25, e] : [0, e, 0];
     leaf([x + px, low + H + py, z + pz], N, .165, f === 4 ? .3 : .55 + .4 * (py + H) / (2 * H)); }
@@ -72,6 +79,6 @@ export function water(wet: Shape): void { const { x0, x1, z0, z1, high } = BASIN
 export const treeAt = (z: number): number => edge(z) + TREE.out;
 export function furniture(b: Block): void {
   const s = b.walls; hedge(b.leaves, s, 17, [HEDGED.x, HEDGED.from], [HEDGED.x, HEDGED.to], Y + 1, .27, .75); TREES.forEach((z, i) => tree(b, treeAt(z), z, i + 5)); for (const z of BENCHES) bench(s, treeAt(z) - .1, z); basin(s);
-  for (const z of [-143.2, -130.4, -117.2]) s.lamp({ at: [treeAt(z) + .3, Y + .8, z], colour: WARM, power: 16, reach: 5, kind: 'lamp' });
+  for (const z of [-224.2, -197.6, -171.4, -143.2, -130.4, -117.2]) s.lamp({ at: [treeAt(z) + .3, Y + .8, z], colour: WARM, power: 16, reach: 5, kind: 'lamp' });
   s.lamp({ at: [(BASIN.x0 + BASIN.x1) / 2, Y + .9, A.z], colour: [.8, .92, 1], power: 12, reach: 4, kind: 'lamp' });
 }

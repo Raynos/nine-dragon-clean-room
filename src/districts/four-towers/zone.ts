@@ -6,24 +6,25 @@ import { OWN } from '../../foes/kinds';
 import type { Gambling } from '../../life/table-look';
 import type { Camp, Ground } from '../../zone/grounds';
 import { card } from './card';
+import { LEVERS } from './lift';
 import { LANE, ROCK, Y, spot } from './plan';
 
 const NAMES = 'four-towers.names', BLADES = 'four-towers.blades', RAD = Math.PI / 180;
 interface Mid { x: number; y: number; z: number }
-const names: Mid = { x: 133, y: Y, z: -159.4 }, blades: Mid = { x: 157.6, y: ROCK, z: -139.15 };
+const names: Mid = { x: 133, y: Y, z: -159.4 }, blades: Mid = { x: 157.3, y: ROCK, z: -139.15 };
 const at = (m: Mid, x: number, z: number) => ({ x: m.x + x, y: m.y + .05, z: m.z + z }), man = (m: Mid, id: string, x: number, z: number, turn: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(m, x, z), facing: turn * RAD });
 const camp = (id: string, name: string, m: Mid, hx: number, hz: number, more: Pick<Camp, 'level' | 'respawn' | 'bands'>): Camp => ({ id, name, mark: at(m, 0, 0), box: { min: { x: m.x - hx, y: m.y - 1, z: m.z - hz }, max: { x: m.x + hx, y: m.y + 2.5, z: m.z + hz } }, ...more });
 const from = (den: string) => (f: Foe): boolean => f.den === den;
 /** the staff play in the lane when the upstairs is asleep: beads, on a crate table by the wall */
 export const BEADS: Gambling = { spot: { id: 'four-towers beads', at: { x: 149.4, y: ROCK + .015, z: LANE.z0 + 1.2 }, turn: 0, hangs: 2.4 }, game: 'beads', name: 'Counting beads', word: 'Sit down and bet on the beads', hat: 'reed-hat' };
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [16, 18], spots: card.spots, keepers: ['noodles'], rares: [], quiet: [{ x: 142, y: ROCK, z: -139.2 }], tables: [BEADS],
+  id: card.id, name: card.name, levels: [16, 18], spots: card.spots, keepers: ['noodles'], rares: [], quiet: [{ x: 142, y: ROCK, z: -139.2 }], tables: [BEADS], levers: LEVERS,
   camps: [
     camp(NAMES, 'House guard', names, 3.2, 5, { level: 17, respawn: 120, bands: [
       [man(names, 'shield', -.9, 1.6, 10), man(names, 'shield', .9, 1.7, -10), man(names, 'baton', .3, -2.6, 0)],
       [man(names, 'baton', -.8, 1.4, 15), man(names, 'shield', 1, 1.2, -15), man(names, 'dashsword', 0, -2.8, 0)],
     ] }),
-    camp(BLADES, 'Hired blades', blades, 4.1, 1.6, { level: 18, respawn: 120, bands: [
+    camp(BLADES, 'Hired blades', blades, 3.7, 1.6, { level: 18, respawn: 120, bands: [
       [man(blades, 'knives', -2.2, .3, -90), man(blades, 'spear', .6, -.4, -90), man(blades, 'dashsword', 3, .4, -90)],
       [man(blades, 'spear', -1.8, -.3, -90), man(blades, 'knives', .9, .5, -90), man(blades, 'knives', 2.9, -.4, -90)],
     ] }),
@@ -33,7 +34,7 @@ export const zone: Ground = {
     { id: 'four-towers.the-lane', name: 'Out of the lane', text: "Beat the hired blades in the servants' lane", of: 3, counts: from(BLADES), at: at(blades, 0, 0) },
   ],
   finds: { views: [], hidden: [
-    { id: 'lane-end', look: 'satchel', on: spot(161.4, LANE.z0 + .7, -60, ROCK), holds: { pockets: 14 } },
+    { id: 'lane-end', look: 'satchel', on: spot(160.8, LANE.z0 + .55, -60, ROCK), holds: { pockets: 14 } },
     { id: 'behind-tree', look: 'bundle', paint: 'red', on: spot(128.95, -165.6, 30), holds: { pockets: 10 } },
   ] },
 };
