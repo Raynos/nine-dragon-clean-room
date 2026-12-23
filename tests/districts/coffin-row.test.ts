@@ -8,6 +8,10 @@ import { counters, STALLS } from '../../src/districts/coffin-row/stalls';
 import { card } from '../../src/districts/coffin-row/card';
 import { ACROSS, BEDS, BOARD, BOXES, ROWS } from '../../src/districts/coffin-row/letters';
 import { guards, railLines, railSolids } from '../../src/districts/coffin-row/way';
+import { Shape } from '../../src/look/parts/shape';
+import { rockAt } from '../../src/districts/coffin-row/face';
+import { HIGH as TALL, linings, MOUTHS, WIDE } from '../../src/districts/coffin-row/mouths';
+import { rock } from '../../src/districts/coffin-row/rock';
 import { into, LOWER, on, out, UPPER } from '../../src/districts/coffin-row/where';
 
 it('no joint between two plates of a road is open, and no step in it is higher than 16 cm', () => {
@@ -58,4 +62,20 @@ it('the railing runs along each road without a hole but the climb\'s, corners to
 });
 it('an unseen edge stands over every piece of railing, its drop to the gorge, and none cuts the climb', () => {
   const all = guards(); expect(all).toHaveLength(railSolids().length); for (const g of all) { expect(g.edge).toBe(-1); if (g.y < 155 && Math.abs(g.z + 91.65) < 3) expect(g.y + g.hy).toBeLessThan(LOWER + 2.65); }
+});
+it('each stair comes out through an opening in the painted rock, free of racks, and no piece of rock hangs in it', () => {
+  expect(MOUTHS).toHaveLength(4); const g = rock(142.5, 173, -126.5, -49.5).build(), at = g.getAttribute('position'), index = g.getIndex()!;
+  for (const m of MOUTHS) {
+    expect(Math.abs(m.x - rockAt(m.y + 1, m.z))).toBeLessThan(.1); for (const r of RACKS) if (Math.abs(r.y - m.y) < 1.5) expect(Math.abs(r.z - m.z) - r.wide / 2, `${m.id}, rack at ${r.z}`).toBeGreaterThan(WIDE / 2 + .34);
+    let inside = 0, round = 0; for (let i = 0; i < index.count; i += 3) { let y = 0, z = 0; for (let k = 0; k < 3; k++) { y += at.getY(index.getX(i + k)) / 3; z += at.getZ(index.getX(i + k)) / 3; } const u = Math.abs(z - m.z), v = y - m.y; if (u < WIDE / 2 && v > 0 && v < TALL) inside++; else if (u < WIDE / 2 + .7 && v > -.7 && v < TALL + .7) round++; }
+    expect(inside, m.id).toBe(0); expect(round, m.id).toBeGreaterThan(40);
+  }
+});
+it('from inside a passage and its shaft every side is there: walls, floor and ceiling look at him', () => {
+  const s = new Shape(); linings(s); const tris: [number[], number[], number[]][] = []; s.each((a, b, c) => tris.push([[...a], [...b], [...c]]));
+  // the nearest piece that a look from p along d meets with its front
+  const meets = (p: readonly number[], d: readonly number[]): number => { let best = 99; for (const [a, b, c] of tris) { const e = [0, 1, 2].map((k) => b[k]! - a[k]!), f = [0, 1, 2].map((k) => c[k]! - a[k]!), n = [e[1]! * f[2]! - e[2]! * f[1]!, e[2]! * f[0]! - e[0]! * f[2]!, e[0]! * f[1]! - e[1]! * f[0]!], dn = n[0]! * d[0]! + n[1]! * d[1]! + n[2]! * d[2]!; if (dn > -1e-9) continue;
+    const w = [0, 1, 2].map((k) => p[k]! - a[k]!), t = -(n[0]! * w[0]! + n[1]! * w[1]! + n[2]! * w[2]!) / dn; if (t < 0 || t > best) continue; const q = [0, 1, 2].map((k) => w[k]! + d[k]! * t), dot = (u: number[], v: number[]): number => u[0]! * v[0]! + u[1]! * v[1]! + u[2]! * v[2]!, ee = dot(e, e), ef = dot(e, f), ff = dot(f, f), qe = dot(q, e), qf = dot(q, f), det = ee * ff - ef * ef, u = (qe * ff - qf * ef) / det, v = (qf * ee - qe * ef) / det; if (u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6) best = t; } return best; };
+  for (const m of MOUTHS) { const a = m.turn * Math.PI / 180, out = [Math.sin(a), 0, Math.cos(a)], side = [Math.cos(a), 0, -Math.sin(a)], p = [m.x - out[0]! * 3, m.y + 1.2, m.z - out[2]! * 3]; for (const [d, most] of [[side, .75], [side.map((v) => -v), .75], [[0, 1, 0], 1.3], [[0, -1, 0], 1.3]] as const) expect(meets(p, d), `${m.id} ${d.map((v) => v.toFixed(1))}`).toBeLessThan(most); }
+  for (const [x, z] of [[-100.2, -119.9], [-108.7, -58.2]] as const) for (const [d, most] of [[[1, 0, 0], 1.7], [[-1, 0, 0], 1.7], [[0, 0, 1], 5], [[0, 0, -1], 5]] as const) expect(meets([x, 157.2, z], d), `shaft ${x} ${d}`).toBeLessThan(most);
 });

@@ -3,6 +3,7 @@ import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { boards, DEEP, HIGH, LOW, onPlate, type Plate } from './roads';
+import { on } from './where';
 
 type RGB = readonly [number, number, number];
 const PLANKS: readonly RGB[] = [[1.02, .8, .62], [1.18, .95, .76], [.86, .7, .58], [1.3, 1.08, .86]], LOG: Paint = { scan: 'wood-dark', tint: [1.35, 1.02, .78], wet: .3, grime: .5 }, HAND: Paint = { scan: 'wood-planks', tint: [1.3, .98, .7], wet: .25, grime: .3 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .54, .5], wet: .4, grime: .5 };
@@ -44,6 +45,17 @@ function rail(s: Shape, [a, b]: readonly [V3, V3]): void {
 }
 /** the same as something firm */
 export const railSolids = (): Solid[] => railLines().map(([a, b]): Solid => { const long = Math.hypot(b[0] - a[0], b[2] - a[2]), t = Math.atan2(-(b[2] - a[2]), b[0] - a[0]) / 2, y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]) + 1.08; return { x: (a[0] + b[0]) / 2, y: (y0 + y1) / 2, z: (a[2] + b[2]) / 2, hx: long / 2 + .02, hy: (y1 - y0) / 2, hz: .05, tone: 'wall', rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) } }; });
+/** The crews at the south end have brought their own light, tied to the railing: they took the row's lamps down, and nobody should fight in the dark */
+export function workLamps(s: Shape): void {
+  for (const [road, z] of [['high', -58.6], ['low', -58.6]] as const) {
+    const p = on(road, z, HALF - .16), q = on(road, z, HALF - 1.16), turn = Math.atan2(q.x - p.x, q.z - p.z) * 180 / Math.PI;
+    s.at([p.x, p.y, p.z], turn, () => {
+      s.box([-.03, .1, -.03], [.03, 2.35, .03], LOG, { bevel: .008 }); for (const y of [.55, .98]) s.box([-.045, y, -.06], [.045, y + .05, .045], IRON); s.tube([[0, 2.3, 0], [0, 2.38, .3]], .014, IRON, 5);
+      s.box([-.16, 2.24, .22], [.16, 2.46, .3], IRON, { bevel: .015 }); s.box([-.135, 2.265, .3], [.135, 2.435, .312], { scan: 'plain', tint: [1, .86, .66], glow: 1.1 }); for (const x of [-.07, 0, .07]) s.tube([[x, 2.25, .325], [x, 2.45, .325]], .005, IRON, 4);
+      s.tube([[0, 2.24, .24], [.05, 1.4, .05], [.04, .3, .05]], .008, IRON, 4); s.lamp({ at: [0, 2.15, .95], colour: [1, .8, .55], power: 26, reach: 8.5, kind: 'lamp' });
+    });
+  }
+}
 /** Over the railing an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): one jump took him over. Rope and umbrella pass. Where the climb
  *  hangs out over the lower road's railing (its first balcony 2.65 m up) it ends below it, and at the climb's gap in the upper railing there is none */
 export const guards = (): Solid[] => railSolids().map((q) => { const foot = q.y + q.hy, half = foot < 155 && q.z > -96 && q.z < -88 ? .7 : 3.6; return { ...q, y: foot + half, hy: half, edge: -1 }; });

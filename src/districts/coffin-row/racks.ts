@@ -2,6 +2,7 @@
 // This file says which home is of what kind, who is in and who is out; it draws the frames. The homes themselves come out of the art catalogue (things.ts).
 import { hash2 } from '../../core/rng';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { cloth, type Tint } from './cloth';
 
 /** x and z of its middle, its foot, its width and height, and the turn of its front (degrees, +z looks out over the gorge) */
 export interface Rack { x: number; y: number; z: number; wide: number; high: number; turn: number; /** 0 stands on a road, 1 on another rack, 2 on top of that */ up: number; id: number }
@@ -35,19 +36,28 @@ export const cells = (r: Rack): Cell[] => Array.from({ length: 6 }, (_, i): Cell
 });
 
 const POST: Paint = { scan: 'wood-dark', tint: [2, 1.55, 1.15], wet: .15, grime: .4 }, TIN: Paint = { scan: 'roof-tin', tint: [1.1, .78, .6], wet: .5, grime: .45 }, GREY_TIN: Paint = { scan: 'metal-sheet', tint: [.85, .95, .95], wet: .5, grime: .5 };
+const RUNG: Paint = { scan: 'wood-planks', tint: [.95, .74, .56], wet: .1, grime: .7 };
 const plain = (tint: readonly [number, number, number]): Paint => ({ scan: 'plain', tint, wet: 0, grime: .4 });
 const BUNDLES = [[.5, .18, .14], [.2, .3, .44], [.62, .5, .26], [.3, .4, .3], [.55, .5, .44]] as const;
+/** the racks before which he stands at the foot of the climb: there every home is full */
+export const FULL: readonly number[] = [7, 8];
 /** what the people in it have hung up themselves: curtains in the colours they had, and a towel over the ladder */
 export function hung(s: Shape, r: Rack): void {
   for (const c of cells(r)) if (c.cloth) {
-    const { tint, from, to } = c.cloth, wide = to - from, folds = Math.max(3, Math.round(wide / .1)), n = folds * 4, long = .68 + .07 * hash2(c.seed, 79), y = c.at[1] + .8, k = .75 + .5 * hash2(c.seed, 89), by: Paint = { scan: 'plain', tint: [tint[0] * k, tint[1] * k, tint[2] * k], wet: 0, grime: .75 }, hem: Paint = { ...by, tint: [tint[0] * k * .55, tint[1] * k * .55, tint[2] * k * .55] };
-    // (narrow at the rod, wider and uneven at the foot, as cloth hangs that somebody pushes aside twice a day)
-    const at = (i: number, v: number): V3 => { const u = i / n, a = u * folds * Math.PI * 2 + c.seed; return [c.at[0] + from + wide * (u + .012 * v * Math.sin(a * .5 + c.seed)), y - v * (long + .012 * Math.sin(a * .7)), HOME.front + .03 + Math.sin(a) * (.012 + .02 * v)]; };
-    s.tube([[c.at[0] - HOME.wide / 2 + .02, y + .01, HOME.front + .03], [c.at[0] + HOME.wide / 2 - .02, y + .01, HOME.front + .03]], .006, POST, 4);
-    for (let i = 0; i < n; i++) for (const [v, w, paint] of r.up ? [[0, 1, by] as const] : [[0, .92, by] as const, [.92, 1, hem] as const]) { const a = at(i, w), d = at(i + 1, w), t = at(i + 1, v), q = at(i, v); s.quad(a, d, t, q, paint); s.quad(d, a, q, t, hem); }
+    const { tint, from, to } = c.cloth, y = c.at[1] + .8, k = .75 + .5 * hash2(c.seed, 89), own: Tint = [tint[0] * k, tint[1] * k, tint[2] * k], other = CLOTHS[Math.floor(hash2(c.seed, 91) * CLOTHS.length)]!, z = HOME.front + .03;
+    s.tube([[c.at[0] - HOME.wide / 2 + .02, y + .01, z], [c.at[0] + HOME.wide / 2 - .02, y + .01, z]], .006, POST, 4);
+    cloth(s, { at: [c.at[0] + from, y, z], wide: to - from, long: .68 + .07 * hash2(c.seed, 79), tint: own, seed: c.seed, far: r.up > 0, ...(hash2(c.seed, 93) < .35 ? { stripe: { every: 3, tint: [other[0] * .6 + own[0] * .4, other[1] * .6 + own[1] * .4, other[2] * .6 + own[2] * .4] as Tint } } : {}) });
   }
-  if (r.up || hash2(r.id, 81) > .6) return; const x = hash2(r.id, 66) < .5 ? -.02 : .62, tint = CLOTHS[Math.floor(hash2(r.id, 83) * CLOTHS.length)]!, y = .95 + .5 * hash2(r.id, 85), z = HOME.front + .17, pale = plain([tint[0] * .5 + .13, tint[1] * .5 + .125, tint[2] * .5 + .11]);
-  s.box([x - .15, y - .42, z], [x + .15, y, z + .018], pale, { bevel: .006 }); s.box([x - .152, y - .36, z - .002], [x + .152, y - .31, z + .021], plain(tint));
+  if (r.up) return;
+  if (FULL.includes(r.id)) for (const c of cells(r)) { // the two racks at the foot of the climb, which everybody looks into: tins and a jar on the bed's foot, a calendar on the wall
+    const x = c.at[0] + (c.side ? .12 : -.3), y = c.at[1] + .1, z = HOME.front - .22; for (let i = 0; i < 3; i++) { const h = .1 + .07 * hash2(c.seed, 101 + i), u = x + i * .13, t = BUNDLES[Math.floor(hash2(c.seed, 105 + i) * 5)]!; s.tube([[u, y, z - .06 * (i % 2)], [u, y + h, z - .06 * (i % 2)]], .05, plain([t[0] * .4, t[1] * .4, t[2] * .4]), 10, true); s.tube([[u, y + h, z - .06 * (i % 2)], [u, y + h + .012, z - .06 * (i % 2)]], .052, GREY_TIN, 10, true); }
+    if (hash2(c.seed, 109) < .6) { const back = HOME.front - HOME.deep + .1, u = c.at[0] + .1; s.box([u, c.at[1] + .36, back], [u + .24, c.at[1] + .7, back + .012], plain([.3, .27, .21])); s.box([u + .02, c.at[1] + .53, back + .012], [u + .22, c.at[1] + .68, back + .016], plain([.05, .1, .13])); s.box([u + .02, c.at[1] + .4, back + .012], [u + .22, c.at[1] + .43, back + .016], plain([.2, .03, .02])); }
+  }
+  const x = hash2(r.id, 66) < .5 ? -.02 : .62; // the ladder, of the same wood as the frame, hung over the second rail
+  for (const q of [-.165, .165]) { s.box([x + q - .018, 0, HOME.front + .09], [x + q + .018, 1.68, HOME.front + .13], RUNG, { bevel: .006, shift: r.id + q }); s.tube([[x + q, 1.6, HOME.front + .1], [x + q, 1.74, HOME.front + .1], [x + q, 1.74, HOME.front], [x + q, 1.69, HOME.front]], .008, GREY_TIN, 5); }
+  for (let k = 0; k < 5; k++) s.tube([[x - .16, .28 + k * .3, HOME.front + .11], [x + .16, .28 + k * .3, HOME.front + .11]], .014, RUNG, 6);
+  if (FULL.includes(r.id) || hash2(r.id, 81) > .6) return; const tint = CLOTHS[Math.floor(hash2(r.id, 83) * CLOTHS.length)]!, y = .95 + .5 * hash2(r.id, 85), z = HOME.front + .19;
+  cloth(s, { at: [x - .15, y, z], wide: .3, long: .4, folds: 2, tint: [tint[0] * .5 + .06, tint[1] * .5 + .058, tint[2] * .5 + .05], seed: r.id + 900, stripe: { every: 4, tint } });
 }
 /** The frame of one rack, in its own frame: four posts, a rail under each row, boards behind, a tin lid with what does not fit into a bed. `top`: nothing stands on it */
 export function frame(s: Shape, r: Rack, top: boolean): void {
