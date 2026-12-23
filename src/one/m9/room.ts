@@ -20,13 +20,13 @@ export const ROOM = {
   hx: 7.2, hz: 4.5, wide: 9.2, deep: 6.9, high: 3.9, at: V(0, 0, -1.4), sits: V(0, 0, -5.55), tables: [-4.6, 4.6], over: OVER, lamp: { at: V(0, 3.8, 0), low: 1.75, yaw: 0.6 }, bowls: [-1.65, -0.55, 0.55, 1.65], cup: V(0, 0.8, -4.72),
 } as const;
 /** things that hang and move, by name; and its light, that is there from the first picture on */
-export const LAMP = 'the lamp over the floor', CLOCK = 'the clock', GLOW = 'the light of the lamp';
+export const LAMP = 'the lamp over the floor', CLOCK = 'the clock', GLOW = 'the light of the lamp', WICKS = 'the candles on her table';
 
 /** a lamp with an enamel shade on two metres of cord: its origin is where the cord is held */
 function lamp(): THREE.Group {
   const g = new THREE.Group(), long = ROOM.lamp.at.y - ROOM.lamp.low, enamel = new THREE.MeshStandardNodeMaterial({ color: 0x1d3a2c, roughness: 0.3, side: THREE.DoubleSide }), white = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(5, 3.4, 1.7) });
   const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, long, 6).translate(0, -long / 2, 0), new THREE.MeshStandardNodeMaterial({ color: 0x15110e, roughness: 0.9 })), shade = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.34, 0.2, 32, 1, true).translate(0, -long + 0.12, 0), enamel), bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12).translate(0, -long + 0.04, 0), white);
-  const light = new THREE.PointLight(0xffc07a, 44, 12, 1.7); light.name = GLOW; light.castShadow = false; light.position.y = -long - 0.05; g.add(cord, shade, bulb, light); g.name = LAMP; g.position.set(ROOM.lamp.at.x, ROOM.lamp.at.y, ROOM.lamp.at.z); return g;
+  const light = new THREE.PointLight(0xffc07a, 44, 12, 1.7); light.name = GLOW; light.castShadow = false; light.position.y = -long - 0.05; bulb.name = 'bulb'; g.add(cord, shade, bulb, light); g.name = LAMP; g.position.set(ROOM.lamp.at.x, ROOM.lamp.at.y, ROOM.lamp.at.z); return g;
 }
 /** the clock over her table */
 function clock(): THREE.Group {
@@ -35,6 +35,19 @@ function clock(): THREE.Group {
   for (let i = 0; i < 12; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(i % 3 ? 0.012 : 0.022, i % 3 ? 0.035 : 0.055, 0.004), ink), a = (i / 12) * Math.PI * 2; m.position.set(Math.sin(a) * 0.27, Math.cos(a) * 0.27, 0.006); m.rotation.z = -a; g.add(m); }
   const hand = (long: number, w: number, z: number): THREE.Group => { const h = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(w, long, 0.004).translate(0, long / 2 - 0.03, 0), ink); h.add(m); h.position.z = z; g.add(h); return h; };
   g.userData.hands = [hand(0.18, 0.022, 0.01), hand(0.27, 0.014, 0.016)]; g.name = CLOCK; g.position.set(0, 3.15, -ROOM.deep + 0.03); setClock(g, 30); return g;
+}
+/** candles on her table, burnt down to three heights. They are lit when the lamps are out */
+function wicks(): THREE.Group {
+  const g = new THREE.Group(), wax = new THREE.MeshStandardNodeMaterial({ color: 0xd8c8a0, roughness: 0.6 }), fire = new THREE.MeshBasicNodeMaterial({ color: 0x000000 }), { cup } = ROOM; g.name = WICKS;
+  for (const [x, z, h] of [[-0.62, 0.05, 0.16], [-0.5, -0.14, 0.09], [0.66, -0.08, 0.13], [2.3, -0.1, 0.15], [-2.4, 0, 0.11]] as const) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.024, h, 14).translate(cup.x + x, cup.y + h / 2, cup.z + z), wax), f = new THREE.Mesh(new THREE.SphereGeometry(0.011, 10, 8).scale(1, 2.4, 1).translate(cup.x + x, cup.y + h + 0.032, cup.z + z), fire); c.castShadow = true; f.name = 'flame'; g.add(c, f); }
+  return g;
+}
+/** The lamp over the floor and the candles: as every night, or all out, or the candles only. There is one light for both, which hangs in the lamp or stands on her table */
+export function lights(scene: THREE.Scene, how: 'lamp' | 'none' | 'candles'): void {
+  const cord = scene.getObjectByName(LAMP), glow = scene.getObjectByName(GLOW) as THREE.PointLight | undefined, bulb = cord?.getObjectByName('bulb') as THREE.Mesh | undefined, flame = scene.getObjectByName(WICKS)?.getObjectByName('flame') as THREE.Mesh | undefined; if (!cord || !glow) return;
+  const { lamp: l, cup } = ROOM; glow.intensity = how === 'lamp' ? 44 : how === 'candles' ? 9 : 0; if (how === 'candles') glow.position.set(cup.x - 0.35 - cord.position.x, cup.y + 0.55 - cord.position.y, cup.z + 0.35 - cord.position.z); else glow.position.set(0, -(l.at.y - l.low) - 0.05, 0);
+  const burns = (o: THREE.Mesh | undefined, r: number, g: number, b: number): void => { if (o) (o.material as THREE.MeshBasicNodeMaterial).color.setRGB(r, g, b); };
+  if (how === 'lamp') burns(bulb, 5, 3.4, 1.7); else burns(bulb, 0.05, 0.045, 0.04); if (how === 'candles') burns(flame, 6, 3.4, 1.1); else burns(flame, 0.01, 0.01, 0.01);
 }
 /** `minutes` after eight */
 export function setClock(g: THREE.Object3D | undefined, minutes: number): void { const h = g?.userData.hands as THREE.Object3D[] | undefined; if (!h) return; h[0].rotation.z = -((8 + minutes / 60) / 12) * Math.PI * 2; h[1].rotation.z = -(minutes / 60) * Math.PI * 2; }
@@ -76,7 +89,7 @@ export const room: BuildPlace = async () => {
   }
   // (from over the floor an even light, so that a face is seen under a hat)
   for (const [x, z] of [[-3.4, -2.2], [3.4, -2.2], [-3.4, 2.4], [3.4, 2.4]] as const) shape.lamp({ at: [x, 3.3, z], colour: [1, 0.72, 0.46], power: 34, reach: 10, kind: 'lamp' });
-  const things: THREE.Object3D[] = [lamp(), clock()];
+  const things: THREE.Object3D[] = [lamp(), clock(), wicks()];
   if (typeof document !== 'undefined') try {
     const props = await openGames(), g = new Green(), put = (name: GamesName, x: number, z: number): void => g.at([x, 0.796, z], r() * 360, () => props.put(g, name)), games: readonly GamesName[] = ['coins-heap', 'cards', 'dice-bowl', 'coins-pile', 'coins-few', 'dice-lid', 'coins-heap'], any = (): GamesName => games[Math.floor(r() * games.length)];
     for (const x of ROOM.tables) { put('mahjong', x, 0); put('coins-pile', x + 0.52, 0.4); put('coins-few', x - 0.5, -0.45); }

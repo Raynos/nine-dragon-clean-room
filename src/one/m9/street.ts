@@ -51,6 +51,17 @@ function far(): THREE.Object3D {
   all.name = FAR; all.frustumCulled = false; return all;
 }
 
+/** The New Tower across the water. By day of this place it is one more dark house; when all else is out, three new floors of it are lit */
+export const FLOORS = 'three new floors', LIT = 3 * 11 + 3 * 5;
+function tower(): THREE.Group {
+  const g = new THREE.Group(), X = 11, Z = 6, H = 76, dark = new THREE.Mesh(new THREE.BoxGeometry(2 * X, H, 2 * Z).translate(0, H / 2 - 40, 0), new THREE.MeshBasicNodeMaterial({ color: 0x06080c, fog: false })), on = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.5, 2.1), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(3.4, 3.1, 2.5), side: THREE.DoubleSide, fog: false }), LIT), m = new THREE.Matrix4();
+  let n = 0; for (let f = 0; f < 3; f++) { const y = H - 44 - f * 3.6; for (let i = 0; i < 11; i++) on.setMatrixAt(n++, m.makeTranslation(-X + 1 + i * 2, y, Z + 0.1)); for (let i = 0; i < 5; i++) on.setMatrixAt(n++, m.makeRotationY(Math.PI / 2).setPosition(-X - 0.1, y, -Z + 1.2 + i * 2.4)); }
+  on.name = FLOORS; on.frustumCulled = dark.frustumCulled = false; on.count = 0; g.add(dark, on); g.position.set(112, 0, -112); g.rotation.y = -0.62; return g;
+}
+/** The sky over the river: a night with cloud, and next to nothing left of it when no lamp shines on it from below */
+export const NIGHT = 'the night over the river', NIGHTS = { lit: 0x141a29, dark: 0x030406 } as const;
+function night(): THREE.Mesh { const o = new THREE.Mesh(new THREE.SphereGeometry(300, 24, 12), new THREE.MeshBasicNodeMaterial({ color: NIGHTS.lit, side: THREE.BackSide, fog: false, depthWrite: false })); o.name = NIGHT; o.frustumCulled = false; o.renderOrder = -5; return o; }
+
 export const street: BuildPlace = async () => {
   const s = new Set4(), { shape } = s, r = dice(919), { half: X, from: Z, open: O, foot, steel, tall, rail } = STREET, WARM = [1, 0.66, 0.32] as const, GOLD = plain([0.62, 0.38, 0.1], { metal: 1, wet: 0.6 }), { front, row } = fronts(s, r);
   s.floor(-X, X, 0, -0.5, Z, P.wetPaving, 1, { wet: true }); row('x', -X, X, Z, -1, () => 0);
@@ -80,8 +91,8 @@ export const street: BuildPlace = async () => {
   for (const [a, b] of [[[-3.5, -2.65], [3.5, -2.65]], [[-3.5, -2.65], [-3.5, 3]], [[3.5, -2.65], [3.5, 3]]] as const) for (const y of [0.12, 1.02]) shape.tube([[a[0], rail.y + y, rail.z + a[1]], [b[0], rail.y + y, rail.z + b[1]]], y > 1 ? 0.045 : 0.03, P.red, 8); for (let i = 0; i <= 28; i++) shape.tube([[-3.5 + i * 0.25, rail.y + 0.12, rail.z - 2.65], [-3.5 + i * 0.25, rail.y + 1.02, rail.z - 2.65]], 0.016, P.red, 6);
   const water = mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2).translate(120, -41, 0), new THREE.MeshStandardNodeMaterial({ color: 0x05080b, roughness: 0.25 })); water.castShadow = false;
   return {
-    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, wet: 0.012, lights: { clock: 20.4, open: 0.7, faces: 1 },
-    things: [gate(), handle(), steelDoor(), companyLift(), far(), water, light(CANDLES[0], V(-1.2, 1.3, 2)), light(CANDLES[1], V(1.6, rail.y + 1.3, rail.z - 1.2))],
-    marks: { start: mark(0, 0, 21), gate: mark(0.6, 0, 6), house: mark(-3, 0, 11, Math.PI / 2), balcony: mark(0, rail.y, rail.z + 1.9), rail: mark(0, rail.y, rail.z - 1.9) }, box: { min: V(-X, foot.y - 0.5, steel), max: V(X, 2, Z) },
+    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, wet: 0.012, lights: { clock: 22.6, open: 0.3, faces: 1 },
+    things: [gate(), handle(), steelDoor(), companyLift(), night(), tower(), far(), water, light(CANDLES[0], V(-1.2, 1.3, 2)), light(CANDLES[1], V(-2.2, rail.y + 0.9, rail.z + 0.6))],
+    marks: { start: mark(0, 0, 21), gate: mark(0.6, 0, 6), house: mark(-3, 0, 11, Math.PI / 2), balcony: mark(0, rail.y, rail.z + 0.9), rail: mark(0, rail.y, rail.z - 1.9) }, box: { min: V(-X, foot.y - 0.5, steel), max: V(X, 2, Z) },
   };
 };

@@ -8,7 +8,7 @@ import type { Beat as Listed } from '../run';
 import { SungBody } from './body';
 import { balcony, gate, goodnight, opensStreet, stair } from './last';
 import { ride, rock } from './ride';
-import { CLOCK, LAMP, room, ROOM, setClock } from './room';
+import { CLOCK, LAMP, lights, room, ROOM, setClock } from './room';
 import { count, Enters, lady, stateOf, talks } from './staged';
 import { street } from './street';
 import { SungFight, type SungEvent } from './sung';
@@ -17,7 +17,7 @@ const LEVEL = 9, /** m so much higher the lamp hangs until it swings: over his h
 const HEARD: Partial<Record<SungEvent['type'], readonly [string, 'his' | 'hers' | 'lamp']>> = { touch: ['duel_point', 'hers'], hers: ['slap', 'his'], caught: ['parry', 'hers'], fooled: ['cloth', 'hers'], hop: ['plank', 'hers'], lamp: ['clang', 'lamp'] };
 
 const bet = (which: 1 | 2): Beat => ({ game, fresh, tries }) => {
-  if (fresh || !tries) game.put('floor'); lady(game).away(); const { hero } = game, { right, folk } = stateOf(game); let over = 0, clock = which === 1 ? 32 : 57, talk: Playing | null = null;
+  if (fresh || !tries) game.put('floor'); lights(game.scene, 'lamp'); lady(game).away(); const { hero } = game, { right, folk } = stateOf(game); let over = 0, clock = which === 1 ? 32 : 57, talk: Playing | null = null;
   const fight = new SungFight(game.fight, {
     bet: which, at: ROOM.at, tries, level: LEVEL, tables: ROOM.over, lamp: ROOM.lamp, ...(which === 1 && !tries && right !== null ? { first: right ? 'his' as const : 'hers' as const } : {}),
     on(e) {
@@ -55,7 +55,7 @@ export const mission: Mission = {
   id: 'm9', beats: M9, places: { rock: { build: rock }, street: { build: street }, room: { build: room } },
   starts: {
     ride, stair, cup: ({ game }) => count(game), handle: bet(1), himself: bet(2), dark: goodnight,
-    take: ({ game }) => { game.light.blackout(); return talks(game, 'house-pays'); }, out: gate, leave: balcony,
+    take: ({ game }) => { game.light.blackout(); lights(game.scene, 'candles'); setClock(game.scene.getObjectByName(CLOCK), 60); return talks(game, 'house-pays'); }, out: gate, leave: balcony,
   },
   scenes: { ride: null, stair: null, cup: null, handle: 'show', himself: 'show', dark: null, out: 'gate', leave: null }, streets: { stair: 'street-before' }, retry: { handle: 'again', himself: 'again' }, armed: ['stair', 'handle', 'himself'],
   async opened(game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); await opens(game); },
