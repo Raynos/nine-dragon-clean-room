@@ -18,10 +18,10 @@ export const came = { byName: false };
 /** where he may come in and get up: the spots of the open districts, and as long as there are none, every place with a name */
 let some = false, openSpots: Readonly<Record<string, Mark>> = {}, up: readonly Mark[] = [];
 export const spot = (name: string): Mark | null => { const m = (some ? openSpots : MARKS)[name] ?? null; came.byName = !!m; return m; };
-/** `up`, where he gets up: at a district's `rise`, or its `start`, or else at any spot of it */
+/** `up`, where he gets up: at a district's `rise`, or its `start`, or its `stop`. Only one that has none of them gives all its spots, and among those are its keepers', behind their counters */
 settles(() => {
   openSpots = Object.fromEntries(CARDS.filter((c) => c.open).flatMap((c) => Object.entries(c.spots).map(([k, m]) => [`${c.id}/${k}`, m] as const))); some = Object.keys(openSpots).length > 0;
-  up = [...CARDS.filter((c) => !some || c.open).flatMap((c) => ((at) => (at ? [at] : Object.values(c.spots)))(c.spots.rise ?? c.spots.start)), ...(some ? [] : [HOME, ...Object.entries(STARTS).flatMap(([id, m]) => (id === 'start' ? [] : [m]))])];
+  up = [...CARDS.filter((c) => !some || c.open).flatMap((c) => ((at) => (at ? [at] : Object.values(c.spots)))(c.spots.rise ?? c.spots.start ?? c.spots.stop)), ...(some ? [] : [HOME, ...Object.entries(STARTS).flatMap(([id, m]) => (id === 'start' ? [] : [m]))])];
 });
 /** the nearest of them, for whoever was beaten at `at`. A floor up or down counts double */
 export const nearest = (at: { x: number; y: number; z: number }): Mark => { const far = ({ at: b }: Mark): number => Math.hypot(b.x - at.x, (b.y - at.y) * 2, b.z - at.z); return up.reduce((a, b) => (far(b) < far(a) ? b : a)); };
