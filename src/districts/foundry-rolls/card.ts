@@ -14,7 +14,7 @@ import { PIECE } from './where';
 const EDGE = Array.from({ length: 9 }, (_, i) => PIECE.from + .5 + (PIECE.to - PIECE.from) * i / 8), side = (s: number, q: number): readonly [number, number] => { const [x, , z] = spot(s, q); return [x, z]; };
 
 export const card: Card = {
-  id: 'foundry-rolls', partOf: 'foundry', number: 11, name: 'The Foundry',
+  id: 'foundry-rolls', partOf: 'foundry', number: 11, name: 'The Foundry', /* (no stop of its own; tools/walk.mjs opens it by this word) */ stops: {},
   box: { min: { x: -124, y: DECK - 2, z: 157 }, max: { x: -66, y: DECK + 20, z: 222 } }, floor: [...EDGE.map((s) => side(s, -9)), ...[...EDGE].reverse().map((s) => side(s, 9))],
   walk: [{ min: { x: -101, y: DECK - .5, z: 157 }, max: { x: -66, y: DECK + 9, z: 186 } }, { min: { x: -113, y: DECK - .5, z: 178 }, max: { x: -76, y: DECK + 9, z: 205 } }, { min: { x: -118, y: DECK - .5, z: 192 }, max: { x: -86, y: DECK + 9, z: 217 } }],
   ways: [{ ...mark(88.6, 0, 180), wide: 17, high: 5, over: 4, to: 'foundry' }, { ...mark(143.4, 0), wide: 17, high: 5, over: 4, to: 'low-houses' }],
