@@ -4,6 +4,7 @@ import { people } from '../../src/districts/white-wards/people';
 import { shapes } from '../../src/districts/white-wards/shapes';
 import { floorOf, on, toCity } from '../../src/districts/white-wards/where';
 import { zone } from '../../src/districts/white-wards/zone';
+import { cut } from '../../src/zone/city/shapes';
 
 const made = shapes({ phone: false }), { solids } = made.ground, half = (y: number, w: number): number => 2 * Math.atan2(y, w);
 /** is there something solid of ours within `r` of a man of 1.75 m standing there? */
@@ -25,6 +26,9 @@ describe('White Wards', () => {
   it('has the walk free from the bridge up to the white door, and a rail along the hollow', () => {
     for (let bay = -1; bay < 13; bay++) for (const x of [-2, -1, 0, 1, 2]) { const p = on(bay, x, 0, 2.6); expect(hit(p[0], p[1], p[2]), `bay ${bay} at ${x}`).toBe(false); }
     for (let bay = -1; bay <= 13; bay++) for (const x of [-3, -1.5, 0]) { const p = on(bay, x, 0, 4.35); expect(hit(p[0], p[1], p[2], 0.05), `rail ${bay} at ${x}`).toBe(true); }
+  });
+  it('has what glows on its own front, and nothing in the middle of the hollow', () => {
+    for (const name of ['wards-cold', 'wards-tooth', 'wards-eye', 'wards-foot']) { const all = cut(made.look.shapes[name]!, 200); expect(all.length, name).toBeGreaterThan(0); for (const g of all) { const p = g.getAttribute('position')!; for (let i = 0; i < p.count; i += 7) expect(Math.hypot(p.getX(i), p.getZ(i)), name).toBeGreaterThan(16); } }
   });
   it('is measured in the city it stands in', () => { expect(floorOf(-1)).toBeCloseTo(0.04); expect(toCity(on(6, 0, 0, 0)).y).toBeCloseTo(337.75, 1); });
 });

@@ -21,6 +21,8 @@ export const FRONTS: readonly Front[] = [
 ];
 /** gates of the city's own: the bridge from the east, the great arch, the bridge to the west */ const GATES = new Set([-1, 6, -12]);
 export interface Kit { s: Shape; glow: Glow }
+/** what glows is in shapes of its own: they go wherever the wall goes */
+export function along({ s, glow }: Kit, where: V3, turn: number, draw: () => void): void { Object.values(glow).reduce<() => void>((then, g) => () => g.at(where, turn, then), () => s.at(where, turn, draw))(); }
 /** where a front is open at the ground, metres along it, and how high */
 export function mouth({ kind }: Pick<Front, 'kind'>): Hole | null { const a = aside(-0.3) - 0.02; return kind === 'gate' || kind === 'yard' ? [-a, 0, a, 4.6] : kind === 'glass' ? [-a, 0.62, a, 3.3] : kind === 'open' ? [-a, 0, LEVEL + 0.2, 2.9] : kind === 'pane' ? [-2.2, 0.0, LEVEL + 0.1, 2.75] : kind === 'shut' ? [-2.2, 0, LEVEL, 2.7] : [-1.75, 0, -1.75 + DOOR.wide, DOOR.high]; }
 
@@ -63,7 +65,7 @@ function frame(s: Shape, [a, b, c, d]: Hole, n: number, glazed = true): void {
 /** a sign on an iron arm over the walk; its faces look down the street and up it */
 function over(k: Kit, x: number, y: number, z: number, size: number, draw: () => void, colour: RGB): void {
   const { s } = k; s.tube([[x, y + size + 0.22, 0], [x, y + size + 0.22, z + 0.5]], 0.04, W.iron, 7); s.tube([[x, y + size + 1.3, 0], [x, y + size + 0.24, z]], 0.014, W.iron, 5); for (const q of [-0.35, 0.35]) s.tube([[x, y + size + 0.22, z + q], [x, y + size - 0.12, z + q * 0.7]], 0.012, W.chrome, 5);
-  s.at([x, y, z], 90, draw); for (const q of [-1, 1]) s.lamp({ at: [x + q * 0.9, y + size / 2, z], colour, power: 11, reach: 7, kind: 'sign' });
+  along(k, [x, y, z], 90, draw); for (const q of [-1, 1]) s.lamp({ at: [x + q * 0.9, y + size / 2, z], colour, power: 11, reach: 7, kind: 'sign' });
 }
 /** what is behind and before each of the first street's fronts */
 const INSIDE: Readonly<Record<number, (k: Kit) => void>> = {
@@ -109,7 +111,7 @@ function ward({ s, glow }: Kit, seed: number): void {
 }
 
 export function front(k: Kit, f: Front, far = false): void {
-  const { s } = k; s.at(on(f.bay, 0, 0, 0), turnOf(f.bay), () => {
+  const { s } = k; along(k, on(f.bay, 0, 0, 0), turnOf(f.bay), () => {
     skin(k, f, far); const h = mouth(f); if (h) {
       const mid = (h[0] + h[2]) / 2, wide = h[2] - h[0];
       if (f.kind === 'glass') frame(s, h, 5); if (f.kind === 'open' || f.kind === 'gate' || f.kind === 'yard') frame(s, h, 1, false);
