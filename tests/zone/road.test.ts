@@ -4,7 +4,8 @@ import { CARDS } from '../../src/zone/city/district';
 import { Mmo } from '../../src/mmo/state';
 import { Wide } from '../../src/ways/wide';
 import part from '../../src/zone/open/road';
-import { follows, gap, nav, spot, ways } from './follows';
+import { CRADLE } from '../../src/districts/the-well/hoist';
+import { all, follows, gap, nav, spot, ways } from './follows';
 
 it('leads up from the Night Market, round the railings of its stair', async () => { const up = await follows({ x: 8.2, y: 226.03, z: 88.55 }, spot('dragon-gate', 'stop')); expect(up.left, JSON.stringify(up)).toBeLessThan(3.1); });
 it('leads from the square to Red Door, and back', async () => {
@@ -49,4 +50,20 @@ it('leads him down from a roof by a leap, where there is no way on foot', async 
   const pos = { x: -9.5, y: 216.4, z: 37.7 }, goal = spot('dragon-gate', 'stop'), mmo = new Mmo(); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]);
   const round = new Wide(nav, ways); while (!round.tick(pos)); const run = await part.begin({ game: { hero: { pos, grounded: true } }, mmo, fight: { nav }, visit: { quests: { done: () => false } } } as never);
   for (let i = 0; i < 12; i++) { run!.tick!(0.25); nav.work(1e6); } for (const id of nav.loaded) nav.drop(id); const { at } = mmo.roads[0]!; expect(gap(pos, at), JSON.stringify(at)).toBeLessThan(12); expect(at.y).toBeGreaterThan(210);
+});
+// (and there he turned on the spot without end: the first corner of the leap lay straight below him, 23 December 2026)
+it('leads him out over the edge, not at a corner straight below him', async () => {
+  for (const [x, z] of [[-12.5, 40], [-12.5, 39], [-9.5, 37.7]] as const) {
+    const pos = { x, y: 216.4, z }, goal = spot('dragon-gate', 'stop'), mmo = new Mmo(); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]);
+    const round = new Wide(nav, ways); while (!round.tick(pos)); const run = await part.begin({ game: { hero: { pos, grounded: true } }, mmo, fight: { nav }, visit: { quests: { done: () => false } } } as never);
+    // (also after he has stood there a while and it has asked anew)
+    for (let i = 0; i < 40; i++) { run!.tick!(0.25); nav.work(1e6); if (i < 8) continue; const { at } = mmo.roads[0]!; expect(pos.y - at.y > 1.5 && Math.hypot(at.x - x, at.z - z) < 1.3, `from ${x}, ${z}: ${JSON.stringify(at)}`).toBe(false); } for (const id of nav.loaded) nav.drop(id);
+  }
+}, 60_000);
+// (a step into the porters' hoist on The Well's street and it lifts him to the terrace: the way led through its cradle, 23 December 2026)
+it('leads past the hoist on The Well\'s street, not into it', () => {
+  for (const [x, z] of [[-28, 25], [-23.5, 31], [-26.5, 30.5]] as const) {
+    const way = all.path(all.nearest({ x, y: 211, z }, 2)!, all.nearest({ x: 3.5, y: 211, z: 42 }, 2)!, 400_000)!; expect(way?.length).toBeGreaterThan(0);
+    let last: { x: number; z: number } = { x, z }; for (const b of way) { for (let k = 0; k <= 20; k++) expect(Math.hypot(last.x + (b.x - last.x) * k / 20 - CRADLE.x, last.z + (b.z - last.z) * k / 20 - CRADLE.z), JSON.stringify(b)).toBeGreaterThan(1); last = b; }
+  }
 });

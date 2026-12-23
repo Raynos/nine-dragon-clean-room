@@ -2,11 +2,13 @@
 // lanterns to the terrace, and steps out the way he came in. It comes down again for whoever waits below. The cradle is a ride (src/core/rides.ts).
 import * as THREE from 'three/webgpu';
 import type { Extra, Game } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
 import type { Solid } from '../../core/place';
 import { Ride, drawn } from '../../core/rides';
 import { CRADLE_FLOOR } from '../../look/catalogue/well';
 import { Shape, type V3 } from '../../look/parts/shape';
 import { P } from '../../look/hall/paints';
+import { shuts } from '../../zone/city/edge';
 import type { Set4 } from './own';
 import { AT, RAD, RING, TERRACE, on, round } from './where';
 
@@ -20,6 +22,8 @@ export const MID = beside(HOIST.along, HOIST.r);
 /** its open side looks to the terrace */
 const TURN = TERRACE.deg - 90, YAW = TURN * RAD, TOP = TERRACE.y + 0.05, HOOK = 2.4;
 
+/** Where the cradle waits, in the city's metres. It is a ride and no wall, so the floors knew nothing of it: the arrow along the street led straight into it, and up he went */
+export const CRADLE: Solid = { tone: 'wall', x: AT.x + MID[0], y: AT.y + 0.6, z: AT.z + MID[2], hx: HOIST.half, hy: 0.6, hz: HOIST.deep, rot: { x: 0, y: Math.sin(YAW / 2), z: 0, w: Math.cos(YAW / 2) } };
 /** what stands: the boom out of the houses' roofs, its stay and wheel, and a square painted on the paving, which says where a load comes down */
 export function frame(s: Set4): void {
   const { shape } = s, [x, , z] = MID, deg = Math.atan2(x, z) / RAD, [bx, bz] = round(deg, RING.front + 0.4), y = HOIST.boom, w = HOIST.half + 0.14, d = HOIST.deep + 0.14;
@@ -44,14 +48,15 @@ export function hoist(cradle: THREE.Object3D): { movers: { shape: Shape; at(s: n
     ],
     draw(dt) { sunk += ((ride?.at === 1 ? 1 : 0) - sunk) * Math.min(1, dt * 7); cradle.position.y = floor() - CRADLE_FLOOR; },
     begin(game) {
-      const { phys } = game.fight, own = (ride = new Ride(phys, {
+      const { phys } = game.fight, ways = game.fight.nav as unknown as { close?(min: Vec, max: Vec, by: string, on?: (x: number, y: number, z: number) => boolean): void; open?(by: string): void } | undefined, round = shuts(CRADLE); ways?.close?.(round.min, round.max, 'the-well hoist', round.on);
+      const own = (ride = new Ride(phys, {
         id: 'the-well hoist', kind: 'lift', corners: [foot, top], stops: [{ id: 'street', at: foot }, { id: 'terrace', at: top }], yaw: YAW, speed: HOIST.pace,
         car: { boxes: [{ x: 0, y: -0.05, z: 0, hx: w, hy: 0.05, hz: d }, { x: 0, y: 0.5, z: -d + 0.03, hx: w, hy: 0.5, hz: 0.03 }, ...[-1, 1].map((q) => ({ x: q * (w - 0.03), y: 0.5, z: 0, hx: 0.03, hy: 0.5, hz: d }))], doors: [], hx: w, hz: d },
       })); game.rides.rides.push(own);
       const shut = phys.addStatic([{ x: AT.x + G[0], y: AT.y + TOP + 0.55, z: AT.z + G[2], hx: 0.05, hy: 0.55, hz: deep, rot: { x: 0, y: Math.sin((TERRACE.deg * RAD) / 2), z: 0, w: Math.cos((TERRACE.deg * RAD) / 2) } }]); let was = foot.y, went = false;
       return {
         tick() { const y = own.cars[0]!.pose.y, goes = Math.abs(y - was) > 1e-4; if (goes && !went) game.sound('lever', { x: foot.x, y, z: foot.z }); went = goes; was = y; shut.collider(0).setEnabled(own.at !== 1); },
-        stop() { game.rides.rides.splice(game.rides.rides.indexOf(own), 1); phys.world.removeRigidBody(shut); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; },
+        stop() { ways?.open?.('the-well hoist'); game.rides.rides.splice(game.rides.rides.indexOf(own), 1); phys.world.removeRigidBody(shut); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; },
       };
     },
   };
