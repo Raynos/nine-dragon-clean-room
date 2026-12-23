@@ -81,7 +81,7 @@ if (walk.save) {
 
 const errors = new Set(); let ctx = null, page = null, devtools = null, ends = Infinity, part = '', made = 0, spent = 0, waited = 0;
 class Late extends Error {}
-/** the fingers that are down, by a number each */ const fingers = new Map(), touches = (type) => devtools.send('Input.dispatchTouchEvent', { type, touchPoints: [...fingers].map(([id, [x, y]]) => ({ id, x, y })) });
+/** the fingers that are down, by a number each */ const fingers = new Map(), touches = (type, id, [x, y]) => devtools.send('Input.dispatchTouchEvent', { type, touchPoints: [{ id, x, y }] });
 /** the page's time goes on by so many ms. Every wait of a walk ends here */
 const wait = async (ms) => {
   if (Date.now() > ends) throw new Late('its time is over'); if (REAL) { await rest(ms); return; }
@@ -121,7 +121,7 @@ const w = {
   press: async (text) => { const at = await page.evaluate((t) => { const b = [...document.querySelectorAll('button, [role=button]')].find((q) => q.getBoundingClientRect().width && q.textContent.trim().startsWith(t)), c = b?.getBoundingClientRect(); return c ? [c.x + c.width / 2, c.y + c.height / 2] : null; }, text); if (at) await w.tap(...at); return !!at; },
   /** a click there, or with `touch` a finger */ tap: async (x, y, ms = 60) => { if (!walk.touch) { await w.p.mouse.click(x, y, { delay: ms }); return; } await w.finger.down(9, x, y); await wait(ms); await w.finger.up(9); },
   /** fingers, each with a number of its own: the left one on the stick, down(1, x, y), move(1, x, y), up(1), and another one on a button */
-  finger: { down: async (id, x, y) => { fingers.set(id, [x, y]); await touches('touchStart'); }, move: async (id, x, y) => { fingers.set(id, [x, y]); await touches('touchMove'); }, up: async (id) => { if (fingers.delete(id)) await touches(fingers.size ? 'touchMove' : 'touchEnd'); /* (DevTools lifts whichever finger is no longer named) */ } },
+  finger: { down: async (id, x, y) => { fingers.set(id, [x, y]); await touches('touchStart', id, [x, y]); }, move: async (id, x, y) => { fingers.set(id, [x, y]); await touches('touchMove', id, [x, y]); }, up: async (id) => { const at = fingers.get(id); if (fingers.delete(id)) await touches('touchEnd', id, at); } },
   /** the thumb button for that ('jump', 'attack' ...), pressed; false if it isn't shown */
   thumb: async (does, ms = 80) => { const at = await page.evaluate((a) => { const c = document.querySelector(`#touch .button.${a}`)?.getBoundingClientRect(); return c?.width ? [c.x + c.width / 2, c.y + c.height / 2] : null; }, does); if (at) await w.tap(...at, ms); return !!at; },
   /** puts him there, looking that way (radians: w.NORTH ...) */
