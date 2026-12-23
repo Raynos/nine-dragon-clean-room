@@ -33,12 +33,12 @@ export const YEUNG = {
 } as const;
 const blow = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, does: 'parry', strike: 'arc', from: [0, 3.2], wind: 1.2, recover: 0.5, cd: 0.2, mul: 0.8, reach: 2.8, arc: 130, lunge: 0.7, lock: 0.2, knock: 1.5, ...o });
 export const YEUNG_BLOWS: Readonly<Record<'long' | 'turn' | 'free' | 'first' | 'second' | 'third', Attack>> = {
-  long: blow('long', 'A long cut', { wind: 1.45, mul: 1.1 }),
-  turn: blow('turn', 'From the side', { wind: 1.1, mul: 0.95, arc: 150 }),
-  free: blow('free', 'For the spilt tea', { wind: 0.72, mul: 0.95, lunge: 1.6, from: [0, 5], reach: 3 }),
-  first: blow('first', 'Both hands', { wind: 0.85, recover: 0.15, mul: 0.82 }),
-  second: blow('second', 'Both hands, again', { wind: 0.6, recover: 0.15, mul: 0.75, lunge: 1 }),
-  third: blow('third', 'Both hands, the last', { wind: 0.78, recover: 0.4, mul: 1, lunge: 1.2 }),
+  long: blow('long', 'A long cut', { wind: 1.45, mul: 0.98 }),
+  turn: blow('turn', 'From the side', { wind: 1.1, mul: 0.82, arc: 150 }),
+  free: blow('free', 'For the spilt tea', { wind: 0.72, mul: 0.84, lunge: 1.6, from: [0, 5], reach: 3 }),
+  first: blow('first', 'Both hands', { wind: 0.85, recover: 0.15, mul: 0.7 }),
+  second: blow('second', 'Both hands, again', { wind: 0.6, recover: 0.15, mul: 0.64, lunge: 1 }),
+  third: blow('third', 'Both hands, the last', { wind: 0.78, recover: 0.4, mul: 0.87, lunge: 1.2 }),
 };
 /** what the hero does with his cup: full, spilt and not filled again yet, or put down on the table */
 export type CupState = 'full' | 'dry' | 'down';
@@ -140,7 +140,7 @@ export class Yeung implements Mind {
 }
 export const yeungKind = (o: YeungSetup, made?: (m: Yeung) => void): OwnKind => ({
   id: 'yeung', family: 'company', name: 'Yeung', zh: '', levels: [1, 20], outline: 'A black jacket, white hair cut short, a cup in the left hand that never moves.', asks: 'Turn his cuts aside, and do not spill.',
-  hp: 19, speed: YEUNG.pace[0], keep: YEUNG.keeps, poise: 1000, radius: 0.34, height: 1.76, elite: true, attacks: Object.values(YEUNG_BLOWS),
+  hp: 17.5, speed: YEUNG.pace[0], keep: YEUNG.keeps, poise: 1000, radius: 0.34, height: 1.76, elite: true, attacks: Object.values(YEUNG_BLOWS),
   mind: (f: Foe, b: Grip) => { const m = new Yeung(f, b, o); made?.(m); return m; },
 } as unknown as OwnKind);
 /** Yeung, there; `foe.wake()` begins it */

@@ -31,7 +31,7 @@ const curtains = new WeakMap<object, ChowCurtains>();
 const FIRST = 'Parry the first iron, after the tick on the bedpost: that breaks the whole row.';
 export default worldBoss({
   learns: { left: FIRST, right: FIRST, elbow: `${FIRST} In the aisle only the point goes through; wide cuts stick in the posts.`, drop: 'One curtain stirs before she drops: slide away from that bunk.' },
-  id: ID, name: 'Chow', closed: true, body: CHOW_HEAD_BODY, reach: 3, greets: true, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  id: ID, name: 'Chow', body: CHOW_HEAD_BODY, reach: 3, greets: true, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   shot: SHOT,
   open: (o) => o.visit.quests.behind(story.chow.after),
   walks(o, mark) {
