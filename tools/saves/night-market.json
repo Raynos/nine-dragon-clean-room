@@ -1,6 +1,7 @@
 {
   "what": "Mission 1 is done, and he shut the page in the Night Market",
   "row": "Continue in the city",
+  "everywhere": true,
   "kept": {
     "both-hands.mark": "1797995618270",
     "test-one.amid": "m1",
