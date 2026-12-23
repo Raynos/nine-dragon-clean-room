@@ -51,7 +51,7 @@ function rock(s: Shape): void {
     for (const [i, x] of [-1.75, -0.8, 0.1, 1.05, 1.9].entries()) { const r = (k: number): number => hash2(i + 2210, k), top = 11.5 + r(0) * 2, long = 5.4 + r(1) * 1.9, w = 0.34 + r(2) * 0.08, at = (j: number, side: number): V3 => [x + w * side * (1 - 0.06 * Math.sin(j * 1.3)), top - (long * j) / 8, 0.62 + Math.sin(j * 0.8 + i) * 0.05 * j * 0.4 + side * 0.03 * Math.sin(j + i)]; for (let j = 0; j < 8; j++) { s.quad(at(j + 1, -1), at(j + 1, 1), at(j, 1), at(j, -1), CLOTHS[i]!); s.quad(at(j + 1, 1), at(j + 1, -1), at(j, -1), at(j, 1), CLOTHS[i]!); } s.tube([[x - w - 0.12, top, 0.62], [x + w + 0.12, top, 0.62]], 0.028, BAMBOO, 6, true); for (const u of [-w, w]) s.tube([[x + u, top, 0.62], [x + u, top + 0.1, 0]], 0.012, P.iron, 4); }
     s.box([-2, 0.5, 0.1], [2, 0.56, 0.42], P.planks, { bevel: 0.012 }); for (const x of [-1.8, 0, 1.8]) s.box([x - 0.04, 0, 0.14], [x + 0.04, 0.5, 0.38], P.wood, { skip: 'yY' });
     for (let k = 0; k < 15; k++) { const x = -1.85 + k * 0.265 + (hash2(k, 2220) - 0.5) * 0.12, h = 0.07 + hash2(k, 2221) * 0.12, z = 0.2 + hash2(k, 2222) * 0.13; s.tube([[x, 0.56, z], [x, 0.56 + h, z]], 0.024, { scan: 'plain', tint: [0.42, 0.018, 0.012], wet: 0.5 }, 8, true); if (hash2(k, 2223) < 0.6) s.tube([[x, 0.565 + h, z], [x, 0.61 + h, z]], 0.01, { scan: 'plain', tint: [1, 0.72, 0.3], glow: 1, wet: 0 }, 5, true); }
-    s.lamp({ at: [0, 1.0, 0.75], colour: WARM, power: 12, reach: 5, kind: 'lamp' });
+    s.lamp({ at: [0, 1.0, 0.75], colour: WARM, power: 17, reach: 6.5, kind: 'lamp' });
   });
   // the side to the court, and the one to the arcade
   s.at([-5.8, 0, south + 0.27], turn, () => { courses(-5.6, 5.55); for (const [i, x] of [-3.6, -0.4, 3.1].entries()) s.at([x, 0, 0.15], 0, () => votives(s, 70 + i)); });
@@ -65,17 +65,17 @@ function corner(s: Shape): void {
   for (let k = 0; k < 26; k++) { const z = -13.1 + hash2(k, 2230) * 2.2, h = 2.4 + hash2(k, 2231) * 1.3, foot = -3.55 - hash2(k, 2232) * 0.45; s.tube([[foot, 0.02, z], [-4.48, h, z + (hash2(k, 2233) - 0.5) * 0.35]], 0.026 + hash2(k, 2234) * 0.014, BAMBOO, 6, true); }
   for (const [k, [q, z]] of ([[-5.3, -13], [-6.1, -12.95], [-6.9, -13], [-8.7, -12.9], [-8.9, -11.15], [-5.6, -11.05]] as const).entries()) s.at([0, y, 0], 0, () => fan(s, q, z, 0.95, 300 + k));
   // a lantern at its edge: whoever looks up wonders who hung it there
-  s.tube([[-4.75, y, -10.85], [-4.75, y + 1.7, -10.85], [-4.3, y + 1.85, -10.85]], 0.035, BAMBOO, 6, true); s.at([-4.32, y + 1.84, -10.85], 0, () => lantern(s, 0.8)); s.lamp({ at: [-4.32, y + 1.3, -10.85], colour: WARM, power: 13, reach: 6, kind: 'lamp' });
+  s.tube([[-4.75, y, -10.85], [-4.75, y + 1.7, -10.85], [-4.3, y + 1.85, -10.85]], 0.035, BAMBOO, 6, true); s.at([-4.32, y + 1.84, -10.85], 0, () => lantern(s, 0.8)); s.lamp({ at: [-4.32, y + 1.3, -10.85], colour: WARM, power: 26, reach: 9, kind: 'lamp' });
 }
 /** lanterns on lines from the rock and the arcade out to poles at the rail */
 const LINES = [[-0.1, -7.2, 5.4], [-0.2, -10.4, 5.1], [-0.1, -15.2, 4.9], [-0.1, -21.6, 4.8], [-0.1, -27.9, 4.7]] as const;
 function lines(s: Shape): void {
   for (const [i, [q0, z, y]] of LINES.entries()) {
     const q1 = edge(z) - 0.62, at = (t: number): V3 => [q0 + (q1 - q0) * t, y - 0.7 * t - 1.4 * t * (1 - t), z + (hash2(i, 2240) - 0.5) * 0.8 * t]; s.tube([0, 0.2, 0.4, 0.6, 0.8, 1].map(at), 0.01, P.black, 4); const [x, top, w] = at(1); s.tube([[x, 0, w], [x, top + 0.3, w]], 0.045, BAMBOO, 7, true);
-    for (const [k, t] of [0.18, 0.42, 0.66, 0.86].entries()) { const [a, b, c] = at(t); s.at([a, b, c], k * 40, () => lantern(s, hash2(i * 5 + k, 2241))); } const [a, b, c] = at(0.5); s.lamp({ at: [a, b - 0.35, c], colour: WARM, power: 15, reach: 7, kind: 'lamp' });
+    for (const [k, t] of [0.18, 0.42, 0.66, 0.86].entries()) { const [a, b, c] = at(t); s.at([a, b, c], k * 40, () => lantern(s, hash2(i * 5 + k, 2241))); } const [a, b, c] = at(0.5); s.lamp({ at: [a, b - 0.35, c], colour: WARM, power: 36, reach: 11, kind: 'lamp' });
   }
   // two poles in the court, for it is wide
-  for (const [q, z] of [[-7.75, -3.9], [5.75, -4.2]] as const) { s.tube([[q, 0, z], [q, 3.3, z], [q + 0.5, 3.45, z]], 0.04, BAMBOO, 7, true); s.at([q + 0.46, 3.44, z], 0, () => lantern(s, 0.3)); s.lamp({ at: [q + 0.46, 2.85, z], colour: WARM, power: 16, reach: 7.5, kind: 'lamp' }); }
+  for (const [q, z] of [[-7.75, -3.9], [5.75, -4.2]] as const) { s.tube([[q, 0, z], [q, 3.3, z], [q + 0.5, 3.45, z]], 0.04, BAMBOO, 7, true); s.at([q + 0.46, 3.44, z], 0, () => lantern(s, 0.3)); s.lamp({ at: [q + 0.46, 2.85, z], colour: WARM, power: 34, reach: 11, kind: 'lamp' }); }
 }
 /** Rain barrels along the built side: staves, three hoops, water nearly to the brim */
 const BARRELS = [[0.32, -12.75], [0.36, -14.6], [0.3, -20.95], [0.34, -22.2], [0.3, -28.5], [-2.95, -5.62], [-0.75, -5.6]] as const;
