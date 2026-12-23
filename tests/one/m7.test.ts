@@ -165,3 +165,10 @@ it('swings the jib low over the roof only after a bell, takes whoever stands the
   const low = new Jib(); let any = 0; for (let k = 0; k < 900; k++) { low.tick(DT, true); if (low.touches({ x: -2, y: 0, z: 1 }, 0.5, 'low') || low.touches({ x: -2, y: 1.4, z: 1 }, 1.7, 'over')) any++; } expect(any).toBe(0);
   const calm = new Jib(); for (let k = 0; k < 900; k++) { calm.tick(DT, false); expect(calm.does).toBe('rests'); }
 });
+
+it('counts a slide as under the beam for 0.6 s from its beginning, and nothing else', () => {
+  // (measured with straight slides of 3.2 to 6 m: away from the beam 172 of 192 were caught at 0.3 s, 93 at 0.6 s; whoever goes on running before it is still caught up with)
+  const arm = new Jib(), DT = 1 / 60; expect(arm.under(-1, DT)).toBe(false); expect(arm.under(0, DT)).toBe(true); let s = 0; while (arm.under(-1, DT)) s += DT; expect(s).toBeGreaterThan(0.55); expect(s).toBeLessThan(0.62);
+  // (in the middle of a slide it does not begin anew)
+  expect(arm.under(0.2, DT)).toBe(false);
+});

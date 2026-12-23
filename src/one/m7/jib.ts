@@ -7,7 +7,7 @@ export const JIB = {
   /** where its post stands on the roof, how far the arm reaches (the far corner is out of its reach) and how high it is when it swings (m) */
   x: 4.5, z: -1, long: 8.5, low: 1.2, /** half as thick as the arm, and as a man's chest is wide (m) */ thick: 0.12, chest: 0.24,
   /** s: before the first one, of warning (it comes up meanwhile, so long), from one side to the other, down again, and of rest until the next bell */ first: 5, warns: 2, falls: 0.9, swing: 2.1, sinks: 1, rest: 6.5,
-  /** of his full health; how fast it shoves (m/s) */ share: 0.1, knock: 4,
+  /** of his full health; how fast it shoves (m/s) */ share: 0.1, knock: 4, /** s that a slide keeps him under it, from its beginning: longer than under a blade, or the beam catches up with whoever slides away from it */ slide: 0.6,
 } as const;
 export type Does = 'rests' | 'warns' | 'swings' | 'sinks';
 
@@ -38,6 +38,9 @@ export class Jib {
     const at = Math.atan2(-x, z), wide = Math.atan2(JIB.thick + JIB.chest, r); if (at < this.was - wide || at > this.turn + wide) return null;
     return { x: -Math.cos(at), z: -Math.sin(at) };
   }
+  private slid = Infinity;
+  /** one tick of his: `dodging` is how long he has been sliding (s), under 0 if he is not. Is he under it? */
+  under(dodging: number, dt: number): boolean { this.slid = dodging >= 0 && dodging < 2 * dt ? dodging : this.slid + dt; return this.slid < JIB.slide; }
   took(who: unknown): void { this.hit.add(who); }
 }
 /** how high its joint is (m): the mast goes down with it, so at rest nothing of it stands over the roof */

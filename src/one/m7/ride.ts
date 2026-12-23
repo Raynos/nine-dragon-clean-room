@@ -105,7 +105,7 @@ export class Ride implements Extra {
   private beam(busy: boolean): void {
     const { arm, game } = this, { hero, fight } = game, me = fight.fighter, says = arm.tick(DT, busy && this.wave === 3 && this.sent), end = at(arm, 4);
     if (says === 'bell') { game.sound('duel_point', end); game.sound('lever', { x: JIB.x, y: 1, z: JIB.z }); } else if (says) game.sound('lever', end);
-    const him = arm.touches(hero.pos, me.floored ? 0.5 : 1.7, 'him'); if (him && !me.safe) { if (me.scathe('beam', JIB.share, { x: him.x, y: 0, z: him.z }, JIB.knock, 'down')) game.sound('table_tap', hero.pos); arm.took('him'); }
+    const under = arm.under(hero.dodging, DT), him = arm.touches(hero.pos, me.floored ? 0.5 : 1.7, 'him'); if (him && !me.safe && !under) { if (me.scathe('beam', JIB.share, { x: him.x, y: 0, z: him.z }, JIB.knock, 'down')) game.sound('table_tap', hero.pos); arm.took('him'); }
     for (const f of this.up) { if (!f.alive || f.yielded || f.gone) continue; const d = arm.touches(f.pos, f.st === 'down' || f.st === 'fallen' ? 0.5 : 1.7, f); if (!d) continue; arm.took(f); f.hit({ amount: Math.max(1, Math.round(f.maxHp * JIB.share)), poise: 4, knock: JIB.knock, heavy: true, dx: d.x, dz: d.z }); }
     /* (hanging down it turns back in one tick: nobody sees that, and half way is no place to be drawn at) */ jib.was = Math.abs(arm.turn - jib.turn) > 1 ? arm.turn : jib.turn; jib.leant = jib.lean; jib.turn = arm.turn; jib.lean = arm.lean; jib.lit = arm.lit;
   }
