@@ -5,7 +5,7 @@ import type { Set4 } from '../../one/m4/build';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, PINK, TEAL, WARM, awning, balcony, cooler, hangSign, lantern, neonSign, pipes, shop, shutFront, wallWith, window, type Hole } from '../../look/parts/parts';
-import { SLAB } from './hooks';
+import { ROOFS, SLAB } from './hooks';
 import { HOMES, RING, isOpen, round } from './where';
 
 const WIDE = 4.2, FLOOR = 3.6, UP = 3.4;
@@ -28,6 +28,8 @@ export function home(s: Set4, deg: number, high: number, seed: number): void {
   if (open) shape.at([-w - 0.1, 3.5, 0.35], 0, () => hangSign(shape, WORDS[seed % WORDS.length]!, { size: 0.8, colour: seed % 3 ? TEAL : PINK, power: 9 }));
   // (the roof of a low block: its edge, and a tank)
   const slab = high < 15 ? SLAB : 0.12; /* (up to where the city's house ends, on which he stands) */ shape.box([-w, high, -5], [w, high + slab, 0.12], P.cast); if (high < 15 && r(99) < 0.6) shape.tube([[0.6, high + 0.1, -2], [0.6, high + 1.6, -2]], 0.65, P.iron, 14, true); if (r(98) < 0.5) shape.at([-1, high + slab, -1.2], 90, () => cooler(shape));
+  // (a lantern on the floor of those he gets up on, by which one sees from the ring that there is something up there)
+  if (Object.values(ROOFS).some(([d]) => d === deg)) { const y = high + slab; shape.box([1.05, y, -3.35], [1.31, y + 0.05, -3.09], P.black); shape.box([1.09, y + 0.05, -3.31], [1.27, y + 0.3, -3.13], { scan: 'plain', tint: WARM, glow: 0.8 }, { bevel: 0.03 }); shape.box([1.05, y + 0.3, -3.35], [1.31, y + 0.35, -3.09], P.black); shape.lamp({ at: [1.1, y + 0.55, -2.9], colour: WARM, power: 22, reach: 8, kind: 'lamp' }); }
 }
 /** nets hung to dry from pier to pier over the gallery, with floats: they close the sight upwards here and there */
 function net(s: Set4, deg: number, y: number, seed: number): void {
