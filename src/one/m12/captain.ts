@@ -10,7 +10,7 @@ import { FoeBody } from '../../yard/bodies';
 import { says } from '../cabin';
 import { flat, once, shot } from '../m2/talks';
 import { ROLES } from '../m3/folk';
-import { Standing } from '../standing';
+import { headed, Standing } from '../standing';
 import { clearWay } from '../../town/clearing';
 import { RUNS } from './nave';
 import { WALK } from './walkway';
@@ -32,7 +32,7 @@ class Warns implements Extra {
 /** she herself while nobody fights, the child, the ball and the lamps: made as the nave opens, so that no picture waits for them */
 export const people = once((game: Game) => {
   const yip = new Standing(game.scene, WHO, { x: WALK.at.x, z: WALK.at.z, facing: 0 }, { parts: { fittings: WHO.fittings } as never }), kit = new Standing(game.scene, ROLES.boy, { x: 0.9, z: WALK.near + 0.4, facing: Math.PI });
-  yipThings(yip.body); yip.st.stance = 'yip_points' as never; for (const s of [yip, kit]) { game.extras.add(s); game.light.edge?.on(s.body.group); }
+  yipThings(yip.body); if (typeof document !== 'undefined') void headed(yip.body, 'yip'); yip.st.stance = 'yip_points' as never; for (const s of [yip, kit]) { game.extras.add(s); game.light.edge?.on(s.body.group); }
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 14), new THREE.MeshStandardNodeMaterial({ color: 0xb8402a, roughness: 0.55 })); ball.castShadow = true; ball.visible = false; ball.name = 'a ball'; game.scene.add(ball);
   return { yip, kit, ball, warns: new Warns(game) };
 });
@@ -59,7 +59,7 @@ export const helmets: Beat = ({ game, fresh }) => { if (fresh) game.put('helmets
 /** her, with the pike in her hand */
 class Body {
   readonly body: FoeBody; readonly group = new THREE.Group(); /** the child's cut on her arm, from then on */ readonly cut: THREE.Object3D;
-  constructor(foe: Foe, game: Game) { this.body = new FoeBody(foe, 'npc', { ...WHO, holds: true }); this.cut = yipThings(this.body.body).cut; this.group.add(this.body.body.group); game.light.edge?.on(this.body.body.group); }
+  constructor(foe: Foe, game: Game) { this.body = new FoeBody(foe, 'npc', { ...WHO, holds: true }); this.cut = yipThings(this.body.body).cut; this.group.add(this.body.body.group); if (typeof document !== 'undefined') void headed(this.body.body, 'yip'); game.light.edge?.on(this.body.body.group); }
   draw(dt: number, him: Vec): void { this.body.draw(dt, him, ''); }
 }
 const HEARD: Partial<Record<YipEvent['type'], readonly [string, 'hers' | 'his' | 'doors']>> = { gives: ['rustle', 'hers'], rides: ['dodge', 'his'], falls: ['hit_metal', 'his'], stopped: ['parry', 'his'], turned: ['swing', 'hers'], ball: ['thud', 'doors'], kick: ['thud', 'hers'] };

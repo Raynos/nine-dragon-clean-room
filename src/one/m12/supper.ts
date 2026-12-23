@@ -14,6 +14,7 @@ import { FEI, LATE, MOTHER, YUN } from '../m4/folk';
 import { KIT, MRS_AU } from '../m11/people';
 import { headed, Standing } from '../standing';
 import { WU_ROLE } from '../m5-folk';
+import { wuHead } from '../m5-hall';
 import { board, DIAL, needle, SPOTS, supper, white } from './hall';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), P = Math.PI;
@@ -24,7 +25,7 @@ const NAMES: Readonly<Record<string, Who>> = { yip: 'yip', kit: 'kit', 'm12-old-
 /** everybody of the hall who speaks, made before anybody sees it; under the floor until a beat wants them */
 export const cast = once((game: Game) => {
   const all = Object.fromEntries((Object.keys(CAST) as Who[]).map((w) => { const s = new Standing(game.scene, CAST[w], { x: -64, y: F, z: -50, facing: 0 }); s.hide(true); game.extras.add(s); game.light.edge?.on(s.body.group); return [w, s]; })) as Record<Who, Standing>;
-  if (typeof document !== 'undefined') { void headed(all.yun.body, 'yun'); void headed(all.fei.body, 'fei'); } yipThings(all.yip.body).cut.visible = true;
+  if (typeof document !== 'undefined') { void headed(all.yun.body, 'yun'); void headed(all.fei.body, 'fei'); void headed(all.yip.body, 'yip'); void wuHead(all.wu.body); } yipThings(all.yip.body).cut.visible = true;
   const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.045, 0.06, 18), new THREE.MeshStandardNodeMaterial({ color: 0xd9dcd2, roughness: 0.35 })); bowl.castShadow = true; bowl.visible = false; game.scene.add(bowl);
   return {
     ...all, bowl,
