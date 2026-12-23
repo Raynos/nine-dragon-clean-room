@@ -27,7 +27,8 @@ export const card: Card = {
   // the plain gate house, the homes beside it, stalls, frames and studio, and the covered way's walls and roof. The decks stay the city's
   covers: [{ min: { x: -109.2, y: DECK - .1, z: -71.7 }, max: { x: -48.4, y: 368, z: -50 } }, { min: { x: -34.6, y: DECK - .1, z: -70.6 }, max: { x: 34.5, y: 392, z: -50.6 } }, { min: { x: -6.7, y: DECK - .1, z: -107.6 }, max: { x: -1.1, y: DECK + 4, z: -70.9 } }],
   // one low house in the west, whose place is the yard, and the bare beam over the street, whose place is the plank way. (The floors are felt anew)
-  gone: [{ min: { x: -91, y: DECK - .1, z: -70.7 }, max: { x: -80.9, y: 344.45, z: -64.1 } }, { min: { x: -82.2, y: 344.1, z: -65.7 }, max: { x: -77.1, y: 345.3, z: -56.3 } }],
+  // and the low house at the gap, which is hollow now: a room (home.ts). Wide, for a piece is measured by half its diagonal
+  gone: [{ min: { x: -59.4, y: DECK - .1, z: MID + .5 }, max: { x: -47.5, y: 344.45, z: MID + 12.3 } }, { min: { x: -91, y: DECK - .1, z: -70.7 }, max: { x: -80.9, y: 344.45, z: -64.1 } }, { min: { x: -82.2, y: 344.1, z: -65.7 }, max: { x: -77.1, y: 345.3, z: -56.3 } }],
   // the bare city's stalls, beams and signs would stand among ours, some of them in the way
   unpainted: [{ min: { x: DRAWN, y: DECK - .3, z: -72 }, max: { x: TO + .5, y: 392, z: -50 } }],
   // over the railing into a net: meant. Past the net's rim nobody gets (edges.ts)

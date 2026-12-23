@@ -19,6 +19,8 @@ export const HANDS: readonly Hand[] = [
   ['market-bench', -47.4, 8.7, 0], ['market-bench', -37.2, -8.6, N], ['spotlight', -43.5, -6.2, 65], ['mask-red', -33.74, -7.1, W, 1], ['mask-pale', -33.74, -6.15, W, 1.04], ['mask-jade', -33.74, -5.2, W, 1.02], ['rope-coils', -36.4, 7.9, 10],
   // the stage hands' corner of it: the cloth is being touched up, a flat is being mended, and the wind machine has a rest up here
   ['paint-pots', -41.35, -1.1, W], ['stage-weights', -41.1, -3.2, W], ['joiner-trestles', -46.6, -7.5, 24], ['wind-machine', -45.7, 8.7, 200], ['net-bundle', -47, -9.1, 12], ['wig-heads', -13.85, -3.3, 0],
+  // Mr Tong's one coat, on a nail in his half of the house (home.ts)
+  ['coat', -52.15, 9.27, N, 1.78],
   // a break at the table, out of the way before the steel
   ['round-table', -35.7, 5.6, 0], ['stool', -35.7, 4.75, 0], ['stool', -35.7, 6.45, 0],
   // under the first frames: the show's bill, clothes on the way to the actors, a drum
@@ -31,7 +33,7 @@ export const HANDS: readonly Hand[] = [
   // the street in the west
   ['bicycle', -96.6, 2.92, 0], ['kumquat-pot', -91, 2.85, 0], ['cane-chair', -82.6, 2.9, N], ['cane-chair', -76.6, -2.9, 10], ['camellia-pot', -75.2, -2.85, 0], ['carry-basket', -73.6, 2.85, 0],
 ];
-const SOFT = new Set(['weighed-tarp', 'buckets', 'carry-basket', 'poster-stand', 'rope-coils', 'red-robe', 'blue-robe', 'pipa', 'erhus', 'masks', 'stool', 'red-stool', 'mask-red', 'mask-pale', 'mask-jade', 'paint-pots', 'stage-weights']);
+const SOFT = new Set(['coat', 'weighed-tarp', 'buckets', 'carry-basket', 'poster-stand', 'rope-coils', 'red-robe', 'blue-robe', 'pipa', 'erhus', 'masks', 'stool', 'red-stool', 'mask-red', 'mask-pale', 'mask-jade', 'paint-pots', 'stage-weights']);
 const SIZES = { ...PROPS, ...WEST_MARKET, ...LANE_PROPS, ...STREET, ...THEATRE, ...HANGING_VILLAGE, ...POSTERS, ...BRIDGE } as unknown as Readonly<Record<string, { size: readonly number[] }>>;
 export const handStops = (): { at: [number, number, number]; half: [number, number, number]; turn: number }[] => HANDS.filter(([n]) => !SOFT.has(n)).map(([n, x, q, turn, up = 0]) => { const [w = 1, h = 1, d = 1] = SIZES[n]!.size; return { at: [x, DECK + up, MID + q], half: [w / 2, h / 2, d / 2], turn }; });
 /** one mesh for each set and each 32 m; a pause after every few pieces */

@@ -5,7 +5,9 @@ import { FURNITURE, ROW, SIZE, furniture, struck, under } from '../../src/distri
 import { HANDS } from '../../src/districts/goodnight-bridge/hands';
 import { bare, edges } from '../../src/districts/goodnight-bridge/edges';
 import { floors } from '../../src/districts/goodnight-bridge/floors';
+import { INSIDE, LINE, inRoom } from '../../src/districts/goodnight-bridge/home';
 import { hooks } from '../../src/districts/goodnight-bridge/hooks';
+import { story as tongs } from '../../src/one/stories/goodnight-bridge/half-a-house';
 import { people } from '../../src/districts/goodnight-bridge/people';
 import { PLAN } from '../../src/districts/goodnight-bridge/plan';
 import { Sort, WRONG, deal } from '../../src/districts/goodnight-bridge/sort';
@@ -21,7 +23,8 @@ type Flat = ReturnType<typeof solidsOf>[number];
 const HOUSES: Flat[] = [{ x: -53.45, y: 341, z: -54.6, hx: 4.875, hy: 3.25, hz: 3.15 }, { x: -53.75, y: 345.5, z: -67.4, hx: 2.675, hy: 7.75, hz: 3.15 }, { x: -62, y: 341, z: -54.6, hx: 4.8, hy: 3.25, hz: 3.05 }, { x: -62, y: 341, z: -67.4, hx: 4.8, hy: 3.25, hz: 3.05 }];
 /** those in the west, without 19489 and the beam 30672, which the card takes out (19466 to 19470, 19488, 19490, 19491, and the feet of 19504 and 19505) */
 const WEST: Flat[] = [[-95.7, 9.75, 15.5, 1], [-87.5, 6.15, 12.5, 1], [-81.5, 5.35, 6.5, 1], [-75.5, 6.15, 12.5, 1], [-69.1, 6.15, 12.5, 1], [-104, 9.6, 6.5, 1], [-95.95, 9.75, 12.5, -1], [-77.75, 6.15, 6.5, -1], [-69.55, 9.75, 6.5, -1], [-104, 9.6, 6.5, -1]].map(([x, w, h, side]) => ({ x: x!, y: 337.75 + h! / 2, z: MID + side! * 6.4, hx: w! / 2, hy: h! / 2, hz: 3.15 }));
-const CITY: Flat[] = [...HOUSES, ...WEST, ...BAYS.map(({ x, side }) => ({ x, y: 339.5, z: MID + side * 6.15, hx: STALL.half, hy: 1.75, hz: 2.3 }))];
+/** (the low one in the south is taken out of the city: a room stands there, in `solidsOf`) */
+const CITY: Flat[] = [...HOUSES.slice(1), ...WEST, ...BAYS.map(({ x, side }) => ({ x, y: 339.5, z: MID + side * 6.15, hx: STALL.half, hy: 1.75, hz: 2.3 }))];
 const gap = (b: Flat, x: number, y: number, z: number): number => { if (y + 1.8 < b.y - b.hy || y > b.y + b.hy) return 99; const dx = x - b.x, dz = z - b.z, c = Math.cos(b.yaw ?? 0), s = Math.sin(b.yaw ?? 0); return Math.hypot(Math.max(0, Math.abs(dx * c - dz * s) - b.hx), Math.max(0, Math.abs(dx * s + dz * c) - b.hz)); };
 const yawOf = (r?: { y: number; w: number }): number => (r ? 2 * Math.atan2(r.y, r.w) : 0), SOFT = softsOf().map((b) => ({ ...b, yaw: yawOf(b.rot) }));
 const OAK: Flat[] = FURNITURE.filter((f) => f.wood === 'oak' && !ROW.includes(f)).map(({ kind, x, q, turn }) => ({ x, y: DECK + SIZE[kind][1] / 2, z: MID + q, hx: SIZE[kind][0] / 2, hy: SIZE[kind][1] / 2, hz: SIZE[kind][2] / 2, yaw: turn * Math.PI / 180 }));
@@ -64,6 +67,15 @@ test('the covered way is free from the walk to the White Wards, and nothing hang
   for (let z = -108.5; z < -71; z += .3) expect(clear(WARDS.x, DECK, z), z.toFixed(1)).toBeGreaterThan(1.2); const [way] = card.ways!.filter((w) => w.to === 'white-wards'); expect(way!.at.z).toBeCloseTo(-109); expect(COVERED.high).toBeGreaterThan(3);
 });
 test('nobody is put into something solid at a named place', () => { for (const [name, { at }] of Object.entries(card.spots)) expect(clear(at.x, at.y, at.z), name).toBeGreaterThan(.4); });
+test('the house of the Tongs is hollow: in by its door, room at the line and where he stands in their story, and none of the city left in it', () => {
+  // (a piece is taken out when a circle of half its diagonal lies in the box)
+  const h = HOUSES[0]!, r = Math.hypot(h.hx, h.hz); expect(card.gone!.some(({ min, max }) => h.x - r > min.x && h.x + r < max.x && h.z - r > min.z && h.z + r < max.z && h.y - h.hy > min.y && h.y + h.hy < max.y)).toBe(true);
+  const free = (x: number, z: number): number => { const q = inRoom(x, z); return clear(q.x, DECK, q.z); };
+  for (let z = -4; z <= 1.2; z += .1) expect(free(-.7, z), `in by the door, ${z.toFixed(1)}`).toBeGreaterThan(.4); for (let x = INSIDE.x0 + .5; /* (at the far end stands her wardrobe) */ x < INSIDE.x1 - .95; x += .1) expect(free(x, 1.25), `along the line, ${x.toFixed(1)}`).toBeGreaterThan(.3);
+  // (the way to the wire and back leads through no wall; between deck and net it goes by the steps)
+  for (const [step, way] of Object.entries(tongs.ways!)) for (let i = 0; i + 1 < way.length; i++) { const a = way[i]!, b = way[i + 1]!; if (Math.abs(a.y - b.y) > .5) { expect(HATCHES.some((h) => h.x === a.x && h.x === b.x && h.side > 0)).toBe(true); continue; } for (let t = 0; t <= 1; t += .02) { const x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t; expect(clear(x, a.y + .15, z), `${step}, ${x.toFixed(1)} ${(z - MID).toFixed(1)}`).toBeGreaterThan(.3); } }
+  for (const [id, { at }] of Object.entries(tongs.stands!)) expect(clear(at.x, DECK, at.z), id).toBeGreaterThan(.35); expect(LINE.now).toBeLessThan(INSIDE.z1 - 1); expect(clear(inRoom(0, 0).x, HOMES[0]!.top + .05, inRoom(0, 0).z)).toBeGreaterThan(.02);
+});
 test('no art piece stands inside a house or a stall', () => { for (const [name, x, q, , up = 0] of HANDS) expect(Math.min(...CITY.map((b) => gap(b, x, DECK + up + .05, MID + q))), `${name} at ${x}, ${q}`).toBeGreaterThan(.1); });
 test('the people have room where they stand and on their way', () => {
   for (const { id, at } of people.stands) { expect(clear(at.x, at.y, at.z), id).toBeGreaterThan(.2); for (const o of people.stands) if (o.id !== id) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z), `${id} and ${o.id}`).toBeGreaterThan(.9); }

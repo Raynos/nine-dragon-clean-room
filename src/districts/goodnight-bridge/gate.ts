@@ -41,7 +41,7 @@ export function homesAround(b: Block): void {
   HOMES.forEach((h, i) => { const z = (q: number): number => MID + h.side * q, near = z(h.from + .05), far = z(h.to), lo = Math.min(near, far), hi = Math.max(near, far);
     // (the painted sky hangs on a plain wall: a dressed one put shelves and coolers through it)
     if (h.side > 0) s0.box([h.x1 - .25, DECK, lo], [h.x1 + .04, h.top - .14, hi], STONE, { bevel: .02, skip: 'yY' }); else facade(b, { left: [h.x1 + .02, hi], right: [h.x1 + .02, lo], from: DECK + .1, top: h.top, seed: 341 + i, reach: .5 });
-    if (h.side > 0) facade(b, { left: [h.x0, far], right: [h.x1, far], from: DECK + .1, top: h.top, seed: 351, reach: .3, bare: true }); else facade(b, { left: [h.x1, far], right: [h.x0, far], from: DECK + .1, top: h.top, seed: 353, reach: .3, bare: true }); });
+    if (h.side > 0) facade(b, { left: [h.x0, far], right: [h.x1, far], from: DECK + 3.14, top: h.top, seed: 351, reach: .3, bare: true }); else facade(b, { left: [h.x1, far], right: [h.x0, far], from: DECK + .1, top: h.top, seed: 353, reach: .3, bare: true }); });
   // their roofs, which one can stand on
   for (const h of HOMES) { const a = MID + h.side * h.from, b = MID + h.side * h.to; s0.box([h.x0, h.top - .14, Math.min(a, b)], [h.x1, h.top + .015, Math.max(a, b)], STONE, { bevel: .02, skip: 'y' }); }
   // the whole end wall of the low home is a sky out of the show, one of the great backcloths' boards, with two lamps on arms over it

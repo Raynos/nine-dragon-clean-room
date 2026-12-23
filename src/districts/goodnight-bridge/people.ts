@@ -16,7 +16,7 @@ export const people: People = {
     one('wardrobe', -31.2, 1.85, SQUARE, 'up', { voice: 'tiles', dry: true }), one('lists', -29.2, 2.3, WEST, 'tells', { voice: 'shop', dry: true }), one('make-up', -12.7, -2.35, WARD, 'over', { voice: 'bun', dry: true }),
     one('joiner', 5.6, 3, EAST, 'over', { voice: 'porter', dry: true, role: 'vendor' }), one('strings', 14.1, -2.3, WARD, 'hears', { voice: 'granny', dry: true }),
     // out in the wind of the gap
-    one('looks-far', -44.2, 9.15, SQUARE, 'rail', { voice: 'skewer' }), one('lee-1', -48.9, -8, 60, 'tells', { voice: 'porter' }), one('lee-2', -47.9, -7.4, -120, 'hears', { voice: 'tiles' }),
+    one('looks-far', -36.4, 9.15, SQUARE, 'rail', { voice: 'skewer' }), one('lee-1', -48.9, -8, 60, 'tells', { voice: 'porter' }), one('lee-2', -47.9, -7.4, -120, 'hears', { voice: 'tiles' }),
     // the crew at work: one touches up the great cloth, one hangs up a lantern
     one('painter', -41.45, -2.05, EAST, 'up', { voice: 'skewer', dry: true, role: 'vendor' }), one('lamp-maker', -36.05, -6.1, EAST, 'up', { voice: 'shop', dry: true, role: 'vendor' }),
     // a break at the table before the steel

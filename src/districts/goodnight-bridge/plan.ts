@@ -16,7 +16,8 @@ export const PLAN: StreetPlan = {
   id: 'goodnight-bridge-1', seed: 2222, bare: true, yard: 6,
   way: [way(DRAWN, 6, 6.4), way(WEST_GATE.x + WEST_GATE.half, 6), way(FROM, 6, 6.4), way(GATE.x + GATE.half, 6), way(-50.8, 6), way(-42, 6), way(FRAMES[0]!, 6, FIN.beam - DECK), way(-16.8, 6, FIN.beam - DECK), way(0, 6, FIN.beam - DECK), way(16.8, 6, FIN.beam - DECK), way(TO, 6)],
   fronts: [
-    ...HOMES.map((h): Front => ({ id: h.id, ...ends(h.side, h.x0, h.x1, h.from), foot: floor, top: h.top, deep: h.to - h.from, doors: [], ground: h.side > 0 ? 'shops' : 'homes', sells: ['tea'] })),
+    // (the low one in the south has a room one can walk into: home.ts)
+    ...HOMES.slice(1).map((h): Front => ({ id: h.id, ...ends(h.side, h.x0, h.x1, h.from), foot: floor, top: h.top, deep: h.to - h.from, doors: [], ground: h.side > 0 ? 'shops' : 'homes', sells: ['tea'] })),
     ...WESTERN.map((h): Front => ({ id: h.id, ...ends(h.side, h.x0, h.x1, h.from), foot: floor, top: h.top, deep: h.to - h.from, doors: [], ground: LIVES.includes(h.id) ? 'homes' : 'shops', sells: h.id === 'west s2' ? ['noodles'] : h.id === 'west s4' ? ['tailor'] : ['herbs'] })),
     ...[GATE, WEST_GATE].flatMap((g, i) => ([1, -1] as const).map((side) => ({ g, i, side }))).map(({ g, i, side }): Front => ({ id: `gate house ${side}${i ? ' west' : ''}`, ...ends(side, g.x - g.half, g.x + g.half, g.from), foot: floor, top: g.ceiling, deep: 6, doors: [], lid: false, ground: 'homes' })),
     ...BAYS.map(({ x, side }, i): Front => ({ id: `stall ${x} ${side}`, ...ends(side, x - STALL.half, x + STALL.half, STALL.from + .1), foot: floor, top: STALL.top, deep: STALL.to - STALL.from - .1, doors: [], ground: 'shops', lid: false, sells: SELLS[i % SELLS.length]! })),
