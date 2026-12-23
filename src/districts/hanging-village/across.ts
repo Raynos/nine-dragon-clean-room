@@ -74,7 +74,9 @@ export function yards(b: Block, s: Shape): void {
   const g = b.leaves, y = YARD + .06;
   // trodden ground from the rock to the walls, and one row of slabs down the middle, from the path's foot to the last shed
   const flat = (x0: number, x1: number, z0: number, z1: number, h: number, by: Paint): void => s.quad([x0, h, z1], [x1, h, z1], [x1, h, z0], [x0, h, z0], by, { uv: [[x0, -z1], [x1, -z1], [x1, -z0], [x0, -z0]] });
-  for (let z = -170; z < -86; z += 6) flat(z > -93 ? -184 : -178.5, z > -100 ? -167 : -163.4, z, Math.min(-84, z + 6), y, GROUND);
+  for (let z = -170; z < -92; z += 6) flat(-178.5, z > -100 ? -167 : -163.4, z, z + 6, y, GROUND);
+  // (here the rock steps back to the west, and the ground goes as far as its foot)
+  for (const [i, x] of [-178.6, -179.1, -179.6, -180.6].entries()) flat(x, -167, -92 + i * 1.5, -90.5 + i * 1.5, y, GROUND);
   // (the far end lies 1 cm higher in the city: 4 cm up, and over the whole of its slab)
   for (let z = -86; z < -62; z += 6) flat(-186.5, z < -78 ? -174.6 : z < -70 ? -166.6 : -168.6, z, z + 6, y + .04, GROUND);
   for (let z = -160.5; z < -118; z += 1.05) s.box([-171.9 + luck('slab', z * 10) * .12, y, z], [-171 + luck('slab', z * 10 + 1) * .12, y + .04, z + .98], SLAB, { skip: 'y' });

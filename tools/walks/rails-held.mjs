@@ -1,0 +1,9 @@
+// Railings over a drop that tests/zone/rails-hold.test.ts found without an unseen edge (23 December 2026), sprinted and leapt at in the page: the porters' stair and the footbridge over the 6:10 at East Cliff,
+// the last flight of the public stair under the Hanging Village, and the foot of the rock in the back yards, where a floor was drawn on into it.
+import { run } from '../zone/by-the-floors.mjs';
+
+/** What, where he starts, and what he runs at. On the footbridge he runs away from the gap in its railing, which is meant (mission 2 drops through it on to the train); from there he may come down the stair */
+const EAST = [['the platform\'s end, to the line', 187.3, 279.2, 16.3, 180, 16.3], ['the platform\'s end, to the south', 187.3, 279.2, 16.2, 187.3, 24], ['the stair at 280, to the line', 187.2, 280.5, 13, 180, 13], ['the stair at 283, to the line', 187.2, 283.2, 8.4, 180, 8.4], ['the bridge\'s head, to the line', 187.3, 285.1, 3, 180, 4.5], ['the bridge\'s far part, to the line', 187.3, 285.1, -4.5, 180, -6.5], ['the bridge\'s head, to the north', 187, 285.1, -5.8, 187, -14]];
+const CLIFF = [['the last flight under the head, to the valley', -167.3, 322.5, -44.9, -160, -36.7], ['the yards, at the foot of the rock', -176.5, 325.1, -89, -184, -89], ['the yards, at the rock further on', -178, 325.1, -87.2, -186, -88]];
+const all = (stop, places) => async (w) => { if (!(await w.arrives(stop))) return; await w.wait(1500); for (const [what, x, y, z, tx, tz] of places) { const { far, low, v } = await run(w, [x, y + .1, z], Math.atan2(tx - x, tz - z)); w.check(`${what}: holds him`, low > (y > 281 && x > 180 ? 279 : y - 3.7) && v.hp > 0, `moved ${far.toFixed(1)} m, lowest ${low.toFixed(1)}, ${w.text(v)}`); } };
+export default [['east cliff', 240, all('station-road/travel', EAST)], ['cliff stair', 200, all('hanging-village/stop', CLIFF)]];

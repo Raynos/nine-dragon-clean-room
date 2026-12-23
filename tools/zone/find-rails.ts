@@ -42,7 +42,7 @@ export function railsIn(card: Card, all: readonly Solid[], { phys }: Place, nav:
         const key = [x, foot, z, Math.atan2(ox, oz) * 2].map(Math.round).join(); if (seen.has(key) || card.leaps?.some((q) => within({ x, y: foot + 1, z }, q))) continue; seen.add(key);
         // (not through a floor that goes on outwards above it: there somebody walks. An awning or a beam does not end it. On a slope it begins where the railing is lowest)
         const over = [.9, 1.5].map((d) => ray(x + ox * d, y + .4, z + oz * d, 0, 1, 0, HOLDS)), low = Math.abs(ay) * half, floor = Math.max(...over) < HOLDS && Math.abs(over[0]! - over[1]!) < .5 && !!nav.nearest({ x: x + ox * 1.2, y: y + .8 + over[0]!, z: z + oz * 1.2 }, 1), up = Math.min(floor ? over[0]! + .3 : HOLDS, under(nav, [round(x), round(y - low), round(z), round(half * flat + .08), HOLDS + low, Math.atan2(ox, oz) * 180 / Math.PI]) - low);
-        out.push({ x, foot, z, out: [ox, oz], run, thick: thin * 2, held: held(x, foot + 2, z, ox, oz), edge: [round(x), round(y - low), round(z), round(half * flat + .08), round(up + low), Math.round(Math.atan2(ox, oz) * 1800 / Math.PI) / 10] });
+        out.push({ x, foot, z, out: [ox, oz], run, thick: thin * 2, held: held(x, /* (close under a landing the edge ends below it, and nobody fits between) */ Math.min(foot + 2, y + up - .1), z, ox, oz), edge: [round(x), round(y - low), round(z), round(half * flat + .08), round(up + low), Math.round(Math.atan2(ox, oz) * 1800 / Math.PI) / 10] });
       }
     }
   }
