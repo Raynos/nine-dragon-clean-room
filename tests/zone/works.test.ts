@@ -17,8 +17,8 @@ async function begin(make: (y: number) => Work, turn = 0, have = 0) {
 }
 it('brings a thing from here to there, and has to fetch it again when it was too long on the way', async () => {
   const w = await begin((y) => ({ kind: 'bring', take: { at: p(0, 5, y), word: 'Take' }, give: { at: p(0, -5, y), word: 'Give' }, to: 'Bring it', secs: 10 })); expect(stepsOf(w.work)).toBe(2);
-  expect(w.d.carries).toBe(false); expect(w.d.offers.map((o) => o.word)).toEqual(['Take']); w.press(); expect(w.d.carries).toBe(true); expect(w.d.lines[0]!.text).toBe('Bring it: 0:10'); expect(w.d.at).toEqual(w.d.marks[0]!.at);
-  w.waits(10.2); expect(w.steps).toEqual([1, 0]); expect(w.says.length).toBe(1); expect(w.d.offers[0]!.word).toBe('Take'); w.press(); w.waits(4); expect(w.d.lines[0]!.text).toBe('Bring it: 0:06'); w.press(); expect(w.steps).toEqual([1, 0, 1, 2]);
+  expect(w.d.carries).toBe(false); expect(w.d.offers.map((o) => o.word)).toEqual(['Take']); w.press(); expect(w.d.carries).toBe(true); expect(w.d.lines[0]!.text).toBe('0:10 Bring it'); expect(w.d.at).toEqual(w.d.marks[0]!.at);
+  w.waits(10.2); expect(w.steps).toEqual([1, 0]); expect(w.says.length).toBe(1); expect(w.d.offers[0]!.word).toBe('Take'); w.press(); w.waits(4); expect(w.d.lines[0]!.text).toBe('0:06 Bring it'); w.press(); expect(w.steps).toEqual([1, 0, 1, 2]);
   const again = await begin(() => w.work, 0, 1); expect(again.d.carries, 'he had it when he left').toBe(true); expect(again.d.offers[0]!.word).toBe('Give');
 });
 it('asks round until the right one is found, and that is another one each time', async () => {

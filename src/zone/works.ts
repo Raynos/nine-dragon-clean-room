@@ -43,10 +43,10 @@ export class Doing {
   private clears(): void { for (const d of this.dens.splice(0)) this.o.fight.dens.remove(d); }
 
   private shows(): void {
-    const { work: w, id, name, have, left } = this, goal = (at: Vec, n = 0): Mark => ({ id: `${id}.${n}`, kind: 'goal', at, name, rim: true }), time = left < Infinity ? `: ${clock(Math.max(0, left))}` : '', offer = (n: string, s: Stop, press: () => void): Offer => ({ id: `${id}.${n}`, at: s.at, reach: 1.8, word: s.word, shut: 'Not while they\'re after you', press });
+    const { work: w, id, name, have, left } = this, goal = (at: Vec, n = 0): Mark => ({ id: `${id}.${n}`, kind: 'goal', at, name, rim: true }), /* (in front: on a phone a fight leaves this one line, cut at its end) */ time = left < Infinity ? `${clock(Math.max(0, left))} ` : '', offer = (n: string, s: Stop, press: () => void): Offer => ({ id: `${id}.${n}`, at: s.at, reach: 1.8, word: s.word, shut: 'Not while they\'re after you', press });
     this.carries = w.kind === 'bring' && have === 1; this.offers = [];
     if (w.kind === 'bring') {
-      const to = have ? w.give : w.take; this.lines = [{ text: `${have ? w.to : this.text}${time}` }]; this.at = to.at; this.marks = [goal(to.at)];
+      const to = have ? w.give : w.take; this.lines = [{ text: `${time}${have ? w.to : this.text}` }]; this.at = to.at; this.marks = [goal(to.at)];
       this.offers = [offer(have ? 'give' : 'take', to, () => { this.o.game.sound('cloth', this.o.game.hero.pos); if (!have) this.left = w.secs ?? Infinity; this.step(); if (this.have < 2) this.shows(); })]; return;
     }
     if (w.kind === 'find') {
@@ -54,10 +54,10 @@ export class Doing {
       this.offers = open.map(({ at, i }) => offer(`ask${i}`, { at, word: w.word }, () => { if (i === this.turn % w.at.length) { this.step(); return; } this.asked.add(i); this.says(w.no); this.shows(); })); return;
     }
     if (w.kind === 'run') {
-      const at = w.through[this.next]!; this.lines = [{ text: `${this.text}${time}` }]; this.at = at; this.marks = [goal(at)];
+      const at = w.through[this.next]!; this.lines = [{ text: `${time}${this.text}` }]; this.at = at; this.marks = [goal(at)];
       if (!this.on) this.offers = [offer('go', { at, word: w.word }, () => { this.on = true; this.next = 1; this.left = w.secs; this.shows(); })]; return;
     }
-    this.lines = [{ text: `${this.text}${time}` }]; this.at = w.at; this.marks = [goal(w.at)]; if (!this.on) this.offers = [offer('hold', { at: w.at, word: w.word }, () => { this.on = true; this.left = w.secs; this.since = 0; this.shows(); })];
+    this.lines = [{ text: `${time}${this.text}` }]; this.at = w.at; this.marks = [goal(w.at)]; if (!this.on) this.offers = [offer('hold', { at: w.at, word: w.word }, () => { this.on = true; this.left = w.secs; this.since = 0; this.shows(); })];
   }
   /** two of them, from the farthest place of theirs where he doesn't see them come */
   private comes(w: Extract<Work, { kind: 'hold' }>): boolean {
