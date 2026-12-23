@@ -12,8 +12,8 @@ export const card: Card = {
   walk: [{ min: { x: -250, y: 247, z: 172 }, max: { x: -219.6, y: 296, z: 192 } }, { min: { x: -237, y: 247, z: 190 }, max: { x: -221.2, y: 296, z: 250.4 } }],
   ways: [
     { ...mark(-36, -2, east(-36) + 90), wide: 8.4, high: 4.5, over: 8, to: 'west-market' },
-    // the stair down to the Night Market begins here one day
-    { at: { x: DOWN.x, y: SHELF, z: DOWN.z }, facing: 90 * RAD, wide: DOWN.wide, high: DOWN.high, to: 'night-market' },
+    // the stair down begins here one day. (No district's name: the market halls it leads to are 200 m away, and a gate between two open districts has no shutter)
+    { at: { x: DOWN.x, y: SHELF, z: DOWN.z }, facing: 90 * RAD, wide: DOWN.wide, high: DOWN.high, to: 'hall-stair' },
   ],
   // the four towers with all that hangs on their fronts, and what is painted before the hall
   covers: [{ min: { x: -247, y: 246, z: 190 }, max: { x: -228.5, y: 297, z: 241 } }, { min: { x: -250.2, y: 249.2, z: 171 }, max: { x: -239.6, y: 263, z: 186.6 } }],

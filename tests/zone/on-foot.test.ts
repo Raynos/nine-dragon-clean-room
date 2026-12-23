@@ -2,8 +2,9 @@
 // shutter), unless a mission still locks it. The cards say it, not a body: that a way can really be walked is for tools/walks.
 // OWED lists those he can't walk to yet. It only shrinks: whoever opens a way takes its lines out.
 import { expect, it } from 'vitest';
-import { CARDS } from '../../src/zone/city/district';
-import { doors, long, road } from '../../src/zone/city/road';
+import type { Vec } from '../../src/core/hook';
+import { CARDS, type Box } from '../../src/zone/city/district';
+import { doors, long, otherEnd, road } from '../../src/zone/city/road';
 
 /** the Hanging Village and what lies behind it: its way is the public stair at Kitchen Line's northern end, 250 to 325 (../../src/districts/cliff-stair, being built) */
 const OWED: readonly string[] = ['engine-row', 'hanging-village', 'last-stair', 'steel-door'];
@@ -15,6 +16,12 @@ it('from the square he can walk to every open district that isn\'t owed', () => 
   const seen = reached(gates), not = open.map((c) => c.id).filter((id) => !seen.has(id)).sort(), locked = open.flatMap((c) => (c.ways ?? []).filter((w) => w.until).map((w) => `${c.id} to ${w.to} after ${w.until}`));
   console.log(`ON FOOT ${seen.size} of ${open.length} open cards; not: ${not.join(', ')}\nlocked: ${locked.join('; ')}`); expect(not).toEqual([...OWED, ...Object.keys(WAITS)].sort());
   for (const [id, mission] of Object.entries(WAITS)) expect(reached(doors(CARDS, (m) => m === mission)).has(id), `${id} after ${mission}`).toBe(true);
+});
+// (Kitchen Line named the Hanging Village, 83 m over its gate, and Porters' Row the market halls, 200 m away: with both sides open neither had a shutter, 23 December 2026)
+it('a gate without a shutter stands at the district that it names, or that one names it too', () => {
+  const off = (p: Vec, b: Box): number => Math.hypot(...(['x', 'y', 'z'] as const).map((k) => Math.max(0, b.min[k] - p[k], p[k] - b.max[k]))), bad: string[] = [];
+  for (const c of open) for (const w of c.ways ?? []) { const there = open.find((q) => q.id === w.to); if (!there || w.until || otherEnd(c, w, there)) continue; const d = Math.min(...(there.walk ?? [there.box]).map((b) => off(w.at, b))); if (d > 3) bad.push(`${c.id}: ${w.to} is ${d.toFixed(0)} m from the gate at ${[w.at.x, w.at.y, w.at.z].map((v) => v.toFixed(0)).join(', ')}`); }
+  expect(bad).toEqual([]);
 });
 it('the way to Red Door goes round the locked tower and down the public stair, and back the same way', () => {
   const a = spot('dragon-gate', Object.keys(CARDS.find((c) => c.id === 'dragon-gate')!.stops!)[0]!), b = spot('red-door', 'stop'), there = road(a, b, CARDS, gates)!, ids = there.map((d) => d.to);
