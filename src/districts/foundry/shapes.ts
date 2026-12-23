@@ -39,7 +39,7 @@ function floor(wet: Shape): void {
 }
 /** Soot, and rust that has run: patches on the paving, none alike. `s` and `q` are drawn by lot, so that none lies in the channel or on the grille */
 function patches(s: Shape): void {
-  const r = dice(7_301), kinds: readonly Paint[] = [[.2, .15, .125], [.3, .21, .17], [.46, .27, .19]].map(([r, g, b]) => ({ ...PAVING, tint: [r!, g!, b!] }));
+  const r = dice(7_301), kinds: readonly Paint[] = [[.5, .33, .26], [.58, .37, .28], [.72, .42, .27]].map(([r, g, b]) => ({ ...PAVING, tint: [r!, g!, b!] }));
   for (let n = 0; n < 34; n++) {
     const u = 25 + r() * 61, east = r() < .72, q = east ? -1.2 + r() * 6.6 : -6 + r() * 1.7, w = .35 + r() * (east ? .95 : .45), long = 1 + r() * 1.1; if (Math.hypot(u - GRILLE.s, q - GRILLE.q) < GRILLE.half * 1.5 + w * long || STAIR.open && u > CUT.from - w * long - .3 && u < CUT.to + w * long + .3 && q > 4.6 - w * 1.2) continue;
     const edge = Array.from({ length: 10 }, (_, i): V3 => { const a = -i / 10 * Math.PI * 2, k = w * (.68 + .5 * r()); return spot(u + Math.sin(a) * k * long, Math.min(east ? 6.1 : -3.55, Math.max(east ? -1.7 : -8.3, q + Math.cos(a) * k)), .004 + n * .00015); });
@@ -95,8 +95,8 @@ function about(s: Shape): void {
   });
 }
 /** castings that cool: bars side by side on sleepers, still red in the middle and black at their ends, each row a little further */
-function cooling(s: Shape): void {
-  COOLING.forEach(([u, q, turn], n) => s.at(spot(u, q), south(u) + turn, () => {
+export function cooling(s: Shape, rows: readonly (readonly [number, number, number])[] = COOLING): void {
+  rows.forEach(([u, q, turn], n) => s.at(spot(u, q), south(u) + turn, () => {
     for (const z of [-.8, .8]) s.box([-1.05, 0, z - .08], [1.05, .14, z + .08], IRON, { bevel: .02, skip: 'y' });
     for (let i = 0; i < 9; i++) { const x = -.92 + i * .23, hot = Math.max(0, 1 - Math.abs(i - 4 + (n % 3) - 1) * .22); s.box([x - .07, .14, -1.25], [x + .07, .27, 1.25], IRON, { bevel: .02 }); if (hot > .2) s.box([x - .05, .262, -.95 * hot], [x + .05, .275, .95 * hot], { scan: 'plain', tint: [1, .06 + .1 * hot, .01], glow: .16 + .34 * hot }, { skip: 'y' }); }
     s.lamp({ at: [0, 1, 0], colour: [1, .26, .06], power: 40, reach: 9, kind: 'lamp' });

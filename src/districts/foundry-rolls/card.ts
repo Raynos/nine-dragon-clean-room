@@ -1,7 +1,7 @@
 // D11, The Foundry, its second piece: the rolling street. The iron that is poured at the furnace comes here red once more, and is rolled out into bars.
 // (The card of the district, its ten lines, is in ../foundry.)
 //
-//   Shape      the street goes on, but stacks of bed frames higher than a man make a crooked lane of it.
+//   Shape      the street goes on, but stacks of bed frames, up to one's chest, make a crooked lane of it.
 //   Moving     round the stacks, or over the table on which the bar runs, while it is at the other end.
 //   Light      one red bar, 5 m long, that goes back and forth through the rolls: its light runs along the houses with it.
 //   Landmark   the wheel that drives the rolls.

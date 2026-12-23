@@ -4,6 +4,7 @@ import { touch } from '../../src/districts/foundry/burn';
 import { ANVILS, left } from '../../src/districts/foundry/sound';
 import { people } from '../../src/districts/foundry/people';
 import { shapes, solidsOf } from '../../src/districts/foundry/shapes';
+import { HOLE, STAIR } from '../../src/districts/foundry/stair';
 import { card } from '../../src/districts/foundry/card';
 import { zone } from '../../src/districts/foundry/zone';
 import { CHANNEL, DEEP, FLOOR, FURNACE, GLOWS, GRILLE, OPEN, SHOPS, outOf, spot } from '../../src/districts/foundry/where';
@@ -50,5 +51,5 @@ test('nobody jumps over the railing at the bend: behind it is a ledge he would b
 });
 test('the paving bears him everywhere, over the slits between the decks of the city as well', () => {
   const floors = solidsOf().filter((o) => Math.abs(o.y + o.hy - (FLOOR - .03)) < .001);
-  for (let s = 2; s < 88; s += .5) for (let q = -6; q <= 6; q += 1) { const [x, , z] = spot(s, q); expect(floors.some((o) => { const c = Math.cos(o.yaw), n = Math.sin(o.yaw), dx = x - o.x, dz = z - o.z; return Math.abs(dx * c - dz * n) < o.hx && Math.abs(dx * n + dz * c) < o.hz; }), `at ${s}, ${q}`).toBe(true); }
+  for (let s = 2; s < 88; s += .5) for (let q = -6; q <= 6; q += 1) { const [x, , z] = spot(s, q); if (STAIR.open && x > HOLE.x[0] - .15 && x < HOLE.x[1] + .15 && z > HOLE.z[0] - .02 && z < HOLE.z[1] + .15) continue; expect(floors.some((o) => { const c = Math.cos(o.yaw), n = Math.sin(o.yaw), dx = x - o.x, dz = z - o.z; return Math.abs(dx * c - dz * n) < o.hx && Math.abs(dx * n + dz * c) < o.hz; }), `at ${s}, ${q}`).toBe(true); }
 });

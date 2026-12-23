@@ -14,8 +14,10 @@ const { s: M, q: Q, half: H } = TABLE;
 export const people: { stands: readonly Stands[]; rounds: readonly Goes[]; work: true } = {
   work: true,
   stands: [
-    // two at each end with a rod, who turn the bar; one at the wheel; one who counts, and one who only looks
+    // two at each end with a rod, who turn the bar; four behind the table with tongs, whom it lights as it passes; one at the wheel; one who counts, and one who only looks
     stand('north-rod', M - H - 1.75, Q + .5, 0, 'rakes', 0), stand('south-rod', M + H + 1.75, Q - .4, 180, 'rakes', 2), stand('at-the-rolls', M - 1.9, Q - 1.5, 90, 'over', 1), stand('hears-the-wheel', M + 2.6, Q + 2.7, -120, 'hears', 3),
+    stand('tongs-1', M - 8.4, Q + 1.45, -90, 'rakes', 1), stand('tongs-2', M - 4.6, Q + 1.5, -80, 'rakes', 3), stand('tongs-3', M + 5.2, Q + 1.45, -100, 'rakes', 0), stand('tongs-4', M + 8.8, Q + 1.5, -90, 'rakes', 2),
+    stand('stacks-one', 100.5, -4.7, 170, 'over', 1), stand('stacks-two', 113.4, -4.9, 175, 'over', 3),
     stand('counts-frames', 96.4, -3.1, -90, 'tells', 2), stand('leans', 136.4, 5.6, -90, 'over', 0),
   ],
   rounds: [

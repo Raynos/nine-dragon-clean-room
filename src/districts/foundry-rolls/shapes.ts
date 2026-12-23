@@ -2,13 +2,13 @@
 import { overWay } from '../../look/street/over-way';
 import { Shape, type V3 } from '../../look/parts/shape';
 import type { Shapes } from '../../zone/city/shapes';
-import { PAVING, SLAB, flat, ribbon, steps, stops, type Flat } from '../foundry/shapes';
+import { PAVING, SLAB, cooling, flat, ribbon, steps, stops, type Flat } from '../foundry/shapes';
 import { DEEP, FLOOR, south, spot } from '../foundry/where';
 import { BRICK, IRON, RUST, STEEL, TIN, works } from '../foundry/works';
-import { AT, FRAME, GLOWS, PIECE, ROLLS, SHOPS, STACKS, TABLE, TURN, WHEEL, byTable } from './where';
+import { AT, COOLING, FRAME, GLOWS, PIECE, ROLLS, SHOPS, STACKS, TABLE, TURN, WHEEL, byTable } from './where';
 
 /** m from the middle to each side that the paving is drawn, and bears him */
-const WIDE = 8.6, HOT = [1, .3, .06] as const;
+const CUT = { ...STEEL, tint: [.3, .26, .23] as [number, number, number], grime: .7 }, WIDE = 8.6, HOT = [1, .3, .06] as const;
 function floor(wet: Shape): void { const { from, to } = PIECE; ribbon(wet, from, to, -8.4, -6.2, 0, SLAB); ribbon(wet, from, to, 6.2, 8.4, 0, SLAB); ribbon(wet, from, to, -8.4, 8.4, -.015, SLAB); ribbon(wet, from, to, -6.2, 6.2, 0, PAVING); }
 /** the table: two beams on legs, rollers between them; in its middle the stand with two rolls, one over the other, and the wheel's shaft */
 function table(s: Shape): void {
@@ -23,11 +23,12 @@ function table(s: Shape): void {
     s.tube([[.9, high + .3, 0], [WHEEL.x + .3, high + .3, 0]], .07, STEEL, 8, true); s.box([WHEEL.x + .22, 0, -.3], [WHEEL.x + .5, high + .5, .3], BRICK, { bevel: .03, skip: 'y' });
   });
 }
-/** frames of beds, one on the other: a rim, five slats, and none lies quite straight */
+/** frames of beds, one on the other: a rim, five slats, the cut ends bright, and none lies quite straight */
 function stack(s: Shape, many: number, seed: number): void {
   const { long, wide, step } = FRAME; for (let i = 0; i < many; i++) s.at([((i * 7 + seed) % 5 - 2) * .02, i * step, ((i * 5 + seed) % 4 - 1.5) * .025], ((i * 11 + seed) % 7 - 3) * .7, () => {
     const paint = (i + seed) % 4 ? RUST : IRON; for (const k of [-1, 1]) { s.box([k * wide - .025, .02, -long], [k * wide + .025, .075, long], paint, { skip: 'zZ' }); s.box([-wide, .02, k * long - .025], [wide, .13, k * long + .025], paint, { skip: 'xX' }); }
-    if (i === many - 1 || i % 3 === 0) for (let k = -2; k <= 2; k++) s.box([k * wide * .36 - .02, .05, -long], [k * wide * .36 + .02, .062, long], IRON, { skip: 'zZyx' });
+    for (let k = -2; k <= 2; k++) s.box([k * wide * .36 - .035, .05, -long], [k * wide * .36 + .035, .1, long], (i + k + 9) % 3 ? IRON : RUST, { skip: 'zZy' });
+    for (const k of [-1, 1]) for (const e of [-1, 1]) s.box([k * wide - .03, .015, Math.min(e * long, e * (long + .03))], [k * wide + .03, .08, Math.max(e * long, e * (long + .03))], CUT, { skip: 'y' });
   });
 }
 /** cables from roof to roof, a hook on two of them */
@@ -46,12 +47,13 @@ export function solidsOf(): Flat[] {
   const own = (x: number, z: number, hx: number, hz: number, high: number, low = 0): void => { const p = byTable(x, z); out.push({ x: p[0], y: FLOOR + (low + high) / 2, z: p[2], hx, hy: (high - low) / 2, hz, yaw: TURN * Math.PI / 180 }); }, { half, wide, high } = TABLE, l = (half - ROLLS.half) / 2;
   for (const k of [-1, 1]) own(0, k * (ROLLS.half + l), wide, l, high); own(0, 0, ROLLS.wide, ROLLS.half, 1.88); own(WHEEL.x + .1, 0, .4, WHEEL.r, high + .3 + WHEEL.r);
   for (const [u, q, turn, many] of STACKS) { const b = flat(u, q, FRAME.long + .04, FRAME.wide + .04, 0, many * FRAME.step); out.push({ ...b, yaw: b.yaw + turn * Math.PI / 180 }); }
+  for (const [u, q, turn] of COOLING) { const b = flat(u, q, 1.25, 1.05, 0, .27); out.push({ ...b, yaw: b.yaw + turn * Math.PI / 180 }); }
   out.push(...WALLS.map((g) => ({ x: g.x, y: FLOOR + g.high / 2, z: g.z, hx: g.half, hy: g.high / 2, hz: .1, yaw: g.turn * Math.PI / 180 }))); return out;
 }
 const bodies = (): Flat[] => SHOPS.map((o) => { const a = o.turn * Math.PI / 180, back = o.kind === 'shut' ? 0 : 1.4; return { x: o.x - Math.sin(a) * back, y: FLOOR + o.high / 2, z: o.z - Math.cos(a) * back, hx: o.wide / 2, hy: o.high / 2, hz: DEEP / 2 - back, yaw: a }; });
 export const shapes: Shapes = () => {
-  const s = new Shape(), wet = new Shape(); for (const z of GLOWS) s.lamp({ at: byTable(0, z, 1.35), colour: HOT, power: 26, reach: 10, kind: 'lamp' });
-  floor(wet); table(s); over(s); walls(s); STACKS.forEach(([u, q, turn, many], i) => s.at(spot(u, q), south(u) + turn, () => stack(s, many, i)));
+  const s = new Shape(), wet = new Shape(); for (const z of GLOWS) s.lamp({ at: byTable(0, z, 1.35), colour: HOT, power: 60, reach: 11, kind: 'lamp' });
+  floor(wet); table(s); over(s); walls(s); cooling(s, COOLING); STACKS.forEach(([u, q, turn, many], i) => s.at(spot(u, q), south(u) + turn, () => stack(s, many, i)));
   SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => works(s, o, i + 24, () => {})); });
   // the evening from above, as in the first piece: weak and violet, no lamp one sees
   for (const u of [98, 116, 134]) s.lamp({ at: spot(u, 0, 11), colour: [.42, .4, .86], power: 160, reach: 26, kind: 'room' });

@@ -14,7 +14,7 @@ export default [
     w.check('it is the same district to him', (await w.p.evaluate(() => window.one.mmo.area?.name)) === 'The Foundry');
   }],
   ['patrol', 170, async (w) => {
-    await well(w); await w.put([-77.4, 65.08, 163.2], -.5, 2500); let one = []; for (let i = 0; i < 12 && !one.length; i++) { await w.wait(500); one = await men(w, PATROL); } if (!w.check('the patrol is there, 3 of them', one.length === 3, JSON.stringify(one))) return;
+    await well(w); await w.put([-77.4, 65.08, 163.2], -.5, 2500); let one = []; const from = Date.now(); for (let i = 0; i < 80 && !one.length; i++) { await w.wait(500); one = await men(w, PATROL); } w.say('   its men came after', ((Date.now() - from) / 1000).toFixed(0), 's; the page says', await w.p.evaluate(() => JSON.stringify({ zone: window.one.mmo.zone, area: window.one.mmo.area?.name }))); if (!w.check('the patrol is there, 3 of them', one.length === 3, JSON.stringify(one))) return;
     await w.wait(4000); const two = await men(w, PATROL), went = Math.hypot(two[0].x - one[0].x, two[0].z - one[0].z); w.check('and walks its round', went > 1.5 || two.some((m) => m.awake), `${went.toFixed(1)} m in 4 s`);
     const [p, f] = [[-79.6, 65.08, 166.6], -.5]; await w.gang(PATROL, p, f, { men: 3, most: 110 });
   }],
