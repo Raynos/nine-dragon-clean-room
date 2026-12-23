@@ -2,11 +2,28 @@
 // engine and in the net the page is closed and opened again. Then the case in the net, the wind under his umbrella, and leaps over the edges.
 export const save = 'after-mission-6', as = { level: 17, coins: 600 }, opens = ['kite-roofs'];
 /** the street */ const Y = 395.1;
+const well = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
+const tasks = (w) => w.p.evaluate(() => (window.one.mmo.tasks ?? []).map((k) => `${k.name}: ${k.lines.map((l) => l.text).join(', ')}`).join(' | '));
 
 export default [
   ['arrive', 150, (w) => w.arrives('kite-roofs/stop')],
   ['tea', 25, (w) => w.counter([175.3, Y, -136.45], w.EAST, 'tea counter')],
+  ['tailor', 40, async (w) => { const was = await w.is(); await w.put([173.9, Y, -155.8], w.EAST, 1000); const v = await w.until((q) => q.use, 5); if (!w.check('the tailor serves him', !!v.use, w.text(v))) return; await w.key('KeyE'); await w.wait(1500); w.say('   it says:', await w.words()); await w.key('ArrowDown'); await w.key('Enter'); await w.wait(1200); await w.key('Enter'); await w.wait(5000); const is = await w.is(); w.check('he has bought a coat, and paid for it', is.coins < was.coins, `${was.coins}, now ${is.coins}`); await w.key('Escape'); await w.wait(500); }],
   ['gang', 130, (w) => w.gang('kite-roofs.toll', [175, Y, -134], w.SOUTH, { men: 3 })],
+  // the second contract is no fight: a kite from the seller on the street up to the wind engine, where only the wind or an iron takes him (here he is put there)
+  ['kite', 60, async (w) => {
+    await w.put([172.1, Y, -149.6], w.EAST, 1500); let v = await w.until((q) => q.use, 8); if (!w.check('he can take the kite', v.use === 'Take the kite', `${w.text(v)}; ${await tasks(w)}`)) return; const was = v.coins; await w.key('KeyE'); await w.wait(1200);
+    await w.put([179.8, 421, -172.4], w.SOUTH, 1800); v = await w.until((q) => q.use, 6); w.check('he can tie it on', v.use === 'Tie it on', `${w.text(v)}; ${await tasks(w)}`); await w.key('KeyE'); v = await w.until((q) => q.coins > was, 6); w.check('the kite is paid', v.coins > was, `${was} to ${v.coins}`);
+  }],
+  // behind the houses, with their head man; only after that contract does the ridge's come
+  ['cutters', 150, async (w) => { await well(w); await w.gang('kite-roofs.glass', [188, 395.1, -126.8], w.EAST, { men: 3 }); }],
+  ['warning', 70, async (w) => {
+    await w.put([186.3, 423.3, -220], w.NORTH, 1500); let v = await w.until((q) => q.use, 8); if (!w.check('he can start the run', v.use === 'Start running', `${w.text(v)}; ${await tasks(w)}`)) return; const was = v.coins; await w.key('KeyE'); await w.p.keyboard.down('ShiftLeft');
+    for (const [x, z] of [[182.3, -210], [180.7, -199], [180.3, -191], [179.9, -184], [179.8, -180], [175, -179.6], [174.8, -169.2], [184.75, -169.5], [188.1, -164.2], [191.4, -159], [194.8, -153.7], [198.3, -148]]) await w.e.walk(x, z, 1, 7, { flat: true });
+    await w.p.keyboard.up('ShiftLeft'); v = await w.until((q) => q.coins > was, 6); w.check('the warning is there in time, and paid', v.coins > was, `${w.text(v)}; ${was} to ${v.coins}; ${await tasks(w)}`);
+  }],
+  ['watch', 60, async (w) => { await well(w); await w.gang('kite-roofs.watch', [179.9, 423.3, -182.3], w.NORTH, { men: 2, pays: false }); }],
+  ['more-finds', 60, async (w) => { await w.find([186.1, 423.3, -221.2], w.NORTH, 'kitbag at the end of the ridge'); await w.find([198.5, 395.1, -129], w.NORTH, 'case behind the cutters'); await w.find([196.3, 404.3, -116.2], w.SOUTH, 'case under the red bridge'); }],
   ['street', 90, (w) => w.again('on the street')],
   ['engine', 90, async (w) => { await w.put([179.8, 423, -172.6], w.SOUTH, 1800); const v = await w.is(); w.check('he lands on the wind engine', Math.abs(v.y - 420.8) < 0.5, w.text(v)); await w.again('on the engine'); }],
   ['net', 90, async (w) => { await w.put([164.6, 393, -152], w.SOUTH, 1800); const v = await w.is(); w.check('he lies in the net', Math.abs(v.y - 390.45) < 0.5, w.text(v)); /* (his save sets him on the street above, not in the net) */ await w.again('in the net', [171.3, Y, -150]); }],
@@ -31,7 +48,7 @@ export default [
   // the ridge: up from the engine house, along it to the north end, off it into a net and up the boards again; the footbridge down and up; opened again up there
   ['ridge', 110, async (w) => {
     const go = async (what, way, y) => { for (const [i, [x, z]] of way.entries()) { await w.e.walk(x, z, 0.7, 9, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 1.4 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; is ${w.text(v)}`); } const v = await w.is(); return w.check(what, Math.abs(v.y - y) < 0.6, w.text(v)); };
-    await w.put([174.8, 419.9, -178.4], w.NORTH, 1200); await go('from the engine house up on to the ridge', [[175, -179.6], [179.8, -180], [179.9, -184]], 423.15); await go('along the ridge to its north end', [[180.3, -191], [180.7, -199], [182.3, -210], [186.5, -221]], 423.15); await w.again('on the ridge');
+    await w.put([174.8, 419.9, -178.4], w.NORTH, 1200); await go('from the engine house up on to the ridge', [[175, -179.6], [179.8, -180], [179.9, -184]], 423.15); await go('along the ridge to its north end', [[180.3, -191], [180.7, -199], [182.3, -210], [186.5, -221]], 423.15); /* (his place is noted once a second: he stands still first) */ await w.wait(2200); await w.again('on the ridge');
     await w.put([180.4, 423.3, -198.4], w.EAST, 700); await w.p.keyboard.down('KeyW'); await w.wait(2600); await w.p.keyboard.up('KeyW'); await w.wait(1500); const v = await w.is(); w.check('off the ridge he lies in the net', v.hp > 0 && v.y > 417.5 && v.y < 421, w.text(v));
     await w.put([184.75, 419.9, -169.7], w.SOUTH, 900); await go('down the footbridge', [[188.1, -164.2], [191.4, -159], [194.8, -153.7], [198.5, -147.6]], 410.03); await go('and up again', [[194.8, -153.7], [191.4, -159], [188.1, -164.2], [184.4, -170.2]], 419.7);
   }],

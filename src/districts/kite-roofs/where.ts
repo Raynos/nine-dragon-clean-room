@@ -30,6 +30,8 @@ export const LEGS = [[[184.234, 421, -175.32], [180.945, 435.7, -174.481]], [[18
 export const TOWER = { min: { x: 173.2, y: 419.6, z: -180.9 }, max: { x: 186.5, y: 437.9, z: -167.5 } } as const;
 /** the counter of the tea house on the street: the middle of its front, on w3 */
 export const TEA = { x: 176.5, z: -136.45 } as const;
+/** the counter of the tailor's shop, on w1 by the travel stop: she sews kites, and coats of the same cloth */
+export const TAILOR = { x: 175, z: -155.8 } as const;
 /** The street's middle line, 7 m wide: it bends inland towards the south */
 export const LINE: readonly (readonly [x: number, z: number])[] = [[170.3, -178], [170.2, -167.9], [170.3, -160.3], [170.6, -152.2], [171.1, -144.2], [172.2, -136.2], [173.2, -128.3], [174.1, -121], [175.9, -114.3], [177.2, -107.7], [178.3, -101.4]];
 export const HALF = 3.5;

@@ -4,6 +4,7 @@ import { gunzipSync } from 'node:zlib';
 import { expect, it } from 'vitest';
 import places from '../../pages/city/places.json';
 import { kind, NEST, RARE, ROUND, SIX, SixOClock, type Rise } from '../../src/districts/kite-roofs/six';
+import { ridgeSofts, ridgeSolids } from '../../src/districts/kite-roofs/ridge';
 import { softsOf, solidsOf } from '../../src/districts/kite-roofs/solid';
 import { bodies } from '../../src/districts/kite-roofs/things';
 import type { Foe } from '../../src/foes/foe';
@@ -36,8 +37,8 @@ it('drops with the canopy shut when somebody comes close from behind or above, a
 });
 
 it.runIf(process.env.KITE_CITY)('flies his whole round between all that stands there, and gets down into his net from anywhere on it', async () => {
-  const file = JSON.parse(gunzipSync(readFileSync(process.env.KITE_CITY!)).toString()) as Packed; undress(file); const boxes = [...builtCity(file, places as never).geo.solids.filter((b) => b.x > 125 && b.x < 235 && b.z > -262 && b.z < -60 && b.y + b.hy > 300), ...solidsOf(), ...bodies(), ...softsOf()], rare = RARE;
-  const y = await yard({ level: 17, boxes }); let six!: SixOClock; const f = y.fight.spawn('cleaver_boy', 17, rare.spots.rim!, { own: { ...kind, mind: (a, b) => (six = new SixOClock(a, b)) }, nav: new GridNav(y.fight.phys, rare.roof) }), tops = new Set<number>(), log: string[] = []; let low = 999, was = ''; y.hero.teleport({ x: 171.5, y: 395.2, z: -150 }, 0);
+  const file = JSON.parse(gunzipSync(readFileSync(process.env.KITE_CITY!)).toString()) as Packed; undress(file); const boxes = [...builtCity(file, places as never).geo.solids.filter((b) => b.x > 125 && b.x < 235 && b.z > -262 && b.z < -60 && b.y + b.hy > 300), ...solidsOf(), ...bodies(), ...softsOf(), ...ridgeSolids(), ...ridgeSofts()], rare = RARE;
+  const y = await yard({ level: 17, boxes }); let six!: SixOClock; const f = y.fight.spawn('cleaver_boy', 17, rare.spots.rim!, { own: { ...kind, mind: (a, b) => (six = new SixOClock(a, b)) }, nav: new GridNav(y.fight.phys, rare.roof!) }), tops = new Set<number>(), log: string[] = []; let low = 999, was = ''; y.hero.teleport({ x: 171.5, y: 395.2, z: -150 }, 0);
   for (let t = 0; t < 110; t += .25) { y.run(.25); if (six.phase !== 'stands') low = Math.min(low, f.pos.y); ROUND.forEach((r, i) => { if (six.phase === 'sails' && Math.hypot(r.x - f.pos.x, r.z - f.pos.z) < 3 && f.pos.y > r.top - 2) tops.add(i); }); if (six.phase !== was) log.push(`${t} ${(was = six.phase)} ${f.pos.x.toFixed(0)} ${f.pos.y.toFixed(0)} ${f.pos.z.toFixed(0)}`); }
   if (process.env.KITE_LOG) console.log(log.join('\n')); expect([...tops].sort(), log.join('\n')).toEqual([0, 1, 2, 3, 4]); expect(low, log.join('\n')).toBeGreaterThan(398);
   // (beaten, he goes straight there: through nothing that stands)

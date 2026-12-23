@@ -8,10 +8,11 @@ import places from '../../pages/city/places.json';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { card } from '../../src/districts/kite-roofs/card';
-import { GANGWAYS, SPAN, ROOFS, ROOFTOPS, ridge, ridgeRims, ridgeSofts, ridgeSolids } from '../../src/districts/kite-roofs/ridge';
+import { GANGWAYS, SPAN, ROOFS, ROOFTOPS, WALK, ridge, ridgeRims, ridgeSofts, ridgeSolids } from '../../src/districts/kite-roofs/ridge';
 import { HIGH, NETS, RING, rimsOf, softsOf, solidsOf } from '../../src/districts/kite-roofs/solid';
 import { bodies } from '../../src/districts/kite-roofs/things';
 import { BRIDGE, ENGINE, HALF, HOUSES, NET, STREET, middle } from '../../src/districts/kite-roofs/where';
+import { zone } from '../../src/districts/kite-roofs/zone';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
@@ -59,6 +60,8 @@ describe.runIf(process.env.KITE_CITY)('the kite ridge', () => {
     const line = SPAN.map((p) => [p.x, p.z] as const), a = SPAN[0]!, b = SPAN.at(-1)!;
     { const h = hero(a.x - 1.2, ENGINE.top + .1, a.z - 1.6); if (go(h, [...line, [b.x + 1.4, b.z + 2]], 14) < line.length + 1) wrong.push(`down the footbridge: ${at(h)}`); }
     { const h = hero(b.x + 1.4, b.y + .1, b.z + 2); if (go(h, [...[...line].reverse(), [a.x - 1.2, a.z - 1.6]], 16) < line.length + 1) wrong.push(`up the footbridge: ${at(h)}`); }
+    // the storm warning's run (zone.ts), as a player goes it: round the engine's legs in the west. Half as much again as he needs is what he gets
+    { const { work } = zone.jobs.find((j) => j.work?.kind === 'run')!, w = work as Extract<typeof work, { kind: 'run' }>, posts = w.through.slice(0, -2), h = hero(posts[0]!.x, WALK + .1, posts[0]!.z), way = [...posts.map((p) => [p.x, p.z] as const), [ROOFS[0]!.x, -180] as const, [ROOFS[0]!.x - 5, -179.6] as const, [ROOFS[0]!.x - 5, -169.2] as const, ...line]; let secs = 0; for (const p of way) { let t = 0; const was = { ...h.pos }; go(h, [p], 9); t = Math.hypot(h.pos.x - was.x, h.pos.z - was.z) / M.runSpeed; secs += t; if (Math.hypot(h.pos.x - p[0], h.pos.z - p[1]) > 1.2) { wrong.push(`the warning's run, at ${p}: ${at(h)}`); break; } } if (secs * 1.3 > w.secs || secs * 2.2 < w.secs) wrong.push(`the warning's run takes ${secs.toFixed(1)} s, and he gets ${w.secs}`); }
     SPAN.slice(1).forEach((q, i) => { const p = SPAN[i]!, m = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, z: (p.z + q.z) / 2 }, l = Math.hypot(q.x - p.x, q.z - p.z); for (const s of [-1, 1]) for (const j of [0, 10]) { const h = hero(m.x, m.y + .15, m.z); go(h, [[m.x - (q.z - p.z) / l * s * 9, m.z + (q.x - p.x) / l * s * 9]], 2.5, j); if (Math.abs(h.pos.y - m.y) > 1.6) wrong.push(`over the footbridge's railing ${s} at piece ${i}, leap ${j}: ${at(h)}`); } });
     expect(wrong).toEqual([]);
   }, 900_000);

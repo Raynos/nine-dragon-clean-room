@@ -72,11 +72,11 @@ export class SixOClock implements Mind {
   }
 }
 export const kind: OwnKind = {
-  ...OWN.dashsword!, name: "Six O'Clock", zh: '六點鐘', levels: [16, 18], strong: true, heavy: true, hp: 3, poise: 99,
+  ...OWN.dashsword!, name: "Six O'Clock", zh: '六點鐘', leaves: 'parachute-silk', levels: [16, 18], strong: true, heavy: true, hp: 3, poise: 99,
   outline: 'A man in a good suit under a canopy of parachute silk, a short sword in his right hand.',
   asks: 'Only in the air can you catch him. Touch him there, or let the hook take you to him, three times.',
   attacks: [{ id: 'silk', name: 'Cut the silk', strike: 'arc', from: [0, 5], wind: .85, recover: .4, cd: 4.5, mul: .4, reach: 3.6, arc: 360, knock: 0 }],
   mind: (f, b) => new SixOClock(f, b),
 };
 /** every evening at six, from the western rim of the wind engine. (Not in the zone's list before a rare can have a `roof`, as a camp has: without a floor of his own he is gone in the first tick) */
-export const RARE: Rare & { roof: typeof ROOF } = { id: 'six-oclock', name: kind.name, from: 18, to: 21, days: 7, at: ['rim'], level: 17, foe: { kind: 'cleaver_boy', own: kind, facing: -Math.PI / 2 }, spots: { rim: { x: ENGINE.x - ENGINE.hx + .5, y: ENGINE.top + .05, z: ENGINE.z + 4 } }, roof: ROOF };
+export const RARE: Rare = { id: 'six-oclock', name: kind.name, from: 18, to: 21, days: 7, at: ['rim'], level: 17, foe: { kind: 'cleaver_boy', own: kind, facing: -Math.PI / 2 }, spots: { rim: { x: ENGINE.x - ENGINE.hx + .5, y: ENGINE.top + .05, z: ENGINE.z + 4 } }, roof: ROOF };

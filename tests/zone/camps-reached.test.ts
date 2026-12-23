@@ -26,8 +26,9 @@ for (const card of open) test(`${card.id}: he gets to each of its camps on foot`
     expect(p ? Math.hypot(p.x - to.x, p.z - to.z) < 2 && Math.abs(p.y - to.y) < 1.2 : null, `${id}, ${name}`).toBe(true);
   }
 }, 60_000);
-/** Places on a floor that the district lays itself, where the felt ones end. The warm wall: south of the city's hall (tests/zone/chains.test.ts walks there) */
-const LAID: readonly string[] = ['first-station.pipe, place 2'];
+/** Places on a floor that the district lays itself, where the felt ones end. The warm wall: south of the city's hall (tests/zone/chains.test.ts walks there).
+ *  Kite Roofs: the wind engine and the ridge, where one comes by the wind or an iron (tests/districts/kite-roofs.test.ts flies there from the street, kite-roofs-edges.test.ts walks on) */
+const LAID: readonly string[] = ['first-station.pipe, place 2', 'kite-roofs.kite, place 2', ...Array.from({ length: 8 }, (_, i) => `kite-roofs.warning, place ${i + 1}`)];
 /** the districts he can be in: each place of a contract that is no fight is on the way too, and near enough to use */
 for (const card of open) test(`${card.id}: he gets to every place of its other contracts`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), { spots } = card, from = (spots[BEHIND[card.id] ?? 'rise'] ?? spots.start ?? spots.stop ?? Object.values(spots)[0])!.at;
@@ -38,6 +39,8 @@ for (const card of open) test(`${card.id}: he gets to every place of its other c
 for (const card of open) test(`${card.id}: he gets to every place of its rare ones`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), { spots } = card, starts = [spots.rise, spots[BEHIND[card.id] ?? 'rise'], spots.start ?? spots.stop ?? Object.values(spots)[0]].flatMap((q) => (q ? [q.at] : []));
   for (const r of zone?.rares ?? []) for (const [name, to] of Object.entries(r.spots)) {
+    // (`roof`: as for a camp, it has ways of its own where the felt ones don't reach. That he gets there is for the district's own test; here, that it stands in its box)
+    if (r.roof) { const { min, max } = r.roof; expect(to.x > min.x && to.x < max.x && to.y > min.y && to.y < max.y && to.z > min.z && to.z < max.z, `${r.id}, ${name}, in its box`).toBe(true); continue; }
     const there = starts.some((from) => { const end = nav.path(from, to, 400_000)?.at(-1) as { x: number; y: number; z: number } | undefined; return !!end && Math.hypot(end.x - to.x, end.z - to.z) < 1.4 && Math.abs(end.y - to.y) < 1.2; }); expect(there, `${r.id}, ${name}`).toBe(true);
   }
 }, 60_000);

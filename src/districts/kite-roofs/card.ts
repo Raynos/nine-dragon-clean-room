@@ -12,7 +12,7 @@
 //   next to    The Four Towers, Cloud Gardens (from x 205 on), and the street under the kite ridge
 import type { Card } from '../../zone/city/district';
 import { ROOFTOPS } from './ridge';
-import { CLIMB, ENGINE, FOLDS, GABLES, HALL, PAINTED, STREET, TEA, TOWER, middle, on } from './where';
+import { CLIMB, ENGINE, FOLDS, GABLES, HALL, PAINTED, STREET, TAILOR, TEA, TOWER, middle, on } from './where';
 
 const street = (z: number, turn: number, off = 0) => on(middle(z) + off, STREET, z, turn), SOUTH = 0, EAST = 90, NORTH = 180, WEST = 270;
 /** the lamps on the ridge burn until that mission is done, and never after it (ridge-lights.ts) */
@@ -36,6 +36,7 @@ export const card: Card = {
   open: true, stops: { stop: 'Kite Roofs' },
   spots: {
     rise: street(-150, NORTH, .6), stop: street(-163.6, SOUTH, 2.1), lip: street(-157, WEST, -1.6), court: on(188, 395, -147, EAST), lane: on(184, 395, -110.2, EAST), top: on(ENGINE.x, ENGINE.deck, ENGINE.z + 1.6, SOUTH),
-    /** he drinks here, and she who makes it stands behind the counter (src/zone/open/food.ts) */ tea: on(TEA.x - 1.1, STREET, TEA.z, EAST), 'tea-keeper': on(TEA.x + .5, STREET, TEA.z, WEST), end: street(-104, NORTH), yard: on(188.4, 395, -128.4, SOUTH),
+    /** he drinks here, and she who makes it stands behind the counter (src/zone/open/food.ts) */ tea: on(TEA.x - 1.1, STREET, TEA.z, EAST), 'tea-keeper': on(TEA.x + .5, STREET, TEA.z, WEST),
+    /** and here he has his coat dyed, at the shop of the kites' cloth (src/zone/open/clothes.ts) */ tailor: on(TAILOR.x - 1.1, STREET, TAILOR.z, EAST), 'tailor-keeper': on(TAILOR.x + .5, STREET, TAILOR.z, WEST), end: street(-104, NORTH), yard: on(188.4, 395, -128.4, SOUTH),
   },
 };
