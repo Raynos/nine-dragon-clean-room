@@ -32,12 +32,23 @@ const climbs = async (w) => {
   }
   return w.is();
 };
+/** the lamps' light on the floor, as anybody sees it: where each man stands and which way he looks */
+const lamps = (w) => w.p.evaluate(() => { const all = []; window.one.game.view.scene.traverse((m) => { if (m.isMesh && m.material.name === 'Lamp on the floor' && m.parent.visible) all.push({ x: m.position.x, z: m.position.z, f: m.rotation.y }); }); return all; });
+const turned = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+const pair = async (w) => {
+  const v = await w.is(), here = along(v), one = await lamps(w); if (one.length !== 2) return; const s = one.map(along), near = Math.abs(s[0] - here) < Math.abs(s[1] - here) ? 0 : 1, side = Math.sign(here - s[near]) || 1, waits = s[near] + side * 5.6;
+  if (Math.abs(here - waits) > 0.8 && waits > 8.5 && waits < 43) { const [x, , z] = LOW(waits, -1.2); await w.e.walk(x, z, 0.4, 3, { flat: true }); return; }
+  await w.wait(100); const two = await lamps(w); if (two.length !== 2) return; const pace = turned(two[0].f, one[0].f) / 0.1, at = await w.is(), to = two.map((m) => Math.atan2(at.x - m.x, at.z - m.z));
+  for (let t = 0; t <= 1.5; t += 0.1) if (two.some((m, i) => Math.abs(turned(m.f + pace * t, to[i])) < 0.85)) return;
+  const [x, , z] = LOW(s[near] + side * 0.8, -1.2); await w.e.walk(x, z, 0.3, 2, { flat: true, until: async () => (await now(w)).asks }); if ((await now(w)).asks) await w.key('KeyE', 60);
+};
 const hunt = async (w) => {
   const begun = await till(w, (s) => s.step === 'hunt', 10); if (!w.check('the hunt has begun', begun.step === 'hunt', JSON.stringify(begun))) return; await w.wait(1500); const up = await climbs(w); if (!w.check('he gets up on the beams over the crates', up.y > 90, w.text(up))) return; const from = Date.now(); let taken = 0, q = begun, idle = 0;
   while (q.step === 'hunt' && Date.now() - from < 280_000) {
     if (q.asks) { await w.key('KeyE', 60); taken++; idle = 0; await w.wait(400); }
-    // (nobody has come by for so long: the two at the end stand still, and he goes along the beam to look for them)
-    else if ((idle += 1) > 220) { const v = await w.is(), s = along(v), to = s > 40 ? 14 : Math.min(42, s + 3); await w.e.walk(...((p) => [p[0], p[2]])(LOW(to, (190.95 + 0.0337 * s - v.x) / 0.9994 > 0 ? 1.2 : -1.2)), 0.6, 4, { flat: true }); idle = 190; }
+    // (the two at the end stand back to back and turn. He waits five metres off, by the light of their lamps on the floor, and goes when it has just swept past him)
+    else if (idle > 0 && (await lamps(w)).length === 2) await pair(w);
+    else idle++;
     await w.wait(100); q = await now(w);
   }
   const v = await w.is(); w.check('the lamps are out, and she stands there', q.step === 'visitor' || q.done, `${taken} presses, ${((Date.now() - from) / 1000).toFixed(0)} s, ${JSON.stringify(q)}, ${w.text(v)}`);
