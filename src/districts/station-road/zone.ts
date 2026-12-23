@@ -4,6 +4,7 @@ import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { Camp, Ground } from '../../zone/grounds';
+import { finds } from './finds';
 import { on } from './things';
 
 const TOLL = 'station-road.toll', LORRY = 'station-road.lorry';
@@ -15,7 +16,7 @@ const camp = (id: string, name: string, along: number, across: number, round: nu
 const from = (den: string) => (f: Foe): boolean => f.den === den, NOODLES = at(58.9, -.85), COOK = { x: 170.65, y: NOODLES.y, z: 4.4 };
 
 export const zone: Ground = {
-  id: 'station-road', name: 'Station Road', levels: [1, 3], rares: [],
+  id: 'station-road', name: 'Station Road', levels: [1, 3], finds, rares: [],
   camps: [
     camp(TOLL, 'Toll stair', 74, 13, 4.5, { level: 2, respawn: 60, bands: [
       [man('cleaver', 72.6, 12), man('docker', 73, 14.2), man('cleaver', 75.4, 13.2)],
