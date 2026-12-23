@@ -8,7 +8,7 @@ import { compressed } from '../look/pictures';
 import type { Look } from './person';
 
 /** a phone's screen shows no pores: it gets the pictures of half the size for the close head too */
-const PHONE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+export const PHONE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 
 type Run = [offset: number, count: number];
 type Places = [offset: number, count: number, reach: number];

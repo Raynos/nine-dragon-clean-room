@@ -2,7 +2,7 @@
 // head, the eyes and the moves of the mouth from them and gives them to the head, which has its own names for them.
 import * as THREE from 'three/webgpu';
 import { ends } from '../draw/ends';
-import { readHead } from './file';
+import { PHONE, readHead } from './file';
 import { lookOf, Person } from './person';
 import { Ground } from './sway';
 import { t, type N } from './tsl';
@@ -81,12 +81,13 @@ export class Worn {
 
   /** put the head called `name` on that body, once its files are there */
   static async on(body: Hero, name: string, o: WornOptions = {}): Promise<Worn> {
-    const head = await readHead(name, o.close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']), { rig } = body, { eyes, chains } = head.file;
-    await Person.ahead(head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true });
+    /* (on a phone the size of the game does for a film too, seen from half a metre: the body with its head takes 10 to 19 MB of the graphics card then, not 45 to 52) */ const close = !!o.close && !PHONE;
+    const head = await readHead(name, close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']), { rig } = body, { eyes, chains } = head.file;
+    await Person.ahead(head, close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true });
     const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000), size = sizeOn(body, name); mid.x = 0;
     const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).addScaledVector(mid, -size); place.y -= o.keep || LEADS.has(name) ? 0 : sits(body, place.y + size * head.file.lips.chin[1] / 1000);
     const cloth = chains.length ? shoulders(body, place, size) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .006), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
-    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, over, back, chest, top: lookOf(name, head.file)?.cap ? (rig.m.headY + .102 * rig.m.hk - place.y) / size : undefined }), place, !!o.keep, size, neckTone(head.file.skin, lookOf(name, head.file)?.sun ?? 0));
+    return new Worn(body, Person.of(name, head, close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, over, back, chest, top: lookOf(name, head.file)?.cap ? (rig.m.headY + .102 * rig.m.hk - place.y) / size : undefined }), place, !!o.keep, size, neckTone(head.file.skin, lookOf(name, head.file)?.sun ?? 0));
   }
   /** the picture jumps to another place or time: the hair hangs still at once */
   cut(): void { this.follow(0); for (const p of this.people) { this.set(p); p.settle(); } }
