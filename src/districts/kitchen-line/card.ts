@@ -39,7 +39,7 @@ export const card: Card = {
   ],
   ways: [
     // (north along the cliff, down to the coffin homes by the stair at the edge, and south to the long tables)
-    { at: { x: -135.4, y: FOOT, z: -61.2 }, facing: 2.3, wide: 9, high: 5, over: 4, to: 'hanging-village' }, { at: { x: -137.8, y: FOOT, z: -42.4 }, facing: 0.79, wide: 7, high: 4, /* (no district's name: the way down is a stub, and stays shut when Coffin Row opens) */ to: 'coffin-stair' }, /* behind the camp at the tap, from the cliff's house to the railing at the notch */ { at: { x: -185.4, y: FOOT, z: 24 }, facing: 0, wide: 12.2, high: 5, over: 4, to: 'kitchen-line-arm' },
+    { at: { x: -135.4, y: FOOT, z: -61.2 }, facing: 2.3, wide: 9, high: 5, over: 4, /* (no district's name: the road runs on at this height, and the Hanging Village hangs 83 m over it) */ to: 'cliff-road' }, { at: { x: -137.8, y: FOOT, z: -42.4 }, facing: 0.79, wide: 7, high: 4, /* (no district's name: the way down is a stub, and stays shut when Coffin Row opens) */ to: 'coffin-stair' }, /* behind the camp at the tap, from the cliff's house to the railing at the notch */ { at: { x: -185.4, y: FOOT, z: 24 }, facing: 0, wide: 12.2, high: 5, over: 4, to: 'kitchen-line-arm' },
   ],
   spots: {
     start: spot(-160, -28.5, -0.48), /** the terminus' street door, where mission 2 lets him out, and the travel stop before it */ station: spot(-194.8, -0.7, 1.57), /* (he looks down the street of kitchens, not back at the station) */ stop: spot(-192.6, -2.6, 1.57), /** where he gets up after he was beaten: by the ticket office */ rise: spot(-190.6, -3.9, 1.3), gate: spot(-168.6, -12, -0.42), square: spot(-176, 1.5, -0.4), south: spot(-185, 21.4, 2.7),
