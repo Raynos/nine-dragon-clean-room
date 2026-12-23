@@ -19,6 +19,8 @@ const HOT: Paint = { scan: 'plain', tint: [1, 0.66, 0.34], glow: 1 }, WARM = [1,
 
 export interface Bay { /** a light under it */ lit?: boolean; /** nobody hangs a leaf in it: it is there by itself (`leaf`), and opens */ open?: boolean; /** what stands beside it */ things?: boolean; /** a wedge lies by it */ wedge?: boolean }
 const SEG = 3;
+/** m: so short are the pieces of the wall for the light */
+const SHORT = 0.3;
 export class Round extends Set4 {
   /** the slits and lamps; the glass */ readonly hot = new Shape(); readonly glass = new Shape();
   /** drawn from the wall's foot at that angle, +z out through the wall, y from the floor `up` */
@@ -44,7 +46,12 @@ export class Round extends Set4 {
   }
   /** the wall between two doors, or a stretch without one */
   wall(from: number, to: number, y = 0, bare = false): void {
-    this.arc(from, to, (mid, half) => { const w = Math.tan(half) * RING.wall + 0.004; this.bay(mid, y, () => { this.shape.box([-w, 0, 0], [w, 0.95, 0.06], LOW, { skip: 'xXyz' }); this.shape.box([-w, 0, -0.03], [w, 0.95, 0], LOW, { skip: 'xXyZ' }); this.shape.box([-w, 0.95, -0.045], [w, 1, 0], BRONZE, { skip: 'xXZ' }); this.shape.box([-w, 1, 0], [w, RING.high, RING.thick], WALL, { skip: 'xXyY' }); }); if (!bare) this.solid(mid, -w, w, y, y + RING.high, 0, RING.thick); });
+    this.arc(from, to, (mid, half) => { const w = Math.tan(half) * RING.wall + 0.004; this.bay(mid, y, () => { this.shape.box([-w, 0, 0], [w, 0.95, 0.06], LOW, { skip: 'xXyz' }); this.shape.box([-w, 0, -0.03], [w, 0.95, 0], LOW, { skip: 'xXyZ' }); this.shape.box([-w, 0.95, -0.045], [w, 1, 0], BRONZE, { skip: 'xXZ' }); this.shape.box([-w, 1, 0], [w, RING.high, RING.thick], WALL, { skip: 'xXyY' }); }); if (!bare) { this.solid(mid, -w, w, y, y + RING.high, 0, RING.thick, 'wall', {}, true); this.shades(mid, w, y, y + RING.high); } });
+  }
+  /** The wall as the light has it. It knows upright boxes only (src/look/light/boxes.ts): a turned wall is steps to it, and their corners stood out into the lamps' light and
+   *  drew long streaks on it. So it is cut short here, and every piece stands so far back that its corner ends in the wall's face */
+  private shades(deg: number, w: number, y0: number, y1: number): void {
+    const a = deg * RAD, yaw = Math.PI / 2 - a, n = Math.max(1, Math.ceil((2 * w) / SHORT)), h = w / n, r = RING.wall + RING.thick / 2 + h * Math.abs(Math.sin(2 * a)); for (let i = 0; i < n; i++) { const x = -w + (2 * i + 1) * h; this.light.push({ x: Math.cos(a) * r + Math.sin(a) * x, y: (y0 + y1) / 2, z: Math.sin(a) * r - Math.cos(a) * x, hx: h, hy: (y1 - y0) / 2, hz: RING.thick / 2, yaw }); }
   }
   /** a door and what belongs to it. Its leaf is part of the wall unless it opens */
   door(n: number, y = 0, o: Bay = {}, bare = false): void {
@@ -62,7 +69,7 @@ export class Round extends Set4 {
         s.tube([[f + 0.52, 0.01, -0.1], [f + 0.5, 0.86, -0.03]], 0.034, OILED, 8, true); s.tube([[f + 0.5, 0.86, -0.03], [f + 0.497, 0.98, -0.022]], 0.013, LEAF, 6, true); s.at([f + 0.76, 0, -0.17], 0, () => bottle(s));
       }
       if (o.wedge) s.at([w - 0.12, 0, -0.2], 25, () => s.quad([-0.045, 0.05, 0.09], [0.045, 0.05, 0.09], [0.045, 0.006, -0.09], [-0.045, 0.006, -0.09], { ...LOW, tint: [1.9, 1.5, 1.05] })); });
-    if (!bare) { for (const e of [-1, 1]) this.solid(deg, Math.min(e * w, e * f), Math.max(e * w, e * f), y, y + DOOR.high, 0, RING.thick); this.solid(deg, -w, w, y + DOOR.high, y + RING.high, 0, RING.thick); this.solid(deg, -w, w, y, y + DOOR.high, 0.02, 0.1, 'wall', { of: leafName(n) } as never); }
+    if (!bare) { for (const e of [-1, 1]) this.solid(deg, Math.min(e * w, e * f), Math.max(e * w, e * f), y, y + DOOR.high, 0, RING.thick, 'wall', {}, true); this.solid(deg, -w, w, y + DOOR.high, y + RING.high, 0, RING.thick, 'wall', {}, true); this.solid(deg, -w, w, y, y + DOOR.high, 0.02, 0.1, 'wall', { of: leafName(n) } as never, true); this.shades(deg, f, y, y + RING.high); }
   }
   /** a shut leaf where the shape stands now: two panels, a brass plate for a name that nobody has written on it, and a handle */
   private leafIn(s: Shape): void { const w = DOOR.wide / 2, h = DOOR.high; s.box([-w, 0.045, 0.02], [w, h, 0.07], LEAF, { skip: 'yYxXZ' }); for (const [a, b] of [[0.16, 0.92], [1.06, 1.94]]) { s.box([-w + 0.12, a, 0.008], [w - 0.12, b, 0.02], { ...LEAF, tint: [1.2, 0.82, 0.58] }, { bevel: 0.01, skip: 'Z' }); } s.box([-0.11, 1.56, 0], [0.11, 1.62, 0.009], BRASS, { skip: 'Z' }); s.tube([[-w + 0.08, 0.98, 0.02], [-w + 0.08, 0.98, -0.045], [-w + 0.2, 0.98, -0.045]], 0.011, BRASS, 6, true); }

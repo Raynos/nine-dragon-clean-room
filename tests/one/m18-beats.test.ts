@@ -6,12 +6,13 @@ import { Rides } from '../../src/core/rides';
 import type { OneOnOne } from '../../src/duel/one';
 import type { Hush } from '../../src/kit/hush';
 import type { Soft } from '../../src/kit/soft';
+import { upright } from '../../src/look/light/boxes';
 import { M } from '../../src/metrics';
 import { mission } from '../../src/one/m18';
 import { CLIMB } from '../../src/one/m18/climb';
 import { FRONT } from '../../src/one/m18/front';
 import { bag, KNOCK, NEXT } from '../../src/one/m18/knock';
-import { landing } from '../../src/one/m18/landings';
+import { forty, landing } from '../../src/one/m18/landings';
 import { LOUD } from '../../src/one/m18/loud';
 import { doorBehind, QUIET } from '../../src/one/m18/quiet';
 import { C4, pictureAt } from '../../src/one/m18/that-night';
@@ -29,6 +30,10 @@ async function start(id: string) {
 const of = <T>(p: unknown): T => p as T;
 
 describe('mission 18, beat by beat', () => {
+  it('the wall, as the light has it, stands nowhere before the wall one sees: no streaks round the lamps', async () => {
+    const { solids } = await forty({ gone: 0, speed: 0, to: 0 } as never), wall = solids.filter((b) => b.hy > 0.5 && Math.hypot(b.x, b.z) > RING.wall - 0.5 && Math.hypot(b.x, b.z) < RING.wall + 1), at_ = upright(wall); let least = 99; expect(wall.length).toBeGreaterThan(130);
+    for (let i = 0; i < at_.length; i += 6) for (const x of [at_[i]!, at_[i + 3]!]) for (const z of [at_[i + 2]!, at_[i + 5]!]) least = Math.min(least, Math.hypot(x, z)); expect(least).toBeGreaterThan(RING.wall - 0.02);
+  });
   it('door: whoever walks up to the two men from the front is found', async () => { const s = await start('door'), { hush } = of<{ hush: Hush }>(s.p); s.g.hero.teleport({ x: FRONT.men[0][0].x, y: 0.02, z: 5 }, Math.PI); s.run(8); expect(hush.found).not.toBe(null); expect(s.end).toBe('lost'); });
   it('door: a man who is taken from behind is not heard by the other', async () => { const s = await start('door'), { hush } = of<{ hush: Hush }>(s.p), [a, b] = hush.watches; for (const w of [a!, b!]) { w.st = 'walks'; } s.g.hero.teleport({ x: a!.pos.x - Math.sin(a!.facing) * 0.9, y: 0.02, z: a!.pos.z - Math.cos(a!.facing) * 0.9 }, a!.facing); s.g.hand.tap('interact'); s.run(0.1); expect(hush.held).toBe(a); s.run(0.8); s.g.hand.tap('interact'); s.run(0.3); expect(a!.st).toBe('down'); expect(b!.st).toBe('walks'); s.p.stop(); });
   it('climb: it is done on the landing above, and not before', async () => { const s = await start('climb'); s.run(2); expect(s.end).toBe('on'); expect(of<{ to: object }>(s.p).to).toBeTruthy(); s.g.hero.teleport({ ...along(290), y: RING.storey + 0.02 }, 0); s.run(0.5); expect(s.end).toBe('done'); });
