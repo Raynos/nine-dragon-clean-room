@@ -4,7 +4,7 @@
 //   return { ...talk, hands: 'none', lens: (dt) => view.lens(dt, { who: them, speaks: 'who', others }), stop() { view.stop(); talk.stop(); } };
 import type { Game, Lens } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
-import { clearWay } from '../town/clearing';
+import { clearWay, talksTo } from '../town/clearing';
 import { AboveBox } from './above-box';
 import { between, type Other, type Seen, TalkLens } from './talk-lens';
 
@@ -38,12 +38,12 @@ export class TalkView {
     // (a head that nods is no reason for the picture to nod)
     const up = who.eyes ?? EYES; this.high = this.him === who ? this.high + (up - this.high) * (1 - Math.exp(-3 * dt)) : up; this.him = who;
     const now = { id: who, who: { feet: a, eyes: eyes(a, h, this.high) }, hero: { feet: h, eyes: eyes(h, a, HIS) }, speaks, choices, brief: false, others: others.filter((o) => Math.hypot(o.x - h.x, o.z - h.z) < REACH) };
-    talk.update(dt, now, foot, camera.aspect); cam.yaw = foot.yaw; if (!talk.pose) { shown = null; return null; }
+    talk.update(dt, now, foot, camera.aspect); cam.yaw = foot.yaw; if (!talk.pose) { shown = null; talksTo(a); return null; }
     shown = { eye: foot.eye, faces: talk.view === 'hero' ? [now.hero.eyes] : talk.view === 'who' ? [now.who.eyes] : [now.who.eyes, now.hero.eyes] };
     // (whoever of the crowd walks between all the same goes out in a fine grain)
-    clearWay(foot.eye, talk.view === 'hero' ? now.hero.eyes : now.who.eyes);
+    talksTo(a); clearWay(foot.eye, talk.view === 'hero' ? now.hero.eyes : now.who.eyes);
     const cut = this.pose !== talk.pose; this.pose = talk.pose;
     return this.above.over(dt, { eye: foot.eye, look: foot.look, fov: foot.fov, near: NEAR, hero: !talk.pose.own }, talk.view === 'hero' ? [now.hero.eyes] : [now.who.eyes], cut && talk.cuts > 0);
   }
-  stop(): void { shown = null; clearWay({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }); }
+  stop(): void { shown = null; talksTo(null); clearWay({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }); }
 }

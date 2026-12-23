@@ -29,7 +29,7 @@ const DARK = new THREE.Color(0, 0, 0);
 /** as the body does (hero/materials.ts): a flash of its own, and going dark and out of the picture grain by grain */
 const LIT = t.uniform(new THREE.Color(0, 0, 0)).onObjectUpdate(({ object }: { object?: THREE.Object3D }) => (object?.userData.lit as THREE.Color | undefined) ?? DARK);
 const GONE = t.uniform(0).onObjectUpdate(({ object }: { object?: THREE.Object3D }) => (object?.userData.gone as { value: number } | undefined)?.value ?? 0);
-function goes(m: THREE.NodeMaterial & { colorNode: N; emissiveNode?: N; maskNode: N }): void {
+export function goes(m: THREE.NodeMaterial & { colorNode: N; emissiveNode?: N; maskNode: N }): void {
   if (m.userData.goes) return; m.userData.goes = true;
   if (m.colorNode) m.colorNode = m.colorNode.mul(GONE.mul(.85).oneMinus());
   m.emissiveNode = m.emissiveNode ? m.emissiveNode.add(LIT) : LIT;

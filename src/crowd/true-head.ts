@@ -3,6 +3,8 @@
 import * as THREE from 'three/webgpu';
 import { vec3 } from 'three/tsl';
 import { Person } from '../faces/person';
+import { goes } from '../faces/worn';
+import { staysOf } from '../town/clearing';
 import type { Body } from './body';
 
 /** the middle colour of each face's picture (linear). The bodies' skin is paler and less red: the head comes halfway to it, and in the sun the two then look alike
@@ -10,13 +12,13 @@ import type { Body } from './body';
 const TONE: Readonly<Record<string, readonly [number, number, number]>> = { roofer: [0.249, 0.085, 0.052], 'tea-seller': [0.327, 0.142, 0.102], porter: [0.231, 0.086, 0.056] };
 
 export class TrueHead {
-  private readonly was = new THREE.Vector3();
+  private readonly was = new THREE.Vector3(); /** goes out of the lens with the body, in the same dots (town/clearing.ts) */ private readonly gone = { value: 0 };
   private constructor(private readonly body: Body, private readonly one: Person, name: string) {
     // (the eyes come where the body's eyes are)
     const { rig } = body, { eyes } = one.head.file, mid = new THREE.Vector3(0, (eyes[0][1] + eyes[1][1]) / 2000, (eyes[0][2] + eyes[1][2]) / 2000);
     one.group.position.copy(rig.restPos[rig.id.eyeL]).add(rig.restPos[rig.id.eyeR]).multiplyScalar(0.5).sub(mid); one.group.position.x = 0;
     // (what they throw on the ground is their figure's: view.ts)
-    one.group.traverse((m) => { m.castShadow = false; });
+    one.group.traverse((m) => { m.castShadow = false; if (!(m as THREE.Mesh).isMesh) return; m.userData.gone = this.gone; goes((m as THREE.Mesh).material as unknown as Parameters<typeof goes>[0]); });
     // (a sun of the picture's own is on them already, and their hands are clean)
     one.today.sun.value = 0; one.today.dirt.value *= 0.5;
     body.bare();
@@ -34,7 +36,7 @@ export class TrueHead {
   }
   /** once a frame, after the body has moved */
   follow(dt: number): void {
-    const { body, one } = this, { x, y, z } = one.group.position, face = body.anim.face;
+    this.gone.value = 1 - staysOf(this.body.group.position); const { body, one } = this, { x, y, z } = one.group.position, face = body.anim.face;
     for (const [bone, to] of [['neck', one.trunk], ['head', one.skull]] as const) { body.turned(bone, to.matrix).multiply(_a.makeTranslation(x, y, z)).premultiply(_a.makeTranslation(-x, -y, -z)); to.matrixWorldNeedsUpdate = true; }
     // (hair that is let go of must not fly after somebody who was handed on)
     if (this.was.distanceToSquared(body.group.position) > 1) one.settle(); else one.step(dt);
