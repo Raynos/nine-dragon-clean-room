@@ -44,7 +44,7 @@ const lamps = async (w) => {
     const n = q.lamps.length; if (n < best) { best = n; w.say(`    ${3 - n} out after ${((Date.now() - from) / 1000).toFixed(0)} s`); } if (Math.abs(q.s - was) > 2.5) back++; was = q.s;
     if (q.asks) { if (Date.now() - last > 250) { last = Date.now(); await w.key('KeyE', 70); } else await w.wait(50); continue; } if (!n) { await w.wait(80); continue; }
     const v = await w.is(), h = own(v.x, v.z), men = q.lamps.map(([x, z, f]) => { const a = own(x, z), b = own(x + Math.sin(f), z + Math.cos(f)); return { at: a, to: [b[0] - a[0], b[1] - a[1]] }; }), to = steals(h, men);
-    if (to === h) { await w.wait(60); continue; } const [x, , z] = W(to[0], to[1]); await w.e.walk(x, z, 0.3, 0.25, { flat: true });
+    /* (the page's time goes on only while he waits or walks) */ if (Math.hypot(to[0] - h[0], to[1] - h[1]) < 0.1) { await w.wait(60); continue; } const [x, , z] = W(to[0], to[1]); await w.e.walk(x, z, 0.3, 0.25, { flat: true });
   }
   w.check('all three are out', best === 0 || q.men > 0 || q.step !== 'lamps', `${short(q)}, thrown back about ${back} times`); q = await till(w, (s) => s.men > 0, 12); w.check('six men are there in the dark', q.men > 0, short(q));
   for (let i = 0; i < 8 && (q = await now(w)).step === 'lamps'; i++) { const r = await w.e.fight(60); w.say('   a fight', JSON.stringify({ won: r.won, down: r.down, secs: r.secs, blows: r.blows, low: r.low, max: r.max })); await w.wait(1500); } q = await now(w); w.check('and beaten', q.step === 'gas', short(q));
