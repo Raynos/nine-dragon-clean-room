@@ -1,0 +1,12 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "well-basket", "pack": "things", "file": "well_basket.glb", "triangles": [642], "most": 128, "sharp": "^q_", "mosts": {"q_(wicker|redpaint|satchel|green|sail|shirt|straw1)": 256, "q_": 128}, "glow": "neon", "hang": true},
+  {"name": "well-tin", "pack": "things", "file": "well_tin.glb", "triangles": [882], "most": 128, "sharp": "^q_", "mosts": {"q_(wicker|redpaint|satchel|green|sail|shirt|straw1)": 256, "q_": 128}, "glow": "neon", "hang": true},
+  {"name": "well-satchel", "pack": "things", "file": "well_satchel.glb", "triangles": [146], "most": 128, "sharp": "^q_", "mosts": {"q_(wicker|redpaint|satchel|green|sail|shirt|straw1)": 256, "q_": 128}, "glow": "neon", "hang": true},
+  {"name": "hoist-cradle", "pack": "things", "file": "hoist_cradle.glb", "triangles": [1740], "most": 128, "sharp": "^q_", "mosts": {"q_(wicker|redpaint|satchel|green|sail|shirt|straw1)": 256, "q_": 128}, "glow": "neon", "points": 128},
+  {"name": "brake-post", "pack": "things", "file": "brake_post.glb", "triangles": [514], "most": 128, "sharp": "^q_", "mosts": {"q_(wicker|redpaint|satchel|green|sail|shirt|straw1)": 256, "q_": 128}, "glow": "neon"},
+  {"name": "brake-arm", "pack": "things", "file": "brake_arm.glb", "triangles": [218], "most": 128, "sharp": "^q_", "mosts": {"q_(wicker|redpaint|satchel|green|sail|shirt|straw1)": 256, "q_": 128}, "glow": "neon"},
+  {"name": "lift-gate", "pack": "things", "file": "lift_gate.glb", "triangles": [430], "most": 128, "sharp": "^q_", "mosts": {"q_(wicker|redpaint|satchel|green|sail|shirt|straw1)": 256, "q_": 128}, "glow": "neon", "points": 128},
+  {"name": "rope-neon", "pack": "things", "file": "rope_neon.glb", "triangles": [130], "most": 128, "sharp": "^q_", "mosts": {"q_(wicker|redpaint|satchel|green|sail|shirt|straw1)": 256, "q_": 128}, "glow": "neon", "wall": true},
+  {"name": "rope-tubes", "pack": "things", "file": "rope_tubes.glb", "triangles": [802], "most": 128, "sharp": "^q_", "mosts": {"q_(wicker|redpaint|satchel|green|sail|shirt|straw1)": 256, "q_": 128}, "glow": "neon", "wall": true},
+  {"name": "teal-peel", "pack": "things", "file": "teal_peel.glb", "triangles": [74], "most": 128, "sharp": "^q_", "mosts": {"q_": 512}, "glow": "neon", "wall": true}
+] }
