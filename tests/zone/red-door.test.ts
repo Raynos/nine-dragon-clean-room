@@ -5,6 +5,8 @@ import { card } from '../../src/districts/red-door/card';
 import { spots } from '../../src/districts/red-door/fallen';
 import { load, MORE, TERRACE_PLAN } from '../../src/districts/red-door/look';
 import { people } from '../../src/districts/red-door/people';
+import { joinRails } from '../../src/look/street/plan';
+import { ALONG } from '../../src/look/street/where';
 import { inside } from '../../src/zone/city/district';
 
 const looks = await load(), stands = looks.ground!.solids!;
@@ -51,4 +53,17 @@ test('after its mission the theatre is gone from it, and every spot stands clear
 });
 test('nobody stands behind a shut gate, and its gates face away from him', () => {
   for (const w of card.ways!) for (const { at } of Object.values(card.spots)) expect((at.x - w.at.x) * Math.sin(w.facing) + (at.z - w.at.z) * Math.cos(w.facing) < -1 || Math.hypot(at.x - w.at.x, at.z - w.at.z) > 6, JSON.stringify([w.at, at])).toBe(true);
+});
+/** the terrace's edge towards the gorge, from rail to rail: how far out from the theatre's wall it runs at `s` metres along it */
+const inFrame = (x: number, z: number): readonly [number, number] => { const a = x - ALONG.at[0], b = z - ALONG.at[1]; return [a * ALONG.u[0] + b * ALONG.u[1], a * ALONG.out[0] + b * ALONG.out[1]]; };
+const joins = joinRails(TERRACE_PLAN), edge = (s: number): number => Math.min(...[...TERRACE_PLAN.fronts, ...joins].filter((f) => f.kind === 'rail' && f.id !== 'the gap beside it').map((f) => [inFrame(...f.left), inFrame(...f.right)] as const).filter(([a, b]) => s <= Math.max(a[0], b[0]) + .01 && s >= Math.min(a[0], b[0]) - .01).map(([a, b]) => Math.min(a[1], b[1])));
+test('nobody walks through a rail: each one along the gorge that is drawn and that the city has not stands there', () => {
+  const drawn = [...TERRACE_PLAN.fronts.filter((f) => f.id!.startsWith('kerb')), ...joins]; expect(drawn.length).toBeGreaterThan(8);
+  for (const { id, left, right } of drawn) for (let k = 0; k <= 1; k += .1) { const x = left[0] + (right[0] - left[0]) * k, z = left[1] + (right[1] - left[1]) * k; expect(stands.some((b) => b.tone === 'wall' && b.y - b.hy < 192.2 && b.y + b.hy > 193 && off(x, z, b) < .05), `${id} at ${k}`).toBe(true); }
+});
+test('whoever comes by the map is set down inside the rail with 2 m free all round, and no spot of the terrace lies outside it', () => {
+  for (const [name, { at }] of [...Object.entries(card.spots), ['stop, after mission 6', card.after!.card.spots!.stop!] as const]) { const [s, q] = inFrame(at.x, at.z), out = edge(s); if (Number.isFinite(out) && q > 0) expect(out - q, name).toBeGreaterThan(name.startsWith('stop') ? 2 : .3); }
+  const { at } = card.spots.stop!; expect(card.walk!.some((w) => inside({ ...at, hx: 0, hy: 0, hz: 0 }, w))).toBe(true); expect(at.y - ALONG.foot).toBeCloseTo(.05, 2);
+  for (const b of stands) if (b.y + b.hy > 192.25 && b.y - b.hy < 193.8) expect(off(at.x, at.z, b), JSON.stringify(b)).toBeGreaterThan(2);
+  for (const p of people.stands) expect(Math.hypot(p.at.x - at.x, p.at.z - at.z)).toBeGreaterThan(2);
 });

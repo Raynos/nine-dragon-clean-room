@@ -27,7 +27,7 @@ const WALK: readonly Box[] = [...strip(spot, -11, 32, .3, 9.5), ...strip(spot, 3
 const SPOTS = {
     /** where he gets up, and where he comes in */ rise: at(13.4, 4.6, IN), /** before the house over the stair street */ stair: at(18.6, 6.7, IN), /** at the south steps, where mission 3 begins */ foot: at(27.6, 6.6, NORTH),
     /** before the theatre's steps */ door: at(16.3, 4.4, IN), /** where one stops and looks: the gorge, the railway, the far wall */ view: at(24.4, 9.6, OUT), /** he eats here: before the cart, and the cook behind it (src/zone/open/food.ts) */ noodles: at(10.4, 5.2, OUT), 'noodles-keeper': at(10.4, 7.72, IN),
-    /** the travel stop, by the rail across from the theatre */ stop: at(14.4, 8.9, IN),
+    /** the travel stop, inside the rail, with the theatre's front before him */ stop: at(23, 7.6, (IN + NORTH) / 2),
     south: at(31, 6.5, NORTH), north: at(-6.6, 3, SOUTH), camp: at(1.5, 4.4, SOUTH), side: at(21.2, 2.2, OUT), lane: lane(10.1, 1.2, NORTH), shop: lane(17.1, 1.4, SOUTH),
 };
 export const card: Card = {

@@ -7,7 +7,7 @@ import type { Paint, V3 } from '../../look/parts/shape';
 import { byHand, handSolids, hangByHand } from '../../look/street/by-hand';
 import { build, dress, facade } from '../../look/street/dress';
 import { streetLook } from '../../look/street/look';
-import type { StreetPlan } from '../../look/street/plan';
+import { joinRails, type StreetPlan } from '../../look/street/plan';
 import { signsOf, type StreetPrint } from '../../look/street/signs';
 import { theatreOf } from '../../look/street/terrace';
 import { ALONG, spot, withLane } from '../../look/street/where';
@@ -88,6 +88,9 @@ const HOARDING = [[-21.48, 8.7, -19.2, -4.2], [-21.45, 8.66, -24.93, 7.62], [-19
 /** Unseen walls, higher than two jumps and his hands: in the hoarding, on the tower's eastern parapet and on the kerb before the drop. The fifth number: how thick */
 const WELL: readonly (readonly [number, number, number, number, number])[] = [...HOARDING.map(([a, b, c, d]) => [a, b, c, d, .15] as const), [-15.82, 9.75, -14.86, 4.24, .5], [-15.4, 5.3, -9.2, 5.3, .25]];
 const well = (): Solid[] => WELL.map(([s0, q0, s1, q1, thick]): Solid => { const [x0, y, z0] = spot(s0, q0), [x1, , z1] = spot(s1, q1), t = Math.atan2(-(z1 - z0), x1 - x0); return { x: (x0 + x1) / 2, y: y + 5, z: (z0 + z1) / 2, hx: Math.hypot(x1 - x0, z1 - z0) / 2, hy: 7, hz: thick, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) }, tone: 'wall' }; });
+/** The rails that the kit draws and the city has not: the kerbs by hand, and what leads one rail on to the next. As high as the city's own: he can climb over
+ *  one, and back again, but nobody walks through it on to the ledge over the gorge. (`the gap beside it` is `rail` above) */
+export const kerbs = (): Solid[] => [TERRACE_PLAN, ...MORE].flatMap((p) => [...p.fronts.filter((f) => f.kind === 'rail' && f.id!.startsWith('kerb')), ...joinRails(p)]).map(({ left: [x0, z0], right: [x1, z1], foot }): Solid => { const t = Math.atan2(-(z1 - z0), x1 - x0); return { x: (x0 + x1) / 2, y: (foot[0] + foot[1]) / 2 + .56, z: (z0 + z1) / 2, hx: Math.hypot(x1 - x0, z1 - z0) / 2 + .03, hy: .56, hz: .07, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) }, tone: 'wall' }; });
 /** the floor over the gap before the stair tower, and its kerb */
 const link = (): Solid[] => LINK.map(([s0, s1, q0, q1, y0, y1], i): Solid => { const [x, y, z] = spot((s0 + s1) / 2, (q0 + q1) / 2, (y0 + y1) / 2), t = ALONG.turn * Math.PI / 360; return { x, y, z, hx: (s1 - s0) / 2, hy: (y1 - y0) / 2, hz: (q1 - q0) / 2, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, tone: i ? 'wall' : 'floor' }; });
 
@@ -103,5 +106,5 @@ export const load = async (o?: Asked): Promise<Looks> => {
   // (the houses, floors and rails are the city's: only what stands on the ground is added)
   const stands = [plan, ...MORE].flatMap((p) => handSolids(p.id)).map((q): Solid => ({ x: q.x, y: q.y, z: q.z, hx: q.hx, hy: q.hy, hz: q.hz, rot: { x: 0, y: Math.sin(q.yaw / 2), z: 0, w: Math.cos(q.yaw / 2) }, tone: 'wall' }));
   // (`end`, so that it is made anew for whoever comes back from mission 6)
-  return { look: first.look, things, solids, lamps: first.lamps, ground: { solids: [...stands, ...roofSolids(), ...link(), ...well(), ...(down ? down.solids : [headSolid(), rail()])] }, zone: zoneNow(), ...(down && { begin: (game) => down.begin(game) }), end() {} };
+  return { look: first.look, things, solids, lamps: first.lamps, ground: { solids: [...stands, ...roofSolids(), ...link(), ...well(), ...kerbs(), ...(down ? down.solids : [headSolid(), rail()])] }, zone: zoneNow(), ...(down && { begin: (game) => down.begin(game) }), end() {} };
 };
