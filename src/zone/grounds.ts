@@ -38,6 +38,10 @@ export interface Job { /** once for all grounds */ id: string; name: string; tex
   /** it is something else than beating somebody: how it is done (src/zone/works.ts) */ work?: Work }
 /** a contract of another kind than fighting: `of`, `counts` and `at` follow from what is to be done */
 export const workOf = (id: string, name: string, text: string, work: Work): Job => ({ id, name, text, work, of: stepsOf(work), counts: () => false, at: work.kind === 'bring' ? work.take.at : work.kind === 'find' ? work.at[0]! : work.kind === 'run' ? work.through[0]! : work.at });
+/** A district's list of contracts, camps or rares, by their ids, each made by itself: one that fails is left out and named in the console, and its district
+ *  stands without it. In a plain list it would take the whole district down. (tests/zone/every-state.test.ts and tools/open-saves.mjs fail on that word) */
+export const each = <T>(district: string, what: string, all: Readonly<Record<string, (id: string) => T>>): T[] =>
+  Object.entries(all).flatMap(([id, make]) => { try { return [make(id)]; } catch (e) { console.warn(`the city goes on without the ${what} ${id} of ${district}:`, e); return []; } });
 export interface Ground {
   /** where the next mission begins, if it names no door of its own */ missions?: Vec;
   /** the places in it that missions and travel call by name: where he stands, and how he faces */ spots?: Readonly<Record<string, { at: Vec; facing: number }>>;

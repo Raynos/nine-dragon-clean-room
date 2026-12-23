@@ -1,13 +1,14 @@
 // Every district as each player finds it: before mission 1, after each of the missions 1 to 6, and after 20. A mission may change a district's card, its people and what lies
 // about; whatever names somebody or a place that is gone by then is found here, by district and state.
 // (22 December 2026: after mission 6 two contracts of Red Door asked for people who are gone once the theatre lies there, and the whole district threw.)
+// Since then a contract, camp or rare that fails is left out by itself (`each`, src/zone/grounds.ts), and the district goes on without it: that is wrong here too.
 // What the looks themselves do with a finished mission is not seen: they fetch pictures.
-import { expect, test, vi } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import type { Card } from '../../src/zone/city/district';
 import type { DenFoe } from '../../src/foes/dens';
 import type { Foe } from '../../src/foes/foe';
 import type { Finds } from '../../src/zone/finds';
-import { eliteOf, type Ground, type Job } from '../../src/zone/grounds';
+import { each, eliteOf, type Ground, type Job } from '../../src/zone/grounds';
 import type { Book } from '../../src/zone/book';
 import type { People } from '../../src/zone/people';
 import type { Story } from '../../src/zone/stories/story';
@@ -53,9 +54,18 @@ function faultsOfStory({ story }: { story: Story }, book: Book, playable: (missi
   return [...wrong, ...holes(story.stands ?? {}, 'stands')];
 }
 
+/** all that the city says it goes on without, while `warns` hears it */
+const without = (warns: { mock: { calls: unknown[][] } }): string[] => warns.mock.calls.map((c) => c.map((x) => (x instanceof Error ? why(x) : String(x))).join(' ')).filter((w) => w.startsWith('the city goes on without'));
+afterEach(() => { vi.restoreAllMocks(); });
+
+test('a contract that fails is left out and named, and the others stay', () => {
+  const warns = vi.spyOn(console, 'warn').mockImplementation(() => {}), gone = (): never => { throw new Error('nobody is there'); };
+  expect(each('red-door', 'contract', { a: (id) => id, b: gone, c: (id) => id })).toEqual(['a', 'c']); expect(without(warns)).toEqual([expect.stringMatching(/^the city goes on without the contract b of red-door: nobody is there/)]);
+});
+
 for (const n of STATES) test(`${called(n)}, every district finds the people and the places it names`, async () => {
   // (all files anew: most read their card once, when they are loaded, and in the game that is after the save is known)
-  vi.resetModules(); const { CARDS, EVERY, SPOTS, settle } = await import('../../src/zone/city/district'), done = (id: string): boolean => Number(id.slice(1)) <= n; settle(done); settle(done, EVERY.filter((c) => c.waits));
+  const warns = vi.spyOn(console, 'warn'); vi.resetModules(); const { CARDS, EVERY, SPOTS, settle } = await import('../../src/zone/city/district'), done = (id: string): boolean => Number(id.slice(1)) <= n; settle(done); settle(done, EVERY.filter((c) => c.waits));
   const { planOf } = await import('../../src/zone/people'), { story } = await import('../../src/zone/book'), { SEEN } = await import('../../pages/one/missions'), wrong: string[] = [], camps = new Set<string>(), beaten: [string, string][] = [];
   const say = (id: string, all: readonly string[]): void => { for (const w of all) wrong.push(`${id}, ${called(n)}: ${w}`); };
   for (const card of EVERY) {
@@ -69,6 +79,8 @@ for (const n of STATES) test(`${called(n)}, every district finds the people and 
     if (list) try { const { people } = await list(); say(id, holes(people, 'people')); planOf(people, id); for (const p of [...people.stands, ...people.rounds]) if (p.beaten) beaten.push([`${id}, ${called(n)}: ${p.id}`, p.beaten[0]]); } catch (e) { say(id, [`its people do not load: ${why(e)}`]); }
   }
   for (const [who, camp] of beaten) if (!camps.has(camp)) wrong.push(`${who} comes when the camp ${camp} is beaten, and there is none`);
+  // (whatever was left out was named as it was loaded)
+  wrong.push(...without(warns).map((w) => `${called(n)}, ${w}`));
   const book = story(); for (const [path, get] of Object.entries(stories)) { const id = path.split('/').slice(-2).join('/'); try { say(id, faultsOfStory(await get(), book, (m) => SEEN.includes(m))); } catch (e) { say(id, [`the story does not load: ${why(e)}`]); } }
   expect(CARDS.length).toBeGreaterThan(10); expect(wrong).toEqual([]);
 }, 60_000);

@@ -15,6 +15,7 @@ import type { World } from '../../../side/game';
 import tell, { type Tell } from '../../../side/games/tell';
 import { GAMES } from '../../../side/kinds';
 import { Band } from '../../../zone/stories/band';
+import { GetsUp } from '../../../zone/stories/gets-up';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { bag, chair, sack, stool, table } from '../../../zone/stories/things';
 
@@ -44,11 +45,11 @@ function cards(t: Tools): Act {
   const begins = (): void => {
     const g = (now = tell.make(GAMES['three-hands-of-cards'].parts[0] as never, new Rng(Date.now() >>> 0)) as Tell), armed = game.armed;
     const hands = { held: () => false, hit: () => pressed }, world = { dt: 0, him: { ...HIS }, speed: 0, hands, cue: (n: string) => t.cue(n), sound: (n: string) => game.sound(SOUNDS[n] ?? n, n === 'tap' ? NAMS : TABLE) } as unknown as World;
-    const p: Playing = {
-      hands: 'none', lens: () => lens, body: () => st, use: () => ({ at: TABLE, word: 'Take his wrist', press: () => { pressed = true; } }),
-      tick(dt) { world.dt = dt; g.tick(world); pressed = false; return g.over ? 'done' : 'on'; }, stop() { now = null; game.armed = armed; for (const h of it.hands) h.visible = false; },
+    const up = new GetsUp(o.input), p: Playing = {
+      hands: 'none', lens: () => lens, body: () => st, use: () => ({ at: TABLE, word: 'Take his wrist', press: () => { pressed = true; } }), /* (under a lens the page shows only this, and a finger can press it) */ prompt: { press: 'interact', text: 'Take his wrist' },
+      tick(dt) { if (up.tick(dt)) return 'lost'; world.dt = dt; g.tick(world); pressed = false; return g.over ? 'done' : 'on'; }, stop() { up.stop(); now = null; game.armed = armed; for (const h of it.hands) h.visible = false; },
     };
-    if (!o.plays(p, (how) => { if (how === 'done') { t.scene(null); t.done(); } })) { now = null; return; }
+    if (!o.plays(p, (how) => { t.scene(null); if (how === 'done') t.done(); })) { up.stop(); now = null; return; }
     game.armed = false; game.put({ at: { ...HIS }, facing: PI / 2 }); t.scene('hands');
   };
   return {
