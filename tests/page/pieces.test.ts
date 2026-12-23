@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { Physics, type TriCol } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { cellOf } from '../../src/core/space';
-import { joinMesh } from '../../src/page/cells';
+import { joinMesh, onBoard } from '../../src/page/cells';
 import type { Tri } from '../../src/page/land';
 import { cityOf, landOff, refused, solidsOf, type CityFile, type CityPiece, type Homes } from '../../src/page/pieces';
 import { withDrawn } from '../../src/page/drawn';
@@ -126,4 +126,13 @@ describe('the file of the city', () => {
   });
   it('stops at a file that was cut short', () => { const f = file([piece({ id: 'floor', kind: 'slab' })]); f.counts.pieces = 2; expect(() => cityOf(f)).toThrow(/2 pieces and holds 1/); });
   it('notices when its heights and its formula no longer agree', () => { const f = file([]), land = new RockLand(rock); expect(landOff(f, land)).toEqual([]); f.land.heights[120][160] += 3; expect(landOff(f, land)).toHaveLength(1); });
+});
+
+it('the words on a board read from left to right for whoever stands before it, on all four sides', () => {
+  // (its left and right end as he sees them who looks against the side's normal, up being up)
+  for (const [n, left, right] of [[[0, 0, 1], [-1, 1, 1], [1, 1, 1]], [[0, 0, -1], [1, 1, -1], [-1, 1, -1]], [[1, 0, 0], [1, 1, 1], [1, 1, -1]], [[-1, 0, 0], [-1, 1, -1], [-1, 1, 1]]] as const) {
+    const [hx, hz] = n[0] ? [.06, 1.2] : [1.2, .06], a = onBoard(n, left, hx, .3, hz, 9), b = onBoard(n, right, hx, .3, hz, 9);
+    expect([a[0] % 4, b[0] % 4, a[1] % 4]).toEqual([1, 3, 3]); expect(a[0] >> 2).toBe(9); expect(a[1] >> 2, 'four times as long as high').toBe(24);
+  }
+  expect(onBoard([0, 0, 1], [1, -1, 1], .3, 1.2, .06, 9)[1], 'upright, its lower edge').toBe((24 + 32) * 4 + 1); expect(onBoard([1, 0, 0], [1, 1, 1], 1.2, .3, .06, 9)[1] >> 2, 'nothing on its thin side').toBe(0);
 });

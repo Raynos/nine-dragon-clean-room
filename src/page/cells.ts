@@ -62,6 +62,14 @@ const FACES = ([[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]] as const).map
 /** a hull's corner on this side of its middle (each -1 or 1) */
 const corner = (hull: readonly number[], [x, y, z]: readonly number[]): readonly number[] => { const i = ((x > 0 ? 1 : 0) + (y > 0 ? 2 : 0) + (z > 0 ? 4 : 0)) * 3; return [hull[i], hull[i + 1], hull[i + 2]]; };
 
+/** A corner of a board with words on it, as the two bytes that else are its window's and its own number: four times a number of its own (0 to 63), and four times its shape,
+ *  each with 1 to 3 on top for where the corner lies from left to right and from low to high, as one sees it who stands before it. Its shape: how many sixths longer than wide, and 32 more
+ *  if it is upright; 0 for its thin sides, where nothing is written */
+export function onBoard(n: readonly number[], p: readonly number[], hx: number, hy: number, hz: number, own: number): [number, number] {
+  const wide = (n[0] ? hz : hx) * 2, high = hy * 2, right = n[0] ? -p[2] * n[0] : p[0] * (n[2] || 1), shape = n[1] || Math.min(wide, high) < 0.3 ? 0 : Math.min(31, Math.round(Math.max(wide / high, high / wide) * 6)) + (high > wide ? 32 : 0);
+  return [(own % 64) * 4 + (right > 0 ? 3 : 1), shape * 4 + (p[1] > 0 ? 3 : 1)];
+}
+
 /** boxes and land as one mesh about `at` */
 export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 'paint'>>)[], land: TriCol | undefined, at: [number, number, number]): Mesh {
   const lv = land ? land.idx.length : 0, n = boxes.length * 24 + lv, pos = new Float32Array(n * 3), nrm = new Int8Array(n * 4), idx = new Uint32Array(boxes.length * 36 + lv);
@@ -77,7 +85,7 @@ export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 
         for (let i = 0; i < 4; i++) {
           const p = c[i], o = (v + i) * 3, q = (v + i) * 4; pos[o] = cx + p[0] * b.hx; pos[o + 1] = cy + p[1] * b.hy; pos[o + 2] = cz + p[2] * b.hz;
           nrm[q] = m[0] * 127; nrm[q + 1] = m[1] * 127; nrm[q + 2] = m[2] * 127; nrm[q + 3] = kind;
-          if (paint && b.paint) { paint[o] = b.paint.tint; paint[o + 1] = p[side] > 0 ? many : 0; paint[o + 2] = own; }
+          if (paint && b.paint) { paint[o] = b.paint.tint; paint[o + 1] = p[side] > 0 ? many : 0; paint[o + 2] = own; if (b.paint.board) [paint[o + 1], paint[o + 2]] = onBoard(m, p, b.hx, b.hy, b.hz, own); }
         }
         idx[t++] = v; idx[t++] = v + 1; idx[t++] = v + 2; idx[t++] = v; idx[t++] = v + 2; idx[t++] = v + 3; v += 4;
       }
@@ -96,7 +104,7 @@ export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 
         const p = f.c[i], [x, y, z] = b.hull ? corner(b.hull, p) : [p[0] * b.hx, p[1] * b.hy, p[2] * b.hz], o = (v + i) * 3;
         pos[o] = b.x + x * ax[0] + y * ax[3] + z * ax[6] - at[0]; pos[o + 1] = b.y + x * ax[1] + y * ax[4] + z * ax[7] - at[1]; pos[o + 2] = b.z + x * ax[2] + y * ax[5] + z * ax[8] - at[2];
         nrm[(v + i) * 4] = Math.round(nx * 127); nrm[(v + i) * 4 + 1] = Math.round(ny * 127); nrm[(v + i) * 4 + 2] = Math.round(nz * 127); nrm[(v + i) * 4 + 3] = kind;
-        if (paint && b.paint) { const o = (v + i) * 3, side = f.n[0] ? 2 : 0, many = b.paint.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? b.hz : b.hx)) / b.paint.pitch))) : 1; paint[o] = b.paint.tint; paint[o + 1] = p[side] > 0 ? many : 0; paint[o + 2] = own; }
+        if (paint && b.paint) { const o = (v + i) * 3, side = f.n[0] ? 2 : 0, many = b.paint.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? b.hz : b.hx)) / b.paint.pitch))) : 1; paint[o] = b.paint.tint; paint[o + 1] = p[side] > 0 ? many : 0; paint[o + 2] = own; if (b.paint.board) [paint[o + 1], paint[o + 2]] = onBoard(f.n, p, b.hx, b.hy, b.hz, own); }
       }
       idx[t++] = v; idx[t++] = v + 1; idx[t++] = v + 2; idx[t++] = v; idx[t++] = v + 2; idx[t++] = v + 3; v += 4;
     }

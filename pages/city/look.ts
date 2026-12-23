@@ -4,10 +4,11 @@
 //
 // Fifty years of rain lie on all of it (`worn`): stains, runs down the walls, rust on metal, coolers and cages at the windows, scrub and bare earth on the rock.
 //
-// Cost: one material for everything, so as many draws as the plain look; three reads of the one noise picture (src/look/noise.ts) a dot.
+// Cost: one material for everything, so as many draws as the plain look; three reads of the one noise picture (src/look/noise.ts) a dot, and one of the letters.
 import * as THREE from 'three/webgpu';
-import { abs, attribute, color, float, floor, fract, fwidth, hash, max, mix, normalWorld, positionWorld, select, smoothstep, step, texture, uniformArray, vec2, vec3 } from 'three/tsl';
+import { abs, attribute, color, float, floor, fract, fwidth, hash, luminance, max, mix, normalWorld, positionWorld, select, smoothstep, step, texture, uniformArray, vec2, vec3 } from 'three/tsl';
 import { bakeNoise } from '../../src/look/noise';
+import { letters } from './letters';
 
 /** without colours in the file: floors, walls, two that only tests have, and bare rock (the order of src/page/cells.ts, TONES, and the ground after them) */
 const HEX = [0xa9a69c, 0x9f9b92, 0x7fae86, 0xb5705f, 0x8b8f7c];
@@ -64,14 +65,20 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
     const tall = thing.mul(0.42).add(0.38), s0 = fract(shelf).sub(0.09).div(tall) as unknown as F, belly = max(abs(s0.mul(2).sub(1)).pow(3).oneMinus(), 0).pow(0.4).mul(0.45), body = step(abs(fract(wares).sub(0.5)), belly).mul(step(0, s0)).mul(step(s0, 1)).mul(step(0.12, kind)), board = step(fract(shelf), 0.08);
     const dye = select(kind.lessThan(0.3), vec3(0.75, 0.16, 0.07), select(kind.lessThan(0.46), vec3(0.85, 0.42, 0.06), select(kind.lessThan(0.6), vec3(0.2, 0.42, 0.14), select(kind.lessThan(0.74), vec3(0.75, 0.62, 0.42), select(kind.lessThan(0.88), vec3(0.3, 0.13, 0.06), vec3(0.12, 0.3, 0.4))))));
     const back = vec3(1, 0.62, 0.32), near = mix(mix(back.mul(0.95), dye.mul(abs(s0.sub(0.6)).mul(-0.7).add(1.05)), body), vec3(0.12, 0.06, 0.03), board), goods = mix(back.mul(0.62), near, fine(0.27)), shop = goods.mul(mix(vec3(1, 0.9, 0.8), vec3(1, 1.05, 1.15), hash(own))).mul(box(u, 0.06, 0.94, side)).mul(step(0.2, hash(own.mul(3.7)))).mul(1.5);
-    // on every sign a column or a row of letters nobody can read: strokes on a lit board, or lit strokes on a dark one
-    const lx = along.div(0.62).add(own.mul(0.37)).add(900) as unknown as F, ly = p.y.div(0.62).add(own.mul(0.61)) as unknown as F, gx = fract(lx).sub(0.12).div(0.76), gy = fract(ly).sub(0.12).div(0.76), inside = step(0, gx).mul(step(gx, 1)).mul(step(0, gy)).mul(step(gy, 1)), letter = floor(lx).mul(131).add(floor(ly).mul(17)).add(own);
-    const across5 = step(0.45, hash(letter.add(floor(gy.mul(5)).mul(7919)))).mul(step(fract(gy.mul(5)), 0.55)), down4 = step(0.5, hash(letter.add(floor(gx.mul(4)).mul(6151)).add(77))).mul(step(fract(gx.mul(4)), 0.4)), stroke = max(across5, down4).mul(inside).mul(select(flat, float(0), float(1))), dark = step(0.55, hash(own.add(11)));
-    const sign = mix(float(1.5), mix(mix(float(1.9), float(0.12), stroke), mix(float(0.22), float(3.4), stroke), dark), fine(0.34));
-    const shines = select(home, window, select(is(8).and(flat.not()), shop, select(is(4), paint.mul(sign), select(is(13), mix(paint, vec3(1, 0.62, 0.3), 0.4).mul(3.4), select(is(14), paint.mul(0.07), vec3(0)))))) as unknown as V;
+    // A board says a shop's name (letters.ts), its corners say where on it this dot lies (src/page/cells.ts, `onBoard`). Four of ten are dark with letters of glass tube, some of them dead;
+    // two are boxes with a lamp inside; the rest are only painted, and shine at no hour
+    const say = letters(), no = floor(t.z.div(4)) as unknown as F, U = t.z.sub(no.mul(4)).sub(1).mul(0.5) as unknown as F, form = floor(t.w.div(4)) as unknown as F, W = t.w.sub(form.mul(4)).sub(1).mul(0.5) as unknown as F, tallOne = form.greaterThan(31.5), long = form.sub(select(tallOne, float(32), float(0))).div(6).max(1) as unknown as F;
+    const count = select(long.lessThan(1.45), float(1), select(long.lessThan(2.4), float(2), float(4))) as unknown as F, run = select(tallOne, W.oneMinus(), U).clamp(0, 0.999).mul(count) as unknown as F, nth = floor(run), cell = long.div(count), size = cell.min(1).mul(0.84), alongIt = fract(run).sub(0.5).mul(cell).div(size).add(0.5) as unknown as F;
+    const lx = select(tallOne, U.sub(0.5).div(size).add(0.5), alongIt) as unknown as F, ly = select(tallOne, alongIt.oneMinus(), W.sub(0.5).div(size).add(0.5)) as unknown as F, onIt = step(0, lx).mul(step(lx, 1)).mul(step(0, ly)).mul(step(ly, 1)).mul(step(0.5, form));
+    const ink = texture(say, vec2(float(4).sub(count).add(nth).add(lx).div(4), float(1).sub(no.mod(8).add(ly.oneMinus()).div(8)))).r.mul(onIt) as unknown as F, chance = hash(no.mul(17).add(form)) as unknown as F, tubes = step(chance, 0.42), boxed = step(0.8, chance), dead = step(0.8, hash(no.mul(5).add(nth).add(90)));
+    const other = hash(no.mul(3).add(form.mul(7)).add(40)) as unknown as F, tube = select(other.lessThan(0.3), vec3(1, 0.36, 0.08), select(other.lessThan(0.5), vec3(1, 0.1, 0.05), select(other.lessThan(0.62), vec3(0.16, 0.8, 0.62), paint))) as unknown as V, rim = max(max(abs(U.sub(0.5)), abs(W.sub(0.5))).sub(0.46).mul(25), 0).min(1).mul(step(0.5, form)) as unknown as F;
+    const plank = mix(mix(paint, vec3(luminance(paint)), 0.55).mul(0.22), vec3(0.055, 0.035, 0.025), hash(no.add(300))) as unknown as V, cream = mix(vec3(0.5, 0.42, 0.28), vec3(0.42, 0.2, 0.07), step(0.5, other)), written = select(tubes.greaterThan(0.5), mix(vec3(0.022, 0.022, 0.026), tube.mul(0.3).add(0.06), ink), select(boxed.greaterThan(0.5), mix(vec3(0.42, 0.36, 0.25), vec3(0.16, 0.02, 0.012), ink), mix(plank, cream, ink)));
+    q = select(is(4), mix(written, vec3(0.05, 0.045, 0.04), rim.mul(0.8)), q) as unknown as V;
+    const glows = select(tubes.greaterThan(0.5), tube.mul(ink).mul(dead.mul(0.95).oneMinus()).mul(4.2), mix(vec3(1, 0.7, 0.36), vec3(0.16, 0.015, 0.01), ink).mul(boxed).mul(0.55).mul(stain.mul(0.5).oneMinus()).mul(rim.oneMinus())) as unknown as V;
+    const shines = select(home, window, select(is(8).and(flat.not()), shop, select(is(4), glows, select(is(13), mix(paint, vec3(1, 0.62, 0.3), 0.4).mul(3.4), select(is(14), paint.mul(0.07), vec3(0)))))) as unknown as V;
     m.emissiveNode = shines.mul(select(home, iron.mul(0.8).oneMinus(), float(1))).mul(lit as F) as unknown as V;
-    // metal rusts, the more the thinner its paint; signs, lanterns and shop goods stay as they are
-    const metal = is(3).or(is(22)), rust = mix(vec3(0.17, 0.07, 0.03), vec3(0.26, 0.12, 0.05), mid.a), aged = worn(mix(q, rust, select(metal, patch.mul(0.45).add(runs.mul(0.3)), float(0))) as unknown as V), keeps = is(4).or(is(8)).or(is(13)).or(is(14));
+    // metal rusts, the more the thinner its paint; lanterns and shop goods stay as they are
+    const metal = is(3).or(is(22)), rust = mix(vec3(0.17, 0.07, 0.03), vec3(0.26, 0.12, 0.05), mid.a), aged = worn(mix(q, rust, select(metal, patch.mul(0.45).add(runs.mul(0.3)), float(0))) as unknown as V), keeps = is(8).or(is(13)).or(is(14));
     c = select(home, select(flat, worn(paint.mul(0.72) as unknown as V), wall), select(as.greaterThan(15.5), select(keeps, q, aged), c)) as unknown as V;
   } else { const a = select(flat, p.xz, vec2(along, p.y)); c = c.mul(max(line(a.x as unknown as F, 0.02), line(a.y as unknown as F, 0.02)).mul(0.28).oneMinus()) as unknown as V; }
   // bare rock in layers, damp where water runs; where it is not steep earth, dry grass and scrub in patches
