@@ -90,6 +90,7 @@ export class TalkLens {
   private stood: { who: Vec; hero: Vec } | null = null;
   /** the pictures there is no place for, and until when that holds */
   private none = new Map<string, number>();
+  /** the people it has looked at: a name for each. (Most come as objects, and all objects are the same word) */ private readonly met: unknown[] = []; private nameOf(id: unknown): number { const n = this.met.indexOf(id); return n < 0 ? this.met.push(id) - 1 : n; }
   constructor(private readonly phys: Physics) {}
 
   get on(): boolean { return this.pose !== null; }
@@ -98,7 +99,7 @@ export class TalkLens {
   update(dt: number, talk: Talk | null, cam: Seen, aspect: number): void {
     const foot: Pose = { eye: { ...cam.eye }, yaw: cam.look.yaw, pitch: cam.look.pitch, fov: cam.fov };
     if (!talk) return this.leave(dt, cam, foot);
-    const first = !this.stood, key = (v: Sort): string => (v === 'hero' ? v : `${v} ${String(talk.id)}`);
+    const first = !this.stood, key = (v: Sort): string => (v === 'hero' ? v : `${v} ${this.nameOf(talk.id)}`);
     if (first) { this.t = 0; this.cutAt = -Infinity; this.cuts = 0; this.side = 0; this.none.clear(); this.push = 0; this.reacting = false; }
     this.t += dt; this.gone = 0;
     const moved = !first && Math.max(this.who === talk.id ? far(this.stood!.who, talk.who.feet) : 0, far(this.stood!.hero, talk.hero.feet)) > MOVED;

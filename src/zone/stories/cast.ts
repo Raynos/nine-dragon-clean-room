@@ -38,7 +38,7 @@ export class Cast implements Extra {
   /** one picture of the open talk: whoever has the word, or whom he answers */
   lens(dt: number, who: string): Lens | null {
     const { talk, game } = this; if (talk === null) return null; const { line } = game, said = line === null && this.with !== null ? asks(talk) : speaker(talk, line), view = (this.view ??= new TalkView(game)); if (said !== null && this.shown.has(said)) this.with = said; else if (this.with === null) this.with = who;
-    const to = this.with, sits = this.get(to).st.mode === 'sit', /* (a child's eyes are lower) */ small = this.tall.get(to)! < 1.45, eyes = small ? this.tall.get(to)! * (sits ? 0.72 : 0.9) : sits ? 1.2 : 1.55; let has = this.eyes.get(to); if (!has || has.eyes !== eyes) this.eyes.set(to, (has = { pos: this.get(to).pos, eyes }));
+    const to = this.with, sits = this.get(to).st.mode === 'sit', /* (a child's eyes are lower) */ small = this.tall.get(to)! < 1.45, eyes = small ? this.tall.get(to)! * (sits ? 0.72 : 0.9) : sits ? 0.76 + (this.get(to).st.seat ?? 0.44) : 1.55; let has = this.eyes.get(to); if (!has || has.eyes !== eyes) this.eyes.set(to, (has = { pos: this.get(to).pos, eyes }));
     return view.lens(dt, { who: has, speaks: said === 'tao' ? 'hero' : 'who', choices: line === null && TALKS[talk].steps.some((x) => 'choice' in x), others: [...this.shown].filter((w) => w !== to).map((w) => this.get(w).pos) });
   }
   tick(dt: number): void { for (const who of this.shown) { const s = this.all.get(who)!, to = s.st.mode === 'sit' ? s.pos.y : this.floor(s.pos.x, s.pos.z, s.pos.y); s.tick(dt); s.pos.y += (to - s.pos.y) * Math.min(1, dt * 14); } }

@@ -72,7 +72,7 @@ function stairs(t: Tools): Act {
     tick(dt) { band.tick(); quiet = band.left.length ? 0 : quiet + dt; if (quiet > 0.6 && t.o.near(STEP, 4.2)) t.done(); },
     to: () => band.to ?? STEP, count: () => band.count,
     // (bag forty-one is on his own back until it is down)
-    draw() { const b = game.him.sockets.back, g = it.forty; if (g.parent !== b) b.add(g); g.visible = true; g.scale.setScalar(0.9); g.position.set(0, -0.3, 0.1); g.rotation.set(0, PI, 0); },
+    draw() { const b = game.him.sockets.back, g = it.forty; if (g.parent !== b) b.add(g); g.visible = true; g.scale.setScalar(0.9); g.position.set(0, -0.3, 0); g.rotation.set(0, PI, 0); },
     end() { band.end(); t.props.group.add(it.forty); it.forty.scale.setScalar(1); },
   };
 }
@@ -114,7 +114,7 @@ function after(t: Tools, fresh: boolean): Act {
 }
 const hides = (t: Tools): void => { const it = things.get(t)!; t.props.group.add(it.forty, it.four); for (const g of [it.forty, it.four, it.table, it.his, it.nams, it.sacks, it.seat, it.low, it.lamp, ...it.hands]) g.visible = false; };
 /** his own bag, over his shoulder */
-const shoulders = (t: Tools): void => { const g = things.get(t)!.four; t.cast.get('nam').body.sockets.back.add(g); g.visible = true; g.scale.setScalar(0.9); g.position.set(0, -0.3, 0.1); g.rotation.set(0, PI, 0); };
+const shoulders = (t: Tools): void => { const g = things.get(t)!.four; t.cast.get('nam').body.sockets.back.add(g); g.visible = true; g.scale.setScalar(0.9); g.position.set(0, -0.3, 0); g.rotation.set(0, PI, 0); };
 
 export const story: Story = {
   quest: ID, giver: 'eldest-girl', apart: ['seven-doors'], kept: 'She’ll be back when the stairs are clear',

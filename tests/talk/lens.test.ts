@@ -134,3 +134,9 @@ it('holds the listening portrait through a choice and the first reply on every s
   phys.world.free();
   expect(bad).toEqual([]);
 }, 30000);
+
+it('turns to whoever else of them has the word, also when it knows them as things and not by a name', async () => {
+  const { phys } = await rig([]), lens = new TalkLens(phys), h: Vec = { x: 0, y: FLOOR, z: 2 }, sees = { eye: { x: 0, y: FLOOR + 2, z: 5 }, look: { yaw: 0, pitch: 0 }, yaw: 0, fov: 55, roll: 0 };
+  const says = (id: object, x: number, choices: boolean): number => { const a: Vec = { x, y: FLOOR, z: 0 }; for (let i = 0; i < 240; i++) lens.update(1 / 60, { id, others: [], choices, brief: false, speaks: 'who', who: { feet: a, eyes: eyes(a, h, 1.55) }, hero: { feet: h, eyes: eyes(h, a, 1.5) } }, { ...sees, eye: { ...sees.eye }, look: { ...sees.look } }, 1.6); return lens.pose!.yaw; };
+  const one = { is: 'one' }, two = { is: 'the other' }, first = says(one, -0.6, false), then = says(two, 0.9, false); expect(Math.abs(then - first)).toBeGreaterThan(0.2);
+});
