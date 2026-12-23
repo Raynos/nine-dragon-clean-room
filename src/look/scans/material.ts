@@ -51,6 +51,8 @@ export interface Extra {
   /** For the street alone: a mirror leaves out everything that wears this material, so walls need one without it.
    *  What a level wet face mirrors, already blurred by its roughness: added by the mirror's strength (Fresnel) */
   mirror?: (rough: N, slope: N) => N;
+  /** Ground that people keep wet, whatever the weather and the roof over it: damp all over, without black standing water, so that lamps draw long soft lines in it: what it throws back of those too far for the real lights (light/lines.ts), added */
+  damp?: (rough: N, slope: N) => N;
   /** For cloth in the sun: the light that falls on its other side, and shines through in the cloth's own colour */
   through?: () => N;
 }
@@ -129,7 +131,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   const stain: N = mix(vec3(.035, .028, .02), vec3(.085, .045, .02), smoothstep(.45, .7, n1.a));
 
   // water
-  const rain: N = paint.a.mul(sky.wet);
+  const kept = !!extra.damp, rain: N = kept ? paint.a : paint.a.mul(sky.wet);
   const pool: N = smoothstep(.0, .16, rain.mul(.62).add(n1.r.mul(.75)).add(n2.r.mul(.12)).sub(colour.a.mul(.34)).sub(.72)).mul(level).mul(step(.02, rain));
   const film: N = rain.mul(mix(n2.b.mul(.25).add(.45).add(damp.mul(.35)), float(1), level));
 
@@ -145,17 +147,19 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   base = base.mul(smoothstep(-.05, .5, deep).mul(level.mul(.72)).add(float(1).sub(level.mul(.72))));
   // (a porous wall soaks up water and goes dark; glazed tile hardly changes)
   const soaks: N = smoothstep(.25, .75, relief.b);
-  base = base.mul(float(1).sub(film.mul(soaks.mul(.34).add(.1)))).mul(float(1).sub(pool.mul(.42)));
+  base = base.mul(float(1).sub(film.mul(soaks.mul(.34).add(.1)))).mul(float(1).sub(pool.mul(kept ? .2 : .42)));
 
+  // (soaked stone is dark, and gives back lamps rather than the air's pale light: that comes from every side and made it look dry)
+  if (kept) base = base.mul(.42);
   const ribs: N = ribbed.mul(rust.oneMinus());
   // (wet stone glitters: its film follows the grain, finer than the scan holds)
   const grain: N = vec2(n3.r, n3.g).sub(.5).mul(film).mul(level).mul(.22);
-  const slope: N = relief.rg.mul(2).sub(1).mul(ribs.mul(1.5).add(1)).add(grain).mul(float(1).sub(pool.mul(.94))).mul(float(1).sub(plain));
+  const bent: N = relief.rg.mul(2).sub(1).mul(ribs.mul(1.5).add(1)).add(grain).mul(float(1).sub(pool.mul(kept ? .6 : .94))).mul(float(1).sub(plain)), slope: N = kept ? bent.mul(.32) : bent;
   const flat: N = float(1).sub(relief.a).mul(.85).oneMinus();
   let rough: N = mix(mix(relief.b, float(.95), grime.mul(.75)), float(.92), rust);
   rough = mix(rough, float(.62), bare);
   rough = mix(rough, rough.mul(.42).add(.05), film);
-  rough = mix(rough, float(.045), pool);
+  rough = kept ? mix(mix(float(.22), float(.36), smoothstep(.2, .9, rough)), float(.21), pool) : mix(rough, float(.045), pool);
   // slopes that change within a pixel (Tokuyoshi and Kaplanyan)
   const sx: N = dFdx(slope), sy: N = dFdy(slope), wide: N = min(dot(sx, sx).add(dot(sy, sy)).mul(.55), .16).mul(ribs.mul(.9).oneMinus());
   rough = sqrt(clamp(rough.mul(rough).add(wide), .0016, 1)).mul(ribs.mul(.42).oneMinus());
@@ -166,11 +170,12 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   mat.colorNode = mix(base, tint.mul(float(1).sub(step(.01, surf.z).mul(.85))), plain);
   mat.roughnessNode = mix(rough, mix(float(.75), float(.2), paint.a), plain);
   mat.metalnessNode = max(surf.w, ribs.mul(.28).mul(grime.mul(.7).oneMinus()));
-  mat.aoNode = mix(flat, float(1), plain);
+  mat.aoNode = mix(kept ? flat.mul(.16) : flat, float(1), plain);
   mat.normalNode = normalMap(vec3(slope.mul(.5).add(.5), sqrt(clamp(float(1).sub(dot(slope, slope)), .05, 1)).mul(.5).add(.5)) as N);
   const { through } = extra;
   if (through) { mat.emissiveNode = Fn(() => own.add(skin.mul(tint).mul(cloud).mul(grime.mul(.5).oneMinus()).mul(through())))(); return mat; }
   // (damp stone breaks the picture up in its own grain: only standing water shows all of it, else the whole floor is one pale sheet)
+  if (extra.damp) { mat.emissiveNode = Fn(() => own.add(extra.damp!(rough, slope).mul(1.6).mul(level).mul(float(1).sub(plain))))(); return mat; }
   mat.emissiveNode = extra.mirror ? own.add(extra.mirror(max(rough, mix(float(.36), float(.07), pool)), slope).mul(level).mul(mix(float(.3), float(1), pool)).mul(float(1).sub(plain))) : own;
   return mat;
 }

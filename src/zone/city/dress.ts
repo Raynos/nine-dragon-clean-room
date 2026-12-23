@@ -201,7 +201,7 @@ export class Dress {
     if (panes.length) mesh(tilesOf(paneMesh(panes), TILE.rest), await this.kit('panes', async () => paneMaterial(rooms, dirt.noise, now))); await breath();
     if (boards.length) { const atlas = await boardAtlas(boards); const by = this.lit(boardMaterial(atlas, dirt.noise, now)); own.push(by, atlas.texture); mesh(tilesOf(boardMesh(boards, atlas), TILE.rest), by); await breath(); }
     if (bills.length) mesh(tilesOf(billMesh(bills), TILE.rest), await this.kit('papers', () => billMaterial(dirt.noise, now))); await breath();
-    if (look.wet?.triangles) mesh(cutIn(look, 'wet', TILE.rest).map(whole), this.skin);
+    if (look.wet?.triangles) { const { damp } = look, by = damp ? this.lit(thinning(scanMaterial(this.city.wear.scans, dirt, now, { damp }), this.over)) : this.skin; if (damp) { by.name = 'Damp ground'; own.push(by); } mesh(cutIn(look, 'wet', TILE.rest).map(whole), by); }
     for (const t of things) { t.traverse((o) => { for (const m of [(o as THREE.Mesh).material ?? []].flat()) this.borrows(m); }); g.add(t); }
     return g;
   }
