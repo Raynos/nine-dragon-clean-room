@@ -46,6 +46,10 @@ it('opens more buffers when one set is full, and gives a very large piece its ow
   expect(s.stats).toMatchObject({ sets: 3, pieces: 6 });
 });
 
+it('has its own name, or its material\'s', () => {
+  const m = new THREE.MeshBasicMaterial(), called = (o?: { name: string }): string => new SharedMeshes(m, o).group.name; expect(called()).toBe('Shared • no name'); m.name = 'wall'; expect(called()).toBe('Shared • wall'); expect(called({ name: 'the city, far' })).toBe('Shared • the city, far');
+});
+
 it('is not drawn when empty, and says when a piece is not there', () => {
   const s = new SharedMeshes(new THREE.MeshBasicMaterial());
   s.add('a', box(1), at(0)); s.remove('a');

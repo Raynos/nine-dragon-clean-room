@@ -21,6 +21,7 @@ export interface SharedOptions {
   /** Who knows what is still to come says how large the next set has to be, and then nothing is left empty: each piece gets exactly its room, for none comes into
    *  another's place. Without it, a set has room for `vertices` and `indices` however little is put into it */
   opens?(): { vertices: number; indices: number };
+  /** what its sets are called, where its material has no name or wears more than this */ name?: string;
   /** throws and receives shadows */
   shadow?: boolean;
   /** near pieces first: saves the graphics chip work, costs the processor some */
@@ -45,7 +46,7 @@ export class SharedMeshes {
 
   constructor(readonly material: THREE.Material, private readonly o: SharedOptions = {}) {
     this.most = { vertices: o.vertices ?? 262_144, indices: o.indices ?? 393_216, pieces: o.pieces ?? 512 };
-    this.group.name = `Shared • ${material.name || 'no name'}`;
+    this.group.name = `Shared • ${o.name ?? (material.name || 'no name')}`;
     this.group.matrixAutoUpdate = false;
   }
 

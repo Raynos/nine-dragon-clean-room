@@ -11,6 +11,7 @@ import type { Label } from '../core/place';
 import type { CellId } from '../core/space';
 import type { RoomStorey } from '../core/rooms';
 import type { CellMeshes } from '../core/stream';
+import { bounded } from '../draw/bounds';
 import { SharedMeshes } from '../draw/shared';
 import type { FarMeshes } from '../far/far';
 import type { Tier } from '../render/tier';
@@ -18,6 +19,9 @@ import { joinMesh, type Mesh, type PageCell } from './cells';
 
 /** a box of shadow this far (m) round the hero */
 const SHADE = 34;
+/** Room in one set of buffers for the cells beyond. three writes the shader's text again for every set, 20 ms each time, so there are few: the whole city from afar is 3.2 million
+ *  corners and 4.5 million indices (878defec), three sets of these. They were 13 of the usual size, and hold as many bytes */
+const FAR = { vertices: 1_200_000, indices: 1_700_000, pieces: 1024 } as const;
 /** what each tone is, in the order cells.ts numbers them: floor, wall, pass, fail, land */
 const HEX = [0x7b8087, 0xa1998c, 0x4a9a70, 0x9a6a58, 0x6f7a66];
 
@@ -40,8 +44,7 @@ export function toGeometry(m: Mesh): THREE.BufferGeometry {
   const tone = new Uint8Array(m.nrm.length); for (let i = 0, p = 0; i < tone.length; i += 4) { tone[i] = m.nrm[i + 3]; if (m.paint) for (let k = 1; k < 4; k++) tone[i + k] = m.paint[p++]; }
   g.setAttribute('tone', new THREE.BufferAttribute(tone, 4, true));
   g.setIndex(new THREE.BufferAttribute(m.idx, 1));
-  g.computeBoundingSphere(); g.computeBoundingBox();
-  return g;
+  return bounded(g);
 }
 
 /** Another look for the same ground, handed to Page.open as `look`. What it leaves out stays plain. It is made when the
@@ -111,7 +114,7 @@ export class Drawing implements CellMeshes {
   /** the cells beyond (src/far): the same material, without shadows either way */
   readonly far: FarMeshes<Mesh> = {
     add: (id, m) => {
-      if (!this.farShared) { this.farShared = new SharedMeshes(this.own.far ?? this.material); this.scene.add(this.farShared.group); }
+      if (!this.farShared) { this.farShared = new SharedMeshes(this.own.far ?? this.material, { ...FAR, name: 'the city, far' }); this.scene.add(this.farShared.group); }
       if (m.idx.length) this.farShared.add(id, toGeometry(m), AT.makeTranslation(...m.at));
     },
     remove: (id) => this.farShared?.remove(id),
@@ -120,7 +123,7 @@ export class Drawing implements CellMeshes {
 
   private put(id: string, m: Mesh): void {
     this.take(id); if (!m.idx.length) { this.sizes.set(id, { triangles: 0, bytes: 0 }); return; }
-    if (!this.shared) { this.shared = new SharedMeshes(this.material, { shadow: true }); this.scene.add(this.shared.group); }
+    if (!this.shared) { this.shared = new SharedMeshes(this.material, { shadow: true, name: 'the city, near' }); this.scene.add(this.shared.group); }
     const g = toGeometry(m), is = { triangles: m.idx.length / 3, bytes: size(g) };
     this.shared.add(id, g, AT.makeTranslation(...m.at)); this.sizes.set(id, is); this.triangles += is.triangles; this.bytes += is.bytes;
   }
