@@ -1,0 +1,34 @@
+// A mission's beats as one thing that is played in the city (src/zone/stories/beats.ts), and the game as a part of it sees it (as.ts).
+import { expect, it } from 'vitest';
+import type { Game, Playing } from '../../pages/one/types';
+import { as } from '../../src/zone/stories/as';
+import { Beats, type BeatPart } from '../../src/zone/stories/beats';
+
+/** a beat of so many ticks, that writes down what happens to it */
+const beat = (id: string, log: string[], ticks = 1, more: Partial<BeatPart> = {}, says: Partial<Playing> = {}, how: 'done' | 'lost' = 'done'): BeatPart => ({ id, ...more, start(fresh) { let n = 0; log.push(`${id}${fresh ? ' fresh' : ''}`); return { ...says, tick: () => (++n >= ticks ? how : 'on'), stop: () => { log.push(`${id} ends`); } }; } });
+
+it('plays them in their order, says each step when its beat is done, and ends each one once', () => {
+  const log: string[] = [], steps: string[] = [], kept: string[] = [], b = new Beats([beat('a', log, 2, { step: 'one' }), beat('b', log), beat('c', log, 1, { step: 'two' })], { on: (id) => kept.push(id), done: (s) => steps.push(s) }), is: string[] = [];
+  for (let i = 0; i < 4; i++) is.push(b.playing.tick(1 / 60)); b.playing.stop();
+  expect(is).toEqual(['on', 'on', 'on', 'done']); expect(log).toEqual(['a fresh', 'a ends', 'b', 'b ends', 'c', 'c ends']); expect(steps).toEqual(['one', 'two']); expect(kept).toEqual(['a', 'b', 'c']);
+});
+it('goes on at the beat that was kept, or at the earlier one that this names', () => {
+  const log: string[] = [], parts = [beat('a', log), beat('b', log), beat('c', log, 1, { back: 'b' })];
+  expect(new Beats(parts, { at: 'b' }).beat).toBe('b'); expect(new Beats(parts, { at: 'c' }).beat).toBe('b'); expect(new Beats(parts, { at: 'gone' }).beat).toBe('a');
+});
+it('has the hands, the lens and the buttons of the beat that is on, and nobody has them while the next one is made', async () => {
+  let ready = (_: Playing): void => undefined; const log: string[] = [], lens = { eye: { x: 1, y: 2, z: 3 }, look: { yaw: 0, pitch: 0 }, fov: 40 };
+  const b = new Beats([beat('a', log, 1, {}, { hands: 'walk', lens: () => lens }), { id: 'b', start: () => new Promise<Playing>((r) => { ready = r; }) }]);
+  expect(b.playing.hands).toBe('walk'); expect(b.playing.lens?.(0)).toBe(lens); b.playing.tick(0); expect(b.playing.hands).toBe('none'); expect(b.playing.lens).toBeUndefined(); expect(b.playing.tick(0)).toBe('on');
+  ready({ tick: () => 'done', stop() {} }); await null; expect(b.playing.hands).toBe('all'); expect(b.playing.tick(0)).toBe('done');
+});
+it('ends one that comes only after he has gone, tells who has lost, and does not swallow a fault', async () => {
+  let ready = (_: Playing): void => undefined, ended = 0; const log: string[] = [], late = new Beats([{ id: 'a', start: () => new Promise<Playing>((r) => { ready = r; }) }]);
+  late.playing.stop(); ready({ tick: () => 'on', stop: () => { ended++; } }); await null; expect(ended).toBe(1);
+  expect(new Beats([beat('a', log, 1, {}, {}, 'lost')]).playing.tick(0)).toBe('lost');
+  const bad = new Beats([{ id: 'a', start: () => { throw new Error('no car'); } }]); expect(() => bad.playing.tick(0)).toThrow('no car');
+});
+it('the game as a story sees it: its own marks, and everything else is the game itself', () => {
+  const game = { armed: true, marks: { a: 1 }, name(this: { armed: boolean }) { return this.armed; } } as unknown as Game & { armed: boolean; name(): boolean }, own = as(game, { marks: { b: 2 } as unknown as Game['marks'] }) as typeof game;
+  own.armed = false; expect(game.armed).toBe(false); expect(own.name()).toBe(false); expect(own.marks).toEqual({ b: 2 }); expect(game.marks).toEqual({ a: 1 });
+});
