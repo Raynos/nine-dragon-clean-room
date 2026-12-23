@@ -21,8 +21,8 @@ export const zone: Ground = {
   id: card.id, name: card.name, levels: [16, 18], fixed: true, spots: card.spots, keepers: ['noodles'], rares: [], quiet: [card.spots.stop!.at, card.spots.noodles!.at], tables: [BEADS], levers: LEVERS,
   camps: [
     camp(NAMES, 'House guard', names, 3.2, 5, { level: 17, respawn: 120, bands: [
-      [man(names, 'shield', -.9, 1.6, 10), man(names, 'shield', .9, 1.7, -10), man(names, 'baton', .3, -2.6, 0)],
-      [man(names, 'baton', -.8, 1.4, 15), man(names, 'shield', 1, 1.2, -15), man(names, 'dashsword', 0, -2.8, 0)],
+      [man(names, 'shield', -.9, 1.6, 10), man(names, 'baton', .9, 1.7, -10), man(names, 'baton', .3, -2.6, 0)],
+      [man(names, 'baton', -.8, 1.4, 15), man(names, 'baton', 1, 1.2, -15), man(names, 'dashsword', 0, -2.8, 0)],
     ] }),
     // They play dice, their backs to the lane, and hear nobody who keeps behind the laundry's carts: a patrol that walks nowhere, and notices whoever comes too near
     { ...camp(BLADES, 'Hired blades', blades, 4.2, 3.2, { level: 18, respawn: 120, bands: [
