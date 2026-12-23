@@ -9,6 +9,15 @@ import type { Part } from '../open';
 
 /** s between two looks at where he is */
 const EVERY = 1;
+/** m: a fight that has carried him so far from his last calm step has a place of its own, and so far from the men he stands there when he opens the page again */
+const CARRIED = 25, CLEAR = 8;
+const apart = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+/** Where he will stand when he opens the page again, or null: where it was. His last calm step is best, for the men stand at their posts again then. But whoever is chased through
+ *  half a district and closes the page stood at the stop he had come by, 194 m off. `men`: those awake; `beside`: good floor by it, so far from there at least */
+export function keptAt(p: Vec, last: Vec | null, men: readonly Vec[], beside: (p: Vec, from: number) => Vec | null): Vec | null {
+  if (!men.length) return p; if (last && apart(p, last) <= CARRIED) return null;
+  return men.some((m) => apart(m, p) < CLEAR) ? beside(p, CLEAR) ?? p : p;
+}
 export default {
   id: 'whereabouts', places: ['city'],
   async begin({ game, fight, visit, soon }) {
@@ -24,9 +33,12 @@ export default {
     /* (he came by a spot's name: he stands there already) */ else await comesTo({ ...hero.pos });
     came.byName = false; let t = 0;
     return { tick(dt) {
-      if ((t += dt) < EVERY) return; t = 0; const p = hero.pos;
-      if (hero.dead || !hero.grounded || fight.fighting || onPlatform(phys, p.x, p.y, p.z)) return;
-      const far = Math.hypot(p.x - visit.spot.at.x, p.y - visit.spot.at.y, p.z - visit.spot.at.z) > 15 || visit.spot.on !== 'city'; visit.stands('city', p, now.city); if (far) soon();
+      /* (and at once wherever a journey has set him down: whoever closed the page in the first second stood where he had left) */
+      const p = hero.pos, last = visit.spot.on === 'city' ? visit.spot.at : null; if ((t += dt) < EVERY && last && apart(p, last) <= CARRIED) return; t = 0;
+      if (hero.dead || !hero.grounded || onPlatform(phys, p.x, p.y, p.z)) return;
+      const men = fight.fighting ? fight.foes.filter((f) => f.alive && f.awake).map((f) => f.pos) : [];
+      const at = keptAt(p, last, men, (q, from) => { const by = findOpenGround(phys, q.x, q.y, q.z, from + 6, from); return by && Math.abs(by.y - q.y) < 2 && nav.path(by, q, 20_000) ? { x: by.x, y: by.y, z: by.z } : null; }); if (!at) return;
+      const far = !last || apart(at, last) > 15; visit.stands('city', at, now.city); if (far) soon();
     } };
   },
 } satisfies Part;
