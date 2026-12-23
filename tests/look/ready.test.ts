@@ -1,5 +1,5 @@
 // Shaders in the background: nobody waits for one while drawing, and all() ends only when the last is there and no picture asks for more.
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { firstPictures, inBackground } from '../../src/look/ready';
 
@@ -64,4 +64,12 @@ it("waits for the lamps' light when the shaders are there already, and lets the 
   void firstPictures({ arrived: () => { steps.push('arrived'); }, shaders: { all: async () => {} }, light: () => came, anew: () => { steps.push('eye'); }, pictures: () => pictures, step: (s) => { steps.push(s); } }).then(() => { over = true; });
   await rest(60); expect(steps).toEqual(['arrived', 'heads', 'shaders']); expect(over).toBe(false);
   came = true; await rest(90); expect(steps).toEqual(['arrived', 'heads', 'shaders', 'light', 'eye']); expect(over).toBe(true); clearInterval(draws);
+});
+
+it('draws whoever is still held back after 3 s as he is, and says who it was', async () => {
+  const { picture, comes, him, skin, clothes, head, hat } = street(), warns = vi.spyOn(console, 'warn').mockImplementation(() => {}), real = performance.now.bind(performance); let more = 0; const clock = vi.spyOn(performance, 'now').mockImplementation(() => real() + more);
+  try {
+    him.name = 'Tsang'; clothes.name = 'coat'; await picture(); await comes(skin, head, hat); more = 2500; expect(await picture([skin, clothes, head, hat])).toEqual([]); expect(warns).not.toHaveBeenCalled();
+    more = 3200; expect(await picture([skin, clothes, head, hat])).toEqual([skin, head, hat]); expect(warns).toHaveBeenCalledTimes(1); expect(warns.mock.calls[0]![0]).toMatch(/Tsang.*coat/); await comes(clothes); expect(await picture([skin, clothes])).toEqual([skin, clothes]);
+  } finally { clock.mockRestore(); warns.mockRestore(); }
 });

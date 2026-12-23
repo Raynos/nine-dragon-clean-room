@@ -32,6 +32,12 @@ export interface Ready {
   /** ends when no part of whoever this is has been missing for two pictures */ stands(person: THREE.Object3D, pictures: () => number): Promise<void>;
 }
 
+/** Off since 22 December 2026, 23:15: with it, now and then, nobody with a body was drawn (himself, guards, a boss: a name plate over an empty ring), a wall stayed black, or a buffer was missing. All shaders are
+ *  written at once again, and the cover waits for them. Not on again before the cause is found and shown by a run that fails without the mend */
+const LATER = false;
+/** ms: whoever is still held back after so long, with nothing coming in any more, is drawn as he is. A boss once stayed a name plate over an empty ring for his whole fight */
+const STUCK = 3000;
+
 /** whom a thing belongs to: the outermost group round it that holds a skinned mesh itself. A finished head has skin of its own and hangs in the body's group */
 export function personOf(o: THREE.Object3D): THREE.Object3D | null {
   let is: THREE.Object3D | null = null; for (let at = o.parent; at && !(at as THREE.Scene).isScene; at = at.parent) if (at.children.some((c) => (c as THREE.SkinnedMesh).isSkinnedMesh)) is = at; return is;
@@ -48,23 +54,23 @@ export async function firstPictures(o: { arrived(): unknown; shaders: Pick<Ready
 }
 
 export function inBackground(renderer: THREE.WebGPURenderer): Ready {
-  const backend = renderer.backend as unknown as Backend, was = backend.createRenderPipeline; let asked = 0, here = 0; const names: string[] = [];
+  const backend = renderer.backend as unknown as Backend, was = backend.createRenderPipeline; let asked = 0, here = 0, /** when a shader last came in: while they come, somebody who waits is not forgotten */ moved = 0; const names: string[] = [];
   /** how many shaders are on their way for a thing */ const coming = new Map<THREE.Object3D, number>(), misses = (person: THREE.Object3D): boolean => { for (const o of coming.keys()) for (let at: THREE.Object3D | null = o; at; at = at.parent) if (at === person) return true; return false; };
-  /** whose a thing is, as long as he has never been whole. After that he is drawn as he comes: a new sword must not make him blink */ const whose = new WeakMap<THREE.Object3D, THREE.Object3D | null>(), met = new WeakSet<THREE.Object3D>(), whole = new WeakSet<THREE.Object3D>();
+  /** whose a thing is, as long as he has never been whole. After that he is drawn as he comes: a new sword must not make him blink */ const whose = new WeakMap<THREE.Object3D, THREE.Object3D | null>(), met = new WeakMap<THREE.Object3D, number>(), whole = new WeakSet<THREE.Object3D>();
   const waits = (o: THREE.Object3D): boolean => {
     let person = whose.get(o); if (person === undefined) whose.set(o, (person = personOf(o))); if (!person) return false;
-    if (!whole.has(person)) { /* (his other parts are asked for in the same picture, after this one: a picture is drawn in one go, so what is put off comes after the last of them) */ if (!met.has(person)) { void Promise.resolve().then(() => met.add(person)); return true; } if (misses(person)) return true; whole.add(person); }
+    if (!whole.has(person)) { /* (his other parts are asked for in the same picture, after this one: a picture is drawn in one go, so what is put off comes after the last of them) */ if (!met.has(person)) { const t = performance.now(); void Promise.resolve().then(() => met.set(person, t)); return true; } if (misses(person)) { if (performance.now() - Math.max(met.get(person)!, moved) < STUCK) return true; console.warn(`drawn as he is, for part of him never came: ${person.name || 'somebody'} (${[...coming.keys()].filter((x) => { for (let at: THREE.Object3D | null = x; at; at = at.parent) if (at === person) return true; return false; }).map((x) => x.name || x.type).join(', ')})`); } whole.add(person); }
     whose.set(o, null); return false;
   };
   const { _pipelines: lines } = renderer as unknown as { _pipelines?: Pipelines }; const late = (o: THREE.Object3D, yes: boolean): void => { const n = (coming.get(o) ?? 0) + (yes ? 1 : -1); if (n > 0) coming.set(o, n); else coming.delete(o); };
-  const later = backend.isWebGPUBackend && lines && '_nodes' in renderer ? new Later(renderer as unknown as Drawing, late, undefined, (o) => !!personOf(o)) : null;
+  const later = LATER && backend.isWebGPUBackend && lines && '_nodes' in renderer ? new Later(renderer as unknown as Drawing, late, undefined, (o) => !!personOf(o)) : null;
   if (backend.isWebGPUBackend && lines) { const is = lines.isReady; lines.isReady = function (item) { return !later?.leaves(item) && !waits(item.object) && is.call(this, item); }; }
   if (backend.isWebGPUBackend) backend.createRenderPipeline = function (item, promises) {
     const mine: Promises = promises ?? []; const from = mine.length;
     was.call(this, item, mine); asked++; works(); const { pipeline: p } = item as { pipeline?: Used & { vertexProgram?: Used; fragmentProgram?: Used } }; for (const x of [p, p?.vertexProgram, p?.fragmentProgram]) if (x) x.usedTimes++;
     const { material, object } = item as { material?: { name?: string; type?: string }; object?: { name?: string } }; names.push(`${material?.name || material?.type || '?'} on ${object?.name || '?'}`);
     const thing = (item as { object?: THREE.Object3D }).object; if (thing) coming.set(thing, (coming.get(thing) ?? 0) + 1);
-    void Promise.allSettled(mine.slice(from)).then(() => { here++; if (thing) { const n = coming.get(thing)! - 1; if (n) coming.set(thing, n); else coming.delete(thing); } works(); });
+    void Promise.allSettled(mine.slice(from)).then(() => { here++; moved = performance.now(); if (thing) { const n = coming.get(thing)! - 1; if (n) coming.set(thing, n); else coming.delete(thing); } works(); });
   };
   return {
     get asked() { return asked; }, get here() { return here; }, names, later,
