@@ -139,3 +139,16 @@ export function spear(s: number): THREE.Mesh {
   ], METAL);
   mesh.scale.setScalar(s); mesh.name = 'spear'; return mesh;
 }
+/** a river pike, up out of the fist (+y), 2.6 m with 0.9 m of it behind the hand: a plain pole gone grey from water, an iron shoe, a spike with a small hook beside it, for pushing driftwood off a gate and pulling it back */
+export function pike(s: number): THREE.Mesh {
+  const wet = new THREE.Color(0x57493a), dry = new THREE.Color(0x9a8a70), iron = new THREE.Color(0x4d5052), rust = new THREE.Color(0x74452b), bright = new THREE.Color(0xc3c8c8);
+  const pole: Tint = (x, y, z, o) => { const hands = Math.exp(-((y / 0.22) ** 2)) + Math.exp(-(((y - 0.62) / 0.3) ** 2)); o.copy(wet).lerp(dry, Math.min(1, 0.55 * worn(x * 60 + z * 40 + 5, y * 4 + 6) + 0.4 * hands)); }, metal: Tint = (x, y, z, o) => { o.copy(iron).lerp(rust, 0.65 * Math.max(0, worn(x * 50 + z * 50 + 9, y * 26 + 4) - 0.35)); }, tip: Tint = (x, y, z, o) => { metal(x, y, z, o); o.lerp(bright, Math.max(0, Math.min(1, (y - 0.03) / 0.09))); };
+  const hooked = new THREE.CatmullRomCurve3([[0.004, 1.43, 0], [0.026, 1.452, 0], [0.056, 1.462, 0], [0.082, 1.44, 0], [0.085, 1.402, 0], [0.076, 1.372, 0]].map(([x, y, z]) => new THREE.Vector3(z, y, x))), bend = new THREE.TubeGeometry(hooked, 14, 0.0085, 7), p = bend.attributes.position, c = new THREE.Vector3();
+  // (drawn out to a point)
+  for (let i = 0; i < p.count; i++) { const u = Math.floor(i / 8) / 14; hooked.getPointAt(u, c); const k = u > 0.6 ? 1 - 0.92 * ((u - 0.6) / 0.4) : 1; p.setXYZ(i, c.x + (p.getX(i) - c.x) * k, c.y + (p.getY(i) - c.y) * k, c.z + (p.getZ(i) - c.z) * k); } bend.computeVertexNormals();
+  const mesh = made([
+    part(new THREE.CylinderGeometry(0.016, 0.0185, 2.34, 10, 12), pole, [0, 0.29, 0]), part(new THREE.CylinderGeometry(0.0022, 0.0145, 0.2, 4), tip, [0, 1.6, 0], [0, Math.PI / 4, 0]), part(bend, metal),
+    part(ring([[0.0165, 1.26], [0.0215, 1.262], [0.0215, 1.29], [0.0195, 1.3], [0.0185, 1.42], [0.022, 1.44], [0.021, 1.48], [0.0135, 1.505], [0.001, 1.51]], 12), metal), part(ring([[0.001, -0.9], [0.013, -0.898], [0.0215, -0.875], [0.0215, -0.79], [0.018, -0.785]], 10), metal),
+  ], METAL);
+  mesh.scale.setScalar(s); mesh.name = 'pike'; return mesh;
+}
