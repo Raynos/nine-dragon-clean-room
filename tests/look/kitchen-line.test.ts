@@ -23,8 +23,8 @@ describe('Kitchen Line', () => {
     const ph = await Physics.create(), { ground } = await load({ phone: true }); ph.addStatic(ground!.solids!); ph.world.step();
     for (const [x, z] of [[-174, 11.5], [-175, 13], [-176.5, 16.5], [-150, -60]] as const) { const hit = ph.cast(x, 251, z, 0, -1, 0, 3); expect(hit, `${x}, ${z}`).not.toBeNull(); }
   });
-  it('has two gangs and a patrol, each man on the paving, apart from the next and in his own camp, also at the far end of his walk', async () => {
-    const ph = await Physics.create(), { ground } = await load({ phone: true }); ph.addStatic(ground!.solids!); ph.world.step(); expect(zone.camps.map((c) => !!c.walks)).toEqual([false, false, true]);
+  it('has three gangs and a patrol, each man on the paving, apart from the next and in his own camp, also at the far end of his walk', async () => {
+    const ph = await Physics.create(), { ground } = await load({ phone: true }); ph.addStatic(ground!.solids!); ph.world.step(); expect(zone.camps.map((c) => !!c.walks)).toEqual([false, false, false, true]);
     for (const c of zone.camps) for (const band of c.bands) { expect(band.some(eliteOf), c.name).toBe(!!c.hard); for (const m of band) for (const by of [{ x: 0, z: 0 }, c.walks?.by ?? { x: 0, z: 0 }]) {
       expect(m.own, c.name).toBeTruthy(); const x = m.at.x + by.x, z = m.at.z + by.z, { min, max } = c.box, hit = ph.cast(x, 252, z, 0, -1, 0, 4); expect(hit, `${c.name} ${x}, ${z}`).not.toBeNull(); expect(ph.cast(x, 250.6, z, 1, 0, 0, 0.3), `${c.name} ${x}, ${z} stands in something`).toBeNull();
       expect(x > min.x && x < max.x && z > min.z && z < max.z, `${c.name} ${x}, ${z}`).toBe(true); for (const o of band) if (o !== m) expect(Math.hypot(o.at.x - m.at.x, o.at.z - m.at.z)).toBeGreaterThan(1.1);
