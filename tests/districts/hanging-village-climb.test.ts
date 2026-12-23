@@ -28,16 +28,25 @@ beforeAll(async () => {
   place = new Place(await Physics.create(), { solids: [...city, ...shapes({ phone: false }).ground!.solids!, ...laid], anchors: [], updrafts: [], labels: [], spawn: { x: -174, y: 331.4, z: -150 } }); place.phys.step(); place.phys.refreshQueries();
 }, 120_000);
 const puts = (x: number, y: number, z: number): void => { h = new Climber(place, { x, y, z }, 0); };
-/** (near a handrail he hangs on a step of the city's stairs now and then, 30 of 168 climbs on 2026-12-23, and one leap frees him: so he leaps after a second, as anybody would) */
+/** On foot and with no leap: until 23 December he hung on a step near a handrail in 28 of 168 climbs (stepUp in src/core/physics.ts) */
 function goes(way: readonly (readonly [number, number])[], up: number): void {
   for (const [x, z] of way) {
-    const until = t + 14; let still = 0, was = { ...h.pos }; while (Math.hypot(h.pos.x - x, h.pos.z - z) > .32 && t < until) { still = Math.hypot(h.pos.x - was.x, h.pos.z - was.z) < .004 ? still + 1 : 0; was = { ...h.pos }; if (still === 60) pad.press('jump'); else pad.release('jump'); const l = Math.hypot(x - h.pos.x, z - h.pos.z), d = [(x - h.pos.x) / l, (z - h.pos.z) / l] as const, look = { yaw: Math.atan2(d[0], d[1]) + Math.PI, pitch: 0 }; pad.now += M.tick; pad.world(d[0], d[1], look); h.tick(pad, look); place.phys.step(); t += M.tick; }
+    const until = t + 14; while (Math.hypot(h.pos.x - x, h.pos.z - z) > .32 && t < until) { const l = Math.hypot(x - h.pos.x, z - h.pos.z), d = [(x - h.pos.x) / l, (z - h.pos.z) / l] as const, look = { yaw: Math.atan2(d[0], d[1]) + Math.PI, pitch: 0 }; pad.now += M.tick; pad.world(d[0], d[1], look); h.tick(pad, look); place.phys.step(); t += M.tick; }
     expect(Math.hypot(h.pos.x - x, h.pos.z - z), `to ${x}, ${z}: he stands at ${h.pos.x.toFixed(1)}, ${h.pos.y.toFixed(1)}, ${h.pos.z.toFixed(1)}`).toBeLessThan(.4);
   }
   expect(Math.abs(h.pos.y - up)).toBeLessThan(.3);
 }
 /** from flight to flight: the even ones go north, the odd ones back south */
 const flightsUp = (flights: readonly { x: number }[], { south, north }: { south: number; north: number }, from: number, to: number): [number, number][] => flights.slice(from, to).flatMap(({ x }, i): [number, number][] => ((from + i) % 2 ? [[x, north - .55], [x, south + .55]] : [[x, south + .55], [x, north - .55]]));
+it.skipIf(!here)('nowhere on twelve flights of both stairs does he hang for a second with forward held', () => {
+  const hung: string[] = [];
+  for (const [name, flights, turns] of [['first', FLIGHTS, TURNS], ['second', STAIR.flights, STAIR.turns]] as const) for (let f = 2; f < 8; f++) for (const off of [-.3, -.2, -.1, 0, .1, .2, .3]) for (const lean of [0, .08]) {
+    const { x, y } = flights[f]!, up = f % 2 ? 1 : -1, look = { yaw: Math.atan2(lean, up) + Math.PI, pitch: 0 }; puts(x + off, y + .12, up < 0 ? turns.south + .3 : turns.north - .3); let still = 0, was = h.pos.z;
+    for (let k = 0; k < 300 && h.pos.y <= y + 2.95 && still <= 60; k++) { pad.now += M.tick; pad.world(lean, up, look); h.tick(pad, look); place.phys.step(); still = Math.abs(h.pos.z - was) < .004 ? still + 1 : 0; was = h.pos.z; }
+    if (h.pos.y <= y + 2.95) hung.push(`${name} street, flight ${f}, ${(h.pos.y - y).toFixed(1)} m up, ${off} off the middle, lean ${lean}`);
+  }
+  expect(hung).toEqual([]);
+}, 60_000);
 it.skipIf(!here)('the second street: up the stair to the fourth floor and the terrace where the patrol turns, and to the last landing', () => {
   puts(-174, 331.4, -150); goes([[-174, -154.6], ...flightsUp(STAIR.flights, STAIR.turns, 2, 8), [-174.6, -154.4], [-174.6, -136]], 350); goes([[-174.6, -154.4], ...flightsUp(STAIR.flights, STAIR.turns, 8, 9), [-175.9, STAIR.turns.north - .6]], 353.1);
 }, 60_000);

@@ -32,7 +32,7 @@ export const card: Card = {
     ...HIDDEN,
   ],
   // the city's railing across the north end of the second street's topmost gallery: the stair comes up there (upper.ts)
-  gone: [{ min: { x: -176.53, y: 362.7, z: -156.3 }, max: { x: -174.52, y: 364.5, z: -154 } },
+  gone: [{ min: { x: -176.53, y: 362.45, z: -156.3 }, max: { x: -174.52, y: 364.5, z: -154 } },
     // and the plain hut on the terrace beside it, hidden and still solid, right before the deck
     { min: { x: -180.6, y: 362.45, z: -141 }, max: { x: -173.1, y: 365.8, z: -133.7 } }],
   spots: {

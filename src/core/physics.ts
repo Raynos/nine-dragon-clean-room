@@ -37,7 +37,7 @@ export interface Capsule { body: RAPIER.RigidBody; collider: RAPIER.Collider; ha
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const NO_TURN: Quat = { x: 0, y: 0, z: 0, w: 1 };
 /** a capsule this much thinner than the body feels its way about, so what the body brushes does not count; and it is lifted this far off the ground */
-const THIN = 0.02, LIFT = 0.1;
+const THIN = 0.02, LIFT = 0.1, /** under a ceiling lower than this over his head no step is taken (m) */ LOW = 0.1;
 
 // Concurrent init calls can each install a different Wasm instance. Objects
 // allocated in the first instance must never be freed through the second.
@@ -378,10 +378,16 @@ export class Physics {
    * Its own autostep is a toss-up once the step is taller than the capsule's round foot is deep: half of all
    * 0.4 m steps stop a walker dead. So: straight up, over the step by a body's radius and the least tread (no
    * slope too steep to climb leaves that room), and down onto it. True, with the move in `out`, when it is there.
+   * Under a low ceiling only as high as it lets him, and over the step by so much less: a stair under the next floor's slab
+   * has a hand's width less over his head than the highest step wants, and his step is a third of that. And whoever stands
+   * a little inside a rail is put beside it first: every look from in there says "in the way" at once.
    */
   stepUp(c: Capsule, dx: number, dz: number, out: { x: number; y: number; z: number }, filter = G_WORLD | G_PLATFORM): boolean {
-    const t = c.body.translation(), lift = M.stepHeight + M.bodySkin, room = M.bodyRadius + M.stepDepth; this.feelAs(c);
-    if (this.sweepThin(t.x, t.y, t.z, 0, 1, 0, lift, filter)) return false;
+    const at = c.body.translation(), most = M.stepHeight + M.bodySkin; this.feelAs(c);
+    const off = this.beside(at, filter); if (!off) return false;
+    const t = { x: at.x + off.x, y: at.y, z: at.z + off.z }, roof = this.sweepThin(t.x, t.y, t.z, 0, 1, 0, most, filter), lift = roof ? roof.time_of_impact - 0.01 : most;
+    if (lift < LOW) return false;
+    const room = (M.bodyRadius + M.stepDepth) * (lift / most);
     const wall = this.sweepThin(t.x, t.y + lift, t.z, dx, 0, dz, room, filter);
     if (wall) {
       // held against a wall beside the stair: up along the wall, then
@@ -395,9 +401,19 @@ export class Physics {
     // (the thin capsule's foot is 2 cm up inside the real one)
     const rise = lift - (this.sweepThin(t.x + x, t.y + lift, t.z + z, 0, -1, 0, lift, filter)?.time_of_impact ?? lift) + THIN;
     if (rise < 0.05) return false;
-    out.x = x; out.y = rise; out.z = z;
+    out.x = off.x + x; out.y = rise; out.z = off.z + z;
     this.aim(c, out);
     return true;
+  }
+  /** how far he has to be moved, level, to stand beside a wall or a rail and not a little in it: mostly not at all. Null: there is no such place near */
+  private beside(p: { x: number; y: number; z: number }, filter: number): { x: number; z: number } | null {
+    let x = 0, z = 0;
+    for (let i = 0; i < 6; i++) {
+      const hit = this.sweepThin(p.x + x, p.y, p.z + z, 0, 1, 0, 0.01, filter), n = hit?.normal1, h = n ? Math.hypot(n.x, n.z) : 0;
+      if (!n || hit!.time_of_impact > 1e-4 || h < 0.7) return { x, z };
+      x += (n.x / h) * THIN; z += (n.z / h) * THIN;
+    }
+    return null;
   }
   /** where the capsule is by the next step, from where it is now (move() does this itself) */
   private aim(c: Capsule, by: { x: number; y: number; z: number }) {
