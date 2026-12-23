@@ -5,11 +5,12 @@ import * as THREE from 'three/webgpu';
 import type { HumStreetName } from '../../look/catalogue/hum-street';
 import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { climber } from '../../look/green/plants';
 import { dice } from '../../look/stand/street';
 import { facade } from '../../look/street/dress';
 import { silkUmbrella } from '../../look/things/lived';
 import { BLACK, BRASS, COLD, DARK, GREEN, GREY, INOX, IRON, PLANK, RUBBER, RUST, STEEL, WARM, WOOD, WORN_INOX, YELLOW, bulb, can, dyed, edgeRail, leads, live, p, pick, plain, trough, turned, wire, workLamp } from './made';
-import { feeds, floor, shelter } from './platform';
+import { feeds, floor, over, shelter } from './platform';
 import { EDGE, END, IN, LANDING } from './where';
 
 const SLAB: Paint = p('concrete-dark', [.72, .74, .76], { wet: .3, grime: .9 }), WORN: Paint = p('concrete-stained', [.62, .63, .64], { wet: .75, grime: .7 }), LIME: Paint = p('plaster-pink', [.86, .8, .7], { grime: .75 }), INSIDE: Paint = p('plaster-mossy', [.9, .78, .6], { grime: .6 }), NIGHT: Paint = plain([.004, .004, .005]);
@@ -81,7 +82,7 @@ function house(b: Block): void {
 
 /** the landing itself: its deck, rails to three sides, transformers behind a yellow line, the roof where one waits, and the frame that carries the cables over */
 function landing(b: Block, wet: Shape): void {
-  const s = b.walls; floor(s, wet); feeds(s);
+  const s = b.walls; floor(s, wet); feeds(s); over(s, KIU.from - 4.5, ROOF);
   s.box([S0, -.92, Q0], [S1, -.001, Q1], SLAB, { skip: 'Y' }); for (const [lo, hi] of [[[S0 - .1, -.55, Q0], [S0, -.05, Q1 + .1]], [[S1, -.55, Q0], [S1 + .1, -.05, Q1 + .1]], [[S0, -.55, Q1], [S1, -.05, Q1 + .1]]] as const) s.box(lo as unknown as V3, hi as unknown as V3, RUST, { bevel: .01 });
   s.at([S0 + .07, 0, Q1 - .05], 90, () => edgeRail(s, Q1 - KIU.front - .15, 2)); s.at([S1 - .07, 0, Q1 - .05], 90, () => edgeRail(s, Q1 - .05 - IN.far, 5)); s.at([S1 - .07, 0, IN.near], 90, () => edgeRail(s, IN.near - KIU.front, 1)); for (const [a, c] of [[S0 + .07, -9.95], [-4.8, S1 - .07]] as const) s.at([a, 0, Q1 - .07], 0, () => edgeRail(s, c - a, 1));
   // two transformers in the corner, a yellow line round them, a cabinet beside
@@ -97,7 +98,7 @@ function landing(b: Block, wet: Shape): void {
   for (const [x, z, cold] of [[S0 + .2, 2.3, false], [S1 - .2, 9.3, true]] as const) { const k = x < -8 ? 1 : -1; s.tube([[x, 0, z], [x, 3.3, z], [x + k * .15, 3.5, z], [x + k * .8, 3.52, z]], .035, IRON, 7); workLamp(s, [x + k * .8, 3.54, z], .3, { power: 34, reach: 8, q: .24, colour: cold ? COLD : WARM }); }
   // a lamp on the frame, for the grating and the bare end of the first workshop
   s.tube([[S1 - .28, 3.4, IN.near - .25], [S1 + .5, 3.55, IN.near - .25], [S1 + 1.3, 3.5, IN.near - .25]], .03, IRON, 7); workLamp(s, [S1 + 1.3, 3.52, IN.near - .25], .3, { power: 38, reach: 8, q: .24 });
-  for (const [x, z, h, seed] of [[-10.45, .5, .7, 4], [-10.5, 1.1, .5, 6], [-4.3, -.2, .75, 9], [-10.45, 4.15, .6, 3], [-4.25, 8.9, .8, 12], [-4.35, 4.1, .55, 7]] as const) b.draw('pot', [x, 0, z], seed * 50, { seed, high: h }); b.draw('climber', [S0, 1.1, 3.3], 180, { seed: 6, wide: 2.6, high: 1.7 }); b.draw('climber', [S1, 1.1, 8.3], 0, { seed: 11, wide: 2.2, high: 1.6 });
+  for (const [x, z, h, seed] of [[-10.45, .5, .7, 4], [-10.5, 1.1, .5, 6], [-4.3, -.2, .75, 9], [-10.45, 4.15, .6, 3], [-4.25, 8.9, .8, 12], [-4.35, 4.1, .55, 7]] as const) b.draw('pot', [x, 0, z], seed * 50, { seed, high: h }); b.draw('climber', [S0, 1.1, 3.3], 180, { seed: 6, wide: 2.6, high: 1.7 }); /* (right under the cold lamp: with the usual green it glared like a lime) */ b.leaves.at([S1, 1.1, 8.3], 0, () => climber(b.leaves, { seed: 11, wide: 2.2, drop: 1.6, near: b.distant ? 0 : 1, own: [.42, .48, .8] }));
 }
 
 /** the switch hall's street door across the south end: two leaves of steel in a deep frame, a blower over it, and every cable of the street going in above */

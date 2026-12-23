@@ -58,6 +58,19 @@ export function feeds(s: Shape): void {
   });
 }
 
+/** The cliff's foot walled up behind her roof as well, from `s0` to the end wall: whoever swings up there looked into nothing. Two windows of whoever lives inside, a drain, and a lamp over the lookout */
+export function over(s: Shape, s0: number, roof: number): void {
+  const r = dice(78), z = -4.3, top = 15.8, holes = [[-9.4, 9.15], [-6.3, 10.55]] as const;
+  for (let y = 6.4; y < top; y += 1.4) for (let x = s0; x < -.1; x += 1.51) { const k = .72 + r() * .4, w = Math.min(1.5, -.1 - x); s.box([x, y, z - .2], [x + w, y + 1.39, z + (y > 11.9 ? .1 : 0)], { ...p('concrete-stained', [.5 * k, .49 * k, .45 * k], { grime: 1, wet: .4 }) }, { bevel: .012, skip: 'z' }); }
+  for (const x of [s0 + .1, -4.9, -.3]) s.box([x - .16, 6.4, z], [x + .16, top, z + .22], p('concrete-dark', [.6, .58, .54], { grime: .9 }), { bevel: .02 }); s.box([s0, 11.7, z], [-.1, 11.95, z + .3], p('concrete-dark', [.6, .58, .54], { grime: .9 }), { bevel: .02 });
+  for (const [x, y] of holes) {
+    s.box([x, y, z], [x + 1.3, y + 1.1, z + .02], plain([.8, .42, .15], { glow: .13 })); s.box([x + .1, y + .1, z + .02], [x + .52, y + 1.1, z + .03], plain([.4, .12, .06], { glow: .06 })); for (const q of [0, .43, .86, 1.26]) s.box([x + q, y, z + .02], [x + q + .04, y + 1.1, z + .07], IRON);
+    s.box([x - .1, y - .1, z], [x + 1.4, y, z + .2], p('concrete-dark', [.62, .6, .56], { grime: .8 }), { bevel: .01 }); s.box([x - .15, y + 1.16, z], [x + 1.45, y + 1.2, z + .5], p('roof-tin', [.5, .6, .58], { grime: 1 }), { bevel: .008 }); for (let i = 0; i < 9; i++) s.box([x + .02 + i * .155, y + .02, z + .16], [x + .036 + i * .155, y + 1.08, z + .176], IRON);
+  }
+  s.tube([[-7.3, top, z + .1], [-7.3, roof + .1, z + .1]], .06, IRON, 8); s.tube([[-7.3, 11.2, z + .1], [-5.3, 11, z + .1], [-5.2, top, z + .1]], .035, INOX, 6); for (const y of [7.4, 9.9, 12.6]) s.box([-7.4, y, z], [-7.2, y + .05, z + .18], IRON, { bevel: .005 });
+  s.tube([[-8, 9.1, z], [-8, 9.35, z + .4], [-8, 9.3, z + .85]], .025, IRON, 6); workLamp(s, [-8, 9.32, z + .85], .28, { power: 40, reach: 9, q: .24 });
+}
+
 /** On the roof where one waits (its own frame, as in ends.ts): an enamel plate with the line's way drawn on it, and bands on the two front posts */
 export function shelter(s: Shape): void {
   s.at([-.86, 2.93, .15], -90, () => {

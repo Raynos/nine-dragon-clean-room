@@ -54,11 +54,11 @@ export function bougainvillea(g: Green, s: Shape | null, o: Grow & { size?: numb
 
 export interface Climb extends Grow {
   /** along the edge */ wide: number; /** how far its longest tress hangs under the edge */ drop: number; /** how far it stands out from the wall, .6 if left out */ out?: number; /** how high it stands over the edge, .35 if left out */ crown?: number;
-  /** 0 to 1: how much of it is in flower */ flowers?: number; /** 0 to 1: how much of its length is thin strands and not bush, .35 if left out */ loose?: number;
+  /** 0 to 1: how much of it is in flower */ flowers?: number; /** 0 to 1: how much of its length is thin strands and not bush, .35 if left out */ loose?: number; /** the green of its leaves against their picture, else one of the four by its seed */ own?: RGB;
 }
 /** The climber. The origin is the middle of the edge it hangs over; the wall under the edge is at z = 0. */
 export function climber(g: Green, o: Climb): void {
-  const r = dice(o.seed * 47 + 11), { wide, drop, near } = o, out = o.out ?? .6, crown = o.crown ?? .35, pink = o.flowers ?? 0, loose = o.loose ?? .35, L = near ? .1 : .135, n = Math.max(2, Math.round(wide / .5)), own = OWN[Math.floor(r() * 4)]!, shade = between(r, .85, 1.15), main: Kind = (['pothos', 'small', 'heart', 'ivy'] as const)[Math.floor(r() * 4)]!, side = main === 'ivy' ? 'small' : main;
+  const r = dice(o.seed * 47 + 11), { wide, drop, near } = o, out = o.out ?? .6, crown = o.crown ?? .35, pink = o.flowers ?? 0, loose = o.loose ?? .35, L = near ? .1 : .135, n = Math.max(2, Math.round(wide / .5)), picked = OWN[Math.floor(r() * 4)]!, own = o.own ?? picked, shade = between(r, .85, 1.15), main: Kind = (['pothos', 'small', 'heart', 'ivy'] as const)[Math.floor(r() * 4)]!, side = main === 'ivy' ? 'small' : main;
   const patch = (x: number, y: number): boolean => pink > 0 && Math.sin(x * 2.3 + o.seed) * .5 + Math.sin(y * 3.1 + x * 1.7 + o.seed * 2) * .3 + between(r, -.45, .45) > .85 - pink * 1.7;
   const one = (at: V3, N: V3, open: number, size: number, back: number): void => {
     if (back >= 1 && patch(at[0], at[1])) { flower(g, r, at, N, size * .56, near === 2 ? 1 : 0, shade, open, .6); return; }
