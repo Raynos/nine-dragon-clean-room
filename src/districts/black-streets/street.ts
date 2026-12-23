@@ -4,6 +4,7 @@ import type { Solid } from '../../core/place';
 import type { Green } from '../../look/green/green';
 import { line } from '../../look/green/washing';
 import { CLIMB, ROWS, climbSolids } from './climb';
+import { NEST, nestSolids } from './nest';
 import { patch } from './homes';
 import { rail } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
@@ -115,6 +116,8 @@ export function washing(c: Green, s: Shape): void {
   BAYS.forEach((n, i) => { if (i % 3 === 2) return; line(c, s, city(n, PIER, -0.6, 4.4), city(n + 1, -PIER, -0.9, 4.5), { seed: 30 + i, near: 1, smooth: 0.7 }); });
   // (over the trader's yard one line farther in and higher, over his head and his sign)
   line(c, s, city(10, PIER, -2.3, 3.8), city(11, -PIER, -2.1, 3.7), { seed: 41, near: 1, only: 'faded', sag: 0.08, pegs: 0.8, smooth: 0.5 });
+  // (and two streets higher, across the bay somebody lives in)
+  line(c, s, city(10, 2.1, -2, NEST + 2.75), city(10, 5.3, -1.7, NEST + 2.7), { seed: 44, near: 1, only: ['shirt', 'towel', 'vest'], smooth: 0.8 });
   const pole = (n: number, x: number, z: number): V3 => { const foot = city(n, x, z), top = up(foot, 3.7); s.tube([foot, top], 0.045, BEAM, 7); s.tube([up(foot, 3.45), up(city(n, x, z - 0.4), 3.45)], 0.02, BEAM, 5); return up(foot, 3.6); };
   // (none hangs on the first of these: a sheet there stood before the lens like a wall when he came by the stop, and now somebody cooks there)
   const d = pole(10, 1, 4.2), e = pole(10, 5.8, 4.2), f = pole(11, 1.5, 4.2);
@@ -138,5 +141,5 @@ export function solidsOf(): { ground: Solid[]; light: Yawed[] } {
   const wall = (a: V3, b: V3, high: number = HOLDS): Yawed => { const { mid, long, turn } = between(a, b); return yawed(up(mid, high / 2), turn, [long / 2 + 0.03, high / 2, 0.05]); };
   const rails = [...lines.flatMap((l) => l.slice(1).map((b, i) => wall(l[i]!, b))), ...SHUT.map(([a, b]) => wall(a, b, a[1] > FLOOR ? UPPER.high : 7.4)), ...(CLIMB ? climbSolids().walls : []), ...(ABOVE ? boarded(none) : []).flatMap((l) => l.slice(1).map((b, i) => wall(l[i]!, b, UPPER.high)))];
   const solid = (tone: 'wall' | 'floor') => ({ yaw, ...q }: Yawed): Solid => ({ ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) }, tone });
-  return { ground: [...fronts.map(solid('wall')), ...rails.map(solid('wall')), ...boards.map(solid('floor')), ...[...ends, ...behind, ...rows.map((r) => joint(r.up)), sill(0), sill(QUAY), ...(CLIMB ? [...ROWS.map(joint), ...climbSolids().floors] : [])].map(solid('floor'))], light: [...fronts, ...boards] };
+  return { ground: [...fronts.map(solid('wall')), ...nestSolids().map(solid('wall')), ...rails.map(solid('wall')), ...boards.map(solid('floor')), ...[...ends, ...behind, ...rows.map((r) => joint(r.up)), sill(0), sill(QUAY), ...(CLIMB ? [...ROWS.map(joint), ...climbSolids().floors] : [])].map(solid('floor'))], light: [...fronts, ...boards] };
 }

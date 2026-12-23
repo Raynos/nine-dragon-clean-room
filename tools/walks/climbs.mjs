@@ -1,5 +1,5 @@
 // The hidden climbs (`climb` on a district's card, src/zone/city/climb.ts) by keys: up from the street with his line, iron after iron, to the view and the prize at the end.
-export const save = 'after-mission-6', as = { level: 9, coins: 100 }, opens = ['west-market', 'kitchen-line', 'hum-street', 'drowned-market', 'red-door', 'the-well', 'riverside', 'coffin-row', 'foundry'];
+export const save = 'after-mission-6', as = { level: 9, coins: 100 }, opens = ['west-market', 'kitchen-line', 'hum-street', 'drowned-market', 'red-door', 'the-well', 'riverside', 'coffin-row', 'foundry', 'black-streets'];
 /** West Market's: where he begins, each iron with the floor it brings him to and the way he looks at it, the view and the chest (card.ts and finds.ts there) */
 const FROM = [-200.9, 250.2, 64.3], LODGING = { at: [-206.86, 62.67], floor: 259.6 }, SCALE = { at: [-205.28, 54.22], floor: 266.6 }, VIEW = [-206.63, 52.16], CHEST = [-208.88, 47], KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
 /** Kitchen Line's: up to the ledge by the gate, on to the roof kitchens, under the railway to the southern row */
@@ -13,6 +13,7 @@ const ONE = [
   { id: 'riverside', what: 'the end of the row', from: [-73.49, 64.1, -67.67], iron: [-72.66, -70.93], floor: 77, view: [-72.32, -77.40], chest: [-76.4, -76.4] },
   { id: 'coffin-row', what: "the last rack's roof", from: [-89.9, 158.15, -70], iron: [-91.48, -74.27], floor: 166.37, view: [-90.75, -76.55], chest: [-91.95, -76.7] },
   { id: 'foundry', what: 'the tin roof', from: [-52.4, 65.1, 134.6], iron: [-51.48, 130.85], floor: 73.6, view: [-53.4, 129.1], chest: [-49.6, 125.9] },
+  { id: 'black-streets', what: 'to the nest', from: [-56.07, 18.1, 129.07], iron: [-53.8, 129.41], floor: 32, view: [-53.21, 131.26], chest: [-50.6, 129.9], /** and down again by a leap: to the gap, over the edge, and the floor there */ down: [[-51.9, 129.7], [-55.6, 129.15], 18] },
 ];
 const looks = (w, x, z) => w.p.evaluate(([x, z]) => { const { hero, cam } = window.one.game; cam.yaw = Math.atan2(x - hero.pos.x, z - hero.pos.z) + Math.PI; }, [x, z]);
 /** by keys to a place on the floor he stands on */
@@ -43,12 +44,13 @@ export default [
     v = await goes(w, LINE.chest, 0.9); w.check('there is something to open', /Open/.test(v.use ?? ''), w.text(v)); await w.key('KeyE'); await w.wait(1500); v = await w.is(); w.check('and it is open now', !/Open/.test(v.use ?? ''), w.text(v));
     v = await goes(w, LINE.view, 0.7, 12); w.check('something is to be seen from here', !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(7000); v = await w.is(); w.check('and he stands there again after it', v.st === 'move' && Math.abs(v.y - 269.45) < 0.8, w.text(v)); }
   }],
-  ...ONE.map(({ id, what, from, iron, floor, view, chest, gang }) => [id, gang ? 170 : 100, async (w) => {
+  ...ONE.map(({ id, what, from, iron, floor, view, chest, gang, down }) => [id, gang ? 170 : 100, async (w) => {
     await w.arrives(`${id}/stop`); if (gang && !(await w.gang(gang, from, Math.atan2(iron[0] - from[0], iron[1] - from[2]), { pays: false }))) return; await w.put(from, Math.atan2(iron[0] - from[0], iron[1] - from[2]), 4000);
     // (the ring's patrol comes by under the Drowned Market's roof: whoever comes is beaten first, and then he goes back to where the cloth hangs)
     for (let i = 0; i < 4 && (await w.e.see())?.men.length; i++) { const r = await w.e.fight(90); w.say('   a fight first', JSON.stringify({ won: r.won, down: r.down, secs: r.secs, low: r.low })); if (r.down) return void w.check('he wins the fight at its foot', false, w.text(await w.is())); }
     await goes(w, [from[0], from[2]], 0.6, 12); const was = await w.is(); if (!(await line(w, `on to ${what}`, { at: iron, floor }))) return;
     let v = await goes(w, view, 0.6); if (!v.use) { const t = Date.now(); w.say('   nothing offered yet. The page says:', (await w.words(500)).slice(-260)); v = await w.until((q) => q.use, 14); w.say(`   then, after ${((Date.now() - t) / 1000).toFixed(1)} s:`, w.text(v)); } w.check('something is to be seen from here', !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(7000); v = await w.is(); w.check('and he stands there again after it', v.st === 'move' && Math.abs(v.y - floor) < 0.8, w.text(v)); }
     v = await goes(w, chest, 0.9); w.check('there is something to open', /Open/.test(v.use ?? ''), w.text(v)); await w.key('KeyE'); await w.wait(1500); v = await w.is(); w.check('and it is open now', !/Open/.test(v.use ?? ''), w.text(v)); w.check('it cost him nothing', v.hp >= was.hp, `${was.hp} to ${v.hp}`);
+    if (down) { const [gap, over, low] = down; await goes(w, gap, 0.4); await goes(w, over, 0.5, 3); await w.wait(1800); v = await w.is(); w.check('and a leap brings him down again', Math.abs(v.y - low) < 0.6 && v.hp > 0, w.text(v)); }
   }]),
 ];

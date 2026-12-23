@@ -5,6 +5,7 @@ import gorge from '../../src/districts/black-streets/gorge.json';
 import { DOORS, Lights, MOST } from '../../src/districts/black-streets/lamps';
 import { ACROSS } from '../../src/districts/black-streets/gorge';
 import { DOWN, THEIRS } from '../../src/districts/black-streets/left';
+import { HERE } from '../../src/districts/black-streets/nest';
 import { CARRY, people } from '../../src/districts/black-streets/people';
 import { shapes } from '../../src/districts/black-streets/shapes';
 import { floors } from '../../src/districts/black-streets/floors';
@@ -23,7 +24,7 @@ test('forty doors, numbered downstream, none in another one\'s way', () => {
 test('what the city hides is what is drawn, all is in its box, and it costs no more than it may', () => {
   expect(card.covers![0]).toEqual(GORGE); expect(card.covers!.length).toBeLessThan(20); const made = shapes({ phone: false }), all = Object.values(made.look!.shapes); for (const s of all) expect(s.triangles).toBeGreaterThan(100);
   expect(all.reduce((n, s) => n + s.triangles, 0)).toBeLessThan(900_000); expect(gorge.rows).toContain(FLOOR); expect(CEILING + 0.6).toBe(gorge.rows[gorge.rows.indexOf(FLOOR) + 1]);
-  expect(made.lamps, 'nothing hangs').toEqual([]); for (const m of Object.values(card.spots)) for (const k of ['x', 'y', 'z'] as const) { expect(m.at[k]).toBeGreaterThan(BOX.min[k]); expect(m.at[k]).toBeLessThan(BOX.max[k]); }
+  expect(made.lamps, 'nothing hangs').toEqual([]); for (const [id, m] of Object.entries(card.spots)) for (const k of ['x', 'y', 'z'] as const) { const box = /* (the hidden climb ends over it) */ id.startsWith('nest') ? HERE : BOX; expect(m.at[k], id).toBeGreaterThan(box.min[k]); expect(m.at[k], id).toBeLessThan(box.max[k]); }
 });
 test('a lamp in a hand is told every picture, one put down once and back in the wide light, a lit window stays', () => {
   const l = new Lights(), hands = { carry: vi.fn(), putDown: vi.fn(), level: vi.fn() }; expect(l.lamps).toHaveLength(MOST + DOORS); const [a, b] = l.lanterns;

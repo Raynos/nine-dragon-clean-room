@@ -24,10 +24,12 @@ const upper = (id: string, n: number, x: number, z: number): DenFoe => ({ ...man
 const CHIEF = { ...OWN.torch!, elite: true, name: 'Head door breaker', hp: OWN.torch!.hp * 4, dmg: 1.6 }, LOOKOUT = { ...OWN.hookman!, elite: true, name: 'Lookout', hp: OWN.hookman!.hp * 3.4, dmg: 1.7 };
 const by = (id: string) => people.stands.find((p) => p.id === id)!.at;
 export const finds: Finds = {
-  views: [{ id: 'deck', name: 'Over the black river', on: spots.view!, from: spots.view!.facing - 1, to: spots.view!.facing + 1, shows: 60, down: 0.15 }],
+  views: [{ id: 'deck', name: 'Over the black river', on: spots.view!, from: spots.view!.facing - 1, to: spots.view!.facing + 1, shows: 60, down: 0.15 },
+    // from the nest over the deck, at the end of the hidden climb
+    { id: 'nest', name: 'Over the dark bank', on: spots.nest!, from: spots.nest!.facing - 1, to: spots.nest!.facing + 1, shows: 60, down: 0.3 }],
   hidden: [
     // behind the bed, at the far end, and among the thieves' own things
-    { id: 'bed', look: 'satchel', on: spots['find 1']!, holds: { pockets: 7 } }, { id: 'last-door', look: 'cane-case', on: spots['find 2']!, holds: { pockets: 9 } }, { id: 'kitchen', look: 'iron-chest', on: spots['find 3']!, holds: { base: 'plate-coat', grade: 3 } },
+    { id: 'bed', look: 'satchel', on: spots['find 1']!, holds: { pockets: 7 } }, { id: 'last-door', look: 'cane-case', on: spots['find 2']!, holds: { pockets: 9 } }, { id: 'kitchen', look: 'iron-chest', on: spots['find 3']!, holds: { base: 'plate-coat', grade: 3 } }, { id: 'nest', look: 'red-chest', on: spots['nest-chest']!, holds: { pockets: 13 } },
     // in the street above: among what was carried out, at the far end past the lookouts, and behind the breakers
     ...(!ABOVE ? [] : [{ id: 'carried-out', look: 'bundle', on: spots['find 4']!, holds: { pockets: 7 } }, { id: 'past-the-light', look: 'satchel', on: spots['find 5']!, holds: { pockets: 8 } }, { id: 'broken-out', look: 'cane-case', on: spots['find 6']!, holds: { pockets: 10 } }] as const),
   ],
