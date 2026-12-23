@@ -17,6 +17,7 @@ import { hung } from './hung';
 import { pool } from './pool';
 import { home, homes, ring } from './ring';
 import { AT, TURN, round } from './where';
+import { zone } from './zone';
 
 type Row = readonly (number | readonly number[])[];
 const RAD = Math.PI / 180;
@@ -89,5 +90,5 @@ export async function load({ phone }: Asked): Promise<Looks> {
   let left: Left = { tables: [], loads: [] }; const all = new THREE.Group(), sets: Set4[] = []; all.rotation.y = TURN * RAD;
   for (const part of [(s: Set4): void => { left = furnish(s); }, ...PARTS]) { const s = new Set4(); s.shape.at([0, 0, 0], TURN, () => part(s)); sets.push(s); await pause(); }
   all.add(...await loose(left), pool(46.5, 0.02, sets.flatMap((s) => s.shape.lamps), AT, phone));
-  return { at: AT, look: { shapes: Object.fromEntries(sets.map((s, i) => [`part ${i}`, s.shape])) }, things: [all], lamps: [...sets.flatMap((s) => s.shape.lamps), cards()], solids: sets.flatMap((s) => s.light.map((b) => ({ ...b, x: b.z, z: -b.x, yaw: (b.yaw ?? 0) + TURN * RAD }))), ground: { solids: sets.flatMap((s) => s.solids.map(turned)) } };
+  return { at: AT, look: { shapes: Object.fromEntries(sets.map((s, i) => [`part ${i}`, s.shape])) }, things: [all], lamps: [...sets.flatMap((s) => s.shape.lamps), cards()], solids: sets.flatMap((s) => s.light.map((b) => ({ ...b, x: b.z, z: -b.x, yaw: (b.yaw ?? 0) + TURN * RAD }))), ground: { solids: sets.flatMap((s) => s.solids.map(turned)) }, zone };
 }

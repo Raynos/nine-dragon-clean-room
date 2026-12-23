@@ -2,6 +2,7 @@
 // of each list is left out. Data only; an id never changes once it is out. Nobody within 10.6 m of the hall's middle: that is Madam Rain's.
 import type { Vec } from '../../core/hook';
 import type { Does, Goes, People, Stands } from '../../zone/people';
+import { card } from './card';
 import { HOMES, RING, facing, isOpen, round, toCity } from './where';
 
 /** hall degrees and metres from the middle; `by`: m aside, to the right of whoever looks out from the middle */
@@ -31,6 +32,8 @@ const afloat = (id: string, deg: number, by: number, does: Does): Stands => stan
 export const people: People = {
   stands: [
     ...shops.slice(0, 5).flatMap((s) => [seller(s), buyer(s)]),
+    // whom one speaks to: the trader and the cook in their two blind yards, each at the card's own spot behind a counter, and who gives work
+    { id: 'trader-keeper', ...card.spots['shop-keeper']!, does: 'sell', role: 'vendor', dry: true }, { id: 'noodles-keeper', ...card.spots['noodles-keeper']!, does: 'pot', role: 'vendor', dry: true }, stand('gives-work', on(RING.y, 84.4, 28.9, -1.5), 84.4, IN, 'tells', 'watcher'),
     // the net menders under their nets, and two who look down at the water
     stand('mends-1', on(RING.y, 34, 28.6), 34, 100, 'fold', 'sitter'), stand('mends-2', on(RING.y, 37, 28.7), 37, -90, 'tells', 'sitter'),
     stand('looks-1', on(RING.y, -24, 25.15), -24, IN, 'rail', 'watcher'), stand('looks-2', on(RING.y, 100, 25.15), 100, IN, 'rail', 'watcher'),
