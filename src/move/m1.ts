@@ -17,7 +17,8 @@ type Move = Playing & { use?(): Use | null; /** where he has to go: the screen s
 /** From his seat: a jump, another in the air, the edge, and up. Done when he stands on the roof; the hatch is shut then, and holds him */
 export const hatch: Beat = ({ game, fresh }): Move => {
   const { hero } = game, deck = game.deck!; let stood = 0;
-  if (fresh) { deck.ride.lidKept = false; game.put('seat'); }
+  // (also after the talk: there the lens may have been turned to the side, with a passenger before it, and the first picture he plays in did not show the hatch)
+  if (fresh) deck.ride.lidKept = false; game.put('seat');
   return {
     hands: 'walk', /** the hatch itself. The screen draws a mark 0.6 m over its point (mmo/hud/over.ts): any higher than this and it stood on the ceiling, metres before the hatch */ to: { x: HATCH.x, y: CABLE_CAR.roof - 0.9, z: HATCH.z },
     tick(dt) { stood = hero.grounded && deck.on(hero.pos) ? stood + dt : 0; if (stood < 0.2) return 'on'; deck.ride.lidKept = true; return 'done'; },

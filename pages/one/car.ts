@@ -8,6 +8,7 @@ import { farCar, twoCars } from '../../src/move/gap';
 import { farCar as farCarView } from '../../src/rides/cable-far';
 import { cableFeel } from '../../src/rides/cable-feel';
 import { hatchLight } from '../../src/rides/hatch-light';
+import { cabinClear } from '../../src/one/cabin';
 import type { BuildPlace, PlaceParts } from './types';
 
 const { hx, hz, roof } = CABLE_CAR;
@@ -22,7 +23,7 @@ export const car: BuildPlace = (drift): PlaceParts => {
   his.add(...look.lamps(), falls.group); his.lights.visible = true;
   return {
     things: [his, far.group, gorge.group], wet: roof, lights: { place: 'car', gorge, roof: look.air },
-    draw(dt, k, game) { /* (once he is out the lid is shut) */ falls.draw(dt, game.hero.pos.y < roof - 0.3 ? 1 : 0); hangers?.forEach((h, i) => { h.visible = (i ? 1 : -1) * game.camera.position.z < hz - 1.2; }); gorge.update(dt, drift); far.update(game.rides.get('far'), twoCars(game), k); }, sways: (dt) => feel(dt, drift),
+    draw(dt, k, game) { /* (once he is out the lid is shut; and in the talk it is faint, for whoever stands in it turned blue) */ falls.draw(dt, game.hero.pos.y > roof - 0.3 ? 0 : cabinClear(game) ? 1 : 0.2); hangers?.forEach((h, i) => { h.visible = (i ? 1 : -1) * game.camera.position.z < hz - 1.2; }); gorge.update(dt, drift); far.update(game.rides.get('far'), twoCars(game), k); }, sways: (dt) => feel(dt, drift),
     ground: { solids: [], anchors: [], rides: [line('roof', 0, [0], openingCar()), farCar()] },
     solids: [{ x: 0, y: roof - 0.15, z: 0, hx, hy: 0.15, hz }, { x: 0, y: -0.15, z: 0, hx, hy: 0.15, hz }, { x: hx - t, y: roof / 2, z: 0, hx: t, hy: roof / 2, hz }, { x: t - hx, y: roof / 2, z: 0, hx: t, hy: roof / 2, hz }],
     lamps: [-1.2, 1.2].flatMap((x) => [-5.6, -1.9, 1.9, 5.6].map((z) => ({ at: [x, 2.05, z] as [number, number, number], colour: [1, 0.8, 0.56] as [number, number, number], power: 9, reach: 8, kind: 'lamp' as const }))),

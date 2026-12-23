@@ -7,7 +7,7 @@ import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game } from '../../pages/one/types';
 import { clamp } from '../core/rng';
 import { CREW, HO, SERGEANT } from '../foes/clips/crew';
-import { passengers } from './crowds';
+import { inWay, passengers } from './crowds';
 import { CABLE_CAR } from '../move/cars';
 import { TALKS } from '../talk/book';
 import { isLine } from '../talk/data';
@@ -57,12 +57,21 @@ export class Cabin implements Extra {
   }
   /** from him to the next of the passengers (m), for what is said round him */
   nearest(): number | null { return this.people.nearest(); }
-  draw(dt: number): void { this.people.draw(dt); for (const s of this.all) s.draw(dt); }
+  /** the talk is over, and they have made room */
+  get clear(): boolean { return this.open; } private readonly out = new Set<Standing>();
+  draw(dt: number): void {
+    this.people.draw(dt); const { camera, hero } = this.game;
+    // (nobody fills the picture when he turns round among them)
+    if (this.open) for (const s of this.all) { const was = this.out.has(s), is = inWay(camera.position, hero.pos, s.pos, was); if (is !== was) { s.hide(is); if (is) this.out.add(s); else this.out.delete(s); } }
+    for (const s of this.all) s.draw(dt);
+  }
   stop(): void { this.people.stop(); for (const s of this.all) s.stop(); cabins.delete(this.game); this.game.extras.delete(this); }
 }
 const cabins = new WeakMap<Game, Cabin>();
 /** Ho, the sergeant, the guards and the passengers of this car, for the film before the talk: the same people, and they stay */
 export const cabinOf = (game: Game): Promise<Cabin> => Cabin.of(game);
+/** have they made room for him? Until then nothing points to the hatch */
+export const cabinClear = (game: Game): boolean => cabins.get(game)?.clear ?? false;
 
 /** the talk's first picture, in which the film before it ends (src/film/opening.ts): Ho from close by, his mouth and the hand with the bucket */
 export const FIRST = { eye: { x: 0.62, y: 1.6, z: 3.05 }, at: { x: 0, y: 1.32, z: 1.9 }, fov: 44 } as const;

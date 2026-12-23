@@ -14,7 +14,7 @@ const TOP = HATCH.half - 0.02, FOOT = 0.92, HIGH = CABLE_CAR.roof - 0.3, DROPS =
 export interface HatchLight { readonly group: THREE.Group; /** `on`: 0 to 1, how much of it there is */ draw(dt: number, on: number): void }
 
 export function hatchLight(): HatchLight {
-  const group = new THREE.Group(), on = uniform(1), time = uniform(0), colour = uniform(new THREE.Color(0.42, 0.6, 1)); group.name = 'hatch light'; group.position.set(HATCH.x, 0, HATCH.z);
+  const group = new THREE.Group(), on = uniform(0.2), time = uniform(0), colour = uniform(new THREE.Color(0.42, 0.6, 1)); group.name = 'hatch light'; group.position.set(HATCH.x, 0, HATCH.z);
   const air = (o: Partial<THREE.MeshBasicNodeMaterial>): THREE.MeshBasicNodeMaterial => Object.assign(new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }), o);
   // the light in the haze of the cabin: along the ray through the box, as much as there is of it
   const box = new THREE.BoxGeometry(2 * FOOT, HIGH, 2 * FOOT); box.translate(0, HIGH / 2, 0); const middle = vec3(HATCH.x, 0, HATCH.z);
@@ -32,7 +32,7 @@ export function hatchLight(): HatchLight {
   const floor = new THREE.Mesh(patch, air({ colorNode: colour.mul(edge.mul(0.7).mul(on)) } as never)); floor.position.y = 0.022; floor.renderOrder = 5;
   // drops off the rim: each falls, and waits its own time for the next
   const r = new Rng('hatch'), pos: number[] = [], own: number[] = [], idx: number[] = [];
-  for (let i = 0; i < DROPS; i++) { const along = r.range(-TOP, TOP), side = i % 4, x = side < 2 ? along : side === 2 ? TOP - 0.03 : 0.03 - TOP, z = side < 2 ? (side ? TOP - 0.03 : 0.03 - TOP) : along, k = r.next(), slow = r.range(0.75, 1.5), n = pos.length / 3; for (const [w, h] of [[-0.006, 0], [0.006, 0], [0.006, 0.16], [-0.006, 0.16]] as const) { pos.push(x + w, h, z + w); own.push(k, slow); } idx.push(n, n + 1, n + 2, n, n + 2, n + 3); }
+  for (let i = 0; i < DROPS; i++) { const along = r.range(-TOP, TOP), side = i % 4, x = side < 2 ? along : side === 2 ? TOP - 0.03 : 0.03 - TOP, z = side < 2 ? (side ? TOP - 0.03 : 0.03 - TOP) : along, k = r.next(), slow = r.range(0.75, 1.5), n = pos.length / 3; for (const [w, h] of [[-0.003, 0], [0.003, 0], [0.003, 0.12], [-0.003, 0.12]] as const) { pos.push(x + w, h, z + w); own.push(k, slow); } idx.push(n, n + 1, n + 2, n, n + 2, n + 3); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('drop', new THREE.Float32BufferAttribute(own, 2)); g.setIndex(idx);
   const drop: N = attribute('drop', 'vec2'), gone: N = fract(time.div(drop.y).add(drop.x)).mul(drop.y), falls: N = gone.mul(gone).mul(4.9), y: N = float(HIGH).sub(falls), there: N = smoothstep(0, 0.06, y);
   const drops = new THREE.Mesh(g, air({ side: THREE.DoubleSide, colorNode: vec3(0.55, 0.7, 1).mul(on).mul(1.8).mul(there) } as never)); (drops.material as any).positionNode = (positionLocal as N).add(vec3(0, max(y, 0), 0)); drops.renderOrder = 7; drops.frustumCulled = false;

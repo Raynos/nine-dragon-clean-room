@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three/webgpu';
 // (what they are cut from needs workers; who stands where does not)
-vi.mock('../../src/crowd/view', () => ({ CrowdView: class { group = new THREE.Group(); async make(): Promise<void> {} drew: unknown[] = []; draw(_a: number, _b: number, _c: unknown, who: Iterable<unknown>): void { this.drew = [...who]; } } }));
-const { marketCrowd, passengers } = await import('../../src/one/crowds');
+const views: unknown[] = vi.hoisted(() => []);
+vi.mock('../../src/crowd/view', () => ({ CrowdView: class { group = new THREE.Group(); constructor() { views.push(this); } async make(): Promise<void> {} drew: unknown[] = []; draw(_a: number, _b: number, _c: unknown, who: Iterable<unknown>): void { this.drew = [...who]; } } }));
+const { inWay, marketCrowd, passengers } = await import('../../src/one/crowds');
 
 const stage = () => ({ scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), hero: { pos: { x: 0, y: 0.05, z: 3.4 } } }), T = 1 / 60;
 describe('the passengers', () => {
@@ -17,6 +18,20 @@ describe('the passengers', () => {
   it('are not before the lens: not behind his seat, and not where the talk is filmed from', async () => {
     const p = await passengers(stage()), out = (): void => { for (const a of p.people) { if (a.pos.z > 4.5) expect(Math.abs(a.pos.x)).toBeGreaterThan(1.6); for (const [x, z] of [[0.72, 4.15], [0.8, 3.05], [0.62, 2]]) expect(Math.hypot(a.pos.x - x, a.pos.z - z)).toBeGreaterThan(0.7); } };
     out(); p.back(true); out();
+  });
+});
+describe('whoever stands before the lens', () => {
+  const him = { x: 0, y: 0.05, z: -3 }, ON = { x: 0, y: 0, z: 0 };
+  it('is left out between it and him, and close by it, and nobody else is', () => {
+    const eye = { x: 1.4, y: 1.8, z: -3 }; expect(inWay(eye, him, { ...ON, x: 0.7, z: -3.1 })).toBe(true); expect(inWay(eye, him, { ...ON, x: 1.6, z: -3.7 })).toBe(true);
+    expect(inWay(eye, him, { ...ON, x: -0.9, z: -3 })).toBe(false); expect(inWay(eye, him, { ...ON, x: 1.6, z: -4.6 })).toBe(false);
+    // (at the edge he does not flicker: once out he stays out a little longer)
+    const edge = { ...ON, x: 0.7, z: -3.6 }; expect(inWay(eye, him, edge)).toBe(false); expect(inWay(eye, him, edge, true)).toBe(true);
+  });
+  it('is nobody on the way from the seat to the hatch, and in the talk they are all there', async () => {
+    const g = stage(), p = await passengers(g), drew = (): number => { p.draw(T); return (views.at(-1) as { drew: unknown[] }).drew.length; }; g.camera.position.set(0.2, 1.9, -2.6); expect(drew()).toBe(p.people.length);
+    p.back(true); for (let z = 3.4; z > -4.4; z -= 0.4) { g.hero.pos.z = z; g.camera.position.set(0, 1.9, z + 2.8); expect(drew(), `at ${z.toFixed(1)}`).toBeGreaterThan(p.people.length - 3); }
+    g.hero.pos.z = -3; g.camera.position.set(1.45, 1.8, -2.6); expect(drew()).toBeLessThan(p.people.length);
   });
 });
 describe('the forty', () => {

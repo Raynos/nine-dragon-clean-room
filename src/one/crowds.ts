@@ -39,6 +39,12 @@ class One implements Live {
 /** the shortest way round to that facing */
 const turn = (from: number, to: number, by: number): number => { const d = Math.atan2(Math.sin(to - from), Math.cos(to - from)); return from + Math.sign(d) * Math.min(Math.abs(d), by); };
 const nearestOf = (all: readonly Live[], him: Vec): number | null => { let d = Infinity; for (const a of all) d = Math.min(d, Math.hypot(a.pos.x - him.x, a.pos.y - him.y, a.pos.z - him.z)); return Number.isFinite(d) ? d : null; };
+/** Does he stand before the lens: between it and Tao, or so close to it that he fills the picture? In a cabin 4 m wide the lens is among them as soon as Tao turns round. `is`: he
+ *  is out already (a little further, so that nobody flickers at the edge). The same rule as on the stair of mission 3 (m3/folk.ts) */
+export function inWay(eye: Vec, him: Vec, p: Vec, is = false): boolean {
+  const more = is ? 0.25 : 0, dx = him.x - eye.x, dz = him.z - eye.z, k = Math.min(0.85, Math.max(0, ((p.x - eye.x) * dx + (p.z - eye.z) * dz) / (dx * dx + dz * dz || 1)));
+  return Math.abs(p.y + 1 - eye.y - (him.y + 1.1 - eye.y) * k) < 1.4 && Math.hypot(p.x - eye.x - dx * k, p.z - eye.z - dz * k) < (k < 0.25 ? 0.85 : 0.5) + more;
+}
 /** no light of an open street in here: only what the scene's own lamps give */
 const ownLight = (sky: number): void => { SHOPS.much.value = 0; SKY.much.value = sky; };
 
@@ -57,6 +63,8 @@ export async function passengers(game: Stage): Promise<Passengers> {
   const people = CAR.map((s, i) => new One(`car/${i}`, 610 + i * 13, { ...s, face: s.seat ? (s.from[0] > 0 ? -Math.PI / 2 : Math.PI / 2) : Math.atan2(SEAT.x - s.from[0], SEAT.z - s.from[1]) + (hash2(i, 5) - 0.5) }));
   await view.make();
   let gone = -1, clock = 0, seen: Vec | null = null;
+  // (in the talk the lens has places of its own, where nobody is in its way)
+  const out = new Set<One>(), shown = (): One[] => (gone < 0 ? people : people.filter((p) => { const hit = inWay(game.camera.position, game.hero.pos, p.pos, out.has(p)); if (hit) out.add(p); else out.delete(p); return !hit; }));
   const step = (dt: number): void => {
     clock += dt; if (gone >= 0) gone += dt;
     // (once he is out on the roof they are at the windows, and see who goes past)
@@ -73,7 +81,7 @@ export async function passengers(game: Stage): Promise<Passengers> {
   step(0);
   return {
     people, tick: step, watch(at) { seen = at; }, back(now = false) { if (gone < 0) gone = now ? 9 : 0; if (now) step(1); }, nearest: () => nearestOf(people, game.hero.pos),
-    draw(dt) { mirrored.value = -1e6; ownLight(0.25); view.draw(dt, clock, game.camera.position, people, null); }, stop() { view.stop(); },
+    draw(dt) { mirrored.value = -1e6; ownLight(0.25); view.draw(dt, clock, game.camera.position, shown(), null); }, stop() { view.stop(); },
   };
 }
 
