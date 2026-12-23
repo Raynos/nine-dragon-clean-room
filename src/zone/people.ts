@@ -9,6 +9,7 @@ import type { Live } from '../crowd/view';
 import type { Job } from '../town/jobs';
 import type { StreetVoiceId } from '../town/lines';
 import type { Resident, Role, Spot, TownPlan, Walk } from '../town/plan';
+import type { Box } from './city/district';
 
 /** With their hands: a pose (src/crowd/poses.ts), or a job (src/town/jobs.ts) */
 export type Does = Pose | Job;
@@ -24,7 +25,8 @@ export interface Stop { /** the number of the point where they stop */ at: numbe
 export interface Goes extends Somebody { /** there and back; or round, if `round` */ along: readonly Vec[]; round?: boolean; pace?: number; carries?: Does; stops?: readonly Stop[] }
 export interface People {
   stands: readonly Stands[]; rounds: readonly Goes[];
-  /** how much of the evening sky lights people while he is in this district's box, 0 to 1; left out: 1, as under the open sky. For halls and drains */ sky?: number;
+  /** how much of the evening sky lights people while he is in this district's box, 0 to 1; left out: 1, as under the open sky. For halls and drains. Or a list of
+   *  boxes with their own value, where only a part of the district lies under a roof: the first he is in counts, and outside them it is 1 */ sky?: number | readonly { box: Box; sky: number }[];
   /** everybody here wears dark, worn work clothes: one in ten has a warm coat, and nobody a pale one */ work?: true;
 }
 
@@ -65,6 +67,15 @@ export function planOf(people: People, place: string, o: { rain?: boolean } = {}
   return { plan: { lion: null, sounds: [], district: place, stalls: [], residents, heart: null } as unknown as TownPlan, own };
 }
 function walk(pts: readonly Vec[]): Walk { const out = new Float32Array(pts.length * 4); let s = 0; pts.forEach((p, i) => { const q = pts[i - 1]; if (q) s += Math.hypot(p.x - q.x, p.z - q.z); out.set([p.x, p.y, p.z, s], i * 4); }); return { pts: out, length: s }; }
+
+/** People a district moves by itself, because the crowd can't: couples who dance. They are drawn with the city's crowd, out of the same bodies and by the same rules
+ *  (few bodies near him, figures further off). `on`: the district whose look has to stand first; `box`: where they are, all of them: as long as he is further from
+ *  it than `wakes` (m; 20 without it) nobody asks `now`, so they cost nothing. `now`: once a tick, who is there; the same objects each time, moved */
+export interface Guests { on: string; box: Box; wakes?: number; now(dt: number): readonly Live[] }
+const guests = new WeakMap<object, Set<Guests>>();
+export const guestsIn = (scene: object): Iterable<Guests> => guests.get(scene) ?? [];
+/** they are there from now on; what it gives back sends them away again (a district's `begin` and `stop`) */
+export function brings(scene: object, g: Guests): () => void { const all = guests.get(scene) ?? new Set(); guests.set(scene, all.add(g)); return () => { all.delete(g); }; }
 
 /** where each lamp hangs that somebody drawn carries (the city's metres), by their id; `HAND`: m aside and up from their feet */
 const lamps = new WeakMap<object, Map<string, Vec>>(), HAND = { aside: 0.24, up: 0.78 } as const;

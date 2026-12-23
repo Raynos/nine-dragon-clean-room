@@ -11,13 +11,15 @@ import { Crowd, type Ball } from '../../town/crowd';
 import type { Part, Zone } from '../open';
 import { away, CARDS, NEAR, type Card } from '../city/district';
 import { stands } from '../city/now';
-import { LampsHeld, planOf, sharedOf, type Own, type People } from '../people';
+import { guestsIn, LampsHeld, planOf, sharedOf, type Own, type People } from '../people';
 
 /** a fighter is run from as if he were so wide (m); who comes or goes by the hour does it so far off (m), or where he does not look; feet are set on the steps up to here (m) */
 const WIDE = 1.2, FAR = 32, STEPS = 28, LIGHT = [0.02, 0.022, 0.026] as const, /** the evening sky over a square on whoever turns their back on the lamps: a street at night has 0.4 of it (one/m3/folk.ts) */ OPEN_SKY = 1, /** s: the sky's light on them changes in about so long when he goes under a roof */ DIMS = 0.6;
 const files = import.meta.glob<People>('../../districts/*/people.ts', { import: 'people' }) as Readonly<Record<string, (() => Promise<People>) | undefined>>;
 type Somebody = Live & { i: number; walk: unknown; scared: number };
 
+/** a district's own people (Guests) are asleep while he is further from them than this (m) */
+const GUESTS = 20;
 /** the highest that anybody steps up at once (m): a stair and a kerb, but no stool, bench or table. The feeler looks ahead over those, and took a table's top for the floor */
 const RISE = 0.4;
 /** how wide a way they give him while he has a door or the like across his back (m, from his middle): it stands out 0.4 m on either side */
@@ -42,7 +44,7 @@ export default {
     if (!o.ground.people && !coming.length) return;
     const own = new Map<string, Own & { /** the district whose look has to stand first */ on?: string; wears?: Dye }>(), roofs: { box: Card['box']; sky: number }[] = [], crowd = new Crowd(), here = new Map<string, boolean>(), danger: Ball[] = [], none: Ball[] = []; let list: Live[] = [];
     const live = async (p: People, id: string, card?: Card): Promise<void> => {
-      const dye = p.work ? (await import('../../crowd/wardrobe')).workDye : null, made = planOf(p, id, { rain: true }), seeds = new Map(made.plan.residents.map((r) => [r.id, r.seed])); if (card && p.sky !== undefined) roofs.push({ box: card.box, sky: p.sky });
+      const dye = p.work ? (await import('../../crowd/wardrobe')).workDye : null, made = planOf(p, id, { rain: true }), seeds = new Map(made.plan.residents.map((r) => [r.id, r.seed])); if (card && p.sky !== undefined) roofs.push(...(typeof p.sky === 'number' ? [{ box: card.box, sky: p.sky }] : p.sky));
       for (const [k, h] of made.own) own.set(k, { ...h, on: card?.id, ...(dye && { wears: dye(seeds.get(k)!) }) }); crowd.add(made.plan);
     };
     if (o.ground.people) await live(o.ground.people, o.place);
@@ -65,6 +67,7 @@ export default {
           if (a.walk && a.far < STEPS) { const hit = o.fight.place.phys.below(a.pos.x, a.pos.y + 0.8, a.pos.z, 1.5); if (hit && 0.8 - hit.t <= RISE) a.pos.y += 0.8 - hit.t; }
           if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a);
         }
+        for (const g of guestsIn(game.scene)) if (stands(g.on) && away(hero.pos, g.box) < (g.wakes ?? GUESTS)) next.push(...g.now(dt));
         list = next; held.told();
       },
       draw(dt) { view.draw(dt); }, end() { list = []; held.told(); view.end(); },

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { Crowd } from '../../src/town/crowd';
-import { LampsHeld, lampsOf, planOf, shares, type People } from '../../src/zone/people';
+import { brings, LampsHeld, lampsOf, planOf, shares, type People } from '../../src/zone/people';
 import { workDye } from '../../src/crowd/wardrobe';
 import { SPOTS } from '../../src/zone/city/district';
 import { cityIs } from '../../src/zone/city/now';
@@ -42,6 +42,17 @@ test('a district\'s people come only once all of its look stands there', async (
   try {
     const run = await part.begin(o), ticks = async (): Promise<void> => { for (let i = 0; i < 90; i++) { run!.tick!(1 / 30); if (i < 9) await new Promise((r) => setTimeout(r, 40)); } };
     await ticks(); expect(more()).toEqual([]); there = true; await ticks(); const ids = more().map((a) => a.who.id); expect(ids.length).toBeGreaterThan(5); expect(ids.every((id) => id.startsWith('west-market/'))).toBe(true);
+  } finally { cityIs(null); }
+});
+
+test('a district brings people of its own: once its look stands, while he is near them, and until they are sent away', async () => {
+  const scene = {}, pos = { x: 500, y: 0, z: 500 }; let more: () => readonly Live[] = () => [], there = false, asked = 0; shares(scene, { joins(m) { more = m; } });
+  const o = { place: 'city', ground: { id: 'city' }, game: { scene, marks: SPOTS, hero: { pos, vel: { x: 0, y: 0, z: 0 } } }, clock: { between: () => true }, fight: { foes: [], seesAt: () => true, place: { phys: { cast: () => null, below: () => null } } } } as unknown as Zone, pair = [{ who: { id: 'hall/he' } }, { who: { id: 'hall/she' } }] as unknown as Live[];
+  const go = brings(scene, { on: 'hall', box: { min: { x: 495, y: 0, z: 495 }, max: { x: 505, y: 5, z: 505 } }, now: () => { asked++; return pair; } }); cityIs({} as never, null, null, (id) => there && id === 'hall');
+  try {
+    const run = await part.begin(o), tick = (): readonly string[] => { run!.tick!(1 / 30); return more().map((a) => a.who.id); };
+    expect(tick(), 'its look is not in').toEqual([]); there = true; expect(tick()).toEqual(['hall/he', 'hall/she']); expect(tick(), 'not twice').toHaveLength(2);
+    pos.y = 30; const before = asked; expect(tick(), 'a street far below').toEqual([]); expect(asked, 'they sleep').toBe(before); pos.y = 0; expect(tick()).toHaveLength(2); go(); expect(tick()).toEqual([]);
   } finally { cityIs(null); }
 });
 
