@@ -12,6 +12,7 @@
 //   next to    The Four Towers, Cloud Gardens (from x 205 on), and the street under the kite ridge
 import type { Card } from '../../zone/city/district';
 import { FOOT } from '../cloud-gardens/climb';
+import { HEAD } from '../kite-stair/where';
 import { ROOFTOPS } from './ridge';
 import { CLIMB, ENGINE, FOLDS, GABLES, HALL, PAINTED, STREET, TAILOR, TEA, TOWER, VANE, middle, on } from './where';
 
@@ -28,6 +29,8 @@ export const card: Card = {
     // (the street's south end is none: it stops over the drop, behind a rope)
     // (nor is the red bridge, which is the gardens', nor the lanes, which end at a cane fence)
     { at: FOOT, facing: 0, wide: 1.2, high: 2.4, to: 'cloud-gardens' },
+    // and the public stair comes up the cliff from the Four Towers, behind the street's southern end
+    { at: { x: HEAD.x, y: HEAD.y, z: HEAD.z }, facing: HEAD.facing, wide: HEAD.wide, high: 2.6, over: 3, to: 'kite-stair' },
   ],
   // the fourteen houses with their plain roofs, the street's slabs and what is painted on both, and the stair to the red bridge
   covers: [FOLDS, CLIMB, TOWER, VANE, { min: { x: HALL.x - 5.7, y: 394.9, z: HALL.z - 5.2 }, max: { x: HALL.x + 5.7, y: 419.35, z: HALL.z + 5.3 } }, { min: { x: 174.6, y: 391, z: -170.2 }, max: { x: 205, y: 416.5, z: -98.2 } }, { min: { x: 163, y: 394.2, z: -180 }, max: { x: 186, y: 397.4, z: -96.8 } }],

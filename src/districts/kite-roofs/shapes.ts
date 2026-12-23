@@ -6,6 +6,7 @@ import { wallWith } from '../../look/parts/parts';
 import { facade } from '../../look/street/dress';
 import type { Shapes } from '../../zone/city/shapes';
 import { luck, slack } from '../hanging-village/houses';
+import { kiteStair } from '../kite-stair/open';
 import { GUSTS, type Gust } from './air';
 import { ridgeLook } from './ridge-shapes';
 import { riggers } from './riggers';
@@ -93,14 +94,15 @@ function ring(s: Shape, { x, z, r }: Gust): void {
 }
 /** the street on the lip, in strips of two metres; its edge, and posts with a rope: whoever steps over falls into the net */
 function street(s: Shape): void {
+  /** where the public stair comes up the cliff, no rope runs and no post stands */ const comes = kiteStair();
   /* (lighter, it was white in the noon sun) */ const stone: Paint = { scan: 'paving-slabs', tint: [1, .9, .82], wet: .3, grime: .36 }, y = STREET + .015;
   for (let z = -179.5; z < -97.5; z += 2) {
     const a = middle(z), c = middle(z + 2), n = Math.min(-97.5, z + 2), from = s.points; for (let i = 0; i < 6; i++) { const p = -HALF + i * HALF / 3, q = p + HALF / 3; s.quad([c + p, y, n], [c + q, y, n], [a + q, y, z], [a + p, y, z], stone, { normal: [0, 1, 0], uv: [[c + p, n], [c + q, n], [a + q, z], [a + p, z]] }); }
     // (in cells, each corner in its own tone: so the stones differ, and nothing shows a border)
     s.repaint(from, (_s, _t, at) => { const k = luck('slab', Math.round(at[2]) * 7 + Math.round((at[0] - middle(at[2])) * 3)), [r, g, b] = mod([[1.42, 1.25, 1.1], [1.2, 1.1, 1.22], [1.28, 1.2, 1.26]] as const, Math.floor(k * 3)), l = 1.08 + k * .22; return { tint: [r * l, g * l, b * l] }; });
     s.quad([a - HALF, y - .8, z], [c - HALF, y - .8, z + 2], [c - HALF, y, z + 2], [a - HALF, y, z], { scan: 'concrete-stained', tint: [1.2, 1.1, 1], wet: .4, grime: .7 }); s.box([Math.min(a, c) - HALF - .04, y - .02, z], [Math.max(a, c) - HALF + .2, y + .09, z + 2.01], RED, { bevel: .02 });
-    if (GUSTS.some((g) => g.x < 170 && Math.abs(g.z - z) < g.r - .4)) continue; const door = z < -132 && z + 2 > -132;
-    const x = a - HALF + .1; s.tube([[x, y, z], [x, y + 1.05, z]], .05, RED, 7, true); if (!door && !GUSTS.some((g) => g.x < 170 && Math.abs(g.z - z - 2) < g.r - .4)) for (const up of [.55, .98]) slack(s, [x, y + up, z], [c - HALF + .1, y + up, z + 2], .07, .02, ROPE, 5);
+    if (GUSTS.some((g) => g.x < 170 && Math.abs(g.z - z) < g.r - .4)) continue; const door = (z < -132 && z + 2 > -132) || (comes && z < -110 && z > -114);
+    const x = a - HALF + .1; if (!comes || z !== -111.5) s.tube([[x, y, z], [x, y + 1.05, z]], .05, RED, 7, true); if (!door && !GUSTS.some((g) => g.x < 170 && Math.abs(g.z - z - 2) < g.r - .4)) for (const up of [.55, .98]) slack(s, [x, y + up, z], [c - HALF + .1, y + up, z + 2], .07, .02, ROPE, 5);
   }
 }
 /** the last of the day over the street: weak, wide and cool, so that it is as light in front as down at the stair */

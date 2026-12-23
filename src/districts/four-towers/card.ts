@@ -11,6 +11,7 @@
 //   Sound      water that hardly moves, a broom, a cup put down. Behind the door steam, trays, a radio turned low.
 //   Next to    Kite Roofs over the cliff, Cloud Gardens beyond the red bridge.
 import type { Card } from '../../zone/city/district';
+import { FOOT } from '../kite-stair/where';
 import { CLIMB, CRADLES, FRONT } from './cradles';
 import states from './states.json';
 import { A, B, BRIDGE, COURT, DOOR, EDGE, HALL, HATCH, LANE, OUT, RAFT, ROAD, ROCK, SHOP, Y, spot } from './plan';
@@ -29,9 +30,9 @@ export const card: Card = {
   box: { min: { x: 126, y: Y - 4, z: -238.6 }, max: { x: 168.4, y: B.top, z: COURT.z1 + 1 } },
   floor: FLOOR,
   walk: [{ min: { x: 120, y: ROCK - .6, z: -108 }, max: { x: 131, y: ROCK + 6, z: -100.4 } }, { min: { x: Math.min(...EDGE.map(([x]) => x)) - .1, y: Y - .6, z: ROAD.from }, max: { x: /* (the fourth tower is turned: its door lies further back) */ 141.2, y: Y + 6, z: ROAD.to } }, { min: { x: 134, y: Y - .6, z: COURT.z0 }, max: { x: COURT.x1, y: Y + 6, z: COURT.z1 } }, { min: { x: 135, y: ROCK - .5, z: LANE.z0 }, max: { x: LANE.x1, y: ROCK + 6, z: LANE.z1 } }, HALL, /* the window cleaners' cradles, and the flat of a side story over the first tower's roof */ CLIMB, HIGH],
-  // the terrace where the stair from Station Road comes up, the gap in the hedge where the high bridge does, and the ballroom's one door, onto the red bridge. The road's south end and the gap to the public lifts have
-  // gates of their own (court.ts): Goodnight Bridge lies behind the one, Kite Roofs up the other
-  ways: [{ at: { x: 120.5, y: ROCK, z: -104.5 }, facing: -Math.PI / 2, wide: 2.6, high: 2.7, over: 3, to: 'station-road-north' }, { at: { x: BRIDGE.at[0], y: Y - .01, z: BRIDGE.at[1] }, facing: BRIDGE.turn * Math.PI / 180, wide: 2.8, high: 3, over: 6, to: 'east-bridge' }, { at: { x: OUT.x, y: A.ball + .03, z: (OUT.z0 + OUT.z1) / 2 }, facing: Math.PI / 2, wide: OUT.z1 - OUT.z0, high: OUT.high, over: 4, to: 'cloud-gardens' }],
+  // the terrace where the stair from Station Road comes up, the gap in the hedge where the high bridge does, and the ballroom's one door, onto the red bridge, and the gap in the
+  // forecourt's wall, to the public stair up to the Kite Roofs. The road's south end has a gate of its own (court.ts): Goodnight Bridge lies behind it
+  ways: [{ at: { x: 120.5, y: ROCK, z: -104.5 }, facing: -Math.PI / 2, wide: 2.6, high: 2.7, over: 3, to: 'station-road-north' }, { at: { x: BRIDGE.at[0], y: Y - .01, z: BRIDGE.at[1] }, facing: BRIDGE.turn * Math.PI / 180, wide: 2.8, high: 3, over: 6, to: 'east-bridge' }, { at: { x: OUT.x, y: A.ball + .03, z: (OUT.z0 + OUT.z1) / 2 }, facing: Math.PI / 2, wide: OUT.z1 - OUT.z0, high: OUT.high, over: 4, to: 'cloud-gardens' }, { at: { x: FOOT.x, y: FOOT.y, z: FOOT.z }, facing: FOOT.facing, wide: FOOT.wide, high: 2.6, over: 6, to: 'kite-stair' }],
   open: true, stops: { stop: 'The Four Towers' },
   // from then on a chair by the ballroom's glass has a black ribbon on it (shapes.ts)
   after: { mission: states.ribbon, card: {} },
