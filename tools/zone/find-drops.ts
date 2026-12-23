@@ -11,15 +11,16 @@ import type { Box, Card } from '../../src/zone/city/district';
 /** m: so much below counts as a drop; as far out as two leaps take him; between two places that are tried; how far back he runs from */
 const LOW = 2, FAR = [.8, 1.4, 2, 2.8, 3.6, 4.6] as const, APART = 2, RUN = 2.5;
 export interface Drop { /** on the last floor before it */ p: Vec; out: readonly [number, number]; /** m he can run at it */ run: number; /** m, the deepest within his leap */ deep: number; /** what stands there */ what: 'nothing' | 'ledge' | 'low' | 'high' }
-export interface Drops { all: Drop[]; /** edges of floors in all, one each APART m */ edges: number; /** not tried, and why */ skipped: Record<'wall' | 'shallow' | 'meant', number> }
+export interface Drops { all: Drop[]; /** the floors he gets to on foot */ walked: ReadonlySet<number>; /** edges of floors in all, one each APART m */ edges: number; /** not tried, and why */ skipped: Record<'wall' | 'shallow' | 'meant', number>; /** floors of the map with nothing under them: the piece was taken out since the map was felt, and nobody stands there */ air: Vec[] }
 const within = (p: Vec, { min, max }: Box): boolean => p.x > min.x && p.x < max.x && p.y > min.y && p.y < max.y && p.z > min.z && p.z < max.z;
 
 /** `from`: places he is known to stand at */
 export function dropsIn(card: Card, { phys }: Place, nav: TileNav, from: readonly Vec[]): Drops {
   const boxes = card.walk ?? [card.box], ray = (x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number): number => phys.cast(x, y, z, dx, dy, dz, max, G_WORLD | G_PLATFORM)?.t ?? Infinity;
-  const out: Drops = { all: [], edges: 0, skipped: { wall: 0, shallow: 0, meant: 0 } }, seen = new Set<number>(), had = new Set<string>(), todo = from.map((p) => nav.nearestId(p, 2)).filter((f) => f >= 0); for (const f of todo) seen.add(f);
+  const seen = new Set<number>(), out: Drops = { all: [], walked: seen, edges: 0, skipped: { wall: 0, shallow: 0, meant: 0 }, air: [] }, had = new Set<string>(), todo = from.map((p) => nav.nearestId(p, 2)).filter((f) => f >= 0); for (const f of todo) seen.add(f);
   while (todo.length) {
     const f = todo.pop()!, p = nav.point(f); if (!boxes.some((b) => within({ ...p, y: p.y + .5 }, b))) continue;
+    if (ray(p.x, p.y + .7, p.z, 0, -1, 0, 1.6) === Infinity) { out.air.push(p); seen.delete(f); continue; }
     const beside = [...nav.beside(f)]; for (const g of beside) if (g >= 0 && !seen.has(g)) { seen.add(g); todo.push(g); }
     DIRS.slice(0, 4).forEach(([ox, oz], side) => {
       if (beside[side]! >= 0) return; const key = [Math.round(p.x / APART), Math.round(p.y), Math.round(p.z / APART), side].join(); if (had.has(key)) return; had.add(key); out.edges++;

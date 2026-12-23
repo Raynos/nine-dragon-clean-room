@@ -4,7 +4,8 @@
 //   node tools/zone/rails.mjs --bare [<id>,<id>]                             lists where a floor ends over such a drop with no railing at all; writes nothing
 //
 //   node tools/zone/rails.mjs --floors [<id>,<id>]                           lists where a floor is drawn and nothing holds him, and what is too thick for a railing and lets him over
-//   node tools/zone/rails.mjs --drops [<id>,<id>]                            leaps at every edge of a floor with more than 2 m below, whatever stands there: up to some minutes a district
+//   node tools/zone/rails.mjs --drops [<id>,<id>]                            leaps at every edge of a floor with more than 2 m below, whatever stands there, and says what becomes of him:
+//                                                                            DIES, FALLS ON, SHUT IN are faults; SET BACK (unharmed) and WALKS ON are none. Up to 4 minutes a district
 //
 // It writes only the districts it was asked for, each into its own file; without a name, all that are open.
 // Run it when a district opens or its railings change, and for a new city (new-city.mjs does). A box where a leap is meant stands in the card (`leaps`).
