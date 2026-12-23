@@ -95,6 +95,7 @@ const holds = (o: Vec, x: number, z0: number, z1: number, h: number) => (q: Vec)
 
 /** the records hall, to the numbers of its game (story/games.json, five-that-dont-fit): six rows of drawers, a table at the far end, the ladder by the wall */
 const TALL = 3.4, ROWS: readonly (readonly [number, number, number, number])[] = [-4.5, 0, 4.5].flatMap((x) => [-6, -15].map((z) => [x, z, 0.6, 3] as const)), DESK = { z: -22.35, high: 0.78, half: 0.95, deep: 0.4 } as const, LADDER = V(-7, 0, 1.4), LAMPS = [-1.5, -10.5, -19.8] as const;
+/** where lamps hang in it: two to each aisle, one at each end of the cross aisle, one over the table */ const HUNG: readonly (readonly [number, number])[] = [[-2.25, -1.5], [2.25, -1.5], [-2.25, -10.5], [2.25, -10.5], [-5, -20.3], [5, -20.3], [0, DESK.z]];
 const hallBoxes = (): Box[] => [...walls(-7.9, 7.9, -23.5, 3.3, TALL + 0.3, OIL, SLAB), ...ROWS.map(([x, z, hx, hz]): Box => [x - hx, x + hx, 0, TALL, z - hz, z + hz, OAK]), [-7.9, -7.3, 0, TALL, -23, -0.4, OAK], [7.3, 7.9, 0, TALL, -23, 3, OAK], [-DESK.half, DESK.half, 0, DESK.high, DESK.z - DESK.deep, DESK.z + DESK.deep, WOOD]];
 function records(s: Shape): void {
   for (const [x0, x1, y0, y1, z0, z1, paint] of hallBoxes().slice(0, -1)) s.box([x0, y0, z0], [x1, y1, z1], paint);
@@ -104,7 +105,7 @@ function records(s: Shape): void {
   // the doors the others come through, the table, its lamp, a lamp to each aisle, and the ladder on its rail
   for (const x of [-0.52, 0.52]) s.box([x - 0.5, 0, 3.22], [x + 0.5, 2.3, 3.3], p('metal-green', [0.55, 0.7, 0.66], { grime: 0.6 }), { bevel: 0.01 }); s.box([-1.12, 2.3, 3.18], [1.12, 2.42, 3.3], WOOD); for (const x of [-0.1, 0.1]) s.box([x - 0.02, 0.95, 3.16], [x + 0.02, 1.2, 3.22], BRASS);
   s.box([-DESK.half, DESK.high - 0.05, DESK.z - DESK.deep], [DESK.half, DESK.high, DESK.z + DESK.deep], RED_WOOD, { bevel: 0.012 }); for (const x of [-0.88, 0.88]) for (const z of [-0.33, 0.33]) s.box([x - 0.035, 0, DESK.z + z - 0.035], [x + 0.035, DESK.high - 0.05, DESK.z + z + 0.035], WOOD); s.box([-0.9, DESK.high - 0.2, DESK.z + 0.3], [0.9, DESK.high - 0.05, DESK.z + 0.36], WOOD);
-  for (const z of [...LAMPS.slice(0, 2), DESK.z]) for (const x of z === DESK.z ? [0] : [-2.25, 2.25]) { const y = z === DESK.z ? 2 : 2.7; s.tube([[x, TALL + 0.3, z], [x, y + 0.16, z]], 0.007, BLACK, 5); turned(s, [x, y, z], [[0.2, 0], [0.1, 0.11], [0.03, 0.17]], p('metal-green', [0.7, 0.9, 0.8]), 20); ball(s, [x, y + 0.02, z], z === DESK.z ? 0.05 : 0.032, BULB, 10); }
+  for (const [x, z] of HUNG) { const y = z === DESK.z ? 2 : 2.7; s.tube([[x, TALL + 0.3, z], [x, y + 0.16, z]], 0.007, BLACK, 5); turned(s, [x, y, z], [[0.2, 0], [0.1, 0.11], [0.03, 0.17]], p('metal-green', [0.7, 0.9, 0.8]), 20); ball(s, [x, y + 0.02, z], z === DESK.z ? 0.05 : 0.032, BULB, 10); }
   s.tube([[LADDER.x - 0.25, 3.2, -22.5], [LADDER.x - 0.25, 3.2, 3]], 0.02, BRASS, 8); for (const z of [-0.24, 0.24]) s.tube([[LADDER.x + 0.42, 0.02, LADDER.z + z], [LADDER.x - 0.22, TALL + 0.28, LADDER.z + z]], 0.026, WOOD, 7); for (let i = 1; i < 12; i++) { const k = i / 12; s.tube([[LADDER.x + 0.42 - 0.64 * k, k * 3.66, LADDER.z - 0.24], [LADDER.x + 0.42 - 0.64 * k, k * 3.66, LADDER.z + 0.24]], 0.017, WOOD, 6); }
   s.box([LADDER.x - 0.5, TALL + 0.28, LADDER.z - 0.6], [LADDER.x + 0.7, TALL + 0.302, LADDER.z + 0.6], plain([0.2, 0.28, 0.42], { glow: 0.35 })); for (const x of [-0.1, 0.3]) s.box([LADDER.x + x - 0.02, TALL + 0.26, LADDER.z - 0.6], [LADDER.x + x + 0.02, TALL + 0.29, LADDER.z + 0.6], BLACK);
 }
@@ -139,7 +140,7 @@ class Laid {
   constructor(ids: readonly string[]) { for (const id of ids) this.spots[id] = { at: hall(0, DESK.z, DESK.high), says: id }; this.group.visible = false; }
   private card(name: string, svg: string): THREE.Mesh {
     let m = this.all.get(name); if (m) return m; const skin = new THREE.MeshStandardNodeMaterial({ color: 0xcfc4ab, roughness: 0.85 }); m = new THREE.Mesh(this.flat, skin); m.receiveShadow = true; this.group.add(m); this.all.set(name, m);
-    if (typeof Image !== 'undefined' && typeof document !== 'undefined') { const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = 400; c.height = 560; c.getContext('2d')!.drawImage(img, 0, 0, 400, 560); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; skin.map = t; skin.color.set(0xffffff); skin.transparent = true; skin.needsUpdate = true; }; img.src = `data:image/svg+xml,${encodeURIComponent(svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560"'))}`; }
+    if (typeof Image !== 'undefined' && typeof document !== 'undefined') { const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = 400; c.height = 560; c.getContext('2d')!.drawImage(img, 0, 0, 400, 560); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; skin.map = t; skin.color.set(0xa39c90); /* (right under the lamp white paper washed out all that is drawn on it) */ skin.transparent = true; skin.needsUpdate = true; }; img.src = `data:image/svg+xml,${encodeURIComponent(svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560"'))}`; }
     return m;
   }
   private lay(m: THREE.Mesh, x: number, y: number, wide: number, up = 0): void { const w = DESK.half * 1.56; m.visible = true; m.scale.set(wide * w, 1, wide * w * 1.4); m.position.set(HALL.x + (x - 0.5) * w, HALL.y + DESK.high + 0.004 + up, HALL.z + DESK.z + (y - 0.47) * DESK.deep * 1.9); }
@@ -218,8 +219,8 @@ const lens = (aspect: number): { eye: Vec; look: { yaw: number; pitch: number };
 // ---------------------------------------------------------------- its lamps
 type Burn = { at: readonly [number, number, number]; colour: RGB; power: number };
 const WARM: RGB = [1, 0.78, 0.5], COOL: RGB = [0.5, 0.68, 1], FIRE: RGB = [1, 0.6, 0.28], burn = (q: Vec, power: number, colour: RGB): Burn => ({ at: [q.x, q.y, q.z], colour, power });
-/** the four of the hall's six (one is the night in its roof) that are nearest to him: more can't burn in a room, and the others are out of reach */
-const HANGS: readonly Burn[] = [...[-1.5, -10.5].flatMap((z) => [-2.25, 2.25].map((x) => burn(hall(x, z, 2.62), 26, WARM))), burn(hall(0, DESK.z + 0.1, 1.9), 22, WARM), burn(hall(LADDER.x + 0.7, LADDER.z - 0.2, 2.7), 14, COOL)];
+/** the four of the hall's eight (one is the night in its roof) that are nearest to him: more can't burn in a room, and the others are out of reach */
+const HANGS: readonly Burn[] = [...HUNG.map(([x, z]) => (z === DESK.z ? burn(hall(x, z + 0.1, 1.9), 13, WARM) : burn(hall(x, z, 2.62), 26, WARM))), burn(hall(LADDER.x + 0.7, LADDER.z - 0.2, 2.7), 14, COOL)];
 const burnsNear = (h: Vec): Burn[] => { const off = ({ at: [x, , z] }: Burn): number => Math.hypot(x - h.x, z - h.z); return [...HANGS].sort((a, b) => off(a) - off(b)).slice(0, 4); };
 
 export const story: Story = {

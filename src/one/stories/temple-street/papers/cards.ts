@@ -20,7 +20,7 @@ const card = (inside: string, two = false): string => `<rect x="4" y="4" width="
 const clip = (s: string): string => `<g clip-path="inset(0)"><svg x="14" y="14" width="72" height="84" viewBox="14 14 72 84">${s}</svg></g>`;
 const TOOLS: Readonly<Record<string, string>> = {
   pencil: '<g transform="rotate(35 50 70)"><rect x="44" y="18" width="12" height="82" fill="#d9a62e"/><path d="M44 100 h12 l-6 20Z" fill="#e9cfa4"/><path d="M48 113 h4 l-2 7Z" fill="#222"/><rect x="44" y="10" width="12" height="10" fill="#b5534a"/></g>',
-  stamp: '<rect x="28" y="92" width="44" height="16" rx="3" fill="#5b3226"/><path d="M42 92 V58 a10 10 0 1 1 16 0 V92Z" fill="#7a4632"/><text x="50" y="130" text-anchor="middle" font-size="18" fill="#b02a22">已故</text>',
+  stamp: '<rect x="24" y="112" width="52" height="24" fill="#f4ecd8"/><rect x="28" y="92" width="44" height="16" rx="3" fill="#caa06a"/><path d="M42 92 V58 a10 10 0 1 1 16 0 V92Z" fill="#e0bd86"/><text x="50" y="130" text-anchor="middle" font-size="18" fill="#b02a22">已故</text>',
   rubber: '<g transform="rotate(-14 50 72)"><rect x="20" y="56" width="60" height="30" rx="5" fill="#e6a7a0"/><rect x="48" y="56" width="32" height="30" rx="5" fill="#6f8fb0"/></g>',
   scissors: '<g fill="none" stroke="#4a5560" stroke-width="5"><circle cx="34" cy="106" r="12"/><circle cx="66" cy="106" r="12"/><path d="M41 97 L68 28 M59 97 L32 28"/></g>',
   drawer: '<rect x="10" y="44" width="80" height="62" fill="#7a5a38"/><rect x="16" y="52" width="68" height="46" fill="#8f6b44"/><path d="M18 44 l6 -14 h52 l6 14Z" fill="#efe6d2" stroke="#a8977a"/><rect x="40" y="70" width="20" height="7" rx="3" fill="#d9c07a"/>',
