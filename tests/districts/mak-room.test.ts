@@ -1,6 +1,7 @@
 // Mak's round room keeps the measures the fight was promised: 9 m clear, twelve doors clockwise from the west, leaves that lie flat between them.
 import { expect, test } from 'vitest';
-import { DOORS, GROUPS, LEAVES, ROOM, atRest, leaf, leafTurn, makSolids, room, SPOTS } from '../../src/districts/new-tower/mak';
+import { DOORS, GROUPS, LEAVES, ROOM, atRest, leaf, leafTurn, makSolids, room, shows, SPOTS, wedge } from '../../src/districts/new-tower/mak';
+import { Shadows } from '../../src/districts/new-tower/shadows';
 import { Shape } from '../../src/look/parts/shape';
 
 const RAD = Math.PI / 180, far = (x: number, z: number): number => Math.hypot(x - ROOM.x, z - ROOM.z);
@@ -31,4 +32,13 @@ test('at rest one walks through; the spots stand free; it is cheap', () => {
   expect(atRest().map((d, i) => [LEAVES[i]!.door, d]).filter(([, d]) => d).map(([n]) => n)).toEqual([1, 1, 7, 7]);
   for (const id of ['mak', 'mak-in', 'mak-out', ...DOORS.map((d) => `mak-door-${d.n}`)]) { const { at } = SPOTS[id]!; expect(Math.abs(far(at.x, at.z) - ROOM.r), id).toBeGreaterThan(.5); }
   const s = new Shape(); room(s); const all = s.triangles + LEAVES.reduce((n, l) => n + leaf(l.wide, l.side).triangles, 0); console.log('the room', all, 'triangles'); expect(all).toBeLessThan(20000);
+});
+test('a wedge lies flat in its sill, no higher than a hand is wide', () => {
+  const g = wedge().build(); g.computeBoundingBox(); const { min, max } = g.boundingBox!; expect([min.y, max.y < .09, max.x - min.x < .13, max.z < .25]).toEqual([0, true, true, true]);
+});
+test('the fight can put somebody behind any one door, take him away, and give the quiet room back', () => {
+  const s = new Shadows(), of = (name: string) => s.group.children.filter((m) => m.name.startsWith(name)); expect(of('lit pane').map((m) => m.name)).toEqual(DOORS.map((d) => `lit pane of door ${d.n}`));
+  const waits = (): boolean => of('who').every((m) => m.visible), lit = (): string[] => s.panes().filter(([, on]) => on > .99).map(([door]) => `${door}`);
+  try { expect([waits(), lit()]).toEqual([true, []]); shows(9); for (let i = 0; i < 30; i++) s.see(1 / 60, null); expect([waits(), lit()]).toEqual([false, ['9']]); shows(null); for (let i = 0; i < 30; i++) s.see(1 / 60, null); expect([waits(), lit()]).toEqual([false, []]); } finally { shows(); }
+  s.see(1 / 60, null); expect([waits(), lit()]).toEqual([true, []]);
 });

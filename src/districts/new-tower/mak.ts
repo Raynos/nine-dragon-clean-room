@@ -30,6 +30,9 @@ export const LEAVES: readonly Leaf[] = DOORS.flatMap(({ n, at: [x, y, z], turn, 
 /** degrees each leaf stands open, in the order of LEAVES. The fight writes here, and what is drawn follows. Left alone: the ways through open, the rest shut */
 export const atRest = (): number[] => LEAVES.map(({ door, open }) => (door === 1 || door === 7 ? open : 0));
 export const turned: number[] = atRest();
+/** What the fight lets the panes say (shadows.ts reads it). A door's number: somebody stands close behind it, and its pane is lit. Null: nobody behind any of
+ *  them. Undefined, as in every quiet hour: the two who wait there anyway */
+let behind: number | null | undefined; export const shows = (door?: number | null): void => { behind = door; }, shown = (): number | null | undefined => behind;
 /** for whoever draws or feels a leaf: the turn (degrees) it has now. It swings into the room */
 export const leafTurn = (l: Leaf, open: number): number => l.turn - l.side * open;
 
@@ -52,6 +55,10 @@ export function room(s: Shape): void {
   marks(s, (deg, draw) => { const d = [...DOORS.keys()].map((i) => gaps()[i * 2]!).find(({ a, b }) => deg > a && deg < b)!, { at, turn } = flat(d.a, d.b); s.at(at, turn, draw); });
   // frames, a sill of brass, and the line of light that every door in this house has under it
   for (const { at, turn, wide } of DOORS) s.at(at, turn, () => { const w = wide / 2; for (const e of [-1, 1]) s.box([Math.min(e * w, e * (w + .075)), 0, -ROOM.thick - .035], [Math.max(e * w, e * (w + .075)), HEAD + .08, .03], WOOD, { bevel: .008 }); s.box([-w, HEAD, -ROOM.thick - .035], [w, HEAD + .08, .03], WOOD); s.box([-w, 0, -ROOM.thick], [w, .02, .01], BRASS); s.box([-w + .02, .02, -.075], [w - .02, .044, -.03], SLIT); });
+  // behind each of the ten that lead nowhere a closet with a light in it: a leaf that stands open by a hand's breadth is a bright line from across the room
+  for (const { n, at, turn, wide } of DOORS) if (n !== 1 && n !== 7) s.at(at, turn, () => { const w = wide / 2 + .06, z = -ROOM.thick - .4; s.quad([-w, 0, z], [w, 0, z], [w, HEAD, z], [-w, HEAD, z], { scan: 'plain', tint: [1, .62, .3], glow: .1 }); for (const e of [-1, 1]) s.box([Math.min(e * w, e * (w + .03)), 0, z], [Math.max(e * w, e * (w + .03)), HEAD, -ROOM.thick], BACK, { skip: 'yY' }); s.box([-w, HEAD, z], [w, HEAD + .03, -ROOM.thick], BACK); s.quad([-w, .006, -ROOM.thick], [w, .006, -ROOM.thick], [w, .006, z], [-w, .006, z], GRANITE); });
+  // a stop round each hole behind the leaf, so that no light comes past a door that is shut, but under it
+  for (const { at, turn, wide } of DOORS) s.at(at, turn, () => { const w = wide / 2; s.box([-w, HEAD - .035, -.095], [w, HEAD, -.066], WOOD, { skip: 'Yz' }); for (const e of [-1, 1]) s.box([Math.min(e * w, e * (w - .03)), .05, -.095], [Math.max(e * w, e * (w - .03)), HEAD, -.066], WOOD, { skip: 'yYz' }); });
   // which three belong together: a thin rod over their lintels
   for (const g of GROUPS) { const all = g.map((n) => DOORS[n - 1]!), from = all[0]!.deg - all[0]!.half - (g[0] === 12 ? 360 : 0), to = all[2]!.deg + all[2]!.half, line = Array.from({ length: 25 }, (_, i) => place(from + (to - from) * i / 24, ROOM.clear - .045, 2.42)); s.tube(line, .016, BRASS, 7, true); for (const q of [0, 6, 12, 18, 24]) { const d = from + (to - from) * q / 24; s.tube([place(d, ROOM.clear - .045, 2.42), place(d, ROOM.r, 2.42)], .009, BRASS, 5); } }
   // the floor: a round of granite with a brass ring where the leaves end, a hair over the gate's paving
@@ -76,6 +83,13 @@ export function leaf(wide: number, side: 1 | -1, behind: Behind = 'lamp'): Shape
   at(.006, w, .046, HEAD - .008, -.045, 0, JADE, { bevel: .008 });
   for (const [z0, z1] of [[0, .012], [-.057, -.045]] as const) { at(.13, w - .13, 1.06, 1.86, z0, z1, behind === 'dark' ? { scan: 'plain', tint: [.09, .11, .1], wet: .7, grime: .2 } : { scan: 'plain', tint: [1, .66, .36], glow: .016 }); at(.13, w - .13, .2, .86, z0, z1, WOOD); for (const y of [1.03, 1.44, 1.86]) at(.11, w - .11, y, y + .03, z0 - .004, z1 + .004, BRASS); }
   for (const z of [.03, -.075]) at(w - .16, w - .05, 1, 1.03, z, z + .014, BRASS, { bevel: .005 }); at(w - .115, w - .085, .985, 1.045, -.075, .044, BRASS); for (const y of [.25, 1.05, 1.82]) at(-.006, .02, y, y + .1, -.02, .012, BRASS);
+  return s;
+}
+/** A wedge as he drives them in: 26 cm of hard wood with a brass shoe, flat before the sill, its thin end under the leaf. Its origin is the middle of the sill, on the
+ *  wall's inner face; put it at `DOORS[n - 1].at`, turned like the door. In the fight it lies at the middle door of each three: 1, 4, 7, 10 */
+export function wedge(): Shape {
+  const s = new Shape(), w = .055, by: Paint = { ...WOOD, tint: [1.9, 1.2, .7] }, [z0, z1, lo, hi] = [-.03, .23, .012, .075], side = (x: number, e: 1 | -1): void => { const q: V3[] = [[x, 0, z0], [x, 0, z1], [x, hi, z1], [x, lo, z0]]; if (e < 0) s.quad(q[0]!, q[1]!, q[2]!, q[3]!, by); else s.quad(q[1]!, q[0]!, q[3]!, q[2]!, by); };
+  s.quad([-w, lo, z0], [-w, hi, z1], [w, hi, z1], [w, lo, z0], by, { normal: [0, .97, -.23] }); side(-w, -1); side(w, 1); s.quad([-w, 0, z1], [w, 0, z1], [w, hi, z1], [-w, hi, z1], by); s.box([-w - .004, 0, z1 - .035], [w + .004, hi + .004, z1 + .006], BRASS, { bevel: .004 });
   return s;
 }
 /** places for the fight and for looking, in the city's metres: the middle, before and behind the two ways through, a step inside each door. Not on the card: they lie too far from its box */
