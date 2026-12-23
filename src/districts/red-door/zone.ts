@@ -3,9 +3,10 @@
 // (Its people are in people.ts: the street life finds them there by itself.)
 import { OWN } from '../../foes/kinds';
 import { ALONG, inLane, spot } from '../../look/street/where';
-import type { Ground } from '../../zone/grounds';
+import { workOf, type Ground } from '../../zone/grounds';
 import { card } from './card';
 import { findsNow } from './finds';
+import { people } from './people';
 
 const TOWER = 'red-door.tower', LANE = 'red-door.lane';
 /** the roof of the stair tower, 8 m past the terrace's north end: whoever climbs up to the theatre comes by here, and pays */
@@ -15,9 +16,17 @@ const corners = [[-29, 8.4], [-29, 11.6], [-17.5, 10.6], [-17.5, 13.8], [-19, -3
 /** at the far end of the kitchens' lane, 21 to 29.5 m along it: they take from the kitchens what comes in at night */
 const deep = (s: number, q: number) => { const [x, y, z] = inLane(s, q, 0.05); return { x, y, z }; }, thief = (id: string, s: number, q: number) => { const at = deep(s, q), to = deep(s - 4, q); return { kind: 'cleaver_boy' as const, own: OWN[id], at, facing: Math.atan2(to.x - at.x, to.z - at.z) }; };
 const ends = [[21.4, .3], [21.4, 3.2], [29.6, .3], [29.6, 3.2]].map(([s, q]) => deep(s!, q!)), ex = ends.map((p) => p.x), ez = ends.map((p) => p.z);
+/** who stands there, by his name in people.ts */
+const by = (id: string) => people.stands.find((p) => p.id === id)!.at;
 /** with the spots as the card has them now: after mission 6 they are others */
 export const zoneNow = ({ spots } = card): Ground => ({
-  id: 'stair-street', name: 'Red Door', levels: [1, 3], jobs: [], rares: [],
+  id: 'stair-street', name: 'Red Door', levels: [1, 3], keeps: 'red-door', rares: [],
+  jobs: [
+    { id: 'red-door.no-toll', name: 'Nobody pays to climb', text: 'Beat the gang on the stair tower', of: 4, counts: (f) => f.den === TOWER, at: up(-23, 11) },
+    workOf('red-door.parcel', 'Up to the rail', 'Fetch the parcel from the old one', { kind: 'bring', take: { at: by('old-one'), word: 'Take the parcel' }, give: { at: by('looks-out'), word: 'Hand it over' }, to: 'Bring it to the one at the rail' }),
+    { id: 'red-door.kitchen', name: 'What the kitchens need', text: 'Beat the thieves in the lane', of: 3, counts: (f) => f.den === LANE, at: deep(25, 2.2) },
+    workOf('red-door.terrace', 'The terrace stays open', 'Hold the terrace', { kind: 'hold', at: up(1.5, 4.4), word: 'Stand here', reach: 5, secs: 45, level: 3, from: [up(-6.6, 3), up(13.4, 4.6)], men: [OWN.cleaver!, OWN.runner!, OWN.docker!, OWN.cleaver!] }),
+  ],
   camps: [{ id: TOWER, name: 'Tower toll', level: 2, respawn: 45, mark: up(-23, 11), box: { min: { x: Math.min(...x), y: 191, z: Math.min(...z) }, max: { x: Math.max(...x), y: 194, z: Math.max(...z) } },
     bands: [
       [own('runner', -17.7, -2.9, LOOKOUT), own('cleaver', -20.4, 11.6, BACK), own('docker', -22.8, 10.4, BACK), own('cleaver', -24.6, 11.4, BACK)],
