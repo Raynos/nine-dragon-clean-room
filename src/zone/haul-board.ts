@@ -6,7 +6,7 @@ import type { PictureId } from '../ui/icons';
 import type { Haul } from './haul';
 
 const thing = (i: Item) => ({ name: titleOf(i), quality: i.grade, picture: pictureOf(i) as PictureId });
-const WORN = { blade: 'Your blade', bow: 'Your bow', coat: 'Your coat', boots: 'Your boots', module: 'Your hat' } as const;
+const WORN = { blade: 'Your blade', bow: 'Your bow', coat: 'Your coat', boots: 'Your boots', module: 'Your charm' } as const;
 /** his bag, as the screen wants it */
 function bagOf(haul: Haul, mmo: Mmo): void {
   const { gear, level } = haul, as = (i: Item): Thing => ({ id: i.id, ...thing(i), slot: slotOf(i), level: i.level, does: does(i, level), about: BASES[i.base].what });
@@ -19,7 +19,7 @@ export function board(haul: Haul, mmo: Mmo): () => void {
     switch (e.type) {
       case 'paid': if (e.xp) mmo.note({ type: 'xp', amount: e.xp, from: e.foe, ...(e.at ? { at: e.at } : {}) }); if (e.coins) mmo.note({ type: 'coins', amount: e.coins, from: e.foe }); break;
       case 'end': if (e.xp) mmo.note({ type: 'xp', amount: e.xp, from: 'Mission' }); if (e.coins) mmo.note({ type: 'coins', amount: e.coins, from: 'Mission' }); break;
-      case 'took': mmo.note({ type: 'loot', ...thing(e.item) }); if (e.how === 'worn') mmo.note({ type: 'say', text: `${WORN[slotOf(e.item)]} now: ${titleOf(e.item)}` }); else if (e.how === 'parts') mmo.note({ type: 'say', text: 'Bag full. Taken apart' }); break;
+      case 'took': mmo.note({ type: 'loot', ...thing(e.item) }); if (e.how === 'worn') mmo.note({ type: 'say', text: `${pictureOf(e.item).endsWith('-hat') ? 'Your hat' : WORN[slotOf(e.item)]} now: ${titleOf(e.item)}` }); else if (e.how === 'parts') mmo.note({ type: 'say', text: 'Bag full. Taken apart' }); break;
       // (a lent level may be gone again: nobody congratulates him on it)
       case 'level': if (haul.lent) mmo.note({ type: 'say', text: `Level ${e.level} for this mission` }); else mmo.note({ type: 'level', level: e.level, gives: e.learns }); break;
       case 'keeps': mmo.note({ type: 'say', text: `Level ${e.level} is yours now` }); break;

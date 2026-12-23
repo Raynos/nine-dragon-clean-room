@@ -7,7 +7,9 @@ import { h } from './dom';
 import { Pane, type Act, type Hold, type Row } from './pane';
 import { faceNamed } from './target';
 
-export const PLACES = { blade: 'blade', bow: 'bow', coat: 'coat', boots: 'boots', module: 'hat' } as const;
+const PLACES = { blade: 'blade', bow: 'bow', coat: 'coat', boots: 'boots', module: 'charm' } as const;
+/** what kind of thing it is, in a word: hats and small things he carries share one slot */
+export const kindOf = (t: { slot: Thing['slot']; picture: Thing['picture'] }): string => (t.picture.endsWith('-hat') ? 'hat' : PLACES[t.slot]);
 const coins = (n: number): HTMLElement => { const i = h('i'); i.innerHTML = picture('coins'); return h('span', 'mmo-price', i, n.toLocaleString('en')); };
 const art = (t: { picture: Thing['picture']; quality?: number }): HTMLElement => { const i = h('i', `mmo-thing q${t.quality ?? 0}`); i.innerHTML = picture(t.picture); return i; };
 const than = (t: { better?: -1 | 0 | 1; than?: string }): HTMLElement[] => (t.than ? [h('p', t.better === 1 ? 'up' : t.better === -1 ? 'down' : 'dim', t.than)] : []);
@@ -32,7 +34,7 @@ export class ShopPane extends Pane {
   private tries(does: () => boolean, done: string): void { const did = does(); this.mmo.fresh?.(); this.said = did ? done : 'That did not work.'; /* (a shop may shut its own window: he eats what he has bought) */ if (!this.mmo.shop) this.turn(false); }
 
   protected about(id: string): { el: readonly (Node | string)[]; acts: readonly Act[] } {
-    const { mmo } = this, shop = mmo.shop!, kind = this.kinds[this.tab], title = (t: { name: string; quality?: number; slot?: Thing['slot']; level?: number; picture: Thing['picture'] }): Node => h('div', 'mmo-title', art(t), h('div', '', h('strong', `q${t.quality ?? 0}`, t.name), ...(t.slot ? [h('small', '', `${GRADES[t.quality ?? 0].name} ${PLACES[t.slot]}, level ${t.level ?? 1}`)] : [])));
+    const { mmo } = this, shop = mmo.shop!, kind = this.kinds[this.tab], title = (t: { name: string; quality?: number; slot?: Thing['slot']; level?: number; picture: Thing['picture'] }): Node => h('div', 'mmo-title', art(t), h('div', '', h('strong', `q${t.quality ?? 0}`, t.name), ...(t.slot ? [h('small', '', `${GRADES[t.quality ?? 0].name} ${kindOf({ slot: t.slot, picture: t.picture })}, level ${t.level ?? 1}`)] : [])));
     const word = this.said ? [h('p', 'said', this.said)] : []; this.said = '';
     if (kind === 'Buy') {
       const o = shop.stock.find((x) => x.id === id) as Offer, now = o.slot ? mmo.worn[o.slot] : undefined, not = o.not ?? (o.left === 0 ? 'Sold out' : o.price > mmo.coins ? `${(o.price - mmo.coins).toLocaleString('en')} coins short` : null);

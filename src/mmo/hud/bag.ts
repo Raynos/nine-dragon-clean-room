@@ -1,6 +1,7 @@
 // His bag, on the bag key: what he wears round his picture on the left, what he found on the right, and for the one that is chosen what it is, what
 // it does and whether it is better than what he wears there. Put on, or taken apart for scrap. The game stands still under it (`still`).
 // Keys: arrows choose, Enter puts on, X takes apart, Escape or the bag key closes. A mouse or a finger does all of it too.
+import { kindOf } from './shop';
 import { GRADES } from '../../game/items';
 import { portrait } from '../../talk/book';
 import { deed, picture, type DeedId } from '../../ui/icons';
@@ -47,6 +48,6 @@ export class Bag {
     const coin = h('i'), scrap = h('i'); coin.innerHTML = picture('coins'); scrap.innerHTML = picture('parts'); const say = h('button', 'mmo-blows', `Blows in the log: ${blows.on ? 'on' : 'off'}`); say.type = 'button'; say.addEventListener('click', () => { blows.on = !blows.on; this.fill(); }); this.purse.replaceChildren(h('span', '', coin, `${mmo.coins.toLocaleString('en')} coins`), h('span', '', scrap, `${mmo.parts} scrap`), say);
     const inBag = mmo.bag.find((t) => t.id === this.at), t = inBag ?? Object.values(mmo.worn).find((x) => x?.id === this.at); if (!t) { this.card.replaceChildren(h('p', 'dim', mmo.bag.length ? 'Choose something.' : 'Your bag is empty. Beaten enemies drop things: walk over them.')); return; }
     const act = (word: string, key: string, what: 'wear' | 'salvage'): HTMLElement => { const b = h('button', what === 'wear' ? 'main' : '', h('span', '', word), h('kbd', '', key)); b.type = 'button'; b.addEventListener('click', () => this.does(what)); return b; };
-    this.card.replaceChildren(h('strong', `q${t.quality}`, t.name), h('small', '', `${GRADES[t.quality].name} ${SLOTS.find(([id]) => id === t.slot)?.[1].toLowerCase()}, level ${t.level}`), h('p', 'does', t.does), h('p', 'dim', t.about), ...(inBag ? [h('p', t.better === 1 ? 'up' : t.better === -1 ? 'down' : 'dim', t.than ?? ''), h('div', 'acts', act('Put on', 'Enter', 'wear'), act('Take apart', 'X', 'salvage'))] : [h('p', 'dim', 'You wear this.')]));
+    this.card.replaceChildren(h('strong', `q${t.quality}`, t.name), h('small', '', `${GRADES[t.quality].name} ${kindOf(t)}, level ${t.level}`), h('p', 'does', t.does), h('p', 'dim', t.about), ...(inBag ? [h('p', t.better === 1 ? 'up' : t.better === -1 ? 'down' : 'dim', t.than ?? ''), h('div', 'acts', act('Put on', 'Enter', 'wear'), act('Take apart', 'X', 'salvage'))] : [h('p', 'dim', 'You wear this.')]));
   }
 }
