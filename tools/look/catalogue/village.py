@@ -82,10 +82,12 @@ class Village(Model):
                         c = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]; P = [put(add(o, by(e, x / n * 2 - 1), by(f, y / n * 2 - 1))) for x, y in c]; N = [unit([(1 if q > 0 else -1) * abs(q) ** (soft - 1) / h for q, h in zip(p, half)]) for p in P]
                         self.quad(m, *[add(mid, [q * h for q, h in zip(p, half)]) for p in P], [(FOLD(x / n * rep), 1 - FOLD(y / n * rep)) for x, y in c], tint, N)
 
-    def save(self, path):
+    def save(self, path): self.save_with(path, {})
+    def save_with(self, path, own):
+        """`own`: pictures that aren't the village's, by their material"""
         for m in self.parts:
             if m in CELLS: i = CELLS.index(m); x, y = i % 4 * 256, i // 4 * 256; self.pictures[m] = SHEET.crop((x + 5, y + 5, x + 251, y + 251)).resize((256, 256), Image.LANCZOS)
-        self.parts = {('v_' + m if m in CELLS else m): q for m, q in self.parts.items()}; self.pictures = {'v_' + m: q for m, q in self.pictures.items()}; super().save(path)
+        self.parts = {('v_' + m if m in CELLS else m): q for m, q in self.parts.items()}; self.pictures = {'v_' + m: q for m, q in self.pictures.items()} | own; super().save(path)
 
 
 def ring(m, at, R, r, row, sides=22, sect=6, tint=W, squash=1.0):
