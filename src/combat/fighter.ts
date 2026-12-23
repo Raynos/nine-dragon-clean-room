@@ -46,6 +46,7 @@ export function stepPace(far: number, t: number, over: number): number {
   return (far * share(at)) / (sum * DT);
 }
 
+type Reply = 'parry' | 'dodge' | 'jump';
 export class Fighter {
   private readonly arts = new Techniques();
   readonly cooldowns = this.arts.left;
@@ -147,6 +148,24 @@ export class Fighter {
   /** nothing can land now */
   get safe(): boolean { return this.plunge !== null || this.landT > 0 || !!this.act?.kill || (this.hero.dodging >= 0 && this.hero.dodging < RULES.dodgeSafe); }
 
+  /** the right answer he has given to a blow that says what to do against it: it holds until that blow is over (RULES.sure) */
+  private sure: { tell: Tell; by: Reply } | null = null;
+  private up = false;
+  /** the next blow, near enough, that is answered so */
+  private asks(by: Reply): Tell | null {
+    let next: Tell | null = null;
+    for (const t of this.fight.director.tells) { const { does } = t.attack; if (does && !t.struck && !t.done && !t.cancelled && (does === by || (does === 'hold' && by === 'parry')) && t.strikeAt - this.fight.time <= RULES.sure && (!next || t.strikeAt < next.strikeAt)) next = t; }
+    return next;
+  }
+  private replies(by: Reply): void { const tell = this.asks(by); if (tell) this.sure = { tell, by }; }
+  private keeps(): void {
+    const h = this.hero, up = !h.grounded && h.vel.y > 0;
+    if (h.dodging >= 0 && h.dodging < 2 * DT) this.replies('dodge'); else if (up && !this.up) this.replies('jump');
+    this.up = up;
+    const { sure } = this; if (!sure) return;
+    if (sure.tell.done || sure.tell.cancelled) this.sure = null; else if (sure.by === 'parry' && !sure.tell.struck) this.parrying = Math.max(this.parrying, 2 * DT);
+  }
+
   private parryRest = 0;
   private guardedAt = -Infinity;
   private free(): boolean { return this.flinch <= 0 && !this.floored && !this.plunge && this.landT <= 0 && this.alive; }
@@ -156,6 +175,7 @@ export class Fighter {
     const h = this.hero;
     this.arts.tick(DT);
     this.flinch -= DT; this.mercy -= DT; this.cool -= DT; this.hookCool -= DT; this.edge -= DT; this.landT -= DT; this.parrying -= DT; this.parryRest -= DT; this.counter -= DT; this.chainT += DT; this.quiet += DT;
+    this.keeps();
     if (this.floored && ((this.floored.t += DT) >= HURT.down || h.st === 'dodge')) this.floored = null;
     if (h.grounded) {
       if (this.airSwings) this.airTarget = null;
@@ -201,8 +221,8 @@ export class Fighter {
     const may = (b: MoveAction): boolean => {
       if (this.plunge || this.landT > RULES.dropEnd / 2 || this.paired) return false;
       if (this.floored && (b !== 'dodge' || this.floored.t < HURT.roll)) return false;
-      if (b === 'dodge') return this.flinch <= 0 && !(a?.move.commit && t >= a.move.commit[0] && t < a.move.commit[1]);
-      return this.flinch <= 0 && struck;
+      if (b === 'dodge') return this.flinch <= 0 && !(a?.move.commit && !this.asks('dodge') && t >= a.move.commit[0] && t < a.move.commit[1]);
+      return this.flinch <= 0 && (struck || (b === 'jump' && !!this.asks('jump')));
     };
     // Out of a cut or a parry he dodges the way the stick points. (It was taken from him until the act was over, and the dodge
     // with no stick to go by went straight back, whatever he had pressed.)
@@ -410,6 +430,7 @@ export class Fighter {
     this.act = null; this.chain = 0; this.queued = null;
     this.airTarget = null;
     this.parrying = this.fight.ease.parry; this.parryRest = RULES.parryMiss; this.guardedAt = this.fight.time;
+    this.replies('parry');
     this.fight.emit({ type: 'guard' });
   }
   /** a broken foe in reach, the nearest */
@@ -788,7 +809,7 @@ export class Fighter {
   hurt(tell: Tell, mul: number, d: Vec, knock: number, heavy: boolean): boolean {
     if (!this.alive || this.fight.boss.holds || this.fight.shield) return false;
     if (this.fight.moves?.meets(tell, mul, d, heavy)) return false;
-    if (this.safe) {
+    if (this.safe || (this.sure?.tell === tell && this.sure.by !== 'parry')) {
       const slip = this.hero.dodging >= 0 && this.hero.dodging < RULES.slipWindow;
       if (slip) { this.edge = RULES.slipTime; this.arts.credit('dodge', this.skilled, 0.18); this.hero.stamina = Math.min(M.staminaMax, this.hero.stamina + RULES.slipStamina); }
       this.fight.emit({ type: 'evade', tell, slip });
@@ -836,7 +857,7 @@ export class Fighter {
     // (a shove hardly hurts and is meant to move him: he keeps his hands and his cut, and goes back all the same)
     const push = r !== 'flinch' || knock >= HURT.pushes;
     if (r !== 'flinch') {
-      this.act = null; this.chain = 0; this.charge = 0; this.counter = 0; this.parryRest = 0;
+      this.sure = null; this.act = null; this.chain = 0; this.charge = 0; this.counter = 0; this.parryRest = 0;
       this.airTarget = null;
     }
     if (r === 'stagger') this.flinch = Math.max(this.flinch, HURT.stagger);

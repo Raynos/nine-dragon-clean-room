@@ -71,7 +71,7 @@ export const WAYS = {
   /** nothing works */
   first: { arrives: true, waits: 3, comes: 10, asks: 3, means: 20, ends: [60, 90], share: 0.09, earnest: 0.25, least: 0.1, rests: [1.5, 0.7], presses: 2, looks: 0, phrases: [1, 3], parts: [1, 1] },
   /** find the open side */
-  second: { takes: 5, share: 0.13, earnest: 0.13, least: 0, rests: [2, 1.6], looks: 3.2, phrases: [2, 3], parts: [2, 3] },
+  second: { takes: 5, share: 0.15, earnest: 0.15, least: 0, rests: [2, 1.6], looks: 3.2, phrases: [2, 3], parts: [2, 3] },
   /** the third, in its three parts */
   wall: { third: 'wall', takes: 2, share: 0.11, earnest: 0.11, least: 0, rests: [1.7, 1.3], looks: 1.4, phrases: [1, 2], parts: [1, 1] },
   comes: { third: 'comes', takes: 3, share: 0.12, earnest: 0.12, least: 0, rests: [1.6, 1.3], looks: 2, presses: 3, phrases: [1, 2], parts: [1, 1] },
