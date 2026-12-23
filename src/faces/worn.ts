@@ -55,6 +55,7 @@ export class Worn {
   private readonly raw = new Map<Person, Set<THREE.Object3D>>();
   /** the body still shows the head it came with */
   private old = true;
+  /** every size of it has been in a picture */ get ready(): boolean { return !this.raw.size; }
 
   private constructor(readonly body: Hero, people: Person[], place: THREE.Vector3, private readonly keep: boolean, size = 1, private readonly tone?: readonly number[]) {
     this.size = size; this.people = people; this.now_ = people[people.length - 1];

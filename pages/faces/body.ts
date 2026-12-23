@@ -21,7 +21,7 @@ import { LIN_HEAD_BODY } from '../../src/foes/bosses/lin-body';
 import { LO_BODY } from '../../src/foes/bosses/lo-body';
 import { SUNG_BODY, sungThings } from '../../src/foes/bosses/sung-body';
 import { CHOW_HEAD_BODY } from '../../src/foes/bosses/chow-body';
-import { FOK_BODY } from '../../src/foes/bosses/fok-body';
+import { FOK_HEAD_BODY } from '../../src/foes/bosses/fok-body';
 import { SZETO_HEAD_BODY } from '../../src/foes/bosses/szeto-body';
 import { TSUI_BODY, tsuiThings } from '../../src/foes/bosses/tsui-body';
 import { YEUNG_BODY } from '../../src/foes/bosses/yeung-body';
@@ -54,8 +54,10 @@ Object.assign(ROLES, { neighbour: plain(71, M3.mother, { age: 50, height: 1.6, b
   shek: SHEK, 'su-wan': plain(77, M3.mother, { age: 48, height: 1.62, build: -.5 }, [.12, .02, .02]), officer: plain(78, M3.father, { age: 40, height: 1.75, build: .2 }, [.05, .06, .08]),
   /* the bosses as their bodies' builder dresses them */ lo: LO_BODY, yip: YIP_BODY, lin: LIN_HEAD_BODY, sung: SUNG_BODY,
   'second-girl': plain(82, M3.boy, { age: 7, height: 1.2 }, [.06, .12, .2]), 'smallest-girl': plain(83, M3.boy, { age: 5, height: 1.06 }, [.25, .16, .03]),
-  /* the bosses of the districts */ yiu: YIU_BODY, chow: CHOW_HEAD_BODY, fok: FOK_BODY, szeto: SZETO_HEAD_BODY, yeung: YEUNG_BODY, tsui: TSUI_BODY,
+  /* the bosses of the districts */ yiu: YIU_BODY, chow: CHOW_HEAD_BODY, fok: FOK_HEAD_BODY, szeto: SZETO_HEAD_BODY, yeung: YEUNG_BODY, tsui: TSUI_BODY,
   ping: plain(96, M3.father, { age: 27, height: 1.71, build: -.35 }, [.5, .56, .55]), 'ward-sister': plain(97, M3.mother, { age: 49, height: 1.64, build: .1 }, [.55, .6, .6]),
+  'cards-woman': plain(98, M3.mother, { age: 50, height: 1.58, build: -.3 }, [.09, .1, .13]), 'cards-son': plain(99, M3.father, { age: 24, height: 1.73, build: -.6 }, [.3, .29, .26]),
+  'brides-mother': plain(100, M3.mother, { age: 56, height: 1.57, build: .35 }, [.16, .03, .045]), groom: plain(101, M3.father, { age: 23, height: 1.72, build: -.3 }, [.42, .4, .36]), 'bows-sergeant': plain(102, M3.father, { age: 45, height: 1.86, build: .3 }, [.05, .06, .08]),
   'old-chu': plain(84, M3.father, { age: 70, height: 1.68, build: -.4 }, [.05, .05, .06]), latecomer: plain(85, M3.father, { age: 76, height: 1.62, build: -.3 }, [.08, .1, .065]),
   'eldest-girl': plain(79, M3.boy, { age: 9, height: 1.29 }, [.2, .05, .045]), cheung: plain(80, M3.father, { age: 44, height: 1.74, build: .5 }, [.12, .1, .07]), nam: plain(81, M3.father, { age: 17, height: 1.7, build: -.6 }, [.08, .08, .07]),
   /* with ?old: gangs that keep the head they are made with */ spear: SPEARS[0], collector: COLLECTOR, cleaver: GANG.cleaver_boy[0] });
@@ -69,21 +71,25 @@ export async function openBody(canvas: HTMLCanvasElement, ask: URLSearchParams):
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
   renderer.toneMapping = THREE.AgXToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   await renderer.init();
+  const written: [string, number][] = [];
+  { const nodes = (renderer as unknown as { _nodes: { _createNodeBuilder(o: { object?: THREE.Object3D }, m: THREE.Material): { build(...a: unknown[]): unknown } } })._nodes, was = nodes._createNodeBuilder; nodes._createNodeBuilder = function (o, m) { const b = was.call(this, o, m), build = b.build; b.build = function (...a) { const t = performance.now(), r = build.apply(this, a); written.push([`${m.name || m.type} on ${o.object?.name || o.object?.type}`, performance.now() - t]); return r; }; return b; }; }
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 60), lights = new Lights(renderer, scene, 1024);
-  const people: Hero[] = Array.from({ length: Number(ask.get('many') ?? 1) }, (_, i) => { const role = ROLES[ask.get('who') ?? '']; const h = role ? create(role.params, role.seed, 'hero', { ...('fittings' in role ? { fittings: role.fittings as Boss['fittings'] } : {}), outfit: { ...role.outfit, held: null, ...(ask.has('hatless') ? { hat: null } : {}) } }) : ask.get('who') === 'zhen' ? create(HER.params, 701, 'hero', { outfit: HER.outfit }) : ask.get('who') === 'ho' ? create(HO.params, 31, 'hero', { outfit: HO.outfit }) : create({}, 1, ask.has('phone') ? 'heroPhone' : 'hero'); h.group.name = `him ${i}`; scene.add(h.group); return h; });
-  const worn = ask.has('old') ? [] : await Promise.all(people.map((h) => Worn.on(h, ask.get('who') ?? 'ren-tao', { close: ask.has('close'), keep: ask.has('keep') })));
-  if (ask.get('who') === 'sung') for (const h of people) sungThings(h, 'head').sword.visible = false;
-  if (ask.get('who') === 'tsui') for (const h of people) { const { sword, hat } = tsuiThings(h, 'head'); sword.visible = false; hat.visible = ask.has('hat'); }
+  /* several names, with commas between: all of them stand in the middle and `show({ who })` picks the one that is seen */ const names = (ask.get('who') ?? '').split(','), apart = names.length < 2;
+  const people: Hero[] = Array.from({ length: apart ? Number(ask.get('many') ?? 1) : names.length }, (_, i) => { const who = names[i % names.length], role = ROLES[who]; const h = role ? create(role.params, role.seed, 'hero', { ...('fittings' in role ? { fittings: role.fittings as Boss['fittings'] } : {}), outfit: { ...role.outfit, held: null, ...(ask.has('hatless') ? { hat: null } : {}) } }) : who === 'zhen' ? create(HER.params, 701, 'hero', { outfit: HER.outfit }) : who === 'ho' ? create(HO.params, 31, 'hero', { outfit: HO.outfit }) : create({}, 1, ask.has('phone') ? 'heroPhone' : 'hero'); h.group.name = `him ${i}`; scene.add(h.group); return h; });
+  const worn = ask.has('old') ? [] : await Promise.all(people.map((h, i) => Worn.on(h, names[i % names.length] || 'ren-tao', { close: ask.has('close'), keep: ask.has('keep') })));
+  for (const [i, h] of people.entries()) if (names[i % names.length] === 'sung') sungThings(h, 'head').sword.visible = false;
+  for (const [i, h] of people.entries()) if (names[i % names.length] === 'tsui') { const { sword, hat } = tsuiThings(h, 'head'); sword.visible = false; hat.visible = ask.has('hat'); }
   if (ask.has('beard')) for (const w of worn) w.hang(falseBeard());
   if (ask.has('cap')) for (const w of worn) w.hang(paperCap());
-  const now = { does: ask.get('does') ?? 'stand', turn: Number(ask.get('turn') ?? 0), far: Number(ask.get('far') || 3), high: 1.45, aim: 1.35, fov: 40, light: (ask.get('light') ?? 'lamp') as keyof typeof RIGS, /** a look by name (faces/feel.ts) */ feel: ask.get('feel') as Feel | null, /** both hands behind the back, one of them: her duel */ tied: ask.has('tied'), /** the head bent down, 0 to 1 */ bow: Number(ask.get('bow') ?? 0), /** his hat before the cut */ whole: !ask.has('cut') };
-  const light = (): void => { if (ask.has('torch')) { lights.set({ ...RIGS.lamp, lamps: [{ colour: 0xfff0dc, power: 20, from: [1.1, -.1, .35], soft: 6, shadow: true }], glows: [], sky: [0x0a0c10, 0x060606, .1], room: 0x020203 }); return; } const k = now.light in RIGS ? now.light : 'lamp'; lights.set(RIGS[k]); };
+  const now = { who: names[0], does: ask.get('does') ?? 'stand', turn: Number(ask.get('turn') ?? 0), far: Number(ask.get('far') || 3), high: 1.45, aim: 1.35, fov: 40, light: (ask.get('light') ?? 'lamp') as keyof typeof RIGS, /** a look by name (faces/feel.ts) */ feel: ask.get('feel') as Feel | null, /** both hands behind the back, one of them: her duel */ tied: ask.has('tied'), /** the head bent down, 0 to 1 */ bow: Number(ask.get('bow') ?? 0), /** his hat before the cut */ whole: !ask.has('cut') };
+  const light = (): void => { if ((now.light as string) === 'above') { lights.set({ ...RIGS.lamp, lamps: [{ colour: 0xffb066, power: 14, from: [.05, 1.5, .28], soft: 5, shadow: true }], glows: [], sky: [0x1a1c20, 0x0c0a08, .25], room: 0x040404 }); return; } if (ask.has('torch')) { lights.set({ ...RIGS.lamp, lamps: [{ colour: 0xfff0dc, power: 20, from: [1.1, -.1, .35], soft: 6, shadow: true }], glows: [], sky: [0x0a0c10, 0x060606, .1], room: 0x020203 }); return; } const k = now.light in RIGS ? now.light : 'lamp'; lights.set(RIGS[k]); };
   light();
   const dark = darkPicture(renderer, scene, camera, { shade: false, glow: false, grade: false, phone: ask.has('phone') });
   let before = 0, frames = 0;
   const step = (dt: number): void => {
+    if (!apart) people.forEach((h, i) => { h.group.visible = names[i] === now.who; });
     const d = DOES[now.does] ?? DOES.stand, a = now.turn * Math.PI / 180;
-    people.forEach((h, i) => h.update(dt, { pos: { x: (i % 4 - (Math.min(4, people.length) - 1) / 2) * .9, y: DOWN, z: -Math.floor(i / 4) * .9 }, facing: a, vel: { x: Math.sin(a) * d.speed, y: 0, z: Math.cos(a) * d.speed }, grounded: true, mode: 'move', sprinting: d.sprinting ?? false, tied: now.tied, speak: d.speak ?? 0, ...(now.feel ? { face: FEELS[now.feel] } : {}), ...(now.bow ? { contact: { weight: 1, bow: now.bow } } : {}) } as HeroState));
+    people.forEach((h, i) => h.update(dt, { pos: apart ? { x: (i % 4 - (Math.min(4, people.length) - 1) / 2) * .9, y: DOWN, z: -Math.floor(i / 4) * .9 } : { x: 0, y: DOWN, z: 0 }, facing: a, vel: { x: Math.sin(a) * d.speed, y: 0, z: Math.cos(a) * d.speed }, grounded: true, mode: 'move', sprinting: d.sprinting ?? false, tied: now.tied, speak: d.speak ?? 0, ...(now.feel ? { face: FEELS[now.feel] } : {}), ...(now.bow ? { contact: { weight: 1, bow: now.bow } } : {}) } as HeroState));
   };
   const draw = (t: number): void => {
     const dt = Math.min(.05, (t - before) / 1000); before = t; step(dt);
@@ -95,7 +101,8 @@ export async function openBody(canvas: HTMLCanvasElement, ask: URLSearchParams):
   Object.assign(window, { __faces: { /** with ?old: put his head on while he stands in the picture, as the missions do */ wear: () => Promise.all(people.map((h) => Worn.on(h, ask.get('who') ?? 'ren-tao', { close: ask.has('close'), keep: ask.has('keep') }))), people, worn, renderer, scene, camera, now, triangles: { all: 0 }, step,
     /** a flash, 0 to 1, and how far he is gone, 0 to 1 */
     hit: async (lit: number, gone: number): Promise<void> => { for (const h of people) { h.lit.setScalar(lit); h.fade(gone); } await settle(20); },
-    show: async (o: Partial<typeof now>): Promise<void> => { Object.assign(now, o); light(); for (const w of worn) w.hat(now.whole); await settle(50); },
+    show: async (o: Partial<typeof now>): Promise<void> => { const lit = now.light; Object.assign(now, o); /* (new lights are new shaders for everybody) */ if (now.light !== lit) light(); for (const w of worn) w.hat(now.whole); await settle(50); for (let i = 0; i < 40 && !(worn[names.indexOf(now.who)]?.ready ?? true); i++) await settle(10); },
+    /** every shader text written so far: for what, and how many milliseconds it took */ written,
     /** milliseconds of drawing on the graphics card and of moving him, the middle one of `n` frames */
     time: async (n = 120): Promise<{ card: number; moving: number; draws: number; triangles: number }> => {
       renderer.setAnimationLoop(null);

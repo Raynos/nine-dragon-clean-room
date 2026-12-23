@@ -15,7 +15,7 @@ const wave = (x: number, s: number): number => Math.sin(x + s) * .5 + Math.sin(x
 
 /** woven threads, fuzz at the edge of sight */
 function cloth(colour: [number, number, number], threads: [number, number], shine: number, figured = false): THREE.Material {
-  const m = new THREE.MeshPhysicalNodeMaterial({ side: THREE.DoubleSide, roughness: .9, metalness: 0 }), p = uv().mul(vec3(threads[0], threads[1], 1).xy);
+  const m = new THREE.MeshPhysicalNodeMaterial({ side: THREE.DoubleSide, roughness: .9, metalness: 0, name: 'head: cloth' }), p = uv().mul(vec3(threads[0], threads[1], 1).xy);
   const warp = abs(fract(p.x).sub(.5)).mul(2), weft = abs(fract(p.y).sub(.5)).mul(2), worn: N = mx_noise_float(uv().mul(vec3(14, 5, 1).xy)).mul(.5).add(.5);
   m.colorNode = vec3(...colour).mul(warp.mul(.35).add(weft.mul(.35)).oneMinus().mul(.75).add(.4)).mul(mix(.55, 1.25, worn));
   if (figured) { // brocade: leaves woven in a paler, shinier thread

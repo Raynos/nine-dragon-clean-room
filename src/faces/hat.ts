@@ -98,7 +98,7 @@ export function hatGeometry(h: HatShape, size: Size = 'close'): THREE.BufferGeom
 }
 
 export function hatMaterial(h: HatShape, wet: N): THREE.Material {
-  const m = new THREE.MeshPhysicalNodeMaterial({ side: THREE.DoubleSide, metalness: 0 }), p = positionGeometry, kind = attribute('kind', 'float');
+  const m = new THREE.MeshPhysicalNodeMaterial({ side: THREE.DoubleSide, metalness: 0, name: 'head: straw hat' }), p = positionGeometry, kind = attribute('kind', 'float');
   const flat = Math.hypot(1, h.rise / h.radius), r = max(length(p.xz), .004), a = atan(p.x, p.z), down = r.mul(flat).add(mx_noise_float(p.mul(22)).mul(.0014));
   const outer = step(ROWS.hoop, down), touch = mix(ROWS.inner.touch, ROWS.outer.touch, outer), many = mix(ROWS.inner.many, ROWS.outer.many, outer).div(2 * Math.PI);
   const reach = sqrt(max(down.mul(down).sub(touch.mul(touch)), 1e-6)), lean0 = atan(reach, touch).mul(flat);
@@ -138,7 +138,7 @@ export function hatMaterial(h: HatShape, wet: N): THREE.Material {
 
 /** water hanging from the rim, not yet fallen */
 export function drops(h: HatShape, count = 150): THREE.InstancedMesh {
-  const g = new THREE.SphereGeometry(1, 10, 8), m = new THREE.MeshPhysicalNodeMaterial({ color: 0x0c0f14, roughness: .04, clearcoat: 1, clearcoatRoughness: .02, transparent: true, opacity: .5, envMapIntensity: 3 });
+  const g = new THREE.SphereGeometry(1, 10, 8), m = new THREE.MeshPhysicalNodeMaterial({ name: 'head: drops', color: 0x0c0f14, roughness: .04, clearcoat: 1, clearcoatRoughness: .02, transparent: true, opacity: .5, envMapIntensity: 3 });
   const mesh = new THREE.InstancedMesh(g, m, count), to = new THREE.Matrix4();
   for (let i = 0; i < count; i++) {
     const a = (i + .5 * rough(i, 2)) / count * 2 * Math.PI - Math.PI, big = Math.abs(rough(i * 1.7, 5)) ** 2, r = .0006 + .0019 * big, long = 1.15 + big * 1.1;
