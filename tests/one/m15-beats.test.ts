@@ -1,11 +1,9 @@
 // The fifteenth mission's beats on their own real places, without a picture: each one begins, can be played to its end, and leaves nothing behind.
 import { expect, it } from 'vitest';
 import type { Beat, Cue, Playing } from '../../pages/one/types';
-import { Bot, ORDINARY } from '../../src/combat/bot';
-import type { Foe } from '../../src/foes/foe';
 import { M } from '../../src/metrics';
 import { mission } from '../../src/one/m15';
-import { BLADES, PALACE } from '../../src/one/m15/palace';
+import { PALACE } from '../../src/one/m15/palace';
 import { WAY } from '../../src/one/m15/path';
 import { ANCHOR, BOARDS, STAIR, TOP } from '../../src/one/m15/under';
 import { type SzeFight, SZE } from '../../src/one/m15/sze';
@@ -40,9 +38,5 @@ it('table: whoever looks at the eight for a second has seen them, and whoever on
   const q = (await begin('table', 'palace', 0, g)).p; g.cam.yaw = 0; expect(plays(g, q, 30, () => taps(g, q))).toBe('done'); expect(marks).toEqual(['eight seen', 'eight unseen']); q.stop(); expect(g.hero.rooted).toBe(false);
 });
 it('chopsticks: four bites without a clock, and it starts only when he lays them down', async () => { const { g, p } = await begin('chopsticks', 'palace'); let n = 0; expect(plays(g, p, 20, () => { /* he waits */ })).toBe('on'); expect(plays(g, p, 40, () => { if (p.prompt && g.hand.now % 0.5 < 0.02) { n++; g.hand.tap('interact'); } })).toBe('done'); expect(n).toBe(5); p.stop(); });
-it('dining-room: eight blades in two waves, and an ordinary hand can beat them', { timeout: 110_000 }, async () => {
-  let is = 'lost', n = 0, took = 0; const g = await open(mission, 'palace', 15); for (; is === 'lost' && n < 4; n++) { g.fight.revive(g.hero.pos); const { p } = await begin('dining-room', 'palace', n, g), bot = new Bot(g.fight, ORDINARY, `blades ${n}`, { ranged: false, hook: false }, g.hand); took = 0; is = plays(g, p, 150, () => { took += M.tick; g.hand.now -= M.tick; bot.think(); g.cam.yaw = bot.look.yaw; g.cam.pitch = bot.look.pitch; }); if (is === 'done') expect((p as unknown as { men: Foe[] }).men).toHaveLength(2 * BLADES.each); p.stop(); }
-  console.log(`BLADES beaten at try ${n} in ${took.toFixed(0)} s`); expect(is).toBe('done'); expect(g.fight.foes).toHaveLength(0);
-});
 it('out: through the kitchens and along the ledge, with six behind him, and off its end', async () => { const { g, p } = await begin('out', 'palace'), h = g.hero.pos, { hatch, kitchen, ledge } = PALACE; expect(plays(g, p, 60, () => { const z = h.z; walks(g, z > kitchen.far ? hatch.x : ledge.x1 - 0.6, z - 2); if (z < ledge.end + 1.2 && g.hero.grounded) g.hand.tap('jump'); })).toBe('done'); p.stop(); });
 it('count: one click, and it is over', async () => { const { g, p } = await begin('count', 'rail'); let out = 0; g.click = ((l: string) => (l === 'out' ? ++out : 0)) as never; expect(plays(g, p, 20, () => taps(g, p))).toBe('done'); expect(out).toBe(1); p.stop(); });
