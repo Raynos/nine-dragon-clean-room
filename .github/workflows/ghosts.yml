@@ -1,0 +1,48 @@
+# Does he run into something that nobody sees (tests/zone/ghosts.test.ts)? It takes some 20 s a district, so it is not part of tests.yml: after a push only the districts
+# that it touched, and all of them once an hour.
+name: Ghosts
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/districts/**']
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Districts, with commas between them. Empty means all
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  # (a newer push takes the place of one that waits; what is left out by that comes with the next hour)
+  group: ghosts-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  ghosts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node tools/films.mjs .vite/films --city
+      - run: |
+          if [ "$EVENT" = push ]; then ONLY=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$GITHUB_SHA" --jq '[.files[].filename | select(startswith("src/districts/")) | split("/")[2]] | unique | join(",")'); [ -n "$ONLY" ] || exit 0; fi
+          echo "Districts: ${ONLY:-all}"
+          CITY=.vite/films/$(node -p "require('./pages/city/now.json').file.split('/').pop()") ONLY=$ONLY npx vitest run tests/zone/ghosts.test.ts --passWithNoTests
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          ONLY: ${{ inputs.only }}
+          GH_TOKEN: ${{ github.token }}
