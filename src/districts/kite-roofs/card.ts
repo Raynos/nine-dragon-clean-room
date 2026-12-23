@@ -11,6 +11,7 @@
 //   not here   neon, crowds, traffic
 //   next to    The Four Towers, Cloud Gardens (from x 205 on), and the street under the kite ridge
 import type { Card } from '../../zone/city/district';
+import { FOOT } from '../cloud-gardens/climb';
 import { ROOFTOPS } from './ridge';
 import { CLIMB, ENGINE, FOLDS, GABLES, HALL, PAINTED, STREET, TAILOR, TEA, TOWER, middle, on } from './where';
 
@@ -22,10 +23,11 @@ export const card: Card = {
   box: { min: { x: 161, y: 388, z: -228 }, max: { x: 205.5, y: 446, z: -97.5 } },
   walk: [{ min: { x: 161, y: 389.5, z: -179.4 }, max: { x: 205, y: 446, z: -98 } }, /* (the ridge: only up there, over its nets) */ { min: { x: 169.5, y: 416, z: -227.5 }, max: { x: 196, y: 446, z: -179 } }],
   ways: [
-    // the street goes on along the lip in the north; the stair to the red bridge; and the lanes between the houses into the gardens
+    // the street goes on along the lip in the north; and the gardeners' stair climbs from the back lane into the gardens (theirs: cloud-gardens/climb.ts)
     { ...street(-178.6, NORTH), wide: 8, high: 4, over: 8, to: 'kite-ridge' },
     // (the street's south end is none: it stops over the drop, behind a rope)
-    /* (its first flight begins in the south) */ { ...on(170.7, STREET, -128.1, NORTH), wide: 1.7, high: 2.3, to: 'cloud-gardens' }, { ...on(205.2, STREET, -134, EAST), wide: 72, high: 4, over: 5, to: 'cloud-gardens' },
+    // (nor is the red bridge, before whose end a gate stands shut, nor the lanes, which end at a cane fence)
+    { at: FOOT, facing: 0, wide: 1.2, high: 2.4, to: 'cloud-gardens' },
   ],
   // the fourteen houses with their plain roofs, the street's slabs and what is painted on both, and the stair to the red bridge
   covers: [FOLDS, CLIMB, TOWER, { min: { x: HALL.x - 5.7, y: 394.9, z: HALL.z - 5.2 }, max: { x: HALL.x + 5.7, y: 419.35, z: HALL.z + 5.3 } }, { min: { x: 174.6, y: 391, z: -170.2 }, max: { x: 205, y: 416.5, z: -98.2 } }, { min: { x: 163, y: 394.2, z: -180 }, max: { x: 186, y: 397.4, z: -96.8 } }],
