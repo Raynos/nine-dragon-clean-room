@@ -61,3 +61,9 @@ describe('from near to far', () => {
     expect(upTo(o, 30)).toBe(all); expect(upTo(o, 76)).toBeLessThan(all * .4); for (const d of [50, 76, 114, 152]) { expect(share(d), `${d} m`).toBeGreaterThan(.8); expect(share(d), `${d} m`).toBeLessThan(1.35); }
   });
 });
+it('a thing that has shrunk to nothing, such as a hidden piece of goods, goes along and stops nobody', async () => {
+  await ready(); const g = new THREE.SphereGeometry(1, 8, 6), at = g.attributes.position!, all = new THREE.BufferGeometry(), n = at.count, own = g.index!.array.length;
+  const pos = new Float32Array(n * 6); for (let i = 0; i < n; i++) { pos.set([at.getX(i), at.getY(i), at.getZ(i)], i * 3); pos.set([5, 5, 5], (n + i) * 3); }
+  all.setAttribute('position', new THREE.BufferAttribute(pos, 3)); all.setAttribute('normal', new THREE.BufferAttribute(new Float32Array([...g.attributes.normal!.array, ...g.attributes.normal!.array]), 3)); all.setIndex([...g.index!.array, ...[...g.index!.array].map((i) => i + n)]);
+  const { levels } = inOrder(all, { from: 45, size: .3 }); expect(levels.length).toBeGreaterThan(1); expect(levels[0]!.counts[0]).toBe(own * 2);
+});

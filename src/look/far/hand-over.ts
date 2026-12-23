@@ -96,6 +96,7 @@ function coarser(g: THREE.BufferGeometry, list: number[], off: number): number[]
   const at = g.attributes.position!, n = g.attributes.normal!, c = g.attributes.aTint, spots = new Map<string, number>(), here: number[][] = [], of = new Map<number, number>();
   for (const v of list) { if (of.has(v)) continue; const k = `${Math.round(at.getX(v) * 2000)},${Math.round(at.getY(v) * 2000)},${Math.round(at.getZ(v) * 2000)}`; let s = spots.get(k); if (s === undefined) { spots.set(k, s = here.length); here.push([]); } here[s]!.push(v); of.set(v, s); }
   const bare: number[] = []; for (let t = 0; t < list.length; t += 3) { const q = [of.get(list[t]!)!, of.get(list[t + 1]!)!, of.get(list[t + 2]!)!]; if (q[0] !== q[1] && q[1] !== q[2] && q[2] !== q[0]) bare.push(...q); }
+  if (!bare.length) return []; // (a thing that has shrunk to one spot has nothing to draw, and the simplifier takes no empty list)
   // a box with soft edges has a small open triangle at each corner, and nothing moves round an opening: they are shut
   const open = new Map<number, number>(), pairs = new Set<string>(); for (let t = 0; t < bare.length; t += 3) for (let k = 0; k < 3; k++) pairs.add(`${bare[t + k]},${bare[t + (k + 1) % 3]}`); for (const e of pairs) { const [x, y] = e.split(',').map(Number) as [number, number]; if (!pairs.has(`${y},${x}`)) open.set(x, y); }
   for (const [x, y] of [...open]) { const z = open.get(y); if (z !== undefined && open.get(z) === x) { bare.push(x, z, y); open.delete(x); open.delete(y); open.delete(z); } }
