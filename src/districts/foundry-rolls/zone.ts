@@ -25,7 +25,7 @@ export const zone: Ground = {
       [{ ...man('docker', 133.8, .2), own: HEAD }, man('tollgun', 136.4, -1.6), man('cleaver', 133, 2.6)],
     ] },
     { id: PATROL, name: 'Gate patrol', level: 12, hard: true, respawn: 90, mark: beat, walks: { by: WALK, pace: 1.15, notices: 6 }, box: { min: { x: Math.min(...px), y: FLOOR - 1.5, z: Math.min(...pz) }, max: { x: Math.max(...px), y: FLOOR + 2.5, z: Math.max(...pz) } }, bands: [
-      [{ ...guard('baton', 115.2, .3), own: Object.assign(sergeant(), { elite: true, name: 'Gate sergeant', hp: 2.2 }) }, guard('baton', 113.8, -.4), guard('shield', 113.8, 1.1)],
+      [{ ...guard('baton', 115.2, .3), own: Object.assign(sergeant(), { elite: true, name: 'Gate sergeant', hp: 1.3, dmg: 0.65 }) }, guard('baton', 113.8, -.4), guard('shield', 113.8, 1.1)],
     ] },
   ],
   jobs: each<Job>(card.id, 'contract', {

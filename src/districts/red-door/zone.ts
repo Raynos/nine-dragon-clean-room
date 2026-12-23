@@ -53,7 +53,7 @@ export const zoneNow = ({ spots } = card): Ground => ({
       [thief('runner', 14, 2.2), thief('docker', 15.4, 2.5), thief('cleaver', 16.7, 2)],
     ] },
   { id: PATROL, name: 'Company patrol', level: 3, hard: true, respawn: 90, mark: beat, walks: { by: { x: turn.x - beat.x, y: 0, z: turn.z - beat.z }, pace: 1.15, notices: 5 }, box: { min: { x: Math.min(...px), y: 191, z: Math.min(...pz) }, max: { x: Math.max(...px), y: 194, z: Math.max(...pz) } },
-    bands: [[{ ...guard(2.6, 1.7), own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant', /* (2.6 is mission 1's: here he comes with two guards) */ hp: 2 }) }, guard(1.2, 1), guard(1.2, 2.4)]] }],
+    bands: [[{ ...guard(2.6, 1.7), own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant', /* (2.6 is mission 1's: here he comes with two guards) */ hp: 1.4, dmg: 0.7 }) }, guard(1.2, 1), guard(1.2, 2.4)]] }],
   lamps: lampsNow('heap-top' in spots), finds: findsNow('heap-top' in spots),
   missions: spots.door!.at, /* (all of them: the noodle cart's among them, or nobody could eat there) */ spots: { ...spots, 'red-door': spots.door! },
   keepers: ['tailor'],

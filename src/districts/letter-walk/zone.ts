@@ -32,7 +32,7 @@ export const zone: Ground = {
   id: card.id, name: card.name, levels: [16, 18], spots: card.spots, people, finds, rares: [], keepers: ['tea'], quiet: [card.spots.tea!.at, card.spots.letters!.at],
   camps: [{ id: QUIET, name: 'The quiet men', level: 16, respawn: 110, mark: at(N, -.5, 3, .05), box: ground, roof: ground, bands: [
     [man('dashsword', .8, 2.4, 90), man('knives', -.8, 3.8, 90), man('spear', -1.8, 2.3, 100)],
-    [man('baton', .7, 3.7, 90), man('dashsword', -.9, 2.2, 80), man('sergeant', -2, 3.6, 90, Object.assign(sergeant(), { elite: true, hp: 3, name: 'The quietest man' }))],
+    [man('baton', .7, 3.7, 90), man('dashsword', -.9, 2.2, 80), man('sergeant', -2, 3.6, 90, Object.assign(sergeant(), { elite: true, hp: 1.8, dmg: 0.8, name: 'The quietest man' }))],
   ] }, { id: POST, name: 'Parcel thieves', level: 17, respawn: 110, mark: at(YARD, 0, 3, .05), box: yard, roof: yard, bands: [
     [thief('knives', 1.4, 2.4, 90), thief('knives', .2, 4.2, 100), thief('dashsword', -1.4, 2.6, 90)],
     [thief('knives', 1.2, 4, 90), thief('baton', -.2, 2.3, 90), thief('dashsword', -1.6, 3.9, 80)],

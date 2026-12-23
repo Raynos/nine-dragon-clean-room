@@ -39,7 +39,7 @@ export const zone: Ground = {
     [man('docker', -2.4, 48.2), man('cleaver', -0.6, 49.9), man('runner', -0.9, 48.3)],
   ] },
   { id: PATROL, name: 'Paper patrol', level: 9, hard: true, respawn: 90, mark: beat, walks: { by: { x: turn.x - beat.x, y: 0, z: turn.z - beat.z }, pace: 1.1, notices: 6 }, box: boxOf(SHELF),
-    bands: [[{ ...guard('baton', 2, -4.9), own: Object.assign(sergeant(), { elite: true, name: 'Name taker' }) }, guard('baton', 1.3, -4), guard('shield', 2.7, -3.9)]] }],
+    bands: [[{ ...guard('baton', 2, -4.9), own: Object.assign(sergeant(), { elite: true, name: 'Name taker', hp: 1.2, dmg: 0.6 }) }, guard('baton', 1.3, -4), guard('shield', 2.7, -3.9)]] }],
   jobs: [
     { id: 'temple-street.graves', name: 'Leave them their gold', text: 'Beat the grave robbers', of: 3, counts: of(ROBBERS), at: toCity(-3, 0.05, 32) },
     { id: 'temple-street.coffins', name: 'Nobody goes without', text: 'Beat the coffin thieves', of: 3, counts: of(COFFINS), at: toCity(-1.2, 0.05, 48.2) },

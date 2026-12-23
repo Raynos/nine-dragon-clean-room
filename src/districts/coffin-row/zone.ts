@@ -36,7 +36,7 @@ export const zone: Ground = {
       [c('torch', -55, .4), c('winchman', -52.2, 1.2)],
     ] }),
     camp(PATROL, 'Bed counters', 'low', -121, -98, { level: 9, hard: true, respawn: 90, mark: beat, walks: { by: { x: end.x - beat.x, y: 0, z: end.z - beat.z }, pace: 1.15, notices: 7 },
-      bands: [[{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, name: 'Bed counter' }), at: beat, facing: SOUTH }, p('shield', -120.6, .5), p('baton', -120.8, 1.7)]] }),
+      bands: [[{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, name: 'Bed counter', hp: 1.4, dmg: 0.7 }), at: beat, facing: SOUTH }, p('shield', -120.6, .5), p('baton', -120.8, 1.7)]] }),
   ],
   rares: [{ id: 'night-porter', name: 'Night Porter', from: 18, to: 6, days: 6, at: ['upper'], level: 9, foe: { kind: 'cleaver_boy', variant: 'night_porter', facing: SOUTH }, spots: { upper: on('high', -118.6, 1.2, .05) } }],
   jobs: [
