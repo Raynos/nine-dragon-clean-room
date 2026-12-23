@@ -19,11 +19,13 @@ import { children, shutter, STEEL } from './shutter';
 import { Stands, tells, told, type Told } from './talks';
 
 const near = (a: Vec, b: Vec, r: number, up = 1.6): boolean => Math.hypot(a.x - b.x, a.z - b.z) < r && Math.abs(a.y - b.y) < up;
+/** it says where he has to go: the round map, the metres and the marker follow it */
+type Going = Playing & { to: Vec | null };
 /** Step 1. He walks up to the door, and Kang has opened before he can knock */
 export const door: Beat = (c) => {
   const { game } = c; if (c.fresh) game.put('start'); const at = game.marks.door.at, kang = new Stands(game, 'kang', game.marks.kang); let t: Playing | null = null;
   const opens = (): Playing => (t ??= tells(game, FIST, [kang]));
-  return { get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { if (!t) { if (near(game.hero.pos, at, 1.7)) opens(); return 'on'; } return t.tick(dt); }, skip() { opens().skip?.(); }, draw: (dt, k) => t?.draw?.(dt, k), lens: (dt) => t?.lens?.(dt) ?? null, body: (dt) => t?.body?.(dt) ?? null, stop() { t?.stop(); kang.stop(); } };
+  return { get to() { return t ? null : at; }, get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { if (!t) { if (near(game.hero.pos, at, 1.7)) opens(); return 'on'; } return t.tick(dt); }, skip() { opens().skip?.(); }, draw: (dt, k) => t?.draw?.(dt, k), lens: (dt) => t?.lens?.(dt) ?? null, body: (dt) => t?.body?.(dt) ?? null, stop() { t?.stop(); kang.stop(); } } as Going;
 };
 /** the first line over Kang's shoulder, with the evening behind the one who wanted to knock */
 const FIST: Told = { id: 'fist-up', who: [['kang', 'kang']] };
@@ -35,19 +37,19 @@ const climbs = (o: { from: string; race?: boolean }): Beat => ({ game, fresh }) 
   if (fresh || game.hero.pos.y > BLOCK.down + 3) game.put(o.from); const said = new Set<string>(), yun = o.race ? new Stands(game, 'yun', game.marks.yun) : null; let t = 0;
   const cue = (c: string): void => { if (o.race && !said.has(c)) { said.add(c); game.cue(c); } };
   return {
-    hands: 'walk', offer: { press: 'grapple', text: 'Hook' },
+    hands: 'walk', to: game.marks.edge.at, offer: { press: 'grapple', text: 'Hook' },
     tick(dt) {
       t += dt; const p = game.hero.pos; for (const [f, c] of UP) if (p.y > BLOCK.down + (f - 1) * BLOCK.floor) cue(c); if (yun && t > 4) yun.stop();
       if (p.y < -0.4 || !game.hero.grounded || p.z > BLOCK.front) return 'on'; cue('roof-edge'); return 'done';
     }, stop() { yun?.stop(); },
-  };
+  } as Going;
 };
 export const race = climbs({ from: 'foot', race: true }), wall = climbs({ from: 'table' });
 
 /** Step 3. On to it, and the brake off */
 export const hoist: Beat = ({ game, fresh }) => {
   if (fresh) game.put('edge'); let go = false; const at = { x: HOIST.x, y: 0.12, z: HOIST.z };
-  return { hands: 'walk', offer: { press: 'interact', text: 'Let the brake off' }, tick: () => (go ? 'done' : 'on'), use: () => (near(game.hero.pos, at, 1.5) ? { at, word: 'Let the brake off', press() { go = true; game.sound('lever', at); game.cue('platform'); } } : null), stop() {} };
+  return { hands: 'walk', to: at, offer: { press: 'interact', text: 'Let the brake off' }, tick: () => (go ? 'done' : 'on'), use: () => (near(game.hero.pos, at, 1.5) ? { at, word: 'Let the brake off', press() { go = true; game.sound('lever', at); game.cue('platform'); } } : null), stop() {} } as Going;
 };
 /** the show's last two lines, through the wood, one after the other */
 const after = (...all: Beat[]): Beat => (c) => {
@@ -102,8 +104,8 @@ export const hand: Beat = ({ game }) => {
   game.put('start'); const over = survivors(game); const her = game.marks.zhen; let t: Playing | null = null, body: AtWork | null = null, wait = 0, up = false;
   const opens = (): void => { t ??= tells(game, { id: 'another-hand', who: [['zhen', 'zhen']], /* (she doesn't turn round to him: her face is seen from her other side, unless he stands there) */ ...(near(game.hero.pos, game.marks['zhen-eye'].at, 1) ? {} : { cuts: { know: { eye: 'zhen-eye', at: 'zhen', up: [1.42, 1.38], fov: 36 } } }) }, []); };
   return {
-    get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { up = true; wait += dt; if (t) return t.tick(dt); if (near(game.hero.pos, her.at, 2.6)) opens(); return 'on'; }, use: () => (!t && near(game.hero.pos, her.at, 12) && wait > 1 ? { at: her.at, word: 'Talk', press() { opens(); } } : null),
+    get to() { return t ? null : her.at; }, get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { up = true; wait += dt; if (t) return t.tick(dt); if (near(game.hero.pos, her.at, 2.6)) opens(); return 'on'; }, use: () => (!t && near(game.hero.pos, her.at, 12) && wait > 1 ? { at: her.at, word: 'Talk', press() { opens(); } } : null),
     draw(dt) { if (!game.zhen || !up) return; if (!body) { game.scene.add(game.zhen.group); body = new AtWork(game.zhen, { pos: her.at, facing: her.facing }); } body.draw(dt); }, lens: (dt) => t?.lens?.(dt) ?? null, body: (dt) => t?.body?.(dt) ?? null, stop() { t?.stop(); over(); },
-  };
+  } as Going;
 };
 export { talk, waits };

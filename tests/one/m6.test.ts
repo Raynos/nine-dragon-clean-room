@@ -123,6 +123,9 @@ describe('One More Cut', () => {
     const at: string[] = [], r = await plays({}, { until: 'wall', secs: 120, each: (g, id) => { const s = `${id} ${g.id}`; if (!at.includes(s)) at.push(s); if (g.id === 'terrace') expect(g.hero.pos.y).toBeGreaterThan(191.9); } }); expect(r.run.beat.id).toBe('wall'); expect(r.lost).toEqual([]);
     expect(at).toEqual(['door terrace', 'race block', 'platform block', 'last-scene block', 'his-play terrace', 'supper terrace']); expect(r.times.door, 'a short walk to the door').toBeLessThan(8);
   });
+  it('every beat in which he has to go somewhere says where', { timeout: 60_000 }, async () => {
+    for (const id of ['door', 'race', 'platform', 'wall', 'another-hand'] as const) { let at: Vec | null | undefined; await plays({}, { at: id, secs: 0.2, each: (_g, on, p) => { if (on === id) at ??= (p as Playing & { to?: Vec | null }).to; } }); expect(at, id).toBeTruthy(); }
+  });
   it('whoever leaves the table alone is told how long it has, gets a second chance at the edge, and hears why he lost it', { timeout: 100_000 }, async () => {
     const said: string[] = [], shares: number[] = []; let secs = 0, black: unknown = null;
     await plays({ table: 'leaves' }, { at: 'open-room', until: 'one-stair', secs: 150, enough: () => black !== null, each: (_g, _id, p) => { const q = p as Playing & { todo?: { text: string; share?: number } | null; black?: string | true }; if (typeof q.black === 'string') black = q.black; if (black) return; if (q.todo?.text.includes('table')) { secs += M.tick; said.push(q.todo.text); shares.push(q.todo.share!); } } });
