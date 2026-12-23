@@ -29,7 +29,7 @@ for (const card of open) test(`${card.id}: he gets to each of its camps on foot`
 /** Places on a floor that the district lays itself, where the felt ones end. The warm wall: south of the city's hall (tests/zone/chains.test.ts walks there).
  *  Kite Roofs: the wind engine and the ridge, where one comes by the wind or an iron (tests/districts/kite-roofs.test.ts flies there from the street, kite-roofs-edges.test.ts walks on).
  *  Goodnight Bridge: the net under the edge, down four steps in the railing (tests/districts/goodnight-bridge.test.ts) */
-const LAID: readonly string[] = ['first-station.pipe, place 2', 'kite-roofs.kite, place 2', 'goodnight-bridge.robe, place 1', ...Array.from({ length: 8 }, (_, i) => `kite-roofs.warning, place ${i + 1}`)];
+const LAID: readonly string[] = ['first-station.pipe, place 2', /* (tests/districts/letter-walk.test.ts) */ 'letter-walk.letter, place 1', 'letter-walk.letter, place 2', 'kite-roofs.kite, place 2', 'goodnight-bridge.robe, place 1', ...Array.from({ length: 8 }, (_, i) => `kite-roofs.warning, place ${i + 1}`)];
 /** the districts he can be in: each place of a contract that is no fight is on the way too, and near enough to use */
 for (const card of open) test(`${card.id}: he gets to every place of its other contracts`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), { spots } = card, from = (spots[BEHIND[card.id] ?? 'rise'] ?? spots.start ?? spots.stop ?? Object.values(spots)[0])!.at;

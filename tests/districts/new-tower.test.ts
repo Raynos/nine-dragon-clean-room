@@ -4,12 +4,12 @@ import { expect, test } from 'vitest';
 import { card } from '../../src/districts/new-tower/card';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
-import { ROUND, edges, lit, solids, storeyOf } from '../../src/districts/new-tower/foot';
+import { north, ROUND, edges, lit, solids, storeyOf } from '../../src/districts/new-tower/foot';
 import { makSolids } from '../../src/districts/new-tower/mak';
 import { load } from '../../src/districts/new-tower/look';
 import { shapes } from '../../src/districts/new-tower/shapes';
 import { people } from '../../src/districts/new-tower/people';
-import { BRIDGE, FLOORS, OUT, RAILS, SILL, STOREY, TOWER } from '../../src/districts/new-tower/plan';
+import { BRIDGE, FLOORS, LETTERS, OUT, RAILS, SILL, STOREY, TOWER } from '../../src/districts/new-tower/plan';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
@@ -25,7 +25,7 @@ test('shut, nobody gets past a gate or in under the tower anywhere round its foo
   // along a circle just inside the outer wall: every place is a foot, a window or a gate. The east gate is the west one after half a turn, .7 m further out: Mak's room is behind it
   const holds = (shut: boolean, x: number, z: number): boolean => solids(shut).some((q) => { const t = 2 * Math.atan2(q.rot?.y ?? 0, q.rot?.w ?? 1), dx = x - q.x, dz = z - q.z; return Math.abs(dx * Math.cos(t) - dz * Math.sin(t)) < q.hx + .3 && Math.abs(dx * Math.sin(t) + dz * Math.cos(t)) < q.hz + .3; });
   for (let z = 133.7; z < 146.4; z += .1) { expect(holds(true, 76.6, z), `z ${z}`).toBe(true); expect(holds(false, 76.6, z), `z ${z}`).toBe(false); expect(holds(true, 164.25, z), `east, z ${z}`).toBe(true); expect(holds(false, 164.25, z), `east, z ${z}`).toBe(false); }
-  for (let n = 0; n < 32; n++) if (![0, 15, 16, 31].includes(n)) for (let u = -2.4; u <= 2.4; u += .2) { const a = (n + .5) * 11.25 * Math.PI / 180, x = 120 + Math.cos(a) * 44.5 - Math.sin(a) * u, z = 140 + Math.sin(a) * 44.5 + Math.cos(a) * u; expect(holds(true, x, z), `bay ${n} at ${u}`).toBe(true); }
+  for (let n = 0; n < 32; n++) if (![0, 15, 16, 31, /* (rooms of the letter walk, with walls of their own) */ ...(north() ? LETTERS : [])].includes(n)) for (let u = -2.4; u <= 2.4; u += .2) { const a = (n + .5) * 11.25 * Math.PI / 180, x = 120 + Math.cos(a) * 44.5 - Math.sin(a) * u, z = 140 + Math.sin(a) * 44.5 + Math.cos(a) * u; expect(holds(true, x, z), `bay ${n} at ${u}`).toBe(true); }
 });
 test('the gate is shut until mission 18 is done, and what he bumps into says the same', async () => {
   const at = async (done: boolean) => { const l = await load({ done: () => done }); return { n: l.look!.shapes['new-tower-gate']!.triangles, stops: l.ground!.solids.some((q) => q.x > 76 && q.x < 77 && q.hx > 6) }; }, shut = await at(false), open = await at(true);

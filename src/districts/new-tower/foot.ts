@@ -4,25 +4,25 @@ import type { Solid } from '../../core/place';
 import { signShape } from '../../look/doors/fronts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { CARDS } from '../../zone/city/district';
-import { AFAR, ALL, BRIDGE, FLOORS, GATE, HALF, LANDING, OUT, PLATE, RAILS, SILL, STOREY, TOWER, WIDE, Y, face, floorsOf } from './plan';
+import { AFAR, ALL, BRIDGE, FLOORS, GATE, HALF, LANDING, LETTERS, NORTH, OUT, PLATE, RAILS, SILL, STOREY, TOWER, WIDE, Y, face, floorsOf } from './plan';
 
-const STONE: Paint = { scan: 'paving-granite', tint: [1.05, 1.02, .96], wet: .8, grime: .2 }, STRIP: Paint = { scan: 'paving-granite', tint: [.2, .25, .36], wet: 1, grime: .05 };
-const PALE: Paint = { scan: 'concrete-plain', tint: [1.5, 1.5, 1.46], wet: .3, grime: .06 }, FOOT: Paint = { scan: 'paving-granite', tint: [.74, .72, .68], wet: .5, grime: .3 }, TILE: Paint = { scan: 'tile-white', tint: [1.1, 1.06, .96], wet: .3, grime: .1 };
-const BRONZE: Paint = { scan: 'plain', tint: [.27, .19, .11], metal: .85, wet: .45, grime: .3 }, JADE: Paint = { scan: 'plain', tint: [.03, .066, .056], wet: .35, grime: .3 };
-const BRASS: Paint = { scan: 'plain', tint: [.5, .31, .11], metal: .9, wet: .6, grime: .15 }, IVORY: Paint = { scan: 'plain', tint: [1, .72, .4], glow: .1 }, SLIT: Paint = { scan: 'plain', tint: [1, .66, .34], glow: .16 }, DARK: Paint = { scan: 'plain', tint: [.1, .11, .12], wet: .9, grime: .1 };
+export const STONE: Paint = { scan: 'paving-granite', tint: [1.05, 1.02, .96], wet: .8, grime: .2 }, STRIP: Paint = { scan: 'paving-granite', tint: [.2, .25, .36], wet: 1, grime: .05 };
+export const PALE: Paint = { scan: 'concrete-plain', tint: [1.5, 1.5, 1.46], wet: .3, grime: .06 }, FOOT: Paint = { scan: 'paving-granite', tint: [.74, .72, .68], wet: .5, grime: .3 }, TILE: Paint = { scan: 'tile-white', tint: [1.1, 1.06, .96], wet: .3, grime: .1 };
+export const BRONZE: Paint = { scan: 'plain', tint: [.27, .19, .11], metal: .85, wet: .45, grime: .3 }, JADE: Paint = { scan: 'plain', tint: [.03, .066, .056], wet: .35, grime: .3 };
+export const BRASS: Paint = { scan: 'plain', tint: [.5, .31, .11], metal: .9, wet: .6, grime: .15 }, IVORY: Paint = { scan: 'plain', tint: [1, .72, .4], glow: .1 }, SLIT: Paint = { scan: 'plain', tint: [1, .66, .34], glow: .16 }, DARK: Paint = { scan: 'plain', tint: [.1, .11, .12], wet: .9, grime: .1 };
 const WARM = [1, .64, .32] as const, RAD = Math.PI / 180;
 /** story floors 1 to 40 of 70 are lit, those above stand furnished and dark */
 export const LIT = Math.round(FLOORS * 40 / 70);
 
 /** a railing along +x from 0 to `long`, its face to +z: a kerb, posts, thin bars, a broad handrail */
-function railing(s: Shape, long: number): void {
+export function railing(s: Shape, long: number): void {
   const bays = Math.max(1, Math.round(long / 2.06)), w = long / bays; s.box([0, 0, -.16], [long, .2, .16], STONE, { skip: 'y', bevel: .02 });
   for (let i = 0; i <= bays; i++) s.box([i * w - .05, .2, -.05], [i * w + .05, 1.08, .05], JADE, { skip: 'yY' });
   s.box([0, .3, -.02], [long, .34, .02], JADE); s.box([-.05, 1.06, -.07], [long + .05, 1.13, .07], BRONZE, { bevel: .015 });
   for (let i = 0; i < bays; i++) for (let k = 1; k < 13; k++) { const x = (i + k / 13) * w; s.box([x - .011, .34, -.011], [x + .011, 1.06, .011], JADE, { skip: 'yY' }); }
 }
 /** a lamp on a slim post: six panes of ivory glass between bronze ribs under a dark cap that curves up at its corners. They all stand alike, and all of them are lit */
-function post(s: Shape, at: V3): void {
+export function post(s: Shape, at: V3): void {
   s.at(at, 0, () => { s.tube([[0, 0, 0], [0, .5, 0]], .1, BRONZE, 10, true); s.tube([[0, .5, 0], [0, 3.1, 0]], .045, JADE, 8); s.tube([[0, 3.06, 0], [0, 3.12, 0]], .15, BRONZE, 6, true);
     const six = (k: number, r: number, y: number): V3 => [Math.cos(k * Math.PI / 3) * r, y, Math.sin(k * Math.PI / 3) * r], [lo, hi] = [3.12, 3.56];
     for (let k = 0; k < 6; k++) {
@@ -33,7 +33,7 @@ function post(s: Shape, at: V3): void {
     s.tube([[0, hi + .24, 0], [0, hi + .36, 0]], .022, BRASS, 6, true); s.lamp({ at: [0, 3.36, 0], colour: WARM, power: 52, reach: 9, kind: 'lamp' }); });
 }
 /** the house's own sign, a ring round nine points, flat before the plane z = `z` */
-function nine(s: Shape, x: number, y: number, z: number, r: number, by: Paint): void {
+export function nine(s: Shape, x: number, y: number, z: number, r: number, by: Paint): void {
   s.tube(Array.from({ length: 33 }, (_, i): V3 => [x + Math.cos(i * Math.PI / 16) * r, y + Math.sin(i * Math.PI / 16) * r, z]), r * .055, by, 5);
   for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) s.tube([[x + a * r * .38, y + b * r * .38, z - .01], [x + a * r * .38, y + b * r * .38, z + r * .07]], r * .115, by, 10, true);
 }
@@ -69,8 +69,10 @@ export function bridge(s: Shape, wet: Shape, walk = false): void {
 }
 /** may he out on to the ledge round the foot? As soon as that walk is open */
 export const walks = (): boolean => CARDS.some((c) => c.id === 'tower-walk' && !!c.open);
+/** and round the north side, to the people who write letters? */
+export const north = (): boolean => CARDS.some((c) => c.id === 'letter-walk' && !!c.open);
 /** the railings, one straight run after the other. `walk`: the way out on to the ledge round the foot stands open */
-const runs = (walk: boolean): { at: V3; turn: number; long: number; line: number }[] => RAILS.flatMap((line, n) => line.slice(1).flatMap((b, i) => { const a = line[i]!; if (walk && a[1] === OUT.z && b[1] === OUT.z) return []; const dx = b[0] - a[0], dz = b[1] - a[1]; return [{ at: [a[0], Y, a[1]] as V3, turn: Math.atan2(-dz, dx) / RAD, long: Math.hypot(dx, dz), line: n }]; }));
+const runs = (walk: boolean): { at: V3; turn: number; long: number; line: number }[] => RAILS.map((line, n) => (n || !north() ? line : [...line.slice(0, -2), NORTH.rail])).flatMap((line, n) => line.slice(1).flatMap((b, i) => { const a = line[i]!; if (walk && a[1] === OUT.z && b[1] === OUT.z) return []; const dx = b[0] - a[0], dz = b[1] - a[1]; return [{ at: [a[0], Y, a[1]] as V3, turn: Math.atan2(-dz, dx) / RAD, long: Math.hypot(dx, dz), line: n }]; }));
 
 /** how high the hills on the gate's glass stand `x` metres from its middle: the far ones, the middle ones, the near ones. The two peaks are beside the seal */
 const hills = (x: number, k: number): number => (k === 0 ? 1.75 + 1.15 * Math.max(0, 1 - Math.abs(Math.abs(x) - 1.15) / 1.5) + .16 * Math.sin(x * 3.1) : k === 1 ? 1.35 + .34 * Math.sin(x * 1.3 + 1) + .14 * Math.sin(x * 3.7) : .85 + .26 * Math.sin(x * .9 + 2.4) + .1 * Math.sin(x * 2.9 + 1));
@@ -100,8 +102,10 @@ export function leaves(s: Shape, shut: boolean): void {
 }
 /** beside its two gates the tower's feet stand open to the street: a high window of frosted glass in each, all the way round, so that nobody gets in past a gate */
 export const BAYS = ALL.filter((n) => n % HALF !== 0 && n % HALF !== HALF - 1);
+/** without those that stand open to the letter walk */
+const panes = (): readonly number[] => (north() ? BAYS.filter((n) => !(LETTERS as readonly number[]).includes(n)) : BAYS);
 export function bays(s: Shape): void {
-  for (const n of BAYS) { const { at, turn } = face(n, -.45); s.at(at, turn, () => { const w = 2.7, pane = 2 * w / 3; s.box([-w, 0, -.1], [w, .7, .06], FOOT, { skip: 'zxXy' }); s.box([-w, 4.6, -.1], [w, 5, .06], BRONZE, { skip: 'zxXY' });
+  for (const n of panes()) { const { at, turn } = face(n, -.45); s.at(at, turn, () => { const w = 2.7, pane = 2 * w / 3; s.box([-w, 0, -.1], [w, .7, .06], FOOT, { skip: 'zxXy' }); s.box([-w, 4.6, -.1], [w, 5, .06], BRONZE, { skip: 'zxXY' });
     for (let i = 0; i <= 3; i++) s.box([-w + i * pane - .05, .7, -.06], [-w + i * pane + .05, 4.6, .08], BRONZE, { skip: 'zyY' }); s.box([-w, 3.3, -.04], [w, 3.38, .07], BRONZE, { skip: 'zxX' }); s.quad([-w, .7, 0], [w, .7, 0], [w, 4.6, 0], [-w, 4.6, 0], { scan: 'plain', tint: [1, .6, .3], glow: .035 }); }); }
 }
 /** the passage from one of its walls: +z looks across it, x runs along it, 0 is 34.6 m from the tower's middle */
@@ -171,7 +175,7 @@ export const edges = (walk: boolean): Solid[] => runs(walk).map(({ at: [x, , z],
 export function solids(shut: boolean, walk = false): Solid[] {
   const { x: [x0], z: [z0, z1] } = BRIDGE, rot = (turn: number): Solid['rot'] => ({ x: 0, y: Math.sin(turn * RAD / 2), z: 0, w: Math.cos(turn * RAD / 2) });
   const across = ({ at: [x, , z], turn }: { at: V3; turn: number }, hx: number): Solid => ({ x, y: Y + 2.5, z, hx, hy: 2.5, hz: .2, rot: rot(turn), tone: 'wall' });
-  return [...(shut ? [across({ at: [SHUT.x + .15, Y, SHUT.z], turn: -90 }, SHUT.half + .1), across({ at: [EAST.x + .08, Y, EAST.z], turn: 90 }, SHUT.half + .1)] : []), ...BAYS.map((n) => across(face(n, -.5), 2.8)),
+  return [...(shut ? [across({ at: [SHUT.x + .15, Y, SHUT.z], turn: -90 }, SHUT.half + .1), across({ at: [EAST.x + .08, Y, EAST.z], turn: 90 }, SHUT.half + .1)] : []), ...panes().map((n) => across(face(n, -.5), 2.8)),
     ...runs(walk).map(({ at: [x, , z], turn, long }): Solid => ({ x: x + Math.cos(turn * RAD) * long / 2, y: Y + .56, z: z - Math.sin(turn * RAD) * long / 2, hx: long / 2, hy: .57, hz: .16, rot: rot(turn), tone: 'wall' })),
     ...LAMPS.flatMap((q) => [z0 + .55, z1 - .55].map((z): Solid => ({ x: x0 + q, y: Y + 1.6, z, hx: .1, hy: 1.6, hz: .1, tone: 'wall' }))),
     ...edges(walk),
