@@ -16,7 +16,7 @@ export const people: People = {
   stands: [
     // the counter's own guest; the porter who ties the dinner basket, and the one who holds the sacks off the rail
     stand('eats', -8.9, 37.4, 0, 'eat', 'customer', { by: -0.4 }), stand('ties-dinner', -3.4, 35, 90, 'strap', 'watcher'), stand('sacks', -3.5, 33.9, 180, 'up', 'watcher'),
-    stand('rope-seller', -15.7, 37.7, 180, 'calls', 'vendor', { by: 1.5 }), stand('rope-buyer', -15.7, 37.3, 0, 'haggles', 'customer', { by: -0.3 }), stand('tea-seller', -26, 37.8, 180, 'sell', 'vendor', { by: -1.1 }),
+    stand('rope-seller', -15.7, 39.45, 180, 'sell', 'vendor', { by: 0.45 }), stand('rope-buyer', -15.7, 37.6, 0, 'haggles', 'customer', { by: -1 }), stand('tea-seller', -26, 37.8, 180, 'sell', 'vendor', { by: -1.1 }),
     // at the winch: the man at the brake, one who listens for the bell; on the bench they wait for the lift
     stand('brake', -41.6, 37.7, 180, 'lean', 'watcher'), stand('hears-bell', -34, 34.6, 0, 'hears', 'watcher'), stand('waits-1', -55.7, 37.9, 180, 'tells', 'sitter'), stand('waits-2', -56.9, 37.9, 180, 'fan', 'sitter', { voice: 'granny' }),
     stand('mends', -52.75, 37.7, 180, 'fold', 'vendor', { by: 1 }), stand('looks', -18.8, 33.75, 180, 'rail', 'watcher'), stand('child', -53.6, 34.4, 180, 'wave', 'watcher', { child: true }), stand('looks-2', -65, 33.75, 180, 'rail', 'watcher'), stand('bridge', -100.5, 34.6, 180, 'phone', 'watcher'),
@@ -27,8 +27,8 @@ export const people: People = {
     // on the terrace, over everybody's heads
     { id: 'terrace-cook', at: toCity(...on(-31, 34.7, 5.44, -3.6)), facing: -31 * RAD, does: 'pot', role: 'watcher', dry: true }, { id: 'terrace-pulls', at: toCity(...on(-31, 30.3, 5.44, 0.4)), facing: (-31 + 180) * RAD, does: 'up', role: 'watcher', dry: true },
   ],
-  // who else is out: two pairs along the edge between the round table and the winch, one coming, one going
-  crowd: { places: [{ does: 'walks', along: arc(-22.5, -36, 35.4), many: 2 }, { does: 'walks', along: arc(-37, -23, 34.9), many: 2 }] },
+  // who else is out: two pairs along the edge between the round table and the winch, one coming, one going; and by the noodle shop three who come toward whoever gets out at the stop
+  crowd: { places: [{ does: 'walks', along: arc(-22.5, -36, 35.4), many: 2 }, { does: 'walks', along: arc(-37, -23, 34.9), many: 2 }, { does: 'walks', along: arc(-23, -3, 36.3), many: 3 }, { does: 'walks', along: arc(-3, -21, 36.85), many: 1 }] },
   rounds: [
     goes('up-down', [at(-5.4, 35.2), ...arc(-7, -42, 36.9), ...PAST, ...arc(-53, -63, 36.9), at(-64.4, 34.8)], 1.1, { stops: [{ at: 0, secs: 5 }, { at: 16, secs: 8, does: 'phone' }] }), goes('carries', [at(4.6, 60), at(4.6, 50), at(4, 41), ...arc(1, -36, 36.3), at(-34.7, 35.7)], 1, { carries: 'sack', stops: [{ at: 0, secs: 7 }, { at: 11, secs: 12, does: 'strap' }] }),
     goes('pole', [at(-55.4, 35.2), at(-53, 36.6), ...[...PAST].reverse(), ...arc(-42, -13, 36.6), at(-12.3, 35.4)], 0.95, { carries: 'pole', stops: [{ at: 0, secs: 9 }, { at: 13, secs: 6 }] }),

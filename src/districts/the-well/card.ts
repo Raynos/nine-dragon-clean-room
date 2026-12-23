@@ -28,12 +28,15 @@ export const card: Card = {
     /** where he comes in by the map, the post beside him towards the edge */ stop: mark(-1, 37, -90), street: mark(3, 37, -90), 'stair-head': { at: { x: 13, y: 226.05, z: 90.6 }, facing: 90 * RAD }, hall: { at: { x: 6, y: 211.05, z: 88 }, facing: 0 }, bridge: { at: { x: 6.9, y: 211.05, z: 74 }, facing: Math.PI }, 'west-end': mark(-97, 37, 90), crooked: { at: toCity(-2, 0.05, 16), facing: Math.PI }, terrace: mark(-31, 33.2, 180, 2.2, 5.45),
     // the noodle shop's counter; its edge is .13 m before the front
     noodles: mark(-5.8, 37.65, 0, 0.45), 'noodles-keeper': mark(-5.8, 39.45, 180, 0.45),
+    // the rope chandler's: he sells whatever has fallen off a hook as well
+    trader: mark(-15.7, 37.65, 0, 0.45), 'trader-keeper': mark(-15.7, 39.45, 180, 0.45),
     // for the winch house's story, and for a contract under the shrine; 2 m free round each
     story: mark(-37, 36.4, 0), contract: mark(-22.5, 37.1, 0), tap: mark(-65.4, 36.9, 0), rope: mark(-15.7, 37.4, 0),
     // the toll men's yard, 4 m free towards the street, their pen behind them; whoever is stronger than they; a rare one on the crooked bridge
     camp: mark(-84.4, 39, 180), elite: mark(-84.4, 42.6, 180), rare: { at: toCity(8, 0.05, 16.5), facing: Math.PI },
     // Mrs Yiu on her platform, and where he gets up after he lost to her: on the gangway, looking to it (lift.ts; the gate before it is in guards.ts)
     yiu: { at: toCity(0, 0.05, -2.7), facing: 0 }, 'yiu-in': { at: toCity(-4.6, 0.05, 9.7), facing: Math.atan2(4.8, -8) },
-    'find 1': mark(-16.6, 45.5, -90), 'find 2': mark(-31, 36.9, 0, 5.4, 5.45), view: mark(-28, 34, 180),
+    'find 1': mark(-16.6, 45.5, -90), 'find 2': mark(-31, 36.9, 0, 5.4, 5.45),
+    'find 3': { at: toCity(31, 0.05, 5.96), facing: Math.atan2(0.762, -0.647) }, 'find 4': { at: toCity(18, 3.8, 85), facing: 90 * RAD }, 'find 5': mark(-88, 45, 0), 'find 6': { at: toCity(7.9, 0.05, 68.4), facing: 90 * RAD }, view: mark(-28, 34, 180),
   },
 };
