@@ -4,6 +4,7 @@
 //   node tools/zone/by-keys.mjs <address> den=west-market.toll most=55     beats that gang (without `den`: whoever is awake); says how it went, as JSON
 //   node tools/zone/by-keys.mjs <address> hold=KeyW until='one.game.hero.pos.z>14' most=12     holds one key down until that is true in the page
 //   ... parry=0.5                                                          sees only every second blow coming (1 without it: he sees them all)
+//   ... sees=screen hand=fair  (or hand=slow)  a person's hand, who misses some of the signs: this says how hard a fight is
 //   ... sees=screen                                                        knows a blow only by what is drawn, and answers as late as a person does (`eyes`)
 //
 // `sees=screen` is the fair one: say with it how hard a fight is. Without it he asks the fight itself when a blow lands, which only shows that it can end.
@@ -15,9 +16,12 @@ import { pathToFileURL } from 'node:url';
 // A player who knows only what the screen shows. He presses the browser's real keys. Of a blow he knows the sign over the man (word and how full it is), the
 // bar on top, or the arrow at the edge; he answers after a person's delay, with a person's error. Men he sees only when they are in the picture (a wall
 // before them is not counted). The view is turned in code, but no faster than 200 degrees a second.
-//   const e = eyes(p, say); await e.fight(secs)      fights until nobody is left for 3 s, he is down, or the time is over; gives {won, down, secs, blows, answers, low, by}
-export function eyes(p, say, o = {}) {
-  const REACT = o.react ?? 250, ERROR = o.error ?? 65, TURN = 3.5, gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+//   const e = eyes(p, say); await e.fight(secs)      fights until nobody is left for 3 s, he is down, or the time is over; gives {won, down, secs, blows, answers, missed, low, by}
+// Whoever answers every sign is hurt by nobody, at any level: he shows that a fight can be won, and nothing about how hard it is. For that use one of these:
+/** a person's hand: `fair` misses one sign in five, `slow` one in three and is late */
+export const HANDS = { fair: { react: 280, error: 65, miss: .2 }, slow: { react: 380, error: 100, miss: .33 } };
+export function eyes(p, say, o = {}) { // (`o`: one of HANDS, or numbers of your own)
+  const MISS = o.miss ?? 0, REACT = o.react ?? 250, ERROR = o.error ?? 65, TURN = 3.5, gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
   const see = () => p.evaluate(() => { const g = window.one?.game, f = g?.fight; if (!g?.hero || !f) return null; const h = g.hero.pos, cam = g.camera, V = cam.position.constructor, shown = (e) => e && !e.hidden && e.getClientRects().length > 0;
     const men = f.foes.filter((m) => m.alive && m.awake && !m.yielded).map((m) => { const v = new V(m.pos.x, m.pos.y + 1.2, m.pos.z).project(cam); return { n: m.name, x: m.pos.x, y: m.pos.y, z: m.pos.z, d: Math.hypot(m.pos.x - h.x, m.pos.z - h.z), in: Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && v.z < 1 }; }).filter((m) => m.in);
     const signs = [...document.querySelectorAll('.mmo-warn')].filter(shown).map((e) => ({ is: e.className.split(' ')[1], word: e.querySelector('span')?.textContent ?? '', k: Number(/scaleY\(([\d.]+)/.exec(e.querySelector('i')?.style.transform ?? '')?.[1] ?? 0), at: e.style.transform }));
@@ -26,11 +30,11 @@ export function eyes(p, say, o = {}) {
     return { x: h.x, y: h.y, z: h.z, yaw: g.cam.yaw, hp: Math.round(f.fighter.hp), max: Math.round(f.fighter.maxHp), dead: f.fighter.down || !f.fighter.alive || f.fighter.hp <= 0, fighting: !!f.fighting, men, signs, arrows, talk: !!window.one.words?.talking, left: document.querySelector('.mmo-target:not([hidden]) strong')?.textContent ?? '' }; }).catch(() => null);
   const down = new Set(), hold = async (k, on) => { if (down.has(k) === on) return; if (on) down.add(k); else down.delete(k); await p.keyboard[on ? 'down' : 'up'](k); }, free = async () => { for (const k of [...down]) await hold(k, false); }, tap = async (k, ms = 55) => { await p.keyboard.press(k, { delay: ms }); };
   let turned = Date.now(); const turn = async (by) => { const now = Date.now(), most = TURN * Math.min(0.12, (now - turned) / 1000); turned = now; await p.evaluate((q) => window.one.game.cam.turn(-q, 0), Math.max(-most, Math.min(most, by))).catch(() => {}); }, to = (s, x, z) => { const a = Math.atan2(-(x - s.x), -(z - s.z)) - s.yaw; return Math.atan2(Math.sin(a), Math.cos(a)); };
-  const fight = async (secs, until) => { const c = Date.now(), r = { won: false, down: false, blows: 0, answers: 0, late: 0, hits: [], low: 9999, by: {} }; let seen = null, planned = null, lastCut = 0, quiet = 0, hp = null, cutGap = 420;
+  const fight = async (secs, until) => { const c = Date.now(), r = { won: false, down: false, blows: 0, answers: 0, missed: 0, late: 0, hits: [], low: 9999, by: {} }; let seen = null, planned = null, lastCut = 0, quiet = 0, hp = null, cutGap = 420;
     while (Date.now() - c < secs * 1000) { const s = await see(), now = Date.now(); if (!s) { await p.waitForTimeout(50); continue; } r.low = Math.min(r.low, s.hp); r.end = s.hp; r.max = s.max; if (s.dead) { r.down = true; break; } if (until?.(s)) break;
       if (hp !== null && s.hp < hp - 0.5) { const w = seen?.word || s.signs[0]?.word || 'no sign'; r.hits.push([w, Math.round(hp - s.hp)]); r.by[w] = (r.by[w] ?? 0) + Math.round(hp - s.hp); } hp = s.hp;
       // the sign nearest to landing; a new one is one whose filling began again
-      const g = [...s.signs].sort((a, b) => b.k - a.k)[0]; if (!g) { if (seen && now - seen.last > 120) seen = planned = null; } else if (!seen || g.k < seen.k - 0.15 || g.word !== seen.word) { seen = { word: g.word, is: g.is, k: g.k, k0: g.k, t0: now, last: now, done: false }; planned = null; } else { seen.k = g.k; seen.last = now; }
+      const g = [...s.signs].sort((a, b) => b.k - a.k)[0]; if (!g) { if (seen && now - seen.last > 120) seen = planned = null; } else if (!seen || g.k < seen.k - 0.15 || g.word !== seen.word) { seen = { word: g.word, is: g.is, k: g.k, k0: g.k, t0: now, last: now, done: Math.random() < MISS }; if (seen.done) r.missed++; planned = null; } else { seen.k = g.k; seen.last = now; }
       // he has understood it after his delay, and then goes by how fast it fills
       if (seen && !seen.done && now - seen.t0 >= REACT) { const v = (seen.k - seen.k0) / Math.max(1, seen.last - seen.t0); if (v > 0 && planned === null) planned = seen.last + (1 - seen.k) / v - (o.ahead ?? 130) + ERROR * gauss();
         if (planned !== null && now >= planned - 12) { seen.done = true; await hold('KeyW', false); r.answers++; if (seen.is === 'parry') await tap('KeyX', 80); else if (seen.is === 'dodge' || seen.is === 'clear') { await hold('KeyS', true); await tap('ShiftLeft', 60); await hold('KeyS', false); } else if (seen.is === 'jump') await tap('Space', 90); else await tap('KeyX', 80); continue; } }
@@ -65,10 +69,10 @@ const from = Date.now(), secs = () => +((Date.now() - from) / 1000).toFixed(1);
 if (o.hold) {
   await key('keyDown', o.hold); let is = false; while (!is && secs() < most) { is = await ask(`(()=>{try{return !!(${o.until ?? 'false'})}catch{return false}})()`) === true; if (!is) await nap(40); } await key('keyUp', o.hold); console.log(JSON.stringify({ is, secs: secs() }));
 } else if (o.sees === 'screen') {
-  const left = async () => (o.den ? await ask(`one.game.fight.dens.of(${JSON.stringify(o.den)}).filter((x)=>x.alive&&!x.yielded).length`) : 0), e = eyes(asPage, () => {}), was = await left(); let all = null;
+  const left = async () => (o.den ? await ask(`one.game.fight.dens.of(${JSON.stringify(o.den)}).filter((x)=>x.alive&&!x.yielded).length`) : 0), e = eyes(asPage, () => {}, HANDS[o.hand]), was = await left(); let all = null;
   if (o.den) { const at = await ask(`(()=>{const p=one.game.hero.pos,m=one.game.fight.dens.of(${JSON.stringify(o.den)}).filter((x)=>x.alive).sort((a,b)=>Math.hypot(a.pos.x-p.x,a.pos.z-p.z)-Math.hypot(b.pos.x-p.x,b.pos.z-p.z))[0];return m?{x:m.pos.x,z:m.pos.z}:null})()`); if (at) await e.walk(at.x, at.z, 2, 12, { until: async () => (await e.see())?.men.length > 0 }); }
   all = await e.fight(Math.max(1, most - secs())); const now = await left();
-  console.log(JSON.stringify({ won: !all.down && (o.den ? was > 0 && now === 0 : all.won), met: o.den ? was > 0 : all.blows > 0, felled: all.down, secs: secs(), blows: all.blows, answers: all.answers, lowest: all.low, left: now, by: all.by }));
+  console.log(JSON.stringify({ won: !all.down && (o.den ? was > 0 && now === 0 : all.won), met: o.den ? was > 0 : all.blows > 0, felled: all.down, secs: secs(), blows: all.blows, answers: all.answers, missed: all.missed, lowest: all.low, left: now, by: all.by }));
 } else {
   const den = JSON.stringify(o.den ?? null), LOOK = `(()=>{const g=one.game,f=g.fight,p=g.hero.pos,d=(x)=>Math.hypot(x.pos.x-p.x,x.pos.z-p.z),all=f.foes.filter((x)=>x.alive&&!x.yielded),his=all.filter((x)=>${den}===null?x.awake:x.den===${den}),near=all.filter((x)=>x.awake||his.includes(x)).sort((a,b)=>d(a)-d(b))[0];
     if(near) g.cam.yaw=Math.atan2(p.x-near.pos.x,p.z-near.pos.z);

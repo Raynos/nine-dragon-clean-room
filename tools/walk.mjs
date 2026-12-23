@@ -28,7 +28,7 @@ import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { NO_PICTURE, WEBGPU, serve } from './built-page.mjs';
-import { eyes } from './zone/by-keys.mjs';
+import { eyes, HANDS } from './zone/by-keys.mjs';
 
 const HERE = import.meta.dirname, words = process.argv.slice(2), prepares = words[0] === '--prepare'; if (prepares) words.shift();
 const [name, where, only] = words, file = join(HERE, 'walks', `${name}.mjs`);
@@ -141,7 +141,7 @@ const w = {
   /** opens the page and presses the save's row at the title, until he stands there. The next time it opens another page with the save as it is then, as '?m=9&at=cup': so
    *  each part of a mission can begin at its beat, and still has what the parts before have saved */
   open: async (query = walk.url ?? '?city=city', secs = 90) => {
-    if (ctx) { await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }).catch(() => {}); await rest(300); kept = await ctx.storageState(); await ctx.close(); } ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, hasTouch: !!walk.touch, isMobile: !!walk.touch, storageState: kept }); after = null; await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); page = await ctx.newPage(); its = { p: REAL ? page : held(page) }; its.e = eyes(its.p, say);
+    if (ctx) { await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }).catch(() => {}); await rest(300); kept = await ctx.storageState(); await ctx.close(); } ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, hasTouch: !!walk.touch, isMobile: !!walk.touch, storageState: kept }); after = null; await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); page = await ctx.newPage(); its = { p: REAL ? page : held(page) }; its.e = eyes(its.p, say, HANDS[walk.hand]);
     const wrong = (t) => { const one = String(t).split('\n').slice(0, 3).join(' | ').replaceAll(`${ORIGIN}/`, '').slice(0, 500); if (!errors.has(one)) { errors.add(one); say('   error in the page:', one); } };
     page.on('pageerror', (e) => wrong(e.stack ?? e)); page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico') && !after?.gone.has(r.url())) wrong(`${r.status()} for ${r.url()}`); }); page.on('console', (m) => { if (after?.old && /dynamically imported module|importing a module|unable to preload/i.test(m.text())) { say('   the page says:', m.text().split('\n')[0].slice(0, 300)); return; } if (m.type() === 'error' && !m.text().startsWith('Failed to load resource') || /^the city goes on without/.test(m.text())) wrong(m.text()); });
     const cd = devtools = await ctx.newCDPSession(page); fingers.clear(); await cd.send('Emulation.setFocusEmulationEnabled', { enabled: true }); const from = clock();
