@@ -50,8 +50,8 @@ async function open(): Promise<void> {
     const all = (await (await fetch(at('json'))).json() as { props: Record<string, PropFacts> }).props, small = /html/.test((await fetch(at('ktx2'), { method: 'HEAD' })).headers.get('content-type') ?? 'html') ? 'webp' : 'ktx2', props = await opener(all, at('bin'), at(small))(), g = new Green(), n = props.put(g, name, o), m = new THREE.Group(); m.add(props.mesh(g)); put(m); fit(m, hang); await stage.settle(12); return n;
   };
   /** a whole list on one floor in one picture, each thing brought to the same size, in the list's order from the left at the back; for one still a set */
-  const all = async (list: string, o: PutProp = {}, wide = 5): Promise<string> => {
-    const at = (end: string): string => laneUrl.replace('lane.bin', `${list}.${end}`), facts = (await (await fetch(at('json'))).json() as { props: Record<string, PropFacts> }).props, props = await opener(facts, at('bin'), at('ktx2'))(), m = new THREE.Group(), names = Object.keys(facts), rows = Math.ceil(names.length / wide);
+  const all = async (list: string, o: PutProp = {}, wide = 5, only?: string[]): Promise<string> => {
+    const at = (end: string): string => laneUrl.replace('lane.bin', `${list}.${end}`), facts = (await (await fetch(at('json'))).json() as { props: Record<string, PropFacts> }).props, props = await opener(facts, at('bin'), at('ktx2'))(), m = new THREE.Group(), names = only ?? Object.keys(facts), rows = Math.ceil(names.length / wide);
     names.forEach((name, i) => {
       const g = new Green(), size = facts[name]!.size, k = .86 / Math.max(size[0], size[1], size[2] * .8), one = new THREE.Group(); props.put(g, name, o); one.add(props.mesh(g)); one.updateMatrixWorld(true);
       const b = new THREE.Box3().setFromObject(one, true), c = b.getCenter(new THREE.Vector3()), row = Math.floor(i / wide); one.scale.setScalar(k); one.position.set((i % wide - (wide - 1) / 2) * 1.02 - c.x * k, -b.min.y * k, -1.05 + row * 1.12 - c.z * k); m.add(one);

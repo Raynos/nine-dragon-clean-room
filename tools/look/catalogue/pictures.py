@@ -36,7 +36,8 @@ elif sys.argv[1] == 'words':
                     cover.paste(ImageOps.flip(q) if y // ch % 2 else q, (x, y))
             p.paste(cover, (l, t))
         if 'write' in o:
-            song = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../src/look/letters/song.woff2')
+            # (the whole face the game's letters are cut from: the game's own file only holds what its sources write)
+            song = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../node_modules/@fontsource/noto-serif-tc/files/noto-serif-tc-chinese-traditional-900-normal.woff2')
             font, gap = ImageFont.truetype(song, round(o['high'] * h)), o.get('gap', 0) * o['high'] * h
             wide = sum(font.getlength(c) + gap for c in o['write']) - gap
             x, y, draw = o['at'][0] * w - (0 if o.get('left') else wide / 2), o['at'][1] * h, ImageDraw.Draw(p)

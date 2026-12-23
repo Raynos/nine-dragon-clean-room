@@ -7,6 +7,9 @@
 //
 // All have their front to +z and the middle of their foot at the origin. `medallion` is 3.84 m across and lies sunk in the floor: put at the floor's
 // height, only its top centimetre or two stands out. The lamp's glass glows. The map names the city's own districts, with the square in the south.
+// Our own (tools/look/catalogue/gate.py): `old-tree` in its stone seat (3.2 m across, the crown 4.5 m wide and 5.4 high, nothing but ribbons lower than 3.2;
+// its five lanterns glow at 3.4), `dragon-board` (2.6 x 1.2 m, on a wall: its middle lies .6 over its foot), `flower-tiers` (2 x 1.25 m) and
+// `performer-place` (2.4 x 2 m: a lion's head on its stand, the drum, a mat).
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './square.bin?url';
 import list from './square.json';
