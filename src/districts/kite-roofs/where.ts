@@ -20,6 +20,8 @@ export const houseOf = (id: string): House => { const h = HOUSES.find((q) => q.i
 export const GABLES = HOUSES.map(({ x, z, hx, hz, top }) => ({ min: { x: x - hx - 1.9, y: top - .06, z: z - hz - 1.5 }, max: { x: Math.min(205, x + hx + 1.9), y: Math.abs(z + 123.8) < hz + 5 ? Math.min(407.98, top + 6.4) : top + 6.4, z: z + hz + 1.5 } }));
 /** and what it paints on their fronts and on the street: shops with walls between them, kerbs, lamps. Not on the stair, and not before the engine house */
 export const PAINTED = [{ min: { x: 174, y: 395.05, z: -169.3 }, max: { x: 205, y: 407.3, z: -98.2 } }, { min: { x: 166, y: 395.08, z: -169 }, max: { x: 174, y: 399, z: -134.6 } }, { min: { x: 167, y: 395.08, z: -125 }, max: { x: 174, y: 399, z: -98.2 } },
+  // the city's struts between the wind engine's feet: hidden, for shapes.ts draws the engine, they still had bodies, and nobody came through between the legs
+  { min: { x: 175, y: 421.95, z: -179 }, max: { x: 184.6, y: 424.05, z: -169.4 } },
   // a board over the landing of the stair up the cliff: under it he has no room to take the next step
   { min: { x: 166.9, y: 394.8, z: -126.8 }, max: { x: 167.5, y: 394.96, z: -126.2 } }];
 /** the engine house at the street's north end, with the great wind engine on its roof */
@@ -28,6 +30,8 @@ export const ENGINE = { x: 179.8, z: -174.2, hx: 5.6, hz: 5.2, top: 419.7, /** t
 /** the wind engine: its slab and its four legs, where the city has them, from the foot to the head. The city's own are no longer drawn, for they take no lamp */
 export const LEGS = [[[184.234, 421, -175.32], [180.945, 435.7, -174.481]], [[180.967, 421, -169.817], [180.128, 435.7, -173.105]], [[175.463, 421, -173.083], [178.752, 435.7, -173.922]], [[178.73, 421, -178.587], [179.569, 435.7, -175.298]]] as const;
 export const TOWER = { min: { x: 173.2, y: 419.6, z: -180.9 }, max: { x: 186.5, y: 437.9, z: -167.5 } } as const;
+/** the board at the engine's back that turns it into the wind: the city's is one bare plank as large as a room */
+export const VANE = { min: { x: 169.9, y: 434.4, z: -181.4 }, max: { x: 176.2, y: 439.4, z: -175.2 } } as const;
 /** the counter of the tea house on the street: the middle of its front, on w3 */
 export const TEA = { x: 176.5, z: -136.45 } as const;
 /** the counter of the tailor's shop, on w1 by the travel stop: she sews kites, and coats of the same cloth */

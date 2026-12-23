@@ -8,7 +8,7 @@ import { STREET } from './where';
 const linear = (hex: number): readonly [number, number, number] => { const c = (n: number): number => ((n / 255) + .055) / 1.055; return [c(hex >> 16) ** 2.4, c((hex >> 8) & 255) ** 2.4, c(hex & 255) ** 2.4]; };
 const plain = (hex: number, k = 1.25): Paint => { const [r, g, b] = linear(hex); return { scan: 'plain', tint: [r * k, g * k, b * k], grime: .2 }; };
 const PAPER = [0xb95b49, 0xdca65d, 0x72866c, 0x555978, 0xd9b48a].map((h) => plain(h)), WOOD: Paint = { scan: 'wood-planks', tint: [1.35, .98, .66], wet: .1, grime: .3 }, BEAM: Paint = { scan: 'wood-dark', tint: [1.15, .86, .66], wet: .15, grime: .4 }, STRING: Paint = { scan: 'plain', tint: [.62, .5, .32] };
-const BACK: Paint = { scan: 'wood-dark', tint: [1, .72, .5], wet: .1, grime: .35 };
+/* (by day it lies in the towers' shadow: light wood, or the paper before it is not seen) */ const BACK: Paint = { scan: 'wood-planks', tint: [1.7, 1.3, .92], wet: .1, grime: .35 };
 const of = (i: number): Paint => PAPER[((i % PAPER.length) + PAPER.length) % PAPER.length]!;
 
 /** one bay, its back against the wall, open to +z */
@@ -35,9 +35,9 @@ function bay(s: Shape, half: number, n: number): void {
 /** both bays, and boards over the tower's bare wall to the north of them, where one looks at it from the stop */
 export function workshop(s: Shape): void {
   const { x0, z0, z1 } = SHOPS, half = (z1 - z0) / 4; [z1 - half, z0 + half].forEach((z, i) => s.at([x0 + .06, STREET, z], 90, () => bay(s, half, i * 3 + 1)));
-  for (let z = z0 - 9; z < z0 - .05; z += .3) s.box([x0 + .02, STREET - 1.4, z], [x0 + .07 + luck('board', z) * .03, STREET + 3.1 + luck('board', z + 70) * .12, z + .285], { scan: 'wood-dark', tint: [.95 + luck('board', z + 9) * .3, .76, .62], wet: .2, grime: .5 }, { skip: 'x' });
+  for (let z = z0 - 9; z < z0 - .05; z += .3) s.box([x0 + .02, STREET - 1.4, z], [x0 + .07 + luck('board', z) * .03, STREET + 3.1 + luck('board', z + 70) * .12, z + .285], { scan: 'wood-dark', tint: [1.6 + luck('board', z + 9) * .5, 1.3, 1.05], wet: .2, grime: .5 }, { skip: 'x' });
   // under both bays too: the tower's bright panes there outshone the goods
-  for (let z = z0 - 9, i = 0; z < z1 - .05; z += .5, i++) s.box([x0 + .02, STREET - 6.2 - luck('foot', i) * .3, z], [x0 + .07 + luck('foot', i + 50) * .03, STREET - (z < z0 ? 1.35 : .2), Math.min(z1, z + .485)], { scan: 'wood-dark', tint: [.6 + luck('foot', i + 90) * .2, .47, .39], wet: .2, grime: .5 }, { skip: 'x' });
+  for (let z = z0 - 9, i = 0; z < z1 - .05; z += .5, i++) s.box([x0 + .02, STREET - 6.2 - luck('foot', i) * .3, z], [x0 + .07 + luck('foot', i + 50) * .03, STREET - (z < z0 ? 1.35 : .2), Math.min(z1, z + .485)], { scan: 'wood-dark', tint: [1 + luck('foot', i + 90) * .35, .8, .66], wet: .2, grime: .5 }, { skip: 'x' });
   for (const y of [-2.6, -5]) s.box([x0 + .08, STREET + y, z0 - 9], [x0 + .15, STREET + y + .14, z1], BEAM);
   for (const y of [-.9, 1.1, 2.8]) s.box([x0 + .08, STREET + y, z0 - 9], [x0 + .14, STREET + y + .14, z0], BEAM);
   // above them, up to the third floor, the tower's windows are boarded up: dark panels between uprights, and three long rails with a pale upper edge

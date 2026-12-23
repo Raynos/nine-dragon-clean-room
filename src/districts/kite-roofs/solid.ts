@@ -36,7 +36,7 @@ export const END = { x0: 174.75, x1: 196.5, z: -98.25 } as const;
 const rim = (x: number, z: number, long: number, y0: number, y1: number, out: number): Solid => { const a = out * Math.PI / 360; return { tone: 'wall', x, y: (y0 + y1) / 2, z, hx: long / 2, hy: (y1 - y0) / 2, hz: .05, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) }, edge: 1 }; };
 const UNDER = STREET - .85, OVER = STREET + 9;
 export const rimsOf = (): Solid[] => [
-  rim(161.7, -145.8, 65.2, NET - .1, OVER, 270), rim(164.2, -178.3, 5.2, NET - .1, OVER, 180), rim(165.5, -113.3, 7.8, NET - .1, UNDER, 0), rim(169.3, -123.2, 20, NET - .1, UNDER, 90), rim(168.4, -139.9, 2.2, NET - .1, UNDER, 180),
+  rim(161.7, -145.8, 65.2, NET - .1, OVER, 270), /* (over it lies the riggers' store, riggers.ts) */ rim(164.2, -178.3, 5.2, NET - .1, STREET - .3, 180), rim(165.5, -113.3, 7.8, NET - .1, UNDER, 0), rim(169.3, -123.2, 20, NET - .1, UNDER, 90), rim(168.4, -139.9, 2.2, NET - .1, UNDER, 180),
   // the folding stair to the red bridge, from its second flight up: over its railings is the street, and nothing to land on. Open in the south at the top, to the bridge
   rim(STAIR.x - 1.95, -130.25, 8.7, STREET + 3.6, STAIR.top + 10, 270), rim(STAIR.x + 1.95, -130.25, 8.7, STREET + 3.6, STAIR.top + 10, 90), rim(STAIR.x, -134.65, 4, STREET + 3.6, STAIR.top + 10, 180), rim(STAIR.x, -126.05, 4, STREET + 3.6, BRIDGE.top - 2.4, 0),
   // and on both sides of the narrow piece from its top to the bridge

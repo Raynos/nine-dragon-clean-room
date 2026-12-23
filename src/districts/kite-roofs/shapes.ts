@@ -8,8 +8,10 @@ import type { Shapes } from '../../zone/city/shapes';
 import { luck, slack } from '../hanging-village/houses';
 import { GUSTS, type Gust } from './air';
 import { ridgeLook } from './ridge-shapes';
+import { riggers } from './riggers';
 import { AROUND, END, GAP, HIGH, LOFTS, NETS, PLANKS, RING, solidsOf } from './solid';
 import { climb, stair } from './stair';
+import { towerSides } from './tower-side';
 import { workshop } from './workshop';
 import { ENGINE, HALF, HALL, HOUSES, LEGS, NET, STREET, middle, type House } from './where';
 
@@ -19,6 +21,8 @@ const TILES: readonly RGB[] = [[.8, 1.05, 1.05], [1.35, .72, .55], [.85, 1.1, .9
 const DECKS: readonly Paint[] = [{ scan: 'wood-planks', tint: [1.35, 1.12, .84], wet: .2, grime: .5 }, { scan: 'paving-blocks', tint: [1.35, 1.2, 1.02], wet: .3, grime: .5 }, { scan: 'roof-tin', tint: [.86, 1, .98], wet: .3, grime: .55 }, { scan: 'concrete-stained', tint: [1.4, 1.35, 1.2], wet: .3, grime: .5 }];
 const mod = <T>(of: readonly T[], i: number): T => of[i % of.length]!;
 
+/** houses one can walk round: no cage of bars before a window down where he would step into it */
+class Yard extends Block { override hang(...a: Parameters<Block['hang']>): boolean { return a[0] === 'cage' && a[1][1] < GROUND + 2.2 ? false : super.hang(...a); } }
 /** four walls of a house down to the ground, or to a lower neighbour's roof */
 function walls(b: Block, h: House, i: number): void {
   const x0 = h.x - h.hx, x1 = h.x + h.hx, z0 = h.z - h.hz, z1 = h.z + h.hz, top = h.top - .5, shop = h.id.startsWith('w');
@@ -89,7 +93,7 @@ function ring(s: Shape, { x, z, r }: Gust): void {
 }
 /** the street on the lip, in strips of two metres; its edge, and posts with a rope: whoever steps over falls into the net */
 function street(s: Shape): void {
-  const stone: Paint = { scan: 'paving-slabs', tint: [1.3, 1.22, 1.24], wet: .3, grime: .32 }, y = STREET + .015;
+  /* (lighter, it was white in the noon sun) */ const stone: Paint = { scan: 'paving-slabs', tint: [1, .9, .82], wet: .3, grime: .36 }, y = STREET + .015;
   for (let z = -179.5; z < -97.5; z += 2) {
     const a = middle(z), c = middle(z + 2), n = Math.min(-97.5, z + 2), from = s.points; for (let i = 0; i < 6; i++) { const p = -HALF + i * HALF / 3, q = p + HALF / 3; s.quad([c + p, y, n], [c + q, y, n], [a + q, y, z], [a + p, y, z], stone, { normal: [0, 1, 0], uv: [[c + p, n], [c + q, n], [a + q, z], [a + p, z]] }); }
     // (in cells, each corner in its own tone: so the stones differ, and nothing shows a border)
@@ -167,18 +171,30 @@ function tower(s: Shape): void {
   LEGS.forEach((leg, i) => { const next = LEGS[(i + 1) % 4]!; for (const y of [424.6, 429.4, 433.4]) s.tube([on(leg, y), on(next, y)], .13, iron, 6, true); for (const [low, high] of [[424.6, 429.4], [429.4, 433.4]] as const) { s.tube([on(leg, low), on(next, high)], .05, dark, 5); s.tube([on(next, low), on(leg, high)], .05, dark, 5); } });
   s.at([179.591, 436.7, -174.355], turn, () => { s.box([-1.1, -1, -1.7], [1.1, 1, 1.7], iron, { bevel: .12 }); for (const z of [-1.2, 0, 1.2]) s.box([-1.14, -.9, z - .08], [1.14, 1.04, z + .08], dark, { bevel: .02 }); });
 }
+/** The board at its back: cream planks with a red border, cut like a swallow's tail at the end, and the swallow itself on both sides */
+function vane(s: Shape): void {
+  /* (from the street and the wind one sees it against the light: so the paint has a little of its own) */ const cream: Paint = { scan: 'plain', tint: [.8, .66, .42], grime: .35, glow: .16 }, edge: Paint = { scan: 'plain', tint: [.62, .1, .05], grime: .3, glow: .14 }, ink: Paint = { scan: 'plain', tint: [.05, .14, .2], grime: .2, glow: .05 }, iron: Paint = { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .3, grime: .4 };
+  s.at([173.14, 436.9, -178.18], 239.308, () => {
+    const n = 11, w = 5.2 / n, half = (z: number): number => 1.25 + (z + 2.6) / 5.2 * .85;
+    for (let i = 0; i < n; i++) { const z = -2.6 + i * w, h = half(z + w / 2), gap = i >= n - 3 ? (i - n + 4) * .42 : 0, paint = i === 0 || i >= n - 2 ? edge : cream; for (const e of [-1, 1]) s.box([-.05, e > 0 ? gap : -h, z + .012], [.05, e > 0 ? h : -gap, z + w - .012], paint, { bevel: .01 }); }
+    for (const e of [-1, 1]) { s.tube([[0, e * half(-2.6), -2.6], [0, e * half(2.6), 2.6]], .09, RED, 6, true); s.tube([[0, e * .7, -2.5], [0, e * .25, -5.2]], .07, iron, 6); }
+    // wings, body, tail: flat pieces a finger thick, nose to the engine
+    const bird: readonly (readonly [number, number])[][] = [[[-1.5, .1], [-.7, .3], [.5, .08], [.5, -.08], [-.7, -.3], [-1.5, -.1]], [[-.95, .2], [-.3, 1.15], [.55, 1.45], [.05, .85], [-.1, .2]], [[-.95, -.2], [-.3, -1.05], [.55, -1.3], [.05, -.8], [-.1, -.2]], [[.4, .1], [1.35, .55], [.75, .02]], [[.4, -.1], [1.35, -.55], [.75, -.02]]];
+    for (const x of [-.062, .062]) for (const f of bird) for (let i = 1; i + 1 < f.length; i++) { const v = (k: number): V3 => [x, f[k]![1], f[k]![0]], [a, b, c] = [v(0), v(i), v(i + 1)]; s.quad(a, b, c, a, ink); s.quad(a, c, b, a, ink); }
+  });
+}
 /** a lamp in a cage, let down on a long wire between the engine's legs: from the street one sees them stand against it */
 function engineLamp(s: Shape): void {
   const { x, z, deck } = ENGINE, y = deck + 6.4; s.tube([[x, y + .3, z], [x, y + 8, z]], .02, DARK, 4); s.box([x - .16, y - .2, z - .16], [x + .16, y + .2, z + .16], { scan: 'plain', tint: [1, .72, .42], glow: .6 }, { bevel: .07 }); s.box([x - .26, y + .2, z - .26], [x + .26, y + .3, z + .26], RED, { bevel: .03 });
   s.lamp({ at: [x, y - .4, z], colour: [1, .7, .42], power: 70, reach: 14, kind: 'lamp' });
 }
 export const shapes: Shapes = () => {
-  const b = new Block({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
+  const b = new Yard({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
   HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); hall(roofs.walls); { const w = HOUSES[0]!; roofs.walls.at([182.3, 399.5, w.z - w.hz], 180, () => arm(roofs.walls, 14)); }
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
-  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); dusk(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); ropes(out); lanterns(out); cutters(out); tower(out); engineLamp(out); workshop(out);
+  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); dusk(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); ropes(out); lanterns(out); cutters(out); tower(out); vane(out); engineLamp(out); workshop(out);
   // the fence to the gardens: cane, as high as two men
   for (let z = -170; z <= -98; z += .34) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) out.tube([[204.98, GROUND + y, -170], [204.98, GROUND + y, -98]], .05, DARK, 5);
-  const ridge = new Shape(); ridgeLook(ridge, out); const all = [b.walls, roofs.walls, ridge, ground, out];
-  return { look: { shapes: { 'kite-houses': b.walls, 'kite-roofs': roofs.walls, 'kite-ridge': ridge, 'kite-net': out }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet: ground }, prints: [], lamps: all.flatMap((s) => [...s.lamps]), solids: HOUSES.map((h) => ({ x: h.x, y: (GROUND + h.top) / 2, z: h.z, hx: h.hx, hy: (h.top - GROUND) / 2, hz: h.hz })), ground: { solids: solidsOf() } };
+  const ridge = new Shape(); ridgeLook(ridge, out); riggers(ridge); const sides = new Shape(); towerSides(sides); const all = [b.walls, roofs.walls, ridge, ground, out, sides];
+  return { look: { shapes: { 'kite-houses': b.walls, 'kite-roofs': roofs.walls, 'kite-ridge': ridge, 'kite-towers': sides, 'kite-net': out }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet: ground }, prints: [], lamps: all.flatMap((s) => [...s.lamps]), solids: HOUSES.map((h) => ({ x: h.x, y: (GROUND + h.top) / 2, z: h.z, hx: h.hx, hy: (h.top - GROUND) / 2, hz: h.hz })), ground: { solids: solidsOf() } };
 };

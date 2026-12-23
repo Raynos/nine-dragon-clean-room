@@ -13,15 +13,15 @@
 import type { Card } from '../../zone/city/district';
 import { FOOT } from '../cloud-gardens/climb';
 import { ROOFTOPS } from './ridge';
-import { CLIMB, ENGINE, FOLDS, GABLES, HALL, PAINTED, STREET, TAILOR, TEA, TOWER, middle, on } from './where';
+import { CLIMB, ENGINE, FOLDS, GABLES, HALL, PAINTED, STREET, TAILOR, TEA, TOWER, VANE, middle, on } from './where';
 
 const street = (z: number, turn: number, off = 0) => on(middle(z) + off, STREET, z, turn), SOUTH = 0, EAST = 90, NORTH = 180, WEST = 270;
 /** the lamps on the ridge burn until that mission is done, and never after it (ridge-lights.ts) */
 export const RIDGE_LAMPS = { until: 'm16' } as const;
 export const card: Card = {
   id: 'kite-roofs', number: 18, name: 'Kite Roofs',
-  box: { min: { x: 161, y: 388, z: -228 }, max: { x: 205.5, y: 446, z: -97.5 } },
-  walk: [{ min: { x: 161, y: 389.5, z: -179.4 }, max: { x: 205, y: 446, z: -98 } }, /* (the ridge: only up there, over its nets) */ { min: { x: 169.5, y: 416, z: -227.5 }, max: { x: 196, y: 446, z: -179 } }],
+  box: { min: { x: 158.5, y: 388, z: -228 }, max: { x: 205.5, y: 446, z: -97.5 } },
+  walk: [{ min: { x: 161, y: 389.5, z: -179.4 }, max: { x: 205, y: 446, z: -98 } }, /* (the ridge: only up there, over its nets) */ { min: { x: 169.5, y: 416, z: -227.5 }, max: { x: 196, y: 446, z: -179 } }, /* (the riggers' climb on the tower's east wall, and round its corner: riggers.ts) */ { min: { x: 158.5, y: 394, z: -199.6 }, max: { x: 167, y: 446, z: -176 } }],
   ways: [
     // the street goes on along the lip in the north; and the gardeners' stair climbs from the back lane into the gardens (theirs: cloud-gardens/climb.ts)
     { ...street(-178.6, NORTH), wide: 8, high: 4, over: 8, to: 'kite-ridge' },
@@ -30,7 +30,7 @@ export const card: Card = {
     { at: FOOT, facing: 0, wide: 1.2, high: 2.4, to: 'cloud-gardens' },
   ],
   // the fourteen houses with their plain roofs, the street's slabs and what is painted on both, and the stair to the red bridge
-  covers: [FOLDS, CLIMB, TOWER, { min: { x: HALL.x - 5.7, y: 394.9, z: HALL.z - 5.2 }, max: { x: HALL.x + 5.7, y: 419.35, z: HALL.z + 5.3 } }, { min: { x: 174.6, y: 391, z: -170.2 }, max: { x: 205, y: 416.5, z: -98.2 } }, { min: { x: 163, y: 394.2, z: -180 }, max: { x: 186, y: 397.4, z: -96.8 } }],
+  covers: [FOLDS, CLIMB, TOWER, VANE, { min: { x: HALL.x - 5.7, y: 394.9, z: HALL.z - 5.2 }, max: { x: HALL.x + 5.7, y: 419.35, z: HALL.z + 5.3 } }, { min: { x: 174.6, y: 391, z: -170.2 }, max: { x: 205, y: 416.5, z: -98.2 } }, { min: { x: 163, y: 394.2, z: -180 }, max: { x: 186, y: 397.4, z: -96.8 } }],
   gone: [...GABLES, ROOFTOPS], unpainted: PAINTED,
   // here one is meant to leap: off the lip into the net and the wind, from roof to roof, off the engine's slab and the bridge. Where that would be the end of him,
   // solid.ts holds him itself. Only the folding stair is left out: over its railings there is nothing but the street

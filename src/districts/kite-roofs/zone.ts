@@ -24,7 +24,9 @@ const BOARDS = { min: { x: 178.5, y: WALK - 1, z: -205 }, max: { x: 182.1, y: WA
 const spot = (m: { x: number; z: number }, y: number) => (x: number, z: number) => ({ x: m.x + x, y, z: m.z + z }), at = spot(FOOT, STREET + .05), yard = spot(YARD, 395.05), beat = spot(BEAT.from, BEAT.from.y), from = (den: string) => (f: Foe): boolean => f.den === den;
 const man = (id: string, x: number, z: number, turn: number, on = at): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: on(x, z), facing: turn * RAD });
 /** He flies a kite whose line is dressed with ground glass, and cuts down everybody else's */
-const cutter = (x: number, z: number, turn: number): DenFoe => { const own = OWN.knives!; return { ...man('knives', x, z, turn, yard), own: { ...own, elite: true, name: 'Kite cutter', hp: own.hp * 5, dmg: 2 } }; };
+const cutter = (x: number, z: number, turn: number): DenFoe => { const own = OWN.knives!; return { ...man('knives', x, z, turn, yard), own: { ...own, elite: true, name: 'Kite cutter', look: 'kite-cutter', hp: own.hp * 5, dmg: 2 } }; };
+/** his men, each with a folded kite on his back */
+const mate = (id: 'spear' | 'dashsword', x: number, z: number, turn: number): DenFoe => ({ ...man(id, x, z, turn, yard), own: { ...OWN[id]!, look: 'folded-kites' } });
 /** the seller on the street, by the first houses (people.ts) */
 const SELLER = people.stands.find((p) => p.id === 'seller')!.at;
 export const zone: Ground = {
@@ -33,8 +35,8 @@ export const zone: Ground = {
     [man('knives', -1.6, -1.8, 180), man('spear', .8, -.6, 170), man('dashsword', -.2, 1.9, 180)],
     [man('spear', -1.4, -1.2, 180), man('knives', 1.2, -1.6, 190), man('knives', .2, 1.7, 180)],
   ] }, { id: GLASS, name: 'Kite cutters', level: 18, respawn: 120, mark: yard(0, 0), box: { min: { x: YARD.x - 6.5, y: 394, z: YARD.z - 3.4 }, max: { x: YARD.x + 6.5, y: 397.6, z: YARD.z + 3.4 } }, bands: [
-    [cutter(1.4, 0, -90), man('spear', -1.6, -1.6, -90, yard), man('dashsword', -1.9, 1.5, -100, yard)],
-    [cutter(1.6, .4, -90), man('dashsword', -1.4, -1.8, -80, yard), man('spear', -1.5, 1.4, -90, yard)],
+    [cutter(1.4, 0, -90), mate('spear', -1.6, -1.6, -90), mate('dashsword', -1.9, 1.5, -100)],
+    [cutter(1.6, .4, -90), mate('dashsword', -1.4, -1.8, -80), mate('spear', -1.5, 1.4, -90)],
   ] }, { id: WATCH, name: 'Roof watch', level: 17, respawn: 120, roof: BOARDS, mark: beat(0, 0), box: { min: { x: BOARDS.min.x - 1, y: WALK - 1.5, z: BOARDS.min.z }, max: { x: BOARDS.max.x + 1, y: WALK + 3, z: BOARDS.max.z } },
     walks: { by: { x: BEAT.to.x - BEAT.from.x, y: 0, z: BEAT.to.z - BEAT.from.z }, pace: 1.2, notices: 7 }, bands: [[man('baton', 0, 0, 180, beat), man('rifle', .5, 1.7, 180, beat)]] }],
   jobs: [

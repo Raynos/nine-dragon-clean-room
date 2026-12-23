@@ -26,15 +26,17 @@ export function canopy(torn: number): { silk: THREE.BufferGeometry; lines: THREE
 }
 export interface Silk { group: THREE.Group; draw(dt: number, who: { six: SixOClock; pos: { x: number; y: number; z: number }; facing: number } | null): void; end(): void }
 export function silk(): Silk {
-  const group = new THREE.Group(), t = uniform(0), shapes = TORN.map((_, i) => canopy(i)), cloth = new THREE.MeshStandardNodeMaterial({ roughness: .55, side: THREE.DoubleSide, vertexColors: true, emissive: 0x2a1c10 }), cord = new THREE.MeshStandardNodeMaterial({ color: 0xcdbf9f, roughness: .8 }); group.name = 'a canopy of parachute silk'; group.visible = false;
+  const group = new THREE.Group(), t = uniform(0), shapes = TORN.map((_, i) => canopy(i)), cloth = new THREE.MeshStandardNodeMaterial({ roughness: .55, side: THREE.DoubleSide, vertexColors: true, emissive: 0x5a3a20 }), cord = new THREE.MeshStandardNodeMaterial({ color: 0xcdbf9f, roughness: .8 }); group.name = 'a canopy of parachute silk'; group.visible = false;
   // (the hem flutters, the top hardly)
   cloth.positionNode = positionLocal.add(vec3(0, sin(t.mul(11).add(positionLocal.x.mul(4)).add(positionLocal.z.mul(5))).mul(uv().y.mul(uv().y)).mul(.055), 0)); const dome = new THREE.Mesh(shapes[0]!.silk, cloth), lines = new THREE.Mesh(shapes[0]!.lines, cord); dome.castShadow = true; group.add(dome, lines);
+  // (against the evening sky he was a dark speck: a paper lantern swings at his belt, and the silk over him has its light)
+  const paper = new THREE.MeshStandardNodeMaterial({ color: 0xff9a4a, emissive: 0xff8a36, emissiveIntensity: 2.6, roughness: .9 }), lantern = new THREE.Mesh(new THREE.SphereGeometry(.17, 12, 8).scale(1, 1.2, 1), paper); lantern.position.set(.3, -SILK.lines - .62, .22); group.add(lantern);
   return {
     group,
     draw(dt, who) {
       t.value += dt; group.visible = !!who && who.six.canopy > .03 && who.six.phase !== 'stands'; if (!who || !group.visible) return; const { six, pos } = who, open = six.canopy, wide = .1 + .9 * open, s = shapes[Math.min(six.caught, shapes.length - 1)]!; if (dome.geometry !== s.silk) { dome.geometry = s.silk; lines.geometry = s.lines; }
-      group.position.set(pos.x, pos.y + SILK.shoulders + SILK.lines, pos.z); group.rotation.set(Math.sin(t.value * 1.3) * .05, who.facing, Math.sin(t.value * .9) * .07); group.scale.set(wide, 1.25 - .25 * open, wide);
+      group.position.set(pos.x, pos.y + SILK.shoulders + SILK.lines, pos.z); group.rotation.set(Math.sin(t.value * 1.3) * .05, who.facing, Math.sin(t.value * .9) * .07); group.scale.set(wide, 1.25 - .25 * open, wide); lantern.scale.set(1 / wide, 1, 1 / wide); lantern.position.x = .3 / wide; lantern.position.z = .22 / wide;
     },
-    end() { for (const s of shapes) { s.silk.dispose(); s.lines.dispose(); } cloth.dispose(); cord.dispose(); },
+    end() { for (const s of shapes) { s.silk.dispose(); s.lines.dispose(); } cloth.dispose(); cord.dispose(); lantern.geometry.dispose(); paper.dispose(); },
   };
 }
