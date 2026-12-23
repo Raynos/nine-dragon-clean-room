@@ -19,7 +19,10 @@ const spot = (along: number, out: number, turned: number): Mark => { const p = b
 export const card: Card = {
   id: 'kitchen-line-arm', partOf: 'kitchen-line', number: 3, name: 'Kitchen Line',
   box: { min: { x: -204, y: 248, z: 20 }, max: { x: -168, y: 270, z: 90 } },
-  walk: [{ min: { x: -203, y: 247, z: 18 }, max: { x: -170, y: 262, z: 89 } }],
+  // (from the terrace up: whoever glides off its edge lands on a roof at y 247 from which nothing leads up, and the city fetches him)
+  walk: [{ min: { x: -203, y: 249.2, z: 18 }, max: { x: -170, y: 262, z: 89 } }],
+  // a thin wall of the plain city behind the walk, solid and not to be seen
+  unpainted: [{ min: { x: -203, y: 250, z: 30 }, max: { x: -198.5, y: 253.5, z: 31.6 } }],
   ways: [
     { at: { x: -183.4, y: FOOT, z: 18 }, facing: 2.75, wide: 8, high: 5, to: 'kitchen-line' }, { at: { x: -191.5, y: FOOT, z: 38 }, facing: -0.35, wide: 8, high: 5, to: 'west-market' },
     // (the two openings in the walk's railing)

@@ -6,11 +6,13 @@ import type { Block } from '../../look/kit/block';
 import type { Paint, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import { streetShapes } from '../../look/street/look';
+import type { Solid } from '../../core/place';
+import { edge } from '../../zone/city/edges';
 import type { Shapes } from '../../zone/city/shapes';
 import { Paving, railSolid, RUST, WALL } from '../kitchen-line/again';
 import { beside, FOOT, TERRACE, WALK } from './card';
 import { FRONTS, NOTCH, PLAN } from './plan';
-import { CARTS, EDGE, out, ROWS, SEATS, STANDS, TABLES } from './where';
+import { CARTS, EDGE, out, RIM, ROWS, SEATS, STANDS, TABLES } from './where';
 
 const DEG = 180 / Math.PI;
 /** the bulbs' enamel */
@@ -41,18 +43,23 @@ function also(b: Block): void {
   for (const [s, o, turn] of [[3, 5, -90], [22, 5, -90], [42, 5, -90], [60, 5, -90]] as const) { const p = beside(s, o); b.draw('lampPost', [p.x, FOOT, p.z], p.turn * DEG + turn, { seed: s, open: true }); }
   for (const [name, s, o, seed] of [['cart', 60.5, 8, 2], ['cart', 61, 14.6, 5], ['crates', 61, 17.8, 4], ['pot', 0.4, 5.4, 3], ['pot', 12.2, 6.4, 6]] as const) { const p = beside(s, o); b.draw(name, [p.x, o > 5.6 ? TERRACE : FOOT, p.z], p.turn * DEG + 90, { seed }); }
   // a low wall at the terrace's edge, wide enough to sit on
-  for (let s = 0; s < 62; s += 6) { const p = beside(s, EDGE + 0.5), q = beside(s + 5.6, EDGE + 0.5), l = Math.hypot(q.x - p.x, q.z - p.z); b.walls.at([(p.x + q.x) / 2, TERRACE, (p.z + q.z) / 2], Math.atan2(-(q.z - p.z), q.x - p.x) * DEG, () => b.walls.box([-l / 2, 0, -0.22], [l / 2, 0.52, 0.22], WALL, { bevel: 0.04 })); }
+  for (const { x, z, long, turn } of rim()) b.walls.at([x, TERRACE, z], turn * DEG, () => b.walls.box([-long / 2 - 0.1, 0, -0.22], [long / 2 + 0.1, 0.52, 0.22], WALL, { bevel: 0.04 }));
 }
+
+/** its pieces: the middle, how long, how it is turned; `deg`: the way out over the drop */
+const rim = (): { x: number; z: number; long: number; turn: number; deg: number }[] => RIM.slice(1).map((q, i) => { const p = RIM[i]!, dx = q[0] - p[0], dz = q[1] - p[1]; return { x: (p[0] + q[0]) / 2, z: (p[1] + q[1]) / 2, long: Math.hypot(dx, dz), turn: Math.atan2(-dz, dx), deg: Math.atan2(dz, -dx) * DEG }; });
+/** (it begins at his feet, on the outer side of the wall: he may stand on that) */
+const held = (): Solid[] => [...rim().map(({ x, z, long, deg }) => edge([x + Math.sin(deg / DEG) * 0.2, TERRACE, z + Math.cos(deg / DEG) * 0.2, long / 2 + 0.2, 8.5, deg])), (() => { const { left: [ax, az], right: [bx, bz] } = NOTCH, l = Math.hypot(bx - ax, bz - az); return edge([(ax + bx) / 2, FOOT + 1.1, (az + bz) / 2, l / 2, 8, Math.atan2(bz - az, -(bx - ax)) * DEG]); })()];
 
 export const shapes: Shapes = () => {
   const { look, solids, lamps, prints } = streetShapes(PLAN, also), floor = new Paving(), way = [[-183.4, 18], ...WALK.slice(0, 3)] as const;
   look.wet = floor.shape; floor.strip(way, 5.7, 5.6, FOOT); /* and along the terrace what lies between West Market's railing, 3.8 m from the walk's middle, and the tables: the road itself is his */ floor.strip(WALK.slice(2, 8), 4.1, -3.8, FOOT); floor.strip(WALK.slice(2, 8), 5.7, -4.1, TERRACE + 0.02); floor.quad([[-192.5, 25], [-184, 25], [-184, 16], [-192.5, 16]], FOOT); for (let s = 0; s < 63; s += 7) { const e = s + 7, c = ([[s, 5.6], [s, EDGE + 1], [e, EDGE + 1], [e, 5.6]] as const).map(([a, o]) => { const p = beside(a, o); return [p.x, p.z] as const; }); floor.quad([...c].reverse(), TERRACE + 0.02); }
   const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number, turn: number): { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot: { x: number; y: number; z: number; w: number }; tone: 'wall' } => ({ x, y, z, hx, hy, hz, rot: { x: 0, y: Math.sin(turn / 2), z: 0, w: Math.cos(turn / 2) }, tone: 'wall' });
   const loose = ([[CARTS, PROPS], [SEATS, STATION]] as const).flatMap(([all, facts]) => all.map(([name, s, o, turn]) => { const p = beside(s, o), [wide, high, deep] = (facts as Readonly<Record<string, PropFacts>>)[name]!.size; return box(p.x, TERRACE + high! / 2, p.z, wide! / 2, high! / 2, deep! / 2, p.turn + turn / DEG); }));
-  const own = [ ...loose,
+  const own = [ ...loose, ...rim().map(({ x, z, long, turn }) => box(x, TERRACE + 0.26, z, long / 2 + 0.1, 0.26, 0.22, turn)),
     box(-191.2, FOOT + 4.6, 19.2, 3.7, 4.6, 1.3, Math.atan2(6.4, 3.7)),
     ...STANDS.map((s) => { const [x, , z] = out(s, 0, 0.5); return box(x, TERRACE + 0.5, z, s.wide / 2, 0.5, 0.5, s.turn / DEG); }), ...TABLES.map((q) => box(q.x, TERRACE + 0.4, q.z, 0.36, 0.4, 0.36, 0)),
     ...FRONTS.map((f) => { const dx = f.right[0] - f.left[0], dz = f.right[1] - f.left[1], l = Math.hypot(dx, dz); return box((f.left[0] + f.right[0]) / 2 + dz / l * 1.8, (FOOT + f.top) / 2, (f.left[1] + f.right[1]) / 2 - dx / l * 1.8, l / 2, (f.top - FOOT) / 2, 1.8, Math.atan2(-dz, dx)); }),
   ];
-  return { look, lamps, prints, solids, ground: { solids: [...floor.solids, railSolid(NOTCH, FOOT), ...own] } };
+  return { look, lamps, prints, solids, ground: { solids: [...floor.solids, railSolid(NOTCH, FOOT), ...own, ...held()] } };
 };

@@ -8,6 +8,9 @@ import { beside, TERRACE } from './card';
 const DEG = 180 / Math.PI;
 /** a row across the terrace every so many metres along the walk; the last part stays free, for whoever makes trouble there */
 export const ROWS = [14, 24, 34, 44, 54] as const, /** the terrace's far edge */ EDGE = 19.6;
+/** The low wall round the terrace's outer side, from the notch along the valley to West Market's railing, corner by corner (x, z). Behind it lies a roof 3 m lower
+ *  from which nobody gets up again: it is solid all the way, and an unseen edge stands over it */
+export const RIM: readonly (readonly [x: number, z: number])[] = [[-169.9, 28.5], ...[0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 62.4].map((s) => { const p = beside(s, EDGE + 0.5); return [p.x, p.z] as const; }), (() => { const p = beside(62.4, 4); return [p.x, p.z] as const; })()];
 const /** the stalls' middles, metres from the walk's */ ACROSS = [8.6, 13.2, 17.4] as const;
 export interface Stand { along: number; at: V3; turn: number; wide: number; seed: number; cooks: readonly KitchenName[] }
 const COOKS: readonly (readonly KitchenName[])[] = [['boiler', 'steamer'], ['wok-rail', 'boiler'], ['steamer', 'steamer'], ['wok-rack'], ['boiler', 'boiler']];
