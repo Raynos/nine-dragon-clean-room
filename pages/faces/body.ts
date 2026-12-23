@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { create, type Hero } from '../../src/hero/hero';
 import type { Outfit } from '../../src/hero/garments';
 import type { HeroState } from '../../src/hero/state';
+import { FEELS, type Feel } from '../../src/faces/feel';
 import { Worn } from '../../src/faces/worn';
 import { falseBeard } from '../../src/faces/false-beard';
 import { paperCap } from '../../src/faces/paper-cap';
@@ -19,6 +20,12 @@ import { SHEK } from '../../src/foes/bosses/shek-body';
 import { LIN_HEAD_BODY } from '../../src/foes/bosses/lin-body';
 import { LO_BODY } from '../../src/foes/bosses/lo-body';
 import { SUNG_BODY, sungThings } from '../../src/foes/bosses/sung-body';
+import { CHOW_HEAD_BODY } from '../../src/foes/bosses/chow-body';
+import { FOK_BODY } from '../../src/foes/bosses/fok-body';
+import { SZETO_HEAD_BODY } from '../../src/foes/bosses/szeto-body';
+import { TSUI_BODY, tsuiThings } from '../../src/foes/bosses/tsui-body';
+import { YEUNG_BODY } from '../../src/foes/bosses/yeung-body';
+import { YIU_BODY } from '../../src/foes/bosses/yiu-body';
 import { YIP_BODY } from '../../src/foes/bosses/yip-body';
 import { COLLECTOR } from '../../src/foes/bosses/elites';
 import { SPEARS } from '../../src/foes/clips/gatemen';
@@ -47,6 +54,7 @@ Object.assign(ROLES, { neighbour: plain(71, M3.mother, { age: 50, height: 1.6, b
   shek: SHEK, 'su-wan': plain(77, M3.mother, { age: 48, height: 1.62, build: -.5 }, [.12, .02, .02]), officer: plain(78, M3.father, { age: 40, height: 1.75, build: .2 }, [.05, .06, .08]),
   /* the bosses as their bodies' builder dresses them */ lo: LO_BODY, yip: YIP_BODY, lin: LIN_HEAD_BODY, sung: SUNG_BODY,
   'second-girl': plain(82, M3.boy, { age: 7, height: 1.2 }, [.06, .12, .2]), 'smallest-girl': plain(83, M3.boy, { age: 5, height: 1.06 }, [.25, .16, .03]),
+  /* the bosses of the districts */ yiu: YIU_BODY, chow: CHOW_HEAD_BODY, fok: FOK_BODY, szeto: SZETO_HEAD_BODY, yeung: YEUNG_BODY, tsui: TSUI_BODY,
   ping: plain(96, M3.father, { age: 27, height: 1.71, build: -.35 }, [.5, .56, .55]), 'ward-sister': plain(97, M3.mother, { age: 49, height: 1.64, build: .1 }, [.55, .6, .6]),
   'old-chu': plain(84, M3.father, { age: 70, height: 1.68, build: -.4 }, [.05, .05, .06]), latecomer: plain(85, M3.father, { age: 76, height: 1.62, build: -.3 }, [.08, .1, .065]),
   'eldest-girl': plain(79, M3.boy, { age: 9, height: 1.29 }, [.2, .05, .045]), cheung: plain(80, M3.father, { age: 44, height: 1.74, build: .5 }, [.12, .1, .07]), nam: plain(81, M3.father, { age: 17, height: 1.7, build: -.6 }, [.08, .08, .07]),
@@ -65,16 +73,17 @@ export async function openBody(canvas: HTMLCanvasElement, ask: URLSearchParams):
   const people: Hero[] = Array.from({ length: Number(ask.get('many') ?? 1) }, (_, i) => { const role = ROLES[ask.get('who') ?? '']; const h = role ? create(role.params, role.seed, 'hero', { ...('fittings' in role ? { fittings: role.fittings as Boss['fittings'] } : {}), outfit: { ...role.outfit, held: null, ...(ask.has('hatless') ? { hat: null } : {}) } }) : ask.get('who') === 'zhen' ? create(HER.params, 701, 'hero', { outfit: HER.outfit }) : ask.get('who') === 'ho' ? create(HO.params, 31, 'hero', { outfit: HO.outfit }) : create({}, 1, ask.has('phone') ? 'heroPhone' : 'hero'); h.group.name = `him ${i}`; scene.add(h.group); return h; });
   const worn = ask.has('old') ? [] : await Promise.all(people.map((h) => Worn.on(h, ask.get('who') ?? 'ren-tao', { close: ask.has('close'), keep: ask.has('keep') })));
   if (ask.get('who') === 'sung') for (const h of people) sungThings(h, 'head').sword.visible = false;
+  if (ask.get('who') === 'tsui') for (const h of people) { const { sword, hat } = tsuiThings(h, 'head'); sword.visible = false; hat.visible = ask.has('hat'); }
   if (ask.has('beard')) for (const w of worn) w.hang(falseBeard());
   if (ask.has('cap')) for (const w of worn) w.hang(paperCap());
-  const now = { does: ask.get('does') ?? 'stand', turn: Number(ask.get('turn') ?? 0), far: Number(ask.get('far') || 3), high: 1.45, aim: 1.35, fov: 40, light: (ask.get('light') ?? 'lamp') as keyof typeof RIGS, /** both hands behind the back, one of them: her duel */ tied: ask.has('tied'), /** the head bent down, 0 to 1 */ bow: Number(ask.get('bow') ?? 0), /** his hat before the cut */ whole: !ask.has('cut') };
+  const now = { does: ask.get('does') ?? 'stand', turn: Number(ask.get('turn') ?? 0), far: Number(ask.get('far') || 3), high: 1.45, aim: 1.35, fov: 40, light: (ask.get('light') ?? 'lamp') as keyof typeof RIGS, /** a look by name (faces/feel.ts) */ feel: ask.get('feel') as Feel | null, /** both hands behind the back, one of them: her duel */ tied: ask.has('tied'), /** the head bent down, 0 to 1 */ bow: Number(ask.get('bow') ?? 0), /** his hat before the cut */ whole: !ask.has('cut') };
   const light = (): void => { if (ask.has('torch')) { lights.set({ ...RIGS.lamp, lamps: [{ colour: 0xfff0dc, power: 20, from: [1.1, -.1, .35], soft: 6, shadow: true }], glows: [], sky: [0x0a0c10, 0x060606, .1], room: 0x020203 }); return; } const k = now.light in RIGS ? now.light : 'lamp'; lights.set(RIGS[k]); };
   light();
   const dark = darkPicture(renderer, scene, camera, { shade: false, glow: false, grade: false, phone: ask.has('phone') });
   let before = 0, frames = 0;
   const step = (dt: number): void => {
     const d = DOES[now.does] ?? DOES.stand, a = now.turn * Math.PI / 180;
-    people.forEach((h, i) => h.update(dt, { pos: { x: (i % 4 - (Math.min(4, people.length) - 1) / 2) * .9, y: DOWN, z: -Math.floor(i / 4) * .9 }, facing: a, vel: { x: Math.sin(a) * d.speed, y: 0, z: Math.cos(a) * d.speed }, grounded: true, mode: 'move', sprinting: d.sprinting ?? false, tied: now.tied, speak: d.speak ?? 0, ...(now.bow ? { contact: { weight: 1, bow: now.bow } } : {}) } as HeroState));
+    people.forEach((h, i) => h.update(dt, { pos: { x: (i % 4 - (Math.min(4, people.length) - 1) / 2) * .9, y: DOWN, z: -Math.floor(i / 4) * .9 }, facing: a, vel: { x: Math.sin(a) * d.speed, y: 0, z: Math.cos(a) * d.speed }, grounded: true, mode: 'move', sprinting: d.sprinting ?? false, tied: now.tied, speak: d.speak ?? 0, ...(now.feel ? { face: FEELS[now.feel] } : {}), ...(now.bow ? { contact: { weight: 1, bow: now.bow } } : {}) } as HeroState));
   };
   const draw = (t: number): void => {
     const dt = Math.min(.05, (t - before) / 1000); before = t; step(dt);

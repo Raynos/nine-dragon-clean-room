@@ -10,6 +10,7 @@ import type { GangRole } from '../hero/gang';
 import { emptyHands } from '../hero/anim/pose';
 import { create, type CreateOptions, type Hero } from '../hero/hero';
 import type { Parts } from '../yard/parts';
+import type { FacePose } from '../hero/anim/face';
 import type { HeroState } from '../hero/state';
 import { bears, type Bearing } from './bearing';
 
@@ -43,6 +44,8 @@ export class Standing implements Extra {
   bears: Bearing | null = null;
   /** has the word just now: his hands go with it */
   speaks: (() => boolean) | null = null;
+  /** what shows on the face meanwhile (faces/feel.ts); null is a face at rest */
+  feels: (() => FacePose | null) | null = null;
   /** the lens, for somebody who only sits or stands there: he then moves more seldom the farther off he is. Not while he walks or speaks; whoever has a part in something takes it away */
   idle: PerspectiveCamera | null = null; private due = 0; private turn = 0;
   private readonly seed: number;
@@ -67,7 +70,7 @@ export class Standing implements Extra {
     // (half a second under the floor is enough; after that it would only cost)
     if (this.under && ++this.warm > 30) { this.body.group.visible = false; return; }
     this.due += dt; const calm = !!this.idle && !this.under && !this.to && !this.speaks?.(); if (calm && (++this.turn + this.seed) % seldom(this.idle!, this.pos)) return; dt = calm ? Math.min(0.1, this.due) : dt; this.due = 0; this.body.calm = calm;
-    const { st, pos } = this; Object.assign(st.pos, pos); st.pos.y -= this.under; st.facing = this.facing; const at = this.looks?.() ?? null; st.lookAt = at && { x: at.x, y: at.y + 1.5, z: at.z }; st.speak = this.speaks?.() ? 1 : 0; if (this.bears || st.stance?.startsWith('bears')) bears(st, this.bears, this.seed);
+    const { st, pos } = this; Object.assign(st.pos, pos); st.pos.y -= this.under; st.facing = this.facing; const at = this.looks?.() ?? null; st.lookAt = at && { x: at.x, y: at.y + 1.5, z: at.z }; st.speak = this.speaks?.() ? 1 : 0; if (this.feels) st.face = this.feels(); if (this.bears || st.stance?.startsWith('bears')) bears(st, this.bears, this.seed);
     emptyHands(this.body); this.body.update(dt, st); if (this.under) for (const o of this.body.group.children) o.visible = true; if (this.level) { this.body.group.updateMatrixWorld(true); this.level(); }
   }
   /** Not to be seen yet, but drawn, deep under the floor: a body that is first drawn when it is needed comes late by as long as its shader takes. Every size of a finished head too, or she stands there without one when the finest is wanted */
