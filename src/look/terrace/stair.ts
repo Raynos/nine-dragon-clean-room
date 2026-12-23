@@ -138,8 +138,8 @@ function theatre(b: Block): void {
 }
 
 /** a cart with what they have already carried out of that house: chests, boxes and sacks, a stool on top, a cloth over the end. Its middle on the ground at the origin, its front to +z (the size is src/kit/brought.ts Cart's) */
-function loaded(): Shape {
-  const s = new Shape(), WOOD: Paint = { scan: 'wood-dark', tint: [0.85, 0.62, 0.45], wet: 0.5, grime: 0.6 }, TYRE: Paint = { scan: 'plain', tint: [0.03, 0.03, 0.034], wet: 0.5 }, HEMP: Paint = { scan: 'plain', tint: [0.3, 0.21, 0.1] };
+export function loaded(s = new Shape()): Shape {
+  const WOOD: Paint = { scan: 'wood-dark', tint: [0.85, 0.62, 0.45], wet: 0.5, grime: 0.6 }, TYRE: Paint = { scan: 'plain', tint: [0.03, 0.03, 0.034], wet: 0.5 }, HEMP: Paint = { scan: 'plain', tint: [0.3, 0.21, 0.1] };
   for (let i = 0; i < 5; i++) s.box([-0.62 + i * 0.25, 0.5, -1.05], [-0.62 + i * 0.25 + 0.235, 0.55, 1.05], WOOD, { bevel: 0.008, shift: i }); for (const z of [-0.98, 0, 0.98]) s.box([-0.64, 0.43, z - 0.05], [0.64, 0.5, z + 0.05], WOOD, { bevel: 0.01 });
   for (const a of [-1, 1]) { s.box([a * 0.63 - 0.02, 0.55, -1.05], [a * 0.63 + 0.02, 0.69, 1.05], WOOD, { bevel: 0.008 }); s.tube([[a * 0.5, 0.52, -1.02], [a * 0.42, 0.78, -1.75]], 0.026, WOOD, 6, true); for (const z of [-0.6, 0.6]) { s.tube(Array.from({ length: 19 }, (_, i) => [a * 0.7, 0.28 + 0.25 * Math.cos(i * Math.PI / 9), z + 0.25 * Math.sin(i * Math.PI / 9)] as const), 0.032, TYRE, 6); for (let i = 0; i < 4; i++) { const c = Math.cos(i * Math.PI / 4) * 0.24, d = Math.sin(i * Math.PI / 4) * 0.24; s.tube([[a * 0.7, 0.28 - c, z - d], [a * 0.7, 0.28 + c, z + d]], 0.014, WOOD, 5); } } }
   for (const z of [-0.6, 0.6]) s.tube([[-0.72, 0.28, z], [0.72, 0.28, z]], 0.025, TYRE, 6);

@@ -58,10 +58,10 @@ export type Held = keyof typeof HOLDS;
 
 /** Everybody of ours in one place, made when first asked for. Whoever is not wanted in a beat is far away */
 export class Folk implements Extra {
-  private readonly all = new Map<Who, Standing>(); private readonly shown = new Set<Who>(); private follows: { s: Standing; far: number; side: number } | null = null; private talk: string | null = null; private readonly high: (z: number) => number;
+  private readonly all = new Map<Who, Standing>(); private readonly shown = new Set<Who>(); private follows: { s: Standing; far: number; side: number } | null = null; private talk: string | null = null; private readonly high: (z: number, x: number) => number;
   private parry = -1;
-  constructor(readonly game: Game, high?: (z: number) => number) { this.high = high ?? (game.id === 'gate' ? downTo : groundAt); game.extras.add(this); }
-  /** `high`: the ground they walk on, by how far out (z), if it is not the old stair's */ static of(game: Game, high?: (z: number) => number): Folk { let f = folks.get(game); if (!f) folks.set(game, (f = new Folk(game, high))); return f; }
+  constructor(readonly game: Game, high?: (z: number, x: number) => number) { this.high = high ?? (game.id === 'gate' ? downTo : groundAt); game.extras.add(this); }
+  /** `high`: the ground they walk on, by how far out (z) and how far aside, if it is not the old stair's */ static of(game: Game, high?: (z: number, x: number) => number): Folk { let f = folks.get(game); if (!f) folks.set(game, (f = new Folk(game, high))); return f; }
   get(who: Who, parts?: Parts): Standing {
     let s = this.all.get(who); if (s) return s;
     s = new Standing(this.game.scene, ROLES[who], { x: 0, z: 0, facing: 0 }, { parts }); s.looks = () => this.game.hero.pos; s.speaks = () => this.talk !== null && says(this.talk, this.game.line) === who; this.all.set(who, s); if (who === 'kang') this.holds('kang', 'bar'); 
@@ -83,7 +83,7 @@ export class Folk implements Extra {
     const { body } = this.get(who), o = HOLDS[what](); o.name = what; o.scale.setScalar(body.body.s); body.sockets[hand].add(o); this.things.set(key, o);
   }
   /** he stands there now */
-  put(who: Who, x: number, z: number, facing: number, y = this.high(z)): Standing { const s = this.get(who); s.put(x, z, facing); s.pos.y = y; s.body.group.visible = true; this.shown.add(who); if (this.follows?.s === s) this.follows = null; return s; }
+  put(who: Who, x: number, z: number, facing: number, y = this.high(z, x)): Standing { const s = this.get(who); s.put(x, z, facing); s.pos.y = y; s.body.group.visible = true; this.shown.add(who); if (this.follows?.s === s) this.follows = null; return s; }
   has(who: Who): boolean { return this.shown.has(who); }
   /** only these stay */
   only(...who: Who[]): void { for (const [w, s] of this.all) if (!who.includes(w)) { this.shown.delete(w); s.body.group.visible = false; if (this.follows?.s === s) this.follows = null; } }
@@ -95,7 +95,7 @@ export class Folk implements Extra {
   stops(who: Who): void { this.parry = 0; const s = this.get(who); s.st.armed = false; }
   tick(dt: number): void {
     if (this.follows) { const { s, far, side } = this.follows, h = this.game.hero.pos, d = Math.hypot(h.x - s.pos.x, h.z - s.pos.z), up = this.game.id === 'gate' ? 1 : Math.sign(h.z - s.pos.z) || 1; if (d > far + 0.5) s.goes(Math.max(-3.2, Math.min(3.2, h.x + side)), h.z + (up < 0 ? -1 : 1) * -far, Math.atan2(h.x - s.pos.x, h.z - s.pos.z), Math.min(4.4, 1.2 + d * 0.7)); }
-    for (const who of this.shown) { const s = this.all.get(who)!; s.tick(dt); s.pos.y += (this.high(s.pos.z) - s.pos.y) * Math.min(1, dt * 14); }
+    for (const who of this.shown) { const s = this.all.get(who)!; s.tick(dt); s.pos.y += (this.high(s.pos.z, s.pos.x) - s.pos.y) * Math.min(1, dt * 14); }
     if (this.parry >= 0) { this.parry += dt; if (this.parry > 0.6) this.parry = -1; }
   }
   /** The lens has a meter, and in the dark hall it opened so far that the street outside was burnt white. In there it goes off (one.ts `indoors`); outside it may do most of what it wants, at the gate less */

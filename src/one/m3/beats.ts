@@ -32,7 +32,7 @@ export function wardrobe(game: Game, x: number, y: number, z: number, yaw: numbe
 const stops = (game: Game): void => { game.fight.moves ??= new Moves(game.fight, { does: (id) => id === 'stop' }); };
 
 /** A talk of the script, seen from beside the two who have it */
-const told = (id: string, o: { sets?(c: Cue): void | Promise<void>; lens?(c: Cue): Lens | null; then?(game: Game): void; line?(game: Game, line: string | null): void }): Beat => async (c) => {
+export const told = (id: string, o: { sets?(c: Cue): void | Promise<void>; lens?(c: Cue): Lens | null; then?(game: Game): void; line?(game: Game, line: string | null): void }): Beat => async (c) => {
   await o.sets?.(c); const folk = Folk.of(c.game), talk = c.game.talk(id); folk.talks(id);
   return { hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}), ...(o.lens ? { lens: () => o.lens!(c) } : {}), tick(dt) { const is = talk.tick(dt); o.line?.(c.game, c.game.line); if (is === 'done') o.then?.(c.game); return is; }, stop() { folk.talks(null); talk.stop(); } };
 };
