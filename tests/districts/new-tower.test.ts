@@ -22,7 +22,7 @@ test('shut, nobody gets past a gate or in under the tower anywhere round its foo
 });
 test('the gate is shut until mission 18 is done, and what he bumps into says the same', async () => {
   const at = async (done: boolean) => { const l = await load({ done: () => done }); return { n: l.look!.shapes['new-tower']!.triangles, stops: l.ground!.solids.some((q) => q.x > 76 && q.x < 77 && q.hx > 6) }; }, shut = await at(false), open = await at(true);
-  expect([shut.stops, open.stops]).toEqual([true, false]); expect(shut.n).not.toBe(open.n); expect((await load()).ground!.solids.length).toBe(solids(true).length + makSolids().length + 1); expect(card.ways!.find((w) => w.until === 'm18')!.to).toBe(card.id);
+  expect([shut.stops, open.stops]).toEqual([true, false]); expect(shut.n).not.toBe(open.n); expect((await load()).ground!.solids.length).toBe(solids(true, true).length + makSolids().length + 1); expect(card.ways!.find((w) => w.until === 'm18')!.to).toBe(card.id);
 });
 test('the way out on to the ledge is closed by a rail until the walk round the foot is open, and then he fits through', () => {
   const free = (walk: boolean): boolean => [OUT.x[0] + .4, (OUT.x[0] + OUT.x[1]) / 2, OUT.x[1] - .4].every((x) => solids(true, walk).every((q) => q.y < 250 || q.rot && Math.abs(Math.abs(2 * Math.atan2(q.rot.y ?? 0, q.rot.w ?? 1)) % Math.PI) > .01 || Math.abs(x - q.x) > q.hx + .3 || Math.abs(OUT.z - q.z) > q.hz + .3));
