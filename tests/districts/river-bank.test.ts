@@ -4,7 +4,7 @@ import type { Solid } from '../../src/core/place';
 import { card as foundry } from '../../src/districts/foundry/card';
 import { card } from '../../src/districts/river-bank/card';
 import { people } from '../../src/districts/river-bank/people';
-import { BACKS, DOOR, FENCES, LANES, LEDGE, LINE, QUAYS, RAIL, RISE, RIVERS, SEATS, STEPS, Y, down, pairs } from '../../src/districts/river-bank/plan';
+import { BACKS, DOOR, FENCES, LANES, LEDGE, LINE, QUAYS, RAIL, RISE, RIVERS, SEATS, STEPS, Y, down, guards, pairs } from '../../src/districts/river-bank/plan';
 import { bankSolids, shapes } from '../../src/districts/river-bank/shapes';
 import { card as riverside } from '../../src/districts/riverside/card';
 import { LANE_PROPS } from '../../src/look/catalogue/lane';
@@ -35,6 +35,10 @@ test('every fence and rail holds from end to end', () => {
   for (const [a, b] of FENCES) for (const [x, z] of line(a, b)) expect(wall(x, z, .02), `fence ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeDefined();
   for (const [a, b] of pairs(RAIL)) for (const [x, z] of line(a, b)) expect(wall(x, z, .02), `rail ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeDefined();
   for (const [a, b] of [...pairs(LEDGE), ...pairs(BACKS)]) for (const [x, z] of line(a, b)) expect(wall(x, z, .02, Y + 2), `deck ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeDefined();
+});
+test('over the gorge he is held above the rail as well, without a gap, and from the bank\'s side', () => {
+  const held = guards(); for (const [a, b] of pairs(RAIL)) for (const [x, z] of line(a, b)) expect(held.some((s) => within(s, x, z, .02)), `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(true);
+  for (const s of held) { const yaw = 2 * Math.atan2(s.rot!.y, s.rot!.w), [x, z] = s.z < 11 ? [-67, 6] as const : [-60, 30] as const; expect(((x - s.x) * Math.sin(yaw) + (z - s.z) * Math.cos(yaw)) * s.edge!, `${s.x.toFixed(1)}, ${s.z.toFixed(1)}`).toBeLessThan(0); }
 });
 test('nobody stands or walks in a thing or a wall', () => {
   for (const { id, at, role } of people.stands) { expect(wall(at.x, at.z, .25), id).toBeUndefined(); if (role !== 'sitter') for (const p of PROPS) expect(off(at.x, at.z, p), `${id} and ${p[0]}`).toBeGreaterThan(.2); }

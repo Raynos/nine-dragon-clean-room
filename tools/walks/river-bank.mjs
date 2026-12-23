@@ -21,7 +21,7 @@ export default [
   ['water', 100, async (w) => { await w.put([-55, Y, -21], w.WEST, 1500); await go(w, 'round the houses on the river\'s side to the fall', [[-60.8, -20], [-65.6, -14], [-69, -4, .5], [-69, 4], [-69.4, 8.4], [-65, 14.6]], 64); await go(w, 'and along the rail to the way', [[-63.6, 26], [-63.6, 38], [-56, 41]], 64); }],
   ['leaps', 170, async (w) => {
     const S = w.SOUTH, N = w.NORTH, E = w.EAST, W = w.WEST;
-    for (const [what, x, z, turn, low] of [['the rail at the fall', -69.4, 9, S, 63], ['the corner over the gorge', -66.8, 10, S, 63], ['the rail over the gorge', -64.6, 24, W, 63], ['the same by its end', -64.4, 40, W, 63], ['the rail on the deck', -59.6, 48, W, 63], ['the deck farther on', -57, 66, W, 63], ['the boards behind the workshops', -50.6, 90, W, 63],
+    for (const [what, x, z, turn, low] of [['the rail at the fall', -69.4, 9, S, 63], ['the corner over the gorge', -66.8, 10, S, 63], ['the rail over the gorge', -64.6, 24, W, 63], ['the same between two posts', -64.6, 18.6, W, 63], ['the same by its end', -64.4, 40, W, 63], ['the rail on the deck', -59.6, 48, W, 63], ['the deck farther on', -57, 66, W, 63], ['the boards behind the workshops', -50.6, 90, W, 63],
       ['the first fence', -43.4, -61.4, E, 63], ['the fence by the baskets', -48.6, -47, E, 63], ['the fence at the drum', -46.4, -23, E, 63], ['the long fence', -45, 92, E, 63], ['the last fence', -43.4, 108.6, S, 63], ['the wall\'s fence', -50.6, 70, E, 63], ['the northern gap', -43, -70, E, 63]]) if (w.left() > 9) await w.leaps(what, [x, Y, z], turn, low);
   }],
 ];
