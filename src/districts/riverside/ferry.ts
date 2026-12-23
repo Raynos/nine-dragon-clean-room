@@ -10,7 +10,7 @@ const RAD = 180 / Math.PI, Z = -99, FLOOR = STREET + 0.95, AT: V3 = [-39.7, FLOO
 /** out of the house's own frame */
 const on = ([x, y, z]: V3): V3 => { const a = TURN / RAD, c = Math.cos(a), s = Math.sin(a); return [AT[0] + x * c + z * s, AT[1] + y, AT[2] - x * s + z * c]; };
 type Put = readonly [name: FerryName, z: number, out: number, turn: number];
-const QUAY: readonly Put[] = [['rope-coil', -93.9, BANK + 1.35, 20], ['rope-thrown', -108.4, BANK + 1.5, 70], ['rope-coil', -81.7, BANK + 1.4, 200], ['fish-cart', -88, 19.3, 8], ['fish-rack', -76.4, 10.4, 80], ['tea-corner', TEA.z, TEA.out, 0], ['water-jars', -91.4, 19.4, 10], /* (under the end of the roofed bridge) */ ['river-shrine', -111.5, BANK + 0.8, 180]];
+const QUAY: readonly Put[] = [['rope-coil', -93.9, BANK + 1.35, 20], ['rope-thrown', -108.4, BANK + 1.5, 70], ['rope-coil', -81.7, BANK + 1.4, 200], ['fish-cart', -88, 19.3, 8], ['fish-rack', -76.4, 11.1, 80], ['tea-corner', TEA.z, TEA.out, 0], ['water-jars', -91.4, 19.4, 10], /* (under the end of the roofed bridge) */ ['river-shrine', -111.5, BANK + 0.8, 180]];
 export async function ferry(): Promise<THREE.Object3D[]> {
   if (typeof document === 'undefined') return []; const set = await openFerry(), g = new Green(); g.at(AT, TURN, () => set.put(g, 'ferry-house', { near: 2, dirt: 0.3 })); for (const part of ['fish-bracket', 'fish-glass', 'fish-scales'] as const) g.at(on(FISH), TURN, () => set.put(g, part, { near: 2, dirt: 0.3 }));
   for (const [name, z, out, turn] of QUAY) { const p = by(z, out); g.at([p.x, STREET + 0.03, p.z], over(z) * RAD + turn, () => set.put(g, name, { dirt: 0.3 })); } return [set.mesh(g)];

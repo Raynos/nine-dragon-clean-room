@@ -33,7 +33,7 @@ export const people: People = {
   ],
   // whoever waits at the northern edge, and the many before the shops
   crowd: { most: 9, places: [
-    { does: 'stands', along: [by(-79, BANK + 1.6, Y), by(-77.6, BANK + 1.6, Y)], many: 2, facing: over(-78) },
+    { does: 'stands', along: [by(-91.4, BANK + 1.6, Y), by(-92.7, BANK + 1.6, Y)], many: 2, facing: over(-92) },
     { does: 'stands', along: line(-79, -121, arc(SHOPS - 1.2)), many: 4, facing: over(-97) + Math.PI }, { does: 'walks', along: line(-74, -124, arc(-1.1)), many: 3 }] },
   rounds: [
     { id: 'carries-fish', along: line(-117.5, -75.5, arc(0.2)), carries: 'crate', pace: 1.05, stops: [{ at: 0, secs: 6 }, { at: 7, secs: 7 }] },

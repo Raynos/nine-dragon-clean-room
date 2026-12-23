@@ -13,8 +13,7 @@
 import type { Card } from '../../zone/city/district';
 import { STEPS } from './bar';
 import { PLAIN } from './bridges';
-import { after } from './m6';
-import { NORTH, SOUTH, STREET, TEA, TRADER, by, over } from './where';
+import { NORTH, OUT, SOUTH, STREET, TEA, TRADER, by, over } from './where';
 
 /** `turn`: 0 looks from the houses over the river, 90 to the dam, -90 downstream, 180 to the houses */
 const mark = (z: number, out: number, turn: number, y = STREET) => ({ at: { ...by(z, out), y: y + 0.05 }, facing: over(z) + turn * Math.PI / 180 });
@@ -25,8 +24,10 @@ export const card: Card = {
   // the arcade's plain pillars, arches and party walls, and the two bridges: ours stand in their place (quay.ts, bridges.ts)
   covers: [{ min: { x: -74.2, y: 63.9, z: NORTH - 4 }, max: { x: -67, y: 76.4, z: SOUTH + 1.5 } }, ...PLAIN],
   // the crates, stalls and signs painted on the city, from the shops to the river
-  unpainted: [{ min: { x: -80, y: 62, z: NORTH - 3 }, max: { x: -53, y: 76, z: SOUTH + 1.5 } }, /* and the sign boxes with nothing on them, on the edge of the arcade's roofs */ { min: { x: -80, y: 76, z: NORTH - 3 }, max: { x: -66.5, y: 82, z: SOUTH + 1.5 } }, /* and all that stands and hangs over the yard and the lane */ { min: { x: -83, y: 62, z: SOUTH + 1 }, max: { x: -60, y: 82, z: -45 } }, /* and the panes without a window round them on the bare rock behind it */ { min: { x: -96, y: 62, z: -82 }, max: { x: -82, y: 94, z: -56 } }],
-  after, stops: { stop: 'Riverside' },
+  unpainted: [{ min: { x: -80, y: 62, z: NORTH - 3 }, max: { x: -53, y: 76, z: SOUTH + 1.5 } }, /* and the sign boxes with nothing on them, on the edge of the arcade's roofs */ { min: { x: -80, y: 76, z: NORTH - 3 }, max: { x: -66.5, y: 82, z: SOUTH + 1.5 } }, /* and all that stands and hangs over the yard and the lane */ { min: { x: -83, y: 62, z: SOUTH + 1 }, max: { x: -60, y: 82, z: -45 } }, /* and the panes without a window round them on the bare rock behind it */ { min: { x: -96, y: 62, z: -82 }, max: { x: -82, y: 94, z: -56 } }, /* and what stands about on the landing over the river */ { min: { x: -45, y: 62, z: -87 }, max: { x: -38, y: 67, z: -71.5 } }],
+  // over the southern bridge: on along the water to the Foundry, once that bank is built
+  ways: [{ ...OUT, over: 3, to: 'river-bank' }],
+  open: true, stops: { stop: 'Riverside' },
   spots: { quay: mark(-94.4, 15.4, 0), north: mark(-124, 13, -90), south: mark(-75, 14, 90), steps: mark(STEPS[1].z, 10, 0), bar: mark(-99, 4, 90, 63.1), stop: mark(-70, 15.6, 90), 'gives-work': mark(-72, 18, 0), tea: mark(TEA.z, TEA.out - 1.15, 180), 'tea-keeper': mark(TEA.z, TEA.out + 0.95, 0),
     trader: mark(TRADER.z, TRADER.out - 1.05, 180), 'trader-keeper': mark(TRADER.z, TRADER.out + 0.75, 0) },
 };

@@ -1,10 +1,11 @@
 // The two old bridges over the river, drawn anew over the city's plain ones, which stay as they are to stand on: the northern has a roof and leads to the
-// pumps, the southern is broken off beyond the stream. The city's end in the air on this bank, so the steps up to the northern one are ours.
+// pumps, the southern is bare and leads to the landing on the far bank (crossing.ts). The city's end in the air on both banks, so the steps up to them are ours.
 import type { Solid } from '../../core/place';
 import { lanterns } from '../../look/doors/fronts';
 import { arch, coveredBridge, lantern, rail } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { P } from '../../one/m4/paints';
+import { OPEN } from './crossing';
 import { STREET } from './where';
 
 const DECK = 67.8, ROOFED = { x: -47.2, z: -112, long: 19.5 } as const, BARE = { x: -50, z: -82, long: 19 } as const;
@@ -22,10 +23,9 @@ export function bridges(s: Shape): void {
   for (const { x, z } of [ROOFED, BARE]) s.at([x, 62.2, z], 0, () => { arch(s, { span: 15.8, rise: 4.3, deep: 3.4, over: 0.72, foot: 1, paint: STONE }); for (const k of [-1, 1]) s.box([k * 8.4 - 0.62, -2.2, -1.95], [k * 8.4 + 0.62, 1.7, 1.95], WET, { bevel: 0.08, skip: 'y' }); });
   s.at([ROOFED.x, DECK - 0.02, ROOFED.z], 0, () => { coveredBridge(s, { long: ROOFED.long, wide: 2.75, high: 3.3, lit: 0.7, seed: 23 }); s.box([-ROOFED.long / 2, -0.12, -1.4], [ROOFED.long / 2, 0.03, 1.4], P.planks, { skip: 'xXzZ' }); });
   for (const x of [-7, 0, 7]) s.at([ROOFED.x + x, DECK + 2.6, ROOFED.z], 0, () => lantern(s, { size: 0.2, colour: [1, 0.6, 0.31] }));
-  // the southern one: paving, a parapet, and boards across where it ends in the air
+  // the southern one: paving and a parapet, open to the south at both ends, where the steps go down
   s.at([BARE.x, DECK, BARE.z], 0, () => {
-    const l = BARE.long / 2; s.box([-l, -0.42, -1.98], [l, 0.03, 1.98], STONE, { bevel: 0.03, top: P.paving }); for (const k of [-1, 1]) { s.box([-l, 0.03, k * 1.82 - 0.14], [l, 0.82, k * 1.82 + 0.14], STONE, { bevel: 0.03, skip: 'y' }); for (let x = -l; x <= l + 0.1; x += l / 4) s.box([x - 0.2, 0.03, k * 1.82 - 0.2], [x + 0.2, 1.05, k * 1.82 + 0.2], STONE, { bevel: 0.05, skip: 'y' }); }
-    for (const k of [-1, 1]) for (let i = 0; i < 4; i++) s.box([k * (l - 0.2) - 0.03, 0.18 + i * 0.26, -1.7], [k * (l - 0.2) + 0.03, 0.36 + i * 0.26, 1.7], P.planks, { bevel: 0.01 });
+    const l = BARE.long / 2; s.box([-l, -0.42, -1.98], [l, 0.03, 1.98], STONE, { bevel: 0.03, top: P.paving }); for (const k of [-1, 1]) { const [a, b] = k < 0 ? [-l, l] : [OPEN[0][1] - BARE.x, OPEN[1][0] - BARE.x], post = (x: number): void => s.box([x - 0.2, 0.03, k * 1.82 - 0.2], [x + 0.2, 1.05, k * 1.82 + 0.2], STONE, { bevel: 0.05, skip: 'y' }); s.box([a, 0.03, k * 1.82 - 0.14], [b, 0.82, k * 1.82 + 0.14], STONE, { bevel: 0.03, skip: 'y' }); for (let i = 0; i <= 8; i++) post(a + ((b - a) * i) / 8); }
   });
   const { from, n, run, half } = FLIGHT; for (let i = 0; i < n; i++) s.box([from - (i + 1) * run, STREET - 0.05, ROOFED.z - half], [from - i * run + 0.03, DECK - (i + 1) * RISE + (i === n - 1 ? 0.03 : 0), ROOFED.z + half], STONE, { bevel: 0.02, skip: 'yX' });
   for (const k of [-1, 1]) rail(s, [[from - 0.02, DECK, ROOFED.z + k * (half - 0.08)], [from - n * run, STREET + 0.03, ROOFED.z + k * (half - 0.08)]] as V3[], { high: 1, paint: IRON });

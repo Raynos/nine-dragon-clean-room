@@ -15,6 +15,8 @@ export const BANK = 8;
 export const ARCADE: typeof RIVER = [[-73.7, -75.5], [-72.9, -82], [-72.3, -88.5], [-72, -94.9], [-71.6, -105], [-71.4, -113.4], [-71.3, -121.9]];
 /** the quay's southern and northern end */
 export const SOUTH = -72, NORTH = -126;
+/** the way out over the river: the foot of its gate on the far bank, from the water to the first house, and it leads south */
+export const OUT = { at: { x: -42.2, y: 64, z: -72 }, facing: 0, wide: 5.7, high: 3.2 } as const;
 
 /** the city's own house on the quay (d.riv69), 17 m high: nobody and nothing of ours belongs in there */
 export const HOUSE = { x0: -67.2, x1: -59.4, z0: -121.7, z1: -114.3 } as const;
