@@ -66,8 +66,8 @@ export default [
     await w.put(DOOR, w.WEST, 500); const q = await w.is(); w.check('the door says why it stays shut', /behind you/.test(q.use ?? ''), w.text(q)); await w.key('KeyE'); await w.wait(1500); w.check('and stays shut', !(await now(w)).room, text(await now(w)));
   }],
   ['mission', 150, async (w) => {
-    // (he runs from them and comes back when they have let him go)
-    await w.arrives('west-market/stop'); if (!(await goesIn(w))) return; await w.p.evaluate(() => { window.one.goes({ mission: 'm2' }); }); const v = await w.until((q) => q.ready && !q.city && !!q.beat, 90); await w.wait(1500);
+    // (they were behind him: he waits far off until they have let him go. The map doesn't travel in a fight)
+    await w.put({ x: -212.8, y: 250.2, z: 103.8 }, w.WEST, 1500); await w.until(async () => !(await now(w)).fighting, 40); if (!(await goesIn(w))) return; await w.p.evaluate(() => { window.one.goes({ mission: 'm2' }); }); const v = await w.until((q) => q.ready && !q.city && !!q.beat, 90); await w.wait(1500);
     const e = await w.p.evaluate(() => { const { hero, cam } = window.one.game; return { wade: hero.wade, riding: cam.riding, y: hero.pos.y }; }); w.check('a mission begins from inside, with his own pace and lens', !!v.beat && e.wade === 1 && !e.riding, `${v.beat} ${text(e)}`);
   }],
 ];

@@ -33,6 +33,8 @@ const PACE = 0.6, AGAIN = 0.5, ROUND = 6, SEEN = 60;
 const BRASS = plain([0.62, 0.4, 0.14], { metal: 1, wet: 0.6 }), LIT = plain([1, 0.72, 0.36], { glow: 0.9 });
 /** the sign, beside a door at the height of his eyes (over it an awning would hide it), so many metres from its middle: a brass plate with a doorway of light in it, its leaf ajar */
 const BESIDE = 0.86;
+/** ms: it stays dark so long at most while a room is made ready */
+const LATEST = 4000;
 function sign(s: Shape): void {
   s.box([-0.17, 0, 0], [0.17, 0.44, 0.03], BRASS, { bevel: 0.008, skip: 'z' }); s.quad([-0.09, 0.06, 0.032], [0.09, 0.06, 0.032], [0.09, 0.37, 0.032], [-0.09, 0.37, 0.032], LIT);
   s.box([-0.12, 0.06, 0.03], [-0.09, 0.4, 0.06], BRASS); s.box([0.09, 0.06, 0.03], [0.12, 0.4, 0.06], BRASS); s.box([-0.12, 0.37, 0.03], [0.12, 0.4, 0.06], BRASS); s.at([-0.09, 0.06, 0.035], -58, () => { s.box([0, 0, 0], [0.12, 0.31, 0.008], BRASS); });
@@ -78,7 +80,7 @@ export default {
     const leaves = (): void => { room?.end(); room = null; lens.update(0, false); };
     const goes = (d: Door): void => { under(async () => {
       const props = new Props(game); try { room = new Within(o, d.of, d.card, props); } catch (e) { props.stop(); throw e; }
-      game.put(comesIn(d.card)); await props.readies(); mmo.note({ type: 'zone', name: d.card.name });
+      game.put(comesIn(d.card)); /* (a graphics card that hangs keeps him in the dark no longer than this: what isn't ready then comes when it is) */ await Promise.race([props.readies(), new Promise((r) => { setTimeout(r, LATEST); })]); mmo.note({ type: 'zone', name: d.card.name });
     }); };
     const out = (c: RoomCard, to = goesOut(c)): void => { under(() => { leaves(); game.put(to); }); };
     const sits = (c: RoomCard, d: Does): void => {
