@@ -1,13 +1,13 @@
 // The shapes of the bank at the wall stair, for a worker (src/zone/city/shapes.ts): trodden slabs with a gutter, brick walls beside the gate, tin over the lampless lane's door, and in the
-// corner a tin roof with one lamp under it. Towards the lane's door it grows dark: nobody hangs a lamp there.
+// corner a tin roof with one lamp under it. The last lamp hangs before the lane's door: inside nobody hangs one.
 import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import { Shape, type Paint } from '../../look/parts/shape';
 import { plain } from '../../look/things/make';
 import type { Shapes } from '../../zone/city/shapes';
-import { lampOver } from '../station-road/road';
+import { lampOver, shade } from '../station-road/road';
 import { walls, wallSolids } from '../station-road/walls';
-import { BACKS, CORNER, FLEX, LAMP, LANE, solids, WALLS, X0, X1, Y, Z0, Z1 } from './plan';
+import { BACKS, CORNER, FLEX, LAMP, LANE, solids, WALLS, WIRE, X0, X1, Y, Z0, Z1 } from './plan';
 
 /** the height at which ../station-road/walls.ts builds */ const THEIRS = 250.1;
 const SLAB: Paint = { scan: 'paving-granite', tint: [.6, .62, .64], wet: 1, grime: .9 }, DIRT: Paint = { scan: 'concrete-dark', tint: [.44, .42, .38], grime: 1, wet: .75 }, GUTTER = plain([.012, .018, .016], { wet: 1 });
@@ -36,6 +36,6 @@ export const shapes: Shapes = () => {
   const s = new Shape(), wet = new Shape(); ground(wet); s.at([0, Y - THEIRS, 0], 0, () => walls(s, WALLS));
   // over the lane's door, and between the houses' backs and the brick
   tin(s, X0 + .1, BACKS.x0 + .1, Y + LANE.high, Y + LANE.top, Z1 - .12); s.box([X0 + .1, Y + LANE.high - .02, Z1 - .2], [BACKS.x0 + .1, Y + LANE.high + .18, Z1 + .02], BEAM, { bevel: .01 });
-  shelter(s); lampOver(s, [LAMP[0], Y - .5, LAMP[1] - 1], Y + 2.35); for (const [x, y, z, top] of FLEX) lampOver(s, [x, y, z], top);
+  shelter(s); lampOver(s, [LAMP[0], Y - .5, LAMP[1] - 1], Y + 2.35); for (const [x, y, z, top] of FLEX) lampOver(s, [x, y, z], top); s.tube([[...WIRE.from], [WIRE.lamp[0], WIRE.lamp[1] + .3, WIRE.lamp[2]], [...WIRE.to]], .012, plain([.01, .01, .01]), 4, true); shade(s, [...WIRE.lamp], 52, 10);
   return { look: { shapes: { 'the bank': s }, wet }, prints: [], lamps: s.lamps, solids: [], ground: { solids: bankSolids() } };
 };

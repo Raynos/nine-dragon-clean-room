@@ -20,6 +20,7 @@ export const NETS = [['wet-nets', 200.2, 185.1, 200]] as const;
 /** those who rest sit on these two crates */ export const SEATS = [[197.1, 187.4], [198.05, 187.45]] as const, SEAT = .42;
 export const LAMP = [197.6, 187.95] as const;
 /** two more on a flex: in that nook, and over the edge of the first landing (x, y, z, and what they hang from) */ export const FLEX = [[194.9, Y, 178.7, 68.9], [198.3, UP.y, 180, 73.4]] as const;
+/** a lamp on a wire from the wall by the gate to the stair's, before the lampless lane's door: whoever stands just inside it has a face */ export const WIRE = { from: [X0 + .1, Y + 3.3, 184.7], lamp: [190.9, Y + 3, 184.2], to: [193.15, Y + 3.7, 183.5] } as const;
 
 const box = (tone: Solid['tone'], x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => ({ tone, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
 /** a floor of its own, a finger under the city's (that one has holes elsewhere on the bank), the houses' backs, and what closes the lane over its door */

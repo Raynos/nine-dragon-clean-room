@@ -35,5 +35,5 @@ test('things and people stand inside it, and nobody stands in a thing or a wall'
 });
 test('he is on the bank from the gate to the landing, and it is drawn without a hole in its numbers', () => {
   const open = CARDS.map((c) => (c.id === card.id ? { ...c, open: true as const } : c)); for (const [x, y] of [[188.5, Y], [193, Y], [196, Y + 1.7], [198.3, UP.y]] as const) expect(whose({ x, y: y + .05, z: 181.2 }, null, open)?.id, `${x}`).toBe('market-bank');
-  const { look, lamps } = shapes({ phone: false }); let n = 0; for (const q of [...Object.values(look.shapes), look.wet!]) n += q.triangles; expect(n).toBeGreaterThan(500); expect(n).toBeLessThan(40_000); expect(lamps.length).toBeLessThan(4);
+  const { look, lamps } = shapes({ phone: false }); let n = 0; for (const q of [...Object.values(look.shapes), look.wet!]) n += q.triangles; expect(n).toBeGreaterThan(500); expect(n).toBeLessThan(40_000); expect(lamps.length).toBeLessThan(5);
 });
