@@ -51,6 +51,11 @@ test('nobody who lives or waits here stands in something', () => {
   const [guards, blades, round] = zone.camps, by = round!.walks!.by; expect(Math.hypot(by.x, by.z)).toBeGreaterThan(12);
   for (const f of round!.bands.flat()) for (let t = 0; t <= 1; t += .02) { const p = { x: f.at.x + by.x * t, y: f.at.y, z: f.at.z + by.z * t }; expect(clear(p.x, p.y, p.z), `his round, z ${p.z.toFixed(1)}`).toBeGreaterThan(.5); for (const c of [guards!, blades!]) for (const q of c.bands.flat()) expect(Math.hypot(p.x - q.at.x, p.z - q.at.z)).toBeGreaterThan(7); }
 });
+test('three of them have a day: at every hour each is in one place and no more, and in four over the day', () => {
+  const days = new Map<string, (typeof people.stands)[number][]>(); for (const q of people.stands) if (q.is) days.set(q.is, [...(days.get(q.is) ?? []), q]);
+  expect([...days.keys()].sort()).toEqual(['doorman-off', 'lift-boy', 'night-cleaner']);
+  for (const [who, at] of days) { expect(at.length, who).toBe(4); for (let h = 0; h < 24; h += .5) expect(at.filter(({ hours: [a, b] = [0, 24] }) => (a < b ? h >= a && h < b : h >= a || h < b)).length, `${who} at ${h}`).toBe(1); }
+});
 test('it costs no more than it may', () => {
   const { b, wet } = drawn(), each = { walls: b.walls, wet, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods }, sum = Object.values(each).reduce((n, s) => n + s.triangles, 0);
   console.log(Object.entries(each).map(([k, s]) => `${k} ${s.triangles}`).join(', '), 'lamps', b.walls.lamps.length);
