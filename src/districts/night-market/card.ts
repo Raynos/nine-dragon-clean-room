@@ -12,6 +12,7 @@
 import { LIES } from '../../kit/wreck-hall';
 import { SPOTS } from '../../night/spots';
 import type { Box, Card } from '../../zone/city/district';
+import states from './states.json';
 
 const moved = Object.fromEntries(Object.entries(SPOTS).map(([name, { at, facing }]) => [name, { at: { x: at.x + LIES.x, y: at.y + LIES.y, z: at.z + LIES.z }, facing }]));
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Box => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
@@ -40,4 +41,6 @@ export const card: Card = {
   ],
   // (`rise`: where he gets up when he was beaten)
   spots: { ...moved, rise: moved.in }, stops: { stop: 'Night Market' },
+  // (when all is over the great sign has gone up out of it)
+  after: { mission: states.hung, card: {} },
 };

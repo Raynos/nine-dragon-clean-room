@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 const OUT: Readonly<Record<string, string>> = {
   'src/life/at-table.ts': 'buttons of the table itself: Get up',
   'src/life/sorting-play.ts': 'Leave is a button of its own at the lower right, 48 px high, and the boxes can be tapped; after the last letter it ends by itself',
+  'src/one/stories/city/complaint-number-one.ts': 'talks with a Skip of their own; the hand at the tap, the sign on its rope and the look at it end by themselves',
   'src/one/stories/city/twelve-a-minute.ts': 'talks with a Skip of their own; six squeezes that go on by her hand if his does nothing, and end after six of his',
   'src/one/stories/edge-gate-yard/the-tenth-family.ts': 'the looks end by themselves; the book has Leave it as a button of its own, and its page can be tapped',
   'src/one/stories/four-towers/let-him-sleep.ts': 'both rides in the lift end by themselves at the bottom',

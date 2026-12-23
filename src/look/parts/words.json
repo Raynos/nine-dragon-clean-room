@@ -13,6 +13,7 @@
     { "id": "inn", "text": "旅館", "gloss": "inn", "style": "neon" },
     { "id": "seafood", "text": "海鮮", "gloss": "seafood", "style": "neon" },
     { "id": "electric", "text": "電器", "gloss": "electrical goods", "style": "neon" },
-    { "id": "night-market", "text": "夜市", "gloss": "night market", "style": "neon" }
+    { "id": "night-market", "text": "夜市", "gloss": "night market", "style": "neon" },
+    { "id": "own-name", "text": "任濤", "gloss": "Ren Tao, his own name (what Complaint Number One pays)", "style": "neon" }
   ]
 }

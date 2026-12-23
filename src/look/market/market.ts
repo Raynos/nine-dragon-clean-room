@@ -128,10 +128,10 @@ const GREENS = 4, FISH = 5;
 const LANTERNS = [[-3, -1.4, 3], [1.8, 1.4, 4], [7.4, 7.9, 6], [12.2, 11.4, 8]] as const;
 /** the cloths over the northern stalls: where, and which */
 const AWNINGS = [[-3.45, 'teal'], [2.35, 'red'], [6.7, 'rose'], [11.6, 'red']] as const;
-export const market = (stair = true): MarketPlace => atOnce(building(stair));
-/** The same, some of it in every picture: while Ho talks, the market is made. `stair`: false where the city has a stair of its own behind the east wall */
-export const marketBetween = (stair = true): Promise<MarketPlace> => between(building(stair));
-function* building(stair = true): Generator<undefined, MarketPlace> {
+export const market = (stair = true, sign = true): MarketPlace => atOnce(building(stair, sign));
+/** The same, some of it in every picture: while Ho talks, the market is made. `stair`: false where the city has a stair of its own behind the east wall; `sign`: false when the great sign has been carried up out of it */
+export const marketBetween = (stair = true, sign = true): Promise<MarketPlace> => between(building(stair, sign));
+function* building(stair = true, sign = true): Generator<undefined, MarketPlace> {
   const goods = new Kept(), awnings = new Kept(), states = new States([goods, awnings]), sharing = (walls?: Shape): Block => Object.assign(new Block(), { goods, awnings }, walls ? { walls } : {}), b = sharing(), s = b.walls, wet = new Shape(), far = new Shape(), { pieces, solids } = dress(stair ? PLAN : { ...PLAN, fronts: PLAN.fronts.map((f) => (f.id === 'east' ? { ...f, sides: false as const } : f)) }, { piece: 40 });
   // the walls and shops. (What the kit would put on the ground before them stands where the market has its own things)
   for (const p of pieces) { p.hung = p.hung.filter((q) => q.part !== 'stall'); build(p, b, wet); yield; }
@@ -150,9 +150,9 @@ function* building(stair = true): Generator<undefined, MarketPlace> {
   for (const q of HALL.roofs) { const west = q.id === 'west', at: V3 = [west ? ROOM.x0 : ROOM.x1, 3.15, q.at.z], ask: Ask = { seed: west ? 15 : 28, wide: q.hz * 2, high: 3.15, reach: 2.6, cloth: west ? 'red' : 'teal' }; states.add(`roof ${q.id}`, 'up', (into) => sharing(into).draw('awning', at, west ? 90 : -90, ask)); states.add(`roof ${q.id}`, 'down', (into) => sharing(into).draw('awningDown', at, west ? 90 : -90, ask)); states.comesDown(`roof ${q.id}`, { from: 'up', to: 'down', secs: .42, sinks: 2.3, edge: (x) => Math.min(1, Math.abs(x - at[0]) / 2.6) }); } yield;
   for (const [x, cloth] of AWNINGS) { put('awning', x, -5.75, 0, { wide: 3.4, high: 3.2, cloth, seed: Math.round(x * 3) + 20 }, 3.2); for (const e of [-1.6, 1.6]) s.tube([[x + e, 0, -5.72], [x + e, 3.24, -5.72]], .035, { scan: 'wood-planks', tint: [.5, .4, .3], wet: .4, grime: 1 }, 6); } yield;
   // the wreck he lies in: the great sign on the broken stall in the north row, 夜 dark and 市 alight, ice and red glass on the floor
-  const SIGN: V3 = [-.4, .1, -4.7], TURN = 6; put('marketSignDown', SIGN[0], SIGN[2], TURN, { seed: 5 }, SIGN[1]); yield;
+  const SIGN: V3 = [-.4, .1, -4.7], TURN = 6; if (sign) put('marketSignDown', SIGN[0], SIGN[2], TURN, { seed: 5 }, SIGN[1]); yield;
   const prints: Print[] = [], place = new THREE.Matrix4().makeRotationY(TURN * Math.PI / 180).setPosition(...SIGN), hangs = (name: PrintName, x: number, y: number, z: number, turn: number): void => { prints.push({ name, at: new THREE.Matrix4().makeRotationY(turn * Math.PI / 180).setPosition(x, y, z) }); }; yield;
-  for (const f of signFaces(true)) { const at = place.clone().multiply(f.at), lit = f.char === '市', p = new THREE.Vector3(0, 0, .5).applyMatrix4(at); prints.push({ name: lit ? 'market' : 'night', at, burns: lit ? 1 : 0 }); if (lit) s.lamp({ at: [p.x, p.y, p.z], colour: RED, power: 34, reach: 7, kind: 'sign' }); } yield;
+  if (sign) for (const f of signFaces(true)) { const at = place.clone().multiply(f.at), lit = f.char === '市', p = new THREE.Vector3(0, 0, .5).applyMatrix4(at); prints.push({ name: lit ? 'market' : 'night', at, burns: lit ? 1 : 0 }); if (lit) s.lamp({ at: [p.x, p.y, p.z], colour: RED, power: 34, reach: 7, kind: 'sign' }); } yield;
   // (from the sign in the north to where he lies: what he dragged along lies in heaps, and little between them)
   put('iceLoose', -.4, -.35, 0, { wide: 2.3, high: .05 }); rubble(s, [[-.7, -2.3, 1.1], [-.35, -1.35, .8], [.75, -.75, .55], [-.95, .35, .7], [1.7, .95, .6]], 9); yield;
   // the lamp post with the key, the tank, and what a market leaves lying about

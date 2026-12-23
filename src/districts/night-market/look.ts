@@ -16,6 +16,7 @@ import { marketBetween } from '../../look/market/market';
 import { CARDS } from '../../zone/city/district';
 import { card } from './card';
 import { colours, hanging, lying } from './colours';
+import { isUp } from './shapes';
 import { Steam } from './steam';
 import { zone } from './zone';
 
@@ -25,7 +26,7 @@ const painted = (all: readonly { name: string; at: Print['at'] }[]): Print[] => 
 /** The mission that is fought in it. Until it is over the stalls can break, the roofs come down and the grille shuts: then all of it is drawn here and not in the worker, for what changes has to be at hand */
 const FOUGHT = 'm1';
 async function breaks(phone: boolean): Promise<Looks> {
-  const m = await marketBetween(false); hall(m, { city: true, breaks: true, down: CARDS.some((c) => c.id === 'the-well' && !!c.spots['stair-head']) });
+  const m = await marketBetween(false, !isUp()); hall(m, { city: true, breaks: true, down: CARDS.some((c) => c.id === 'the-well' && !!c.spots['stair-head']) });
   colours(m.look.shapes.peace!, m.lamps); hanging(m.look.green); m.look.awnings.dyed([.6, .47, .42]);
   const { goods, awnings, ...look } = m.look, [{ things, feet, shade, kept }, cloth, fruit] = await Promise.all([laid(m.prints), awningSheets(), goodsSheets()]), steam = new Steam(m.lamps, LIES), blown = awningMaterial(cloth, { plain: false }); m.states.takes(kept); /* (a stall that breaks writes into them again: their arrays stay here) */ for (const t of things) (t as THREE.Mesh).geometry.userData.changes = true;
   const mesh = (g: THREE.BufferGeometry, by: THREE.Material, throws: boolean): THREE.Mesh => { const x = new THREE.Mesh(g, by); x.castShadow = throws; x.receiveShadow = true; return x; };
