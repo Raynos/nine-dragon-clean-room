@@ -151,7 +151,7 @@ function each(t: Tools, dt: number): void {
 }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'miss-chau',
+  quest: ID, giver: 'miss-chau',
   roles: { 'miss-chau': { seed: 5807, params: { sex: 1, age: 58, height: 1.57, build: 0.1, muscle: -0.1, skin: 0.4, face: { jawWidth: -0.2, fat: 0.1, cheek: 0.2, brow: -0.1, browTilt: 0.2, eyeSize: -0.1, noseLen: 0.1, lips: -0.3, chin: 0.1 } }, outfit: WEARS } },
   places: { 'chau-tea-counter': at(202.2, 16.3) },
   stands: { [`${ID}/cupboard`]: { at: at(202.12, 16.42), facing: WEST }, [`${ID}/friday`]: { at: at(202.12, 15.31), facing: WEST } },
