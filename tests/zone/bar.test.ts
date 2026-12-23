@@ -2,7 +2,7 @@
 // district also says how one gets there. (On 23 December 2026 Riverside was open for half an hour, with no way on foot and a stop that nobody was told of.)
 import { expect, it } from 'vitest';
 // @ts-expect-error: a tool, without types
-import { count, cutOff, lacks, met, sheet, tales } from '../../tools/zone/bar.mjs';
+import { count, cutOff, ends, lacks, met, sheet, tales } from '../../tools/zone/bar.mjs';
 
 const full = { id: 'made-up', number: 6, name: 'Made Up', open: true, stops: 1, camps: 2, patrols: 1, elites: 1, rares: [], jobs: 2, quiet: 1, stories: ['one'], soon: [], shops: ['trader'], food: ['tea'], plays: ['race'], views: 1, finds: 6, ways: ['a', 'b'], later: [], people: 12, hours: 3, missions: [], head: 'closed', reach: 0, reached: true, wrong: [] };
 
@@ -31,7 +31,14 @@ it('knows which side stories somebody can meet who is led on to mission 7', () =
   // (its place cannot be got to, or only once it is too late)
   expect(can({ done: 'm2' }, 'never', null)).toBe(false); expect(can({ done: 'm2' }, { done: 'm4' }, 5)).toBe(false);
   const all = [{ quest: { id: 'one', opens: { done: 'm2' } }, built: true, untried: false, reach: 0 }, { quest: { id: 'two', opens: { done: 'm9' } }, built: true, untried: false, reach: 0 }, { quest: { id: 'three', opens: { done: 'm1' } }, built: true, untried: true, reach: 0 }, { quest: { id: 'four', opens: { done: 'm1' } }, built: false, untried: false, reach: null }];
-  expect(tales(all, 7)).toMatch(/4 written, 2 open to players.*mission 7, and can meet 1 of them today: one\.\n.*yet: two\.\n.*three/);
+  expect(tales(all, 7)).toMatch(/4 written, 2 open to players.*mission 7, and can meet 1 of them today; 1 can be finished today\.\n  Can be finished: one\.\n.*yet: two\.\n.*three/);
+});
+it('knows which of them stop on the way, because a step waits for a later mission', () => {
+  const goal = { do: 'choose', options: [{ id: 'tell' }, { id: 'keep' }] }, sleeps = { id: 'late', goal: { do: 'go' }, waits: { done: 'm13' } }, of = (...steps: object[]) => [{ quest: { id: 'one', opens: { done: 'm2' }, steps }, built: true, untried: false, reach: 0 }];
+  expect(ends({ id: 'none' })).toEqual([{ by: '', waits: 0 }]);
+  expect(tales(of(sleeps), 7)).toMatch(/can meet 1 of them today; 0 can be finished today\.\n.*none\.\n.*one \(its last part waits for mission 13\)/); expect(tales(of(sleeps), 13)).toMatch(/1 can be finished today/);
+  // (only one of the two answers leads on to the step that waits)
+  expect(tales(of({ id: 'hui', goal }, { ...sleeps, only: { chose: ['one', 'hui', 'tell'] } }), 7)).toMatch(/1 can be finished today\.\n.*one \(not with the choice "tell", which waits for mission 13\)\.$/);
 });
 it('says when a district could not be read whole', () => { expect(sheet({ ...full, wrong: ['no such file'] })).toMatch(/could not be read.*no such file/); });
 it('says when nobody can get to an open district, or not yet', () => {
