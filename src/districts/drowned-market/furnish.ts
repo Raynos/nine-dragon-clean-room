@@ -111,7 +111,7 @@ function goods({ shape }: Set4, seed: number): void {
 /** Four signs that still burn, far back on the piers of the wall: by them one sees how big the hall is. Gold and cold white, for teal and pink
  *  are Madam Rain's, and none in the noodle bar's sector. They go out with the lamps */
 function signs({ shape }: Set4): void {
-  for (const [deg, text, size, colour, y] of [[146.25, '海鮮', 1.5, GOLD, 4.6], [213.75, '冰', 1.9, COLD, 5.4], [281.25, '酒', 1.6, GOLD, 5], [67.5, '冰', 1.5, COLD, 5.2]] as const) { const [x, z] = round(deg, 30.2); shape.at([x, y, z], deg + 180, () => { neonSign(shape, text, { size, colour, upright: true, power: 13, glow: colour === COLD ? 0.3 : 0.5, board: P.iron }); }); }
+  for (const [deg, text, size, colour, y] of [[146.25, '海鮮', 1.5, GOLD, 4.6], [202.5, '冰', 1.9, COLD, 5.4], [281.25, '酒', 1.6, GOLD, 5], [67.5, '冰', 1.5, COLD, 5.2]] as const) { const [x, z] = round(deg, 30.2); shape.at([x, y, z], deg + 180, () => { neonSign(shape, text, { size, colour, upright: true, power: 13, glow: colour === COLD ? 0.3 : 0.5, board: P.iron }); }); }
 }
 const CANVAS: readonly (readonly [number, number, number])[] = [[0.26, 0.28, 0.18], [0.42, 0.22, 0.13], [0.42, 0.36, 0.22], [0.2, 0.22, 0.24], [0.3, 0.2, 0.14]];
 /** has this bay of the wall a stall? (free: where he comes in from the two stairs and through the three arches; every third is a shop's) */

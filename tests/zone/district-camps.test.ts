@@ -8,6 +8,7 @@ import { eliteOf } from '../../src/zone/grounds';
 import { zone as hum } from '../../src/districts/hum-street/zone';
 import { EDGE, FROM, FRONT, LINK, STEPS } from '../../src/districts/hum-street/where';
 import { zone as drowned } from '../../src/districts/drowned-market/zone';
+import { people as market } from '../../src/districts/drowned-market/people';
 import { ring } from '../combat/ring';
 
 it('West Market: two gangs and a patrol on the open road, inside the district, away from the bridge\'s end where he comes in', () => {
@@ -46,10 +47,18 @@ it('Hum Street: three on the narrow gallery and a crew and a patrol on the bridg
   for (const r of hum.rares) for (const p of Object.values(r.spots)) { for (const c of hum.camps) for (const f of c.bands.flat()) expect(Math.hypot(p.x - f.at.x, p.z - f.at.z), c.name).toBeGreaterThan(7); expect(r.roof, 'a floor of his own').toBeTruthy(); for (const n of ['bench', 'noodles', 'radio', 'stop', 'kiu']) expect(Math.hypot(p.x - hum.spots![n]!.at.x, p.z - hum.spots![n]!.at.z), n).toBeGreaterThan(10); }
   for (const j of hum.jobs) expect(hum.camps.some((c) => j.counts({ den: c.id } as never)), j.name).toBe(true);
 });
-it('Drowned Market: the thieves stand apart in the hall\'s middle, his work and the trader up on the ring', () => {
-  const mid = drowned.camps[0]!, { min, max } = mid.box; expect(drowned.id).toBe('drowned-market'); expect(drowned.camps.length).toBe(1);
+it('Drowned Market: the thieves stand apart in the hall\'s middle, rent men and a patrol up on the ring, and nobody of the market among them', () => {
+  const mid = drowned.camps[0]!, { min, max } = mid.box; expect(drowned.id).toBe('drowned-market'); expect(drowned.camps.map((c) => c.name)).toEqual(['Tank thieves', 'Rent men', 'Company patrol']);
   expect(mid.bands.map((b) => b.filter(eliteOf).length)).toEqual([0, 0, 1]);
   for (const b of mid.bands) { expect(b.length).toBeGreaterThanOrEqual(3); for (const f of b) { expect(f.own, 'a kind that exists').toBeTruthy(); const { at } = f; expect(Math.hypot(at.x - mid.mark.x, at.z - mid.mark.z)).toBeLessThan(4); expect(at.x > min.x && at.x < max.x && at.y > min.y && at.y < max.y && at.z > min.z && at.z < max.z).toBe(true); for (const o of b) if (o.at !== at) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z)).toBeGreaterThan(1.1); } }
   for (const k of ['stop', 'trader', 'trader-keeper', 'noodles', 'hall']) { const { at } = drowned.spots![k]!; expect(at.x > min.x && at.x < max.x && at.z > min.z && at.z < max.z && at.y < max.y, `${k} is not among them`).toBe(false); }
-  expect(drowned.board!.y - mid.mark.y).toBeGreaterThan(30); for (const j of drowned.jobs) expect(j.counts({ den: mid.id } as never), j.name).toBe(true);
+  expect(drowned.board!.y - mid.mark.y).toBeGreaterThan(30); for (const j of drowned.jobs) expect(drowned.camps.some((c) => j.counts({ den: c.id, rank: c.hard ? 'elite' : 'common' } as never)), j.name).toBe(true);
+  for (const c of drowned.camps.slice(1)) for (const b of c.bands) for (const f of b) {
+    // along the whole way: on the ring's floor between its rail and the shops, in the camp's box, and off everybody who lives there
+    const by = c.walks?.by ?? { x: 0, y: 0, z: 0 }; expect(!!c.walks).toBe(!!c.hard); expect(b.length).toBeGreaterThanOrEqual(3); expect(b.some(eliteOf)).toBe(!!c.hard); for (const o of b) if (o !== f) expect(Math.hypot(o.at.x - f.at.x, o.at.z - f.at.z)).toBeGreaterThan(1.1);
+    for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+      const x = f.at.x + by.x * t, z = f.at.z + by.z * t, r = Math.hypot(x - 120, z - 140), who = c.name + ' ' + x.toFixed(1) + ' ' + z.toFixed(1); expect(r, who).toBeGreaterThan(25.4); expect(r, who).toBeLessThan(29.4); expect(x > c.box.min.x && x < c.box.max.x && z > c.box.min.z && z < c.box.max.z, who).toBe(true);
+      for (const p of [...market.stands.map((s) => ({ id: s.id, at: s.at })), ...market.rounds.flatMap((g) => g.along.map((at) => ({ id: g.id, at })))]) if (Math.abs(p.at.y - f.at.y) < 2) expect(Math.hypot(p.at.x - x, p.at.z - z), who + ' and ' + p.id).toBeGreaterThan(1.6);
+    }
+  }
 });

@@ -11,6 +11,8 @@ import { cloths } from './cloths';
 import { edges } from './edges';
 import drum from './drum.json';
 import { furnish, market, pillars } from './furnish';
+import { head } from './head';
+import { heights } from './heights';
 import { hung } from './hung';
 import { lane, outside } from './lane';
 import { neon } from './neon';
@@ -83,9 +85,9 @@ const turned = (b: Solid): Solid => { const q = b.rot ?? { x: 0, y: 0, z: 0, w: 
 /** what it is made of, in the order of building */
 const PARTS: readonly ((s: Set4) => void)[] = [
   furnish,
-  (s) => { walls(s); shell(s); gates(s); }, (s) => { market(s, true); pillars(s); neon(s); tankFrames(s); cloths(s); lights(s); }, trade, (s) => { ring(s); bridge(s); edges(s, drum.rails as unknown as number[][], SIDES); }, ...[0, 1, 2, 3].map((k) => (s: Set4) => homes(s, k)), climbs, hung,
+  (s) => { walls(s); shell(s); gates(s); }, (s) => { market(s, true); pillars(s); neon(s); heights(s); tankFrames(s); cloths(s); lights(s); }, trade, (s) => { ring(s); bridge(s); edges(s, drum.rails as unknown as number[][], SIDES); }, ...[0, 1, 2, 3].map((k) => (s: Set4) => homes(s, k)), climbs, hung,
   // (last, so that nothing before it changes its number)
-  lane, outside,
+  lane, outside, head,
 ];
 export const shapes: Shapes = () => {
   const sets = PARTS.map((part) => { const s = new Set4(); s.shape.at([0, 0, 0], TURN, () => part(s)); return s; });

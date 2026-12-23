@@ -31,7 +31,7 @@ export function tankFrames({ shape }: Set4): void {
     // (a tin lip under the glass, worn bright)
     for (const [m, u] of panes) shape.box([m - u, low - .02, from + .08], [m + u, low + .012, out - .01], P.iron);
   };
-  for (const { x, z, deg } of COUNTERS) shape.at([x, 0, z], deg, () => { front(2.7, 1.5, DEEP, PANES.map((m) => [m, WIDE / 2] as const), LOW, HIGH); shape.lamp({ at: [0, 1.05, DEEP + .55], colour: [.1, .8, .66], power: 7, reach: 2.6, kind: 'sign' }); });
+  for (const { x, z, deg } of COUNTERS) shape.at([x, 0, z], deg, () => { front(2.7, 1.5, DEEP, PANES.map((m) => [m, WIDE / 2] as const), LOW, HIGH); shape.lamp({ at: [0, 1.35, DEEP + 1.15], colour: [.16, .8, .68], power: 13, reach: 3.6, kind: 'sign' }); });
   for (const { x, z, deg } of SMALL) shape.at([x, 0, z], deg, () => {
     front(.9, .85, .5, [[0, .74]], .16, .66); for (const e of [-1, 1]) shape.box([e * .9 - .03, .04, -.5], [e * .9 + .03, .72, .5], WOOD); shape.box([-.93, .04, -.53], [.93, .72, -.5], WOOD); shape.box([-.95, .72, -.55], [.95, .86, .22], TOP, { bevel: .018 });
     shape.lamp({ at: [0, .6, .95], colour: [.1, .8, .66], power: 3, reach: 2, kind: 'sign' });

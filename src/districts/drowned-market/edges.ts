@@ -17,8 +17,8 @@ export const GAPS = HEADS.down.flatMap((h) => [{ deg: h - 2.8, to: -1 }, { deg: 
 const GAP = { in: 23.6, out: RAIL.r + 0.05 };
 
 /** upright and `half` long to each side, its z along `yaw` (degrees), the drop on that side */
-const upright = (x: number, z: number, yaw: number, half: number, low: number, top: number): Solid => ({ tone: 'wall', x, y: (low + top) / 2, z, hx: half, hy: (top - low) / 2, hz: 0.06, rot: { x: 0, y: Math.sin(yaw * RAD / 2), z: 0, w: Math.cos(yaw * RAD / 2) } });
-const edge = (...a: Parameters<typeof upright>): Solid => ({ ...upright(...a), edge: 1 });
+export const upright = (x: number, z: number, yaw: number, half: number, low: number, top: number): Solid => ({ tone: 'wall', x, y: (low + top) / 2, z, hx: half, hy: (top - low) / 2, hz: 0.06, rot: { x: 0, y: Math.sin(yaw * RAD / 2), z: 0, w: Math.cos(yaw * RAD / 2) } });
+export const edge = (...a: Parameters<typeof upright>): Solid => ({ ...upright(...a), edge: 1 });
 /** over the ring's own rail, all the way round but for the two open stairs */
 const overRing = (): Solid[] => Array.from({ length: RAIL.steps }, (_, k) => ((k + 0.5) * 360) / RAIL.steps).filter((a) => !HEADS.down.some((h) => Math.abs(off(a, h)) < HEADS.half)).map((a) => { const [x, z] = round(a, RAIL.r); return edge(x, z, a + 180, 0.84, RING.y + RAIL.high, RING.y + HIGH); });
 /** over the city's rails on the two stairs down, as far as the drop is deadly. The short ones across a landing's end drop away from it */
