@@ -103,16 +103,21 @@ is the newer. The numbers were read, not measured in the model.
 |       |                 |               |               | and round inside   |
 |       |                 |               |               | the rock           |
 | M9    | The last        | Riverside     | -140 to -160  | Neither. It stands |
-|       | street, the cup |               |               | on top of the gate |
-|       |                 |               |               | foundry            |
+|       | street, the cup |               |               | over an empty hall |
+|       |                 |               |               | by the quay        |
 | M9    | The balcony     | Riverside     | -140, floor   | Neither            |
 |       |                 |               | at -186       |                    |
-| M10   | The foundry,    | The Foundry   | -186          | Neither            |
-|       | the yard        |               |               |                    |
-| M10   | The gate        | The Foundry   | -101, 24; 20  | Mission. A short   |
-|       |                 |               | x 14 m        | tunnel behind it,  |
-|       |                 |               |               | with a steel door  |
-|       |                 |               |               | at the far end     |
+| M10   | The foundry,    | The Foundry   | -185, the lid | Neither            |
+|       | the yard        |               | street south  |                    |
+|       |                 |               | of the gate   |                    |
+| M10   | The gate        | The Foundry   | -185; -76, 80 | Mission. It closes |
+|       |                 |               | on the lid    | the lid street,    |
+|       |                 |               | street, in    | where the flood    |
+|       |                 |               | the flood     | wall has its gap.  |
+|       |                 |               | wall          | Behind it a short  |
+|       |                 |               |               | tunnel, the cold   |
+|       |                 |               |               | foundry on the     |
+|       |                 |               |               | left, the quays    |
 | M11   | Behind the      | Riverside     | -186          | Neither. The       |
 |       | gate, the pump  |               |               | second foundry is  |
 |       | pit             |               |               | on the lip of the  |

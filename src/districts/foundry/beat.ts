@@ -1,0 +1,30 @@
+// The pour: every three minutes the furnace is tapped, the melt runs down the channel, and until the next pour it cools and the street darkens with it.
+// Plain numbers and no renderer; what is drawn, the lamps and whoever steps into it all read the same clock.
+import { CHANNEL } from './where';
+
+/** s from tap to tap; how long it runs; how fast its front goes (m/s); s in which it loses two thirds of its heat */
+export const POUR = { every: 180, runs: 46, speed: 2.2, cools: 26 } as const;
+/** he comes near while it runs, so that nobody meets the street for the first time in the dark */
+const FIRST = 8;
+let seconds = FIRST;
+/** once a picture */
+export const passes = (dt: number): void => { seconds = (seconds + Math.min(dt, .1)) % POUR.every; };
+/** s since the tap was opened */
+export const since = (): number => seconds;
+/** 0 cold to 1 as it comes from the tap, `u` metres down the channel */
+export function heat(u: number, t = seconds): number {
+  const comes = u / POUR.speed, goes = POUR.runs + comes;
+  if (t >= comes) return t < goes ? Math.min(1, (t - comes) / .6) : Math.exp(-(t - goes) / POUR.cools);
+  // (what is left of the pour before)
+  return Math.exp(-(t + POUR.every - goes) / POUR.cools);
+}
+/** it throws light by more than its heat: red iron gives little */
+export const light = (h: number): number => h ** 1.7;
+/** what a lamp of the melt gives over a whole pour: the wide soft light keeps to that */
+export const USUAL = .4;
+/** its colour as light, linear: yellow white from the tap, orange, then red */
+export const colour = (h: number): readonly [number, number, number] => [1, .1 + .42 * h, .02 + .14 * h * h];
+/** below this it is a dark crust, and bears him */
+export const BURNS = .22;
+/** may one be burnt there now? */
+export const burns = (s: number, q: number): boolean => s > CHANNEL.from && s < CHANNEL.to && Math.abs(q - CHANNEL.q) < CHANNEL.half && heat(s - CHANNEL.from) > BURNS;
