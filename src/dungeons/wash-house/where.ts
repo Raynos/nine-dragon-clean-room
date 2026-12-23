@@ -13,4 +13,4 @@ const end = (side: number): Vec => v(side * PASSAGE.x, 0.05, ROOM.long + 1.5);
 export const ARENA: ArenaAt = { id: 'lower', at: SPOTS.table.at, floor: { home: v(0, 0.05, 5), doors: [end(-1), end(1)] }, exits: [end(-1), end(1)] };
 /** Lanterns on the basins' edges, x and z: `FIRST` stand there always, and after each wave two more are set down */
 export const FIRST: readonly (readonly [number, number])[] = [[-1, 5.2], [1, 8.4], [-1, 11.2]].map(([side, z]) => [side! * (BASIN.in + 0.09), z!] as const);
-export const BETS: readonly (readonly [number, number])[] = [[1, 4.6], [-1, 8], [1, 11.4], [-1, 6.6], [1, 6.8], [-1, 9.7], [1, 10], [-1, 4], [1, 12], [-1, 12.1]].map(([side, z]) => [side! * (BASIN.in + 0.09), z!] as const);
+export const BETS: readonly (readonly [number, number])[] = /* (first where he looks when he has the passages before him) */ [[1, 11.4], [-1, 9.7], [1, 10], [-1, 8], [1, 6.8], [-1, 12.1], [1, 12], [-1, 6.6], [1, 4.6], [-1, 4]].map(([side, z]) => [side! * (BASIN.in + 0.09), z!] as const);

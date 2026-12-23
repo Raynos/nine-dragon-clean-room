@@ -2,7 +2,7 @@
 // loses half of the purse and gets up again in the same room. The rules: src/life/arena.ts; who fights there: story/arenas; the room is the place's own.
 import type { Playing } from '../../../pages/one/types';
 import { ARENAS, Bout, ENTRY, FALL, settle, WAVES, type BoutEnd, type Floor } from '../../life/arena';
-import { BoutBoard, whoComes } from '../../life/bout-board';
+import { BoutBoard, waveOf, whoComes } from '../../life/bout-board';
 import type { Vec } from '../../core/hook';
 import { fieldOf } from '../../foes/field';
 import type { Row } from '../../menu/data';
@@ -29,6 +29,8 @@ export default {
           return q.state === 'over' ? ((rest += dt) > 0.3 || o.fight.fighter.down ? 'done' : 'on') : 'on';
         },
         use: () => (q.state === 'breath' && q.wave ? { at: game.hero.pos, word: `Take the ${q.purse.coins} coins and stop`, press: () => { q.leave(); } } : null),
+        // (while they fight the opponent's bar stands where the board does: then the wave is counted in the corner)
+        get count() { return q.state === 'fight' ? `${waveOf(q)}, ${q.left} left` : null; },
         draw() { board.draw(q); },
       };
       if (!o.plays(playing)) { earner.person.coins += ENTRY; return; }
