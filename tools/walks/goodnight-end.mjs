@@ -19,7 +19,7 @@ const follows = async (w, a, b, what) => { const way = await w.p.evaluate(([[ax,
 const HALL = [-31, DECK + .05, -61], HEAD = [136.6, 330.1, -100], BRIDGE = 'goodnight-bridge/stop', TOWERS = 'four-towers/stop';
 /** he sprints from `at` and leaps three times: how far he moved, his lowest, and where he is */
 async function run(w, at, facing) {
-  await w.put(at, facing, 900); let far = 0, low = Infinity, v = {}; await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(150);
+  await w.put(at, facing, 3200); /* (from the court to the slot it is 120 m: the railings there have to come first) */ let far = 0, low = Infinity, v = {}; await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(150);
   for (let i = 0; i < 16; i++) { if (i % 4 === 0 && i < 12) await w.key('Space', 60); await w.wait(90); v = await w.is(); far = Math.max(far, Math.hypot(v.x - at[0], v.z - at[2])); low = Math.min(low, v.y); }
   await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft'); await w.wait(900); return { far, low, v: await w.is() };
 }
