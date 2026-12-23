@@ -29,11 +29,14 @@ test('nothing of it is higher than its box or far beside it', async () => {
   const { look } = await load(), g = look!.shapes['dragon-gate']!.build(); g.computeBoundingBox(); const { min, max } = g.boundingBox!; expect([min.y > 225.9 && card.box.min.y < 237, max.y < card.box.max.y + 6, min.x > -137, max.x < 38, min.z > 72, max.z < 166]).toEqual([true, true, true, true, true, true]);
 }, 40_000);
 
-test('the way down to the Night Market is open: a flight of steps with walls round it, and its door at the foot where he can reach it', () => {
+test('the way down to the Night Market is free: with its hall in the city the square puts nothing on that stair, and before that it has walls round its own steps', () => {
   const { x, y, z } = card.spots.stair!.at, walls = stairwayStops(), holds = (px: number, py: number, pz: number): boolean => walls.some((b) => Math.abs(px - b.x) < b.hx && Math.abs(py - b.y) < b.hy && Math.abs(pz - b.z) < b.hz);
   expect(card.ways!.some((w) => w.to === 'night-market'), 'no shutter before it').toBe(false); expect(y).toBeCloseTo(FLOOR - 2.95);
   for (let i = 0; i <= 20; i++) expect(holds(13.2 + (x - 13.2) * i / 20, FLOOR - 3 * Math.max(0, Math.min(1, i / 16)) + 1, z), `free at ${i}`).toBe(false);
-  for (const [px, pz] of [[x, 88.9], [x, 92.5], [19.6, z], [15.5, 88.9], [15.5, 92.4]] as const) expect(holds(px, FLOOR - 1.5, pz), `shut at ${px}, ${pz}`).toBe(true);
+  if (CARDS.some((c) => c.id === 'night-market')) { /* its own stair, eight flights of 3 m between the landings, there and back (src/night/stair-house.ts) */
+    const turns = [[12.6, 90.6], [19.2, 90.6], [19.2, 87.4], [12.6, 87.4]] as const;
+    for (let f = 0; f < 16; f++) { const [ax, az] = turns[f % 4]!, [bx, bz] = turns[(f + 1) % 4]!; for (let i = 0; i <= 10; i++) { const px = ax + (bx - ax) * i / 10, pz = az + (bz - az) * i / 10, py = FLOOR - 3 * (Math.floor(f / 2) + (f % 2 ? 1 : i / 10)) + 1; expect(holds(px, py, pz), `free at ${px}, ${py}, ${pz}`).toBe(false); } }
+  } else for (const [px, pz] of [[x, 88.9], [x, 92.5], [19.6, z], [15.5, 88.9], [15.5, 92.4]] as const) expect(holds(px, FLOOR - 1.5, pz), `shut at ${px}, ${pz}`).toBe(true);
 });
 test('the work on the stand that is done elsewhere is that place\'s own, by id, name and number, and Station Road\'s waits for the road and for level 2', () => {
   const there: Record<string, readonly { id: string; name: string; of: number }[]> = { 'stair-street': GROUND.jobs, 'station-road': station.jobs };
