@@ -24,5 +24,6 @@
       { "when": { "all": [ { "done": "m20" }, { "chose": [ "the-odds", "pay", "lid" ] } ] }, "shows": [ "slip-over-the-stage" ] }
     ] }
   ],
+  "marks": [ { "id": "bet", "options": [ "coin", "none" ], "by": "one coin on himself, put into her tin, or he walks away from it" } ],
   "pays": "chaus-book"
 }
