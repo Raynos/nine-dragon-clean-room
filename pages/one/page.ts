@@ -52,6 +52,7 @@ import { newerHere } from './newer';
 import { AMID, ANEW, arrived, FROM, Pause, paused, wipe, STAY, STOOD } from './pause';
 import { verdict } from './rules';
 import { Screen } from './stage';
+import { Steady } from '../../src/draw/steady';
 import { choose, goes, wasAt, stands, still, titled } from './title';
 import type { Cue, Drift, Free, Game, Mission, PlayedGame, Playing } from './types';
 
@@ -139,6 +140,7 @@ async function boot(): Promise<void> {
     return true;
   };
   if (first.mission) been.add(first.mission); moves = changes;
+  /** (a picture that breaks off again and again: behind the cover he would wait for ever) */ const steady = new Steady(screen.renderer, { fails: (e) => { console.error('the pictures fail:', e); now?.saves(); openAgain('The picture can\'t be drawn'); } });
   watches(screen.renderer as unknown as Parameters<typeof watches>[0], { full() { while (kept.size) kept.frees(); }, lost(twice) { now?.saves(); if (twice) openAgain('The graphics card has stopped'); else again(); } });
   /** he comes in */
   const comesIn = async (goes: Goes, chosen: Promise<unknown> | null): Promise<void> => {
@@ -266,7 +268,7 @@ async function boot(): Promise<void> {
     const now = game!, p = playing, f = now.fight.fighter;
     const evening = mission.dusk?.[run.beat.id]; if (evening !== undefined) { const to = evening; dusk = !live() && Math.abs(to - dusk) > 0.25 || dusk - to > 0.2 ? to : dusk + Math.max(0, Math.min(dt * (dusk < to ? 0.03 : 0.004), to + 0.1 - dusk)); now.light.dusk(dusk); }
     // (from one film to the next its last picture stands until the next one is there: no flash of the game's own lens in between)
-    renderInfo(); if (run.phase !== 'opens' || !now.filmed) { now.draw(dt, clock.between, p); beforeLens(now.camera, now.filmed ? null : now.hero.pos); fadeBodies(now.scene, now.him.group, now.fight.foes.filter((x) => x.alive && !x.yielded && !x.gone).map((x) => x.pos)); } one.update(dt, { eye: now.camera.position, look: now.cam.look }, free && town && goes.place === 'city' ? { at: now.hero.pos, foes: now.fight.foes, quiet: words.talking || filmed || veiled || covers > 0, said: !!words.saying } : null);
+    renderInfo(); if (run.phase !== 'opens' || !now.filmed) { steady.draws(() => now.draw(dt, clock.between, p)); beforeLens(now.camera, now.filmed ? null : now.hero.pos); fadeBodies(now.scene, now.him.group, now.fight.foes.filter((x) => x.alive && !x.yielded && !x.gone).map((x) => x.pos)); } one.update(dt, { eye: now.camera.position, look: now.cam.look }, free && town && goes.place === 'city' ? { at: now.hero.pos, foes: now.fight.foes, quiet: words.talking || filmed || veiled || covers > 0, said: !!words.saying } : null);
     // (whose lens it was: a beat may bring one and use it only at its end, as the wreck does)
     // (a beat that follows in the same place opens for a picture or two: that is no film, and nobody's line is cut off by it)
     opening = run.phase === 'opens' ? opening + dt : 0; const film = live() ? now.filmed ?? !!p?.lens : run.phase === 'opens' && !veiled && !behind && run.beat.place === seen && opening < 0.3 ? filmed : run.phase !== 'over'; filmed = film;

@@ -1,0 +1,23 @@
+// A picture that breaks off must not take the page with it. three.js counts how deep it is in a picture, and one that throws leaves that count where it was: the next
+// picture then lists everything it draws anew, 1,300 things more every half second, until the memory is full, and he waits behind a cover that never lifts (23 December
+// 2026: a light of the city he had left, src/zone/city/dress.ts). Here the count goes back, and whoever keeps failing is told once.
+
+/** what this needs of three's renderer */
+interface Inside { _callDepth?: number; _objects?: { _renderObjects?: { readonly size: number } } }
+/** things three has a list of: well under a thousand where all is right, up to 1,500 after many journeys */
+export const MANY = 5000;
+/** pictures in a row: about two seconds */
+export const FAILS = 120;
+/** pictures between two looks at the list */
+export const LOOKS = 60;
+
+export class Steady {
+  private fails = 0; private n = 0; private told = false; private gaveUp = false;
+  constructor(private readonly renderer: unknown, private readonly o: { /** once: so many pictures in a row have failed, the last one with this */ fails(e: unknown): void; says?(line: string): void }) {}
+  /** one picture. What it throws, this throws too */
+  draws(picture: () => void): void {
+    const r = this.renderer as Inside, depth = r._callDepth;
+    try { picture(); this.fails = 0; this.gaveUp = false; } catch (e) { if (depth !== undefined) r._callDepth = depth; if (++this.fails >= FAILS && !this.gaveUp) { this.gaveUp = true; this.o.fails(e); } throw e; }
+    if (++this.n % LOOKS || this.told) return; const many = r._objects?._renderObjects?.size ?? 0; if (many > MANY) { this.told = true; (this.o.says ?? console.error)(`too many things to draw: ${many}, and well under ${MANY} is right`); }
+  }
+}
