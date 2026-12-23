@@ -9,6 +9,9 @@ const watches = (w) => w.p.evaluate(async ([happens, people, thieves]) => {
   // (what he knew when he took it for over)
   const { done, tick } = Thief.prototype, at = (p) => p && [p.x, p.y, p.z].map((v) => +v.toFixed(1)).join(' ');
   Thief.prototype.done = function over(won) { window.__s.why = JSON.stringify({ won, left: this.left, him: at(this.who?.pos), hero: at(this.o.game.hero.pos), way: this.line.length }); return done.call(this, won); };
+  // (and who else sets the hero somewhere, for the log)
+  const { game } = window.one, { put } = game, from = () => (new Error().stack ?? '').split('\n').slice(3, 7).map((l) => l.trim().replace(/https?:\/\/[^/]+/, '')).join(' from ');
+  window.__s.puts = []; game.put = function puts(to, ...more) { window.__s.puts.push(`${at(to?.at ?? to)} ${from()}`); return put.call(this, to, ...more); };
   Thief.prototype.tick = function ticks(dt) { window.__s.thief = this; return tick.call(this, dt); };
   m.Happens.prototype.tick = function tick(dt) {
     const s = window.__s, { o } = this; if (s.h !== this) { s.h = this; const marks = o.marks.bind(o), offers = o.offers.bind(o); o.marks = (l) => { s.pin = l[0]?.at ?? null; marks(l); }; o.offers = (l) => { s.can = l.length; offers(l); }; }
@@ -28,7 +31,7 @@ const holds = async (w, want) => { for (const k of [...KEYS, 'ShiftLeft']) if (w
 const towards = (s, at, sprint) => { const a = Math.atan2(at.x - s.x, at.z - s.z) - s.yaw, f = Math.cos(a), r = -Math.sin(a); return new Set([f > 0.38 && 'KeyW', f < -0.38 && 'KeyS', r > 0.38 && 'KeyD', r < -0.38 && 'KeyA', sprint && 'ShiftLeft'].filter(Boolean)); };
 const comes = async (w, id, secs) => { const n = await next(w, id); if (!w.check(`there is an event ${id}`, n === 1)) return null; const s = await waits(w, (q) => q.id === id && q.pin, secs); return w.check(`it comes: ${id}`, !!s.pin, `now ${s.id}, going on ${s.event}`) ? s : null; };
 /** where he is and what he thinks, for the log */
-const thinks = (w) => w.p.evaluate(() => { const { thief: t, why } = window.__s, p = t?.who?.pos; return `${why} now ${JSON.stringify(t && { left: +t.left.toFixed(1), rest: t.rest, way: t.line.length, walks: t.who?.walking, seen: p && t.o.fight.seesAt(p), at: p && [p.x, p.y, p.z].map((v) => +v.toFixed(1)) })}`; });
+const thinks = (w) => w.p.evaluate(() => { const { thief: t, why, puts } = window.__s, p = t?.who?.pos; return `${why} set by others: ${puts.splice(0).join(" | ")} now ${JSON.stringify(t && { left: +t.left.toFixed(1), rest: t.rest, way: t.line.length, walks: t.who?.walking, seen: p && t.o.fight.seesAt(p), at: p && [p.x, p.y, p.z].map((v) => +v.toFixed(1)) })}`; });
 /** the square's own thief may be about: only one thing at a time */
 const quiet = async (w) => { await waits(w, (q) => q.id === null, 60); const s = await waits(w, (q) => q.event === null, 70); return w.check('nothing else goes on', s.event === null, `${s.event}`); };
 
@@ -37,7 +40,7 @@ export default [
   ['thief', 110, async (w) => {
     const was = await w.is(); if (!await comes(w, 'thief', 45)) return; let t = 0, best = Infinity, pressed = 0; const way = [];
     for (; t < 45; t += 0.066) {
-      const s = await now(w); if (!s.pin) break; const d = Math.hypot(s.pin.x - s.x, s.pin.z - s.z); best = Math.min(best, d); if (Math.round(t / 0.066) % 15 === 0) way.push(`${t.toFixed(0)} s ${d.toFixed(1)} m${s.can ? '' : ' (slips by)'}`);
+      const s = await now(w); if (!s.pin) break; const d = Math.hypot(s.pin.x - s.x, s.pin.z - s.z); best = Math.min(best, d); if (Math.round(t / 0.066) % 15 === 0) way.push(`${t.toFixed(0)} s ${d.toFixed(1)} m, he at ${s.x.toFixed(0)} ${s.y.toFixed(1)} ${s.z.toFixed(0)}${s.can ? '' : ' (slips by)'}`);
       await holds(w, t > 0.9 ? towards(s, s.pin, true) : new Set()); if (d < 2.2 && s.can) { pressed++; await w.key('KeyE', 33); } await w.wait(66);
     }
     await holds(w, new Set()); await w.wait(700); const v = await w.is(); w.say('   how far he was:', way.join(', ')); w.say('   why it ended:', await thinks(w)); w.check('caught within 25 s, and not in the first 4', t > 4 && t < 25, `after ${t.toFixed(1)} s, E ${pressed} times, as near as ${best.toFixed(1)} m`); w.check('he is paid', v.coins > was.coins && v.xp > was.xp, `${was.coins} to ${v.coins} coins, ${was.xp} to ${v.xp} XP`);
