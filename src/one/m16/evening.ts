@@ -1,0 +1,96 @@
+// The first four beats of Their Windows, on the ridge late in the afternoon: hired blades who don't call out first, a string that nobody sees, Siu, his lamps
+// that go out, and the cable (missions/m16-m20.md, M16, steps 1 to 3). Siu's rules: siu.ts; the place: ridge.ts.
+import * as THREE from 'three/webgpu';
+import type { Beat, Game, Playing } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
+import { ridge as middle, WALK } from '../../districts/kite-roofs/ridge';
+import { SIU_BODY, siuThings } from '../../foes/bosses/siu-body';
+import type { Foe } from '../../foes/foe';
+import { send } from '../../foes/kinds';
+import { CREW } from '../../foes/clips/crew';
+import type { HeroState } from '../../hero/state';
+import { Moves } from '../../moves/moves';
+import { flat, once, shot } from '../m2/talks';
+import { Standing } from '../standing';
+import { across, GLASS, HOOKS, KEEPS, LAMP, LIFT, onCable, PERCH, SWEPT } from './ridge';
+import { siuIn } from './siu';
+import { KiteLine, StringOver } from './strings';
+import { ease, talk16, V } from './talk';
+
+/** what he has been taught, and works on Siu */ const KNOWS = ['stop', 'listen', 'slide', 'wrap', 'false-cut', 'break', 'drop'];
+/** they come over the edge of each roof as he steps on to it: which, where, and how far south he is by then (z) */
+const HIRED = [['dashsword', V(188.6, WALK, -264.4), -272], ['knives', V(183.4, WALK, -266.4), -271], ['spear', V(191.4, WALK, -248.4), -257.6], ['dashsword', V(186.4, WALK, -247.8), -256], ['knives', V(190.4, WALK, -234.6), -243], ['dashsword', V(184.6, WALK, -233), -242]] as const;
+
+/** Three roofs, and none of them shouts. A lamp bursts beside his head; and one jumps a gap and lands with his arm cut deep */
+export const ridge: Beat = ({ game, fresh, tries }) => {
+  if (fresh || tries) game.put('start'); const { fight, hero } = game, level = fight.fighter.level, men: Foe[] = [], came = HIRED.map(() => false), lamp = game.scene.getObjectByName(GLASS), line = new StringOver(game, SWEPT, 2.6); game.extras.add(line); if (lamp) lamp.visible = true; let shots = 0, over = false;
+  const to = V(186.2, WALK, -224.6);
+  return {
+    hands: 'all', to, skip() { over = true; },
+    tick() {
+      const { z } = hero.pos; HIRED.forEach(([kind, at, from], i) => { if (!came[i] && z > from) { came[i] = true; const f = send(fight, kind, level, { ...at }, { facing: Math.PI }); f.wake(); men.push(f); } });
+      if (!shots && z > -270.6) { shots = 1; if (lamp) lamp.visible = false; game.sound('steel_snap', LAMP); game.sound('lantern_pop', LAMP); game.cam.shake?.(0.25); }
+      if (fight.fighter.down || !fight.fighter.alive) return 'lost'; return over || (z > -226 && hero.grounded) ? 'done' : 'on';
+    }, stop() { for (const f of men) if (!f.gone) fight.remove(f); game.extras.delete(line); line.stop(); },
+  } as Playing;
+};
+
+/** his body, and the two knives in his hands; made as the place opens */
+export const boy = once((game: Game) => { const s = new Standing(game.scene, SIU_BODY, { ...KEEPS[0]!, facing: Math.PI }); siuThings(s.body); game.light.edge?.on(s.body.group); s.hide(true); game.extras.add(s); return s; });
+/** a hired man who shows him how it is done, off the chimney, and misses */
+const hired = once((game: Game) => { const s = new Standing(game.scene, CREW[2]!, { ...KEEPS[0]!, facing: 0 }); s.hide(true); game.extras.add(s); return s; });
+
+/** One stage, and it runs. At the last post both his hooks are crossed, and only what comes from above gets through */
+export const siu: Beat = ({ game, fresh, tries }) => {
+  const { fight, scene, hero } = game, he = boy(game), other = hired(game); if (fresh || tries || hero.pos.z > -224) game.put('ridge'); he.hide(true); other.hide(true);
+  const was = fight.moves, kite = new KiteLine(); fight.moves = new Moves(fight, { does: (id) => KNOWS.includes(id) }); scene.add(kite.group); let said = 0, t = 0, over = -1, shows = -1, after = 9, hint = 0; const says: (() => void)[] = [];
+  const { foe, siu: him } = siuIn(fight, fight.fighter.level, V(middle(-224), WALK, -217.6), Math.PI, { posts: KEEPS, high: PERCH.y - WALK, across, tries, on(e) {
+    if (e.type === 'driven') game.sound('boots', foe.pos); else if (e.type === 'caught') game.sound('duel_touch', foe.pos); else if (e.type === 'bounces') game.sound('hit_metal', foe.chest); else if (e.type === 'fooled') game.sound('clack', foe.chest);
+    else if (e.type === 'leans') game.sound('rustle', V(hero.pos.x + 5 * e.side, hero.pos.y + 6, hero.pos.z)); else if (e.type === 'string') { after = 0; game.sound('sleeve_cut', hero.pos); } else if (e.type === 'shows') { shows = 0; hint++; } else if (e.type === 'crossed') game.sound('duel_point', foe.chest); else if (e.type === 'beaten') { over = 0; game.sound('land_heavy', foe.pos); }
+  } }); foe.wake();
+  // his finished body on the rules' foe: how he stands comes from what he shows
+  const st: HeroState = { ...he.st, pos: { ...foe.pos } }; let grown = false, last = { ...foe.pos }; const wears = { group: new THREE.Group(), draw(dt: number) { if (!grown) { grown = true; he.hide(false); he.body.group.visible = true; } const { pos } = foe, v = dt > 0 ? V((pos.x - last.x) / dt, (pos.y - last.y) / dt, (pos.z - last.z) / dt) : V(0, 0, 0); last = { ...pos }; Object.assign(st, { pos: { ...pos }, facing: foe.facing, vel: v, grounded: him.mood !== 'leaps' && him.mood !== 'up', stance: `siu_${him.look.stance}`, armed: true, mode: over >= 0 ? 'down' : 'move', down: over >= 0 ? { t: over } : null, lookAt: V(hero.pos.x, hero.pos.y + 1.4, hero.pos.z) }); const a = foe.act; st.action = a && !a.tell.struck && a.a.id !== 'string' ? { name: 'halt', t: Math.max(0, 0.5 - (a.tell.strikeAt - fight.time)) } : null; he.body.update(dt, st); } };
+  he.draw = () => { /* the foe draws him now */ }; game.wears(foe, wears);
+  const playing: Playing = {
+    hands: 'all', duel: true, /** at the last one: the board on top of the post */ get to() { return him.last_ && him.mood === 'crossed' ? { ...PERCH } : null; }, skip() { over = 9; },
+    use: () => (hint && him.mood === 'crossed' && over < 0 ? { at: { ...PERCH, y: PERCH.y + 0.8 }, word: 'Up the post, and cut on the way down', mute: true as const, press() { /* it only says so */ } } : null),
+    draw(dt) {
+      after += dt; const k = him.swings, n = across(hero.pos), side = him.side, at = k >= 0 ? side * 7 * (1 - Math.max(0, (k - 0.72) / 0.28)) : after < 0.3 ? -side * 7 * (after / 0.3) : side * 7; kite.draw(dt, V(hero.pos.x + n.x * at, WALK, hero.pos.z + n.z * at), side * (k >= 0 ? Math.min(1, k * 2.2) : after < 0.8 ? 1 - after / 0.8 : 0.15), k > 0.72 || after < 0.3 ? 1 : 0.1);
+    },
+    tick(dt) {
+      t += dt; if (said < 2 && !tries && t > 0.6 + said * 2.6) says.push(game.says(`m16/run.${['off', 'not'][said++]}`));
+      if (shows >= 0) { const from = V(KEEPS[0]!.x + 1.1, PERCH.y + 0.4, KEEPS[0]!.z - 1.4); if (shows === 0) { other.hide(false); other.st.armed = true; } shows += dt; const k = Math.min(1, shows / 0.45); Object.assign(other.pos, V(from.x, from.y + (WALK - from.y) * k * k, from.z)); other.st.grounded = k >= 1; if (k >= 1 && shows - dt < 0.45) game.sound('land_heavy', other.pos); if (shows > 0.9) { other.st.mode = 'down'; other.st.down = { t: shows - 0.9 }; } if (shows > 4) { shows = -1; other.st.mode = 'move'; other.st.down = null; other.hide(true); } }
+      if (over >= 0) { over += dt; return over > 1.4 ? 'done' : 'on'; } return fight.fighter.down || !fight.fighter.alive ? 'lost' : 'on';
+    },
+    stop() { for (const s of says) s(); scene.remove(kite.group); fight.moves = was; other.hide(true); other.st.mode = 'move'; other.st.down = null; delete (he as { draw?: unknown }).draw; he.hide(true); if (!foe.gone) fight.remove(foe); },
+  } as Playing;
+  return Object.defineProperties(playing, { siu: { value: him }, foe: { value: foe } });
+};
+
+/** Flat on his back. He whistles, and all along the ridge the lamps go out, and stay out */
+export const lamps: Beat = ({ game, fresh }) => {
+  const he = boy(game), at = KEEPS[0]!; if (fresh || flat(game.hero.pos, at) > 5) game.put({ at: V(at.x + 0.2, at.y + 0.05, at.z - 1.9), facing: 0 }); he.hide(false); Object.assign(he.pos, at); he.put(at.x, at.z, 0); he.st.mode = 'down'; he.st.down = { t: 5 } as never; let out = -1;
+  const p = talk16(game, 'siu', he, 'siu', { eyes: 0.35, line(now) { if (now === 'hers' && out < 0) dark(); }, lens: (l) => (l === 'hers' || (out >= 0 && out < 2.4) ? shot(V(at.x + 1.4, at.y + 1.5, at.z - 2.4), V(180, WALK, -181), 52) : null) });
+  const dark = (): void => { out = 0; game.sound('clapping', he.pos); game.light.blackout(); };
+  return { ...p, tick(dt) { if (out >= 0) out += dt; const r = p.tick(dt); if (r === 'done' && out < 0) dark(); return r; }, stop() { p.stop(); } };
+};
+
+/** s that the ride takes, and how far under the line he hangs (m) */ export const RIDE = { secs: 30, hangs: 2.05 } as const;
+/** The lift is there and empty, its wire drawn in, and they are coming up the tiles behind him. One cable leaves here, and stops at one bare cliff */
+export const cable: Beat = ({ game, fresh }) => {
+  if (fresh) game.put('end'); const { fight, hero } = game, he = boy(game), men: Foe[] = []; he.hide(false); Object.assign(he.pos, KEEPS[0]!); he.put(KEEPS[0]!.x, KEEPS[0]!.z, 0); he.st.mode = 'down'; he.st.down = { t: 5 } as never; if (!fresh) game.light.blackout(); let seen = false, on = -1, sent = 0;
+  const at = (k: number): Vec => onCable(Math.min(1, Math.max(0, k))), far = (): number => { const k = Math.max(0, on) / RIDE.secs; return Math.min(1, k * k * (1.6 - 0.6 * k)); };
+  return {
+    get hands() { return on < 0 ? 'all' as const : 'none' as const; }, get to() { return on >= 0 ? null : seen ? HOOKS : V(LIFT.x + 0.2, LIFT.y, LIFT.z - 1.8); }, skip() { on = RIDE.secs; },
+    use: () => (on < 0 && seen && flat(hero.pos, HOOKS) < 1.7 && Math.abs(hero.pos.y - HOOKS.y) < 1 ? { at: V(HOOKS.x - 0.9, HOOKS.y + 1.8, HOOKS.z), word: 'Hook on', press() { on = 0; game.sound('grapple_zip', hero.pos); for (const f of men) if (!f.gone) fight.remove(f); men.length = 0; } } : null),
+    tick(dt) {
+      if (on >= 0) { if ((on += dt) % 4 < dt) game.sound('grapple_zip', hero.pos); return on >= RIDE.secs ? 'done' : 'on'; }
+      if (!seen && flat(hero.pos, LIFT) < 2.6 && hero.pos.y < WALK - 1) { seen = true; game.sound('rattle', LIFT); }
+      if (seen && sent < 3) { const z = -205 - sent * 3; const f = send(fight, (['dashsword', 'spear', 'knives'] as const)[sent]!, fight.fighter.level, V(middle(z), WALK, z), { facing: 0 }); f.wake(); men.push(f); sent++; }
+      return fight.fighter.down || !fight.fighter.alive ? 'lost' : 'on';
+    },
+    body(): HeroState | null { if (on < 0) return null; const k = far(), p = at(k), q = at(k + 0.01), n = Math.sin(on * 1.7) * 0.12; return { pos: V(p.x, p.y - RIDE.hangs - 0.2, p.z + n), facing: Math.atan2(q.x - p.x, q.z - p.z), vel: V((q.x - p.x) * 3, (q.y - p.y) * 3, 0), grounded: false, mode: 'zip', hookTarget: V(q.x, q.y, q.z), armed: false } as HeroState; },
+    lens() { if (on < 0) return null; const k = far(), p = at(k), e = ease((on - 1) / 5), side = 2.4 + 2.2 * Math.sin(on * 0.16); return shot(V(p.x + 5.6 - e, p.y + 0.6 + e * 0.9, p.z - side), V(p.x - 7, p.y - 4.4, p.z + 0.8), game.camera.aspect < 1 ? 70 : 62); },
+    stop() { for (const f of men) if (!f.gone) fight.remove(f); },
+  } as Playing;
+};
