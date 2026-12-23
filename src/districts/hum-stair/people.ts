@@ -8,7 +8,7 @@ const SEAT = .46, road = (along: number, across: number, up = .02): Vec => { con
 const [A, B] = BENCHES;
 export const people: People = {
   stands: [
-    { id: 'stair-middle', at: at(67.6, 230.65, -103.2), facing: -1.5, does: 'rail', role: 'watcher' }, { id: 'stair-foot', at: at(69.6, LOW, -98.6), facing: 0.4, does: 'fan', role: 'watcher', voice: 'granny', dry: true },
+    { id: 'stair-middle', at: at(67.6, 230.65, -103.2), facing: -1.5, does: 'rail', role: 'watcher' }, { id: 'stair-foot', at: at(67.9, LOW, -98.4), facing: 0.9, does: 'fan', role: 'watcher', voice: 'granny', dry: true },
     { id: 'bench-1', at: road(A.along + .3, A.across - .08, HAND), facing: turn(A.along), does: 'cup', role: 'sitter', seat: SEAT }, { id: 'looks-out', at: road(18.4, -3.25), facing: turn(18.4), does: 'rail', role: 'watcher' },
     { id: 'bench-2', at: road(B.along - .3, B.across - .08, HAND), facing: turn(B.along), does: 'phone', role: 'sitter', seat: SEAT },
   ],

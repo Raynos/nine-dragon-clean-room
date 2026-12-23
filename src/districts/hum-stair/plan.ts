@@ -38,9 +38,10 @@ export const treads = (): { z0: number; z1: number; y: number }[] => Array.from(
 /** The city has no railing at the ends of the stair's three streets: there one walked off (x, z to x, z). In the lowest the iron steps come in beside it */
 const ENDS = [[67.2, -96.55, 71.9, -96.8], [66.5, -110.75, 71.4, -110.98]] as const;
 const bar = (y: number, [a, b, c, d]: readonly [number, number, number, number]): Bar => [a, y + HIGH / 2, b, c, y + HIGH / 2, d, HIGH, .1];
+/** in the lowest the wire bridge begins in the south: there only the piece beside its mouth */ const BESIDE = [67.2, -96.55, 68.66, -96.63] as const;
 /** and round its head, where the rock beside the road is as high as the road: to the south between the stair's wall and the road's railing, and to the north from the roof house on */
 const HEADS = [[77.15, -103.9, 84.05, HEAD[1]], [77.3, -110.45, 84.05, HEAD[0]], [71.4, -110.98, 73, -111.05]] as const, TOP = STREETS[2];
-const MORE: readonly Bar[] = [...STREETS.flatMap((y) => [bar(y, ENDS[0]), y === LOW ? bar(y, [66.5, -110.75, HUM.x0 - .05, -110.92]) : bar(y, ENDS[1])]), ...HEADS.map((q) => bar(TOP, q))];
+const MORE: readonly Bar[] = [...STREETS.flatMap((y) => [y === LOW ? bar(y, BESIDE) : bar(y, ENDS[0]), y === LOW ? bar(y, [66.5, -110.75, HUM.x0 - .05, -110.92]) : bar(y, ENDS[1])]), ...HEADS.map((q) => bar(TOP, q))];
 /** a low wall of the city's at the head, which he could leap over into the gorge: an edge stands on it */ const PARAPET = bar(TOP, [71.9, -97.2, 78.8, -97.5]);
 /** the railings of the iron steps: along their western side, round the landing, and in the east as far as the stair's wall. Slanting ones from height to height */
 const slope = (z: number): number => Math.max(LOW, HUM.y - (HUM.y - LOW) * Math.max(0, z - HUM.z1) / (HUM.foot - HUM.z1)), slant = (x: number, z0: number, z1: number): Bar => [x, slope(z0) + HIGH / 2, z0, x, slope(z1) + HIGH / 2, z1, HIGH, .08];

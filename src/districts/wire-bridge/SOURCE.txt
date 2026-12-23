@@ -1,0 +1,1 @@
+All of it is made here, in code; the bench comes from the station's catalogue (src/look/catalogue/station.ts). The great truss under and over the bridge is the city's (878defec).

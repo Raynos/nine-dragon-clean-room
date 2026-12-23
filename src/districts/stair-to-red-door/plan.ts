@@ -60,7 +60,8 @@ const WEST = [[131.75, -51.1, 129.85, -48.65]] as const, EAST = [[135.85, -50.45
 /** low walls of the city's round the well, which he could leap over: an edge stands on each */ const PARAPETS = [[[136.2, -39.52, 132.2, -35.02], [131, -39.6]], [[125.5, -44.4, 123.7, -42.5], MID]] as const;
 /** the head's paving, over the rock */ export const HEAD: readonly (readonly Flat[])[] = [[[131.75, -51.15], [135.85, -50.5], [135.37, -48.25], [129.85, -48.65]], [[130.5, -48.1], [135.37, -48.25], [130.95, -43.25], [128.6, -44.7]]];
 
-const MORE: readonly (readonly [Bar, Flat])[] = [...STREETS.flatMap((y) => ENDS.map((q) => [bar(y, q), MID] as const)), ...[...WEST, ...EAST].map((q) => [bar(TOP, q), HEADMID] as const)];
+/** where the wire bridge from Hum Street comes in, on the street at 211: only the piece beside its mouth */ const BESIDE = [123.37, -42.83, 122.13, -41.43] as const;
+const MORE: readonly (readonly [Bar, Flat])[] = [...STREETS.flatMap((y) => (y === STREETS[0] ? [ENDS[0], BESIDE] : ENDS).map((q) => [bar(y, q), MID] as const)), ...[...WEST, ...EAST].map((q) => [bar(TOP, q), HEADMID] as const)];
 const all = told as unknown as Flights;
 export const FLIGHTS: Flights = { ...all, beams: [...all.beams, ...MORE.map(([q]) => [...q])] };
 /** the stair's own level railings over the gorge */

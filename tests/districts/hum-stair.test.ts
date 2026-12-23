@@ -21,7 +21,7 @@ test('every edge has its drop on the side away from him', () => {
   for (const b of ALL) if (b.edge) { const yaw = 2 * Math.atan2(b.rot!.y, b.rot!.w), out = [Math.sin(yaw) * b.edge, Math.cos(yaw) * b.edge] as const, iron = b.z < -111 && b.x < HUM.out + .1 && b.y < HUM.y + 6 && b.x > HUM.x0, [x, z] = iron ? (Math.abs(out[1]) > .7 ? [b.x, top] : [mid, b.z]) : b.y > 250 && b.x > 79 ? [81, -107] : [75, -101.5]; expect((b.x - x!) * out[0] + (b.z - z!) * out[1], `${b.x.toFixed(1)} ${b.y.toFixed(1)} ${b.z.toFixed(1)}`).toBeGreaterThan(0); }
 });
 test('the ends of the stair\'s three streets are closed, but for the iron steps', () => {
-  for (const y of STREETS) { for (let x = 67.4; x < 71.8; x += .2) expect(wall(x, y + .7, -96.55 - .25 * (x - 67.2) / 4.7, .06), `south ${y} ${x.toFixed(1)}`).toBe(true); for (let x = 66.7; x < (y === LOW ? HUM.x0 - .1 : 71.3); x += .2) expect(wall(x, y + .7, -110.75 - .23 * (x - 66.5) / 4.9, .08), `north ${y} ${x.toFixed(1)}`).toBe(true); }
+  for (const y of STREETS) { for (let x = 67.4; x < 71.8; x += .2) if (y !== LOW || x < 68.6 /* (from there on the wire bridge begins) */) expect(wall(x, y + .7, -96.55 - .25 * (x - 67.2) / 4.7, .06), `south ${y} ${x.toFixed(1)}`).toBe(true); for (let x = 66.7; x < (y === LOW ? HUM.x0 - .1 : 71.3); x += .2) expect(wall(x, y + .7, -110.75 - .23 * (x - 66.5) / 4.9, .08), `north ${y} ${x.toFixed(1)}`).toBe(true); }
 });
 test('the ways lie in the district\'s box, and it is drawn without a hole in its numbers', () => {
   for (const { at } of card.ways!) for (const k of ['x', 'y', 'z'] as const) { expect(at[k], `${k} ${at[k]}`).toBeGreaterThanOrEqual(card.box.min[k] - .01); expect(at[k]).toBeLessThanOrEqual(card.box.max[k] + .01); }
