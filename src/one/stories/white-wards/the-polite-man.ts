@@ -42,8 +42,8 @@ const INK: RGB = [0.028, 0.03, 0.036], SHOE: RGB = [0.014, 0.012, 0.012], WHITE:
 const wears = (coat: RGB, hem: number, sleeve: number, hair: Outfit['hair'], more: Partial<Outfit> = {}): Outfit => ({ coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem, flare: 0.03, sleeve, sash: null, belt: null }, trousers: INK, boots: { col: SHOE, top: 1.1, sole: 0.012 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair, held: null, ...more });
 const SUEN: Role['params'] = { sex: 0, age: 60, height: 1.72, build: -0.3, muscle: 0.1, skin: 0.37, face: { cheek: 0.2, jawWidth: -0.1, fat: -0.3, brow: -0.15, eyeSize: -0.05, noseLen: 0.15 } }, HAIR: Outfit['hair'] = { col: [0.2, 0.195, 0.19], style: 'short', cut: 'parted', grey: 0.6 };
 /** pressed, and every button done up */
-const JACKET: RGB = [0.052, 0.056, 0.064], SHOES: Outfit['boots'] = { col: SHOE, top: 1.1, sole: 0.012, polished: true }, suit = wears(JACKET, 0.36, 1.95, HAIR, { boots: SHOES });
-const waits = (seed: number, sex: 0 | 1, age: number, coat: RGB, hair: Outfit['hair']): Role => ({ seed, params: { sex, age, height: sex ? 1.57 : 1.69, build: (seed % 5) * 0.12 - 0.2, muscle: 0, skin: 0.38 + (seed % 4) * 0.02 }, outfit: wears(coat, sex ? 0.62 : 0.42, 1.8, hair) });
+const JACKET: RGB = [0.052, 0.056, 0.064], SHOES: Outfit['boots'] = { col: SHOE, top: 1.1, sole: 0.012, polished: true }, suit = wears(JACKET, 0.72, 1.95, HAIR, { boots: SHOES });
+const waits = (seed: number, sex: 0 | 1, age: number, coat: RGB, hair: Outfit['hair']): Role => ({ seed, params: { sex, age, height: sex ? 1.57 : 1.69, build: (seed % 5) * 0.12 - 0.2, muscle: 0, skin: 0.38 + (seed % 4) * 0.02 }, outfit: wears(coat, sex ? 0.62 : 0.76, 1.8, hair) });
 const WAITING: Readonly<Record<string, Role>> = {
   'waits-1': waits(9203, 1, 66, [0.09, 0.12, 0.16], { col: [0.33, 0.32, 0.3], style: 'bun' }), 'waits-2': waits(9218, 0, 44, [0.13, 0.1, 0.06], { col: [0.016, 0.014, 0.013], style: 'short' }), 'waits-3': waits(9234, 1, 35, [0.17, 0.06, 0.08], { col: [0.016, 0.013, 0.012], style: 'long' }), 'waits-4': waits(9251, 0, 71, [0.06, 0.09, 0.075], { col: [0.4, 0.39, 0.37], style: 'short', cut: 'parted' }),
 };
@@ -51,7 +51,7 @@ const ALL = Object.keys(WAITING), BACK = ALL.slice(0, 3);
 const ROLES: Readonly<Record<string, Role>> = {
   'mr-suen': { seed: 9101, params: SUEN, outfit: { ...suit, coat: { ...suit.coat, pressed: true } } },
   // (without his jacket: a white shirt, its sleeves turned up twice)
-  'suen-shirt': { seed: 9101, params: SUEN, outfit: wears(WHITE, 0.12, 1.25, HAIR, { boots: SHOES }) },
+  'suen-shirt': { seed: 9101, params: SUEN, outfit: wears(WHITE, 0.86, 1.25, HAIR, { boots: SHOES }) },
   'pay-clerk': { seed: 9122, params: { sex: 1, age: 47, height: 1.6, build: 0.3, muscle: 0, skin: 0.36, face: { fat: 0.3, brow: 0.15, eyeSize: -0.1 } }, outfit: wears([0.42, 0.46, 0.43], 0.4, 1.7, { col: [0.03, 0.027, 0.025], style: 'bun' }) },
   ...WAITING,
 };
@@ -59,7 +59,7 @@ const ROLES: Readonly<Record<string, Role>> = {
 const SITS: readonly (readonly [who: string, x: number, z: number, facing: number])[] = [['waits-1', -4.75, -3.9, EAST], ['waits-2', -4.75, 1.6, EAST], ['waits-3', -4.75, 2.7, EAST], ['waits-4', 2.4, -7.55, 0]];
 
 // ---------------------------------------------------------------- the room
-const CEIL: Paint = { ...W.under, tint: [0.62, 0.78, 0.75] }, TUBE = plain([0.86, 1, 0.97], { glow: 0.95 }), SEATS: Paint = { scan: 'plain', tint: [0.12, 0.3, 0.25], wet: 0.45 }, SHEET: Paint = { scan: 'plain', tint: [0.6, 0.68, 0.66], glow: 0.05 }, WOOL: Paint = { scan: 'plain', tint: [0.2, 0.44, 0.38], glow: 0.03 };
+const CEIL: Paint = { scan: 'plain', tint: [0.56, 0.66, 0.62], glow: 0.09, grime: 0.25 }, TUBE = plain([0.86, 1, 0.97], { glow: 0.95 }), SEATS: Paint = { scan: 'plain', tint: [0.12, 0.3, 0.25], wet: 0.45 }, SHEET: Paint = { scan: 'plain', tint: [0.6, 0.68, 0.66], glow: 0.05 }, WOOL: Paint = { scan: 'plain', tint: [0.2, 0.44, 0.38], glow: 0.03 };
 type Box = readonly [x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, paint?: Paint];
 const boxes = (): Box[] => [
   [-X, X, -0.2, 0, -Z, Z, W.floor], [-X, X, H, H + 0.15, -Z, Z, CEIL], [-X - 0.15, -X, -0.2, H, -Z - 0.15, Z + 0.15, W.tile], [-X, X, 0, H, Z, Z + 0.15, W.tile],
@@ -271,7 +271,7 @@ const say = (t: Tools, scene: string, cue: string): void => { t.scene(scene); t.
 export const story: Story = {
   untried: true, quest: ID, giver: 'mr-suen', roles: ROLES, rests: ['white-wards.pumps'], places: { 'clinic-queue-stair': QUEUE.at, 'clinic-waiting-room': COMES, 'mr-suen-queue': QUEUE.at, 'mr-suen-chair': at(UP.x, UP.z) },
   stands: { [`${ID}/queue`]: { at: LISTENS, facing: Math.atan2(QUEUE.at.x - LISTENS.x, QUEUE.at.z - LISTENS.z) }, [`${ID}/forty-seven`]: { at: at(-3.2, -0.6, 0.03), facing: Math.atan2(-1.55, -1.1) }, [`${ID}/paid`]: { at: at(1.2, -5.9, 0.03), facing: Math.atan2(-1.05, -1.35) } },
-  ways: { giver: [mark(0, -2.4, 2.6, 0).at, mark(1, -1, 2.6, 0).at, mark(2, -1, 2.6, 0).at, QUEUE.at], room: [QUEUE.at, ...WAY.slice(1, 6), DOOR], duel: [mark(5, -2.4, 1.9, 0).at, mark(5, -1.1, 0.3, 0).at, DOOR] },
+  ways: { giver: [mark(0, -2.4, 2.6, 0).at, mark(1, -1, 2.6, 0).at, mark(2, -1, 2.6, 0).at, QUEUE.at], room: [QUEUE.at, ...WAY.slice(1, 6), DOOR] },
   acts: { room: up, duel, suen, paid },
   async begin(t) {
     const { props, cast } = t, { extras } = t.o.game, shell = props.add(room, O), add = (draw: (s: Shape) => void): THREE.Group => props.add(draw, O), bed = bedAt(THIRD), chair = [SEAT.x, 0, SEAT.z] as const;

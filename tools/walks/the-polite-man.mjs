@@ -5,7 +5,7 @@ const ID = 'the-polite-man', RAD = Math.PI / 180, O = { x: -3.5, y: 319.1, z: -1
 /** a point of the street's bays, as in src/districts/white-wards/where.ts */
 const on = (bay, x, z) => { const a = (bay * 15 + 7.5) * RAD, r = 20.9 - z; return [Math.cos(a) * r - Math.sin(a) * x, 331.09 + (23 / 24) * (bay + 1), -140 + Math.sin(a) * r + Math.cos(a) * x]; };
 const now = (w) => w.p.evaluate((id) => {
-  const o = window.one, q = o.visit.quests, h = o.game.hero.pos, f = o.game.fight, r = (v) => +v.toFixed(1), men = f.foes.filter((m) => m.alive && !m.yielded);
+  const o = window.one, q = o.visit.quests, h = o.game.hero.pos, f = o.game.fight, r = (v) => +v.toFixed(1), /* (in the room only: the district's gangs stand where they stood) */ men = f.foes.filter((m) => m.alive && !m.yielded && m.pos.y < 322 && Math.hypot(m.pos.x + 3.5, m.pos.z + 140) < 11);
   return { at: [r(h.x), r(h.y), r(h.z)], step: q.save.on[id] ?? null, done: !!q.done(id), chose: q.chose(id, 'suen') ?? null, shown: [...o.game.extras].flatMap((e) => (e.shown ? [...e.shown] : [])), talk: !!o.words.talking, line: o.words.line ?? null, use: o.playing?.use?.()?.word ?? null, hp: Math.round(f.fighter.hp), men: men.length, foe: men.length ? [r(men[0].pos.x), r(men[0].pos.y), r(men[0].pos.z)] : null, xp: o.visit.earner.total, coins: o.visit.earner.person.coins };
 }, ID);
 const said = (v) => JSON.stringify({ ...v, shown: v.shown.join(' ') }), until = async (w, yes, secs) => { let v = await now(w); for (let i = 0; i < secs * 4 && !yes(v); i++) { await w.wait(250); v = await now(w); } return v; };
