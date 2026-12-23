@@ -7,7 +7,7 @@ import type { Earner } from '../zone/earn';
 import type { Races } from '../zone/parts/races';
 
 /** a hoop he goes through, or a mark he comes to: its middle, how near counts (m), and the way through it (rad; he runs towards sin, cos) */
-export interface Gate { at: Vec; r: number; yaw: number; /** he flies through it: once he is past it he can't turn round, so a miss costs time and the race goes on */ flown?: true }
+export interface Gate { at: Vec; r: number; yaw: number; /** he flies through it: once he is past it he can't turn round, so a miss costs time and the race goes on */ flown?: true; /** its hoop's radius where the way is narrow (m); left out: as wide as all others. Only what one sees: what counts is `r` */ wide?: number }
 export const MEDALS = ['bronze', 'silver', 'gold'] as const;
 export type Medal = typeof MEDALS[number];
 export interface DashData { id: string; name: string; start: Vec; facing: number; gates: readonly Gate[]; /** at most so many seconds for each */ medals: Readonly<Record<Medal, number>> }

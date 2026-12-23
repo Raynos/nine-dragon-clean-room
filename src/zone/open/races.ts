@@ -25,11 +25,15 @@ const NAMES = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze' } as const, WID
 const REST = 1.3;
 /** s on the same spot before the button for giving up comes */
 const STILL = 2;
+/** what one sees of its gates: one that he flies through hangs on wires, all others stand on their floor */
+export const hoopsOf = ({ course, stands }: Pick<RaceAt, 'course' | 'stands'>): HoopAt[] => course.gates.map((g) => (g.flown ? { at: g.at, yaw: g.yaw, wide: g.wide ?? WIDE * 1.3, wire: 4.6 } : { at: g.at, yaw: g.yaw, wide: g.wide ?? WIDE, foot: g.at.y - stands }));
+/** the line under the clock before he starts: the way up, if there is a post for it */
+export const before = (r: Pick<RaceAt, 'load' | 'posts'>, device: string): string => (r.load ? 'There and back. Go easy round the turns' : !r.posts.length ? 'The clock starts when you move' : device === 'touch' ? 'Press the hook button to reach the green lantern' : `Hook up to the green lantern: ${press('grapple', device === 'gamepad' ? 'gamepad' : 'desktop', settings.keys).caps.join(' ')}`);
 /** `shows`: its pins, each time they change */
 function runs(o: Zone, r: RaceAt, shows: (id: string, pins: readonly Mark[]) => void): Required<Omit<Running, 'tick'>> & { offer: Offer } {
   const { course: COURSE, stands: STANDS, prize } = r, ID = `race ${COURSE.id}`;
   const { game, visit, mmo, haul } = o, saved = visit.file.hero.get(racesPart), clock = new DashClock(), start = COURSE.start, place = o.fight.place as Place, look = raceLook(r); putUp(place, r); game.scene.add(look.group);
-  const hoops = new Hoops(COURSE.gates.map((g): HoopAt => (g.flown ? { at: g.at, yaw: g.yaw, wide: WIDE * 1.3, wire: 4.6 } : { at: g.at, yaw: g.yaw, wide: WIDE, foot: g.at.y - STANDS })), r.load ? 2 : Infinity); game.scene.add(hoops.group); hoops.show(null);
+  const hoops = new Hoops(hoopsOf(r), r.load ? 2 : Infinity); game.scene.add(hoops.group); hoops.show(null);
   let dash: Dash | null = null, shown = -1, blows = 0, /** s that a missed hoop is still said, or what fell out */ miss = 0, said = '', carried: Carried | null = null;
   // (a fight and a race don't go together: he needs his enemies' names and health in the picture)
   o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
@@ -75,7 +79,7 @@ function runs(o: Zone, r: RaceAt, shows: (id: string, pins: readonly Mark[]) => 
     draw(dt) {
       hoops.draw(dt); look.draw(dt); const d = dash; if (!d) return; if (d.next !== shown) { shown = d.next; hoops.show(d.next); const by = d.over ? null : r.by[d.next] ?? null; leads(r, by); look.next(by); marks(); }
       if (carried?.look) { const { pos, vel, facing } = game.hero; carried.look.draw(dt, game.him, pos, facing, Math.hypot(vel.x, vel.z)); }
-      const { device } = o.input, by = carried ? 'There and back. Go easy round the turns' : device === 'touch' ? 'Press the hook button to reach the green lantern' : `Hook up to the green lantern: ${press('grapple', device === 'gamepad' ? 'gamepad' : 'desktop', settings.keys).caps.join(' ')}`; clock.draw(d, miss > 0 ? said : null, by, carried ? `${carried.pole.load.word} ${carried.pole.left} of ${carried.pole.load.each * 2}` : '');
+      const { device } = o.input, by = before(r, device); clock.draw(d, miss > 0 ? said : null, by, carried ? `${carried.pole.load.word} ${carried.pole.left} of ${carried.pole.load.each * 2}` : '');
     },
     end() { hoops.stop(); clock.stop(); leads(r, null); dropLook(look.group); },
   };
