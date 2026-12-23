@@ -30,7 +30,7 @@ export const SZE = {
   /** the haul: so long he has to hold against her, and so long she takes to have him over the edge (s) */ haul: 0.8, wound: 2.4, /** and so far she gets off her heels by it (s) */ off_heels: 2.4,
   /** they hang side by side so long, and it is over (s) */ hangs: 3.2,
   /** the parts end at these shares of her health */ parts: [2 / 3, 1 / 3, 0.04],
-  /** lost to her never, once, twice: so much of her blows is left, and so much longer she warns */ eases: [1, 0.72, 0.45], slower: [1, 1.12, 1.25],
+  /** lost to her never, once, twice: so hard her blows are, and so much longer she warns */ eases: [1.8, 1.35, 0.9], slower: [1, 1.12, 1.25],
 } as const;
 export type SzeEvent =
   /** the lead begins to turn; it stops; it has landed */ | { type: 'whirr' | 'quiet' | 'lands' }
@@ -54,7 +54,6 @@ class SzeMind implements Mind {
   /** s that she is open yet. The fight keeps it: Shared lays an object of its own over this one, and both are asked */ get open(): number { return this.w.open; } set open(v: number) { this.w.open = v; }
   private saw: Act | null = null; private wait = 1.2; private n = 0; private leaves = 0; private swung = 0; private was = 0; private hushed = false;
   constructor(readonly f: Foe, readonly b: Grip, readonly w: SzeFight) {}
-  /** the next throw is the one round his arm */ hauls(): void { this.n |= 1; }
   get swivel(): number { return 7; }
   tick(): void {
     const { f, b, w, look } = this, { act } = f; this.open = Math.max(0, this.open - DT); this.wait -= DT; this.swung -= DT; this.leaves -= DT; if (this.was > 0 && this.open <= 0) this.leaves = SZE.steps; this.was = this.open;
@@ -76,7 +75,7 @@ class SzeMind implements Mind {
       const to = w.beyond(rope.rel(h).s, -way); if (to !== null && this.swung <= 0) { const t = (2 * SZE.lift) / 32; this.swung = SZE.again; this.leaves = 0; this.wait = 0.9; b.drop(); b.enter('air'); b.shove((rope.path.along.x * (to - s)) / t, (rope.path.along.z * (to - s)) / t, SZE.lift); w.tell({ type: 'swings' }); return true; }
     }
     if (this.wait <= 0 && !fight.fighter.down) {
-      const far = Math.abs(d); if (far < SZE.close) { b.ask('knife', { far: true, blind: true }); return true; }
+      const far = Math.abs(d); if (w.part === 3 && !w.pulled && far < 6.4) { this.n = 0; w.wind(); return true; } if (far < SZE.close) { b.ask('knife', { far: true, blind: true }); return true; }
       if (far < 6.4) { if (w.part === 3 && this.n % 2 === 1) { this.n++; w.wind(); return true; } b.ask(this.n++ % 2 ? 'head' : 'ankles', { far: true, blind: true }); return true; }
     }
     // backwards along the path, her heel first, never on to a plank she has cut; and after him if he hangs back
@@ -103,7 +102,8 @@ export class SzeFight {
     const at = this.rope.spot(o.she, 0.6); this.foe = fight.spawn('cleaver_boy', o.level ?? 15, at, { own: this.rope.wants(kind), committed: true }); this.foe.change(this.all, SZE.backs, this.floor()); this.foe.wake();
   }
   tell(e: SzeEvent): void { this.o.on?.(e); }
-  private floor(): number { return Math.max(1, Math.ceil(this.foe.maxHp * SZE.parts[this.part - 1])); }
+  /** she has had his arm in her line; before that the third part does not end */ get pulled(): boolean { return this.hauls + this.drags > 0; }
+  private floor(): number { return Math.max(1, Math.ceil(this.foe.maxHp * (this.part === 3 && !this.pulled ? SZE.parts[1] / 2 : SZE.parts[this.part - 1]))); }
   /** the plank at that place of the path */
   plankAt(s: number): number { return clamp(Math.floor((s + this.o.path.half) / SZE.plank), 0, this.planks.length - 1); }
   private middle(n: number): number { return (n + 0.5) * SZE.plank - this.o.path.half; }
@@ -119,8 +119,8 @@ export class SzeFight {
   tick(holds = false): void {
     const { rope, hero, foe, fight } = this; rope.after(); this.heels = Math.max(0, this.heels - DT); if (this.state !== 'on') return;
     if (fight.fighter.down || hero.dead) { this.state = 'lost'; return; }
-    if (this.part < 3 && foe.hp <= this.floor()) { this.part = (this.part + 1) as 2 | 3; foe.change(this.all, SZE.backs, this.floor()); this.cutT = 0.6; if (this.part === 3) this.mind.hauls(); this.tell({ type: 'part', part: this.part }); }
-    if (this.part === 3 && foe.hp <= this.floor()) rope.comes = true;
+    if (this.part < 3 && foe.hp <= this.floor()) { this.part = (this.part + 1) as 2 | 3; foe.change(this.all, SZE.backs, this.floor()); this.cutT = 0.6; this.tell({ type: 'part', part: this.part }); }
+    if (this.part === 3 && this.pulled && foe.hp <= this.floor()) rope.comes = true;
     // ---- she cuts the plank between them, the one at her own feet's end, as long as each has somewhere to stand
     const s = rope.rel(foe.pos).s, h = rope.rel(hero.pos).s;
     if (this.part > 1 && !rope.braced && !rope.over && this.winds < 0 && !foe.act && (this.cutT -= DT) <= 0) {
@@ -140,8 +140,8 @@ export class SzeFight {
       this.winds += DT; foe.hold(0.2); if (rope.has || rope.over) this.winds = -1;
       else {
         this.hauled = clamp(this.hauled + (holds ? DT / SZE.haul : -DT * 0.5), 0, 1); const { along, out } = rope.path, way = Math.sign(s - h) || 1, pull = holds ? 0 : 1.6; hero.drive(along.x * way * pull + out.x * pull * 0.45, along.z * way * pull + out.z * pull * 0.45);
-        if (this.hauled >= 1) { this.winds = -1; this.hauls++; this.open = this.heels = SZE.off_heels; this.tell({ type: 'hauled' }); }
-        else if (this.winds > SZE.wound) { this.winds = -1; this.drags++; hero.drive(out.x * 7, out.z * 7); this.tell({ type: 'dragged' }); this.over = 0.35; }
+        if (this.hauled >= 1) { this.winds = -1; this.hauls++; foe.change(this.all, SZE.backs, this.floor()); this.open = this.heels = SZE.off_heels; this.tell({ type: 'hauled' }); }
+        else if (this.winds > SZE.wound) { this.winds = -1; this.drags++; foe.change(this.all, SZE.backs, this.floor()); hero.drive(out.x * 7, out.z * 7); this.tell({ type: 'dragged' }); this.over = 0.35; }
       }
     }
     // (and over the edge he goes, on the rope they share)

@@ -47,8 +47,8 @@ async function table(who: keyof typeof WHO, many: number) {
   console.log(`SZE ${who}: won 1st ${all.filter((a) => a.won && a.n === 1).length}, 2nd ${all.filter((a) => a.won && a.n === 2).length}, 3rd ${all.filter((a) => a.won && a.n === 3).length}, never ${all.filter((a) => !a.won).length} of ${many}\n` + all.map((a) => JSON.stringify(a)).join('\n')); return all;
 }
 describe('Old Sze', () => {
-  it('is beaten by whoever knows her, and by a new hand at the third try at the latest', { timeout: 110_000 }, async () => {
-    const a = await table('knows', 2), b = await table('new', 3); expect(a.every((x) => x.won)).toBe(true); expect(b.filter((x) => x.won).length).toBe(3); for (const x of [...a, ...b]) expect(x.low, 'the rope has him also when he goes through a hole').toBeGreaterThan(-3.6);
+  it('is beaten at once by whoever knows her, and by a new hand at the first, the second or the third try; and nobody wins without the haul', { timeout: 110_000 }, async () => {
+    const a = await table('knows', 2), b = await table('new', 4); expect(a.every((x) => x.won && x.n === 1)).toBe(true); expect(b.filter((x) => x.won).length).toBe(4); expect(b.some((x) => x.n > 1), 'she is no gift').toBe(true); for (const x of [...a, ...b]) expect(x.hauls, 'hauls').toBeGreaterThan(0); for (const x of [...a, ...b]) expect(x.low, 'the rope has him also when he goes through a hole').toBeGreaterThan(-3.6);
   });
   it('is quiet for as long as the sign stands before the lead lands, every time', { timeout: 40_000 }, async () => {
     const b = await played(3, WHO.knows, 0, 40), stops = b.told.filter((x) => x.e === 'quiet').map((x) => x.t), lands = b.told.filter((x) => x.e === 'lands').map((x) => x.t); expect(stops.length).toBeGreaterThan(3);
