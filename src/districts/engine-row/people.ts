@@ -11,7 +11,7 @@ export const people: People = {
     // two who wait at the near end of the gust, one at the far end
     one('waits-1', -225.4, -110, S, 'behind', 'watcher', { voice: 'porter' }), one('waits-2', -224.3, -110.6, S, 'crate', 'watcher', { voice: 'tiles' }), one('waits-3', -226.4, -94.6, N, 'hip', 'watcher', { voice: 'bun' }),
     // the three stalls at the rail, their sellers beside them
-    one('tea', -224.2, -154.4, W, 'pot', 'vendor', { voice: 'granny' }), one('tea-1', -225.9, -156, E, 'bowl', 'customer', { voice: 'porter' }),
+    one('tea-1', -225.9, -156, E, 'bowl', 'customer', { voice: 'porter' }),
     one('rope', -224.2, -148.9, W, 'sell', 'vendor', { voice: 'shop' }), one('cakes', -224.2, -134.7, W, 'calls', 'vendor', { voice: 'bun' }), one('cakes-1', -225.9, -136.4, E, 'over', 'customer', { voice: 'skewer' }),
     // at the sails in the yard, and over a barrel
     one('sews', -238.6, -114.4, W, 'hip', 'vendor', { voice: 'granny' }), one('grease', -237.3, -109.9, W, 'over', 'vendor', { voice: 'tiles' }),
