@@ -31,7 +31,7 @@ export const CHOW = {
   enjoys: 1, inside: 1.45, shoved: 7, room: 1.9, /** and out of his arm her irons turn nearly all of it */ outside: 0.25,
   /** hands hold on to his sleeve when he has stood in one place so long (s), at most so often, and for so long */
   still: 3, hands: 7, sleeve: 0.45,
-  eases: [1, 0.8, 0.6], /** with her nephews home */ home: 0.75,
+  eases: [1, 0.72, 0.42], /** with her nephews home */ home: 0.75,
 } as const;
 const iron = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', does: 'parry', from: [0, 1.75], wind: 0.29, recover: 0.05, cd: 0.02, mul: 0.15, reach: 1.25, arc: 110, lunge: 0.35, knock: 0.3, lock: 0.06, ...o });
 export const IRONS: Readonly<Record<'left' | 'right' | 'elbow' | 'drop', Attack>> = {
@@ -108,7 +108,7 @@ export class Chow implements Mind {
     if (this.bit === f.fight.time) { const { fighter } = f.fight; fighter.step(f.fight.hero.facing, 0.02, CHOW.sticks); }
     this.sleeves();
     if (this.round === 3) { const near = this.far < CHOW.inside && this.open <= 0; if (near && !this.close) this.tell({ type: 'inside' }); this.close = near; if (!this.there && hall.bath(this.hero) && hall.bath(f.pos)) { this.there = true; this.enjoys = CHOW.enjoys; } }
-    this.look.stance = this.over === 1 ? 'climbs' : this.over === 2 ? 'hidden' : this.open > 0 ? 'open' : this.round === 3 && !this.there ? 'waits' : act ? 'strikes' : 'elbows'; this.look.k = this.open > 0 ? 0 : 1; this.look.spent = this.open > 0; this.look.spot = this.over === 2 ? this.spot : null;
+    if (act?.a.id !== 'elbow' && !this.left) this.look.as = undefined; this.look.stance = this.over === 1 ? 'climbs' : this.over === 2 ? 'hidden' : this.open > 0 ? 'open' : this.round === 3 && !this.there ? 'waits' : act ? 'strikes' : 'elbows'; this.look.k = this.open > 0 ? 0 : 1; this.look.spent = this.open > 0; this.look.spot = this.over === 2 ? this.spot : null;
   }
   /** whoever stands still between the curtains is held by the sleeve */
   private sleeves(): void {
@@ -128,7 +128,7 @@ export class Chow implements Mind {
     if (this.round === 2 && !this.left && this.rows >= CHOW.rows && hall.aisle(f.pos) >= 0) { this.rows = 0; this.over = 1; this.t = 0; this.tell({ type: 'up' }); return true; }
     if (d > IRONS.elbow.from[1] - 0.25) { b.go(f.fight.heroGround, CHOW.pace[this.round - 1]!); return true; }
     if (!this.left) { this.side = (this.turn * 7 + this.round) % 3 ? 'left' : 'right'; this.turn++; b.rest(this.side, 0); if (b.ask(this.side)) { this.left = CHOW.row[this.round - 1]! - 1; this.tell({ type: 'tick', side: this.side }); } return true; }
-    b.rest('elbow', 0); if (b.ask('elbow') && !--this.left) { this.rest = CHOW.rests[this.round - 1]!; this.rows++; } return true;
+    b.rest('elbow', 0); this.look.as = this.left % 2 ? 'elbow_l' : 'elbow_r'; if (b.ask('elbow') && !--this.left) { this.rest = CHOW.rests[this.round - 1]!; this.rows++; } return true;
   }
   /** Behind which curtain: a step or two before him or behind him, in the aisle he is in */
   private hides(): void {

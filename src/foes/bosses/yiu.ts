@@ -14,7 +14,7 @@ import type { Ropes } from './tsang';
 const DT = M.tick, THIRD = 1 / 3;
 export const YIU = {
   /** s the floor is light before she reaches for the lever, in each round; and at the latest so long after that it is heavy, even if she had nobody to strike */
-  light: [2.6, 2.2, 1.8], waits: 1.6,
+  light: [2.6, 2.2, 1.4], waits: 1.6, /** her hook in the last round: so much of its warning (s), and so much harder */ last: { wind: 0.88, mul: 1.2 },
   /** s she is open after her blow, in each round; more when her hook met his blade; more once when a heavy cut has sat her down; and the floor lets go so long after it */
   open: [2.6, 2.4, 2.2], turned: 0.6, sits: 0.9, after: 0.5,
   /** what gets through: on a light floor, on a heavy one, and while she is open */
@@ -25,9 +25,9 @@ export const YIU = {
   pace: [1.6, 2.3, 2.3], keeps: 1.1,
   /** so near the open side (m) the counterweight finds him; its wind throws him so far in (m/s) */
   side: 2.2, wind: 7, /** her hook takes him there: so far (m) in so long (s) */ pulls: 2.6, over: 0.32,
-  /** the long way down: from when she lets go to the brake (s); knees bent for so long before it will do (s) */
-  drop: 2.4, bent: 0.07, /** so long the whole of her is open if he stood, and if he did not */ whole: 3.6, short: 1.4,
-  eases: [0.9, 0.7, 0.55],
+  /** the brake: knees bent for so long before it will do (s) */
+  bent: 0.07, /** so long the whole of her is open if he stood, and if he did not */ whole: 3.6, short: 1.4,
+  eases: [0.9, 0.65, 0.42],
 } as const;
 const blow = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [0, 3], wind: 1, recover: 0.5, cd: 0.2, mul: 1, reach: 2.7, arc: 130, lock: 0.2, ...o });
 export const YIU_BLOWS: Readonly<Record<'hook' | 'butt' | 'weight' | 'brake', Attack>> = {
@@ -57,7 +57,7 @@ export class Yiu implements Mind {
   private get far(): number { return Math.hypot(this.hero.x - this.f.pos.x, this.hero.z - this.f.pos.z); }
   private get floor(): number { return this.round === 3 ? 0 : Math.ceil(this.f.maxHp * (1 - this.round * THIRD)); }
   private tell(e: YiuEvent): void { this.o.on?.(e); }
-  private begins(): void { const k = YIU.eases[Math.min(this.o.tries ?? 0, YIU.eases.length - 1)]!; this.f.change(Object.values(YIU_BLOWS).map((a) => ({ ...a, mul: a.mul * k })), YIU.pace[this.round - 1]!, this.floor); }
+  private begins(): void { const k = YIU.eases[Math.min(this.o.tries ?? 0, YIU.eases.length - 1)]!; this.f.change(Object.values(YIU_BLOWS).map((a) => ({ ...a, ...(this.round === 3 && a.id === 'hook' ? { wind: YIU.last.wind, mul: a.mul * k * YIU.last.mul } : { mul: a.mul * k }) })), YIU.pace[this.round - 1]!, this.floor); }
   /** the floor lets go */
   private lightens(): void { this.phase = 'light'; this.t = 0; this.struck_ = this.butted = this.sat = this.weigh = false; this.open = 0; this.drops = this.round === 3 && !this.drops; this.tell({ type: 'light' }); }
   private weighs(): void { if (this.phase === 'heavy') return; this.phase = 'heavy'; this.t = 0; this.tell({ type: 'heavy' }); }
