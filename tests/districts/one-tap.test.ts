@@ -1,0 +1,66 @@
+// One Tap in The Well (src/districts/the-well/event.ts), with the real fight on a bare floor: the two queues, the gang, the peace, and what stays of it.
+import * as THREE from 'three/webgpu';
+import { afterEach, expect, it } from 'vitest';
+import type { Game, Playing } from '../../pages/one/types';
+import { event, OneTap, TAP_RULES, WHO } from '../../src/districts/the-well/event';
+import { at, placeOf, Queues, ringOf } from '../../src/districts/the-well/queue';
+import { CANS, row, SLICE, upBy } from '../../src/districts/the-well/tap-things';
+import { RUN } from '../../src/districts/the-well/tins';
+import { GridNav, type Nav } from '../../src/foes/nav';
+import { Shape } from '../../src/look/parts/shape';
+import { Mmo } from '../../src/mmo/state';
+import { Big } from '../../src/zone/big';
+import { Haul } from '../../src/zone/haul';
+import { type Base, Open, type Zone } from '../../src/zone/open';
+import eventsPart from '../../src/zone/parts/events';
+import { street } from '../../src/zone/people';
+import type { Shelf } from '../../src/zone/saves';
+import { City, Visit } from '../../src/zone/visit';
+import { ring } from '../combat/ring';
+
+const TAP = at(-65.4, 37.2, 0.05), flat = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
+/* (no finished heads here: they come from the page's server) */ for (const role of Object.values(WHO)) delete role.face;
+afterEach(() => { street.event = null; street.posts.clear(); });
+
+it('a hundred cans a row are one drawing, that grows shorter from its front', () => {
+  for (const side of [0, 1] as const) { const s = new Shape(); row(side)(s); expect(s.build().index!.count % CANS).toBe(0); expect(upBy(side, SLICE - 1)).toBeCloseTo(0); expect(Math.sign(upBy(side, 60))).toBe(side ? 1 : -1); }
+});
+it('nobody stands in anybody else, in the queues or round the tap', () => {
+  const apart = (all: { x: number; z: number }[], least: number): void => { for (const [i, a] of all.entries()) for (const b of all.slice(i + 1)) expect(flat(a, b)).toBeGreaterThan(least); };
+  apart([0, 1].flatMap((side) => Array.from({ length: 8 }, (_, n) => placeOf(side as 0 | 1, n, n).at)), 0.42); apart(Array.from({ length: 16 }, (_, n) => ringOf(n).at), 0.38);
+  // both streets by turns, and none of them left over
+  const q = new Queues(8); q.begins(); q.closes(); for (let i = 0; i < 60 * 8; i++) q.tick(1 / 60, false, 1, { x: 0, y: 0, z: 0 }, [], TAP); const first = Array.from({ length: 7 }, (_, n) => q.all.find((w) => flat(w.pos, ringOf(n).at) < 0.05)?.side); expect(first).not.toContain(undefined); expect(first.filter((s, i) => i && s === first[i - 1]).length).toBe(0);
+});
+it('the cans are set down in a run that rises', () => { for (const [i, r] of RUN.entries()) if (i) { expect(r.at).toBeGreaterThan(RUN[i - 1]!.at); expect(r.note).toBeGreaterThanOrEqual(RUN[i - 1]!.note); } expect(RUN.at(-1)!.at).toBeLessThan(TAP_RULES.ends - 5); });
+
+async function place(o: { deg?: number; film?: boolean } = {}) {
+  const m = new Map<string, string>(), s: Shelf = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }, visit = new Visit(new City(s), s), start = at(o.deg ?? -10, 36, 0.05);
+  const r = await ring({ level: 5, boxes: [{ x: TAP.x, y: TAP.y - 0.5, z: TAP.z, hx: 45, hy: 0.5, hz: 45 }], at: start }), { hero } = r, haul = new Haul(visit, visit.quests.book.get('m3')!), sounds: string[] = [], holds = { on: false }; (r.fight as { nav: Nav }).nav = new GridNav(r.fight.place.phys, { min: { x: TAP.x - 32, y: TAP.y - 1.5, z: TAP.z - 32 }, max: { x: TAP.x + 32, y: TAP.y + 3, z: TAP.z + 32 } });
+  const game = { id: 'city', scene: new THREE.Scene(), hero, fight: r.fight, camera: new THREE.PerspectiveCamera(46, 16 / 9), extras: new Set(), light: {}, armed: true, line: null, cam: { yaw: 0, kick() {} }, marks: {}, hand: { isHeld: () => holds.on }, wears() {}, sound(id: string) { sounds.push(id); }, put() {} } as unknown as Game;
+  const base = { place: 'the-well', inside: true, game, visit, fight: r.fight, input: {}, clock: visit.city.clock, mmo: new Mmo(), haul, ground: { id: 'the-well', name: 'The Well' }, soon: () => visit.keep() } as unknown as Base; let tap!: OneTap, big!: Big, played: Playing | null = null;
+  const zone = await Open.begin(base, [{ id: 'one', async begin(z: Zone) { const plays = z.plays.bind(z); z.plays = (p, then) => { played = p; return o.film === false ? false : plays(p, then); }; tap = await OneTap.of(z, () => { big.mends(); }); big = new Big(z, { ...event, level: 1, first: 1 }, tap); return { tick: (dt) => { big.tick(dt); }, draw: () => { big.draw(0); }, end: () => { big.end(); } }; } }]);
+  const tick = (): void => { zone.tick(1 / 60); r.tick(); for (const e of game.extras) e.tick?.(1 / 60); zone.draw?.(1 / 60); }, go = (secs: number, until?: () => boolean): boolean => { for (let i = 0; i < secs * 60; i++) { tick(); if (until?.()) return true; } return false; };
+  const save = visit.file.mine.get(eventsPart), foes = () => r.fight.foes.filter((f) => f.alive && f.den.startsWith('the-well.one-tap')), kills = (): void => { for (const f of foes()) f.overboard(); };
+  return { r, holds, zone, hero, tap, big, go, save, sounds, visit, foes, kills, played: () => played, use: () => zone.playing.use?.() as { word: string; press(): void } | undefined };
+}
+it('comes, waits for him, and he turns the water on', async () => {
+  const s = await place(); expect(s.go(6, () => s.big.on)).toBe(true); expect(street.event).toBe('one-tap'); expect(s.tap.phase).toBe('sign'); s.hero.teleport(at(-65.4, 36.2, 0.05), 0); s.go(0.4); expect(s.use()?.word).toBe('Turn on the tap'); s.use()!.press(); s.go(3); expect(s.tap.phase).toBe('runs'); expect(s.tap.filled).toBeGreaterThan(1);
+  s.go(4); expect(s.foes().length).toBe(3); s.zone.end(); expect(s.save.been['one-tap']?.how).toBe('lost'); expect(street.event).toBeNull(); expect(s.foes().length).toBe(0);
+}, 60000);
+it('walked past, it is left, and comes again later', async () => { const s = await place(); s.go(6, () => s.big.on); s.hero.teleport({ ...TAP, x: TAP.x + 44, z: TAP.z + 44 }, 0); expect(s.go(20, () => !s.big.on)).toBe(true); expect(s.save.been['one-tap']?.how).toBe('left'); }, 60000);
+
+/** from the sign to the sixtieth can: whoever comes is beaten as soon as he is there */
+async function toPeace(film: boolean) { const s = await place({ film }); s.go(6, () => s.big.on); s.hero.teleport(at(-65.4, 35.6, 0.05), 0); s.go(0.3); s.use()!.press(); let men = 0; expect(s.go(150, () => { const n = s.foes().length; if (n) { men += n; s.kills(); } return s.tap.phase === 'film'; })).toBe(true); return { ...s, men }; }
+it('at the sixtieth can two streets become one, he is paid, and the water runs on to the last', async () => {
+  const s = await toPeace(true); expect(s.men).toBeGreaterThanOrEqual(9); expect(s.played()?.film).toBe(true); const eyes: string[] = []; for (let i = 0; i < 9; i++) { const l = s.played()!.lens!(1)!; expect(l.fov).toBeLessThan(75); eyes.push(`${l.eye.x.toFixed(0)} ${l.eye.z.toFixed(0)}`); s.go(1); } expect(new Set(eyes).size).toBeGreaterThanOrEqual(3);
+  expect(s.go(3, () => !s.big.on)).toBe(true); expect(s.save.been['one-tap']).toMatchObject({ how: 'won', won: 1 }); expect(s.visit.earner.person.xp).toBeGreaterThan(0); expect(s.go(60, () => s.tap.filled >= TAP_RULES.all)).toBe(true); expect(s.tap.phase).toBe('home');
+}, 120000);
+it('goes the same way without the film, and when it is passed over', async () => {
+  const s = await toPeace(false); expect(s.go(12, () => !s.big.on)).toBe(true); expect(s.save.been['one-tap']?.how).toBe('won');
+  const t = await toPeace(true); t.go(1); t.played()!.skip!(); t.go(0.2); expect(t.big.on).toBe(false); expect(t.save.been['one-tap']?.how).toBe('won');
+}, 120000);
+it('a man with a padlock shuts it if nobody stops him, and the padlock can be broken', async () => {
+  const s = await place(); s.go(6, () => s.big.on); s.hero.teleport(at(-65.4, 35.6, 0.05), 0); s.go(0.3); s.use()!.press();
+  // (all others are beaten; he isn't)
+  expect(s.go(90, () => { for (const f of s.foes()) if (!f.den.endsWith('.1')) f.overboard(); return !s.big.on; })).toBe(true); expect(s.save.been['one-tap']?.how).toBe('lost'); const was = s.visit.earner.person.coins; s.go(9); expect(s.zone.playing.prompt?.text).toBe('Break the padlock'); s.holds.on = true; s.go(3); s.holds.on = false; s.go(3); expect(s.foes().length).toBe(2); s.kills(); s.go(3); expect(s.save.been['one-tap']?.how).toBe('won'); expect(s.visit.earner.person.coins).toBeGreaterThan(was);
+}, 120000);
