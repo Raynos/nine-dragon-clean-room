@@ -10,7 +10,7 @@ import type { Dye } from '../../town/clothes';
 import { Crowd, type Ball } from '../../town/crowd';
 import type { Part, Zone } from '../open';
 import { away, CARDS, NEAR, type Card } from '../city/district';
-import { stands } from '../city/now';
+import { onPhone, stands } from '../city/now';
 import { guestsIn, LampsHeld, planOf, sharedOf, type Own, type People } from '../people';
 
 /** a fighter is run from as if he were so wide (m); who comes or goes by the hour does it so far off (m), or where he does not look; feet are set on the steps up to here (m) */
@@ -44,8 +44,8 @@ export default {
     if (!o.ground.people && !coming.length) return;
     const own = new Map<string, Own & { /** the district whose look has to stand first */ on?: string; wears?: Dye }>(), roofs: { box: Card['box']; sky: number }[] = [], crowd = new Crowd(), here = new Map<string, boolean>(), danger: Ball[] = [], none: Ball[] = []; let list: Live[] = [];
     const live = async (p: People, id: string, card?: Card): Promise<void> => {
-      const dye = p.work ? (await import('../../crowd/wardrobe')).workDye : null, made = planOf(p, id, { rain: true }), seeds = new Map(made.plan.residents.map((r) => [r.id, r.seed])); if (card && p.sky !== undefined) roofs.push(...(typeof p.sky === 'number' ? [{ box: card.box, sky: p.sky }] : p.sky));
-      for (const [k, h] of made.own) own.set(k, { ...h, on: card?.id, ...(dye && { wears: dye(seeds.get(k)!) }) }); crowd.add(made.plan);
+      const dye = p.work ? (await import('../../crowd/wardrobe')).workDye : null, made = planOf(p, id, { rain: true, phone: onPhone() }), seeds = new Map(made.plan.residents.map((r) => [r.id, r.seed])); if (card && p.sky !== undefined) roofs.push(...(typeof p.sky === 'number' ? [{ box: card.box, sky: p.sky }] : p.sky));
+      for (const [k, h] of made.own) own.set(k, { ...h, on: card?.id, ...(dye && !h.wears && { wears: dye(seeds.get(k)!) }) }); crowd.add(made.plan);
     };
     if (o.ground.people) await live(o.ground.people, o.place);
     /** a district whose list cannot be read stays empty, and the rest goes on */
@@ -62,7 +62,7 @@ export default {
         comes(); const { hero } = game; danger.length = 0; for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
         crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: 0, danger, keep: none, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
         for (const a of crowd.awake as Iterable<Somebody>) {
-          const h = own.get(a.who.id)!; if ((h.on && !stands(h.on)) || !isHere(a, h)) continue; if (h.wears) a.wears = h.wears; const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', hands = flees ? null : a.walk ? h.way : h.at[a.i] ?? h.way;
+          const h = own.get(a.who.id)!; if ((h.on && !stands(h.on)) || !isHere(a, h)) continue; if (h.wears) a.wears = h.wears; if (h.crowd) a.many = true; const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', hands = flees ? null : a.walk ? h.way : h.at[a.i] ?? h.way;
           a.pose = hands?.pose ?? null; a.holds = hands?.holds ?? []; a.own ??= LIGHT.map((v) => v * (0.7 + hash2(a.who.seed, 3))) as unknown as Live['own'];
           if (a.walk && a.far < STEPS) { const hit = o.fight.place.phys.below(a.pos.x, a.pos.y + 0.8, a.pos.z, 1.5); if (hit && 0.8 - hit.t <= RISE) a.pos.y += 0.8 - hit.t; }
           if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a);
