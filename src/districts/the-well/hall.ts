@@ -4,8 +4,8 @@
 import { hash2 } from '../../core/rng';
 import type { Solid } from '../../core/place';
 import { ROOMS } from '../../look/parts/panes';
-import { COLD, RED, TEAL, WARM, awning, lantern, neonSign, pipes, plant } from '../../look/parts/parts';
-import type { Set4 } from '../../one/m4/build';
+import { COLD, RED, TEAL, WARM, awning, lantern, neonSign, pipes } from '../../look/parts/parts';
+import type { Set4 } from './own';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { house } from './house';
 import { shade } from './street';
@@ -57,7 +57,7 @@ export function stairwell(s: Set4): void {
   shape.at([20.6, 0, 84.4], -90, () => house(shape, { wide: 11, high: 14.7, deep: 0.5, under: true, flat: true, seed: 112, below: 'shut' })); wall(s, 20.95, 7.3, 84.4, 0.33, 7.3, 5.5);
   for (const [x, y, z, c] of [[10.1, 3.1, 85, WARM], [17.6, 6.4, 87.8, COLD], [10.1, 10.4, 85, WARM], [17.6, 13.6, 87.8, WARM], [17.6, 6.4, 82, TEAL]] as const) shape.at([x, y, z], 0, () => { shape.tube([[0, 0.05, 0], [0, 0.6, 0]], 0.012, P.black, 4); shade(s, c, 17); });
   for (const x of [12.4, 15.6]) shape.tube([[x, 14.8, 85], [x, -4, 85]], 0.016, P.wood, 5);
-  for (const [x, y, z] of [[10.3, 0, 82.3], [17.3, 3.8, 87.7], [10.3, 7.5, 82.4], [17.3, 11.2, 87.6]] as const) shape.at([x, y, z], x * 40, () => plant(shape, { size: 0.55, seed: Math.round(y) }));
+  for (const [x, y, z] of [[10.3, 0, 82.3], [17.3, 3.8, 87.7], [10.3, 7.5, 82.4], [17.3, 11.2, 87.6]] as const) s.place([x, y, z], x * 40, () => s.pot(0.8, Math.round(y) + 3));
   shape.at([9.66, 4.7, 88], 90, () => pipes(shape, { from: 0, to: 10, count: 3, radius: 0.06 }));
   // to the north the stair is open: a rail of bars between two posts, and one sees the lift's head over the deck's roof
   for (const y of [0, 3.8, 7.5, 11.2]) { for (const h of [1.08, 0.6, 0.18]) shape.tube([[9.7, y + h, 79], [18.4, y + h, 79]], h > 1 ? 0.028 : 0.015, P.iron, 6); for (let k = 0; k <= 8; k++) shape.tube([[9.7 + k * 1.09, y, 79], [9.7 + k * 1.09, y + 1.08, 79]], 0.018, P.iron, 5); }

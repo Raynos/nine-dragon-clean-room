@@ -3,9 +3,10 @@
 import { hash2 } from '../../core/rng';
 import { COLD, WARM, lantern, rail } from '../../look/parts/parts';
 import type { Solid } from '../../core/place';
-import type { Set4 } from '../../one/m4/build';
+import type { Set4 } from './own';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { shade } from './street';
+import { line as washing } from '../../look/green/washing';
 
 /** its middle line, half its width, from the tower's wall to the building in the south */
 export const DECK = { x: 4.9, half: 4, from: 49.9, to: 78.9 } as const;
@@ -23,6 +24,6 @@ export function deck(s: Set4): void {
     for (let z = a + 0.1; z <= b; z += (b - a - 0.2) / 3) { shape.tube([[l + 0.1, y - 0.06, z], [x, y + ridge - 0.08, z], [r - 0.1, y - 0.06, z]], 0.045, P.wood, 6); shape.tube([[l + 0.1, y - 0.1, z], [r - 0.1, y - 0.1, z]], 0.035, P.wood, 6); }
     s.light.push({ x, y: y + ridge / 2, z: (a + b) / 2, hx: half + 0.4, hy: 0.12, hz: (b - a) / 2 });
   }
-  for (const [z, seed] of [[from + 9.6, 1], [from + 11.3, 2]] as const) { const line = (t: number): V3 => [l + 0.2 + t * (2 * half - 0.4), 3.45 - Math.sin(t * Math.PI) * 0.4, z]; shape.tube([0, 0.25, 0.5, 0.75, 1].map(line), 0.009, P.black, 4); for (let k = 1; k < 9; k++) if (hash2(k, seed) < 0.8) { const [q, y] = line(k / 9); shape.box([q - 0.32, y - 0.6 - hash2(k, seed + 5) * 0.45, z - 0.012], [q + 0.32, y, z + 0.012], { ...P.cloth, tint: ([[0.42, 0.36, 0.27], [0.1, 0.22, 0.28], [0.42, 0.11, 0.08], [0.44, 0.3, 0.1]] as const)[Math.floor(hash2(k, seed + 9) * 4)]! }); } }
+  washing(s.wash, shape, [l + 0.2, 3.6, from + 10.4], [l + 2 * half - 0.2, 3.6, from + 10.4], { seed: 33, near: 1, smooth: 0.4, only: ['towel', 'shorts', 'vest', 'towel', 'shirt'] });
   for (let k = 0; k < 5; k++) shape.at([x - 2.6 + k * 1.3, 3.18, to - 0.55], 0, () => lantern(shape, { size: 0.24, colour: k % 2 ? [1, 0.42, 0.14] : [1, 0.22, 0.08] }));
 }

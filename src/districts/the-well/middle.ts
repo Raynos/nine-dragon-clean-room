@@ -4,12 +4,13 @@
 import { hash2 } from '../../core/rng';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, TEAL, WARM, lantern, wallWith, window, type Hole } from '../../look/parts/parts';
-import type { Set4 } from '../../one/m4/build';
+import type { Set4 } from './own';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { house } from './house';
 import { block, shade } from './street';
 import { ENDS, LIFT, RAD, RING, on, round } from './where';
 import well from './well.json';
+import { line as washing } from '../../look/green/washing';
 
 type Rows = readonly (readonly (number | readonly number[])[])[];
 const degOf = (x: number, z: number): number => Math.atan2(x, z) / RAD;
@@ -84,10 +85,10 @@ export const TRUSSES: readonly Truss[] = [{ a: -12, b: -118, y: 6.3, wash: true 
 function trusses(s: Set4): void {
   const { shape } = s; TRUSSES.forEach(({ a, b, y, hut: at, wash }, i) => {
     const up = y > 0 ? RING.front + 0.3 : RING.edge, [ax, az] = round(a, up), [bx, bz] = round(b, up), long = Math.hypot(bx - ax, bz - az), turn = Math.atan2(-(bz - az), bx - ax) / RAD, r = (k: number): number => hash2(i + 800, k), h = long / 2;
-    shape.at([(ax + bx) / 2, y, (az + bz) / 2], turn, () => {
+    s.place([(ax + bx) / 2, y, (az + bz) / 2], turn, () => {
       for (const q of [0, 0.8]) shape.box([-h, q, -0.13], [h, q + 0.1, 0.13], P.iron); const n = Math.round(h / 0.75); for (let k = 0; k < n; k++) shape.tube([[-h + (long * k) / n, k % 2 ? 0.8 : 0.1, 0], [-h + (long * (k + 1)) / n, k % 2 ? 0.1 : 0.8, 0]], 0.035, P.iron, 5);
-      const line = (t: number): V3 => [-h * 0.8 + t * h * 0.95, -0.25 - Math.sin(t * Math.PI) * 0.8, 0.25]; shape.tube([0, 0.2, 0.4, 0.6, 0.8, 1].map(line), 0.008, P.black, 4);
-      for (let k = 1; k < 14; k++) { const [x, q, z] = line(k / 14); if (wash) { if (r(k) < 0.8) shape.box([x - 0.3 - r(k + 9) * 0.25, q - 0.7 - r(k + 20) * 0.6, z - 0.012], [x + 0.3, q, z + 0.012], { ...P.cloth, tint: ([[0.42, 0.36, 0.27], [0.1, 0.22, 0.28], [0.42, 0.11, 0.08], [0.4, 0.4, 0.36], [0.44, 0.3, 0.1]] as const)[Math.floor(r(k + 30) * 5)]! }); } else if (k % 3 === 0) shape.at([x, q - 0.25, z], 0, () => shade(s, k % 2 ? WARM : i % 2 ? TEAL : COLD, 12)); }
+      const line = (t: number): V3 => [-h * 0.8 + t * h * 0.95, -0.25 - Math.sin(t * Math.PI) * 0.8, 0.25]; if (wash) { washing(s.wash, shape, line(0), line(1), { seed: 90 + i, near: 0, smooth: 0.4 }); return; } shape.tube([0, 0.2, 0.4, 0.6, 0.8, 1].map(line), 0.008, P.black, 4);
+      for (let k = 1; k < 14; k++) { const [x, q, z] = line(k / 14); if (k % 3 === 0) shape.at([x, q - 0.25, z], 0, () => shade(s, k % 2 ? WARM : i % 2 ? TEAL : COLD, 12)); }
     });
     if (at !== undefined) hut(s, [ax + (bx - ax) * at, y - 3.6, az + (bz - az) * at], turn, i, 1.3);
   });

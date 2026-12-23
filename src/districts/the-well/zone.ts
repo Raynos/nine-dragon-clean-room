@@ -1,11 +1,27 @@
-// What there is to do in The Well's first street, until somebody fights here: two things to find, a place to look from, a bowl at the counter.
+// What there is to do in The Well's first street: the toll men in the yard behind their pole, two contracts at the shrine, two things to find, a place to
+// look from, a bowl at the counter.
+import type { DenFoe } from '../../foes/dens';
+import type { Foe } from '../../foes/foe';
+import { OWN } from '../../foes/kinds';
 import type { Ground } from '../../zone/grounds';
 import { card } from './card';
-import { RAD } from './where';
+import { RAD, on as round, toCity } from './where';
 
 const on = (name: string) => ({ on: card.spots[name]! });
+const TOLL = 'the-well.toll', at = (deg: number, r: number) => toCity(...round(deg, r, 0.05)), from = (f: Foe): boolean => f.den === TOLL;
+/** by angle and metres from the middle; they look to the pole, from where he comes */
+const man = (id: string, deg: number, r: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(deg, r), facing: (deg + 90) * RAD });
 export const zone: Ground = {
-  id: 'the-well', name: 'The Well', levels: [4, 6], spots: card.spots, keepers: ['noodles'], camps: [], jobs: [], rares: [],
+  id: 'the-well', name: 'The Well', levels: [4, 6], spots: card.spots, keepers: ['noodles'], rares: [], board: card.spots.contract!.at,
+  // (a camp's level is the highest it gets: it grows with him up to that)
+  camps: [{ id: TOLL, name: 'Toll men', level: 6, respawn: 60, mark: at(-83, 38.5), box: { min: toCity(-46, -1, -5), max: toCity(-34, 3, 13) }, bands: [
+    [man('docker', -80, 37.4), man('runner', -86, 37.6), man('cleaver', -83, 39.6)],
+    [man('tollgun', -88, 38), man('cleaver', -79, 38), man('docker', -83.4, 37.4), man('cleaver', -84.6, 41)],
+  ] }],
+  jobs: [
+    { id: 'the-well.pole', name: 'The pole stays open', text: 'Beat the toll men in the yard', of: 3, counts: from, at: at(-83, 38.5) },
+    { id: 'the-well.six', name: 'Nobody pays twice', text: 'Beat them and those who come after', of: 6, counts: from, at: at(-83, 38.5) },
+  ],
   finds: {
     views: [{ id: 'rail', name: 'Over the edge', ...on('view'), from: (-28 + 110) * RAD, to: (-28 + 250) * RAD, shows: 60, down: 0.35 }],
     // behind the chandler's house, where nobody but he goes; and what a basket has brought up to the terrace

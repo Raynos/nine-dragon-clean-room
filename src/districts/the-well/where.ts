@@ -15,7 +15,9 @@ export const on = (deg: number, r: number, y = 0, by = 0): V3 => { const [x, z] 
 export const TOP = { min: { x: -50, y: 176.5, z: -48 }, max: { x: 54, y: 223, z: 56 } } as const;
 export const SOUTH = { min: { x: 2.4, y: 205, z: 53 }, max: { x: 11.6, y: 218, z: 84 } } as const;
 /** the hall at the deck's far end and the stairwell beside it, up to the Night Market's floor at y 226: that one is the market's */
-export const THROAT = { min: { x: 0.9, y: 209.9, z: 82.5 }, max: { x: 22.4, y: 225.95, z: 95.4 } } as const;
+export const THROAT = { min: { x: 0.9, y: 209, z: 82.5 }, max: { x: 22.4, y: 225.95, z: 95.4 } } as const;
+/** and its topmost flight, which ends in that floor */
+export const CLIMB = { min: { x: 11.8, y: 220.4, z: 89 }, max: { x: 20.2, y: 227.4, z: 92.2 } } as const;
 /** The ring street: its inner edge, the front of its houses, the wall at its rim. A bay is as wide as one house */
 export const RING = { edge: 33.1, front: 38.6, rim: 46.6, bay: 11.25 } as const;
 /** the city's own terrace over the street: its middle, half its length, from where to where, its floor */
