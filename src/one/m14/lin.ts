@@ -29,6 +29,7 @@ export const LIN = {
   /** how far round to the dead side she goes (rad) */ round: 1,
   /** a light cut and a heavy one that he pulls: so much nearer to waking */ stirs: { light: 0.22, heavy: 0.4 },
   /** so long after the left begins to wake does she try for the right (s) */ other: 2.5,
+  /** the needle, there and back (s) */ jab: 0.35,
   /** from the catch until it lies at her collar (s); and so long she waits for whoever dropped it (s) */ collar: 0.5, waits: 4,
   /** lost to her never, once, twice: so much of her cuts is left, and so much longer is every breath */ eases: [1, 0.72, 0.45], slower: [1, 1.12, 1.25],
 } as const;
@@ -58,17 +59,17 @@ export class LinMind implements Mind {
   readonly dogged = true; readonly stays = true;
   /** near enough that nobody can overlook her: put off, she would come on the wrong half of the breath */ readonly looms = 9;
   /** while she is led and does not fight */ acts: { stance: string; at?: Vec; face?: Vec; pace?: number } | null = null;
-  open = 0; private saw: Act | null = null; private came = -1; private way = 0;
+  open = 0; /** that opening is because he turned her cut aside; s that the needle is out yet: only how she stands (src/foes/clips/lin.ts) */ private met = false; jabs = 0; private saw: Act | null = null; private came = -1; private way = 0;
   constructor(readonly f: Foe, readonly b: Grip, readonly w: LinFight) {}
   get swivel(): number { return 9; }
 
   tick(): void {
-    const { f, b, look, w } = this, { act } = f; this.open = Math.max(0, this.open - DT);
+    const { f, b, look, w } = this, { act } = f; this.open = Math.max(0, this.open - DT); this.jabs = Math.max(0, this.jabs - DT); if (this.open <= 0) this.met = false;
     if (this.acts) { look.stance = this.acts.stance; look.sees = 0; return; }
     if (f.st === 'broken' || f.st === 'stagger' || f.st === 'down') b.enter('fight');
     if (act !== this.saw) { const was = this.saw; this.saw = act; if (was?.tell.struck) { this.open = Math.max(this.open, LIN.open.past); w.tell({ type: 'back' }); } }
     look.sees = act ? 1 : w.breath.out ? 0 : clamp((w.breath.t / EVERY - 0.8) / 0.2, 0, 1);
-    look.stance = act ? 'comes' : this.open > 0 ? 'open' : 'stands';
+    look.stance = w.state === 'won' ? 'done' : this.jabs > 0 ? 'jab' : act ? 'comes' : this.open > 0 ? (this.met ? 'met' : 'open') : look.sees > 0 ? 'sees' : 'stands';
   }
   /** round the table and never over it. True: she is there */
   private walks(to: Vec, pace: number): boolean {
@@ -110,7 +111,7 @@ export class LinMind implements Mind {
     if (open && left > 0.34) { const a = h.facing + (open === 'left' ? 1 : -1) * LIN.round; this.walks({ x: h.pos.x + Math.sin(a) * LIN.near, y: 0, z: h.pos.z + Math.cos(a) * LIN.near }, LIN.comes); return; }
     if (d > LIN.near) this.walks({ x: h.pos.x + ((f.pos.x - h.pos.x) / d) * LIN.near * 0.95, y: 0, z: h.pos.z + ((f.pos.z - h.pos.z) / d) * LIN.near * 0.95 }, LIN.comes);
   }
-  parried(near: boolean): void { if (near) { this.open = Math.max(this.open, LIN.open.met); this.w.warded(); } }
+  parried(near: boolean): void { if (near) { this.met = true; this.open = Math.max(this.open, LIN.open.met); this.w.warded(); } }
   blow(b: Blow) { const soft = this.open > 0 || !!b.finish || this.w.less.falling !== null, k = soft ? LIN.soft : LIN.held; return { amount: b.amount * k, poise: 0, knock: 0, blocked: !soft }; }
   slips(): boolean { return false; }
   /** she does not die of it */ last(): boolean { return true; }
@@ -157,14 +158,14 @@ export class LinFight {
     if (this.stage === 1 && foe.hp <= this.floor()) this.next(2); else if (this.stage === 2 && foe.hp <= this.floor()) this.next(3);
     // in the middle of his own cut, once the left has begun to wake
     const a = fighter.act;
-    if (this.stage === 3 && !this.caught && !this.dropped && less.falling === null && this.t - this.since > LIN.other && a && !a.kill && a.t > 0 && a.t < a.move.wind && flat(fight.hero.pos, foe.pos) < 3 && this.mind.open > 0) { less.falls(); this.tell({ type: 'other' }); }
+    if (this.stage === 3 && !this.caught && !this.dropped && less.falling === null && this.t - this.since > LIN.other && a && !a.kill && a.t > 0 && a.t < a.move.wind && flat(fight.hero.pos, foe.pos) < 3 && this.mind.open > 0) { less.falls(); this.mind.jabs = LIN.jab; this.tell({ type: 'other' }); }
     if (this.ends >= 0 && (this.ends -= DT) < 0) this.wins(); else if (this.dropped && foe.hp <= 1) this.wins();
     if (this.state === 'on' && (fighter.down || !fighter.alive)) this.state = 'lost';
   }
   private next(stage: 2 | 3): void {
     this.stage = stage; this.since = this.t; this.foe.change([this.cut], LIN.comes, stage === 3 ? Math.ceil(this.foe.maxHp / 6) : this.floor());
     // she has let him have that cut, to be near enough for the needle
-    if (stage === 2) { this.less.numbs('left'); this.fight.freeze(8, this.foe); this.fight.slow(0.35, 0.5); this.tell({ type: 'jab' }); } else { this.less.wakes('left'); this.tell({ type: 'wakes' }); }
+    if (stage === 2) { this.less.numbs('left'); this.fight.freeze(8, this.foe); this.fight.slow(0.35, 0.5); this.mind.jabs = LIN.jab; this.tell({ type: 'jab' }); } else { this.less.wakes('left'); this.tell({ type: 'wakes' }); }
     this.mind.open = Math.min(this.mind.open, 0.4);
   }
   private wins(): void { this.state = 'won'; this.foe.hp = Math.max(1, this.foe.hp); this.tell({ type: 'won' }); }

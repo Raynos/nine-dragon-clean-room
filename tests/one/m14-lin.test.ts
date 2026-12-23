@@ -90,3 +90,9 @@ describe('Doctor Lin', () => {
   }, 60_000);
   it('leaves nothing of itself behind', async () => { const b = await bout(1); b.w.less.numbs('left'); for (let i = 0; i < 200; i++) b.step(); b.w.stop(); expect(b.fight.moves).toBeNull(); expect(b.fight.foes).toHaveLength(0); expect(b.fight.fighter.instead).toBeNull(); }, 60_000);
 });
+describe('how she stands', () => {
+  it('says each thing that happens to her: about to come, warded, past him, the needle, and done', { timeout: 60_000 }, async () => {
+    const seen = new Set<string>(); for (let seed = 11; seed < 15 && !seen.has('done'); seed++) { const b = await bout(seed), think = player(b, WHO.knows); while (b.w.state === 'on' && b.t < 200) { think(); b.step(); seen.add(b.w.mind.look.stance ?? ''); } if (b.w.state === 'won') { b.step(); seen.add(b.w.mind.look.stance ?? ''); } }
+    for (const s of ['stands', 'sees', 'comes', 'open', 'met', 'jab', 'done']) expect([...seen]).toContain(s);
+  });
+});
