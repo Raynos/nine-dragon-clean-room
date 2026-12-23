@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-23, 05:35. This is the plan being built. It replaces the
+> **State:** open, 2026-12-23, 07:05. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -25,13 +25,12 @@ public game's own address. Nothing else counts as delivered.
 |                            | player reads the blows from inside the game. A  |
 |                            | fairer one is being built                       |
 | The city as one world      | Join 878defec is public: 14,470 homes reached   |
-|                            | on foot, every gang has a floor. A cold opening |
-|                            | in the square takes about 10 s (it was 12 to    |
-|                            | 17), the first journey 6.6 s (9.5); goal under  |
-|                            | 10 each time, then 7. It held far too much      |
-|                            | memory: 5.7 GB in the square, more after each   |
-|                            | journey. After tonight's mends 4.0 GB, and 5.3  |
-|                            | the second time; goal 2.5                       |
+|                            | on foot, every gang has a floor. A new start in |
+|                            | the square takes 7.1 s (it was 12 to 17), the   |
+|                            | first journey 6.6 s (9.5); goal under 6 each    |
+|                            | time. It held far too much memory: 5.7 GB in    |
+|                            | the square, more after each journey. After the  |
+|                            | mends 4.0 GB, and 5.3 the second time; goal 2.5 |
 | Districts open             | 22 of 24: Dragon Gate Square, West Market with  |
 |                            | Porters' Row, Red Door (as it was, and as ruins |
 |                            | after mission 6), Kitchen Line, Station Road,   |
@@ -48,21 +47,26 @@ public game's own address. Nothing else counts as delivered.
 |                            | list; the others opened early and lack ways on  |
 |                            | foot, gangs, shops or finds. The count:         |
 |                            | `node tools/zone/bar.mjs`                       |
-| Main quest                 | Missions 1 to 7 live. The checker has played 1, |
-|                            | 2, 3 and 6 whole, and won every scene of 4 and  |
-|                            | 5. 8 waits for the owner. 9, 10, 11, 14, 15 and |
-|                            | 16 go through by real keys, 18 in two runs, 17  |
-|                            | by script; all shut and hardly looked at        |
+| Main quest                 | Missions 1 to 7 live, and the checker has       |
+|                            | played or won every scene of each on the public |
+|                            | game. 8 waits for the owner and holds up all    |
+|                            | after it. 9 is whole (run by keys, 249 s), 18   |
+|                            | too (538 s); 10, 11, 14, 15 and 16 go through   |
+|                            | by real keys, 17 by keys with its dance still   |
+|                            | to be lit; 19 and 20 are half built. All after  |
+|                            | 7 are shut                                      |
 | Missions begun in a street | 3, 4, 5 and 6 begin in the stair street. After  |
 |                            | 6 the way out of the fallen street works by     |
 |                            | real keys                                       |
-| Side stories               | 7 of 30 open: Seven Doors, A Place in the       |
+| Side stories               | 8 of 30 open: Seven Doors, A Place in the       |
 |                            | Queue, The Windows Still Dark, The Goddess      |
 |                            | Wants Duck, Who's on the Stairs, The Man in the |
-|                            | Tank (first part), He Never Used to Write. Next |
-|                            | the ones a player can meet today: The Long      |
-|                            | Hour, The Odds, Four Families, The Wall, The    |
-|                            | Eleventh Guard. The script has none for Night   |
+|                            | Tank (first part), He Never Used to Write, and  |
+|                            | Three Bows, which nobody meets before mission   |
+|                            | 9. 5 can be finished today. On main but shut,   |
+|                            | next: One Bed Two Men, The Odds, The Long Hour, |
+|                            | Half a House, Four Families, The Other Pot, Put |
+|                            | Out That Light. The script has none for Night   |
 |                            | Market, Drowned Market and Black Streets        |
 | Shops and food             | Live: two smiths, tailor, noodles, tea, trader  |
 | Activities                 | Live: the roof race (finished by keys and by    |
@@ -258,8 +262,8 @@ the player standing in the street. "Live" in the state means playable today, sti
 | M1   | One Hand                  | The cable car      | O2        | Done   |
 | M2   | The Rent                  | The east wall      | O4, D3    | Done   |
 | M3   | The Door                  | The stair street   | O2, D4    | Done   |
-| M4   | The Show                  | The theatre table  | O4, D4    | Built  |
-| M5   | Nine O'Clock              | The theatre table  | M4        | Built  |
+| M4   | The Show                  | The theatre table  | O4, D4    | Live   |
+| M5   | Nine O'Clock              | The theatre table  | M4        | Live   |
 | M6   | One More Cut              | Red Door's steps   | M5        | Done   |
 | M7   | Six Hundred and Eleven    | The heap           | M6        | Live   |
 | M8   | The Burying               | Temple Street      | M7, D9    | Waits  |
@@ -272,7 +276,7 @@ the player standing in the street. "Live" in the state means playable today, sti
 | M15  | Supper                    | The start square   | M14, D16  | Built  |
 | M16  | Their Windows             | The kite ridge     | M15, D18  | Waits  |
 | M17  | The Cut                   | The rich tower     | M16, D20  | Waits  |
-| M18  | Quiet                     | The New Tower      | M17, D21  | Waits  |
+| M18  | Quiet                     | The New Tower      | M17, D21  | Built  |
 | M19  | The Last Day              | Red Door's frame   | M18       | Waits  |
 | M20  | Both Hands                | The last street    | M19, D23  | Waits  |
 
