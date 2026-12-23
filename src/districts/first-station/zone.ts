@@ -4,7 +4,7 @@ import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { Finds } from '../../zone/finds';
-import { workOf, type Ground } from '../../zone/grounds';
+import { each, workOf, type Ground, type Job } from '../../zone/grounds';
 import { card } from './card';
 import { FLOOR, STORES, TRUNK } from './where';
 
@@ -36,10 +36,10 @@ export const zone: Ground = {
   ] }],
   // (at the switchboard: a bad rivet in the trunk is heard before it is seen)
   rounds: [{ id: 'first-station.trunk', name: 'The bad rivet', word: 'Find the bad rivet', start: at(-57.6, TRUNK.z0 + 1), facing: PI / 2, from: { x: -56.6, y: FLOOR + TRUNK.top, z: TRUNK.z0 + 0.4 }, to: { x: -56.6, y: FLOOR + TRUNK.top, z: TRUNK.z1 - 0.4 }, heads: 12, finds: 3, medals: { bronze: 70, silver: 46, gold: 30 } }],
-  jobs: [
-    { id: 'first-station.table', name: 'One table', text: 'Beat the hoarders at the stores', of: 3, counts: from, at: middle },
-    { id: 'first-station.six', name: 'Open the stores', text: 'Beat them and those who come after', of: 6, counts: from, at: middle },
+  jobs: each<Job>(card.id, 'contract', {
+    'first-station.table': (id) => ({ id, name: 'One table', text: 'Beat the hoarders at the stores', of: 3, counts: from, at: middle }),
+    'first-station.six': (id) => ({ id, name: 'Open the stores', text: 'Beat them and those who come after', of: 6, counts: from, at: middle }),
     // (the board has a tag for every table, red for who has eaten: those who eat, wash, mend and talk are asked, another one knows each time)
-    workOf('first-station.tag', 'One tag left', 'Ask whose tag still hangs on the board', { kind: 'find', at: ASKED, word: 'Ask', no: 'Not mine. I\'ve eaten.' }),
-  ],
+    'first-station.tag': (id) => workOf(id, 'One tag left', 'Ask whose tag still hangs on the board', { kind: 'find', at: ASKED, word: 'Ask', no: 'Not mine. I\'ve eaten.' }),
+  }),
 };
