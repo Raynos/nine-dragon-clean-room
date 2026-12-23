@@ -5,23 +5,23 @@ import type { Paint, V3 } from '../../look/parts/shape';
 import { Shape } from '../../look/parts/shape';
 import type { Green, RGB } from '../../look/green/green';
 import { hang, line, type Piece } from '../../look/green/washing';
-import { wire } from '../../look/things/make';
+import { turned, wire } from '../../look/things/make';
 import { facade } from '../../look/street/dress';
 import { dice } from '../../look/stand/street';
 import { IRON, OCHRE, RED, WOOD, mast } from './engine';
-import { STAND } from './keepers';
+import { END, STAND } from './keepers';
 import { HOUSES } from './plan';
 import { BACK, BRAKE, DRUM, ENGINES, FIVE, GATE, MOUTH, ROAD, SHELF, type V2 } from './where';
 
-const STONE: Paint = { scan: 'concrete-stained', tint: [1, .93, .82], wet: .15, grime: .7 }, ROCK: Paint = { scan: 'paving-blocks', tint: [.92, .82, .7], wet: .15, grime: .6 }, BOARDS: Paint = { scan: 'wood-planks', tint: [.98, .8, .6], wet: .15, grime: .5 }, BRICK: Paint = { scan: 'paving-blocks', tint: [1.1, .62, .46], wet: .15, grime: .8 };
+const STONE: Paint = { scan: 'concrete-stained', tint: [1, .93, .82], wet: .15, grime: .7 }, ROCK: Paint = { scan: 'paving-blocks', tint: [.92, .82, .7], wet: .15, grime: .6 }, BOARDS: Paint = { scan: 'wood-planks', tint: [1.32, 1.12, .9], wet: .28, grime: .3 }, BRICK: Paint = { scan: 'paving-blocks', tint: [1.1, .62, .46], wet: .15, grime: .8 };
 /** the ground: planks where one walks, worn stone behind them and in the yard */
 export function paving(wet: Shape): void {
   const r = dice(77), cell = 2.4;
   for (let z = -170; z < -84; z += cell) for (let x = -250; x < -221; x += cell) {
     const edge = z < -109 ? -222.8 : z < -104 ? -223.2 : z < -99.5 ? -223.7 : z < -95 ? -224.6 : z < -91 ? -225.8 : -229.2, x1 = Math.min(x + cell, edge), z1 = Math.min(z + cell, -88); if (x1 - x < .1 || z1 - z < .1) continue;
     const by = x > -228.6 ? BOARDS : ROCK, y = ROAD + .012, lay = (a: number, b: number, k: number): void => { if (b - a > .05) wet.quad([a, y, z1], [b, y, z1], [b, y, z], [a, y, z], { ...by, tint: [by.tint![0] * k, by.tint![1] * k, by.tint![2] * k] }, { u0: Math.floor(r() * 5), v0: Math.floor(r() * 5) }); }, k = .84 + r() * .3;
-    // the boards are worn pale where everybody walks, and dark along the doors and the rail
-    if (by === ROCK) lay(x, x1, k); else for (const [a, b, worn] of [[-229, -227.2, .98], [-227.2, -224.7, 1.8], [-224.7, -222, 1.02]] as const) lay(Math.max(x, a), Math.min(x1, b), worn * (.92 + k * .1));
+    // the boards are worn pale where everybody walks, and darken by and by towards the doors and the rail
+    if (by === ROCK) lay(x, x1, k); else for (const [a, b, worn] of [[-229, -228.1, 1.05], [-228.1, -227.2, 1.3], [-227.2, -226.5, 1.7], [-226.5, -225.1, 2.05], [-225.1, -224.4, 1.75], [-224.4, -223.6, 1.45], [-223.6, -222, 1.2]] as const) lay(Math.max(x, a), Math.min(x1, b), worn * (.92 + k * .1));
   }
 }
 /** walls of stone, breast high, with a coping: round the yard and at the south end */
@@ -39,7 +39,7 @@ export const SAILS: readonly V2[] = [[-239.8, -113.2], [-239.8, -115.6]];
 /** what hangs over the street: work shirts and towels, pegged at every corner because of the gusts */
 const WASH = ['shirt', 'towel', 'check', 'vest', 'towel', 'jacket'] as const;
 /** the line past the tea stand, piece by piece: work clothes in faded cream, brick and blue, each pegged at both shoulders */
-const CREAM: RGB = [.95, .8, .56], BRICKED: RGB = [.78, .28, .2], BLUE: RGB = [.34, .5, .66];
+const CREAM: RGB = [1.5, 1.2, .8], BRICKED: RGB = [1.25, .34, .22], BLUE: RGB = [.24, .42, .7];
 const LINE: readonly (readonly [Piece, RGB])[] = [['shirt', CREAM], ['blouse', BRICKED], ['check', BLUE], ['vest', CREAM], ['shirt', BRICKED], ['blouse', BLUE]];
 function clothes(b: Block, a: V3, to: V3): void {
   const long = to[0] - a[0], sag = long * .05, high = (x: number): number => a[1] + (to[1] - a[1]) * x / long - Math.sin(Math.min(1, x / long) * Math.PI) * sag; let x = .55; wire(b.walls, a, to, sag, .005, undefined, 9);
@@ -55,6 +55,31 @@ function drum(s: Shape): void {
   const r = dice(9), rope: Paint = { scan: 'wood-planks', tint: [1.15, .84, .5], grime: .4 };
   for (let i = 0; i < 7; i++) { const wide = .33 - (i % 3) * .05 + r() * .03, ox = (r() - .5) * .07, oz = (r() - .5) * .07, y = ROAD + .035 + i * .045, ring: V3[] = Array.from({ length: 17 }, (_, k): V3 => { const a = k / 16 * Math.PI * 2 + i; return [-223.72 + ox + Math.cos(a) * wide, y + Math.sin(a * 2 + i) * .008, -128.36 + oz + Math.sin(a) * wide * .92]; }); s.tube(ring, .026, rope, 5); }
 }
+/** What one sees of the tea stand from down the street: a striped cloth on two posts, wider than the stand, with a scalloped edge at the front and at the end that
+ *  faces the stop; two lanterns; and a counter across that end with kettles and cups in their light */
+export const AWNING = { x0: -228.92, x1: -226.72, z0: -126.55, z1: -122.6, high: 3.02, low: 2.5 } as const;
+const STRIPES: readonly Paint[] = [{ scan: 'plain', tint: [.37, .035, .022], wet: .1 }, { scan: 'plain', tint: [.56, .44, .28], wet: .1 }], BRASS: Paint = { scan: 'plain', tint: [.72, .4, .1], metal: 1, wet: .75 }, CUP: Paint = { scan: 'plain', tint: [.72, .69, .62], wet: .7 }, BOARD: Paint = { scan: 'wood-planks', tint: [.85, .42, .28], wet: .3, grime: .3 };
+function tea(s: Shape): void {
+  const { x0, x1, z0, z1, high, low } = AWNING, n = 13, wide = (z1 - z0) / n, at = (x: number): number => ROAD + high + (low - high) * (x - x0) / (x1 - x0);
+  // each strip from above and from below, its hem a half round
+  const both = (a: V3, b: V3, c: V3, e: V3, by: Paint): void => { s.quad(a, b, c, e, by); s.quad(e, c, b, a, by); }, hem = (p: (q: number) => V3, y: number, by: Paint): void => { for (let i = 0; i < 6; i++) { const q = i / 6, q1 = (i + 1) / 6, drop = (k: number): number => .13 + .1 * Math.sin(k * Math.PI), a = p(q), b = p(q1); both([a[0], y - drop(q), a[2]], [b[0], y - drop(q1), b[2]], [b[0], y, b[2]], [a[0], y, a[2]], by); } };
+  for (let i = 0; i < n; i++) { const a = z0 + i * wide, b = a + wide, by = STRIPES[i % 2]!; both([x0, at(x0), a], [x0, at(x0), b], [x1, at(x1), b], [x1, at(x1), a], by); hem((q) => [x1, 0, a + wide * q], at(x1), by); }
+  for (let i = 0, m = 7, w = (x1 - x0) / m; i < m; i++) { const a = x0 + i * w, by = STRIPES[i % 2]!; both([a, at(x1), z0], [a + w, at(x1), z0], [a + w, at(a + w), z0], [a, at(a), z0], by); hem((q) => [a + w * q, 0, z0], at(x1), by); }
+  for (const z of [z0 + .05, z1 - .05]) { s.tube([[x1 - .05, ROAD, z], [x1 - .05, at(x1), z]], .028, IRON, 6); s.tube([[x0, at(x0) - .03, z], [x1, at(x1) - .03, z]], .018, IRON, 5); }
+  for (const [x, z] of [[x1 - .4, z0 + .3], [x1 - .4, STAND.z + .95]] as const) {
+    const y = ROAD + 2.02; s.tube([[x, y + .2, z], [x, at(x) - .04, z]], .008, IRON, 4); turned(s, [x, y - .19, z], [[.05, 0], [.12, .05], [.15, .17], [.15, .23], [.12, .34], [.05, .39]], { scan: 'plain', tint: [1, .46, .1], glow: .7 }, 14); for (const h of [-.21, .19]) s.tube([[x, y + h, z], [x, y + h + .035, z]], .075, IRON, 10, true);
+    s.lamp({ at: [x, y, z], colour: [1, .55, .17], power: 19, reach: 5.5, kind: 'lamp' });
+  }
+  // the counter across the end: planks, a red board, a cloth of steam over the kettles (look.ts)
+  s.at([END.x, ROAD, END.z], 0, () => {
+    const { half: w, deep: e, high: h } = END; s.box([-w, .03, -e], [w, h - .05, e], BOARD, { bevel: .01 }); s.box([-w - .05, h - .05, -e - .06], [w + .05, h, e + .04], WOOD, { bevel: .012 }); s.box([-w + .1, .3, -e - .012], [w - .1, h - .2, -e], { scan: 'plain', tint: [.3, .035, .022], wet: .3, grime: .4 });
+    for (const [x, k] of [[-.42, 1.15], [-.08, .95], [.24, 1.05]] as const) kettle(s, [x, h, .02], k); for (let i = 0; i < 6; i++) turned(s, [.4 + (i % 2) * .09, h, -.17 + Math.floor(i / 2) * .1], [[.02, 0], [.036, .03], [.04, .055], [.034, .055], [.02, .012], [0, .01]], CUP, 10);
+  });
+}
+function kettle(s: Shape, [x, y, z]: V3, k: number): void {
+  turned(s, [x, y, z], [[.09 * k, 0], [.12 * k, .04 * k], [.125 * k, .09 * k], [.09 * k, .16 * k], [.05 * k, .185 * k], [.045 * k, .2 * k], [.012 * k, .215 * k], [.018 * k, .24 * k], [0, .25 * k]], BRASS, 16);
+  s.tube([[x - .1 * k, y + .08 * k, z - .03], [x - .17 * k, y + .13 * k, z - .06], [x - .2 * k, y + .2 * k, z - .08]], .014 * k, BRASS, 7); s.tube([[x - .075 * k, y + .17 * k, z], [x - .06 * k, y + .29 * k, z], [x + .06 * k, y + .29 * k, z], [x + .075 * k, y + .17 * k, z]], .009 * k, IRON, 6);
+}
 export function byHand(b: Block): void {
   const s = b.walls;
   for (const e of ENGINES) s.at([e.x, ROAD, e.z], e.turn, () => mast(s, e.n, e === FIVE));
@@ -65,11 +90,10 @@ export function byHand(b: Block): void {
   // the sheds' ground slab is the city's and sticks out a foot all round: a stone kerb over it
   s.box([-235.55, SHELF - .05, -107.25], [-229.65, SHELF + .135, -99.95], STONE, { bevel: .03 });
   // two ochre lines along the doors, trodden off in places: what stands outside must stay behind them
-  { const r = dice(41), OLD: Paint = { scan: 'plain', tint: [.52, .31, .06], wet: .1, grime: .9 }; for (const x of [-227.36, -227.18]) for (let z = -159; z < -111;) { const long = 1.2 + r() * 3.4, z1 = Math.min(-111, z + long); s.quad([x - .045, ROAD + .03, z1], [x + .045, ROAD + .03, z1], [x + .045, ROAD + .03, z], [x - .045, ROAD + .03, z], OLD); z = z1 + (r() < .4 ? .3 + r() * 1.1 : .04); } }
+  { const r = dice(41), OLD: Paint = { scan: 'plain', tint: [.27, .17, .05], wet: .1, grime: 1 }; for (const x of [-227.36, -227.18]) for (let z = -159; z < -111;) { const long = .35 + r() * 1.5, z1 = Math.min(-111, z + long), a = x - .045 + r() * .035, c = x + .045 - r() * .035, k = .6 + r() * .5; s.quad([a, ROAD + .03, z1], [c, ROAD + .03, z1], [x + .045 - r() * .03, ROAD + .03, z], [x - .045 + r() * .03, ROAD + .03, z], { ...OLD, tint: [.27 * k, .17 * k, .05 * k] }); z = z1 + (r() < .45 ? .25 + r() * 1.3 : .05); } }
   // grease that never comes out
   for (const [x, z, q] of [[-226.2, -122.6, .34], [-225.8, -122.9, .2], [-226.9, -131.4, .26], [-225.1, -136.8, .3], [-226.4, -149.2, .36], [-226.8, -149.6, .2], [-227.6, -119.2, .4]] as const) s.tube([[x, ROAD + .01, z], [x, ROAD + .026, z]], q, { scan: 'plain', tint: [.035, .028, .022], wet: .7 }, 14, true);
-  // two amber lanterns under the tea stand's awning
-  for (const a of [-.95, .95]) { const at: V3 = [STAND.x + .5, ROAD + 2, STAND.z + a]; s.tube([[at[0], at[1] + .16, at[2]], [at[0], at[1] + .42, at[2]]], .008, IRON, 4); s.tube([[at[0], at[1] - .15, at[2]], [at[0], at[1] + .13, at[2]]], .1, { scan: 'plain', tint: [1, .56, .16], glow: .9 }, 10, true); for (const y of [-.16, .13]) s.tube([[at[0], at[1] + y, at[2]], [at[0], at[1] + y + .03, at[2]]], .07, IRON, 10, true); s.lamp({ at, colour: [1, .58, .2], power: 9, reach: 4.5, kind: 'lamp' }); }
+  tea(s);
   drum(s);
   // the barred gangway
   { const { x, north, south, high } = MOUTH; for (const z of [north, south]) s.box([x - .06, ROAD, z - .06], [x + .06, ROAD + high + .12, z + .06], RED, { bevel: .01 }); for (const y of [.12, 1.1, high]) s.box([x - .025, ROAD + y - .03, north], [x + .025, ROAD + y + .03, south], IRON); for (let z = north + .15; z < south - .05; z += .15) s.tube([[x, ROAD + .12, z], [x, ROAD + high + .1, z]], .014, IRON, 6); s.box([x - .09, ROAD + .98, -125.62], [x + .05, ROAD + 1.24, -125.38], OCHRE, { bevel: .015 }); }

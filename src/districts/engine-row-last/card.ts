@@ -18,6 +18,8 @@ export const card: Card = {
   covers: [{ min: { x: -199.5, y: 399.5, z: -195.4 }, max: { x: -187.6, y: 414, z: -164.6 } }],
   // and what lay about on its ledge: stools without seats, posts without an awning, washing on air
   gone: [{ min: { x: -189, y: 400, z: -199.4 }, max: { x: -181.8, y: 414, z: -158 } }],
+  // the posts before their fronts reach from the street below through ours: no box of `covers` holds one whole
+  unpainted: [{ min: { x: -191.9, y: 401.4, z: -195.2 }, max: { x: -188.4, y: 405, z: -164.8 } }],
   stops: { stop: 'The last street' },
   spots: { rise: mark(-187.4, -183.8, 0), stop: mark(-186.7, -164.6, 40), street: mark(-187.9, -195.4, 0), doors: mark(-186.2, -166.4, 184), bench: mark(BENCH.x - .5, BENCH.z - .6, BENCH.turn), stair: mark(-186, -179.3, -90) },
 };

@@ -5,7 +5,7 @@ import type { Shapes } from '../../zone/city/shapes';
 import { ALLEYS, BARRELS, SAILS, byHand, paving } from './dressing';
 import { guards } from './edge';
 import { RAILS } from './engine';
-import { KEPT, STAND } from './keepers';
+import { END, KEPT, STAND } from './keepers';
 import { PLAN } from './plan';
 import { BACK, BRAKE, DECK, DRUM, FIVE, GATE, LIP, MOUTH, ROAD, SHELF, by, type V2 } from './where';
 
@@ -24,6 +24,7 @@ export function solidsOf(): Flat[] {
   for (const [x, z] of BARRELS) out.push({ x, y: ROAD + .45, z, hx: .28, hy: .45, hz: .28, yaw: 0 }); for (const [x, z] of SAILS) out.push({ x, y: ROAD + 1, z, hx: .2, hy: 1, hz: 1, yaw: 0 });
   for (const z of [-156, -150.4, -136.4]) out.push({ x: -224, y: ROAD + .5, z, hx: .4, hy: .5, hz: 1.15, yaw: 0 });
   out.push({ x: DRUM.x, y: ROAD + .45, z: DRUM.z, hx: .28, hy: .45, hz: .28, yaw: 0 });
+  out.push({ x: END.x, y: ROAD + END.high / 2, z: END.z, hx: END.half, hy: END.high / 2, hz: END.deep, yaw: 0 });
   for (const { x, z, turn, solid: q } of KEPT) if (q) out.push({ x, y: ROAD + q[1], z, hx: q[0], hy: q[1], hz: q[2], yaw: turn * RAD });
   const m = at((DECK.u0 + DECK.u1) / 2, (DECK.v0 + DECK.v1) / 2); out.push({ x: m[0], y: DECK.y - .1, z: m[1], hx: (DECK.u1 - DECK.u0) / 2, hy: .1, hz: (DECK.v1 - DECK.v0) / 2, yaw: FIVE.turn * RAD });
   for (const [a, b] of RAILS) out.push(wall(at(...a), at(...b), DECK.y, 1.1, .08)); return out;

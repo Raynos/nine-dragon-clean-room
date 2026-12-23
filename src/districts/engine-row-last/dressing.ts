@@ -18,6 +18,27 @@ export function paving(wet: Shape): void {
 /** where the lamp over a door hangs: `west` or not, and its place in the row */
 export const lampAt = (west: boolean, i: number): V3 => { const { door } = (west ? HOUSES : FRONTS)[i]!; return west ? [faceAt(door) + .42, ROAD + 2.72, door] : [frontAt(door) - .42, ROAD + 2.72, door]; };
 const GLASS: Paint = { scan: 'plain', tint: [1, .66, .3], glow: .8 };
+/** A bare end of planks, seen from its front (+z): the houses' meters with their pipes, notices one over the other, and what somebody has leant there */
+function end(s: Shape, meters: boolean): void {
+  const TIN: Paint = { scan: 'metal-green', tint: [.7, .85, .75], grime: .6 }, PIPE: Paint = { scan: 'metal-flaking', tint: [.5, .46, .4], grime: .8 }, INK: Paint = { scan: 'plain', tint: [.03, .028, .03] }, paper = (x: number, y: number, w: number, h: number, tilt: number, tint: [number, number, number], lines: number): void => {
+    const c = Math.cos(tilt), q = Math.sin(tilt), at = (a: number, b: number, z: number): V3 => [x + a * c - b * q, y + a * q + b * c, z]; s.quad(at(-w / 2, -h / 2, .012), at(w / 2, -h / 2, .012), at(w / 2, h / 2, .012), at(-w / 2, h / 2, .012), { scan: 'plain', tint, grime: .5 });
+    for (let i = 0; i < lines; i++) { const y0 = h * (.32 - i * .62 / lines), long = w * (i === 0 ? .36 : .28 + (i * 7 % 5) * .03), t = i === 0 ? h * .05 : h * .014; s.quad(at(-long, y0 - t, .015), at(long, y0 - t, .015), at(long, y0 + t, .015), at(-long, y0 + t, .015), INK); }
+  };
+  const RED: [number, number, number] = [.3, .035, .025], OLD: [number, number, number] = [.5, .42, .28], PALE: [number, number, number] = [.55, .52, .44];
+  if (meters) {
+    for (const [i, x] of [-.24, .1].entries()) {
+      s.box([x - .14, 1.32, 0], [x + .14, 1.74, .13], TIN, { bevel: .012 }); s.box([x - .1, 1.5, .13], [x + .1, 1.68, .136], { scan: 'plain', tint: [.5, .5, .44], wet: .8 }); s.box([x - .075, 1.57, .136], [x + .075, 1.62, .139], INK); s.tube([[x, 1.545, .137], [x, 1.545, .142]], .02, { scan: 'plain', tint: [.4, .05, .03] }, 10, true);
+      s.tube([[x - .05, 1.74, .05], [x - .05, 2.3 + i * .16, .05], [-.46, 2.3 + i * .16, .05], [-.46, 3.3, .05]], .016, PIPE, 7); s.tube([[x + .05, 1.32, .05], [x + .05, .05, .05]], .016, PIPE, 7);
+    }
+    paper(.34, 1.42, .22, .32, -.05, RED, 4); paper(.33, 1.02, .24, .34, .07, OLD, 7); paper(-.28, .98, .2, .28, -.08, PALE, 6);
+  } else {
+    paper(-.24, 1.5, .34, .48, .03, RED, 5); paper(.12, 1.62, .26, .36, -.06, PALE, 8); paper(.15, 1.22, .24, .3, .05, OLD, 6); paper(-.2, 1.04, .22, .28, -.1, PALE, 5);
+    s.box([.24, 1.95, 0], [.46, 2.2, .1], TIN, { bevel: .01 }); s.tube([[.35, 2.2, .05], [.35, 3.4, .05]], .016, PIPE, 7);
+  }
+  // a broom, and a bucket upside down to dry
+  s.tube([[.42, .3, .1], [.36, 1.5, .03]], .013, { scan: 'wood-planks', tint: [1.2, .95, .6] }, 6); s.tube([[.435, .02, .115], [.42, .32, .1]], .055, { scan: 'wood-planks', tint: [1, .7, .32], grime: .5 }, 9, true);
+  s.tube([[-.3, 0, .2], [-.3, .26, .2]], .13, { scan: 'metal-flaking', tint: [.45, .56, .62], grime: .5 }, 14, true);
+}
 export function byHand(b: Block): void {
   const s = b.walls, r = dice(41);
   for (const west of [true, false]) HOUSES.forEach((_, i) => {
@@ -31,5 +52,7 @@ export function byHand(b: Block): void {
       s.box([-DEEP / 2 + .1, 0, -long / 2 + .02], [DEEP / 2, h.top - ROAD - .04, long / 2 - .02], { ...WOOD, tint: [.5 + r() * .2, .42 + r() * .12, .34] }); s.box([-DEEP / 2 - .3, h.top - ROAD - .04, -long / 2 - .04], [DEEP / 2 + .22, h.top - ROAD + .06, long / 2 + .04], { scan: 'roof-tin', tint: i % 2 ? [.6, .42, .34] : [.42, .5, .5], grime: .7 }, { bevel: .01 });
     });
   }
+  // the two ends of their row, which one sees first from either side
+  const [n, e] = [FRONTS[0]!, FRONTS[5]!]; s.at([edgeAt(n.north) - .08 - DEEP / 2, ROAD, n.north + .02], 180, () => end(s, true)); s.at([edgeAt(e.south) - .08 - DEEP / 2, ROAD, e.south - .02], 0, () => end(s, false));
   s.at([BENCH.x, ROAD, BENCH.z], BENCH.turn, () => { s.box([-.85, .4, -.2], [.85, .46, .2], WOOD, { bevel: .01 }); for (const x of [-.65, .65]) s.box([x - .05, 0, -.16], [x + .05, .4, .16], IRON); });
 }

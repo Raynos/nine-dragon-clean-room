@@ -27,6 +27,8 @@ export const card: Card = {
   ways: [{ at: { x: -225.6, y: ROAD, z: -163.2 }, facing: Math.PI, wide: 6, high: 4, over: 4, to: 'engine-row-north' }],
   // the city's houses, sheds and engines, which are drawn here anew. Its gangway and the feet of the engines stay as they are
   covers: [{ min: { x: -250.4, y: 449, z: -164 }, max: { x: -217, y: 490, z: -127 } }, { min: { x: -250.4, y: 449, z: -127.1 }, max: { x: -223.2, y: 490, z: -123.9 } }, { min: { x: -250.4, y: 449, z: -132.4 }, max: { x: -223.2, y: 490, z: -120 } }, { min: { x: -250.4, y: 449, z: -124 }, max: { x: -217, y: 490, z: -84 } }, { min: { x: -250.4, y: 457, z: -222 }, max: { x: -217, y: 490, z: -164 } }],
+  // what the city has painted on the roofs, sheds and tanks: nothing of ours stands in their place, and he would run into nothing
+  unpainted: ([[-233.31, 458.65, -187.42], [-233.09, 461.84, -104.36], [-230.86, 458.56, -150.84], [-236.25, 459.81, -150.09], [-238.65, 458.44, -152.01], [-232.62, 458.31, -104.9], [-232.82, 458.5, -103.36]] as const).map(([x, y, z]) => ({ min: { x: x - .2, y: y - .2, z: z - .2 }, max: { x: x + .2, y: y + .2, z: z + .2 } })),
   after, stops: { stop: 'Engine Row' },
   spots: {
     rise: mark(-225.6, -146, 0), stop: mark(-224.6, -141, -90), row: mark(-225.6, -128.6, 0), brake: mark(BRAKE.x, BRAKE.z - .9, 0), yard: mark(-235.6, -118.4, 45), gust: mark(-226.9, -98, 180), south: mark(-228.2, -92.8, 180), gate: mark(-239.6, -106.4, -90),

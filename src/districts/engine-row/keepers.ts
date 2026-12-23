@@ -6,6 +6,8 @@ import { ROAD } from './where';
 
 export interface Stands { name: KeeperName; x: number; z: number; /** degrees: 0 fronts south, 90 the street */ turn: number; /** m over the street */ up?: number; /** half its width, height and depth as one bumps into it; left out: nobody comes near */ solid?: readonly [number, number, number] }
 export const STAND = { x: -228.22, z: -124.2 } as const;
+/** the stand's second counter, across its north end: half its width, half its depth, its height */
+export const END = { x: -228.2, z: -126.12, half: .62, deep: .24, high: .96 } as const;
 export const KEPT: readonly Stands[] = [
   { name: 'tea-stand', x: STAND.x, z: STAND.z, turn: 90, solid: [1.2, .55, .5] }, { name: 'kettle-stove', x: -228.45, z: -121.75, turn: 70, solid: [.22, .38, .22] },
   // along the wall of the third house, to the yard: belts, a bench to wait on, the gear that broke last winter
