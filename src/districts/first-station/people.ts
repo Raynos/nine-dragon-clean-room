@@ -2,6 +2,7 @@
 // each list is left out. Data only; an id never changes once it is out. The people of the story are the missions'.
 import type { Vec } from '../../core/hook';
 import type { Does, Goes, People, Stands } from '../../zone/people';
+import { card } from './card';
 import { FLOOR, HALL, SHOPS, TABLE } from './where';
 
 const RAD = Math.PI / 180, on = (x: number, z: number): Vec => ({ x, y: FLOOR + 0.03, z });
@@ -22,8 +23,8 @@ const L = TABLE.lengths;
 
 export const people: People = {
   stands: [
-    stand('cook-1', -66.7, -2.35, 0, 'pot', 'vendor'), stand('cook-2', -64.5, -2.35, 0, 'pot', 'vendor'), ...table(1, L[3], 0), ...table(0, L[3], 2),
-    keeper('east', 2), keeper('east', 3), stand('buys-1', -57.3, -16.2, 90, 'over', 'customer'), ...table(0, L[2], 1), ...table(1, L[2], 3), keeper('east', 4), keeper('west', 2),
+    stand('cook-1', -67, -2.05, 0, 'pot', 'vendor'), { id: 'noodles-keeper', ...card.spots['noodles-keeper']!, does: 'pot', role: 'vendor', dry: true }, ...table(1, L[3], 0), ...table(0, L[3], 2),
+    { id: 'trader-keeper', ...card.spots['trader-keeper']!, does: 'sell', role: 'vendor', dry: true }, keeper('east', 3), stand('buys-1', -57.3, -11.3, 90, 'over', 'customer'), ...table(0, L[2], 1), ...table(1, L[2], 3), keeper('east', 4), keeper('west', 2),
     stand('board', -57.5, -26.4, 90, 'behind', 'watcher'), stand('talk-1', -58.3, -7.9, 200, 'tells', 'watcher'), stand('talk-2', -58.7, -9, 20, 'hears', 'watcher'),
     ...table(1, L[1], 1), ...table(0, L[1], 0), keeper('west', 1), keeper('west', 0), keeper('east', 1), keeper('east', 0), ...table(0, L[0], 3), ...table(1, L[0], 2),
   ],

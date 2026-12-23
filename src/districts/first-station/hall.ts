@@ -70,6 +70,9 @@ function pier(s: Set4, x: number, z: number, alone: boolean): void {
 /** the long tables with their benches, laid for supper */
 export function tables(s: Set4): void {
   const { high, half, bench, seat } = TABLE;
+  // where the soup is given out, at the head of the tables: the kitchen stands behind it
+  s.box(-67.5, -63.7, F, F + 0.8, -3.25, -2.75, P.planks, { clear: true }); s.box(-67.6, -63.6, F + 0.8, F + 0.86, -3.35, -2.65, P.wood, { clear: true, bevel: 0.015 });
+  for (let i = 0; i < 9; i++) for (let k = 0; k < 2 + (i % 3); k++) s.shape.tube([[-65.9 + (i % 5) * 0.2, F + 0.86 + k * 0.045, -3.18 + Math.floor(i / 5) * 0.2], [-65.9 + (i % 5) * 0.2, F + 0.91 + k * 0.045, -3.18 + Math.floor(i / 5) * 0.2]], 0.07, BOWL, 8);
   for (const x of TABLE.rows) for (const [a, b] of TABLE.lengths) {
     s.box(x - half, x + half, F + high - 0.06, F + high, a, b, P.wood, { clear: true, bevel: 0.015 }); for (const e of [-1, 1]) s.box(x + e * bench - 0.16, x + e * bench + 0.16, F + seat - 0.05, F + seat, a, b, P.planks, { clear: true, bevel: 0.012 });
     for (let z = a + 0.5; z < b; z += 1.83) { s.shape.box([x - half + 0.06, F, z - 0.04], [x + half - 0.06, F + high - 0.06, z + 0.04], P.wood); for (const e of [-1, 1]) s.shape.box([x + e * bench - 0.13, F, z - 0.03], [x + e * bench + 0.13, F + seat - 0.05, z + 0.03], P.wood); }
@@ -77,7 +80,7 @@ export function tables(s: Set4): void {
       const r = hash2(Math.round(z * 100), x * 10 + e), y = F + high, u = x + e * 0.24; if (r < 0.12) continue; s.shape.tube([[u, y, z], [u, y + 0.065, z]], 0.07, BOWL, 8); s.shape.box([u - 0.055, y + 0.05, z - 0.055], [u + 0.055, y + 0.069, z + 0.055], SOUP);
       for (const q of [0, 0.025]) s.shape.box([u - 0.1, y, z + 0.12 + q], [u + 0.1, y + 0.008, z + 0.128 + q], STICK);
     }
-    // a pot in the middle of each length, and its steam's lamp from above
+    // a pot in the middle of each length
     const m = (a + b) / 2; s.shape.tube([[x, F + high, m], [x, F + high + 0.26, m]], 0.19, P.black, 14); s.shape.box([x - 0.12, F + high + 0.22, m - 0.12], [x + 0.12, F + high + 0.265, m + 0.12], SOUP);
   }
 }

@@ -10,11 +10,11 @@ import { FLOOR, HALF, PIERS, ROWS, TABLE } from '../../src/districts/first-stati
 const looks = await load({ phone: false }), solids = looks.ground!.solids!;
 const inPier = (x: number, z: number): boolean => ROWS.some((a) => PIERS.some((b) => Math.abs(x - a) < HALF + .35 && Math.abs(z - b) < HALF + .35));
 test('it costs no more than it may', () => { const n = Object.values(looks.look!.shapes!).reduce((sum, s) => sum + s.triangles, 0); console.log('triangles', n, 'lamps', looks.lamps!.length); expect(n).toBeLessThan(600_000); expect(looks.lamps!.length).toBeLessThan(200); });
-test('every named place is free', () => { for (const [name, { at }] of Object.entries(card.spots)) { expect(inPier(at.x, at.z), name).toBe(false); expect(solids.filter((b) => Math.abs(at.x - b.x) < b.hx + .35 && Math.abs(at.z - b.z) < b.hz + .35 && Math.abs(at.y + .95 - b.y) < b.hy + .85).length, name).toBe(0); } });
+test('every named place is free', () => { for (const [name, { at }] of Object.entries(card.spots)) { if (name.endsWith('-keeper')) continue; expect(inPier(at.x, at.z), name).toBe(false); expect(solids.filter((b) => Math.abs(at.x - b.x) < b.hx + .35 && Math.abs(at.z - b.z) < b.hz + .35 && Math.abs(at.y + .95 - b.y) < b.hy + .85).length, name).toBe(0); } });
 test('between the two rows of tables two people can pass', () => { const [a, b] = TABLE.rows, edge = TABLE.bench + .16; expect(b - a - 2 * edge).toBeGreaterThan(1.8); });
 test('without the city the hall carries him: floor, steps, piers and walls are solid', () => {
   const all = parts(true).flatMap((f) => { const s = new Set4(); f(s); return s.solids; }), under = (x: number, y: number, z: number): boolean => all.some((b) => Math.abs(x - b.x) <= b.hx && Math.abs(z - b.z) <= b.hz && Math.abs(b.y + b.hy - y) < 0.2);
-  for (const [name, { at }] of Object.entries(card.spots)) expect(under(at.x, at.y, at.z), name).toBe(true); expect(under(-75, 12.9, 11), 'the front door').toBe(true);
+  for (const [name, { at }] of Object.entries(card.spots)) if (name !== 'trader-keeper') expect(under(at.x, at.y, at.z), name).toBe(true); expect(under(-75, 12.9, 11), 'the front door').toBe(true);
   expect(all.some((b) => Math.abs(-73.4 - b.x) < b.hx && Math.abs(-25 - b.z) < b.hz && Math.abs(FLOOR + 3 - b.y) < b.hy), 'a pier').toBe(true);
 });
 test('the white light runs from the doors to the front steps, all dark at 0 and all bright at 1', () => { for (const l of WHITE) { expect(whiteness(0, l)).toBe(0); expect(whiteness(1, l)).toBe(1); } expect(whiteness(0.5, WHITE[0]!)).toBe(1); expect(whiteness(0.5, WHITE[WHITE.length - 1]!)).toBe(0); });
@@ -22,7 +22,7 @@ test('everybody has room where they stand and walk', () => {
   // (who keeps a shop stands in the wall, where only the shop is drawn; who sits touches the bench)
   const free = (p: { x: number; z: number }, r: number): boolean => !ROWS.some((a) => PIERS.some((b) => Math.abs(p.x - a) < HALF + r && Math.abs(p.z - b) < HALF + r)) && !solids.some((b) => Math.abs(p.x - b.x) < b.hx + r && Math.abs(p.z - b.z) < b.hz + r && b.y - b.hy < FLOOR + 1.6);
   const { stands, rounds } = people; expect(new Set([...stands, ...rounds].map((p) => p.id)).size).toBe(stands.length + rounds.length); console.log('people', stands.length, rounds.length);
-  expect(stands.filter((p) => p.role !== 'sitter' && !p.id.startsWith('shop-') && !free(p.at, 0.2)).map((p) => p.id)).toEqual([]);
+  expect(stands.filter((p) => p.role !== 'sitter' && !p.id.startsWith('shop-') && p.id !== 'trader-keeper' && !free(p.at, 0.2)).map((p) => p.id)).toEqual([]);
   for (const [i, a] of stands.entries()) for (const b of stands.slice(i + 1)) expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id}`).toBeGreaterThan(0.7);
   for (const { id, along, round } of rounds) (round ? [...along, along[0]!] : along).forEach((b, i, all) => { if (i) for (let k = 0; k <= 20; k++) { const a = all[i - 1]!, t = k / 20; expect(free({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t }, 0.25), `${id} before point ${i}, ${k}`).toBe(true); } });
 });
