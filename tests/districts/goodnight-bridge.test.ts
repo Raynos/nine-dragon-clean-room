@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { card } from '../../src/districts/goodnight-bridge/card';
 import { PLAN } from '../../src/districts/goodnight-bridge/plan';
 import { byHand, solidsOf } from '../../src/districts/goodnight-bridge/shapes';
-import { BAYS, DECK, GATE, HATCHES, HOMES, MID, NET, NETS, STALL, TO, WARDS } from '../../src/districts/goodnight-bridge/where';
+import { BAYS, DECK, GATE, HATCHES, HOMES, MID, NET, NETS, STAIR, STALL, TO, WARDS } from '../../src/districts/goodnight-bridge/where';
 import { streetLook } from '../../src/look/street/look';
 import { faults } from '../../src/look/street/plan';
 
@@ -24,10 +24,11 @@ test('nobody walks off the deck: at every edge a house, a railing, the way to th
 test('whoever steps through an opening goes down by steps he can climb again, into a net with a rim and two ends', () => {
   for (const { side, x } of HATCHES) { const floor = (q: number): number => Math.max(-9, ...all.filter((b) => gap({ ...b, y: 0, hy: 99 }, x, 0, MID + side * q) === 0 && b.y + b.hy < DECK + .1).map((b) => b.y + b.hy - DECK)); let was = 0; for (let q = 10.2; q < NET.out - .1; q += .05) { const y = floor(q); expect(Math.abs(y - was), `${x}, ${q.toFixed(2)} m out`).toBeLessThan(.5); was = y; } expect(clear(x, DECK - NET.down, MID + side * (NET.out + .1))).toBe(0); }
 });
-test('the way through is free, 1.4 m to each side, and so is the walk behind the stalls', () => {
-  for (let x = -66; x <= TO; x += .2) expect(clear(x, DECK, MID), `middle, ${x.toFixed(1)}`).toBeGreaterThan(1.4);
+test('the way through is free, 1.4 m to each side: down the middle, and past the studio stair on the side of the square', () => {
+  const by = (x: number): number => (x > STAIR.x0 - 2.6 && x < STAIR.x1 + 1.5 ? 1.8 : 0); for (let x = -66; x <= TO; x += .2) expect(clear(x, DECK, MID + by(x)), `middle, ${x.toFixed(1)}`).toBeGreaterThan(1.4);
   for (const side of [-1, 1]) for (let x = -33; x <= 33; x += .2) expect(clear(x, DECK, MID + side * 9.05), `walk ${side}, ${x.toFixed(1)}`).toBeGreaterThan(.38);
 });
+test('the studio is shut: whoever looks for the foot of its stair finds it boarded, too high to climb', () => { for (let x = -40.4; x < -35.1; x += .3) for (let z = -64.4; z < -61.2; z += .3) expect(clear(x, DECK, z), `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(0); expect(STAIR.top - DECK).toBeGreaterThan(3.2); });
 test('nobody is put into something solid at a named place', () => { for (const [name, { at }] of Object.entries(card.spots)) expect(clear(at.x, at.y, at.z), name).toBeGreaterThan(.4); });
 test('it costs no more than it may', () => {
   const { look, lamps } = streetLook(PLAN, byHand), all = [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods].reduce((n, s) => n + (s?.triangles ?? 0), 0);

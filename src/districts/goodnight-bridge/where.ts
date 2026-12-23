@@ -48,3 +48,5 @@ export const RAIL_PIECES: readonly Rail[] = RAILS.flatMap((r) => { const cut = H
 export const spot = (x: number, q: number, up = 0): V3 => [x, DECK + up, MID + q];
 /** degrees: what looks towards the square, the White Wards, and along the bridge */
 export const SQUARE = 0, WARD = 180, EAST = 90, WEST = -90;
+/** the studio's stair in the gap, the city's own: four flights up to a porch. The studio is shut, so its foot is boarded round up to `top` (stair.ts) */
+export const STAIR = { x0: -40.6, x1: -34.95, z0: -64.62, z1: -60.98, top: 341.24 } as const;
