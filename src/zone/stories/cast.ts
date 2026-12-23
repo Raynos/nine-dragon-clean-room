@@ -21,26 +21,30 @@ export class Cast implements Extra {
   constructor(readonly game: Game) { game.extras.add(this); }
   async makes(who: string, role: Role, makes: (o: Standing['body']['group']) => Promise<void>): Promise<void> {
     if (this.all.has(who)) return; const parts = await partsOf(role), s = new Standing(this.game.scene, role, { x: 0, z: 0, facing: 0 }, { parts, holds: true });
-    s.body.group.visible = false; s.looks = () => (this.far(who) < 7 ? this.game.hero.pos : null); s.speaks = () => this.talk !== null && speaker(this.talk, this.game.line) === who; this.all.set(who, s);
+    s.body.group.visible = false; s.looks = () => (this.far(who) < 7 ? this.game.hero.pos : null); s.speaks = () => this.talk !== null && this.now(speaker(this.talk, this.game.line)) === who; this.all.set(who, s);
     (this.game.light as { edge?: { on(o: unknown): void } }).edge?.on(s.body.group); if (role.face) void headed(s.body, role.face); await makes(s.body.group);
   }
-  get(who: string): Standing { const s = this.all.get(who); if (!s) throw new Error(`nobody has made ${who}`); return s; }
+  private readonly changed = new Map<string, string>();
+  /** He has other clothes as well, and a body of its own in them (`as`): while that one is there, whatever is said or asked of `who` is this body's */
+  changes(who: string, as: string): void { this.changed.set(who, as); }
+  private now<T extends string | null>(who: T): T | string { const as = who === null ? undefined : this.changed.get(who); return as !== undefined && this.shown.has(as) ? as : who; }
+  get(who: string): Standing { const s = this.all.get(this.now(who)); if (!s) throw new Error(`nobody has made ${who}`); return s; }
   /** he stands there now */
-  has(who: string): boolean { return this.shown.has(who); }
+  has(who: string): boolean { return this.shown.has(this.now(who)); }
   /** he has a body, shown or not */
   made(who: string): boolean { return this.all.has(who); }
   /** the floor under a point, no more than a step over it */
   floor(x: number, z: number, near: number): number { const hit = this.game.fight.phys.cast(x, near + 1.2, z, 0, -1, 0, 4, G_WORLD | G_PLATFORM); return hit ? near + 1.2 - hit.t : near; }
   put(who: string, at: Spot): Standing {
-    const s = this.get(who); s.put(at.x, at.z, at.facing); s.pos.y = at.y ?? this.floor(at.x, at.z, s.pos.y); s.st.mode = at.sits === undefined ? 'move' : 'sit'; s.st.seat = at.sits; s.body.group.visible = true; this.shown.add(who); return s;
+    const s = this.all.get(who) ?? this.get(who); s.put(at.x, at.z, at.facing); s.pos.y = at.y ?? this.floor(at.x, at.z, s.pos.y); s.st.mode = at.sits === undefined ? 'move' : 'sit'; s.st.seat = at.sits; s.body.group.visible = true; this.shown.add(who); return s;
   }
   hide(...who: string[]): void { for (const w of who) { this.shown.delete(w); const s = this.all.get(w); if (s) s.body.group.visible = false; } }
-  far(who: string): number { const p = this.all.get(who)!.pos, h = this.game.hero.pos; return Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z); }
+  far(who: string): number { const p = this.get(who).pos, h = this.game.hero.pos; return Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z); }
   talks(id: string | null): void { this.talk = id; this.with = null; this.view?.stop(); this.view = null; }
   private view: TalkView | null = null; private with: string | null = null; private readonly eyes = new Map<string, InTalk>();
   /** one picture of the open talk: whoever has the word, or whom he answers */
   lens(dt: number, who: string): Lens | null {
-    const { talk, game } = this; if (talk === null) return null; const { line } = game, said = line === null && this.with !== null ? asks(talk) : speaker(talk, line), view = (this.view ??= new TalkView(game)); if (said !== null && this.shown.has(said)) this.with = said; else if (this.with === null) this.with = who;
+    const { talk, game } = this; if (talk === null) return null; const { line } = game, said = this.now(line === null && this.with !== null ? asks(talk) : speaker(talk, line)), view = (this.view ??= new TalkView(game)); if (said !== null && this.shown.has(said)) this.with = said; else if (this.with === null) this.with = this.now(who);
     // (his eyes where the body has them now, and not by a list of heights: a child's, or of somebody who sits or bends, are lower)
     const to = this.with; let has = this.eyes.get(to); if (!has) { const s = this.get(to); this.eyes.set(to, (has = { pos: s.pos, get eyes() { return s.eyes; } })); }
     return view.lens(dt, { who: has, speaks: said === 'tao' ? 'hero' : 'who', choices: line === null && TALKS[talk].steps.some((x) => 'choice' in x), others: [...this.shown].filter((w) => w !== to).map((w) => this.get(w).pos) });
