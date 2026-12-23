@@ -30,7 +30,7 @@ export function boxes(o: Zone, r: SortingAt, shows: () => void): AtBoxes {
       hands: 'none', use: () => null, lens: () => eye(game.camera.aspect < 1),
       tick(dt) { input.blocked = true; if (stops && !q.over) return 'lost'; if (q.left) return off('Too long without a letter.'); if (blows && !q.over) return off('You are in a fight. The post has to wait.'); if (q.over) return (rest += dt) > REST ? 'done' : 'on'; win.pad(); q.tick(dt); return 'on'; },
       draw(dt) { win.next(q.letter?.mark ?? null); clock.draw(q, null, 'Each letter into the box with the same drawing', q.wrong ? `${q.wrong} wrong` : '', 'Letter'); win.draw(dt, (n) => look.corners(n), game.camera); },
-      stop() { now = null; clock.hide(); win.shuts(); look.heap([]); input.letGo(); input.blocked = false; input.consume('interact', 9); if (input.device === 'desktop') input.lock(); shows(); },
+      stop() { now = null; clock.hide(); win.shuts(); look.heap([]); input.letGo(); input.blocked = false; input.consume('interact', 9); /* (not if the result follows: taken back now, the mouse would never reach its buttons. That window gives it back itself) */ if (input.device === 'desktop' && !q.over) input.lock(); shows(); },
     };
     if (!o.plays(playing, () => { if (q.over) result(q, q.over); })) return;
     now = q; blows = 0; game.put({ at: r.start, facing: r.facing }); look.deals(q.boxes); look.heap(q.heap.slice(0, 3)); clock.begins(q); win.opens(q.boxes); input.letGo(); input.blocked = true; input.frees(); shows();
