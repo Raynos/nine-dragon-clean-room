@@ -1,5 +1,6 @@
 // What comes out of an old radio: hiss, the whistle beside a station, and three stations, all made here note by note. A small speaker: nothing low
 // and nothing high gets through it.
+import { streetTune } from '../../sound/tunes';
 import { DIAL, type Tuning } from './tuning';
 
 /** a station: steps in a second, how its notes sound, and the notes themselves (half tones over its root; null: a rest) */
@@ -26,7 +27,7 @@ export class Heard {
   /** once a picture. `loud`: 0 to 1, for how near he is; `tuning`: true while his hand is on the knob, for only then does it hiss */
   draw(q: Tuning, loud: number, tuning: boolean): void {
     const { ctx } = this, now = ctx.currentTime, to = (p: AudioParam, v: number, soon = .04): void => { p.setTargetAtTime(v, now, soon); }, far = Math.abs(q.off) / DIAL.wide;
-    to(this.out.gain, loud * .9, .08); to(this.hiss.gain, (tuning ? .5 : .06) * (1 - q.signal * .93)); to(this.whine.gain, tuning && far < 3.2 ? .035 * Math.min(1, far) * (1 - far / 3.2) : 0); to(this.whistle.frequency, 180 + far * 900, .02);
+    to(this.out.gain, loud * .9, .08); streetTune.loud = tuning ? 1 : q.signal * loud; to(this.hiss.gain, (tuning ? .5 : .06) * (1 - q.signal * .93)); to(this.whine.gain, tuning && far < 3.2 ? .035 * Math.min(1, far) * (1 - far / 3.2) : 0); to(this.whistle.frequency, 180 + far * 900, .02);
     this.each.forEach((e, i) => { const own = i === q.near ? q.signal : 0; to(e.gain.gain, own); if (own * loud < .01) { e.next = Math.max(e.next, now + .03); return; } while (e.next < now + AHEAD) { this.step(TUNES[i]!, e.gain, e.n++, Math.max(e.next, now)); e.next += 1 / TUNES[i]!.pace; } });
   }
   private step(t: Tune, to: AudioNode, n: number, at: number): void {
@@ -37,5 +38,5 @@ export class Heard {
     const o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = t.wave; o.frequency.setValueAtTime(slides ? hz * .955 : hz, at); if (slides) { o.frequency.exponentialRampToValueAtTime(hz, at + .09); for (let k = 0; k < 5; k++) o.frequency.linearRampToValueAtTime(hz * (k % 2 ? .992 : 1.008), at + .3 + k * .09); }
     g.gain.setValueAtTime(.0001, at); g.gain.linearRampToValueAtTime(loud, at + (slides ? .07 : .008)); g.gain.exponentialRampToValueAtTime(.0008, at + lasts); o.connect(g).connect(to); o.start(at); o.stop(at + lasts + .02);
   }
-  end(): void { if (this.over) return; this.over = true; this.noise.stop(); this.whistle.stop(); this.out.disconnect(); }
+  end(): void { if (this.over) return; this.over = true; streetTune.loud = 0; this.noise.stop(); this.whistle.stop(); this.out.disconnect(); }
 }

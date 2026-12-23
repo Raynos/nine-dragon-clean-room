@@ -28,7 +28,7 @@ export class Line {
 export interface Voice { readonly id: number; readonly play: string; readonly tune: Tune; /** its first bar begins then */ readonly began: number; readonly all: Line; readonly layers: ReadonlyMap<string, Line>; /** silent from then on */ ends: number }
 
 /** s: a calm piece goes out in this long, one that a fight cuts off in this, and music goes to silence in this */
-const OUT = 1.5, CUT = 0.15, HUSH = 2.5;
+const OUT = 1.5, CUT = 0.15, HUSH = 2.5, /** and a calm one comes out of silence in this */ IN = 2;
 const FOUR = 4;
 export const barOf = (t: Tune): number => t.secs / (t.bars ?? 1);
 /** may both be heard at once, bar on bar? */
@@ -42,16 +42,17 @@ export class Deck {
   /** the one that is there to stay */
   get on(): Voice | null { return this.voices.find((v) => v.ends === Infinity) ?? null; }
 
-  want(w: Want | null, t: number): void {
+  /** `hush`: how long it takes to go to silence (s). What is on its way out already is gone by then too */
+  want(w: Want | null, t: number, hush = HUSH): void {
     this.voices = this.voices.filter((v) => v.ends > t);
     const tune = w && this.book.get(w.play), cur = this.on;
     // (a piece that is not here is silence, and never the wrong piece)
-    if (!w || !tune) { if (cur) this.end(cur, t, HUSH); return; }
+    if (!w || !tune) { for (const v of [...this.voices]) this.end(v, t, hush); return; }
     if (cur?.play === w.play) { this.mix(cur, w, t); return; }
     // one that was to come and has not begun never does
     if (cur && cur.began > t) this.voices = this.voices.filter((v) => v !== cur);
     const old = this.voices.at(-1);
-    if (!old) { this.begin(w, tune, t + 0.05, 0); return; }
+    if (!old) { this.begin(w, tune, t + 0.05, w.now ? 0 : IN); return; }
     const at = next(old, w.now ? barOf(old.tune) / FOUR : barOf(old.tune), t + CUT), bar = barOf(tune), together = !w.now && this.voices.every((v) => suits(v.tune, tune));
     for (const v of this.voices) {
       if (!together) this.end(v, Math.max(t, at - OUT), at - Math.max(t, at - OUT));

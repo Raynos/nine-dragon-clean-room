@@ -53,6 +53,8 @@ if (new URLSearchParams(location.search).has('check')) void check().then((r) => 
 async function check(): Promise<string> {
   const calm = (n: number): Want => ({ play: HEIGHTS[n].play, up: HEIGHTS[n].up }), loud: Want = { play: FIGHT.play, up: FIGHT.up, now: true };
   const plan: [number, Want | null][] = [[0, calm(1)], [7.3, calm(2)], [15.1, loud], [22.7, null], [31.9, calm(2)], [38.2, calm(0)], [39, loud], [39.9, calm(0)], [40.2, null], [40.9, loud], [41.1, calm(1)]];
+  // (each at its own moment, as in the game: said ahead of time, a switch would also undo what had been heard by then. The browser stops at every 128th sample)
+  for (const x of plan) x[0] = Math.ceil((x[0] * RATE) / 128) * 128 / RATE;
   const SECS = 50, off = new OfflineAudioContext(1, SECS * RATE, RATE), player = new Music(off, off.destination), deck = new Deck(new Map(PIECES.filter((p) => p.startsWith('made:')).map((p) => [p, made(p.slice(5))])));
   await player.ready();
   // what the numbers say, summed by hand
@@ -60,7 +62,8 @@ async function check(): Promise<string> {
   const sums = [(b: number) => b, Math.round, Math.ceil, Math.floor].map((begin) => ({ begin, sum: new Float32Array(SECS * RATE) })), raw = new Map<string, Float32Array>();
   for (const p of PIECES) for (const l of made(p.slice(5)).layers) raw.set(`${p} ${l}`, render(p.slice(5), l));
   for (const [n, [t, w]] of plan.entries()) {
-    player.want(w, t); deck.want(w, t);
+    if (n) void off.suspend(t).then(() => { player.want(w, t); void off.resume(); }); else player.want(w, t);
+    deck.want(w, t);
     const to = Math.round((plan[n + 1]?.[0] ?? SECS) * RATE);
     for (const { begin, sum } of sums) for (const v of deck.voices) for (const [l, line] of v.layers) {
       const x = raw.get(`${v.play} ${l}`)!, began = begin(v.began * RATE);

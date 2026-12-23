@@ -9,12 +9,14 @@ import { PIECES } from './score';
 export interface Piece extends Tune { pad: number; clips: ReadonlyMap<string, AudioBuffer> }
 const breath = (): Promise<void> => new Promise((done) => { setTimeout(done, 0); });
 
+/** computes a layer: here, or in a worker (city.ts) */
+export type Make = (name: string, layer: string) => ReturnType<typeof render> | Promise<ReturnType<typeof render>>;
 /** a line of the list, ready to be played */
-export async function openPiece(ctx: BaseAudioContext, play: string): Promise<Piece> {
+export async function openPiece(ctx: BaseAudioContext, play: string, make: Make = render): Promise<Piece> {
   if (!play.startsWith('made:')) { const { loop, clips } = await loopClips(ctx, play); return { ...loop, clips }; }
   const name = play.slice(5), tune = made(name), clips = new Map<string, AudioBuffer>();
   // (a breath between two layers: a picture may be waiting)
-  for (const layer of tune.layers) { await breath(); const x = render(name, layer), b = ctx.createBuffer(1, x.length, RATE); b.copyToChannel(x, 0); clips.set(layer, b); }
+  for (const layer of tune.layers) { await breath(); const x = await make(name, layer), b = ctx.createBuffer(1, x.length, RATE); b.copyToChannel(x, 0); clips.set(layer, b); }
   return { secs: tune.secs, bars: tune.bars, bpm: tune.bpm, key: tune.key, layers: tune.layers, pad: 0, clips };
 }
 
@@ -26,18 +28,20 @@ export class Music {
   private readonly book = new Map<string, Piece>();
   private readonly ear = new Ear();
   private readonly sounding = new Map<number, Sounding>();
-  private last: Want | null | undefined;
+  private last: Want | null | undefined; private hush: number | undefined;
 
-  constructor(private readonly ctx: BaseAudioContext, to: AudioNode) { this.deck = new Deck(this.book); this.out = ctx.createGain(); this.out.connect(to); }
+  constructor(private readonly ctx: BaseAudioContext, to: AudioNode, private readonly make?: Make) { this.deck = new Deck(this.book); this.out = ctx.createGain(); this.out.connect(to); }
   /** every piece of the list. One that cannot be had is silence */
   async ready(plays: readonly string[] = PIECES): Promise<void> {
-    for (const p of plays) if (!this.book.has(p)) await openPiece(this.ctx, p).then((x) => this.book.set(p, x), (e: unknown) => console.warn(`no music: ${p}`, e));
+    for (const p of plays) if (!this.book.has(p)) await openPiece(this.ctx, p, this.make).then((x) => this.book.set(p, x), (e: unknown) => console.warn(`no music: ${p}`, e));
     this.last = undefined;
   }
   /** once for each picture */
-  hear(h: Heard, dt: number): void { const w = this.ear.hear(h, dt); if (w !== this.last) { this.last = w; this.want(w); } }
-  want(w: Want | null, t = this.ctx.currentTime): void {
-    this.deck.want(w, t);
+  hear(h: Heard, dt: number): void { this.wants(this.ear.hear(h, dt)); }
+  /** the same, from who has made up his mind already. A shorter `hush` than the one under way holds too */
+  wants(w: Want | null, hush?: number): void { if (w === this.last && (w || hush === this.hush)) return; this.last = w; this.hush = hush; this.want(w, undefined, hush); }
+  want(w: Want | null, t = this.ctx.currentTime, hush?: number): void {
+    this.deck.want(w, t, hush);
     const here = new Set(this.deck.voices.map((v) => v.id));
     for (const [id, s] of this.sounding) if (!here.has(id)) { if (s.ends > t) for (const x of s.sources) x.stop(t); this.sounding.delete(id); }
     for (const v of this.deck.voices) this.play(v, t);

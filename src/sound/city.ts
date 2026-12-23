@@ -1,0 +1,65 @@
+// The music of the free city. A piece for some minutes and then none for some minutes, by the height he is at; another when two men or a boss are on him.
+// Never over a talk or a film, and nothing of it in a mission: those have their own sound (one/beds.ts). What plays where: score.ts.
+import type { AudioEngine } from '../audio/engine';
+import type { Want } from './deck';
+import { Ear } from './ear';
+import { made, type render } from './made';
+import { Music } from './music';
+import { FIGHT, PIECES } from './score';
+import { streetTune } from './tunes';
+
+type V = { readonly x: number; readonly y: number; readonly z: number };
+/** as much of a foe as the music asks for */
+export interface Man { readonly alive: boolean; readonly awake: boolean; readonly yielded?: boolean; readonly boss?: unknown; readonly pos: V }
+export interface Street { readonly at: V; readonly foes: readonly Man[]; /** a talk, a film or a cover */ readonly quiet: boolean; /** somebody in the street says something */ readonly said?: boolean; /** something else plays a tune close by */ readonly tune?: boolean }
+
+/** s: so long a piece, so long none, and none so long when he comes in */
+export const PLAYS = 160, RESTS = 200, FIRST = 12;
+/** s after a talk or a film before it comes back: the next one may follow at once */
+export const BACK = 4;
+/** m: a man further off than this is not on him, and nearer than that it is blows */
+export const NEAR = 25, BLOWS = 9;
+/** s: how long it takes to go: by itself, and for a talk or a film */
+const SOFT = 5, SOON = 0.6;
+/** By measure (ffmpeg's ebur128, over a whole round): the calm pieces are at -23 LUFS, the fight at -19. A voice is at -21 in its file. The engine adds 0.6 dB to
+ *  the music on the way (its sliders take 6.1, its compressors give 6.7), so with this the calm ones lie 13 under a voice, and the fight 9 */
+export const LEVEL = 0.25, /** and under somebody who speaks in the street */ UNDER = 0.4;
+
+export class CityEar {
+  private readonly ear = new Ear(); private t = RESTS - FIRST; private plays = false; private back = 0; private fights = false;
+  hear(s: Street, dt: number): Want | null {
+    const near = s.foes.filter((f) => f.alive && f.awake && !f.yielded).map((f) => ({ far: Math.hypot(f.pos.x - s.at.x, f.pos.y - s.at.y, f.pos.z - s.at.z), boss: !!f.boss })).filter((f) => f.far < NEAR);
+    // (it takes two to begin it, and it stays until the last one)
+    this.fights = near.length > 0 && (this.fights || near.length > 1 || near.some((f) => f.boss));
+    this.back = s.quiet ? BACK : Math.max(0, this.back - dt);
+    const want = this.ear.hear({ height: s.at.y, fight: !this.fights ? 0 : near.some((f) => f.far < BLOWS) ? 2 : 1, quiet: this.back > 0 }, dt);
+    if (!want || want.play === FIGHT.play) return want;
+    this.t += dt; if (this.t >= (this.plays ? PLAYS : RESTS)) { this.t = 0; this.plays = !this.plays; }
+    return this.plays && !s.tune ? want : null;
+  }
+}
+
+type Layer = ReturnType<typeof render>;
+/** every layer of the list, asked for at once. Without a worker there is no music: computed here, it would stop the picture */
+function ahead(): (name: string, layer: string) => Promise<Layer> {
+  const waiting = new Map<string, { done(x: Layer): void; fails(e: unknown): void }>(), coming = new Map<string, Promise<Layer>>(), w = new Worker(new URL('./made-worker.ts', import.meta.url), { type: 'module' });
+  w.onmessage = ({ data: { id, x } }: MessageEvent<{ id: string; x: Layer }>) => { waiting.get(id)?.done(x); waiting.delete(id); if (!waiting.size) w.terminate(); };
+  w.onerror = (e) => { w.terminate(); for (const x of waiting.values()) x.fails(new Error(e.message)); waiting.clear(); };
+  for (const p of PIECES) if (p.startsWith('made:')) for (const layer of made(p.slice(5)).layers) {
+    const id = `${p.slice(5)} ${layer}`, x = new Promise<Layer>((done, fails) => { waiting.set(id, { done, fails }); }); x.catch(() => undefined); coming.set(id, x); w.postMessage([p.slice(5), layer]);
+  }
+  return (name, layer) => { const id = `${name} ${layer}`, x = coming.get(id)!; coming.delete(id); return x; };
+}
+
+export class CityMusic {
+  private readonly ear = new CityEar(); private readonly make = typeof Worker === 'undefined' ? null : ahead(); private ready = false; private low = false;
+  /** what plays, for a look from outside */ music: Music | null = null;
+  constructor(private readonly engine: Pick<AudioEngine, 'into'>) {}
+  /** once a picture; null: he is in a mission, or somewhere else */
+  update(s: Street | null, dt: number): void {
+    if (!this.music) { const to = this.make && this.engine.into('music'); if (!to) return; const m = this.music = new Music(to.ctx, to.to, this.make!); m.out.gain.value = LEVEL; void m.ready().then(() => { this.ready = true; }); }
+    if (!this.ready) return;
+    this.music.wants(s && this.ear.hear({ ...s, tune: streetTune.loud > 0.02 }, dt), !s || s.quiet ? SOON : SOFT);
+    const low = !!s?.said; if (low !== this.low) { this.low = low; this.music.out.gain.setTargetAtTime(LEVEL * (low ? UNDER : 1), this.music.out.context.currentTime, low ? 0.1 : 0.6); }
+  }
+}

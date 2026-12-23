@@ -9,7 +9,9 @@
 import type { AudioEngine, SfxId } from '../audio/engine';
 import { SFX_IDS } from '../audio/engine';
 import { loopNames, openLoop, takes } from '../sound/book';
+import { CityMusic, type Street } from '../sound/city';
 import { Sounds } from '../sound/play';
+import { onSettings } from '../ui/settings';
 import type { M1Beat } from './m1';
 import { BEDS, LIFT } from './beds';
 import { MADE, RATE, type MadeId } from './made';
@@ -17,7 +19,9 @@ import { MadeAhead } from './made-ahead';
 
 type V = { x: number; y: number; z: number };
 export interface Ear { readonly eye: V; readonly look: { readonly yaw: number } }
-type Engine = Pick<AudioEngine, 'play' | 'into'>;
+type Engine = Pick<AudioEngine, 'play' | 'into'> & Partial<Pick<AudioEngine, 'setVolumes'>>;
+/** what the sliders are parts of: the engine's own mix, which the beds are reckoned with. (The voices ask their slider themselves: talk/voice.ts) */
+const FULL = { master: 0.9, music: 0.55, sfx: 0.9, ambience: 0.6 } as const;
 
 /** What may go on at once. The drums, the violin, the wind and the hums are computed (made.ts, tools/sound/violin.py). `file`: a loop of another name, until it has its own */
 export const LAYERS = {
@@ -62,7 +66,8 @@ export class OneSound {
   /** begun once, and then only louder or softer: a silent loop costs next to nothing */ private readonly level = new Map<Layer, GainNode>(); private secs = 0.6; private once: Sounds | null = null; private eye: Ear | null = null; /** what is cut to a film and still sounds */ private film: { fade: GainNode; source: AudioBufferSourceNode }[] = []; private scene = 0;
   /** until they talk again (s) */ private quiet = Infinity;
   /** computed while he is still on the first page: the drums take half a second */ private readonly ahead = new MadeAhead((Object.keys(MADE) as MadeId[]).filter((l) => !loopNames().includes(`one-${l}`)));
-  constructor(private readonly engine: Engine) { this.want = Object.fromEntries(Object.keys(LAYERS).map((l) => [l, 0])) as Record<Layer, number>; }
+  private city: CityMusic | null = null;
+  constructor(private readonly engine: Engine) { onSettings((s) => engine.setVolumes?.({ master: FULL.master * s.master, music: FULL.music * s.music, sfx: FULL.sfx * s.sfx, ambience: FULL.ambience * s.ambience })); this.want = Object.fromEntries(Object.keys(LAYERS).map((l) => [l, 0])) as Record<Layer, number>; }
 
   beat(id: M1Beat): void { this.cut(); const [mix, secs] = BEATS[id]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = mix[l] ?? 0; this.quiet = id === 'wreck' ? TALK : Infinity; this.secs = secs; this.apply(); }
   /** when a beat of any mission begins: what that beat sounds like, or else its place */
@@ -78,12 +83,13 @@ export class OneSound {
     } else if (!moment && (SFX_IDS as readonly string[]).includes(id)) this.engine.play(id as SfxId, at ? { pos: at } : undefined);
   }
   /** once a picture: the first one after his first tap opens it all */
-  update(dt: number, cam: Ear): void {
+  update(dt: number, cam: Ear, /** where he goes about freely in the city; null: a mission, a room */ street: Street | null = null): void {
+    if (street) this.city ??= new CityMusic(this.engine); this.city?.update(street, dt);
     this.eye = cam; this.quiet -= dt; if (this.quiet <= 0) { this.quiet = Infinity; this.want.market = TALKS; this.secs = 14; this.apply(); }
     if (!this.once) { const e = this.engine.into('sfx'); if (!e) return; this.once = new Sounds(e.ctx, e.to); void this.once.ready(...Object.keys(ONCE).map((n) => `one-${n}`)).catch(() => {}); this.apply(); }
   }
   /** all of it off, for a page that goes away */
-  stop(): void { this.cut(); for (const l of Object.keys(this.want) as Layer[]) this.want[l] = 0; this.secs = 0.3; this.apply(); }
+  stop(): void { this.cut(); for (const l of Object.keys(this.want) as Layer[]) this.want[l] = 0; this.secs = 0.3; this.apply(); this.city?.update(null, 0); }
 
   private async along(name: string, how: { gain: number; pan: number }): Promise<void> {
     const { ctx, to } = this.engine.into('sfx')!, fade = ctx.createGain(), scene = this.scene; fade.connect(to);

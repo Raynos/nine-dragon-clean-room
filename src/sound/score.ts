@@ -10,7 +10,8 @@ export interface Entry { play: string; up: Readonly<Record<string, number>>; /**
 export const HEIGHTS: readonly (Entry & { from: number })[] = [
   { from: -Infinity, play: 'made:under', up: { bed: 0.8, tune: 0.7 } },
   { from: 120, play: 'made:street', up: { bed: 0.6, tune: 0.8, beat: 0.6 } },
-  { from: 250, play: 'made:high', up: { bed: 0.6, tune: 0.9 } },
+  // (not 250, where the square lies: whoever came up the stairs to it kept the music of the streets)
+  { from: 240, play: 'made:high', up: { bed: 0.6, tune: 0.9 } },
 ];
 export const FIGHT: Entry = { play: 'made:fight', seen: { drums: 0.55, bass: 0.6 }, up: { drums: 0.9, bass: 0.8, tune: 0.8 } };
 
