@@ -28,8 +28,8 @@ export default [
   ['opens', 100, (w) => w.open()],
   ['whole', 1150, async (w) => { if (await plays(w, 'end')) await after(w); }],
   ['street', 200, async (w) => {
-    await w.open('?city=stair-street'); const at = await w.p.evaluate(() => { const m = window.one.game.marks['red-door']?.at; return m && { x: m.x, z: m.z }; }); if (!w.check('the street has the place before the stair', !!at)) return;
-    for (let i = 0; i < 4; i++) { const r = await w.e.walk(at.x, at.z, 0.8, 25); if (r.d < 1.2) break; } const v = await w.until((q) => q.use, 5); if (!w.check('he walks to it, and it offers the mission', /Six Hundred/.test(v.use ?? ''), w.text(v))) return;
+    await w.open('?city=stair-street'); const offers = (q) => /Six Hundred/.test(q.use ?? ''); let v = await w.until(offers, 5); if (!w.check('where mission 6 has left him it offers the mission', offers(v), w.text(v))) return;
+    const at = { x: v.x, z: v.z }; await w.p.keyboard.down('KeyS'); await w.wait(1200); await w.p.keyboard.up('KeyS'); v = await w.is(); w.say('   he steps off:', w.text(v)); await w.e.walk(at.x, at.z, 0.8, 20); v = await w.until(offers, 5); if (!w.check('he comes back, and it offers it again', offers(v), w.text(v))) return;
     await w.key('KeyE', 90); const q = await w.until((x) => x.ready && x.beat === 'book' && x.phase === 'on', 60); w.check('it begins', q.beat === 'book', `in ${q.beat}, ${w.text(q)}`); if (q.beat === 'book') await plays(w, 'slabs');
   }],
   ['forty', 420, async (w) => { if (await reopened(w, 'forty')) await plays(w, 'glide'); }],
