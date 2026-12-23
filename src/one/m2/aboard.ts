@@ -110,7 +110,7 @@ export class Aboard {
     const { t, game } = this, comes = !this.king; /* (it begins where the train has come to: he drives it from there) */ const six = this.six?.train.ride.aboard === NINE ? this.six : await this.stands(BEGINS); this.alone(); six.nine.hatch(false); six.nine.door(false);
     if (comes) this.king = six.king(game.fight.fighter.level, (e) => { if (e.type === 'again') { t.scene(null); t.scene('again'); } }); else { six.again(); t.scene('again'); } const king = this.king!; let begun = false, won = 0;
     return {
-      get prompt() { return king.asks; }, tick(dt) { if (!begun) { begun = true; king.begins(); } if (!king.yielded) return 'on'; won += dt; return won > 1.8 ? 'done' : 'on'; }, stop() { t.scene(null); },
+      get prompt() { return king.asks; }, tick(dt) { if (!begun) { begun = true; king.begins(); } /* (whoever has beaten him goes home and rests 3 s, deaf to whoever wakes him: woken once he slept on, and rode away with the fight for ever) */ if (!king.yielded && !king.foe.awake && !game.hero.dead && !game.fight.fighter.down) king.foe.wake(); if (!king.yielded) return 'on'; won += dt; return won > 1.8 ? 'done' : 'on'; }, stop() { t.scene(null); },
     };
   }
   /** The train has come to the platform while it was dark: his first word is about the station's clock, so one sees that */

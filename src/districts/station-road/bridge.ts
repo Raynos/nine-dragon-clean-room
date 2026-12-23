@@ -4,7 +4,7 @@
 import type { BoxCol } from '../../core/physics';
 import type { Solid } from '../../core/place';
 import type { Shape, V3 } from '../../look/parts/shape';
-import { BARE, can, DARK, painted, plain, turned } from '../../look/things/make';
+import { BARE, BLACK, can, DARK, painted, plain, turned } from '../../look/things/make';
 
 /** its middle and half its width (x); the platform's floor, the planks, the ends of the deck (z), and where the stair's foot is */
 export const BRIDGE = { x: 187, half: .75, foot: 279.12, deck: 285, z0: -7.1, z1: 5.47, stair: 15.2 } as const;
@@ -30,7 +30,13 @@ function leg(s: Shape, z: number, from: number, to: number): void {
   for (const x of [X - .6, X + .6]) { s.box([x - .08, from, z - .1], [x + .08, to, z + .1], IRON, { bevel: .012 }); s.box([x - .2, from, z - .22], [x + .2, from + .05, z + .22], IRON); }
   for (let y = from + .6; y + 2 < to; y += 2.4) { s.tube([[X - .6, y, z], [X + .6, y + 2, z]], .022, IRON, 5); s.tube([[X + .6, y, z], [X - .6, y + 2, z]], .022, IRON, 5); s.tube([[X - .6, y, z], [X + .6, y, z]], .026, IRON, 5); }
 }
+/** The hands of the platform's clock (things.ts), whose light face looks to the train: twenty to seven, for the Rail King is on time (missions/m01-m05.md, M2). And a lamp over it */
+function hands(s: Shape): void {
+  const [x, y, z] = [194.9, F + 2.49, 3.4 - .19], hand = (turn: number, far: number, thick: number, out: number): void => { const a = turn * Math.PI * 2, at = (l: number): V3 => [x - Math.sin(a) * l, y + Math.cos(a) * l, z - out]; s.tube([at(-far * .2), at(far)], thick, BLACK, 5, true); };
+  hand((6 + 40 / 60) / 12, .22, .014, .006); hand(40 / 60, .35, .009, .014); s.lamp({ at: [x, y + .75, z - .75], colour: [1, .84, .6], power: 9, reach: 3, kind: 'lamp' });
+}
 export function bridge(s: Shape): void {
+  hands(s);
   // the landing, on brackets from the platform's edge
   s.box([LAND.x0, F - .1, LAND.z0], [LAND.x1, F, LAND.z1], DARK, { bevel: .01 }); for (const z of [LAND.z0 + .1, LAND.z1 - .1]) { s.box([LAND.x0, F - .28, z - .05], [LAND.x1, F - .1, z + .05], IRON); s.tube([[LAND.x0 + .3, F - .25, z], [190.3, F - 1.6, z]], .035, IRON, 5); }
   // the stair: plates between two long irons

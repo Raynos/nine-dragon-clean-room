@@ -70,7 +70,7 @@ const OLD: readonly Stands<StationName>[] = [
 ];
 /** up at the platform (bridge.ts), in the city's metres: it is looked at from the west, where it is open */
 const PLATFORM: readonly { name: StationName; at: V3; turn: number; soft?: true }[] = [
-  { name: 'station-bench', at: [195.75, 279.12, 8.1], turn: -90 }, { name: 'station-bench', at: [195.75, 279.12, 13.4], turn: -90 }, { name: 'post-clock', at: [194.9, 279.12, 3.4], turn: 0 }, { name: 'platform-cart', at: [192.9, 279.12, 17.6], turn: 14 }, { name: 'litter-bin', at: [195.8, 279.12, 10.3], turn: -90 }, { name: 'sack-truck', at: [195.6, 279.12, 16.9], turn: -60 }, { name: 'fuchsia', at: [191.9, 279.12, 9.9], turn: 0, soft: true },
+  { name: 'station-bench', at: [195.75, 279.12, 8.1], turn: -90 }, { name: 'station-bench', at: [195.75, 279.12, 13.4], turn: -90 }, { name: 'post-clock', at: [194.9, 279.12, 3.4], turn: 180 }, { name: 'platform-cart', at: [192.9, 279.12, 17.6], turn: 14 }, { name: 'litter-bin', at: [195.8, 279.12, 10.3], turn: -90 }, { name: 'sack-truck', at: [195.6, 279.12, 16.9], turn: -60 }, { name: 'fuchsia', at: [191.9, 279.12, 9.9], turn: 0, soft: true },
 ];
 /** a noodle cart under the lamp at the drop, and where its guests sit */
 const COOK: readonly Stands<PropName>[] = [{ name: 'noodle-cart', along: 58.4, across: -2.9, turn: 180 }, { name: 'soup-boiler', along: 60.6, across: -3.15, turn: 180 }, { name: 'stool', along: 57.6, across: -1.75, soft: true }, { name: 'stool', along: 58.5, across: -1.62, turn: 30, soft: true }, { name: 'stool', along: 59.5, across: -1.8, turn: 60, soft: true }, { name: 'bin', along: 56.3, across: -3.2, turn: 180 }];

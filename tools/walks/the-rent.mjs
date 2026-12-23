@@ -28,10 +28,10 @@ const STEPS = ['climb', 'tea', 'footbridge', 'train', 'king', 'bag', 'carried-ho
   'carried to view': ['climb', 'carried', [8.2, 226.03, 88.55]], tea: ['tea', null, [159.4, 250.15, -19.8]], footbridge: ['footbridge', null, [203.1, 251.02, 16.6]], 'the drop': ['train', null, [187, 285.05, -3.4]],
   'thieves to king': ['king', 'thieves', [187, 285.05, -3.4]], again: ['king', 'king', [187, 285.05, -3.4]], 'king to six-forty': ['king', 'king', [187, 285.05, -3.4]], 'six-forty to off': ['bag', 'six-forty', [192.5, 279.18, 8]], 'the rent': ['carried-home', null, [192.5, 279.18, 8]],
 };
-/** the save is written anew, on a page of the same address where no game runs, and the game is opened out of it */
+/** the save is written anew, on a page of the same address where no game runs (a script, shown as its text), and the game is opened out of it */
 const begins = async (w, name) => {
   const [step, beat, [x, y, z]] = BEGINS[name]; w.say(`   begins from a save of its own: step ${step}, beat ${beat ?? 'none'}`); let open = true; try { void w.p; } catch { open = false; } if (!open && !(await w.open(PAGE))) return false;
-  await w.p.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await w.p.goto(new globalThis.URL('/favicon.ico', w.p.url()).href);
+  await w.p.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await w.p.goto(new globalThis.URL(w.brings[HANDS], w.p.url()).href);
   const kept = await w.p.evaluate(({ step, beat, at, past }) => {
     let n = 0; for (const k of Object.keys(localStorage)) {
       const who = /\.(mine|hero)\.1(\.was)?$/.exec(k)?.[1]; if (!who) continue; const v = JSON.parse(localStorage.getItem(k)), { parts } = v; n++;
@@ -73,8 +73,8 @@ export default [
   }],
   plays('thieves', 'king', 240),
   ['again', 120, async (w) => {
-    await w.wait(3000); if (!(await w.open(PAGE))) return; await lets(w); let s = await story(w); for (const end = Date.now() + 70_000; Date.now() < end && !(s.plays === false && s.black !== true && s.beat === 'king' && (await w.is()).y > 281.5);) { await w.wait(500); s = await story(w); }
-    const v = await w.is(); w.check('opened again, he is on the roof before the King', s.beat === 'king' && s.step === 'king' && v.y > 281.5, `${JSON.stringify(s)} ${w.text(v)}`);
+    await w.wait(3000); if (!(await w.open(PAGE))) return; await lets(w); let s = await story(w); for (const end = Date.now() + 70_000; Date.now() < end && !(s.plays === false && s.black !== true && s.beat === 'king' && Math.abs((await w.is()).y - 282.1) < .6);) { await w.wait(500); s = await story(w); }
+    const v = await w.is(); w.check('opened again, he is on the roof before the King', s.beat === 'king' && s.step === 'king' && Math.abs(v.y - 282.1) < .6, `${JSON.stringify(s)} ${w.text(v)}`);
   }],
   plays('king', 'six-forty', 420),
   plays('six-forty', 'off', 90),
