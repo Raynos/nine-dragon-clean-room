@@ -4,6 +4,7 @@ import type { Solid } from '../../core/place';
 import { streetShapes, type Yawed } from '../../look/street/look';
 import { settledBy } from '../../zone/city/district';
 import type { Shapes } from '../../zone/city/shapes';
+import type { Lamp } from '../../look/parts/shape';
 import { STOPS, byHand, paving } from './dressing';
 import { BACK, CEILING, FLOOR, HALF, LONG, OUT, spot } from './where';
 import { DARK, PLAN } from './plan';
@@ -19,7 +20,14 @@ const shade = (): Yawed[] => [box(LONG / 2, -.8, (HALF + BACK) / 2, LONG / 2, .4
 /** the power went with the riverside's, at the end of mission 9 */
 export const isDark = (): boolean => settledBy().includes(states.dark);
 const solid = ({ yaw, ...b }: Yawed): Solid => ({ tone: 'wall', ...b, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
+/** The lamps the street kit hangs up by its seed, as this street wants them: the cold one close to the tiles at the arrival warm, weak and further off the
+ *  wall, and the signs over the bays no more than a small pool of brick red or amber each */
+const tamed = (l: Lamp): Lamp => {
+  const [ox, , oz] = spot(0, 0), [ax, , az] = spot(1, 0), [qx, , qz] = spot(0, 1), x = l.at[0] - ox, z = l.at[2] - oz, s = x * (ax - ox) + z * (az - oz), q = x * (qx - ox) + z * (qz - oz);
+  if (l.kind === 'lamp' && s < 8 && q < -1.9) return { ...l, at: spot(s, q + .3, l.at[1] - FLOOR), colour: [1, .7, .36], power: l.power * .35 };
+  return l.kind === 'sign' && s < 34 ? { ...l, colour: l.colour[1] > .5 ? [1, .6, .24] : [1, .32, .16], power: l.power * .4 } : l;
+};
 export const shapes: Shapes = () => {
   const dark = isDark(), { look, lamps, prints, solids } = streetShapes(dark ? DARK : PLAN, byHand(dark)), own = solidsOf(); paving(look.wet);
-  return { look, lamps, prints, solids: [...solids, ...shade(), ...own.filter((q) => q.hx * q.hz > .2)], ground: { solids: own.map(solid) } };
+  return { look, lamps: lamps.map(tamed), prints, solids: [...solids, ...shade(), ...own.filter((q) => q.hx * q.hz > .2)], ground: { solids: own.map(solid) } };
 };

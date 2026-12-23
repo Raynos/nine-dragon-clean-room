@@ -10,8 +10,10 @@ const TOP = CEILING - FLOOR, PIER: Paint = p('concrete-stained', [.82, .76, .7],
 const WALLS = [[-.1, 1.05], [4, .69], [8.1, 1.05], [12.4, .69], [16.5, 1.05], [20.7, .69], [24.9, 1.05], [29.1, .69], [33.3, 1.05], [37.5, .69], [41.8, 1.05], [45.9, .69], [50.2, 1.05], [54.4, .69], [58.6, 1.05]] as const;
 /** how far out the new steel stands before the rail, and its two levels */
 export const GANTRY = { z: 6.4, low: .55, high: 6.2, from: 9.4, to: 55 } as const;
-/** The supper beam: over the drop, a step outside the rail. They sit on its upper side */
-export const SUPPER = { from: 12.6, to: 23.4, z: 3.45, y: .5 } as const;
+/** The supper beam: the first one across the drop, so that whoever arrives sees all seven on it from the front. They sit on its upper side, `every` m */
+export const SUPPER = { x: GANTRY.from, from: 2.95, every: .5, y: GANTRY.low } as const;
+/** another one along the street, a step outside the rail, for two who want to look out */
+export const LEDGE = { from: 12.6, to: 23.4, z: 3.45, y: .5 } as const;
 /** the forge's plank, and the stand of the one who catches */
 export const FORGE = { x: 31.4, z: 5, y: .5 } as const, CATCH = { x: 46.6, z: 5.2, y: 4.4 } as const;
 
@@ -23,8 +25,10 @@ export function paving(s: Shape): void {
   s.at(spot(0, 0), OUT, () => {
     let i = 0; for (let x = .12; x < LONG - .5; i++) {
       const w = Math.min([1.9, 1.5, 2.4, 1.7][i % 4]!, LONG - .3 - x), wood = i % 5 === 3, k = .8 + (i * 29 % 11) / 28; for (const [a, b, off] of [[-HALF, .2, 0], [.2, HALF, .35]] as const) s.quad([x, .014, b], [x + w - .03, .014, b], [x + w - .03, .014, a], [x, .014, a], wood ? { ...PLANK, tint: [.7 * k, .58 * k, .44 * k], wet: .3 } : { scan: i % 3 ? 'metal-sheet' : 'metal-flaking', tint: [.52 * k, .5 * k, .48 * k], wet: .55, grime: .7 }, { u0: x + off, v0: a });
+      if (!wood) for (const [a, b] of [[-HALF, -1.15 - (i * 7 % 5) * .09], [1.2 + (i * 11 % 5) * .08, HALF]] as const) s.quad([x + .02, .02, b], [x + w - .05, .02, b], [x + w - .05, .02, a], [x + .02, .02, a], { scan: 'metal-flaking', tint: [.3 * k, .47 * k, .56 * k], wet: .4, grime: .9 }, { u0: x, v0: a });
       x += w;
     }
+    for (let q = .5; q < LONG - 1.4; q += 1.15) if (q * 7 % 5 > .7) s.quad([q, .026, 2.2], [q + .72, .026, 2.2], [q + .72, .026, 2.1], [q, .026, 2.1], { scan: 'metal-flaking', tint: [1.25, .84, .2], wet: .25, grime: .8 }, { u0: q });
     s.quad([0, .004, HALF], [LONG, .004, HALF], [LONG, .004, -HALF - .2], [0, .004, -HALF - .2], SLAB); for (const b of BAYS) s.quad([b.from - .1, .012, -HALF], [b.to + .1, .012, -HALF], [b.to + .1, .012, BACK - .1], [b.from - .1, .012, BACK - .1], { scan: 'concrete-stained', tint: [.6, .56, .52], wet: .35, grime: .9 });
   });
 }
@@ -38,15 +42,16 @@ function shell(s: Shape): void {
 /** What the gang is building now: outriggers from the street above, two long beams on posts hung before the rail, and flat bars across */
 function gantry(s: Shape): void {
   const { z, low, high, from, to } = GANTRY, up = TOP - .1;
-  for (let x = from, n = 0; x <= to + .1; x += 7.6, n++) { beam(s, [x, up, HALF - .4], [x, up, z + .4], .42, .22, RED, .5); post(s, x, z, n % 2 ? high - .4 : low - .3, up - .4); if (n % 2 === 0) beam(s, [x, low, HALF + .1], [x, low, z], .3, .18, RED, .5); }
+  for (let x = from, n = 0; x <= to + .1; x += 7.6, n++) { beam(s, [x, up, HALF - .4], [x, up, z + .4], .42, .22, RED, .5); post(s, x, z, n % 2 ? high - .4 : low - .3, up - .4); if (n && n % 2 === 0) beam(s, [x, low, HALF + .1], [x, low, z], .3, .18, RED, .5); }
   beam(s, [from, high, z], [to - 7.6, high, z], .5, .26, RED, .45); beam(s, [from, low, z], [40, low, z], .5, .26, RED, .45); beam(s, [40, low, z], [43.4, low, z], .5, .26, RED);
   for (let x = from; x < to - 8; x += 7.6) { s.tube([[x, low, z], [x + 7.6, high - .5, z]], .022, RED, 5); s.tube([[x, high + .1, z], [x + 7.6, up - .5, z]], .022, RED, 5); }
   // a beam on its way up, on two ropes, and the ropes that wait
   beam(s, [48.2, 2.6, z - .3], [53.8, 3.1, z - .6], .42, .22, RED, .5); for (const x of [49.2, 52.8]) s.tube([[x, 2.8, z - .4], [51, up - .6, z - .1]], .016, ROPE, 5); s.tube([[51, up - .6, z - .1], [51, up, z - .1]], .03, ROPE, 6);
 }
-/** the beam on which seven eat with their feet over the drop */
+/** the beams on which they eat with their feet over the drop, and what they see by: two tins of coals on wires before the seven */
 function supper(s: Shape): void {
-  const { from, to, z, y } = SUPPER; beam(s, [from, y, z], [to, y, z], .4, .3, RED, .4); for (const x of [from + .5, to - .5]) { beam(s, [x, y - .4, HALF], [x, y - .4, z + .5], .26, .16, IRON); rod(s, x, z + .3, y - .4, TOP - .1); }
+  const { x: X, y: Y } = SUPPER; beam(s, [X, Y, HALF], [X, Y, GANTRY.z], .36, .34, RED, .4); for (const q of [3.7, 5.2]) { rod(s, X - .85, q, Y + 1.5, TOP - .1, .008); tin(s, [X - .85, Y + 1.38, q], 24); }
+  const { from, to, z, y } = LEDGE; beam(s, [from, y, z], [to, y, z], .4, .3, RED, .4); for (const x of [from + .5, to - .5]) { beam(s, [x, y - .4, HALF], [x, y - .4, z + .5], .26, .16, IRON); rod(s, x, z + .3, y - .4, TOP - .1); }
   // what stands between them: tins to see by, a pot, a stack of bowls
   for (const [x, w] of [[from + 1.9, 10], [18.6, 13], [to - 1.6, 10]] as const) tin(s, [x, y, z], w);
 }
@@ -65,6 +70,8 @@ function bays(b: Block): void {
   BAYS.forEach(({ from, to }, i) => { const y = 2.9 + (i * 7 % 4) * .22; s.quad([from, y - .35, -HALF - .5], [to, y - .35, -HALF - .5], [to, y, BACK], [from, y, BACK], p('roof-tin', [.7, .62, .55], { grime: .9 })); s.quad([to, y - .36, -HALF - .5], [from, y - .36, -HALF - .5], [from, y - .01, BACK], [to, y - .01, BACK], p('roof-tin', [.4, .36, .33], { grime: .9 })); s.box([from, y - .47, -HALF - .56], [to, y - .33, -HALF - .48], PLANK); });
   for (const y of [1, 1.55, 2.1]) shelf(0, y); for (let i = 0; i < 6; i++) for (const y of [1.04, 1.59]) { const x = BAYS[0]!.from + .35 + i * .48; s.box([x - .14, y, BACK + .16], [x + .14, y + .2 + (i % 3) * .06, BACK + .48], i % 2 ? DARK : { ...PLANK, tint: [.6, .4, .28] }, { bevel: .015 }); }
   for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) s.tube(Array.from({ length: 13 }, (_, j): V3 => [BAYS[0]!.from + .5 + i * .7 + Math.cos(j / 6 * Math.PI) * (.2 - k * .02), 2.4 + Math.sin(j / 6 * Math.PI) * (.24 - k * .02), BACK + .24 + k * .05]), .024, ROPE, 5);
+  b.draw('awning', [mid(0), 3.15, -HALF - .55], 0, { seed: 5, wide: 3.1, reach: 1.5, cloth: 'red' }); kegs(s, [11.75, 0, -2.25], 4);
+  for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) s.tube(Array.from({ length: 13 }, (_, j): V3 => [12.03 - k * .03, 1.75 + Math.sin(j / 6 * Math.PI) * (.27 - k * .025), -2.95 - i * .68 + Math.cos(j / 6 * Math.PI) * (.22 - k * .02)]), .025, ROPE, 5);
   tin(s, [mid(0) + 1.1, 1.02, BACK + .9], 26); tin(s, [mid(1) - .9, 1.02, -HALF - 1.4], 22);
   forge(s, [mid(2) + .3, 0, -HALF - 1.5], 20, 110); kegs(s, [mid(2) - 1.3, 0, BACK + .4], 3); shelf(2, 1.5);
   for (let i = 0; i < 7; i++) s.box([BAYS[3]!.from + .2 + i * .07, .02, BACK + .15 + i * .05], [BAYS[3]!.from + 1.7 + i * .05, 1.9 - i * .12, BACK + .17 + i * .05], i % 2 ? RED : IRON, { bevel: .004 }); kegs(s, [mid(3) + .3, 0, BACK + .5], 5); beam(s, [mid(3) - 1.4, .3, -HALF - .9], [mid(3) + 1.4, .3, -HALF - .9], .3, .2, RED, .3); tin(s, [mid(3) + .9, .3, -HALF - .9], 14);
@@ -97,6 +104,6 @@ export const byHand = (dark: boolean) => (b: Block): void => {
 /** What stops feet, in the street's metres: middle, height of its foot, half sizes */
 export const STOPS: readonly (readonly [x: number, y: number, z: number, hx: number, hy: number, hz: number])[] = [
   ...WALLS.map(([x, w]) => [x, 0, x > 8 && x < 33.5 ? (BACK - HALF) / 2 : -2.8, w / 2, 3, x > 8 && x < 33.5 ? (HALF + BACK) / -2 : .3] as const),
-  ...BAYS.map((b) => [(b.from + b.to) / 2, 0, BACK - .1, 1.75, 3, .12] as const), [29.7, 0, HALF - .08, 29.8, .56, .05], [LONG - .45, 0, 0, .1, 1.6, 2.7], [.1, 0, -1, .06, .53, 1.6], [(TRIED.from + TRIED.to) / 2, 0, TRIED.z, (TRIED.to - TRIED.from) / 2 + .35, .41, .13], [55.7, 0, -1.55, 1.1, .22, .5], [50.6, 0, -1.7, .3, 1, .3],
+  ...BAYS.map((b) => [(b.from + b.to) / 2, 0, BACK - .1, 1.75, 3, .12] as const), [29.7, 0, HALF - .08, 29.8, .56, .05], [LONG - .45, 0, 0, .1, 1.6, 2.7], [.1, 0, -1, .06, .53, 1.6], [12.2, 0, -2.03, .7, .27, .45], [(TRIED.from + TRIED.to) / 2, 0, TRIED.z, (TRIED.to - TRIED.from) / 2 + .35, .41, .13], [55.7, 0, -1.55, 1.1, .22, .5], [50.6, 0, -1.7, .3, 1, .3],
   [(BAYS[2]!.from + BAYS[2]!.to) / 2 + .4, 0, -HALF - 1.5, .6, .5, .42], [(BAYS[2]!.from + BAYS[2]!.to) / 2 - .8, 0, BACK + .45, .7, .27, .4], [(BAYS[3]!.from + BAYS[3]!.to) / 2 + .75, 0, BACK + .7, .72, .27, .5], [(BAYS[3]!.from + BAYS[3]!.to) / 2, 0, -HALF - .9, 1.45, .16, .14],
 ];

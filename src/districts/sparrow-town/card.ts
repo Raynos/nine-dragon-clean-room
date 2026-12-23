@@ -3,7 +3,7 @@
 //   Shape      a ladder. Thin streets one over another on the bare wall, thin towers before them.
 //   Moving     along a beam. The street is a ledge, and what is being built goes on beyond its rail.
 //   Light      nothing but work. Rivets fly orange from the forge to a tin cone, and by them one sees the street.
-//   Landmark   the supper beam: seven in a row over the drop, with their backs to the street.
+//   Landmark   the supper beam: seven in a row over the drop, on a beam across it, facing whoever arrives.
 //   Trade      steel: rivets by the keg, rope, gloves, bolts.
 //   Runs it    Szeto, who heats the rivets. Her gang built the New Tower, on the roof of the place where they live.
 //   Without    since the riverside closed no lamp burns here, and nobody has locked it. The forges do.
