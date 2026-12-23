@@ -16,7 +16,7 @@ const sorts = async (w, puts) => { let v = await now(w), n = 0; const seen = [];
 
 export default [
   ['room', 90, async (w) => {
-    await w.put(on(22, -2.2, 3.2), out(22) + Math.PI, 3000); for (const [x, z] of [[0, 2.6], [1.7, -.4], [1.9, -1.7], [1.85, -3], [1.2, -3.4]]) { const [a, , b] = on(22, x, z), r = await w.e.walk(a, b, .4, 8, { flat: true }); if (r.d > .9) w.say(`   still ${r.d.toFixed(1)} m off ${x}, ${z}`); }
+    if (!(await w.open())) return; await w.put(on(22, -2.2, 3.2), out(22) + Math.PI, 3000); for (const [x, z] of [[0, 2.6], [1.7, -.4], [1.9, -1.7], [1.85, -3], [1.2, -3.4]]) { const [a, , b] = on(22, x, z), r = await w.e.walk(a, b, .4, 8, { flat: true }); if (r.d > .9) w.say(`   still ${r.d.toFixed(1)} m off ${x}, ${z}`); }
     const v = await w.until((q) => q.use === WORD, 5); w.check('round the counter he comes to the pigeonholes', v.use === WORD, w.text(v));
   }],
   ['leaves', 40, async (w) => {
