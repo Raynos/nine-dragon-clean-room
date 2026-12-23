@@ -1,0 +1,94 @@
+// The Kite Roofs' shapes: all that is drawn and stands still, without a picture, so that a worker can draw it while he is still elsewhere
+// (src/zone/city/shapes.ts). What the wind moves is in blown.ts.
+import { Block } from '../../look/kit/block';
+import { Shape, type Paint, type V3 } from '../../look/parts/shape';
+import { wallWith } from '../../look/parts/parts';
+import { facade } from '../../look/street/dress';
+import type { Shapes } from '../../zone/city/shapes';
+import { luck, slack } from '../hanging-village/houses';
+import { GUSTS, type Gust } from './air';
+import { LOFTS, NETS, PLANKS, solidsOf } from './solid';
+import { HALF, HOUSES, NET, STREET, middle, type House } from './where';
+
+type RGB = readonly [number, number, number];
+const GROUND = 395, FLOOR = 3.1, CANE: Paint = { scan: 'wood-planks', tint: [1.7, 1.3, .72], wet: .1, grime: .35 }, DARK: Paint = { scan: 'wood-dark', tint: [1.1, .86, .68], wet: .2, grime: .4 }, RED: Paint = { scan: 'wood-planks', tint: [1.5, .34, .22], wet: .2, grime: .3 }, ROPE: Paint = { scan: 'plain', tint: [.5, .4, .24], grime: .4 };
+const TILES: readonly RGB[] = [[.8, 1.05, 1.05], [1.35, .72, .55], [.85, 1.1, .9], [1.3, 1.1, .85]], PLASTER: readonly Paint[] = [{ scan: 'plaster-mossy', tint: [1.5, 1.4, 1.15], wet: .3, grime: .5 }, { scan: 'plaster-pink', tint: [1.3, 1.1, .95], wet: .3, grime: .5 }, { scan: 'plaster-teal', tint: [1.2, 1.3, 1.2], wet: .3, grime: .5 }];
+const DECKS: readonly Paint[] = [{ scan: 'wood-planks', tint: [1.35, 1.12, .84], wet: .2, grime: .5 }, { scan: 'paving-blocks', tint: [1.35, 1.2, 1.02], wet: .3, grime: .5 }, { scan: 'roof-tin', tint: [.86, 1, .98], wet: .3, grime: .55 }, { scan: 'concrete-stained', tint: [1.4, 1.35, 1.2], wet: .3, grime: .5 }];
+const mod = <T>(of: readonly T[], i: number): T => of[i % of.length]!;
+
+/** four walls of a house down to the ground, or to a lower neighbour's roof */
+function walls(b: Block, h: House, i: number): void {
+  const x0 = h.x - h.hx, x1 = h.x + h.hx, z0 = h.z - h.hz, z1 = h.z + h.hz, top = h.top - .5, shop = h.id.startsWith('w');
+  const next = (side: -1 | 1): number => Math.max(GROUND, ...HOUSES.filter((q) => q !== h && Math.abs(q.x - h.x) < 3 && Math.abs((side < 0 ? q.z + q.hz - z0 : q.z - q.hz - z1)) < .7).map((q) => q.top));
+  const side = (left: readonly [number, number], right: readonly [number, number], from: number, reach: number, k: number): void => { if (top - from > 1.6) facade(b, { left, right, from, top, seed: 1811 + i * 13 + k, reach, bare: true }); else if (top - from > 0) b.walls.box([Math.min(left[0], right[0]) - .05, from, Math.min(left[1], right[1]) - .05], [Math.max(left[0], right[0]) + .05, h.top, Math.max(left[1], right[1]) + .05], mod(PLASTER, i)); };
+  side([x0, z0], [x0, z1], shop ? STREET + FLOOR : GROUND, .9, 0); side([x1, z1], [x1, z0], GROUND, .5, 1); side([x0, z1], [x1, z1], next(1), .5, 2); side([x1, z0], [x0, z0], next(-1), .5, 3);
+  if (!shop) return;
+  // the street's side below: a workshop that is open, and a door
+  const w = h.hz, open = i % 5 !== 2, wide = Math.min(4.4, w * 2 - 2.9), a = -w + .5;
+  b.at([x0, STREET, h.z], -90, () => {
+    wallWith(b.walls, [-w, 0, w, FLOOR], [[a, .06, a + wide, 2.66], [w - 1.75, .06, w - .65, 2.4]], mod(PLASTER, i), .3); b.walls.box([-w, FLOOR - .22, 0], [w, FLOOR, .14], DARK, { bevel: .02 });
+    b.hang('shop', [a + wide / 2, .06, 0], 0, { seed: 60 + i * 7, wide, high: 2.6, open, trade: mod(['tailor', 'hardware', 'tea', 'electric'] as const, i) }); b.hang('door', [w - 1.2, .06, 0], 0, { seed: 91 + i, wide: 1.1, high: 2.34 });
+    if (i % 2 === 0) b.hang('awning', [a + wide / 2, 2.95, .14], 0, { seed: 5 + i * 3, wide: wide + .3, reach: 1.7 });
+    b.walls.lamp({ at: [a + wide / 2, 2.3, .9], colour: [1, .74, .46], power: 26, reach: 8, kind: 'room' });
+  });
+}
+/** its roof: a floor to land on, a low kerb, one lamp, and the frames on which paper dries */
+function roof(b: Block, h: House, i: number): void {
+  const s = b.walls, x0 = h.x - h.hx, x1 = h.x + h.hx, z0 = h.z - h.hz, z1 = h.z + h.hz, y = h.top;
+  s.box([x0 - .1, y - .5, z0 - .1], [x1 + .1, y + .012, z1 + .1], mod(DECKS, i), { bevel: .03, skip: 'y' });
+  for (const [p, q] of [[[x0, z0], [x1, z0]], [[x0, z1], [x1, z1]], [[x0, z0], [x0, z1]], [[x1, z0], [x1, z1]]] as const) s.box([p[0] - .13, y - .2, p[1] - .13], [q[0] + .13, y + .16, q[1] + .13], { scan: 'roof-tiles', tint: mod(TILES, i), wet: .3, grime: .4 }, { bevel: .04, skip: 'y' });
+  // a mast at the corner, and the lamp on it
+  const m: V3 = [x1 - .35, y, z1 - .35]; s.tube([m, [m[0], y + 2.5, m[2]], [m[0] - .5, y + 2.7, m[2]]], .035, DARK, 6); s.box([m[0] - .62, y + 2.3, m[2] - .12], [m[0] - .38, y + 2.62, m[2] + .12], { scan: 'plain', tint: [1, .7, .4], glow: .35 }, { bevel: .05 }); s.lamp({ at: [m[0] - .5, y + 2.1, m[2]], colour: [1, .7, .42], power: 18, reach: 7, kind: 'lamp' });
+  // two frames of cane with sheets of paper on them
+  if (LOFTS.some((l) => l.house === h.id)) return;
+  s.at([x0 + 1.2, y, h.z + (luck(h.id, 3) - .5) * h.hz], 90 + luck(h.id, 4) * 20 - 10, () => {
+    for (const e of [-1.1, 1.1]) for (const g of [-.35, .35]) s.tube([[e, 0, g], [e, 1.75, 0]], .025, CANE, 5); for (const up of [1.72, .95]) s.tube([[-1.3, up, 0], [1.3, up, 0]], .02, CANE, 5);
+    for (let k = 0; k < 4; k++) { const c = -.95 + k * .62, t = mod([[1.7, .32, .2], [1.75, 1.2, .3], [1.6, 1.55, 1.3], [.3, .85, .95]] as const, k + i); s.box([c - .25, 1, -.012], [c + .25, 1.7, .012], { scan: 'plain', tint: [t[0] * .5, t[1] * .5, t[2] * .5], grime: .2 }); }
+  });
+}
+/** a loft for kites on a roof: boards, a door, and a roof with two slopes */
+function loft(s: Shape, { x, z, y, half, high }: (typeof LOFTS)[number], i: number): void {
+  s.at([x, y, z], i % 2 ? 90 : 0, () => {
+    const w = half, tile: Paint = { scan: 'roof-tiles', tint: mod(TILES, i + 1), wet: .3, grime: .4 }; wallWith(s, [-w, 0, w, high], [[-.5, .05, .5, 2]], CANE, .08);
+    s.box([-w, 0, -2 * w], [w, high, -.1], CANE, { skip: 'yZ' }); s.box([-.5, .05, -.35], [.5, 2, -.3], DARK); const e = w + .35, r = high + 1.15;
+    for (const k of [-1, 1]) { const a: V3 = [k * e, high - .12, .35], c: V3 = [k * e, high - .12, -2 * w - .35], d: V3 = [0, r, -2 * w - .35], f: V3 = [0, r, .35]; if (k > 0) s.quad(a, c, d, f, tile); else s.quad(c, a, f, d, tile); const o = (p: V3): V3 => [p[0], p[1] - .07, p[2]]; if (k > 0) s.quad(o(c), o(a), o(f), o(d), DARK); else s.quad(o(a), o(c), o(d), o(f), DARK); }
+    for (const zz of [.02, -2 * w - .02]) { const n = s.point([-w, high, zz], [0, 0, zz > 0 ? 1 : -1], 0, 0, CANE), m = s.point([w, high, zz], [0, 0, zz > 0 ? 1 : -1], 2 * w, 0, CANE), t = s.point([0, r - .1, zz], [0, 0, zz > 0 ? 1 : -1], w, 1, CANE); if (zz > 0) s.tri(n, m, t); else s.tri(m, n, t); }
+    s.tube([[0, r + .03, .4], [0, r + .03, -2 * w - .4]], .09, tile, 7, true); s.lamp({ at: [0, 2.3, .7], colour: [1, .7, .42], power: 16, reach: 6, kind: 'lamp' });
+  });
+}
+/** where the wind comes out of the ground: a red ring laid into the stones, so that one sees how wide it is */
+function ring(s: Shape, { x, z, r }: Gust): void {
+  for (let i = 0, n = 44; i < n; i++) {
+    const a = i / n * Math.PI * 2, c = (i + .82) / n * Math.PI * 2, p = (t: number, q: number): readonly [number, number] => [x + Math.cos(t) * q, z + Math.sin(t) * q], m = p((a + c) / 2, r), lip = middle(m[1]) - HALF; if (m[0] < lip + .1) continue; const y = m[0] < lip + 2 * HALF ? STREET + .035 : GROUND + .045, q = (t: number, w: number): V3 => { const [u, v] = p(t, w); return [u, y, v]; };
+    s.quad(q(c, r - .16), q(c, r + .16), q(a, r + .16), q(a, r - .16), { scan: 'paving-slabs', tint: [1.7, .3, .18], wet: .1, grime: .25 }, { normal: [0, 1, 0] });
+  }
+}
+/** the street on the lip, in strips of two metres; its edge, and posts with a rope: whoever steps over falls into the net */
+function street(s: Shape): void {
+  const stone: Paint = { scan: 'paving-slabs', tint: [1.35, 1.25, 1.08], wet: .3, grime: .45 }, y = STREET + .015;
+  for (let z = -179.5; z < -97.5; z += 2) {
+    const a = middle(z), c = middle(z + 2); s.quad([a - HALF, y, z + 2 > -97.5 ? -97.5 : z + 2], [c + HALF, y, z + 2], [a + HALF, y, z], [a - HALF, y, z], stone, { normal: [0, 1, 0], uv: [[c - HALF, z + 2], [c + HALF, z + 2], [a + HALF, z], [a - HALF, z]] });
+    s.quad([a - HALF, y - .8, z], [c - HALF, y - .8, z + 2], [c - HALF, y, z + 2], [a - HALF, y, z], { scan: 'concrete-stained', tint: [1.2, 1.1, 1], wet: .4, grime: .7 }); s.box([Math.min(a, c) - HALF - .04, y - .02, z], [Math.max(a, c) - HALF + .2, y + .09, z + 2.01], RED, { bevel: .02 });
+    if (GUSTS.some((g) => g.x < 170 && Math.abs(g.z - z) < g.r - .4)) continue;
+    const x = a - HALF + .1; s.tube([[x, y, z], [x, y + 1.05, z]], .05, RED, 7, true); if (!GUSTS.some((g) => g.x < 170 && Math.abs(g.z - z - 2) < g.r - .4)) for (const up of [.55, .98]) slack(s, [x, y + up, z], [c - HALF + .1, y + up, z + 2], .07, .02, ROPE, 5);
+  }
+}
+/** the lanes and the yard behind the houses */
+function yard(s: Shape): void { for (let z = -170; z < -98; z += 4) for (let x = 174; x < 205; x += 4) if (!HOUSES.some((h) => x > h.x - h.hx && x + 4 < h.x + h.hx && z > h.z - h.hz && z + 4 < h.z + h.hz)) s.box([Math.max(x, middle(z) + HALF - 1), GROUND - .1, z], [Math.min(x + 4, 205), GROUND + .02, z + 4], { scan: 'paving-blocks', tint: [1.2, 1.12, .98], wet: .3, grime: .55 }, { skip: 'yxXzZ' }); }
+/** The net: ropes the thickness of a thumb on bamboo arms that stand out of the cliff */
+function net(s: Shape): void {
+  for (const { x0, x1, z0, z1 } of NETS) {
+    for (let z = z0; z <= z1; z += .62) slack(s, [x0, NET, z], [x1, NET, z], .05, .016, ROPE, 3); for (let x = x0; x <= x1; x += .62) for (let z = z0; z < z1; z += 5) slack(s, [x, NET, z], [x, NET, Math.min(z1, z + 5)], .04, .016, ROPE, 3);
+    for (let z = z0 + 1; z < z1; z += 5) s.tube([[x1 + 1, NET - 2.6, z], [x0 + .1, NET - .1, z]], .08, CANE, 6, true); for (const x of [x0 + .05, x1 - .05]) s.tube([[x, NET, z0], [x, NET, z1]], .06, CANE, 6);
+  }
+}
+export const shapes: Shapes = () => {
+  const b = new Block({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
+  HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i));
+  for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
+  street(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out);
+  // the fence to the gardens: cane, as high as two men
+  for (let z = -170; z <= -98; z += .34) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) out.tube([[204.98, GROUND + y, -170], [204.98, GROUND + y, -98]], .05, DARK, 5);
+  const all = [b.walls, roofs.walls, ground, out];
+  return { look: { shapes: { 'kite-houses': b.walls, 'kite-roofs': roofs.walls, 'kite-net': out }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet: ground }, prints: [], lamps: all.flatMap((s) => [...s.lamps]), solids: HOUSES.map((h) => ({ x: h.x, y: (GROUND + h.top) / 2, z: h.z, hx: h.hx, hy: (h.top - GROUND) / 2, hz: h.hz })), ground: { solids: solidsOf() } };
+};

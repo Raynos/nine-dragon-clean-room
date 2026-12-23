@@ -1,0 +1,33 @@
+// D18, Kite Roofs, levels 16 to 18: Siu's kite crews, on the lip of the east cliff.
+//
+//   shape      a saw of low roofs at three heights behind a street on the cliff's lip, the wind engine at one end, a red bridge over it all
+//   moves      through the air. The wind comes up over the cliff and out of the lanes, and an umbrella goes UP in it
+//   light      open sky, sun on tile and paper; after dark one lamp to a roof
+//   landmark   engine 4 on the engine house, and the kites, one over every rising wind
+//   trade      kites, string and paste
+//   runs it    Siu, twenty
+//   only here  one crosses the whole place without touching the ground
+//   sounds     paper, string humming, the engine's blades
+//   not here   neon, crowds, traffic
+//   next to    The Four Towers, Cloud Gardens (from x 205 on), and the kite ridge north of the engine house, which is its second piece
+import type { Card } from '../../zone/city/district';
+import { ENGINE, STREET, middle, on } from './where';
+
+const street = (z: number, turn: number, off = 0) => on(middle(z) + off, STREET, z, turn), SOUTH = 0, EAST = 90, NORTH = 180, WEST = 270;
+export const card: Card = {
+  id: 'kite-roofs', number: 18, name: 'Kite Roofs',
+  box: { min: { x: 161, y: 388, z: -180 }, max: { x: 205.5, y: 446, z: -97.5 } },
+  walk: [{ min: { x: 161, y: 389.5, z: -179.4 }, max: { x: 205, y: 446, z: -98 } }],
+  ways: [
+    // the street goes on along the lip at both ends; the stair to the red bridge; and the lanes between the houses into the gardens
+    { ...street(-178.6, NORTH), wide: 8, high: 4, over: 8, to: 'kite-ridge' }, { ...street(-98.6, SOUTH), wide: 9, high: 4, over: 8, to: 'four-towers' },
+    { ...on(171.4, STREET, -134.9, SOUTH), wide: 3.2, high: 3.4, to: 'cloud-gardens' }, { ...on(205.2, STREET, -134, EAST), wide: 72, high: 4, over: 5, to: 'cloud-gardens' },
+  ],
+  // the fourteen houses with their plain roofs, the street's slabs, and what is painted on both
+  covers: [{ min: { x: 174.6, y: 391, z: -170.2 }, max: { x: 205, y: 416.5, z: -98.2 } }, { min: { x: 163, y: 394.2, z: -180 }, max: { x: 186, y: 397.4, z: -96.8 } }],
+  stops: { stop: 'Kite Roofs' },
+  spots: {
+    rise: street(-150, NORTH, .6), stop: street(-163.6, SOUTH, 2.1), lip: street(-157, WEST, -1.6), court: on(188, 395, -147, EAST), lane: on(184, 395, -110.2, EAST), top: on(ENGINE.x, ENGINE.top, ENGINE.z + 3.4, SOUTH),
+    shop: street(-141.5, EAST, 3), end: street(-104, NORTH), yard: on(188.4, 395, -128.4, SOUTH),
+  },
+};
