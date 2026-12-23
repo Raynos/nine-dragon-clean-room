@@ -6,6 +6,7 @@ import type { Vec } from '../core/hook';
 import type { Fight } from '../combat/fight';
 import { cuts } from '../combat/hurt';
 import { Bits } from './effects';
+import { Fire } from './fire';
 import { Flying } from './flying';
 
 /** the light of steel on steel: so many pictures long, falling off by `FAR` metres (candela at its first picture) */
@@ -15,11 +16,11 @@ export class Contact {
   readonly group = new THREE.Group();
   readonly bits = new Bits();
   /** the lamp of the flash, for a place that wants it in its scene before anybody fights there: one lamp more, and three.js writes every shader of the scene again */ static lamp(): THREE.PointLight { return new THREE.PointLight(0xffd9a0, 0, FAR, 2); }
-  private pictures = 0; private readonly flying: Flying;
+  private pictures = 0; private readonly flying: Flying; private readonly fire: Fire;
   /** `light`: Contact.lamp(), which stands in the scene already */
   constructor(fight: Fight, private readonly light: THREE.PointLight = Contact.lamp()) {
     // (always in the scene and dark: a light that comes and goes would have every material made anew)
-    this.flying = new Flying(fight, (at, k) => { this.flash(at, k); }); this.group.add(this.bits.mesh, this.flying.group); if (!light.parent) this.group.add(light);
+    this.flying = new Flying(fight, (at, k) => { this.flash(at, k); }); this.fire = new Fire(fight, (at, k) => { this.flash(at, k); }); this.group.add(this.bits.mesh, this.flying.group, this.fire.group); if (!light.parent) this.group.add(light);
     const { bits } = this, hero = fight.hero;
     fight.on((e) => {
       const me = hero.pos;
@@ -53,10 +54,12 @@ export class Contact {
       }
     });
   }
+  /** once, when it stands in the scene: `dark` is the page's picture (look/dark.ts), `more` whatever else of a fight one sees through */
+  clears(dark: { clear(m: THREE.Material): void } | null | undefined, ...more: THREE.Mesh[]): void { if (dark) for (const o of [this.group, ...more]) o.traverse((x) => { const m = (x as THREE.Mesh).material as THREE.Material | undefined; if (m?.transparent) dark.clear(m); }); }
   private flash(at: Vec, k: number): void { this.light.position.set(at.x, at.y, at.z); this.light.intensity = BRIGHT * k; this.pictures = PICTURES; }
   /** `dt` seconds of the game: the air is not held when the two of them are */
   update(dt: number): void {
     if (this.pictures > 0) { if (this.pictures < PICTURES) this.light.intensity *= 0.55; this.pictures--; } else this.light.intensity = 0;
-    this.bits.update(dt); this.flying.update(dt);
+    this.bits.update(dt); this.flying.update(dt); this.fire.update(dt);
   }
 }

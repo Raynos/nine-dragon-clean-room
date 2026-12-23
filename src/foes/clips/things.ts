@@ -42,7 +42,7 @@ const LIVE = new THREE.MeshStandardNodeMaterial({ color: 0x9d90ff, emissive: 0x7
 const WOOD = new THREE.MeshStandardNodeMaterial({ color: 0x6b4a2c, roughness: 0.75 }), RED = new THREE.MeshStandardNodeMaterial({ color: 0xc23a22, roughness: 0.5 });
 
 /** `follow` once his bones are placed, `u` how far he is in his clip (0 without one): it places what hangs on no hand (the shield, in front of his left forearm), and takes out of his hand what he has thrown */
-export interface Thing { follow: ((u: number) => void) | null; /** what his mind shows (mind.ts), drawn once his bones are placed: the hook man's red rag, the winchman's two lines */ shows?: (look: Shown | undefined, dt?: number) => void }
+export interface Thing { follow: ((u: number) => void) | null; /** m up from his right fist to the end of what is in it, where fire or light comes out of it (yard/fire.ts) */ end?: number; /** what his mind shows (mind.ts), drawn once his bones are placed: the hook man's red rag, the winchman's two lines */ shows?: (look: Shown | undefined, dt?: number) => void }
 /** a hand hook's grip along the fist (its x on the socket's y), its iron the way the fingers point (+z) */
 const OUT = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0)));
 /** the next tin is off his belt */
@@ -76,6 +76,7 @@ export function thingOf(kind: string, body: Hero, look?: string): Thing {
     const hangs = (on: THREE.Object3D): THREE.Mesh => { const h = hook(s * (kind === 'winchman' ? 2 : 1.6)); h.quaternion.copy(OUT); on.add(h); return h; };
     return { follow: null, shows: signal(body, { L: hangs(gripL), ...(kind === 'winchman' && { R: hangs(gripR) }) }) };
   }
+  if (kind === 'torch' || kind === 'marksman') return { follow: null, end: (kind === 'torch' ? 1.1 : 0.95) * s };
   if (kind !== 'shield') return { follow: null };
   return { follow: carriedShield(body, shield(s)) };
 }

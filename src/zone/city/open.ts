@@ -65,7 +65,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   /* (both at once: while the district waits for its files, the ground by him is made, without what that district covers: else those cells would be made twice) */ const own = dress.first(from); if (own) ground.hides(own, true); const near = ground.round(from); near.catch(() => undefined); await dress.round(from); took('dress');
   let drawn = 0; const ahead = aheadOf(screen, scene, camera, () => day.dark?.scenePass, () => drawn);
   const view: Scenery = {
-    flash, scene, light, ready: true, makes: ahead.makes, anew: () => { day.set(day.now); },
+    flash, scene, light, dark: day.dark, ready: true, makes: ahead.makes, anew: () => { day.set(day.now); },
     draw(dt) { dress.draw(camera.position, dt); shower.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); drawn++; screen.pictures++; },
     stop() { forgetsScene(renderer, scene); shower.dispose(); dress.dispose(); /* (what is being made just now is made for its picture) */ ahead.shop.shuts(() => { day.dispose(); }); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
   };

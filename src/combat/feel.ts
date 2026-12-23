@@ -45,6 +45,8 @@ export function feel(fight: Fight, cam: SpringCamera): void {
       case 'clang': cam.shake(0.26); break;
       case 'broken': cam.shake(0.3); cam.punch(-2); if (e.foe.rank !== 'common') fight.slow(...RULES.slow.broken); break;
       case 'finish': cam.shake(0.75); cam.punch(-6); fight.slow(...RULES.slow.finish); break;
+      // (a tin or his own firework: as near as it was)
+      case 'blast': { const { x, y, z } = fight.hero.pos, d = Math.hypot(e.at.x - x, e.at.y - y, e.at.z - z); cam.shake(0.75 * Math.max(0, 1 - d / (e.radius * 5))); break; }
       case 'drop_strike': cam.shake(0.6); cam.punch(-4); break;
       case 'fire': {
         const recoil = e.weapon === 'rail-rifle' ? 1.65 : e.weapon === 'firework' ? 1.2 : 1;

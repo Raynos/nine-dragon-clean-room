@@ -25,6 +25,7 @@ import { create, type CreateOptions, type Hero } from '../hero/hero';
 import type { Tier } from '../hero/params';
 import type { FallWay, HeroActionName, HeroState } from '../hero/state';
 import { M } from '../metrics';
+import { TIPS } from './fire';
 import type { Parts } from './parts';
 
 /** which blow of the one clip format each of the sword's moves is (hero/anim/blows.ts) */
@@ -95,7 +96,7 @@ const SWING = 0.1;
 /** a foe's clip while his blow is on its way: `gone` of it (0 to 1), `left` seconds to go */
 const coming = (gone: number, left: number, all: number): number => (left < SWING ? 1.08 - 0.08 * (left / SWING) : Math.min(1, (gone * all) / Math.max(0.05, all - SWING)));
 
-Object.assign(MORE, FOE_BLOWS);
+Object.assign(MORE, FOE_BLOWS); const _end = new Vector3();
 
 /** the last of his time on the floor (FOES.down) in which he is seen to get up (s) */
 const GETS_UP = 0.95;
@@ -221,6 +222,8 @@ export class FoeBody {
     emptyHands(this.body, true); this.body.update(dt, st);
     if (this.thing?.follow) { this.body.group.updateMatrixWorld(true); this.thing.follow(st.clip?.u ?? 0); }
     // (what his mind shows and his hands hold: the hook man's red rag, up before he throws)
+    // (where his lance or his long gun ends: the flame and the red line begin there)
+    if (this.thing?.end) { const { gripR } = this.body.sockets, at = TIPS.get(f) ?? { x: 0, y: 0, z: 0 }; gripR.updateWorldMatrix(true, false); _end.set(0, this.thing.end, 0).applyMatrix4(gripR.matrixWorld); at.x = _end.x; at.y = _end.y; at.z = _end.z; TIPS.set(f, at); }
     if (this.thing?.shows) { this.body.group.updateMatrixWorld(true); this.thing.shows(f.mind?.look, dt); }
   }
 }
