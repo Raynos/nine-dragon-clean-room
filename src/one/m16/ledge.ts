@@ -83,7 +83,7 @@ export class Keeper implements Mind {
   slips(): boolean { return false; }
 }
 const NONE: Attack = { id: 'none', name: '', strike: 'arc', from: [0, 1], wind: 1, recover: 1, cd: 99, mul: 0, reach: 1, arc: 1, lock: 0.1 } as Attack;
-export function keeperIn(game: Pick<Game, 'fight'>, on: (e: 'turns' | 'locks' | 'drives') => void): { foe: Foe; her: Keeper } { let her!: Keeper; const own = { id: 'zhen-door', family: 'gang', name: 'Zhen', zh: '', levels: [1, 20], outline: '', asks: '', hp: 99, speed: 3, keep: 2, poise: 1e6, radius: 0.34, height: 1.68, elite: true, attacks: [NONE], mind: (f: Foe, b: Grip) => (her = new Keeper(f, b, on)) } as unknown as OwnKind, foe = game.fight.spawn('cleaver_boy', game.fight.fighter.level, { ...LEDGE.at }, { own, facing: 0, committed: true }); foe.wake(); return { foe, her }; }
+export function keeperIn(game: Pick<Game, 'fight'>, on: (e: 'turns' | 'locks' | 'drives') => void): { foe: Foe; her: Keeper } { let her!: Keeper; const own = { id: 'zhen-door', family: 'gang', name: 'Zhen', zh: '', levels: [1, 20], outline: '', asks: '', /* (nothing hurts her, and the screen shows no number: `endless`, src/mmo/hud/target.ts) */ hp: 1e5, speed: 3, keep: 2, poise: 1e6, radius: 0.34, height: 1.68, elite: true, attacks: [NONE], mind: (f: Foe, b: Grip) => (her = new Keeper(f, b, on)) } as unknown as OwnKind, foe = game.fight.spawn('cleaver_boy', game.fight.fighter.level, { ...LEDGE.at }, { own, facing: 0, committed: true }); foe.wake(); return { foe, her }; }
 
 /** He goes for the door, and she has to stop him. It can't be lost */
 export const clash: Beat = ({ game, fresh, tries }) => {

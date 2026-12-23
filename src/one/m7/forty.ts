@@ -1,14 +1,16 @@
 // Mission 7, "Find out who they are": he drops through the hatch into the changing room. Forty people are taking off their hats. He reads the lifts' log, the old man
 // speaks to him, he says what he tells them, and boots come up the stair: the woman in green stands in the doorway, and it buys him ten seconds to the hoist.
+import * as THREE from 'three/webgpu';
 import type { Beat } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { hash2 } from '../../core/rng';
-import { beard, GAO_OPEN, WOMAN_IN_GREEN } from '../../hero/lift';
+import { GAO_OPEN, WOMAN_IN_GREEN } from '../../hero/lift';
 import { Cast } from '../m4/cast';
 import { HO } from '../m4/folk';
 import { painted } from '../m6/furnish';
+import { falseBeard } from '../../faces/false-beard';
 import type { Goes } from '../plain';
-import { headed } from '../standing';
+import { headed, type Standing } from '../standing';
 import { People, type Spot } from './people';
 import { hook, ROOM } from './room';
 import { chat } from './talk';
@@ -26,12 +28,19 @@ export const AT: readonly Spot[] = Array.from({ length: 38 }, (_, i) => {
   const k = i - 33; return { at: ([[-4.45, -2.6], [-4, -2.2], [-3.45, -2.65], [-3.35, -1.75], [-2.75, -2.72]] as const)[k]!, facing: Math.PI / 2 + r(5), busy: k % 2 === 0 };
 });
 
+/** The beard he wore in the lift, now in his right hand: he has it by the middle of its band, and it hangs straight down however he moves that hand, its front to whoever he talks to */
+const inHand = new WeakMap<Standing, () => void>(), BAND = new THREE.Vector3(0, -0.047, 0.03), _q = new THREE.Quaternion(), _t = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0);
+function pinched(gao: Standing): () => void {
+  const hangs = new THREE.Group(), hair = falseBeard(11), fist = gao.body.sockets.gripR; hair.position.copy(BAND).negate(); hangs.add(hair); hangs.scale.setScalar(0.92 * gao.body.body.s); fist.add(hangs);
+  return () => { hangs.quaternion.copy(fist.getWorldQuaternion(_q).invert()).multiply(_t.setFromAxisAngle(UP, gao.facing)); };
+}
+
 export const forty: Beat = ({ game, fresh }) => {
   const { marks, hero } = game, all = People.of(game, AT), c = Cast.in(game), { log } = ROOM, exit = marks.hoist.at; if (fresh) game.put('start');
   const gao = c.has('gao') ?? c.put('gao', GAO_OPEN, { ...marks.gao.at, facing: marks.gao.facing }), green = c.has('green') ?? c.put('green', WOMAN_IN_GREEN, { ...GREEN }); gao.bears = 'loose'; green.bears = 'before';
   // (the two who come up the stair; till then they are there and not seen, so that nothing of them is made while he looks)
   const guards = [0, 1].map((i) => { const g = c.put(`stair-${i}`, { ...HO, seed: 4021 + 7 * i }, { x: -ROOM.x - 0.9 - i * 0.7, y: -9, z: ROOM.stair.z, facing: Math.PI / 2 }); g.looks = () => (told ? hero.pos : null); return g; });
-  if (painted() && !gao.body.sockets.gripR.getObjectByName('beard')) { gao.body.sockets.gripR.add(beard(gao.body, false)); void headed(gao.body, 'gao'); void headed(green.body, 'green-woman'); }
+  if (painted() && !inHand.has(gao)) { inHand.set(gao, pinched(gao)); void headed(gao.body, 'gao'); void headed(green.body, 'green-woman'); }
   const talk = chat(game, 'forty', { who: { gao, 'woman-in-green': green }, line: (l) => { if (l === 'opened') all.still = true; } }), near = (p: Vec, d: number): boolean => Math.hypot(hero.pos.x - p.x, hero.pos.z - p.z) < d && hero.pos.y < 0.6;
   let read = false, on = false, told = false, t = 0; const LOG = { x: log.x, y: log.y, z: log.z + 0.3 };
   gao.looks = green.looks = () => (read ? hero.pos : null);
@@ -51,7 +60,7 @@ export const forty: Beat = ({ game, fresh }) => {
       if (t >= HOLDS.door && t - dt < HOLDS.door) { green.goes(-ROOM.x + 0.75, ROOM.stair.z - 1.35, 1.1, 1.1); green.bears = 'before'; guards[0]!.goes(-ROOM.x + 0.75, ROOM.stair.z - 0.35, Math.PI / 2, 1.3); guards[1]!.goes(-ROOM.x + 0.55, ROOM.stair.z + 0.45, Math.PI / 2, 1.3); }
       return near(exit, 0.9) ? 'done' : 'on';
     },
-    draw(dt, k) { if (on) talk.draw?.(dt, k); },
+    draw(dt, k) { if (on) talk.draw?.(dt, k); inHand.get(gao)?.(); },
     skip() { if (!read) reads(); else if (!told) { if (on) talk.skip?.(); else { game.put('talk'); on = true; } } else game.put('hoist'); },
     stop() { talk.stop(); },
   };

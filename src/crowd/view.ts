@@ -44,7 +44,7 @@ const SOLES = ['footL', 'footR'] as const;
 const HANDS = new Set<Thing>(['bowl', 'sticks', 'phone', 'crate', 'pan', 'ladle']);
 
 /** somebody of the street; and, when somebody has placed them there, what they do, hold and wear */
-export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string; /** one of many: farther off than MANY they are a figure, even if a body is free */ many?: boolean }
+export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string; /** so many times as tall as they would be: 1 if it is left out */ tall?: number; /** one of many: farther off than MANY they are a figure, even if a body is free */ many?: boolean }
 /** Bodies past six metres have the light shader (lite.ts): five judges saw no loss (22 December). Off only to measure what it saves; set it before anybody is made */
 export const LITE = { on: true };
 export interface ViewOptions {
@@ -153,7 +153,7 @@ export class CrowdView {
     let bodies = 0, fine = 0, figures = 0;
     for (const x of all) {
       const { a } = x, s = this.place(x, dt), b = got.get(x.key), kit = this.figures.get(x.look), pace = Math.hypot(a.vel.x, a.vel.z);
-      const does = clipOf({ pace, job: a.job, nod: a.act?.name === 'nod' }), clip = !a.holds?.includes('umbrella') ? does : does === 'walk' ? 'shade' : does === 'idle' || does === 'nod' ? 'shaded' : does, tall = 0.97 + 0.06 * hash2(x.seed, 5), run = pace > 0.25;
+      const does = clipOf({ pace, job: a.job, nod: a.act?.name === 'nod' }), clip = !a.holds?.includes('umbrella') ? does : does === 'walk' ? 'shade' : does === 'idle' || does === 'nod' ? 'shaded' : does, tall = (a.tall ?? 1) * (0.97 + 0.06 * hash2(x.seed, 5)), run = pace > 0.25;
       s.round += run ? (pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
       if (shade && a.job !== 'sit') shade.add(x.key, s.x, s.y, s.z, (kit?.tall ?? 1.7) * tall, x.far);
       if (b) {
@@ -236,7 +236,7 @@ export class CrowdView {
   private move(b: Body, s: Shown, a: Live, dt: number, far: number, inSight: boolean, ground: GroundProbe | null): void {
     const { st } = b, pace = Math.hypot(a.vel.x, a.vel.z), walks = pace > 0.2 && !b.fresh, every = !inSight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
     b.due += dt;
-    b.put(s.x, s.y, s.z, s.facing);
+    b.put(s.x, s.y, s.z, s.facing); b.group.scale.setScalar(a.tall ?? 1);
     if (!b.fresh && (this.frame + b.row) % every) return;
     st.pos.x = s.x; st.pos.y = s.y; st.pos.z = s.z; st.facing = s.facing;
     st.vel.x = walks ? s.vx : 0; st.vel.z = walks ? s.vz : 0;

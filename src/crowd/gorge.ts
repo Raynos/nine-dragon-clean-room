@@ -89,7 +89,7 @@ const NEAR = 9, FAR = -112, LONG = NEAR - FAR;
 
 export class Standing implements Live {
   readonly who: Live['who']; readonly pos: Vec; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing: number; doing: Live['doing'] = 'stand'; look: Vec | null; far = 0; readonly idle = true; act: Live['act'] = null; job: Job | null; readonly seat?: number;
-  pose: Pose | null; holds: readonly Thing[]; own: RGB; body?: string; wears?: Live['wears'];
+  pose: Pose | null; holds: readonly Thing[]; own: RGB; body?: string; wears?: Live['wears']; tall?: number;
   constructor(p: Place, seed: number, /** the walls are so much nearer */ nearer: number) {
     const by = (x: number): number => (Math.abs(x) < 2 ? x : x - Math.sign(x) * nearer);
     this.who = { id: `gorge/${p.body ?? seed}`, role: 'watcher', kind: p.kind, voice: p.who, seed, pace: 0, stops: [], walks: [] };

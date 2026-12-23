@@ -3,6 +3,7 @@
 //
 // There is a way in under it (6.75 to 8.75 both ways), with two slabs over it (slabs.ts). It goes down for four metres and is dark there: what lies behind
 // that is a place of its own (inside.ts). The hill's ground is triangles: `ground()` puts them into the game's world, once, before anybody stands on it.
+import { farRoofs } from './far-lamp';
 import { drawSquare, LAID, POST } from './waiting';
 import { Group, Quaternion } from 'three/webgpu';
 import type { BuildPlace, Game, Mark, PlaceParts } from '../../../pages/one/types';
@@ -96,7 +97,7 @@ const hill = (night: boolean): BuildPlace => async () => {
   const stairs = Array.from({ length: 13 * 14 }, (_, n): Solid | null => { const x = -13 + 2 * (n % 13), z = 16 - 2 * Math.floor(n / 13), h = Math.min(...[0, 1, 2].flatMap((a) => [0, 1, 2].map((b) => heapTop(x + a, z - b) ?? 0))) - 0.4; return h < 0.3 || (x + 2 > IN.x - 1.2 && x < IN.x + 1.2 && z > IN.end - 0.5 && z - 2 < IN.z0 + 0.5) ? null : block(x, x + 2, -1, h, z - 2, z); }).filter((b) => b !== null);
   const mid = (z0 + z1) / 2;
   return {
-    look: { shapes: { gap: s, city }, movers: [...slabs.movers(), ...(night ? frameUp(s) : [])] }, things: [...await laid(SAVED), ...await laid(LAID), ...await things(), round], ground: { solids: [...all.map(([b]) => b), POST, ...(night ? STANDS : []), ledge, ...up.map((b) => slanted(b)), ...into.map((b, i) => slanted(b, i < 1 ? 'floor' : 'wall'))] }, solids: lights([...all.map(([b]) => b), ...stairs]), lamps: s.lamps, lights: { clock, open: 5, bearing: SUN },
+    look: { shapes: { gap: s, city }, movers: [...slabs.movers(), ...(night ? frameUp(s) : [])] }, things: [...await laid(SAVED), ...await laid(LAID), ...await things(), round, ...(night && painted() ? [farRoofs()] : [])], ground: { solids: [...all.map(([b]) => b), POST, ...(night ? STANDS : []), ledge, ...up.map((b) => slanted(b)), ...into.map((b, i) => slanted(b, i < 1 ? 'floor' : 'wall'))] }, solids: lights([...all.map(([b]) => b), ...stairs]), lamps: s.lamps, lights: { clock, open: 5, bearing: SUN },
     marks: {
       start: mark(-4.6, 0, 14.6 + WALL, Math.PI - 0.5), fong: mark(2.1, y, mid - 0.1, 0.35), yun: mark(3.3, y, mid - 0.35, 0.1), talk: mark(2.9, y, z1 - 0.35, Math.PI), mouth: mark(IN.x, heapTop(IN.x, 10) ?? 4.7, 10, Math.PI),
       slab: mark(6.05, heapTop(6.05, 8.2) ?? 6.1, 8.2, Math.PI / 2), foot: mark(5, 0, 17.6, Math.PI), top: mark(0, heapTop(0, -2) ?? 9.6, -2, 0), screen: mark(-13, 0, 24, Math.PI / 2), line: mark(-2, 0, 21, 0), out: mark(IN.x - 1.8, heapTop(5.9, 10.2) ?? 4.6, 10.2, 0), 'kang-door': mark(0, 0, 23.6, Math.PI), evening: mark(2.6, 0, 25.4, Math.PI + 0.55), table: mark(0, 0, 20.6, Math.PI), fei: mark(-5.5, 0, 24, 0.9),

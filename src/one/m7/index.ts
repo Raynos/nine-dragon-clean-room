@@ -20,11 +20,13 @@ import { wait } from './waiting';
 
 /** Mrs Fong reads her book, Yun doesn't believe it, and somebody knocks (7.1) */
 const book: Beat = ({ game }) => {
-  slabs.put(false); slabs.lay(game); const c = there(game), talk = chat(game, 'book', { who: { fong: c.has('fong')!, yun: c.has('yun')! } }), { at } = game.marks.talk; let near = false;
+  slabs.put(false); slabs.lay(game); const c = there(game), talk = chat(game, 'book', { who: { fong: c.has('fong')!, yun: c.has('yun')! } }), { at } = game.marks.talk; let near = false, steps = false;
   // (he walks up to them himself: the talk begins when he is there)
   const playing: Goes & { readonly todo: { text: string } | null } = {
     get todo() { return near ? null : { text: 'Go up to Yun' }; },
-    get hands() { return near ? 'none' as const : 'walk' as const; }, to: at, get lens() { return near ? talk.lens : undefined; }, draw: (dt, k) => talk.draw?.(dt, k), stop: () => talk.stop(),
+    get hands() { return near ? 'none' as const : 'walk' as const; },
+    // (they stand on a ledge of the hill: straight at them he would end under its edge, so the mark leads to the foot of the steps first)
+    get to() { const p = game.hero.pos, { at: foot } = game.marks.foot; if (Math.hypot(p.x - foot.x, p.z - foot.z) < 1.1 || p.y > 1) steps = true; else if (p.y < 0.3 && Math.hypot(p.x - foot.x, p.z - foot.z) > 3) steps = false; return steps ? at : foot; }, get lens() { return near ? talk.lens : undefined; }, draw: (dt, k) => talk.draw?.(dt, k), stop: () => talk.stop(),
     skip() { if (near) talk.skip?.(); else { near = true; game.put('talk'); } },
     tick(dt) { const p = game.hero.pos; if (near) return talk.tick(dt); near = Math.hypot(p.x - at.x, p.z - at.z) < 1.1 && Math.abs(p.y - at.y) < 1; return 'on'; },
   };
