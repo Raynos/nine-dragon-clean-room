@@ -2,6 +2,7 @@
 // city's file before it is built, in the game (open.ts) and where the enemies' floors are felt (bake.ts), so that both know the same city.
 import type { Packed } from '../../page/city-file';
 import { drawnOf } from '../../page/drawn';
+import type { Room } from '../../page/rock';
 import type { CityWater } from '../../page/water';
 import { CARDS, inside, spread, type Box, type Card } from './district';
 
@@ -61,8 +62,9 @@ export function bodiless({ rows, bars }: { rows: readonly Row[]; bars: readonly 
 }
 
 export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS): void {
-  const land = city.land as { water?: CityWater[] }, gone = cards.flatMap((k) => k.gone ?? []), plain = [...gone, ...cards.flatMap((k) => k.unpainted ?? [])], bare = bodiless(drawn, cards);
+  const land = city.land as { water?: CityWater[]; rooms?: Room[] }, cut = cards.flatMap((k) => k.rooms ?? []), gone = cards.flatMap((k) => k.gone ?? []), plain = [...gone, ...cards.flatMap((k) => k.unpainted ?? [])], bare = bodiless(drawn, cards);
   land.water = land.water?.filter(({ c }) => !cards.some((k) => k.covers?.some((b) => inside(point(...c), b))));
+  if (cut.length) land.rooms = [...(land.rooms ?? []), ...cut];
   if (gone.length) city.pieces = city.pieces.filter(({ c, size }) => { const r = Math.hypot(size[0], size[2]) / 2; return !gone.some((b) => inside({ x: c[0], y: c[1], z: c[2], hx: r, hy: size[1] / 2, hz: r }, b)); });
   const off = (x: number, y: number, z: number): boolean => plain.some((b) => inside(point(x, y, z), b));
   drawn.rows = drawn.rows.filter(([x, y, z], i) => !bare.rows.has(i) && !off(x!, y!, z!)); drawn.bars = drawn.bars.filter(([x, y, z, u, v, w], i) => !bare.bars.has(i) && !off((x! + u!) / 2, (y! + v!) / 2, (z! + w!) / 2));

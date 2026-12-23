@@ -11,6 +11,7 @@ import type { Extra, Game, Mark, PlaceParts } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Extra as ScanExtra } from '../../look/scans/material';
 import type { Veil } from '../../core/physics';
+import type { Room } from '../../page/rock';
 import type { Ground } from '../grounds';
 
 export interface Box { min: Vec; max: Vec }
@@ -34,6 +35,8 @@ export interface Card {
   /** now and then its power fails for a minute (open/happens.ts) */ fails?: true;
   /** city pieces that lie wholly inside one of these are not there at all, neither seen nor solid. After a change here the enemies' floors
    *  are felt anew (tools/zone/ways.mjs) */ gone?: readonly Box[];
+  /** Rooms it has cut into the city's rock, in city metres. The land, the enemies' floors and the hooks are files: after a change here they are made
+   *  anew, and until then the rock is as solid as it was */ rooms?: readonly Room[];
   /** What is painted on the city (stalls, signs, crates) with its middle in one of these is not there at all, neither seen nor solid. Under
    *  `covers` it is not seen but still in his way */ unpainted?: readonly Box[];
   /** Where the lens may be without seeing anything of it, such as the deck over a hall: there it is in, but not drawn, and its people rest. Boxes that
