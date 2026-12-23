@@ -58,6 +58,7 @@ export interface Hands { carry(lamp: number, x: number, y: number, z: number): v
 export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | 'lamps'> {
   /** `lens`: what only the lens keeps out of, or it stands inside awnings and roofs. streetLook puts it there; a street drawn otherwise asks overWay (src/look/street/over-way.ts) */ look?: PlaceParts['look'] & { lens?: readonly Veil[]; /** its `wet` ground stays damp under any roof and in any weather (Extra, src/look/scans/material.ts) */ damp?: ScanExtra['damp'] };
   /** where its zero lies in the city; left out: 0, 0, 0 */ at?: Vec;
+  /** Where people have a candle at hand, on what it stands on; only for a district whose power `fails` (look/things/candles.ts) */ candles?: readonly (readonly [number, number, number])[];
   /** solid things of its own, such as stalls; `softs`: nets that take any fall, awnings that break one (src/move/catches.ts) */ ground?: Pick<PlaceParts['ground'], 'solids'> & { softs?: readonly Soft[] };
   /** Something of it shall look another way (`game.show`): false if it has nothing of that name */ shows?(name: string, how: string): boolean;
   /** once a picture, while he is near */ draw?(dt: number, eye: THREE.Vector3): void;

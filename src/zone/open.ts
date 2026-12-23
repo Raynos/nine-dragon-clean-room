@@ -47,6 +47,7 @@ export interface Zone extends Base {
   /** here is what he has to do next in something he has begun (a step of a side story). Null: nothing */ middle(at: Vec | null): void;
   /** nobody fights him and nothing is played */ readonly calm: boolean;
   /** he is in the middle of a side story: something is to be done next */ readonly busy: boolean;
+  /** m to the nearest of what he has to do next in a side story; Infinity: he is in none */ readonly step: number;
   near(at: Vec, r: number): boolean;
   /** places by the names the quests' goals use ({ do: 'go', at: 'red-door-steps' }): he is there when he is near */ knows(places: Readonly<Record<string, Vec>>): void;
 }
@@ -91,7 +92,7 @@ export class Open {
       plays: (p: Playing, then?: (how: 'done' | 'lost') => void) => { if (this.now || one.out) return false; this.now = { p, then }; return true; }, near: (at: Vec, r: number) => this.far(at) <= r,
       knows: (places: Readonly<Record<string, Vec>>) => { for (const [n, p] of Object.entries(places)) this.known.set(n, p); },
     };
-    return Object.defineProperties(Object.assign(Object.create(base) as Base, own), { calm: { get: () => this.calm }, busy: { get: () => this.all.some((x) => x.middle) } }) as Zone;
+    return Object.defineProperties(Object.assign(Object.create(base) as Base, own), { calm: { get: () => this.calm }, busy: { get: () => this.all.some((x) => x.middle) }, step: { get: () => Math.min(Infinity, ...this.all.flatMap((x) => (x.middle ? [this.far(x.middle)] : []))) } }) as Zone;
   }
   /** it broke: out with it, and nobody else notices */
   private puts(one: One, e: unknown): void { if (one.out) return; one.out = true; one.marks = []; one.tasks = []; one.offers = []; one.middle = null; this.changed = true; console.warn(`the city goes on without ${one.part.id}:`, e); try { one.run.end?.(); } catch { /* (it is out already) */ } }

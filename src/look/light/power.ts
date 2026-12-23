@@ -11,7 +11,9 @@ import { vec3 } from '../tsl';
 type N = any;
 /** a street: its circuit's number, and the space whose lamps hang on it, m */
 export interface Street { circuit: number; lo: readonly [number, number, number]; hi: readonly [number, number, number] }
-export interface District { id: string; streets: readonly Street[] }
+export interface District { id: string; streets: readonly Street[]; /** a circuit the other way round: its candles, out as long as there is power */ candles?: number }
+/** s after the last street has gone: people find their matches */
+export const MATCHES = 1.4;
 /** seconds from the first street to the last */
 export const FALL = 6;
 const CELL = 5.4, SIDE = 96, HALF = (SIDE * CELL) / 2;
@@ -48,17 +50,22 @@ export class Power {
   private lays(s: Street): void { const at = (v: number): number => Math.min(SIDE - 1, Math.max(0, Math.floor((v + HALF) / CELL))); const list: number[] = []; for (let k = at(s.lo[2]); k <= at(s.hi[2]); k++) for (let j = at(s.lo[1]); j <= at(s.hi[1]); j++) for (let i = at(s.lo[0]); i <= at(s.hi[0]); i++) list.push((k * SIDE + j) * SIDE + i); this.cells.set(s.circuit, Uint32Array.from(list)); }
   private readonly come: District[] = [];
   /** a district whose look has come into the city, with full power; and gone again */
-  joins(d: District): void { this.leaves(d.id); this.come.push(d); for (const s of d.streets) { this.now[s.circuit] = 1; this.lays(s); } }
-  leaves(id: string): void { const i = this.come.findIndex((d) => d.id === id); if (i < 0) return; for (const { circuit } of this.come.splice(i, 1)[0]!.streets) { for (let j = this.jobs.length - 1; j >= 0; j--) if (this.jobs[j].circuit === circuit) this.jobs.splice(j, 1); if (this.now[circuit] < 1) { this.now[circuit] = 1; this.write(circuit, 1); this.changed = true; } this.cells.delete(circuit); } }
+  joins(d: District): void { this.leaves(d.id); this.come.push(d); for (const s of d.streets) { this.now[s.circuit] = 1; this.lays(s); } if (d.candles) this.now[d.candles] = 0; }
+  leaves(id: string): void { const i = this.come.findIndex((d) => d.id === id); if (i < 0) return; const { candles, streets } = this.come.splice(i, 1)[0]!; if (candles) { this.off(candles); this.now[candles] = 0; } for (const { circuit } of streets) { this.off(circuit); if (this.now[circuit] < 1) { this.now[circuit] = 1; this.write(circuit, 1); this.changed = true; } this.cells.delete(circuit); } }
   private named(id: string): District | undefined { return this.districts.find((q) => q.id === id) ?? this.come.find((q) => q.id === id); }
   /** Throw a district's switch. Its streets go in a steady order, each district its own. */
   turn(id: string, on: boolean, seconds = FALL): void {
     const d = this.named(id); if (!d) throw new Error(`no district ${id}`);
     const n = d.streets.length, last = Math.max(0, seconds - GO);
-    d.streets.forEach((s, i) => { for (let j = this.jobs.length - 1; j >= 0; j--) if (this.jobs[j].circuit === s.circuit) this.jobs.splice(j, 1); this.jobs.push({ circuit: s.circuit, at: this.time + (n > 1 ? (i / (n - 1)) * last : 0), to: on ? 1 : 0 }); });
+    d.streets.forEach((s, i) => { this.off(s.circuit); this.jobs.push({ circuit: s.circuit, at: this.time + (n > 1 ? (i / (n - 1)) * last : 0), to: on ? 1 : 0 }); });
+    // (they count as part of the cut: the wide light is made anew once, when they burn, and not twice)
+    if (d.candles) { this.off(d.candles); if (!on || this.now[d.candles] > 0) this.jobs.push({ circuit: d.candles, at: this.time + (on ? 0 : seconds + MATCHES), to: on ? 0 : 1 }); }
   }
+  private off(circuit: number): void { for (let j = this.jobs.length - 1; j >= 0; j--) if (this.jobs[j].circuit === circuit) this.jobs.splice(j, 1); }
   /** the mean of a district, 0 to 1 */
   of(id: string): number { const d = this.named(id)!; return d.streets.reduce((n, s) => n + this.now[s.circuit], 0) / d.streets.length; }
+  /** how far a district's candles burn, 0 to 1 */
+  candles(id: string): number { return this.now[this.named(id)?.candles ?? -1] ?? 0; }
   /** how much power there is at a place, 0 to 1 */
   here(p: { x: number; y: number; z: number }): number { const at = (v: number): number => Math.min(SIDE - 1, Math.max(0, Math.floor((v + HALF) / CELL))); return this.data[(at(p.z) * SIDE + at(p.y)) * SIDE + at(p.x)] / 255; }
   /** is any street without its full power? */

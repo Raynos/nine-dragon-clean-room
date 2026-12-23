@@ -52,7 +52,7 @@ export async function streetPrints(prints: readonly StreetPrint[], power: N = fl
     index.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
   });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(t, 2)); g.setAttribute('aLook', new THREE.Float32BufferAttribute(look, 2)); g.setIndex(index);
-  const mat = new THREE.MeshStandardNodeMaterial({ alphaTest: .5 }), picture: N = texture(sheet, uv()), how: N = attribute('aLook', 'vec2'); mat.name = 'StreetPrints'; mat.userData.wears = wears;
+  const mat = new THREE.MeshStandardNodeMaterial({ alphaTest: .5 }), picture: N = texture(sheet, uv()), how: N = attribute('aLook', 'vec2'); mat.name = 'StreetPrints'; mat.userData.wears = wears; mat.userData.hangs = true;
   mat.colorNode = picture.rgb.mul(.72); mat.opacityNode = picture.a; mat.roughnessNode = how.x; mat.metalnessNode = float(0);
   if (lit) mat.emissiveNode = picture.rgb.mul(texture(mask, uv()).r).mul(how.y).mul(power).mul(2.4);
   const m = new THREE.Mesh(g, mat); m.name = 'StreetPrints'; m.receiveShadow = true; m.castShadow = false; m.frustumCulled = false; return m;

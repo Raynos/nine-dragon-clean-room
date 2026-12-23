@@ -78,7 +78,7 @@ export class CityAir {
     // the eye gets used to a dark street once the last sign has gone: walls and edges come up again, blue-grey, and people light lamps
     // (not asked: whether the grids are ready. They are made again and again while lamps go on, and each time he would start from black)
     this.black = !this.adapts || power.here(eye) >= 0.5 ? 0 : power.busy ? this.black : this.black + dt; const used = this.black > 0 ? Math.min(1, this.black / USED) : Math.max(0, this.used - dt);
-    if (used !== this.used) { this.used = used; hours.used(used); (light.lift.value as THREE.Vector2).y = used * 3.2; }
+    if (used !== this.used) { this.used = used; hours.used(used); (light.lift.value as THREE.Vector2).y = used * 1.2; }
     if (this.hands?.tick(this.black, dt, power.now)) light.again();
     storm.tick(dt); this.wet.value = storm.wet; hours.strike(storm.flash);
     if (rain) { const [x, z] = leanOf(storm.now); rain.hard.value = storm.now.rain; (rain.lean.value as THREE.Vector2).set(x, z); (rain.sky.value as THREE.Color).copy(light.sky.value as THREE.Color); rain.follow(eye, dt); }

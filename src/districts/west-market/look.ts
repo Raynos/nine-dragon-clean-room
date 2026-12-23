@@ -5,12 +5,14 @@ import type { Asked } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
 import { above } from './above';
 import { card } from './card';
+import { TOPS, candlesOn } from './candles';
 import { board, isShut, paintings } from './closed';
 import { hands } from './hands';
 import { hoist } from './moving';
 import { PLAN } from './plan';
 import { roomThings } from './room';
 import { shine } from './shine';
+import { NORTH_STALLS, RAIL_STALLS } from './stalls';
 import { ROAD, SHELF } from './where';
 import { zone } from './zone';
 
@@ -19,6 +21,6 @@ export { solidsOf } from './shapes';
 const counters = Object.fromEntries((['noodles', 'noodles-keeper', 'trader', 'trader-keeper', 'radio', 'radio-set'] as const).flatMap((k) => (card.spots[k] ? [[k, card.spots[k]]] : [])));
 export async function load({ phone, done }: Asked) {
   const { prints, ...drawn } = await shapesOf(card.id, { phone }), [high, work, put, room] = await Promise.all([above(), hoist(), hands(), roomThings()]), things: THREE.Object3D[] = [...streetThings(PLAN, prints), ...high, ...put, ...room, work.group]; const shut = isShut(done); if (shut) things.push(...await paintings());
-  return { ...drawn, look: { ...drawn.look, damp: shine(drawn.lamps ?? [], phone), ...(shut ? { movers: [board()] } : {}) }, things, zone: { ...zone, spots: { ...zone.spots, ...counters } }, draw: (dt: number) => work.draw(dt), end: () => work.end() };
+  return { ...drawn, look: { ...drawn.look, damp: shine(drawn.lamps ?? [], phone), ...(shut ? { movers: [board()] } : {}) }, things, candles: candlesOn([...RAIL_STALLS, ...NORTH_STALLS], phone, TOPS), zone: { ...zone, spots: { ...zone.spots, ...counters } }, draw: (dt: number) => work.draw(dt), end: () => work.end() };
 }
 /** the shelf's height, for tests */ export const FLOOR = { road: ROAD, shelf: SHELF };

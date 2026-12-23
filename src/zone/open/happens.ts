@@ -4,13 +4,13 @@ import type { Vec } from '../../core/hook';
 import { away, CARDS, whose } from '../city/district';
 import { power, stands, weather, where } from '../city/now';
 import type { Part, Zone } from '../open';
-import { street } from '../people';
+import { street, type Called } from '../people';
 import { Quarrel } from '../quarrel';
 import { inStreet, Thief } from '../thief';
 
 interface Happening { id: string; /** is this the place and the time for it? */ can(o: Zone, at: Vec): boolean; /** it is on: once a tick, until it says that it is over, or that it could not come ('none'); `end`: he leaves the city meanwhile */ begin(o: Zone): ((dt: number) => boolean | 'none') & { end?(): void } }
 /** s: before the first one, and between the end of one and the next */
-export const HAPPENS = { first: [150, 260], every: [360, 600], /** and so long until it looks again where it could not begin */ again: 12, shower: [110, 160], /** without power */ dark: [55, 80], /** and so long (s of play) until the power fails again */ holds: 1200 } as const;
+export const HAPPENS = { first: [150, 260], every: [360, 600], /** and so long until it looks again where it could not begin */ again: 12, shower: [110, 160], /** the rain's sound in the open, on a roof over him, and beyond that roof: some 10 dB under the quietest voice (measured: at .5 it was as loud as people speak) */ loud: { open: 0.13, roof: 0.14, far: 0.045 }, /** without power */ dark: [55, 80], /** a story brings its own light: no cut while its next step is so near (m), however long another one waits elsewhere */ story: 60, /** and so long (s of play) until the power fails again */ holds: 1200, /** s: they stop and look up along the street; and one laughs, that much later and so long */ gapes: 9, laughs: [7.5, 6] } as const;
 const between = ([a, b]: readonly [number, number], k: number): number => a + (b - a) * k;
 
 /** It pours for two minutes: whoever has no umbrella runs under the nearest awning and looks out, and the paving shines for a while after it */
@@ -18,7 +18,7 @@ const shower: Happening = {
   id: 'shower', can: (_, at) => { const w = weather(); return !!w && w.now === 0 && !w.dry(at); },
   begin(o) {
     const w = weather()!; let left = between(HAPPENS.shower, Math.random()); w.begins(left);
-    return (dt) => { left -= dt; const now = weather(), hard = Math.min(1, now?.now ?? 0), under = !!now?.dry(o.game.hero.pos); o.audio?.loop('rain', under ? 0.16 * hard : 0.5 * hard); o.audio?.loop('rain_roof', under ? 0.5 * hard : 0); return left > 0 || hard > 0; };
+    return (dt) => { left -= dt; const now = weather(), hard = Math.min(1, now?.now ?? 0), under = !!now?.dry(o.game.hero.pos); o.audio?.loop('rain', (under ? HAPPENS.loud.far : HAPPENS.loud.open) * hard); o.audio?.loop('rain_roof', under ? HAPPENS.loud.roof * hard : 0); return left > 0 || hard > 0; };
   },
 };
 /** Somebody runs off with a bag, along the way that people walk here. Not where a street has its own thief (open/trouble.ts) */
@@ -31,19 +31,33 @@ const thief: Happening = {
 const quarrel: Happening = { id: 'quarrel', can: () => !!street.folk && (weather()?.now ?? 0) === 0, begin(o) { const q = new Quarrel(o); return Object.assign((dt: number) => q.tick(dt), { end: () => { q.end(); } }); } };
 /** The power fails, in a district whose card says that it may: the lamps, signs and windows go out street after street, and candles stand in some of the windows. Not by day, when nobody would see it.
  *  In a fight, and when a story goes on, it comes back at once: whoever strikes at him has to be seen, and a story brings its own light */
+/** One of them takes it lightly: the nearest who only stands there, where he can see him. He laughs on his own spot, and goes on with his day */
+function laugher(o: Zone): (t: number) => void {
+  const [from, long] = HAPPENS.laughs; let who: string | null = null, asked = false;
+  return (t) => {
+    if (!asked && t > from) {
+      asked = true; const hero = o.game.hero.pos, far = (p: Vec): number => Math.hypot(p.x - hero.x, p.y - hero.y, p.z - hero.z), one = (street.folk?.() ?? []).filter((f) => !f.stays && f.free && far(f.pos) > 3 && far(f.pos) < 14 && o.fight.seesAt(f.pos)).sort((a, b) => far(a.pos) - far(b.pos))[0]; if (!one || t === Infinity) return;
+      who = one.id; street.posts.set(who, { x: one.pos.x, z: one.pos.z, look: { x: hero.x, y: hero.y + 1.6, z: hero.z }, pose: 'laughs' } satisfies Called);
+    }
+    if (who && t > from + long) { street.posts.delete(who); who = null; }
+  };
+}
 let failed = -Infinity;
 const cut: Happening = {
-  id: 'power', can: (o, at) => !!whose(at, null)?.fails && !o.busy && o.clock.now - failed > HAPPENS.holds,
+  id: 'power', can: (o, at) => !!whose(at, null)?.fails && o.step > HAPPENS.story && o.clock.now - failed > HAPPENS.holds,
   begin(o) {
     const { pos } = o.game.hero, id = whose(pos, null)!.id, went = power(id, false); let left = between(HAPPENS.dark, Math.random()), back = !went;
-    if (went) { failed = o.clock.now; o.game.sound('blackout_down'); street.turns?.({ x: pos.x, y: pos.y + 6, z: pos.z }, 2.4); }
+    // (not at him: at the lanterns further on, over the longer side of the street)
+    const { min, max } = whose(pos, null)!.box, k = max.x - min.x > max.z - min.z ? 'x' : 'z', up = { x: pos.x, y: pos.y + 5, z: pos.z }; up[k] += max[k] - pos[k] > pos[k] - min[k] ? 16 : -16;
+    if (went) { failed = o.clock.now; o.game.sound('blackout_down'); street.turns?.(up, HAPPENS.gapes); }
+    let gone = 0; const laughs = laugher(o);
     const on = (): void => { if (back) return; back = true; power(id, true); o.game.sound('blackout_up'); };
-    return Object.assign((dt: number) => { if (!went) return 'none'; if ((left -= dt) <= 0 || !o.calm || o.busy) on(); return !back; }, { end: on });
+    return Object.assign((dt: number) => { if (!went) return 'none'; laughs((gone += dt)); if ((left -= dt) <= 0 || !o.calm || o.step < HAPPENS.story) { on(); laughs(Infinity); } return !back; }, { end: () => { on(); laughs(Infinity); } });
   },
 };
-export const HAPPENINGS: readonly Happening[] = [shower, cut];
+export const HAPPENINGS: readonly Happening[] = [shower, cut, thief, quarrel];
 /** made, but not in the streets yet: each comes into the list above once it has been played by keys */
-export const NEXT: readonly Happening[] = [thief, quarrel];
+export const NEXT: readonly Happening[] = [];
 
 /** One after the other. `dice` is Math.random, or what a test throws */
 export class Happens {

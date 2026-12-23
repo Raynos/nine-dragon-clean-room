@@ -79,7 +79,7 @@ export class HourLight {
   room(much: number): void { this.inside = much; this.lens(); }
   private night = 0; private cover = 0; private inside = 0;
   private lens(): void {
-    const { hour: h, film: f } = this, k = f ? this.lean : 0, by = [DAY.exposure, DAY.saturation, DAY.contrast], s = f ? this.cover : 0, wide = [(1 - this.inside * 0.5) * (1 + this.night * 0.7) * mixed(1, SHADE.exposure, s), 1, mixed(1, SHADE.contrast, s) * (1 - this.night * 0.5)]; this.tone?.forEach((t, i) => { t.node.value = t.own * h.lens[i] * wide[i] * mixed(1, by[i], k); });
+    const { hour: h, film: f } = this, k = f ? this.lean : 0, by = [DAY.exposure, DAY.saturation, DAY.contrast], s = f ? this.cover : 0, wide = [(1 - this.inside * 0.5) * (1 + this.night * 0.2) * mixed(1, SHADE.exposure, s), 1, mixed(1, SHADE.contrast, s) * (1 - this.night * 0.2)]; this.tone?.forEach((t, i) => { t.node.value = t.own * h.lens[i] * wide[i] * mixed(1, by[i], k); });
     if (!f) return; f.corners.node.value = f.corners.own * mixed(1, DAY.corners, k); if (f.glow) f.glow.node.value = f.glow.own * mixed(1, DAY.glow, k); if (f.glowFrom) f.glowFrom.node.value = mixed(f.glowFrom.own, DAY.glowFrom, k);
     for (const q of ['shadow', 'light'] as const) (f[q].node.value as THREE.Vector3).copy(f[q].own).lerp(DAY[q], k);
   }

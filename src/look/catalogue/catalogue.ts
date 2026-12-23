@@ -92,7 +92,7 @@ export function propsMaterial(page: THREE.Texture, /** where the grime is looked
   // grime: thickest where little gets at it, in torn patches elsewhere; paint is off along edges where the noise says so
   const grime: N = smoothstep(.35, .95, open.oneMinus().mul(1.15).add(noise.r.mul(.62)).add(fine.r.mul(.18)).sub(.08)).mul(dirt).mul(1.3).min(.85), off: N = edge.mul(smoothstep(.5, .72, fine.r.add(noise.g.sub(.5).mul(.5)))).mul(dirt.mul(1.5).min(1)).mul(rough.oneMinus().mul(.5).add(.5));
   const worn: N = mix(own, own.mul(.45).add(vec3(.085, .078, .07)), off), held: N = mix(worn, worn.mul(.22).add(vec3(.012, .0095, .007)), grime);
-  m.name = 'props'; m.colorNode = held.mul(mix(float(.93), float(1.07), noise.g)).mul(glows.oneMinus()); m.metalnessNode = metal.mul(grime.oneMinus()).max(off.mul(.35)); m.aoNode = mix(float(.3), float(1), open);
+  m.name = 'props'; m.userData.hangs = true; m.colorNode = held.mul(mix(float(.93), float(1.07), noise.g)).mul(glows.oneMinus()); m.metalnessNode = metal.mul(grime.oneMinus()).max(off.mul(.35)); m.aoNode = mix(float(.3), float(1), open);
   // lit paper and bulbs have their own light, and paper does not shine
   m.emissiveNode = own.mul(glows).mul(mix(float(RIM), float(MIDDLE), normalView.z.abs().pow(1.6)));
   // what lies open and level is damp from the hall's roof
