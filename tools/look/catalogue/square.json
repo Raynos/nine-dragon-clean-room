@@ -14,7 +14,7 @@
   {"name": "cypress", "pack": "ultra-three-winds-terrace-cypress-v2", "file": "models__three-winds-cypress-mid.glb", "triangles": [6500], "most": 128, "turn": [{"from": [150, 190], "to": 210, "sat": 0.6, "val": 0.7, "min": 0.3}]},
   {"name": "kumquat-jar", "pack": "ultra-south-court-kiln-jars-v2", "file": "models__dragon-gate-square.ceramic-planter-mid.glb", "triangles": [4500], "only": "egret|kumquat", "most": 384, "sharp": "egret"},
   {"name": "old-tree", "pack": "things", "file": "old_tree.glb", "triangles": [9694], "most": 128, "sharp": "^q_", "mosts": {"q_(leaves|lion|scales|hide|peony|marigold|aster|rose|granite|bark)": 256, "q_": 128}, "airy": "leaves|ribbon", "glow": "lantern", "cross": true},
-  {"name": "dragon-board", "pack": "things", "file": "dragon_board.glb", "triangles": [74], "most": 128, "sharp": "^q_", "mosts": {"q_dragon": 768, "q_": 128}, "wall": true},
+  {"name": "dragon-board", "pack": "things", "file": "dragon_board.glb", "triangles": [74], "most": 128, "sharp": "^q_", "mosts": {"q_dragon": 768, "q_": 128}, "wall": true, "glow": "dragon|gold", "dim": 0.4, "dimfar": true},
   {"name": "flower-tiers", "pack": "things", "file": "flower_tiers.glb", "triangles": [2168], "most": 128, "sharp": "^q_", "mosts": {"q_(leaves|lion|scales|hide|peony|marigold|aster|rose|granite|bark)": 256, "q_": 128}, "airy": "peony|marigold|aster|rose|stems"},
   {"name": "performer-place", "pack": "things", "file": "performer_place.glb", "triangles": [1244], "most": 128, "sharp": "^q_", "mosts": {"q_(leaves|lion|scales|hide|peony|marigold|aster|rose|granite|bark)": 256, "q_": 128}}
 ] }

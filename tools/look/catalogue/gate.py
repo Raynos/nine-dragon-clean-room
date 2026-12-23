@@ -3,13 +3,19 @@ square.json takes them, so that the square stays one draw. Four painted pictures
 
   python3 -I tools/look/catalogue/gate.py <painted> <out>    then make.mjs with square.json"""
 import math, os, random, sys
+from PIL import Image, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import add, both, by, cross, flat, heap, kit, sub, unit, write, TAU, W
 from ward import smooth
 PAINTED, OUT = sys.argv[1:3]
 CELLS = ['stems', 'zinc', 'boards', 'hide', 'lacquer', 'lion', 'fringe', 'scales', 'mat', 'coins', 'lantern', 'crimson', 'silk', 'bamboo', 'glaze', 'incense']
+def clear_dragon(sheet):
+    """the board is read from 45 m: the dragon larger on it, its body filled with gold between the scales, the red twice as bright"""
+    q = Image.open(sheet).convert('RGB').resize((1536, 1024), Image.LANCZOS).crop((24, 236, 1512, 748)).resize((1024, 512), Image.LANCZOS); gold = q.getchannel('G').point(lambda v: 255 if v > 62 else 0)
+    body = gold.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(.8)); red = q.point([min(255, round(v * 1.37)) for v in range(256)] + [min(255, round(v * 1.5)) for v in range(256)] * 2)
+    lit = Image.blend(q.point([min(255, round(v * 1.18)) for v in range(256)] * 3), Image.new('RGB', q.size, (238, 172, 66)), .5); return Image.composite(lit, red, body)
 OF = lambda sheet, i: (f'{PAINTED}/{sheet}/mockup.png', (i % 4 * 256 + 6, i // 4 * 256 + 6, i % 4 * 256 + 250, i // 4 * 256 + 250))
-Gate = kit(f'{PAINTED}/lion/mockup.png', CELLS, {'redcloth': (860, 262, 1016, 300), 'fur': (520, 420, 760, 500), 'gold': (10, 800, 250, 1000)}, ('boards', 'timber'), {'granite': OF('slag', 12), 'bark': OF('slag', 13), 'leaves': OF('slag', 14), 'ribbon': OF('slag', 15), 'peony': OF('market', 0), 'marigold': OF('market', 1), 'aster': OF('market', 2), 'rose': OF('market', 3), 'dragon': (f'{PAINTED}/dragon/mockup.png', (0, 154, 1024, 863), (1024, 512)), 'timber': (f'{PAINTED}/black/mockup.png', (775, 578, 985, 638))})
+Gate = kit(f'{PAINTED}/lion/mockup.png', CELLS, {'redcloth': (860, 262, 1016, 300), 'fur': (520, 420, 760, 500), 'gold': (10, 800, 250, 1000)}, ('boards', 'timber'), {'granite': OF('slag', 12), 'bark': OF('slag', 13), 'leaves': OF('slag', 14), 'ribbon': OF('slag', 15), 'peony': OF('market', 0), 'marigold': OF('market', 1), 'aster': OF('market', 2), 'rose': OF('market', 3), 'dragon': clear_dragon(f'{PAINTED}/dragon/mockup.png'), 'timber': (f'{PAINTED}/black/mockup.png', (775, 578, 985, 638))})
 
 
 # ---- the tree ----
