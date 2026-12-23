@@ -13,11 +13,21 @@ import { dirname, join } from 'node:path';
 import { CHECK, quiet, withRoom } from './ship/quiet.mjs';
 import { fetch, git, root, sleep, writeOut } from './ship/repo.mjs';
 import { TESTS, TEST_LINE, inLine } from './ship/slots.mjs';
+import { skipsOf } from './skips.mjs';
 
 const has = (flag) => process.argv.includes(flag);
 const LAST = join(root, '.vite/green/last.json');
 /** `--part 2/4`: the second of four parts of the tests, each on a machine of its own */
 const PART = has('--part') ? process.argv[process.argv.indexOf('--part') + 1] : '';
+
+/** On GitHub: what was left out has to be on the list in skips.mjs */
+const SAYS = '.vite/tests.json', LISTS = process.env.CI && has('--here');
+function left(folder) {
+  const file = join(folder, SAYS); if (!LISTS) return []; if (!existsSync(file)) { console.log('Nobody knows what was left out: the tests have written no list.'); return ['Skips']; }
+  const { bad, fine } = skipsOf(JSON.parse(readFileSync(file, 'utf8')), folder); console.log(`Left out: ${fine} that may be (tools/skips.mjs)${bad.length ? '' : ', and no other'}.`);
+  for (const { file: test, names } of bad) console.log(`::error file=${test},title=Left out::${test}: ${names.length} left out, such as "${names[0]}". What it asks for is not on this machine: fetch it in .github/workflows/tests.yml, or say in tools/skips.mjs why not`);
+  return bad.length ? ['Skips'] : [];
+}
 
 function checkFolder(folder) {
   const step = (what, script, ...args) => {
@@ -28,7 +38,9 @@ function checkFolder(folder) {
   };
   return [
     ...step('Types', 'typescript/bin/tsc', '--noEmit'),
-    ...step('Tests', 'vitest/vitest.mjs', 'run', '--maxWorkers', has('--here') ? '4' : '2', ...(PART ? ['--shard', PART] : [])),
+    ...step('Tests', 'vitest/vitest.mjs', 'run', '--maxWorkers', has('--here') ? '4' : '2', ...(PART ? ['--shard', PART] : []),
+      ...(LISTS ? ['--reporter=default', '--reporter=github-actions', '--reporter=json', `--outputFile.json=${SAYS}`] : [])),
+    ...left(folder),
     ...(existsSync(join(folder, 'vite.pages.config.ts')) && !has('--here')
       ? step('Pages', 'vite/bin/vite.js', 'build', '--config', 'vite.pages.config.ts', '--logLevel', 'warn') : []),
   ];
