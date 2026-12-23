@@ -266,7 +266,7 @@ function pin(t: Tools): Act {
 }
 
 export const story: Story = {
-  untried: true, rests: ['west-market.patrol'], quest: ID, giver: 'old-chu', roles: ROLES,
+  rests: ['west-market.patrol'], quest: ID, giver: 'old-chu', roles: ROLES,
   places: { 'two-stairs-clock': DOOR, 'clock-wheel': WIND, 'lower-stair-gate': on(-SIDE, 1.6) },
   stands: { [`${ID}/ladder`]: { at: on(-0.55, 2.75, 0.05), facing: A + PI - 0.25 }, [`${ID}/tooth`]: { at: at(-2.75, 2.45), facing: PI / 2 - 0.25 } },
   beside, acts: { clear, strike, tooth: talk, pin },
