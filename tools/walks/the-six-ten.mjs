@@ -7,8 +7,9 @@ const text = (t) => JSON.stringify(t);
 export default [
   ['opens', 90, async (w) => {
     if (!await w.arrives('station-road/travel')) return; await w.wait(1500);
-    await w.p.evaluate(async (at) => { const { SixTen } = await import(at), g = window.one.game, six = (window.six = new SixTen(g)); await six.readies(); six.on(true); g.extras.add({ draw(dt) { six.draw(dt); }, stop() {} }); six.put(4, 0, 0); }, w.brings[brings[0]]);
-    await w.wait(1500); const t = await its(w); w.check('he stands on the train at the platform', t.aboard && t.v === 0, text(t));
+    // (not waited for in the page: it is ready only after some pictures, and here those come only while the walk waits)
+    await w.p.evaluate((at) => { void (async () => { const { SixTen } = await import(at), g = window.one.game, six = new SixTen(g); await six.readies(); six.on(true); g.extras.add({ draw(dt) { six.draw(dt); }, stop() {} }); six.put(4, 0, 0); window.six = six; })(); }, w.brings[brings[0]]);
+    for (let i = 0; i < 40 && !(await w.p.evaluate(() => !!window.six)); i++) await w.wait(500); await w.wait(1500); const t = await its(w); w.check('he stands on the train at the platform', t.aboard && t.v === 0, text(t));
   }],
   ['fight', 200, async (w) => {
     const e = eyes(w.p, (...x) => w.say('  ', ...x), HANDS.slow); let won = 0;
