@@ -101,6 +101,11 @@ const well = (): Solid[] => WELL.map(([s0, q0, s1, q1, thick]): Solid => { const
 /** The rails that the kit draws and the city has not: the kerbs by hand, and what leads one rail on to the next. As high as the city's own: he can climb over
  *  one, and back, but nobody walks through it on to the ledge outside. (`the gap beside it` is `rail` above) */
 export const kerbs = (): Solid[] => [TERRACE_PLAN, ...MORE].flatMap((p) => [...p.fronts.filter((f) => f.kind === 'rail' && f.id!.startsWith('kerb')), ...joinRails(p)]).map(({ left: [x0, z0], right: [x1, z1], foot }): Solid => { const t = Math.atan2(-(z1 - z0), x1 - x0); return { x: (x0 + x1) / 2, y: (foot[0] + foot[1]) / 2 + .56, z: (z0 + z1) / 2, hx: Math.hypot(x1 - x0, z1 - z0) / 2 + .03, hy: .56, hz: .07, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) }, tone: 'wall' }; });
+/** Over each rail with the gorge behind it an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): one jump took him over. Rope and
+ *  umbrella pass. (`the gap beside it` drops nowhere, and something is hidden behind it) */
+export const guards = (plan: StreetPlan): Solid[] => [plan, LANE_PLAN, SOUTH_STEPS].flatMap((p) => [...p.fronts.filter((f) => f.kind === 'rail' && f.id !== 'the gap beside it'), ...joinRails(p)]).map(({ left: [x0, z0], right: [x1, z1], foot }): Solid => {
+  const t = Math.atan2(-(z1 - z0), x1 - x0), low = Math.min(...foot) + 1.1, high = Math.max(...foot) + 8; return { x: (x0 + x1) / 2, y: (low + high) / 2, z: (z0 + z1) / 2, hx: Math.hypot(x1 - x0, z1 - z0) / 2 + .06, hy: (high - low) / 2, hz: .06, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) }, tone: 'wall', edge: -1 };
+});
 /** the floor over the gap before the stair tower, and its kerb */
 /** the three steps up to the side door */
 const stoop = (): Solid[] => STOOP.map(([s0, s1, q0, q1, high]): Solid => { const [x, y, z] = spot((s0 + s1) / 2, (q0 + q1) / 2, high / 2), t = ALONG.turn * Math.PI / 360; return { x, y, z, hx: (s1 - s0) / 2, hy: high / 2, hz: (q1 - q0) / 2, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, tone: 'floor' }; });
@@ -132,5 +137,5 @@ export const shapes: Shapes = () => {
   }
   // (the houses, floors and rails are the city's: only what stands on the ground is added)
   const stands = [plan, ...MORE].flatMap((p) => handSolids(p.id)).map((q): Solid => ({ x: q.x, y: q.y, z: q.z, hx: q.hx, hy: q.hy, hz: q.hz, rot: { x: 0, y: Math.sin(q.yaw / 2), z: 0, w: Math.cos(q.yaw / 2) }, tone: 'wall' }));
-  return { look, lamps: down ? lamps : pools(lamps), prints, solids, ground: { solids: [...stands, ...roofSolids(), ...link(), ...well(), ...kerbs(), ...(down ? down.solids : [headSolid(), rail(), ...stoop()])] } };
+  return { look, lamps: down ? lamps : pools(lamps), prints, solids, ground: { solids: [...stands, ...roofSolids(), ...link(), ...well(), ...kerbs(), ...guards(plan), ...(down ? down.solids : [headSolid(), rail(), ...stoop()])] } };
 };
