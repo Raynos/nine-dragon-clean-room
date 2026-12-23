@@ -3,7 +3,7 @@
 import { Set4 } from '../../one/m4/build';
 import type { Shapes } from '../../zone/city/shapes';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
-import { floors } from './floors';
+import { drum, plates } from './floors';
 import { parts } from './hall';
 import { FLOOR as F, REEL } from './where';
 
@@ -16,9 +16,8 @@ function reel(s: Set4): void {
   g.tube([[x - .27, y, z], [x + .27, y, z]], .4, copper, 22); for (let i = 0; i < 9; i++) { const X = x - .24 + i * .06; g.tube(Array.from({ length: 19 }, (_, k): V3 => [X + k / 18 * .06, y + .41 * Math.cos(k / 9 * Math.PI), z + .41 * Math.sin(k / 9 * Math.PI)]), .02, copper, 5); }
   for (const [cx, cz, r, n] of [[x - .15, z + 1.1, .34, 4], [x + .62, z + .95, .26, 3]] as const) for (let i = 0; i < n; i++) g.tube(Array.from({ length: 17 }, (_, k): V3 => [cx + (r + i % 2 * .03) * Math.cos(k / 8 * Math.PI), F + .03 + i * .042, cz + (r + i % 2 * .03) * Math.sin(k / 8 * Math.PI)]), .021, copper, 5);
   g.tube([[x + .1, F + .24, z - .2], [x + .5, F + .03, z - .5], [x + 1.7, F + .03, z - .1], [x + 2.6, F + .03, z + .3], [x + 2.76, F + .4, z + .3], [x + 2.76, F + 4.6, z + .3]], .02, copper, 5);
-  s.solids.push({ x, y: F + .6, z, hx: .35, hy: .6, hz: .55, tone: 'wall' });
 }
 export const shapes: Shapes = () => {
   const sets = [...parts(false, true), reel].map((part) => { const s = new Set4(); part(s); return s; });
-  return { look: { shapes: Object.fromEntries(sets.map((s, i) => [`part ${i}`, s.shape])) }, lamps: sets.flatMap((s) => s.shape.lamps), solids: sets.flatMap((s) => s.light), prints: [], ground: { solids: [...sets.flatMap((s) => s.solids), ...floors(), KITCHEN] } };
+  return { look: { shapes: Object.fromEntries(sets.map((s, i) => [`part ${i}`, s.shape])) }, lamps: sets.flatMap((s) => s.shape.lamps), solids: sets.flatMap((s) => s.light), prints: [], ground: { solids: [...sets.flatMap((s) => s.solids), ...plates(), drum(), KITCHEN] } };
 };

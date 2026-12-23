@@ -8,7 +8,7 @@ import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { signs, type Hung, type SignId } from '../../one/m5-signs';
 import { DIAL_AXLE, HAND_AXLE, type FirstStationName } from '../../look/catalogue/first-station';
 import type { StoreName } from '../../look/catalogue/store';
-import { FLOOR as F, HALF, HALL, PIERS, ROOF, ROWS, SHOPS, STORES, TABLE } from './where';
+import { FLOOR as F, HALF, HALL, PIERS, ROOF, ROWS, SHOPS, STANDING, STORES, TABLE } from './where';
 
 const RAD = Math.PI / 180;
 const SOOT: Paint = { scan: 'concrete-cast', tint: [0.2, 0.165, 0.13], wet: 0.3, grime: 1 }, LINE: Paint = { ...SOOT, tint: [0.3, 0.09, 0.06] };
@@ -52,7 +52,7 @@ const LAMPS = INNER.filter((f) => Math.floor((f.seed % 100) / 10) % 2 === 1), FR
 export function dress(s: Set4): void {
   for (const f of LAMPS) { const c = Math.sin(f.turn * RAD); s.shape.lamp({ at: [f.at[0] + c * 1.05, F + 4.05, f.at[2]], colour: [1, 0.6, 0.31], power: 11, reach: 8, kind: 'lamp' }); }
   // (the big things on the floor stop him)
-  for (const [x, z, hx, high, hz] of [[-73.4, -7.4, 0.47, 0.78, 0.24], [-61.6, -7.36, 0.79, 0.74, 0.29], [-69.72, -52.6, 0.26, 2.19, 0.9], [-41.5, -57.4, 1.2, 1.4, 0.81]] as const) s.solids.push({ x, y: F + high / 2, z, hx, hy: high / 2, hz, tone: 'wall' });
+  for (const [x, z, hx, high, hz] of STANDING) s.solids.push({ x, y: F + high / 2, z, hx, hy: high / 2, hz, tone: 'wall' });
   // a chain from the roof, and the hook on it
   s.shape.tube([[-67.5, F + 15.5, -21.6], [-67.5, ROOF, -21.6]], 0.035, RUST, 6);
   for (const { at, turn, kind, seed } of FACES) s.shape.at(at, turn, () => {

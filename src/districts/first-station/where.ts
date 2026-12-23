@@ -33,3 +33,5 @@ export const TRUNK = { x0: -56.82, x1: -56.36, top: 0.72, z0: -29.3, z1: -21.3 }
 export const WARM_WALL_OPEN: boolean = false;
 /** the drum the copper thieves wind the wire on, in the nave between two pillars: x, z */
 export const REEL = [-42, -52.4] as const;
+/** the big things on the floor, which stop him: middle x and z, half as wide, how high, half as deep. Stools, sacks, lockers, and the generator under its cover */
+export const STANDING = [[-73.4, -7.4, 0.47, 0.78, 0.24], [-61.6, -7.36, 0.79, 0.74, 0.29], [-69.72, -52.6, 0.26, 2.19, 0.9], [-41.5, -57.4, 1.2, 1.4, 0.81]] as const;
