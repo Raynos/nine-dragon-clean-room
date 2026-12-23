@@ -5,7 +5,8 @@
 // The steps are done in their order:
 //   page=/one/?at=dark     the page, on the server for everybody (tools/pages.mjs: the working tree as it is); a whole address goes to a server of yours.
 //                          The mission page gets new, mute, still and ratio by itself, so it moves only by `go`, however busy the Mac is
-//   view=1280x720          the window (1280x720 without it), before the first picture
+//   view=1280x720          the window (1280x720 without it), before the first picture. Narrower than 500 or lower than 450 (390x844, 844x390) it is a PHONE: fingers, no mouse, `pointer: coarse`, so the page
+//                          shows its phone's looks, counts and lamps, and the answer says "a phone". phone=0: only a narrow window of a computer
 //   at=west-market/stop    puts him there in the city and goes on as soon as everything round him stands: no waiting by guess, no loop of your own. Also at=x,y,z,facing[,yaw[,pitch]],
 //                          in metres and degrees (0 south, 90 east, 180 north; the lens looks the way he does unless yaw says otherwise). Wishes with at=, go=, wait= and shot= alone go on
 //                          in a page that is open already, whoever opened it: 1 s instead of 20. A page is only used again while its files are as they are on the disk
@@ -77,18 +78,23 @@ export const old = (made, root, port = PORT) => made.flatMap(([name, when]) => {
 /** ... without those of districts that a wish does not see: `near`, the ones round its places. A builder saves a file of his own every minute, and nobody else's picture is another for it */
 export const matters = (files, near) => files.filter((f) => { const d = /\/src\/districts\/([^/]+)\//.exec(f)?.[1]; return !d || !near || near.includes(d); });
 
+/** a window as it is written: 390x844 is a phone by itself, `390x844 narrow` a computer's small window */
+export const windowOf = (view) => { const [width, height] = view.match(/\d+/g).map(Number); return { width, height, phone: !view.endsWith(' narrow') && (width < 500 || height < 450) }; };
+/** runs in the page before all else: a phone is told at the door that the game is not ready for it, and whoever wants to goes on. A picture wants to (pages/one/page.ts) */
+export const ANYWAY = "try{sessionStorage.setItem('nine-dragon anyway','yes')}catch{}";
 /** what is asked for, from the words of the command */
 export function wishOf(words) {
   const wish = { page: null, view: '1280x720', steps: [] };
   for (const word of words) {
     const at = word.indexOf('='), what = word.slice(0, at), how = word.slice(at + 1);
-    if (what === 'page') wish.page = how; else if (what === 'view') wish.view = how; else if (what === 'alone') wish.alone = how !== '0'; else if (what === 'main') wish.main = how !== '0'; else if (what === 'mended') wish.mended = how !== '0'; else if (what === 'save') wish.save = saveOf(readFileSync(how, 'utf8'));
+    if (what === 'page') wish.page = how; else if (what === 'view') wish.view = how; else if (what === 'phone') wish.phone = how !== '0'; else if (what === 'alone') wish.alone = how !== '0'; else if (what === 'main') wish.main = how !== '0'; else if (what === 'mended') wish.mended = how !== '0'; else if (what === 'save') wish.save = saveOf(readFileSync(how, 'utf8'));
     else if (what === 'go' || what === 'wait') { if (!(Number(how) >= 0)) throw new Error(`${what} needs seconds: ${word}`); wish.steps.push([what, Number(how)]); }
     else if (what === 'press' || what === 'js') wish.steps.push([what, how]); else if (what === 'at') wish.steps.push([what, placeOf(how)]); else if (what === 'beat') { if (!/^[\w-]+$/.test(how)) throw new Error(`beat= is the name of a beat: ${word}`); wish.steps.push([what, how]); }
     else if (what === 'shot') { if (!/\.(png|jpe?g)$/.test(how)) throw new Error(`a picture ends in .png or .jpg: ${word}`); wish.steps.push([what, resolve(how)]); }
     else throw new Error(`unknown: ${word}`);
   }
   if (!wish.page) throw new Error('page= is missing'); if (!/^\d+x\d+$/.test(wish.view)) throw new Error('view= is like 1280x720');
+  if (wish.phone && !windowOf(wish.view).phone) throw new Error(`phone=1 needs a phone's window, such as view=390x844: ${wish.view} is a computer's`); if (wish.phone === false && windowOf(wish.view).phone) wish.view += ' narrow'; delete wish.phone;
   if (!wish.steps.some(([what]) => what === 'shot')) throw new Error('no shot= : nothing to take');
   const long = wish.steps.reduce((t, [what, how]) => t + (what === 'go' || what === 'wait' ? how : 0), 0); if (long > 100) throw new Error(`go and wait are in seconds, and a wish has 100 of them: this one asks for ${long}`);
   return wish;
@@ -170,10 +176,10 @@ async function browser(n = 0) {
       if (d.method === 'Page.loadEventFired') load?.(); if (d.method === 'Page.javascriptDialogOpening') void send('Page.handleJavaScriptDialog', { accept: true }).catch(() => 0);
       if (d.method === 'Runtime.consoleAPICalled') { heard.push(d.params.args.map((a) => a.value ?? a.description ?? '').join(' ').slice(0, 300)); if (heard.length > 40) heard.shift(); }
       if (d.method === 'Runtime.exceptionThrown') wrong.push(d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text); };
-    await send('Runtime.enable'); await send('Page.enable'); await send('Page.addScriptToEvaluateOnNewDocument', { source: 'performance.setResourceTimingBufferSize(20000)' });
+    await send('Runtime.enable'); await send('Page.enable'); await send('Page.addScriptToEvaluateOnNewDocument', { source: `performance.setResourceTimingBufferSize(20000);${ANYWAY}` });
   };
   const DO = {
-    async set(_, w, h) { await send('Emulation.setDeviceMetricsOverride', { width: Number(w), height: Number(h), deviceScaleFactor: 1, mobile: false }); return ''; },
+    async set(_, view) { const { width, height, phone } = windowOf(view); await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: phone, screenWidth: width, screenHeight: height }); await send('Emulation.setTouchEmulationEnabled', { enabled: phone, maxTouchPoints: phone ? 5 : 1 }); return ''; },
     async open(url) { const done = new Promise((yes) => { load = yes; }), is = await send('Page.navigate', { url }); if (is.errorText) throw new Error(`${url}: ${is.errorText}`); await Promise.race([done, pause(60)]); return ''; },
     /** an empty store for that address, and the save in it that was handed over: all helpers' pages share this browser's (22 December: pictures opened in the place another had saved) */
     async empty(url, save) {
@@ -209,7 +215,7 @@ export const clean = (steps) => steps.every(([what, how]) => what !== 'press' &&
 /** May this wish go on in the page the last one left open? Opening is 15 s of a wish's 25. Only for the same address and window, only on the city's page, and only
  *  if it says itself where he stands (put) before its first picture: a mission's page has played on, and another helper's changes are not to be seen in it: another helper's wish goes on
  *  only after wishes that changed nothing (clean). And only while the files of the page are as they are on the disk (old, matters), so that it holds what he has written by now. `alone=1` forbids it. */
-/** a computer's window: such a page may be made larger or smaller while it is open */ const large = (view) => { const [w, h] = view.split('x').map(Number); return w >= 1000 && h >= 600; };
+/** a computer's window: such a page may be made larger or smaller while it is open */ const large = (view) => { const { width, height } = windowOf(view); return width >= 1000 && height >= 600; };
 export const follows = (last, w) => { const first = w.steps.findIndex(([what]) => what === 'shot'); return !w.alone && !w.save && !last.save && last.ok && (last.who === whose(w) || !!last.clean) && (last.view === w.view || large(last.view) && large(w.view)) && same(last.url) === same(addressOf(w.page)) && /[?&]city\b/.test(last.url) && !/[?&]m=/.test(last.url)
   && w.steps.slice(0, first).some(([what, how]) => what === 'at' || what === 'js' && /\bput\(/.test(how)); };
 /** Two wishes for one mission, that begin at different beats of it: its address without the beat; null when it is no mission's page */
@@ -294,11 +300,14 @@ async function take() {
       // (what goes on after the limit has no browser any more: `hers` refuses, and the one that slept is closed)
       cut = false; let late = false, bell; const limit = new Promise((_, no) => { bell = setTimeout(() => { late = true; no(new Error(`given up after ${MOST} s, so that others get their turn (${shown ? 'the page was open' : 'the page had not opened'}). Ask for one place and one look at a time; go and wait are in seconds`)); }, MOST * 1000); });
       const work = async (ab) => {
-        const [w, h] = round.view.split('x'); await ab('set', 'viewport', w, h); await ab('errors', '--clear').catch(() => ''); if (!next) { await answered(round.url, 30); await ab('empty', round.url, round.wishes[0].save); await ab('open', round.url); }
+        await ab('set', 'viewport', round.view); await ab('errors', '--clear').catch(() => ''); if (!next) { await answered(round.url, 30); await ab('empty', round.url, round.wishes[0].save); await ab('open', round.url); }
         const mission = /\/one\/?\?/.test(round.url), from = Date.now();
         if (mission) { const is = await uncovered(ab, 60); if (is === 'no game' || is === 'covered') throw new Late(`the page had not uncovered itself after 60 s: ${await ab('eval', 'document.getElementById("wait")?.textContent||""').catch(() => '')}`); }
         if (next && missionOf(round.url)) { const at = missionOf(round.url).at; await begins(ab, at); }
-        shown = Date.now(); all(next ? `in a page that is open already, ${kept.who === whose(round.wishes[0]) ? 'yours' : `${kept.who}'s, who only stood and looked there`} (alone=1 opens it anew): ${round.url}` : `open after ${((Date.now() - from) / 1000).toFixed(0)} s: ${round.url}`);
+        shown = Date.now();
+        // (until 23 December a phone's window was only a narrow one, and every such picture showed the computer's looks. So the page itself is asked)
+        if (windowOf(round.view).phone) { if (await ab('eval', "matchMedia('(pointer: coarse)').matches") !== 'true') throw new Error('this should be a phone, and the page does not take it for one'); all(`a phone: ${round.view}, fingers`); }
+        all(next ? `in a page that is open already, ${kept.who === whose(round.wishes[0]) ? 'yours' : `${kept.who}'s, who only stood and looked there`} (alone=1 opens it anew): ${round.url}` : `open after ${((Date.now() - from) / 1000).toFixed(0)} s: ${round.url}`);
         // (a page that loaded itself anew stands at its start again: pictures of the wrong place were once called good. The hour it was opened tells)
         const born = await ab('eval', 'performance.timeOrigin'), meant = round.steps.some((s) => s.what === 'js' && /reload|location/.test(s.how)), same = async () => { if (!meant && await ab('eval', 'performance.timeOrigin') !== born) throw new Error('the page loaded itself anew between two steps, so what you set up in it is gone: no picture of that. Ask again; if it happens every time, look why the page does it'); };
         for (const s of round.steps) {

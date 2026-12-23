@@ -8,7 +8,7 @@ import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
 import { refusedThere, sealed, thereOf } from '../../tools/draw-there.mjs';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, advice, ahead, answered, beatFor, clean, counted, follows, heavy, helps, home, matters, most, old, partsOf, placeOf, portOf, queue, refused, roomy, rounds, saved, saveOf, scriptOf, whose, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, advice, ahead, answered, beatFor, clean, counted, follows, heavy, helps, home, matters, most, old, partsOf, placeOf, portOf, queue, refused, roomy, rounds, saved, saveOf, scriptOf, whose, windowOf, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -145,4 +145,10 @@ test('lets a script go to GitHub only when it is asked for there, looked through
   expect(of('one.run.beat.id').no).toContain('js='); expect(of('one.run.beat.id', true).wish.steps).toEqual([['js', 'one.run.beat.id'], ['shot', '1']]); expect(of(`import('${home}')`, true).no).toContain('a machine path');
   const good = sealed(of('one.run.beat.id', true).wish); expect(refusedThere(good)).toBe(''); expect(refusedThere({ wish: good.wish })).toContain('draw-there.mjs'); expect(refusedThere({ ...good, wish: good.wish.replace('ridge', 'siu') })).not.toBe('');
   expect(refusedThere(sealed({ page: '/one/', steps: [['js', home]] }))).toContain('a machine path');
+});
+
+test('takes a small window for a phone, unless phone=0 says that it is a computer\'s', () => {
+  const of = (...more: string[]) => wishOf(['page=/one/?city=city', ...more, 'shot=/a.png']).view, phone = (...more: string[]) => windowOf(of(...more)).phone;
+  expect([phone(), phone('view=390x844'), phone('view=844x390'), phone('view=500x450'), phone('view=390x844', 'phone=0'), phone('phone=0', 'view=390x844')]).toEqual([false, true, true, false, false, false]);
+  expect(windowOf(of('view=390x844', 'phone=0'))).toMatchObject({ width: 390, height: 844 }); expect(of('view=390x844', 'phone=0')).not.toBe(of('view=390x844')); expect(() => of('phone=1')).toThrow('phone');
 });
