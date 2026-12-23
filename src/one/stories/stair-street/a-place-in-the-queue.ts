@@ -83,7 +83,7 @@ function stairs(t: Tools): Act {
 function room(t: Tools): void {
   const { cast } = t, it = things.get(t)!; for (const g of [it.table, it.his, it.nams, it.sacks, it.lamp]) g.visible = true;
   cast.put('nam', { x: NAMS.x, z: NAMS.z, y: 0, facing: -PI / 2, sits: 0.46 }); cast.put('cheung', { x: 2.3, z: 1.5, y: 0, facing: -0.5 }); cast.put('eldest-girl', { x: 1.55, z: 3.05, y: 0, facing: -PI / 2 - 0.3 });
-  cast.put('second-girl', { x: 2.95, z: 3.05, y: 0, facing: PI, sits: 0.4 }); cast.put('smallest-girl', { x: 3.4, z: 3.05, y: 0, facing: PI - 0.2, sits: 0.4 }); at(it.forty, { x: TABLE.x + 0.1, y: 0, z: TABLE.z - 0.62 }, -0.5);
+  /* (on the far side: before the table they hid Nam and his foot from the lens, and his foot is what one has to watch) */ cast.put('second-girl', { x: 2.98, z: 1.24, y: 0, facing: 0.1, sits: 0.4 }); cast.put('smallest-girl', { x: 3.42, z: 1.22, y: 0, facing: -0.1, sits: 0.4 }); at(it.forty, { x: TABLE.x + 0.1, y: 0, z: TABLE.z - 0.62 }, -0.5);
 }
 /** at the bottom: the girls on one side, he with his own bag on the other */
 function below(t: Tools): void {
@@ -134,7 +134,7 @@ export const story: Story = {
     things.set(t, {
       forty: props.add((s) => bag(s, 41, [0.16, 0.13, 0.09])), four: props.add((s) => bag(s, 412, [0.07, 0.1, 0.12])), table: props.add((s) => table(s), TABLE), his: props.add((s) => chair(s), HIS, PI / 2), nams: props.add((s) => chair(s), NAMS, -PI / 2),
       // (rice, stacked along the edge of the shelf: two of the girls sit on it)
-      sacks: props.add((s) => { sack(s); }, on(3.18, 3.02)), seat: props.add((s) => { sack(s); }, FRONT), low: props.add((s) => stool(s)),
+      sacks: props.add((s) => { sack(s); }, on(3.18, 1.22)), seat: props.add((s) => { sack(s); }, FRONT), low: props.add((s) => stool(s)),
       lamp: props.add((s) => { s.tube([[0, 0, 0], [0, 0.03, 0]], 0.05, INOX, 10, true); s.tube([[0, 0.03, 0], [0, 0.13, 0]], 0.032, plain([1, 0.72, 0.36], { glow: 0.9 }), 10, true); s.tube([[0, 0.13, 0], [0, 0.16, 0]], 0.02, INOX, 8, true); }, { x: TABLE.x + 0.3, y: 0.74, z: TABLE.z - 0.3 }),
       hands: [0, 1, 2, 3, 4, 5].map((i) => card(i > 2)), street: await street(t.o.game),
     });
