@@ -3,6 +3,7 @@ import { Sprite, SpriteNodeMaterial } from 'three/webgpu';
 import type { Beat, Playing } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import { brakeGuard } from '../foes/m1';
+import { CABLE_CAR, HATCH } from './cars';
 import { HANDLE, twoCars } from './gap';
 import { hookPicture } from './sight';
 import { comes } from './turns';
@@ -18,7 +19,7 @@ export const hatch: Beat = ({ game, fresh }): Move => {
   const { hero } = game, deck = game.deck!; let stood = 0;
   if (fresh) { deck.ride.lidKept = false; game.put('seat'); }
   return {
-    hands: 'walk',
+    hands: 'walk', /** the hatch itself: over his head, so the screen says how far up it is */ to: { x: HATCH.x, y: CABLE_CAR.roof, z: HATCH.z },
     tick(dt) { stood = hero.grounded && deck.on(hero.pos) ? stood + dt : 0; if (stood < 0.2) return 'on'; deck.ride.lidKept = true; return 'done'; },
     stop() { /* nothing of it stays behind */ },
   };

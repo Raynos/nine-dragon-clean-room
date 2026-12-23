@@ -1,10 +1,14 @@
 // The buttons of the first mission: each is shown only where it would help, only after six seconds of not finding it, and once
-// (hints.ts). `where` says which part he is in; in a part that is not named here nothing is shown at all.
+// (hints.ts); only the way out of the first car comes back, for without it nothing goes on. `where` says which part he is in; in a part that is not named here nothing is shown at all.
 import type { Fight } from '../combat/fight';
+import { HATCH } from '../move/cars';
 import type { Hint } from './hints';
 
 export type Part = 'car' | 'roof' | 'plank' | 'gap' | 'wreck' | /** Zhen on the roof */ 'duel';
 export interface FirstWhere { /** null: a fight he has to win by himself, a talk or a scene */ part(): Part | null; /** he stands at the brake handle */ handle?(): boolean; /** something hangs in reach of his hook */ hooks?(): boolean }
+
+/** m: so near to the middle of the hatch he stands under it */
+const UNDER = 1.3;
 
 export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
   const h = fight.hero, him = fight.fighter, is = (...p: Part[]): boolean => { const now = at.part(); return !!now && p.includes(now) && him.alive; };
@@ -13,14 +17,15 @@ export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
   // (off the roof: what helps against a blow helps him no more. The hook does)
   const falls = (): boolean => !h.grounded && ((h as { drop?: number }).drop ?? 0) > 3;
   const from = { ...h.pos };
-  let jumped = false, stood = false, lost = 0;
+  let stood = false, lost = 0;
+  /** under the hatch of his car (the car's own frame is the place's) */ const under = (): boolean => Math.abs(h.pos.x - HATCH.x) < UNDER && Math.abs(h.pos.z - HATCH.z) < UNDER;
   // (hit with nothing left to lose: in the duel nobody dies of it, and he has not found out yet what would spare him it)
   fight.on((e) => { if (e.type === 'hurt' && is('duel') && him.hp <= him.maxHp * 0.11) lost++; });
   // (he pulls it standing still. Who walks away from it has not)
   const pulled = (): boolean => { const on = is('gap') && !!at.handle?.(), gone = stood && !on; stood = on; return gone && Math.hypot(h.vel.x, h.vel.z) < 1; };
   return [
     { id: 'walk', way: 'walk', say: 'Walk', can: () => is('car') && h.grounded, did: () => Math.hypot(h.pos.x - from.x, h.pos.z - from.z) > 1 },
-    { id: 'jump', way: 'jump', say: 'Jump, and again in the air', can: () => is('car'), did: () => { if (h.grounded) jumped = false; else if (h.vel.y > 1) jumped = true; return jumped && is('car') && h.pos.y - from.y > 1.6; } },
+    { id: 'jump', way: 'jump', say: 'Jump, and again in the air', can: () => is('car'), /* (two jumps that miss the edge have not brought him up: then he still needs it) */ did: () => is('car') && h.grounded && h.pos.y - from.y > 2, again: { here: under, after: 15 } },
     { id: 'cut', over: falls, way: 'attack', say: 'Cut', can: () => is('roof') && near(6), did: () => !!him.act },
     { id: 'dash', over: falls, way: 'dodge', say: 'Dash inside his swing', brief: true, can: () => is('roof') && coming(), did: () => h.st === 'dodge' },
     { id: 'block', over: falls, way: 'parry', say: 'Block as it lands', brief: true, can: () => is('plank') && coming(), did: () => him.parrying > 0 },

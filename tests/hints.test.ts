@@ -7,6 +7,7 @@ import { climbHints } from '../src/move/climb-hints';
 import { Climber } from '../src/move/climber';
 import { buildClimbYard, type Yard } from '../src/move/yard';
 import { BOOK } from '../src/moves/school';
+import { firstHints } from '../src/play/first-hints';
 import { swordHints } from '../src/play/sword-hints';
 import { FAILS, FIND, Hints, STANDS, toldOn, type Hint } from '../src/play/hints';
 import { car } from './move/deck-rig';
@@ -39,6 +40,15 @@ describe('when a prompt comes', () => {
   });
   it('goes the moment he does it', () => { let did = false; const h = new Hints([one({ did: () => did })], toldOn(null)); until(h, 9); expect(h.now?.id).toBe('a'); did = true; h.tick(1 / 60); expect(h.now).toBe(null); });
   it('somebody who only passes by again and again is left alone', () => { let t = 0; const h = new Hints([one({ can: () => t % 6 < 2 })], toldOn(null)); let up = false; for (; t < 90; t += 1 / 60) { h.tick(1 / 60); up ||= !!h.now; } expect(up).toBe(false); });
+  it('of the hatch: at once and for as long as he stands under it, else every 15 s, until he is on the roof, also for whoever has seen it before', () => {
+    const s = shelf(), hero = { pos: { x: 0, y: 0.05, z: 3.4 }, vel: { x: 0, y: 0, z: 0 }, grounded: true, hook: null, st: 'run' }, fight = { hero, fighter: { alive: true, act: null, parrying: 0 }, foes: [], on() {} } as never;
+    toldOn(s).shown('jump'); toldOn(s).shown('walk'); const h = new Hints(firstHints(fight, { part: () => 'car' }), toldOn(s)), runs = (secs: number): void => { for (let t = 0; t < secs; t += 1 / 60) h.tick(1 / 60); };
+    runs(14); expect(h.now).toBe(null); runs(2); expect(h.now?.id).toBe('jump'); runs(STANDS); expect(h.now).toBe(null); // (far from it: after 15 s, and again)
+    runs(20); expect(h.now?.id).toBe('jump'); runs(STANDS); expect(h.now).toBe(null);
+    hero.pos.z = -4.2; runs(0.3); expect(h.now?.id).toBe('jump'); runs(60); expect(h.now?.id).toBe('jump'); // (under it: at once, and it stays)
+    hero.grounded = false; hero.pos.y = 2.4; hero.vel.y = 3; runs(0.4); hero.grounded = true; hero.pos.y = 0.05; hero.vel.y = 0; runs(1); expect(h.now?.id).toBe('jump'); // (he missed the edge)
+    hero.pos.y = 2.95; runs(0.1); expect(h.now).toBe(null); hero.pos.y = 0.05; expect(until(h, 40)).toBe(-1);
+  });
   it('one at a time', () => { const h = new Hints([one(), one({ id: 'b' })], toldOn(null)); until(h, 9); expect(h.now?.id).toBe('a'); for (let i = 0; i < 60 * STANDS + 60 && h.now?.id === 'a'; i++) h.tick(1 / 60); until(h, 9); expect(h.now?.id).toBe('b'); });
 });
 
