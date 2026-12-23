@@ -163,3 +163,13 @@ describe('what stands about on the roofs', () => {
     }
   });
 });
+describe.runIf(process.env.KITE_CITY)('on foot', () => {
+  it('whoever lies in the net walks up the cliff stair to the street, and so does he who comes from below', async () => {
+    const ways = { net: [[164.6, 390.5, -135], [165.45, 0, -132.1], [165.45, 0, -126.6], [167.03, 0, -126.5], [167.03, 0, -132], [171.5, 0, -132]], below: [[165.128, 384.4, -131.3], [165.13, 0, -126.6], [166.7, 0, -126.5], [166.7, 0, -132], [165.45, 0, -132.1], [165.45, 0, -126.6], [167.03, 0, -126.5], [167.03, 0, -132], [171.5, 0, -132]] } as const;
+    for (const [id, way] of Object.entries(ways)) {
+      const from = { x: way[0]![0], y: way[0]![1] + .1, z: way[0]![2] }, place = new Place(await Physics.create(), { solids: [...city(), ...ours()], anchors: [], updrafts: [], labels: [], spawn: from }), h = new Climber(place, from, 0), pad = new CodePad(), look = { yaw: 0, pitch: 0 }; h.catches.add('kite-roofs', softsOf()); let k = 1;
+      for (let t = 0; t < 40 && k < way.length; t += M.tick) { const [x, , z] = way[k]!, dx = x - h.pos.x, dz = z - h.pos.z, d = Math.hypot(dx, dz) || 1; if (d < .35) { k++; continue; } look.yaw = Math.atan2(-dx, -dz); pad.now += M.tick; pad.world(dx / d * .6, dz / d * .6, look); h.tick(pad, look); place.phys.step(); }
+      expect([id, k, h.pos.x.toFixed(1), h.pos.z.toFixed(1), Math.abs(h.pos.y - STREET) < .15 || h.pos.y.toFixed(1)]).toEqual([id, way.length, expect.anything(), expect.anything(), true]);
+    }
+  });
+});

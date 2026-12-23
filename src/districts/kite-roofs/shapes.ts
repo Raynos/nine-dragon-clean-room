@@ -8,7 +8,7 @@ import type { Shapes } from '../../zone/city/shapes';
 import { luck, slack } from '../hanging-village/houses';
 import { GUSTS, type Gust } from './air';
 import { LOFTS, NETS, PLANKS, solidsOf } from './solid';
-import { stair } from './stair';
+import { climb, stair } from './stair';
 import { HALF, HOUSES, NET, STREET, middle, type House } from './where';
 
 type RGB = readonly [number, number, number];
@@ -70,8 +70,8 @@ function street(s: Shape): void {
   for (let z = -179.5; z < -97.5; z += 2) {
     const a = middle(z), c = middle(z + 2); s.quad([a - HALF, y, z + 2 > -97.5 ? -97.5 : z + 2], [c + HALF, y, z + 2], [a + HALF, y, z], [a - HALF, y, z], stone, { normal: [0, 1, 0], uv: [[c - HALF, z + 2], [c + HALF, z + 2], [a + HALF, z], [a - HALF, z]] });
     s.quad([a - HALF, y - .8, z], [c - HALF, y - .8, z + 2], [c - HALF, y, z + 2], [a - HALF, y, z], { scan: 'concrete-stained', tint: [1.2, 1.1, 1], wet: .4, grime: .7 }); s.box([Math.min(a, c) - HALF - .04, y - .02, z], [Math.max(a, c) - HALF + .2, y + .09, z + 2.01], RED, { bevel: .02 });
-    if (GUSTS.some((g) => g.x < 170 && Math.abs(g.z - z) < g.r - .4)) continue;
-    const x = a - HALF + .1; s.tube([[x, y, z], [x, y + 1.05, z]], .05, RED, 7, true); if (!GUSTS.some((g) => g.x < 170 && Math.abs(g.z - z - 2) < g.r - .4)) for (const up of [.55, .98]) slack(s, [x, y + up, z], [c - HALF + .1, y + up, z + 2], .07, .02, ROPE, 5);
+    if (GUSTS.some((g) => g.x < 170 && Math.abs(g.z - z) < g.r - .4)) continue; const door = z < -132 && z + 2 > -132;
+    const x = a - HALF + .1; s.tube([[x, y, z], [x, y + 1.05, z]], .05, RED, 7, true); if (!door && !GUSTS.some((g) => g.x < 170 && Math.abs(g.z - z - 2) < g.r - .4)) for (const up of [.55, .98]) slack(s, [x, y + up, z], [c - HALF + .1, y + up, z + 2], .07, .02, ROPE, 5);
   }
 }
 /** the lanes and the yard behind the houses */
@@ -80,14 +80,14 @@ function yard(s: Shape): void { for (let z = -170; z < -98; z += 4) for (let x =
 function net(s: Shape): void {
   for (const { x0, x1, z0, z1 } of NETS) {
     for (let z = z0; z <= z1; z += .62) slack(s, [x0, NET, z], [x1, NET, z], .05, .016, ROPE, 3); for (let x = x0; x <= x1; x += .62) for (let z = z0; z < z1; z += 5) slack(s, [x, NET, z], [x, NET, Math.min(z1, z + 5)], .04, .016, ROPE, 3);
-    for (let z = z0 + 1; z < z1; z += 5) s.tube([[x1 + 1, NET - 2.6, z], [x0 + .1, NET - .1, z]], .08, CANE, 6, true); for (const x of [x0 + .05, x1 - .05]) s.tube([[x, NET, z0], [x, NET, z1]], .06, CANE, 6);
+    if (x1 - x0 > 3) for (let z = z0 + 1; z < z1; z += 5) s.tube([[x1 + 1, NET - 2.6, z], [x0 + .1, NET - .1, z]], .08, CANE, 6, true); for (const x of [x0 + .05, x1 - .05]) s.tube([[x, NET, z0], [x, NET, z1]], .06, CANE, 6);
   }
 }
 export const shapes: Shapes = () => {
   const b = new Block({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
   HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i));
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
-  stair(out, { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } }); street(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out);
+  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out);
   // the fence to the gardens: cane, as high as two men
   for (let z = -170; z <= -98; z += .34) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) out.tube([[204.98, GROUND + y, -170], [204.98, GROUND + y, -98]], .05, DARK, 5);
   const all = [b.walls, roofs.walls, ground, out];

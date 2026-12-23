@@ -30,3 +30,15 @@ export function stair(s: Shape, o: { wood: Paint; red: Paint; iron: Paint }): vo
     if (f % 2 === 0) { s.tube([[MIDDLE, y - .28, z], [MIDDLE, y - .5, z]], .012, iron, 4); s.box([MIDDLE - .14, y - .86, z - .14], [MIDDLE + .14, y - .5, z + .14], { scan: 'plain', tint: [1, .7, .4], glow: .5 }, { bevel: .06 }); s.lamp({ at: [MIDDLE, y - .95, z], colour: [1, .7, .42], power: 20, reach: 7, kind: 'lamp' }); }
   }
 }
+/** The end of the stair up the cliff: two flights and three landings, on the city's own again */
+export const CLIFF = [{ x: 165.453, first: [389.778, -131.151], last: [392.159, -127.371] }, { x: 167.029, first: [392.499, -127.371], last: [394.88, -131.151] }] as const;
+export function climb(s: Shape, { wood, red, iron }: { wood: Paint; red: Paint; iron: Paint }): void {
+  const half = 1.15 / 2, floor = (x0: number, x1: number, top: number, z: number): void => { s.box([x0, top - .1, z - .75], [x1, top, z + .75], wood, { bevel: .015 }); s.box([x0 + .03, top - .33, z - .72], [x1 - .03, top - .1, z + .72], red, { bevel: .02 }); };
+  floor(164.83, 169.53, 389.61, -132.036); floor(164.83, 171.13, 392.33, -126.486); floor(165.15, 171.25, 395.055, -132.036);
+  for (const { x, first, last } of CLIFF) {
+    const way = Math.sign(last[1] - first[1]); for (let n = 0; n < STEPS; n++) { const k = n / (STEPS - 1), y = first[0] + (last[0] - first[0]) * k, z = first[1] + (last[1] - first[1]) * k; s.box([x - half, y - .05, z - .15], [x + half, y, z + .15], wood, { bevel: .012 }); }
+    for (const e of [-1, 1]) { const q = x + e * (half - .03); s.tube([[q, first[0] - .16, first[1] - way * .2], [q, last[0] - .02, last[1] + way * .25]], .07, red, 6, true); rail(s, [[q, first[0], first[1]], [q, last[0], last[1]]], { high: 1, every: 1.4, paint: iron }); }
+  }
+  rail(s, [[169.4, 392.33, -127.15], [171, 392.33, -127.15]], { high: 1.05, every: .8, paint: iron }); rail(s, [[165.2, 392.33, -125.8], [171, 392.33, -125.8]], { high: 1.05, every: 1.4, paint: iron }); rail(s, [[164.9, 392.33, -127.1], [164.9, 392.33, -125.8]], { high: 1.05, every: 1.2, paint: iron });
+  rail(s, [[166.2, 395.06, -131.35], [165.25, 395.06, -131.35], [165.25, 395.06, -132.72], [169, 395.06, -132.72]], { high: 1.05, every: 1.3, paint: iron }); rail(s, [[167.75, 395.06, -131.35], [169, 395.06, -131.35]], { high: 1.05, every: 1.2, paint: iron });
+}

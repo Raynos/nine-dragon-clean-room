@@ -4,7 +4,11 @@ import type { Soft } from '../../move/catches';
 import { NET, houseOf } from './where';
 
 /** The net along the cliff, from the engine house to where the street turns away, from the towers' feet to under the street. A step off the lip ends here */
-export const NETS = [{ x0: 161.6, x1: 167.4, z0: -178.4, z1: -140 }, { x0: 161.6, x1: 169.4, z0: -140, z1: -113.2 }] as const;
+export const NETS = [
+  { x0: 161.6, x1: 167.4, z0: -178.4, z1: -140 }, { x0: 161.6, x1: 169.4, z0: -140, z1: -133 }, { x0: 161.6, x1: 169.4, z0: -125.5, z1: -113.2 },
+  // open where the city's own stair comes up through it, with a strip on either side: the way in on foot, and out of the net again
+  { x0: 161.6, x1: 164.3, z0: -133, z1: -125.5 }, { x0: 167.75, x1: 169.4, z0: -131.2, z1: -127.3 },
+] as const;
 /** the lofts where kites are kept: on whose roof, the middle of the front, half as wide as deep, and how high the walls are */
 export interface Loft { house: string; x: number; y: number; z: number; half: number; high: number }
 const loft = (id: string, dx: number, dz: number): Loft => { const h = houseOf(id); return { house: id, x: h.x + dx, y: h.top, z: h.z + dz, half: 1.5, high: 2.3 }; };
