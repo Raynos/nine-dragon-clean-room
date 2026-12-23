@@ -53,7 +53,7 @@ test('nobody who lives or waits here stands in something', () => {
 });
 test('three of them have a day: at every hour each is in one place and no more, and in four over the day', () => {
   const days = new Map<string, (typeof people.stands)[number][]>(); for (const q of people.stands) if (q.is) days.set(q.is, [...(days.get(q.is) ?? []), q]);
-  expect([...days.keys()].sort()).toEqual(['doorman-off', 'lift-boy', 'night-cleaner']);
+  expect([...days.keys()].sort()).toEqual(['doorman-off', 'lift-attendant', 'night-cleaner']);
   for (const [who, at] of days) { expect(at.length, who).toBe(4); for (let h = 0; h < 24; h += .5) expect(at.filter(({ hours: [a, b] = [0, 24] }) => (a < b ? h >= a && h < b : h >= a || h < b)).length, `${who} at ${h}`).toBe(1); }
 });
 test('it costs no more than it may', () => {

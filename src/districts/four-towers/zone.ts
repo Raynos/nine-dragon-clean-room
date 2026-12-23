@@ -16,7 +16,7 @@ const names: Mid = { x: 133, y: Y, z: -169.4 }, blades: Mid = { x: DICE.x, y: RO
 const at = (m: Mid, x: number, z: number) => ({ x: m.x + x, y: m.y + .05, z: m.z + z }), man = (m: Mid, id: string, x: number, z: number, turn: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(m, x, z), facing: turn * RAD });
 const camp = (id: string, name: string, m: Mid, hx: number, hz: number, more: Pick<Camp, 'level' | 'respawn' | 'bands'>): Camp => ({ id, name, mark: at(m, 0, 0), box: { min: { x: m.x - hx, y: m.y - 1, z: m.z - hz }, max: { x: m.x + hx, y: m.y + 2.5, z: m.z + hz } }, ...more });
 /** the house's doorman on his round along the northern road, with one who carries the shield for him. He goes to and fro between the third and the fourth tower */
-const beat: Mid = { x: 132.6, y: Y, z: -184 }, BEAT = -22, DOORMAN = { ...OWN.dashsword!, elite: true, name: 'Doorman', hp: OWN.dashsword!.hp * 3, dmg: 1.25 };
+const beat: Mid = { x: 132.6, y: Y, z: -184 }, BEAT = -22, DOORMAN = { ...OWN.dashsword!, elite: true, name: 'Doorman', hp: OWN.dashsword!.hp * 3, dmg: 1.1 };
 const from = (den: string) => (f: Foe): boolean => f.den === den;
 /** the staff play in the lane when the upstairs is asleep: beads, on a crate table by the wall */
 export const BEADS: Gambling = { spot: { id: 'four-towers beads', at: { x: 149.4, y: ROCK + .015, z: LANE.z0 + 1.2 }, turn: 0, hangs: 2.4 }, game: 'beads', name: 'Counting beads', word: 'Sit down and bet on the beads', hat: 'reed-hat' };

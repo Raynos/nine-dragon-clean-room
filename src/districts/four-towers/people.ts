@@ -7,7 +7,7 @@ const RAD = Math.PI / 180, N = 180, E = 90, S = 0, W = -90;
 const one = (id: string, x: number, z: number, turn: number, does: Stands['does'], y = Y, more: Partial<Stands> = {}): Stands => ({ id, at: { x, y: y + .03, z }, facing: turn * RAD, does, role: 'watcher', ...more });
 const way = (y: number, ...p: readonly (readonly [number, number])[]): { x: number; y: number; z: number }[] => p.map(([x, z]) => ({ x, y: y + .03, z }));
 const dry = { dry: true } as const, C_DOOR = moved(C, 137.1, -121.9), D_DOOR = moved(D, 137.1, -125.5), STAIR_TOP = onTerrace(5.3, 2), TERRACE_NIGHT = onTerrace(3.9, 1.6);
-const CLEANER: Partial<Stands> = { ...dry, is: 'night-cleaner', voice: 'granny', dye: { coat: [.1, .17, .15], trim: [.34, .32, .26], legs: [.05, .055, .06] } }, BOY: Partial<Stands> = { ...dry, is: 'lift-boy', voice: 'bun', dye: { coat: [.33, .06, .045], trim: [.42, .29, .1], legs: [.035, .035, .04] } }, OFF: Partial<Stands> = { ...dry, is: 'doorman-off', voice: 'porter', dye: { coat: [.3, .24, .16], trim: [.03, .1, .07], legs: [.06, .055, .05] } };
+const CLEANER: Partial<Stands> = { ...dry, is: 'night-cleaner', voice: 'granny', dye: { coat: [.1, .17, .15], trim: [.34, .32, .26], legs: [.05, .055, .06] } }, LIFTS: Partial<Stands> = { ...dry, is: 'lift-attendant', voice: 'bun', dye: { coat: [.33, .06, .045], trim: [.42, .29, .1], legs: [.035, .035, .04] } }, OFF: Partial<Stands> = { ...dry, is: 'doorman-off', voice: 'porter', dye: { coat: [.3, .24, .16], trim: [.03, .1, .07], legs: [.06, .055, .05] } };
 export const people: People = {
   sky: [{ box: HALL, sky: 0 }],
   stands: [
@@ -29,8 +29,8 @@ export const people: People = {
     one('stair-top', STAIR_TOP[0], STAIR_TOP[1], W, 'behind', ROCK, { ...dry, voice: 'porter' }),
     // Three who have a day here, each the same one wherever he meets them. The night cleaner: brass in the evening, the gate at night, then her soup in the morning sun
     one('brass', 129, -201.6, W, 'wash', Y, { ...CLEANER, hours: [17, 23] }), one('cleans-gate', 139.2, -97.2, S, 'up', Y, { ...CLEANER, hours: [23, 6] }), one('has-soup', 129.34, -114.7, E, 'bowl', Y, { ...CLEANER, role: 'sitter', seat: .5, hours: [6, 11] }), one('folds', 138.5, LANE.z0 + .75, S, 'fold', ROCK, { ...CLEANER, hours: [11, 17] }),
-    // the lift boy: at the garden tower's door till noon, at the hatch, in the court where nobody rings for him, and at night on the nurse's bench
-    one('at-the-door', 137.1, -153.5, W, 'behind', RAFT, { ...BOY, hours: [6, 12] }), one('eats-noon', 146.3, LANE.z0 + .8, 170, 'bowl', ROCK, { ...BOY, role: 'customer', hours: [12, 14] }), one('waits', 140.6, -108.6, N, 'pockets', Y, { ...BOY, hours: [14, 22] }), one('boy-sits', 129.15, -190.2, E, 'phone', Y, { ...BOY, role: 'sitter', seat: .5, hours: [22, 6] }),
+    // the lift attendant: at the garden tower's door till noon, at the hatch, in the court where nobody rings for him, and at night on the nurse's bench
+    one('at-the-door', 137.1, -153.5, W, 'behind', RAFT, { ...LIFTS, hours: [6, 12] }), one('eats-noon', 146.3, LANE.z0 + .8, 170, 'bowl', ROCK, { ...LIFTS, role: 'customer', hours: [12, 14] }), one('waits', 140.6, -108.6, N, 'pockets', Y, { ...LIFTS, hours: [14, 22] }), one('lift-sits', 129.15, -190.2, E, 'phone', Y, { ...LIFTS, role: 'sitter', seat: .5, hours: [22, 6] }),
     // the doorman off duty, who can't stop looking at doors: a bench across from one, the railing, the beads he doesn't bet on, and the terrace by night
     one('off-sits', 129.15, -178.4, E, 'cup', Y, { ...OFF, role: 'sitter', seat: .5, hours: [8, 13] }), one('looks-out', 128.68, -119.6, W, 'rail', Y, { ...OFF, hours: [13, 18] }), one('sees-beads', 147.8, LANE.z0 + .62, 70, 'hip', ROCK, { ...OFF, hours: [18, 23] }), one('off-terrace', TERRACE_NIGHT[0], TERRACE_NIGHT[1], 200, 'behind', ROCK, { ...OFF, hours: [23, 8] }),
   ],
