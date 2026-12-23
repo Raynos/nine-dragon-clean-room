@@ -22,10 +22,10 @@ import { MovesBody, register } from '../../moves/page/body';
 import { EdgeLight } from '../../rides/edge-light';
 import { Into } from '../../rides/frame';
 import { kingOf } from '../../rides/king';
-import { about } from '../../rides/line';
+import { about, type Stretch } from '../../rides/line';
 import { clockAt } from '../../rides/rail-tunnel';
 import { RoofLens } from '../../rides/roof-lens';
-import { Run } from '../../rides/run';
+import { Run, type RunOptions } from '../../rides/run';
 import { AIR, Scenery, SUN } from '../../rides/scenery';
 import { CAR, carAt, CARS, NINE } from '../../rides/train';
 import { BrakeSparks, poseMatrix, TrainView } from '../../rides/train-view';
@@ -39,8 +39,11 @@ import { head } from './heads';
 const NONE: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
 const NO_LIGHT = { dusk() {}, blackout() {}, back() {}, reset() {} };
 
+/** another ride than the 6:10 of mission 2: the name of its place, what goes and who is on the roof, and the air at each part of the line. Whatever is left out is as it is there */
+export interface OtherRide { id?: string; ride?: RunOptions; air?(at: Stretch): (typeof AIR)[keyof typeof AIR] }
+
 export class TrainGame implements PlayedGame {
-  readonly id = 'roof'; readonly scene = new THREE.Scene(); readonly light = NO_LIGHT; readonly deck = null; readonly ways = null; moves: Game['moves'] = null; aboard: Game['aboard'] = null; readonly marks: Readonly<Record<string, Mark>> = {}; readonly extras: Game['extras'] = new Set(); armed = true;
+  readonly id: string; readonly scene = new THREE.Scene(); readonly light = NO_LIGHT; readonly deck = null; readonly ways = null; moves: Game['moves'] = null; aboard: Game['aboard'] = null; readonly marks: Readonly<Record<string, Mark>> = {}; readonly extras: Game['extras'] = new Set(); armed = true;
   readonly fight: Run['fight']; readonly hero: Carrier; readonly cam: SpringCamera; readonly rides: Run['rides']; readonly kit: Kit; readonly him: HeroBody['body'];
   /** the talk at the end of the line: the King is on one knee and nobody fights */ quiet = false;
   private readonly lensOf: RoofLens; private readonly now = new Into(); private readonly body: HeroBody; private readonly people = new Map<Foe, FoeBody>(); private readonly dips = new Map<Foe, number>();
@@ -51,8 +54,8 @@ export class TrainGame implements PlayedGame {
   private cave = 0; private aside = 0; private swell = 0; private readonly glint = new EdgeLight();
   private time = 0; private drag = 1; private scrape = 0; private lifts = 0; private swung = 0; /** the terminus's lamp over the two of them as they talk: it still swings from the stop, slower and slower */ private readonly bulb = new THREE.PointLight(0xffb870, 0, 11, 1.5); private ducked = 0; private readonly slid = { x: 0, z: 0 };
 
-  private constructor(private readonly host: Host, readonly run: Run) {
-    const { fight, course } = run, phone = host.told.phone; this.fight = fight; this.hero = run.hero as Carrier; this.rides = run.rides; this.kit = new Kit(fight, true); /* (up here it is steel against steel: no bow, so no button for one) */ this.cars = run.ride.cars.map(() => new THREE.Matrix4());
+  private constructor(private readonly host: Host, readonly run: Run, private readonly other: OtherRide) {
+    this.id = other.id ?? 'roof'; const { fight, course } = run, phone = host.told.phone; this.fight = fight; this.hero = run.hero as Carrier; this.rides = run.rides; this.kit = new Kit(fight, true); /* (up here it is steel against steel: no bow, so no button for one) */ this.cars = run.ride.cars.map(() => new THREE.Matrix4());
     const cam = this.cam = new SpringCamera(run.place.phys), framing = new Framing(cam, fight), { scene, sun, rim, rail } = this; feel(fight, cam); cam.riding = true;
     this.body = new HeroBody(fight); new MovesBody(this.body, run.moves); this.him = this.body.body; this.ducks();
     this.world = new Scenery(course); this.world.group.matrixAutoUpdate = false; this.contact = new Contact(fight); this.throws();
@@ -60,8 +63,8 @@ export class TrainGame implements PlayedGame {
     scene.fog = this.fog; scene.add(this.world.group, this.train.group, this.sparks.group, sun, sun.target, this.hemi, rim, rim.target, ...this.lamps, this.bulb, this.him.group, this.contact.group, this.blur.mesh, rail);
     this.behind(); run.onTurn = (by) => { cam.ease(by); }; this.lensOf = new RoofLens(run, cam, framing, null); this.sounds(); this.world.update(0, run.at, this.air(), 0);
   }
-  static async open(host: Host): Promise<TrainGame> {
-    register(); const game = new TrainGame(host, await Run.open({ line: { crossings: 3, power: true }, against: 'blade', level: 2, seed: 'six-ten' }));
+  static async open(host: Host, other: OtherRide = {}): Promise<TrainGame> {
+    register(); const game = new TrainGame(host, await Run.open(other.ride ?? { line: { crossings: 3, power: true }, against: 'blade', level: 2, seed: 'six-ten' }), other);
     await Worn.on(game.him, 'ren-tao', { close: true }).catch((e: unknown) => { console.warn('his finished head does not come:', e); });
     game.glint.close.value = 0.15; game.glint.rimHue.value.set(1, 0.8, 0.55); game.glint.on(game.him.group); game.glint.on(game.rail);
     // (the line in the city's own surfaces, and the plate of the terminus. The bot has no screen to see them on)
@@ -115,7 +118,7 @@ export class TrainGame implements PlayedGame {
   draw(dt: number, k: number, p: Playing | null): void {
     const { run, fight, cam, lensOf, now, world: view, inverse, cars, sun, hemi, rim, fog, lamps, wind, host } = this, { ride, course, frame, brake, hero } = run, c = host.screen.camera, { renderer } = host.screen;
     host.input.consumeLook(this.looked); if ((p?.hands ?? 'all') !== 'none') cam.turn(this.looked.x, this.looked.y);
-    const world = fight.slowed(dt), own = fight.frozen ? 0 : world; lensOf.duel = c.aspect >= 1; /* (over his shoulder, both blades in the picture. An upright one is too narrow for it: the King was out of it one time in eight) */ lensOf.update(dt, k, c.aspect, host.input.move); const { mine, here, mid } = lensOf; now.set(frame.now); p?.draw?.(dt, k);
+    const world = fight.slowed(dt), own = fight.frozen ? 0 : world; lensOf.duel = c.aspect >= 1 && !!run.king; /* (over his shoulder, both blades in the picture. An upright one is too narrow for it: the King was out of it one time in eight) */ lensOf.update(dt, k, c.aspect, host.input.move); const { mine, here, mid } = lensOf; now.set(frame.now); p?.draw?.(dt, k);
     const s = run.at, v = ride.v, fast = clamp(v / 21, 0, 1), rock = about(course, s).stretch.sort === 'rock';
     inverse.copy(poseMatrix(mine)).invert(); view.group.matrix.copy(inverse); view.group.matrixWorldNeedsUpdate = true; ride.cars.forEach((x, i) => { const q = drawn(x, k); cars[i].copy(inverse).multiply(poseMatrix({ ...q, rot: x.pose.rot })); }); this.train.draw(cars);
     const lens = p?.lens?.(dt); if (lens) { c.position.set(lens.eye.x, lens.eye.y, lens.eye.z); c.rotation.set(lens.look.pitch, lens.look.yaw, lens.roll ?? 0, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; } else { const { eye, turned: t } = lensOf; c.position.set(eye.x, eye.y, eye.z); c.rotation.set(t.pitch, t.yaw, t.roll, 'YXZ'); c.fov = cam.fov; c.near = cam.near; }
@@ -144,7 +147,7 @@ export class TrainGame implements PlayedGame {
 
   /** a beam is coming, and he is not down yet: how long there is still (s), 1.3 at most. Null: nothing to press for */
   get beam(): number | null { const { run } = this, due = run.hero.dead || !run.hero.grounded ? null : run.passing.due(run.hero.pos); return due && due.t < 1.3 && due.t > 0.1 && !run.passing.duck.run ? due.t : null; }
-  private air() { const at = this.run.stretch; return at.sort === 'rock' ? AIR.rock : [AIR.before, AIR.gold, AIR.full][(at.crossing ?? 1) - 1]; }
+  private air() { const at = this.run.stretch; return this.other.air ? this.other.air(at) : at.sort === 'rock' ? AIR.rock : [AIR.before, AIR.gold, AIR.full][(at.crossing ?? 1) - 1]; }
   private play(id: Parameters<Host['told']['audio']['play']>[0], volume: number, pitch = 1): void { this.host.told.audio.play(id, { volume, pitch }); }
   /** his steps on the tin, his landings and his hook */ private steps!: HisSounds;
   private sounds(): void {
