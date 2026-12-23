@@ -5,7 +5,8 @@ export const brings = [HANDS];
 const story = (w) => w.p.evaluate(() => { const o = window.one, q = o?.visit?.quests; return { beat: o?.visit?.file.mine.live.get('beat')?.at.m1 ?? null, step: q?.step('m1')?.id ?? null, done: !!q?.done('m1'), talking: !!o?.words?.talking }; });
 const plays = (from, to, secs) => [`${from} to ${to}`, secs + 40, async (w) => {
   await w.p.evaluate(async (at) => { window.him = (await import(at)).plays(); }, w.brings[HANDS]); let was = '', t = {}; const end = Date.now() + secs * 1000, there = () => (to === 'end' ? t.over : t.beat === to);
-  while (Date.now() < end) { await w.wait(500); t = await w.p.evaluate(() => window.him.told()); if (t.beat !== was) { was = t.beat; w.say(`   ${t.beat}: at ${t.at}, health ${t.hp} %, ${t.foes} enemies, ${t.keys} keys`); } if (t.broke || there()) break; }
+  /* (each second who is alive, where, and in what state, as long as that changes: a beat that never ends says why) */ const MEN = () => { const g = window.one.game, f = (v) => v.toFixed(1), h = g.hero.pos; return `he ${f(h.x)} ${f(h.y)} ${f(h.z)} ${g.hero.st}, fighting ${g.fight.fighting}; ${g.fight.foes.map((x) => `${x.id}${x.alive ? '' : ' dead'}${x.line?.held ? ' hangs' : ''}${x.yielded ? ' yielded' : ''}${x.awake ? '' : ' asleep'} ${x.st} ${f(x.pos.x)} ${f(x.pos.y)} ${f(x.pos.z)}`).join('; ')}`; }; let men = '', n = 0;
+  while (Date.now() < end) { await w.wait(500); if (n++ % 2 === 0) { const is = await w.p.evaluate(MEN); if (is !== men) w.say(`      ${(men = is)}`); } t = await w.p.evaluate(() => window.him.told()); if (t.beat !== was) { was = t.beat; w.say(`   ${t.beat}: at ${t.at}, health ${t.hp} %, ${t.foes} enemies, ${t.keys} keys`); } if (t.broke || there()) break; }
   await w.p.evaluate(() => window.him.stop()); w.check(`by keys from ${from} to ${to}`, there() && !t.broke, `${JSON.stringify(t.took)} tries ${JSON.stringify(t.tries)}${t.broke ? ` ${t.broke}` : ''}`);
 }];
 export default [
