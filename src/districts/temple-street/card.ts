@@ -41,7 +41,7 @@ export const card: Card = {
   ],
   spots: {
     // where one arrives, the counter at the gold beater's, who gives work, something hidden
-    stop: mark(2.7, 12.9, -90), rise: mark(-2.6, 13, 0), trader: mark(-2.85, 6.5, -90), 'trader-keeper': mark(-5.35, 6.5, 90), tea: mark(-6.5, 3.55, 0), 'tea-keeper': mark(-6.5, 5.3, 180), contract: mark(-5.2, 17.3, -90), 'find 1': mark(-9.75, 31.2, 90), 'find 2': mark(-2.9, -12.4, 90), 'find 3': mark(-10.2, 12.6, 90), 'find 4': mark(-7.45, 10.05, 0), 'find 5': mark(-8.2, 44.4, 90), 'find 6': { ...mark(-7.7, -11.9, 90), at: toCity(-7.7, LOFT.y + 0.05, -11.9) },
+    /* (he sees the bowl under the coils, not the wall of papers) */ stop: mark(.1, 17.3, -79), rise: mark(-2.6, 13, 0), trader: mark(-2.85, 6.5, -90), 'trader-keeper': mark(-5.35, 6.5, 90), tea: mark(-6.5, 3.55, 0), 'tea-keeper': mark(-6.5, 5.3, 180), contract: mark(-5.2, 17.3, -90), 'find 1': mark(-9.75, 31.2, 90), 'find 2': mark(-2.9, -12.4, 90), 'find 3': mark(-10.2, 12.6, 90), 'find 4': mark(-7.45, 10.05, 0), 'find 5': mark(-8.2, 44.4, 90), 'find 6': { ...mark(-7.7, -11.9, 90), at: toCity(-7.7, LOFT.y + 0.05, -11.9) },
     // where the ledge is most open: the telescope
     lookout: mark(edge(-20) - 1.05, -20, 90),
     // a coil he lights at the candle rack; the flame stands under the hook

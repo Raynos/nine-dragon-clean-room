@@ -51,6 +51,8 @@ export class CityLight extends THREE.Light {
   readonly sky = common(new THREE.Color(0.1, 0.16, 0.26)); readonly ground = common(new THREE.Color(0.02, 0.03, 0.04)); readonly gain = common(0.4); /** the same for light that walls throw back, from one side and from all round: more by day (hours.ts) */ readonly thrown = common(0.4); readonly round = common(new THREE.Color(0, 0, 0)); readonly shine = common(0.4);
   /** the open sky's part on every face: times this, and at least so much of it, so that no wall sinks to black */
   readonly lift = common(new THREE.Vector2(1, 0));
+  /** at least so much of the sky at this hour (hour-light.ts), whatever the eye is used to */
+  least = 0;
   /** 0 by evening and night, 1 in full day: more sky gets in where only a little of it is seen, as under an awning or in the front of a shop. The open ground gains nothing.
    *  And a twentieth of the sky everywhere, since an open shop lies inside its house, where these grids know of no sky at all (a room he is in holds the sky at 0, zone/city/indoors.ts).
    *  Damp ground gives back its whole share of the sky too (material.ts `day`) */

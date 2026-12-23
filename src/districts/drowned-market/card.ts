@@ -24,7 +24,7 @@ export const card: Card = {
   // Hall degrees and metres from the middle. Ring 1 is walked at 25 to 29 m; whoever looks out from the middle has the shops before him
   spots: {
     // where one arrives; the shop, the place to eat, the givers of a story and of two contracts, each with 2 m round it
-    stop: mark(3.2, 38.8, 26.6, 0), shop: at(38.8, 16.9, 38.9, 0), 'shop-keeper': at(38.8, 16.9, 40.85, 180), noodles: at(38.8, 5.6, 38.9, 0), 'noodles-keeper': at(38.8, 5.6, 40.85, 180), story: at(38.8, -28.1, 28.9, 180), contract: at(38.8, 84.4, 28.9, 180), 'contract 2': at(38.8, -84.4, 28.9, 180),
+    /* (he looks along the ring and its shops) */ stop: mark(-5.2, 38.8, 27, -90), shop: at(38.8, 16.9, 38.9, 0), 'shop-keeper': at(38.8, 16.9, 40.85, 180), noodles: at(38.8, 5.6, 38.9, 0), 'noodles-keeper': at(38.8, 5.6, 40.85, 180), story: at(38.8, -28.1, 28.9, 180), contract: at(38.8, 84.4, 28.9, 180), 'contract 2': at(38.8, -84.4, 28.9, 180),
     // two camps with 4 m free, a patrol's two ends, an elite and a rare one. The hall's middle is Madam Rain's in mission 4, and a camp's after it
     'camp ring': at(38.8, 62, 27.4, 0), 'camp hall': at(0, 0, 3, 180), patrol: at(38.8, 150, 27, 90), 'patrol-end': at(38.8, -150, 27, -90), elite: at(38.8, -122, 27.2, 180), rare: at(0, 230, 25.5, 0),
     // without a fight: the boat, and eels to be caught between two stalls; a place to look from
