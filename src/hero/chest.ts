@@ -139,3 +139,19 @@ export function madeOf(W: Wardrobe, mat: number, ...cols: readonly RGB[]): void 
   }
 }
 export const silken = (W: Wardrobe, ...cols: readonly RGB[]): void => { madeOf(W, MAT.silk, ...cols); };
+
+/** Sleeves of another cloth than the coat (a vest over a shirt, new sleeves in an old jacket): the two colours end at a hem round the arm hole, where the sewn shoulder
+ *  (garments.ts) lets one run into the other. For an outfit's `fittings`, before anything else that lies on the shoulders */
+export function armholes(W: Wardrobe, coat: RGB, sleeve: RGB, edge: RGB = coat, at = 0.09): void {
+  const { B, gear: g } = W, s = B.s, M = B.rig.m, c = W.coat; if (!c) return; const end = c.base + (c.nu + 1) * c.rows, all = g.verts, p = new Vector3();
+  const paint = (v: number, col: RGB): void => { const k = clamp((g.col[v * 4] + g.col[v * 4 + 1] + g.col[v * 4 + 2]) / (coat[0] + coat[1] + coat[2] + sleeve[0] + sleeve[1] + sleeve[2]) * 2, 0.86, 1.04); for (let j = 0; j < 3; j++) g.col[v * 4 + j] = col[j] * k; };
+  for (const [sd, sx] of [['L', 1], ['R', -1]] as const) {
+    const a = B.limbRing('arm', sd, 0).c, way = B.limbRing('arm', sd, 1).c.clone().sub(a), l = way.lengthSq();
+    for (let v = c.base; v < all; v++) {
+      p.fromArray(g.pos, v * 3); if (g.mat[v] !== MAT.cloth || p.x * sx < M.sw - 0.09 * s || p.y < M.shY - 0.24 * s) continue;
+      const t = p.sub(a).dot(way) / l; if (v < end) paint(v, coat); else if (t < 0.45) paint(v, t < at ? coat : sleeve);
+    }
+    const m = g.mark(), r = (t: number, e: number): Ring => { const o = B.limbRing('arm', sd, t, e * s); return { ...o, s: t }; };
+    g.tube([r(at - 0.05, 0.007), r(at - 0.04, 0.0118), r(at + 0.005, 0.013), r(at + 0.02, 0.0122), r(at + 0.022, 0.006)], 16, { mat: MAT.cloth, skin: (q, _i, _a, _p, o) => { B.limbSkin('arm', sd, Math.max(0, q.s!), o); }, col: (_r, i, _a, o) => { const k = i === 4 ? 0.5 : 0.97; for (let j = 0; j < 3; j++) o[j] = edge[j] * k; } }); g.smooth(m);
+  }
+}
