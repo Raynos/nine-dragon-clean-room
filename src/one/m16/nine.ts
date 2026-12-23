@@ -29,7 +29,7 @@ export class Counting {
 class Windows {
   readonly tower: Tower | undefined; private readonly was = new Float32Array(TOWER.all * TOWER.wide).fill(-1); /** s since the first floor went, below 0: not yet */ out = -1; eye: number | null = null; hers: number | null = null;
   constructor(game: Game) { const g = game.scene.getObjectByName(TOWER_NAME); this.tower = g ? towers.get(g) : undefined; }
-  at(floor: number): number { if (floor > TALL.lit) return 0; const k = this.out < 0 ? 1 : clamp(1 - (this.out - ((TALL.lit - floor) / (TALL.lit - 1)) * (COUNT.sweep - COUNT.floor)) / COUNT.floor, 0, 1); return k * (0.8 + (this.eye !== null && Math.abs(floor - this.eye) < 0.6 ? 1.6 : 0) + (this.hers !== null && Math.abs(floor - this.hers) < 0.6 ? 0.8 : 0)); }
+  at(floor: number): number { if (floor > TALL.lit) return 0; const k = this.out < 0 ? 1 : clamp(1 - (this.out - ((TALL.lit - floor) / (TALL.lit - 1)) * (COUNT.sweep - COUNT.floor)) / COUNT.floor, 0, 1); return k * (1.15 + (this.eye !== null && Math.abs(floor - this.eye) < 0.6 ? 1.6 : 0) + (this.hers !== null && Math.abs(floor - this.hers) < 0.6 ? 0.8 : 0)); }
   paint(): void { const { tower } = this; if (!tower) return; let any = false; for (let f = 1; f <= TALL.lit; f++) { const k = this.at(f), i = (f - 1) * TOWER.wide; if (Math.abs(k - this.was[i]!) < 1e-3) continue; any = true; for (let w = 1; w <= TOWER.wide; w++) tower.set(f, w, k); this.was[i] = k; } if (any) tower.paint(); }
   get window(): Vec { return this.tower?.at(TALL.hers, TALL.window) ?? V(TALL.x + 14, TALL.y + 39.5 * 3.03, TALL.z); }
 }
