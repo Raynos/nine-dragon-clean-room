@@ -9,6 +9,7 @@ import { STOPS, byHand, paving } from './dressing';
 import { BACK, CEILING, FLOOR, HALF, LONG, OUT, spot } from './where';
 import { DARK, PLAN } from './plan';
 import { propStops } from './props';
+import { guards } from './rails';
 import states from './states.json';
 
 const TURN = OUT * Math.PI / 180;
@@ -29,5 +30,5 @@ const tamed = (l: Lamp): Lamp => {
 };
 export const shapes: Shapes = () => {
   const dark = isDark(), { look, lamps, prints, solids } = streetShapes(dark ? DARK : PLAN, byHand(dark)), own = solidsOf(); paving(look.wet);
-  return { look, lamps: lamps.map(tamed), prints, solids: [...solids, ...shade(), ...own.filter((q) => q.hx * q.hz > .2)], ground: { solids: own.map(solid) } };
+  return { look, lamps: lamps.map(tamed), prints, solids: [...solids, ...shade(), ...own.filter((q) => q.hx * q.hz > .2)], ground: { solids: [...own.map(solid), ...guards()] } };
 };
