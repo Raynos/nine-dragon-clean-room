@@ -1,0 +1,36 @@
+// Who lives in the First Station: they eat together, cook, mend, and carry rice in. The nearest to where he arrives come first: on a phone the end of
+// each list is left out. Data only; an id never changes once it is out. The people of the story are the missions'.
+import type { Vec } from '../../core/hook';
+import type { Does, Goes, People, Stands } from '../../zone/people';
+import { FLOOR, HALL, SHOPS, TABLE } from './where';
+
+const RAD = Math.PI / 180, on = (x: number, z: number): Vec => ({ x, y: FLOOR + 0.03, z });
+const stand = (id: string, x: number, z: number, deg: number, does: Does, role: Stands['role'], more: Partial<Stands> = {}): Stands => ({ id, at: on(x, z), facing: deg * RAD, does, role, dry: true, ...more });
+/** at a table: which row, on which side of it, how far along the hall */
+const eats = (row: 0 | 1, side: -1 | 1, z: number, does: Does = 'eat', more: Partial<Stands> = {}): Stands => stand(`table-${row}${side < 0 ? 'w' : 'e'}${Math.round(-z * 10)}`, TABLE.rows[row] + side * TABLE.bench, z, side < 0 ? 90 : -90, does, 'sitter', { seat: TABLE.seat, ...more });
+const TALK: readonly Does[] = ['eat', 'chats', 'eat', 'eat', 'chats'];
+/** one length of a table with most of its places taken */
+const table = (row: 0 | 1, [from, to]: readonly [number, number], first: number): Stands[] => {
+  const out: Stands[] = [];
+  for (let z = from + 0.8, i = first; z < to - 0.5; z += 1.24, i++) for (const side of [-1, 1] as const) if ((i * 2 + (side > 0 ? 1 : 0)) % 4) out.push(eats(row, side, z, TALK[(i + side + 5) % 5], (i + side) % 7 === 3 ? { child: true } : {}));
+  return out;
+};
+const KEEPS: readonly Does[] = ['pot', 'fold', 'sell', 'wash'];
+const keeper = (side: 'west' | 'east', i: number): Stands => { const [z] = SHOPS[side][i]!, west = side === 'west'; return stand(`shop-${side}-${i}`, west ? HALL.x0 - 0.95 : HALL.x1 + 0.95, z, west ? 90 : -90, KEEPS[(i + (west ? 0 : 2)) % 4]!, 'vendor'); };
+const goes = (id: string, along: Vec[], pace: number, more: Partial<Goes> = {}): Goes => ({ id, along, pace, dry: true, ...more });
+const L = TABLE.lengths;
+
+export const people: People = {
+  stands: [
+    stand('cook-1', -66.7, -2.35, 0, 'pot', 'vendor'), stand('cook-2', -64.5, -2.35, 0, 'pot', 'vendor'), ...table(1, L[3], 0), ...table(0, L[3], 2),
+    keeper('east', 2), keeper('east', 3), stand('buys-1', -57.3, -16.2, 90, 'over', 'customer'), ...table(0, L[2], 1), ...table(1, L[2], 3), keeper('east', 4), keeper('west', 2),
+    stand('board', -57.5, -26.4, 90, 'behind', 'watcher'), stand('talk-1', -58.3, -7.9, 200, 'tells', 'watcher'), stand('talk-2', -58.7, -9, 20, 'hears', 'watcher'),
+    ...table(1, L[1], 1), ...table(0, L[1], 0), keeper('west', 1), keeper('west', 0), keeper('east', 1), keeper('east', 0), ...table(0, L[0], 3), ...table(1, L[0], 2),
+  ],
+  rounds: [
+    goes('rice-1', [on(-59.2, 5.4), on(-58.4, 1.5), on(-58.4, -7), on(-58.4, -20), on(-58.4, -31.5)], 0.9, { carries: 'sack', stops: [{ at: 0, secs: 9 }, { at: 4, secs: 12 }] }),
+    goes('bowls', [on(-67.5, -8.6), on(-67.5, -17.5), on(-67.5, -26), on(-67.5, -34), on(-67.5, -42.4)], 1, { carries: 'crate', stops: [{ at: 0, secs: 10 }, { at: 4, secs: 9 }] }),
+    goes('round', [on(-67.5, -7.6), on(-63.8, -6), on(-58.7, -6), on(-58.7, -29), on(-61.6, -29)], 0.95, { stops: [{ at: 0, secs: 8 }, { at: 4, secs: 14, does: 'behind' }] }),
+    goes('child', [on(-70.6, -7.9), on(-67.5, -7.2), on(-61.6, -5.7), on(-58.4, -4)], 1.3, { child: true, stops: [{ at: 0, secs: 6 }, { at: 3, secs: 8 }] }),
+  ],
+};

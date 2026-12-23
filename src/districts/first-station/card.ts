@@ -16,7 +16,7 @@ export const card: Card = {
   id: 'first-station', number: 13, name: 'First Station', box: BOX, covers: [BOX], unpainted: [BOX], gone: [WOOD], stops: { stop: 'First Station' },
   // (facing: 0 looks along +z, to the front door; 180 to the far wall)
   spots: {
-    stop: mark(-67.5, -7.6, 180), shop: mark(-57.6, -16.6, 90), soup: mark(-65.6, -4.2, 0), story: mark(-67.5, -34.1, 0), contract: mark(-58, -44.6, 90),
+    stop: mark(-67.5, -7.6, 180), shop: mark(-57.6, -16.6, 90), soup: mark(-65.6, -4.2, 0), story: mark(-67.5, -34.1, 0), contract: mark(-58, -43, 90),
     telephone: mark(-50.4, -47.6, 0), doors: mark(DOORS.x, -56, 0), board: mark(-58.2, -25.3, 90), bunks: mark(-76, -13.2, -90), cable: mark(-76.9, -38.6, 180), front: mark(-75, 5.6, 0, 10), 'warm-wall': mark(-58, 5.6, 0),
   },
 };
