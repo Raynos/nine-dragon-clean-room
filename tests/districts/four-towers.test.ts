@@ -1,6 +1,7 @@
 // The Four Towers: the road and the servants' lane can be walked, the small door too, nobody is put into something solid, and it costs no more than it may.
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/four-towers/card';
+import { Ball } from '../../src/districts/four-towers/guests';
 import { people } from '../../src/districts/four-towers/people';
 import { zone } from '../../src/districts/four-towers/zone';
 import { A, DOOR, LANE, OUT, ROAD, ROCK, Y } from '../../src/districts/four-towers/plan';
@@ -15,8 +16,19 @@ test('one gets through the small door and to the end of the lane', () => {
 });
 test('nobody falls out of the ballroom: its glass is closed all round but for the door to the bridge, and that is free', () => {
   for (let i = 0; i < 720; i++) { const t = i / 360 * Math.PI, z = A.z + Math.cos(t) * 17.2, x = A.x + Math.sin(t) * 17.2; if (x > A.x && z > OUT.z0 - .1 && z < OUT.z1 + .1) continue; expect(clear(x, A.ball, z), `at ${i / 2} degrees`).toBeLessThan(.3); }
+  for (let i = 0; i < 72; i++) for (const r of [5.2, 7.5, 9.6]) { const t = i / 36 * Math.PI; expect(clear(A.x + Math.sin(t) * r, A.ball, A.z + Math.cos(t) * r), `the dancing floor at ${i * 5}, ${r} m`).toBeGreaterThan(1); }
   for (let x = 162; x < 169; x += .1) expect(clear(x, A.ball, A.z), `x ${x.toFixed(1)}`).toBeGreaterThan(1.5);
 });
+test('they dance for ten minutes, and no couple touches another, a column or a table; and they make room for him', () => {
+  const ball = new Ball(), pos = (id: string) => ball.all.find((g) => g.who.id.endsWith(`ball-${id}`))!.pos, mid = (k: number) => ({ x: (pos(`he-${k}`).x + pos(`she-${k}`).x) / 2, z: (pos(`he-${k}`).z + pos(`she-${k}`).z) / 2 }), him = { x: A.x + 7.4, y: A.ball + .03, z: A.z }; let least = 9, wall = 9, to = 9, moved = 0;
+  expect(new Set(ball.all.map((g) => g.who.id)).size).toBe(ball.all.length); console.log('guests', ball.all.length, 'on a phone', new Ball(true).all.length);
+  for (let t = 0; t < 600; t += 1 / 15) {
+    const was = mid(0); ball.now(1 / 15, t > 300 ? him : null); const now = Array.from({ length: 12 }, (_, k) => mid(k)); moved += Math.hypot(now[0]!.x - was.x, now[0]!.z - was.z);
+    for (let i = 0; i < 12; i++) { for (let k = i + 1; k < 12; k++) least = Math.min(least, Math.hypot(now[i]!.x - now[k]!.x, now[i]!.z - now[k]!.z)); wall = Math.min(wall, clear(now[i]!.x, A.ball, now[i]!.z)); if (t > 310) to = Math.min(to, Math.hypot(now[i]!.x - him.x, now[i]!.z - him.z)); }
+  }
+  expect(least, 'couple to couple').toBeGreaterThan(1.1); expect(wall, 'to a table or a chair').toBeGreaterThan(.6); expect(to, 'to him').toBeGreaterThan(.75); expect(moved).toBeGreaterThan(100);
+  for (let i = 0; i < 8; i++) { const a = (i + .5) / 8 * Math.PI * 2; for (let k = 0; k < 12; k++) expect(Math.hypot(mid(k).x - A.x - Math.cos(a) * 11.2, mid(k).z - A.z - Math.sin(a) * 11.2)).toBeGreaterThan(1.3); }
+}, 60_000);
 test('nobody is put into something solid at a named place', () => { for (const [name, { at }] of Object.entries(card.spots)) if (!name.endsWith('-keeper')) expect(clear(at.x, at.y, at.z), name).toBeGreaterThan(.45); });
 test('nobody who lives or waits here stands in something', () => {
   for (const { id, at, role } of people.stands) if (role !== 'sitter') expect(clear(at.x, at.y, at.z), id).toBeGreaterThan(.2);

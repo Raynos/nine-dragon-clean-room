@@ -65,10 +65,19 @@ function columns(s: Shape, front: readonly number[]): void {
 function drum(s: Shape, r0: number, y0: number, r1: number, y1: number, by: typeof PALE, n = 32): void {
   for (let i = 0; i < n; i++) { const p = (q: number, k: number, y: number): V3 => [A.x + Math.sin(k / n * 6.2832) * q, y, A.z + Math.cos(k / n * 6.2832) * q]; s.quad(p(r0, i, y0), p(r0, i + 1, y0), p(r1, i + 1, y1), p(r1, i, y1), by); }
 }
+/** polished stone in two pale colours by turns, a thread of dark between them, and a green lozenge where four meet */
+function inlay(s: Shape, at: readonly number[], n: number): void {
+  const r = dice(503), y = A.ball + .014, p = (q: number, k: number, up = 0): V3 => { const t = k / n * 6.2832; return [A.x + Math.sin(t) * q, y + up, A.z + Math.cos(t) * q]; }, cut = .012;
+  for (let i = 0; i + 1 < at.length; i++) for (let k = 0; k < n; k++) {
+    const a = at[i]!, b = at[i + 1]!, e = cut / b * n / 6.2832, m = between(r, .93, 1.05), by: typeof PALE = { scan: 'plain', tint: (i + k) % 2 ? [.6 * m, .54 * m, .44 * m] : [.4 * m, .33 * m, .24 * m], wet: 1, grime: .02 };
+    s.quad(p(a, k, -.003), p(a, k + 1, -.003), p(b, k + 1, -.003), p(b, k, -.003), BAND); s.quad(p(b - cut, k + e), p(b - cut, k + 1 - e), p(a + cut, k + 1 - e), p(a + cut, k + e), by);
+    if (i) { const h = .17, w = h / a * n / 6.2832; s.quad(p(a + h, k, .003), p(a, k + w, .003), p(a - h, k, .003), p(a, k - w, .003), JADE); }
+  }
+}
 /** the ballroom itself: a round floor with nothing on it. Rings of pale and green stone, eight columns, the lifts behind gold in the middle */
 function hall(s: Shape, g: number): void {
   const y = A.ball, ring = (r0: number, r1: number, up: number, by: typeof PALE): void => { for (let i = 0; i < 32; i++) { const p = (q: number, k: number): V3 => [A.x + Math.sin(k / 32 * 6.2832) * q, y + up, A.z + Math.cos(k / 32 * 6.2832) * q]; s.quad(p(r1, i), p(r1, i + 1), p(r0, i + 1), p(r0, i), by, { u0: i * .4, v0: r0 }); } };
-  ring(13, g + .5, .014, PALE); ring(12.4, 13, .014, BAND); ring(12.34, 12.4, .015, GOLD); ring(4.4, 12.34, .014, PALE); ring(4.34, 4.4, .015, GOLD); ring(2, 4.34, .014, BAND);
+  inlay(s, [13, 14.45, 15.9, g + .5], 40); ring(12.4, 13, .014, BAND); ring(12.34, 12.4, .015, GOLD); ring(4.4, 10.3, .012, BAND); inlay(s, [10.2, 11.27, 12.34], 32); ring(4.34, 4.4, .015, GOLD); ring(2, 4.34, .014, BAND);
   for (let i = 0; i < 32; i++) { const p = (q: number, k: number): V3 => [A.x + Math.sin(k / 32 * 6.2832) * q, A.lid - .02, A.z + Math.cos(k / 32 * 6.2832) * q]; s.quad(p(2, i), p(2, i + 1), p(g, i + 1), p(g, i), WALL); }
   for (let i = 0; i < 8; i++) { const t = (i + .5) / 8 * 6.2832; s.at([A.x + Math.cos(t) * 11.2, y, A.z + Math.sin(t) * 11.2], -t * 180 / Math.PI, () => { s.box([-.78, 0, -.78], [.78, 9.5, .78], JADE, { skip: 'yY', bevel: .06 }); s.box([-.86, 0, -.86], [.86, .3, .86], GOLD, { skip: 'y', bevel: .02 }); s.box([-.86, 8.9, -.86], [.86, 9.1, .86], GOLD, { bevel: .02 }); }); }
   for (const side of [0, 1, 2, 3] as const) face(s, side, 2.74, y, () => { s.box([-2.76, 0, -.1], [2.76, 9.5, 0], JADE, { skip: 'zyY' }); for (const x of [-1.35, 1.35]) { s.box([x - .85, .02, 0], [x + .85, 3, .05], GOLD, { skip: 'zy', bevel: .01 }); s.box([x - .012, .02, .05], [x + .012, 3, .056], BAND, { skip: 'z' }); } for (const x of [-2.5, 0, 2.5]) s.box([x - .12, 0, 0], [x + .12, 9.4, .08], ALABASTER, { skip: 'zyY' }); });

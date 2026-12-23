@@ -1,13 +1,14 @@
 // Who is on Tower Road: two at the house's door, one who cuts the trees, one who sweeps, an old guest with his bird. And behind the green door those who do the
 // work: they eat standing, they wash, they carry. The most important first (src/zone/people.ts says how it is read).
 import type { People, Stands } from '../../zone/people';
-import { LANE, RAFT, ROCK, Y } from './plan';
+import { HALL, LANE, RAFT, ROCK, Y } from './plan';
 
 const RAD = Math.PI / 180, N = 180, E = 90, S = 0, W = -90;
 const one = (id: string, x: number, z: number, turn: number, does: Stands['does'], y = Y, more: Partial<Stands> = {}): Stands => ({ id, at: { x, y: y + .03, z }, facing: turn * RAD, does, role: 'watcher', ...more });
 const way = (y: number, ...p: readonly (readonly [number, number])[]): { x: number; y: number; z: number }[] => p.map(([x, z]) => ({ x, y: y + .03, z }));
 const dry = { dry: true } as const;
 export const people: People = {
+  sky: [{ box: HALL, sky: 0 }],
   stands: [
     one('door-south', 137.1, -121.9, W, 'behind', RAFT, { ...dry, voice: 'shop' }), one('door-north', 137.1, -125.5, W, 'behind', RAFT, { ...dry, voice: 'porter' }),
     // at the hatch

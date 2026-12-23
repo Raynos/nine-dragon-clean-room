@@ -10,6 +10,8 @@ export const Y = 330.1, ROCK = 330, RAFT = 330.6;
 export const A = { x: 149.2, z: -123.8, half: 13, sill: 340, open: [368, 373.2], upper: 12, neck: 400, ball: 412, lid: 421.5, top: 422.9, r: 17.6 } as const;
 /** the way out of the ballroom to the red bridge: a hole in the glass on its east side, as Cloud Gardens (D20) asked for it. z from north to south, and how high */
 export const OUT = { x: 166.45, z0: -125.67, z1: -121.87, high: 3.2 } as const;
+/** all of the ballroom, wall to wall: its guests live in it, and no sky lights them */
+export const HALL = { min: { x: A.x - A.r, y: A.ball - 1, z: A.z - A.r }, max: { x: A.x + A.r, y: A.lid, z: A.z + A.r } } as const;
 /** the garden tower, north of it: set back twice towards the cliff, with a garden on each step. Each body: middle x, half its depth, half its width, from y to y */
 export const B = { x: 149.2, z: -153.5, bodies: [[149.2, 13, 12, 340, 382], [151.8, 10.4, 12, 382, 416], [153.2, 10, 8.5, 421.6, 453]], top: 454.7 } as const;
 /** the lobby's front stands here, and its back wall behind it */
