@@ -20,7 +20,6 @@ import { Dress } from './dress';
 import { Contact } from '../../yard/contact';
 import { Edge, closed, shuts } from './edge';
 import { came, marksFor, nearest } from './marks';
-import { letsGo } from '../../look/ready';
 import { cityIs } from './now';
 import { CityGround } from './stream';
 import { folder, waysFile } from './files';
@@ -60,7 +59,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const view: Scenery = {
     flash, scene, light, ready: true, makes: () => Promise.resolve(), anew: () => { day.set(day.now); },
     draw(dt) { dress.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); screen.pictures++; },
-    stop() { letsGo(renderer, scene); dress.dispose(); day.dispose(); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
+    stop() { dress.dispose(); day.dispose(); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
   };
   const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks, states: { show: (name, how) => dress.show(name, how) }, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
   await ground.round(from); took('round');
