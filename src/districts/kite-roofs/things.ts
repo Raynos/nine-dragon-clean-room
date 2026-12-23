@@ -42,6 +42,8 @@ export const THINGS: readonly Thing[] = [
 /** the set's other things: where the gang takes its toll, on the wind engine, and kites on the lofts' boards */
 export const MADE: readonly { name: KiteRoofsName; at: readonly [number, number, number]; turn: number; body?: readonly [number, number, number] }[] = [
   { name: 'toll-table', at: [176.3, STREET + .015, -125.2], turn: 180, body: BODY['toll-table'] }, { name: 'gauge-stand', at: [178.2, ENGINE.deck, -176.2], turn: 39, body: BODY['gauge-stand'] },
+  // what the kite cutters have brought down hangs on the yard's north wall, to be sold back
+  ...([['kite-hawk', 189.4], ['kite-goldfish', 193.6], ['kite-butterfly', 195]] as const).map(([name, x], i) => ({ name, at: [x, 396.7 + (i % 2) * .25, -130.42] as const, turn: 0 })),
   ...LEGS.map(([[x, , z]]) => ({ name: 'engine-foot' as const, at: [x, ENGINE.deck + .4, z] as const, turn: 239.3 })),
   ...([['kite-swallow', 0, -1], ['kite-goldfish', 0, 1], ['kite-hawk', 2, -1], ['kite-butterfly', 2, 1]] as const).map(([name, n, side]) => { const l = LOFTS[n]!; return { name, at: [l.x + side * 1.03, l.y + .35, l.z + .12] as const, turn: 0 }; }),
 ];

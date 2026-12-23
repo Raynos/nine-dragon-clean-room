@@ -107,8 +107,9 @@ function dusk(s: Shape): void {
 }
 /** scraps of paper the wind has left along both edges of the street */
 function litter(s: Shape): void {
-  for (let i = 0; i < 150; i++) {
-    const z = -178 + luck('scrap', i) * 79, edge = i % 2 ? -1 : 1, x = middle(z) + edge * (HALF - .2 - luck('scrap', i + 200) ** 2 * 1.1), a = luck('scrap', i + 400) * 6.28, w = .06 + luck('scrap', i + 600) * .09, y = STREET + .026, t = mod([[.62, .26, .2], [.3, .48, .4], [.7, .52, .25], [.7, .66, .55]] as const, i);
+  for (let i = 0; i < 240; i++) {
+    // (every second one lies with others, before a door or a post, the rest anywhere)
+    const heap = Math.floor(luck('scrap', i + 900) * 13), z = i % 4 < 2 ? -174 + heap * 5.6 + (luck('scrap', i) - .5) * 2.4 : -178 + luck('scrap', i) * 79, edge = i % 2 ? -1 : 1, x = middle(z) + edge * (HALF - .2 - luck('scrap', i + 200) ** 2 * 1.1), a = luck('scrap', i + 400) * 6.28, w = .06 + luck('scrap', i + 600) ** 2 * .13, y = STREET + .026, t = mod([[.62, .26, .2], [.3, .48, .4], [.7, .52, .25], [.7, .66, .55]] as const, i);
     const p = (q: number, r: number): V3 => [x + Math.cos(a + q) * r, y + luck('scrap', i + q) * .012, z + Math.sin(a + q) * r]; s.quad(p(4.7, w), p(3.1, w * 1.5), p(1.5, w), p(0, w * 1.4), { scan: 'plain', tint: [t[0], t[1], t[2]], grime: .25 }, { normal: [0, 1, 0] });
   }
 }
@@ -143,6 +144,17 @@ function lanterns(s: Shape): void {
     s.box([x - .13, y - .28, z - .13], [x + .13, y + .1, z + .13], { scan: 'plain', tint: [1, .62, .3], glow: .5 }, { bevel: .06 }); s.lamp({ at: [x - .1, y - .4, z], colour: [1, .66, .36], power: 30, reach: 9, kind: 'lamp' });
   }
 }
+/** The kite cutters' yard behind the houses: two lanterns on the walls, a line of glass across from wall to wall with what is left of three kites on it, and
+ *  cut paper all over the ground. The kites they mean to sell back hang on the north wall (things.ts) */
+function cutters(s: Shape): void {
+  for (const [x, wall, out] of [[191.6, -130.5, 1], [199.4, -122.6, -1]] as const) {
+    const z = wall + out * .7, y = 398.3; s.tube([[x, y + .5, wall], [x, y + .32, z]], .035, CANE, 5); s.tube([[x, y + .32, z], [x, y + .1, z]], .01, ROPE, 3);
+    s.box([x - .15, y - .32, z - .15], [x + .15, y + .1, z + .15], { scan: 'plain', tint: [1, .62, .3], glow: .5 }, { bevel: .06 }); s.lamp({ at: [x, y - .5, z + out * .3], colour: [1, .68, .4], power: 34, reach: 10, kind: 'lamp' });
+  }
+  const a: V3 = [200.6, 399.1, -130.4], b: V3 = [198.4, 398.9, -122.7], on = (t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - .4 * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; s.tube(Array.from({ length: 9 }, (_, i) => on(i / 8)), .01, ROPE, 3);
+  for (const [t, tint, long] of [[.24, [.74, .24, .14], 1.1], [.5, [.8, .55, .2], .8], [.73, [.16, .42, .42], 1.25]] as const) { const [x, y, z] = on(t), p: Paint = { scan: 'plain', tint: [...tint], grime: .3 }; for (const [d, w, l] of [[-.34, .3, .72], [.02, .26, 1], [.33, .2, .55]] as const) { const q: V3[] = [[x, y, z + d - w / 2], [x, y, z + d + w / 2], [x + .06, y - long * l, z + d + w * .2], [x + .06, y - long * l * .86, z + d - w * .35]]; s.quad(q[0]!, q[1]!, q[2]!, q[3]!, p); s.quad(q[1]!, q[0]!, q[3]!, q[2]!, p); } }
+  for (let i = 0; i < 90; i++) { const x = 187.6 + luck('cut', i) * 15, z = -130 + luck('cut', i + 100) * 6.8, a = luck('cut', i + 200) * 6.28, w = .06 + luck('cut', i + 300) ** 2 * .17, y = GROUND + .035 + luck('cut', i + 400) * .008, t = mod([[.62, .26, .2], [.3, .48, .4], [.7, .52, .25], [.7, .66, .55]] as const, i), p = (q: number, r: number): V3 => [x + Math.cos(a + q) * r, y, z + Math.sin(a + q) * r]; s.quad(p(4.7, w), p(3.1, w * 1.6), p(1.5, w * .6), p(0, w * 1.3), { scan: 'plain', tint: [t[0], t[1], t[2]], grime: .25 }, { normal: [0, 1, 0] }); }
+}
 /** The wind engine's slab and legs: iron, each leg on a plate (its foot is in things.ts), rings of struts with crosses between them, the head on top. As thick as the city's own, on which he stands */
 function tower(s: Shape): void {
   const iron: Paint = { scan: 'metal-flaking', tint: [1.75, .5, .36], wet: .25, grime: .35 }, dark: Paint = { scan: 'metal-sheet', tint: [.8, .78, .75], wet: .3, grime: .5 }, slab: Paint = { scan: 'concrete-cast', tint: [1.35, 1.25, 1.1], wet: .25, grime: .5 }, turn = 239.308;
@@ -164,7 +176,7 @@ export const shapes: Shapes = () => {
   const b = new Block({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
   HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); hall(roofs.walls); { const w = HOUSES[0]!; roofs.walls.at([182.3, 399.5, w.z - w.hz], 180, () => arm(roofs.walls, 14)); }
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
-  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); dusk(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); ropes(out); lanterns(out); tower(out); engineLamp(out); workshop(out);
+  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); dusk(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); ropes(out); lanterns(out); cutters(out); tower(out); engineLamp(out); workshop(out);
   // the fence to the gardens: cane, as high as two men
   for (let z = -170; z <= -98; z += .34) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) out.tube([[204.98, GROUND + y, -170], [204.98, GROUND + y, -98]], .05, DARK, 5);
   const ridge = new Shape(); ridgeLook(ridge, out); const all = [b.walls, roofs.walls, ridge, ground, out];

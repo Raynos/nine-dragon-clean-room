@@ -33,7 +33,7 @@ function swallow(g: Pen): void {
     line(g, INK, .022, [[e * .06, .5], [e * .55, .82], [e * 1.21, .96]]); g.beginPath(); g.moveTo(e * .06, .52); g.bezierCurveTo(e * .5, .9, e * .95, 1, e * 1.23, .98); g.bezierCurveTo(e * 1.08, .5, e * .72, .02, e * .1, -.2); g.strokeStyle = DEEP; g.lineWidth = .035; g.stroke();
   });
   fill(g, DEEP, () => { g.ellipse(0, .25, .2, .56, 0, 0, 7); }); fill(g, CREAM, () => { g.ellipse(0, .1, .12, .36, 0, 0, 7); }); for (let i = 0; i < 4; i++) line(g, DEEP, .02, [[-.09, .3 - i * .13], [0, .25 - i * .13], [.09, .3 - i * .13]]);
-  fill(g, RED, () => { g.ellipse(0, .82, .17, .18, 0, 0, 7); }); fill(g, INK, () => { g.moveTo(-.05, .97); g.lineTo(0, 1.09); g.lineTo(.05, .97); }); both((e) => fill(g, INK, () => { g.ellipse(e * .1, .85, .026, .026, 0, 0, 7); })); fill(g, CREAM, () => { g.ellipse(0, .7, .1, .06, 0, 0, 7); }); line(g, INK, .02, [[0, .66], [0, -.3]]);
+  fill(g, RED, () => { g.ellipse(0, .84, .125, .19, 0, 0, 7); }); fill(g, INK, () => { g.moveTo(-.05, .97); g.lineTo(0, 1.09); g.lineTo(.05, .97); }); both((e) => fill(g, INK, () => { g.ellipse(e * .07, .88, .022, .022, 0, 0, 7); })); fill(g, CREAM, () => { g.ellipse(0, .7, .1, .06, 0, 0, 7); }); line(g, INK, .02, [[0, .66], [0, -.3]]);
 }
 /** 1.4 x 2.5 m, its head up */
 function carp(g: Pen): void {
@@ -43,7 +43,7 @@ function carp(g: Pen): void {
   both((e) => { fan([e * .36, .42], [[e * .68, .3], [e * .69, .12], [e * .62, -.05], [e * .5, -.1]], TEAL); fan([e * .24, -.24], [[e * .5, -.38], [e * .48, -.54], [e * .36, -.6]], DARKTEAL); });
   fill(g, TEAL, body); g.save(); g.beginPath(); body(); g.clip();
   // scales in rows, each with a light rim; the belly's middle lighter
-  for (let r = 0; r < 20; r++) for (let k = -5; k <= 5; k++) { const x = (k + (r % 2) / 2) * .108, y = .6 - r * .066; fill(g, (r + k) % 3 ? TEAL : DARKTEAL, () => { g.ellipse(x, y, .058, .068, 0, 0, 7); }); g.beginPath(); g.ellipse(x, y, .053, .063, 0, Math.PI, 0); g.strokeStyle = '#ebc571'; g.lineWidth = .013; g.stroke(); }
+  for (let r = 0; r < 27; r++) for (let k = -7; k <= 7; k++) { const x = (k + (r % 2) / 2) * .08, y = .6 - r * .05; fill(g, Math.abs(k) < 2 ? '#2f9d95' : TEAL, () => { g.ellipse(x, y, .043, .052, 0, 0, 7); }); g.beginPath(); g.ellipse(x, y, .038, .047, 0, Math.PI, 0); g.strokeStyle = '#f3ce78'; g.lineWidth = .015; g.stroke(); }
   g.restore(); fill(g, DARKTEAL, () => { g.moveTo(0, 1.22); g.bezierCurveTo(.34, 1.16, .46, .85, .46, .66); g.quadraticCurveTo(0, .48, -.46, .66); g.bezierCurveTo(-.46, .85, -.34, 1.16, 0, 1.22); }); g.beginPath(); g.moveTo(.46, .66); g.quadraticCurveTo(0, .48, -.46, .66); g.strokeStyle = CREAM; g.lineWidth = .03; g.stroke();
   both((e) => { fill(g, CREAM, () => { g.ellipse(e * .24, .9, .062, .062, 0, 0, 7); }); fill(g, INK, () => { g.ellipse(e * .245, .905, .034, .034, 0, 0, 7); }); line(g, CREAM, .016, [[e * .06, 1.17], [e * .2, 1.23]]); });
   g.beginPath(); body(); g.strokeStyle = INK; g.lineWidth = .02; g.stroke(); line(g, INK, .016, [[0, 1.2], [0, -.9]]);
@@ -52,16 +52,18 @@ const luck = (n: number): number => { const s = Math.sin(n * 91.7 + 3.1) * 43758
 /** 3.4 x 2 m on dark plaster: a swallow that flies to the left, a quarter of its paint gone with the plaster */
 function onTheWall(g: Pen): void {
   const BLUE = '#46616a', SAND = '#b99669', RUST = '#99462e';
+  // (a broad brush: every corner of the wings is round)
+  const fill = (g: Pen, by: string, path: () => void): void => { g.beginPath(); path(); g.closePath(); g.fillStyle = by; g.fill(); if (by === BLUE) { g.strokeStyle = by; g.lineWidth = .075; g.stroke(); } };
   fill(g, BLUE, () => { g.moveTo(-.7, .12); g.bezierCurveTo(-.2, .55, .45, .95, 1.62, .92); g.bezierCurveTo(1.05, .62, .7, .3, .12, .06); }); fill(g, BLUE, () => { g.moveTo(-.62, -.05); g.bezierCurveTo(-.3, -.4, -.12, -.72, .3, -.96); g.bezierCurveTo(.4, -.55, .35, -.3, .1, -.08); });
   for (let i = 0; i < 8; i++) { const t = i / 7; line(g, i % 2 ? SAND : '#6d8288', .035, [[-.35 + t * .42, .22 - t * .12], [1.42 - t * .85, .82 - t * .52]]); if (i < 5) line(g, i % 2 ? SAND : '#6d8288', .03, [[-.4 + t * .4, -.12], [.22 + t * .12, -.82 + t * .5]]); }
   fill(g, BLUE, () => { g.moveTo(.1, .1); g.bezierCurveTo(.6, .05, 1.1, -.12, 1.65, -.5); g.bezierCurveTo(1.05, -.25, .8, -.16, .5, -.12); g.bezierCurveTo(.85, -.3, 1.1, -.5, 1.35, -.85); g.bezierCurveTo(.85, -.45, .4, -.2, .05, -.12); });
   fill(g, BLUE, () => { g.ellipse(-.42, .02, .72, .2, .06, 0, 7); }); fill(g, SAND, () => { g.ellipse(-.38, -.07, .56, .12, .06, 0, 7); }); fill(g, BLUE, () => { g.ellipse(-1.06, .1, .25, .2, 0, 0, 7); }); fill(g, RUST, () => { g.ellipse(-1.04, -.02, .22, .1, .1, 0, 7); }); fill(g, SAND, () => { g.moveTo(-1.28, .13); g.lineTo(-1.5, .05); g.lineTo(-1.27, .03); }); fill(g, INK, () => { g.ellipse(-1.13, .13, .03, .03, 0, 0, 7); });
-  g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 210; i++) { const x = (luck(i) - .5) * 3.4, y = (luck(i + 300) - .5) * 2, r = .015 + luck(i + 600) ** 3 * .16; g.globalAlpha = .55 + luck(i + 900) * .45; g.beginPath(); for (let k = 0; k < 9; k++) { const a = k / 9 * 6.283, q = r * (.6 + luck(i * 11 + k) * .8); g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fill(); } g.globalAlpha = 1;
+  g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 330; i++) { const x = (luck(i) - .5) * 3.4, y = (luck(i + 300) - .5) * 2, r = .015 + luck(i + 600) ** 3 * .16; g.globalAlpha = .55 + luck(i + 900) * .45; g.beginPath(); for (let k = 0; k < 9; k++) { const a = k / 9 * 6.283, q = r * (.6 + luck(i * 11 + k) * .8); g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fill(); } g.globalAlpha = 1;
 }
 /** cloth, bowed a little about its spine as the canes hold it */
 function cloth(w: number, h: number, bow: number): THREE.BufferGeometry { const g = new THREE.PlaneGeometry(w, h, 10, 6), p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const k = p.getX(i) / w * 2; p.setZ(i, -bow * k * k); } g.computeVertexNormals(); return g; }
 /** two tails, 2 m, that taper; they hang from the kite's foot and blow to the left as one comes from the stop */
-function tails(apart: number): THREE.BufferGeometry { return mergeGeometries([-1, 1].map((e) => { const g = new THREE.PlaneGeometry(1, 2, 1, 18), p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const down = (1 - p.getY(i)) / 2; p.setXYZ(i, e * apart + p.getX(i) * (.2 - down * .14) - down ** 1.4 * .85, -down * (e > 0 ? 1.55 : 1.8), 0); } g.computeVertexNormals(); return g; }))!; }
+function tails(apart: number): THREE.BufferGeometry { return mergeGeometries([-1, 1].map((e) => { const g = new THREE.PlaneGeometry(1, 2, 1, 18), p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const down = (1 - p.getY(i)) / 2; p.setXYZ(i, e * apart + p.getX(i) * (.13 - down * .1) - down ** 1.4 * .85, -down * (e > 0 ? 1.55 : 1.8), 0); } g.computeVertexNormals(); return g; }))!; }
 export interface Great { group: THREE.Group; draw(dt: number): void; end(): void }
 export function great(phone: boolean): Great {
   const group = new THREE.Group(), t = uniform(0), dots = phone ? 100 : 200, up = new THREE.Vector3(0, 1, 0), to = new THREE.Vector3(), foot = new THREE.Vector3(); group.name = 'the great kites';

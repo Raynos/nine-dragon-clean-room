@@ -24,7 +24,7 @@ const BOARDS = { min: { x: 178.5, y: WALK - 1, z: -205 }, max: { x: 182.1, y: WA
 const spot = (m: { x: number; z: number }, y: number) => (x: number, z: number) => ({ x: m.x + x, y, z: m.z + z }), at = spot(FOOT, STREET + .05), yard = spot(YARD, 395.05), beat = spot(BEAT.from, BEAT.from.y), from = (den: string) => (f: Foe): boolean => f.den === den;
 const man = (id: string, x: number, z: number, turn: number, on = at): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: on(x, z), facing: turn * RAD });
 /** He flies a kite whose line is dressed with ground glass, and cuts down everybody else's */
-const cutter = (x: number, z: number, turn: number): DenFoe => { const own = OWN.knives!; return { ...man('knives', x, z, turn, yard), own: { ...own, elite: true, name: 'Kite cutter', hp: own.hp * 4, dmg: 1.75 } }; };
+const cutter = (x: number, z: number, turn: number): DenFoe => { const own = OWN.knives!; return { ...man('knives', x, z, turn, yard), own: { ...own, elite: true, name: 'Kite cutter', hp: own.hp * 5, dmg: 2.5 } }; };
 /** the seller on the street, by the first houses (people.ts) */
 const SELLER = people.stands.find((p) => p.id === 'seller')!.at;
 export const zone: Ground = {

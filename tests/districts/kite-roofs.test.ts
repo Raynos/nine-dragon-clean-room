@@ -193,7 +193,7 @@ describe('what stands about on the roofs', () => {
     const far = (a: readonly [number, number, number], x: number, y: number, z: number): number => (Math.abs(a[1] - y) > 2.5 ? Infinity : Math.hypot(a[0] - x, a[2] - z));
     for (const t of THINGS) {
       const h = HOUSES.find((q) => Math.abs(t.at[0] - q.x) < q.hx && Math.abs(t.at[2] - q.z) < q.hz)!; expect([t.name, Math.abs(t.at[1] - h.top) < .05]).toEqual([t.name, true]); const big = t.body ? 1.25 : .8, keeps = (what: string, x: number, y: number, z: number, m = big): void => { expect([h.id, t.name, what, far(t.at, x, y, z) > m]).toEqual([h.id, t.name, what, true]); };
-      for (const s of people.stands) if (t.name !== 'kite-bench' || s.id !== 'pastes') keeps(s.id, s.at.x, s.at.y, s.at.z); for (const f of zone.finds!.hidden) keeps(f.id, f.on!.at.x, f.on!.at.y, f.on!.at.z);
+      for (const s of people.stands) if (t.name !== 'kite-bench' || s.id !== 'maker-morning') keeps(s.id, s.at.x, s.at.y, s.at.z); for (const f of zone.finds!.hidden) keeps(f.id, f.on!.at.x, f.on!.at.y, f.on!.at.z);
       for (const i of hooks) { const a = i.turn * Math.PI / 180; keeps(i.id, i.at[0] + Math.sin(a) * i.in!, i.floor, i.at[2] + Math.cos(a) * i.in!); } for (const p of PLANKS) for (const x of [p.x0 - .4, p.x1 + .4]) keeps('plank', x, p.y, p.z, 1);
       LOFTS.forEach((l, i) => { keeps('door', l.x + (i % 2 ? .9 : 0), l.y, l.z + (i % 2 ? 0 : .9), 1); const [x, z] = i % 2 ? [l.x - l.half, l.z] : [l.x, l.z - l.half]; expect([t.name, 'in a loft', Math.abs(t.at[0] - x) < l.half && Math.abs(t.at[2] - z) < l.half && Math.abs(t.at[1] - l.y) < 1]).toEqual([t.name, 'in a loft', false]); });
     }
