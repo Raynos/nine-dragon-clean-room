@@ -1,7 +1,9 @@
 // The map of the whole city is data: one chart for each district. A mission whose place no chart names would have no mark on it.
 import { expect, it } from 'vitest';
-import { districtOf, floorAt, middle, SHEETS } from '../../src/mmo/hud/city-map';
+import { districtOf, floorAt, middle, names, SHEETS, touch, type Name } from '../../src/mmo/hud/city-map';
 import { CARDS } from '../../src/zone/city/district';
+import { SPOTS } from '../../src/night/spots';
+import { free } from '../../src/one/m3/ground';
 import { story } from '../../src/zone/book';
 
 const all = Object.entries(SHEETS);
@@ -15,6 +17,23 @@ it('knows the district of every mission of the main story', () => {
 });
 it('calls each district as its card does, and has it near the box on that card', () => {
   for (const c of CARDS) { const s = SHEETS[c.partOf ?? c.id]!; expect(s, c.id).toBeDefined(); expect([s.number, s.name]).toEqual([c.number, c.name]); }
+});
+it('knows the spot of each travel stop in a place of its own', () => {
+  const spots: Record<string, object> = { 'night-market': SPOTS, 'stair-street': free.ground.spots! };
+  const all = Object.values(SHEETS).flatMap((s) => s.within ?? []); expect(all.length).toBeGreaterThan(1); for (const w of all) if (w.spot) expect(spots[w.place], w.place).toHaveProperty([w.spot]);
+});
+/** a bit wider than the real letters */
+const letters = (dpr: number) => (t: string, size: number): number => t.length * size * dpr * 0.54;
+const PAPERS = { desktop: { w: 1200, h: 620, dpr: 1 }, laptop: { w: 920, h: 540, dpr: 1 }, sharp: { w: 1840, h: 1080, dpr: 2 }, phone: { w: 1050, h: 1350, dpr: 3 }, sideways: { w: 1560, h: 840, dpr: 3 } };
+it.each(Object.entries(PAPERS))('sets no two names on each other, and leaves none out: %s', (_, paper) => {
+  const ids = Object.keys(SHEETS), one = ['dragon-gate', 'red-door', 'west-market', 'night-market', 'station-road', 'new-tower'], small = paper.w / paper.dpr < 620, bad: string[] = [];
+  for (const open of [['dragon-gate'], one, ids]) for (const at of ids) for (const floor of small ? [SHEETS[at]!.floor] : [0, 1, 2, 3]) {
+    const him = { ...middle(SHEETS[at]!), floor: SHEETS[at]!.floor, facing: 0, district: at }, stops = open.map((id) => ({ id, name: id, district: id, at: middle(SHEETS[id]!), found: true }));
+    const parts = [0, 1, 2, 3].map((i) => (i === floor ? (small ? 4.2 : 1.7) : 1)), set: Name[] = names(paper, parts, floor, { open, him, goal: { district: one[3]!, name: '' }, stops }, letters(paper.dpr)), said = `${at}, floor ${floor}, ${open.length} open: `;
+    for (const [i, a] of set.entries()) for (const b of set.slice(i + 1)) if (touch(a, b)) bad.push(`${said}${a.name} on ${b.name}`);
+    for (const id of ids) if ((!small || SHEETS[id]!.floor === floor) && !set.some((n) => n.id === id && !n.dot)) bad.push(`${said}no ${id}`);
+  }
+  expect([...new Set(bad)]).toEqual([]);
 });
 it('puts a height on the right one of its four floors', () => {
   expect([80, 0, -58, -200].map(floorAt)).toEqual([0, 1, 2, 3]); expect(middle(SHEETS['dragon-gate']!).z).toBeGreaterThan(70);

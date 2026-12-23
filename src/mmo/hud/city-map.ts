@@ -11,7 +11,7 @@ type XZ = readonly [number, number];
 interface Drawn { at: XZ; lines: readonly (readonly XZ[])[]; red?: readonly (readonly XZ[])[] }
 export interface Sheet {
   number: number; name: string; levels: XZ; /** 0 is the highest */ floor: number; /** the places in it that quests and missions name */ places: readonly string[];
-  /** a travel stop that counts as found once that mission is done, for he was there in it: the spot's name, and the mission; true: from the start, as trains go there */ known?: Readonly<Record<string, string | true>>; /** other levels, once that quest is done */ later?: { after: string; levels: XZ };
+  /** a travel stop that counts as found once that mission is done, for he was there in it: the spot's name, and the mission; true: from the start, as trains go there */ known?: Readonly<Record<string, string | true>>; /** free places of their own that lie in it, with the travel stop there, if they have one: a spot of that place; its post stands at his right hand, or at his `left` */ within?: readonly { place: string; name: string; at?: XZ; spot?: string; left?: boolean }[]; /** as long as that quest is not done he gets only into a part of it */ part?: { word: string; until: string }; /** other levels, once that quest is done */ later?: { after: string; levels: XZ };
   drawn?: readonly Drawn[]; /** the railway: along x, on legs, with a train on it */ rail?: { z: number; up: number; from: number; to: number; legs: readonly number[]; train: XZ };
   /** its lowest and its highest floor over the start square */ up: XZ; outline: readonly (readonly XZ[])[];
 }
@@ -30,9 +30,65 @@ const HALF = 250, FONT = 'system-ui, sans-serif';
 const COLOURS = { open: '#6b4a22', edge: '#e9b95c', here: '#a0702c', hereEdge: '#ffe2a0', shut: '#1f1819', shutEdge: '#5d4c42', line: '#d8b67a', red: '#ff5a48', goal: '#ffcf5a', stop: '#63e6d2' };
 type On = (x: number, z: number, up?: number) => [number, number];
 
+/** what lies on the map as a rectangle, in the paper's own dots: its middle, its foot, half its width, its height */
+export interface Box { x: number; foot: number; half: number; high: number }
+/** a name there: the district it chooses, its lines and the size of the first */
+export interface Name extends Box { id: string; name: string; size: number; free: boolean; /** a place of its own in the district: its dot */ dot?: [number, number] }
+interface Floor { at: On; cy: number; from: number; to: number; /** its corners: far left, far right, near right, near left */ c: [number, number][] }
+type Look = Pick<City, 'open' | 'him' | 'goal' | 'stops'>;
+/** is it a small one: a phone, where only one floor shows its names */
+const isSmall = ({ w, dpr }: Paper): boolean => w / dpr < 620;
+/** the four floors on this paper, each as high as its part */
+export function floors(paper: Paper, parts: readonly number[]): { all: Floor[]; k: number; left: number } {
+  const { w, h: high, dpr } = paper, small = isSmall(paper), left = small ? 4 * dpr : 150 * dpr, wide = w - left - (small ? 4 : 14) * dpr, lean = wide * (small ? 0.06 : 0.1), k = (wide - 2 * lean) / (2 * HALF), unit = high / parts.reduce((a, b) => a + b, 0); let y0 = 0;
+  const all = parts.map((part): Floor => {
+    const tall = unit * part, head = (small ? 17 : 6) * dpr, deep = Math.max(6 * dpr, tall - head - 12 * dpr), cx = left + wide / 2, cy = y0 + head + deep / 2, at: On = (x, z, up = 0) => [cx + x * k - (z / HALF) * lean, cy + (z * deep) / (2 * HALF) - up * k], from = y0; y0 += tall;
+    return { at, cy, from, to: y0, c: [at(-HALF, -HALF), at(HALF, -HALF), at(HALF, HALF), at(-HALF, HALF)] };
+  });
+  return { all, k, left };
+}
+export const touch = (a: Box, b: Box, gap = 0): boolean => Math.abs(a.x - b.x) < a.half + b.half + gap && a.foot - a.high < b.foot + gap && b.foot - b.high < a.foot + gap;
+/** how far a name may go from the place it means, in its own heights; the nearest first */
+const SHIFTS = Array.from({ length: 33 }, (_, i) => (i - 16) / 8).flatMap((up) => Array.from({ length: 25 }, (_, i) => (i - 12) / 4).map((side) => [side, up] as const)).sort((a, b) => Math.hypot(a[0] * 1.3, a[1]) - Math.hypot(b[0] * 1.3, b[1]));
+/** The names on the floors that show any. None touches another, nor him, the goal or a travel stop: what is open is set first, with the places in it, and a name that finds no room stays away (tests/mmo/city-map.test.ts: none does). */
+export function names(paper: Paper, parts: readonly number[], floor: number, { open, him, goal, stops }: Look, wide: (text: string, size: number, weight: number) => number): Name[] {
+  const { dpr } = paper, small = isSmall(paper), { all, left } = floors(paper, parts), set: Name[] = [], taken: Box[] = [];
+  const on = (district: string | null | undefined): Floor | undefined => all[SHEETS[district ?? '']?.floor ?? -1];
+  for (const t of stops) if (t.found) { const f = on(t.district); if (f) { const [x, y] = f.at(t.at.x, t.at.z); taken.push({ x, foot: y + 8 * dpr, half: 8 * dpr, high: 16 * dpr }); } }
+  if (him) { const [x, y] = all[him.floor]!.at(him.x, him.z); taken.push({ x, foot: y + 9 * dpr, half: 9 * dpr, high: 18 * dpr }); }
+  if (goal) { const f = on(goal.district); if (f) { const m = goal.at ?? middle(SHEETS[goal.district]!), [x, y] = f.at(m.x, m.z); taken.push({ x, foot: y - 5 * dpr, half: 9 * dpr, high: 18 * dpr }); } }
+  all.forEach(({ at, c }, f) => {
+    if (small && f !== floor) return; const here = Object.entries(SHEETS).filter(([, s]) => s.floor === f), before = set.length;
+    // (a floor too full for its letters gets smaller ones, all of it)
+    for (const size of small ? [12.5, 12] : f === floor ? [15, 13.5, 12] : [13.5, 12.75, 12]) { set.length = before; if (fills(size)) return; }
+    function fills(size: number): boolean {
+    let all = true;
+    const put = (want: Omit<Name, 'x' | 'foot'>, x0: number, foot: number): void => {
+      const { half, high } = want, min = left + half - (small ? 0 : 20 * dpr), max = paper.w - half - 3 * dpr;
+      for (const [side, up] of SHIFTS) {
+        const box = { x: Math.max(min, Math.min(max, x0 + side * 28 * dpr)), foot: foot + up * 28 * dpr, half, high }; if (box.foot - high < c[0]![1] - 14 * dpr || box.foot > c[2]![1] + 9 * dpr) continue;
+        if (![...taken, ...set].some((b) => touch(box, b, 2 * dpr))) { set.push({ ...want, ...box }); return; }
+      }
+      all = false;
+    };
+    const his = (is: boolean): void => { for (const [id, s] of here) { if (open.includes(id) !== is) continue;
+      const m = middle(s), [x, y] = at(m.x, m.z), high = size * 2.1 * dpr; put({ id, name: s.name, size, free: open.includes(id), half: Math.max(wide(s.name, size, 700), wide('Level 00-00', size * 0.86, 600)) / 2, high }, x, y + high / 2);
+    } };
+    his(true);
+    // (a place of its own in it, by its own name: a dot, and the name by it)
+    for (const [id, s] of here) for (const q of s.within ?? []) {
+      if (q.name === s.name || !open.includes(id)) continue; const m = q.at ? { x: q.at[0], z: q.at[1] } : middle(s), dot = at(m.x, m.z), px = size * 0.92; put({ id, name: q.name, size: px, free: true, half: wide(q.name, px, 600) / 2, high: px * dpr, dot }, dot[0], dot[1] + (px + 9) * dpr);
+    }
+    his(false);
+    return all;
+    }
+  });
+  return set;
+}
+
 export class CityMap {
   /** the card beside it, or under it on a phone */ readonly card = h('aside', 'mmo-city');
-  private at = ''; private over = ''; private parts = [1, 1, 1, 1]; private readonly paths: { id: string; path: Path2D }[] = []; private strips: { floor: number; from: number; to: number }[] = []; private cardIs = ''; private hatch: CanvasPattern | null = null; private beat = 0;
+  private at = ''; private over = ''; private parts = [1, 1, 1, 1]; private readonly paths: { id: string; path: Path2D }[] = []; private strips: { floor: number; from: number; to: number }[] = []; private cardIs = ''; private hatch: CanvasPattern | null = null; private gold: CanvasPattern | null = null; private beat = 0;
   /** `leaving`: he sets off, and the map has to shut first: it holds the game, and the dark over a journey lifts only once the game goes on */
   constructor(private readonly mmo: Mmo, private readonly leaving: () => void = () => {}) {}
   private get city(): City { return this.mmo.city!; }
@@ -40,14 +96,20 @@ export class CityMap {
   /** it opens at the district he is in */
   opens(): void { this.at = this.city.him?.district ?? this.city.goal?.district ?? Object.keys(SHEETS)[0]!; this.over = ''; this.cardIs = ''; this.parts = [0, 1, 2, 3].map((i) => (i === this.floor ? 2 : 1)); this.fill(); }
   /** the district there, in the paper's own dots; a strip that is not open yet gives any district of its floor */
-  private find(x: number, y: number): string | null { for (const { id, path } of [...this.paths].reverse()) if (this.g?.isPointInPath(path, x, y)) return id; return null; }
+  private find(x: number, y: number): string | null { const said = this.said(x, y); if (said) return said; for (const { id, path } of [...this.paths].reverse()) if (this.g?.isPointInPath(path, x, y)) return id; return null; }
+  /** a name he points at, else a travel stop with a finger's width round it: these go before the ground they lie on, which may be a neighbour's */
+  private said(x: number, y: number): string | null {
+    const own = this.names.find((n) => touch(n, { x, foot: y, half: 0, high: 0 }, this.finger / 5)); if (own) return own.id;
+    const far = ({ p }: { p: [number, number] }): number => Math.hypot(p[0] - x, p[1] - y), near = this.dots.reduce<(typeof this.dots)[number] | null>((a, b) => (!a || far(b) < far(a) ? b : a), null); return near && far(near) < this.finger ? near.id : null;
+  }
+  private names: Name[] = []; private dots: { id: string; p: [number, number] }[] = []; private finger = 22;
   private g: CanvasRenderingContext2D | null = null;
   points(x: number, y: number): void { this.over = this.find(x, y) ?? ''; }
   leaves(): void { this.over = ''; }
   press(x: number, y: number): void {
-    const strip = this.strips.find((s) => y >= s.from && y < s.to), hit = this.find(x, y), open = strip && strip.floor === this.floor; let id = hit;
+    const said = this.said(x, y), strip = this.strips.find((s) => y >= s.from && y < s.to), hit = said ?? this.find(x, y), open = strip && strip.floor === this.floor; let id = hit;
     // (a strip is too low to hit one district of it: it opens first, at the one that matters most there)
-    if (strip && !open && (this.small || !hit)) { const on = Object.entries(SHEETS).filter(([, s]) => s.floor === strip.floor).map(([k]) => k), { him, goal, open: free } = this.city; id = on.find((k) => k === him?.district) ?? on.find((k) => k === goal?.district) ?? on.find((k) => free.includes(k)) ?? on[0]!; }
+    if (!said && strip && !open && (this.small || !hit)) { const on = Object.entries(SHEETS).filter(([, s]) => s.floor === strip.floor).map(([k]) => k), { him, goal, open: free } = this.city; id = on.find((k) => k === him?.district) ?? on.find((k) => k === goal?.district) ?? on.find((k) => free.includes(k)) ?? on[0]!; }
     if (id) { this.at = id; this.over = ''; this.fill(); }
   }
   /** up and down through the floors, left and right along one */
@@ -55,14 +117,17 @@ export class CityMap {
     const now = SHEETS[this.at]!, m = middle(now), all = Object.entries(SHEETS).map(([id, s]) => ({ id, s, ...middle(s) })), on = all.filter((q) => (dy ? q.s.floor === Math.max(0, Math.min(3, now.floor + dy)) : q.s.floor === now.floor && (q.x - m.x) * dx > 0));
     const next = on.sort((a, b) => Math.hypot(a.x - m.x, a.z - m.z) - Math.hypot(b.x - m.x, b.z - m.z))[0]; if (next) { this.at = next.id; this.over = ''; this.fill(); }
   }
+  /** only a part of it is open: which */
+  private part(id: string): string | null { const p = SHEETS[id]!.part; return p && this.city.open.includes(id) && !this.city.done(p.until) ? p.word : null; }
   private levels(id: string): string { const s = SHEETS[id]!, [a, b] = s.later && this.city.done(s.later.after) ? s.later.levels : s.levels; return `${a}–${b}`; }
 
   /** the card: what he has chosen, and where he can go from here */
   private fill(): void {
-    const id = this.at, s = SHEETS[id]!, { open, goal, him, stops, go, not } = this.city, free = open.includes(id), mine = stops.filter((t) => t.district === id && t.found), lost = stops.filter((t) => t.district === id && !t.found).length, area = this.mmo.area;
+    const id = this.at, s = SHEETS[id]!, { open, goal, him, stops, go, not } = this.city, free = open.includes(id), mine = stops.filter((t) => t.district === id && t.found), lost = stops.filter((t) => t.district === id && !t.found), part = this.part(id), area = this.mmo.area;
     const is = JSON.stringify([id, free, goal, him?.district, mine, lost, not, area?.found]); if (is === this.cardIs) return; this.cardIs = is;
     this.card.replaceChildren(h('strong', '', s.name), h('span', '', `${FLOORS[s.floor]![0]}, level ${this.levels(id)}`),
-      ...(him?.district === id ? [h('p', 'him', 'You are here')] : []), ...(goal?.district === id ? [h('p', 'goal', `Main quest: ${goal.name}`)] : []), ...(free ? [] : [h('p', 'dim', 'Still closed')]), ...(lost ? [h('p', 'dim', lost > 1 ? `${lost} travel stops not found yet` : 'Travel stop not found yet')] : []), ...(not && mine.some((t) => t.train && !t.here) ? [h('p', 'dim', 'By train from any stop you have found')] : []),
+      ...(him?.district === id ? [h('p', 'him', 'You are here')] : []), ...(goal?.district === id ? [h('p', 'goal', `Main quest: ${goal.name}`)] : []), ...(free ? part ? [h('p', 'dim', part)] : [] : [h('p', 'dim', 'Still closed')]),
+      ...lost.map((t) => h('p', 'dim', t.far !== undefined ? `Travel post ${t.name}: walk up to it, ${t.far} m from you` : `Travel post ${t.name}: walk there once, then you can travel to it`)), ...(not && mine.some((t) => t.train && !t.here) ? [h('p', 'dim', 'By train from any stop you have found')] : []),
       ...(area?.id === id ? area.found.map((f) => h('p', 'dim', `${f.word} ${f.have}/${f.of}`)) : []),
       ...(go ? mine.filter((t) => !t.here).map((t) => { const b = h('button', '', not ?? `${t.train ? 'By train' : 'Travel'}: ${t.name}`); b.type = 'button'; b.disabled = !!not; b.addEventListener('click', (e) => { e.stopPropagation(); this.leaving(); go(t.id); }); return b; }) : []));
   }
@@ -71,36 +136,29 @@ export class CityMap {
   draw(g: CanvasRenderingContext2D, { w, h: high, dpr }: Paper, dt: number): void {
     this.g = g; this.beat += dt; this.fill(); const small = (this.small = w / dpr < 620), chosen = this.over || this.at, floor = this.floor, { him, goal, open, stops } = this.city;
     const wants = [0, 1, 2, 3].map((i) => (i === floor ? (small ? 4.2 : 1.7) : 1)); this.parts = this.parts.map((p, i) => p + (wants[i]! - p) * Math.min(1, dt * 9));
-    this.hatch ??= hatched(g); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, high); g.lineJoin = 'round'; g.lineCap = 'round'; this.paths.length = 0; this.strips = [];
-    const left = small ? 4 * dpr : 150 * dpr, wide = w - left - (small ? 4 : 14) * dpr, lean = wide * (small ? 0.06 : 0.1), k = (wide - 2 * lean) / (2 * HALF), unit = high / this.parts.reduce((a, b) => a + b, 0), ons: On[] = []; let y0 = 0;
+    this.hatch ??= hatched(g, COLOURS.shut, '#342829'); this.gold ??= hatched(g, '#2a1d14', '#a0742e'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, high); g.lineJoin = 'round'; g.lineCap = 'round'; this.paths.length = 0; this.strips = [];
+    const { all, k } = floors({ w, h: high, dpr }, this.parts), ons = all.map((f) => f.at);
     const text = (t: string, x: number, y: number, size: number, fill: string, weight = 600, align: CanvasTextAlign = 'center'): void => { g.font = `${weight} ${size * dpr}px ${FONT}`; g.textAlign = align; g.textBaseline = 'alphabetic'; g.lineWidth = 3.4 * dpr; g.strokeStyle = '#0b0809'; g.strokeText(t, x, y); g.fillStyle = fill; g.fillText(t, x, y); };
-    const labels: (() => void)[] = [];
     for (let f = 0; f < 4; f++) {
-      const tall = unit * this.parts[f]!, on = f === floor, head = (small ? 17 : 6) * dpr, deep = Math.max(6 * dpr, tall - head - 12 * dpr), cx = left + wide / 2, cy = y0 + head + deep / 2, at: On = (x, z, up = 0) => [cx + x * k - (z / HALF) * lean, cy + (z * deep) / (2 * HALF) - up * k]; ons.push(at);
-      this.strips.push({ floor: f, from: y0, to: y0 + tall }); y0 += tall;
-      const c = [at(-HALF, -HALF), at(HALF, -HALF), at(HALF, HALF), at(-HALF, HALF)] as const, sheet = new Path2D(); c.forEach(([x, y], i) => (i ? sheet.lineTo(x, y) : sheet.moveTo(x, y))); sheet.closePath();
-      g.fillStyle = '#050404'; g.fillRect(c[3][0], c[3][1], c[2][0] - c[3][0], 6 * dpr); g.fillStyle = '#171112'; g.fill(sheet); g.lineWidth = (on ? 1.8 : 1.1) * dpr; g.strokeStyle = on ? '#e9b95c' : '#54401f'; g.stroke(sheet);
-      const [name, how] = FLOORS[f]!; if (small) text(`${name}, ${how}`, c[0][0] + 2 * dpr, c[0][1] - 5 * dpr, 12, on ? '#ffd98a' : '#b5a486', 600, 'left'); else { text(name, 4 * dpr, cy - 3 * dpr, 16, on ? '#ffd98a' : '#d9c8a6', 700, 'left'); text(how, 4 * dpr, cy + 15 * dpr, 13, '#a39376', 500, 'left'); }
-      const here = Object.entries(SHEETS).filter(([, s]) => s.floor === f), said: [number, number, number, number][] = [];
+      const { at, cy, c, from, to } = all[f]!, on = f === floor; this.strips.push({ floor: f, from, to });
+      const sheet = new Path2D(); c.forEach(([x, y], i) => (i ? sheet.lineTo(x, y) : sheet.moveTo(x, y))); sheet.closePath();
+      g.fillStyle = '#050404'; g.fillRect(c[3]![0], c[3]![1], c[2]![0] - c[3]![0], 6 * dpr); g.fillStyle = '#171112'; g.fill(sheet); g.lineWidth = (on ? 1.8 : 1.1) * dpr; g.strokeStyle = on ? '#e9b95c' : '#54401f'; g.stroke(sheet);
+      const [name, how] = FLOORS[f]!; if (small) text(`${name}, ${how}`, c[0]![0] + 2 * dpr, c[0]![1] - 5 * dpr, 12, on ? '#ffd98a' : '#b5a486', 600, 'left'); else { text(name, 4 * dpr, cy - 3 * dpr, 16, on ? '#ffd98a' : '#d9c8a6', 700, 'left'); text(how, 4 * dpr, cy + 15 * dpr, 13, '#a39376', 500, 'left'); }
+      const here = Object.entries(SHEETS).filter(([, s]) => s.floor === f);
       for (const [id, s] of here) {
         const path = new Path2D(); for (const ring of s.outline) { ring.forEach(([x, z], i) => { const p = at(x, z); if (i) path.lineTo(...p); else path.moveTo(...p); }); path.closePath(); } this.paths.push({ id, path });
-        const free = open.includes(id), his = him?.district === id; g.fillStyle = his ? COLOURS.here : free ? COLOURS.open : this.hatch ?? COLOURS.shut; g.fill(path, 'evenodd'); g.lineWidth = (chosen === id ? 2.6 : 1.3) * dpr; g.strokeStyle = chosen === id ? '#fff1d6' : his ? COLOURS.hereEdge : free ? COLOURS.edge : COLOURS.shutEdge; g.stroke(path);
+        const free = open.includes(id), his = him?.district === id; g.fillStyle = his ? COLOURS.here : this.part(id) ? this.gold ?? COLOURS.shut : free ? COLOURS.open : this.hatch ?? COLOURS.shut; g.fill(path, 'evenodd'); g.lineWidth = (chosen === id ? 2.6 : 1.3) * dpr; g.strokeStyle = chosen === id ? '#fff1d6' : his ? COLOURS.hereEdge : free ? COLOURS.edge : COLOURS.shutEdge; g.stroke(path);
       }
       // (what stands on a floor is seen only when the floor is open enough)
       if (!small || on) for (const [, s] of here) this.stands(g, s, at, dpr, k);
-      if (small && !on) continue;
-      const size = small ? 12.5 : on ? 15 : 13.5;
-      for (const t of stops) if (t.found && SHEETS[t.district]?.floor === f) { const [x, y] = at(t.at.x, t.at.z); said.push([x, y + 5 * dpr, 9 * dpr, 13 * dpr]); }
-      if (him && SHEETS[him.district ?? '']?.floor === f) { const [x, y] = at(him.x, him.z); said.push([x, y + 6 * dpr, 9 * dpr, 16 * dpr]); }
-      for (const [id, s] of [...here].sort((a, b) => Number(open.includes(b[0])) - Number(open.includes(a[0])))) {
-        const m = middle(s), [x0, y] = at(m.x, m.z), free = open.includes(id), box = size * 2.1 * dpr; g.font = `700 ${size * dpr}px ${FONT}`; const half = g.measureText(s.name).width / 2, x = Math.max(left + half - (small ? 0 : 20 * dpr), Math.min(w - half - 3 * dpr, x0));
-        // (`said`: middle, foot, half its width, height)
-        const clear = (low: number): boolean => said.every(([a, b, wd, ht]) => Math.abs(a - x) > half + wd + 3 * dpr || low - box > b || b - ht > low), tries = Array.from({ length: 31 }, (_, i) => y + box / 2 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 4 * dpr).filter((q) => q - box > c[0][1] - 14 * dpr && q < c[2][1] + 10 * dpr), low = tries.find(clear) ?? y + box / 2;
-        said.push([x, low, half, box]); labels.push(() => { text(s.name, x, low - size * 1.05 * dpr, size, free ? '#fff1d6' : '#b9ab99', free ? 700 : 600); text(small ? this.levels(id) : `Level ${this.levels(id)}`, x, low - 2 * dpr, Math.max(12, size * 0.86), free ? '#ffcf7a' : '#978978'); });
-      }
     }
     if (him) { g.setLineDash([3 * dpr, 5 * dpr]); g.lineWidth = 1.5 * dpr; g.strokeStyle = '#ffffffa0'; g.beginPath(); ons.forEach((at, i) => { const p = at(him.x, him.z); if (i) g.lineTo(...p); else g.moveTo(...p); }); g.stroke(); g.setLineDash([]); ons.forEach((at, i) => { if (i === him.floor) return; const [x, y] = at(him.x, him.z); g.beginPath(); g.ellipse(x, y, 6 * dpr, 3 * dpr, 0, 0, 7); g.strokeStyle = '#ffffffc0'; g.stroke(); }); }
-    for (const say of labels) say();
+    this.names = names({ w, h: high, dpr }, this.parts, floor, this.city, (t, size, weight) => { g.font = `${weight} ${size * dpr}px ${FONT}`; return g.measureText(t).width; });
+    for (const { id, name, x, foot, size, free, dot } of this.names) {
+      if (dot) { disc(g, dot[0], dot[1], 3.2 * dpr, '#fff1d6', '#0b0809', 1.4 * dpr); text(name, x, foot - 1.5 * dpr, size, '#fff1d6'); continue; }
+      text(name, x, foot - size * 1.05 * dpr, size, free ? '#fff1d6' : '#b9ab99', free ? 700 : 600); text(this.part(id) ?? (small ? this.levels(id) : `Level ${this.levels(id)}`), x, foot - 2 * dpr, Math.max(12, size * 0.86), free ? '#ffcf7a' : '#978978');
+    }
+    this.dots = stops.flatMap((t) => { const f = all[SHEETS[t.district]?.floor ?? -1]; return t.found && f && (!small || f === all[floor]) ? [{ id: t.district, p: f.at(t.at.x, t.at.z) }] : []; }); this.finger = 22 * dpr;
     for (const t of stops) { const s = SHEETS[t.district]; if (!t.found || !s) continue; const [x, y] = ons[s.floor]!(t.at.x, t.at.z), r = (small && s.floor !== floor ? 4 : 7) * dpr; disc(g, x, y, r, '#0e2b2a', COLOURS.stop, 2 * dpr); disc(g, x, y, r * 0.34, COLOURS.stop); }
     if (goal && SHEETS[goal.district]) { const m = goal.at ?? middle(SHEETS[goal.district]!), [x, y0] = ons[SHEETS[goal.district]!.floor]!(m.x, m.z), r = (7.5 + Math.sin(this.beat * 4) * 0.8) * dpr, y = y0 - 14 * dpr; g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); g.fillStyle = COLOURS.goal; g.fill(); g.lineWidth = 1.6 * dpr; g.strokeStyle = '#0b0809'; g.stroke(); }
     if (him) { const [x, y] = ons[him.floor]!(him.x, him.z), a = him.facing, r = 9 * dpr, sx = Math.sin(a), sy = Math.cos(a) * 0.75; g.beginPath(); g.moveTo(x + sx * r, y + sy * r); g.lineTo(x + -sx * r * 0.7 + sy * r * 0.8, y - sy * r * 0.7 - sx * r * 0.6); g.lineTo(x - sx * r * 0.25, y - sy * r * 0.25); g.lineTo(x - sx * r * 0.7 - sy * r * 0.8, y - sy * r * 0.7 + sx * r * 0.6); g.closePath(); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 1.5 * dpr; g.strokeStyle = '#0b0809'; g.stroke(); }
@@ -116,7 +174,7 @@ export class CityMap {
   }
 }
 const disc = (g: CanvasRenderingContext2D, x: number, y: number, r: number, fill: string, edge?: string, wide = 0): void => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = fill; g.fill(); if (edge) { g.lineWidth = wide; g.strokeStyle = edge; g.stroke(); } };
-/** closed as yet: dark, with fine lines across */
-function hatched(g: CanvasRenderingContext2D): CanvasPattern | null {
-  const c = document.createElement('canvas'), n = 12; c.width = c.height = n; const p = c.getContext('2d')!; p.fillStyle = COLOURS.shut; p.fillRect(0, 0, n, n); p.strokeStyle = '#342829'; p.lineWidth = 2.4; p.beginPath(); for (const o of [-n, 0, n]) { p.moveTo(o - 2, n + 2); p.lineTo(o + n + 2, -2); } p.stroke(); return g.createPattern(c, 'repeat');
+/** closed as yet, or open in part: dark, with fine lines across */
+function hatched(g: CanvasRenderingContext2D, ground: string, line: string): CanvasPattern | null {
+  const c = document.createElement('canvas'), n = 12; c.width = c.height = n; const p = c.getContext('2d')!; p.fillStyle = ground; p.fillRect(0, 0, n, n); p.strokeStyle = line; p.lineWidth = 2.4; p.beginPath(); for (const o of [-n, 0, n]) { p.moveTo(o - 2, n + 2); p.lineTo(o + n + 2, -2); } p.stroke(); return g.createPattern(c, 'repeat');
 }

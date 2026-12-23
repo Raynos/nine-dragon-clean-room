@@ -12,7 +12,7 @@ export type Quality = 0 | 1 | 2 | 3;
 
 /** a pin on the round map and the big one. Foes are not marks: the map finds them in the fight */
 export interface Mark {
-  id: string; kind: 'goal' | 'giver' | 'board' | 'shop' | 'food' | 'activity' | 'view' | 'mission' | 'camp' | 'elite' | 'rare' | 'door' | 'friend' | 'loot';
+  id: string; kind: 'goal' | 'giver' | 'board' | 'shop' | 'food' | 'activity' | 'view' | 'mission' | 'camp' | 'elite' | 'rare' | 'door' | 'friend' | 'loot' | 'stop';
   at: Vec; name?: string; level?: number;
   /** a camp that is empty now: s until they are back */ back?: number;
   /** somebody with a quest: he has one to give, it is running, or he waits for its end */ quest?: QuestState;
@@ -72,7 +72,7 @@ export type Note =
   | { type: 'say'; text: string };
 
 /** A stop he can travel to from any other, once he has walked up to it. `at`: in the whole city's metres */
-export interface Stop { id: string; name: string; /** the district's folder */ district: string; at: { x: number; z: number }; found: boolean; /** one goes there by train */ train?: boolean; /** he stands at it */ here?: boolean }
+export interface Stop { id: string; name: string; /** the district's folder */ district: string; at: { x: number; z: number }; found: boolean; /** m he is from it, if it is in the same place as he */ far?: number; /** one goes there by train */ train?: boolean; /** he stands at it */ here?: boolean }
 /** What the map of the whole city shows of the game (src/mmo/hud/city-map.ts); the outlines and names are data */
 export interface City {
   /** the districts that are open, by their folders */ open: readonly string[]; /** has he finished that quest? */ done(quest: string): boolean;

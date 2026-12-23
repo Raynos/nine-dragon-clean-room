@@ -34,7 +34,6 @@ export interface Job { /** once for all grounds */ id: string; name: string; tex
 export interface Ground {
   /** where the next mission begins, if it names no door of its own */ missions?: Vec;
   /** the places in it that missions and travel call by name: where he stands, and how he faces */ spots?: Readonly<Record<string, { at: Vec; facing: number }>>;
-  /** travel stops: a spot's name, and the name on the sign that stands there (src/zone/open/city-chart.ts) */ stops?: Readonly<Record<string, string>>;
   /** counters where nobody of the place stands: the shops bring a keeper of their own to `<id>-keeper` (src/zone/shops/stand.ts) */ keepers?: readonly string[];
   /** its camps keep the levels that are written here, however weak he is who comes: for a place behind a gate that warns of them */ fixed?: true;
   id: string; name: string; levels: readonly [number, number]; camps: readonly Camp[]; /** none: a place of peace, and what he has taken on elsewhere waits for him there */ jobs: readonly Job[]; /** where work hangs out: after the first contract, which comes by itself, he chooses the next one here. Left out: they all come by themselves */ board?: Vec;

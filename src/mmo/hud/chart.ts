@@ -7,7 +7,7 @@ import type { Plan } from './plan';
 import { glyph, imageOf } from './signs';
 import { fights, known, named } from './target';
 
-export const COLOUR: Record<Mark['kind'], string> = { goal: '#f7cf6b', giver: '#f7cf6b', board: '#f7cf6b', shop: '#8fd8c4', food: '#f2a65a', activity: '#7fb8ff', view: '#e6e0ff', mission: '#ffd76a', camp: '#e5623f', elite: '#ff8a3c', rare: '#c08cff', door: '#d9cbb0', friend: '#7fd08a', loot: '#fff1c9' };
+export const COLOUR: Record<Mark['kind'], string> = { stop: '#63e6d2', goal: '#f7cf6b', giver: '#f7cf6b', board: '#f7cf6b', shop: '#8fd8c4', food: '#f2a65a', activity: '#7fb8ff', view: '#e6e0ff', mission: '#ffd76a', camp: '#e5623f', elite: '#ff8a3c', rare: '#c08cff', door: '#d9cbb0', friend: '#7fd08a', loot: '#fff1c9' };
 export const FOE = '#ff4a35', ASLEEP = '#c9674f';
 export interface Paper { w: number; h: number; dpr: number }
 const sizes = new WeakMap<HTMLCanvasElement, string>();
