@@ -20,4 +20,5 @@ export const card: Card = {
   covers: [{ min: { x: 28.8, y: 324.9, z: -155.3 }, max: { x: 91.6, y: 337, z: -140.6 } }, { min: { x: 90.4, y: 324.9, z: -160.6 }, max: { x: 130.6, y: 337, z: -148.6 } }],
   gone: [{ min: { x: 90.4, y: 324.9, z: -160.6 }, max: { x: 130.6, y: 331.2, z: -148.6 } }],
   spots: { /** where he gets up after he was beaten, the middle, and both ends */ rise: spot(70, 0, WEST), middle: spot(61.7, 0, WEST), west: spot(6, 0, EAST), east: spot(END - 4, 0, WEST) },
+  stops: {},
 };
