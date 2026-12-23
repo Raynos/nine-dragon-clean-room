@@ -1,7 +1,7 @@
 // Mission 4, The Show, in the city by real keys: up to the roof beside the theatre, the table, the glide down the gorge, the stair of the Drowned Market, Madam Rain; and in the
 // evening the red door, the store behind the stage, the coat, eighty-eight out. In between the page is opened again twice, and he walks away once and comes back.
 // tests/one/m4-hands.ts plays. By script: the save (missions 1 to 3 done), where he stands before the first part, and the way home from the market, which is the city's own.
-const HANDS = 'tests/one/m4-hands.ts', ID = 'm4', TERRACE = [175.6, 192.3, 47.4], ROOF_DOOR = [160.5, 192.1, 26.6], DOOR = [170.42, 192.8, 48.23], AWAY = [212, 192.3, 20];
+const HANDS = 'tests/one/m4-hands.ts', ID = 'm4', TERRACE = [166.8, 192.1, 51.6], /** round the theatre's front */ CORNER = [158, 34], ROOF_DOOR = [160.5, 192.1, 26.6], DOOR = [170.42, 192.8, 48.23], AWAY = [212, 192.3, 20];
 export const save = 'after-mission-6', as = { level: 5, coins: 200 }, url = '?city=city&stories=all', opens = ['red-door', 'drowned-market'], brings = [HANDS];
 const now = (w) => w.p.evaluate((id) => { const o = window.one, q = o.visit.quests, h = o.game.hero.pos; return { beat: o.visit.file.mine.live.get('beat')?.at[id] ?? null, on: !!o.playing, step: q.step(id)?.id ?? null, done: q.done(id), x: +h.x.toFixed(1), y: +h.y.toFixed(1), z: +h.z.toFixed(1), hp: Math.round(o.game.fight.fighter.hp) }; }, ID);
 const till = async (w, yes, secs) => { const end = Date.now() + secs * 1000; let q = await now(w); while (!yes(q) && Date.now() < end) { await w.wait(200); q = await now(w); } return q; };
@@ -15,7 +15,7 @@ export default [
   ['begins', 200, async (w) => {
     await w.open(); await w.p.evaluate((id) => { const s = window.one.visit.quests.save; s.over = s.over.filter((q) => !/^m\d+$/.test(q.id)); for (let i = 1; i < 4; i++) s.over.push({ id: `m${i}`, how: 'done' }); for (const k of Object.keys(s.on)) if (/^m\d+$/.test(k) || k === id) delete s.on[k]; }, ID); await w.again('missions 1 to 3 are done');
     await w.put(TERRACE, 0, 9000); const goal = await w.words(3000); w.check('he is told to go up to the table', goal.includes('Go up to the table on the roof beside the theatre'), goal.slice(0, 300));
-    await w.e.walk(ROOF_DOOR[0], ROOF_DOOR[2], 0.9, 30, { flat: true }); if (!(await use(w, 'Roof homes', 20))) return; const up = await till(w, (s) => s.y > 222.5, 30); w.check('the door beside the theatre leads him up to the homes on the roof', up.y > 222.5, JSON.stringify(up)); await w.wait(1500); await w.e.walk(158.4, 16.2, 0.9, 30, { flat: true });
+    await w.e.walk(CORNER[0], CORNER[1], 0.9, 30, { flat: true }); await w.e.walk(ROOF_DOOR[0], ROOF_DOOR[2], 0.9, 30, { flat: true }); if (!(await use(w, 'Roof homes', 20))) return; const up = await till(w, (s) => s.y > 222.5, 30); w.check('the door beside the theatre leads him up to the homes on the roof', up.y > 222.5, JSON.stringify(up)); await w.wait(1500); await w.e.walk(155, 9, 0.9, 30, { flat: true }); await w.e.walk(158.4, 16.2, 0.9, 30, { flat: true });
     if (!(await use(w, 'Sit down with them', 40))) return; const q = await till(w, (s) => s.on, 30); w.check('it begins where he stands, and nothing was loaded', q.on && q.step === 'glide', JSON.stringify(q));
   }],
   plays('addresses', 'queue', 240),
