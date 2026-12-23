@@ -16,6 +16,8 @@ import { DECK, mark } from './where';
 
 const hallMark = (x: number, z: number, turn: number) => { const [a, b, c] = inHall(x, z, .05); return { at: { x: a, y: b, z: c }, facing: (GATE.turn + turn) * Math.PI / 180 }; };
 
+/** The gate is whole until he has finished that mission; after it, bars lie across it (after.ts). It opens in neither case, so it is no way out */
+export const WHOLE = { until: 'm10' } as const;
 export const card: Card = {
   id: 'foundry', number: 11, name: 'The Foundry', stops: { stop: 'The Foundry' },
   box: { min: { x: -92, y: DECK - 2, z: 74 }, max: { x: -46, y: DECK + 20, z: 172 } },

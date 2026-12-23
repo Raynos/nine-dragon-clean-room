@@ -4,14 +4,14 @@ import { shapesOf } from '../../zone/city/shapes';
 import { scars } from './after';
 import { colour, heat, light, passes, tap } from './beat';
 import { scorches } from './burn';
-import { card } from './card';
+import { WHOLE, card } from './card';
 import { gear } from './gear';
 import { Melt } from './melt';
 import { GLOWS } from './where';
 import { zone } from './zone';
 
 export async function load({ phone, done }: Asked): Promise<Looks> {
-  const { prints: _, ...drawn } = await shapesOf(card.id, { phone }), put = typeof document === 'undefined' ? null : await gear(), melt = new Melt(phone ? 24 : 60), after = done?.('m10') ? scars() : null;
+  const { prints: _, ...drawn } = await shapesOf(card.id, { phone }), put = typeof document === 'undefined' ? null : await gear(), melt = new Melt(phone ? 24 : 60), after = done?.(WHOLE.until) ? scars() : null;
   return {
     ...drawn, zone, things: [melt.group, ...(put?.things ?? []), ...(after ? [after.group] : [])], draw(dt) { passes(dt); melt.draw(dt); put?.draw(dt); },
     shows(name, how) { if (name !== 'foundry.tap') return false; tap(how === 'on'); return true; },
