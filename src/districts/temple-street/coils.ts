@@ -15,10 +15,12 @@ const EMBER: readonly Paint[] = [[1, 0.3, 0.05, 0.85], [1, 0.2, 0.03, 0.45], [0.
 export const EMBER_LIGHT = [1, 0.34, 0.11] as const;
 
 const near = (q: number, s: number): boolean => [...FRONT, ...BACK].some(([x, z]) => Math.max(Math.abs(x - q), Math.abs(z - s)) < 2.55), house = (q: number, s: number, r: number) => HOUSES.find((h) => q < h.front + r + 0.3 && Math.abs(h.s - s) < h.half + r + 0.2);
+/** the bays where paper gifts hang on strings before the wall: no coil in front of them, or one sees neither */
+const GIFTS_AT = [1, 3].map((i) => (BACK[i]![1] + BACK[i + 1]![1]) / 2);
 export const HANG: readonly Coil[] = (() => {
   const all: Coil[] = []; let n = 0;
   for (let i = 0, s = PIECE[0] + 0.9; s < PIECE[1]; i++, s += 0.95) for (const [k, q0] of [-8.7, -7.2, -5.6, -4.1, -2.6, -1.1, 0.7, 2.4].entries()) {
-    const f = (m: number): number => hash2(i * 9 + k + 900, m), q = q0 + (f(0) - 0.5) * 0.9, z = s + (f(1) - 0.5) * 0.8, r = f(2) < 0.3 ? 0.42 + f(3) * 0.14 : 0.66 + f(3) * 0.24; if (near(q, z) || f(4) < 0.06) continue;
+    const f = (m: number): number => hash2(i * 9 + k + 900, m), q = q0 + (f(0) - 0.5) * 0.9, z = s + (f(1) - 0.5) * 0.8, r = f(2) < 0.3 ? 0.42 + f(3) * 0.14 : 0.66 + f(3) * 0.24; if (near(q, z) || f(4) < 0.06 || (q < -2.2 && GIFTS_AT.some((at) => Math.abs(at - z) < 1.9))) continue;
     const vault = 1 - Math.min(1, Math.abs(q + 2.6) / 5), low = house(q, z, r) ? 10.2 : 3.6 + vault * 0.5, y = low + f(5) ** 2 * (11.5 - low);
     // (none through another: they may hang one over the other, 1.4 m apart)
     if (all.some((o) => Math.hypot(o.q - q, o.s - z) < o.r + r + 0.12 && Math.abs(o.y - y) < 1.4)) continue;
@@ -50,7 +52,7 @@ export function coil(shape: Shape, { r, turns, left, from }: Pick<Coil, 'r' | 't
 export function coils(shape: Shape): void {
   for (const c of HANG) {
     const top = c.y + c.r * 1.25; shape.at([c.q, c.y, c.s], 0, () => coil(shape, c)); shape.tube([[c.q, top, c.s], [c.q, RIB - 1.62, c.s]], 0.007, LINE, 3);
-    if (c.lamp) shape.lamp({ at: [c.q, c.y - 0.35, c.s], colour: EMBER_LIGHT, power: 23, reach: 11, kind: 'lamp' });
+    if (c.lamp) shape.lamp({ at: [c.q, c.y - 0.35, c.s], colour: EMBER_LIGHT, power: 18, reach: 9.5, kind: 'lamp' });
   }
   rings(shape);
   // the bamboo they hang from, tied under the ribs

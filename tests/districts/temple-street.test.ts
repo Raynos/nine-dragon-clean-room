@@ -1,6 +1,10 @@
 import type { BoxCol } from '../../src/core/physics';
 import { LOFT } from '../../src/districts/temple-street/loft';
-import { ring } from '../combat/ring';
+import { Fight } from '../../src/combat/fight';
+import { GridNav } from '../../src/foes/nav';
+import { Climber } from '../../src/move/climber';
+import { rig } from '../bot';
+import { Ring } from '../combat/ring';
 import { afterEach, expect, test } from 'vitest';
 import { card } from '../../src/districts/temple-street/card';
 import { people } from '../../src/districts/temple-street/people';
@@ -32,14 +36,15 @@ test('it opens after mission 6: every spot is inside then, and both ends are shu
 /** the ledge with all that is solid on it, over a bare floor, and he on his own feet */
 async function feetOn(q: number, s: number) {
   const { ground } = shapes({ phone: false }) as unknown as { ground: { solids: BoxCol[] } }, mid = toCity(-2, 0, -12), solids = ground.solids.map((b) => ({ ...b, x: b.x + AT.x, y: b.y + AT.y, z: b.z + AT.z }));
-  const r = await ring({ level: 8, boxes: [{ x: mid.x, y: mid.y - 0.5, z: mid.z, hx: 40, hy: 0.5, hz: 40 }, ...solids], at: toCity(q, 0.1, s) }), here = () => toHollow(r.hero.pos);
+  const place = await rig([{ x: mid.x, y: mid.y - 0.5, z: mid.z, hx: 40, hy: 0.5, hz: 40 }, ...solids]), hero = new Climber(place, toCity(q, 0.1, s), 0); hero.umbrella = false;
+  const r = new Ring(new Fight({ level: 8, seed: 7, place, hero, nav: new GridNav(place.phys, { min: { x: mid.x - 20, y: mid.y - 2, z: mid.z - 20 }, max: { x: mid.x + 20, y: mid.y + 9, z: mid.z + 20 } }) })); r.run(0.1); const here = () => toHollow(r.hero.pos);
   const to = (q1: number, s1: number, secs = 12, each?: () => void): boolean => { const goal = toCity(q1, 0, s1); r.hand.move.y = 1; const there = r.run(secs, () => { const { pos } = r.hero; r.look.yaw = Math.atan2(goal.x - pos.x, goal.z - pos.z) + Math.PI; each?.(); return Math.hypot(goal.x - pos.x, goal.z - pos.z) < 0.35; }); r.hand.move.y = 0; return there; };
   return { r, here, to };
 }
 test('he walks from the hollow through the court to the end of the shelf, into the arcade, and to every find on the ledge', async () => {
   const { to, here } = await feetOn(3.5, 6); for (const [q, s] of [[3.2, -1], [2.6, -9], [2, -14], [2.2, -28.2], [2.4, -17], [-3.4, -17], [-3.4, -14.3], [-2.4, -12.4]] as const) expect(to(q, s), `to ${q}, ${s}: he is at ${JSON.stringify(here())}`).toBe(true);
 }, 30000);
-test('the loft takes two leaps: one does not get him up, and he comes down again by himself', async () => {
-  const up = async (second: boolean) => { const { r, here, to } = await feetOn(-1.2, -12); let t = 0; r.hand.press('jump'); to(-7, -12, 2.2, () => { t++; if (t === 14) r.hand.release('jump'); if (second && t === 22) r.hand.press('jump'); if (t === 44) r.hand.release('jump'); }); r.run(1); return { ...here(), to }; };
-  expect((await up(false)).y).toBeLessThan(LOFT.y - 0.3); const on = await up(true); expect(on.y).toBeGreaterThan(LOFT.y - 0.1); expect(on.q).toBeLessThan(LOFT.front); const { to } = on; expect(to(0.8, -11.6, 6)).toBe(true);
+test('the loft wants a run at the wall: a leap from close by does not get him up, and he comes down again by himself', async () => {
+  const up = async (from: number) => { const { r, here, to } = await feetOn(from, -12); let t = 0; if (from > -2) to(-1, -12, 1); r.hand.press('jump'); to(-7, -12, 2.6, () => { if (++t === 24) r.hand.release('jump'); }); r.run(1); return { ...here(), to }; };
+  expect((await up(-3.4)).y).toBeLessThan(0.3); const on = await up(1.4); expect(on.y).toBeGreaterThan(LOFT.y - 0.1); expect(on.q).toBeLessThan(LOFT.front); const { to } = on; expect(to(0.8, -11.6, 6)).toBe(true);
 }, 30000);

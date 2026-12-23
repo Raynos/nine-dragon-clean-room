@@ -42,9 +42,9 @@ export const card: Card = {
   ],
   spots: {
     // where one arrives, the counter at the gold beater's, who gives work, something hidden
-    stop: mark(2.7, 12.9, -90), rise: mark(-2.6, 13, 0), trader: mark(-2.85, 6.5, -90), 'trader-keeper': mark(-5.35, 6.5, 90), contract: mark(-5.2, 17.3, -90), 'find 1': mark(-9.75, 31.2, 90), 'find 2': mark(-2.9, -12.4, 90), 'find 3': mark(-10.2, 12.6, 90), 'find 4': mark(-7.35, 10.35, 0), 'find 5': mark(-8.2, 44.4, 90), 'find 6': { ...mark(-7.7, -11.9, 90), at: toCity(-7.7, LOFT.y + 0.05, -11.9) },
+    stop: mark(2.7, 12.9, -90), rise: mark(-2.6, 13, 0), trader: mark(-2.85, 6.5, -90), 'trader-keeper': mark(-5.35, 6.5, 90), tea: mark(-6.5, 3.55, 0), 'tea-keeper': mark(-6.5, 5.3, 180), contract: mark(-5.2, 17.3, -90), 'find 1': mark(-9.75, 31.2, 90), 'find 2': mark(-2.9, -12.4, 90), 'find 3': mark(-10.2, 12.6, 90), 'find 4': mark(-7.45, 10.05, 0), 'find 5': mark(-8.2, 44.4, 90), 'find 6': { ...mark(-7.7, -11.9, 90), at: toCity(-7.7, LOFT.y + 0.05, -11.9) },
     // where the ledge is most open: the telescope
-    lookout: mark(edge(-7.9) - 1.05, -7.9, 90),
+    lookout: mark(edge(-20) - 1.05, -20, 90),
     // a coil he lights at the candle rack; the flame stands under the hook
     coil: mark(-6.05, 11.85, -90), 'coil-hook': mark(-7.0, 11.85, 90),
     court: mark(1.5, -1, 180), arcade: mark(1.2, -15.5, 180), /* on foot: the landing of the wall stair, inside its shutter */ north: mark(2.25, -28.4, 0), hollow: mark(-2.6, 15, 0), burial: mark(-6.4, BURIAL.s, -90), south: mark(-2.6, 49.4, 180), paper: mark(-1.9, 36.6, -90), view: mark(2.6, 15.4, 90),

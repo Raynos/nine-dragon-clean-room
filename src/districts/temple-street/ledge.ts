@@ -57,7 +57,7 @@ function rock(s: Shape): void {
   s.at([-2.45, 0, north], 180, () => courses(-2.25, 2.2));
 }
 /** The corner between rock and arcade: bamboo in lengths leans at a wall of tin, and on top of it, `LOFT.y` up, the incense makers dry what nobody is to
- *  step on. There is no ladder: they pull it up. Two leaps, one on top of the other, get him there */
+ *  step on. There is no ladder: they pull it up. Whoever takes a run at the wall gets there, and nobody who leaps from close by */
 function corner(s: Shape): void {
   const { y, front, back: end, north, south } = LOFT, tin: Paint = { scan: 'roof-tin', tint: [0.5, 0.6, 0.55], grime: 0.8, wet: 0.1 };
   s.box([-5.1, 0, north], [-4.55, y - 0.1, south], tin, { bevel: 0.02 }); for (let z = north; z < south - 0.05; z += 0.282) s.box([end, y - 0.08, z + 0.006], [front + hash2(Math.round(z * 100), 2235) * 0.09, y, z + 0.276], P.planks, { bevel: 0.008 }); s.box([end - 0.1, y, north], [end, y + 2.7, south], tin, { bevel: 0.02 });
@@ -101,7 +101,7 @@ export const LEDGE_SOLID: readonly Solid[] = [
   ...RAIL.slice(1).map(([x, y, z], i): Solid => { const [a, , c] = RAIL[i]!, h = Math.atan2(x - a, z - c) / 2; return { x: (x + a) / 2, y: y + 0.45, z: (z + c) / 2, hx: 0.1, hy: 0.6, hz: Math.hypot(x - a, z - c) / 2, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' }; }),
   ...BARRELS.map(([q, z]): Solid => ({ x: q, y: 0.47, z, hx: 0.27, hy: 0.47, hz: 0.27, tone: 'wall' })),
   // the fans are knee-high: he goes round them and sees over them
-  ...BEDS.map(([q, z, hq, hz]): Solid => ({ x: q, y: 0.22, z, hx: hq, hy: 0.22, hz, tone: 'wall' })), { x: -4.3, y: 1.8, z: -12, hx: 0.8, hy: 1.8, hz: 1.42, tone: 'wall' }, { x: (LOFT.front + LOFT.back) / 2, y: LOFT.y - 0.15, z: -12, hx: (LOFT.front - LOFT.back) / 2, hy: 0.15, hz: 1.42, tone: 'floor' }, { x: LOFT.back - 0.05, y: LOFT.y + 1.35, z: -12, hx: 0.1, hy: 1.35, hz: 1.42, tone: 'wall' }, { x: ROCK.q + 0.32, y: 0.4, z: (ROCK.north + ROCK.south) / 2, hx: 0.2, hy: 0.4, hz: 2.05, tone: 'wall' },
+  ...BEDS.map(([q, z, hq, hz]): Solid => ({ x: q, y: 0.22, z, hx: hq, hy: 0.22, hz, tone: 'wall' })), /* (no step: the bamboo is as high as what lies on it) */ { x: -4.5, y: (LOFT.y - 0.05) / 2, z: -12, hx: 0.6, hy: (LOFT.y - 0.05) / 2, hz: 1.42, tone: 'wall' }, { x: (LOFT.front + LOFT.back) / 2, y: LOFT.y - 0.15, z: -12, hx: (LOFT.front - LOFT.back) / 2, hy: 0.15, hz: 1.42, tone: 'floor' }, { x: LOFT.back - 0.05, y: LOFT.y + 1.35, z: -12, hx: 0.1, hy: 1.35, hz: 1.42, tone: 'wall' }, { x: ROCK.q + 0.32, y: 0.4, z: (ROCK.north + ROCK.south) / 2, hx: 0.2, hy: 0.4, hz: 2.05, tone: 'wall' },
 ];
 /** the lens stays out from under the awnings, as from under the shops' */
 export const LEDGE_LENS: readonly Solid[] = AWNINGS.map(([a, b]): Solid => ({ x: 0.8, y: 3.6, z: (a + b) / 2, hx: 1, hy: 0.55, hz: (b - a) / 2, tone: 'wall' }));

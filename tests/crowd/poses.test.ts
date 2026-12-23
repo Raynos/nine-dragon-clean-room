@@ -31,3 +31,7 @@ it.each([0, 1.1])('sack: the right hand is up at the shoulder, at %f m/s', (v) =
 it('calls: the hand is beside the mouth, and later it shows', () => { const all = does('calls'); expect(Math.min(...all.map((at) => far(at('handR'), at('head'))))).toBeLessThan(0.24); expect(Math.max(...all.map((at) => at('handR').z))).toBeGreaterThan(0.4); });
 it('haggles: no hand goes through the other', () => { const all = does('haggles'); expect(Math.min(...all.map((at) => far(at('handL'), at('handR'))))).toBeGreaterThan(0.07); });
 it.each(['calls', 'haggles', 'sack', 'old'] as const)('%s: both feet on the floor', (pose) => { for (const at of does(pose, { secs: 5 })) for (const s of ['L', 'R']) { const y = at(`foot${s}`).y; expect(y).toBeGreaterThan(0.05); expect(y).toBeLessThan(0.14); } });
+it('pastes: the hands are on the wall before them most of the time, and never through it', () => {
+  const all = does('pastes'), z = all.flatMap((at) => [at('handL').z, at('handR').z]); expect(Math.max(...z)).toBeLessThan(0.58); expect(z.filter((v) => v > 0.42).length / z.length).toBeGreaterThan(0.55);
+  const y = all.map((at) => at('handR').y); expect(Math.max(...y) - Math.min(...y)).toBeGreaterThan(0.2); for (const at of all) for (const s of ['L', 'R']) expect(at(`foot${s}`).y).toBeLessThan(0.16);
+});

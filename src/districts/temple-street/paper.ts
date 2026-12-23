@@ -10,7 +10,7 @@ const LEAF: Paint = { scan: 'plain', tint: [0.95, 0.62, 0.16], metal: 1, wet: 0.
 export function votives(s: Shape, seed: number): void {
   const r = (k: number): number => hash2(seed + 1300, k); let n = 0;
   for (const [cx, cy, many, wide, high] of [[-0.62, 2.05, 14, 0.85, 0.75], [0.7, 1.72, 11, 0.62, 0.62], [-0.3, 1.12, 11, 0.95, 0.38]] as const) for (let i = 0; i < many; i++, n++) {
-    const x = cx + (r(n) - 0.5) * wide, y = cy + (r(n + 50) - 0.5) * high, h = 0.09 + r(n + 100) ** 2 * 0.185, w = h * (0.42 + r(n + 150) * 0.24), t = (r(n + 200) - 0.5) * 0.24, z = 0.006 + n * 0.0016, c = Math.cos(t), d = Math.sin(t), at = (u: number, v: number, out: number): V3 => [x + u * c - v * d, y + u * d + v * c, z + out], curl = 0.012 + r(n + 250) * 0.035;
+    const x = cx + (r(n) - 0.5) * wide, y = cy + (r(n + 50) - 0.5) * high, h = 0.075 + r(n + 100) ** 2 * 0.12, w = h * (0.42 + r(n + 150) * 0.24), t = (r(n + 200) - 0.5) * 0.24, z = 0.006 + n * 0.0016, c = Math.cos(t), d = Math.sin(t), at = (u: number, v: number, out: number): V3 => [x + u * c - v * d, y + u * d + v * c, z + out], curl = 0.012 + r(n + 250) * 0.035;
     s.quad(at(-w, -h * 0.4, 0), at(w, -h * 0.4, 0), at(w, h, 0), at(-w, h, 0), KINDS[Math.floor(r(n + 300) * 6)]!); s.quad(at(-w, -h, curl), at(w, -h, curl * 0.6), at(w, -h * 0.4, 0), at(-w, -h * 0.4, 0), KINDS[Math.floor(r(n + 300) * 6)]!);
     if (r(n + 350) < 0.36) { const g = w * 0.52; s.quad(at(-g, h * 0.05, 0.001), at(g, h * 0.05, 0.001), at(g, h * 0.05 + g * 2, 0.001), at(-g, h * 0.05 + g * 2, 0.001), LEAF); }
   }
@@ -45,6 +45,6 @@ export function strings(s: Shape, seed: number, half: number): void {
   const r = (k: number): number => hash2(seed + 1500, k);
   for (const [i, [y0, z, sag]] of ([[7.5, 0, 0.5], [6.7, 0.75, 0.72], [6.1, 1.45, 0.42]] as const).entries()) {
     const tilt = (r(i) - 0.5) * 0.5, y = (x: number): number => y0 + (tilt * x) / half - sag * (1 - (x / half) ** 2); s.tube(Array.from({ length: 13 }, (_, k): V3 => { const x = (k / 6 - 1) * half; return [x, y(x), z]; }), 0.009, P.black, 4);
-    let x = -half + 0.35 + r(i + 5) * 0.3; for (let k = 0; x < half - 0.25; k++, x += 0.34 + r(i * 20 + k + 60) * 0.34) { if (r(i * 20 + k + 90) < 0.1) continue; const drop = 0.03 + r(i * 20 + k + 120) ** 2 * 0.3, q = r(i * 20 + k + 150); s.tube([[x, y(x), z], [x, y(x) - drop - 0.04, z]], 0.003, P.black, 3); s.at([x, y(x) - drop, z], (r(i * 20 + k + 180) - 0.5) * 70, () => (q < 0.24 ? lantern(s, r(k + 210 + i)) : gift(s, Math.floor((q - 0.24) / 0.2534), r(i * 20 + k + 240)))); }
+    let x = -half + 0.35 + r(i + 5) * 0.3; for (let k = 0; x < half - 0.25; k++, x += 0.34 + r(i * 20 + k + 60) * 0.34) { if (r(i * 20 + k + 90) < 0.1) continue; const drop = 0.03 + r(i * 20 + k + 120) ** 2 * 0.3; s.tube([[x, y(x), z], [x, y(x) - drop - 0.04, z]], 0.003, P.black, 3); s.at([x, y(x) - drop, z], (r(i * 20 + k + 180) - 0.5) * 70, () => { const what = [0, 1, 3, 2, 1, 0, 2, 3][(k + i * 3) % 8]!; if (what === 3) lantern(s, r(k + 210 + i)); else gift(s, what, r(i * 20 + k + 240)); }); }
   }
 }
