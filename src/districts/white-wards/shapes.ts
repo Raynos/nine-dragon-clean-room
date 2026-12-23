@@ -35,7 +35,7 @@ export function solids(): Solid[] {
 export const shapes: Shapes = ({ phone }) => {
   const tower = new Shape(), street = new Shape(), rooms = new Shape(), far = new Shape(), cloth = new Green(), light: Turned[] = [], glow = { air: new Shape(), cold: new Shape(), tooth: new Shape(), eye: new Shape(), foot: new Shape() };
   clothe(tower, light); for (const f of FRONTS) front({ s: f.kind === 'open' || f.kind === 'glass' || f.kind === 'yard' ? rooms : street, glow } satisfies Kit, f); farFronts({ s: far, glow });
-  for (let bay = -24; bay < 23; bay++) rail(bay >= -1 && bay <= 13 ? street : far, bay, bay < -1 || bay > 13);
+  for (let bay = -24; bay < 23; bay++) rail(bay >= -1 && bay <= 13 ? street : far, bay, bay < -3 || bay > 15);
   // sheets and gowns over the hollow, from rail to rail, always aslant and never through its middle; and on canes under the upper windows
   const up = (bay: number, y: number): V3 => on(bay, 0, y, 4.2);
   for (const [i, [a, b, y, w]] of ([[2, 11, 6.4, 8.2], [5, 16, 7.6, 5.4], [-1, 8, 8.6, 7], [10, 19, 6.8, 5.2], [-8, 3, 6, 4.6], [-16, -5, 7, 7]] as const).entries()) line(cloth, street, up(a, y), up(b, w), { seed: 20 + i, near: 0, only: ['linen', 'sheet', 'blouse', 'linen', 'towel', 'dress'], smooth: 0.6 });
