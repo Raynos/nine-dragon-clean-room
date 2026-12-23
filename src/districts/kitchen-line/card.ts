@@ -21,7 +21,7 @@ export const card: Card = {
   id: 'kitchen-line', number: 3, name: 'Kitchen Line',
   box: { min: { x: -200, y: 248, z: -71 }, max: { x: -136, y: 290, z: 28 } },
   // the street with its roofs, from the cliff's edge in the north to the long tables
-  walk: [{ min: { x: -198, y: 247, z: -64 }, max: { x: -134, y: 284, z: 28 } }], stops: { stop: 'Kitchen Line' },
+  walk: [{ min: { x: -198, y: 247, z: -52 }, max: { x: -137, y: 284, z: 23.8 } }, { min: { x: -162, y: 247, z: -70 }, max: { x: -137, y: 284, z: -52 } }], /* a sign of the plain city across the passage by the noodle shops, at the height of his head: not drawn, and he ran into it */ unpainted: [{ min: { x: -175, y: 250.9, z: 5 }, max: { x: -173, y: 256.8, z: 7.3 } }], stops: { stop: 'Kitchen Line' },
   // the city's plain blocks and what it hangs on them: all four are built anew here, side by side, and so is the gate's middle
   covers: [
     { min: { x: -166, y: 249, z: -22 }, max: { x: -150, y: 276, z: -2 } }, { min: { x: -178, y: 249, z: -22 }, max: { x: -160, y: 276, z: -2 } }, { min: { x: -177.2, y: 249, z: 1 }, max: { x: -160, y: 276, z: 20 } },
@@ -33,11 +33,11 @@ export const card: Card = {
   ],
   ways: [
     // (north along the cliff, down to the coffin homes by the stair at the edge, and south to the long tables)
-    { at: { x: -135.4, y: FOOT, z: -61.2 }, facing: 2.3, wide: 9, high: 5, to: 'hanging-village' }, { at: { x: -137.8, y: FOOT, z: -42.4 }, facing: 0.79, wide: 4, high: 4, to: 'coffin-row' }, { at: { x: -183.4, y: FOOT, z: 18 }, facing: -0.39, wide: 8, high: 5, to: 'kitchen-line-arm' },
+    { at: { x: -135.4, y: FOOT, z: -61.2 }, facing: 2.3, wide: 9, high: 5, over: 4, to: 'hanging-village' }, { at: { x: -137.8, y: FOOT, z: -42.4 }, facing: 0.79, wide: 7, high: 4, to: 'coffin-row' }, /* behind the camp at the tap, from the cliff's house to the railing at the notch */ { at: { x: -185.4, y: FOOT, z: 24 }, facing: 0, wide: 12.2, high: 5, over: 4, to: 'kitchen-line-arm' },
   ],
   spots: {
-    start: spot(-160, -28.5, -0.48), /** the terminus' street door, where mission 2 lets him out, and the travel stop before it */ station: spot(-194.8, -0.7, 1.57), stop: spot(-192.6, -2.6, -1.57), /** where he gets up after he was beaten: by the ticket office */ rise: spot(-190.6, -3.9, 1.3), gate: spot(-168.6, -12, -0.42), square: spot(-176, 1.5, -0.4), south: spot(-186, 24, 2.7),
-    /** ways in: along the cliff from the north, and from the long tables */ 'from the north': spot(-142.6, -47.5, -0.56), 'from the tables': spot(-190.4, 35, 2.8),
+    start: spot(-160, -28.5, -0.48), /** the terminus' street door, where mission 2 lets him out, and the travel stop before it */ station: spot(-194.8, -0.7, 1.57), stop: spot(-192.6, -2.6, -1.57), /** where he gets up after he was beaten: by the ticket office */ rise: spot(-190.6, -3.9, 1.3), gate: spot(-168.6, -12, -0.42), square: spot(-176, 1.5, -0.4), south: spot(-185, 21.4, 2.7),
+    /** ways in: along the cliff from the north, and from the long tables */ 'from the north': spot(-142.6, -47.5, -0.56), 'from the tables': spot(-187.4, 21.6, 2.8),
     food: spot(-174.6, 6, 1.57), shop: spot(-175, 12, 1.57), giver: spot(-183.6, 2, 1.2), /** where the lane bends to the long tables: 6 x 5 m of free floor */ camp: spot(-183, 16.8, 2.7), /** at the northern end, under the high trestle: 7 x 6 m */ elite: spot(-145, -38.7, -0.86), /** the same place by his name, and where he walks off to: behind the low houses */ conductor: spot(-145, -38.7, -0.86), 'conductor-out': spot(-153, -48, -1.3), /** two or three who walk from the yard to the square and back */ patrol: spot(-161, -26, -0.44), rare: spot(-190.5, 2.4, 1.57),
     view: spot(-158.5, -26, 2.1), /** the kitchens on the roofs, under the rails, and the lift for bowls */ roof: roof(-165.4, -9, 0), lift: roof(-165.6, -7, 0),
     /** six places for something hidden: behind the roof's cistern, on the row's roof, under the high trestle, behind the last cook, in the lane by the station, at the gate's foot */

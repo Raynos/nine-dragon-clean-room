@@ -4,12 +4,14 @@ import type { DenFoe } from '../../foes/dens';
 import { OWN } from '../../foes/kinds';
 import type { Ground } from '../../zone/grounds';
 import { card, FOOT } from './card';
+import { finds } from './finds';
 import { at, STANDS } from './where';
 
 const RAD = Math.PI / 180, stall = STANDS[2]!, mark = (a: number, out: number, turn: number) => { const [x, , z] = at(stall, a, out); return { at: { x, y: FOOT + 0.02, z }, facing: (stall.turn + turn) * RAD }; };
 /** A water post (story-v2/bosses-and-zone.md, 6): a street gang has hung a lock on the cooks' tap, where the lane bends to the long tables */
 const TAP = 'kitchen-line.tap', post = card.spots.camp!, man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: { x: post.at.x + x, y: FOOT + 0.05, z: post.at.z + z }, facing: post.facing });
 export const zone: Ground = {
+  finds,
   id: 'kitchen-line', name: 'Kitchen Line', levels: [1, 3], rares: [],
   camps: [{ id: TAP, name: 'Locked tap', mark: { x: post.at.x, y: FOOT + 0.05, z: post.at.z }, level: 3, respawn: 60, box: { min: { x: post.at.x - 5.5, y: FOOT - 1.5, z: post.at.z - 5.5 }, max: { x: post.at.x + 5.5, y: FOOT + 2.5, z: post.at.z + 5.5 } }, bands: [
     [man('cleaver', -1.3, 0.2), man('cleaver', 1.2, -0.6), man('runner', 0.4, 1.6)],
