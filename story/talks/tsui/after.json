@@ -1,0 +1,10 @@
+{
+  "id": "tsui/after",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Tsui, Goodnight Bridge",
+  "hears": "near",
+  "steps": [
+    { "id": "films", "who": "tsui", "text": "That wasn't in any of the films.", "tone": "level" }
+  ],
+  "skip": ""
+}

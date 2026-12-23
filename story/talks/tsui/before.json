@@ -1,0 +1,10 @@
+{
+  "id": "tsui/before",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Tsui, Goodnight Bridge",
+  "hears": "near",
+  "steps": [
+    { "id": "tape", "who": "tsui", "text": "I've only ever seen you flat. Your mark's the blue tape.", "tone": "dry" }
+  ],
+  "skip": ""
+}

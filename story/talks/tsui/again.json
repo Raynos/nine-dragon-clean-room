@@ -1,0 +1,10 @@
+{
+  "id": "tsui/again",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Tsui, Goodnight Bridge",
+  "hears": "near",
+  "steps": [
+    { "id": "again", "who": "tsui", "text": "Again. You did that last time, too.", "tone": "dry" }
+  ],
+  "skip": ""
+}
