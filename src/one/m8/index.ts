@@ -1,0 +1,103 @@
+// Mission 8, The Burying (missions/m06-m10.md, M8), for the page that plays missions (?m=8). So far one corner of a coffin in its lane, and the end: Brother Shek in the temple yard.
+// The funeral, the show and the street are not built: a line says so, and the mission goes on to the temple.
+import * as THREE from 'three/webgpu';
+import type { Beat, Extra, Game, Mission, Playing } from '../../../pages/one/types';
+import type { HeroBody } from '../../yard/bodies';
+import type { Vec } from '../../core/hook';
+import type { Foe } from '../../foes/foe';
+import { SHEK as BODY } from '../../foes/bosses/shek-body';
+import { LessBody } from '../../kit/less-body';
+import type { Todo } from '../../mmo/page';
+import { expectedTier } from '../../combat/balance';
+import { FoeBody } from '../../yard/bodies';
+import type { Beat as Listed } from '../run';
+import { once } from '../m2/talks';
+import { ShekFight, type ShekEvent } from './shek';
+import { carry } from './carry';
+import { lane } from './lane';
+import { Ends, Enters, keeper, lamp, temple, unbuilt } from './staged';
+import { StrapView } from './strap';
+import { FALLS, SMOKE, WATER, YARD, yard } from './yard';
+
+const LEVEL = 8;
+/** What the air of the yard does: a little ash always, and in the last part all of it, with the coil that came down burning on the stones */
+class Air implements Extra {
+  /** 0 as ever, 1 white */ thick = 0; to = 0; private t = 0; private falls = -1; private readonly n = 420; private readonly flakes: THREE.InstancedMesh; private readonly at: Float32Array; private readonly m = new THREE.Matrix4(); private readonly q = new THREE.Quaternion(); private readonly e = new THREE.Euler(); private readonly p = new THREE.Vector3(); private readonly s = new THREE.Vector3();
+  private readonly coil: THREE.Object3D; private readonly home: THREE.Vector3; private readonly fire = new THREE.PointLight(0xff8038, 0, 9, 1.6);
+  constructor(private readonly game: Game) {
+    const flake = new THREE.MeshStandardNodeMaterial({ color: 0xb9b4ac, roughness: 1, side: THREE.DoubleSide }); this.flakes = new THREE.InstancedMesh(new THREE.CircleGeometry(0.016, 5), flake, this.n); this.flakes.frustumCulled = false; this.at = new Float32Array(this.n * 4);
+    for (let i = 0; i < this.n; i++) { this.at[i * 4] = (Math.random() - 0.5) * 2 * YARD.hx; this.at[i * 4 + 1] = Math.random() * 5; this.at[i * 4 + 2] = (Math.random() - 0.5) * 2 * YARD.hz; this.at[i * 4 + 3] = Math.random() * 6.28; }
+    this.coil = game.scene.getObjectByName(FALLS)!; this.home = this.coil.position.clone(); game.scene.add(this.flakes, this.fire); game.extras.add(this);
+  }
+  comes(): void { this.to = 1; this.falls = 0; }
+  clears(): void { this.to = this.thick = 0; this.falls = -1; this.coil.position.copy(this.home); this.coil.rotation.set(0, 0, 0); this.coil.scale.setScalar(1.9); this.fire.intensity = 0; }
+  draw(dt: number): void {
+    const { at, m, q, e, p, s } = this; this.t += dt; this.thick += (this.to - this.thick) * Math.min(1, dt * 0.9); SMOKE.light.value = this.thick; if (SMOKE.mesh) SMOKE.mesh.visible = this.thick > 0.004 || this.t < 0.6; SMOKE.time.value += dt; SMOKE.high.value += dt;
+    // (it comes down flat, bounces once, and lies there burning)
+    if (this.falls >= 0) { this.falls += dt; const f = this.falls, y = Math.max(0.05, this.home.y - 5.5 * f * f); this.coil.position.y = y; const lies = y <= 0.05; if (lies) this.coil.scale.set(1.9, Math.max(0.12, this.coil.scale.y - dt * 9), 1.9); this.fire.position.set(this.home.x, 0.6, this.home.z); this.fire.intensity = lies ? 10 + 3 * Math.sin(this.t * 23) * Math.sin(this.t * 7.1) : 0; }
+    const shown = Math.round(this.n * (0.3 + 0.7 * this.thick)); this.flakes.count = shown;
+    for (let i = 0; i < shown; i++) { const j = i * 4, a = at[j + 3]; at[j + 1] -= dt * (0.32 + 0.1 * Math.sin(a * 5)); if (at[j + 1] < 0.02) at[j + 1] = 5; const w = this.t * 0.7 + a; q.setFromEuler(e.set(w * 1.3, w, a)); p.set(at[j] + 0.25 * Math.sin(w), at[j + 1], at[j + 2] + 0.25 * Math.cos(w * 0.8)); this.flakes.setMatrixAt(i, m.compose(p, q, s.setScalar((0.6 + 0.5 * Math.sin(a * 3) ** 2) * Math.min(1, p.distanceTo(this.game.camera.position) / 2.5)))); }
+    this.flakes.instanceMatrix.needsUpdate = true;
+  }
+  stop(): void { this.game.scene.remove(this.flakes, this.fire); }
+}
+const airOf = once((game: Game) => new Air(game));
+
+/** the pipe over the trough's end, and the jet out of it: into the trough, and once it is cut, down the yard */
+class Pipe {
+  readonly group = new THREE.Group(); private readonly jet: THREE.Mesh; private readonly top: THREE.Mesh; private readonly run: THREE.Mesh; private cut = 0;
+  constructor(private readonly fight: ShekFight, private readonly game: Game) {
+    const lead = new THREE.MeshStandardNodeMaterial({ color: 0x5d6a66, roughness: 0.45, metalness: 0.7 }), wet = new THREE.MeshStandardNodeMaterial({ color: 0xbfd4d6, roughness: 0.05, transparent: true, opacity: 0.55 }), tube = (r: number, h: number): THREE.CylinderGeometry => new THREE.CylinderGeometry(r, r, h, 12);
+    const low = new THREE.Mesh(tube(0.05, 0.62), lead); low.position.y = 0.31; this.top = new THREE.Mesh(tube(0.05, 0.62), lead); this.top.position.y = 0.93; const out = new THREE.Mesh(tube(0.04, 0.62).rotateZ(Math.PI / 2), lead); out.position.set(-0.28, 0.31, 0); this.top.add(out);
+    this.jet = new THREE.Mesh(tube(0.022, 1), wet); this.run = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 13).rotateX(-Math.PI / 2).translate(0, 0, 6.5), new THREE.MeshStandardNodeMaterial({ color: 0x0c1312, roughness: 0.03, transparent: true, opacity: 0.6, depthWrite: false })); this.run.position.set(-0.2, 0.008, 0.4); this.run.scale.set(1, 1, 0.001); this.run.visible = false;
+    this.group.add(low, this.top, this.jet, this.run); for (const o of [low, this.top, out]) o.castShadow = true;
+  }
+  draw(dt: number): void {
+    const { pipe, stage } = this.fight, water = this.game.scene.getObjectByName(WATER); this.group.position.set(pipe.pos.x, 0, pipe.pos.z); if (stage > 1) this.cut += dt;
+    const k = Math.min(1, this.cut / 0.35), f = Math.min(1, this.cut / 5); this.top.rotation.z = -1.9 * k * k; this.top.position.set(0.3 * k, 0.93 - 0.75 * k * k, 0);
+    if (this.cut <= 0) { this.jet.position.set(-0.57, 0.92, 0); this.jet.scale.set(1, 0.62, 1); } else { this.jet.position.set(0, 0.8 - 0.1 * f, 0); this.jet.scale.set(2.2 - f, 0.55 * (1 - 0.6 * f), 2.2 - f); }
+    this.run.visible = this.cut > 0; this.run.scale.z = 0.05 + 0.95 * Math.min(1, this.cut / 2.4); if (water) water.position.y = 0.5 - 0.36 * f;
+  }
+}
+/** him, with his strap, and all that is heard of it */
+class ShekBody {
+  readonly body: FoeBody; readonly group = new THREE.Group(); readonly strap: StrapView; /** he has it in his hands: not while he sweeps, and not when it is folded */ holds = true; /** he sits already, and somebody else is drawn for him */ away = false;
+  constructor(private readonly fight: ShekFight, game: Game) { this.body = new FoeBody(fight.foe, 'npc', { ...BODY, holds: true }); this.strap = new StrapView(this.body.body, game.him); this.group.add(this.body.body.group, this.strap.group); }
+  draw(dt: number, him: Vec): void { this.body.draw(dt, him, ''); this.body.body.group.visible = !this.away; this.strap.group.visible = this.holds; if (this.holds) this.strap.draw(dt, this.fight, 0); }
+  end(): void { this.strap.end(); }
+}
+const HEARD: Partial<Record<ShekEvent['type'], readonly [string, 'his' | 'mine' | 'pipe']>> = { wrist: ['rustle', 'his'], throw: ['snap', 'his'], wound: ['grapple_hit', 'mine'], wrapped: ['block', 'mine'], torn: ['grapple_zip', 'mine'], loose: ['rustle', 'mine'], slides: ['slap', 'his'], soak: ['step_wet', 'his'], bucket: ['step_wet', 'his'], pipe: ['hit_metal', 'pipe'], cord: ['block_fall', 'his'] };
+
+const shek: Beat = ({ game, fresh, tries }) => {
+  if (fresh || !tries) { game.put('start'); game.light.reset(); } keeper(game).away();
+  const air = airOf(game); air.clears(); let over = 0; const { him, scene } = game;
+  const fight = new ShekFight(game.fight, { ...YARD, tries, level: LEVEL, on: (e) => {
+    const s = HEARD[e.type]; if (s) game.sound(s[0], s[1] === 'his' ? fight.foe.pos : s[1] === 'mine' ? game.hero.pos : fight.pipe.pos); if (e.type === 'cord') air.comes();
+  } });
+  const body = new ShekBody(fight, game); game.wears(fight.foe as Foe, body); game.wears(fight.pipe as Foe, new Pipe(fight, game));
+  // (his bare hands, and the sword where it lies: on top of his body for this fight, and off again after it)
+  const update = Object.hasOwn(him, 'update') ? him.update : null, before = new Set(scene.children); new LessBody({ body: him, edge: () => null } as unknown as HeroBody, fight.less, scene); const more = scene.children.filter((o) => !before.has(o));
+  // (his entrance once; whoever has lost to him has seen it)
+  let comes = tries ? null : new Enters(game, fight, body.body.body.sockets.gripR), ends: Ends | null = null; const first = comes; if (comes) body.holds = false;
+  const playing: Playing & { readonly todo: Todo | null } = {
+    duel: true, get hands() { return comes || ends ? 'none' as const : 'all' as const; }, skip() { if (comes) { comes.over(); fight.foe.pos.x = YARD.at.x; fight.foe.pos.z = YARD.at.z; fight.foe.facing = 0; comes = null; body.holds = true; } else if (ends) ends.t = 9; }, lens: () => comes?.lens() ?? ends?.lens() ?? null,
+    get prompt() { return fight.offer; },
+    get todo() { return fight.dries ? { text: 'Cut the pipe', at: fight.pipe.pos } : fight.less.lies ? { text: 'Fetch the sword', at: fight.less.lies } : null; },
+    tick(dt) {
+      if (comes) { const there = comes.tick(dt); body.holds = comes.strap; if (there) { comes.over(); comes = null; } return 'on'; }
+      if (fight.state === 'on') { fight.tick(); return 'on'; } if (fight.state === 'lost') return 'lost';
+      if ((over += dt) < 0.35) return 'on'; ends ??= new Ends(game, fight); const there = ends.tick(dt); body.holds = !ends.folds; body.away = ends.folds; return there ? 'done' : 'on';
+    },
+    stop() { first?.stop(); fight.stop(); body.end(); if (update) him.update = update; else delete (him as { update?: unknown }).update; for (const o of more) scene.remove(o); if (him.sword) him.sword.visible = true; },
+  };
+  return Object.assign(playing, { shek: fight });
+};
+
+const M8 = [
+  { id: 'carry', place: 'lane', goal: true, step: 'carry', loads: 'yard' }, { id: 'flowers', place: 'yard', goal: false, step: 'flowers', takes: 'kept' }, { id: 'sit', place: 'yard', goal: false, step: 'sit' }, { id: 'hats', place: 'yard', goal: false, step: 'hats' },
+  { id: 'temple', place: 'yard', goal: true, step: 'temple' }, { id: 'shek', place: 'yard', goal: true, step: 'shek' }, { id: 'lamp', place: 'yard', goal: true, step: 'lamp' },
+] as const satisfies readonly Listed[];
+export const mission: Mission = {
+  id: 'm8', beats: M8, starts: { carry, flowers: unbuilt('The white flowers.'), sit: unbuilt('The last scene of the show.'), hats: unbuilt('The street and its hats.'), temple, shek, lamp }, places: { lane: { build: lane }, yard: { build: yard } }, scenes: { shek: 'entrance', lamp: null }, retry: { shek: 'again' }, armed: ['shek'], plain: ['carry', 'flowers', 'sit', 'hats', 'temple', 'shek', 'lamp'],
+  async opened(game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); /* (made and drawn before anybody sees the yard: made as he comes to it, he would stop the picture) */ if (game.id === 'yard') keeper(game).away(); },
+};

@@ -28,6 +28,8 @@ export interface Beat {
   loads?: string;
   /** the line that stands there after a skip */
   after?: string;
+  /** its step is a choice and he was not asked, because the beat is not built or the page was opened after it (?at=): this answer counts */
+  takes?: string;
 }
 export interface Playing { tick(dt: number): 'on' | 'done' | 'lost'; /** a place that a later beat `loads`, asked for already in a moment when the picture rests: building it stops the picture for a third of a second now and then */ readonly early?: string; /** a film or a talk can be left: the next tick says 'done' */ skip?(): void; stop(): void }
 export interface Place { stop(): void }
@@ -146,6 +148,7 @@ export class Run<P extends Place = Place> {
   private finish(step: string): void {
     const { quests } = this.o.visit, s = this.quest.steps.find((x) => x.id === step)!; if (quests.step(this.id)?.id !== step) return;
     if (!quests.did(this.id, step)) { this.sees(s.goal); this.world(); }
+    const takes = this.beats.find((b) => b.step === step)?.takes; if (takes !== undefined && !quests.past(this.id, step)) quests.choose(this.id, step, takes);
     if (!quests.past(this.id, step)) throw new Error(`${this.id}: the beats are through with ${step}, and the story is not`);
     this.world(); // (what it opens begins now)
     // a goal that stands over the whole story is never ticked: it goes on standing there in the same words

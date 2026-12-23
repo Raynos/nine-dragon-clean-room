@@ -11,11 +11,12 @@ import { WINCHMAN } from './winchman';
 import { LONG } from './long';
 import { LUK_CLIPS } from './luk';
 import { TSANG_CLIPS } from './tsang';
+import { SHEK_CLIPS } from './shek';
 import { STREET } from './street';
 import { WAITS } from './waits';
 import { WORKS } from './works';
 
-const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS };
+const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS, ...SHEK_CLIPS };
 /** Whoever waits holds his blade with a straight wrist. Guns have an upper side, and what is round or nothing needs no easing */
 const GUNS = /^(toll|rifle|marksman|slinger|torch|grenade)_/;
 export const FOE_BLOWS: Readonly<Record<string, Blow>> = Object.fromEntries(Object.entries(ALL).map(([k, b]) => [k, b.loop && !GUNS.test(k) && !b.round && !b.empty ? { ...b, eases: true } : b]));
@@ -28,6 +29,8 @@ export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   baton: { rest: 'baton_swing', waits: ['baton_wait', 'baton_shoulder'], blows: { swing: 'baton_swing', high: 'baton_high' } },
   // (his rules: src/kit/sergeant.ts)
   sergeant: { rest: 'sergeant_over', calm: ['sergeant_waits'], blows: { over: 'sergeant_over', flat: 'sergeant_flat' }, stances: { spread: 'sergeant_spread' } },
+  // (his rules: src/one/m8/shek.ts)
+  shek: { rest: 'shek_rest', blows: { high: 'shek_high', low: 'shek_low', shoulder: 'shek_shoulder' }, stances: { taut: 'shek_taut', hands: 'shek_hands', soaks: 'shek_soaks', caught: 'shek_caught', walks: 'shek_rest', sweeps: 'shek_sweeps', sits: 'shek_sits' } },
   tollgun: { rest: 'toll_shot', calm: ['toll_leans'], blows: { toll: 'toll_shot', club: 'toll_club' } },
   rifle: { rest: 'rifle_burst', blows: { burst: 'rifle_burst', butt: 'rifle_butt' } },
   marksman: { rest: 'marksman_shot', blows: { shot: 'marksman_shot' } },
@@ -57,6 +60,7 @@ export const STANDS: Readonly<Record<string, Pick<FoeClips, 'rest' | 'waits' | '
 /** the times of those whose rules are somebody else's file, for the clips' own page and test */
 export const THEIRS: Readonly<Record<string, readonly { id: string; wind: number; recover: number; reach: number; lunge?: number; then?: string }[]>> = {
   sergeant: [{ id: 'over', wind: 1.1, recover: 1, reach: 2.7, lunge: 0.9 }, { id: 'flat', wind: 0.9, recover: 0.8, reach: 2.6, lunge: 0.7 }],
+  shek: [{ id: 'high', wind: 1.15, recover: 0.35, reach: 5 }, { id: 'low', wind: 1.15, recover: 0.35, reach: 5 }, { id: 'shoulder', wind: 0.75, recover: 0.6, reach: 1.9 }],
 };
 
 /** The blow itself is the last fifth of the wind-up in every clip, and takes this long (s) whatever the warning takes: a

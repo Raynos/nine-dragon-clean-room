@@ -65,6 +65,7 @@ export class ShekMind implements Mind {
   readonly look: Shown & { /** 1 soaked, 0 white */ wet: number; /** his wrist: 1 up, -1 down, 0 neither */ wrist: number } = { stance: 'holds', k: 0, wet: 1, wrist: 0 };
   readonly dogged = true; readonly stays = true;
   /** throws that this soaking is still good for */ left: number = SHEK.soaks[0];
+  /** while he is led and does not fight: how he stands, how wet it is, and where he goes, at so many m/s */ acts: { stance: string; wet: number; at?: Vec; pace?: number; face?: Vec } | null = null;
   /** s he is open for */ open = 0; /** s left at the trough; -1: on his way there */ dips = 0;
   private wait = 1; private crowd = 0; private n = 0; private saw: Act | null = null; private turned = false; private flew = false;
   constructor(readonly f: Foe, readonly b: Grip, readonly w: ShekFight) {}
@@ -74,6 +75,7 @@ export class ShekMind implements Mind {
 
   tick(): void {
     const { f, b, w, look } = this, { act } = f;
+    if (this.acts) { look.stance = this.acts.stance; look.wrist = 0; look.wet += (this.acts.wet - look.wet) * Math.min(1, DT * 3); return; }
     if (f.st === 'broken' || f.st === 'stagger' || f.st === 'down') { if (this.open <= 0) b.enter('fight'); }
     this.open = Math.max(0, this.open - DT);
     this.crowd = this.far < SHEK.crowd.near && !this.open ? this.crowd + DT : Math.max(0, this.crowd - 2 * DT);
@@ -95,6 +97,7 @@ export class ShekMind implements Mind {
   soaks(): void { this.dips = -1; this.open = 0; }
   fight(): boolean {
     const { f, b, w } = this, h = f.fight.hero.pos;
+    if (this.acts) { const { at, pace = 1.35, face } = this.acts, d = at ? flat(at, f.pos) : 0; if (at && d > 0.04) { b.face(at, 6); b.step((at.x - f.pos.x) / d, (at.z - f.pos.z) / d, Math.min(pace, d * 30)); } else if (face) b.face(face, 5); return true; }
     if (w.state !== 'on' || w.wound || w.wrapped > 0) {
       // (he can't let go, so he comes along)
       const d = this.far; b.face(h, 6); if (w.wrapped > SHEK.open - 1 && d > SHEK.near) b.step((h.x - f.pos.x) / d, (h.z - f.pos.z) / d, Math.min(8, (d - SHEK.near) * 9)); return true;

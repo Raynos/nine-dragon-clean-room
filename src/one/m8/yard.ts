@@ -1,0 +1,95 @@
+// The temple courtyard of the eighth mission, where Brother Shek stands in the way: a walled yard of wet stone under one great dish of burning incense coils,
+// a trough with a pipe at its upper end, the hall behind it, and chained gates at the lower. A place of its own till Temple Street (D9) has it.
+//
+// Metres, y up. He comes from +z and looks to -z, at the hall.
+import * as THREE from 'three/webgpu';
+import type { BuildPlace, Mark } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
+import { steamMesh, type Steam } from '../../look/parts/steam';
+import { dice } from '../../look/stand/street';
+import { uniform, vec3 } from '../../look/tsl';
+import { Set4 } from '../m4/build';
+import { P, type Paint } from '../m4/paints';
+
+const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y, z), facing });
+/** half the yard's width and length; where he stands, his trough, its pipe, and where a sword may come down */
+export const YARD = { hx: 8.4, hz: 9.4, at: V(0, 0, -1.6), trough: V(0, 0, -6.9), pipe: V(2.25, 0, -7.55), spots: [V(-6, 0, 5.4), V(6, 0, 5.4), V(-6.6, 0, -2.4), V(6.6, 0, -2.4)] } as const;
+/** the smoke of stage three: how much light there is to see it by, 0 none of it, and its clock */
+export const SMOKE = { mesh: null as THREE.Object3D | null, light: { value: 0 }, time: { value: 0 }, high: { value: 0 } };
+/** the one that comes down burning, by name; and the water in the trough */
+export const FALLS = 'the coil that falls', WATER = 'the water in the trough';
+
+/** soft noise that goes on over its edges: what tears the smoke */
+function clouds(): THREE.Texture {
+  const n = 64, d = new Uint8Array(n * n * 4), r = dice(83), grids = [4, 8, 16].map((g) => ({ g, v: Array.from({ length: g * g * 2 }, () => r()) })), soft = (k: number): number => k * k * (3 - 2 * k);
+  const one = ({ g, v }: (typeof grids)[number], x: number, y: number, c: number): number => { const a = (x / n) * g, b = (y / n) * g, i = Math.floor(a), j = Math.floor(b), u = soft(a - i), w = soft(b - j), q = (p: number, o: number): number => v[((o % g) * g + (p % g)) * 2 + c]; return (q(i, j) * (1 - u) + q(i + 1, j) * u) * (1 - w) + (q(i, j + 1) * (1 - u) + q(i + 1, j + 1) * u) * w; };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4; for (const c of [0, 1]) d[i + c] = 255 * (0.5 * one(grids[0], x, y, c) + 0.3 * one(grids[1], x, y, c) + 0.2 * one(grids[2], x, y, c)); d[i + 3] = 255; }
+  const t = new THREE.DataTexture(d, n, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+}
+/** one incense coil, a metre across: a rod in a flat spiral that has sunk into a cone, its end glowing. Vertex colours: the last of it is ember and ash */
+export function coilGeo(turns = 6, sides = 5, steps = 120): THREE.BufferGeometry {
+  const pos: number[] = [], col: number[] = [], idx: number[] = [], at = (u: number, o = new THREE.Vector3()): THREE.Vector3 => { const a = u * turns * Math.PI * 2, r = 0.05 + 0.45 * u; return o.set(Math.cos(a) * r, 0.62 * (1 - u) ** 1.25 - 0.62, Math.sin(a) * r); };
+  const p = new THREE.Vector3(), q = new THREE.Vector3(), t = new THREE.Vector3(), n = new THREE.Vector3(), b = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i <= steps; i++) {
+    const u = i / steps; at(u, p); at(Math.min(1, u + 0.004), q); t.subVectors(q, at(Math.max(0, u - 0.004))).normalize(); n.crossVectors(UP, t).normalize(); b.crossVectors(t, n);
+    const hot = u > 0.988, ash = u > 0.95, c = hot ? [7, 1.6, 0.25] : ash ? [0.42, 0.4, 0.38] : [0.3 - 0.06 * (i % 3), 0.085, 0.03];
+    for (let k = 0; k < sides; k++) { const a = (k / sides) * Math.PI * 2, r = 0.011; pos.push(p.x + (n.x * Math.cos(a) + b.x * Math.sin(a)) * r, p.y + (n.y * Math.cos(a) + b.y * Math.sin(a)) * r, p.z + (n.z * Math.cos(a) + b.z * Math.sin(a)) * r); col.push(c[0], c[1], c[2]); if (i < steps) { const j = i * sides, m = (k + 1) % sides; idx.push(j + k, j + sides + k, j + m, j + m, j + sides + k, j + sides + m); } }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+/** The dish: a hundred of them on their cords, lowest and largest in the middle */
+function coils(): THREE.Object3D[] {
+  const r = dice(17), geo = coilGeo(), mat = new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.95 }), glow = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(5, 1.1, 0.15) }), n = 100;
+  const all = new THREE.InstancedMesh(geo, mat, n), ends = new THREE.InstancedMesh(new THREE.SphereGeometry(0.018, 6, 5), glow, n), cords = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.004, 0.004, 1, 4).translate(0, 0.5, 0), new THREE.MeshStandardNodeMaterial({ color: 0x3a1a10, roughness: 1 }), n);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), p = new THREE.Vector3(), s = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    const u = Math.sqrt((i + 0.5) / n), a = i * 2.39996, rad = u * 7.3, x = Math.cos(a) * rad, z = Math.sin(a) * rad * 1.05, y = 4.3 + u * u * 1.9 + r() * 0.5, k = (1.5 - 0.65 * u) * (0.85 + 0.3 * r()), turn = r() * 6.28;
+    m.compose(p.set(x, y, z), q.setFromAxisAngle(UP, turn), s.setScalar(k)); all.setMatrixAt(i, m);
+    ends.setMatrixAt(i, m.compose(p.set(x + 0.5 * k * Math.cos(turn), y - 0.62 * k, z - 0.5 * k * Math.sin(turn)), q.identity(), s.setScalar(1)));
+    cords.setMatrixAt(i, m.compose(p.set(x, y - 0.02, z), q, s.set(1, 7.6 - y, 1)));
+  }
+  all.castShadow = true; for (const o of [all, ends, cords]) o.frustumCulled = false;
+  // and the one he cuts down: as wide as a cartwheel
+  const big = new THREE.Mesh(geo, mat); big.name = FALLS; big.scale.setScalar(1.9); big.position.set(-2.6, 5.4, 1.6); big.castShadow = true; return [all, ends, cords, big];
+}
+
+export const yard: BuildPlace = async () => {
+  const s = new Set4(), { shape } = s, r = dice(88), { hx, hz } = YARD, RED: Paint = { scan: 'plaster-mossy', tint: [0.62, 0.17, 0.12], wet: 0.25, grime: 0.7 }, GOLD: Paint = { scan: 'plain', tint: [0.62, 0.38, 0.1], metal: 1, wet: 0.6 }, WARM = [1, 0.6, 0.28] as const;
+  // the stones, falling to a gutter that he can only see; walls all round, tiles along their tops
+  s.floor(-hx, hx, 0, -hz, hz, P.wetPaving, 0.6, { wet: true }); for (const side of [-1, 1]) shape.box([side * (hx - 0.55) - 0.12, 0, -hz], [side * (hx - 0.55) + 0.12, 0.006, hz], { ...P.stone, tint: [0.2, 0.21, 0.22] });
+  const cap = (x0: number, x1: number, y: number, z0: number, z1: number): void => shape.box([x0, y, z0], [x1, y + 0.16, z1], P.tiles, { bevel: 0.05 });
+  for (const side of [-1, 1]) { const a = side * hx, b = side * (hx + 0.5); s.box(Math.min(a, b), Math.max(a, b), 0, 3.3, -hz - 0.5, hz + 0.5, RED); s.box(Math.min(a, b) - 0.02, Math.max(a, b) + 0.02, 0, 0.55, -hz, hz, P.stone, { ghost: true }); cap(Math.min(a, b) - 0.3, Math.max(a, b) + 0.3, 3.3, -hz - 0.8, hz + 0.8); }
+  // the lower end: the gate, two leaves, and a chain through their rings
+  s.box(-hx - 0.5, -1.7, 0, 3.3, hz, hz + 0.5, RED); s.box(1.7, hx + 0.5, 0, 3.3, hz, hz + 0.5, RED); s.box(-1.7, 1.7, 3, 3.9, hz - 0.05, hz + 0.55, P.wood); for (const side of [-1, 1]) { s.box(Math.min(0.02 * side, 1.7 * side), Math.max(0.02 * side, 1.7 * side), 0, 3, hz + 0.1, hz + 0.25, P.red); for (let y = 0.4; y < 2.9; y += 0.42) for (let x = 0.3; x < 1.6; x += 0.42) shape.tube([[side * x, y, hz + 0.1], [side * x, y, hz + 0.05]], 0.045, GOLD, 8, true); }
+  shape.tube([[-0.35, 1.45, hz], [-0.12, 1.2, hz - 0.06], [0.12, 1.2, hz - 0.06], [0.35, 1.45, hz]], 0.025, P.iron, 6); cap(-hx - 0.8, hx + 0.8, 3.9, hz - 0.35, hz + 0.85);
+  // the hall behind the trough: three steps, red posts, a deep dark porch, a gold board, and its roof
+  for (let i = 0; i < 3; i++) s.box(-6.2 + i * 0.3, 6.2 - i * 0.3, 0, 0.16 * (i + 1), -hz - 3, -hz + 0.9 - i * 0.32, P.stone, { tone: 'floor' });
+  s.box(-hx - 0.5, -6, 0, 4.6, -hz - 0.5, -hz, RED); s.box(6, hx + 0.5, 0, 4.6, -hz - 0.5, -hz, RED); s.box(-6, 6, 0.48, 4.6, -hz - 3.4, -hz - 3, P.dark);
+  for (const x of [-5, -1.75, 1.75, 5]) { shape.tube([[x, 0.45, -hz - 0.1], [x, 4.4, -hz - 0.1]], 0.2, P.red, 14); shape.tube([[x, 0.42, -hz - 0.1], [x, 0.62, -hz - 0.1]], 0.29, P.stone, 14, true); s.box(x - 0.2, x + 0.2, 0.45, 4.4, -hz - 0.3, -hz + 0.1, P.red, { unseen: true }); }
+  shape.box([-6.4, 4.2, -hz - 0.35], [6.4, 4.6, -hz + 0.15], P.red); shape.box([-1.2, 3.55, -hz - 0.05], [1.2, 4.15, -hz + 0.03], P.wood); shape.box([-1.1, 3.62, -hz + 0.03], [1.1, 4.08, -hz + 0.05], GOLD);
+  shape.sweep([[-7.6, 0], [7.6, 0], [7.6, 0.14], [-7.6, 0.14]], [[0, 4.6, -hz + 1.1], [0, 5.5, -hz - 0.7], [0, 7, -hz - 2.6]], P.tiles, { ends: true });
+  for (const x of [-3.4, 0, 3.4]) { shape.box([x - 0.7, 0.48, -hz - 2.9], [x + 0.7, 1.35, -hz - 2.3], P.wood); for (let i = 0; i < 5; i++) shape.tube([[x - 0.4 + i * 0.2, 1.35, -hz - 2.5], [x - 0.4 + i * 0.2, 1.55 + 0.08 * (i % 2), -hz - 2.5]], 0.025, { scan: 'plain', tint: [1, 0.5, 0.2], glow: 0.5 }, 6, true); s.lamp([x, 3.1, -hz - 2.1], WARM, 9, 8); }
+  // the trough: a block of granite hollowed out, its water, and the pipe that fills it
+  const { trough: t } = YARD, z0 = t.z - 1.15, z1 = t.z - 0.45, STONE: Paint = { ...P.stone, tint: [0.5, 0.52, 0.52], wet: 0.6 }; s.box(-1.7, 1.7, 0, 0.6, z0, z1, STONE, { unseen: true, clear: true });
+  for (const [a, b, c, d] of [[-1.7, 1.7, z0, z0 + 0.14], [-1.7, 1.7, z1 - 0.14, z1], [-1.7, -1.5, z0, z1], [1.5, 1.7, z0, z1]]) shape.box([a, 0, c], [b, 0.6, d], STONE, { bevel: 0.025 });
+  // (the hall is shut at its sides and over its head: nobody sees the sky through a temple)
+  for (const side of [-1, 1]) s.box(Math.min(side * 6, side * 6.4), Math.max(side * 6, side * 6.4), 0, 4.6, -hz - 3.4, -hz, P.dark); shape.box([-6.4, 4.5, -hz - 3.4], [6.4, 4.7, -hz], P.dark);
+  // a hundred coils burning give a light of their own, from above, red and even: by it one reads his wrists
+  for (const [x, z] of [[-3.4, -4.2], [3.4, -4.2], [0, -0.6], [-3.4, 3.2], [3.4, 3.2]] as const) shape.lamp({ at: [x, 4, z], colour: [1, 0.66, 0.42], power: 62, reach: 12, kind: 'lamp' });
+  // lanterns on the walls, and a frame of beams the coils hang from
+  for (const [x, z] of [[-1, -5], [1, -5], [-1, 0.6], [1, 0.6], [-1, 6.4], [1, 6.4]] as const) { const a = x * (hx - 0.3); shape.tube([[x * hx, 2.95, z], [a, 2.95, z]], 0.02, P.iron); s.lamp([a, 2.6, z], WARM, 13, 9.5); }
+  for (let i = -3; i <= 3; i++) shape.box([-hx - 0.4, 7.55, i * 2.7 - 0.08], [hx + 0.4, 7.75, i * 2.7 + 0.08], P.wood); for (const x of [-5.6, 0, 5.6]) shape.box([x - 0.09, 7.4, -hz], [x + 0.09, 7.58, hz], P.wood); for (const sx of [-1, 1]) for (const z of [-8.1, 0, 8.1]) shape.box([sx * (hx + 0.25) - 0.1, 3.3, z - 0.1], [sx * (hx + 0.25) + 0.1, 7.6, z + 0.1], P.wood);
+  // the roofs of the street over the walls, some with a window still lit
+  for (let i = 0; i < 16; i++) { const side = i % 2 ? 1 : -1, z = -13 + (i >> 1) * 3.6 + r(), x = side * (hx + 3.4 + r() * 2.5), w = 1.7 + r() * 1.2, y = 6 + r() * 7; shape.box([x - w, 0, z - 1.7], [x + w, y, z + 1.7], [P.plaster, P.cast, P.stone][i % 3]); cap(x - w - 0.3, x + w + 0.3, y, z - 2, z + 2); for (let k = 0; k < 3; k++) if (r() < 0.65) shape.box([x - side * w - 0.02, y - 2.3 - k * 1.6, z - 0.4], [x - side * w + 0.02, y - 1.4 - k * 1.6, z + 0.4], { scan: 'plain', tint: [1, 0.62, 0.3], glow: 0.35 }); }
+  for (let i = 0; i < 6; i++) { const x = -12 + i * 4.8, y = 7 + r() * 6; shape.box([x - 2.2, 0, hz + 5], [x + 2.2, y, hz + 8], [P.cast, P.plaster][i % 2]); cap(x - 2.5, x + 2.5, y, hz + 4.7, hz + 8.3); shape.box([x - 0.5, y - 2, hz + 4.97], [x + 0.4, y - 1, hz + 5], { scan: 'plain', tint: [1, 0.66, 0.34], glow: 0.4 }); }
+  // water, a floor of its own that lies still; and the smoke: a little always, off the coils, and all of it for the end
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(3, 0.42).rotateX(-Math.PI / 2), new THREE.MeshStandardNodeMaterial({ color: 0x0b1210, roughness: 0.06, metalness: 0.2 })); water.position.set(0, 0.5, (z0 + z1) / 2); water.name = WATER;
+  const little: Steam[] = [[-3, 4.4, -3], [2.6, 4.6, 0.4], [-1.4, 4.2, 4], [4.6, 5, -5]].map(([x, y, z]) => ({ at: [x, y, z], high: 3, wide: 0.7, thick: 0.35 })), much: Steam[] = []; for (let i = 0; i < 15; i++) { const a = i * 2.39996, d = Math.sqrt((i + 0.5) / 15) * 7.6; much.push({ at: [Math.cos(a) * d, 0, Math.sin(a) * d], high: 3.1, wide: 2.3, thick: 0.55 }); }
+  const noise = clouds(), wisps = steamMesh(little, shape.lamps, noise), light = uniform(0), smoke = steamMesh(much, shape.lamps, noise, () => vec3(0.05, 0.047, 0.043)); SMOKE.light = light; SMOKE.time = smoke.time; SMOKE.high = wisps.time; smoke.mesh.name = 'the smoke'; SMOKE.mesh = smoke.mesh;
+  // (without light it would be black and still stand there: it has to thin out as well)
+  { const m = smoke.mesh.material as any; m.opacityNode = m.opacityNode.mul(light); }
+  return {
+    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [...coils(), water, wisps.mesh, smoke.mesh], wet: 0.012, lights: { clock: 18.35, bearing: 292, open: 1, faces: 1.1 },
+    marks: { start: mark(0, 0, 5.6), after: mark(0.7, 0, -4.7), shek: { at: YARD.at, facing: 0 }, trough: { at: YARD.trough, facing: Math.PI } }, box: { min: V(-hx, -0.5, -hz), max: V(hx, 2, hz) },
+  };
+};
