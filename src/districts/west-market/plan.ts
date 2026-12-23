@@ -41,7 +41,7 @@ const low = (id: string, from: V2, to: V2, top: number, sells: Front['sells'], d
 /** Real doors, for the rooms one can enter: metres from the left end of a front, and the room a door leads into, once that is open. Then it shows light; without a room it hangs in padlocks */
 export type Doors = Readonly<Record<string, readonly { at: number; to?: string }[]>>;
 export const doorsOf = (all: Doors, id: string): FrontDoor[] => (all[id] ?? []).map(({ at, to }, k) => ({ id: `${id} door ${k}`, at, y: SHELF + .03, wide: 1.2, high: 2.3, open: !!to, to }));
-const DOORS: Doors = { 'south tower': [{ at: 7.64 }], 'north tower': [{ at: 1.1 }], 'tea lodging': [{ at: 1.1 }], 'scale house': [{ at: 9.36 }] };
+const DOORS: Doors = { 'south tower': [{ at: 7.64, to: 'darkroom' }], 'north tower': [{ at: 1.1, to: 'crickets' }], 'tea lodging': [{ at: 1.1, to: 'cloth' }], 'scale house': [{ at: 9.36, to: 'weights' }] };
 
 const north = wallOf(TOWERS[0]), south = wallOf(TOWERS[1]);
 /** the yard between the towers: how far its shops stand back from the road's middle */

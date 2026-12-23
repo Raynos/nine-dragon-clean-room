@@ -14,7 +14,7 @@ const RED = [1, 0.06, 0.025] as const, COLD = [0.7, 0.86, 1] as const, MOON = [0
 
 export const indoors: readonly RoomCard[] = [
   {
-    shut: true, id: 'darkroom', name: 'Red light', only: 'She photographs one door a day, with whoever still lives behind it.',
+    id: 'darkroom', name: 'Red light', only: 'She photographs one door a day, with whoever still lives behind it.',
     door: doorIn('south tower', -19.7), up: 3.6, aside: -2.4, size: [3.6, 3.2, 2.6], taste: 'trade', finish: 1,
     lamps: [{ at: [0.1, 1.9, -0.5], colour: RED, power: 9 }, { at: [0, 2.2, 0.4], colour: RED, power: 5, bare: true }, { at: [-1.2, 1.2, 1], colour: RED, power: 2.4, bare: true }],
     pieces: [
@@ -29,7 +29,7 @@ export const indoors: readonly RoomCard[] = [
     ],
   },
   {
-    shut: true, id: 'crickets', name: 'Good ears', only: 'He is nearly deaf, and keeps only crickets that others have given up on.',
+    id: 'crickets', name: 'Good ears', only: 'He is nearly deaf, and keeps only crickets that others have given up on.',
     door: doorIn('north tower', 13.3), up: 3.6, aside: 2.8, size: [4, 3.6, 2.6], taste: 'poor', finish: 0,
     lamps: [{ at: [0.15, 1.8, -0.85], colour: [1, 0.8, 0.5], power: 6 }, { at: [0.9, 1.6, 1], colour: MOON, power: 5, bare: true }, { at: [0.4, 2.2, -0.4], colour: MOON, power: 3.4, bare: true }],
     pieces: [
@@ -44,7 +44,7 @@ export const indoors: readonly RoomCard[] = [
     ],
   },
   {
-    shut: true, id: 'cloth', name: 'The lit cloth', only: 'Whoever lodges here plays for the others one evening a week, and the children stay up for it.',
+    id: 'cloth', name: 'The lit cloth', only: 'Whoever lodges here plays for the others one evening a week, and the children stay up for it.',
     door: doorIn('tea lodging', 71.6), up: 3.6, aside: 2.9, size: [4.4, 4.2, 2.7], taste: 'old', finish: 1,
     lamps: [{ at: [0, 1.35, -0.7], colour: FLAME, power: 6, bare: true }, { at: [0, 2.3, 0.9], colour: [0.9, 0.35, 0.2], power: 2.6, bare: true }, { at: [1.7, 1.2, 1.6], colour: [0.4, 0.3, 0.9], power: 1, bare: true }],
     pieces: [
@@ -59,7 +59,7 @@ export const indoors: readonly RoomCard[] = [
     ],
   },
   {
-    shut: true, id: 'weights', name: 'The weighing room', only: 'Both sides of a quarrel bring their own weights here, and his is the only one they both believe.',
+    id: 'weights', name: 'The weighing room', only: 'Both sides of a quarrel bring their own weights here, and his is the only one they both believe.',
     door: doorIn('scale house', 90), up: 3.6, aside: -2.9, size: [4.2, 3.4, 2.8], taste: 'company', finish: 0,
     lamps: [{ at: [0, 2.5, -0.5], colour: COLD, power: 11, bare: true }, { at: [0.2, 1.7, 1], colour: COLD, power: 5, bare: true }, { at: [-1.5, 1.35, -1], colour: [1, 0.75, 0.4], power: 1.8, bare: true }],
     pieces: [

@@ -1,8 +1,6 @@
 // Every room with something for the hands (src/districts/*/indoors.ts), by keys: in at its door, on his feet to where it is done, done by a good hand, paid once, left half way
 // once, and out again. rooms-seven-touch.mjs does the same with fingers on an upright phone.
 export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['west-market'];
-/** the rooms are still shut to players: take a line out as its room is opened */
-export const sets = [['porters-row', 'moulds'], ['porters-row', 'drawers'], ['porters-row', 'tasting'], ['west-market', 'darkroom'], ['west-market', 'crickets'], ['west-market', 'cloth'], ['west-market', 'weights']].map(([of, id]) => [`src/districts/${of}/indoors.ts`, `shut: true, id: '${id}'`, `id: '${id}'`]);
 /** its card, the place before its door and the way he looks there, the middle of its floor, the way out through its door, how deep it is; what is done, where, and what it pays */
 const ROOMS = [
   { id: 'moulds', door: { x: -231.39, y: 250.1, z: 200.4 }, faces: 4.65, mid: [-234.8, 197.28], out: 1.51, deep: 3.4, word: 'Knock out a cake', at: [-0.1, 0.4], coins: 14 },

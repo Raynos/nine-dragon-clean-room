@@ -32,7 +32,7 @@ export const indoors: readonly RoomCard[] = [
     ],
   },
   {
-    shut: true, id: 'moulds', name: 'The cake moulds', only: 'Each mould has the name of a family cut into it. Most of those families have moved away, and she bakes for them all the same.',
+    id: 'moulds', name: 'The cake moulds', only: 'Each mould has the name of a family cut into it. Most of those families have moved away, and she bakes for them all the same.',
     door: doorIn('row 1', -63.3), up: 3.6, aside: 2.9, size: [4.2, 3.4, 2.7], taste: 'trade', finish: 0,
     lamps: [{ at: [0.1, 1.95, -0.1], colour: [1, 0.72, 0.42], power: 7 }, { at: [1.35, 0.75, -0.75], colour: [1, 0.4, 0.1], power: 5, bare: true }, { at: [-0.5, 2.4, 0.4], colour: [1, 0.82, 0.6], power: 3, bare: true }],
     pieces: [
@@ -47,7 +47,7 @@ export const indoors: readonly RoomCard[] = [
     ],
   },
   {
-    shut: true, id: 'drawers', name: 'Drawers without names', only: 'No drawer has a name on it. She knows what lies in every one, and her hands can no longer open them.',
+    id: 'drawers', name: 'Drawers without names', only: 'No drawer has a name on it. She knows what lies in every one, and her hands can no longer open them.',
     door: doorIn('row 3', -80), up: 3.6, aside: -2.5, size: [4.2, 3.6, 2.9], taste: 'neat', finish: 0,
     lamps: [{ at: [1.2, 1.75, -0.3], colour: [0.62, 1, 0.6], power: 6 }, { at: [-0.4, 2.2, 0.1], colour: [0.75, 1, 0.8], power: 4.8, bare: true }, { at: [-1.3, 1.1, 1.1], colour: [1, 0.7, 0.35], power: 2, bare: true }],
     pieces: [
@@ -62,7 +62,7 @@ export const indoors: readonly RoomCard[] = [
     ],
   },
   {
-    shut: true, id: 'tasting', name: 'Forty cups a day', only: 'He tastes forty teas a day for the houses below, and has not finished a cup in nine years.',
+    id: 'tasting', name: 'Forty cups a day', only: 'He tastes forty teas a day for the houses below, and has not finished a cup in nine years.',
     door: doorIn('row 4', -101.4), up: 3.6, aside: 2.9, size: [4.2, 3.6, 2.7], taste: 'neat', finish: 1,
     lamps: [{ at: [0.05, 1.8, -0.35], colour: [1, 0.6, 0.26], power: 7.5 }, { at: [1.2, 1.5, 1.2], colour: [0.25, 0.5, 1], power: 2.6, bare: true }, { at: [-0.8, 2.3, -0.6], colour: [0.9, 0.62, 0.4], power: 3.8, bare: true }, { at: [-1.4, 1.2, 1.2], colour: [0.35, 0.5, 0.9], power: 1.4, bare: true }],
     pieces: [
