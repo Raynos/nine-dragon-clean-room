@@ -1,19 +1,21 @@
-// Mission 14, Left Arm (missions/m11-m15.md, M14), for the page that plays missions (?m=14). So far the white room: the talk before, Doctor Lin's fight, and the
-// talk by torchlight after it. Before it the ward at night (night.ts) and the corridor with the hound (long.ts). The counters, the run round the ring and the stool are not built: a line says so, and it goes on.
+// Mission 14, Left Arm (missions/m11-m15.md, M14), for the page that plays missions (?m=14). On the ring (ring.ts): the counters, the run to the breaker, the bench
+// and the second without signs. The ward at night (night.ts, trail.ts) and with the bags (bags.ts), the corridor (long.ts), and the white room with Doctor Lin (white.ts, staged.ts, lin.ts).
 import type * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Mission, Playing } from '../../../pages/one/types';
 import { expectedTier } from '../../combat/balance';
 import type { Vec } from '../../core/hook';
 import { LIN_BODY, linThings, PRESSED, type LinThings } from '../../foes/bosses/lin-body';
 import type { Foe } from '../../foes/foe';
-import { LessBody } from '../../kit/less-body';
-import { FoeBody, type HeroBody } from '../../yard/bodies';
+import { FoeBody } from '../../yard/bodies';
 import type { Beat as Listed } from '../run';
 import { shot } from '../standing';
+import { arms } from './arms';
+import { bags } from './bags';
 import { LinFight, type LinEvent } from './lin';
 import { hound, long } from './long';
 import { night, trail, ward } from './night';
-import { cast, light, room, torchOf, unbuilt } from './staged';
+import { bench, counters, folk, ring, round, yes } from './ring';
+import { cast, light, room, stool, torchOf } from './staged';
 import { machine, WHITE, white } from './white';
 
 /** the story's level for it (story/quests/m14.json) */
@@ -36,7 +38,7 @@ const lin: Beat = ({ game, fresh, tries }) => {
   } });
   m.breath = fight.breath; const body = new LinBody(fight); game.wears(fight.foe as Foe, body); game.light.edge?.on(body.group);
   // (his arms as they hang, and the sword in the other hand: on top of his body for this fight, and off again after it)
-  const update = Object.hasOwn(him, 'update') ? him.update : null, before = new Set(scene.children); new LessBody({ body: him, edge: () => null } as unknown as HeroBody, fight.less, scene); const more = scene.children.filter((o) => !before.has(o));
+  const worn = arms(game, fight.less);
   const playing: Playing = {
     duel: true, get hands() { return end < 0 ? 'all' as const : 'none' as const; }, get prompt() { return fight.offer; },
     // (when it is over, the two of them from the side: his left hand, the sword, her collar)
@@ -45,19 +47,20 @@ const lin: Beat = ({ game, fresh, tries }) => {
       if (fight.state === 'on') { fight.tick(); since += dt; if (fight.stage === 1 && since > SAYS.over) cue(1); if (fight.stage === 2 && since > SAYS['like-her']) cue(2); return 'on'; }
       if (fight.state === 'lost') return 'lost'; if (end < 0) end = 0; return (end += dt) > 1.5 ? 'done' : 'on';
     },
-    stop() { fight.stop(); m.breath = null; c.ping.looks = null; if (update) him.update = update; else delete (him as { update?: unknown }).update; for (const o of more) scene.remove(o); if (him.sword) him.sword.visible = true; },
+    stop() { fight.stop(); m.breath = null; c.ping.looks = null; worn(); },
   };
   return Object.assign(playing, { lin: fight });
 };
 
 const M14 = [
-  { id: 'counters', place: 'white', goal: true, step: 'ring' }, { id: 'trail', place: 'night', goal: true }, { id: 'hound', place: 'long', goal: true, step: 'blood' },
+  { id: 'counters', place: 'ring', goal: true, step: 'ring' }, { id: 'trail', place: 'night', goal: true }, { id: 'hound', place: 'long', goal: true, step: 'blood' },
   { id: 'room', place: 'white', goal: false }, { id: 'lin', place: 'white', goal: true, step: 'lin' }, { id: 'light', place: 'white', goal: false },
-  { id: 'round', place: 'white', goal: true, step: 'breaker' }, { id: 'stool', place: 'white', goal: true, step: 'hand' }, { id: 'ward', place: 'white', goal: true, step: 'ward' },
+  { id: 'round', place: 'ring', goal: true, step: 'breaker' }, { id: 'bench', place: 'ring', goal: true }, { id: 'stool', place: 'white', goal: false, step: 'hand' },
+  { id: 'bags', place: 'night', goal: true }, { id: 'yes', place: 'ring', goal: false, step: 'ward' },
 ] as const satisfies readonly Listed[];
 export const mission: Mission = {
-  id: 'm14', beats: M14, places: { white: { build: white }, night: { build: night }, long: { build: long } },
-  starts: { counters: unbuilt('The three counters.'), trail, hound, room, lin, light, round: unbuilt('The way round the ring to the breaker.'), stool: unbuilt('Doctor Lin’s stool.'), ward: unbuilt('The ward, and forty rubber bags.') },
-  scenes: { counters: null, trail: 'twelfth', hound: null, room: null, lin: 'lin-fight', light: null }, retry: { lin: 'lin-fight' }, armed: ['hound', 'lin'], plain: ['counters', 'trail', 'hound', 'room', 'lin', 'light', 'round', 'stool', 'ward'],
-  async opened(game: Game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'night') ward(game); else if (game.id === 'white') { machine(game); cast(game); torchOf(game); } },
+  id: 'm14', beats: M14, places: { ring: { build: ring }, night: { build: night }, long: { build: long }, white: { build: white } },
+  starts: { counters, trail, hound, room, lin, light, round, bench, stool, bags, yes },
+  scenes: { counters: 'counters', trail: 'twelfth', hound: null, room: null, lin: 'lin-fight', light: null, round: null, bench: 'bench', stool: null, bags: null, yes: null }, retry: { lin: 'lin-fight' }, armed: ['hound', 'lin', 'round'], plain: M14.map((b) => b.id),
+  async opened(game: Game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'night') ward(game); else if (game.id === 'ring') folk(game); else if (game.id === 'white') { machine(game); cast(game); torchOf(game); } },
 };
