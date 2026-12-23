@@ -50,3 +50,5 @@ jobs:
         env:
           SAVES: ${{ inputs.saves }}
           PROFILE: ${{ inputs.profile }}
+          COMMIT: ${{ inputs.commit }}
+          GH_TOKEN: ${{ github.token }}

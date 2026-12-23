@@ -130,6 +130,7 @@ jobs:
       - run: node tools/open-saves.mjs site $SAVES
         env:
           SAVES: ${{ matrix.saves }}
+          GH_TOKEN: ${{ github.token }}
 
   deploy:
     needs: [build, open, returning]

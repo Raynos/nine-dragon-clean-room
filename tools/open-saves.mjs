@@ -122,23 +122,40 @@ async function open({ send, listeners }, address, { name: save, row, kept }) {
       if (stood?.place === 'city' && kept['test-one.stay'] === 'city' && !near(now.pos, stood.at)) wrong.push(`he stood at ${said(stood.at)}, and comes back at ${said(now.pos)}`);
       const parts = await run(begins); ({ zone } = parts); wrong.push(...parts.wrong);
     }
-    if (process.env.PROFILE) longest((await tab('Profiler.stop')).profile);
+    if (process.env.PROFILE) console.log(`    ${save}, what took longest:`), longest((await tab('Profiler.stop')).profile);
   } catch (error) { wrong.push(error.message); } finally { listeners.delete(listen); await send('Target.closeTarget', { targetId }); await send('Target.disposeBrowserContext', { browserContextId }).catch(() => {}); }
   return { wrong, zone, pos: now.pos, seconds: ((opened || Date.now()) - started) / 1000 };
 }
 
 const online = /^https?:/.test(where), server = online ? null : await serve(where), base = online ? where.replace(/\/?$/, '/') : `http://127.0.0.1:${server.address().port}/`;
-const browser = await launch(), queue = [...saves]; let broken = 0;
+/** Which file a fault is about, by its words */
+const ABOUT = [[/without \.\/(open\/\S+?\.ts)/, 'src/zone/'], [/without (?:\.\.\/)+(one\/stories\/\S+?\.ts)/, 'src/'], [/(?:without the .+? of|^district) ([\w-]+):/, 'src/districts/'], [/without ([\w-]+):/, 'src/zone/open/', '.ts']];
+const fileOf = (line) => { for (const [is, folder, end = ''] of ABOUT) { const name = is.exec(line)?.[1]; if (name) return `${folder}${name}${end}`; } return null; };
+/** On GitHub: the last commit that touched it, up to the one that is tried. Nothing if it can't be had */
+async function lastTo(path) {
+  const { GITHUB_REPOSITORY: repo, GITHUB_SHA: tip, COMMIT, GH_TOKEN } = process.env; if (!repo) return null;
+  try { const got = await fetch(`https://api.github.com/repos/${repo}/commits?per_page=1&sha=${COMMIT || tip}&path=${encodeURIComponent(path)}`, { headers: GH_TOKEN ? { authorization: `Bearer ${GH_TOKEN}` } : {}, signal: AbortSignal.timeout(10_000) }), [last] = got.ok ? await got.json() : []; return last ? `${last.sha.slice(0, 8)} ${last.commit.message.split('\n')[0]}` : null; } catch { return null; }
+}
+/** First of all, for whoever looks why nothing was published: each fault in one line, with the saves that have it, its file and that file's last commit */
+async function sayFaults(all) {
+  const by = new Map(); for (const { save, wrong } of all) for (const line of new Set(wrong.map((w) => String(w).split('\n')[0].replace(/: (?:\w*Error: )+/, ': ')))) by.set(line, [...(by.get(line) ?? []), save.name]);
+  for (const [line, names] of by) { const path = fileOf(line), last = path && await lastTo(path); console.log(`${process.env.CI ? '::error::' : ''}save ${names.join(', ')}: ${line.slice(0, 400)}${last ? ` | last commit to ${path}: ${last}` : path ? ` | see ${path}` : ''}`); }
+}
+
+const browser = await launch(), queue = [...saves], all = [];
 await Promise.all(Array.from({ length: TABS }, async () => {
   for (let save = queue.shift(); save; save = queue.shift()) {
     let is = await open(browser, base, save);
     // (nothing broke, but it took too long: that may be the machine, so it gets a second chance)
     if (is.wrong.length && is.wrong.every((line) => /^(the city is not there|no row|the page is stuck)/.test(line))) { console.log(`slow   ${save.name}: ${is.wrong[0]} Once more.`); is = await open(browser, base, save); }
-    const { wrong, zone, pos, seconds } = is; if (wrong.length) broken++;
-    console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${save.name}, ${seconds.toFixed(1)} s${pos ? `, at ${said(pos)}` : ''}${zone ? `, ${zone}` : ''}. ${save.what}.`);
-    for (const line of new Set(wrong.slice(0, 6))) console.log(`    ${String(line).slice(0, 500).replaceAll('\n', '\n    ')}`);
+    all.push({ save, ...is });
   }
 }));
-await browser.close(); server?.close(); server?.closeAllConnections();
+await browser.close(); server?.close(); server?.closeAllConnections(); const broken = all.filter(({ wrong }) => wrong.length).length;
+await sayFaults(all);
+for (const { save, wrong, zone, pos, seconds } of all) {
+  console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${save.name}, ${seconds.toFixed(1)} s${pos ? `, at ${said(pos)}` : ''}${zone ? `, ${zone}` : ''}. ${save.what}.`);
+  for (const line of new Set(wrong.slice(0, 6))) console.log(`    ${String(line).slice(0, 500).replaceAll('\n', '\n    ')}`);
+}
 console.log(broken ? `${broken} of ${saves.length} saves do not open the city.` : `All ${saves.length} saves open the city.`);
 process.exitCode = broken || !saves.length ? 1 : 0;
