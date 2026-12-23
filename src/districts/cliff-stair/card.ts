@@ -17,5 +17,5 @@ export const card: Card = {
   covers: [...stair, ...CRATES.map(([x, y, z, l, h, w]) => ({ min: { x: x - l / 2 - .5, y: y - h / 2 - .1, z: z - w / 2 - .5 }, max: { x: x + l / 2 + .5, y: y + h / 2 + .1, z: z + w / 2 + .5 } }))],
   ways: [{ at: { x: FOOT.x, y: FOOT.y, z: FOOT.z }, facing: FOOT.facing, wide: FOOT.wide, high: 2.6, over: 3, to: 'kitchen-line' }, { at: { x: YARDS.x, y: YARDS.y, z: YARDS.z }, facing: YARDS.facing, wide: YARDS.wide, high: 2.4, to: 'hanging-village' }],
   spots: { /** where he gets up after he was beaten */ rise: spot(-178, TOP, -61, 180), foot: spot(-164.4, LOW + .5, -51.6, 221), head: spot(-164.5, TOP, -46, -90), ledge: spot(-178.4, TOP, -66, 180), yards: spot(-171.4, TOP + .06, -118, 180), 'yard stair': spot(-172.4, TOP + .06, -155.6, 180) },
-  stops: {},
+  open: true, stops: {},
 };

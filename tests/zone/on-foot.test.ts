@@ -8,7 +8,7 @@ import { doors, long, otherEnd, road } from '../../src/zone/city/road';
 import { all as floors } from './follows';
 
 /** the Hanging Village and what lies behind it: its way is the public stair at Kitchen Line's northern end, 250 to 325 (../../src/districts/cliff-stair, being built); and the freight yard, whose stair comes after it: until then only its travel stop leads there */
-const OWED: readonly string[] = ['edge-gate-yard', 'engine-row', 'hanging-village', 'last-stair', 'steel-door'];
+const OWED: readonly string[] = ['edge-gate-yard'];
 /** a hall behind one door of an open district, and the mission that opens this door: it waits by design, and is reached on foot after it */
 const WAITS: Readonly<Record<string, string>> = { 'first-station-wheels': 'm12' };
 const open = CARDS.filter((c) => c.open), gates = doors(CARDS, () => false), spot = (id: string, name: string) => CARDS.find((c) => c.id === id)!.spots[name]!.at;

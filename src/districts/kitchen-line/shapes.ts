@@ -8,7 +8,6 @@ import { edge } from '../../zone/city/edges';
 import type { Shapes } from '../../zone/city/shapes';
 import { stool } from '../../zone/stories/things';
 import { again, Paving, railSolid, ROOF, RUST, STAINED, WALL } from './again';
-import { cliffStair } from '../cliff-stair/open';
 import { stairs } from '../cliff-stair/theirs';
 import bodies from './bodies.json';
 import { arrows, booth, boothSolids, edgeLine, lineMap, mapSolid } from './booth';
@@ -23,7 +22,7 @@ const BODIES = bodies.rows as unknown as number[][];
 
 /** the city's great arcade behind the yard, and the pier by the gate, in the street's concrete */
 function walls(b: Block): void {
-  again(b, cliffStair() ? BODIES.filter((q) => !stairs(q)) : BODIES, (x, y) => (y < 249 || y > 300 ? [] : x < -180 ? (y < 280 ? [[-165, -30]] : []) : [[-150, -44], [-158, -30]]));
+  again(b, BODIES.filter((q) => !stairs(q)), (x, y) => (y < 249 || y > 300 ? [] : x < -180 ? (y < 280 ? [[-165, -30]] : []) : [[-150, -44], [-158, -30]]));
   for (const [px, pz, turn, high] of [[-179 + 1.7, -8.3, 90, 16], [-179, -8.3 - 1.7, 180, 16]] as const) b.draw('pipes', [px, 252, pz], turn, { seed: turn, high });
   b.draw('climber', [-175.72, 252, -8.9], 90, { seed: 12, wide: 2.6, high: 1.4 }); b.draw('sign', [-177.3, 256.8, -7.4], 90, { seed: 14, high: 2.2, open: true });
 }
