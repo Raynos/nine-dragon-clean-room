@@ -15,7 +15,7 @@ public game's own address. Nothing else counts as delivered.
 
 | Part                       | State                                           |
 |----------------------------|-------------------------------------------------|
-| Free places                | Live: the 19 districts below, and the stair     |
+| Free places                | Live: the 20 districts below, and the stair     |
 |                            | street                                          |
 | Way in from the title      | Live. "Continue" goes back to where he stood    |
 | Newcomer's test            | 312 s: never dull by its count, but 100 of 156  |
@@ -32,15 +32,16 @@ public game's own address. Nothing else counts as delivered.
 |                            | memory: 5.7 GB in the square, more after each   |
 |                            | journey, before tonight's four mends; a new     |
 |                            | count is owed                                   |
-| Districts open             | 19 of 24: Dragon Gate Square, West Market with  |
+| Districts open             | 20 of 24: Dragon Gate Square, West Market with  |
 |                            | Porters' Row, Red Door (as it was, and as ruins |
 |                            | after mission 6), Kitchen Line, Station Road,   |
 |                            | Drowned Market, Hum Street, Night Market,       |
 |                            | Temple Street, Engine Row, Cloud Gardens,       |
 |                            | Hanging Village, The Well, Kite Roofs, Sparrow  |
 |                            | Town, Black Streets, The Four Towers, Goodnight |
-|                            | Bridge, Coffin Row. First Station is finished   |
-|                            | and waits for mission 12, whose secret it holds |
+|                            | Bridge, Coffin Row, Riverside. First Station is |
+|                            | finished and waits for mission 12, whose secret |
+|                            | it holds                                        |
 | Main quest                 | Missions 1 to 6 live. The checker has played 6  |
 |                            | to its end screen by real keys; a few scenes in |
 |                            | its middle, and fresh passes of 1, 3, 4 and 5,  |
@@ -213,7 +214,7 @@ Boss names are the locked story's. Art names in the
 | D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Done   |
 | D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Built  |
 | D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Done   |
-| D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Open   |
+| D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Built  |
 | D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Open   |
 | D12  | Black Streets (Fok)                 | 10–12  | D8–D10    | Done   |
 | D13  | First Station (Captain Yip)         | 10–12  | D8–D10    | Built  |
