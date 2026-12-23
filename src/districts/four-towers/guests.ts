@@ -52,11 +52,12 @@ interface Waiter { is: Mine; from: number; to: number; at: number; way: 1 | -1; 
 const LANE = 12.75, WALKS = .85;
 export class Ball {
   private t = 0; private readonly pairs: Pair[] = []; private readonly waiters: Waiter[] = []; readonly all: Mine[] = []; readonly trays: { shape: Shape; at(s: number, m: Matrix4): void }[];
-  constructor(phone = false) {
+  /** `free`: the inner ring stays empty, for somebody who dances there himself; `without`: guests who are not there tonight, by their names here (`stands-4`) */
+  constructor(phone = false, { free = false, without = [] }: { free?: boolean; without?: readonly string[] } = {}) {
     made = 0;
     // on the outer ring two in three, the others inside it; on a phone every second couple
     const rings = phone ? [[8.7, 5], [6.2, 2]] as const : [[8.75, 8], [6.15, 4]] as const;
-    for (const [ring, n] of rings) for (let i = 0; i < n; i++) { const k = this.pairs.length, phase = hash2(k, 4) * .12, bar = (): number => this.t / BARS + phase; this.pairs.push({ he: guest(`he-${k}`, false, { pose: leads(bar) }), she: guest(`she-${k}`, true, { pose: follows(bar) }), r: ring, at: i / n * 360 + ring * 40, goes: ring > 7 ? .4 : .33, turn: hash2(k, 9) * 6.28, out: 0, phase }); }
+    for (const [ring, n] of rings) if (!free || ring > 7) for (let i = 0; i < n; i++) { const k = this.pairs.length, phase = hash2(k, 4) * .12, bar = (): number => this.t / BARS + phase; this.pairs.push({ he: guest(`he-${k}`, false, { pose: leads(bar) }), she: guest(`she-${k}`, true, { pose: follows(bar) }), r: ring, at: i / n * 360 + ring * 40, goes: ring > 7 ? .4 : .33, turn: hash2(k, 9) * 6.28, out: 0, phase }); }
     const sits = (id: string, she: boolean, x: number, z: number, look: number, pose: Pose | Bend, seat: number = SEAT.high, y = FLOOR, holds: readonly Thing[] = []): void => { this.all.push(guest(id, she, { pos: { x, y, z }, facing: look * RAD, doing: 'sit', job: 'sit', seat, pose, holds })); };
     const stands = (id: string, she: boolean, deg: number, q0: number, look: number, pose: Pose | Bend, staff = false, y = FLOOR): void => { this.all.push(guest(id, she, { pos: { ...round(deg, q0), y }, facing: look * RAD, pose, staff })); };
     // the band first, on its stage; its own directions: +x to its left as it looks at the floor
@@ -69,7 +70,7 @@ export class Ball {
     for (const [i, [d, q0, she, t, pose]] of ([[96, 16.2, false, 180, 'behind'], [84, 16.2, false, 180, 'behind'], [287, 12.6, true, 60, 'hears'], [289.5, 12.7, false, 240, 'tells'], [75, 12.7, false, 180, 'cup'], [183, 14.6, true, 200, 'tells'], [186, 15.1, false, 30, 'hears']] as const).entries()) stands(`stands-${i}`, she, d, q0, d + t, pose, i < 2);
     for (const [i, [a, b]] of ([[292, 418], [104, 178], [188, 250]] as const).entries()) if (!phone || i < 2) this.waiters.push({ is: guest(`waiter-${i}`, i === 1, { staff: true, pose: tray }), from: a, to: b, at: a + (b - a) * hash2(i, 31), way: i % 2 ? -1 : 1, rests: 0, tray: new Matrix4() });
     this.trays = this.waiters.map((w) => { const s = new Shape(); turned(s, [0, 0, 0], [[0, 0], [.17, .004], [.185, .02], [.17, .012], [0, .008]], GOLD, 18); for (const [x, z] of [[-.07, .05], [.06, .07], [.02, -.07]] as const) turned(s, [x, .012, z], [[.028, 0], [.005, .008], [.005, .07], [.03, .1], [.027, .15]], { scan: 'plain', tint: [.62, .5, .26], wet: 1 }, 7); return { shape: s, at: (_: number, m4: Matrix4): void => { m4.copy(w.tray); } }; });
-    for (const { he, she } of this.pairs) this.all.push(he, she); for (const { is } of this.waiters) this.all.push(is); this.now(0, null);
+    for (const { he, she } of this.pairs) this.all.push(he, she); for (const { is } of this.waiters) this.all.push(is); if (without.length) this.all.splice(0, this.all.length, ...this.all.filter((g) => !without.some((w) => g.who.id.endsWith(`ball-${w}`)))); this.now(0, null);
   }
   /** `hero`: couples swing out of his way, and a waiter waits for him */
   now(dt: number, hero: Vec | null): readonly Live[] {

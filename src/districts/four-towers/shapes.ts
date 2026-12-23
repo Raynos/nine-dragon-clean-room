@@ -6,11 +6,11 @@ import { overWay } from '../../look/street/over-way';
 import type { Shapes } from '../../zone/city/shapes';
 import { GATES, POSTS, WALLS, court, courtFloor } from './court';
 import { lane, laneFloor } from './lane';
-import { A, B, BASIN, BENCHES, C, COLUMN, COLUMNS, COLUMNS_B, COURT, D, DICE, DOOR, HATCH, HEDGED, HOUSES, LANE, LIFT, LOBBY, OUT, RAFT, ROAD, ROCK, TREE, TREES, Y, east, edge, moved } from './plan';
+import { A, B, BASIN, BENCHES, C, COLUMN, COLUMNS, COLUMNS_B, COURT, D, DICE, DOOR, HALL, HATCH, HEDGED, HOUSES, LANE, LIFT, LOBBY, OUT, RAFT, ROAD, ROCK, TREE, TREES, Y, east, edge, moved } from './plan';
 import { BAND, BAR, R, TABLES, party, round, seats } from './party';
 import { furniture, paving, railRuns, rails, treeAt, water } from './road';
 import { north } from './north';
-import { gardenTower, tower } from './tower';
+import { ballroom, gardenTower, tower } from './tower';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
 /** from one corner to the other */
@@ -35,6 +35,13 @@ const there = (t: { x: number; z: number; turn: number }, q: Flat): Flat => ({ .
 /** the lobby's glass and the columns before it */
 const FOOT: readonly Flat[] = [span(LOBBY.x - .05, RAFT, -136.8, LOBBY.x + .15, RAFT + 9.4, -110.8), ...COLUMNS.map((q) => span(COLUMN.x - COLUMN.half, RAFT, q - COLUMN.half, COLUMN.x + COLUMN.half, A.sill, q + COLUMN.half))];
 export const stops = ({ yaw, ...q }: Flat): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
+/** The ballroom without its tower, in the city's metres, for a mission that is danced in it: what one sees from within with its lamps, and all that is solid there. In the
+ *  city the floor, the eight columns and the lifts in the middle are the city's own pieces; here they come along */
+export function ballroomAlone(): { shape: Shape; solids: Solid[] } {
+  const shape = new Shape(); ballroom(shape, true); party(shape);
+  const columns = Array.from({ length: 8 }, (_, i): Flat => { const t = (i + .5) / 8 * Math.PI * 2; return { x: A.x + Math.cos(t) * 11.2, y: (A.ball + A.lid) / 2, z: A.z + Math.sin(t) * 11.2, hx: .8, hy: (A.lid - A.ball) / 2, hz: .8, yaw: -t }; });
+  return { shape, solids: [span(HALL.min.x, A.ball - .5, HALL.min.z, HALL.max.x, A.ball, HALL.max.z), span(A.x - 2.76, A.ball, A.z - 2.76, A.x + 2.76, A.lid, A.z + 2.76), ...columns, ...glass(), ...furnishings()].map(stops) };
+}
 /** what of ours one bumps into or stands on */
 export function solidsOf(): Flat[] {
   const { x, z, wide, high } = DOOR, top = ROCK + LANE.high + .12, e = wide / 2;
