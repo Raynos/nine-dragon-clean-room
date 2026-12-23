@@ -111,14 +111,18 @@ export function stairs(s: Shape): void {
   }
   // closed below on the garden's side: a white wall that climbs with the steps
   const [f, g] = flights; s.quad([a - .09, Y, f.z[0]], [a - .09, Y, f.z[1]], [a - .09, f.y[1], f.z[1]], [a - .09, Y + .02, f.z[0]], WALL, { normal: [-1, 0, 0] }); s.quad([a - .09, Y, g.z[0]], [a - .09, Y, g.z[1]], [a - .09, g.y[1], g.z[1]], [a - .09, g.y[0], g.z[0]], WALL, { normal: [-1, 0, 0] });
-  s.box([a - .1, Y, landing.z0], [b + .1, landing.y, landing.z1], WALL, { skip: 'yY' }); flat(s, { x0: a - .1, x1: b + .1, z0: landing.z0, z1: landing.z1 }, landing.y + .002, SLAB); balustrade(s, [b + .02, landing.z1 + .1], [b + .02, landing.z0 - .1], landing.y);
+  s.box([a - .1, Y, landing.z0], [b + .1, landing.y, landing.z1], WALL, { skip: 'yY' }); flat(s, { x0: a - .1, x1: b + .1, z0: landing.z0, z1: landing.z1 }, landing.y + .002, SLAB);
   const { x0, x1, z0, z1 } = PIER, top = TOP - .6; s.box([x0, Y, z0], [x1, top, z1], WALL, { skip: 'yY' }); s.box([x0 - .06, Y, z0 - .06], [x1 + .06, Y + .7, z1 + .06], WHITE, { bevel: .03, skip: 'y' }); s.box([x0 - .1, Y + 4.7, z0 - .1], [x1 + .1, Y + 4.95, z1 + .1], WHITE, { bevel: .03 });
   for (const [px, pz] of [[x0, z0], [x0, z1], [x1, z0], [x1, z1]] as const) for (let i = 0; i < 17; i++) { const k = i % 2 ? .28 : .4; s.box([px - k * (px > 230 ? 1 : .1), Y + .7 + i * .49, pz - k * (pz > -119 ? 1 : .1)], [px + k * (px > 230 ? .1 : 1), Y + 1.17 + i * .49, pz + k * (pz > -119 ? .1 : 1)], WHITE, { bevel: .012 }); }
   s.at([x0, Y, (z0 + z1) / 2], -90, () => { const r = 1.25, arc = Array.from({ length: 17 }, (_, i): V3 => [Math.cos(i * Math.PI / 16) * r, 2 + Math.sin(i * Math.PI / 16) * r, .02]); s.sweep([[-.02, -.06], [.24, -.06], [.24, .12], [-.02, .12]], [[r, .7, .02], ...arc, [-r, .7, .02]], WHITE); });
   // the landing over it, with its rail: open where the stair comes up, and to the north where the footbridge begins
-  s.box([227.7, top, -122.8], [235.9, TOP, -117.72], WHITE, { bevel: .03, skip: 'Y' }); flat(s, { x0: 227.7, x1: 235.9, z0: -122.8, z1: -117.72 }, TOP + .002, SLAB); balustrade(s, [227.9, -122.65], [227.9, -117.9], TOP); balustrade(s, [227.9, -122.65], [233.05, -122.65], TOP); balustrade(s, [235.75, -122.65], [235.75, -117.9], TOP); balustrade(s, [230.9, -117.9], [235.75, -117.9], TOP);
+  s.box([227.7, top, -122.8], [235.9, TOP, -117.72], WHITE, { bevel: .03, skip: 'Y' }); flat(s, { x0: 227.7, x1: 235.9, z0: -122.8, z1: -117.72 }, TOP + .002, SLAB); for (const { from, to, y } of UPPER) balustrade(s, from, to, y);
 }
 /** where the balustrades and the walls round the garden run */
+/** the railings above: on the half landing's outer side, and round the upper landing, open where the stair comes up and where the footbridge begins. The city has nothing solid there */
+export const UPPER: readonly { from: readonly [number, number]; to: readonly [number, number]; y: number }[] = [
+  { from: [STAIR.rail[1] + .02, STAIR.landing.z1 + .1], to: [STAIR.rail[1] + .02, STAIR.landing.z0 - .1], y: STAIR.landing.y }, { from: [227.9, -122.65], to: [227.9, -117.9], y: TOP }, { from: [227.9, -122.65], to: [233.05, -122.65], y: TOP }, { from: [235.75, -122.65], to: [235.75, -117.9], y: TOP }, { from: [230.9, -117.9], to: [235.75, -117.9], y: TOP },
+];
 export const RAILS: readonly (readonly [readonly [number, number], readonly [number, number]])[] = [[[206.3, -143.2], [206.3, GATE.z0 - .1]], [[206.3, GATE.z1 + .1], [206.3, -116.1]], [[206.3, -143.2], [235.2, -143.2]], [[235.2, -143.2], [235.2, -140.1]]];
 export const WALLS: readonly { from: readonly [number, number]; to: readonly [number, number]; high: number }[] = [{ from: [206.1, -115.8], to: [228.1, -115.8], high: 2.9 }];
 /** six plain boards, two battens and a latch, in a frame of stone, with a worn step before it */

@@ -11,6 +11,7 @@ import { finds } from '../../src/districts/cloud-gardens/finds';
 import { AT } from '../../src/districts/cloud-gardens/spout';
 import { heard, LINES } from '../../src/districts/cloud-gardens/heard';
 import { hum, water } from '../../src/districts/cloud-gardens/sound';
+import { UPPER } from '../../src/districts/cloud-gardens/stone';
 import { things } from '../../src/districts/cloud-gardens/things';
 import { layLuggage, LUGGAGE, type LuggageName } from '../../src/look/catalogue/luggage';
 import { openFinds, type FindsName } from '../../src/look/catalogue/finds';
@@ -65,4 +66,9 @@ test('the tea seller says how he got in, once a visit and only at the counter', 
 test('once the round gate stands open one can walk through it, and the tea seller says nothing of it', () => {
   const inGate = (all: ReturnType<typeof solidsOf>): number => all.filter((q) => Math.abs(q.x - 206.75) <= q.hx && Math.abs(q.z + 123.77) <= q.hz && q.y - q.hy < 413 && q.hy > .5).length, made = () => shapes({ phone: false }).ground.solids as ReturnType<typeof solidsOf>;
   expect(inGate(made())).toBe(1); settle((id) => id === card.after!.mission); try { expect(inGate(made())).toBe(0); expect(heard(0)({ x: 225.5, y: 412.03, z: -127.1 }, .1)).toBeNull(); } finally { settle(() => false); } expect(inGate(made())).toBe(1);
+});
+test('every railing up on the landings is solid, and the stair and the footbridge stay open', () => {
+  const all = solidsOf(), at = (x: number, z: number, y: number): boolean => all.some((q) => Math.abs(q.x - x) <= q.hx + .2 && Math.abs(q.z - z) <= q.hz + .2 && Math.abs(q.y - y) <= q.hy);
+  for (const { from: [a, b], to: [c, d], y } of UPPER) for (let t = 0; t <= 1; t += .1) expect(at(a + (c - a) * t, b + (d - b) * t, y + .5), `${a}, ${b}`).toBe(true);
+  expect(at(234.2, -122.6, TOP + .5)).toBe(false); expect(at(229.6, -117.8, TOP + .5)).toBe(false); expect(at(234.2, -131.5, 417.3)).toBe(false);
 });
