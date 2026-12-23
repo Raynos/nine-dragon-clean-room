@@ -3,6 +3,7 @@
 //
 // There is a way in under it (6.75 to 8.75 both ways), with two slabs over it (slabs.ts). It goes down for four metres and is dark there: what lies behind
 // that is a place of its own (inside.ts). The hill's ground is triangles: `ground()` puts them into the game's world, once, before anybody stands on it.
+import { drawSquare, LAID, POST } from './waiting';
 import { Group, Quaternion } from 'three/webgpu';
 import type { BuildPlace, Game, Mark, PlaceParts } from '../../../pages/one/types';
 import type { Solid } from '../../core/place';
@@ -85,6 +86,7 @@ export const gap: BuildPlace = async () => {
   for (const [x, z] of [[1.6, 18.3], [-3.4, 18.6]] as const) s.lamp({ at: [x, 0.55, z], colour: WARM, power: 9, reach: 6, kind: 'lamp' });
   for (const [x, z, to] of [[-2.6, 12.6, 1], [10.6, 10.6, -1]] as const) { const y0 = heapTop(x, z) ?? 3; for (const a of [0, 2.1, 4.2]) s.tube([[x + 0.4 * Math.cos(a), y0 - 0.1, z + 0.4 * Math.sin(a)], [x, y0 + 1, z]], 0.02, IRON, 5); s.tube([[x, y0 + 0.9, z], [x, y0 + 2.3, z]], 0.024, IRON, 6); s.box([x - 0.2, y0 + 2.2, z - 0.1], [x + 0.2, y0 + 2.45, z + 0.1], IRON, { bevel: 0.02 }); s.box([x + to * 0.02 - 0.16, y0 + 2.17, z - 0.08], [x + to * 0.02 + 0.16, y0 + 2.2, z + 0.08], { scan: 'plain', tint: [1, 0.78, 0.45], glow: 1 }); s.lamp({ at: [x + to * 0.3, y0 + 1.95, z + 0.2], colour: WARM, power: 26, reach: 9, kind: 'lamp' }); }
   s.lamp({ at: [IN.x, IN.floor(7.4) + 1.7, 7.4], colour: [1, 0.86, 0.66], power: 5, reach: 5, kind: 'lamp' });
+  drawSquare(s, IRON);
   const held = carried(BLOCK.down + 1.5), round = new Group(), clock = 5.3, seen = [-10, -4, 0, 5, 10]; city.at([0, 0, WALL - BLOCK.front], 0, () => around(city, -BLOCK.down, painted() ? sloping(held) : held));
   if (painted()) {
     const a = airAt(clock, 0.16, 0.5, SUN), old = dressed(seen.map((x): P3 => [x, 1.7, 15 + BLOCK.front]), a, -BLOCK.down, held, { y: 0, x: 26, z0: BLOCK.front - 14, z1: BLOCK.front + 22 }), far = dressed(seen.map((x): P3 => [x, 1.7, 15]), a, 0, [...ACROSS]); old.position.z = WALL - BLOCK.front; far.position.z = WALL; round.add(old, far);
@@ -93,7 +95,7 @@ export const gap: BuildPlace = async () => {
   const stairs = Array.from({ length: 13 * 14 }, (_, n): Solid | null => { const x = -13 + 2 * (n % 13), z = 16 - 2 * Math.floor(n / 13), h = Math.min(...[0, 1, 2].flatMap((a) => [0, 1, 2].map((b) => heapTop(x + a, z - b) ?? 0))) - 0.4; return h < 0.3 || (x + 2 > IN.x - 1.2 && x < IN.x + 1.2 && z > IN.end - 0.5 && z - 2 < IN.z0 + 0.5) ? null : block(x, x + 2, -1, h, z - 2, z); }).filter((b) => b !== null);
   const mid = (z0 + z1) / 2;
   return {
-    look: { shapes: { gap: s, city }, movers: slabs.movers() }, things: [...await laid(SAVED), ...await things(), round], ground: { solids: [...all.map(([b]) => b), ledge, ...up.map((b) => slanted(b)), ...into.map((b, i) => slanted(b, i < 1 ? 'floor' : 'wall'))] }, solids: lights([...all.map(([b]) => b), ...stairs]), lamps: s.lamps, lights: { clock, open: 5, bearing: SUN },
+    look: { shapes: { gap: s, city }, movers: slabs.movers() }, things: [...await laid(SAVED), ...await laid(LAID), ...await things(), round], ground: { solids: [...all.map(([b]) => b), POST, ledge, ...up.map((b) => slanted(b)), ...into.map((b, i) => slanted(b, i < 1 ? 'floor' : 'wall'))] }, solids: lights([...all.map(([b]) => b), ...stairs]), lamps: s.lamps, lights: { clock, open: 5, bearing: SUN },
     marks: {
       start: mark(-4.6, 0, 14.6 + WALL, Math.PI - 0.5), fong: mark(2.1, y, mid - 0.1, 0.35), yun: mark(3.3, y, mid - 0.35, 0.1), talk: mark(2.9, y, z1 - 0.35, Math.PI), mouth: mark(IN.x, heapTop(IN.x, 10) ?? 4.7, 10, Math.PI),
       slab: mark(6.05, heapTop(6.05, 8.2) ?? 6.1, 8.2, Math.PI / 2), foot: mark(5, 0, 17.6, Math.PI), top: mark(0, heapTop(0, -2) ?? 9.6, -2, 0), screen: mark(-13, 0, 24, Math.PI / 2), line: mark(-2, 0, 21, 0), out: mark(IN.x - 1.8, heapTop(5.9, 10.2) ?? 4.6, 10.2, 0), 'kang-door': mark(0, 0, 18, Math.PI),

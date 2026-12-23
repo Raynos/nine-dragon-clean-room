@@ -18,6 +18,8 @@ import { CAR, car, passes, STOPS } from './lift';
 import { LEVEL, Roof, type Side, WALK } from './roof-fight';
 
 const DT = 1 / 60;
+/** Where the stretch of each of the four begins and ends (m up from the foot). The fourth bridge is the lift's own head, so the man after the brake comes on the way there, in the shaft over the third */
+export const LEGS = [[STOPS[0], STOPS[1]], [STOPS[1], STOPS[2]], [STOPS[2], 172], [172, STOPS[3]]] as const;
 /** m/s between the bridges, and past one of them; how near it (m) the bell rings and the car slows; how near a face he counts it (m) */
 export const RIDE = { fast: 1.7, slow: 0.55, bell: 7, past: 3, sees: 1.35, /** s after he is up there, if he counts nobody, till they find him */ finds: 26, all: 40, /** s for each one that he gets by himself, up there and looking down */ alone: 0.7, /** s: so long the drone stays if nobody gets it down */ eye: 45 } as const;
 
@@ -48,12 +50,12 @@ export class Ride implements Extra {
   /** The stretch from bridge `n` to the next begins. Fresh: he stands on the roof there, and has counted them all */
   begins(n: 1 | 2 | 3 | 4, fresh: boolean): void {
     this.wave = n; this.sent = false; this.clear(); this.watched = 0; if (!fresh || n === 1) return;
-    for (let i = 0; i < RIDE.all; i++) this.seen.add(i); this.aboard = true; this.at = n - 1; this.t = 9; this.rang = true; this.speed = 0; car.put(STOPS[n - 1]!); this.game.put('roof');
+    for (let i = 0; i < RIDE.all; i++) this.seen.add(i); this.aboard = true; this.at = n - 1; this.t = 9; this.rang = n < 4; this.speed = 0; car.put(LEGS[n - 1]![0]); this.game.put('roof');
   }
   /** whoever is still about from the last bridge goes */
   private clear(): void { for (const f of this.up) if (this.game.fight.foes.includes(f)) this.game.fight.remove(f); this.up.length = 0; this.boss = null; }
-  /** the next bridge, in m up from the foot */
-  private get next(): number { return STOPS[Math.min(this.at + 1, STOPS.length - 1)]!; }
+  /** the end of this stretch, in m up from the foot */
+  private get next(): number { return LEGS[this.wave - 1]![1]; }
   /** the bell has rung for a bridge, and the forty are at it */
   get lit(): boolean { return this.rang; }
 
@@ -76,14 +78,14 @@ export class Ride implements Extra {
       this.watched = drones ? this.watched + DT : 0; if (this.watched > RIDE.eye) { const f = live.find((o) => (o.kind.id as string) === 'watcher')!; if (Math.hypot(f.pos.x - p.x, f.pos.z - p.z) > 7) { roof.marked = true; fight.remove(f); this.up.splice(this.up.indexOf(f), 1); } }
     }
     // up: quick between the bridges, slow past one; and it does not leave the next one behind while somebody is still at him
-    const left = this.next - car.up, busy = !this.sent || !roof.out || live.length > 0, want = left < 0.05 ? 0 : left < RIDE.bell ? (busy && left < 1 ? 0.04 : RIDE.slow) : RIDE.fast; this.speed += Math.max(-0.8 * DT, Math.min(0.8 * DT, want - this.speed)); car.goes(Math.min(this.speed * DT, Math.max(0, left)));
-    if (this.rang && left > RIDE.bell && car.up > STOPS[this.at]! + RIDE.past) this.rang = false;
-    if (left < RIDE.bell && !this.rang) { this.rang = true; game.sound('duel_point', { x: 0, y: -1, z: 0 }); game.cue('every-bell'); }
+    const left = this.next - car.up, busy = !this.sent || !roof.out || live.length > 0, bridge = this.wave !== 3, want = left < 0.05 || (this.boss?.braked && live.length) ? 0 : left < (bridge ? RIDE.bell : 1) ? (busy && left < 1 ? 0.04 : RIDE.slow) : RIDE.fast; this.speed += Math.max(-0.8 * DT, Math.min(0.8 * DT, want - this.speed)); car.goes(Math.min(this.speed * DT, Math.max(0, left)));
+    if (this.rang && (!bridge || left > RIDE.bell) && car.up > LEGS[this.wave - 1]![0] + RIDE.past) this.rang = false;
+    if (bridge && left < RIDE.bell && !this.rang) { this.rang = true; game.sound('duel_point', { x: 0, y: -1, z: 0 }); game.cue('every-bell'); }
     if (left < 2 && !this.waved) { this.waved = true; if (this.wave === 1) game.cue('bridge'); }
-    if (left < 0.06 && !busy) { this.at++; this.waved = false; }
+    if (left < 0.06 && !busy && this.at < this.wave) { this.at = this.wave; this.waved = false; }
   }
   /** the stretch is left out: he stands on the roof at the next bridge */
-  skip(): void { this.clear(); for (let i = 0; i < RIDE.all; i++) this.seen.add(i); this.aboard = this.sent = true; this.at = this.wave; this.speed = 0; this.waved = false; this.rang = true; car.put(STOPS[Math.min(this.at, STOPS.length - 1)]!); this.game.put('roof'); }
+  skip(): void { this.clear(); for (let i = 0; i < RIDE.all; i++) this.seen.add(i); this.aboard = this.sent = true; this.at = this.wave; this.speed = 0; this.waved = false; this.rang = this.wave !== 3; car.put(LEGS[this.wave - 1]![1]); this.game.put('roof'); }
   draw(dt: number): void {
     const { people, game } = this; if (!people) return; this.clock += dt;
     // (forty faces light up when the bell rings, and go out again when the bridge has gone by)
@@ -111,13 +113,19 @@ export const faces: Beat = ({ game, fresh }) => {
   return playing;
 };
 
-/** From the second bridge to the third: the drone whose light must not stay on him, and one more with a hook */
-export const drone: Beat = ({ game, fresh }) => {
-  const ride = rideIn(game) && !fresh ? rideIn(game)! : Ride.of(game, true); ride.begins(2, fresh);
-  const eye = (): Foe | undefined => ride.up.find((f) => (f.kind.id as string) === 'watcher' && f.alive);
+/** the stretch of bridge `n`, and what stands on the screen as long as `kind` is up there */
+const stretch = (n: 2 | 3 | 4, kind: string, text: string): Beat => ({ game, fresh }) => {
+  const had = rideIn(game), ride = had && !fresh ? had : Ride.of(game, true); ride.begins(n, fresh);
+  const eye = (): Foe | undefined => ride.up.find((f) => (f.kind.id as string) === kind && f.alive && !f.yielded);
   const playing: Goes & { readonly todo: { text: string; at?: Vec } | null } = {
-    get todo() { const f = eye(); return f ? { text: 'Throw at the drone, or hook it down', at: f.pos } : null; },
+    get todo() { const f = eye(); return f ? { text, at: f.pos } : null; },
     tick() { ride.play(); return ride.done ? 'done' : 'on'; }, skip() { ride.skip(); }, stop() {},
   };
   return playing;
 };
+/** From the second bridge to the third: the drone whose light must not stay on him, and one more with a hook */
+export const drone = stretch(2, 'watcher', 'Throw at the drone, or hook it down');
+/** over the third bridge: two guards, or four if the light has held him */
+export const guards = stretch(3, 'shield', 'Fight round the winch');
+/** up to the lift's head: the winchman, who is after the brake */
+export const winchman = stretch(4, 'winchman', 'Keep him off the brake');

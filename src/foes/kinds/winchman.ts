@@ -22,6 +22,8 @@ export const WINCH = {
 export class Winchman implements Mind {
   readonly look: Shown = { stance: 'coil', line: null, lines: [null, null], gone: [false, false] };
   readonly restless = true;
+  /** at the lever he is not idle: without this he was sent off again after a second, and never got it down */
+  get stays(): boolean { return this.look.stance === 'brake'; }
   readonly swivel = 4;
   /** where the hooks that are out have bitten, the first one first: for whoever draws the lines */
   readonly bitten: Vec[] = [];
