@@ -30,7 +30,7 @@ export const kerb = (z: number): number => (z > -161.5 && z < -152.7 ? EDGE[0]![
 export const ROAD = { from: -167, to: -109.6, east: 134.5 } as const;
 
 /** the servants' lane: from the garden wall to the cliff, and its two side walls */
-export const LANE = { x0: 136, x1: 162.4, z0: -140.98, z1: -137.32, high: 3.4 } as const;
+export const LANE = { x0: 136, x1: 163.2, z0: -140.98, z1: -137.32, high: 3.4 } as const;
 /** the kitchen's hatch in the lane's north wall: its middle, half its width */
 export const HATCH = { x: 143.4, half: 1.3, from: .98, to: 2.05 } as const;
 /** the small door in the garden wall: the middle of its hole (z), how wide and how high; the wall's face */

@@ -24,6 +24,16 @@ export function lane(b: Block): void {
     if (Number.isNaN(hole)) part(-l, l); else { part(-l, hole - HATCH.half); part(hole + HATCH.half, l); part(hole - HATCH.half, hole + HATCH.half, 0, HATCH.from); part(hole - HATCH.half, hole + HATCH.half, HATCH.to); }
     s.box([-l, high, -.24], [l, high + .08, .06], WALL, { skip: 'xX' });
   });
+  // the lane ends at the cliff: a wall of tiles, and in it the goods lift, whose shutter is down
+  s.at([x1, y, (z0 + z1) / 2], -90, () => {
+    const l = (z1 - z0) / 2 + .02, steel = { scan: 'metal-shutter', tint: [.62, .64, .6], wet: .3, grime: .7 } as const, w = 1.05, h = 2.5;
+    s.box([-l, 0, -.1], [-w - .12, 1.5, .02], TILES, { skip: 'zxy' }); s.box([w + .12, 0, -.1], [l, 1.5, .02], TILES, { skip: 'zXy' }); s.box([-l, 1.5, -.1], [-w - .12, high, 0], PLASTER, { skip: 'zxy' }); s.box([w + .12, 1.5, -.1], [l, high, 0], PLASTER, { skip: 'zXy' });
+    s.box([-w - .12, h, -.1], [w + .12, high, 0], PLASTER, { skip: 'zxX' }); s.box([-l, high, -.24], [l, high + .08, .06], WALL, { skip: 'xX' }); s.box([-l, high + .08, -.2], [l, 9, -.1], PLASTER, { skip: 'zy' });
+    for (const e of [-1, 1]) s.box([e * (w + .06) - .06, 0, -.16], [e * (w + .06) + .06, h + .12, .08], DOORGREEN, { skip: 'y', bevel: .01 }); s.box([-w, h, -.16], [w, h + .12, .08], DOORGREEN, { bevel: .01 }); s.box([-w, 0, -.18], [w, h, -.12], steel, { skip: 'zxXyY' });
+    // the two that call it, and over the shutter the lamp that says where it is: upstairs, as ever
+    s.box([w + .2, 1.05, .02], [w + .36, 1.36, .05], { scan: 'plain', tint: [.42, .43, .44], metal: 1, wet: .5, grime: .4 }, { bevel: .006 }); for (const q of [1.13, 1.25]) s.box([w + .255, q, .05], [w + .305, q + .05, .06], { ...COVE, glow: .15 }); s.box([-.16, h + .2, 0], [.16, h + .34, .05], { ...DOORGREEN }); s.box([.04, h + .23, .05], [.13, h + .31, .056], { ...COVE, glow: .5 });
+    s.lamp({ at: [0, h + .1, .7], colour: BULB, power: 22, reach: 6, kind: 'lamp' });
+  });
   // the kitchen's hatch: a counter of steel, light and steam behind it, a tin roof over it
   s.at([HATCH.x, y, z0], 0, () => { const h = HATCH.half; s.box([-h - .05, HATCH.from - .05, -.5], [h + .05, HATCH.from, .34], { scan: 'plain', tint: [.42, .43, .44], metal: 1, wet: .5, grime: .4 }, { bevel: .01 }); s.quad([-h - .4, .6, -1.6], [h + .4, .6, -1.6], [h + .4, HATCH.to + .3, -1.6], [-h - .4, HATCH.to + .3, -1.6], { ...TILES, glow: .012 }); for (const e of [-1, 1]) s.box([e * (h + .3) - .1, .6, -1.6], [e * (h + .3) + .1, HATCH.to + .3, -.14], TILES, { skip: 'zZy' }); for (let i = 0; i < 6; i++) s.box([-h + .2 + i * .42, HATCH.from + .62, -1.58], [-h + .5 + i * .42, HATCH.from + .8, -1.42], { scan: 'plain', tint: [.7, .7, .66], wet: .9 }); s.lamp({ at: [0, 1.95, -.5], colour: BULB, power: 30, reach: 6, kind: 'room' }); s.lamp({ at: [0, 2.3, .6], colour: BULB, power: 30, reach: 7, kind: 'lamp' }); });
   b.draw('roof', [HATCH.x, y + 2.6, z0 + .02], 0, { seed: 4, wide: 3 });

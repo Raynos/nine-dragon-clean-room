@@ -11,7 +11,7 @@ const all = solidsOf(), clear = (x: number, y: number, z: number): number => Mat
 test('the road is free from end to end, 1.4 m to each side', () => { for (let z: number = ROAD.from + 1; z < ROAD.to; z += .5) expect(clear(132.5, Y, z), `z ${z}`).toBeGreaterThan(1.4); });
 test('one gets through the small door and to the end of the lane', () => {
   for (let x: number = DOOR.x - 1.5; x < DOOR.x + 1.2; x += .1) expect(clear(x, ROCK, DOOR.z + .06), `x ${x.toFixed(1)}`).toBeGreaterThan(.42);
-  for (let x: number = LANE.x0 + 2; x < LANE.x1; x += .25) expect(clear(x, ROCK, -139.2), `x ${x}`).toBeGreaterThan(.8);
+  for (let x: number = LANE.x0 + 2; x < LANE.x1 - .9; x += .25) expect(clear(x, ROCK, -139.2), `x ${x}`).toBeGreaterThan(.8);
 });
 test('nobody is put into something solid at a named place', () => { for (const [name, { at }] of Object.entries(card.spots)) if (!name.endsWith('-keeper')) expect(clear(at.x, at.y, at.z), name).toBeGreaterThan(.45); });
 test('nobody who lives or waits here stands in something', () => {

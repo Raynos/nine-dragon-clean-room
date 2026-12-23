@@ -18,11 +18,11 @@ export function solidsOf(): Flat[] {
   return [
     ...railRuns().map(({ at: [a, , c], turn, long }): Flat => { const t = turn * Math.PI / 180; return { x: a + Math.cos(t) * long / 2, y: Y + .56, z: c - Math.sin(t) * long / 2, hx: long / 2, hy: .56, hz: .19, yaw: t }; }),
     ...TREES.map((q) => span(treeAt(q) - TREE.half, Y, q - TREE.half, treeAt(q) + TREE.half, Y + .6, q + TREE.half)), ...TREES.map((q) => span(treeAt(q) - .08, Y + .6, q - .08, treeAt(q) + .08, Y + 2, q + .08)),
-    ...BENCHES.map((q) => span(treeAt(q) - .34, Y, q - .95, treeAt(q) + .14, Y + .5, q + .95)), span(BASIN.x0, Y, BASIN.z0, BASIN.x1, Y + BASIN.high, BASIN.z1),
+    ...BENCHES.map((q) => span(treeAt(q) - .34, Y, q - .95, treeAt(q) + .14, Y + .5, q + .95)), /* (higher than its rim, or he walks up and stands on the water) */ span(BASIN.x0, Y, BASIN.z0, BASIN.x1, Y + .95, BASIN.z1),
     // the lobby's glass, the columns, the garden wall with its hole and the open leaf
     span(LOBBY.x - .05, RAFT, -136.8, LOBBY.x + .15, RAFT + 9.4, -110.8), span(LOBBY.x - .05, RAFT, -165.5, LOBBY.x + .15, RAFT + 9.4, -141.5), span(HEDGED.x - .3, Y, HEDGED.from, HEDGED.x + .3, Y + 1.7, HEDGED.to), ...[...COLUMNS, ...COLUMNS_B].map((q) => span(COLUMN.x - COLUMN.half, RAFT, q - COLUMN.half, COLUMN.x + COLUMN.half, A.sill, q + COLUMN.half)),
     span(x, ROCK, LANE.z0 - .3, x + .3, top, z - e), span(x, ROCK, z + e, x + .3, top, LANE.z1 + .3), span(x, ROCK + high, z - e, x + .3, top, z + e), span(x + .3, ROCK, z - e - .1, x + .3 + wide - .06, ROCK + high, z - e + .02),
-    span(LANE.x0, ROCK, LANE.z1, LANE.x1, top, LANE.z1 + .16), span(LANE.x0, ROCK, LANE.z0 - .16, LANE.x1, top, LANE.z0), span(HATCH.x - 1.35, ROCK + HATCH.from - .06, LANE.z0, HATCH.x + 1.35, ROCK + HATCH.from, LANE.z0 + .34),
+    span(LANE.x0, ROCK, LANE.z1, LANE.x1, top, LANE.z1 + .16), span(LANE.x0, ROCK, LANE.z0 - .16, LANE.x1, top, LANE.z0), span(LANE.x1, ROCK, LANE.z0 - .2, LANE.x1 + .2, ROCK + 9, LANE.z1 + .2), span(HATCH.x - 1.35, ROCK + HATCH.from - .06, LANE.z0, HATCH.x + 1.35, ROCK + HATCH.from, LANE.z0 + .34),
     // what stands along the lane's walls
     span(138, ROCK, LANE.z1 - .62, 139.45, ROCK + 1.1, LANE.z1), span(145.9, ROCK, LANE.z1 - .62, 147.1, ROCK + .4, LANE.z1), span(158.6, ROCK, LANE.z1 - .62, 159.25, ROCK + 1.1, LANE.z1), span(153.2, ROCK, LANE.z0, 154, ROCK + 1.1, LANE.z0 + .55), span(156.1, ROCK, LANE.z0, 157.4, ROCK + .4, LANE.z0 + .64),
   ];
