@@ -2,6 +2,7 @@
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/tower-walk/card';
 import { ARM, END, FANS, FIRST, half, HOUSE, LAST, on, OUT, solids, UP, WIDE } from '../../src/districts/tower-walk/plan';
+import { CARDS, whose } from '../../src/zone/city/district';
 import type { Solid } from '../../src/core/place';
 import { M } from '../../src/metrics';
 
@@ -23,4 +24,9 @@ test('the outer edge has a railing everywhere but at the jumps', () => {
 test('it is outside the tower, and outside the room behind the east gate', () => {
   for (const b of ALL) if (b.tone === 'floor') expect(Math.hypot(b.x - 120, b.z - 140) - b.hz).toBeGreaterThan(44.9); expect(on(FIRST, half(0), 0)[0]).toBeGreaterThan(164.6);
   for (const p of way) expect(card.walk!.some((b) => p[0]! >= b.min.x && p[0]! <= b.max.x && p[2]! >= b.min.z && p[2]! <= b.max.z)).toBe(true); expect(UP).toBeLessThan(250.1);
+});
+test('from the bridge in the east to the platform in the west it is Station Road all the way, without a step that belongs to nobody', () => {
+  const east = [[178, 136.2], [166, 136.2], way[0]!.filter((_, i) => i !== 1)], line = [...east.map(([x, z]) => [x!, UP, z!]), ...way]; let was: string | null = null; const wrong: string[] = [];
+  line.slice(1).forEach((b, i) => { const a = line[i]!; for (let k = 0; k <= 20; k++) { const [x, y, z] = a.map((v, j) => v + (b[j]! - v) * k / 20) as [number, number, number]; for (const before of [null, was]) { const c = whose({ x, y, z }, before, CARDS); if ((c?.partOf ?? c?.id) !== 'station-road') wrong.push(`${x.toFixed(1)}, ${z.toFixed(1)}: ${c?.id ?? 'nobody'}`); was = c?.id ?? null; } } });
+  expect(wrong).toEqual([]);
 });
