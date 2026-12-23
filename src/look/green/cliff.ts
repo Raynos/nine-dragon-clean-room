@@ -75,13 +75,17 @@ export function rockMaterial(sheets: { paint: THREE.Texture; form: THREE.Texture
   const lay = (n: N): { paint: N; shape: N } => { const to: N = vec2(st.x.add(fract(n.mul(.381966))), st.y); return { paint: grad(sheets.paint, to, st).rgb, shape: grad(sheets.form, to, st).rgb }; };
   const one = lay(first), next = lay(first.add(1)), swap: N = smoothstep(.36, .64, fract(at).add(grey(next.paint).sub(grey(one.paint)).mul(.2)));
   const tone: N = mix(vec3(.7, .75, .8), vec3(1.18, 1.09, .98), sin(W.x.mul(.043).add(W.z.mul(.061)).sub(W.y.mul(.052)).add(2.1)).mul(.3).add(drift.mul(.2)).add(.5)); // (wide soft changes of colour, 60 to 100 m)
-  const paint: N = mix(one.paint, next.paint, swap).mul(tone), shape: N = mix(one.shape, next.shape, swap), close: N = smoothstep(4, 16, away).oneMinus();
+  // (the moss is painted a bright green, and glowed in daylight: it is as light as before, and olive)
+  const both: N = mix(one.paint, next.paint, swap), moss: N = smoothstep(.01, .09, both.g.sub(max(both.r, both.b)));
+  const paint: N = mix(both, vec3(.92, .98, .46).mul(grey(both)), moss.mul(.75)).mul(tone), shape: N = mix(one.shape, next.shape, swap), close: N = smoothstep(4, 16, away).oneMinus();
   // close by the painting is too coarse: its own grain, six times smaller, goes on where it ends
   const fine: N = texture(sheets.paint, st.mul(vec2(6.3, 5.7)).add(vec2(.37, .11))).rgb, grain: N = dot(fine, vec3(.3, .59, .11)).div(.115), fineForm: N = texture(sheets.form, st.mul(vec2(6.3, 5.7)).add(vec2(.37, .11))).rg.sub(.5);
-  const wet: N = max(shape.b, rain.mul(.75)), own: N = paint.mul(mix(float(1), grain.clamp(.45, 1.7), close.mul(.55)));
+  // and once more for a lens that hangs right before the rock, as it does on every narrow path along it
+  const nearest: N = smoothstep(1.2, 4.5, away).oneMinus(), tiny: N = st.mul(vec2(31.7, 28.9)).add(vec2(.71, .23)), dust: N = grey(texture(sheets.paint, tiny).rgb).div(.115), dustForm: N = texture(sheets.form, tiny).rg.sub(.5);
+  const wet: N = max(shape.b, rain.mul(.75)), own: N = paint.mul(mix(float(1), grain.clamp(.45, 1.7), close.mul(.55))).mul(mix(float(1), dust.clamp(.4, 1.8), nearest.mul(.6)));
   mat.colorNode = own.mul(.92).mul(float(1).sub(rain.mul(shape.b.oneMinus()).mul(.42)));
   mat.roughnessNode = mix(float(.93), mix(float(.3), float(.5), smoothstep(12, 45, away)), wet);
-  const slope: N = shape.rg.sub(.5).mul(3.4).mul(wet.mul(.35).oneMinus()).add(fineForm.mul(1.5).mul(close)), px: N = dFdx(P), py: N = dFdy(P), ux: N = dFdx(st), uy: N = dFdy(st), turn: N = ux.x.mul(uy.y).sub(uy.x.mul(ux.y)).sign(), right: N = normalize(px.mul(uy.y).sub(py.mul(ux.y)).mul(turn)), up: N = normalize(py.mul(ux.x).sub(px.mul(uy.x)).mul(turn));
+  const slope: N = shape.rg.sub(.5).mul(3.4).mul(wet.mul(.35).oneMinus()).add(fineForm.mul(1.5).mul(close)).add(dustForm.mul(1.6).mul(nearest)), px: N = dFdx(P), py: N = dFdy(P), ux: N = dFdx(st), uy: N = dFdy(st), turn: N = ux.x.mul(uy.y).sub(uy.x.mul(ux.y)).sign(), right: N = normalize(px.mul(uy.y).sub(py.mul(ux.y)).mul(turn)), up: N = normalize(py.mul(ux.x).sub(px.mul(uy.x)).mul(turn));
   mat.normalNode = normalize(transformNormalToView(normalGeometry).sub(right.mul(slope.x)).add(up.mul(slope.y)));
   return mat;
 }
