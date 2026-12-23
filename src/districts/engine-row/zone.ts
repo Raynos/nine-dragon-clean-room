@@ -32,9 +32,9 @@ export const zone: Ground = {
   camps: [{ id: CAMP, name: 'Company gate', level: 19, respawn: 60, fewer: true, mark: at(0, 0), box: { min: { x: MID.x - 2.9, y: ROAD - 1, z: MID.z - 4.4 }, max: { x: MID.x + 2.7, y: ROAD + 2.5, z: MID.z + 3 } }, bands: [
     [man('shield', 0, -1.6), man('baton', -1.4, -.4), man('baton', 1.3, -.2)],
     [man('baton', -1.2, -1), man('shield', 1, -1.2), man('rifle', 0, 1.6)],
-  ] }, { id: PRACTICE, name: 'Practice yard', level: 19, respawn: 120, fewer: true, mark: { x: YARD.x, y: ROAD + .05, z: YARD.z }, box: { min: { x: YARD.x - 4.2, y: ROAD - 1, z: YARD.z - 5.6 }, max: { x: YARD.x + 4.3, y: ROAD + 2.5, z: YARD.z + 5.2 } }, /* (the city's felt floors end before the last wheel) */ roof: { min: { x: YARD.x - 4.3, y: ROAD - 1, z: YARD.z - 6.6 }, max: { x: YARD.x + 6, y: ROAD + 2.5, z: YARD.z + 7.4 } }, bands: [
-    [pupil('student', -2.4, .8, 90), pupil('student', -1, .8, -90), pupil('senior', 1.9, -.6, -100)],
-    [pupil('student', 1.2, -.6, 90), pupil('student', 2.6, -.6, -90), pupil('senior', -1.7, 1, 100)],
+  ] }, { id: PRACTICE, name: 'Practice yard', level: 19, respawn: 120, fewer: true, mark: { x: YARD.x, y: ROAD + .05, z: YARD.z }, box: { min: { x: YARD.x - 4.2, y: ROAD - 1, z: YARD.z - 5.6 }, max: { x: YARD.x + 4.3, y: ROAD + 2.5, z: YARD.z + 5.2 } }, /* (the city's felt floors end before the last wheel; and nobody has his post near the middle, where a player waits for the next ones) */ roof: { min: { x: YARD.x - 4.3, y: ROAD - 1, z: YARD.z - 6.6 }, max: { x: YARD.x + 6, y: ROAD + 2.5, z: YARD.z + 7.4 } }, bands: [
+    [pupil('student', -1.5, 3.3, 90), pupil('student', .1, 3.3, -90), pupil('senior', 1.5, -2.9, -40)],
+    [pupil('student', -1, -3.2, 90), pupil('student', .6, -3.2, -90), pupil('senior', -.9, 3.2, 160)],
   ] }, { id: PINS, name: 'Company fitter', level: 19, hard: true, respawn: 90, mark: { x: BEAT.x, y: ROAD + .05, z: BEAT.z }, walks: { by: TO, pace: 1.1, notices: 6 }, box: { min: { x: BEAT.x - 2.6, y: ROAD - 1, z: BEAT.z - 2.4 }, max: { x: BEAT.x + 2.2, y: ROAD + 2.5, z: BEAT.z + TO.z + 2 } }, bands: [
     [{ ...put(BEAT.x, BEAT.z, 'baton', 0), own: FITTER }, put(BEAT.x - .9, BEAT.z - 1.7, 'baton', 0)],
   ] }],
