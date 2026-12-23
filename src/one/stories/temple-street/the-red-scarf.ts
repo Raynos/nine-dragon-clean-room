@@ -91,7 +91,7 @@ function after(t: Tools, fresh: boolean): Act {
 function chairs(t: Tools): void { const it = things.get(t)!; hides(it); t.cast.hide(...ALL); shut(it, false); at(it.chair, CHOR, NORTH); t.cast.put('mr-chor', { ...CHOR, facing: NORTH, sits: 0.46 }); t.cast.put('chor-daughter', { ...on(-3.4, -1.1), facing: EAST }); lane(t, [[2.2, -2.7, WEST], [-1.9, -3, EAST], [1.3, -4.2, SOUTH]]); }
 
 export const story: Story = {
-  untried: true, rests: ['temple-street.papers'], quest: ID, giver: 'chor-daughter',
+  rests: ['temple-street.papers'], quest: ID, giver: 'chor-daughter',
   roles: {
     'mr-chor': { seed: 6101, params: { sex: 0, age: 70, height: 1.63, build: -0.45, muscle: -0.35, skin: 0.44, face: { cheek: -0.4, jawWidth: 0.1, fat: -0.3, brow: 0.35, noseLen: 0.2 } }, outfit: wears([0.045, 0.055, 0.075], 0.6, 1.6, { col: [0.5, 0.49, 0.47], style: 'short' }, { scarf: { col: RED, tail: 0.3 } }) },
     'chor-daughter': { seed: 6110, params: { sex: 1, age: 40, height: 1.57, build: -0.1, muscle: -0.4, skin: 0.4 }, outfit: wears([0.085, 0.05, 0.075], 0.75, 1.8, { col: [0.022, 0.019, 0.018], style: 'bun' }) },
