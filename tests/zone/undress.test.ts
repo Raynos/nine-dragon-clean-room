@@ -38,7 +38,7 @@ test('a long piece goes when it lies in the box as it is turned, and stays when 
 });
 const FILE = `.vite/films/${now.file.split('/').pop()!}`;
 test.skipIf(!existsSync(FILE))('in the real city nothing stays that lies in such a box with all its corners, and nothing else goes', () => {
-  const { pieces } = (JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed).city, stays = new Set(left(pieces, EVERY.map((c) => ({ ...c, rooms: [] })))), boxes = EVERY.flatMap((c) => c.gone ?? []); let gone = 0;
+  const { pieces } = (JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed).city, stays = new Set(left(pieces, EVERY.map((c) => ({ ...c, rooms: [], /* (a carved block goes on purpose: its walls take its place) */ carved: [] })))), boxes = EVERY.flatMap((c) => c.gone ?? []); let gone = 0;
   for (const q of pieces as unknown as { id: string; c: [number, number, number]; size: [number, number, number]; yaw: number }[]) {
     const a = q.yaw * Math.PI / 180, corners = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([i, k]) => { const u = i! * q.size[0] / 2, w = k! * q.size[2] / 2; return [q.c[0] + u * Math.cos(a) + w * Math.sin(a), q.c[2] - u * Math.sin(a) + w * Math.cos(a)] as const; });
     const most = Math.max(...boxes.map(({ min, max }) => (q.c[1] - q.size[1] / 2 < min.y || q.c[1] + q.size[1] / 2 > max.y ? -9 : Math.min(...corners.map(([x, z]) => Math.min(x - min.x, max.x - x, z - min.z, max.z - z)))))); if (Math.abs(most) < 1e-6) continue;
