@@ -25,7 +25,7 @@ import { Bag } from './bag';
 import { BigMap } from './bigmap';
 import { blows } from './blows';
 import type { Ground } from './chart';
-import { FAR, farAbove, levelsOf } from './city-map';
+import { foesOf, levelsOf, SAYS } from './city-map';
 import { Compass } from './compass';
 import { h, Meter, put, say } from './dom';
 import { Over } from './over';
@@ -94,7 +94,7 @@ export class Hud {
     if (this.fight !== g.fight) { this.fight = g.fight; this.over.clear(); this.target.clear(); }
     if (now.show !== this.shown) { this.shown = now.show; this.root.classList.toggle('on', now.show); document.body.classList.toggle('mmo-on', now.show); if (!now.show) { this.over.clear(); this.signs.clear(); } this.map.shut(); }
     const maps = this.input.consumeUi('map'), bags = [this.input.consumeUi('bag'), this.input.consumeUi('character')].some((x) => x), logs = this.input.consumeUi('log'); if (!now.show) return; if (logs) { this.map.shut(); this.quests.turn(true); } if (this.mmo.shop && !this.shop.on) { this.map.shut(); this.shop.turn(true); } if (maps) this.map.turn(); if (bags) { this.map.shut(); this.bag.turn(true); }
-    const { area } = this.mmo; if (this.entering.tells(area?.id ?? null, g.hero.pos, dt) && area) { /* (what he found where he comes from is no news here) */ const old = (n: Note): boolean => (n.type === 'zone' || n.type === 'found') && this.clock - (this.since.get(n) ?? 0) > 0.5; this.toasts = this.toasts.filter((n) => !old(n)); if (/ (zone|found)$/.test(this.toast.className) || (/ task$/.test(this.toast.className) && this.toastLeft < 2)) this.toastLeft = Math.min(this.toastLeft, 0); if (!this.toasts.some((t) => t.type === 'zone' && t.name === area.name)) this.toasts.push({ type: 'zone', name: area.name, ...(area.under ? { under: area.under } : {}), ...((levels) => (levels ? { levels } : {}))(levelsOf(area.id, (q) => !!this.mmo.city?.done(q)) ?? area.levels) }); }
+    const { area } = this.mmo; if (this.entering.tells(area?.id ?? null, g.hero.pos, dt) && area) { /* (what he found where he comes from is no news here) */ const old = (n: Note): boolean => (n.type === 'zone' || n.type === 'found') && this.clock - (this.since.get(n) ?? 0) > 0.5; this.toasts = this.toasts.filter((n) => !old(n)); if (/ (zone|found)$/.test(this.toast.className) || (/ task$/.test(this.toast.className) && this.toastLeft < 2)) this.toastLeft = Math.min(this.toastLeft, 0); if (!this.toasts.some((t) => t.type === 'zone' && t.name === area.name)) this.toasts.push({ type: 'zone', name: area.name, ...(area.under ? { under: area.under } : {}), ...((levels) => (levels ? { levels } : {}))(levelsOf(area.id, (q) => !!this.mmo.city?.done(q)) ?? area.levels), foes: foesOf(area.id, (q) => !!this.mmo.city?.done(q), this.mmo.level) }); }
     this.calm = g.fight.fighting ? 0 : this.calm + dt;
     const { fight, hero } = g, f = fight.fighter, low = f.hp > 0 && f.hp < f.maxHp * 0.3;
     this.hp.set(f.hp, f.maxHp, dt); this.breath.set(hero.stamina, M.staminaMax, dt); say(this.level, String(this.mmo.level)); this.frame.classList.toggle('low', low); this.frame.classList.toggle('winded', this.over.winded); this.root.classList.toggle('low', low); this.root.classList.toggle('fighting', fight.fighting);
@@ -170,7 +170,7 @@ export class Hud {
     // (and what had to wait long is no news any more, but a new level)
     let n = this.toasts.shift(); while (n && n.type !== 'level' && this.clock - (this.since.get(n) ?? this.clock) > STALE) n = this.toasts.shift(); if (!n) return;
     const rows = n.type === 'level' ? [h('small', '', 'Level up'), h('strong', '', `Level ${n.level}`), ...n.gives.map((x) => h('span', '', `New: ${x}`))]
-      : n.type === 'zone' ? [h('strong', '', n.name), ...(n.under ? [h('span', '', n.under)] : []), ...(n.levels ? [h('small', farAbove(n.levels, this.mmo.level) ? 'above' : '', n.levels[0] === n.levels[1] ? `Level ${n.levels[0]}` : `Levels ${n.levels[0]} to ${n.levels[1]}`), ...(farAbove(n.levels, this.mmo.level) ? [h('small', 'above', FAR)] : [])] : [])]
+      : n.type === 'zone' ? [h('strong', '', n.name), ...(n.under ? [h('span', '', n.under)] : []), ...(n.levels ? [h('small', n.foes === 'far' ? 'above' : '', n.levels[0] === n.levels[1] ? `Level ${n.levels[0]}` : `Levels ${n.levels[0]} to ${n.levels[1]}`), ...(n.foes ? [h('small', n.foes === 'far' ? 'above' : '', SAYS[n.foes])] : [])] : [])]
         : n.type === 'found' ? [h('small', '', n.word), h('strong', '', n.name), ...(n.of ? [h('span', '', `${n.have ?? 0} of ${n.of} found`)] : [])]
           : n.type === 'task' ? [h('small', '', n.what === 'new' ? 'New contract' : n.what === 'done' ? 'Contract done' : 'Contract failed'), h('strong', '', n.name)] : [];
     this.toast.className = `mmo-toast on ${n.type}`; this.toast.replaceChildren(...rows); this.toastLeft = n.type === 'level' ? 3.4 : 2.8;

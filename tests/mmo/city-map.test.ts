@@ -1,6 +1,6 @@
 // The map of the whole city is data: one chart for each district. A mission whose place no chart names would have no mark on it.
 import { expect, it } from 'vitest';
-import { districtOf, farAbove, floorAt, levelsOf, middle, names, SHEETS, touch, type Name } from '../../src/mmo/hud/city-map';
+import { districtOf, farAbove, floorAt, foesOf, levelsOf, middle, names, SHEETS, touch, type Name } from '../../src/mmo/hud/city-map';
 import { CARDS } from '../../src/zone/city/district';
 import { SPOTS } from '../../src/night/spots';
 import { free } from '../../src/one/m3/ground';
@@ -38,6 +38,13 @@ it.each(Object.entries(PAPERS))('sets no two names on each other, and leaves non
 });
 it('puts a height on the right one of its four floors', () => {
   expect([80, 0, -58, -200].map(floorAt)).toEqual([0, 1, 2, 3]); expect(middle(SHEETS['dragon-gate']!).z).toBeGreaterThan(70);
+});
+it('warns only where the gangs keep their levels, and says elsewhere that they come down to his', () => {
+  const zones = import.meta.glob<string>('../../src/districts/*/zone.ts', { eager: true, query: '?raw', import: 'default' }), none = (): boolean => false; let warned = 0;
+  // (the chart says the same as the ground itself, or the map would warn of what doesn't happen)
+  for (const [path, text] of Object.entries(zones)) { const id = path.split('/').at(-2)!; if (SHEETS[id]) expect(!!SHEETS[id].fixed, `${id}: "fixed" in its chart.json and in its zone.ts`).toBe(/\bfixed: true/.test(text)); }
+  for (const [id, s] of all) { const is = foesOf(id, none, 1), low = s.levels[0]; if (is === 'far') warned++; expect(is, id).toBe(low < 5 ? null : s.fixed ? 'far' : s.part ? null : 'meets'); expect(foesOf(id, none, 20), id).toBe(null); }
+  expect(warned).toBeGreaterThan(0); expect(foesOf('no such place', none, 1)).toBe(null);
 });
 it('warns of a district whose weakest foes are more than 3 levels above him, and of no other', () => {
   const none = (): boolean => false; expect(farAbove(levelsOf('engine-row', none), 7)).toBe(true);

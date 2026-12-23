@@ -1,7 +1,7 @@
 {
   "number": 19,
   "name": "The Four Towers",
-  "levels": [16, 18],
+  "levels": [16, 18], "fixed": true,
   "floor": 0,
   "places": ["rich-tower"],
   "known": {"stop": "m6"}, "post": {"stop": [-1.5, 4.2]}, "up": [20, 197],

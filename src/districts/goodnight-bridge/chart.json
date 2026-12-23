@@ -1,7 +1,7 @@
 {
   "number": 22,
   "name": "Goodnight Bridge",
-  "levels": [19, 20],
+  "levels": [19, 20], "fixed": true,
   "floor": 0,
   "places": [],
   "known": {"stop": "m6"},

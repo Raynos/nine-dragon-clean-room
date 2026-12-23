@@ -1,7 +1,7 @@
 {
   "number": 23,
   "name": "Engine Row",
-  "levels": [19, 20],
+  "levels": [19, 20], "fixed": true,
   "floor": 0,
   "places": ["tower-last-street"],
   "known": {"stop": "m6"}, "post": {"stop": [2.9, 0]},

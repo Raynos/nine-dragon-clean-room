@@ -14,6 +14,7 @@ export interface Sheet {
   number: number; name: string; levels: XZ; /** 0 is the highest */ floor: number; /** the places in it that quests and missions name */ places: readonly string[];
   /** a travel stop that counts as found once that mission is done, for he was there in it: the spot's name, and the mission; true: from the start, as trains go there */ known?: Readonly<Record<string, string | true>>; /** where the post of its stop stands, if not at the usual place: m to his right and behind him, as he comes out (zone/open/stop-post.ts) */ post?: Readonly<Record<string, readonly number[]>>; /** free places of their own that lie in it, with the travel stop there, if they have one: a spot of that place; its post stands at his right hand, or at his `left` */ within?: readonly { place: string; name: string; at?: XZ; spot?: string; left?: boolean }[]; /** as long as that quest is not done he gets only into a part of it */ part?: { word: string; until: string }; /** other levels, once that quest is done */ later?: { after: string; levels: XZ };
   drawn?: readonly Drawn[]; /** the railway: along x, on legs, with a train on it */ rail?: { z: number; up: number; from: number; to: number; legs: readonly number[]; train: XZ };
+  /** its gangs keep these levels, however weak he is who comes (`fixed` in its zone.ts); all others are cut down to his own */ fixed?: true;
   /** its lowest and its highest floor over the start square */ up: XZ; outline: readonly (readonly XZ[])[];
 }
 const files = import.meta.glob<Sheet>('../../districts/*/chart.json', { eager: true, import: 'default' });
@@ -23,9 +24,12 @@ export const SHEETS: Readonly<Record<string, Sheet>> = Object.fromEntries(Object
 export const districtOf = (place: string): string | null => Object.entries(SHEETS).find(([id, s]) => id === place || s.places.includes(place))?.[0] ?? null;
 /** the levels of its foes now; null: no district of the city */
 export const levelsOf = (id: string, done: (quest: string) => boolean): XZ | null => { const s = SHEETS[id]; return s ? (s.later && done(s.later.after) ? s.later.levels : s.levels) : null; };
-/** even its weakest are more than 3 levels above him: red, as a foe's own level is (target.ts, `threat`). He may go there all the same */
+/** even its weakest are more than 3 levels above him, by what stands on the map */
 export const farAbove = (levels: readonly number[] | null | undefined, his: number): boolean => !!levels && threat(levels[0]!, his) === 'deadly';
-export const FAR = 'Far above your level';
+/** What he is told of such a district. `far`: its gangs keep their levels, so it is red, as a foe's own level is (target.ts, `threat`), and he may go there all the same.
+ *  `meets`: they come down to his (zone/grounds.ts), so it is no warning. Null: nothing, also where only a way through is open and no gang stands */
+export const foesOf = (id: string, done: (quest: string) => boolean, his: number): 'far' | 'meets' | null => { const s = SHEETS[id]; return !s || !farAbove(levelsOf(id, done), his) ? null : s.fixed ? 'far' : s.part && !done(s.part.until) ? null : 'meets'; };
+export const SAYS = { far: 'Far above your level', meets: 'Gangs matched to your level' } as const;
 export const middle = (s: Sheet): { x: number; z: number } => { const ring = s.outline[0] ?? [[0, 0]], xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]); return { x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2 }; };
 /** the floor of the map for whoever stands at that height, over the start square */
 export const floorAt = (up: number): number => (up > 16 ? 0 : up > -14 ? 1 : up > -165 ? 2 : 3);
@@ -126,13 +130,13 @@ export class CityMap {
   /** only a part of it is open: which */
   private part(id: string): string | null { const p = SHEETS[id]!.part; return p && this.city.open.includes(id) && !this.city.done(p.until) ? p.word : null; }
   private levels(id: string): string { const [a, b] = levelsOf(id, this.city.done)!; return `${a}–${b}`; }
-  private far(id: string): boolean { return farAbove(levelsOf(id, this.city.done), this.mmo.level); }
+  private foes(id: string): 'far' | 'meets' | null { return foesOf(id, this.city.done, this.mmo.level); }
 
   /** the card: what he has chosen, and where he can go from here */
   private fill(): void {
     const id = this.at, s = SHEETS[id]!, { open, goal, him, stops, go, not } = this.city, free = open.includes(id), mine = stops.filter((t) => t.district === id && t.found), lost = stops.filter((t) => t.district === id && !t.found), part = this.part(id), area = this.mmo.area;
     const is = JSON.stringify([id, this.mmo.level, free, goal, him?.district, mine, lost, not, area?.found]); if (is === this.cardIs) return; this.cardIs = is;
-    this.card.replaceChildren(h('strong', '', s.name), h('span', '', `${FLOORS[s.floor]![0]}, `, h('b', this.far(id) ? 'above' : '', `level ${this.levels(id)}`)), ...(this.far(id) ? [h('p', 'above', FAR)] : []),
+    this.card.replaceChildren(h('strong', '', s.name), h('span', '', `${FLOORS[s.floor]![0]}, `, h('b', this.foes(id) === 'far' ? 'above' : '', `level ${this.levels(id)}`)), ...((is) => (is === 'far' ? [h('p', 'above', SAYS.far)] : is && free ? [h('p', 'dim', SAYS.meets)] : []))(this.foes(id)),
       ...(him?.district === id ? [h('p', 'him', 'You are here')] : []), ...(goal?.district === id ? [h('p', 'goal', `Main quest: ${goal.name}`)] : []), ...(free ? part ? [h('p', 'dim', part)] : [] : [h('p', 'dim', 'Still closed')]),
       ...lost.map((t) => h('p', 'dim', t.far !== undefined ? `Travel post ${t.name}: walk up to it, ${t.far} m from you` : `Travel post ${t.name}: walk there once, then you can travel to it`)), ...(not && mine.some((t) => t.train && !t.here) ? [h('p', 'dim', 'By train from any stop you have found')] : []),
       ...(area?.id === id ? area.found.map((f) => h('p', 'dim', `${f.word} ${f.have}/${f.of}`)) : []),
@@ -163,7 +167,7 @@ export class CityMap {
     this.names = names({ w, h: high, dpr }, this.parts, floor, this.city, (t, size, weight) => { g.font = `${weight} ${size * dpr}px ${FONT}`; return g.measureText(t).width; });
     for (const { id, name, x, foot, size, free, dot } of this.names) {
       if (dot) { disc(g, dot[0], dot[1], 3.2 * dpr, '#fff1d6', '#0b0809', 1.4 * dpr); text(name, x, foot - 1.5 * dpr, size, '#fff1d6'); continue; }
-      text(name, x, foot - size * 1.05 * dpr, size, free ? '#fff1d6' : '#b9ab99', free ? 700 : 600); text(this.part(id) ?? (small ? this.levels(id) : `Level ${this.levels(id)}`), x, foot - 2 * dpr, Math.max(12, size * 0.86), this.far(id) && !this.part(id) ? (free ? '#ff8a78' : '#cc7a6c') : free ? '#ffcf7a' : '#978978');
+      text(name, x, foot - size * 1.05 * dpr, size, free ? '#fff1d6' : '#b9ab99', free ? 700 : 600); text(this.part(id) ?? (small ? this.levels(id) : `Level ${this.levels(id)}`), x, foot - 2 * dpr, Math.max(12, size * 0.86), this.foes(id) === 'far' && !this.part(id) ? (free ? '#ff8a78' : '#cc7a6c') : free ? '#ffcf7a' : '#978978');
     }
     this.dots = stops.flatMap((t) => { const f = all[SHEETS[t.district]?.floor ?? -1]; return t.found && f && (!small || f === all[floor]) ? [{ id: t.district, p: f.at(t.at.x, t.at.z) }] : []; }); this.finger = 22 * dpr;
     for (const t of stops) { const s = SHEETS[t.district]; if (!t.found || !s) continue; const [x, y] = ons[s.floor]!(t.at.x, t.at.z), r = (small && s.floor !== floor ? 4 : 7) * dpr; disc(g, x, y, r, '#0e2b2a', COLOURS.stop, 2 * dpr); disc(g, x, y, r * 0.34, COLOURS.stop); }
