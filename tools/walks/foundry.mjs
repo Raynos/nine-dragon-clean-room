@@ -1,4 +1,4 @@
-// The Foundry, for somebody of level 11: he comes by the travel stop, sees the smith, eats, opens the three hidden things, beats the cutting crew and is paid,
+// The Foundry, for somebody of level 11: he comes by the map's own button, sees the smith, eats, opens the three hidden things, beats the cutting crew and is paid,
 // carries two bars, and the page is closed and opened again. Then the crew's second band and the third with the head cutter, whether they come after him, and
 // leaps over the slag's railing, at the gate and at the shutter in the south. No picture is drawn.
 export const save = 'after-mission-6', as = { level: 11, coins: 600 };
@@ -11,7 +11,15 @@ const crew = (w) => w.p.evaluate((den) => { const h = window.one.game.hero.pos; 
 const next = async (w) => { await w.put([-67, Y, 101.2], w.SOUTH, 2500); await w.p.evaluate((den) => window.one.visit.city.hurry(den, 1, 60), CREW); await w.wait(2500); await well(w); };
 
 export default [
-  ['arrive', 150, (w) => w.arrives('foundry/stop')],
+  ['map', 150, async (w) => {
+    // (from the square, as a player: the map, the whole city, a click on the Foundry, its button. The stop is not asked for by its name: so it was once open, and known to nobody)
+    if (!(await w.arrives('dragon-gate/stop'))) return; await w.wait(1500); await w.key('KeyM'); await w.wait(900); await w.press('City'); await w.wait(900);
+    const card = () => w.p.evaluate(() => { const c = document.querySelector('.mmo-city'); return { name: c?.querySelector('strong')?.textContent ?? '', says: c?.innerText.replace(/\s+/g, ' ') ?? '' }; }), sheet = await w.p.evaluate(() => { const r = document.querySelector('.mmo-map canvas')?.getBoundingClientRect(); return r ? [r.x, r.y, r.width, r.height] : null; }); if (!w.check('the map opens', !!sheet)) return;
+    let c = await card(); const seen = new Set(); for (let y = 0.05; y < 0.98 && c.name !== 'The Foundry'; y += 0.045) for (let x = 0.1; x < 0.95 && c.name !== 'The Foundry' && w.left() > 60; x += 0.06) { await w.tap(sheet[0] + sheet[2] * x, sheet[1] + sheet[3] * y, 30); await w.wait(60); c = await card(); seen.add(c.name); }
+    if (!w.check('the Foundry can be chosen on it by a click', c.name === 'The Foundry', [...seen].join(', '))) return; if (!w.check('its card has the button', await w.press('Travel: '), c.says)) return;
+    const there = (q) => q.ready && Math.abs(q.y - Y) < 2 && Math.hypot(q.x + 67.07, q.z - 101.2) < 5, v = await w.until(there, 60); w.check('one click takes him to the Foundry', there(v), w.text(v)); await w.wait(1500);
+    const a = await w.is(); await w.p.keyboard.down('KeyW'); await w.wait(900); await w.p.keyboard.up('KeyW'); const b = await w.is(); w.check('and he walks there by himself', Math.hypot(a.x - b.x, a.z - b.z) > 1, w.text(b));
+  }],
   ['smith', 25, (w) => w.counter([-55.1, Y, 119.23], w.EAST, 'smith')],
   ['kitchen', 25, (w) => w.counter([-56.07, Y, 136.7], 1.22, 'kitchen')],
   ['finds', 60, async (w) => { await w.find([-70.23, Y, 108.59], -1.36, 'bag behind the furnace'); await w.find([-53.45, Y, 141.24], .27, 'satchel at the railing'); await w.find([-81.94, Y, 157.06], -1.53, 'chest by the last ladle'); }],
