@@ -16,22 +16,26 @@ describe('White Wards', () => {
     expect(sum).toBeLessThan(900_000); expect(made.lamps.length).toBeLessThan(140);
   });
   it('leaves everybody room at its spots, and his feet on the floor', () => {
-    for (const [name, { at }] of Object.entries(card.spots)) expect(hit(at.x, at.y - 331, at.z + 140), name).toBe(false);
+    for (const [name, { at }] of [...Object.entries(card.spots), ...Object.entries(zone.spots!), ...zone.finds!.hidden.map((h) => [h.id, h.on as { at: { x: number; y: number; z: number } }] as const)]) expect(hit(at.x, at.y - 331, at.z + 140), name).toBe(false);
   });
   it('has nobody standing in a wall, nor one of the gang', () => {
     for (const s of people.stands) if (s.seat === undefined) expect(hit(s.at.x, s.at.y - 331, s.at.z + 140, 0.2), s.id).toBe(false);
-    for (const b of zone.camps[0]!.bands) for (const f of b) expect(hit(f.at.x, f.at.y - 331, f.at.z + 140, 0.35), String(f.own?.id)).toBe(false);
+    for (const f of zone.camps.flatMap((c) => c.bands.flat())) expect(hit(f.at.x, f.at.y - 331, f.at.z + 140, 0.35), String(f.own?.id)).toBe(false);
     for (const r of people.rounds) for (const [i, p] of r.along.entries()) expect(hit(p.x, p.y - 331, p.z + 140, 0.25), `${r.id} ${i}`).toBe(false);
   });
-  it('has the walk free from the bridge up to the white door, and a rail along the hollow', () => {
-    for (let bay = -1; bay < 13; bay++) for (const x of [-2, -1, 0, 1, 2]) { const p = on(bay, x, 0, 2.6); expect(hit(p[0], p[1], p[2]), `bay ${bay} at ${x}`).toBe(false); }
-    for (let bay = -1; bay <= 13; bay++) for (const x of [-3, -1.5, 0]) { const p = on(bay, x, 0, 4.35); expect(hit(p[0], p[1], p[2], 0.05), `rail ${bay} at ${x}`).toBe(true); }
+  it('has the walk free from the bridge in the west up to the white door, and a rail along the hollow', () => {
+    for (let bay = -12; bay < 13; bay++) for (const x of [-2, -1, 0, 1, 2]) { const p = on(bay, x, 0, 2.6); expect(hit(p[0], p[1], p[2]), `bay ${bay} at ${x}`).toBe(false); }
+    for (let bay = -12; bay <= 13; bay++) for (const x of [-3, -1.5, 0]) { const p = on(bay, x, 0, 4.35); expect(hit(p[0], p[1], p[2], 0.05), `rail ${bay} at ${x}`).toBe(true); }
   });
   it('gives its gang a floor of its own, for the city\'s ways end before the yard', () => {
     for (const c of zone.camps) { expect(c.roof, c.id).toBeDefined(); const { min, max } = c.roof!; for (const f of c.bands.flat()) for (const k of ['x', 'y', 'z'] as const) { expect(f.at[k]).toBeGreaterThan(min[k]); expect(f.at[k]).toBeLessThan(max[k]); } }
   });
   it('has what glows on its own front, and nothing in the middle of the hollow', () => {
     for (const name of ['wards-air', 'wards-cold', 'wards-tooth', 'wards-eye', 'wards-foot']) { const all = cut(made.look.shapes[name]!, 200); expect(all.length, name).toBeGreaterThan(0); for (const g of all) { const p = g.getAttribute('position')!; for (let i = 0; i < p.count; i += 7) expect(Math.hypot(p.getX(i), p.getZ(i)), name).toBeGreaterThan(16); } }
+  });
+  it('gives mission 14 the first street alone', () => {
+    const one = shapes({ phone: false, first: true }); expect(one.lamps.length).toBeLessThan(made.lamps.length); expect(one.ground.solids.length).toBeLessThan(solids.length);
+    expect(Object.keys(one.look.shapes)).toEqual(Object.keys(made.look.shapes)); expect(one.look.shapes['wards-rooms']!.triangles).toBeLessThan(made.look.shapes['wards-rooms']!.triangles);
   });
   it('is measured in the city it stands in', () => { expect(floorOf(-1)).toBeCloseTo(0.04); expect(toCity(on(6, 0, 0, 0)).y).toBeCloseTo(337.75, 1); });
 });

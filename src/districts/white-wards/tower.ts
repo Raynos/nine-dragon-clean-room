@@ -25,7 +25,7 @@ function homes(s: Shape, light: Turned[]): void {
     s.at([x, low, z], turn + 180, () => {
       s.box([-l / 2, 0, -w / 2], [l / 2, h, w / 2 - 0.02], paint, { skip: 'Z', top: W.high }); s.box([-l / 2 - 0.08, h, -w / 2 - 0.08], [l / 2 + 0.08, h + 0.12, w / 2 + 0.12], W.under);
       if (r > 24 && r < 27) { s.quad([-l / 2, 0, w / 2 - 0.01], [l / 2, 0, w / 2 - 0.01], [l / 2, h, w / 2 - 0.01], [-l / 2, h, w / 2 - 0.01], paint); return; }
-      const rim = r > 27, bay = bayOf(x, low, z), from = rim ? 0.4 : TOP - (low - floorOf(bay)), holes: { hole: Hole; n: number }[] = [], far = !rim && (bay > 13 || bay < 0), rows = Math.floor((h - Math.max(0, from) - 0.3) / 3);
+      const rim = r > 27, bay = bayOf(x, low, z), from = rim ? 0.4 : TOP - (low - floorOf(bay)), holes: { hole: Hole; n: number }[] = [], far = !rim && (bay > 13 || bay < -13), rows = Math.floor((h - Math.max(0, from) - 0.3) / 3);
       for (let q = 0; q < rows; q++) for (const side of rim ? [-2.3, 0, 2.3] : [-1.1, 1.1]) { const n = q * 3 + side, half = 0.55 + k(n + 5) * 0.25, y0 = Math.max(0, from) + q * 3 + 0.85; if (k(n + 9) < 0.92) holes.push({ hole: [side - half, y0, side + half, y0 + 1.4], n }); }
       s.at([0, 0, w / 2], 0, () => {
         wallWith(s, [-l / 2, 0, l / 2, h], holes.map((q) => q.hole), rim ? W.wall : paint, 0.2);

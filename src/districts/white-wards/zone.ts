@@ -1,5 +1,6 @@
-// What there is to do in the first street of the White Wards. The company's men stand in the yard at its upper end with a list of names, and whoever is on
-// it finds that the clinic has no bed for them (story/camp-kinds.json, company-gate).
+// What there is to do in the White Wards. The company's men stand in the yard at its upper end with a list of names, and whoever is on
+// it finds that the clinic has no bed for them (story/camp-kinds.json, company-gate). In the turn
+// below a crew takes the pumps apart that breathe for the ward (strip-crew).
 import type { DenFoe } from '../../foes/dens';
 import { OWN } from '../../foes/kinds';
 import type { Ground } from '../../zone/grounds';
@@ -11,17 +12,22 @@ const LIST = 'white-wards.list', M = mark(12, -0.4, -1.8, 0).at, ROUND = 5;
 const FLOOR = { min: { x: M.x - 4.8, y: M.y - 2.6, z: M.z - 9 }, max: { x: M.x + 9, y: M.y + 2.6, z: M.z + 9 } };
 /** they look out of the yard at whoever comes up the steps */
 const man = (id: string, x: number, z: number, turn = -30): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], ...mark(12, x, z, turn) });
+const PUMPS = 'white-wards.pumps', N = mark(-10, -0.4, -1.8, 0).at, UNDER = { min: { x: N.x - 9, y: N.y - 2.6, z: N.z - 9 }, max: { x: N.x + 9, y: N.y + 2.6, z: N.z + 9 } };
+const works = (id: string, x: number, z: number, turn = 20): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], ...mark(-10, x, z, turn) });
 const out = (turnOf(6) + 0) * RAD;
 export const zone: Ground = {
-  id: 'white-wards', name: 'White Wards', levels: [13, 15], spots: card.spots, keepers: ['tea'], rares: [],
+  id: 'white-wards', name: 'White Wards', levels: [13, 15], /* (whoever makes arms and legs mends his gear too: `bench` is what the shops call that counter) */ spots: { ...card.spots, bench: mark(-7, -0.6, -0.55, 180), 'bench-keeper': mark(-7, -0.6, -2.2, 0) }, keepers: ['tea'], rares: [],
   camps: [{ id: LIST, name: 'Names on a list', level: 14, respawn: 75, mark: M, /* (the city's own ways know neither the yard nor the ring: without a floor of their own they are gone in the first tick) */ roof: FLOOR, box: { min: { x: M.x - ROUND, y: M.y - 1.5, z: M.z - ROUND }, max: { x: M.x + ROUND, y: M.y + 2.6, z: M.z + ROUND } }, bands: [
     [man('baton', -1.4, -1.2), man('shield', 0.5, -1.0), man('baton', -0.6, -2.7), man('baton', 1.2, -4.2)],
     [man('shield', -0.9, -1.0), man('baton', 0.9, -1.8), man('baton', -1.6, -3.0), man('grenade', 0.6, -4.4)],
+  ] }, { id: PUMPS, name: 'The crew at the pumps', level: 14, respawn: 75, mark: N, roof: UNDER, box: { min: { x: N.x - ROUND, y: N.y - 1.5, z: N.z - ROUND }, max: { x: N.x + ROUND, y: N.y + 2.6, z: N.z + ROUND } }, bands: [
+    [works('docker', -0.9, -1.4), works('hookman', 1.0, -2.1), works('docker', 0.7, -0.9)],
+    [works('torch', 1.0, -2.0), works('docker', -0.8, -1.2), works('docker', 0.4, -1.2)],
   ] }],
-  jobs: [{ id: 'white-wards.list', name: 'Names on a list', text: 'Beat the company\'s men in the yard', of: 4, counts: (f) => f.den === LIST, at: M }],
+  jobs: [{ id: 'white-wards.list', name: 'Names on a list', text: 'Beat the company\'s men in the yard', of: 4, counts: (f) => f.den === LIST, at: M }, { id: PUMPS, name: 'Somebody wants the copper', text: 'Stop the crew that takes the pumps apart', of: 3, counts: (f) => f.den === PUMPS, at: N }],
   breaths: [{ id: 'white-wards.bag', name: 'Twelve breaths', word: 'Take the bag', start: card.spots.bag!.at, facing: card.spots.bag!.facing, of: 12 }],
   finds: {
     views: [{ id: 'arch', name: 'The tooth, the eye and the foot', on: card.spots.view!, from: out - 0.7, to: out + 0.7, shows: 45, down: 0.12 }],
-    hidden: [{ id: 'behind-desk', look: 'parcels', on: card.spots['find 1']!, holds: { pockets: 5 } }, { id: 'yard', look: 'kitbag', paint: 'olive', on: card.spots['find 2']!, holds: { base: 'step-boots', grade: 2 } }],
+    hidden: [{ id: 'behind-desk', look: 'parcels', on: card.spots['find 1']!, holds: { pockets: 5 } }, { id: 'yard', look: 'kitbag', paint: 'olive', on: card.spots['find 2']!, holds: { base: 'step-boots', grade: 2 } }, { id: 'behind-pumps', look: 'parcels', on: mark(-9, 0, -5.2, 180), holds: { pockets: 5 } }],
   },
 };

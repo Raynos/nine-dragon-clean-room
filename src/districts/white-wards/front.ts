@@ -5,7 +5,7 @@ import { ROOMS } from '../../look/parts/panes';
 import { DOOR, door, neonSign, pipes, plant, shutFront, signBoard, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { CLOTH, L, W, type RGB } from './paint';
-import { BEDS } from './beds';
+import { BEDS, machineOf } from './beds';
 import { bare, sleeper } from './room';
 import { eye, foot, tooth, type Glow } from './signs';
 import { TOP } from './tower';
@@ -19,14 +19,14 @@ export const FRONTS: readonly Front[] = [
   { bay: 3, kind: 'glass', seed: 5 }, { bay: 4, kind: 'glass', seed: 6 }, { bay: 5, kind: 'open', cloth: CLOTH.white, seed: 7 }, { bay: 6, kind: 'gate', seed: 8 }, { bay: 7, kind: 'pane', cloth: CLOTH.blue, room: ROOMS.goods, seed: 9 },
   { bay: 8, kind: 'open', cloth: CLOTH.straw, seed: 10 }, { bay: 9, kind: 'open', cloth: CLOTH.rose, seed: 11 }, { bay: 10, kind: 'pane', cloth: CLOTH.green, room: ROOMS.tailor, seed: 12 }, { bay: 11, kind: 'shut', cloth: CLOTH.blue, seed: 13 }, { bay: 12, kind: 'yard', seed: 14 }, { bay: 13, kind: 'open', seed: 15 },
 ];
-/** gates of the city's own: the bridge from the east, the great arch, the bridge to the west */ const GATES = new Set([-1, 6, -12]);
+/** gates of the city's own: the bridge from the east, the great arch, the bridge to the west */ const GATES = new Set([-1, 6, -12]); /** rooms as high as those */ const YARDS = new Set([12, -9, -10]);
 export interface Kit { s: Shape; glow: Glow }
 /** what glows is in shapes of its own: they go wherever the wall goes */
 export function along({ s, glow }: Kit, where: V3, turn: number, draw: () => void): void { Object.values(glow).reduce<() => void>((then, g) => () => g.at(where, turn, then), () => s.at(where, turn, draw))(); }
 /** where a front is open at the ground, metres along it, and how high */
 export function mouth({ kind }: Pick<Front, 'kind'>): Hole | null { const a = aside(-0.3) - 0.02; return kind === 'gate' || kind === 'yard' ? [-a, 0, a, 4.6] : kind === 'glass' ? [-a, 0.62, a, 3.3] : kind === 'open' ? [-a, 0, LEVEL + 0.2, 2.9] : kind === 'pane' ? [-2.2, 0.0, LEVEL + 0.1, 2.75] : kind === 'shut' ? [-2.2, 0, LEVEL, 2.7] : [-1.75, 0, -1.75 + DOOR.wide, DOOR.high]; }
 
-/** the first ledge of a front stands so high */ const ledge = (bay: number): number => (GATES.has(bay) || bay === 12 ? 4.6 : 3.5);
+/** the first ledge of a front stands so high */ const ledge = (bay: number): number => (GATES.has(bay) || YARDS.has(bay) ? 4.6 : 3.5);
 /** The glass pipe with the clinic's air: along every front between the ledge and the windows, and up beside the drains to the next, five steps higher */
 function air({ s, glow }: Kit, bay: number, far: boolean): void {
   const y = ledge(bay) + 0.32, up = ledge(bay + 1) + 0.32 + STEP, w = HALF + 0.02, x = w - 0.62, z = 0.15, sides = far ? 5 : 8, glass: Paint = { scan: 'plain', tint: [1, 1, 1] };
@@ -76,19 +76,22 @@ function over(k: Kit, x: number, y: number, z: number, size: number, draw: () =>
   along(k, [x, y, z], 90, draw); for (const q of [-1, 1]) s.lamp({ at: [x + q * 0.9, y + size / 2, z], colour, power: 8, reach: 7, kind: 'sign' });
 }
 /** what is behind and before each of the first street's fronts */
-const OCHRE: Paint = { scan: 'plain', tint: [0.44, 0.3, 0.09], wet: 0.12 }, HOSE: Paint = { scan: 'plain', tint: [0.34, 0.33, 0.3], wet: 0.25 };
+const OCHRE: Paint = { scan: 'plain', tint: [0.62, 0.42, 0.1], wet: 0.12 }, BOARD: Paint = { scan: 'plain', tint: [0.004, 0.093, 0.086], wet: 0.5, glow: 0.3 }, CREAM: Paint = { scan: 'plain', tint: [0.6, 0.66, 0.6], wet: 0.4 }, HOSE: Paint = { scan: 'plain', tint: [0.34, 0.33, 0.3], wet: 0.25 };
+const KETTLE: Paint = { scan: 'plain', tint: [0.66, 0.42, 0.17], metal: 1, wet: 0.6 };
 const INSIDE: Readonly<Record<number, (k: Kit) => void>> = {
   // the head of the bridge: two pillars of tile, the board of the ring over them
   [-1]: ({ s }) => { s.at([0, 4.75, 0.16], 0, () => signBoard(s, 'clinic', { wide: 0.8, tall: 1.6, glow: 0.7, light: L.cold })); },
   // the chemist: a counter of enamel, two walls of bottles
   2: ({ s, glow }) => {
     bare(s, glow.cold, { deep: 4.2 }); s.box([-2.05, 0.03, -1.55], [1.2, 0.94, -1.05], W.jade, { bevel: 0.02 }); s.box([-2.1, 0.94, -1.62], [1.25, 0.99, -0.98], W.chrome, { bevel: 0.012 });
-    s.box([-1.9, 0.99, -1.5], [-0.9, 1.34, -1.1], W.enamel, { bevel: 0.01 });
+    // two brass kettles on a low stove
+    s.box([-1.95, 0.99, -1.5], [-0.75, 1.07, -1.1], W.black, { bevel: 0.012 });
+    for (const x of [-1.65, -1.05]) { s.tube([[x, 1.07, -1.3], [x, 1.1, -1.3]], 0.15, W.iron, 14, true); s.tube([[x, 1.1, -1.3], [x, 1.32, -1.3]], 0.14, KETTLE, 16, true); s.tube([[x, 1.32, -1.3], [x, 1.36, -1.3]], 0.09, KETTLE, 14, true); s.tube([[x, 1.36, -1.3], [x, 1.4, -1.3]], 0.022, W.black, 8, true); s.tube([[x + 0.12, 1.16, -1.3], [x + 0.21, 1.24, -1.3], [x + 0.25, 1.33, -1.3]], 0.02, KETTLE, 7); s.tube([[x - 0.12, 1.3, -1.3], [x - 0.09, 1.47, -1.3], [x + 0.09, 1.47, -1.3], [x + 0.12, 1.3, -1.3]], 0.011, W.black, 6); }
     s.at([1.75, 5.0, 0.24], 0, () => neonSign(s, '藥', { size: 0.8, colour: [0.25, 1, 0.55], power: 9, round: true, board: W.enamel }));
   },
   // the ward: beds along the wall between the bays, at the head of each a machine. One looks in and nobody looks out
   3: (k) => ward(k, 1),
-  4: (k) => ward(k, 2),
+  4: (k) => { ward(k, 2); along(k, [-2.44, 1.42, 0.02], 0, () => lungs(k)); },
   // where they wait: a bench outside and two within, a number on the wall, and at the back the door to the ward
   5: ({ s, glow }) => {
     bare(s, glow.cold, { deep: 5.6 }); s.at([-1.86, 0.03, -2.45], -82.5, () => sleeper(s, 3));
@@ -117,14 +120,26 @@ const INSIDE: Readonly<Record<number, (k: Kit) => void>> = {
 };
 /** where whoever waits shall stand: an ochre line, worn through in places, and a pair of soles for each of them */
 function queue(s: Shape): void {
-  for (const [a, b] of [[-2.4, -1.45], [-1.38, -0.2], [-0.08, LEVEL - 0.05]] as const) s.box([a, 0, 1.2], [b, 0.036, 1.265], OCHRE);
+  for (const [a, b] of [[-2.4, -1.45], [-1.38, -0.2], [-0.08, LEVEL - 0.05]] as const) s.box([a, 0, 1.18], [b, 0.036, 1.3], OCHRE);
   for (const x of [-2.0, -1.25, -0.5, 0.05]) for (const q of [-1, 1]) { const z = 0.95 + q * 0.09, sole = (cx: number, long: number, wide: number): void => { const ring = Array.from({ length: 8 }, (_, i): V3 => [cx + Math.cos((i * Math.PI) / 4) * long, 0.036, z - Math.sin((i * Math.PI) / 4) * wide]); for (const [a, b, c, d] of [[0, 1, 2, 3], [0, 3, 4, 7], [4, 5, 6, 7]] as const) s.quad(ring[a]!, ring[b]!, ring[c]!, ring[d]!, OCHRE); }; sole(x + 0.06, 0.085, 0.045); sole(x - 0.075, 0.04, 0.034); }
 }
+/** Two lungs of light on the pier between the wards: whoever comes up the street sees from afar what this house is for, and which way the breath is going */
+function lungs({ s, glow }: Kit): void {
+  s.box([-0.36, 0, 0], [0.36, 1.5, 0.14], BOARD, { bevel: 0.03 }); s.box([-0.39, -0.03, -0.01], [0.39, 1.53, 0.1], W.chrome, { bevel: 0.02 }); const z = 0.165, white: Paint = { scan: 'plain', tint: [1, 1, 1] };
+  glow.cold.tube([[0, 1.32, z], [0, 0.98, z]], 0.02, white, 6, true); for (const q of [-1, 1]) {
+    glow.cold.tube([[0, 0.98, z], [q * 0.07, 0.88, z], [q * 0.13, 0.78, z]], 0.015, white, 6, true); glow.cold.tube([[q * 0.06, 1.0, z], [q * 0.13, 1.08, z], [q * 0.2, 1.02, z], [q * 0.265, 0.8, z], [q * 0.285, 0.52, z], [q * 0.255, 0.3, z], [q * 0.17, 0.3, z], [q * 0.08, 0.42, z], [q * 0.055, 0.62, z], [q * 0.06, 0.78, z]], 0.017, white, 6, true); }
+  s.lamp({ at: [0, 0.8, 0.9], colour: L.cold, power: 5, reach: 5, kind: 'lamp' });
+}
 function ward({ s, glow }: Kit, seed: number): void {
-  queue(s); bare(s, glow.cold, { deep: 5.9, lit: 1.1 }); for (const [i, b] of BEDS.filter((q) => q.bay === seed + 2).entries()) if (hash2(seed, i) < 0.75) s.at([b.x, 0.03, b.z], b.turn, () => { sleeper(s, seed * 3 + i); s.tube([[-1.5, 1.02, -0.1], [-1.3, 1.16, -0.08], [-1.08, 1.05, -0.04], [-0.9, 0.86, 0]], 0.036, HOSE, 7); }); s.box([-2.4, 0.0, -0.3], [2.4, 0.64, -0.24], W.jade);
+  queue(s); bare(s, glow.cold, { deep: 5.9, lit: 1.1 }); for (const [i, b] of BEDS.filter((q) => q.bay === seed + 2).entries()) { along({ s, glow }, [b.x, 0.03, b.z], b.turn, () => {
+    if (seed + i !== 3) sleeper(s, seed * 3 + i); s.tube([[-1.85, 1.1, -0.1], [-1.55, 1.3, -0.08], [-1.2, 1.16, -0.04], [-0.86, 0.9, 0]], 0.05, HOSE, 9);
+    // a cream plate and a round glass on the machine's face, towards the street: it reads as a machine from out there
+    const { at, turn } = machineOf(b); along({ s, glow }, at, turn, () => { s.box([-0.31, 0.14, 0.3], [0.31, 0.78, 0.335], CREAM, { bevel: 0.02 }); s.tube([[0, 0.5, 0.33], [0, 0.5, 0.36]], 0.17, W.chrome, 20, true); glow.air.tube([[0, 0.5, 0.355], [0, 0.5, 0.368]], 0.135, { scan: 'plain', tint: [1, 1, 1] }, 20, true); });
+  }); } s.box([-2.4, 0.0, -0.3], [2.4, 0.64, -0.24], W.jade);
 }
 
-export function front(k: Kit, f: Front, far = false): void {
+/** `within`: what is behind and before it, if it is not of the first street (below.ts) */
+export function front(k: Kit, f: Front, far = false, within = INSIDE[f.bay]): void {
   const { s } = k; along(k, on(f.bay, 0, 0, 0), turnOf(f.bay), () => {
     skin(k, f, far); const h = mouth(f); if (h) {
       const mid = (h[0] + h[2]) / 2, wide = h[2] - h[0];
@@ -134,11 +149,11 @@ export function front(k: Kit, f: Front, far = false): void {
       if (f.cloth) s.at([mid, h[3] + 0.36, 0.02], 0, () => blind(s, { wide: wide + 0.35, out: far ? 1.1 : 1.4, drop: 0.46, tint: f.cloth!, far }));
       if (!far) strip(k, f.kind === 'glass' ? 0 : 1.55, f.kind === 'gate' || f.kind === 'yard' ? 4.72 : 3.18, f.kind === 'glass' ? 2.6 : 1.1, f.kind === 'glass' ? 8 : 6); else if (f.bay % 2) s.lamp({ at: [0, 3, 1.2], colour: f.bay % 4 ? L.home : L.cold, power: 13, reach: 8, kind: 'lamp' });
     }
-    if (!far) INSIDE[f.bay]?.(k);
+    if (!far) within?.(k);
   });
 }
-/** the rest of what one sees across and down the hollow: the upper half of this turn and the one below, for no nearer than 15 m */
-export function farFronts(k: Kit): void {
+/** the rest of what one sees across and down the hollow: the upper half of this turn and what lies below bay `from`, for no nearer than 15 m */
+export function farFronts(k: Kit, from = -1): void {
   const kinds: Kind[] = ['pane', 'door', 'shut', 'pane', 'door', 'glass'], cloths = Object.values(CLOTH), rooms = [ROOMS.tea, ROOMS.goods, ROOMS.herbs, ROOMS.noodles, ROOMS.corridor];
-  for (let bay = -24; bay < 23; bay++) { if (bay >= -1 && bay <= 13) continue; const r = (n: number): number => hash2(bay + 300, n), gate = GATES.has(bay), kind = gate ? 'gate' : kinds[Math.floor(r(1) * kinds.length)]!; front(k, { bay, kind: kind === 'glass' ? 'pane' : kind, room: rooms[Math.floor(r(2) * rooms.length)]!, cloth: r(3) < 0.75 && !gate ? cloths[Math.floor(r(4) * cloths.length)] : undefined, seed: 60 + bay }, true); }
+  for (let bay = -24; bay < 23; bay++) { if (bay >= from && bay <= 13) continue; const r = (n: number): number => hash2(bay + 300, n), gate = GATES.has(bay), kind = gate ? 'gate' : kinds[Math.floor(r(1) * kinds.length)]!; front(k, { bay, kind: kind === 'glass' ? 'pane' : kind, room: rooms[Math.floor(r(2) * rooms.length)]!, cloth: r(3) < 0.75 && !gate ? cloths[Math.floor(r(4) * cloths.length)] : undefined, seed: 60 + bay }, true); }
 }

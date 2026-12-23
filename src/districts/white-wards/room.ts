@@ -15,9 +15,11 @@ export function bare(s: Shape, glow: Shape, o: { deep: number; high?: number; li
   wall([-a, 0, z0], [-b, 0, z1]); wall([-b, 0, z1], [b, 0, z1]); wall([b, 0, z1], [a, 0, z0]);
   for (const z of [z1 * 0.26, z1 * 0.6]) { s.box([-0.85, h - 0.09, z - 0.07], [0.85, h - 0.03, z + 0.07], W.enamel, { bevel: 0.01 }); glow.tube([[-0.78, h - 0.115, z], [0.78, h - 0.115, z]], 0.02, white, 6, true); s.lamp({ at: [0, h - 0.4, z], colour: o.warm ? [1, 0.8, 0.58] : [0.84, 0.95, 1], power: 9 * (o.lit ?? 1), reach: 7, kind: 'room', inside: true }); }
 }
+/** not one of them the green of the walls, or a bed looks empty from the street */
+const BLANKETS = [[0.5, 0.17, 0.2], [0.62, 0.42, 0.14], [0.2, 0.3, 0.52]] as const;
 /** Somebody asleep in a bed of the art set, turned to the wall: what the blanket shows, and the back of a head. Head at -x, the mattress' top at .68 */
 export function sleeper(s: Shape, seed = 0): void {
-  const y = 0.68, hair: Paint = { scan: 'plain', tint: seed % 3 ? [0.035, 0.03, 0.028] : [0.42, 0.41, 0.39], wet: 0.15 };
+  const y = 0.68, blanket: Paint = { ...W.blanket, tint: BLANKETS[seed % BLANKETS.length]! }, hair: Paint = { scan: 'plain', tint: seed % 3 ? [0.035, 0.03, 0.028] : [0.42, 0.41, 0.39], wet: 0.15 };
   s.box([-0.96, y - 0.02, -0.28], [-0.56, y + 0.09, 0.28], W.sheet, { bevel: 0.05 }); s.tube([[-0.8, y + 0.17, -0.02], [-0.66, y + 0.17, 0.0]], 0.1, hair, 14, true); s.box([-0.88, y + 0.08, -0.1], [-0.6, y + 0.27, 0.1], hair, { bevel: 0.09 });
-  s.box([-0.5, y - 0.02, -0.25], [0.12, y + 0.25, 0.22], W.blanket, { bevel: 0.11 }); s.box([0.05, y - 0.02, -0.2], [0.9, y + 0.17, 0.24], W.blanket, { bevel: 0.08 }); s.box([-0.52, y - 0.2, -0.485], [0.98, y + 0.035, 0.485], W.blanket, { bevel: 0.035 }); s.box([-0.6, y - 0.14, -0.49], [-0.42, y + 0.045, 0.49], W.sheet, { bevel: 0.03 });
+  s.box([-0.5, y - 0.02, -0.25], [0.12, y + 0.25, 0.22], blanket, { bevel: 0.11 }); s.box([0.05, y - 0.02, -0.2], [0.9, y + 0.17, 0.24], blanket, { bevel: 0.08 }); s.box([-0.52, y - 0.2, -0.485], [0.98, y + 0.035, 0.485], blanket, { bevel: 0.035 }); s.box([-0.6, y - 0.14, -0.49], [-0.42, y + 0.045, 0.49], W.sheet, { bevel: 0.03 });
 }
