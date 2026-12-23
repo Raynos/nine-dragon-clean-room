@@ -21,6 +21,11 @@ export const YARD = {
 } as const;
 export const LEAF = 'the leaf of the gate';
 
+/** the lamp that falls off his belt at the end: brass, a little flame. It is in the yard, dark and unseen, from the first picture on; `burns` only turns it up */
+export const HAND = 'the lamp off his belt';
+export function burns(lamp: THREE.Object3D, on: boolean): void { for (const o of lamp.children) if (o instanceof THREE.PointLight) o.intensity = on ? 5 : 0; else o.visible = on; }
+function handLamp(): THREE.Group { const g = new THREE.Group(), brass = new THREE.MeshStandardNodeMaterial({ color: 0x9a6a2c, roughness: 0.35, metalness: 0.9 }), l = new THREE.PointLight(0xffa04a, 0, 6, 1.7); for (const x of [-0.075, 0.075]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.02, 18).rotateZ(Math.PI / 2), brass); c.position.x = x; g.add(c); } const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.14, 16).rotateZ(Math.PI / 2), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(2.4, 1.1, 0.3) })); l.castShadow = false; g.add(glass, l); g.name = HAND; burns(g, false); return g; }
+
 export const gate: BuildPlace = async () => {
   const s = new Set4(), { shape } = s, r = dice(1011), { hx, out, deep, high, leaf, pit } = YARD, DAY = [1, 0.86, 0.68] as const, FIRE = [1, 0.42, 0.12] as const;
   const BRICK: Paint = { scan: 'paving-blocks', tint: [0.46, 0.3, 0.23], wet: 0.2, grime: 0.9 }, IRON: Paint = { ...P.iron, tint: [0.22, 0.22, 0.23] }, PLATE: Paint = { scan: 'metal-sheet', tint: [0.34, 0.33, 0.33], wet: 0.8, grime: 0.7 }, WALL: Paint = { scan: 'concrete-stained', tint: [0.5, 0.49, 0.46], wet: 0.35, grime: 0.9 }, DARK: Paint = { ...P.dark, tint: [0.1, 0.1, 0.11] }, YELLOW: Paint = { scan: 'metal-flaking', tint: [0.75, 0.5, 0.1], wet: 0.2, grime: 0.8 };
@@ -55,7 +60,7 @@ export const gate: BuildPlace = async () => {
   put(new THREE.BoxGeometry(w * 2, h, leaf.thick * 0.6), iron, 0, h / 2, 0); for (let i = 0; i < 6; i++) put(new THREE.BoxGeometry(w * 2, 0.22, leaf.thick), iron, 0, 0.12 + i * ((h - 0.24) / 5), 0); for (let i = 0; i <= 7; i++) put(new THREE.BoxGeometry(0.2, h, leaf.thick * 0.9), iron, -w + 0.1 + i * ((w * 2 - 0.2) / 7), h / 2, 0); for (let i = 0; i < 14; i++) put(new THREE.BoxGeometry(0.5, 0.2, 0.02), stripe, -w + 0.5 + i, 0.12, leaf.thick / 2 + 0.01);
   door.name = LEAF; door.position.set(0, h + 0.1, -0.45);
   return {
-    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [door, steam.mesh], lights: { clock: 12.7, bearing: 150, open: 1.4, faces: 0.8 }, draw: (dt) => { steam.time.value += dt; },
+    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [door, steam.mesh, handLamp()], lights: { clock: 12.7, bearing: 150, open: 1.4, faces: 0.8 }, draw: (dt) => { steam.time.value += dt; },
     marks: { start: mark(0, 21.5), roller: mark(3.6, 8.4), before: mark(0, 5.2), fight: mark(YARD.him.x, YARD.him.z), pump: mark(3, 4), lip: mark(-2.1, 7.9, -Math.PI / 2), under: mark(0, 4.6), inside: mark(0, -5, 0) }, box: { min: V(-hx, -3, -deep), max: V(hx, 2, out) },
   };
 };

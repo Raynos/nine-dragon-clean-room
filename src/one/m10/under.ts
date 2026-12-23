@@ -8,7 +8,7 @@ import { LessBody } from '../../kit/less-body';
 import type { HeroBody } from '../../yard/bodies';
 import { shot } from '../m2/talks';
 import { Standing } from '../standing';
-import { YARD } from './gate';
+import { burns, HAND, YARD } from './gate';
 import { LO } from './lo-view';
 import { Stands, works } from './sister';
 
@@ -55,12 +55,10 @@ export class Walked {
   tick(dt: number, pushed: boolean): number { this.t += dt; const was = this.z; if (pushed) this.z -= BACK.press; if ((this.next -= dt) <= 0) { this.next = BACK.every; this.z -= BACK.step; this.steps++; } this.z = Math.max(BACK.line, this.z); return was - this.z; }
   /** may he slide: the line is behind him, and the leaf hangs low enough that nobody walks under it */ asks(gap: number): boolean { return this.z < BACK.line + 0.6 && gap < BACK.slide; }
 }
-/** the lamp that fell off his belt: brass, a little flame, and it still burns */
-function lamp(): THREE.Group { const g = new THREE.Group(), brass = new THREE.MeshStandardNodeMaterial({ color: 0x9a6a2c, roughness: 0.35, metalness: 0.9 }), l = new THREE.PointLight(0xffa04a, 5, 6, 1.7); for (const x of [-0.075, 0.075]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.02, 18).rotateZ(Math.PI / 2), brass); c.position.x = x; g.add(c); } const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.14, 16).rotateZ(Math.PI / 2), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(2.4, 1.1, 0.3) })); l.castShadow = false; g.add(glass, l); return g; }
 
 export const under: Beat = ({ game, fresh, tries }) => {
-  const w = works(game), { yard } = w, walk = new Walked(), her = new Stands(game, V(0, 0, BACK.from.z + 0.95), Math.PI), light = lamp(), LINES = ['crew', 'clock', 'goods', 'windows'], WHEN = [1.2, 3.6, 6.4, 8.8]; if (fresh || tries) game.put('under'); Object.assign(yard, { runs: false, pump: null, drum: null, shut: 0, falls: true });
-  let said = 0, line: (() => void) | null = null, slid = -1, rung = 0; her.looks = () => (said === 1 || said === 2 ? V(0, 1, -6) : game.hero.pos); game.scene.add(light); light.position.set(1.3, 0.06, 2.6); game.put({ at: V(0, 0, BACK.from.z), facing: 0 });
+  const w = works(game), { yard } = w, walk = new Walked(), her = new Stands(game, V(0, 0, BACK.from.z + 0.95), Math.PI), light = game.scene.getObjectByName(HAND)!, LINES = ['crew', 'clock', 'goods', 'windows'], WHEN = [1.2, 3.6, 6.4, 8.8]; if (fresh || tries) game.put('under'); Object.assign(yard, { runs: false, pump: null, drum: null, shut: 0, falls: true });
+  let said = 0, line: (() => void) | null = null, slid = -1, rung = 0; her.looks = () => (said === 1 || said === 2 ? V(0, 1, -6) : game.hero.pos); burns(light, true); light.rotation.x = 0; light.position.set(1.3, 0.06, 2.6); game.put({ at: V(0, 0, BACK.from.z), facing: 0 });
   const slides = (): void => { slid = 0; game.sound('slap', game.hero.pos); }, ready = (): boolean => slid < 0 && walk.asks(yard.gap);
   return {
     get hands() { return slid > 1.2 ? 'walk' as const : 'none' as const; }, get prompt() { return ready() ? { text: 'Slide', press: 'dodge' as const } : null; }, skip() { if (slid < 0) { yard.shut = Math.max(yard.shut, 0.75); slides(); } else slid = 99; },
@@ -75,6 +73,6 @@ export const under: Beat = ({ game, fresh, tries }) => {
       // (he can see her boots; one of them comes up beside the lamp)
       if (slid > 1.4) { yard.falls = yard.gap > 0.16 || slid > 5.2; const k = ease((slid - 2.6) / 2.2); if (from < 2.6 && slid >= 2.6) game.sound('table_tap', light.position); light.position.z = 1.3 - 3.2 * k; light.rotation.x = -k * 38; } return slid > 9 && yard.gap < 0.03 ? 'done' : 'on';
     },
-    stop() { line?.(); her.stop(); game.scene.remove(light); yard.falls = false; yard.shut = 0; },
+    stop() { line?.(); her.stop(); burns(light, false); yard.falls = false; yard.shut = 0; },
   };
 };
