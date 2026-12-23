@@ -19,6 +19,7 @@ import { KitPad } from '../../src/kit/pad';
 import { rooms, type Theatre } from '../../src/kit/rooms/seats';
 import { Ways } from '../../src/kit/ways';
 import { M } from '../../src/metrics';
+import { answer } from '../../src/mmo/hud/target';
 import { mission } from '../../src/one/m6';
 import { M6 } from '../../src/one/m6/beats';
 import { dress, LAMPS, worn } from '../../src/one/m6/dress';
@@ -121,6 +122,10 @@ describe('One More Cut', () => {
   it('begins on the terrace of the city, goes up the wall, and comes back to the terrace for supper', { timeout: 100_000 }, async () => {
     const at: string[] = [], r = await plays({}, { until: 'wall', secs: 120, each: (g, id) => { const s = `${id} ${g.id}`; if (!at.includes(s)) at.push(s); if (g.id === 'terrace') expect(g.hero.pos.y).toBeGreaterThan(191.9); } }); expect(r.run.beat.id).toBe('wall'); expect(r.lost).toEqual([]);
     expect(at).toEqual(['door terrace', 'race block', 'platform block', 'last-scene block', 'his-play terrace', 'supper terrace']); expect(r.times.door, 'a short walk to the door').toBeLessThan(8);
+  });
+  it('the sign over her long thrust says to hold the blade up, for no tap of parry stops it', { timeout: 100_000 }, async () => {
+    const said = new Set<string>(); await plays({ exchange: 'well' }, { at: 'exchange', until: 'free', secs: 60, each: ({ fight }) => { for (const { attack: a, foe } of fight.director.tells) if (a.id === 'cut' || a.id === 'long') said.add(`${a.id}: ${answer(fight, a, foe)?.[1]}`); } });
+    expect([...said].sort()).toEqual(['cut: Parry', 'long: Hold']);
   });
   it('the exchange takes its forty seconds, whatever he does', { timeout: 300_000 }, async () => {
     // (whoever never stops a blow is not let through, however long he cuts: he begins it again, on the same step)
