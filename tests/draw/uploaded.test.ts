@@ -12,3 +12,4 @@ test('the page gives up its copy once all of a shape is on the chip, and keeps w
   for (const a of all) expect(a.array.length).toBe(0); expect([g.attributes.position!.count, g.index!.count, g.index!.array instanceof Uint16Array]).toEqual([corners, numbers, true]);
 });
 test('before there is a renderer it waits', () => { const g = new THREE.BoxGeometry(), sent = new Uploaded({ _attributes: null }); sent.add(g); sent.tick(); expect(sent.left).toBe(1); });
+test('what is given back before anybody saw it does not wait here with its corners', () => { const g = new THREE.BoxGeometry(), other = new THREE.BoxGeometry(), sent = new Uploaded({ _attributes: new Map() }); sent.add(g, other); g.dispose(); expect(sent.left).toBe(1); expect(g.index!.array.length).toBeGreaterThan(0); });

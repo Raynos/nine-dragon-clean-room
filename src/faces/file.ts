@@ -1,10 +1,14 @@
 // Reads a head that tools/faces/pack.py made: 16-bit places, moves kept only where the skin moves, three pictures.
 // Millimetres in the file, metres on the page. Y is up, the face looks along +Z, the origin lies between the eyes.
+import { Few } from './few';
 import { atOnce, between } from '../core/breath';
 import * as THREE from 'three/webgpu';
 import { whole } from '../look/let-go';
 import { compressed } from '../look/pictures';
 import type { Look } from './person';
+
+/** a phone's screen shows no pores: it gets the pictures of half the size for the close head too */
+const PHONE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 
 type Run = [offset: number, count: number];
 type Places = [offset: number, count: number, reach: number];
@@ -62,7 +66,7 @@ export function readHead(name: string, sizes: string[]): Promise<Head> {
 }
 const read = new Map<string, Promise<Head>>();
 async function load(name: string, sizes: string[]): Promise<Head> {
-  const size = sizes.includes('close') ? '' : '-half';
+  const size = sizes.includes('close') && !PHONE ? '' : '-half';
   const get = async (f: string): Promise<Response> => { const r = await fetch(url(`${name}/${f}`)); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
   const info = get('head.json').then((r) => r.json() as Promise<HeadFile>);
   const [file, bins, color, detail, mask, teeth, locks] = await Promise.all([
@@ -178,10 +182,10 @@ function* shape(head: Head, name: string, turn: boolean, slim: boolean): Generat
       new Uint16Array(from, at[0], at[1]).forEach((q, i) => skin.set(v.subarray(i * 3, i * 3 + 3), q * 3));
       root.forEach((q, i) => d.set(skin.subarray(q * 3, q * 3 + 3), i * 3));
     } else if (m) { const at = new Uint16Array(data, m.at[0], m.at[1]), v = places(data, m.by); at.forEach((q, i) => d.set(v.subarray(i * 3, i * 3 + 3), q * 3)); }
-    by.push(new THREE.BufferAttribute(d, 3));
+    by.push(new Few(d));
     if (rest && same) {
       const moved = normals(place.map((v, i) => v + d[i]), index, same);
-      tilt.push(new THREE.BufferAttribute(moved.map((v, i) => v - rest[i]), 3));
+      tilt.push(new Few(moved.map((v, i) => v - rest[i])));
     }
     yield;
   }

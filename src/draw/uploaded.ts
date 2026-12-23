@@ -13,7 +13,9 @@ export function empties(g: THREE.BufferGeometry): void { for (const a of [g.inde
 export class Uploaded {
   private waits: THREE.BufferGeometry[] = [];
   constructor(private readonly renderer: unknown) {}
-  add(...all: THREE.BufferGeometry[]): void { this.waits.push(...all); }
+  add(...all: THREE.BufferGeometry[]): void { for (const g of all) { this.waits.push(g); g.addEventListener('dispose', this.gone); } }
+  /** (what nobody ever saw would wait here for good, with all its corners) */
+  private readonly gone = ({ target }: { target: THREE.BufferGeometry }): void => { target.removeEventListener('dispose', this.gone); this.waits = this.waits.filter((g) => g !== target); };
   /** gives up all that has been sent since; what nobody has seen yet waits on */
   tick(): void {
     const on = (this.renderer as Sent)._attributes; if (!on || !this.waits.length) return;

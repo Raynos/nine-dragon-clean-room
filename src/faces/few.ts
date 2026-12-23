@@ -1,0 +1,23 @@
+// One move of a face as a table for three: most points of a head stay where they are, and only the others are kept. three reads it corner by corner when it
+// packs a face's moves into a picture for the graphics chip, and once more if the shape was given back and is drawn again.
+import * as THREE from 'three/webgpu';
+
+export class Few extends THREE.BufferAttribute {
+  private readonly at: Uint16Array; private last = 0;
+  /** `all`: x, y, z of every point, most of them 0 */
+  constructor(all: Float32Array) {
+    const at: number[] = []; for (let i = 0; i < all.length; i += 3) if (all[i] || all[i + 1] || all[i + 2]) at.push(i / 3);
+    const by = new Float32Array(at.length * 3); at.forEach((p, k) => by.set(all.subarray(p * 3, p * 3 + 3), k * 3));
+    super(by, 3); this.at = Uint16Array.from(at); (this as { count: number }).count = all.length / 3;
+  }
+  private of(i: number, axis: number): number {
+    const { at } = this; let k = this.last;
+    if (at[k] !== i) { /* (whoever goes through them in order finds the next one at once) */ if (k && at[k - 1]! >= i) k = 0; while (k < at.length && at[k]! < i) k++; this.last = k; }
+    return at[k] === i ? this.array[k * 3 + axis]! : 0;
+  }
+  override getX(i: number): number { return this.of(i, 0); }
+  override getY(i: number): number { return this.of(i, 1); }
+  override getZ(i: number): number { return this.of(i, 2); }
+  /** nobody changes it, so a copy is the same one */
+  override clone(): this { return this; }
+}
