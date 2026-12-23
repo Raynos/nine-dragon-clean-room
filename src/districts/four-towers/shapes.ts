@@ -5,9 +5,9 @@ import { Shape } from '../../look/parts/shape';
 import { overWay } from '../../look/street/over-way';
 import { settledBy } from '../../zone/city/district';
 import type { Shapes } from '../../zone/city/shapes';
-import { GATES, POSTS, WALLS, court, courtFloor } from './court';
+import { GATES, POSTS, SILL, WALLS, court, courtFloor } from './court';
 import { lane, laneFloor } from './lane';
-import { A, B, BASIN, BENCHES, C, COLUMN, COLUMNS, COLUMNS_B, COURT, D, DICE, DOOR, HALL, HATCH, HEDGED, HOUSES, LANE, LIFT, LOBBY, OUT, RAFT, ROAD, ROCK, SHOP, TERRACE, TREE, TREES, Y, east, edge, moved, onTerrace } from './plan';
+import { A, B, BASIN, BENCHES, BRIDGE, C, COLUMN, COLUMNS, COLUMNS_B, COURT, D, DICE, DOOR, HALL, HATCH, HEDGED, HOUSES, LANE, LIFT, LOBBY, OUT, RAFT, ROAD, ROCK, SHOP, TERRACE, TREE, TREES, Y, east, edge, moved, onTerrace } from './plan';
 import { BAND, BAR, R, RIBBON, TABLES, mourned, party, round, seats } from './party';
 import states from './states.json';
 import { furniture, paving, railRuns, rails, treeAt, water } from './road';
@@ -55,10 +55,10 @@ export function solidsOf(): Flat[] {
     ...TREES.map((q) => span(treeAt(q) - TREE.half, Y, q - TREE.half, treeAt(q) + TREE.half, Y + .6, q + TREE.half)), ...TREES.map((q) => span(treeAt(q) - .08, Y + .6, q - .08, treeAt(q) + .08, Y + 2, q + .08)),
     ...BENCHES.map((q) => span(treeAt(q) - .34, Y, q - .95, treeAt(q) + .14, Y + .5, q + .95)), /* (higher than its rim, or he walks up and stands on the water) */ span(BASIN.x0, Y, BASIN.z0, BASIN.x1, Y + .95, BASIN.z1),
     // the lobby's glass, the columns, the garden wall with its hole and the open leaf
-    ...WALLS.map(([a, c, d, e], i) => span(a - (a === d ? .3 : 0), ROCK, c - (c === e ? .3 : 0), d + (a === d ? .3 : 0), Y + (!i ? .55 : i < 3 ? 2.3 : 1.5), e + (c === e ? .3 : 0))), ...POSTS.map(([a, c, h]) => span(a - .27, ROCK, c - .27, a + .27, Y + h, c + .27)), ...GATES.map(([a, c, d, e, h]) => span(a, ROCK, c, d, Y + h, e)),
+    ...WALLS.map(([a, c, d, e], i) => span(a - (a === d ? .3 : 0), ROCK, c - (c === e ? .3 : 0), d + (a === d ? .3 : 0), Y + (!i ? .55 : i < 3 ? 2.3 : 1.5), e + (c === e ? .3 : 0))), ...POSTS.map(([a, c, h]) => span(a - .27, ROCK, c - .27, a + .27, Y + h, c + .27)), ...GATES.map(([a, c, d, e, h]) => span(a, ROCK, c, d, Y + h, e)), span(SILL.x0, Y - .45, SILL.z0 - .2, SILL.x1, Y + .008, SILL.z1 + .2), ...[SILL.z0 - .12, SILL.z1 + .12].map((z) => span(SILL.x0 + .5, Y, z - .11, SILL.x1, Y + SILL.high, z + .11)),
     ...[0, 1, 2, 3].map((k): Flat => ({ x: COURT.pine[0], y: Y + .22, z: COURT.pine[1], hx: COURT.ring, hy: .23, hz: COURT.ring * Math.tan(Math.PI / 8), yaw: k * Math.PI / 4 })), span(COURT.pine[0] - .3, Y, COURT.pine[1] - .3, COURT.pine[0] + .3, Y + 3, COURT.pine[1] + .3),
     ...FOOT, ...[C, D].flatMap((t) => FOOT.map((q) => there(t, q))), ...HOUSES.map((h) => span(h.x0, ROCK, h.z0, h.x1, h.top, h.z1)), span(136.3, ROCK, -200.1, 136.6, ROCK + 3.5, -197.2), span(136.3, ROCK, -167.2, 136.6, ROCK + 3.5, -165.6),
-    span(LOBBY.x - .05, RAFT, -165.5, LOBBY.x + .15, RAFT + 9.4, -141.5), span(HEDGED.x - .3, Y, HEDGED.from, HEDGED.x + .3, Y + 1.7, HEDGED.to), ...COLUMNS_B.map((q) => span(COLUMN.x - COLUMN.half, RAFT, q - COLUMN.half, COLUMN.x + COLUMN.half, A.sill, q + COLUMN.half)),
+    span(LOBBY.x - .05, RAFT, -165.5, LOBBY.x + .15, RAFT + 9.4, -141.5), span(HEDGED.x - .3, Y, HEDGED.from, HEDGED.x + .3, Y + 1.7, BRIDGE.z0), span(HEDGED.x - .3, Y, BRIDGE.z1, HEDGED.x + .3, Y + 1.7, HEDGED.to), ...COLUMNS_B.map((q) => span(COLUMN.x - COLUMN.half, RAFT, q - COLUMN.half, COLUMN.x + COLUMN.half, A.sill, q + COLUMN.half)),
     span(x, ROCK, LANE.z0 - .3, x + .3, top, z - e), span(x, ROCK, z + e, x + .3, top, LANE.z1 + .3), span(x, ROCK + high, z - e, x + .3, top, z + e), span(x + .3, ROCK, z - e - .1, x + .3 + wide - .06, ROCK + high, z - e + .02),
     span(LANE.x0, ROCK, LANE.z1, LANE.x1, top, LANE.z1 + .16), span(LANE.x0, ROCK, LANE.z0 - .16, LANE.x1, top, LANE.z0), span(LANE.x1, ROCK, LANE.z0 - .2, LANE.x1 + .2, ROCK + 9, LANE.z1 + .2), span(LIFT.x, ROCK, LANE.z0 - .2, LANE.x1, ROCK + 9, LIFT.z - LIFT.half), span(LIFT.x, ROCK, LIFT.z + LIFT.half, LANE.x1, ROCK + 9, LANE.z1 + .2), span(LIFT.x, ROCK + LIFT.high, LIFT.z - LIFT.half, LANE.x1, ROCK + 9, LIFT.z + LIFT.half), span(HATCH.x - 1.35, ROCK + HATCH.from - .06, LANE.z0, HATCH.x + 1.35, ROCK + HATCH.from, LANE.z0 + .34),
     // what stands along the lane's walls
@@ -69,7 +69,7 @@ export function solidsOf(): Flat[] {
 export const UNSEEN: readonly Flat[] = [span(132.2, Y, COURT.z1 + .3, COURT.x1 + .3, Y + 9, COURT.z1 + .4), span(COURT.x1, Y, COURT.z0 - .5, COURT.x1 + .1, Y + 9, COURT.z1 + .4), span(130.4, Y, ROAD.from - .1, 139.6, Y + 9, ROAD.from)];
 /** Over every railing at the drop, and over the hedge: what holds him, and him alone, when he leaps at it at a run (`edge`, src/core/physics.ts). It lets him back in from outside.
  *  tools/zone/rails.mjs lays none on the road: there the city's slab goes on for a foot behind the railing, and it takes that for no drop */
-export const edges = (): Solid[] => [...railRuns().map((r) => ({ ...r, more: .1, inside: (z: number) => [edge(z) + 4, z] as const })), ...TERRACE_RUNS.map((r, i) => ({ ...r, more: [2, 6].includes(i) ? .3 : .1, inside: () => onTerrace([2, 6].includes(i) ? 7.4 : 4.6, 0) }))].map(({ at: [x, foot, z], turn, long, more, inside }): Solid => {
+export const edges = (): Solid[] => [...railRuns().map((r) => ({ ...r, more: .1, inside: (z: number) => [edge(z) + 4, z] as const })), ...TERRACE_RUNS.map((r, i) => ({ ...r, more: [2, 6].includes(i) ? .3 : .1, inside: () => onTerrace([2, 6].includes(i) ? 7.4 : 4.6, 0) })), /* (and both sides of the sill to the cliff's stair) */ ...[SILL.z0 - .12, SILL.z1 + .12].map((z) => ({ at: [COURT.x1, Y, z] as const, turn: 0, long: SILL.x1 - COURT.x1, more: 0, inside: () => [155.7, -105] as const }))].map(({ at: [x, foot, z], turn, long, more, inside }): Solid => {
   const t = turn * Math.PI / 180, mx = x + Math.cos(t) * long / 2, mz = z - Math.sin(t) * long / 2, [ix, iz] = inside(mz);
   return { ...stops({ x: mx, y: foot + 1.12 + 4, z: mz, hx: long / 2 + more, hy: 4, hz: .06, yaw: t }), /* (which side the drop is on) */ edge: Math.sin(t) * (ix - mx) + Math.cos(t) * (iz - mz) > 0 ? -1 : 1 };
 });

@@ -68,6 +68,8 @@ export const BASIN = { x0: 128.62, x1: 130.02, z0: -126.5, z1: -121.1, high: .52
 export const TREES = [-224.2, -207.6, -197.6, -171.4, -164.4, -149.4, -143.2, -136, -130.4, -117.2, -112.2] as const, TREE = { out: .98, half: .56 } as const;
 /** where the roof of the bridge below comes up beside the road the railing is a wall with a hedge on it */
 export const HEDGED = { x: 130.55, from: -161, to: -153.2 } as const;
+/** In it the way in over the high bridge from the White Wards (src/districts/east-bridge, whose steps end at x 129.5): the gap in the hedge (z), and the place both ends share */
+export const BRIDGE = { z0: -158.5, z1: -155.7, at: [129.38, -157.03], turn: -82.5 } as const;
 /** benches between them: z of the middle */
 export const BENCHES = [-214.6, -190.2, -178.4, -133.2, -114.7, -146.3] as const;
 /** a place on the road */

@@ -1,6 +1,6 @@
 // The Four Towers, for somebody of level 18: he comes by the travel stop, runs and leaps at every stretch of the railing over the gorge, at the gates and at the ballroom's
-// glass, and walks from the head of Station Road's stair over the terrace to the stop and back down. In the lane he eats, and beats the three at dice; on the road the guards.
-export const save = 'after-mission-6', as = { level: 18, coins: 600 }, opens = ['station-road-north'], brings = ['src/districts/four-towers/shapes.ts'];
+// glass, and walks from the head of Station Road's stair over the terrace to the stop and back down, and over the high bridge to the White Wards and back. In the lane he eats, and beats the three at dice; on the road the guards.
+export const save = 'after-mission-6', as = { level: 18, coins: 600 }, opens = ['east-bridge'], brings = ['src/districts/four-towers/shapes.ts', 'src/districts/east-bridge/plan.ts'];
 const Y = 330.1, ROCK = 330.03;
 /** a place on the terrace: along it from the stair to the road, and across it to the north (plan.ts, onTerrace) */
 const on = (a, b) => { const t = 8.28 * Math.PI / 180; return [121.63 + Math.cos(t) * a - Math.sin(t) * b, -103.31 - Math.sin(t) * a - Math.cos(t) * b]; };
@@ -12,16 +12,20 @@ async function run(w, at, facing, r = null) {
   await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft'); await w.wait(300); return { low, far, over, v: await w.is() };
 }
 const go = async (w, what, way) => { for (const [i, [x, z, near = .7]] of way.entries()) { await w.e.walk(x, z, near, 12, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .7 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x.toFixed(1)}, ${z.toFixed(1)}; is ${w.text(v)}`); } return w.check(what, true, w.text(await w.is())); };
+/** a place every `step` m along whatever holds him, each with the way out over it */
+const places = (all, step) => all.flatMap((e) => { const yaw = 2 * Math.atan2(e.rot.y, e.rot.w), n = Math.max(1, Math.round(e.hx * 2 / step)); return Array.from({ length: n }, (_, k) => { const q = ((k + .5) / n * 2 - 1) * e.hx; return { mx: e.x, mz: e.z, half: e.hx, x: e.x + Math.cos(yaw) * q, z: e.z - Math.sin(yaw) * q, foot: e.y - e.hy - 1.05, ox: Math.sin(yaw) * e.edge, oz: Math.cos(yaw) * e.edge }; }); });
+async function leaps(w, list) {
+  w.check('there are stretches to leap at', list.length > 20, `${list.length}`); let held = 0;
+  for (const r of list) { const { low, far, over } = await run(w, [r.x - r.ox * 1.9, r.foot, r.z - r.oz * 1.9], Math.atan2(r.ox, r.oz), r), ok = far > .5 && over < .6 && low > r.foot - 1.5; if (ok) held++; else w.check(`the railing at ${r.x.toFixed(1)}, ${r.z.toFixed(1)} holds him`, false, `he moved ${far.toFixed(1)} m, came ${over.toFixed(2)} m beyond it, and as low as ${low.toFixed(1)}`); }
+  w.check('all of them hold him', held === list.length, `${held} of ${list.length}`);
+}
 const area = (w) => w.p.evaluate(() => window.one.mmo?.area?.name ?? null);
 
 export default [
   ['arrive', 150, (w) => w.arrives('four-towers/stop')],
   // every 8 m of every railing over the drop; a leap in which he never moved proves nothing
   ['rails', 200, async (w) => {
-    const list = await w.p.evaluate(async (at) => { const { edges } = await import(at); return edges().flatMap((e) => { const yaw = 2 * Math.atan2(e.rot.y, e.rot.w), n = Math.max(1, Math.round(e.hx / 4)); return Array.from({ length: n }, (_, k) => { const q = ((k + .5) / n * 2 - 1) * e.hx; return { mx: e.x, mz: e.z, half: e.hx, x: e.x + Math.cos(yaw) * q, z: e.z - Math.sin(yaw) * q, foot: e.y - 5.12, ox: Math.sin(yaw) * e.edge, oz: Math.cos(yaw) * e.edge }; }); }); }, w.brings[brings[0]]);
-    w.check('there are stretches to leap at', list.length > 20, `${list.length}`); let held = 0;
-    for (const r of list) { const { low, far, over } = await run(w, [r.x - r.ox * 1.9, r.foot, r.z - r.oz * 1.9], Math.atan2(r.ox, r.oz), r), ok = far > .5 && over < .6 && low > r.foot - 1.5; if (ok) held++; else w.check(`the railing at ${r.x.toFixed(1)}, ${r.z.toFixed(1)} holds him`, false, `he moved ${far.toFixed(1)} m, came ${over.toFixed(2)} m beyond it, and as low as ${low.toFixed(1)}`); }
-    w.check('all of them hold him', held === list.length, `${held} of ${list.length}`);
+    await leaps(w, places(await w.p.evaluate(async (at) => (await import(at)).edges().map((e) => ({ ...e })), w.brings[brings[0]]), 8));
   }],
   // some of the places where he got over before there were edges, and the ends of what is dressed
   ['ends', 110, async (w) => {
@@ -33,6 +37,13 @@ export default [
     await go(w, 'from the stair\'s head over the terrace to the stop', [on(-.9, 1.34), on(2.2, 1), on(5, 0), on(9.7, 0), [133.4, -141.4, .8]]); w.check('the map says The Four Towers', await area(w) === 'The Four Towers', String(await area(w)));
     await go(w, 'back, and down to the first landing', [on(9.7, 0), on(5, 0), on(2.2, 1), on(-4.6, 1.4), [115, -109.85], [119.8, -110.56, .8]]); const v = await w.is(); w.check('he stands on the landing', v.y < 327.6 && v.y > 325.5, w.text(v)); w.check('the map says Station Road', /^Station Road/.test(await area(w)), String(await area(w)));
   }],
+  // through the gap in the hedge, up the steps and along the middle to the clinic's door, and home again
+  ['bridge', 170, async (w) => {
+    const way = await w.p.evaluate(async (at) => { const { on: along } = await import(at); return [101.6, 99, 96.5, 80, 61.7, 40, 20, 3.5, -1.5].map((q) => { const [x, , z] = along(q, 0); return [x, z]; }); }, w.brings[brings[1]]), road = [[133.4, -141.4, .8], [131.6, -150], [131.4, -157.3]]; await w.put([133.4, Y, -141.4], w.NORTH, 2500);
+    await go(w, 'from the stop through the gap in the hedge and over the high bridge to the clinic\'s door', [...road, ...way]); w.check('the map says White Wards', /White Wards/.test(await area(w)), String(await area(w)));
+    await go(w, 'and back to the stop', [...road, ...way].reverse()); w.check('the map says The Four Towers again', await area(w) === 'The Four Towers', String(await area(w)));
+  }],
+  ['bridge-rails', 190, async (w) => { await leaps(w, places(await w.p.evaluate(async (at) => (await import(at)).solids().filter((e) => e.edge).map((e) => ({ ...e })), w.brings[brings[1]]), 12)); }],
   ['food', 30, (w) => w.counter([143.4, ROCK, -140.03], w.NORTH, 'kitchen\'s hatch')],
   // she sells what the towers throw away: he buys the first thing on the counter
   ['shop', 45, async (w) => {

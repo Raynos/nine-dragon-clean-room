@@ -12,7 +12,7 @@
 //   Next to    Kite Roofs over the cliff, Cloud Gardens beyond the red bridge.
 import type { Card } from '../../zone/city/district';
 import states from './states.json';
-import { A, B, COURT, DOOR, EDGE, HALL, HATCH, LANE, OUT, RAFT, ROAD, ROCK, SHOP, Y, spot } from './plan';
+import { A, B, BRIDGE, COURT, DOOR, EDGE, HALL, HATCH, LANE, OUT, RAFT, ROAD, ROCK, SHOP, Y, spot } from './plan';
 
 /** Tower Road and its forecourt from above, with the terrace in the west where the stair from Station Road comes up: their boxes lie over one another there. Corner by
  *  corner, down the railing from the north, round the terrace, and back along the towers */
@@ -25,16 +25,16 @@ export const card: Card = {
   box: { min: { x: 126, y: Y - 4, z: -238.6 }, max: { x: 168.4, y: B.top, z: COURT.z1 + 1 } },
   floor: FLOOR,
   walk: [{ min: { x: 120, y: ROCK - .6, z: -108 }, max: { x: 131, y: ROCK + 6, z: -100.4 } }, { min: { x: Math.min(...EDGE.map(([x]) => x)) - .1, y: Y - .6, z: ROAD.from }, max: { x: /* (the fourth tower is turned: its door lies further back) */ 141.2, y: Y + 6, z: ROAD.to } }, { min: { x: 134, y: Y - .6, z: COURT.z0 }, max: { x: COURT.x1, y: Y + 6, z: COURT.z1 } }, { min: { x: 135, y: ROCK - .5, z: LANE.z0 }, max: { x: LANE.x1, y: ROCK + 6, z: LANE.z1 } }, HALL],
-  // the terrace where the stair from Station Road comes up, and the ballroom's one door, onto the red bridge. The road's south end and the gap to the public lifts have
+  // the terrace where the stair from Station Road comes up, the gap in the hedge where the high bridge does, and the ballroom's one door, onto the red bridge. The road's south end and the gap to the public lifts have
   // gates of their own (court.ts): Goodnight Bridge lies behind the one, Kite Roofs up the other
-  ways: [{ at: { x: 120.5, y: ROCK, z: -104.5 }, facing: -Math.PI / 2, wide: 2.6, high: 2.7, over: 3, to: 'station-road-north' }, { at: { x: OUT.x, y: A.ball + .03, z: (OUT.z0 + OUT.z1) / 2 }, facing: Math.PI / 2, wide: OUT.z1 - OUT.z0, high: OUT.high, over: 4, to: 'cloud-gardens' }],
+  ways: [{ at: { x: 120.5, y: ROCK, z: -104.5 }, facing: -Math.PI / 2, wide: 2.6, high: 2.7, over: 3, to: 'station-road-north' }, { at: { x: BRIDGE.at[0], y: Y - .01, z: BRIDGE.at[1] }, facing: BRIDGE.turn * Math.PI / 180, wide: 2.8, high: 3, over: 6, to: 'east-bridge' }, { at: { x: OUT.x, y: A.ball + .03, z: (OUT.z0 + OUT.z1) / 2 }, facing: Math.PI / 2, wide: OUT.z1 - OUT.z0, high: OUT.high, over: 4, to: 'cloud-gardens' }],
   open: true, stops: { stop: 'The Four Towers' },
   // from then on a chair by the ballroom's glass has a black ribbon on it (shapes.ts)
   after: { mission: states.ribbon, card: {} },
   // The towers with all the city hangs on them, the road before them, and the lane behind the wall. Of the fourth only the foot and the top: a stair climbs its side to the cliff
   // huts and crates that the plain city puts where the forecourt is empty
   unpainted: [{ min: { x: 133.5, y: Y - .6, z: -110.4 }, max: { x: 156, y: Y + 9, z: -94.6 } }],
-  covers: [{ min: { x: 126.4, y: Y - 1.15, z: -110 }, max: { x: 140, y: Y + 9.95, z: -95 } }, { min: { x: 126.4, y: Y - 1.15, z: -168.2 }, max: { x: 165.5, y: Y + 9.95, z: -107.9 } }, { min: { x: 132.8, y: Y + 9.8, z: -140.9 }, max: { x: 165.5, y: A.top + .2, z: -107 } }, { min: { x: 135.6, y: Y + 9.8, z: -166.4 }, max: { x: 168.4, y: B.top, z: -140.2 } },
+  covers: [{ min: { x: 126.4, y: Y - 1.15, z: -110 }, max: { x: 140, y: Y + 9.95, z: -95 } }, /* (not what stands east of x 154.5 and south of the first tower: the stair up the cliff to the Kite Roofs, down to its corbels and railings) */ { min: { x: 126.4, y: Y - 1.15, z: -168.2 }, max: { x: 165.5, y: Y + 9.95, z: -110.1 } }, { min: { x: 126.4, y: Y - 1.15, z: -113 }, max: { x: 154.5, y: Y + 9.95, z: -107.9 } }, { min: { x: 132.8, y: Y + 9.8, z: -140.9 }, max: { x: 165.5, y: A.neck + .6, z: -110.27 } }, { min: { x: 132.8, y: Y + 9.8, z: -113.5 }, max: { x: 154.5, y: A.top + .2, z: -107 } }, { min: { x: 132.8, y: 398, z: -140.9 }, max: { x: 165.5, y: A.top + .2, z: -107 } }, { min: { x: 135.6, y: Y + 9.8, z: -166.4 }, max: { x: 168.4, y: B.top, z: -140.2 } },
     { min: { x: 126.4, y: Y - 1.15, z: -238.6 }, max: { x: 138.6, y: Y + 9.95, z: -166.2 } }, { min: { x: 135.2, y: Y - 1.15, z: -200 }, max: { x: 163.6, y: 458.8, z: -166.3 } }, { min: { x: 135.2, y: Y - 1.15, z: -210.8 }, max: { x: 162, y: 390, z: -198 } },
     { min: { x: 135.2, y: Y - 1.15, z: -238.6 }, max: { x: 165.9, y: Y + 9.95, z: -207 } }, { min: { x: 135.2, y: 404.9, z: -238.6 }, max: { x: 165.9, y: 455, z: -206 } }],
   spots: { start: spot(131.8, -112, 180), house: spot(134, A.z, 90), basin: spot(130.7, A.z, -90), door: spot(DOOR.x - 1, DOOR.z, 90), lane: spot(LANE.x0 + 1.6, -139.2, 90, ROCK), /** he eats here, and the cook behind it (src/zone/open/food.ts) */ noodles: spot(HATCH.x, LANE.z0 + .95, 180, ROCK), 'noodles-keeper': spot(HATCH.x, LANE.z0 - .75, 0, RAFT), /** and before the counter of what the towers throw away */ trader: spot(SHOP.x, SHOP.z0 - .85, 0, ROCK), 'trader-keeper': spot(SHOP.x, LANE.z1 - .34, 180, ROCK), /** where one comes up to them by the travel stop */ stop: spot(133.4, -141.4, -90), 'lane-end': spot(LANE.x1 - 1.4, -139.2, -90, ROCK), north: spot(132.4, -165, 0) },

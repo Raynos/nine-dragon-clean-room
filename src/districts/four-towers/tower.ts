@@ -113,7 +113,7 @@ export function gardenTower(s: Shape, g: Green): void {
     const m = { x, z: B.z }, floors = Math.round((y1 - y0) / 4.7);
     for (const side of [0, 1, 2, 3] as const) face(s, side, side % 2 ? wide : deep, y0, () => { const w = side % 2 ? deep : wide; windows(s, w, floors, (y1 - y0) / floors, Math.round(w / 1.7), side + 20 + n * 5); s.box([-w - .3, -.3, -.3], [w + .3, .3, .3], BRONZE, { bevel: .03 }); s.box([-w - .35, y1 - y0 - .3, -.4], [w + .35, y1 - y0 + .6, .35], WALL, { bevel: .04 }); }, m);
     s.quad([x - deep, y1 + .05, B.z + wide], [x + deep, y1 + .05, B.z + wide], [x + deep, y1 + .05, B.z - wide], [x - deep, y1 + .05, B.z - wide], PALE);
-    if (n < 2) hedge(g, s, 40 + n, [x - deep + .7, B.z - wide + .6], [x - deep + .7, B.z + wide - .6], y1 + .4, .4, 1);
+    if (n < 2) hedge(g, s, 40 + n, [x - deep + .7, B.z - wide + .6], [x - deep + .7, B.z + wide - .6], y1 + .4, .2, .62); /* (40 m over the road: a hedge as thick as those below would cost ten thousand triangles that nobody sees) */
   }
   for (const side of [0, 1, 2, 3] as const) face(s, side, side % 2 ? 7 : 8.4, 416, () => { const w = side % 2 ? 8.4 : 7; s.quad([-w, 0, 0], [w, 0, 0], [w, 5.6, 0], [-w, 5.6, 0], { ...ALABASTER, glow: .025 }); }, { x: 153.2, z: B.z });
 }
@@ -124,7 +124,7 @@ function southSide(s: Shape): void {
   for (let i = 0; i < 9; i++) { const a = A.x - 9 + i * 22 / 9, b = a + 22 / 9; s.quad([a, RAFT + .013, A.z + A.half], [b, RAFT + .013, A.z + A.half], [b, RAFT + .013, A.z + out], [a, RAFT + .013, A.z + out], i % 2 ? PALE : { ...PALE, tint: [1.18, 1.12, 1.02] }, { u0: a, v0: 0 }); }
   face(s, 1, out, RAFT, () => {
     const n = 18, w = wide * 2 / n;
-    for (let i = 0; i < n; i++) { const x = -wide + i * w, bright = i % 6 === 1 || i % 6 === 4; s.box([x + .05, .5, 0], [x + w - .05, 8.7, bright ? .04 : .08], bright ? { ...ALABASTER, glow: .06 } : { ...JADE, tint: [.12, .26, .2] }, { skip: 'zy' }); s.box([x - .02, .5, 0], [x + .02, 8.7, .12], BRONZE, { skip: 'zyY' }); }
+    for (let i = 0; i < n; i++) { const x = -wide + i * w, bright = i % 6 === 1 || i % 6 === 4; s.box([x + .05, .5, 0], [x + w - .05, 8.7, bright ? .04 : .08], bright ? { ...ALABASTER, glow: .034 } : { ...JADE, tint: [.12, .26, .2] }, { skip: 'zy' }); s.box([x - .02, .5, 0], [x + .02, 8.7, .12], BRONZE, { skip: 'zyY' }); }
     for (const y of [.5, 3.05, 6.1, 8.7]) s.box([-wide, y - .04, 0], [wide, y + .04, .14], GOLD, { skip: 'zxX' });
   });
   for (const x of [-7.8, 0]) { s.box([A.x + x - 1.1, RAFT, A.z + 11.6], [A.x + x + 1.1, RAFT + .16, A.z + 11.9], BRONZE, { skip: 'y', bevel: .01 }); s.box([A.x + x - 1.05, RAFT + .161, A.z + 11.64], [A.x + x + 1.05, RAFT + .165, A.z + 11.86], { ...COVE, glow: .5 }, { skip: 'yxXzZ' }); s.lamp({ at: [A.x + x, RAFT + .9, A.z + 11.9], colour: WARM, power: 70, reach: 11, kind: 'lamp' }); }
