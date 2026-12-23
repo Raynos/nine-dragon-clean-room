@@ -16,9 +16,6 @@ export const THIEF = { pace: 8.4, tires: 7, tired: 7.2, slips: 10.5, dart: 1.4, 
   /** s for his head and for a place where he can come unseen; m: this near he is caught; he comes out so far away, best at `best`; and has got away at `lost` */ waits: 40, reach: 2.4, far: 11, most: 34, best: 16, lost: 55, floor: 2.5, /** no gang so near to his ways */ gang: 7, /** less way than this is none (m) */ least: 30,
   /** where walls or stalls stand so near on both sides (m) he is hardly seen */ tight: 1.3, /** s that he is drawn under the floor first */ warm: 1.5, /** points looked at in a tick */ looks: 30, /** s between two thoughts */ thinks: 0.5 } as const;
 
-/** a street that has a thief of its own already, and whether that place is in it */
-export const inStreet = ({ from: w = { x: 0, z: 0, yaw: 0 }, ends: [a, b], half }: Pick<TroubleAt, 'from' | 'ends' | 'half'>, p: Vec): boolean => { const s = Math.sin(w.yaw), c = Math.cos(w.yaw), x = p.x - w.x, z = p.z - w.z, on = x * s + z * c; return Math.abs(x * c - z * s) < half + 14 && on > a - 14 && on < b + 14; };
-
 /** Where he comes out: nobody sees him yet, but he would be in the picture a few steps on. -1: nowhere here */
 export function comesOut(net: Net, hero: Vec, seen: (p: Vec) => boolean): number {
   const fits = net.at.map((p, n) => ({ n, d: between(p, hero), y: Math.abs(p.y - hero.y) })).filter(({ n, d, y }) => d > THIEF.far && d < THIEF.most && y < THIEF.floor && !seen(net.at[n]!))

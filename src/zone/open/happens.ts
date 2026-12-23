@@ -6,7 +6,8 @@ import { power, stands, weather, where } from '../city/now';
 import type { Part, Zone } from '../open';
 import { street, type Called } from '../people';
 import { Quarrel } from '../quarrel';
-import { inStreet, Thief } from '../thief';
+import { Thief } from '../thief';
+import { inStreet } from './trouble';
 
 interface Happening { id: string; /** is this the place and the time for it? */ can(o: Zone, at: Vec): boolean; /** it is on: once a tick, until it says that it is over, or that it could not come ('none'); `end`: he leaves the city meanwhile */ begin(o: Zone): ((dt: number) => boolean | 'none') & { end?(): void } }
 /** s: before the first one, and between the end of one and the next */

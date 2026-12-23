@@ -13,9 +13,13 @@ import { street } from '../people';
 /** Where a street has room for it (Ground.trouble). The street runs along z, and x 0 is its middle; `from`: or it begins there and runs that way, and `z` is
  *  how many metres along it */
 export interface TroubleAt { from?: { x: number; z: number; yaw: number }; /** z of the places where two can fall upon one */ spots: readonly number[]; /** between these a thief runs up and down */ ends: readonly [number, number]; floor(z: number): number; /** how far from the middle the walls are */ half: number; man: GangRole; thief: GangRole }
+/** m: the city lies in storeys, and whoever is so far over or under a street is in another one */
+export const STOREY = 12;
+/** is that place in the street, or nearly? */
+export const inStreet = ({ from: w = { x: 0, z: 0, yaw: 0 }, ends: [a, b], half, floor }: Pick<TroubleAt, 'from' | 'ends' | 'half' | 'floor'>, p: Vec): boolean => { const s = Math.sin(w.yaw), c = Math.cos(w.yaw), x = p.x - w.x, z = p.z - w.z, on = x * s + z * c; return Math.abs(x * c - z * s) < half + 14 && on > a - 14 && on < b + 14 && Math.abs(p.y - floor(Math.max(a, Math.min(b, on)))) < STOREY; };
 /** s of quiet before the first, and between two; how long a thief is about; how fast he runs (the hero runs 6.3 m/s) */
 export const TROUBLE = { first: 15, pause: 40, thief: 45, pace: 5.1, far: 9, /** so long before he may come his head is ordered, and so much longer nobody waits for it */ heads: 6, waits: 8 } as const;
-export const /** m round it without anybody who fights: two are enough for one who has just come. (The camps' own men stand six and more from every spot) */ ROOM = 5.5, /** m: so far off somebody may come before his eyes, and further than that from the street nothing begins */ DISTANT = 48, BESIDE = 14;
+export const /** m round it without anybody who fights: two are enough for one who has just come. (The camps' own men stand six and more from every spot) */ ROOM = 5.5, /** m: so far off somebody may come before his eyes, and further than that from the street nothing begins (inStreet) */ DISTANT = 48, /** m from whoever needs him: there he has left him to himself */ LEFT = 90;
 /** somebody from the street, for places that have nobody of their own for it: plain clothes, grey hair from 45 on */
 export const passer = (seed: number, coat: RGB, age: number): GangRole => ({ seed, params: { height: 1.7, build: age > 40 ? 0.2 : -0.3, muscle: 0.2, sex: 0, age, skin: 0.42 }, outfit: { coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem: 0.72, flare: 0.08, sleeve: 1.8, sash: null, belt: null }, trousers: [0.04, 0.045, 0.06], boots: { col: [0.04, 0.03, 0.025], top: 1.2, sole: 0.016 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: age > 44 ? [0.2, 0.2, 0.21] : [0.014, 0.012, 0.012], style: 'short' }, held: null } });
 type Now = { what: 'two'; den: string; spot: Vec } | { what: 'thief'; left: number; to: number } | { what: 'over'; left: number; who: Standing };
@@ -40,9 +44,11 @@ export class Trouble {
   /** a place on the street: so far right of its middle, so far along it. And the other way round */
   private at(x: number, z: number): Vec { const { way: w } = this, s = Math.sin(w.yaw), c = Math.cos(w.yaw); return { x: w.x + x * c + z * s, y: this.t.floor(z), z: w.z - x * s + z * c }; }
   private on({ x, z }: { x: number; z: number }): { x: number; z: number } { const { way: w } = this, s = Math.sin(w.yaw), c = Math.cos(w.yaw), a = x - w.x, b = z - w.z; return { x: a * c - b * s, z: a * s + b * c }; }
-  private unseen(p: Vec): boolean { const h = this.o.game.hero.pos, d = Math.hypot(p.x - h.x, p.z - h.z); return d > TROUBLE.far && (d > DISTANT || !this.o.fight.seesAt(p)); }
+  private unseen(p: Vec): boolean { const h = this.o.game.hero.pos, d = Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z); return d > TROUBLE.far && (d > DISTANT || !this.o.fight.seesAt(p)); }
   /** he is in that street, or nearly */
-  private get here(): boolean { const h = this.on(this.o.game.hero.pos), [a, b] = this.t.ends; return Math.abs(h.x) < this.t.half + BESIDE && h.z > a - BESIDE && h.z < b + BESIDE; }
+  private get here(): boolean { return inStreet(this.t, this.o.game.hero.pos); }
+  /** he has gone, and helps nobody any more: or it would stand in his list wherever he is, and nothing else would happen in the city */
+  private gone(at: Vec): boolean { const h = this.o.game.hero.pos; return this.o.calm && Math.hypot(h.x - at.x, h.y - at.y, h.z - at.z) > LEFT; }
   private free(p: Vec): boolean { return this.unseen(p) && !this.o.fight.foes.some((f) => f.alive && Math.hypot(f.pos.x - p.x, f.pos.y - p.y, f.pos.z - p.z) < ROOM); }
   private shows(s: Standing, p: Vec, facing: number): void { s.hide(false); s.put(p.x, p.z, facing + this.way.yaw); s.pos.y = p.y; }
   private tells(name: string, text: string, where: Vec): void { const { o } = this; o.marks([{ id: 'trouble', kind: 'goal', at: where, name, rim: true }]); o.tasks([{ id: 'trouble', kind: 'event', name, lines: [{ text }], at: where }]); o.mmo.note({ type: 'say', text: name }); }
@@ -75,7 +81,7 @@ export class Trouble {
   tick(dt: number): void {
     const { o, now } = this; for (const s of Object.values(this.made)) { s.tick(dt); s.pos.y += (this.t.floor(this.on(s.pos).z) - s.pos.y) * Math.min(1, dt * 14); }
     if (!now) { if (o.calm) { this.wait -= dt; const ready = (this.wait < TROUBLE.heads && this.here && this.ready(dt)); if (this.wait <= 0 && ready) { if (street.event === null && this.begins()) { this.due = 0; street.event = 'trouble'; } else { this.wait = 1; if (this.here && street.event === null) this.due++; } } } return; }
-    if (now.what === 'two') { const { fight } = o; if (fight.dens.cleared(now.den)) this.ends(true); return; }
+    if (now.what === 'two') { const { fight } = o; if (fight.dens.cleared(now.den)) this.ends(true); else if (this.gone(now.spot)) this.ends(false); return; }
     if (now.what === 'thief') {
       if (!this.thief.walking) { now.to = now.to === this.t.ends[0] ? this.t.ends[1] : this.t.ends[0]; this.sends(this.thief, 0.4, now.to, TROUBLE.pace); }
       if ((now.left -= dt) <= 0) this.ends(false); return;

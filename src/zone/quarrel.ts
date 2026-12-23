@@ -5,6 +5,7 @@ import type { Vec } from '../core/hook';
 import type { Pose } from '../crowd/poses';
 import type { Zone } from './open';
 import { footing } from './open/people';
+import { STOREY } from './open/trouble';
 import { street, type Called, type Folk } from './people';
 
 /** s: looked for so long, then none comes; so long it lasts, and one of them speaks; m between the two; how far from him, and best; how far apart they may be when it begins; no gang so near; the ring's radii */
@@ -75,7 +76,7 @@ export class Quarrel {
   tick(dt: number): boolean | 'none' {
     if (this.over) return this.site ? false : 'none'; const { o } = this;
     if (!this.site) { if (!o.calm || !this.seeks()) { this.site = null; if ((this.wait -= dt) <= 0) { this.end(); return 'none'; } } return true; }
-    const s = this.site, far = flat(o.game.hero.pos, s.at); if (!o.calm || far > QUARREL.lost) { this.end(); return false; }
+    const s = this.site, far = flat(o.game.hero.pos, s.at); if (!o.calm || far > QUARREL.lost || Math.abs(o.game.hero.pos.y - s.at.y) > STOREY) { this.end(); return false; }
     if (this.after >= 0) {
       this.after += dt; this.hum(0); if (this.after < QUARREL.claps) return true;
       // (the two first, then the others, one after another)

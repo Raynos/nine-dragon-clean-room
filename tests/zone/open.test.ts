@@ -8,7 +8,7 @@ import { Haul } from '../../src/zone/haul';
 import { Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
 import camps from '../../src/zone/open/camps';
 import missions from '../../src/zone/open/missions';
-import { ROOM, Trouble, TROUBLE } from '../../src/zone/open/trouble';
+import { inStreet, ROOM, Trouble, TROUBLE } from '../../src/zone/open/trouble';
 import { trouble as lane } from '../../src/districts/dragon-gate/trouble';
 import { BRIDGE } from '../../src/zone/city/bridge';
 import { street } from '../../src/zone/people';
@@ -42,8 +42,14 @@ describe('the open zone', () => {
     o.offers([begin, step]); expect(word()).toBe('Step'); o.offers([step, begin]); expect(word()).toBe('Step'); o.offers([begin]); expect(word()).toBe('Begin');
     o.middle({ ...p, x: p.x + 5 }); expect(word()).toBeUndefined(); o.middle({ ...p, x: p.x + 7 }); expect(word()).toBe('Begin'); o.middle(null); expect(word()).toBe('Begin');
   });
+  it('has nobody in trouble for whoever is far under that street or over it, and nobody waits for one who has gone', async () => {
+    for (const [y, is] of [[250, true], [244, true], [65, false], [450, false]] as const) expect(inStreet(BRIDGE, { x: -100, y, z: 142 }), `${y}`).toBe(is);
+    let t!: Trouble; const { open, mmo, r } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, BRIDGE)) }], { level: 2 }); Object.defineProperty(r.fight, 'fighting', { value: false }); r.fight.seesAt = () => false; const run = (s: number, till: () => boolean): void => { for (let i = 0; i < s * 60 && !till(); i++) open.tick(1 / 60); };
+    Object.assign(r.hero.pos, { x: -112, y: 65, z: 142 }); run(90, () => !!t.now); expect(t.now, 'in the street under it').toBeNull();
+    r.hero.pos.y = 250; run(60, () => !!t.now); expect(t.now?.what).toBe('two'); expect(mmo.marks).toHaveLength(1); r.hero.pos.y = 65; run(5, () => t.now?.what === 'over'); expect(t.now?.what, 'he went down').toBe('over'); expect(mmo.marks).toHaveLength(0);
+  });
   it('has somebody in trouble in a quiet minute: two who fall upon one, then a thief, and each pays once', async () => {
-    let t!: Trouble; const { open, mmo, r, visit } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, GROUND.trouble!)) }], { level: 2 }), xp = () => visit.earner.person.xp; r.fight.seesAt = () => false; const all = (): object => (t as unknown as { made: object }).made, run = (s: number, till: () => boolean): void => { for (let i = 0; i < s * 60 && !till(); i++) open.tick(1 / 60); };
+    let t!: Trouble; const { open, mmo, r, visit } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, GROUND.trouble!)) }], { level: 2 }), xp = () => visit.earner.person.xp; r.fight.seesAt = () => false; r.hero.pos.y = 0; const all = (): object => (t as unknown as { made: object }).made, run = (s: number, till: () => boolean): void => { for (let i = 0; i < s * 60 && !till(); i++) open.tick(1 / 60); };
     run(TROUBLE.first - 1, () => !!t.now); expect(t.now).toBe(null); expect(all(), 'nobody is made before he is needed').toEqual({}); await heads(); run(3, () => !!t.now); expect(t.now!.what).toBe('two'); expect(mmo.tasks[0].name).toBe('Two against one'); let was = xp(); r.fight.dens.cleared = () => true; open.tick(1 / 60); expect(xp()).toBeGreaterThan(was); expect(mmo.marks).toEqual([]);
     run(TROUBLE.pause + 30, () => t.now?.what === 'thief'); Object.assign(r.hero.pos, { y: groundAt(24), z: 24 }); run(5, () => t.now?.what === 'thief'); expect(t.now?.what).toBe('thief'); was = xp(); run(12, () => !!open.playing.use!()); const u = open.playing.use!()!; expect(u.word).toBe('Stop him'); u.press(); expect(xp()).toBeGreaterThan(was); expect(open.playing.use!()).toBe(null);
   });
