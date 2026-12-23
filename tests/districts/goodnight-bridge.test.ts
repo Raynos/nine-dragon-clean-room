@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 import { card } from '../../src/districts/goodnight-bridge/card';
 import { FURNITURE, SIZE, furniture, struck, under } from '../../src/districts/goodnight-bridge/furniture';
 import { HANDS } from '../../src/districts/goodnight-bridge/hands';
+import { hooks } from '../../src/districts/goodnight-bridge/hooks';
 import { people } from '../../src/districts/goodnight-bridge/people';
 import { PLAN } from '../../src/districts/goodnight-bridge/plan';
 import { byHand, softsOf, solidsOf } from '../../src/districts/goodnight-bridge/shapes';
@@ -55,6 +56,10 @@ test('half of the furniture is balsa and half oak, one of either looks like the 
 test('a blow meets what stands before him and nothing behind him, and he knows what he stands on', () => {
   const g1 = FURNITURE.find((f) => f.id === 'g1')!, before = { x: g1.x - 1.2, y: DECK, z: MID + g1.q }; expect(struck(before, 1, 0).map((f) => f.id)).toContain('g1'); expect(struck(before, -1, 0)).toEqual([]);
   expect(under({ x: g1.x, y: DECK + SIZE.crate[1], z: MID + g1.q })?.id).toBe('g1'); expect(under({ x: g1.x, y: DECK, z: MID + g1.q })).toBeNull(); expect(furniture().movers).toHaveLength(FURNITURE.length);
+});
+test('the iron at the gap lands on the low roof, where the viewpoint is', () => {
+  const [h] = hooks, a = h!.turn * Math.PI / 180, x = h!.at[0] + Math.sin(a) * h!.in!, z = h!.at[2] + Math.cos(a) * h!.in!, home = HOMES[0]!, [view] = zone.finds!.views; expect(h!.floor).toBe(home.top);
+  for (const [X, Z] of [[x, z], [view!.on!.at.x, view!.on!.at.z]] as const) { expect(X > home.x0 + .5 && X < home.x1 - .5, 'over the roof').toBe(true); expect((Z - MID) * home.side > home.from + .5 && (Z - MID) * home.side < home.to - .5).toBe(true); expect(clear(X, home.top + .05, Z)).toBeGreaterThan(.4); }
 });
 test('what is hidden lies where he can stand, and there is room at the tea', () => {
   for (const { id, on } of zone.finds!.hidden) expect(clear(on!.at.x, on!.at.y, on!.at.z), id).toBeGreaterThan(.35);

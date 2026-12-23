@@ -7,7 +7,7 @@ import { OWN } from '../../foes/kinds';
 import type { Ground } from '../../zone/grounds';
 import { card } from './card';
 import { people } from './people';
-import { DECK, MID, NET, spot } from './where';
+import { DECK, HOMES, MID, NET, spot } from './where';
 
 const BLADES = 'goodnight-bridge.blades', RAD = Math.PI / 180, X = 23, HX = 6.6, HQ = 3.4, IN_NET = .05 - NET.down;
 const at = (x: number, q: number, up = .05): { x: number; y: number; z: number } => { const [a, y, z] = spot(x, q, up); return { x: a, y, z }; };
@@ -22,7 +22,7 @@ export const zone: Ground = {
   ] }],
   jobs: [{ id: 'goodnight-bridge.props', name: 'Out of the prop store', text: 'Beat the hired blades under the studio', of: 4, counts: from, at: at(X, 0) }],
   spots: { ...card.spots, tea: { at: at(-9.6, 4.05), facing: 0 }, 'tea-keeper': { at: at(-9.6, 6), facing: 180 * RAD } },
-  finds: { views: [], hidden: [
+  finds: { views: [{ id: 'low-roof', name: 'Over the gap', on: { at: at(-52.6, 8.3, HOMES[0]!.top - DECK + .05), facing: 0 }, from: -65 * RAD, to: 60 * RAD, shows: 75, down: .38 }], hidden: [
     { id: 'net-south', look: 'satchel', on: { at: at(4.5, 11.4, IN_NET), facing: 90 * RAD }, holds: { pockets: 14 } },
     { id: 'net-north', look: 'bundle', paint: 'red', on: { at: at(-24, -11.4, IN_NET), facing: 90 * RAD }, holds: { pockets: 12 } },
     { id: 'north-walk', look: 'cane-case', on: { at: at(20, -9.1), facing: 90 * RAD }, holds: { pockets: 16 } },

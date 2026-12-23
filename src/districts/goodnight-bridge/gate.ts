@@ -35,9 +35,12 @@ export function gateHouse(b: Block): void {
 }
 /** what one sees of the homes beside the gap from the gap itself and from the edge, and the cords across it */
 export function homesAround(b: Block): void {
+  const s0 = b.walls;
   HOMES.forEach((h, i) => { const z = (q: number): number => MID + h.side * q, near = z(h.from + .05), far = z(h.to), lo = Math.min(near, far), hi = Math.max(near, far);
     facade(b, { left: [h.x1 + .02, hi], right: [h.x1 + .02, lo], from: DECK + .1, top: h.top, seed: 341 + i, reach: .5 });
     if (h.side > 0) facade(b, { left: [h.x0, far], right: [h.x1, far], from: DECK + .1, top: h.top, seed: 351, reach: .3, bare: true }); else facade(b, { left: [h.x1, far], right: [h.x0, far], from: DECK + .1, top: h.top, seed: 353, reach: .3, bare: true }); });
+  // their roofs, which one can stand on
+  for (const h of HOMES) { const a = MID + h.side * h.from, b = MID + h.side * h.to; s0.box([h.x0, h.top - .14, Math.min(a, b)], [h.x1, h.top + .015, Math.max(a, b)], STONE, { bevel: .02, skip: 'y' }); }
   // the whole end wall of the low home is a sky out of the show, one of the great backcloths' boards, with two lamps on arms over it
   const { x1, from, to } = HOMES[0]!; b.at([x1 + .1, DECK + .55, MID + to - .1], 90, () => { const s = b.walls, wide = to - from - .25; flat(s, 0, wide / 2 - .02, 4.9, 31); flat(s, wide / 2 + .02, wide, 4.9, 34); for (const x of [1.5, wide - 1.5]) { s.tube([[x, 5.2, 0], [x, 5.5, .5], [x, 5.3, .95]], .03, DARK, 6); s.box([x - .2, 5.12, .78], [x + .2, 5.3, 1.1], plain([1, .76, .42], { glow: .8 }), { bevel: .06 }); s.lamp({ at: [x, 4.8, 1.3], colour: [1, .76, .46], power: 85, reach: 10, kind: 'lamp' }); } });
   // over the gap: from the gate house to the studio's frames, slack enough for the wind
