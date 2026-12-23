@@ -35,7 +35,7 @@ const SPOTS = {
 export const card: Card = {
   ...(OPEN ? { open: true as const } : {}),
   walk: WALK,
-  id: 'red-door', number: 4, name: 'Red Door', box: { min: { x: /* (the stair tower and its gang are in it: what lies outside is not offered to him) */ 126, y: 186, z: -10 }, max: { x: 190, y: 243, z: 74 } }, /* (over it, at 243.8, lies a hall of Station Road) */ /* (tools/zone/red-door.mjs) */ covers, unpainted: ROOF_PAINTED,
+  id: 'red-door', number: 4, name: 'Red Door', box: { min: { x: /* (the stair tower and its gang are in it: what lies outside is not offered to him) */ 126, y: 186, z: -10 }, max: { x: 190, y: 243, z: 74 } }, /* (over it, at 243.8, lies a hall of Station Road) */ /* (tools/zone/red-door.mjs) */ covers, unpainted: [...ROOF_PAINTED, /* two thin panes by the house at the arch, which nobody sees */ { min: { x: 45.2, y: 237.7, z: 170.2 }, max: { x: 45.7, y: 238.1, z: 171.5 } }],
   // what lies behind these is not dressed yet: the south steps' end, the tower's far side and the stair down inside it, the back of the neighbour's house from both sides, the slit behind the theatre
   ways: [way(42.2, 7.2, SOUTH, 6), way(-29.2, 10, NORTH, 7), { ...way(-26.7, 7.1, DOWN, 3.6), high: 2.6, over: 9.4, to: 'stair-below-red-door' }, way(-26.4, -7.4, NORTH_EAST, 4), { ...way(-32.5, -25.9, LANE_END, 8), to: 'stair-to-red-door' }, way(2, -16.2, SOUTH, 5.6)],
   spots: SPOTS, stops: { stop: 'Red Door' },

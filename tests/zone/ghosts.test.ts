@@ -49,8 +49,9 @@ interface Drawn { triangles: number; build(): THREE.BufferGeometry }
 /** m: how finely it looks */
 const S = 0.4, key = (x: number, y: number, z: number): number => ((Math.floor(x / S) + 2048) * 4096 + Math.floor(z / S) + 2048) * 2048 + Math.floor(y / S);
 it.skipIf(!file).each(EVERY.filter((c) => c.covers?.length && (!ONLY || ONLY.split(',').includes(c.id))).map((c) => c.id))('leaves nothing solid that nobody sees: %s', async (id) => {
-  const card = EVERY.find((c) => c.id === id)!, covers = card.covers ?? [], out: string[] = [];
-  const made = await looksOf(id, { phone: false, done: () => true }), { x: ox, y: oy, z: oz } = made.at ?? { x: 0, y: 0, z: 0 }, full = new Set<number>(), one = new THREE.Matrix4();
+  const card = EVERY.find((c) => c.id === id)!, covers = card.covers ?? [], out: string[] = [], full = new Set<number>(), one = new THREE.Matrix4();
+  /** what a district draws of its own */ const draws = async (whose: string): Promise<void> => {
+  const made = await looksOf(whose, { phone: false, done: () => true }), { x: ox, y: oy, z: oz } = made.at ?? { x: 0, y: 0, z: 0 };
   const lay = (g: THREE.BufferGeometry, m?: THREE.Matrix4): void => {
     const p = g.getAttribute('position'), ix = g.index, e = m?.elements; if (!p) return; const at = (i: number): [number, number, number] => { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); return e ? [e[0]! * x + e[4]! * y + e[8]! * z + e[12]! + ox, e[1]! * x + e[5]! * y + e[9]! * z + e[13]! + oy, e[2]! * x + e[6]! * y + e[10]! * z + e[14]! + oz] : [x + ox, y + oy, z + oz]; };
     for (let t = 0, all = ix ? ix.count : p.count; t + 2 < all; t += 3) { const [a, b, c] = [0, 1, 2].map((k) => at(ix ? ix.getX(t + k) : t + k)) as [number, number, number][]; const long = Math.max(Math.hypot(b![0] - a![0], b![1] - a![1], b![2] - a![2]), Math.hypot(c![0] - a![0], c![1] - a![1], c![2] - a![2]), Math.hypot(c![0] - b![0], c![1] - b![1], c![2] - b![2])), k = Math.min(200, Math.max(1, Math.ceil(long / S)));
@@ -58,14 +59,22 @@ it.skipIf(!file).each(EVERY.filter((c) => c.covers?.length && (!ONLY || ONLY.spl
   };
   const shapes = [...Object.values(made.look?.shapes ?? {}), ...Object.entries(made.look ?? {}).flatMap(([k, v]) => (k !== 'shapes' && v && typeof (v as Drawn).build === 'function' ? [v as Drawn] : []))]; for (const s of shapes) if (s.triangles) lay(s.build());
   for (const t of made.things ?? []) { t.updateMatrixWorld(true); t.traverse((o) => { const q = o as THREE.Mesh; if (!q.isMesh || !q.geometry) return; const many = o as THREE.InstancedMesh; if (!many.isInstancedMesh) return lay(q.geometry, q.matrixWorld); for (let i = 0; i < many.count; i++) { many.getMatrixAt(i, one); lay(q.geometry, one.premultiply(q.matrixWorld)); } }); }
+  };
+  await draws(id);
   const floors = floorsFrom(Object.values(card.spots).map((q) => q.at)); if (process.env.SAYS) console.log(id, 'square metres he gets to:', floors.size);
   /** in his way: how high over a floor beside it */
   const inWay = (b: ReturnType<typeof spread>): boolean => { const lo = b.y - b.hy, hi = b.y + b.hy; for (let x = Math.floor(b.x - b.hx - 1.5); x <= b.x + b.hx + 1.5; x++) for (let z = Math.floor(b.z - b.hz - 1.5); z <= b.z + b.hz + 1.5; z++) for (const y of floors.get(metre(x, z)) ?? []) if (hi > y + 0.3 && lo < y + 2) return true; return false; };
   const drawn = (x: number, y: number, z: number): boolean => { for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (let k = -1; k < 2; k++) if (full.has(key(x + i * S, y + j * S, z + k * S))) return true; return false; };
+  const asked = new Set<string>();
   for (const r of file!.drawn.rows) {
     if (r[9] !== 1 || r[4]! < 1) continue; const a = (r[6]! * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), solid = drawnOf({ city: '', counts: { rows: 1, bars: 0 }, rows: [r as number[]], bars: [] } as never).solids[0]; if (!solid || !covers.some((b) => inside(spread(solid), b)) || !(FAR || inWay(spread(solid)))) continue;
-    let all = 0, seen = 0; for (const [u, w, long] of [[0, 1, r[3]!], [0, -1, r[3]!], [1, 0, r[5]!], [-1, 0, r[5]!]] as const) for (let q = 0.25; q < long; q += 0.5) for (let y = 0.3; y < Math.min(2, r[4]!); y += 0.4) { const t = q - long / 2, lx = u ? (u * r[3]!) / 2 : t, lz = w ? (w * r[5]!) / 2 : t; all++; if (drawn(r[0]! + lx * c + lz * s, r[1]! - r[4]! / 2 + y, r[2]! - lx * s + lz * c)) seen++; }
-    /* (a bay half sunk in a wall that is drawn has 39 % and more; what stood in his way on Kitchen Line had 32 at most) */ if (all && seen / all < 0.35) out.push(`${[r[0], r[1], r[2]].map((v) => v!.toFixed(1)).join(', ')}  ${r[3]!.toFixed(1)} x ${r[4]!.toFixed(1)} x ${r[5]!.toFixed(1)} m, ${Math.round((seen / all) * 100)} % drawn`);
+    const share = (): number => {
+      let all = 0, seen = 0; for (const [u, w, long] of [[0, 1, r[3]!], [0, -1, r[3]!], [1, 0, r[5]!], [-1, 0, r[5]!]] as const) for (let q = 0.25; q < long; q += 0.5) for (let y = 0.3; y < Math.min(2, r[4]!); y += 0.4) { const t = q - long / 2, lx = u ? (u * r[3]!) / 2 : t, lz = w ? (w * r[5]!) / 2 : t; all++; if (drawn(r[0]! + lx * c + lz * s, r[1]! - r[4]! / 2 + y, r[2]! - lx * s + lz * c)) seen++; }
+      return all ? seen / all : 1;
+    };
+    // (what a neighbour hides as well may be drawn by the neighbour: a wall between two districts, a sign on the road that goes on)
+    let part = share(); if (part < 0.34) { for (const c of EVERY) if (c.id !== id && !asked.has(c.id) && c.covers?.some((b) => inside(spread(solid), b))) { asked.add(c.id); await draws(c.id); } part = share(); }
+    /* (a bay half sunk in a wall that is drawn has 39 % and more, a board a step behind the city's own 34.7; what stood in his way on Kitchen Line had 32 at most) */ if (part < 0.34) out.push(`${[r[0], r[1], r[2]].map((v) => v!.toFixed(1)).join(', ')}  ${r[3]!.toFixed(1)} x ${r[4]!.toFixed(1)} x ${r[5]!.toFixed(1)} m, ${Math.round(part * 100)} % drawn`);
   }
   expect(out).toEqual([]);
 }, 100_000);
