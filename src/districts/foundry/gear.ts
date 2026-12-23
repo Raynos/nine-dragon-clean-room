@@ -21,7 +21,7 @@ const within = ([, at, turn]: Put, piece: FoundryName, off: V3): Put => {
 const shop = (i: number, name: FoundryName, x: number, z: number, up = 0): Put => { const o = SHOPS[i]!; return within([name, [o.x, FLOOR, o.z], o.turn], name, [x, up, DEEP / 2 + z]); };
 /** the forges, and to which side of its hearth each has its anvil (works.ts) */
 const FORGES = SHOPS.flatMap((o, i) => (o.kind === 'forge' ? [i] : [])), side = (i: number): number => ((i + 3) % 2 ? 1 : -1), SMITH = SHOPS.findIndex((o) => o.sells);
-const LADLE = on('pour-ladle', 35.2, 6.8, -70), POT = hall('crucible', HOOK.x, HOOK.z, 20, HOOK.up), HAMMERS = on('drop-hammer', HAMMER.s, HAMMER.q, -90);
+const LADLE = on('pour-ladle', 37.2, -6.9, 70), POT = hall('crucible', HOOK.x, HOOK.z, 20, HOOK.up), HAMMERS = on('drop-hammer', HAMMER.s, HAMMER.q, -90);
 /** what stands before the shops and in the hall. Where one can walk it is solid in shapes.ts (ABOUT) and hall.ts */
 const SET: readonly Put[] = [
   LADLE, within(LADLE, 'ladle-melt', LADLE_MELT), on('pour-ladle', 84.6, -6.2, 60), on('bed-frames', 40.6, -6.7, 88), on('bed-frames', 57.6, -6.6, 95), on('bed-frames', 69.6, 12.4, 90),
