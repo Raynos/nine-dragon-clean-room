@@ -115,12 +115,17 @@ export class Fall implements Extra {
     const { game, house: { part } } = this, p = game.hero.pos; if (!later(part, 'well')) return; const calm = later(part, 'quiet');
     for (const f of game.fight.foes) if (f.alive && (calm || f.pos.y > p.y + 8 || Math.hypot(f.pos.x - p.x, f.pos.z - p.z) > 26)) f.overboard();
   }
-  /** Her one-word calls, each for a move he knows (the script): the word she shouts is the caption, and its English stands on the button for that move until he has had time for it (s) */
-  private call: { text: string; press: 'dodge' | 'parry'; left: number } | null = null; private readonly called = new Set<string>();
-  private calls(is: 'slide' | 'stop'): void { if (this.called.has(is)) return; this.called.add(is); this.game.cue(is); this.call = { text: is === 'slide' ? 'Slide' : 'Stop', press: is === 'slide' ? 'dodge' : 'parry', left: 5 }; }
+  /** Her one-word calls, each for a move he knows (the script): the word she shouts is the caption, and its English stands on the button for that move. It comes with the blow that this move answers and
+   *  goes with it: the Slide for the Sergeant's run, the Stop for a shield's blow. (For five seconds from the first sight of him "Slide" stood there while a shove came that wants a parry) */
+  private call: { text: string; press: 'dodge' | 'parry' } | null = null; private readonly called = new Map<string, unknown>();
+  private calls(is: 'slide' | 'stop', act: unknown): void {
+    const { called } = this; if (called.has(is) && called.get(is) !== act) return; if (!called.has(is)) { called.set(is, act); this.game.cue(is); } this.call = { text: is === 'slide' ? 'Slide' : 'Stop', press: is === 'slide' ? 'dodge' : 'parry' };
+  }
   private shouts(): void {
-    const { game, house: { part } } = this, near = (name: string, m: number): boolean => game.fight.foes.some((f) => f.alive && f.kind.name === name && Math.hypot(f.pos.x - game.hero.pos.x, f.pos.z - game.hero.pos.z) < m && Math.abs(f.pos.y - game.hero.pos.y) < 2.5);
-    if (part === 'fight' && near('Shield', 5)) this.calls('stop'); if (part === 'stair' && near('Sergeant', 6)) this.calls('slide'); if (this.call && ((this.call.left -= M.tick) <= 0 || !game.fight.fighting)) this.call = null;
+    const { game, house: { part } } = this, { pos: p } = game.hero; this.call = null; if (part !== 'fight' && part !== 'stair') return;
+    // (one word at a time: the blow that lands first, of those near him)
+    const next = game.fight.foes.filter((f) => f.alive && f.act && !f.act.tell.done && !f.act.tell.struck && Math.hypot(f.pos.x - p.x, f.pos.z - p.z) < 8 && Math.abs(f.pos.y - p.y) < 4).sort((a, b) => a.act!.tell.strikeAt - b.act!.tell.strikeAt)[0]; if (!next?.act) return;
+    if (part === 'stair' && next.act.a.id === 'ram') this.calls('slide', next.act); else if (part === 'fight' && next.kind.name === 'Shield' && !next.act.a.heavy) this.calls('stop', next.act);
   }
   get prompt(): House['offer'] { return this.house.offer ?? (this.call && { press: this.call.press, text: this.call.text }); }
   /**
