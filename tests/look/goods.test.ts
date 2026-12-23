@@ -1,7 +1,7 @@
 // The market's painted goods (row L12): heaps without holes, inside their trays, right side up, and far cheaper than fruit made one by one.
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three/webgpu';
-import { bananas, heap, melon, type Heap, type Heaped } from '../../src/look/green/goods';
+import { bananas, fruits, heap, melon, single, type Heap, type Heaped } from '../../src/look/green/goods';
 import { Green } from '../../src/look/green/green';
 import { Shape } from '../../src/look/parts/shape';
 import { basket, stall } from '../../src/look/things/market';
@@ -24,6 +24,16 @@ describe('a heap of goods', () => {
   });
   it('follows its painting: the tops of fruit stand higher than the gaps', () => { const g = of('oranges', { seed: 2, wide: .45, deep: .45, near: 2 }), p = g.getAttribute('position'), ys: number[] = []; for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i)) < .1 && Math.abs(p.getZ(i)) < .1) ys.push(p.getY(i)); expect(Math.max(...ys) - Math.min(...ys)).toBeGreaterThan(.02); });
   it('costs 1,500 triangles at a hand’s reach, 450 across a street and 90 far away', () => { for (const [near, most] of [[2, 1500], [1, 450], [0, 90]] as const) { const c = new Green(); heap(c, 'mangoes', { seed: 1, wide: .9, deep: .47, near }); expect(c.triangles, `near ${near}`).toBeLessThan(most); expect(c.triangles).toBeGreaterThan(20); } });
+});
+describe('single fruit', () => {
+  it('lies inside its tray, right side up, on its sloping board, and is cheap', () => {
+    for (const kind of KINDS.filter(single)) for (const near of [1, 2] as const) for (const seed of [1, 2, 3]) {
+      const c = new Green(); fruits(c, kind, { seed, wide: .55, deep: .45, near, slope: .14 }); const g = c.build(), b = g.boundingBox!, name = `${kind} ${near} ${seed}`;
+      expect(Math.max(b.max.x, -b.min.x), name).toBeLessThan(.285); expect(Math.max(b.max.z, -b.min.z), name).toBeLessThan(.235); expect(b.min.y, name).toBeGreaterThan(-.04); expect(b.max.y, name).toBeLessThan(.25); expect(b.max.y, name).toBeGreaterThan(.09);
+      expect(turned(g), name).toBeLessThan(.05); expect(holes(g, .5, .4), name).toBe(0); expect(c.triangles, name).toBeLessThan(kind === 'limes' ? 3000 : 1900);
+    }
+    expect(KINDS.filter(single)).toEqual(['oranges', 'tomatoes', 'mangoes', 'garlic', 'limes']);
+  });
 });
 describe('whole pieces', () => {
   it('a melon lies on its foot, a bunch of bananas hangs from its hook', () => {
