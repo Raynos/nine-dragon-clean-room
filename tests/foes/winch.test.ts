@@ -13,6 +13,10 @@ test('a red rag stands over his head within a quarter of a second, and only as l
   const box = new THREE.Box3(); for (const o of seen(all)) box.expandByObject(o); expect(box.max.y).toBeGreaterThan(b.rig.m.H - 0.1); expect(seen(all)).toHaveLength(2);
   shows({ stance: 'coil', line: { x: 0, y: 1, z: 9 } }); expect(seen(all), 'no rope before the throw').toHaveLength(0);
 });
+test('the rag is over the hand that throws next: the winchman throws the left hook, then the right', () => {
+  const { b, shows, all } = make('winchman'), from = (lines: [{ x: number; y: number; z: number } | null, null]): number => { for (let i = 0; i < 15; i++) shows({ stance: 'rag', lines }, 1 / 60); b.group.updateMatrixWorld(true); return all.children[0].position.distanceTo(b.group.worldToLocal(b.sockets.gripR.getWorldPosition(new THREE.Vector3()))); };
+  expect(from([null, null])).toBeGreaterThan(0.2); expect(from([{ x: 1.5, y: 1.2, z: 5 }, null])).toBeLessThan(0.01);
+});
 test('the hook is out of his left fist while it flies', () => {
   const { shows, hook } = make('hookman'); expect(hook('L')!.visible).toBe(true); shows({ spent: true }); expect(hook('L')!.visible).toBe(false); shows({ spent: false }); expect(hook('L')!.visible).toBe(true);
 });

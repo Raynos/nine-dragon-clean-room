@@ -65,7 +65,7 @@ export const WINCHMEN: readonly Rigger[] = [
 const ROPE = new THREE.MeshStandardNodeMaterial({ color: 0xa7a9a4, roughness: 0.5, metalness: 0.4 }), RAG = new THREE.MeshStandardNodeMaterial({ color: 0xe0241a, roughness: 0.85, side: THREE.DoubleSide, emissive: 0x5a0a06 });
 /** how long the rag goes up (s), and how high over his hand it stands then (m) */
 const UP = 0.22, HIGH = 1.05;
-/** What the winch men show, by what their mind says (mind.ts, Shown). `stance` rag: the red rag runs up a line over his left hand before he throws. `spent`: the hook is out of
+/** What the winch men show, by what their mind says (mind.ts, Shown). `stance` rag: the red rag runs up a line over the hand that throws next: his left, or his right once the left's hook has bitten. `spent`: the hook is out of
  *  his left fist, `gone`: out of the left or the right (its flight is yard/flying.ts's). `lines`, left hand and right: a hook has bitten there, and its line is taut from that fist to it. Call it in every picture, once his bones are placed */
 export function signal(body: Hero, hooks: { L: THREE.Object3D; R?: THREE.Object3D }): (look: Shown | undefined, dt?: number) => void {
   const s = body.body.s, all = new THREE.Group(), cloth = new THREE.PlaneGeometry(0.42, 0.26, 8, 3), rag = new THREE.Mesh(cloth, RAG), rest = Float32Array.from(cloth.attributes.position.array as Float32Array);
@@ -81,7 +81,7 @@ export function signal(body: Hero, hooks: { L: THREE.Object3D; R?: THREE.Object3
       if (at) { fist(h.side); body.group.worldToLocal(to.set(at.x, at.y, at.z)); taut(h.line); h.there.position.copy(to).addScaledVector(way, -0.12 * s); /* (its iron points on, the way it flew) */ h.there.quaternion.setFromUnitVectors(DOWN, way); }
     }
     const up = look?.stance === 'rag'; life += dt; t = up ? t + dt : 0; rag.visible = mast.visible = up; if (!up) return;
-    const k = Math.min(1, t / UP); fist('L'); to.copy(from).addScaledVector(Y, HIGH * s * k * (2 - k)); to.z += 0.12 * s * k; taut(mast);
+    const k = Math.min(1, t / UP); fist(hooks.R && look?.lines?.[0] ? 'R' : 'L'); to.copy(from).addScaledVector(Y, HIGH * s * k * (2 - k)); to.z += 0.12 * s * k; taut(mast);
     // (it hangs from the line by its short side and beats)
     const p = cloth.attributes.position; for (let i = 0; i < p.count; i++) { const x = rest[i * 3] + 0.21, y = rest[i * 3 + 1]; p.setXYZ(i, x * (0.93 + 0.07 * Math.sin(y * 47)), y * (1 - 0.5 * x) - 0.14 * x * x, 0.15 * x * Math.sin(x * 13 - life * 21 + y * 3)); } p.needsUpdate = true; cloth.computeVertexNormals();
     rag.position.copy(to).addScaledVector(Y, -0.13); rag.scale.setScalar(Math.min(1, 0.35 + t / UP));
