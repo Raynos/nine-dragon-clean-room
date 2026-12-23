@@ -60,6 +60,11 @@ class Pulls implements MoveLayer {
   may(what: 'drop'): boolean { return this.inner?.may(what) ?? true; }
 }
 
+/** What is in the hall for good: the pipes that blow, and the water on its floor. One for all three pairs, so that nothing jumps between two of them */
+export class Works {
+  readonly flood = new Flood([{ id: 'hall', x0: -HALL.hx, x1: HALL.hx, z0: HALL.z0 - 0.4, z1: HALL.z1, floor: 0, top: 0 }]);
+  readonly steam: Steam[] = HALL.pipes.map((x) => new Steam({ from: V(x, HALL.mouth, HALL.z0), dir: V(0, 0, 1), len: HALL.blows, r: 0.7 })); readonly hazards = new Hazards(this.steam);
+}
 export class Valves {
   state: 'on' | 'won' | 'lost' = 'on';
   /** how many wheels are open, from the first on */ open: number;
@@ -69,10 +74,9 @@ export class Valves {
   /** where she is, and which way she goes */ readonly fong = { pos: V(HALL.wheels[5], 0, HALL.z0 + 1.1), way: -1 };
   /** he pulled a blow at her so long ago (s) */ pulled = Infinity;
   private t = 0; private next: number = VALVES.first; private freed = true; private gone = false; private readonly before: MoveLayer | null; private readonly layer: Pulls; private readonly ears: ((e: ValveEvent) => void)[] = [];
-  constructor(readonly fight: Fight, readonly o: { /** which of the three pairs */ pair: 0 | 1 | 2; /** how many wheels were open as it came */ open?: number; level: number }) {
-    this.open = o.open ?? PAIRS[o.pair].wheels[0]!; const wet = o.pair > 1 && this.open < 4;
-    this.flood = new Flood([{ id: 'hall', x0: -HALL.hx, x1: HALL.hx, z0: HALL.z0 - 0.4, z1: HALL.z1, floor: 0, top: wet ? VALVES.shin : 0 }]);
-    this.steam = HALL.pipes.map((x) => new Steam({ from: V(x, HALL.mouth, HALL.z0), dir: V(0, 0, 1), len: HALL.blows, r: 0.7 })); this.hazards = new Hazards(this.steam);
+  constructor(readonly fight: Fight, readonly o: { /** which of the three pairs */ pair: 0 | 1 | 2; /** how many wheels were open as it came */ open?: number; level: number; works?: Works }) {
+    this.open = o.open ?? PAIRS[o.pair].wheels[0]!; const works = o.works ?? new Works();
+    this.flood = works.flood; this.steam = works.steam; this.hazards = works.hazards; for (const p of this.steam) p.kill(); this.flood.rise('hall', o.pair > 0 && this.open < 4 ? VALVES.shin : 0, o.pair > 1 ? 9 : VALVES.rises);
     this.before = fight.moves; this.layer = new Pulls(this, fight.moves); fight.moves = this.layer;
     fight.on((e) => { if (!this.gone && e.type === 'hurt') this.breaks(); });
     for (const at of HALL.comes) { const f = fight.spawn('cleaver_boy', o.level, at, { facing: Math.PI, committed: true, own: best(PAIRS[o.pair].kind) }); f.wake(); this.men.push(f); }
@@ -80,7 +84,7 @@ export class Valves {
   }
   get pair(): (typeof PAIRS)[number] { return PAIRS[this.o.pair]; }
   on(f: (e: ValveEvent) => void): void { this.ears.push(f); }
-  onCue(f: (c: Cue) => void): void { this.hazards.onCue(f); }
+  onCue(f: (c: Cue) => void): void { this.hazards.onCue((c) => { if (!this.gone) f(c); }); }
   private say(e: ValveEvent): void { for (const f of this.ears) f(e); }
   /** those of the pair who still stand */ get up(): Foe[] { return this.men.filter((f) => f.alive && f.open && !f.gone); }
   /** the wheel that can be turned now: always the next one, as far as this pair's */ get due(): number | null { const n = this.open; return this.state === 'on' && n <= this.pair.wheels.at(-1)! ? n : null; }
