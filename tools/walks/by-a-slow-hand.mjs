@@ -22,19 +22,19 @@ const bout = (name, id, stop) => async (w) => {
   w.check('every fight with him had an end', goes.every((r) => r.won || r.down || won), won ? `beaten at try ${goes.length}` : 'not beaten');
 };
 /** Five fights with a gang, he whole and of that level each time. It is beaten out of the way after each, and comes again at once */
-const patrol = (den, level) => async (w) => {
+const patrol = (den, level, near) => async (w) => {
   await w.p.evaluate(async ([at, to]) => { const { expectedTier } = await import(at), { game: { fight }, visit } = window.one; visit.earner.person.level = to; for (const g of Object.values(visit.gear.worn)) if (g) g.level = to; fight.fighter.grow(to, expectedTier(to)); }, [w.brings[brings[1]], level]);
   const e = eyes(w.p, (...x) => w.say('  ', ...x), HANDS.slow), men = () => w.p.evaluate((id) => window.one.game.fight.dens.of(id).filter((f) => f.alive && !f.yielded).length, den); let won = 0, met = 0;
   // (to the far end of its beat, with his back to where it begins: nobody comes out while he looks)
   const spot = () => w.p.evaluate((id) => { const d = window.one.game.fight.dens.live.get(id)?.den; if (!d) return null; const { at } = d.foes[0], by = d.walks?.by ?? { x: 0, z: 6 }; return { at: [at.x + by.x, at.y + 0.1, at.z + by.z], away: Math.atan2(by.x, by.z) }; }, den), comes = async () => { const q = await spot(); if (q) await w.put(q.at, q.away, 1500); return q; };
-  for (let k = 0; k < 20 && !(await spot()); k++) await w.wait(500); if (!w.check(`the city knows ${den}`, !!(await spot()))) return; await comes(); await w.wait(4000);
+  /* (a gang is known only while its district is in) */ await w.put(near, 0, 1500); for (let k = 0; k < 40 && !(await spot()); k++) await w.wait(500); if (!w.check(`the city knows ${den}`, !!(await spot()))) return; await comes(); await w.wait(4000);
   for (let i = 1; i <= 5; i++) {
     await w.p.evaluate((id) => { const { fight } = window.one.game, f = fight.fighter; f.hp = f.maxHp; fight.dens.leaves(id, 0); }, den); await comes();
     for (let k = 1; k <= 30 && !(await men()); k++) { if (k % 10 === 0) await comes(); await w.wait(1000); }
     const n = await men(); if (!n) { w.say(`   fight ${i}: nobody is there`); continue; }
     // (they walk their beat and look ahead: he goes up to the nearest until one of them has seen him)
-    const near = () => w.p.evaluate((id) => { const { fight, hero } = window.one.game, d = (f) => Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z), f = fight.dens.of(id).filter((x) => x.alive).sort((a, b) => d(a) - d(b))[0]; return f && { x: f.pos.x, z: f.pos.z, awake: f.awake, level: f.level }; }, den);
-    let f = null; for (let k = 0; k < 20; k++) { f = await near(); if (!f || f.awake) break; await e.walk(f.x, f.z, 2.5, 2); }
+    const next = () => w.p.evaluate((id) => { const { fight, hero } = window.one.game, d = (f) => Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z), f = fight.dens.of(id).filter((x) => x.alive).sort((a, b) => d(a) - d(b))[0]; return f && { x: f.pos.x, z: f.pos.z, awake: f.awake, level: f.level }; }, den);
+    let f = null; for (let k = 0; k < 20; k++) { f = await next(); if (!f || f.awake) break; await e.walk(f.x, f.z, 2.5, 2); }
     const r = await e.fight(90), left = await men(); if (r.blows) met++; if (!r.down && !left) won++; w.say(`   fight ${i}, ${n} men of level ${f?.level}, ${left} left:`, how(r)); await w.wait(6000);
   }
   w.check(`he has fought ${den} five times`, met === 5, `${won} of ${met} won`);
@@ -43,11 +43,11 @@ export default [
   ['opens', 60, async (w) => { await w.open(); }],
   ['tsang', 600, bout('Tsang', 'tsang', 'station-road/travel')],
   ['luk', 600, bout('Luk', 'luk', 'west-market/stop')],
-  ['station', 500, patrol('station-road.patrol', 3)],
-  ['west', 500, patrol('west-market.patrol', 3)],
-  ['red', 500, patrol('red-door.patrol', 2)],
-  ['coffin', 500, patrol('coffin-row.patrol', 8)],
-  ['temple', 500, patrol('temple-street.papers', 8)],
-  ['foundry', 500, patrol('foundry-rolls.patrol', 11)],
-  ['letter', 500, patrol('letter-walk.quiet', 16)],
+  ['station', 500, patrol('station-road.patrol', 3, [194.4, 250.3, 46.7])],
+  ['west', 500, patrol('west-market.patrol', 3, [-197.3, 250.3, 50.8])],
+  ['red', 500, patrol('red-door.patrol', 2, [166.4, 192.2, 13.7])],
+  ['coffin', 500, patrol('coffin-row.patrol', 8, [-84.3, 150.2, -101])],
+  ['temple', 500, patrol('temple-street.papers', 8, [-111.3, 110.1, -8.7])],
+  ['foundry', 500, patrol('foundry-rolls.patrol', 11, [-95, 65.2, 191.9])],
+  ['letter', 500, patrol('letter-walk.quiet', 16, [159.7, 250.2, 112.1])],
 ];

@@ -24,8 +24,8 @@ import { TrainView } from '../../rides/train-view';
 
 /** what the page's own game has, and a test's has not */
 interface Dressed { screen?: { wear?: Wear }; view?: { makes?(o: THREE.Object3D): Promise<void> } }
-/** m under its roofs: from there on he has fallen; s he may stand beside it or under it; and s between two looks whether the platform is clear; and so far to its side he is still by it (m) */
-const UNDER = 12, LOW = 3, LOOKS = 1, BESIDE = 14;
+/** m under its roofs: from there on he has fallen; s he may stand beside it or under it, or hang there by his hands (so far under its roofs, m: higher up it is a car's own edge); and s between two looks whether the platform is clear; and so far to its side he is still by it (m) */
+const UNDER = 12, LOW = 3, LEDGE = 3, LOOKS = 1, BESIDE = 14;
 /** m/s: slow enough that the city stays round a whole fight, 300 m of it */ export const PACE = 4;
 export interface Signal { /** where the middle of the train stands (x) */ x: number; /** so long (s) */ secs: number }
 
@@ -72,7 +72,7 @@ export class SixTen {
     const { city, train } = this, { hero, fight } = city; if ((this.looked += M.tick) > LOOKS) { this.looked = 0; train.clears(); } this.signals();
     city.cam.ease(this.rides.tick(hero)); train.moved(); this.hooks.moved(); this.way.tick();
     if ((city as { filmed?: boolean }).filmed || hero.dead) return; const y = this.point(0, 0, 0).y;
-    if (!hero.grounded) { if (!hero.hook && hero.pos.y < y - UNDER) hero.die(hero.drop); return; }
+    const hangs = hero.st === 'hang' && hero.pos.y < y - LEDGE; if (!hero.grounded && !hangs) { if (!hero.hook && hero.pos.y < y - UNDER) hero.die(hero.drop); return; }
     // (beside it lies a ledge from which nobody gets up again: after a while there he is on the roof he fell from, as far from the men as it goes)
     this.low = !train.aboard && hero.pos.y < y - 1 ? this.low + M.tick : 0; if (this.low < LOW) return; this.low = 0;
     const to = this.way.find(); if (to) { city.put({ at: { ...to.at, y: to.at.y + 0.04 }, facing: to.facing }); return; }

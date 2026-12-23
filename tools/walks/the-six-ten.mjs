@@ -28,6 +28,6 @@ export default [
   }],
   ['the rock', 60, async (w) => {
     await w.p.evaluate(() => { const { six } = window; six.train.stands(-120); six.put(4, 0, 0); six.goes('west', 9); }); await w.wait(16000); const t = await its(w); w.check('it stops before the rock, with him on it', t.aboard && t.v < 0.2 && t.at[0] > -198 && t.at[0] < -180, text(t));
-    await w.p.evaluate(() => { window.six.stop(); }); /* (a moment only: without a story that ground is closed, and he is fetched) */ await w.put([113.7, 282.4, -0.7], -Math.PI / 2, 600); const y = await w.p.evaluate(() => window.one.game.hero.pos.y); w.check('and the one at the platform can be stood on as before', y > 281.9 && y < 282.4, y.toFixed(2));
+    await w.p.evaluate(() => { window.six.stop(); }); /* (its district is not in while he is at the other end of the city) */ await w.arrives('station-road/travel'); await w.wait(1500); /* (a moment only: without a story that ground is closed, and he is fetched) */ await w.put([113.7, 282.4, -0.7], -Math.PI / 2, 600); const y = await w.p.evaluate(() => window.one.game.hero.pos.y); w.check('and the one at the platform can be stood on as before', y > 281.9 && y < 282.4, y.toFixed(2));
   }],
 ];
