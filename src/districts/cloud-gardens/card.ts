@@ -1,0 +1,34 @@
+// D20, Cloud Gardens: the greenest place in the city, and the quietest. Its card, so that no two districts are alike:
+//   shape      two white gardens on arches and a still pool, a narrow bridge between them
+//   moves      over grass and stone, slowly; nothing here has to be climbed
+//   light      open sky, low sun over the valley; after dark a few lanterns at knee height
+//   landmark   the round red gate in the white wall, and pines cut into clouds
+//   trade      nothing is sold but tea. The work is shears, brooms and water
+//   runs it    General Mok, who guards the way to the top
+//   only here  the ground is grass; it is so quiet that one hears shears and water, and the pool shows a step before it is taken
+//   sounds     the city's hum, which dies away as one steps on to the grass; shears; the water in its channel
+//   next to    The Four Towers (over the red bridge), Kite Roofs (below)
+//   opens with mission 17. Until then the round gate is shut
+import type { Card } from '../../zone/city/district';
+import { BRIDGE, GARDEN, Y } from './where';
+
+const spot = (x: number, z: number, degrees: number, y: number = Y): { at: { x: number; y: number; z: number }; facing: number } => ({ at: { x, y: y + .05, z }, facing: degrees * Math.PI / 180 });
+export const card: Card = {
+  id: 'cloud-gardens', number: 20, name: 'Cloud Gardens',
+  box: { min: { x: 205, y: 394, z: -146 }, max: { x: 246, y: 432, z: -113 } },
+  // the city's plain paving, tea house, stair and landing under what is drawn here. They stay solid
+  covers: [{ min: { x: 205.8, y: 411.35, z: -144 }, max: { x: 236.2, y: 423, z: -115 } }],
+  // its painted lawns lie a hand higher than the floor, and its lanterns stand where the round gate is
+  unpainted: [{ min: { x: 205, y: 411.95, z: -144 }, max: { x: 233, y: 417.5, z: -115 } }],
+  walk: [{ min: { x: GARDEN.x0, y: Y - 1, z: GARDEN.z0 }, max: { x: GARDEN.x1, y: Y + 12, z: GARDEN.z1 } }],
+  ways: [
+    // the round gate: its leaves are this district's own (gate.ts)
+    { at: { x: 206.75, y: Y, z: BRIDGE.z }, facing: -Math.PI / 2, wide: 4.2, high: 4.2, to: 'four-towers', until: 'm17' },
+    // the footbridge to the last lawn begins on the upper landing
+    { at: { x: 229.7, y: 421.6, z: -117.8 }, facing: 0, wide: 2.2, high: 3, over: 3, to: 'cloud-gardens-lawn' },
+  ],
+  spots: {
+    rise: spot(212.5, BRIDGE.z, 90), gate: spot(209.6, BRIDGE.z, -90), lawn: spot(217, -133, 90), view: spot(207.9, -135, -90), tea: spot(225.4, -127.1, 90),
+    /** mission 17: the young guard at the foot of the garden stair */ stair: spot(232.2, -141.6, -90), landing: spot(230.6, -119.6, 0, 421.6), sweeps: spot(219, -142.3, 90),
+  },
+};

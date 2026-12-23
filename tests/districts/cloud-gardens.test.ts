@@ -1,0 +1,19 @@
+// Cloud Gardens' first garden: it stays within what a district may cost, its spots are free, and one can walk from the round gate to the tea house and the stair.
+import { expect, test } from 'vitest';
+import { card } from '../../src/districts/cloud-gardens/card';
+import { grown, shapes, solidsOf } from '../../src/districts/cloud-gardens/shapes';
+import { GARDEN, TEA, Y, within } from '../../src/districts/cloud-gardens/where';
+import { Shape } from '../../src/look/parts/shape';
+
+const hits = (x: number, z: number, r: number): number => solidsOf().findIndex((b) => b.y + b.hy > Y + .2 && b.y - b.hy < Y + 1.8 && Math.abs(x - b.x) < b.hx + r && Math.abs(z - b.z) < b.hz + r);
+test('it costs no more than 240,000 triangles and 40 lamps', () => {
+  const { look, lamps } = shapes({ phone: false }), n = { walls: look.shapes['cloud-gardens']!.triangles, wet: look.wet!.triangles, green: grown(new Shape()).triangles }; console.log(n, lamps.length, 'lamps');
+  expect(n.walls + n.wet + n.green).toBeLessThan(240000); expect(lamps.length).toBeLessThanOrEqual(40);
+});
+test('every spot in the garden is free, and faces open ground', () => {
+  for (const [name, { at }] of Object.entries(card.spots)) if (Math.abs(at.y - Y) < 1) { expect(within(GARDEN, at.x, at.z, -.4), name).toBe(true); expect(hits(at.x, at.z, .4), name).toBe(-1); expect(within(TEA, at.x, at.z, .4), name).toBe(false); }
+});
+test('the ways from the gate to the tea house and to the foot of the stair are free', () => {
+  const ways: readonly (readonly [number, number])[][] = [[[208, -123.8], [225.4, -123.8], [225.4, -127.1]], [[208.4, -123.8], [207.5, -127], [207.5, -129.9]], [[209.6, -142.3], [221.5, -142.1]], [[226.2, -132.6], [228, -140], [234.2, -140.4]]];
+  for (const w of ways) for (let i = 0; i + 1 < w.length; i++) for (let t = 0; t <= 1; t += .02) { const x = w[i]![0] + (w[i + 1]![0] - w[i]![0]) * t, z = w[i]![1] + (w[i + 1]![1] - w[i]![1]) * t; expect(hits(x, z, .35), `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(-1); }
+});
