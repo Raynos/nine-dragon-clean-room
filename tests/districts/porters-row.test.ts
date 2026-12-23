@@ -7,7 +7,8 @@ import { solidsOf } from '../../src/districts/porters-row/shapes';
 import { people } from '../../src/districts/porters-row/people';
 import { PLAN } from '../../src/districts/porters-row/plan';
 import { zone } from '../../src/districts/porters-row/zone';
-import { HALF, ROAD, outOf, road } from '../../src/districts/west-market/where';
+import { HALF, ROAD, outOf, road, spot } from '../../src/districts/west-market/where';
+import { whose } from '../../src/zone/city/district';
 import { streetLook } from '../../src/look/street/look';
 import { faults } from '../../src/look/street/plan';
 
@@ -28,4 +29,7 @@ test('everybody has room where they stand and walk', () => {
 test('the third camp that has something of Luk\'s stands on the open road, in bands as large as they may be', () => {
   const all = solidsOf(), [camp] = zone.camps; expect(camp!.id).toBe(crews.luk.water); expect(zone.jobs.every((j) => j.counts({ den: camp!.id } as never))).toBe(true);
   for (const b of camp!.bands) for (const { at } of b) { const { q } = outOf(at.x, at.z); expect(Math.abs(q)).toBeLessThan(HALF); expect(Math.min(...all.map((k) => gap(k, at.x, at.y, at.z)))).toBeGreaterThan(.6); for (const o of b) if (o.at !== at) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z)).toBeGreaterThan(1.1); }
+});
+test('while the Row is shut, nothing of it reaches the open market: its gang and contract begin only for somebody inside its box', () => {
+  for (let s = -35.4; s <= 98; s += 1) for (const q of [-7, 0, 3]) { const [x, y, z] = spot(s, q); expect(whose({ x, y, z }, 'west-market')?.id, `${s} m`).toBe('west-market'); }
 });
