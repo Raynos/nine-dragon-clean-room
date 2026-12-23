@@ -30,7 +30,7 @@ const at = (deg: number, r: number, y = F): Vec => ({ ...round(deg, r), y }), fa
 /** where he comes in, where she stands, the chair by the glass, the way out, and the screen beside the kitchen: bearing round the hall's middle, and how far from it */
 export const HALL = { door: [249, 14.7], tray: [248.5, 13.3], /** where he starts out in the black coat: free floor before the bar, with nothing behind him that hides him */ dressed: [221, 12.3], /** the front door: the guests' lifts, in the hall's middle. For whoever took one of the white cards (M13, M15) */ front: [232, 4.7], greets: [226, 6.3], asks: [244, 9.2], chair: [76, 14.9], out: [90, 15.6], screen: [250, 15.9], singer: [266, 13.4], guards: [[82, 15.7], [98, 15.7]] } as const;
 /** m: the ring they dance on, and how far in and out he may take her; m/s: how fast by himself and with the stick; and how far apart two who dance stand */
-export const RING = { r: 6.5, from: 5.7, to: 8.1, goes: 0.55, leads: 1.15, apart: 0.52, brush: 1.05, /** the lifts in the middle, to their corners: no lens and nobody goes nearer */ core: 4.15 } as const;
+export const RING = { r: 6.5, from: 5.7, to: 7.7, goes: 0.55, leads: 1.15, apart: 0.52, brush: 1.05, /** the lifts in the middle, to their corners: no lens and nobody goes nearer */ core: 4.15 } as const;
 
 export const ballroom: BuildPlace = () => {
   const { shape: hall, solids } = ballroomAlone(), s = new Shape(), phone = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches, ball = new Ball(phone, { free: true, without: ['stands-0', 'stands-1', 'stands-4'] });
