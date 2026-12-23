@@ -10,6 +10,7 @@ import { M } from '../../metrics';
 import { says } from '../cabin';
 import { once } from '../m2/talks';
 import { Standing, shot } from '../standing';
+import { bound } from './grip';
 import { machine, WHITE } from './white';
 
 const INK: RGB = [0.014, 0.012, 0.012], PALE: RGB = [0.24, 0.36, 0.4], CLOG: RGB = [0.5, 0.52, 0.48];
@@ -44,18 +45,18 @@ export function over(game: Game, id: string, o: { low?: boolean } = {}): Playing
 /** He comes in at the door. One lamp, one patient, and nobody looks up; the talk begins when he is at the table */
 export const room: Beat = ({ game, fresh }) => {
   if (fresh) game.put('start'); game.light.reset(); const c = cast(game); c.lin.hide(false); c.ping.hide(false); c.lin.put(WHITE.lin.x, WHITE.lin.z, 0); c.ping.put(WHITE.nurse.x, WHITE.nurse.z, -Math.PI / 2); machine(game).breath = null; machine(game).dead = false;
-  c.lin.looks = () => (flat(game.hero.pos, c.lin.pos) < 4.4 ? game.hero.pos : HIM); c.ping.looks = () => HIM; let talk: Playing | null = null;
+  c.lin.looks = () => (flat(game.hero.pos, c.lin.pos) < 4.4 ? game.hero.pos : HIM); c.ping.looks = () => HIM; const bare = bound(game); let talk: Playing | null = null;
   return {
     get hands() { return talk ? 'none' as const : 'walk' as const; }, skip() { talk?.skip?.(); }, draw: (dt, k) => talk?.draw?.(dt, k), // (from the door, over the room: with a wall at his back his own lens would turn aside and show him a bench)
     lens: (dt) => talk?.lens?.(dt) ?? shot({ x: 1.9, y: 1.85, z: 4.75 }, { x: -0.15, y: 1.05, z: -0.4 }, 50, game.camera.aspect),
-    tick(dt) { if (talk) return talk.tick(dt); if (game.hero.grounded && game.hero.pos.z < 2.1) talk = over(game, 'white-room'); return 'on'; }, stop() { talk?.stop(); c.lin.hide(true); },
+    tick(dt) { if (talk) return talk.tick(dt); if (game.hero.grounded && game.hero.pos.z < 2.1) talk = over(game, 'white-room'); return 'on'; }, stop() { bare(); talk?.stop(); c.lin.hide(true); },
   };
 };
 /** The breaker is pulled: black, and the machine stops in the middle of a breath. Her torch in his good hand is all the light there is */
 export const light: Beat = ({ game }) => {
   const c = cast(game), m = machine(game), torch = torchOf(game); game.put('light'); game.light.blackout(); m.breath = null; m.dead = true; c.lin.hide(false); c.ping.hide(false); c.lin.put(WHITE.lin.x + 0.25, -0.85, 0); c.ping.put(WHITE.nurse.x - 0.35, -0.7, -Math.PI / 2);
-  torch.intensity = 26; const talk = over(game, 'light', { low: true });
-  return { ...talk, get hands() { return 'none' as const; }, lens: talk.lens, stop() { talk.stop(); torch.intensity = 0; m.dead = false; game.light.back(); } };
+  torch.intensity = 26; const bare = bound(game), talk = over(game, 'light', { low: true });
+  return { ...talk, get hands() { return 'none' as const; }, lens: talk.lens, stop() { bare(); talk.stop(); torch.intensity = 0; m.dead = false; game.light.back(); } };
 };
 /** Her stool: he sits, his left hand open on his knee, and she sews. The other arm still hangs. The nurse comes to the door */
 export const stool: Beat = ({ game }) => {

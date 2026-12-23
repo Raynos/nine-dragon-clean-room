@@ -16,6 +16,7 @@ import { Green } from '../../look/green/green';
 import { M } from '../../metrics';
 import { Set4 } from '../m4/build';
 import { P, type Paint } from '../m4/paints';
+import { bound } from './grip';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), DT = M.tick;
 export const LONG = {
@@ -84,7 +85,8 @@ const HEARD: Record<LongEvent['type'], string> = { cut: 'hit_metal', turns: 'ste
 /** He runs after it, cuts his hand, and fights it on the ledge. In the corridor the sword stays where it is: behind these walls lie people */
 export const hound: Beat = ({ game, fresh, tries }) => {
   if (fresh || tries) game.put('start'); game.light.reset(); const crowd = new Crowd(['hound']), drops = new THREE.InstancedMesh(new THREE.CircleGeometry(0.06, 18).rotateX(-Math.PI / 2), new THREE.MeshStandardNodeMaterial({ color: 0x7c0707, roughness: 0.14 }), 60), m = new THREE.Matrix4(); drops.count = 0; drops.frustumCulled = false; game.scene.add(crowd.group, drops); void game.readies?.({ hound: 1 }).catch(() => { /* then it is made when it comes */ });
-  const run = new Chase(game.fight, { tries, on: (e) => { game.sound(HEARD[e.type], e.type === 'cut' ? game.hero.pos : run.foe?.pos ?? run.hound.pos); } }); let end = 0, last = 0;
+  let bare = (): void => { /* his hand is whole yet */ };
+  const run = new Chase(game.fight, { tries, on: (e) => { if (e.type === 'cut') bare = bound(game, { weak: true, fresh: true }); game.sound(HEARD[e.type], e.type === 'cut' ? game.hero.pos : run.foe?.pos ?? run.hound.pos); } }); let end = 0, last = 0;
   const playing: Playing = {
     get hands() { return run.state === 'comes' && run.out ? 'all' as const : 'walk' as const; },
     get prompt() { return run.offer ?? (run.state === 'turns' || (run.state === 'comes' && !run.out) ? { press: 'walk' as const, text: 'Out through a window, on to the ledge' } : null); },
@@ -95,7 +97,7 @@ export const hound: Beat = ({ game, fresh, tries }) => {
       return run.state === 'beaten' && (end += dt) > 1.6 ? 'done' : 'on';
     },
     draw(dt) { const h = run.hound; crowd.draw(run.state === 'runs' || run.state === 'turns' ? [{ x: h.pos.x, y: 0, z: h.pos.z, facing: h.facing, stance: 'run' }] : [], dt); },
-    stop() { run.stop(); game.scene.remove(crowd.group, drops); },
+    stop() { bare(); run.stop(); game.scene.remove(crowd.group, drops); },
   };
   return Object.assign(playing, { chase: run });
 };
