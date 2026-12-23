@@ -20,6 +20,7 @@ import type { TroubleAt } from './open/trouble';
 import type { WayOut } from './open/ways';
 import type { RaceAt } from '../life/race-posts';
 import type { RoundAt } from '../life/rivets';
+import type { BreathAt } from '../life/breaths';
 import type { Gambling } from '../life/table-look';
 import type { Visit } from './visit';
 
@@ -41,7 +42,7 @@ export interface Ground {
   /** Middles of quiet ground, as round a town's shops: within ten metres nobody waits for him, and nobody follows him in */ quiet?: readonly Vec[]; /** where its smith buys and sells */ smith?: Vec;
   rares: readonly Rare[]; /** room for somebody in trouble (src/zone/open/trouble.ts) */ trouble?: TroubleAt; /** its ways out to other places, on foot (src/zone/open/ways.ts) */ ways?: readonly WayOut[];
   /** what there is to be found here (src/zone/open/explore.ts) */ finds?: Finds;
-  /** its races over the roofs (src/zone/open/races.ts) */ races?: readonly RaceAt[]; /** its rounds: a row of rivets, the bad one found by ear (src/zone/open/rounds.ts) */ rounds?: readonly RoundAt[]; /** where they play for coins (src/zone/open/tables.ts) */ tables?: readonly Gambling[];
+  /** its races over the roofs (src/zone/open/races.ts) */ races?: readonly RaceAt[]; /** its rounds: a row of rivets, the bad one found by ear (src/zone/open/rounds.ts) */ rounds?: readonly RoundAt[]; /** a bed whose machine has stopped: he breathes for whoever lies there, by hand and on the beat (src/zone/open/breaths.ts) */ breaths?: readonly BreathAt[]; /** where they play for coins (src/zone/open/tables.ts) */ tables?: readonly Gambling[];
   /** what he pulls and lets go again, by a hold (src/zone/open/levers.ts); `show`: the name its own look knows it by, `on` and `off` */ levers?: readonly { id: string; at: Vec; /** m */ reach?: number; /** s */ hold?: number; /** the word that pulls it */ on: string; /** the word that lets it go */ off: string; show: string }[];
   /** who lives there (src/zone/open/people.ts) */ people?: People;
 }

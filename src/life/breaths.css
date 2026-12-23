@@ -1,0 +1,6 @@
+/* The beat, for whoever plays without sound: a ring that closes on another one, and is there on the click. Slow, and nothing in it flashes. */
+.breath-beat { position: fixed; left: 50%; top: 30%; width: 96px; height: 96px; margin: -48px 0 0 -48px; pointer-events: none; z-index: 5; }
+.breath-beat i { position: absolute; inset: 24px; border: 3px solid rgb(236 246 243 / .9); border-radius: 50%; box-shadow: 0 0 0 1px rgb(8 20 18 / .5), inset 0 0 0 1px rgb(8 20 18 / .5); }
+.breath-beat i + i { inset: 0; border: 2px solid rgb(120 232 200 / .95); }
+.breath-beat b { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 6px; font: 600 15px/1.2 system-ui, sans-serif; color: #eef7f4; text-shadow: 0 1px 3px #000, 0 0 8px #000; white-space: nowrap; }
+@media (max-height: 480px) { .breath-beat { top: 34%; } }

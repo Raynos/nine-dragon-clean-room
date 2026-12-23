@@ -20,3 +20,5 @@ export class Breath {
   get swell(): number { return swell(this.t); }
   get click(): boolean { return onClick(this.t); }
 }
+/** The one the clinic street breathes by. The street moves it on (src/districts/white-wards/look.ts); whoever does something on its beat reads where it is */
+export const STREET = new Breath();
