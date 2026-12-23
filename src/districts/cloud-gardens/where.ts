@@ -4,6 +4,8 @@ export type XZ = readonly [number, number];
 export interface Rect { x0: number; x1: number; z0: number; z1: number }
 /** the garden's floor, the upper landing's */ export const Y = 412, TOP = 421.6;
 export const GARDEN: Rect = { x0: 205.92, x1: 235.4, z0: -143.52, z1: -115.52 };
+/** The city's own floor ends before the garden does, along the white wall and at the south-west corner: under these the garden brings its own, or he sinks half a metre through the paving */
+export const FLOORS: readonly Rect[] = [{ x0: 205.92, x1: 235.4, z0: -117.2, z1: -115.52 }, { x0: 205.92, x1: 214.2, z0: -143.52, z1: -142.4 }];
 /** the red bridge from the ballroom comes in here: the middle of its way, and how wide it is */
 export const BRIDGE = { z: -123.77, wide: 4.4 } as const;
 /** the white wall with the round gate in it: its face, and from where to where */

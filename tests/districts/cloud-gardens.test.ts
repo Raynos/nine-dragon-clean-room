@@ -1,14 +1,23 @@
 // Cloud Gardens' first garden: it stays within what a district may cost, its spots are free, and one can walk from the round gate to the tea house and the stair.
-import { expect, test } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, test, vi } from 'vitest';
 import { card } from '../../src/districts/cloud-gardens/card';
 import { grown, shapes, solidsOf } from '../../src/districts/cloud-gardens/shapes';
-import { GARDEN, TEA, Y, within } from '../../src/districts/cloud-gardens/where';
+import { FLOORS, GARDEN, TEA, TOP, Y, within } from '../../src/districts/cloud-gardens/where';
 import { people } from '../../src/districts/cloud-gardens/people';
 import { zone } from '../../src/districts/cloud-gardens/zone';
 import { finds } from '../../src/districts/cloud-gardens/finds';
 import { AT } from '../../src/districts/cloud-gardens/spout';
 import { hum, water } from '../../src/districts/cloud-gardens/sound';
+import { things } from '../../src/districts/cloud-gardens/things';
+import { layLuggage, LUGGAGE, type LuggageName } from '../../src/look/catalogue/luggage';
+import { openFinds, type FindsName } from '../../src/look/catalogue/finds';
+import { Green } from '../../src/look/green/green';
 import { Shape } from '../../src/look/parts/shape';
+
+// the real sets from the disk; only their pictures are blank
+vi.mock('../../src/look/pictures', async (real) => ({ ...await real<object>(), pictureAt: async () => new (await import('three/webgpu')).Texture() }));
+vi.stubGlobal('fetch', async (url: string) => new Response(new Uint8Array(readFileSync(`${process.cwd()}${url.split('?')[0]!}`))));
 
 const hits = (x: number, z: number, r: number): number => solidsOf().findIndex((b) => b.y + b.hy > Y + .2 && b.y - b.hy < Y + 1.8 && Math.abs(x - b.x) < b.hx + r && Math.abs(z - b.z) < b.hz + r);
 test('it costs no more than 240,000 triangles and 40 lamps', () => {
@@ -35,4 +44,16 @@ test('the hum of the city is gone on the grass and there on the bridge, and the 
   const at = (x: number, z: number) => ({ x, y: 412.03, z });
   expect(hum(at(217, -133))).toBe(0); expect(hum(at(218, -119))).toBe(0); expect(hum(at(200, -123.77))).toBe(1); expect(hum(at(217, -123.77))).toBeGreaterThan(.2); expect(hum(at(217, -123.77))).toBeLessThan(.8);
   expect(water(at(224.6, -125.2))).toBeGreaterThan(water(at(210, -125.2))); expect(water(at(210, -125.2))).toBeGreaterThan(water(at(210, -140)));
+});
+test('every find can be laid, in a colour that it has, and so can all that stands in the garden', async () => {
+  const bags = finds.hidden.filter((h) => h.look in LUGGAGE), set = await openFinds(); expect(bags.length).toBeGreaterThan(0);
+  const { triangles } = await layLuggage(bags.map((h) => ({ name: h.look as LuggageName, paint: h.paint, at: [h.on!.at.x, h.on!.at.y, h.on!.at.z] as const }))); expect(triangles).toBeGreaterThan(0);
+  for (const h of finds.hidden) if (!(h.look in LUGGAGE)) expect(set.put(new Green(), h.look as FindsName), h.id).toBeGreaterThan(0);
+  expect((await things()).length).toBe(4);
+});
+test('there is floor under all of the garden, and under every find', () => {
+  // the city's slabs at y 412 and the landing's at 421.6, as they were measured (54ab8281)
+  const slabs = [{ x0: 213.8, x1: 235.4, z0: -143.518, z1: -117 }, { x0: 205.925, x1: 213.8, z0: -122.929, z1: -116.309 }, { x0: 205.925, x1: 213.8, z0: -136.129, z1: -129.509 }, { x0: 205.925, x1: 213.8, z0: -129.529, z1: -122.909 }, { x0: 205.925, x1: 213.8, z0: -142.729, z1: -136.109 }], top = { x0: 227.7, x1: 235.9, z0: -122.82, z1: -117.74 };
+  for (let x = GARDEN.x0 + .1; x < GARDEN.x1; x += .25) for (let z = GARDEN.z0 + .1; z < GARDEN.z1; z += .25) expect([...slabs, ...FLOORS].some((q) => within(q, x, z)), `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(true);
+  for (const { id, on } of [...finds.views, ...finds.hidden]) expect(on!.at.y > TOP - 1 ? within(top, on!.at.x, on!.at.z, -.3) : within(GARDEN, on!.at.x, on!.at.z, -.3), id).toBe(true);
 });

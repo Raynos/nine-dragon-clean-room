@@ -9,7 +9,7 @@ import { redBridge } from './bridge';
 import { bamboo, blades, cloudPine, hedge } from './plants';
 import { STOPS } from './puts';
 import { RAILS, WALLS, edges, floor, gate, stairs, stoneLantern, teaHouse } from './stone';
-import { BRIDGE, CLOUDS, GATE, HEDGES, LAWNS, PIER, Y } from './where';
+import { BRIDGE, CLOUDS, FLOORS, GATE, HEDGES, LAWNS, PIER, Y } from './where';
 
 export const LANTERNS: readonly (readonly [number, number])[] = [[208.9, -121.5], [217.6, -121.6], [225.2, -121.6], [208.7, -141.3], [224.9, -141.6]];
 interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number }
@@ -31,5 +31,5 @@ export function grown(s: Shape): Green {
 }
 export const shapes: Shapes = () => {
   const s = new Shape(), wet = new Shape(), far = new Shape(); floor(wet, s); gate(s, true); edges(s); teaHouse(s); stairs(s); redBridge(far); for (const [x, z] of LANTERNS) stoneLantern(s, x, z); const green = grown(s), solids = solidsOf();
-  return { look: { shapes: { 'cloud-gardens': s, 'red-bridge': far }, wet, green }, lamps: [...s.lamps, ...far.lamps], prints: [], solids: solids.filter((q) => q.hy > .8 && q.hx * q.hz > .1), ground: { solids: solids.map((q): Solid => ({ ...q, tone: 'wall' })) } };
+  return { look: { shapes: { 'cloud-gardens': s, 'red-bridge': far }, wet, green }, lamps: [...s.lamps, ...far.lamps], prints: [], solids: solids.filter((q) => q.hy > .8 && q.hx * q.hz > .1), ground: { solids: [...solids.map((q): Solid => ({ ...q, tone: 'wall' })), ...FLOORS.map((q): Solid => ({ ...box(q.x0, q.x1, Y - .58, Y, q.z0, q.z1), tone: 'floor' }))] } };
 };
