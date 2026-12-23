@@ -13,7 +13,7 @@ import { COURSE } from '../../src/districts/coffin-row/race';
 import { STAIRS, stairs } from '../../src/districts/coffin-row/stairs';
 import { play } from '../../src/kit/room';
 import { rooms } from '../../src/kit/rooms/homes';
-import { balconyGuard, guards, railLines, railSolids } from '../../src/districts/coffin-row/way';
+import { balconyGuard, guards, railLines, railSolids, roofGuard } from '../../src/districts/coffin-row/way';
 import { Shape } from '../../src/look/parts/shape';
 import { rockAt } from '../../src/districts/coffin-row/face';
 import { HIGH as TALL, linings, MOUTHS, WIDE } from '../../src/districts/coffin-row/mouths';
@@ -131,5 +131,12 @@ it('whoever fights one crew does not wake another: far apart on a road, a whole 
       const way = same ? along : Math.min(...stairs.map((z) => to(a, z) + 25 + to(b, z))); expect(way, `${a.id} and ${b.id}`).toBeGreaterThan(Math.max(range(a), range(b)));
       if (!same) expect(Math.max(b.box.min.y - a.box.max.y, a.box.min.y - b.box.max.y), `${a.id} under ${b.id}`).toBeGreaterThan(3);
     }
+  }
+});
+it('holds him on the roof he comes out on: each side of it that lies over the gorge', () => {
+  // (95 m down from there on 23 December: a leap out of the railing's gap went past the roof as well)
+  for (const [x, z, ox, oz] of [[0, 5.6, 0, 1], [1.2, 5.6, 1, 0], [-1.2, 5.6, -1, 0]] as const) {
+    const g = roofGuard().find((q) => { const p = into(q); return ox ? Math.sign(p.x) === ox && Math.abs(p.x) > 1 : p.z > 6; })!, p = into(g), turn = 2 * Math.atan2(g.rot!.y, g.rot!.w), drop = into({ x: g.x + Math.sin(turn) * g.edge!, y: g.y, z: g.z + Math.cos(turn) * g.edge! });
+    expect((drop.x - p.x) * ox + (drop.z - p.z) * oz, `${ox}, ${oz}`).toBeGreaterThan(.99); expect(g.y - g.hy).toBeLessThan(157.7); expect(g.y + g.hy).toBeGreaterThan(165); expect(Math.abs(x) < 1.6 && z < 6.2).toBe(true);
   }
 });

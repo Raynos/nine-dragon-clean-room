@@ -2,9 +2,10 @@
 import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { STANDS } from './climb';
+import { over } from '../engine-row/edge';
+import { HOMES, STANDS } from './climb';
 import { boards, DEEP, HIGH, LOW, onPlate, type Plate } from './roads';
-import { into, LOWER, on, solidOf } from './where';
+import { into, LOWER, on, out, solidOf, UPPER } from './where';
 
 type RGB = readonly [number, number, number];
 const PLANKS: readonly RGB[] = [[1.02, .8, .62], [1.18, .95, .76], [.86, .7, .58], [1.3, 1.08, .86]], LOG: Paint = { scan: 'wood-dark', tint: [1.35, 1.02, .78], wet: .3, grime: .5 }, HAND: Paint = { scan: 'wood-planks', tint: [1.3, .98, .7], wet: .25, grime: .3 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .54, .5], wet: .4, grime: .5 };
@@ -78,3 +79,5 @@ export function roads(s: Shape): void {
   [LOW, HIGH].forEach((road, k) => road.forEach((p, i) => deck(s, p, i + k * 20))); for (const line of railLines()) rail(s, line);
   boards().forEach(({ at, long, thick, turn }, j) => s.at(at, turn, () => { const n = Math.max(2, Math.round(long / .17)); for (let i = 0; i < n; i++) s.box([-long / 2 + long * i / n + .006, -thick + .024, -HALF + .02 * (i % 3)], [-long / 2 + long * (i + 1) / n - .006, .024, HALF - .03 * (i % 2)], plank(i + j * 7 + 900), { bevel: .006, shift: i }); }));
 }
+/** The roof of the third home, on to which he comes out through the railing's gap: a leap from there went past everything, 95 m down. Held on its three open sides, on foot only */
+export const roofGuard = (): Solid[] => { const { x: [x0, x1], y: [, top], z: [, z] } = HOMES[2]!.box, at = (x: number, q: number): readonly [number, number] => { const p = out(x, 0, q); return [p.x, p.z]; }, back = 4.4, low = LOWER + top; return [over(at(x0, z), at(x1, z), low, 1, UPPER + 8), over(at(x1, z), at(x1, back), low, 1, UPPER + 8), over(at(x0, back), at(x0, z), low, 1, UPPER + 8)]; };

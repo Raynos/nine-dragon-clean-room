@@ -15,7 +15,7 @@ import { growth, rock } from './rock';
 import { stairs } from './stairs';
 import { counters, stalls } from './stalls';
 import { things } from './things';
-import { balconyGuard, guards, railSolids, roads, workLamps } from './way';
+import { balconyGuard, guards, railSolids, roads, roofGuard, workLamps } from './way';
 import { BAY, INTO_CITY, solidOf } from './where';
 import { zone } from './zone';
 
@@ -38,6 +38,6 @@ export async function load(_: Asked): Promise<Looks> {
   });
   return {
     look: { rock: rock(142.5, 173, -126.5, -49.5), green: growth(), shapes: { 'coffin-row-homes': inner, 'coffin-row-way': way, 'coffin-row-low': low, 'coffin-row-high': high }, movers: [{ shape: front, at: shown(() => !cut.inside) }, { shape: before, at: shown(() => !cut.under) }, ...hung] },
-    things: typeof document === 'undefined' ? [] : await things(), lamps: [...inner.lamps, ...way.lamps, ...lamps()], solids: [...HOMES.map((h) => solidOf(h.box)), ...STANDS.filter((q) => q.what === 'balcony').map((b) => solidOf(b))], ground: { solids: [...rails(), ...railSolids(), ...guards(), balconyGuard(), ...boardSolids(), ...counters(), ...letterSolids()] }, zone, begin: (game) => climbs(game, cut),
+    things: typeof document === 'undefined' ? [] : await things(), lamps: [...inner.lamps, ...way.lamps, ...lamps()], solids: [...HOMES.map((h) => solidOf(h.box)), ...STANDS.filter((q) => q.what === 'balcony').map((b) => solidOf(b))], ground: { solids: [...rails(), ...railSolids(), ...guards(), balconyGuard(), ...roofGuard(), ...boardSolids(), ...counters(), ...letterSolids()] }, zone, begin: (game) => climbs(game, cut),
   };
 }
