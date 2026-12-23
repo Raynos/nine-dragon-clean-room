@@ -1,7 +1,7 @@
 // Shaders in the background: nobody waits for one while drawing, and all() ends only when the last is there and no picture asks for more.
 import { expect, it } from 'vitest';
 import * as THREE from 'three/webgpu';
-import { inBackground } from '../../src/look/ready';
+import { firstPictures, inBackground } from '../../src/look/ready';
 
 const rest = (ms: number) => new Promise((done) => setTimeout(done, ms));
 function chip(webgpu = true) {
@@ -57,4 +57,11 @@ it('waits for him, and not for the wall', async () => {
   const { ready, picture, pictures, comes, him, skin, clothes, head, hat } = street(); let stands = false; void ready.stands(him, pictures).then(() => { stands = true; });
   await picture(); await picture(); await picture(); await rest(30); await comes(head, hat, skin); await picture(); await picture(); await rest(30); expect(stands).toBe(false);
   await comes(clothes); await rest(30); expect(stands).toBe(false); await picture(); await picture(); await rest(30); expect(stands).toBe(true); expect(ready.here).toBe(4);
+});
+
+it("waits for the lamps' light when the shaders are there already, and lets the eye measure after it", async () => {
+  const steps: string[] = []; let came = false, pictures = 0, over = false; const draws = setInterval(() => { pictures++; }, 4);
+  void firstPictures({ arrived: () => { steps.push('arrived'); }, shaders: { all: async () => {} }, light: () => came, anew: () => { steps.push('eye'); }, pictures: () => pictures, step: (s) => { steps.push(s); } }).then(() => { over = true; });
+  await rest(60); expect(steps).toEqual(['arrived', 'heads', 'shaders']); expect(over).toBe(false);
+  came = true; await rest(90); expect(steps).toEqual(['arrived', 'heads', 'shaders', 'light', 'eye']); expect(over).toBe(true); clearInterval(draws);
 });
