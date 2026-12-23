@@ -9,13 +9,13 @@ export default [
   ['gang', 130, (w) => w.gang('kite-roofs.toll', [175, Y, -134], w.SOUTH, { men: 3 })],
   ['street', 90, (w) => w.again('on the street')],
   ['engine', 90, async (w) => { await w.put([179.8, 423, -172.6], w.SOUTH, 1800); const v = await w.is(); w.check('he lands on the wind engine', Math.abs(v.y - 420.8) < 0.5, w.text(v)); await w.again('on the engine'); }],
-  ['net', 90, async (w) => { await w.put([164.6, 393, -152], w.SOUTH, 1800); const v = await w.is(); w.check('he lies in the net', Math.abs(v.y - 390.45) < 0.5, w.text(v)); await w.again('in the net'); }],
+  ['net', 90, async (w) => { await w.put([164.6, 393, -152], w.SOUTH, 1800); const v = await w.is(); w.check('he lies in the net', Math.abs(v.y - 390.45) < 0.5, w.text(v)); /* (his save sets him on the street above, not in the net) */ await w.again('in the net', [171.3, Y, -150]); }],
   ['finds', 25, (w) => w.find([164.4, 390.7, -171.5], w.WEST, 'case in the net')],
   ['wind', 40, async (w) => {
     await w.put([171.2, Y, -158], w.WEST, 700); await w.p.keyboard.down('KeyW'); await w.wait(300); await w.p.keyboard.down('Space'); let top = 0, v = {}; const way = [];
     for (let i = 0; i < 90 && top <= 408; i++) { v = await w.is(); if (v.x < 166) await w.p.keyboard.up('KeyW'); if (i % 4 === 0) way.push(`${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.st}`); top = Math.max(top, v.y); await w.wait(100); }
     w.say('   his way:', way.join(' | ')); await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('Space'); w.check('the wind takes him up over the roofs', top > 405, `as high as ${top.toFixed(1)}, now ${w.text(v)}`);
-    v = await w.until((q) => q.st === 'move', 9); w.check('and he comes down alive', v.hp > 0, w.text(v));
+    await w.key('Space'); let was = Infinity; v = await w.until((q) => { const still = q.st === 'move' && Math.abs(q.y - was) < 0.02; was = q.y; return still; }, 12); w.check('he folds the umbrella and comes down alive, in the net or higher', v.hp > 0 && v.st === 'move' && v.y > 390, w.text(v));
   }],
   // the checker's two cases of 23 December: with the stick at rest he left the wind at its top, for a corner where a wall hid him; and a second leap that is held opened nothing
   ['rest', 60, async (w) => {
