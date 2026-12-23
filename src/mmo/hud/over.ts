@@ -33,7 +33,7 @@ export class Over {
   /** `holds`: is the key for the blade down? */
   constructor(private readonly holds: () => boolean = () => false) {}
   readonly root = h('div', 'mmo-over'); private readonly plates: Plate[] = []; private readonly free: HTMLElement[] = []; private readonly numbers: Number[] = []; private readonly v = new Vector3(); private side = 1; private readonly pointers: Pointer[] = []; private readonly signs: Sign[] = [];
-  clear(): void { this.said = null; this.off.clear(); for (const p of this.plates) { p.foe = null; p.el.hidden = true; } for (const p of [...this.pointers, ...this.signs]) p.el.hidden = true; this.lights(''); this.winded = false; this.used = false; for (const n of this.numbers.splice(0)) this.gone(n); }
+  clear(): void { this.said = []; this.off.clear(); for (const p of this.plates) { p.foe = null; p.el.hidden = true; } for (const p of [...this.pointers, ...this.signs]) p.el.hidden = true; this.lights(''); this.winded = false; this.used = false; for (const n of this.numbers.splice(0)) this.gone(n); }
   private gone(n: Number): void { n.el.remove(); this.free.push(n.el); }
 
   number(at: Vec, text: string, cls: string): void {
@@ -48,9 +48,9 @@ export class Over {
     else if (e.type === 'parry') this.number(e.at, e.precise ? 'Perfect parry' : 'Parried', 'word good'); else if (e.type === 'evade' && e.slip) this.number({ x: g.hero.pos.x, y: g.hero.pos.y + 1.7, z: g.hero.pos.z }, 'Dodged', 'word good'); else if (e.type === 'broken') this.number(over(e.foe), 'Staggered', 'word big');
   }
 
-  /** the box of what is being said, and how far (px) each of the goal's marks stands from its place because of it: it slides there, and back when nobody speaks */ private said: Frame | null = null; private readonly off = new Map<string, { x: number; y: number; way: -1 | 0 | 1 }>(); private dt = 0;
+  /** the boxes of what is being said and of what he can press (its words were under the arrow's metres), and how far (px) each of the goal's marks stands from its place because of it: it slides there, and back when nobody speaks */ private said: Frame[] = []; private readonly off = new Map<string, { x: number; y: number; way: -1 | 0 | 1 }>(); private dt = 0;
   private yields(s: { x: number; y: number }, cls: string): void {
-    const w = innerWidth, h = innerHeight, [l, r, t, b] = Math.min(w, h) < 500 ? SMALL : LARGE, o = this.off.get(cls) ?? { x: 0, y: 0, way: 0 as const }, to = aside(s.x, s.y, this.said, { x: w / 2, y: (t + h - b) / 2 }, { left: l, right: w - r, top: t * 0.7, bottom: h - b * 0.6 }, o.way), k = Math.min(1, this.dt * 14);
+    const w = innerWidth, h = innerHeight, [l, r, t, b] = Math.min(w, h) < 500 ? SMALL : LARGE, o = this.off.get(cls) ?? { x: 0, y: 0, way: 0 as const }, ways = this.said.map((box) => aside(s.x, s.y, box, { x: w / 2, y: (t + h - b) / 2 }, { left: l, right: w - r, top: t * 0.7, bottom: h - b * 0.6 }, o.way)), to = ways.find((q) => q.way) ?? { x: s.x, y: s.y, way: 0 as const }, k = Math.min(1, this.dt * 14);
     this.off.set(cls, { x: o.x + (to.x - s.x - o.x) * k, y: o.y + (to.y - s.y - o.y) * k, way: to.way }); const n = this.off.get(cls)!; s.x += n.x; s.y += n.y;
   }
   /** where on the screen it is; `out`: not in the picture, and then it is the place at the edge on the way to it, and `turn` the way there (rad) */
@@ -109,7 +109,7 @@ export class Over {
   /** `under`: what lies on top of the picture and has to be read, such as the frame of whom he fights. No name stands on it or behind it, nor on a prompt */
   draw(dt: number, g: Seen, under: readonly HTMLElement[] = []): void {
     // (at once when a frame or a prompt comes, or says something else: it is often there for a moment only. The strip under the big bar, with a boss's blow on it, is one of them, and so is what is said)
-    this.dt = dt; const asks = [...document.querySelectorAll('.hint-box:not([hidden]), .mmo-cast.on, .caption.on, #count:not([hidden])')], is = `${under.filter((e) => !e.hidden).length}|${asks.map((e) => e.textContent).join('|')}`; if ((this.framed -= dt) <= 0 || is !== this.asked) { this.framed = 0.15; this.asked = is; this.said = document.querySelector('.caption.on')?.getBoundingClientRect() ?? null; this.frames = [...under, ...asks].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); }
+    this.dt = dt; const asks = [...document.querySelectorAll('.hint-box:not([hidden]), .mmo-cast.on, .caption.on, #count:not([hidden])')], is = `${under.filter((e) => !e.hidden).length}|${asks.map((e) => e.textContent).join('|')}`; if ((this.framed -= dt) <= 0 || is !== this.asked) { this.framed = 0.15; this.asked = is; this.said = [...document.querySelectorAll('.caption.on, .hint-box:not([hidden])')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); this.frames = [...under, ...asks].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); }
     // (as the camera stands now, not as it stood in the last picture)
     g.camera.updateMatrixWorld();
     const { camera, fight, hero } = g, w = innerWidth, height = innerHeight, v = this.v, at = (x: number, y: number, z: number): boolean => { v.set(x, y, z).project(camera); v.x = (v.x * 0.5 + 0.5) * w; v.y = (0.5 - v.y * 0.5) * height; return v.z < 1 && v.z > -1; };

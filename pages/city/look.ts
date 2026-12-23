@@ -4,7 +4,7 @@
 //
 // Fifty years of rain lie on all of it (`worn`): stains, runs down the walls, rust on metal, coolers and cages at the windows, scrub and bare earth on the rock.
 //
-// Cost: one material for everything, so as many draws as the plain look; three reads of the one noise picture (src/look/noise.ts) a dot, and one of the letters.
+// Cost: one material for everything, so as many draws as the plain look; five reads of the one noise picture (src/look/noise.ts) a dot, and one of the letters.
 import * as THREE from 'three/webgpu';
 import { abs, attribute, cameraPosition, color, float, floor, fract, fwidth, hash, luminance, max, mix, normalWorld, positionWorld, select, smoothstep, step, texture, vec2, vec3 } from 'three/tsl';
 import { commonList } from '../../src/look/common';
@@ -30,8 +30,8 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
   // what the rain and the years left: broad stains, smaller ones, and what runs down a wall (0 none, 1 all)
   const noise = bakeNoise(), on = select(flat, p.xz, vec2(along, p.y)), askew = vec2(on.x.mul(0.81).sub(on.y.mul(0.59)), on.x.mul(0.59).add(on.y.mul(0.81))), big = texture(noise, askew.mul(0.021)), mid = texture(noise, askew.mul(0.13).add(vec2(0.31, 0.17)));
   // (and what one sees only from close by: grit, pores, small stones. Gone from 45 m on)
-  const close = smoothstep(45, 6, p.sub(cameraPosition as unknown as V).length()) as unknown as F, grit = texture(noise, askew.mul(0.37).add(vec2(0.53, 0.29))), pores = mix(float(1), grit.a.mul(0.34).add(0.8), close) as unknown as F;
-  const stain = smoothstep(0.4, 0.68, big.r.mul(0.6).add(mid.r.mul(0.4))) as unknown as F, patch = smoothstep(0.5, 0.6, big.g.mul(0.7).add(mid.g.mul(0.3))) as unknown as F, runs = smoothstep(0.5, 0.85, texture(noise, vec2(along.mul(0.053).add(mid.g.mul(0.012)), p.y.mul(0.011))).b).mul(smoothstep(0.42, 0.62, mix(big.g, mid.r, 0.45))).mul(select(flat, float(0), float(1))) as unknown as F;
+  const close = smoothstep(45, 6, p.sub(cameraPosition as unknown as V).length()) as unknown as F, grit = texture(noise, askew.mul(0.37).add(vec2(0.53, 0.29))), by = smoothstep(18, 4, p.sub(cameraPosition as unknown as V).length()) as unknown as F, fine = texture(noise, askew.mul(1.9).add(vec2(0.17, 0.71))), pores = mix(float(1), grit.a.mul(0.34).add(0.8), close).mul(mix(float(1), fine.a.mul(0.3).add(fine.r.mul(0.36)).add(0.68), by)) as unknown as F;
+  const stain = smoothstep(0.4, 0.68, big.r.mul(0.6).add(mid.r.mul(0.4)).add(grit.g.sub(0.5).mul(close).add(fine.r.sub(0.5).mul(by)).mul(0.2))) as unknown as F, /* (close by, paint and lime come off in flakes with an edge: they were soft clouds, like a picture out of focus) */ flake = grit.r.sub(0.5).mul(close).add(fine.r.sub(0.5).mul(by).mul(0.8)) as unknown as F, patch = smoothstep(mix(float(0.5), float(0.545), close), mix(float(0.6), float(0.555), close), big.g.mul(0.7).add(mid.g.mul(0.3)).add(flake.mul(0.16))) as unknown as F, runs = smoothstep(0.5, 0.85, texture(noise, vec2(along.mul(0.053).add(mid.g.mul(0.012)), p.y.mul(0.011))).b).mul(smoothstep(0.42, 0.62, mix(big.g, mid.r, 0.45))).mul(select(flat, float(0), float(1))) as unknown as F;
   const worn = (v: V): V => v.mul(mix(vec3(1.06, 1.05, 1.03), vec3(0.6, 0.6, 0.56), stain)).mul(runs.mul(0.42).oneMinus()).mul(mid.a.mul(0.16).add(0.92)).mul(pores) as unknown as V;
   let c = color(HEX[0]) as unknown as V; for (let i = 1; i < HEX.length; i++) c = select(as.greaterThan(i - 0.5), color(HEX[i]), c) as unknown as V;
   if (palette) {
