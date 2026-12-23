@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { card } from '../../src/districts/four-towers/card';
 import { people } from '../../src/districts/four-towers/people';
 import { zone } from '../../src/districts/four-towers/zone';
-import { DOOR, LANE, ROAD, ROCK, Y } from '../../src/districts/four-towers/plan';
+import { A, DOOR, LANE, OUT, ROAD, ROCK, Y } from '../../src/districts/four-towers/plan';
 import { type Flat, drawn, shapes, solidsOf } from '../../src/districts/four-towers/shapes';
 
 const gap = (b: Flat, x: number, y: number, z: number): number => { if (y + 1.8 < b.y - b.hy || y + .2 > b.y + b.hy) return 99; const dx = x - b.x, dz = z - b.z, c = Math.cos(b.yaw), s = Math.sin(b.yaw); return Math.hypot(Math.max(0, Math.abs(dx * c - dz * s) - b.hx), Math.max(0, Math.abs(dx * s + dz * c) - b.hz)); };
@@ -12,6 +12,10 @@ test('the road is free from end to end, 1.4 m to each side', () => { for (let z:
 test('one gets through the small door and to the end of the lane', () => {
   for (let x: number = DOOR.x - 1.5; x < DOOR.x + 1.2; x += .1) expect(clear(x, ROCK, DOOR.z + .06), `x ${x.toFixed(1)}`).toBeGreaterThan(.42);
   for (let x: number = LANE.x0 + 2; x < LANE.x1 - .9; x += .25) expect(clear(x, ROCK, -139.2), `x ${x}`).toBeGreaterThan(.8);
+});
+test('nobody falls out of the ballroom: its glass is closed all round but for the door to the bridge, and that is free', () => {
+  for (let i = 0; i < 720; i++) { const t = i / 360 * Math.PI, z = A.z + Math.cos(t) * 17.2, x = A.x + Math.sin(t) * 17.2; if (x > A.x && z > OUT.z0 - .1 && z < OUT.z1 + .1) continue; expect(clear(x, A.ball, z), `at ${i / 2} degrees`).toBeLessThan(.3); }
+  for (let x = 162; x < 169; x += .1) expect(clear(x, A.ball, A.z), `x ${x.toFixed(1)}`).toBeGreaterThan(1.5);
 });
 test('nobody is put into something solid at a named place', () => { for (const [name, { at }] of Object.entries(card.spots)) if (!name.endsWith('-keeper')) expect(clear(at.x, at.y, at.z), name).toBeGreaterThan(.45); });
 test('nobody who lives or waits here stands in something', () => {

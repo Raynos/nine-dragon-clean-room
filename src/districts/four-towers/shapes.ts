@@ -5,18 +5,24 @@ import { Shape } from '../../look/parts/shape';
 import { overWay } from '../../look/street/over-way';
 import type { Shapes } from '../../zone/city/shapes';
 import { lane, laneFloor } from './lane';
-import { A, B, BASIN, BENCHES, COLUMN, COLUMNS, COLUMNS_B, DOOR, HATCH, HEDGED, LANE, LOBBY, RAFT, ROAD, ROCK, TREE, TREES, Y, edge } from './plan';
+import { A, B, BASIN, BENCHES, COLUMN, COLUMNS, COLUMNS_B, DOOR, HATCH, HEDGED, LANE, LOBBY, OUT, RAFT, ROAD, ROCK, TREE, TREES, Y, edge } from './plan';
 import { furniture, paving, railRuns, rails, treeAt, water } from './road';
 import { gardenTower, tower } from './tower';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
 /** from one corner to the other */
 const span = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): Flat => ({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, yaw: 0 });
+/** the ballroom's glass, 80 m over the road: 32 panes all round, but for the hole to the red bridge */
+export function glass(): Flat[] {
+  const n = 32, r = A.r - .3, y = (A.ball + A.lid) / 2, hy = (A.lid - A.ball) / 2, step = Math.PI * 2 / n;
+  const panes = Array.from({ length: n }, (_, i) => i).filter((i) => i !== 7 && i !== 8).map((i): Flat => { const t = (i + .5) * step, q = r * Math.cos(step / 2); return { x: A.x + Math.sin(t) * q, y, z: A.z + Math.cos(t) * q, hx: r * Math.sin(step / 2) + .05, hy, hz: .11, yaw: t }; });
+  const wide = Math.sin(step) * r + .1; return [...panes, span(OUT.x - .4, A.ball, OUT.z1, OUT.x + .2, A.lid, A.z + wide), span(OUT.x - .4, A.ball, A.z - wide, OUT.x + .2, A.lid, OUT.z0)];
+}
 /** what of ours one bumps into or stands on */
 export function solidsOf(): Flat[] {
   const { x, z, wide, high } = DOOR, top = ROCK + LANE.high + .12, e = wide / 2;
   return [
-    ...railRuns().map(({ at: [a, , c], turn, long }): Flat => { const t = turn * Math.PI / 180; return { x: a + Math.cos(t) * long / 2, y: Y + .56, z: c - Math.sin(t) * long / 2, hx: long / 2, hy: .56, hz: .19, yaw: t }; }),
+    ...glass(), ...railRuns().map(({ at: [a, , c], turn, long }): Flat => { const t = turn * Math.PI / 180; return { x: a + Math.cos(t) * long / 2, y: Y + .56, z: c - Math.sin(t) * long / 2, hx: long / 2, hy: .56, hz: .19, yaw: t }; }),
     ...TREES.map((q) => span(treeAt(q) - TREE.half, Y, q - TREE.half, treeAt(q) + TREE.half, Y + .6, q + TREE.half)), ...TREES.map((q) => span(treeAt(q) - .08, Y + .6, q - .08, treeAt(q) + .08, Y + 2, q + .08)),
     ...BENCHES.map((q) => span(treeAt(q) - .34, Y, q - .95, treeAt(q) + .14, Y + .5, q + .95)), /* (higher than its rim, or he walks up and stands on the water) */ span(BASIN.x0, Y, BASIN.z0, BASIN.x1, Y + .95, BASIN.z1),
     // the lobby's glass, the columns, the garden wall with its hole and the open leaf
