@@ -5,7 +5,7 @@ was half carried up, herbs in tins. One painted sheet of its own, four cut-outs 
 import math, os, random, sys
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kit import add, both, by, flat, kit, sub, unit, write, TAU, W
+from kit import add, both, by, cross, flat, kit, sub, unit, write, TAU, W
 from ward import smooth
 PAINTED, OUT = sys.argv[1:3]
 CELLS = ['green', 'cream', 'bench', 'pine', 'lacquer', 'lotus', 'tiles', 'zinc', 'quilt', 'trunk', 'bamboo', 'wicker', 'herbs', 'tin', 'plumes', 'brass']
@@ -80,13 +80,19 @@ def left_trunk(m):
     """what was to be fetched with the second walk: a small trunk with a rolled mat on it, .66 x .36, .52 high"""
     lidded(m, .62, .32, .34, (1.1, 1.05, 1)); m.turned('tick', (0, .42, .01), [(.0, -.33), (.094, -.325), (.1, -.3), (.1, .3), (.094, .325), (0, .33)], 11, 'x', (1, .95, .9), rep=2); [m.tube('cord', [(x, .42 + math.cos(a / 8 * TAU) * .1, .01 + math.sin(a / 8 * TAU) * .1) for a in range(8)], .007, 4, .12, closed=True) for x in (-.18, .19)]
 def bush(m, at, R, h, seed, tint=W):
-    r = random.Random(seed); m.pillow('herbs', add(at, (0, 0, 0)), (R * 1.7, h * .85, R * 1.6), 4, 2.4, by(tint, .8), 1)
-    for i in range(16): a = i / 16 * TAU * 2 + r.uniform(-.3, .3); l = r.uniform(.6, 1.15); c, s = math.cos(a), math.sin(a); q = add(at, (c * R * .35, h * .45, s * R * .35)); e = add(q, (c * R * l, h * r.uniform(.35, .75), s * R * l)); w = (-s * .03, 0, c * .03); u = r.uniform(.05, .6); both(m, 'herbs', sub(q, w), add(q, w), add(e, by(w, .5)), sub(e, by(w, .5)), uv=((u, .9), (u + .3, .9), (u + .3, .3), (u, .3)), tint=by(tint, r.uniform(.85, 1.25)), n=[unit((c * .5, 1, s * .5))] * 4)
+    """mint or coriander: pointed leaves all round a low dark bush"""
+    r = random.Random(seed); m.pillow('herbs', at, (R * 1.75, h * .62, R * 1.75), 3, 2, by(tint, .62), 1); G = TAU * .381966; n = 44
+    for i in range(n):
+        t = (i + .5) / n; up = 1 - t * .95; a = i * G; c, s = math.cos(a), math.sin(a); f = math.sqrt(max(0, 1 - up * up)); o = (c * f, up, s * f); q = add(at, (c * f * R * .72, h * (.12 + .5 * up), s * f * R * .72)); l = R * r.uniform(.5, .8); d = unit(add(by(o, .8), (r.uniform(-.3, .3), .35, r.uniform(-.3, .3)))); w = by(unit(cross(d, o) if abs(cross(d, o)[0]) + abs(cross(d, o)[2]) > .05 else (s, 0, -c)), l * .3); k = add(q, by(d, l * .45)); u, v = r.uniform(.42, .8), r.uniform(.2, .8); both(m, 'herbs', q, add(k, w), add(q, by(d, l)), sub(k, w), uv=((u, v + .14), (u + .09, v), (u, v - .14), (u - .09, v)), tint=by(tint, r.uniform(.8, 1.3)), n=[unit(add(o, (0, .5, 0)))] * 4)
+def onions(m, at, R, h, seed):
+    """spring onions: thin blades that lean apart"""
+    r = random.Random(seed)
+    for i in range(20): a = i * TAU * .381966; k = math.sqrt((i + .5) / 20) * R * .75; c, s = math.cos(a) * k, math.sin(a) * k; l = h * r.uniform(.75, 1.25); g = r.uniform(.6, 1.5); m.tube('herbs', [add(at, (c, 0, s)), add(at, (c * (1 + g * .5), l * .6, s * (1 + g * .5))), add(at, (c * (1 + g * 1.5), l, s * (1 + g * 1.5)))], lambda t: .0062 * (1 - t * .85), 3, .3, by((1.0, 1.1, .85), r.uniform(.75, 1.25)))
 def can(m, at, R, h, tint=W): m.turned('tin', at, [(R * .96, 0), (R, .01), (R, h), (R * .93, h), (R * .9, h - .03)], 11, rep=2, tint=tint); flat(m, 'soil', [add(at, (math.cos(i / 9 * TAU) * R * .92, h - .025, math.sin(i / 9 * TAU) * R * .92)) for i in range(9)], add(at, (0, h - .02, 0)), (0, 1, 0), (.35, .28, .22))
 def herb_tins(m):
     """spring onions, mint and coriander in old tins on a plank over two bricks; .95 x .28, .55 high"""
     [m.outside('soil', (x - .06, 0, -.1), (x + .06, .12, .1), 'xXzZ', (.8, .45, .35)) for x in (-.33, .33)]; m.stick('bench', (-.47, .135, 0), (.47, .135, 0), .25, .03, (0, 0, 1), size=.95)
-    for x, z, R, h, H, s, t in ((-.31, .0, .105, .2, .2, 3, W), (-.03, .01, .1, .15, .24, 4, (.95, 1.08, .85)), (.2, -.02, .075, .17, .16, 7, (1.1, 1.05, .75)), (.38, .03, .07, .11, .13, 9, (.85, 1.0, .9))): can(m, (x, .15, z), R, h, {3: (1, .97, .95), 4: (.5, .72, .62), 7: (.95, .62, .5), 9: (.55, .66, .85)}[s]); bush(m, (x, .15 + h - .03, z), R, H, s, t)
+    for x, z, R, h, H, s in ((-.31, .0, .105, .2, .22, 3), (-.03, .01, .1, .15, .2, 4), (.2, -.02, .08, .17, .15, 7), (.38, .03, .07, .11, .17, 9)): can(m, (x, .15, z), R, h, {3: (1, .97, .95), 4: (.5, .72, .62), 7: (.95, .62, .5), 9: (.55, .66, .85)}[s]); (onions if s in (3, 9) else bush)(m, (x, .15 + h - .03, z), R, H, s)
 def garment(m, x, w, h, mat, tint, sleeves, y0, z0, ph):
     P = lambda u, v: (x + (u - .5) * w * (1 + .06 * v), y0 - h * v, z0 + .028 * math.sin(u * 7 + ph) * (.3 + v) + .02 * v); n, k = 4, 2
     for i in range(n):
