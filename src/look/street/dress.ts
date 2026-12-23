@@ -215,11 +215,15 @@ function toWall(plan: StreetPlan, end: V3, dx: number, dz: number, best: number,
   for (const f of plan.fronts) { if (f.kind === 'rail' || f.top < tall) continue; const ex = f.right[0] - f.left[0], ez = f.right[1] - f.left[1], d = dx * ez - dz * ex; if (Math.abs(d) < Math.hypot(ex, ez) * .5) continue; const wx = f.left[0] - end[0], wz = f.left[1] - end[2], t = (wx * ez - wz * ex) / d, u = (wx * dz - wz * dx) / d; if (t > .02 && t < best && u > 0 && u < 1) best = hit = t; }
   return hit;
 }
+/** How much higher the way gets within the lens's reach: a wire hung by the stair under it went across the picture of whoever stood on the landing, as a black bar. */
+function above(plan: StreetPlan, p: V3): number {
+  let top = p[1]; for (let i = 1; i < plan.way.length; i++) for (let k = 0; k <= 8; k++) { const a = plan.way[i - 1]!.at, b = plan.way[i]!.at, at = (j: 0 | 1 | 2): number => a[j] + (b[j] - a[j]) * k / 8; if (Math.hypot(at(0) - p[0], at(2) - p[2]) < 6 && at(1) - p[1] < 4) top = Math.max(top, at(1)); } return top - p[1];
+}
 /** A lamp on a wire from wall to wall, every 9 m or so where the way has walls on both sides: without it a wide stair is black in its middle. */
 function wires(plan: StreetPlan, q: Strip, hung: Hung[]): void {
   const long = q.to - q.from; if (q.a.over !== undefined || !long) return; const EVERY = 9, r = dice(plan.seed + Math.round(q.from * 13));
   for (let k = Math.ceil((q.from - 4.5) / EVERY); k * EVERY + 4.5 < q.to; k++) {
-    const t = (k * EVERY + 4.5 - q.from) / long, mix = (a: number, b: number): number => a + (b - a) * t, p: V3 = [mix(q.a.at[0], q.b.at[0]), mix(q.a.at[1], q.b.at[1]), mix(q.a.at[2], q.b.at[2])], n = [mix(q.na[0], q.nb[0]), mix(q.na[1], q.nb[1])], l = Math.hypot(n[0]!, n[1]!) || 1, x = n[0]! / l, z = n[1]! / l, high = 4.6 + r() * .5, a = toWall(plan, p, x, z, 9, p[1] + high + .3), b = toWall(plan, p, -x, -z, 9, p[1] + high + .3);
+    const t = (k * EVERY + 4.5 - q.from) / long, mix = (a: number, b: number): number => a + (b - a) * t, p: V3 = [mix(q.a.at[0], q.b.at[0]), mix(q.a.at[1], q.b.at[1]), mix(q.a.at[2], q.b.at[2])], n = [mix(q.na[0], q.nb[0]), mix(q.na[1], q.nb[1])], l = Math.hypot(n[0]!, n[1]!) || 1, x = n[0]! / l, z = n[1]! / l, low = 4.6 + r() * .5, walls = (h: number): readonly [number, number] => [toWall(plan, p, x, z, 9, p[1] + h + .3), toWall(plan, p, -x, -z, 9, p[1] + h + .3)], over = low + above(plan, p), up = walls(over), high = up[0] && up[1] ? over : low, [a, b] = walls(high);
     if (a && b && !(plan.sky && p[1] + high > plan.sky(p[0], p[2]))) hung.push({ part: 'wire', at: [p[0] - x * b, p[1] + high, p[2] - z * b], turn: Math.atan2(-z, x) * 180 / Math.PI, ask: { seed: Math.round(r() * 1e4), wide: a + b, out: b + (r() - .5) * 1.6, open: r() < .25 } });
   }
 }
@@ -284,6 +288,8 @@ export function inTheLens(plan: StreetPlan, pieces: readonly Piece[]): Turned[] 
   const out: Turned[] = [];
   for (const q of pieces.flatMap((p) => p.hung)) {
     let w = 0, d = 0, down = 0, up = 0; const a = q.ask;
+    // (the lamp on its wire, and not the wire: a hand's breadth before the lens its light was a third of the picture)
+    if (q.part === 'wire') { const t = q.turn * Math.PI / 180, x = a.out!, y = q.at[1] - .32 * Math.sin(x / a.wide! * Math.PI) - .33, at = [q.at[0] + Math.cos(t) * x, q.at[2] - Math.sin(t) * x] as const; if (y - onWay(plan.way, at[0], at[1]).y < 5.5) out.push({ x: at[0], y, z: at[1], hx: .26, hy: .2, hz: .26, rot: turned(q.turn) }); continue; }
     if (q.part === 'awning') { w = a.wide ?? 3.9; d = a.reach ?? 2.6; down = 1.4; } else if (q.part === 'roof') { w = a.wide ?? 2.4; d = 1; down = .5; } else if (q.part === 'shop') { w = (a.wide ?? 3.6) + .5; d = 1.4; down = -2.45; up = 3.35; } else if (q.part === 'balcony') { w = a.wide ?? 2.6; d = 1.1; down = .2; up = 1.1; } else if (q.part === 'cage') { w = a.wide ?? 1.6; d = .55; up = a.high ?? 1.5; } else if (q.part === 'cooler') { w = .85; d = .45; up = .6; }
     else if (q.part === 'painted' && q.out) { const [wide, high] = CUT[q.sign!].size; w = .12; d = wide + .4; down = up = high / 2; } else if (q.part === 'neon') { w = d = a.high! * 1.2; down = up = a.high! / 2; } else continue;
     if (q.at[1] - down - onWay(plan.way, q.at[0], q.at[2]).y > 5.5) continue; const t = q.turn * Math.PI / 180;
