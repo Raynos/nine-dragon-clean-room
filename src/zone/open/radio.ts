@@ -41,7 +41,7 @@ export default {
         lens(dt) { zoom += dt / .7; return eye(game.camera.aspect < 1); }, skip() { over = true; }, stop() { on = false; finger.stop(); },
       };
     };
-    o.marks([{ id: 'radio', kind: 'activity', at, name: 'Radio' }]); o.offers([{ id: 'radio', at: stand.at, reach: 1.1, word: 'Tune the radio', press: () => { o.plays(plays()); } }]);
+    o.marks([{ id: 'radio', kind: 'activity', at, name: 'Radio' }]); o.offers([{ id: 'radio', at: stand.at, reach: 0.8, word: 'Tune the radio', press: () => { o.plays(plays()); } }]);
     return {
       draw(dt) {
         const p = game.hero.pos, d = Math.hypot(p.x - at.x, p.y - at.y, p.z - at.z);
