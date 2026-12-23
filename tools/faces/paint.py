@@ -375,7 +375,7 @@ seam = distance_transform_edt(inside) < 2
 gu[seam] = gv[seam] = 0
 
 # ---- shine: oil on the brow and nose, wet lids and lips, dull stubble
-brow = np.exp(-((x / 34) ** 2)) * step(12, 34, y) * step(62, 44, y) * (pos[..., 2] > 0)
+brow = np.exp(-((x / 34) ** 2)) * step(12, 34, y) * step(62, 44, y) * step(-22, 8, pos[..., 2])
 red = colour[..., 0] / np.maximum(colour[..., 1], .01)
 mouth = step(1.05, 1.35, red / np.median(red[cheek])) * (np.abs(y + 76) < 16) * (x < 30) * (pos[..., 2] > 0)
 mouth = gaussian_filter(mouth.astype(np.float32), 4)
