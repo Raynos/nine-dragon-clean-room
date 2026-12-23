@@ -14,7 +14,7 @@ export const PLAN: StreetPlan = {
   fronts: [
     home('home 1', .1, 8, CLOSE, { doors: [door('home 1 a', 2), door('home 1 b', 6.1)] }),
     ...BAYS.map((b, i) => home(`bay ${i}`, b.from, b.to, BACK, { ground: 'blank', tidy: true })),
-    home('home 2', 34, 41.7, CLOSE, { doors: [door('home 2 a', 1.8), door('home 2 b', 5.9)] }), home('home 3', 41.9, 50.1, CLOSE, { doors: [door('home 3 a', 6.3)], ground: 'shops', sells: ['hardware', 'tea'] }), home('home 4', 50.3, 58.4, CLOSE, { doors: [door('home 4 a', 2.1), door('home 4 b', 6)] }),
+    home('home 2', 34, 41.7, CLOSE, { doors: [door('home 2 a', 1.8), door('home 2 b', 5.9)] }), home('home 3', 41.9, 50.1, CLOSE, { doors: [door('home 3 a', 6.3)], ground: 'shops', sells: ['hardware', 'tea'], tidy: true }), home('home 4', 50.3, 58.4, CLOSE, { doors: [door('home 4 a', 2.1), door('home 4 b', 6)] }),
     ...rails,
   ],
 };

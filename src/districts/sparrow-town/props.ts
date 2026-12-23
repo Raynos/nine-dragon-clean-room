@@ -5,16 +5,29 @@ import { GAMES, openGames } from '../../look/catalogue/games';
 import { HOME, openHome } from '../../look/catalogue/home';
 import { HUM_STREET, openHumStreet } from '../../look/catalogue/hum-street';
 import { NIGHT_MARKET, openNightMarket } from '../../look/catalogue/night-market';
+import { RIVET, openRivet } from '../../look/catalogue/rivet';
 import { WEST_MARKET, openWestMarket } from '../../look/catalogue/west-market';
 import { WORKSHOP, openWorkshop } from '../../look/catalogue/workshop';
 import type { Props } from '../../look/catalogue/catalogue';
 import { Green } from '../../look/green/green';
+import { CATCH, FORGE, GANTRY, LEDGE } from './dressing';
 import { BACK, OUT, spot } from './where';
 
-const SETS = [[WORKSHOP, openWorkshop], [WEST_MARKET, openWestMarket], [NIGHT_MARKET, openNightMarket], [HUM_STREET, openHumStreet], [GAMES, openGames], [HOME, openHome]] as const;
+const SETS = [[RIVET, openRivet], [WORKSHOP, openWorkshop], [WEST_MARKET, openWestMarket], [NIGHT_MARKET, openNightMarket], [HUM_STREET, openHumStreet], [GAMES, openGames], [HOME, openHome]] as const;
 type Put = readonly [name: string, x: number, z: number, turn: number, up?: number];
 const B = BACK + .1;
 export const PROPS: readonly Put[] = [
+  // her plank: the forge with its bellows, tongs in the coals, rivets at hand. And his, with the cone where the rivet comes down
+  ['rivet-forge', FORGE.x + .5, FORGE.z + .2, -90, FORGE.y], ['foot-bellows', FORGE.x + .5, FORGE.z - .5, -90, FORGE.y], ['tongs-bent', FORGE.x + .1, FORGE.z + .2, 0, FORGE.y + .84], ['rivet-keg', FORGE.x - 1.05, FORGE.z - .5, 20, FORGE.y], ['rivet-keg-shut', FORGE.x - 1.05, FORGE.z + .5, 0, FORGE.y],
+  ['catcher-cone', CATCH.x - .58, CATCH.z, 0, CATCH.y + .72], ['rivet-keg-shut', CATCH.x + .9, CATCH.z - .4, 0, CATCH.y], ['sledge', CATCH.x + .5, CATCH.z + .5, 15, CATCH.y],
+  ['hoist', 22, GANTRY.z, 0, GANTRY.high - .5], ['hoist', 51, GANTRY.z - .1, 0, 9.3], ['dinner-tins', 18.6 + .5, LEDGE.z, 0, LEDGE.y], ['dinner-open', 20.4, LEDGE.z, 0, LEDGE.y],
+  // what the trader sells, open to the street
+  ['rivet-keg', 11.8, -2.25, 20], ['rivet-keg-shut', 12.32, -2.28, 0], ['rivet-keg', 12.1, -1.82, -15], ['tongs-flat', 10.6, -3.4, 8, 1.1],
+  // the spare forge, the kegs and plates, the hammocks
+  ['rivet-forge', 19, -4, 20], ['foot-bellows', 18.35, -3.75, 20], ['rivet-keg', 17.35, -5.3, 0], ['rivet-keg-shut', 17.4, -4.8, 0], ['plate-stack', 22.4, -5.4, 0], ['rivet-keg-shut', 23.8, -5.5, 0], ['rivet-keg-shut', 23.8, -5.5, 40, .46], ['tap-hammer', 22.2, -3.4, 10, .3],
+  ['beam-hammock', 27.1, -5.2, 0, .1], ['beam-hammock', 27.1, -5.15, 0, 1.2], ['beam-hammock', 27.1, -3.6, 0, .15], ['tool-bag', 36.9, 1.95, 200],
+  // the strip crew's: their lamp, what they have cut loose, what they cut it with
+  ['work-lamp', 50.6, -1.7, -90], ['plate-stack', 55.7, -1.5, 5], ['plate-stack', 55.6, -1.5, -4, .45], ['tool-bag', 54.1, -1.7, -60], ['sledge', 54.1, -1.1, 40],
   // the rope and bolt shop: a counter across it, tools on the wall
   ['tea-counter', 10.2, -3.4, 0], ['rope-coils', 9.7, -3.4, 12, 1.1], ['pegboard', 11.3, B + .02, 0, 1.75], ['wrench-rack', 8.8, B + .02, 0, 1.75], ['boots', 11.4, -3.1, 20], ['rope-coils', 8.95, -2.9, 90],
   // the soup: a stove with its pot behind the counter
@@ -24,9 +37,9 @@ export const PROPS: readonly Put[] = [
   // the ones whose name they bear, in their cages, where the hammocks are
   ['bird-cage', 25.9, -2.95, 20, 2], ['bird-cage', 28.2, -2.95, -30, 2.05], ['hamper', 28.2, -3, 0], ['boots', 26, -3, -20],
   // along the homes
-  ['market-bench', 4.1, -2.1, 0], ['loading-basket', 34.5, -1.9, 80], ['market-bench', 39.6, -2.1, 0], ['jute-sack', 41.8, -2, 10], ['cable-drum', 57.2, -1.6, 0], ['hamper', 50.2, -2.1, 0], ['platform-scale', 24.9, -1.9, 0], ['jute-sack', 57.4, 1.5, 30], ['jute-sack', 57.3, 1, 80],
+  ['market-bench', 4.1, -2.1, 0], ['loading-basket', 34.5, -1.9, 80], ['market-bench', 39.6, -2.1, 0], ['jute-sack', 41.8, -2, 10], ['rivet-keg', 43.4, -2, 10], ['rivet-keg-shut', 43.95, -2.05, 0], ['rope-coils', 45.6, -2.05, 5], ['cable-drum', 57.2, -1.6, 0], ['hamper', 50.2, -2.1, 0], ['platform-scale', 24.9, -1.9, 0], ['jute-sack', 57.4, 1.5, 30], ['jute-sack', 57.3, 1, 80],
 ];
-const SOFT = new Set(['rope-coils', 'pegboard', 'wrench-rack', 'boots', 'teacups', 'kettle', 'vise', 'parts-tray', 'apron', 'cable-coil', 'bird-cage', 'stock-pot', 'hamper', 'jute-sack', 'repair-stool']);
+const SOFT = new Set(['foot-bellows', 'tongs-bent', 'tongs-flat', 'catcher-cone', 'sledge', 'tap-hammer', 'hoist', 'dinner-tins', 'dinner-open', 'beam-hammock', 'tool-bag', 'rope-coils', 'pegboard', 'wrench-rack', 'boots', 'teacups', 'kettle', 'vise', 'parts-tray', 'apron', 'cable-coil', 'bird-cage', 'stock-pot', 'hamper', 'jute-sack', 'repair-stool']);
 const sizeOf = (name: string): readonly number[] => { for (const [facts] of SETS) if (name in facts) return (facts as Readonly<Record<string, { size: readonly number[] }>>)[name]!.size; throw new Error(`no such prop: ${name}`); };
 export const propStops = (): { at: [number, number, number]; half: [number, number, number]; turn: number }[] => PROPS.filter(([n]) => !SOFT.has(n)).map(([n, x, z, turn, up = 0]) => { const [w = 1, h = 1, d = 1] = sizeOf(n); return { at: [x, up, z], half: [w / 2, h / 2, d / 2], turn }; });
 /** one mesh for each set. They throw no shadow */

@@ -24,4 +24,9 @@ export const people: People = {
     { id: 'kegs', along: [at(33.6, .6), at(26, .7), at(19, .6), at(9, .7)] as Goes['along'], carries: 'sack', pace: .9, dry: true, stops: [{ at: 0, secs: 8 }, { at: 3, secs: 9 }] },
     { id: 'planks', along: [at(5, -.6), at(16, -.7), at(28, -.6), at(37.6, -.6)] as Goes['along'], carries: 'parcel', pace: 1.05, dry: true, stops: [{ at: 0, secs: 7 }, { at: 3, secs: 11 }] },
   ],
+  // before the spare forge, at the rail over the supper, on the bench at the arrival, and up and down the street: none near the strip crew or the round
+  crowd: { most: 7, phone: 4, places: [
+    { does: 'stands', along: [at(17.7, -2.1), at(20.4, -2.1)], facing: ROCK * RAD, many: 2 }, { does: 'stands', along: [at(19.4, 1.85), at(22.8, 1.85)], facing: OUT * RAD, many: 2 },
+    { does: 'sits', along: [at(4.1, -2.1)], facing: OUT * RAD, seat: .45, many: 1 }, { does: 'walks', along: [at(7, -1.05), at(23, -1.05)], many: 2 },
+  ] },
 };
