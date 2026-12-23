@@ -6,8 +6,8 @@ import { Menu } from '../../src/menu/menu';
 import type { EaseId } from '../../src/combat/ease';
 import { easePage, NAMES } from '../../src/menu/pages/ease';
 import { settingsPage } from '../../src/menu/pages/settings';
-import { forget } from '../../src/menu/slots';
-import { CityFile, type Shelf } from '../../src/zone/saves';
+import { PARTS } from '../../src/zone/all-parts';
+import { CityFile, HeroFile, type Shelf } from '../../src/zone/saves';
 import { SEEN } from './missions';
 
 const nth = (id: string): number => Number(id.slice(1));
@@ -16,7 +16,7 @@ export function arrived(shelf: Shelf | null, id: string): void { if (!SEEN.inclu
 /** everything the missions keep: his hero, his city, what he heard and was shown, how far he came. The settings stay */
 /** the mission in whose middle he is. Its first picture is of its beginning, and would show him a room he has long left (index.html, title.ts) */
 export const AMID = 'amid', /** the place of the city he was in last, and where he stood in it */ STOOD = 'stood';
-export function wipe(shelf: Shelf | null): void { forget(shelf, '1'); for (const k of [new CityFile(shelf, '1', []).key, 'mission', 'far', WORLD, AMID, STOOD, 'stay', 'from', 'spot', 'heard', 'shown']) shelf?.removeItem(k); }
+export function wipe(shelf: Shelf | null): void { new HeroFile(shelf, '1', PARTS).forget(); for (const k of [new CityFile(shelf, '1', []).key, 'mission', 'far', WORLD, AMID, STOOD, 'stay', 'from', 'spot', 'heard', 'shown']) shelf?.removeItem(k); }
 /** what the menu has asked for is done when the page opens again: the page that goes away writes its save once more */
 export const ANEW = 'anew';
 /** the place of the city he is in; nothing: he is in a mission */

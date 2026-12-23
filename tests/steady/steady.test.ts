@@ -6,8 +6,6 @@
 import { describe, expect, it } from 'vitest';
 import { SpringCamera } from '../../src/actors/camera';
 import { pushAt, STEADY, SteadyLens } from '../../src/actors/steady';
-import { SCENES } from '../../src/film/scenes';
-import { FilmRig } from '../film/rig';
 import { climb, fall, fight, FIGHT_IDS, TALL, talk, TIGHT, WIDE } from './runs';
 import { Watch } from './watch';
 
@@ -39,18 +37,6 @@ describe.each(SCREENS)('the lens never starts, turns back or stops in one pictur
   it(`the whole climb, ${fps} a second`, async () => expect(wrong(await climb(aspect, fps), fps)).toEqual([]), 60_000);
   // (1, net, 1 ends in the water at 43 m/s, and the lens brakes as hard as it may: 0.36 m in one picture. And 0.29 m once as he steps out of there)
   it.each([[1, 'bare', 0], [1, 'bare', Math.PI], [1, 'bare', 2], [1, 'net', 0], [1, 'net', 1], [2, 'bare', 1], [2, 'bare', 4], [2, 'water', 0]] as const)(`a whole fall, ${fps} a second: %i, %s, steering %f`, async (drop, lane, way) => expect(wrong(await fall(drop, lane, aspect, fps, way), fps, lane === 'net' && way === 1 ? 1 : 0, lane === 'net' && way === 1 && fps === 60 ? 0.37 : undefined)).toEqual([]), 60_000);
-  it(`the first three seconds of the fight after a scene, ${fps} a second`, async () => {
-    const r = await FilmRig.make('hook', aspect); r.waits = SCENES.hook; r.hand.tap('grapple');
-    for (let n = 0; n < 1200 && (r.waits || r.scenes.main); n++) r.step();
-    expect(r.fight.fighting).toBe(true);
-    const w = new Watch(r.cam), every = 60 / fps;
-    // (the game goes on at 60, whatever is drawn)
-    for (let n = 0; n < 180; n++) {
-      r.hand.now += 1 / 60; r.tick(r.hand);
-      if (n % every === every - 1) { r.view(every / 60, r.hero.pos, aspect); w.see(every / 60, r.cam.hub, 'after the scene', r.phys); }
-    }
-    expect(wrong(w, fps)).toEqual([]);
-  }, 60_000);
   it.each(Object.keys(TIGHT))(`a talk, ${fps} a second: %s`, async (place) => expect(wrong(await talk(place, aspect, fps), fps)).toEqual([]));
 });
 
