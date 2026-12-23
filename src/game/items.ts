@@ -40,7 +40,7 @@ const STANDARD = {
   'step-boots': { slot: 'boots', name: 'Step boots', what: 'Soled for eighteen flights a day.' },
   'roof-boots': { slot: 'boots', name: 'Roof boots', what: 'They hold on wet tile.' },
 } as const satisfies Record<string, Base>;
-type Picture = keyof typeof STANDARD | 'parts';
+type Picture = keyof typeof STANDARD | 'parts' | 'umbrella';
 interface Look { colour: string; accent: string }
 interface ChapterBase extends Base { picture: Picture; look: Look }
 const CHAPTER_BASES = {
@@ -57,7 +57,7 @@ const CHAPTER_BASES = {
   // (what a side story pays, by the name its file gives it: story/quests, `pays`)
   'steel-shoulder-plate': { slot: 'coat', name: 'Steel shoulder plate', what: 'A curved plate of door steel on two straps.', picture: 'plate-coat', look: { colour: '#5f666c', accent: '#c9d2d6' } },
   'soft-shoes': { slot: 'boots', name: 'Soft shoes', what: 'Cloth soles. Somebody climbed a net in them, and nobody heard.', picture: 'step-boots', look: { colour: '#24262b', accent: '#8f8a7c' } },
-  'oiled-umbrella': { slot: 'module', name: 'Oiled umbrella', what: 'Oiled paper on bamboo, mended by somebody who works by touch.', picture: 'parts', look: { colour: '#7a5a2e', accent: '#d9b25e' } },
+  'oiled-umbrella': { slot: 'module', name: 'Oiled umbrella', what: 'Oiled paper on bamboo, mended by somebody who works by touch.', picture: 'umbrella', look: { colour: '#7a5a2e', accent: '#d9b25e' } },
 } as const satisfies Record<string, ChapterBase>;
 
 export const BASES = { ...STANDARD, ...CHAPTER_BASES };

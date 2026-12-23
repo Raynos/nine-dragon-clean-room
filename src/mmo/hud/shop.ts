@@ -7,7 +7,7 @@ import { h } from './dom';
 import { Pane, type Act, type Hold, type Row } from './pane';
 import { faceNamed } from './target';
 
-const PLACES = { blade: 'blade', bow: 'bow', coat: 'coat', boots: 'boots', module: 'hat' } as const;
+export const PLACES = { blade: 'blade', bow: 'bow', coat: 'coat', boots: 'boots', module: 'hat' } as const;
 const coins = (n: number): HTMLElement => { const i = h('i'); i.innerHTML = picture('coins'); return h('span', 'mmo-price', i, n.toLocaleString('en')); };
 const art = (t: { picture: Thing['picture']; quality?: number }): HTMLElement => { const i = h('i', `mmo-thing q${t.quality ?? 0}`); i.innerHTML = picture(t.picture); return i; };
 const than = (t: { better?: -1 | 0 | 1; than?: string }): HTMLElement[] => (t.than ? [h('p', t.better === 1 ? 'up' : t.better === -1 ? 'down' : 'dim', t.than)] : []);

@@ -19,7 +19,7 @@ import type { Mmo, Note } from '../state';
 import type { AnswersSave } from '../../zone/parts/answers';
 import { Learned } from './answers';
 import { followed, QuestPane } from './quests';
-import { ShopPane } from './shop';
+import { PLACES, ShopPane } from './shop';
 import { Signs } from './signs';
 import { Bag } from './bag';
 import { BigMap } from './bigmap';
@@ -133,7 +133,7 @@ export class Hud {
   private drawBetter(): void {
     const all = this.mmo.bag.filter((t) => t.better === 1); this.root.classList.toggle('better', all.length > 0); const first = !this.told; this.told ??= new Set();
     for (const t of all) { if (this.told.has(t.id)) continue; this.told.add(t.id); if (first) continue;
-      this.line('better', `Better than your ${t.slot}`, ...(this.input.device === 'touch' ? [] : [h('kbd', '', press('bag', this.input.device, settings.keys).caps.at(-1) ?? '')])); this.lines.at(-1)!.el.addEventListener('click', () => this.bag.turn(true)); }
+      this.line('better', `Better than your ${PLACES[t.slot]}`, ...(this.input.device === 'touch' ? [] : [h('kbd', '', press('bag', this.input.device, settings.keys).caps.at(-1) ?? '')])); this.lines.at(-1)!.el.addEventListener('click', () => this.bag.turn(true)); }
   }
   private drawXp(): void { const { level, xp, next } = this.mmo; put(this.xpFill, 'transform', `scaleX(${next ? (xp / next).toFixed(4) : 1})`); say(this.xpText, next ? `Level ${level}   ${xp.toLocaleString('en')} / ${next.toLocaleString('en')} XP` : `Level ${level}`); }
 
