@@ -6,6 +6,7 @@ import { ROPES, heightOf, landingAt } from '../../src/districts/the-well/ropes';
 import well from '../../src/districts/the-well/well.json';
 import { AT, LIFT, RAD, braced } from '../../src/districts/the-well/where';
 import { zone } from '../../src/districts/the-well/zone';
+import { inside } from '../../src/zone/city/district';
 
 const looks = await load({ phone: false });
 interface Box { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { y: number; w: number } }
@@ -35,6 +36,10 @@ describe('The Well', () => {
   it('lets a player through everywhere along the street', () => {
     const way = [[-1, 36.6], [-12, 36.4], [-36, 36.35], [-41, 36.9], [-44.6, 37.6], [-46.1, 38.2], [-48, 38.75], [-50.2, 38.15], [-52, 37.1], [-63, 36.7], [-72, 36.4], [-80, 38], [-96, 38]].map(([deg, r]) => ({ x: AT.x + r! * Math.sin(deg! * RAD), y: AT.y + 0.05, z: AT.z + r! * Math.cos(deg! * RAD) })), bend = (i: number, k: number) => ({ x: way[i]!.x + ((way[i + 1]!.x - way[i]!.x) * k) / 20, y: AT.y + 0.05, z: way[i]!.z + ((way[i + 1]!.z - way[i]!.z) * k) / 20 });
     for (let i = 0; i < way.length - 1; i++) for (let k = 0; k <= 20; k++) expect.soft([i, k, blocked(bend(i, k), 0.36)]).toEqual([i, k, undefined]);
+  });
+  it('has the city take out the two braces across the street, and no other bar', () => {
+    const taken = (well.rails as number[][]).filter(([ax, ay, az, bx, by, bz, high, across]) => { const r = Math.hypot(bx! - ax!, by! - ay!, bz! - az!, across!) / 2; return card.gone!.some((b) => inside({ x: AT.x + (ax! + bx!) / 2, y: AT.y + (ay! + by!) / 2, z: AT.z + (az! + bz!) / 2, hx: r, hy: high! / 2, hz: r }, b)); });
+    expect(taken.map((b) => b[6])).toEqual([0.3, 0.3]); expect((well.rails as number[][]).filter((b) => braced(b))).toEqual(taken);
   });
   it('leaves Mrs Yiu’s column free from top to bottom', () => { for (const r of ROPES) expect(Math.hypot(r.at[0], r.at[2])).toBeGreaterThan(LIFT.half * 2); });
   it('moves what hangs on its ropes smoothly, and never out of its reach', () => {
