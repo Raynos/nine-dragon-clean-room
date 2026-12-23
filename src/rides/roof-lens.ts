@@ -18,7 +18,9 @@ export const LENS = { steep: -0.2, rise: 0.25, boom: 1.12, side: 0.35, /** and o
   /** on an upright phone it stands so much further off in a bend, or who he fights is beside the picture */
   bend: 1.22, /** and whoever stands between it and him is so far from its middle, of half its width */ past: 0.42,
   /** whoever fights him from so near (m) is within this share of the picture, and the way to the next beam within that one */
-  near: 4.2, foe: 0.8, way: 0.86, /** an upright picture steps back by up to this share, if the two stand further apart than it is wide */ apart: 0.6 } as const;
+  near: 4.2, foe: 0.8, way: 0.86, /** an upright picture steps back by up to this share, if the two stand further apart than it is wide */ apart: 0.6,
+  /** If the two of them still have no room in it, across the train between two walls, where the arm is short: it goes round until it looks along the train, so near to that (rad), with that one beyond him, for so long at least (s), so fast (rad/s) */
+  line: 0.3, stays: 1.2, round: 4 } as const;
 
 export class RoofLens {
   /** in the frame that goes along (Frame): where he is, the lens, and how it is turned */
@@ -29,7 +31,7 @@ export class RoofLens {
   private readonly was: Vec; private readonly wasIn = new Into(); private readonly feet: Vec;
   /** One man against one: the lens over his shoulder (combat/framing.ts), so that the big one doesn't stand before him. Not while a beam comes, nor beside the train */
   duel = false; private quiet = 0; private past = 0;
-  private ticked = false; private roll = 0; private rattle = 0; private dip = 0; private side = 0; private kept = 0; private toward = 0; private apart = 0;
+  private ticked = false; private roll = 0; private rattle = 0; private dip = 0; private side = 0; private kept = 0; private toward = 0; private apart = 0; private full = 0; private front = 1;
   constructor(readonly run: Run, readonly cam: SpringCamera, readonly framing: Framing, readonly rider: Rider | null) {
     const { pos } = run.hero; this.was = { ...pos }; this.feet = { ...pos }; this.here = { x: 0, y: 0, z: 0 }; this.mine = run.frame.now;
   }
@@ -65,9 +67,15 @@ export class RoofLens {
         cam.ease(clamp(angDiff(off, to) * (1 - Math.exp(-9 * dt)), -5 * dt, 5 * dt) - turns * clamp((LENS.soon - t) / 0.3, 0, 1));
       }
     }
+    // (the two of them had no room in the picture: along the train the arm is as long as it can be, and they stand one behind the other. A beam at hand comes first)
+    this.full = Math.max(0, this.full - dt);
+    if (this.full > 0 && t > LENS.soon + (this.front > 0 ? 0 : 1) && !framing.duel && !passing.slip && (cam.handsOff > 0.3 || rider)) {
+      const off = angDiff(ride.cars[carAt(ride, feet).i].pose.yaw + (this.front > 0 ? Math.PI : 0), cam.yaw), to = clamp(off, -LENS.line, LENS.line);
+      cam.ease(clamp(angDiff(off, to) * (1 - Math.exp(-8 * dt)), -LENS.round * dt, LENS.round * dt) - turns * Math.min(1, this.full / 0.4));
+    }
     // (between walls a lens out to one side has no room, and an arm that is cut short shows his hat: it turns along the train, as far as it must)
     if (cam.handsOff > 0.3 || rider) { const { i, l } = carAt(ride, feet), wall = room(course, alongAt(ride, i, l.z)), off = angDiff(ride.cars[i].pose.yaw, cam.yaw), out = Math.sin(off), free = Math.max(0.3, out > 0 ? wall.left - l.x : wall.right + l.x), most = Math.asin(clamp(free / Math.max(1, cam.boom(aspect)), 0, 1));
-      if (Math.abs(out) > Math.sin(most)) { const to = Math.sign(out) * (Math.cos(off) > 0 && t > LENS.soon ? most : Math.PI - most); /* (`off` is from the coach's front here: while a beam comes it never ends up looking back) */ cam.ease(clamp(angDiff(off, to) * (1 - Math.exp(-12 * dt)), -6 * dt, 6 * dt)); } }
+      if (Math.abs(out) > Math.sin(most)) { const back = this.full > 0 ? this.front < 0 : Math.cos(off) > 0, to = Math.sign(out) * (back && t > LENS.soon ? most : Math.PI - most); /* (`off` is from the coach's front here: while a beam comes it never ends up looking back) */ cam.ease(clamp(angDiff(off, to) * (1 - Math.exp(-12 * dt)), -6 * dt, 6 * dt)); } }
     // the rails under it all: small and quick, and none of it turns the picture
     this.rattle += dt * v; const jolt = Math.max(0, 1 - ((this.rattle % 11) / 11) * 9) * fast;
     { const p = ride.cars[carAt(ride, feet).i].pose; cam.update(dt, framing.hangs(feet, dt, { x: Math.sin(p.yaw) * v, z: Math.cos(p.yaw) * v }), aspect, undefined, move); }
@@ -90,9 +98,11 @@ export class RoofLens {
       if (foe) {
         const q = mid.at(foe.pos), off = angDiff(t2.yaw, Math.atan2(eye.x - q.x, eye.z - q.z)), his = angDiff(t2.yaw, Math.atan2(eye.x - here.x, eye.z - here.z)); to = off - clamp(off, -LENS.foe * half, LENS.foe * half);
         if (t < LENS.soon) { const way = angDiff(t2.yaw, ride.cars[carAt(ride, feet).i].pose.yaw + Math.PI - mine.yaw); if (Math.abs(way) < LENS.way * half) to = clamp(to, way - LENS.way * half, way + LENS.way * half); }
+        // (once it looks along the train on one side of them it stays there: he may step past Tao meanwhile)
+        const both = Math.abs(angDiff(off, his)) / ((LENS.foe + LENS.keep) * half); if (both > 1 && (aspect >= 1 || (1 + this.apart) * both - 1 > LENS.apart)) { if (this.full <= 0) { const c = ride.cars[carAt(ride, feet).i].pose, along = (foe.pos.x - feet.x) * Math.sin(c.yaw) + (foe.pos.z - feet.z) * Math.cos(c.yaw); this.front = along > 0 ? 1 : -1; } this.full = LENS.stays; }
         const wide = LENS.keep * half; if (aspect < 1) apart = clamp(((1 + this.apart) * Math.abs(angDiff(off, his))) / ((LENS.foe + LENS.keep) * half) - 1, 0, LENS.apart); if (Math.abs(his) < Math.PI / 2) to = clamp(to, his - wide, his + wide);
       }
-      this.apart = damp(this.apart, apart, apart > this.apart ? 6 : 1.5, dt); this.toward = damp(this.toward, to, 9, dt); t2.yaw += this.toward;
+      this.apart = damp(this.apart, apart, apart > this.apart ? 6 : 1.5, dt); this.toward = damp(this.toward, to, 14, dt); t2.yaw += this.toward;
     }
     // wherever it had to go, he is in the picture: as he comes to the edge of it, it turns with him. (Beside the train, looking for something to hook, he may be nearer the edge of it, and no further)
     {
