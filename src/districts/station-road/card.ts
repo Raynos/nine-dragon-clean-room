@@ -12,6 +12,8 @@ const LANDING: Box = { min: { x: 200.25, y: 251.2, z: 10.95 }, max: { x: 201.1, 
 /** the city's railing along the platform's edge, with its posts: ours has a gap for the footbridge's stair (bridge.ts) */
 const RAIL: Box = { min: { x: 190.3, y: 279, z: 5.2 }, max: { x: 190.6, y: 280.3, z: 18.6 } };
 export const card: Card = {
+  // from the noodle stall's railing up on the station's own roof
+  climb: { name: 'the station roof', sign: { at: [187.6, 259.3, 19.6], turn: 0 }, from: [187.3, 250.05, 23.2], steps: [{ line: 'city/309' }], view: 'station-roof', prize: 'station-roof' },
   id: 'station-road', number: 24, name: 'Station Road', box: { min: { x: 138, y: 240, z: -52 }, max: { x: 216, y: 300, z: 64 } },
   // (the plain paving, for the street's own lies there, and the houses that towers.bin has dressed)
   covers: [{ min: { x: 130, y: 249.1, z: -56 }, max: { x: 204, y: 250.4, z: 66 } }, /* (and the hut and the tank on the roof under the railing: roof.ts) */ { min: { x: 167.9, y: 241.7, z: 30.9 }, max: { x: 177.4, y: 245.6, z: 43.6 } }, ...houses],

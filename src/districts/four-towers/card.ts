@@ -27,6 +27,8 @@ const FLOOR: NonNullable<Card['floor']> = [...EDGE.filter(([, z]) => z <= -107.8
 export const HIGH = { min: { x: 140, y: 447, z: -140 }, max: { x: 158.4, y: 459, z: -110 } } as const;
 
 export const card: Card = {
+  // from Tower Road up on the canopy over the green doors
+  climb: { name: 'the canopy', sign: { at: [134.2, 335.5, -189.6], turn: 180 }, from: [130.2, 330.05, -194.6], steps: [{ line: 'city/132' }], view: 'canopy', prize: 'canopy' },
   id: 'four-towers', number: 19, name: 'The Four Towers',
   box: { min: { x: 126, y: Y - 4, z: -238.6 }, max: { x: 168.4, y: B.top, z: COURT.z1 + 1 } },
   floor: FLOOR,

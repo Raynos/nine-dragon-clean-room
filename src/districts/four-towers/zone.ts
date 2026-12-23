@@ -40,7 +40,10 @@ export const zone: Ground = {
     { id: 'four-towers.the-lane', name: 'Out of the lane', text: "Beat the hired blades in the servants' lane", of: 3, counts: from(BLADES), at: at(blades, 0, 0) },
     { id: 'four-towers.the-doorman', name: 'Shown the door', text: 'Beat the doorman on his round', of: 1, counts: (f) => f.den === ROUND && f.rank === 'elite', at: at(beat, 0, BEAT / 2) },
   ],
-  finds: { views: [{ id: 'road-end', name: 'The end of Tower Road', on: spot(133.2, -229.2, -120), from: 175 * RAD, to: 275 * RAD, shows: 90, down: .12 }], hidden: [
+  finds: { views: [{ id: 'road-end', name: 'The end of Tower Road', on: spot(133.2, -229.2, -120), from: 175 * RAD, to: 275 * RAD, shows: 90, down: .12 },
+    // up on the canopy (the hidden climb): the other towers over the gorge, and the bridges between
+    { id: 'canopy', name: 'The canopy', on: spot(133.8, -184.5, -90, 335.7), from: 215 * RAD, to: 325 * RAD, shows: 90, down: .14 }], hidden: [
+    { id: 'canopy', look: 'iron-chest', on: spot(135.8, -182, -120, 335.7), holds: { pockets: 17 } },
     { id: 'lane-end', look: 'satchel', on: spot(160.8, LANE.z0 + .55, -60, ROCK), holds: { pockets: 14 } },
     { id: 'behind-tree', look: 'bundle', paint: 'red', on: spot(128.95, -165.6, 30), holds: { pockets: 10 } },
     { id: 'by-the-bench', look: 'satchel', on: spot(129.75, -212.6, 80), holds: { pockets: 12 } },

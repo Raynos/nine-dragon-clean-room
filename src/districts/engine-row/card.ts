@@ -20,6 +20,8 @@ const RAD = Math.PI / 180, mark = (x: number, z: number, degrees: number, y: num
  *  the row is like after the end of the story isn't decided */
 export const BRAKES = { until: 'm18' } as const;
 export const card: Card = {
+  // from the planks before the last wheel up on the tin of the shed beside it
+  climb: { name: 'the last tin roof', sign: { at: [-232, 456.3, -184.22], turn: 0 }, from: [-230.2, 450.4, -178.5], steps: [{ line: 'city/95' }], view: 'tin', prize: 'tin' },
   id: 'engine-row', number: 23, name: 'Engine Row',
   box: { min: { x: -250.4, y: 440, z: -243.6 }, max: { x: -217, y: 490, z: -84 } },
   walk: [{ min: { x: -242, y: 447, z: -227.2 }, max: { x: -221.5, y: 470, z: -86 } }],

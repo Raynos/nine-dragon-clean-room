@@ -10,7 +10,7 @@ const WEST = -Math.PI / 2;
 const STATION = 259.57, LANDING = 260;
 export const finds: Finds = {
   // on the station's roof, south of its name: over the road and the drop
-  views: [{ id: 'station-roof', name: 'Station roof', ...up(188.2, STATION, 18, WEST), from: WEST + 1, to: WEST - 1, shows: 90, down: .25 }],
+  views: [{ id: 'station-roof', name: 'Station roof', ...up(188.2, STATION, 16.4, WEST), from: WEST + 1, to: WEST - 1, shows: 90, down: .25 }],
   hidden: [
     { id: 'station-roof', look: 'red-chest', ...up(188.4, STATION, 10, 0), holds: { base: 'reed-hat', grade: 2 } }, { id: 'landing', look: 'suitcase', paint: 'brown', ...up(191.4, LANDING, -16.4, WEST), holds: { pockets: 6 } },
     // on the road, by the railing over the drop and at the foot of the cliff
