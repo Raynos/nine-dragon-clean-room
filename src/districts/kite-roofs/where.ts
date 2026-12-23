@@ -25,6 +25,9 @@ export const PAINTED = [{ min: { x: 174, y: 395.05, z: -169.3 }, max: { x: 205, 
 /** the engine house at the street's north end, with the great wind engine on its roof */
 export const HALL = { x: 179.8, z: -174.2, hx: 5.3, hz: 4.95, from: 395, to: 419.1 } as const;
 export const ENGINE = { x: 179.8, z: -174.2, hx: 5.6, hz: 5.2, top: 419.7, /** the slab on it, between the engine's four legs */ deck: 420.8 } as const;
+/** the wind engine: its slab and its four legs, where the city has them, from the foot to the head. The city's own are no longer drawn, for they take no lamp */
+export const LEGS = [[[184.234, 421, -175.32], [180.945, 435.7, -174.481]], [[180.967, 421, -169.817], [180.128, 435.7, -173.105]], [[175.463, 421, -173.083], [178.752, 435.7, -173.922]], [[178.73, 421, -178.587], [179.569, 435.7, -175.298]]] as const;
+export const TOWER = { min: { x: 173.2, y: 419.6, z: -180.9 }, max: { x: 186.5, y: 437.9, z: -167.5 } } as const;
 /** the counter of the tea house on the street: the middle of its front, on w3 */
 export const TEA = { x: 176.5, z: -136.45 } as const;
 /** The street's middle line, 7 m wide: it bends inland towards the south */

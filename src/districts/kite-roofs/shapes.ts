@@ -9,7 +9,7 @@ import { luck, slack } from '../hanging-village/houses';
 import { GUSTS, type Gust } from './air';
 import { LOFTS, NETS, PLANKS, solidsOf } from './solid';
 import { climb, stair } from './stair';
-import { ENGINE, HALF, HALL, HOUSES, NET, STREET, middle, type House } from './where';
+import { ENGINE, HALF, HALL, HOUSES, LEGS, NET, STREET, middle, type House } from './where';
 
 type RGB = readonly [number, number, number];
 const GROUND = 395, FLOOR = 3.1, CANE: Paint = { scan: 'wood-planks', tint: [1.7, 1.3, .72], wet: .1, grime: .35 }, DARK: Paint = { scan: 'wood-dark', tint: [1.1, .86, .68], wet: .2, grime: .4 }, RED: Paint = { scan: 'wood-planks', tint: [1.5, .34, .22], wet: .2, grime: .3 }, ROPE: Paint = { scan: 'plain', tint: [.5, .4, .24], grime: .4 };
@@ -113,6 +113,18 @@ function lanterns(s: Shape): void {
     s.box([x - .13, y - .28, z - .13], [x + .13, y + .1, z + .13], { scan: 'plain', tint: [1, .62, .3], glow: .5 }, { bevel: .06 }); s.lamp({ at: [x - .1, y - .4, z], colour: [1, .66, .36], power: 30, reach: 9, kind: 'lamp' });
   }
 }
+/** The wind engine's slab and legs: iron, each leg on a foot with four bolts, two rings of struts with crosses between them, the head on top. As thick as the city's own, on which he stands */
+function tower(s: Shape): void {
+  const iron: Paint = { scan: 'metal-flaking', tint: [1.75, .5, .36], wet: .25, grime: .35 }, dark: Paint = { scan: 'metal-sheet', tint: [.8, .78, .75], wet: .3, grime: .5 }, slab: Paint = { scan: 'concrete-cast', tint: [1.35, 1.25, 1.1], wet: .25, grime: .5 }, turn = 239.308;
+  const on = (leg: (typeof LEGS)[number], y: number): V3 => { const [a, b] = leg, k = (y - a[1]) / (b[1] - a[1]); return [a[0] + (b[0] - a[0]) * k, y, a[2] + (b[2] - a[2]) * k]; };
+  s.at([ENGINE.x + .05, 0, ENGINE.z], turn, () => { s.box([-4.5, 419.7, -4.5], [4.5, 420.8, 4.5], slab, { bevel: .06 }); for (const e of [-1, 1]) { s.box([-4.56, 420.45, e * 4.5 - .06], [4.56, 420.72, e * 4.5 + .06], iron, { bevel: .02 }); s.box([e * 4.5 - .06, 420.45, -4.56], [e * 4.5 + .06, 420.72, 4.56], iron, { bevel: .02 }); } });
+  for (const leg of LEGS) {
+    s.at([leg[0][0], 420.8, leg[0][2]], turn, () => { s.box([-1.1, 0, -1.1], [1.1, .4, 1.1], dark, { bevel: .05 }); s.box([-.62, .4, -.62], [.62, .62, .62], iron, { bevel: .04 }); for (const e of [-.84, .84]) for (const g of [-.84, .84]) { s.box([e - .13, .4, g - .13], [e + .13, .47, g + .13], iron); s.tube([[e, .4, g], [e, .62, g]], .055, dark, 6, true); } });
+    s.tube([on(leg, 421), on(leg, 435.7)], .4, iron, 8, true); for (const y of [424.6, 429.4, 433.4]) s.tube([on(leg, y - .22), on(leg, y + .22)], .47, dark, 8, true);
+  }
+  LEGS.forEach((leg, i) => { const next = LEGS[(i + 1) % 4]!; for (const y of [424.6, 429.4, 433.4]) s.tube([on(leg, y), on(next, y)], .13, iron, 6, true); for (const [low, high] of [[424.6, 429.4], [429.4, 433.4]] as const) { s.tube([on(leg, low), on(next, high)], .05, dark, 5); s.tube([on(next, low), on(leg, high)], .05, dark, 5); } });
+  s.at([179.591, 436.7, -174.355], turn, () => { s.box([-1.1, -1, -1.7], [1.1, 1, 1.7], iron, { bevel: .12 }); for (const z of [-1.2, 0, 1.2]) s.box([-1.14, -.9, z - .08], [1.14, 1.04, z + .08], dark, { bevel: .02 }); });
+}
 /** a lamp in a cage, let down on a long wire between the engine's legs: from the street one sees them stand against it */
 function engineLamp(s: Shape): void {
   const { x, z, deck } = ENGINE, y = deck + 6.4; s.tube([[x, y + .3, z], [x, y + 8, z]], .02, DARK, 4); s.box([x - .16, y - .2, z - .16], [x + .16, y + .2, z + .16], { scan: 'plain', tint: [1, .72, .42], glow: .6 }, { bevel: .07 }); s.box([x - .26, y + .2, z - .26], [x + .26, y + .3, z + .26], RED, { bevel: .03 });
@@ -122,7 +134,7 @@ export const shapes: Shapes = () => {
   const b = new Block({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
   HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); hall(roofs.walls);
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
-  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); lanterns(out); engineLamp(out);
+  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); lanterns(out); tower(out); engineLamp(out);
   // the fence to the gardens: cane, as high as two men
   for (let z = -170; z <= -98; z += .34) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) out.tube([[204.98, GROUND + y, -170], [204.98, GROUND + y, -98]], .05, DARK, 5);
   const all = [b.walls, roofs.walls, ground, out];
