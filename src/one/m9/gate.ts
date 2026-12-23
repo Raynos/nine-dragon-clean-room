@@ -1,0 +1,51 @@
+// The winding gate (missions/m06-m10.md, M9, 7), its rules with no renderer. He winds; every full turn lifts it a hand, and the ratchet holds what he has. From knee
+// height on those behind it come under it, one after another. Twice he has to leave the handle: a porter's bag is jammed in the bars, and the laundry
+// boy has gone back for his basket. Meanwhile the steel door at the stair's foot comes down at its own speed, and nothing he does changes that. When it is at
+// head height somebody shouts, and whoever still waits believes the lift and runs back under it. Four get out however slow he is; all nine if he is quick.
+import type { Vec } from '../../core/hook';
+import { STREET } from './street';
+
+export const GATE = {
+  people: 9, sure: 4, /** s for a turn, and m that it lifts */ turn: 0.85, lift: 0.13, /** how high they come under it, he himself, and it is all the way up (m) */ knee: 0.52, his: 1.15, top: 1.95,
+  /** one comes after another (s) */ each: 2.1, /** the bag jams at this height (m); so many are out when the boy is missed */ jams: 0.8, missed: 5,
+  /** the steel: s from the top to the stone, and how high it is when they shout (m) */ falls: 70, shout: 1.75, /** m from where he can wind, cut, or take the boy by the arm */ near: 1.3, boy: 1.6,
+} as const;
+/** where the bag is, and where the boy stands: at the foot of the stair, with his basket */
+export const AT = { bag: { x: -0.5, y: 0, z: 0.55 }, boy: { x: -0.6, y: STREET.foot.y, z: STREET.foot.z - 1.4 } } as const;
+export type GateEvent = 'click' | 'jams' | 'cut' | 'out' | 'missed' | 'boy' | 'shout' | 'shut';
+export type Does = 'wind' | 'cut' | 'boy' | 'hand';
+const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
+
+export class WindingGate {
+  /** how high it is (m), and the turns he has done */ high = 0; turns = 0; /** the steel's foot over the stone (m) */ steel: number = STREET.tall; t = 0; out = 0;
+  bag: 'not yet' | 'jammed' | 'cut' = 'not yet'; boy: 'waits' | 'missed' | 'follows' | 'out' | 'back' = 'waits'; /** how many have run back */ back = 0; shouted = false; /** his hand is on the steel */ done = false;
+  private next = 0;
+  constructor(private readonly on: (e: GateEvent) => void = () => { /* nobody listens */ }) {}
+  /** may he go under it? */ get lets(): boolean { return this.high >= GATE.his; }
+  get waiting(): number { return GATE.people - this.out - this.back; }
+  /** what he can do where he stands */
+  can(p: Vec): Does | null {
+    if (this.bag === 'jammed') return flat(p, AT.bag) < GATE.near && Math.abs(p.y) < 0.6 ? 'cut' : null;
+    if (this.boy === 'missed') { if (flat(p, AT.boy) < GATE.boy && Math.abs(p.y - AT.boy.y) < 1) return 'boy'; if (this.lets) return null; }
+    if (this.steel <= 0 && this.lets) return p.z < STREET.steel + 1.7 && p.y < STREET.foot.y + 1 ? 'hand' : flat(p, STREET.post) < GATE.near && this.high < GATE.top ? 'wind' : null;
+    return flat(p, STREET.post) < GATE.near && p.y > -0.6 && this.high < GATE.top ? 'wind' : null;
+  }
+  /** a press, for everything but the handle */
+  press(p: Vec): void {
+    const what = this.can(p); if (what === 'cut') { this.bag = 'cut'; this.on('cut'); } else if (what === 'boy') { this.boy = 'follows'; this.on('boy'); } else if (what === 'hand') this.done = true;
+  }
+  tick(dt: number, p: Vec, winds: boolean): void {
+    this.t += dt; const was = this.steel; this.steel = Math.max(0, STREET.tall * (1 - this.t / GATE.falls)); if (was > 0 && this.steel <= 0) this.on('shut');
+    if (winds && this.can(p) === 'wind') { const n = Math.floor(this.turns); this.turns += dt / GATE.turn; this.high = Math.min(GATE.top, this.turns * GATE.lift); if (Math.floor(this.turns * 4) > n * 4 && Math.floor(this.turns * 4) !== Math.floor((this.turns - dt / GATE.turn) * 4)) this.on('click'); }
+    if (this.bag === 'not yet' && this.high >= GATE.jams) { this.bag = 'jammed'; this.on('jams'); }
+    if (this.boy === 'waits' && this.out >= GATE.missed) { this.boy = 'missed'; this.on('missed'); }
+    // (he comes on Tao's arm, and is out when both are up)
+    if (this.boy === 'follows' && p.z > STREET.gate + 0.5) { this.boy = 'out'; this.leaves(); }
+    if (!this.shouted && this.steel <= GATE.shout) { this.shouted = true; this.on('shout'); const stay = Math.max(0, GATE.sure - this.out) + (this.boy === 'follows' ? 1 : 0); this.back = Math.max(0, this.waiting - stay); if (this.boy === 'waits' || this.boy === 'missed') this.boy = 'back'; }
+    // (the bag is in their way as well; and the boy is not among those who stand at the bars)
+    const free = this.high >= GATE.knee && this.bag !== 'jammed', atBars = this.waiting - (this.boy === 'out' || this.boy === 'back' ? 0 : 1); if (!free) return;
+    if ((this.next -= dt) <= 0 && atBars > 0) { this.next = GATE.each; this.leaves(); }
+  }
+  private leaves(): void { this.out++; this.on('out'); }
+  /** all who come are out, the steel is on the stone, and his hand has been on it */ get over(): boolean { return this.done && this.steel <= 0; }
+}

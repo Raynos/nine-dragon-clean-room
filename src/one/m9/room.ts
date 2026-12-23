@@ -30,7 +30,7 @@ function lamp(): THREE.Group {
 }
 /** the clock over her table */
 function clock(): THREE.Group {
-  const g = new THREE.Group(), brass = new THREE.MeshStandardNodeMaterial({ color: 0x9c7430, roughness: 0.35, metalness: 0.9 }), face = new THREE.MeshStandardNodeMaterial({ color: 0xe6dcc2, roughness: 0.7, emissive: 0x2c2415 }), ink = new THREE.MeshStandardNodeMaterial({ color: 0x15110e, roughness: 0.8 });
+  const g = new THREE.Group(), brass = new THREE.MeshStandardNodeMaterial({ color: 0x9c7430, roughness: 0.35, metalness: 0.9 }), face = new THREE.MeshBasicNodeMaterial({ color: 0x8f8266 }), ink = new THREE.MeshStandardNodeMaterial({ color: 0x15110e, roughness: 0.8 });
   g.add(new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.035, 12, 48), brass), new THREE.Mesh(new THREE.CircleGeometry(0.32, 48), face));
   for (let i = 0; i < 12; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(i % 3 ? 0.012 : 0.022, i % 3 ? 0.035 : 0.055, 0.004), ink), a = (i / 12) * Math.PI * 2; m.position.set(Math.sin(a) * 0.27, Math.cos(a) * 0.27, 0.006); m.rotation.z = -a; g.add(m); }
   const hand = (long: number, w: number, z: number): THREE.Group => { const h = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(w, long, 0.004).translate(0, long / 2 - 0.03, 0), ink); h.add(m); h.position.z = z; g.add(h); return h; };

@@ -1,0 +1,64 @@
+// The sledge of mission 9, by somebody who heeds the word and by somebody who does nothing. And its last street: Lady Sung's collectors on their real ground, fought by an ordinary bot and a careless one, and the winding gate, by a quick hand and a slow one.
+import { describe, expect, it } from 'vitest';
+import type { Drift } from '../../pages/one/types';
+import { Bot, CARELESS, ORDINARY, type Skill } from '../../src/combat/bot';
+import { expectedTier } from '../../src/combat/balance';
+import { open, type Bout } from '../../src/kit/bout';
+import { M } from '../../src/metrics';
+import { Collectors, COMERS, MOST } from '../../src/one/m9/collectors';
+import { AT, GATE, type GateEvent, WindingGate } from '../../src/one/m9/gate';
+import { type Does, SledgeRun } from '../../src/one/m9/ride';
+import { STREET, street } from '../../src/one/m9/street';
+
+const parts = await street({ gone: 0, speed: 0, to: 0 } as Drift);
+const ground = { id: 'collectors', level: 9, yard: () => ({ solids: [...parts.ground.solids, /* (the gate is down) */ { x: 0, y: 1.2, z: 0, hx: STREET.open, hy: 1.2, hz: 0.06 }], spawn: { x: 0.6, y: 0, z: 8 }, facing: Math.PI }) } as unknown as Bout;
+async function fought(seed: number, skill: Skill, tries = 0) {
+  const s = await open(ground, seed), all = new Collectors(s.fight, { level: 9, tries }), bot = new Bot(s.fight, skill, seed); s.fight.fighter.grow(9, expectedTier(9)); all.wake(); let t = 0, is: 'on' | 'won' | 'lost' = 'on', most = 0, low = 0;
+  for (; t < 180 && is === 'on'; t += M.tick) { bot.think(); s.fight.tick(bot.hand, bot.look); is = all.tick(M.tick); most = Math.max(most, all.up); for (const f of all.foes) if (f.alive) low = Math.min(low, f.pos.y); }
+  return { is, t: Math.round(t), most, low, came: all.foes.length, hp: Math.round((100 * Math.max(0, s.fight.fighter.hp)) / s.fight.fighter.maxHp) };
+}
+describe('the collectors', () => {
+  it('fall to an ordinary hand in four tries of five, and to a careless one now and then', async () => {
+    const ordinary = [], careless = []; for (let s = 1; s <= 5; s++) ordinary.push(await fought(s, ORDINARY)); for (let s = 1; s <= 4; s++) careless.push(await fought(s, CARELESS));
+    console.log(`COLLECTORS ordinary\n${ordinary.map((x) => JSON.stringify(x)).join('\n')}\ncareless\n${careless.map((x) => JSON.stringify(x)).join('\n')}`);
+    for (const x of [...ordinary, ...careless]) { expect(x.most).toBeLessThanOrEqual(MOST); expect(x.low).toBeGreaterThan(-0.6); if (x.is === 'won') expect(x.came).toBe(COMERS.length); }
+    expect(ordinary.filter((x) => x.is === 'won').length).toBeGreaterThanOrEqual(4); expect(careless.filter((x) => x.is === 'won').length).toBeGreaterThanOrEqual(1);
+  }, 200_000);
+});
+
+/** walks at 4.5 m/s, `slow` times as slowly, and waits so long before every new thing (s) */
+function winds(slow: number, waits: number) {
+  const said: { e: GateEvent; t: number }[] = [], g = new WindingGate((e) => said.push({ e, t: g.t })), p = { x: 0.6, y: 0, z: 9 }, dt = 1 / 60; let idle = waits, last = '';
+  const y = (z: number): number => (z > STREET.top ? 0 : Math.max(STREET.foot.y, ((STREET.top - z) / (STREET.top - STREET.foot.z)) * STREET.foot.y));
+  for (let i = 0; i < 60 * 240 && !g.over; i++) {
+    const to = g.bag === 'jammed' ? AT.bag : g.boy === 'missed' && g.lets ? AT.boy : g.boy === 'follows' ? { x: 0, z: 1.4 } : g.steel <= 0 && g.lets ? { x: 0, z: STREET.steel + 1 } : STREET.post, what = `${g.bag}${g.boy}${g.steel <= 0}`;
+    if (what !== last) { last = what; idle = waits; } if ((idle -= dt) > 0) { g.tick(dt, p, false); continue; }
+    const dx = to.x - p.x, dz = to.z - p.z, d = Math.hypot(dx, dz), v = (4.5 / slow) * dt; if (d > 0.5) { p.x += (dx / d) * v; p.z += (dz / d) * v; p.y = y(p.z); } if (g.can(p) !== 'wind') g.press(p); g.tick(dt, p, g.can(p) === 'wind');
+  }
+  return { g, said };
+}
+describe('the winding gate', () => {
+  it('lets all nine out for a quick hand, and four for a slow one', () => {
+    const quick = winds(1, 0.4), slow = winds(1.6, 9); console.log('GATE quick', quick.g.out, Math.round(quick.g.t), JSON.stringify(quick.said.filter((x) => x.e !== 'click').map((x) => [x.e, Math.round(x.t)])), '\nslow', slow.g.out, Math.round(slow.g.t), JSON.stringify(slow.said.filter((x) => x.e !== 'click').map((x) => [x.e, Math.round(x.t)])));
+    expect(quick.g.over).toBe(true); expect(quick.g.out).toBe(GATE.people); expect(slow.g.over).toBe(true); expect(slow.g.out).toBeGreaterThanOrEqual(GATE.sure); expect(slow.g.out).toBeLessThan(GATE.people); expect(slow.g.out + slow.g.back).toBe(GATE.people);
+  });
+  it('closes its steel at the same time whatever he does', () => { const shut = (x: ReturnType<typeof winds>): number => x.said.find((s) => s.e === 'shut')!.t; expect(shut(winds(1, 0.4))).toBeCloseTo(shut(winds(1.6, 9)), 5); });
+  it('jams once and misses the boy once, and nobody comes under it before it is at the knee', () => {
+    const { g, said } = winds(1, 0.4), n = (e: GateEvent): number => said.filter((s) => s.e === e).length; expect(n('jams')).toBe(1); expect(n('missed')).toBe(1); expect(n('boy')).toBe(1); expect(n('out')).toBe(g.out);
+    expect(said.find((s) => s.e === 'out')!.t).toBeGreaterThan((GATE.knee / GATE.lift) * GATE.turn);
+  });
+});
+
+/** `late`: s after the word that he does it */
+function rides(heeds: boolean, late = 0.35) {
+  const met: string[] = [], run = new SledgeRun((what, clean) => met.push(clean ? what : `${what}! at ${run.s.toFixed(0)} m, ${run.v.toFixed(1)} m/s`)); run.go(); let word: string | null = null, since = 0, done = false; const dt = 1 / 60;
+  while (!run.over && run.t < 300) { const is = run.says; if (is !== word) { word = is; since = 0; done = false; } since += dt; const now = heeds && is !== null && since > late, does: Does = { brake: now && is === 'bend', duck: now && is === 'root' && !done && run.next!.t < 0.6, jump: now && is === 'gap' && !done && run.next!.t < 0.45 }; if (does.duck || does.jump) done = true; run.tick(dt, does); }
+  return { run, met };
+}
+describe('the coffin sledge', () => {
+  it('goes down without a scratch for whoever does what the word says, in about 45 seconds', () => {
+    const { run, met } = rides(true); console.log('SLEDGE heeds', Math.round(run.t), 's, hits', run.hits, 'clean', run.clean, '\n', met.join(' ')); expect(run.over).toBe(true); expect(run.hits).toBeLessThanOrEqual(1); expect(run.t).toBeGreaterThan(35); expect(run.t).toBeLessThan(65);
+    for (const w of ['root', 'gap', 'bend']) expect(met).toContain(w);
+  });
+  it('knocks whoever does nothing about, and still brings him down', () => { const { run } = rides(false); console.log('SLEDGE nothing', Math.round(run.t), 's, hits', run.hits); expect(run.over).toBe(true); expect(run.hits).toBeGreaterThan(8); });
+});

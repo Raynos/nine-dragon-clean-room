@@ -1,14 +1,16 @@
-// Mission 9, Goodnight (missions/m06-m10.md, M9), for the page that plays missions (?m=9). So far Lady Sung's room: the talk at her table, the buttons, both bets, and what the house pays.
-// The sledge, the last street, the stair, the film, the gate and the balcony are not built: a line says so, and the mission goes on.
+// Mission 9, Goodnight (missions/m06-m10.md, M9), for the page that plays missions (?m=9): the sledge down through the rock, the last street and its stair, Lady Sung's room with the buttons and both
+// bets, the lights that go out, the gate by candlelight and the balcony. The film C6 is only its part in her room.
 import type { Beat, Game, Mission, Playing } from '../../../pages/one/types';
 import { expectedTier } from '../../combat/balance';
 import type { Foe } from '../../foes/foe';
 import { once } from '../m2/talks';
-import { unbuilt } from '../m8/staged';
 import type { Beat as Listed } from '../run';
 import { SungBody } from './body';
+import { balcony, gate, goodnight, opensStreet, stair } from './last';
+import { ride, rock } from './ride';
 import { CLOCK, LAMP, room, ROOM, setClock } from './room';
 import { count, Enters, lady, stateOf, talks } from './staged';
+import { street } from './street';
 import { SungFight, type SungEvent } from './sung';
 
 const LEVEL = 9, /** m so much higher the lamp hangs until it swings: over his hat */ TIED = 0.55;
@@ -30,7 +32,7 @@ const bet = (which: 1 | 2): Beat => ({ game, fresh, tries }) => {
   // (her entrance once: whoever has lost to her has seen it)
   let comes = which === 1 && !tries ? new Enters(game, fight) : null;
   const playing: Playing = {
-    duel: true, get hands() { return talk || comes ? 'none' as const : 'all' as const; }, get prompt() { return fight.offer; }, get shot() { return game.camera.aspect < 1 ? { boom: 0.72, tilt: 0.04, rise: 0.12 } : { boom: 0.9 }; },
+    duel: true, get hands() { return talk || comes ? 'none' as const : 'all' as const; }, get prompt() { return fight.offer; }, get shot() { return game.camera.aspect < 1 ? { boom: 0.72, tilt: 0.04, rise: 0.38 } : { boom: 0.9 }; },
     skip() { if (comes) { comes.over(); comes = null; } else talk?.skip?.(); }, lens: (dt) => comes?.lens() ?? talk?.lens?.(dt) ?? null, draw(dt, k) { talk?.draw?.(dt, k); hangs(); },
     tick(dt) {
       if (folk) folk.blades = [hero.pos, fight.foe.pos]; if (talk) return talk.tick(dt); if (comes) { if (comes.tick(dt)) { comes.over(); comes = null; } return 'on'; }
@@ -44,17 +46,17 @@ const bet = (which: 1 | 2): Beat => ({ game, fresh, tries }) => {
 };
 
 const M9 = [
-  { id: 'ride', place: 'room', goal: false, step: 'ride' }, { id: 'stair', place: 'room', goal: false, step: 'stair' }, { id: 'cup', place: 'room', goal: true, step: 'cup' }, { id: 'handle', place: 'room', goal: true, step: 'handle' }, { id: 'himself', place: 'room', goal: true, step: 'himself' },
-  { id: 'dark', place: 'room', goal: false }, { id: 'take', place: 'room', goal: true, step: 'take' }, { id: 'out', place: 'room', goal: false, step: 'out' }, { id: 'leave', place: 'room', goal: false, step: 'leave' },
+  { id: 'ride', place: 'rock', goal: true, step: 'ride', loads: 'street' }, { id: 'stair', place: 'street', goal: true, step: 'stair', loads: 'room' }, { id: 'cup', place: 'room', goal: true, step: 'cup' }, { id: 'handle', place: 'room', goal: true, step: 'handle' }, { id: 'himself', place: 'room', goal: true, step: 'himself' },
+  { id: 'dark', place: 'room', goal: false }, { id: 'take', place: 'room', goal: true, step: 'take', loads: 'street' }, { id: 'out', place: 'street', goal: true, step: 'out' }, { id: 'leave', place: 'street', goal: true, step: 'leave' },
 ] as const satisfies readonly Listed[];
-/** her people, and she herself, made before anybody sees the room */
-const opens = once((game: Game) => stateOf(game).make());
+/** her people, and she herself, or the people of the street, made before anybody sees the place */
+const opens = once((game: Game) => (game.id === 'room' ? stateOf(game).make() : game.id === 'street' ? opensStreet(game) : Promise.resolve()));
 export const mission: Mission = {
-  id: 'm9', beats: M9, places: { room: { build: room } },
+  id: 'm9', beats: M9, places: { rock: { build: rock }, street: { build: street }, room: { build: room } },
   starts: {
-    ride: unbuilt('The sledge down to the river streets.'), stair: unbuilt('The last street and its stair.'), cup: ({ game }) => count(game), handle: bet(1), himself: bet(2), dark: unbuilt('The riverside goes dark.'),
-    take: ({ game }) => talks(game, 'house-pays'), out: unbuilt('The gate and the people behind it.'), leave: unbuilt('The balcony.'),
+    ride, stair, cup: ({ game }) => count(game), handle: bet(1), himself: bet(2), dark: goodnight,
+    take: ({ game }) => { game.light.blackout(); return talks(game, 'house-pays'); }, out: gate, leave: balcony,
   },
-  scenes: { ride: null, cup: null, handle: 'show', himself: 'show', dark: null }, retry: { handle: 'again', himself: 'again' }, armed: ['handle', 'himself'], plain: M9.map((b) => b.id),
+  scenes: { ride: null, stair: null, cup: null, handle: 'show', himself: 'show', dark: null, out: 'gate', leave: null }, streets: { stair: 'street-before' }, retry: { handle: 'again', himself: 'again' }, armed: ['stair', 'handle', 'himself'],
   async opened(game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); await opens(game); },
 };
