@@ -3,7 +3,7 @@ import { CARDS, type Card } from '../../src/zone/city/district';
 import type { Free, Mission, ZoneOf } from './types';
 
 const files: Record<string, () => Promise<unknown>> = { m1: () => import('./m1') };
-for (const [path, get] of Object.entries(import.meta.glob(['../../src/one/m*-play.ts', '../../src/one/m*/index.ts']))) files[/\/(m\d+)(-play|\/index)\.ts$/.exec(path)![1]] = get;
+for (const [path, get] of Object.entries(import.meta.glob<{ mission: Mission }>(['../../src/one/m*-play.ts', '../../src/one/m*/index.ts']))) files[/\/(m\d+)(-play|\/index)\.ts$/.exec(path)![1]] = get;
 const nth = (id: string): number => Number(id.slice(1));
 export const HERE: readonly string[] = Object.keys(files).sort((a, b) => nth(a) - nth(b));
 /** the missions the end of the one before leads into: those that have been played on this page from start to end. The others are there with ?m=N */

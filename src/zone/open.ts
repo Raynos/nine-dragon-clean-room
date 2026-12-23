@@ -52,7 +52,7 @@ export interface Zone extends Base {
 export interface Running { /** once a tick of the game, not under a menu */ tick?(dt: number): void; /** once a picture */ draw?(dt: number): void; /** he leaves the place: what it put into the scene goes */ end?(): void }
 export interface Part { id: string; /** left out: everywhere */ places?: readonly string[]; begin(o: Zone): Running | void | Promise<Running | void> }
 
-const files = import.meta.glob<{ default?: Part }>('./open/*.ts');
+const files = import.meta.glob<{ default: Part | undefined }>('./open/*.ts');
 export const partsOf = async (): Promise<Part[]> => (await Promise.all(Object.entries(files).sort(([a], [b]) => a.localeCompare(b)).map(async ([path, get]) => {
   try { const { default: p } = await get(); if (p?.begin) return p; throw new Error('no part is its default export'); } catch (e) { console.warn(`the city goes on without ${path}:`, e); return null; }
 }))).filter((p) => p !== null);
