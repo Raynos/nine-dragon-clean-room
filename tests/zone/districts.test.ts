@@ -25,6 +25,14 @@ it('leaves the open market its northern road, though the smaller box of a closed
   const cards = CARDS.map(({ open: _, ...c }): Card => (c.id === 'west-market' ? { ...c, open: true } : c)), market = cards.find((c) => c.open)!;
   for (let s = 40; s <= 98; s += 2) for (const q of [-4, 0, 3]) { const [x, y, z] = spot(s, q); expect(districtAt({ x, y, z }, market, cards)?.id, `${s} m north, ${q} m out`).toBe('west-market'); }
 });
+it('on the way out of an open district into the next open one no third name is read', () => {
+  const whole = (c: Card): string => c.partOf ?? c.id, open = CARDS.filter((c) => c.open); let ways = 0;
+  for (const c of open) for (const w of c.ways ?? []) {
+    const to = open.find((o) => o.id === w.to); if (!to) continue; let is: Card = c; ways++;
+    for (let m = -4; m <= 60; m++) { is = districtAt({ x: w.at.x + Math.sin(w.facing) * m, y: w.at.y + 0.1, z: w.at.z + Math.cos(w.facing) * m }, is) ?? is; expect([whole(c), whole(to)], `${c.id} to ${to.id}, ${m} m out`).toContain(whole(is)); }
+  }
+  expect(ways).toBeGreaterThan(3);
+});
 it('on the bridge the last name stands until the next district begins', () => {
   const pos = { x: -216, y: 250.2, z: 138 }, mmo = { area: null as { name: string } | null }, part = districts.begin({ game: { hero: { pos } }, mmo } as unknown as Parameters<typeof districts.begin>[0]) as { tick(dt: number): void }, at = (x: number, z = 141): string | undefined => { pos.x = x; pos.z = z; part.tick(1); return mmo.area?.name; };
   expect(mmo.area?.name).toBe('West Market'); expect(at(-150)).toBe('West Market'); expect(at(-60)).toBe('West Market'); expect(at(-10, 110)).toBe('Dragon Gate Square'); expect(at(-60)).toBe('Dragon Gate Square'); expect(at(-150)).toBe('Dragon Gate Square'); expect(at(-200)).toBe('West Market');
