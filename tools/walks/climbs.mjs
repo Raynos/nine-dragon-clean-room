@@ -1,5 +1,5 @@
 // The hidden climbs (`climb` on a district's card, src/zone/city/climb.ts) by keys: up from the street with his line, iron after iron, to the view and the prize at the end.
-export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['west-market', 'kitchen-line', 'hum-street', 'drowned-market'];
+export const save = 'after-mission-6', as = { level: 9, coins: 100 }, opens = ['west-market', 'kitchen-line', 'hum-street', 'drowned-market'];
 /** West Market's: where he begins, each iron with the floor it brings him to and the way he looks at it, the view and the chest (card.ts and finds.ts there) */
 const FROM = [-200.9, 250.2, 64.3], LODGING = { at: [-206.86, 62.67], floor: 259.6 }, SCALE = { at: [-205.28, 54.22], floor: 266.6 }, VIEW = [-206.63, 52.16], CHEST = [-208.88, 47], KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
 /** Kitchen Line's: up to the ledge by the gate, on to the roof kitchens, under the railway to the southern row */
@@ -39,7 +39,10 @@ export default [
     v = await goes(w, LINE.view, 0.7, 12); w.check('something is to be seen from here', !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(7000); v = await w.is(); w.check('and he stands there again after it', v.st === 'move' && Math.abs(v.y - 269.45) < 0.8, w.text(v)); }
   }],
   ...ONE.map(({ id, what, from, iron, floor, view, chest }) => [id, 100, async (w) => {
-    await w.arrives(`${id}/stop`); await w.put(from, Math.atan2(iron[0] - from[0], iron[1] - from[2]), 2500); const was = await w.is(); if (!(await line(w, `on to ${what}`, { at: iron, floor }))) return;
+    await w.arrives(`${id}/stop`); await w.put(from, Math.atan2(iron[0] - from[0], iron[1] - from[2]), 4000);
+    // (the ring's patrol comes by under the Drowned Market's roof: whoever comes is beaten first, and then he goes back to where the cloth hangs)
+    for (let i = 0; i < 4 && (await w.e.see())?.men.length; i++) { const r = await w.e.fight(90); w.say('   a fight first', JSON.stringify({ won: r.won, down: r.down, secs: r.secs, low: r.low })); if (r.down) return void w.check('he wins the fight at its foot', false, w.text(await w.is())); }
+    await goes(w, [from[0], from[2]], 0.6, 12); const was = await w.is(); if (!(await line(w, `on to ${what}`, { at: iron, floor }))) return;
     let v = await goes(w, view, 0.6); w.check('something is to be seen from here', !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(7000); v = await w.is(); w.check('and he stands there again after it', v.st === 'move' && Math.abs(v.y - floor) < 0.8, w.text(v)); }
     v = await goes(w, chest, 0.9); w.check('there is something to open', /Open/.test(v.use ?? ''), w.text(v)); await w.key('KeyE'); await w.wait(1500); v = await w.is(); w.check('and it is open now', !/Open/.test(v.use ?? ''), w.text(v)); w.check('it cost him nothing', v.hp >= was.hp, `${was.hp} to ${v.hp}`);
   }]),
