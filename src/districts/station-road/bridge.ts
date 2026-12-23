@@ -1,10 +1,10 @@
 // The footbridge over the track, up at East Cliff's platform. From the platform's south end an iron stair goes up along the tiled pillars, outside them, with the city
 // on its left hand; then planks go over the line, 3 m over the roofs of the trains. In the railing towards the city there is a gap where the menders let their
-// ladders down: through it one can drop on whatever goes by below (mission 2). Its feet stand on the two portals under the line.
+// ladders down, shut by a little gate (gate.ts): through it one can drop on whatever goes by below (mission 2). Its feet stand on the two portals under the line.
 import type { BoxCol } from '../../core/physics';
 import type { Solid } from '../../core/place';
 import type { Shape, V3 } from '../../look/parts/shape';
-import { BARE, BLACK, can, DARK, painted, plain, turned } from '../../look/things/make';
+import { BARE, can, DARK, painted, plain, turned } from '../../look/things/make';
 
 /** its middle and half its width (x); the platform's floor, the planks, the ends of the deck (z), and where the stair's foot is */
 export const BRIDGE = { x: 187, half: .75, foot: 279.12, deck: 285, z0: -7.1, z1: 5.47, stair: 15.2 } as const;
@@ -36,10 +36,10 @@ export function bridge(s: Shape): void {
   // the planks, on two irons
   for (const x of [X - W + .1, X + W - .1]) s.box([x - .06, D - .36, Z0], [x + .06, D - .06, Z1], IRON); const n = Math.floor((Z1 - Z0) / .2); for (let i = 0; i < n; i++) s.box([X - W - .03 + (i * 7 % 5) * .008, D - .055, Z0 + i * .2 + .008], [X + W + .03 - (i * 5 % 7) * .006, D, Z0 + (i + 1) * .2 - .006], BARE);
   leg(s, 6.2, 271.5, D - .5); leg(s, -6.9, 271.5, D - .1); leg(s, LAND.z1 - .2, 277.4, F - .1);
-  // railings, and the gap with a yellow edge and a chain that hangs open
+  // railings, and the gap with a yellow edge
   const w = X - W, e = X + W; railing(s, [e, D, Z0], [e, D, Z1]); railing(s, [w, D, Z0], [w, D, GAP.z - GAP.half]); railing(s, [w, D, GAP.z + GAP.half], [w, D, Z1]); railing(s, [w, D, Z0], [e, D, Z0]); for (const x of [w, e]) railing(s, [x, F + RISE, S], [x, D, Z1]);
   railing(s, [LAND.x0, F, LAND.z0], [LAND.x0, F, LAND.z1]); railing(s, [LAND.x0, F, LAND.z1], [LAND.x1, F, LAND.z1]); railing(s, [e, F, LAND.z0], [LAND.x1, F, LAND.z0]);
-  s.box([w - .04, D - .002, GAP.z - GAP.half], [w + .12, D + .006, GAP.z + GAP.half], STRIPE); s.tube([[w, D + .9, GAP.z + GAP.half], [w - .03, D + .5, GAP.z + GAP.half - .03], [w - .02, D + .1, GAP.z + GAP.half - .02]], .012, BLACK, 4);
+  s.box([w - .04, D - .002, GAP.z - GAP.half], [w + .12, D + .006, GAP.z + GAP.half], STRIPE);
   // its lamps
   for (const z of POSTS) {
     const { x, half: h, high } = POST; s.box([x - h, D, z - h], [x + h, D + high, z + h], IRON, { bevel: .02 }); s.box([x - h - .05, D, z - h - .05], [x + h + .05, D + .22, z + h + .05], IRON, { bevel: .02 }); s.tube([[x, D + high - .25, z], [x - .35, D + high + .05, z], [x - .62, D + high - .08, z]], .028, IRON, 7, true);

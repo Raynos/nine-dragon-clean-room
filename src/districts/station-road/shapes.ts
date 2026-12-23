@@ -7,6 +7,7 @@ import { streetShapes } from '../../look/street/look';
 import { CARDS } from '../../zone/city/district';
 import type { Shapes } from '../../zone/city/shapes';
 import { bridge, bridgeSolids } from './bridge';
+import { gateSolids } from './gate';
 import { ROCK } from './cliff';
 import { kerb, solids as edges } from './edge';
 import { hall } from './hall';
@@ -29,5 +30,5 @@ export const shapes: Shapes = () => {
   for (const l of lamps) if (l.kind !== 'lamp' && !(l.at[0] < 197 && l.at[2] > 4 && l.at[2] < 19)) l.power *= .38;
   paving(look.wet); verge(look.wet, look.shapes[PLAN.id]!); lines(look.wet, look.shapes[PLAN.id]!); mends(look.wet);
   const rock = new Rock(); rockface(rock, ROCK);
-  return { look: { ...look, rock, lens: [...(look.lens ?? []), ...rockLens(ROCK)] }, prints, solids, lamps, ground: { solids: [...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...edges(), ...bays(), ...teaSolids(), ...bridgeSolids(), stallSolid(), ...luggageSolids(), ...wallSolids(), ...coaches(), ...cars] } };
+  return { look: { ...look, rock, lens: [...(look.lens ?? []), ...rockLens(ROCK)] }, prints, solids, lamps, ground: { solids: [...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...edges(), ...bays(), ...teaSolids(), ...bridgeSolids(), ...gateSolids(), stallSolid(), ...luggageSolids(), ...wallSolids(), ...coaches(), ...cars] } };
 };
