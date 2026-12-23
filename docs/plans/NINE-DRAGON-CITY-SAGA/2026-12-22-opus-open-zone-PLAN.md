@@ -15,7 +15,7 @@ public game's own address. Nothing else counts as delivered.
 
 | Part                       | State                                           |
 |----------------------------|-------------------------------------------------|
-| Free places                | Live: the eleven districts below, and the stair |
+| Free places                | Live: the 13 districts below, and the stair     |
 |                            | street                                          |
 | Way in from the title      | Live. "Continue" goes back to where he stood    |
 | Newcomer's test            | 312 s: never dull by its count, but 100 of 156  |
@@ -30,12 +30,16 @@ public game's own address. Nothing else counts as delivered.
 |                            | 17), the first journey 6.6 s (9.5); goal under  |
 |                            | 10 each time, then 7. It holds far too much     |
 |                            | memory: 5.7 GB in the square, more after each   |
-|                            | journey; the mend is being measured             |
-| Districts open             | 11 of 24: Dragon Gate Square, West Market with  |
+|                            | journey; the first of three mends is live, 0.75 |
+|                            | GB less in the page on coming back              |
+| Districts open             | 13 of 24: Dragon Gate Square, West Market with  |
 |                            | Porters' Row, Red Door (as it was, and as ruins |
 |                            | after mission 6), Kitchen Line, Station Road,   |
 |                            | Drowned Market, Hum Street, Night Market,       |
-|                            | Temple Street, Engine Row, Cloud Gardens        |
+|                            | Temple Street, Engine Row, Cloud Gardens,       |
+|                            | Hanging Village, The Well. First Station is     |
+|                            | finished and waits for mission 12, whose secret |
+|                            | it holds                                        |
 | Main quest                 | Missions 1 to 6 live. The checker has played 6  |
 |                            | to its end screen by real keys; a few scenes in |
 |                            | its middle, and fresh passes of 1, 3, 4 and 5,  |
@@ -204,16 +208,16 @@ Boss names are the locked story's. Art names in the
 | D4   | Red Door (Kang)                     | 1–3    | O1        | Done   |
 | D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Done   |
 | D6   | Hum Street (Foreman Wu)             | 4–6    | D1, D4    | Done   |
-| D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Open   |
+| D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Built  |
 | D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Open   |
 | D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Done   |
 | D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Open   |
 | D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Open   |
 | D12  | Black Streets (Fok)                 | 10–12  | D8–D10    | Open   |
-| D13  | First Station (Captain Yip)         | 10–12  | D8–D10    | Open   |
+| D13  | First Station (Captain Yip)         | 10–12  | D8–D10    | Built  |
 | D14  | Night Market (Pui's fire watch)     | 19–20  | O4        | Done   |
 | D15  | White Wards (Doctor Lin)            | 13–15  | D1, D4    | Open   |
-| D16  | Hanging Village (Old Sze)           | 13–15  | D1, D4    | Open   |
+| D16  | Hanging Village (Old Sze)           | 13–15  | D1, D4    | Built  |
 | D17  | Sparrow Town (Szeto)                | 13–15  | D8–D10    | Open   |
 | D18  | Kite Roofs (Siu)                    | 16–18  | D5–D7     | Open   |
 | D19  | The Four Towers (Yeung)             | 16–18  | D5–D7     | Open   |
