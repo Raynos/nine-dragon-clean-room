@@ -20,6 +20,12 @@ describe('the fourth fight', () => {
   it('is won part by part by somebody who waits for her, without one ring of steel', async () => {
     const took: string[] = []; for (const id of PARTS) for (const seed of SEEDS) { const d = await duel(id, 'person', seed); took.push(`${id} ${d.secs.toFixed(0)}`); expect(d.over, `${id} ${seed}: ${d.secs.toFixed(0)} s, ${d.log.filter((e) => e.type === 'cut').length} cuts`).toBe(true); expect(d.clangs).toBe(0); } console.info('fourth', took.join(', '));
   }, 120_000);
+  it('remembers the last two ways he got through, while the bottles stand: he needs all three', async () => {
+    for (const style of ['person', 'left'] as const) for (const seed of SEEDS) { const d = await duel('bottles', style, seed), by = d.log.flatMap((e) => (e.type === 'cut' ? [e.by] : [])); console.info(style, seed, d.secs.toFixed(0), by.join(' ')); expect(new Set(by).size, `${style}: ${by.join(' ')}`).toBe(by.length); if (style === 'person') expect(by.length).toBe(3); }
+  }, 120_000);
+  it('can be won with a door behind him all the time: there she thinks of the door', async () => {
+    for (const seed of SEEDS) { const d = await duel('bottles', 'person', seed, 100, (her) => { her.careful = () => true; }); expect(d.over, `${seed}: ${d.secs.toFixed(0)} s, ${d.log.filter((e) => e.type === 'cut').length} cuts`).toBe(true); }
+  }, 120_000);
   it('has no long thrust in it while a door is close behind him, and shorter cuts', async () => {
     const free = await duel('edge', 'person', 1), door = await duel('edge', 'person', 1, 60, (her) => { her.careful = () => true; }), reach = (d: typeof free, id: string) => Math.max(...d.strokes.filter((s) => s.id === id).map((s) => s.reach));
     expect(free.strokes.some((s) => s.id === 'long')).toBe(true); expect(door.strokes.length).toBeGreaterThan(3); expect(door.strokes.some((s) => s.id === 'long')).toBe(false); expect(reach(door, 'across')).toBeLessThan(reach(free, 'across'));

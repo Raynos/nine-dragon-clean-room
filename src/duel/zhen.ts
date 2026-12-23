@@ -92,6 +92,8 @@ export type WayId = keyof typeof WAYS;
 export const STRETCH = 1, TURNS = 2.4;
 /** towards a door she cuts short: so much of a blow's reach and of its push is left. Her step in is as long as ever, so it still gets to him */
 export const CAREFUL = { reach: 0.8, knock: 0.35 } as const;
+/** in `bottles`: after so long without a cut she remembers only the last way he got through (s) */
+export const FORGETS = 25;
 
 /** what the fight says happened, for the voices, the camera and the scene after it */
 export type DuelEvent =
@@ -257,6 +259,10 @@ export class OneHand implements Mind {
   private breathes(): void { this.pause = this.way.rests[this.late ? 1 : 0] * this.f.fight.rng.range(0.75, 1.3); }
   /** how he got through last; when her last sweep and her last long thrust landed */
   knows: Path | null = null; private swept = -9; private thrust = -9;
+  /** On the landing, in `bottles`, she remembers the last two ways he got through, so that he needs all three he has learnt. With a door close behind him she thinks of the
+   *  door and not of him; and nobody is kept for ever: after so long without a cut she remembers only the last (s) */
+  private ways: Path[] = []; private learnt = 0; remembers(p: Path): void { this.ways = [...this.ways, p].slice(-2); this.learnt = this.f.fight.time; }
+  private shuts(p: Path): boolean { if (this.way.fourth !== 'bottles') return this.knows === p; return !this.careful?.() && this.ways.slice(this.f.fight.time - this.learnt > FORGETS ? -1 : -2).includes(p); }
   /** he is on his way past her left: seen once in each dash */
   private dashing = false; private rounds = -9;
   private get path(): Path { const now = this.f.fight.time; return now - this.swept < AFTER ? 'sweep' : now - this.thrust < AFTER ? 'thrust' : 'dash'; }
@@ -269,8 +275,8 @@ export class OneHand implements Mind {
     if (side < 3 || away > 6) return;
     this.dashing = true;
     if (this.path === 'thrust' || (f.act && !f.act.tell.struck)) return; // (all of her is somewhere else)
-    if (this.knows === 'dash') { this.left = this.parts = 0; this.still = false; this.b.drop(); this.b.enter('fight'); f.begin(STROKES.round, f.fight.time + STROKES.round.wind); }
-    else if (this.knows === 'sweep') { this.left = this.parts = 0; this.still = false; this.rounds = f.fight.time; guard.woke(); }
+    if (this.shuts('dash') && !(this.ways.length && this.shuts('sweep'))) { this.left = this.parts = 0; this.still = false; this.b.drop(); this.b.enter('fight'); f.begin(STROKES.round, f.fight.time + STROKES.round.wind); }
+    else if (this.way.fourth === 'bottles' ? this.shuts('sweep') && !this.shuts('thrust') : this.knows === 'sweep') { this.left = this.parts = 0; this.still = false; this.rounds = f.fight.time; guard.woke(); }
   }
   private next(d: number): Stroke | null {
     // (stepped round once, she would have him at the end of her sword: what is left to him is the thrust)
@@ -279,8 +285,8 @@ export class OneHand implements Mind {
     const learns = !!this.way.asks && !this.decided && this.missed >= 2;
     const ends = this.left === 1 && this.parts === 0 && this.before !== 'long', kept = this.rested > 3.5 || this.after;
     if (this.careful?.()) return d > STROKES.across.from[1] ? null : this.before === 'across' ? 'back' : this.before === 'back' && d < 2.4 ? 'rising' : 'across';
-    if ((this.way.third === 'comes' || (this.way.fourth && !(this.minds && this.knows === 'thrust'))) && this.plain >= 2 && d >= 1.2 && d <= STROKES.long.from[1]) return 'long';
-    if (!learns && (ends || kept) && this.knows !== 'thrust' && d >= STROKES.long.from[0] && d <= STROKES.long.from[1] && (d > 3 || this.knows === 'sweep' || this.before !== 'long')) return 'long';
+    if ((this.way.third === 'comes' || (this.way.fourth && !(this.minds && this.shuts('thrust')))) && this.plain >= 2 && d >= 1.2 && d <= STROKES.long.from[1]) return 'long';
+    if (!learns && (ends || kept) && !this.shuts('thrust') && d >= STROKES.long.from[0] && d <= STROKES.long.from[1] && (d > 3 || this.knows === 'sweep' || this.before !== 'long')) return 'long';
     if (d > STROKES.across.from[1]) return null;
     return this.before === 'across' ? 'back' : this.before === 'back' && d < 2.4 ? 'rising' : 'across';
   }
@@ -323,7 +329,7 @@ export class OneHand implements Mind {
     this.missed = 0; if (this.clean >= this.way.asks && !this.decided) this.decides();
   }
   blow(b: Blow) {
-    const { f, guard, way, met } = this, from = Math.atan2(-b.dx, -b.dz), at = angDiff(f.facing, from), round = f.act?.a.id === 'round' && !f.act.tell.struck && f.act.tell.strikeAt - f.fight.time < 0.2, over = this.taught ? (way.third === 'last' ? !guard.held : way.fourth ? f.fight.time - this.gotAt < (way.once ?? 0) || (!guard.held && /* (her sword is before her, not over her head) */ !b.drop && (guard.covers(f.facing, from) || (this.minds && this.path === this.knows))) : guard.covers(f.facing, from)) : round || guard.covers(f.facing, from) || this.path === this.knows;
+    const { f, guard, way, met } = this, from = Math.atan2(-b.dx, -b.dz), at = angDiff(f.facing, from), round = f.act?.a.id === 'round' && !f.act.tell.struck && f.act.tell.strikeAt - f.fight.time < 0.2, over = this.taught ? (way.third === 'last' ? !guard.held : way.fourth ? f.fight.time - this.gotAt < (way.once ?? 0) || (!guard.held && /* (her sword is before her, not over her head) */ !b.drop && (guard.covers(f.facing, from) || (this.minds && this.shuts(this.path)))) : guard.covers(f.facing, from)) : round || guard.covers(f.facing, from) || this.path === this.knows;
     if (this.began < 0) this.began = f.fight.time;
     if (this.phase === 'over') return { amount: 0, poise: 0, knock: 0, blocked: true };
     if (!over && !way.arrives) return { knock: 0, poise: 0 };
@@ -340,7 +346,7 @@ export class OneHand implements Mind {
   struck(_b: Blow, blocked: boolean): void {
     if (blocked) return;
     this.cuts++; this.gotAt = this.f.fight.time;
-    this.knows = this.path;
+    this.knows = this.path; if (this.way.fourth === 'bottles') this.remembers(this.knows);
     this.again = this.doubled = false; this.guard.woke(); this.left = this.parts = 0; this.still = false; // (she knows where he is now)
     const left = (this.way.takes ?? Infinity) - this.cuts;
     this.tells({ type: 'cut', left, by: this.knows });

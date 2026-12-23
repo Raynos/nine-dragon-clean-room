@@ -43,6 +43,8 @@ export function doorBehind(him: Vec, her: Vec): boolean {
 }
 /** m along the landing until it ends, either way. The rail and the wall hold him: they are no edge */
 const spare = (p: Vec): number => { const d = degOf(p); return Math.min(d - RING.from, RING.to - d) * RAD * RING.mid - 0.8; };
+/** how he got through last in the first part: she goes into the second one knowing it */
+let last: 'dash' | 'sweep' | 'thrust' | null = null;
 /** where they stand as one part ends and the next begins */
 const stood = new WeakMap<Game, { her: Vec; facing: number }>();
 /** the bottles of these two minutes, made with the place */
@@ -53,9 +55,10 @@ const duel = (part: QuietPart): Beat => ({ game, fresh, tries }) => {
   const was = fight.moves, moves = (fight.moves = new Moves(fight, { does: (id) => (QUIET.knows as readonly string[]).includes(id) })), floor = new THREE.Group(), starts = from ?? { her: along(QUIET.she), facing: facing(QUIET.she, 'back') }; scene.add(floor);
   let gives = 0, over = 0, t = 0, listens = 0, booms = 0, slips = -1, bottle: { n: 0 | 1; t: number; from: Vec; to: Vec; got: 'he' | 'she' | null; done: number } | null = null, rolled = 0, cuts = 0; const [one1, one2] = milk(game);
   const hears = (e: DuelEvent | { type: 'opens' }): void => {
-    if (e.type === 'lifts') game.sound('duel_point', one.foe.chest); else if (e.type === 'cut') { cuts++; game.sound('jian_hit', one.foe.chest); if (e.left > 0) gives = 0.35; if (part === 'edge' && e.left === 1) { slips = 0; her.listens(QUIET.slips); game.sound('rustle', one.foe.chest); } } else if (e.type === 'rolls') game.sound('duel_roll', one.foe.chest);
+    if (e.type === 'lifts') game.sound('duel_point', one.foe.chest); else if (e.type === 'cut') { cuts++; if (part === 'softly') last = e.by; game.sound('jian_hit', one.foe.chest); if (e.left > 0) gives = 0.35; if (part === 'edge' && e.left === 1) { slips = 0; her.listens(QUIET.slips); game.sound('rustle', one.foe.chest); } } else if (e.type === 'rolls') game.sound('duel_roll', one.foe.chest);
   };
   const one: OneOnOne = new OneOnOne(fight, part, { start: () => ({ at: { ...starts.her }, facing: starts.facing }), floor, y: 0, spare, edge: (him, she) => { const d = degOf(him), way = Math.sign(d - degOf(she)) || -1; return facing(d, way > 0 ? 'on' : 'back'); } }, hears, game.him, bodyOf(game)), her: OneHand = one.her;
+  if (part === 'softly') last = null; else if (part === 'bottles' && last) her.remembers(last);
   her.careful = () => doorBehind(hero.pos, one.foe.pos); /* the landing has no room to walk round him */ her.walks = () => {}; game.wears(one.foe, { group: new THREE.Group(), draw: () => { /* `one` draws her */ } }); scene.add(one.group); if (one.body.body) one.body.body.group.visible = true;
   let gone = false; moves.on((e) => { if (e.type === 'did' && e.id === 'change') her.changed(); });
   /** something heavy at the rail */
