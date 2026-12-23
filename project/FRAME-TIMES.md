@@ -247,7 +247,7 @@ This time other test runs went on beside it:
 
 | Change of place               | 20:18, load 80 | 20:55, load 77 |
 |-------------------------------|---------------:|---------------:|
-| The page opens, Stair Street  |              - |           11.7 |
+| The page opens, Stair Street  |           10.6 |           11.7 |
 | Stair Street to Night Market  |           10.9 |            8.7 |
 | Night Market to the square    |            9.9 |           13.0 |
 | The square to Night Market    |            3.6 |            4.4 |
@@ -257,6 +257,22 @@ This time other test runs went on beside it:
 
 - The ways back are under 5 seconds now. A first visit takes as long as before.
 - At 20:18 the site answered some requests with an error, so its 22.7 says little.
+
+**First visits on the public page,** nothing cached, before and after the cover lifts as soon as what
+is near is drawn and the old place rests on a journey (79266bf9). Seconds until he can walk, one
+run each, 1440 x 900:
+
+| Way                          | 21:21, load 77 | 22:22, load 93 |
+|------------------------------|---------------:|---------------:|
+| Title to the street          |           11.5 |            9.5 |
+| Street to Night Market       |           10.5 |           11.9 |
+| Title, save in West Market   |           41.0 |           15.3 |
+| West Market to square by map |   not measured |            6.2 |
+| Back to West Market by map   |   not measured |            2.9 |
+
+- The 41 seconds: the city waited for ground round a place where he did not stand yet, and gave up
+  only at its limit of 12 seconds. Three stops timed by themselves before the change: 12.0 each time.
+- The last way is not a first visit: he had come from there.
 
 **Memory, not solved yet.** Street and square by turns, in megabytes, after memory nobody holds was
 freed. Whatever a visit to the square leaves behind never goes, so the page is loaded anew after six
@@ -268,6 +284,17 @@ changes of place. Main as it was at 20:40:
 | 2, back in the street |     346 |    1,185 |
 | 3, on the square      |     575 |    1,857 |
 | 4, back in the street |     571 |    1,666 |
+
+Once the fighting school lets go of the city he leaves (0482b4aa), the same count on main of 21:41.
+The cities themselves go now. The raw data hardly fell, and six scenes were still held, so the
+page is still loaded anew:
+
+| After change          | Objects | Raw data |
+|-----------------------|--------:|---------:|
+| 1, on the square      |     258 |    1,240 |
+| 2, back in the street |     192 |    1,060 |
+| 3, on the square      |     345 |    1,799 |
+| 4, back in the street |     345 |    1,632 |
 
 ### Hanging Village (22 December, 19:46)
 
@@ -282,6 +309,45 @@ row. "Page" is the processor's share of it. Load 51 to 53.
 | From the bridge at New Tower |     3.9 |  2.9 |   107 |   451,000 |
 
 Not timed there: a fight, many people, a phone.
+
+### Dragon Gate Square, the processor alone (22 December, 22:12)
+
+He stands at the start for 10.8 seconds, 1920 x 1200, evening, 536 pictures. Load 94, so the shares
+count, not the sums. Milliseconds a picture, each with everything it calls:
+
+| Part                                     |   ms |
+|------------------------------------------|-----:|
+| All of the page's loop                   | 14.8 |
+| three.js drawing the scene               |  9.9 |
+| - once for each thing drawn              |  7.0 |
+| - of that, values bound for it           |  3.0 |
+| - working out where everything is        |  0.9 |
+| - what is in sight                       |  0.4 |
+| The hero with his clothes                |  2.3 |
+| People standing about                    |  1.8 |
+| The card table                           |  1.3 |
+
+229 draws and 1.5 million triangles over all passes. The cost lies in each thing drawn, not in
+things that never move.
+
+### Districts still closed (22 December, 22:30)
+
+1920 x 1200, evening, main of about 22:00, load 78 to 92. "Drawing" as in the Hanging Village
+table, the middle of two. "In play" is the page's whole processor work a picture with the game
+going, while he stands still.
+
+| Point                    | Drawing | In play | Draws | Triangles |
+|--------------------------|--------:|--------:|------:|----------:|
+| Four Towers, road        |     9.5 |    18.3 |   166 |   730,000 |
+| Four Towers, lane        |     3.1 |     6.0 |    75 |   315,000 |
+| Black Streets, stop      |    10.4 |    10.1 |   148 |   740,000 |
+| Black Streets, upstream  |     6.1 |     6.4 |   129 |   647,000 |
+| Black Streets, shop      |     9.5 |    13.5 |   157 |   735,000 |
+| Black Streets, view      |     7.7 |    10.8 |   141 |   614,000 |
+| Engine Row, row          |     8.1 |     9.3 |   132 |   546,000 |
+| Engine Row, south        |     6.3 |     7.5 |   128 |   496,000 |
+
+The Four Towers' road is the only one that fell below 59 pictures a second: 48.
 
 ### The hero, the camera, sound and words
 
