@@ -89,9 +89,9 @@ export const rock: BuildPlace = async () => {
 export const ride: Beat = ({ game }) => {
   game.put('start'); const { hero, scene } = game, it = scene.getObjectByName(SLED), held = { dodge: true, jump: true, interact: true }; let shake = 0, scrape = 0;
   const run = new SledgeRun((what, clean) => { const p = along(run.s); if (clean) { if (what === 'gap') game.sound('hit_wood', p); return; } shake = 1; const { fighter } = game.fight; fighter.hp = Math.max(1, Math.round(fighter.hp - fighter.maxHp * RIDE.costs[what][0])); game.sound(what === 'bend' ? 'scrape' : 'hit_wood', p); });
-  const pressed = (a: 'dodge' | 'jump' | 'interact'): boolean => { const now = game.hand.isHeld(a), is = now && !held[a]; held[a] = now; return is; };
+  const pressed = (a: 'dodge' | 'jump' | 'interact'): boolean => { const tap = game.hand.consume(a), now = game.hand.isHeld(a), is = tap || (now && !held[a]); held[a] = now; return is; };
   let k = 1; const at = (): number => run.was + (run.s - run.was) * k;
-  return {
+  const playing: Playing = {
     hands: 'walk',
     get prompt() { const n = run.says; return !run.off ? { press: 'interact' as const, text: 'Let the brake off' } : n === 'root' ? { press: 'dodge' as const, text: 'Duck' } : n === 'gap' ? { press: 'jump' as const, text: 'Jump' } : n === 'bend' ? { press: 'interact' as const, text: 'Hold the brake' } : null; },
     tick(dt) {
@@ -106,5 +106,6 @@ export const ride: Beat = ({ game }) => {
       return shot({ x: eye.x, y: eye.y + w, z: eye.z }, { x: to.x, y: to.y - w * 0.5, z: to.z }, (tall ? 62 : 54) + run.v * 0.7, game.camera.aspect);
     },
     stop() { if (it) place(it, SLEDGE.start, 0); },
-  } as Playing;
+  };
+  return Object.assign(playing, { sledge: run });
 };

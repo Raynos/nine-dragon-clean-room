@@ -121,7 +121,7 @@ export const gate: Beat = ({ game }) => {
     else if (e === 'shut') game.sound('land_heavy', V(0, STREET.foot.y, STREET.steel));
   });
   const words = { wind: 'Wind', cut: 'Cut the bag free', boy: 'Take him along', hand: 'Lay your hand on it' } as const; let laid = -1;
-  return {
+  const playing: Playing = {
     get hands() { return laid >= 0 ? 'none' as const : 'walk' as const; }, get count() { return `Out ${rules.out}`; },
     get prompt() { return laid < 0 && rules.can(hero.pos) === 'wind' ? { press: 'interact' as const, text: 'Wind', hold: RULES.turn, far: rules.turns % 1 } : null; },
     use() { const what = rules.can(hero.pos); if (!what || what === 'wind' || laid >= 0) return null; const p = what === 'hand' ? V(hero.pos.x, STREET.foot.y + 1.3, STREET.steel) : what === 'cut' ? V(AT.bag.x, 1, AT.bag.z) : V(AT.boy.x, AT.boy.y + 1.3, AT.boy.z); return { at: p, word: words[what], press() { rules.press(hero.pos); if (what === 'hand') { laid = 0; hero.facing = Math.PI; hush = null; } } }; },
@@ -134,7 +134,8 @@ export const gate: Beat = ({ game }) => {
     },
     lens(): Lens | null { if (laid < 0) return null; const p = hero.pos, k = Math.min(1, laid / 4); return framed(V(p.x + 1.7 - 0.3 * k, p.y + 1.5, p.z + 1.3), V(p.x, p.y + 1.35, STREET.steel + 0.2), 40, game.camera.aspect); },
     stop() { hush?.(); scene.remove(bag); if (crank) crank.visible = false; if (steel) steel.position.y = STREET.foot.y; },
-  } as Playing;
+  };
+  return Object.assign(playing, { gate: rules });
 };
 
 /** Out over the river, and there is no light at all. Madam Rain is at the rail already */
