@@ -118,7 +118,7 @@ export class TableLook implements Extra {
     const x = -0.3 * e + Math.sin(this.t * 43) * 0.016 * j, y = TOP + 0.018 * (1 - e) + up + Math.abs(Math.sin(this.t * 37)) * 0.02 * j, z = -0.17 * e + Math.cos(this.t * 39) * 0.012 * j; this.cup.position.set(x, y, z); this.cup.rotation.z = up * 1.6 + Math.sin(this.t * 41) * 0.09 * j;
     const [dealer] = this.folk; if (dealer) { const on = this.played ? 1 : 0; const f = this.far, c = Math.cos(this.spot.turn), w = Math.sin(this.spot.turn), h = f ? placed(this.spot, -0.13 + Math.sin(f * 44) * 0.035, TOP + 0.07, 0.03 + Math.abs(Math.sin(f * 44)) * 0.1 + f * 0.17) : this.kind === 'cards' ? placed(this.spot, this.hand?.x ?? -0.33, this.hand?.y ?? TOP + 0.045, this.hand?.z ?? 0.14) : placed(this.spot, x - 0.035, y + 0.2, z + 0.01);
       dealer.st.contact = on ? { weight: 1, right: { ...h, palm: { fingers: [c, -0.25, -w], back: [0, 1, 0] }, curl: 0.55 } } : undefined; }
-    for (const s of this.folk) s.draw(dt);
+    for (const s of this.folk) { s.idle = this.played ? null : this.game.camera; s.draw(dt); }
   }
   stop(): void { for (const s of this.folk) s.stop(); this.group.removeFromParent(); this.group.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); this.game.extras.delete(this); }
 }

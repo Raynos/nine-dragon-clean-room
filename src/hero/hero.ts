@@ -139,6 +139,8 @@ export class Hero {
    * Advance one frame: place the body where `state` says, animate it, move its cloth.
    * Call once a frame with the frame's dt. With no state it idles where it stands.
    */
+  /** moves only in some pictures (standing.ts `idle`): his clothes then take one step and do not make up for what was left out, which would cost as much as before */
+  calm = false;
   update(dt: number, state: HeroState | null = null) {
     const t0 = performance.now();
     const s = this.body.s, src = state ?? this.rest, st = this.st;
@@ -187,7 +189,7 @@ export class Hero {
       // seated, a coat's skirt and a scarf's tail lie on the seat behind its edge
       this.sim.seat = st.mode === 'sit' ? { x: st.pos.x, y: st.pos.y + (st.seat ?? 0.46), z: st.pos.z, fx: Math.sin(st.facing), fz: Math.cos(st.facing), front: 0.13 * s } : null;
       this.lastPos.copy(this.group.position);
-      const steps = this.sim.update(dt, (bone) => {
+      const steps = this.sim.update(this.calm ? Math.min(dt, 1 / 60) : dt, (bone) => {
         let f = this.frames.get(bone);
         if (!f) { f = { pos: new THREE.Vector3(), q: new THREE.Quaternion() }; this.frames.set(bone, f); }
         this.bones[bone].matrixWorld.decompose(f.pos, f.q, _s);

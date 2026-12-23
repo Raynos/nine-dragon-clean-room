@@ -1,5 +1,5 @@
 // Somebody with a part in the first mission who does not fight just now: stands, turns, walks a few steps and looks at someone.
-import { Vector3 } from 'three/webgpu';
+import { Frustum, Matrix4, Sphere, Vector3, type PerspectiveCamera } from 'three/webgpu';
 import type * as THREE from 'three/webgpu';
 import type { Extra, Lens } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
@@ -25,6 +25,14 @@ export function shot(eye: Vec, at: Vec, fov: number, aspect = 16 / 9): Lens {
 /** A finished head for somebody who is seen from near. If it does not come, he keeps the one he has. `close`: false for a keeper or anybody one only stands before: a quarter of the memory on the graphics card */
 export const headed = (body: Hero, name: string, keep = false, close = true): Promise<void> => Worn.on(body, name, { close, keep }).then(() => {}, (e: unknown) => { console.warn(`the head of ${name} does not come:`, e); });
 
+/** Who only sits or stands there need not move in every picture: on every 2nd, 3rd or 5th beyond so many metres (as the lens sees them, 46 degrees; a close-up brings them near), and on
+ *  every 12th outside the picture (with 3 m round them, for their shadow). The same as for the street's crowd (src/crowd/view.ts) */
+const SELDOM = [[32, 5], [17, 3], [9, 2]] as const, AWAY = 12, LENS = Math.tan((23 * Math.PI) / 180), M = new Matrix4(), F = new Frustum(), BALL = new Sphere(new Vector3(), 3);
+export function seldom(c: PerspectiveCamera, at: Vec): number {
+  F.setFromProjectionMatrix(M.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse), c.coordinateSystem); BALL.center.set(at.x, at.y + 0.9, at.z); if (!F.intersectsSphere(BALL)) return AWAY;
+  const far = Math.hypot(at.x - c.position.x, at.y - c.position.y, at.z - c.position.z) / (c.projectionMatrix.elements[5]! * LENS); return SELDOM.find(([d]) => far > d)?.[1] ?? 1;
+}
+
 export class Standing implements Extra {
   readonly body: Hero; readonly st: HeroState;
   readonly pos: Vec; facing: number;
@@ -35,6 +43,8 @@ export class Standing implements Extra {
   bears: Bearing | null = null;
   /** has the word just now: his hands go with it */
   speaks: (() => boolean) | null = null;
+  /** the lens, for somebody who only sits or stands there: he then moves more seldom the farther off he is. Not while he walks or speaks; whoever has a part in something takes it away */
+  idle: PerspectiveCamera | null = null; private due = 0; private turn = 0;
   private readonly seed: number;
   constructor(private readonly scene: THREE.Object3D, role: GangRole, at: Stands, o: { /** the bucket for everybody's knives */ bucket?: boolean; /** keeps what his role holds */ holds?: boolean; /** his head and face, made beforehand (yard/parts.ts) */ parts?: Parts } = {}) {
     this.seed = role.seed; this.body = create(role.params, role.seed, 'npc', { outfit: { ...role.outfit, held: o.holds ? role.outfit.held : null }, ...o.parts }); worn(role, this.body);
@@ -56,6 +66,7 @@ export class Standing implements Extra {
   draw(dt: number): void {
     // (half a second under the floor is enough; after that it would only cost)
     if (this.under && ++this.warm > 30) { this.body.group.visible = false; return; }
+    this.due += dt; const calm = !!this.idle && !this.under && !this.to && !this.speaks?.(); if (calm && (++this.turn + this.seed) % seldom(this.idle!, this.pos)) return; dt = calm ? Math.min(0.1, this.due) : dt; this.due = 0; this.body.calm = calm;
     const { st, pos } = this; Object.assign(st.pos, pos); st.pos.y -= this.under; st.facing = this.facing; const at = this.looks?.() ?? null; st.lookAt = at && { x: at.x, y: at.y + 1.5, z: at.z }; st.speak = this.speaks?.() ? 1 : 0; if (this.bears || st.stance?.startsWith('bears')) bears(st, this.bears, this.seed);
     emptyHands(this.body); this.body.update(dt, st); if (this.under) for (const o of this.body.group.children) o.visible = true; if (this.level) { this.body.group.updateMatrixWorld(true); this.level(); }
   }
