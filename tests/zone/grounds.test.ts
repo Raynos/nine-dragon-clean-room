@@ -144,6 +144,11 @@ describe('the street once its mission is over', () => {
     const b = await go(false); b.run(1); b.men().find((f) => f.awake)!.hit({ amount: 99999, poise: 0, knock: 0, heavy: true, dx: 0, dz: -1 } as never); b.run(0.5); expect([b.men().length, b.up()], 'the first is down').toEqual([1, 1]);
     const c = await go(true); c.run(1); expect(c.up(), 'after his first win').toBe(2);
   });
+  it.each([[-20, 2], [-8, 0]])('a gang comes back before his eyes only from afar (he looks from z 27 to z %i)', async (z, there) => {
+    const den: Den = { ...at({ x: 0, y: 50, z: 0 }).camps[0]!, id: 'g.camp', level: 1, unseen: true, respawn: 1, foes: [man(0, z), man(1.5, z)].map((f) => ({ ...f, at: { ...f.at, y: 50.05 } })), box: { min: { x: -3, y: 49, z: z - 3 }, max: { x: 3, y: 53, z: z + 3 } } } as never;
+    const r = await ring({ at: { x: 0, y: 50, z: 27 }, dens: [den] }), men = (): Foe[] => r.fight.dens.of('g.camp').filter((f) => f.alive); expect(men().length).toBe(2); for (const f of men()) f.hit({ amount: 99999, poise: 0, knock: 0, heavy: true, dx: 0, dz: -1 } as never);
+    r.run(6); expect(men().length).toBe(there); r.look.yaw = Math.PI; r.run(3); expect(men().length, 'and always behind his back').toBe(2);
+  });
   it('a beginner strikes a second gang while the first is on him: only that man answers', async () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 1 }), g = new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), new Mmo()), den = (id: string, x: number): Foe[] => { const men = [0, 1.5].map((d) => r.fight.spawn('cleaver_boy', 1, { x: x + d, y: 50, z: -9 }, { den: id })), live = (r.fight.dens as unknown as { live: Map<string, { in: boolean; foes: Foe[] }> }).live.get(id)!; live.in = true; live.foes = men; return men; };
     visit.won.camps.push('a first win'); const one = den('stair-street.landing', -6), other = den('stair-street.dice', 6); r.fight.dens.alarm(one[0]!); expect(one.map((f) => f.awake)).toEqual([true, true]); r.fight.dens.alarm(other[0]!); expect(other.map((f) => f.awake)).toEqual([true, false]); g.end();
