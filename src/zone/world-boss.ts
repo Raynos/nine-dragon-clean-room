@@ -9,6 +9,7 @@ import type { Boss } from '../foes/bosses/bodies';
 import { partsOf, type Parts } from '../yard/parts';
 import { FENCE } from './city/district';
 import { floorRound, makesRoom } from './floor';
+import { headTalk } from './head-talk';
 import { headFight } from './heads';
 import type { Offer, Part, Running, Zone } from './open';
 import { foePay } from './pay';
@@ -59,8 +60,9 @@ class There implements Running {
     const { h: { id, name, reach = 3.4 }, o, mark: { at }, won, tries, spoke } = this;
     o.marks(this.done ? [] : [{ id, kind: 'elite', at, name, level: this.lvl }]);
     // (who has beaten him before is not greeted as a stranger; and his word for a loser is only for one who has just lost)
-    o.offers(this.fights ? this.own : this.done || !this.is ? [] : [{ id, at, reach, word: `${spoke || won ? 'Fight' : 'Talk to'} ${name}`, press: () => { if (won && !tries && !this.h.greets) this.begins(); else o.plays(o.game.talk(`${id}/${spoke || won ? 'again' : 'before'}`), () => { this.begins(); }); } }]);
+    o.offers(this.fights ? this.own : this.done || !this.is ? [] : [{ id, at, reach, word: `${spoke || won ? 'Fight' : 'Talk to'} ${name}`, press: () => { if (won && !tries && !this.h.greets) this.begins(); else o.plays(this.talk(spoke || won ? 'again' : 'before'), () => { this.begins(); }); } }]);
   }
+  private talk(which: 'before' | 'again' | 'after'): Playing { const { is, o: { game }, h: { id } } = this, name = `${id}/${which}`; return is ? headTalk(game, name, is.foe, is.wears.group, which !== 'after') : game.talk(name); }
   private begins(): void {
     const { is, o } = this; if (!is || is.foe.gone || this.fights) return; this.spoke = this.fights = true; is.begins?.(); this.offers(); is.foe.hold(0); is.foe.wake();
     o.plays({ hands: 'all', duel: true, ...(this.h.shot ? { shot: this.h.shot } : {}), tick: () => (this.fights && this.is === is ? 'on' : 'done'), stop() {}, get count() { return is.count?.() ?? null; } });
@@ -75,7 +77,7 @@ class There implements Running {
     const { h, o, mark: { at } } = this; this.ground?.tick?.(dt); this.is?.tick?.(dt);
     if (!this.asked && o.near(at, h.near ?? 40)) { this.asked = true; void Promise.all([partsOf(h.body, 'npc'), h.load?.(o)]).then(([p]) => { this.parts = p; this.came = !this.over; }).catch((e: unknown) => { console.warn(`${h.name} does not come:`, e); }); }
     if (this.done) {
-      if (this.says > 0 && (this.says -= dt) <= 0 && !o.plays(o.game.talk(`${h.id}/after`))) this.says = 0.5;
+      if (this.says > 0 && (this.says -= dt) <= 0 && !o.plays(this.talk('after'))) this.says = 0.5;
       if (this.says <= 0 && !o.near(at, UNSEEN) && o.visit.headBack(h.id) <= 0) { this.done = this.spoke = false; this.tries = 0; this.cost.clear(); this.clears(); } return;
     }
     if (!this.is) { if (this.came && (this.late -= dt) <= 0) this.stands(); return; }

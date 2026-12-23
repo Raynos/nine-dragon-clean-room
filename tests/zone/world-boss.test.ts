@@ -1,4 +1,5 @@
 // What every head of a district does whoever he is (src/zone/world-boss.ts): the word, the talk, the fight, a defeat, the win and what it pays, and the way back.
+import { Group } from 'three';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Playing } from '../../pages/one/types';
 import type { Foe } from '../../src/foes/foe';
@@ -18,17 +19,17 @@ async function place(o: { visit?: Visit; greets?: true; open?: boolean; closed?:
     near: (at: { x: number; z: number }, d: number) => Math.hypot(at.x - r.hero.pos.x, at.z - r.hero.pos.z) <= d, plays: (p: Playing, then?: (h: 'done' | 'lost') => void) => { if (now) return false; now = { p, then }; return true; },
     game: { hero: r.hero, light: {}, wears() {}, talk: (id: string) => { talks.push(id); return { hands: 'none', tick: () => 'done', stop() {} }; }, put: (m: unknown) => { put.push(m); }, marks: { him: { at: { x: 0, y: 50, z: 0 }, facing: 0 }, 'him-in': { at: { x: 0, y: 50, z: 6 }, facing: 0 } } },
   } as unknown as Zone;
-  const part = worldBoss({ id: 'him', name: 'Him', learns: { slash: 'Turn it aside.', shove: 'Step back.' }, body: {} as never, level: () => 5, ...(o.greets ? { greets: o.greets } : {}), ...(o.closed ? { closed: o.closed } : {}), ...(o.open === undefined ? {} : { open: () => o.open! }), stands: (a) => { asked.push(a); return { foe: r.fight.spawn('cleaver_boy', a.level, { ...a.mark.at }, { committed: true, nav: a.nav }), wears: { group: {} as never, draw() {} }, end: () => { ends.push('end'); } }; } });
+  const part = worldBoss({ id: 'him', name: 'Him', learns: { slash: 'Turn it aside.', shove: 'Step back.' }, body: {} as never, level: () => 5, ...(o.greets ? { greets: o.greets } : {}), ...(o.closed ? { closed: o.closed } : {}), ...(o.open === undefined ? {} : { open: () => o.open! }), stands: (a) => { asked.push(a); return { foe: r.fight.spawn('cleaver_boy', a.level, { ...a.mark.at }, { committed: true, nav: a.nav }), wears: { group: new Group(), draw() {} }, end: () => { ends.push('end'); } }; } });
   const run = part.begin(zone) as Running | undefined; await Promise.resolve(); await Promise.resolve();
   const ticks = async (secs: number): Promise<void> => { for (let t = 0; t < secs; t += 1 / 20) { run?.tick?.(1 / 20); const n = now; if (n && n.p.tick(1 / 20) !== 'on') { now = null; n.p.stop(); n.then?.('done'); } if (t < 0.2) await Promise.resolve(); } };
-  return { r, visit, asked, talks, run, ticks, put, again, ends, notes, get word() { return offers[0]?.word; }, press: () => { offers[0]!.press(); }, get marks() { return marks; }, get prizes() { return prizes; }, get given() { return given; }, get plays() { return !!now; } };
+  return { r, visit, asked, talks, run, ticks, put, again, ends, notes, get word() { return offers[0]?.word; }, press: () => { offers[0]!.press(); }, get marks() { return marks; }, get prizes() { return prizes; }, get given() { return given; }, get plays() { return !!now; }, get lens() { return !!now?.p.lens; } };
 }
 type There = Awaited<ReturnType<typeof place>>;
 const wins = (t: There): void => { t.visit.beatHead('him'); t.asked[t.asked.length - 1]!.beaten(); };
 describe('a head of a district', () => {
   let t: There; beforeEach(async () => { t = await place(); await t.ticks(1); });
   it('waits until he is spoken to, and then it is about it', async () => {
-    expect([t.word, t.marks, t.asked.length]).toEqual(['Talk to Him', 1, 1]); const foe = t.r.fight.foes[0]!; t.r.run(2); expect(foe.awake && foe.act).toBeFalsy(); t.press(); await t.ticks(0.2); expect(t.talks).toEqual(['him/before']); expect(foe.awake).toBe(true); expect(t.word).toBeUndefined(); expect(t.plays).toBe(true);
+    expect([t.word, t.marks, t.asked.length]).toEqual(['Talk to Him', 1, 1]); const foe = t.r.fight.foes[0]!; t.r.run(2); expect(foe.awake && foe.act).toBeFalsy(); t.press(); expect(t.lens, 'a talk has its lens, or the hero stands before whoever speaks').toBe(true); await t.ticks(0.2); expect(t.talks).toEqual(['him/before']); expect(foe.awake).toBe(true); expect(t.word).toBeUndefined(); expect(t.plays).toBe(true);
   });
   it('beats him: he gets up at the way in, and is met with the other word by somebody a little kinder', async () => {
     t.press(); await t.ticks(0.2); t.r.fight.remove(t.r.fight.foes[0]!); await t.ticks(0.2); expect(t.put.length).toBe(1); expect(t.asked.map((a) => a.tries)).toEqual([0, 1]); expect(t.word).toBe('Fight Him'); expect(t.ends.length).toBe(1); t.press(); await t.ticks(0.2); expect(t.talks).toEqual(['him/before', 'him/again']);
