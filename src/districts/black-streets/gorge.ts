@@ -13,12 +13,12 @@ import { BAYS, FLOOR, GORGE, WATER } from './where';
 type N = any;
 type Frame = readonly [x: number, z: number, turn: number];
 const RAD = Math.PI / 180, BACK = -4.2, SLAB = 0.6, SPRING = 53, p = (scan: string, tint: V3, wet: number, grime: number): Paint => ({ scan, tint, wet, grime });
-const PIER = p('concrete-stained', [0.6, 0.67, 0.8], 0.5, 1), STONE = p('paving-granite', [1, 0.97, 0.92], 0.9, 0.6), UNDER = p('concrete-dark', [0.8, 0.8, 0.8], 0.5, 1), WALL = p('concrete-cast', [0.64, 0.7, 0.82], 0.35, 0.9), IRON = p('metal-flaking', [1.4, 0.7, 0.55], 0.8, 0.4), HOLE: Paint = { scan: 'plain', tint: [0.016, 0.017, 0.02], wet: 0.35 };
+const PIER = p('concrete-stained', [0.6, 0.67, 0.8], 0.5, 1), STONE = p('paving-granite', [1, 0.97, 0.92], 0.9, 0.6), UNDER = p('concrete-dark', [0.8, 0.8, 0.8], 0.5, 1), WALL = p('concrete-cast', [0.64, 0.7, 0.82], 0.35, 0.9), IRON = p('metal-flaking', [1.4, 0.7, 0.55], 0.8, 0.4), ROCK = p('rock-dark', [0.5, 0.52, 0.56], 0.7, 1), HOLE: Paint = { scan: 'plain', tint: [0.016, 0.017, 0.02], wet: 0.35 };
 const LIME: readonly Paint[] = [p('plaster-mossy', [1.2, 1.15, 1.05], 0.2, 0.8), p('plaster-teal', [1.05, 1.2, 1.1], 0.2, 0.8), p('plaster-pink', [1.15, 1, 0.95], 0.2, 0.8), p('concrete-boards', [1, 0.95, 0.9], 0.2, 0.9)], DOORS: readonly Paint[] = [p('wood-planks', [0.6, 0.45, 0.35], 0.2, 0.7), p('metal-green', [0.8, 0.9, 0.8], 0.3, 0.7), p('wood-dark', [0.9, 0.5, 0.4], 0.2, 0.7)];
 /** the foot of that rock, from its corner at the first bay upstream: seen from the river, left to right */
 const GATE: readonly (readonly [x: number, z: number])[] = [[-85.6, 84.2], [-93.2, 84.2], [-93.2, 77], [-89.2, 77], [-88.25, 76.9], [-88.25, 66.5], [-89.2, 66.4], [-89.2, 44]], /** (z 66.5 to 76.9 stands further out: the city's rock under the stair comes that far, and looked through the wall like a white sail) */ OUT = (z: number): number => (z > 66 ? -88.25 : -89.2), /** (its third side has the way out of the stair in it, up to here) */ DOOR_TOP = 15.5;
-/** What hangs in the first arch upstream and in the last one down: sheets of iron, let down when the street was shut, to just over the water. Beyond them lie the open hole before the station and the river's way out, and their daylight */
-const SHEETS = { n: 19, foot: 13.4 } as const, ENDS = ((a) => [a[0]!, a[a.length - 1]!])([...gorge.arches as unknown as number[][]].sort((a, b) => a[2]! - b[2]!));
+/** What hangs in the first arch upstream and in the last one down: sheets of iron, let down into the water when the street was shut. Beyond them lie the open hole before the station and the river's way out, and their daylight */
+const SHEETS = { n: 19, foot: WATER - 1.2 } as const, ENDS = ((a) => [a[0]!, a[a.length - 1]!])([...gorge.arches as unknown as number[][]].sort((a, b) => a[2]! - b[2]!));
 /** in a frame of a bank, whose +z looks over the river: x along the street, `on` the way in which the arches are counted */
 const put = ([x, z, t]: Frame, a: number, out: number, y: number): V3 => { const c = Math.cos(t * RAD), s = Math.sin(t * RAD); return [x + a * c + out * s, y, z - a * s + out * c]; };
 interface Bank { frames: readonly Frame[]; on: 1 | -1; first: number; east: boolean }
@@ -63,6 +63,25 @@ export function banks(s: Shape): void {
     const n = over[i + 1]; if (!n) return; const c = (q: readonly number[], e: number): V3 => { const t = q[6]! * RAD; return [q[0]! + e * 19 * Math.cos(t), 63.7, q[2]! - e * 19 * Math.sin(t)]; }, a = over[i]!; s.quad(c(a, -1), c(a, 1), c(n, 1), c(n, -1), UNDER, { normal: [0, -1, 0] }); s.quad(c(a, -1), c(n, -1), c(n, 1), c(a, 1), UNDER, { normal: [0, -1, 0] });
   });
 }
+/** Rock that comes forward from one bank, `wide` m over the water at its broadest: a wall of broken faces, its edge never straight. In a frame whose -z looks upstream; `side` -1 or 1 */
+function crag(s: Shape, side: -1 | 1, half: number, wide: number, z: number, seed: number): void {
+  const N = 5, M = 13, y0 = WATER - 1, high = (62.5 - y0) / M, r = (i: number, j: number): number => hash2(seed + i * 3, j), at = (i: number, j: number): V3 => {
+    const reach = wide * (0.62 + 0.38 * r(9, j)) * (1 + 0.35 * Math.sin(j * 1.1 + seed)) * (j < 2 ? 1.25 : 1), u = i / N; return [side * (half + 1 - (reach + 1) * u), y0 + j * high + (i ? (r(i, j) - 0.5) * high * 0.5 : 0), z + (r(i + 20, j) - 0.5) * 2.2 + u * u * 2.4]; };
+  const back = (v: V3): V3 => [v[0] + side * 0.6, v[1], v[2] + 5], quad = (a: V3, b: V3, c: V3, d: V3): void => { if (side > 0) s.quad(a, b, c, d, ROCK); else s.quad(b, a, d, c, ROCK); };
+  for (let j = 0; j < M; j++) { for (let i = 0; i < N; i++) quad(at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)); quad(at(N, j), back(at(N, j)), back(at(N, j + 1)), at(N, j + 1)); }
+}
+/** The river's way out, 100 m below the first street: rock from both sides and the city's old pipes before the iron, one behind the other. (The iron alone was one bare flat wall there, as large as a house) */
+export function mouth(s: Shape): void {
+  const [x, , z, , , , turn, h] = ENDS[1]! as [number, number, number, number, number, number, number, number], pipe = (line: readonly V3[], r: number, k = 0): void => { s.tube(line, r, k % 3 === 1 ? { ...IRON, scan: 'metal-green', tint: [0.55, 0.5, 0.42] } : { ...IRON, tint: [0.8, 0.5, 0.4] }, 9); };
+  s.at([x, 0, z], turn, () => {
+    crag(s, -1, h, 6.2, -3.5, 3); crag(s, 1, h, 5, -6.5, 8); crag(s, -1, h, 3.4, -15, 14); crag(s, 1, h, 2.8, -20, 21);
+    // (they come down out of the arch; some end over the river, broken off, and some go on into it)
+    ([[-6.4, -8.5, 0.42, 0], [-5.3, -8.9, 0.2, 21], [-2.1, -5.5, 0.55, 0], [-0.9, -5.8, 0.16, 17], [1.6, -10.5, 0.3, 26], [3.3, -9.6, 0.46, 0], [4.1, -9.9, 0.14, 19], [6.9, -12, 0.36, 15]] as const).forEach(([a, q, r, foot], i) => {
+      const y0 = foot || WATER - 1; pipe([[a, 63.5, q], [a, y0, q]], r, i); for (let y = 58 - i * 0.7; y > y0 + 1; y -= 7.4) s.tube([[a, y - 0.11, q], [a, y + 0.11, q]], r * 1.28, IRON, 9, true); if (foot) s.tube([[a, foot - 0.02, q], [a, foot + 0.3, q]], r * 1.2, IRON, 9, true);
+    });
+    for (const [i, [y, q, r]] of ([[17.2, -7.3, 0.3], [25.5, -11.4, 0.42], [27, -11.2, 0.18], [38, -6.6, 0.5], [47, -13, 0.34]] as const).entries()) { pipe([[-h - 1, y + 0.5, q - 0.8], [-h * 0.3, y, q], [h * 0.4, y - 0.15, q], [h + 1, y + 0.3, q - 0.6]], r, i + 1); for (const e of [-0.55, 0.05, 0.6]) s.tube([[e * h, y, q], [e * h, Math.min(63, y + 9), q]], 0.03, IRON, 4); }
+  });
+}
 /** the stairwells, the ford and the stair from the gate, with their railings */
 export function wells(s: Shape): void {
   for (const [x, , z, , , , turn, half, , rise] of ENDS) { const wide = (half! * 2) / SHEETS.n, r = (i: number, k: number): number => hash2(i + 60, k);
@@ -88,7 +107,7 @@ export function gorgeSolids(): Yawed[] {
     const t = (f[2] + g[2]) / 2, m: V3 = [(f[0] + g[0]) / 2, 0, (f[1] + g[1]) / 2], c: Frame = [m[0], m[2], t], half = Math.hypot(g[0] - f[0], g[1] - f[1]) / 2; add(put(c, 0, BACK - 1.6, 0), WATER - 2, SPRING + 11, half + 1, 1.5, t); for (const y of tops) add(put(c, 0, (BACK + 1) / 2, 0), y - SLAB, y, half + 0.1, (1 - BACK) / 2, t);
   });
   // the rock round the gate's stair and round the open hole before the station: the light does not know the city's land, and the sun would come straight through it
-  for (const [x, , z, , , , turn, half] of ENDS) { add([x!, 0, z!], SHEETS.foot + 0.6, 60, half!, 0.2, turn!); }
+  for (const [x, , z, , , , turn, half] of ENDS) { add([x!, 0, z!], WATER - 2, 60, half!, 0.2, turn!); }
   GATE.slice(1).forEach(([bx, bz], i) => { if (i === 2) return; const [ax, az] = GATE[i]!, dx = bx - ax, dz = bz - az, l = Math.hypot(dx, dz), turn = Math.atan2(-dz, dx) / RAD, [ox, oz] = [dz / l, -dx / l]; add([(ax + bx) / 2 + ox * 1.6, 0, (az + bz) / 2 + oz * 1.6], WATER - 2, 64, l / 2 + 1.5, 1.5, turn); });
   for (const [x, z, hx, hz] of [[-97, 25, 3, 20], [-62, 25, 3, 16]] as const) add([x, 0, z], WATER - 2, 64, hx, hz, 0);
   for (const [x, y, z, l, h, w, t] of gorge.walls as unknown as number[][]) if (l! * h! * w! > 1) out.push({ x: x!, y: y!, z: z!, hx: l! / 2, hy: h! / 2, hz: w! / 2, yaw: t! * RAD });
@@ -121,8 +140,8 @@ export interface Glass { at: V3; /** rad */ turn: number }
 const DEEP = 0.24;
 /** Seven windows in the piers over there, from upstream down: they light when all forty burn on this side */
 export const ACROSS: readonly Glass[] = [6, 7, 8, 9, 10, 11, 12].map((n, i) => { const f = BANKS[1]!.frames[n - gorge.first.west]!; return { at: put(f, i % 3 === 1 ? -0.7 : 0.6, DEEP - 0.99, tops[1 + (i % 2)]! + 1.7), turn: f[2] * RAD }; });
-/** and four more, where somebody has a lamp burning anyway: two in the piers, two in the wall upstream */
-export const HOME_LIGHTS: readonly Glass[] = [...([[7, 0.4, 22.9], [10, -0.6, 14.4]] as const).map(([n, x, y]): Glass => { const f = BANKS[1]!.frames[n - gorge.first.west]!; return { at: put(f, x, DEEP - 0.99, y), turn: f[2] * RAD }; }), ...([[18.2, 63.4], [25.3, 70.5]] as const).map(([y, z]): Glass => ({ at: [OUT(z) + DEEP + 0.02, y, z], turn: Math.PI / 2 }))];
+/** and seven more, where somebody has a lamp burning anyway: five in the piers, three of them far down the river, and two in the wall upstream */
+export const HOME_LIGHTS: readonly Glass[] = [...([[7, 0.4, 22.9], [10, -0.6, 14.4], [16, 0.5, 14.3], [18, -0.5, 19.7], [20, 0.3, 14.3]] as const).map(([n, x, y]): Glass => { const f = BANKS[1]!.frames[n - gorge.first.west]!; return { at: put(f, x, DEEP - 0.99, y), turn: f[2] * RAD }; }), ...([[18.2, 63.4], [25.3, 70.5]] as const).map(([y, z]): Glass => ({ at: [OUT(z) + DEEP + 0.02, y, z], turn: Math.PI / 2 }))];
 /** their frames and bars. The glass is drawn in lamps.ts */
 export function bars(s: Shape): void {
   for (const { at, turn } of [...ACROSS, ...HOME_LIGHTS]) s.at(at, turn / RAD, () => {
