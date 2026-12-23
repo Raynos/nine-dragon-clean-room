@@ -18,7 +18,7 @@ const cart = (i: number): At => (_, m) => { const { x, z } = rolling(NOW.rolls ?
 const tank = (n: number): At => (_, m) => { const p = car(n, NOW.train); put(m, p.x, p.on ? YARD - .02 : AWAY, p.z, p.yaw); };
 const lid = (n: number): At => (_, m) => { const p = car(n, NOW.train); put(m, p.x, p.on ? YARD - .02 : AWAY, p.z, p.yaw); part.makeRotationZ(p.open * 1.9).setPosition(HATCH.x, HATCH.y, 0); m.multiply(part); };
 /** two leaves that open outwards, away from the city */
-const gate = (e: 1 | -1): At => (_, m) => { put(m, LINE.x - e * 2.1, YARD, LINE.gate, (e > 0 ? 0 : Math.PI) - e * gateOpen(NOW.train) * 1.75); };
+const gate = (e: 1 | -1): At => (_, m) => { put(m, LINE.x - e * 2.1, YARD, LINE.gate, (e > 0 ? 0 : Math.PI) - e * (NOW.gate ?? gateOpen(NOW.train)) * 1.75); };
 const brake: At = (_, m) => { m.makeRotationX(-.35 + NOW.brake * .95).setPosition(BRAKE.x, BOX.floor, BRAKE.z); };
 
 /** While they stand the cars are firm. While they roll the rules of the game push whoever is in their way (src/side/games/unseen.ts) */

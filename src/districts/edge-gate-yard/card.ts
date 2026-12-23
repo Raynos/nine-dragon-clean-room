@@ -11,8 +11,8 @@ export const card: Card = {
   // what the city had put on its own deck: tracks, cars, a hut and a gate. The deck itself stays
   gone: [{ min: { x: -209, y: YARD - .1, z: RIM.north - 2 }, max: { x: RIM.east + 2.5, y: YARD + 9, z: RIM.south + 2 } }],
   spots: {
-    rise: mark(LIFT.x - 2.4, YARD, LIFT.z + .6, 270), lift: mark(LIFT.x, YARD, LIFT.z + LIFT.half + .8, 0), start: mark(ZERO.x + START[0], YARD, ZERO.z + START[1], 90), foot: mark((STAIR.west + STAIR.east) / 2, YARD, STAIR.foot - .9, 0),
-    'signal-box': mark(DESK.x + 1.5, BOX.floor, DESK.z - .3, 270), window: mark(HOUSE.west - 1.1, YARD, (HOUSE.from + HOUSE.to) / 2, 90),
+    stop: mark(LIFT.x - 1.3, YARD, LIFT.z + 5.5, 270), lift: mark(LIFT.x, YARD, LIFT.z + LIFT.half + .8, 0), start: mark(ZERO.x + START[0], YARD, ZERO.z + START[1], 90), foot: mark((STAIR.west + STAIR.east) / 2, YARD, STAIR.foot - .9, 0),
+    box: mark(DESK.x + 1.5, BOX.floor, DESK.z - .3, 270), window: mark(HOUSE.west - 1.1, YARD, (HOUSE.from + HOUSE.to) / 2, 90),
   },
-  stops: {},
+  stops: { stop: 'The Freight Yard' },
 };
