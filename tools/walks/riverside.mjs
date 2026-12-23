@@ -16,6 +16,7 @@ export default [
     const v = await w.until((q) => q.ready && Math.abs(q.y - 64) < 2 && q.x > -82 && q.x < -38 && q.z > -128 && q.z < -68, 60); w.check('one click takes him to the quay', v.ready && Math.abs(v.y - 64) < 2 && v.x > -82 && v.x < -38 && v.z > -128 && v.z < -68, w.text(v)); await w.wait(1500);
     const a = await w.is(); await w.p.keyboard.down('KeyW'); await w.wait(900); await w.p.keyboard.up('KeyW'); const b = await w.is(); w.check('and he walks there by himself', Math.hypot(a.x - b.x, a.z - b.z) > 1, w.text(b));
   }],
+  ['arrive', 60, (w) => w.arrives('riverside/stop')],
   ['tea', 25, async (w) => { const [p, f] = await spot(w, 'tea'); await w.counter(p, f, 'tea cart'); }],
   ['collectors', 130, async (w) => { await well(w); const [p, f] = await spot(w, 'stop'); await w.gang(DEBTS, p, f, { men: 3 }); }],
   ['hook-men', 130, async (w) => { await well(w); const [p, f] = await spot(w, 'quay'); await w.gang(HOOKS, p, f, { men: 3 }); }],

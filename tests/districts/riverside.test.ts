@@ -9,6 +9,8 @@ import { people } from '../../src/districts/riverside/people';
 import { stuff } from '../../src/districts/riverside/ferry';
 import { blocks } from '../../src/districts/riverside/things';
 import { HOUSE, STREET, by } from '../../src/districts/riverside/where';
+import { zone } from '../../src/districts/riverside/zone';
+import { quietOf } from '../../src/zone/grounds';
 
 it('rises and falls twice a day, never over the quay, and says so before', () => {
   expect(level(3)).toBeCloseTo(LOW); expect(level(9)).toBeCloseTo(HIGH); expect(level(15)).toBeCloseTo(LOW); expect(level(21)).toBeCloseTo(HIGH); expect(HIGH).toBeLessThan(STREET);
@@ -32,3 +34,9 @@ it('nobody arrives, stands, walks or lies inside the house on the quay', () => {
 });
 // (without this the map shows the quay as open and offers no journey: it said so to a player on the public page)
 it('whoever has finished the mission that opens the quay can travel there by the map', () => { for (const stop of Object.keys(card.stops!)) expect((sheet.known as Record<string, string>)[stop], stop).toBe(card.after!.mission); });
+// (whoever stands on quiet ground is left alone: it reached into both gangs, he stood among them, and no blow fell)
+it('no quiet ground lies where he fights a gang: not under its men, nor two metres round them', () => {
+  const far = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z), bad: string[] = [];
+  for (const c of zone.camps) for (const { at } of c.bands.flat()) for (const k of c.walks ? [0, 0.5, 1] : [0]) for (const q of quietOf(zone)) { const p = { x: at.x + (c.walks?.by.x ?? 0) * k, z: at.z + (c.walks?.by.z ?? 0) * k }; if (far(p, q.at) < q.r + 2) bad.push(`${c.id}: ${q.name}, ${far(p, q.at).toFixed(1)} m, quiet ${q.r.toFixed(1)}`); }
+  expect(bad).toEqual([]);
+});
