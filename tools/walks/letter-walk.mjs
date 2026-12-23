@@ -1,5 +1,5 @@
 // The letter walk under the New Tower, for somebody of level 17: he comes by its stop, goes on foot from the square's bridge through the gap in the railing
-// round to Station Road's bridge, eats, hands a letter in, beats the quiet men, opens the case behind the beds and leaps at the railing in every second slice.
+// round to Station Road's bridge, eats, beats the quiet men, hands a letter in (his next contract), opens the case behind the beds and leaps at the railing in every second slice.
 export const save = 'after-mission-6', as = { level: 17, coins: 600 }, opens = ['letter-walk'];
 const RAD = Math.PI / 180, UP = 250.09;
 /** as src/districts/tower-walk/plan.ts measures it: in slice n, x along its face and z out from the wall */
@@ -19,11 +19,11 @@ export default [
   ['arrive', 150, (w) => w.arrives('letter-walk/stop')],
   ['on foot', 80, async (w) => { await w.put([60, UP, 143.4], w.EAST, 4000); await goes(w, WAY); }],
   ['tea', 25, (w) => w.counter(on(18, .4, .4), out(18) + Math.PI, 'bun shop')],
+  ['gang', 130, (w) => w.gang('letter-walk.quiet', on(22, -2.5, 3), out(22) - Math.PI / 2, { men: 3 })],
   ['letter', 60, async (w) => {
     const was = await w.is(); await w.put(on(17, -.1, 3.4), out(17), 1200); let v = await w.until((q) => /letter/i.test(q.use ?? ''), 6); if (!w.check('somebody has a letter for him to take', /letter/i.test(v.use ?? ''), w.text(v))) return; await w.key('KeyE'); await w.wait(900);
     await w.put(on(22, -.35, -1.25), out(22) + Math.PI, 1200); v = await w.until((q) => /hand/i.test(q.use ?? ''), 6); if (!w.check('it can be handed in at the counter', /hand/i.test(v.use ?? ''), w.text(v))) return; await w.key('KeyE'); v = await w.until((q) => q.coins > was.coins || q.xp > was.xp || q.level > was.level, 8); w.check('and he is paid for it', v.coins > was.coins || v.xp > was.xp || v.level > was.level, w.text(v));
   }],
-  ['gang', 130, (w) => w.gang('letter-walk.quiet', on(22, -2.5, 3), out(22) - Math.PI / 2, { men: 3 })],
   ['east', 80, async (w) => { await w.put(on(25, -2, 3.2), out(25) - Math.PI / 2, 4000); await goes(w, EAST); }],
   ['find', 25, (w) => w.find(on(27, .15, 1.7), out(27) + Math.PI, 'satchel between the beds')],
   ['leaps', 90, async (w) => {

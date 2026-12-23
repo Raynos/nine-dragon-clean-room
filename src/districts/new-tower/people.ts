@@ -11,8 +11,8 @@ export const people: People = {
   stands: [
     // two before the gate: she looks up at the lit windows, he tells her what it is going to cost
     one('looks-up', 73.1, 144.6, E + 8, 'up', { voice: 'granny', role: 'watcher' }), one('tells', 72.3, 145.7, E + 50, 'tells', { voice: 'tiles', role: 'watcher' }),
-    // the carrier who was sent here and finds it shut
-    one('waits', 74.9, 135.6, E + 150, 'phone', { voice: 'porter', role: 'watcher' }),
+    // the carrier who was sent here and finds it shut. (Not north of the gate: there one goes round to the letter walk)
+    one('waits', 72.4, 141, E + 150, 'phone', { voice: 'porter', role: 'watcher' }),
     // halfway over, somebody who only wants the view
     one('view', 60.1, north, 180, 'rail', { voice: 'bun', role: 'watcher' }),
   ],
