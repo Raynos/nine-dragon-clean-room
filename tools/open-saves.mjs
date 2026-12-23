@@ -67,8 +67,8 @@ const begins = async () => {
   const own = town.parts?.filter((p) => !p.places || p.places.includes(here?.id)).length ?? 0, begun = () => town.all?.filter((x) => x.of).length ?? 0, from = performance.now();
   do { town.tick(1 / 60); await new Promise((r) => setTimeout(r, 50)); } while (here && begun() < own && performance.now() - from < 20000);
   await new Promise((r) => setTimeout(r, 300)); town.tick(1 / 60);
-  // (the finds and viewpoints of his district are the card's, and there are some)
-  const { area } = window.one.mmo, found = area?.id === here?.id ? area.found.map((f) => f.of) : []; if (here && (found.length < 2 || found.some((n) => !n))) wrong.push(`${here.name}: no finds or no viewpoints, but ${found.join(' and ') || 'nothing of explore at all'}`);
+  // (as many finds and viewpoints as his district names, or more: some have only the one or the other)
+  const { area } = window.one.mmo, found = area?.id === here?.id ? area.found.map((f) => f.of) : []; if (here?.finds) { const { views, hidden } = here.finds; if (!(found[0] >= views.length && found[1] >= hidden.length)) wrong.push(`${here.name} (${here.id}): it names ${views.length} viewpoints and ${hidden.length} finds, and ${found.length ? `${found.join(' and ')} are there` : 'nothing of them is there'}`); }
   return { wrong, zone: here ? `${here.id}, ${begun()} of ${own} parts, ${found.join(' views and ')} finds` : '' };
 };
 /** Runs in the page, for a save with `everywhere`: the parts of the city begin for each open district in turn, as when he walks into it. What breaks there is said with its name.
@@ -84,7 +84,7 @@ const everywhere = async (id, spoil) => {
       const own = town.parts.filter((p) => !p.places || p.places.includes(zone.id)).length, begun = () => town.all.filter((x) => x.of?.id === zone.id).length, start = performance.now(); town.enters(zone);
       do { town.tick(1 / 60); await new Promise((r) => setTimeout(r, 10)); } while (begun() < own && performance.now() - start < 15000);
       await new Promise((r) => setTimeout(r, 100)); town.tick(1 / 60); if (begun() < own) wrong.push(`${at}: only ${begun()} of its ${own} parts began in 15 s`);
-      const found = mmo.area?.id === zone.id ? mmo.area.found.map((f) => f.of) : []; if (zone.finds && !found.some(Boolean)) wrong.push(`${at}: its finds are not there`); went = `${id} ${found.join('+') || 'no finds'}, ${((performance.now() - from) / 1000).toFixed(1)} s`;
+      const found = mmo.area?.id === zone.id ? mmo.area.found.map((f) => f.of) : []; if (zone.finds && !(found[0] >= zone.finds.views.length && found[1] >= zone.finds.hidden.length)) wrong.push(`${at}: it names ${zone.finds.views.length} viewpoints and ${zone.finds.hidden.length} finds, and ${found.length ? `${found.join(' and ')} are there` : 'nothing of them is there'}`); went = `${id} ${found.join('+') || 'no finds'}, ${((performance.now() - from) / 1000).toFixed(1)} s`;
     }
     town.enters(null); town.tick(1 / 60); if (!had && typeof is === 'object') dress.goes(is);
   } finally { Object.assign(console, was); }
