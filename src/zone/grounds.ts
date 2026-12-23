@@ -29,7 +29,7 @@ import type { LampsAt } from '../life/lamps';
 import type { HomeAt } from '../life/home-kept';
 import type { Gambling } from '../life/table-look';
 import type { Visit } from './visit';
-import { ENOUGH, fits, levelOf, towards, wardenJob, wardenOf, type Warden } from './wardens';
+import { AWAITED, ENOUGH, WARDENS, fits, levelOf, standsAt, towards, wardenJob, wardenOf, type Warden } from './wardens';
 import { metAt } from './reach';
 import { stepsOf, type Doing, type Work } from './works';
 
@@ -80,7 +80,7 @@ const NOTICES = 5;
 /** with every camp empty the first that he doesn't see is back after so many seconds; from so far away (m) */
 const HURRY = { left: 8, far: 12 } as const;
 /** m: so near nobody appears beside him, and so near nobody before his eyes, when he walks into a district */
-const SUDDEN = { beside: 5, seen: 25 } as const;
+const SUDDEN = { beside: 9, seen: 25 } as const;
 /** so many men of a camp lost without a blow, and it is known that it has no floor */
 const LOST = 4;
 /** m: nearer than this a gang that he looks at doesn't come back (dens.ts, SEEN, from each of its posts) */
@@ -133,7 +133,7 @@ export class Grounds {
   readonly ground: Ground;
   constructor(ground: Ground, private readonly fight: Fight, private readonly visit: Visit, private readonly haul: Haul, private readonly mmo: Pick<Mmo, 'zone' | 'area' | 'marks' | 'tasks' | 'note'>, private readonly soon: () => void = () => {}, /** he walks in over its border */ foot = false) {
     const head = wardenOf(ground.id); this.ground = ground = head ? { ...ground, jobs: [...ground.jobs, wardenJob(head, () => haul.level)] } : ground;
-    if (foot) for (const c of ground.camps) if (this.sudden([c.mark, ...c.bands.flat().map((f) => f.at)])) this.held.add(c.id);
+    if (foot) for (const c of ground.camps) if (this.sudden(c)) this.early.add(c.id);
     haul.free = true; haul.deeds.add(this.deed); this.dens = ground.camps.map((c) => { const level = this.level(c.level, c.hard); return camp({ ...c, level, foes: this.band(c, level), unseen: true, waits: () => this.waits(c.id, c.mark, !!c.hard), ...(c.roof ? { nav: new GridNav(fight.phys, c.roof) } : {}) }); }); for (const c of ground.camps) this.empty.set(c.id, visit.city.campBack(c.id, c.respawn) > 0); for (const d of this.dens) fight.dens.add(d);
     this.lets = holdCamps(fight, visit, this.dens, soon); this.rounds(); const quiet = quietOf(ground); if (quiet.length) fight.dens.quiet = (p) => quiet.some((q) => far(p, q.at) < q.r); fight.director.apart = () => (this.fresh ? NEW.apart : 0);
     fight.dens.holds = (id) => (this.fresh || !!ground.closed) && fight.foes.some((f) => f.awake && f.alive && !f.yielded && f.den !== id); fight.dens.most = () => (this.fresh ? NEW.most[visit.won.camps.length ? 1 : 0] : Infinity); fight.most = PLAIN; fight.dens.steps = () => (this.fresh && !visit.won.camps.length ? NEW.steps : 0);
@@ -146,8 +146,9 @@ export class Grounds {
   private get fresh(): boolean { return !this.ground.fixed && this.haul.level < NEW.below; }
   /** Two gangs on one ground take turns, and a rare takes his: who is there holds it. He doesn't see the next ones come */
   private readonly held = new Set<string>();
+  /** he was that near when he walked in */ private readonly early = new Set<string>();
   /** he would see them come out of the air: they wait until he is farther off, or looks elsewhere */
-  private sudden(places: readonly Vec[]): boolean { const { fight } = this, h = fight.hero.pos; return places.some((p) => far(p, h) < SUDDEN.beside || (far(p, h) < SUDDEN.seen && fight.seesAt(p))); }
+  private sudden({ mark, bands }: Camp): boolean { const { fight } = this, h = fight.hero.pos; return [mark, ...bands.flat().map((f) => f.at)].some((p) => far(p, h) < SUDDEN.beside || (far(p, h) < SUDDEN.seen && fight.seesAt(p))); }
   private busy(id: string, mark: Vec): boolean { return this.holder(id, mark) !== null; }
   /** the name of whoever stands on that ground now */
   private holder(id: string, mark: Vec): string | null {
@@ -164,7 +165,8 @@ export class Grounds {
   /** beaten since he came down here (`closed`) */ private readonly gone = new Set<string>();
   private waits(id: string, mark: Vec, hard: boolean): boolean {
     if (this.gone.has(id)) return true; const { held, fight } = this; if ((this.bare.get(id) ?? 0) >= LOST) { held.add(id); return true; } if (this.later(id, mark, hard)) { held.add(id); return true; }
-    const c = this.ground.camps.find((x) => x.id === id); if (c && this.late(c)) { held.delete(id); return false; }
+    const c = this.ground.camps.find((x) => x.id === id); if (c && this.late(c)) { held.delete(id); this.early.delete(id); return false; }
+    if (c && this.early.has(id)) { if (this.sudden(c)) return true; this.early.delete(id); }
     if (held.has(id) && (far(fight.hero.pos, mark) < HURRY.far || fight.seesAt(mark))) return true; held.delete(id); return false;
   }
   /** as a beginner meets a gang: two of them, and then the others */
@@ -210,7 +212,7 @@ export class Grounds {
     // (the next in turn, or the first after it that somebody stands there for)
     const turn = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !this.rests(j) && !(j.warden && this.ground.board)); return turn.find((j) => j.warden) ?? turn.find((j) => j.work || this.camp(j)?.back === 0) ?? turn.find((j) => !this.fresh || !this.camp(j)?.c.hard) ?? turn[0]; }
   /** s until they are there again; Infinity: they wait for their turn, or until he is no beginner any more */
-  private back(c: Camp): number { return this.visit.city.campBack(c.id, c.respawn) || (this.held.has(c.id) || this.fight.dens.rests.has(c.id) || this.later(c.id, c.mark, !!c.hard) || this.stays(c) ? Infinity : 0); }
+  private back(c: Camp): number { return this.visit.city.campBack(c.id, c.respawn) || (this.held.has(c.id) || this.early.has(c.id) || this.fight.dens.rests.has(c.id) || this.later(c.id, c.mark, !!c.hard) || this.stays(c) ? Infinity : 0); }
   /** their time is up, but he stands there, or looks at the place from near by, and nobody comes out of the air: they are not there yet, and nothing says that they are */
   private stays(c: Camp): boolean { const { fight } = this; return (this.save.bands[c.id] ?? 0) > 0 && !this.late(c) && !fight.dens.of(c.id).length && far(c.mark, fight.hero.pos) < STAYS; }
   /** where a job sends him: the nearest camp of its people that is there, else the one that is back first. Null: it is not about a camp */
@@ -236,7 +238,9 @@ export class Grounds {
   /** the level of a contract that is still too much for him, or 0. (Without a camp it is as hard as the way there: a place that keeps its levels has them all round) */
   private above(j: Job): number { if (j.warden) return fits(j.warden, this.haul.level) ? 0 : levelOf(j.warden, this.haul.level); const to = this.camp(j), { ground, haul } = this, level = to ? this.level(to.c.level, to.c.hard) : ground.fixed ? metAt(ground.levels[0], haul.level) : 0; return level > haul.level + ABOVE ? level : 0; }
   /** the large sign over a new one, or none yet */
-  private signs(j: Job): void { if (this.above(j)) this.unsaid = j.id; else { this.unsaid = null; this.mmo.note({ type: 'task', name: j.name, what: 'new' }); } }
+  /** m: so near a head of a district who stands there nothing large comes of any other work */
+  private meets(j: Job): boolean { return !j.warden && WARDENS.some((w) => far(standsAt(w), this.fight.hero.pos) < AWAITED && this.visit.headBack(w.id) <= 0); }
+  private signs(j: Job): void { if (this.above(j) || this.meets(j)) this.unsaid = j.id; else { this.unsaid = null; this.mmo.note({ type: 'task', name: j.name, what: 'new' }); } }
   private unsaid: string | null = null;
   take(id: string): void { const { save: { on }, ground } = this, job = ground.jobs.find((j) => j.id === id); if (!job || !this.idle || this.rests(job)) return; on[this.key(job)] = { id, have: 0 }; this.t = 0; this.signs(job); this.soon(); }
   /** where a camp is now: a patrol is where it walks */

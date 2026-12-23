@@ -18,6 +18,8 @@ export const wardenOf = (district: string): Known | null => WARDENS.find((w) => 
 export const FITS = 2;
 /** contracts of the district that are behind him when its last one hangs there, however weak he is */
 export const ENOUGH = 2;
+/** m: nearer than this to one of them no other contract is cried out */
+export const AWAITED = 30;
 /** the level he meets him at */
 export const levelOf = ({ levels: [low, high], above = 0 }: Warden, his: number): number => Math.min(high, Math.max(low, his + above));
 export const fits = (w: Warden, his: number): boolean => levelOf(w, his) <= his + FITS;

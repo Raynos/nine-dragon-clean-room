@@ -45,6 +45,9 @@ describe('the last contract at the board', () => {
     expect(await name(5, ['a', 'b'])).toBe(last); expect(await name(5, ['a'])).not.toBe(last); expect(await name(2, ['a', 'b'])).not.toBe(last);
   });
 });
+it('cries out no other contract within 30 m of one who stands there, and does once he has left', async () => {
+  const { w, g, notes, r } = await open(6), cried = () => notes.filter((n) => n.type === 'task' && n.what === 'new').length, at = standsAt(w); Object.assign(r.hero.pos, { x: at.x + 6, y: at.y, z: at.z }); g.take(`${w.district}.a`); g.tick(1); expect(cried()).toBe(0); Object.assign(r.hero.pos, { x: at.x + 40 }); g.tick(1); expect(cried()).toBe(1);
+});
 it('stands on the maps pale while he is too strong, with a tick once he is beaten, at the level he would have today', () => {
   const w = WARDENS.find((x) => x.levels[0] >= 5)!, [low, high] = w.levels; expect(pinOf(w, 1, false)).toMatchObject({ kind: 'boss', name: w.name, level: low, pale: true, district: w.district }); expect(pinOf(w, low - 2, false).pale).toBeUndefined(); expect(pinOf(w, 1, true)).toMatchObject({ done: true });
   expect(levelOf(w, 20)).toBe(high); expect(wardensPart.read({ seen: ['a', 'a', 3] })).toEqual({ seen: ['a'] }); expect(wardensPart.read(null)).toEqual({ seen: [] });
