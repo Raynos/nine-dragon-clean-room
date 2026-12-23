@@ -1,13 +1,16 @@
-// The Man in the Tank after mission 7, by keys: from the woman with the kettle round the pier to the stair door in the cooks' row, up into Kam's room, the coil of line
-// and the slip under the lamp, Kam with his two buckets, the pay, and out again. What came before is marked as done in the page.
-export const save = 'after-mission-6', url = '?city=city&stories=all', opens = ['kitchen-line'];
+// The second part of The Man in the Tank, by keys, as a player has it: at level 6 it rests, off his list; at level 7 it comes by itself. From the woman with the kettle round the pier to the stair door in the cooks' row, up into Kam's room, the coil of line
+// and the slip under the lamp, Kam with his two buckets, the pay, and out again. The story's first part is marked as done in the page; no mission is, and nothing is forced open.
+export const save = 'after-mission-6', url = '?city=city', as = { level: 6 };
 const ID = 'the-man-in-the-tank', FROM = [-184.4, 250.1, -2], STREET = [[-184.4, -13], [-181.2, -14.4], [-180.8, -18.3]], O = [-185.2, -22.5];
 const now = (w) => w.p.evaluate((id) => { const o = window.one, q = o.visit.quests, h = o.game.hero.pos, r = (v) => +v.toFixed(1); return { at: [r(h.x), r(h.y), r(h.z)], step: q.save.on[id] ?? null, shown: [...o.game.extras].flatMap((e) => (e.shown ? [...e.shown] : [])), talk: o.words.talking, line: o.words.line, use: o.playing?.use?.()?.word ?? null, xp: o.visit.earner.total, coins: o.visit.earner.person.coins }; }, ID);
 const said = (v) => JSON.stringify({ ...v, shown: undefined }), until = async (w, yes, secs) => { let v = await now(w); for (let i = 0; i < secs * 4 && !yes(v); i++) { await w.wait(250); v = await now(w); } return v; };
 export default [['up the stair and round his room', 170, async (w) => {
   if (!(await w.open())) return;
-  await w.p.evaluate((id) => { const { quests: q } = window.one.visit; for (const m of ['m5', 'm6', 'm7']) if (!q.done(m)) q.save.over.push({ id: m, how: 'done' }); q.save.over = q.save.over.filter((x) => x.id !== id); q.save.on[id] = 'line'; q.save.past[id] = ['kettle', 'tank', 'page']; }, ID);
-  await w.put(FROM, w.SOUTH, 1500); let v = await until(w, (x) => x.shown.includes('kettle-woman'), 40); const was = v; if (!w.check('the story is there, and Kam is not in the street', v.shown.includes('kettle-woman') && !v.shown.includes('kam'), said(v))) return;
+  await w.p.evaluate((id) => { const { quests: q } = window.one.visit; q.save.over = q.save.over.filter((x) => x.id !== id); q.save.on[id] = 'line'; q.save.past[id] = ['kettle', 'tank', 'page']; }, ID);
+  const listed = () => w.p.evaluate((id) => window.one.visit.quests.live().some((t) => t.quest.id === id), ID), level = () => w.p.evaluate(() => window.one.visit.earner.person.level);
+  await w.put(FROM, w.SOUTH, 3000); w.check('at level 6 it is not on his list', (await level()) === 6 && (await listed()) === false, `level ${await level()}, listed ${await listed()}`);
+  await w.p.evaluate(() => { const { earner } = window.one.visit; for (let i = 0; i < 400 && earner.person.level < 7; i++) earner.take({ xp: 50, coins: 0 }); }); await w.wait(2500); w.check('at level 7 it is', (await level()) === 7 && (await listed()) === true, `level ${await level()}, listed ${await listed()}`);
+  let v = await until(w, (x) => x.shown.includes('kettle-woman'), 40); const was = v; if (!w.check('the story is there, and Kam is not in the street', v.shown.includes('kettle-woman') && !v.shown.includes('kam'), said(v))) return;
   for (const [x, z] of STREET) await w.e.walk(x, z, 0.5, 9); v = await until(w, (x) => x.use === 'Go up', 5); if (!w.check('his door can be opened', v.use === 'Go up', said(v))) return;
   await w.key('KeyE'); v = await until(w, (x) => x.at[1] > 270, 8); if (!w.check('he is up in the room', v.at[1] > 270, said(v))) return; await w.wait(1200);
   await w.e.walk(O[0] + 0.7, O[1] + 0.35, 0.35, 5); await w.e.walk(O[0] - 2, O[1] + 0.4, 0.35, 6); v = await until(w, (x) => x.use === 'Look', 3); if (!w.check('there is something to look at', v.use === 'Look', said(v))) return;
