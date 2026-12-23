@@ -1,0 +1,28 @@
+// The hidden climbs (`climb` on a district's card, src/zone/city/climb.ts) by keys: up from the street with his line, iron after iron, to the view and the prize at the end.
+export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['west-market'];
+/** West Market's: where he begins, each iron with the floor it brings him to and the way he looks at it, the view and the chest (card.ts and finds.ts there) */
+const FROM = [-200.9, 250.2, 64.3], LODGING = { at: [-206.86, 62.67], floor: 259.6 }, SCALE = { at: [-205.28, 54.22], floor: 266.6 }, VIEW = [-206.63, 52.16], CHEST = [-208.88, 47], KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
+const looks = (w, x, z) => w.p.evaluate(([x, z]) => { const { hero, cam } = window.one.game; cam.yaw = Math.atan2(x - hero.pos.x, z - hero.pos.z) + Math.PI; }, [x, z]);
+/** by keys to a place on the floor he stands on */
+async function goes(w, [x, z], near = 0.5, secs = 8) {
+  const held = new Set(); for (let t = 0; t < secs; t += 0.06) {
+    const v = await w.is(); if (Math.hypot(x - v.x, z - v.z) < near) break; const yaw = await w.p.evaluate(() => { const e = window.one.game.camera.matrixWorld.elements; return Math.atan2(-e[8], -e[10]); });
+    const a = Math.atan2(x - v.x, z - v.z) - yaw, f = Math.cos(a), r = -Math.sin(a), want = new Set([f > 0.38 && 'KeyW', f < -0.38 && 'KeyS', r > 0.38 && 'KeyD', r < -0.38 && 'KeyA'].filter(Boolean));
+    for (const k of KEYS) if (want.has(k) !== held.has(k)) { if (want.has(k)) { held.add(k); await w.p.keyboard.down(k); } else { held.delete(k); await w.p.keyboard.up(k); } } await w.wait(60);
+  }
+  for (const k of held) await w.p.keyboard.up(k); await w.wait(300); return w.is();
+}
+/** his line to that iron: he turns to it, and presses once; and once more from a step nearer, if nothing took it */
+async function line(w, what, { at, floor }) {
+  let v = {}; for (let i = 0; i < 3; i++) { await looks(w, ...at); await w.wait(300); await w.key('KeyQ'); await w.wait(3000); v = await w.is(); if (Math.abs(v.y - floor) < 0.6) break; w.say('   not yet:', w.text(v)); const s = await w.is(); await goes(w, [s.x + (at[0] - s.x) * 0.2, s.z + (at[1] - s.z) * 0.2], 0.4, 2); }
+  return w.check(`his line brings him ${what}`, Math.abs(v.y - floor) < 0.6, w.text(v));
+}
+export default [
+  ['arrive', 150, async (w) => { await w.arrives('west-market/stop'); await w.put(FROM, w.WEST, 2500); w.say('   he stands on the road', w.text(await w.is())); }],
+  ['up', 60, async (w) => { const was = await w.is(); if (!(await line(w, 'on to the tea lodging', LODGING))) return; await line(w, 'on to the scale house, the highest', SCALE); const v = await w.is(); w.check('and it cost him nothing', v.hp === was.hp, `${was.hp} to ${v.hp}`); }],
+  ['view', 60, async (w) => {
+    let v = await goes(w, VIEW, 0.6); w.say('   at the view', w.text(v));
+    w.check('something is to be seen from here', !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(7000); w.say('   it says:', (await w.words(700)).slice(-300)); v = await w.is(); w.check('and he stands there again after it', v.st === 'move' && Math.abs(v.y - SCALE.floor) < 0.8, w.text(v)); }
+  }],
+  ['prize', 60, async (w) => { let v = await goes(w, CHEST, 0.9); w.check('the chest can be opened', /Open/.test(v.use ?? ''), w.text(v)); const was = v.coins; await w.key('KeyE'); await w.wait(1500); v = await w.is(); w.say('   it says:', (await w.words(700)).slice(-300)); w.check('it is open now', !/Open/.test(v.use ?? ''), `${was} to ${v.coins} coins; ${w.text(v)}`); }],
+];

@@ -12,7 +12,9 @@ const up = (deck: number, x: number, z: number, turn: number) => { const t = eas
 const [, , scale] = HOUSES, view = east(HOIST.s) * RAD;
 const BOX = inRoom(2.72, -.72);
 export const finds: Finds = {
-  views: [{ id: 'hoist', name: 'The hoist', ...up(4, -.7, 1.1, 0), from: view + 1.1, to: view - 1.1, shows: 90, down: .3 }],
+  views: [{ id: 'hoist', name: 'The hoist', ...up(4, -.7, 1.1, 0), from: view + 1.1, to: view - 1.1, shows: 90, down: .3 },
+    // on the highest house in the north, at the end of the hidden climb (card.ts): south over the roofs and out over the gorge
+    { id: 'high-house', name: 'Over the market’s roofs', ...on(85.6, scale.q - 1.5, scale.top, 60), from: (east(85) + 78) * RAD, to: (east(85) - 74) * RAD, shows: 70, down: .34 }],
   hidden: [
     // on the road: at the foot of the painted bridge gate, behind the scale, and between the loads at the back of the smith's yard
     { id: 'gate', look: 'bundle', paint: 'red', ...on(-9.3, 2.9, 0, 200), holds: { pockets: 4 } }, { id: 'scale', look: 'satchel', ...on(-4.6, -10.2, 0, 30), holds: { pockets: 5 } }, { id: 'sacks', look: 'kitbag', paint: 'olive', ...on(50, -16.5, 0, 20), holds: { base: 'reed-hat', grade: 2 } },

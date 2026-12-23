@@ -1,0 +1,37 @@
+// A district's hidden climb (`climb` on its card): a way up that no arrow shows, with a view and something to find at its end.
+//
+// All of it is there already as the district's own things: irons (hooks.ts), holds and boards (its look), the view and the prize (finds.ts). The card only names
+// them in their order, so that a test can say whether he gets from each to the next, and so that whoever builds the next one sees what belongs to it.
+// Whether he really does it by keys is shown by a walk (tools/walks/climbs.mjs), not by this.
+import { M } from '../../metrics';
+import type { Hook } from '../hooks';
+import type { Finds } from '../finds';
+
+type At = readonly [x: number, y: number, z: number];
+/** one piece of the way. `line`: his line takes the iron of that name. `holds`: up by both hands, hatch or ladder, to there. `goes`: on foot, with a leap if need be */
+export type Step = { line: string } | { holds: At } | { goes: At };
+export interface Climb {
+  /** for us */ name: string;
+  /** What one can notice from the street without being told: a strip of red cloth, tied where the way goes on. Where it is tied, and which way it looks (degrees, 0 to +z, 90 to +x); it hangs down 2.4 m from there (open/climbs.ts). It is the same all over the city */ sign: { at: At; turn: number };
+  /** where he stands when he begins */ from: At; steps: readonly Step[];
+  /** the ids in the district's finds.ts */ view: string; prize: string;
+}
+/** m he may fall from it at most: over 25 it kills (docs/research/v2-for-real/plan/zone.md, "Climbs and falls") */
+export const DEEP = 24;
+const flat = (a: At, b: At): number => Math.hypot(a[0] - b[0], a[2] - b[2]);
+/** where he stands after each step; null: there is no such iron */
+export const places = (c: Climb, hooks: readonly Hook[]): (At | null)[] => c.steps.map((s) => {
+  if ('holds' in s) return s.holds; if ('goes' in s) return s.goes; const h = hooks.find((x) => x.id === s.line); if (!h) return null; const a = h.turn * Math.PI / 180, far = h.in ?? 1.05; return [h.at[0] + Math.sin(a) * far, h.floor, h.at[2] + Math.cos(a) * far];
+});
+/** what is wrong with it, in words. `high`: m of a step on foot that two leaps still get up */
+export function faults(c: Climb, own: { hooks: readonly Hook[]; finds: Finds }, high: number = M.designLedgeDoubleJump): string[] {
+  const out: string[] = [], at = places(c, own.hooks); let was = c.from;
+  c.steps.forEach((s, i) => {
+    const to = at[i]; if (!to) { out.push(`there is no iron ${'line' in s ? s.line : ''}`); return; }
+    if ('line' in s) { const ring = own.hooks.find((h) => h.id === s.line)!.at, far = Math.hypot(ring[0] - was[0], ring[1] - was[1] - 1.5, ring[2] - was[2]); if (far > M.grappleRange || far < M.grappleMin) out.push(`the iron ${s.line} is ${far.toFixed(1)} m from where he stands`); }
+    if ('goes' in s && to[1] - was[1] > high) out.push(`step ${i + 1} is ${(to[1] - was[1]).toFixed(1)} m high`);
+    if (to[1] - c.from[1] > DEEP) out.push(`step ${i + 1} is ${(to[1] - c.from[1]).toFixed(1)} m over where he began`); was = to;
+  });
+  const near = (what: 'view' | 'prize'): void => { const f = (what === 'view' ? own.finds.views : own.finds.hidden).find((x) => x.id === c[what]); if (!f?.on) { out.push(`there is no ${what} ${c[what]}`); return; } const p: At = [f.on.at.x, f.on.at.y, f.on.at.z]; if (!at.some((q) => q && flat(p, q) < 14 && Math.abs(p[1] - q[1]) < 1.5)) out.push(`the ${what} does not lie on the way`); }; near('view'); near('prize');
+  if (was[1] - c.from[1] < 5) out.push('it goes less than 5 m up'); return out;
+}

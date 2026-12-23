@@ -18,7 +18,12 @@ const RAD = Math.PI / 180, mark = (s: number, q: number, turn: number) => { cons
 const inside = (x: number, z: number, up: number, turn: number) => { const [a, y, b] = inRoom(x, z, up); return { at: { x: a, y, z: b }, facing: (east(MENDER.s) + turn) * RAD }; };
 /** the street from the bridge to its northern end, from its railing to the rock. Kitchen Line's terrace lies along the other side of the railing, and its box over both */
 const NORTH = 101, STEPS = Array.from({ length: 12 }, (_, i) => NORTH * i / 11), rim = (s: number, q: number): readonly [number, number] => { const [x, , z] = spot(s, q); return [x, z]; };
+/** a place `s` metres along the road, `q` across it, `up` over the shelf */
+const place = (s: number, q: number, up: number): [number, number, number] => { const [x, , z] = spot(s, q); return [x, SHELF + up, z]; };
+
 export const card: Card = {
+  // by his line from roof to roof in the north: the tea lodging, then the scale house, the highest one, with a red chest at its back edge
+  climb: { name: 'the market’s roofs', sign: { at: place(75.4, -8.42, 9.5), turn: east(75.4) }, from: place(75.4, -2, 0), steps: [{ line: 'lodging' }, { line: 'scale-house' }, { goes: place(89, -13.4, 16.6) }], view: 'high-house', prize: 'high-house' },
   open: true, fails: true, id: 'west-market', number: 2, name: 'West Market',
   box: { min: { x: -246, y: 240, z: 34 }, max: { x: -192, y: 310, z: 174.4 } },
   // the road with its shelf and roofs, and the whole bridge to the square
