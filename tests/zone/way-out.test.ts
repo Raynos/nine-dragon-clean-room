@@ -1,0 +1,24 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+// On a phone nothing of the stick is there while a deed has a lens of its own and `hands: 'none'` (pages/one/page.css, .watches), and what `use()` offers is
+// hidden under a lens (pages/one/page.ts): only a `prompt` with 'interact' can be tapped. The radio held whoever had no keyboard fast for good. So whoever
+// takes the hands says here how one gets out with a finger, and tries it.
+const OUT: Readonly<Record<string, string>> = {
+  'src/life/at-table.ts': 'buttons of the table itself: Get up',
+  'src/one/stories/hum-street/whos-on-the-stairs.ts': 'ends by itself after the last steps',
+  'src/one/stories/stair-street/a-place-in-the-queue.ts': 'OWED: the cards go on until he takes the wrist, and that button is hidden under the lens',
+  'src/zone/open/clothes.ts': 'ends by itself',
+  'src/zone/open/coil.ts': 'OWED: the hold can be tapped, so it can be finished, but only the stick leaves it early',
+  'src/zone/open/explore.ts': 'ends by itself',
+  'src/zone/open/food.ts': 'ends by itself',
+  'src/zone/open/radio.ts': 'a finger turns the knob, and Let go can be tapped',
+  'src/zone/stories/run.ts': 'the words\' own buttons',
+};
+const files = (dir: string): string[] => readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts')).map((f) => join(dir, f));
+describe('a deed that takes the stick away', () => {
+  it('says how one gets out of it on a phone', () => {
+    const takes = ['src/zone', 'src/life', 'src/town', 'src/side', 'src/one/stories'].flatMap(files).filter((f) => /hands: 'none'/.test(readFileSync(f, 'utf8'))).sort(); expect(takes).toEqual(Object.keys(OUT).sort());
+  });
+});
