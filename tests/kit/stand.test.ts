@@ -23,11 +23,12 @@ describe('a doorway, alone (M3, M4)', () => {
   });
   it('nobody is ever pressed through him, whoever pushes from behind', { timeout: 180_000 }, async () => {
     const through: Record<number, number> = {};
-    for (const seed of [1, 2, 3, 4, 5, 6]) { through[seed] = 0; await play(room('door'), { seed, secs: 40, each: ({ fight }, g) => {
+    // (7, 25, 29 and 58: a man followed him in, blow by blow, and stood behind him by the frame, and nobody said that he was in)
+    for (const seed of [1, 2, 3, 4, 5, 6, 7, 25, 29, 58]) { through[seed] = 0; await play(room('door'), { seed, secs: 40, each: ({ fight }, g) => {
       const st = (g as Holds).stand, h = st.rel(fight.hero.pos);
       if (st.held && !fight.fighter.act) for (const f of fight.foes) { const r = st.rel(f.pos); if (f.open && !(f as { past?: boolean }).past && f.grounded && r.out < h.out - 0.4 && Math.abs(r.side - h.side) < 0.5) through[seed]++; }
     } }); }
-    expect(through).toEqual({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 });
+    expect(Object.entries(through).filter(([, n]) => n)).toEqual([]);
   });
 });
 

@@ -26,6 +26,8 @@ export const STAND = {
   moves: 5,
   /** whoever is this far behind him, or behind the line, is past (m) */
   past: 0.9,
+  /** ... and through a doorway already this far, once he is round its frame: he stands by the wall inside, and has only to turn (m) */
+  round: 0.4,
   /** he fills this much to either side of him (m) */
   fills: 0.95,
   /** ... and nobody is pressed closer to him than this, from skin to skin (m): the ones behind push, and he is no gap in the air */
@@ -150,7 +152,14 @@ export class Stand {
     this.tryT -= M.tick;
     this.order = this.fight.foes.filter((f) => f.open && f.alive && f.awake && !(f as Marked).past).sort((a, b) => this.rel(a.pos).out - this.rel(b.pos).out);
     this.solid();
+    // (whatever he is about just then: one who followed him in, blow by blow, stood behind him and was nowhere)
+    for (const f of this.order) if (this.isPast(f)) this.went(f, 'past');
     if (!this.lost && this.given >= this.steps - 0.02) { this.lost = true; this.emit({ type: 'lost' }); }
+  }
+  /** behind the line, or in the room beside the door while he stands in it again */
+  private isPast(f: Foe): boolean {
+    const { out, side } = this.rel(f.pos), { wide } = this.plan, by = Math.abs(side); if (by >= wide + 1.5) return false;
+    return out < this.line - STAND.past || (wide < 1 && by > wide && /* (the frame stays where it is when he gives way) */ out < -STAND.round && this.rel(this.fight.hero.pos).out > out);
   }
   /** He is there: who is pressed up against him from outside stops, and is not pushed through him by the rest */
   private solid(): void {
@@ -229,7 +238,6 @@ class Presses {
   fight(own: () => boolean): boolean {
     const { on, f, b } = this, r = on.rel(f.pos), h = f.fight.hero.pos;
     if ((f as Marked).past) return this.inside(own);
-    if (r.out < on.line - STAND.past && Math.abs(r.side) < on.plan.wide + 1.5) { on.went(f, 'past'); return this.inside(own); }
     const i = on.place(f), hot = this.now - f.hurtAt < STAND.minds;
     // through, while there is a way
     if (this.side !== null) {
