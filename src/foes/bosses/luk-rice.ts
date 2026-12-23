@@ -2,7 +2,8 @@
 // The rules of it (what is solid, what falls when) are Rice in luk.ts; this only shows them.
 import * as THREE from 'three/webgpu';
 import { Rng } from '../../core/rng';
-import { layLuggage } from '../../look/catalogue/luggage';
+import { openWestMarket } from '../../look/catalogue/west-market';
+import { Green } from '../../look/green/green';
 import type { Rice, Stack } from './luk';
 
 /** layers, sacks in one; how a sack of the catalogue becomes a full one that lies (m: along, thick, across), and how far one layer is over the last: they sink into each other; s a sack flies, and how much flatter it lies on the floor */
@@ -27,9 +28,9 @@ export class RiceView {
     rice.on((st) => this.goes(st, rng)); mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true; mesh.name = 'rice'; this.draw(0);
   }
   static async of(rice: Rice): Promise<RiceView> {
-    const { mesh: one } = await layLuggage([{ name: 'sack', at: [0, 0, 0] }]), g = one.geometry; g.computeBoundingBox(); const { min, max } = g.boundingBox!, [long, thick, across] = LAY.size;
-    // it stands in the catalogue; here it lies on its back, full
-    g.translate(-(min.x + max.x) / 2, -(min.y + max.y) / 2, -(min.z + max.z) / 2); g.scale(long / (max.x - min.x), across / (max.y - min.y), thick / (max.z - min.z)); g.rotateX(-Math.PI / 2);
+    const props = await openWestMarket(), green = new Green(); green.at([0, 0, 0], 90, () => { props.put(green, 'jute-sack'); }); const one = props.mesh(green), g = one.geometry; g.computeBoundingBox(); const { min, max } = g.boundingBox!, [long, thick, across] = LAY.size;
+    // (a full sack that lies. It was a traveller's bag on its back once, and looked like crumpled lumps with air between them)
+    g.translate(-(min.x + max.x) / 2, -(min.y + max.y) / 2, -(min.z + max.z) / 2); g.scale(long / (max.x - min.x), thick / (max.y - min.y), across / (max.z - min.z));
     return new RiceView(new THREE.InstancedMesh(g, one.material as THREE.Material, rice.stacks.length * PER), rice);
   }
   private goes(st: Stack, rng: Rng): void {

@@ -37,3 +37,6 @@ test('whoever leaves the road to the west comes to a house, the hall or a wall, 
   const all = [...solidsOf(), ...TOWERS.map((t) => ({ x: t.x, y: 260, z: t.z, hx: t.hx, hy: 12, hz: t.hz, yaw: t.yaw * Math.PI / 180 }))];
   for (let z = 172.4; z < 250; z += .2) { let x = -228; while (x > -250 && Math.min(...all.map((b) => gap(b, x, ROAD - .1, z))) > .25) x -= .1; expect(x, `z ${z.toFixed(1)}`).toBeGreaterThan(z > 172.7 && z < 185 ? -249.6 : -241.9); }
 });
+test('its two places to eat are named as the food stalls ask for them, each with who serves behind it', () => {
+  for (const id of ['noodles', 'tea']) { const at = card.spots[id]!.at, by = card.spots[`${id}-keeper`]!.at, d = Math.hypot(at.x - by.x, at.z - by.z); expect(d, id).toBeGreaterThan(1.2); expect(d, id).toBeLessThan(3); }
+});
