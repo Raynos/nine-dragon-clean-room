@@ -113,10 +113,8 @@ const PARAPETS = [[-173, -17.88, -162.9, -17.88], [-163.1, -17.5, -151.3, -17.5]
 const DECKS = [[-174.2, -162.55, -19.1, -4.9, 269.42], [-162.65, -151.1, -17.7, -4.9, 269.42], [-172.8, -162.7, 4.6, 18, 269.42], [-165.5, -164.5, -45.65, -44.95, 256.28]] as const;
 /** the post by the tank on the gate's roof: x, z */ const MAST = [-171.6, -13.6] as const;
 /** a bracket's foot, where its lamp hangs (x, z), and how bright */
-const BULBS = [[[-169.5, FOOT + 2.9, 4.75], [-169.5, 2.9], 40], [[MAST[0], TOPS.low + 3.2, MAST[1]], [-169.9, -14.3], 60]] as const;
+const BULBS = [[[-169.5, FOOT + 2.9, 4.75], [-169.5, 2.9], /* (40 turned the green on the wall beside it yellow) */ 22], [[MAST[0], TOPS.low + 3.2, MAST[1]], [-169.9, -14.3], 60]] as const;
 /** lamp posts: x, z, turn, seed */
-/** from the last railing to the shutter before the public stair: round its end one slipped on to the bare landing behind it, 262 m over the ground */
-const CORNER = [{ left: [-141.35, -38.85], right: [-143.4, -37.4] }, { left: [-140.15, -39.95], right: [-141.35, -38.85] }] as const;
 const POSTS = [[-149.4, -47.4, 62, 6], [-139.4, -43.3, 200, 6], [-159.2, -21.9, -118, 3], [-154.6, -29.3, -125, 3], [-157.2, 3.8, 180, 5], [-186.2, 19.4, 130, 3]] as const;
 export const shapes: Shapes = () => {
   const { look, solids, lamps, prints } = streetShapes(PLAN, also), floor = new Paving();
@@ -137,7 +135,7 @@ export const shapes: Shapes = () => {
   // (their unseen edges are laid here: the eaves stand out past the walls, so tools/zone/rails.mjs sees no drop behind them. An edge holds only whoever comes from behind it: each looks out over its drop)
   for (const [x0, z0, x1, z1] of PARAPETS) stalls.push(edge([(x0 + x1) / 2, TOPS.low + 0.72, (z0 + z1) / 2, Math.hypot(x1 - x0, z1 - z0) / 2 + 0.1, 8, x0 === x1 ? (x0 < -170 ? -90 : 90) : z0 < -17 ? 180 : 0]) as (typeof stalls)[number]);
   // and over every railing at the gorge, for the same reason: behind them the paving goes on for a step or two. (A railing's right hand lies at the drop, seen from its left end)
-  for (const f of [...PLAN.fronts.filter((x) => x.kind === 'rail'), ...CORNER]) { const dx = f.right[0] - f.left[0], dz = f.right[1] - f.left[1]; stalls.push(edge([(f.left[0] + f.right[0]) / 2, FOOT + 1.1, (f.left[1] + f.right[1]) / 2, Math.hypot(dx, dz) / 2 + 0.1, 8, Math.atan2(dz, -dx) / RAD]) as (typeof stalls)[number]); }
+  for (const f of PLAN.fronts) if (f.kind === 'rail') { const dx = f.right[0] - f.left[0], dz = f.right[1] - f.left[1]; stalls.push(edge([(f.left[0] + f.right[0]) / 2, FOOT + 1.1, (f.left[1] + f.right[1]) / 2, Math.hypot(dx, dz) / 2 + 0.1, 8, Math.atan2(dz, -dx) / RAD]) as (typeof stalls)[number]); }
   for (const [x0, x1, z0, z1, top] of DECKS) stalls.push({ x: (x0 + x1) / 2, y: top - 0.15, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: 0.15, hz: (z1 - z0) / 2, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
   stalls.push({ x: MAST[0], y: TOPS.low + 1.6, z: MAST[1], hx: 0.06, hy: 1.6, hz: 0.06, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
   // (the cooks on the roofs)
@@ -147,5 +145,7 @@ export const shapes: Shapes = () => {
   // (the gate's east wall stands 1.1 m further in than in the city's file of 910b377b: so it is drawn since then)
   const gate = { x: -165.12, y: FOOT + 2.5, z: -10.4, hx: 4.6, hy: 2.6, hz: 0.68, rot: { x: 0, y: Math.sin(65 * RAD / 2), z: 0, w: Math.cos(65 * RAD / 2) }, tone: 'wall' as const };
   const north = NORTH.map((f) => { const h = f.turn * RAD / 2; return { x: f.x + Math.sin(h * 2) * 0.17, y: FOOT + 1.8, z: f.z + Math.cos(h * 2) * 0.17, hx: 1.82, hy: 1.8, hz: 0.17, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }; });
+  // (the open shops of the noodle row and the high house are 1.7 m deep: whoever stood with his back to one had the lens inside it, right before its lamp)
+  look.lens = [...look.lens, ...PLAN.fronts.filter((f) => /^(noodle row|high house (south|north))$/.test(f.id)).map((f) => { const into = f.id === 'noodle row' ? 1 : -1; return { x: f.left[0] + into * 0.95, y: FOOT + 1.75, z: (f.left[1] + f.right[1]) / 2, hx: 0.85, hy: 1.75, hz: Math.abs(f.right[1] - f.left[1]) / 2, yaw: 0 }; })];
   return { look, lamps, prints, solids, ground: { solids: [...floor.solids, ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => railSolid(f, FOOT)), ...stalls, ...houses, ...north, gate, tapSolid, mapSolid, ...boothSolids(STALLS), ...stationSolids()] } };
 };

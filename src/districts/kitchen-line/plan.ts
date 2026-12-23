@@ -36,5 +36,7 @@ export const PLAN: StreetPlan = {
     // the deck's end, east of the square
     rail('deck', [-150.3, -5.9], [-150.3, 4.3]),
     rail('edge 0', [-143.4, -37.4], [-150.38, -32.42]), rail('edge 1', [-150.38, -32.42], [-153.34, -30.82]), rail('edge 2', [-153.34, -30.82], [-155.13, -28.35]), rail('edge 3', [-155.13, -28.35], [-157.49, -25.12]), rail('edge 4', [-157.49, -25.12], [-159.46, -21.5]),
+    // and on to the shutter before the public stair: round its end one slipped on to the bare landing behind it, 262 m over the ground
+    rail('edge 5', [-141.35, -38.85], [-143.4, -37.4]), rail('edge 6', [-140.15, -39.95], [-141.35, -38.85]),
   ],
 };
