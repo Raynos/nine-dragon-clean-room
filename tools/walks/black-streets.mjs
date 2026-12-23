@@ -53,6 +53,7 @@ export default [
     await w.put([-56.31, Y, 136.13], -1.86, 1500); const v = await w.until((q) => q.use === 'Look for work', 6); if (w.check('the board has work', v.use === 'Look for work', w.text(v))) { await w.key('KeyE'); await w.wait(900); const is = await w.press('Forty broken doors'); await w.wait(900); w.check('he takes "Forty broken doors"', is && (await w.words(4000)).includes('door breakers'), await w.words(900)); }
     return w.gang(D + '.breakers', [-55.2, Y + 8, 138.6], -.45);
   }],
+  ['clearers', 130, (w) => w.gang(D + '.clearers', [-52.2, Y + 8, 117.5], 0, { men: 3, pays: false })],
   ['lookouts', 130, (w) => w.gang(D + '.lookouts', [-52.6, Y + 8, 106], 3.45, { pays: false })],
   ['high', 60, async (w) => { for (const [what, x, z, facing] of [['bundle', -49.76, 123.7, 1.56], ['second satchel', -56.9, 85.95, 1.9], ['second cane case', -57.9, 150.76, 1.18]]) await w.find([x, Y + 8, z], facing, what); }],
   ['high-leaps', 70, async (w) => {

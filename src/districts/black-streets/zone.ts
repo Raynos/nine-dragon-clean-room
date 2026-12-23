@@ -21,6 +21,8 @@ const DOORS = 'black-streets.breakers', high = (n: number, x: number, z: number)
 export const WASH: boolean = false;
 export const LOOKOUTS = 'black-streets.lookouts';
 const upper = (id: string, n: number, x: number, z: number): DenFoe => ({ ...man(id, n, x, z), at: high(n, x, z) }), yard = high(12, 4.5, -0.6), beat = high(5, 3.6, 0), end = high(7, -0.4, 0), WALK = { x: end.x - beat.x, y: 0, z: end.z - beat.z };
+/** and halfway between the two, by the lamp in the empty bay: who sells what was carried out of the homes */
+const CLEAR = 'black-streets.clearers', bay = high(10, 4.2, -0.9);
 const CHIEF = { ...OWN.torch!, elite: true, name: 'Head door breaker', hp: OWN.torch!.hp * 4, dmg: 1.6 }, LOOKOUT = { ...OWN.hookman!, elite: true, name: 'Lookout', hp: OWN.hookman!.hp * 3.4, dmg: 1.7 };
 const by = (id: string) => people.stands.find((p) => p.id === id)!.at;
 export const finds: Finds = {
@@ -45,13 +47,17 @@ export const zone: Ground = {
     [upper('torch', 12, 4.9, -1.9), upper('cleaver', 12, 3, -0.9), upper('hookman', 12, 5.6, -0.2)],
     [{ ...upper('torch', 12, 4.6, -0.9), own: CHIEF }, upper('cleaver', 12, 3.1, 0.1), upper('hookman', 12, 5.9, -1.4)],
   ] },
+  { id: CLEAR, name: 'House clearers', level: 12, respawn: 75, mark: bay, box: { min: { x: bay.x - ROUND, y: bay.y - 1.5, z: bay.z - ROUND }, max: { x: bay.x + ROUND, y: bay.y + 2.5, z: bay.z + ROUND } }, bands: [
+    [upper('winchman', 10, 4.4, -1.9), upper('cleaver', 10, 3, -0.8), upper('docker', 10, 5.7, -0.5)],
+    [upper('loader', 10, 4.6, -1.5), upper('cleaver', 10, 3, -0.4), upper('runner', 10, 5.9, -0.2)],
+  ] },
   { id: LOOKOUTS, name: 'Lookouts', level: 12, hard: true, respawn: 90, mark: beat, walks: { by: WALK, pace: 1.1, notices: 7 }, box: { min: { x: Math.min(beat.x, end.x) - 2.6, y: beat.y - 1.5, z: beat.z - 3 }, max: { x: Math.max(beat.x, end.x) + 2.6, y: beat.y + 2.5, z: end.z + 1.5 } }, bands: [
     [{ ...upper('hookman', 5, 3.6, 0), own: LOOKOUT }, upper('cleaver', 5, 2.1, 0.45), upper('lampbreaker', 5, 2.1, -0.5)],
   ] }] : [])],
   // (under the lid: the first dungeon, for whoever has been through the Red Door's fall)
   jobs: each<Job>(card.id, 'contract', {
     'black-streets.pipes': (id) => ({ id, name: 'Somebody\'s pipes', text: 'Beat the pipe strippers', of: 3, counts: from, at: middle }),
-    ...(ABOVE ? { 'black-streets.doors': (id: string): Job => ({ id, name: 'Forty broken doors', text: 'Beat the door breakers in the street above', of: 3, counts: (f) => f.den === DOORS, at: yard }) } : {}),
+    ...(ABOVE ? { 'black-streets.doors': (id: string): Job => ({ id, name: 'Forty broken doors', text: 'Beat the door breakers in the street above', of: 3, counts: (f) => f.den === DOORS, at: yard }), 'black-streets.homes': (id: string): Job => ({ id, name: 'One bag each', text: 'Beat the house clearers in the street above', of: 3, counts: (f) => f.den === CLEAR, at: bay }) } : {}),
     // (among those who live here, from the ninth arch to the eleventh: nobody has to pass the thieves for it)
     'black-streets.slippers': (id) => workOf(id, 'Slippers at the door', 'Ask whose slippers still stand there', { kind: 'find', at: ['eats', 'table-host', 'looks', 'alone'].map(by), word: 'Ask about the slippers', no: 'Not mine. Ask further on.' }),
     // (a chain begins, for the pipes that are taken here: to the Foundry, and to the First Station)
