@@ -13,7 +13,7 @@ const FLOOR = { min: { x: M.x - 4.8, y: M.y - 2.6, z: M.z - 9 }, max: { x: M.x +
 /** they look out of the yard at whoever comes up the steps */
 const man = (id: string, x: number, z: number, turn = -30): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], ...mark(12, x, z, turn) });
 /** he has the list in his pocket */
-const KEEPER = { ...OWN.baton!, elite: true, name: 'List keeper', hp: OWN.baton!.hp * 2.5 };
+const KEEPER = { ...OWN.baton!, elite: true, name: 'List keeper', hp: OWN.baton!.hp * 3, dmg: 1.3 };
 const PUMPS = 'white-wards.pumps', N = mark(-10, -0.4, -1.8, 0).at, UNDER = { min: { x: N.x - 9, y: N.y - 2.6, z: N.z - 9 }, max: { x: N.x + 9, y: N.y + 2.6, z: N.z + 9 } };
 const works = (id: string, x: number, z: number, turn = 20): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], ...mark(-10, x, z, turn) });
 const out = (turnOf(6) + 0) * RAD;
@@ -29,7 +29,10 @@ export const zone: Ground = {
   ] }],
   jobs: [{ id: 'white-wards.list', name: 'Names on a list', text: 'Beat the company\'s men in the yard', of: 4, counts: (f) => f.den === LIST, at: M }, { id: PUMPS, name: 'Somebody wants the copper', text: 'Stop the crew that takes the pumps apart', of: 3, counts: (f) => f.den === PUMPS, at: N },
     // (to who keeps the pumps, for the motor that stands still. The Hanging Village wants the same cable)
-    workOf('white-wards.cable', 'The still pump', 'Give the cable to who keeps the pumps. The Hanging Village goes without', { kind: 'find', at: [card.spots.cable!.at], word: 'Give him the cable', no: '' }, { after: 'sparrow-town.cable', or: ['hanging-village.cable'], reward: 'wound-cuff' })],
+    workOf('white-wards.cable', 'The still pump', 'Give the cable to who keeps the pumps. The Hanging Village goes without', { kind: 'find', at: [card.spots.cable!.at], word: 'Give him the cable', no: '' }, { after: 'sparrow-town.cable', or: ['hanging-village.cable'], reward: 'wound-cuff' }),
+    // (from the one who makes them, up the whole street to the one who fits them)
+    workOf('white-wards.foot', 'The left one', 'Fetch a foot from who makes them', { kind: 'bring', take: { at: card.spots.limbs!.at, word: 'Take the foot' }, give: { at: card.spots.feet!.at, word: 'Hand it over' }, to: 'Bring it up to the sign of the foot' }),
+    workOf('white-wards.number', 'Number sixty-one', 'Ask whose number was called', { kind: 'find', at: ['midwife', 'eyes', 'dentist'].map((s) => card.spots[s]!.at), word: 'Ask for number sixty-one', no: 'Not mine. I have a while to go.' })],
   breaths: [{ id: 'white-wards.bag', name: 'Twelve breaths', word: 'Take the bag', start: card.spots.bag!.at, facing: card.spots.bag!.facing, of: 12 }],
   finds: {
     views: [{ id: 'arch', name: 'The tooth, the eye and the foot', on: card.spots.view!, from: out - 0.7, to: out + 0.7, shows: 45, down: 0.12 }],
