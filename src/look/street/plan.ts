@@ -46,7 +46,7 @@ export interface Front {
   clear?: readonly [number, number];
   /** nothing stands at its foot: a ledge is there, or whoever gives the plan fills it by hand */
   tidy?: boolean;
-  /** metres from its left end, from and to: over the shops there are only windows, no rooms, balconies or washing. Something large is hung there */
+  /** metres from its left end, from and to: over the shops there are only windows, no rooms, balconies, washing or great signs. Something large is hung there */
   plain?: readonly [number, number];
   /** somebody walks on its roof: it is exactly as high as `top` says, and neither shed, tank nor aerial stands on it */
   walked?: true;

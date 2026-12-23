@@ -60,7 +60,7 @@ export function byHand(b: Block): void {
   lodge(b); southEnd(b);
   for (const [a, q, turn, cans] of [[57.6, -5.6, 0, 1], [69.6, -5.7, 4, 0], [92.4, -6.2, 60, 0], /* (where the porters' race begins) */ [23.7, -4.9, 6, 1]] as const) b.at(spot(a, q, .03), east(a) + turn, () => yoke(b, { seed: Math.round(a * 3 + 90), cans: !!cans }));
   b.at(spot(49.2, -16, .03), east(49), () => poleRack(s, 411, 13));
-  for (const [a, q, wide, seed] of [[58.6, -9.35, 3.9, 74], [62.6, -9.3, 3.7, 79], [67.2, -9.15, 3.9, 83], [73, -8.6, 3.8, 88], [77.8, -8.5, 3.6, 92], [83.4, -9.1, 3.8, 97], [88.2, -8.95, 3.9, 104]] as const) b.at([0, -kerb, 0], 0, () => { const v = spot(a, q, 3.05); b.draw('awning', [v[0], v[1] + kerb, v[2]], east(a), { seed, wide, reach: 1.7 + seed % 3 * .25 }); });
+  for (const [a, q, wide, seed] of [[58.6, -9.35, 3.9, 74], [62.6, -9.3, 3.7, 79], [67.2, -9.15, 3.9, 83], [74.2, -8.6, 3.4, 88], [77.8, -8.5, 3.6, 92], [83.4, -9.1, 3.8, 97], [87.2, -9, 3.8, 104]] as const) b.at([0, -kerb, 0], 0, () => { const v = spot(a, q, 3.05); b.draw('awning', [v[0], v[1] + kerb, v[2]], east(a), { seed, wide, reach: 1.7 + seed % 3 * .25 }); });
   for (const [a, q] of SHADES) b.at(spot(a, q, 0), east(a), () => { s.tube([[0, 3.05, 0], [0, 2.5, 0]], .008, IRON, 4); turned(s, [0, 2.3, 0], [[.24, 0], [.235, .02], [.1, .13], [.04, .2]], plain([.03, .05, .05], { wet: .6, grime: .3 }), 10); turned(s, [0, 2.29, 0], [[.21, .012], [0, .03]], { scan: 'plain', tint: [.6, 1, .9], glow: .8 }, 8); });
   // the scale where loads are weighed before they go up, and what waits for it
   b.at(spot(-3.4, -8.6, .03), east(-3.4) + 8, () => beamScale(b));
@@ -77,7 +77,7 @@ export function byHand(b: Block): void {
   // green where nobody sells, along the rail and on the kerb
   for (const [a, n] of [[-6.6, 4], [6, 4], [16.8, 3], [38.4, 5]] as const) for (let i = 0; i < n; i++) b.draw('pot', spot(a + i * .55, 3.5 - (i % 2) * .08, .015), i * 77, { seed: Math.round(a) * 3 + i * 5 + 40, high: .45 + (i * 5 % 4) * .12 });
   // the shops' cloth over the yard and before the towers
-  for (const [a, q, wide, seed] of [[-12, -14.45, 3.9, 3], [-8, -14.35, 3.6, 8], [-3.9, -14.9, 4, 14], [.4, -14.85, 3.6, 21], [4.6, -14.2, 3.6, 30], [8.3, -13.8, 3.6, 37], [13.7, -7.3, 3.6, 41], [22.8, -6.8, 3.7, 44], [-25, -8.65, 3.9, 52], [30, -8.75, 3.9, 57], [34.4, -9.2, 3.6, 62], [38.6, -9.8, 3.4, 66], [-33, -9.5, 3.8, 71]] as const) b.at([0, -kerb, 0], 0, () => { const v = spot(a, q, 3.05); b.draw('awning', [v[0], v[1] + kerb, v[2]], east(a), { seed, wide, reach: 1.7 + seed % 3 * .25 }); });
+  for (const [a, q, wide, seed] of [[-12, -14.45, 3.9, 3], [-8, -14.35, 3.6, 8], [-3.9, -14.9, 4, 14], [.4, -14.85, 3.6, 21], [4.6, -14.2, 3.6, 30], [8.3, -13.8, 3.6, 37], [16.1, -7.1, 3.6, 41], [22.8, -6.8, 3.7, 44], [-25, -8.65, 3.9, 52], [30, -8.75, 3.9, 57], [34.4, -9.2, 3.6, 62], [38.6, -9.8, 3.4, 66], [-33, -9.5, 3.8, 71]] as const) b.at([0, -kerb, 0], 0, () => { const v = spot(a, q, 3.05); b.draw('awning', [v[0], v[1] + kerb, v[2]], east(a), { seed, wide, reach: 1.7 + seed % 3 * .25 }); });
   strings(b);
 }
 /** hangs a cord from a to z with n lanterns on it; every `lit`th gives light */
@@ -85,7 +85,7 @@ export const cords = (s: Shape) => (a: V3, z: V3, n: number, sag: number, lit: n
 /** lanterns on cords from the towers to the hoist and the gate, and lamps on posts along the railing */
 function strings(b: Block): void {
   const s = b.walls, cord = cords(s);
-  for (const [a, from, z, up] of [[47, -14, 48.4, 6.5], [55.8, -9.5, 53.8, 9], [63, -9.4, 61.4, 8.2], [70.2, -8.7, 72.6, 8.4], [79, -8.5, 80, 7.8], [87, -9, 88.4, 9.5], [90.8, -9, 97, 6.6]] as const) cord(spot(a, from, up), spot(z, 3.7, 4.6), 6, .8, 3);
+  for (const [a, from, z, up] of [[47, -14, 48.4, 6.5], [55.8, -9.5, 53.8, 9], [70.2, -8.7, 72.6, 8.4], [79, -8.5, 80, 7.8], [87, -9, 88.4, 9.5], [90.8, -9, 97, 6.6]] as const) cord(spot(a, from, up), spot(z, 3.7, 4.6), 6, .8, 3);
   const top = spot(HOIST.s, HOIST.q + 1.6, 13), mid = spot(HOIST.s, HOIST.q + 1.6, 9.5), g = GATE.at, up = (v: V3, y: number): V3 => [v[0], v[1] + y, v[2]];
   cord(top, spot(-18.8, -8.2, 9.4), 9, 1.7, 4); cord(top, spot(12.6, -7.1, 9), 5, .7, 3); cord(mid, up([g[0] - 1.1, g[1], g[2] - 3.6], 5.5), 6, .9, 3); cord(mid, up([g[0] + .9, g[1], g[2] + 3.6], 5.5), 6, 1, 3); cord(spot(-18.9, -8.2, 6.4), spot(-13.4, 3.7, 4.6), 5, .7, 3); cord(spot(26.4, -6.5, 6), spot(29, 3.7, 4.6), 4, .5, 2); cord(spot(15.2, -7.1, 6.6), spot(17.6, 3.7, 4.6), 4, .6, 2);
   for (const a of [-31.1, -13.4, 17.6, 29, 40, 48.4, 53.8, 61.4, 72.6, 80, 88.4, 97]) { const at = spot(a, 3.72); s.tube([at, [at[0], at[1] + 4.7, at[2]]], .05, IRON, 8, true); if (a === -31.1 || a === 40 || a === 61.4 || a === 88.4) b.at(at, east(a) + 180, () => { s.tube([[0, 4.5, 0], [0, 4.62, .5], [0, 4.5, 1]], .025, IRON, 6); s.tube([[0, 4.32, 1], [0, 4.5, 1]], .17, { scan: 'metal-green', tint: [.9, 1, .9], grime: .5 }, 12, true); s.lamp({ at: [0, 4.15, 1], colour: [1, .72, .42], power: 70, reach: 12, kind: 'lamp' }); }); }

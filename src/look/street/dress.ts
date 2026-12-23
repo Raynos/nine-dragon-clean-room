@@ -73,7 +73,7 @@ function upper(h: House, hung: Hung[]): Upper {
     const y = h.ground + f * h.storey, tall = h.storey, row: Upper['storeys'][number] = { y, tall, holes: [], rooms: [] };
     for (let c = 0; c < n; c++) {
       const x = step * (c + .5), k = r(), open = (w: number, t: number, sill: number, z = 0): Opening => ({ x: x - w / 2, y: y + sill, w, h: Math.min(t, tall - sill - .3), z, lit: r() < .42 ? .8 + r() * 1.3 : 0, room: Math.floor(r() * 8), colour: pick(r, LIT), frame });
-      if (h.front.plain) { const along = Math.hypot(h.at[0] - h.front.left[0], h.at[2] - h.front.left[1]) + x, [from, to] = h.front.plain; if (along + step / 2 > from && along - step / 2 < to) { row.holes.push(open(step * .5, 1.3, .8)); continue; } }
+      if (isPlain(h, x, step / 2)) { row.holes.push(open(step * .5, 1.3, .8)); continue; }
       if (k < .2 && most > .45 && f > 0) { // a room hung on the front, with a tin roof of its own
         const w = step * (.72 + r() * .24), o = .45 + r() * (most - .45), coat: Paint = { scan: pick(r, ['metal-sheet', 'plaster-mossy', 'roof-tin', 'wood-planks', 'concrete-dark', 'metal-green']), tint: [1.1, 1.1, 1.08], wet: .9, grime: .75 };
         row.rooms.push({ x0: x - w / 2, x1: x + w / 2, y0: y + .08, y1: y + tall - .3, out: o, paint: coat, holes: [{ ...open(w * .62, 1.15, .75), z: o }] }); continue;
@@ -110,9 +110,11 @@ function lower(h: House, hung: Hung[]): void {
   const own = dice(h.seed + 41), arm = own() < .42 && h.over / 2 > 1.1; if (arm) { const q = pick(own, HUNG_OUT), tall = CUT[q.name].size[1], b = h.bays[Math.floor(own() * h.bays.length)]!; if (h.ground - b.base > tall + HEAD - .2 || h.floors) hung.push({ part: 'painted', at: from(h, own() < .5 ? .5 : h.wide - .5, Math.max(...h.bays.map((c) => c.base)) + HEAD + .3 + tall / 2, 0), turn: h.turn, ask: { seed: h.seed }, sign: q.name, out: true, shape: q.shape, tilt: crooked(h.seed) }); }
   for (const b of h.bays) { const x = b.door ? b.door.at + b.door.wide / 2 + .32 : b.x0 + .4; if (b.door?.through || b.kind === 'shop' || b.kind === 'shut' || b.x1 - b.x0 < 1 || x > h.wide - .25 || own() > .45) continue; hung.push({ part: 'painted', at: from(h, x, b.base + 1.62, 0), turn: h.turn, ask: { seed: b.seed }, sign: pick(own, BY_DOORS), tilt: crooked(b.seed) }); }
   // one great character on a bracket for every second house: above all heads, and never farther out than the middle of the way
-  if (r() < .5 && h.floors > 0) { if (h.seed % 3 === 0 && h.over / 2 > 1.5) { hung.push({ part: 'painted', at: from(h, h.wide * (.25 + r() * .5), h.ground + 1.1, 0), turn: h.turn, ask: { seed: h.seed }, sign: pick(r, TUBES), out: true }); return; } const [word, colour, edge] = pick(r, NEONS), size = 1.2 + r() * .5; hung.push({ part: 'neon', at: from(h, h.wide * (.2 + r() * .6), h.ground + .35, 0), turn: h.turn, ask: { seed: h.seed, high: size, out: Math.min(1.3, h.over / 2) }, word, colour, edge }); }
+  if (r() < .5 && h.floors > 0) { if (h.seed % 3 === 0 && h.over / 2 > 1.5) { hung.push({ part: 'painted', at: from(h, h.wide * (.25 + r() * .5), h.ground + 1.1, 0), turn: h.turn, ask: { seed: h.seed }, sign: pick(r, TUBES), out: true }); return; } const [word, colour, edge] = pick(r, NEONS), size = 1.2 + r() * .5, x = h.wide * (.2 + r() * .6); if (!isPlain(h, x, 1)) hung.push({ part: 'neon', at: from(h, x, h.ground + .35, 0), turn: h.turn, ask: { seed: h.seed, high: size, out: Math.min(1.3, h.over / 2) }, word, colour, edge }); }
 }
 
+/** does something so wide (half, m) at `x` of this house reach into the stretch its front keeps plain? */
+function isPlain(h: House, x: number, half: number): boolean { const { plain, left } = h.front, along = Math.hypot(h.at[0] - left[0], h.at[2] - left[1]) + x; return !!plain && along + half > plain[0] && along - half < plain[1]; }
 /** nobody hangs a sign quite straight: 1 to 3 degrees, and neighbours to different sides */
 const crooked = (seed: number): number => (Math.floor(seed / 7) % 2 ? 1 : -1) * (1 + (seed % 5) / 2.5);
 /** What carries a painted sign, and the sign itself, once or back to back */

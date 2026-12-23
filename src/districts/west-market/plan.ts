@@ -1,6 +1,6 @@
 // The first street of West Market as the street kit takes it (src/look/street/plan.ts): from the road's gate in the south, past the
 // market yard where the bridge lands, to the bare cliff in the north. The two towers are the city's; the low shops against the rock are ours.
-import type { Front, StreetPlan, WayPoint } from '../../look/street/plan';
+import type { Front, FrontDoor, StreetPlan, WayPoint } from '../../look/street/plan';
 import { card as terrace } from '../kitchen-line-arm/card';
 import { HOUSES, NORTH_STALLS, RAIL_STALLS } from './stalls';
 import type { Card } from '../../zone/city/district';
@@ -38,6 +38,11 @@ export function wallOf(t: Tower, out = .1): { left: V2; right: V2 } {
 /** a low row of shops with its back to the cliff */
 const low = (id: string, from: V2, to: V2, top: number, sells: Front['sells'], deep = 3): Front => ({ id, left: from, right: to, foot: [SHELF, SHELF], top: SHELF + top, deep, doors: [], sells });
 
+/** Real doors, for the rooms one can enter: metres from the left end of a front, and the room a door leads into, once that is open. Then it shows light; without a room it hangs in padlocks */
+export type Doors = Readonly<Record<string, readonly { at: number; to?: string }[]>>;
+export const doorsOf = (all: Doors, id: string): FrontDoor[] => (all[id] ?? []).map(({ at, to }, k) => ({ id: `${id} door ${k}`, at, y: SHELF + .03, wide: 1.2, high: 2.3, open: !!to, to }));
+const DOORS: Doors = { 'south tower': [{ at: 7.64 }], 'north tower': [{ at: 1.1 }], 'tea lodging': [{ at: 1.1 }], 'scale house': [{ at: 9.36 }] };
+
 const north = wallOf(TOWERS[0]), south = wallOf(TOWERS[1]);
 /** the yard between the towers: how far its shops stand back from the road's middle */
 export const YARD = { from: -14.5, to: 10.4, back: -14.2 } as const;
@@ -55,8 +60,8 @@ export const PLAN: StreetPlan = {
   id: 'west-market-1', seed: 2207, bare: true,
   way: [FROM, -26, -17, -8.5, 0, 9.5, 18, 27, FIRST, 50, 60, 70, 80, 90, TO].map(line), yard: -YARD.back,
   fronts: [
-    { id: 'south tower', ...south, foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: [], sells: ['tea', 'herbs'] },
-    { id: 'north tower', ...north, foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: [], sells: ['hardware', 'noodles', 'roast', 'tailor'] },
+    { id: 'south tower', ...south, foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: doorsOf(DOORS, 'south tower'), sells: ['tea', 'herbs'] },
+    { id: 'north tower', ...north, foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: doorsOf(DOORS, 'north tower'), sells: ['hardware', 'noodles', 'roast', 'tailor'] },
     // the yard's back: three low houses, none quite as high as the next, under the homes that hang on the cliff
     low('yard 1', at(YARD.from + .4, YARD.back - .3), at(-6.2, YARD.back), 4.5, ['fruit', 'cakes']), low('yard 2', at(-6.1, YARD.back - .7), at(2.6, YARD.back - .5), 4.9, ['hardware', 'fish', 'herbs']), low('yard 3', at(2.7, YARD.back), at(YARD.to - .2, YARD.back + .7), 4.4, ['tea', 'fruit']),
     // before the road's gate, and under the bare cliff in the north
@@ -68,7 +73,7 @@ export const PLAN: StreetPlan = {
     { id: 'rock yard', kind: 'rock', left: at(YARD.from - 2, -21.6), right: at(YARD.to + 2, -20.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] }, { id: 'rock north', kind: 'rock', left: at(26.9, -17.4), right: at(TO - 9, -17.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [], /* (behind the lodge and our houses, where nobody sees it) */ clear: [12.6, 67.1] },
     ...[...rails(FROM, -4.9), ...northRails(gapsTo(terrace))].map((f): Front => (ours(f) ? { ...f, clear: [0, 9] } : f)),
     // on the shelf, houses of our own, each of another height, and the two old ones at the end
-    ...HOUSES.map((h, i): Front => ({ id: h.id, left: at(h.from, h.q), right: at(h.to, h.q + .3), foot: [SHELF, SHELF], top: SHELF + h.top, deep: h.deep, doors: [], walked: true, /* (the clock of The Long Hour hangs on the rope house) */ ...(i ? {} : { plain: [4, 12.6] as const }), sells: ([['hardware', 'tailor'], ['tea', 'cakes'], ['herbs', 'noodles'], ['hardware', 'cakes']] as const)[i]! })),
+    ...HOUSES.map((h, i): Front => ({ id: h.id, left: at(h.from, h.q), right: at(h.to, h.q + .3), foot: [SHELF, SHELF], top: SHELF + h.top, deep: h.deep, doors: doorsOf(DOORS, h.id), walked: true, /* (the clock of The Long Hour hangs on the rope house) */ ...(i ? {} : { plain: [4, 12.6] as const }), sells: ([['hardware', 'tailor'], ['tea', 'cakes'], ['herbs', 'noodles'], ['hardware', 'cakes']] as const)[i]! })),
     ...[2, 3].map((i): Front => ({ id: TOWERS[i]!.id, ...wallOf(TOWERS[i]!), foot: [SHELF, SHELF], top: KIT_TOP, deep: 12.4, doors: [], sells: i === 2 ? ['roast'] : ['electric'] })),
   ],
 };

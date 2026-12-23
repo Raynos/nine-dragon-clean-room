@@ -35,13 +35,13 @@ const north = NORTH_STALLS.flatMap(([s], i) => [stand(`north-${i}`, s + .2, HALF
 const face = (s: number, turn: number): number => (east(s) + turn) * Math.PI / 180;
 const crowd: Gathering = { most: 24, phone: 7, places: [
   // north of the painted gate, where the street was empty: before the houses' shops, at the railing's stalls, on two benches, and on their way along the houses
-  { does: 'stands', along: way(57.5, 68, -7.3), facing: face(63, ROCK), many: 3 }, { does: 'stands', along: way(82, 90.5, -6.7), facing: face(86, ROCK), many: 3 },
+  { does: 'stands', along: way(57.5, 68, -7.3), facing: face(63, ROCK), many: 3 }, { does: 'stands', along: way(82, 88.7, -6.7), facing: face(86, ROCK), many: 3 },
   { does: 'stands', along: way(83.9, 91, 1.45), facing: face(87, OUT), many: 3 }, /* (beside the patrol's lane, which goes from q -3.4 to q -1.9) */ { does: 'walks', along: way(57, 70, -5.5), many: 2 }, { does: 'walks', along: way(73, 98, .35), many: 3 },
-  { does: 'stands', along: way(73.8, 80, -6.7), facing: face(76, ROCK), many: 3 }, { does: 'stands', along: way(92.5, 98, -6.4), facing: face(95, ROCK), many: 2 }, { does: 'walks', along: way(80, 98, -5), many: 3 },
+  { does: 'stands', along: way(77.9, 80.4, -6.7), facing: face(79, ROCK), many: 2 }, { does: 'stands', along: way(92.5, 98, -6.4), facing: face(95, ROCK), many: 2 }, { does: 'walks', along: way(80, 98, -5), many: 3 },
   // the first street: the row before the gate, the railing's stalls, the yard's north, and along the shelf
   { does: 'stands', along: way(29.5, 38, -7.2), facing: face(34, ROCK), many: 3 }, { does: 'stands', along: way(9.5, 23, 1.45), facing: face(16, OUT), many: 3 },
   { does: 'stands', along: way(-18.5, -9.5, 1.4), facing: face(-14, OUT), many: 2 }, { does: 'walks', along: way(6.5, 38, -4.75), many: 2 }, { does: 'stands', along: way(29, 36, 1.45), facing: face(33, OUT), many: 2 },
-  { does: 'sits', along: [at(72.2, -6.4)], facing: face(72, OUT), seat: .454, many: 1 }, { does: 'sits', along: [at(16.2, 3.1)], facing: face(16, ROCK), seat: .454, many: 1 },
+  { does: 'sits', along: [at(73.3, -6.4)], facing: face(73, OUT), seat: .454, many: 1 }, { does: 'sits', along: [at(16.2, 3.1)], facing: face(16, ROCK), seat: .454, many: 1 },
 ] };
 
 /** Three of the market with a day of their own, told by what they do at each hour. An hour of the city is two minutes. Whoever is asleep is nowhere: they live behind the houses */
@@ -58,7 +58,7 @@ const DAYS: readonly Stands[] = [
   // the weigher: the first loads come at four, so he is the first to go to bed
   does(SCALE, 'weigher', [4, 12], -3.9, -7.1, ROCK, 'tells'), does(SCALE, 'weigher-noon', [12, 13], 18.6, -5.4, ROCK, 'bowl', 'customer'), does(SCALE, 'weigher-2', [13, 16], -3.9, -7.1, ROCK, 'tells'), does(SCALE, 'weigher-tea', [16, 17], 74.2, -5.7, ROCK, 'cup', 'customer'), does(SCALE, 'weigher-3', [17, 20.5], -3.9, -7.1, ROCK, 'tells'),
   // the lamp man: sleeps through the morning, mends by day, and looks after the lanterns all night
-  does(LAMPS, 'lamps-noon', [11, 12.5], 15.2, -5.4, ROCK, 'eat', 'customer'), does(LAMPS, 'lamps-mends', [12.5, 16], 32.9, 2.9, ROCK, 'over'), does(LAMPS, 'lamps-tea', [16, 17], 73.1, -5.6, ROCK, 'cup', 'customer'), does(LAMPS, 'lamps-up', [17, 18.2], 60.4, 2.7, OUT, 'up'),
+  does(LAMPS, 'lamps-noon', [11, 12.5], 15.2, -5.4, ROCK, 'eat', 'customer'), does(LAMPS, 'lamps-mends', [12.5, 16], 32.9, 2.9, ROCK, 'over'), does(LAMPS, 'lamps-tea', [16, 17], 77.2, -5.7, ROCK, 'cup', 'customer'), does(LAMPS, 'lamps-up', [17, 18.2], 60.4, 2.7, OUT, 'up'),
 ];
 const WAYS: readonly Round[] = [home(RICE, 'rice-home', [22.6, 23.6], 6, 38, -3.9, .64), home(SCALE, 'weigher-home', [20.5, 21.5], -4, 38, -4.2, 1), { id: 'lamps-round', along: way(58, 98, 1.1), pace: .8, hours: [18.2, 3], stops: [{ at: 0, secs: 14 }, { at: 3, secs: 12 }, { at: 7, secs: 14 }], ...LAMPS }];
 
