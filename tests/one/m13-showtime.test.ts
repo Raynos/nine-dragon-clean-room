@@ -64,5 +64,9 @@ describe('Showtime', () => {
     expect(Object.keys(met).sort()).toEqual(['baton high', 'baton swing', 'flank high', 'flank swing', 'shield poke', 'shield shove']);
     for (const [name, by] of Object.entries(met)) { expect(by.parry.length, name).toBeGreaterThan(2); expect(by.parry.every((x) => x === 'parried'), name).toBe(true); expect(by.dodge?.includes('HIT') ?? false, name).toBe(false); }
   }, 60_000);
+  it('lets him see where he is before the first blow lands', async () => {
+    const all: number[] = []; for (let seed = 1; seed <= 6; seed++) for (const yaw of [0, Math.PI]) { const b = await show(seed); let hit = -1; b.look.yaw = yaw; b.fight.on((e) => { if (e.type === 'hurt' && hit < 0) hit = b.t; }); while (b.t < 12 && hit < 0) b.step(); all.push(+hit.toFixed(1)); expect(hit).toBeGreaterThan(SHOW.calm); }
+    console.log(`FIRST BLOW ${all.join(' ')}`);
+  }, 60_000);
   it('leaves nobody behind', async () => { const b = await show(1); while (b.t < 20) b.step(); expect(b.fight.foes.length).toBeGreaterThan(0); b.w.stop(); expect(b.fight.foes).toHaveLength(0); expect(SHOW.secs).toBe(120); });
 });

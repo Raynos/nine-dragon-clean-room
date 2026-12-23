@@ -19,9 +19,11 @@ export const M12 = [
   { id: 'one-man', place: 'hall', after: oneMan.skip, loads: 'nave' },
   /** up on the rim of a slow wheel, and the two handwheels together */
   { id: 'rim', place: 'nave', goal: true },
-  { id: 'gate', place: 'nave', step: 'gate', goal: true },
+  { id: 'gate', place: 'nave', step: 'gate', goal: true, loads: 'hall' },
   { id: 'c9', place: 'nave' },
-  { id: 'running', place: 'nave', after: running.skip },
+  /** its light, over the tables; and a needle somewhere else */
+  { id: 'light', place: 'hall', goal: false },
+  { id: 'running', place: 'hall', after: running.skip },
   /** one lamp, right at the top */
   { id: 'bunks', place: 'hall', goal: true },
   { id: 'took-ages', place: 'hall', step: 'yun', after: tookAges.skip },

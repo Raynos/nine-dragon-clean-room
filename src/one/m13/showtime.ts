@@ -18,6 +18,7 @@ export const SHOW = {
   /** no more than so many round him at once */ most: 4,
   /** what is further round than this from where he looks he doesn't see; from there on it is behind him (rad) */ sees: 0.85, behind: 2.2,
   /** a crowd shouts one thing at a time (s) */ apart: 0.5,
+  /** he sees where he is first: no blow lands sooner (s) */ calm: 3.2,
   /** lost to them never, once, twice: so much is left of their blows */ eases: [1, 0.8, 0.6],
 } as const;
 /** the company's men who come up here */
@@ -25,7 +26,7 @@ export type Guard = 'baton' | 'flank' | 'shield';
 export type Side = 'left' | 'behind' | 'head';
 /** who comes when (s), from which end of the gantry; `drops`: from the catwalk over him */
 export const COMES: readonly { at: number; who: readonly Guard[]; end: 0 | 1; drops?: true }[] = [
-  { at: 0.5, who: ['baton', 'flank'], end: 0 }, { at: 12, who: ['flank'], end: 1 }, { at: 22, who: ['baton', 'flank'], end: 0 }, { at: 34, who: ['flank'], end: 1, drops: true }, { at: 44, who: ['shield', 'flank'], end: 0 },
+  { at: 1.6, who: ['baton', 'flank'], end: 0 }, { at: 12, who: ['flank'], end: 1 }, { at: 22, who: ['baton', 'flank'], end: 0 }, { at: 34, who: ['flank'], end: 1, drops: true }, { at: 44, who: ['shield', 'flank'], end: 0 },
   { at: 58, who: ['flank', 'baton'], end: 1 }, { at: 72, who: ['shield', 'flank'], end: 0 }, { at: 82, who: ['flank'], end: 1, drops: true }, { at: 94, who: ['baton', 'flank'], end: 0 }, { at: 106, who: ['shield', 'flank', 'flank'], end: 1 },
 ];
 export type ShowEvent = { type: 'shout'; side: Side; foe: Foe } | { type: 'comes'; foe: Foe } | { type: 'shot' } | { type: 'done' } | { type: 'won' };

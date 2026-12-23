@@ -13,8 +13,8 @@ import { FILMS } from '../../screens/on';
 import { Show } from '../../screens/show';
 import { flat, once } from '../m2/talks';
 import { Set4 } from '../m4/build';
-import { COATED } from '../m4/folk';
 import type { Paint } from '../m4/paints';
+import { WU_ROLE } from '../m5-folk';
 import { painted } from '../m6/furnish';
 import { Standing } from '../standing';
 import { SHOW, Showtime, type Side } from './showtime';
@@ -74,8 +74,8 @@ export class Throw implements Extra {
   stop(): void { for (const o of this.hung) o.removeFromParent(); this.stiff.clear(); this.beam.dispose(); this.channel.dispose(); }
 }
 export const film = once((game: Game): Throw | null => (painted() ? new Throw(game as Game & Pick<Host, 'screen'>) : null));
-/** Foreman Wu at the cabinet; a stand-in's body until she has her own */
-export const wu = once((game: Game) => { const w = new Standing(game.scene, COATED, { x: RELAY.x, y: 0, z: RELAY.z + 0.75, facing: Math.PI }); game.extras.add(w); game.light.edge?.on(w.body.group); return w; });
+/** Foreman Wu at the cabinet, as mission 5 has her */
+export const wu = once((game: Game) => { const w = new Standing(game.scene, WU_ROLE, { x: RELAY.x, y: 0, z: RELAY.z + 0.75, facing: Math.PI }); game.extras.add(w); game.light.edge?.on(w.body.group); return w; });
 
 /** Up to the relay */
 export const relay: Beat = ({ game, fresh }) => {

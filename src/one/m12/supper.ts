@@ -13,10 +13,11 @@ import { ROLES } from '../m3/folk';
 import { FEI, LATE, MOTHER, YUN } from '../m4/folk';
 import { KIT, MRS_AU } from '../m11/people';
 import { headed, Standing } from '../standing';
-import { board, SPOTS, supper, white } from './hall';
+import { WU_ROLE } from '../m5-folk';
+import { board, DIAL, needle, SPOTS, supper, white } from './hall';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), P = Math.PI;
-const CAST = { yip: YIP_BODY, kit: KIT, woman: MOTHER, wen: LATE, 'mrs-au': MRS_AU, yun: YUN, fei: FEI, bo: { ...ROLES.boy, seed: 79 } } satisfies Record<string, GangRole>;
+const CAST = { yip: YIP_BODY, kit: KIT, woman: MOTHER, wen: LATE, 'mrs-au': MRS_AU, yun: YUN, fei: FEI, bo: { ...ROLES.boy, seed: 79 }, wu: WU_ROLE } satisfies Record<string, GangRole>;
 type Who = keyof typeof CAST;
 /** as the story's lines call them */
 const NAMES: Readonly<Record<string, Who>> = { yip: 'yip', kit: 'kit', 'm12-old-woman': 'woman', wen: 'wen', 'mrs-au': 'mrs-au', yun: 'yun', fei: 'fei', bo: 'bo' };
@@ -93,6 +94,22 @@ export const telephone: Beat = ({ game }) => {
 };
 export const oneMan = scene('one-man', 'yip', 'talk', { yip: [-55.9, -49.4, -P / 2], kit: [-58.3, -50.3, 0.6], 'mrs-au': [-58.6, -48.1, 1.5], woman: [-57.2, -47.6, P], wen: [-56.2, -47.9, -2.4] }, { k: 0 });
 
+/** C9, the two shots that belong here. The white light comes, pier by pier, over the tables; and somewhere else a needle that has always lain at nothing goes round and stops at ten */
+export const LIGHT = { dial: 4.4, lifts: 5.1, ten: 7, turns: 6.2, over: 8.6 } as const;
+export const light: Beat = ({ game }) => {
+  game.put('doors'); game.light.reset(); const w = white(game), c = cast(game), crowd = supper(game); w.put(0); c.only({ wu: [DIAL.wu.x, DIAL.wu.z, P] }); needle(game, 0); let t = 0, left = false, heard = 0; void crowd;
+  return {
+    hands: 'none', skip() { left = true; }, stop() { w.put(1); c.wu.hide(true); needle(game, 0); },
+    tick(dt) {
+      t += dt; if (t > 0.3) w.to = 1; if (heard === 0 && t > 0.4) { heard = 1; game.sound('groan', V(-67.5, F + 4, -40)); } if (heard === 1 && t > LIGHT.lifts) { heard = 2; game.sound('click', V(DIAL.x, DIAL.y, DIAL.z)); }
+      // (it goes a little too far, and comes back)
+      const k = Math.min(1, Math.max(0, (t - LIGHT.lifts) / (LIGHT.ten - LIGHT.lifts))), q = k * k * (3 - 2 * k); needle(game, q + (k >= 1 ? 0.035 * Math.exp(-(t - LIGHT.ten) * 4) * Math.sin((t - LIGHT.ten) * 16) : 0)); if (t > LIGHT.turns) c.wu.goes(DIAL.wu.x, DIAL.wu.z + 0.02, 0); return left || t > LIGHT.over ? 'done' : 'on';
+    },
+    lens() { if (t < LIGHT.dial) { const k = t / LIGHT.dial; return shot(V(-67.5, F + 5.4 + 0.8 * k, -47.5 + 1.5 * k), V(-67.5, F + 1.6, -26), 56); } return shot(V(DIAL.x + 0.95, DIAL.y + 0.05, DIAL.z + 0.95), V(DIAL.x + 0.2, DIAL.y - 0.02, DIAL.z - 0.35), 40); },
+  } as Playing;
+};
+/** Wen in the new light, with the doors behind him open to the wheels */
+export const running = scene('running', 'wen', 'doors', { wen: [-64.55, -54.5, P] });
 /** Right at the top one small lamp is on. She has climbed everything in this city, and she isn't climbing this */
 export const bunks: Beat = ({ game, fresh }) => {
   if (fresh) game.put('bunks'); game.light.reset(); white(game).put(1); supper(game); const c = cast(game), { ladder, top } = SPOTS; c.only({ yun: [ladder.x, ladder.z, -P / 2], bo: [ladder.x - 1.25, ladder.z + 0.35, P / 2, top] }); c.yun.looks = () => V(ladder.x - 0.7, F + top, ladder.z); c.bo.st.mode = 'sit'; c.bo.st.seat = 0.1; let climbs = -1;
