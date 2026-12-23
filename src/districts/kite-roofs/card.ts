@@ -19,8 +19,9 @@ export const card: Card = {
   box: { min: { x: 161, y: 388, z: -180 }, max: { x: 205.5, y: 446, z: -97.5 } },
   walk: [{ min: { x: 161, y: 389.5, z: -179.4 }, max: { x: 205, y: 446, z: -98 } }],
   ways: [
-    // the street goes on along the lip at both ends; the stair to the red bridge; and the lanes between the houses into the gardens
-    { ...street(-178.6, NORTH), wide: 8, high: 4, over: 8, to: 'kite-ridge' }, { ...street(-98.6, SOUTH), wide: 9, high: 4, over: 8, to: 'four-towers' },
+    // the street goes on along the lip in the north; the stair to the red bridge; and the lanes between the houses into the gardens
+    { ...street(-178.6, NORTH), wide: 8, high: 4, over: 8, to: 'kite-ridge' },
+    // (the street's south end is none: it stops over the drop, behind a rope)
     /* (its first flight begins in the south) */ { ...on(170.7, STREET, -128.1, NORTH), wide: 1.7, high: 2.3, to: 'cloud-gardens' }, { ...on(205.2, STREET, -134, EAST), wide: 72, high: 4, over: 5, to: 'cloud-gardens' },
   ],
   // the fourteen houses with their plain roofs, the street's slabs and what is painted on both, and the stair to the red bridge

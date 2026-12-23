@@ -1,7 +1,7 @@
 // What of ours one stands on or bumps into: for the shapes, and for the test that flies through it.
 import type { Solid } from '../../core/place';
 import type { Soft } from '../../move/catches';
-import { NET, houseOf } from './where';
+import { ENGINE, NET, STREET, houseOf } from './where';
 
 /** The net along the cliff, from the engine house to where the street turns away, from the towers' feet to under the street. A step off the lip ends here */
 export const NETS = [
@@ -17,7 +17,25 @@ export const LOFTS: readonly Loft[] = [loft('e1', 1, -.4), loft('b4', -.8, 2.4),
 export const PLANKS = [{ x0: 182.7, x1: 185.1, y: 404.22, z: -152.6 }, { x0: 184.2, x1: 186.6, y: 404.22, z: -135.4 }] as const;
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => ({ tone: 'wall', x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
 /** the same nets as what catches him: they take any fall */
-export const softsOf = (): Soft[] => NETS.map(({ x0, x1, z0, z1 }, i) => ({ ...box(x0, x1, NET - .12, NET, z0, z1), id: `kite-net-${i}`, kind: 'net' }));
+export const softsOf = (): Soft[] => [...NETS.map((n) => [n, NET] as const), ...RING.map((n) => [n, HIGH] as const)].map(([{ x0, x1, z0, z1 }, y], i) => ({ ...box(x0, x1, y - .12, y, z0, z1), id: `kite-net-${i}`, kind: 'net' }));
+/** The net round the engine house, just under its roof: from up there it is further down than anybody's legs bear. So far out from the roof's edge it reaches */
+const WIDE = 3; export const HIGH = 418, AROUND = { x0: ENGINE.x - ENGINE.hx - WIDE, x1: ENGINE.x + ENGINE.hx + WIDE, z0: ENGINE.z - ENGINE.hz - WIDE, z1: ENGINE.z + ENGINE.hz + WIDE } as const;
+export const RING = [
+  { x0: AROUND.x0, x1: AROUND.x0 + WIDE + .1, z0: AROUND.z0, z1: AROUND.z1 }, { x0: AROUND.x1 - WIDE - .1, x1: AROUND.x1, z0: AROUND.z0, z1: AROUND.z1 },
+  { x0: AROUND.x0 + WIDE + .1, x1: AROUND.x1 - WIDE - .1, z0: AROUND.z0, z1: AROUND.z0 + WIDE + .1 }, { x0: AROUND.x0 + WIDE + .1, x1: AROUND.x1 - WIDE - .1, z0: AROUND.z1 - WIDE - .1, z1: AROUND.z1 },
+] as const;
+/** The street's south end stands over the drop, with a rope across it: from its west side to where the gardens' road goes on */
+export const END = { x0: 174.75, x1: 196.5, z: -98.25 } as const;
+/** Where he would be lost he is held on foot, and him alone (src/core/physics.ts, `edge`): he may fall into the nets and leap about in them, but not over their rims; nor
+ *  off the street's south end. In the air with the umbrella he goes where he likes.
+ *  `out`: which way the drop is, in degrees as a facing. A rope shows each of them (shapes.ts) */
+const rim = (x: number, z: number, long: number, y0: number, y1: number, out: number): Solid => { const a = out * Math.PI / 360; return { tone: 'wall', x, y: (y0 + y1) / 2, z, hx: long / 2, hy: (y1 - y0) / 2, hz: .05, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) }, edge: 1 }; };
+const UNDER = STREET - .85, OVER = STREET + 9;
+export const rimsOf = (): Solid[] => [
+  rim(161.7, -145.8, 65.2, NET - .1, OVER, 270), rim(164.2, -178.3, 5.2, NET - .1, OVER, 180), rim(165.5, -113.3, 7.8, NET - .1, UNDER, 0), rim(169.3, -123.2, 20, NET - .1, UNDER, 90), rim(168.4, -139.9, 2.2, NET - .1, UNDER, 180),
+  rim((END.x0 + END.x1) / 2, END.z, END.x1 - END.x0 + .1, STREET - .3, STREET + 18, 0), rim(END.x0, -100.7, 5, STREET - .3, OVER, 270),
+  ...([[AROUND.x0 + .1, ENGINE.z, 270], [AROUND.x1 - .1, ENGINE.z, 90], [ENGINE.x, AROUND.z0 + .1, 180], [ENGINE.x, AROUND.z1 - .1, 0]] as const).map(([x, z, out]) => rim(x, z, out % 180 ? AROUND.z1 - AROUND.z0 : AROUND.x1 - AROUND.x0, HIGH - .1, HIGH + 13, out)),
+];
 export const solidsOf = (): Solid[] => [
   ...PLANKS.map((p) => box(p.x0, p.x1, p.y - .08, p.y, p.z - .52, p.z + .52)),
   // (a loft that is turned looks to the east: its body lies behind its front)

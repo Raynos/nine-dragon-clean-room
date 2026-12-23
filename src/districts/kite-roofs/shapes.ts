@@ -7,7 +7,7 @@ import { facade } from '../../look/street/dress';
 import type { Shapes } from '../../zone/city/shapes';
 import { luck, slack } from '../hanging-village/houses';
 import { GUSTS, MAST, mastsOf, type Gust } from './air';
-import { LOFTS, NETS, PLANKS, solidsOf } from './solid';
+import { AROUND, END, HIGH, LOFTS, NETS, PLANKS, RING, solidsOf } from './solid';
 import { climb, stair } from './stair';
 import { ENGINE, HALF, HALL, HOUSES, LEGS, NET, STREET, middle, type House } from './where';
 
@@ -109,6 +109,19 @@ function net(s: Shape): void {
     if (x1 - x0 > 3) for (let z = z0 + 1; z < z1; z += 5) s.tube([[x1 + 1, NET - 2.6, z], [x0 + .1, NET - .1, z]], .08, CANE, 6, true); for (const x of [x0 + .05, x1 - .05]) s.tube([[x, NET, z0], [x, NET, z1]], .06, CANE, 6);
   }
 }
+/** a rope on red posts, a little slack: there he goes no further on foot */
+function roped(s: Shape, line: readonly V3[], high = 1.05): void {
+  line.forEach(([x, y, z], i) => { s.tube([[x, y, z], [x, y + high, z]], .05, RED, 7, true); const n = line[i + 1]; if (n) for (const up of [.55, high - .07]) slack(s, [x, y + up, z], [n[0], n[1] + up, n[2]], .06, .02, ROPE, 5); });
+}
+/** the street's south end, and the outer rims of the nets, on canes */
+function ropes(s: Shape): void {
+  const { x0, x1, z } = END, posts = Math.round((x1 - x0) / 2); roped(s, [[x0, STREET, -102.6], [x0, STREET, -100.4], ...Array.from({ length: posts + 1 }, (_, i): V3 => [x0 + (x1 - x0) * i / posts, GROUND, z])]);
+  const rim = (y: number, a: readonly [number, number], b: readonly [number, number]): void => { const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5)), at = (i: number, up: number): V3 => [a[0] + (b[0] - a[0]) * i / n, y + up, a[1] + (b[1] - a[1]) * i / n]; for (let i = 0; i <= n; i++) { s.tube([at(i, 0), at(i, 1.15)], .05, CANE, 6, true); if (i < n) for (const up of [.4, .75, 1.08]) slack(s, at(i, up), at(i + 1, up), .07, .016, ROPE, 3); } };
+  rim(NET, [161.68, -178.3], [161.68, -113.3]); const { x0: w, x1: e, z0: n0, z1: s0 } = AROUND, corners = [[w, n0], [e, n0], [e, s0], [w, s0]] as const; corners.forEach((c, i) => rim(HIGH, c, corners[(i + 1) % 4]!));
+  // (the arms under the high net stand out of the engine house's brick)
+  for (const [x, z, u, v] of [...[-4, 0, 4].flatMap((k) => [[ENGINE.x + k, n0, 0, 1], [ENGINE.x + k, s0, 0, -1]] as const), ...[-3.6, 0, 3.6].flatMap((k) => [[w, ENGINE.z + k, 1, 0], [e, ENGINE.z + k, -1, 0]] as const)]) s.tube([[x + u * .1, HIGH - .1, z + v * .1], [x + u * 3.5, HIGH - 2.7, z + v * 3.5]], .08, CANE, 6, true);
+  for (const { x0: a, x1: b, z0: c, z1: d } of RING) { for (let z = c; z <= d + .01; z += .62) slack(s, [a, HIGH, z], [b, HIGH, z], .05, .016, ROPE, 3); for (let x = a; x <= b + .01; x += .62) for (let z = c; z < d - .01; z += 5) slack(s, [x, HIGH, z], [x, HIGH, Math.min(d, z + 5)], .04, .016, ROPE, 3); for (const [p, q] of [[a, c], [b, c]] as const) s.tube([[p, HIGH, q], [p, HIGH, d]], .06, CANE, 6); for (const q of [c, d]) s.tube([[a, HIGH, q], [b, HIGH, q]], .06, CANE, 6); }
+}
 /** where the cliff's face stands at the lanterns' height: it bulges out from under the street */
 const LANTERNS = [[165.95, -165.2], [166.45, -149.6], [167.05, -142], [167.6, -136.2], [169.25, -124], [170.05, -119.6]] as const;
 /** lanterns on cane arms out of the cliff, closer together towards the stair: they show whoever lies in the net the way out */
@@ -143,7 +156,7 @@ export const shapes: Shapes = () => {
   const b = new Block({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
   HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); hall(roofs.walls); { const w = HOUSES[0]!; roofs.walls.at([177.4, 399.5, w.z - w.hz], 180, () => arm(roofs.walls, 40)); }
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
-  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); lanterns(out); tower(out); engineLamp(out); mastLights(out);
+  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); ropes(out); lanterns(out); tower(out); engineLamp(out); mastLights(out);
   // the fence to the gardens: cane, as high as two men
   for (let z = -170; z <= -98; z += .34) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) out.tube([[204.98, GROUND + y, -170], [204.98, GROUND + y, -98]], .05, DARK, 5);
   const all = [b.walls, roofs.walls, ground, out];

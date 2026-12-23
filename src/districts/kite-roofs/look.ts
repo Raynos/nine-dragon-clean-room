@@ -5,7 +5,7 @@ import { shapesOf } from '../../zone/city/shapes';
 import { blows, type Takes } from './air';
 import { blown } from './blown';
 import { card } from './card';
-import { softsOf } from './solid';
+import { rimsOf, softsOf } from './solid';
 import { bodies, stood } from './things';
 import { zone } from './zone';
 
@@ -13,7 +13,7 @@ export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const { prints: _, ...drawn } = await shapesOf(card.id, { phone }), bare = typeof document === 'undefined', wind = bare ? null : blown(), set = bare ? null : await stood().catch((e: unknown) => { console.warn('the Kite Roofs stand without their tanks:', e); return null; }), things = set?.things ?? [];
   for (const t of things) t.castShadow = false;
   return {
-    ...drawn, zone, ground: { ...drawn.ground, solids: [...drawn.ground?.solids ?? [], ...bodies()], softs: softsOf() }, things: wind ? [wind.group, ...things] : [], draw(dt) { wind?.draw(dt); set?.draw(dt); }, end: () => wind?.end(),
+    ...drawn, zone, ground: { ...drawn.ground, solids: [...drawn.ground?.solids ?? [], ...bodies(), ...rimsOf()], softs: softsOf() }, things: wind ? [wind.group, ...things] : [], draw(dt) { wind?.draw(dt); set?.draw(dt); }, end: () => wind?.end(),
     begin(game) { const stops = blows(game.fight.place as unknown as Takes); return { stop: stops }; },
   };
 }
