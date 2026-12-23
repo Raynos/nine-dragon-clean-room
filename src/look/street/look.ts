@@ -27,11 +27,15 @@ export function byDay(s: Shape): void {
   let shop = 0; s.lamps.splice(0, Infinity, ...s.lamps.filter((l) => l.kind === 'room' && l.power > 25 && shop++ % 2 === 0)); s.panes.forEach((p, i) => { if (p.lit > 0) p.lit = i % 4 ? 0 : p.lit * .5; });
 }
 const yawed = (q: Turned): Yawed => ({ ...q, yaw: q.rot ? 2 * Math.atan2(q.rot.y, q.rot.w) : 0 });
+/** what of a street is made of pictures, for the page alone: painted signs, things put there by hand (by-hand.ts), names. None without a browser */
+export const streetThings = (given: StreetPlan, prints: readonly StreetPrint[]): THREE.Object3D[] => (typeof document === 'undefined' ? [] : [...(prints.length ? [signsOf(prints)] : []), ...(BY_HAND[given.id] ? [byHand(given.id)] : []), ...namesOf(withLane(given))]);
 /** `also` hangs what the place has of its own: stalls, a stair, a sign. */
-export function streetLook(given: StreetPlan, also?: (b: Block) => void): StreetLook {
+export function streetLook(given: StreetPlan, also?: (b: Block) => void): StreetLook { const { prints, ...all } = streetShapes(given, also); return { ...all, things: streetThings(given, prints) }; }
+/** the same without its pictures, and so for a worker too (src/zone/city/shapes.ts) */
+export function streetShapes(given: StreetPlan, also?: (b: Block) => void): Omit<StreetLook, 'things'> & { prints: StreetPrint[] } {
   const plan = withLane(given);
   const { pieces, solids } = dress(plan), b = new Block({ ground: plan.way[0]!.at[1] }), wet = new Shape(), prints: StreetPrint[] = []; let none = 0;
   b.walls.dead = !!plan.dead; for (const p of pieces) none += build(p, b, wet, prints); b.walls.dead = false; if (plan.dead) prints.splice(0, Infinity, ...prints.filter((q) => !TUBES.includes(q.name))); if (plan.day) byDay(b.walls); hangByHand(plan.id, b); also?.(b);
   const lens = [...inTheLens(plan, pieces).map(yawed), ...overWay([b.walls, b.awnings], solids.map(yawed), plan.way, plan.yard)];
-  return { look: { shapes: { [plan.id]: b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet, lens }, lamps: b.walls.lamps, things: typeof document === 'undefined' ? [] : [...(prints.length ? [signsOf(prints)] : []), ...(BY_HAND[plan.id] ? [byHand(plan.id)] : []), ...namesOf(plan)], none, roofs: pieces.flatMap((p) => p.roofs), hung: pieces.flatMap((p) => p.hung), solids: [...solids.map(yawed), ...handSolids(plan.id)], lens };
+  return { look: { shapes: { [plan.id]: b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet, lens }, lamps: b.walls.lamps, prints, none, roofs: pieces.flatMap((p) => p.roofs), hung: pieces.flatMap((p) => p.hung), solids: [...solids.map(yawed), ...handSolids(plan.id)], lens };
 }

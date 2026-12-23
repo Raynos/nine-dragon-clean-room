@@ -28,6 +28,7 @@ import type { Turned } from '../../look/light/boxes';
 import { scanMaterial, weather, type Weather } from '../../look/scans/material';
 import { CARDS, FAR, NEAR, away, inside, looksOf, seen, spread, whose, type Asked, type Card, type Looks, type Way } from './district';
 import { gatesOf } from './gates';
+import { TILE, cut } from './shapes';
 import { Stale } from './stale';
 import type { Ground } from '../grounds';
 import type { Extra, Game } from '../../../pages/one/types';
@@ -150,20 +151,20 @@ export class Dress {
     const thin = new SharedMeshes(this.skin, { shadow: true, vertices: 400_000, indices: 1_800_000 }); g.add(thin.group); own.push(thin); let left = 0;
     let since = performance.now(); const breath = async (): Promise<void> => { if (!slowly || performance.now() - since < 4) return; await new Promise((r) => { setTimeout(r, 16); }); since = performance.now(); };
     // Leaves, washing and goods throw none: in Kitchen Line some 130,000 triangles of the sun's picture, for spots nobody misses. The walls and awnings do
-    const mesh = (q: THREE.BufferGeometry, by: THREE.Material, many?: Many | true, throws = true): void => { for (const part of tilesOf(q, 80)) { const x = new THREE.Mesh(many ? whole(part) : part, by); x.castShadow = throws; x.receiveShadow = true; g.add(x);
+    const mesh = (q: THREE.BufferGeometry[], by: THREE.Material, many?: Many | true, throws = true): void => { for (const part of q) { const x = new THREE.Mesh(many ? whole(part) : part, by); x.castShadow = throws; x.receiveShadow = true; g.add(x);
       if (many) tiles.push({ geometry: part, many: many === true ? undefined : many, puts: ({ geometry }) => { x.geometry = geometry; part.dispose(); return (start, count) => { geometry.setDrawRange(start, count); }; } }); } };
-    for (const [name, s] of Object.entries(look.shapes)) if (s.triangles) for (const [i, part] of tilesOf(s.build(), 32).entries()) { const id = i ? `${name} ${i}` : name; pieces.add(id, whole(part), one); left++; tiles.push({ geometry: part, puts: ({ geometry }) => { thin.add(id, geometry, one); pieces.remove(id); if (!--left && !movers.length) pieces.dispose(); return (start, count) => { thin.part(id, start, count); }; } }); await breath(); }
+    for (const [name, s] of Object.entries(look.shapes)) if (s.triangles) for (const [i, part] of cut(s, TILE.walls).entries()) { const id = i ? `${name} ${i}` : name; pieces.add(id, whole(part), one); left++; tiles.push({ geometry: part, puts: ({ geometry }) => { thin.add(id, geometry, one); pieces.remove(id); if (!--left && !movers.length) pieces.dispose(); return (start, count) => { thin.part(id, start, count); }; } }); await breath(); }
     for (const [i, v] of movers.entries()) { const m = new THREE.Matrix4(); v.at(0, m); pieces.add(`mover ${i}`, whole(v.shape.build()), m); shapes.push(v.shape); moves.push((s) => { v.at(s, m); pieces.move(`mover ${i}`, m); }); }
-    if (look.green?.triangles) { mesh(look.green.build(), await this.thins('leaves', async () => this.wind(leafMaterial(await leafSheet(), { calm: 0 }))), MANY.leaves, false); await breath(); }
-    if (look.cloth?.triangles) { mesh(look.cloth.build(), await this.thins('cloth', async () => this.wind(clothMaterial(await clothSheet()))), true, false); await breath(); }
-    if (look.awnings?.triangles) { mesh(look.awnings.build(), await this.thins('awnings', async () => this.wind(awningMaterial(await awningSheets(), { plain: false }))), true); await breath(); }
-    if (look.goods?.triangles) { mesh(look.goods.build(), await this.thins('goods', async () => goodsMaterial(await goodsSheets(), { plain: false })), MANY.goods, false); await breath(); }
-    if (look.rock?.triangles) { mesh(look.rock.build(), await this.thins('rock', async () => rockMaterial(await rockSheets())), true); await breath(); }
+    if (look.green?.triangles) { mesh(cut(look.green, TILE.rest), await this.thins('leaves', async () => this.wind(leafMaterial(await leafSheet(), { calm: 0 }))), MANY.leaves, false); await breath(); }
+    if (look.cloth?.triangles) { mesh(cut(look.cloth, TILE.rest), await this.thins('cloth', async () => this.wind(clothMaterial(await clothSheet()))), true, false); await breath(); }
+    if (look.awnings?.triangles) { mesh(cut(look.awnings, TILE.rest), await this.thins('awnings', async () => this.wind(awningMaterial(await awningSheets(), { plain: false }))), true); await breath(); }
+    if (look.goods?.triangles) { mesh(cut(look.goods, TILE.rest), await this.thins('goods', async () => goodsMaterial(await goodsSheets(), { plain: false })), MANY.goods, false); await breath(); }
+    if (look.rock?.triangles) { mesh(cut(look.rock, TILE.rest), await this.thins('rock', async () => rockMaterial(await rockSheets())), true); await breath(); }
     const panes = shapes.flatMap((s) => s.panes), boards = shapes.flatMap((s) => s.boards), bills = shapes.flatMap((s) => s.bills);
-    if (panes.length) mesh(paneMesh(panes), await this.kit('panes', async () => paneMaterial(rooms, dirt.noise, now)));
-    if (boards.length) { const atlas = await boardAtlas(boards); const by = this.lit(boardMaterial(atlas, dirt.noise, now)); own.push(by, atlas.texture); mesh(boardMesh(boards, atlas), by); }
-    if (bills.length) mesh(billMesh(bills), await this.kit('papers', () => billMaterial(dirt.noise, now)));
-    if (look.wet?.triangles) mesh(whole(look.wet.build()), this.skin);
+    if (panes.length) mesh(tilesOf(paneMesh(panes), TILE.rest), await this.kit('panes', async () => paneMaterial(rooms, dirt.noise, now)));
+    if (boards.length) { const atlas = await boardAtlas(boards); const by = this.lit(boardMaterial(atlas, dirt.noise, now)); own.push(by, atlas.texture); mesh(tilesOf(boardMesh(boards, atlas), TILE.rest), by); }
+    if (bills.length) mesh(tilesOf(billMesh(bills), TILE.rest), await this.kit('papers', () => billMaterial(dirt.noise, now)));
+    if (look.wet?.triangles) mesh(cut(look.wet, TILE.rest).map(whole), this.skin);
     for (const t of things) { t.traverse((o) => { for (const m of [(o as THREE.Mesh).material ?? []].flat()) this.borrows(m); }); g.add(t); }
     return g;
   }

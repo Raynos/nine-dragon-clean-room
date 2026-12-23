@@ -71,7 +71,7 @@ export const seen = ({ unseen = [] }: Pick<Card, 'unseen'>, { x, y, z }: Vec, wa
 
 const cards = import.meta.glob<Card>('../../districts/*/card.ts', { eager: true, import: 'card' }), looks = import.meta.glob<(o: Asked) => Promise<Looks>>('../../districts/*/look.ts', { import: 'load' });
 /** `?fence=0`, on a development server only: no district counts as open, nor after a mission (`after`). Then there is no border (edge.ts) and every spot is known, for whoever builds */
-const FENCE = !(import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).get('fence') === '0');
+export const FENCE = !(import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).get('fence') === '0');
 export const CARDS: readonly Card[] = Object.values(cards).map((c) => (FENCE ? c : { ...c, open: undefined, ...(c.after && { after: { ...c.after, card: { ...c.after.card, open: undefined } } }) }));
 /** only its code is fetched, nothing made of it */
 export const codeOf = async (id: string): Promise<void> => { await looks[`../../districts/${id}/look.ts`]?.(); };
@@ -93,9 +93,13 @@ const was = new Map<Card, Card>(), hears: (() => void)[] = [];
 /** `f` now, and again each time the cards have changed: for whoever works something out of all of them */
 export const settles = (f: () => void): void => { hears.push(f); f(); };
 settles(() => { const all = SPOTS as Record<string, Mark>; for (const k of Object.keys(all)) delete all[k]; for (const c of CARDS) for (const [k, m] of Object.entries(c.spots)) all[`${c.id}/${k}`] = m; });
+let known: readonly string[] = [];
+/** the missions behind the cards as they are now: with these, `settle` makes the same ones somewhere else, such as in a worker (shapes.ts) */
+export const settledBy = (): readonly string[] => known;
 /** The cards as they are for whoever has finished these missions (`after`). Asked as soon as his save is known and whenever a place opens; twice does no
  *  harm, and with another save it goes back */
 export function settle(done: (mission: string) => boolean, cards: readonly Card[] = CARDS): void {
+  known = [...new Set(cards.flatMap((c) => (c.after && done(c.after.mission) ? [c.after.mission] : [])))].sort();
   for (const c of cards) {
     if (!c.after) continue; const first = was.get(c) ?? { ...c }, { mission, card } = c.after, is: Partial<Card> = done(mission) ? card : first; was.set(c, first);
     Object.assign(c, Object.fromEntries(Object.keys(card).map((k) => [k, is[k as keyof typeof card]])));

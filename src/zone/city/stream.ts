@@ -63,7 +63,8 @@ export class CityGround {
   async round(at: Vec, s = 12): Promise<void> {
     const him: Him = { pos: at, vel: { x: 0, y: 0, z: 0 }, grounded: true, dead: false }, from = performance.now();
     for (;;) {
-      this.tick(him); this.phys.step(); this.far.look(at); const [here, all] = this.stream.around(at);
+      // (nobody sees a picture meanwhile: so not two far cells a turn, but as many as fit into 30 ms)
+      this.tick(him); this.phys.step(); const t = performance.now(); do this.far.look(at); while (this.far.counts.missing && performance.now() - t < 30); const [here, all] = this.stream.around(at);
       if (here >= all && !this.far.counts.missing || performance.now() - from > s * 1000) return; await new Promise((r) => setTimeout(r));
     }
   }

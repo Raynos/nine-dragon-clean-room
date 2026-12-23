@@ -3,7 +3,6 @@
 //   neon   outlined tube characters on a dark board, the light itself
 //   box    a lit acrylic lightbox
 //   paint  a painted board, lit by the scene
-import './letters/signs.css';
 import * as THREE from 'three/webgpu';
 import { attribute, uv, texture, vec2, vec3, float, step, abs, mix, sin, normalGeometry, positionWorld, normalWorldGeometry, hash, uniform } from './tsl';
 import type { LookCtx } from './surface';
@@ -206,6 +205,8 @@ export class SignAtlas {
   /** Load the font slices the words need, then draw every sign. */
   async load(specs: SignSpec[] = SIGNS): Promise<void> {
     const t0 = performance.now();
+    // (here and not at the top: whoever only wants the list, such as a worker, has no page to put the letters on)
+    await import('./letters/signs.css');
     await signLetters(specs, (font, text) => document.fonts.load(font, text), () => this.paint(specs));
     this.loadMs = performance.now() - t0;
   }
