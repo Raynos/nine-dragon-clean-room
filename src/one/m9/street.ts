@@ -8,20 +8,17 @@ import type { Vec } from '../../core/hook';
 import { dice } from '../../look/stand/street';
 import { Set4 } from '../m4/build';
 import { P, type Paint } from '../m4/paints';
+import { candles } from './candles';
+import { RISE, RUN, STEPS, STREET } from './place';
 import { companyLift } from './company';
 import { fronts } from '../m8/fronts';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y, z), facing });
 const plain = (tint: [number, number, number], more: Partial<Paint> = {}): Paint => ({ scan: 'plain', tint, wet: 0, ...more });
-const STEPS = 24, RISE = 0.17, RUN = 0.34;
-/** half the street's width and where it begins; the gate, its opening and the post one winds at; the stair's foot, and the steel door; her door; the balcony */
-export const STREET = {
-  half: 4, from: 24, gate: 0, open: 1.2, high: 2.3, post: V(1.75, 0, 0.75), top: -0.5, foot: V(0, -STEPS * RISE, -0.5 - STEPS * RUN), steel: -0.5 - STEPS * RUN - 6.5, tall: 3.2, door: V(-3.7, 0, 11), rail: V(0, 6, 40), family: V(-2.6, 0, 7.4), /** her tables on their sides across the street, from the left wall as far as x (m) */ tables: { z: 8.4, to: 3, high: 0.86, thick: 0.42 },
-} as const;
-/** what moves, by name; and the light of the candles, there from the first picture on and dark */
-export const GATE = 'the winding gate', HANDLE = 'the handle in its socket', STEEL = 'the steel door', CANDLES = ['the candles at the gate', 'the candles on the balcony'] as const;
+export { STREET };
+/** what moves, by name */
+export const GATE = 'the winding gate', HANDLE = 'the handle in its socket', STEEL = 'the steel door';
 
-const light = (name: string, at: Vec): THREE.PointLight => { const l = new THREE.PointLight(0xffa24a, 0, 9, 1.7); l.name = name; l.castShadow = false; l.position.set(at.x, at.y, at.z); return l; };
 const mesh = (g: THREE.BufferGeometry, m: THREE.Material): THREE.Mesh => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; return o; };
 /** bars as thick as a wrist, their points at the floor when it is down */
 function gate(): THREE.Group {
@@ -105,7 +102,7 @@ export const street: BuildPlace = async () => {
   const water = mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2).translate(120, -41, 0), new THREE.MeshStandardNodeMaterial({ color: 0x05080b, roughness: 0.25 })); water.castShadow = false;
   return {
     look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, wet: 0.012, lights: { clock: 22.6, open: 0.3, faces: 1.7 },
-    things: [gate(), handle(), tables(), steelDoor(), companyLift(), night(), tower(), far(), water, light(CANDLES[0], V(-1.2, 1.3, 2)), light(CANDLES[1], V(-2.2, rail.y + 0.9, rail.z + 0.6))],
+    things: [gate(), handle(), tables(), steelDoor(), companyLift(), night(), tower(), far(), water, ...candles()],
     marks: { start: mark(0, 0, 21), gate: mark(0.6, 0, 6), house: mark(-3, 0, 11, Math.PI / 2), balcony: mark(0, rail.y, rail.z + 0.9), rail: mark(0, rail.y, rail.z - 1.9) }, box: { min: V(-X, foot.y - 0.5, steel), max: V(X, 2, Z) },
   };
 };

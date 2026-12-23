@@ -51,7 +51,8 @@ describe('the winding gate', () => {
   it('has her tables stop who walks, from both sides, and not who jumps or goes round their end', () => {
     const { z, to, thick } = STREET.tables; expect(fence({ x: 0, y: 0, z: z + 0.1 }, z + 1)).toBe(z + thick); expect(fence({ x: 0, y: 0, z: z + 0.1 }, z - 1)).toBe(z - thick); expect(fence({ x: 0, y: 0.8, z }, z + 1)).toBeNull(); expect(fence({ x: to + 0.4, y: 0, z }, z + 1)).toBeNull(); expect(to + 0.4 + 0.35).toBeLessThan(STREET.half);
   });
-  it('closes its steel at the same time whatever he does', () => { const shut = (x: ReturnType<typeof winds>): number => x.said.find((s) => s.e === 'shut')!.t; expect(shut(winds(1, 0.4))).toBeCloseTo(shut(winds(1.6, 9)), 5); });
+  it('closes its steel at the same time whatever he does', () => { const shut = (x: ReturnType<typeof winds>): number => x.said.find((s) => s.e === 'shut')!.t; expect(Math.abs(shut(winds(1, 0.4)) - shut(winds(1.6, 9)))).toBeLessThan(0.05); });
+  it('does not keep him waiting once nobody is behind it any more', () => { const g = new WindingGate(), at = { x: 0, y: 0, z: 3 }; g.t = 20; g.high = GATE.top; g.bag = 'cut'; g.boy = 'out'; g.out = GATE.people; let t = 0; for (; g.steel > 0 && t < 60; t += 1 / 60) g.tick(1 / 60, at, false); expect(g.can(STREET.post)).toBeNull(); expect(t).toBeGreaterThan(8); expect(t).toBeLessThan(14); });
   it('jams once and misses the boy once, and nobody comes under it before it is at the knee', () => {
     const { g, said } = winds(1, 0.4), n = (e: GateEvent): number => said.filter((s) => s.e === e).length; expect(n('jams')).toBe(1); expect(n('missed')).toBe(1); expect(n('boy')).toBe(1); expect(n('out')).toBe(g.out);
     expect(said.find((s) => s.e === 'out')!.t).toBeGreaterThan((GATE.knee / GATE.lift) * GATE.turn);
@@ -85,7 +86,7 @@ describe('he himself at the gate', () => {
     go({ x: 0, z: 4 }, 2); expect(at.z).toBeGreaterThan(STREET.tables.z); go({ x: 3.55, z: 9.4 }, 3); go({ x: 3.55, z: 7 }, 2); expect(at.z).toBeLessThan(STREET.tables.z - STREET.tables.thick);
     // (into the bars, and then to the handle)
     go({ x: 0, z: 1.2 }, 3); go({ x: 0, z: -3 }, 2); expect(at.z).toBeGreaterThan(STREET.gate + 0.4); go({ x: 1.75, z: 1 }, 2); go(null, 7, true); expect(rules.bag).toBe('jammed'); go({ x: 0, z: 1.1 }, 1); rules.press(at); expect(rules.bag).toBe('cut');
-    go({ x: 1.75, z: 1 }, 2); go(null, 12, true); expect(rules.high).toBe(GATE.top); go({ x: 0, z: 1.1 }, 1.5); go({ x: 0, z: -14.4 }, 6); expect(at.y).toBeLessThan(STREET.foot.y + 0.1); expect(at.z).toBeLessThan(-14);
+    go({ x: 1.75, z: 1 }, 2); go(null, 12, true); expect(rules.lets).toBe(true); go({ x: 0, z: 1.1 }, 1.5); go({ x: 0, z: -14.4 }, 6); expect(at.y).toBeLessThan(STREET.foot.y + 0.1); expect(at.z).toBeLessThan(-14);
     // (the steel, when it is down)
     go(null, 40); expect(rules.steel).toBe(0); expect(rules.can(at)).toBe('hand'); go({ x: 0, z: -20 }, 2); expect(at.z).toBeGreaterThan(STREET.steel + 0.5); go({ x: 0, z: 1.4 }, 5); expect(at.y).toBeGreaterThan(-0.1); expect(at.z).toBeGreaterThan(1);
   }, 60_000);

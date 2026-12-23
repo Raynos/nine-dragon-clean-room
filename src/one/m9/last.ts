@@ -26,11 +26,15 @@ import { MORE } from '../../hero/anim/blows';
 import { M } from '../../metrics';
 import { CLOCK, lights, ROOM, setClock } from './room';
 import { lady, stateOf } from './staged';
-import { CANDLES, FAR, FLOORS, GATE, HANDLE, LIT, NIGHT, NIGHTS, STEEL, STREET, TABLES } from './street';
+import { burns, bundle, AT as LIGHTS } from './candles';
+import { FAR, FLOORS, GATE, HANDLE, LIT, NIGHT, NIGHTS, STEEL, STREET, TABLES } from './street';
 
 /** one turn of the handle, 0 to 3: his right hand goes round with it, his left lies on the wall */
 const turn = (t: number): At => { const a = (t / 3) * Math.PI * 2; return { t, hand: [-0.06 - Math.sin(a) * 0.24, -0.16 + Math.cos(a) * 0.26, 0.42], to: [0, 0.2, 1], trunk: [-6 - Math.sin(a) * 8, 6 - Math.cos(a) * 5, 14 - Math.cos(a) * 9, 0], hips: [-0.02 - Math.sin(a) * 0.03, 0.08 - Math.cos(a) * 0.04, 0.02], off: [0.3, 0.02, 0.4] }; };
 Object.assign(MORE, { m9_winds: { keys: keys([0, 0.5, 1, 1.5, 2, 2.5, 3].map(turn)), steps: [], loop: RULES.turn } });
+/** his hand flat on the steel, and it shakes under it; the other hangs. `LAYS`: so far from the middle of the steel he stands (m) */
+const LAYS = 0.72, lays = (t: number, by: number): At => ({ t, hand: [-0.13 + by, 0.1, 0.52], to: [0.1, 1, 0.1], trunk: [6, 10, 9, 0], hips: [0.05, 0.02, 0], off: [0.24, -0.5, 0.06] });
+Object.assign(MORE, { m9_lays: { keys: keys([0, 0.08, 0.16, 0.24, 0.32, 0.4].map((t, i) => lays(t, [0, 0.003, -0.002, 0.003, -0.003, 0][i]!))), steps: [], loop: 0.4 } });
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), LEVEL = 9, WALKS = 1.5;
 /** how high the ground is there: the street, the stair, its foot */
 export const groundAt = (z: number): number => (z > STREET.top ? 0 : z < STREET.foot.z ? STREET.foot.y : ((STREET.top - z) / (STREET.top - STREET.foot.z)) * STREET.foot.y);
@@ -56,6 +60,8 @@ export class People implements Extra {
   readonly man = new One('the man in the good jacket', 2207, 'tiles', V(1.75, 0, 1.3), 0, { pose: 'behind' });
   /** those at the bars, on the stair, the boy with the laundry last */
   readonly nine = Array.from({ length: RULES.people }, (_, i) => new One(`gate ${i}`, 2310 + i * 23, (['granny', 'porter', 'porter', 'bun', 'shop', 'tiles', 'skewer', 'shop', 'shop'] as const)[i], this.bars(i), 0, { child: i === RULES.people - 1, holds: i === 1 || i === 2 ? ['pack'] : i === 0 ? ['bag'] : [], pose: i % 3 === 0 ? 'calls' : 'pressed' }));
+  /** round the candle on the bag, beyond the steel. They sing, and see nobody but each other */
+  readonly below = Array.from({ length: 5 }, (_, i) => { const a = 0.5 + i * 1.2, r = 0.95 + hash2(i, 9) * 0.35, at = LIGHTS.beyond; return new One(`below ${i}`, 2510 + i * 29, (['bun', 'porter', 'granny', 'shop', 'tiles'] as const)[i], V(at.x + Math.sin(a) * r, at.y, at.z + Math.cos(a) * r), a + Math.PI, i % 2 ? { pose: 'listen' } : {}); });
   /** some of the forty, at the glass of the company's lift */
   private readonly forty = Array.from({ length: COMPANY.riders }, (_, i) => new One(`forty ${i}`, 2710 + i * 19, 'porter', V(0, COMPANY.from - 40, 0), 0, i === COMPANY.beard ? {} : { pose: 'behind' })); private lift: Goes | null = null;
   private readonly view: CrowdView; private clock = 0;
@@ -63,27 +69,27 @@ export class People implements Extra {
   static async of(game: Game): Promise<People> { const p = new People(game); p.shows('street'); await p.view.make(); /* (the weak light on a face in a talk, which the father has his back to every lamp for. Not light.edge.on itself: that gives them a second shadow under their feet) */ const { edge } = game.light as { edge?: unknown }; if (edge instanceof EdgeLight) EdgeLight.prototype.on.call(edge, p.view.group); game.extras.add(p); return p; }
   bars(i: number): Vec { const z = -0.95 - Math.floor(i / 3) * 0.7; return V(-0.75 + (i % 3) * 0.75, groundAt(z), z); }
   shows(what: 'street' | 'gate' | 'rail', family = false): void {
-    for (const p of this.family) p.seen = what === 'street' || (what === 'rail' && family); this.man.seen = what === 'street'; for (const p of this.nine) p.seen = what === 'gate';
+    for (const p of this.family) p.seen = what === 'street' || (what === 'rail' && family); this.man.seen = what === 'street'; for (const p of [...this.nine, ...this.below]) p.seen = what === 'gate';
     if (what === 'gate') this.nine.forEach((p, i) => { p.put(this.bars(i), 0); }); if (what === 'rail') this.family.forEach((p, i) => { p.put(V(-2.9 + i * 0.62, STREET.rail.y, STREET.rail.z - 2.1), Math.PI); p.job = null; p.seat = undefined; p.pose = i % 2 ? 'rail' : null; p.holds = []; });
   }
   /** the lift goes up past the end of the street, as he told them in mission 7. Nobody told them anything (?at=): as ever */
   passes(how: 'wave' | 'home'): void { this.lift ??= new Goes(this.game.scene.getObjectByName(COMPANY_LIFT), how); }
   private rides(dt: number): void { const { lift } = this; for (const p of this.forty) p.seen = !!lift && !lift.over; if (!lift || lift.over) return; lift.tick(dt); this.forty.forEach((p, i) => { const at = rider(i); Object.assign(p.pos, { x: COMPANY.x + at.x, y: lift.y, z: COMPANY.z + at.z }); }); }
-  get all(): One[] { return [...this.family, this.man, ...this.nine, ...this.forty].filter((p) => p.seen); }
-  tick(dt: number): void { this.clock += dt; this.rides(dt); const h = this.game.hero.pos; for (const p of this.all) { if (this.forty.includes(p)) continue; const near = flat(p.pos, h) < 7; p.look = near && p.pos.y < 3 ? { x: h.x, y: h.y + 1.45, z: h.z } : null; p.tick(dt, near && !p.seat && p.pos.y < 3 ? h : null); } }
+  get all(): One[] { return [...this.family, this.man, ...this.nine, ...this.below, ...this.forty].filter((p) => p.seen); }
+  tick(dt: number): void { this.clock += dt; this.rides(dt); const h = this.game.hero.pos; for (const p of this.all) { if (this.forty.includes(p) || this.below.includes(p)) continue; const near = flat(p.pos, h) < 7; p.look = near && p.pos.y < 3 ? { x: h.x, y: h.y + 1.45, z: h.z } : null; p.tick(dt, near && !p.seat && p.pos.y < 3 ? h : null); } }
   /** (nobody here gives way to the lens. Left at the origin, the way it clears lay right under the gate, and whoever went through it was gone) */
   draw(dt: number): void { clearWay({ x: 0, y: -990, z: 0 }, { x: 0, y: -991, z: 0 }); mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.3; this.view.draw(dt, this.clock, this.game.camera.position, this.all, null); }
   nearest(): number | null { const h = this.game.hero.pos; return Math.min(Infinity, ...this.all.map((p) => flat(p.pos, h))); }
   stop(): void { this.view.stop(); }
 }
 const state = once((game: Game) => ({ people: null as People | null, async make(): Promise<void> { this.people = await People.of(game).catch((e: unknown) => { console.warn('the people of the last street do not come:', e); return null; }); } }));
-export const opensStreet = async (game: Game): Promise<void> => { await state(game).make(); await game.readies?.({ dashsword: 3, spear: 2 }).catch((e: unknown) => { console.warn('the collectors are not made beforehand:', e); }); };
+export const opensStreet = async (game: Game): Promise<void> => { /* (Madam Rain now, under the floor: made only on the balcony, she was not drawn yet when the picture was half over) */ rain(game); await state(game).make(); await game.readies?.({ dashsword: 3, spear: 2 }).catch((e: unknown) => { console.warn('the collectors are not made beforehand:', e); }); };
 
 /** the gate stands so high; it stops whoever would go under it before it is over his head */
 function gateAt(game: Game, high: number): void { const g = game.scene.getObjectByName(GATE); if (g) g.position.y = high; }
 /** the street with its light, or with candles only */
 function dark(game: Game, yes: boolean, where = 0): void {
-  if (yes) game.light.blackout(); else game.light.reset(); const far = game.scene.getObjectByName(FAR); if (far) (far as THREE.InstancedMesh).count = yes ? 0 : 1240; const floors = game.scene.getObjectByName(FLOORS) as THREE.InstancedMesh | undefined; if (floors) floors.count = yes ? LIT : 0; const sky = game.scene.getObjectByName(NIGHT) as THREE.Mesh | undefined; if (sky) (sky.material as THREE.MeshBasicNodeMaterial).color.setHex(yes ? NIGHTS.dark : NIGHTS.lit); CANDLES.forEach((n, i) => { const l = game.scene.getObjectByName(n) as THREE.PointLight | undefined; if (l) l.intensity = yes && i === where ? [16, 7][i]! : 0; });
+  if (yes) game.light.blackout(); else game.light.reset(); const far = game.scene.getObjectByName(FAR); if (far) (far as THREE.InstancedMesh).count = yes ? 0 : 1240; const floors = game.scene.getObjectByName(FLOORS) as THREE.InstancedMesh | undefined; if (floors) floors.count = yes ? LIT : 0; const sky = game.scene.getObjectByName(NIGHT) as THREE.Mesh | undefined; if (sky) (sky.material as THREE.MeshBasicNodeMaterial).color.setHex(yes ? NIGHTS.dark : NIGHTS.lit); burns(game.scene, !yes ? 'none' : where ? 'rail' : 'gate', STREET.tall);
 }
 
 /** What he said to the forty in mission 7. (Nothing chosen, as with ?at=: as ever) */
@@ -119,10 +125,10 @@ export const stair: Beat = ({ game, fresh, tries }) => {
 /** By candlelight: the handle in its socket, and nine people behind the bars */
 export const gate: Beat = ({ game }) => {
   game.put('house'); dark(game, true); const people = state(game).people, { hero, scene } = game, steel = scene.getObjectByName(STEEL), crank = scene.getObjectByName(HANDLE), left: One[] = []; people?.shows('gate'); if (crank) crank.visible = true; let hush: (() => void) | null = null;
-  const nine = people?.nine ?? [], boy = nine[RULES.people - 1], bag = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.5, 0.3), new THREE.MeshStandardNodeMaterial({ color: 0x5b4630, roughness: 0.95 })); bag.position.set(AT.bag.x, -40, STREET.gate); bag.castShadow = true; scene.add(bag);
+  const nine = people?.nine ?? [], boy = nine[RULES.people - 1], bag = bundle(0.52, 0x5b4630); bag.position.set(AT.bag.x, -40, STREET.gate); scene.add(bag);
   const away = (p: One): void => { p.walks([V(p.pos.x * 0.6, 0, 1.2), V(hash2(left.length, 2) * 3 - 0.5, 0, 3.4 + left.length * 0.5)], 2); left.push(p); };
   const rules = new WindingGate((e) => {
-    if (e === 'click') game.sound('clack', STREET.post); else if (e === 'jams') { bag.position.y = 0.35; game.sound('hit_metal', AT.bag); } else if (e === 'cut') { bag.position.y = -40; game.sound('cloth', AT.bag); }
+    if (e === 'click') game.sound('clack', STREET.post); else if (e === 'jams') { bag.position.y = 0.3; game.sound('hit_metal', AT.bag); } else if (e === 'cut') { bag.position.y = -40; game.sound('cloth', AT.bag); }
     else if (e === 'out') { const next = nine.find((p) => p !== boy && !left.includes(p)); if (rules.boy === 'out' && !left.includes(boy)) away(boy); else if (next) away(next); }
     else if (e === 'missed') { boy?.put(AT.boy, 0); } else if (e === 'boy') game.sound('yes', AT.boy);
     else if (e === 'shout') { game.cue('steel-at-head-height'); const rest = nine.filter((p) => !left.includes(p) && !(p === boy && rules.boy === 'follows')); rest.slice(Math.max(0, RULES.sure - rules.out)).forEach((p, i) => p.walks([V(p.pos.x, 0, STREET.foot.z - 1), V(-1 + (i % 4) * 0.7, 0, STREET.steel - 6)], 3.4)); }
@@ -138,11 +144,13 @@ export const gate: Beat = ({ game }) => {
     tick(dt) {
       const holds = laid < 0 && game.hand.isHeld('interact') && rules.can(hero.pos) === 'wind'; winds = holds ? 0.25 : Math.max(0, winds - dt); rules.tick(dt, hero.pos, holds);
       // (to the handle, and his face to it; whoever walks lets go of it)
-      side = holdsHim(hero, rules, holds, side, dt); gateAt(game, rules.high); if (crank) crank.rotation.z = -rules.turns * Math.PI * 2; if (steel) steel.position.y = STREET.foot.y + rules.steel;
+      side = holdsHim(hero, rules, holds, side, dt); gateAt(game, rules.high); if (crank) crank.rotation.z = -rules.turns * Math.PI * 2; if (steel) steel.position.y = STREET.foot.y + rules.steel; burns(game.scene, 'gate', rules.steel);
+      // (up to the steel, and his face to it)
+      if (laid >= 0) { const k = Math.min(1, dt * 5); hero.carry(V(hero.pos.x, hero.pos.y, hero.pos.z + (STREET.steel + LAYS - hero.pos.z) * k), 0); hero.facing = Math.PI; }
       if (rules.boy === 'follows' && boy) { const d = flat(boy.pos, hero.pos); if (d > 0.9) boy.walks([V(hero.pos.x, 0, hero.pos.z)], Math.min(4.6, 1 + d * 2.4)); }
       if (laid >= 0 && (laid += dt) > 4.5) return 'done'; return 'on';
     },
-    body: () => (winds > 0 && laid < 0 && Math.hypot(hero.vel.x, hero.vel.z) < 0.6 ? { pos: { x: hero.pos.x, y: hero.pos.y - M.bodySkin, z: hero.pos.z }, facing: Math.PI, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: false, action: null, blow: null, clip: null, /** (a stance and no clip: a clip would put his sword in his hand) */ stance: 'm9_winds' as never } : null),
+    body: () => (laid > 0.15 ? { pos: { x: hero.pos.x, y: hero.pos.y - M.bodySkin, z: hero.pos.z }, facing: Math.PI, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: false, action: null, blow: null, clip: null, stance: 'm9_lays' as never } : winds > 0 && laid < 0 && Math.hypot(hero.vel.x, hero.vel.z) < 0.6 ? { pos: { x: hero.pos.x, y: hero.pos.y - M.bodySkin, z: hero.pos.z }, facing: Math.PI, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: false, action: null, blow: null, clip: null, /** (a stance and no clip: a clip would put his sword in his hand) */ stance: 'm9_winds' as never } : null),
     lens(): Lens | null { if (laid < 0) return null; const p = hero.pos, k = Math.min(1, laid / 4); return framed(V(p.x + 1.7 - 0.3 * k, p.y + 1.5, p.z + 1.3), V(p.x, p.y + 1.35, STREET.steel + 0.2), 40, game.camera.aspect); },
     stop() { hush?.(); if (tables) tables.position.y = -60; scene.remove(bag); if (crank) crank.visible = false; if (steel) steel.position.y = STREET.foot.y; },
   };

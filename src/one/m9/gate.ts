@@ -8,6 +8,7 @@ import { STREET } from './street';
 export const GATE = {
   people: 9, sure: 4, /** s for a turn, and m that it lifts */ turn: 0.85, lift: 0.13, /** how high they come under it, he himself, and it is all the way up (m) */ knee: 0.52, his: 1.15, top: 1.95,
   /** one comes after another (s) */ each: 2.1, /** the bag jams at this height (m); so many are out when the boy is missed */ jams: 0.8, missed: 5,
+  /** the steel's time runs so much faster when all are out or gone back */ clear: 2.5,
   /** the steel: s from the top to head height, where they shout (m), and s from there to the stone. The lower it is, the faster it comes */ slow: 32, shout: 1.75, fast: 20, /** m that it comes down between two blows of its chain */ link: 0.29, /** m from where he can wind, cut, or take the boy by the arm */ near: 1.3, boy: 1.6,
 } as const;
 /** where the bag is, and where the boy stands: at the foot of the stair, with his basket */
@@ -41,24 +42,26 @@ export class WindingGate {
   constructor(private readonly on: (e: GateEvent) => void = () => { /* nobody listens */ }) {}
   /** may he go under it? */ get lets(): boolean { return this.high >= GATE.his; }
   get waiting(): number { return GATE.people - this.out - this.back; }
+  /** nobody is left to wind for */ get clear(): boolean { return this.waiting <= 0 && this.lets; }
   /** what he can do where he stands */
   can(p: Vec): Does | null {
     if (this.bag === 'jammed') return flat(p, AT.bag) < GATE.near && Math.abs(p.y) < 0.6 ? 'cut' : null;
     if (this.boy === 'missed') { if (flat(p, AT.boy) < GATE.boy && Math.abs(p.y - AT.boy.y) < 1) return 'boy'; if (this.lets) return null; }
-    if (this.steel <= 0 && this.lets) return p.z < STREET.steel + 1.7 && p.y < STREET.foot.y + 1 ? 'hand' : flat(p, STREET.post) < GATE.near && this.high < GATE.top ? 'wind' : null;
-    return flat(p, STREET.post) < GATE.near && p.y > -0.6 && this.high < GATE.top ? 'wind' : null;
+    if (this.steel <= 0 && this.lets) return p.z < STREET.steel + 1.7 && p.y < STREET.foot.y + 1 ? 'hand' : flat(p, STREET.post) < GATE.near && this.high < GATE.top && !this.clear ? 'wind' : null;
+    if (this.clear) return null; return flat(p, STREET.post) < GATE.near && p.y > -0.6 && this.high < GATE.top ? 'wind' : null;
   }
   /** where he is wanted next: at the bag, with the boy, at the handle, at the steel when it is down. Null: he need only wait */
   get mark(): Vec | null {
     if (this.bag === 'jammed') return AT.bag; if (this.boy === 'missed' && this.lets) return AT.boy; if (this.boy === 'follows') return { x: 0, y: 0, z: STREET.gate + 1.2 };
-    return this.steel <= 0 && this.lets ? { x: 0, y: STREET.foot.y, z: STREET.steel } : this.high < GATE.top ? STREET.post : null;
+    return this.clear || (this.steel <= 0 && this.lets) ? { x: 0, y: STREET.foot.y, z: STREET.steel } : this.high < GATE.top ? STREET.post : null;
   }
   /** a press, for everything but the handle */
   press(p: Vec): void {
     const what = this.can(p); if (what === 'cut') { this.bag = 'cut'; this.on('cut'); } else if (what === 'boy') { this.boy = 'follows'; this.on('boy'); } else if (what === 'hand') this.done = true;
   }
   tick(dt: number, p: Vec, winds: boolean): void {
-    this.t += dt; const was = this.steel; this.steel = steelAt(this.t); if (this.steel > 0 && Math.floor(this.steel / GATE.link) !== Math.floor(was / GATE.link)) this.on('link'); if (was > 0 && this.steel <= 0) this.on('shut');
+    // (once nobody is behind it any more he would only stand and wait: then its time runs faster, and it is still the steel's own)
+    this.t += dt * (this.clear ? GATE.clear : 1); const was = this.steel; this.steel = steelAt(this.t); if (this.steel > 0 && Math.floor(this.steel / GATE.link) !== Math.floor(was / GATE.link)) this.on('link'); if (was > 0 && this.steel <= 0) this.on('shut');
     if (winds && this.can(p) === 'wind') { const n = Math.floor(this.turns); this.turns += dt / GATE.turn; this.high = Math.min(GATE.top, this.turns * GATE.lift); if (Math.floor(this.turns * 4) > n * 4 && Math.floor(this.turns * 4) !== Math.floor((this.turns - dt / GATE.turn) * 4)) this.on('click'); }
     if (this.bag === 'not yet' && this.high >= GATE.jams) { this.bag = 'jammed'; this.on('jams'); }
     if (this.boy === 'waits' && this.out >= GATE.missed) { this.boy = 'missed'; this.on('missed'); }
