@@ -61,10 +61,12 @@ class Village(Model):
         L = [0]
         for p, q in zip(line, line[1:]): L.append(L[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
         def put(r, h, a): x, y, z = math.cos(a) * r, h, -math.sin(a) * r; return add(at, (y, -x, z) if axis == 'x' else (x, -z, y) if axis == 'z' else (x, y, z))
+        turns = max(1, round(rep * 2)); at_corner = [round(k * sides / turns) for k in range(turns + 1)]  # the picture runs there and back, and turns at a corner
+        def across(e): k = max(q for q in range(turns) if at_corner[q] <= e); t = (e - at_corner[k]) / max(1, at_corner[k + 1] - at_corner[k]); return .02 + .96 * (1 - t if k % 2 else t)
         for j in range(len(line) - 1):
             (r0, h0), (r1, h1) = line[j], line[j + 1]; l = math.hypot(r1 - r0, h1 - h0) or 1; nr, nh = (h1 - h0) / l, (r0 - r1) / l; f = [v[0] + (v[1] - v[0]) * (1 - q / (L[-1] or 1)) for q in (L[j], L[j + 1])]
             for i in range(sides):
-                a, b = i / sides * math.tau, (i + 1) / sides * math.tau; n = [sub(put(nr, nh, t), at) for t in (a, b, b, a)]; g = [FOLD(e / sides * rep * 2) for e in (i, i + 1)]; uv = [(g[0], f[0]), (g[1], f[0]), (g[1], f[1]), (g[0], f[1])]; uv = [(x, .02 + .96 * y) for x, y in uv]
+                a, b = i / sides * math.tau, (i + 1) / sides * math.tau; n = [sub(put(nr, nh, t), at) for t in (a, b, b, a)]; g = [across(e) for e in (i, i + 1)]; uv = [(g[0], f[0]), (g[1], f[0]), (g[1], f[1]), (g[0], f[1])]; uv = [(x, .02 + .96 * y) for x, y in uv]
                 self.quad(m, put(r0, h0, a), put(r0, h0, b), put(r1, h1, b), put(r1, h1, a), uv, tint, n)
 
     def pillow(self, m, at, size, n=4, soft=4, tint=W, rep=1, foot=True):
