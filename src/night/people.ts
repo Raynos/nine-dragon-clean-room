@@ -29,23 +29,24 @@ const STAND = [...MARKET.filter((p) => !p.leaves && !(p.holds && p.x > 12) && !(
   // before the goldfish, the kites, the masks and the shadow play
   { x: -9.3, z: 9.5, face: N, child: true }, { x: -10.4, z: -0.35, face: N }, { x: 17.6, z: 9.2, face: N }, { x: 18.6, z: 10.75, face: S },
   // who buys at the northern stalls, seen from behind down the whole aisle
-  { x: -3.9, z: -2, face: N }, { x: 3.2, z: -1.95, face: N, holds: true }, { x: 6.75, z: -2, face: N }, { x: 9.75, z: -1.95, face: N, holds: true }, { x: 11.75, z: -2, face: N }, { x: 12.5, z: -1.95, face: N },
+  { x: -3.9, z: -2.4, face: N }, { x: 3.2, z: -2.4, face: N, holds: true }, { x: 6.75, z: -2.4, face: N }, { x: 9.75, z: -2.4, face: N, holds: true }, { x: 11.75, z: -2.4, face: N }, { x: 12.5, z: -2.35, face: N },
   // behind the fruit counter in the south, and who buys there
   { x: 6.95, z: 3.25, face: N, holds: true }, { x: 6.2, z: 1.35, face: S }, { x: 7.55, z: 1.4, face: S, holds: true }, { x: 9.75, z: 1.35, face: S },
 ];
-/** the ways through: the aisle, before the shops, the lane between them, the passages. Free of the stalls, the pillars and what stands about */
+/** who rests on his way does it at a counter, never in the middle: a lane of 3 m through the aisle stays free of whoever stands.
+ *  the ways through: the aisle, before the shops, the lane between them, the passages. Free of the stalls, the pillars and what stands about */
 export const WAYS: readonly (Way & { holds?: readonly Thing[] })[] = [
   { stops: [[-14.6, 0.5, 5, W], [-5.6, 0.4], [-3.4, -1.9, 5, N], [5.1, -1.7], [9.2, -2.3, 7, N]], rests: 'fold' },
   { stops: [[9.3, 1.1, 6, S], [7.2, 0.6], [4.95, 1], [4.95, 3.5], [7.5, 4.4, 8, S], [9.3, 3.7], [13.2, 4], [13.3, 8.6], [15.6, 10], [21.4, 10, 6, E]], rests: 'hip' },
-  { stops: [[-12.6, 10.4, 5, W], [-5.4, 10.3], [-3.6, 8.6], [-3.4, 4.3], [0.2, 4.6, 8, S], [-1.75, 4], [-1.75, 0.6], [1.2, 0.2, 5, S]], rests: 'behind' },
-  { stops: [[-13.8, 0.6, 4, W], [-5.4, 0.6], [4.4, -0.3], [8.4, 0.4, 5, E]], holds: ['pack'], pace: 1.2, rests: 'strap' },
+  { stops: [[-12.6, 10.4, 5, W], [-5.4, 10.3], [-3.6, 8.6], [-3.4, 4.3], [0.2, 4.6, 8, S], [-1.75, 4], [-1.75, 0.6], [1.2, 1.1, 5, S]], rests: 'behind' },
+  { stops: [[-13.8, 0.6, 4, W], [-5.4, 0.6], [4.4, -0.3], [8.6, 1.1, 5, S]], holds: ['pack'], pace: 1.2, rests: 'strap' },
   { stops: [[21, 9.9, 5, E], [15.8, 9.9], [13.25, 8.4], [13.1, 4], [10.9, 3.9], [4.95, 3.7], [4.95, 0.6], [2.9, -2.3, 7, N], [-2.6, -2.2, 5, N]], holds: ['bag'], rests: 'bag' },
-  { stops: [[-1.8, 3.8, 6, S], [-1.75, 0.6], [1.6, 0.6, 6, S], [4.95, 0.7], [4.95, 3.3, 5, S]], rests: 'phone', holds: ['phone'], pace: 0.9 },
+  { stops: [[-1.8, 3.8, 6, S], [-1.75, 0.6], [1.5, 1.15, 6, S], [4.95, 0.7], [4.95, 3.3, 5, S]], rests: 'phone', holds: ['phone'], pace: 0.9 },
   { stops: [[-12.2, 10.4, 6, W], [-5.6, 10.3], [-3.8, 9], [-3.4, 4.3], [-1.8, 3.8], [-1.75, 0.6], [-1.8, -1.6, 6, N], [6.3, -1.9, 6, N]], rests: 'pockets' },
   // up and down the aisle
-  { stops: [[12.9, 0.1, 4, S], [7.6, -0.3], [2.1, -0.9], [-2.4, -0.5, 5, N], [3.4, 0.3], [8.8, -0.7]], holds: ['bag'], rests: 'bag', pace: 0.85 },
-  { stops: [[-2.6, 0.2, 3, E], [4.4, 0.4], [11.2, -0.5, 6, N], [5.2, -1.1]], rests: 'behind' },
-  { stops: [[8, 0.6, 5, S], [12.8, -0.8, 5, N], [6.8, -0.9], [0.4, 0.4, 4, S]], holds: ['pack'], rests: 'strap' },
+  { stops: [[11.4, 1.1, 4, S], [7.6, -0.3], [2.1, -0.9], [-2.4, -2.1, 5, N], [3.4, 0.3], [8.8, -0.7]], holds: ['bag'], rests: 'bag', pace: 0.85 },
+  { stops: [[-2.6, 1.05, 3, S], [4.4, 0.4], [10.8, -2.1, 6, N], [5.2, -1.1]], rests: 'behind' },
+  { stops: [[8.5, 1.1, 5, S], [8.3, -2.1, 5, N], [6.8, -0.9], [0.4, 1.1, 4, S]], holds: ['pack'], rests: 'strap' },
 ];
 /** who sits and eats, on the stools before the dumplings (look/catalogue/market-props.ts, STANDS); and who eats standing */
 export const EATS: readonly { at: readonly [number, number]; face: number; seat?: number; pose: Pose; holds: readonly Thing[] }[] = [

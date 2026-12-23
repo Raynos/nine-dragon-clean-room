@@ -1,5 +1,6 @@
 // Steam over the pots of the market: the noodle cart, the dumplings, the steamer shelf, the roast shop and the shop beside it. The game's own steam
 // (look/parts/steam.ts), which takes its colour from the lamps beside it. It turns its puffs to the lens in the world's metres, so it is laid out in those.
+// Behind it are lit shops: in their own yellow, and as thin as steam in a dark street, nobody saw it. So it is thicker here, and whiter than its lamps.
 import type * as THREE from 'three/webgpu';
 import { bakeNoise } from '../../look/noise';
 import { steamMesh, type Steam as Puffs } from '../../look/parts/steam';
@@ -11,11 +12,13 @@ export const POTS: readonly { at: V3; much: number }[] = [
   { at: [9.35, 1.15, 6.3], much: 1 }, { at: [11.93, 1.2, 6.3], much: .9 }, { at: [10.63, 1.35, -4.35], much: .75 }, { at: [-4.15, 1.35, 4.6], much: .8 }, { at: [-4.15, 1.35, -4.5], much: .65 },
 ];
 
+const white = (c: number): number => .55 + c * .45;
+
 export class Steam {
   readonly mesh: THREE.Mesh; private readonly time: { value: number }; private readonly noise = bakeNoise();
   constructor(lamps: readonly Lamp[], { x, y, z }: { x: number; y: number; z: number }) {
-    const there = ([a, b, c]: V3): V3 => [a + x, b + y, c + z], puffs: Puffs[] = POTS.map(({ at, much }) => ({ at: there(at), high: 1.4 + .7 * much, wide: .26 + .1 * much, thick: .55 * much }));
-    const { mesh, time } = steamMesh(puffs, lamps.map((l) => ({ ...l, at: there(l.at) })), this.noise, () => vec3(.05, .055, .066));
+    const there = ([a, b, c]: V3): V3 => [a + x, b + y, c + z], puffs: Puffs[] = POTS.map(({ at, much }) => ({ at: there(at), high: 1.4 + .7 * much, wide: .26 + .1 * much, thick: 1.05 * much }));
+    const { mesh, time } = steamMesh(puffs, lamps.map((l) => ({ ...l, at: there(l.at), power: l.power * .3, colour: [white(l.colour[0]), white(l.colour[1]), white(l.colour[2])] })), this.noise, () => vec3(.09, .1, .115));
     this.mesh = mesh; this.time = time; mesh.name = 'steam'; mesh.position.set(-x, -y, -z);
   }
   draw(dt: number): void { this.time.value += Math.min(dt, .1); }
