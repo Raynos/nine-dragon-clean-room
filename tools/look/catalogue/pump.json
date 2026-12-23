@@ -1,0 +1,11 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "pump-frame", "pack": "things", "file": "pump_frame.glb", "triangles": [2894], "most": 128, "sharp": "^q_", "mosts": {"q_": 256}, "points": 128},
+  {"name": "pump-bellows", "pack": "things", "file": "pump_bellows.glb", "triangles": [1816], "most": 128, "sharp": "^q_", "mosts": {"q_(mint|cast|hide|brass|dial|timber|strap)": 256, "q_": 128}},
+  {"name": "fan-ring", "pack": "things", "file": "fan_ring.glb", "triangles": [1328], "most": 128, "sharp": "^q_", "mosts": {"q_(mint|cast|hide|brass|dial|timber|strap)": 256, "q_": 128}, "wall": true},
+  {"name": "fan-blades", "pack": "things", "file": "fan_blades.glb", "triangles": [120], "most": 128, "sharp": "^q_", "mosts": {"q_(mint|cast|hide|brass|dial|timber|strap)": 256, "q_": 128}},
+  {"name": "limb-rack", "pack": "things", "file": "limb_rack.glb", "triangles": [3462], "most": 128, "sharp": "^q_", "mosts": {"q_(mint|cast|hide|brass|dial|timber|strap)": 256, "q_": 128}, "wall": true, "points": 128},
+  {"name": "limb-bench", "pack": "things", "file": "limb_bench.glb", "triangles": [1256], "most": 128, "sharp": "^q_", "mosts": {"q_(mint|cast|hide|brass|dial|timber|strap)": 256, "q_": 128}},
+  {"name": "pressure-board", "pack": "things", "file": "pressure_board.glb", "triangles": [1498], "most": 128, "sharp": "^q_", "mosts": {"q_(mint|cast|hide|brass|dial|timber|strap)": 256, "q_": 128}, "wall": true},
+  {"name": "copper-loot", "pack": "things", "file": "copper_loot.glb", "triangles": [1740], "most": 128, "sharp": "^q_", "mosts": {"q_(mint|cast|hide|brass|dial|timber|strap)": 256, "q_": 128}},
+  {"name": "air-bottles", "pack": "things", "file": "air_bottles.glb", "triangles": [1566], "most": 128, "sharp": "^q_", "mosts": {"q_(mint|cast|hide|brass|dial|timber|strap)": 256, "q_": 128}}
+] }
