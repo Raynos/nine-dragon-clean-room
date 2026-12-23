@@ -10,7 +10,7 @@ import { EMBER_LIGHT } from './coils';
 import { strings, votives } from './paper';
 
 const STONE: Paint = { scan: 'concrete-cast', tint: [0.6, 0.62, 0.65], grime: 0.8, wet: 0 }, SOOT: Paint = { scan: 'concrete-dark', tint: [0.52, 0.55, 0.6], grime: 1, wet: 0 }, HIGH: Paint = { scan: 'concrete-boards', tint: [0.25, 0.27, 0.32], grime: 1, wet: 0 }, ROCK: Paint = { scan: 'rock-dark', tint: [0.6, 0.55, 0.5], grime: 0.9, wet: 0 };
-const ASH: Paint = { scan: 'plain', tint: [0.36, 0.38, 0.41], wet: 0 }, BRONZE: Paint = { scan: 'metal-flaking', tint: [0.75, 0.56, 0.3], grime: 0.6, wet: 0.2 }, STICK: Paint = { scan: 'plain', tint: [0.35, 0.03, 0.02], wet: 0 }, TIP: Paint = { scan: 'plain', tint: [1, 0.3, 0.06], glow: 1, wet: 0 };
+const BRONZE: Paint = { scan: 'metal-flaking', tint: [0.75, 0.56, 0.3], grime: 0.6, wet: 0.2 }, STICK: Paint = { scan: 'plain', tint: [0.35, 0.03, 0.02], wet: 0 }, TIP: Paint = { scan: 'plain', tint: [1, 0.3, 0.06], glow: 1, wet: 0 };
 
 /** ash on the floor, warmer and darker than on the ledges: from its rim, where the stone shows through, to its middle */
 const DRIFT: readonly Paint[] = [[0.105, 0.09, 0.074], [0.15, 0.13, 0.108], [0.21, 0.18, 0.15]].map(([r, g, b]) => ({ scan: 'plain', tint: [r!, g!, b!], wet: 0 }));
@@ -21,6 +21,14 @@ function heap(s: Shape, x: number, z: number, wide: number, deep: number, high: 
 }
 /** ash that has gone out: cold grey, for the coils above colour it warm enough */
 const COLD: Paint = { scan: 'plain', tint: [0.085, 0.072, 0.066], wet: 0 }, FLAKES: readonly Paint[] = [[0.2, 0.24, 0.28], [0.13, 0.155, 0.18], [0.075, 0.085, 0.095]].map(([r, g, b]) => ({ scan: 'plain', tint: [r!, g!, b!], wet: 0 }));
+/** Ash along the edge of a ledge, from `a` to `b` of the one axis: low pieces of uneven length, height and grey with bare stone between them. One even strip looked like a white line drawn round every wall.
+ *  `side`: the way out; `out`: how far out the edge lies; `deep`: from there inwards */
+function laid(s: Shape, along: 'x' | 'z', a: number, b: number, y: number, out: number, side: 1 | -1, deep: number, seed: number): void {
+  for (let u = a, i = 0; u < b; i++) {
+    const f = (k: number): number => hash2(seed + i * 3, k + 40), long = Math.min(0.14 + f(0) * 0.5, b - u), high = 0.004 + 0.009 * f(1), from = out - f(2) * 0.035, lo = Math.min(side * from, side * (from - deep)), hi = Math.max(side * from, side * (from - deep));
+    if (f(3) > 0.3) s.box(along === 'x' ? [u, y, lo] : [lo, y, u], along === 'x' ? [u + long, y + high, hi] : [hi, y + high, u + long], FLAKES[f(4) < 0.35 ? 0 : f(4) < 0.75 ? 1 : 2]!, { skip: 'y' }); u += long + f(5) * 0.12;
+  }
+}
 /** Ash that was spilt round a foot: small torn flakes, close together near it and few further out, with two gaps where people walk. No rim and no rings: lit from the side
  *  those looked like a target painted on the floor */
 function spilt(s: Shape, x: number, z: number, from: number, to: number, seed: number): void {
@@ -43,7 +51,7 @@ function ball(s: Shape, [x, y, z]: V3, r: number, paint: Paint): void { const at
 export function niche(s: Shape, x: number, y: number, seed: number): void {
   const r = (k: number): number => hash2(seed + 400, k), w = 0.85, h = 1.25; s.at([x, y, 0], 0, () => {
     s.quad([-w, 0, 0.012], [w, 0, 0.012], [w, h, 0.012], [-w, h, 0.012], DARK); for (const k of [-1, 1]) s.box([k * w - 0.07, -0.06, 0], [k * w + 0.07, h + 0.1, 0.27], LACQUER, { bevel: 0.015, skip: 'z' });
-    s.box([-w - 0.2, h, 0], [w + 0.2, h + 0.13, 0.36], LACQUER, { bevel: 0.02, skip: 'z' }); s.box([-w - 0.21, h + 0.13, 0], [w + 0.21, h + 0.15, 0.37], ASH, { skip: 'yz' }); s.box([-w - 0.12, -0.12, 0], [w + 0.12, 0, 0.42], LACQUER, { bevel: 0.015, skip: 'z' }); s.box([-w + 0.07, 0.42, 0], [w - 0.07, 0.46, 0.17], LACQUER, { skip: 'z' });
+    s.box([-w - 0.2, h, 0], [w + 0.2, h + 0.13, 0.36], LACQUER, { bevel: 0.02, skip: 'z' }); laid(s, 'x', -w - 0.2, w + 0.2, h + 0.13, 0.355, 1, 0.3, Math.round(w * 90 + h * 31)); s.box([-w - 0.12, -0.12, 0], [w + 0.12, 0, 0.42], LACQUER, { bevel: 0.015, skip: 'z' }); s.box([-w + 0.07, 0.42, 0], [w - 0.07, 0.46, 0.17], LACQUER, { skip: 'z' });
     for (const [row, n, z] of [[0.46, 6, 0.09], [0, 5, 0.14]] as const) for (let i = 0; i < n; i++) if (r(i + row * 90) < 0.88) { const u = ((i + 0.5) / n - 0.5) * (w * 1.8), tall = 0.3 + r(i + 20) * 0.08, body = r(i + 30) < 0.4 ? WOODEN : LACQUER; s.box([u - 0.075, row, z - 0.035], [u + 0.075, row + 0.045, z + 0.035], WOODEN, { bevel: 0.01, skip: 'yz' }); s.box([u - 0.058, row + 0.045, z - 0.014], [u + 0.058, row + tall, z + 0.01], GILT, { bevel: 0.006, skip: 'yz' }); s.box([u - 0.046, row + 0.06, z], [u + 0.046, row + tall - 0.02, z + 0.016], body, { skip: 'yz' }); s.box([u - 0.066, row + tall, z - 0.02], [u + 0.066, row + tall + 0.028, z + 0.02], body, { bevel: 0.01, skip: 'z' }); }
     s.tube([[0.5, 0, 0.3], [0.5, 0.03, 0.3]], 0.13, STONE, 10, true); for (const [u, v, k] of [[-0.05, 0.03, 0], [0.05, 0.03, 0], [0, -0.055, 0], [0, 0.002, 1]] as const) ball(s, [0.5 + u, 0.068 + k * 0.066, 0.3 + v], 0.044, FRUIT);
     sticks(s, -0.45, 0, 0.32, 5, seed + 60); for (const u of [-0.05, 0.18]) { s.tube([[u, 0, 0.33], [u, 0.16 + r(u > 0 ? 50 : 51) * 0.1, 0.33]], 0.018, LACQUER, 6, true); const y = 0.17 + r(u > 0 ? 50 : 51) * 0.1; s.tube([[u, y, 0.33], [u, y + 0.05, 0.33]], 0.012, TIP, 5, true); }
@@ -68,7 +76,7 @@ function columns(s: Shape): void {
     // a small iron shelf with sticks, on the way's side
     const f = side * h; if (front) { s.box([Math.min(f, f + side * 0.2), 1.02, -0.45], [Math.max(f, f + side * 0.2), 1.05, 0.25], P.iron); for (const k of [-0.3, 0.05]) sticks(s, f + side * 0.1, 1.05, k, 4, i * 3 + (k > 0 ? 1 : 0)); }
     // ash lies on every ledge
-    for (const [y, o] of [[0.5, 0.02], [2.99, 0.04], [7.29, 0.04]] as const) s.box([-h - o, y, -h - o], [h + o, y + 0.018, h + o], ASH, { skip: 'y' });
+    for (const [y, o] of [[0.5, 0.02], [2.99, 0.04], [7.29, 0.04]] as const) for (const side of [1, -1] as const) for (const along of ['x', 'z'] as const) laid(s, along, -h - o + 0.01, h + o - 0.01, y, h + o - 0.004, side, 0.3, Math.round(y * 17) + (along === 'x' ? 5 : 11) + side);
   });
 }
 function roof(s: Shape): void {
@@ -102,7 +110,7 @@ function doors(s: Shape): void {
   }
   // the ledge under each fourth row, where the sticks stand and the ladders lean
   for (const row of [0, 4, 8, 12]) s.box([q, 0.27 + row * DOOR.high, PIECE[0] - 0.4], [q + 0.24, 0.35 + row * DOOR.high, PIECE[1]], STONE, { bevel: 0.015 });
-  for (const row of [0, 4, 8, 12]) s.box([q, 0.35 + row * DOOR.high, PIECE[0] - 0.4], [q + 0.23, 0.367 + row * DOOR.high, PIECE[1]], ASH, { skip: 'yx' });
+  for (const row of [0, 4, 8, 12]) laid(s, 'z', PIECE[0] - 0.4, PIECE[1], 0.35 + row * DOOR.high, q + 0.228, 1, 0.22, 700 + row * 40);
 }
 /** the masonry round it, black with a hundred years of smoke */
 const FRAME: Paint = { ...STONE, tint: [0.27, 0.255, 0.24] };
