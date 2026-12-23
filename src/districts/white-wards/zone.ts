@@ -3,7 +3,7 @@
 // below a crew takes the pumps apart that breathe for the ward (strip-crew).
 import type { DenFoe } from '../../foes/dens';
 import { OWN } from '../../foes/kinds';
-import type { Ground } from '../../zone/grounds';
+import { workOf, type Ground } from '../../zone/grounds';
 import { card } from './card';
 import { RAD, mark, turnOf } from './where';
 
@@ -27,7 +27,9 @@ export const zone: Ground = {
     [works('docker', -0.9, -1.4), works('hookman', 1.0, -2.1), works('docker', 0.7, -0.9)],
     [works('torch', 1.0, -2.0), works('docker', -0.8, -1.2), works('docker', 0.4, -1.2)],
   ] }],
-  jobs: [{ id: 'white-wards.list', name: 'Names on a list', text: 'Beat the company\'s men in the yard', of: 4, counts: (f) => f.den === LIST, at: M }, { id: PUMPS, name: 'Somebody wants the copper', text: 'Stop the crew that takes the pumps apart', of: 3, counts: (f) => f.den === PUMPS, at: N }],
+  jobs: [{ id: 'white-wards.list', name: 'Names on a list', text: 'Beat the company\'s men in the yard', of: 4, counts: (f) => f.den === LIST, at: M }, { id: PUMPS, name: 'Somebody wants the copper', text: 'Stop the crew that takes the pumps apart', of: 3, counts: (f) => f.den === PUMPS, at: N },
+    // (to who keeps the pumps, for the motor that stands still. The Hanging Village wants the same cable)
+    workOf('white-wards.cable', 'The still pump', 'Give the cable to who keeps the pumps. The Hanging Village goes without', { kind: 'find', at: [card.spots.cable!.at], word: 'Give him the cable', no: '' }, { after: 'sparrow-town.cable', or: ['hanging-village.cable'], reward: 'wound-cuff' })],
   breaths: [{ id: 'white-wards.bag', name: 'Twelve breaths', word: 'Take the bag', start: card.spots.bag!.at, facing: card.spots.bag!.facing, of: 12 }],
   finds: {
     views: [{ id: 'arch', name: 'The tooth, the eye and the foot', on: card.spots.view!, from: out - 0.7, to: out + 0.7, shows: 45, down: 0.12 }],

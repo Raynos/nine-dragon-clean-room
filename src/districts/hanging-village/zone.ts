@@ -4,7 +4,7 @@ import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { Finds } from '../../zone/finds';
-import type { Ground } from '../../zone/grounds';
+import { workOf, type Ground } from '../../zone/grounds';
 import { passer, type TroubleAt } from '../../zone/open/trouble';
 import { BELOW } from './below';
 import { card } from './card';
@@ -34,7 +34,7 @@ export const zone: Ground = {
   camps: [
     { id: THIEVES, name: 'Rope thieves', level: 14, respawn: 90, mark: { x: -176.9, y: floorOf(1) + .05, z: -96.2 }, box: box(1, -104, -89.4), bands: [
       // (no dockers: they need a run-up of four metres, and up here one would back into the rock and wait there for good)
-      [two('cleaver')(-177.3, -95.9), two('cleaver')(-176.2, -97.2), two('runner')(-176.3, -94.9)],
+      [two('cleaver')(-177.3, -95.9), two('cleaver')(-176.2, -97.2), two('spear')(-176.3, -94.9)],
       [two('cleaver')(-177.2, -96.6), two('knives')(-177.4, -95.1), two('runner')(-176.05, -96)],
     ] },
     { id: TAGS, name: 'Rope inspectors', level: 15, hard: true, respawn: 120, mark: { x: -176.9, y: floorOf(2) + .05, z: -99.9 }, box: box(2, -106.4, -91.2), bands: [
@@ -45,6 +45,8 @@ export const zone: Ground = {
   jobs: [
     { id: 'hanging-village.thieves', name: 'What holds the houses', text: 'Beat the rope thieves on the second row', of: 3, counts: of(THIEVES), at: { x: -176.9, y: floorOf(1) + .05, z: -96.2 } },
     { id: 'hanging-village.inspector', name: 'Not that rope', text: 'Beat the inspector on the third row', of: 1, counts: (f) => f.den === TAGS && f.rank === 'elite', at: { x: -176.9, y: floorOf(2) + .05, z: -99.9 } },
+    // (to who combs the hemp. The White Wards want the same cable)
+    workOf('hanging-village.cable', 'One more house', 'Give the cable to who combs the hemp. The White Wards go without', { kind: 'find', at: [card.spots.work!.at], word: 'Give her the cable', no: '' }, { after: 'sparrow-town.cable', or: ['white-wards.cable'], reward: 'rope-soles' }),
     { id: 'hanging-village.runner', name: 'The rope runner', text: 'Catch him on the first row', of: 1, deed: 'thief', counts: () => false, at: card.spots.doors!.at },
   ],
 };

@@ -27,6 +27,8 @@ export const zone: Ground = {
   ] }],
   jobs: [
     { id: 'sparrow-town.steel', name: 'Hands off the steel', text: 'Beat those who strip the street', of: 3, counts: from, at: at(MID, 0) },
+    // (a chain begins: what he takes from the foreman is wanted twice, and there is one of it)
+    { id: 'sparrow-town.cable', name: 'The cable', text: 'Beat the strip foreman, who has it', of: 1, counts: (f) => from(f) && f.rank === 'elite', at: at(MID, 0), chain: { through: ['hanging-village', 'white-wards'], next: ['hanging-village.cable', 'white-wards.cable'], says: 'Two want his cable: the Hanging Village and the White Wards. One gets it' } },
     { id: 'sparrow-town.six', name: 'And stay away', text: 'Beat them and those who come after', of: 6, counts: from, at: at(MID, 0) },
   ],
 };

@@ -104,7 +104,7 @@ test('both gangs stand on their row\'s floor with room round each man, away from
     }
     for (const k of ['stop', 'rise', 'noodles']) { const { at } = card.spots[k]!; expect(at.y > c.box.min.y && at.y < c.box.max.y && Math.abs(at.z - c.mark.z) < 14, `${k}, ${c.name}`).toBe(false); }
   }
-  for (const j of zone.jobs) expect(j.deed === 'thief' || zone.camps.some((c) => j.counts({ den: c.id, rank: c.hard ? 'elite' : 'common' } as never)), j.name).toBe(true);
+  for (const j of zone.jobs) expect(j.deed === 'thief' || !!j.work || zone.camps.some((c) => j.counts({ den: c.id, rank: c.hard ? 'elite' : 'common' } as never)), j.name).toBe(true);
 });
 test('the lad runs in the middle of the way all along the row', () => {
   const { x, z, yaw } = trouble.from!, [a, b] = trouble.ends; for (let l = a; l <= b; l += .2) { const px = x + .4 * Math.cos(yaw) + l * Math.sin(yaw), pz = z - .4 * Math.sin(yaw) + l * Math.cos(yaw); expect(free(0, px, pz), `${px.toFixed(2)} ${pz.toFixed(2)}`).toBe(true); for (const p of people.stands) if (Math.abs(p.at.y - floorOf(0)) < 1) expect(Math.hypot(p.at.x - px, p.at.z - pz), p.id).toBeGreaterThan(.4); }
