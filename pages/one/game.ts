@@ -159,7 +159,7 @@ export class OneGame implements PlayedGame {
     // (he and the car stand level in the rules; what sways is the picture, round the car's own length and breadth)
     const sway = this.parts.sways?.(dt), n = Math.sin(lens.look.yaw), m = Math.cos(lens.look.yaw), tilt = sway ? sway.pitch * m + sway.roll * n : 0, roll = sway ? sway.roll * m - sway.pitch * n : 0;
     c.position.set(lens.eye.x, lens.eye.y + (sway?.lift ?? 0), lens.eye.z); c.rotation.set(lens.look.pitch + tilt, lens.look.yaw, (lens.roll ?? 0) + roll, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
-    this.body.st.armed = this.armed; const own = p?.body?.(gone); if (own) this.him.update(gone, own); else this.body.draw(gone, feet); this.him.group.visible = lens.hero !== false; this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
+    this.body.st.armed = this.armed && this.hero.swordFree; const own = p?.body?.(gone); if (own) this.him.update(gone, own); else this.body.draw(gone, feet); this.him.group.visible = lens.hero !== false; this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
     const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world);
     // (a man he could hook has no ring on him, until it is he whom the hook would take)
     const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !given && !own && (p?.hands ?? 'all') === 'all'; this.sight.update(dt, hero, cam, c.aspect, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);
