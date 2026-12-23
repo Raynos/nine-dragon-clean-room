@@ -21,7 +21,7 @@ export const finds: Finds = {
   ],
 };
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [10, 12], spots, finds, rares: [], keepers: ['smith'],
+  id: card.id, name: card.name, levels: [10, 12], spots, finds, rares: [], keepers: ['smith', 'noodles'],
   // he may tap the furnace himself: then the street has light when he wants it
   levers: [{ id: 'tap', at: at(TAP.s + .1, TAP.q + .6), on: 'Open the tap', off: 'Close the tap', show: 'foundry.tap' }],
   smith: spots.smith!.at,

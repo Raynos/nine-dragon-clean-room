@@ -67,3 +67,19 @@ export function slag(s: Shape): void {
   }
   TIPPED.forEach(([a, b, reach], i) => { if (i < 2) s.lamp({ at: spot(a, b, 1.25), colour: [1, .3, .07], power: 34 * reach, reach: 15, kind: 'lamp' }); });
 }
+
+/** The founders' kitchen: broth for whoever is hungry, kept hot on a casting that has to cool anyway. Its middle, out of which its cook looks to the street */
+export const KITCHEN = { s: 57.4, q: 9.6, half: 1.1, deep: .52, high: .98 } as const;
+export function kitchen(s: Shape): void {
+  const wood: Paint = { scan: 'wood-dark', tint: [.62, .5, .42], grime: .9 }, tin: Paint = { scan: 'roof-tin', tint: [.62, .5, .42], grime: 1, wet: .2 }, bowl: Paint = { scan: 'plain', tint: [.55, .56, .54], wet: .5 }, { half: h, high } = KITCHEN;
+  s.at(spot(KITCHEN.s, KITCHEN.q), south(KITCHEN.s) - 90, () => {
+    // the board he eats at, and behind it on two trestles the casting, red in its middle, with the pot on it
+    s.box([-h, high - .06, .14], [h, high, .5], wood, { bevel: .015 }); s.box([-h + .08, .1, .2], [h - .08, high - .06, .24], RUST); for (const k of [-1, 1]) s.box([k * (h - .06) - .04, 0, .16], [k * (h - .06) + .04, high - .06, .46], wood, { skip: 'yY' });
+    for (const x of [-.6, .6]) s.box([x - .07, 0, -.46], [x + .07, .5, .04], IRON, { bevel: .015, skip: 'y' }); s.box([-.98, .5, -.44], [.98, .66, .02], IRON, { bevel: .03 }); s.box([-.62, .5, -.446], [.62, .655, .026], { scan: 'plain', tint: [1, .13, .015], glow: .34 }); s.box([-.5, .655, -.36], [.5, .664, -.06], { scan: 'plain', tint: [1, .18, .02], glow: .42 }, { skip: 'y' });
+    const pot = (x: number, r: number, tall: number): void => { const z = -.21, y = .66; s.tube([[x, y, z], [x, y + tall, z]], r, IRON, 16, true); s.tube([[x, y + tall - .02, z], [x, y + tall + .015, z]], r + .015, STEEL, 16); s.tube([[x, y + tall, z], [x, y + tall + .004, z]], r - .02, { scan: 'plain', tint: [.24, .11, .035], wet: .9 }, 16, true); }; pot(-.36, .24, .36); pot(.3, .17, .24);
+    s.tube([[-.28, .9, -.2], [-.12, 1.4, -.06]], .011, STEEL, 6, true); for (let i = 0; i < 7; i++) { const x = .42 + (i % 2) * .2 + (i > 3 ? .12 : 0), y = high + (i >> 1) % 2 * .05; s.tube([[x, y, .32], [x, y + .055, .32]], .066, bowl, 12, true); }
+    // a sheet of tin over it on four posts, and a lamp under that
+    for (const x of [-h, h]) { s.tube([[x, 0, .6], [x, 2.5, .6]], .03, RUST, 6); s.tube([[x, 0, -1.5], [x, 2.2, -1.5]], .03, RUST, 6); } s.quad([-h - .2, 2.52, .95], [h + .2, 2.52, .95], [h + .2, 2.18, -1.7], [-h - .2, 2.18, -1.7], tin); s.quad([h + .2, 2.5, .95], [-h - .2, 2.5, .95], [-h - .2, 2.16, -1.7], [h + .2, 2.16, -1.7], tin); s.box([-h - .2, 2.44, .93], [h + .2, 2.54, .98], RUST);
+    s.tube([[.1, 2.42, .1], [.1, 2.08, .1]], .006, IRON, 4); s.tube([[.1, 2.08, .1], [.1, 1.98, .1]], .05, { scan: 'plain', tint: [1, .62, .26], glow: 1 }, 10, true); s.lamp({ at: [.1, 1.95, .2], colour: [1, .62, .3], power: 22, reach: 7, kind: 'lamp' });
+  });
+}
