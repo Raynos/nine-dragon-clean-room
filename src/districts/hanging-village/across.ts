@@ -1,5 +1,6 @@
 // What one sees from the Hanging Village: the backs of Gold Street's houses across the gap, in the street kit's own fronts (facade, src/look/street/dress.ts),
 // and the back yards under the village: sheds, beds, slabs and what people keep there. The city's houses stay behind the fronts as they are.
+import type { Solid } from '../../core/place';
 import type { Block } from '../../look/kit/block';
 import { leafPot } from '../../look/green/plants';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
@@ -9,6 +10,9 @@ import { tops } from './tops';
 
 type V2 = readonly [number, number];
 /** the ground of the yards */
+/** Strips of the yards' ground along the rock, where the city's own floor ends before the drawn one does: from x, to x, from z, to z. No way leads down there, but whoever falls lands on something */
+const STRIPS = [[-176.85, -175.7, -134.4, -110.2], [-177.85, -176.15, -170.4, -157.2], [-178.8, -176.8, -104.9, -92.1], [-177.15, -176.45, -150.9, -149.7]] as const;
+export const yardFloor = (): Solid[] => STRIPS.map(([x0, x1, z0, z1]) => ({ x: (x0 + x1) / 2, y: YARD + .06 - .15, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: .15, hz: (z1 - z0) / 2, tone: 'floor' }));
 export const YARD = 325;
 /** A wall as whoever stands before it sees it, from its left end to its right one, and its top. Measured on the city's houses, which begin .22 m behind */
 export interface Wall { left: V2; right: V2; from: number; top: number }

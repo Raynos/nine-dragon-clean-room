@@ -1,5 +1,6 @@
 // The way through the Hanging Village and what holds it: planks, steps, the stair, the great ropes, and the line one clips on to.
 import type { Solid } from '../../core/place';
+import { edge } from '../../zone/city/edges';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { HEMP, IRON, lashing, luck, slack } from './houses';
 import { rockAt } from './rock';
@@ -45,7 +46,18 @@ const FIFTH = floorOf(4), OURS: readonly (readonly V3[])[] = [
 ];
 /** a rail from there to there, for him to run against */
 const between = (a: V3, b: V3): Solid => ({ x: (a[0] + b[0]) / 2, y: a[1] + .53, z: (a[2] + b[2]) / 2, hx: Math.max(.045, Math.abs(a[0] - b[0]) / 2), hy: .53, hz: Math.max(.045, Math.abs(a[2] - b[2]) / 2), tone: 'wall' });
+/** the open side of the stair's first flight, where a rope is drawn: he leapt over it, down to the yards. An unseen edge stands over its lower part; over the rest the tool lays one (tools/zone/rails.mjs) */
+const flightRail = (): Solid[] => { const n = 5, { south, north, rise, wide } = TURNS, { x, y } = FLIGHTS[0]!; return Array.from({ length: n }, (_, i): Solid[] => { const z = south + (north - south) * (i + .5) / n, foot = y + rise * i / n; return [...(i < 3 ? [edge([x + wide / 2 + .06, foot + 1, z, (south - north) / n / 2 + .01, 8, 90])] : []), { x: x + wide / 2 + .06, y: y + rise * (i + .5) / n + .5, z, hx: .04, hy: .5 + rise / n / 2, hz: (south - north) / n / 2 + .01, tone: 'wall' }]; }).flat(); };
+/** Unseen edges over the drop, where he leapt over the rail and fell to his death or down a floor or more (counted with tools/zone/rails.mjs --drops): beside every flight that has the
+ *  drop at its side but the first, which has its own above, before the landing it ends on, and along the planks at the stair's head, where nobody lives */
+const beside = ({ x, y }: { x: number; y: number }, { south, north, rise, wide }: Stair['turns']): Solid[] => Array.from({ length: 5 }, (_, i) => edge([x + wide / 2 + .06, y + rise * i / 5 + 1, south + (north - south) * (i + .5) / 5, (south - north) / 10 + .01, 8, 90]));
+export const dropEdges = (second: Pick<Stair, 'flights' | 'landings' | 'turns'>): Solid[] => {
+  const outer = <T>(all: readonly T[]): T[] => all.filter((_, k) => k && k % 2 === 0), plate = PLATES.find((p) => p.row === 4)!, head = LANDINGS[7]!;
+  return [...[{ flights: FLIGHTS, landings: LANDINGS, turns: TURNS }, second].flatMap(({ flights, landings, turns }) => [...outer(flights).flatMap((f) => beside(f, turns)), ...outer(landings).map((l) => edge([l.x + l.deep / 2 + .06, l.y + 1, l.z, .8, 8, 90]))]),
+    edge([FLIGHTS[8]!.x + TURNS.wide / 2 + .06, head.y + 1, head.z, .75, 8, 90]), edge([plate.front - .07, FIFTH + 1, (plate.from - 115.7) / 2, (-115.7 - plate.from) / 2, 8, 90])];
+};
 export const plankRails = (): Solid[] => [
+  ...flightRail(),
   ...OURS.flatMap((line) => line.slice(1).map((b, i) => between(line[i]!, b))),
   // (between the houses of the first row the city has its rail before the stair and at the end alone)
   ...PLATES.filter((p) => !p.row && p.from > -108 && p.from < -96).map((p) => between([p.front - .12, ROW, p.from], [p.front - .12, ROW, p.to])),

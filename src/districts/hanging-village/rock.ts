@@ -3,9 +3,9 @@ import { Green } from '../../look/green/green';
 import { Rock } from '../../look/green/cliff';
 import { climber } from '../../look/green/plants';
 import type { Solid } from '../../core/place';
-import type { V3 } from '../../look/parts/shape';
+import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import cliff from './cliff.json';
-import { luck } from './houses';
+import { HEMP, luck, slack } from './houses';
 import { SECOND } from './second';
 import { HOUSES, floorOf, topOf } from './where';
 
@@ -29,7 +29,29 @@ export function rock(y0: number, y1: number, z0: number, z1: number): Rock {
   const id: number[][] = [];
   for (let i = 0; i <= m; i++) id.push(Array.from({ length: n + 1 }, (_, j) => { const p = at(i, j), up = at(Math.min(m, i + 1), j), down = at(Math.max(0, i - 1), j), a = at(i, Math.max(0, j - 1)), b = at(i, Math.min(n, j + 1)), nz = (up[0] - down[0]) / (up[1] - down[1]), nx = (b[0] - a[0]) / (a[2] - b[2]), l = Math.hypot(1, nz, nx); return r.point(p, [1 / l, -nz / l, nx / l], -p[2] / SHEET.wide, (y1 - p[1]) / SHEET.high); }));
   for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { const [a, b, c, d] = [id[i]![j]!, id[i]![j + 1]!, id[i + 1]![j + 1]!, id[i + 1]![j]!]; r.tri(a, b, c); r.tri(a, c, d); }
-  return r;
+  beds(r); return r;
+}
+/** Where he arrives the face fills a third of the first picture, and he looks along it: there the painting alone was nothing but long smears. So it lies in beds
+ *  of broken stone, before the coarse face and out of it at every edge: from y to y, from z to z, a corner every so many metres */
+export const BEDS = { y: [333.3, 338.7], z: [-134.3, -124.7], step: .2 } as const;
+/** how far a stone stands out there: whole ledges that dip to the south, each broken into blocks, with a dark joint round every one */
+export function bedAt(y: number, z: number): number {
+  const lie = (y - BEDS.y[0]) / .47 + (z - BEDS.z[0]) * .16 + Math.sin(z * .9) * .13, k = Math.floor(lie), f = lie - k, wide = .75 + luck('bed', k) * .9, along = z / wide + luck('from', k) * 7, n = Math.floor(along), g = along - n, joint = Math.min(1, Math.min(f, 1 - f) * 5) * Math.min(1, Math.min(g, 1 - g) * wide * 5);
+  const edge = Math.min(1, Math.min(y - BEDS.y[0] + .2, BEDS.y[1] - y, z - BEDS.z[0], BEDS.z[1] - z) / .7), most = z < -131.4 ? .13 : .4;
+  return -.14 + Math.max(0, edge) * (.14 + most * (.35 + .65 * luck('block', k * 57 + n)) * (.45 + .55 * joint) * (.8 + .2 * f));
+}
+function beds(r: Rock): void {
+  const { y: [y0, y1], z: [z0, z1], step } = BEDS, m = Math.round((y1 - y0) / step), n = Math.round((z1 - z0) / step), face = (y: number, z: number): number => { const x = rockAt(y, z) + bedAt(y, z); return z < -131.4 ? Math.min(-175.3, x) : x; };
+  // (the painting's water runs lie along the beds here: seen from the side they draw together into layers)
+  const id = Array.from({ length: m + 1 }, (_, i) => Array.from({ length: n + 1 }, (_, j) => { const y = y1 - (y1 - y0) * i / m, z = z1 - (z1 - z0) * j / n, d = step * .7, ny = -(face(y + d, z) - face(y - d, z)) / (2 * d), nz = -(face(y, z + d) - face(y, z - d)) / (2 * d), l = Math.hypot(1, ny, nz); return r.point([face(y, z), y, z], [1 / l, ny / l, nz / l], (y - y0) / 7.5, .54 + (z - z0) / 24); }));
+  for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { const [a, b, c, d] = [id[i]![j]!, id[i]![j + 1]!, id[i + 1]![j + 1]!, id[i + 1]![j]!]; r.tri(a, b, c); r.tri(a, c, d); }
+}
+/** the iron line with eyes that runs along the rock there, and what hangs on it: whoever steps out from under the stair clips on here */
+export function handline(s: Shape): void {
+  const RUST: Paint = { scan: 'metal-flaking', tint: [.62, .5, .42], wet: .5, grime: .5 }, y = floorOf(0) + 1.12, eyes = [-131.2, -129.6, -128, -126.4, -124.9].map((z, i): V3 => [rockAt(y, z) + .37, y + (luck('eye', i) - .5) * .09, z]);
+  for (const [i, e] of eyes.entries()) { s.tube([[e[0] - .4, e[1], e[2]], e], .016, RUST, 6); const ring = Array.from({ length: 7 }, (_, k): V3 => [e[0] + .035 + Math.sin(k * Math.PI / 3) * .035, e[1] + Math.cos(k * Math.PI / 3) * .035, e[2]]); s.tube(ring, .009, RUST, 4); if (i) slack(s, eyes[i - 1]!, e, .05, .012, RUST, 6); }
+  // coils on three of them, one long and two short, and a loose end each
+  for (const [i, long] of [[1, .62], [2, .4], [4, .5]] as const) { const [x, h, z] = eyes[i]!; for (let k = 0; k < 3; k++) { const w = .1 + luck('coil', i * 9 + k) * .05, d = long * (.86 + luck('coil', i * 9 + k + 50) * .2), o = (k - 1) * .024; s.tube(Array.from({ length: 11 }, (_, q): V3 => { const t = q * Math.PI / 5; return [x + .03 + o, h - d / 2 + Math.cos(t) * d / 2, z + Math.sin(t) * w]; }), .019, HEMP, 4); } s.tube([[x + .05, h - long * .9, z + .06], [x + .06, h - long * 1.25, z + .09]], .014, HEMP, 5); }
 }
 /** what grows out of its cracks: beside the houses, never behind them, and none in the way */
 export function growth(g = new Green()): Green {

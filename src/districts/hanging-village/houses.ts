@@ -19,7 +19,7 @@ const pick = <T>(of: readonly T[], v: number): T => of[Math.min(of.length - 1, M
 
 /** three turns of rope round a post at `at`, `r` thick */
 export function lashing(s: Shape, [x, y, z]: V3, r: number, turns = 3, by: Paint = HEMP): void {
-  for (let k = 0; k < turns; k++) { const line: V3[] = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI * 2; line.push([x + Math.cos(a) * r, y + k * .062 + Math.sin(a) * .012, z + Math.sin(a) * r]); } s.tube(line, .03, by, 5); }
+  for (let k = 0; k < turns; k++) { const line: V3[] = []; for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI * 2; line.push([x + Math.cos(a) * r, y + k * .062 + Math.sin(a) * .012, z + Math.sin(a) * r]); } s.tube(line, .03, by, 5); }
 }
 const INDIGO: Paint = { scan: 'plain', tint: [.03, .078, .13], wet: 0, grime: .5 }, IVORY: Paint = { scan: 'plain', tint: [.62, .5, .33], wet: 0, grime: .3 }, TORN: Paint = { scan: 'plain', tint: [.46, .06, .034], wet: 0, grime: .4 };
 /** A woven blind before a door that stands ajar: faded indigo with the village's knot on it, and a red hem the wind has torn. It hangs from a cane at its own origin, `wide` across, and looks to +z */

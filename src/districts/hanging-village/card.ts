@@ -4,7 +4,7 @@ import type { Card } from '../../zone/city/district';
 import { BELOW } from './below';
 import { after } from './m6';
 import { SECOND, before } from './second';
-import { KITCHEN } from './stall';
+import { KITCHEN, MENDER } from './stall';
 import { HIDDEN } from './tops';
 import { GOLD, LANDINGS, ROW, floorOf } from './where';
 
@@ -16,7 +16,7 @@ export const card: Card = {
   after, stops: { stop: 'Hanging Village' },
   // the three rows, their stair and the boards under them; and the second street, from its terrace to its stair. The yards below it wait (stall.ts)
   walk: [{ min: { x: -181.5, y: BELOW - .6, z: -133.2 }, max: { x: -172.6, y: 367, z: -88.6 } }, { min: { x: -181.5, y: 330.6, z: -163 }, max: { x: -172, y: 367, z: -133 } }],
-  box: { min: { x: -182, y: GOLD - 2, z: -172 }, max: { x: -168, y: 367, z: -86 } },
+  box: { min: { x: -182, y: GOLD - 2, z: -172 }, max: { x: -165.4, y: 371, z: -86 } },
   // two things the city hangs over the third row's roofs, solid and not drawn: a high jump met them
   unpainted: [{ min: { x: -181, y: 349, z: -114 }, max: { x: -173.5, y: 351.2, z: -108 } }],
   // the city's plain steps, planks, houses, props and washing under what is drawn here. They stay solid: he walks on the city's own floors
@@ -35,8 +35,9 @@ export const card: Card = {
   spots: {
     /** where the train's stop is, and where he gets up when he was beaten: on the wide planks under the stair, with the row before him */ stop: spot(-174.95, ROW, -127.4, 0), rise: spot(-174.95, ROW, -125.4, 0),
     /** before the kitchen, and the cook behind it */ noodles: spot(KITCHEN.front + .72, KITCHEN.y - .03, -121.2, 270), 'noodles-keeper': spot(KITCHEN.back - .36, KITCHEN.y - .03, -121.2, 90),
+    /** before the mender's bench on the third row, and the mender behind it */ bench: spot(MENDER.front + .6, MENDER.y - .03, -121.2, 270), 'bench-keeper': spot(MENDER.back - .38, MENDER.y - .03, -121.2, 90),
     foot: spot(-173.6, GOLD, -153.4, -22), path: spot(-175.3, ROW, -132.4, 0), work: spot(-174.9, ROW, -121, 0), doors: spot(-174, ROW, -110, 0), end: spot(-176.9, ROW, -91.5, 180),
-    second: spot(-175.7, floorOf(1), -121.4, 0), third: spot(-176, floorOf(2), -121.6, 0), view: spot(-175, LANDINGS[7]!.y, -123.8, 90),
+    second: spot(-175.7, floorOf(1), -121.4, 0), third: spot(-175, floorOf(2), -122.95, 0), view: spot(-175, LANDINGS[7]!.y, -123.8, 90),
     kitchens: at('b0h0', 0, 0), 'kitchens-second': at('b0h1', 0, 0), 'kitchens-high': at('b1h3', 0, 90),
   },
 };

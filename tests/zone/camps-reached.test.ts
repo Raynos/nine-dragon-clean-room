@@ -20,10 +20,13 @@ for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
 const BEHIND: Readonly<Record<string, string>> = { 'hum-street': 'stair' };
 const zones = import.meta.glob<{ zone?: Ground; zoneNow?: () => Ground }>('../../src/districts/*/zone.ts'), open = CARDS.filter((c) => c.open && `../../src/districts/${c.id}/zone.ts` in zones);
 test('there are open districts to walk', () => { expect(open.length).toBeGreaterThan(1); });
+/** Gangs he climbs to over a stair on which the felt floors have a gap, though the stair holds: the real body goes up it in the real city.
+ *  Hanging Village: the patrol on the second street's fourth floor (tests/districts/hanging-village-climb.test.ts) */
+const CLIMBED: readonly string[] = ['hanging-village.patrol'];
 for (const card of open) test(`${card.id}: he gets to each of its camps on foot`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), { spots } = card, from = (spots[BEHIND[card.id] ?? 'rise'] ?? spots.start ?? spots.stop ?? Object.values(spots)[0])!.at;
   // (`roof`: a gang with ways of its own, where the felt ones don't reach. That he gets there is for the district's own test)
-  for (const { id, mark, bands } of (zone?.camps ?? []).filter((c) => !c.roof)) for (const [name, to] of [['its mark', mark], ...bands[0]!.map((f, i) => [`its foe ${i + 1}`, f.at] as const)] as const) {
+  for (const { id, mark, bands } of (zone?.camps ?? []).filter((c) => !c.roof && !CLIMBED.includes(c.id))) for (const [name, to] of [['its mark', mark], ...bands[0]!.map((f, i) => [`its foe ${i + 1}`, f.at] as const)] as const) {
     const way = nav.path(from, to, 400_000), end = way?.at(-1) as { x: number; y: number; z: number } | { at: { x: number; y: number; z: number } } | undefined, p = end && 'at' in end ? end.at : end;
     expect(p ? Math.hypot(p.x - to.x, p.z - to.z) < 2 && Math.abs(p.y - to.y) < 1.2 : null, `${id}, ${name}`).toBe(true);
   }

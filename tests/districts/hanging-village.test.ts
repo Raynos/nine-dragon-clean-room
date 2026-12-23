@@ -13,8 +13,8 @@ import { ON_ROOFS } from '../../src/districts/hanging-village/tops';
 import { roofLid } from '../../src/districts/hanging-village/houses';
 import { SECOND, STAIR, TERRACES, before } from '../../src/districts/hanging-village/second';
 import { HOUSES, PATH, PLATES, floorOf, topOf } from '../../src/districts/hanging-village/where';
-import { NEAR, rockAt, rockSolids } from '../../src/districts/hanging-village/rock';
-import { BAR, KITCHEN, stallSolids } from '../../src/districts/hanging-village/stall';
+import { BEDS, NEAR, bedAt, rockAt, rockSolids } from '../../src/districts/hanging-village/rock';
+import { BAR, KITCHEN, MENDER, stallSolids } from '../../src/districts/hanging-village/stall';
 import { finds, trouble, zone } from '../../src/districts/hanging-village/zone';
 import { eliteOf } from '../../src/zone/grounds';
 
@@ -32,6 +32,8 @@ function free(row: number, x: number, z: number): boolean {
 /** the second street's house whose gallery he stands on */
 const galleryAt = (y: number, z: number, more = 0) => SECOND.find((h) => Math.abs(topOf(h) - y) < .3 && Math.abs(z - h.z) < h.wide / 2 + more);
 const stands = (x: number, y: number, z: number): boolean => { const h = galleryAt(y, z); return h ? x > h.x + 1.5 && x < h.x + 3.15 - .3 : free(rowAt(y), x, z); };
+/** the second street's terraces, the end of its stair, and the planks at the head of the village's own: what lies there is off every way */
+const beside = (x: number, y: number, z: number): boolean => TERRACES.some((t) => Math.abs(t.y - y) < .1 && z > t.from - .1 && z < t.to - .3 && x < t.front - .35 && x > t.front - t.deep + .3) || STAIR.landings.some((l) => Math.abs(l.y - y) < .1 && Math.abs(l.x - x) < l.deep / 2 - .3 && Math.abs(l.z - z) < .5);
 const rowAt = (y: number): number => Math.round((y - floorOf(0)) / 6.25);
 
 test('it costs no more than 385,000 triangles in all, 110,000 in one mesh, and 48 lamps (3.8 to 4.8 ms a picture with the first street alone, on 2026-12-22)', async () => {
@@ -99,7 +101,7 @@ test('the second street: its galleries join, its stair leads on to them, and its
 test('both gangs stand on their row\'s floor with room round each man, away from the stop, the kitchen and the lad who runs; every contract can be done', () => {
   for (const c of zone.camps) for (const b of c.bands) {
     expect(b.some(eliteOf), c.name).toBe(!!c.hard); for (const { at, own } of b) {
-      expect(own, c.name).toBeTruthy(); expect(free(rowAt(at.y), at.x, at.z), `${c.name} ${at.x} ${at.z}`).toBe(true); for (const k of ['x', 'y', 'z'] as const) expect(at[k] > c.box.min[k] && at[k] < c.box.max[k], `${c.name} ${k}`).toBe(true);
+      expect(own, c.name).toBeTruthy(); expect(stands(at.x, at.y - .05, at.z), `${c.name} ${at.x} ${at.z}`).toBe(true); for (const k of ['x', 'y', 'z'] as const) expect(at[k] > c.box.min[k] && at[k] < c.box.max[k], `${c.name} ${k}`).toBe(true);
       for (const o of b) if (o.at !== at) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z)).toBeGreaterThan(1.1); for (const p of people.stands) if (Math.abs(p.at.y - at.y) < 1) expect(Math.hypot(p.at.x - at.x, p.at.z - at.z), p.id).toBeGreaterThan(9);
     }
     for (const k of ['stop', 'rise', 'noodles']) { const { at } = card.spots[k]!; expect(at.y > c.box.min.y && at.y < c.box.max.y && Math.abs(at.z - c.mark.z) < 14, `${k}, ${c.name}`).toBe(false); }
@@ -110,8 +112,10 @@ test('the lad runs in the middle of the way all along the row', () => {
   const { x, z, yaw } = trouble.from!, [a, b] = trouble.ends; for (let l = a; l <= b; l += .2) { const px = x + .4 * Math.cos(yaw) + l * Math.sin(yaw), pz = z - .4 * Math.sin(yaw) + l * Math.cos(yaw); expect(free(0, px, pz), `${px.toFixed(2)} ${pz.toFixed(2)}`).toBe(true); for (const p of people.stands) if (Math.abs(p.at.y - floorOf(0)) < 1) expect(Math.hypot(p.at.x - px, p.at.z - pz), p.id).toBeGreaterThan(.4); }
 });
 test('what is hidden lies on boards, the kitchen leaves the stair free, and the steps tied up close the flight to the yards', () => {
-  for (const { id, on } of finds.hidden) { const { x, y, z } = on!.at, f = y - .05; expect(f === BELOW ? BOARDS.some((b) => z > b.from + .3 && z < b.to - .3 && x < b.front - .25 && x > b.front - b.deep + .25) : free(rowAt(f), x, z), id).toBe(true); }
-  const [stall] = stallSolids(); expect(stall!.z - stall!.hz).toBeGreaterThan(-122.7); for (const name of ['noodles', 'noodles-keeper']) { const { at } = card.spots[name]!; expect(Math.abs(at.x - stall!.x) - stall!.hx, name).toBeGreaterThan(.3); expect(free(1, at.x, at.z), name).toBe(true); }
+  for (const { id, on } of finds.hidden) { const { x, y, z } = on!.at, f = y - .05; expect(f === BELOW ? BOARDS.some((b) => z > b.from + .3 && z < b.to - .3 && x < b.front - .25 && x > b.front - b.deep + .25) : free(rowAt(f), x, z) || beside(x, f, z), id).toBe(true); }
+  // the mender's bench stands as the kitchen does, a floor higher; he has room before it, and a walker room between it and the rail
+  const [stall, bench] = stallSolids(); expect(MENDER.y).toBeCloseTo(floorOf(2) + .03, 5); for (const name of ['bench', 'bench-keeper']) { const { at } = card.spots[name]!; expect(Math.abs(at.x - bench!.x) - bench!.hx, name).toBeGreaterThan(.3); expect(free(2, at.x, at.z), name).toBe(true); } expect(PLATES.find((p) => p.row === 2)!.front - .12 - bench!.x - bench!.hx).toBeGreaterThan(.85);
+  expect(stall!.z - stall!.hz).toBeGreaterThan(-122.7); for (const name of ['noodles', 'noodles-keeper']) { const { at } = card.spots[name]!; expect(Math.abs(at.x - stall!.x) - stall!.hx, name).toBeGreaterThan(.3); expect(free(1, at.x, at.z), name).toBe(true); }
   expect(KITCHEN.y).toBeCloseTo(floorOf(1) + .03, 5); const [down, up] = [STAIR.flights[1]!, STAIR.flights[2]!], h = STAIR.turns.wide / 2;
   // from the rock's side to past the flight that goes down, and the one that goes on up stays free
   expect(BAR.y).toBeCloseTo(STAIR.landings[1]!.y, 1); expect(BAR.x[0]).toBeLessThan(STAIR.landings[1]!.x - STAIR.landings[1]!.deep / 2 + .1); expect(BAR.x[1]).toBeGreaterThan(down.x + h); expect(BAR.x[1]).toBeLessThan(up.x - h); expect(BAR.z).toBeGreaterThan(STAIR.landings[1]!.z - .75);
@@ -130,4 +134,14 @@ test('the lens keeps under the roofs: over each gallery a lid follows the sheets
     // over the middle of the way, a step before the wall, and at the eaves
     const over = (out: number): number => { const dx = h.x + Math.sin(t) * out - l.x, dz = h.z + Math.cos(t) * out - l.z; return l.y - (n[0] * dx + n[2] * dz) / n[1] - topOf(h); };
     expect(over(1.3), h.id).toBeGreaterThan(over(2.6) + .3); expect(over(2.6), h.id).toBeGreaterThan(2.4); }
+});
+test('the patrol walks its whole way on the fourth floor, over boards, past nobody, and over seven metres from the thieves', () => {
+  const c = zone.camps.find((q) => q.walks)!, { by } = c.walks!; for (const f of c.bands.flat()) for (let k = 0; k <= 1; k += .02) {
+    const x = f.at.x + by.x * k, y = f.at.y - .05, z = f.at.z + by.z * k; expect(stands(x, y, z) || beside(x, y, z), `${x.toFixed(2)} ${z.toFixed(2)}`).toBe(true); expect(z > c.box.min.z && z < c.box.max.z).toBe(true);
+    for (const p of people.stands) if (Math.abs(p.at.y - y) < 1.5) expect(Math.hypot(p.at.x - x, p.at.z - z), p.id).toBeGreaterThan(2); for (const o of zone.camps) if (o !== c) expect(Math.hypot(o.mark.x - x, o.mark.y - y, o.mark.z - z), o.name).toBeGreaterThan(7);
+  }
+});
+test('the broken stone beside the arrival stays out of the way, and sinks into the coarse face at its edges', () => {
+  const { y: [y0, y1], z: [z0, z1] } = BEDS; for (let y = y0; y <= y1; y += .05) for (let z = z0; z <= z1; z += .05) expect(bedAt(y, z)).toBeLessThan(z < -131.4 ? .14 : NEAR);
+  for (let z = z0; z <= z1; z += .1) expect(bedAt(y1, z)).toBeLessThan(0); for (let y = y0; y <= y1; y += .1) for (const z of [z0, z1]) expect(bedAt(y, z)).toBeLessThan(0);
 });

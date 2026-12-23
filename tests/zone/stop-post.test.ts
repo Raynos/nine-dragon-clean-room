@@ -16,7 +16,7 @@ for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
 const stops = CARDS.filter((c) => c.open).flatMap((c) => Object.keys(c.stops ?? {}).flatMap((n) => (c.spots[n] ? [{ id: `${c.id}/${n}`, mark: c.spots[n], beside: besideOf(SHEETS[c.partOf ?? c.id]?.post, n) }] : [])));
 
 /** Known, and being mended. This list only gets shorter: whoever mends one takes it out, and as long as it stands here although it is right, its test is red */
-const KNOWN: readonly string[] = ['hanging-village/stop'];
+const KNOWN: readonly string[] = [];
 test('there are stops', () => { expect(stops.length).toBeGreaterThan(4); });
 for (const { id, mark, beside } of stops) (KNOWN.includes(id) ? test.fails : test)(`${id}: its post stands on a floor, and he gets to it`, () => {
   const [x, y, z] = postAt(mark, beside), under = nav.nearest(mark.at, 1.5)!, there = nav.nearest({ x, y, z }, 1);

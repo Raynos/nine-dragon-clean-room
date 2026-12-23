@@ -2,6 +2,7 @@
 // of its own up from the yards. The first street makes rope; this one feeds it. Measured on the city's own pieces, which stay solid under it.
 import type { Solid } from '../../core/place';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { GATE } from './deck';
 import { doorOf, lantern, luck } from './houses';
 import { rockAt } from './rock';
 import { poles } from './way';
@@ -35,9 +36,11 @@ export function secondRow(s: Shape): void {
     const n = 21, w = (to - from) / n, back = front - deep; for (let i = 0; i < n; i++) { const c = luck('terrace', k * 60 + i), z = from + i * w; s.box([back, y - .045, z + .006], [front + (c - .4) * .1, y + .028 + (c - .5) * .01, z + w - .006], wood(.76 + c * .55), { skip: 'x' }); }
     for (const x of [front - .22, front - 2.4]) s.box([x - .09, y - .36, from - .06], [x + .09, y - .05, to + .04], OLD, { bevel: .012 }); for (const z of [from + .6, to - .5]) s.tube([[front - .25, y - .3, z], [rockAt(y - 2.4, z) + .1, y - 2.4, z]], .07, OLD, 6);
     // (on the lowest the path comes down through the gap in its rail)
-    const x = front - .1, end = to - .08; poles(s, [[x, y, from + .1], [x, y, end], [k ? back + .9 : -174.3, y, end]], `terrace${k}`);
+    const x = front - .1, end = to - .08; const corner: V3[] = [[x, y, end], [k ? back + .9 : -174.3, y, end]];
+    // (the topmost has a way through its rail, on to the deck)
+    if (k === TERRACES.length - 1) { poles(s, [[x, y, from + .1], [x, y, GATE[0]]], `terrace${k}`); poles(s, [[x, y, GATE[1]], ...corner], `terrace${k}`); } else poles(s, [[x, y, from + .1], ...corner], `terrace${k}`);
     // a lamp of oiled paper on the last house's end wall, or the path comes down into the dark
-    if (k < 3) { const lx = front - 2.7, lz = from + .34, up = y + 2.15; s.tube([[lx, up + .22, from - .1], [lx, up + .22, lz], [lx, up + .1, lz]], .014, OLD, 5); lantern(s, [lx - .1, up - .22, lz - .1], [lx + .1, up + .1, lz + .1]); s.lamp({ at: [lx + .1, up - .1, lz + .5], colour: [1, .68, .36], power: 15, reach: 5.5, kind: 'lamp' }); }
+    if (k < 3) { const lx = front - 2.7, lz = from + .34, up = y + 2.15; s.tube([[lx, up + .22, from - .1], [lx, up + .22, lz], [lx, up + .1, lz]], .014, OLD, 5); lantern(s, [lx - .1, up - .22, lz - .1], [lx + .1, up + .1, lz + .1]); if (k < 2) s.lamp({ at: [lx + .1, up - .1, lz + .5], colour: [1, .68, .36], power: 15, reach: 5.5, kind: 'lamp' }); }
     // trays of greens that dry on a trestle by the rock
     const high = y + .72, a = from + .5, b = from + (k ? 3.9 : 1.75), mid = back + (k ? 1.3 : .62); for (const e of [-.26, .26]) s.tube([[mid + e, high, a - .15], [mid + e, high, b + .15]], .032, wood(1.1), 6, true); for (const z of [a, b]) for (const e of [-1, 1]) s.tube([[mid + e * .34, y, z], [mid + e * .2, high + .03, z]], .028, OLD, 5);
     for (let z = a + .36, i = 0; z < b; z += .82, i++) { const c = luck('tray', k * 9 + i); s.tube([[mid + (c - .5) * .1, high + .03, z], [mid + (c - .5) * .1, high + .075, z]], .37, wood(1.3 + c * .3), 14, true); s.tube([[mid + (c - .5) * .1, high + .07, z], [mid + (c - .5) * .1, high + .1, z]], .31, { scan: 'plain', tint: c < .5 ? [.34, .36, .12] : [.5, .26, .1], wet: .05, grime: .3 }, 12, true); }
@@ -46,5 +49,6 @@ export function secondRow(s: Shape): void {
 /** the terraces' rails, solid as they are drawn: along the drop, and at the end where the ground is far below (on the lowest, up to the gap where the path comes in) */
 export const terraceRails = (): Solid[] => TERRACES.flatMap(({ front, deep, from, to, y }, k): Solid[] => {
   const x = front - .1, end = to - .08, inner = k ? front - deep + .9 : -174.3, box = (cx: number, cz: number, hx: number, hz: number): Solid => ({ x: cx, y: y + .53, z: cz, hx, hy: .53, hz, tone: 'wall' });
-  return [box(x, (from + end) / 2, .045, (end - from) / 2), box((x + inner) / 2, end, (x - inner) / 2, .045)];
+  const along = (a: number, b: number): Solid => box(x, (a + b) / 2, .045, (b - a) / 2);
+  return [...(k === TERRACES.length - 1 ? [along(from, GATE[0]), along(GATE[1], end)] : [along(from, end)]), box((x + inner) / 2, end, (x - inner) / 2, .045)];
 });
