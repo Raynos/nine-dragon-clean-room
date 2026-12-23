@@ -5,10 +5,10 @@ import { CARDS } from '../../src/zone/city/district';
 import { cityIs, type Weather } from '../../src/zone/city/now';
 import type { Zone } from '../../src/zone/open';
 import { Happens, HAPPENS } from '../../src/zone/open/happens';
-import { planOf } from '../../src/zone/people';
+import { planOf, street } from '../../src/zone/people';
 
-afterEach(() => { cityIs(null); });
-const rains = (o: Partial<Weather>): void => { cityIs({} as never, { where: () => null, round: async () => {}, stands: () => true, phone: false, weather: { now: 0, dry: () => false, begins() {}, ...o } }); };
+afterEach(() => { cityIs(null); street.event = null; });
+const rains = (o: Partial<Weather>): void => { cityIs({} as never, { where: () => null, round: async () => {}, stands: () => true, phone: false, power: () => false, weather: { now: 0, dry: () => false, begins() {}, ...o } }); };
 const open = CARDS.find((c) => c.number > 0)!, { min, max } = open.box, zone = (calm = true, at = { x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }): Zone => ({ calm, place: 'city', game: { hero: { pos: at } } }) as never;
 const all = (log: string[], secs: number) => ['one', 'two'].map((id) => ({ id, can: () => true, begin: () => { log.push(id); let left = secs; return (dt: number) => (left -= dt) > 0; } }));
 
@@ -29,4 +29,7 @@ test('in a shower whoever has no umbrella runs under the awning, and goes on whe
   const run = (rain: number, secs: number): void => { for (let i = 0; i < secs * 30; i++) crowd.tick(1 / 30, w(rain)); }, where = (id: string) => [...crowd.awake].find((a) => a.who.id === `street/${id}`)!.pos;
   run(0, 3); expect(where('reads').z).toBeCloseTo(0, 0); run(1.2, 9); for (const id of ['reads', 'walks']) expect(awning(where(id)), id).toBe(true); expect(Math.hypot(where('reads').x - where('walks').x, where('reads').z - where('walks').z)).toBeGreaterThan(0.5); expect(where('umbrella').z).toBeLessThan(3);
   run(0, 6); expect(Math.abs(where('reads').z)).toBeLessThan(0.3); expect(where('walks').z).toBeLessThan(2);
+});
+test('an event that could not come is no event: the next is looked for at once', () => {
+  rains({}); const log: string[] = [], none = { id: 'none', can: () => true, begin: () => { log.push('none'); return () => 'none' as const; } }, h = new Happens(zone(), [none, all(log, 5)[0]!], () => 0); for (let t = 0; t < HAPPENS.first[0] + 3 * HAPPENS.again; t++) h.tick(1); expect(log).toEqual(['none', 'one']);
 });

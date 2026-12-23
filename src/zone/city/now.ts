@@ -7,7 +7,7 @@ type Where = (at: Vec) => Ground | null;
 type Comes = (at: Vec) => Promise<void>;
 type Stands = (id: string) => boolean;
 /** all of it has to be said: what was left out here once made people sit in the air again, and nothing showed it */
-interface Dressed { /** the ground of the district at a place */ where: Where; /** the districts by a place are in, look and all */ round: Comes; /** does all of that district's look stand there, drawn and solid? */ stands: Stands; phone: boolean; weather: Weather }
+interface Dressed { /** the ground of the district at a place */ where: Where; /** the districts by a place are in, look and all */ round: Comes; /** does all of that district's look stand there, drawn and solid? */ stands: Stands; phone: boolean; weather: Weather; /** a district's power, off or on again; false: it has none here, or it is day and nothing would show it */ power(id: string, on: boolean): boolean }
 /** the rain over the city (shower.ts): how hard it falls, 0 for none; where it is dry; and a shower of so many seconds */
 export interface Weather { readonly now: number; dry(p: Vec): boolean; begins(secs: number): void }
 let city: CityGround | null = null, by: Dressed | null = null;
@@ -15,6 +15,7 @@ export const cityNow = (): CityGround | null => city;
 export const cityIs = (...[c, dressed]: [c: CityGround, dressed: Dressed] | [c: null]): void => { city = c; by = dressed ?? null; };
 /** he plays on a phone: fewer of whatever there are many of */
 export const onPhone = (): boolean => by?.phone ?? false;
+export const power = (id: string, on: boolean): boolean => by?.power(id, on) ?? false;
 export const weather = (): Weather | null => by?.weather ?? null;
 /** Its floors and halls are in the picture: before that, whoever lives there would sit in the air. Where there is no city, nothing is waited for */
 export const stands: Stands = (id) => by?.stands(id) ?? true;

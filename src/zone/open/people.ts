@@ -11,7 +11,7 @@ import { Crowd, type Ball } from '../../town/crowd';
 import type { Part, Zone } from '../open';
 import { away, CARDS, NEAR, type Card } from '../city/district';
 import { onPhone, stands, weather } from '../city/now';
-import { guestsIn, LampsHeld, planOf, sharedOf, type Own, type People } from '../people';
+import { folkOf, guestsIn, LampsHeld, planOf, sharedOf, type Own, type People, poseAt, street } from '../people';
 
 /** a fighter is run from as if he were so wide (m); who comes or goes by the hour does it so far off (m), or where he does not look; feet are set on the steps up to here (m) */
 const WIDE = 1.2, FAR = 32, STEPS = 28, LIGHT = [0.02, 0.022, 0.026] as const, /** the evening sky over a square on whoever turns their back on the lamps: a street at night has 0.4 of it (one/m3/folk.ts) */ OPEN_SKY = 1, /** s: the sky's light on them changes in about so long when he goes under a roof */ DIMS = 0.6;
@@ -46,7 +46,7 @@ async function crowdOf(o: Zone, more: () => readonly Live[], /** how much of the
 export default {
   id: 'people',
   async begin(o) {
-    /* (a district's own part runs beside the city's, which has them all already) */ const { game, clock } = o, coming = o.inside ? [] : CARDS.flatMap((c) => { const get = files[`../../districts/${c.id}/people.ts`]; return get && Object.keys(c.spots).some((k) => game.marks[`${c.id}/${k}`]) ? [{ c, get }] : []; });
+    /* (a district's own part runs beside the city's, which has them all already: a second one would put everybody there twice, `people` in its Ground or not) */ if (o.inside) return; const { game, clock } = o, coming = CARDS.flatMap((c) => { const get = files[`../../districts/${c.id}/people.ts`]; return get && Object.keys(c.spots).some((k) => game.marks[`${c.id}/${k}`]) ? [{ c, get }] : []; });
     if (!o.ground.people && !coming.length) return;
     const own = new Map<string, Own & { /** the district whose look has to stand first */ on?: string; wears?: Dye }>(), roofs: { box: Card['box']; sky: number }[] = [], crowd = new Crowd(), here = new Map<string, boolean>(), danger: Ball[] = [], none: Ball[] = []; let list: Live[] = [];
     const live = async (p: People, id: string, card?: Card): Promise<void> => {
@@ -63,21 +63,22 @@ export default {
     };
     /** an umbrella up, or a lamp to look after: they go on in the rain */ const covered = ({ id }: Live['who']): boolean => { const h = own.get(id); return !!h && (!!h.lamp || h.way.holds.includes('umbrella') || h.at.some((x) => x.holds.includes('umbrella'))); };
     const feel = (from: Vec, x: number, z: number): number | null => footing(o.fight.place.phys, from, x, z);
-    const view = await crowdOf(o, () => list, () => roofs.find((r) => away(game.hero.pos, r.box) === 0)?.sky ?? OPEN_SKY), held = new LampsHeld(game.scene);
+    const view = await crowdOf(o, () => list, () => roofs.find((r) => away(game.hero.pos, r.box) === 0)?.sky ?? OPEN_SKY), held = new LampsHeld(game.scene); street.turns = (at, secs) => { crowd.notice(at, secs); };
+    street.folk = () => (list as Somebody[]).flatMap((a) => { const h = own.get(a.who.id); if (a.scared || a.haven) return []; return [(h && folkOf(a, !!a.walk, h, h.at[a.i])) || { id: a.who.id, pos: a.pos, free: false, stays: true as const }]; });
     return {
       tick(dt) {
         comes(); const { hero } = game, rain = weather(); danger.length = 0; for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
-        crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: rain?.now ?? 0, ...(rain && { dry: (p: Vec) => rain.dry(p), covered }), danger, keep: none, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
+        crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: rain?.now ?? 0, ...(rain && { dry: (p: Vec) => rain.dry(p), covered }), danger, keep: none, runs: street.runs, posts: street.posts, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
         for (const a of crowd.awake as Iterable<Somebody>) {
-          const h = own.get(a.who.id)!; if ((h.on && !stands(h.on)) || !isHere(a, h)) continue; if (h.wears) a.wears = h.wears; if (h.crowd) a.many = true; const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', waits = a.haven && !flees, hands = flees ? null : a.walk ? h.way : h.at[a.i] ?? h.way;
-          a.pose = hands?.pose ?? (waits ? (Math.hypot(a.vel.x, a.vel.z) > 0.4 ? 'rain' : WAITING[a.who.seed % WAITING.length]!) : null); a.holds = hands?.holds ?? []; a.own ??= LIGHT.map((v) => v * (0.7 + hash2(a.who.seed, 3))) as unknown as Live['own'];
+          const h = own.get(a.who.id)!; if ((h.on && !stands(h.on)) || !isHere(a, h)) continue; if (h.wears) a.wears = h.wears; if (h.crowd) a.many = true; const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', post = flees ? undefined : street.posts.get(a.who.id), waits = a.haven && !post && !flees, hands = flees ? null : a.walk ? h.way : h.at[a.i] ?? h.way;
+          a.pose = (post && Math.hypot(a.vel.x, a.vel.z) < 0.4 ? poseAt(post, hands) : post && !hands?.holds.length ? null : hands?.pose) ?? (waits ? (Math.hypot(a.vel.x, a.vel.z) > 0.4 ? 'rain' : WAITING[a.who.seed % WAITING.length]!) : null); a.holds = hands?.holds ?? []; a.own ??= LIGHT.map((v) => v * (0.7 + hash2(a.who.seed, 3))) as unknown as Live['own'];
           if (a.walk && a.far < STEPS) { const hit = o.fight.place.phys.below(a.pos.x, a.pos.y + 0.8, a.pos.z, 1.5); if (hit && 0.8 - hit.t <= RISE) a.pos.y += 0.8 - hit.t; }
           if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a);
         }
         for (const g of guestsIn(game.scene)) if (stands(g.on) && away(hero.pos, g.box) < (g.wakes ?? GUESTS)) next.push(...g.now(dt));
         list = next; held.told();
       },
-      draw(dt) { view.draw(dt); }, end() { list = []; held.told(); view.end(); },
+      draw(dt) { view.draw(dt); }, end() { list = []; street.turns = null; street.folk = null; street.posts.clear(); held.told(); view.end(); },
     };
   },
 } satisfies Part;

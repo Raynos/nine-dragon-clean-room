@@ -45,6 +45,8 @@ const FINE = 26;
 export interface Ball { x: number; y: number; z: number; r: number }
 /** what a step to the side needs to know: the height of the ground there, or null where there is none or a wall is in between */
 export type Feel = (from: Vec, x: number, z: number) => number | null;
+/** A place of somebody's own for a while (they are called together, src/zone/quarrel.ts): they walk there, stand and look at that; their day waits until it is taken back */
+export interface Post { x: number; z: number; look: Vec; /** what they do there with their hands */ job?: Job | null }
 export interface World {
   hero: Vec; vel: Vec;
   /** 0 to 1 */
@@ -52,6 +54,8 @@ export interface World {
   /** people run from these, and stop nowhere inside those; one of 4 m or more empties (STAGE) */
   /** how near the hero's way may come to somebody before they give way (m), when it is not the usual: he carries something wide */ berth?: number;
   danger: readonly Ball[]; keep: readonly Ball[];
+  /** somebody else who comes running, and for whom they make way as for him */ runs?: { pos: Vec; vel: Vec } | null;
+  /** who has a post, by their id */ posts?: ReadonlyMap<string, Post>;
   /** is a place out of the rain, and does this one care? (an umbrella). Left out: they stop nowhere wet, and hurry, but look for no roof */ dry?(p: Vec): boolean; covered?(who: Resident): boolean;
   /** is this part of the city there? */
   ready(p: Vec): boolean;
@@ -121,7 +125,7 @@ class Person implements Live {
   startled: { p: Vec; at: number; for: number } | null = null;
   asked = { x: NaN, z: NaN };
   /** the dry place they have run to, how long they have been out in the wet, and when they look for one again */
-  haven: { x: number; z: number } | null = null; soaked = 0; looks = 0;
+  haven: { x: number; z: number } | null = null; soaked = 0; looks = 0; /** ... which is a post */ posted = false;
   readonly day: number;
   constructor(readonly who: Resident) { this.day = who.walks.length ? who.stops.reduce((n, s, i) => n + s.secs + who.walks[i].length / who.pace, 0) : Infinity; }
   get begun(): number { return this.who.from ?? hash2(this.who.seed, 3) * this.day; }
@@ -297,6 +301,7 @@ export class Crowd {
     const down = a.frozen > this.clock;
     let pace = 0;
     a.look = null;
+    const post = a.scared ? undefined : w.posts?.get(who.id); if (post) a.haven = post; else if (a.posted) a.haven = null; a.posted = !!post;
     if (a.scared) {
       // (nobody goes back to their day while it goes on)
       a.calm = off < CROWD ? 0 : a.calm + dt;
@@ -313,7 +318,7 @@ export class Crowd {
         // (the day goes on from here)
         if (a.walk && a.s >= a.walk.length) this.arrive(a);
       }
-    } else if (this.shelters(a, dt, w)) {
+    } else if (post || this.shelters(a, dt, w)) {
       // (their day stands still until it is over)
     } else if (a.walk) {
       pace = who.pace * (wet && !a.spot.dry ? 1.35 : wet ? 1.12 : 1);
@@ -348,13 +353,14 @@ export class Crowd {
     const wonder = a.startled && a.startled.for > LONG && this.clock > a.startled.at && !a.scared ? a.startled.p : null;
     a.stare = 0;
     if (a.startled && this.clock > a.startled.at) { a.look = a.startled.p; if (this.clock > a.startled.at + a.startled.for) a.startled = null; }
+    if (post) a.look = post.look;
 
     const { on, way } = this;
     this.place(a, on, way);
     if (a.back) { way.x = -way.x; way.z = -way.z; }
-    if (a.haven && !a.scared) { a.want.x = a.haven.x - on.x; a.want.z = a.haven.z - on.z; } else this.aside(a, on, way, pace, w);
+    if (a.haven && !a.scared) { a.want.x = a.haven.x - on.x; a.want.z = a.haven.z - on.z; if (post) this.parts(a, post, w); } else this.aside(a, on, way, pace, w);
     if (wonder && a.bold && !a.greets && !a.spot.job && a.doing !== 'sit') this.nearer(a, on, wonder);
-    const quick = Math.hypot(w.vel.x, w.vel.z) > 5 || a.scared || a.haven ? 4.2 : 2, gx = a.want.x - a.off.x, gz = a.want.z - a.off.z, g = Math.hypot(gx, gz), k = g > 1e-4 ? Math.min(1, (quick * dt) / g) : 0;
+    const quick = Math.hypot(w.vel.x, w.vel.z) > 5 || a.scared || (a.haven && !post) ? 4.2 : 2, gx = a.want.x - a.off.x, gz = a.want.z - a.off.z, g = Math.hypot(gx, gz), k = g > 1e-4 ? Math.min(1, (quick * dt) / g) : 0;
     a.off.x += gx * k; a.off.z += gz * k;
 
     const fx = a.fore.x * a.fore.m, fz = a.fore.z * a.fore.m;
@@ -376,7 +382,7 @@ export class Crowd {
     // (nobody turns a bicycle on the spot)
     const gapes = wonder && still && a.doing === 'stand' && !rides && !a.spot.job ? wonder : null;
     if (gapes) a.stare = 1;
-    const face = rides && still ? a.facing : gapes ? Math.atan2(gapes.x - x, gapes.z - z) : !still && speed > 0.25 ? (pace > 0 && !a.scared ? Math.atan2(way.x, way.z) : Math.atan2(a.vel.x, a.vel.z)) : near && !over && (a.scared || (watches && a.doing !== 'sit')) ? Math.atan2(near.x - x, near.z - z) : a.walk || moved ? a.facing : a.spot.face;
+    const face = rides && still ? a.facing : post && still ? Math.atan2(post.look.x - x, post.look.z - z) : gapes ? Math.atan2(gapes.x - x, gapes.z - z) : !still && speed > 0.25 ? (pace > 0 && !a.scared ? Math.atan2(way.x, way.z) : Math.atan2(a.vel.x, a.vel.z)) : near && !over && (a.scared || (watches && a.doing !== 'sit')) ? Math.atan2(near.x - x, near.z - z) : a.walk || moved ? a.facing : a.spot.face;
     a.facing += angDiff(a.facing, face) * (1 - Math.exp(-(rides ? 5 : a.scared ? 12 : 7) * dt));
     // (who carries something has it with them all day: it goes nowhere when they stop)
     a.job = a.doing === 'sit' ? 'sit' : (!a.walk && still && !moved && !a.scared && a.spot.job) || (rides && still ? 'astride' : who.carries ?? null);
@@ -387,6 +393,7 @@ export class Crowd {
       else if (!near && still && a.bold && this.clock - a.saw < CLAPS) a.job = 'watch';
       else if (!near && a.idle && still && a.job !== 'duck' && !a.startled && (this.clock < a.waves || this.hails(a, w))) { a.job = 'wave'; a.look = { x: w.hero.x, y: w.hero.y + 1.5, z: w.hero.z }; }
     }
+    if (post && still) a.job = post.job ?? null;
     // what is done here, each in their own time
     const does = a.idle && still ? a.spot.act : undefined;
     if (!does || (a.act && (a.act.t += dt) > 3)) a.act = null;
@@ -420,6 +427,10 @@ export class Crowd {
       const y = w.feel(a.pos, x, z); if (y !== null && w.dry({ x, y, z })) { a.haven = { x, z }; return true; }
     }
     return false;
+  }
+  /** who stands at a post lets him through, and is back at once */
+  private parts(a: Person, p: Post, w: World): void {
+    if (Math.abs(w.hero.y - a.pos.y) > 2) return; const x = p.x - w.hero.x, z = p.z - w.hero.z, d = Math.hypot(x, z), go = 0.95 - d; if (go > 0 && d > 0.01) { a.want.x += (x / d) * go; a.want.z += (z / d) * go; }
   }
   private crowded(a: Person, x: number, z: number): boolean { for (const b of this.up) if (b !== a && Math.hypot((b.haven?.x ?? b.pos.x) - x, (b.haven?.z ?? b.pos.z) - z) < 0.6 && Math.abs(b.pos.y - a.pos.y) < 2) return true; return false; }
   private rise(a: Person, dt: number): void {
@@ -468,18 +479,18 @@ export class Crowd {
   /** Where to stand instead, off the round: out of the hero's way, out of what is kept free, past who comes the other way. */
   private aside(a: Person, on: Vec, way: { x: number; z: number }, pace: number, w: World): void {
     const berth = w.berth ?? ASIDE; let x = 0, z = 0, most = 1.5, round: [number, number] | null = null;
-    const dy = Math.abs(w.hero.y - on.y);
-    if (a.far < 9 && dy < 2) {
-      const speed = Math.hypot(w.vel.x, w.vel.z);
+    for (const h of w.runs ? [{ pos: w.hero, vel: w.vel }, w.runs] : [{ pos: w.hero, vel: w.vel }]) {
+      if (Math.abs(h.pos.y - on.y) >= 2 || Math.hypot(a.pos.x - h.pos.x, a.pos.y - h.pos.y, a.pos.z - h.pos.z) >= 9) continue;
+      const speed = Math.hypot(h.vel.x, h.vel.z);
       // the nearest they come in the next second, each going on as they are; who is quick looks farther ahead
-      const rx = on.x - w.hero.x, rz = on.z - w.hero.z, vx = way.x * pace - w.vel.x, vz = way.z * pace - w.vel.z, v2 = vx * vx + vz * vz;
+      const rx = on.x - h.pos.x, rz = on.z - h.pos.z, vx = way.x * pace - h.vel.x, vz = way.z * pace - h.vel.z, v2 = vx * vx + vz * vz;
       const t = v2 > 0.01 ? clamp(-(rx * vx + rz * vz) / v2, 0, pace > 2.5 ? 2 : 1) : 0, cx = rx + vx * t, cz = rz + vz * t, d = Math.hypot(cx, cz);
       if (d < berth) {
         // to the side they have begun on, or are already on; dead ahead, to the side they always take
         let nx = cx / (d || 1), nz = cz / (d || 1), go = berth - d + 0.15;
         // (across the way the hero goes; round one who stands, across their own)
         if (speed > 0.8 || pace) {
-          const hx = speed > 0.8 ? -w.vel.z / speed : -way.z, hz = speed > 0.8 ? w.vel.x / speed : way.x, side = cx * hx + cz * hz, gone = a.off.x * hx + a.off.z * hz, s = Math.abs(gone) > 0.2 ? Math.sign(gone) : Math.abs(side) > 0.15 ? Math.sign(side) : a.who.seed % 2 ? 1 : -1;
+          const hx = speed > 0.8 ? -h.vel.z / speed : -way.z, hz = speed > 0.8 ? h.vel.x / speed : way.x, side = cx * hx + cz * hz, gone = a.off.x * hx + a.off.z * hz, s = Math.abs(gone) > 0.2 ? Math.sign(gone) : Math.abs(side) > 0.15 ? Math.sign(side) : a.who.seed % 2 ? 1 : -1;
           // (from the side they would pass on to the side they are to pass on: past him, and not onto him)
           nx = hx * s; nz = hz * s; go = berth + 0.15 - side * s; most = Math.max(most, Math.min(1.9, go));
           // (and if there is no room on that side: past him on the other)

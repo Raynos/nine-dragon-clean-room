@@ -8,6 +8,7 @@ import type { GangRole } from '../../hero/gang';
 import type { RGB } from '../../hero/garments';
 import { partsOf, type Parts } from '../../yard/parts';
 import type { Part, Zone } from '../open';
+import { street } from '../people';
 
 /** Where a street has room for it (Ground.trouble). The street runs along z, and x 0 is its middle; `from`: or it begins there and runs that way, and `z` is
  *  how many metres along it */
@@ -68,12 +69,12 @@ export class Trouble {
   }
   private ends(won: boolean): void {
     const { o, now } = this; if (!now || now.what === 'over') return; const who = now.what === 'two' ? this.man : this.thief, name = now.what === 'two' ? 'Two against one' : 'Stop, thief';
-    who.put(who.pos.x, who.pos.z, who.facing); o.marks([]); o.tasks([]); o.offers([]); this.now = { what: 'over', left: 3, who }; this.wait = TROUBLE.pause; this.n++;
+    who.put(who.pos.x, who.pos.z, who.facing); o.marks([]); o.tasks([]); o.offers([]); this.now = { what: 'over', left: 3, who }; this.wait = TROUBLE.pause; this.n++; if (street.event === 'trouble') street.event = null;
     if (won) { o.haul.gives(o.visit.earner.errand('event'), name, now.what); o.soon(); }
   }
   tick(dt: number): void {
     const { o, now } = this; for (const s of Object.values(this.made)) { s.tick(dt); s.pos.y += (this.t.floor(this.on(s.pos).z) - s.pos.y) * Math.min(1, dt * 14); }
-    if (!now) { if (o.calm) { this.wait -= dt; const ready = (this.wait < TROUBLE.heads && this.here && this.ready(dt)); if (this.wait <= 0 && ready) { if (this.begins()) this.due = 0; else { this.wait = 1; if (this.here) this.due++; } } } return; }
+    if (!now) { if (o.calm) { this.wait -= dt; const ready = (this.wait < TROUBLE.heads && this.here && this.ready(dt)); if (this.wait <= 0 && ready) { if (street.event === null && this.begins()) { this.due = 0; street.event = 'trouble'; } else { this.wait = 1; if (this.here && street.event === null) this.due++; } } } return; }
     if (now.what === 'two') { const { fight } = o; if (fight.dens.cleared(now.den)) this.ends(true); return; }
     if (now.what === 'thief') {
       if (!this.thief.walking) { now.to = now.to === this.t.ends[0] ? this.t.ends[1] : this.t.ends[0]; this.sends(this.thief, 0.4, now.to, TROUBLE.pace); }
@@ -82,6 +83,6 @@ export class Trouble {
     if (now.left > 0) { if ((now.left -= dt) <= 0) { const is = this.on(now.who.pos); this.sends(now.who, is.x, is.z < (this.t.ends[0] + this.t.ends[1]) / 2 ? this.t.ends[0] : this.t.ends[1]); } }
     else if (this.unseen(now.who.pos)) { now.who.hide(true); this.now = null; o.fight.dens.remove(`${o.place}.trouble.${this.n - 1}`); }
   }
-  end(): void { this.over = true; for (const s of Object.values(this.made)) { this.o.game.extras.delete(s); s.stop(); } }
+  end(): void { this.over = true; if (this.now && this.now.what !== 'over' && street.event === 'trouble') street.event = null; for (const s of Object.values(this.made)) { this.o.game.extras.delete(s); s.stop(); } }
 }
 export default { id: 'trouble', begin(o) { const t = o.ground.trouble; if (t) return new Trouble(o, t); } } satisfies Part;

@@ -3,6 +3,7 @@
 import type { Goes, People, Stands } from '../../zone/people';
 import { GALLERIES } from './opening';
 import { FLOOR, KIOSKS } from './plan';
+import { PLACED, TREE } from './props';
 
 const S = 0, E = 90, N = 180, W = -90, y = FLOOR + .03;
 /** each stall: its middle, along its table (to the east or south), and out of it to the side where people pass: the big floor, or the opening */
@@ -13,25 +14,30 @@ const way = (points: readonly (readonly [number, number])[], high = y): Goes['al
 /** behind the end of his stall, and before it: metres along its table from its middle, and turned a little */
 const sells = (k: number, end: number, does: Stands['does'], voice: Stands['voice']): Stands => { const { x, z, along, out } = STALLS[k]!; return { ...one(`stall-${k}`, x + along[0] * end + out[0] * .25, z + along[1] * end + out[1] * .25, 0, does, { role: 'vendor', voice }), facing: Math.atan2(out[0], out[1]) }; };
 const buys = (id: string, k: number, at: number, away: number, turn: number, does: Stands['does'], more: Partial<Stands> = {}): Stands => { const { x, z, along, out } = STALLS[k]!, d = 1 + away; return { ...one(id, x + along[0] * at + out[0] * d, z + along[1] * at + out[1] * d, 0, does, { role: 'customer', ...more }), facing: Math.atan2(-out[0], -out[1]) + turn * Math.PI / 180 }; };
-const [UP, DOWN] = [GALLERIES[0] + .02, GALLERIES[1] + .02];
+/** on a carp bench, so far along it from its middle, and turned a little to whoever sits beside them; and on the stone seat round the old tree, on that side of it, looking out */
+const BENCHES = PLACED.filter((p) => p.name === 'carp-bench'), bench = (id: string, k: number, along: number, turn: number, does: Stands['does'], voice: Stands['voice']): Stands => { const b = BENCHES[k]!, a = b.turn * Math.PI / 180; return one(id, b.x + Math.cos(a) * along, b.z - Math.sin(a) * along, b.turn + turn, does, { role: 'sitter', seat: .46, voice }); };
+const tree = (id: string, side: number, does: Stands['does'], voice: Stands['voice']): Stands => one(id, TREE.x + Math.sin(side * Math.PI / 180) * 1.35, TREE.z + Math.cos(side * Math.PI / 180) * 1.35, side, does, { role: 'sitter', seat: .48, voice });
+const UP = GALLERIES[0] + .02;
 
 export const people: People = {
   stands: [
     // the three stalls he sees first
-    sells(6, -2.05, 'calls', 'shop'), buys('oranges-1', 6, -.5, .28, 0, 'over', { voice: 'granny' }), buys('oranges-2', 6, .55, .6, 25, 'bag', { voice: 'tiles' }),
+    sells(6, -2.05, 'calls', 'shop'), buys('oranges-1', 6, -.5, .28, 0, 'over', { voice: 'granny' }),
     sells(7, 2.05, 'haggles', 'bun'), buys('greens-1', 7, .85, .5, 20, 'haggles', { voice: 'porter' }), buys('greens-2', 7, .05, .75, 50, 'listen', { voice: 'shop' }),
     sells(8, -2.05, 'sell', 'granny'), buys('fruit-1', 8, .4, .28, 0, 'over', { voice: 'skewer' }),
     // tea at the wall of the tea house
     one('tea-1', -9.85, 95.1, E, 'cup', { voice: 'porter' }), one('tea-2', -9.35, 96.15, N - 20, 'talk', { voice: 'tiles' }),
+    // on the benches, two in talk and one with his bird; and in the shade of the old tree
+    bench('bench-1', 0, -.44, 24, 'chats', 'bun'), bench('bench-2', 0, .44, -24, 'chats', 'tiles'), bench('bench-3', 1, .3, 0, 'cage', 'granny'), tree('tree-1', W + 12, 'fan', 'granny'),
     // down both sides of the opening
-    sells(0, 2.05, 'sell', 'tiles'), buys('west-1', 0, -.3, .28, 0, 'over', { voice: 'shop', hours: [8, 24] }), sells(1, 2.05, 'calls', 'skewer'), buys('west-2', 1, -.6, .55, 30, 'talk', { voice: 'granny' }), buys('west-3', 1, .45, .6, -30, 'hears', { voice: 'bun' }),
+    sells(0, 2.05, 'sell', 'tiles'), buys('west-1', 0, -.3, .28, 0, 'over', { voice: 'shop', hours: [8, 24] }), sells(1, 2.05, 'calls', 'skewer'),
     sells(3, 2.05, 'calls', 'porter'), buys('east-1', 3, .3, .28, 0, 'over', { voice: 'tiles' }), sells(4, 2.05, 'sell', 'shop'), buys('east-2', 4, -.4, .55, 15, 'haggles', { voice: 'granny', hours: [8, 24] }),
     sells(9, 2.05, 'sell', 'bun'), sells(5, -2.05, 'fold', 'granny'), sells(2, -2.05, 'behind', 'porter'),
     // looking down into the opening, and one who has lit his stick before the temple
     one('looks-1', -9.75, 110.4, E, 'rail', { voice: 'bun' }), one('incense', 3.5, 128.6, 8, 'fold', { voice: 'granny' }),
-    // the upper gallery and the lower
+    // the upper gallery
     { ...one('gallery-1', 9.95, 116.6, W, 'rail', { voice: 'shop', dry: true }), at: { x: 9.95, y: UP, z: 116.6 } }, { ...one('gallery-2', 3.2, 122.95, N, 'rail', { voice: 'granny', dry: true }), at: { x: 3.2, y: UP, z: 122.95 } },
-    { ...one('gallery-3', 4.5, 123.2, N + 50, 'talk', { voice: 'tiles', dry: true }), at: { x: 4.5, y: UP, z: 123.2 } }, { ...one('gallery-4', 10.4, 109.2, W, 'pockets', { voice: 'porter', dry: true }), at: { x: 10.4, y: DOWN, z: 109.2 } },
+    { ...one('gallery-3', 4.5, 123.2, N + 50, 'talk', { voice: 'tiles', dry: true }), at: { x: 4.5, y: UP, z: 123.2 } },
   ],
   rounds: [
     // over the big floor before the start, clear of the map board (4.6, 93.5) and the two benches (2.4, 97.2; -5.9, 96.8): a porter to the stair, a woman home from the stalls, a child

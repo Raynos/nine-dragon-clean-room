@@ -6,6 +6,7 @@ import { hash2 } from '../core/rng';
 import type { Pose } from '../crowd/poses';
 import type { Thing } from '../crowd/things';
 import type { Live } from '../crowd/view';
+import type { Post } from '../town/crowd';
 import type { Job } from '../town/jobs';
 import type { StreetVoiceId } from '../town/lines';
 import type { Dye } from '../town/clothes';
@@ -37,7 +38,7 @@ export interface People {
 /** what the hands are at in the pose and what has to be in them */
 export interface Hands { pose: Pose | null; holds: readonly Thing[] }
 const JOBS: ReadonlySet<string> = new Set<Job>(['sit', 'carry', 'cook', 'sell', 'watch', 'drum', 'parcel', 'lean', 'kite', 'cheer', 'point', 'duck', 'wave', 'ride', 'astride']);
-const NEEDS: Partial<Record<Pose, readonly Thing[]>> = { umbrella: ['umbrella'], bowl: ['bowl', 'sticks'], eat: ['bowl', 'sticks'], crate: ['crate'], sack: ['sack'], pole: ['pole'], phone: ['phone'], bag: ['bag'], fan: ['fan'], cage: ['cage'], pot: ['pan', 'ladle'], wash: ['tub'], strap: ['pack'] };
+const NEEDS: Partial<Record<Pose, readonly Thing[]>> = { umbrella: ['umbrella'], bowl: ['bowl', 'sticks'], eat: ['bowl', 'sticks'], crate: ['crate'], sack: ['sack'], pole: ['pole'], phone: ['phone'], bag: ['bag'], fan: ['fan'], cage: ['cage'], pot: ['pan', 'ladle'], wash: ['tub'], strap: ['pack'], rakes: ['rod'] };
 const NONE: Hands = { pose: null, holds: [] }, /** (a lamp hangs from the hand as a bag does) */ LAMP: Hands = { pose: 'bag', holds: [] }, UNDER: Hands = { pose: 'umbrella', holds: ['umbrella'] };
 const handsOf = (d: Does | undefined): Hands => { if (!d || JOBS.has(d)) return NONE; const pose = d as Pose; return { pose, holds: NEEDS[pose] ?? [] }; }, jobOf = (d: Does | undefined): Job | undefined => (d && JOBS.has(d) ? (d as Job) : undefined);
 const STOOL = 0.42, VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', 'bun', 'skewer'];
@@ -78,6 +79,19 @@ function walk(pts: readonly Vec[]): Walk { const out = new Float32Array(pts.leng
 /** People a district moves by itself, because the crowd can't: couples who dance. They are drawn with the city's crowd, out of the same bodies and by the same rules
  *  (few bodies near him, figures further off). `on`: the district whose look has to stand first; `box`: where they are, all of them: as long as he is further from
  *  it than `wakes` (m; 20 without it) nobody asks `now`, so they cost nothing. `now`: once a tick, who is there; the same objects each time, moved */
+/** What everybody in the street sees: who runs through it, for whom they make way; and `turns`, set while people are there: all near turn their heads to that place, and follow it if it moves */
+export const street: { runs: { pos: Vec; vel: Vec } | null; turns: ((at: Vec, secs: number) => void) | null; /** who has a place of their own for a while, by their id (town/crowd.ts, Post) */ readonly posts: Map<string, Called>; /** who is about, and who of them could be called away; set while people are there */ folk: (() => Folk[]) | null; /** what goes on here now, of all that happens in a street by itself: only one at a time, whoever's it is */ event: string | null } = { runs: null, turns: null, posts: new Map(), folk: null, event: null };
+export interface Called extends Post { pose?: Pose | null }
+/** what they do at their post, with that in their hands */
+export const poseAt = (p: Called, hands: Hands | null): Pose | null => (!hands?.holds.length ? p.pose ?? null : hands.pose === 'umbrella' && (p.pose === 'scolds' || p.pose === 'flings') ? 'scolds under' : hands.pose);
+/** `free`: a hand to talk with, and no child */ export interface Folk { id: string; pos: Vec; free: boolean; /** they stay where they are: they sit, sell or work */ stays?: true }
+/** whoever stands comes away from these, and whoever walks from anything but these: two of them go hand in hand or talk, a bicycle is no onlooker */
+const LEAVES: ReadonlySet<string> = new Set<Pose>(['umbrella', 'talk', 'listen', 'fold', 'pockets', 'hip', 'behind', 'fan', 'up', 'phone', 'bag', 'cage', 'crate', 'sack', 'strap', 'pole', 'shades', 'proud', 'cup']), TIED: ReadonlySet<string> = new Set<Pose>(['leads', 'led', 'tells', 'hears', 'child runs', 'push']);
+/** could they be called away from what they do now? */
+export function folkOf(a: Live, walks: boolean, h: Pick<Own, 'way' | 'lamp'>, at: Hands | undefined): Folk | null {
+  const hands = walks ? h.way : at ?? h.way, { who } = a; if (a.greets || a.doing === 'sit' || (a.job && a.job !== 'wave' && a.job !== 'point') || who.role === 'vendor' || who.role === 'runner' || who.carries || (hands.pose && (walks ? TIED.has(hands.pose) : !LEAVES.has(hands.pose)))) return null;
+  return { id: who.id, pos: a.pos, free: hands.holds.every((x) => x === 'umbrella') && !h.lamp && who.kind !== 'child' && who.voice !== 'granny' };
+}
 export interface Guests { on: string; box: Box; wakes?: number; now(dt: number): readonly Live[] }
 const guests = new WeakMap<object, Set<Guests>>();
 export const guestsIn = (scene: object): Iterable<Guests> => guests.get(scene) ?? [];

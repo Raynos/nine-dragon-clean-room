@@ -40,23 +40,29 @@ export class Power {
   constructor(private readonly renderer: THREE.WebGPURenderer | null, readonly districts: readonly District[]) {
     const all = districts.flatMap((d) => d.streets); this.now = new Float32Array(Math.max(256, ...all.map((s) => s.circuit + 1))).fill(1);
     this.now.fill(0, 240); // (hand lamps: hands.ts)
-    this.data = new Uint8Array(SIDE ** 3).fill(255); const at = (v: number): number => Math.min(SIDE - 1, Math.max(0, Math.floor((v + HALF) / CELL)));
-    for (const s of all) { const list: number[] = []; for (let k = at(s.lo[2]); k <= at(s.hi[2]); k++) for (let j = at(s.lo[1]); j <= at(s.hi[1]); j++) for (let i = at(s.lo[0]); i <= at(s.hi[0]); i++) list.push((k * SIDE + j) * SIDE + i); this.cells.set(s.circuit, Uint32Array.from(list)); }
+    this.data = new Uint8Array(SIDE ** 3).fill(255);
+    for (const s of all) this.lays(s);
     const t = this.picture = new THREE.Data3DTexture(this.data as Uint8Array<ArrayBuffer>, SIDE, SIDE, SIDE); t.format = THREE.RedFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.name = 'Light • power'; t.needsUpdate = true;
     renderer?.initTexture(t);
   }
+  private lays(s: Street): void { const at = (v: number): number => Math.min(SIDE - 1, Math.max(0, Math.floor((v + HALF) / CELL))); const list: number[] = []; for (let k = at(s.lo[2]); k <= at(s.hi[2]); k++) for (let j = at(s.lo[1]); j <= at(s.hi[1]); j++) for (let i = at(s.lo[0]); i <= at(s.hi[0]); i++) list.push((k * SIDE + j) * SIDE + i); this.cells.set(s.circuit, Uint32Array.from(list)); }
+  private readonly come: District[] = [];
+  /** a district whose look has come into the city, with full power; and gone again */
+  joins(d: District): void { this.leaves(d.id); this.come.push(d); for (const s of d.streets) { this.now[s.circuit] = 1; this.lays(s); } }
+  leaves(id: string): void { const i = this.come.findIndex((d) => d.id === id); if (i < 0) return; for (const { circuit } of this.come.splice(i, 1)[0]!.streets) { for (let j = this.jobs.length - 1; j >= 0; j--) if (this.jobs[j].circuit === circuit) this.jobs.splice(j, 1); if (this.now[circuit] < 1) { this.now[circuit] = 1; this.write(circuit, 1); this.changed = true; } this.cells.delete(circuit); } }
+  private named(id: string): District | undefined { return this.districts.find((q) => q.id === id) ?? this.come.find((q) => q.id === id); }
   /** Throw a district's switch. Its streets go in a steady order, each district its own. */
   turn(id: string, on: boolean, seconds = FALL): void {
-    const d = this.districts.find((q) => q.id === id); if (!d) throw new Error(`no district ${id}`);
+    const d = this.named(id); if (!d) throw new Error(`no district ${id}`);
     const n = d.streets.length, last = Math.max(0, seconds - GO);
     d.streets.forEach((s, i) => { for (let j = this.jobs.length - 1; j >= 0; j--) if (this.jobs[j].circuit === s.circuit) this.jobs.splice(j, 1); this.jobs.push({ circuit: s.circuit, at: this.time + (n > 1 ? (i / (n - 1)) * last : 0), to: on ? 1 : 0 }); });
   }
   /** the mean of a district, 0 to 1 */
-  of(id: string): number { const d = this.districts.find((q) => q.id === id)!; return d.streets.reduce((n, s) => n + this.now[s.circuit], 0) / d.streets.length; }
+  of(id: string): number { const d = this.named(id)!; return d.streets.reduce((n, s) => n + this.now[s.circuit], 0) / d.streets.length; }
   /** how much power there is at a place, 0 to 1 */
   here(p: { x: number; y: number; z: number }): number { const at = (v: number): number => Math.min(SIDE - 1, Math.max(0, Math.floor((v + HALF) / CELL))); return this.data[(at(p.z) * SIDE + at(p.y)) * SIDE + at(p.x)] / 255; }
   /** is any street without its full power? */
-  get dark(): boolean { return this.jobs.length > 0 || this.districts.some((d) => d.streets.some((s) => this.now[s.circuit] < 1)); }
+  get dark(): boolean { return this.jobs.length > 0 || [...this.districts, ...this.come].some((d) => d.streets.some((s) => this.now[s.circuit] < 1)); }
   get busy(): boolean { return this.jobs.length > 0; }
   tick(dt: number): void {
     this.time += dt;

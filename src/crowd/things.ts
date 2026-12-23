@@ -7,7 +7,7 @@ import { fruit, greens } from './produce';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
-export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet', 'sack'] as const;
+export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet', 'sack', 'rod'] as const;
 export type Thing = (typeof THINGS)[number];
 export const onHead = (t: Thing): boolean => t === 'cut hat' || t === 'helmet';
 
@@ -102,6 +102,8 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   helmet: () => [{ g: new THREE.SphereGeometry(0.128, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.56).scale(0.95, 1.02, 1.1).translate(0, -0.125, 0), c: hex(0x17191d), rough: 0.35 }, { g: new THREE.TorusGeometry(0.128, 0.007, 5, 18, Math.PI).rotateY(Math.PI / 2).scale(1, 1.03, 1.11).translate(0, -0.123, 0), c: hex(0x565d66), rough: 0.6 }],
   /** rice, of jute, with a printed band; its middle at 0 and its long side ahead */
   sack: () => [{ g: sack(0.145, 0.105, 0.31), c: hex(0xa08a62), rough: 0.95 }, { g: sack(0.148, 0.107, 0.055), c: hex(0x8c3b2a), rough: 0.95 }, { g: sack(0.05, 0.035, 0.05).translate(0.02, 0.01, 0.33), c: hex(0x8d7850), rough: 0.95 }],
+  // a founder's iron, 2.2 m of it, held through both palms: the hind hand is at 0, a flat blade across its end
+  rod: () => [{ g: rod(0.0125, 0, 0, -0.42, 0, 0, 1.76, 6), c: IRON, rough: 0.55 }, { g: new THREE.BoxGeometry(0.13, 0.05, 0.014).translate(0, -0.012, 1.765), c: IRON, rough: 0.7 }, { g: new THREE.TorusGeometry(0.03, 0.009, 4, 10).rotateY(Math.PI / 2).translate(0, 0, -0.448), c: IRON, rough: 0.55 }],
   pack: () => [{ g: sack(0.145, 0.19, 0.085).translate(0, -0.05, -0.05), c: [1, 1, 1], own: 1 }, { g: sack(0.1, 0.075, 0.035).translate(0, -0.12, -0.13), c: HIDE }, { g: sack(0.13, 0.05, 0.07).translate(0, 0.11, -0.06), c: HIDE }],
 };
 
@@ -165,7 +167,7 @@ export class Things {
   }
   end(): void { this.kinds.forEach(({ geo, buf, n }, i) => { geo.instanceCount = n; this.meshes[i].visible = n > 0; if (n) { buf.clearUpdateRanges(); buf.addUpdateRange(0, n * STRIDE); buf.needsUpdate = true; } }); }
 }
-const _turn = new THREE.Quaternion(), _e = new THREE.Euler();
+const _turn = new THREE.Quaternion(), _far = new THREE.Vector3(), _e = new THREE.Euler();
 
 /** where it is on them, in their own space: x is their left, y up, z ahead */
 function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THREE.Quaternion): void {
@@ -191,6 +193,7 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
     case 'phone': p.copy(w('handR', -0.06, 1.16, 0.3)); p.y += 0.07; p.z += 0.03; q.setFromEuler(_e.set(0.45, 0, 0)); return;
     case 'sword': p.copy(w('hips', 0, 0.98, 0)); p.x += 0.19 * k; p.y += 0.03; p.z += 0.02; q.setFromEuler(_e.set(-0.98, 0.1, 0)); return;
     case 'crate': p.copy(w('handL', 0.2, 0.93, 0.3)); if (d) p.add(d.wp[d.rig.id.handR]).multiplyScalar(0.5); else p.x = 0; p.y += 0.01; p.z += 0.07; return;
+    case 'rod': { const to = _far.copy(w('handL', 0.03, 0.86, 0.52)); if (d) to.addScaledVector(along('L'), 0.07); p.copy(w('handR', -0.17, 1.05, 0.1)); if (d) p.addScaledVector(along('R'), 0.07); q.setFromUnitVectors(Z, to.sub(p).normalize()); return; }
     case 'tub': case 'stand': p.set(0, 0, 0); return;
     // (as high over the head's joint as the street's own hats: hero/garments.ts, hat)
     case 'cut hat': case 'helmet': {

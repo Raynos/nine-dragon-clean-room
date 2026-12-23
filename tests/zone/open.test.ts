@@ -1,5 +1,5 @@
 import { Scene } from 'three/webgpu';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Playing } from '../../pages/one/types';
 import { Mmo } from '../../src/mmo/state';
 import { GROUND } from '../../src/one/m3/ground';
@@ -11,8 +11,11 @@ import missions from '../../src/zone/open/missions';
 import { ROOM, Trouble, TROUBLE } from '../../src/zone/open/trouble';
 import { trouble as lane } from '../../src/districts/dragon-gate/trouble';
 import { BRIDGE } from '../../src/zone/city/bridge';
+import { street } from '../../src/zone/people';
 import { City, Visit } from '../../src/zone/visit';
 import { ring } from '../combat/ring';
+
+afterEach(() => { street.event = null; });
 
 async function zone(parts?: readonly Part[], { level = 1, ...more }: Partial<Base> & { level?: number } = {}) {
   const visit = new Visit(new City(null), null); Object.assign(visit.earner.person, { level, told: level }); const haul = new Haul(visit, visit.quests.book.get('m1')!), mmo = new Mmo(), r = await ring({ level: 1 }), went: string[] = []; let held = false; haul.free = true; haul.joins(r.fight);
