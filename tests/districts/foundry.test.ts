@@ -1,11 +1,11 @@
 import { expect, test } from 'vitest';
-import { BURNS, POUR, burns, heat } from '../../src/districts/foundry/beat';
+import { BURNS, POUR, burns, heat, passes, since, tap } from '../../src/districts/foundry/beat';
 import { touch } from '../../src/districts/foundry/burn';
 import { people } from '../../src/districts/foundry/people';
 import { shapes, solidsOf } from '../../src/districts/foundry/shapes';
 import { card } from '../../src/districts/foundry/card';
 import { zone } from '../../src/districts/foundry/zone';
-import { CHANNEL, GLOWS, GRILLE, outOf, spot } from '../../src/districts/foundry/where';
+import { CHANNEL, DEEP, GLOWS, GRILLE, SHOPS, outOf, spot } from '../../src/districts/foundry/where';
 
 test('the melt comes down the channel, stays while it runs and has cooled before the next pour', () => {
   const far = CHANNEL.to - CHANNEL.from, there = far / POUR.speed;
@@ -25,7 +25,17 @@ test('the melt\'s lamps are the first of the street, and all of it is light enou
   const s = shapes({ phone: false }); GLOWS.forEach((g, i) => { expect(s.lamps[i]!.at[0]).toBeCloseTo(spot(g.s, g.q)[0], 5); });
   const n = Object.values(s.look.shapes).reduce((a, q) => a + q.triangles, 0) + s.look.wet!.triangles; expect(n).toBeGreaterThan(20_000); expect(n).toBeLessThan(400_000); expect(s.lamps.length).toBeLessThan(40);
 });
+test('the tap opened by hand begins a new pour, closed it ends this one, and by itself it opens again', () => {
+  const go = (s: number): void => { for (let i = 0; i < s * 10; i++) passes(.1); }; tap(false); go(90); expect(heat(5)).toBeLessThan(BURNS); tap(true); expect(since()).toBe(0); go(4); expect(heat(5)).toBe(1); expect(heat(19)).toBeLessThan(BURNS);
+  tap(false); go(20); expect(heat(0)).toBeLessThan(.6); go(POUR.every); expect(heat(0, .7)).toBe(1); expect(since()).toBeLessThan(POUR.every);
+});
 test('whoever steps into the melt goes back to the side he came from, and over it he is safe', () => {
   const [x, y, z] = spot(32, CHANNEL.q), o = outOf(x, z); expect(o.s).toBeCloseTo(32, 1); expect(o.q).toBeCloseTo(CHANNEL.q, 1);
   const way = touch({ x, y: y + .05, z }, 1)!; expect(outOf(x + way.x, z + way.z).q).toBeGreaterThan(CHANNEL.q + .9); expect(touch({ x, y: y + .4, z }, 1)).toBeNull(); expect(touch({ x: x + 2, y, z }, 1)).toBeNull();
+});
+test('from the bend nobody gets behind the workshops, past the gate or over the river: only down the street', () => {
+  const walls = [...solidsOf().filter((b) => b.hy > .5), ...SHOPS.map((o) => ({ x: o.x, z: o.z, hx: o.wide / 2, hz: DEEP / 2, yaw: o.turn * Math.PI / 180 }))], C = .3, R = .25, seen = new Set<string>(), [x0, , z0] = spot(62, 1), queue: [number, number][] = [[0, 0]], out: string[] = [];
+  const shut = (x: number, z: number): boolean => walls.some((b) => { const c = Math.cos(b.yaw), s = Math.sin(b.yaw), dx = x - b.x, dz = z - b.z; return Math.abs(dx * c - dz * s) < b.hx + R && Math.abs(dx * s + dz * c) < b.hz + R; });
+  for (let p = queue.pop(); p; p = queue.pop()) { const [i, k] = p, key = `${i} ${k}`; if (seen.has(key)) continue; seen.add(key); const x = x0 + i * C, z = z0 + k * C; if (shut(x, z)) continue; const o = outOf(x, z); if (o.s > 87) continue; if (Math.abs(o.q) > 15 || z < 74) { out.push(`${x.toFixed(1)} ${z.toFixed(1)}`); if (out.length > 3) break; continue; } queue.push([i + 1, k], [i - 1, k], [i, k + 1], [i, k - 1]); }
+  expect(out).toEqual([]); const [gx, , gz] = [card.spots.gate!.at.x, 0, card.spots.gate!.at.z]; expect([...seen].some((q) => { const [i, k] = q.split(' ').map(Number); return Math.hypot(x0 + i! * C - gx, z0 + k! * C - gz) < .5; })).toBe(true);
 });

@@ -7,8 +7,8 @@ import type { Shapes } from '../../zone/city/shapes';
 import { USUAL, colour } from './beat';
 import { rail } from '../../look/parts/parts';
 import { hall, hallShade, hallSolids, inHall } from './hall';
-import { BED, CHANNEL, COOLING, DEEP, FLOOR, FURNACE, GLOWS, GRILLE, HAMMER, OPEN, PIECE, PLATE, PLATES, SHOPS, south, spot } from './where';
-import { BRICK, EMBER, IRON, RUST, SAND, SOOT, TIN, WHITE, works } from './works';
+import { BED, CHANNEL, COOLING, DEEP, FLOOR, FURNACE, GLOWS, GRILLE, HAMMER, OPEN, PIECE, PLATE, PLATES, SHOPS, TAP, south, spot } from './where';
+import { BRICK, EMBER, IRON, RUST, SAND, SOOT, TIN, WHITE, WOOD, works } from './works';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
 /** a box on the paving: its middle, how far along the street and across it */
@@ -48,6 +48,8 @@ function furnace(s: Shape): void {
     s.box([-r - .75, 3.7, -r - .6], [r * .4, 3.78, -r * .35], RUST); for (const x of [-r - .7, r * .35]) s.tube([[x, 0, -r - .55], [x, 4.75, -r - .55]], .035, IRON, 6); s.tube([[-r - .7, 4.75, -r - .55], [r * .35, 4.75, -r - .55]], .03, IRON, 6); for (let i = 0; i < 12; i++) s.tube([[-r - .7, .3 + i * .3, -r - .5], [-r - .25, .3 + i * .3, -r - .5]], .014, RUST, 5);
   });
 }
+/** the lever at the tap: a post, an arm and a rod into the furnace */
+function tapLever(s: Shape): void { s.at(spot(TAP.s, TAP.q), south(TAP.s) - 90, () => { s.box([-.16, 0, -.16], [.16, .08, .16], IRON, { bevel: .015, skip: 'y' }); s.box([-.05, .08, -.05], [.05, .95, .05], IRON, { bevel: .01 }); s.tube([[0, .9, .07], [.12, 1.42, .1]], .026, RUST, 8, true); s.tube([[.12, 1.38, .1], [.15, 1.54, .11]], .036, WOOD, 8, true); s.tube([[0, .82, 0], [0, .82, 1.1]], .02, RUST, 6); }); }
 /** where the channel ends: a bed of sand with moulds in rows, which fill one after the other (their melt is in melt.ts) */
 function bed(s: Shape): void { const { from, to, q0, q1 } = BED; ribbon(s, from, to, q0, q1, .24, SAND); side(s, from, to, q1, 0, .34, true, BRICK); side(s, from, to, q0, 0, .34, false, BRICK); for (const u of [from, to]) s.at(spot(u, (q0 + q1) / 2), south(u), () => s.box([-(q1 - q0) / 2 - .15, 0, -.12], [(q1 - q0) / 2 + .15, .34, .12], BRICK, { bevel: .02, skip: 'y' })); }
 /** the locked grille over the river: a frame, bars, a padlock, and nothing under it to see */
@@ -75,10 +77,10 @@ function cooling(s: Shape): void {
   }));
 }
 /** the railing over the river, at the bend */
-const EDGE = steps(OPEN.from + .3, OPEN.to - .3, 3.6);
+const EDGE = steps(OPEN.from - 3.6, OPEN.to + 1.2, 3.6);
 
 /** a wall of tin between two workshops that stand next to each other: nobody gets behind them, and nobody sees through */
-const GAPS = SHOPS.flatMap((o, i) => { const n = SHOPS[i + 1]; if (!n || Math.hypot(n.x - o.x, n.z - o.z) > 9.4) return []; const front = (q: typeof o): [number, number] => { const a = q.turn * Math.PI / 180; return [q.x + Math.sin(a) * (DEEP / 2 - .5), q.z + Math.cos(a) * (DEEP / 2 - .5)]; }, [ax, az] = front(o), [bx, bz] = front(n); return [{ x: (ax + bx) / 2, z: (az + bz) / 2, turn: (o.turn + n.turn) / 2, half: 1.3, high: Math.min(o.high, n.high) - .3 }]; });
+const GAPS = SHOPS.flatMap((o, i) => SHOPS.slice(i + 1).filter((n) => Math.hypot(n.x - o.x, n.z - o.z) < 9.7).map((n) => { const front = (q: typeof o): [number, number] => { const a = q.turn * Math.PI / 180; return [q.x + Math.sin(a) * (DEEP / 2 - .5), q.z + Math.cos(a) * (DEEP / 2 - .5)]; }, [ax, az] = front(o), [bx, bz] = front(n); return { x: (ax + bx) / 2, z: (az + bz) / 2, turn: (o.turn + n.turn) / 2, half: 1.3, high: Math.min(o.high, n.high) - .3 }; }));
 function gaps(s: Shape): void { for (const g of GAPS) s.at([g.x, FLOOR, g.z], g.turn, () => { s.box([-g.half, 0, -.1], [g.half, g.high, 0], TIN, { skip: 'yxX' }); for (const y of [.9, 2.4]) s.box([-g.half, y, 0], [g.half, y + .09, .06], IRON, { skip: 'z' }); }); }
 
 /** what of ours one bumps into or stands on: the shops are the city's own */
@@ -88,9 +90,10 @@ export function solidsOf(): Flat[] {
   for (let i = 1; i < at.length; i++) { const m = (at[i - 1]! + at[i]!) / 2, l = (at[i]! - at[i - 1]!) / 2 + .03; for (const k of [-1, 1]) out.push(flat(m, q + k * (half + kerb / 2), l, kerb / 2, 0, high)); }
   for (const u of PLATES) out.push(flat(u, q, PLATE.half, PLATE.over - .5, PLATE.high - .06, PLATE.high), flat(u, q - PLATE.over + .25, PLATE.half, .25, 0, .2), flat(u, q + PLATE.over - .25, PLATE.half, .25, 0, .2));
   out.push(flat(FURNACE.s, FURNACE.q, FURNACE.r, FURNACE.r, 0, FURNACE.high), flat((BED.from + BED.to) / 2, (BED.q0 + BED.q1) / 2, (BED.to - BED.from) / 2 + .1, (BED.q1 - BED.q0) / 2 + .1, 0, .26));
+  out.push(flat(TAP.s, TAP.q, .1, .1, 0, 1));
   out.push(...hallSolids(), ...GAPS.map((g) => ({ x: g.x, y: FLOOR + g.high / 2, z: g.z, hx: g.half, hy: g.high / 2, hz: .1, yaw: g.turn * Math.PI / 180 })));
   for (const [u, k, turn] of COOLING) { const b = flat(u, k, 1.25, 1.05, 0, .27); out.push({ ...b, yaw: b.yaw + turn * Math.PI / 180 }); }
-  for (let i = 1; i < EDGE.length; i++) out.push(flat((EDGE[i - 1]! + EDGE[i]!) / 2, OPEN.q, (EDGE[i]! - EDGE[i - 1]!) / 2 + .1, .06, 0, 1.14));
+  for (let i = 1; i < EDGE.length; i++) { const [ax, , az] = spot(EDGE[i - 1]!, OPEN.q), [bx, , bz] = spot(EDGE[i]!, OPEN.q); out.push({ x: (ax + bx) / 2, y: FLOOR + .57, z: (az + bz) / 2, hx: .06, hy: .57, hz: Math.hypot(bx - ax, bz - az) / 2 + .1, yaw: Math.atan2(bx - ax, bz - az) }); }
   for (const [u, k, , what] of ABOUT) out.push(flat(u, k, SIZE[what][0], SIZE[what][1], 0, SIZE[what][2]));
   return out;
 }
@@ -98,7 +101,7 @@ export function solidsOf(): Flat[] {
 const bodies = (): Flat[] => SHOPS.map((o) => { const a = o.turn * Math.PI / 180, back = o.kind === 'shut' ? 0 : 1.4; return { x: o.x - Math.sin(a) * back, y: FLOOR + o.high / 2, z: o.z - Math.cos(a) * back, hx: o.wide / 2, hy: o.high / 2, hz: DEEP / 2 - back, yaw: a }; });
 export const shapes: Shapes = () => {
   const b = new Block({ ground: FLOOR }), s = b.walls, wet = new Shape(); for (const g of GLOWS) s.lamp({ at: spot(g.s, g.q, 1.5), colour: colour(.6), power: g.power * USUAL, reach: 13, kind: 'lamp' });
-  floor(wet); channel(s); furnace(s); bed(s); grille(s); about(s); cooling(s); hall(s, wet); gaps(s); rail(s, EDGE.map((u) => spot(u, OPEN.q)), { paint: RUST });
+  floor(wet); channel(s); furnace(s); tapLever(s); bed(s); grille(s); about(s); cooling(s); hall(s, wet); gaps(s); rail(s, EDGE.map((u) => spot(u, OPEN.q)), { paint: RUST });
   SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => works(s, o, i + 3)); });
   const own = solidsOf(), shade = [...own.filter((q) => q.hx * q.hz > .4), ...bodies(), ...hallShade()], stops = ({ yaw, ...q }: Flat): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
   const lens = overWay([s], shade, [...[2.5, 8, 14, 20].map((z) => inHall(3.8, z)), ...[27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 86].map((u) => spot(u, 1))].map((at) => ({ at, free: 6 })));

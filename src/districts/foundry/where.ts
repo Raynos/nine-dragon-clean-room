@@ -47,6 +47,8 @@ export const OPEN = { from: 55.2, to: 77.4, q: 13.3 } as const;
 export const COOLING = [[60.5, -5, 6], [66.5, -5.4, -5], [77, -5.2, 8], [62.5, 9.6, 84], [73.5, 9.4, 96], [82.5, 5.4, 0]] as const;
 /** the furnace, south of the yard that belongs to the gate */
 export const FURNACE = { s: 28.6, q: -4.9, r: 1.55, high: 8.4 } as const;
+/** the lever at the furnace's tap: whoever holds it opens it himself */
+export const TAP = { s: 29.3, q: -2.75 } as const;
 /** The channel: from the furnace's spout to the casting bed at the bend. `half` is the melt, `kerb` what it lies between. It keeps to the west, and leaves the middle free */
 export const CHANNEL = { q: -2.6, from: 30.6, to: 50.4, half: .36, kerb: .24, high: .34, melt: .2 } as const;
 /** iron plates over it to walk on: their middle along the street, and how wide */

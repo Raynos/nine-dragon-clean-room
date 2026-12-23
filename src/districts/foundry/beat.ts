@@ -6,17 +6,21 @@ import { CHANNEL } from './where';
 export const POUR = { every: 180, runs: 46, speed: 2.2, cools: 26 } as const;
 /** he comes near while it runs, so that nobody meets the street for the first time in the dark */
 const FIRST = 8;
-let seconds = FIRST;
+let seconds = FIRST, runs: number = POUR.runs, rested: number = POUR.every - POUR.runs;
+/** how long this pour runs, and how long the channel had cooled before it: the melt's shader reads the same two */
+export const pour = (): { runs: number; rested: number } => ({ runs, rested });
+/** the tap: opened by hand, a new pour begins, if none runs; closed, this one ends */
+export function tap(open: boolean): void { if (open && seconds >= runs) { rested = seconds - runs; seconds = 0; runs = POUR.runs; } else if (!open && seconds < runs) runs = Math.max(1, seconds); }
 /** once a picture */
-export const passes = (dt: number): void => { seconds = (seconds + Math.min(dt, .1)) % POUR.every; };
+export const passes = (dt: number): void => { seconds += Math.min(dt, .1); if (seconds >= POUR.every) tap(true); };
 /** s since the tap was opened */
 export const since = (): number => seconds;
 /** 0 cold to 1 as it comes from the tap, `u` metres down the channel */
 export function heat(u: number, t = seconds): number {
-  const comes = u / POUR.speed, goes = POUR.runs + comes;
+  const comes = u / POUR.speed, goes = runs + comes;
   if (t >= comes) return t < goes ? Math.min(1, (t - comes) / .6) : Math.exp(-(t - goes) / POUR.cools);
   // (what is left of the pour before)
-  return Math.exp(-(t + POUR.every - goes) / POUR.cools);
+  return Math.exp(-Math.max(0, t + rested - comes) / POUR.cools);
 }
 /** it throws light by more than its heat: red iron gives little */
 export const light = (h: number): number => h ** 1.7;

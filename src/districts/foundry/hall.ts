@@ -16,7 +16,7 @@ export const LEAF = { x0: -3.2, x1: 10.8, high: 5, over: 10.6 } as const;
 /** the columns' middles (z): each in a gap between two workshops */
 export const COLUMNS = { west: [4.05, 12.2, 19.9], east: [3.9, 11.9, 20.2] } as const;
 /** the casting pit behind its rim, the steel roller, and the front of Lo's house with her small door */
-export const PIT = { x0: 7.7, x1: 11.1, z0: 7, z1: 12, rim: .5 } as const, DRUM = { x: -.9, z: 5.4, r: .7, half: 1.5 } as const, HOUSE = { x: 11.75, z0: 4.3, z1: 11.5, high: 5.2, door: 5.6 } as const;
+export const PIT = { x0: -3.78, x1: .18, z0: 6.72, z1: 12.28, rim: .4 } as const, DRUM = { x: 6.9, z: 5.6, r: .95, half: 1.5 } as const, HOUSE = { x: 11.75, z0: 4.3, z1: 11.5, high: 5.2, door: 5.6 } as const;
 /** the two feet of the old shutter: the city's own, solid */
 const FEET = [-9, 9] as const;
 /** strips of roof along the hall, and in each how many of its six sheets are gone: through them the noon sun falls on the floor before the gate */
@@ -47,7 +47,7 @@ export function hall(s: Shape, wet: Shape): void {
     // the pit in its rim, with a casting that is still red; the drum on its two blocks
     const { x0: a, x1: b, z0: c, z1: d, rim } = PIT; for (const [p, q, u, v] of [[a, b, c, c + .28], [a, b, d - .28, d], [a, a + .28, c + .28, d - .28], [b - .28, b, c + .28, d - .28]] as const) s.box([p, 0, u], [q, rim, v], BRICK, { bevel: .03, skip: 'y' }); s.box([a + .28, 0, c + .28], [b - .28, .2, d - .28], SAND, { skip: 'yxXzZ' });
     for (let i = 0; i < 4; i++) s.box([a + .75, .2, c + .8 + i * .95], [b - .75, .3, c + 1.15 + i * .95], { scan: 'plain', tint: [1, .13, .02], glow: .42 }, { bevel: .03, skip: 'y' }); s.lamp({ at: [(a + b) / 2, 1.3, (c + d) / 2], colour: [1, .28, .07], power: 85, reach: 14, kind: 'lamp' });
-    s.tube([[DRUM.x, DRUM.r, DRUM.z - DRUM.half], [DRUM.x, DRUM.r, DRUM.z + DRUM.half]], DRUM.r, STEEL, 28, true); for (const k of [-1, 1]) s.box([DRUM.x + k * .62 - .14, 0, DRUM.z - .9], [DRUM.x + k * .62 + .14, .3, DRUM.z + .9], WOOD, { bevel: .02, skip: 'y' });
+    s.tube([[DRUM.x - DRUM.half, DRUM.r, DRUM.z], [DRUM.x + DRUM.half, DRUM.r, DRUM.z]], DRUM.r, STEEL, 32, true); for (const x of [-1.42, -.5, .5, 1.42]) s.tube([[DRUM.x + x - .05, DRUM.r, DRUM.z], [DRUM.x + x + .05, DRUM.r, DRUM.z]], DRUM.r + .02, RUST, 32, true); for (const k of [-1, 1]) s.box([DRUM.x - 1.2, 0, DRUM.z + k * .72 - .13], [DRUM.x + 1.2, .26, DRUM.z + k * .72 + .13], WOOD, { bevel: .02, skip: 'y' });
     // Lo's house: soot black, no sign, one small door that is newer than all round it, and a thin light over the lintel
     s.at([HOUSE.x, 0, 0], -90, () => { const h = HOUSE, m = h.door; s.box([h.z0, 0, -.3], [h.z1, h.high, 0], SOOT, { skip: 'y' }); s.box([m - .62, 0, 0], [m + .62, 2.32, .06], WOOD, { bevel: .02, skip: 'yz' }); s.box([m - .48, .05, .06], [m + .48, 2.16, .1], { ...WOOD, tint: [.95, .7, .5], grime: .3 }, { bevel: .01, skip: 'z' }); s.tube([[m + .36, 1.02, .12], [m + .36, 1.2, .12]], .02, STEEL, 6, true); s.box([m - .9, 0, 0], [m + .9, .1, .7], cast, { bevel: .02, skip: 'yz' }); s.box([h.z0 - .1, h.high, -.4], [h.z1 + .1, h.high + .12, .5], TIN, { bevel: .02 }); s.box([m - .4, 2.42, .02], [m + .4, 2.47, .08], { scan: 'plain', tint: [1, .7, .4], glow: .6 }); s.lamp({ at: [m, 2.3, .6], colour: [1, .68, .38], power: 14, reach: 6, kind: 'lamp' }); });
   });
@@ -58,7 +58,7 @@ const span = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: nu
 export const hallSolids = (): Part[] => [
   span(-19.4, 0, -.6, 26.5, HALL.high, .5), span(-11, 0, .5, HALL.x0 + .05, 7.5, 3.62), span(HALL.x1 - .05, 0, .5, 17.6, 7.5, 3.62), ...FEET.map((x) => span(x - .6, 0, -1.7, x + .6, .8, 1.7)),
   ...COLUMNS.west.map((z) => span(HALL.west - .35, 0, z - .4, HALL.west + .45, HALL.high, z + .4)), ...COLUMNS.east.map((z) => span(HALL.east - .8, 0, z - .4, HALL.east, HALL.high, z + .4)),
-  span(10.35, 0, 14, 11.45, 1.3, 15.2), span(10.2, 0, 16.5, 11.2, 1.2, 18.7), span(-3.5, 0, 20.8, -2.3, .95, 22.4), span(PIT.x0, 0, PIT.z0, PIT.x1, PIT.rim, PIT.z1), span(DRUM.x - DRUM.r, 0, DRUM.z - DRUM.half, DRUM.x + DRUM.r, DRUM.r * 2, DRUM.z + DRUM.half), span(HOUSE.x, 0, HOUSE.z0, HOUSE.x + .3, HOUSE.high, HOUSE.z1),
+  span(10.35, 0, 14, 11.45, 1.3, 15.2), span(10.2, 0, 16.5, 11.2, 1.2, 18.7), span(-3.5, 0, 20.8, -2.3, .95, 22.4), span(PIT.x0, 0, PIT.z0, PIT.x1, PIT.rim, PIT.z1), span(DRUM.x - DRUM.half, 0, DRUM.z - DRUM.r * .8, DRUM.x + DRUM.half, DRUM.r * 2, DRUM.z + DRUM.r * .8), span(HOUSE.x, 0, HOUSE.z0, HOUSE.x + .3, HOUSE.high, HOUSE.z1),
 ];
 /** and for the light alone: the walls over the workshops, and the sheets of the roof that are left */
 export const hallShade = (): Part[] => {

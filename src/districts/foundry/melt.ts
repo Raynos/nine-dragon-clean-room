@@ -2,7 +2,7 @@
 // reckoning, done once more on the graphics chip; over it goes a skin that breaks up into plates as it cools. And sparks, where the iron falls from the spout.
 import * as THREE from 'three/webgpu';
 import * as TSL from 'three/tsl';
-import { POUR, since } from './beat';
+import { POUR, pour, since } from './beat';
 import { BED, CHANNEL, FLOOR, spot } from './where';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -20,9 +20,9 @@ function pools(): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('far', new THREE.Float32BufferAttribute(far, 1)); g.setIndex(index); g.computeVertexNormals(); return g;
 }
 export class Melt {
-  readonly group = new THREE.Group(); private readonly t = uniform(0); private readonly flows = uniform(0); private readonly sparks: THREE.InstancedMesh; private readonly gone: { dispose(): void }[] = [];
+  readonly group = new THREE.Group(); private readonly t = uniform(0); private readonly runs = uniform(POUR.runs); private readonly rested = uniform(POUR.every - POUR.runs); private readonly flows = uniform(0); private readonly sparks: THREE.InstancedMesh; private readonly gone: { dispose(): void }[] = [];
   constructor(count: number) {
-    const u = attribute('far', 'float'), t = this.t, comes = u.div(POUR.speed), goes = comes.add(POUR.runs), before = exp(t.add(POUR.every).sub(goes).div(-POUR.cools)), now = clamp(t.sub(comes).div(.6), 0, 1), after = exp(t.sub(goes).div(-POUR.cools));
+    const u = attribute('far', 'float'), t = this.t, comes = u.div(POUR.speed), goes = comes.add(this.runs), before = exp(max(t.add(this.rested).sub(comes), 0).div(-POUR.cools)), now = clamp(t.sub(comes).div(.6), 0, 1), after = exp(t.sub(goes).div(-POUR.cools));
     const heat = select(t.lessThan(comes), before, select(t.lessThan(goes), max(now, before), after)), p = positionWorld, run = this.flows;
     // plates of skin, which drift along with it while it runs; between them it is hotter
     const n = mx_noise_float(vec3(p.x.mul(3.2), run, p.z.mul(2.1).sub(run))).mul(.6).add(mx_noise_float(vec3(p.x.mul(9), run.mul(1.7), p.z.mul(6).sub(run.mul(1.6)))).mul(.4)), crack = smoothstep(.16, 0, n.abs()), skin = clamp(float(1.3).sub(heat), 0, 1);
@@ -33,7 +33,7 @@ export class Melt {
   }
   private readonly m = new THREE.Matrix4(); private readonly a = new THREE.Vector3(); private readonly b = new THREE.Vector3(); private readonly one = new THREE.Vector3(1, 1, 1); private readonly q = new THREE.Quaternion(); private readonly z = new THREE.Vector3(0, 0, 1); private clock = 0;
   draw(dt: number): void {
-    const t = since(); this.t.value = t; const runs = t < POUR.runs; if (runs) this.flows.value += dt * 1.4; this.clock += dt;
+    const t = since(); this.t.value = t; const now = pour(), runs = t < now.runs; this.runs.value = now.runs; this.rested.value = now.rested; if (runs) this.flows.value += dt * 1.4; this.clock += dt;
     // every spark flies its own short bow from under the spout, again and again while it runs
     const [x, , z] = spot(CHANNEL.from - .2, CHANNEL.q); this.sparks.visible = runs; if (!runs) return;
     for (let i = 0; i < this.sparks.count; i++) {

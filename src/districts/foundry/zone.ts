@@ -6,7 +6,7 @@ import { OWN } from '../../foes/kinds';
 import type { Finds } from '../../zone/finds';
 import type { Ground } from '../../zone/grounds';
 import { card } from './card';
-import { FLOOR, south, spot } from './where';
+import { FLOOR, TAP, south, spot } from './where';
 
 const CREW = 'foundry.cutters', MIDDLE = { s: 70, q: 2 } as const, ROUND = 7.6, { spots } = card, from = (f: Foe): boolean => f.den === CREW;
 const at = (s: number, q: number) => { const [x, y, z] = spot(s, q, .05); return { x, y, z }; }, middle = at(MIDDLE.s, MIDDLE.q);
@@ -21,7 +21,10 @@ export const finds: Finds = {
   ],
 };
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [10, 12], spots, finds, rares: [], keepers: ['smith'], smith: spots.smith!.at,
+  id: card.id, name: card.name, levels: [10, 12], spots, finds, rares: [], keepers: ['smith'],
+  // he may tap the furnace himself: then the street has light when he wants it
+  levers: [{ id: 'tap', at: at(TAP.s + .1, TAP.q + .6), on: 'Open the tap', off: 'Close the tap', show: 'foundry.tap' }],
+  smith: spots.smith!.at,
   camps: [{ id: CREW, name: 'Cutting crew', level: 12, respawn: 60, mark: middle, box: { min: { x: middle.x - ROUND, y: FLOOR - 1.5, z: middle.z - ROUND }, max: { x: middle.x + ROUND, y: FLOOR + 2.5, z: middle.z + ROUND } }, bands: [
     [man('torch', 70, .4), man('hookman', 71.4, 4.4), man('hookman', 67.6, 3.4)],
     [man('torch', 69, 4.6), man('winchman', 72.4, .6), man('torch', 67.8, -.6)],
