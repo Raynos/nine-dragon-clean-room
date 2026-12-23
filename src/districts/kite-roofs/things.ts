@@ -4,7 +4,8 @@ import type * as THREE from 'three/webgpu';
 import type { Solid } from '../../core/place';
 import type { HangingVillageName } from '../../look/catalogue/hanging-village';
 import type { RoofName } from '../../look/catalogue/roofs';
-import { houseOf } from './where';
+import type { PosterName } from '../../look/catalogue/posters';
+import { HALL, houseOf } from './where';
 
 export interface Thing { set: 'roofs' | 'village'; name: RoofName | HangingVillageName; at: readonly [x: number, y: number, z: number]; turn: number; /** half its width, height and depth, if one can't walk through it */ body?: readonly [number, number, number] }
 const BODY: Partial<Record<RoofName | HangingVillageName, readonly [number, number, number]>> = { tank: [.73, .94, .65], cistern: [.5, .7, .5], chimney: [.49, .72, .45], 'pigeon-loft': [.75, .79, .53], 'hen-coop': [.65, .44, .51] };
@@ -26,11 +27,17 @@ export const THINGS: readonly Thing[] = [
   ...on('e2', [['hen-coop', 197, -158, 0], ['chimney', 203.2, -158, 0], ['firewood', 199.4, -158.4, 0]]),
   ...on('e3', [['vent-cowl', 203.6, -142.5, 30], ['turbine', 198, -142.4, 0], ['bamboo-bundle', 200.8, -142.1, 2]]),
 ];
+/** on the engine house's bare foot: a painted crane to the south, and what is left of old posters on both sides of its door */
+export const PASTED: readonly { name: PosterName; at: readonly [number, number, number]; turn: number }[] = [
+  { name: 'painting-crane', at: [HALL.x, HALL.from + 2.6, HALL.z + HALL.hz + .015], turn: 0 },
+  { name: 'masks-column', at: [HALL.x - HALL.hx - .01, HALL.from + 1.1, HALL.z - 3.15], turn: -90 }, { name: 'masks-scraps', at: [HALL.x - HALL.hx - .01, HALL.from + 1.5, HALL.z + 3.1], turn: -90 },
+];
 /** as what one bumps into */
 export const bodies = (): Solid[] => THINGS.flatMap(({ at: [x, y, z], turn, body }) => { if (!body) return []; const [hx, hy, hz] = body, a = turn * Math.PI / 360; return [{ tone: 'wall', x, y: y + hy, z, hx, hy, hz, ...(turn && { rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }) }]; });
 /** as pictures. The sets are fetched only when he comes near */
 export async function stood(): Promise<THREE.Object3D[]> {
-  const [{ openRoofs }, { openHangingVillage }, { Green }] = await Promise.all([import('../../look/catalogue/roofs'), import('../../look/catalogue/hanging-village'), import('../../look/green/green')]), [roofs, village] = await Promise.all([openRoofs(), openHangingVillage()]), a = new Green(), b = new Green();
+  const [{ openRoofs }, { openHangingVillage }, { openPosters }, { Green }] = await Promise.all([import('../../look/catalogue/roofs'), import('../../look/catalogue/hanging-village'), import('../../look/catalogue/posters'), import('../../look/green/green')]), [roofs, village, posters] = await Promise.all([openRoofs(), openHangingVillage(), openPosters()]), a = new Green(), b = new Green(), c = new Green();
   for (const { set, name, at, turn } of THINGS) if (set === 'roofs') a.at([...at], turn, () => roofs.put(a, name as RoofName, { dirt: .5 })); else b.at([...at], turn, () => village.put(b, name as HangingVillageName, { dirt: .5 }));
-  return [roofs.mesh(a), village.mesh(b)];
+  for (const { name, at, turn } of PASTED) c.at([...at], turn, () => posters.put(c, name));
+  return [roofs.mesh(a), village.mesh(b), posters.mesh(c)];
 }

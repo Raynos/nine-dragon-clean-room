@@ -67,7 +67,7 @@ function hall(s: Shape): void {
       s.quad([a, b, -.24], [c, b, -.24], [c, d, -.24], [a, d, -.24], light); for (const k of [1, 2]) s.box([a + (c - a) * k / 3 - .03, b, -.2], [a + (c - a) * k / 3 + .03, d, -.14], DARK); for (let y = b + .8; y < d - .2; y += .8) s.box([a, y - .025, -.2], [c, y + .025, -.14], DARK);
       s.box([a - .16, b - .16, -.02], [c + .16, b, .14], cream, { bevel: .02 }); s.box([a - .16, d, -.02], [c + .16, d + .26, .1], cream, { bevel: .03 });
     }
-    for (const c of [-half + .22, -half * .31, half * .31, half - .22]) s.box([c - .22, front && Math.abs(c) < 1.8 ? 4.6 : 0, -.02], [c + .22, high, .2], brick, { bevel: .03 });
+    for (const c of [-half + .22, -half * .31, half * .31, half - .22]) s.box([c - .22, Math.abs(c) > half * .5 ? 0 : front ? 4.6 : 7.4, -.02], [c + .22, high, .2], brick, { bevel: .03 });
     for (const y of [4.5, 11.6, 18.6]) if (front || y > 11) { s.box([-half - .06, y - .16, -.02], [half + .06, y + .16, .27], iron, { bevel: .02 }); for (let c = -half + .5; c < half; c += .8) s.box([c - .05, y - .05, .27], [c + .05, y + .05, .31], iron, { bevel: .02 }); }
     if (!front) return;
     // the door: two iron leaves on a rail, one a hand's breadth open, and light in the gap
