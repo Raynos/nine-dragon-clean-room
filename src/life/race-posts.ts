@@ -13,7 +13,7 @@ import { lanternShape, paper } from './hoops';
 import type { Load } from './porter';
 
 /** a post: where it stands, which way its arm goes, and where he comes down */
-export interface Post { id: string; at: Vec; arm: readonly [x: number, z: number]; land: Vec; /** how far up its lantern hangs, where he has to come in over a rail (m; 3.3: his feet are 0.9 over the floor there) */ high?: number }
+export interface Post { id: string; at: Vec; arm: readonly [x: number, z: number]; land: Vec; /** how far up its lantern hangs, where he has to come in over a rail (m; 3.3: his feet are 0.9 over the floor as he lets go, and he sinks from there) */ high?: number }
 /** A race of a place. All of it is data: the course with its hoops and medals, and what is put up for it */
 export interface RaceAt {
   course: DashData;

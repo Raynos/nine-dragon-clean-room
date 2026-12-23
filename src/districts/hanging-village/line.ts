@@ -19,8 +19,8 @@ export const LINE_RACE: RaceAt = {
     medals: { gold: 26, silver: 34, bronze: 50 },
   },
   // (both beside the stair: along the rows a tin roof hangs over the planks, and no line goes up past it. Each hangs ahead of whoever runs north: one straight over him is not offered. He comes down clear of the counters, for he slides on.
-  //  The third row's hangs a metre higher than others: he comes in over the stair's rail there, and his feet would meet it)
-  stands: STANDS, posts: [post('second', 1, -173.85, -122.6, [-174.4, -119.2]), post('third', 2, -173.75, -124, [-174.9, -123.8], 4.3)], by: [null, null, 'line-second', 'line-third', null, null], ahead: 2, prize: 'roof-boots',
+  //  The third row's hangs a metre higher, and he comes down deep in the row, so that he is high enough where he crosses the rail. Not at the stair's foot: the roof of the mender's stall stops him there in the air)
+  stands: STANDS, posts: [post('second', 1, -173.85, -122.6, [-174.4, -119.2]), post('third', 2, -173.75, -120.8, [-175.8, -118.6], 4.3)], by: [null, null, 'line-second', 'line-third', null, null], ahead: 2, prize: 'roof-boots',
 };
 /** false: nobody has run it by the keys yet, and it is offered to nobody (tools/walks/hanging-village.mjs turns it on for itself) */
 export const TRIED: boolean = false;
