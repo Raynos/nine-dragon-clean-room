@@ -1,6 +1,6 @@
 // The bank at the foot of the wall stair, by keys: in from the Drowned Market's lane, across it and up to the stair's first landing and back; into the corner; and that its walls and shutters
 // hold a sprint and leaps. Then up the stair into Sparrow Town, as far as its lower street, and down again. Bank and stair are opened for this walk alone.
-export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['market-bank', 'sparrow-town-steps', 'sparrow-town', 'sparrow-town-below'];
+export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['market-bank', 'sparrow-town-steps'];
 const Y = 64.05;
 const go = async (w, what, way) => { for (const [i, [x, z, near = .6]] of way.entries()) { await w.e.walk(x, z, near, 10, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .6 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; is ${w.text(v)}`); } return w.check(what, true, w.text(await w.is())); };
 /** he sprints from `at` and leaps three times; where he is then, and how far he moved */

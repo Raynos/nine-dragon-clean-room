@@ -1,0 +1,1 @@
+Made from: the city's own homes, computed by tools/zone/station-road.mjs out of the city's file; what stands on the landings is placed by things.json (src/look/catalogue/landing.ts); no model and no picture from outside
