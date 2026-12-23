@@ -188,7 +188,7 @@ export class Foe {
     this.name = this.boss?.name ?? r?.name ?? this.kind.name;
     this.maxHp = this.hp = Math.round(foeHp(level) * (r?.hp ?? 1) * (this.boss?.hp ?? 1) * this.kind.hp);
     this.least = this.boss?.parts[1] ? Math.floor(this.maxHp * this.boss.parts[1].at) : this.boss?.decision ? 1 : 0;
-    this.dmg = r?.dmg ?? this.boss?.dmg ?? 1;
+    this.dmg = r?.dmg ?? this.boss?.dmg ?? o.own?.dmg ?? 1;
     this.pos = { ...at };
     this.home = { ...at };
     this.facing = o.facing ?? 0;

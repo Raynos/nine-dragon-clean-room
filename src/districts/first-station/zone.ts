@@ -23,7 +23,7 @@ const STORE = 'first-station.stores', { x0, x1, z0, z1 } = STORES, from = (f: Fo
 /** he comes up the aisle from the shops, at +z */
 const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(x, z), facing: 0 });
 /** he holds the key to both stores: as strong as two */
-const HEAD = { ...OWN.docker!, elite: true, name: 'Head hoarder', hp: OWN.docker!.hp * 2 };
+const HEAD = { ...OWN.docker!, elite: true, name: 'Head hoarder', hp: OWN.docker!.hp * 3, dmg: 1.25 };
 /** at the end of a table, before two shops in the west wall, and by the two who talk */
 const ASKED = [at(-69.5, -25.8), at(-77.9, -30), at(-77.9, -24.6), at(-59.4, -8.4)];
 export const zone: Ground = {

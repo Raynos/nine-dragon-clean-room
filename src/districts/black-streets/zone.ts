@@ -15,7 +15,7 @@ const at = (n: number, x: number, z: number) => { const [a, y, b] = city(n, x, z
 /** they look downstream: that is where he comes from, and any lamp */
 const man = (id: string, n: number, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(n, x, z), facing: (turnOf(n) + 90) * Math.PI / 180 });
 /** he says which wall is next: as strong as two and a half of his men */
-const HEAD = { ...OWN.hookman!, elite: true, name: 'Head stripper', hp: OWN.hookman!.hp * 2.5 };
+const HEAD = { ...OWN.hookman!, elite: true, name: 'Head stripper', hp: OWN.hookman!.hp * 4, dmg: 1.75 };
 const by = (id: string) => people.stands.find((p) => p.id === id)!.at;
 export const finds: Finds = {
   views: [{ id: 'deck', name: 'Over the black river', on: spots.view!, from: spots.view!.facing - 1, to: spots.view!.facing + 1, shows: 60, down: 0.15 }],

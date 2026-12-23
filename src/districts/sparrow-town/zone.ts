@@ -13,7 +13,7 @@ const at = (x: number, z: number, up = .05) => { const [X, Y, Z] = spot(x, z, up
 const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(MID + x, z), facing: NORTH * RAD });
 const low = at(MID - 7, 2.4), high = at(MID + 8.6, -2.4), from = (f: Foe): boolean => f.den === STRIP;
 /** he has the order for the steel in his pocket */
-const HEAD = { ...OWN.shield!, elite: true, name: 'Strip foreman', hp: OWN.shield!.hp * 2 };
+const HEAD = { ...OWN.shield!, elite: true, name: 'Strip foreman', hp: OWN.shield!.hp * 2.75, dmg: 1.15 };
 /** counting beads in the last bay, its open side to the street */
 export const BEADS: Gambling = { spot: { id: 'sparrow beads', at: at((BAYS[5]!.from + BAYS[5]!.to) / 2, -4.15, .015), turn: (180 + LEAN) * RAD, hangs: 2.6 }, game: 'beads', name: 'Counting beads', word: 'Sit down and bet on the beads', hat: 'reed-hat' };
 export const zone: Ground = {

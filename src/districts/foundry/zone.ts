@@ -14,7 +14,9 @@ const at = (s: number, q: number) => { const [x, y, z] = spot(s, q, .05); return
 /** he comes down the street from the north */
 const man = (id: string, s: number, q: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(s, q), facing: (south(s) + 180) * Math.PI / 180 });
 /** he says what is cut up: as strong as two of his men */
-const HEAD = { ...OWN.torch!, elite: true, name: 'Head cutter', hp: OWN.torch!.hp * 2 };
+const HEAD = { ...OWN.torch!, elite: true, name: 'Head cutter', hp: OWN.torch!.hp * 3.25, dmg: 1.4 };
+/** harder than the one of the missions, whose kind this is */
+const WINCH = { ...OWN.winchman!, hp: OWN.winchman!.hp * 1.5, dmg: 1.15 };
 const by = (id: string) => people.stands.find((p) => p.id === id)!.at;
 export const finds: Finds = {
   // (no view: rock and roofs stand round the whole street, and a telescope would look at a wall)
@@ -32,7 +34,7 @@ export const zone: Ground = {
   camps: [{ id: CREW, name: 'Cutting crew', level: 12, respawn: 60, mark: middle, box: { min: { x: middle.x - ROUND, y: FLOOR - 1.5, z: middle.z - ROUND }, max: { x: middle.x + ROUND, y: FLOOR + 2.5, z: middle.z + ROUND } }, bands: [
     [man('torch', 70, .4), man('hookman', 71.4, 4.4), man('hookman', 67.6, 3.4)],
     // (the winchman is worth two: with a second torch an ordinary man lost one fight in three)
-    [man('winchman', 72.4, .6), man('torch', 67.8, -.6)],
+    [{ ...man('torch', 72.4, .6), own: WINCH }, man('torch', 67.8, -.6)],
     [{ ...man('torch', 70, 1.2), own: HEAD }, man('docker', 71.8, 4.6), man('hookman', 67.4, 3.6)],
   ] }],
   jobs: each<Job>(card.id, 'contract', {
