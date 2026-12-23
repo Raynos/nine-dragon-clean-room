@@ -8,9 +8,12 @@ const UP = (s, q) => at(s, q, 103.05), LOW = (s, q, more = 0.05) => at(s, q, 87 
 const found = (w) => w.p.evaluate(() => (window.one.mmo.area?.found ?? []).map((f) => `${f.word} ${f.have} of ${f.of}`).join(', '));
 const heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
 const path = (w, to) => w.p.evaluate((b) => { const g = window.one.game, h = g.hero.pos, p = g.fight.nav.path({ ...h }, { x: b[0], y: b[1], z: b[2] }, 400_000); return p && p.map((q) => [q.x, q.y, q.z, !!q.drop]); }, to);
-/** he goes along the way-finder's corners; says where he sticks */
-const follows = async (w, what, to) => {
-  const way = await path(w, to); if (!w.check(`${what}: there is a way`, !!way, way ? `${way.length} corners, ${way.filter((q) => q[3]).length} of them down an edge` : 'none')) return false; const from = await w.is();
+/** The stairwell's corners from the first street down to the stair, as the way-finder gives them once all floors are in (the page holds only those of the cells round him) */
+const WELL = [[189, 103.12, 187.5], [189.5, 104, 183], [195.5, 103.47, 178.5], [196.5, 102.6, 178], [200, 100.67, 179.5], [198.5, 99.96, 181.5], [195.5, 97.86, 180.5], [194.5, 97.33, 178.5], [197, 95.75, 179], [200, 94, 179], [199, 93.65, 181], [194, 90.67, 181], [195, 90.5, 178.5], [200, 87.33, 179], [198.5, 86.64, 181.5], [196, 84.71, 182], [192.5, 84, 182], [189, 84.12, 184], [189.5, 87.12, 189.5]];
+const cells = (w) => w.p.evaluate(() => { const n = window.one.game.fight.nav; return ['6,1,6', '6,1,7', '7,1,6', '7,1,7'].filter((id) => n.tile?.(id)).join(' '); });
+/** he goes along these corners; says where he sticks, and whether the way-finder knew a way as well */
+const follows = async (w, what, to, corners) => {
+  const knew = await path(w, to), way = [...corners, to]; w.say(`   ${what}: the way-finder`, knew ? `knows ${knew.length} corners` : 'knows none', '; floors here:', await cells(w)); const from = await w.is();
   for (const [i, [x, y, z]] of way.entries()) { await w.e.walk(x, z, 0.6, 9, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 1.3 || Math.abs(v.y - y) > 1.6 || v.hp <= 0) return w.check(`${what}: corner ${i} of ${way.length}`, false, `meant ${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)}; is ${w.text(v)}`); }
   const v = await w.is(); return w.check(`${what}: he is there`, Math.abs(v.y - to[1]) < 1 && Math.hypot(v.x - to[0], v.z - to[2]) < 1.6, `${w.text(from)} to ${w.text(v)}`);
 };
@@ -28,7 +31,7 @@ export default [
     for (const [what, s, q] of [['bag by the bench', 2.7, -2.2], ['satchel behind the kegs', 23.6, -4.4], ['kitbag by the hammocks', 28.5, -5.45], ['valise by the beads', 32.3, -5.45], ['parcels at the door', 38.2, -2.25], ['chest behind the drum', 58, -2.15]]) await w.find(UP(s, q), w.WEST, what);
     await w.put(UP(11.1, 1.2), w.WEST, 1200); const v = await w.until((x) => /Look out/.test(x.use ?? ''), 5); w.check('there is a view over the supper beam', /Look out/.test(v.use ?? ''), w.text(v)); w.say('   after:', await found(w));
   }],
-  // from the coals to the bucket on foot, through the people, before it goes dark (16 s); and round the three who are asked
+  // from the coals to the bucket on foot, through the people, before it goes dark (8 s); and round the three who are asked
   ['hot', 90, async (w) => {
     await takes(w, `${D}.hot`); await w.put(UP(18.7, -1.6), w.EAST, 1500); const was = await w.is(); if (!(await use(w, 'Take the rivet'))) return; const from = await time(w);
     for (const [s, q] of [[20, -0.4], [28, -0.4], [34, -0.6], [35.6, -0.9]]) { const [x, , z] = UP(s, q); await w.e.walk(x, z, 0.7, 9, { flat: true }); }
@@ -39,9 +42,9 @@ export default [
     for (const [s, q] of [[12.4, 0.6], [25.2, 0.6], [35.6, -1.1]]) { await w.put(UP(s, q), w.WEST, 1200); if (!(await use(w, 'Ask about the cone'))) return; await w.wait(900); has = (await w.is()).coins > was.coins; if (has) break; }
     await paid(w, was);
   }],
-  ['down', 170, async (w) => { await w.put(UP(2, 0), w.NORTH, 1500); await follows(w, 'down to the stair', LOW(2.4, 0.2)); }],
-  ['steps', 150, async (w) => { await heals(w); await w.put(LOW(2.4, 0.2), w.SOUTH, 900); await follows(w, 'up the steps', LOW(43, 0.4)); await follows(w, 'and down again', LOW(2.4, 0.2)); }],
-  ['up', 170, async (w) => { await w.put(LOW(2.4, 0.2), w.NORTH, 900); await follows(w, 'back up to the first street', UP(2, 0)); }],
+  ['down', 170, async (w) => { await w.put(UP(2, 0), w.NORTH, 1500); await follows(w, 'down to the stair', LOW(2.4, 0.2), WELL); }],
+  ['steps', 150, async (w) => { await heals(w); await w.put(LOW(2.4, 0.2), w.SOUTH, 900); const mid = [10, 18, 26, 34].map((s) => LOW(s, 0.4)); await follows(w, 'up the steps', LOW(43, 0.4), mid); await follows(w, 'and down again', LOW(2.4, 0.2), [...mid].reverse()); }],
+  ['up', 170, async (w) => { await w.put(LOW(2.4, 0.2), w.NORTH, 900); await follows(w, 'back up to the first street', UP(2, 0), [...WELL].reverse()); }],
   ['guards', 170, async (w) => { await heals(w); await w.gang(`${B}.patrol`, LOW(26, 0.2), w.NORTH); }],
   ['carriers', 220, async (w) => { await heals(w); await w.gang(`${B}.night`, LOW(43.5, 0.2), w.SOUTH); }],
   ['beams', 120, async (w) => { await w.find(LOW(39, -1.2, 3.35), w.WEST, 'valise on the beams'); await w.find(LOW(2.9, -2), w.WEST, 'bundle behind the crates'); w.say('   after:', await found(w)); }],
