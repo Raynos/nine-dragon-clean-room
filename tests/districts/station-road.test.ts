@@ -42,6 +42,8 @@ test('whoever comes by train has 2 m of room, and so has the travel post at his 
     for (const q of people.stands) expect(Math.hypot(q.at.x - p.x, q.at.z - p.z), q.id).toBeGreaterThan(room);
     for (const q of stands()) expect(Math.hypot(q.at[0] - p.x, q.at[2] - p.z) - q.half, q.name).toBeGreaterThan(room - .5);
   }
+  // and nobody stands in the picture of his arrival: the lens is 3.5 m behind him
+  for (const q of people.stands) { const dx = q.at.x - at.x, dz = q.at.z - at.z, back = -(dx * Math.sin(facing) + dz * Math.cos(facing)), side = Math.abs(dx * Math.cos(facing) - dz * Math.sin(facing)); expect(back > 0 && back < 5 && side < 1.5, `${q.id} stands before the lens`).toBe(false); }
 });
 test("Tsang's marks lie where the ring and the hall are", () => {
   const near = (name: string, x: number, y: number, z: number): void => { const a = card.spots[name]!.at, b = inHall(x, y, z); expect(Math.hypot(a.x - b.x, a.y - b.y - .05, a.z - b.z), name).toBeLessThan(.02); };
