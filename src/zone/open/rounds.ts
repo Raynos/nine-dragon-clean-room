@@ -12,7 +12,7 @@ const NAMES = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze' } as const;
 /** m from the row: further off he has left it; s that the last one stays in the picture */
 const AWAY = 9, REST = 1.2;
 const secs = (t: number): string => t.toFixed(1);
-function runs(o: Zone, r: RoundAt, shows: () => void): { offer(): Offer | null; pin(): Mark; draw(dt: number): void; end(): void } {
+function runs(o: Zone, r: RoundAt, shows: () => void): { readonly on: boolean; offer(): Offer | null; pin(): Mark; draw(dt: number): void; end(): void } {
   const { game, visit, mmo, haul } = o, ID = `round ${r.id}`, saved = visit.file.hero.get(racesPart), look = new RivetsLook(r); game.scene.add(look.group); let now: Rivets | null = null, blows = 0, had = false;
   /** he carries somebody: his hands are full */ const laden = (): boolean => !!game.hero.people?.length;
   o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
@@ -45,6 +45,7 @@ function runs(o: Zone, r: RoundAt, shows: () => void): { offer(): Offer | null; 
   };
   return {
     offer: () => (now || laden() ? null : { id: ID, at: r.start, reach: 2, word: r.word, waits: 6, press: begins }),
+    get on(): boolean { return !!now; },
     pin: () => { const best = saved.best[r.id], medal = medalOf(r, best); return { id: ID, kind: 'activity', at: r.start, name: medal ? `${r.name}: ${NAMES[medal]}, ${secs(best!)} s` : r.name, done: medal === 'gold' }; },
     draw(dt) { look.draw(dt); if (laden() !== had) { had = !had; shows(); } }, end: () => { look.stop(); },
   };
@@ -52,7 +53,7 @@ function runs(o: Zone, r: RoundAt, shows: () => void): { offer(): Offer | null; 
 export default {
   id: 'rounds',
   begin(o) {
-    const { rounds } = o.ground; if (!rounds?.length) return; const all: ReturnType<typeof runs>[] = [], shows = (): void => { o.marks(all.map((x) => x.pin())); o.offers(all.flatMap((x) => x.offer() ?? [])); };
+    const { rounds } = o.ground; if (!rounds?.length) return; const all: ReturnType<typeof runs>[] = [], shows = (): void => { /* (not while he plays it: the mark would hang over what he has to watch) */ o.marks(all.flatMap((x) => (x.on ? [] : [x.pin()]))); o.offers(all.flatMap((x) => x.offer() ?? [])); };
     all.push(...rounds.map((r) => runs(o, r, shows))); shows(); return { draw(dt) { for (const x of all) x.draw(dt); }, end() { for (const x of all) x.end(); } };
   },
 } satisfies Part;

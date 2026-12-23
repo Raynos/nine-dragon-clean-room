@@ -19,7 +19,7 @@ class Beat {
   show(near: number, word: string): void { this.ring.style.transform = `scale(${(1 - 0.5 * near).toFixed(3)})`; this.ring.style.opacity = String(Math.min(1, near * 5).toFixed(2)); if (this.word.textContent !== word) this.word.textContent = word; }
   stop(): void { this.el.remove(); }
 }
-function beds(o: Zone, r: BreathAt, shows: () => void): { offer(): Offer | null; pin(): Mark; draw(): void; end(): void } {
+function beds(o: Zone, r: BreathAt, shows: () => void): { readonly on: boolean; offer(): Offer | null; pin(): Mark; draw(): void; end(): void } {
   const { game, visit, mmo, haul } = o, ID = `breaths ${r.id}`, saved = visit.file.hero.get(racesPart); let beat: Beat | null = null, now: Breaths | null = null, blows = 0, had = false;
   const laden = (): boolean => game.hero.people.length > 0, medalOf = (share: number | undefined): Medal | null => (share === undefined ? null : [...ALL].reverse().find((m) => share >= SHARES[m]) ?? null);
   o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
@@ -48,6 +48,7 @@ function beds(o: Zone, r: BreathAt, shows: () => void): { offer(): Offer | null;
   };
   return {
     offer: () => (now || laden() ? null : { id: ID, at: r.start, reach: 1.8, word: r.word, waits: 6, press: begins }),
+    get on(): boolean { return !!now; },
     pin: () => { const medal = medalOf(saved.best[r.id]); return { id: ID, kind: 'activity', at: r.start, name: medal ? `${r.name}: ${NAMES[medal]}` : r.name, done: medal === 'gold' }; },
     draw() { if (laden() !== had) { had = !had; shows(); } }, end() { beat?.stop(); beat = null; },
   };
@@ -55,7 +56,7 @@ function beds(o: Zone, r: BreathAt, shows: () => void): { offer(): Offer | null;
 export default {
   id: 'breaths',
   begin(o) {
-    const { breaths } = o.ground; if (!breaths?.length) return; const all: ReturnType<typeof beds>[] = [], shows = (): void => { o.marks(all.map((x) => x.pin())); o.offers(all.flatMap((x) => x.offer() ?? [])); };
+    const { breaths } = o.ground; if (!breaths?.length) return; const all: ReturnType<typeof beds>[] = [], shows = (): void => { /* (not while he plays it: the mark would hang over what he has to watch) */ o.marks(all.flatMap((x) => (x.on ? [] : [x.pin()]))); o.offers(all.flatMap((x) => x.offer() ?? [])); };
     all.push(...breaths.map((r) => beds(o, r, shows))); shows(); return { draw() { for (const x of all) x.draw(); }, end() { for (const x of all) x.end(); } };
   },
 } satisfies Part;
