@@ -4,13 +4,19 @@
 /** how hot it is, 0 to 1: it only glows on by itself between these two */
 export const RED = [0.45, 0.82] as const;
 /** a second in the flame, a second out of it; s of red that make one breath, and how many it needs */
+/** s without holding it there, and he puts it down again: longer than it takes to go cold (4.2 s), and longer still before he has tried at all, for he reads first */
+export const QUITS = 5, READS = 8;
 const GAINS = 0.5, LOSES = 0.24, BREATH = 1.1, NEEDS = 3;
 export class Ember {
-  heat = 0; breaths = 0; /** how often it flared up */ flared = 0; private red = 0;
+  heat = 0; breaths = 0; /** how often it flared up */ flared = 0; /** s since he last held it there */ idle = 0; private red = 0; private tried = false;
   get done(): boolean { return this.breaths >= NEEDS; }
+  /** he has let it be. The one way out that needs no stick and no key: on a phone there is no stick here */
+  get leaves(): boolean { return !this.done && this.idle >= (this.tried ? QUITS : READS); }
+  /** soon he will: time to say so */
+  get soon(): boolean { return !this.done && this.idle >= (this.tried ? QUITS : READS) - 3; }
   /** true: one breath more. `near`: he holds it into the flame */
   tick(dt: number, near: boolean): boolean {
-    if (this.done) return false; this.heat = Math.max(0, this.heat + (near ? GAINS : -LOSES) * dt);
+    if (this.done) return false; if (near) { this.tried = true; this.idle = 0; } else this.idle += dt; this.heat = Math.max(0, this.heat + (near ? GAINS : -LOSES) * dt);
     if (this.heat >= 1) { this.heat = 0; this.red = 0; this.breaths = 0; this.flared++; return false; }
     if (this.heat < RED[0] || this.heat > RED[1]) return false; this.red += dt; if (this.red < BREATH) return false; this.red = 0; this.breaths++; return true;
   }

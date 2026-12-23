@@ -10,7 +10,7 @@ const OUT: Readonly<Record<string, string>> = {
   'src/one/stories/hum-street/whos-on-the-stairs.ts': 'ends by itself after the last steps',
   'src/one/stories/stair-street/a-place-in-the-queue.ts': 'OWED: the cards go on until he takes the wrist, and that button is hidden under the lens',
   'src/zone/open/clothes.ts': 'ends by itself',
-  'src/zone/open/coil.ts': 'OWED: the hold can be tapped, so it can be finished, but only the stick leaves it early',
+  'src/zone/open/coil.ts': 'let go, and after 5 s he puts it down; the button says so',
   'src/zone/open/explore.ts': 'ends by itself',
   'src/zone/open/food.ts': 'ends by itself',
   'src/zone/open/radio.ts': 'a finger turns the knob, and Let go can be tapped',

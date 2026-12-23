@@ -41,9 +41,9 @@ export default {
       };
       return {
         hands: 'none',
-        get prompt() { return mine.done ? null : { press: 'interact' as const, text: mine.heat > RED[1] ? 'Too hot: let go' : mine.heat < RED[0] ? 'Hold it to the flame' : `Keep it red: breath ${mine.breaths + 1} of 3`, hold: 1, far: Math.min(1, mine.heat) }; },
+        get prompt() { return mine.done ? null : { press: 'interact' as const, text: mine.heat > RED[1] ? 'Too hot: let go' : mine.soon ? 'Hold it there, or wait to leave' : mine.heat < RED[0] ? 'Hold it to the flame' : `Keep it red: breath ${mine.breaths + 1} of 3`, hold: 1, far: Math.min(1, mine.heat) }; },
         tick(dt) {
-          if (mine.done) { up = Math.min(1, up + dt / LIFTS); last += dt; return over || last > LIFTS + LOOKS ? 'done' : 'on'; } if (o.input.move.y < -0.5) over = true;
+          if (mine.done) { up = Math.min(1, up + dt / LIFTS); last += dt; return over || last > LIFTS + LOOKS ? 'done' : 'on'; } if (o.input.move.y < -0.5 || mine.leaves) over = true;
           if (mine.tick(dt, o.input.isHeld('interact'))) {
             game.sound('coin', at); if (mine.done) { kept.lit[o.place] = Date.now(); if (kept.paid[o.place] !== clock.day()) { kept.paid[o.place] = clock.day(); const pay = errand('job', haul.level); visit.earner.take(pay); haul.gives(pay, name); } o.soon(); }
           }
