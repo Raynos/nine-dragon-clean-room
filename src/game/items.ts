@@ -60,6 +60,7 @@ const CHAPTER_BASES = {
   'oiled-umbrella': { slot: 'module', name: 'Oiled umbrella', what: 'Oiled paper on bamboo, mended by somebody who works by touch.', picture: 'umbrella', look: { colour: '#7a5a2e', accent: '#d9b25e' } },
   'nine-pocket-coat': { slot: 'coat', name: 'Nine-pocket coat', what: 'A postman’s wool coat, with a pocket for every street he had.', picture: 'post-coat', look: { colour: '#3d5a4a', accent: '#c9a24b' } },
   // (what a chain of contracts ends with)
+  'parachute-silk': { slot: 'module', name: 'Parachute silk', what: 'Eight gores of it, patched. It has robbed a good many balconies.', picture: 'umbrella', look: { colour: '#eee3c8', accent: '#b23422' } },
   'pipe-jian': { slot: 'blade', name: 'Pipe jian', what: 'Drawn out of a kitchen pipe that went home the long way.', picture: 'rail-jian', look: { colour: '#8a5a3c', accent: '#e0a06a' } },
 } as const satisfies Record<string, ChapterBase>;
 
@@ -81,6 +82,7 @@ export const UNIQUE_REWARDS = {
   'soft-shoes': { base: 'soft-shoes', grade: 2, level: 5 },
   'oiled-umbrella': { base: 'oiled-umbrella', grade: 2, level: 4 },
   'nine-pocket-coat': { base: 'nine-pocket-coat', grade: 2, level: 8 },
+  'parachute-silk': { base: 'parachute-silk', grade: 2, level: 17 },
   'pipe-jian': { base: 'pipe-jian', grade: 3, level: 12 },
 } as const satisfies Record<string, { base: BaseId; grade: Grade; level: number }>;
 export type RewardId = keyof typeof UNIQUE_REWARDS;

@@ -8,6 +8,7 @@ import { SKILLS, TECHNIQUES } from '../combat/skills';
 import type { Vec } from '../core/hook';
 import { Rng } from '../core/rng';
 import type { Foe } from '../foes/foe';
+import type { OwnKind } from '../foes/mind';
 import { better, canDiscard, drop, type Gear, type Item, reward, salvage, type Slot, slotOf, stow, wear, wornOf } from '../game/items';
 import { Habits } from './habits';
 import { foePay, MAX_LEVEL, toNext } from './pay';
@@ -106,7 +107,7 @@ export class Haul {
     if (p.xp || p.coins) this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: f.kind.name, at });
     const got = drop(this.rng, gear, { level: Math.max(this.quest.level, f.level), rank: this.again.has(f) ? 'common' : f.rank }, this.shown, false, NOT_YET, gear.next === 1 && this.beaten >= RULES.first); gear.parts += got.parts;
     // (a rare in the street leaves what he is known for, the first time; after that he leaves what the dice say)
-    const named = this.free && f.rare && f.variant ? reward(gear, f.variant.replaceAll('_', '-'), NOT_YET) : null, item = named ?? got.item; if (item) this.finds(item, at);
+    const leaves = f.variant?.replaceAll('_', '-') ?? (f.kind as Pick<OwnKind, 'leaves'>).leaves, named = this.free && f.rare && leaves ? reward(gear, leaves, NOT_YET) : null, item = named ?? got.item; if (item) this.finds(item, at);
     this.soon();
   }
   /** a thing falls there for him to take: out of a man's hand, or out of a chest. Its `id` is new: `visit.gear.next++` */

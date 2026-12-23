@@ -184,7 +184,7 @@ export class Foe {
     this.kind = r ? { ...base, zh: r.zh, tint: r.tint, asks: r.asks, attacks: [r.move, ...base.attacks] } : base;
     this.attacks = this.boss?.parts[0].attacks ?? this.kind.attacks;
     this.speed = this.boss?.parts[0].speed ?? this.kind.speed;
-    this.rare = o.variant ? visitor(o.variant) : !!r;
+    this.rare = o.variant ? visitor(o.variant) : !!r || (!!o.own && !!o.rare);
     this.name = this.boss?.name ?? r?.name ?? this.kind.name;
     this.maxHp = this.hp = Math.round(foeHp(level) * (r?.hp ?? 1) * (this.boss?.hp ?? 1) * this.kind.hp);
     this.least = this.boss?.parts[1] ? Math.floor(this.maxHp * this.boss.parts[1].at) : this.boss?.decision ? 1 : 0;

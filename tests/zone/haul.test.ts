@@ -1,3 +1,5 @@
+import { OWN } from '../../src/foes/kinds';
+import { quits } from '../../src/foes/mind';
 import { describe, expect, it } from 'vitest';
 import type { Foe } from '../../src/foes/foe';
 import { send } from '../../src/foes/kinds';
@@ -81,6 +83,10 @@ describe('what a mission brings him', () => {
   it('lets a rare in the street leave what he is known for, once', async () => {
     const { visit, haul, r } = await open('m3', shelf()); haul.free = true; const kills = (): void => { const f = r.fight.spawn('cleaver_boy', 2, { x: 0, y: 50, z: -4 }, { variant: 'night_porter' }); expect(f.rare).toBe(true); f.hit({ amount: 99999, poise: 0, knock: 0, heavy: true, dx: 0, dz: -1 }); };
     kills(); expect(haul.fallen.map((x) => x.item.base)).toEqual(['conductor-coat']); kills(); expect(haul.fallen.filter((x) => x.item.base === 'conductor-coat').length).toBe(1); expect(visit.gear.rewards).toEqual(['night-porter']);
+  });
+  it('lets a rare with a mind of its own leave its thing too, also when it gives up instead of falling, and pays for it once', async () => {
+    const { visit, haul, r } = await open('m3', shelf()); haul.free = true; const kills = (rare: boolean): void => { const f = r.fight.spawn('cleaver_boy', 2, { x: 0, y: 50, z: -4 }, { own: { ...OWN.baton!, leaves: 'soft-shoes' }, rare }); f.hit({ amount: 5, poise: 0, knock: 0, heavy: false, dx: 0, dz: -1 }); quits(f); };
+    kills(false); expect(visit.gear.rewards, 'only the rare one').toEqual([]); const had = visit.earner.total; kills(true); expect(visit.earner.total).toBeGreaterThan(had); expect(haul.fallen.filter((x) => x.item.base === 'soft-shoes').length).toBe(1); kills(true); expect(visit.gear.rewards).toEqual(['soft-shoes']);
   });
   it('lays the named thing a story pays before him, once, and it is still his after the page has closed', async () => {
     const s = shelf(), { visit, haul, run } = await open('m3', s); expect(haul.reward('no-such-thing')).toBe(false); expect(haul.reward('steel-shoulder-plate')).toBe(true); expect(haul.reward('steel-shoulder-plate')).toBe(false); run(1);
