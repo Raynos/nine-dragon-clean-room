@@ -2,6 +2,7 @@
 //   node tools/walk-there.mjs                                   which walks there are
 //   node tools/walk-there.mjs kite-roofs                        tools/walks/kite-roofs.mjs, in the newest game on main
 //   node tools/walk-there.mjs kite-roofs 4c1d8c84 gang,net      in the game of that commit; only these parts, and the first one, which opens the page
+//   ... --public plays the public game itself, whatever is out just now: nothing is built, and `commit` counts for nothing
 //   ... --real   lets the page's time run as it likes, --webgpu has all shaders made, which is slow: both only to compare
 // Walk and commit have to be on GitHub: the walk is the newest one on main. At most eight run at once; whoever comes later waits here, and who has waited longest goes first.
 // (GitHub gives us 20 machines: publishing needs up to 7 at a time, the tests and test pages 7, drawings 3)
@@ -25,8 +26,8 @@ const leaves = () => rmSync(join(LINE, mine), { force: true }); process.on('exit
 const lives = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } }, before = () => readdirSync(LINE).filter((f) => { if (lives(Number(f.split('-')[1]))) return true; rmSync(join(LINE, f), { force: true }); return false; }).sort((a, b) => parseInt(a) - parseInt(b)).indexOf(mine);
 for (let said = -1; ;) { const k = before(); if (await others() + k < MOST) break; if (said !== k) { console.log(`${MOST} walks are out: this one waits, ${k ? `${k} before it` : 'the next to go'}.`); said = k; } await rest(20 + 5 * Math.random()); }
 
-const url = gh('workflow', 'run', 'walk.yml', '-f', `walk=${walk}`, '-f', `commit=${sha}`, '-f', `parts=${parts}`, '-f', `real=${flags.includes('--real') ? 1 : ''}`, '-f', `webgpu=${flags.includes('--webgpu') ? 1 : ''}`), id = url.split('/').at(-1); if (!/^\d+$/.test(id)) no('gh does not say which run it has started: gh 2.87 or newer does');
-console.log(`${walk} on ${sha.slice(0, 8)}: ${url}`); await rest(8); /* (GitHub's list knows it by now) */ leaves(); await rest(37);
+const url = gh('workflow', 'run', 'walk.yml', '-f', `walk=${walk}`, '-f', `commit=${sha}`, '-f', `parts=${parts}`, '-f', `real=${flags.includes('--real') ? 1 : ''}`, '-f', `webgpu=${flags.includes('--webgpu') ? 1 : ''}`, '-f', `public=${flags.includes('--public') ? 1 : ''}`), id = url.split('/').at(-1); if (!/^\d+$/.test(id)) no('gh does not say which run it has started: gh 2.87 or newer does');
+console.log(`${walk} on ${flags.includes('--public') ? 'the public game' : sha.slice(0, 8)}: ${url}`); await rest(8); /* (GitHub's list knows it by now) */ leaves(); await rest(37);
 let job; do { await rest(20); [job] = JSON.parse(await asks('api', `repos/{owner}/{repo}/actions/runs/${id}/jobs`)).jobs; } while (job?.status !== 'completed');
 const lines = (await asks('api', '--allow-escape-sequences', `repos/{owner}/{repo}/actions/jobs/${job.id}/logs`)).split('\n').map((l) => l.replace(/^\S+Z /, '')), from = lines.findIndex((l) => /^WALK /.test(l)), to = lines.findIndex((l, i) => i > from && /^(ALL RIGHT|NOT RIGHT)/.test(l));
 if (from < 0) console.log(`It did not come to the walk (${job.conclusion}):\n${lines.filter((l) => /##\[error\]|rror/.test(l)).slice(0, 12).join('\n')}`);

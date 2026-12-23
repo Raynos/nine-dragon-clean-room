@@ -21,6 +21,9 @@ on:
       webgpu:
         description: 1 has every shader made, to compare
         default: ''
+      public:
+        description: 1 plays the public game itself, and builds nothing
+        default: ''
 
 permissions:
   contents: read
@@ -37,31 +40,39 @@ jobs:
         with:
           path: tool
           sparse-checkout: tools
-      - uses: actions/checkout@v4
+      - if: inputs.public == ''
+        uses: actions/checkout@v4
         with:
           path: game
           ref: ${{ inputs.commit }}
-      - uses: pnpm/action-setup@v4
+      - if: inputs.public == ''
+        uses: pnpm/action-setup@v4
         with:
           version: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: npm install --silent --prefix "$RUNNER_TEMP/pw" playwright-core@1.66.1
-      - run: node tool/tools/walk.mjs --prepare "$WALK" game
+      - if: inputs.public == ''
+        run: node tool/tools/walk.mjs --prepare "$WALK" game
         env:
           PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
-      - run: pnpm install --frozen-lockfile
+      - if: inputs.public == ''
+        run: pnpm install --frozen-lockfile
         working-directory: game
-      - run: npx vite build --config vite.walk.config.ts --outDir "$GITHUB_WORKSPACE/site/next" --logLevel warn
+      - if: inputs.public == ''
+        run: npx vite build --config vite.walk.config.ts --outDir "$GITHUB_WORKSPACE/site/next" --logLevel warn
         working-directory: game
-      - run: node tools/films.mjs "$GITHUB_WORKSPACE/site/next/films"
+      - if: inputs.public == ''
+        run: node tools/films.mjs "$GITHUB_WORKSPACE/site/next/films"
         working-directory: game
-      - name: The front page is the game
+      - if: inputs.public == ''
+        name: The front page is the game
         run: node --input-type=module -e "import { readFileSync, writeFileSync } from 'node:fs'; import { atTheRoot } from './game/tools/front-door.ts'; writeFileSync('site/index.html', atTheRoot(readFileSync('site/next/one/index.html', 'utf8')).html)"
       - name: The walk
-        run: node tool/tools/walk.mjs "$WALK" site "$PARTS"
+        run: node tool/tools/walk.mjs "$WALK" "$WHERE" "$PARTS"
         env:
+          WHERE: ${{ inputs.public != '' && 'https://raynos.github.io/nine-dragon-clean-room' || 'site' }}
           PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
           REAL: ${{ inputs.real }}
           WEBGPU: ${{ inputs.webgpu }}

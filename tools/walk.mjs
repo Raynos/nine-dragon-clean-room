@@ -2,6 +2,7 @@
 // Builders start it on GitHub's machines, four at once, without waiting here:   node tools/walk-there.mjs kite-roofs [commit] [part,part]
 //
 //   node tools/walk.mjs kite-roofs site [part,part]           here, from the folder with the built game (walk.yml does this)
+//   node tools/walk.mjs kite-roofs https://...  [part,part]   in the public game at that address. A walk that `opens`, `sets` or `brings` something can't be played there
 //   node tools/walk.mjs --prepare kite-roofs game             before it is built: opens the walk's districts in that checkout and writes vite.walk.config.ts. Never in a shared one
 //
 // TIME. Without a graphics chip a machine makes 20 to 50 pictures a second, not evenly, and the game slows down under 10. So the page's time is held here:
@@ -34,6 +35,7 @@ const HERE = import.meta.dirname, words = process.argv.slice(2), prepares = word
 const [name, where, only] = words, file = join(HERE, 'walks', `${name}.mjs`);
 if (!name || !where || !existsSync(file)) { console.error(`usage: node tools/walk.mjs <walk> <folder of the built game> [part,part]\nwalks: ${existsSync(join(HERE, 'walks')) ? readdirSync(join(HERE, 'walks')).map((f) => f.replace(/\.mjs$/, '')).join(', ') : 'none'}`); process.exit(2); }
 const walk = await import(pathToFileURL(file).href), PARTS = walk.default;
+if (/^https:/.test(where) && [walk.sets, walk.brings].some((x) => x?.length)) { console.error(`${name} changes or brings something: it can't be played in the public game`); process.exit(2); }
 
 /** the modules it brings, and where they lie in the built game */ const BRINGS = Object.fromEntries((walk.brings ?? []).map((path, i) => [path, `/next/assets/walk-${i}.js`]));
 if (prepares) {
@@ -78,7 +80,7 @@ const HELD = () => {
 };
 
 const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core'));
-const server = await serve(where), ORIGIN = `http://127.0.0.1:${server.address().port}`, size = walk.size ?? (walk.touch ? { width: 844, height: 390 } : { width: 1280, height: 720 });
+/** (an address instead of a folder: the public game itself, as whoever opens it gets it) */ const PUBLIC = /^https:/.test(where), server = PUBLIC ? null : await serve(where), ORIGIN = PUBLIC ? where.replace(/\/$/, '') : `http://127.0.0.1:${server.address().port}`, size = walk.size ?? (walk.touch ? { width: 844, height: 390 } : { width: 1280, height: 720 });
 const executablePath = [process.env.CHROME, '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((path) => path && existsSync(path));
 const browser = await pw.chromium.launch({ executablePath, args: ['--use-mock-keychain', '--password-store=basic', '--mute-audio', '--enable-unsafe-swiftshader', '--disable-gpu-rasterization', '--disable-accelerated-2d-canvas', ...(process.env.WEBGPU ? WEBGPU : [])] });
 
@@ -87,7 +89,7 @@ let row = null, kept = { cookies: [], origins: [] };
 if (walk.save) {
   const file = JSON.parse(readFileSync(join(HERE, 'saves', `${walk.save}.json`), 'utf8')), all = structuredClone(file.kept), { level, coins } = walk.as ?? {}; ({ row } = file);
   for (const [k, v] of Object.entries(all)) if (/\.hero\.1(\.was)?$/.test(k)) { const { person, gear } = v.parts; if (level) { Object.assign(person, { level, told: level, xp: 0 }); for (const g of Object.values(gear?.worn ?? {})) g.level = level; } if (coins !== undefined) person.coins = coins; }
-  kept.origins = [{ origin: ORIGIN, localStorage: Object.entries(all).map(([name, v]) => ({ name, value: typeof v === 'string' ? v : JSON.stringify(v) })) }];
+  kept.origins = [{ origin: new URL(ORIGIN).origin, localStorage: Object.entries(all).map(([name, v]) => ({ name, value: typeof v === 'string' ? v : JSON.stringify(v) })) }];
 }
 
 const errors = new Set(); /** what w.newer began */ let after = null; let ctx = null, page = null, devtools = null, ends = Infinity, part = '', made = 0, spent = 0, waited = 0;
@@ -147,6 +149,7 @@ const w = {
     const cd = devtools = await ctx.newCDPSession(page); fingers.clear(); await cd.send('Emulation.setFocusEmulationEnabled', { enabled: true }); const from = clock();
     await page.goto(`${ORIGIN}/${query}${query.includes('mute') ? '' : `${query.includes('?') ? '&' : '?'}mute=1`}`); let pressed = -1e9;
     const v = await w.until(async (q) => { const it = q.title?.find((r) => row && r.text.startsWith(row)) ?? q.title?.[0]; if (it && Date.now() - pressed > 2500) { pressed = Date.now(); say(`the title: ${q.title.map((r) => r.text).join(' | ')}. He presses "${it.text}"`); await w.tap(it.x, it.y); } if (walk.touch) await w.press('Play anyway'); return q.ready && !q.title.length && (q.city || !/[?&]city=/.test(query)); }, secs);
+    if (PUBLIC) say('   the public game, version', await page.evaluate(() => performance.getEntriesByType('resource').map((r) => /assets\/(one-[\w-]+)\.js/.exec(r.name)?.[1]).find(Boolean) ?? 'unknown').catch(() => 'unknown'), 'at', new Date(clock()).toISOString().slice(0, 16));
     say('the page stands,', w.text(v), `(${((clock() - from) / 1000).toFixed(0)} s by the wall clock)`); return check('the page opens', v.ready, v.ready ? '' : `its last word: ${v.says}`);
   },
   /** From now on another version is public, as after a publish: the start page names its script by another name, and the files whose names match `lost` and that this page
@@ -205,4 +208,4 @@ for (const [i, [is, secs, run]] of PARTS.entries()) {
 check('no error in the page', !errors.size, errors.size ? `${errors.size}: ${[...errors].join(' || ').slice(0, 1200)}` : '');
 const secs = (clock() - T0) / 1000; for (const line of fails) console.log(`${process.env.CI ? '::error::' : ''}${line.slice(0, 400)}`);
 console.log(`${bad ? `NOT RIGHT: ${bad}` : 'ALL RIGHT'} (${gone ? `${(gone / 1000).toFixed(0)} s of the page's time in ` : ''}${secs.toFixed(0)} s)`);
-await browser.close().catch(() => {}); server.close(); process.exit(bad ? 1 : 0);
+await browser.close().catch(() => {}); server?.close(); process.exit(bad ? 1 : 0);
