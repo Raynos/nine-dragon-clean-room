@@ -15,6 +15,10 @@ import type { Outfit } from './garments';
 import type { BodyParams } from './params';
 import { clamp, fbm, lerp, rng, ss } from './rng';
 
+/** How high a brow stands, from its end by the nose (t 0) to its tail (1). It is lowest by the nose and highest past its middle: one that is highest by the nose and falls
+ *  outward looks sad on everybody. `tilt`, -1 to 1, lifts the tail */
+export const browLine = (y: number, tilt: number) => (t: number): number => y + 0.0036 * Math.sin(Math.PI * Math.pow(t, 1.5)) + tilt * 0.0028 * (t - 0.4) - 0.0024 * (1 - t) ** 2 - 0.0002 * t * t;
+
 /** The morph targets, in the order the mesh carries them. Each is 0..1. */
 export const MORPHS = ['wide', 'pucker', 'funnel', 'upperUp', 'lowerDown', 'press', 'fv', 'smileL', 'smileR', 'frownL', 'frownR',
   'browUpL', 'browUpR', 'browDownL', 'browDownR', 'browInnerUp', 'squintL', 'squintR', 'cheekPuff', 'swallow'] as const;
@@ -513,7 +517,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     // brow's own shapes.
     if (opts.hair) {
       const hc = opts.hair.col, heavy = 0.75 + 0.3 * F.brow + 0.3 * (1 - p.sex) - 0.25 * old, bc = [Math.min(0.072, hc[0] * 0.74) + tone[0] * 0.093, Math.min(0.059, hc[1] * 0.68) + tone[1] * 0.083, Math.min(0.049, hc[2] * 0.63) + tone[2] * 0.072], full = (0.46 - 0.14 * old) * (0.7 + 0.3 * Math.min(1, heavy));
-      const browY = (t: number) => yBrow + 0.0037 * Math.sin(Math.PI * Math.pow(t, 0.93)) + F.browTilt * 0.0028 * (t - 0.4) - 0.0022 * t * t;
+      const browY = browLine(yBrow, F.browTilt);
       const onSkin = (x: number, y: number, lift: number, out: Vector3) => { let z = 0.16; for (let i = 0; i < 40; i++) { const dd = sdf(x, y, z); if (dd < 5e-5) break; z -= dd * 0.9; } grad(x, y, z, nn); return out.set(x, y, z).addScaledVector(nn, lift); };
       sk.one(id.head);
       for (const sgn of [1, -1]) for (let row = 0; row < 3; row++) {

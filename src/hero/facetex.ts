@@ -2,7 +2,7 @@
 // multiplies the skin colour, so white leaves skin alone. Everything is
 // placed from the head's own landmarks, so it fits any face the numbers make.
 import * as THREE from 'three/webgpu';
-import { heightOfV, thetaOfU, type HeadMarks } from './head';
+import { browLine, heightOfV, thetaOfU, type HeadMarks } from './head';
 import type { BodyParams } from './params';
 import { rng, ss } from './rng';
 
@@ -116,7 +116,7 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   // Brows keep more pigment than a head of silver hair.
   const browTone = hair.col.map((h) => Math.min(119, 24 + 128 * Math.sqrt(h)));
   const dark = (k: number, a: number) => rgba(browTone[0] * k, browTone[1] * k * 0.86, browTone[2] * k * 0.77, a);
-  const browY = (t: number) => m.yBrow + 0.0037 * Math.sin(Math.PI * Math.pow(t, 0.93)) + F.browTilt * 0.0028 * (t - 0.4) - 0.0022 * t * t;
+  const browY = browLine(m.yBrow, F.browTilt);
   const heavy = 0.75 + 0.3 * F.brow + 0.3 * male - 0.2 * old;
   for (const sx of [1, -1]) {
     // a soft shade under the hairs and wider than they are: a brow has no edge
