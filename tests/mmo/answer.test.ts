@@ -9,5 +9,6 @@ it('tells parry, dodge, jump and get clear apart', () => {
   expect(says({})).toBe('parry'); expect(says({ heavy: true })).toBe('dodge'); expect(says({ low: true })).toBe('jump'); expect(says({ low: true, heavy: true })).toBe('jump');
   expect(says({ heavy: true, strike: 'ring' })).toBe('clear'); expect(says({ strike: 'shot' })).toBe('parry'); expect(says({ strike: 'shot', heavy: true })).toBe('dodge');
 });
+it('knows the stroke that has an answer of its own', () => { expect(answer(plain, stroke({ id: 'ram' }))).toEqual(['dodge', 'Slide']); });
 it('gives no sign for what is no blow', () => { expect(says({ strike: 'call' })).toBeUndefined(); expect(says({ strike: 'smoke' })).toBeUndefined(); });
 it("says only the stroke's name where a scene has rules of its own", () => { expect(answer({ moves: {} } as unknown as Fight, stroke({}))).toEqual(['watch', 'Third cut']); });

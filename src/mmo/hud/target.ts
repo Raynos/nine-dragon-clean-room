@@ -34,8 +34,10 @@ export function advice(a: Attack): readonly [what: string, does: string] {
 }
 export type Answer = 'parry' | 'dodge' | 'jump' | 'clear' | 'hide' | 'cut' | 'watch';
 const WORDS: readonly (readonly [begins: string, is: Answer, word: string])[] = [['parry', 'parry', 'Parry'], ['dodge', 'dodge', 'Dodge'], ['jump', 'jump', 'Jump'], ['get clear', 'clear', 'Get clear'], ['get out', 'hide', 'Hide'], ['cut', 'cut', 'Cut it']];
+/** a stroke that has an answer of its own, by its id: under the run of the man with the shield one slides, as Zhen says on that stair */
+const OWN: Readonly<Record<string, readonly [Answer, string]>> = { ram: ['dodge', 'Slide'] };
 /** for the sign over his head: the one surest thing to do, in a word. Under a scene's own rules (as below) only the stroke's name. Null: it is no blow */
-export const answer = (fight: Fight, a: Attack): readonly [Answer, string] | null => { const does = advice(a)[1]; if (!does) return null; if (fight.moves && !(fight.moves instanceof Moves)) return ['watch', a.name]; const it = WORDS.find(([w]) => does.startsWith(w)); return it ? [it[1], it[2]] : null; };
+export const answer = (fight: Fight, a: Attack): readonly [Answer, string] | null => { if (OWN[a.id]) return OWN[a.id]!; const does = advice(a)[1]; if (!does) return null; if (fight.moves && !(fight.moves instanceof Moves)) return ['watch', a.name]; const it = WORDS.find(([w]) => does.startsWith(w)); return it ? [it[1], it[2]] : null; };
 /** for the bar. Somebody of the story has names of his own for his strokes. Where a scene answers blows by rules of its own (any layer but the plain taught
  *  moves) the advice may be untrue: there only the stroke's name */
 const calls = (fight: Fight, f: Foe, a: Attack): string => { if (fight.moves && !(fight.moves instanceof Moves)) return a.name; const [what, does] = advice(a), name = named(f) && does ? a.name : what; return does ? `${name}: ${does}!` : name; };

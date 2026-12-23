@@ -26,7 +26,9 @@ export class Compass {
   /** what a fight asks of him, counted: how many are left here, or how many are on their way and how far off */
   private drawFight(now: Seen, comes: Vec | null): void {
     const p = now.hero.pos, men = now.fight.foes.filter((f) => f.awake && fights(f)), far = (q: Vec): number => Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z), here = men.filter((f) => !known(f) || far(f.pos) < 14), names = new Set(men.map((f) => f.name)), who = names.size === 1 ? [...names][0] : 'Enemies';
-    say(this.fight, men.length === 1 && endless(men[0]) ? '' : men.length === 1 && named(men[0]) ? `Beat ${men[0].name}` : here.length ? `${who}: ${men.length} left` : men.length ? `${who}: ${men.length} coming, ${Math.round(Math.min(...men.map((f) => far(f.pos))))} m` : comes ? `More are coming, ${Math.round(far(comes))} m` : ''); this.fight.hidden = !this.fight.textContent;
+    // (alone with one who is more than a common man: him, and nothing of what else there is to do)
+    const duel = men.length === 1 && (named(men[0]!) || men[0]!.rank !== 'common'); this.track.classList.toggle('duel', duel);
+    say(this.fight, men.length === 1 && endless(men[0]) ? '' : duel ? `Beat ${men[0]!.name}` : here.length ? `${who}: ${men.length} left` : men.length ? `${who}: ${men.length} coming, ${Math.round(Math.min(...men.map((f) => far(f.pos))))} m` : comes ? `More are coming, ${Math.round(far(comes))} m` : ''); this.fight.hidden = !this.fight.textContent;
   }
   private drawTasks(p: Vec): void {
     const q = followed(this.mmo), tasks = [...(q ? [asTask(q)] : []), ...this.mmo.tasks].slice(0, 3);
