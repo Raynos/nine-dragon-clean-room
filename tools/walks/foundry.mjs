@@ -2,13 +2,13 @@
 // carries two bars, and the page is closed and opened again. Then the crew's second band and the third with the head cutter, whether they come after him, and
 // leaps over the slag's railing, at the gate and at the shutter in the south. No picture is drawn.
 export const save = 'after-mission-6', as = { level: 11, coins: 600 };
-/** the street */ const Y = 65.08, CREW = 'foundry.cutters', BEFORE = [-68, Y, 138.8], DOWN = -.2;
+/** the street */ export const Y = 65.08, CREW = 'foundry.cutters', BEFORE = [-68, Y, 138.8], DOWN = -.2;
 
-const well = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
+export const well = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
 const tasks = (w) => w.p.evaluate(() => (window.one.mmo.tasks ?? []).map((k) => `${k.name}: ${k.lines.map((l) => l.text).join(', ')}`).join(' | '));
-const crew = (w) => w.p.evaluate((den) => { const h = window.one.game.hero.pos; return window.one.game.fight.dens.of(den).filter((m) => m.alive && !m.yielded).map((m) => ({ name: m.name, awake: !!m.awake, far: Math.hypot(m.pos.x - h.x, m.pos.z - h.z) })); }, CREW);
+export const crew = (w) => w.p.evaluate((den) => { const h = window.one.game.hero.pos; return window.one.game.fight.dens.of(den).filter((m) => m.alive && !m.yielded).map((m) => ({ name: m.name, awake: !!m.awake, far: Math.hypot(m.pos.x - h.x, m.pos.z - h.z) })); }, CREW);
 /** far away, until the next band stands there */
-const next = async (w) => { await w.put([-67, Y, 101.2], w.SOUTH, 2500); await w.p.evaluate((den) => window.one.visit.city.hurry(den, 1, 60), CREW); await w.wait(2500); await well(w); };
+export const next = async (w) => { await w.put([-67, Y, 101.2], w.SOUTH, 2500); await w.p.evaluate((den) => window.one.visit.city.hurry(den, 1, 60), CREW); await w.wait(2500); await well(w); };
 
 export default [
   ['map', 150, async (w) => {
