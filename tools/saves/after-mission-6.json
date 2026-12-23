@@ -1,7 +1,7 @@
 {
   "what": "Mission 6 is done, and he shut the page on the stair street",
   "row": "Continue in the city",
-  "journey": "temple-street/stop",
+  "journeys": ["temple-street/stop"],
   "kept": {
     "both-hands.mark": "1797982269335",
     "test-one.amid": "m6",

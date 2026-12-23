@@ -10,7 +10,7 @@
 // It is over when the city is made and its parts have begun. Nothing is drawn (NO_PICTURE): without a graphics chip one picture of the city takes
 // minutes. So how it looks, whether he can walk, and phones are not seen here. A save: `what` it is, the `row` he presses, and all that the browser `kept`.
 // One of them, with `everywhere`, also has the city's parts begin in every open district.
-// SHADERS=1 has every shader really made, and `missing` ones are a fault. With it he also makes the save's `journey`, a travel stop. REFUSE=once or always tries that check itself.
+// SHADERS=1 has every shader really made, and `missing` ones are a fault. With it he also makes the save's `journeys`, from one travel stop to the next. `like`: all else is as in that save. REFUSE=once or always tries that check itself.
 // SPOIL=kite-roofs gives that district's finds a wrong colour, to try the check itself.
 // LOST=2 refuses each district's script twice on that journey: do they stand there in the end?
 // PROFILE=1 says where each opening's time goes: the page's steps, and the functions that took longest.
@@ -29,7 +29,7 @@ const rest = (ms) => new Promise((done) => setTimeout(done, ms));
 
 const SAVES = join(import.meta.dirname, 'saves'), [where, ...only] = process.argv.slice(2);
 if (!where) { console.error('usage: node tools/open-saves.mjs <folder or address> [save ...]'); process.exit(2); }
-const saves = (only.length ? only : readdirSync(SAVES).filter((file) => file.endsWith('.json')).map((file) => file.slice(0, -5))).map((name) => ({ name, ...JSON.parse(readFileSync(join(SAVES, `${name}.json`), 'utf8')) }));
+const saves = (only.length ? only : readdirSync(SAVES).filter((file) => file.endsWith('.json')).map((file) => file.slice(0, -5))).map((name) => { const read = (n) => JSON.parse(readFileSync(join(SAVES, `${n}.json`), 'utf8')), own = read(name); return { name, ...(own.like ? { ...read(own.like), journeys: undefined } : {}), ...own }; });
 
 /** LOST=2: on his journey the server refuses the script of each district so many times (src/zone/city/again.ts has to ask again) */
 const LOST = Number(process.env.LOST ?? 0), lost = { on: false, times: new Map() }, refuses = (name) => { if (!lost.on || !/^look-.*\.js$/.test(name)) return false; const n = (lost.times.get(name) ?? 0) + 1; lost.times.set(name, n); return n <= LOST; };
@@ -99,7 +99,7 @@ function longest({ nodes, samples, timeDeltas }) {
   for (const [name, secs] of [...took].sort((a, b) => b[1] - a[1]).slice(0, 25)) console.log(`      ${secs.toFixed(1)} s  ${name}`);
 }
 
-async function open({ send, listeners }, address, { name: save, row, kept, journey, everywhere: all }) {
+async function open({ send, listeners }, address, { name: save, row, kept, journeys = [], everywhere: all }) {
   // (its shaders are read before the city's parts are begun by hand: a refused one is made again when it would be drawn next)
   // (a context of its own: a browser where nobody else has been)
   const { browserContextId } = await send('Target.createBrowserContext'), { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId }), { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
@@ -127,7 +127,7 @@ async function open({ send, listeners }, address, { name: save, row, kept, journ
     }
     if (!wrong.length && !(now.town && pressed)) wrong.push(`${pressed ? 'the city is not there' : `no row "${row}" to press`} after ${PATIENCE / 1000} s. Its last step: ${now.step}. It says: ${now.says} ${now.title ?? ''}`);
     if (!wrong.length) {
-      opened = Date.now(); if (SHADERS) await shaded(run, `${save}, opened`, wrong); if (SHADERS && journey && !wrong.length) await goesTo(run, journey, wrong); const stood = kept['test-one.stood'];
+      opened = Date.now(); if (SHADERS) await shaded(run, `${save}, opened`, wrong); if (SHADERS) for (const to of journeys) if (!wrong.length) await goesTo(run, to, wrong); const stood = kept['test-one.stood'];
       if (stood?.place === 'city' && kept['test-one.stay'] === 'city' && !near(now.pos, stood.at)) wrong.push(`he stood at ${said(stood.at)}, and comes back at ${said(now.pos)}`);
       const parts = await run(begins); ({ zone } = parts); wrong.push(...parts.wrong);
       if (all) { const went = []; for (const id of await run(() => window.__city.dress.cards.filter((c) => c.open).map((c) => c.id))) { const one = await run(everywhere, id, process.env.SPOIL === id); wrong.push(...one.wrong); went.push(one.went); } console.log(`    ${save}, in every open district, views+finds: ${went.join('; ')}`); }
@@ -138,24 +138,27 @@ async function open({ send, listeners }, address, { name: save, row, kept, journ
 }
 
 /** Runs in the page: its shaders */
-const shades = () => { const { screen: { shaders: s, renderer, pictures: draws } } = window.one; return { gpu: !!renderer.backend.isWebGPUBackend, asked: s.asked, here: s.here, failed: [...s.failed], missing: s.missing, draws }; };
+const shades = () => { const { screen: { shaders: s, renderer, pictures: draws } } = window.one; return { gpu: !!renderer.backend.isWebGPUBackend, asked: s.asked, here: s.here, failed: [...s.failed], missing: s.missing, draws, things: renderer._objects?._renderObjects?.size ?? 0 }; };
 /** 5 s after a place has opened, and ten pictures: what is still missing then stays away */
 async function shaded(run, where, wrong) {
   const t0 = Date.now(), from = await run(shades); if (process.env.PROFILE) console.log(`    ${where}: first answer after ${Date.now() - t0} ms`); let now = from; do { await rest(500); now = await run(shades); } while ((Date.now() - t0 < 5000 || now.draws < from.draws + 10 || now.missing) && Date.now() - t0 < 60_000);
-  console.log(`    ${where}: ${now.gpu ? 'WebGPU' : 'NOT WebGPU'}, ${now.here} of ${now.asked} shaders made, ${now.draws - from.draws} pictures in ${((Date.now() - t0) / 1000).toFixed(0)} s, ${now.missing} missing, ${now.failed.length} refused${now.failed.length ? `: ${[...new Set(now.failed)].join(', ')}` : ''}`);
+  console.log(`    ${where}: ${now.gpu ? 'WebGPU' : 'NOT WebGPU'}, ${now.here} of ${now.asked} shaders made, ${now.draws - from.draws} pictures in ${((Date.now() - t0) / 1000).toFixed(0)} s, ${now.things} things to draw, ${now.missing} missing, ${now.failed.length} refused${now.failed.length ? `: ${[...new Set(now.failed)].join(', ')}` : ''}`);
+  // (23 December 2026: at the third journey between two places every picture broke off in the middle, and each one left 1,300 things to draw behind)
+  if (now.draws < from.draws + 10) wrong.push(`${where}: only ${now.draws - from.draws} pictures in 60 s`); if (now.things > 5000) wrong.push(`${where}: ${now.things} things to draw, and there should be some hundreds`);
   if (!now.gpu) wrong.push('this Chrome has no WebGPU, so no shader was tried'); if (now.missing) wrong.push(`${where}: ${now.missing} shaders are missing. Refused: ${[...new Set(now.failed)].join(', ')}`);
 }
 
 /** Runs in the page: he travels to that stop by the map, as the map itself has it done. Says what is wrong */
 const travels = (to) => { const { city } = window.one.mmo, stop = city?.stops.find((x) => x.id.endsWith(to)); if (!stop) return `there is no stop ${to}, only ${city?.stops.map((x) => x.id).join(', ')}`; city.go(stop.id); return ''; };
 /** Runs in the page: is he there, and is it seen? */
-const arrived = (to) => { const { game, town, veiled } = window.one ?? {}, at = game?.marks?.[to]?.at, p = game?.hero?.pos; return !!town && !veiled && !!at && !!p && Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z) < 25; };
+const arrived = (to) => { const { game, town, veiled } = window.one ?? {}, at = (game?.marks?.[to] ?? game?.marks?.[to.split('/')[1]])?.at, p = game?.hero?.pos; return !!town && !veiled && !!at && !!p && Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z) < 25; };
 /** Runs in the page: how the districts near him are */
 const districts = () => Object.fromEntries([...window.__city?.dress.all ?? []].map(([id, is]) => [id, typeof is === 'string' ? is : 'stands']));
+/** ms a journey may take: 6 to 17 s are usual on GitHub's machines */ const LONGEST = 60_000;
 async function goesTo(run, to, wrong) {
   lost.on = !!LOST;
-  const no = await run(travels, to); if (no) { wrong.push(no); return; } const t0 = Date.now(); let there = false; while (!there && Date.now() - t0 < PATIENCE) { await rest(300); there = await run(arrived, to).catch((e) => (/context|navigat/i.test(e.message) ? false : Promise.reject(e))); }
-  if (!there) wrong.push(`he does not come to ${to} in ${PATIENCE / 1000} s`); else { console.log(`    he is at ${to} after ${((Date.now() - t0) / 1000).toFixed(0)} s`); await shaded(run, `on the way to ${to}`, wrong); }
+  const no = await run(travels, to); if (no) { wrong.push(no); return; } const t0 = Date.now(); let there = false; while (!there && !wrong.length && Date.now() - t0 < LONGEST) { await rest(300); there = await run(arrived, to).catch((e) => (/context|navigat/i.test(e.message) ? false : Promise.reject(e))); }
+  if (!there) { const { step, things } = await run(() => ({ step: document.documentElement.dataset.step, things: window.one?.screen?.renderer?._objects?._renderObjects?.size })).catch(() => ({})); wrong.push(`he does not come to ${to} in ${LONGEST / 1000} s: the page is at "${step}", with ${things} things to draw`); } else { console.log(`    he is at ${to} after ${((Date.now() - t0) / 1000).toFixed(0)} s`); await shaded(run, `on the way to ${to}`, wrong); }
   if (LOST && there) {
     const t1 = Date.now(); let is; do { await rest(500); is = await run(districts); } while (/broken|comes/.test(JSON.stringify(is)) && Date.now() - t1 < 60_000);
     console.log(`    districts: ${JSON.stringify(is)}. Asked for: ${[...lost.times].map(([name, n]) => `${name} ${n} times`).join(', ')}`);
