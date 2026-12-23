@@ -8,6 +8,7 @@
 //
 // It is over when the city is made and its parts have begun. Nothing is drawn (NO_PICTURE): without a graphics chip one picture of the city takes
 // minutes. So how it looks, whether he can walk, and phones are not seen here. A save: `what` it is, the `row` he presses, and all that the browser `kept`.
+// PROFILE=1 says where each opening's time goes: the page's steps, and the functions that took longest.
 // It needs Chrome, and nothing else (CHROME=/path/to/chrome). ANGLE=metal uses a Mac's graphics chip.
 import { spawn } from 'node:child_process';
 import { createReadStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
@@ -75,7 +76,14 @@ const begins = async () => {
 };
 const near = (a, b) => Math.hypot(a.x - b.x, a.z - b.z) <= FAR && Math.abs(a.y - b.y) <= HIGH, said = (p) => `${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}`;
 
-async function open({ send, listeners }, address, { row, kept }) {
+/** the 25 functions that took longest by themselves, s */
+function longest({ nodes, samples, timeDeltas }) {
+  const by = new Map(nodes.map((n) => [n.id, `${n.callFrame.functionName || '?'} ${n.callFrame.url.split('/').pop()}:${n.callFrame.lineNumber + 1}:${n.callFrame.columnNumber + 1}`])), took = new Map();
+  samples.forEach((id, i) => took.set(by.get(id), (took.get(by.get(id)) ?? 0) + timeDeltas[i] / 1e6));
+  for (const [name, secs] of [...took].sort((a, b) => b[1] - a[1]).slice(0, 25)) console.log(`      ${secs.toFixed(1)} s  ${name}`);
+}
+
+async function open({ send, listeners }, address, { name: save, row, kept }) {
   // (a context of its own: a browser where nobody else has been)
   const { browserContextId } = await send('Target.createBrowserContext'), { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId }), { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   const tab = (method, params) => { let bell; return Promise.race([send(method, params, sessionId), new Promise((_, fail) => { bell = setTimeout(() => fail(new Error(`the page is stuck: no answer to ${method} in 60 s`)), 60_000); })]).finally(() => clearTimeout(bell)); };
@@ -85,16 +93,18 @@ async function open({ send, listeners }, address, { row, kept }) {
     if (method === 'Runtime.exceptionThrown') wrong.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
     if (method === 'Runtime.consoleAPICalled') { const words = params.args.map((arg) => arg.value ?? arg.description).join(' '); if (params.type === 'error' || /^the city goes on without/.test(words)) wrong.push(words); }
   };
-  listeners.add(listen); let now = {}, pressed = false, zone = '', opened = 0;
+  listeners.add(listen); let now = {}, step = '', pressed = false, zone = '', opened = 0;
   try {
     for (const domain of ['Page', 'Runtime']) await tab(`${domain}.enable`);
     await tab('Emulation.setFocusEmulationEnabled', { enabled: true });
     // (once: what the page itself writes stays)
     const store = Object.fromEntries(Object.entries(kept).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]));
     await tab('Page.addScriptToEvaluateOnNewDocument', { source: `(${NO_PICTURE})(); if (location.protocol !== 'about:' && !sessionStorage.getItem('open-saves')) { sessionStorage.setItem('open-saves', '1'); for (const [k, v] of Object.entries(${JSON.stringify(store)})) localStorage.setItem(k, v); }` });
+    if (process.env.PROFILE) { await tab('Profiler.enable'); await tab('Profiler.setSamplingInterval', { interval: 1000 }); await tab('Profiler.start'); }
     await tab('Page.navigate', { url: address });
     while (!wrong.length && Date.now() - started < PATIENCE) {
       await rest(300); now = await run(look, row).catch((error) => (/context|navigat/i.test(error.message) ? {} : Promise.reject(error)));
+      if (process.env.PROFILE && now.step !== step) console.log(`    ${save} ${((Date.now() - started) / 1000).toFixed(1)} s: ${step = now.step}`);
       pressed ||= !!now.pressed; if (now.town && pressed) break;
       if (/does not load|could not start|takes longer/.test(now.says)) wrong.push(`the page says: ${now.says}`);
     }
@@ -104,6 +114,7 @@ async function open({ send, listeners }, address, { row, kept }) {
       if (stood?.place === 'city' && kept['test-one.stay'] === 'city' && !near(now.pos, stood.at)) wrong.push(`he stood at ${said(stood.at)}, and comes back at ${said(now.pos)}`);
       zone = await run(begins);
     }
+    if (process.env.PROFILE) longest((await tab('Profiler.stop')).profile);
   } catch (error) { wrong.push(error.message); } finally { listeners.delete(listen); await send('Target.closeTarget', { targetId }); await send('Target.disposeBrowserContext', { browserContextId }).catch(() => {}); }
   return { wrong, zone, pos: now.pos, seconds: ((opened || Date.now()) - started) / 1000 };
 }

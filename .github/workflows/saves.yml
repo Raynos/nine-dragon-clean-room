@@ -8,6 +8,12 @@ on:
       commit:
         description: The game of this commit. The tool and the saves are the newest ones
         default: main
+      saves:
+        description: Only these saves, with a space between them
+        default: ''
+      profile:
+        description: 1 says where the time goes
+        default: ''
 
 permissions:
   contents: read
@@ -33,11 +39,14 @@ jobs:
           node-version: 24
       - run: pnpm install --frozen-lockfile
         working-directory: game
-      - run: npx vite build --config vite.pages.config.ts --outDir "$GITHUB_WORKSPACE/site/next" --logLevel warn
+      - run: npx vite build --config vite.pages.config.ts --outDir "$GITHUB_WORKSPACE/site/next" --logLevel warn ${{ inputs.profile && '--minify false' || '' }}
         working-directory: game
       - run: node tools/films.mjs "$GITHUB_WORKSPACE/site/next/films"
         working-directory: game
       - name: The front page is the game
         run: node --input-type=module -e "import { readFileSync, writeFileSync } from 'node:fs'; import { atTheRoot } from './game/tools/front-door.ts'; writeFileSync('site/index.html', atTheRoot(readFileSync('site/next/one/index.html', 'utf8')).html)"
       - name: The saves
-        run: node tool/tools/open-saves.mjs site
+        run: node tool/tools/open-saves.mjs site $SAVES
+        env:
+          SAVES: ${{ inputs.saves }}
+          PROFILE: ${{ inputs.profile }}
