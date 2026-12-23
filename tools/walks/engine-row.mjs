@@ -10,6 +10,13 @@ const tasks = (w) => w.p.evaluate(() => (window.one.mmo.tasks ?? []).map((k) => 
 const takes = (w, id) => w.p.evaluate(async ([at, d, id]) => { const { default: jobs } = await import(at); window.one.visit.file.hero.get(jobs).on = { [d]: { id, have: 0 } }; }, [w.brings[brings[0]], D, `${D}.${id}`]);
 const lift = (w) => w.p.evaluate(() => window.one.game.rides.rides.find((r) => r.spec.id === 'engine lift')?.at ?? null);
 
+/** every 5 s of a fight: where he is, and each man's place, health, state and how far he is. A man who stands far off and unhurt shows here */
+const watch = (w, den) => w.p.evaluate((id) => {
+  const rows = window.__fight = [], f = (n) => +n.toFixed(1), from = performance.now(); clearInterval(window.__watch);
+  window.__watch = setInterval(() => { const { fight, hero: { pos: h } } = window.one.game; if (rows.length < 40) rows.push([Math.round((performance.now() - from) / 1000), [h.x, h.y, h.z].map(f), ...fight.dens.of(id).filter((m) => m.alive).map((m) => ({ kind: m.own?.name ?? m.kind, at: [m.pos.x, m.pos.y, m.pos.z].map(f), hp: Math.round(m.hp), st: m.st, awake: m.awake, d: f(Math.hypot(m.pos.x - h.x, m.pos.z - h.z)) }))]); }, 5000);
+}, den);
+const seen = async (w) => { for (const r of await w.p.evaluate(() => { clearInterval(window.__watch); return window.__fight; })) w.say('   ', JSON.stringify(r)); };
+
 export default [
   ['arrive', 170, (w) => w.arrives(`${D}/stop`)],
   ['tea', 25, (w) => w.counter([-225.5, Y, -154.2], w.EAST, 'tea counter')],
@@ -24,7 +31,7 @@ export default [
     v = await w.until((q) => q.y > DECK - .3, 25); if (!w.check('the wheel pulls him up to the deck', v.y > DECK - .3, `${w.text(v)}; ${await tasks(w)}`)) return; await w.wait(500); await w.e.walk(-230.6, -112.1, .6, 6);
     v = await w.until((q) => q.use, 5); w.check('he can hand it over', v.use === 'Hand over the pin', `${w.text(v)}; ${await tasks(w)}`); await w.key('KeyE'); v = await w.until((q) => q.coins > was, 6); w.check('the pin is paid', v.coins > was, `${was} to ${v.coins}`);
   }],
-  ['gate', 110, async (w) => { await well(w); await takes(w, 'gate-list'); await w.gang(`${D}.gate`, [-238.6, Y, -109.4], w.SOUTH, { men: 3 }); }],
+  ['gate', 110, async (w) => { await well(w); await takes(w, 'gate-list'); await watch(w, `${D}.gate`); await w.gang(`${D}.gate`, [-238.6, Y, -109.4], w.SOUTH, { men: 3 }); await seen(w); }],
   ['patrol', 150, async (w) => {
     await well(w); await takes(w, 'pins-stay'); await w.put([-226.4, Y, -165.6], w.NORTH, 1500); const where = () => w.p.evaluate((den) => window.one.game.fight.dens.of(den).filter((m) => m.alive).map((m) => m.pos.z), `${D}.pins`); const a = await where(); await w.wait(6000); const b = await where();
     w.check('the fitter walks his round', a.length === 2 && b.length === 2 && Math.abs(a[0] - b[0]) > 2, `${JSON.stringify(a)} ${JSON.stringify(b)}`); await w.gang(`${D}.pins`, [-226.7, Y, -169.6], w.NORTH, { men: 2, most: 100 });
