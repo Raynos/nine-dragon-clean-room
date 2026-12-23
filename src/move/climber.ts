@@ -214,6 +214,8 @@ export class Climber extends Mover {
   /** Is the jump he still holds part of a climb, off a wall or up at one? Then it is not the umbrella's: not until he truly falls */
   private climbing(c: Controls): boolean {
     if (!this.umbrella || this.grounded || this.st !== 'move' || c.heldFor('jump') < M.glideHold || this.drop > N.ledgeByItself) return false;
+    // in a wind that holds him up a held jump is always the umbrella's, whatever stands behind it
+    if (this.place.rising(this.pos)?.keeps !== undefined) return false;
     if (this.spent) return true;
     // a press that has made him jump, with a wall where he wants to go, was for the wall. One that had nothing to push on was not
     const to = Math.hypot(this.push.x, this.push.z) > 0.1 ? this.push : this.vel, s = Math.hypot(to.x, to.z);

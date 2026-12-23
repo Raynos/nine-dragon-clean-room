@@ -389,8 +389,10 @@ export class Mover {
   protected tickGlide(c: Controls, look: Look, wx: number, wz: number, wl: number): void {
     // toward the stick, or drifting where the camera looks
     if (wl > 0.1) this.face(wx, wz, M.glideTurn); else this.face(-Math.sin(look.yaw), -Math.cos(look.yaw), M.glideTurn);
-    const air = this.place.rising(this.pos), lift = air?.lift ?? 0;
-    if (air?.keeps !== undefined && this.pos.y < air.y1 - air.keeps) {
+    const air = this.place.rising(this.pos), rests = air?.keeps !== undefined && wl <= 0.1;
+    // (the stick at rest: a column that holds him does so up to its top, and carries him more and more gently, or he shoots out of it and flies where the camera looks)
+    const lift = !air ? 0 : rests ? air.lift * clamp((air.y1 - 1 - this.pos.y) / air.keeps!, 0.001, 1) : air.lift;
+    if (air?.keeps !== undefined && (rests || this.pos.y < air.y1 - air.keeps)) {
       // (held: the thumb sways it, and the steam brings it back; nor does it tire anybody)
       const x = wx * wl * KEPT.sway + (air.x - this.pos.x) * KEPT.pull, z = wz * wl * KEPT.sway + (air.z - this.pos.z) * KEPT.pull, v = Math.hypot(x, z);
       this.steer(x / (v || 1), z / (v || 1), Math.min(v, M.glideSpeed), M.glideSteer); this.stamina += DT * this.glideCost;

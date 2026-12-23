@@ -99,6 +99,27 @@ describe('the ropes of the Kite Roofs', () => {
     }
   });
 });
+describe('whoever leaps into the first wind', () => {
+  /** he runs at the tower from the street's lip and leaps; `twice`: lets go, leaps again `gap` ticks later and holds that. In the air he steers no more, and looks at the tower all the time */
+  async function leaps(o: { twice: boolean; wind: boolean; secs: number; x?: number; at?: number; gap?: number }): Promise<{ h: Climber; opened: number | null; far: number; low: number; high: number; folded: boolean }> {
+    const { at = 30, gap = 16 } = o, from = { x: o.x ?? middle(-158) - 1.5, y: STREET + .1, z: -158 }, place = new Place(await Physics.create(), { solids: [...city(), ...held()], anchors: [], updrafts: [], labels: [], spawn: from }); if (o.wind) blows(place); place.phys.step(); place.phys.refreshQueries();
+    const h = new Climber(place, from, 0), pad = new CodePad(), look = { yaw: Math.PI / 2, pitch: 0 }, lip = gustOf('lip'); h.umbrella = true; h.catches.add('kite-roofs', softsOf()); let opened: number | null = null, far = 0, low = Infinity, high = 0, folded = false;
+    for (let t = 0, n = 0; t < o.secs; t += M.tick, n++) {
+      pad.now += M.tick; if ((o.twice || h.pos.x > lip.x + .6) && opened === null) pad.world(-1, 0, look); else pad.world(0, 0, look); if (n === at) pad.press('jump'); if (o.twice && n === at + (gap >> 1)) pad.release('jump'); if (o.twice && n === at + gap) pad.press('jump');
+      h.tick(pad, look); place.phys.step(); if (h.st === 'glide') opened ??= t; else if (opened !== null) folded = true; if (opened !== null && t > opened + 5) { far = Math.max(far, Math.hypot(h.pos.x - lip.x, h.pos.z - lip.z)); low = Math.min(low, h.pos.y); high = Math.max(high, h.pos.y); }
+    }
+    return { h, opened, far, low, high, folded };
+  }
+  it('stays in its middle for as long as he steers nowhere, and tires of nothing', async () => {
+    const r = await leaps({ twice: false, wind: true, secs: 26 }), lip = gustOf('lip'); expect(r.opened).not.toBeNull(); expect([r.folded, r.h.st]).toEqual([false, 'glide']); expect(r.far).toBeLessThan(1); expect(r.low).toBeGreaterThan(lip.y1 - 5); expect(r.high).toBeLessThan(lip.y1 + .5); expect(r.h.stamina).toBeGreaterThan(90);
+  });
+  it('opens the umbrella with a second leap that he holds, too; without the wind that press is still the wall\'s', async () => {
+    for (const [x, at, gap] of [[168, 45, 16], [168, 30, 24], [169.4, 45, 24], [169.4, 30, 16], [171.2, 30, 16], [173, 45, 24]] as const) {
+      const r = await leaps({ twice: true, wind: true, secs: 3, x, at, gap }), pressed = (at + gap) * M.tick; /* (or his hands have caught the tower's ledge: he hangs there, and does not fall) */ const ends = r.opened !== null && r.opened - pressed < 1 ? 'opens' : r.h.st === 'hang' ? 'hangs' : `${r.h.st} at ${r.h.pos.y.toFixed(1)}, opened ${r.opened}`; expect([x, at, gap, ends]).toEqual([x, at, gap, x === 168 && at === 45 && ends === 'hangs' ? 'hangs' : 'opens']);
+    }
+    expect((await leaps({ twice: true, wind: false, secs: 1.6, x: 168, at: 45 })).opened).toBeNull();
+  });
+});
 describe('the net of the Kite Roofs', () => {
   const HIGH = 40, over = { x: 164.8, z: -150 };
   /** he falls from so high over the net, with the umbrella shut */
