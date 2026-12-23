@@ -4,6 +4,7 @@
 // Doors are counted clockwise as seen from above: 1 west, 4 north, 7 east, 10 south. 1 and 7 are the ways through, 1.6 m with two leaves; the others
 // are .9 by 2.1 m. All open into the room and lie flat against the wall beside them: `open` of a leaf says at how many degrees, since the wall is round. One wedge holds three neighbours: 12-1-2, 3-4-5, 6-7-8, 9-10-11, and the
 // brass rod over their lintels shows which. The walls are solid from here (`makSolids`); the leaves are not: the fight says which of them stand shut.
+import { marks } from './marks';
 import type { Solid } from '../../core/place';
 import type { Paint, V3 } from '../../look/parts/shape';
 import { Shape } from '../../look/parts/shape';
@@ -48,6 +49,7 @@ export function room(s: Shape): void {
       s.box([-w, RAIL - .04, 0], [w, RAIL + .04, .03], WOOD, { skip: 'z' }); s.box([-w, RAIL, 0], [-w + .07, ROOM.high, .035], WOOD, { skip: 'yYz' });
     });
   }
+  marks(s, (deg, draw) => { const d = [...DOORS.keys()].map((i) => gaps()[i * 2]!).find(({ a, b }) => deg > a && deg < b)!, { at, turn } = flat(d.a, d.b); s.at(at, turn, draw); });
   // frames, a sill of brass, and the line of light that every door in this house has under it
   for (const { at, turn, wide } of DOORS) s.at(at, turn, () => { const w = wide / 2; for (const e of [-1, 1]) s.box([Math.min(e * w, e * (w + .075)), 0, -ROOM.thick - .035], [Math.max(e * w, e * (w + .075)), HEAD + .08, .03], WOOD, { bevel: .008 }); s.box([-w, HEAD, -ROOM.thick - .035], [w, HEAD + .08, .03], WOOD); s.box([-w, 0, -ROOM.thick], [w, .02, .01], BRASS); s.box([-w + .02, .02, -.075], [w - .02, .044, -.03], SLIT); });
   // which three belong together: a thin rod over their lintels
