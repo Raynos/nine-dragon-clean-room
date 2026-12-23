@@ -146,6 +146,8 @@ describe('the words on a page', () => {
     words.say('m6/kang.late'); await until(() => words.saying !== null, 1, true); expect(words.saying).toBe('m6/kang.late'); expect(spoken).toEqual(['m6/kang.late']); expect(words.said('kang', 'late')).toBe(false);
     expect(await until(() => words.saying === null, 9, true)).toBeGreaterThan(3.9); expect(words.said('kang', 'late')).toBe(true);
     const ends = words.say('m6/kang.late'); await until(() => false, 0.5, true); expect(words.saying).toBe('m6/kang.late'); ends(); expect(words.saying).toBeNull(); ends();
+    // (and one of a side story, by its full name: a lens of its own is on there too)
+    words.say('whos-on-the-stairs/listening.lei'); await until(() => words.saying !== null, 1, true); expect(words.saying).toBe('whos-on-the-stairs/listening.lei'); await until(() => words.said('whos-on-the-stairs/listening', 'lei'), 9, true); expect(words.said('whos-on-the-stairs/listening', 'lei')).toBe(true);
     expect(() => words.say('m6/kang.nobody')).toThrow(/no line/); expect(() => words.say('m2/wall.legs')).toThrow(/no line/);
   });
   it('a scene is over when nothing of it is left to say, however long the voices take', async () => {

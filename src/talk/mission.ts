@@ -139,11 +139,11 @@ export class Words {
   }
   /** One line by itself, at once, with its voice, also while a film or a lens of a beat's own has the screen: 'm6/kang.late'. It stays as long as the voice takes. What it gives back ends it early, for the beat's `stop`: skipped is skipped, its scene does not say it later */
   say(id: string): () => void {
-    const [, quest, scene, line] = /^([^/]+)\/([^.]+)\.(.+)$/.exec(id) ?? [], alone = quest === this.quest ? lineOf(this.scene(scene), line) : null;
+    const [, quest, scene, line] = /^([^/]+)\/([^.]+)\.(.+)$/.exec(id) ?? [], own = quest === this.quest, /* (or of a side story in the free street, by its full name) */ key = own ? scene : `${quest}/${scene}`, alone = own || !!LINES[quest]?.scenes.some((x) => x.id === scene) && !/^m\d/.test(quest) ? lineOf(this.scene(key), line) : null;
     if (!alone?.lines.length) throw new Error(`no line ${id} in ${this.quest}`);
-    const { log, voices, known, home } = this.o, captions = new Captions(this.quest, alone, { log, voices, known, home });
-    this.one?.captions.remove(); this.one = { scene, captions };
-    return () => { if (this.one?.captions === captions) { captions.remove(); this.one = null; this.heardAt(scene, line); } };
+    const { log, voices, known, home } = this.o, captions = new Captions(own ? this.quest : quest, alone, { log, voices, known, home });
+    this.one?.captions.remove(); this.one = { scene: key, captions };
+    return () => { if (this.one?.captions === captions) { captions.remove(); this.one = null; this.heardAt(key, line); } };
   }
   /** Has he heard this line to its end? Without a line: is nothing of the scene left to say? What waits for a cue that has not come does not count. False before the scene has begun */
   said(scene: string, line?: string): boolean {
