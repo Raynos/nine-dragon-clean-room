@@ -2,7 +2,10 @@
 //
 //   CITY=<the city's file, .city.gz> ONLY=<id>,<id> node_modules/.bin/vitest run tests/zone/ghosts.test.ts      some 20 seconds a district
 //
-// Without CITY it is left out. It names only what is in his way: within 1.5 m of a floor one can walk on, 0.3 to 2 m over it. FAR=1 names the rest as well.
+// Without CITY it is left out. It names only what is in his way: 0.3 to 2 m over a floor, within 1.5 m of it, that he gets to on foot
+// or by dropping from any spot of the card. A roof that only an iron or a line leads to counts when the card has a spot on it. FAR=1 names the rest as well.
+// What is under 1 m high it never names: a sign or an awning at the height of his head has to be found by walking. The floors are the city's own, felt before: what a district
+// lays or sets up itself (a stair, an unseen wall) it doesn't know.
 // What it names goes by a box in the card's `unpainted` (src/zone/city/district.ts); then the floors are felt anew (tools/zone/ways.mjs). Look there first.
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -13,15 +16,16 @@ import type { Packed } from '../../src/page/city-file';
 import { drawnOf } from '../../src/page/drawn';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
+import { LINE } from '../../src/ways/tiles';
 import { EVERY, inside, looksOf, spread } from '../../src/zone/city/district';
 import { undress } from '../../src/zone/city/undress';
 
 vi.mock('../../src/look/pictures', () => ({ compressed: async () => new THREE.Texture(), pictureAt: async () => new THREE.Texture() }));
 const { CITY, ONLY, FAR } = process.env, file = CITY ? JSON.parse(gunzipSync(readFileSync(CITY)).toString()) as Packed : null; if (file) undress(file, EVERY);
-/** floors by the metre: how high they lie there */ const floors = new Map<number, number[]>(), metre = (x: number, z: number): number => (Math.floor(x) + 2048) * 4096 + Math.floor(z) + 2048;
+const nav = new TileNav(), metre = (x: number, z: number): number => (Math.floor(x) + 2048) * 4096 + Math.floor(z) + 2048;
 beforeAll(() => {
-  if (!file) return; const f = gunzipSync(readFileSync(`src/zone/city/ways/${now.city}.ways`)), ways = new Ways(new Uint8Array(f).buffer), nav = new TileNav();
-  for (const id of ways.ids) { const t = ways.tile(id); if (!t) continue; nav.put(id, t); for (let n = 0; n < t.cm.length; n++) { const p = nav.point(nav.code(id, n)), k = metre(p.x, p.z), had = floors.get(k); if (!had) floors.set(k, [p.y]); else if (!had.some((y) => Math.abs(y - p.y) < 0.2)) had.push(p.y); } }
+  if (!file) return; const f = gunzipSync(readFileSync(`src/zone/city/ways/${now.city}.ways`)), ways = new Ways(new Uint8Array(f).buffer);
+  for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
   // (a look is loaded whole, as in the game, or what comes out of the art catalogues would be missing. Its shapes come off the disk; what it paints is nothing here)
   const web = globalThis.fetch, nothing: unknown = new Proxy(() => {}, { get: (_, k) => (k === Symbol.toPrimitive ? () => 0 : k === Symbol.iterator || k === 'then' ? undefined : nothing), apply: () => nothing, set: () => true });
   const canvas = (): unknown => ({ width: 4, height: 4, style: {}, getContext: () => nothing, addEventListener: () => {} });
@@ -30,6 +34,17 @@ beforeAll(() => {
   vi.stubGlobal('fetch', async (what: string | URL | Request, how?: RequestInit) => { const at = String(what instanceof Request ? what.url : what); return at.startsWith('/') ? new Response(readFileSync(`.${at.split('?')[0]!}`)) : web(what, how); });
   vi.spyOn(THREE.ImageLoader.prototype, 'load').mockImplementation((_, done) => { const c = canvas() as HTMLImageElement; done?.(c); return c; });
 }, 60_000);
+/** The floors he gets to from the spots of a card, by the metre: how high they lie there */
+function floorsFrom(spots: readonly { x: number; y: number; z: number }[]): Map<number, number[]> {
+  const out = new Map<number, number[]>(), seen = new Set<number>(), next: number[] = [], meet = (f: number): void => { if (f >= 0 && !seen.has(f)) { seen.add(f); next.push(f); } };
+  for (const p of spots) meet(nav.nearestId(p, 2.5));
+  for (let f = next.pop(); f !== undefined; f = next.pop()) {
+    const p = nav.point(f), k = metre(p.x, p.z), had = out.get(k); if (!had) out.set(k, [p.y]); else if (!had.some((y) => Math.abs(y - p.y) < 0.2)) had.push(p.y);
+    for (const g of nav.beside(f)) meet(g);
+    const { t, dropAt } = nav.at(f); for (const d of dropAt.get(f - nav.code(nav.where(f).cell, 0)) ?? []) meet(nav.floor(t.drops[d + 1]! % LINE, Math.floor(t.drops[d + 1]! / LINE), t.drops[d + 2]! / 100, 0.5));
+  }
+  return out;
+}
 interface Drawn { triangles: number; build(): THREE.BufferGeometry }
 /** m: how finely it looks */
 const S = 0.4, key = (x: number, y: number, z: number): number => ((Math.floor(x / S) + 2048) * 4096 + Math.floor(z / S) + 2048) * 2048 + Math.floor(y / S);
@@ -43,6 +58,7 @@ it.skipIf(!file).each(EVERY.filter((c) => c.covers?.length && (!ONLY || ONLY.spl
   };
   const shapes = [...Object.values(made.look?.shapes ?? {}), ...Object.entries(made.look ?? {}).flatMap(([k, v]) => (k !== 'shapes' && v && typeof (v as Drawn).build === 'function' ? [v as Drawn] : []))]; for (const s of shapes) if (s.triangles) lay(s.build());
   for (const t of made.things ?? []) { t.updateMatrixWorld(true); t.traverse((o) => { const q = o as THREE.Mesh; if (!q.isMesh || !q.geometry) return; const many = o as THREE.InstancedMesh; if (!many.isInstancedMesh) return lay(q.geometry, q.matrixWorld); for (let i = 0; i < many.count; i++) { many.getMatrixAt(i, one); lay(q.geometry, one.premultiply(q.matrixWorld)); } }); }
+  const floors = floorsFrom(Object.values(card.spots).map((q) => q.at)); if (process.env.SAYS) console.log(id, 'square metres he gets to:', floors.size);
   /** in his way: how high over a floor beside it */
   const inWay = (b: ReturnType<typeof spread>): boolean => { const lo = b.y - b.hy, hi = b.y + b.hy; for (let x = Math.floor(b.x - b.hx - 1.5); x <= b.x + b.hx + 1.5; x++) for (let z = Math.floor(b.z - b.hz - 1.5); z <= b.z + b.hz + 1.5; z++) for (const y of floors.get(metre(x, z)) ?? []) if (hi > y + 0.3 && lo < y + 2) return true; return false; };
   const drawn = (x: number, y: number, z: number): boolean => { for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (let k = -1; k < 2; k++) if (full.has(key(x + i * S, y + j * S, z + k * S))) return true; return false; };
