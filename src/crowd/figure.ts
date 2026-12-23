@@ -1,6 +1,7 @@
 // The same person far off: drawn from the start for some six hundred triangles, and not what is left of a whole one. (What is thinned from
 // twenty thousand to a few hundred has a splinter for a strap, trousers that come through the coat and half a neck.) One smooth shape for each
 // thing that is seen from afar: shirt or coat, sleeves with arms and hands in them, legs from under the hem, shoes, neck, head, hair, hat.
+import { greyTone } from '../hero/grey-hair';
 import { Quaternion, Vector3 } from 'three';
 import { makeBody } from '../hero/body';
 import { ClothGeo } from '../hero/cloth';
@@ -85,7 +86,7 @@ export function farFigure(rig: Rig, o: Wanted): ReturnType<typeof partsOf> {
   const { hair, hat, scarf, cap } = out;
   if (hair.style !== 'bald') {
     // (lower at the nape than over the brow)
-    const low = hair.style === 'long' ? 0.27 : 0.165, c = hair.col.map((v) => v * 0.8), n = 10, m = 4;
+    const low = hair.style === 'long' ? 0.27 : 0.165, c = greyTone(hair.col).map((v) => v * 0.8) as typeof hair.col, n = 10, m = 4;
     g.grid(n, m, (i, j) => {
       const a = (j / n) * Math.PI * 2, y0 = mix(low, 0.052, Math.max(0, Math.cos(a)) ** 0.7), y = mix(y0, -0.006, i / m), r = i === m ? 0.02 : i === m - 1 ? 0.06 : 0.078;
       return g.vert(new Vector3(Math.sin(a) * r * k, tip - y * k, z + (Math.cos(a) * r * 1.2 - 0.008) * k), new Skin().one(id.head), 0, 0, MAT.hair, c);

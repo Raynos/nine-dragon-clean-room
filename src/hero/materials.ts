@@ -11,6 +11,7 @@ import {
 import { LAYER, detailTextures } from './textures';
 import armUrl from './arm.webp';
 import { brocade } from './brocade';
+import { greyHair } from './grey-hair';
 import { ClothGPU } from './cloth';
 
 //                    cloth  wool  leather straw metal skin  eye   hair  sole  glow  face  polished leather, matt shell, silk
@@ -310,6 +311,7 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   // burned like a lamp)
   const napK: any = float(CLOTH_FLOOR).div(dot(base, vec3(0.2126, 0.7152, 0.0722)).max(CLOTH_FLOOR));
   base = base.add(base.mul(napK.mul(NAP[0])).add(NAP[1]).mul(turn.pow(NAP[2])).mul(isCloth).mul(rain.mul(0.8).oneMinus()));
+  if (o.hair) { const { colour, open } = greyHair(base, isHair); base = colour; m.aoNode = open; }
   // (a light is its own colour by what it gives out: lit by the sun as well it would be white)
   const here: any = GONE.mul(0.85).oneMinus();
   m.colorNode = base.mul(variation).mul(cavity).mul(mix(vc.a.mul(0.6).add(0.4), float(1), isCardAll)).mul(rain.mul(tab('wetDark')).oneMinus()).mul(inside).mul(isGlow.mul(0.85).oneMinus()).mul(here);

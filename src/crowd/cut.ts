@@ -168,7 +168,10 @@ export async function make(o: Wanted): Promise<Cast> {
   const body = whole(rig, o, Object.assign(new Geo(), m.head.geo)), { figure } = m, mats = body.mat.map((v) => v * 0.1);
   const how = [[body.nrm, 3, 0.3], [body.col, 4, 0.5], [mats, 1, 2]] as const, all = body.idx;
   body.idx = thin(all, body.pos, how, o.hers ? MOST.hers : MOST.near); /* (single locks go whole: thinned out they are torn, and the mass under them is all that is seen from there) */ const locks = isCut(o.outfit.hair.cut), stays = (v: number): boolean => body.uv1[v * 2] !== INNER && !(locks && body.mat[v] === MAT.hair && body.uv1[v * 2] >= 64);
-  body.far = thin(all.filter((_, i) => stays(all[i - (i % 3)])), body.pos, how, MOST.far); body.small = thin(body.far, body.pos, how, MOST.small);
+  // (what one sees of an eye is never thinned: its iris goes first, and what is left is a pale smear between the lids)
+  const seen = (v: number): boolean => body.mat[v] === MAT.eye && body.nrm[v * 3 + 2] > 0.6, part = (from: Uint32Array, eye: boolean): Uint32Array => from.filter((_, i) => { const t = i - (i % 3), sees = seen(from[t]) && seen(from[t + 1]) && seen(from[t + 2]); return stays(from[t]) && sees === eye; });
+  const eyes = part(all, true), rest = part(all, false), coarse = (from: Uint32Array, most: number): Uint32Array => thin(from, body.pos, how, most - eyes.length / 3), join = (from: Uint32Array): Uint32Array => { const to = new Uint32Array(from.length + eyes.length); to.set(from); to.set(eyes, from.length); return to; };
+  const far = coarse(rest, MOST.far); body.far = join(far); body.small = join(coarse(far, MOST.small));
   if (figure) {
     // (how it moves stays the tailor's; its shape is cut for far off)
     Object.assign(figure, farFigure(rig, o));

@@ -4,6 +4,8 @@
 import * as THREE from 'three/webgpu';
 import { attribute, dot, float, frontFacing, int, mix, normalView, normalWorld, positionGeometry, positionViewDirection, smoothstep, texture, uniformArray, vec3, vertexColor } from 'three/tsl';
 
+import { greyHair } from '../hero/grey-hair';
+
 //               cloth wool  hide  straw metal skin  eye   hair  sole  glow  face
 const ROUGH    = [0.88, 0.97, 0.56, 0.75, 0.33, 0.6,  0.19, 0.7,  0.87, 0.4,  0.57],
   WET_ROUGH    = [0.6,  0.7,  0.14, 0.4,  0.12, 0.46, 0.18, 0.4,  0.3,  0.4,  0.47],
@@ -31,6 +33,7 @@ export function liteMaterial({ face, wet, skinWet }: { face: THREE.Texture; wet:
   // cloth is paler where it turns from the eye; and what the close shader gives as sheen, all over
   const nap: any = float(0.04).div(dot(base, light).max(0.04));
   base = base.add(base.mul(nap.mul(0.9)).add(0.012).mul(turn.pow(1.5)).mul(isCloth).mul(rain.mul(0.8).oneMinus()));
+  const { colour, open } = greyHair(base, isHair); base = colour; m.aoNode = open;
   // (the inside of cloth and skull is dark)
   const inside: any = mix((frontFacing as any).select(1, 0.02), 1, isHair);
   m.colorNode = base.mul(row.w).mul(mix(vc.a.mul(0.6).add(0.4), 1, isCard)).mul(rain.mul(row.z).oneMinus()).mul(inside);
