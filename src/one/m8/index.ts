@@ -1,6 +1,7 @@
 // Mission 8, The Burying (missions/m06-m10.md, M8), for the page that plays missions (?m=8). So far one corner of a coffin in its lane, the street of the hats, and the end: Brother Shek in the temple yard.
 // The funeral, the show and the roofs are not built: a line says so, and the mission goes on to the temple.
 import * as THREE from 'three/webgpu';
+import { float, mx_noise_float, positionWorld, smoothstep, uv, vec3 } from 'three/tsl';
 import type { Beat, Extra, Game, Mission, Playing } from '../../../pages/one/types';
 import type { HeroBody } from '../../yard/bodies';
 import type { Vec } from '../../core/hook';
@@ -45,13 +46,19 @@ class Air implements Extra {
 }
 const airOf = once((game: Game) => new Air(game));
 
+/** water that has found its own way over the stones: it winds, it is thin at its edges and at its end. (By the place in the yard, so that it stays where it is while it runs on) */
+function rivulet(): THREE.MeshStandardNodeMaterial {
+  const mat = new THREE.MeshStandardNodeMaterial({ color: 0x0c1312, roughness: 0.03, transparent: true, depthWrite: false }), z: any = positionWorld.z, x: any = uv().x.sub(0.5).mul(2.4), far: any = float(1).sub(uv().y);
+  const winds = mx_noise_float(vec3(z.mul(0.42), 3, 1) as any).mul(0.55), half = mx_noise_float(vec3(z.mul(1.3), 9, 4) as any).mul(0.26).add(0.44).sub(far.mul(0.16)), frays = mx_noise_float(vec3(x.mul(5), z.mul(5), 2) as any).mul(0.09);
+  (mat as any).opacityNode = smoothstep(0, 0.2, half.add(frays).sub(x.sub(winds).abs()) as any).mul(smoothstep(0, 0.12, float(1).sub(far) as any)).mul(0.6); return mat;
+}
 /** the pipe over the trough's end, and the jet out of it: into the trough, and once it is cut, down the yard */
 class Pipe implements Extra {
   readonly group = new THREE.Group(); private readonly jet: THREE.Mesh; private readonly top: THREE.Mesh; private readonly run: THREE.Mesh; private cut = 0;
   constructor(private readonly fight: ShekFight, private readonly game: Game) {
     const lead = new THREE.MeshStandardNodeMaterial({ color: 0x5d6a66, roughness: 0.45, metalness: 0.7 }), wet = new THREE.MeshStandardNodeMaterial({ color: 0xbfd4d6, roughness: 0.05, transparent: true, opacity: 0.55 }), tube = (r: number, h: number): THREE.CylinderGeometry => new THREE.CylinderGeometry(r, r, h, 12);
     const low = new THREE.Mesh(tube(0.05, 0.62), lead); low.position.y = 0.31; this.top = new THREE.Mesh(tube(0.05, 0.62), lead); this.top.position.y = 0.93; const out = new THREE.Mesh(tube(0.04, 0.62).rotateZ(Math.PI / 2), lead); out.position.set(-0.28, 0.31, 0); this.top.add(out);
-    this.jet = new THREE.Mesh(tube(0.022, 1), wet); this.run = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 13).rotateX(-Math.PI / 2).translate(0, 0, 6.5), new THREE.MeshStandardNodeMaterial({ color: 0x0c1312, roughness: 0.03, transparent: true, opacity: 0.6, depthWrite: false })); this.run.position.set(-0.2, 0.008, 0.4); this.run.scale.set(1, 1, 0.001); this.run.visible = false;
+    this.jet = new THREE.Mesh(tube(0.022, 1), wet); this.run = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 13).rotateX(-Math.PI / 2).translate(0, 0, 6.5), rivulet()); this.run.position.set(-0.2, 0.008, 0.4); this.run.scale.set(1, 1, 0.001); this.run.visible = false;
     this.group.add(low, this.top, this.jet, this.run); for (const o of [low, this.top, out]) o.castShadow = true;
   }
   stop(): void { /* the beat takes it away */ }
