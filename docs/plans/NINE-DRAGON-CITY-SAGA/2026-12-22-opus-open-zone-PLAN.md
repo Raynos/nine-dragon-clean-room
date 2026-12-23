@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-22, 19:20. This is the plan being built. It replaces the
+> **State:** open, 2026-12-22, 20:10. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -191,7 +191,7 @@ Boss names are the locked story's. Art names in the
 | D1   | Dragon Gate Square, home, no boss   | 1–3    | O4        | Built  |
 | D2   | West Market (Luk)                   | 1–3    | O4        | Built  |
 | D3   | Kitchen Line (Rail King)            | 1–3    | O4        | Open   |
-| D4   | Red Door (Kang)                     | 1–3    | O1        | Open   |
+| D4   | Red Door (Kang)                     | 1–3    | O1        | Built  |
 | D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Waits  |
 | D6   | Hum Street (Foreman Wu)             | 4–6    | D1, D4    | Waits  |
 | D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Waits  |
@@ -211,7 +211,7 @@ Boss names are the locked story's. Art names in the
 | D21  | The New Tower (Mak)                 | 16–18  | D1, D4    | Waits  |
 | D22  | Goodnight Bridge (Tsui)             | 19–20  | D8–D10    | Waits  |
 | D23  | Engine Row (Fung)                   | 19–20  | D8–D10    | Waits  |
-| D24  | Station Road (Tsang)                | 1–3    | O4        | Open   |
+| D24  | Station Road (Tsang)                | 1–3    | O4        | Built  |
 
 The needs keep the waves apart. A helper with free hands may prepare the next wave: its
 card, its art and its places on the city's own floors.
