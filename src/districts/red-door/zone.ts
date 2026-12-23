@@ -2,16 +2,19 @@
 // red door begin here too, and the save knows only one. So its contracts are the street's as well: a list of its own here would take away the one he has on.
 // (Its people are in people.ts: the street life finds them there by itself.)
 import { OWN } from '../../foes/kinds';
-import { ALONG, spot } from '../../look/street/where';
+import { ALONG, inLane, spot } from '../../look/street/where';
 import type { Ground } from '../../zone/grounds';
 import { card } from './card';
 import { findsNow } from './finds';
 
-const TOWER = 'red-door.tower';
+const TOWER = 'red-door.tower', LANE = 'red-door.lane';
 /** the roof of the stair tower, 8 m past the terrace's north end: whoever climbs up to the theatre comes by here, and pays */
 const up = (s: number, q: number) => { const [x, y, z] = spot(s, q, 0.05); return { x, y, z }; }, own = (id: string, s: number, q: number, facing: number) => ({ kind: 'cleaver_boy' as const, own: OWN[id], at: up(s, q), facing });
 /** one of them keeps a lookout where the way over the slab turns behind the small house: whoever comes from the terrace sees him, and so finds the others */
 const corners = [[-29, 8.4], [-29, 11.6], [-17.5, 10.6], [-17.5, 13.8], [-19, -3.6], [-16.4, -3.6]].map(([s, q]) => up(s!, q!)), x = corners.map((p) => p.x), z = corners.map((p) => p.z), BACK = Math.atan2(ALONG.out[0], ALONG.out[1]) + 1.5 * Math.PI, LOOKOUT = Math.atan2(ALONG.u[0], ALONG.u[1]);
+/** at the far end of the kitchens' lane, 21 to 29.5 m along it: they take from the kitchens what comes in at night */
+const deep = (s: number, q: number) => { const [x, y, z] = inLane(s, q, 0.05); return { x, y, z }; }, thief = (id: string, s: number, q: number) => { const at = deep(s, q), to = deep(s - 4, q); return { kind: 'cleaver_boy' as const, own: OWN[id], at, facing: Math.atan2(to.x - at.x, to.z - at.z) }; };
+const ends = [[21.4, .3], [21.4, 3.2], [29.6, .3], [29.6, 3.2]].map(([s, q]) => deep(s!, q!)), ex = ends.map((p) => p.x), ez = ends.map((p) => p.z);
 /** with the spots as the card has them now: after mission 6 they are others */
 export const zoneNow = ({ spots } = card): Ground => ({
   id: 'stair-street', name: 'Red Door', levels: [1, 3], jobs: [], rares: [],
@@ -20,6 +23,11 @@ export const zoneNow = ({ spots } = card): Ground => ({
       [own('runner', -17.7, -2.9, LOOKOUT), own('cleaver', -20.4, 11.6, BACK), own('docker', -22.8, 10.4, BACK), own('cleaver', -24.6, 11.4, BACK)],
       [own('docker', -17.7, -2.9, LOOKOUT), own('runner', -20.8, 11, BACK), own('cleaver', -22.6, 11.9, BACK), own('tollgun', -25.4, 10.6, BACK)],
       [own('cleaver', -17.7, -2.9, LOOKOUT), own('docker', -20.6, 11.2, BACK), own('docker', -23, 11.6, BACK), own('cleaver', -25, 10.4, BACK)],
+    ] },
+  { id: LANE, name: 'Kitchen thieves', level: 3, respawn: 45, mark: deep(25, 2.2), box: { min: { x: Math.min(...ex), y: 191, z: Math.min(...ez) }, max: { x: Math.max(...ex), y: 194, z: Math.max(...ez) } },
+    bands: [
+      [thief('cleaver', 23.4, 2.5), thief('runner', 25, 1.9), thief('cleaver', 26.8, 2.5)],
+      [thief('runner', 23.4, 2.2), thief('docker', 25.2, 2.5), thief('cleaver', 27, 2)],
     ] }],
   finds: findsNow('heap-top' in spots),
   missions: spots.door!.at, /* (all of them: the noodle cart's among them, or nobody could eat there) */ spots: { ...spots, 'red-door': spots.door! },
