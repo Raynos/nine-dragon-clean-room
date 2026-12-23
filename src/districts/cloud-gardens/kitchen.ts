@@ -117,7 +117,7 @@ export class Kitchen {
     const at = spot(0, 0), { all } = this; this.lens = new RoomLens(o.game.cam); all.position.set(at.x, at.y, at.z); all.rotation.y = ROOM.door.out; all.visible = false; props.group.add(all);
     const put = (draw: (s: Shape) => void, [x, y, z]: V3 = [0, 0, 0], to: THREE.Object3D = all): THREE.Group => { const g = props.add(draw, { x, y, z }); g.visible = true; g.traverse((q) => { q.castShadow = false; }); to.add(g); return g; };
     const own: Readonly<Partial<Record<Side | 'middle', (s: Shape) => void>>> = { middle, back, right, left };
-    for (const side of ['middle', ...SIDES] as const) this.sides.set(side, put((s) => { if (side !== 'left') draws(ROOM, s, side); own[side]?.(s); }));
+    for (const side of ['middle', ...SIDES] as const) this.sides.set(side, put((s) => { if (side !== 'left') draws(ROOM, s, side, /* (or the walls would run on through the dining room) */ 0); own[side]?.(s); }));
     const wall = (side: Side): THREE.Object3D => this.sides.get(side)!, group = (to: THREE.Object3D, [x, y, z]: V3): THREE.Group => { const g = new THREE.Group(); g.position.set(x, y, z); to.add(g); return g; }, hand = (long: number, w: number) => (s: Shape): void => { s.box([0, -.012, -w], [.004, long, w], BLACK); };
     this.moves = {
       jars: new Map(Object.entries(JARS).map(([id, q]) => [id, group(wall('back'), q)])), lid: group(wall('back'), [BLACK_POT[0], BLACK_POT[1] + .295, BLACK_POT[2]]), blue: group(all, BLUE_POT),

@@ -73,7 +73,8 @@ export class FallCam {
   /** With a wall at his back the lens has no room behind him: it goes round to where there is some, the least it has to turn. */
   private makeRoom(dt: number, aspect: number): void {
     const { cam, hero: h } = this, pitch = this.k > 0 ? Math.min(cam.pitch + cam.shot.tilt, -0.6) : cam.pitch;
-    this.cramped = cam.arm < ROOM.least ? this.cramped + dt : 0;
+    // (not where somebody else says how near it stands: in a small room it is always this near, and it would turn from the stove to a side wall as he comes in)
+    this.cramped = !cam.riding && cam.arm < ROOM.least ? this.cramped + dt : 0;
     if (this.cramped > ROOM.after && !this.round) {
       const at = { x: 0, y: 0, z: 0 };
       let most = cam.probe(h.pos, aspect, cam.yaw, pitch, at) + 0.15;

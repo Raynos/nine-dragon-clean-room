@@ -140,6 +140,17 @@ describe('the camera on ledges and walls', () => {
   });
 });
 
+describe('with a wall at his back', () => {
+  /** how far the lens has gone round him in 2 s, while nobody touches anything */
+  const round = async (riding: boolean): Promise<number> => {
+    const room = await bare([floor(0, 60), box(0, 5, -1.4, 30, 5, 0.5)]), h = new Hands(room, { x: 0, y: 0.05, z: 0 }, undefined, 0), cam = new SpringCamera(room.phys), over = new FallCam(h.hero, cam); cam.yaw = Math.PI; cam.riding = riding;
+    for (let n = 0; n < 120; n++) { h.tick(); over.update(M.tick, 16 / 9); cam.shot.boom = riding ? 0.45 : 1; cam.update(M.tick, h.hero.pos, 16 / 9); }
+    h.remove(); return Math.abs(cam.yaw - Math.PI);
+  };
+  it('it looks round for more room', async () => expect(await round(false)).toBeGreaterThan(0.4));
+  it('but not in a small room, where the lens is near because the room says so', async () => expect(await round(true)).toBeLessThan(0.01));
+});
+
 describe('into the water', () => {
   /** how deep under the top of the water the lens got (m), and how much of the time he was out of the picture once in it */
   const plunge = (on: boolean): { under: number; lost: number } => {
