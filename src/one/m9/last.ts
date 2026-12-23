@@ -10,6 +10,7 @@ import { SHOPS, SKY } from '../../crowd/sky';
 import { Things, type Thing } from '../../crowd/things';
 import { CrowdView, type Live } from '../../crowd/view';
 import { HER, nightDye, nightRoster } from '../../crowd/wardrobe';
+import { EdgeLight } from '../../rides/edge-light';
 import { clearWay } from '../../town/clearing';
 import { mirrored } from '../../town/figures';
 import type { StreetVoiceId } from '../../town/lines';
@@ -59,7 +60,7 @@ export class People implements Extra {
   private readonly forty = Array.from({ length: COMPANY.riders }, (_, i) => new One(`forty ${i}`, 2710 + i * 19, 'porter', V(0, COMPANY.from - 40, 0), 0, i === COMPANY.beard ? {} : { pose: 'behind' })); private lift: Goes | null = null;
   private readonly view: CrowdView; private clock = 0;
   private constructor(private readonly game: Game) { this.view = new CrowdView(game.scene, game.camera, { bodies: 10, roster: nightRoster(24).filter((o) => o.key !== HER), most: 24, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(16) }); }
-  static async of(game: Game): Promise<People> { const p = new People(game); p.shows('street'); await p.view.make(); game.extras.add(p); return p; }
+  static async of(game: Game): Promise<People> { const p = new People(game); p.shows('street'); await p.view.make(); /* (the weak light on a face in a talk, which the father has his back to every lamp for. Not light.edge.on itself: that gives them a second shadow under their feet) */ const { edge } = game.light as { edge?: unknown }; if (edge instanceof EdgeLight) EdgeLight.prototype.on.call(edge, p.view.group); game.extras.add(p); return p; }
   bars(i: number): Vec { const z = -0.95 - Math.floor(i / 3) * 0.7; return V(-0.75 + (i % 3) * 0.75, groundAt(z), z); }
   shows(what: 'street' | 'gate' | 'rail', family = false): void {
     for (const p of this.family) p.seen = what === 'street' || (what === 'rail' && family); this.man.seen = what === 'street'; for (const p of this.nine) p.seen = what === 'gate';

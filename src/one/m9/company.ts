@@ -28,6 +28,6 @@ export class Goes {
   tick(dt: number): void { this.y = Math.min(COMPANY.to, this.y + COMPANY.pace * dt); if (this.how === 'wave' && this.y >= COMPANY.lifts && this.since < COMPANY.long) this.since = Math.max(0, this.since) + dt; this.draws(); }
   private draws(): void {
     const { g } = this; if (!g) return; g.position.y = this.over ? -300 : this.y; const hats = g.getObjectByName('hats') as THREE.InstancedMesh, m = new THREE.Matrix4();
-    for (let i = 0; i < COMPANY.riders; i++) { const p = rider(i), on = this.how === 'home' || i === COMPANY.beard, k = i === COMPANY.beard ? this.lifted : 0; m.makeRotationX(-0.5 * k).setPosition(p.x - 0.22 * k, on ? this.tall[i]! + 0.02 + 0.42 * k : -200, p.z + 0.12 * k); hats.setMatrixAt(i, m); } hats.instanceMatrix.needsUpdate = true;
+    for (let i = 0; i < COMPANY.riders; i++) { const p = rider(i), on = this.how === 'home' || i === COMPANY.beard, k = i === COMPANY.beard ? this.lifted : 0; m.makeRotationX(-0.5 * k).setPosition(p.x - 0.22 * k, on ? this.tall[i]! - 0.07 + 0.42 * k : -200, p.z + 0.12 * k); hats.setMatrixAt(i, m); } hats.instanceMatrix.needsUpdate = true;
   }
 }

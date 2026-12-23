@@ -64,7 +64,8 @@ describe('Lady Sung', () => {
     expect(part(await tries('new', bet, 6), 3)).toBeGreaterThanOrEqual(0.8); expect(part(await tries('clumsy', bet, 6), 3)).toBeGreaterThanOrEqual(0.6);
   }, 240_000);
   it('does not go to one button', async () => {
-    for (const bet of [1, 2] as const) for (const only of ['attack', 'heavy', 'parry', 'dodge'] as const) { const b = await played(3, { reads: 0, late: 0, lies: 0, only }, { bet }, 90); expect(b.w.state, `${only} in bet ${bet}`).not.toBe('won'); }
+    // (in the second bet she falls for a plain blow after six she has caught, so that nobody stands before her for good: that way is open to one button, and it is a long one)
+    for (const bet of [1, 2] as const) for (const only of ['attack', 'heavy', 'parry', 'dodge'] as const) { const b = await played(3, { reads: 0, late: 0, lies: 0, only }, { bet }, 90); console.log(`ONLY ${only} in bet ${bet}: ${b.w.state} after ${b.t.toFixed(0)} s, hit ${b.count('hers')} times, touches ${b.w.touches}`); if (bet === 1 || only === 'parry' || only === 'dodge') expect(b.w.state, `${only} in bet ${bet}`).not.toBe('won'); else if (b.w.state === 'won') expect(b.t, `${only} in bet ${bet}`).toBeGreaterThan(45); }
   }, 120_000);
   it('has a false one before every true one, looks at his sword in it, and cannot be counted', async () => {
     const b = await bout(5), rows: boolean[][] = [];
@@ -95,6 +96,27 @@ describe('Lady Sung', () => {
     }
     console.log(`SIGN bet ${bet} ${ease}: turned ${turned}, hit ${hers}, lit ${Math.min(...late).toFixed(2)} to ${Math.max(...late).toFixed(2)} s before, answers ${seen.answer > 0}`);
     expect(seen.lie).toBeGreaterThan(0); expect(turned).toBeGreaterThanOrEqual(4); expect(hers).toBe(0); expect(learned.knows(b.fight, b.w.foe, { ...CUTS.row, ...CUTS.meant })).toBe(true);
+  }, 60_000);
+  /** the second bet from where she stands and lets him come: he goes to her, and does what `hands` says with every picture, of which there are so many a second. What he presses is known with the next picture */
+  const stands = async (rate: number, hands: (b: Fight, near: boolean) => boolean, secs = 60, seed = 3, thumb = false) => {
+    const b = await bout(seed, { bet: 2 }); b.fight.thumb = thumb; let on = true;
+    while (on && b.t < secs && b.w.state === 'on') { const p = b.hero.pos, f = b.w.foe.pos; b.fight.fighter.hp = b.fight.fighter.maxHp; b.hero.stamina = 100; b.look.yaw = Math.atan2(p.x - f.x, p.z - f.z); const near = round(b, 2.2) && b.w.mind.stands && !b.w.foe.act; on = hands(b, near); for (let n = 60 / rate; n > 0; n--) b.step(); }
+    return b;
+  };
+  it.each([60, 30, 15])('leaves him 0.3 s and more to let a heavy blow go, at %i pictures a second', async (rate) => {
+    const works: number[] = []; for (const after of [0.02, 0.1, 0.2, 0.3, 0.35, 0.6]) {
+      let from = -1, let_ = false; const b = await stands(rate, (x, near) => { if (from < 0) { if (near) { x.hand.tap('heavy'); from = x.t; } } else if (!let_ && x.t - from >= after - 1e-6) { let_ = true; x.hand.tap('attack'); } return x.t < from + 1.2 || from < 0; }); if (b.count('fooled')) works.push(after);
+    } console.log(`LIE at ${rate} pictures a second: works`, works.join(' ')); expect(works.slice(0, 4)).toEqual([0.02, 0.1, 0.2, 0.3]); expect(works).not.toContain(0.6);
+  }, 120_000);
+  it('says how at the start, and again after the third blow she has caught; after the sixth she falls for a plain one', async () => {
+    const said: string[] = [], blows: { how: string; caught: number }[] = []; let next = 0;
+    const b = await stands(60, (x, near) => { if (said.at(-1) !== x.w.how) said.push(x.w.how); if (near && x.t > next) { blows.push({ how: x.w.how, caught: x.w.mind.caught }); x.hand.tap('heavy'); next = x.t + 1.6; } return x.w.touches < 1; }, 90);
+    expect(blows[0]!.how).toBe('begin'); expect(said.slice(0, 4)).toEqual(['no', 'begin', 'let go', 'no']); expect(blows.filter((x) => x.caught > 0 && x.caught < 3).every((x) => x.how === 'no')).toBe(true); expect(blows.filter((x) => x.caught >= 3).every((x) => x.how === 'begin')).toBe(true);
+    expect(b.w.touches).toBe(1); expect(b.count('fooled')).toBe(0); expect(Math.max(...blows.map((x) => x.caught))).toBe(6); console.log(`HOW a plain blow lands after ${b.t.toFixed(0)} s, ${blows.length} blows`);
+  }, 60_000);
+  it('can be done with one thumb: held down it is the heavy blow, let go it is the lie', async () => {
+    let words = ''; const b = await stands(30, (x, near) => { if (x.w.offer) words += `${x.w.offer.text} `; if (x.w.how === 'let go') x.hand.release('attack'); else if (near && x.w.how === 'begin') x.hand.press('attack'); return !x.count('touch'); }, 40, 3, true);
+    expect(b.count('fooled')).toBe(1); expect(b.w.touches).toBe(1); expect(words).toMatch(/Hold .*Let go/); expect(words).not.toMatch(/click|button [A-Z]\b/i);
   }, 60_000);
   it('leaves nothing of herself behind', async () => { const b = await bout(1); b.w.stop(); expect(b.fight.moves).toBeNull(); expect(b.fight.foes).toHaveLength(0); }, 60_000);
 });

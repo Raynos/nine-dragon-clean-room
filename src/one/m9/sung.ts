@@ -19,6 +19,7 @@ import type { Act, Grip, Mind, OwnKind, Shown } from '../../foes/mind';
 import { M } from '../../metrics';
 import type { MoveLayer } from '../../moves/layer';
 import { Moves } from '../../moves/moves';
+import { WEAPONS } from '../../combat/data';
 
 const DT = M.tick;
 export const SUNG = {
@@ -36,7 +37,9 @@ export const SUNG = {
   /** the lamp: how far it goes out (m), one swing there and back (s), how much of that is left after a second, what it does to who stands in its way (share of his health), and how near that is (m) */
   lamp: { far: 3.1, period: 2.9, dies: 0.965, hurts: 0.05, near: 0.5 },
   /** lost to her never, once, twice: so much of her blows is left */ eases: [1, 0.8, 0.62],
-  /** his first heavy blow of the second bet: the game goes at this pace for so long (s) */ lesson: { k: 0.33, secs: 0.34 },
+  /** a heavy blow that he begins while he is being shown how: the game goes at this pace for so long (s) */ lesson: { k: 0.33, secs: 0.34 },
+  /** so long (s, by the game's clock) a heavy blow of his can be let go in the second bet, whatever sword he has: hers is the bet to learn it in. The sword's own time is 0.1 to 0.3 */ lie: 0.42,
+  /** he is shown how as the second bet begins, for so long at most (s); again when she has caught so many blows since her last mistake; and after so many she takes a plain one for a lie, the first time and every further time (one button alone is to get there, but later than the lie). Blows closer together than this (s) count as one */ shows: { first: 12, again: 3, falls: [6, 12], apart: 0.9 },
   /** the flash of her bracelets, and of her glasses as her head comes round, when a stroke is meant (s) */ flash: 0.3,
 } as const;
 /** a stroke of hers: a lie, or meant, and then for which part of him */
@@ -79,7 +82,7 @@ export class SungMind implements Mind {
   /** s she is open for, and s she still goes for a blow that never came */ open = 0; fooledT = 0;
   /** the row she is in: which stroke is on its way, and for how long yet of how long (s) */ row: { strokes: Stroke[]; i: number; left: number; of: number } | null = null;
   /** over a table */ hop: { from: Vec; to: Vec; t: number } | null = null;
-  private wait: number; private hopT = 2; /** the side of a table she makes for, to go over it */ private makes: { near: Vec; far: Vec } | null = null; /** s that she keeps out of his way */ private shy = 0; private n = 0; private saw: Act | null = null; private meant: Stroke['at'] = 'leg'; private owes = false;
+  private wait: number; private hopT = 2; /** the side of a table she makes for, to go over it */ private makes: { near: Vec; far: Vec } | null = null; /** s that she keeps out of his way */ private shy = 0; private n = 0; private saw: Act | null = null; private meant: Stroke['at'] = 'leg'; private owes = false; /** how many blows of his she has caught since her last mistake, in the second bet */ caught = 0; private caughtAt = -9; private fell = 0;
   constructor(readonly f: Foe, readonly b: Grip, readonly w: SungFight) { this.wait = 0.9; if (w.o.bet === 2) this.shy = SUNG.keeps[0]; }
   private get far(): number { return flat(this.f.pos, this.f.fight.hero.pos); }
   get swivel(): number { return 9; }
@@ -136,11 +139,15 @@ export class SungMind implements Mind {
   }
   blow(b: Blow) {
     const { w } = this, soft = w.state === 'on' && !b.bolt && (this.second ? this.fooledT > 0 : this.open > 0);
-    if (soft) { this.open = this.fooledT = 0; w.touched(); return { amount: 0, poise: 0, knock: 0 }; }
+    if (soft) { this.open = this.fooledT = this.caught = 0; w.touched(); return { amount: 0, poise: 0, knock: 0 }; }
+    // (nobody is to stand before her for good: she has caught so many that she looks for the lie in an honest one)
+    if (this.falls && !b.bolt) { this.caught = 0; this.fell++; if (w.touches >= SUNG.touches - 1) w.darkens(); else w.touched(); return { amount: 0, poise: 0, knock: 0 }; }
     // (everything else she has on her sword. In the second bet an honest heavy blow is answered)
-    if (w.state === 'on' && !this.acts) { w.tell({ type: 'caught' }); if (this.second && b.heavy && !this.f.act) { this.owes = true; this.wait = Math.min(this.wait, 0.1); } }
+    if (w.state === 'on' && !this.acts) { w.tell({ type: 'caught' }); if (this.second && !b.bolt && this.f.fight.time - this.caughtAt >= SUNG.shows.apart) { this.caught++; this.caughtAt = this.f.fight.time; } if (this.second && b.heavy && !this.f.act) { this.owes = true; this.wait = Math.min(this.wait, 0.1); } }
     return { amount: 0, poise: 0, knock: 0, blocked: true };
   }
+  /** she would take a plain blow for a lie now */ get falls(): boolean { return this.second && this.w.state === 'on' && !this.acts && !this.hop && this.caught >= pick(SUNG.shows.falls, this.fell); }
+  /** she stands and lets him come: no table, no money, no stroke of hers on its way */ get stands(): boolean { return this.shy <= 0 && !this.hop && !this.row && this.fooledT <= 0 && this.w.paid <= 0; }
   /** a touch: she gives ground, and the room pays */
   gives(): void {
     const { f, b } = this, h = f.fight.hero.pos, d = this.far || 1; this.wait = SUNG.paid; this.owes = false; if (f.act) { b.drop(); b.enter('fight'); } this.row = null;
@@ -188,11 +195,13 @@ class Lies implements MoveLayer {
   readonly own: Moves; private held = false;
   constructor(readonly w: SungFight, readonly inner: MoveLayer | null) { this.own = new Moves(w.fight, { does: (id) => id === 'false-cut' && w.o.bet === 2 && w.state === 'on' }); }
   /** he is in the part of a heavy blow that can still be let go */
-  get lie(): boolean { const a = this.w.fight.fighter.act; return !!a && !a.kill && !a.grab && (a.move.id === 'draw cut' || a.move.id === 'launch') && a.t < (a.move.commit?.[0] ?? a.move.wind); }
+  get lie(): boolean { const { act: a, melee } = this.w.fight.fighter; return !!a && !a.kill && !a.grab && (a.move === WEAPONS[melee].heavy || a.move.id === 'launch') && a.t < (a.move.commit?.[0] ?? a.move.wind); }
+  /** it goes up more slowly than against anybody else, so that there is time to let it go */
+  private lingers(): void { const { act: a } = this.w.fight.fighter; if (!a || a.t < 0 || !this.lie || this.w.o.bet !== 2 || this.w.state !== 'on') return; const own = a.move.commit?.[0] ?? a.move.wind; if (own < SUNG.lie) a.t -= DT * (1 - own / SUNG.lie); }
   hands(c: FightControls, look: Look): FightControls {
     // (a thumb has one button for both: held down it is the heavy blow, and letting go of it lets go of the blow)
     const down = c.isHeld('attack'), goes = this.w.fight.thumb && this.lie && this.held && !down; this.held = down; if (this.lie) this.w.lesson();
-    if (goes) this.own.hands({ move: c.move, isHeld: () => false, heldFor: () => 0, consume: (a) => a === 'attack' }, look); else this.own.hands(c, look);
+    if (goes) this.own.hands({ move: c.move, isHeld: () => false, heldFor: () => 0, consume: (a) => a === 'attack' }, look); else this.own.hands(c, look); this.lingers();
     return this.inner?.hands(c, look) ?? c;
   }
   after(look: Look): void { this.inner?.after(look); this.own.after(); }
@@ -204,7 +213,7 @@ export class SungFight {
   state: 'on' | 'won' | 'lost' = 'on'; /** his */ touches = 0; readonly foe: Foe; mind!: SungMind; readonly gap: number;
   /** s that money still goes round after a touch */ paid = 0;
   /** the lamp, while it swings: how far out it is now (m, along its way), and how far it still goes */ swing: { t: number; far: number; out: number } | null = null; private struck = 0;
-  /** the once that the game slows and shows the button: not yet, now, or gone by */ private taught: 'no' | 'now' | 'yes' = 'no';
+  /** how it is done, shown on the screen: not now; that he is to begin a heavy blow; that he is to let it go */ how: 'no' | 'begin' | 'let go' = 'no'; private first: number = SUNG.shows.first;
   private readonly lies: Lies; private readonly before: MoveLayer | null; private gone = false;
   constructor(readonly fight: Fight, readonly o: SungSetup) {
     const n = o.tries ?? 0, ease = pick(SUNG.eases, n); this.gap = pick(SUNG.gap, n) + (o.bet === 2 ? SUNG.silent : 0);
@@ -215,10 +224,19 @@ export class SungFight {
     if (o.first === 'his') this.mind.offers(); else if (o.first === 'hers') this.mind.strikes();
   }
   tell(e: SungEvent): void { this.o.on?.(e); }
-  /** what to press, while it would do something, the first time */
-  get offer(): { text: string; press: 'attack' } | null { return this.taught === 'now' && this.lies.lie ? { text: 'False Cut', press: 'attack' } : null; }
-  /** he has begun a heavy blow near her: the first time he is shown what else it can be */
-  lesson(): void { if (this.o.bet !== 2 || this.state !== 'on' || this.taught !== 'no' || flat(this.foe.pos, this.fight.hero.pos) > 3.6) return; this.taught = 'now'; this.fight.slow(SUNG.lesson.k, SUNG.lesson.secs); }
+  /** what to press, while it would do something. (A thumb has one button for both blows, and the screen shows it no key: the words say it all) */
+  get offer(): { text: string; press: 'attack' | 'heavy' } | null {
+    const { how, fight: { thumb } } = this; if (how === 'no') return null;
+    return how === 'begin' ? { text: thumb ? 'Hold the sword button: a heavy blow' : 'Begin a heavy blow', press: 'heavy' } : { text: thumb ? 'Let go: it turns light' : 'Let it go into a light one', press: 'attack' };
+  }
+  /** he has begun a heavy blow near her, and is being shown how: now the second half of it */
+  lesson(): void { if (this.how === 'let go' || !this.learns || flat(this.foe.pos, this.fight.hero.pos) > 3.6) return; this.how = 'let go'; this.fight.slow(SUNG.lesson.k, SUNG.lesson.secs); }
+  /** he is being shown how */ private get learns(): boolean { return this.o.bet === 2 && this.state === 'on' && (this.first > 0 || this.mind.caught >= SUNG.shows.again); }
+  private shows(): void {
+    if (this.o.bet !== 2) return; if (this.how === 'let go') { if (this.lies.lie) return; this.how = 'no'; this.first = 0; }
+    // (with a thumb the heavy blow comes after a light one, and by then her arm may be up: the second half is shown all the same)
+    const wants = this.learns && this.mind.stands; this.how = wants ? 'begin' : 'no'; if (wants) this.first = Math.max(0, this.first - DT);
+  }
   touched(): void {
     this.touches++; this.paid = SUNG.paid; this.fight.freeze(7, this.foe); this.mind.gives(); this.tell({ type: 'touch', n: this.touches });
     if (this.touches >= SUNG.touches) { this.state = 'won'; this.tell({ type: 'won' }); } else if (this.o.bet === 2 && this.touches === 1 && this.o.lamp) { this.swing = { t: 0, far: SUNG.lamp.far, out: 0 }; this.tell({ type: 'lamp' }); }
@@ -232,7 +250,7 @@ export class SungFight {
   }
   tick(): void {
     this.paid = Math.max(0, this.paid - DT); this.swings(); if (this.state !== 'on') return;
-    if (this.taught === 'now' && !this.lies.lie) this.taught = 'yes';
+    this.shows();
     this.mind.aims(); this.foe.hp = Math.max(1, Math.round(this.foe.maxHp * (1 - this.touches / SUNG.touches)));
     if (this.fight.fighter.down || !this.fight.fighter.alive) this.state = 'lost';
   }
