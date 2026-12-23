@@ -10,10 +10,11 @@ import { Less } from '../../kit/less';
 import { LessBody } from '../../kit/less-body';
 import { FoeBody, type HeroBody } from '../../yard/bodies';
 import { partsOf, type Parts } from '../../yard/parts';
-import type { Mark } from '../../../pages/one/types';
+import type { Mark, Playing } from '../../../pages/one/types';
 import { SWORD } from '../../hero/garments';
 import { headed } from '../../one/standing';
 import { floorRound, makesRoom } from '../floor';
+import { headTalk } from '../head-talk';
 import { headFight } from '../heads';
 import type { Part, Zone } from '../open';
 import { foePay } from '../pay';
@@ -43,13 +44,16 @@ class Hall {
     const { foe, tsang } = tsangIn(fight, LEVEL, { ...at }, facing, { ropes: this.ropes, tries: this.tries, clean: o.visit.won.camps.includes(crews.tsang.clean), on: (e) => { if (e.type === 'beaten') this.beaten(); else if (e.type === 'bell') game.sound('bell', at); else if (e.type === 'count') this.counted = e.n; else if (e.type === 'up') this.counted = 0; } }, { nav });
     this.won = o.visit.won.heads.includes(ID); if (this.won) { this.spoke = true; o.haul.again.add(foe); }
     this.foe = foe; this.tsang = tsang; this.fights = false; foe.hold(1e9); headFight(fight, o.visit, foe, ID);
-    const body = new FoeBody(foe, 'npc', { ...BODY, holds: true }, this.parts); void headed(body.body, ID); game.wears(foe, { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); } }); game.light.edge?.on(body.body.group); this.offers();
+    const body = this.body = new FoeBody(foe, 'npc', { ...BODY, holds: true }, this.parts); void headed(body.body, ID); game.wears(foe, { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); } }); game.light.edge?.on(body.body.group); this.offers();
   }
   private offers(): void {
     const { o, mark } = this;
     o.marks(this.done ? [] : [{ id: ID, kind: 'elite', at: mark.at, name: 'Tsang', level: LEVEL }]);
-    o.offers(this.done || this.fights || !this.foe ? [] : [{ id: ID, at: mark.at, reach: 4.4, word: this.spoke ? 'Fight Tsang' : 'Talk to Tsang', press: () => { o.plays(o.game.talk(this.spoke ? 'tsang/again' : 'tsang/before'), () => { this.begins(); }); } }]);
+    o.offers(this.done || this.fights || !this.foe ? [] : [{ id: ID, at: mark.at, reach: 4.4, word: this.spoke ? 'Fight Tsang' : 'Talk to Tsang', press: () => { o.plays(this.talk(this.spoke ? 'again' : 'before'), () => { this.begins(); }); } }]);
   }
+  private body: FoeBody | null = null;
+  /** he talks with his gloves down, so that one sees his face: his mind stands still until the fight begins, and then puts them up */
+  private talk(which: 'before' | 'again' | 'after'): Playing { this.tsang!.look.stance = 'done'; return headTalk(this.o.game, `tsang/${which}`, this.foe!, this.body!.body.group, which !== 'after'); }
   /** he before him in the middle of the ring, where the lens has room behind him: round the ring hang bags, and it would stand in one */
   private faces(): void { const { o, mark: { at, facing } } = this, c = Math.cos(facing), s = Math.sin(facing); o.game.put({ at: { x: at.x + s * 1.9, y: at.y + 0.05, z: at.z + c * 1.9 }, facing: facing + Math.PI }); }
   /** into the ring with him, and the sword on the rope */
@@ -82,7 +86,7 @@ class Hall {
     const { o, mark: { at }, foe } = this;
     if (!this.asked && o.near(at, NEAR)) { this.asked = true; void partsOf(BODY, 'npc').then((p) => { if (this.over) return; this.parts = p; this.came = true; }).catch((e: unknown) => { console.warn('Tsang does not come:', e); }); }
     if (!foe) { if (this.came && (this.late -= dt) <= 0) this.stands(); return; }
-    if (this.says > 0 && (this.says -= dt) <= 0) { if (this.won) { this.back(); return; } if (o.plays(o.game.talk('tsang/after'), () => { this.back(); })) { foe.carry(() => ({ ...at }), 0); this.faces(); return; } this.says = 0.5; }
+    if (this.says > 0 && (this.says -= dt) <= 0) { if (this.won) { this.back(); return; } if (o.plays(this.talk('after'), () => { this.back(); })) { foe.carry(() => ({ ...at }), 0); this.faces(); return; } this.says = 0.5; }
     // (half an hour later he is there again, also for somebody who never left the district; but nobody sees him come)
     if (this.done && this.says <= 0 && !this.fists && !o.near(at, NEAR) && o.visit.headBack(ID) <= 0) { this.done = false; this.tries = 0; o.fight.remove(foe); this.stands(); return; }
     if (!this.done && !o.fight.foes.includes(foe)) { this.back(); this.tries++; this.fetches(); this.stands(); }

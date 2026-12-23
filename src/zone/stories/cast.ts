@@ -12,7 +12,7 @@ import type { Role } from './story';
 
 export interface Spot { x: number; z: number; /** left out: the ground there */ y?: number; facing: number; /** the height of what he sits on (m) */ sits?: number }
 /** whoever says that line of that talk */
-const speaker = (talk: string, line: string | null): string | null => { const s = line === null ? null : TALKS[talk]?.steps.find((q) => isLine(q) && q.id === line); return s && isLine(s) ? s.who : null; };
+export const speaker = (talk: string, line: string | null): string | null => { const s = line === null ? null : TALKS[talk]?.steps.find((q) => isLine(q) && q.id === line); return s && isLine(s) ? s.who : null; };
 /** whose words stand on the screen while he chooses: the last ones before the choice. Null: his own, or nobody's */
 const asks = (talk: string): string | null => { const all = TALKS[talk]?.steps ?? [], n = all.findIndex((s) => 'choice' in s), s = all.slice(0, Math.max(0, n)).filter(isLine).at(-1); return s && s.who !== 'tao' ? s.who : null; };
 

@@ -8,9 +8,10 @@ import { RiceView } from '../../foes/bosses/luk-rice';
 import { LukView } from '../../foes/bosses/luk-view';
 import type { Foe } from '../../foes/foe';
 import { partsOf, type Parts } from '../../yard/parts';
-import type { Mark } from '../../../pages/one/types';
+import type { Mark, Playing } from '../../../pages/one/types';
 import { headed } from '../../one/standing';
 import { floorRound, makesRoom } from '../floor';
+import { headTalk } from '../head-talk';
 import { headFight } from '../heads';
 import type { Part, Zone } from '../open';
 import { foePay } from '../pay';
@@ -49,8 +50,9 @@ class Yard {
   private offers(): void {
     const { o, mark } = this;
     o.marks(this.done ? [] : [{ id: ID, kind: 'elite', at: mark.at, name: 'Luk', level: this.level }]);
-    o.offers(this.done || this.fights || !this.foe ? [] : [{ id: ID, at: mark.at, reach: 3.4, word: this.spoke || this.won ? 'Fight Luk' : 'Talk to Luk', press: () => { if (this.won && !this.tries) this.begins(); else o.plays(o.game.talk(this.spoke ? 'luk/again' : 'luk/before'), () => { this.begins(); }); } }]);
+    o.offers(this.done || this.fights || !this.foe ? [] : [{ id: ID, at: mark.at, reach: 3.4, word: this.spoke || this.won ? 'Fight Luk' : 'Talk to Luk', press: () => { if (this.won && !this.tries) this.begins(); else o.plays(this.talk(this.spoke ? 'again' : 'before'), () => { this.begins(); }); } }]);
   }
+  private talk(which: 'before' | 'again' | 'after'): Playing { return headTalk(this.o.game, `luk/${which}`, this.foe!, this.view!.group, which !== 'after'); }
   private begins(): void {
     const { foe } = this; if (!foe || foe.gone || this.fights) return; this.spoke = true; this.fights = true; foe.hold(0); foe.wake(); this.offers();
     // (one against one: close to them and off the line between them, until he is beaten, or gone too far)
@@ -70,7 +72,7 @@ class Yard {
     const { o, mark: { at }, foe } = this;
     if (!this.asked && o.near(at, NEAR)) { this.asked = true; void Promise.all([partsOf(LUK, 'npc'), layLuggage([{ name: 'sack', at: [0, 0, 0] }])]).then(([p]) => { if (this.over) return; this.parts = p; this.came = true; }).catch((e: unknown) => { console.warn('Luk does not come:', e); }); }
     if (!foe) { if (this.came && (this.late -= dt) <= 0) this.stands(); return; }
-    if (this.says > 0 && (this.says -= dt) <= 0 && !o.plays(o.game.talk('luk/after'))) this.says = 0.5;
+    if (this.says > 0 && (this.says -= dt) <= 0 && !o.plays(this.talk('after'))) this.says = 0.5;
     // (half an hour later he is there again, also for somebody who never left the district; but nobody sees him come)
     if (this.done) { if (this.says <= 0 && !o.near(at, GONE) && o.visit.headBack(ID) <= 0) { this.done = this.spoke = false; this.tries = 0; o.fight.remove(foe); this.stands(); } return; }
     // beaten by him: everybody was taken off the floor, and he stands there again, a little kinder
