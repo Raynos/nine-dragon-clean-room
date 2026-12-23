@@ -7,7 +7,7 @@ import { Shape } from '../../look/parts/shape';
 import type { Shapes } from '../../zone/city/shapes';
 import { redBridge } from './bridge';
 import { bamboo, blades, cloudPine, hedge } from './plants';
-import { STOPS } from './things';
+import { STOPS } from './puts';
 import { RAILS, WALLS, edges, floor, gate, stairs, stoneLantern, teaHouse } from './stone';
 import { BRIDGE, CLOUDS, GATE, HEDGES, LAWNS, PIER, Y } from './where';
 
