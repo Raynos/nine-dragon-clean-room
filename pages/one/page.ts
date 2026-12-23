@@ -122,7 +122,7 @@ async function boot(): Promise<void> {
   const changes = (goes: Goes): boolean => {
     if (coarse || q.has('load') || !now || goes.mission === 'm1' && been.has('m1')) return false; const old = now; pause.shuts(); input.letGo(); input.blocked = true; now = null; if (location.search) history.replaceState(null, '', location.pathname);
     void (async () => {
-      const first = stands(goes, !goes.fresh && !!goes.mission && shelf?.getItem(AMID) === goes.mission); wait.textContent = 'Loading'; document.body.classList.add('loading'); /* (the still comes over the picture by itself, whatever the page does meanwhile. Under it nothing has to be made in small pieces) */ document.documentElement.dataset.shown = 'no'; await Promise.all([new Promise((r) => setTimeout(r, 60)), missionAt(goes)]); if (goes.mission) been.add(goes.mission);
+      const first = stands({ ...goes, spot: shelf?.getItem('spot') }, !goes.fresh && !!goes.mission && shelf?.getItem(AMID) === goes.mission); wait.textContent = 'Loading'; document.body.classList.add('loading'); /* (the still comes over the picture by itself, whatever the page does meanwhile. Under it nothing has to be made in small pieces) */ document.documentElement.dataset.shown = 'no'; await Promise.all([new Promise((r) => setTimeout(r, 60)), missionAt(goes)]); if (goes.mission) been.add(goes.mission);
       old.leave(); headsRest(); await Promise.resolve(); const card = (): number => (screen.renderer.info.memory as { total?: number }).total ?? 0; /* (what still stands goes first, the one he left longest ago before the other) */ while (kept.size && (single() || card() > WITH)) { kept.frees(); await Promise.resolve(); } if (card() > (kept.size ? WITH : FULL) || (/* (what still stands is not built again, and adds nothing) */ !(goes.place && kept.has(goes.place)) && ++changed >= OFTEN)) { opens(goes); return; } document.body.classList.add('loading'); if (!first.isConnected) document.body.append(first); dark(true); pause.begins(); await comesIn(goes, null); input.blocked = false;
     })().catch((e: unknown) => { console.error(e); if (goes.fresh && goes.mission) shelf?.setItem(ANEW, goes.mission); if (!anew(e)) again(); });
     return true;
@@ -178,8 +178,13 @@ async function boot(): Promise<void> {
 
   let town: Open | null = null, lies = 0;
   let covers = 0; const live = (): boolean => (run.phase === 'on' || !!town) && !covers;
-  const covered = async (work: () => Promise<void> | void): Promise<void> => {
-    covers++; dark(true); try { await new Promise((r) => setTimeout(r, 400)); if (!gone) await work(); const t = time; while (!gone && time === t) await new Promise((r) => setTimeout(r, 16)); } finally { covers--; if (!gone && !covers) dark(false); }
+  /** straight from the still into the picture, with no black in between */
+  const lifts = (): void => { const first = document.getElementById('first'); if (!first || first.classList.contains('gone')) return; if (!behind) { black.style.transition = 'none'; void black.offsetWidth; black.style.transition = ''; } first.classList.add('gone'); setTimeout(() => first.remove(), 900); };
+  /** `to`: it is a way to another part of the same place, a journey by the map. Then that part's first picture stands there meanwhile, as at a door, and goes when what is seen of it is whole */
+  const covered = async (work: () => Promise<void> | void, to?: { place: string; spot?: string; name: string }): Promise<void> => {
+    const rest = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms)); covers++; dark(true); if (to) { stands(to, false); wait.textContent = 'Loading'; document.body.classList.add('loading'); }
+    try { await rest(400); if (!gone) await work(); const t = time; while (!gone && time === t) await rest(16); if (to && !gone) await Promise.race([screen.shaders.all(() => screen.pictures), rest(10000)]); }
+    finally { covers--; if (!gone && !covers) { document.body.classList.remove('loading'); wait.textContent = ''; dark(false); lifts(); } }
   };
   const roam = async (f: NonNullable<typeof free>): Promise<void> => {
     const g = await open(f.place, f.open), spot = shelf?.getItem('spot'); step('made'); if (!had) await f.opens?.(g as Game); if (stand && !had) (stand as StandIn).game.settles(); step('opened'); /* (the page opened again: where he stood, or the nearest place by it that is good to stand on) */ const last = stood; stood = null; const before = last && last.place === goes.place ? f.rise?.(last.at) ?? footing(g, last) : null; g.put((spot && f.spot?.(spot)) || before || f.mark); game = g; haul.free = true; pays(g);
@@ -207,8 +212,7 @@ async function boot(): Promise<void> {
     void Promise.race([whole(), /* (only so that nobody waits for ever: what is not ready then is missing from the picture. But never he himself: when this was 15 s, he stood there twice as a hat and a face) */ new Promise((r) => setTimeout(r, 40000)).then(() => { const him = (game as OneGame | null)?.him?.group; return him && !gone ? screen.shaders.stands(him, () => screen.pictures) : undefined; })]).then(async () => {
       if (gone) return; /* (tools/open-pages.mjs counts until here) */ document.documentElement.dataset.shown = 'yes'; if (chosen) { wait.textContent = ''; input.blocked = true; if (!await chosen || gone) return; input.blocked = false; }
       veiled = false; if (free) shelf?.removeItem('spot'); /* (not before he is seen standing there: who shut the page while the street was loading stood somewhere else the next time) */ if (free) await new Promise((r) => setTimeout(r, 400)); if (gone) return; /* (his camera begins in the wall behind him, and comes out of it under the cover) */ document.body.classList.remove('loading'); wait.textContent = ''; if (!behind) dark(false);
-      // (straight from the still into the picture, with no black in between)
-      const first = document.getElementById('first'); if (first && !first.classList.contains('gone')) { if (!behind) { black.style.transition = 'none'; void black.offsetWidth; black.style.transition = ''; } first.classList.add('gone'); setTimeout(() => first.remove(), 900); }
+      lifts();
     });
   };
   run.on((e) => {

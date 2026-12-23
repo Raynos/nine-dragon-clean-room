@@ -35,7 +35,7 @@ export default {
     const go = (id: string): void => {
       const to = known.find((s) => s.id === id); if (!to || travels || fight.fighting || !o.calm) return;
       if (to.place !== o.place) { o.goes(to.place, to.spot); return; } const there = inCity ? spot(to.spot) : to.mark; if (!there || !o.covered) return;
-      travels = true; o.covered(async () => { if (inCity) await comesTo(there.at); game.put(there); }).catch((e: unknown) => console.warn('the journey failed', e)).finally(() => { travels = false; });
+      travels = true; o.covered(async () => { if (inCity) await comesTo(there.at); game.put(there); }, { place: to.place, spot: to.spot, name: to.name }).catch((e: unknown) => console.warn('the journey failed', e)).finally(() => { travels = false; });
     };
     const city: City = {
       open, done: (quest) => visit.quests.done(quest),

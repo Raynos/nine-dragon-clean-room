@@ -41,7 +41,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 body.titled #first, #first[data-place] { background-image: url(./first/city.webp); }
 /* (in the middle of a mission: only its name on the dark) */ #first[data-amid] { background: #0a0c0f; }
 #first[data-place="night-market"], body.titled #first[data-place="night-market"] { background-image: url(./first/night-market.webp); }
-#first[data-place="city"], body.titled #first[data-place="city"] { background-image: url(./first/square.webp); }
+#first:is([data-place="city"], [data-place="dragon-gate"]), body.titled #first:is([data-place="city"], [data-place="dragon-gate"]) { background-image: url(./first/square.webp); }
 .titled #first h1, .titled #rough, .titled #credits, .titled #wait { display: none; }
 /* (in a film or a talk the frames are away, and their menu button with them. A finger has no Escape) */
 #menu { display: none; position: fixed; z-index: 33; left: calc(10px + var(--safe-left, 0px)); top: calc(10px + var(--safe-top)); min-width: 48px; min-height: 48px; padding: 0 12px; font: 600 14px system-ui, sans-serif; color: #f3eee3; background: #0a0c0f9e; border: 0; border-radius: 24px; } @media (pointer: coarse) { .watches:not(.loading):not(.over) #menu { display: block; } }

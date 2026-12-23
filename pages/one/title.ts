@@ -5,7 +5,7 @@ import { Menu } from '../../src/menu/menu';
 import { credits } from '../../src/menu/pages/credits';
 import { settingsPage } from '../../src/menu/pages/settings';
 import type { Shelf } from '../../src/zone/saves';
-import { ARRIVES, HOME, outOf, placeName, PLACES, SEEN, TITLES } from './missions';
+import { ARRIVES, HOME, outOf, partOf, placeName, PLACES, SEEN, TITLES } from './missions';
 
 /** The page opens itself again on the way from one place to the next. Read by index.html before any script is there: no title then, and the last
  *  picture of the place he leaves stands there, going dark, until the next one is drawn */
@@ -16,9 +16,9 @@ export function still(canvas: HTMLCanvasElement): string | null {
   try { const c = document.createElement('canvas'), k = Math.min(1, 1280 / canvas.width); c.width = Math.round(canvas.width * k); c.height = Math.round(canvas.height * k); c.getContext('2d')!.drawImage(canvas, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.8); } catch { return null; }
 }
 /** The first picture of the place he goes to, with its name: it comes over the last picture of the one he leaves, and the page fades from it into the game (index.html does the same for the page's own first place) */
-export function stands(to: { place?: string; mission?: string }, amid: boolean): HTMLElement {
-  document.getElementById('first')?.remove(); const at = document.createElement('div'), name = to.place !== undefined ? placeName(to.place) : TITLES[to.mission!] ?? '';
-  at.id = 'first'; at.className = 'comes'; if (to.place !== undefined) at.dataset.place = to.place; else at.dataset.m = to.mission!.slice(1); if (amid) at.dataset.amid = ''; at.append(Object.assign(document.createElement('h1'), { textContent: name })); document.title = `Nine Dragon: ${name}`; document.body.append(at); return at;
+export function stands(to: { place?: string; /** where in the big city */ spot?: string | null; /** as it says on the sign there; left out: the place's own */ name?: string; mission?: string }, amid: boolean): HTMLElement {
+  document.getElementById('first')?.remove(); const at = document.createElement('div'), part = partOf(to.place ?? '', to.spot), name = to.name ?? (to.place !== undefined ? placeName(part) : TITLES[to.mission!] ?? '');
+  at.id = 'first'; at.className = 'comes'; if (to.place !== undefined) at.dataset.place = part; else at.dataset.m = to.mission!.slice(1); if (amid) at.dataset.amid = ''; at.append(Object.assign(document.createElement('h1'), { textContent: name })); document.title = `Nine Dragon: ${name}`; document.body.append(at); return at;
 }
 /** Where he was last, by his save: what the title says first, and what loads behind it */
 export interface Was { /** he has a save */ been: boolean; /** he stood in the city, or his mission is done: then in this place of it, and else he would go to this one */ inCity: boolean; place: string; /** what it is called where he stood: in the big city that is the district */ called: string; /** the mission he has begun and not finished */ midway: boolean; /** that one, or the first he has not done. None: he has done them all */ mission: string | null }
