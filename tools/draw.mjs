@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { WEBGPU, serve } from './built-page.mjs';
-import { ANYWAY, placeOf, windowOf } from './stills.mjs';
+import { ANYWAY, LOOKS, placeOf, windowOf } from './stills.mjs';
 
 const [where, file, out = 'out'] = process.argv.slice(2); if (!where || !file) { console.error('usage: node tools/draw.mjs <folder of the built game> <wish.json> <folder for the pictures>'); process.exit(2); }
 const wish = JSON.parse(readFileSync(file, 'utf8')), { width, height, phone } = windowOf(wish.view ?? '1280x720'), SMALL = { width: Math.round(width / 8), height: Math.round(height / 8) }, T0 = Date.now(), rest = (ms) => new Promise((done) => { setTimeout(done, ms); });
@@ -36,6 +36,7 @@ try {
   for (const [what, as] of wish.steps) { /* (a place by its metres may be written as in stills.mjs) */ const how = what === 'at' && typeof as === 'string' ? placeOf(as) : as;
     if (what === 'at') { say(`at ${typeof how === 'string' ? how : JSON.stringify(how)}:`, await page.evaluate(async (to) => { const g = window.one.game, m = typeof to === 'string' ? g.marks[to] : to, c = window.__city; if (!m) throw new Error(`there is no mark ${to}`); if (c) { await c.ground.round(m.at); await c.dress.round(m.at); } g.put(m);
       const t = performance.now(), waits = () => (c ? [...c.dress.all].filter(([, q]) => q === 'comes' || q.entering).map(([id]) => id) : []); let n = 0; do { window.one.frame(1 / 60); n++; await new Promise((r) => { setTimeout(r, 30); }); } while ((n < 30 || waits().length) && performance.now() - t < 120_000); return `${n} pictures, ${Math.round((performance.now() - t) / 1000)} s; dressed ${c ? [...c.dress.all.keys()].join(', ') : '-'}; still coming: ${waits().join(', ') || 'none'}`; }, how)); }
+    else if (what === 'look') await page.evaluate(LOOKS, how);
     else if (what === 'beat') { say(`the beat ${how}:`, await page.evaluate(async (beat) => { const o = window.one, r = o.run, t = performance.now(); if (!r.beats.some((b) => b.id === beat)) throw new Error(`this mission has no beat ${beat}`); r.begin(beat);
       const on = () => r.phase === 'on' && r.beat.id === beat && !o.veiled && !document.body.classList.contains('loading'); let n = 0; do { o.frame(1 / 60); n++; await new Promise((done) => { setTimeout(done, 30); }); } while (!on() && performance.now() - t < 240_000); if (!on()) throw new Error(`the beat ${beat} did not begin: ${r.phase}`); return `${Math.round((performance.now() - t) / 1000)} s, ${n} pictures`; }, how)); }
     else if (what === 'go') { say(`${how} s of the game, a picture`, await frames(Math.max(1, Math.round(how * 10)), 0.1), 'ms'); }

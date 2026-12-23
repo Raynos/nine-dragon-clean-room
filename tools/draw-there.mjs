@@ -21,7 +21,7 @@ const gh = async (...args) => (await run('gh', args, { cwd: resolve(import.meta.
 export function thereOf(wish, address, port, js = false) {
   const url = new URL(address); if (!['localhost', '127.0.0.1'].includes(url.hostname) || Number(url.port) !== Number(port) || !/^\/one\/?$/.test(url.pathname)) return { no: 'only the game itself, from the server for everybody' };
   for (const [k, v] of url.searchParams) if (!/^[\w-]+$/.test(k) || !/^[\w.,-]*$/.test(v)) return { no: `${k}= in its address may be something of this Mac` };
-  const own = wish.steps.find(([what]) => !['at', 'beat', 'go', 'wait', 'shot', ...(js ? ['js'] : [])].includes(what)); if (own || wish.save) return { no: `${own ? own[0] : 'save'}= stays here` };
+  const own = wish.steps.find(([what]) => !['at', 'look', 'beat', 'go', 'wait', 'shot', ...(js ? ['js'] : [])].includes(what)); if (own || wish.save) return { no: `${own ? own[0] : 'save'}= stays here` };
   const files = [], there = { page: `/one/${url.search}`, view: wish.view, steps: wish.steps.map(([what, how]) => (what === 'shot' ? [what, String(files.push(how))] : [what, how])) }, wrong = unfit(JSON.stringify(there));
   return wrong.length ? { no: `it ${wrong.join(', ')}, and everybody can read it there` } : { files, wish: there };
 }
@@ -52,11 +52,11 @@ if (import.meta.main && process.argv[2] === '--takes') {
   // (the job's own first step: the wish comes from the file GitHub lays down, not through a line of the shell, and is not in the log)
   const { inputs } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')), no = refusedThere(inputs); if (no) { console.log(`::error::${no}`); process.exit(1); } writeFileSync(process.argv[3], inputs.wish); console.log('looked through');
 } else if (import.meta.main) {
-  /* (only here: stills.mjs itself asks this file while it runs, and the two would wait for each other) */ const { addressOf, wishOf } = await import('./stills.mjs'), port = process.env.PAGES_PORT ?? 47353;
-  const words = process.argv.slice(2), commit = words.find((w) => w.startsWith('commit='))?.slice(7); let is;
-  try { const wish = wishOf(words.filter((w) => !w.startsWith('commit='))); is = thereOf(wish, addressOf(wish.page), port, true); if (is.no) throw new Error(is.no); } catch (e) { console.error(e.message); process.exit(2); }
+  /* (only here: stills.mjs itself asks this file while it runs, and the two would wait for each other) */ const { addressOf, noteThere, wishOf } = await import('./stills.mjs'), port = process.env.PAGES_PORT ?? 47353;
+  const words = process.argv.slice(2), commit = words.find((w) => w.startsWith('commit='))?.slice(7); let is, wish;
+  try { wish = wishOf(words.filter((w) => !w.startsWith('commit='))); is = thereOf(wish, addressOf(wish.page), port, true); if (is.no) throw new Error(is.no); } catch (e) { console.error(e.message); process.exit(2); }
   for (let said = false; ; said = true) {
-    if (await roomThere().catch(() => false)) try { console.log((await drawsThere(is, commit)).join('\n')); break; } catch (e) { /* (somebody else was quicker by a second) */ if (!/No room for this one/.test(e.message)) { console.error(e.message); process.exit(1); } }
+    if (await roomThere().catch(() => false)) try { console.log((await drawsThere(is, commit)).join('\n')); noteThere(wish, 'asked', true); break; } catch (e) { /* (somebody else was quicker by a second) */ if (!/No room for this one/.test(e.message)) { noteThere(wish, 'asked', false, e.message); console.error(e.message); process.exit(1); } }
     if (!said) console.log('GitHub is full with ours: this one waits for its turn.'); await rest(30 + 30 * Math.random());
   }
 }

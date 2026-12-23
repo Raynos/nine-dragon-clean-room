@@ -10,6 +10,8 @@
 //   at=west-market/stop    puts him there in the city and goes on as soon as everything round him stands: no waiting by guess, no loop of your own. Also at=x,y,z,facing[,yaw[,pitch]],
 //                          in metres and degrees (0 south, 90 east, 180 north; the lens looks the way he does unless yaw says otherwise). Wishes with at=, go=, wait= and shot= alone go on
 //                          in a page that is open already, whoever opened it: 1 s instead of 20. A page is only used again while its files are as they are on the disk
+//   look=90,-5             the lens turns where he stands, in degrees as in at= (yaw, then pitch if you like). Several views of one place are ONE wish, with one opening:
+//                          at=west-market/stop go=1.5 shot=a.png look=90 shot=b.png look=180,-10 shot=c.png
 //   beat=lamps             a mission goes to that beat in the same page, as if it were opened there: page='/one/?m=16&at=supper' go=1.5 shot=a.png beat=lamps go=1.5 shot=b.png
 //                          Wishes for later beats of the mission that is open go on in its page by themselves
 //   main=1                 what is pushed to main will do for this picture: while more than 20 wishes wait, one of GitHub's machines draws it (tools/draw-there.mjs)
@@ -22,6 +24,7 @@
 //                          printed, or Playwright's storageState
 //
 // A picture is taken only when the page has uncovered itself; if a beat holds it dark on purpose, that is said.
+// At most two wishes of one helper wait at a time: a third takes the place of his oldest that nobody has begun, and both say so (the lead, 23 December).
 // It ends when your pictures are there, with what the page said and its faults: 0 for well, 1 when something failed. Wishes without
 // `press` and `js` for the same page and window share one opening of it. One browser takes them all and stays open: the first to come
 // starts it, it stands before all others in the line, and closes when nobody has asked for ten minutes. A wish has 100 s: one place, one look; after 120 s
@@ -59,6 +62,10 @@ export function placeOf(how) {
   if (/^[a-z]/i.test(how)) return how; const n = how.split(',').map(Number); if (n.length < 4 || n.length > 6 || !n.every(Number.isFinite)) throw new Error(`at= is the name of a place, or x,y,z,facing[,yaw[,pitch]] in metres and degrees: ${how}`);
   const [x, y, z, facing, yaw, pitch] = n, turn = (d) => d * Math.PI / 180; return { at: { x, y, z }, facing: turn(facing), ...(yaw === undefined ? {} : { yaw: turn(yaw) + Math.PI }), ...(pitch === undefined ? {} : { pitch: turn(pitch) }) };
 }
+/** which way the lens looks: yaw and pitch in degrees, as in at= */
+export function lookOf(how) { const n = how.split(',').map(Number); if (!how || n.length > 2 || !n.every(Number.isFinite)) throw new Error(`look= is yaw[,pitch] in degrees: ${how}`); return { yaw: n[0] * Math.PI / 180 + Math.PI, ...(n.length > 1 ? { pitch: n[1] * Math.PI / 180 } : {}) }; }
+/** Runs in the page: the lens looks there, and has come to rest */
+export const LOOKS = (to) => { const o = window.one, cam = o?.game?.cam; if (!cam) throw new Error('look= is for the game: this page has no lens of his'); Object.assign(cam, to); for (let i = 0; i < 12; i++) o.frame(1 / 60); return 1; };
 /** Runs in the page: he stands there, and what is round him is dressed. Says how long it took, or what is still missing after so many seconds */
 export const STANDS = async (to, most = 40) => {
   const o = window.one, g = o?.game, c = window.__city, t = performance.now(), secs = () => (performance.now() - t) / 1000; if (!g || !c) throw new Error('at= is for the city: this page has none'); const m = typeof to === 'string' ? g.marks[to] : to;
@@ -89,7 +96,7 @@ export function wishOf(words) {
     const at = word.indexOf('='), what = word.slice(0, at), how = word.slice(at + 1);
     if (what === 'page') wish.page = how; else if (what === 'view') wish.view = how; else if (what === 'phone') wish.phone = how !== '0'; else if (what === 'alone') wish.alone = how !== '0'; else if (what === 'main') wish.main = how !== '0'; else if (what === 'mended') wish.mended = how !== '0'; else if (what === 'save') wish.save = saveOf(readFileSync(how, 'utf8'));
     else if (what === 'go' || what === 'wait') { if (!(Number(how) >= 0)) throw new Error(`${what} needs seconds: ${word}`); wish.steps.push([what, Number(how)]); }
-    else if (what === 'press' || what === 'js') wish.steps.push([what, how]); else if (what === 'at') wish.steps.push([what, placeOf(how)]); else if (what === 'beat') { if (!/^[\w-]+$/.test(how)) throw new Error(`beat= is the name of a beat: ${word}`); wish.steps.push([what, how]); }
+    else if (what === 'press' || what === 'js') wish.steps.push([what, how]); else if (what === 'at') wish.steps.push([what, placeOf(how)]); else if (what === 'look') wish.steps.push([what, lookOf(how)]); else if (what === 'beat') { if (!/^[\w-]+$/.test(how)) throw new Error(`beat= is the name of a beat: ${word}`); wish.steps.push([what, how]); }
     else if (what === 'shot') { if (!/\.(png|jpe?g)$/.test(how)) throw new Error(`a picture ends in .png or .jpg: ${word}`); wish.steps.push([what, resolve(how)]); }
     else throw new Error(`unknown: ${word}`);
   }
@@ -200,6 +207,16 @@ async function browser(n = 0) {
 
 /** whose wish it is: the helper's folder, as the picture's path names it */
 export const whose = (w) => { const path = w.steps.find(([what]) => what === 'shot')?.[1] ?? ''; return /scratchpad\/([^/]+)\//.exec(path)?.[1] ?? dirname(path); };
+/** ... and '' when that folder belongs to nobody alone */ const helperOf = (w) => (/scratchpad\/[^/]+\//.test(w.steps.find(([what]) => what === 'shot')?.[1] ?? '') ? whose(w) : '');
+/** Which of a helper's wishes make room for his new one, so that two of his wait at most: his oldest that no browser has begun (`taken`: the numbers of those that are begun) */
+export const crowd = (all, mine, taken = new Set()) => { const who = helperOf(mine), his = who ? all.filter((w) => w.id !== mine.id && !taken.has(w.id) && helperOf(w) === who).sort((a, b) => a.at - b.at) : []; return his.slice(0, Math.max(0, his.length - 1)); };
+/** the places a wish looks at, by name: marks, metres to the nearest ten, or a mission's beat */
+export const spotsOf = (w) => { const m = missionOf(addressOf(w.page)), tens = (v) => Math.round(v / 10) * 10; if (m) return [`mission ${new URL(m.url).searchParams.get('m')}${m.at ? ` at ${m.at}` : ''}`];
+  return [...new Set(w.steps.flatMap(([what, how]) => (what === 'at' ? [typeof how === 'string' ? how : `${tens(how.at.x)},${tens(how.at.y)},${tens(how.at.z)}`] : what === 'js' ? [...how.matchAll(/\bmarks\[['"]([\w/-]+)['"]\]/g)].map((x) => x[1]) : [])))]; };
+/** `book`: [who, place, when] of the last ten minutes. Gives the book with this wish in it, and a word when he had asked for the same place already */
+export const twiceAt = (book, w, now = Date.now()) => { const who = whose(w), left = book.filter(([, , at]) => now - at < 600_000), spots = spotsOf(w), was = left.filter(([name, spot]) => name === who && spots.includes(spot)).at(-1);
+  return { book: [...left, ...spots.map((spot) => [who, spot, now])], says: was ? `(You asked for ${was[1]} ${Math.max(1, Math.round((now - was[2]) / 60_000))} min ago as well. Several views of one place go into one wish, with one opening of the page: ${/^mission/.test(was[1]) ? "page='/one/?m=...&at=...'" : `at=${was[1]}`} go=1.5 shot=a.png look=90 shot=b.png look=180,-10 shot=c.png)` : '' }; };
+/** who let GitHub draw, and what came of it: there.txt beside the wishes */ export const noteThere = (w, how, ok, why = '') => { try { mkdirSync(folder, { recursive: true }); appendFileSync(join(folder, 'there.txt'), `${JSON.stringify({ at: new Date().toISOString().slice(0, 19), who: whose(w), how, ok, why: why.slice(0, 200) })}\n`); } catch { /* only a note */ } };
 /** does it go before all others? Its folder or a piece of its page's address stands in `first.json` beside the wishes: only on the lead's word */
 export const ahead = (w, names) => (names ?? []).some((name) => whose(w) === name || w.page.includes(name));
 /** Whoever has waited longest comes first, but nobody with more than two at a time: a caller's third and later wishes stand behind everybody's first two (the lead, 22 December 23:50).
@@ -313,7 +330,7 @@ async function take() {
         for (const s of round.steps) {
           if (Date.now() - from > 100_000) throw new Error('over 100 s: others wait. Ask for one place and one look at a time');
           const most = Math.max(0, 101 - (Date.now() - from) / 1000);   // (a wait of 1500, meant as ms, once kept a browser from everybody for 25 minutes)
-          if (s.what === 'beat') await begins(ab, s.how); else if (s.what === 'at') said[s.for].push(JSON.parse(await ab('eval', `(${STANDS})(${JSON.stringify(s.how)})`))); else if (s.what === 'go') { if (mission) await ab('eval', `one.go(${s.how}).then(()=>1)`); else await pause(Math.min(s.how, most)); }
+          if (s.what === 'beat') await begins(ab, s.how); else if (s.what === 'look') await ab('eval', `(${LOOKS})(${JSON.stringify(s.how)})`); else if (s.what === 'at') said[s.for].push(JSON.parse(await ab('eval', `(${STANDS})(${JSON.stringify(s.how)})`))); else if (s.what === 'go') { if (mission) await ab('eval', `one.go(${s.how}).then(()=>1)`); else await pause(Math.min(s.how, most)); }
           else if (s.what === 'wait') await pause(Math.min(s.how, most)); else if (s.what === 'press') await ab('press', s.how);
           else if (s.what === 'js') said[s.for].push(await ab('eval', s.how));
           else {
@@ -352,9 +369,13 @@ async function ask(words) {
   /* (many wait, and what is on main will do: one of GitHub's machines. Whatever goes wrong there, it is taken here) */
   if (waiting().length > MANY) { const { thereOf, roomThere, drawsThere } = await import('./draw-there.mjs'), there = thereOf(wish, addressOf(wish.page), PORT);
     if (!wish.main) { if (!there.no) console.log(advice(words, partsOf(wish), openHere(partsOf(wish)), waiting().length)); }
-    else if (there.no) console.log(`(not for GitHub: ${there.no})`); else try { if (await roomThere()) { console.log((await drawsThere(there)).join('\n')); process.exit(0); } console.log('(GitHub has no machine free for it now)'); } catch (e) { console.log(`(taken here after all: ${String(e.stderr || e.message).trim().slice(0, 300)})`); } }
+    else if (there.no) { noteThere(wish, 'main=1', false, there.no); console.log(`(not for GitHub: ${there.no})`); } else try { if (await roomThere()) { console.log((await drawsThere(there)).join('\n')); noteThere(wish, 'main=1', true); process.exit(0); } noteThere(wish, 'main=1', false, 'no machine free'); console.log('(GitHub has no machine free for it now)'); } catch (e) { noteThere(wish, 'main=1', false, String(e.message)); console.log(`(taken here after all: ${String(e.stderr || e.message).trim().slice(0, 300)})`); } }
   const id = `${Date.now()}-${process.pid}`, mine = join(folder, `wish-${id}.json`), done = join(folder, `done-${id}.json`);
-  write(mine, { ...wish, id, at: Date.now(), pid: process.pid }); const drop = () => rmSync(mine, { force: true });
+  const PLACES = join(folder, 'places.json'), { book, says } = twiceAt(read(PLACES) ?? [], wish); try { write(PLACES, book); } catch { /* only a note */ } if (says) console.log(says);
+  write(mine, { ...wish, id, at: Date.now(), pid: process.pid });
+  for (const w of crowd(waiting(), { ...wish, id }, new Set(others().flatMap((l) => l.wishes)))) { const its = w.steps.find(([what]) => what === 'shot')[1]; rmSync(join(folder, `wish-${w.id}.json`), { force: true });
+    write(join(folder, `done-${w.id}.json`), { ok: false, said: ['Not taken: a newer wish of yours came, and at most two of one helper wait. It took the place of this one, your oldest. Put several views into one wish (look=, at=, beat=).'], shared: 1 }); console.log(`(Two of yours were waiting already: this one takes the place of the oldest, for ${its})`); }
+  const drop = () => rmSync(mine, { force: true });
   process.on('exit', drop); for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
   let told = 0, tries = 0;
   for (;;) {

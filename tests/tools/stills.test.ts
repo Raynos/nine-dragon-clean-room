@@ -8,7 +8,7 @@ import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
 import { refusedThere, sealed, thereOf } from '../../tools/draw-there.mjs';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, advice, ahead, answered, beatFor, clean, counted, follows, heavy, helps, home, matters, most, old, partsOf, placeOf, portOf, queue, refused, roomy, rounds, saved, saveOf, scriptOf, whose, windowOf, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, advice, ahead, answered, beatFor, clean, counted, crowd, follows, heavy, helps, home, matters, most, old, partsOf, placeOf, portOf, queue, refused, roomy, rounds, saved, saveOf, scriptOf, twiceAt, whose, windowOf, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -151,4 +151,13 @@ test('takes a small window for a phone, unless phone=0 says that it is a compute
   const of = (...more: string[]) => wishOf(['page=/one/?city=city', ...more, 'shot=/a.png']).view, phone = (...more: string[]) => windowOf(of(...more)).phone;
   expect([phone(), phone('view=390x844'), phone('view=844x390'), phone('view=500x450'), phone('view=390x844', 'phone=0'), phone('phone=0', 'view=390x844')]).toEqual([false, true, true, false, false, false]);
   expect(windowOf(of('view=390x844', 'phone=0'))).toMatchObject({ width: 390, height: 844 }); expect(of('view=390x844', 'phone=0')).not.toBe(of('view=390x844')); expect(() => of('phone=1')).toThrow('phone');
+});
+
+test('lets two wishes of a helper wait, and says when he asks for the same place again', () => {
+  const of = (id: string, at: number, who = 'hud', place = 'at=dragon-gate/start') => ({ ...wishOf(['page=/one/?city=city', place, `shot=/x/scratchpad/${who}/${id}.png`]), id, at }), ids = (l: { id: string }[]) => l.map((w) => w.id), two = [of('b', 2), of('a', 1), of('x', 0, 'page')];
+  expect(ids(crowd([of('a', 1), of('x', 0, 'page')], of('c', 3)))).toEqual([]); expect(ids(crowd([...two, of('c', 3)], of('c', 3)))).toEqual(['a']); expect(ids(crowd(two, of('c', 3), new Set(['a'])))).toEqual([]);
+  // (a folder many share is nobody's: there no wish takes another's place)
+  const all = ['a', 'b', 'c'].map((id, at) => ({ ...wishOf(['page=/one/', `shot=/shots/${id}.png`]), id, at })); expect(crowd(all, all[2])).toEqual([]);
+  const first = twiceAt([], of('a', 0), 1000); expect(first.says).toBe(''); expect(twiceAt(first.book, of('b', 0), 200_000).says).toContain('dragon-gate/start 3 min ago'); expect(twiceAt(first.book, of('b', 0, 'page'), 200_000).says).toBe(''); expect(twiceAt(first.book, of('b', 0), 700_000).says).toBe('');
+  expect(wishOf(['page=/one/?city=city', 'look=180,0', 'shot=/a.png']).steps[0]).toEqual(['look', { yaw: 2 * Math.PI, pitch: 0 }]); expect(() => wishOf(['page=/one/', 'look=left', 'shot=/a.png'])).toThrow('look=');
 });
