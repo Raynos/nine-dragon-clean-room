@@ -12,7 +12,7 @@ export function bare(s: Shape, glow: Shape, o: { deep: number; high?: number; li
   const wall = (p: V3, q: V3): void => { const at = (v: V3, k: number): V3 => [v[0], k, v[2]]; s.quad(at(p, y), at(q, y), at(q, 1.3), at(p, 1.3), W.jade, { v0: 0 }); s.quad(at(p, 1.36), at(q, 1.36), at(q, h), at(p, h), W.tile, { v0: 1.36 }); s.quad(at(p, 1.3), at(q, 1.3), at(q, 1.36), at(p, 1.36), W.line); };
   // (each from its left end to its right, as one sees it from inside)
   wall([-a, 0, z0], [-b, 0, z1]); wall([-b, 0, z1], [b, 0, z1]); wall([b, 0, z1], [a, 0, z0]);
-  for (const z of [z1 * 0.32, z1 * 0.74]) { s.box([-0.85, h - 0.09, z - 0.07], [0.85, h - 0.03, z + 0.07], W.enamel, { bevel: 0.01 }); glow.tube([[-0.78, h - 0.115, z], [0.78, h - 0.115, z]], 0.02, white, 6, true); s.lamp({ at: [0, h - 0.4, z], colour: o.warm ? [1, 0.8, 0.58] : [0.84, 0.95, 1], power: 26 * (o.lit ?? 1), reach: 7, kind: 'room' }); }
+  for (const z of [z1 * 0.32, z1 * 0.74]) { s.box([-0.85, h - 0.09, z - 0.07], [0.85, h - 0.03, z + 0.07], W.enamel, { bevel: 0.01 }); glow.tube([[-0.78, h - 0.115, z], [0.78, h - 0.115, z]], 0.02, white, 6, true); s.lamp({ at: [0, h - 0.4, z], colour: o.warm ? [1, 0.8, 0.58] : [0.84, 0.95, 1], power: 15 * (o.lit ?? 1), reach: 7, kind: 'room', inside: true }); }
 }
 /** Somebody asleep in a bed of the art set, turned to the wall: what the blanket shows, and the back of a head. Head at -x, the mattress' top at .68 */
 export function sleeper(s: Shape, seed = 0): void {

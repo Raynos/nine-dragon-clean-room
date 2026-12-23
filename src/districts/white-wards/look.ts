@@ -13,7 +13,7 @@ import { AT, on, toCity } from './where';
 import { zone } from './zone';
 
 /** how bright each is at its brightest, and how much of that a breath takes. Slow, soft and never dark: nobody shall have to look away */
-const LIGHTS = { 'wards-cold': { colour: L.cold, power: 2.3, deep: 0.3 }, 'wards-tooth': { colour: L.tooth, power: 2.6, deep: 0.16 }, 'wards-eye': { colour: L.eye, power: 2.8, deep: 0.16 }, 'wards-foot': { colour: L.foot, power: 2.2, deep: 0.16 } } as const satisfies Record<string, { colour: RGB; power: number; deep: number }>;
+const LIGHTS = { 'wards-air': { colour: [0.5, 1, 0.82], power: 1.5, deep: 0.8 }, 'wards-cold': { colour: L.cold, power: 2.3, deep: 0.3 }, 'wards-tooth': { colour: L.tooth, power: 2.6, deep: 0.16 }, 'wards-eye': { colour: L.eye, power: 2.8, deep: 0.16 }, 'wards-foot': { colour: L.foot, power: 2.2, deep: 0.16 } } as const satisfies Record<string, { colour: RGB; power: number; deep: number }>;
 const SIGNS: Readonly<Record<string, keyof typeof LIGHTS>> = { tooth: 'wards-tooth', eye: 'wards-eye', foot: 'wards-foot' };
 /** where the click comes from: between the two rooms with the beds */ const WARD = toCity(on(3.5, 0, 1.2, -1.5));
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
@@ -22,9 +22,13 @@ export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   for (const name of Object.keys(LIGHTS)) { const material = new THREE.MeshBasicNodeMaterial(); material.name = name; lit.push({ name, material, now: 1 }); for (const g of take(name)) { const m = new THREE.Mesh(g, material); m.name = name; m.castShadow = false; things.push(m); } }
   let art: Props | null = null; if (typeof document !== 'undefined') try { art = await props(); things.push(...art.things); } catch (e) { console.warn('the White Wards have no beds:', e); }
   const shine = (dt: number): void => { for (const q of lit) { const { colour, power, deep } = LIGHTS[q.name as keyof typeof LIGHTS], to = off.has(q.name) ? 0.04 : 1; q.now += (to - q.now) * Math.min(1, dt * 7); q.material.color.setRGB(colour[0], colour[1], colour[2]).multiplyScalar(power * q.now * (1 - deep * (1 - breath.swell))); } }; shine(0);
+  // the light on the walls goes with what gives it: the tubes' with the breath, softly, a sign's with its sign
+  const same = (a: RGB, b: RGB): boolean => a.every((v, i) => Math.abs(v - b[i]!) < 1e-6), goes: { i: number; by: { now: number } | null }[] = [];
+  for (const [i, l] of drawn.lamps.entries()) { const sign = l.kind === 'sign' ? Object.values(SIGNS).find((n) => same(l.colour, LIGHTS[n].colour)) : undefined; if (sign) goes.push({ i, by: lit.find((q) => q.name === sign)! }); else if (l.inside || same(l.colour, L.cold)) goes.push({ i, by: null }); }
   return {
     ...drawn, at: AT, look: { ...look, shapes }, things, zone,
     draw(dt) { const clicks = breath.tick(Math.min(dt, EVERY / 2)); shine(dt); art?.breathes(breath.swell); if (clicks && here) Sounds.now?.play('xp_tick', { pos: { ...WARD }, volume: 0.55, pitch: 0.55 }); },
+    carries(hands) { for (const { i, by } of goes) hands.level(i, by ? by.now : 0.8 + 0.2 * breath.swell); },
     // (it is heard only while there is a game: not under a menu's picture of the city)
     begin() { here = true; return { stop() { here = false; } }; },
     // mission 14 turns a sign off for a second: 'off' and 'on'

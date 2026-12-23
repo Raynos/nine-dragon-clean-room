@@ -28,7 +28,7 @@ describe('White Wards', () => {
     for (let bay = -1; bay <= 13; bay++) for (const x of [-3, -1.5, 0]) { const p = on(bay, x, 0, 4.35); expect(hit(p[0], p[1], p[2], 0.05), `rail ${bay} at ${x}`).toBe(true); }
   });
   it('has what glows on its own front, and nothing in the middle of the hollow', () => {
-    for (const name of ['wards-cold', 'wards-tooth', 'wards-eye', 'wards-foot']) { const all = cut(made.look.shapes[name]!, 200); expect(all.length, name).toBeGreaterThan(0); for (const g of all) { const p = g.getAttribute('position')!; for (let i = 0; i < p.count; i += 7) expect(Math.hypot(p.getX(i), p.getZ(i)), name).toBeGreaterThan(16); } }
+    for (const name of ['wards-air', 'wards-cold', 'wards-tooth', 'wards-eye', 'wards-foot']) { const all = cut(made.look.shapes[name]!, 200); expect(all.length, name).toBeGreaterThan(0); for (const g of all) { const p = g.getAttribute('position')!; for (let i = 0; i < p.count; i += 7) expect(Math.hypot(p.getX(i), p.getZ(i)), name).toBeGreaterThan(16); } }
   });
   it('is measured in the city it stands in', () => { expect(floorOf(-1)).toBeCloseTo(0.04); expect(toCity(on(6, 0, 0, 0)).y).toBeCloseTo(337.75, 1); });
 });

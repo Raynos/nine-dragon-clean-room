@@ -4,7 +4,7 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { W } from './paint';
 
 /** what is lit by itself, each in a mesh of its own colour */
-export interface Glow { cold: Shape; tooth: Shape; eye: Shape; foot: Shape }
+export interface Glow { /** the air that forty machines draw, in a glass pipe */ air: Shape; cold: Shape; tooth: Shape; eye: Shape; foot: Shape }
 
 const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 /** a soft body through rings of points, each ring as many, anticlockwise seen from above, the lowest ring first */
