@@ -21,7 +21,7 @@ async function goes(w, [x, z], near = 0.5, secs = 8) {
 }
 /** his line to that iron: he turns to it, and presses once; and once more from a step nearer, if nothing took it */
 async function line(w, what, { at, floor }) {
-  let v = {}; for (let i = 0; i < 3; i++) { await looks(w, ...at); await w.wait(300); await w.key('KeyQ'); await w.wait(3000); v = await w.is(); if (Math.abs(v.y - floor) < 0.6) break; w.say('   not yet:', w.text(v)); const s = await w.is(); await goes(w, [s.x + (at[0] - s.x) * 0.2, s.z + (at[1] - s.z) * 0.2], 0.4, 2); }
+  let v = {}; for (let i = 0; i < 3; i++) { await looks(w, ...at); /* (a high one he looks up at, or his line doesn't find it) */ await w.p.evaluate((floor) => { const { hero, cam } = window.one.game, up = floor - hero.pos.y; if (up > 8) cam.pitch = Math.atan2(up, 6); }, floor); await w.wait(900); await w.key('KeyQ'); await w.wait(3000); v = await w.is(); if (Math.abs(v.y - floor) < 0.6) break; w.say('   not yet:', w.text(v)); const s = await w.is(); await goes(w, [s.x + (at[0] - s.x) * 0.2, s.z + (at[1] - s.z) * 0.2], 0.4, 2); }
   return w.check(`his line brings him ${what}`, Math.abs(v.y - floor) < 0.6, w.text(v));
 }
 export default [
