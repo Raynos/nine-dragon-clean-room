@@ -23,6 +23,11 @@ settles(() => {
   openSpots = Object.fromEntries(CARDS.filter((c) => c.open).flatMap((c) => Object.entries(c.spots).map(([k, m]) => [`${c.id}/${k}`, m] as const))); some = Object.keys(openSpots).length > 0;
   up = [...CARDS.filter((c) => !some || c.open).flatMap((c) => ((at) => (at ? [at] : Object.values(c.spots)))(c.spots.rise ?? c.spots.start ?? c.spots.stop)), ...(some ? [] : [HOME, ...Object.entries(STARTS).flatMap(([id, m]) => (id === 'start' ? [] : [m]))])];
 });
+/** Where he will stand once it is built, so that this place is built and no other: the spot he travels to by its name, or else where he was when he was last here; null: where one starts.
+ *  (Only the second was known here. So on the way from the street to Temple Street the square was laid out first, and then Temple Street, 2 s more: 23 December 2026) */
+export function firstAt(at: string, told: { /** the name he travels by */ comes?(): string | null; stood?(): { x: number; y: number; z: number } | null }): { x: number; y: number; z: number } | null {
+  if (at !== 'start') return null; const name = told.comes?.(), there = name ? spot(name) : null; return there?.at ?? (came.byName ? null : told.stood?.() ?? null);
+}
 /** the nearest of them, for whoever was beaten at `at`. A floor up or down counts double */
 export const nearest = (at: { x: number; y: number; z: number }): Mark => { const far = ({ at: b }: Mark): number => Math.hypot(b.x - at.x, (b.y - at.y) * 2, b.z - at.z); return up.reduce((a, b) => (far(b) < far(a) ? b : a)); };
 /** where he comes in: there, once the square is open, or else at the nearest place to get up. (Never asked of `nearest` alone: it knows only the places after a defeat) */

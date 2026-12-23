@@ -1,7 +1,7 @@
 // He opens the page again where he stood in the city: every mark of every open district is still there for its camps, bosses and shops, which find them by name.
 import { expect, test } from 'vitest';
 import { CARDS, settle } from '../../src/zone/city/district';
-import { MARKS, marksFor, nearest } from '../../src/zone/city/marks';
+import { came, firstAt, MARKS, marksFor, nearest } from '../../src/zone/city/marks';
 
 const open = CARDS.filter((c) => c.open), names = open.flatMap((c) => Object.keys(c.spots).map((k) => `${c.id}/${k}`));
 test('there are districts to come back to', () => { expect(open.length).toBeGreaterThan(2); expect(names.length).toBeGreaterThan(20); });
@@ -21,4 +21,11 @@ test('his spot stays when the cards settle again, before and after a mission', (
 test('he never gets up where a keeper stands, behind a counter', () => {
   settle(() => true); const kept = CARDS.filter((c) => c.open).flatMap((c) => Object.entries(c.spots).filter(([k]) => /keeper/.test(k)).map(([k, m]) => [`${c.id}/${k}`, m.at] as const)), bad = kept.filter(([, at]) => nearest(at).at === at).map(([k]) => k); settle(() => false);
   expect(kept.length).toBeGreaterThan(2); expect(bad).toEqual([]);
+});
+// (23 December: on the way from the street to Temple Street by the map the square was laid out first, and then Temple Street, 2 s more)
+test('whoever travels by a name has the city built there, and not where he was, nor at the square', () => {
+  const was = { x: 1, y: 250, z: 2 }, stood = () => was, to = names.find((n) => n.endsWith('/stop'))!;
+  expect(firstAt('start', { comes: () => to, stood })).toEqual(MARKS[to]!.at); expect(came.byName).toBe(true);
+  /* (a spot that is not there, or none) */ for (const comes of [() => 'nowhere/stop', () => null]) { came.byName = false; expect(firstAt('start', { comes, stood })).toEqual(was); expect(came.byName).toBe(false); }
+  expect(firstAt('start', {})).toBe(null); expect(firstAt('dragon-gate/start', { comes: () => to, stood })).toBe(null);
 });

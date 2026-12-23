@@ -153,7 +153,7 @@ async function boot(): Promise<void> {
   const pays = (g: PlayedGame): void => { haul.joins(g.fight); if (lit.has(g)) return; lit.add(g); const lies = new HaulView(haul, () => (g as Partial<{ feet: PlayedGame['hero']['pos'] }>).feet ?? g.hero.pos, () => game === g, (s) => audio.play(s)); g.scene.add(lies.group); g.extras.add(lies); };
   const said: { cue?: string; sound?: string; beat: string }[] = []; let game: PlayedGame | null = null, playing: Playing | null = null, passer: number | null = null;
   const told = {
-    /** gates and ways out that open after a mission ask this */ done, stood: () => (visit.spot.on === 'city' ? { ...visit.spot.at } : null),
+    /** gates and ways out that open after a mission ask this */ done, stood: () => (visit.spot.on === 'city' ? { ...visit.spot.at } : null), comes: () => shelf?.getItem('spot') ?? null,
     story: {
       mark: (name: string, option: string) => visit.quests.mark(mission.id, name, option), /* ('m7/forty': what he chose in an earlier mission) */ chose: (name: string) => { const [of, own] = name.includes('/') ? name.split('/') as [string, string] : [mission.id, name]; return visit.quests.chose(of, own); },
       count: (line: string) => visit.counter.of(line), click: (line: string, by = 1) => visit.counter.click(line, by), enter: (scene: string | null) => words.enter(scene), said: (scene: string, line?: string) => words.said(scene, line),
