@@ -1,6 +1,7 @@
 // A finished head on the game's own body. The body's clips and its acting face stay as they are: this reads the neck, the
 // head, the eyes and the moves of the mouth from them and gives them to the head, which has its own names for them.
 import * as THREE from 'three/webgpu';
+import { ends } from '../draw/ends';
 import { readHead } from './file';
 import { lookOf, Person } from './person';
 import { Ground } from './sway';
@@ -102,7 +103,7 @@ export class Worn {
   private takeOff(): void {
     this.old = false; if (this.tone) dye(this.body, this.tone);
     // (they leave the graphics card as well: in no scene any more, nothing would free them when the place goes. 25 MB a visit in all)
-    for (const m of this.body.meshes) if (m.name === 'head' || m.name === 'eyeShade') { this.body.group.remove(m); (m as THREE.Mesh).geometry.dispose(); }
+    for (const m of this.body.meshes) if (m.name === 'head' || m.name === 'eyeShade') { this.body.group.remove(m); ends(m); }
     for (const piece of this.body.costume) {
       if (this.keep || piece.part !== 'hat') continue;
       const mesh = this.body.meshes.find((m) => m.name === piece.mesh) as THREE.Mesh | undefined, index = mesh?.geometry.index; if (!index) continue;

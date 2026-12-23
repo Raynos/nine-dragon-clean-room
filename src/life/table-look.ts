@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import type { Extra, Game } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import type { Solid } from '../core/place';
+import { ends } from '../draw/ends';
 import type { BaseId } from '../game/items';
 import type { GangRole } from '../hero/gang';
 import type { Outfit, RGB } from '../hero/garments';
@@ -120,5 +121,5 @@ export class TableLook implements Extra {
       dealer.st.contact = on ? { weight: 1, right: { ...h, palm: { fingers: [c, -0.25, -w], back: [0, 1, 0] }, curl: 0.55 } } : undefined; }
     for (const s of this.folk) { s.idle = this.played ? null : this.game.camera; s.draw(dt); }
   }
-  stop(): void { for (const s of this.folk) s.stop(); this.group.removeFromParent(); this.group.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); this.game.extras.delete(this); }
+  stop(): void { for (const s of this.folk) s.stop(); this.group.removeFromParent(); ends(this.group); this.game.extras.delete(this); }
 }

@@ -3,6 +3,7 @@
 // The shadows of all of them, those with a body too, are the figures'. Who they are and what they do is town/crowd.ts's.
 import * as THREE from 'three/webgpu';
 import { angDiff, hash2 } from '../core/rng';
+import { ends } from '../draw/ends';
 import type { Vec } from '../core/hook';
 import type { GroundProbe } from '../hero/state';
 import type { GangRole } from '../hero/gang';
@@ -88,7 +89,7 @@ export class CrowdView {
   }
   /** They go with their place. Whoever only takes the group out of the scene leaves the faces, bones and bodies on the graphics card. (A true head's own pictures belong to its file and stay) */
   stop(): void {
-    this.stopped = true; this.scene.remove(this.group); this.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const f of this.faces) f.dispose(); this.bones.picture.dispose();
+    this.stopped = true; this.scene.remove(this.group); ends(this.group); for (const f of this.faces) f.dispose(); this.bones.picture.dispose();
     const own = new Set<THREE.Material | null>([this.skin, this.light, this.press, this.shapes?.mesh.material as THREE.Material ?? null]); for (const f of this.figures.values()) f.stop(); for (const m of own) m?.dispose();
   }
   /** for measuring what each part costs: hides these after the frame's own work, so that all else stays as it was */

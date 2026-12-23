@@ -4,6 +4,7 @@ import type * as THREE from 'three/webgpu';
 import type { Extra, Lens } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import { angDiff } from '../core/rng';
+import { ends } from '../draw/ends';
 import { Worn } from '../faces/worn';
 import { bucketIn, worn } from '../foes/clips/crew';
 import type { GangRole } from '../hero/gang';
@@ -81,5 +82,5 @@ export class Standing implements Extra {
     this.under = on ? 40 : 0; this.warm = 0; this.body.group.visible = true;
   }
   private readonly culled = new Set<THREE.Object3D>(); private under = 0; private warm = 0;
-  stop(): void { this.scene.remove(this.body.group); }
+  /** for good */ stop(): void { this.scene.remove(this.body.group); ends(this.body.group); }
 }

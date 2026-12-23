@@ -183,6 +183,7 @@ export class OneGame implements PlayedGame {
       }
     }));
   }
+  waiting(): THREE.Object3D[] { return this.spare.map((b) => b.body.group); }
   private bodies(world: number): void {
     const { fight, foes, spare, feet, scene, shown } = this, now = new Set(fight.foes);
     // (whoever comes into sight far off stands there a moment later, once his head is painted beside the page, and one in each picture: a body made here stops it for 50 to 200 ms)

@@ -16,6 +16,17 @@ export function forgetsScene(renderer: unknown, scene: THREE.Scene): void { for 
  *  waits outside the scene, such as a fighter's body, gets its shaders anew when it comes back: name those in `keeps` */
 export function forgetsLoose(renderer: unknown, scene: THREE.Scene, keeps: Iterable<THREE.Object3D> = []): void { const but = [...keeps]; for (const k of [...keptBy(renderer)]) if (k.scene === scene && !under(k.object, scene) && !but.some((b) => under(k.object, b))) k.dispose(); }
 
+/** s: what has hung nowhere in the scene for so long doesn't come back. (If it does, three lists it again) */ export const LOOSE = 30;
+/** The same while he walks about, for everybody who takes something out and says no more about it (whoever knows that it is for good says so: src/draw/ends.ts). Ask now and then */
+export class Loose {
+  private since = new Map<THREE.Object3D, number>();
+  tick(renderer: unknown, scene: THREE.Scene, now: number, /** wait outside the scene for their turn */ waits: Iterable<THREE.Object3D> = []): void {
+    const all = keptBy(renderer), stay = new Set(waits), had = this.since, next = new Map<THREE.Object3D, number>(), gone: Kept[] = [];
+    for (const k of all) { if (k.scene !== scene) continue; let top = k.object; while (top.parent && !stay.has(top)) top = top.parent; if (top === (scene as THREE.Object3D) || stay.has(top)) continue; const t = had.get(top) ?? now; next.set(top, t); if (now - t >= LOOSE) gone.push(k); }
+    for (const k of gone) k.dispose(); this.since = next;
+  }
+}
+
 /** The materials of these things that nothing else in the scene wears are given back, and their pictures go with them. One that is everybody's and just isn't worn here
  *  is made anew when it comes back */
 export function undresses(things: readonly THREE.Object3D[], scene: THREE.Scene): THREE.Material[] {

@@ -76,7 +76,7 @@ export interface Game extends Place, Story {
   sound(id: string, at?: Vec): void;
   /** a thing of the place in another state: show('stall 4', 'broken'). False: the place has no such thing */ show(name: string, how: string): boolean;
   /** what stays from beat to beat (people in the cabin, a cloth on his sword): called in every tick, and in every picture once his body stands. Whoever puts one in takes it out; the rest go with the place */ readonly extras: Set<Extra>;
-  /** bodies for men who come later, made now, between the pictures: readies({ docker: 2 }), by foe.kind.id. Call it in a talk before the fight; enough there already: nothing is done */ readies?(kinds: Readonly<Record<string, number>>): Promise<void>;
+  /** bodies for men who come later, made now, between the pictures: readies({ docker: 2 }), by foe.kind.id. Call it in a talk before the fight; enough there already: nothing is done */ readies?(kinds: Readonly<Record<string, number>>): Promise<void>; /** those bodies, out of the scene until their turn */ waiting?(): THREE.Object3D[];
   /** a body of one's own for a foe, in place of the plain one: called once, before he is first drawn */ wears(foe: Foe, body: { group: THREE.Object3D; draw(dt: number, him: Vec): void }): void;
 }
 export interface Playing extends Runs {

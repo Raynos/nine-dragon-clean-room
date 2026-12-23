@@ -35,3 +35,16 @@ test('what was drawn in a scene and hangs there no more is let go, but for what 
   const all = new Set<ReturnType<typeof of>>(); for (const k of [of('wall', scene), of('hoop', null), of('arm', body), of('elsewhere', null, other)]) all.add(k);
   forgetsLoose({ _objects: { _renderObjects: all } }, scene, [body]); expect([...all].map((k) => k.object.name)).toEqual(['wall', 'arm', 'elsewhere']);
 });
+
+test('whoever is taken out of the city and hangs nowhere is let go after half a minute; a fighter who waits, and who came back in time, are not', async () => {
+  const { LOOSE, Loose } = await import('../../src/zone/city/forgets'), scene = new THREE.Scene(), wall = new THREE.Object3D(), guest = new THREE.Group(), hand = new THREE.Object3D(), spare = new THREE.Group(), arm = new THREE.Object3D(), back = new THREE.Group(); guest.add(hand); spare.add(arm); scene.add(wall);
+  const all = new Set<{ object: THREE.Object3D; scene: THREE.Scene; dispose(): void }>(), loose = new Loose(), left = (): THREE.Object3D[] => [...all].map((k) => k.object), at = (s: number): void => { loose.tick({ _objects: { _renderObjects: all } }, scene, s, [spare]); };
+  for (const object of [wall, hand, arm, back]) { const k = { object, scene, dispose: () => { all.delete(k); } }; all.add(k); }
+  at(0); at(LOOSE - 5); expect(left()).toHaveLength(4); scene.add(back); at(LOOSE - 1); scene.remove(back); at(LOOSE); expect(left()).toEqual([wall, arm, back]); at(2 * LOOSE); expect(left()).toEqual([wall, arm]);
+});
+
+test('who has left for good says so himself: his shape is given back and three takes him off its list; a shape whose corners were given up stays', async () => {
+  const { ends } = await import('../../src/draw/ends'), body = new THREE.Group(), coat = new THREE.Mesh(new THREE.BoxGeometry()), stone = new THREE.Mesh(new THREE.BufferGeometry()), said: string[] = []; stone.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(0), 3)); body.add(coat); coat.add(stone);
+  for (const [name, o] of Object.entries({ coat, stone })) { o.geometry.addEventListener('dispose', () => { said.push(`${name}'s shape`); }); (o as unknown as THREE.EventDispatcher<{ dispose: object }>).addEventListener('dispose', () => { said.push(name); }); }
+  ends(body); expect(said).toEqual(["coat's shape", 'coat', 'stone']);
+});
