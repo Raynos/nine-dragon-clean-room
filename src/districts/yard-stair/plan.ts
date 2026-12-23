@@ -1,10 +1,10 @@
 // What stands on the way to the freight yard and is firm: the end of the Foundry's street, the gallery over the abyss, the fences round the lane and the square between the low houses, and the iron stair.
 // Workshops, houses and ground are the city's own (878defec).
 import type { Solid } from '../../core/place';
-import { railing, slab, slope, type Flat } from '../../zone/city/railing';
+import { RAIL, railing, slab, slope, type Flat } from '../../zone/city/railing';
 import { DEEP, FLOOR, spot } from '../foundry/where';
 import type { V3 } from '../../look/parts/shape';
-import { BRIDGE, EAST, FLIGHTS, GALLERY, GROUND, HALF, HEAD, LANDINGS, NORTH, PIECE, SHOPS, SOUTH, TURN, WEST, beyond } from './where';
+import { BRIDGE, EAST, FLIGHTS, GALLERY, GROUND, HALF, HEAD, LANDINGS, NORTH, PIECE, RISE, SHOPS, SOUTH, TURN, WEST, beyond } from './where';
 
 const flat = ([x, , z]: V3): Flat => [x, z], out = (u: number, v: number): Flat => flat(beyond(u, v, 0));
 /** a railing: from, to, its floor at both ends, a place on his side, and how far over it he is held (m) */
@@ -13,12 +13,14 @@ const { from, to, wide, steps, run } = GALLERY, FOOT_U = to + steps * run, ON: F
 /** at the street's end, round the gallery and down its steps */
 export const EDGE: readonly Rim[] = [[out(-8.3, 0), out(from, 0), FLOOR, FLOOR, out(0, -4)], [out(from, 0), out(from, wide), FLOOR, FLOOR, ON], [out(from, wide), out(to, wide), FLOOR, FLOOR, ON], [out(to, wide), out(FOOT_U, wide), FLOOR, GROUND, out(to + 1, 0)]];
 const W = WEST - HALF - .05, E = EAST + HALF + .05, MID = (WEST + EAST) / 2, CORE: Flat = [MID, 230];
+/** m over a railing of the stair that he is held: up to the flight or landing two storeys on, or whoever sprints down a flight and leaps at its end gets over it; and at the top as high as he can leap */
+const holds = (i: number): number => (i + 2 < FLIGHTS.length ? RISE * 2 - RAIL - .1 : 8);
 /** The stair's own: both outer sides of every flight, the open sides of every landing, and between the two files one railing that he may leap over. A landing's side at the flights is open */
 export const STAIR: readonly Rim[] = [
-  ...FLIGHTS.flatMap(({ x, from: a, to: b, y0, y1 }): Rim[] => [[[x === WEST ? W : E, a], [x === WEST ? W : E, b], y0, y1, CORE], [[MID, a], [MID, b], y0, y1, CORE, 0]]),
-  ...LANDINGS.flatMap(({ x0, x1, z0, z1, y }, i): Rim[] => { const north = i % 2 === 0, last = i === LANDINGS.length - 1, end = north ? z0 : z1; return [[[last ? HEAD.x - .4 : x0, end], [x1, end], y, y, CORE], [[x1, z0], [x1, z1], y, y, CORE], ...(last ? [] : [[[x0, z0], [x0, z1], y, y, CORE] as Rim])]; }),
+  ...FLIGHTS.flatMap(({ x, from: a, to: b, y0, y1 }, i): Rim[] => [[[x === WEST ? W : E, a], [x === WEST ? W : E, b], y0, y1, CORE, holds(i)], [[MID, a], [MID, b], y0, y1, CORE, 0]]),
+  ...LANDINGS.flatMap(({ x0, x1, z0, z1, y }, i): Rim[] => { const north = i % 2 === 0, last = i === LANDINGS.length - 1, end = north ? z0 : z1; return [[[last ? HEAD.x - .4 : x0, end], [x1, end], y, y, CORE, holds(i)], [[x1, z0], [x1, z1], y, y, CORE, holds(i)], ...(last ? [] : [[[x0, z0], [x0, z1], y, y, CORE, holds(i)] as Rim])]; }),
   // where the last flight's neighbour doesn't go on up; and the bridge to the yard
-  [[W - .02, SOUTH], [MID - .05, SOUTH], BRIDGE.y, BRIDGE.y, [MID, SOUTH + 1]], [[BRIDGE.x1, BRIDGE.z0], [BRIDGE.x1, SOUTH], BRIDGE.y, BRIDGE.y, [BRIDGE.x0 + 1, 231]], [[BRIDGE.x0, BRIDGE.z0], [BRIDGE.x1, BRIDGE.z0], BRIDGE.y, BRIDGE.y, [BRIDGE.x0 + 1, 231]],
+  [[W - .02, SOUTH], [MID - .05, SOUTH], BRIDGE.y, BRIDGE.y, [MID, SOUTH + 1], 8], [[BRIDGE.x1, BRIDGE.z0], [BRIDGE.x1, SOUTH], BRIDGE.y, BRIDGE.y, [BRIDGE.x0 + 1, 231], 8], [[BRIDGE.x0, BRIDGE.z0], [BRIDGE.x1, BRIDGE.z0], BRIDGE.y, BRIDGE.y, [BRIDGE.x0 + 1, 231], 8],
 ];
 /** Fences between the houses: nobody has a way there. From, to, the ground, and a place on his side */
 export const FENCE_HIGH = 2.4, FENCES: readonly (readonly [Flat, Flat, number, Flat])[] = [
