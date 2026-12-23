@@ -166,7 +166,8 @@ describe('the street once its mission is over', () => {
     };
     const { r, n, mmo } = await come(true, 0); expect(n(3), '9 m before his eyes').toBe(0); expect(mmo.tasks[0]!.lines[1]!.text).toBe('They wait until you move on');
     r.hero.pos.z += 6; expect(n(1), 'farther off, and still in the picture').toBe(0); r.look.yaw = Math.PI; expect(n(1), 'he has looked away').toBe(2);
-    expect(await come(true, Math.PI).then((x) => x.n(1)), 'behind him').toBe(2); expect(await come(true, 0, 25).then((x) => x.n(1)), 'far off').toBe(2); expect(await come(false, 0).then((x) => x.n(1)), 'on a journey').toBe(2);
+    expect(await come(true, 0).then(async (x) => { expect(x.n(1)).toBe(0); x.r.hero.pos.z += 20; return x.n(1); }), 'far enough off, though he looks').toBe(2);
+    expect(await come(true, Math.PI, 4).then((x) => x.n(1)), 'behind him').toBe(2); expect(await come(true, Math.PI, -4).then((x) => x.n(1)), 'behind him, and too near').toBe(0); expect(await come(true, 0, 25).then((x) => x.n(1)), 'far off').toBe(2); expect(await come(false, 0).then((x) => x.n(1)), 'on a journey').toBe(2);
   });
   it('leaves one plain man of a gang at home for whoever comes so early that it is held down for him, never the strong one', async () => {
     const men = async (level: number, of: number): Promise<{ n: number; elite: boolean }> => {

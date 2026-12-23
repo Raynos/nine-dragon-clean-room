@@ -19,7 +19,7 @@ export default [
   }],
   ['sergeant', 150, async (w) => {
     await w.p.evaluate(async ([at, d]) => { const { default: jobs } = await import(at); window.one.visit.file.hero.get(jobs).on = { [d]: { id: `${d}.badge`, have: 0 } }; }, [w.brings[brings[0]], D]);
-    const was = await has(w); if (!(await w.gang(`${D}.patrol`, [194.2, Y, 41], w.SOUTH))) w.say('   why:', JSON.stringify(await why(w, `${D}.patrol`))); w.say('   his things:', JSON.stringify(was), JSON.stringify(await has(w)));
+    const was = await has(w); /* (whoever walked in over the border with his eyes on them has to look away first) */ await w.put([194.2, Y, 26], w.NORTH, 1500); if (!(await w.gang(`${D}.patrol`, [194.2, Y, 41], w.SOUTH))) w.say('   why:', JSON.stringify(await why(w, `${D}.patrol`))); w.say('   his things:', JSON.stringify(was), JSON.stringify(await has(w)));
   }],
   ['porter', 200, async (w) => {
     await heals(w); await w.put([152, Y, -37], w.WEST, 1500);
