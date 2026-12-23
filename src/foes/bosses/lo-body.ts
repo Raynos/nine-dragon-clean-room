@@ -13,7 +13,7 @@ const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v
 const SILK = hex(0x676d71), EDGE = hex(0x565c60), SASH = hex(0x2b2e35), SOOT = hex(0x3d3a37), LEGS = hex(0x34363b), STRAP = hex(0x35251a), WOOD = hex(0xc39c64), HEMP = hex(0xd0bd92), HAIR = hex(0x8d8c89);
 
 /** the cord that holds her sleeves: over each shoulder, down before the arm, under it, and up across the back to the other shoulder */
-function tied(W: Wardrobe): void {
+export function tied(W: Wardrobe, stuff: RGB = HEMP): void {
   const { B, gear: g } = W, s = B.s, M = B.rig.m, skin = (p: Vector3, o: Skin): void => { B.torsoSkin(p, o); }, pit = M.shY - 0.135 * s, X = 0.112 * s;
   const at = (y: number, x: number, back: boolean, off = 0.011): Vector3 => { const r = dressRing(W, y), a = overlap(r, 0, 0, x); return g.ringPoint(r, back ? Math.PI - a : a, off * s, new Vector3()); };
   let top = M.shY; for (let y = M.shY; y < M.neckY; y += 0.002 * s) if (dressRing(W, y).rx > X * 1.05) top = y;
@@ -24,7 +24,7 @@ function tied(W: Wardrobe): void {
     // (across the back it lies on the cloth from under this arm to the top of the other shoulder)
     for (let i = 1; i <= 8; i++) { const t = i / 8; pts.push(at(lerp(pit + 0.01 * s, top, t), sd * lerp(X * 1.05, -X, t), true, 0.011 + (sd > 0 ? 0.006 * Math.exp(-(((t - 0.5) / 0.14) ** 2)) : 0))); }
     const end = pts[pts.length - 1].clone(), over = at(top, -sd * X, false); pts.push(end.lerp(over, 0.5).add(new Vector3(0, 0.008 * s, 0)), over);
-    cord(g, new CatmullRomCurve3(pts, false, 'centripetal').getSpacedPoints(24), 0.0062 * s, MAT.wool, HEMP, skin, 4);
+    cord(g, new CatmullRomCurve3(pts, false, 'centripetal').getSpacedPoints(24), 0.0062 * s, MAT.wool, stuff, skin, 4);
   }
 }
 
