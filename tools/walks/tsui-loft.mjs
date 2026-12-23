@@ -2,7 +2,8 @@
 // flights, through the way in to her mark, once round past the four racks, and all the way back. And that a sprint and leaps on the landing don't take him over the rail into the stairwell.
 export const save = 'after-mission-6', as = { level: 19, coins: 100 }, opens = ['goodnight-bridge'];
 const MID = -61, DECK = 337.8, HALF = 341.45, LOFT = 345.15, X = -104;
-const heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
+/** (the set's guards on the street run after him and stood in the stair: here only the way counts) */
+const heals = (w) => w.p.evaluate(() => { const { fight } = window.one.game, f = fight.fighter; f.hp = f.maxHp; for (const x of [...fight.foes]) if (x.alive) fight.remove(x); });
 const go = async (w, what, way) => {
   for (const [i, [x, q, y, near = .5]] of way.entries()) { await heals(w); await w.e.walk(x, MID + q, near, 14, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - MID - q) > near + .6 || Math.abs(v.y - y) > 1.2) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${y}, ${MID + q}; is ${w.text(v)}`); }
   return w.check(what, true, w.text(await w.is()));
